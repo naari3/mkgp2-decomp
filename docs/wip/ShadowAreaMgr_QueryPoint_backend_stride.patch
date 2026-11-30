@@ -1,0 +1,60 @@
+--- a/src/game/ShadowAreaMgr.cpp
++++ b/src/game/ShadowAreaMgr.cpp
+@@ -1,4 +1,5 @@
+ #include "game/ShadowAreaMgr_private.h"
++#include "libc/stddef.h"
+ 
+ #pragma use_lmw_stmw on
+ extern "C" int ShadowAreaMgr_BuildFromArchive(ShadowAreaMgr *self, void *archive)
+@@ -38,22 +39,30 @@
+ 
+ #pragma use_lmw_stmw reset
+ 
+-static inline const Vec3f &ShadowAreaMgr_GetEdgePoint(ShadowAreaMgr *mgr, int entry, int edge)
++static inline const unsigned char *ShadowEntryBase(ShadowAreaMgr *mgr, int index)
+ {
+-    return mgr->entries[entry].edges[edge].point;
++    return (const unsigned char *)mgr + index * (int)sizeof(ShadowAreaEntry);
+ }
+ 
+-static inline u8 ShadowAreaEntry_Contains(ShadowAreaMgr *mgr, int index, ShadowAreaEntry *self, const Vec3f &p)
++static inline u8 ShadowAreaEntry_Contains(ShadowAreaMgr *mgr, int index,
++                                          ShadowAreaEntry *entry, const Vec3f &p)
+ {
+     int i;
+ 
+-    if (!self->valid) {
++    if (!entry->valid) {
+         return FALSE;
+     }
++    const unsigned char *points = ShadowEntryBase(mgr, index);
++    const unsigned char *normals = (const unsigned char *)entry;
+     for (i = 0; i < 6; i++) {
+         Vec3f d;
+-        d.Sub(p, ShadowAreaMgr_GetEdgePoint(mgr, index, i));
+-        if (d.Dot(self->edges[i].normal) < 0.0f) {
++        const Vec3f &point = *(const Vec3f *)(points + sizeof(void *) + offsetof(ShadowAreaEntry, edges));
++        points += sizeof(ShadowAreaEdge);
++        const Vec3f &normal = *(const Vec3f *)(normals + offsetof(ShadowAreaEntry, edges)
++                                               + offsetof(ShadowAreaEdge, normal));
++        normals += sizeof(ShadowAreaEdge);
++        d.Sub(p, point);
++        if (d.Dot(normal) < 0.0f) {
+             return FALSE;
+         }
+     }
+@@ -68,12 +77,13 @@
+     i = self->count;
+     while (i > 0) {
+         i--;
+-        if (ShadowAreaEntry_Contains(self, i, &self->entries[i], p) == TRUE) {
++        if (ShadowAreaEntry_Contains(self, i, (ShadowAreaEntry *)(ShadowEntryBase(self, i) + sizeof(void *)), p) == TRUE) {
+             return 1;
+         }
+     }
+     return 0;
+ }
++
+ 
+ extern "C" int ShadowAreaMgr_Destroy(void)
+ {
