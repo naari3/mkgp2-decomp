@@ -20,9 +20,12 @@ void fn_801DE6E8();
 void fn_801DB8BC();
 void MemoryManager_TimedFree(void *);
 }
+/* fakematch: keep the null value live before the ID store in the unrolled loop. */
+#pragma opt_propagation off
 static inline void ResetRecord(AIPairRecord *p) {
-    p->driver = 0;
+    void *empty = 0;
     p->kartId = -1;
+    p->driver = empty;
     p->field08 = 0;
     p->waypoint = 0;
     p->field1C = 0;
@@ -35,13 +38,17 @@ static inline void ResetRecord(AIPairRecord *p) {
 }
 extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting) {
     if (self) {
-        for (int i = 7; i >= 0; --i) {
-            if (Read_U32[i]) {
-                delete Read_U32[i];
-                Read_U32[i] = 0;
+        int offset = 7 * sizeof(Read_U32[0]);
+        for (int i = 7; i >= 0; --i, offset -= (int)sizeof(Read_U32[0])) {
+            AIOwnedController **slot = (AIOwnedController **)((char *)&Read_U32 + offset);
+            if (*slot) {
+                delete *slot;
+                *slot = 0;
             }
         }
-        for (int i = 0; i < 8; ++i) ResetRecord(&lbl_806793D8[i]);
+        for (unsigned int offset = 0; offset < sizeof(lbl_806793D8); offset += sizeof(AIPairRecord)) {
+            ResetRecord((AIPairRecord *)((char *)&lbl_806793D8 + offset));
+        }
         fn_801DE7DC();
         fn_801DB928();
         fn_801DC630();

@@ -2801,6 +2801,14 @@ fix; expect to repair its side effects one by one.
 
 Rule `propagation-off-load-local-before-constant`.
 
+In `AI_SystemDtor` (99.53% to 100%), the null driver pointer must reach a
+register before the invalid kart ID, but the loop stores the ID first.
+With `opt_propagation off`, declaring `void *empty = 0` before the ID store
+preserves that register order. The same pragma prevents the two array-index
+loops from strength-reducing. Step their byte offsets by the element size:
+MWCC folds the initial offset into each base, whereas a named pointer cursor
+introduces an extra register move. All four unrolled copies then match.
+
 ## 101. Saved registers swapped in one switch case, and the source reaches the TU's pool through a hand-made `char *base`: name the real objects (fn_8014E804, 99.775 parked -> 100, 11-12)
 
 StatusScene update, 600 instructions, everything equal except case 7
