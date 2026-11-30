@@ -1,50 +1,18 @@
 /*
  * Terrain_WallEdgeTest, 0x80036710..0x80036988.
- * NonMatching (99.4%): the prologue schedules the segment copy against
- * different volatile registers; the loop index is written 1 + k + index
- * for the target's add order.
+ * WIP at 99.620255%. Nine instructions in the prologue exchange r4/r5.
+ * See the Terrain_WallEdgeTest row in docs/gave_up.md for the interference graph.
  */
 
-typedef struct TerrainVertex {
-    float x;
-    float y;
-    float z;
-} TerrainVertex;
+#include "game/types/TerrainVertex.h"
 
-typedef struct TerrainTriangle {
-    unsigned char pad_00[0x10];
-    TerrainVertex verts[3];
-    unsigned char pad_34[0x24];
-    unsigned int wallEdges;
-} TerrainTriangle;
+#include "game/types/TerrainTriangle.h"
 
-typedef struct TerrainSegment {
-    float ax;
-    float az;
-    float bx;
-    float bz;
-} TerrainSegment;
+#include "game/types/TerrainSegment.h"
 
-typedef struct TerrainSample {
-    void *walls;
-    TerrainTriangle *triangle;
-    float x;
-    float y;
-    float z;
-    unsigned char onTriangle;
-    unsigned char pad_15[3];
-} TerrainSample;
+#include "game/types/TerrainSample.h"
 
-typedef struct TerrainStepper {
-    TerrainSample samples[2];
-    float normal[3];
-    float x;
-    float pad_40;
-    float z;
-    int index;
-    unsigned char pad_4C[4];
-    float delta[3];
-} TerrainStepper;
+#include "game/types/TerrainStepper.h"
 
 extern const float lbl_806D2380;
 extern const float lbl_806D2384;
@@ -70,8 +38,8 @@ unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
 {
     int index = stepper->index;
     int other = (index + 1) & 1;
-    int off = other * 24;
-    TerrainSample *from = (TerrainSample *)((char *)stepper + off);
+    int off = other * sizeof(TerrainSample);
+    TerrainSample *from = (TerrainSample *)((char *)&stepper->samples + off);
     TerrainSegment seg = { 0.0f, 0.0f, 0.0f, 0.0f };
     TerrainSample *to = &stepper->samples[index];
     int e;
@@ -143,4 +111,5 @@ tested:
     }
     return 0;
 }
+#pragma opt_propagation reset
 #pragma exceptions reset
