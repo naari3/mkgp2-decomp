@@ -1,0 +1,37 @@
+--- a/src/game/EnemyFace.cpp
++++ b/src/game/EnemyFace.cpp
+@@ -1,2 +1,3 @@
+ #include "game/EnemyFace_tire_private.h"
++#include "libc/stddef.h"
+ 
+@@ -60,18 +61,14 @@
+     const float *uv = lbl_803DA680;
+-    TireSprite *p = s;
+-    for (int i = 0; i < 2; i++) {
+-        TirePosition(p->vx[0], p->vy[0], p->vz[0]);
++    const char *vertex = reinterpret_cast<const char *>(s);
++    for (int i = 0; i < 4; ++i) {
++        TirePosition(*reinterpret_cast<const float *>(vertex + offsetof(TireSprite, vx)),
++                     *reinterpret_cast<const float *>(vertex + offsetof(TireSprite, vy)),
++                     *reinterpret_cast<const float *>(vertex + offsetof(TireSprite, vz)));
+         GXFIFO.u32 = color;
++        float tv = v + uv[1];
+         float tu = u + uv[0];
+-        float tv = v + uv[1];
+         TireTexCoord(tu, tv);
+         TireTexCoord(tu, tv);
+-        TirePosition(p->vx[1], p->vy[1], p->vz[1]);
+-        GXFIFO.u32 = color;
+-        tu = u + uv[2];
+-        tv = v + uv[3];
+-        TireTexCoord(tu, tv);
+-        TireTexCoord(tu, tv);
+-        uv += 4;
+-        p = (TireSprite *)((char *)p + 8);
++        uv += 2;
++        vertex += sizeof(float);
+     }
+@@ -81,2 +78,3 @@
+ #pragma opt_lifetimes off
++#pragma optimize_for_size off
+ void TireSprite_Draw(TireSprite *s) {
