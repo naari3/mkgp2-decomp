@@ -3085,3 +3085,14 @@ OR-ing the pointer with its equal value through void* gives both inputs
 the same register. PPC encodes this OR exactly as MR, while its priority
 leaves the two address calculations first. The source marks the pointer
 expression as a fakematch. All 211 instructions match.
+
+### acLib coin and service history (GC/2.6, 97.76% to 100%)
+
+In fn_80255154 a single inline for the history scan and pulse loop rotates
+six scan registers and copies zero twice in the pulse loop. Putting the
+scan in the polling function gives its ring and iteration variables the
+target registers. An inline for the whole pulse loop still copies zero
+from the pressed mask. Passing the channel by value and the accumulated mask by
+reference to a per-channel helper leaves the loop index and the mask
+in the caller. MWCC loads the independent zeros directly, which matches
+the remaining three instructions in the 226-instruction function.
