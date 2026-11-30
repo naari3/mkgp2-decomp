@@ -95,3 +95,17 @@ Source: Codex worker c27_u1_20261111 (gpt-6.1-sol/medium) + coordinator acceptan
 c27_u1: fn_80292D18 99.850746 ->100 naturally using named unsigned rounded-end accumulator: end=(u32)len+0x1F; end=off+end; size=(end&~0x1F)-al. Unlike one expression, this retains len+31 as target first operation; +=off alone reverses final add operands. Rule expr-operand-order; inverse of single-expr-local. Existing storage separated verbatim to NonMatching acsocket_nm7_storage; 1 native function/268B, full DOL SHA1 exact.
 
 c27_u1 follow-up (om, 2026-11-11): the acsocket_nm7_storage.c split is undone (n3-20261110-1932, matching_rules section 2 rule 5): the four BSS objects are back in acsocket_nm7.c, which is NonMatching again because their layout still falls back to the target; fn_80292D18 stays C at 100 %.
+
+## Aligned transmit buffer
+
+The receive-side compiler, GC/1.3.2, also reproduces all 73 instructions of
+fn_80292AD8. GC/3.0a5 folded the bounce selection into r28 and moved the
+memcpy length beside the call. Return the selected buffer as a void pointer
+and compute the aligned offset after selection. This leaves the transient
+pointer in r7 and the call-spanning pointer in r28. The length plus 31,
+the transfer end, and the final transfer size are distinct values; reusing
+the transfer-size variable for the first one keeps the add order. Returning
+the device address from a small inline gives it r30 and the size r29.
+Unsigned-int arithmetic in the range check keeps the original r31 length
+available while r5 already holds the memcpy argument. The device address
+and size both use the SDK's u32 at the transfer call.

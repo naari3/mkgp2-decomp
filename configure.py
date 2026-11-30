@@ -3082,7 +3082,7 @@ config.libs = [
             Object(Matching, "triforce/acsocket_m5.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(NonMatching, "triforce/acsocket_nm5.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/acsocket_m6.c", extra_cflags=["-use_lmw_stmw on"]),
-            Object(NonMatching, "triforce/acsocket_nm6.c", mw_version="GC/3.0a5", extra_cflags=["-use_lmw_stmw on"]),
+            Object(Matching, "triforce/acsocket_nm6.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/acsocket_m7.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(NonMatching, "triforce/acsocket_nm7.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/acsocket_m8.c", extra_cflags=["-use_lmw_stmw on"]),
