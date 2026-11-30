@@ -1,0 +1,62 @@
+--- a/src/game/EffectItemChainIndicator_Tick.c
++++ b/src/game/EffectItemChainIndicator_Tick.c
+@@ -132,7 +132,7 @@
+     }
+ }
+ 
+-static inline void Chain_UpdateEnds(unsigned char *e, Vec *ends)
++static inline void Chain_UpdateEnds(unsigned char *e, Vec *first, Vec *last)
+ {
+     Vec v;
+ 
+@@ -140,15 +140,15 @@
+         v.z = lbl_806D51C0;
+         v.y = lbl_806D51C0;
+         v.x = -(signed char)e[0x193];
+-        PSMTXMultVec(e + 0x48, &v, &ends[0]);
++        PSMTXMultVec(e + 0x48, &v, first);
+         v.x = (signed char)e[0x193];
+-        PSMTXMultVec(e + 0x48, &v, &ends[1]);
+-        F(e, 0x50) = ends[0].x;
+-        F(e, 0x60) = ends[0].y;
+-        F(e, 0x70) = ends[0].z;
+-        F(e, 0x54) = ends[1].x;
+-        F(e, 0x64) = ends[1].y;
+-        F(e, 0x74) = ends[1].z;
++        PSMTXMultVec(e + 0x48, &v, last);
++        F(e, 0x50) = first->x;
++        F(e, 0x60) = first->y;
++        F(e, 0x70) = first->z;
++        F(e, 0x54) = last->x;
++        F(e, 0x64) = last->y;
++        F(e, 0x74) = last->z;
+     }
+ }
+ 
+@@ -170,7 +170,7 @@
+     float m[4][4];
+     float mc[4][4];
+     float ms[4][4];
+-    Vec ec[2];
++    struct { Vec first; Vec last; } ec;
+     Vec es[2];
+     Vec pos;
+     Vec d;
+@@ -273,7 +273,7 @@
+                         Vec3_Copy(CHILD(c, i) + 0x80, &pos);
+                     }
+                     Chain_BuildMatrix(CHILD(c, i), mc);
+-                    Chain_UpdateEnds(CHILD(c, i), ec);
++                    Chain_UpdateEnds(CHILD(c, i), &ec.first, &ec.last);
+                 }
+                 for (i = 4; i > 0; i--) {
+                     Chain_Link(CHILD(c, i), CHILD(c, i - 1));
+@@ -295,7 +295,7 @@
+             F(self, 0xA0) = Item_ProbeLateralGroundPitch(*(Vec *)(self + 0x8C), F(self, 0x9C), lbl_806D51BC,
+                                                          lbl_806D51C4);
+             Chain_BuildMatrix(self, ms);
+-            Chain_UpdateEnds(self, es);
++            Chain_UpdateEnds(self, &es[0], &es[1]);
+             Chain_Link(CHILD(c, 0), self);
+             Vec3_Copy(self + 0x80, &pos);
+         }
