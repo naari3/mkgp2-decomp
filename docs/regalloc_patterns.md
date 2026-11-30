@@ -2831,3 +2831,18 @@ plus constants, and a named pointer local initialised from it that only
 feeds indexed reads in a loop. Do section 5 first, then un-name the pointer.
 
 Rule `real-pool-objects-then-unnamed-table`.
+
+## 102. Vector component stores in a different order (PhysicsState_WallCollisionCheck, GC/2.6)
+
+Both copies in the corner loop had the right loads and floating-point registers.
+Four instruction positions differed. The unscaled corner vector stored z before
+x at +0x4a0, and the contact normal stored z before y at +0x644. In each pair
+`mwsched.py explain` found that both stores could issue in the same cycle
+with equal priority. Their order before register allocation broke the tie.
+
+Copying x, y, z in field order fixed the store sequence but changed the input
+registers. `SetScaledWallVector` takes the components by value in x, y, z
+order, writes them into the destination and reuses those same arguments for
+the three multiplies. This preserves field-store order while keeping all
+three inputs live. Scaling the destination fields in place changed 15 of the
+428 instruction positions. The helper is marked as a fakematch.

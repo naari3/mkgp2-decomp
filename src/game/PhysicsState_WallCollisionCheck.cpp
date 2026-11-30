@@ -1,5 +1,12 @@
-/* Native candidate: only two vector-copy store pairs remain non-exact. */
 #include "game/PhysicsCollisionPrivate.h"
+
+static inline void SetScaledWallVector(PhysicsCollisionVec &out, float x, float y, float z, float scale) {
+    /* fakematch (component copies): keep the original values live across the
+     * unscaled stores so GC/2.6 gives both copies the target FPR order.
+     * natural: copy the vector, then scale its components in place. */
+    out.set(x, y, z);
+    out.set(x * scale, y * scale, z * scale);
+}
 
 static inline PhysicsCollisionVec *WallEndpoint(PhysicsCollisionVec &value) {
     PhysicsCollisionVec *result = &value;
@@ -94,14 +101,10 @@ extern "C" void PhysicsState_WallCollisionCheck(char *self)
     unsigned char applied = 0;
     for (int corner = 0; corner < 4; ++corner) {
         PhysicsCollisionVec scaled;
-        scaled.z = lbl_803BDD28[corner].z;
-        scaled.y = lbl_803BDD28[corner].y;
-        scaled.x = lbl_803BDD28[corner].x;
+        const PhysicsCollisionVec &offset = lbl_803BDD28[corner];
+        SetScaledWallVector(scaled, offset.x, offset.y, offset.z, PH_F(self, 0x13C));
         PhysicsCollisionVec correction;
         PhysicsCollisionVec normal;
-        scaled.x *= PH_F(self, 0x13C);
-        scaled.y *= PH_F(self, 0x13C);
-        scaled.z *= PH_F(self, 0x13C);
         endpoint.x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         endpoint.y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         endpoint.z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
@@ -125,12 +128,7 @@ extern "C" void PhysicsState_WallCollisionCheck(char *self)
                 if (corner < 2) force *= lbl_806DA4A0;
                 else force *= lbl_806DA4A4;
                 PhysicsCollisionVec push;
-                push.x = normal.x;
-                push.z = normal.z;
-                push.y = normal.y;
-                push.x *= force;
-                push.y *= force;
-                push.z *= force;
+                SetScaledWallVector(push, normal.x, normal.y, normal.z, force);
                 PH_F(self, 0xD8) += push.x;
                 PH_F(self, 0xDC) += push.y;
                 PH_F(self, 0xE0) += push.z;
