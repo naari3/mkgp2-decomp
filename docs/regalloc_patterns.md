@@ -3069,6 +3069,18 @@ The scale is eight bytes per row, so the 32-bit scaled address already drops
 the masked bit. The typed table has two rows and both valid subscripts are
 unchanged. The source marks the redundant mask as a fakematch.
 
+### Sprite affine transforms (GC/1.3.2)
+
+In `fn_801A0004`, build translation, rotation and scale matrices with
+ordinary `0.0f` and `1.0f` entries. Pass all three to the shared
+`SpriteAnim_Concat`. After the sine call the compiler loads zero into f5
+and reuses it across rotation and scale. Reading an external zero at
+each use turns it into a frontend common subexpression and changes the
+floating-point register assignments. The scale products share the zero
+terms in each row, and the four rounded rotation coefficients occupy
+f3, f2, f30 and f13. All 146 instructions match with the existing
+compiler flags and the existing wrappers for `cos` and `sin`.
+
 ### Triforce JVS reply decoder and transmit buffer (GC/1.2.5n)
 
 In `fn_80283154`, the packet header length serves two purposes. Read the

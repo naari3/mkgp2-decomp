@@ -2615,7 +2615,7 @@ config.libs = [
             Object(Matching, "game/sprite/fn_8019FF50.c"),
             Object(Matching, "game/sprite/fn_8019FF6C.c"),
             Object(Matching, "game/sprite/fn_8019FF8C.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(NonMatching, "game/sprite/fn_801A0004.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/sprite/fn_801A0004.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/sprite/fn_801A024C.c"),
             Object(Matching, "game/sprite/Sprite_AdvanceAnim.c"),
             Object(Matching, "game/sprite/fn_801A0310.c"),
