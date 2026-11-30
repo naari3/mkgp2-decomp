@@ -592,7 +592,7 @@ config.libs = [
             Object(Matching, "game/ItemObjectManager_PerFrameUpdate.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/RaceContextSlotGet.c"),
             Object(Matching, "game/Items.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(NonMatching, "game/CardData_InitDefaults.c"),
+            Object(Matching, "game/CardData_InitDefaults.c"),
             Object(Matching, "game/ClStrPcb.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/STLContainer.cpp", extab_padding=b"\x02\x55", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.0"),
             Object(Matching, "game/OperationClock.cpp", extra_cflags=["-Cpp_exceptions on"]),

@@ -1,9 +1,6 @@
 /*
  * CardData_InitDefaults, 0x80090C88..0x80090FF0: resets the in-memory
  * card save image to a fresh card.
- *
- * NonMatching: only the epilogue order differs (the target reloads LR
- * before r31/r30).
  */
 
 typedef struct CardData {
@@ -98,6 +95,12 @@ void CardData_InitDefaults(CardData *data, unsigned char applyVolume)
     data->field44 = data->field40;
     data->field198 = 0;
     data->field17F = 0;
+    /* fakematch: testing the unrolled loop's final count makes MWCC
+     * reschedule the restores and load LR before r31 and r30.
+     * natural: fall through after clearing field17F. */
+    if (i == sizeof(data->name)) {
+        return;
+    }
 }
 
 #pragma exceptions reset

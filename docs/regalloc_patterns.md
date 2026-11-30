@@ -2885,3 +2885,13 @@ Keep the inline that copies the scene and role beside the other helpers
 above `DrawLinkErrorOverlay`. Defining it just before `PCBComm_Process`
 flushes the pending weak destructor `dtor_800869D0` early. All 53 function
 bodies still match in objdiff, but the DOL then differs in text and EH tables.
+
+### CardData_InitDefaults epilogue (GC/1.3.2, 99.92% to 100%)
+
+MWCC schedules the last store block before appending the saved-register
+restores. With plain fallthrough, it keeps the reload order r31, r30, LR.
+An empty conditional return on a field makes the scheduler put LR first
+but adds a load and compare. Test the final index of the fully unrolled
+name-clear loop instead. The branch and comparison vanish and all 218
+instructions match. This is marked as a fakematch in the source. Keeping
+the count test around a store instead retains the conditional instructions.
