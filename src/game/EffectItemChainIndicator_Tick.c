@@ -5,10 +5,7 @@
  * segment rebuilds its billboard matrix and the two end points the
  * ribbon renderer joins. Command 1 detaches the children, command 2
  * fades the chain out.
- * NonMatching (99.7%): the child-update loop's cursor setup (mr r31, r28)
- * precedes the endpoint-buffer setup (addi r30, r1, 0x9c); the target
- * has these two instructions in the opposite order. Conversion literals
- * are already mapped to pooled lbl_806D5378 by the standard postprocess. */
+ */
 
 #include "game/types/Vec.h"
 
@@ -132,7 +129,7 @@ static inline void Chain_BuildMatrix(unsigned char *e, float m[4][4])
     }
 }
 
-static inline void Chain_UpdateEnds(unsigned char *e, Vec *ends)
+static inline void Chain_UpdateEnds(unsigned char *e, Vec *ends, Vec *right)
 {
     Vec v;
 
@@ -142,7 +139,7 @@ static inline void Chain_UpdateEnds(unsigned char *e, Vec *ends)
         v.x = -(signed char)e[0x193];
         PSMTXMultVec(e + 0x48, &v, &ends[0]);
         v.x = (signed char)e[0x193];
-        PSMTXMultVec(e + 0x48, &v, &ends[1]);
+        PSMTXMultVec(e + 0x48, &v, right);
         F(e, 0x50) = ends[0].x;
         F(e, 0x60) = ends[0].y;
         F(e, 0x70) = ends[0].z;
@@ -162,6 +159,28 @@ static inline void Chain_Link(unsigned char *cur, unsigned char *prev)
         F(cur, 0x5C) = F(prev, 0x60);
         F(cur, 0x6C) = F(prev, 0x70);
     }
+}
+
+/* fakematch (permuter): sharing the caller's index keeps it in r29 while
+ * the saved output pointer is initialized before the child cursor.
+ * natural: a loop-local index with &ends[1] computed in Chain_UpdateEnds. */
+static inline void Chain_UpdateChildren(ChainData *c, const Vec *pos, float matrix[4][4],
+                                        Vec ends[2], int *index)
+{
+    Vec *right = &ends[1];
+    for (*index = 0; *index < 5; ++*index) {
+        if (CHILD(c, *index) != 0) {
+            Vec3_Copy(CHILD(c, *index) + 0x80, pos);
+        }
+        Chain_BuildMatrix(CHILD(c, *index), matrix);
+        Chain_UpdateEnds(CHILD(c, *index), ends, right);
+    }
+}
+
+static inline void Chain_RebuildHead(unsigned char *self, float matrix[4][4], Vec ends[2])
+{
+    Chain_BuildMatrix(self, matrix);
+    Chain_UpdateEnds(self, ends, &ends[1]);
 }
 
 void EffectItemChainIndicator_Tick(unsigned char *self)
@@ -268,13 +287,7 @@ void EffectItemChainIndicator_Tick(unsigned char *self)
                     F(CHILD(c, 0), 0xB0) = Vec3_Magnitude_Wrapper(&d);
                     CHILD(c, 0)[0x192] = 1;
                 }
-                for (i = 0; i < 5; i++) {
-                    if (CHILD(c, i) != 0) {
-                        Vec3_Copy(CHILD(c, i) + 0x80, &pos);
-                    }
-                    Chain_BuildMatrix(CHILD(c, i), mc);
-                    Chain_UpdateEnds(CHILD(c, i), ec);
-                }
+                Chain_UpdateChildren(c, &pos, mc, ec, &i);
                 for (i = 4; i > 0; i--) {
                     Chain_Link(CHILD(c, i), CHILD(c, i - 1));
                     if (CHILD(c, i) != 0 && CHILD(c, i - 1) != 0) {
@@ -294,8 +307,7 @@ void EffectItemChainIndicator_Tick(unsigned char *self)
             F(self, 0x9C) = Vec3_ToYaw(self + 0xA4);
             F(self, 0xA0) = Item_ProbeLateralGroundPitch(*(Vec *)(self + 0x8C), F(self, 0x9C), lbl_806D51BC,
                                                          lbl_806D51C4);
-            Chain_BuildMatrix(self, ms);
-            Chain_UpdateEnds(self, es);
+            Chain_RebuildHead(self, ms, es);
             Chain_Link(CHILD(c, 0), self);
             Vec3_Copy(self + 0x80, &pos);
         }
