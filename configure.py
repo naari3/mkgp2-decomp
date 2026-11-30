@@ -2173,7 +2173,7 @@ config.libs = [
             Object(Matching, "game/fn_801D8D3C.c"),
             Object(Matching, "game/fn_801D8DF8.c"),
             Object(Matching, "game/fn_801D8E28.cpp"),
-            Object(NonMatching, "game/fn_801D92D0.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/fn_801D92D0.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/fn_801D9180.c"),
             Object(Matching, "game/fn_801D9F88.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/fn_801DAAA4.cpp", extab_padding=b""),

@@ -3109,3 +3109,12 @@ the Y loads from the stack arguments as the two values that need named
 locals. Reading each through a volatile reference keeps that assignment
 through propagation and reproduces all nine affected FPR colours. The
 matching-only expressions are marked in the source.
+
+The adjacent panel opener fn_801D92D0 uses the same ordered copy for
+the first two labels in each mode. GC/2.6 gives the read-only entry
+parameter a distinct read-only alias set. With the mode field assigned
+directly, the first texture name and the final icon mode can both load
+ahead of the sprite stores. GC/1.3.2 leaves both loads late. GC/2.6
+with a restricted entry pointer also loses that read-only alias set. The
+remaining four FPR operands match when the second icon's Y coordinate is
+read into a named local. All 368 instructions match.

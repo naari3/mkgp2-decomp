@@ -1,5 +1,13 @@
 #include "game/FlowKartSetup_private.h"
-extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, FKPanelEntry *entry) {
+
+static inline void ShowPanelIcon(ResCtrl *icon, FKPosition position) {
+    /* fakematch (permuter): preserve the separate Y-coordinate load.
+     * natural: FKShowIcon(icon, position). */
+    float y = static_cast<const volatile float &>(position.y);
+    icon->Show(position.x, y, lbl_806DA1C0);
+}
+
+extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, const FKPanelEntry *entry) {
     int i;
     if (self->state != 0) {
         memcpy(&self->pending,entry,0x1C);
@@ -8,11 +16,10 @@ extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, FKPanelEntry *entry) {
         return 0;
     }
     self->kind=-1;
-    int mode=entry->mode;
     self->state=1;
     self->timer=0;
     self->alpha=0;
-    self->mode=mode;
+    self->mode=entry->mode;
     if (self->labelA) Sprite_SetupAnim(self->labelA,0x10,1,0);
     else self->labelA=new FKPanelSprite(0x10,1,0);
     self->labelA->SetPosition(lbl_8039FC60[0].x,lbl_8039FC60[0].y);
@@ -22,12 +29,16 @@ extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, FKPanelEntry *entry) {
     TexMgr_SetTexture(self->texts[2],entry->text[2]);
     for(i=0;i<3;++i) fn_801F8FCC(self->texts[i],entry->mode);
     if (entry->mode==1) {
-        FKPlaceText(self->texts[0],lbl_8039FC60[0]+lbl_8039FC60[1]);
-        FKPlaceText(self->texts[1],lbl_8039FC60[0]+lbl_8039FC60[2]);
+        FKPlaceText(self->texts[0],
+                    FKTextOffset(lbl_8039FC60[0].x, lbl_8039FC60[0].y, lbl_8039FC60[1]));
+        FKPlaceText(self->texts[1],
+                    FKTextOffset(lbl_8039FC60[0].x, lbl_8039FC60[0].y, lbl_8039FC60[2]));
         FKPlaceText(self->texts[2],lbl_8039FC60[0]+lbl_8039FC60[3]);
     } else {
-        FKPlaceText(self->texts[0],lbl_8039FC60[0]+lbl_8039FC60[4]);
-        FKPlaceText(self->texts[1],lbl_8039FC60[0]+lbl_8039FC60[5]);
+        FKPlaceText(self->texts[0],
+                    FKTextOffset(lbl_8039FC60[0].x, lbl_8039FC60[0].y, lbl_8039FC60[4]));
+        FKPlaceText(self->texts[1],
+                    FKTextOffset(lbl_8039FC60[0].x, lbl_8039FC60[0].y, lbl_8039FC60[5]));
         FKPlaceText(self->texts[2],lbl_8039FC60[0]+lbl_8039FC60[6]);
     }
     float scale;
@@ -41,7 +52,7 @@ extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, FKPanelEntry *entry) {
     self->icons[1]->resId=entry->resource[1];
     FKShowIcon(self->icons[1],lbl_8039FC60[0]+lbl_8039FC60[7]);
     self->icons[0]->resId=0x1E86;
-    FKShowIcon(self->icons[0],lbl_8039FC60[0]+lbl_8039FC60[9]);
+    ShowPanelIcon(self->icons[0], lbl_8039FC60[0]+lbl_8039FC60[9]);
     fn_80121E10(self->icons[2]);
     self->icons[2]->resId=entry->resource[0];
     FKShowIcon(self->icons[2],lbl_8039FC60[0]+lbl_8039FC60[8]);
