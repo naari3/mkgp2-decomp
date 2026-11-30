@@ -1,0 +1,86 @@
+--- a/src/game/ExplosionTumble_Init.cpp
++++ b/src/game/ExplosionTumble_Init.cpp
+@@ -19,13 +19,14 @@
+ };
+ struct C7Quat { float x,y,z,w; ~C7Quat() {} };
+-static inline void Root(float& x) {
+-    volatile float y;
+-    if(x>0.0f) {
+-        double guess=__frsqrte(x);
+-        guess=0.5*guess*(3.0-x*(guess*guess));
+-        guess=0.5*guess*(3.0-x*(guess*guess));
+-        guess=0.5*guess*(3.0-x*(guess*guess));
+-        y=(float)(x*guess); x=y;
+-    }
++static inline float PositiveRoot(float squared) {
++    double guess = __frsqrte(squared);
++    guess = 0.5 * guess * (3.0 - squared * (guess * guess));
++    guess = 0.5 * guess * (3.0 - squared * (guess * guess));
++    guess = 0.5 * guess * (3.0 - squared * (guess * guess));
++    volatile float result = (float)(squared * guess);
++    return result;
++}
++static inline void Root(float &squared) {
++    if (squared > 0.0f) squared = PositiveRoot(squared);
+ }
+ static inline void Normalize(C7Vec* v) {
+@@ -50,4 +51,26 @@
+     if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
+     else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
++}
++static inline float RowRoot(float squared) {
++    if (squared > 0.0f) return PositiveRoot(squared);
++    return squared;
++}
++static inline void NormalizeRow(C7Vec *v, const float (&row)[4]) {
++    float z = row[2];
++    float y = row[1];
++    v->x = row[0];
++    v->y = y;
++    v->z = z;
++    float length = RowRoot(LengthSquared(row[0], y, z));
++    if (length <= 0.0f) {
++        v->z = 0.0f;
++        v->y = 0.0f;
++        v->x = 0.0f;
++    } else {
++        float inverse = 1.0f / length;
++        v->x *= inverse;
++        v->y *= inverse;
++        v->z *= inverse;
++    }
+ }
+ static inline float Dot(const C7Vec* a, const C7Vec* b) {
+@@ -88,4 +111,9 @@
+     m->m[2][2]=one-two*(xx+yy);
+ }
++static inline void SetVector(C7Vec *out, float x, float y, float z) {
++    out->x = x;
++    out->y = y;
++    out->z = z;
++}
+ extern "C" void ExplosionTumble_Init(C7Tumble* __restrict self, C7Vec* __restrict position, C7Vec* __restrict velocity, C7Matrix* __restrict pose) {
+     self->Reset();
+@@ -98,5 +126,5 @@
+     NormalizeCopy(&v,velocity);
+     C7Vec up;
+-    NormalizeCopy(&up,(C7Vec*)&self->start.m[1][0]);
++    NormalizeRow(&up, self->start.m[1]);
+     {const C7Vec* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); Scale(&up,dot);}
+     Subtract(&v,&up);
+@@ -108,5 +136,5 @@
+     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
+     if(length2>0.0f) { Normalize(&axis); self->axis=axis; }
+-    else { float x=self->start.m[0][0], y=self->start.m[0][1], z=self->start.m[0][2]; self->axis.x=x; self->axis.y=y; self->axis.z=z; }
++    else SetVector(&self->axis, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
+     C7Quat q;
+     q.w=0.0f; q.z=0.0f; q.y=0.0f; q.x=0.0f;
+--- a/tools/extab_user_renames.json
++++ b/tools/extab_user_renames.json
+@@ -11470,4 +11470,6 @@
+   },
+   "src/game/ExplosionTumble_Init.cpp": {
++    "@289": "@etb_800071AC",
++    "@290": "@eti_800205AC",
+     "@269": "@etb_800071AC",
+     "@270": "@eti_800205AC",
