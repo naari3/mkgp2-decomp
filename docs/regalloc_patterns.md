@@ -2966,3 +2966,16 @@ only around the caller lets the first test, the queue clear and the write
 in the inline use one base. The current-message field still uses direct
 small-data addressing. Putting the flag back in the inline swaps r4 and r5
 again. The source marks the caller pragma as a fakematch.
+
+### Kart trail owner payload (GC/1.3.2, 99.82% to 100%)
+
+In `EffectVfx10_KartTrail_Tick`, a local holding the pointer loaded from
+the effect's +0xDC field takes r30 and the shared rodata base takes r31.
+The target uses those registers in the opposite order. The spawning code
+stores the owner at +0xDC. `KartFx_MasterTick` passes the embedded payload
+at owner + 0xCC to the dispatcher, which names its offset vector at +0x18
+and its charge at +0x3C.
+
+Hold a pointer to that payload and read its two members. GC/1.3.2 folds
+the payload displacement into the member accesses and keeps the underlying
+owner in r31. The rodata base then takes r30. All 285 instructions match.

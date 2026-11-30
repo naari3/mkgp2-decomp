@@ -266,6 +266,14 @@ void KartFx_BoostExhaustRayTick(RayEffect *effect) {
 }
 
 /* ---- EffectVfx10_KartTrail_Tick (0x800BD900) ---- */
+/* KartFx_MasterTick passes the owner's payload to the Group E dispatcher. */
+typedef struct KartTrailPayload {
+    unsigned char pad00[0x18];
+    Vec offset;
+    unsigned char pad24[0x18];
+    float charge;
+} KartTrailPayload;
+
 static inline int KartTrail_GetCharacter(unsigned char *driver)
 {
     int slot;
@@ -304,9 +312,9 @@ void EffectVfx10_KartTrail_Tick(unsigned char *self)
     float t[4][4];
     Vec slide;
     Vec off;
-    unsigned char *item;
+    KartTrailPayload *payload;
 
-    item = P(0xDC);
+    payload = (KartTrailPayload *)(P(0xDC) + 0xCC);
 
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(P(0x11C)));
 
@@ -333,7 +341,7 @@ void EffectVfx10_KartTrail_Tick(unsigned char *self)
         break;
     }
 
-    if (0.1f <= *(float *)(item + 0x108)) {
+    if (0.1f <= payload->charge) {
         F(0x150) += 0.1f;
         if (1.0f < F(0x150)) {
             F(0x150) = 1.0f;
@@ -358,7 +366,7 @@ void EffectVfx10_KartTrail_Tick(unsigned char *self)
     }
 
     if (S8(0x28)) {
-        Vec2_RotateY(&slide, V_(item, 0xE4), -Mtx44_GetYawOfPosZ(root));
+        Vec2_RotateY(&slide, &payload->offset, -Mtx44_GetYawOfPosZ(root));
         if (slide.x < 0.0f) {
             F(0x154) += 0.05f;
             if (1.0f < F(0x154)) {
