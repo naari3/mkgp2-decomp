@@ -12512,7 +12512,9 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/AI_UpdatePerFrameState.cpp": {
-    "__dt__15AIFramePositionFv": "dtor_80036E40"
+    "__dt__15AIFramePositionFv": "dtor_80036E40",
+    "@253": "@etb_80016B10",
+    "@254": "@eti_80028A30"
   },
   "src/game/fn_801E81D8.cpp": {
     "__dt__8AIDriverFv": "KartDriver_Dtor",

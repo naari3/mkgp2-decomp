@@ -10,10 +10,9 @@ static inline float FrameVecSquare(const Vec *v) {
     float x=v->x*v->x, y=v->y*v->y, z=v->z*v->z;
     return (x+y)+z;
 }
-static inline void FrameUpdatePairs(AISpeedRender *player, float px, float py, float pz) {
+static inline void FrameUpdatePairs(int &i, AISpeedRender *player, float px, float py, float pz) {
     AISpeedRender *driver;
     FramePairRecord *p;
-    int i;
     for (i=0;i<8;++i) {
         p=&FramePairs()[i];
     if (p && p->driver) {
@@ -50,61 +49,33 @@ static inline void FrameUpdatePairs(AISpeedRender *player, float px, float py, f
     }
     }
 }
-static inline FramePairRecord *FrameFindRank(FramePairRecord *pairs, int rank, AISpeedRender *&driver) {
-    FramePairRecord *record;
-    FramePairRecord *cursor=pairs;
-    driver=0;
-    for (int i=0; i<8; ++i,++cursor) {
-        record=cursor;
-        if (cursor && cursor->driver && cursor->driver->rank == rank) {
-            driver=cursor->driver;
+
+static inline void FrameFindRank(int &index, int rank, AISpeedRender *&driver, FramePairRecord *&record) {
+    for (; index < 8; ++index) {
+        record = &FramePairs()[index];
+        if (record && record->driver && record->driver->rank == rank) {
+            driver = record->driver;
             break;
         }
     }
-    return record;
 }
-static inline void UpdateFlags(AIFrameOwner *self, AISpeedRender *player, int waypoint, FramePairRecord *pairs) {
-    AISpeedRender *driver;
-    FramePairRecord *p;
-    self->flag18 = 0;
-    if (player->rank == 0) {
-        p=FrameFindRank(pairs,1,driver);
-        if (driver) {
-            int count=Path_GetTotalCount(g_pathSystem);
-            int playerLap=player->lap;
-            int total=g_totalLaps;
-            int driverLap=driver->lap;
-            int a=total-playerLap;
-            int b=p->waypoint;
-            int laps=total-driverLap;
-            a=a*count;
-            laps=laps*count;
-            a=waypoint+a;
-            b=b+laps;
-            fn_801DE1B0();
-            if (fn_801DE074() <= lbl_806DA3E0*(float)a-lbl_806DA3E0*(float)b) self->flag18=1;
-        }
-    }
-    self->flag19 = 0;
-    if (player->rank == 5) {
-        p=FrameFindRank(pairs,4,driver);
-        if (driver) {
-            int count=Path_GetTotalCount(g_pathSystem);
-            int playerLap=player->lap;
-            int total=g_totalLaps;
-            int driverLap=driver->lap;
-            int a=total-playerLap;
-            int b=p->waypoint;
-            int laps=total-driverLap;
-            a=a*count;
-            laps=laps*count;
-            a=waypoint+a;
-            b=b+laps;
-            fn_801DE1B0();
-            if (fn_801DDF8C() <= lbl_806DA3E0*(float)b-lbl_806DA3E0*(float)a) self->flag19=1;
-        }
-    }
+
+static inline void FrameRaceProgress(AISpeedRender *player, int waypoint, AISpeedRender *rival,
+                                     FramePairRecord *record, int &playerProgress, int &rivalProgress) {
+    int count = Path_GetTotalCount(g_pathSystem);
+    int playerLap = player->lap;
+    int total = g_totalLaps;
+    int rivalLap = rival->lap;
+    playerProgress = waypoint;
+    int playerRemaining = total - playerLap;
+    rivalProgress = record->waypoint;
+    int rivalRemaining = total - rivalLap;
+    playerRemaining *= count;
+    rivalRemaining *= count;
+    playerProgress += playerRemaining;
+    rivalProgress += rivalRemaining;
 }
+
 extern "C" void AI_UpdatePerFrameState(AIFrameOwner *self) {
     float distance;
     int maxFrames = lbl_806D1920;
@@ -113,7 +84,9 @@ extern "C" void AI_UpdatePerFrameState(AIFrameOwner *self) {
     AISpeedRender *player = CarObject_GetRenderObj(self->car);
     float *mtx = KartDriver_GetKartRootMtx(player);
     float px=mtx[3],py=mtx[7],pz=mtx[11];
-    FrameUpdatePairs(player,px,py,pz);
+    /* fakematch: the caller owns the counter used by the inlined pair update. */
+    int pairIndex;
+    FrameUpdatePairs(pairIndex, player, px, py, pz);
     int waypoint;
     if (self->selectedKart < 0) waypoint=Waypoint_FindNearest(g_pathSystem,0,px,py,pz,lbl_806DA3E8);
     else waypoint=lbl_806793D8[self->selectedKart].waypoint;
@@ -148,7 +121,40 @@ extern "C" void AI_UpdatePerFrameState(AIFrameOwner *self) {
             }
         }
     }
-    UpdateFlags(self,player,waypoint,FramePairs());
+    int behindIndex;
+    /* fakematch: reuse the search counter to clear each flag. */
+    self->flag18 = behindIndex = 0;
+    if (player->rank == 0) {
+        AISpeedRender *behind = 0;
+        FramePairRecord *behindRecord;
+        FrameFindRank(behindIndex, 1, behind, behindRecord);
+        if (behind) {
+            int playerProgress, rivalProgress;
+            FrameRaceProgress(player, waypoint, behind, behindRecord, playerProgress, rivalProgress);
+            fn_801DE1B0();
+            if (fn_801DE074() <= lbl_806DA3E0 * (float)playerProgress -
+                                 lbl_806DA3E0 * (float)rivalProgress) {
+                self->flag18 = 1;
+            }
+        }
+    }
+
+    int aheadIndex;
+    self->flag19 = aheadIndex = 0;
+    if (player->rank == 5) {
+        AISpeedRender *ahead = 0;
+        FramePairRecord *aheadRecord;
+        FrameFindRank(aheadIndex, 4, ahead, aheadRecord);
+        if (ahead) {
+            int playerProgress, rivalProgress;
+            FrameRaceProgress(player, waypoint, ahead, aheadRecord, playerProgress, rivalProgress);
+            fn_801DE1B0();
+            if (fn_801DDF8C() <= lbl_806DA3E0 * (float)rivalProgress -
+                                 lbl_806DA3E0 * (float)playerProgress) {
+                self->flag19 = 1;
+            }
+        }
+    }
     int mode=fn_801DCCE4();
     if (mode >= 0) {
         int count=0;
