@@ -3003,3 +3003,16 @@ All 75 direct calls in the original DOL pass an r13-relative address as
 the resource pointer. The source callers pass static resource descriptors
 and independent output slots. The same qualifier with GC/1.3.2 or GC/2.0
 still leaves two instructions out of order.
+
+### HudFlow20Update position lookup (GC/1.3.2, 98.92% to 100%)
+
+In `fn_80245E6C` the target finishes the table address with `addi` before
+loading the Y fader. With direct indexing the first schedule puts the fader
+load first. Clearing the high bit of the X-row index generates an extra
+`rlwinm` at that schedule. The trace shows the instruction before register
+allocation and its removal at allocation. The block is then scheduled again,
+giving the target order. All 185 instructions match using the TU's GC/1.3.2.
+
+The scale is eight bytes per row, so the 32-bit scaled address already drops
+the masked bit. The typed table has two rows and both valid subscripts are
+unchanged. The source marks the redundant mask as a fakematch.

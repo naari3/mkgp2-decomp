@@ -52,7 +52,11 @@ extern "C" void fn_80245E6C(HudFlow20 *self) {
         self->state = 4;
         self->x.p->Set(lbl_806DBF18,lbl_806DBF24,7);
     }
-    float offset = HudFlow20Update_rodata_803EF74C[self->index].x - self->x.p->Value();
+    /* fakematch (permuter): the redundant sign-bit mask triggers a second
+     * schedule of the table-address and Y-fader loads.
+     * natural: index the two positions directly with self->index. */
+    float offset = HudFlow20Update_rodata_803EF74C[(unsigned)self->index & 0x7FFFFFFFu].x
+                 - self->x.p->Value();
     FlowFaderF *y = self->y.p;
     fn_8011F744(self->sprite,y->Value(),y->Value());
     fn_8011F804(self->sprite,offset,HudFlow20Update_rodata_803EF74C[self->index].y);

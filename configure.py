@@ -825,7 +825,7 @@ config.libs = [
             Object(Matching, "game/HudSelectionUpdate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/HudFlow20Factory.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/HudFlow20Dtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(NonMatching, "game/HudFlow20Update.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/HudFlow20Update.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/FlowAdvance10.c"),
             Object(Matching, "game/FlowAdvance1C.c"),
             Object(Matching, "game/fn_8023D2B4.c"),
