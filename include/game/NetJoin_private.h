@@ -91,7 +91,13 @@ extern ItemMsgWnd *lbl_806D1A88;
 extern RankLog *lbl_806D10A0;
 extern unsigned char lbl_806D17F0;
 extern unsigned char lbl_806D17F1;
+/* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
+ * original const object here; the host declaration follows the C initializer. */
+#ifdef __MWERKS__
+extern const int lbl_806D1A78;
+#else
 extern int lbl_806D1A78;
+#endif
 extern int g_localPcbRole;
 extern const float lbl_806DB358;
 extern const float lbl_806DB35C;

@@ -3040,3 +3040,12 @@ allocation. Retaining the original read-only placement and the non-const
 access reproduces all 30 instructions. The 38 exception index entries are
 in function order, while the singleton destructor has the first exception
 record and the season lookup the last.
+
+### clCSSceneNextRaceBT startup timer (GC/2.6, 94.65% to 100%)
+
+The constructor reads the timeout initialized by fn_80226640. Declaring
+the global const for MWCC lets its load move across the base-class byte
+store and the derived vtable store. A const reference to a mutable extern
+does not have this effect. With the increment in the member assignment,
+the base vtable store uses the incoming r3 and all 194 instructions match.
+Keeping the increment in an earlier local still changes 19 instructions.
