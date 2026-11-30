@@ -45,7 +45,10 @@ typedef struct ShadowAreaEdge {
     Vec3f normal;
 } ShadowAreaEdge;
 
-struct ShadowAreaMesh { u32 words[0x48]; };
+/* The archive mesh is a C aggregate. MWCC emits its assignment in place. */
+#pragma cplusplus off
+typedef struct ShadowAreaMesh { u32 words[0x48]; } ShadowAreaMesh;
+#pragma cplusplus on
 
 typedef struct ShadowAreaEntry {
     u8 valid;
