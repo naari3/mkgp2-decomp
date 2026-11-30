@@ -10,21 +10,25 @@ static inline void ForceScale(volatile Vec3 *v, float scale) {
     v->x = x; v->y = y; v->z = z;
 }
 
-static inline void ApplyHorizontalForce(KartForceState *k, volatile Vec3 *v, const volatile Vec3 *n) {
-    float vx, vy, vz;
-    float nx, ny, nz;
-    nx = n->x; vx = v->x; ny = n->y; vy = v->y; nz = n->z; vz = v->z;
-    {
-        float xx = nx*vx;
-        float yy = ny*vy;
-        float zz = nz*vz;
-        vz = zz + (xx + yy);
-    }
-    nx *= vz; nz *= vz;
-    vx = v->x; vz = v->z;
-    vx += lbl_806D9710 * nx;
-    vz += lbl_806D9710 * nz;
-    v->x = vx; v->z = vz;
+/* fakematch: retain the ordered component reads for the reflection step.
+ * natural: compute the dot product, then add each scaled horizontal component. */
+static inline void ApplyHorizontalForce(KartForceState *k, Vec3 *velocity, const volatile Vec3 *normal) {
+    volatile Vec3 *v = velocity;
+    float nx, nz, vx, vy, vz;
+    float xx, yy, zz, dot, coefficient;
+
+    xx = (nx = normal->x) * (vx = v->x);
+    yy = normal->y * (vy = v->y);
+    nz = normal->z;
+    vz = velocity->z;
+    zz = nz * vz;
+    dot = zz + (xx + yy);
+    coefficient = *(const volatile float *)&lbl_806D9710;
+
+    vx = v->x + coefficient * (nx * dot);
+    vz = v->z + coefficient * (nz * dot);
+    v->x = vx;
+    v->z = vz;
     k->impulse.x += vx;
     k->impulse.y += vy;
     k->impulse.z += vz;
