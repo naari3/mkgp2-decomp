@@ -8629,6 +8629,7 @@
     "__vt__14CreditChild162": "CreditChild162_vtable_80490B34"
   },
   "src/game/Scene_801661FC.cpp": {
+    "#align4": ".data",
     "__ct__10ParamModelFPvi": "fn_8013D800",
     "Update__14ParamEditSceneFv": "fn_801661FC"
   },

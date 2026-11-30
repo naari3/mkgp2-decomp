@@ -3129,3 +3129,15 @@ word to an inline store keeps that load in r6 and creates the rotate after
 the address addition. The address helper adds the base to the swapped offset
 in that order; reversing them changes the operand fields in the one remaining
 ADD. A loop for the five subsequent words unrolls to the original sequence.
+
+### Named call results can change the register for an unrelated long-lived pointer (fn_801661FC)
+
+The GC/2.6 allocator keeps a coalesced virtual register as a permanent
+neighbour. In the item parameter screen, each of the three labels had its
+own `char *name` between the lookup and the draw call. All three copies
+disappeared from the final instructions but counted against `this`.
+Passing each lookup directly to the draw removes three permanent neighbours
+(28 to 25) and moves `this` into the same simplify round as the read-only
+data anchor and the parameter row. Their virtual-register order then gives
+them r31, r30 and r29 respectively. Two direct calls are enough to cross
+the threshold. All 587 instructions match with all three written alike.

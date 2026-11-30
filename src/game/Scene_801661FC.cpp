@@ -160,12 +160,9 @@ void ParamEditScene::Update() {
             char *name = fn_8023DAA8(this->item);
             fn_801681E8(this->text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);
         }
-        { char *name = fn_8023D938(this->item, 0);
-        fn_80168B90(this->text, name, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f); }
-        { char *name = fn_8023D938(this->item, 1);
-        fn_80168B90(this->text, name, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f); }
-        { char *name = fn_8023D938(this->item, 2);
-        fn_80168B90(this->text, name, 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f); }
+        fn_80168B90(this->text, fn_8023D938(this->item, 0), 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+        fn_80168B90(this->text, fn_8023D938(this->item, 1), 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+        fn_80168B90(this->text, fn_8023D938(this->item, 2), 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f);
         fn_8013D4B0(this->model, 1.0f);
         fn_8013DAC8(this->model, 0);
     }
