@@ -1,4 +1,9 @@
 #include "game/singleton.h"
+#ifdef __MWERKS__
+#include "libc/stdint.h"
+#else
+#include <stdint.h>
+#endif
 
 /* RankLog / TitleTracker (0x800A5CEC..0x800A8D34): per-race stat counters
  * used to pick the player's title after a race, the title check
@@ -6,12 +11,7 @@
  * tracker singleton (unused) and a display slot that must be the local
  * player's.
  *
- * InitStartRace matches with separately scoped, non-aliasing snapshot
- * regions and packed 0x1BA words at their target offsets. NonMatching:
- * residual scheduling and register allocation remain in the title-name
- * lookups, DetermineTitle and NewClearedRecord_Race. The score predicates
- * use their own pooled target tables and match exactly. Reversed EH ordering prevents
- * isolating the exact methods into independently linked TUs.
+ * The name lookups share the read-only table of 187 bilingual titles.
  */
 
 #include "game/types/RoundInfo.h"
@@ -79,9 +79,6 @@ extern int g_hazardPassCount;
 extern int RankLog_data_806CF20C;
 extern int g_maxCoins;
 extern const float lbl_806D4DD4;
-extern char lbl_80326B54[];
-extern char lbl_80326B70[];
-extern char RankLog_InitStartRace_rodata_80326B84[];
 
 #pragma pack(push, 1)
 typedef struct PackedWords {
@@ -120,7 +117,6 @@ extern void fn_801D5DD0(PlayerData *p);
 extern RankEntry *RaceResult_GetRankEntry(int i);
 extern void DebugPrintf(const char *fmt, ...);
 void DetermineTitle(unsigned char arg);
-extern unsigned char RankLog_rodata_80324B98[];
 extern char *RankLog_data_806CF1E8;
 extern char lbl_806D4A44[4];
 extern char lbl_806D4DD8[5];
@@ -139,6 +135,8 @@ typedef struct TitleEntry {
     char *en;
     char *jp;
 } TitleEntry;
+
+#include "src/game/RankLog_rodata.inc"
 
 #include "game/types/NameEntry.h"
 
@@ -301,9 +299,6 @@ extern void OSTicksToCalendarTime(long long t, OSCalendarTime *td);
 extern void MemoryManager_TimedFree(void *p);
 extern void *TaRecord_GetEntry_Indexed(int a, int b, int c, int d, int e);
 extern int wcscmp(const void *a, const void *b);
-extern int TitleCheck_NewClearedRecord_Race_rodata_80326B04[8];
-extern int TitleCheck_CupCleared_rodata_803269AC[8];
-extern int RankLog_rodata_80326ADC[];
 extern int g_roundIndex;
 extern int g_ccClass;
 extern int g_consecutiveWinsTier;
@@ -706,17 +701,6 @@ void RankLog_InitStartRace(void *self)
 }
 
 
-static inline char *TitleStr(TitleEntry *e, int title)
-{
-    if (title < 0 || title >= 0xBB) {
-        return RankLog_data_806CF1E8;
-    }
-    if (isJapanese() == 0) {
-        return e->en;
-    }
-    return e->jp;
-}
-
 static inline char *NameStr(int name)
 {
     if (name < 0 || name >= 0x26) {
@@ -728,46 +712,30 @@ static inline char *NameStr(int name)
     return RankLog_data_80411B18[name].jp;
 }
 
-/* The target keeps title * sizeof(TitleEntry) in its own saved register, computed
- * before the range re-check, and adds it to the table at each use. */
-static inline TitleEntry *TitleAt(TitleEntry *t, int off)
-{
-    char *e = (char *)t;
-
-    e += off;
-    return (TitleEntry *)e;
-}
-
-static inline char *TitleStrAt(TitleEntry *tbl, int off, int title)
-{
-    if (title < 0 || title >= 0xBB) {
-        return RankLog_data_806CF1E8;
-    }
-    if (isJapanese() == 0) {
-        return TitleAt(tbl, off)->en;
-    }
-    return TitleAt(tbl, off)->jp;
-}
-
 char *get_title_name(void *self, int title, unsigned char count, int unused, int name)
 {
-    unsigned char *pool = RankLog_rodata_80324B98;
     int off;
-    TitleEntry *tbl;
+    const TitleEntry *tbl;
     char *tstr;
 
     if (title < 0 || title >= 0xBB) {
-        DebugPrintf((char *)pool + 0x2008, title);
+        DebugPrintf(RankLog_titleIdError, title);
         return lbl_806D4A44;
     }
     if (name < 0 || name >= 0x26) {
-        DebugPrintf((char *)pool + 0x2038, name);
+        DebugPrintf(RankLog_nameIdError, name);
         return lbl_806D4A44;
     }
-    tbl = (TitleEntry *)(pool + 0x1520);
-    off = title * 12;
-    tstr = TitleStrAt(tbl, off, title);
-    switch (((TitleEntry *)((char *)tbl + off))->type) {
+    tbl = RankLog_titleEntries;
+    off = title * (int)sizeof(TitleEntry);
+    if (title < 0 || title >= 0xBB) {
+        tstr = RankLog_data_806CF1E8;
+    } else if (isJapanese() == 0) {
+        tstr = RankLog_titleEntries[title].en;
+    } else {
+        tstr = RankLog_titleEntries[title].jp;
+    }
+    switch (((const TitleEntry *)((const char *)tbl + off))->type) {
     case 0:
         sprintf(RankLog_bss_805D311C, lbl_806D4DD8, tstr, NameStr(name));
         break;
@@ -779,39 +747,52 @@ char *get_title_name(void *self, int title, unsigned char count, int unused, int
         break;
     default:
         memset(RankLog_bss_805D311C, 0, 0x200);
-        DebugPrintf((char *)pool + 0x2068, title, count, name);
+        DebugPrintf(RankLog_titleNameError, title, count, name);
         break;
     }
     return RankLog_bss_805D311C;
 }
 
+/* fakematch (register allocation): adding the table to the saved offset keeps
+ * the table copy in r0 and the selected row address in r3 in both branches.
+ * natural: read RankLog_titleEntries[title].en or .jp directly. */
+static inline const TitleEntry *RankEntryAtOffset(uintptr_t offset)
+{
+    offset += (uintptr_t)RankLog_titleEntries;
+    return (const TitleEntry *)offset;
+}
+
 char *get_title_name_global(void)
 {
-    char *tstr;
-    unsigned char *pool;
-    TitleEntry *tbl;
-    int title;
     unsigned char count;
+    char *tstr;
+    const TitleEntry *tbl;
+    int title;
     int name;
     int off;
 
-    pool = RankLog_rodata_80324B98;
     title = g_playerData.b19B;
     name = g_playerData.byte1B1;
     count = g_playerData.b19C;
 
     if (title < 0 || title >= 0xBB) {
-        DebugPrintf((char *)pool + 0x2008, title);
+        DebugPrintf(RankLog_titleIdError, title);
         return lbl_806D4A44;
     }
     if (name < 0 || name >= 0x26) {
-        DebugPrintf((char *)pool + 0x2038, name);
+        DebugPrintf(RankLog_nameIdError, name);
         return lbl_806D4A44;
     }
-    tbl = (TitleEntry *)(pool + 0x1520);
-    off = title * 12;
-    tstr = TitleStrAt(tbl, off, title);
-    switch (((TitleEntry *)((char *)tbl + off))->type) {
+    tbl = RankLog_titleEntries;
+    off = title * (int)sizeof(TitleEntry);
+    if (title < 0 || title >= 0xBB) {
+        tstr = RankLog_data_806CF1E8;
+    } else if (isJapanese() == 0) {
+        tstr = RankEntryAtOffset(off)->en;
+    } else {
+        tstr = RankEntryAtOffset(off)->jp;
+    }
+    switch (((const TitleEntry *)((const char *)tbl + off))->type) {
     case 0:
         sprintf(RankLog_bss_805D311C, lbl_806D4DD8, tstr, NameStr(name));
         break;
@@ -823,7 +804,7 @@ char *get_title_name_global(void)
         break;
     default:
         memset(RankLog_bss_805D311C, 0, 0x200);
-        DebugPrintf((char *)pool + 0x2068, title, count, name);
+        DebugPrintf(RankLog_titleNameError, title, count, name);
         break;
     }
     return RankLog_bss_805D311C;
@@ -914,7 +895,7 @@ void DetermineTitle(unsigned char mode)
     TitleCheckFn pre = 0;
     int i;
     unsigned char *tbl = (unsigned char *)RankLog_data_80411458;
-    unsigned char *pool = RankLog_rodata_80324B98;
+    const char *pool = (const char *)RankLog_rodata_80324B98;
 
     if (lbl_80598A60.mode == 2 || (lbl_80598A60.mode == 1 && lbl_80598A60.flag24 == 0)) {
         g_stagingTitleId = 0;
@@ -951,28 +932,28 @@ void DetermineTitle(unsigned char mode)
             count = 0x28;
             break;
         default:
-            DebugPrintf((char *)pool + 0x2084);
+            DebugPrintf(pool + 0x2084);
             break;
         }
     }
-    DebugPrintf((char *)pool + 0x20AC, g_stagingTitleId);
+    DebugPrintf(pool + 0x20AC, g_stagingTitleId);
     skip = 0;
     if (pre != 0 && pre() == 1 && g_stagingTitleId > 0 && g_stagingTitleId != g_playerData.b19B) {
         skip = 1;
     }
-    DebugPrintf((char *)pool + 0x20C4, g_stagingTitleId);
+    DebugPrintf(pool + 0x20C4, g_stagingTitleId);
     if (checks != 0 && !skip) {
         for (i = 0; i < count; i++) {
             if (checks[i]() == 1 && g_stagingTitleId > 0) {
                 g_stagingTitleId += 0x2D;
                 if (g_stagingTitleId != g_playerData.b19B || g_stagingTitleId == 0x42) {
-                    DebugPrintf((char *)pool + 0x20D8, i, g_stagingTitleId);
+                    DebugPrintf(pool + 0x20D8, i, g_stagingTitleId);
                     break;
                 }
             }
         }
     }
-    DebugPrintf((char *)pool + 0x2100, g_stagingTitleId);
+    DebugPrintf(pool + 0x2100, g_stagingTitleId);
 }
 
 int DateTitle_GetMonthSeasonIndex(void)
@@ -1289,13 +1270,8 @@ extern int *fn_8016CB44(void);
 extern int g_kartVariant;
 extern int GetCoinMilage(PlayerData *p);
 extern signed char fn_801D5970(PlayerData *p);
-extern int CheckTitle_OriginalKartCoinMilage_rodata_80326A64[13][2];
-extern int TitleCheck_NewClearedCountStep_rodata_80326A24[16];
-extern int RankLog_rodata_80326A14[4];
-extern int RankLog_rodata_803269CC[18];
 
 #include "game/types/Int4.h"
-extern Int4 TitleCheck_BattleWinsMilestone_rodata_80326ACC;
 
 unsigned char TitleCheck_AllRecordsCleared(void)
 {
@@ -1573,7 +1549,9 @@ unsigned char TitleCheck_UndefeatedStreak15(void)
 
 unsigned char TitleCheck_BattleWinsMilestone(void)
 {
-    Int4 tbl = TitleCheck_BattleWinsMilestone_rodata_80326ACC;
+    /* fakematch (scheduling): a non-const source keeps the first load after
+     * stack allocation. natural: initialize the four milestones locally. */
+    Int4 tbl = TitleCheck_BattleWinsMilestone_rodata_80326ACC[0];
     int i;
 
     for (i = 0; i < 4; i++) {

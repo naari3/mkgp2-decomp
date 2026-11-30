@@ -3016,3 +3016,27 @@ giving the target order. All 185 instructions match using the TU's GC/1.3.2.
 The scale is eight bytes per row, so the 32-bit scaled address already drops
 the masked bit. The typed table has two rows and both valid subscripts are
 unchanged. The source marks the redundant mask as a fakematch.
+
+### RankLog bilingual title lookup (GC/1.3.2)
+
+The 187 title records start at 0x803260B8. The table and diagnostic
+strings belong to the same read-only pool based at 0x80324B98. In both
+language branches MWCC initially materializes the table address. After
+register allocation its common-subexpression pass changes the repeated
+address calculation into the target `mr r0,tbl`. Treating the entire pool
+as one byte array loses this instruction.
+
+In `get_title_name_global`, indexing the table independently for each
+language lets the front end share the multiplication by 12 and assigns
+its temporary r28. The target keeps this byte offset in r25 and the table
+in r28. Compute the offset once and add the table address to its
+pointer-width copy in the inline lookup. The allocator model then selects
+the declaration order count, title string, table, title ID, name ID, offset.
+The two lookups match all 133 and 136 instructions respectively.
+
+The four-word battle win milestone table is read as a non-const aggregate.
+A const declaration lets the scheduler issue its first load before stack
+allocation. Retaining the original read-only placement and the non-const
+access reproduces all 30 instructions. The 38 exception index entries are
+in function order, while the singleton destructor has the first exception
+record and the season lookup the last.
