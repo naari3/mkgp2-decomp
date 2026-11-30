@@ -1,11 +1,6 @@
 /* Sci2Card link state machine, 0x80076BBC..0x8007723C.
- * NonMatching: 99.72356% text, exact extab (objdiff, 2026-11-10).
- * Pass the shared string-pool base through the inlined send helpers so CW
- * retains one base in r31. The raw sender consumes its caller-owned cursor.
- * State 1 sends through a local cursor copy of m_txBuf.
- * Receive consumes Tick's checksum counter by reference, retaining the
- * target's separate trip-count copy. The remaining difference is the
- * state-3 ENQ pointer copy (target builds data in r3, then mr r30,r3).
+ * Sends the pending frame and ENQ, waits for the card reader, then
+ * receives and verifies its reply.
  */
 
 extern "C" {
@@ -97,16 +92,15 @@ public:
         }
     }
 
-    inline void SendBuffer(unsigned char *data, int len, const char *pool)
+    inline void ResolveTxBuffer(unsigned char *&data, int &len)
     {
         if (data == 0) {
             data = m_txBuf;
             len = m_txLen;
         }
-        SendRaw(len, data, pool);
     }
 
-    inline void SendRaw(int n, unsigned char *&p, const char *pool)
+    inline void SendRaw(int &n, unsigned char *&p, const char *pool)
     {
         while (n > 0) {
             if (SendByte(*p, pool) == 0) {
@@ -130,9 +124,8 @@ public:
         return 4;
     }
 
-    inline int RecvByte(unsigned char *c)
+    inline int RecvByte(unsigned char *c, int &count)
     {
-        int count;
         if (fn_80293290(1, &count) == 0) {
             if (count <= 0) {
                 return 5;
@@ -175,9 +168,8 @@ public:
         return 2;
     }
 
-    inline int Receive(int &i)
+    inline int Receive(int &i, int &count, int &loopCount)
     {
-        int count;
         unsigned char c;
         unsigned char *rx;
         int r;
@@ -186,7 +178,7 @@ public:
         int len;
 
         if (Available(&count) == 0 && count > 0) {
-            while (RecvByte(&c) == 0) {
+            while (RecvByte(&c, loopCount) == 0) {
                 m_rxBuf[m_rxLen] = c;
                 m_rxLen++;
                 if (m_rxLen > 0x102) {
@@ -239,34 +231,52 @@ public:
     int m_unk24;
 };
 
+#ifdef __MWERKS__
+#pragma push
+#pragma opt_loop_invariants off
+#pragma opt_common_subs off
+#endif
 extern "C" void Sci2Card_Tick(Sci2Card *card)
 {
+    unsigned char *data;
+    unsigned char *p;
+    int len;
     const char *pool = lbl_803114D0;
     unsigned char c;
-    unsigned char enq;
+    struct {
+        int available;
+        int ack;
+    } counts;
+    struct {
+        unsigned char enq;
+        int available;
+    } command;
     int r;
     int i;
 
-    if (card->m_state == 0 || card->m_state == 5) {
+    const int state = card->m_state;
+    if (state == 0 || state == 5) {
         return;
     }
     if (card->m_retry < 0) {
         return;
     }
-    switch (card->m_state) {
+    switch (state) {
     case 1:
         if (card->m_unk20-- > 0) {
             return;
         }
         card->ClearRx();
         {
-            unsigned char *p = card->m_txBuf;
-            card->SendRaw(card->m_txLen, p, pool);
+            unsigned char *p = 0;
+            int size = 0;
+            card->ResolveTxBuffer(p, size);
+            card->SendRaw(size, p, pool);
         }
         card->SetState(2);
         break;
     case 2:
-        if (card->RecvByte(&c) == 0) {
+        if (card->RecvByte(&c, counts.ack) == 0) {
             if (c == 6) {
                 card->SetState(3);
             } else {
@@ -285,12 +295,16 @@ extern "C" void Sci2Card_Tick(Sci2Card *card)
             return;
         }
         card->ClearRx();
-        enq = 5;
-        card->SendBuffer(&enq, 1, pool);
+        command.enq = 5;
+        data = &command.enq;
+        len = 1;
+        card->ResolveTxBuffer(data, len);
+        p = data;
+        card->SendRaw(len, p, pool);
         card->SetState(4);
         break;
     case 4:
-        r = card->Receive(i);
+        r = card->Receive(i, counts.available, command.available);
         if (r == 2) {
             if (!(card->m_status[1] == 0x30 && card->m_status[2] == 0x33)) {
                 card->SetState(0);
@@ -312,3 +326,6 @@ extern "C" void Sci2Card_Tick(Sci2Card *card)
         break;
     }
 }
+#ifdef __MWERKS__
+#pragma pop
+#endif
