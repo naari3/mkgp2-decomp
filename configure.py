@@ -1650,7 +1650,7 @@ config.libs = [
             Object(Matching, "game/BananaTriple_OnImpactTick.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/BananaTriple_Tick_HeldAndHoming.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/BananaTriple_Dispatch.c", extab_padding=b"\x00\x00"),
-            Object(NonMatching, "game/KartPhysics_ApplyCollisionForce.cpp", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/KartPhysics_ApplyCollisionForce.cpp", extab_padding=b"\x00\x00"),
             Object(Matching, "game/GameModeBase_FrameUpdate2.cpp"),
             Object(Matching, "game/SpawnTable.c"),
             Object(Matching, "game/VBlank.c"),

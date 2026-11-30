@@ -1,39 +1,20 @@
-/* Native C++ candidate: 98.70982% text, exact owned EH.
- * Vector-length inline boundaries reproduce the target square-root FP homes.
- * Typed state and literal constants recover the damping/zero-load schedule.
- * The push helper snapshots all three input components before updating them.
- * Remaining differences: angle/offset and push FP allocation/scheduling.
- * The empty canonical vector destructor supplies compiler-generated cleanup.
- */
 #include "game/KartPhysicsCollisionForcePrivate.h"
+#include "game/types/Vec.h"
 
-struct Vec3 {
-    float x;
-    float y;
-    float z;
-
-    inline void set(float ax, float ay, float az) volatile {
-        x = ax;
-        y = ay;
-        z = az;
-    }
-
-    inline void copyFrom(volatile const Vec3 &other) volatile {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-    }
-
-};
+static inline void set_vector(volatile Vec &dest, float x, float y, float z) {
+    dest.x = x;
+    dest.y = y;
+    dest.z = z;
+}
 
 extern "C" {
-extern void PSVECScale(Vec3 *dst, Vec3 *src, float scale);
-
+void PSVECScale(const Vec *src, Vec *dst, float scale);
+extern const float lbl_806DA4B4, lbl_806DA4B8;
 extern float lbl_806D1940;
 extern float lbl_806D1944;
 }
 
-static inline float vector_length(const Vec3 &v) {
+static inline float vector_length(const PhysicsPlainVec &v) {
     float value = (v.x * v.x + v.y * v.y) + v.z * v.z;
     volatile float result;
 
@@ -49,41 +30,43 @@ static inline float vector_length(const Vec3 &v) {
     return value;
 }
 
-static inline void subtract_vector(Vec3 &dest, volatile const Vec3 &src) {
-    float ax = src.x;
-    float ay = src.y;
-    float az = src.z;
-    dest.x -= ax;
-    dest.y -= ay;
-    dest.z -= az;
+/* fakematch: ordered loads preserve the component registers through damping.
+ * natural: subtract the push vector from the position component by component. */
+static inline void subtract_vector(PhysicsPlainVec &dest, const Vec &src) {
+    float x = static_cast<const volatile PhysicsPlainVec &>(dest).x;
+    dest.x = x - src.x;
+    dest.y -= src.y;
+    dest.z -= src.z;
 }
 
-static inline void set_scaled(volatile Vec3 &dest, float ax, float ay, float az, float factor) {
+static inline void set_scaled(volatile Vec &dest, float ax, float ay, float az, float factor) {
     dest.x = ax * factor;
     dest.y = ay * factor;
     dest.z = az * factor;
 }
 
-static inline void apply_push(CollisionForceState *self, volatile Vec3 &push) {
+static inline void apply_push(CollisionForceState *self, Vec &push) {
     float dx;
     float dy;
     float dz;
     float scale;
     int timer;
-    dz = self->push.z;
-    dy = self->push.y;
-    dx = self->push.x;
-    push.y = dy;
-    push.x = dx;
-    push.z = dz;
+    const volatile PhysicsPlainVec &source = self->push;
+    float rawZ = source.z;
+    float rawY = source.y;
+    float rawX = self->push.x;
+    volatile Vec &snapshot = push;
+    snapshot.y = rawY;
+    snapshot.x = rawX;
+    snapshot.z = rawZ;
 
     if (self->airborne == 0) {
         /* Original damping is one ULP below 0.6f. */
         scale = 0.599999964f;
-        dx *= scale;
-        dy *= scale;
-        dz *= scale;
-        push.set(dx, dy, dz);
+        dx = rawX * scale;
+        dy = rawY * scale;
+        dz = rawZ * scale;
+        set_vector(push, dx, dy, dz);
 
         timer = self->landingTimer;
         if (timer > 0) {
@@ -92,23 +75,25 @@ static inline void apply_push(CollisionForceState *self, volatile Vec3 &push) {
         }
     }
 
-    subtract_vector(*(Vec3 *)&self->position, push);
+    subtract_vector(self->position, push);
 }
 
 #pragma exceptions on
 extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
+    float gain;
+    float turn;
     float dx;
     PhysicsCollisionVec offset;
-    volatile Vec3 callVec;
-    volatile Vec3 push;
+    Vec callVec;
+    Vec push;
     float len;
     float limit;
     float scale;
+    float dy;
     float angleDelta;
     float dz;
-    float dy;
 
-    len = vector_length(*(Vec3 *)&self->impact);
+    len = vector_length(self->impact);
     limit = lbl_806D1940;
     if (limit < len) {
         scale = limit / len;
@@ -131,19 +116,25 @@ extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
     dx = self->position.x - self->previous.x;
     dy = self->position.y - self->previous.y;
     dz = self->position.z - self->previous.z;
-    angleDelta = (float)__fabs(self->yaw - self->collisionYaw);
+    double magnitude = __fabs(self->yaw - self->collisionYaw);
+    angleDelta = (float)magnitude;
     offset.set(dx, dy, dz);
 
     if (0.0f < angleDelta) {
-        callVec.set(dx, dy, dz);
-        scale = 1.1f + angleDelta;
-        PSVECScale((Vec3 *)&callVec, (Vec3 *)&callVec, (scale * scale) * 0.009f);
+        /* fakematch: fetch both coefficients before filling the SDK vector.
+         * natural: scale the offset by (1.1f + angleDelta) squared times 0.009f. */
+        turn = static_cast<const volatile float &>(lbl_806DA4B4);
+        gain = static_cast<const volatile float &>(lbl_806DA4B8);
+        turn += angleDelta;
+        turn *= turn;
+        set_vector(callVec, dx, dy, dz);
+        PSVECScale(&callVec, &callVec, turn * gain);
         self->push.x += callVec.x;
         self->push.y += callVec.y;
         self->push.z += callVec.z;
     }
 
-    len = vector_length(*(Vec3 *)&self->push);
+    len = vector_length(self->push);
     limit = lbl_806D1944;
     if (limit < len) {
         scale = limit / len;

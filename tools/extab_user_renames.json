@@ -307,8 +307,8 @@
   },
   "src/game/KartPhysics_ApplyCollisionForce.cpp": {
     "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",
-    "@84": "@etb_80016CEC",
-    "@85": "@eti_80028B5C"
+    "@108": "@etb_80016CEC",
+    "@109": "@eti_80028B5C"
   },
   "src/game/Object_Color.c": {
     "extab_Object_SetColorRGBA": "@etb_80005960",
