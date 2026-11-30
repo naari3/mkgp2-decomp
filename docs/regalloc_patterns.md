@@ -2903,3 +2903,16 @@ but adds a load and compare. Test the final index of the fully unrolled
 name-clear loop instead. The branch and comparison vanish and all 218
 instructions match. This is marked as a fakematch in the source. Keeping
 the count test around a store instead retains the conditional instructions.
+
+### TweenI::Value return copy (GC/2.6, 93.82% to 100%)
+
+The interpolation branch ends in `add r0,r3,r0` and `mr r3,r0`. All three
+branches assign a common result. In the interpolation branch, the product
+and the final sum reuse one local, with a separate local for the shifted
+step. The allocator can then use r3 for the product and r0 for the base.
+
+The GC/2.6 coalescing trace shows two moves. At the first, both operands
+are virtual registers and one is the named common result, so
+`InterferenceGraph.c:coalescenodes` keeps the copy. At the exit the
+common result coalesces with r3. The trace reports no interference for
+either pair. Returning the sum directly removes the first move.

@@ -145,14 +145,17 @@ extern const float lbl_806DABF0;
 extern "C" int fn_8020A788(TweenI *self) {
     short n = self->a;
     short t = self->b;
+    int result;
+
     if (t <= 0) {
-        return self->from;
+        result = self->from;
+    } else if (t >= n) {
+        result = self->to;
+    } else {
+        int value = self->rate * t;
+        int step = value >> 16;
+        value = step + self->from;
+        result = value;
     }
-    if (t >= n) {
-        return self->to;
-    }
-    int value = self->rate * t;
-    value >>= 16;
-    value += self->from;
-    return value;
+    return result;
 }
