@@ -72,10 +72,16 @@ struct NamCamFlow {
     TextManager *text;
 };
 
+struct NamCamScaleHolder {
+    FlowFaderF *p;
+    NamCamScaleHolder(FlowFaderF *q) : p(q) {}
+    ~NamCamScaleHolder() throw();
+};
+
 struct NamCamCountdown : FlowTask {
     virtual void _keyCountdown();
     VHolder<FlowFaderI> fade;
-    VHolder<FlowFaderF> scale;
+    NamCamScaleHolder scale;
     int timer;
     float x, y;
     int resource;
@@ -91,10 +97,6 @@ struct NamCamCountdown : FlowTask {
     ~NamCamCountdown();
 };
 
-struct NamCamScaleHolder {
-    FlowFaderF *p;
-    ~NamCamScaleHolder() throw();
-};
 struct NamCamListHolder {
     FlowSceneList *p;
     NamCamListHolder(FlowSceneList *q) : p(q) {}

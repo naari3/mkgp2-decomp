@@ -2354,7 +2354,7 @@ config.libs = [
             Object(Matching, "game/OverlayViewSetup.cpp"),
             Object(Matching, "game/PaletteBufferCtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/fn_801F0CBC.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
-            Object(NonMatching, "game/NamCamFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/NamCamFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto"]),
             Object(Matching, "game/SceneListOperations.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/DebugOverlay_RaceConfig.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/fn_801F52A8.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),

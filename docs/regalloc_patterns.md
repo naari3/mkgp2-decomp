@@ -3157,3 +3157,24 @@ Passing each lookup directly to the draw removes three permanent neighbours
 data anchor and the parameter row. Their virtual-register order then gives
 them r31, r30 and r29 respectively. Two direct calls are enough to cross
 the threshold. All 587 instructions match with all three written alike.
+
+### NamCam register allocation and deferred emission (GC/2.6)
+
+For the capture upload in fn_801F2BC8, use distinct source and destination-phase
+buffer and pixel pointers. They span different pairs of calls. The allocator
+model gives the declaration order image, upload pixels, capture, source buffer,
+source pixels, upload buffer, input. Evaluate X then Y into locals for the
+first border. In fn_801F32BC a named read of the decremented timer adds the
+coalesced neighbour that puts the scene in r31. The first text in each
+language branch of fn_801F3BD8 loads Y before X. The two volatile accesses
+used to preserve these load timings are marked in source.
+
+In fn_801F43F8 the signed half-height is narrowed to short, then promoted
+to int and reused for both vertical edges. Giving the horizontal difference
+an int local keeps it alive across all four vertices. In declaration order,
+the signed centre Y, promoted half-height, then left edge take r11, r12 and
+r30. A short half-height and a repeated subtraction put the left edge in
+r8 and force centre Y into a saved register. The linked original orders
+all 22 functions by address with deferred inline generation, while its
+exception tables use a separate order. The countdown's scale holder has
+one out-of-line destructor used by both the normal and exceptional paths.
