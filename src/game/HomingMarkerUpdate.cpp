@@ -4,14 +4,19 @@ static inline float Interpolate(const float &from, const float &to, float t) {
 }
 
 static inline float Approach(float from, float to, float t) {
-    return (to - from) * t + from;
+    float delta = to - from;
+    return delta * t + from;
 }
 
 struct MarkerPart {
     unsigned char visible;
     float sx, sy, angle;
     float color[4];
-    void SetScalar(float scale, float rotation, float red, float green, float blue, float alpha) {
+    void ApproachSize(float size, float t) {
+        sx = Approach(sx, size, t);
+        sy = Approach(sy, size, t);
+    }
+    void SetScalar(const float &scale, float rotation, float red, float green, float blue, float alpha) {
         visible = 1; sy = scale; sx = scale; angle = rotation;
         color[0] = red; color[1] = green; color[2] = blue; color[3] = alpha;
     }
@@ -23,22 +28,27 @@ struct MarkerPart {
         color[0] = rgba[0]; color[1] = rgba[1]; color[2] = rgba[2]; color[3] = rgba[3];
     }
     void Fade(float scale, float rotation, const float *rgb, float t) {
-        sx = Approach(sx, scale, t); sy = Approach(sy, scale, t); angle = rotation;
+        ApproachSize(scale, t);
+        angle = rotation;
         color[0] = Interpolate(color[0], rgb[0], t);
         color[1] = Interpolate(color[1], rgb[1], t);
         color[2] = Interpolate(color[2], rgb[2], t);
         color[3] += -color[3] * t;
     }
-    void SetColor(float red, float green, float blue, float alpha) {
-        color[0] = red; color[1] = green; color[2] = blue; color[3] = alpha;
-    }
     void SetInterpolated(float scale, float rotation, const float *a, const float *b, float t, float alpha) {
-        visible = 1; sy = scale; sx = scale; angle = rotation;
-        SetColor(Interpolate(a[0], b[0], t), Interpolate(a[1], b[1], t),
-                 Interpolate(a[2], b[2], t), alpha);
+        float blue = Interpolate(a[2], b[2], t);
+        float green = Interpolate(a[1], b[1], t);
+        visible = 1;
+        sx = sy = scale;
+        angle = rotation;
+        color[0] = Interpolate(a[0], b[0], t);
+        color[1] = green;
+        color[2] = blue;
+        color[3] = alpha;
     }
     void Blend(float scale, float rotation, const float *rgb, float alpha, float t) {
-        sx = Approach(sx, scale, t); sy = Approach(sy, scale, t); angle = rotation;
+        ApproachSize(scale, t);
+        angle = rotation;
         color[0] = Interpolate(color[0], rgb[0], t);
         color[1] = Interpolate(color[1], rgb[1], t);
         color[2] = Interpolate(color[2], rgb[2], t);
@@ -125,10 +135,13 @@ extern const float lbl_806D8E10;
 #define C8E10 0.87266463f
 
 static inline float Clamp(float v) { return fn_80173F5C(v, C8D90, C8D94); }
+static inline void PulsePhase(float sample, float &out) {
+    if (sample >= C8DB4) out = C8D94 - (sample - C8DB4) / C8DB4;
+    else out = sample / C8DB4;
+}
 static inline float Pulse(float v) {
     v = fn_80173F7C(v, C8D90, C8DA4);
-    if (v >= C8DB4) v = C8D94 - (v - C8DB4) / C8DB4;
-    else v /= C8DB4;
+    PulsePhase(v, v);
     return v;
 }
 extern "C" void fn_80172948(Marker *self) {
@@ -160,7 +173,9 @@ extern "C" void fn_80172948(Marker *self) {
     }
     case 2: {
         if (self->time < C8DC0) {
-            float t = Pulse(self->time);
+            float sample = fn_80173F7C(self->time, C8D90, C8DA4);
+            float t;
+            PulsePhase(sample, t);
             self->part[0].Set(C8DA8, C8D90, HomingMarkerUpdate_rodata_8036E924, t);
             self->part[1].Set(C8DB8, C8D90, HomingMarkerUpdate_rodata_8036E924, t);
             self->part[2].visible = 0;
@@ -199,7 +214,11 @@ extern "C" void fn_80172948(Marker *self) {
         t = fn_80173F7C(self->time, C8D90, C8DC0);
         self->part[2].SetRGBA(C8E04 * Clamp(t / C8DA4) + C8E00, C8D90, HomingMarkerUpdate_rodata_8036E934);
         if (t < C8DEC) self->part[2].color[3] = C8D94;
-        else self->part[2].color[3] = C8D94 - Clamp((t - C8DEC) * C8DD0);
+        else {
+            float phase = t - C8DEC;
+            phase *= C8DD0;
+            self->part[2].color[3] = C8D94 - Clamp(phase);
+        }
         self->part[3].visible = 1;
         self->part[3].sy = C8E08; self->part[3].sx = C8E08;
         t = fn_80173F7C(self->time, C8D90, C8DC4) / C8DC4;
@@ -217,8 +236,7 @@ extern "C" void fn_80172948(Marker *self) {
         float t = Clamp(self->time / C8DA4);
         self->part[0].Blend(C8DA8, C8D90, HomingMarkerUpdate_rodata_8036E924, C8D94, t);
         self->part[1].Blend(C8DB8, C8D90, HomingMarkerUpdate_rodata_8036E924, C8D94, t);
-        self->part[3].sx += (C8DE0 - self->part[3].sx) * t;
-        self->part[3].sy += (C8DE0 - self->part[3].sy) * t;
+        self->part[3].ApproachSize(C8DE0, t);
         self->part[3].angle += (C8E10 - self->part[3].angle) * t;
         self->part[3].color[0] = HomingMarkerUpdate_rodata_8036E944[0]; self->part[3].color[1] = HomingMarkerUpdate_rodata_8036E944[1];
         self->part[3].color[2] = HomingMarkerUpdate_rodata_8036E944[2]; self->part[3].color[3] = HomingMarkerUpdate_rodata_8036E944[3];
