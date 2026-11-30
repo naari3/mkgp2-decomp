@@ -2319,7 +2319,7 @@ config.libs = [
             Object(Matching, "game/fn_801D5970.c"),
             Object(Matching, "game/fn_801D5C88.c", mw_version="GC/1.2.5n"),
             Object(Matching, "game/card_unpack.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(NonMatching, "game/fn_801D4DC0.cpp", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/fn_801D4DC0.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/fn_801D4FF4.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/card_pack.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/fn_801D5F74.c"),

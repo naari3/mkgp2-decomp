@@ -2935,3 +2935,8 @@ The merged parser also owns the card tables and field-name pool. Its 63
 cross-unit rodata references need the original external names when the
 three functions link from source. The per-TU rename map exports the local
 objects with matching section offsets and sizes.
+
+The second card parser, `fn_801D4DC0`, uses the same 141-instruction
+shape. The group and in-argument mask match the first loop. In the
+signature check, declare a separate index and walk the three signature
+bytes with a pointer; indexing the array leaves seven register differences.
