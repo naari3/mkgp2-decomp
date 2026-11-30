@@ -15,6 +15,11 @@ static inline void SetItemSprites(ItemWnd *w, float alpha) {
     w->spr[2]->alpha = alpha;
 }
 
+#ifdef __MWERKS__
+/* Keep each packed color in the same register while replacing its alpha. */
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+#endif
 void ItemWnd::ShowItem() {
     float f = lbl_806DB190;
     bool pressed = SINGLETON_INSTANCE(g_pInputState)->held == 1;
@@ -94,19 +99,19 @@ void ItemWnd::ShowItem() {
         break;
     }
     case 1: {
-        unsigned int c, d;
-        d = c = 0xFFFFFF00;
+        unsigned int textColor, labelColor;
+        labelColor = textColor = 0xFFFFFF00;
         float alpha = timer / lbl_806DB294;
         SetItemSprites(this, alpha);
         f = alpha;
         int a = (int)(lbl_806DB24C * f);
         *(unsigned int *)((char *)&texts[3] + 0x20) = PackColor(0xE0, 0x20, 0x20, a);
-        d |= a & 0xFF;
-        c |= a & 0xFF;
-        *(unsigned int *)((char *)&texts[4] + 0x20) = c;
-        *(unsigned int *)((char *)&texts[5] + 0x20) = c;
-        *(unsigned int *)((char *)&texts[6] + 0x20) = c;
-        SetItemLabels(this, d);
+        labelColor |= a & 0xFF;
+        textColor = (textColor & 0xFFFFFF00u) | (a & 0xFF);
+        *(unsigned int *)((char *)&texts[4] + 0x20) = textColor;
+        *(unsigned int *)((char *)&texts[5] + 0x20) = textColor;
+        *(unsigned int *)((char *)&texts[6] + 0x20) = textColor;
+        SetItemLabels(this, labelColor);
         if (timer >= 15) {
             spr[2]->alpha = lbl_806DB194;
             spr[1]->alpha = lbl_806DB194;
@@ -123,19 +128,19 @@ void ItemWnd::ShowItem() {
         }
         break;
     case 3: {
-        unsigned int c, d;
-        d = c = 0xFFFFFF00;
+        unsigned int textColor, labelColor;
+        labelColor = textColor = 0xFFFFFF00;
         float alpha = lbl_806DB194 - timer / lbl_806DB250;
         SetItemSprites(this, alpha);
         f = alpha;
         int a = (int)(lbl_806DB24C * f);
         *(unsigned int *)((char *)&texts[3] + 0x20) = PackColor(0xE0, 0x20, 0x20, a);
-        d |= a & 0xFF;
-        c |= a & 0xFF;
-        *(unsigned int *)((char *)&texts[4] + 0x20) = c;
-        *(unsigned int *)((char *)&texts[5] + 0x20) = c;
-        *(unsigned int *)((char *)&texts[6] + 0x20) = c;
-        SetItemLabels(this, d);
+        labelColor |= a & 0xFF;
+        textColor = (textColor & 0xFFFFFF00u) | (a & 0xFF);
+        *(unsigned int *)((char *)&texts[4] + 0x20) = textColor;
+        *(unsigned int *)((char *)&texts[5] + 0x20) = textColor;
+        *(unsigned int *)((char *)&texts[6] + 0x20) = textColor;
+        SetItemLabels(this, labelColor);
         if (timer >= 10) {
             label.resId = -1;
             sub = 0;
@@ -158,4 +163,3 @@ void ItemWnd::ShowItem() {
         fn_8013DAC8(kart, 5);
     }
 }
-
