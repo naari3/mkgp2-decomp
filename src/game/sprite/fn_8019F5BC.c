@@ -29,19 +29,27 @@ static inline void SpriteAnim_InitLayers(int *ids, int *sorted) {
 }
 
 unsigned char fn_8019F5BC(SpriteAnim *s, SpriteAnimFrame *frames,
-                             int r, int g, int b, int a, int wanted, SpriteAnimSample *out,
+                             short r, short g, short b, short a, int wanted, SpriteAnimSample *out,
                              float x, float y, float sx, float sy, float angle, float alpha) {
     int sorted[120], ids[120];
-    int *nextId;
+    struct {
+        SpriteAnimFrame *frame;
+        int *next;
+    } walk;
     int count = 0, i, j, rank;
-    SpriteAnimFrame *scan;
-    short red, green, blue, opacity;
     SpriteAnim_InitLayers(ids, sorted);
-    nextId = &ids[count]; /* not `ids`: target copies the CSE-d ids address into nextId */
-    for (scan = frames;; scan++) {
-        for (i = 0; i < count; i++) { if (ids[i] == scan->layer) break; }
-        if (i == count) { *nextId++ = scan->layer; count++; }
-        if (scan->flags & 1) break;
+    walk.frame = frames;
+    walk.next = &ids[count];
+    for (;; walk.frame++) {
+        for (i = 0; i < count; i++) {
+            int id = ids[i];
+            if (id == walk.frame->layer) break;
+        }
+        if (i == count) {
+            *walk.next++ = walk.frame->layer;
+            count++;
+        }
+        if (walk.frame->flags & 1) break;
         if (count >= 120) return 0;
     }
     for (i = 0; i < count; i++) {
@@ -49,14 +57,14 @@ unsigned char fn_8019F5BC(SpriteAnim *s, SpriteAnimFrame *frames,
         for (j = 0; j < count; j++) { if (ids[j] < ids[i]) rank++; }
         sorted[rank] = ids[i];
     }
-    red = r; green = g; blue = b; opacity = a;
     for (i = 0; i < count; i++) {
         SpriteAnimFrame *f;
+        int layer = sorted[i];
         int resource = -1, child = -1, last = 0, index = 0;
         float px, py, scaleX, scaleY, rotation, newAlpha;
         short rr, gg, bb, aa;
         for (f = frames;; f++, index++) {
-            if (f->layer == sorted[i]) {
+            if (f->layer == layer) {
                 if (f->time > s->time) break;
                 if (f->flags & 2) { resource = -1; child = -1; }
                 if (f->resource != -1) { resource = index; child = -1; }
@@ -71,8 +79,8 @@ unsigned char fn_8019F5BC(SpriteAnim *s, SpriteAnimFrame *frames,
         scaleX = sx * frames[last].scaleX; scaleY = sy * frames[last].scaleY;
         rotation = angle + frames[last].rotation;
         newAlpha = alpha * frames[last].alpha;
-        rr = red + frames[last].redOffset; gg = green + frames[last].greenOffset;
-        bb = blue + frames[last].blueOffset; aa = opacity + frames[last].alphaOffset;
+        rr = r + frames[last].redOffset; gg = g + frames[last].greenOffset;
+        bb = b + frames[last].blueOffset; aa = a + frames[last].alphaOffset;
         if (resource != -1) {
             if ((short)wanted != s->data->resources[frames[resource].resource]) continue;
             out->x = px; out->y = py; out->scaleX = scaleX; out->scaleY = scaleY;
