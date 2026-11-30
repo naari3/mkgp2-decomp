@@ -34,10 +34,6 @@ void VfxSlot_BindResourceEx(void *,int,int);
 CoinJumpEffect *DrawEffect_SpawnDirect(void (*)(CoinJumpEffect *));
 void fn_800AF4F8(CoinJumpEffect *);
 void DrawEffect_Free(CoinJumpEffect *);
-static inline CoinJumpEffect *CoinJumpGroup_GetChild(CoinJumpGroup *group,int index) {
-    return group->children[index];
-}
-
 void CoinJumpFx_UpdateParticleGrid(CoinJumpEffect *effect,const CoinJumpVec *position,float scale,float alpha) {
     if(effect) {
         float particleScale=1.8f*scale;
@@ -46,8 +42,8 @@ void CoinJumpFx_UpdateParticleGrid(CoinJumpEffect *effect,const CoinJumpVec *pos
         for(int i=0;i<2;++i) {
             for(int j=0;j<2;++j) {
                 int index=i*2+j;
-                child=CoinJumpGroup_GetChild(group,index);
-                if(child) {
+                if (group->children[index]) {
+                    child = group->children[index];
                     Vec3_Copy(&child->position,position);
                     child->scale=particleScale;
                     child->alpha=alpha;
