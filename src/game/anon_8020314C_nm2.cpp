@@ -24,18 +24,18 @@ static inline int CloseMsgPopup() {
     return 0;
 }
 
-static inline int OpenMsgPopup(int msg) {
+static inline int OpenMsgPopup(int msg, MsgPopupState *state, bool &open) {
     if (lbl_806D19E8 == 0) {
         return 0;
     }
-    bool open = 0;
+    open = 0;
     if (lbl_806D0250.cur == -1) {
         open = 1;
     } else {
-        if (lbl_806D0250.pending != -1) {
+        if (state->pending != -1) {
             return 0;
         }
-        lbl_806D0250.pending = msg;
+        state->pending = msg;
     }
     if (open) {
         lbl_806D0250.cur = msg;
@@ -58,18 +58,25 @@ static inline int OpenMsgPopup(int msg) {
 }
 
 
+/* fakematch (permuter): keeping the pending queue pointer and the open flag
+ * in Tick gives r6 for the base, r4 for pending and r5 for the flag.
+ * natural: read the queue by name and keep the flag in OpenMsgPopup. */
+#pragma push
+#pragma opt_propagation off
 extern "C" void fn_80203C24(void) {
     FlowTask *t = fn_801F4DC0(lbl_806D19E8, 0);
     if (t == 0) {
         lbl_806D0250.cur = -1;
     }
-    if (lbl_806D0250.pending != -1) {
+    bool open;
+    MsgPopupState *state = &lbl_806D0250;
+    if (state->pending != -1) {
         if (t) {
             CloseMsgPopup();
         } else {
-            long req = lbl_806D0250.pending;
-            lbl_806D0250.pending = -1;
-            OpenMsgPopup(req);
+            long req = state->pending;
+            state->pending = -1;
+            OpenMsgPopup(req, state, open);
         }
     }
     if (lbl_806D19E8) {
@@ -77,3 +84,4 @@ extern "C" void fn_80203C24(void) {
     }
 }
 
+#pragma pop

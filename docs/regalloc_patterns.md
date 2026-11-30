@@ -2951,3 +2951,18 @@ The second card parser, `fn_801D4DC0`, uses the same 141-instruction
 shape. The group and in-argument mask match the first loop. In the
 signature check, declare a separate index and walk the three signature
 bytes with a pointer; indexing the array leaves seven register differences.
+
+### MsgPopup queue and open flag (GC/2.6, 99.73% to 100%)
+
+In `fn_80203C24`, the target loads the pending message into r4 through
+a base in r6, copies it to r30 for the constructors, and tests a flag in r5.
+The original draft exchanged r4 and r5. The copy into the named request local
+survives because GC/2.6 does not coalesce that virtual pair.
+
+Keep the queue pointer and flag in the caller and pass them to `OpenMsgPopup`.
+With propagation enabled the first pending-field test folds into a global
+access, so the compiler materializes the base twice. Disabling propagation
+only around the caller lets the first test, the queue clear and the write
+in the inline use one base. The current-message field still uses direct
+small-data addressing. Putting the flag back in the inline swaps r4 and r5
+again. The source marks the caller pragma as a fakematch.
