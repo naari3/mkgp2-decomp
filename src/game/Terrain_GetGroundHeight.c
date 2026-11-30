@@ -2,7 +2,6 @@
 C_REGION_BEGIN
 /*
  * Penetrating ground-height query, 0x80035268..0x80035700.
- * NonMatching: only initial sentinel/X and grid/Z load scheduling differs.
  * Indexed cell and triangle traversal preserves the original array bases.
  */
 C_REGION_END
@@ -73,11 +72,23 @@ static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z
     return tri->plane[2] * (z - tri->v[0][2]) + (tri->plane[0] * (x - tri->v[0][0]) + tri->plane[1] * (y - tri->v[0][1]));
 }
 
-
-static inline float Terrain_InitHeight(float x, float *height)
+/* fakematch: read the sentinel before X, then read Z before the grid.
+ * Natural form: plain reads schedule both pairs in the opposite order (98.91%).
+ * Capture X before writing through the potentially aliasing height. */
+static inline float Terrain_InitHeight(const float *pos, float *height)
 {
-    *height = lbl_806D2398;
+    const volatile float &sentinel = lbl_806D2398;
+    float initial = sentinel;
+    float x = pos[0];
+    *height = initial;
     return x;
+}
+
+static inline TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z)
+{
+    TerrainGrid *volatile &grid = g_collisionData;
+    z = pos[2];
+    return grid;
 }
 
 extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, float *outHeight, float *outNormal,
@@ -102,10 +113,13 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
     if (g_collisionData == 0) {
         return 0;
     }
-    x = Terrain_InitHeight(pos[0], outHeight);
-    grid = g_collisionData;
-    col = (x + grid->offsetX) / grid->cellWidth;
-    row = (pos[2] + grid->offsetZ) / grid->cellDepth;
+    x = Terrain_InitHeight(pos, outHeight);
+    float z;
+    grid = Terrain_ReadGrid(pos, z);
+    const volatile TerrainGrid *gridForOffset = grid;
+    float offsetX = gridForOffset->offsetX;
+    col = (x + offsetX) / grid->cellWidth;
+    row = (z + grid->offsetZ) / grid->cellDepth;
     if (col < 0 || row < 0 || col >= grid->width || row >= grid->height) {
         return 0;
     }

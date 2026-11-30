@@ -586,6 +586,15 @@ thread): ready list walked in original order; critical first, then more
 uncovered successors, then height, then opcode rank, then original order.
 Rule `restrict-input-ptrs`.
 
+In `Terrain_GetGroundHeightWithPenetration` (98.91% to 100%) the output
+height can alias a component of the input position. Read X before writing
+the sentinel, then Z after the write. The two remaining swaps were the
+sentinel/X loads and the Z/grid loads. Ordered reads through volatile
+lvalues give the right sequence. Returning the grid from a small inline
+gives it r3. Reading its X offset into a local through a volatile view
+keeps that load in f3 and leaves f2 for Z. Plain loads fold the local
+back into the division expression and assign those registers differently.
+
 ## 31. A load stuck behind stack stores: the pointer runs past the end of a sized array (ItemSelectState ctor, 11-09)
 
 `optimizer/Alias.c make_alias` returns no alias (so the access becomes
