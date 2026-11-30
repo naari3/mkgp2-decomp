@@ -33,49 +33,43 @@ static inline void SetPosition(void *slot, DustVec position) {
 }
 void VfxSlot_SetScaleUniform(void *, float);
 
-static inline void UpdateChildren(DustEffect *self, DustGroup *group, DustVec &delta, DustGroup *&cursor, DustCurve *curve, const DustVec *globalPosition) {
-    int i;
-    cursor=group;
-    for (i=0; i<4; ++i, ++curve, cursor=(DustGroup *)((unsigned char *)cursor+4)) {
-        if (cursor->children[0]) {
-            if (curve->values[0] <= group->phase && group->phase < curve->values[2]) {
-                if (curve->values[0] <= group->phase && group->phase < curve->values[1]) {
-                    float ratio=group->phase-curve->values[0];
-                    ratio *= lbl_806D5424/(curve->values[1]-curve->values[0]);
-                    cursor->children[0]->scale=ratio*(curve->values[4]-curve->values[3])+curve->values[3];
-                    cursor->children[0]->alpha=ratio*(curve->values[7]-curve->values[6])+curve->values[6];
-                    cursor->children[0]->scale *= lbl_806D54A0;
-                }
-                float *next=&curve->values[1];
-                if (next[0] <= group->phase && group->phase < next[1]) {
-                    float ratio=group->phase-next[0];
-                    ratio *= lbl_806D5424/(next[1]-next[0]);
-                    cursor->children[0]->scale=ratio*(next[4]-next[3])+next[3];
-                    cursor->children[0]->alpha=ratio*(next[7]-next[6])+next[6];
-                    cursor->children[0]->scale *= lbl_806D54A0;
-                }
-            } else {
-                cursor->children[0]->scale=lbl_806D5400;
-                cursor->children[0]->alpha=lbl_806D5400;
+static inline void ApplyDustStage(DustEffect **slot, const float *row, float phase) {
+    if (row[0] <= phase && phase < row[1]) {
+        float ratio = phase - row[0];
+        ratio *= lbl_806D5424 / (row[1] - row[0]);
+        (*slot)->scale = ratio * (row[4] - row[3]) + row[3];
+        (*slot)->alpha = ratio * (row[7] - row[6]) + row[6];
+        (*slot)->scale *= lbl_806D54A0;
+    }
+}
+
+static inline void UpdateChild(DustEffect *self, DustGroup *group, DustVec &delta, int i,
+                               const DustCurve *curve, const DustVec *globalPosition) {
+    if (group->children[i]) {
+        if (curve->values[0] <= group->phase && group->phase < curve->values[2]) {
+            for (int stage = 0; stage < 2; ++stage) {
+                ApplyDustStage(&group->children[i], curve->values + stage, group->phase);
             }
-            if (i==3) {
-                Vec3_Subtract_DestFirst(&delta,globalPosition,&self->position);
-                float magnitude=Vec3_Magnitude_Wrapper(&delta);
-                if (magnitude != lbl_806D5400) {
-                    Vec3_Scale(&delta,&delta,lbl_806D5424/magnitude);
-                    Vec3_Add_DestFirst(&cursor->children[0]->position,&self->position,&delta);
-                }
-            }
-            SetPosition(cursor->children[0]->slot,cursor->children[0]->position);
-            VfxSlot_SetScaleUniform(cursor->children[0]->slot,cursor->children[0]->scale);
+        } else {
+            group->children[i]->scale = lbl_806D5400;
+            group->children[i]->alpha = lbl_806D5400;
         }
+        if (i == 3) {
+            Vec3_Subtract_DestFirst(&delta, globalPosition, &self->position);
+            float magnitude = Vec3_Magnitude_Wrapper(&delta);
+            if (magnitude != lbl_806D5400) {
+                Vec3_Scale(&delta, &delta, lbl_806D5424 / magnitude);
+                Vec3_Add_DestFirst(&group->children[i]->position, &self->position, &delta);
+            }
+        }
+        SetPosition(group->children[i]->slot, group->children[i]->position);
+        VfxSlot_SetScaleUniform(group->children[i]->slot, group->children[i]->scale);
     }
 }
 
 void Effect_DustBurst4_Update(DustEffect *self) {
     DustVec delta;
     int i;
-    DustGroup *cursor;
     DustGroup *group = &self->group;
     switch (self->state) {
     case 0: {
@@ -107,7 +101,9 @@ void Effect_DustBurst4_Update(DustEffect *self) {
         DrawEffect_Free(self);
         return;
     }
-    UpdateChildren(self, group, delta, cursor, Effect_DustBurst4_Update_data_8041A398,
-        (const DustVec *)(lbl_805DF3D0+0x80));
+    for (i = 0; i < 4; ++i) {
+        UpdateChild(self, group, delta, i, &Effect_DustBurst4_Update_data_8041A398[i],
+                    (const DustVec *)(lbl_805DF3D0 + 0x80));
+    }
 }
 }
