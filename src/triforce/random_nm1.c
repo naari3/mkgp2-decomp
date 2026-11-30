@@ -9,10 +9,10 @@ static inline u32 Step(void) {
 }
 
 static inline u32 Next(void) {
-    u32 a = Step() << 1;
-    u32 b = Step() >> 14;
+    u32 a = Step() >> 16;
+    u32 b = Step() >> 16;
     u32 c = Step() >> 16;
-    return (a & 0xFFFE0000) | (b & 0x1FFFC) | (c & 3);
+    return ((a & 0x7FFF) << 17) | ((b & 0x7FFF) << 2) | (c & 3);
 }
 
 static inline u32 RandRange(u32 min, u32 max) {
@@ -26,10 +26,14 @@ u32 fn_802867B8(u32 min, u32 max) {
     return RandRange(min, max);
 }
 
-BOOL fn_80286864(u32 num, u16 den) {
+static inline BOOL SampleChance(u32 num, u16 den) {
     BOOL ret = FALSE;
     if (RandRange(0, 0x10000) < (num << 16) / den) {
         ret = TRUE;
     }
     return ret;
+}
+
+BOOL fn_80286864(u32 num, u16 den) {
+    return SampleChance(num, den);
 }

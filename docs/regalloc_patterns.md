@@ -3017,6 +3017,20 @@ The scale is eight bytes per row, so the 32-bit scaled address already drops
 the masked bit. The typed table has two rows and both valid subscripts are
 unchanged. The source marks the redundant mask as a fakematch.
 
+### Triforce random range and probability (GC/1.2.5n)
+
+Take bits 16–31 from each of the three successive LCG updates. Pack the
+low 15, 15 and 2 bits of these samples into one word. Moving the masks into
+the extraction expressions changes when the compiler issues the high-word
+`adde` in the range calculation. With extraction first, it follows the last
+`rlwimi` and all 43 instructions in `fn_802867B8` match.
+
+For the probability test, the zero high words of the 64-bit factors and
+the false result can all use r31. In a separate inline helper returning
+`BOOL`, MWCC shares that zero. Leaving the result as a named local of the
+external function produces a second `li`. The inline form matches all 52
+instructions in `fn_80286864` with the existing build flags.
+
 ### Backup record read mode (GC/1.3.2, 97.46% to 100%)
 
 In `BackupReadRecord`, read `(e->cfg.flags >> 4) & 1` into a named
