@@ -828,25 +828,27 @@ u8 fn_80299850(THPFileInfo* info)
 u8 fn_80299D58(THPFileInfo* info)
 {
     register f32 bias;
-    register f32 cc4;
     register f32 cc2c6a;
     register f32 cc2c6s;
     register f32 cc2;
+    register f32 cc4;
+    /* fakematch (register allocation): naming the paired temporary leaves
+     * the workspace free to use r24 in the update-form stores.
+     * natural: the original name and scope of this temporary are unknown. */
+    register f32 pairValue;
     register u8* out1;
     u8 c;
     register u8* out0;
     u8 i;
-    register u32 itmp3;
     register u32 off1;
+    register u32 itmp0;
+    register u32 itmp1;
     register f32* ws;
-    register u32 itmp2;
-    register u32 off0;
     u8 h;
     u8 v;
-    register u32 itmp1;
+    register u32 itmp3;
     register s32 y;
-    register u32 itmp0;
-    register u32 wid;
+    register u32 itmp2;
     u8 b;
     register f32* q;
     register THPCoeff* in;
@@ -910,14 +912,14 @@ u8 fn_80299D58(THPFileInfo* info)
         addi q, q, 0x20
         ps_sub f1, cc2, cc2c6s
         lwz itmp1, 0x4(in)
-        ps_msub f12, f7, cc4, f13
+        ps_msub pairValue, f7, cc4, f13
         lhz itmp2, 0x2(in)
         ps_merge11 f10, f7, f13
         psq_l f6, 0x0(q), 0, 0
-        ps_nmsub f11, f7, f1, f12
+        ps_nmsub f11, f7, f1, pairValue
         ps_add f8, f2, f10
         psq_l f7, 0x0(in), 0, 5
-        ps_merge11 f9, f12, f11
+        ps_merge11 f9, pairValue, f11
         ps_sub f10, f2, f10
         lwz itmp0, 0xc(in)
         ps_add f3, f2, f9
@@ -939,31 +941,31 @@ u8 fn_80299D58(THPFileInfo* info)
         addi in, in, 0x10
         ps_mul f1, f1, f2
         addi q, q, 0x20
-        ps_sub f12, f7, f1
+        ps_sub pairValue, f7, f1
         ps_add f13, f7, f1
         lwz itmp0, 0xc(in)
-        ps_madd f11, f1, cc4, f12
+        ps_madd f11, f1, cc4, pairValue
         ps_nmsub f10, f1, cc4, f13
-        ps_mul f3, f12, cc2
+        ps_mul f3, pairValue, cc2
         ps_merge00 f11, f13, f11
         lwz itmp3, 0x8(in)
         ps_nmsub f9, f1, cc2c6a, f3
-        ps_merge00 f10, f10, f12
+        ps_merge00 f10, f10, pairValue
         lwz itmp1, 0x4(in)
         ps_sub f9, f9, f13
         ps_nmsub f8, f7, cc2c6s, f3
         lhz itmp2, 0x2(in)
         ps_merge11 f13, f13, f9
-        ps_msub f3, f12, cc4, f9
+        ps_msub f3, pairValue, cc4, f9
         psq_l f7, 0x0(in), 0, 5
         ps_add f2, f11, f13
         ps_sub f8, f8, f3
         psq_l f6, 0x0(q), 0, 0
-        ps_merge11 f12, f3, f8
+        ps_merge11 pairValue, f3, f8
         ps_sub f11, f11, f13
         psq_stu f2, 0x8(ws), 0, 0
-        ps_add f4, f10, f12
-        ps_sub f1, f10, f12
+        ps_add f4, f10, pairValue
+        ps_sub f1, f10, pairValue
         or itmp0, itmp0, itmp3
         psq_stu f4, 0x8(ws), 0, 0
         ps_merge10 f1, f1, f1
@@ -980,17 +982,17 @@ u8 fn_80299D58(THPFileInfo* info)
         psq_l f13, 0x8(in), 0, 5
         psq_l f9, 0x10(q), 0, 0
         ps_merge01 f4, f7, f2
-        psq_l f12, 0xc(in), 0, 5
+        psq_l pairValue, 0xc(in), 0, 5
         ps_merge01 f1, f2, f7
         psq_l f8, 0x18(q), 0, 0
         addi in, in, 0x10
         ps_madd f11, f13, f9, f4
         ps_nmsub f10, f13, f9, f4
-        ps_madd f9, f12, f8, f1
-        ps_nmsub f8, f12, f8, f1
+        ps_madd f9, pairValue, f8, f1
+        ps_nmsub f8, pairValue, f8, f1
         addi q, q, 0x20
         ps_add f4, f11, f9
-        ps_sub f12, f11, f9
+        ps_sub pairValue, f11, f9
         ps_msub f13, f8, cc4, f9
         lwz itmp0, 0xc(in)
         ps_sub f3, f8, f10
@@ -1003,20 +1005,20 @@ u8 fn_80299D58(THPFileInfo* info)
         ps_msub f11, f8, cc2c6s, f3
         lwz itmp1, 0x4(in)
         ps_sub f9, f9, f4
-        ps_merge00 f13, f13, f12
+        ps_merge00 f13, f13, pairValue
         lhz itmp2, 0x2(in)
-        ps_madd f10, f12, cc4, f9
+        ps_madd f10, pairValue, cc4, f9
         ps_merge11 f8, f4, f9
         psq_l f7, 0x0(in), 0, 5
         ps_sub f11, f11, f10
-        ps_add f12, f1, f8
+        ps_add pairValue, f1, f8
         psq_l f6, 0x0(q), 0, 0
         ps_merge11 f11, f10, f11
         ps_sub f4, f1, f8
         ps_mul f7, f7, f6
         ps_add f10, f13, f11
         ps_sub f9, f13, f11
-        psq_stu f12, 0x8(ws), 0, 0
+        psq_stu pairValue, 0x8(ws), 0, 0
         ps_merge10 f10, f10, f10
         psq_stu f9, 0x8(ws), 0, 0
         ps_merge10 f4, f4, f4
@@ -1029,35 +1031,35 @@ u8 fn_80299D58(THPFileInfo* info)
                         }
                     }
                     {
-                        wid = info->components[c].x08;
+                        itmp2 = info->components[c].x08;
                         ws = __THPIDCTWorkspace;
                         base = info->components[c].tile;
                         asm {
         psq_l f7, 0x0(ws), 0, 0
-        mullw off0, wid, y
+        mullw itmp0, itmp2, y
         psq_l f6, 0x80(ws), 0, 0
         psq_l f5, 0x40(ws), 0, 0
-        slwi off1, wid, 2
+        slwi off1, itmp2, 2
         ps_add f9, f7, f6
-        add off0, off0, x
+        add itmp0, itmp0, x
         psq_l f4, 0xc0(ws), 0, 0
         ps_sub f3, f7, f6
-        add off1, off0, off1
+        add off1, itmp0, off1
         ps_add f9, f9, bias
-        li itmp0, 0x3
+        li itmp1, 0x3
         ps_add f8, f5, f4
         
-        add out0, base, off0
+        add out0, base, itmp0
         ps_sub f2, f5, f4
         add out1, base, off1
         ps_add f4, f9, f8
-        mtctr itmp0
+        mtctr itmp1
         ps_add f3, f3, bias
     _L8029A0F0:
         psq_l f11, 0x20(ws), 0, 0
         ps_msub f2, f2, cc4, f8
         psq_l f10, 0x60(ws), 0, 0
-        ps_sub f12, f9, f8
+        ps_sub pairValue, f9, f8
         ps_add f1, f3, f2
         psq_l f9, 0xa0(ws), 0, 0
         ps_sub f13, f3, f2
@@ -1079,7 +1081,7 @@ u8 fn_80299D58(THPFileInfo* info)
         ps_madd f9, f9, cc2c6a, f3
         psq_l f4, 0xc0(ws), 0, 0
         ps_sub f9, f9, f8
-        addi off0, off0, 0x2
+        addi itmp0, itmp0, 0x2
         psq_st f2, 0x0(out0), 0, 6
         ps_msub f11, f11, cc2c6s, f3
         ps_add f2, f1, f9
@@ -1090,8 +1092,8 @@ u8 fn_80299D58(THPFileInfo* info)
         ps_add f11, f11, f10
         psq_stu f3, 0x8(out0), 0, 6
         addi off1, off1, 0x2
-        ps_sub f2, f12, f11
-        ps_add f3, f12, f11
+        ps_sub f2, pairValue, f11
+        ps_add f3, pairValue, f11
         psq_stu f2, 0x8(out0), 0, 6
         ps_sub f2, f13, f10
         ps_add f9, f7, f6
@@ -1102,7 +1104,7 @@ u8 fn_80299D58(THPFileInfo* info)
         ps_add f8, f5, f4
         ps_sub f2, f5, f4
         psq_stu f1, 0x8(out1), 0, 6
-        add out0, base, off0
+        add out0, base, itmp0
         ps_add f4, f9, f8
         psq_stu f0, 0x8(out1), 0, 6
         ps_add f3, f3, bias
@@ -1111,7 +1113,7 @@ u8 fn_80299D58(THPFileInfo* info)
         psq_l f11, 0x20(ws), 0, 0
         ps_msub f2, f2, cc4, f8
         psq_l f10, 0x60(ws), 0, 0
-        ps_sub f12, f9, f8
+        ps_sub pairValue, f9, f8
         ps_add f1, f3, f2
         psq_l f9, 0xa0(ws), 0, 0
         ps_sub f13, f3, f2
@@ -1138,9 +1140,9 @@ u8 fn_80299D58(THPFileInfo* info)
         ps_add f3, f13, f10
         ps_add f11, f11, f10
         psq_st f3, 0x10(out0), 0, 6
-        ps_sub f2, f12, f11
+        ps_sub f2, pairValue, f11
         psq_st f1, 0x10(out1), 0, 6
-        ps_add f3, f12, f11
+        ps_add f3, pairValue, f11
         psq_st f2, 0x18(out0), 0, 6
         ps_sub f2, f13, f10
         psq_st f3, 0x0(out1), 0, 6
@@ -1994,4 +1996,5 @@ done:
 }
 #pragma pop
 
-
+/* The handlers above use the external declaration when forming addresses. */
+THPPerfRec THPDec_bss_806A4A40[10];

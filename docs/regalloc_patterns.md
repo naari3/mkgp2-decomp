@@ -650,6 +650,22 @@ peephole-forward sinks an in-place `p += 3` below the `cmplwi`.
 `addi`/`li` ahead of a ready store to the same pointer): try
 `#pragma scheduling off` and write the statements in target order.
 
+### THP inverse DCT, fn_80299D58 (GC/1.2.5, 99.01% to 100%)
+
+The update-form paired-single stores affected both register classes. The GPR
+interference trace for the workspace included r12 when the value operand
+was spelled f12. Giving that packed temporary a C register variable let
+MWCC allocate f12 and removed the fixed r12 neighbour from the workspace.
+The five coefficients then followed declaration order. Sharing three integer
+temporaries across the column and row passes and ordering their declarations
+against the measured graph reproduced all 395 instructions. The existing
+paired-single blocks keep their operations and instruction order.
+
+The performance counter array is 560 bytes at +0x100 in the TU's BSS.
+Defining the array after its users preserves the code generated for the
+external declaration. Defining it immediately after the workspace moves
+address calculations in the three instrumented handlers.
+
 ## 34. One counter reused by many loops in a big switch: give each loop its own variable (jvsio fn_80283154, 11-09)
 
 MWCC does not split a named local into separate webs: `int j` used by ten

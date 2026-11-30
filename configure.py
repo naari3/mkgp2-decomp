@@ -2891,7 +2891,7 @@ config.libs = [
         "cflags": [*cflags_base, "-fp_contract off"],
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "thp/THPDec.c"),
+            Object(Matching, "thp/THPDec.c"),
         ],
     },
     SdkLib(
