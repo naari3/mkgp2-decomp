@@ -3096,3 +3096,16 @@ from the pressed mask. Passing the channel by value and the accumulated mask by
 reference to a per-channel helper leaves the loop index and the mask
 in the caller. MWCC loads the independent zeros directly, which matches
 the remaining three instructions in the 226-instruction function.
+
+### FlowKart panel positions (GC/1.3.2, 90.10% to 100%)
+
+The four text offsets in fn_801D8E28 sum X then Y, but the target copies
+the Y word into the setter's stack argument before copying X. MWCC's normal
+eight-byte struct copy starts both loads before either store. Two ordered
+volatile word transfers in the copy constructor give the target a single
+temporary GPR for both halves. On the host the constructor copies the two
+float members directly. For the first two icon setters, regfix identifies
+the Y loads from the stack arguments as the two values that need named
+locals. Reading each through a volatile reference keeps that assignment
+through propagation and reproduces all nine affected FPR colours. The
+matching-only expressions are marked in the source.

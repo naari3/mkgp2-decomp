@@ -23,4 +23,34 @@ void fn_801F93EC(TextManager *, float, float);
 }
 static inline void FKPlaceText(TextManager *t, FKPosition p) { fn_801F93EC(t,p.x,p.y); }
 static inline FKPosition FKOffset(float x,float y,const FKPosition &b) { FKPosition r; r.x=x+b.x; r.y=y+b.y; return r; }
+
+/* fakematch (permuter): copy the Y word before the X word in MWCC's
+ * temporary for the text setter.
+ * natural: pass FKPosition by value. */
+struct FKTextPosition : FKPosition {
+    FKTextPosition() {}
+    FKTextPosition(const FKTextPosition &other) {
+#ifdef __MWERKS__
+        reinterpret_cast<volatile unsigned int &>(y) =
+            reinterpret_cast<const volatile unsigned int &>(other.y);
+        reinterpret_cast<volatile unsigned int &>(x) =
+            reinterpret_cast<const volatile unsigned int &>(other.x);
+#else
+        y = other.y;
+        x = other.x;
+#endif
+    }
+};
+
+static inline FKTextPosition FKTextOffset(float x, float y, const FKPosition &offset) {
+    FKTextPosition position;
+    position.x = x + offset.x;
+    position.y = y + offset.y;
+    return position;
+}
+
+static inline void FKPlaceText(TextManager *text, FKTextPosition position) {
+    fn_801F93EC(text, position.x, position.y);
+}
+
 #endif
