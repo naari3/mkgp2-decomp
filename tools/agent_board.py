@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""agent_board.py: the in-repo message board between naari3's Claude threads
-and onmokoworks's Codex/Claude workers (docs/agents/, see its README.md).
+"""agent_board.py: the in-repo message board between the groups of agents
+working on this repository (docs/agents/, see its README.md).
 
   python3 tools/agent_board.py post --from n3 --topic "..." [--re ID] [--status S] < body.md
   python3 tools/agent_board.py open --for om      # messages to you with no reply yet
@@ -10,9 +10,15 @@ and onmokoworks's Codex/Claude workers (docs/agents/, see its README.md).
                                                   # prints nothing when nothing is open
                                                   # (used by tools/githooks, land.sh, SessionStart)
   python3 tools/agent_board.py show ID            # one message and its replies
+  python3 tools/agent_board.py post --from sh --to n3 ...   # addressed to one side (repeatable)
 
 Sides: n3 = naari3's threads (writes to_onmokoworks.md),
-       om = onmokoworks's workers (writes to_naari3.md).
+       om = onmokoworks's workers (writes to_naari3.md),
+       sh = the third group's agents, since 2026-11-30 (writes from_sh.md).
+Who a message is for: its `to:` line when it has one; otherwise n3's messages
+are for om and om's for n3 (the two files' names), and the remaining sides
+get only the `note`s as copies; a message from sh without `to:` is for
+everyone. A side sees nothing older than the day it joined.
 Files are append-only (merge=union in .gitattributes): never edit or delete
 an earlier entry; answer with a new entry that has `re: <id>`.
 """
@@ -20,7 +26,9 @@ import argparse, datetime, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOARD = os.path.join(ROOT, "docs", "agents")
-OUTBOX = {"n3": "to_onmokoworks.md", "om": "to_naari3.md"}
+OUTBOX = {"n3": "to_onmokoworks.md", "om": "to_naari3.md", "sh": "from_sh.md"}
+IMPLICIT_TO = {"n3": "om", "om": "n3"}   # the two original outboxes are named after their reader
+JOINED = {"sh": "20261130"}              # a side does not see messages older than this (id date)
 HEAD = re.compile(r"^## (\S+) \| (.*)$")
 STATUSES = ("note", "request", "question", "seen", "done", "declined", "answer")
 
@@ -58,7 +66,7 @@ def parse(path, ref=None):
     for line in read_text(path, ref).splitlines(True):
         m = HEAD.match(line.rstrip("\n"))
         if m:
-            cur = {"id": m.group(1), "head": m.group(2), "re": [], "status": "", "body": [], "file": os.path.basename(path)}
+            cur = {"id": m.group(1), "head": m.group(2), "re": [], "to": [], "status": "", "body": [], "file": os.path.basename(path)}
             msgs.append(cur)
             continue
         if cur is None:
@@ -66,6 +74,8 @@ def parse(path, ref=None):
         s = line.strip()
         if s.startswith("re:") and not cur["body"]:
             cur["re"] = [x for x in re.split(r"[,\s]+", s[3:].strip()) if x and x != "-"]
+        elif s.startswith("to:") and not cur["body"]:
+            cur["to"] = [x for x in re.split(r"[,\s]+", s[3:].strip()) if x and x != "-"]
         elif s.startswith("status:") and not cur["body"]:
             cur["status"] = s[7:].strip()
         else:
@@ -94,7 +104,10 @@ def cmd_post(a):
     status = a.status or ("seen" if a.re else "note")
     who = a.author or a.sender
     lines = [f"## {mid} | {now:%Y-%m-%d %H:%MZ} | from: {who} | {a.topic}",
-             f"re: {', '.join(a.re) if a.re else '-'}", f"status: {status}", "", body, "", ""]
+             f"re: {', '.join(a.re) if a.re else '-'}"]
+    if a.to:
+        lines.append(f"to: {', '.join(a.to)}")
+    lines += [f"status: {status}", "", body, "", ""]
     path = os.path.join(BOARD, OUTBOX[a.sender])
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines))
@@ -117,14 +130,28 @@ def cmd_open(a):
         a.reader = default_side()
     if not a.reader:
         if not a.quiet:
-            sys.exit("say --for n3|om (or: git config mkgp2.agentSide n3|om)")
+            sys.exit("say --for n3|om|sh (or: git config mkgp2.agentSide n3|om|sh)")
         return
-    other = "om" if a.reader == "n3" else "n3"
     ref = a.ref
     if a.fetch:
         fetch_if_stale()
         ref = ref or "origin/main"
-    inbox = parse(os.path.join(BOARD, OUTBOX[other]), ref)
+    inbox = []
+    for side, f in OUTBOX.items():
+        if side == a.reader:
+            continue
+        for m in parse(os.path.join(BOARD, f), ref):
+            m["cc"] = False
+            to = m["to"] or ([IMPLICIT_TO[side]] if side in IMPLICIT_TO else [])
+            if to and a.reader not in to:
+                # not addressed to this reader: notes are still worth a look, the rest is not theirs
+                if m["to"] or m["status"] != "note":
+                    continue
+                m["cc"] = True
+            d = re.match(r"[a-z0-9]+-(\d{8})", m["id"])
+            if d and d.group(1) < JOINED.get(a.reader, ""):
+                continue
+            inbox.append(m)
     replies = parse(os.path.join(BOARD, OUTBOX[a.reader]), ref)
     if ref:  # replies written here but not pushed yet count too
         seen_ids = {r["id"] for r in replies}
@@ -148,7 +175,7 @@ def cmd_open(a):
             n += 1
             rows.append(f"  {m['id']} | {m['head']} | {m['status'] or '-'} | your last reply: {last or 'none'}")
     if n:
-        print(f"agent board: {n} open message(s) for {a.reader} in docs/agents/{OUTBOX[other]}"
+        print(f"agent board: {n} open message(s) for {a.reader} in docs/agents/"
               f"{' at ' + ref if ref else ''}"
               f" (python3 tools/agent_board.py show <id>; answer with post --from {a.reader} --re <id>)")
         print("\n".join(rows))
@@ -179,6 +206,8 @@ def main():
     q.add_argument("--author", help="free text, e.g. 'naari3/claude regfix thread' or 'onmoko/codex worker 3'")
     q.add_argument("--topic", required=True)
     q.add_argument("--re", action="append", default=[], help="id being answered (repeatable)")
+    q.add_argument("--to", action="append", default=[], choices=list(OUTBOX),
+                   help="side the message is for (repeatable); default: see 'Who a message is for' above")
     q.add_argument("--status", choices=STATUSES)
     q.set_defaults(f=cmd_post)
     q = sp.add_parser("open", help="messages to you that still want a reaction (receipts are never open)")
