@@ -1,0 +1,12 @@
+--- a/src/game/dlistutil/fn_80184928.c
++++ b/src/game/dlistutil/fn_80184928.c
+@@ -50,7 +50,8 @@
+ 
+     if (!jobj || !pobj) return 0;
+     if (!out) return 0;
+-    matrix = DListGetMatrix(jobj);
++    DListGetMatrix(jobj);
++    matrix = ((DListJObjMatrixView *)jobj)->matrix;
+     start = pobj->display;
+     p = start;
+     end = start + pobj->n_display * 32;
