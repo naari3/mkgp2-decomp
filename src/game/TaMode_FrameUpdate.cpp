@@ -5,9 +5,12 @@
  * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
  * the vtable through the .data section anchor (target: anchor+0x658).
  * Render is BtMode_RenderFrame (own TU). */
-/* Time-attack scene constructor; native C++ draft, retained NonMatching. */
+#ifdef __MWERKS__
+/* These class names appear in the original RTTI string pool. */
+#define GameModeBase clGameWorld
+#define TaMode clGameTimeAttack
+#endif
 #include "game/TaModeInitPrivate.h"
-struct TaModeRaceTables { RaceParams cups[8][3][2]; };
 
 static inline int CcClass_Get() { return g_ccClass; }
 static inline int KartVariant_Get() { return g_kartVariant; }
@@ -75,6 +78,8 @@ extern const char lbl_80321F54[0x11] = "ta_yi_shortR.bin";
 extern const char lbl_80321F68[0x10] = "ta_yi_longR.bin";
 extern const char lbl_80321F78[0x11] = "ta_dn_shortR.bin";
 extern const char lbl_80321F8C[0x10] = "ta_dn_longR.bin";
+#ifndef __MWERKS__
+/* The console compiler emits these symbols in the RTTI and message pool. */
 extern const char lbl_80321F9C[0x11] = "clGameTimeAttack";
 extern const char lbl_80321FB0[0xC] = "clGameWorld";
 extern const char lbl_80321FBC[0xA] = "OK ghost!";
@@ -93,66 +98,62 @@ extern const char lbl_803220AC[0x11] = "OK TIME setting!";
 extern const char lbl_803220C0[0x1A] = "OK ENEMY Item Model load!";
 extern const char lbl_803220DC[0xF] = "OK effect load";
 extern const char lbl_803220EC[0x32] = "---RACE ----------------------------------------\n";
+#endif
+
 }
 namespace tafu {
-/* Time-attack update, 0x800A2B90..0x800A38F8; retained NonMatching. */
+/* Time-attack update, 0x800A2B90..0x800A38F8. */
 #include "game/TaMode_FrameUpdate_private.h"
 
 
 
 /* Shared BATTLE prefix, followed by the time-attack record tables. */
-struct TaRaceParams { unsigned char laps; float timeLimit, lapBonus; };
-struct TaBattlePrefix { TaRaceParams params[48]; TaRecord records[16]; };
+struct TaBattlePrefix {
+    RaceParams params[8][3][2];
+    TaRecord records[16];
+};
 extern "C" TaBattlePrefix BATTLE = {
     {
-        { 6, 120.0f, 15.0f },
-        { 4, 120.0f, 20.0f },
-        { 6, 120.0f, 15.0f },
-        { 4, 120.0f, 20.0f },
-        { 9, 90.0f, 15.0f },
-        { 6, 90.0f, 20.0f },
-        { 8, 120.0f, 10.0f },
-        { 4, 120.0f, 20.0f },
-        { 8, 120.0f, 10.0f },
-        { 4, 120.0f, 20.0f },
-        { 9, 90.0f, 10.0f },
-        { 6, 90.0f, 20.0f },
-        { 4, 120.0f, 20.0f },
-        { 4, 120.0f, 30.0f },
-        { 4, 120.0f, 20.0f },
-        { 4, 120.0f, 30.0f },
-        { 6, 90.0f, 20.0f },
-        { 5, 90.0f, 30.0f },
-        { 3, 120.0f, 40.0f },
-        { 3, 120.0f, 50.0f },
-        { 3, 120.0f, 40.0f },
-        { 3, 120.0f, 50.0f },
-        { 4, 100.0f, 40.0f },
-        { 4, 100.0f, 50.0f },
-        { 4, 120.0f, 30.0f },
-        { 4, 120.0f, 35.0f },
-        { 4, 120.0f, 30.0f },
-        { 4, 120.0f, 35.0f },
-        { 5, 100.0f, 30.0f },
-        { 5, 100.0f, 35.0f },
-        { 2, 120.0f, 90.0f },
-        { 2, 120.0f, 100.0f },
-        { 2, 120.0f, 90.0f },
-        { 2, 120.0f, 100.0f },
-        { 3, 100.0f, 90.0f },
-        { 3, 100.0f, 100.0f },
-        { 3, 120.0f, 90.0f },
-        { 2, 150.0f, 100.0f },
-        { 3, 120.0f, 90.0f },
-        { 2, 150.0f, 100.0f },
-        { 4, 100.0f, 90.0f },
-        { 3, 150.0f, 100.0f },
-        { 4, 120.0f, 30.0f },
-        { 4, 120.0f, 30.0f },
-        { 4, 120.0f, 30.0f },
-        { 4, 120.0f, 30.0f },
-        { 5, 100.0f, 30.0f },
-        { 5, 100.0f, 30.0f },
+        {
+            { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+            { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+            { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
+        },
+        {
+            { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+            { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+            { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
+        },
+        {
+            { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+            { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+            { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
+        },
+        {
+            { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+            { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+            { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
+        },
+        {
+            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+            { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
+        },
+        {
+            { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+            { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+            { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
+        },
+        {
+            { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+            { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+            { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
+        },
+        {
+            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+            { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
+        },
     },
     {
         { 0, lbl_80321D7C, 7128, 117.0f },
@@ -391,6 +392,13 @@ static inline void HsdRef_Unref(HsdRefObj *o)
 
 
 }
+static inline void ApplyTimeAttackRaceParams() {
+    const RaceParams (*table)[3][2] = tafu::BATTLE.params;
+    g_totalLaps = table[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
+    g_raceTimeRemaining = table[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
+    g_lapBonusTimeDelta = table[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
+}
+
 TaMode::TaMode() {
     float startX, startY;
     HSD_RandSeedPtr = &TaMode_Init_bss_806D13CC;
@@ -406,21 +414,21 @@ TaMode::TaMode() {
     lbl_806D1050 = 0;
     RaceSlot_InitSlot(0, GetDisplayBufferIndex(), character, 1, 0);
     g_finalLapCoinJumpEnabled = 0;
-    ProcessSystemTick(lbl_8032200C);
+    ProcessSystemTick("OK clGame::setting()");
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
     TransitionEffect_GetOrCreate();
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    ProcessSystemTick(lbl_80322024);
+    ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     environment = new EnvironmentMgr;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     TaMode_FrameUpdate_bss_806D13C8 = HSD_LObjLoadDesc(GetCourseDataPtr());
     camera = new RaceCamera ARGS_ORDER((lbl_806D483C, 0x200, lbl_806D4838, 0x200, TaMode_FrameUpdate_bss_806D13C8), (0x200, 0x200, TaMode_FrameUpdate_bss_806D13C8, lbl_806D483C, lbl_806D4838));
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
-    ProcessSystemTick(lbl_80322048);
+    ProcessSystemTick("OK shadow!");
     RankingTable_Init(GetRaceContextPtr());
     SoundDriver_GetOrCreate(0);
     CoinSystem_Init(0, 2);
@@ -432,24 +440,22 @@ TaMode::TaMode() {
     KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[0]), g_playerData);
     if (GetVBlankFlag() && !g_playerData[0x19d]) KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[0]), 0);
     g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[0]);
-    ProcessSystemTick(lbl_80322054);
+    ProcessSystemTick("OK Player car");
     SetPlayerCarObject(g_carObjects[0]);
     {
     float *matrix = CarObject_GetTransformMatrix(g_carObjects[0]);
     TaMode_FrameUpdate_bss_806D13A4 = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], CarObject_GetRenderObj(g_carObjects[0]), matrix + 12, matrix + 13, matrix + 14);
     }
     int cup = g_cupId - 1;
-    int reverse = g_reverseRoundFlag;
-    int cc = g_ccClass;
     int round = g_longRoundFlag;
-    int index = round + cup * 4 + reverse * 2;
-    if (cc == 2) {
+    int index = round + cup * 4 + g_reverseRoundFlag * 2;
+    if (g_ccClass == 2) {
         if (g_playerData[0x48 + index] == 1) TaMode_FrameUpdate_bss_806D13A0 = 1;
         else TaMode_FrameUpdate_bss_806D13A0 = 0;
     }
     TaMode_FrameUpdate_bss_806D1394 = 0;
-    if (cc == 2 && TaMode_FrameUpdate_bss_806D13A0) {
-        const TaGhostSource &ghost = !reverse
+    if (g_ccClass == 2 && TaMode_FrameUpdate_bss_806D13A0) {
+        const TaGhostSource &ghost = !g_reverseRoundFlag
             ? *(const TaGhostSource *)&tafu::taNormalRecords[cup][g_longRoundFlag]
             : *(const TaGhostSource *)&tafu::taReverseRecords[cup][g_longRoundFlag];
         g_taGhostCar = new CarObject ARGS_ORDER((4, ghost.character, startX, startY, GetCourseStartYaw(), 2, 3, 0, -1, 0, 0), (4, ghost.character, 2, 3, 0, -1, 0, 0, startX, startY, GetCourseStartYaw()));
@@ -464,13 +470,13 @@ TaMode::TaMode() {
             ItemEffectBus_OrMask(*(void **)((char *)CarObject_GetRenderObj(g_taGhostCar) + 0x304), 0x8000000000ULL);
         }
     } else { g_taGhostCar = 0; TaMode_FrameUpdate_bss_806D1390 = 0; }
-    ProcessSystemTick(lbl_80322064);
-    lakitu = new LakituStart(lbl_80322070, TaMode_FrameUpdate_bss_806D13A8, lbl_806D4830, lbl_806D4830, lbl_806D4830);
+    ProcessSystemTick("OK ghost!!");
+    lakitu = new LakituStart("jyugemu_start.dat", TaMode_FrameUpdate_bss_806D13A8, lbl_806D4830, lbl_806D4830, lbl_806D4830);
     scene = new Scene3D(*GetKartModelNameEntry(GetKartSlotCharId(TaMode_FrameUpdate_bss_806D13A8), -1));
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(CarObject_GetRenderObj(g_carObjects[0]));
     lapBanner = new FinalLapBanner(CarObject_GetRenderObj(g_carObjects[0]));
-    ProcessSystemTick(lbl_80322084);
+    ProcessSystemTick("OK jugemu & etc!!");
     float cameraX, cameraY;
     Scene3D_GetCameraPos(scene, &cameraX, &cameraY);
     cameraX += lbl_806D4860;
@@ -495,15 +501,13 @@ TaMode::TaMode() {
     HUD_RegisterOverlay(hud, 8, 0);
     HUD_RegisterOverlay(hud, 9, 0);
     HUD_RegisterOverlay(hud, 21, 0);
-    ProcessSystemTick(lbl_80322098);
+    ProcessSystemTick("OK sprite cdisp()");
     g_sceneTransitionTimer = -1;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
     ai = 0;
     flag38 = 0;
-    /* Cups are one-based; one cup contains six (class, round) records. */
-    const RaceParams (*row)[3][2] = (const RaceParams (*)[3][2])&tafu::BATTLE + g_cupId;
     g_bestLapTime = lbl_806D4830;
     g_currentLapTime = lbl_806D4830;
     g_totalRaceTime = lbl_806D4830;
@@ -513,12 +517,10 @@ TaMode::TaMode() {
     g_raceResultCode = -2;
     g_finalLapBannerShown = 0;
     g_lapChangePending = 0;
-    g_totalLaps = row[-1][g_ccClass][g_longRoundFlag].laps;
-    g_raceTimeRemaining = row[-1][g_ccClass][g_longRoundFlag].timeLimit;
-    g_lapBonusTimeDelta = row[-1][g_ccClass][g_longRoundFlag].lapBonus;
+    ApplyTimeAttackRaceParams();
     TaMode_FrameUpdate_data_806CF19C = lbl_806D4834;
     HUD_SetTotalLaps(hud, g_totalLaps);
-    ProcessSystemTick(lbl_803220AC);
+    ProcessSystemTick("OK TIME setting!");
     CourseBgm_Load();
     if (!g_weatherSystem) g_weatherSystem = new WeatherSystem(1);
     TaMode_FrameUpdate_bss_806D13B0 = 0;
@@ -529,7 +531,7 @@ TaMode::TaMode() {
     if (g_taSound) fn_8023E1E4(g_taSound, 0x117, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
-    ProcessSystemTick(lbl_803220C0);
+    ProcessSystemTick("OK ENEMY Item Model load!");
     SetResourceLoadingFlag(1);
     g_raceFrameCounterLo2digits = 0;
     switch (g_cupId) {
@@ -544,14 +546,14 @@ TaMode::TaMode() {
     }
     PreloadEffectResources(9);
     PreloadEffectResources(10);
-    ProcessSystemTick(lbl_803220DC);
+    ProcessSystemTick("OK effect load");
     TaMode_FrameUpdate_bss_806D13B8 = 0;
     long long timestamp = OSGetTime();
     TaMode_FrameUpdate_bss_806D13C0 = (unsigned long)(timestamp >> 32);
     TaMode_FrameUpdate_bss_806D13C4 = (unsigned long)timestamp;
     SetSyncTarget(0x2c);
     PlayStats_IncTaPlay();
-    DebugPrintf(lbl_803220EC);
+    DebugPrintf("---RACE ----------------------------------------\n");
 }
 
 TaMode::~TaMode()
@@ -570,7 +572,7 @@ TaMode::~TaMode()
     MemoryManager_Free(tadtor::TaMode_FrameUpdate_bss_806D1390);
     tadtor::g_taGhostCar = 0;
     tadtor::TaMode_FrameUpdate_bss_806D1390 = 0;
-    tadtor::ProcessSystemTick(::lbl_80321FBC);
+    tadtor::ProcessSystemTick("OK ghost!");
     Tachometer_Destroy();
     fn_80254134(self->hud, 1);
     delete self->camera;
@@ -585,10 +587,10 @@ TaMode::~TaMode()
     if (self->shadow != 0) {
         delete self->shadow;
     }
-    tadtor::ProcessSystemTick(::lbl_80321FC8);
+    tadtor::ProcessSystemTick("camera jugemu shadow free!");
     CourseEnvironment_Dtor(self->environment, 1);
     fn_8023E808(tadtor::g_taSound, 1);
-    tadtor::ProcessSystemTick(::lbl_80321FE4);
+    tadtor::ProcessSystemTick("map free!");
     if (tadtor::TaMode_FrameUpdate_bss_806D13C8 != 0) {
         HsdRef_Unref(tadtor::TaMode_FrameUpdate_bss_806D13C8);
         tadtor::TaMode_FrameUpdate_bss_806D13C8 = 0;
@@ -617,7 +619,7 @@ TaMode::~TaMode()
     lbl_806D109C = 0;
     delete g_courseData;
     g_courseData = 0;
-    tadtor::ProcessSystemTick(::lbl_80321FF0);
+    tadtor::ProcessSystemTick("effect autorun light free!");
     tadtor::SetResourceLoadingFlag(0);
     clRom_PurgeAll();
     tadtor::SetCourseScene3D(0);
@@ -626,6 +628,9 @@ TaMode::~TaMode()
 int TaMode::FrameUpdate()
 {
     using namespace tafu;
+    using tafu::CarObject_GetRenderObj;
+    using tafu::CarObject_GetTransformMatrix;
+    using tafu::fn_8023E1E4;
     RaceScene *self = (RaceScene *)this;
     InputPlayer *pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (tafu::g_sceneTransitionTimer > 0 && --tafu::g_sceneTransitionTimer == 0) {
