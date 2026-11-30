@@ -5433,6 +5433,12 @@
     "__dt__8InfoTextFv": "dtor_800869D0",
     "@181": "jumptable_804F2134"
   },
+  "src/triforce/jvsio.c": {
+    "@464": "jumptable_804F5630",
+    "@463": "jumptable_804F5688",
+    "cmd": "global:jvsio_bss_8067E2A0",
+    "tx": "global:jvsio_bss_80683280"
+  },
   "src/Runtime.PPCEABI.H/MWRTTI.cpp": {
     "@126": "@etb_8001F2A8",
     "@127": "@eti_8002BB5C",

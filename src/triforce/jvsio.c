@@ -346,14 +346,28 @@ static void fn_80282F54(s32 chan, u32 err, OSContext* ctx) {
 }
 
 
+static inline void jvsQueueReplyError(u8 node, u8 commandCode, u8 error, u8 detail) {
+    if (cmd.qwr + 1 != cmd.qrd) {
+        cmd.queue[cmd.qwr].node = node;
+        cmd.queue[cmd.qwr].cmd = commandCode;
+        cmd.queue[cmd.qwr].err = error;
+        cmd.queue[cmd.qwr++].pad = detail;
+    }
+}
+
 /* Decode the SI response and dispatch each JVS reply. */
 void fn_80283154(void) {
     JvsPacket* packet;
+    u8* lengthPtr;
+    u8* statusPtr;
+    int j;
+    int replyIndex;
+    int count;
+    u8 packetLength;
     int command;
     u8 status[16];
-    int i, j, k, pos, count;
-    /* separate counters per loop: one shared j is a single web in the colouring (mwccdbg) */
-    int nameLen, rx1, rx0, idByte, sumIdx;
+    int i, k;
+    int nameLen, rx1, rx0, idByte;
     int bank;
     u8 node, commandIndex;
     u8 sum;
@@ -412,28 +426,36 @@ void fn_80283154(void) {
         case 0xE1: tx.unk116 = tx.packet[i][2]; break;
         default:
             if ((command & 0xE0) != 0x40) break;
-            if (packet->length != 0) { node = command & 0x1F; bank = cmd.cur[node]; }
+            packetLength = packet->length;
+            lengthPtr = &packet->length;
+            if (packetLength != 0) { node = command & 0x1F; bank = cmd.cur[node]; }
             else status[node] = 1;
-            if (packet->length == 0 || packet->payload[1] != 0) break;
+            if (packetLength == 0) break;
+            if (*(statusPtr = &packet->payload[1]) != 0) break;
             count = 0;
-            for (j = 2; j < packet->length; j++) {
-                if (packet->payload[j] == 0xD0) cmd.req[bank][node].response[count++] = packet->payload[++j] + 1;
-                else cmd.req[bank][node].response[count++] = packet->payload[j];
+            for (replyIndex = 2; replyIndex < *lengthPtr; replyIndex++) {
+                u8* payload = &tx.packet[i][2];
+                u8 value = payload[replyIndex];
+                if (value == 0xD0) {
+                    cmd.req[bank][node].response[count++] = payload[++replyIndex] + 1;
+                } else {
+                    cmd.req[bank][node].response[count++] = value;
+                }
             }
-            sum = packet->payload[1];
-            for (j = 0; j < count - 1; j++) sum += cmd.req[bank][node].response[j];
-            if (sum != cmd.req[bank][node].response[j]) status[node] = 4;
+            sum = *statusPtr;
+            for (replyIndex = 0; replyIndex < count - 1; replyIndex++) sum += cmd.req[bank][node].response[replyIndex];
+            if (sum != cmd.req[bank][node].response[replyIndex]) status[node] = 4;
             else status[node] = 5;
             if (status[node] != 5) break;
-            pos = 2;
+            count = 2;
             if (cmd.req[bank][node].response[1] == 1 || cmd.req[bank][node].response[1] == 2) {
-                for (sumIdx = 0; sumIdx < cmd.req[bank][node].n; sumIdx++) {
-                    cmd.req[bank][node].reply[sumIdx] = &cmd.req[bank][node].response[pos];
-                    if (cmd.req[bank][node].rlen[sumIdx] & 0x80) {
-                        while (pos <= cmd.req[bank][node].response[0] && cmd.req[bank][node].response[pos] != 0) pos -= (s8)cmd.req[bank][node].rlen[sumIdx];
-                        pos++;
-                    } else if (cmd.req[bank][node].rlen[pos] != 0 && cmd.req[bank][node].response[pos] == 2) pos++;
-                    else pos += cmd.req[bank][node].rlen[sumIdx];
+                for (replyIndex = 0; replyIndex < cmd.req[bank][node].n; replyIndex++) {
+                    cmd.req[bank][node].reply[replyIndex] = &cmd.req[bank][node].response[count];
+                    if (cmd.req[bank][node].rlen[replyIndex] & 0x80) {
+                        while (count <= cmd.req[bank][node].response[0] && cmd.req[bank][node].response[count] != 0) count -= (s8)cmd.req[bank][node].rlen[replyIndex];
+                        count++;
+                    } else if (cmd.req[bank][node].rlen[count] != 0 && cmd.req[bank][node].response[count] == 2) count++;
+                    else count += cmd.req[bank][node].rlen[replyIndex];
                 }
                 if (node == 0) {
                     if (cmd.req[bank][node].cmd[0] == 0xF1 && cmd.req[bank][node].reply[0][0] == 1) cmd.nodeCount = cmd.unk108;
@@ -449,13 +471,19 @@ void fn_80283154(void) {
                         case 0x21: cmd.node[node].unkB0 = p + 1; break;
                         case 0x22: cmd.node[node].unkB4 = p + 1; break;
                         case 0x23: cmd.node[node].unkB8 = p + 1; break;
-                        case 0x24: cmd.node[node].unkC0 = p + 1; break;
-                        case 0x25: cmd.node[node].unkBC = p[1]; break;
+                        case 0x25: cmd.node[node].unkC0 = p + 1; break;
+                        case 0x24: cmd.node[node].unkBC = p[1]; break;
                         case 0x26: cmd.node[node].unkC4 = p + 1; break;
-                        case 0x10:
-                            out = &cmd.node[node].unk0;
-                            for (j = 1; j < 0x65 && p[j] != 0; j++) *out++ = p[j];
-                            *out = 0; break;
+                        case 0x10: {
+                            int charIndex;
+                            u8* dest;
+                            dest = &cmd.node[node].unk0;
+                            for (charIndex = 1; charIndex < 0x65 && p[charIndex] != 0; charIndex++) {
+                                *dest++ = p[charIndex];
+                            }
+                            *dest = 0;
+                            break;
+                        }
                         case 0x11: cmd.node[node].unkA6 = p[1]; break;
                         case 0x12: cmd.node[node].unkA7 = p[1]; break;
                         case 0x13: cmd.node[node].unkA8 = p[1]; break;
@@ -490,21 +518,9 @@ void fn_80283154(void) {
                         }
                     } else {
                         if (cmd.req[bank][node].response[1] == 1) {
-                            u8 c = cmd.req[bank][node].cmd[commandIndex];
-                            if (cmd.qwr + 1 != cmd.qrd) {
-                                cmd.queue[cmd.qwr].node = node;
-                                cmd.queue[cmd.qwr].cmd = c;
-                                cmd.queue[cmd.qwr].err = 0x20;
-                                cmd.queue[cmd.qwr++].pad = replyStatus;
-                            }
+                            jvsQueueReplyError(node, cmd.req[bank][node].cmd[commandIndex], 0x20, replyStatus);
                         } else {
-                            u8 c = cmd.req[bank][node].cmd[commandIndex];
-                            if (cmd.qwr + 1 != cmd.qrd) {
-                                cmd.queue[cmd.qwr].node = node;
-                                cmd.queue[cmd.qwr].cmd = c;
-                                cmd.queue[cmd.qwr].err = 0x40;
-                                cmd.queue[cmd.qwr++].pad = 0;
-                            }
+                            jvsQueueReplyError(node, cmd.req[bank][node].cmd[commandIndex], 0x40, 0);
                         }
                     }
                 }
@@ -847,8 +863,8 @@ BOOL fn_80285418(void) {
     return FALSE;
 }
 
-static inline BOOL jvsTxHasSpace(u16 length) {
-    return tx.len < 0x7F - length;
+static inline BOOL jvsTxHasSpace(u16 written) {
+    return written < 0x7F - cmd.len;
 }
 
 BOOL fn_802854B0(void) {
@@ -856,7 +872,7 @@ BOOL fn_802854B0(void) {
     int len;
     int start;
     u8 c;
-    if (jvsTxHasSpace(cmd.len)) {
+    if (jvsTxHasSpace(tx.len)) {
         cmd.buf[1] = cmd.len - 1;
         PUT((cmd.buf[0] & 0x1F) | 0x40);
         if (cmd.buf[0] == 0) {

@@ -3011,7 +3011,7 @@ config.libs = [
         "cflags": [*cflags_dolphin, "-DSDK_REVISION=2", "-O2"],
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "triforce/jvsio.c"),
+            Object(Matching, "triforce/jvsio.c"),
             Object(Matching, "triforce/dvdlow_data.c", extra_cflags=["-O4,p", "-inline noauto"]),
             Object(Matching, "triforce/dvdlow.c", extra_cflags=["-O4,p", "-inline noauto"]),
             Object(Matching, "triforce/dvdlow_nm1.c", extra_cflags=["-O4,p", "-inline noauto"]),
@@ -3335,7 +3335,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
         text = text.replace(target, target.replace("mwcc_sjis_extab", "mwcc_sjis_ctor_bridge"), 1)
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
-    for tu in ():
+    for tu in ("triforce/jvsio",):
         target = f"build build\\GNLJ82\\src\\{tu.replace('/', chr(92))}.o: mwcc_sjis "
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/{tu}.o: mwcc_sjis "

@@ -3069,6 +3069,24 @@ The scale is eight bytes per row, so the 32-bit scaled address already drops
 the masked bit. The typed table has two rows and both valid subscripts are
 unchanged. The source marks the redundant mask as a fakematch.
 
+### Triforce JVS reply decoder and transmit buffer (GC/1.2.5n)
+
+In `fn_80283154`, the packet header length serves two purposes. Read the
+byte once for the initial checks and keep its address for the unescape
+loop. The status byte address is first evaluated in the condition and
+reused for the checksum. The unescape, checksum and reply-boundary loops
+share a read index in r6 and an output offset in r7. The device name
+copy has its own index and destination. Passing the failed command byte
+by value to the queue writer puts it in r7 while the queued write index
+uses r8. All 826 instructions match. The second jump table assigns
+command 0x24 to the byte at 0xBC and 0x25 to the pointer at 0xC0.
+
+In `fn_802854B0`, pass the used transmit length to the capacity helper
+and read the command length inside it. Transposing these two roles
+swaps the field-address calculations at offsets 0x0C and 0x14 in the
+emitted function. Both addresses belong to fields of the existing
+structures. All 98 instructions match with the existing section layout.
+
 ### Triforce random range and probability (GC/1.2.5n)
 
 Take bits 16–31 from each of the three successive LCG updates. Pack the
