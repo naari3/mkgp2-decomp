@@ -2988,3 +2988,18 @@ and its charge at +0x3C.
 Hold a pointer to that payload and read its two members. GC/1.3.2 folds
 the payload displacement into the member accesses and keeps the underlying
 owner in r31. The rodata base then takes r30. All 285 instructions match.
+
+### SpriteGroup_CreateOrInit resource load (GC/2.6, 95.65% to 100%)
+
+The target initializes the zero register, loads the resource ID, stores the
+null sprite pointer, then loads the allocation size. With the default
+GC/1.3.2 flags, the ID load follows the store. In GC/2.6 the scheduler trace
+shows a memory dependency from the store to the load. Qualifying the outer
+resource pointer with `__restrict` removes that dependency and puts the load
+in the second issue slot of cycle zero. The store and size setup then issue
+in cycle one. All 92 instruction positions match.
+
+All 75 direct calls in the original DOL pass an r13-relative address as
+the resource pointer. The source callers pass static resource descriptors
+and independent output slots. The same qualifier with GC/1.3.2 or GC/2.0
+still leaves two instructions out of order.
