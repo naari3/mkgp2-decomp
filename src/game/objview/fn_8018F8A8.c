@@ -1,4 +1,9 @@
 #include "game/objview/morph18f_private.h"
+#ifdef __MWERKS__
+#include "libc/stdint.h"
+#else
+#include <stdint.h>
+#endif
 extern int lbl_806D9488,lbl_806D948C;
 extern MorphHandle *lbl_806DCF58,*lbl_806DCF5C;
 MorphNode *fn_8018F8A8(MorphNode *n,void *a,void *b) {
@@ -21,7 +26,12 @@ MorphNode *fn_8018F8A8(MorphNode *n,void *a,void *b) {
         n->count=fn_8018387C(handles[0]);
         if (n->count<=0) goto fail;
         if (n->count!=fn_8018387C(handles[1])) goto fail;
-        h=handles; sz=sizes; cur=n;
+        h=handles;
+        sz=sizes;
+        /* fakematch (permuter): OR has the same scheduling rank as the
+         * two stack addresses. Identical operands encode a register move.
+         * natural: cur=n; */
+        cur=(MorphNode *)((uintptr_t)n | (uintptr_t)(void *)n);
         for (i=0;i<2;i++,h++,cur=(MorphNode *)((char *)cur+4),sz++) {
             cur->original[0]=(*h)->attrs;
             for (j=0;(attr=cur->original[0][j].attr)!=255;j++) {

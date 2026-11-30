@@ -3074,3 +3074,14 @@ store and the derived vtable store. A const reference to a mutable extern
 does not have this effect. With the increment in the member assignment,
 the base vtable store uses the incoming r3 and all 194 instructions match.
 Keeping the increment in an earlier local still changes 19 instructions.
+
+### MorphNode loop cursor (GC/1.3.2, 99.05% to 100%)
+
+At +0x100 the target sets up the handles and sizes pointers with two
+stack-relative adds, then copies the node pointer. All three instructions
+are independent and have equal height. Pre-allocation scheduling ranks
+MR at 0, ADDI and OR at 2. A direct pointer assignment moves first.
+OR-ing the pointer with its equal value through void* gives both inputs
+the same register. PPC encodes this OR exactly as MR, while its priority
+leaves the two address calculations first. The source marks the pointer
+expression as a fakematch. All 211 instructions match.
