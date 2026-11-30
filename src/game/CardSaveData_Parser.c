@@ -313,6 +313,12 @@ extern const char lbl_806D34A8[3];
 extern const char lbl_806D34AC[2];
 extern const char lbl_806D3440[8];
 
+/* fakematch: unroll each complete 16-byte block in the frontend and
+ * leave the scalar remainder intact in the PPC backend.
+ * natural: sum the 0x45 bytes in a single loop. */
+#pragma push
+#pragma ppc_unroll_factor_limit 1
+#pragma opt_unroll_count 16
 int Card_VerifyChecksum(void *unused, u8 *raw)
 {
     u8 pack[0x18];
@@ -328,10 +334,17 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
     sum = 0;
     bitpack_read_field_by_name(pack, lbl_80317108, &checksum, 0);
     bitpack_write_field(pack, 0, lbl_80317108, 0);
-    for (i = 0; i < 0x45; i++) sum += *raw++;
+    for (i = 0; i < (0x45 & ~15); i += 16) {
+        int k;
+        for (k = 0; k < 16; k++) {
+            sum += *raw++;
+        }
+    }
+    for (; i < 0x45; ++i) {
+        sum += *raw++;
+    }
     bitpack_write_field(pack, checksum, lbl_80317108, 0);
-    sum &= 0xFF;
-    DebugPrintf(lbl_80317558, sum, checksum);
+    DebugPrintf(lbl_80317558, sum &= 0xFF, checksum);
     if (sum != checksum) {
         DebugPrintf(lbl_80317574);
         return -1;
@@ -350,4 +363,5 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
     DebugPrintf(lbl_80317594, version);
     return version;
 }
+#pragma pop
 #pragma use_lmw_stmw reset

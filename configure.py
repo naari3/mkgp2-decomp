@@ -1303,7 +1303,7 @@ config.libs = [
             Object(Matching, "game/CardTaskPrintJob_InitStateVector.c"),
             Object(Matching, "game/CardPrinterChecker_Draw.c", extab_padding=b""),
             Object(Matching, "game/CardRW_GetSubState.c"),
-            Object(NonMatching, "game/CardSaveData_Parser.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/CardSaveData_Parser.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CardUnpackLegacy.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/InputCmdLifetime.cpp", extab_padding=b"\xc6\x02", extra_cflags=["-Cpp_exceptions on"]),
             Object(NonMatching, "game/NameCheck_CardName.c", extra_cflags=["-Cpp_exceptions on"]),

@@ -2916,3 +2916,22 @@ are virtual registers and one is the named common result, so
 `InterferenceGraph.c:coalescenodes` keeps the copy. At the exit the
 common result coalesces with r3. The trace reports no interference for
 either pair. Returning the sum directly removes the first move.
+
+### Card_VerifyChecksum checksum loop (96.49% to 100%)
+
+The plain 69-byte loop leaves eight distinct byte-load temporaries in the
+16-byte PPC loop. Its input parameter has 30 interference neighbours and
+takes r30 before the sum. A local cursor fixes the colours but introduces
+an extra copy before the loop. Lowering the frontend unroll count to four
+gives the target r29 cursor and r30 sum but processes only four bytes at a
+time. To keep the colours and reproduce all 141 instructions, explicitly
+separate complete 16-byte groups from the scalar remainder. Fully unroll
+the inner loop in the frontend and prevent a second backend unroll of
+the remainder. Mask the sum in its first printf argument so the masked
+value stays in r30 through the comparison. The unroll controls are marked
+as a fakematch in the source.
+
+The merged parser also owns the card tables and field-name pool. Its 63
+cross-unit rodata references need the original external names when the
+three functions link from source. The per-TU rename map exports the local
+objects with matching section offsets and sizes.
