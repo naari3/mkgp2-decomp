@@ -2605,6 +2605,18 @@ object to one reused block-local pointer before each call. Rule
 `inline-this-via-reused-named-local`.
 
 
+### NameCheck_ScanBannedWords and the two opening-delimiter searches
+
+The far rodata anchor is live across all three searches for a delimiter.
+Passing both opening-delimiter searches through the existing typed
+`find_code` inline gives each call result its own frontend temporary.
+Both temporaries coalesce away. In the allocator dump the permanent-neighbour
+count rises from 24 to 26 for the far anchor and from 25 to 27 for the
+banned-word table. The anchor now survives the second simplify sweep and
+is coloured before the table in the third. It takes r31 and the table takes
+r30. Wrapping either opening search alone produces the previous object.
+With both calls wrapped, all 1,834 instructions match.
+
 ## 94. Three small levers from TimeAttackResult's ctor (fn_8021C070, 96.27 -> 100, 11-10)
 
 1. **`li rA,0; mr rB,rA` at a loop entry (ours `li; li`)**: rB is the

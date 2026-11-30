@@ -3444,11 +3444,11 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         if ((int)group >= 11) { boundary_set = lower; boundary_count = 26; }
         else if ((int)group >= 10) { boundary_set = upper; boundary_count = 26; }
         else if ((int)group >= 5) { boundary_set = hiragana; boundary_count = 81; }
-        next = (NameCode *)NAMECODE_STRSTR(buf, NameCheck_ScanBannedWords_data_8040E450[group].open);
+        next = find_code(buf, NameCheck_ScanBannedWords_data_8040E450[group].open);
         open = next;
         if (next) {
             while (next) {
-                next = (NameCode *)NAMECODE_STRSTR(open + 1, NameCheck_ScanBannedWords_data_8040E450[group].open);
+                next = find_code(open + 1, NameCheck_ScanBannedWords_data_8040E450[group].open);
                 if (next) open = next;
             }
             DebugPrintf(sMsgHead);
