@@ -1,0 +1,22 @@
+--- a/src/game/JvsInputPoll.c
++++ b/src/game/JvsInputPoll.c
+@@ -47,12 +47,15 @@
+     playerIndex = 0;
+     analogIndex = 0;
+     counterIndex = 0;
+-    g_jvsPlayerButtons[PREVIOUS] = g_jvsPlayerButtons[CURRENT];
++    {
++        int player;
++        for (player = 0; player < 4; ++player) {
++            g_jvsPlayerButtons[player * PLAYER_STRIDE + PREVIOUS] =
++                g_jvsPlayerButtons[player * PLAYER_STRIDE + CURRENT];
++        }
++    }
+     operatorEdges = g_jvsOperatorBits;
+     operatorEdges[PREVIOUS] = operatorEdges[CURRENT];
+-    g_jvsPlayerButtons[PLAYER_STRIDE + PREVIOUS] = g_jvsPlayerButtons[PLAYER_STRIDE + CURRENT];
+-    g_jvsPlayerButtons[2 * PLAYER_STRIDE + PREVIOUS] = g_jvsPlayerButtons[2 * PLAYER_STRIDE + CURRENT];
+-    g_jvsPlayerButtons[3 * PLAYER_STRIDE + PREVIOUS] = g_jvsPlayerButtons[3 * PLAYER_STRIDE + CURRENT];
+     operatorBits = (unsigned char)~operatorBits << 8;
+     node = fn_8028B0B4();
+     for (;;) {
