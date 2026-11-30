@@ -2585,7 +2585,7 @@ Also: float arguments in the wrong load order from `extern const float`
 (`lfs f5` before `lfs f1`): literals (see 83), `postprocess_sdata2.py` renames
 them.
 
-## 95. Two saved parameters swapped: advance the index through a `long` local, read the base through an inline getter (fn_80243074, 36 -> 14 diff lines, not matched yet, 11-10)
+## 95. Two saved parameters swapped: advance the index through a `long` local, read the base through an inline getter (fn_80243074, 36 -> 14 diff lines, 11-10)
 
 **Symptom:** `index` (r4) and `position` (r5) are both kept across calls and
 land in r28/r29 instead of r29/r28. Parameters are numbered in declaration
@@ -2846,3 +2846,17 @@ order, writes them into the destination and reuses those same arguments for
 the three multiplies. This preserves field-store order while keeping all
 three inputs live. Scaling the destination fields in place changed 15 of the
 428 instruction positions. The helper is marked as a fakematch.
+
+### fn_80243074 projection copy (GC/1.3.2, 99.85% to 100%)
+
+After the index fix in section 95, seven of the 252 instruction positions
+still differed. The target loads `end.y`, `end.x`, `end.z` into f6, f5, f7
+and stores the unscaled copy in x, y, z order. The copy constructor followed
+by in-place scaling loads x first and swaps the registers for y and z.
+
+A four-argument `RivalVector` constructor initializes the fields from x, y,
+z and reuses the same by-value arguments for the multiplies. This preserves
+the unscaled stores and gives the target load order and registers. Using
+the initialized fields for those multiplies reproduces all seven differences.
+Initializing the fields directly with the scaled products drops three
+instructions. These comparisons use the TU's actual GC/1.3.2 compiler.

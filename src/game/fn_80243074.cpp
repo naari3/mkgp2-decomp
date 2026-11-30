@@ -22,9 +22,16 @@ struct RivalVector {
     float x,y,z;
     RivalVector(float a, float b, float c) : x(a), y(b), z(c) {}
     RivalVector(const RivalVector &v) : x(v.x), y(v.y), z(v.z) {}
+    /* fakematch (projection copy): keeping the inputs live through the copy
+     * gives GC/1.3.2 the target load order and FPRs for the scaled vector.
+     * natural: copy end, then scale its components in place. */
+    RivalVector(float a, float b, float c, float scale) : x(a), y(b), z(c) {
+        x = a * scale;
+        y = b * scale;
+        z = c * scale;
+    }
     ~RivalVector() {}
     void Sub(const RivalVector &v) { x -= v.x; y -= v.y; z -= v.z; }
-    void Scale(float v) { x *= v; y *= v; z *= v; }
     float Length() const { float xx=x*x; float yy=y*y; float zz=z*z; float xy=xx+yy; return Root(zz+xy); }
     float Dot(const RivalVector &v) const { float xx=x*v.x; float yy=y*v.y; float zz=z*v.z; float xy=xx+yy; return zz+xy; }
 };
@@ -61,8 +68,7 @@ extern "C" float fn_80243074(RivalMarkerHud *self, int index, const RivalPositio
     point.Sub(start);
     RivalVector offset(point);
     float amount = point.Dot(end) / (end.Length() * end.Length());
-    RivalVector projection(end);
-    projection.Scale(amount);
+    RivalVector projection(end.x, end.y, end.z, amount);
     offset.Sub(projection);
     float distance = offset.Length();
     if (side < 0.0f) distance = -distance;
