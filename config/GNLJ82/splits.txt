@@ -13112,9 +13112,9 @@ sysdolphin/baselib/lobj_nm1.c:
 	.text       start:0x802C40A4 end:0x802C6430
 	.rodata     start:0x803F2BB8 end:0x803F2BD0
 	.data       start:0x804FC368 end:0x804FC4C8
-	.bss        start:0x806CD080 end:0x806CD0A8
+	.bss        start:0x806CD080 end:0x806CD0A4
 	.sdata      start:0x806D0D20 end:0x806D0D48
-	.sbss       start:0x806D2160 end:0x806D2180
+	.sbss       start:0x806D2160 end:0x806D217C
 
 sysdolphin/baselib/cobj.c:
 	.text       start:0x802C6430 end:0x802C8B48

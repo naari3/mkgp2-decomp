@@ -219,7 +219,7 @@ static inline int LObjNormalizeInit(Vec3* src, Vec3* dst)
     return LObjNormalizeNoCheck(src, dst);
 }
 
-static inline HSD_LObj* LObjGetActiveByIndex(s32 idx)
+static inline HSD_LObj* LObjGetActiveByIndex(int idx)
 {
     if (0 <= idx && idx < MAX_GXLIGHT - 1) {
         return active_lights[idx];
@@ -236,7 +236,7 @@ static inline HSD_LObj* LObjGetActiveByID(GXLightID id)
     return NULL;
 }
 
-static inline s32 LObjGetNbActive(void)
+static inline int LObjGetNbActive(void)
 {
     return nb_active_lights;
 }
@@ -246,7 +246,7 @@ static inline s32 LObjGetNbActive(void)
 void HSD_LObjSetupSpecularInit(Mtx pmtx)
 {
     HSD_LObj* lobj;
-    s32 num;
+    int num;
     int i;
     Vec3 cdir;
     Vec3 jpos;
@@ -483,6 +483,11 @@ static inline void LObjSetup(HSD_LObj* lobj, GXColor color, f32 shininess)
     }
 }
 
+static inline MtxPtr LObjGetViewMtx(HSD_CObj* cobj)
+{
+    return cobj->view_mtx;
+}
+
 void HSD_LObjSetupInit(HSD_CObj* cobj)
 {
     MtxPtr vmtx;
@@ -494,7 +499,7 @@ void HSD_LObjSetupInit(HSD_CObj* cobj)
     lightmask_specular = GX_LIGHT_NULL;
     lightmask_attnfunc = GX_LIGHT_NULL;
     lightmask_alpha = GX_LIGHT_NULL;
-    vmtx = cobj->view_mtx;
+    vmtx = LObjGetViewMtx(cobj);
     for (i = 0; i < MAX_GXLIGHT; i++) {
         active_lights[i] = NULL;
     }
@@ -553,7 +558,7 @@ void HSD_LObjSetupInit(HSD_CObj* cobj)
         }
     }
 
-    num = nb_active_lights;
+    num = HSD_LObjGetNbActive();
     for (i = 0; idx < MAX_GXLIGHT - 1 && i < num; i++) {
         HSD_LObj* lobj = LObjGetActiveByIndex(i);
         if (lobj != NULL && (lobj->flags & LOBJ_SPECULAR) &&
@@ -562,13 +567,10 @@ void HSD_LObjSetupInit(HSD_CObj* cobj)
         }
     }
 
-    {
-        int j;
-        for (j = 0; j < num; j++) {
-            HSD_LObj* lobj = LObjGetActiveByIndex(j);
-            if (lobj != NULL) {
-                LObjSetup(lobj, lobj->color, lobj->shininess);
-            }
+    for (i = 0; i < num; i++) {
+        HSD_LObj* lobj = LObjGetActiveByIndex(i);
+        if (lobj != NULL) {
+            LObjSetup(lobj, lobj->color, lobj->shininess);
         }
     }
 }
