@@ -2860,3 +2860,17 @@ the unscaled stores and gives the target load order and registers. Using
 the initialized fields for those multiplies reproduces all seven differences.
 Initializing the fields directly with the scaled products drops three
 instructions. These comparisons use the TU's actual GC/1.3.2 compiler.
+
+## 103. A zero before a small-data address (PCBComm_Process, GC/1.3.2)
+
+The target loads zero into r8 before materializing the phase-table address
+in r29. Initializing the pointer before a four-entry loop reverses those
+two instructions. Peel slot zero, initialize the pointer in the destination
+of its first zero store, then start the remaining loop at one. MWCC unrolls
+the other three iterations. Computing the pointer separately or passing the
+first destination to an inline setter brings back the original difference.
+
+Keep the inline that copies the scene and role beside the other helpers
+above `DrawLinkErrorOverlay`. Defining it just before `PCBComm_Process`
+flushes the pending weak destructor `dtor_800869D0` early. All 53 function
+bodies still match in objdiff, but the DOL then differs in text and EH tables.

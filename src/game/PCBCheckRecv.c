@@ -2338,6 +2338,13 @@ static inline void ResetScratch(Slot *slot, int index) {
     }
 }
 
+static inline void CopySyncHeader(Sync *sync, const Slot *slots, int index)
+{
+    sync->scenes[index] = PCB_HDR_SCENE(slots[index].header.word);
+    sync->roles[index] = slots[index].header.bytes.role.role;
+}
+
+
 static inline void CopyHostSnapshot(u8 *snapshots, int next) {
     u8 *src = snapshots;
     u8 *dst = src;
@@ -2541,10 +2548,12 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
         if (g_pcbSyncReady != 0) {
             slots = g_slots;
             sync = &g_pcbSyncTable;
-            phases = g_pcbSyncPhasePerPcb;
-            for (i = 0; i < 4; ++i) {
-                sync->scenes[i] = PCB_HDR_SCENE(slots[i].header.word);
-                sync->roles[i] = slots[i].header.bytes.role.role;
+            CopySyncHeader(sync, slots, 0);
+            /* fakematch (schedule): materialize zero before the phase-table address.
+             * natural: initialize phases once and loop from slot zero. */
+            *(phases = g_pcbSyncPhasePerPcb) = 0;
+            for (i = 1; i < 4; ++i) {
+                CopySyncHeader(sync, slots, i);
                 phases[i] = 0;
             }
             PCBComm_UpdateSyncPhase1();
