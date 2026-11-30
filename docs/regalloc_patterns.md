@@ -2357,6 +2357,17 @@ cannot spell in this C TU. Other levers of the same function:
 Sign: instruction count 3 short in a vector block and the target has two
 `lfs` runs from the same stack slots.
 
+### Testing the flag byte for zero (PhysicsState_KartCollisionCheck, GC/1.3.2)
+
+The immunity test returns early when the bit is set. Its target branches over
+an unconditional branch, writes 1 to r5, and tests the low byte with
+`clrlwi.`. The zero already in r5 for the 64-bit mask serves as the false
+result. An inline byte-returning helper followed by `== 1` got the branch
+pair and r5, but added a comparison with 1. An ordinary truth test folded
+the whole byte result into a single branch on the mask. Switching on the
+helper result (`case 0: break`, `default: return 1`) retains the branch
+pair and emits the low-byte test. All 344 instructions match.
+
 ## 88. Named locals must be coloured in the middle of an inline's temporaries: the surrounding code belongs to the same inline (fn_8019C6B4, 99.79 -> 100, 11-10)
 
 Symptom (regfix diag / `tools/mwtrace.py`): the target equals our interference
