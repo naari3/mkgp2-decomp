@@ -3017,6 +3017,17 @@ The scale is eight bytes per row, so the 32-bit scaled address already drops
 the masked bit. The typed table has two rows and both valid subscripts are
 unchanged. The source marks the redundant mask as a fakematch.
 
+### Backup record read mode (GC/1.3.2, 97.46% to 100%)
+
+In `BackupReadRecord`, read `(e->cfg.flags >> 4) & 1` into a named
+mode after selecting the device and before rounding up the record size.
+If the mode first appears as the second call argument, the buffer address
+takes r4 and delays the mode extraction until just before the call. The
+earlier assignment gives the buffer's high half r5 and the two successive
+record-size additions r4 and r6. That removes the dependency on r4 and
+restores the target schedule. Reading the record address early as well
+changes the schedule again. All 167 instructions and relocations match.
+
 ### RankLog bilingual title lookup (GC/1.3.2)
 
 The 187 title records start at 0x803260B8. The table and diagnostic

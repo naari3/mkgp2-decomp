@@ -8,8 +8,10 @@ static inline u16 ChecksumFrom(u8* p, u16 sum, u32 n) {
     return sum;
 }
 
-#pragma opt_common_subs off
+/* fakematch (compiler setting): keep the same common-subexpression setting
+ * as BackupWriteRecord. natural: build both record operations with that flag. */
 #pragma push
+#pragma opt_common_subs off
 s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     u8* buffer;
     BOOL* valid;
@@ -19,6 +21,7 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     u32 i;
     u32 size;
     u32 recSize;
+    u32 mode;
     const BackupInfo* info;
     BOOL ok[2];
     s32 k;
@@ -30,8 +33,9 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     }
     size = (e->cfg.size + 3) & ~3;
     info = &lbl_806DC918[chan];
+    mode = (e->cfg.flags >> 4) & 1;
     recSize = (size + 0xC + info->align - 1) & -info->align;
-    if (fn_8028812C(chan, (e->cfg.flags >> 4) & 1, e->addr, ambackup_nm1_bss_806835E0,
+    if (fn_8028812C(chan, mode, e->addr, ambackup_nm1_bss_806835E0,
                       (e->cfg.flags & 2) ? recSize * 2 : recSize)) {
         return 1;
     }
@@ -82,5 +86,3 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     return !ok[0];
 }
 #pragma pop
-
-#pragma opt_common_subs reset
