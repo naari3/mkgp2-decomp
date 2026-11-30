@@ -1,21 +1,28 @@
 #include <triforce/amsrv_private.h>
 
-/* opt_common_subs off and the spelled-out reply header take this from 62 to
- * 16 diff lines; the result/arg[0] loads still swap r5/r6. */
+/* fakematch (compiler setting): match the common-subexpression setting of the
+ * paired read handler. natural: apply the setting to both in their original TU. */
+#pragma push
 #pragma opt_common_subs off
+static inline u32* PacketWordAddress(const NetPacket* req, u32 base) {
+    return (u32*)((base + BSWAP32(req->result)) & ~3U);
+}
+
+static inline void StoreSwappedWord(u32* dest, u32 value) {
+    *dest = BSWAP32(value);
+}
+
 s32 fn_80291134(u8 ch) {
     NetPacket* req = fn_8028CF1C(ch);
     NetPacket* rsp = fn_8028CE34(ch);
     u32* base = fn_8028D6B0();
-    u32 addr = base[1] + BSWAP32(req->result);
-    u32* p = (u32*)(addr & ~3);
+    u32* p;
+    int i;
 
-    p[0] = BSWAP32(req->arg[0]);
-    p[1] = BSWAP32(req->arg[1]);
-    p[2] = BSWAP32(req->arg[2]);
-    p[3] = BSWAP32(req->arg[3]);
-    p[4] = BSWAP32(req->arg[4]);
-    p[5] = BSWAP32(req->arg[5]);
+    StoreSwappedWord(p = PacketWordAddress(req, base[1]), req->arg[0]);
+    for (i = 1; i < 6; ++i) {
+        p[i] = BSWAP32(req->arg[i]);
+    }
     {
         u32 fl;
         rsp->id = req->id;
@@ -27,4 +34,4 @@ s32 fn_80291134(u8 ch) {
     return 1;
 }
 
-#pragma opt_common_subs reset
+#pragma pop

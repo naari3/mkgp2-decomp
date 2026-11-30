@@ -3118,3 +3118,14 @@ ahead of the sprite stores. GC/1.3.2 leaves both loads late. GC/2.6
 with a restricted entry pointer also loses that read-only alias set. The
 remaining four FPR operands match when the second icon's Y coordinate is
 read into a named local. All 368 instructions match.
+
+### AM service word conversion (GC/1.3.2, 98.97% to 100%)
+
+In fn_80291134, assigning the destination before converting the first word
+colours the argument load before the address computation. Assigning the
+destination inside the first store expression colours the argument load
+correctly but creates its rotate temporary too early. Passing the unconverted
+word to an inline store keeps that load in r6 and creates the rotate after
+the address addition. The address helper adds the base to the swapped offset
+in that order; reversing them changes the operand fields in the one remaining
+ADD. A loop for the five subsequent words unrolls to the original sequence.
