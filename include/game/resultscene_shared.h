@@ -435,9 +435,6 @@ struct CoinPopupDetail {
 };
 
 
-struct ResultText {
-    ~ResultText() {}
-};
 
 extern "C" {
 extern ItemMsgWnd *lbl_806D1A88;
@@ -466,8 +463,8 @@ struct ResultMid : ResultTop {
 
 struct ResultSub : ResultMid {
     ResultSub(int a, int b);
-    virtual ~ResultSub();
     virtual void Destroy();
+    virtual ~ResultSub();
     virtual void Update();
     virtual void Draw();
     int mode;
@@ -490,15 +487,6 @@ struct ResultSub : ResultMid {
     float alpha;
 };
 
-struct ResultScreenObj : ResultMid {
-    virtual ~ResultScreenObj();
-    char pad10[0x3c - 0x10];
-    void *sprite;
-    ResultText *texts[2];
-    void *anims[3];
-    CoinPrompt *prompt;
-    CoinPopupDetail *detail;
-};
 
 
 
@@ -551,21 +539,10 @@ struct ResultSceneA : SceneBase {
         started = 0;
         sub = new ResultSub(0, 0);
     }
-    virtual ~ResultSceneA() {
-        if (sub) sub->Destroy();
-    }
-    virtual void Destroy() { delete this; }
-    virtual void Update() {
-        if (!started) started = 1;
-        sub->Update();
-        if (sub->state == 99) done = 1;
-    }
-    virtual void Draw() {
-        if (started) {
-            sub->Draw();
-            HSD_StateInvalidate(-1);
-        }
-    }
+    virtual ~ResultSceneA();
+    virtual void Destroy();
+    virtual void Update();
+    virtual void Draw();
     unsigned char started;
     ResultSub *sub;
 };
@@ -1017,10 +994,23 @@ static inline bool RSInput_Pressed(PopupInputState *in) {
     return in->x18 == 1;
 }
 
+static inline void *RSDetail_GetLabel(CoinPopupDetail *d, int index) {
+    return *fn_80146000(&d->bufs, index);
+}
+
 static inline void RSDetail_Layout(CoinPopupDetail *d) {
     PopupSprite_SetPos(POPUP_SPR(d, 0), d->ax, d->ay);
     PopupSprite_SetPos(POPUP_SPR(d, 1), d->bx, d->by);
-    fn_801F93EC(*fn_80146000(&d->bufs, 0), d->ax + d->offs[0][0], d->ay + d->offs[0][1]);
+    {
+        void *label = RSDetail_GetLabel(d, 0);
+        /* fakematch (hand): the first text slot returns its handle in a temporary.
+         * Preserve the four coordinate reads before either addition. */
+        float x = (const volatile float &)d->ax;
+        float dx = (const volatile float &)d->offs[0][0];
+        float y = (const volatile float &)d->ay;
+        float dy = (const volatile float &)d->offs[0][1];
+        fn_801F93EC(label, x + dx, y + dy);
+    }
     fn_801F93EC(*fn_80146000(&d->bufs, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
     fn_801F93EC(*fn_80146000(&d->bufs, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
     fn_801F93EC(*fn_80146000(&d->bufs, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
@@ -1065,10 +1055,6 @@ static inline void RSSub_DeletePrompt(ResultSub *s) {
         s->prompt = 0;
     }
 }
-
-/* ResultSub::Update (vtable slot of resultscene_nm1_data_80490A90). NonMatching: only the
- * input pointer (r29) and the ItemMsgWnd singleton temp (r30) are swapped. */
-void result_screen_update(ResultSub *s) ;
 
 void fn_80161888(Obj80161888 *o) ;
 

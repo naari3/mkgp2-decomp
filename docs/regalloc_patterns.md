@@ -2631,6 +2631,16 @@ pointer receives r29. Moving the counter update ahead of the byte store
 also gives these registers but changes the observable access order.
 All 71 instructions match with the original access order.
 
+### Result-screen input and the message window
+
+In ResultSub::Update, returning the first text handle from the label-slot
+accessor creates one argument copy for each of the two detail layouts.
+Both copies coalesce into r3. The exception-cleanup pointer for the message
+window has 27 permanent neighbours instead of 25, and takes r30 before the
+input pointer takes r29. Loading X, its offset, Y and its offset before
+adding either pair gives the four inputs f3, f1, f2 and f0. This matches
+both layout calls and all 620 instructions in the update.
+
 ## 94. Three small levers from TimeAttackResult's ctor (fn_8021C070, 96.27 -> 100, 11-10)
 
 1. **`li rA,0; mr rB,rA` at a loop entry (ours `li; li`)**: rB is the

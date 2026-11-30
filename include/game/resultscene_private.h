@@ -18,6 +18,7 @@ struct ResultPopupText {
     int mode;
     float advance;
     ResultPopupText();
+    ~ResultPopupText() {}
 };
 
 struct ResultInner;
