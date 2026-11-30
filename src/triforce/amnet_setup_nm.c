@@ -83,10 +83,16 @@ static inline u16 ReadDeviceHalfImpl(u32 addr) {
 
 static inline u32 ReadDeviceWordImpl(u32 addr) {
     u8 raw[0x40];
-    void* buf = ALIGN32(raw);
+    /* fakematch (hand): natural code is ALIGN32(raw). Keeping the cache-line
+     * index until the multiply restores the cache-invalidate argument order. */
+    void* buf = (void*)(((size_t)&raw[31] >> 5) * 32u);
     u32 v;
     DevRead(addr, buf, 0x20);
-    return BSWAP32(*(u32*)buf);
+    /* fakematch (hand): natural code is BSWAP32(v). Mask each byte before
+     * shifting so the device kind and the memset arguments use the original GPRs. */
+    v = *(u32*)buf;
+    return ((v & 0xffu) << 24) | ((v & 0xff00u) << 8) |
+           ((v & 0xff0000u) >> 8) | (v >> 24);
 }
 
 static inline void ReadDeviceInfo(u32 addr, void* info) {
@@ -181,7 +187,9 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
         }
         base = BSWAP16(hdr[1]);
         base <<= 16;
-        base |= BSWAP16(hdr[0]);
+        /* fakematch (hand): natural code is BSWAP16(hdr[0]). Narrowing each
+         * shifted part keeps hdr[0] in r4 until both bytes have been merged. */
+        base |= (u8)((u32)hdr[0] >> 8) | (u16)(hdr[0] << 8);
         amnet_nm3_bss_80699140.hwFlags = ReadDeviceHalf(0x80000000);
         if (amnet_nm3_bss_80699140.hwFlags & 0x100) {
             amnet_nm3_bss_80699140.prio = 0;

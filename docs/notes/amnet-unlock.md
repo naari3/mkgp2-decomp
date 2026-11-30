@@ -68,3 +68,17 @@ c23_u30: natural D8CC98.851265 ->99.253716%,4572B/frame660, owned rodata/sdata2 
 Source: Codex worker c23_u49_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
 c23_u49: OWN-SELF BSS pool already defined/owned; all 14 functions present. Corrected amnet_nm3_bss_80699140 size E0->D8 and amnet_nm3 .bss end 80699220->80699218, excluding eight-byte trailing target tail rather than adding filler. BSS99.51591->100; data/sbss100; all function scores unchanged (C1B898.37079/C64499.69512/CB6496.54929). Trace increment-at-seq/direct-slot96.08614/99.481705 regresses; named ChannelDevice result invariant; handler mask invariant, invoke helper97.789635, for-carried array98.73476, byte index99.527435; output local invariant96.54929. All source probes reverted. Existing pooled-BSS split constraints still prevent safe B rescue. Full coordinator build exit0 exact DOL SHA1, fallback retained, native0. The old eight-byte owned-BSS mismatch is now resolved without a source padding object.
+
+## Device setup packet byte order
+
+In fn_8028D8CC, GC/1.3.2 and the traced GC/2.6 produce the same 1,143 instructions.
+Three blocks account for the difference from the 99.253716% source. In the GCAM
+header, narrow the low half's shifted parts to byte and halfword before the OR.
+The load then occupies r4 until both bytes are merged, postponing the length
+argument. For the status read, index the last byte before the next possible
+cache line, shift its address by five, and multiply the line number by 32.
+This preserves the early size argument to DCInvalidateRange in the priority
+store block. Finally, mask the status word's bytes before shifting them.
+The resulting temporary lifetimes let the state address use r5 and kind 2
+use r4. The scheduler can issue the memset length before the kind store and
+the fill byte after it. All three changes are local to this unit.
