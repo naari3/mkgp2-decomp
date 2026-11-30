@@ -1,0 +1,112 @@
+--- a/src/game/Sci2Card_Tick.cpp
++++ b/src/game/Sci2Card_Tick.cpp
+@@ -97,16 +97,7 @@
+         }
+     }
+ 
+-    inline void SendBuffer(unsigned char *data, int len, const char *pool)
+-    {
+-        if (data == 0) {
+-            data = m_txBuf;
+-            len = m_txLen;
+-        }
+-        SendRaw(len, data, pool);
+-    }
+-
+-    inline void SendRaw(int n, unsigned char *&p, const char *pool)
++    inline void SendNamed(int &n, unsigned char *&p, const char *pool)
+     {
+         while (n > 0) {
+             if (SendByte(*p, pool) == 0) {
+@@ -116,6 +107,25 @@
+         }
+     }
+ 
++    inline void SendBuffer(unsigned char *data, int len, const char *pool)
++    {
++        if (data == 0) {
++            data = m_txBuf;
++            len = m_txLen;
++        }
++        SendRaw(len, data, pool);
++    }
++
++    inline void SendRaw(int n, unsigned char *&p, const char *pool)
++    {
++        while (n > 0) {
++            if (SendByte(*p, pool) == 0) {
++                p++;
++                n--;
++            }
++        }
++    }
++
+     inline int Available(int *count)
+     {
+         if (m_port->m_open == 0) {
+@@ -130,9 +140,8 @@
+         return 4;
+     }
+ 
+-    inline int RecvByte(unsigned char *c)
+-    {
+-        int count;
++    inline int RecvByteCount(unsigned char *c, int &count)
++    {
+         if (fn_80293290(1, &count) == 0) {
+             if (count <= 0) {
+                 return 5;
+@@ -141,6 +150,12 @@
+             return 0;
+         }
+         return 1;
++    }
++
++    inline int RecvByte(unsigned char *c)
++    {
++        int count;
++        return RecvByteCount(c, count);
+     }
+ 
+     inline void SetStatus(unsigned char a, unsigned char b, unsigned char c)
+@@ -241,9 +256,12 @@
+ 
+ extern "C" void Sci2Card_Tick(Sci2Card *card)
+ {
++    unsigned char *data;
++    unsigned char *p;
++    int len;
+     const char *pool = lbl_803114D0;
+     unsigned char c;
+-    unsigned char enq;
++    struct { unsigned char enq; int count; } scratch;
+     int r;
+     int i;
+ 
+@@ -266,7 +284,7 @@
+         card->SetState(2);
+         break;
+     case 2:
+-        if (card->RecvByte(&c) == 0) {
++        if (card->RecvByteCount(&c, scratch.count) == 0) {
+             if (c == 6) {
+                 card->SetState(3);
+             } else {
+@@ -285,8 +303,15 @@
+             return;
+         }
+         card->ClearRx();
+-        enq = 5;
+-        card->SendBuffer(&enq, 1, pool);
++        scratch.enq = 5;
++        data = &scratch.enq;
++        len = 1;
++        if (data == 0) {
++            data = card->m_txBuf;
++            len = card->m_txLen;
++        }
++        p = data;
++        card->SendNamed(len, p, pool);
+         card->SetState(4);
+         break;
+     case 4:
