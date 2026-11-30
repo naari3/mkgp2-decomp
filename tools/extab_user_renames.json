@@ -12758,16 +12758,8 @@
   "src/game/AI_CalcRivalAvoidance.cpp": {
     "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",
     "__dt__23RivalAvoidanceCandidateFv": "dtor_801EECD8",
-    "@159": "@etb_80016D1C",
-    "@160": "@eti_80028B74",
-    "@170": "@etb_80016D1C",
-    "@171": "@eti_80028B74",
-    "@176": "@etb_80016D1C",
-    "@177": "@eti_80028B74",
     "@184": "@etb_80016D1C",
-    "@185": "@eti_80028B74",
-    "@193": "@etb_80016D1C",
-    "@194": "@eti_80028B74"
+    "@185": "@eti_80028B74"
   },
   "src/game/EnemyRun_BaseInit.cpp": {
     "@152": "@etb_80016D94",

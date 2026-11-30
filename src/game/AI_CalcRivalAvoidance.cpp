@@ -1,6 +1,5 @@
-/* Native reconstruction. Segment yaw is rounded within its inline helper;
- * candidate-position lifetime and FP allocation remain NonMatching. */
 #include "game/RivalAvoidanceUnlockPrivate.h"
+#include "libc/stddef.h"
 extern "C" {
 extern void *g_pathSystem;
 extern AIPairRecord lbl_806793D8[8];
@@ -56,17 +55,6 @@ static inline unsigned char findRival(RivalAvoidanceState *self,RivalAvoidanceCa
     }
     return 0;
 }
-static inline float rivalAvoidanceAmount(float distance, float lower) {
-    float amount=distance-lower;
-    amount=269808.0f-amount;
-    amount=amount/269808.0f;
-    amount=amount+0.02f;
-    return lbl_806D1938*amount;
-}
-static inline int nearestRivalWaypoint(void *path, const PhysicsPlainVec &position) {
-    int nearest = Waypoint_FindNearest(path, 0, position.x, position.y, position.z, 6e+02f);
-    return nearest;
-}
 struct RivalProbeOffset {
     float x, z;
     RivalProbeOffset(float distance, float cosine, float sine)
@@ -82,13 +70,22 @@ extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
     if(!found) return 0.0f;
     if(2.7e+05f<candidate.distance || candidate.distance<192.0f) return 0.0f;
     self->avoiding=1;
-    float amount=rivalAvoidanceAmount(candidate.distance,192.0f);
+    float minDistance = 192.0f;
+    float distanceRange = 269808.0f;
+    float gain = (distanceRange - (candidate.distance - minDistance)) / distanceRange;
+    gain += 0.02f;
+    float amount = lbl_806D1938 * gain;
     if(!AI_CalcRivalAvoidance_bss_806D1950) { AI_CalcRivalAvoidance_bss_806D194C=0.7f*lbl_806D1934; AI_CalcRivalAvoidance_bss_806D1950=1; }
     if(!AI_CalcRivalAvoidance_bss_806D1958) { AI_CalcRivalAvoidance_bss_806D1954=-AI_CalcRivalAvoidance_bss_806D194C; AI_CalcRivalAvoidance_bss_806D1958=1; }
     if(candidate.angle>AI_CalcRivalAvoidance_bss_806D194C) return -amount;
     if(AI_CalcRivalAvoidance_bss_806D1954>candidate.angle) return amount;
     void *path=fn_801DBA2C(self->follower);
-    int nearest=nearestRivalWaypoint(path,candidate.position);
+    /* fakematch: the ray origin is materialized after the path lookup.
+     * natural: pass &candidate.position to both raycasts. */
+    PhysicsPlainVec *rayStart = reinterpret_cast<PhysicsPlainVec *>(
+        reinterpret_cast<char *>(&candidate) + offsetof(RivalAvoidanceCandidate, position));
+    int nearest = Waypoint_FindNearest(path, 0, candidate.position.x, candidate.position.y,
+                                      candidate.position.z, 600.0f);
     float yaw;
     if(nearest>=0) {
         RivalWaypoint *a=Path_GetWaypointPtr(path,nearest);
@@ -105,7 +102,7 @@ extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
     endpoint.set(candidate.position.x+offset.x,candidate.position.y,candidate.position.z+offset.z);
     PhysicsCollisionVec hit;
     PhysicsCollisionVec normal;
-    if(Terrain_RaycastWall(&candidate.position,&endpoint,&hit,&normal)) {
+    if(Terrain_RaycastWall(rayStart,&endpoint,&hit,&normal)) {
         PhysicsPlainVec from=*(PhysicsPlainVec *)(constants+0x4d4);
         PhysicsPlainVec to=*(PhysicsPlainVec *)(constants+0x4e0);
         from.set(candidate.position.x,candidate.position.y,candidate.position.z);
@@ -113,7 +110,7 @@ extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
         distance=PSVECSquareDistance(&from,&to);
     }
     endpoint.set(candidate.position.x-offset.x,candidate.position.y,candidate.position.z-offset.z);
-    if(Terrain_RaycastWall(&candidate.position,&endpoint,&hit,&normal)) {
+    if(Terrain_RaycastWall(rayStart,&endpoint,&hit,&normal)) {
         PhysicsPlainVec from=*(PhysicsPlainVec *)(constants+0x4ec);
         PhysicsPlainVec to=*(PhysicsPlainVec *)(constants+0x4f8);
         from.set(candidate.position.x,candidate.position.y,candidate.position.z);
