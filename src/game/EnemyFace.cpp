@@ -1,4 +1,5 @@
 #include "game/EnemyFace_tire_private.h"
+#include "libc/stddef.h"
 
 extern const unsigned int EnemyFace_rodata_803DA278[258] = {0x3F800000, 0x3F333333, 0x3F666666, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x00000000};
 extern const float lbl_803DA680[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.0f, 0.24f};
@@ -7,6 +8,12 @@ extern const char lbl_803DA6C0[0x1E] = "End LoadEffect - tire sprite\n";
 extern const char lbl_803DA6E0[0xC] = "clEnemyFace";
 extern const char lbl_803DA6EC[0x11] = "clCDispInterface";
 extern const char lbl_803DA700[0xA] = "clEFace3D";
+
+/* fakematch (layout): retain the zero word before the next pool at 0x803DA710.
+ * natural: the linker's eight-byte alignment of the next .rodata section. */
+#ifdef __MWERKS__
+__declspec(section ".rodata") extern const unsigned int gap_06_803DA70C_rodata = 0;
+#endif
 
 
 static inline void LoadTireSpriteResources() {
@@ -58,27 +65,26 @@ static inline void TireTexCoord(float u, float v) {
 
 static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, float v) {
     const float *uv = lbl_803DA680;
-    TireSprite *p = s;
-    for (int i = 0; i < 2; i++) {
-        TirePosition(p->vx[0], p->vy[0], p->vz[0]);
+    /* fakematch (permuter): one cursor keeps all three position arrays on
+     * the same base register. Reversing the second V addition gives both
+     * texture stages the same rounded result in f0.
+     * natural: index vx/vy/vz and submit the same two coordinates twice. */
+    const char *vertex = reinterpret_cast<const char *>(s);
+    for (int i = 0; i < 4; ++i) {
+        float uOffset = uv[0];
+        TirePosition(*reinterpret_cast<const float *>(vertex + offsetof(TireSprite, vx)),
+                     *reinterpret_cast<const float *>(vertex + offsetof(TireSprite, vy)),
+                     *reinterpret_cast<const float *>(vertex + offsetof(TireSprite, vz)));
         GXFIFO.u32 = color;
-        float tu = u + uv[0];
-        float tv = v + uv[1];
-        TireTexCoord(tu, tv);
-        TireTexCoord(tu, tv);
-        TirePosition(p->vx[1], p->vy[1], p->vz[1]);
-        GXFIFO.u32 = color;
-        tu = u + uv[2];
-        tv = v + uv[3];
-        TireTexCoord(tu, tv);
-        TireTexCoord(tu, tv);
-        uv += 4;
-        p = (TireSprite *)((char *)p + 8);
+        float vOffset = uv[1];
+        float texU = u + uOffset;
+        TireTexCoord(texU, v + vOffset);
+        TireTexCoord(texU, vOffset + v);
+        uv += 2;
+        vertex += sizeof(float);
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
 void TireSprite_Draw(TireSprite *s) {
     Mtx m;
 
@@ -136,6 +142,5 @@ void TireSprite_Draw(TireSprite *s) {
     DrawTireVertices(s, color, u, v);
     HSD_StateInvalidate(-1);
 }
-#pragma pop
 
 
