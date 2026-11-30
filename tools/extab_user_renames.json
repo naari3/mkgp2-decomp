@@ -12839,7 +12839,11 @@
     "__ct__11BootDisplayFv": "DisplayContext_Init",
     "__dt__8BootWaitFv": "dtor_8002F978",
     "__dt__10BootNoticeFv": "dtor_8002F910",
-    "@692": "extern:lbl_806D2298"
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@669": "extern:lbl_806D2298",
+    "@670": "@etb_80005788",
+    "@671": "@eti_8001F484"
   },
   "src/game/kartmove/KartMovement_PhysicsStep.cpp": {
     "__dt__7InitVecFv": "dtor_80036E40",

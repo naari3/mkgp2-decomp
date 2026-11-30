@@ -130,8 +130,7 @@ extern const char lbl_806D2290[4];
 }
 
 #pragma force_active on
-#include "game/types/shared_data.h"
-SHARED_STATIC const char lbl_802E8F48[0x14] = "             NOTICE";
+extern "C" const char lbl_802E8F48[0x14] = "             NOTICE";
 static const char lbl_802E8F5C[0x22] = " THIS GAME IS FOR USE EXCLUSIVELY";
 static const char lbl_802E8F80[0xA] = "IN JAPAN.";
 static const char lbl_802E8F8C[0x22] = " THE SALE,EXPORT,USE OR OPERATION";
@@ -172,10 +171,10 @@ static const char lbl_802E94D4[0xB] = "Ms.PAC-MAN";
 static const char lbl_802E94E0[0xE] = "Take Standard";
 static const char lbl_802E94F0[0x9] = "Take All";
 static const unsigned char lbl_802E94FC[0x10] = {1,42,0,10,1,1,1,1,2,1,1,1,1,1,1,1};
-SHARED_STATIC const char lbl_802E950C[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
-SHARED_STATIC const char lbl_802E9538[0x30] = "clLibrary::backupBuffer error buffer size over\n";
-SHARED_STATIC const char lbl_802E9568[0xF] = "MAIN  BD ID %s";
-SHARED_STATIC const char lbl_802E9578[0xF] = "MEDIA BD ID %s";
+extern "C" const char lbl_802E950C[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
+extern "C" const char lbl_802E9538[0x30] = "clLibrary::backupBuffer error buffer size over\n";
+extern "C" const char lbl_802E9568[0xF] = "MAIN  BD ID %s";
+extern "C" const char lbl_802E9578[0xF] = "MEDIA BD ID %s";
 static const char lbl_802E9588[0x10] = "wake test mode\n";
 static const char lbl_802E9598[0x11] = "enter test mode\n";
 static const char lbl_802E95AC[0x11] = "no device check\n";
@@ -193,8 +192,13 @@ static const char *BootDispatcher_data_803F5670[10] = {
     lbl_802E901C, lbl_802E9040
 };
 
+#ifdef __MWERKS__
+void *operator new(size_t);
+void operator delete(void *);
+#else
 inline void *operator new(size_t n) { return Alloc(n); }
 inline void operator delete(void *p) { MemoryManager_TimedFree(p); }
+#endif
 
 class ScopedTimer {
     unsigned int start;
@@ -209,7 +213,7 @@ public:
 class BootWait {
     unsigned int start;
 public:
-    BootWait() { start=OSGetTick(); }
+    void Start() { start=OSGetTick(); }
     ~BootWait() {}
     unsigned char Done() {
         return (float)(((OSGetTick()-start)*8)/
@@ -248,8 +252,13 @@ public:
     }
     void Draw() {
         if (display) {
-            for (unsigned int i=0, y=32;i<10;++i,y+=36)
-                DrawText(display,78,y,7,lbl_806D22A8,BootDispatcher_data_803F5670[i]);
+            unsigned int y;
+            const char **line;
+            unsigned int i;
+            line = BootDispatcher_data_803F5670;
+            for (i = 0, y = 32; i < 10; ++i, ++line, y += 36) {
+                DrawText(display, 78, y, 7, lbl_806D22A8, *line);
+            }
             DrawText(display,588,24,7,lbl_806D22A8,lbl_806D22AC,remaining/60);
             DisplayContext_Flush(display);
         }
@@ -351,30 +360,31 @@ static inline int BootOptionDisabled(unsigned char option) {
 C_REGION_END
 #pragma cplusplus reset
 
-static inline int IsServiceBoot(unsigned int mode) {
-    return (unsigned char)(mode == 1);
-}
-
+#pragma push
+#pragma opt_propagation off
 extern "C" void BootDispatcher(unsigned char *serviceMode)
 {
     g_dvdLoadCallback=BootStateStruct_RefreshIfDue;
-    PPCMthid0(PPCMfhid0()|0x200);
+    unsigned int hid = PPCMfhid0();
+    PPCMthid0(hid | 0x200);
     *serviceMode=0;
     unsigned char service=0;
     void *component=0;
     unsigned int bootInfo[64];
     fn_80287FDC(bootInfo);
-    int isService=IsServiceBoot(bootInfo[0]);
+    int isService = bootInfo[0];
+    isService = (unsigned char)(isService == 1);
     if (isService==1) { DebugPrintf(lbl_802E9588); service=1; }
     BootError error;
     memset(&error,0,24);
+    int mode = 1;
+    int serviceArg = isService;
     error.code[0]=99;
     error.code[1]=99;
-    error.code[2]=1;
-    error.enabled=1;
-    int mode=1;
+    error.code[2] = mode;
+    error.enabled = mode;
     if (isService) mode=2;
-    if (fn_80255640(isService,mode,&error)==0) {
+    if (fn_80255640(serviceArg, mode, &error) == 0) {
         component=fn_80287EC4((~fn_8028B090()>>5)&1);
         BootState *state=fn_80293BBC();
         fn_80289D4C(255);
@@ -400,7 +410,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     g_bootTimer=(BootTimer *)Alloc(4);
     while (!fn_80293BCC()) {
         BootWait wait;
-        while (wait.Done()==0) {}
+        wait.Start();
+        while (wait.Done() == 0) {}
         RefreshBootState();
     }
     GameBoot_Init();
@@ -408,7 +419,6 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     RaceContext_EnsureSingleton();
     if (lbl_80598A60.receiptTest==1) Sci2Card_FlagReceiptTestEnable();
     BootConfig *config=&lbl_80598A60;
-    BootConfig *calibration=&lbl_80598A60;
     unsigned char enabled=config->card;
     g_serviceEnable=enabled;
     if (!enabled) g_serviceValue=1;
@@ -418,6 +428,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     g_vblankValue=BootOptionDisabled(config->otherDisabled);
     InputMgr_Init();
     StrPcb_EnsureInstance();
+    BootConfig *calibration = &lbl_80598A60;
     JvsInput_SetSteeringCalibration(calibration->steering);
     JvsInput_SetAccelCalibration(calibration->accel);
     JvsInput_SetBrakeCalibration(calibration->brake);
@@ -488,7 +499,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         BootState state=*fn_80293BBC();
         if (((unsigned char *)&state)[0x14] && ((unsigned char *)&state)[0x15]) break;
         BootWait wait;
-        while (wait.Done()!=1) {}
+        wait.Start();
+        while (wait.Done() == 0) {}
         RefreshBootState();
     }
     fn_802928DC(); fn_80290ED8(); InitGlobalTimer(); PCBComm_Init();
@@ -522,4 +534,4 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         }
     }
 }
-
+#pragma pop
