@@ -2017,6 +2017,17 @@ The other user of the same inline (Update, fn_8017BF90) has no interference
 in any copy and stays matched. Check: the first copy has no `addi`
 (`index + 0`), the others reload the member and add 1, 2.
 
+In `game/kartmove/carobject.cpp`, `KartMovement_Init` (99.76% to 100%) uses
+the same 4x4 product as its neighbour `fn_8019EC18`. Choosing a scratch
+output pointer when the destination aliases an input gives the matrix base
+r6, but changes the amount of unrolling. In GC/2.6 both source forms enter
+the PPC backend with three `fmadds` instructions in the loop. After loop
+transforms, the pointer form has six and the target needs 24 (four columns
+by two rows). The backend tests `(bodySize - 2) * factor` against
+`ppc_unroll_instructions_limit`. Setting it to 88 for this constructor and
+declaring the output index before the row index produces all 493 instructions.
+The frontend's `opt_unroll_instr_count` controls a different pass.
+
 ## 76. Target copies a CSE temp into a saved register INSIDE a branch (`lwz r3; ...; beq; mr r27,r3`), ours keeps one register (GabyouItem_Tick_HeldAndHoming_2Eto31, 11-10)
 
 ```

@@ -1286,7 +1286,7 @@
     "__ct__12MovementInitFPvPUcPvfff": "KartMovement_Init",
     "__ct__15CarMovementInitFPvPUcPvfff": "KartMovement_Init",
     "__ct__7CarElemFv": "fn_8007C5DC",
-    "__dt__7InitVecFv": "dtor_80036E40",
+    "__dt__14MovementVectorFv": "dtor_80036E40",
     "__dt__12GroundHeightFv": "dtor_80036E40",
     "__dt__13MovementStateFv": "dtor_8019EB60"
   },

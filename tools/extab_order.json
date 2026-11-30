@@ -3099,6 +3099,36 @@
       "KartDriverArray_StaticCtor"
     ]
   },
+  "src/game/kartmove/carobject.cpp": {
+    "extab": [
+      "SpeedCurve_UpdateSpeedCap",
+      "SpeedCurve_LookupFromProgress",
+      "fn_8019F1C4",
+      "SpeedCurve_LookupFromSpeed",
+      "fn_8019F3C0",
+      "fn_8019EA08",
+      "fn_8019EC18",
+      "fn_8019EA8C",
+      "CarObject_Dtor",
+      "KartMovement_Init",
+      "dtor_8019EB60",
+      "dtor_80036E40"
+    ],
+    "extabindex": [
+      "CarObject_Dtor",
+      "KartMovement_Init",
+      "fn_8019EA08",
+      "fn_8019EA8C",
+      "dtor_8019EB60",
+      "fn_8019EC18",
+      "SpeedCurve_UpdateSpeedCap",
+      "SpeedCurve_LookupFromProgress",
+      "SpeedCurve_LookupFromSpeed",
+      "fn_8019F1C4",
+      "fn_8019F3C0",
+      "dtor_80036E40"
+    ]
+  },
   "src/game/sprite/fn_801A1798.c": [
     "fn_801A1828",
     "fn_801A19FC",

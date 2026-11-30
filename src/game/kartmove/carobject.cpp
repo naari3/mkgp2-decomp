@@ -1,6 +1,5 @@
 /* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
- * This span's extabindex is not in ascending order, so dtk can't split it
- * further; all functions are defined, with remaining mismatches kept NonMatching. */
+ * The exception tables are shared across this span. */
 
 typedef struct { float v; float k; } CurveKey;
 typedef struct { float k; float v; } CurveKeyKV;
@@ -14,7 +13,6 @@ int fn_8019F3C0(CurveKey *keys, int n, float t, float *out);
 #include "game/kartmove/carobject_init_private.h"
 
 CarObject::~CarObject() {}
-CarTrivial::~CarTrivial() {}
 
 extern "C" {
 extern double cos(double);
@@ -36,21 +34,115 @@ static inline void AccumulateProduct(float &value, float right, float left) {
     value += left * right;
 }
 
-static inline void MatrixMultiply(Matrix44 *a, const Matrix44 *b) {
-    float out[16];
-    int i, k;
+static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {
+    float tmp[16];
+    char *out;
+    int k, i;
+    if (dst == a || dst == b) {
+        out = (char *)&tmp;
+    } else {
+        out = (char *)dst;
+    }
     for (k = 0, i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) {
             float sum = a->m[i][0] * b->m[0][j];
             AccumulateProduct(sum, b->m[1][j], a->m[i][1]);
             AccumulateProduct(sum, b->m[2][j], a->m[i][2]);
             AccumulateProduct(sum, b->m[3][j], a->m[i][3]);
-            out[k + j] = sum;
+            *(float *)(out + (k + j) * sizeof(float)) = sum;
         }
         k += 4;
     }
-    for (int i = 0; i < 16; i++) ((float *)a)[i] = out[i];
+    if (dst == a || dst == b) {
+        for (int i = 0; i < 16; ++i) {
+            *(float *)((char *)dst + i * sizeof(float)) = tmp[i];
+        }
+    }
 }
+
+static inline int IsSpecialMovementMode() { return g_gameMode == 2 ? 1 : 0; }
+
+inline CarTrivial::CarTrivial() {}
+
+inline MovementState::MovementState(float a, float b) : scale(a), value(b) {
+    vector.x = 0.0f;
+    vector.y = 0.0f;
+    vector.z = 0.0f;
+}
+
+inline MovementSettings::MovementSettings(int a, int b, bool special) {
+    field22 = special;
+    field24 = a;
+    field28 = b;
+    field0c = 0.0f;
+    field14 = 0.0f;
+    field10 = 0.0f;
+    field08 = 0;
+    field18 = 0.0f;
+    field1c = 1.0f;
+    field20 = 1;
+    field21 = 0;
+}
+
+/* fakematch: expand four columns and two rows of the inlined product on GC/2.6. */
+#pragma ppc_unroll_instructions_limit 88
+CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, float x, float z, float angle)
+    : owner(o), config(cfg), settings(*(int *)(config + 0xf0), *(int *)(config + 0xf4), IsSpecialMovementMode()),
+      state(1.5f, 0.95f)
+{
+    field320 = context;
+    field38 = *(float *)(config + 0x28);
+    field3c = *(float *)(config + 0x40);
+    pos.Set(x, 0.0f, z);
+    prev.Set(pos.x, pos.y, pos.z);
+    yaw = angle;
+    MatrixIdentity(&orientation);
+    Matrix44 rotation;
+    MatrixIdentity(&rotation);
+    float radians = (float)(0.017453292519943295 * yaw);
+    float c = (float)cos(radians);
+    float sn = (float)sin(radians);
+    rotation.m[0][0] = c; rotation.m[2][0] = sn;
+    rotation.m[2][2] = c; rotation.m[0][2] = -sn;
+    MatrixMultiply(&rotation, &rotation, &orientation);
+    orientation = rotation;
+    for (int i = 0; i < 16; i++) ((float *)&previous)[i] = ((float *)&orientation)[i];
+    MatrixIdentity(&matrixD8);
+    v158.Set(0.0f, 0.0f, 0.0f);
+    v164.Set(0.0f, 0.0f, 0.0f);
+    v170.Set(0.0f, 0.0f, 0.0f);
+    v17c.Set(0.0f, 0.0f, 0.0f);
+    v188.Set(0.0f, 0.0f, 0.0f);
+    v194.Set(0.0f, 0.0f, 0.0f);
+    field1cc = 0.0f; field1d0 = yaw;
+    field1d8 = 0.0f; field1dc = 0.0f; field1e0 = 0.0f; field1e4 = 0.0f; field1e8 = 0.0f;
+    v1ec.Set(0.0f, 0.0f, 0.0f);
+    v1f8.Set(0.0f, 0.0f, 0.0f);
+    MatrixIdentity(&matrix204);
+    field244 = 0; field245 = 0; field246 = 0; field248 = 0; field24c = 1.0f; field250 = 0.0f;
+    field1c0 = 0.0f; field2be = 0;
+    v1a0.Set(0.0f, 1.0f, 0.0f);
+    flags[0] = 1; wheelValues[0] = lbl_804963F8[1];
+    flags[1] = 1; wheelValues[1] = lbl_804963F8[1];
+    flags[2] = 1; wheelValues[2] = lbl_804963F8[7];
+    flags[3] = 1; wheelValues[3] = lbl_804963F8[7];
+    v298.Set(0.0f, 0.0f, 0.0f);
+    v2a4.Set(0.0f, 0.0f, 0.0f);
+    field2bc = 0; field2bd = 0;
+    field2c0 = 1; field2c4 = 1; field2c8 = 1;
+    field2d4 = 35.0f; field2d8 = 1.0f; field2dc = 0;
+    field2e0 = 0.0f; field2f4 = 1.0f; field2f0 = 1.0f;
+    field2fc = 0; field2fd = 0; field2fe = 0;
+    field2e4 = 0.0f; field2e8 = 0.0f; field2ec = 0.0f;
+    field2f8 = 1.0f; field300 = 1.0f;
+    v310.Set(0.0f, 0.0f, 0.0f);
+    GroundHeight ground;
+    if (Terrain_GetGroundHeightWithPenetration(&pos, &ground.value, 0, 0, 10.0f) == 1) {
+        pos.y = ground.value; prev.y = ground.value;
+    }
+    field2c = 0.7f; field30 = 0;
+}
+#pragma ppc_unroll_instructions_limit on
 
 struct SpeedCurveTbl {
     CurveKey *keys;
@@ -87,7 +179,6 @@ float fn_8019E9C0(Vec3 *a, const Vec3 *b) {
     return x + y + z;
 }
 
-extern "C" {
 extern double __frsqrte(double x);
 
 static inline float Car_sqrtf(float x) {
@@ -141,6 +232,9 @@ float fn_8019EA8C(Vec3 *v) {
 }
 }
 
+CarTrivial::~CarTrivial() {}
+
+extern "C" {
 float SpeedCurve_LookupFromProgress(SpeedCurve *s, float t);
 float SpeedCurve_LookupFromSpeed(SpeedCurve *s, float t);
 
@@ -258,51 +352,6 @@ float SpeedCurve_LookupFromSpeed(SpeedCurve *s, float t) {
 }
 
 
-static inline float CurveHead(const CurveKey *p, float u) {
-    float u2 = u * u;
-    return p[0].v * (0.5f * u2 + -1.5f * u + 1.0f) + p[1].v * (-1.0f * u2 + 2.0f * u) + p[2].v * (0.5f * u2 + -0.5f * u);
-}
-
-static inline float CurveTail(const CurveKey *p, float u) {
-    float u2 = u * u;
-    return p[0].v * (0.5f * u2 + -0.5f * u) + p[1].v * (-1.0f * u2 + 1.0f) + p[2].v * (0.5f * u2 + 0.5f * u);
-}
-
-static inline float CurveMid(const CurveKey *p, float u) {
-    float u2 = u * u;
-    float u3 = u * u2;
-    return p[0].v * (-0.5f * u3 + u2 + -0.5f * u) + p[1].v * (1.5f * u3 + -2.5f * u2 + 1.0f) + p[2].v * (-1.5f * u3 + 2.0f * u2 + 0.5f * u) + p[3].v * (0.5f * u3 + -0.5f * u2);
-}
-
-int fn_8019F3C0(CurveKey *p, int n, float t, float *out) {
-    int i;
-    if (n < 4) return 0;
-    if (t <= 0.0f) {
-        *out = 0.0f;
-        return 0;
-    }
-    if (p[1].k > t) {
-        *out = CurveHead(p, (t - p[0].k) / (p[1].k - p[0].k));
-    } else if (p[n - 1].k < t) {
-        *out = p[n - 1].v;
-    } else if (p[n - 2].k < t) {
-        float u = (t - p[n - 2].k) / (p[n - 1].k - p[n - 2].k);
-        *out = CurveTail(&p[n - 3], u);
-    } else {
-        i = 1;
-        do {
-            if (p[i].k > t) goto found;
-            i++;
-        } while (i < n);
-        *out = 0.0f;
-        return 0;
-    found:
-        i--;
-        *out = CurveMid(&p[i - 1], (t - p[i].k) / (p[i + 1].k - p[i].k));
-    }
-    return 1;
-}
-
 static inline float CurveHeadKV(const CurveKeyKV *p, float u) {
     float u2 = u * u;
     return p[0].v * (0.5f * u2 + -1.5f * u + 1.0f) + p[1].v * (-1.0f * u2 + 2.0f * u) + p[2].v * (0.5f * u2 + -0.5f * u);
@@ -348,85 +397,49 @@ int fn_8019F1C4(CurveKeyKV *p, int n, float t, float *out) {
     return 1;
 }
 
+static inline float CurveHead(const CurveKey *p, float u) {
+    float u2 = u * u;
+    return p[0].v * (0.5f * u2 + -1.5f * u + 1.0f) + p[1].v * (-1.0f * u2 + 2.0f * u) + p[2].v * (0.5f * u2 + -0.5f * u);
 }
 
-static inline int IsSpecialMovementMode() { return g_gameMode == 2 ? 1 : 0; }
-
-inline CarTrivial::CarTrivial() {}
-
-inline MovementState::MovementState(float a, float b) : scale(a), value(b) {
-    vector.x = 0.0f;
-    vector.y = 0.0f;
-    vector.z = 0.0f;
+static inline float CurveTail(const CurveKey *p, float u) {
+    float u2 = u * u;
+    return p[0].v * (0.5f * u2 + -0.5f * u) + p[1].v * (-1.0f * u2 + 1.0f) + p[2].v * (0.5f * u2 + 0.5f * u);
 }
 
-inline MovementSettings::MovementSettings(int a, int b, bool special) {
-    field22 = special;
-    field24 = a;
-    field28 = b;
-    field0c = 0.0f;
-    field14 = 0.0f;
-    field10 = 0.0f;
-    field08 = 0;
-    field18 = 0.0f;
-    field1c = 1.0f;
-    field20 = 1;
-    field21 = 0;
+static inline float CurveMid(const CurveKey *p, float u) {
+    float u2 = u * u;
+    float u3 = u * u2;
+    return p[0].v * (-0.5f * u3 + u2 + -0.5f * u) + p[1].v * (1.5f * u3 + -2.5f * u2 + 1.0f) + p[2].v * (-1.5f * u3 + 2.0f * u2 + 0.5f * u) + p[3].v * (0.5f * u3 + -0.5f * u2);
 }
 
-CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, float x, float z, float angle)
-    : owner(o), config(cfg), settings(*(int *)(config + 0xf0), *(int *)(config + 0xf4), IsSpecialMovementMode()),
-      state(1.5f, 0.95f)
-{
-    field320 = context;
-    field38 = *(float *)(config + 0x28);
-    field3c = *(float *)(config + 0x40);
-    pos.Set(x, 0.0f, z);
-    prev.Set(pos.x, pos.y, pos.z);
-    yaw = angle;
-    MatrixIdentity(&orientation);
-    Matrix44 rotation;
-    MatrixIdentity(&rotation);
-    float radians = (float)(0.017453292519943295 * yaw);
-    float c = (float)cos(radians);
-    float sn = (float)sin(radians);
-    rotation.m[0][0] = c; rotation.m[2][0] = sn;
-    rotation.m[2][2] = c; rotation.m[0][2] = -sn;
-    MatrixMultiply(&rotation, &orientation);
-    orientation = rotation;
-    for (int i = 0; i < 16; i++) ((float *)&previous)[i] = ((float *)&orientation)[i];
-    MatrixIdentity(&matrixD8);
-    v158.Set(0.0f, 0.0f, 0.0f);
-    v164.Set(0.0f, 0.0f, 0.0f);
-    v170.Set(0.0f, 0.0f, 0.0f);
-    v17c.Set(0.0f, 0.0f, 0.0f);
-    v188.Set(0.0f, 0.0f, 0.0f);
-    v194.Set(0.0f, 0.0f, 0.0f);
-    field1cc = 0.0f; field1d0 = yaw;
-    field1d8 = 0.0f; field1dc = 0.0f; field1e0 = 0.0f; field1e4 = 0.0f; field1e8 = 0.0f;
-    v1ec.Set(0.0f, 0.0f, 0.0f);
-    v1f8.Set(0.0f, 0.0f, 0.0f);
-    MatrixIdentity(&matrix204);
-    field244 = 0; field245 = 0; field246 = 0; field248 = 0; field24c = 1.0f; field250 = 0.0f;
-    field1c0 = 0.0f; field2be = 0;
-    v1a0.Set(0.0f, 1.0f, 0.0f);
-    flags[0] = 1; wheelValues[0] = lbl_804963F8[1];
-    flags[1] = 1; wheelValues[1] = lbl_804963F8[1];
-    flags[2] = 1; wheelValues[2] = lbl_804963F8[7];
-    flags[3] = 1; wheelValues[3] = lbl_804963F8[7];
-    v298.Set(0.0f, 0.0f, 0.0f);
-    v2a4.Set(0.0f, 0.0f, 0.0f);
-    field2bc = 0; field2bd = 0;
-    field2c0 = 1; field2c4 = 1; field2c8 = 1;
-    field2d4 = 35.0f; field2d8 = 1.0f; field2dc = 0;
-    field2e0 = 0.0f; field2f4 = 1.0f; field2f0 = 1.0f;
-    field2fc = 0; field2fd = 0; field2fe = 0;
-    field2e4 = 0.0f; field2e8 = 0.0f; field2ec = 0.0f;
-    field2f8 = 1.0f; field300 = 1.0f;
-    v310.Set(0.0f, 0.0f, 0.0f);
-    GroundHeight ground;
-    if (Terrain_GetGroundHeightWithPenetration(&pos, &ground.value, 0, 0, 10.0f) == 1) {
-        pos.y = ground.value; prev.y = ground.value;
+int fn_8019F3C0(CurveKey *p, int n, float t, float *out) {
+    int i;
+    if (n < 4) return 0;
+    if (t <= 0.0f) {
+        *out = 0.0f;
+        return 0;
     }
-    field2c = 0.7f; field30 = 0;
+    if (p[1].k > t) {
+        *out = CurveHead(p, (t - p[0].k) / (p[1].k - p[0].k));
+    } else if (p[n - 1].k < t) {
+        *out = p[n - 1].v;
+    } else if (p[n - 2].k < t) {
+        float u = (t - p[n - 2].k) / (p[n - 1].k - p[n - 2].k);
+        *out = CurveTail(&p[n - 3], u);
+    } else {
+        i = 1;
+        do {
+            if (p[i].k > t) goto found;
+            i++;
+        } while (i < n);
+        *out = 0.0f;
+        return 0;
+    found:
+        i--;
+        *out = CurveMid(&p[i - 1], (t - p[i].k) / (p[i + 1].k - p[i].k));
+    }
+    return 1;
+}
+
 }
