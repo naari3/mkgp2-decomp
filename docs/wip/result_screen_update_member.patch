@@ -1,0 +1,21 @@
+--- a/src/game/resultscene/resultscene_nm1.cpp
++++ b/src/game/resultscene/resultscene_nm1.cpp
+@@ -556,8 +556,8 @@
+     fn_8023CCA0(prompt, 0);
+ }
+ 
+-extern "C" {
+-void result_screen_update(ResultSub *s) {
++void ResultSub::Update() {
++    ResultSub *s = this;
+     PopupInputState *in = PopupInput_Get();
+     bool pressed = RSInput_Pressed(in);
+     int i;
+@@ -693,7 +693,6 @@
+     RumbleUpdate();
+     fn_80232284(ItemMsg_Get(), s->scale);
+ }
+-}
+ 
+ extern "C" {
+ void fn_80161888(Obj80161888 *o) {
