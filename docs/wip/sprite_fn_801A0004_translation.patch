@@ -1,0 +1,11 @@
+--- a/src/game/sprite/fn_801A0004.c
++++ b/src/game/sprite/fn_801A0004.c
+@@ -54,7 +54,7 @@
+     x = s->x;
+     transform[0] = lbl_806D97DC; transform[1] = lbl_806D97D8; transform[2] = x;
+     transform[3] = lbl_806D97D8; transform[4] = lbl_806D97DC; transform[5] = s->y;
+-    SpriteAnim_Compose(matrix, matrix, transform);
++    SpriteAnim_Concat(matrix, matrix, transform);
+     SpriteAnim_Rotate(matrix, s->rotation);
+     SpriteAnim_Scale(matrix, s->scaleX, s->scaleY);
+     fn_8019FA30(s, s->data->frames, matrix, 0, 0, 0, 0, s->alpha);
