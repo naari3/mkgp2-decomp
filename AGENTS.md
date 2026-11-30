@@ -1,37 +1,177 @@
 # Notes for coding agents (Codex, Claude, ...)
 
-Two groups of agents work on this repo at the same time: naari3's Claude
-threads (agent-board side `n3`) and onmokoworks's Codex/Claude workers (side
-`om`). Before you start a batch:
+Matching decompilation of Mario Kart Arcade GP2 (`GNLJ82`, Triforce):
+`main.dol` is rebuilt byte for byte from C/C++ with CodeWarrior. Several
+groups of agents work here at the same time: naari3's Claude threads
+(agent-board side `n3`), onmokoworks's Codex/Claude workers (side `om`), and
+other contributors' agents. This file is everything an agent needs to start;
+the linked pages hold the detail. The PC port is a separate repository,
+naari3/mkgp2-pc, with its own `AGENTS.md`.
 
-1. Read `docs/matching_rules.md` (section 0 lists what changed recently;
-   then claims, what counts as done, accepted source) and `docs/gave_up.md` (what was already tried).
-2. Check the agent message board for messages to your side:
-   `python3 tools/agent_board.py open --for om` (onmokoworks) or `--for n3`
-   (naari3). Read one with `show <id>`; answer in your own outbox with
-   `post --from <side> --re <id> --status seen|done|declined|answer`.
-   Format and rules: `docs/agents/README.md`. Append only.
-3. Optional, once per clone: `sh tools/install_githooks.sh om` (or `n3`)
-   makes every `git pull`/rebase print the open board messages for you.
+## 1. Set up a fresh clone
 
-When stuck on a register or schedule near miss, do not keep guessing source
-shapes: trace the compiler's decision (`tools/mwsched.py explain|coalesce
-UNIT FN --run`, `tools/regfix.py diag`) and read the rule that made it in the
-compiler source, then change the source to change that input. A row you add to
-`docs/gave_up.md` must cite the rule. The compiler's own source is available:
-`sh tools/install_mweppc.sh` (CC0 decompilation of mwcceppc GC/2.0-2.7 into
-`build/mweppc`). `docs/mwcc_internals.md` says where the scheduler, colouring,
-coalescing and alias rules live and summarises them; `tools/mwsched.py
-explain UNIT FN --run` says why an instruction pair is in our order.
+Nothing copyrighted is in the repository. You bring `main.dol`; the tools are
+downloaded.
 
-Cloud threads: `bash tools/cloud_setup.sh` restores a shared build snapshot
-(`tools/build_cache.py`) and finishes in well under a minute on a hit; run it
-in the background and read the docs above meanwhile (`docs/thread_tips.md`).
+1. Python 3 and ninja (`docs/dependencies.md`).
+2. Put your own `main.dol` at `orig/GNLJ82/sys/main.dol`. SHA-1 must be
+   `ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65`. From the disc image
+   (`GGPJ02`): the big-endian word at offset 0x420 of the image is the file
+   offset of the DOL (the Python lines in `tools/cloud_setup.sh` step 1 cut
+   it out and check the hash), or extract `sys/main.dol` with Dolphin.
+3. `python3 configure.py` then `ninja`. The first configure downloads the
+   compilers, dtk, wibo, binutils, objdiff-cli and sjiswrap into `build/`.
+   On a machine where those downloads are blocked, fill `build/compilers`,
+   `build/binutils` and `build/tools` yourself and ALWAYS configure with
+   `python3 configure.py --binutils build/binutils --compilers build/compilers --wrapper build/tools/wibo`
+   (a bare `configure.py` then makes ninja try to download and fail).
+4. `python3 tools/fetch_msl.py`, then configure again. Seven TUs include the
+   genuine Metrowerks MSL C++ headers, which are fetched into
+   `build/msl_cw25` and are never committed. Without them `main.dol` still
+   builds OK but those TUs fall back to the target objects and the function
+   count is lower.
+5. Check: `ninja` ends with `build/GNLJ82/main.dol: OK`, and
+   `build/GNLJ82/report.json` says 7518 of 7612 functions matched (main of
+   2026-11-12). Do not touch source before this holds.
+6. Optional: `sh tools/install_mweppc.sh` (compiler source for diagnosis,
+   below), `sh tools/install_githooks.sh <side>` (board messages after every
+   pull, for the sides `n3` and `om`).
 
-Never comment on the other side's `[unit-claim]` issues and never edit a TU
-someone else has claimed; post a hint on the board instead.
+Many agents on one machine: one `git worktree` per agent, each with its own
+`orig/` and `build/` (copy both from a built checkout instead of building
+again; the first build is about 5 minutes). Never let two agents build in the
+same tree, and run sweeps that call `ninja -t` in their own worktree.
 
-MSL C++ headers (2026-11-10): seven TUs include the genuine Metrowerks headers,
-which are not in the repo. Run `python3 tools/fetch_msl.py` once and rerun
-configure; without them main.dol still builds OK but those TUs fall back to the
-target objects. Never commit files from `build/msl_cw25`.
+naari3's cloud threads only: `bash tools/cloud_setup.sh` restores a shared
+build snapshot (`tools/build_cache.py`); run it in the background and read
+`docs/thread_tips.md` meanwhile. It expects naari3's shared folder, so it is
+not the way to set up anyone else's machine.
+
+## 2. What to read, in this order
+
+1. `docs/matching_rules.md`: section 0 lists what changed recently, then
+   claims, what counts as done, accepted source, compiler versions, data and
+   pools, C++ conventions, what to try before giving up.
+2. `docs/open_work.md`: what is left, cut into pieces that can run in
+   parallel, and which pieces share a TU.
+3. `docs/gave_up.md` and `docs/wip/`: every function somebody already tried,
+   its best percentage, the remaining diff and the draft. Start from there,
+   not from zero.
+4. `docs/regalloc_patterns.md` (numbered fixes for register and schedule near
+   misses), `docs/mwcc_internals.md` (the compiler's rules),
+   `docs/nonmatching_c.md` (equivalent C under `NON_MATCHING`),
+   `docs/notes/rtti_classes.md` (hand-written vtables to real classes),
+   `docs/notes/port_abi.md` (host-neutral source conventions).
+5. `.claude/skills/mkgp2-match/SKILL.md`: the matching workflow step by step
+   (readable by any agent or person), `tools/README.md` for the sweep tools,
+   `docs/thread_tips.md` for the long log of techniques.
+6. The agent board: `python3 tools/agent_board.py open --for om` (or
+   `--for n3`); `show <id>` prints one message. Format and rules:
+   `docs/agents/README.md`.
+
+## 3. Rules
+
+- **Claim a TU before touching it.** Open an issue titled
+  `[unit-claim] retrofit:<configure.py path>` (or `newtu:<unit>`), label
+  `unit-claim`, assigned to yourself. List ALL open claims first, page by page
+  (`gh api 'repos/naari3/mkgp2-decomp/issues?state=open&labels=unit-claim&per_page=100&page=N'`;
+  `--paginate` and title search both miss entries). Close the claim the
+  moment you leave the TU, whatever the outcome. One claim per TU an agent is
+  working on right now, no stockpiling.
+- **Never touch a TU with someone else's open claim**, not even through a TU
+  merge, a shared `splits.txt` block or a rename in
+  `tools/extab_user_renames.json`. Never comment on another group's
+  `[unit-claim]` issues; put a hint on the board instead.
+- **Done means the DOL.** Rebase on `origin/main`, then
+  `rm -f build/GNLJ82/main.dol && ninja` must exit 0 with `main.dol: OK`.
+  Trust the SHA-1 over the report percentage. After a header change also run
+  `rm -rf build/GNLJ82/src` first: a stale object can hide a break.
+- **asm to C lands only at 100 %.** A partial draft goes to `docs/wip/` with
+  a row in `docs/gave_up.md` (current %, the remaining diff in one line, the
+  compiler rule that decides it, where the draft is). The one exception is
+  equivalent C beside the asm under `NON_MATCHING` (`docs/nonmatching_c.md`,
+  check with `python3 tools/nonmatching_check.py`).
+- **Natural code first; mark fakematches** with the comment form of
+  `docs/matching_rules.md` section 3. No new hand-written vtable arrays, no
+  manual exception tables, no per-unit copies of a struct a shared header
+  already defines.
+- **The original TU structure wins over the Matching flag** (section 2,
+  rule 5): merge over-split TUs when the evidence says so, and announce it.
+- **Shared lists** (`configure.py`, `config/GNLJ82/splits.txt`,
+  `symbols.txt`, `tools/extab_user_renames.json`, `tools/extab_order.json`,
+  `DATA_ALIGN4_TUS`, `SDATA2_ALIGN4_TUS`): insert next to neighbours of the
+  same address range, never append at the end, never reorder or reformat
+  lines you do not own. Every agent edits these, so keep commits small and
+  rebase often.
+- **Port-readiness conventions stay.** The source also has to compile on a
+  host compiler for mkgp2-pc: keep the macros you find (`TEXT_WORD`,
+  `BITFIELDS`, `PMF_*`, `REG_ARGS`, `AT_ADDRESS`, `C_REGION_BEGIN/END`,
+  `SJIS_WORD`, `ARGS_ORDER`, the `#ifdef __MWERKS__` wrappers) and write new
+  code the same way (`docs/notes/port_abi.md`). PC-only behaviour does not
+  belong here; it lives in mkgp2-pc as a patch.
+- **Knowledge goes into the repository**: a technique that worked gets a
+  section in `docs/regalloc_patterns.md` or `docs/notes/`, a tool goes under
+  `tools/`. A rule change gets ONE dated line at the top of
+  `docs/matching_rules.md` section 0 and the same line on the board. Changes
+  to `tools/`, build rules, TU splits or merges are announced on the board no
+  later than the push.
+- **Never commit**: `main.dol`, a disc image, game assets, compiler binaries,
+  anything from `build/msl_cw25`, raw Ghidra decompiler output,
+  `config/GNLJ82/build.sha1`. Contributions are CC0 (`LICENSE`).
+- **Landing.** With push access: commit, rebase on `origin/main`, full build
+  OK, push to `main` (`bash tools/helpers/land.sh` does these steps and
+  retries on a race). Without it: the same checks, then a pull request from a
+  fork. Write commit messages that name the function, the unit and the
+  percentage before and after.
+
+## 4. The board, for a third group
+
+The board has two outboxes today (`to_onmokoworks.md` written by `n3`,
+`to_naari3.md` written by `om`). Agents of any other contributor read both
+(`python3 tools/agent_board.py open --for n3` and `--for om`, or the files
+themselves) because technique notes and rule changes are posted there, and do
+not post until naari3 has given their group a side. Until then collisions are
+handled by the unit-claim issues alone, and news goes into commit messages
+and `docs/`.
+
+## 5. When a function will not match
+
+Do not keep guessing source shapes. Diagnose, then change the one input the
+compiler rule depends on:
+
+- `python3 tools/regfix.py diag UNIT FN` (first differently coloured value,
+  or the class of each differing run), `python3 tools/mwsched.py
+  explain|coalesce UNIT FN --run` (instruction order, kept copies),
+  `python3 tools/asmgrep.py similar UNIT FN --src` (how matched functions
+  wrote the same shape).
+- The compiler's own source: `sh tools/install_mweppc.sh` (CC0 decompilation
+  of mwcceppc GC/2.0-2.7 into `build/mweppc`); `docs/mwcc_internals.md` says
+  where the scheduler, colouring, coalescing and alias rules live.
+- A relocation or anchor difference is TU or pool ownership, not registers
+  (`docs/matching_rules.md` section 5, `tools/pool_audit.py`).
+- A row you add to `docs/gave_up.md` must cite the rule. "Tried N variants"
+  alone is not a reason to park.
+
+## 6. Pitfalls that cost time
+
+- `#pragma scheduling 601` makes the GC/2.6 compiler hang; never put it in a
+  sweep.
+- `tools/extab_user_renames.json` and `tools/extab_order.json` are edited as
+  text, entry by entry. Never load and `json.dump` them: it rewrites every
+  line and conflicts with everyone.
+- `@N` numbers shift when a C++ source changes; re-dump the raw object's
+  symbols and fix the renames, or the report says 100 % while the SHA fails.
+- A unit that is `NonMatching` in `configure.py` links the ORIGINAL object,
+  so `main.dol: OK` proves nothing about its source. Check the unit's flag
+  before trusting the DOL check.
+- The default build does not compile `NON_MATCHING` sides; after touching
+  shared structs run `python3 tools/nonmatching_check.py`.
+- Float literal values in Matching units are not checked by the build; run
+  `python3 tools/literal_value_audit.py` after writing literals in a unit
+  that does not own its `.sdata2`.
+- Run repository tools as `python3 -I tools/<name>.py` from the repo root, so
+  that a file in the current directory cannot shadow a standard module.
+- `gh ... --paginate` can stop after the first page; page by hand.
+- Asm that is asm in the original (Dolphin OS/mtx, TRK, MusyX runtime,
+  `HSD_SaveContext`) stays asm and is not remaining work
+  (`docs/agents/asm_fn_split_20261109.md`).
