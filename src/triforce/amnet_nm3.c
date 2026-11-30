@@ -215,14 +215,17 @@ s32 fn_8028C644(u8 kind) {
 
 s32 fn_8028CB64(u8* out) {
     u16 status;
-    u8 kind;
     OSSemaphore* sem = &amnet_nm3_bss_80699140.irqSem;
+    u32 index;
+    u8 kind;
 
     do {
         OSWaitSemaphore(sem);
         kind = 0;
         fn_8028772C(0, 2, &status);
-        if (status & 0x10) {
+        /* fakematch (hand): a signed status test keeps one extra virtual register
+         * live through allocation. The final mask needs no sign extension. */
+        if ((s16)status & 0x10) {
             kind = 3;
         } else if (status & 4) {
             kind = 2;
@@ -234,11 +237,9 @@ s32 fn_8028CB64(u8* out) {
         }
     } while (kind == 0);
     OSSignalSemaphore(sem);
-    {
-        u32 index = kind;
-        if (index <= 4 && amnet_nm3_data_804F5800[index] != NULL) {
-            amnet_nm3_data_804F5800[index]();
-        }
+    index = kind;
+    if (index <= 4 && amnet_nm3_data_804F5800[index] != NULL) {
+        amnet_nm3_data_804F5800[index]();
     }
     *out = kind;
     amnet_nm3_bss_80699140.rxCount++;

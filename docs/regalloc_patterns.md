@@ -2617,6 +2617,20 @@ is coloured before the table in the third. It takes r31 and the table takes
 r30. Wrapping either opening search alone produces the previous object.
 With both calls wrapped, all 1,834 instructions match.
 
+### One signed mask can change a saved register in the AM interrupt receiver
+
+In `fn_8028CB64` the first test of the 16-bit status word uses a signed
+view before masking bit 4. The GC/2.6 pre-allocation dump contains an
+`extsh` temporary. The final bit test discards the high bits, so the
+output has no sign-extension instruction. The extra interference raises
+the degree of the event kind from 28 to 29. With the dispatch index
+declared at function scope between the semaphore and the kind, the kind
+is visited before both of them in the first simplify sweep. It survives
+that sweep alongside the output pointer and receives r30 before the
+pointer receives r29. Moving the counter update ahead of the byte store
+also gives these registers but changes the observable access order.
+All 71 instructions match with the original access order.
+
 ## 94. Three small levers from TimeAttackResult's ctor (fn_8021C070, 96.27 -> 100, 11-10)
 
 1. **`li rA,0; mr rB,rA` at a loop entry (ours `li; li`)**: rB is the
