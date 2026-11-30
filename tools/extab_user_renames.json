@@ -3539,6 +3539,10 @@
     "@69": "@eti_8001F898",
     "__dt__14TerrainStepperFv": "dtor_80036988"
   },
+  "src/game/QuadFrame_FromCornerPtrs.c": {
+    "@173": "@etb_80005CA0",
+    "@174": "@eti_8001F8EC"
+  },
   "src/game/FileLoader_Open.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
