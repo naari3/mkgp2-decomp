@@ -1,22 +1,92 @@
-/* Whole reversed EH group: retain NonMatching until every owned range matches. */
 #include "game/SpecialFaceRaycastPrivate.h"
 #include "game/singleton.h"
+
+extern "C" const float lbl_806D2F78;
+
+static inline void NormalizeFaceVector(SpecialFaceVec &v) {
+    float yy = v.y * v.y;
+    float xx = v.x * v.x;
+    float zz = v.z * v.z;
+    float xy = xx + yy;
+    float length = MathInline_sqrtf(zz + xy);
+    if (length <= 0.0f) {
+        v.x = v.y = v.z = 0.0f;
+    } else {
+        float inv = 1.0f / length;
+        v.x *= inv;
+        v.y *= inv;
+        v.z *= inv;
+    }
+}
+
+static inline void CrossRayEdge(SpecialFaceVec &cross, const SpecialFaceVec &edge,
+                                float dx, float dy, float dz) {
+    float edgeZ = edge.z, edgeY = edge.y;
+    cross.x = edge.x;
+    cross.y = edgeY;
+    cross.z = edgeZ;
+    float x = dy * cross.z - dz * cross.y;
+    float y = dz * cross.x - dx * cross.z;
+    float z = dx * cross.y - dy * cross.x;
+    cross.x = x;
+    cross.y = y;
+    cross.z = z;
+}
 
 extern "C" unsigned char SpecialFaceMesh_Raycast(SpecialFaceMeshNative *self,
         const Vec3f *from, const Vec3f *to, Vec3f *out, Vec3f *normal) {
     FaceRaySegment ray;
-    ray.endpoints[0].x = from->x; ray.endpoints[0].y = from->y; ray.endpoints[0].z = from->z;
-    ray.endpoints[1].x = to->x; ray.endpoints[1].y = to->y; ray.endpoints[1].z = to->z;
-    ray.delta.x = to->x; ray.delta.y = to->y; ray.delta.z = to->z;
-    ray.delta.x -= from->x; ray.delta.y -= from->y; ray.delta.z -= from->z;
-    float minZ, maxZ = ray.endpoints[1].z;
-    if (ray.endpoints[0].z < maxZ) minZ = ray.endpoints[0].z;
-    else { minZ = maxZ; maxZ = ray.endpoints[0].z; }
-    float minX, maxX = ray.endpoints[1].x;
-    if (ray.endpoints[0].x < maxX) minX = ray.endpoints[0].x;
-    else { minX = maxX; maxX = ray.endpoints[0].x; }
+    float endY, endX, startZ, startY, startX, endZ;
+    float directionStartZ, directionStartY, directionStartX;
+    /* fakematch: preserve MWCC's separate reads for the stored start and ray direction.
+     * natural: copy the endpoints and subtract the two input vectors. */
+    const volatile Vec3f &sampledEnd = *to;
+    const volatile Vec3f &sampledStart = *from;
+    endZ = to->z;
+    endX = sampledEnd.x;
+    endY = sampledEnd.y;
+    startZ = sampledStart.z;
+    directionStartX = sampledStart.x;
+    directionStartY = sampledStart.y;
+    directionStartZ = from->z;
+    volatile float &initialDeltaX = ray.delta.x;
+    initialDeltaX = endX;
+    startX = from->x;
+    ray.delta.y = endY;
+    startY = from->y;
+    ray.delta.z = endZ;
+    ray.endpoints[0].x = startX;
+    ray.endpoints[0].y = startY;
+    ray.endpoints[0].z = startZ;
+    ray.endpoints[1].x = endX;
+    ray.endpoints[1].y = endY;
+    ray.endpoints[1].z = endZ;
+    ray.delta.x = endX - directionStartX;
+    ray.delta.y = endY - directionStartY;
+    ray.delta.z = endZ - directionStartZ;
+
+    float minX, minZ, firstX;
+    float maxZ = endZ;
+    if (startZ < maxZ) minZ = startZ;
+    else {
+        minZ = maxZ;
+        maxZ = startZ;
+    }
+    /* fakematch: the X bound uses a separate temporary across the comparison.
+     * natural: read the first endpoint's X coordinate directly. */
+    firstX = (double)ray.endpoints[0].x;
+    float maxX = ray.endpoints[1].x;
+    if (firstX < maxX) minX = firstX;
+    else {
+        minX = maxX;
+        maxX = firstX;
+    }
+
     FaceRayBounds bounds;
-    bounds.minZ = minZ; bounds.maxZ = maxZ; bounds.minX = minX; bounds.maxX = maxX;
+    bounds.minZ = minZ;
+    bounds.maxZ = maxZ;
+    bounds.minX = minX;
+    bounds.maxX = maxX;
     SpecialFaceNative **p = self->faces.data;
     int count = self->faces.count;
     while (count-- > 0) {
@@ -26,23 +96,6 @@ extern "C" unsigned char SpecialFaceMesh_Raycast(SpecialFaceMeshNative *self,
     return 0;
 }
 
-extern "C" {
-extern const double lbl_806D2F68, lbl_806D2F70;
-extern const float lbl_806D2F78;
-}
-static inline float FaceRaySqrt(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = lbl_806D2F68 * guess * (lbl_806D2F70 - x * (guess * guess));
-        guess = lbl_806D2F68 * guess * (lbl_806D2F70 - x * (guess * guess));
-        guess = lbl_806D2F68 * guess * (lbl_806D2F70 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
-
 extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
         const FaceRayBounds *bounds, const FaceRaySegment *ray, Vec3f *out, Vec3f *normal) {
     if (bounds->minZ > self->maxZ) return 0;
@@ -50,13 +103,26 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
     if (bounds->maxX < self->minX) return 0;
     if (bounds->minX > self->maxX) return 0;
     float normalX = self->normal.x, normalY = self->normal.y, normalZ = self->normal.z;
-    if (normalX*ray->delta.x + normalY*ray->delta.y + normalZ*ray->delta.z > 0.0f) return 0;
-    SpecialFaceVec a; a.x = ray->endpoints[0].x; a.y = ray->endpoints[0].y; a.z = ray->endpoints[0].z;
-    SpecialFaceVec b; b.x = ray->endpoints[1].x; b.y = ray->endpoints[1].y; b.z = ray->endpoints[1].z;
-    a.x -= self->source.vertices[0].x; a.y -= self->source.vertices[0].y; a.z -= self->source.vertices[0].z;
-    b.x -= self->source.vertices[0].x; b.y -= self->source.vertices[0].y; b.z -= self->source.vertices[0].z;
-    float ax = a.x*normalX, ay = a.y*normalY, az = a.z*normalZ;
-    float bx = b.x*normalX, by = b.y*normalY, bz = b.z*normalZ;
+    if (normalX * ray->delta.x + normalY * ray->delta.y + normalZ * ray->delta.z > 0.0f) return 0;
+    float startY = ray->endpoints[0].y, startZ = ray->endpoints[0].z;
+    SpecialFaceVec a;
+    a.x = ray->endpoints[0].x;
+    a.y = startY;
+    a.z = startZ;
+    a.x -= self->source.vertices[0].x;
+    a.y -= self->source.vertices[0].y;
+    a.z -= self->source.vertices[0].z;
+    float endY = ray->endpoints[1].y, endZ = ray->endpoints[1].z;
+    SpecialFaceVec b;
+    b.x = ray->endpoints[1].x;
+    b.y = endY;
+    b.z = endZ;
+
+    b.x -= self->source.vertices[0].x;
+    b.y -= self->source.vertices[0].y;
+    b.z -= self->source.vertices[0].z;
+    float ax = a.x * normalX, ay = a.y * normalY, az = a.z * normalZ;
+    float bx = b.x * normalX, by = b.y * normalY, bz = b.z * normalZ;
     float da = az + (ax + ay), db = bz + (bx + by);
     if (da > 0.0f && db > 0.0f) return 0;
     if (da < 0.0f && db < 0.0f) return 0;
@@ -64,48 +130,89 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
     int count = self->source.count;
     vertex = self->source.vertices + count;
     while (--vertex, count-- > 0) {
+        float originY, originZ, dirX, dirZ, dirY;
+        dirZ = ray->delta.z;
+        dirX = ray->delta.x;
+        dirY = ray->delta.y;
+        originZ = ray->endpoints[0].z;
+        originY = ray->endpoints[0].y;
         const SpecialFaceVec *edge = (const SpecialFaceVec *)((const char *)vertex + sizeof(SpecialFaceSource) + sizeof(SpecialFaceVec) + sizeof(float));
-        SpecialFaceVec cross; cross.x = edge->x; cross.y = edge->y; cross.z = edge->z;
-        float cx = ray->delta.y*cross.z - ray->delta.z*cross.y;
-        float cy = ray->delta.z*cross.x - ray->delta.x*cross.z;
-        float cz = ray->delta.x*cross.y - ray->delta.y*cross.x;
-        cross.x = cx; cross.y = cy; cross.z = cz;
+        SpecialFaceVec cross;
+        CrossRayEdge(cross, *edge, dirX, dirY, dirZ);
         SpecialFaceVec relative;
-        relative.x = ray->endpoints[0].x; relative.y = ray->endpoints[0].y; relative.z = ray->endpoints[0].z;
-        relative.x -= vertex->x; relative.y -= vertex->y; relative.z -= vertex->z;
-        float x = cross.x*relative.x, y = cross.y*relative.y, z = cross.z*relative.z;
-        if (z + (x+y) > 0.0f) return 0;
+        relative.x = ray->endpoints[0].x;
+        relative.y = originY;
+        relative.z = originZ;
+        relative.x -= vertex->x;
+        relative.y -= vertex->y;
+        relative.z -= vertex->z;
+        float x = cross.x * relative.x, y = cross.y * relative.y, z = cross.z * relative.z;
+        if (z + (x + y) > 0.0f) return 0;
     }
-    float denom = self->normal.x*ray->delta.x;
-    float dy = self->normal.y*ray->delta.y;
-    float dz = self->normal.z*ray->delta.z;
-    denom = dz + (denom + dy);
-    float reciprocal = denom;
+
+    float ny, nx, nz;
+    float dy, dx, dz;
+    /* fakematch: the plane dot samples each direction component separately
+     * from the displacement below, interleaved with the normal reads.
+     * natural: dot the normal with ray->delta using ordinary float loads. */
+    const volatile SpecialFaceVec &planeNormal = self->normal;
+    const volatile Vec3f &direction = ray->delta;
+    nx = planeNormal.x;
+    dx = direction.x;
+    ny = planeNormal.y;
+    dy = direction.y;
+    nz = self->normal.z;
+    dz = direction.z;
+    float xx = nx * dx, yy = ny * dy, zz = nz * dz;
+    float denom = zz + (xx + yy);
+    float offsetY, offsetZ, offsetX, reciprocal;
+    reciprocal = denom;
     if (denom != 0.0f) reciprocal = lbl_806D2F78 / denom;
-    Vec3f origin; origin.x = ray->endpoints[0].x; origin.y = ray->endpoints[0].y; origin.z = ray->endpoints[0].z;
-    float planeX = self->normal.x * origin.x;
-    float planeY = self->normal.y * origin.y;
-    float planeZ = self->normal.z * origin.z;
+    Vec3f origin;
+    origin.x = ray->endpoints[0].x;
+    origin.y = ray->endpoints[0].y;
+    origin.z = ray->endpoints[0].z;
+    float planeX = nx * origin.x;
+    float planeY = ny * origin.y;
+    float planeZ = nz * origin.z;
     reciprocal *= -(planeZ + (planeX + planeY) - self->distance);
-    SpecialFaceVec offset; offset.x = ray->delta.x; offset.y = ray->delta.y; offset.z = ray->delta.z;
-    offset.x *= reciprocal; offset.y *= reciprocal; offset.z *= reciprocal;
-    out->x = origin.x + offset.x; out->y = origin.y + offset.y; out->z = origin.z + offset.z;
-    {
-        float yy = offset.y*offset.y;
-        float xx = offset.x*offset.x;
-        float zz = offset.z*offset.z;
-        float xy = xx + yy;
-        float length = FaceRaySqrt(zz + xy);
-        if (length <= 0.0f) offset.x = offset.y = offset.z = 0.0f;
-        else { float inv = lbl_806D2F78 / length; offset.x *= inv; offset.y *= inv; offset.z *= inv; }
-    }
-    offset.x *= lbl_806D2F7C; offset.y *= lbl_806D2F7C; offset.z *= lbl_806D2F7C;
-    out->x += offset.x; out->y += offset.y; out->z += offset.z;
-    normal->x = -self->normal.x; normal->y = -self->normal.y; normal->z = -self->normal.z;
+    SpecialFaceVec offset;
+    offsetY = ray->delta.y;
+    offsetX = ray->delta.x;
+    offsetZ = ray->delta.z;
+    offset.x = offsetX;
+    offset.y = offsetY;
+    offset.z = offsetZ;
+    offset.x *= reciprocal;
+    offset.y *= reciprocal;
+    offset.z *= reciprocal;
+    out->x = origin.x + offset.x;
+    out->y = origin.y + offset.y;
+    out->z = origin.z + offset.z;
+    NormalizeFaceVector(offset);
+    offset.x *= lbl_806D2F7C;
+    offset.y *= lbl_806D2F7C;
+    offset.z *= lbl_806D2F7C;
+    out->x += offset.x;
+    out->y += offset.y;
+    out->z += offset.z;
+    normal->x = -self->normal.x;
+    normal->y = -self->normal.y;
+    normal->z = -self->normal.z;
     return 1;
 }
 
+/* This helper block keeps the weak ray-segment destructor between the ray
+ * tests and the public thunk in the MWCC text section. */
+static inline void FaceCopyBackward(SpecialFaceNative **first,
+        SpecialFaceNative **last, SpecialFaceNative **result) {
+    while (last > first) *--result = *--last;
+}
 
+static inline SpecialFaceNative **FaceCopyForward(SpecialFaceNative **first, SpecialFaceNative **last, SpecialFaceNative **result) {
+    while (first < last) *result++ = *first++;
+    return result;
+}
 
 #pragma dont_inline on
 extern "C" unsigned char SpecialFaceMesh_RaycastThunk(SpecialFaceMeshNative *self,
@@ -133,16 +240,6 @@ extern "C" FacePtrVec *dtor_8007C5E0(FacePtrVec *self, short release) {
         if (release > 0) operator delete(self);
     }
     return self;
-}
-
-static inline void FaceCopyBackward(SpecialFaceNative **first,
-        SpecialFaceNative **last, SpecialFaceNative **result) {
-    while (last > first) *--result = *--last;
-}
-
-template <class T> static inline T *FaceCopyForward(T *first, T *last, T *result) {
-    while (first < last) *result++ = *first++;
-    return result;
 }
 
 extern "C" void PtrVec_InsertFill(void *storage, SpecialFaceNative **position,
