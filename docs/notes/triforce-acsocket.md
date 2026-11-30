@@ -109,3 +109,20 @@ the device address from a small inline gives it r30 and the size r29.
 Unsigned-int arithmetic in the range check keeps the original r31 length
 available while r5 already holds the memcpy argument. The device address
 and size both use the SDK's u32 at the transfer call.
+
+## Receive storage and the socket array
+
+The original acsocket initializer at 0x80293070 passes the address of
+0x806A14A0 and length 0x83C to memset. Its 64 socket slots occupy the final
+0x800 bytes of that control structure, starting at offset 0x3C. The name
+g_ammbSocketState, introduced in 12d28708 for 0x806A14DC, identifies the
+AcState.sock member. No target object relocates to that name or to the
+four-byte tail label from the same split. The first byte after AcState is
+0x806A1CDC. The following UART buffer starts at 0x806A1CE0.
+
+Compile only the four zero-initialized storage definitions with MWCC's
+C++ declaration-order rule and C linkage. The actual receive routine stays
+in C. The receive bounce buffer, transmit bounce buffer, staging buffer and
+control structure now occupy 0x806992A0, 0x8069D2A0, 0x806A12A0 and
+0x806A14A0 respectively. The unit owns its 35,388 storage bytes and the
+four alignment bytes fall between units.
