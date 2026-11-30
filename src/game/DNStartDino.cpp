@@ -1207,15 +1207,19 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
     sy = DNStartDino_tail_data_804EE0E0.y;
     sz = DNStartDino_tail_data_804EE0E0.z;
     ember->vel.z = velocityZ;
-    vx = ember->vel.x;
+    /* fakematch (register allocation): reloading each velocity component keeps
+     * the scaled results in the scale vector's FPRs.
+     * natural: read ember->vel directly. */
+    const volatile Vec3f &velocity = ember->vel;
+    vx = velocity.x;
     px = position->x;
     sx = vx * sx;
     ember->pos.x = half * sx + px;
-    vy = ember->vel.y;
+    vy = velocity.y;
     py = position->y;
     sy = vy * sy;
     ember->pos.y = half * sy + py;
-    vz = ember->vel.z;
+    vz = velocity.z;
     pz = position->z;
     sz = vz * sz;
     ember->pos.z = half * sz + pz;
@@ -1229,8 +1233,10 @@ void Hinoko::Spawn() {
                 embers[k].active = 1;
                 embers[k].vel.x = dir[i].x * (lbl_806DB50C * Rand() + lbl_806DB508);
                 embers[k].vel.y = dir[i].y;
-                float vz = lbl_806DB50C * (Rand() - lbl_806DB508) + dir[i].z;
-                SetEmberPosition(&embers[k], &pos[i], vz);
+                float sample = Rand();
+                float velocityZ = lbl_806DB50C;
+                velocityZ = velocityZ * (sample - lbl_806DB508) + dir[i].z;
+                SetEmberPosition(&embers[k], &pos[i], velocityZ);
                 embers[k].color = lbl_806DB528 * Rand();
                 embers[k].speed = lbl_806DB52C;
                 embers[k].scale = lbl_806DB530;
