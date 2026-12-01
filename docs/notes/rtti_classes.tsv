@@ -178,10 +178,10 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8049107C	clDKRain	clMapEffectParts	Cave16A_vtable_8049107C	game/mapeffect/Cave16ACtor.cpp	fn_8016AE8C,fn_8016AD40,fn_8016ACD4,fn_8016A26C	0
 0x8049110C	clKPBubble	clMapEffectParts	BoxConstruct_vtable_8049110C	game/ItemBox_8016CC04.cpp	fn_8016D208,fn_8016CEA0,fn_8016CC04,fn_8016A26C	0
 0x80491134	clKPCandle	clMapEffectParts	MarkerChain_vtable_80491134	game/Scene_8016D79C.cpp	fn_8016D890,fn_8016D864,fn_8016D79C,fn_8016A26C	0
-0x804911AC	clKPChara	clMapEffectParts	Scene_8016E1C0_data_804911AC	game/mapeffect/CoursePropCtor.cpp	fn_8016E358,fn_8016E308,fn_8016E1C0,fn_8016A26C	0
-0x804911D0	clKPCharaData_MKoopa	clKPCharaData	CoursePropNodeB_vtable_804911D0	game/misc3d/fn_8016E7E4.c	fn_8016E8B8	0
-0x804911E8	clKPCharaData_NokoPata	clKPCharaData	CoursePropNodeA_vtable_804911E8	game/misc3d/fn_8016E8E0.c	fn_8016E8E0	0
-0x804911F4	clKPCharaData		lbl_804911F4	game/autodata/data_804911F4.c	fn_8016E354	0
+0x804911AC	clKPChara	clMapEffectParts	Scene_8016E1C0_data_804911AC	game/mapeffect/clKPChara.cpp	fn_8016E358,fn_8016E308,fn_8016E1C0,fn_8016A26C	0
+0x804911D0	clKPCharaData_MKoopa	clKPCharaData	CoursePropNodeB_vtable_804911D0	game/mapeffect/clKPChara.cpp	fn_8016E8B8	0
+0x804911E8	clKPCharaData_NokoPata	clKPCharaData	CoursePropNodeA_vtable_804911E8	game/mapeffect/clKPChara.cpp	fn_8016E8E0	0
+0x804911F4	clKPCharaData		lbl_804911F4	game/mapeffect/clKPChara.cpp	fn_8016E354	0
 0x8049123C	clKPSekizou	clMapEffectParts	CourseModel_vtable_8049123C	game/Scene_8016FC14.cpp	fn_8016FC74,fn_8016FC70,fn_8016FC14,fn_8016A26C	0
 0x80491264	clKPThunder	clMapEffectParts	SparkModels_vtable_80491264	game/Scene_8016FE44.cpp	fn_801704A0,fn_801702E0,fn_8016FE44,fn_8016A26C	0
 0x8049128C	clKPTrap	clMapEffectParts	GrowSet_vtable_8049128C	game/Scene_801706C8.cpp	fn_801709FC,fn_801707FC,fn_801706C8,fn_8016A26C	0

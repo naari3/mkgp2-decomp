@@ -785,6 +785,31 @@ objects) and the RTTI record `.sdata` 0x806CEDF0..0x806CEDF8.
   the old hand-written C destructor also had); the unit's `@N` map was
   rewritten (it had piled up three generations of duplicate keys).
 
+### clKPChara (2026-12-01)
+
+`game/mapeffect/clKPChara.cpp` replaces `Scene_8016E1C0.cpp`,
+`mapeffect/CoursePropCtor.cpp`, `misc3d/fn_8016E7E4.c`, `misc3d/fn_8016E8E0.c`
+and the autodata units `rodata_8036D728.c`, `rodata_8036D8F4.c`,
+`sdata_806CFA50.c` (the clKPCharaData table of `data_804911F4.c` too; the
+0x18 zero bytes after it stay in `autodata/data_80491200.c`).
+`class clKPChara : public clMapEffectParts` (the Koopa Troopas, Para-Troopas
+and Mecha-Koopas beside the Koopa course) keeps a list of `clKPCharaData`
+nodes (`include/game/types/clKPCharaData.h`) with two derived kinds.
+
+- Deferred (`-inline deferred,auto`; auto because the node append inlines
+  its own recursion), definitions in reverse address order.
+- The data order told how the node classes were written: target `.data` has
+  the clKPChara, MKoopa and NokoPata tables and then the clKPCharaData one,
+  and `.rodata` the names MKoopa, clKPCharaData, NokoPata. A keyed class's
+  table is emitted when its key function is generated, and its bases' tables
+  first. With non-inline `Update` functions the base table came first (or
+  right after clKPChara's); with all three `Update` functions inline (weak)
+  the tables come at the end in the original order. The base `Update` is
+  still emitted early (0x8016E354) because `clKPChara::Update` calls it
+  virtually; the derived ones land at the end of `.text`.
+- The weak `~clMapEffectParts` copy (emitted for the constructor's cleanup)
+  is renamed to `dtor_8016A270` and dropped by mwld, like in clSea.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange and their base clCSPartsInerface**
