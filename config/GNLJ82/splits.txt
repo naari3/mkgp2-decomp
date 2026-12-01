@@ -6034,7 +6034,7 @@ game/LogoAnim.c:
 	.sdata2     start:0x806D7900 end:0x806D7998
 
 game/autodata/sdata2_806D7998.c:
-	.sdata2     start:0x806D7998 end:0x806D9488
+	.sdata2     start:0x806D7998 end:0x806D8A40
 
 game/autodata/data_8048ECF8.c:
 	.data       start:0x8048ECF8 end:0x8048ED28
@@ -6553,32 +6553,17 @@ game/Sound_8016A2C0.cpp:
 	.data       start:0x80491020 end:0x80491048
 	.sdata      start:0x806CF9F0 end:0x806CFA00
 
-game/autodata/sdata_806CFA00.c:
-	.sdata      start:0x806CFA00 end:0x806CFA18
-
-game/autodata/data_80491048.c:
-	.data       start:0x80491048 end:0x80491070
-
-game/mapeffect/Jungle16ADraw.cpp:
-	extab       start:0x80010260 end:0x80010268
-	extabindex  start:0x80026048 end:0x80026054
-	.text       start:0x8016A654 end:0x8016A854
-
-game/mapeffect/Jungle16AUpdate.cpp:
-	extab       start:0x80010268 end:0x80010270
-	extabindex  start:0x80026054 end:0x80026060
-	.text       start:0x8016A854 end:0x8016AABC
-
-game/Scene_8016AABC.cpp:
-	extab       start:0x80010270 end:0x80010278
-	extabindex  start:0x80026060 end:0x8002606C
-	.text       start:0x8016AABC end:0x8016AB58
-
-game/mapeffect/Jungle16ACtor.cpp:
-	extab       start:0x80010278 end:0x800102D0
-	extabindex  start:0x8002606C end:0x80026078
-	.text       start:0x8016AB58 end:0x8016ACD4
+game/mapeffect/clDKOstrich.cpp:
+	extab       start:0x80010260 end:0x800102D0
+	extabindex  start:0x80026048 end:0x80026078
+	.text       start:0x8016A654 end:0x8016ACD4
 	.rodata     start:0x8036CA00 end:0x8036CF68
+	.data       start:0x80491048 end:0x80491070
+	.sdata      start:0x806CFA00 end:0x806CFA18
+	.sdata2     start:0x806D8A40 end:0x806D8A70
+
+game/autodata/sdata2_806D8A70.c:
+	.sdata2     start:0x806D8A70 end:0x806D9488
 
 game/mapeffect/Cave16ACtor.cpp:
 	extab       start:0x800102D0 end:0x80010364

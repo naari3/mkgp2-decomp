@@ -832,6 +832,45 @@ and absorbed `ShadowAreaMgr_Dtor.c`, `dtor_800AA980.c`, `ShadowAreaEdge_Dtor.c`,
 - Extab data order (teSingleton's destructor before BuildFromArchive) stays in
   `tools/extab_order.json`.
 
+### clDKOstrich (2026-12-01)
+
+`game/mapeffect/clDKOstrich.cpp` holds `class clDKOstrich : public
+clMapEffectParts` (the two ostriches of DK Jungle) and replaced
+`mapeffect/Jungle16ADraw.cpp`, `Jungle16AUpdate.cpp`, `Jungle16ACtor.cpp`,
+`Scene_8016AABC.cpp` and the autodata `data_80491048.c`, `sdata_806CFA00.c`
+and a piece of `sdata2_806D7998.c`. Matched on the first build. Same recipe
+as clWater: the shared 255-float table first, then the statics with their
+literals, `-inline deferred,auto`, definitions in reverse address order; the
+jobj.h inlines (`HSD_JObjSetTranslate`, `HSD_JObjSetRotationY` with their
+asserts) are written with string literals, which land in `.sdata2` ("jobj.h",
+"jobj") or `.rodata` by length. `mapfx16a_private.h` keeps only what
+clDKRain (`Cave16ACtor.cpp`) still uses.
+
+### Tried and left: clDKBirdB (2026-12-01)
+
+`game/CourseMarker.cpp` (0x80169E34..0x8016A2C0) is clDKBirdB (three birds
+of the DK course) followed by the out-of-line members of clMapEffectParts
+(`Enable` 0x8016A26C, the deleting destructor `dtor_8016A270`, `Update`,
+`Draw`), so this TU owns the clMapEffectParts vtable `lbl_80490FE0`. Its data
+is still in autodata (`rodata_8036C8B0.c`, `data_80490FE0.c`, `sdata_806CF9D8..`).
+A real-class draft is `docs/wip/classes/clDKBirdB.cpp`; every function
+compiles to the right size, but the order does not come out:
+
+- Target: `.rodata` "clMapEffectParts", " DeleteMapEffect...",
+  " CreateMapEffect...", "clDKBirdB"; `.data` clMapEffectParts vtable, then
+  clDKBirdB base list and vtable; `.text` ... ctor, `Enable`, base destructor,
+  `Update`, `Draw`.
+- `-inline deferred` (reverse order): names "clDKBirdB", "clMapEffectParts"
+  before both messages, clMapEffectParts vtable last in `.data`, base
+  destructor before `Enable`.
+- Normal mode (address order): `.data` right, but both names after the
+  messages and the base destructor still right after the constructor (its
+  first user, through the DESTROYBASE action) instead of after `Enable`.
+- Making `Enable` inline in the header moves it to the front; not it.
+
+What is missing is how the original got the clMapEffectParts RTTI name out
+before the destructor's string while the clDKBirdB name came last.
+
 ### clRipple (2026-12-01)
 
 `game/objview/clRipple.cpp` holds `class clRipple : public clMapEffectParts`
