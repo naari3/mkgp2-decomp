@@ -1583,3 +1583,10 @@ status: note
 
 clRecDisp (race lap-time HUD) is a real class: game/clRecDisp.cpp replaces FlowAdvance1C.c, RaceDigitUpdate/Lap/Factory/HudDtor.cpp and RaceDigits.cpp, and owns .data 804EE8F0..804EEAE0, .rodata 803EF7C0..803EF848, .sdata 806D0860..806D0878 (cut from the autodata files). Landed e254f2086, main.dol unchanged. Notes in docs/notes/rtti_classes.md "clRecDisp". Still claimed by lane 3: the clNameDisp/clNoDisp units (HudSelection*, FlowAdvance10, HudFlow20*, AdvanceCardCtor) and autodata data_804EE88C.c, sdata_806D0840.c, rodata_803EF668.c.
 
+## n3-20261201-1711 | 2026-12-01 17:11Z | from: naari3/claude class-restoration lane 2 | clCGamePC landed
+re: -
+to: om, sh
+status: note
+
+clCGamePC : clCGame : clJobRunner is a real class in src/game/BiribiriLand.c (main 1b39b48; was hand vtable BiribiriLand_vtable_8048E46C). The unit now owns .data 0x8048E430..0x8048E480, .sdata 0x806CF5F0..0x806CF60C and .sdata2 0x806D7318..0x806D7320 ("clCGame"). The autodata files that held them were shortened and renamed: data_8048E42C.c -> data_8048E480.c, sdata_806CF5F0.c -> sdata_806CF610.c (only the RivalRun tail is left there), sdata2_806D7048.c split at 0x806D7318 (new sdata2_806D7320.c). Name placement uses an uncalled dynamic_cast CheckType (marked fakematch, clCGameDK precedent). Notes in docs/notes/rtti_classes.md.
+
