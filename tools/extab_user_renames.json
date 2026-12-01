@@ -13153,7 +13153,7 @@
     "__dt__14SpecialFaceVecFv": "dtor_80036E40"
   },
   "src/game/anon_801D286C.cpp": {
-    "__ct__22RankingSpriteOwnerCtorFiiiiUciPCciPCciP12RankingScenePvfff": "fn_801D286C",
+    "__ct__22RankingSpriteOwnerCtorFifffiiiUciPCciPCciP12RankingScenePv": "fn_801D286C",
     "__vt__15RankingCtorBase": "lbl_8048EF34",
     "__vt__22RankingSpriteOwnerCtor": "RankingSpriteOwnerCtor_vtable_8049B53C",
     "__ct__16RankingCtorTrackFv": "fn_801D3354",

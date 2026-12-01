@@ -157,9 +157,10 @@ struct RankingSpriteOwnerCtor : RankingCtorBase {
     char pad7A1;
     short labelA, labelB;
     unsigned char labelVariant;
-    RankingSpriteOwnerCtor(int frames, int position, int screen, int character, unsigned char variant,
+    RankingSpriteOwnerCtor(int frames, float fromX, float toX, float panelY,
+                          int position, int screen, int character, unsigned char variant,
                           int unused, const char *name, int number, const char *detail, int label,
-                          RankingScene *scene_, void *lights_, float x, float unusedY, float py);
+                          RankingScene *scene_, void *lights_);
 };
 
 enum RankingDriverMode { RankingDriverNormal, RankingDriverAlternate = 2 };
@@ -178,22 +179,22 @@ static inline float RankingPlacementY(const RankingPlacement *p) { return p->y; 
 static inline float RankingPlacementZ(const RankingPlacement *p) { return p->z; }
 
 #pragma inline_max_size(10000)
-RankingSpriteOwnerCtor::RankingSpriteOwnerCtor(int frames, int position, int screen, int character,
-        unsigned char variant, int unused, const char *name, int number, const char *detail, int label,
-        RankingScene *scene_, void *lights_, float x, float unusedY, float py)
+RankingSpriteOwnerCtor::RankingSpriteOwnerCtor(int frames, float fromX, float toX, float panelY,
+        int position, int screen, int character, unsigned char variant, int unused,
+        const char *name, int number, const char *detail, int label, RankingScene *scene_, void *lights_)
     : RankingCtorBase(frames),
       placement(&rankingPlacements[position]),
       back(new RankingSprite(0x1E1, 1, 0)), front(new RankingSprite(0x1E0, 1, 0)),
       mark(new RankingSprite(0xCA, 1, 0)),
       driver(new RankingDriver(6, character, matrix, 0, 0, variant == 1 ? RankingDriverAlternate : RankingDriverNormal)),
-      speed(lbl_806D9FA8), time(lbl_806D9FA8), scene(scene_), lights(lights_), y(py), hideMark(0) {
+      speed(lbl_806D9FA8), time(lbl_806D9FA8), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     alternate = 0;
     labelVariant = 0;
-    tracks[3].from = x;
-    tracks[3].to = unusedY;
+    tracks[3].from = fromX;
+    tracks[3].to = toX;
     tracks[3].speed = lbl_806D9FF0;
     tracks[3].time = lbl_806D9FA8;
-    tracks[3].value = x;
+    tracks[3].value = fromX;
     tracks[3].active = 1;
     fn_8019FF6C(mark.p, 1);
     mark.p->layer = 7;
