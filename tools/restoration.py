@@ -32,6 +32,27 @@ OFFSET_MACRO = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)\(([\w, ]*)\)[ \t]+(\
 OFFSET_CAST = re.compile(r'\*\s*\(\s*[\w ]+\*+\s*\)\s*\(\s*\(\s*(?:unsigned |signed )?(?:char|u8|s8)\s*\*\s*\)')
 # members nobody has named yet: unk_10, unk10, field_0x10, field10
 UNK_MEMBER = re.compile(r'\b(?:unk|field)_?(?:0x)?[0-9A-Fa-f]+\b\s*(?:\[[^\]\n]*\])*\s*(?::\s*\d+\s*)?;')
+# Comments that mark a fakematch (docs/matching_rules.md section 3).
+COMMENT = re.compile(r'/\*.*?\*/|//[^\n]*(?:\n[ \t]*//[^\n]*)*', re.S)
+FAKEMATCH = re.compile(r'fakematch', re.I)
+NOT_FAKEMATCH = re.compile(r'\bnot? (?:a )?fakematch', re.I)
+# Per-function compiler settings that exist to steer code generation.
+CODEGEN_PRAGMA = re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+(opt_\w+|scheduling|peephole|optimization_level|optimize_for_size|'
+                            r'ppc_unroll_\w+)\b(?![ \t]+reset)', re.M)
+# What a marked fakematch does, by the words of its comment; first hit wins.
+FAKEMATCH_KINDS = [
+    ('Uncalled function that only places strings or literals', r'uncalled|never called|diagnostic|pool owner|pool-order|pooled'),
+    ('Function or data order (reorder tool, specialization, deferred codegen)',
+     r'text_order|data_order|reorder|specializ|instantiat|deferred|defer_codegen|\(ordering\)|\(layout\)|text order|placement'),
+    ('Permuter output', r'permuter'),
+    ('Compiler setting (pragma, scheduling, inlining)', r'pragma|opt_\w+|scheduling|schedule|peephole|compiler setting|inline limit|inlining'),
+    ('Register allocation', r'regalloc|register'),
+]
+# Tables that move code or data after the compiler ran (tools/reorder_*.py).
+# text and data order are fakematches; the extab table repairs the order of
+# hand-written exception tables and is counted apart.
+ORDER_TABLES = {'text': 'tools/text_order.json', 'data': 'tools/data_order.json', 'extab': 'tools/extab_order.json'}
+SCHEMA = 2      # raise when a number is added: `backfill` then measures each past day again
 TYPEDEF = re.compile(r'^(?:typedef\s+)?(struct|union|class)\s+([A-Za-z_]\w*)\s*(?::[^{;]*)?\{', re.M)
 
 
@@ -160,6 +181,75 @@ def unit_numbers(src):
     return {'units': len(code), 'addr_named': len(addr), 'data_only': len(data_only)}
 
 
+def _entries(v):
+    if isinstance(v, dict):
+        return max([_entries(x) for x in v.values()] or [0])
+    return len(v) if isinstance(v, list) else 0
+
+
+def fakematch_numbers(root):
+    """Marked fakematches: one per comment that says `fakematch`, in all of
+    src/ and include/ (libraries too), plus the units whose functions or data
+    a reorder tool moves after the compiler ran."""
+    names = subprocess.run(['git', 'ls-files', '--', 'src', 'include'], cwd=root,
+                           capture_output=True, text=True).stdout.split('\n')
+    per = {}
+    kinds = collections.Counter()
+    for f in names:
+        if not f.endswith(SRC_EXT):
+            continue
+        try:
+            t = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        if not FAKEMATCH.search(t):
+            continue
+        n = 0
+        for m in COMMENT.finditer(t):
+            c = m.group(0)
+            if not FAKEMATCH.search(c) or (NOT_FAKEMATCH.search(c) and len(FAKEMATCH.findall(c)) == 1):
+                continue
+            n += 1
+            for label, rx in FAKEMATCH_KINDS:
+                if re.search(rx, c, re.I):
+                    kinds[label] += 1
+                    break
+            else:
+                kinds['Source shape (casts, temporaries, statement order)'] += 1
+        if n:
+            per[f] = n
+    order = {}
+    for key, rel in ORDER_TABLES.items():
+        try:
+            d = json.load(open(os.path.join(root, rel), encoding='utf-8'))
+        except (OSError, ValueError):
+            d = {}
+        d = {k: v for k, v in d.items() if not k.startswith(('#', '_'))} if isinstance(d, dict) else {}
+        order[key] = {'units': len(d), 'entries': sum(_entries(v) for v in d.values()), 'unit_names': sorted(d)}
+    return {'marks': sum(per.values()), 'files': len(per), 'kinds': kinds.most_common(), 'order': order,
+            'top_files': sorted(per.items(), key=lambda kv: (-kv[1], kv[0]))[:60]}
+
+
+def pragma_numbers(src):
+    per = {}
+    names = collections.Counter()
+    for f, t in src.items():
+        ms = CODEGEN_PRAGMA.findall(t)
+        if ms:
+            per[f] = len(ms)
+            names.update(ms)
+    return {'codegen_pragmas': sum(per.values()), 'files': len(per), 'by_name': names.most_common(),
+            'top_files': sorted(per.items(), key=lambda kv: (-kv[1], kv[0]))[:40]}
+
+
+def nonmatching_numbers(root):
+    """Units configure.py still links from the original object."""
+    from pathlib import Path
+    import scan_asm_fns
+    nm = sorted(scan_asm_fns.scan_repo(Path(root))['nonmatching_units'])
+    return {'units': len(nm), 'names': nm}
+
+
 def collect(root=ROOT, dol=None):
     mods = _modules(root, dol)
     P = mods['P']
@@ -183,6 +273,9 @@ def collect(root=ROOT, dol=None):
     part('offsets', lambda: offset_numbers(src))
     part('units', lambda: unit_numbers(src))
     part('asm', P.asm_numbers)
+    part('fakematch', lambda: fakematch_numbers(root))
+    part('pragmas', lambda: pragma_numbers(src))
+    part('nonmatching', lambda: nonmatching_numbers(root))
     return out
 
 
@@ -216,6 +309,17 @@ def summary(d):
         s.update(units=u['units'], units_addr_named=u['addr_named'], units_data_only=u['data_only'])
     if ok('asm'):
         s.update(asm_fns=d['asm']['asm_functions'], asm_with_c=d['asm']['with_c_body'])
+    if ok('fakematch'):
+        f = d['fakematch']
+        o = f['order']
+        s.update(fm_marks=f['marks'], fm_files=f['files'],
+                 fm_reorder_units=o['text']['units'] + o['data']['units'],
+                 fm_reorder_text_fns=o['text']['entries'], fm_reorder_data_syms=o['data']['entries'],
+                 extab_order_units=o['extab']['units'])
+    if ok('pragmas'):
+        s.update(codegen_pragmas=d['pragmas']['codegen_pragmas'])
+    if ok('nonmatching'):
+        s.update(nm_units=d['nonmatching']['units'])
     return s
 
 
@@ -238,6 +342,11 @@ def table(s):
         ('Source units still named by address', '%s / %s' % (g('units_addr_named'), g('units')), pct(g('units_addr_named', 0), g('units', 0))),
         ('Data-only units', '%s' % g('units_data_only'), ''),
         ('Inline-asm game functions', '%s (%s with C)' % (g('asm_fns'), g('asm_with_c')), ''),
+        ('Marked fakematches (comments)', '%s in %s files' % (g('fm_marks'), g('fm_files')), ''),
+        ('Units reordered after compiling (text / data)', '%s (%s fns, %s data)' % (g('fm_reorder_units'), g('fm_reorder_text_fns'), g('fm_reorder_data_syms')), ''),
+        ('Units with a declared extab order', '%s' % g('extab_order_units'), ''),
+        ('Code-generation pragmas (opt_*, scheduling, ...)', '%s' % g('codegen_pragmas'), ''),
+        ('Units still NonMatching', '%s' % g('nm_units'), ''),
     ]
     w = max(len(r[0]) for r in rows)
     return '\n'.join('%-*s  %22s  %s' % (w, *r) for r in rows)
@@ -285,7 +394,7 @@ def cmd_append(a):
     rows = load_history(a.history)
     if any(r['sha'] == a.sha for r in rows):
         print('restoration history: %s already there' % a.sha[:9]); return 0
-    row = {'sha': a.sha, 'ts': a.ts}
+    row = {'sha': a.sha, 'ts': a.ts, 'v': SCHEMA}
     row.update(summary(collect()))
     rows.append(row)
     write_history(a.history, rows)
@@ -295,7 +404,8 @@ def cmd_append(a):
 
 def cmd_backfill(a):
     rows = load_history(a.history)
-    have_days = {_utc(r['ts']).date() for r in rows}
+    # a day is done when one of its rows was measured with today's set of numbers
+    have_days = {_utc(r['ts']).date() for r in rows if r.get('v', 1) >= SCHEMA}
     log = subprocess.run(['git', 'log', '--first-parent', '--format=%H %cI', a.ref], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout.split('\n')
     last_of_day = {}
@@ -324,7 +434,7 @@ def cmd_backfill(a):
             if r.returncode:
                 print('restoration history: %s failed: %s' % (sha[:9], r.stderr.strip()[-300:]), file=sys.stderr)
                 continue
-            row = {'sha': sha, 'ts': ts, 'backfilled': True}
+            row = {'sha': sha, 'ts': ts, 'backfilled': True, 'v': SCHEMA}
             row.update(json.loads(r.stdout))
             rows.append(row); done += 1
     finally:

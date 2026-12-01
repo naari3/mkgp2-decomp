@@ -29,6 +29,16 @@ SERIES = [
     ('unk', 'Members without a name', lambda r: r.get('unk_members'), '', 'down', 'unk_10, field_0x10 and the like'),
     ('units', 'Source units named by address', lambda r: r.get('units_addr_named'), '', 'down',
      'files like anon_80209FA4.cpp; data-only units not counted'),
+    ('fakematch', 'Marked fakematches', lambda r: r.get('fm_marks'), '', 'down',
+     'comments that say fakematch, in src/ and include/; code that matches but is not what the authors wrote'),
+    ('reorder', 'Units reordered after compiling', lambda r: r.get('fm_reorder_units'), '', 'down',
+     'tools/text_order.json and data_order.json: a tool moves functions or data into the original order'),
+    ('pragmas', 'Code-generation pragmas', lambda r: r.get('codegen_pragmas'), '', 'down',
+     '#pragma opt_*, scheduling, peephole and the like inside game sources'),
+    ('asm', 'Inline-asm game functions', lambda r: r.get('asm_fns'), '', 'down',
+     'matched as asm, not yet as C'),
+    ('handvt', 'Vtables written by hand', lambda r: _left(r, 'vt_real', 'vt_total'), '', 'down',
+     'arrays of function pointers where the original had a class'),
 ]
 
 
@@ -38,6 +48,31 @@ def _ratio(r, a, b):
 
 def _ratio_left(r, a, b):
     return 100.0 * (r[b] - r[a]) / r[b] if r.get(b) and a in r else None
+
+
+def _left(r, a, b):
+    return r[b] - r[a] if a in r and b in r else None
+
+
+def change(rows, key, days=7):
+    """(delta, days) of `key` against the newest row at least `days` old, or None."""
+    from datetime import timedelta
+    have = sorted((restoration._utc(r['ts']), r[key]) for r in rows if key in r and 'ts' in r)
+    if len(have) < 2:
+        return None
+    now_t, now_v = have[-1]
+    old = [v for t, v in have if t <= now_t - timedelta(days=days)]
+    if not old:
+        return None
+    return now_v - old[-1], days
+
+
+def change_text(rows, key, days=7):
+    c = change(rows, key, days)
+    if c is None:
+        return ''
+    d = c[0]
+    return '%s in %d days' % ('\u00b10' if d == 0 else '%+d' % d if d > 0 else '\u2212%d' % -d, c[1])
 
 
 def daily(rows):
@@ -90,7 +125,80 @@ def tiles(s):
     if 'units' in s:
         out.append(tile('Units named by address', fmt(s['units_addr_named']),
                         'of %s source units; plus %s data-only units' % (fmt(s['units']), fmt(g('units_data_only', 0)))))
+    if 'fm_marks' in s:
+        out.append(tile('Marked fakematches', fmt(s['fm_marks']),
+                        'comments in %s files; plus %s units reordered after compiling'
+                        % (fmt(s['fm_files']), fmt(g('fm_reorder_units', 0)))))
+    if 'codegen_pragmas' in s:
+        out.append(tile('Code-generation pragmas', fmt(s['codegen_pragmas']), '#pragma opt_*, scheduling and the like'))
+    if 'asm_fns' in s:
+        out.append(tile('Inline-asm functions left', fmt(s['asm_fns']), 'game functions matched as asm; %s have a C body for the port'
+                        % fmt(g('asm_with_c', 0))))
     return '\n'.join(out)
+
+
+def fakematch_section(d, rows, repo_url, commit):
+    f = d.get('fakematch', {})
+    if 'marks' not in f:
+        return ''
+    ref = commit or 'main'
+    o = f['order']
+    out = ['<h2 id="fakematch">Fakematches</h2>',
+           '<p class="meta">A fakematch compiles to the original bytes without being the code the authors wrote: permuter output, '
+           'a cast or temporary that only steers register allocation, a per-function compiler setting, a function nobody calls '
+           'that only puts strings in the right place. They are allowed but must carry a comment that says <code>fakematch</code> '
+           'and names the natural code (<a href="%s/blob/%s/docs/matching_rules.md">docs/matching_rules.md</a>, section 3). '
+           'This counts those comments: <b>%s</b> in %s files%s. Each one is a candidate for a natural rewrite.</p>'
+           % (E(repo_url), E(ref), fmt(f['marks']), fmt(f['files']),
+              (' (' + E(change_text(rows, 'fm_marks')) + ')') if change_text(rows, 'fm_marks') else '')]
+    out.append(details_table('By what the comment describes (sorted by keywords, approximate)', ['Kind', '#Comments'],
+                             [[E(k), n] for k, n in f['kinds']]))
+    out.append(details_table('Files with the most marked fakematches', ['File', '#Comments'],
+                             [['<a href="%s/blob/%s/%s"><code>%s</code></a>' % (E(repo_url), E(ref), E(p), E(p)), n]
+                              for p, n in f['top_files']]))
+    rows_o = []
+    for key, label in (('text', 'Functions moved inside .text (tools/reorder_text.py)'),
+                       ('data', 'Data moved inside its section (tools/reorder_data.py)'),
+                       ('extab', 'Exception-table order declared (tools/reorder_extab.py; not counted as fakematch)')):
+        rows_o.append([E(label), o[key]['units'], o[key]['entries']])
+    out.append(details_table('Units that a tool reorders after compiling', ['What', '#Units', '#Entries'], rows_o))
+    names = o['text']['unit_names'] + o['data']['unit_names']
+    if names:
+        out.append('<p class="meta">Reordered units: %s</p>' % ', '.join('<code>%s</code>' % E(n) for n in sorted(set(names))))
+    p = d.get('pragmas', {})
+    if 'by_name' in p:
+        out.append(details_table('Code-generation pragmas in game sources (%s in %s files; most are marked fakematches too)'
+                                 % (fmt(p['codegen_pragmas']), fmt(p['files'])), ['Pragma', '#Uses'],
+                                 [['<code>%s</code>' % E(k), n] for k, n in p['by_name']]))
+    return '\n  '.join(out)
+
+
+def overall_cards(s, rows):
+    """Cards for the Overall block of index.html: what is matched but not yet
+    the original source."""
+    g = s.get
+    cards = []
+
+    def sub(text, key):
+        c = change_text(rows, key)
+        return text + (' · ' + c if c else '')
+    if 'fm_marks' in s:
+        cards.append(('Marked fakematches', fmt(s['fm_marks']), sub('in %s files' % fmt(s['fm_files']), 'fm_marks'), 'restoration.html#fakematch'))
+        cards.append(('Reordered after compile', fmt(g('fm_reorder_units', 0)),
+                      sub('units; %s functions, %s data moved by a tool' % (fmt(g('fm_reorder_text_fns', 0)), fmt(g('fm_reorder_data_syms', 0))),
+                          'fm_reorder_units'), 'restoration.html#fakematch'))
+    if 'asm_fns' in s:
+        cards.append(('Inline-asm functions left', fmt(s['asm_fns']), sub('game functions not yet C', 'asm_fns'), 'restoration.html'))
+    if 'vt_total' in s:
+        cards.append(('Hand-written vtables left', fmt(s['vt_total'] - s['vt_real']),
+                      '%s / %s emitted by the compiler' % (fmt(s['vt_real']), fmt(s['vt_total'])), 'restoration.html'))
+    if 'nm_units' in s:
+        cards.append(('NonMatching units', fmt(s['nm_units']), sub('linked from the original object', 'nm_units'), 'restoration.html'))
+    if 'codegen_pragmas' in s:
+        cards.append(('Code-generation pragmas', fmt(s['codegen_pragmas']), sub('opt_*, scheduling and the like', 'codegen_pragmas'),
+                      'restoration.html#fakematch'))
+    return ''.join('    <a class="card card-link" href="%s"><div class="label">%s</div><div class="value">%s</div><div class="sub">%s</div></a>\n'
+                   % (E(c[3]), E(c[0]), E(c[1]), E(c[2])) for c in cards)
 
 
 STATE_LABEL = {'named': 'Class, original name', 'real': 'Class, placeholder name', 'hand': 'Table written by hand'}
@@ -199,6 +307,7 @@ def render(d, hist_rows, version='GNLJ82', commit=None, repo_url='https://github
         version=E(version), commit_part=commit_part, tiles=tiles(s), charts=chart_html,
         chart_data=json.dumps(charts).replace('</', '<\\/'),
         classes=classes_section(d.get('classes', {'error': 'missing'}), repo_url, commit),
+        fakematch=fakematch_section(d, hist_rows, repo_url, commit),
         types_extra=types_extra, data_extra=data_extra, off_extra=off_extra, asm_line=asm_line,
         state_labels=json.dumps(STATE_LABEL), repo=E(repo_url), extra=extra_html)
 
@@ -310,6 +419,8 @@ PAGE = '''<!doctype html>
   {off_extra}
   {asm_line}
 
+  {fakematch}
+
 <div style="overflow-x:auto">
 {extra}
 </div>
@@ -414,6 +525,7 @@ def write(out_dir, history=None, version='GNLJ82', commit=None, repo_url='https:
     with open(os.path.join(out_dir, 'restoration_history.jsonl'), 'w', encoding='utf-8') as f:
         for r in rows:
             f.write(json.dumps(r, sort_keys=True) + '\n')
+    write.rows = rows
     return restoration.summary(d)
 
 

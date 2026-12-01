@@ -36,6 +36,15 @@ the committed `docs/notes/rtti_classes.tsv` when there is no dol).
 | Accesses by byte offset | `offset_accesses` | `*(T *)((char *)p + 0x10)` written out, and uses of the per-file macros that wrap it (`F(o)`, `P(o)`). Same patterns as mkgp2-pc `port/tools/pointer_width_census.py`. |
 | Units named by address | `units_addr_named` / `units`, `units_data_only` | Source files whose name holds an address (`anon_80209FA4.cpp`); data-only units are counted apart. |
 | Inline-asm functions | `asm_fns`, `asm_with_c` | Game functions that are inline asm in the default build, and how many have a C body under `NON_MATCHING`. |
+| Marked fakematches | `fm_marks`, `fm_files` | Comments that contain the word `fakematch` (any case), one per comment, in all of `src/` and `include/` (libraries too). A run of `//` lines is one comment; "not a fakematch" is skipped. The rule that every fakematch carries such a comment is `docs/matching_rules.md` section 3, so an unmarked one is not counted: mark it. The page also sorts them by keyword (permuter, pragma, uncalled function, ...); that split is approximate. |
+| Units reordered after compiling | `fm_reorder_units`, `fm_reorder_text_fns`, `fm_reorder_data_syms`, `extab_order_units` | Units listed in `tools/text_order.json` (`reorder_text.py`) and `tools/data_order.json` (`reorder_data.py`, counted as soon as the file exists), with the number of functions / data symbols they name. `tools/extab_order.json` is counted apart and is not called a fakematch. |
+| Code-generation pragmas | `codegen_pragmas` | `#pragma opt_*`, `scheduling`, `peephole`, `optimization_level`, `optimize_for_size`, `ppc_unroll_*` lines in `src/game` and `include/game`, without the `reset` lines. |
+| Units still NonMatching | `nm_units` | `Object(NonMatching, ...)` in `configure.py`. |
+
+The index page shows the "matched, but not yet the original source" numbers
+(fakematches, reordered units, inline asm, hand-written vtables, NonMatching
+units, pragmas) as a second row of cards under Overall, each with its change
+over the last 7 days of history.
 
 Two of these go the "wrong" way while code is still being turned into C:
 byte-offset accesses and unnamed members appear when an asm function becomes
@@ -58,13 +67,16 @@ python3 tools/restoration.py backfill --history F --ref SHA --limit 40
 `backfill` adds one row per past day that the file has no row for (the last
 first-parent commit of the day, UTC). It checks those commits out into a
 temporary worktree and measures them with today's tools, so the whole past is
-counted by one rule; rows it made carry `"backfilled": true`. If a counting
-rule changes, delete the file on `progress-data` and the next runs rebuild it
-day by day. The page charts the last row of each day and starts after the
+counted by one rule; rows it made carry `"backfilled": true`. Every row
+carries `"v"`, the `SCHEMA` number of `tools/restoration.py`; a day whose rows
+are all older than today's `SCHEMA` is measured again. So when a number is
+added, raise `SCHEMA` and the next runs fill it in for the past (40 days per
+run). If a counting rule changes, delete the file on `progress-data` and the
+next runs rebuild it day by day. The page charts the last row of each day and starts after the
 last pause longer than 30 days.
 
 ## Adding a number
 
-1. Count it in `tools/restoration.py` (`collect`) and give it a key in `summary`.
+1. Count it in `tools/restoration.py` (`collect`), give it a key in `summary` and raise `SCHEMA`.
 2. Add a `SERIES` row (chart) or a tile in `tools/gen_restoration_page.py`.
 3. Add a row to the table above.

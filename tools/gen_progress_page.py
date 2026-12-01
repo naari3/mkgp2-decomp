@@ -339,6 +339,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .card .label {{ font-size: 0.85rem; color: #8b949e; text-transform: uppercase; letter-spacing: 0.04em; }}
   .card .value {{ font-size: 1.6rem; font-weight: 600; color: #f0f6fc; margin-top: 0.25rem; }}
   .card .sub {{ font-size: 0.85rem; color: #8b949e; margin-top: 0.25rem; }}
+  a.card-link {{ display: block; text-decoration: none; color: inherit; }}
+  a.card-link:hover {{ border-color: #8b949e; }}
   .bar {{ position: relative; height: 1.4rem; background: #21262d; border-radius: 3px; overflow: hidden; }}
   .bar-fill {{ height: 100%; }}
   .bar-label {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -442,7 +444,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="card"><div class="label">Fuzzy match</div><div class="value">{fuzzy_pct:.2f}%</div>
       <div class="sub">objdiff fuzzy score</div></div>
   </div>
-{history_section}
+{quality_section}{history_section}
 {port_section}
   <h2>Categories</h2>
   {category_rows}
@@ -1545,6 +1547,7 @@ def main() -> int:
     # index.html, and a short summary here. The port-readiness table moved there.
     # The site still builds without it.
     port_section = ""
+    quality_section = ""
     try:
         import port_readiness
         import gen_restoration_page
@@ -1554,6 +1557,12 @@ def main() -> int:
             str(args.out_dir), str(args.restoration_history) if args.restoration_history else None,
             args.version, args.commit, args.repo_url, extra_html=port_readiness.html_section(pr))
         port_section = gen_restoration_page.index_section(rs)
+        cards = gen_restoration_page.overall_cards(rs, getattr(gen_restoration_page.write, "rows", []))
+        if cards:
+            quality_section = (
+                '  <p class="meta" style="margin:1rem 0 0.5rem">Matched, but not yet the original source '
+                '(lower is better; counted from the sources by <code>tools/restoration.py</code>):</p>\n'
+                '  <div class="summary">\n' + cards + '  </div>\n')
     except Exception as e:
         print(f"warning: source restoration page skipped: {e!r}", file=sys.stderr)
 
@@ -1565,6 +1574,7 @@ def main() -> int:
         commit_part=commit_part,
         history_section=history_section,
         port_section=port_section,
+        quality_section=quality_section,
         matched_pct=measures.matched_code_percent,
         matched_bytes=format_bytes(measures.matched_code),
         total_bytes=format_bytes(measures.total_code),

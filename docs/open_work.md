@@ -106,7 +106,7 @@ counted: `docs/notes/restoration.md`). Every change here must leave
 | Functions with a name | 4281 of 7611 | one unit or one class per agent | Conflict-prone: every rename edits `config/GNLJ82/symbols.txt`. Batch by address range, one agent per range, rebase before each push |
 | Source units still named by address | 755 of 2048 | follows naming | Same as naming; a unit rename also edits `configure.py` and `splits.txt` |
 | Data symbols with a name | 1006 of 32426 | by owning unit | Same as naming |
-| Marked fakematches | 155 comments in 106 files of `src/` | one function per agent: find the natural form (`docs/matching_rules.md` section 3) | Yes, by unit, with a claim |
+| Marked fakematches | 185 comments in 119 files of `src/` and `include/` (`python3 tools/restoration.py`, charted on the restoration page) | one function per agent: find the natural form (`docs/matching_rules.md` section 3) | Yes, by unit, with a claim |
 
 The PC port benefits most from the first row (each real class removes a
 piece of the port's C++ ABI bridge) and from typed members.
