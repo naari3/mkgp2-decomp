@@ -1,5 +1,5 @@
 /*
- * 0x8016730C..0x801674AC: small sound-handle wrappers (stop / restart with
+ * 0x80167310..0x801674AC: small sound-handle wrappers (stop / restart with
  * fixed fade parameters).
  */
 
@@ -44,9 +44,6 @@ extern void fn_801FFFF4(SndVoice *);
 extern SndVoice *fn_8020007C(int, int, int);
 
 #pragma exceptions on
-
-void fn_8016730C(void) {
-}
 
 void fn_80167310(SndSlot8 *self) {
     if (self->voice) {

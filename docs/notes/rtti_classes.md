@@ -917,7 +917,7 @@ which tables `-inline deferred` puts in front:
   clDKBirdB members, with or without `inline`) gave either the right text
   order or the right name order, never both.
 
-### Looked at, not started: the test-mode scene (2026-12-01)
+### clCSSceneTest and its five pages (2026-12-01, landed)
 
 clCSSceneTest and its five pages clCSPartsTest, clCSPartsRankTest,
 clCSPartsGetItemTest, clCSPartsTitleTest, clCSPartsSpriteTest (all
@@ -964,6 +964,30 @@ and its functions' strings, then "PageOneX" and its strings; `.data` scene
 list and vtable, page two list and vtable, page one list and vtable (the last
 referenced page comes first). That is the test-mode layout: the page classes
 are written entirely inside their class bodies.
+
+**Landed** as `src/game/clCSSceneTest.cpp` (GC/1.3.2, `-Cpp_exceptions on
+-use_lmw_stmw on -RTTI on -rostr -inline deferred,auto`), replacing the twelve
+units and four autodata pieces; `Sound_8016730C.cpp` became
+`Sound_80167310.cpp` (its first function, the empty `fn_8016730C`, is
+clCSPartsSpriteTest::Draw). What it took:
+
+- Scene members out of line in reverse address order; the five page classes
+  entirely in their class bodies, members declared Finish, destructor,
+  Update, Draw. `clSceneInterface`, `clYTaskInterface`, `clCTaskInterface`
+  and `clCSPartsInerface` (the type of clCSPartsTest's model, so that its
+  name lands after clCSPartsTest's) are keyless inline classes too.
+- Their weak vtables and inline members come out as extra copies; they are
+  renamed to the existing symbols (`lbl_803FE0C8`, `lbl_8048ECF8`,
+  `lbl_8048ED10`, `lbl_8048EB44`, `dtor_8007D0D4`, `dtor_801419C8`,
+  `fn_80141A24`, `dtor_8013EB50`, `fn_8013EB44`..) and mwld drops them.
+  That only works while the object keeps its `.comment` section: MWLD reads
+  the weak flag from there, not from the ELF binding. The `DATA_ALIGN4_TUS`
+  rule (`postprocess_data_alignment.py`) removes `.comment`, and then every
+  renamed weak copy is "multiply-defined" against the strong one. Use
+  `"#align4": ".data"` in extab_user_renames.json instead, which keeps it.
+- The 7-word entry copied in clCSPartsGetItemTest's constructor is
+  `{ {int,int}, int, {int,int}, int, float }`: the two pairs are copied as
+  8-byte members (two loads, two stores).
 
 ### clRipple (2026-12-01)
 
