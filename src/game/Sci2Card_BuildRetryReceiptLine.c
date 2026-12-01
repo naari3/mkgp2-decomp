@@ -3116,6 +3116,8 @@ C_REGION_END
 #ifdef NON_MATCHING
 #pragma push
 #pragma cplusplus on
+#pragma exceptions on
+#pragma use_lmw_stmw on
 #pragma inline_max_size(10000)
 extern "C" {
 extern unsigned char lbl_806D1224;
@@ -3123,11 +3125,67 @@ extern struct CardPlayerSnapshot_p14 SetCourseParams_bss_805D275C;
 extern void Sci2Card_GetResponsePayload(void *card, void *payload);
 extern unsigned char fn_801D4FF4(void *player, const void *raw, unsigned char publish);
 extern void PlayerData_ResetForFlow(void);
+/* Draft notes (92.83%, same instruction count as the target, see
+ * docs/regalloc_patterns.md section 122):
+ * - the player data is one flat class copied with the implicit operator=;
+ *   every scalar member is its own statement, `rec[16]` is one block move,
+ *   which gives the target's two blocks in the first copy and one block of
+ *   46 loads in the snapshots;
+ * - the conditions read the same typed object so that they reuse the
+ *   bytes the copy loaded;
+ * - the cast on the snapshot destination keeps it in a pointer temporary.
+ * Left: both snapshots read words 4 and 8 through the freshly made
+ * &g_playerData (with word 0) in the target, here through the base shared
+ * with the first copy; two register swaps in the first copy. */
+#pragma pack(push, 4)
+struct CardReadPlayer_p23 {
+    unsigned int word000_p14, word004_p14, word008_p14;
+    unsigned char byte00C_p14;
+    unsigned char byte00D_p14;
+    unsigned short half00E_p14;
+    unsigned short half010_p14;
+    unsigned int word014_p14;
+    unsigned char byte018_p14;
+    unsigned char byte019_p14;
+    unsigned char byte01A_p14;
+    unsigned int word01C_p14, word020_p14, word024_p14, word028_p14, word02C_p14;
+    unsigned int word030_p14, word034_p14, word038_p14, word03C_p14;
+    unsigned int word040_p14, word044_p14, word048_p14, word04C_p14, word050_p14;
+    unsigned int word054_p14, word058_p14, word05C_p14, word060_p14, word064_p14;
+    unsigned int rec[16];
+    unsigned char unlockFlags[0x79];
+    unsigned char bytes121[0x69];
+    unsigned int unlockIdx_p14;
+    unsigned int word190_p14, word194_p14;
+    signed char byte198_p14; unsigned char byte199_p14, byte19A_p14, byte19B_p14, byte19C_p14;
+    unsigned char byte19D_p14, byte19E_p14, byte19F_p14, byte1A0_p14;
+    unsigned int word1A4_p14;
+    unsigned char byte1A8_p14;
+    unsigned int word1AC_p14;
+    unsigned char byte1B0_p14, byte1B1_p14;
+    unsigned int word1B4_p14;
+    unsigned char byte1B8_p14, byte1B9_p14;
+    struct CardPackedWords_p14 words1BA_p14;
+    unsigned int word1D4_p14;
+    unsigned char byte1D8_p14, byte1D9_p14, byte1DA_p14;
+};
+#pragma pack(pop)
+typedef char CheckCardReadPlayer_p23[sizeof(CardReadPlayer_p23) == 0x1DC ? 1 : -1];
 
+struct CardReadBackup_p23 {
+    unsigned char prefix000[0x64];
+    unsigned char captured;
+    unsigned char prefix065[0x90 - 0x65];
+    CardReadPlayer_p23 player;
+    int receiptCount;
+};
+extern CardReadPlayer_p23 g_playerData_p23;
+extern CardReadPlayer_p23 SetCourseParams_bss_805D275C_p23;
+extern CardReadBackup_p23 lbl_80598A60_p23;
 static inline void CardSM_Snapshot(void)
 {
-    lbl_80598A60_p14.captured_p14 = 1;
-    lbl_80598A60_p14.player_p14 = g_playerData_p14;
+    lbl_80598A60_p23.captured = 1;
+    *(CardReadPlayer_p23 *)&lbl_80598A60_p23.player = g_playerData_p23;
     card_backup_p14();
 }
 
@@ -3156,9 +3214,9 @@ unsigned char card_read_state_machine(void)
             lbl_806D1224 = 1;
             memset_p0(lbl_805AC55C_p2, 0, 0x45);
             Sci2Card_GetResponsePayload(card, lbl_805AC55C_p2);
-            if (fn_801D4FF4(&g_playerData_p14, lbl_805AC55C_p2, 1) == 1) {
-                SetCourseParams_bss_805D275C = g_playerData_p14;
-                if ((signed char)g_playerData_p14.inventory.byte198_p14 > 0 && g_playerData_p14.inventory.byte199_p14 == 0) {
+            if (fn_801D4FF4(&g_playerData_p23, lbl_805AC55C_p2, 1) == 1) {
+                SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
+                if (g_playerData_p23.byte198_p14 > 0 && g_playerData_p23.byte199_p14 == 0) {
                     lbl_806D1214_p15 = 2;
                     lbl_806D122A_p2 = 0;
                     lbl_806D1210_p2 = 1;
@@ -3168,8 +3226,8 @@ unsigned char card_read_state_machine(void)
                     lbl_806D122A_p2 = 0;
                     lbl_806D1210_p2 = 3;
                     lbl_806D122B_p2 = 0;
-                    if (g_playerData_p14.inventory.byte199_p14 == 1) {
-                        g_playerData_p14.inventory.byte198_p14 = 0;
+                    if (g_playerData_p23.byte199_p14 == 1) {
+                        g_playerData_p23.byte198_p14 = 0;
                         lbl_806D1214_p15 = 6;
                     } else {
                         lbl_806D1214_p15 = 5;
