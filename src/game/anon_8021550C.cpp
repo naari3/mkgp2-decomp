@@ -35,155 +35,47 @@ void Tachometer_SetMaxSpeedRef(float v);
 
 /* ---- start countdown ---- */
 
-struct CountBase {
-    virtual ~CountBase() {}
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    virtual void Start(int delay) = 0;
-    virtual void _keyB();
-    int delay;
-    CountBase() : delay(-1) {}
-};
-
+#define CLCDISPINTERFACE_WEAK_TABLE
+#include "game/types/clCDispInterface.h"
 #include "game/types/CountPos.h"
 
-extern "C" const CountPos lbl_803C3EA0[2][6];
+static const CountPos countPos[2][6] = {
+    {
+        { 607.0f, 415.0f, 1.0f },
+        { 544.0f, 413.0f, 1.0f },
+        { 563.0f, 413.0f, 1.0f },
+        { 579.0f, 413.0f, 1.0f },
+        { 565.0f, 413.0f, 1.0f },
+        { 625.0f, 413.0f, 1.0f },
+    },
+    {
+        { 589.0f, 452.0f, 1.0f },
+        { 526.0f, 450.0f, 1.0f },
+        { 545.0f, 450.0f, 1.0f },
+        { 561.0f, 450.0f, 1.0f },
+        { 547.0f, 450.0f, 1.0f },
+        { 607.0f, 450.0f, 1.0f },
+    },
+};
 
-struct CountdownHud : CountBase {
-    /* Keep the original vtable external. */
-    virtual void _key();
+class clCoinDisp : public clCDispInterface {
+public:
     int layer;
     int sprites[6];
     int state;
     int value;
     VHolder<FlowFaderF> slide;
     VHolder<FlowFaderF> zoom;
-    CountdownHud(int layer_);
-    ~CountdownHud();
-    void Update();
-    void Draw();
-    void Start(int delay);
+    clCoinDisp(int layer_);
+    virtual ~clCoinDisp();
+    virtual void Update();
+    virtual void Draw();
+    virtual void Start(int delay);
     void SetValue(int v);
 };
 
-void CountdownHud::Start(int n) {
-    if (state < 4) {
-        delay = n + 1;
-    }
-}
-
-void CountdownHud::Draw() {
-}
-
-void CountdownHud::Update() {
-    switch (state) {
-    case -1:
-        if (g_countdownPhase <= 3) {
-            state = 0;
-        }
-        return;
-    case 0:
-        slide.p->Step();
-        if (slide.p->Done()) {
-            state = 1;
-        }
-        break;
-    case 1:
-        if (g_countdownPhase <= 2) {
-            zoom.p->Set(lbl_806DAE88, lbl_806DAE8C, 4);
-            state = 2;
-        }
-        break;
-    case 2:
-        if (zoom.p->Done() && lbl_806DAE88 == zoom.p->Value()) {
-            state = 3;
-        }
-        break;
-    case 3:
-        break;
-    case 4:
-        slide.p->Step();
-        if (slide.p->Done()) {
-            state = 5;
-            fn_80120A08(0xB74);
-            fn_80120A08(0xB73);
-            fn_80120A08(0xBD4);
-            for (int i = 0; i < 6; i++) {
-                SpriteHandle_SetActiveFlag(sprites[i], 0);
-                SpriteHandle_RecomputeCull(sprites[i]);
-            }
-            return;
-        }
-        break;
-    case 5:
-        return;
-    }
-    if (delay > 0) {
-        delay--;
-        if (delay <= 0) {
-            delay = 0;
-            state = 4;
-            slide.p->Set(lbl_806DAE90, lbl_806DAE94, 7);
-        }
-    }
-    if (state >= 5) {
-        return;
-    }
-    float off = slide.p->Value();
-    int big = 0;
-    if (g_gameMode == 2) {
-        big = 1;
-    }
-    SpriteLayer_SetResource(sprites[2], fn_8020A900(value, 1) + 0xB69);
-    SpriteLayer_SetResource(sprites[3], fn_8020A900(value, 0) + 0xB69);
-    for (int i = 0; i < 6; i++) {
-        const CountPos *p = &lbl_803C3EA0[big][i];
-        float x = p->x - off;
-        float s = p->scale * zoom.p->Value();
-        fn_8011F804(sprites[i], x, p->y);
-        fn_8011F744(sprites[i], s, s);
-        SpriteHandle_SetActiveFlag(sprites[i], 1);
-        SpriteHandle_RecomputeCull(sprites[i]);
-    }
-    Tachometer_SetDisplaySpeedRef(off);
-    Tachometer_SetMaxSpeedRef(zoom.p->Value());
-    zoom.p->Step();
-    if (zoom.p->Done()) {
-        float v = zoom.p->Value();
-        if (lbl_806DAE8C == v) {
-            zoom.p->Set(lbl_806DAE8C, lbl_806DAE88, 4);
-        } else if (lbl_806DAE88 == v) {
-            zoom.p->Set(lbl_806DAE88, lbl_806DAE88, 1);
-        }
-    }
-}
-
-void CountdownHud::SetValue(int v) {
-    if (v > 99) {
-        v = 99;
-    } else if (v < 0) {
-        v = 0;
-    }
-    value = v;
-}
-
-extern "C" void fn_80215DB0(void) {
-    PreloadResource(0xB74);
-    PreloadResource(0xB73);
-    PreloadResource(0xBD4);
-}
-
-extern "C" CountdownHud *fn_80215DE4(int layer) {
-    return new CountdownHud(layer);
-}
-
-CountdownHud::~CountdownHud() {
-    for (int i = 0; i < 6; i++) {
-        SpriteHandle_Destroy(sprites[i]);
-    }
-}
-
-CountdownHud::CountdownHud(int layer_)
+/* Deferred code generation: definitions are in reverse address order. */
+clCoinDisp::clCoinDisp(int layer_)
     : layer(layer_), state(-1), value(0), slide(new FlowFaderF(lbl_806DAE90)),
       zoom(new FlowFaderF(lbl_806DAE90)) {
     PreloadResource(0xB74);
@@ -226,5 +118,122 @@ CountdownHud::CountdownHud(int layer_)
     for (int i = 0; i < 6; i++) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
+    }
+}
+
+clCoinDisp::~clCoinDisp() {
+    for (int i = 0; i < 6; i++) {
+        SpriteHandle_Destroy(sprites[i]);
+    }
+}
+
+extern "C" clCoinDisp *fn_80215DE4(int layer) {
+    return new clCoinDisp(layer);
+}
+
+extern "C" void fn_80215DB0(void) {
+    PreloadResource(0xB74);
+    PreloadResource(0xB73);
+    PreloadResource(0xBD4);
+}
+
+void clCoinDisp::SetValue(int v) {
+    if (v > 99) {
+        v = 99;
+    } else if (v < 0) {
+        v = 0;
+    }
+    value = v;
+}
+
+void clCoinDisp::Update() {
+    switch (state) {
+    case -1:
+        if (g_countdownPhase <= 3) {
+            state = 0;
+        }
+        return;
+    case 0:
+        slide.p->Step();
+        if (slide.p->Done()) {
+            state = 1;
+        }
+        break;
+    case 1:
+        if (g_countdownPhase <= 2) {
+            zoom.p->Set(lbl_806DAE88, lbl_806DAE8C, 4);
+            state = 2;
+        }
+        break;
+    case 2:
+        if (zoom.p->Done() && lbl_806DAE88 == zoom.p->Value()) {
+            state = 3;
+        }
+        break;
+    case 3:
+        break;
+    case 4:
+        slide.p->Step();
+        if (slide.p->Done()) {
+            state = 5;
+            fn_80120A08(0xB74);
+            fn_80120A08(0xB73);
+            fn_80120A08(0xBD4);
+            for (int i = 0; i < 6; i++) {
+                SpriteHandle_SetActiveFlag(sprites[i], 0);
+                SpriteHandle_RecomputeCull(sprites[i]);
+            }
+            return;
+        }
+        break;
+    case 5:
+        return;
+    }
+    if (id > 0) {
+        id--;
+        if (id <= 0) {
+            id = 0;
+            state = 4;
+            slide.p->Set(lbl_806DAE90, lbl_806DAE94, 7);
+        }
+    }
+    if (state >= 5) {
+        return;
+    }
+    float off = slide.p->Value();
+    int big = 0;
+    if (g_gameMode == 2) {
+        big = 1;
+    }
+    SpriteLayer_SetResource(sprites[2], fn_8020A900(value, 1) + 0xB69);
+    SpriteLayer_SetResource(sprites[3], fn_8020A900(value, 0) + 0xB69);
+    for (int i = 0; i < 6; i++) {
+        const CountPos *p = &countPos[big][i];
+        float x = p->x - off;
+        float s = p->scale * zoom.p->Value();
+        fn_8011F804(sprites[i], x, p->y);
+        fn_8011F744(sprites[i], s, s);
+        SpriteHandle_SetActiveFlag(sprites[i], 1);
+        SpriteHandle_RecomputeCull(sprites[i]);
+    }
+    Tachometer_SetDisplaySpeedRef(off);
+    Tachometer_SetMaxSpeedRef(zoom.p->Value());
+    zoom.p->Step();
+    if (zoom.p->Done()) {
+        float v = zoom.p->Value();
+        if (lbl_806DAE8C == v) {
+            zoom.p->Set(lbl_806DAE8C, lbl_806DAE88, 4);
+        } else if (lbl_806DAE88 == v) {
+            zoom.p->Set(lbl_806DAE88, lbl_806DAE88, 1);
+        }
+    }
+}
+
+void clCoinDisp::Draw() {
+}
+
+void clCoinDisp::Start(int n) {
+    if (state < 4) {
+        id = n + 1;
     }
 }

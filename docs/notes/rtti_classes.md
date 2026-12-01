@@ -500,3 +500,27 @@ the base list, table, two records and two names.
   original file's `.rodata` (a 255-float table used by code in front of
   this unit), so the real file is larger than this unit; literals in place
   will only work after that merge.
+
+### clCoinDisp and the first clCDispInterface table (GC/2.6, 2026-12-01)
+
+`game/anon_8021550C.cpp` (was `CountdownHud : CountBase`, each with a dummy
+key virtual) now also holds `game/dtor_8021617C.c`. Read off the data:
+`.data` is clCoinDisp base list and table, the jump table of `Update`, then
+the clCDispInterface table; the base destructor is the last function.
+
+- That is the deferred shape with a KEYLESS base: the keyed class is popped
+  first, the deferred functions follow (jump table), and the base table is
+  only queued when generated code first names it, so it comes last, and its
+  out-of-line destructor (needed by the table) after all other code.
+- clCDispInterface in the original has three pure slots after the
+  destructor and everything inline. `#define CLCDISPINTERFACE_WEAK_TABLE`
+  before `game/types/clCDispInterface.h` declares that. This unit is the
+  first in link order that emits the weak table and the weak destructor,
+  so mwld keeps its copies: `lbl_804EDB28` and `dtor_8021617C` are the
+  compiler's now, not a C file and an array.
+- Went through on the first compile with: definitions reversed,
+  `-inline deferred,noauto -RTTI on -rostr`, the position table as a
+  `static const` array in front (parse-time data comes before the names).
+- The member at +4 of clCDispInterface is called `id` in the shared header
+  but every derived class uses it as a countdown set by slot 3
+  (`Start(n)`: `id = n + 1`). Renaming it is open.
