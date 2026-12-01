@@ -2146,7 +2146,7 @@ config.libs = [
             Object(Matching, "game/fn_801B7B04.c"),
             Object(Matching, "game/GetCourseSelectEntry.c"),
             Object(Matching, "game/fn_801BA318.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
-            Object(NonMatching, "game/anon_801D286C.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i include/libc"]),
+            Object(Matching, "game/anon_801D286C.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i include/libc"]),
             Object(Matching, "game/anon_801D2F0C.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-i include/libc"]),
             Object(Matching, "game/fn_801D3480.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"], extab_padding=b""),
             Object(Matching, "game/fn_801D3B7C.cpp", extra_cflags=["-Cpp_exceptions on"]),

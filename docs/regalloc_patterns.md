@@ -3244,3 +3244,16 @@ r8 and force centre Y into a saved register. The linked original orders
 all 22 functions by address with deferred inline generation, while its
 exception tables use a separate order. The countdown's scale holder has
 one out-of-line destructor used by both the normal and exceptional paths.
+
+### Top-level const on a signed halfword argument (GC/1.3.2)
+
+In the ranking panel constructor, the two screen animation IDs come from a
+signed short table. Declaring the by-value argument of Sprite_SetAnimParam as
+`const short` gives the same function type as `short`. MWCC loads each ID
+directly into r5. With plain `short` it loads into a virtual register and
+copies to r5. The allocator coalesces both copies, but retains their virtual
+registers as neighbours of the live constructor arguments. This changes the
+saved-register assignments throughout the constructor. The last mode argument
+of the driver constructor is a selection between two values of the same enum.
+The compiler branches between their immediates. With literal int zero and two
+it computes an arithmetic mask instead.

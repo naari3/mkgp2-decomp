@@ -8,14 +8,14 @@ extern const float lbl_806DA000, lbl_806DA004, lbl_806DA008;
 void fn_8019FF6C(RankingSprite *, int);
 void fn_801F9014(void *, const char *, ...);
 unsigned char fn_8019FF8C(RankingSprite *, int, void *);
-void Sprite_SetAnimParam(RankingSprite *, int, short);
+int Sprite_SetAnimParam(RankingSprite *, short key, const short value);
 int GetDisplayBufferIndex();
 short fn_80231A20(int);
 int fn_80231B94(int);
 void RenderObj_ItemStateMachine_Timed(RankingDriver *, int, float, float);
 }
 /* Ranking curve samples, character names, panel placements and animation IDs. */
-static const float rankingCurve[255] = {
+extern "C" const float lbl_8039BF88[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
     66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
     66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
@@ -90,7 +90,7 @@ SHARED_STATIC const char rankingName8039C438[12] = "\x82\x78\x82\x6E\x82\x72\x82
 SHARED_STATIC const char rankingName8039C444[12] = "\x82\x6C\x82\x93\x81\x44\x82\x6F";
 SHARED_STATIC const char rankingName8039C450[12] = "\x82\x76\x82\x60\x82\x6B\x82\x74";
 SHARED_STATIC const char rankingNameMame[12] = "\x82\x6C\x82\x60\x82\x6C\x82\x64";
-/* The target has an unresolved 12-byte zero run before this table. */
+static const char rankingEmptyName[12] = "";
 static const RankingPlacement rankingPlacements[4] = {
     { -8.2f, 1.5f, 3.0f, -34.2f, 1.5f, 3.0f, 20.0f, -20.0f },
     { 14.5f, 1.5f, 3.0f, 48.5f, 1.5f, 3.0f, 20.0f, -40.0f },
@@ -104,7 +104,7 @@ static const short rankingScreenParams[4][3] = {
     { 6899, 6903, 3111 },
 };
 static const short rankingLabels[24] = { 3122, 3123, 3132, 3126, 3134, 3131, 3133, 3127, 3124, 3130, 3128, 3125, 3129, 0, 3135, 3136, 3137, 3138, 3139, 3140, 3141, 3142, 3143, 3144 };
-static const short rankingResources[16] = { 3145, 3146, 3147, 3148, 3153, 3154, 3155, 3156, 3161, 3162, 3163, 3164, 3166, 3169, 3170, 0 };
+static const short rankingResources[15] = { 3145, 3146, 3147, 3148, 3153, 3154, 3155, 3156, 3161, 3162, 3163, 3164, 3166, 3169, 3170 };
 
 struct RankingCtorTrack {
     unsigned char active;
@@ -162,12 +162,11 @@ struct RankingSpriteOwnerCtor : RankingCtorBase {
                           RankingScene *scene_, void *lights_, float x, float unusedY, float py);
 };
 
+enum RankingDriverMode { RankingDriverNormal, RankingDriverAlternate = 2 };
+
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-static inline int RankingDriverMode(unsigned char variant) {
-    return variant == 1 ? 2 : 0;
-}
 static inline int RankingNameOffset(void) {
     if (isJapanese() == 0) return 12;
     return -6;
@@ -186,7 +185,7 @@ RankingSpriteOwnerCtor::RankingSpriteOwnerCtor(int frames, int position, int scr
       placement(&rankingPlacements[position]),
       back(new RankingSprite(0x1E1, 1, 0)), front(new RankingSprite(0x1E0, 1, 0)),
       mark(new RankingSprite(0xCA, 1, 0)),
-      driver(new RankingDriver(6, character, matrix, 0, 0, RankingDriverMode(variant))),
+      driver(new RankingDriver(6, character, matrix, 0, 0, variant == 1 ? RankingDriverAlternate : RankingDriverNormal)),
       speed(lbl_806D9FA8), time(lbl_806D9FA8), scene(scene_), lights(lights_), y(py), hideMark(0) {
     alternate = 0;
     labelVariant = 0;
@@ -232,7 +231,7 @@ RankingSpriteOwnerCtor::RankingSpriteOwnerCtor(int frames, int position, int scr
     const short (*params)[3] = rankingScreenParams;
     Sprite_SetAnimParam(back.p, 0x1AF0, params[screen][0]);
     Sprite_SetAnimParam(front.p, 0x1AF4, params[screen][1]);
-    if (screen == GetDisplayBufferIndex()) Sprite_SetAnimParam(front.p, 0x1AFD, screen + 0x1AFD);
+    if (screen == GetDisplayBufferIndex()) Sprite_SetAnimParam(front.p, 0x1AFD, (short)(screen + 0x1AFD));
     else Sprite_SetAnimParam(front.p, 0x1AFD, 0x1ECD);
     labelA = -1;
     if (label == -1) {

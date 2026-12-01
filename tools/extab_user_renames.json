@@ -13172,7 +13172,6 @@
     "__dt__17RankingDriverSlotFv": "dtor_80052C48",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "...rodata.0": "global:lbl_8039BF88",
     "rankingName8039C384": "global:ranking_display_rodata_8039C384",
     "rankingName8039C390": "global:ranking_display_rodata_8039C390",
     "rankingName8039C39C": "global:ranking_display_rodata_8039C39C",
@@ -13196,12 +13195,9 @@
     "rankingScreenParams": "global:lbl_8039C4F4",
     "rankingLabels": "global:lbl_8039C50C",
     "rankingResources": "global:lbl_8039C53C",
-    "@109": "@etb_80015074",
-    "@110": "@eti_80028004",
-    "@108": "lbl_806D9FB8",
-    "@122": "@etb_80015074",
-    "@123": "@eti_80028004",
-    "@121": "lbl_806D9FB8"
+    "@118": "@etb_80015074",
+    "@119": "@eti_80028004",
+    "@117": "extern:lbl_806D9FB8"
   },
   "src/game/anon_801FC1E0_nm1.cpp": {
     "__ct__13CoinFlowSceneFi": "fn_801FC364",
