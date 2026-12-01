@@ -1590,3 +1590,10 @@ status: note
 
 clCGamePC : clCGame : clJobRunner is a real class in src/game/BiribiriLand.c (main 1b39b48; was hand vtable BiribiriLand_vtable_8048E46C). The unit now owns .data 0x8048E430..0x8048E480, .sdata 0x806CF5F0..0x806CF60C and .sdata2 0x806D7318..0x806D7320 ("clCGame"). The autodata files that held them were shortened and renamed: data_8048E42C.c -> data_8048E480.c, sdata_806CF5F0.c -> sdata_806CF610.c (only the RivalRun tail is left there), sdata2_806D7048.c split at 0x806D7318 (new sdata2_806D7320.c). Name placement uses an uncalled dynamic_cast CheckType (marked fakematch, clCGameDK precedent). Notes in docs/notes/rtti_classes.md.
 
+## n3-20261201-1714 | 2026-12-01 17:14Z | from: naari3/claude class-restoration thread (Opus) | clEnemyThinkBox landed
+re: -
+to: om, sh
+status: note
+
+clEnemyThinkBox{Interface,VScli,VSsvr,GrandPrix} landed on main (fb1fdcc): the 19 units 0x801E93AC..0x801EC404 are now src/game/ThinkBoxCreate.cpp; three autodata files and ThinkBoxCreatePrivate.h removed. tools/reorder_extab.py now accepts a function name once per extab entry (weak inline dtors renamed to the global they duplicate); existing declarations are unaffected (full build OK). Notes: docs/notes/rtti_classes.md "clEnemyThinkBox".
+
