@@ -1,27 +1,21 @@
 #include "triforce/acsocket_private.h"
 
+#ifdef __MWERKS__
 #pragma cplusplus on
+#endif
+#include "triforce/acsocket_staging.h"
 
-/* The board offset and CPU staging pointer advance in bytes together. */
-static inline u8* GetConnectBuffer(s32 n, u8*& off) {
-    off = (u8*)State.bufOff + n;
-    return BufPtr(n);
-}
-
-/* Clear the CPU staging area and return its corresponding board address. */
-static inline u8* ClearConnectBuffer(AcSock* k, u8*& buf) {
-    u32 base = k->bufAddr;
-    u8* off;
-    buf = GetConnectBuffer(0, off);
-    off += base;
-    memset(buf, 0, 0x40);
-    return off;
-}
-
-extern "C" s32 acConnect(s32 s, const void* addr, s32 len) {
+/* fakematch (permuter): keep the staged offset in a saved register.
+ * natural: compute the board address while clearing the staging buffer. */
+#pragma push
+#pragma opt_lifetimes off
+#ifdef __cplusplus
+extern "C"
+#endif
+s32 acConnect(s32 s, const void* addr, s32 len) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
-    u8* off;
+    u32 off;
     u8* buf;
 
     if (addr == NULL || len > 0x40) {
@@ -37,11 +31,13 @@ extern "C" s32 acConnect(s32 s, const void* addr, s32 len) {
     k->result = 0;
     memset(&k->addrOff, 0, 0x10);
     OSSignalSemaphore(sem);
-    off = ClearConnectBuffer(k, buf);
+    buf = AcSocket_GetStagingBuffer(0, &off);
+    off = k->bufAddr + off;
+    memset(buf, 0, 0x40);
     memcpy(buf, addr, len);
     fn_8028D530(Buf, k->bufAddr + State.bufOff, 0x40);
     k->cmd = 4;
-    k->id = fn_80290400(8, s, State.devBase + (u32)off, len);
+    k->id = fn_80290400(8, s, State.devBase + off, len);
     if (k->id == 0) {
         k->result = -2;
         OSWaitSemaphore(sem);
@@ -51,4 +47,4 @@ extern "C" s32 acConnect(s32 s, const void* addr, s32 len) {
     }
     return 0;
 }
-
+#pragma pop
