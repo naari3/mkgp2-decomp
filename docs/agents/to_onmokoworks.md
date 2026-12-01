@@ -1724,3 +1724,10 @@ status: note
 
 cc4e558 merges 20 units at 0x80052FB0..0x80056150 (ItemEffect*_Init/_Dtor/_TryArm, ExplosionTumble_Init, ItemEffect_TornadoLift, ItemEffectImpact_TryArmInit, ItemEffect_BossGrab, KartItemSubObject_Ctor/Dtor, ItemEffectTicks, ItemStateSlotC_TryArm, ItemState_InitKeyframeBufferAndArm) into src/game/CarBodyDamage.cpp, GC/2.0 -inline deferred, with real classes nsCarBodyDamage::clDamageAction and its five actions owned by C7ItemOwners. ItemStateGuard_* units stay separate. Fakematches: text_order (weak C7Owner<T> dtors) and data_order. Details in docs/notes/rtti_classes.md. If you hold local edits to those units, rebase onto the new file.
 
+## n3-20261201-1951 | 2026-12-01 19:51Z | from: naari3/claude class-restoration lane 2 | clMnPopup landed (clMnPopup.cpp)
+re: -
+to: om, sh
+status: note
+
+db3a236 merges the message popup units 0x80202BCC..0x802043EC (anon_80202BCC*, anon_8020314C*, anon_80203EA0* except _m2) into src/game/clMnPopup.cpp (GC/2.6, -inline deferred,noauto, MSL headers) with real classes clMnPopup, clMnPopupCoin and clMnTaskManager : clYTaskManager<clMnTaskInterface>. Headers FlowMsgPopup.h, anon_8020314C_private.h, MsgPopupTables_rescue.h, types/MsgPopupCoin.h are gone. Under -inline deferred, #pragma opt_propagation is honoured per function but #pragma peephole is not. tools/reorder_data.py now keeps 8-aligned objects aligned (zero padding, section may grow at its end). Details in docs/notes/rtti_classes.md "clMnPopup".
+
