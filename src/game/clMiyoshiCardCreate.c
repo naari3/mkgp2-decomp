@@ -43,30 +43,13 @@ extern const char lbl_802EE1D4[] = "flying disc";
 extern const char *const lbl_802EE1E0[20] = {
     lbl_802EE180, lbl_806D2AE4, lbl_802EE18C, lbl_806D2AEC, lbl_806D2AF4, lbl_802EE198, lbl_806D2A54, lbl_806D2AFC, lbl_806D2B04, lbl_806D2B08, lbl_806D2B10, lbl_802EE1A4, lbl_802EE1B0, lbl_802EE1BC, lbl_802EE1C8, lbl_806D2B18, lbl_802EE1D4, lbl_806D2B20, lbl_806D2B28, lbl_806D2B30
 };
-extern const char lbl_802EE230[] = "clMiyoshi";
-extern const char lbl_802EE23C[] = "clJobRunner";
-static const char sMiyTitle[] = "CARD CREATE";
-static const char sMiyChr[] = "CHR           %s";
-static const char sMiy50[] = "50CC CLEAR    %s";
-static const char sMiy100[] = "100CC CLEAR   %s";
-static const char sMiy150[] = "150CC CLEAR   %s";
-static const char sMiyUsed[] = "USED          %s";
-static const char sMiyGold[] = "GOLD          %s";
-static const char sMiyLoc[] = "LOCATION TEST %s";
-static const char sMiyWins[] = "WINS          %d";
-static const char sMiyMilage[] = "MILAGE        %d";
-static const char sMiyItem[] = "NORMAL ITEM   %s";
 #pragma force_active reset
 /* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name
  * tables from one data base (addi rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
 extern const char lbl_806D2A28[], lbl_806D2A2C[], lbl_806D2A34[], lbl_806D2A3C[], lbl_806D2A54[], lbl_806D2A5C[], lbl_806D2A64[], lbl_806D2A6C[], lbl_806D2A74[], lbl_806D2A7C[], lbl_806D2A84[], lbl_806D2A8C[], lbl_806D2A94[], lbl_806D2A9C[], lbl_806D2AA4[], lbl_806D2B38[], lbl_806D2B40[], lbl_806D2B48[], lbl_806D2B50[];
-extern const char clMiyoshiCardCreate_data_806CEEE0[], clMiyoshiCardCreate_data_806CEEE8[];
-int clMiyoshiCardCreate_Tick(void *);
 extern void card_eject_init(), card_eject_state_machine(), card_send_cleaning_cmd_init(),
     card_cleaning_state_machine(), card_send_read_cmd_init_dup_unused(), card_read_state_machine(),
     Sci2Card_WriteTrackData_StartFlow(), Sci2Card_WriteTrackData_PollState();
-extern void __dt__11MiyoshiModeFv();
-extern void clMiyoshiCardCreate_Draw(void *);
 #pragma force_active on
 extern const char *clMiyoshiCardCreate_Draw_data_803F9E18[3] = { lbl_806D2A28, lbl_806D2A2C, lbl_802EE028 };
 static const char *sMiyCC1[3] = { lbl_806D2A28, lbl_806D2A34, lbl_802EE034 };
@@ -82,9 +65,11 @@ struct MiyoshiCardCmd lbl_803F9EB0[4] = {
     { card_send_read_cmd_init_dup_unused, card_read_state_machine, lbl_806D2B48 },
     { Sci2Card_WriteTrackData_StartFlow, Sci2Card_WriteTrackData_PollState, lbl_806D2B50 },
 };
-extern const void *clMiyoshiCardCreate_data_803F9EE0[3] = { clMiyoshiCardCreate_data_806CEEE0, 0, 0 };
-extern const void *__vt__11MiyoshiMode[5] = { clMiyoshiCardCreate_data_806CEEE8, 0, (void *)clMiyoshiCardCreate_Tick,
-    (void *)clMiyoshiCardCreate_Draw, (void *)__dt__11MiyoshiModeFv };
+extern const char lbl_806D2A44[], lbl_806D2A48[], lbl_806D2A4C[];
+const char *clMiyoshiCardCreate_Draw_data_806CEEC0[2] = { lbl_806D2A44, lbl_806D2A48 };
+const char *clMiyoshiCardCreate_Draw_data_806CEEC8[2] = { lbl_802EE04C, lbl_802EE058 };
+const char *clMiyoshiCardCreate_Draw_data_806CEED0[2] = { lbl_806D2A4C, lbl_802EE064 };
+const char *clMiyoshiCardCreate_Draw_data_806CEED8[2] = { lbl_802EE08C, lbl_802EE09C };
 #pragma force_active reset
 /* Only observed lifetime/layout: 4B mode, 44B state, 216B display context. */
 C_REGION_END
@@ -111,23 +96,20 @@ struct MiyoshiState {
         status = 0; counter = 0;
     }
 };
-struct MiyoshiBase {
-    MiyoshiBase();
-    virtual void key();
-    virtual ~MiyoshiBase();
-};
-struct MiyoshiMode : MiyoshiBase {
-    virtual void key();
-    MiyoshiMode() { clMiyoshiCardCreate_bss_806D10D8 = new MiyoshiState; }
-    ~MiyoshiMode();
+/* clMiyoshi, the card-create test mode. Built with -RTTI on -rostr
+ * -inline deferred: the compiler emits the names, base list, table and the
+ * two records, and the definitions below come in reverse address order. */
+#include "game/types/clJobRunner.h"
+class clMiyoshi : public clJobRunner {
+public:
+    clMiyoshi() { clMiyoshiCardCreate_bss_806D10D8 = new MiyoshiState; }
+    virtual int Update();
+    virtual void Draw();
+    virtual ~clMiyoshi();
 };
 extern "C" {
 void DrawText(void *, int, int, int, float, const char *, ...);
 void DisplayContext_Flush(void *);
-extern const char *const clMiyoshiCardCreate_Draw_data_806CEEC0[2];
-extern const char *const clMiyoshiCardCreate_Draw_data_806CEEC8[2];
-extern const char *const clMiyoshiCardCreate_Draw_data_806CEED0[2];
-extern const char *const clMiyoshiCardCreate_Draw_data_806CEED8[2];
 extern const float lbl_806D2B58;
 extern const char lbl_806D2B5C[5];
 extern const char lbl_806D2B64[2];
@@ -141,46 +123,6 @@ static inline void Miyoshi_EnsureContext() {
         lbl_806D1880 = new MiyoshiDisplay;
     }
 }
-static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
-    MiyoshiState *state;
-    int points;
-    int y;
-
-    state = clMiyoshiCardCreate_bss_806D10D8;
-    DrawText(context, 14, 24, 7, lbl_806D2B58, sMiyTitle);
-    DrawText(context, 28, 72, 7, lbl_806D2B58, sMiyChr, sMiyChara[state->character]);
-    DrawText(context, 28, 96, 7, lbl_806D2B58, sMiy50, clMiyoshiCardCreate_Draw_data_803F9E18[state->cc0]);
-    DrawText(context, 28, 120, 7, lbl_806D2B58, sMiy100, sMiyCC1[state->cc1]);
-    DrawText(context, 28, 144, 7, lbl_806D2B58, sMiy150, sMiyCC2[state->cc2]);
-    DrawText(context, 28, 168, 7, lbl_806D2B58, sMiyUsed, clMiyoshiCardCreate_Draw_data_806CEEC0[state->flag0 != 0]);
-    DrawText(context, 28, 192, 7, lbl_806D2B58, sMiyGold, clMiyoshiCardCreate_Draw_data_806CEEC8[state->flag1 != 0]);
-    DrawText(context, 28, 216, 7, lbl_806D2B58, sMiyLoc, clMiyoshiCardCreate_Draw_data_806CEED0[state->flag2 != 0]);
-    DrawText(context, 28, 240, 7, lbl_806D2B58, sMiyWins, clMiyoshiCardCreate_Tick_data_803F9E70[state->kart]);
-    if (state->points <= 0) {
-        points = 0;
-    } else {
-        points = state->points * 100 - 1;
-    }
-    DrawText(context, 28, 264, 7, lbl_806D2B58, sMiyMilage, points);
-    DrawText(context, 28, 288, 7, lbl_806D2B58, sMiyItem, clMiyoshiCardCreate_Draw_data_806CEED8[state->flag3 != 0]);
-    DrawText(context, 28, 312, 7, lbl_806D2B58, lbl_806D2B5C);
-    if (state->selection == 10) {
-        y = 312;
-    } else {
-        y = (state->selection + 3) * 24;
-    }
-    state->counter &= 31;
-    if (state->counter < 24) {
-        DrawText(context, 14, y, 7, lbl_806D2B58, lbl_806D2B64);
-    }
-    Miyoshi_EnsureContext();
-    DisplayContext_Flush(lbl_806D1880);
-}
-extern "C" void clMiyoshiCardCreate_Draw(void *) {
-    Miyoshi_EnsureContext();
-    Miyoshi_DrawMenu(lbl_806D1880);
-}
-
 struct MiyoshiInput {
     virtual void v08();
     virtual void v0C();
@@ -202,7 +144,17 @@ unsigned char card_rw_state_machine();
 void card_save_trigger(int);
 extern unsigned int g_playerData[];
 }
-extern "C" int clMiyoshiCardCreate_Tick(void *) {
+extern "C" clMiyoshi *clMiyoshiCardCreate_Ctor() { return new clMiyoshi; }
+clMiyoshi::~clMiyoshi() {
+    MemoryManager_TimedFree((void *)clMiyoshiCardCreate_bss_806D10D8);
+    clMiyoshiCardCreate_bss_806D10D8 = 0;
+    /* Counterintuitive but authoritative: call when the pointer is NULL. */
+    if (lbl_806D1880 == 0) {
+        fn_801DB68C((void *)lbl_806D1880, 1);
+        lbl_806D1880 = 0;
+    }
+}
+int clMiyoshi::Update() {
     MiyoshiInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
     unsigned char decide = input->IsTriggered(1);
     unsigned char next = input->IsTriggered(0x80);
@@ -280,16 +232,46 @@ extern "C" int clMiyoshiCardCreate_Tick(void *) {
 running:
     return -2;
 }
-MiyoshiMode::~MiyoshiMode() {
-    MemoryManager_TimedFree((void *)clMiyoshiCardCreate_bss_806D10D8);
-    clMiyoshiCardCreate_bss_806D10D8 = 0;
-    /* Counterintuitive but authoritative: call when the pointer is NULL. */
-    if (lbl_806D1880 == 0) {
-        fn_801DB68C((void *)lbl_806D1880, 1);
-        lbl_806D1880 = 0;
+static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
+    MiyoshiState *state;
+    int points;
+    int y;
+
+    state = clMiyoshiCardCreate_bss_806D10D8;
+    DrawText(context, 14, 24, 7, lbl_806D2B58, "CARD CREATE");
+    DrawText(context, 28, 72, 7, lbl_806D2B58, "CHR           %s", sMiyChara[state->character]);
+    DrawText(context, 28, 96, 7, lbl_806D2B58, "50CC CLEAR    %s", clMiyoshiCardCreate_Draw_data_803F9E18[state->cc0]);
+    DrawText(context, 28, 120, 7, lbl_806D2B58, "100CC CLEAR   %s", sMiyCC1[state->cc1]);
+    DrawText(context, 28, 144, 7, lbl_806D2B58, "150CC CLEAR   %s", sMiyCC2[state->cc2]);
+    DrawText(context, 28, 168, 7, lbl_806D2B58, "USED          %s", clMiyoshiCardCreate_Draw_data_806CEEC0[state->flag0 != 0]);
+    DrawText(context, 28, 192, 7, lbl_806D2B58, "GOLD          %s", clMiyoshiCardCreate_Draw_data_806CEEC8[state->flag1 != 0]);
+    DrawText(context, 28, 216, 7, lbl_806D2B58, "LOCATION TEST %s", clMiyoshiCardCreate_Draw_data_806CEED0[state->flag2 != 0]);
+    DrawText(context, 28, 240, 7, lbl_806D2B58, "WINS          %d", clMiyoshiCardCreate_Tick_data_803F9E70[state->kart]);
+    if (state->points <= 0) {
+        points = 0;
+    } else {
+        points = state->points * 100 - 1;
     }
+    DrawText(context, 28, 264, 7, lbl_806D2B58, "MILAGE        %d", points);
+    DrawText(context, 28, 288, 7, lbl_806D2B58, "NORMAL ITEM   %s", clMiyoshiCardCreate_Draw_data_806CEED8[state->flag3 != 0]);
+    DrawText(context, 28, 312, 7, lbl_806D2B58, lbl_806D2B5C);
+    if (state->selection == 10) {
+        y = 312;
+    } else {
+        y = (state->selection + 3) * 24;
+    }
+    state->counter &= 31;
+    if (state->counter < 24) {
+        DrawText(context, 14, y, 7, lbl_806D2B58, lbl_806D2B64);
+    }
+    Miyoshi_EnsureContext();
+    DisplayContext_Flush(lbl_806D1880);
 }
-extern "C" MiyoshiMode *clMiyoshiCardCreate_Ctor() { return new MiyoshiMode; }
+void clMiyoshi::Draw() {
+    Miyoshi_EnsureContext();
+    Miyoshi_DrawMenu(lbl_806D1880);
+}
+
 #pragma cplusplus off
 
 

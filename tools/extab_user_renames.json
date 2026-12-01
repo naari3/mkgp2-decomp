@@ -562,10 +562,10 @@
   },
   "src/game/clMiyoshiCardCreate.c": {
     "__ct__14MiyoshiDisplayFv": "DisplayContext_Init",
-    "__ct__11MiyoshiBaseFv": "GameMode_BaseInit",
-    "__dt__11MiyoshiBaseFv": "dtor_8002CDF4",
-    "__dt__11MiyoshiModeFv": "clMiyoshiCardCreate_Dtor",
-    "__vt__11MiyoshiMode": "MiyoshiMode_vtable_803F9EEC",
+    "__ct__11clJobRunnerFv": "GameMode_BaseInit",
+    "__dt__11clJobRunnerFv": "dtor_8002CDF4",
+    "__dt__9clMiyoshiFv": "clMiyoshiCardCreate_Dtor",
+    "__vt__9clMiyoshi": "MiyoshiMode_vtable_803F9EEC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "extab_clMiyoshiCardCreate_Draw": "@etb_80007E10",
@@ -575,7 +575,15 @@
     "extab_clMiyoshiCardCreate_Dtor": "@etb_80007E40",
     "extabindex_clMiyoshiCardCreate_Dtor": "@eti_80020DD4",
     "extab_clMiyoshiCardCreate_Ctor": "@etb_80007E48",
-    "extabindex_clMiyoshiCardCreate_Ctor": "@eti_80020DE0"
+    "extabindex_clMiyoshiCardCreate_Ctor": "@eti_80020DE0",
+    "Draw__9clMiyoshiFv": "clMiyoshiCardCreate_Draw",
+    "Update__9clMiyoshiFv": "clMiyoshiCardCreate_Tick",
+    "__RTTI__11clJobRunner": "clMiyoshiCardCreate_data_806CEEE0",
+    "__RTTI__9clMiyoshi": "clMiyoshiCardCreate_data_806CEEE8",
+    "@74": "lbl_802EE230",
+    "@76": "lbl_802EE23C",
+    "@75": "clMiyoshiCardCreate_data_803F9EE0",
+    "@151": "jumptable_803F9F00"
   },
   "src/game/BiribiriLand.c": {
     "extab_BiribiriLand_Render": "@etb_8000CE64",

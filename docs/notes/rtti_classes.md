@@ -615,6 +615,17 @@ definition. `FlowCardCheck_hooks.cpp` stays a separate unit.
   nothing does, so all 63 `global:` prefixes went. Check with the symbol
   alignments in a `-map` link map when a table gains a stray padding word.
 
+### clMiyoshi (GC/1.3.2, 2026-12-01)
+
+`game/clMiyoshiCardCreate.c` (a C file with a C++ region) now declares
+`class clMiyoshi : public clJobRunner`; built with `-RTTI on -rostr -inline
+deferred`, definitions reversed, the hand-written names, base list and table
+removed, and the unit takes `.sdata` 0x806CEEC0..0x806CEEF0 (Draw's four
+string pairs and the two records) from the autodata file. The eleven
+`Draw` format strings went back to literals: only then do the class names
+land in front of them in `.rodata`, as in the target. Matched on the first
+build.
+
 ### Handover, 2026-12-01 10:10Z (149 hand-written vtables left)
 
 State: `python3 -I tools/restoration.py` says 267 of 416 vtables come from the
@@ -660,10 +671,10 @@ Looked at and not done:
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
 
 Not looked at yet, probably small (clMrrDisp2, clDNFlash, clDNStartCamera and
-clFlowCardCheck done since, sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
+clFlowCardCheck, clMiyoshi done since, sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
 `game/FlowScene.h` and clCounterInterface is `FlowFader`: keyless header
 classes used by many units, so removing their dummy keys changes every
-user's object; not a one-unit job), clSea, clMiyoshi (`clMiyoshiCardCreate.c`),
+user's object; not a one-unit job), clSea,
 clTestMode (`CardCreate_Page.cpp`), clGameBattle / clGameWorld
 (`VSMode_FrameUpdate.c`), the clCSPartsTest family, the coin-mileage family
 (`anon_8021F088_*`).
