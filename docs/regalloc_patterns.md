@@ -3490,3 +3490,22 @@ The last difference was f3/f4. Declaring pageX in the outer update and
 passing it by reference to the inline loop numbers it before the helper's
 opacity temporary. Opacity gets f3 and pageX gets f4. All 1,588 instructions
 and the linked DOL match.
+
+### KartController_Update matrix cursors and rear-wheel transforms (GC/1.3.2)
+
+The first four matrix products reuse the initial row address. Give the product
+a cursor reference and copy the retained pointer after each of the first three
+getters. The fourth product advances the retained pointer itself. For the
+second and third copies, OR-ing two equal pointer-width representations
+retains ADDI scheduling priority and encodes as MR. Distinct cast paths prevent
+the frontend from sharing those copies. The scaled product uses a by-value
+cursor. Indexing its first diagonal store in a loop that runs once adds an
+address copy before allocation, then coalesces it. Chaining the three stores
+keeps the scale factor in f0.
+
+For the rear wheels, expand the three affine coordinates of each point together.
+The one-iteration matrix index lets the backend merge the two expansions'
+coefficient loads after the frontend has formed their products. A named first
+row supplies the expected two FMADDS multiplicands for X and Y. A single
+indexed left-point query retains its early address in r3. All 1,179
+instructions and the full linked DOL match.

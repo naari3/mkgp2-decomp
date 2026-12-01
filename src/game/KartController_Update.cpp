@@ -51,10 +51,9 @@ static const KCVec lbl_803BD728[4] = {
 };
 static const KCVec lbl_803BD758 = {0.0f, 4.8f, 2.4f};
 static const KCVec lbl_803BD764 = {0.0f, 12.0f, 0.0f};
-#include "game/types/shared_data.h"
-SHARED_STATIC const int KartController_Update_rodata_803BD770[3] = {73,43,62};
-SHARED_STATIC const char lbl_803BD77C[13] = "clEnemyThink";
-SHARED_STATIC const char lbl_803BD78C[19] = "clItemBoxResponder";
+extern const int KartController_Update_rodata_803BD770[3] = {73,43,62};
+extern const char lbl_803BD77C[13] = "clEnemyThink";
+extern const char lbl_803BD78C[19] = "clItemBoxResponder";
 static const char lbl_803BD7A0[38] = "GRID %d: speed %6.2f(km/h) line %d-%d";
 }
 #pragma force_active reset
@@ -66,43 +65,54 @@ static inline void TransformOffset(const KCMatrix *matrix, KCVec *offset) {
     Mtx4x4_TransposeTo4x3(matrix,mtx);
     PSMTXMultVec(mtx,offset,offset);
 }
+static inline void TransformRearPoint(const KCVec &point, const KCMatrix &matrix,
+                                      float &x, float &y, float &z) {
+#ifdef __MWERKS__
+    /* fakematch: expand one complete contact before the next. Each expansion
+     * retains its own row cursor until the backend merges coefficient loads.
+     * Natural: transform the point with the four rows of this affine matrix. */
+    for (int offset = 0; offset < 1; ++offset) {
+#else
+    {
+        const int offset = 0;
+#endif
+        const float *firstRow = matrix.m[offset];
+        x = matrix.m[3 + offset][0] + (point.z * matrix.m[2 + offset][0] +
+            (firstRow[0] * point.x + point.y * matrix.m[1 + offset][0]));
+        y = matrix.m[3 + offset][1] + (point.z * matrix.m[2 + offset][1] +
+            (firstRow[1] * point.x + point.y * matrix.m[1 + offset][1]));
+        z = matrix.m[3 + offset][2] + (point.z * matrix.m[2 + offset][2] +
+            (point.x * firstRow[2] + point.y * matrix.m[1 + offset][2]));
+    }
+}
+
 static inline void *UpdateTerrainColors(AIKart *self, const KCMatrix &mat, KCVec &left, KCVec &right, KCVec &normal, float &ground, int &color) {
     void *tornado=self->tornado.p;
     TornadoEffect_SetScalePairB0BC(tornado,lbl_806DA388,lbl_806DA390);
     int c0,c1; // Inline locals permit the shared zero to coalesce.
     c0=0; c1=0;
     const KCVec *coords=lbl_803BD728;
-    const KCMatrix &matrix=mat;
     const KCVec &a=coords[3], &b=coords[2];
 
-    float ax=a.x, ay=a.y, az=a.z;
-    float bx=b.x, by=b.y, bz=b.z;
-    float lx=ay*matrix.m[1][0];
-    float ly=ay*matrix.m[1][1];
-    float lz=ay*matrix.m[1][2];
-    float rx=by*matrix.m[1][0];
-    float ry=by*matrix.m[1][1];
-    float rz=by*matrix.m[1][2];
-    lx+=matrix.m[0][0]*ax;
-    ly+=matrix.m[0][1]*ax;
-    lz+=ax*matrix.m[0][2];
-    rx+=matrix.m[0][0]*bx;
-    ry+=matrix.m[0][1]*bx;
-    rz+=bx*matrix.m[0][2];
-    lx+=az*matrix.m[2][0];
-    ly+=az*matrix.m[2][1];
-    lz+=az*matrix.m[2][2];
-    rx+=bz*matrix.m[2][0];
-    ry+=bz*matrix.m[2][1];
-    rz+=bz*matrix.m[2][2];
-    left.x=matrix.m[3][0]+lx;
-    left.y=matrix.m[3][1]+ly;
-    left.z=matrix.m[3][2]+lz;
-    right.x=matrix.m[3][0]+rx;
-    right.y=matrix.m[3][1]+ry;
-    right.z=matrix.m[3][2]+rz;
-
-    if(Terrain_GetGroundHeightWithPenetration(&left,&ground,&normal,&color,lbl_806DA394)) c0=color;
+    float leftXWorld, leftYWorld, leftZWorld;
+    float rightXWorld, rightYWorld, rightZWorld;
+    TransformRearPoint(a, mat, leftXWorld, leftYWorld, leftZWorld);
+    TransformRearPoint(b, mat, rightXWorld, rightYWorld, rightZWorld);
+    left.x = leftXWorld;
+    left.y = leftYWorld;
+    left.z = leftZWorld;
+    right.x = rightXWorld;
+    right.y = rightYWorld;
+    right.z = rightZWorld;
+#ifdef __MWERKS__
+    /* fakematch: retain the left point's address as a separate value in r3.
+     * Natural: query the two transformed points individually. */
+    for (int i = 0; i < 1; ++i) {
+        if (Terrain_GetGroundHeightWithPenetration(&left + i, &ground, &normal, &color, lbl_806DA394)) c0 = color;
+    }
+#else
+    if (Terrain_GetGroundHeightWithPenetration(&left, &ground, &normal, &color, lbl_806DA394)) c0 = color;
+#endif
     if(Terrain_GetGroundHeightWithPenetration(&right,&ground,&normal,&color,lbl_806DA394)) c1=color;
     TornadoEffect_SetColorPairC8CC(tornado,c0,c1);
     return tornado;
@@ -117,8 +127,9 @@ extern "C" void KartController_Update(AIKart *self) {
     if (fn_801DF318(self->steering.p)) PhysicsState_SetBrake(self->run.p,0);
     else PhysicsState_SetBrake(self->run.p,1);
     void *aux=self->aux.p;
-    float scale=fn_801DF310(self->steering.p);
-    scale=fn_801DEC44(aux)*scale;
+    float steeringScale=fn_801DF310(self->steering.p);
+    float auxScale=fn_801DEC44(aux);
+    float scale=auxScale*steeringScale;
     if(scale<lbl_806DA390) PhysicsState_SetSpeedImmediate(self->run.p,self->f90*scale,self->f8c*scale);
     else PhysicsState_AccelInterpolate(self->run.p,self->f90*scale,self->f8c*scale);
     void *physics=self->run.p;
@@ -153,22 +164,57 @@ extern "C" void KartController_Update(AIKart *self) {
     ItemEffectBus_SnapshotAndFullReset(bus);
     ((KCDispatch *)self)->collision(PhysicsState_GetCollisionKartIdx(self->run.p));
     KCMatrix mat;
-    KCMatrix *mp=&mat; /* &mat stays in r29 across the three multiplies (regalloc_patterns 14) */
-    *mp *= *fn_801DF3A8(self->steering.p);
-    *mp *= *fn_801DEC6C(self->aux.p);
-    *mp *= *PhysicsState_GetOrientMatrixPtr(self->run.p);
+    const float *baseRow=&mat.m[0][0];
+    {
+        KCMatrix *rhs = fn_801DF3A8(self->steering.p);
+        const float *row = baseRow;
+        mat.multiply<const float *&>(*rhs, row);
+    }
+    {
+        KCMatrix *rhs = fn_801DEC6C(self->aux.p);
+#ifdef __MWERKS__
+        /* fakematch: OR has the scheduling rank of ADDI and encodes as MR here.
+         * Natural: copy the retained first row after the matrix getter. */
+        const float *row = (const float *)((size_t)baseRow | (size_t)(const void *)baseRow);
+#else
+        const float *row = baseRow;
+#endif
+        mat.multiply<const float *&>(*rhs, row);
+    }
+    {
+        KCMatrix *rhs = PhysicsState_GetOrientMatrixPtr(self->run.p);
+#ifdef __MWERKS__
+        /* fakematch: OR has the scheduling rank of ADDI and encodes as MR here.
+         * Natural: copy the retained first row after the matrix getter. */
+        const float *row = (const float *)((size_t)(const char *)baseRow | (size_t)baseRow);
+#else
+        const float *row = baseRow;
+#endif
+        mat.multiply<const float *&>(*rhs, row);
+    }
     AIPosition *pos=PhysicsState_GetPositionPtr(self->run.p);
     self->position.x=pos->x; self->position.y=pos->y; self->position.z=pos->z;
     mat.setTranslation(self->position);
-    mat *= *fn_801DF3A0(self->steering.p);
+    mat.multiply<const float *&>(*fn_801DF3A0(self->steering.p),baseRow);
     KCMatrix scaled;
-    scaled.m[2][2]=scaled.m[1][1]=scaled.m[0][0]=lbl_806DA3B8;
-    scaled *= mat;
+#ifdef __MWERKS__
+    /* fakematch: the indexed first row retains a coalesced address copy in the fifth product.
+     * Natural: assign the scale to the first three diagonal entries. */
+    for (int i = 0; i < 1; ++i) {
+        scaled.m[2][2] = scaled.m[1][1] = scaled.m[i][i] = lbl_806DA3B8;
+    }
+#else
+    scaled.m[2][2] = scaled.m[1][1] = scaled.m[0][0] = lbl_806DA3B8;
+#endif
+    scaled.multiply<const float *>(mat, scaled.m[0]);
     mat=scaled;
     KCVec rotation,bounds,center,velocity;
-    velocity.x=(self->position.x-self->previous.x)*lbl_806DA38C;
-    velocity.y=(self->position.y-self->previous.y)*lbl_806DA38C;
-    velocity.z=(self->position.z-self->previous.z)*lbl_806DA38C;
+    float dx=self->position.x-self->previous.x;
+    velocity.x=dx*lbl_806DA38C;
+    float dy=self->position.y-self->previous.y;
+    velocity.y=dy*lbl_806DA38C;
+    float dz=self->position.z-self->previous.z;
+    velocity.z=dz*lbl_806DA38C;
     PSMTXMultVec(KartDriver_GetKartRootMtx(self->driver.p),&lbl_803BD758,&center);
     PSVECAdd(&center,&velocity,&center);
     bounds=lbl_803BD71C;

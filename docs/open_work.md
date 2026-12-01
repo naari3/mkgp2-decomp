@@ -1,6 +1,6 @@
 # Open work, cut for parallel agents
 
-After matching the course selection flow on 2026-12-01, 7608 of 7612 functions match.
+After matching KartController_Update on 2026-12-01, the build reports 7610 of 7612 functions matched.
 Sections A and B were regenerated that day; section C still carries the
 2026-11-12 numbers. Regenerate before relying on them:
 `build/GNLJ82/report.json` after a build,
@@ -35,7 +35,7 @@ remaining units are claimed.
   declaration order x permuter, about 1950 runs) gave 2 matches on this
   project.
 
-## A. Functions below 100 % (4 functions in 4 units)
+## A. Functions below 100 %
 
 `%` is objdiff's fuzzy match of what is on `main`; "draft" is the best
 unlanded draft named in the function's `docs/gave_up.md` row (every function
@@ -47,7 +47,6 @@ with `main.dol: OK`, until the whole unit matches and its flag is flipped.
 | Unit (claim path under `src/`) | Function | % on main | Insns | What is left | Draft | Claim (2026-12-01) |
 | --- | --- | --- | --- | --- | --- | --- |
 | game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 96.96 | 960 | Draft 99.71: all opcodes align, 29 words of FPR numbering in the velocity rotation; one extra weak destructor in extab | `docs/wip/nearmiss/KartMovement_CollisionUpdate.cpp` | #6398 |
-| game/KartController_Update | `KartController_Update` | 97.61 | 1179 | Draft 98.02: same length; FPR colouring of shared matrix coefficients in four matrix products and two transformed points; extab/extabindex 85.7/66.7 | `docs/wip/nearmiss/KartController_Update.cpp` | #6396 |
 | game/PCBCommBroadcast | `PCBComm_BuildBroadcastSlot` | 89.29 | 311 | Draft: 12 register-only instructions in the 18 bitfield stores of the header word | `docs/wip/pcbcomm_broadcast/` | #6383 |
 | game/fn_801DEF94 | `fn_801E1870` | 79.84 | 273 | Same length; scheduling of the `self->rot = m` copy (float and word copies interleave differently) and the f0/f1 pair after it. The unit also cannot flip yet: weak-function order, `docs/notes/msl_cpp.md` | none | none |
 
