@@ -525,6 +525,31 @@ the clCDispInterface table; the base destructor is the last function.
   but every derived class uses it as a countdown set by slot 3
   (`Start(n)`: `id = n + 1`). Renaming it is open.
 
+### clMrrDisp2 (GC/1.3.2, 2026-12-01)
+
+`game/clMrrDisp2.cpp` (the rival faces over the course bar) replaces six
+units: `fn_80242DEC.c` and `fn_80242E04.c` (slots 3 and 2, written as C over
+a `SelectionSlots` view), `fn_80242E80.cpp` (slot 1), `fn_80243074.cpp`
+(`calcCenter`, named by its own error string), `fn_80243464.cpp`, and
+`fn_802437AC.cpp`, which already emitted clMrrFace and clMrrCaution. The
+three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
+`ItemListHudPrivate.h`) were four views of the same object and are gone;
+`ItemListHud : HudPart` with its dummy `_keyH` slot is the class now.
+
+- Read off the data: `.rodata` is the face offset table (a defined array,
+  parse-time data first), then the names clMrrDisp2, clCDispInterface, the
+  calcCenter message, clMrrFace, clMrrCaution. Derived name before its base
+  and the message between the two groups is the deferred shape: the unit
+  already was `-inline deferred,noauto`, so the merged file only needed the
+  new functions appended in reverse address order.
+- Flags that differed between the merged units are per function now:
+  `#pragma fp_contract off` around `fn_80243464`, `#pragma use_lmw_stmw off`
+  from `fn_80243074` to the end. Under deferred generation the pragma state
+  of each definition is kept.
+- The leaf `Start` has no exception table entry in the target and gets none
+  from the compiler either; `extab_renumber.py` mapped the 12 entries.
+- Linked on the first build, main.dol OK, 7601 functions as before.
+
 ### Handover, 2026-12-01 10:10Z (149 hand-written vtables left)
 
 State: `python3 -I tools/restoration.py` says 267 of 416 vtables come from the
@@ -569,9 +594,8 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
 
-Not looked at yet, probably small: clMrrDisp2 (`fn_802437AC.cpp`,
-`fn_80242E80.cpp`, `fn_80242E04.c`, `fn_80242DEC.c`; clCDispInterface base,
-table 0x804EE76C), clIntCounter (`fn_801F0CBC.cpp`), clDNFlash (`DNFlash.cpp`,
+Not looked at yet, probably small (clMrrDisp2 done since, section above):
+clIntCounter (`fn_801F0CBC.cpp`), clDNFlash (`DNFlash.cpp`,
 `DNFlash_tail.cpp`; table 0x804EE074), clDNStartCamera, clSea, clFlowCardCheck
 (`FlowCardCheck*.cpp`; table 0x804EE3C0), clMiyoshi (`clMiyoshiCardCreate.c`),
 clTestMode (`CardCreate_Page.cpp`), clGameBattle / clGameWorld

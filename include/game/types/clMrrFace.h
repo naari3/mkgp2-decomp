@@ -32,16 +32,6 @@ struct clMrrFace {
     VObject *other;
     clMrrFace(RivalRender *, int);
 };
-struct clMrrFaceHud {
-    void *vtable;
-    int countdown, layer, state;
-    unsigned char active;
-    FlowFader *fade;
-    RivalPath *path;
-    int order[8];
-    RivalRender *karts[8];
-    clMrrFace *markers[8];
-};
 struct RivalPosition { float x, y, z; };
 struct RivalWaypoint { int flags; float x, y, z; };
 extern "C" {
@@ -64,8 +54,6 @@ void fn_80120A08(int);
 int fn_8023DBEC(int);
 void *GetEnemyParam();
 int *AI_GetItemList(void *, int, int, int, int);
-void fn_80243464(clMrrFaceHud *);
-float fn_80243074(clMrrFaceHud *, int, const RivalPosition *);
 }
 extern "C" {
 RivalPathEntry *PathManager_GetEntrySubStruct(RivalPath *, int);

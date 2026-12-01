@@ -568,8 +568,6 @@ config.libs = [
             Object(Matching, "game/TaskBuckets.cpp", extab_padding=b""),
             Object(Matching, "game/JointTracks.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-rostr", "-inline deferred", "-RTTI on"]),
             Object(Matching, "game/fn_8023F5B4.cpp", extab_padding=b""),
-            Object(Matching, "game/fn_80242DEC.c"),
-            Object(Matching, "game/fn_80242E04.c"),
             # 1 TU = 1 dtk reversed-extab group bundle (6 functions).
             # Phase 1b: held as Matching with all 6 fns as asm_fn + manually
             # emitted extab/extabindex (via __declspec(section ".extab_user")
@@ -791,10 +789,7 @@ config.libs = [
             Object(Matching, "game/fn_8024F400.c"),
             Object(Matching, "game/fn_8024E338.c"),
             Object(Matching, "game/fn_80242DE0.c"),
-            Object(Matching, "game/fn_80243074.cpp", mw_version="GC/1.3.2", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/fn_80243464.cpp", mw_version="GC/1.3.2", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/fn_80242E80.cpp", mw_version="GC/1.3.2", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/fn_802437AC.cpp", mw_version="GC/1.3.2", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-use_lmw_stmw on", "-inline deferred,noauto"]),
+            Object(Matching, "game/clMrrDisp2.cpp", mw_version="GC/1.3.2", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-use_lmw_stmw on", "-inline deferred,noauto"]),
             Object(Matching, "game/fn_80244524.cpp", extab_padding=b"\x00\x00" * 3, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"], mw_version="GC/2.6"),
 
             Object(Matching, "game/fn_80226640.c"),
@@ -3486,7 +3481,7 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/fn_80244524",
     "game/SceneRoleTransitions",
     "game/ContinueScene",
-    "game/fn_802437AC",
+    "game/clMrrDisp2",
     "game/KartPreview",
     "game/Scene_801622C8",
     "game/CSSceneGetTitle_8014ADB4",

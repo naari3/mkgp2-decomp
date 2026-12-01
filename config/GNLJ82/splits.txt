@@ -11444,48 +11444,20 @@ game/CardCreditFlow.cpp:
 	.data       start:0x804EE6D8 end:0x804EE760
 	.sdata      start:0x806D07E8 end:0x806D0808
 
-game/autodata/sdata_806D0808.c:
-	.sdata      start:0x806D0808 end:0x806D0818
-
-game/autodata/data_804EE760.c:
-	.data       start:0x804EE760 end:0x804EE784
-
 game/autodata/rodata_803EF418.c:
-	.rodata     start:0x803EF418 end:0x803EF63C
+	.rodata     start:0x803EF418 end:0x803EF5B0
 
 game/fn_80242DE0.c:
 	.text       start:0x80242DE0 end:0x80242DEC
 	.ctors      start:0x802E895C end:0x802E8960
 
-game/fn_80242DEC.c:
-	.text       start:0x80242DEC end:0x80242E04
-
-game/fn_80242E04.c:
-	extab       start:0x8001D09C end:0x8001D0A4
-	extabindex  start:0x8002B10C end:0x8002B118
-	.text       start:0x80242E04 end:0x80242E80
-
-game/fn_80242E80.cpp:
-	extab       start:0x8001D0A4 end:0x8001D0AC
-	extabindex  start:0x8002B118 end:0x8002B124
-	.text       start:0x80242E80 end:0x80243074
-
-game/fn_80243074.cpp:
-	extab       start:0x8001D0AC end:0x8001D0B4
-	extabindex  start:0x8002B124 end:0x8002B130
-	.text       start:0x80243074 end:0x80243464
-
-game/fn_80243464.cpp:
-	extab       start:0x8001D0B4 end:0x8001D0BC
-	extabindex  start:0x8002B130 end:0x8002B13C
-	.text       start:0x80243464 end:0x802437AC
-
-game/fn_802437AC.cpp:
-	extab       start:0x8001D0BC end:0x8001D230
-	extabindex  start:0x8002B13C end:0x8002B19C
-	.text       start:0x802437AC end:0x80244524
-	.data       start:0x804EE784 end:0x804EE79C
-	.sdata      start:0x806D0818 end:0x806D0828
+game/clMrrDisp2.cpp:
+	extab       start:0x8001D09C end:0x8001D230
+	extabindex  start:0x8002B10C end:0x8002B19C
+	.text       start:0x80242DEC end:0x80244524
+	.rodata     start:0x803EF5B0 end:0x803EF63C
+	.data       start:0x804EE760 end:0x804EE79C
+	.sdata      start:0x806D0808 end:0x806D0828
 
 game/fn_80244524.cpp:
 	extab       start:0x8001D230 end:0x8001D430

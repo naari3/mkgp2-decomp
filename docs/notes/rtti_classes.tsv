@@ -376,9 +376,9 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EE6AC	clMapAnimHSD	clMapAnimBase	lbl_804EE6AC	game/JointTracks.cpp	fn_80241B84,fn_80241BE0,fn_80241C04	0
 0x804EE6C0	clMapAnimBase		lbl_804EE6C0	game/JointTracks.cpp	dtor_80241B3C	0
 0x804EE714	clMnCardRenew	clYTaskInterface,clMnTaskInterface,clMnCardT0Interface	CardCreditFlow_vtable_804EE714	game/CardCreditFlow.cpp	fn_80242B88,fn_80242DA8,fn_80241C88,fn_80241C1C	0
-0x804EE76C	clMrrDisp2	clCDispInterface	ItemListHud_vtable_804EE76C	game/autodata/data_804EE760.c	fn_80243B78,fn_80242E80,fn_80242E04,fn_80242DEC	0
-0x804EE784	clMrrFace		RivalMarker_vtable_804EE784	game/fn_802437AC.cpp	fn_80244378	0
-0x804EE790	clMrrCaution		GaugePulse_vtable_804EE790	game/fn_802437AC.cpp	fn_80244480	0
+0x804EE76C	clMrrDisp2	clCDispInterface	ItemListHud_vtable_804EE76C	game/clMrrDisp2.cpp	fn_80243B78,fn_80242E80,fn_80242E04,fn_80242DEC	0
+0x804EE784	clMrrFace		RivalMarker_vtable_804EE784	game/clMrrDisp2.cpp	fn_80244378	0
+0x804EE790	clMrrCaution		GaugePulse_vtable_804EE790	game/clMrrDisp2.cpp	fn_80244480	0
 0x804EE79C	clMrrItem		ItemUseEffect_vtable_804EE79C	game/fn_80244524.cpp	fn_80244F68	0
 0x804EE7A8	clMrrItemEffect		lbl_804EE7A8	game/fn_80244524.cpp	fn_802455EC	0
 0x804EE7B8	clMslDisp		lbl_804EE7B8	game/fn_80245780.cpp	fn_80245780	0
