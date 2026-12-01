@@ -112,6 +112,27 @@ real cause was the member (`AcSock::ready` is `volatile`). So what is left is
 one function at a time; look for a cause in a type or declaration (volatile
 or const member, parameter type) before trying statement shapes.
 
+Paused 2026-12-01 22:54Z (naari3: class restoration first; restart after it).
+Also checked since the paragraph above, all still needed: the two other
+`data_order.json` units section by section (CarBodyDamage, fn_801F0CBC) and
+the last four uncalled pool functions (they hold the only copy of their
+strings). Tried without result, so start elsewhere or with a new idea:
+- acsocket_nm2..nm5 (`lwz r5,bufOff; addi r29,r5,0`): about 30 plain forms of
+  the staging helper (index, pointer difference, null-pointer `offsetof`,
+  static const, cursor through memory, nested inlines) all fold the `+ 0`;
+  `__offsetof` / `__builtin_offsetof` do not exist in GC/1.3.2. acAccept has
+  the same shape with `+ 0` and `+ 4`, so it is one mechanism for both.
+- FKPosition "Y word before X" (fn_801D8E28, fn_801D92D0): only the two text
+  calls copy Y first, the third (FKOffset) copies X first; constructor,
+  member-order and operator+ variants of the text position all copy X first.
+- Scene_801636B4 demo table reloads: a non-const cast, a function-local
+  table, a late definition and a `mutable` member all keep the single load.
+- fn_801BAA88 `press`: `unsigned char press` with an `unsigned char`
+  parameter matches fn_801C0568 alone, but fn_801C14A0 then loses its
+  `extrwi r0; mr r29,r0` copy, and the prototype is shared.
+- clMiyoshiCardCreate goto, clMnPopup fn_80203E30: ternary, if/else, switch
+  and result-variable forms all let the peephole merge the two exits.
+
 The PC port benefits most from the first row (each real class removes a
 piece of the port's C++ ABI bridge) and from typed members.
 
