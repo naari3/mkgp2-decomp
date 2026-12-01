@@ -199,9 +199,11 @@ Order of work that avoided rework in the five tries:
    list the units between the first and the last function of the file.
    Skip, for now, a class with a slot function in a NonMatching unit (the
    build links the original object there, so nothing is verified) and a
-   file whose units need different compiler versions (clItemBoxManager:
-   GC/1.3.2 and GC/2.0 pieces) unless the odd piece compiles the same under
-   the others' version (clPlaneHitManager: its GC/1.3.2 destructor did).
+   file whose units need different compiler versions unless the odd piece
+   compiles the same under the others' version (clPlaneHitManager: its
+   GC/1.3.2 destructor did; clItemBoxManager: all five units, GC/2.7 and
+   GC/1.3.2 ones included, match under GC/2.0). Try every unit under each
+   version and one flag set before giving up.
 2. Write the merged unit, remove the old ones from `configure.py` and
    `splits.txt`. Edit only the `Object(...)` line of your unit: a `sed`
    over flag strings twice changed other units' lines. Check with
@@ -1417,6 +1419,37 @@ About 30 minutes, 4 compiles.
   the code addresses every string from the section start, so the object
   stays as a defined zero array.
 
+### clItemBoxManager + teSingleton (GC/2.0, 2026-12-01)
+
+`src/game/clItemBoxManager.cpp` is the TU 0x8005F5CC..0x8005FFBC:
+`SpawnTable.c`, `clItemBox_FactoryCreate.cpp`, `clItemBoxManager.cpp`,
+`_ListDtors.cpp` and `_nm1.cpp`, merged with `tools/merge_tus.py`. It owns
+`.data` 803F9CD8..803F9D00 (base list and both tables), `.rodata`
+802EDFD8..802EE010 (the two names) and `.sdata` 806CEEA8..806CEEB8 (the
+records); `data_803F9CD8.c`, `rodata_802EDFD8.c` went and `sdata_806CEEA0.c`
+keeps only `clItemBox.cpp`'s channel index. About 1.5 hours.
+
+- Compiler: the five units were default, GC/2.7 and GC/2.0. All five (and
+  `clItemBox.cpp`) give the same bytes under GC/2.0 with one flag set
+  (`-Cpp_exceptions on -use_lmw_stmw on -inline deferred,auto`; the
+  two-function `_ListDtors.cpp` swapped for deferred order). Test this
+  first whenever a merge is blocked by versions.
+- `clItemBox.cpp` is a TU of its own: its `__sinit` sits at its end
+  (0x8005F53C), right before `IsSpawnTableTerminator`.
+- `teSingleton<clItemBoxManager>` has its ctor inline (stores `this` into
+  `lbl_806D10D0`) and its dtor as an explicit specialization at the old
+  position (`dtor_8005FF74`, last in `.text`). The manager dtor inlines it
+  only when that definition is compiled with `#pragma auto_inline on`: the
+  nm1 part has `auto_inline off` from there on, and a function defined under
+  it is never inlined, also not into a later part.
+- The manager dtor reads the real members; its loop CSEs with the inlined
+  list dtors only when `begin()` is `head.next` (as in the old dtor unit),
+  not `++end()`.
+- The weak list / timer / node dtors the merge emits are renamed to their
+  unsuffixed or existing names and dropped by mwld; the extab declaration
+  names `dtor_8005F778` and `dtor_8005F7F0` twice (strong copy first).
+- Not done: the parts keep their `_pN` types (`ListImpl`, `ScopedTimer`).
+
 ### clEnemyThinkBox (GC/1.3.2, 2026-12-01)
 
 `src/game/ThinkBoxCreate.cpp` is the TU 0x801E93AC..0x801EC404: the 19 units
@@ -1951,7 +1984,6 @@ Looked at and not done:
 | clEzNamCam2 family, clMnPopup/clMnPopupCoin/clMnTaskManager, clCTaskManager, nsG2DLoad / clTPLLoad | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. Not started. (n3, 2026-12-01) |
 | clGameBattle / clGameWorld | `VSMode_FrameUpdate.c` | Patchwork file (three `_pN` parts); the constructor is C on purpose because the C++ form loads the string-pool base at the wrong place. |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
-| clItemBoxManager + teSingleton | `clItemBoxManager.cpp`, `_ListDtors.cpp`, `_nm1.cpp`, `clItemBox_FactoryCreate.cpp`, `SpawnTable.c` (`autodata/data_803F9CD8.c`) | One TU by the data (base list, table, weak base table right after `clItemBox.cpp`'s data) but the units match under three compilers (default, GC/2.7 for FactoryCreate, GC/2.0 for `_nm1` with its list template); `clItemBox.cpp` may be the same TU too. Settle one compiler first. (n3, 2026-12-01) |
 | clGame + teSingleton<clGame> | `SetCourseParams.c` (2100 lines of C) | The whole unit would have to become C++ first. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.c`, `RankLog_UpdatePerFrame.c`, `TitleTracker_Dtor.c`, `TitleTracker_Stubs.c` | Same: a large C unit to turn into C++ first. |
 | clPlaneHitManager + teSingleton | `SpecialFaceMesh_Dtor.cpp`, `_Ctor.cpp`, `SpecialFace_Init.cpp`, `SpecialFace_BuildPlaneAndEdges.cpp`, `SpecialFaceMesh_Raycast.cpp` | One GC/2.6 TU with a `std::vector<SpecialFace *>` instantiation (`vector::insert` / `vector::reserve` texts, `!std::exception!!...` pool); the units emulate the vector by hand with fakematches. Needs the vector template first (see the RankPanel `PtrVector` section). |

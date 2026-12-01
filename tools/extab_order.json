@@ -3465,48 +3465,6 @@
     "fn_801BA110",
     "dtor_801BA14C"
   ],
-  "src/game/clItemBoxManager_nm1.cpp": {
-    "extab": [
-      "dtor_8005FF74",
-      "clItemBoxManager_UnregisterResponder",
-      "clItemBoxManager_RegisterResponder",
-      "clItemBoxManager_Draw_Inner",
-      "clItemBoxManager_Draw",
-      "clItemBoxManager_Update_Inner",
-      "clItemBoxManager_Update",
-      "SoundDriver_GetOrCreate",
-      "DoublyLinkedList_RemoveByKey",
-      "DoublyLinkedList_EraseRange",
-      "DoublyLinkedList_PushBefore",
-      "__dt__11ScopedTimerFv",
-      "dtor_80036E40",
-      "__dt__14NodeHolder<Pv>Fv",
-      "dtor_8005F778",
-      "dtor_8005F7F0",
-      "__dt__12ListBase<Pv>Fv",
-      "__dt__12ListImpl<Pv>Fv"
-    ],
-    "extabindex": [
-      "clItemBoxManager_UnregisterResponder",
-      "clItemBoxManager_RegisterResponder",
-      "clItemBoxManager_Draw_Inner",
-      "clItemBoxManager_Draw",
-      "clItemBoxManager_Update_Inner",
-      "clItemBoxManager_Update",
-      "SoundDriver_GetOrCreate",
-      "DoublyLinkedList_RemoveByKey",
-      "DoublyLinkedList_EraseRange",
-      "DoublyLinkedList_PushBefore",
-      "dtor_8005FF74",
-      "__dt__11ScopedTimerFv",
-      "dtor_80036E40",
-      "__dt__14NodeHolder<Pv>Fv",
-      "dtor_8005F778",
-      "dtor_8005F7F0",
-      "__dt__12ListBase<Pv>Fv",
-      "__dt__12ListImpl<Pv>Fv"
-    ]
-  },
   "src/game/resultscene/resultscene_nm1.cpp": {
     "extab": [
       "fn_80160364",
@@ -4650,6 +4608,56 @@
       "dtor_801F4A80",
       "__dt__12DigitListMidFv",
       "dtor_8021617C"
+    ]
+  },
+  "src/game/clItemBoxManager.cpp": {
+    "extab": [
+      "clItemBox_FactoryCreate",
+      "clItemBoxManager_Dtor",
+      "dtor_8005F778",
+      "dtor_8005F7F0",
+      "dtor_8005FF74",
+      "clItemBoxManager_UnregisterResponder",
+      "clItemBoxManager_RegisterResponder",
+      "clItemBoxManager_Draw_Inner",
+      "clItemBoxManager_Draw",
+      "clItemBoxManager_Update_Inner",
+      "clItemBoxManager_Update",
+      "SoundDriver_GetOrCreate",
+      "DoublyLinkedList_RemoveByKey",
+      "DoublyLinkedList_EraseRange",
+      "DoublyLinkedList_PushBefore",
+      "__dt__11ScopedTimerFv",
+      "dtor_80036E40",
+      "dtor_8005F778",
+      "dtor_8005F7F0",
+      "__dt__12ListBase<Pv>Fv",
+      "__dt__12ListImpl<Pv>Fv",
+      "__dt__14NodeHolder<Pv>Fv"
+    ],
+    "extabindex": [
+      "clItemBox_FactoryCreate",
+      "clItemBoxManager_Dtor",
+      "dtor_8005F778",
+      "dtor_8005F7F0",
+      "clItemBoxManager_UnregisterResponder",
+      "clItemBoxManager_RegisterResponder",
+      "clItemBoxManager_Draw_Inner",
+      "clItemBoxManager_Draw",
+      "__dt__11ScopedTimerFv",
+      "clItemBoxManager_Update_Inner",
+      "dtor_80036E40",
+      "clItemBoxManager_Update",
+      "SoundDriver_GetOrCreate",
+      "dtor_8005F778",
+      "dtor_8005F7F0",
+      "__dt__12ListBase<Pv>Fv",
+      "__dt__12ListImpl<Pv>Fv",
+      "DoublyLinkedList_RemoveByKey",
+      "DoublyLinkedList_EraseRange",
+      "DoublyLinkedList_PushBefore",
+      "__dt__14NodeHolder<Pv>Fv",
+      "dtor_8005FF74"
     ]
   }
 }

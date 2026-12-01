@@ -1485,7 +1485,7 @@ game/autodata/sdata2_806D29A8.c:
 	.sdata2     start:0x806D29A8 end:0x806D2F34
 
 game/autodata/sdata_806CEEA0.c:
-	.sdata      start:0x806CEEA0 end:0x806CEEB8
+	.sdata      start:0x806CEEA0 end:0x806CEEA8
 
 game/autodata/rodata_802EDEF8.c:
 	.rodata     start:0x802EDEF8 end:0x802EDF20
@@ -1547,34 +1547,13 @@ game/clItemBox.cpp:
 	.rodata     start:0x802EDF20 end:0x802EDFD8
 	.data       start:0x803F9C60 end:0x803F9CD8
 
-game/autodata/data_803F9CD8.c:
-	.data       start:0x803F9CD8 end:0x803F9D00
-
-game/autodata/rodata_802EDFD8.c:
-	.rodata     start:0x802EDFD8 end:0x802EE010
-
-game/SpawnTable.c:
-	.text       start:0x8005F5CC end:0x8005F5D8
-
-game/clItemBox_FactoryCreate.cpp:
-	extab       start:0x80007C9C end:0x80007CC4
-	extabindex  start:0x80020C84 end:0x80020C90
-	.text       start:0x8005F5D8 end:0x8005F65C
-
 game/clItemBoxManager.cpp:
-	extab       start:0x80007CC4 end:0x80007CCC
-	extabindex  start:0x80020C90 end:0x80020C9C
-	.text       start:0x8005F65C end:0x8005F778
-
-game/clItemBoxManager_ListDtors.cpp:
-	extab       start:0x80007CCC end:0x80007CDC
-	extabindex  start:0x80020C9C end:0x80020CB4
-	.text       start:0x8005F778 end:0x8005F868
-
-game/clItemBoxManager_nm1.cpp:
-	extab       start:0x80007CDC end:0x80007DA8
-	extabindex  start:0x80020CB4 end:0x80020D38
-	.text       start:0x8005F868 end:0x8005FFBC
+	extab       start:0x80007C9C end:0x80007DA8
+	extabindex  start:0x80020C84 end:0x80020D38
+	.text       start:0x8005F5CC end:0x8005FFBC
+	.rodata     start:0x802EDFD8 end:0x802EE010
+	.data       start:0x803F9CD8 end:0x803F9D00
+	.sdata      start:0x806CEEA8 end:0x806CEEB8
 
 game/clItemBoxResponder.c:
 	extab       start:0x80007DA8 end:0x80007DB0
