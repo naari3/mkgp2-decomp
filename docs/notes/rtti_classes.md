@@ -671,6 +671,28 @@ at 0xB0..0xC0; the old Draw/Update view had them shifted as `CupSlot` at
 
 ### Tried and left: clTestMode (2026-12-01)
 
+- **clCSPartsPedal / Handle / PageChange and their base clCSPartsInerface**
+  (`game/SpriteEffects.c`, 2026-12-01): the data side works. With `-RTTI on
+  -rostr -inline deferred`, the definitions in reverse address order, the
+  base's empty virtuals (`Func1`, `Func2`, `Update`, `Draw`, `Func5`) and the
+  Handle/PageChange destructors defined out of line where the original has
+  them, and the base destructor inline (the derived destructors inline it:
+  the double `this` test), the base lists, tables, names and records come out
+  in the original order and every function has the original size. One
+  function is in the wrong place: the out-of-line base destructor
+  (`dtor_8013EB50`) lands right after the first constructor
+  (`__ct__14clCSPartsPedalFv`) instead of after `Func5`. It follows the
+  constructors (remove the Pedal constructor and it moves behind the Handle
+  constructor); `#pragma exceptions off` around them, `-Cpp_exceptions off`,
+  `deferred,noauto` and moving the inline definition do not move it.
+  Note the original's extab *data* order has the base destructor in the same
+  early place as ours; only its text is later. Also `fn_8013EC58` (the last
+  slot of TrophyFx, `ResultFx.c`) is the TU's last function and the
+  TrophyFx base list and table follow PageChange's in `.data`, so
+  SpriteEffects and ResultFx may be one TU. The unit would take `.rodata`
+  0x80360450..0x80360498 (`autodata/rodata_80360450.c`), `.data`
+  0x8048EB18..0x8048EBC0 and `.sdata` 0x806CF668..0x806CF688. Draft:
+  `docs/wip/classes/SpriteEffects.patch`.
 - **clTestMode** (`game/CardCreate_Page.cpp`, 11k lines, mostly C): the
   unit owns no `.rodata`; its strings, the name "clTestMode" among them,
   sit in `autodata/rodata_8030E588.c`. The compiler can only place the
