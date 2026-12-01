@@ -8075,27 +8075,16 @@ game/clFlowChara.cpp:
 	.data       start:0x8049AA58 end:0x8049ACB0
 	.sdata      start:0x806CFDC0 end:0x806CFDD0
 
-game/autodata/sdata_806CFDD0.c:
+game/clFlowNamcam.cpp:
+	extab       start:0x80013FE0 end:0x80014204
+	extabindex  start:0x80027DA0 end:0x80027DDC
+	.text       start:0x801C53A0 end:0x801C64DC
+	.rodata     start:0x8039B1F8 end:0x8039B218
+	.data       start:0x8049ACB0 end:0x8049AD58
 	.sdata      start:0x806CFDD0 end:0x806CFDE0
 
-game/autodata/rodata_8039B1F8.c:
-	.rodata     start:0x8039B1F8 end:0x8039B228
-
-ui/FrameSelection_Methods.c:
-	extab       start:0x80013FE0 end:0x80014018
-	extabindex  start:0x80027DA0 end:0x80027DC4
-	.text       start:0x801C53A0 end:0x801C5C34
-
-game/fn_801C5C34.cpp:
-	extab       start:0x80014018 end:0x80014020
-	extabindex  start:0x80027DC4 end:0x80027DD0
-	.text       start:0x801C5C34 end:0x801C5E00
-
-game/MileageFlow_Init.cpp:
-	extab       start:0x80014020 end:0x80014204
-	extabindex  start:0x80027DD0 end:0x80027DDC
-	.text       start:0x801C5E00 end:0x801C64DC
-	.data       start:0x8049ACB0 end:0x8049AD58
+game/autodata/rodata_8039B218.c:
+	.rodata     start:0x8039B218 end:0x8039B228
 
 game/clFlowFigure_Unlocks.c:
 	extab       start:0x80014204 end:0x8001420C

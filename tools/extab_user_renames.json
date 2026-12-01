@@ -1,4 +1,26 @@
 {
+  "src/game/clFlowNamcam.cpp": {
+    "Confirm__12clFlowNamcamFv": "FrameSelection_Confirm",
+    "Draw__12clFlowNamcamFv": "FrameSelection_Draw",
+    "Update__12clFlowNamcamFv": "FrameSelection_Update",
+    "__dt__12clFlowNamcamFv": "fn_801C5C34",
+    "__ct__12clFlowNamcamFv": "clFlowFigure_Init",
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__dt__13clFlowProcessFv": "dtor_801BA14C",
+    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
+    "__ct__6SpriteFiiff": "fn_801A08B8",
+    "__dt__6SpriteFv": "Sprite_Destroy",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "mileageCharacter": "clFlowFigure_Init_data_8049ACB0",
+    "mileageEntries": "lbl_8049ACE4",
+    "__vt__12clFlowNamcam": "MileageFlow_Init_data_8049AD40",
+    "__RTTI__13clFlowProcess": "MileageFlow_Init_data_806CFDD0",
+    "__RTTI__12clFlowNamcam": "MileageFlow_Init_data_806CFDD8",
+    "@243": "clFlowNamcam",
+    "@244": "MileageFlow_Init_data_8049AD34",
+    "@245": "lbl_8039B208"
+  },
   "_comment": "Per-TU mapping of user-emitted extab/extabindex C symbol names to the anonymous local @etb_/@eti_ names dtk dol split writes into symbols.txt. Used by tools/postprocess_extab_user.py via llvm-objcopy --redefine-sym. Each TU's mapping must cover every manually emitted extab/extabindex symbol in source order; unlisted symbols pass through unchanged (and will trip dtk dol diff).",
   "src/game/bitread/fn_8018B31C.c": {
     "@592": "@etb_80011E88",
@@ -1594,12 +1616,6 @@
     "extabindex_EggItem_Tick_HeldAndHoming_3B3C": "@eti_80023DEC",
     "extab_EggItem_Dispatch_3B3C": "@etb_8000B5EC",
     "extabindex_EggItem_Dispatch_3B3C": "@eti_80023DF8"
-  },
-  "src/ui/FrameSelection_Methods.c": {
-    "Confirm__15clFlowNamcamRecFv": "FrameSelection_Confirm",
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/GabyouTripleChild.c": {
     "extab_GabyouTripleChild_Update": "@etb_8000B6B4",
@@ -3534,12 +3550,6 @@
   "src/game/fn_801F9AAC.cpp": {
     "__dt__8GXObjectFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/fn_801C5C34.cpp": {
-    "__dt__13Scene801C5C34Fv": "fn_801C5C34",
-    "__dt__8FlowBaseFv": "dtor_801BA14C",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__9SpriteObjFv": "Sprite_Destroy"
   },
   "src/game/fn_801DC29C.cpp": {
     "__dt__16PathUser801DC29CFv": "fn_801DC29C",
@@ -12591,19 +12601,6 @@
     "__ct__12FigureSpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/MileageFlow_Init.cpp": {
-    "__ct__11MileageFlowFv": "clFlowFigure_Init",
-    "__ct__11MileageBaseFv": "InitializeFrameSelection",
-    "__dt__11MileageBaseFv": "dtor_801BA14C",
-    "__ct__12FigureSpriteFiii": "Sprite_InitWithAnim",
-    "__ct__12FigureSpriteFiiff": "fn_801A08B8",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "mileageCharacter": "clFlowFigure_Init_data_8049ACB0",
-    "mileageEntries": "lbl_8049ACE4",
-    "@137": "@etb_80014020",
-    "@138": "@eti_80027DD0"
   },
   "src/game/AI_CalcRivalAvoidance.cpp": {
     "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",

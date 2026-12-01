@@ -1000,11 +1000,6 @@
     "VfxSlotMgr_Update",
     "__dt__11ScopedTimerFv"
   ],
-  "src/ui/FrameSelection_Methods.c": [
-    "FrameSelection_Confirm",
-    "FrameSelection_Draw",
-    "FrameSelection_Update"
-  ],
   "src/game/csAnim.c": [
     "fn_8013AB74",
     "fn_8013AE20",

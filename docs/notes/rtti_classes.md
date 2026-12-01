@@ -1238,6 +1238,31 @@ three autodata pieces) are one unit again, `game/clCSSceneNextRace.cpp`
 - The `clCSPartsYNWindow` base is only declared (`pad18` up to 0x84); its
   code lives in another unit.
 
+### clFlowNamcam (2026-12-01)
+
+`ui/FrameSelection_Methods.c`, `game/fn_801C5C34.cpp` and
+`game/MileageFlow_Init.cpp` (with two autodata pieces) are one unit again,
+`game/clFlowNamcam.cpp` (0x801C53A0..0x801C64DC), `class clFlowNamcam :
+public clFlowProcess`, `-inline deferred -rostr -use_lmw_stmw on`, default
+compiler.
+
+- Address order is Confirm, Draw, Update, destructor, constructor, so the
+  source is written in reverse (constructor first): deferred mode emits the
+  functions last-to-first.
+- Normal mode gives the same order but the constructor comes out 12 bytes
+  long: the original reaches `mileageCharacter`, `mileageEntries` and the
+  vtable through one `...data.0` pool base, and the compiler-made vtable only
+  joins that pool when it exists before the constructor is generated, which
+  is the case in deferred mode.
+- The three old views of the object (`clFlowNamcamRec`, `Scene801C5C34`,
+  `MileageFlow`) and of its parts (`Sprite`/`SpriteObj`/`FigureSprite`,
+  `NamCamObj`/`CamCapture`/`MileageCamera`) are now one `Sprite` and one
+  `NamCam` type; `delete` on a sprite is `~Sprite` (`Sprite_Destroy`).
+- The RTTI names (.rodata 0x8039B1F8..0x8039B218) and typeinfos (.sdata
+  0x806CFDD0..0x806CFDE0) belong to this unit; the shorts after the names
+  stay in `autodata/rodata_8039B218.c`. The vtable is 0x14 bytes; the last
+  word of the old 0x18 symbol is alignment padding.
+
 ### clFlowGpPlease (blocked, 2026-12-01)
 
 The grand prix "next race" panel is one TU, 0x801CCAAC..0x801CDDC4
