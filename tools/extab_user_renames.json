@@ -1,4 +1,20 @@
 {
+  "src/game/clGameMain.cpp": {
+    "@150": "lbl_803211C0",
+    "@151": "sdata_806CEFE0_data_8040E7B0",
+    "@152": "lbl_803211CC",
+    "__ct__11clJobRunnerFv": "GameMode_BaseInit",
+    "__dt__11clJobRunnerFv": "dtor_8002CDF4",
+    "__ct__8GMBtModeFv": "BtMode_Init",
+    "__ct__8GMTaModeFv": "TaMode_Init",
+    "__ct__11GMRaceSceneFv": "RaceScene_Init",
+    "Update__10clGameMainFv": "GameModeBase_FrameUpdate",
+    "Draw__10clGameMainFv": "GameModeBase_FrameUpdate2",
+    "__dt__10clGameMainFv": "GameModeBase_Dtor",
+    "__vt__10clGameMain": "g_GameModeBaseVtable",
+    "__RTTI__11clJobRunner": "data_8040E780_data_806CF174",
+    "__RTTI__10clGameMain": "data_8040E780_data_806CF17C"
+  },
   "src/game/clSpriteViewer.cpp": {
     "@73": "global:clFlowCCInterface",
     "@74": "global:lbl_8049B5E8",
@@ -4741,14 +4757,6 @@
     "@1537": "@eti_8002996C",
     "@1595": "@etb_80019210",
     "@1596": "@eti_80029978"
-  },
-  "src/game/GameMode_DispatchSceneInit.c": {
-    "__ct__6GMRootFv": "GameMode_BaseInit",
-    "__dt__6GMRootFv": "dtor_8002CDF4",
-    "__vt__6GMRace": "g_GameModeBaseVtable",
-    "__ct__8GMBtModeFv": "BtMode_Init",
-    "__ct__8GMTaModeFv": "TaMode_Init",
-    "__ct__11GMRaceSceneFv": "RaceScene_Init"
   },
   "src/game/anon_80207324.cpp": {
     "__RTTI__9YesNoTask": "YesNoTask_RTTI_806D02A8",

@@ -1279,6 +1279,34 @@ in the source.
 - Draw's `s + 0x1C` offsets from the class name were the literal pool; real
   string literals give the same code.
 
+### clGameMain (2026-12-01)
+
+Seven units are one again, `game/clGameMain.cpp` (0x800A07B4..0x800A0BE8,
+normal mode, `-rostr`, default compiler): `GameModeBase_FrameUpdate2.cpp`,
+`GameModeBase.cpp`, `GameMode_DispatchSceneInit.c`,
+`CarObjects_FindByEventType.c`, `RaceScene_PlayerSlots.c`,
+`CourseData_GetDefaultPathKey_Safe.c` and `CourseData.c`.
+
+- `GMRace` of the dispatch unit was clGameMain itself; its constructor is
+  inline in `GameMode_DispatchSceneInit`. `scene` is the BtMode / TaMode /
+  RaceScene child.
+- The unit owns the built-in light (`g_courseDataInstance`, `.data` at
+  0x8040E780) and its shininess float, `g_raceResultCode`,
+  `g_sceneTransitionTimer`, the slot tables in `.bss` and the RTTI.
+- Where it starts: `Rand.c` / `RandSeedDebug_SetEnable.c` keep their own
+  unit, because their `.sdata` byte (`g_randSeedDebugEnable`, 0x806CF160) is
+  followed by 7 bytes of padding up to the 16.0f at 0x806CF168; in one unit
+  the float would sit at 0x806CF164. Their strings end just before the class
+  names in `.rodata` at an 8-aligned boundary, so `.rodata` does not decide it.
+- Where its `.data` ends: `kRaceParamsTable` follows the vtable, and a
+  normal-mode unit emits its vtable after all of its own data, so the table
+  is not this unit's. It stays in `autodata/data_8040E7D0.c`; most likely it
+  is the first object of `RaceScene_RenderPass.cpp`, which reads it.
+- Leaf functions without a frame (`GetPlayerCarBySlot`,
+  `RaceScene_ClearPlayerSlotPointers`, `GetCourseDataPtr`) get no extab entry
+  even with `-Cpp_exceptions on`, which is why the old units of those had
+  none.
+
 ### clFlowGpPlease (blocked, 2026-12-01)
 
 The grand prix "next race" panel is one TU, 0x801CCAAC..0x801CDDC4

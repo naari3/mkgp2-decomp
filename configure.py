@@ -828,7 +828,6 @@ config.libs = [
             Object(Matching, "game/fn_801DC510.c"),
             Object(Matching, "game/fn_8014640C.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/fn_800D748C.c"),
-            Object(Matching, "game/CarObjects_FindByEventType.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemSpawner_TimedRemapAndSpawn.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ISESlot_TickIfActiveNotBattle6.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/BananaPositionData_Init.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -1094,7 +1093,6 @@ config.libs = [
             Object(Matching, "game/DrawEffect_KartImpactRing_AdvanceByVfxDelta.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/KartFadeInEffect_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/DrawEffect_Cb_BurstSpawner_Bind6Then4or5.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
-            Object(Matching, "game/GameMode_DispatchSceneInit.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/fn_800AE71C.c"),  #g2
             Object(Matching, "game/DrawEffect_Cb_KartFlatBurst_Spawner.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/DrawEffect_SmokePuff_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -1259,6 +1257,7 @@ config.libs = [
             Object(Matching, "game/EffectVfx55_HornBlastTrio_Tick.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/HitMessageOverlay_FrameUpdate.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/2.6"),  #g2
             Object(Matching, "game/KartPair3ArmUpdate.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
+            Object(Matching, "game/clGameMain.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/RaceScene_RenderPass.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/RaceScene_RenderFrame.cpp", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/TaMode_FrameUpdate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto", "-RTTI on"]),
@@ -1533,7 +1532,6 @@ config.libs = [
             Object(Matching, "game/clFlowNamcam.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/clFlowFigure_Unlocks.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/NokoNoko.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/GameModeBase.cpp"),
             Object(Matching, "game/KartMovement_SetPosition.c"),
             Object(Matching, "game/TrampolineTo_801ba110.c"),
             Object(Matching, "game/AcError_LogIfError.c"),
@@ -1585,7 +1583,6 @@ config.libs = [
             Object(Matching, "game/ObjectChain_RenderInZRange.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/LakituStart_Init.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Object_RenderJObjIfWithinRange.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/CourseData.c"),
             Object(Matching, "game/GlobalTimer.c"),
             Object(Matching, "game/PhysicsState.c"),
             Object(Matching, "game/Rand.c"),
@@ -1601,7 +1598,6 @@ config.libs = [
             Object(Matching, "game/SpriteSlot_InitNonLoop.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/clItemBoxResponder_CmdGroup.c"),
             Object(Matching, "game/Rand_RangeIntMax.c"),
-            Object(Matching, "game/RaceScene_PlayerSlots.c"),
             Object(Matching, "game/RivalRun_PathFollowerInit.c"),
             Object(Matching, "game/RivalRun.c", mw_version="GC/2.6", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/EggItem.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -1630,7 +1626,6 @@ config.libs = [
             Object(Matching, "game/BananaTriple_Tick_HeldAndHoming.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/BananaTriple_Dispatch.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/KartPhysics_ApplyCollisionForce.cpp", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/GameModeBase_FrameUpdate2.cpp"),
             Object(Matching, "game/SpawnTable.c"),
             Object(Matching, "game/VBlank.c"),
             Object(Matching, "game/Matrix4Translation.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -1883,7 +1878,6 @@ config.libs = [
             Object(Matching, "game/EnemyRunType1_Init.c"),
             Object(Matching, "game/PathFollower_EnsureGlobalAlloc.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/GetEnemyParam.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/CourseData_GetDefaultPathKey_Safe.c"),
             Object(Matching, "game/clLineManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/JObj_Visibility.c"),
             Object(Matching, "game/CourseBgm_Free.c"),

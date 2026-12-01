@@ -2300,7 +2300,7 @@ game/CardTaskManager_RenderOverlay.cpp:
 	.sdata      start:0x806CEFE0 end:0x806CF008
 
 game/autodata/sdata_806CF008.c:
-	.sdata      start:0x806CF008 end:0x806CF188
+	.sdata      start:0x806CF008 end:0x806CF168
 
 game/autodata/data_803FE8D8.c:
 	.data       start:0x803FE8D8 end:0x803FED70
@@ -2576,11 +2576,8 @@ game/VSMode_FrameUpdate.c:
 	.rodata     start:0x80320960 end:0x80321178
 	.data       start:0x8040E728 end:0x8040E780
 
-game/autodata/data_8040E780.c:
-	.data       start:0x8040E780 end:0x8040EA10
-
 game/autodata/rodata_80321178.c:
-	.rodata     start:0x80321178 end:0x803211D8
+	.rodata     start:0x80321178 end:0x803211C0
 
 game/BtMode_BaseDtor.c:
 	extab       start:0x80009760 end:0x80009768
@@ -2600,37 +2597,17 @@ game/RandSeedDebug_SetEnable.c:
 game/ReplayRandCursor.c:
 	.text       start:0x800A078C end:0x800A07B4
 
-game/GameModeBase_FrameUpdate2.cpp:
-	extab       start:0x80009780 end:0x80009788
-	extabindex  start:0x80022298 end:0x800222A4
-	.text       start:0x800A07B4 end:0x800A07EC
-
-game/GameModeBase.cpp:
-	extab       start:0x80009788 end:0x80009798
-	extabindex  start:0x800222A4 end:0x800222BC
-	.text       start:0x800A07EC end:0x800A0950
-
-game/GameMode_DispatchSceneInit.c:
-	extab       start:0x80009798 end:0x8000980C
-	extabindex  start:0x800222BC end:0x800222C8
-	.text       start:0x800A0950 end:0x800A0A84
-
-game/CarObjects_FindByEventType.c:
-	extab       start:0x8000980C end:0x80009814
-	extabindex  start:0x800222C8 end:0x800222D4
-	.text       start:0x800A0A84 end:0x800A0B34
-
-game/RaceScene_PlayerSlots.c:
-	.text       start:0x800A0B34 end:0x800A0BAC
+game/clGameMain.cpp:
+	extab       start:0x80009780 end:0x8000981C
+	extabindex  start:0x80022298 end:0x800222E0
+	.text       start:0x800A07B4 end:0x800A0BE8
+	.rodata     start:0x803211C0 end:0x803211D8
+	.data       start:0x8040E780 end:0x8040E7D0
 	.bss        start:0x805D2AE0 end:0x805D2B10
+	.sdata      start:0x806CF168 end:0x806CF188
 
-game/CourseData_GetDefaultPathKey_Safe.c:
-	extab       start:0x80009814 end:0x8000981C
-	extabindex  start:0x800222D4 end:0x800222E0
-	.text       start:0x800A0BAC end:0x800A0BDC
-
-game/CourseData.c:
-	.text       start:0x800A0BDC end:0x800A0BE8
+game/autodata/data_8040E7D0.c:
+	.data       start:0x8040E7D0 end:0x8040EA10
 
 game/RaceScene_RenderPass.cpp:
 	extab       start:0x8000981C end:0x80009A60
