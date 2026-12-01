@@ -61,7 +61,7 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 | --- | --- | --- |
 | game/fn_801DEF94 | 98 | weak-function order (`docs/notes/msl_cpp.md`, "Open") and extab |
 
-## B. Game functions that are still inline asm (24 functions in 12 units)
+## B. Game functions that are still inline asm (22 functions in 12 units)
 
 The report counts these as matched, because the asm assembles to the right
 bytes. Each has an equivalent C side under `NON_MATCHING` for the PC port
@@ -76,7 +76,7 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | game/KartDriver_InitFull | `KartDriver_InitFull` 96.26 | none |
 | game/TornadoItem | `Tornado_FlightTick` 96.27 | none |
 | game/VSMode_FrameUpdate | `VSMode_FrameUpdate` 94.59 | none |
-| game/Sci2Card_BuildRetryReceiptLine | `card_rw_state_machine` 93.56, `card_rw_state_machine_short` 93.37, `card_read_state_machine` 62.19 | none |
+| game/Sci2Card_BuildRetryReceiptLine | `card_read_state_machine` 62.19 | none |
 | game/TornadoEffect | `TornadoEffect_ComposeRenderMatrix` 92.70 | none |
 | game/csAnim | `fn_8013AE20` 90.48 | none |
 | game/CardSave_Tick_CaptureAndStart | `CardSave_Tick_CaptureAndStart` 82.97 | none |

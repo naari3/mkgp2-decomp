@@ -720,9 +720,9 @@ extern unsigned char Sci2Card_IsStatus2Five_p2(void *card_p2);
 extern unsigned char Sci2Card_IsStatus2A_p2(void *card_p2);
 extern void Sci2Card_GetResponseStatus_p2(void *card_p2, unsigned char *a_p2, unsigned char *b_p2, unsigned char *c_p2);
 extern unsigned char ServiceLatch_CheckTriggered_p2(void);
-extern unsigned char Sci2Card_IsStatus3Zero_p2(void *card_p2);
-extern int Sci2Card_BuildScoreReceiptLine_p2(int line_p2);
-extern int Sci2Card_BuildRetryReceiptLine_p2(int line_p2);
+extern unsigned char Sci2Card_IsStatus3Zero(void *card_p2);
+extern int Sci2Card_BuildScoreReceiptLine(int line_p2);
+extern int Sci2Card_BuildRetryReceiptLine(int line_p2);
 unsigned char Sci2Card_PrintReceipt_PollState_p2(void);
 unsigned char Sci2Card_PrintReceipt_StartFlow_p2(int mode_p2, unsigned char header_p2, unsigned char retry_p2);
 extern int lbl_806D1210_p2;
@@ -730,15 +730,15 @@ extern int lbl_806CF0DC_p2;
 extern int lbl_806CF0E0_p2;
 extern int lbl_806CF0E4_p2;
 extern int lbl_806CF0E8_p2;
-extern int lbl_806CF0EC_p2;
+extern int g_cardReceiptMode;
 extern int lbl_806D1214_p2;
-extern int lbl_806D1218_p2;
+extern int g_cardReceiptLine;
 extern unsigned char lbl_806D121C_p2;
 extern unsigned char lbl_806D1228_p2;
 extern unsigned char lbl_806D1229_p2;
 extern unsigned char lbl_806D122A_p2;
 extern unsigned char lbl_806D122B_p2;
-extern int lbl_806D123C_p2;
+extern int lbl_806D123C;
 extern signed char g_playerData_p2[];
 static inline void Sci2Card_SetFailCode_p2(void)
 {
@@ -780,11 +780,11 @@ lbl_806D1210_p2 = 1;
 static inline unsigned char Receipt_IsDone_p2(int line_p2)
 {
 unsigned char done_p2 = 0;
-if (line_p2 >= 9 && lbl_806CF0EC_p2 == 1) {
+if (line_p2 >= 9 && g_cardReceiptMode == 1) {
 done_p2 = 1;
 } else if (line_p2 >= 10) {
 done_p2 = 1;
-} else if (line_p2 >= 2 && lbl_806CF0EC_p2 == 0) {
+} else if (line_p2 >= 2 && g_cardReceiptMode == 0) {
 done_p2 = 1;
 }
 return done_p2;
@@ -793,15 +793,15 @@ static inline void Receipt_BuildLine_p2(int line_p2)
 {
 int next_p2;
 if (lbl_806D122B_p2 == 0) {
-next_p2 = Sci2Card_BuildScoreReceiptLine_p2(line_p2);
+next_p2 = Sci2Card_BuildScoreReceiptLine(line_p2);
 } else {
-next_p2 = Sci2Card_BuildRetryReceiptLine_p2(line_p2);
+next_p2 = Sci2Card_BuildRetryReceiptLine(line_p2);
 }
-lbl_806D1218_p2 = next_p2;
+g_cardReceiptLine = next_p2;
 }
 static inline unsigned char Receipt_Advance_p2(void)
 {
-int line_p2 = lbl_806D1218_p2;
+int line_p2 = g_cardReceiptLine;
 if (Receipt_IsDone_p2(line_p2) == 1) {
 lbl_806D122A_p2 = 0;
 lbl_806D1210_p2 = 1;
@@ -811,69 +811,8 @@ return 1;
 Receipt_BuildLine_p2(line_p2);
 return 0;
 }
-static inline unsigned char Receipt_StartFlow_p2(int mode_p2, unsigned char header_p2, unsigned char retry_p2)
-{
-lbl_806D122B_p2 = retry_p2;
-if (!ServiceLatch_CheckTriggered_p2()) {
-lbl_806D122A_p2 = 1;
-lbl_806D121C_p2 = 0;
-lbl_806CF0E4_p2 = 5;
-lbl_806D1210_p2 = 1;
-return 1;
-}
-lbl_806CF0EC_p2 = mode_p2;
-lbl_806D1210_p2 = 0;
-lbl_806D122A_p2 = 1;
-lbl_806D121C_p2 = 0;
-lbl_806CF0E4_p2 = 5;
-lbl_806D1218_p2 = 0;
-lbl_806D123C_p2 = 0;
-Sci2Card_Singleton_Get_p2();
-if (lbl_806CF0EC_p2 == 0 || lbl_806CF0EC_p2 == 3) {
-if (header_p2 == 1) {
-Receipt_BuildLine_p2(-3);
-} else {
-Receipt_BuildLine_p2(0);
-}
-} else {
-lbl_806D1218_p2 = lbl_806CF0EC_p2 == 2 ? 9 : 2;
-if (Receipt_Advance_p2() == 1) {
-return 1;
-}
-}
-return 1;
-}
-static inline unsigned char Receipt_PollState_p2(void)
-{
-void *card_p2;
-unsigned char status1_p2;
-unsigned char status2_p2;
-unsigned char status3_p2;
-if (!ServiceLatch_CheckTriggered_p2()) {
-lbl_806D1210_p2 = 1;
-return 1;
-}
-if (lbl_806D1210_p2 != 0) {
-return 1;
-}
-card_p2 = Sci2Card_Singleton_Get_p2();
-Sci2Card_GetResponseStatus_p2(Sci2Card_Singleton_Get_p2(), &status1_p2, &status2_p2, &status3_p2);
-if (Sci2Card_IsIdleOrExhausted_p2(card_p2) == 1) {
-if (!Sci2Card_IsStatusOkNonTerm_p2(card_p2)) {
-Sci2Card_SetFailCode_p2();
-return 1;
-}
-if (Sci2Card_IsStatus3Zero_p2(card_p2) == 1) {
-if (Receipt_Advance_p2() == 1) {
-lbl_806D122A_p2 = 0;
-lbl_806D1210_p2 = 1;
-lbl_806D122B_p2 = 0;
-return 1;
-}
-}
-}
-return 0;
-}
+
+
 extern void *card_pack_p2(void *source_p2, void *destination_p2, int mode_p2);
 extern unsigned char card_send_track_data_p2(void *card_p2, void *data_p2, int size_p2, int flags_p2);
 extern unsigned char card_eject_p2(void *card_p2);
@@ -982,1625 +921,383 @@ return 0;
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
 
-/* ==== game/card_rw_state_machine_short.c (0x80096034) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-extern void Backup_PublishShadowCopy_Inline_p3();
-extern void Sci2Card_BuildRetryReceiptLine_p3();
-extern void Sci2Card_BuildScoreReceiptLine_p3();
-extern void Sci2Card_GetResponseStatus_p3();
-extern void Sci2Card_IsIdleOrExhausted_p3();
-extern void Sci2Card_IsRetryExhausted_p3();
-extern void Sci2Card_IsStatus2A_p3();
-extern void Sci2Card_IsStatus2Five_p3();
-extern void Sci2Card_IsStatus2One_p3();
-extern void Sci2Card_IsStatus2Three_p3();
-extern void Sci2Card_IsStatus2Two_p3();
-extern void Sci2Card_IsStatus3Five_p3();
-extern void Sci2Card_IsStatus3Zero_p3();
-extern void Sci2Card_IsStatusOkNonTerm_p3();
-extern void Sci2Card_Singleton_Get_p3();
-extern void ServiceLatch_CheckTriggered_p3();
-extern void __copy();
-extern void card_backup_p3();
-extern void card_pack_p3();
-extern void card_send_track_data_p3();
-extern unsigned int lbl_806CF0D0_p3;
-extern unsigned int lbl_806CF0D4_p3;
-extern unsigned int lbl_806CF0E4_p3;
-extern unsigned int lbl_806CF0E8_p3;
-extern unsigned int lbl_806CF0EC_p3;
-extern unsigned int lbl_806D1210_p3;
-extern unsigned int lbl_806D1218_p3;
-extern unsigned int lbl_806D121C_p3;
-extern unsigned int lbl_806D1220_p3;
-extern unsigned int lbl_806D1225_p3;
-extern unsigned int lbl_806D122A_p3;
-extern unsigned int lbl_806D122B_p3;
-extern unsigned int lbl_806D123C_p3;
-extern unsigned int g_playerData_p3[];
-extern unsigned int lbl_80598A60_p3[];
-extern unsigned int lbl_805AC55C_p3[];
-#ifndef NON_MATCHING /* C version: end of this file */
-void card_rw_state_machine_short(void);
-
-#pragma section R".extab_user"
-
-__declspec(section ".extab_user") static const unsigned char extab_card_rw_state_machine_short_p3[8] = {
-0x90, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+/* ==== card write and print state machines (0x80096034..0x8009755C) ==== */
+C_REGION_END
+#pragma push
+#pragma cplusplus on
+#pragma exceptions on
+#pragma use_lmw_stmw on
+#pragma inline_max_size(10000)
+extern "C" {
+#pragma pack(push, 1)
+/* PlayerData::cupRank occupies six words at 0x1BA. */
+struct CardPackedWords_p14 {
+    unsigned int word1BA_p14, word1BE_p14, word1C2_p14, word1C6_p14, word1CA_p14, word1CE_p14;
 };
+#pragma pack(pop)
 
-#pragma section R".extabindex_user"
-
-__declspec(section ".extabindex_user") static const struct { void *fn_p3; unsigned int fn_size_p3; void *extab_p3; } extabindex_card_rw_state_machine_short_p3 = {
-(void *)&card_rw_state_machine_short, 0x00000A28, (void *)extab_card_rw_state_machine_short_p3
+/* fakematch (hand): the snapshot assignment uses the player statistics in
+ * three ranges. The restricted input for the first 0x40 bytes lets MWCC
+ * schedule the inventory updates with the copy without spilling offset 0x68.
+ * The natural operation is copying the player snapshot. */
+struct CardStatsPrefix_p14 {
+    unsigned int word000_p14, word004_p14, word008_p14;
+    unsigned char byte00C_p14;
+    unsigned char byte00D_p14;
+    unsigned short half00E_p14;
+    unsigned short half010_p14;
+    unsigned int word014_p14;
+    unsigned char byte018_p14;
+    unsigned char byte019_p14;
+    unsigned char byte01A_p14;
+    unsigned int word01C_p14, word020_p14, word024_p14, word028_p14, word02C_p14;
+    unsigned int word030_p14, word034_p14, word038_p14, word03C_p14;
 };
-asm void card_rw_state_machine_short(void) {
-nofralloc
-stwu r1, -0x80(r1)
-mflr r0
-stw r0, 0x84(r1)
-stmw r14, 0x38(r1)
-bl ServiceLatch_CheckTriggered_p3
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_short_L_80096060
-li r0, 0x1
-li r3, 0x1
-stw r0, lbl_806D1210_p3(r13)
-b card_rw_state_machine_short_L_80096A48
-card_rw_state_machine_short_L_80096060:
-lwz r0, lbl_806D1210_p3(r13)
-cmpwi r0, 0x0
-beq card_rw_state_machine_short_L_80096074
-li r3, 0x1
-b card_rw_state_machine_short_L_80096A48
-card_rw_state_machine_short_L_80096074:
-lwz r0, lbl_806D1220_p3(r13)
-cmpwi r0, 0x2
-beq card_rw_state_machine_short_L_80096304
-bge card_rw_state_machine_short_L_80096094
-cmpwi r0, 0x0
-beq card_rw_state_machine_short_L_800960A0
-bge card_rw_state_machine_short_L_8009611C
-b card_rw_state_machine_short_L_80096A3C
-card_rw_state_machine_short_L_80096094:
-cmpwi r0, 0x4
-bge card_rw_state_machine_short_L_80096A3C
-b card_rw_state_machine_short_L_80096488
-card_rw_state_machine_short_L_800960A0:
-li r4, 0x0
-li r3, 0x1
-li r0, 0x5
-stw r4, lbl_806D1210_p3(r13)
-stb r3, lbl_806D122A_p3(r13)
-stb r4, lbl_806D121C_p3(r13)
-stw r0, lbl_806CF0E4_p3(r13)
-bl ServiceLatch_CheckTriggered_p3
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_short_L_800960D4
-li r0, 0x1
-stw r0, lbl_806D1210_p3(r13)
-b card_rw_state_machine_short_L_80096108
-card_rw_state_machine_short_L_800960D4:
-lis r3, g_playerData_p3@ha
-lis r4, lbl_805AC55C_p3@ha
-addi r3, r3, g_playerData_p3@l
-li r5, 0x1
-addi r4, r4, lbl_805AC55C_p3@l
-bl card_pack_p3
-bl Sci2Card_Singleton_Get_p3
-lis r4, lbl_805AC55C_p3@ha
-li r5, 0x45
-addi r4, r4, lbl_805AC55C_p3@l
-li r6, 0x0
-bl card_send_track_data_p3
-stb r3, lbl_806D121C_p3(r13)
-card_rw_state_machine_short_L_80096108:
-lwz r3, lbl_806D1220_p3(r13)
-li r0, 0x0
-stw r0, lbl_806CF0D0_p3(r13)
-addi r0, r3, 0x1
-stw r0, lbl_806D1220_p3(r13)
-card_rw_state_machine_short_L_8009611C:
-bl ServiceLatch_CheckTriggered_p3
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_short_L_80096134
-li r3, 0x1
-stw r3, lbl_806D1210_p3(r13)
-b card_rw_state_machine_short_L_800962D0
-card_rw_state_machine_short_L_80096134:
-lwz r0, lbl_806D1210_p3(r13)
-cmpwi r0, 0x0
-beq card_rw_state_machine_short_L_80096148
-li r3, 0x1
-b card_rw_state_machine_short_L_800962D0
-card_rw_state_machine_short_L_80096148:
-bl Sci2Card_Singleton_Get_p3
-lbz r0, lbl_806D121C_p3(r13)
-mr r14, r3
-cmplwi r0, 0x0
-bne card_rw_state_machine_short_L_8009617C
-lis r4, lbl_805AC55C_p3@ha
-li r5, 0x45
-addi r4, r4, lbl_805AC55C_p3@l
-li r6, 0x0
-bl card_send_track_data_p3
-stb r3, lbl_806D121C_p3(r13)
-li r3, 0x0
-b card_rw_state_machine_short_L_800962D0
-card_rw_state_machine_short_L_8009617C:
-bl Sci2Card_IsIdleOrExhausted_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_800962CC
-mr r3, r14
-bl Sci2Card_IsStatusOkNonTerm_p3
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_short_L_800962B4
-bl Sci2Card_Singleton_Get_p3
-li r0, 0x0
-mr r14, r3
-stw r0, lbl_806D1210_p3(r13)
-bl Sci2Card_IsStatus3Five_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_800961C4
-li r0, 0x2
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_800961C4:
-mr r3, r14
-bl Sci2Card_IsRetryExhausted_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_800961E0
-li r0, 0x65
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_800961E0:
-mr r3, r14
-bl Sci2Card_IsStatus2Two_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_800961FC
-li r0, 0x66
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_800961FC:
-mr r3, r14
-bl Sci2Card_IsStatus2One_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096218
-li r0, 0x67
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_80096218:
-mr r3, r14
-bl Sci2Card_IsStatus2Three_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096234
-li r0, 0x68
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_80096234:
-mr r3, r14
-bl Sci2Card_IsStatus2Five_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096250
-li r0, 0x69
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_80096250:
-mr r3, r14
-bl Sci2Card_IsStatus2A_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_8009626C
-li r0, 0x6a
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_8009626C:
-lwz r0, lbl_806D1210_p3(r13)
-cmpwi r0, 0x0
-bne card_rw_state_machine_short_L_800962AC
-mr r3, r14
-addi r4, r1, 0xe
-addi r5, r1, 0xf
-addi r6, r1, 0x10
-bl Sci2Card_GetResponseStatus_p3
-lbz r0, 0x10(r1)
-cmplwi r0, 0x32
-bne card_rw_state_machine_short_L_800962A4
-li r0, 0x64
-stw r0, lbl_806D1210_p3(r13)
-b card_rw_state_machine_short_L_800962AC
-card_rw_state_machine_short_L_800962A4:
-li r0, 0x1
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_800962AC:
-li r3, 0x1
-b card_rw_state_machine_short_L_800962D0
-card_rw_state_machine_short_L_800962B4:
-li r0, 0x0
-li r3, 0x1
-stb r0, lbl_806D122A_p3(r13)
-stw r3, lbl_806D1210_p3(r13)
-stb r0, lbl_806D122B_p3(r13)
-b card_rw_state_machine_short_L_800962D0
-card_rw_state_machine_short_L_800962CC:
-li r3, 0x0
-card_rw_state_machine_short_L_800962D0:
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096A44
-lwz r0, lbl_806D1210_p3(r13)
-cmpwi r0, 0x1
-beq card_rw_state_machine_short_L_800962F0
-li r3, 0x1
-b card_rw_state_machine_short_L_80096A48
-card_rw_state_machine_short_L_800962F0:
-lwz r3, lbl_806D1220_p3(r13)
-li r0, 0x1
-stw r0, lbl_806CF0D0_p3(r13)
-addi r0, r3, 0x1
-stw r0, lbl_806D1220_p3(r13)
-card_rw_state_machine_short_L_80096304:
-lbz r4, lbl_806CF0D4_p3(r13)
-li r0, 0x0
-stb r0, lbl_806D122B_p3(r13)
-subfic r3, r4, 0x1
-subi r0, r4, 0x1
-or r0, r3, r0
-lwz r14, lbl_806CF0E8_p3(r13)
-srwi r15, r0, 31
-bl ServiceLatch_CheckTriggered_p3
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_short_L_80096350
-li r4, 0x1
-li r3, 0x0
-li r0, 0x5
-stb r4, lbl_806D122A_p3(r13)
-stb r3, lbl_806D121C_p3(r13)
-stw r0, lbl_806CF0E4_p3(r13)
-stw r4, lbl_806D1210_p3(r13)
-b card_rw_state_machine_short_L_8009647C
-card_rw_state_machine_short_L_80096350:
-li r4, 0x0
-li r3, 0x1
-li r0, 0x5
-stw r14, lbl_806CF0EC_p3(r13)
-stw r4, lbl_806D1210_p3(r13)
-stb r3, lbl_806D122A_p3(r13)
-stb r4, lbl_806D121C_p3(r13)
-stw r0, lbl_806CF0E4_p3(r13)
-stw r4, lbl_806D1218_p3(r13)
-stw r4, lbl_806D123C_p3(r13)
-bl Sci2Card_Singleton_Get_p3
-lwz r4, lbl_806CF0EC_p3(r13)
-cmpwi r4, 0x0
-beq card_rw_state_machine_short_L_80096390
-cmpwi r4, 0x3
-bne card_rw_state_machine_short_L_800963E8
-card_rw_state_machine_short_L_80096390:
-cmplwi r15, 0x1
-bne card_rw_state_machine_short_L_800963C0
-lbz r0, lbl_806D122B_p3(r13)
-cmplwi r0, 0x0
-bne card_rw_state_machine_short_L_800963B0
-li r3, -0x3
-bl Sci2Card_BuildScoreReceiptLine_p3
-b card_rw_state_machine_short_L_800963B8
-card_rw_state_machine_short_L_800963B0:
-li r3, -0x3
-bl Sci2Card_BuildRetryReceiptLine_p3
-card_rw_state_machine_short_L_800963B8:
-stw r3, lbl_806D1218_p3(r13)
-b card_rw_state_machine_short_L_8009647C
-card_rw_state_machine_short_L_800963C0:
-lbz r0, lbl_806D122B_p3(r13)
-cmplwi r0, 0x0
-bne card_rw_state_machine_short_L_800963D8
-li r3, 0x0
-bl Sci2Card_BuildScoreReceiptLine_p3
-b card_rw_state_machine_short_L_800963E0
-card_rw_state_machine_short_L_800963D8:
-li r3, 0x0
-bl Sci2Card_BuildRetryReceiptLine_p3
-card_rw_state_machine_short_L_800963E0:
-stw r3, lbl_806D1218_p3(r13)
-b card_rw_state_machine_short_L_8009647C
-card_rw_state_machine_short_L_800963E8:
-cmpwi r4, 0x2
-li r3, 0x2
-bne card_rw_state_machine_short_L_800963F8
-li r3, 0x9
-card_rw_state_machine_short_L_800963F8:
-cmpwi r3, 0x9
-stw r3, lbl_806D1218_p3(r13)
-li r0, 0x0
-blt card_rw_state_machine_short_L_80096418
-cmpwi r4, 0x1
-bne card_rw_state_machine_short_L_80096418
-li r0, 0x1
-b card_rw_state_machine_short_L_8009643C
-card_rw_state_machine_short_L_80096418:
-cmpwi r3, 0xa
-blt card_rw_state_machine_short_L_80096428
-li r0, 0x1
-b card_rw_state_machine_short_L_8009643C
-card_rw_state_machine_short_L_80096428:
-cmpwi r3, 0x2
-blt card_rw_state_machine_short_L_8009643C
-cmpwi r4, 0x0
-bne card_rw_state_machine_short_L_8009643C
-li r0, 0x1
-card_rw_state_machine_short_L_8009643C:
-clrlwi r0, r0, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096460
-li r3, 0x0
-li r0, 0x1
-stb r3, lbl_806D122A_p3(r13)
-stw r0, lbl_806D1210_p3(r13)
-stb r3, lbl_806D122B_p3(r13)
-b card_rw_state_machine_short_L_8009647C
-card_rw_state_machine_short_L_80096460:
-lbz r0, lbl_806D122B_p3(r13)
-cmplwi r0, 0x0
-bne card_rw_state_machine_short_L_80096474
-bl Sci2Card_BuildScoreReceiptLine_p3
-b card_rw_state_machine_short_L_80096478
-card_rw_state_machine_short_L_80096474:
-bl Sci2Card_BuildRetryReceiptLine_p3
-card_rw_state_machine_short_L_80096478:
-stw r3, lbl_806D1218_p3(r13)
-card_rw_state_machine_short_L_8009647C:
-lwz r3, lbl_806D1220_p3(r13)
-addi r0, r3, 0x1
-stw r0, lbl_806D1220_p3(r13)
-card_rw_state_machine_short_L_80096488:
-bl ServiceLatch_CheckTriggered_p3
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_short_L_800964A0
-li r3, 0x1
-stw r3, lbl_806D1210_p3(r13)
-b card_rw_state_machine_short_L_800966D8
-card_rw_state_machine_short_L_800964A0:
-lwz r0, lbl_806D1210_p3(r13)
-cmpwi r0, 0x0
-beq card_rw_state_machine_short_L_800964B4
-li r3, 0x1
-b card_rw_state_machine_short_L_800966D8
-card_rw_state_machine_short_L_800964B4:
-bl Sci2Card_Singleton_Get_p3
-mr r14, r3
-bl Sci2Card_Singleton_Get_p3
-addi r4, r1, 0xb
-addi r5, r1, 0xc
-addi r6, r1, 0xd
-bl Sci2Card_GetResponseStatus_p3
-mr r3, r14
-bl Sci2Card_IsIdleOrExhausted_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_800966D4
-mr r3, r14
-bl Sci2Card_IsStatusOkNonTerm_p3
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_short_L_8009660C
-bl Sci2Card_Singleton_Get_p3
-li r0, 0x0
-mr r14, r3
-stw r0, lbl_806D1210_p3(r13)
-bl Sci2Card_IsStatus3Five_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_8009651C
-li r0, 0x2
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_8009651C:
-mr r3, r14
-bl Sci2Card_IsRetryExhausted_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096538
-li r0, 0x65
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_80096538:
-mr r3, r14
-bl Sci2Card_IsStatus2Two_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096554
-li r0, 0x66
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_80096554:
-mr r3, r14
-bl Sci2Card_IsStatus2One_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096570
-li r0, 0x67
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_80096570:
-mr r3, r14
-bl Sci2Card_IsStatus2Three_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_8009658C
-li r0, 0x68
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_8009658C:
-mr r3, r14
-bl Sci2Card_IsStatus2Five_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_800965A8
-li r0, 0x69
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_800965A8:
-mr r3, r14
-bl Sci2Card_IsStatus2A_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_800965C4
-li r0, 0x6a
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_800965C4:
-lwz r0, lbl_806D1210_p3(r13)
-cmpwi r0, 0x0
-bne card_rw_state_machine_short_L_80096604
-mr r3, r14
-addi r4, r1, 0x8
-addi r5, r1, 0x9
-addi r6, r1, 0xa
-bl Sci2Card_GetResponseStatus_p3
-lbz r0, 0xa(r1)
-cmplwi r0, 0x32
-bne card_rw_state_machine_short_L_800965FC
-li r0, 0x64
-stw r0, lbl_806D1210_p3(r13)
-b card_rw_state_machine_short_L_80096604
-card_rw_state_machine_short_L_800965FC:
-li r0, 0x1
-stw r0, lbl_806D1210_p3(r13)
-card_rw_state_machine_short_L_80096604:
-li r3, 0x1
-b card_rw_state_machine_short_L_800966D8
-card_rw_state_machine_short_L_8009660C:
-mr r3, r14
-bl Sci2Card_IsStatus3Zero_p3
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_800966D4
-lwz r3, lbl_806D1218_p3(r13)
-li r4, 0x0
-cmpwi r3, 0x9
-blt card_rw_state_machine_short_L_80096644
-lwz r0, lbl_806CF0EC_p3(r13)
-cmpwi r0, 0x1
-bne card_rw_state_machine_short_L_80096644
-li r4, 0x1
-b card_rw_state_machine_short_L_8009666C
-card_rw_state_machine_short_L_80096644:
-cmpwi r3, 0xa
-blt card_rw_state_machine_short_L_80096654
-li r4, 0x1
-b card_rw_state_machine_short_L_8009666C
-card_rw_state_machine_short_L_80096654:
-cmpwi r3, 0x2
-blt card_rw_state_machine_short_L_8009666C
-lwz r0, lbl_806CF0EC_p3(r13)
-cmpwi r0, 0x0
-bne card_rw_state_machine_short_L_8009666C
-li r4, 0x1
-card_rw_state_machine_short_L_8009666C:
-clrlwi r0, r4, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096690
-li r0, 0x0
-li r3, 0x1
-stb r0, lbl_806D122A_p3(r13)
-stw r3, lbl_806D1210_p3(r13)
-stb r0, lbl_806D122B_p3(r13)
-b card_rw_state_machine_short_L_800966B0
-card_rw_state_machine_short_L_80096690:
-lbz r0, lbl_806D122B_p3(r13)
-cmplwi r0, 0x0
-bne card_rw_state_machine_short_L_800966A4
-bl Sci2Card_BuildScoreReceiptLine_p3
-b card_rw_state_machine_short_L_800966A8
-card_rw_state_machine_short_L_800966A4:
-bl Sci2Card_BuildRetryReceiptLine_p3
-card_rw_state_machine_short_L_800966A8:
-stw r3, lbl_806D1218_p3(r13)
-li r3, 0x0
-card_rw_state_machine_short_L_800966B0:
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_800966D4
-li r0, 0x0
-li r3, 0x1
-stb r0, lbl_806D122A_p3(r13)
-stw r3, lbl_806D1210_p3(r13)
-stb r0, lbl_806D122B_p3(r13)
-b card_rw_state_machine_short_L_800966D8
-card_rw_state_machine_short_L_800966D4:
-li r3, 0x0
-card_rw_state_machine_short_L_800966D8:
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096A44
-lwz r0, lbl_806D1210_p3(r13)
-cmpwi r0, 0x1
-beq card_rw_state_machine_short_L_800966F8
-li r3, 0x1
-b card_rw_state_machine_short_L_80096A48
-card_rw_state_machine_short_L_800966F8:
-lis r3, lbl_80598A60_p3@ha
-addi r31, r3, lbl_80598A60_p3@l
-lwz r3, 0x26c(r31)
-addi r0, r3, 0x1
-cmpwi r0, 0xc8
-stw r0, 0x26c(r31)
-ble card_rw_state_machine_short_L_8009671C
-li r0, 0xc8
-stw r0, 0x26c(r31)
-card_rw_state_machine_short_L_8009671C:
-bl Backup_PublishShadowCopy_Inline_p3
-lbz r0, lbl_806D1225_p3(r13)
-cmplwi r0, 0x1
-bne card_rw_state_machine_short_L_80096A18
-lis r3, g_playerData_p3@ha
-addi r14, r3, g_playerData_p3@l
-lwz r29, 0x58(r14)
-lwz r0, 0x50(r14)
-stw r29, 0x28(r1)
-lwz r29, 0x5c(r14)
-stw r0, 0xe0(r31)
-lwz r0, 0x28(r1)
-stw r29, 0x14(r1)
-lwz r29, 0x60(r14)
-stw r0, 0xe8(r31)
-lwz r0, 0x14(r1)
-stw r29, 0x18(r1)
-lwz r29, 0x64(r14)
-stw r0, 0xec(r31)
-lwz r0, 0x18(r1)
-stw r29, 0x1c(r1)
-li r29, 0x0
-lwz r28, 0x0(r14)
-stb r29, 0x1a0(r14)
-li r29, 0x0
-lwz r27, 0x4(r14)
-lwz r26, 0x8(r14)
-lbz r25, 0xc(r14)
-lbz r24, 0xd(r14)
-lhz r23, 0xe(r14)
-lhz r22, 0x10(r14)
-lwz r21, 0x14(r14)
-lbz r20, 0x18(r14)
-lbz r19, 0x19(r14)
-lbz r18, 0x1a(r14)
-lwz r17, 0x1c(r14)
-lwz r16, 0x20(r14)
-lwz r15, 0x24(r14)
-lwz r12, 0x28(r14)
-lwz r11, 0x2c(r14)
-lwz r10, 0x30(r14)
-lwz r9, 0x34(r14)
-lwz r8, 0x38(r14)
-lwz r7, 0x3c(r14)
-lwz r6, 0x40(r14)
-lwz r5, 0x44(r14)
-lwz r4, 0x48(r14)
-lwz r3, 0x4c(r14)
-lwz r30, 0x54(r14)
-stb r29, 0x199(r14)
-li r29, 0x32
-stw r0, 0xf0(r31)
-lwz r0, 0x1c(r1)
-stb r29, 0x198(r14)
-li r29, 0x1
-stb r29, 0x64(r31)
-stw r28, 0x90(r31)
-stw r27, 0x94(r31)
-stw r26, 0x98(r31)
-stb r25, 0x9c(r31)
-stb r24, 0x9d(r31)
-sth r23, 0x9e(r31)
-sth r22, 0xa0(r31)
-stw r21, 0xa4(r31)
-stb r20, 0xa8(r31)
-stb r19, 0xa9(r31)
-stb r18, 0xaa(r31)
-stw r17, 0xac(r31)
-stw r16, 0xb0(r31)
-stw r15, 0xb4(r31)
-stw r12, 0xb8(r31)
-stw r11, 0xbc(r31)
-stw r10, 0xc0(r31)
-stw r9, 0xc4(r31)
-stw r8, 0xc8(r31)
-stw r7, 0xcc(r31)
-stw r6, 0xd0(r31)
-stw r5, 0xd4(r31)
-stw r4, 0xd8(r31)
-stw r3, 0xdc(r31)
-stw r30, 0xe4(r31)
-stw r0, 0xf4(r31)
-lwz r22, 0x68(r14)
-addi r3, r31, 0x138
-lwz r21, 0x6c(r14)
-addi r4, r14, 0xa8
-lwz r20, 0x70(r14)
-li r5, 0x79
-lwz r19, 0x74(r14)
-lwz r18, 0x78(r14)
-lwz r17, 0x7c(r14)
-lwz r16, 0x80(r14)
-lwz r15, 0x84(r14)
-lwz r12, 0x88(r14)
-lwz r11, 0x8c(r14)
-lwz r10, 0x90(r14)
-lwz r9, 0x94(r14)
-lwz r8, 0x98(r14)
-lwz r7, 0x9c(r14)
-lwz r6, 0xa0(r14)
-lwz r0, 0xa4(r14)
-stw r22, 0xf8(r31)
-stw r21, 0xfc(r31)
-stw r20, 0x100(r31)
-stw r19, 0x104(r31)
-stw r18, 0x108(r31)
-stw r17, 0x10c(r31)
-stw r16, 0x110(r31)
-stw r15, 0x114(r31)
-stw r12, 0x118(r31)
-stw r11, 0x11c(r31)
-stw r10, 0x120(r31)
-stw r9, 0x124(r31)
-stw r8, 0x128(r31)
-stw r7, 0x12c(r31)
-stw r6, 0x130(r31)
-stw r0, 0x134(r31)
-bl __copy
-lis r4, g_playerData_p3@ha
-addi r3, r31, 0x1b1
-addi r4, r4, g_playerData_p3@l
-li r5, 0x69
-addi r4, r4, 0x121
-bl __copy
-lis r3, g_playerData_p3@ha
-lbz r18, 0x198(r14)
-addi r3, r3, g_playerData_p3@l
-lbz r19, 0x199(r14)
-lbz r0, 0x19e(r3)
-lbz r24, 0x1a0(r14)
-lwz r15, 0x18c(r3)
-stw r0, 0x20(r1)
-lbz r0, 0x19f(r3)
-stw r15, 0x21c(r31)
-lwz r15, 0x20(r1)
-stw r0, 0x24(r1)
-lwz r16, 0x190(r3)
-lwz r17, 0x194(r3)
-lbz r20, 0x19a(r3)
-lbz r21, 0x19b(r3)
-lbz r22, 0x19c(r3)
-lbz r23, 0x19d(r3)
-lwz r25, 0x1a4(r3)
-lbz r26, 0x1a8(r3)
-lwz r27, 0x1ac(r3)
-lbz r28, 0x1b0(r3)
-lbz r29, 0x1b1(r3)
-lwz r30, 0x1b4(r3)
-lbz r12, 0x1b8(r3)
-lbz r11, 0x1b9(r3)
-lwz r10, 0x1ba(r3)
-lwz r9, 0x1be(r3)
-lwz r8, 0x1c2(r3)
-lwz r7, 0x1c6(r3)
-lwz r6, 0x1ca(r3)
-lwz r5, 0x1ce(r3)
-lwz r4, 0x1d4(r3)
-lbz r0, 0x1d8(r3)
-lbz r14, 0x1d9(r3)
-lbz r3, 0x1da(r3)
-stb r15, 0x22e(r31)
-lwz r15, 0x24(r1)
-stw r16, 0x220(r31)
-stw r17, 0x224(r31)
-stb r18, 0x228(r31)
-stb r19, 0x229(r31)
-stb r20, 0x22a(r31)
-stb r21, 0x22b(r31)
-stb r22, 0x22c(r31)
-stb r23, 0x22d(r31)
-stb r15, 0x22f(r31)
-stb r24, 0x230(r31)
-stw r25, 0x234(r31)
-stb r26, 0x238(r31)
-stw r27, 0x23c(r31)
-stb r28, 0x240(r31)
-stb r29, 0x241(r31)
-stw r30, 0x244(r31)
-stb r12, 0x248(r31)
-stb r11, 0x249(r31)
-stw r10, 0x24a(r31)
-stw r9, 0x24e(r31)
-stw r8, 0x252(r31)
-stw r7, 0x256(r31)
-stw r6, 0x25a(r31)
-stw r5, 0x25e(r31)
-stw r4, 0x264(r31)
-stb r0, 0x268(r31)
-stb r14, 0x269(r31)
-stb r3, 0x26a(r31)
-bl card_backup_p3
-card_rw_state_machine_short_L_80096A18:
-lwz r3, lbl_806D1220_p3(r13)
-li r0, 0x3
-li r4, 0x5
-stw r0, lbl_806CF0E8_p3(r13)
-addi r0, r3, 0x1
-li r3, 0x1
-stw r4, lbl_806CF0D0_p3(r13)
-stw r0, lbl_806D1220_p3(r13)
-b card_rw_state_machine_short_L_80096A48
-card_rw_state_machine_short_L_80096A3C:
-li r3, 0x1
-b card_rw_state_machine_short_L_80096A48
-card_rw_state_machine_short_L_80096A44:
-li r3, 0x0
-card_rw_state_machine_short_L_80096A48:
-lmw r14, 0x38(r1)
-lwz r0, 0x84(r1)
-mtlr r0
-addi r1, r1, 0x80
-blr
+struct CardStatsProgress_p14 {
+    unsigned int word040_p14, word044_p14, word048_p14, word04C_p14, word050_p14;
+    unsigned int word054_p14, word058_p14, word05C_p14, word060_p14, word064_p14;
+};
+struct CardStatsRecords_p14 {
+    unsigned int word068_p14, word06C_p14, word070_p14, word074_p14, word078_p14;
+    unsigned int word07C_p14, word080_p14, word084_p14, word088_p14, word08C_p14;
+    unsigned int word090_p14, word094_p14, word098_p14, word09C_p14, word0A0_p14;
+    unsigned int word0A4_p14;
+};
+struct CardPlayerStats_p14 {
+    CardStatsPrefix_p14 prefix;
+    CardStatsProgress_p14 progress;
+    CardStatsRecords_p14 records;
+};
+struct CardUnlockFlags_p14 { unsigned char data[0x79]; };
+struct CardBytes121_p14 { unsigned char data[0x69]; };
+struct CardPlayerInventory_p14 {
+    unsigned int unlockIdx_p14;
+    unsigned int word190_p14, word194_p14;
+    unsigned char byte198_p14, byte199_p14, byte19A_p14, byte19B_p14, byte19C_p14;
+    unsigned char byte19D_p14, byte19E_p14, byte19F_p14, byte1A0_p14;
+    unsigned int word1A4_p14;
+    unsigned char byte1A8_p14;
+    unsigned int word1AC_p14;
+    unsigned char byte1B0_p14, byte1B1_p14;
+    unsigned int word1B4_p14;
+    unsigned char byte1B8_p14, byte1B9_p14;
+    struct CardPackedWords_p14 words1BA_p14;
+    unsigned int word1D4_p14;
+    unsigned char byte1D8_p14, byte1D9_p14, byte1DA_p14;
+};
+struct CardPlayerSnapshot_p14 {
+    CardPlayerStats_p14 stats;
+    CardUnlockFlags_p14 unlockFlags;
+    CardBytes121_p14 bytes121;
+    CardPlayerInventory_p14 inventory;
+
+    CardPlayerSnapshot_p14 &operator=(const CardPlayerSnapshot_p14 &other) {
+        stats.prefix = other.stats.prefix;
+        stats.progress = other.stats.progress;
+        stats.records = other.stats.records;
+        unlockFlags = other.unlockFlags;
+        bytes121 = other.bytes121;
+        inventory = other.inventory;
+        return *this;
+    }
+};
+struct CardBackupSnapshot_p14 {
+    unsigned char prefix000_p14[0x64];
+    unsigned char captured_p14;
+    unsigned char prefix065_p14[0x90 - 0x65];
+    struct CardPlayerSnapshot_p14 player_p14;
+    int receiptCount_p14;
+};
+typedef char CheckSnapshotSize_p14[sizeof(struct CardPlayerSnapshot_p14) == 0x1DC ? 1 : -1];
+typedef char CheckPackedSize_p14[sizeof(struct CardPackedWords_p14) == 0x18 ? 1 : -1];
+extern struct CardPlayerSnapshot_p14 g_playerData_p14;
+extern struct CardBackupSnapshot_p14 lbl_80598A60_p14;
+extern void card_backup_p14(void);
+
+extern unsigned char lbl_806D1225;
+extern int Backup_PublishShadowCopy_Inline(void);
+
+static inline unsigned char CardSM_ReceiptStart(int mode, bool header, unsigned char retry)
+{
+    lbl_806D122B_p2 = retry;
+    if (!ServiceLatch_CheckTriggered_p2()) {
+        lbl_806D122A_p2 = 1;
+        lbl_806D121C_p2 = 0;
+        lbl_806CF0E4_p2 = 5;
+        lbl_806D1210_p2 = 1;
+        return 1;
+    }
+    g_cardReceiptMode = mode;
+    lbl_806D1210_p2 = 0;
+    lbl_806D122A_p2 = 1;
+    lbl_806D121C_p2 = 0;
+    lbl_806CF0E4_p2 = 5;
+    g_cardReceiptLine = 0;
+    lbl_806D123C = 0;
+    Sci2Card_Singleton_Get_p2();
+    if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
+        if (header == 1) {
+            Receipt_BuildLine_p2(-3);
+        } else {
+            Receipt_BuildLine_p2(0);
+        }
+    } else {
+        g_cardReceiptLine = g_cardReceiptMode == 2 ? 9 : 2;
+        if (Receipt_Advance_p2() == 1) {
+            return 1;
+        }
+    }
+    return 1;
 }
-#endif
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
-/* ==== game/card_rw_state_machine.c (0x80096a5c) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-extern void Backup_PublishShadowCopy_Inline_p4();
-extern void Sci2Card_BuildRetryReceiptLine_p4();
-extern void Sci2Card_BuildScoreReceiptLine_p4();
-extern void Sci2Card_GetResponseStatus_p4();
-extern void Sci2Card_IsIdleOrExhausted_p4();
-extern void Sci2Card_IsRetryExhausted_p4();
-extern void Sci2Card_IsStatus2A_p4();
-extern void Sci2Card_IsStatus2Five_p4();
-extern void Sci2Card_IsStatus2One_p4();
-extern void Sci2Card_IsStatus2Three_p4();
-extern void Sci2Card_IsStatus2Two_p4();
-extern void Sci2Card_IsStatus3Five_p4();
-extern void Sci2Card_IsStatus3Zero_p4();
-extern void Sci2Card_IsStatusOkNonTerm_p4();
-extern void Sci2Card_Singleton_Get_p4();
-extern void ServiceLatch_CheckTriggered_p4();
-extern void __copy();
-extern void card_backup_p4();
-extern void card_eject_p4();
-extern void card_eject_state_machine_p4();
-extern void card_pack_p4();
-extern void card_send_track_data_p4();
-extern unsigned int lbl_806CF0D0_p4;
-extern unsigned int lbl_806CF0D4_p4;
-extern unsigned int lbl_806CF0D8_p4;
-extern unsigned int lbl_806CF0E4_p4;
-extern unsigned int lbl_806CF0E8_p4;
-extern unsigned int lbl_806CF0EC_p4;
-extern unsigned int lbl_806D1210_p4;
-extern unsigned int lbl_806D1218_p4;
-extern unsigned int lbl_806D121C_p4;
-extern unsigned int lbl_806D1220_p4;
-extern unsigned int lbl_806D1225_p4;
-extern unsigned int lbl_806D1227_p4;
-extern unsigned int lbl_806D122A_p4;
-extern unsigned int lbl_806D122B_p4;
-extern unsigned int lbl_806D123C_p4;
-extern unsigned int g_playerData_p4[];
-extern unsigned int lbl_80598A60_p4[];
-extern unsigned int lbl_805AC55C_p4[];
-#ifndef NON_MATCHING /* C version: end of this file */
-void card_rw_state_machine(void);
-
-#pragma section R".extab_user"
-
-__declspec(section ".extab_user") static const unsigned char extab_card_rw_state_machine_p4[8] = {
-0x90, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-#pragma section R".extabindex_user"
-
-__declspec(section ".extabindex_user") static const struct { void *fn_p4; unsigned int fn_size_p4; void *extab_p4; } extabindex_card_rw_state_machine_p4 = {
-(void *)&card_rw_state_machine, 0x00000B00, (void *)extab_card_rw_state_machine_p4
-};
-asm void card_rw_state_machine(void) {
-nofralloc
-stwu r1, -0x80(r1)
-mflr r0
-stw r0, 0x84(r1)
-stmw r14, 0x38(r1)
-bl ServiceLatch_CheckTriggered_p4
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_L_80096A88
-li r0, 0x1
-li r3, 0x1
-stw r0, lbl_806D1210_p4(r13)
-b card_rw_state_machine_L_80097548
-card_rw_state_machine_L_80096A88:
-lwz r0, lbl_806D1210_p4(r13)
-cmpwi r0, 0x0
-beq card_rw_state_machine_L_80096A9C
-li r3, 0x1
-b card_rw_state_machine_L_80097548
-card_rw_state_machine_L_80096A9C:
-lwz r0, lbl_806D1220_p4(r13)
-cmpwi r0, 0x3
-beq card_rw_state_machine_L_80096EBC
-bge card_rw_state_machine_L_80096AC4
-cmpwi r0, 0x1
-beq card_rw_state_machine_L_80096B50
-bge card_rw_state_machine_L_80096D38
-cmpwi r0, 0x0
-bge card_rw_state_machine_L_80096AD4
-b card_rw_state_machine_L_8009753C
-card_rw_state_machine_L_80096AC4:
-cmpwi r0, 0x5
-beq card_rw_state_machine_L_800974C4
-bge card_rw_state_machine_L_8009753C
-b card_rw_state_machine_L_80097460
-card_rw_state_machine_L_80096AD4:
-li r4, 0x0
-li r3, 0x1
-li r0, 0x5
-stw r4, lbl_806D1210_p4(r13)
-stb r3, lbl_806D122A_p4(r13)
-stb r4, lbl_806D121C_p4(r13)
-stw r0, lbl_806CF0E4_p4(r13)
-bl ServiceLatch_CheckTriggered_p4
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_L_80096B08
-li r0, 0x1
-stw r0, lbl_806D1210_p4(r13)
-b card_rw_state_machine_L_80096B3C
-card_rw_state_machine_L_80096B08:
-lis r3, g_playerData_p4@ha
-lis r4, lbl_805AC55C_p4@ha
-addi r3, r3, g_playerData_p4@l
-li r5, 0x1
-addi r4, r4, lbl_805AC55C_p4@l
-bl card_pack_p4
-bl Sci2Card_Singleton_Get_p4
-lis r4, lbl_805AC55C_p4@ha
-li r5, 0x45
-addi r4, r4, lbl_805AC55C_p4@l
-li r6, 0x0
-bl card_send_track_data_p4
-stb r3, lbl_806D121C_p4(r13)
-card_rw_state_machine_L_80096B3C:
-lwz r3, lbl_806D1220_p4(r13)
-li r0, 0x0
-stw r0, lbl_806CF0D0_p4(r13)
-addi r0, r3, 0x1
-stw r0, lbl_806D1220_p4(r13)
-card_rw_state_machine_L_80096B50:
-bl ServiceLatch_CheckTriggered_p4
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_L_80096B68
-li r3, 0x1
-stw r3, lbl_806D1210_p4(r13)
-b card_rw_state_machine_L_80096D04
-card_rw_state_machine_L_80096B68:
-lwz r0, lbl_806D1210_p4(r13)
-cmpwi r0, 0x0
-beq card_rw_state_machine_L_80096B7C
-li r3, 0x1
-b card_rw_state_machine_L_80096D04
-card_rw_state_machine_L_80096B7C:
-bl Sci2Card_Singleton_Get_p4
-lbz r0, lbl_806D121C_p4(r13)
-mr r14, r3
-cmplwi r0, 0x0
-bne card_rw_state_machine_L_80096BB0
-lis r4, lbl_805AC55C_p4@ha
-li r5, 0x45
-addi r4, r4, lbl_805AC55C_p4@l
-li r6, 0x0
-bl card_send_track_data_p4
-stb r3, lbl_806D121C_p4(r13)
-li r3, 0x0
-b card_rw_state_machine_L_80096D04
-card_rw_state_machine_L_80096BB0:
-bl Sci2Card_IsIdleOrExhausted_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096D00
-mr r3, r14
-bl Sci2Card_IsStatusOkNonTerm_p4
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_L_80096CE8
-bl Sci2Card_Singleton_Get_p4
-li r0, 0x0
-mr r14, r3
-stw r0, lbl_806D1210_p4(r13)
-bl Sci2Card_IsStatus3Five_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096BF8
-li r0, 0x2
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096BF8:
-mr r3, r14
-bl Sci2Card_IsRetryExhausted_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096C14
-li r0, 0x65
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096C14:
-mr r3, r14
-bl Sci2Card_IsStatus2Two_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096C30
-li r0, 0x66
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096C30:
-mr r3, r14
-bl Sci2Card_IsStatus2One_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096C4C
-li r0, 0x67
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096C4C:
-mr r3, r14
-bl Sci2Card_IsStatus2Three_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096C68
-li r0, 0x68
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096C68:
-mr r3, r14
-bl Sci2Card_IsStatus2Five_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096C84
-li r0, 0x69
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096C84:
-mr r3, r14
-bl Sci2Card_IsStatus2A_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096CA0
-li r0, 0x6a
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096CA0:
-lwz r0, lbl_806D1210_p4(r13)
-cmpwi r0, 0x0
-bne card_rw_state_machine_L_80096CE0
-mr r3, r14
-addi r4, r1, 0xe
-addi r5, r1, 0xf
-addi r6, r1, 0x10
-bl Sci2Card_GetResponseStatus_p4
-lbz r0, 0x10(r1)
-cmplwi r0, 0x32
-bne card_rw_state_machine_L_80096CD8
-li r0, 0x64
-stw r0, lbl_806D1210_p4(r13)
-b card_rw_state_machine_L_80096CE0
-card_rw_state_machine_L_80096CD8:
-li r0, 0x1
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096CE0:
-li r3, 0x1
-b card_rw_state_machine_L_80096D04
-card_rw_state_machine_L_80096CE8:
-li r0, 0x0
-li r3, 0x1
-stb r0, lbl_806D122A_p4(r13)
-stw r3, lbl_806D1210_p4(r13)
-stb r0, lbl_806D122B_p4(r13)
-b card_rw_state_machine_L_80096D04
-card_rw_state_machine_L_80096D00:
-li r3, 0x0
-card_rw_state_machine_L_80096D04:
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80097544
-lwz r0, lbl_806D1210_p4(r13)
-cmpwi r0, 0x1
-beq card_rw_state_machine_L_80096D24
-li r3, 0x1
-b card_rw_state_machine_L_80097548
-card_rw_state_machine_L_80096D24:
-lwz r3, lbl_806D1220_p4(r13)
-li r0, 0x1
-stw r0, lbl_806CF0D0_p4(r13)
-addi r0, r3, 0x1
-stw r0, lbl_806D1220_p4(r13)
-card_rw_state_machine_L_80096D38:
-lbz r4, lbl_806CF0D4_p4(r13)
-li r0, 0x0
-stb r0, lbl_806D122B_p4(r13)
-subfic r3, r4, 0x1
-subi r0, r4, 0x1
-or r0, r3, r0
-lwz r14, lbl_806CF0E8_p4(r13)
-srwi r15, r0, 31
-bl ServiceLatch_CheckTriggered_p4
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_L_80096D84
-li r4, 0x1
-li r3, 0x0
-li r0, 0x5
-stb r4, lbl_806D122A_p4(r13)
-stb r3, lbl_806D121C_p4(r13)
-stw r0, lbl_806CF0E4_p4(r13)
-stw r4, lbl_806D1210_p4(r13)
-b card_rw_state_machine_L_80096EB0
-card_rw_state_machine_L_80096D84:
-li r4, 0x0
-li r3, 0x1
-li r0, 0x5
-stw r14, lbl_806CF0EC_p4(r13)
-stw r4, lbl_806D1210_p4(r13)
-stb r3, lbl_806D122A_p4(r13)
-stb r4, lbl_806D121C_p4(r13)
-stw r0, lbl_806CF0E4_p4(r13)
-stw r4, lbl_806D1218_p4(r13)
-stw r4, lbl_806D123C_p4(r13)
-bl Sci2Card_Singleton_Get_p4
-lwz r4, lbl_806CF0EC_p4(r13)
-cmpwi r4, 0x0
-beq card_rw_state_machine_L_80096DC4
-cmpwi r4, 0x3
-bne card_rw_state_machine_L_80096E1C
-card_rw_state_machine_L_80096DC4:
-cmplwi r15, 0x1
-bne card_rw_state_machine_L_80096DF4
-lbz r0, lbl_806D122B_p4(r13)
-cmplwi r0, 0x0
-bne card_rw_state_machine_L_80096DE4
-li r3, -0x3
-bl Sci2Card_BuildScoreReceiptLine_p4
-b card_rw_state_machine_L_80096DEC
-card_rw_state_machine_L_80096DE4:
-li r3, -0x3
-bl Sci2Card_BuildRetryReceiptLine_p4
-card_rw_state_machine_L_80096DEC:
-stw r3, lbl_806D1218_p4(r13)
-b card_rw_state_machine_L_80096EB0
-card_rw_state_machine_L_80096DF4:
-lbz r0, lbl_806D122B_p4(r13)
-cmplwi r0, 0x0
-bne card_rw_state_machine_L_80096E0C
-li r3, 0x0
-bl Sci2Card_BuildScoreReceiptLine_p4
-b card_rw_state_machine_L_80096E14
-card_rw_state_machine_L_80096E0C:
-li r3, 0x0
-bl Sci2Card_BuildRetryReceiptLine_p4
-card_rw_state_machine_L_80096E14:
-stw r3, lbl_806D1218_p4(r13)
-b card_rw_state_machine_L_80096EB0
-card_rw_state_machine_L_80096E1C:
-cmpwi r4, 0x2
-li r3, 0x2
-bne card_rw_state_machine_L_80096E2C
-li r3, 0x9
-card_rw_state_machine_L_80096E2C:
-cmpwi r3, 0x9
-stw r3, lbl_806D1218_p4(r13)
-li r0, 0x0
-blt card_rw_state_machine_L_80096E4C
-cmpwi r4, 0x1
-bne card_rw_state_machine_L_80096E4C
-li r0, 0x1
-b card_rw_state_machine_L_80096E70
-card_rw_state_machine_L_80096E4C:
-cmpwi r3, 0xa
-blt card_rw_state_machine_L_80096E5C
-li r0, 0x1
-b card_rw_state_machine_L_80096E70
-card_rw_state_machine_L_80096E5C:
-cmpwi r3, 0x2
-blt card_rw_state_machine_L_80096E70
-cmpwi r4, 0x0
-bne card_rw_state_machine_L_80096E70
-li r0, 0x1
-card_rw_state_machine_L_80096E70:
-clrlwi r0, r0, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096E94
-li r3, 0x0
-li r0, 0x1
-stb r3, lbl_806D122A_p4(r13)
-stw r0, lbl_806D1210_p4(r13)
-stb r3, lbl_806D122B_p4(r13)
-b card_rw_state_machine_L_80096EB0
-card_rw_state_machine_L_80096E94:
-lbz r0, lbl_806D122B_p4(r13)
-cmplwi r0, 0x0
-bne card_rw_state_machine_L_80096EA8
-bl Sci2Card_BuildScoreReceiptLine_p4
-b card_rw_state_machine_L_80096EAC
-card_rw_state_machine_L_80096EA8:
-bl Sci2Card_BuildRetryReceiptLine_p4
-card_rw_state_machine_L_80096EAC:
-stw r3, lbl_806D1218_p4(r13)
-card_rw_state_machine_L_80096EB0:
-lwz r3, lbl_806D1220_p4(r13)
-addi r0, r3, 0x1
-stw r0, lbl_806D1220_p4(r13)
-card_rw_state_machine_L_80096EBC:
-bl ServiceLatch_CheckTriggered_p4
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_L_80096ED4
-li r3, 0x1
-stw r3, lbl_806D1210_p4(r13)
-b card_rw_state_machine_L_8009710C
-card_rw_state_machine_L_80096ED4:
-lwz r0, lbl_806D1210_p4(r13)
-cmpwi r0, 0x0
-beq card_rw_state_machine_L_80096EE8
-li r3, 0x1
-b card_rw_state_machine_L_8009710C
-card_rw_state_machine_L_80096EE8:
-bl Sci2Card_Singleton_Get_p4
-mr r14, r3
-bl Sci2Card_Singleton_Get_p4
-addi r4, r1, 0xb
-addi r5, r1, 0xc
-addi r6, r1, 0xd
-bl Sci2Card_GetResponseStatus_p4
-mr r3, r14
-bl Sci2Card_IsIdleOrExhausted_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80097108
-mr r3, r14
-bl Sci2Card_IsStatusOkNonTerm_p4
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_L_80097040
-bl Sci2Card_Singleton_Get_p4
-li r0, 0x0
-mr r14, r3
-stw r0, lbl_806D1210_p4(r13)
-bl Sci2Card_IsStatus3Five_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096F50
-li r0, 0x2
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096F50:
-mr r3, r14
-bl Sci2Card_IsRetryExhausted_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096F6C
-li r0, 0x65
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096F6C:
-mr r3, r14
-bl Sci2Card_IsStatus2Two_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096F88
-li r0, 0x66
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096F88:
-mr r3, r14
-bl Sci2Card_IsStatus2One_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096FA4
-li r0, 0x67
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096FA4:
-mr r3, r14
-bl Sci2Card_IsStatus2Three_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096FC0
-li r0, 0x68
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096FC0:
-mr r3, r14
-bl Sci2Card_IsStatus2Five_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096FDC
-li r0, 0x69
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096FDC:
-mr r3, r14
-bl Sci2Card_IsStatus2A_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80096FF8
-li r0, 0x6a
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80096FF8:
-lwz r0, lbl_806D1210_p4(r13)
-cmpwi r0, 0x0
-bne card_rw_state_machine_L_80097038
-mr r3, r14
-addi r4, r1, 0x8
-addi r5, r1, 0x9
-addi r6, r1, 0xa
-bl Sci2Card_GetResponseStatus_p4
-lbz r0, 0xa(r1)
-cmplwi r0, 0x32
-bne card_rw_state_machine_L_80097030
-li r0, 0x64
-stw r0, lbl_806D1210_p4(r13)
-b card_rw_state_machine_L_80097038
-card_rw_state_machine_L_80097030:
-li r0, 0x1
-stw r0, lbl_806D1210_p4(r13)
-card_rw_state_machine_L_80097038:
-li r3, 0x1
-b card_rw_state_machine_L_8009710C
-card_rw_state_machine_L_80097040:
-mr r3, r14
-bl Sci2Card_IsStatus3Zero_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80097108
-lwz r3, lbl_806D1218_p4(r13)
-li r4, 0x0
-cmpwi r3, 0x9
-blt card_rw_state_machine_L_80097078
-lwz r0, lbl_806CF0EC_p4(r13)
-cmpwi r0, 0x1
-bne card_rw_state_machine_L_80097078
-li r4, 0x1
-b card_rw_state_machine_L_800970A0
-card_rw_state_machine_L_80097078:
-cmpwi r3, 0xa
-blt card_rw_state_machine_L_80097088
-li r4, 0x1
-b card_rw_state_machine_L_800970A0
-card_rw_state_machine_L_80097088:
-cmpwi r3, 0x2
-blt card_rw_state_machine_L_800970A0
-lwz r0, lbl_806CF0EC_p4(r13)
-cmpwi r0, 0x0
-bne card_rw_state_machine_L_800970A0
-li r4, 0x1
-card_rw_state_machine_L_800970A0:
-clrlwi r0, r4, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_800970C4
-li r0, 0x0
-li r3, 0x1
-stb r0, lbl_806D122A_p4(r13)
-stw r3, lbl_806D1210_p4(r13)
-stb r0, lbl_806D122B_p4(r13)
-b card_rw_state_machine_L_800970E4
-card_rw_state_machine_L_800970C4:
-lbz r0, lbl_806D122B_p4(r13)
-cmplwi r0, 0x0
-bne card_rw_state_machine_L_800970D8
-bl Sci2Card_BuildScoreReceiptLine_p4
-b card_rw_state_machine_L_800970DC
-card_rw_state_machine_L_800970D8:
-bl Sci2Card_BuildRetryReceiptLine_p4
-card_rw_state_machine_L_800970DC:
-stw r3, lbl_806D1218_p4(r13)
-li r3, 0x0
-card_rw_state_machine_L_800970E4:
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80097108
-li r0, 0x0
-li r3, 0x1
-stb r0, lbl_806D122A_p4(r13)
-stw r3, lbl_806D1210_p4(r13)
-stb r0, lbl_806D122B_p4(r13)
-b card_rw_state_machine_L_8009710C
-card_rw_state_machine_L_80097108:
-li r3, 0x0
-card_rw_state_machine_L_8009710C:
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80097544
-lwz r0, lbl_806D1210_p4(r13)
-cmpwi r0, 0x1
-beq card_rw_state_machine_L_8009712C
-li r3, 0x1
-b card_rw_state_machine_L_80097548
-card_rw_state_machine_L_8009712C:
-lis r3, lbl_80598A60_p4@ha
-addi r31, r3, lbl_80598A60_p4@l
-lwz r3, 0x26c(r31)
-addi r0, r3, 0x1
-cmpwi r0, 0xc8
-stw r0, 0x26c(r31)
-ble card_rw_state_machine_L_80097150
-li r0, 0xc8
-stw r0, 0x26c(r31)
-card_rw_state_machine_L_80097150:
-bl Backup_PublishShadowCopy_Inline_p4
-lbz r0, lbl_806D1225_p4(r13)
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_8009744C
-lis r3, g_playerData_p4@ha
-addi r14, r3, g_playerData_p4@l
-lwz r29, 0x58(r14)
-lwz r0, 0x50(r14)
-stw r29, 0x28(r1)
-lwz r29, 0x5c(r14)
-stw r0, 0xe0(r31)
-lwz r0, 0x28(r1)
-stw r29, 0x14(r1)
-lwz r29, 0x60(r14)
-stw r0, 0xe8(r31)
-lwz r0, 0x14(r1)
-stw r29, 0x18(r1)
-lwz r29, 0x64(r14)
-stw r0, 0xec(r31)
-lwz r0, 0x18(r1)
-stw r29, 0x1c(r1)
-li r29, 0x0
-lwz r28, 0x0(r14)
-stb r29, 0x1a0(r14)
-li r29, 0x0
-lwz r27, 0x4(r14)
-lwz r26, 0x8(r14)
-lbz r25, 0xc(r14)
-lbz r24, 0xd(r14)
-lhz r23, 0xe(r14)
-lhz r22, 0x10(r14)
-lwz r21, 0x14(r14)
-lbz r20, 0x18(r14)
-lbz r19, 0x19(r14)
-lbz r18, 0x1a(r14)
-lwz r17, 0x1c(r14)
-lwz r16, 0x20(r14)
-lwz r15, 0x24(r14)
-lwz r12, 0x28(r14)
-lwz r11, 0x2c(r14)
-lwz r10, 0x30(r14)
-lwz r9, 0x34(r14)
-lwz r8, 0x38(r14)
-lwz r7, 0x3c(r14)
-lwz r6, 0x40(r14)
-lwz r5, 0x44(r14)
-lwz r4, 0x48(r14)
-lwz r3, 0x4c(r14)
-lwz r30, 0x54(r14)
-stb r29, 0x199(r14)
-li r29, 0x32
-stw r0, 0xf0(r31)
-lwz r0, 0x1c(r1)
-stb r29, 0x198(r14)
-li r29, 0x1
-stb r29, 0x64(r31)
-stw r28, 0x90(r31)
-stw r27, 0x94(r31)
-stw r26, 0x98(r31)
-stb r25, 0x9c(r31)
-stb r24, 0x9d(r31)
-sth r23, 0x9e(r31)
-sth r22, 0xa0(r31)
-stw r21, 0xa4(r31)
-stb r20, 0xa8(r31)
-stb r19, 0xa9(r31)
-stb r18, 0xaa(r31)
-stw r17, 0xac(r31)
-stw r16, 0xb0(r31)
-stw r15, 0xb4(r31)
-stw r12, 0xb8(r31)
-stw r11, 0xbc(r31)
-stw r10, 0xc0(r31)
-stw r9, 0xc4(r31)
-stw r8, 0xc8(r31)
-stw r7, 0xcc(r31)
-stw r6, 0xd0(r31)
-stw r5, 0xd4(r31)
-stw r4, 0xd8(r31)
-stw r3, 0xdc(r31)
-stw r30, 0xe4(r31)
-stw r0, 0xf4(r31)
-lwz r22, 0x68(r14)
-addi r3, r31, 0x138
-lwz r21, 0x6c(r14)
-addi r4, r14, 0xa8
-lwz r20, 0x70(r14)
-li r5, 0x79
-lwz r19, 0x74(r14)
-lwz r18, 0x78(r14)
-lwz r17, 0x7c(r14)
-lwz r16, 0x80(r14)
-lwz r15, 0x84(r14)
-lwz r12, 0x88(r14)
-lwz r11, 0x8c(r14)
-lwz r10, 0x90(r14)
-lwz r9, 0x94(r14)
-lwz r8, 0x98(r14)
-lwz r7, 0x9c(r14)
-lwz r6, 0xa0(r14)
-lwz r0, 0xa4(r14)
-stw r22, 0xf8(r31)
-stw r21, 0xfc(r31)
-stw r20, 0x100(r31)
-stw r19, 0x104(r31)
-stw r18, 0x108(r31)
-stw r17, 0x10c(r31)
-stw r16, 0x110(r31)
-stw r15, 0x114(r31)
-stw r12, 0x118(r31)
-stw r11, 0x11c(r31)
-stw r10, 0x120(r31)
-stw r9, 0x124(r31)
-stw r8, 0x128(r31)
-stw r7, 0x12c(r31)
-stw r6, 0x130(r31)
-stw r0, 0x134(r31)
-bl __copy
-lis r4, g_playerData_p4@ha
-addi r3, r31, 0x1b1
-addi r4, r4, g_playerData_p4@l
-li r5, 0x69
-addi r4, r4, 0x121
-bl __copy
-lis r3, g_playerData_p4@ha
-lbz r18, 0x198(r14)
-addi r3, r3, g_playerData_p4@l
-lbz r19, 0x199(r14)
-lbz r0, 0x19e(r3)
-lbz r24, 0x1a0(r14)
-lwz r15, 0x18c(r3)
-stw r0, 0x20(r1)
-lbz r0, 0x19f(r3)
-stw r15, 0x21c(r31)
-lwz r15, 0x20(r1)
-stw r0, 0x24(r1)
-lwz r16, 0x190(r3)
-lwz r17, 0x194(r3)
-lbz r20, 0x19a(r3)
-lbz r21, 0x19b(r3)
-lbz r22, 0x19c(r3)
-lbz r23, 0x19d(r3)
-lwz r25, 0x1a4(r3)
-lbz r26, 0x1a8(r3)
-lwz r27, 0x1ac(r3)
-lbz r28, 0x1b0(r3)
-lbz r29, 0x1b1(r3)
-lwz r30, 0x1b4(r3)
-lbz r12, 0x1b8(r3)
-lbz r11, 0x1b9(r3)
-lwz r10, 0x1ba(r3)
-lwz r9, 0x1be(r3)
-lwz r8, 0x1c2(r3)
-lwz r7, 0x1c6(r3)
-lwz r6, 0x1ca(r3)
-lwz r5, 0x1ce(r3)
-lwz r4, 0x1d4(r3)
-lbz r0, 0x1d8(r3)
-lbz r14, 0x1d9(r3)
-lbz r3, 0x1da(r3)
-stb r15, 0x22e(r31)
-lwz r15, 0x24(r1)
-stw r16, 0x220(r31)
-stw r17, 0x224(r31)
-stb r18, 0x228(r31)
-stb r19, 0x229(r31)
-stb r20, 0x22a(r31)
-stb r21, 0x22b(r31)
-stb r22, 0x22c(r31)
-stb r23, 0x22d(r31)
-stb r15, 0x22f(r31)
-stb r24, 0x230(r31)
-stw r25, 0x234(r31)
-stb r26, 0x238(r31)
-stw r27, 0x23c(r31)
-stb r28, 0x240(r31)
-stb r29, 0x241(r31)
-stw r30, 0x244(r31)
-stb r12, 0x248(r31)
-stb r11, 0x249(r31)
-stw r10, 0x24a(r31)
-stw r9, 0x24e(r31)
-stw r8, 0x252(r31)
-stw r7, 0x256(r31)
-stw r6, 0x25a(r31)
-stw r5, 0x25e(r31)
-stw r4, 0x264(r31)
-stb r0, 0x268(r31)
-stb r14, 0x269(r31)
-stb r3, 0x26a(r31)
-bl card_backup_p4
-card_rw_state_machine_L_8009744C:
-lwz r3, lbl_806D1220_p4(r13)
-li r0, 0x2
-stw r0, lbl_806CF0D0_p4(r13)
-addi r0, r3, 0x1
-stw r0, lbl_806D1220_p4(r13)
-card_rw_state_machine_L_80097460:
-li r4, 0x0
-li r3, 0x1
-li r0, 0x5
-stw r4, lbl_806D1210_p4(r13)
-stb r3, lbl_806D122A_p4(r13)
-stb r4, lbl_806D121C_p4(r13)
-stw r0, lbl_806CF0E4_p4(r13)
-bl ServiceLatch_CheckTriggered_p4
-clrlwi. r0, r3, 24
-bne card_rw_state_machine_L_80097494
-li r0, 0x1
-stw r0, lbl_806D1210_p4(r13)
-b card_rw_state_machine_L_800974B0
-card_rw_state_machine_L_80097494:
-li r0, 0x0
-stb r0, lbl_806D1227_p4(r13)
-bl Sci2Card_Singleton_Get_p4
-bl card_eject_p4
-li r0, 0x0
-stb r3, lbl_806D121C_p4(r13)
-stb r0, lbl_806CF0D4_p4(r13)
-card_rw_state_machine_L_800974B0:
-lwz r3, lbl_806D1220_p4(r13)
-li r0, 0x1
-stw r0, lbl_806CF0D8_p4(r13)
-addi r0, r3, 0x1
-stw r0, lbl_806D1220_p4(r13)
-card_rw_state_machine_L_800974C4:
-lbz r3, lbl_806D1227_p4(r13)
-neg r0, r3
-or r0, r0, r3
-srwi r0, r0, 31
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_800974E4
-li r0, 0x3
-stw r0, lbl_806CF0D0_p4(r13)
-card_rw_state_machine_L_800974E4:
-bl card_eject_state_machine_p4
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_rw_state_machine_L_80097544
-lwz r0, lbl_806D1210_p4(r13)
-cmpwi r0, 0x0
-beq card_rw_state_machine_L_8009751C
-cmpwi r0, 0x1
-beq card_rw_state_machine_L_8009751C
-lwz r4, lbl_806D1220_p4(r13)
-li r3, 0x0
-subi r0, r4, 0x1
-stw r0, lbl_806D1220_p4(r13)
-b card_rw_state_machine_L_80097548
-card_rw_state_machine_L_8009751C:
-li r3, 0x3
-li r4, 0x5
-li r0, 0x2
-stw r3, lbl_806CF0E8_p4(r13)
-li r3, 0x1
-stw r4, lbl_806CF0D0_p4(r13)
-stw r0, lbl_806CF0D8_p4(r13)
-b card_rw_state_machine_L_80097548
-card_rw_state_machine_L_8009753C:
-li r3, 0x1
-b card_rw_state_machine_L_80097548
-card_rw_state_machine_L_80097544:
-li r3, 0x0
-card_rw_state_machine_L_80097548:
-lmw r14, 0x38(r1)
-lwz r0, 0x84(r1)
-mtlr r0
-addi r1, r1, 0x80
-blr
+static inline void CardSM_GetPrintStatus(void)
+{
+    unsigned char status1;
+    unsigned char status2;
+    unsigned char status3;
+    Sci2Card_GetResponseStatus_p2(Sci2Card_Singleton_Get_p2(), &status1, &status2, &status3);
 }
-#endif
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
+
+static inline unsigned char CardSM_ReceiptPoll(void)
+{
+    void *card;
+
+    if (!ServiceLatch_CheckTriggered_p2()) {
+        lbl_806D1210_p2 = 1;
+        return 1;
+    }
+    if (lbl_806D1210_p2 != 0) {
+        return 1;
+    }
+    card = Sci2Card_Singleton_Get_p2();
+    CardSM_GetPrintStatus();
+    if (Sci2Card_IsIdleOrExhausted_p2(card) == 1) {
+        if (!Sci2Card_IsStatusOkNonTerm_p2(card)) {
+            Sci2Card_SetFailCode_p2();
+            return 1;
+        }
+        if (Sci2Card_IsStatus3Zero(card) == 1) {
+            if (Receipt_Advance_p2() == 1) {
+                lbl_806D122A_p2 = 0;
+                lbl_806D1210_p2 = 1;
+                lbl_806D122B_p2 = 0;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+static inline void CardSM_WriteStart(void)
+{
+    lbl_806D1210_p2 = 0;
+    lbl_806D122A_p2 = 1;
+    lbl_806D121C_p2 = 0;
+    lbl_806CF0E4_p2 = 5;
+    if (!ServiceLatch_CheckTriggered_p2()) {
+        lbl_806D1210_p2 = 1;
+        return;
+    }
+    card_pack_p2(g_playerData_p2, lbl_805AC55C_p2, 1);
+    lbl_806D121C_p2 = card_send_track_data_p2(Sci2Card_Singleton_Get_p2(), lbl_805AC55C_p2, 0x45, 0);
+}
+
+static inline unsigned char CardSM_WritePoll(void)
+{
+    void *card;
+
+    if (!ServiceLatch_CheckTriggered_p2()) {
+        lbl_806D1210_p2 = 1;
+        return 1;
+    }
+    if (lbl_806D1210_p2 != 0) {
+        return 1;
+    }
+    card = Sci2Card_Singleton_Get_p2();
+    if (lbl_806D121C_p2 == 0) {
+        lbl_806D121C_p2 = card_send_track_data_p2(card, lbl_805AC55C_p2, 0x45, 0);
+        return 0;
+    }
+    if (Sci2Card_IsIdleOrExhausted_p2(card) == 1) {
+        if (!Sci2Card_IsStatusOkNonTerm_p2(card)) {
+            Sci2Card_SetFailCode_p2();
+            return 1;
+        }
+        lbl_806D122A_p2 = 0;
+        lbl_806D1210_p2 = 1;
+        lbl_806D122B_p2 = 0;
+        return 1;
+    }
+    return 0;
+}
+
+static inline void CardSM_SaveWrittenPlayer(CardBackupSnapshot_p14 *backup, CardPlayerSnapshot_p14 *player)
+{
+    player->inventory.byte1A0_p14 = 0;
+    player->inventory.byte199_p14 = 0;
+    player->inventory.byte198_p14 = 50;
+    backup->captured_p14 = 1;
+    CardPlayerSnapshot_p14 *dest = &backup->player_p14;
+    const CardStatsPrefix_p14 *__restrict statsPrefix = &player->stats.prefix;
+
+    dest->stats.prefix = *statsPrefix;
+    dest->stats.progress = player->stats.progress;
+    dest->stats.records = player->stats.records;
+    dest->unlockFlags = player->unlockFlags;
+    dest->bytes121 = player->bytes121;
+    dest->inventory = player->inventory;
+    card_backup_p14();
+}
+
+static inline void CardSM_CountReceipt(CardBackupSnapshot_p14 *backup)
+{
+    ++backup->receiptCount_p14;
+    if (backup->receiptCount_p14 > 200) {
+        backup->receiptCount_p14 = 200;
+    }
+    Backup_PublishShadowCopy_Inline();
+}
+
+unsigned char card_rw_state_machine_short(void)
+{
+    if (!ServiceLatch_CheckTriggered_p2()) {
+        lbl_806D1210_p2 = 1;
+        return 1;
+    }
+    if (lbl_806D1210_p2 != 0) {
+        return 1;
+    }
+    switch (lbl_806D1220_p2) {
+    case 0:
+        CardSM_WriteStart();
+        lbl_806CF0D0_p2 = 0;
+        lbl_806D1220_p2++;
+        /* fall through */
+    case 1:
+        if (CardSM_WritePoll() != 1) {
+            break;
+        }
+        if (lbl_806D1210_p2 != 1) {
+            return 1;
+        }
+        lbl_806CF0D0_p2 = 1;
+        lbl_806D1220_p2++;
+        /* fall through */
+    case 2:
+        CardSM_ReceiptStart(lbl_806CF0E8_p2, lbl_806CF0D4_p2 != 1, 0);
+        lbl_806D1220_p2++;
+        /* fall through */
+    case 3:
+        if (CardSM_ReceiptPoll() != 1) {
+            break;
+        }
+        if (lbl_806D1210_p2 != 1) {
+            return 1;
+        }
+        {
+            CardBackupSnapshot_p14 *backup = &lbl_80598A60_p14;
+            CardSM_CountReceipt(backup);
+            if (lbl_806D1225 == 1) {
+                CardSM_SaveWrittenPlayer(backup, &g_playerData_p14);
+            }
+        }
+
+        lbl_806CF0E8_p2 = 3;
+        lbl_806CF0D0_p2 = 5;
+        lbl_806D1220_p2++;
+        return 1;
+    default:
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char card_rw_state_machine(void)
+{
+    if (!ServiceLatch_CheckTriggered_p2()) {
+        lbl_806D1210_p2 = 1;
+        return 1;
+    }
+    if (lbl_806D1210_p2 != 0) {
+        return 1;
+    }
+    switch (lbl_806D1220_p2) {
+
+    case 0:
+        CardSM_WriteStart();
+        lbl_806CF0D0_p2 = 0;
+        lbl_806D1220_p2++;
+        /* fall through */
+    case 1:
+        if (CardSM_WritePoll() != 1) {
+            break;
+        }
+        if (lbl_806D1210_p2 != 1) {
+            return 1;
+        }
+        lbl_806CF0D0_p2 = 1;
+        lbl_806D1220_p2++;
+        /* fall through */
+    case 2:
+        CardSM_ReceiptStart(lbl_806CF0E8_p2, lbl_806CF0D4_p2 != 1, 0);
+        lbl_806D1220_p2++;
+        /* fall through */
+    case 3:
+        if (CardSM_ReceiptPoll() != 1) {
+            break;
+        }
+        if (lbl_806D1210_p2 != 1) {
+            return 1;
+        }
+        {
+            CardBackupSnapshot_p14 *backup = &lbl_80598A60_p14;
+            CardSM_CountReceipt(backup);
+            if (lbl_806D1225 == 1) {
+                CardSM_SaveWrittenPlayer(backup, &g_playerData_p14);
+            }
+        }
+
+            lbl_806CF0D0_p2 = 2;
+        lbl_806D1220_p2++;
+        /* fall through */
+    case 4:
+        lbl_806D1210_p2 = 0;
+        lbl_806D122A_p2 = 1;
+        lbl_806D121C_p2 = 0;
+        lbl_806CF0E4_p2 = 5;
+        if (!ServiceLatch_CheckTriggered_p2()) {
+            lbl_806D1210_p2 = 1;
+        } else {
+            lbl_806D1227_p2 = 0;
+            lbl_806D121C_p2 = card_eject_p2(Sci2Card_Singleton_Get_p2());
+            lbl_806CF0D4_p2 = 0;
+        }
+        lbl_806CF0D8_p2 = 1;
+        lbl_806D1220_p2++;
+        /* fall through */
+    case 5:
+        if (Eject_IsPending_p2() == 1) {
+            lbl_806CF0D0_p2 = 3;
+        }
+        if (card_eject_state_machine_p2() == 1) {
+            if (lbl_806D1210_p2 != 0 && lbl_806D1210_p2 != 1) {
+                lbl_806D1220_p2--;
+                return 0;
+            }
+            lbl_806CF0E8_p2 = 3;
+            lbl_806CF0D0_p2 = 5;
+            lbl_806CF0D8_p2 = 2;
+            return 1;
+        }
+        break;
+    default:
+        return 1;
+    }
+    return 0;
+}
+}
+#pragma pop
+C_REGION_BEGIN
 
 /* ==== game/CardReadCommand.c (0x8009755c) ==== */
 #pragma exceptions on
@@ -4027,76 +2724,15 @@ C_REGION_END
 #pragma cplusplus on
 
 extern "C"{
-#pragma pack(push, 1)
-/* PlayerData::cupRank occupies six words at 0x1BA. */
-struct CardPackedWords_p14 {
-    unsigned int word1BA_p14, word1BE_p14, word1C2_p14, word1C6_p14, word1CA_p14, word1CE_p14;
-};
-#pragma pack(pop)
-
-struct CardPlayerStats_p14 {
-    unsigned int word000_p14, word004_p14, word008_p14;
-    unsigned char byte00C_p14, byte00D_p14;
-    unsigned short half00E_p14, half010_p14;
-    unsigned int word014_p14;
-    unsigned char byte018_p14, byte019_p14, byte01A_p14;
-    unsigned int word01C_p14, word020_p14, word024_p14, word028_p14, word02C_p14;
-    unsigned int word030_p14, word034_p14, word038_p14, word03C_p14, word040_p14;
-    unsigned int word044_p14, word048_p14, word04C_p14, word050_p14, word054_p14;
-    unsigned int word058_p14, word05C_p14, word060_p14, word064_p14, word068_p14;
-    unsigned int word06C_p14, word070_p14, word074_p14, word078_p14, word07C_p14;
-    unsigned int word080_p14, word084_p14, word088_p14, word08C_p14, word090_p14;
-    unsigned int word094_p14, word098_p14, word09C_p14, word0A0_p14, word0A4_p14;
-};
-struct CardUnlockFlags_p14 { unsigned char data[0x79]; };
-struct CardBytes121_p14 { unsigned char data[0x69]; };
-struct CardPlayerInventory_p14 {
-    unsigned int unlockIdx_p14;
-    unsigned int word190_p14, word194_p14;
-    unsigned char byte198_p14, byte199_p14, byte19A_p14, byte19B_p14, byte19C_p14;
-    unsigned char byte19D_p14, byte19E_p14, byte19F_p14, byte1A0_p14;
-    unsigned int word1A4_p14;
-    unsigned char byte1A8_p14;
-    unsigned int word1AC_p14;
-    unsigned char byte1B0_p14, byte1B1_p14;
-    unsigned int word1B4_p14;
-    unsigned char byte1B8_p14, byte1B9_p14;
-    struct CardPackedWords_p14 words1BA_p14;
-    unsigned int word1D4_p14;
-    unsigned char byte1D8_p14, byte1D9_p14, byte1DA_p14;
-};
-struct CardPlayerSnapshot_p14 {
-    CardPlayerStats_p14 stats;
-    CardUnlockFlags_p14 unlockFlags;
-    CardBytes121_p14 bytes121;
-    CardPlayerInventory_p14 inventory;
-
-    CardPlayerSnapshot_p14 &operator=(const CardPlayerSnapshot_p14 &other) {
-        stats = other.stats;
-        unlockFlags = other.unlockFlags;
-        bytes121 = other.bytes121;
-        inventory = other.inventory;
-        return *this;
-    }
-};
-struct CardBackupSnapshot_p14 {
-    unsigned char prefix000_p14[0x64];
-    unsigned char captured_p14;
-    unsigned char prefix065_p14[0x90 - 0x65];
-    struct CardPlayerSnapshot_p14 player_p14;
-};
-typedef char CheckSnapshotSize_p14[sizeof(struct CardPlayerSnapshot_p14) == 0x1DC ? 1 : -1];
-typedef char CheckPackedSize_p14[sizeof(struct CardPackedWords_p14) == 0x18 ? 1 : -1];
-extern struct CardPlayerSnapshot_p14 g_playerData_p14;
-extern struct CardBackupSnapshot_p14 lbl_80598A60_p14;
-extern void card_backup_p14(void);
 void card_force_backup_now_p14(void)
 {
     CardPlayerSnapshot_p14 *dst = &lbl_80598A60_p14.player_p14;
     const CardPlayerStats_p14 *__restrict stats = &g_playerData_p14.stats;
 
     lbl_80598A60_p14.captured_p14 = 1;
-    dst->stats = *stats;
+    dst->stats.prefix = stats->prefix;
+    dst->stats.progress = stats->progress;
+    dst->stats.records = stats->records;
     dst->unlockFlags = g_playerData_p14.unlockFlags;
     dst->bytes121 = g_playerData_p14.bytes121;
     dst->inventory = g_playerData_p14.inventory;
@@ -4229,20 +2865,6 @@ extern const char lbl_806D35AC_p19[];
 extern const char lbl_806D35B0_p19[];
 extern const char lbl_806D35B4_p19[];
 extern const char lbl_806D35B8_p19[];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 static inline int Receipt_ItemClass_p19(int item_p19)
@@ -4492,319 +3114,21 @@ return lbl_80401018_p22[page_p22];
 
 C_REGION_END
 #ifdef NON_MATCHING
-C_REGION_BEGIN
-/*
- * Equivalent C for the PC port (docs/nonmatching_c.md) of the three card
- * state machines that are inline asm above. They are built from the same
- * steps that exist as separate functions in this unit
- * (Sci2Card_WriteTrackData_*, Sci2Card_PrintReceipt_*, Sci2Card_EjectAndFinalize_Step);
- * the target inlines them and then takes the backup snapshot of g_playerData.
- */
-#pragma inline_max_size(10000)
-C_REGION_END
+#pragma push
 #pragma cplusplus on
+#pragma inline_max_size(10000)
 extern "C" {
 extern unsigned char lbl_806D1224;
-extern unsigned char lbl_806D1225;
 extern struct CardPlayerSnapshot_p14 SetCourseParams_bss_805D275C;
-extern int Backup_PublishShadowCopy_Inline(void);
 extern void Sci2Card_GetResponsePayload(void *card, void *payload);
 extern unsigned char fn_801D4FF4(void *player, const void *raw, unsigned char publish);
 extern void PlayerData_ResetForFlow(void);
-unsigned char card_rw_state_machine_short(void);
-unsigned char card_rw_state_machine(void);
-unsigned char card_read_state_machine(void);
-
-extern int g_cardReceiptMode;
-extern int g_cardReceiptLine;
-extern int lbl_806D123C;
-extern unsigned char Sci2Card_IsStatus3Zero(void *card);
-extern int Sci2Card_BuildScoreReceiptLine(int line);
-
-/* same as the Receipt_* inlines of the receipt units above */
-static inline unsigned char CardSM_ReceiptIsDone(int line)
-{
-    unsigned char done = 0;
-    if (line >= 9 && g_cardReceiptMode == 1) {
-        done = 1;
-    } else if (line >= 10) {
-        done = 1;
-    } else if (line >= 2 && g_cardReceiptMode == 0) {
-        done = 1;
-    }
-    return done;
-}
-
-static inline void CardSM_ReceiptBuildLine(int line)
-{
-    int next;
-    if (lbl_806D122B_p2 == 0) {
-        next = Sci2Card_BuildScoreReceiptLine(line);
-    } else {
-        next = Sci2Card_BuildRetryReceiptLine(line);
-    }
-    g_cardReceiptLine = next;
-}
-
-static inline unsigned char CardSM_ReceiptAdvance(void)
-{
-    int line = g_cardReceiptLine;
-    if (CardSM_ReceiptIsDone(line) == 1) {
-        lbl_806D122A_p2 = 0;
-        lbl_806D1210_p2 = 1;
-        lbl_806D122B_p2 = 0;
-        return 1;
-    }
-    CardSM_ReceiptBuildLine(line);
-    return 0;
-}
-
-static inline unsigned char CardSM_ReceiptStart(int mode, unsigned char header, unsigned char retry)
-{
-    lbl_806D122B_p2 = retry;
-    if (!ServiceLatch_CheckTriggered_p2()) {
-        lbl_806D122A_p2 = 1;
-        lbl_806D121C_p2 = 0;
-        lbl_806CF0E4_p2 = 5;
-        lbl_806D1210_p2 = 1;
-        return 1;
-    }
-    g_cardReceiptMode = mode;
-    lbl_806D1210_p2 = 0;
-    lbl_806D122A_p2 = 1;
-    lbl_806D121C_p2 = 0;
-    lbl_806CF0E4_p2 = 5;
-    g_cardReceiptLine = 0;
-    lbl_806D123C = 0;
-    Sci2Card_Singleton_Get_p2();
-    if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
-        if (header == 1) {
-            CardSM_ReceiptBuildLine(-3);
-        } else {
-            CardSM_ReceiptBuildLine(0);
-        }
-    } else {
-        g_cardReceiptLine = g_cardReceiptMode == 2 ? 9 : 2;
-        if (CardSM_ReceiptAdvance() == 1) {
-            return 1;
-        }
-    }
-    return 1;
-}
-
-static inline unsigned char CardSM_ReceiptPoll(void)
-{
-    void *card;
-    unsigned char status1;
-    unsigned char status2;
-    unsigned char status3;
-
-    if (!ServiceLatch_CheckTriggered_p2()) {
-        lbl_806D1210_p2 = 1;
-        return 1;
-    }
-    if (lbl_806D1210_p2 != 0) {
-        return 1;
-    }
-    card = Sci2Card_Singleton_Get_p2();
-    Sci2Card_GetResponseStatus_p2(Sci2Card_Singleton_Get_p2(), &status1, &status2, &status3);
-    if (Sci2Card_IsIdleOrExhausted_p2(card) == 1) {
-        if (!Sci2Card_IsStatusOkNonTerm_p2(card)) {
-            Sci2Card_SetFailCode_p2();
-            return 1;
-        }
-        if (Sci2Card_IsStatus3Zero(card) == 1) {
-            if (CardSM_ReceiptAdvance() == 1) {
-                lbl_806D122A_p2 = 0;
-                lbl_806D1210_p2 = 1;
-                lbl_806D122B_p2 = 0;
-                return 1;
-            }
-        }
-    }
-    return 0;
-}
 
 static inline void CardSM_Snapshot(void)
 {
     lbl_80598A60_p14.captured_p14 = 1;
     lbl_80598A60_p14.player_p14 = g_playerData_p14;
     card_backup_p14();
-}
-
-static inline void CardSM_WriteStart(void)
-{
-    lbl_806D1210_p2 = 0;
-    lbl_806D122A_p2 = 1;
-    lbl_806D121C_p2 = 0;
-    lbl_806CF0E4_p2 = 5;
-    if (!ServiceLatch_CheckTriggered_p2()) {
-        lbl_806D1210_p2 = 1;
-        return;
-    }
-    card_pack_p2(g_playerData_p2, lbl_805AC55C_p2, 1);
-    lbl_806D121C_p2 = card_send_track_data_p2(Sci2Card_Singleton_Get_p2(), lbl_805AC55C_p2, 0x45, 0);
-}
-
-static inline unsigned char CardSM_WritePoll(void)
-{
-    void *card;
-
-    if (!ServiceLatch_CheckTriggered_p2()) {
-        lbl_806D1210_p2 = 1;
-        return 1;
-    }
-    if (lbl_806D1210_p2 != 0) {
-        return 1;
-    }
-    card = Sci2Card_Singleton_Get_p2();
-    if (lbl_806D121C_p2 == 0) {
-        lbl_806D121C_p2 = card_send_track_data_p2(card, lbl_805AC55C_p2, 0x45, 0);
-        return 0;
-    }
-    if (Sci2Card_IsIdleOrExhausted_p2(card) == 1) {
-        if (!Sci2Card_IsStatusOkNonTerm_p2(card)) {
-            Sci2Card_SetFailCode_p2();
-            return 1;
-        }
-        lbl_806D122A_p2 = 0;
-        lbl_806D1210_p2 = 1;
-        lbl_806D122B_p2 = 0;
-        return 1;
-    }
-    return 0;
-}
-
-/* states 0..3 of both write machines; returns -1 to fall into the next state */
-static inline int CardSM_WriteAndPrint(int doneState)
-{
-    switch (lbl_806D1220_p2) {
-    case 0:
-        CardSM_WriteStart();
-        lbl_806CF0D0_p2 = 0;
-        lbl_806D1220_p2++;
-        /* fall through */
-    case 1:
-        if (CardSM_WritePoll() != 1) {
-            return 0;
-        }
-        if (lbl_806D1210_p2 != 1) {
-            return 1;
-        }
-        lbl_806CF0D0_p2 = 1;
-        lbl_806D1220_p2++;
-        /* fall through */
-    case 2:
-        CardSM_ReceiptStart(lbl_806CF0E8_p2, lbl_806CF0D4_p2 != 1, 0);
-        lbl_806D1220_p2++;
-        /* fall through */
-    case 3:
-        if (CardSM_ReceiptPoll() != 1) {
-            return 0;
-        }
-        if (lbl_806D1210_p2 != 1) {
-            return 1;
-        }
-        {
-            int *count = (int *)((char *)&lbl_80598A60_p14 + 0x26c);
-            *count = *count + 1;
-            if (*count > 200) {
-                *count = 200;
-            }
-        }
-        Backup_PublishShadowCopy_Inline();
-        if (lbl_806D1225 == 1) {
-            g_playerData_p14.inventory.byte1A0_p14 = 0;
-            g_playerData_p14.inventory.byte199_p14 = 0;
-            g_playerData_p14.inventory.byte198_p14 = 50;
-            CardSM_Snapshot();
-        }
-        return doneState;
-    }
-    return -2;
-}
-
-unsigned char card_rw_state_machine_short(void)
-{
-    int r;
-
-    if (!ServiceLatch_CheckTriggered_p2()) {
-        lbl_806D1210_p2 = 1;
-        return 1;
-    }
-    if (lbl_806D1210_p2 != 0) {
-        return 1;
-    }
-    r = CardSM_WriteAndPrint(-1);
-    if (r == -2) {
-        return 1; /* state out of range */
-    }
-    if (r != -1) {
-        return r;
-    }
-    lbl_806CF0E8_p2 = 3;
-    lbl_806CF0D0_p2 = 5;
-    lbl_806D1220_p2++;
-    return 1;
-}
-
-unsigned char card_rw_state_machine(void)
-{
-    int r;
-
-    if (!ServiceLatch_CheckTriggered_p2()) {
-        lbl_806D1210_p2 = 1;
-        return 1;
-    }
-    if (lbl_806D1210_p2 != 0) {
-        return 1;
-    }
-    switch (lbl_806D1220_p2) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-        r = CardSM_WriteAndPrint(-1);
-        if (r != -1) {
-            return r;
-        }
-        lbl_806CF0D0_p2 = 2;
-        lbl_806D1220_p2++;
-        /* fall through */
-    case 4:
-        lbl_806D1210_p2 = 0;
-        lbl_806D122A_p2 = 1;
-        lbl_806D121C_p2 = 0;
-        lbl_806CF0E4_p2 = 5;
-        if (!ServiceLatch_CheckTriggered_p2()) {
-            lbl_806D1210_p2 = 1;
-        } else {
-            lbl_806D1227_p2 = 0;
-            lbl_806D121C_p2 = card_eject_p2(Sci2Card_Singleton_Get_p2());
-            lbl_806CF0D4_p2 = 0;
-        }
-        lbl_806CF0D8_p2 = 1;
-        lbl_806D1220_p2++;
-        /* fall through */
-    case 5:
-        if (Eject_IsPending_p2() == 1) {
-            lbl_806CF0D0_p2 = 3;
-        }
-        if (card_eject_state_machine_p2() == 1) {
-            if (lbl_806D1210_p2 != 0 && lbl_806D1210_p2 != 1) {
-                lbl_806D1220_p2--;
-                return 0;
-            }
-            lbl_806CF0E8_p2 = 3;
-            lbl_806CF0D0_p2 = 5;
-            lbl_806CF0D8_p2 = 2;
-            return 1;
-        }
-        break;
-    default:
-        return 1;
-    }
-    return 0;
 }
 
 unsigned char card_read_state_machine(void)
@@ -4865,5 +3189,5 @@ unsigned char card_read_state_machine(void)
     return 0;
 }
 }
-#pragma cplusplus reset
+#pragma pop
 #endif
