@@ -253,7 +253,6 @@ extern void *PaletteTestScene_vtable_8041CAF4[];
 extern void *AnmTestScene_vtable_8041CB34[];
 extern void *TplTestScene_vtable_8041CB54[];
 extern void *MapViewerScene_vtable_8041CB74[];
-extern void *SpriteTestScene_vtable_8041CB94[];
 extern int DbgMenu_bss_806D14C4;
 extern int DbgMenu_bss_806D14C0;
 extern int DbgMenu_data_8041C7E0[16];
@@ -579,10 +578,12 @@ public:
     MenuItemModel(void *, int);
 };
 
-class SpriteTestScene : public clHidaka_base {
-    virtual void Key2();
+class clHidaka_test00 : public clHidaka_base {
 public:
-    SpriteTestScene() {
+    virtual unsigned char Update();
+    virtual void Draw();
+    virtual ~clHidaka_test00();
+    clHidaka_test00() {
         DbgMenu_bss_806D14C4 = 0x2AFA;
         PreloadResource(0x2AFA);
     }
@@ -1184,7 +1185,7 @@ extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
     }
 }
 
-extern "C" unsigned char DbgScene01_SprMng2Test_InputCheck(void)
+unsigned char clHidaka_test00::Update()
 {
     InputPlayer *pad = Pad0();
     int prev;
@@ -1241,24 +1242,14 @@ extern "C" unsigned char DbgScene01_SprMng2Test_InputCheck(void)
     return 0;
 }
 
-extern "C" void DbgScene01_SprMng2Test_SetupBlit(void)
+void clHidaka_test00::Draw()
 {
     fn_8011FAB8();
 }
 
-extern "C" SceneHdr *DbgScene01_SprMng2Test_Dtor(SceneHdr *self, short flag)
+clHidaka_test00::~clHidaka_test00()
 {
-    if (self != 0) {
-        self->vt = SpriteTestScene_vtable_8041CB94;
-        fn_80121210();
-        if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
+    fn_80121210();
 }
 
 unsigned char clHidaka_test01::Update()
@@ -2180,7 +2171,7 @@ extern "C" SceneF2 *DbgScene02_MapViewer_Ctor(void)
 
 extern "C" SceneHdr *DbgScene01_SprMng2Test_Ctor(void)
 {
-    return (SceneHdr *)new SpriteTestScene;
+    return (SceneHdr *)new clHidaka_test00;
 }
 
 extern "C" SceneWords *DbgScene00_SpriteViewer_Ctor(void)

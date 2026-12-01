@@ -4010,14 +4010,14 @@ game/DbgMenu.cpp:
 	extabindex  start:0x80023384 end:0x800236A8
 	.text       start:0x800CE4C4 end:0x800D2BEC
 	.rodata     start:0x8032D04C end:0x8032D098
-	.data       start:0x8041C990 end:0x8041CB88
-	.sdata      start:0x806CF330 end:0x806CF3B4
+	.data       start:0x8041C990 end:0x8041CBA8
+	.sdata      start:0x806CF330 end:0x806CF3BC
 
-game/autodata/sdata_806CF3B4.c:
-	.sdata      start:0x806CF3B4 end:0x806CF470
+game/autodata/sdata_806CF3C0.c:
+	.sdata      start:0x806CF3C0 end:0x806CF470
 
-game/autodata/data_8041CB88.c:
-	.data       start:0x8041CB88 end:0x8041E8B0
+game/autodata/data_8041CBA8.c:
+	.data       start:0x8041CBA8 end:0x8041E8B0
 
 game/autodata/rodata_8032D098.c:
 	.rodata     start:0x8032D098 end:0x8032E648

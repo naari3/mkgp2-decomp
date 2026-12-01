@@ -1412,6 +1412,30 @@ the same behaviour that blocks clCSSceneAttract, clFlowGpPlease and clEzTop
 (weak inline functions after the last function, extab entry first). This
 file is the one to test compiler ideas on: it compiles in a second.
 
+### clHidaka_test00 in DbgMenu.cpp (2026-12-01, lane 2)
+
+The first debug scene (`DbgScene01_SprMng2Test_*`) was `SpriteTestScene`
+with an undefined `virtual void Key2()`, a trick that kept its vtable out of
+`DbgMenu.o` so the hand-written table in autodata could stand in. Its RTTI
+record names it `clHidaka_test00 : clHidaka_base`, like the thirteen other
+`clHidaka_testNN` scenes of the file, so it is now written the same way:
+`Update`, `Draw` and the destructor as members (they were three `extern "C"`
+functions, one storing the vptrs by hand). The unit's `.data` grows to
+0x8041CBA8 (base list + vtable land after `clHidaka_test01`'s, last, with no
+change to the source order) and `.sdata` to 0x806CF3BC (the record).
+
+- Removing the three `extern "C"` definitions shifted every `@N` of the
+  unit by 4; the non-extab `@N` keys of the block were shifted by script,
+  then `extab_renumber.py` redid the extab ones. The name string stays in
+  autodata through `extern:lbl_8032D360`, like the other thirteen names.
+- `autodata_carve.py` cut the 12-byte record object `data_8041C9D4_data_806CF3B4`
+  (typed as three words) and the `ItemClassRow` typedef that sat between the
+  carved objects and the next one. The typedef was put back by hand. The
+  third word was not data but the 4 bytes of padding before the next unit's
+  8-aligned `.sdata`: adding it back as an object grew `.sdata` by 0x20.
+  The autodata unit now starts at 0x806CF3C0 and the record is 8 bytes in
+  symbols.txt.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see
