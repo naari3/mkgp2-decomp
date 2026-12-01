@@ -200,7 +200,8 @@ Order of work that avoided rework in the five tries:
    Skip, for now, a class with a slot function in a NonMatching unit (the
    build links the original object there, so nothing is verified) and a
    file whose units need different compiler versions (clItemBoxManager:
-   GC/1.3.2 and GC/2.0 pieces).
+   GC/1.3.2 and GC/2.0 pieces) unless the odd piece compiles the same under
+   the others' version (clPlaneHitManager: its GC/1.3.2 destructor did).
 2. Write the merged unit, remove the old ones from `configure.py` and
    `splits.txt`. Edit only the `Object(...)` line of your unit: a `sed`
    over flag strings twice changed other units' lines. Check with
@@ -831,6 +832,33 @@ and absorbed `ShadowAreaMgr_Dtor.c`, `dtor_800AA980.c`, `ShadowAreaEdge_Dtor.c`,
   the body comes after the members are built).
 - Extab data order (teSingleton's destructor before BuildFromArchive) stays in
   `tools/extab_order.json`.
+
+### clPlaneHitManager (2026-12-01)
+
+`game/clPlaneHitManager.cpp` holds `class clPlaneHitManager : public
+teSingleton<clPlaneHitManager>` (the special collision faces of a course,
+one `SpecialFaceNative` per face in a vector of pointers, and the ray casts
+against them) and replaced `SpecialFaceMesh_Dtor.cpp` (GC/1.3.2),
+`SpecialFaceMesh_Ctor.cpp`, `SpecialFace_Init.cpp`,
+`SpecialFace_BuildPlaneAndEdges.cpp`, `SpecialFaceMesh_Raycast.cpp` (GC/2.6)
+and the autodata `rodata_80311BA8.c`, the head of `rodata_80311C30.c` and
+pieces of `data_803FE078.c` and `sdata_806CEF88.c`. One GC/2.6 unit with
+`-inline deferred,auto`; the old destructor compiles the same under 2.6.
+
+- Deferred `auto` inlines in both directions, so `PtrVec_Reserve`,
+  `PtrVec_InsertFill` and the constructor got inlined into their callers;
+  `#pragma dont_inline on` around their definitions keeps them out of line.
+- `fn_8007C5DC` is `SpecialFaceVec::SpecialFaceVec()`. As an inline member it
+  comes out right after `SpecialFace_Init`, its first user; the target has it
+  after `FUN_8007c56c`, so it is an ordinary out-of-line definition there.
+  The same holds for `~FaceRaySegment` (`dtor_8007C470`), which comes after
+  `SpecialFace_RaycastSegment`, not after its user `SpecialFaceMesh_Raycast`,
+  and for `~FacePtrVec` (`dtor_8007C5E0`, was a hand-written C copy).
+- The weak `FacePtrMid`, `FacePtrStorage` and `WarpString` destructors the
+  compiler also emits are referenced only by their own exception index
+  entries, and mwld drops them; `tools/extab_order.json` lists them last.
+- The literals ("vector::insert length error", the thrown type string,
+  "vector::reserve length error") replace the old extern string labels.
 
 ### clDKOstrich (2026-12-01)
 

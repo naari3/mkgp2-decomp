@@ -2410,8 +2410,12 @@
       "dtor_80052C48"
     ]
   },
-  "src/game/SpecialFaceMesh_Raycast.cpp": {
+  "src/game/clPlaneHitManager.cpp": {
     "extab": [
+      "SpecialFaceMesh_Dtor",
+      "SpecialFaceMesh_Ctor",
+      "SpecialFace_Init",
+      "SpecialFace_BuildPlaneAndEdges",
       "dtor_8007C5E0",
       "dtor_8007CC54",
       "SpecialFaceMesh_Raycast",
@@ -2423,9 +2427,15 @@
       "PtrVec_InsertFill",
       "PtrVec_Reserve",
       "dtor_80036E40",
+      "__dt__10FacePtrMidFv",
+      "__dt__14FacePtrStorageFv",
       "__dt__10WarpStringFv"
     ],
     "extabindex": [
+      "SpecialFaceMesh_Dtor",
+      "SpecialFaceMesh_Ctor",
+      "SpecialFace_Init",
+      "SpecialFace_BuildPlaneAndEdges",
       "SpecialFaceMesh_Raycast",
       "SpecialFace_RaycastSegment",
       "dtor_8007C470",
@@ -2437,6 +2447,8 @@
       "PtrVec_Reserve",
       "dtor_8007CC54",
       "dtor_80036E40",
+      "__dt__10FacePtrMidFv",
+      "__dt__14FacePtrStorageFv",
       "__dt__10WarpStringFv"
     ]
   },

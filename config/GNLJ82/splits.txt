@@ -1949,14 +1949,8 @@ game/clDrawManager.cpp:
 game/autodata/sdata2_806D2F40.c:
 	.sdata2     start:0x806D2F40 end:0x806D2FD0
 
-game/autodata/sdata_806CEF88.c:
-	.sdata      start:0x806CEF88 end:0x806CEFA8
-
 game/autodata/data_803FE078.c:
-	.data       start:0x803FE078 end:0x803FE370
-
-game/autodata/rodata_80311BA8.c:
-	.rodata     start:0x80311BA8 end:0x80311BF8
+	.data       start:0x803FE078 end:0x803FE0A0
 
 game/KartItem_FindRearTarget_v1.cpp:
 	extab       start:0x80008620 end:0x80008628
@@ -1984,34 +1978,22 @@ game/ItemEffectMgr_TickPickLowestTimer.cpp:
 game/ItemEffectState_DefaultInit.c:
 	.text       start:0x8007B74C end:0x8007B798
 
-game/SpecialFaceMesh_Dtor.cpp:
-	extab       start:0x80008640 end:0x80008648
-	extabindex  start:0x800214C4 end:0x800214D0
-	.text       start:0x8007B798 end:0x8007B878
+game/clPlaneHitManager.cpp:
+	extab       start:0x80008640 end:0x80008798
+	extabindex  start:0x800214C4 end:0x8002156C
+	.text       start:0x8007B798 end:0x8007CC9C
+	.rodata     start:0x80311BA8 end:0x80311C50
+	.data       start:0x803FE0A0 end:0x803FE0C8
+	.sdata      start:0x806CEF88 end:0x806CEF98
 
-game/SpecialFaceMesh_Ctor.cpp:
-	extab       start:0x80008648 end:0x80008688
-	extabindex  start:0x800214D0 end:0x800214DC
-	.text       start:0x8007B878 end:0x8007B944
+game/autodata/sdata_806CEF98.c:
+	.sdata      start:0x806CEF98 end:0x806CEFA8
 
-game/SpecialFace_Init.cpp:
-	extab       start:0x80008688 end:0x800086C0
-	extabindex  start:0x800214DC end:0x800214E8
-	.text       start:0x8007B944 end:0x8007BB08
+game/autodata/data_803FE0C8.c:
+	.data       start:0x803FE0C8 end:0x803FE370
 
-game/SpecialFace_BuildPlaneAndEdges.cpp:
-	extab       start:0x800086C0 end:0x800086C8
-	extabindex  start:0x800214E8 end:0x800214F4
-	.text       start:0x8007BB08 end:0x8007BE70
-
-game/SpecialFaceMesh_Raycast.cpp:
-	extab       start:0x800086C8 end:0x80008798
-	extabindex  start:0x800214F4 end:0x8002156C
-	.text       start:0x8007BE70 end:0x8007CC9C
-	.rodata     start:0x80311BF8 end:0x80311C30
-
-game/autodata/rodata_80311C30.c:
-	.rodata     start:0x80311C30 end:0x80311C64
+game/autodata/rodata_80311C50.c:
+	.rodata     start:0x80311C50 end:0x80311C64
 
 game/DrawNamCamImage.c:
 	extab       start:0x80008798 end:0x800087A0
