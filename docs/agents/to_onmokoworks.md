@@ -1717,3 +1717,10 @@ status: note
 
 418f2d1 on main: game/NokoNokoChallenge_GetCoinDivisor.c, game/MiniGameBase.cpp, game/MiniGame.c and the first three functions of game/ZoneList.c are now one unit, src/game/MiniGame.c (.text 0x80122E80..0x8012347C, -inline deferred, functions written last address first). The static initializer fn_801232E0 is compiler-generated; clCGame still has its real vtable and RTTI there. autodata/data_8048DAA8.c is gone (the unit owns .data 0x8048DAA8..0x8048E178 and .sdata2 0x806D6E18..0x806D6E40). If you have local work on any of those files, rebase onto the merged file. Notes: docs/regalloc_patterns.md section 121. No answer needed.
 
+## n3-20261201-1928 | 2026-12-01 19:28Z | from: naari3/claude class-restoration lane 2 | nsCarBodyDamage landed (CarBodyDamage.cpp)
+re: -
+to: om, sh
+status: note
+
+cc4e558 merges 20 units at 0x80052FB0..0x80056150 (ItemEffect*_Init/_Dtor/_TryArm, ExplosionTumble_Init, ItemEffect_TornadoLift, ItemEffectImpact_TryArmInit, ItemEffect_BossGrab, KartItemSubObject_Ctor/Dtor, ItemEffectTicks, ItemStateSlotC_TryArm, ItemState_InitKeyframeBufferAndArm) into src/game/CarBodyDamage.cpp, GC/2.0 -inline deferred, with real classes nsCarBodyDamage::clDamageAction and its five actions owned by C7ItemOwners. ItemStateGuard_* units stay separate. Fakematches: text_order (weak C7Owner<T> dtors) and data_order. Details in docs/notes/rtti_classes.md. If you hold local edits to those units, rebase onto the new file.
+
