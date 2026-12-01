@@ -1899,12 +1899,16 @@ struct RIPathManager {
     RIPathManager(int key, void *car, void *render, float *x, float *y, float *z);
 };
 struct RICollChecker { char data[0x18]; RICollChecker(); };
-#ifdef NON_MATCHING
 struct RIRivalInfo {
     int holdFrames;    /* 0x00 */
     float speed;       /* 0x04 */
     char pad8[0xC];
     int itemCooldown;  /* 0x14 */
+};
+/* PathFollowerInit constructs the 0x2C-byte state used by the update loop. */
+struct RIFollower {
+    RRPathFollower state;
+    RIFollower(RIVec *pos);
 };
 struct RIRival {
     RIRivalInfo *info;      /* 0x00 */
@@ -1913,7 +1917,7 @@ struct RIRival {
     RIPathManager *path;    /* 0x14 */
     int pathSlot;           /* 0x18 */
     int raceSlot;           /* 0x1C */
-    void *follower;         /* 0x20 */
+    RIFollower *follower;   /* 0x20 */
     int laneCooldown;       /* 0x24 */
     RIVec aim;              /* 0x28 */
     int driftDir;           /* 0x34 */
@@ -1930,13 +1934,6 @@ struct RIRivalCar : RICarObject {
     RIRivalCar(RIVec *pos, int cc, int lod)
         : RICarObject(6, 0, cc, 0, 0, lod, 0, 0, pos->x, pos->z, GetCourseStartYaw()) {}
 };
-#else
-struct RIRival {
-    char pad0[0x50];
-    void *render;
-    RIRival(RIPathManager *path, int arg, void *course);
-};
-#endif
 struct RILakituStart { char data[0x58]; RILakituStart(const void *data, int arg, float x, float y, float z); };
 struct RIScene3D { char data[0x3084]; RIScene3D(int name); };
 struct RIGoalCamera { char data[8]; RIGoalCamera(); };
@@ -2057,59 +2054,15 @@ RivalRun::RivalRun() {
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-/* === extracted from auto_RivalRun_RivalInit_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-extern void Alloc();
-extern void *CarObject_GetRenderObj(void *car);
-extern void CarObject_Init();
-extern void CarObject_SetPosition(void *car, void *pos);
-extern float GetCourseStartYaw(void);
-extern void GetStartPosition(int idx, float *x, float *y, float *z);
-extern void ItemEffectBus_OrMask(void *bus, unsigned long long mask);
-extern void PathManager_RegisterCarObject();
-extern void RivalRun_PathFollowerInit();
-
-/* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_ccClass;
-extern const float lbl_806D738C;
-
-/* --- function index (1 fns, .text 0x8013732C..0x80137588) ---
- * [  0] 0x8013732C size:0x25C   global RivalRun_RivalInit
- */
-
-/* --- forward decls --- */
-void RivalRun_RivalInit(void);
-
-/* --- extern decls: extab symbolic refs (dtors / typeids) --- */
-extern void MemoryManager_TimedFree(void *);
-
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; void *f9; unsigned int f10; void *f11; unsigned int f12; void *f13; } extab_RivalRun_RivalInit = { 0x200A0000, 0x0000006C, 0x000E0020, 0x000000C4, 0x000E0028, 0x00000178, 0x00000030, 0x00000000, 0x8A80001C, (void *)&MemoryManager_TimedFree, 0x8A80001C, (void *)&MemoryManager_TimedFree, 0x8A80001C, (void *)&MemoryManager_TimedFree };
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_RivalRun_RivalInit = {
-    (void *)&RivalRun_RivalInit, 0x0000025C, (void *)&extab_RivalRun_RivalInit
-};
-
-C_REGION_END
-#ifdef NON_MATCHING
-C_REGION_BEGIN
-/* NON_MATCHING: equivalent C++ (the RIRival ctor; the default build renames
- * __ct__7RIRivalFP13RIPathManageriPv to RivalRun_RivalInit). Differs from the
- * target only in the order of two loads in the info tail (docs/gave_up.md). */
+extern int PathManager_RegisterCarObject(void *path, float *x, float *y, float *z,
+                                         void *car, void *render, int arg);
 C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
+
 RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
     int i;
-    void *f;
+    const RIRivalInfo *courseInfo = (const RIRivalInfo *)course;
 
     info = (RIRivalInfo *)course;
     car = 0;
@@ -2123,14 +2076,10 @@ RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
     CarObject_SetPosition(car, &pos);
     ItemEffectBus_OrMask(*(void **)((char *)CarObject_GetRenderObj(car) + 0x304), 0x0080000000000000ULL);
     pathSlot = -1;
-    pathSlot = ((int (*)(void *, float *, float *, float *, void *, void *, int))PathManager_RegisterCarObject)(
+    pathSlot = PathManager_RegisterCarObject(
         path, &pos.x, &pos.y, &pos.z, car, CarObject_GetRenderObj(car), -1);
     raceSlot = 0;
-    f = operator new(0x2C);
-    if (f != 0) {
-        ((void (*)(void *, RIVec *))RivalRun_PathFollowerInit)(f, &pos);
-    }
-    follower = f;
+    follower = new RIFollower(&pos);
     laneCooldown = 0;
     aim.x = 0.0f;
     aim.y = 0.0f;
@@ -2150,9 +2099,16 @@ RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
         }
     }
     if (info != 0) {
-        holdFrames = info->holdFrames;
+        /* fakematch (permuter): CW reads the incoming speed between the hold
+         * load and store, then reads the zero constant for the comparison.
+         * natural: copy the two timers and test course speed against zero. */
+        float zero, speed;
+        int hold = *(const volatile int *)&info->holdFrames;
+        speed = courseInfo->speed;
+        *(volatile int *)&holdFrames = hold;
+        zero = *(const volatile float *)&lbl_806D738C;
         itemCooldown = info->itemCooldown;
-        if (((RIRivalInfo *)course)->speed > 0.0f) {
+        if (speed > zero) {
             fast = 1;
         } else {
             fast = 0;
@@ -2161,172 +2117,3 @@ RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
 }
 #pragma exceptions reset
 #pragma cplusplus reset
-#else
-C_REGION_BEGIN
-/* --- asm function bodies (.text order = fn address order) --- */
-asm void RivalRun_RivalInit(void) { /* 0x8013732C size:0x25C */
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    li r0, 0x0
-    stw r31, 0x1c(r1)
-    mr r31, r6
-    stw r30, 0x18(r1)
-    mr r30, r3
-    addi r6, r30, 0x10
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    stw r31, 0x0(r3)
-    mr r3, r5
-    addi r5, r30, 0xc
-    stw r0, 0x4(r30)
-    stw r4, 0x14(r30)
-    addi r4, r30, 0x8
-    bl GetStartPosition
-    lwz r0, g_ccClass(r13)
-    cmpwi r0, 0x2
-    bne RivalRun_RivalInit_L_801373D8
-    li r3, 0x118
-    bl Alloc
-    mr. r28, r3
-    beq RivalRun_RivalInit_L_801373D0
-    lwz r29, g_ccClass(r13)
-    bl GetCourseStartYaw
-    li r0, 0x0
-    fmr f3, f1
-    stw r0, 0x8(r1)
-    mr r3, r28
-    mr r6, r29
-    li r4, 0x6
-    lfs f1, 0x8(r30)
-    lfs f2, 0x10(r30)
-    li r5, 0x0
-    li r7, 0x0
-    li r8, 0x0
-    li r9, 0x5
-    li r10, 0x0
-    bl CarObject_Init
-    RivalRun_RivalInit_L_801373D0:
-    stw r28, 0x4(r30)
-    b RivalRun_RivalInit_L_8013742C
-    RivalRun_RivalInit_L_801373D8:
-    li r3, 0x118
-    bl Alloc
-    mr. r28, r3
-    beq RivalRun_RivalInit_L_80137428
-    lwz r29, g_ccClass(r13)
-    bl GetCourseStartYaw
-    li r0, 0x0
-    fmr f3, f1
-    stw r0, 0x8(r1)
-    mr r3, r28
-    mr r6, r29
-    li r4, 0x6
-    lfs f1, 0x8(r30)
-    lfs f2, 0x10(r30)
-    li r5, 0x0
-    li r7, 0x0
-    li r8, 0x0
-    li r9, -0x1
-    li r10, 0x0
-    bl CarObject_Init
-    RivalRun_RivalInit_L_80137428:
-    stw r28, 0x4(r30)
-    RivalRun_RivalInit_L_8013742C:
-    lwz r3, 0x4(r30)
-    addi r4, r30, 0x8
-    bl CarObject_SetPosition
-    lwz r3, 0x4(r30)
-    bl CarObject_GetRenderObj
-    lwz r3, 0x304(r3)
-    li r6, 0x0
-    lis r5, 0x80
-    bl ItemEffectBus_OrMask
-    li r0, -0x1
-    stw r0, 0x18(r30)
-    lwz r3, 0x4(r30)
-    bl CarObject_GetRenderObj
-    mr r8, r3
-    lwz r3, 0x14(r30)
-    lwz r7, 0x4(r30)
-    addi r4, r30, 0x8
-    addi r5, r30, 0xc
-    addi r6, r30, 0x10
-    li r9, -0x1
-    bl PathManager_RegisterCarObject
-    stw r3, 0x18(r30)
-    li r0, 0x0
-    li r3, 0x2c
-    stw r0, 0x1c(r30)
-    bl Alloc
-    mr. r28, r3
-    beq RivalRun_RivalInit_L_801374A4
-    addi r4, r30, 0x8
-    bl RivalRun_PathFollowerInit
-    RivalRun_RivalInit_L_801374A4:
-    stw r28, 0x20(r30)
-    li r3, 0x0
-    lfs f0, lbl_806D738C(r2)
-    li r0, 0xb4
-    stw r3, 0x24(r30)
-    li r28, 0x0
-    stfs f0, 0x28(r30)
-    stfs f0, 0x2c(r30)
-    stfs f0, 0x30(r30)
-    stw r3, 0x34(r30)
-    stb r3, 0x38(r30)
-    stw r3, 0x3c(r30)
-    stw r0, 0x40(r30)
-    stw r3, 0x44(r30)
-    stfs f0, 0x4c(r30)
-    stw r3, 0x50(r30)
-    RivalRun_RivalInit_L_801374E4:
-    bl GetRaceContextPtr
-    mr r4, r28
-    bl RaceContextSlot_GetIfAlive
-    mr. r29, r3
-    beq RivalRun_RivalInit_L_80137514
-    lwz r3, 0x4(r30)
-    bl CarObject_GetRenderObj
-    lwz r0, 0xb4(r29)
-    cmplw r0, r3
-    bne RivalRun_RivalInit_L_80137514
-    stw r28, 0x1c(r30)
-    b RivalRun_RivalInit_L_80137520
-    RivalRun_RivalInit_L_80137514:
-    addi r28, r28, 0x1
-    cmpwi r28, 0x80
-    blt RivalRun_RivalInit_L_801374E4
-    RivalRun_RivalInit_L_80137520:
-    lwz r3, 0x0(r30)
-    cmplwi r3, 0x0
-    beq RivalRun_RivalInit_L_80137564
-    lwz r0, 0x0(r3)
-    lfs f1, 0x4(r31)
-    stw r0, 0x3c(r30)
-    lfs f0, lbl_806D738C(r2)
-    lwz r3, 0x0(r30)
-    fcmpo cr0, f1, f0
-    lwz r0, 0x14(r3)
-    stw r0, 0x40(r30)
-    ble RivalRun_RivalInit_L_8013755C
-    li r0, 0x1
-    stb r0, 0x38(r30)
-    b RivalRun_RivalInit_L_80137564
-    RivalRun_RivalInit_L_8013755C:
-    li r0, 0x0
-    stb r0, 0x38(r30)
-    RivalRun_RivalInit_L_80137564:
-    lwz r0, 0x24(r1)
-    mr r3, r30
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
-}
-C_REGION_END
-#endif
