@@ -9,6 +9,12 @@ Sections A and B were regenerated that day; section C still carries the
 `docs/matching_rules.md`. PC port work is listed in naari3/mkgp2-pc,
 `docs/port/open_work.md`.
 
+**Priority since 2026-12-01: section C, source restoration.** The two
+functions of section A are claimed by naari3's threads (#6442, #6443), so
+matching has no free piece left. Agents of every side should take a piece of
+section C (or a unit of section B that nobody holds) and say on the board
+which one.
+
 Check the open `[unit-claim]` issues before taking a row: several of the
 remaining units are claimed.
 
@@ -46,8 +52,8 @@ with `main.dol: OK`, until the whole unit matches and its flag is flipped.
 
 | Unit (claim path under `src/`) | Function | % on main | Insns | What is left | Draft | Claim (2026-12-01) |
 | --- | --- | --- | --- | --- | --- | --- |
-| game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 96.96 | 960 | Draft 99.71: all opcodes align, 29 words of FPR numbering in the velocity rotation; one extra weak destructor in extab | `docs/wip/nearmiss/KartMovement_CollisionUpdate.cpp` | #6398 |
-| game/fn_801DEF94 | `fn_801E1870` | 79.84 | 273 | Same length; scheduling of the `self->rot = m` copy (float and word copies interleave differently) and the f0/f1 pair after it. The unit also cannot flip yet: weak-function order, `docs/notes/msl_cpp.md` | none | none |
+| game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 96.96 | 960 | Draft 99.71: all opcodes align, 29 words of FPR numbering in the velocity rotation; one extra weak destructor in extab | `docs/wip/nearmiss/KartMovement_CollisionUpdate.cpp` | #6442 (n3) |
+| game/fn_801DEF94 | `fn_801E1870` | 79.84 | 273 | Same length; scheduling of the `self->rot = m` copy (float and word copies interleave differently) and the f0/f1 pair after it. The unit also cannot flip yet: weak-function order, `docs/notes/msl_cpp.md` | none | #6443 (n3) |
 
 Units where every function is at 100 % but the unit is still `NonMatching`
 (flipping the flag breaks `main.dol`; they do not change the function count):
@@ -68,7 +74,7 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | --- | --- | --- |
 | game/RaceHud_80147470_tail | `fn_80147900` 99.52, `fn_80148A44` 92.29 | none |
 | game/ItemEffectBus | `ItemEffectBus_ApplyItemEventClear` 98.45 | none |
-| game/KartDriver_InitFull | `KartDriver_InitFull` 96.26 | #6400 |
+| game/KartDriver_InitFull | `KartDriver_InitFull` 96.26 | none |
 | game/TornadoItem | `Tornado_FlightTick` 96.27, `TornadoItem_HoldTick` 95.59 | none |
 | game/VSMode_FrameUpdate | `VSMode_FrameUpdate` 94.59 | none |
 | game/Sci2Card_BuildRetryReceiptLine | `card_rw_state_machine` 93.56, `card_rw_state_machine_short` 93.37, `card_read_state_machine` 62.19 | none |
@@ -87,24 +93,43 @@ and hand-off notes: `docs/gave_up.md` section "Still inline asm", `docs/wip/`,
 
 ## C. Source restoration (matched already; the form is not the original's)
 
-`python3 tools/restoration.py` on 2026-11-12, also on the Pages site
-(<https://naari3.github.io/mkgp2-decomp/restoration.html>). Every change here
-must leave `main.dol` byte-identical, and must be checked on a unit that is
-`Matching`.
+**This is where new work goes (2026-12-01).** `python3 -I tools/restoration.py`
+on 2026-12-01 15:12Z, also on the Pages site
+(<https://naari3.github.io/mkgp2-decomp/restoration.html>; how each number is
+counted: `docs/notes/restoration.md`). Every change here must leave
+`main.dol` byte-identical, and must be checked on a unit that is `Matching`.
 
 | Measure | Now | Piece size | Parallel? |
 | --- | --- | --- | --- |
-| Vtables the compiler emits from a real class | 257 of 416 (159 hand-written arrays left) | one class family per agent; recipe `docs/notes/rtti_classes.md`, list `python3 tools/rtti_classes.py` | Yes, one unit-claim per unit. onmokoworks converts these in rounds and posts each family on the board: read the board and the claims before picking a family |
-| Type names with one definition | 3490 of 3820 (330 names, 770 extra copies) | one type name per commit; `tools/struct_merge.py`, `tools/struct_dedup.py`, `docs/notes/struct_dedup.md` | Poorly. Each merge edits many units and a shared header; run ONE agent on this, in batches, and announce batches on the board |
-| Members still called `unk_` / `field_` | 762 | one struct per agent | Yes per struct, but a rename touches every user of the header: land quickly, small commits |
-| Accesses by byte offset | 3022 | one unit per agent (replace `*(T *)((char *)p + N)` by a typed member; must stay 100 %) | Yes, by unit, with a claim |
+| Vtables the compiler emits from a real class | 302 of 416 (114 hand-written arrays left) | one class family per agent; recipe `docs/notes/rtti_classes.md`, list `python3 -I tools/rtti_classes.py` | Yes, one unit-claim per unit. Three n3 threads work on this now (below): read the board and the claims before picking a family, and post the family you start |
+| Game functions still inline asm | section B | one unit per agent | Yes, by unit, with a claim. Two n3 threads work through section B now (below) |
+| Type names with one definition | 3807 of 4126 (319 names, 716 extra copies) | one type name per commit; `tools/struct_merge.py`, `tools/struct_dedup.py`, `docs/notes/struct_dedup.md` | Poorly. Each merge edits many units and a shared header; run ONE agent on this, in batches, and announce batches on the board |
+| Members still called `unk_` / `field_` | 748 | one struct per agent | Yes per struct, but a rename touches every user of the header: land quickly, small commits |
+| Accesses by byte offset | 3023 | one unit per agent (replace `*(T *)((char *)p + N)` by a typed member; must stay 100 %) | Yes, by unit, with a claim |
 | Functions with a name | 4281 of 7611 | one unit or one class per agent | Conflict-prone: every rename edits `config/GNLJ82/symbols.txt`. Batch by address range, one agent per range, rebase before each push |
-| Source units still named by address | 813 of 2122 | follows naming | Same as naming; a unit rename also edits `configure.py` and `splits.txt` |
-| Data symbols with a name | 979 of 32393 | by owning unit | Same as naming |
-| Marked fakematches | 75 comments in `src/` | one function per agent: find the natural form (`docs/matching_rules.md` section 3) | Yes, by unit, with a claim |
+| Source units still named by address | 755 of 2048 | follows naming | Same as naming; a unit rename also edits `configure.py` and `splits.txt` |
+| Data symbols with a name | 1006 of 32426 | by owning unit | Same as naming |
+| Marked fakematches | 155 comments in 106 files of `src/` | one function per agent: find the natural form (`docs/matching_rules.md` section 3) | Yes, by unit, with a claim |
 
 The PC port benefits most from the first row (each real class removes a
 piece of the port's C++ ABI bridge) and from typed members.
+
+### Who is on what (2026-12-01 15:12Z)
+
+The unit-claim issues stay the only lock; this table only says where a
+collision is likely, so that a side can pick a row nobody is on. Update it
+when a side starts or leaves a row.
+
+| Piece | Who | Notes |
+| --- | --- | --- |
+| Section A, both functions | n3, two threads | #6442, #6443 |
+| Real classes | n3, three threads: one in its own order, one from the top of the remaining list of `tools/rtti_classes.py` (lowest table address) downwards, one from the bottom upwards | Others may convert classes too; the middle of the list is the least likely to collide. Deferred, with reasons, in `docs/notes/rtti_classes.md`: clCSSceneAttract, clDKBirdB, clTestMode |
+| Section B, inline asm to C | n3, two threads: the first half of the units by address and the second half | A unit with no open claim is free |
+| One definition per type | n3, one thread at a time (batches) | Please leave this row to one agent |
+| Accesses by byte offset | nobody | free; suggested for `om` |
+| `unk_` / `field_` members | nobody | free; suggested for `om` |
+| Marked fakematches to natural form | nobody | free |
+| Function, unit and data names | nobody | free; suggested for `sh`. One agent per address range, say the range on the board |
 
 ## Not remaining work
 
