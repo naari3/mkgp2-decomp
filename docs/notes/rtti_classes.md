@@ -637,7 +637,8 @@ build.
   `Draw` and the constructor match. `Update` and the destructor still read
   the object through their old views (`CharaView`, `DtorView`) and do not:
   `CharaView *self = (CharaView *)this;` moves one `mr r31,r3` below the
-  first load (`Update`) and changes the destructor's registers; using the
+  first load (`Update`), and in the destructor `this` and the delete flag
+  swap registers (target: `this` r28, flag r29; ours the other way round); using the
   cast through a macro instead (`#define self ((CharaView *)this)`) is
   worse. The fix is probably one real member layout instead of the five
   views (`CharaView`, `CharaDrawView`, `DtorView`, `CharaDisplay`,
@@ -692,12 +693,14 @@ Looked at and not done:
 | clFlowChara | `clFlowChara.cpp`, `ui/FrameSelection_Methods.c` | The constructor shares a pool with the other unit: merge first. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
+| clFlowCup | `clFlowCup.c` | The `.rodata` (CupSide table + names, 0x8039B228..0x8039B302) is easy to carve, but the constructor uses its own view `CupFlow` whose fields overlap `clFlowCup`'s differently (slots at 0x20 in 16-byte rows vs `CupSlot` at 0x2C; `pairs[2][4]` vs `CupPair[4]`). Needs one real layout first. |
+| clGameBattle / clGameWorld | `VSMode_FrameUpdate.c` | Patchwork file (three `_pN` parts); the constructor is C on purpose because the C++ form loads the string-pool base at the wrong place. |
+| clDNBress | `DNBress*.cpp` (10 units), `DNBressInit.c` | Same shape as clDNFlash but bigger: hand ABI view of clMapEffectParts, pointer-to-member tables, a `.ctors` initializer that squares radii, and its `.rodata`/`.sdata` sit in neighbouring units. A clDNFlash-style merge, a few hours. |
+| clCSPartsTest family + clCSSceneTest | `misc3d/fn_8016504C.cpp` .. `Scene_801670FC.cpp` (about 12 units) | One deferred TU (class tables and jump tables interleave in `.data`), all C-style views with hand-written destructor chains. Same kind of job as clCSSceneAttract. |
+| coin-mileage family (clCSSceneCoinMilage, clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum) | `anon_8021F088*.cpp` (31 units) | Already real classes, but split into 31 units steered by per-unit defines (`COIN_EXTERNAL_VTABLE_KEY`, `COIN_LINE_DTOR_INLINE`, `COIN_RESCTRL_IMPLICIT_PADDING`, ...). `.data` order (first class table, jump table, the other four) says one deferred TU. Merge is the job. |
 
 Not looked at yet, probably small (clMrrDisp2, clDNFlash, clDNStartCamera and
 clFlowCardCheck, clMiyoshi done since, sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
 `game/FlowScene.h` and clCounterInterface is `FlowFader`: keyless header
 classes used by many units, so removing their dummy keys changes every
-user's object; not a one-unit job), clSea,
-clTestMode (`CardCreate_Page.cpp`), clGameBattle / clGameWorld
-(`VSMode_FrameUpdate.c`), the clCSPartsTest family, the coin-mileage family
-(`anon_8021F088_*`).
+user's object; not a one-unit job), clSea.
