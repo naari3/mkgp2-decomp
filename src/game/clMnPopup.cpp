@@ -1,5 +1,142 @@
-#include "game/MsgPopupTables_rescue.h"
+/*
+ * Message popups (0x80202BCC..0x802043EC): the message tables, clMnPopup and
+ * clMnPopupCoin, the popup service (clMnPopupManager::free/load and the
+ * open/close/update/draw entry points) and clMnTaskManager, the task list
+ * the service owns. One TU built with -inline deferred: the functions are
+ * written highest address first. docs/notes/rtti_classes.md, "clMnPopup".
+ *
+ * FAKEMATCH: tools/data_order.json moves the clMnTaskManager type name in
+ * front of its base's name (.rodata); fn_80203E30 reads through volatile
+ * (see there).
+ */
+#include "game/FlowScene.h"
+#include "game/types/clMnTaskInterface.h"
+#include "game/types/MsgPopupState.h"
+#include <list>
 
+extern "C" {
+extern const float lbl_806DAA98;
+extern const float lbl_806DAA9C;
+extern const float lbl_806DAAA0;
+extern const float lbl_806DAAA4;
+extern const float lbl_806DAAA8;
+extern const float lbl_806DAAAC;
+extern const float lbl_806DAAB0;
+extern const float lbl_806DAAB4;
+extern const float lbl_806DAAB8;
+extern const float lbl_806DAABC;
+extern const float lbl_806DAAC0;
+extern const float lbl_806DAAC4;
+extern const float lbl_806DAAD8;
+extern const float lbl_806DAADC;
+extern const float lbl_806DAAE0;
+extern const float lbl_806DAAE4;
+extern const float lbl_806DAAE8;
+extern const float lbl_806DAAEC;
+extern const float lbl_806DAAF0;
+const char *fn_80202E78(int msg, int line);
+int fn_80202F28(int msg);
+void fn_8011FAFC(ResCtrl *ctrl, int layer);
+#include "game/types/tween_set_order.h"
+void fn_8020A734(FlowFader *fader, int frames, float from, float to);
+void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
+float fn_8020A6CC(FlowFader *fader);
+int fn_8020A788(FlowFader *fader);
+void *fn_801F8E58(void);
+void fn_801F8A34(void *a, TextManager *tm, int layer);
+void fn_801F93D0(TextManager *tm, float sx, float sy);
+void DebugPrintf(const char *fmt, ...);
+void PreloadResource(int id);
+void fn_80120A08(int id);
+extern int lbl_806D19F0;
+extern const int lbl_803C210C[14];
+extern const int lbl_803C20D4[14];
+extern const int lbl_803C1650[30];
+extern unsigned char lbl_80598A60[0x2A];
+}
+
+/* Task list of the popup service (base clYTaskManager<clMnTaskInterface>,
+ * whose functions live in the NamCam TU: fn_801F4D3C / 4DC0 / 4DF0). */
+template <class T> class clYTaskManager {
+public:
+    virtual ~clYTaskManager() {}
+    virtual void Update() = 0;
+    virtual void Draw() = 0;
+    DoublyLinkedList entries;
+    clYTaskManager() {}
+};
+
+class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
+public:
+    clMnTaskManager() {}
+    virtual void Update();
+    virtual void Draw();
+    void Sort();
+    void Kill(unsigned int id);
+};
+
+static inline bool CanUpdate(clMnTaskInterface *t) {
+    if (t->field08 > 0) {
+        return 0;
+    }
+    return t->field0C <= 0;
+}
+
+static inline clMnTaskInterface *TaskFind(clMnTaskManager *list, int id) {
+    return (clMnTaskInterface *)fn_801F4DC0((FlowSceneList *)list, id);
+}
+
+static inline void TaskInsert(clMnTaskManager *list, clMnTaskInterface *task, int mode) {
+    fn_801F4DF0((FlowSceneList *)list, (FlowTask *)task, mode);
+}
+
+/* Message popup window. */
+class clMnPopup : public clMnTaskInterface {
+public:
+    TextManager *texts;
+    int msgId;
+    int layer;
+    int counter;
+    VHolder<FlowFaderI> fade;
+    VHolder<FlowFaderF> scaleX;
+    VHolder<FlowFaderF> scaleY;
+    VHolder<FlowFaderF> scale;
+    ResCtrl *ctrls;
+    int state;
+    float x;
+    float y;
+    int badge;
+    clMnPopup(int msg, int layer_, int id);
+    virtual ~clMnPopup() {
+        delete[] texts;
+        delete[] ctrls;
+    }
+    virtual void Finish();
+    virtual void Update();
+    virtual void Draw();
+    void UpdateBadge();
+};
+
+/* Popup used for message 0x1C (the coin message). */
+class clMnPopupCoin : public clMnPopup {
+public:
+    clMnPopupCoin(int msg, int layer_, int id) : clMnPopup(msg, layer_, id) {}
+    virtual ~clMnPopupCoin();
+    virtual void Update();
+};
+
+extern "C" {
+extern clMnTaskManager *lbl_806D19E0;
+extern int lbl_806D19E4;
+extern clMnTaskManager *lbl_806D19E8;
+extern int lbl_806D19EC;
+}
+
+MsgPopupState lbl_806D0250 = { -1, -1 };
+
+/* ---- anon_80202BCC: a second task list's free/load ---- */
+
+/* ---- message tables ---- */
 /* Message strings and pointer tables share the original read-only pool. */
 extern "C" {
 extern const char lbl_803C0390[];
@@ -1117,18 +1254,518 @@ extern "C" const char *const msgTable_803C24B4[5] = {
     0,
 };
 
-extern "C" const char *fn_80202CC0(int msg, int line) {
+/* ---- clMnPopupCoin ---- */
+
+/* ---- clMnPopup ---- */
+
+struct PopupTextCursor {
+    int dy;
+    int byteOffset;
+    PopupTextCursor() : dy(0), byteOffset(0) {}
+    TextManager *Get(TextManager *texts) const {
+        return (TextManager *)((char *)texts + byteOffset);
+    }
+    void Next() {
+        dy += 30;
+        byteOffset += sizeof(TextManager);
+    }
+};
+
+/* `line` is a local of Update passed by reference: a named local of the
+ * compiled function keeps its own `li 0`, an inline local would be CSEd into
+ * `mr` (regalloc_patterns 67). */
+static inline void LayoutPopupTexts(clMnPopup *popup, float s, int &line) {
+    float ts = s;
+    if (popup->msgId == 4) {
+        ts = s * lbl_806DAAC0;
+    }
+    PopupTextCursor cursor;
+    float ox = lbl_806DAAC4 * s;
+    float base = -40.0f;
+    for (line = 0; line < 4; cursor.Next(), ++line) {
+        float yy = s * (base + (float)cursor.dy);
+        fn_801F93EC(cursor.Get(popup->texts), popup->x + ox, popup->y + yy);
+        fn_801F93D0(cursor.Get(popup->texts), ts, ts);
+    }
+}
+
+/* ---- popup service ---- */
+
+static inline int CloseMsgPopup() {
+    if (lbl_806D19E8 == 0) {
+        return 0;
+    }
+    clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
+    if (t) {
+        clMnPopup *p = dynamic_cast<clMnPopup *>(t);
+        if (p->state < 4) {
+            fn_8020A734(p->scaleX.p, 5, lbl_806DAA9C, lbl_806DAA98);
+            fn_8020A734(p->scaleY.p, 5, lbl_806DAAA4, lbl_806DAAA0);
+            fn_8020A734(p->scale.p, 5, lbl_806DAAAC, lbl_806DAAA8);
+            p->state = 4;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+static inline int CloseMsgPopupQueued() {
+    if (lbl_806D19E8 == 0) {
+        return 0;
+    }
+    FlowTask *f = fn_801F4DC0((FlowSceneList *)lbl_806D19E8, 0);
+    clMnTaskInterface *t = (clMnTaskInterface *)f;
+    if (t) {
+        clMnPopup *p = dynamic_cast<clMnPopup *>(t);
+        if (p->state < 4) {
+            fn_8020A734(p->scaleX.p, 5, lbl_806DAA9C, lbl_806DAA98);
+            fn_8020A734(p->scaleY.p, 5, lbl_806DAAA4, lbl_806DAAA0);
+            fn_8020A734(p->scale.p, 5, lbl_806DAAAC, lbl_806DAAA8);
+            p->state = 4;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
+    if (lbl_806D19E8 == 0) {
+        return 0;
+    }
+    open = 0;
+    if (lbl_806D0250.cur == -1) {
+        open = 1;
+    } else {
+        if (st->pending != -1) {
+            return 0;
+        }
+        st->pending = msg;
+    }
+    if (open) {
+        lbl_806D0250.cur = msg;
+        if (msg == 0x1C) {
+            int layer = lbl_806D19EC;
+            TaskInsert(lbl_806D19E8, new clMnPopupCoin(msg, layer, 0), 0);
+        } else {
+            int layer = lbl_806D19EC;
+            TaskInsert(lbl_806D19E8, new clMnPopup(msg, layer, 0), 0);
+        }
+        FlowTask *f = fn_801F4DC0((FlowSceneList *)lbl_806D19E8, 0);
+        clMnTaskInterface *t = (clMnTaskInterface *)f;
+        if (t) {
+            clMnPopup *p = dynamic_cast<clMnPopup *>(t);
+            p->x = lbl_806DAAE8;
+            p->y = lbl_806DAAF0;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+/* ---- clMnTaskManager ---- */
+
+/* ---- functions, highest address first (-inline deferred) ---- */
+void clMnTaskManager::Kill(unsigned int id) {
+    ListIter it;
+    it.node = entries.first;
+    while (it.node != entries.End()) {
+        FlowTask *t = it.node->task;
+        if (id == (unsigned int)t->id) {
+            t->field0C = 1;
+        }
+        it.node = it.node->next;
+    }
+}
+
+void clMnTaskManager::Update() {
+    Sort();
+    ListIter it;
+    it.node = entries.End()->next;
+    while (it.node != entries.End()) {
+        clMnTaskInterface *t = (clMnTaskInterface *)it.node->task;
+        if (CanUpdate(t)) {
+            t->Update();
+        }
+        it.node = it.node->next;
+    }
+}
+
+/* The manager seen with its real container (the other members still use the
+ * hand-written DoublyLinkedList layout of FlowScene.h). */
+struct ListView {
+    void *vptr;
+    std::list<clMnTaskInterface *> entries;
+};
+
+/* The list is a std::list<clMnTaskInterface *> (docs/notes/msl_cpp.md):
+ * `it = erase(it)` converts the list<void const *> iterator back, which
+ * gives the two stack copies no hand-written list reproduced. */
+void clMnTaskManager::Draw() {
+    ListView *self = (ListView *)this;
+    std::list<clMnTaskInterface *>::iterator it = self->entries.begin();
+    while (it != self->entries.end()) {
+        clMnTaskInterface *t = *it;
+        bool run;
+        if (t->field08 > 0) {
+            run = 0;
+            t->field08--;
+        } else {
+            if (t->field0C == 1) {
+                t->field0C = 2;
+            }
+            run = t->field0C <= 0;
+        }
+        if (run) {
+            t->Draw();
+        }
+        if (t->field0C >= 2) {
+            t->Finish();
+            it = self->entries.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
+void clMnTaskManager::Sort() {
+    ListIter a;
+    a.node = entries.first;
+    ListIter last;
+    last.node = entries.last;
+    while (a.node != last.node) {
+        ListIter b;
+        b.node = a.node->next;
+        while (b.node != entries.End()) {
+            FlowTask *ta;
+            FlowTask *tb;
+            tb = b.node->task;
+            ta = a.node->task;
+            if ((unsigned int)ta->id > (unsigned int)tb->id) {
+                a.node->task = tb;
+                b.node->task = ta;
+            }
+            b.node = b.node->next;
+        }
+        a.node = a.node->next;
+    }
+}
+
+/* clMnPopupManager::load() */
+extern "C" void fn_80204130(int layer) {
+    DebugPrintf("clMnPopupManager::load()\n");
+    if (lbl_806D19E8 == 0) {
+        lbl_806D19E8 = new clMnTaskManager;
+    }
+    lbl_806D19EC = layer;
+    PreloadResource(0x72F);
+    PreloadResource(0x731);
+}
+
+/* clMnPopupManager::free() */
+extern "C" void fn_802040B0(void) {
+    lbl_806D0250.cur = -1;
+    lbl_806D0250.pending = -1;
+    if (lbl_806D19E8) {
+        delete lbl_806D19E8;
+        lbl_806D19E8 = 0;
+    }
+    lbl_806D19EC = 0;
+    fn_80120A08(0x72F);
+    fn_80120A08(0x731);
+    DebugPrintf("clMnPopupManager::free()\n");
+}
+
+extern "C" int fn_80203F5C(int msg) {
+    if (lbl_806D19E8 == 0) {
+        return 0;
+    }
+    bool open = 0;
+    if (lbl_806D0250.cur == -1) {
+        open = 1;
+    } else if (lbl_806D0250.pending == -1) {
+        lbl_806D0250.pending = msg;
+    } else {
+        return 0;
+    }
+    if (open) {
+        lbl_806D0250.cur = msg;
+        if (msg == 0x1C) {
+            int layer = lbl_806D19EC;
+            TaskInsert(lbl_806D19E8, new clMnPopupCoin(msg, layer, 0), 0);
+        } else {
+            int layer = lbl_806D19EC;
+            TaskInsert(lbl_806D19E8, new clMnPopup(msg, layer, 0), 0);
+        }
+        clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
+        if (t) {
+            clMnPopup *p = dynamic_cast<clMnPopup *>(t);
+            p->x = lbl_806DAAE8;
+            p->y = lbl_806DAAF0;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+extern "C" int fn_80203EA0(void) {
+    return CloseMsgPopup();
+}
+
+extern "C" int fn_80203E4C(void) {
+    if (lbl_806D19E8 == 0) {
+        return 0;
+    }
+    clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
+    if (t) {
+        t->field0C = 1;
+        return 1;
+    }
+    return 0;
+}
+
+/* fakematch: a volatile read keeps the early `li -1; blr` exit apart (the
+ * old unit used `#pragma peephole off`, which -inline deferred does not
+ * honour per function). natural: if (!list) return -1; return
+ * lbl_806D0250.cur; */
+extern "C" int fn_80203E30(void) {
+    if (lbl_806D19E8 == 0) {
+        return -1;
+    }
+    return *(volatile int *)&lbl_806D0250.cur;
+}
+
+/* fakematch (permuter): keeping the pending queue pointer and the open flag
+ * in the caller gives r6 for the base, r4 for pending and r5 for the flag.
+ * natural: read the queue by name and keep the flag in the open helper.
+ * The two queued helpers call fn_801F4DC0 directly (not through TaskFind):
+ * through the inline the result is copied (`mr. r0,r3` instead of
+ * `cmplwi r3,0`) in this function. opt_propagation is honoured per
+ * function under -inline deferred (peephole is not, see fn_80203E30). */
+#pragma push
+#pragma opt_propagation off
+extern "C" void fn_80203C24(void) {
+    clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
+    if (t == 0) {
+        lbl_806D0250.cur = -1;
+    }
+    bool open;
+    MsgPopupState *st = &lbl_806D0250;
+    if (st->pending != -1) {
+        if (t) {
+            CloseMsgPopupQueued();
+        } else {
+            long req = st->pending;
+            st->pending = -1;
+            OpenMsgPopupQueued(req, st, open);
+        }
+    }
+    if (lbl_806D19E8) {
+        lbl_806D19E8->Update();
+    }
+}
+#pragma pop
+
+extern "C" void fn_80203BEC(void) {
+    if (lbl_806D19E8) {
+        lbl_806D19E8->Draw();
+    }
+}
+
+clMnPopup::clMnPopup(int msg, int layer_, int id)
+    : clMnTaskInterface(id), msgId(msg), layer(layer_), counter(0), fade(new FlowFaderI),
+      scaleX(new FlowFaderF(lbl_806DAADC)), scaleY(new FlowFaderF(lbl_806DAADC)),
+      scale(new FlowFaderF(lbl_806DAADC)), state(0), x(lbl_806DAADC), y(lbl_806DAADC),
+      badge(fn_80202F28(msg)) {
+    int i;
+    fn_8020A7CC(fade.p, 0, 0x7F, 0xA);
+    fn_8020A734(scaleX.p, 0xA, lbl_806DAAA8, lbl_806DAA98);
+    fn_8020A734(scaleY.p, 0xA, lbl_806DAAB4, lbl_806DAAA0);
+    fn_8020A734(scale.p, 0xA, lbl_806DAAB8, lbl_806DAAA8);
+    ctrls = new ResCtrl[4];
+    ctrls[0].mode = 2;
+    ctrls[0].SetSize(lbl_806DAAE0, lbl_806DAAE4);
+    ctrls[0].Show(lbl_806DAAE8, lbl_806DAAEC, lbl_806DAAAC);
+    ctrls[1].resId = 0x72F;
+    ctrls[2].resId = 0x731;
+    texts = new TextManager[4];
+    for (i = 0; i < 4; i++) {
+        texts[i].visible = 1;
+        TexMgr_SetTexture(&texts[i], fn_80202E78(msg, i));
+    }
+}
+
+void clMnPopup::Finish() {
+    delete this;
+}
+
+void clMnPopup::UpdateBadge() {
+    ResCtrl unused;
+    float s = fn_8020A6CC(scale.p);
+    int b = badge;
+    if (msgId != 0x18) {
+        if (b != 0) {
+            ctrls[3].resId = b;
+            ctrls[3].SetScale(s);
+            ctrls[3].Show(lbl_806DAAD8 * s + x, y, lbl_806DAAAC);
+        }
+    } else {
+        int res;
+        int c = counter;
+        if (c >= 0 && c < 12) {
+            res = 0x748;
+        } else if (c >= 12 && c < 24) {
+            res = 0x749;
+        } else if (c >= 24 && c < 36) {
+            res = 0x74A;
+        } else if (c >= 36 && c < 48) {
+            res = 0x74B;
+        } else {
+            res = 0x749;
+        }
+        ctrls[3].resId = res;
+        ctrls[3].SetScale(s);
+        ctrls[3].Show(lbl_806DAAD8 * s + x, y, lbl_806DAAAC);
+        counter++;
+        if (counter >= 60) {
+            counter = 0;
+        }
+    }
+}
+
+void clMnPopup::Update() {
+    int line;
+    switch (state) {
+    case 0:
+        state = 1;
+        break;
+    case 1:
+        if (fade.p->Done()) {
+            state = 2;
+        }
+        break;
+    case 2:
+        if (scaleX.p->Done()) {
+            if (lbl_806DAA98 == fn_8020A6CC(scaleX.p)) {
+                fn_8020A734(scaleX.p, 5, lbl_806DAA98, lbl_806DAA9C);
+                fn_8020A734(scaleY.p, 5, lbl_806DAAA0, lbl_806DAAA4);
+                fn_8020A734(scale.p, 5, lbl_806DAAA8, lbl_806DAAAC);
+            } else {
+                state = 3;
+            }
+        }
+        break;
+    case 3:
+        break;
+    case 4:
+        if (scaleX.p->Done()) {
+            if (lbl_806DAA98 == fn_8020A6CC(scaleX.p)) {
+                fn_8020A734(scaleX.p, 0xA, lbl_806DAA98, lbl_806DAAB0);
+                fn_8020A734(scaleY.p, 0xA, lbl_806DAAA0, lbl_806DAAB4);
+                fn_8020A734(scale.p, 0xA, lbl_806DAAA8, lbl_806DAAB8);
+            } else {
+                fn_8020A7CC(fade.p, 0x7F, 0, 0xA);
+                state = 5;
+            }
+        }
+        break;
+    case 5:
+        if (fade.p->Done()) {
+            state = 6;
+        }
+        break;
+    case 6:
+        field0C = 1;
+        state = -1;
+        break;
+    }
+    float s;
+    float sx = fn_8020A6CC(scaleX.p);
+    float sy = fn_8020A6CC(scaleY.p);
+    s = fn_8020A6CC(scale.p);
+    ResCtrl unused;
+    ctrls[0].SetColor(fn_8020A788(fade.p));
+    float off = lbl_806DAABC * s;
+    ctrls[1].SetScaleXY(sx, sy);
+    {
+        float px = x + off;
+        float py = y + off;
+        ctrls[1].Show(px, py, lbl_806DAAAC);
+    }
+    ctrls[2].SetScale(s);
+    {
+        float px = x;
+        float py = y;
+        ctrls[2].Show(px, py, lbl_806DAAAC);
+    }
+    UpdateBadge();
+    LayoutPopupTexts(this, s, line);
+    fade.p->Step();
+    scaleX.p->Step();
+    scaleY.p->Step();
+    scale.p->Step();
+}
+
+void clMnPopup::Draw() {
+    if (state < 6) {
+        int msg = msgId;
+        if (msg != 0 && msg != 1) {
+            fn_8011FAFC(&ctrls[0], layer);
+        }
+        if (state < 5) {
+            int i;
+            fn_8011FAFC(&ctrls[1], layer);
+            fn_8011FAFC(&ctrls[2], layer);
+            if (badge != 0) {
+                fn_8011FAFC(&ctrls[3], layer);
+            }
+            for (i = 0; i < 4; i++) {
+                fn_801F8A34(fn_801F8E58(), &texts[i], layer);
+            }
+        }
+    }
+}
+
+void clMnPopupCoin::Update() {
+    TexMgr_SetTexture(&texts[1], fn_80202E78(msgId + (lbl_80598A60[0x27] != 0), 1), lbl_806D19F0);
+    clMnPopup::Update();
+}
+
+clMnPopupCoin::~clMnPopupCoin() {
+}
+
+extern "C" int fn_80202F28(int msg) {
+    if (msg <= -1 || msg >= 30) {
+        return 0;
+    }
+    return lbl_803C1650[msg];
+}
+
+extern "C" const char *fn_80202E78(int msg, int line) {
     int checkedLine = line;
-    if (line > 1 || line < 0) {
+    if (line > 3 || line < 0) {
         checkedLine = 0;
     }
-    if (msg <= -1 || msg >= 14) {
+    if (msg <= -1 || msg >= 30) {
         return msgTable_803C24B4[checkedLine];
     }
     if (isJapanese() == 0) {
-        return msgTable_803C22D0[msg][checkedLine];
+        return ((const char *const (*)[4])msgTable_803C1A30)[msg][checkedLine];
     }
-    return msgTable_803C2444[msg][checkedLine];
+    return ((const char *const (*)[4])msgTable_803C1EF4)[msg][checkedLine];
+}
+
+extern "C" int fn_80202E4C(int msg) {
+    if (msg <= -1 || msg >= 14) {
+        return 0x734;
+    }
+    return lbl_803C20D4[msg];
+}
+
+extern "C" int fn_80202E20(int msg) {
+    if (msg <= -1 || msg >= 14) {
+        return 0x734;
+    }
+    return lbl_803C210C[msg];
 }
 
 extern "C" const char *fn_80202D70(int msg, int line) {
@@ -1145,30 +1782,37 @@ extern "C" const char *fn_80202D70(int msg, int line) {
     return msgTable_803C2390[msg][checkedLine];
 }
 
-extern "C" int fn_80202E20(int msg) {
-    if (msg <= -1 || msg >= 14) {
-        return 0x734;
-    }
-    return lbl_803C210C[msg];
-}
-
-extern "C" int fn_80202E4C(int msg) {
-    if (msg <= -1 || msg >= 14) {
-        return 0x734;
-    }
-    return lbl_803C20D4[msg];
-}
-
-extern "C" const char *fn_80202E78(int msg, int line) {
+extern "C" const char *fn_80202CC0(int msg, int line) {
     int checkedLine = line;
-    if (line > 3 || line < 0) {
+    if (line > 1 || line < 0) {
         checkedLine = 0;
     }
-    if (msg <= -1 || msg >= 30) {
+    if (msg <= -1 || msg >= 14) {
         return msgTable_803C24B4[checkedLine];
     }
     if (isJapanese() == 0) {
-        return ((const char *const (*)[4])msgTable_803C1A30)[msg][checkedLine];
+        return msgTable_803C22D0[msg][checkedLine];
     }
-    return ((const char *const (*)[4])msgTable_803C1EF4)[msg][checkedLine];
+    return msgTable_803C2444[msg][checkedLine];
+}
+
+extern "C" void fn_80202C34(int layer) {
+    if (lbl_806D19E0 == 0) {
+        lbl_806D19E0 = new clMnTaskManager;
+    }
+    lbl_806D19E4 = layer;
+    PreloadResource(0x867);
+    PreloadResource(0x868);
+    PreloadResource(0x8A9);
+}
+
+extern "C" void fn_80202BCC(void) {
+    if (lbl_806D19E0) {
+        delete lbl_806D19E0;
+        lbl_806D19E0 = 0;
+    }
+    lbl_806D19E4 = 0;
+    fn_80120A08(0x867);
+    fn_80120A08(0x868);
+    fn_80120A08(0x8A9);
 }

@@ -1,4 +1,7 @@
 {
+  "src/game/clMnPopup.cpp": {
+    ".rodata": ["lbl_803C2528", "lbl_803C2548", "lbl_803C2558"]
+  },
   "src/game/CarBodyDamage.cpp": {
     ".data": [
       "data_803F7690_data_803F76B8",

@@ -1967,24 +1967,6 @@
     "dtor_80082960",
     "__dt__10FlowFaderIFv"
   ],
-  "src/game/anon_8020314C.cpp": [
-    "fn_8020314C"
-  ],
-  "src/game/anon_8020314C_mid.cpp": [
-    "fn_802035F0",
-    "fn_8020374C",
-    "fn_80203784",
-    "fn_802038FC",
-    "fn_80203BEC",
-    "dtor_80082960",
-    "__dt__10FlowFaderIFv",
-    "__dt__10FlowFaderFFv",
-    "dtor_801F4A80",
-    "dtor_801F2724"
-  ],
-  "src/game/anon_8020314C_tail.cpp": [
-    "fn_80203E4C"
-  ],
   "src/game/FaceEffect.cpp": [
     "fn_802306B8",
     "fn_80230ED8",
@@ -2165,13 +2147,6 @@
     "fn_80205B6C",
     "__dt__10FlowFaderIFv",
     "__dt__10FlowFaderFFv"
-  ],
-  "src/game/anon_80202BCC_m2.cpp": [
-    "fn_80202F54",
-    "fn_802030DC",
-    "fn_801F26C8",
-    "TweenInterp_Dtor",
-    "dtor_80082960"
   ],
   "src/game/anon_80208E30.cpp": [
     "fn_80208E30",

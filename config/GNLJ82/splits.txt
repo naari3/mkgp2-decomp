@@ -8924,88 +8924,22 @@ game/anon_80202148.cpp:
 	.data       start:0x804EC338 end:0x804EC370
 	.sdata      start:0x806D0238 end:0x806D0250
 
-game/autodata/sdata_806D0250.c:
+game/clMnPopup.cpp:
+	extab       start:0x80018974 end:0x80018C04
+	extabindex  start:0x80029744 end:0x8002984C
+	.text       start:0x80202BCC end:0x802043EC
+	.rodata     start:0x803C0390 end:0x803C257C
+	.data       start:0x804EC370 end:0x804EC418
 	.sdata      start:0x806D0250 end:0x806D0288
-
-game/autodata/data_804EC370.c:
-	.data       start:0x804EC370 end:0x804EC3C4
-
-game/anon_80202BCC.cpp:
-	extab       start:0x80018974 end:0x80018994
-	extabindex  start:0x80029744 end:0x8002975C
-	.text       start:0x80202BCC end:0x80202CC0
-
-game/anon_80202BCC_nm1.cpp:
-	extab       start:0x80018994 end:0x800189AC
-	extabindex  start:0x8002975C end:0x80029780
-	.text       start:0x80202CC0 end:0x80202F28
-	.rodata     start:0x803C0390 end:0x803C24C8
-
-game/autodata/rodata_803C24C8.c:
-	.rodata     start:0x803C24C8 end:0x803C257C
-
-game/anon_80202BCC_m2.cpp:
-	extab       start:0x800189AC end:0x80018A24
-	extabindex  start:0x80029780 end:0x80029798
-	.text       start:0x80202F28 end:0x8020314C
-
-game/anon_8020314C.cpp:
-	extab       start:0x80018A24 end:0x80018A2C
-	extabindex  start:0x80029798 end:0x800297A4
-	.text       start:0x8020314C end:0x80203224
-
-game/anon_8020314C_nm1.cpp:
-	extab       start:0x80018A2C end:0x80018A44
-	extabindex  start:0x800297A4 end:0x800297B0
-	.text       start:0x80203224 end:0x802035F0
-	.data       start:0x804EC3C4 end:0x804EC3E0
 	.sdata2     start:0x806DAAC8 end:0x806DAAD8
 
 game/autodata/sdata2_806DAAD8.c:
 	.sdata2     start:0x806DAAD8 end:0x806DAD68
 
-game/autodata/data_804EC3E0.c:
-	.data       start:0x804EC3E0 end:0x804EC418
-
-game/anon_8020314C_mid.cpp:
-	extab       start:0x80018A44 end:0x80018B74
-	extabindex  start:0x800297B0 end:0x800297EC
-	.text       start:0x802035F0 end:0x80203C24
-
-game/anon_8020314C_nm2.cpp:
-	extab       start:0x80018B74 end:0x80018B9C
-	extabindex  start:0x800297EC end:0x800297F8
-	.text       start:0x80203C24 end:0x80203E30
-
-game/anon_8020314C_tail.cpp:
-	extab       start:0x80018B9C end:0x80018BA4
-	extabindex  start:0x800297F8 end:0x80029804
-	.text       start:0x80203E30 end:0x80203EA0
-
-game/anon_80203EA0.cpp:
-	extab       start:0x80018BA4 end:0x80018BAC
-	extabindex  start:0x80029804 end:0x80029810
-	.text       start:0x80203EA0 end:0x80203F5C
-
-game/anon_80203EA0_nm1.cpp:
-	extab       start:0x80018BAC end:0x80018BD4
-	extabindex  start:0x80029810 end:0x8002981C
-	.text       start:0x80203F5C end:0x802040B0
-
-game/anon_80203EA0_m1.cpp:
-	extab       start:0x80018BD4 end:0x80018BF4
-	extabindex  start:0x8002981C end:0x80029834
-	.text       start:0x802040B0 end:0x80204218
-
-game/anon_80203EA0_nm2.cpp:
-	extab       start:0x80018BF4 end:0x80018BFC
-	extabindex  start:0x80029834 end:0x80029840
-	.text       start:0x80204218 end:0x80204324
-
 game/anon_80203EA0_m2.cpp:
-	extab       start:0x80018BFC end:0x80018C0C
-	extabindex  start:0x80029840 end:0x80029858
-	.text       start:0x80204324 end:0x80204474
+	extab       start:0x80018C04 end:0x80018C0C
+	extabindex  start:0x8002984C end:0x80029858
+	.text       start:0x802043EC end:0x80204474
 	.rodata     start:0x803C257C end:0x803C25A8
 	.data       start:0x804EC418 end:0x804EC440
 	.sdata      start:0x806D0288 end:0x806D0298

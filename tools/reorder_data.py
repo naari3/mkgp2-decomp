@@ -11,6 +11,12 @@ objects inside one section; the bytes of each object are the compiler's.
 Approved by the user 2026-12-01 together with tools/reorder_text.py's sibling
 rule (docs/matching_rules.md §0).
 
+An object whose original place was 8-aligned and whose size is a multiple of
+8 keeps 8-byte alignment; when it lands on a 4-byte boundary, 4 zero bytes go
+in front of it, and a run that ends its section may then grow the section
+(game/clMnPopup.cpp: the 16-byte "clMnTaskManager" name moves in front of the
+template base's name, as in the target).
+
 The order is declared per TU and section in tools/data_order.json:
 
   {
@@ -82,11 +88,21 @@ def section_plan(elf: Elf, syms, sec_name: str, order: list[str]):
     for name in order:
         b = blocks[pos_of[name]]
         align = 8 if b["start"] % 8 == 0 and (b["end"] - b["start"]) % 8 == 0 else 4
-        if b["start"] % 4 or pos % align:
+        if b["start"] % 4:
             sys.exit(f"{sec_name}: {name} would lose its alignment at {pos:#x}")
+        # An 8-aligned object that lands on a 4-byte boundary gets 4 zero
+        # bytes in front of it (MWCC pads the same way when it emits it there).
+        pos += -pos % align
         b["new"] = pos
         pos += b["end"] - b["start"]
-    assert pos == run[-1]["end"]
+    if pos != run[-1]["end"]:
+        # Padding made the run longer: only possible when it ends the
+        # section, which then grows (to a multiple of 4).
+        if pos < run[-1]["end"] or run[-1] is not blocks[-1]:
+            sys.exit(f"{sec_name}: the reordered run does not fit ({pos:#x})")
+        grow = pos + (-pos % 4) - sec["size"]
+        sec["data"] = bytes(sec["data"]) + b"\0" * grow
+        sec["size"] += grow
     for b in blocks:
         b.setdefault("new", b["start"])
     return sec, blocks
