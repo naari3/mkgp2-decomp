@@ -696,8 +696,10 @@
       "__dt__11ScopedTimerFv"
     ]
   },
-  "src/game/FlowCardCheck_nm2.cpp": {
+  "src/game/FlowCardCheck.cpp": {
     "extab": [
+      "fn_80232884",
+      "fn_80232924",
       "dtor_802379A0",
       "fn_80232E64",
       "fn_80232F9C",
@@ -730,6 +732,8 @@
       "dtor_80082960"
     ],
     "extabindex": [
+      "fn_80232884",
+      "fn_80232924",
       "fn_80232E64",
       "fn_80232F9C",
       "fn_802331B0",

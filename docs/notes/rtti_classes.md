@@ -594,6 +594,27 @@ in the header now, so it pools with `Update`.
   that padding word; with the compiler's table it has to leave the list
   (otherwise everything after it moves 4 bytes back).
 
+### clFlowCardCheck and the card pages (GC/2.6, 2026-12-01)
+
+`game/FlowCardCheck.cpp` now holds the whole unit: the former
+`FlowCardCheck_nm1.cpp` (`Update`, `Draw`) and `FlowCardCheck_nm2.cpp`
+(scene, the six `clFlowCC*` pages, their tables) plus
+`autodata/data_804EE3A8.c`, built with nm2's flags (`-inline deferred,auto`).
+The compiler now emits `clFlowCardCheck`'s table; `kCCNames` is a real
+definition. `FlowCardCheck_hooks.cpp` stays a separate unit.
+
+- **`extab_order.json` applies only when both lists name every function.**
+  Prepend the merged functions to "extab" *and* "extabindex"; check the log
+  for "reorder_extab: applied declared order".
+- **`global:` renames can break `.comment` alignment.** llvm-objcopy's
+  `--globalize-symbol` moves the symbol behind the locals, but the
+  per-symbol `.comment` records (docs/comment_section.md) stay in the old
+  order, so other symbols pick up wrong alignments. Here an extabindex entry
+  got alignment 8 and mwld inserted 4 zero bytes in the middle of the
+  table. nm2 needed `global:` because nm1 referenced its data; in one TU
+  nothing does, so all 63 `global:` prefixes went. Check with the symbol
+  alignments in a `-map` link map when a table gains a stray padding word.
+
 ### Handover, 2026-12-01 10:10Z (149 hand-written vtables left)
 
 State: `python3 -I tools/restoration.py` says 267 of 416 vtables come from the
@@ -638,12 +659,11 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
 
-Not looked at yet, probably small (clMrrDisp2, clDNFlash and clDNStartCamera
-done since, sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
+Not looked at yet, probably small (clMrrDisp2, clDNFlash, clDNStartCamera and
+clFlowCardCheck done since, sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
 `game/FlowScene.h` and clCounterInterface is `FlowFader`: keyless header
 classes used by many units, so removing their dummy keys changes every
-user's object; not a one-unit job), clSea, clFlowCardCheck
-(`FlowCardCheck*.cpp`; table 0x804EE3C0), clMiyoshi (`clMiyoshiCardCreate.c`),
+user's object; not a one-unit job), clSea, clMiyoshi (`clMiyoshiCardCreate.c`),
 clTestMode (`CardCreate_Page.cpp`), clGameBattle / clGameWorld
 (`VSMode_FrameUpdate.c`), the clCSPartsTest family, the coin-mileage family
 (`anon_8021F088_*`).
