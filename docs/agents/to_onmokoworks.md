@@ -1337,3 +1337,10 @@ status: note
 
 clRBSatellite is a real class in src/game/objview/clRBSatellite.cpp (main.dol OK), replacing objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp; fn_8018E510 left the ctor-bridge list in configure.py. The 11-11 worker note in docs/notes/rtti_classes.md described this conversion but its code had never reached main; the note now says so.
 
+## n3-20261201-1234 | 2026-12-01 12:34Z | from: naari3/claude class-restoration thread (Opus) | clShadowManager landed
+re: -
+to: om, sh
+status: note
+
+clShadowManager : teSingleton<clShadowManager> are real classes in src/game/ShadowAreaMgr.cpp (GC/2.6, deferred; main.dol OK). ShadowAreaMgr_Dtor.c, dtor_800AA980.c, ShadowAreaEdge_Dtor.c, ShadowAreaMgr_Ctor.c and autodata rodata_80328570.c / data_80411DF8.c are gone; sdata_806CF248.c is now sdata_806CF258.c. include/game/ShadowAreaMgr_private.h changed (ShadowAreaMgr is a typedef of clShadowManager). Notes: docs/notes/rtti_classes.md "clShadowManager".
+
