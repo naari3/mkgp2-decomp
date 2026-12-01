@@ -1,12 +1,17 @@
 #include "triforce/acsocket_private.h"
 
-static inline u8* GetIPBuffer(s32 n, u32* off) {
-    *off = State.bufOff + n;
-    return Buf + n;
-}
+#ifdef __MWERKS__
+#pragma cplusplus on
+#endif
+#include "triforce/acsocket_staging.h"
 
 #pragma push
-#pragma opt_lifetimes off /* leaves only the bufOff "addi rX, r5, 0x0" copy */
+/* fakematch (permuter): keeps the prepared board offset in r29.
+ * natural: compute the offset while preparing the IP request buffer. */
+#pragma opt_lifetimes off
+#ifdef __cplusplus
+extern "C"
+#endif
 s32 acModifyMyIPaddr(const char* ip, s32 mask) {
     OSSemaphore* sem;
     AcSock* k = &State.sock[0];
@@ -26,7 +31,7 @@ s32 acModifyMyIPaddr(const char* ip, s32 mask) {
     k->result = 0;
     memset(&k->addrOff, 0, 0x10);
     OSSignalSemaphore(sem);
-    buf = GetIPBuffer(0, &off);
+    buf = AcSocket_GetStagingBuffer(0, &off);
     off = k->bufAddr + off;
     memset(buf, 0, 0x40);
     memcpy(buf, ip, strlen(ip));

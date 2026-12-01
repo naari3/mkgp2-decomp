@@ -3267,3 +3267,16 @@ relative to the integer arguments. The screen and character IDs occupy opposite
 nibbles of one byte. Expressing one access through a pointer-sized integer keeps
 the frontend from hoisting the shared load across the conditional. The backend
 then emits one byte load for both IDs at the original position.
+
+## 104. A local data member pointer retains a zero byte displacement (GC/1.3.2)
+
+In `triforce/acsocket_nm2.c`, the target computes the media-board address
+with `lwz r5,16(r26); addi r29,r5,0; add r29,r0,r29`. The middle word has
+no relocation. An ordinary zero offset folds into the last add, even with a
+named pointer to the first field. CodeWarrior represents a non-null data
+member pointer as the member's byte offset plus one. Assigning the IP
+field to a local data member pointer inside the staging inline keeps the
+adjustment through instruction selection. Naming the member directly in
+the address expression folds it away. The host implementation uses
+`offsetof` and unsigned address arithmetic for the same board layout.
+The original source spelling is unknown.
