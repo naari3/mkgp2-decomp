@@ -1,4 +1,8 @@
 {
+  "src/game/clFloatCntSchedule.cpp": {
+    "extab": ["fn_801FE8B8", "fn_801FE970", "TweenInterp_Dtor", "fn_801FEA28", "__ct__13ScheduleOwnerFiffb", "dtor_801FEAB8", "dtor_801FEB48", "dtor_801FEA70"],
+    "extabindex": ["fn_801FE8B8", "fn_801FE970", "TweenInterp_Dtor", "fn_801FEA28", "dtor_801FEA70", "__ct__13ScheduleOwnerFiffb", "dtor_801FEAB8", "dtor_801FEB48"]
+  },
   "src/game/DbgMenu.cpp": {
     "extab": [
       "DbgMenu_Dtor",
@@ -545,18 +549,6 @@
       "fn_80179D58",
       "fn_80179DDC",
       "fn_80179F60"
-    ]
-  },
-  "src/game/dtor_801FEA70.c": {
-    "extab": [
-      "dtor_801FEAB8",
-      "dtor_801FEB48",
-      "dtor_801FEA70"
-    ],
-    "extabindex": [
-      "dtor_801FEAB8",
-      "dtor_801FEB48",
-      "dtor_801FEA70"
     ]
   },
   "src/game/ShadowBillboard.c": {

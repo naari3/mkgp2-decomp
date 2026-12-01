@@ -1,4 +1,9 @@
 {
+  "src/game/clFloatCntSchedule.cpp": {
+    ".data": ["lbl_804EC1C8", "lbl_804EC1DC", "lbl_804EC1E8", "lbl_804EC1F4"],
+    ".rodata": ["lbl_803BFFD8", "lbl_803BFFF0", "lbl_803C0008"],
+    ".sdata": ["lbl_806D01C8", "lbl_806D01D0", "lbl_806D01D8"]
+  },
   "src/game/clYokome.cpp": {
     ".rodata": ["lbl_803C2D90", "lbl_803C2D9C", "rodata_803C2DA8", "lbl_803C2DE8", "lbl_803C2E04", "lbl_803C2E20", "lbl_803C2E34"]
   },

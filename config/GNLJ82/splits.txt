@@ -8667,24 +8667,16 @@ game/anon_801FE3BC.cpp:
 	.data       start:0x804EC1A0 end:0x804EC1C8
 	.sdata      start:0x806D01B8 end:0x806D01C8
 
-game/autodata/sdata_806D01C8.c:
+game/clFloatCntSchedule.cpp:
+	extab       start:0x80017D98 end:0x80017E48
+	extabindex  start:0x8002948C end:0x800294D4
+	.text       start:0x801FE8B8 end:0x801FEBD8
+	.rodata     start:0x803BFFD8 end:0x803C0020
+	.data       start:0x804EC1C8 end:0x804EC200
 	.sdata      start:0x806D01C8 end:0x806D01E0
 
-game/autodata/data_804EC1C8.c:
-	.data       start:0x804EC1C8 end:0x804EC200
-
-game/autodata/rodata_803BFFD8.c:
-	.rodata     start:0x803BFFD8 end:0x803C0238
-
-game/anon_801FE8B8.cpp:
-	extab       start:0x80017D98 end:0x80017DF0
-	extabindex  start:0x8002948C end:0x800294B0
-	.text       start:0x801FE8B8 end:0x801FEA70
-
-game/dtor_801FEA70.c:
-	extab       start:0x80017DF0 end:0x80017E48
-	extabindex  start:0x800294B0 end:0x800294D4
-	.text       start:0x801FEA70 end:0x801FEBD8
+game/autodata/rodata_803C0020.c:
+	.rodata     start:0x803C0020 end:0x803C0238
 
 game/anon_801FEBD8.cpp:
 	extab       start:0x80017E48 end:0x800187E4

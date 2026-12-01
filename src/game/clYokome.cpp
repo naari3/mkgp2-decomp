@@ -181,15 +181,15 @@ extern "C" unsigned int fn_8020A900(unsigned int value, int pos) {
     return digit;
 }
 
-void FadeKey::Append(int dur, float to) {
-    FadeKey *tail = this;
-    FadeKey *n = next.p;
+void clFloatCntSchedule::Append(int dur, float to) {
+    clFloatCntSchedule *tail = this;
+    clFloatCntSchedule *n = next.p;
     while (n != 0) {
         tail = n;
         n = n->next.p;
     }
     float from = tail->to;
-    tail->next.Reset(new FadeKey(dur, from, to));
+    tail->next.Reset(new clFloatCntSchedule(dur, from, to));
 }
 
 void TweenI::Set(int f, int t, short d) {
@@ -242,7 +242,7 @@ extern "C" float fn_8020A6CC(const FlowFaderF *__restrict self) {
     return value;
 }
 
-clFloatCntScheduler::clFloatCntScheduler(FadeKey *h, bool l)
+clFloatCntScheduler::clFloatCntScheduler(clFloatCntSchedule *h, bool l)
     : clCntSchedulerInterface(l), head(h), cur(head), tween(new Tween(lbl_806DABE8)) {
     Load();
 }
