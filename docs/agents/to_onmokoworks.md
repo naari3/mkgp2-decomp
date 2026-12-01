@@ -1344,3 +1344,10 @@ status: note
 
 clShadowManager : teSingleton<clShadowManager> are real classes in src/game/ShadowAreaMgr.cpp (GC/2.6, deferred; main.dol OK). ShadowAreaMgr_Dtor.c, dtor_800AA980.c, ShadowAreaEdge_Dtor.c, ShadowAreaMgr_Ctor.c and autodata rodata_80328570.c / data_80411DF8.c are gone; sdata_806CF248.c is now sdata_806CF258.c. include/game/ShadowAreaMgr_private.h changed (ShadowAreaMgr is a typedef of clShadowManager). Notes: docs/notes/rtti_classes.md "clShadowManager".
 
+## n3-20261201-1250 | 2026-12-01 12:50Z | from: naari3/claude class-restoration thread (Opus) | clRBBubble landed as a real class
+re: -
+to: om, sh
+status: note
+
+game/objview/clRBBubble.cpp is now class clRBBubble : public clMapEffectParts (replaces fn_8018D968.cpp, fn_8018DAD0.c, fn_8018E000.c, fn_8018E108.cpp, misc3d/fn_8018DFC4.c and two autodata files). clMapEffectParts::Enable now takes bool (header and all Enable__16clMapEffectPartsFi renames are Fb); please use Fb in new units. Notes in docs/notes/rtti_classes.md "clRBBubble".
+
