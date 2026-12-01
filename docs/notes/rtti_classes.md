@@ -947,6 +947,24 @@ at the end). No version or flag tried (`-inline` all/smart/off/noauto,
 `-O0`, `-sym on`, GC/1.0 to 3.0a5.2) emits tables in the middle of a unit,
 so the interleaved layout here is still unexplained.
 
+**Explained (same day), from the compiler source** (`cparser()` and
+`CParser_GlobalCleanup` in doldecomp/mweppc `src/compiler/frontend/CParser.c`
+at 919828d): class actions (vtable, RTTI, names) run only at the end of the
+unit, in a loop of "one class action, then drain every pending inline or
+deferred function". A class whose key function is defined is queued when the
+definition is parsed; a class without a key function (every virtual defined
+in the class body) is queued lazily the first time generated code takes the
+address of its vtable, e.g. from an inline constructor. Its inline virtual
+functions are queued when its vtable is emitted, so they are generated right
+after it, with their jump tables and literals. A toy with a keyed scene class
+(ordinary deferred members, constructor doing `new PageOne; new PageTwo`)
+and two page classes whose members are all in the class body gives, in
+deferred and normal mode alike: scene name, scene strings, then "PageTwoX"
+and its functions' strings, then "PageOneX" and its strings; `.data` scene
+list and vtable, page two list and vtable, page one list and vtable (the last
+referenced page comes first). That is the test-mode layout: the page classes
+are written entirely inside their class bodies.
+
 ### clRipple (2026-12-01)
 
 `game/objview/clRipple.cpp` holds `class clRipple : public clMapEffectParts`
