@@ -4023,3 +4023,56 @@ A 1-byte declared object gives the whole-object alias too, but then every store 
 **Tools**: one `fprintf` in `newstatement` (block index, pcodeCount) on the native build shows the counts per statement; `mwtrace_pcode("init")` before `globallyoptimizepcode` shows the unoptimized code, which is where `ADDI dst, tmp, 44` vs `ADDI dst, base, 144` is visible.
 
 **Sign to look for**: `addi rA, rB, imm` right after `addi rB, rX, sym@l` with later accesses through rA although `imm+k(rB)` would do; a group of loads that stops at a member boundary without a call in between.
+
+## 127. `this` still used through r3 after `mr r30,r3`, and the address `addi` in r5: pre-colouring scheduling order (clCab::Update, asm -> C++ 100 %, 564b1d8b4, fakematch)
+
+Target head (GC/1.3.2, the function has calls, so `this` lives in r30):
+
+    lis  r4, g_jvsOperatorBits@ha
+    addi r5, r4, g_jvsOperatorBits@l
+    mr   r30, r3
+    lhz  r4, 0xa(r5)      ; accel
+    lhz  r0, 0xc(r5)      ; brake
+    lhz  r5, 0x8(r5)      ; steer
+    stw  r5, 0x4(r3)      ; this through r3
+    lwz  r3, 0x10(r3)
+    cmpw r3, r5
+
+The draft had `mr r30,r3; addi r3,r4,@l` and every access through r30.
+
+What decides it (traced with the native compiler, per-pass dumps):
+
+1. The uses of `this` through r3 are NOT a second variable. After colouring a
+   peephole forwards the source of the entry move to the uses in the same
+   block for as long as r3 is not redefined (a function that only does
+   `steer = 5;` before its first call already shows `mr r31,r3; stw r0,4(r3)`).
+   So r3 only has to stay untouched in the first block.
+2. r3 stays untouched when the address register is not r3, and that is decided
+   BEFORE colouring: the pre-colouring scheduler (CodeGen.c, `schedule_factor
+   == 2`) orders the merged first block, and the entry move `MR this,r3` has no
+   predecessor. With the 750 model (2 instructions per cycle) it is issued in
+   cycle 0 next to the `lis`; the `addi` follows it, never overlaps the
+   physical r3 and gets r3 (lowest free non-r0 register). With one integer
+   instruction per cycle the `addi` is issued before the move, interferes
+   with r3 and gets r5 (r4 is the accelerator value).
+   `#pragma scheduling 603` on the function gives exactly that. On the whole
+   file it breaks the other functions, so the landed form has the pragma
+   around Update only and is marked fakematch.
+3. The value registers (accel r4, brake r0, steer r5, compare temporaries r3)
+   come from writing the two pedals as a loop over a local array:
+   `v[0] = accel; v[1] = brake; for (i = 0; i < 2; i++) if ((&accelMin)[i * 2] > v[i]) ...`.
+   The backend unrolls the loop and turns the array into registers; the brake
+   copy is then the highest virtual register and takes r0. Three named locals
+   with three written out blocks give accel r4 / brake r5 / steer r3 / temp r0.
+
+Tried without effect on the address register: local copies of `this` (plain,
+through `int`, `void *`, base class, reference, getter inline: all folded
+back), inline members for the steering part, walking pointers, three-range
+loops, loading `steerMin` before the store (changes the instruction order),
+and these pragmas: scheduling off / 604, optimize_for_size, optimization_level
+1..3, peephole off, the `opt_*` switches.
+
+How to recognise: `mr rS,r3` followed by `d(r3)` accesses in the first block
+while the draft uses `d(rS)`, and a neighbouring temporary one or two
+registers higher than in the draft. Compare the draft under
+`#pragma scheduling 603` first; it is one compile.
