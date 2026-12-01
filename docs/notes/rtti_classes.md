@@ -1976,6 +1976,53 @@ moves it after Init (`tools/reorder_text.py`, matching_rules §0
 `(x == 1 ? 1 : 0) + 1`: a C++ `bool` is masked with `rlwinm ..,24,31`, the
 target uses `srwi` (an int).
 
+### clEnemyThink: 37 units merged into clEnemyThink.cpp (lane 2, landed 2026-12-01)
+
+`game/clEnemyThink.cpp` replaces `fn_801E5A84.c` .. `AI_AdjustThunks.cpp`
+(0x801E5A84..0x801E8CB8, 37 units, among them `KartController_Update.cpp`,
+`AI_KartInit.cpp`, `fn_801E81D8.cpp`, the five `dtor_801E8xxx.cpp` holders)
+and `autodata/data_804E4A28.c`, `sdata_806CFF90.c`, `rodata_803BD7C8.c`.
+`class clEnemyThink : public clItemBoxResponder, clHitReaction` (the kart AI
+controller; clHitReaction is a private base, which is why the base list names
+only clItemBoxResponder). The compiler emits the base list, the 0x44 vtable,
+both RTTI records, the names, the five `this -= 12` thunks and the weak
+`AIOwn<T>` destructors.
+
+- **Compiler: GC/2.6.** Every unit compiled as C++ under one flag set
+  (`-use_lmw_stmw on -RTTI on -rostr -Cpp_exceptions on`) matches with 2.0
+  through 2.7 except `fn_801E6B64`, and with 1.3.2 except
+  `AI_GetLapDifference` / `AI_GetItemType` (1.3.2 never hoists the `lwz` above
+  the LR save, whatever the form). `fn_801E6B64` matches under 2.x once its
+  `pos` parameter is not `const`: 2.x lets loads through a `const float *`
+  move above stores to the object, which the target does not do.
+- **Deferred, written last-first.** Target `.data` is base list + vtable,
+  then the jump table of `AI_UpdateItemEffects`, then clEnemyItemInterface's
+  weak table; `.rodata` is the static tables, the two class names, then the
+  string literals ("GRID ...", "clEnemyThink : entry error."), then the weak
+  class's name. A probe reproduces exactly that with `-inline deferred` and
+  the definitions in reverse address order, the key function
+  (`Respond` = fn_801E5A84, declared before the destructor) last in the file:
+  the keyed class's data come out at the key function's parse, before any
+  generated code; normal mode puts them at the end instead.
+- **The overriders of the clHitReaction methods are appended to the primary
+  table** (MWCC's layout: primary part, secondary part, then the derived
+  class's overriders of secondary methods). `KartController_Update`'s call at
+  primary offset 0x38 is `self->Collide(...)` = fn_801E66B4; the old
+  `KCDispatch` view with twelve dummy slots is gone.
+- `#pragma inline_max_size` of the update code must stay in force to the end
+  of the TU: under deferred, inlining is decided at generation time, after a
+  `#pragma pop` would have restored the default (UpdateTerrainColors then
+  stays out of line).
+- FAKEMATCH (`tools/text_order.json`): the weak `~clEnemyItemInterface`
+  (fn_801E89A0) is generated right after `~clEnemyThink` (its inline
+  `AIOwn<clEnemyItemInterface>` member destructor is the first user); the
+  target has it after the constructor. Every other function, the data and the
+  extab come out in target order on their own.
+- Still byte views: the accessors (fn_801E6B0C .. fn_801E6E4C), Respond,
+  GrantItem, CancelItem, Collide and ApplyIncomingItem read the object
+  through `char *` / private structs. Turning them into members with the
+  real fields is the next step (port-neutral, no codegen change expected).
+
 ### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
 
 `clCGame : clJobRunner` (float x4) now lives in `MiniGameBase.cpp`, flags
