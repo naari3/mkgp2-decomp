@@ -2105,6 +2105,54 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
   learned to keep the 16-byte name 8-aligned (4 zero bytes in front, the
   section grows by the same 4 bytes as in the target).
 
+### clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp (lane 2, landed 2026-12-01)
+
+`game/clFlowBtPlease.cpp` replaces `fn_801D1800.cpp`, `fn_801D1890.cpp`,
+`fn_801D1D9C.cpp`, `ranking_display.cpp`, `anon_801D286C.cpp`,
+`anon_801D2F0C.cpp` and the autodata `sdata_806CFE78.c`, `data_8049B530.c`,
+`rodata_8039C55C.c` (0x801D1800..0x801D3480). Real classes
+`clFlowBtPlease : clFlowProcess` (cup banner and player plates before the race) and
+`nsFlowBtPlease::clPlayerPlate : nsMenuUtil::clMenuNode` (one player's
+plate with the driver model). The four hand views (RankingFlow,
+RankingFlowView, RankingOwner, the fn_801D1800 owner; RankingSpriteOwnerCtor
+and RankingSpriteOwnerView) and the private headers RankingFlow_private.h,
+RankingDisplayBase_private.h, RankingDisplayDispatch_private.h and
+RankingCtorTables_801D286C.h are gone.
+
+- **Flags.** GC/1.3.2, `-RTTI on -rostr -inline deferred -use_lmw_stmw on`,
+  definitions highest address first. The compiler then emits `.data`
+  (the two name tables, the base lists and both tables), `.sdata` (records
+  clFlowProcess, clFlowBtPlease, clMenuNode, clPlayerPlate) and `.rodata`
+  (tables, then "clFlowBtPlease", "clFlowProcess", "cone.dat", the plate
+  name and "nsMenuUtil::clMenuNode") in target order with no reorder.
+- fn_801D3354 is the out-of-line constructor of the tween (`RankingTween`),
+  defined between the plate's Draw and its destructor; an inline one comes
+  out after its first user instead.
+- clMenuNode is keyed in RankPanel (inline dtor, out-of-line Update/Draw),
+  as in clFlowGpPlease.cpp. The row classes clStringNode / clSpriteNode /
+  clFilterNode are declared here with out-of-line dtor and Draw (keyed
+  elsewhere), so this unit emits no table for them.
+- **What the original's inline row classes left behind.** The original
+  defined the three row classes inline, so it emitted their weak tables,
+  base lists, records and names. mwld zero-filled the dropped tables in
+  place, kept the base lists and the pooled names, and the records are not
+  in the target `.sdata`. Those leftovers are now spelled out in
+  `autodata/data_8049B550.c` (three base lists {clMenuNode record, 0, 0},
+  three zero tables, six more zero words) and `autodata/rodata_8039C600.c`
+  (the three names and a zero word). Nothing references them, so
+  `config/GNLJ82/config.yml` lists both under `force_active` (the first use
+  of that key). The clMenuNode record is renamed `global:lbl_806CFE88` so
+  the base lists can point at it. A real inline definition would need our
+  mwld to zero-fill dropped weak tables instead of removing them, and the
+  records would still come out of a GC/1.3.2 compile.
+- Kept as before: the clPlayerPlate argument computation in the
+  clFlowBtPlease constructor (fakematch: the screen nibble is read through
+  an integer address); the list stays the hand-written DoublyLinkedList
+  (`RankingFlowList`, out-of-line ctor DoublyLinkedList_Init, inline dtor
+  with the erase in the innermost `if (this)`).
+- `tools/extab_order.json` lists the unit's extab entries: the plate
+  destructor's entry comes before Update/Draw in the target.
+
 ### nsCarBodyDamage: 20 units merged into CarBodyDamage.cpp (lane 2, landed 2026-12-01)
 
 `game/CarBodyDamage.cpp` replaces `ItemEffect_BossGrab.cpp` ..
@@ -2455,7 +2503,7 @@ Looked at and not done:
 | clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
 | clFlowCard, what was tried (+ nsMenuUtil::clStringNode = TextNode) | `fn_801BA9A0.cpp` (Draw, GC/1.3.2 but trivially movable), `fn_801BAA88.cpp` (GC/2.6 deferred, MSL `vector`) | Tried 2026-12-01 (lane 3): compiling `fn_801BAA88.cpp` with `-RTTI on -rostr` gives the right base list + clFlowCard vtable and four jump tables (sizes 0x20,0x24,0x24,0x2C; the target has 0x24,0x20,0x24,0x2C), but also local base lists and RTTI records for std::exception / logic_error / length_error / out_of_range from the MSL `vector` instantiation, which the target does not have here (8049A9B0+0x2C is directly the TextNode base list; .sdata 0x806CFD90.. holds only 4 RTTI records). Our cw25 MSL headers define those exception classes inline; the original's apparently did not. The exception locals might be dead-stripped at link once the weak vtables dedupe (untested). A second mismatch: the target emits the jump tables in the order fn_801C02C4, fn_801BBAF0, fn_801BD038, fn_801C0C30, while deferred generation gives address order (BBAF0, BD038, C02C4, C0C30); the jump tables (0x8049A948..0x8049A9DC) are now in the dtk auto unit `auto_07_8049A948_data`. Settle both first; the TU also owns `.rodata` 0x80399870..0x8039A5A0 (now `autodata/rodata_80399870.c`). (n3, 2026-12-01) |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | C units (the hit block is a large C file); would have to become C++ first. (n3, 2026-12-01) |
-| clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | `fn_801D1800.cpp`, `fn_801D1890.cpp`, `fn_801D1D9C.cpp`, `ranking_display.cpp`, `anon_801D286C.cpp`, `anon_801D2F0C.cpp` (0x801D1800..0x801D3480, one TU: all GC/1.3.2, `-use_lmw_stmw on` changes none of them; deferred shape) | The zero blocks after clPlayerPlate's table (`autodata/data_8049B530.c`) are explained: the pool (`rodata_8039C55C.c`) also holds the names `nsMenuUtil::clStringNode`, `clSpriteNode`, `clFilterNode`, so each block is a weak node table: a base list {clMenuNode record, 0, 0} and a 5-word vtable that is all zero, record pointer included; the last 0x18 bytes are the same for clMenuNode itself (no base list). Our compilers fill a table they emit, and mwld drops or keeps a weak table whole, so these empty tables cannot come out of a real class yet. Find what makes the compiler emit an empty table (a queued weak table whose inline functions were never generated?) before merging the six units, which also need one layout for four ad-hoc views of the two classes. (n3, 2026-12-01) Update (lane 2, 2026-12-01): mwld does zero-fill a dropped weak table in place (proved by clEzTop), so the zero vtables are the three node classes' weak tables. Still unexplained: a GC/1.3.2 probe emits a LOCAL `.sdata` record per weak class (`__RTTI__...clStringNode` etc.), and the target `.sdata` (806CFE78..98) has only clMenuNode's record, although the three base lists stay. Find what drops (or never makes) those records first. |
+| clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | (done) | Landed by lane 2 on 2026-12-01: see "clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp". |
 | clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad / clTPLLoad | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (fn_801F7DAC) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clGame + teSingleton<clGame> | `clGame.c` | Done 2026-12-01 (lane 1), see its section. |

@@ -27,6 +27,12 @@ fill_gaps: true
 export_all: true
 globalize_symbols: true
 
+# Objects nothing references that the original link kept, because they were
+# part of a unit's string pool or data (see the autodata file of each).
+force_active:
+- lbl_8039C600  # src/game/autodata/rodata_8039C600.c
+- lbl_8049B550  # src/game/autodata/data_8049B550.c
+
 # 0x80010003 is a magic division constant (Rand15 % range), not "@etb_8000FFF8"+0xB.
 block_relocations:
 # Sci2Card receipt font glyph bitmaps (0x803FFEA8..): bit patterns, not pointers.

@@ -2820,17 +2820,38 @@
       "dtor_80082960"
     ]
   },
-  "src/game/anon_801D2F0C.cpp": {
+
+  "src/game/clFlowBtPlease.cpp": {
     "extab": [
+      "fn_801D1800",
+      "fn_801D1890",
+      "fn_801D1D9C",
+      "ranking_display",
+      "fn_801D286C",
       "fn_801D3364",
       "fn_801D2F0C",
       "fn_801D3118",
+      "dtor_80145DB0",
+      "dtor_801CDC68",
+      "dtor_800869D0",
+      "dtor_80052C48",
+      "dtor_8015E8AC",
       "dtor_80082960"
     ],
     "extabindex": [
+      "fn_801D1800",
+      "fn_801D1890",
+      "fn_801D1D9C",
+      "ranking_display",
+      "fn_801D286C",
       "fn_801D2F0C",
       "fn_801D3118",
       "fn_801D3364",
+      "dtor_80145DB0",
+      "dtor_801CDC68",
+      "dtor_800869D0",
+      "dtor_80052C48",
+      "dtor_8015E8AC",
       "dtor_80082960"
     ]
   },
