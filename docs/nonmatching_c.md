@@ -100,10 +100,9 @@ means a different code shape, not a known behaviour difference. Lowest ones
 (`python3 tools/nonmatching_check.py` prints all): the six this-adjusting thunks
 and tiny getters in auto_ONKARTHIT_block / fn_8005249C.. (0 %, plain C calls
 instead of a tail branch),
-card_read_state_machine (60 %),
 RaceContext_InitDefaults (75 %), CarObject_MainUpdate (86 %),
 CardSave_Tick_CaptureAndStart (83 %), Tachometer_RenderDigits (84 %),
-SoundMgr_Play (89 %); the rest are 90 % or more.
+SoundMgr_Play (89 %), card_read_state_machine (93 %); the rest are 90 % or more.
 
 CGameCoin_Update notes: fields of CGameCoin past 0x80 are named in the local
 `CGameCoinTail` view (lane, laneTarget, jump/hit timers, wheel joints); the names
