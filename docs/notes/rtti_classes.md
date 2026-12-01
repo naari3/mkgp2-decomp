@@ -1992,3 +1992,21 @@ clFlowCardCheck, clMiyoshi done since, sections above): clIntCounter (`fn_801F0C
 `game/FlowScene.h` and clCounterInterface is `FlowFader`: keyless header
 classes used by many units, so removing their dummy keys changes every
 user's object; not a one-unit job).
+
+clIntCounter, looked at by lane 2 (2026-12-01): only its destructor
+`fn_801F26C8` (end of `fn_801F0CBC.cpp`) uses its table; nothing in the game
+constructs one. Target `.data` after clEzMenu's base list and table
+(0x804E5248/54): clIntCounter's base list (0x804E5278, record 806D0000 =
+clCounterInterface, name 803BDEF8), its table {record 806D0008, 0,
+`fn_801F26C8`} and then 12 zero words (to 0x804E52C0); `.rodata` names
+"clCounterInterface", "clIntCounter" after clEzMenu's two; `.sdata` the two
+records after clEzMenu's. GC/2.6 with `class clIntCounter :
+clCounterInterface { virtual ~clIntCounter(); }` (clCounterInterface as in
+`HitMessageOverlay.cpp`) emits CI table, IC base list, IC table, then
+clEzMenu's: the class actions come out in reverse order of key definition,
+while the target has clEzMenu first and the weak tables last. The 12 zero
+words fit dropped weak tables (mwld zero-fills them, see clEzTop), but not
+the 3-word clCounterInterface table alone; with clNoDisp's 0x30 weak table
+{CI record, 0, ten zero slots} in mind, the original clCounterInterface of
+these units may have had nine more pure virtuals than the HitMessageOverlay
+one. Settle that (lane 3, clNoDisp) before trying again.
