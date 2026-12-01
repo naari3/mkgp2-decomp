@@ -5,12 +5,12 @@
 #include "game/anon_8021BC44Private.h"
 
 /*
- * 0x8021BC44..0x8021ED1C: time attack result scene (vtable TimeAttackResult_vtable_804EDD98,
+ * 0x8021BC44..0x8021ED88: time attack result scene clCSSceneAccoladeTA (vtable 0x804EDD98,
  * base lbl_803FE0C8). Shows the lap time and rank, lets a new record enter
  * its name, then offers the coin continue panel.
  *
- * anon_8021BC44_nm1 owns the rodata pool 0x803C5400..0x803C65E0
- * (src/game/anon_8021BC44_nm1_rodata.inc); its statics give the section anchor.
+ * clCSSceneAccoladeTA.cpp owns the rodata 0x803C5400..0x803C65E0
+ * (src/game/clCSSceneAccoladeTA_rodata.inc, then the compiler's literal pool).
  */
 
 void *operator new(size_t size);
@@ -194,12 +194,11 @@ struct clCSPartsResultRecord : clCSPartsInerface {
     clCSPartsResultRecord();
 };
 
-struct TitlePart {
-    virtual void v08();
-    virtual void Release();
-    virtual void Update();
-    virtual void Draw();
-    unsigned char done;
+#include "game/types/clSceneInterface.h"
+
+/* The result-screen title scene (resultscene_nm1.cpp), reached through
+ * dynamic_cast from the scene factory's current scene. */
+struct clCSSceneGetTitle : clSceneInterface {
 };
 
 struct ItemMsgWnd {
@@ -357,8 +356,6 @@ extern const float lbl_806DB184;
 extern InputState *g_pInputState;
 extern char lbl_806DB088[4];
 extern char lbl_806DB138[8];
-extern char lbl_806D04A8[8];
-extern char lbl_806D04B0[8];
 extern TaEntry lbl_80679C88;
 extern PlayerData g_playerData;
 extern ItemMsgWnd *lbl_806D1A88;
@@ -384,8 +381,7 @@ void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteHandle_RecomputeCull(int sprite);
 void fn_80144C1C(clCSPartsResultRecord *p);
 void **fn_80146000(void *vec, int index);
-void *fn_80160238(void);
-void *fn_80271340(void *p, int off, void *to, void *from, int a);
+clSceneInterface *fn_80160238(void);
 void fn_80160588(CoinPopupDetail *p, int dir, bool b);
 void fn_8016039C(CoinPopupDetail *p);
 void fn_801618CC(CoinPopupDetail *p, int a, int b);
@@ -746,10 +742,7 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
 }
 
-#include "game/types/SceneBase.h"
-
-struct TimeAttackResult : SceneBase {
-    virtual void _key();
+struct clCSSceneAccoladeTA : clSceneInterface {
     int state;
     float timer;
     float x10;
@@ -765,15 +758,15 @@ struct TimeAttackResult : SceneBase {
     clCSPartsResultTimeNum *digits[9];
     clCSPartsResultRecord *record;
     RecordBanner *banner;
-    TitlePart *title;
+    clCSSceneGetTitle *title;
     CoinContinue *coin;
     RecName name;
     NameEntry *entry;
     Own<CoinPrompt> prompt;
     Own<Sprite> course;
     Own<Blink> blink;
-    TimeAttackResult();
-    ~TimeAttackResult();
+    clCSSceneAccoladeTA();
+    ~clCSSceneAccoladeTA();
     void Destroy();
     void Update();
     void Draw();

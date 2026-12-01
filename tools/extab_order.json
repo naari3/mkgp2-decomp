@@ -2145,8 +2145,9 @@
     "dtor_8007D0D4",
     "dtor_801F63F8"
   ],
-  "src/game/anon_8021BC44_nm1.cpp": {
+  "src/game/clCSSceneAccoladeTA.cpp": {
     "extab": [
+      "fn_8021BC44",
       "fn_8021E0FC",
       "fn_8021C070",
       "fn_8021C560",
@@ -2168,9 +2169,12 @@
       "dtor_800869D0",
       "dtor_80145F9C",
       "__dt__21PtrVecBase<P7FadeObj>Fv",
-      "__dt__21PtrVecData<P7FadeObj>Fv"
+      "__dt__21PtrVecData<P7FadeObj>Fv",
+      "AccoladeTA_NameEntryLiterals__Fv",
+      "AccoladeTA_PoolTail__Fv"
     ],
     "extabindex": [
+      "fn_8021BC44",
       "fn_8021C070",
       "fn_8021C560",
       "fn_8021C778",
@@ -2192,7 +2196,9 @@
       "dtor_800869D0",
       "dtor_80145F9C",
       "__dt__21PtrVecBase<P7FadeObj>Fv",
-      "__dt__21PtrVecData<P7FadeObj>Fv"
+      "__dt__21PtrVecData<P7FadeObj>Fv",
+      "AccoladeTA_NameEntryLiterals__Fv",
+      "AccoladeTA_PoolTail__Fv"
     ]
   },
   "src/game/anon_8021ED88.cpp": [

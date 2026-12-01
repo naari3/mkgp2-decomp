@@ -1172,6 +1172,49 @@ the class data only has to come last, which it does. Flags as before plus
   defined in the unit; with `-rostr` it lands in front of the two names as
   in the original.
 
+### clCSSceneAccoladeTA (GC/2.6, 2026-12-01)
+
+`anon_8021BC44.cpp` + `anon_8021BC44_nm1.cpp` (class `TimeAttackResult` with
+a dummy key), `fn_8021ED0C.c` and `fn_8021ED1C.cpp` are one unit again,
+`game/clCSSceneAccoladeTA.cpp` (0x8021BC44..0x8021ED88, `.ctors`, `.sbss`
+0x806D1A68..0x806D1A78), `-inline deferred,noauto`, reverse order.
+
+- **Read the data first.** `.data` is the 12-word start-up array
+  (0x804EDD50, the static initializer's target), clCSSceneGetTitle's base
+  list, the scene's base list and table, then Update's jump table. GetTitle
+  has no table here: its typeinfo comes from `dynamic_cast<clCSSceneGetTitle
+  *>` in the constructor (it was `fn_80271340(..., lbl_806D04B0, ...)`), and
+  a dynamic_cast typeinfo is made while parsing, so it is first even in
+  deferred mode. The table before the jump table says deferred.
+- **What is made when, in deferred mode (toy files, GC/2.6):** file-scope
+  and function-local statics at their definition (parse); dynamic_cast
+  typeinfos and their names at parse; the class's name, base list and
+  table at the end-of-file class action; string literals when the function
+  is generated (reverse source order). So the `.rodata` order "tables,
+  GetTitle, clSceneInterface, AccoladeTA, debug strings" needs the strings
+  as literals; hand `static const char[]` before or after the functions
+  always lands in front of the names.
+- Literals are addressed from the section base like the statics (the
+  `lbl_803C5400` anchor), so an `extern` copy in another unit changes the
+  code (two functions at 93-94 %); they must stay in the unit.
+- The pool also has strings of functions the linker dropped: "NameCheck
+  %s\n" and "name_entry.hpp" right after Update's "password" (a
+  `name_entry.hpp` inline), and after the last literal the nsMenuUtil node
+  names, the vector error texts and the std exception names (weak tables
+  of FadeObj/FadeText = nsMenuUtil::clMenuNode/clStringNode and MSL vector,
+  see "nsMenuUtil::clMenuNode and clSpriteNode"). Two never-called
+  functions supply them (marked fakematch); the linker strips them and
+  `tools/extab_order.json` lists them last. The natural fix is to use the
+  real nsMenuUtil classes and vector here.
+- `fn_8021ED0C` is FadeTrack's inline constructor, emitted out of line by
+  this unit after the CoinContinue members; with its unit gone the weak copy
+  is the one that is linked.
+- The static initializer (was the `SceneChangeDefaults` struct in
+  `fn_8021ED1C.cpp`) is four `unsigned int` scalars (they go to `.sbss`) and
+  the array with non-constant initializers (it goes to `.data`), defined
+  before the code; the code is byte-identical. The symbol is now
+  `__sinit_clCSSceneAccoladeTA_cpp`.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see
