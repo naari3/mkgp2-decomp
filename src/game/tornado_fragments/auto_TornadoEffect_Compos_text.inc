@@ -89,6 +89,7 @@ static inline void TE_MtxMul(TEMtx *a, const TEMtx *b, float *t)
     }
 }
 
+#pragma use_lmw_stmw on
 void TornadoEffect_ComposeRenderMatrix(void *e, const TEMtx *src, TEMtx *out)
 {
     void *st;
@@ -148,6 +149,7 @@ void TornadoEffect_ComposeRenderMatrix(void *e, const TEMtx *src, TEMtx *out)
         out->m[3][2] += p.z;
     }
 }
+#pragma use_lmw_stmw reset
 #else
 asm void TornadoEffect_ComposeRenderMatrix(void) { /* 0x80057A8C size:0xA84 */
     nofralloc
