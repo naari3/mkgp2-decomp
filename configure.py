@@ -2643,7 +2643,7 @@ config.libs = [
             Object(Matching, "game/kartmove/carobject.cpp", mw_version="GC/2.6", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/sprite/fn_801A1798.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/kartmove/DebugOverlay_KartPhysics.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),
-            Object(NonMatching, "game/kartmove/KartMovement_CollisionUpdate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/kartmove/KartMovement_CollisionUpdate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/kartmove/fn_8019BF80.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/bitread/fn_8018CC64.c"),
             Object(Matching, "game/bbox/fn_80189808.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),

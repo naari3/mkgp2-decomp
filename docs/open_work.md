@@ -1,6 +1,6 @@
 # Open work, cut for parallel agents
 
-After matching fn_801E1870 on 2026-12-01, the build reports 7611 of 7612 functions matched.
+After matching KartMovement_CollisionUpdate and fn_801E1870 on 2026-12-01, the build reports 7612 of 7612 functions matched.
 Sections A and B were regenerated that day; section C still carries the
 2026-11-12 numbers. Regenerate before relying on them:
 `build/GNLJ82/report.json` after a build,
@@ -52,7 +52,7 @@ with `main.dol: OK`, until the whole unit matches and its flag is flipped.
 
 | Unit (claim path under `src/`) | Function | % on main | Insns | What is left | Draft | Claim (2026-12-01) |
 | --- | --- | --- | --- | --- | --- | --- |
-| game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 96.96 | 960 | Draft 99.71: all opcodes align, 29 words of FPR numbering in the velocity rotation; one extra weak destructor in extab | `docs/wip/nearmiss/KartMovement_CollisionUpdate.cpp` | #6442 (n3) |
+| (none) | | | | Every function is at 100 %. | | |
 
 Units where every function is at 100 % but the unit is still `NonMatching`
 (flipping the flag breaks `main.dol`; they do not change the function count):

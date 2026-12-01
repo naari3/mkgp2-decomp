@@ -3547,3 +3547,83 @@ fn_801E08A0.
 
 First step for any "same opcodes, two independent chains in a different
 interleaving" diff: run `mwsched.py resched` before reading pick keys.
+
+## 112. Every coefficient of a matrix product in its own FPR, and the y/z/x issue order: something unused held the FPU before register allocation (KartMovement_CollisionUpdate, 99.71 -> 100, GC/1.3.2, 12-01)
+
+Symptom. `velocity = M * velocity` written as three rows. All opcodes align,
+29 words differ, all FPR numbers plus the order of the second `fmadds` of each
+row (target y, z, x; ours x, y, z). In the target the twelve coefficients sit
+in twelve different registers (f0, f2..f12), the 1.0f argument of the next
+call is in f1, and the three velocity components fall on f13, f22, f23. Ours
+reuses registers: a coefficient loaded late takes the register of one that is
+already dead.
+
+What the target says. The colours are the lowest free register in descending
+vreg order, with the vreg numbers of the plain three-row expression, IF all
+twelve coefficients, x, y, z and the 1.0f are live at the same time. So when
+the registers were coloured, every load of the block stood before the first
+`fmuls`. In the final code the loads and the multiplies alternate, so the
+block was scheduled a second time after colouring; with real registers the
+WAR edges (`fadds f3,f12,f6` writes the register `fmadds f0,f23,f3,f0` reads)
+give the y, z, x order.
+
+Proof before any source search. A what-if knob in the native trace compiler
+(`build/mweppc/src/compiler/backend/Scheduler.c`, `selectinstruction`): in
+the pre-RA pass of one block, `fmuls`/`fmadds`/`fadds` are not candidates
+while an `lfs` is still unissued; together with `MWCC_TRACE_RESCHED=<block>`
+the function came out with 0 differing lines. The knob is ten lines:
+
+```c
+static int whatif_hold; /* set in scheduleblock: coloring && atoi(getenv("MWCC_WHATIF_HOLDFP")) == block->blockIndex */
+static int whatif_ok(DGNode* nodes, DGNode* n) {
+    DGNode* m; int op = n->instr->op;
+    if (!whatif_hold || (op != PC_FMULS && op != PC_FMADDS && op != PC_FADDS)) return 1;
+    for (m = nodes; m; m = m->next) if (m->instr->op == PC_LFS) return 0;
+    return 1;
+}   /* and `&& whatif_ok(nodes, x)` in both readiness tests of selectinstruction */
+```
+
+Why the multiplies wait. Not the dependence graph: whatever the first
+`fmuls` depends on gets its height and is loaded first, so a graph edge can
+never put ALL loads in front. The machine model can
+(`MachineSimulation750.c`): FPU1 takes one instruction at a time, and
+`fdivs` stays in it for 17 cycles (`fdiv` 31, `fres` 10). A divide that is
+issued just before the first `fmuls` becomes ready blocks the multiplies while
+the load unit keeps issuing one `lfs` per cycle. If that divide is dead, the
+register allocator deletes it (`InterferenceGraph.c`, dead code removal),
+which clears the block's `fScheduled` flag, and the post-RA pass schedules the
+block again: no trace of the divide is left except the colours.
+
+How dead code reaches the backend. The frontend removes an unused expression
+(`float d = a / b;`, unused inline arguments, a chain in a loop, a member of
+an unused local object: all tried, all removed). It does NOT remove a call of
+an intrinsic whose result is unused: `__fabsf(x)`, `__fabs`, `__fres`,
+`__frsqrte` are calls for the frontend and plain instructions for the
+backend. So
+
+```cpp
+float vx = k->velocity.x, vy = k->velocity.y, vz = k->velocity.z;
+float slope = __fabsf(vx / vz);      /* unused */
+k->velocity.x = m[12] + (vz*m[8] + (m[0]*vx + vy*m[4]));
+...
+```
+
+emits `fdivs` + `fabs` before register allocation and nothing afterwards.
+Forms that give 0 lines here: `__fabsf(vx / vz)`, `__fabsf(vz / vx)`,
+`__fabs(vy / vy / vy)`, `__fres(__fres(__fres(vy)))`, each right after the
+three loads or after the three stores. Forms that do not: `__fabsf(vy / vx)`
+(18 lines: the divide becomes ready one cycle after the first `fmuls`),
+`__fabsf(vy)` alone (no long instruction), the divide written through
+`k->velocity.x` again (58). The timing matters: the divide has to be ready
+before the first multiply, and at most five instructions can be issued behind
+an unfinished one (six completion buffers), so its operands must become
+available late in the block.
+
+The statement is marked as a fakematch: what the original computed and threw
+away is unknown, only that it kept the FPU busy at that point.
+
+How to recognise the case elsewhere: an order difference that the post-RA
+scheduler explains (`mwsched.py resched`) together with registers that only
+make sense if values were live longer than the final order allows. Then look
+for a deleted long instruction, not for a different expression.
+

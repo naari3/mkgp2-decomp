@@ -1,3 +1,5 @@
+#include "game/MathInline.h"
+#include "libc/stddef.h"
 #include "game/kartmove/collision_private.h"
 
 #pragma fp_contract off
@@ -5,23 +7,27 @@ static inline float LengthSquared(const CollisionVec& v) {
     return v.z*v.z + (v.x*v.x + v.y*v.y);
 }
 #pragma fp_contract on
-static inline float Length(const CollisionVec& v) {
-    float len = LengthSquared(v);
-    KART_SPEED_ROOT(len);
-    return len;
-}
 static inline void Normalize(CollisionVec& v) {
-    float x = v.x, y = v.y, z = v.z;
     float len = LengthSquared(v);
-    KART_SPEED_ROOT(len);
+    len = MathInline_sqrtf(len);
     if (len <= 0.0f) {
         v.z = 0.0f; v.y = 0.0f; v.x = 0.0f;
     } else {
         float scale = lbl_806D96D4 / len;
-        x = v.x; y = v.y; z = v.z;
+        float x = v.x, y = v.y, z = v.z;
         x *= scale; y *= scale; z *= scale;
         v.x = x; v.y = y; v.z = z;
     }
+}
+static inline void ScaleCollisionVector(CollisionVec &v, float scale) {
+    v.x *= scale;
+    v.y *= scale;
+    v.z *= scale;
+}
+static inline void SetJumpNormal(Vec3 &n, float x, float y, float z) {
+    n.x = x;
+    n.y = y;
+    n.z = z;
 }
 struct CollisionMatrix {
     float m[16];
@@ -40,13 +46,13 @@ struct CollisionMatrix {
         }
     }
     void Transform(const Vec3& v, CollisionVec& out) const {
-        out.x = m[12] + (v.z*m[8] + (m[0]*v.x + v.y*m[4]));
-        out.y = m[13] + (v.z*m[9] + (m[1]*v.x + v.y*m[5]));
-        out.z = m[14] + (v.z*m[10] + (v.x*m[2] + v.y*m[6]));
+        float vx=v.x,vy=v.y,vz=v.z;
+        out.x = m[12] + (vz*m[8] + (m[0]*vx + vy*m[4]));
+        out.y = m[13] + (vz*m[9] + (m[1]*vx + vy*m[5]));
+        out.z = m[14] + (vz*m[10] + (vx*m[2] + vy*m[6]));
     }
-    void Multiply(const CollisionMatrix& b) {
+    void MultiplyRows(const CollisionMatrix& b, const float *&row) {
         float out[16];
-        const float *row = m;
         const float *column;
         float *output = out;
         const float *right = b.m;
@@ -65,6 +71,29 @@ struct CollisionMatrix {
         }
         for (int i = 0; i < 16; ++i) m[i] = out[i];
     }
+    static void MultiplyKart(const CollisionMatrix& b, KartCollisionState *kart, float (&out)[16]) {
+        const char *base;
+        const float *column;
+        float *output = out;
+        const float *right = b.m;
+        int n = 0;
+        int i=0;
+        base = reinterpret_cast<const char *>(kart);
+        for (;i<4;i++) {
+            const float *row = reinterpret_cast<const float *>(base + offsetof(KartCollisionState, matrix));
+            column = right;
+            for (int j = 0; j < 4; j++, column++) {
+                float value = row[0] * column[0];
+                value += row[1] * column[4];
+                value += row[2] * column[8];
+                value += row[3] * column[12];
+                output[n + j] = value;
+            }
+            base += 4 * sizeof(float);
+            n += 4;
+        }
+        for (int i = 0; i < 16; ++i) kart->matrix[i] = out[i];
+    }
 };
 #pragma fp_contract off
 static inline float PlainDot(const CollisionVec& a, const CollisionVec& b) {
@@ -79,11 +108,10 @@ static inline void RemoveNormal(Vec3& v, const Vec3& n) {
     v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;
 }
 
-#pragma push
-#pragma opt_strength_reduction off
 extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
     CollisionVec previous(k->prevPos.x, k->prevPos.y, k->prevPos.z);
     Vec3 point, normal;
+    CollisionVec *cp;
     int retries = 0;
     if (Terrain_RaycastWall(&previous, &k->pos, &point, &normal) == 1) {
         k->pos.x = point.x;
@@ -93,16 +121,14 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
     Normalize(forward);
     CollisionVec up(k->matrix[4], k->matrix[5], k->matrix[6]);
     Normalize(up);
-    float len = Length(up);
-    float scale = lbl_806D9718 * (lbl_806D96D4 - len);
-    up.x *= scale; up.y *= scale; up.z *= scale;
+    float len = MathInline_sqrtf(LengthSquared(up));
+    ScaleCollisionVector(up, lbl_806D9718 * (lbl_806D96D4 - len));
     unsigned char collided;
-    CollisionVec contact;
-    CollisionVec *cp = &contact;
+    CollisionVec hitPoint, hitNormal, contact;
+    cp = &contact;
     do {
         collided = 0;
         for (int corner = 0; corner < 4; ++corner) {
-            CollisionVec hitPoint, hitNormal;
             CollisionMatrix transform;
             for (int j = 0; j < 16; ++j) transform.m[j] = k->matrix[j];
             transform.Scale(k->scale);
@@ -117,23 +143,35 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
             if (corner < 2) {
                 Saturate_Double(PlainDot(forward, hitNormal), lbl_806D9704, lbl_806D96D4);
                 float yawChange = lbl_806D971C * k->steering;
+                float c, s;
                 double angle = lbl_806D96F0 * yawChange;
-                CollisionMatrix identity, rotation;
-                identity.Identity(); rotation.Identity();
                 k->yaw += yawChange;
-                float c = (float)cos((float)angle);
-                float s = (float)sin((float)angle);
+                CollisionMatrix identity, rotation;
+                float kartProduct[16];
+                const float *rotationRow=rotation.m;
+                identity.Identity(); rotation.Identity();
+                c = (float)cos((float)angle);
+                s = (float)sin((float)angle);
                 rotation.m[0] = c; rotation.m[8] = s; rotation.m[10] = c; rotation.m[2] = -s;
-                rotation.Multiply(identity);
+                rotation.MultiplyRows(identity,rotationRow);
                 identity = rotation;
-                ((CollisionMatrix*)k->matrix)->Multiply(identity);
+                CollisionMatrix::MultiplyKart(identity,k,kartProduct);
                 k->matrix[12] = k->pos.x; k->matrix[13] = k->pos.y; k->matrix[14] = k->pos.z;
                 float vx = k->velocity.x, vy = k->velocity.y, vz = k->velocity.z;
+                /* fakematch: an unused intrinsic result is kept by the frontend and
+                 * deleted at register allocation. Until then its fdivs occupies the
+                 * FPU, so every matrix coefficient and the 1.0f argument below are
+                 * loaded before the first multiply, and the block is scheduled again
+                 * afterwards (docs/regalloc_patterns.md section 112).
+                 * natural: unknown; some unused value computed from the old velocity. */
+#ifdef __MWERKS__
+                float slope = __fabsf(vx / vz);
+#endif
                 k->velocity.x = identity.m[12] + (vz*identity.m[8] + (identity.m[0]*vx + vy*identity.m[4]));
                 k->velocity.y = identity.m[13] + (vz*identity.m[9] + (identity.m[1]*vx + vy*identity.m[5]));
                 k->velocity.z = identity.m[14] + (vz*identity.m[10] + (vx*identity.m[2] + vy*identity.m[6]));
                 float groundHeight;
-                if (Terrain_GetGroundHeightWithPenetration(cp, &groundHeight, 0, 0, lbl_806D96D4) == 1) {
+                if (Terrain_GetGroundHeightWithPenetration(&contact, &groundHeight, 0, 0, lbl_806D96D4) == 1) {
                     float height = groundHeight - cp->y;
                     if (height > lbl_806D9720 && height < lbl_806D9718 && k->groundSpeed > lbl_806D9724) {
                         float speed = lbl_806D9728*k->speed;
@@ -147,18 +185,24 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
                         if (k->grounded[3] == 1) ++count;
                         if (count > 1 && !(k->jumpTimer > lbl_806D96D0)) {
                             k->jumpTimer = lbl_806D9700 * (lbl_806D96D4-k->matrix[5]) + lbl_806D972C;
-                            k->jumpNormal = *(Vec3*)&k->matrix[4];
+                            SetJumpNormal(k->jumpNormal,k->matrix[4],k->matrix[5],k->matrix[6]);
                             RemoveNormal(k->velocity, k->jumpNormal);
-                            k->acceleration.x = k->acceleration.y = k->acceleration.z = lbl_806D96D0;
+                            k->acceleration.z = k->acceleration.y = k->acceleration.x = lbl_806D96D0;
                             k->jumpOrigin = k->pos;
                             k->jumping = 1;
                         }
                     }
                 }
                 k->frontHit = 1;
-                CollisionVec n(hitNormal.x, hitNormal.y, hitNormal.z);
+                CollisionVec n;
+                // fakematch: sample Z before X and Y, as in the original collision-normal copy.
+                float nz = *static_cast<const volatile float *>(&hitNormal.z);
+                float ny=hitNormal.y;
+                float nx=hitNormal.x;
+                n.y=ny; n.x=nx; n.z=nz;
                 if (k->hitTimer == 0) {
-                    k->velocity.x *= k->wallDamping; k->velocity.y *= k->wallDamping; k->velocity.z *= k->wallDamping;
+                    float damping=k->wallDamping;
+                    k->velocity.x *= damping; k->velocity.y *= damping; k->velocity.z *= damping;
                     k->velocity.x += hitNormal.x; k->velocity.y += hitNormal.y; k->velocity.z += hitNormal.z;
                 }
                 n.x *= lbl_806D9730; n.y *= lbl_806D9730; n.z *= lbl_806D9730;
@@ -177,10 +221,8 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
             k->hit = 1;
             collided = 1;
             ++retries;
-            k->angularVelocity.x = k->angularVelocity.y = k->angularVelocity.z = lbl_806D96D0;
+            k->angularVelocity.z = k->angularVelocity.y = k->angularVelocity.x = lbl_806D96D0;
             break;
         }
     } while (collided && retries < 16);
 }
-#pragma pop
-
