@@ -9,15 +9,9 @@ extern void fn_80245E50();
 extern void fn_80245E68();
 extern void fn_80245E6C();
 extern void fn_8024619C();
-extern void fn_80246460();
-extern void fn_80246478();
-extern void fn_80246484();
-extern void fn_80246BD4();
 extern char lbl_806D0840[];
 extern char lbl_806D0850[];
 extern char lbl_806D0858[];
-extern char lbl_806D0864[];
-extern char lbl_806D086C[];
 
 /* layout as declared in src/game/RaceDigitLap.cpp */
 #include "game/types/DigitPosition.h"
@@ -56,45 +50,4 @@ void *lbl_804EE8D4[7] = {
     (void *)fn_80245E50,
     0
 };
-float lbl_804EE8F0[3][10][2] = {
-    { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f } },
-    { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f } },
-    { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 4.0f }, { 0.0f, 4.0f }, { 0.0f, 4.0f } }
-};
-DigitPosition lbl_804EE9E0[20] = {
-    { 32.0f, 116.0f },
-    { 32.0f, 163.0f },
-    { 32.0f, 190.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 30.0f, 60.0f },
-    { 32.0f, 124.0f },
-    { 32.0f, 151.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f },
-    { 32.0f, 0.0f }
-};
-void *lbl_804EEA80[3] = {
-    (void *)&lbl_806D0864,
-    0,
-    0
-};
-void *lbl_804EEA8C[6] = {
-    (void *)&lbl_806D086C,
-    0,
-    (void *)fn_80246BD4,
-    (void *)fn_80246484,
-    (void *)fn_80246478,
-    (void *)fn_80246460
-};
-
 #pragma force_active reset

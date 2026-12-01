@@ -389,7 +389,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EE7B8	clMslDisp		lbl_804EE7B8	game/fn_80245780.cpp	fn_80245780	0
 0x804EE83C	clNameDisp	clCDispInterface	HudFlow24_vtable_804EE83C	game/HudSelectionUpdate.cpp	fn_80245B10,fn_80245850,fn_8024584C,fn_80245834	0
 0x804EE8D4	clNoDisp	clCDispInterface	lbl_804EE8D4	game/autodata/data_804EE88C.c	fn_8024619C,fn_80245E6C,fn_80245E68,fn_80245E50	0
-0x804EEA8C	clRecDisp	clCDispInterface	lbl_804EEA8C	game/autodata/data_804EE88C.c	fn_80246BD4,fn_80246484,fn_80246478,fn_80246460	0
+0x804EEA8C	clRecDisp	clCDispInterface	lbl_804EEA8C	game/clRecDisp.cpp	fn_80246BD4,fn_80246484,fn_80246478,fn_80246460	0
 0x804EEAEC	clResult	clJobRunner	lbl_804EEAEC	game/RaceHudTransition.cpp	fn_80248088,fn_80248028,fn_80248150	0
 0x804EEB20	clResultType00	clSceneInterface,clResultInterface	HudFlow_data_804EEB20	game/HudFlow.cpp	fn_80248778,fn_802488C4,fn_80249130,fn_80249054	0
 0x804EEB38	clResultType00	clSceneInterface,clResultInterface	HudFlow_data_804EEB20+0x18	game/HudFlow.cpp	fn_802488FC,fn_8024858C,fn_802483B4	-8

@@ -375,20 +375,4 @@ const char lbl_803EF788[] = "clCDispInterface";
 const char lbl_803EF79C[] = "clCounterInterface";
 const char lbl_803EF7B0[] = "clNoDisp";
 /* 8-aligned in the original: probably the first object of a TU */
-const DigitPosition RaceDigitUpdate_rodata_803EF7C0[8] __attribute__((aligned(8))) = {
-    { 62.0f, 146.0f },
-    { 62.0f, 99.0f },
-    { 80.0f, 155.0f },
-    { 80.0f, 107.0f },
-    { 62.0f, 106.0f },
-    { 75.0f, 30.0f },
-    { 80.0f, 115.0f },
-    { 105.0f, 50.0f }
-};
-const DigitMap RaceDigits_rodata_803EF800[1] = {
-    { { 0, 1, -1, 2, 3, -1, -1, 4, 5, 6 } }
-};
-const char lbl_803EF828[] = "clRecDisp";
-const char lbl_803EF834[] = "clCDispInterface";
-
 #pragma force_active reset

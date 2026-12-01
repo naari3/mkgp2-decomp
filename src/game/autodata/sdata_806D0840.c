@@ -32,8 +32,6 @@ extern char lbl_803EF77C[];
 extern char lbl_803EF788[];
 extern char lbl_803EF79C[];
 extern char lbl_803EF7B0[];
-extern char lbl_803EF828[];
-extern char lbl_803EF834[];
 extern char lbl_803EF848[];
 extern char lbl_803EF854[];
 extern char lbl_803EF860[];
@@ -139,16 +137,4 @@ void *lbl_806D0858[2] = {
     (void *)&lbl_803EF7B0,
     (void *)&lbl_804EE8C8
 };
-int RaceDigits_data_806D0860[1] = {
-    0
-};
-const char *lbl_806D0864[2] = {
-    (const char *)&lbl_803EF834, 0
-};
-void *lbl_806D086C[3] = {
-    (void *)&lbl_803EF828,
-    (void *)&lbl_804EEA80,
-    0
-};
-
 #pragma force_active reset

@@ -1557,6 +1557,33 @@ to clFlowGpPlease's TU).
 - Update keeps the old fakematch-style cursor walk
   (`(clFlowRoulette *)((char *)cursor + 4)`) over `random[0]` / `groups[0]`.
 
+### clRecDisp (GC/2.6, 2026-12-01)
+
+`src/game/clRecDisp.cpp` replaces six units: `FlowAdvance1C.c`,
+`RaceDigitUpdate.cpp`, `RaceDigitLap.cpp`, `RaceDigitFactory.cpp`,
+`RaceDigitHudDtor.cpp` and `RaceDigits.cpp` (0x80246460..0x80247B8C), plus the
+tails of `autodata/data_804EE88C.c` (digit offset tables, base list, vtable),
+`rodata_803EF668.c` (HUD positions, digit map, RTTI names) and
+`sdata_806D0840.c` (the list's zero value, RTTI records). It is the race HUD's
+lap-time panel; base `clCDispInterface` from `include/game/types/clCDispInterface.h`.
+The list template code (`RaceDigitList*.cpp`) and the static initializer
+(`RaceDigitPositions.cpp`, .ctors) after it are still their own units.
+
+- `FlowAdvance1C.c` and `RaceDigitHudDtor.cpp` were GC/1.3.2; under GC/2.6
+  (and 1.3.2) the merged TU gives the same code, so GC/2.6 stays.
+- Flags `-use_lmw_stmw on -RTTI on -rostr -inline deferred,auto`; the dtor
+  needs auto so `~DigitOwner` and the list dtors inline into it.
+- The dtor body erases the list itself (`list.Erase(begin, end)`) before the
+  member dtors run, so Erase is called twice. `~DigitListBase` has to take
+  `End()->next`, not `first`, or the shared `&last` is not kept in a
+  register and the dtor grows by 4.
+- The ctor keeps its `#pragma optimization_level 3` (else two loads swap).
+- Slots after the dtor: `Update`, `Draw` (`if (state == 6) return;`),
+  `Start(int)`; fn_80246988 became `SetLapTime(int, float)`.
+- extab_order.json needs the weak `~clCDispInterface` (dtor_8021617C) in its
+  lists, or reorder_extab does not match the function set and leaves the
+  compiler order.
+
 ### clEzTop, clEzTopForText, clEzTopInterface (blocked, 2026-12-01)
 
 The debug race-setup mode is one TU, 0x801F4EB0..0x801F6454

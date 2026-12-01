@@ -10801,10 +10801,10 @@ game/fn_80245780.cpp:
 	.sdata      start:0x806D0838 end:0x806D0840
 
 game/autodata/sdata_806D0840.c:
-	.sdata      start:0x806D0840 end:0x806D0878
+	.sdata      start:0x806D0840 end:0x806D0860
 
 game/autodata/rodata_803EF668.c:
-	.rodata     start:0x803EF668 end:0x803EF848
+	.rodata     start:0x803EF668 end:0x803EF7C0
 
 game/HudSelectionStep.c:
 	.text       start:0x80245834 end:0x80245850
@@ -10825,7 +10825,7 @@ game/HudFlow20Update.cpp:
 	.data       start:0x804EE870 end:0x804EE88C
 
 game/autodata/data_804EE88C.c:
-	.data       start:0x804EE88C end:0x804EEAA4
+	.data       start:0x804EE88C end:0x804EE8F0
 
 game/HudFlow20Factory.cpp:
 	extab       start:0x8001D518 end:0x8001D530
@@ -10842,35 +10842,13 @@ game/AdvanceCardCtor.cpp:
 	extabindex  start:0x8002B268 end:0x8002B274
 	.text       start:0x8024629C end:0x80246460
 
-game/FlowAdvance1C.c:
-	.text       start:0x80246460 end:0x80246484
-
-game/RaceDigitUpdate.cpp:
-	extab       start:0x8001D5C0 end:0x8001D5C8
-	extabindex  start:0x8002B274 end:0x8002B280
-	.text       start:0x80246484 end:0x80246988
-	.data       start:0x804EEAA4 end:0x804EEAC4
-
-game/RaceDigitLap.cpp:
-	extab       start:0x8001D5C8 end:0x8001D66C
-	extabindex  start:0x8002B280 end:0x8002B28C
-	.text       start:0x80246988 end:0x80246B78
-
-game/RaceDigitFactory.cpp:
-	extab       start:0x8001D66C end:0x8001D684
-	extabindex  start:0x8002B28C end:0x8002B298
-	.text       start:0x80246B78 end:0x80246BD4
-
-game/RaceDigitHudDtor.cpp:
-	extab       start:0x8001D684 end:0x8001D738
-	extabindex  start:0x8002B298 end:0x8002B2A4
-	.text       start:0x80246BD4 end:0x80246DE4
-
-game/RaceDigits.cpp:
-	extab       start:0x8001D738 end:0x8001DA34
-	extabindex  start:0x8002B2A4 end:0x8002B2EC
-	.text       start:0x80246DE4 end:0x80247B8C
-	.data       start:0x804EEAC4 end:0x804EEAE0
+game/clRecDisp.cpp:
+	extab       start:0x8001D5C0 end:0x8001DA34
+	extabindex  start:0x8002B274 end:0x8002B2EC
+	.text       start:0x80246460 end:0x80247B8C
+	.rodata     start:0x803EF7C0 end:0x803EF848
+	.data       start:0x804EE8F0 end:0x804EEAE0
+	.sdata      start:0x806D0860 end:0x806D0878
 
 game/RaceDigitListErase.cpp:
 	extab       start:0x8001DA34 end:0x8001DA3C
