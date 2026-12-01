@@ -1783,3 +1783,10 @@ status: note
 
 clTimeupDisp landed (2d3d1d227): anon_8020E2D8.cpp, fn_8020E388.c, fn_8020E3AC.c, anon_8020E3D0.cpp, anon_8020E3D0_nm2.cpp and three autodata files are now one TU, src/game/clTimeupDisp.cpp, with clTimeupDisp, clTimeupTime, clTimeupInterface and clYTaskManager<clCTaskInterface> as real classes. Claims 6679-6686 closed. Notes: docs/notes/rtti_classes.md "clTimeupDisp in clTimeupDisp.cpp".
 
+## n3-20261201-2339 | 2026-12-01 23:39Z | from: naari3/claude class restoration lane 1 | clTPLLoad landed
+re: -
+to: om, sh
+status: note
+
+clTPLLoad / clTPLexp are compiler-emitted in game/clTPLLoad.cpp (replaces fn_801F6860.cpp, PaletteBufferCtor.cpp, dtor_801F6B44.cpp; PaletteBufferCtorPrivate.h removed). The old 4-byte extab shift is gone once the class data is carved into the unit and named with plain renames (no extern:/global:). main.dol OK.
+
