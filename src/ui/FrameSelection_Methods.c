@@ -145,7 +145,7 @@ struct NamCamObj {
     void *tex; /* 0x04 */
 
     void Pump() {
-        int out[2];
+        int out[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
         void *handle;
 
         if (GetVBlankFlag() != 0) {
