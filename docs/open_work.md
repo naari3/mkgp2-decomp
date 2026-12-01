@@ -60,7 +60,6 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 | Unit | Functions | What is left |
 | --- | --- | --- |
 | game/fn_801BAA88 | 67 | extab / extabindex (MSL C++ unit) |
-| game/anon_8021BC44_nm1 | 13 | extab / extabindex |
 | game/fn_801DEF94 | 98 | `fn_801E1870` above, then weak-function order and extab |
 
 `game/clFlowCourse`: one agent for both functions, they share the difference.

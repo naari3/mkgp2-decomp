@@ -75,22 +75,26 @@ TimeAttackResult::TimeAttackResult()
 }
 
 void TimeAttackResult::Draw() {
-    ResCtrl bg;
-    unsigned int c = lbl_806DB0A8 * fade;
-    bg.mode = 2;
-    bg.SetSize(lbl_806DB0AC, lbl_806DB0B0);
-    bg.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
-    bg.SetColor(c);
-    fn_8011FAFC(&bg, 7);
+    {
+        ResCtrl bg;
+        unsigned int c = lbl_806DB0A8 * fade;
+        bg.mode = 2;
+        bg.SetSize(lbl_806DB0AC, lbl_806DB0B0);
+        bg.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
+        bg.SetColor(c);
+        fn_8011FAFC(&bg, 7);
+    }
     if (done != 1) {
         fn_801A0004(course.p);
-        ResCtrl band;
-        unsigned int c2 = PackColor(0x3C, 0x28, 0x0A, (int)(lbl_806DB0B4 * course.p->alpha));
-        band.mode = 2;
-        band.SetSize(lbl_806DB0AC, lbl_806DB0B0);
-        band.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
-        band.SetColor(c2);
-        fn_8011FAFC(&band, 0);
+        {
+            ResCtrl band;
+            unsigned int c2 = PackColor(0x3C, 0x28, 0x0A, (int)(lbl_806DB0B4 * course.p->alpha));
+            band.mode = 2;
+            band.SetSize(lbl_806DB0AC, lbl_806DB0B0);
+            band.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
+            band.SetColor(c2);
+            fn_8011FAFC(&band, 0);
+        }
         fn_8023CD54(prompt.p);
         if (banner != 0) {
             banner->Draw();

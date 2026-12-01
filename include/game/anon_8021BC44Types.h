@@ -112,6 +112,7 @@ struct TextSprite {
     char pad01C[0x22C - 0x1C];
     float spacing;
     TextSprite();
+    ~TextSprite() {}
 };
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
