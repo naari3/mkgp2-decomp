@@ -3669,34 +3669,53 @@ static inline void CmuQuatAxisAngle(CmuQuat *q, const PfsVec *axis, float angle)
     q->z = az * s;
     q->w = CmuCosf(half);
 }
-static inline void CmuMtxIdentity(CmuMtx *m) {
+
+/* The shape below is read off the target (docs/regalloc_patterns.md section 124):
+ * - the zero loop comes first: `q->w` is then read in another block than the
+ *   one that stored it, and the forwarded load stays `frsp w, c`;
+ * - seven sums are locals computed before a second loop (the diagonal ones),
+ *   the yz/wx products and their sums after it: the target computes them in
+ *   exactly this order, apart from the nine results.
+ * fakematch (hand): the declaration order of the seven sums (it sets their
+ * registers) and the diagonal written as a loop.
+ * natural: unknown; an identity helper followed by nine plain assignments
+ * gives the sums in statement order. */
+static inline void CmuMtxFromQuat(CmuMtx *m, const CmuQuat *q) {
     int i;
     for (i = 0; i < 16; i++) {
         m->f[i] = 0.0f;
     }
-    m->f[0] = m->f[5] = m->f[10] = m->f[15] = 1.0f;
-}
-static inline void CmuMtxFromQuat(CmuMtx *m, const CmuQuat *q) {
     float xx = q->x * q->x;
     float yy = q->y * q->y;
     float zz = q->z * q->z;
     float xy = q->x * q->y;
-    float wz = (float)(double)q->w * q->z;
+    float wz = q->w * q->z;
     float xz = q->x * q->z;
-    float wy = (float)(double)q->w * q->y;
+    float wy = q->w * q->y;
+    float s8, s1, s5, s0, s2, s4, s10;
+    s1 = xy + wz;
+    s4 = xy - wz;
+    s8 = xz + wy;
+    s2 = xz - wy;
+    s5 = xx + zz;
+    s10 = xx + yy;
+    s0 = yy + zz;
+    for (i = 0; i < 4; i++) {
+        m->f[i * 5] = 1.0f;
+    }
     float yz = q->y * q->z;
-    float wx = (float)(double)q->w * q->x;
-    CmuMtxIdentity(m);
-    m->f[0] = 1.0f - 2.0f * (yy + zz);
-    m->f[4] = 2.0f * (xy - wz);
-    m->f[8] = 2.0f * (xz + wy);
-    m->f[1] = 2.0f * (xy + wz);
-    m->f[5] = 1.0f - 2.0f * (xx + zz);
+    float wx = q->w * q->x;
+    m->f[0] = 1.0f - 2.0f * s0;
+    m->f[4] = 2.0f * s4;
+    m->f[8] = 2.0f * s8;
+    m->f[1] = 2.0f * s1;
+    m->f[5] = 1.0f - 2.0f * s5;
     m->f[9] = 2.0f * (yz - wx);
-    m->f[2] = 2.0f * (xz - wy);
+    m->f[2] = 2.0f * s2;
     m->f[6] = 2.0f * (yz + wx);
-    m->f[10] = 1.0f - 2.0f * (xx + yy);
+    m->f[10] = 1.0f - 2.0f * s10;
 }
+
 static inline void CmuMtxMul(CmuMtx *a, const CmuMtx *b, float *t) {
     const float *row = a->f;
     const float *column;
