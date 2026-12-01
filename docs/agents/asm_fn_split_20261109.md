@@ -35,6 +35,35 @@ doldecomp/melee, AxioDL/musyx and projectPiki/pikmin2 (TRK `targimpl.c`).
 
 So group A has no C work left.
 
+### Recheck (n3, 2026-12-01, main 66ced58)
+
+Asked again why SDK code is still `asm` when reference decomps exist. Result:
+still nothing to convert.
+
+- A plain grep finds 148 `asm` function definitions in SDK/library sources
+  (dolphin 128, TRK 9, musyx 6, init 3, Runtime 1, sysdolphin 1), not 90:
+  `tools/scan_asm_fns.py` lists only functions that have an address. The other
+  58 are in the reference sources but are stripped by the linker (most of
+  PPCArch, half of OSCache, `PSMTX44*`, `ReadFPSCR`/`WriteFPSCR`; `GetR2`
+  is a local helper).
+- Each of the 148 names was looked up again in doldecomp/dolsdk2004,
+  projectPiki/pikmin2, doldecomp/melee and AxioDL/musyx (CC0): every one is an
+  `asm` function there as well. pikmin2 has C-looking hits for some, but
+  those are empty `// UNUSED FUNCTION` stubs for stripped functions.
+  `HSD_SaveContext` is the only one without a reference.
+- Independent of the references, each body uses something MWCC cannot emit
+  from C: `mfspr`/`mtspr`/`mfmsr`/`mtmsr`, `rfi`, `sc`, cache ops
+  (`dcbf`/`dcbz_l`/`icbi`), time base, paired singles (`psq_l`, `ps_*`),
+  reads of r1/r2/r13, or a tail branch with a non-ABI register hand-off
+  (`OSLoadFPUContext`, the exception handler stubs). The MusyX DSP loops
+  (`HandleReverb`, `DoCrossTalk`, `do_src1/2`, `sndSqrt`, `sndCos`) are
+  hand-optimised in the original too (named `i2fMagic` constant, `0x4330`
+  pre-stored to four stack slots, `ps_merge`); AxioDL keeps C versions only
+  as the non-MWERKS fallback.
+- The 65 `asm { }` blocks inside C functions (PS* in mtx/vec/quat/mtx44,
+  GXTransform/GXLight, GQR setup in OS.c, THPDec, `FORCE_DONT_INLINE`) are the
+  same kind: paired singles, SPRs and `dcbz`, written that way in the SDK.
+
 ## A. SDK / libraries (Dolphin OS/PPC/mtx, TRK, init, MusyX, HSD): 91 functions, 10028 bytes
 
 | address | size | TU (src/) | function |
