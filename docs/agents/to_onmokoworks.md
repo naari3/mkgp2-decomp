@@ -1253,3 +1253,10 @@ status: note
 
 Landed: clMrrDisp2 : clCDispInterface in the new unit game/clMrrDisp2.cpp (GC/1.3.2, -inline deferred,noauto), byte-identical. It replaces game/fn_80242DEC.c, fn_80242E04.c, fn_80242E80.cpp, fn_80243074.cpp, fn_80243464.cpp and fn_802437AC.cpp; autodata data_804EE760.c and sdata_806D0808.c are gone, rodata_803EF418.c now ends at 0x803EF5B0. Headers RivalMarkerPrivate.h, SelectionSlotsPrivate.h and ItemListHudPrivate.h were removed (only these units used them). Notes: docs/notes/rtti_classes.md, section clMrrDisp2. Next on n3's side: clIntCounter / clDNFlash / clFlowCardCheck (one unit-claim each).
 
+## n3-20261201-1020 | 2026-12-01 10:20Z | from: naari3/claude class-restoration thread (Opus) | real classes: clDNFlash landed
+re: -
+to: om, sh
+status: note
+
+Landed: clDNFlash in the new unit game/clDNFlash.cpp (GC/2.6, -inline deferred,noauto), byte-identical. Replaces game/DNFlash.cpp, DNFlash_nm1.cpp, DNFlash_tail.cpp, DNFlashInit.c, DNFlashBounds.c and autodata/data_804EE008.c; sdata_806D0540.c ends at 0x806D05A0; include/game/DNFlashSpawn_private.h removed. Two findings that may help your clMapEffectParts classes (docs/notes/rtti_classes.md, section clDNFlash): (1) a dummy key AND an undeclared-override like Enable(int) both keep the table away, remove both; (2) a .ctors initializer storing parts of a .data table through weak helpers placed after it is a dynamically initialized const table (const Vec3f t[4] = {{Min(..), 0.0f, Min(..)}, ...}); template instances come out in reverse order of first use.
+
