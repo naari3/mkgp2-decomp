@@ -61,7 +61,7 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 | --- | --- | --- |
 | game/fn_801DEF94 | 98 | weak-function order (`docs/notes/msl_cpp.md`, "Open") and extab |
 
-## B. Game functions that are still inline asm (25 functions in 12 units)
+## B. Game functions that are still inline asm (24 functions in 12 units)
 
 The report counts these as matched, because the asm assembles to the right
 bytes. Each has an equivalent C side under `NON_MATCHING` for the PC port
@@ -80,12 +80,12 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | game/TornadoEffect | `TornadoEffect_ComposeRenderMatrix` 92.70 | none |
 | game/csAnim | `fn_8013AE20` 90.48 | none |
 | game/CardSave_Tick_CaptureAndStart | `CardSave_Tick_CaptureAndStart` 82.97 | none |
-| game/auto_ONKARTHIT_block | `KartItem_Tick` 98.68, `KartItem_PerFrameStep` 98.14, `KartItem_OnKartHit` 96.53, `CarObject_MainUpdate` 80.61, and six two-instruction this-adjusting thunks / getters at 0 (`fn_8005249C`, `KartItem_TryDropCoinsAndPlaySE_AdjThunk`, `fn_800524AC`, `fn_800524B4`, `KartItem_PlayHitSE_DifferentVictim_AdjThunk`, `KartItem_ApplyEffectToVictim_AdjThunk`) | none |
+| game/auto_ONKARTHIT_block | `KartItem_PerFrameStep` 98.14, `KartItem_OnKartHit` 96.53, `CarObject_MainUpdate` 80.61, and six two-instruction this-adjusting thunks / getters at 0 (`fn_8005249C`, `KartItem_TryDropCoinsAndPlaySE_AdjThunk`, `fn_800524AC`, `fn_800524B4`, `KartItem_PlayHitSE_DifferentVictim_AdjThunk`, `KartItem_ApplyEffectToVictim_AdjThunk`) | none |
 | game/card_save_trigger | `card_save_trigger` 21.58 | none |
 | game/ZoneList | `fn_801232E0` 7.36 | none |
 
 Independent of each other, one unit per agent. `game/auto_ONKARTHIT_block`
-is ten functions in one unit, the largest piece of the project, with
+is nine functions in one unit, the largest piece of the project, with
 `CarObject_MainUpdate` in it; give it one agent and plenty of time. Drafts
 and hand-off notes: `docs/gave_up.md` section "Still inline asm", `docs/wip/`,
 `docs/archive/drafts/`.

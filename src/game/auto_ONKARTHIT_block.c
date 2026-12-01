@@ -1207,11 +1207,7 @@ unsigned char KartItem_TryDropCoinsAndPlaySE(KartItemDropView *self, int count, 
 int KartItem_TryCancelIfDropAllowed(KartItemDropView *self);
 void KartItem_ApplyImpactImpulseAndRumble(KartItemOpsView *self, int mode, float x, float y, float z);
 void KartItem_RenderPipelinedWithEffects(KartItemRenderView *self);
-#ifdef NON_MATCHING
 void KartItem_Tick(KartItemTickView *self);
-#else
-void KartItem_Tick(void);
-#endif
 #ifdef NON_MATCHING
 struct PfsKartView;
 void KartItem_PerFrameStep(struct PfsKartView *self, void *arg);
@@ -3148,9 +3144,25 @@ void KartItem_RenderPipelinedWithEffects(KartItemRenderView *self) { /* 0x8004B9
 }
 #pragma exceptions reset
 
-#define VF(x) (*(volatile float *)&(x))
-#ifdef NON_MATCHING
-/* NON_MATCHING: equivalent C, 98.8 % when written (docs/archive/drafts/Class2_expansion_nearmatches.handoff.md, appendix C). */
+/* fakematch (hand): `e` is a local of KartItem_Tick that this inline writes through a
+ * pointer. The index has to be a local of an inline (a front-end temporary, so that the
+ * strength-reduced `i * 8` starts as `mr` from it, see docs/regalloc_patterns.md section 113, item 5)
+ * while the entry pointer has to be numbered below `mv5`.
+ * natural: one inline (or the function itself) owning both `i` and the entry pointer. */
+static inline void TickFindSpeed(KartMovementTickView *mv5, float *best, SpeedTableEntry **pe) {
+    int i2;
+    *best = 0.0f;
+    for (i2 = 0; i2 < (*pe = &mv5->table[mv5->tableIdx])->count; i2++) {
+        if ((float)__fabs((*pe)->pairs[i2].key - (*pe)->refSpeed) < 1.0f) {
+            *best = mv5->table[mv5->tableIdx].pairs[i2].value;
+            break;
+        }
+    }
+}
+static inline void TickVecSet(float *v, float x, float y, float z) { v[0] = x; v[1] = y; v[2] = z; }
+/* fakematch (hand): VF() marks the stores the target reloads straight after writing
+ * (the sqrtf result slot and the two wrap-around subtractions).
+ * natural: sqrtf() from the SDK header and plain `x -= 1.0f`. */
 #define VF(x) (*(volatile float *)&(x))
 #pragma exceptions off
 void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
@@ -3164,6 +3176,9 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
     } s;
     float *mtx;             /* r30: movement->mtx98 */
     double guess;
+    float vx;
+    float vy;
+    float vz;
     float spd;
     float spdJ;
     float ratio;
@@ -3174,12 +3189,12 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
     float px;
     float sum;
     float pz;
-    float o0;
-    float o1;
-    float o2;
-    float u0;
-    float u1;
     float u2;
+    float u1;
+    float u0;
+    float o2;
+    float o1;
+    float o0;
     float drift;            /* f31 */
     float best;             /* f28 */
     float vol;
@@ -3197,12 +3212,10 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
 
         vm = CObj_GetViewMatrix_Cached(GetCourseScene3D());
         mv2 = self->movement;
+        TickVecSet(s.vel, mv2->velX, mv2->velY, mv2->velZ);
         for (i = 0; i < 16; i++) {
             s.m[i] = 0.0f;
         }
-        s.vel[0] = mv2->velX;
-        s.vel[1] = mv2->velY;
-        s.vel[2] = mv2->velZ;
         ty = (float)(double)s.vel[1];
         tx = (float)(double)s.vel[0];
         tz = (float)(double)s.vel[2];
@@ -3211,10 +3224,7 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         sum = px + py;
         pz = tz * tz;
         spd = pz + sum;
-        s.m[0] = 1.0f;
-        s.m[5] = 1.0f;
-        s.m[10] = 1.0f;
-        s.m[15] = 1.0f;
+        s.m[0] = s.m[5] = s.m[10] = s.m[15] = 1.0f;
         s.m[0] = vm[0];
         s.m[4] = vm[1];
         s.m[8] = vm[2];
@@ -3249,9 +3259,12 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
             s.vel[2] = s.vel[2] * inv;
         }
         ratio = spdJ / 220.0f;
-        o0 = s.m[0] * s.vel[0] + s.vel[1] * s.m[4] + s.vel[2] * s.m[8];
-        o1 = s.m[1] * s.vel[0] + s.vel[1] * s.m[5] + s.vel[2] * s.m[9];
-        o2 = s.vel[0] * s.m[2] + s.vel[1] * s.m[6] + s.vel[2] * s.m[10];
+        vx = s.vel[0];
+        vy = s.vel[1];
+        vz = s.vel[2];
+        o0 = s.m[0] * vx + vy * s.m[4] + vz * s.m[8];
+        o1 = s.m[1] * vx + vy * s.m[5] + vz * s.m[9];
+        o2 = vx * s.m[2] + vy * s.m[6] + vz * s.m[10];
         s.vel[0] = o0;
         s.vel[1] = o1;
         s.vel[2] = o2;
@@ -3340,7 +3353,7 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         }
     }
     if (self->movement->airborne2bd == 1) {
-        self->airTimerB8 = self->airTimerB8 + 0.016666668f;
+        self->airTimerB8 += 0.016666668f;
         if (self->airCapBC > 0.0f && self->airTimerB8 > self->airCapBC) {
             self->movement->steer2d4 = 80.0f;
         }
@@ -3357,8 +3370,6 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         }
     }
     {
-        int i2;
-        int off;
         KartMovementTickView *mv5;
 
         gate = self->gateA8;
@@ -3366,23 +3377,13 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         mv5 = self->movement;
         if (gate == 1) {
             if (mv5->airborne2bd == 1 && self->airTimerB8 > 0.06666667f) {
-                drift = drift * 1.1f;
+                drift *= 1.1f;
                 vol = Saturate_Double(drift * (mv5->speed / mv5->table[mv5->tableIdx].refSpeed),
                                       0.0f, drift);
             } else if (mv5->byte20 == 1) {
                 SpeedTableEntry *e;
 
-                i2 = 0;
-                best = 0.0f;
-                off = i2;
-                while (i2 < (e = &mv5->table[mv5->tableIdx])->count) {
-                    if ((float)__fabs(*(const float *)((const char *)e->pairs + off) - e->refSpeed) < 1.0f) {
-                        best = mv5->table[mv5->tableIdx].pairs[i2].value;
-                        break;
-                    }
-                    off += 8;
-                    i2 += 1;
-                }
+                TickFindSpeed(mv5, &best, &e);
                 if (mv5->capFlag22 == 1) {
                     if (best >= 55.555557f) {
                         best = 55.555557f;
@@ -3427,593 +3428,6 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
     SoundVolumePan_Update(self->soundCtrl);
 }
 #pragma exceptions reset
-#undef VF
-#else
-asm void KartItem_Tick(void) { /* 0x8004BAAC size:0x874 */
-    nofralloc
-    stwu r1, -0xc0(r1)
-    mflr r0
-    stw r0, 0xc4(r1)
-    stfd f31, 0xb0(r1)
-    psq_st f31, 0xb8(r1), 0, 0
-    stfd f30, 0xa0(r1)
-    psq_st f30, 0xa8(r1), 0, 0
-    stfd f29, 0x90(r1)
-    psq_st f29, 0x98(r1), 0, 0
-    stfd f28, 0x80(r1)
-    psq_st f28, 0x88(r1), 0, 0
-    stw r31, 0x7c(r1)
-    stw r30, 0x78(r1)
-    mr r31, r3
-    lwz r3, 0x28(r3)
-    addi r30, r3, 0x98
-    bl GetCourseScene3D
-    cmplwi r3, 0x0
-    beq KartItem_Tick_L_8004BDC0
-    bl GetCourseScene3D
-    bl CObj_GetViewMatrix_Cached
-    cmplwi r3, 0x0
-    beq KartItem_Tick_L_8004BDC0
-    bl GetCourseScene3D
-    bl CObj_GetViewMatrix_Cached
-    lwz r4, 0x28(r31)
-    lfs f31, lbl_806D26EC(r2)
-    lfs f29, 0x180(r4)
-    lfs f30, 0x17c(r4)
-    frsp f0, f29
-    lfs f28, 0x184(r4)
-    frsp f1, f30
-    stfs f31, 0x2c(r1)
-    frsp f2, f28
-    lfs f13, lbl_806D26FC(r2)
-    fmuls f1, f1, f1
-    stfs f31, 0x40(r1)
-    fmuls f0, f0, f0
-    lfs f12, 0x0(r3)
-    fmuls f2, f2, f2
-    stfs f31, 0x54(r1)
-    fadds f0, f1, f0
-    stfs f31, 0x68(r1)
-    lfs f11, 0x4(r3)
-    stfs f31, 0x3c(r1)
-    fadds f0, f2, f0
-    lfs f10, 0x8(r3)
-    stfs f31, 0x4c(r1)
-    lfs f9, 0xc(r3)
-    stfs f31, 0x5c(r1)
-    fcmpo cr0, f0, f31
-    lfs f8, 0x10(r3)
-    stfs f31, 0x30(r1)
-    lfs f7, 0x14(r3)
-    stfs f13, 0x40(r1)
-    lfs f6, 0x18(r3)
-    stfs f31, 0x50(r1)
-    lfs f5, 0x1c(r3)
-    stfs f31, 0x60(r1)
-    lfs f4, 0x20(r3)
-    stfs f31, 0x34(r1)
-    lfs f3, 0x24(r3)
-    stfs f31, 0x44(r1)
-    lfs f2, 0x28(r3)
-    stfs f13, 0x54(r1)
-    lfs f1, 0x2c(r3)
-    stfs f31, 0x64(r1)
-    stfs f13, 0x2c(r1)
-    stfs f30, 0x20(r1)
-    stfs f29, 0x24(r1)
-    stfs f28, 0x28(r1)
-    stfs f31, 0x38(r1)
-    stfs f31, 0x48(r1)
-    stfs f31, 0x58(r1)
-    stfs f13, 0x68(r1)
-    stfs f12, 0x2c(r1)
-    stfs f11, 0x3c(r1)
-    stfs f10, 0x4c(r1)
-    stfs f9, 0x5c(r1)
-    stfs f8, 0x30(r1)
-    stfs f7, 0x40(r1)
-    stfs f6, 0x50(r1)
-    stfs f5, 0x60(r1)
-    stfs f4, 0x34(r1)
-    stfs f3, 0x44(r1)
-    stfs f2, 0x54(r1)
-    stfs f1, 0x64(r1)
-    ble KartItem_Tick_L_8004BC58
-    frsqrte f2, f0
-    lfd f4, lbl_806D2720(r2)
-    lfd f3, lbl_806D2728(r2)
-    fmul f1, f2, f2
-    fmul f2, f4, f2
-    fnmsub f1, f0, f1, f3
-    fmul f2, f2, f1
-    fmul f1, f2, f2
-    fmul f2, f4, f2
-    fnmsub f1, f0, f1, f3
-    fmul f2, f2, f1
-    fmul f1, f2, f2
-    fmul f2, f4, f2
-    fnmsub f1, f0, f1, f3
-    fmul f1, f2, f1
-    fmul f0, f0, f1
-    frsp f0, f0
-    stfs f0, 0x8(r1)
-    lfs f0, 0x8(r1)
-    KartItem_Tick_L_8004BC58:
-    lfs f3, lbl_806D26EC(r2)
-    fcmpo cr0, f0, f3
-    cror eq, lt, eq
-    bne KartItem_Tick_L_8004BC78
-    stfs f3, 0x28(r1)
-    stfs f3, 0x24(r1)
-    stfs f3, 0x20(r1)
-    b KartItem_Tick_L_8004BCA8
-    KartItem_Tick_L_8004BC78:
-    lfs f1, lbl_806D26FC(r2)
-    fmr f3, f0
-    lfs f2, 0x20(r1)
-    fdivs f4, f1, f0
-    lfs f1, 0x24(r1)
-    lfs f0, 0x28(r1)
-    fmuls f2, f2, f4
-    fmuls f1, f1, f4
-    fmuls f0, f0, f4
-    stfs f2, 0x20(r1)
-    stfs f1, 0x24(r1)
-    stfs f0, 0x28(r1)
-    KartItem_Tick_L_8004BCA8:
-    lfs f0, lbl_806D274C(r2)
-    lfs f6, 0x24(r1)
-    fdivs f10, f3, f0
-    lfs f2, 0x3c(r1)
-    lfs f1, 0x40(r1)
-    lfs f0, 0x44(r1)
-    lfs f8, 0x20(r1)
-    lfs f5, 0x2c(r1)
-    fmuls f2, f6, f2
-    lfs f9, 0x28(r1)
-    lfs f7, 0x4c(r1)
-    fmuls f3, f6, f1
-    lfs f4, 0x30(r1)
-    fmuls f1, f6, f0
-    fmadds f6, f5, f8, f2
-    lfs f2, 0x34(r1)
-    fmadds f4, f4, f8, f3
-    lfs f5, 0x50(r1)
-    lfs f0, 0x110(r31)
-    fmadds f2, f8, f2, f1
-    fmadds f7, f9, f7, f6
-    lfs f3, 0x54(r1)
-    fmadds f6, f9, f5, f4
-    lfs f1, lbl_806D26FC(r2)
-    fmadds f5, f9, f3, f2
-    fmuls f4, f7, f10
-    stfs f7, 0x20(r1)
-    fmuls f3, f6, f10
-    fmuls f2, f5, f10
-    fadds f0, f0, f4
-    stfs f6, 0x24(r1)
-    stfs f5, 0x28(r1)
-    stfs f0, 0x110(r31)
-    lfs f0, 0x114(r31)
-    stfs f4, 0x20(r1)
-    fsubs f0, f0, f3
-    stfs f3, 0x24(r1)
-    stfs f2, 0x28(r1)
-    stfs f0, 0x114(r31)
-    b KartItem_Tick_L_8004BD54
-    KartItem_Tick_L_8004BD48:
-    lfs f0, 0x110(r31)
-    fsubs f0, f0, f1
-    stfs f0, 0x110(r31)
-    KartItem_Tick_L_8004BD54:
-    lfs f0, 0x110(r31)
-    fcmpo cr0, f0, f1
-    bgt KartItem_Tick_L_8004BD48
-    lfs f2, lbl_806D26FC(r2)
-    lfs f0, lbl_806D26EC(r2)
-    b KartItem_Tick_L_8004BD74
-    KartItem_Tick_L_8004BD6C:
-    fadds f1, f2, f1
-    stfs f1, 0x110(r31)
-    KartItem_Tick_L_8004BD74:
-    lfs f1, 0x110(r31)
-    fcmpo cr0, f1, f0
-    blt KartItem_Tick_L_8004BD6C
-    lfs f1, lbl_806D26FC(r2)
-    b KartItem_Tick_L_8004BD94
-    KartItem_Tick_L_8004BD88:
-    lfs f0, 0x114(r31)
-    fsubs f0, f0, f1
-    stfs f0, 0x114(r31)
-    KartItem_Tick_L_8004BD94:
-    lfs f0, 0x114(r31)
-    fcmpo cr0, f0, f1
-    bgt KartItem_Tick_L_8004BD88
-    lfs f2, lbl_806D26FC(r2)
-    lfs f0, lbl_806D26EC(r2)
-    b KartItem_Tick_L_8004BDB4
-    KartItem_Tick_L_8004BDAC:
-    fadds f1, f2, f1
-    stfs f1, 0x114(r31)
-    KartItem_Tick_L_8004BDB4:
-    lfs f1, 0x114(r31)
-    fcmpo cr0, f1, f0
-    blt KartItem_Tick_L_8004BDAC
-    KartItem_Tick_L_8004BDC0:
-    lwz r3, g_shadowAreaMgr(r13)
-    lfs f1, 0x30(r30)
-    lfs f2, 0x34(r30)
-    lfs f3, 0x38(r30)
-    bl ShadowAreaMgr_QueryPoint
-    clrlwi r0, r3, 24
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004BDE8
-    lwz r3, 0x34(r31)
-    bl TornadoEffect_TriggerField140
-    KartItem_Tick_L_8004BDE8:
-    lfs f7, lbl_806D2714(r2)
-    lfs f0, 0x10(r30)
-    lfs f1, 0x14(r30)
-    lfs f8, lbl_806D26EC(r2)
-    fmuls f4, f7, f0
-    lfs f0, 0x18(r30)
-    fmuls f2, f7, f1
-    lfs f3, 0x4(r30)
-    lfs f5, 0x0(r30)
-    fmuls f0, f7, f0
-    lfs f1, 0x8(r30)
-    fmadds f2, f3, f8, f2
-    fmadds f5, f5, f8, f4
-    lfs f4, 0x24(r30)
-    fmadds f0, f8, f1, f0
-    lfs f6, 0x20(r30)
-    fmadds f2, f8, f4, f2
-    lfs f3, 0x28(r30)
-    lfs f4, 0x34(r30)
-    fmadds f1, f8, f6, f5
-    lfs f5, 0x30(r30)
-    fmadds f0, f8, f3, f0
-    fadds f2, f4, f2
-    lfs f4, 0x38(r30)
-    stfs f7, 0x18(r1)
-    fadds f1, f5, f1
-    lwz r3, 0x34(r31)
-    stfs f8, 0x14(r1)
-    fadds f3, f4, f0
-    stfs f8, 0x1c(r1)
-    stfs f1, 0x14(r1)
-    stfs f2, 0x18(r1)
-    stfs f3, 0x1c(r1)
-    bl TornadoEffect_SetMatrixRow0_5c
-    lwz r3, 0x34(r31)
-    mr r4, r30
-    bl TornadoEffect_SetMatrix1c
-    lwz r3, 0x34(r31)
-    lfs f1, 0x9c(r31)
-    bl TornadoEffect_SetFieldAc
-    lwz r5, 0x28(r31)
-    lbz r0, 0x2bc(r5)
-    lwz r4, 0x2c4(r5)
-    lwz r3, 0x2c8(r5)
-    cmplwi r0, 0x0
-    stw r4, 0x10(r1)
-    stw r3, 0xc(r1)
-    bne KartItem_Tick_L_8004BFA4
-    lbz r0, 0x2bd(r5)
-    cmplwi r0, 0x0
-    bne KartItem_Tick_L_8004BFA4
-    lwz r3, 0x40(r31)
-    lwz r3, 0x4(r3)
-    bl ItemStateGuard_IsActive
-    clrlwi. r0, r3, 24
-    bne KartItem_Tick_L_8004BED8
-    lwz r3, 0x34(r31)
-    lwz r4, 0x10(r1)
-    lwz r5, 0xc(r1)
-    bl TornadoEffect_SetColorPairC8CC
-    KartItem_Tick_L_8004BED8:
-    lwz r30, 0x24(r31)
-    li r4, 0x0
-    lwz r3, 0x28(r31)
-    bl KartMovement_CalcSpeedWithCoinBonus
-    lwz r4, 0x10(r1)
-    mr r3, r30
-    lwz r5, 0xc(r1)
-    bl KartAudioChannel_PlayColorMatchSE
-    lwz r3, 0x28(r31)
-    lbz r0, 0x2be(r3)
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004BF3C
-    lfs f1, lbl_806D2750(r2)
-    lfs f0, 0xb8(r31)
-    lwz r3, 0x34(r31)
-    fmuls f1, f1, f0
-    bl TornadoEffect_ClearFlagC0AndSetC4
-    lbz r0, 0x20(r31)
-    cmplwi r0, 0x0
-    beq KartItem_Tick_L_8004BF3C
-    bl StrPcb_GetInstance
-    lfs f1, lbl_806D26E4(r2)
-    li r4, 0xc
-    li r5, 0x2
-    bl StrPcb_SetTimer3034_38
-    KartItem_Tick_L_8004BF3C:
-    lwz r3, 0x28(r31)
-    lbz r0, 0x2bd(r3)
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004BF54
-    li r0, 0x0
-    b KartItem_Tick_L_8004BF58
-    KartItem_Tick_L_8004BF54:
-    lbz r0, 0x2dc(r3)
-    KartItem_Tick_L_8004BF58:
-    clrlwi r0, r0, 24
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004BF84
-    lwz r3, 0x24(r31)
-    lfs f1, lbl_806D26FC(r2)
-    bl MediaBoard_PollCompletion
-    lwz r3, 0x34(r31)
-    lfs f1, lbl_806D26FC(r2)
-    lfs f2, lbl_806D26EC(r2)
-    bl TornadoEffect_SetScalePairB0BC
-    b KartItem_Tick_L_8004C004
-    KartItem_Tick_L_8004BF84:
-    lwz r3, 0x24(r31)
-    lfs f1, lbl_806D26EC(r2)
-    bl MediaBoard_PollCompletion
-    lwz r3, 0x34(r31)
-    lfs f1, lbl_806D26EC(r2)
-    lfs f2, lbl_806D26FC(r2)
-    bl TornadoEffect_SetScalePairB0BC
-    b KartItem_Tick_L_8004C004
-    KartItem_Tick_L_8004BFA4:
-    lwz r3, 0x40(r31)
-    lwz r3, 0x4(r3)
-    bl ItemStateGuard_IsActive
-    clrlwi r0, r3, 24
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004BFCC
-    lwz r3, 0x34(r31)
-    li r4, 0x0
-    li r5, 0x0
-    bl TornadoEffect_SetColorPairC8CC
-    KartItem_Tick_L_8004BFCC:
-    lwz r3, 0x24(r31)
-    lfs f1, lbl_806D26EC(r2)
-    bl MediaBoard_PollCompletion
-    lwz r3, 0x24(r31)
-    li r4, 0x0
-    lfs f1, lbl_806D26EC(r2)
-    li r5, 0x0
-    bl KartAudioChannel_PlayColorMatchSE
-    lfs f1, lbl_806D26EC(r2)
-    lwz r3, 0x34(r31)
-    fmr f2, f1
-    bl TireEffect_ResetSpin
-    lwz r3, 0x34(r31)
-    bl TornadoEffect_SetFlagC0
-    KartItem_Tick_L_8004C004:
-    lwz r3, 0x28(r31)
-    lbz r0, 0x2bd(r3)
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004C050
-    lfs f2, 0xb8(r31)
-    lfs f1, lbl_806D2730(r2)
-    lfs f0, lbl_806D26EC(r2)
-    fadds f1, f2, f1
-    stfs f1, 0xb8(r31)
-    lfs f1, 0xbc(r31)
-    fcmpo cr0, f1, f0
-    ble KartItem_Tick_L_8004C064
-    lfs f0, 0xb8(r31)
-    fcmpo cr0, f0, f1
-    ble KartItem_Tick_L_8004C064
-    lfs f0, lbl_806D2754(r2)
-    lwz r3, 0x28(r31)
-    stfs f0, 0x2d4(r3)
-    b KartItem_Tick_L_8004C064
-    KartItem_Tick_L_8004C050:
-    lfs f1, lbl_806D26EC(r2)
-    lfs f0, lbl_806D2758(r2)
-    stfs f1, 0xb8(r31)
-    lwz r3, 0x28(r31)
-    stfs f0, 0x2d4(r3)
-    KartItem_Tick_L_8004C064:
-    lwz r3, 0x3c(r31)
-    bl KartEffectFadeTransit_IsActive
-    clrlwi. r0, r3, 24
-    bne KartItem_Tick_L_8004C0A0
-    lfs f2, 0x10c(r31)
-    lfs f1, lbl_806D275C(r2)
-    fcmpo cr0, f2, f1
-    ble KartItem_Tick_L_8004C0A0
-    lfs f0, lbl_806D2760(r2)
-    fsubs f0, f2, f0
-    stfs f0, 0x10c(r31)
-    lfs f0, 0x10c(r31)
-    fcmpo cr0, f0, f1
-    bge KartItem_Tick_L_8004C0A0
-    stfs f1, 0x10c(r31)
-    KartItem_Tick_L_8004C0A0:
-    lbz r0, 0xa8(r31)
-    lfs f31, 0x10c(r31)
-    cmplwi r0, 0x1
-    lwz r6, 0x28(r31)
-    bne KartItem_Tick_L_8004C210
-    lbz r0, 0x2bd(r6)
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004C108
-    lfs f1, 0xb8(r31)
-    lfs f0, lbl_806D2764(r2)
-    fcmpo cr0, f1, f0
-    ble KartItem_Tick_L_8004C108
-    lwz r0, 0x8(r6)
-    lfs f0, lbl_806D2768(r2)
-    mulli r0, r0, 0x18
-    lwz r3, 0x24(r6)
-    fmuls f31, f31, f0
-    lfs f1, 0xc(r6)
-    lfs f2, lbl_806D26EC(r2)
-    add r3, r3, r0
-    lfs f0, 0x8(r3)
-    fmr f3, f31
-    fdivs f0, f1, f0
-    fmuls f1, f31, f0
-    bl Saturate_Double
-    b KartItem_Tick_L_8004C23C
-    KartItem_Tick_L_8004C108:
-    lbz r0, 0x20(r6)
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004C1D8
-    li r4, 0x0
-    lfs f28, lbl_806D26EC(r2)
-    lfs f0, lbl_806D26FC(r2)
-    mr r5, r4
-    b KartItem_Tick_L_8004C170
-    KartItem_Tick_L_8004C128:
-    lwz r3, 0x0(r7)
-    lfs f1, 0x8(r7)
-    lfsx f2, r3, r5
-    fsubs f1, f2, f1
-    fabs f1, f1
-    frsp f1, f1
-    fcmpo cr0, f1, f0
-    bge KartItem_Tick_L_8004C168
-    lwz r3, 0x8(r6)
-    slwi r0, r4, 3
-    lwz r4, 0x24(r6)
-    mulli r3, r3, 0x18
-    lwzx r3, r4, r3
-    add r3, r3, r0
-    lfs f28, 0x4(r3)
-    b KartItem_Tick_L_8004C18C
-    KartItem_Tick_L_8004C168:
-    addi r5, r5, 0x8
-    addi r4, r4, 0x1
-    KartItem_Tick_L_8004C170:
-    lwz r0, 0x8(r6)
-    lwz r3, 0x24(r6)
-    mulli r0, r0, 0x18
-    add r7, r3, r0
-    lwz r0, 0x4(r7)
-    cmpw r4, r0
-    blt KartItem_Tick_L_8004C128
-    KartItem_Tick_L_8004C18C:
-    lbz r0, 0x22(r6)
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004C1AC
-    lfs f0, lbl_806D276C(r2)
-    fcmpo cr0, f28, f0
-    cror eq, gt, eq
-    bne KartItem_Tick_L_8004C1AC
-    fmr f28, f0
-    KartItem_Tick_L_8004C1AC:
-    lwz r3, 0x28(r31)
-    li r4, 0x0
-    bl KartMovement_CalcSpeedWithCoinBonus
-    lfs f0, lbl_806D2770(r2)
-    fmr f3, f31
-    lfs f2, lbl_806D26EC(r2)
-    fmuls f0, f0, f28
-    fdivs f0, f1, f0
-    fmuls f1, f31, f0
-    bl Saturate_Double
-    b KartItem_Tick_L_8004C23C
-    KartItem_Tick_L_8004C1D8:
-    lwz r0, 0x8(r6)
-    fmr f3, f31
-    lwz r3, 0x24(r6)
-    mulli r0, r0, 0x18
-    lfs f4, 0xc(r6)
-    lfs f0, lbl_806D26E8(r2)
-    lfs f2, lbl_806D26EC(r2)
-    add r3, r3, r0
-    lfs f1, 0x8(r3)
-    fdivs f1, f4, f1
-    fsubs f0, f1, f0
-    fmuls f1, f0, f31
-    bl Saturate_Double
-    b KartItem_Tick_L_8004C23C
-    KartItem_Tick_L_8004C210:
-    lwz r0, 0x8(r6)
-    fmr f3, f31
-    lwz r3, 0x24(r6)
-    mulli r0, r0, 0x18
-    lfs f1, 0xc(r6)
-    lfs f2, lbl_806D26EC(r2)
-    add r3, r3, r0
-    lfs f0, 0x8(r3)
-    fdivs f0, f1, f0
-    fmuls f1, f0, f31
-    bl Saturate_Double
-    KartItem_Tick_L_8004C23C:
-    lwz r3, 0x24(r31)
-    bl SoundCtrl_SetVolume
-    lwz r3, 0x34(r31)
-    li r4, -0x1
-    lwz r0, 0x148(r3)
-    cmpwi r0, 0x0
-    beq KartItem_Tick_L_8004C26C
-    cmpwi r0, 0x1
-    bne KartItem_Tick_L_8004C268
-    li r4, 0x0
-    b KartItem_Tick_L_8004C26C
-    KartItem_Tick_L_8004C268:
-    li r4, 0x1
-    KartItem_Tick_L_8004C26C:
-    lwz r6, 0x2c(r31)
-    li r3, 0x30
-    li r5, 0x0
-    lwz r6, 0x304(r6)
-    lwz r0, 0x10(r6)
-    lwz r6, 0x14(r6)
-    and r0, r0, r5
-    and r3, r6, r3
-    xor r3, r3, r5
-    xor r0, r0, r5
-    or. r0, r3, r0
-    bne KartItem_Tick_L_8004C2A0
-    b KartItem_Tick_L_8004C2A4
-    KartItem_Tick_L_8004C2A0:
-    li r5, 0x1
-    KartItem_Tick_L_8004C2A4:
-    clrlwi r0, r5, 24
-    cmplwi r0, 0x1
-    bne KartItem_Tick_L_8004C2B4
-    li r4, 0x2
-    KartItem_Tick_L_8004C2B4:
-    cmpwi r4, -0x1
-    bne KartItem_Tick_L_8004C2CC
-    lwz r3, 0x24(r31)
-    li r4, 0x1
-    bl KartAudioChannel_StopSE8a
-    b KartItem_Tick_L_8004C2D4
-    KartItem_Tick_L_8004C2CC:
-    lwz r3, 0x24(r31)
-    bl KartAudioChannel_PlayJumpSE
-    KartItem_Tick_L_8004C2D4:
-    lwz r3, 0x34(r31)
-    lwz r4, 0x10(r31)
-    bl TornadoEffect_Tick
-    lwz r3, 0x24(r31)
-    bl SoundVolumePan_Update
-    psq_l f31, 0xb8(r1), 0, 0
-    lfd f31, 0xb0(r1)
-    psq_l f30, 0xa8(r1), 0, 0
-    lfd f30, 0xa0(r1)
-    psq_l f29, 0x98(r1), 0, 0
-    lfd f29, 0x90(r1)
-    psq_l f28, 0x88(r1), 0, 0
-    lfd f28, 0x80(r1)
-    lwz r31, 0x7c(r1)
-    lwz r0, 0xc4(r1)
-    lwz r30, 0x78(r1)
-    mtlr r0
-    addi r1, r1, 0xc0
-    blr
-}
-#endif
 #undef VF
 
 #ifdef NON_MATCHING

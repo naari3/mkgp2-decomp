@@ -3627,3 +3627,50 @@ scheduler explains (`mwsched.py resched`) together with registers that only
 make sense if values were live longer than the final order allows. Then look
 for a deleted long instruction, not for a different expression.
 
+## 113. KartItem_Tick: five small rules behind the last 1.3 % (asm -> C, 98.68 -> 100, GC/2.6, 12-01)
+
+Each item was one separate block of differing lines; `tools/mwtrace.py` (COLOR and
+PCODE lines) and the compiler source under `build/mweppc/src` gave the rule each time.
+
+1. **Which value gets f31 when the volatile FPRs run out.** The view-matrix
+   block keeps 0.0 and the three velocity components in f31, f30, f29, f28
+   (target: zero, x, y, z). Values that need a new saved register are handed
+   f31 downwards in colouring order, and colouring goes by descending virtual
+   register. Backend temporaries are numbered as they are generated, so the
+   velocity loads have to be generated z, y, x and BEFORE the zero of the
+   matrix clear: an inline `TickVecSet(s.vel, mv->velX, mv->velY, mv->velZ)`
+   placed before the clear loop (arguments are evaluated right to left; the
+   stores stay x, y, z). Reading them into named locals instead loses the
+   `frsp` of the `(float)(double)` reads.
+2. **Order of the four identity stores.** Target order m[5], m[10], m[0],
+   m[15] among equally ready stores is the scheduler keeping generation order
+   15, 10, 5, 0 for ties: `m[0] = m[5] = m[10] = m[15] = 1.0f;`.
+3. **Scratch FPRs of the matrix * vector block.** A later declared named
+   local has the LOWER virtual register and is coloured later, and the first
+   coloured takes the lowest free register. Results o0..o2 / u0..u2 in f7..f2
+   means declaring them `u2, u1, u0, o2, o1, o0`. The three vector components
+   are named locals read before the products (their load then precedes the
+   matrix element in the tie), declared before `ratio` so that `ratio` is
+   coloured after them (f10).
+4. **`x = x * k` against `x *= k`.** With the compound form the product stays
+   in the variable's own register and is copied to the argument register
+   (`fmuls f31,f31,f0; fmr f3,f31`); the plain form computes straight into the
+   argument register. Same for `self->airTimer += k` (which of the two loads
+   gets f2).
+5. **`li r4,0; mr r5,r4` in front of a loop.** The loop is a plain
+   `for (i = 0; i < n; i++)` over 8-byte elements; the backend's strength
+   reduction makes the `i * 8` register and inserts `li iv,0` right after
+   `li i,0`. `removecommonsubexpressions` then turns the second `li` into
+   `mr iv,i`, but only when both registers are front-end temporaries
+   (`isCSEop`, ValueNumbering.c: PC_LI is a CSE candidate only between
+   `first_fe_temporary_register` and `last_temporary_register`). A named local
+   of the function is below that range, a local of an inlined function is in
+   it. So the index has to be a local of an inline. The copy survives constant
+   propagation because the index has two definitions (`defininginstruction`
+   is per block entry). Colouring then needs i > iv > mv > entry pointer, and
+   the strength-reduced register is numbered below every inline local, so the
+   entry pointer and `mv` had to stay locals of the caller: the landed inline
+   writes the caller's entry pointer through a parameter (marked fakematch).
+   A hand-written second counter (`off = i; ... off += 8`) can never give the
+   `mr`: IRO folds `off = i` to `off = 0`.
+
