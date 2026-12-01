@@ -5731,7 +5731,7 @@ game/NokoNoko_801287F8.cpp:
 	.sdata2     start:0x806D7040 end:0x806D7048
 
 game/autodata/sdata2_806D7048.c:
-	.sdata2     start:0x806D7048 end:0x806D7900
+	.sdata2     start:0x806D7048 end:0x806D7318
 
 game/autodata/sdata_806CF570.c:
 	.sdata      start:0x806CF570 end:0x806CF5C8
@@ -5792,17 +5792,23 @@ game/SuikaBall_801313D0.cpp:
 	.data       start:0x8048E3D8 end:0x8048E42C
 	.sdata      start:0x806CF5C8 end:0x806CF5F0
 
-game/autodata/sdata_806CF5F0.c:
-	.sdata      start:0x806CF5F0 end:0x806CF650
-
-game/autodata/data_8048E42C.c:
-	.data       start:0x8048E42C end:0x8048E4B8
-
 game/BiribiriLand.c:
 	extab       start:0x8000CE64 end:0x8000D014
 	extabindex  start:0x80024B6C end:0x80024BA8
 	.text       start:0x801341E4 end:0x8013558C
 	.rodata     start:0x80357B00 end:0x803580F8
+	.data       start:0x8048E430 end:0x8048E480
+	.sdata      start:0x806CF5F0 end:0x806CF60C
+	.sdata2     start:0x806D7318 end:0x806D7320
+
+game/autodata/sdata2_806D7320.c:
+	.sdata2     start:0x806D7320 end:0x806D7900
+
+game/autodata/sdata_806CF610.c:
+	.sdata      start:0x806CF610 end:0x806CF650
+
+game/autodata/data_8048E480.c:
+	.data       start:0x8048E480 end:0x8048E4B8
 
 game/RivalRun.c:
 	extab       start:0x8000D014 end:0x8000D220

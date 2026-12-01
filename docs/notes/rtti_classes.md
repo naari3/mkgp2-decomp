@@ -1759,6 +1759,31 @@ tables). The unit now declares them that way locally (not in the shared
 - `tools/extab_order.json` lost the two old `__dt__7AnimMidFv` /
   `__dt__8AnimBaseFv` names (they are now the symbols.txt names).
 
+### clCGamePC in BiribiriLand.c (GC/1.3.2, 2026-12-01, lane 2)
+
+The Biribiri land mini-game (`BiribiriState` / `BiribiriLand : ModeBase`
+with a dummy `_key3`, hand vtable `BiribiriLand_vtable_8048E46C`) is
+`clCGamePC : clCGame : clJobRunner`. Render, Update and Destroy became
+`Draw`, `Update` and the destructor; `BiribiriLand_Init` is the constructor.
+`-RTTI on -rostr` added; the unit now owns `.data` 0x8048E430..0x8048E480
+(the model archive table, clCGame's base list, clCGamePC's base list and
+vtable), `.sdata` 0x806CF5F0..0x806CF60C (the glow offset, then the three
+records) and `.sdata2` 0x806D7318..0x806D7320 ("clCGame", an 8-byte string,
+goes to `.sdata2`). Every function kept its size on the first compile.
+
+- clCGame is declared as in `NokoNoko_801287F8.cpp` (key elsewhere,
+  `__vt__7clCGame` renamed to `lbl_8048E144`, `__dt__7clCGameFv` to
+  `dtor_80122FD8`); the compiler-written deleting destructor reproduces the
+  old hand-written Destroy exactly.
+- Normal mode puts the names after every function literal, but the target
+  has "clCGamePC", "clJobRunner" before "jyugemu_start.dat". As in
+  clCGameDK, an uncalled inline `clCGamePC_CheckType` (`dynamic_cast`,
+  marked fakematch) placed before that string's definition makes the
+  compiler build the type records, names included, at that point.
+- Render (a C function before) compiles to the same code as a C++ member.
+- The record of clCGamePC was typed 12 bytes; the last 4 are padding before
+  RivalRun's floats (size fixed in symbols.txt).
+
 ### clCounterInterface / clFloatCounter in the hit overlay (blocked, lane 2)
 
 The hit message overlay, `HitMessageOverlay_Show.c`, `_FrameUpdate.cpp`,

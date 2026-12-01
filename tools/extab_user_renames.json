@@ -650,19 +650,22 @@
     "@151": "jumptable_803F9F00"
   },
   "src/game/BiribiriLand.c": {
-    "extab_BiribiriLand_Render": "@etb_8000CE64",
-    "extab_BiribiriLand_Update": "@etb_8000CE6C",
-    "extab_BiribiriLand_UpdateObstacles": "@etb_8000CE74",
-    "extab_BiribiriLand_Destroy": "@etb_8000CE7C",
-    "extabindex_BiribiriLand_Render": "@eti_80024B6C",
-    "extabindex_BiribiriLand_Update": "@eti_80024B78",
-    "extabindex_BiribiriLand_UpdateObstacles": "@eti_80024B84",
-    "extabindex_BiribiriLand_Destroy": "@eti_80024B90",
-    "__ct__12BiribiriLandFv": "BiribiriLand_Init",
-    "__ct__12GameModeBaseFv": "GameMode_BaseInit",
-    "__dt__8ModeBaseFv": "dtor_80122FD8",
-    "__vt__12BiribiriLand": "BiribiriLand_vtable_8048E46C",
-    "__vt__8ModeBase": "lbl_8048E144",
+    "Draw__9clCGamePCFv": "BiribiriLand_Render",
+    "Update__9clCGamePCFv": "BiribiriLand_Update",
+    "__dt__9clCGamePCFv": "BiribiriLand_Destroy",
+    "__ct__9clCGamePCFv": "BiribiriLand_Init",
+    "__ct__11clJobRunnerFv": "GameMode_BaseInit",
+    "__dt__7clCGameFv": "dtor_80122FD8",
+    "__vt__9clCGamePC": "BiribiriLand_vtable_8048E46C",
+    "__vt__7clCGame": "lbl_8048E144",
+    "__RTTI__11clJobRunner": "lbl_806CF5F4",
+    "__RTTI__7clCGame": "data_8048E200_data_806CF5FC",
+    "__RTTI__9clCGamePC": "data_8048E200_data_806CF604",
+    "@219": "lbl_803580C8",
+    "@220": "sdata_806CF1C0_data_8048E458",
+    "@221": "lbl_803580D4",
+    "@222": "lbl_806D7318",
+    "@223": "sdata_806CF1C0_data_8048E44C",
     "__ct__14BLInputManagerFv": "InputManager_Init",
     "__ct__8BLCameraFffiii": "Camera_Create",
     "__ct__11BLCarObjectFiiiiiiiifff": "CarObject_Init",
@@ -673,7 +676,17 @@
     "__ct__15BLWeatherSystemFi": "WeatherSystem_Init",
     "__ct__10BLNormal3DFPCci": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@68": "@etb_8000CE64",
+    "@69": "@eti_80024B6C",
+    "@176": "@etb_8000CE6C",
+    "@177": "@eti_80024B78",
+    "@214": "@etb_8000CE74",
+    "@215": "@eti_80024B84",
+    "@309": "@etb_8000CE7C",
+    "@310": "@eti_80024B90",
+    "@386": "@etb_8000CE84",
+    "@387": "@eti_80024B9C"
   },
   "src/game/CardSave_Tick.c": {
     "@etb_80009488": "@etb_80009488",
@@ -3207,7 +3220,6 @@
     "__dt__14Holder801F0B58Fv": "dtor_801F0B58",
     "__dt__13Owned801F0B58Fv": "fn_801DC29C"
   },
-
   "src/game/clFlowAttract_Init.cpp": {
     "__ct__11AttractFlowFv": "clFlowAttract_Init",
     "__ct__8FlowBaseFv": "InitializeFrameSelection",
@@ -11919,7 +11931,6 @@
     "@171": "@etb_8001DB2C",
     "@172": "@eti_8002B370"
   },
-
   "src/game/CupTile_StateChange.cpp": {
     "__ct__10TileSpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
