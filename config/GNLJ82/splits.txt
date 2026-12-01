@@ -900,7 +900,7 @@ game/CourseEnvironment.cpp:
 	.sdata      start:0x806CEDF0 end:0x806CEDF8
 
 game/autodata/sdata_806CEDF8.c:
-	.sdata      start:0x806CEDF8 end:0x806CEE20
+	.sdata      start:0x806CEDF8 end:0x806CEE00
 
 game/autodata/rodata_802EB4E0.c:
 	.rodata     start:0x802EB4E0 end:0x802EBA14
@@ -915,9 +915,6 @@ game/AcError_LogIfError.c:
 	extabindex  start:0x800200E4 end:0x800200F0
 	.text       start:0x8004895C end:0x80048BEC
 	.data       start:0x803F74A8 end:0x803F75D0
-
-game/autodata/data_803F75D0.c:
-	.data       start:0x803F75D0 end:0x803F7640
 
 game/NamCam_LoadImage.c:
 	extab       start:0x80006858 end:0x80006860
@@ -1012,10 +1009,8 @@ game/auto_ONKARTHIT_block.c:
 	extabindex  start:0x800201EC end:0x8002057C
 	.text       start:0x8004A238 end:0x80052F20
 	.rodata     start:0x802EBA18 end:0x802EDB20
-	.data       start:0x803F7640 end:0x803F7690
-
-game/autodata/data_803F7690.c:
-	.data       start:0x803F7690 end:0x803F76B8
+	.data       start:0x803F75D0 end:0x803F76B8
+	.sdata      start:0x806CEE00 end:0x806CEE20
 
 game/ItemStateGuard_PruneIfDeadAndReport.cpp:
 	extab       start:0x8000718C end:0x80007194

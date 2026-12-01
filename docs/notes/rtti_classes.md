@@ -2312,6 +2312,55 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
 - FAKEMATCH: the inline `Finish` comes out before the template members;
   `tools/text_order.json` puts it last.
 
+### clCarObject, clCollPlayer, teSingleton<clCollPlayer> (auto_ONKARTHIT_block.c, GC/2.6, 2026-12-01, lane 1)
+
+The hit block (0x8004A238..0x80052F20) stays one TU (C with C++ islands);
+the three classes are now real and the compiler generates their tables,
+base lists, RTTI records and names, clCarObject's `this -= 12` thunks and
+the weak `teSingleton<clCollPlayer>` destructor. main.dol unchanged.
+
+- `class clCarObject : public clItemBoxResponder, clHitReaction` (bases as
+  in `clEnemyThink.cpp`; clItemBoxResponder is keyed in dtor_80060024.cpp,
+  clHitReaction in WarpZone_Dtor.cpp). The bases' slots are named as in
+  clEnemyThink, with clHitReaction's Method1 called PlayHitSE here.
+- **Key function and the appended overriders.** The overriders of the
+  private base's virtuals are appended to the primary table in the
+  *derived class's declaration order*, and the table is generated only in
+  the unit that defines the first declared virtual. The target order
+  (OnItemHit, PlayHitSE, OnKartHit, CancelItem, GrantItem) therefore makes
+  `ApplyIncomingItem` (CarObject_OnItemHit, 0x510) the key: it is now a
+  member (`#define self ((KartItemOpsView *)this)` around the old body,
+  compiler extab instead of the hand-written one). PlayHitSE is a member too;
+  Respond, the destructor (KartItem_Dtor), Collide, CancelItem and GrantItem
+  stay C/extern "C" view functions, and their mangled member names are
+  renamed to the C names. mwld resolves such a renamed undefined reference
+  to the defined C symbol of the same object without trouble.
+- `class clCollPlayer : public teSingleton<clCollPlayer>` (the kart list for
+  the kart-kart sweep; g_carObjectList is the singleton pointer). Its
+  `std::list` member is three structs (storage, base, list), each with an
+  inline destructor, which gives the three nested `this` checks of
+  CarObjectManager_Dtor; the storage constructor calls StlList_InitEmpty,
+  so the inlined constructor in CarObject_Init gets no extra cleanup action
+  (calling it from the most-derived list constructor adds one). The list
+  destructors also come out as unreferenced weak copies, which the link
+  strips (their extab entries are at the tail of tools/extab_order.json).
+- `-RTTI on -rostr` added to the unit. GC/2.6 (and 2.7, 3.0a3) puts every
+  class's tables and names at the end of the unit; the target has
+  clCarObject's base list + table before the jump tables and its names before
+  CarObject_MainUpdate's string, i.e. emitted at the key definition.
+  FAKEMATCH: tools/data_order.json moves `.data`, `.rodata` and `.sdata`
+  objects back, tools/text_order.json moves the six thunks and the weak
+  teSingleton destructor to their places.
+- tools/reorder_data.py now decides 8-byte alignment from the object's own
+  size (st_size), not from the size with the padding after it: the 0x37-byte
+  exception type string lbl_802EDAA4 started on 8 in our object, owned 0x38
+  bytes and was moved onto an 8-byte boundary.
+- The data objects took over the autodata files data_803F75D0.c,
+  data_803F7690.c and the records of sdata_806CEDF8.c (unit `.data`
+  0x803F75D0..0x803F76B8, `.sdata` 0x806CEE00..0x806CEE20).
+- Left as before: std::length_error / logic_error / exception (tables in
+  `autodata/data_803F56D0.c`, names in this unit's pool).
+
 ### clGame + teSingleton<clGame> (clGame.c, GC/1.3.2, 2026-12-01, lane 1)
 
 `src/game/clGame.c` replaces `NameCheck_CardName.c`, `RaceSys_8009B98C.c`,
@@ -2430,7 +2479,8 @@ builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
 - **clCGame**: landed later by lane 3 in `MiniGameBase.cpp` (no ZoneList change).
 - **clSceneInterface** (`lbl_803FE0C8`): a weak copy whose owning unit is not
   clear (the DrawNamCamImage / GXChannel area).
-- **clCarObject / clCollPlayer**: inside `auto_ONKARTHIT_block`, which was
+- **clCarObject / clCollPlayer**: **landed 2026-12-01 by lane 1**, see
+  "clCarObject, clCollPlayer, teSingleton<clCollPlayer>". Earlier notes: inside `auto_ONKARTHIT_block`, which was
   claimed. Looked at again 2026-12-01 18:xx (lane 2, claim gone): the block's
   `.rodata` (802EBA18..802EDB20) holds the names clCarObject,
   clItemBoxResponder, teSingleton<clCollPlayer>, clCollPlayer and the MSL
@@ -2502,7 +2552,7 @@ Looked at and not done:
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
 | clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
 | clFlowCard, what was tried (+ nsMenuUtil::clStringNode = TextNode) | `fn_801BA9A0.cpp` (Draw, GC/1.3.2 but trivially movable), `fn_801BAA88.cpp` (GC/2.6 deferred, MSL `vector`) | Tried 2026-12-01 (lane 3): compiling `fn_801BAA88.cpp` with `-RTTI on -rostr` gives the right base list + clFlowCard vtable and four jump tables (sizes 0x20,0x24,0x24,0x2C; the target has 0x24,0x20,0x24,0x2C), but also local base lists and RTTI records for std::exception / logic_error / length_error / out_of_range from the MSL `vector` instantiation, which the target does not have here (8049A9B0+0x2C is directly the TextNode base list; .sdata 0x806CFD90.. holds only 4 RTTI records). Our cw25 MSL headers define those exception classes inline; the original's apparently did not. The exception locals might be dead-stripped at link once the weak vtables dedupe (untested). A second mismatch: the target emits the jump tables in the order fn_801C02C4, fn_801BBAF0, fn_801BD038, fn_801C0C30, while deferred generation gives address order (BBAF0, BD038, C02C4, C0C30); the jump tables (0x8049A948..0x8049A9DC) are now in the dtk auto unit `auto_07_8049A948_data`. Settle both first; the TU also owns `.rodata` 0x80399870..0x8039A5A0 (now `autodata/rodata_80399870.c`). (n3, 2026-12-01) |
-| nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | C units (the hit block is a large C file); would have to become C++ first. (n3, 2026-12-01) |
+| nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | **All landed 2026-12-01** (CarBodyDamage.cpp; clCarObject/clCollPlayer by lane 1, see their section). |
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | (done) | Landed by lane 2 on 2026-12-01: see "clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp". |
 | clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad / clTPLLoad | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (fn_801F7DAC) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |

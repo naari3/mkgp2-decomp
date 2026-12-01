@@ -1,4 +1,35 @@
 {
+  "src/game/auto_ONKARTHIT_block.c": {
+    ".data": [
+      "CarObject_HandleItemEffect_data_803F75D0",
+      "data_803F75D0_data_803F75EC",
+      "CarObject_vtable_803F75F8",
+      "jumptable_803F7640",
+      "jumptable_803F7668",
+      "CarObjectManager_vtable_803F7690",
+      "CarObject_data_803F769C",
+      "CarObject_data_803F76A8"
+    ],
+    ".rodata": [
+      "lbl_802EDA00",
+      "lbl_802EDA0C",
+      "lbl_802EDA20",
+      "lbl_802EDA54",
+      "lbl_802EDA70",
+      "lbl_802EDA80",
+      "lbl_802EDAA4",
+      "lbl_802EDADC",
+      "lbl_802EDAF0",
+      "lbl_802EDB00",
+      "lbl_802EDB14"
+    ],
+    ".sdata": [
+      "data_803F75D0_data_806CEE00",
+      "data_803F75D0_data_806CEE08",
+      "lbl_806CEE10",
+      "CarObject_data_806CEE18"
+    ]
+  },
   "src/game/clMnPopup.cpp": {
     ".rodata": ["lbl_803C2528", "lbl_803C2548", "lbl_803C2558"]
   },

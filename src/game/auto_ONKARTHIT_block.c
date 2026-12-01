@@ -378,15 +378,16 @@ extern unsigned int jumptable_803F7668[];
 extern unsigned int lbl_803F56F0[];
 extern unsigned int lbl_803F5700[];
 extern unsigned int lbl_803F5710[];
-extern short CarObject_HandleItemEffect_data_803F75D0[];
+/* the unit's first .data object (0x803F75D0) */
+short CarObject_HandleItemEffect_data_803F75D0[14] = {
+    0x24, 0x26, 0x25, 0x0C, 0x14, 0x0D, 0x11, 0x18, 0x13, 0x27, 0x0F, 0x8B, 0x91, 0
+};
 extern unsigned int CarObject_vtable_803F75F8[];
-extern unsigned int CarObjectManager_vtable_803F7690[];
-extern unsigned int CarObject_data_803F76A8[];
 
 /* --- function index (107 fns, .text 0x8004A238..0x80052F20) ---
  * [  0] 0x8004A238 size:0x680   global KartItem_OnKartHit
- * [  1] 0x8004A8B8 size:0x60    global KartItem_PlayHitSE_DifferentVictim
- * [  2] 0x8004A918 size:0x510   global CarObject_OnItemHit
+ * [  1] 0x8004A8B8 size:0x60    global KartItem_PlayHitSE_DifferentVictim (clCarObject::PlayHitSE)
+ * [  2] 0x8004A918 size:0x510   global CarObject_OnItemHit (clCarObject::ApplyIncomingItem, key function)
  * [  3] 0x8004AE28 size:0x2F0   global CarObject_HandleObstacleHit
  * [  4] 0x8004B118 size:0x28    global KartItem_PlaySE_0x09
  * [  5] 0x8004B140 size:0x254   global KartItem_ApplyImpactReflectAndDampVelocity
@@ -459,13 +460,13 @@ extern unsigned int CarObject_data_803F76A8[];
  * [ 72] 0x80051D98 size:0x38    global ItemTable_FindEntryByIdStride20
  * [ 73] 0x80051DD0 size:0x1C    global CarObject_GetField304Vec3
  * [ 74] 0x80051DEC size:0x36C   global CarObjectManager_RunKartKartCollisionSweep
- * [ 75] 0x80052158 size:0xA8    global CarObjectManager_Dtor
+ * [ 75] 0x80052158 size:0xA8    global CarObjectManager_Dtor (clCollPlayer::~clCollPlayer)
  * [ 76] 0x80052200 size:0x5C    global dtor_80052200
  * [ 77] 0x8005225C size:0x2C    global Bitset_TestBit
  * [ 78] 0x80052288 size:0x48    global Bitset_SetBit
  * [ 79] 0x800522D0 size:0x1C4   global Bitset_Init
  * [ 80] 0x80052494 size:0x8     global Bitset_MaxSize
- * [ 81] 0x8005249C size:0x8     global fn_8005249C
+ * [ 81] 0x8005249C size:0x8     global fn_8005249C (81..86: clCarObject's this -= 12 thunks, generated)
  * [ 82] 0x800524A4 size:0x8     global KartItem_TryDropCoinsAndPlaySE_AdjThunk
  * [ 83] 0x800524AC size:0x8     global fn_800524AC
  * [ 84] 0x800524B4 size:0x8     global fn_800524B4
@@ -476,7 +477,7 @@ extern unsigned int CarObject_data_803F76A8[];
  * [ 89] 0x800525D4 size:0xB0    global StlList_EraseRange
  * [ 90] 0x80052684 size:0xA8    global StlList_InsertBefore
  * [ 91] 0x8005272C size:0x18    global StlList_InitEmpty
- * [ 92] 0x80052744 size:0x48    global dtor_80052744
+ * [ 92] 0x80052744 size:0x48    global dtor_80052744 (weak teSingleton<clCollPlayer>::~teSingleton)
  * [ 93] 0x8005278C size:0x7C    global dtor_8005278C
  * [ 94] 0x80052808 size:0x54    global dtor_80052808
  * [ 95] 0x8005285C size:0x54    global dtor_8005285C
@@ -1181,8 +1182,6 @@ static inline unsigned char ItemBus_TestFlags(ItemBusFlagsView *bus, unsigned lo
 
 /* --- forward decls --- */
 unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView *victim);
-void KartItem_PlayHitSE_DifferentVictim(KartItemHitSEView *self, void *victim, int channel);
-int CarObject_OnItemHit(KartItemOpsView *self, void *itemObj, int itemIdArg);
 int CarObject_HandleObstacleHit(KartItemOpsView *self, ObstacleHitEvent *evt);
 void KartItem_PlaySE_0x09(KartItemHitSEView *self);
 typedef struct KartItemOpsView KartItemOpsView;
@@ -1445,11 +1444,7 @@ static const unsigned int KartItem_ApplyImpactReflectAndDampVelocity_rodata_802E
 static const unsigned int KartItem_PerFrameStep_rodata_802ED9F4[3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
-extern const char lbl_802EDA00[12] = "clCarObject";
-extern const char lbl_802EDA0C[19] = "clItemBoxResponder";
 static const char lbl_802EDA20[51] = "clCarObject::clBodyDamageEffector result is error\n";
-extern const char lbl_802EDA54[26] = "teSingleton<clCollPlayer>";
-extern const char lbl_802EDA70[13] = "clCollPlayer";
 static const char lbl_802EDA80[34] = "vector::construction length error";
 
 
@@ -1465,42 +1460,11 @@ int ItemTable_FindEntryByIdStride24(ItemCatEntry24 *tbl, int count, int itemId);
 int ItemTable_FindEntryByIdStride20(ItemCatEntry20 *tbl, int count, int itemId);
 void CarObject_GetField304Vec3(Vec3 *out, CarObjAux304View *car);
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self);
-CarObjectManager *CarObjectManager_Dtor(CarObjectManager *self, short flag);
 Bitset *dtor_80052200(Bitset *self, short flag);
 unsigned char Bitset_TestBit(Bitset *self, unsigned long idx);
 void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val);
 void Bitset_Init(Bitset *self, unsigned long n, const unsigned char *pval);
 unsigned long Bitset_MaxSize(void);
-#ifdef NON_MATCHING
-void *fn_8005249C(void *self, short flag);
-#else
-void fn_8005249C(void);
-#endif
-#ifdef NON_MATCHING
-unsigned char KartItem_TryDropCoinsAndPlaySE_AdjThunk(void *self, int count, unsigned char force);
-#else
-void KartItem_TryDropCoinsAndPlaySE_AdjThunk(void);
-#endif
-#ifdef NON_MATCHING
-int fn_800524AC(void *self);
-#else
-void fn_800524AC(void);
-#endif
-#ifdef NON_MATCHING
-unsigned char fn_800524B4(void *self, void *victim);
-#else
-void fn_800524B4(void);
-#endif
-#ifdef NON_MATCHING
-void KartItem_PlayHitSE_DifferentVictim_AdjThunk(void *self, void *victim, int channel);
-#else
-void KartItem_PlayHitSE_DifferentVictim_AdjThunk(void);
-#endif
-#ifdef NON_MATCHING
-int KartItem_ApplyEffectToVictim_AdjThunk(void *self, void *itemObj, int itemIdArg);
-#else
-void KartItem_ApplyEffectToVictim_AdjThunk(void);
-#endif
 void *dtor_800524CC(void *self, short flag);
 void StlList_RemoveByValueField(StlList *l, StlListValRef key);
 C_REGION_END
@@ -1535,7 +1499,6 @@ extern "C" StlInsIter StlList_InsertBefore(StlList *l, StlInsIter &pos, const St
 #pragma cplusplus off
 C_REGION_BEGIN
 void StlList_InitEmpty(StlList *l);
-void *dtor_80052744(void *self, short flag);
 void dtor_8005278C(void);
 void *dtor_80052808(void *self, short flag);
 void *dtor_8005285C(void *self, short flag);
@@ -1567,12 +1530,6 @@ __declspec(section ".extab_user") static const unsigned char extab_CarObject_Han
     0x50, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_OnKartHit = { 0x380A0000, 0x000001E0, 0x00030010, 0x00000000, 0x82000008, (void *)&dtor_80036E40 };
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_PlayHitSE_DifferentVictim[8] = {
-    0x10, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_CarObject_OnItemHit[8] = {
-    0x50, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
 __declspec(section ".extab_user") static const unsigned char extab_ItemEffect_SelectAndDispatch_Wrap[8] = {
     0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
@@ -1633,12 +1590,6 @@ __declspec(section ".extab_user") static const unsigned char extab_CarObject_App
 };
 __declspec(section ".extab_user") static const unsigned char extab_CarObject_ApplyInput[8] = {
     0x10, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_CarObjectManager_Dtor[8] = {
-    0x10, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_dtor_80052744[8] = {
-    0x08, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
 /* extab_dtor_8005278C: auto-emitted (real C++ dtor, see body) */
 __declspec(section ".extab_user") static const unsigned char extab_dtor_80052808[8] = {
@@ -1730,12 +1681,6 @@ __declspec(section ".extab_user") static const unsigned char extab_StlList_Erase
 #pragma section R ".extabindex_user"
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_OnKartHit = {
     (void *)&KartItem_OnKartHit, 0x00000680, (void *)&extab_KartItem_OnKartHit
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_PlayHitSE_DifferentVictim = {
-    (void *)&KartItem_PlayHitSE_DifferentVictim, 0x00000060, (void *)extab_KartItem_PlayHitSE_DifferentVictim
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_OnItemHit = {
-    (void *)&CarObject_OnItemHit, 0x00000510, (void *)extab_CarObject_OnItemHit
 };
 /* extabindex_CarObject_HandleObstacleHit: auto-emitted */
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_PlaySE_0x09 = {
@@ -1875,9 +1820,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObjectManager_RunKartKartCollisionSweep = {
     (void *)&CarObjectManager_RunKartKartCollisionSweep, 0x0000036C, (void *)&extab_CarObjectManager_RunKartKartCollisionSweep
 };
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObjectManager_Dtor = {
-    (void *)&CarObjectManager_Dtor, 0x000000A8, (void *)extab_CarObjectManager_Dtor
-};
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_dtor_80052200 = {
     (void *)&dtor_80052200, 0x0000005C, (void *)extab_dtor_80052200
 };
@@ -1891,9 +1833,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
     (void *)&StlList_EraseRange, 0x000000B0, (void *)extab_StlList_EraseRange
 };
 /* extabindex_StlList_InsertBefore: auto-emitted */
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_dtor_80052744 = {
-    (void *)&dtor_80052744, 0x00000048, (void *)extab_dtor_80052744
-};
 /* extabindex_dtor_8005278C: auto-emitted */
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_dtor_80052808 = {
     (void *)&dtor_80052808, 0x00000054, (void *)extab_dtor_80052808
@@ -2102,16 +2041,359 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
 #pragma cplusplus off
 C_REGION_BEGIN
 
-#pragma exceptions off
-void KartItem_PlayHitSE_DifferentVictim(KartItemHitSEView *self, void *victim, int channel) { /* 0x8004A8B8 size:0x60 */
+C_REGION_END
+#pragma cplusplus on
+#pragma exceptions on
+/* ---- clCarObject and its parts ---- */
+class clCarObject;
+class clHitReaction;
+struct Vec3c {
+    float x, y, z;
+    Vec3c() {}
+    Vec3c(float px, float py, float pz) : x(px), y(py), z(pz) {}
+    ~Vec3c() {}
+};
+struct Owned8005278C {
+    char opaque[0x24];
+    Owned8005278C(bool);
+    ~Owned8005278C();
+};
+struct Owned800528B0 {
+    char opaque[0x28];
+    Owned800528B0(clCarObject *);
+    ~Owned800528B0();
+};
+struct Owned8005292C {
+    char opaque[0x4c];
+    Owned8005292C(clCarObject *, unsigned char);
+    ~Owned8005292C();
+};
+struct Owned80052A58 {
+    char opaque[0x1c];
+    Owned80052A58(struct Owned80052CC4 *, struct Owned80052B50 *, struct Owned80052AD4 *, unsigned char);
+    ~Owned80052A58();
+};
+struct Owned80052AD4 {
+    char opaque[0xd4];
+    Owned80052AD4(int, int, int, struct Owned80052CC4 *, unsigned char, int, int, float);
+    ~Owned80052AD4();
+};
+struct Owned80052B50 {
+    char opaque[0x154];
+    Owned80052B50 ARGS_ORDER((int, struct Owned80052C48 *, float, float, int, int, float), (int, struct Owned80052C48 *, int, int, float, float, float));
+    ~Owned80052B50();
+};
+struct Owned80052BCC {
+    char opaque[0x30];
+    Owned80052BCC(int);
+    ~Owned80052BCC();
+};
+struct Owned80052C48 {
+    char opaque[0x308];
+    clHitReaction *warp;
+    char tail[0x384 - 0x30c];
+    Owned80052C48(int, int, float *, int, int, int);
+    ~Owned80052C48();
+};
+struct Owned80052CC4 {
+    char opaque[0x324];
+    Owned80052CC4(int, void *, struct Owned80052D40 *, float, float, float);
+    ~Owned80052CC4();
+};
+struct Owned80052D40 {
+    char opaque[0x38];
+    Owned80052D40(int, unsigned char, unsigned char, int, float *);
+    ~Owned80052D40();
+};
+void *operator new(size_t);
+void operator delete(void *) throw();
+void *operator new(size_t, const char *, int);
+struct Holder8005278C {
+    Owned8005278C *p; /* 0x0 */
+    Holder8005278C(Owned8005278C *q) : p(q) {}
+    Owned8005278C *get() const { return p; }
+    ~Holder8005278C() throw();
+};
+struct Holder800528B0 {
+    Owned800528B0 *p; /* 0x0 */
+    Holder800528B0(Owned800528B0 *q) : p(q) {}
+    Owned800528B0 *get() const { return p; }
+    ~Holder800528B0() throw();
+};
+struct Holder8005292C {
+    Owned8005292C *p; /* 0x0 */
+    Holder8005292C(Owned8005292C *q) : p(q) {}
+    Owned8005292C *get() const { return p; }
+    ~Holder8005292C() throw();
+};
+struct Holder80052A58 {
+    Owned80052A58 *p; /* 0x0 */
+    Holder80052A58(Owned80052A58 *q) : p(q) {}
+    Owned80052A58 *get() const { return p; }
+    ~Holder80052A58() throw();
+};
+struct Holder80052AD4 {
+    Owned80052AD4 *p; /* 0x0 */
+    Holder80052AD4(Owned80052AD4 *q) : p(q) {}
+    Owned80052AD4 *get() const { return p; }
+    /* getter with a local: the camera argument of the fade ctor is then evaluated (loaded)
+     * before the plain .p arguments, as in the target (regalloc_patterns 91). */
+    Owned80052AD4 *getV() const { Owned80052AD4 *r = p; return r; }
+    ~Holder80052AD4() throw();
+};
+struct Holder80052B50 {
+    Owned80052B50 *p; /* 0x0 */
+    Holder80052B50(Owned80052B50 *q) : p(q) {}
+    Owned80052B50 *get() const { return p; }
+    ~Holder80052B50() throw();
+};
+struct Holder80052BCC {
+    Owned80052BCC *p; /* 0x0 */
+    Holder80052BCC(Owned80052BCC *q) : p(q) {}
+    Owned80052BCC *get() const { return p; }
+    ~Holder80052BCC() throw();
+};
+struct Holder80052C48 {
+    Owned80052C48 *p; /* 0x0 */
+    Holder80052C48(Owned80052C48 *q) : p(q) {}
+    Owned80052C48 *get() const { return p; }
+    ~Holder80052C48() throw();
+};
+struct Holder80052CC4 {
+    Owned80052CC4 *p; /* 0x0 */
+    Holder80052CC4(Owned80052CC4 *q) : p(q) {}
+    Owned80052CC4 *get() const { return p; }
+    ~Holder80052CC4() throw();
+};
+struct Holder80052D40 {
+    Owned80052D40 *p; /* 0x0 */
+    Holder80052D40(Owned80052D40 *q) : p(q) {}
+    Owned80052D40 *get() const { return p; }
+    ~Holder80052D40() throw();
+};
+struct CarSubObject {
+    char opaque[0x1c];
+    CarSubObject(clCarObject *);
+};
+struct CarSubObjectHolder {
+    CarSubObject *p;
+    CarSubObjectHolder(CarSubObject *q) : p(q) {}
+};
+struct CarSubOwned {
+    clCarObject *owner;
+    CarSubObjectHolder sub;
+    int a8;
+    int ac;
+    int a10;
+    CarSubOwned(clCarObject *o) : owner(o), sub(new CarSubObject(o)), a8(-1), ac(-1), a10(0) {}
+};
+struct CarSubHolder {
+    CarSubOwned *p;
+    CarSubHolder(CarSubOwned *q) : p(q) {}
+    ~CarSubHolder() throw();
+};
+struct CarBlend4c {
+    clCarObject *owner;
+    Owned8005292C *steering;
+    Owned800528B0 *speed;
+    unsigned char active;
+    float f10;
+    int f14;
+    int f18;
+    int f1c;
+    float f20;
+    float f24;
+    int f28;
+    int f2c;
+    int f30;
+    int f34;
+    int f38;
+    float f3c;
+    int f40;
+    int f44;
+    int f48;
+    int f4c;
+    int f50;
+    float f54;
+    inline CarBlend4c(clCarObject *o);
+};
+struct CarBlend4cHolder {
+    CarBlend4c *p;
+    CarBlend4cHolder(CarBlend4c *q) : p(q) {}
+    ~CarBlend4cHolder() throw();
+};
+struct CarState50 {
+    clCarObject *owner;
+    unsigned char active;
+    int f8;
+    float fc;
+    CarState50(clCarObject *o, unsigned char act) : owner(o), active(act), f8(-1), fc(lbl_806D26EC) {}
+};
+struct CarState50Holder {
+    CarState50 *p;
+    CarState50Holder(CarState50 *q) : p(q) {}
+    ~CarState50Holder() throw();
+};
+struct CarProbe {
+    char opaque[0x58];
+    CarProbe(int, int);
+};
+/* The two interfaces of a kart (keyed in dtor_80060024.cpp and
+ * WarpZone_Dtor.cpp; slot names as in clEnemyThink.cpp). */
+class clItemBoxResponder {
+public:
+    clItemBoxResponder(Vec3c *pos);
+    virtual int Respond(float *x, float *y, float *z) = 0;
+    virtual ~clItemBoxResponder();
+    char state[8];
+};
+class clHitReaction {
+public:
+    clHitReaction();
+    virtual int ApplyIncomingItem(void *item, int id);
+    virtual void PlayHitSE(void *victim, int channel);
+    virtual unsigned char Collide(void *victim);
+    virtual int Method3();
+    virtual int CancelItem() = 0;
+    virtual unsigned char GrantItem(int count, unsigned char force) = 0;
+    virtual ~clHitReaction();
+};
+/* std::list of the karts: three destructor levels, each re-guarding `this`. */
+struct CollPlayerListStorage {
+    StlList l;
+    CollPlayerListStorage() { StlList_InitEmpty(&l); }
+    ~CollPlayerListStorage() {
+        StlListNode *e = (StlListNode *)&l.head;
+        StlList_EraseRange(&l, StlEraseIter(e->next), StlEraseIter(e));
+    }
+};
+struct CollPlayerListBase : CollPlayerListStorage {
+    ~CollPlayerListBase() {}
+};
+struct CollPlayerList : CollPlayerListBase {
+    ~CollPlayerList() {}
+};
+/* One instance, registered by the constructor (g_carObjectList). */
+template <class T> class teSingleton {
+public:
+    teSingleton() { *(teSingleton **)&g_carObjectList = this; }
+    virtual ~teSingleton() {}
+};
+/* The karts of a race, for the kart-kart collision sweep. */
+class clCollPlayer : public teSingleton<clCollPlayer> {
+public:
+    clCollPlayer() : f10(0) {}
+    virtual ~clCollPlayer();
+    CollPlayerList list;    /* 0x4 */
+    int f10;                /* 0x10 */
+};
+class ScopedTimer {
+public:
+    inline ScopedTimer(int slot) {
+        m_slot = slot;
+        m_startTick = OSGetTick();
+    }
+    inline ~ScopedTimer() {
+        Profiler_RecordFrame(m_slot,
+            (float)(((OSGetTick() - m_startTick) * 8) /
+                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D27C8);
+    }
+private:
+    unsigned int m_startTick;
+    volatile int m_slot;
+};
+class clCarObject : public clItemBoxResponder, clHitReaction {
+public:
+    int slot10;                         /* 0x10 */
+    int character14;                    /* 0x14 */
+    int arg18;                          /* 0x18 */
+    int arg1c;                          /* 0x1c */
+    unsigned char isPlayer20;           /* 0x20 */
+    unsigned char flag21;               /* 0x21 */
+    Holder80052D40 audio;               /* 0x24 */
+    Holder80052CC4 movement;            /* 0x28 */
+    Holder80052C48 driver;              /* 0x2c */
+    Holder80052BCC input;               /* 0x30 */
+    Holder80052B50 tornado;             /* 0x34 */
+    Holder80052AD4 camera;              /* 0x38 */
+    Holder80052A58 fade;                /* 0x3c */
+    CarSubHolder sub;                   /* 0x40 */
+    Holder8005292C steering;            /* 0x44 */
+    Holder800528B0 speed;               /* 0x48 */
+    CarBlend4cHolder blend;             /* 0x4c */
+    CarState50Holder state;             /* 0x50 */
+    Holder8005278C autoRun;             /* 0x54 */
+    CarProbe *probe58;                  /* 0x58 */
+    CarProbe *probe5c;                  /* 0x5c */
+    float matrix[12];                   /* 0x60 */
+    Vec3c position;                     /* 0x90 */
+    float f9c, fa0, fa4;                /* 0x9c */
+    unsigned char fa8;                  /* 0xa8 */
+    float fac;                          /* 0xac */
+    unsigned char fb0, fb1;             /* 0xb0 */
+    float fb4, fb8, fbc;                /* 0xb4 */
+    int fc0, fc4, coinCountC8;          /* 0xc0 */
+    float fcc;                          /* 0xcc */
+    int fd0;                            /* 0xd0 */
+    unsigned char fd4, fd5;             /* 0xd4 */
+    int fd8;                            /* 0xd8 */
+    unsigned char fdc;                  /* 0xdc */
+    int fe0;                            /* 0xe0 */
+    float fe4, fe8;                     /* 0xe4 */
+    int fec, ff0;                       /* 0xec */
+    unsigned char ff4;                  /* 0xf4 */
+    int ff8;                            /* 0xf8 */
+    unsigned char ffc, ffd, ffe, fff;   /* 0xfc */
+    int f100;                           /* 0x100 */
+    int f104;                           /* 0x104 */
+    bool autoRun108;
+    unsigned char f109;     /* 0x108 */
+    float f10c, f110, f114;             /* 0x10c */
+    unsigned char autoRunMode(int pathId) const {
+        return pathId == -1 && slot10 == 4 && (int)g_gameMode == 1;
+    }
+    clCarObject(int slot, int character, int a18, int a1c, unsigned char isPlayer, int pathId,
+                int camArg, unsigned char flag21, float x, float y, float z);
+    /* ApplyIncomingItem is the key function (first declared, defined here
+     * as a member, so the vtable, the RTTI and the `this -= 12` thunks are
+     * generated in this unit). The declaration order also gives the order of
+     * the overriders appended to the primary table. PlayHitSE is a member
+     * too; the others are the C view functions below, renamed in
+     * tools/extab_user_renames.json. */
+    virtual int ApplyIncomingItem(void *item, int id);
+    virtual void PlayHitSE(void *victim, int channel);
+    virtual int Respond(float *x, float *y, float *z);
+    virtual ~clCarObject();
+    virtual unsigned char Collide(void *victim);
+    virtual int CancelItem();
+    virtual unsigned char GrantItem(int count, unsigned char force);
+};
+/* The payload reads its three values from the owner. Declaration order (act, sp, st) sets the
+ * colouring (last declared first: st r5, sp r6, act r7), the assignment order sets the load
+ * order (regalloc_patterns 91). */
+inline CarBlend4c::CarBlend4c(clCarObject *o) {
+    unsigned char act; Owned800528B0 *sp; Owned8005292C *st;
+    st = o->steering.p; sp = o->speed.p; act = o->isPlayer20;
+    owner = o; steering = st; speed = sp; active = act;
+    f10 = lbl_806D26FC; f14 = 0; f1c = 0; f20 = lbl_806D26EC; f24 = lbl_806D26EC; f28 = -1; f2c = -1; f30 = 0; f34 = 0; f38 = 0;
+    f3c = lbl_806D26FC; f40 = -1; f44 = -1; f48 = 0; f4c = 0; f50 = 0; f54 = lbl_806D26FC;
+}
+#pragma exceptions reset
+#pragma cplusplus off
+C_REGION_BEGIN
+
+C_REGION_END
+#pragma cplusplus on
+#define self ((KartItemHitSEView *)this)
+void clCarObject::PlayHitSE(void *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
     if (IsAudioMutedItem(self->soundCtrl, channel) && victim != self->ownerDriver) {
         SoundObj_PlaySE(self->soundCtrl, 0xb);
     }
 }
-#pragma exceptions reset
+#undef self
 
-#pragma exceptions off
-int CarObject_OnItemHit(KartItemOpsView *self, void *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 */
+#define self ((KartItemOpsView *)this)
+int clCarObject::ApplyIncomingItem(void *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 CarObject_OnItemHit */
     int id;
     ItemBusFlagsView *bus;
     unsigned int i;
@@ -2294,7 +2576,9 @@ int CarObject_OnItemHit(KartItemOpsView *self, void *itemObj, int itemIdArg) { /
         return 0;
     }
 }
-#pragma exceptions reset
+#undef self
+#pragma cplusplus off
+C_REGION_BEGIN
 
 int CarObject_HandleObstacleHit(KartItemOpsView *self, ObstacleHitEvent *evt) { /* 0x8004AE28 size:0x2F0 */
     unsigned int i;
@@ -3433,12 +3717,6 @@ void CarObject_UpdateCoinSpeedBonus(KartItemOpsView *self) { /* 0x8004CF64 size:
 
 C_REGION_END
 #pragma cplusplus on
-struct Vec3c {
-    float x, y, z;
-    Vec3c() {}
-    Vec3c(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    ~Vec3c() {}
-};
 
 static inline void CarObject_SetWarpVelocity(KartMovementSpeedView *m, const Vec3c &v) {
     m->velX = v.x;
@@ -4764,58 +5042,6 @@ void CarObject_ApplyInput(CarObjInputAIView *self, unsigned char active, float i
 C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
-struct Owned8005278C {
-    char opaque[0x24];
-    Owned8005278C(bool);
-    ~Owned8005278C();
-};
-struct Owned800528B0 {
-    char opaque[0x28];
-    Owned800528B0(struct CarObject *);
-    ~Owned800528B0();
-};
-struct Owned8005292C {
-    char opaque[0x4c];
-    Owned8005292C(struct CarObject *, unsigned char);
-    ~Owned8005292C();
-};
-struct Owned80052A58 {
-    char opaque[0x1c];
-    Owned80052A58(struct Owned80052CC4 *, struct Owned80052B50 *, struct Owned80052AD4 *, unsigned char);
-    ~Owned80052A58();
-};
-struct Owned80052AD4 {
-    char opaque[0xd4];
-    Owned80052AD4(int, int, int, struct Owned80052CC4 *, unsigned char, int, int, float);
-    ~Owned80052AD4();
-};
-struct Owned80052B50 {
-    char opaque[0x154];
-    Owned80052B50 ARGS_ORDER((int, struct Owned80052C48 *, float, float, int, int, float), (int, struct Owned80052C48 *, int, int, float, float, float));
-    ~Owned80052B50();
-};
-struct Owned80052BCC {
-    char opaque[0x30];
-    Owned80052BCC(int);
-    ~Owned80052BCC();
-};
-struct Owned80052C48 {
-    char opaque[0x308];
-    struct CarWarpResponder *warp;
-    char tail[0x384 - 0x30c];
-    Owned80052C48(int, int, float *, int, int, int);
-    ~Owned80052C48();
-};
-struct Owned80052CC4 {
-    char opaque[0x324];
-    Owned80052CC4(int, void *, struct Owned80052D40 *, float, float, float);
-    ~Owned80052CC4();
-};
-struct Owned80052D40 {
-    char opaque[0x38];
-    Owned80052D40(int, unsigned char, unsigned char, int, float *);
-    ~Owned80052D40();
-};
 struct KartItemSubHolder {
     void *sub; /* 0x0: KartItemSubObject */
     ~KartItemSubHolder() throw() {
@@ -4979,251 +5205,10 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
-void *operator new(size_t);
-void operator delete(void *) throw();
-void *operator new(size_t, const char *, int);
-struct Holder8005278C {
-    Owned8005278C *p; /* 0x0 */
-    Holder8005278C(Owned8005278C *q) : p(q) {}
-    Owned8005278C *get() const { return p; }
-    ~Holder8005278C() throw();
-};
-struct Holder800528B0 {
-    Owned800528B0 *p; /* 0x0 */
-    Holder800528B0(Owned800528B0 *q) : p(q) {}
-    Owned800528B0 *get() const { return p; }
-    ~Holder800528B0() throw();
-};
-struct Holder8005292C {
-    Owned8005292C *p; /* 0x0 */
-    Holder8005292C(Owned8005292C *q) : p(q) {}
-    Owned8005292C *get() const { return p; }
-    ~Holder8005292C() throw();
-};
-struct Holder80052A58 {
-    Owned80052A58 *p; /* 0x0 */
-    Holder80052A58(Owned80052A58 *q) : p(q) {}
-    Owned80052A58 *get() const { return p; }
-    ~Holder80052A58() throw();
-};
-struct Holder80052AD4 {
-    Owned80052AD4 *p; /* 0x0 */
-    Holder80052AD4(Owned80052AD4 *q) : p(q) {}
-    Owned80052AD4 *get() const { return p; }
-    /* getter with a local: the camera argument of the fade ctor is then evaluated (loaded)
-     * before the plain .p arguments, as in the target (regalloc_patterns 91). */
-    Owned80052AD4 *getV() const { Owned80052AD4 *r = p; return r; }
-    ~Holder80052AD4() throw();
-};
-struct Holder80052B50 {
-    Owned80052B50 *p; /* 0x0 */
-    Holder80052B50(Owned80052B50 *q) : p(q) {}
-    Owned80052B50 *get() const { return p; }
-    ~Holder80052B50() throw();
-};
-struct Holder80052BCC {
-    Owned80052BCC *p; /* 0x0 */
-    Holder80052BCC(Owned80052BCC *q) : p(q) {}
-    Owned80052BCC *get() const { return p; }
-    ~Holder80052BCC() throw();
-};
-struct Holder80052C48 {
-    Owned80052C48 *p; /* 0x0 */
-    Holder80052C48(Owned80052C48 *q) : p(q) {}
-    Owned80052C48 *get() const { return p; }
-    ~Holder80052C48() throw();
-};
-struct Holder80052CC4 {
-    Owned80052CC4 *p; /* 0x0 */
-    Holder80052CC4(Owned80052CC4 *q) : p(q) {}
-    Owned80052CC4 *get() const { return p; }
-    ~Holder80052CC4() throw();
-};
-struct Holder80052D40 {
-    Owned80052D40 *p; /* 0x0 */
-    Holder80052D40(Owned80052D40 *q) : p(q) {}
-    Owned80052D40 *get() const { return p; }
-    ~Holder80052D40() throw();
-};
-struct CarSubObject {
-    char opaque[0x1c];
-    CarSubObject(struct CarObject *);
-};
-struct CarSubObjectHolder {
-    CarSubObject *p;
-    CarSubObjectHolder(CarSubObject *q) : p(q) {}
-};
-struct CarSubOwned {
-    struct CarObject *owner;
-    CarSubObjectHolder sub;
-    int a8;
-    int ac;
-    int a10;
-    CarSubOwned(struct CarObject *o) : owner(o), sub(new CarSubObject(o)), a8(-1), ac(-1), a10(0) {}
-};
-struct CarSubHolder {
-    CarSubOwned *p;
-    CarSubHolder(CarSubOwned *q) : p(q) {}
-    ~CarSubHolder() throw();
-};
-struct CarBlend4c {
-    struct CarObject *owner;
-    Owned8005292C *steering;
-    Owned800528B0 *speed;
-    unsigned char active;
-    float f10;
-    int f14;
-    int f18;
-    int f1c;
-    float f20;
-    float f24;
-    int f28;
-    int f2c;
-    int f30;
-    int f34;
-    int f38;
-    float f3c;
-    int f40;
-    int f44;
-    int f48;
-    int f4c;
-    int f50;
-    float f54;
-    inline CarBlend4c(struct CarObject *o);
-};
-struct CarBlend4cHolder {
-    CarBlend4c *p;
-    CarBlend4cHolder(CarBlend4c *q) : p(q) {}
-    ~CarBlend4cHolder() throw();
-};
-struct CarState50 {
-    struct CarObject *owner;
-    unsigned char active;
-    int f8;
-    float fc;
-    CarState50(struct CarObject *o, unsigned char act) : owner(o), active(act), f8(-1), fc(lbl_806D26EC) {}
-};
-struct CarState50Holder {
-    CarState50 *p;
-    CarState50Holder(CarState50 *q) : p(q) {}
-    ~CarState50Holder() throw();
-};
-struct CarProbe {
-    char opaque[0x58];
-    CarProbe(int, int);
-};
-struct CarResponder {
-    virtual void OnItemBoxHit();
-    virtual ~CarResponder();
-    char state[8];
-    CarResponder(Vec3c *);
-};
-struct CarWarpResponder {
-    virtual void OnWarp();
-    virtual ~CarWarpResponder();
-    CarWarpResponder();
-};
-struct CarListBase {
-    void *vptr;
-    CarListBase();
-    ~CarListBase();
-};
-struct CarList : CarListBase {
-    StlList list;
-    int f10;
-    CarList() {
-        vptr = (void *)CarObject_data_803F76A8;
-        StlList_InitEmpty(&list);
-        f10 = 0;
-    }
-};
-class ScopedTimer {
-public:
-    inline ScopedTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~ScopedTimer() {
-        Profiler_RecordFrame(m_slot,
-            (float)(((OSGetTick() - m_startTick) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D27C8);
-    }
-private:
-    unsigned int m_startTick;
-    volatile int m_slot;
-};
-struct CarObject : CarResponder, CarWarpResponder {
-    int slot10;                         /* 0x10 */
-    int character14;                    /* 0x14 */
-    int arg18;                          /* 0x18 */
-    int arg1c;                          /* 0x1c */
-    unsigned char isPlayer20;           /* 0x20 */
-    unsigned char flag21;               /* 0x21 */
-    Holder80052D40 audio;               /* 0x24 */
-    Holder80052CC4 movement;            /* 0x28 */
-    Holder80052C48 driver;              /* 0x2c */
-    Holder80052BCC input;               /* 0x30 */
-    Holder80052B50 tornado;             /* 0x34 */
-    Holder80052AD4 camera;              /* 0x38 */
-    Holder80052A58 fade;                /* 0x3c */
-    CarSubHolder sub;                   /* 0x40 */
-    Holder8005292C steering;            /* 0x44 */
-    Holder800528B0 speed;               /* 0x48 */
-    CarBlend4cHolder blend;             /* 0x4c */
-    CarState50Holder state;             /* 0x50 */
-    Holder8005278C autoRun;             /* 0x54 */
-    CarProbe *probe58;                  /* 0x58 */
-    CarProbe *probe5c;                  /* 0x5c */
-    float matrix[12];                   /* 0x60 */
-    Vec3c position;                     /* 0x90 */
-    float f9c, fa0, fa4;                /* 0x9c */
-    unsigned char fa8;                  /* 0xa8 */
-    float fac;                          /* 0xac */
-    unsigned char fb0, fb1;             /* 0xb0 */
-    float fb4, fb8, fbc;                /* 0xb4 */
-    int fc0, fc4, coinCountC8;          /* 0xc0 */
-    float fcc;                          /* 0xcc */
-    int fd0;                            /* 0xd0 */
-    unsigned char fd4, fd5;             /* 0xd4 */
-    int fd8;                            /* 0xd8 */
-    unsigned char fdc;                  /* 0xdc */
-    int fe0;                            /* 0xe0 */
-    float fe4, fe8;                     /* 0xe4 */
-    int fec, ff0;                       /* 0xec */
-    unsigned char ff4;                  /* 0xf4 */
-    int ff8;                            /* 0xf8 */
-    unsigned char ffc, ffd, ffe, fff;   /* 0xfc */
-    int f100;                           /* 0x100 */
-    int f104;                           /* 0x104 */
-    bool autoRun108;
-    unsigned char f109;     /* 0x108 */
-    float f10c, f110, f114;             /* 0x10c */
-    unsigned char autoRunMode(int pathId) const {
-        return pathId == -1 && slot10 == 4 && (int)g_gameMode == 1;
-    }
-    CarObject(int slot, int character, int a18, int a1c, unsigned char isPlayer, int pathId,
-              int camArg, unsigned char flag21, float x, float y, float z);
-    virtual void OnItemBoxHit();
-    virtual ~CarObject();
-};
-/* The payload reads its three values from the owner. Declaration order (act, sp, st) sets the
- * colouring (last declared first: st r5, sp r6, act r7), the assignment order sets the load
- * order (regalloc_patterns 91). */
-inline CarBlend4c::CarBlend4c(CarObject *o) {
-    unsigned char act; Owned800528B0 *sp; Owned8005292C *st;
-    st = o->steering.p; sp = o->speed.p; act = o->isPlayer20;
-    owner = o; steering = st; speed = sp; active = act;
-    f10 = lbl_806D26FC; f14 = 0; f1c = 0; f20 = lbl_806D26EC; f24 = lbl_806D26EC; f28 = -1; f2c = -1; f30 = 0; f34 = 0; f38 = 0;
-    f3c = lbl_806D26FC; f40 = -1; f44 = -1; f48 = 0; f4c = 0; f50 = 0; f54 = lbl_806D26FC;
-}
-#define gCarList (*(CarList **)&g_carObjectList)
-inline CarListBase::CarListBase() {
-    vptr = (void *)CarObjectManager_vtable_803F7690;
-    gCarList = (CarList *)this;
-}
-CarObject::CarObject(int slot, int character, int a18, int a1c, unsigned char isPlayer, int pathId,
+#define gCarList (*(clCollPlayer **)&g_carObjectList)
+clCarObject::clCarObject(int slot, int character, int a18, int a1c, unsigned char isPlayer, int pathId,
                      int camArg, unsigned char flag, float x, float y, float z)
-    : CarResponder(&position), CarWarpResponder(),
+    : clItemBoxResponder(&position), clHitReaction(),
       slot10(slot), character14(character), arg18(a18), arg1c(a1c), isPlayer20(isPlayer), flag21(flag),
       audio(new ((const char *)lbl_806D27DC, 0x180) Owned80052D40(character14, isPlayer, isPlayer,
             ((int (*)(int))GetKartStartSlot)(slot10), matrix)),
@@ -5265,15 +5250,15 @@ CarObject::CarObject(int slot, int character, int a18, int a1c, unsigned char is
         }
     }
     driver.p->warp = this;
-    if ((gCarList == 0 ? (CarList *)0 : gCarList) == 0) {
-        new CarList();
+    if ((gCarList == 0 ? (clCollPlayer *)0 : gCarList) == 0) {
+        new clCollPlayer();
     }
     g_carObjectCount++;
     if ((int)g_gameMode != 1) {
-        CarObject *me = this;
-        CarList *l = gCarList == 0 ? (CarList *)0 : gCarList;
-        StlInsIter end((StlInsNode *)&l->list.head);
-        StlList_InsertBefore(&l->list, end, *(StlInsValue *)&me);
+        clCarObject *me = this;
+        clCollPlayer *l = gCarList == 0 ? (clCollPlayer *)0 : gCarList;
+        StlInsIter end((StlInsNode *)&l->list.l.head);
+        StlList_InsertBefore(&l->list.l, end, *(StlInsValue *)&me);
     }
     {
         ScopedTimer timer(0x28);
@@ -5290,7 +5275,7 @@ CarObject::CarObject(int slot, int character, int a18, int a1c, unsigned char is
         }
     }
     if ((int)g_gameMode != 1) {
-        (gCarList == 0 ? (CarList *)0 : gCarList)->f10 = 0;
+        (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->f10 = 0;
     }
     g_playerCarObject = (unsigned int)this;
 }
@@ -7218,41 +7203,9 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
 #pragma cplusplus off
 
 #pragma cplusplus on
-/* inlined std-list dtor chain: each inline level re-guards its `this` */
-static inline void StlList_EraseAllInner(StlList *l) {
-    if (l) {
-        StlListNode *e = (StlListNode *)&l->head;
-        StlList_EraseRange(l, StlEraseIter(e->next), StlEraseIter(e));
-    }
-}
-
-static inline void StlList_ClearInline(StlList *l) {
-    if (l) {
-        StlList_EraseAllInner(l);
-    }
-}
-
-static inline void StlList_DtorInline(StlList *l) {
-    if (l) {
-        StlList_ClearInline(l);
-    }
-}
-
-#pragma exceptions off
-extern "C" CarObjectManager *CarObjectManager_Dtor(CarObjectManager *self, short flag) { /* 0x80052158 */
-    if (self) {
-        self->vtable = CarObject_data_803F76A8;
-        StlList_DtorInline(&self->list);
-        if (self) {
-            self->vtable = CarObjectManager_vtable_803F7690;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-#pragma exceptions reset
+/* The vtable, the base list and the RTTI of clCollPlayer and the weak
+ * teSingleton<clCollPlayer> table and destructor are generated here. */
+clCollPlayer::~clCollPlayer() {} /* 0x80052158 CarObjectManager_Dtor */
 #pragma cplusplus off
 C_REGION_BEGIN
 
@@ -7352,84 +7305,9 @@ unsigned long Bitset_MaxSize(void) { /* 0x80052494 size:0x8 */
 }
 #pragma exceptions reset
 
-/* adjustor thunk (this-0xc -> KartItem_Dtor tail b): C probe emits bl+prologue, kept as asm_fn */
-#ifdef NON_MATCHING
-/* NON_MATCHING: adjustor thunk (this - 0xC), tail call in the target. */
-void *fn_8005249C(void *self, short flag) {
-    return KartItem_Dtor((struct KartItemObj *)((char *)self - 0xC), flag);
-}
-#else
-asm void fn_8005249C(void) { /* 0x8005249C size:0x8 */
-    nofralloc
-    subi r3, r3, 0xc
-    b KartItem_Dtor
-}
-#endif
-
-#ifdef NON_MATCHING
-/* NON_MATCHING: adjustor thunk (this - 0xC), tail call in the target. */
-unsigned char KartItem_TryDropCoinsAndPlaySE_AdjThunk(void *self, int count, unsigned char force) {
-    return KartItem_TryDropCoinsAndPlaySE((KartItemDropView *)((char *)self - 0xC), count, force);
-}
-#else
-asm void KartItem_TryDropCoinsAndPlaySE_AdjThunk(void) { /* 0x800524A4 size:0x8 */
-    nofralloc
-    subi r3, r3, 0xc
-    b KartItem_TryDropCoinsAndPlaySE
-}
-#endif
-
-#ifdef NON_MATCHING
-/* NON_MATCHING: adjustor thunk (this - 0xC), tail call in the target. */
-int fn_800524AC(void *self) {
-    return KartItem_TryCancelIfDropAllowed((KartItemDropView *)((char *)self - 0xC));
-}
-#else
-asm void fn_800524AC(void) { /* 0x800524AC size:0x8 */
-    nofralloc
-    subi r3, r3, 0xc
-    b KartItem_TryCancelIfDropAllowed
-}
-#endif
-
-#ifdef NON_MATCHING
-/* NON_MATCHING: adjustor thunk (this - 0xC), tail call in the target. */
-unsigned char fn_800524B4(void *self, void *victim) {
-    return KartItem_OnKartHit((KartItemHit *)((char *)self - 0xC), (KartDriverHitView *)victim);
-}
-#else
-asm void fn_800524B4(void) { /* 0x800524B4 size:0x8 */
-    nofralloc
-    subi r3, r3, 0xc
-    b KartItem_OnKartHit
-}
-#endif
-
-#ifdef NON_MATCHING
-/* NON_MATCHING: adjustor thunk (this - 0xC), tail call in the target. */
-void KartItem_PlayHitSE_DifferentVictim_AdjThunk(void *self, void *victim, int channel) {
-    KartItem_PlayHitSE_DifferentVictim((KartItemHitSEView *)((char *)self - 0xC), victim, channel);
-}
-#else
-asm void KartItem_PlayHitSE_DifferentVictim_AdjThunk(void) { /* 0x800524BC size:0x8 */
-    nofralloc
-    subi r3, r3, 0xc
-    b KartItem_PlayHitSE_DifferentVictim
-}
-#endif
-
-#ifdef NON_MATCHING
-/* NON_MATCHING: adjustor thunk (this - 0xC), tail call in the target. */
-int KartItem_ApplyEffectToVictim_AdjThunk(void *self, void *itemObj, int itemIdArg) {
-    return CarObject_OnItemHit((KartItemOpsView *)((char *)self - 0xC), itemObj, itemIdArg);
-}
-#else
-asm void KartItem_ApplyEffectToVictim_AdjThunk(void) { /* 0x800524C4 size:0x8 */
-    nofralloc
-    subi r3, r3, 0xc
-    b CarObject_OnItemHit
-}
-#endif
+/* The `this -= 12` thunks of clCarObject's clHitReaction slots
+ * (0x8005249C..0x800524CC) are generated by the compiler at the end of the
+ * unit; tools/text_order.json moves them here (FAKEMATCH). */
 
 /* std::list<T> written as C++ with a by-value iterator class: erase(first,last)
  * inlined into remove(); begin is end()->next of the head/tail sentinel.
@@ -7567,18 +7445,8 @@ void StlList_InitEmpty(StlList *l) { /* 0x8005272C size:0x18 */
 }
 #pragma exceptions reset
 
-#pragma exceptions off
-/* CarObjectManager base-subobject deleting dtor: demote vtable, free when flag > 0 */
-void *dtor_80052744(void *self, short flag) { /* 0x80052744 size:0x48 */
-    if (self) {
-        *(void **)self = (void *)CarObjectManager_vtable_803F7690;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-#pragma exceptions reset
+/* 0x80052744: the weak teSingleton<clCollPlayer> destructor (dtor_80052744),
+ * generated with clCollPlayer's tables and placed by tools/text_order.json. */
 
 /* dtor_8005278C: owned-pointer holder deleting dtor - real C++ retrofit
  * (2026-07-19, pragma cplusplus island). `delete p` calls the member's

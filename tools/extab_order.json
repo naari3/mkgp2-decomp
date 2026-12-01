@@ -761,7 +761,10 @@
       "StlList_InsertBefore",
       "Bitset_Init",
       "dtor_80036E40",
-      "__dt__11ScopedTimerFv"
+      "__dt__11ScopedTimerFv",
+      "__dt__14CollPlayerListFv",
+      "__dt__18CollPlayerListBaseFv",
+      "__dt__21CollPlayerListStorageFv"
     ],
     "extabindex": [
       "KartItem_OnKartHit",
@@ -841,7 +844,10 @@
       "dtor_80052D40",
       "KartMovement_UpdateBoostVisualBlend",
       "dtor_80036E40",
-      "__dt__11ScopedTimerFv"
+      "__dt__11ScopedTimerFv",
+      "__dt__14CollPlayerListFv",
+      "__dt__18CollPlayerListBaseFv",
+      "__dt__21CollPlayerListStorageFv"
     ]
   },
   "src/game/FlowCardCheck.cpp": {

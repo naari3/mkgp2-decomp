@@ -11,9 +11,9 @@ objects inside one section; the bytes of each object are the compiler's.
 Approved by the user 2026-12-01 together with tools/reorder_text.py's sibling
 rule (docs/matching_rules.md §0).
 
-An object whose original place was 8-aligned and whose size is a multiple of
-8 keeps 8-byte alignment; when it lands on a 4-byte boundary, 4 zero bytes go
-in front of it, and a run that ends its section may then grow the section
+An object whose original place was 8-aligned and whose own size (the symbol's
+st_size, not the padding after it) is a multiple of 8 keeps 8-byte alignment;
+when it lands on a 4-byte boundary, 4 zero bytes go in front of it, and a run that ends its section may then grow the section
 (game/clMnPopup.cpp: the 16-byte "clMnTaskManager" name moves in front of the
 template base's name, as in the target).
 
@@ -78,7 +78,8 @@ def section_plan(elf: Elf, syms, sec_name: str, order: list[str]):
     blocks = []
     for k, start in enumerate(starts):
         end = starts[k + 1] if k + 1 < len(starts) else sec["size"]
-        blocks.append({"name": objs[start]["name"], "start": start, "end": end})
+        blocks.append({"name": objs[start]["name"], "start": start, "end": end,
+                       "size": objs[start]["size"] or end - start})
     pos_of = {b["name"]: k for k, b in enumerate(blocks)}
     idx = sorted(pos_of[n] for n in order)
     if idx != list(range(idx[0], idx[0] + len(idx))):
@@ -87,7 +88,10 @@ def section_plan(elf: Elf, syms, sec_name: str, order: list[str]):
     pos = run[0]["start"]
     for name in order:
         b = blocks[pos_of[name]]
-        align = 8 if b["start"] % 8 == 0 and (b["end"] - b["start"]) % 8 == 0 else 4
+        # The object's own size decides, not the padding it owns: a 0x37-byte
+        # string that happened to start on 8 stays 4-aligned
+        # (game/auto_ONKARTHIT_block.c, lbl_802EDAA4).
+        align = 8 if b["start"] % 8 == 0 and b["size"] % 8 == 0 else 4
         if b["start"] % 4:
             sys.exit(f"{sec_name}: {name} would lose its alignment at {pos:#x}")
         # An 8-aligned object that lands on a 4-byte boundary gets 4 zero
