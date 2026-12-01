@@ -113,11 +113,11 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8048EAD8	clCSKartModel	clCSModelInterface	KartPreview_data_8048EAD8	game/KartPreview.c	fn_8013CB10,fn_8013C7BC	0
 0x8048EAE8	clCSModelInterface		clCSModelInterface_vtable_8048EAE8	game/PreviewModel.c	dtor_8013DCBC,fn_8013DD04	0
 0x8048EB04	clCSModel	clCSModelInterface	PreviewModel_data_8048EB04	game/PreviewModel.c	fn_8013D778,fn_8013D66C	0
-0x8048EB24	clCSPartsPedal	clCSPartsInerface	SpriteEffects_data_8048EB24	game/autodata/data_8048EB18.c	fn_8013DD38,fn_8013EB44,fn_8013EB48,fn_8013E108,fn_8013DD94,fn_8013EB4C	0
-0x8048EB44	clCSPartsInerface		lbl_8048EB44	game/autodata/data_8048EB18.c	dtor_8013EB50,fn_8013EB44,fn_8013EB48,fn_8013EB98,fn_8013EB9C,fn_8013EB4C	0
-0x8048EB70	clCSPartsHandle	clCSPartsInerface	SpriteEffects_data_8048EB70	game/autodata/data_8048EB18.c	fn_8013EBA0,fn_8013EB44,fn_8013EB48,fn_8013E6B4,fn_8013E194,fn_8013EB4C	0
-0x8048EB9C	clCSPartsPageChange	clCSPartsInerface	SpriteEffects_data_8048EB9C	game/autodata/data_8048EB18.c	fn_8013EBFC,fn_8013EB44,fn_8013EB48,fn_8013EAB4,fn_8013E744,fn_8013EB4C	0
-0x8048EBC0	clCSPartsInerface		sdata_806CF1C0_data_8048EBC0	game/autodata/data_8048EB18.c		0
+0x8048EB24	clCSPartsPedal	clCSPartsInerface	SpriteEffects_data_8048EB24	game/clCSPartsPedal.cpp	fn_8013DD38,fn_8013EB44,fn_8013EB48,fn_8013E108,fn_8013DD94,fn_8013EB4C	0
+0x8048EB44	clCSPartsInerface		lbl_8048EB44	game/clCSPartsPedal.cpp	dtor_8013EB50,fn_8013EB44,fn_8013EB48,fn_8013EB98,fn_8013EB9C,fn_8013EB4C	0
+0x8048EB70	clCSPartsHandle	clCSPartsInerface	SpriteEffects_data_8048EB70	game/clCSPartsPedal.cpp	fn_8013EBA0,fn_8013EB44,fn_8013EB48,fn_8013E6B4,fn_8013E194,fn_8013EB4C	0
+0x8048EB9C	clCSPartsPageChange	clCSPartsInerface	SpriteEffects_data_8048EB9C	game/clCSPartsPedal.cpp	fn_8013EBFC,fn_8013EB44,fn_8013EB48,fn_8013EAB4,fn_8013E744,fn_8013EB4C	0
+0x8048EBC0	clCSPartsInerface		sdata_806CF1C0_data_8048EBC0	game/autodata/data_8048EBC0.c		0
 0x8048EC90	clCSPartsInerface		sdata_806CF1C0_data_8048EC90	game/autodata/data_8048EC90.c		0
 0x8048ECE0	clCSPartsGoal	clYTaskInterface,clCTaskInterface	LogoAnim_data_8048ECE0	game/LogoAnim.c	fn_801418B8,fn_80141990,fn_80141454,fn_80141450	0
 0x8048ECF8	clYTaskInterface		lbl_8048ECF8	game/autodata/data_8048ECF8.c	fn_80141A24	0

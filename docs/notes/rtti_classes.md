@@ -989,6 +989,30 @@ clCSPartsSpriteTest::Draw). What it took:
   `{ {int,int}, int, {int,int}, int, float }`: the two pairs are copied as
   8-byte members (two loads, two stores).
 
+### clCSPartsPedal, clCSPartsHandle, clCSPartsPageChange (2026-12-01)
+
+`src/game/clCSPartsPedal.cpp` replaces `SpriteEffects.c` (C with hand-set
+vptrs) and three autodata pieces. `fn_8013EC58` at the end of the old unit
+is clCSPartsChallenge's Draw: the RTTI shows clCSPartsChallenge has its own
+clCSPartsInerface record and name, so it is another unit (ResultFx.c,
+GC/2.6); it sits in `clCSPartsChallenge_Draw.cpp` until that unit is done.
+
+- `-inline deferred,noauto`, source in reverse address order. Table order
+  Pedal, Inerface, Handle, PageChange = reverse key-definition order, so
+  every class gets an out-of-line destructor as its key and the four keys
+  are defined in that order from the bottom of the file up.
+- In the target the base's six members and the Handle/PageChange
+  destructors are the last code of the unit, but their exception-table
+  entries are in the order the compiler generates inline functions (the
+  base destructor's right after Pedal's Animate). It looks like inline
+  functions were placed after the unit's other code. Written inline, our
+  compiler puts Start/M2/Draw in front instead (all versions 1.2.5 to 2.7
+  tried), so they are out-of-line definitions at the top of the file
+  (fakematch, marked) and `tools/extab_order.json` restores the table
+  order. clCSSceneTest.cpp keeps the class keyless, as it needs.
+- `float t = (timer += 1.0f);` gives the load order of the original
+  (`float t = timer + 1.0f; timer = t;` loads the constant first).
+
 ### clRipple (2026-12-01)
 
 `game/objview/clRipple.cpp` holds `class clRipple : public clMapEffectParts`
@@ -1051,28 +1075,10 @@ clMapEffectParts` (the rising bubbles of the Rainbow course) and replaced
 
 ### Tried and left: clTestMode (2026-12-01)
 
-- **clCSPartsPedal / Handle / PageChange and their base clCSPartsInerface**
-  (`game/SpriteEffects.c`, 2026-12-01): the data side works. With `-RTTI on
-  -rostr -inline deferred`, the definitions in reverse address order, the
-  base's empty virtuals (`Func1`, `Func2`, `Update`, `Draw`, `Func5`) and the
-  Handle/PageChange destructors defined out of line where the original has
-  them, and the base destructor inline (the derived destructors inline it:
-  the double `this` test), the base lists, tables, names and records come out
-  in the original order and every function has the original size. One
-  function is in the wrong place: the out-of-line base destructor
-  (`dtor_8013EB50`) lands right after the first constructor
-  (`__ct__14clCSPartsPedalFv`) instead of after `Func5`. It follows the
-  constructors (remove the Pedal constructor and it moves behind the Handle
-  constructor); `#pragma exceptions off` around them, `-Cpp_exceptions off`,
-  `deferred,noauto` and moving the inline definition do not move it.
-  Note the original's extab *data* order has the base destructor in the same
-  early place as ours; only its text is later. Also `fn_8013EC58` (the last
-  slot of TrophyFx, `ResultFx.c`) is the TU's last function and the
-  TrophyFx base list and table follow PageChange's in `.data`, so
-  SpriteEffects and ResultFx may be one TU. The unit would take `.rodata`
-  0x80360450..0x80360498 (`autodata/rodata_80360450.c`), `.data`
-  0x8048EB18..0x8048EBC0 and `.sdata` 0x806CF668..0x806CF688. Draft:
-  `docs/wip/classes/SpriteEffects.patch`.
+- **clCSPartsPedal / Handle / PageChange**: done later the same day, see
+  "clCSPartsPedal, clCSPartsHandle, clCSPartsPageChange" (the base
+  destructor is an ordinary out-of-line definition with `auto_inline on`
+  around it, so it is generated in its source position and still inlined).
 - **clTestMode** (`game/CardCreate_Page.cpp`, 11k lines, mostly C): the
   unit owns no `.rodata`; its strings, the name "clTestMode" among them,
   sit in `autodata/rodata_8030E588.c`. The compiler can only place the
@@ -1120,7 +1126,7 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
 | clGameBattle / clGameWorld | `VSMode_FrameUpdate.c` | Patchwork file (three `_pN` parts); the constructor is C on purpose because the C++ form loads the string-pool base at the wrong place. |
-| clCSPartsTest family + clCSSceneTest | `misc3d/fn_8016504C.cpp` .. `Scene_801670FC.cpp` (about 12 units) | One deferred TU (class tables and jump tables interleave in `.data`), all C-style views with hand-written destructor chains. Same kind of job as clCSSceneAttract. |
+| clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clItemBoxManager + teSingleton | `clItemBoxManager.cpp`, `_ListDtors.cpp`, `_nm1.cpp`, `clItemBox_FactoryCreate.cpp`, `SpawnTable.c` (`autodata/data_803F9CD8.c`) | One TU by the data (base list, table, weak base table right after `clItemBox.cpp`'s data) but the units match under three compilers (default, GC/2.7 for FactoryCreate, GC/2.0 for `_nm1` with its list template); `clItemBox.cpp` may be the same TU too. Settle one compiler first. (n3, 2026-12-01) |
 | clGame + teSingleton<clGame> | `SetCourseParams.c` (2100 lines of C) | The whole unit would have to become C++ first. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.c`, `RankLog_UpdatePerFrame.c`, `TitleTracker_Dtor.c`, `TitleTracker_Stubs.c` | Same: a large C unit to turn into C++ first. |

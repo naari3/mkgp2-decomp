@@ -4545,5 +4545,25 @@
       "TitleCheck_NewClearedCountStep",
       "DetermineNameId"
     ]
+  },
+  "src/game/clCSPartsPedal.cpp": {
+    "extab": [
+      "fn_8013DD38",
+      "fn_8013DD94",
+      "dtor_8013EB50",
+      "fn_8013E194",
+      "fn_8013E744",
+      "fn_8013EBA0",
+      "fn_8013EBFC"
+    ],
+    "extabindex": [
+      "fn_8013DD38",
+      "fn_8013DD94",
+      "fn_8013E194",
+      "fn_8013E744",
+      "dtor_8013EB50",
+      "fn_8013EBA0",
+      "fn_8013EBFC"
+    ]
   }
 }
