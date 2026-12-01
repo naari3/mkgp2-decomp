@@ -435,6 +435,41 @@ in .rodata at 0x80368D80. A definition after its users puts it in .data.
 The ending object's exception table at 0x8000F644 needs four-byte
 alignment. The existing EXTAB_ALIGN4_TUS rule restores its linked address.
 
+### clGameBattle and clGameWorld (GC/1.3.2, 2026-12-01, landed)
+
+`src/game/clGameBattle.cpp` replaces `VSMode_FrameUpdate.c` (a `_pN`
+patchwork of four C/C++ parts) and `BtMode_BaseDtor.c`; it owns `.text`
+0x8009E0D4..0x800A06D0, `.rodata` 80320960..80321178, `.data`
+8040E728..8040E780 and the two records at `.sdata` 806CF150..806CF160
+(carved out of `autodata/sdata_806CF008.c`, the tail is
+`autodata/sdata_806CF160.c`, placed behind the unit in `splits.txt`).
+
+| class | table | slots |
+| --- | --- | --- |
+| clGameWorld (keyless, pure Update/Draw) | 0x8040E76C (weak, the copy mwld keeps) | `dtor_800A0688`, 0, 0 |
+| clGameBattle : clGameWorld (key = dtor) | 0x8040E734 | `BtMode_Dtor`, `VSMode_FrameUpdate` (Update), `RaceScene_RenderFrame` (Draw) |
+
+What the data said: the pool starts with "clGameBattle", "clGameWorld",
+then the strings of Update, the dtor, VSMode_Init and the ctor in address
+order; `.data` is the clGameBattle base list + table, VSMode_Init's jump
+table, then the clGameWorld table; the weak base destructor is the last
+function. That is the deferred shape with a keyless base (as clCoinDisp).
+It went through with: `-Cpp_exceptions on -RTTI on -rostr -inline
+deferred`, the four definitions in reverse address order, the 255-word
+parameter table and the four zero `VsVec`s (80320D5C..80320D8C, formerly
+the tail of the table) as explicit consts in front, and every string a
+literal in place (the code used `pool + offset` from the table before).
+
+- The constructor now is real C++. The old note said the C++ form loads
+  the pool base at the wrong place; with literals in place it matches.
+- Update needs `#define self ((char *)this)`: a local `char *self = this`
+  moves `this` from r15 to r18. The destructor keeps a local `BtModeView`
+  view and matches.
+- Draw is still `RaceScene_RenderFrame` in its own unit (0x8009DD64, same
+  original TU, lower address) and is renamed in; merging it is open.
+- `RaceScene_RenderPass.cpp` and `TaMode_FrameUpdate.cpp` still declare a
+  one-slot clGameWorld of their own; their weak copies are dropped.
+
 ### clCSSceneAttract and its pages (GC/2.6, 2026-12-01, landed)
 
 `Scene_8014E0C4.cpp` (0x8014D540..0x80157940) is the attract scene and its
@@ -2039,7 +2074,6 @@ Looked at and not done:
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | C units (the hit block is a large C file); would have to become C++ first. (n3, 2026-12-01) |
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | `fn_801D1800.cpp`, `fn_801D1890.cpp`, `fn_801D1D9C.cpp`, `ranking_display.cpp`, `anon_801D286C.cpp`, `anon_801D2F0C.cpp` (0x801D1800..0x801D3480, one TU: all GC/1.3.2, `-use_lmw_stmw on` changes none of them; deferred shape) | The zero blocks after clPlayerPlate's table (`autodata/data_8049B530.c`) are explained: the pool (`rodata_8039C55C.c`) also holds the names `nsMenuUtil::clStringNode`, `clSpriteNode`, `clFilterNode`, so each block is a weak node table: a base list {clMenuNode record, 0, 0} and a 5-word vtable that is all zero, record pointer included; the last 0x18 bytes are the same for clMenuNode itself (no base list). Our compilers fill a table they emit, and mwld drops or keeps a weak table whole, so these empty tables cannot come out of a real class yet. Find what makes the compiler emit an empty table (a queued weak table whose inline functions were never generated?) before merging the six units, which also need one layout for four ad-hoc views of the two classes. (n3, 2026-12-01) Update (lane 2, 2026-12-01): mwld does zero-fill a dropped weak table in place (proved by clEzTop), so the zero vtables are the three node classes' weak tables. Still unexplained: a GC/1.3.2 probe emits a LOCAL `.sdata` record per weak class (`__RTTI__...clStringNode` etc.), and the target `.sdata` (806CFE78..98) has only clMenuNode's record, although the three base lists stay. Find what drops (or never makes) those records first. |
 | clEzNamCam2 family, clMnPopup/clMnPopupCoin/clMnTaskManager, clCTaskManager, nsG2DLoad / clTPLLoad | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. Not started. (n3, 2026-12-01) |
-| clGameBattle / clGameWorld | `VSMode_FrameUpdate.c` | Patchwork file (three `_pN` parts); the constructor is C on purpose because the C++ form loads the string-pool base at the wrong place. |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clGame + teSingleton<clGame> | `SetCourseParams.c` (2100 lines of C) | The whole unit would have to become C++ first. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.c`, `RankLog_UpdatePerFrame.c`, `TitleTracker_Dtor.c`, `TitleTracker_Stubs.c` | Same: a large C unit to turn into C++ first. |

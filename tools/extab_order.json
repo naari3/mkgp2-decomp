@@ -3142,11 +3142,12 @@
       "__dt__5Vec3fFv"
     ]
   },
-  "src/game/VSMode_FrameUpdate.c": [
+  "src/game/clGameBattle.cpp": [
     "VSMode_FrameUpdate",
     "BtMode_Dtor",
     "VSMode_Init",
-    "BtMode_Init"
+    "BtMode_Init",
+    "dtor_800A0688"
   ],
   "src/game/resultscene/resultscene.cpp": {
     "extab": [
