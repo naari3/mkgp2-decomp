@@ -328,7 +328,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804ECAC0	clYTaskManager<clCTaskInterface>		lbl_804ECAC0	game/autodata/data_804ECAC0.c	fn_8020EC70	0
 0x804ECB04	clTimeupTime	clYTaskInterface,clCTaskInterface,clTimeupInterface	FadeLogo_vtable_804ECB04	game/anon_8020E3D0_nm2.cpp	fn_8020EE3C,fn_8020E690,fn_8020E590,fn_8020E58C	0
 0x804ECB1C	clTimeupInterface	clYTaskInterface,clCTaskInterface	FadeTaskBase_vtable_804ECB1C	game/anon_8020E3D0_nm2.cpp	dtor_8020EA98	0
-0x804ECB44	clCTaskManager	clYTaskManager<clCTaskInterface>	lbl_804ECB44	game/autodata/data_804ECB38.c	fn_8020EB94,fn_8020F18C,fn_8020F080	0
+0x804ECB44	clCTaskManager	clYTaskManager<clCTaskInterface>	lbl_804ECB44	game/clCTaskManager.cpp	fn_8020EB94,fn_8020F18C,fn_8020F080	0
 0x804ECB9C	clCGameDemoDN	clJobRunner,clCGameDemo	ObjDemoScene_vtable_804ECB9C	game/anon_8020F44C.cpp	fn_8020F658,fn_8020F44C,fn_8020F9C4	0
 0x804ECBD0	clCGameDemoYI	clJobRunner,clCGameDemo	CoinDemoScene_vtable_804ECBD0	game/anon_80210078.cpp	fn_80210288,fn_80210078,fn_8021058C	0
 0x804ECC08	clCGameDN	clJobRunner,clCGame	JumpDistanceMode_vtable_804ECC08	game/anon_80211B10.cpp	JumpDistanceMode_Update,fn_80211B10,fn_80212EA4	0

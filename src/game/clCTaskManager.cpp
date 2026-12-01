@@ -1,0 +1,56 @@
+/*
+ * clCTaskManager (0x8020F02C..0x8020F220): the list that runs clCTaskInterface
+ * tasks. A real class: the compiler emits its base list, vtable (804ECB44) and
+ * RTTI, and the inline destructors (fn_8020EB94, fn_8020EC70) as weak copies
+ * that the linker drops in favour of the clTimeupDisp unit's. Definitions are
+ * in reverse address order (-inline deferred). See docs/notes/rtti_classes.md,
+ * "clCTaskManager".
+ */
+
+#include "game/types/clCTaskManager.h"
+
+void clCTaskManager::Update() {
+    Sort();
+    std::list<clCTaskInterface *>::iterator it = tasks.begin();
+    while (it != tasks.end()) {
+        clCTaskInterface *t = *it;
+        if (t->CanUpdate()) {
+            t->Update();
+        }
+        ++it;
+    }
+}
+
+void clCTaskManager::Draw() {
+    std::list<clCTaskInterface *>::iterator it = tasks.begin();
+    while (it != tasks.end()) {
+        if ((*it)->CanDraw()) {
+            (*it)->Draw();
+        }
+        if ((*it)->field0C >= 2) {
+            (*it)->Finish();
+            it = tasks.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
+void clCTaskManager::Sort() {
+    std::list<clCTaskInterface *>::iterator a = tasks.begin();
+    std::list<clCTaskInterface *>::iterator last = tasks.end();
+    --last;
+    for (; a != last; ++a) {
+        std::list<clCTaskInterface *>::iterator b = a;
+        for (++b; b != tasks.end(); ++b) {
+            clCTaskInterface *ta;
+            clCTaskInterface *tb;
+            tb = *b;
+            ta = *a;
+            if (ta->id > tb->id) {
+                *a = tb;
+                *b = ta;
+            }
+        }
+    }
+}

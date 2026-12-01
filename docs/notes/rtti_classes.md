@@ -2333,6 +2333,39 @@ is in the game's own error strings ("game/ranklog.cpp Line.719").
   `autodata/sdata_806CF1C0.c`; `g_warpDashMgrs` is `autodata/sdata_806CF238.c`
   behind the unit.
 
+### clCTaskManager in clCTaskManager.cpp (GC/1.3.2 + MSL, 2026-12-01, lane 3)
+
+The `.data` 804ECA88..804ECB58 and the two string pools show two TUs, not
+one: the clTimeupDisp TU (0x8020E2D8..0x8020F02C, still the hand-split
+`anon_8020E2D8.cpp`, `fn_8020E388.c`, `fn_8020E3AC.c`, `anon_8020E3D0*.cpp`)
+owns pool 803C35F0..3670 and records 806D0358..0388, including its own
+`clYTaskManager<clCTaskInterface>` name + record and the weak table 804ECAC0;
+clCTaskManager's TU (0x8020F02C..0x8020F220) owns a second copy of that name
+(803C3680) and record (806D0388), its own name (803C3670), the base list
+804ECB38 and the vtable 804ECB44.
+
+`src/game/clCTaskManager.cpp` (replaces `anon_8020E3D0_sort.cpp`, `_nm1.cpp`
+(GC/2.6), `_update.cpp` and three autodata files) defines Update, Draw, Sort
+in reverse address order with `-inline deferred,noauto` and the real
+`std::list<clCTaskInterface *>` (`include/game/types/clCTaskManager.h`). It
+builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
+
+- The destructors are inline (`~clCTaskManager() { KillAll(); }`,
+  `~clYTaskManager() { KillAll(); tasks.clear(); }`), so the key function is
+  Update and the strong vtable lands here. Their weak copies (and the two
+  `__list_deleter::erase`) are renamed to the clTimeupDisp TU's
+  fn_8020EB94 / fn_8020EC70 / fn_8012215C / DoublyLinkedList_EraseRange and
+  mwld drops them, as it drops the weak clYTaskManager table (renamed to
+  lbl_804ECAC0). Both destructors compile byte-identical to the target here.
+- Sort matched only with `ta`, `tb` declared first and `tb = *b` assigned
+  before `ta = *a` (the same order the hand version had).
+- The header takes `clYTaskInterface::CanDraw`/`CanUpdate` from
+  `game/types/clCpopTasks.h`: adding them to `clRaceCountNum.h` shifted the
+  extab of `resultscene.cpp` by 4 bytes (it includes that header).
+- Still hand: `clYTaskManager<clCTaskInterface>` (804ECAC0), which needs the
+  clTimeupDisp TU merged with this header (KillAll and Add are template
+  members it defines).
+
 ### Looked at and skipped by lane 2 (2026-12-01)
 
 - **std::length_error / logic_error / exception**: the StrPcb, ClStrPcb and
