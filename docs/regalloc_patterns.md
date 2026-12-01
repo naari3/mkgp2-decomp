@@ -3289,3 +3289,61 @@ adjustment through instruction selection. Naming the member directly in
 the address expression folds it away. The host implementation uses
 `offsetof` and unsigned address arithmetic for the same board layout.
 The original source spelling is unknown.
+
+## 105. Cross product through a base pointer: copies as inline locals, results kept out of the stores (GC/1.3.2)
+
+`ExplosionTumble_Init` (98.90% to 100%, 2026-12-01). The block copies `v` into
+`axis` and overwrites it with `up x v`. Every earlier form left the same
+difference: the copy of `v.y` and `up.z` swapped f6/f8 and the Y result took
+f6. The trace (`tools/mwtrace.py`, COLOR lines) gives the order the target
+needs: the three copies of `v` are coloured x, y, z (f5, f6, f7), the Z result
+before the Y result, and the Y result after `v.y` and `v.z`, so that f4..f7
+are taken and it falls on f8, the register `up.z` frees. Three facts decide
+that order:
+
+1. Locals of one inline function get higher virtual registers the later they
+   are declared, and a higher number is coloured first. Declaring the results
+   first and the copies after them in the order z, y, x
+   (`float tx, ty, tz; float z = b->z; float y = b->y; float x = b->x;`)
+   colours x, y, z, then tz, ty, tx. The loads are also generated z, y, x,
+   which is the order the scheduler needs for `lfs v.z; lfs v.y` first.
+2. The copies have to be locals of that inline. Read through the pointer
+   twice they become frontend CSE temps, which are numbered below every
+   inline local and therefore coloured after the results.
+3. The results must stay frontend temps. When the compiler can see that the
+   output pointer and the operands are distinct local objects, it forwards
+   `tx`, `ty`, `tz` into the three stores: they turn into backend temps
+   (coloured before everything) and each `fmsubs` is scheduled next to its
+   store. It cannot do that when the output or the `up` operand reaches the
+   inline through a pointer of ANOTHER TYPE: a derived-to-base conversion or a
+   cast. A `float *` parameter does not have this effect, and converting only
+   the copied operand makes the compiler reload it (437 instructions).
+
+Form that matches (`a` = up, `b` = v):
+
+```cpp
+static inline void CrossCopy(const TumbleVecData *a, const TumbleVecData *b, TumbleVecData *out) {
+    float tx, ty, tz;
+    float z = b->z; float y = b->y; float x = b->x;
+    out->x = x; out->y = y; out->z = z;
+    tx = a->y * z - a->z * y;
+    ty = a->z * x - a->x * z;
+    tz = a->x * y - a->y * x;
+    out->x = tx; out->y = ty; out->z = tz;
+}
+```
+
+Result declaration orders `tx, ty, tz`, `ty, tx, tz` and `ty, tz, tx` with
+statement orders x-y-z, y-x-z and y-z-x all match; the results declared after
+the copies never do. The earlier 16-line form (`struct TumbleVec : C7Vec`
+with a constructor, then `Cross(&axis, &up, &v)`) had fact 3 by accident: the
+derived object was converted to `C7Vec *`.
+
+Checked but not landed: with `struct C7VecData { float x, y, z; }; struct
+C7Vec : C7VecData { ... };` in `include/game/C7ItemCtorPrivate.h` the helper
+takes `C7VecData *` and the call needs no casts (same code here,
+`ItemEffectTicks` and `KartItemSubObject_Ctor` unchanged). It moved the
+`ItemEffectImpact_TryArmInit` draft of that day from 24 to 65 differing lines,
+so the unit uses casts marked as a fakematch until that function is settled.
+`ItemEffectImpact_TryArmInit` has the same f6/f8 leftover in its cross
+product.

@@ -11504,16 +11504,10 @@
     "@525": "@eti_800206D8"
   },
   "src/game/ExplosionTumble_Init.cpp": {
-    "@269": "@etb_800071AC",
-    "@270": "@eti_800205AC",
-    "@279": "@etb_800071AC",
-    "@280": "@eti_800205AC",
-    "@262": "@etb_800071AC",
-    "@263": "@eti_800205AC",
+    "@298": "@etb_800071AC",
+    "@299": "@eti_800205AC",
     "__dt__5C7VecFv": "dtor_80036E40",
-    "__dt__6C7QuatFv": "dtor_800524CC",
-    "@227": "@etb_800071AC",
-    "@228": "@eti_800205AC"
+    "__dt__6C7QuatFv": "dtor_800524CC"
   },
   "src/game/SpecialFaceMesh_Raycast.cpp": {
     "__ct__17SpecialFaceNativeFPC17SpecialFaceSource": "SpecialFace_Init",

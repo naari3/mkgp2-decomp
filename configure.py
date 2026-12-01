@@ -1006,7 +1006,7 @@ config.libs = [
             Object(Matching, "game/ItemEffectImpact_TryArm.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(NonMatching, "game/ItemEffectImpact_TryArmInit.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemEffectImpact_Init.c"),
-            Object(NonMatching, "game/ExplosionTumble_Init.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/ExplosionTumble_Init.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/KartItemSubObject_Ctor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemEffectTicks.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/KartItemSubObject_Dtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),

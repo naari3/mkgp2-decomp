@@ -66,7 +66,6 @@ until the whole unit matches and its flag is flipped.
 
 | Unit (claim path under `src/`) | Function | % | Bytes | `gave_up.md` | Also in this unit |
 | --- | --- | --- | --- | --- | --- |
-| game/ExplosionTumble_Init | `ExplosionTumble_Init` | 98.90 | 1736 | row |  |
 | game/ItemEffectImpact_TryArmInit | `ItemEffectImpact_TryArmInit` | 99.82 | 1644 | row |  |
 | game/ShadowAreaMgr | `ShadowAreaMgr_QueryPoint` | 86.64 | 336 | row |  |
 | game/KartFxExhaustRay | `EffectVfx10_KartTrail_Tick` | 99.82 | 1140 | row |  |
