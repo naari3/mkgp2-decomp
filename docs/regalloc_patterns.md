@@ -3974,3 +3974,18 @@ The target starts with `lis r11, <unit .data start>@ha; lis r10, <unit .rodata s
 
 **Sign to look for**: two `lis` to section starts at the top of a function plus `addi rN, rM, 0` style bases, in a unit whose splits end right after it; or a draft whose only diff is which volatile register holds an anchor's high half.
 
+## 124. What a block boundary decides: a kept `frsp` after a float store, and sums computed apart from their uses (CarObject_MainUpdate, NON_MATCHING 86.19 -> 87.60)
+
+Quaternion to matrix, target (after `bl cos`): `frsp f29, f1` (the cosine, stored to `q.w` much later), `lfs` x/y/z from the quaternion, `frsp f27, f29`, seven products, seven sums in the order xy+wz, xy-wz, xz+wy, xz-wy, xx+zz, xx+yy, yy+zz, then the products yz and wx, then the nine results in statement order with yz-wx / yz+wx computed in between.
+
+**The second `frsp` is not a cast.** Reading a float that was just stored (`q->w = c; ... q->w`) is forwarded by value numbering as `FRSP load_temp, stored_reg` (PCodeInfo.c `makecopyforload` kind 5; a `stfs` rounds, so the copy has to). Constant propagation then turns it into a plain move when the stored register was itself defined by a single-precision instruction IN THE SAME BLOCK (ConstantPropagation.c `issingleoperand`, per-block table). So:
+- store and read in one block: the `frsp` disappears and the read is the stored register;
+- a block boundary between them (here: a loop; loops are still loops at that point and are unrolled later): the `frsp` stays, and its result is the IRO temporary of the load, i.e. one of the LOWEST float virtual registers, next to the temporaries of the other repeated loads (`q->x`, `q->y`, `q->z`).
+Writing `(float)(double)q->w` instead also gives an `frsp`, but into a backend temporary (a high virtual register, coloured early, a volatile register): the wrong register and one volatile register too few for everything else.
+
+**Sums apart from their uses.** In one block a named `float s = a + b;` used once is put back into its use, and the sums are scheduled in the order of the statements that use them. The target's order (grouped by operand pair, not by result) and its late yz/wx products say that the seven sums and the nine results were in different blocks before the blocks were merged: a second loop sits between them.
+
+**Reading register numbers** (confirmed with the traced compiler on this function): float virtual registers are coloured from the highest number down, each taking the lowest free volatile register; when none is free, the lowest already-used saved register, else the next new one (f31 downwards). Backend temporaries have the highest numbers, named locals of an inline come next (first declared = lowest), IRO temporaries for repeated loads are the lowest. So "which values sit in f27..f31 although no call follows" names the lowest virtual registers of the block, and nine results in f8..f0 in store order are nine temporaries created in that order.
+
+**Sign to look for**: `frsp fA, fB` where fB was already rounded and is stored with `stfs` nearby; operations grouped by operand rather than by the statement that uses them.
+
