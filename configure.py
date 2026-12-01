@@ -2354,7 +2354,7 @@ config.libs = [
             Object(Matching, "game/fn_801EB708.c", extra_cflags=["-use_lmw_stmw on", "-inline auto,deferred"]),
             Object(Matching, "game/fn_801D898C.c"),
             MslObject(NonMatching, "game/fn_801DEF94.cpp", extab_padding=b"\x02\x55" * 40, extra_cflags=["-use_lmw_stmw on", "-rostr", *cflags_msl_cpp], mw_version="GC/2.6"),
-            MslObject(NonMatching, "game/fn_801BAA88.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-inline noauto", *cflags_msl_cpp], mw_version="GC/2.6"),
+            MslObject(Matching, "game/fn_801BAA88.cpp", extab_padding=b"\xC7\x02" * 6, extra_cflags=["-use_lmw_stmw on", "-inline deferred,noauto", *cflags_msl_cpp], mw_version="GC/2.6"),
         ],
     },
     {

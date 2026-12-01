@@ -208,6 +208,48 @@ def make_undefined(obj: Path, names: list[str]) -> None:
             struct.pack_into(">I", d, shoff + idx * shentsize + 0x14, 0)
     obj.write_bytes(d)
 
+
+def mw_symbol_attributes(elf, renames):
+    """Read CodeWarrior linker attributes, keyed independently of ELF symbol order."""
+    from collections import defaultdict
+
+    comment = next(section for section in elf.secs if section["name"] == ".comment")
+    records = defaultdict(set)
+    for symbol in elf.symbols():
+        key = mw_symbol_key(elf, symbol, renames)
+        offset = 0x2C + symbol["idx"] * 8
+        records[key].add(comment["data"][offset:offset + 8])
+    return records
+
+
+def mw_symbol_key(elf, symbol, renames):
+    section = symbol["shndx"]
+    if 0 < section < len(elf.secs):
+        section = elf.secs[section]["name"]
+        section = {".extab_user": "extab", ".extabindex_user": "extabindex"}.get(section, section)
+    name = renames.get(symbol["name"], symbol["name"])
+    if name.startswith(("extern:", "active:", "global:")):
+        name = name.split(":", 1)[1]
+    return name, section, symbol["value"], symbol["size"], symbol["info"] & 15
+
+
+def restore_mw_symbol_attributes(obj, records):
+    from reorder_extab import Elf
+
+    data = bytearray(obj.read_bytes())
+    elf = Elf(data)
+    comment = next(section for section in elf.secs if section["name"] == ".comment")
+    for symbol in elf.symbols():
+        values = records.get(mw_symbol_key(elf, symbol, {}))
+        if not values or len(values) != 1:
+            continue
+        value = next(iter(values))
+        offset = comment["off"] + 0x2C + symbol["idx"] * 8
+        if len(value) == 8 and offset + 8 <= comment["off"] + comment["size"]:
+            data[offset:offset + 8] = value
+    obj.write_bytes(data)
+
+
 def force_active(obj: Path, names: list[str]) -> None:
     """Set MWCC's force_active flag (0x08 at +5 of the 8-byte per-symbol
     record in .comment, see docs/comment_section.md) on the named symbols, so
@@ -259,6 +301,10 @@ def main() -> int:
     # (tools/postprocess_data_align4_keep_comment.py) for a TU whose section
     # starts on a 4-byte boundary in the target; MWCC always emits 8.
     align4 = renames.pop("#align4", "")
+    records = None
+    if renames.pop("#preserve_comment", ""):
+        from reorder_extab import Elf
+        records = mw_symbol_attributes(Elf(obj.read_bytes()), renames)
     for src, dst in renames.items():
         # "active:<name>" renames a TU-local object and sets its force_active
         # flag: the target keeps it although nothing references it.
@@ -295,6 +341,8 @@ def main() -> int:
     finally:
         if rsp is not None:
             rsp.unlink(missing_ok=True)
+    if records is not None:
+        restore_mw_symbol_attributes(obj, records)
     if externs:
         make_undefined(obj, externs)
     if actives:

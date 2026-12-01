@@ -55,7 +55,6 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 
 | Unit | Functions | What is left |
 | --- | --- | --- |
-| game/fn_801BAA88 | 67 | extab / extabindex (MSL C++ unit) |
 | game/fn_801DEF94 | 98 | `fn_801E1870` above, then weak-function order and extab |
 
 ## B. Game functions that are still inline asm (25 functions in 12 units)

@@ -105,6 +105,21 @@ as a reference and for local experiments only.
   earlier functions (fakematch there). See docs/notes/rtti_classes.md,
   "nsMenuUtil::clMenuNode and clSpriteNode".
 
+### Card flow keyboard storage and linker attributes
+
+In `game/fn_801BAA88.cpp`, the keyboard owns five key groups. Under GC/2.6,
+using the MSL vector storage as the base gives its destructor one allocation
+check. Deriving from the public vector adds another null check. Defining the
+wrapper destructor out of class after the four panel owners, with
+`-inline deferred,noauto` and local `auto_inline on`, retains the 88-byte
+destructor between the key-group destructor and the choice-panel owner.
+
+Globalizing the card flow's local data symbols changes ELF symbol indexes.
+MWLD reads eight bytes of linker attributes per symbol from `.comment`.
+The `#preserve_comment` option in `tools/extab_user_renames.json` moves the
+original attributes with their symbols before applying force-active or
+external ownership changes. Without it the linked DOL grows by 32 bytes.
+
 ## Where else to look
 
 Any near miss around an error string from MSL, or with hand-written
