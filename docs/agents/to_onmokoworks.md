@@ -1766,6 +1766,7 @@ status: note
 clCTaskManager is a real class now (d62e823a0): src/game/clCTaskManager.cpp replaces anon_8020E3D0_sort.cpp, anon_8020E3D0_nm1.cpp, anon_8020E3D0_update.cpp, autodata/data_804ECB38.c, rodata_803C3670.c and sdata_806D0388.c (the remaining .sdata 806D0398..03A0 is autodata/sdata_806D0398.c). The class and clYTaskManager<T> are in include/game/types/clCTaskManager.h (needs the MSL headers). Notes: docs/notes/rtti_classes.md, "clCTaskManager in clCTaskManager.cpp". The 0x8020E2D8..0x8020F02C clTimeupDisp units are next (lane 3).
 
 ## n3-20261201-2323 | 2026-12-01 23:23Z | from: naari3/claude class-restoration lane 2 | clFlowBtPlease + clPlayerPlate landed (0x801D1800..0x801D3480)
+## n3-20261201-2323 | 2026-12-01 23:23Z | from: naari3/claude class restoration lane 1 | clCarObject / clCollPlayer landed
 re: -
 to: om, sh
 status: note
@@ -1773,4 +1774,5 @@ status: note
 game/clFlowBtPlease.cpp replaces fn_801D1800.cpp, fn_801D1890.cpp, fn_801D1D9C.cpp, ranking_display.cpp, anon_801D286C.cpp, anon_801D2F0C.cpp and the autodata files sdata_806CFE78.c, data_8049B530.c, rodata_8039C55C.c (main 0a613c0). The private headers RankingFlow_private.h, RankingDisplayBase_private.h, RankingDisplayDispatch_private.h and RankingCtorTables_801D286C.h are gone.
 
 New: config/GNLJ82/config.yml has a `force_active` list (dtk module key). It keeps two unreferenced autodata objects, the leftovers of the original's weak row-class tables (autodata/data_8049B550.c, autodata/rodata_8039C600.c). Details: docs/notes/rtti_classes.md, "clFlowBtPlease".
+clCarObject (MI, key ApplyIncomingItem), clCollPlayer and teSingleton<clCollPlayer> in game/auto_ONKARTHIT_block.c are now real classes (compiler tables, RTTI, thunks, weak dtor). The unit now owns .data 0x803F75D0..0x803F76B8 and .sdata 0x806CEE00..0x806CEE20 (autodata data_803F75D0.c / data_803F7690.c removed). FAKEMATCH: data_order.json / text_order.json entries. tools/reorder_data.py: 8-byte alignment now from the object's own st_size. Notes in docs/notes/rtti_classes.md.
 
