@@ -1383,7 +1383,7 @@ config.libs = [
             Object(Matching, "game/JvsInput_Calibration.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JvsInputReset.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JvsInput_TickPoll.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(NonMatching, "game/JvsInputPoll.c", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on"]),
+            Object(Matching, "game/JvsInputPoll.c", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on"]),
             Object(Matching, "game/JvsInputClear.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/JvsInputStubs.c", extab_padding=b"", extra_cflags=["-lang=c++", "-RTTI on", "-rostr", "-inline deferred", "-Cpp_exceptions on"]),
             Object(Matching, "game/JvsInputMetrics.cpp", extab_padding=b""),
