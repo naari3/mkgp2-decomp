@@ -1196,8 +1196,9 @@ struct PfsKartView;
 void KartItem_PerFrameStep(struct PfsKartView *self, void *arg);
 void CarObject_UpdateCoinSpeedBonus(KartItemOpsView *self);
 void CarObject_ProcessWarpAndDash(CarObjWarpView *self);
+struct CarObjMainView;
 #ifdef NON_MATCHING
-void CarObject_MainUpdate(void *self_, void *arg);
+void CarObject_MainUpdate(struct CarObjMainView *self, void *arg);
 #else
 void CarObject_MainUpdate(void *self, void *arg);
 #endif
@@ -3593,37 +3594,135 @@ typedef struct CarObjMainView {
     int timerD0;                     /* 0xd0 */
 } CarObjMainView;
 
-/* single escaping scratch struct: all float locals of CarObject_MainUpdate
- * live here so dead stores survive DSE (s.mA escapes via fn_8019A6A4). */
-typedef struct MainUpdateScratch {
-    float qx, qy, qz, qw;            /* sp+0xc quaternion */
-    float axis[3];                   /* sp+0x1c */
-    float colY[3];                   /* sp+0x28 */
-    float up[3];                     /* sp+0x34 */
-    float mOut[16];                  /* sp+0x40 */
-    float mB[16];                    /* sp+0x80 */
-    float mA[16];                    /* sp+0xc0 */
-} MainUpdateScratch;
-
-/* MSL-style inline sqrtf (frsqrte + 3 NR steps, volatile store-reload). */
-static inline float MainUpdate_sqrtf(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
+/* CarObject_MainUpdate, NON_MATCHING side (86 %): the function is C++ (the
+ * quaternion has a constructor and an empty destructor, which is why its four
+ * zero stores and its stack slot survive). What each helper below pins down is
+ * in docs/regalloc_patterns.md section 118; what is still open is in
+ * docs/gave_up.md. */
+C_REGION_END
+#pragma cplusplus on
+/* fakematch (hand): the three matrices as members of one struct, so that the
+ * stack order is t / b / a and `&ms.a` is one register (target r26).
+ * natural: three separate matrix locals. */
+struct CmuMtx { float f[16]; };
+struct CmuMtxs { float t[16]; CmuMtx b; CmuMtx a; };
+struct CmuQuat {
+    float x, y, z, w;
+    CmuQuat() { x = y = z = w = 0.0f; }
+    ~CmuQuat() {}
+};
+static inline void CmuSlotTick(CarObjSlotView *slot) {
+    if (slot->itemId >= 0) {
+        unsigned char expired = 0;
+        int id;
+        slot->timer = slot->timer - 0.016666668f;
+        id = slot->itemId;
+        switch (id) {
+        case 0x9b: {
+            unsigned char hit;
+            if ((slot->obj->driver->bus->flags & 0x0400000000000000ULL) == 0) {
+                hit = expired;
+            } else {
+                hit = 1;
+            }
+            if (hit == 1) {
+                expired = 1;
+            }
+            break;
+        }
+        }
+        if (slot->timer < 0.0f || expired == 1) {
+            if (id >= 0) {
+                TornadoEffect_ApplyItemVisual_Primary(slot->obj->kartBody, id);
+                KartItemAudio_StopSEByItemId(slot->obj->soundCtrl, slot->itemId);
+                ItemEffectBus_ApplyItemEventClear(slot->obj->driver->bus, slot->itemId);
+                slot->itemId = -1;
+                slot->timer = 0.0f;
+            }
+        }
     }
-    return x;
 }
-
-
+/* fakematch (hand): `by` is assigned twice and every component goes through
+ * (float)(double); the second web of `by` is a late temporary, which gives the
+ * target's load order and registers.
+ * natural: o = a x b written with three plain float locals. */
+static inline void CmuVecCross(PfsVec *o, const PfsVec *a, const PfsVec *b) {
+    float by = (float)(double)b->x;
+    float bx = by;
+    float bz = (float)(double)b->z;
+    by = (float)(double)b->y;
+    float x = a->y * bz - a->z * by;
+    float y = a->z * bx - a->x * bz;
+    float z = a->x * by - a->y * bx;
+    PfsVecSet(o, x, y, z);
+}
+static inline float CmuCosf(float x) { return (float)cos(x); }
+static inline float CmuSinf(float x) { return (float)sin(x); }
+static inline void CmuQuatAxisAngle(CmuQuat *q, const PfsVec *axis, float angle) {
+    float half = 0.5f * angle;
+    float az = axis->z;
+    float ay = axis->y;
+    float ax = axis->x;
+    float s = CmuSinf(half);
+    q->x = ax * s;
+    q->y = ay * s;
+    q->z = az * s;
+    q->w = CmuCosf(half);
+}
+static inline void CmuMtxIdentity(CmuMtx *m) {
+    int i;
+    for (i = 0; i < 16; i++) {
+        m->f[i] = 0.0f;
+    }
+    m->f[0] = m->f[5] = m->f[10] = m->f[15] = 1.0f;
+}
+static inline void CmuMtxFromQuat(CmuMtx *m, const CmuQuat *q) {
+    float xx = q->x * q->x;
+    float yy = q->y * q->y;
+    float zz = q->z * q->z;
+    float xy = q->x * q->y;
+    float wz = (float)(double)q->w * q->z;
+    float xz = q->x * q->z;
+    float wy = (float)(double)q->w * q->y;
+    float yz = q->y * q->z;
+    float wx = (float)(double)q->w * q->x;
+    CmuMtxIdentity(m);
+    m->f[0] = 1.0f - 2.0f * (yy + zz);
+    m->f[4] = 2.0f * (xy - wz);
+    m->f[8] = 2.0f * (xz + wy);
+    m->f[1] = 2.0f * (xy + wz);
+    m->f[5] = 1.0f - 2.0f * (xx + zz);
+    m->f[9] = 2.0f * (yz - wx);
+    m->f[2] = 2.0f * (xz - wy);
+    m->f[6] = 2.0f * (yz + wx);
+    m->f[10] = 1.0f - 2.0f * (xx + yy);
+}
+static inline void CmuMtxMul(CmuMtx *a, const CmuMtx *b, float *t) {
+    const float *row = a->f;
+    const float *column;
+    float *output = t;
+    const float *right = b->f;
+    int n = 0;
+    int i;
+    int j;
+    for (i = 0; i < 4; i++) {
+        column = right;
+        for (j = 0; j < 4; j++, column++) {
+            float value = row[0] * column[0];
+            value += row[1] * column[4];
+            value += row[2] * column[8];
+            value += row[3] * column[12];
+            output[n + j] = value;
+        }
+        row += 4;
+        n += 4;
+    }
+    for (i = 0; i < 16; ++i) {
+        a->f[i] = t[i];
+    }
+}
 #pragma exceptions off
-void CarObject_MainUpdate(void *self_, void *arg) { /* 0x8004D404 size:0xAC8 */
-    CarObjMainView *self = (CarObjMainView *)self_;
-    MainUpdateScratch s;
+extern "C" void CarObject_MainUpdate(CarObjMainView *self, void *arg) { /* 0x8004D404 size:0xAC8 */
     ItemEffectBusView *bus;
     CarObjGuardView *guard;
     int state;
@@ -3710,184 +3809,57 @@ void CarObject_MainUpdate(void *self_, void *arg) { /* 0x8004D404 size:0xAC8 */
             }
             break;
         }
+        case 1:
+            break;
+        case 2:
+            break;
         }
         break;
     }
     case 0: {
-        KartMovementMtxView *m = self->movement;
-        s.mA[0] = m->mtx[0];
-        s.mA[1] = m->mtx[1];
-        s.mA[2] = m->mtx[2];
-        s.mA[3] = m->mtx[3];
-        s.mA[4] = m->mtx[4];
-        s.mA[5] = m->mtx[5];
-        s.mA[6] = m->mtx[6];
-        s.mA[7] = m->mtx[7];
-        s.mA[8] = m->mtx[8];
-        s.mA[9] = m->mtx[9];
-        s.mA[10] = m->mtx[10];
-        s.mA[11] = m->mtx[11];
-        s.mA[12] = m->mtx[12];
-        s.mA[13] = m->mtx[13];
-        s.mA[14] = m->mtx[14];
-        s.mA[15] = m->mtx[15];
-        if (s.mA[5] < (float)cos(0.7853981852531433)) {
-            float mag;
-            float sinv;
-            float az, ay, ax;
-            float x, y, z, w2;
-            float xx, yy, zz, xy, wz, xz, wy, yz, wx;
-            float *pa;
-            float *out;
-            int k;
-            int i;
-
-            s.axis[0] = 0.0f;
-            s.axis[1] = 1.0f;
-            s.axis[2] = 0.0f;
-            s.colY[0] = s.mA[4];
-            s.colY[1] = s.mA[5];
-            s.colY[2] = s.mA[6];
-            s.up[0] = 0.0f;
-            s.up[1] = 1.0f;
-            s.up[2] = 0.0f;
-            s.axis[0] = s.colY[1] * (float)(double)s.up[2] - s.colY[2] * (float)(double)s.up[1];
-            s.axis[1] = s.colY[2] * (float)(double)s.up[0] - s.colY[0] * (float)(double)s.up[2];
-            s.axis[2] = s.colY[0] * (float)(double)s.up[1] - s.colY[1] * (float)(double)s.up[0];
-            mag = MainUpdate_sqrtf(s.axis[2] * s.axis[2] + (s.axis[0] * s.axis[0] + s.axis[1] * s.axis[1]));
-            if (mag <= 0.0f) {
-                s.axis[0] = s.axis[1] = s.axis[2] = 0.0f;
-            } else {
-                float inv = 1.0f / mag;
-                s.axis[0] = s.axis[0] * inv;
-                s.axis[1] = s.axis[1] * inv;
-                s.axis[2] = s.axis[2] * inv;
-            }
-            s.qx = s.qy = s.qz = s.qw = 0.0f;
-            az = s.axis[2];
-            ay = s.axis[1];
-            ax = s.axis[0];
-            sinv = (float)sin(0.04363323f);
-            s.qx = ax * sinv;
-            s.qy = ay * sinv;
-            s.qz = az * sinv;
-            s.qw = (float)cos(0.04363323f);
-            x = s.qx;
-            y = s.qy;
-            z = s.qz;
-            w2 = (float)(double)s.qw;
-            xx = x * x;
-            yy = y * y;
-            zz = z * z;
-            xy = x * y;
-            wz = w2 * z;
-            xz = x * z;
-            wy = w2 * y;
-            yz = y * z;
-            wx = w2 * x;
-            s.mB[0] = 0.0f;
-            s.mB[1] = 0.0f;
-            s.mB[2] = 0.0f;
-            s.mB[3] = 0.0f;
-            s.mB[4] = 0.0f;
-            s.mB[5] = 0.0f;
-            s.mB[6] = 0.0f;
-            s.mB[7] = 0.0f;
-            s.mB[8] = 0.0f;
-            s.mB[9] = 0.0f;
-            s.mB[10] = 0.0f;
-            s.mB[11] = 0.0f;
-            s.mB[12] = 0.0f;
-            s.mB[13] = 0.0f;
-            s.mB[14] = 0.0f;
-            s.mB[15] = 0.0f;
-            s.mB[0] = 1.0f;
-            s.mB[5] = 1.0f;
-            s.mB[10] = 1.0f;
-            s.mB[15] = 1.0f;
-            s.mB[0] = 1.0f - 2.0f * (yy + zz);
-            s.mB[4] = 2.0f * (xy - wz);
-            s.mB[8] = 2.0f * (xz + wy);
-            s.mB[1] = 2.0f * (xy + wz);
-            s.mB[5] = 1.0f - 2.0f * (xx + zz);
-            s.mB[9] = 2.0f * (yz - wx);
-            s.mB[2] = 2.0f * (xz - wy);
-            s.mB[6] = 2.0f * (yz + wx);
-            s.mB[10] = 1.0f - 2.0f * (xx + yy);
-            k = 0;
-            i = 0;
-            pa = s.mA;
-            out = s.mOut;
-            do {
-                out[k] = pa[0] * s.mB[0] + pa[1] * s.mB[4] + pa[2] * s.mB[8] + pa[3] * s.mB[12];
-                out[k + 1] = pa[0] * s.mB[1] + pa[1] * s.mB[5] + pa[2] * s.mB[9] + pa[3] * s.mB[13];
-                out[k + 2] = pa[0] * s.mB[2] + pa[1] * s.mB[6] + pa[2] * s.mB[10] + pa[3] * s.mB[14];
-                out[k + 3] = pa[0] * s.mB[3] + pa[1] * s.mB[7] + pa[2] * s.mB[11] + pa[3] * s.mB[15];
-                k += 4;
-                out[k] = pa[4] * s.mB[0] + pa[5] * s.mB[4] + pa[6] * s.mB[8] + pa[7] * s.mB[12];
-                out[k + 1] = pa[4] * s.mB[1] + pa[5] * s.mB[5] + pa[6] * s.mB[9] + pa[7] * s.mB[13];
-                out[k + 2] = pa[4] * s.mB[2] + pa[5] * s.mB[6] + pa[6] * s.mB[10] + pa[7] * s.mB[14];
-                out[k + 3] = pa[4] * s.mB[3] + pa[5] * s.mB[7] + pa[6] * s.mB[11] + pa[7] * s.mB[15];
-                k += 4;
-                pa += 8;
-                i += 1;
-            } while (i < 2);
-            s.mA[0] = s.mOut[0];
-            s.mA[1] = s.mOut[1];
-            s.mA[2] = s.mOut[2];
-            s.mA[3] = s.mOut[3];
-            s.mA[4] = s.mOut[4];
-            s.mA[5] = s.mOut[5];
-            s.mA[6] = s.mOut[6];
-            s.mA[7] = s.mOut[7];
-            s.mA[8] = s.mOut[8];
-            s.mA[9] = s.mOut[9];
-            s.mA[10] = s.mOut[10];
-            s.mA[11] = s.mOut[11];
-            s.mA[12] = s.mOut[12];
-            s.mA[13] = s.mOut[13];
-            s.mA[14] = s.mOut[14];
-            s.mA[15] = s.mOut[15];
-            fn_8019A6A4(self->movement, s.mA);
+        CmuMtxs ms;
+        KartMovementMtxView *mv = self->movement;
+        ms.a.f[0] = mv->mtx[0];
+        ms.a.f[1] = mv->mtx[1];
+        ms.a.f[2] = mv->mtx[2];
+        ms.a.f[3] = mv->mtx[3];
+        ms.a.f[4] = mv->mtx[4];
+        ms.a.f[5] = mv->mtx[5];
+        ms.a.f[6] = mv->mtx[6];
+        ms.a.f[7] = mv->mtx[7];
+        ms.a.f[8] = mv->mtx[8];
+        ms.a.f[9] = mv->mtx[9];
+        ms.a.f[10] = mv->mtx[10];
+        ms.a.f[11] = mv->mtx[11];
+        ms.a.f[12] = mv->mtx[12];
+        ms.a.f[13] = mv->mtx[13];
+        ms.a.f[14] = mv->mtx[14];
+        ms.a.f[15] = mv->mtx[15];
+        if (ms.a.f[5] < (float)cos(0.7853981852531433)) {
+            PfsVec up;
+            PfsVec colY;
+            PfsVec axis;
+            PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
+            PfsVecSet(&up, 0.0f, 1.0f, 0.0f);
+            PfsVecSet(&colY, ms.a.f[4], ms.a.f[5], ms.a.f[6]);
+            CmuVecCross(&axis, &colY, &up);
+            PfsVecNormalize(&axis);
+            CmuQuat q;
+            CmuQuatAxisAngle(&q, &axis, 0.08726646f);
+            CmuMtxFromQuat(&ms.b, &q);
+            CmuMtxMul(&ms.a, &ms.b, ms.t);
+            fn_8019A6A4(self->movement, ms.a.f);
         }
         break;
     }
     default:
-        DebugPrintf((char *)lbl_802EDA20);
+        ((void (*)(const char *, ...))DebugPrintf)((const char *)lbl_802EDA20);
         break;
     }
     KartItem_TickActiveEffectsTwoLane((ItemEffectTable *)self->kartItem);
     {
         CarObjSlotView *slot = self->slot;
-        if (slot->itemId >= 0) {
-            unsigned char expired = 0;
-            int id;
-            slot->timer = slot->timer - 0.016666668f;
-            id = slot->itemId;
-            switch (id) {
-            case 0x9b: {
-                unsigned char hit;
-                if ((slot->obj->driver->bus->flags & 0x0400000000000000ULL) == 0) {
-                    hit = expired;
-                } else {
-                    hit = 1;
-                }
-                if (hit == 1) {
-                    expired = 1;
-                }
-                break;
-            }
-            }
-            if (slot->timer < 0.0f || expired == 1) {
-                if (id >= 0) {
-                    TornadoEffect_ApplyItemVisual_Primary(slot->obj->kartBody, id);
-                    KartItemAudio_StopSEByItemId(slot->obj->soundCtrl, slot->itemId);
-                    ItemEffectBus_ApplyItemEventClear(slot->obj->driver->bus, slot->itemId);
-                    slot->itemId = -1;
-                    slot->timer = 0.0f;
-                }
-            }
-        }
+        CmuSlotTick(slot);
     }
     CarObject_UpdateCoinSpeedBonus((KartItemOpsView *)self);
     InputCmd_PushSample(self->inputCmd, 0, self->spd0, self->spd1, self->spd2);
@@ -3897,7 +3869,7 @@ void CarObject_MainUpdate(void *self_, void *arg) { /* 0x8004D404 size:0xAC8 */
             if ((self->renderObj->bus->flags & 0x0000000000800000ULL) == 0) {
                 SoundObj_PlaySE(self->soundCtrl, 1);
                 if (fn_8019A8A4(self->movement, 1.0f) != 0) {
-                    void *t = lbl_806D10A0; /* title stats singleton */
+                    void *t = SINGLETON_INSTANCE(lbl_806D10A0); /* title stats singleton */
                     if (t != 0) {
                         TitleStats_IncTotalRaces(t, self->kartSlot);
                     }
@@ -3915,11 +3887,13 @@ void CarObject_MainUpdate(void *self_, void *arg) { /* 0x8004D404 size:0xAC8 */
     KartItem_Tick((KartItemTickView *)self);
     InputMgr_GetPlayer(GetInputManager(), 0);
     {
-        CarObjectManager_RunKartKartCollisionSweep((struct CarObjectManager *)g_carObjectList);
+        CarObjectManager_RunKartKartCollisionSweep((struct CarObjectManager *)SINGLETON_INSTANCE(g_carObjectList));
     }
     ItemEffectBus_TickTornadoCooldown(bus);
 }
 #pragma exceptions reset
+#pragma cplusplus off
+C_REGION_BEGIN
 #else
 asm void CarObject_MainUpdate(void *self, void *arg) { /* 0x8004D404 size:0xAC8 */
     nofralloc
@@ -4667,7 +4641,7 @@ void CarObject_FrameUpdate(CarObjFrameView *self, void *arg) { /* 0x8004DECC siz
 
     tm.id = 0x28;
     tm.start = OSGetTick();
-    CarObject_MainUpdate(self, arg);
+    CarObject_MainUpdate((struct CarObjMainView *)self, arg);
     t = lbl_806D10A0;
     if (t != lbl_806D10A0) {
     } else if (t == 0) {
@@ -5284,7 +5258,7 @@ CarObject::CarObject(int slot, int character, int a18, int a1c, unsigned char is
     }
     {
         ScopedTimer timer(0x28);
-        CarObject_MainUpdate(this, 0);
+        CarObject_MainUpdate((struct CarObjMainView *)this, 0);
         void *tracker = lbl_806D10A0 == 0 ? (void *)0 : lbl_806D10A0;
         if (tracker) {
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, slot10);

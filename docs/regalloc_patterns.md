@@ -3827,3 +3827,50 @@ The NON_MATCHING equivalent was complete but 175 lines off, all registers and or
 Also needed earlier in the same function: bitfield struct for the sync byte (`phase : 5`, `ready : 1`), `(float)(double)t <= 0.0f` for a `frsp` before the compare, block-local loop counters, `#pragma use_lmw_stmw on`.
 
 Method note: every one of these was found by asking "is this register a named local or a temporary in the target?" from the colouring order (first coloured takes the lowest already-used saved register), not by sweeping.
+
+## 118. CarObject_MainUpdate: what the tilt-correction block (axis-angle -> quaternion -> matrix -> matmul) pinned down (asm, NON_MATCHING C 80.61 -> 86.19, GC/2.6, 12-01)
+
+Not landed; the function is still inline asm. These are the rules that moved
+it, each checked with `tools/mwtrace.py` (`COLOR` and `PCODE pre` lines).
+
+1. **Float registers are coloured strictly in descending vreg order**, one
+   `COLOR f <vreg> -> <reg>` line per node, no simplify stack. A node that sits
+   in f29 / f28 / f27 without living across a call is simply a LOW vreg: by the
+   time it is coloured its neighbours already hold all fourteen volatile
+   registers. So read a "callee-saved but no call" register as "created late".
+2. **Who is created late.** Backend expression temporaries are the highest
+   vregs (coloured first, volatile). Front-end temporaries come next: locals of
+   an inline expanded later are LOWER than locals of one expanded earlier, and
+   the return temporary of an inline nested in the first one (a `cosf`-style
+   `static inline float Cosf(float x) { return (float)cos(x); }` called from
+   the axis-angle setter) is created after the locals of the NEXT top-level
+   inline. That is what puts the cosine in f29 here: `q->w = (float)cos(half)`
+   written directly leaves the value in a backend temporary (f12);
+   `q->w = Cosf(half)` gives the target's `frsp f29, f1`. A named `float c`
+   local in the setter does nothing (IRO propagates it away). IRO temporaries
+   are the lowest: CSE temporaries in order of first occurrence (three
+   `q->x` / `q->y` / `q->z` reads used directly in the products give
+   f30 / f31 / f28, named locals `float x = q->x` do not), and below those the
+   second web of a variable that is assigned twice.
+3. **`frsp fW, fC` after a `stfs fC`** is a `(float)(double)q->w` read that
+   the compiler forwards from the store in the same block; a plain `q->w` read
+   is forwarded without the `frsp` and is coalesced with the stored value.
+   Index or byte-offset forms of the read or of the store are forwarded all the
+   same. `(float)(double)c` on a float VARIABLE is folded away.
+4. **`li rX,0` of a flag reused as the zero of the 64-bit mask test** (section
+   116 rule 1) applied again: the per-frame item-timer block is an inline
+   (`CmuSlotTick`) whose local `expired` is the flag, and the caller passes a
+   named local (`CarObjSlotView *slot = self->slot; CmuSlotTick(slot);`).
+   Passing `self->slot` directly, or loading it inside the inline, swaps r30
+   and r31 for the whole function.
+5. **`crclr cr1eq` before `bl DebugPrintf`**: the callee is variadic. With a
+   non-variadic prototype in scope, call through a cast
+   (`((void (*)(const char *, ...))DebugPrintf)(s)`); it is still a direct `bl`.
+6. **Three matrices as members of one struct** give the target's stack order
+   and one register for `&ms.a` (the sixteen copies are written as direct
+   member stores, not through an inline copy loop). Marked as a fakematch.
+7. **Scheduler tie-break** (Scheduler.c `selectinstruction`): critical nodes
+   first, then the node that uncovers more successors, then height, then
+   opcode rank, then the first in list order. Used to read why ours emits
+   `yy+zz` first among the seven sums and the target last (see gave_up.md).
+
