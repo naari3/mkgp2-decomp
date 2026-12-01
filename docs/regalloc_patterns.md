@@ -483,6 +483,15 @@ inline that is called from another inline (or as an argument of one), so its
 temps are created one level deeper than the later inline's. If a level-1
 inline puts it too early, go one level deeper. Rule `nested-inline-level`.
 
+ItemSelectState refill uses both levels. Completing a pending choice calls the
+shared selection helper one level down. The next inline reads the column
+into its local and writes the row and item ID into caller-owned output
+references. This lets the pending choice and the subsequent column reuse
+r25, the first player-data address take r24, and the row and item take
+r23/r22. Passing the row by value emits the same registers but loads the
+row before the column. All 168 instructions match when the inline reads
+the column before assigning the row reference.
+
 ## 25. Hand-expanded recursion: write the real recursive functions, set the inline depth (fn_801893BC, 11-09)
 
 fn_801891C4 (Hide), fn_80189394 (HideList) and fn_801893BC (Visible) were three

@@ -6,6 +6,9 @@
    of a sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    fn_80238D9C and the ctor only match with the data owned here. */
 #include "game/types/size_t.h"
+#ifdef __MWERKS__
+#include "libc/stddef.h"
+#endif
 #include "game/singleton.h"
 #include "game/ItemSelectState.h"
 #include "game/SpriteAnimTraversal_private.h"
@@ -55,8 +58,7 @@ const int ItemSelectState_rodata_803DC0C0[15][3] = {
     {0, 96, 255},
 };
 const int ItemGridState_Init_rodata_803DC174[3] = {6, 1, 0};
-#include "game/types/shared_data.h"
-SHARED_EXTERN const int ItemSelectState_rodata_803DC180[6][10] = {
+extern const int ItemSelectState_rodata_803DC180[6][10] = {
     {6, 2, 1, 0, 11, 8, 10, 9, 13, 12},
     {7, 3, 4, 5, 22, 23, 44, 27, 43, 59},
     {42, 15, 30, 14, 41, 45, 19, 25, 29, 20},
@@ -141,52 +143,84 @@ extern const char lbl_806DB8F8[4];
 static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
 static inline RefillSprite *GroupSprite(void *group) { return ((RefillGroup *)group)->sprite; }
 static inline int RefillItem(int column, int row) {
-    int character = g_characterId;
+    /* fakematch (hand): a fresh character read here keeps the selection stores in order.
+     * natural: read g_characterId directly. */
+    int character = static_cast<const volatile int &>(g_characterId);
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
     if (column >= 10) return fn_8023D844(character, row);
     const int (*items)[10] = ItemSelectState_rodata_803DC180;
     return items[row][column];
 }
-static inline void CompleteChoice(RefillChoice *choice, int slot, const int *resources, void *playerData) {
-
-        if (choice->selected == 1) fn_8023AA0C(choice, 1);
-        while (true) {
-            if (choice->done == 1) break;
-            fn_8023AA0C(choice, 1);
-        }
-        choice->selected = 1;
-        choice->timer = 0;
-        SpriteAnimParamBlock_Reload(choice->groups[1], slot + 0x4e);
-        int resource = (short) Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
-            RefillItem(choice->column, choice->row)), 0);
-        SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], resources[slot], resource);
-        SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], 0x13b9, resource);
-        choice->slots[slot][0] = choice->column;
-        choice->slots[slot][1] = choice->row;
-        choice->count = slot + 1;
-        choice->phase = 0;
-        choice->done = 0;
+static inline RefillChoice *GetRefillChoice(ItemSelectState *self) {
+    return reinterpret_cast<RefillChoice *>(self->iconArray);
+}
+static inline int GridItem(const int (*items)[10], int column, int row) {
+    int character = g_characterId;
+    if (character < 0) character = 0;
+    if (character >= 13) character = 0;
+    if (column >= 10) return fn_8023D844(character, row);
+    return items[row][column];
+}
+static inline void SelectChoice(RefillChoice *choice, int slot, const int *resources) {
+    unsigned char *playerData = g_playerData;
+    choice->selected = 1;
+    choice->timer = 0;
+    SpriteAnimParamBlock_Reload(choice->groups[1], slot + 0x4e);
+    int resource = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
+        GridItem(ItemSelectState_rodata_803DC180, choice->column, choice->row)), 0);
+    SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], resources[slot], resource);
+    SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], 0x13b9, resource);
+    choice->slots[slot][0] = choice->column;
+    choice->slots[slot][1] = choice->row;
+    choice->count = slot + 1;
+    choice->phase = 0;
+}
+static inline void WaitChoice(RefillChoice *choice) {
+    if (choice->selected == 1) fn_8023AA0C(choice, 1);
+    while (true) {
+        if (choice->done == 1) break;
+        fn_8023AA0C(choice, 1);
+    }
 }
 static inline void SetRefillPosition(RefillSprite *sprite, float x, float y) {
     sprite->x = x;
     sprite->y = y;
 }
+static inline void CompletePending(RefillChoice *choice, int slot) {
+    WaitChoice(choice);
+    SelectChoice(choice, slot, choiceResources);
+    choice->done = 0;
+}
+
+static inline int RecordRefill(ItemSelectState *self, void *playerData,
+                              const RefillChoice *choice, int &row, int &item) {
+    int column = choice->column;
+    row = choice->row;
+    char *base = reinterpret_cast<char *>(self);
+    const size_t recordSize = 3 * sizeof(int);
+    *reinterpret_cast<int *>(base + offsetof(ItemSelectState, row0)
+        + self->field14c * recordSize) = column;
+    *reinterpret_cast<int *>(base + offsetof(ItemSelectState, col0)
+        + self->field14c * recordSize) = row;
+    *reinterpret_cast<int *>(base + offsetof(ItemSelectState, selectedItemId0)
+        + self->field14c * recordSize) = RefillItem(column, row);
+    int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData,
+        *reinterpret_cast<int *>(base + offsetof(ItemSelectState, selectedItemId0)
+            + self->field14c * recordSize));
+    item = Item_GetDescriptorField0(unlocked, 0);
+    return column;
+}
+
 extern "C" void fn_802386E0(ItemSelectState *self) {
-    void *playerData;
+    void *playerData = g_playerData;
     while (self->field14c < 3) {
         int slot = self->field14c;
-        CompleteChoice((RefillChoice *)self->iconArray, slot, choiceResources, playerData = g_playerData);
-        RefillChoice *choice;
-        choice = (RefillChoice *)self->iconArray;
-        int column = ChoiceColumn(choice);
-        int row = choice->row;
-        int *slots = (int *)self;
-        slots[self->field14c * 3 + 0x57] = column;
-        slots[self->field14c * 3 + 0x58] = row;
-        slots[self->field14c * 3 + 0x59] = RefillItem(column, row);
-        int item = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
-            slots[self->field14c * 3 + 0x59]), 0);
+        RefillChoice *pending = GetRefillChoice(self);
+        CompletePending(pending, slot);
+        const RefillChoice *choice = reinterpret_cast<const RefillChoice *>(self->iconArray);
+        int row, item;
+        int column = RecordRefill(self, playerData, choice, row, item);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->field14c + 3], 0x13b9, item);
         SetRefillPosition(((RefillGroup *)self->groups[self->field14c + 3])->sprite,
             choiceX[column], choiceY[row]);
@@ -270,27 +304,6 @@ extern "C" void fn_80238980(ItemSelectState *self) {
     sprite->sx = lbl_806DB910; sprite->sy = lbl_806DB910;
     sprite = GroupSprite(self->groups[5]);
     sprite->sx = lbl_806DB910; sprite->sy = lbl_806DB910;
-}
-static inline int GridItem(const int (*items)[10], int column, int row) {
-    int character = g_characterId;
-    if (character < 0) character = 0;
-    if (character >= 13) character = 0;
-    if (column >= 10) return fn_8023D844(character, row);
-    return items[row][column];
-}
-static inline void SelectChoice(RefillChoice *choice, int slot, const int *resources) {
-    unsigned char *playerData = g_playerData;
-    choice->selected = 1;
-    choice->timer = 0;
-    SpriteAnimParamBlock_Reload(choice->groups[1], slot + 0x4e);
-    int resource = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
-        GridItem(ItemSelectState_rodata_803DC180, choice->column, choice->row)), 0);
-    SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], resources[slot], resource);
-    SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], 0x13b9, resource);
-    choice->slots[slot][0] = choice->column;
-    choice->slots[slot][1] = choice->row;
-    choice->count = slot + 1;
-    choice->phase = 0;
 }
 #pragma fp_contract off
 static inline float SlideX(int offset, float x) {
