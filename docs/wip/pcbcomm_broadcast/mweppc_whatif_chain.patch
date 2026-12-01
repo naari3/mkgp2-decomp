@@ -1,0 +1,55 @@
+diff --git a/src/compiler/backend/Scheduler.c b/src/compiler/backend/Scheduler.c
+index 524e350..be54cb9 100644
+--- a/src/compiler/backend/Scheduler.c
++++ b/src/compiler/backend/Scheduler.c
+@@ -1,3 +1,4 @@
++#include <stdlib.h>
+ #include "compiler/Scheduler.h"
+ #include "compiler/Alias.h"
+ #include "compiler/CError.h"
+@@ -258,6 +260,36 @@ static void serialize_load(DGNode* node) {
+     addtolist(&memory_uses, node);
+ }
+ 
++static int whatif_chain(PCode* a, PCode* b) {
++    static int on = -1;
++    if (on < 0) {
++        on = getenv("MWCC_WHATIF_CHAIN") ? atoi(getenv("MWCC_WHATIF_CHAIN")) : 0;
++    }
++    if (!on) {
++        return 0;
++    }
++    if (!(a->flags & fIsWrite) || !(b->flags & fIsWrite)) {
++        return 0;
++    }
++    if (a->argCount < 3 || b->argCount < 3) {
++        return 0;
++    }
++    if (a->args[1].kind != PCOp_REGISTER || b->args[1].kind != PCOp_REGISTER) {
++        return 0;
++    }
++    if (a->args[2].kind != PCOp_IMMEDIATE || b->args[2].kind != PCOp_IMMEDIATE) {
++        return 0;
++    }
++    if (a->args[1].data.reg.reg != b->args[1].data.reg.reg) {
++        return 0;
++    }
++    if (on == 2) {
++        int da = a->args[2].data.imm.value, db = b->args[2].data.imm.value;
++        return (da == 2 || da == 3) && (db == 2 || db == 3);
++    }
++    return 1;
++}
++
+ static void serialize_store(DGNode* node) {
+     DGNodeList* list;
+ 
+@@ -274,7 +306,7 @@ static void serialize_store(DGNode* node) {
+ #if VERSION == VERSION_GC_2_0P2
+         if (may_alias_scheduling(node->instr, list->node->instr)) {
+ #else
+-        if (may_alias(node->instr, list->node->instr)) {
++        if (may_alias(node->instr, list->node->instr) || whatif_chain(node->instr, list->node->instr)) {
+ #endif
+             addsuccessor(node, list->node, TRUE);
+         }
