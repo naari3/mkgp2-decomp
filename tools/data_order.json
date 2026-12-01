@@ -2,6 +2,9 @@
   "src/game/clYokome.cpp": {
     ".rodata": ["lbl_803C2D90", "lbl_803C2D9C", "rodata_803C2DA8", "lbl_803C2DE8", "lbl_803C2E04", "lbl_803C2E20", "lbl_803C2E34"]
   },
+  "src/game/CardCreate_Page.cpp": {
+    ".data": ["CardCreate_Page_data_803FDE58", "CardCreate_Page_data_803FDE64", "jumptable_803FDE78", "jumptable_803FDEFC"]
+  },
   "src/game/auto_ONKARTHIT_block.c": {
     ".data": [
       "CarObject_HandleItemEffect_data_803F75D0",

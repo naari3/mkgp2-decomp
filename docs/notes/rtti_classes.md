@@ -2581,8 +2581,28 @@ order and no `extab_order`/`text_order` entry is needed.
   around it, so it is generated in its source position and still inlined).
 - **clTestMode** (`game/CardCreate_Page.cpp`, 11k lines, mostly C): the
   unit owns no `.rodata`; its strings, the name "clTestMode" among them,
-  sit in `autodata/rodata_8030E588.c`. The compiler can only place the
-  names once the unit owns that whole string pool. Not a class job yet.
+  sit in `autodata/rodata_8030E588.c`. Landed later the same day anyway,
+  see "clTestMode (landed 2026-12-01)": the names do not need the pool.
+
+### clTestMode (landed 2026-12-01)
+
+The service menu (`ServiceMenu_Page.c` part of `game/CardCreate_Page.cpp`)
+is `class clTestMode : public clJobRunner` (`game/types/clJobRunner.h`):
+`Draw`, `Update` and the destructor are members (they were three
+`extern "C"` functions, the destructor storing the vptr and calling
+`dtor_8002CDF4` by hand), the constructor was already one.
+
+- Flags `-RTTI on -rostr` added to the unit; nothing else in it has a
+  vtable, so they change only this class.
+- The two names stay in the autodata string pool through `extern:`
+  renames (`@4661` -> `lbl_803100EC`, `@4663` ->
+  `CardCreate_Page_rodata_803100F8`, whose first bytes are "clJobRunner"),
+  so the unit still owns no `.rodata`. The two RTTI records were carved into
+  the unit (`.sdata` 806CEF48..806CEF58, the tail of `sdata_806CEF18.c`).
+- The compiler emits the base list and table after the unit's two jump
+  tables; the target has them before. `tools/data_order.json` moves them
+  (marked FAKEMATCH, data order only). The jump tables got names
+  (`@46`, `@1194`) for that list.
 
 ### Handover, 2026-12-01 10:10Z (149 hand-written vtables left)
 

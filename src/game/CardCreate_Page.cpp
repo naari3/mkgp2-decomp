@@ -17,9 +17,6 @@ void Sci2Card_WaitCleaningComplete();
 void Sci2Card_WaitResetComplete();
 void Sci2Card_WriteTrackData_PollState();
 void Sci2Card_WriteTrackData_StartFlow();
-void ServiceMenu_Draw();
-void ServiceMenu_Dtor();
-void ServiceMenu_Tick();
 void card_cleaning_state_machine();
 void card_eject_init();
 void card_eject_state_machine();
@@ -191,8 +188,6 @@ extern char lbl_80310018[];
 extern char lbl_8031003C[];
 extern char lbl_80310060[];
 extern char CardCreate_Page_rodata_80310084[];
-extern char CardCreate_Page_data_806CEF48[];
-extern char CardCreate_Page_data_806CEF50[];
 extern char lbl_806D2C70[];
 extern char lbl_806D2C74[];
 extern char lbl_806D2C7C[];
@@ -2209,18 +2204,6 @@ struct RenewStep_p13 CardRW_Renew_Page_data_803FDDD8[16] = {
     { (unsigned char (*)())&card_eject_init, 0 },
     { (unsigned char (*)())&card_eject_state_machine, 0 },
     { 0, 0 }
-};
-void *CardCreate_Page_data_803FDE58[3] = {
-    (void *)&CardCreate_Page_data_806CEF48,
-    (void *)0x0,
-    (void *)0x0
-};
-void *CardCreate_Page_data_803FDE64[5] = {
-    (void *)&CardCreate_Page_data_806CEF50,
-    (void *)0x0,
-    (void *)&ServiceMenu_Tick,
-    (void *)&ServiceMenu_Draw,
-    (void *)&ServiceMenu_Dtor
 };
 C_REGION_END
 #pragma cplusplus reset
@@ -11045,28 +11028,7 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-typedef struct ServiceMenuRec_p34 {
-void *vtbl_p34;
-int isJapanese_p34;
-int blinkTimer_p34;
-int clockTimer_p34;
-int pageId_p34;
-int pageState_p34;
-int field_0x18_p34;
-int field_0x1C_p34;
-char pad_0x20_p34[0x34 - 0x20];
-int field_0x34_p34;
-int field_0x38_p34;
-char pad_0x3C_p34[0x50 - 0x3C];
-unsigned char openedByExtra_p34;
-char pad_0x51_p34[0x5C - 0x51];
-unsigned char field_0x5C_p34;
-char pad_0x5D_p34[0x270 - 0x5D];
-void *displayCtx_p34;
-void *cfg_p34;
-char pad_0x278_p34[0x288 - 0x278];
-int field_0x288_p34;
-} ServiceMenuRec_p34;
+#include "game/types/clJobRunner.h"
 extern "C"{
 extern void UI_PageDispatcher_p34(void *self_p34, int mode_p34);
 extern void DisplayContext_Flush_p34(void *ctx_p34);
@@ -11078,8 +11040,6 @@ extern void fn_80120A08_p34(int resId_p34);
 extern void fn_801DB68C_p34(void *ctx_p34, int flag_p34);
 extern void PcbComm_Shutdown_p34(void);
 extern void FreeMediaBuffers_p34(void);
-extern void *dtor_8002CDF4_p34(void *self_p34, short freeFlag_p34);
-extern void MemoryManager_TimedFree_p34(void *p_p34);
 extern void InitGlobalTimer_p34(void);
 extern void PCBComm_Init_p34(void);
 extern void fn_801920D4_p34(void);
@@ -11099,10 +11059,6 @@ extern unsigned char lbl_806D117D_p34;
 extern float lbl_806D2E24_p34;
 extern float lbl_806D2E9C_p34;
 }
-struct GameModeBase_p34 {
-GameModeBase_p34();
-virtual ~GameModeBase_p34();
-};
 struct DisplayContext_p34 {
 char _opaque_p34[0xD8];
 DisplayContext_p34();
@@ -11114,7 +11070,8 @@ Sprite_p34(int id_p34, int flag_p34, float a_p34, float b_p34);
 struct InputState_p34 {
 virtual void vShutdown_p34(int mode_p34);
 };
-struct ServiceMenu_p34 : GameModeBase_p34 {
+class clTestMode : public clJobRunner {
+public:
 int isJapaneseFlag_p34;
 int blinkTimer_p34;
 int clockTimer_p34;
@@ -11134,8 +11091,10 @@ DisplayContext_p34 *displayCtx_p34;
 void *cfg_p34;
 char pad_0x278_p34[0x288 - 0x278];
 int field_0x288_p34;
-ServiceMenu_p34(int pageId_p34);
-virtual void vKeyFunction_p34();
+clTestMode(int pageId_p34);
+virtual int Update();
+virtual void Draw();
+virtual ~clTestMode();
 };
 extern "C"{
 extern DisplayContext_p34 *lbl_806D1880_p34;
@@ -11144,36 +11103,36 @@ extern InputState_p34 *g_pInputState_p34;
 
 #pragma exceptions on
 
-extern "C"{
-void ServiceMenu_Draw_p34(ServiceMenuRec_p34 *self_p34) {
-UI_PageDispatcher_p34(self_p34, 2);
-DisplayContext_Flush_p34(self_p34->displayCtx_p34);
+/* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner".
+ * The compiler emits its base list and table after the unit's jump tables;
+ * tools/data_order.json moves them in front, as in the target (FAKEMATCH). */
+void clTestMode::Draw() {
+UI_PageDispatcher_p34(this, 2);
+DisplayContext_Flush_p34(this->displayCtx_p34);
 }
-int ServiceMenu_Tick_p34(ServiceMenuRec_p34 *self_p34) {
+int clTestMode::Update() {
 int t_p34;
-t_p34 = self_p34->clockTimer_p34 + 1;
-self_p34->clockTimer_p34 = t_p34;
+t_p34 = this->clockTimer_p34 + 1;
+this->clockTimer_p34 = t_p34;
 if (t_p34 >= 0x258) {
 OperationClock_Commit_p34();
-self_p34->clockTimer_p34 = 0;
+this->clockTimer_p34 = 0;
 }
-UI_PageDispatcher_p34(self_p34, 1);
-self_p34->blinkTimer_p34 = self_p34->blinkTimer_p34 + 1;
-if (self_p34->blinkTimer_p34 > 0x32) {
-self_p34->blinkTimer_p34 = 0;
+UI_PageDispatcher_p34(this, 1);
+this->blinkTimer_p34 = this->blinkTimer_p34 + 1;
+if (this->blinkTimer_p34 > 0x32) {
+this->blinkTimer_p34 = 0;
 }
 return -2;
 }
-void *ServiceMenu_Dtor_p34(ServiceMenuRec_p34 *self_p34, short freeFlag_p34) {
+clTestMode::~clTestMode() {
 void *ctx_p34;
-if (self_p34) {
-self_p34->vtbl_p34 = (*(char (*)[])&CardCreate_Page_data_803FDE64);
 Sprite_Destroy_p34(lbl_806D1100_p34, 1);
 lbl_806D1100_p34 = 0;
 fn_801A0B70_p34(0);
 SpriteSystem_EnsureInit_p34();
 OperationClock_Commit_p34();
-if (self_p34->openedByExtra_p34 == 0) {
+if (this->openedByExtra_p34 == 0) {
 fn_80120A08_p34(0x55C);
 }
 ctx_p34 = lbl_806D1880_p34;
@@ -11183,15 +11142,8 @@ lbl_806D1880_p34 = 0;
 }
 PcbComm_Shutdown_p34();
 FreeMediaBuffers_p34();
-dtor_8002CDF4_p34(self_p34, 0);
-if (freeFlag_p34 > 0) {
-MemoryManager_TimedFree_p34(self_p34);
 }
-}
-return self_p34;
-}
-}
-ServiceMenu_p34::ServiceMenu_p34(int pageId__p34) {
+clTestMode::clTestMode(int pageId__p34) {
 Sprite_p34 *spr_p34;
 lbl_806D117D_p34 = 1;
 InitGlobalTimer_p34();

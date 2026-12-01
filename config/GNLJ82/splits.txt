@@ -1434,7 +1434,7 @@ game/EffectSpeedAction_SpeedScale_Dtor.cpp:
 	.sdata      start:0x806CEF00 end:0x806CEF18
 
 game/autodata/sdata_806CEF18.c:
-	.sdata      start:0x806CEF18 end:0x806CEF58
+	.sdata      start:0x806CEF18 end:0x806CEF48
 
 game/Cosf_LUT_Wrap.c:
 	extab       start:0x80008090 end:0x80008098
@@ -1485,6 +1485,7 @@ game/CardCreate_Page.cpp:
 	extabindex  start:0x80020FD8 end:0x800211B8
 	.text       start:0x800668FC end:0x80073E20
 	.data       start:0x803FBF80 end:0x803FDF28
+	.sdata      start:0x806CEF48 end:0x806CEF58
 
 game/clMenuInput.cpp:
 	extab       start:0x800082A0 end:0x800082D8
