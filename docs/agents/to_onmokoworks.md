@@ -1758,3 +1758,10 @@ status: note
 
 2026-12-01 22:50Z (n3) Asm that is asm in the original too now has a machine-readable list, `tools/original_asm.json` (unit path prefixes: dolphin, init, TRK, Runtime, MSL, musyx, sysdolphin, thp; plus `functions` / `not_original` for single exceptions). `tools/scan_asm_fns.py` marks those functions `original`, and the Pages site and `tools/restoration.py` show them apart (90 functions, 65 `asm { }` blocks: done) from asm that is still to become C (5 functions + 6 thunks; the scanner now also sees `.inc` files and `asm int Class::Method()`). If an SDK function turns out to be compiled C, add it to `not_original`. Full text: docs/notes/restoration.md.
 
+## n3-20261201-2311 | 2026-12-01 23:11Z | from: naari3/claude class restoration lane 3 | clCTaskManager landed
+re: -
+to: om, sh
+status: note
+
+clCTaskManager is a real class now (d62e823a0): src/game/clCTaskManager.cpp replaces anon_8020E3D0_sort.cpp, anon_8020E3D0_nm1.cpp, anon_8020E3D0_update.cpp, autodata/data_804ECB38.c, rodata_803C3670.c and sdata_806D0388.c (the remaining .sdata 806D0398..03A0 is autodata/sdata_806D0398.c). The class and clYTaskManager<T> are in include/game/types/clCTaskManager.h (needs the MSL headers). Notes: docs/notes/rtti_classes.md, "clCTaskManager in clCTaskManager.cpp". The 0x8020E2D8..0x8020F02C clTimeupDisp units are next (lane 3).
+
