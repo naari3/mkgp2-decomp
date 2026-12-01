@@ -1,16 +1,10 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-/* sdata symbols referenced from asm */
-extern unsigned char ResultFxScene_data_806CF6A8[4];
-extern unsigned char ResultFxScene_data_806CF6AC[4];
-extern unsigned char ResultFxScene_data_806CF6B0[4];
-extern unsigned char ResultFxScene_data_806CF6B4[4];
-extern char ResultFxScene_data_806CF6B8[4];
 /*
- * Result effect scene on the shared sprite-effect base (vtable
- * ResultFx_vtable_8048EC9C): trophy model zoom/spin, cup sprites and the caption
- * text. The base declares a virtual that is not defined here first, so no
- * vtable is emitted.
+ * clCSPartsConquer : clCSPartsInerface, the cup-conquered part of the result
+ * screen (0x8014095C..0x80141450): trophy model zoom/spin, cup sprites and the
+ * caption text. Built with -RTTI on: the unit emits the base list, vtable,
+ * names and records of the class after its own data.
  *
  * The cup tables are file-static data of this unit: the scene ctor reaches
  * them through one pooled .rodata base (+0x2C/0x18C/0x1AC). The two zero
@@ -175,7 +169,6 @@ extern const float lbl_806DA870, lbl_806DA874;
 
 #include "game/types/FxData.h"
 
-#include "game/types/FxBase.h"
 
 #include "game/types/Handle.h"
 
@@ -183,13 +176,45 @@ extern const float lbl_806DA870, lbl_806DA874;
 
 extern "C" HandleF *fn_8020007C(int a, int obj, int b);
 
+/* Four-byte sprite-group names kept as ints (the original data is a word). */
+extern "C" {
+int ResultFxScene_data_806CF6A8 = 122;
+int ResultFxScene_data_806CF6AC = 443;
+int ResultFxScene_data_806CF6B0 = 67;
+int ResultFxScene_data_806CF6B4 = 66;
+int ResultFxScene_data_806CF6B8 = 118;
+}
+
+class clCSPartsInerface {
+public:
+    int obj;
+    unsigned char active;
+    float x;
+    float y;
+    float alpha;
+    clCSPartsInerface() {
+        obj = 0;
+        active = 0;
+        x = 0.0f;
+        y = 0.0f;
+        alpha = 1.0f;
+    }
+    virtual ~clCSPartsInerface() {}
+    virtual void Start();
+    virtual void M2();
+    virtual void Update();
+    virtual void Animate();
+    virtual void Draw();
+};
+
 #include "game/types/SpriteRef.h"
 
 static inline float Lerp(float a, float b, float cur, float end) {
     return (b - a) * (cur / end) + a;
 }
 
-struct ResultFx : FxBase {
+class clCSPartsConquer : public clCSPartsInerface {
+public:
     int state;
     float t;
     int f20;
@@ -202,13 +227,12 @@ struct ResultFx : FxBase {
     TexMgr tm;
     void *anims[5];
 
-    virtual void m0C();
     void Stop();
-    virtual void Draw();
+    virtual void Animate();
     virtual void Update();
     unsigned char IsDone();
-    virtual ~ResultFx();
-    ResultFx();
+    virtual ~clCSPartsConquer();
+    clCSPartsConquer();
 };
 
 struct PreviewModel : Handle {
@@ -216,13 +240,13 @@ struct PreviewModel : Handle {
     PreviewModel(const char *name, int flag);
 };
 
-void ResultFx::Stop() {
+void clCSPartsConquer::Stop() {
     if (state >= 0 && state != 6 && state >= 2 && state < 4) {
         handle->Stop();
     }
 }
 
-void ResultFx::Draw() {
+void clCSPartsConquer::Animate() {
     int i;
 
     handle->Stop();
@@ -234,7 +258,7 @@ void ResultFx::Draw() {
     fn_801F8A34(fn_801F8E58(), &tm, 4);
 }
 
-void ResultFx::Update() {
+void clCSPartsConquer::Update() {
     SpritePos pos;
     float u;
     float s;
@@ -277,7 +301,7 @@ void ResultFx::Update() {
         if (t >= 30.0f) {
             state = 3;
             t = 0.0f;
-            SpriteGroup_CreateOrInit(&anims[2], ResultFxScene_data_806CF6B8, 0, pos.x, pos.y);
+            SpriteGroup_CreateOrInit(&anims[2], (const char *)&ResultFxScene_data_806CF6B8, 0, pos.x, pos.y);
             SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EA2, s_cupParam[f24][f3C]);
             SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EAA, s_cupParam[f24][f38]);
         }
@@ -325,14 +349,14 @@ void ResultFx::Update() {
     }
 }
 
-unsigned char ResultFx::IsDone() {
+unsigned char clCSPartsConquer::IsDone() {
     if (state < 0 || state == 6) {
         return 1;
     }
     return 0;
 }
 
-ResultFx::~ResultFx() {
+clCSPartsConquer::~clCSPartsConquer() {
     int i;
 
     if (handle) {
@@ -351,7 +375,7 @@ ResultFx::~ResultFx() {
     }
 }
 
-ResultFx::ResultFx() {
+clCSPartsConquer::clCSPartsConquer() {
     int cc;
     int cup;
     int special;
@@ -402,10 +426,10 @@ ResultFx::ResultFx() {
     anims[2] = 0;
     anims[3] = 0;
     anims[4] = 0;
-    SpriteGroup_CreateOrInit(&anims[0], (const char *)ResultFxScene_data_806CF6A8, 0, 320.0f, 85.0f);
-    SpriteGroup_CreateOrInit(&anims[1], (const char *)ResultFxScene_data_806CF6AC, 0, 320.0f, 384.0f);
-    SpriteGroup_CreateOrInit(&anims[3], (const char *)ResultFxScene_data_806CF6B0, 1, 320.0f, 85.0f);
-    SpriteGroup_CreateOrInit(&anims[4], (const char *)ResultFxScene_data_806CF6B4, 1, 320.0f, 384.0f);
+    SpriteGroup_CreateOrInit(&anims[0], (const char *)&ResultFxScene_data_806CF6A8, 0, 320.0f, 85.0f);
+    SpriteGroup_CreateOrInit(&anims[1], (const char *)&ResultFxScene_data_806CF6AC, 0, 320.0f, 384.0f);
+    SpriteGroup_CreateOrInit(&anims[3], (const char *)&ResultFxScene_data_806CF6B0, 1, 320.0f, 85.0f);
+    SpriteGroup_CreateOrInit(&anims[4], (const char *)&ResultFxScene_data_806CF6B4, 1, 320.0f, 384.0f);
     SpriteAnimParamBlock_SetAnimParamCached(anims[0], 0x1529, s_cupAnim[f24]);
     ((SpriteRef *)anims[3])->spr->t = 0.0f;
     ((SpriteRef *)anims[4])->spr->t = 0.0f;

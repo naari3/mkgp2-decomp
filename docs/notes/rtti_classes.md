@@ -1586,9 +1586,42 @@ Matched on the first link.
   the last 4 are the padding before `ResultFxScene.c`'s 8-aligned `.sdata`,
   so the autodata unit after it starts at 0x806CF6A8.
 - `ResultFx` left `DATA_ALIGN4_WEAK_TUS`: its `.data` now starts 8-aligned.
-- Next door: `ResultFxScene.c` is `clCSPartsConquer` (vtable
-  `ResultFx_vtable_8048EC9C`), normal mode (names after its strings, tables
-  after its data); not done yet.
+- Next door: `ResultFxScene.c` is `clCSPartsConquer`, see below.
+
+### clCSPartsConquer in ResultFxScene.c (GC/2.6, 2026-12-01, lane 2)
+
+The cup-conquered part of the result screen (`ResultFx`, vtable
+`ResultFx_vtable_8048EC9C`) is `clCSPartsConquer : clCSPartsInerface`. Normal
+mode (no `-inline deferred`): the unit now owns `.data` 0x8048EC50..0x8048ECBC
+(the trophy file table, then base list and vtable), `.rodata` to 0x8036076C
+(the two names after the strings) and `.sdata` 0x806CF6A8..0x806CF6CC (five
+sprite-group ids, then the two records). Flags `-RTTI on -rostr` added; the
+source order was kept. Matched on the first link.
+
+- `FxBase` is replaced by the same local `clCSPartsInerface` declaration as in
+  `ResultFx.c` (inline constructor and destructor only, key elsewhere).
+- The old virtual `Draw` (slot 4, 0x801409B0) is `Animate`; slot 5 stays the
+  base `Draw` (0x8013EB4C). The dummy `m0C` that suppressed the vtable is gone.
+- The hand vtable had been typed as 9 words and the second record as 12
+  bytes; the last word of each is padding before `LogoAnim.c`. Sizes fixed in
+  symbols.txt and the three autodata files are gone.
+
+### Looked at and skipped by lane 2 (2026-12-01)
+
+- **std::length_error / logic_error / exception**: the StrPcb, ClStrPcb and
+  STLContainer units are built with several compilers (default, GC/1.3,
+  GC/2.0, GC/2.6) and the classes come from MSL `stdexcept`. Needs the
+  compiler question settled first.
+- **nsCarBodyDamage family** (C7Spin etc., ItemEffect* units
+  0x80052FB0..0x80055F10): the units need GC/1.3.2, 2.0 and 2.6 between
+  them and no single compiler builds all of them (TornadoLift and BossGrab
+  differ under 1.3.2; TryArmInit, ExplosionTumble_Init and Ticks under 2.6),
+  so they cannot become one class unit yet.
+- **clCGame**: `ZoneList.c` is GC/2.7 with inline asm and was claimed.
+- **clSceneInterface** (`lbl_803FE0C8`): a weak copy whose owning unit is not
+  clear (the DrawNamCamImage / GXChannel area).
+- **clCarObject / clCollPlayer**: inside `auto_ONKARTHIT_block`, which was
+  claimed.
 
 ### Tried and left: clTestMode (2026-12-01)
 
