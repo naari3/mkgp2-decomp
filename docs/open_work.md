@@ -136,7 +136,6 @@ until the whole unit matches and its flag is flipped.
 | game/bitread/fn_8018B31C | `fn_8018B31C` | 94.46 | 6472 | row |  |
 | game/objview/fn_8018F8A8 | `fn_8018F8A8` | 99.05 | 844 | row |  |
 | game/sprite/fn_8019F5BC | `fn_8019F5BC` | 97.79 | 1140 | row |  |
-| game/sprite/fn_8019FA30 | `fn_8019FA30` | 98.44 | 1064 | row |  |
 | game/sprite/fn_801A0004 | `fn_801A0004` | 96.99 | 584 | row |  |
 | game/sprite/fn_801A1798 | `fn_801A6538` | 99.75 | 6100 | row |  |
 | (same unit) | `fn_801B4548` | 99.93 | 5656 | row |  |

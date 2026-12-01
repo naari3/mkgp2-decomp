@@ -14527,6 +14527,10 @@
     "__vt__19RaceContextBase_p12": "SetCourseParams_data_8040E4DC",
     "__vt__15RaceContext_p12": "SetCourseParams_data_8040E4D0"
   },
+  "src/game/sprite/fn_8019FA30.c": {
+    "@146": "@etb_80012988",
+    "@147": "@eti_800274F4"
+  },
   "src/game/sprite/fn_801A1798.c": {
     "KartDriver_GetKartRootMtx_p1": "KartDriver_GetKartRootMtx",
     "KartDriver_GetJointPosition_p1": "KartDriver_GetJointPosition",

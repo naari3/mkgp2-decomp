@@ -3402,3 +3402,21 @@ CSE temps are created at the SECOND occurrence of an expression in linear
 order, statements in order, and inside `a*b - c*d` the linear order is
 d, c, b, a; the first single-use local (`tx`) is forwarded into its store, so
 the effective statement order is ty, tz, tx.
+
+## 107. A sorted sprite layer cursor and four signed color channels (GC/1.3.2)
+
+The first draft of `fn_8019FA30` had all 266 opcodes in order. The sorted
+layer cursor was in r31, and 37 instruction words differed. The register
+trace showed that the cursor's initial address and its induction variable
+coalesced. Their combined spill cost was 43. Color components sign-extended
+on entry to the drawing loop had cost 17. Three of them were pushed as spill
+candidates before the graph could be simplified.
+
+With loop-invariant optimization disabled and all four adjusted channels
+held as signed shorts, the allocator simplifies the entire graph without
+selecting a spill candidate. Keeping the parent RGBA in one local struct
+gives its components r19 through r16, after the layer index (r31), count
+(r30), adjusted channels (r29 through r26), and the three pointer arguments.
+The sorted cursor then gets r15. Inside the resource-drawing helper, declare
+the count, first resource, and loop counter in that order for r20, r21, and
+r22. The function also matches the original exception record.
