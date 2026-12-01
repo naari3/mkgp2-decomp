@@ -1840,48 +1840,33 @@ goes to `.sdata2`). Every function kept its size on the first compile.
 - The record of clCGamePC was typed 12 bytes; the last 4 are padding before
   RivalRun's floats (size fixed in symbols.txt).
 
-### clCounterInterface / clFloatCounter in the hit overlay (blocked, lane 2)
+### clCounterInterface / clFloatCounter in the hit overlay (lane 2, landed 2026-12-01)
 
-The hit message overlay, `HitMessageOverlay_Show.c`, `_FrameUpdate.cpp`,
-`_Destroy.c`, `_Init.c` and `TweenInterp_VtableTrim.c`
-(0x800ABF58..0x800AC884), is one TU: its `.rodata` is the sound table, the
-frame-update scales, the line table and then the names "clCounterInterface"
-and "clFloatCounter" (0x80328B98..0x80328C03), its `.data` the
-clCounterInterface vtable, the clFloatCounter base list and vtable
-(0x80419DC8..), its `.sdata` the flag, two ints and the two records
-(0x806CF270..). `TweenInterp_Dtor` and `TweenInterp_VtableTrim` are
-~clFloatCounter and ~clCounterInterface (the FlowFaderF / FlowFader of
-`game/FlowScene.h`). All five units match under GC/2.6 (the four C units
-match under 1.3.2 and 2.6 alike). The merged draft is
-`docs/wip/classes/HitMessageOverlay.cpp`; with it all four overlay
-functions are byte-identical except two `bool` results in Show (C++ masks
-`(x == 1) + 1` with `rlwinm`, the C original used `srwi`).
+The hit message overlay (0x800ABF58..0x800AC884) is one TU,
+`game/HitMessageOverlay.cpp`, merged from `HitMessageOverlay_Show.c`,
+`_FrameUpdate.cpp`, `_Destroy.c`, `_Init.c` and `TweenInterp_VtableTrim.c`.
+Its `.rodata` is the sound table, the frame-update scales, the line table
+and the names "clCounterInterface" / "clFloatCounter" (0x80328B98..C03),
+its `.data` the clCounterInterface vtable, the clFloatCounter base list and
+vtable (0x80419DC8..DF0), its `.sdata` the flag, two ints and the two
+records (0x806CF270..290). `TweenInterp_Dtor` and `TweenInterp_VtableTrim`
+are ~clFloatCounter and ~clCounterInterface (the FlowFaderF / FlowFader of
+`game/FlowScene.h`); both are inline in the class, and many other units'
+extab orders list `TweenInterp_Dtor` as their own weak copy, which fits.
 
-What blocks it is one ordering conflict. The target needs (a) the
-clCounterInterface table before clFloatCounter's, (b) the text order Show,
-FrameUpdate, Destroy, Init, ~clFloatCounter, ~clCounterInterface, and
-(c) ~clCounterInterface inlined into ~clFloatCounter. GC/2.6 class actions
-are a stack (the class pushed last is emitted first); a keyed class is
-pushed when its key function is defined, a keyless one the first time
-generated code takes its vtable address. Every arrangement tried gets two
-of the three:
-
-- Both destructors out of line, ~clFloatCounter then ~clCounterInterface
-  after Init, normal mode: (a) and (b), but ~clFloatCounter calls the base
-  destructor (it is not defined yet). Same for every compiler from GC/1.2.5n
-  to 2.7.
-- Both destructors inline in the class, source in reverse order,
-  `-inline deferred`: (a) and (c), but ~clFloatCounter comes right after
-  Destroy (the `delete` there references it first) instead of after Init.
-  Deleting through `clCounterInterface *` in Destroy moves it to the end but
-  flips the tables.
-- A brute force over key/inline/implicit destructors, their positions,
-  forward and reverse order, normal and `defer_codegen` (about 1400
-  compiles, scripts not kept) found nothing that gives all three.
-
-Next idea to test: something in Init that references ~clFloatCounter (or the
-FC vtable before the CI vtable) while the deferred reverse-order layout above
-is kept.
+The target needs (a) the clCounterInterface table before clFloatCounter's,
+(b) the text order Show, FrameUpdate, Destroy, Init, ~clFloatCounter,
+~clCounterInterface and (c) ~clCounterInterface inlined into
+~clFloatCounter. GC/2.6 gives only two of the three in any arrangement
+(class actions are a stack; about 1400 compiles of key/inline/implicit
+destructors, positions, orders, normal and deferred). The source takes
+(a) and (c): inline destructors, the functions in reverse order (Init,
+Destroy, FrameUpdate, Show) under `-inline deferred`, which generates
+~clFloatCounter right after Destroy. **FAKEMATCH**: `tools/text_order.json`
+moves it after Init (`tools/reorder_text.py`, matching_rules §0
+2026-12-01). The `(x == 1) + 1` results in Show are written
+`(x == 1 ? 1 : 0) + 1`: a C++ `bool` is masked with `rlwinm ..,24,31`, the
+target uses `srwi` (an int).
 
 ### Looked at and skipped by lane 2 (2026-12-01)
 

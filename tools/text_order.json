@@ -1,4 +1,12 @@
 {
+  "src/game/HitMessageOverlay.cpp": [
+    "HitMessageOverlay_Show",
+    "HitMessageOverlay_FrameUpdate",
+    "HitMessageOverlay_Destroy",
+    "HitMessageOverlay_Init",
+    "TweenInterp_Dtor",
+    "TweenInterp_VtableTrim"
+  ],
   "src/game/clEnemyHitPosture.cpp": [
     "DriveBehavior_HandleWpType",
     "fn_801DEAF4",

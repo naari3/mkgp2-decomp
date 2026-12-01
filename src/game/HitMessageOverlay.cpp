@@ -1,11 +1,19 @@
 /*
  * The "hit" message overlay of a race (0x800ABF58..0x800AC884), one unit:
  * HitMessageOverlay_Show / _FrameUpdate / _Destroy / _Init and the two
- * counters it fades with. clFloatCounter : clCounterInterface (the
- * FlowFaderF / FlowFader of game/FlowScene.h) have their destructors as key
- * functions here, so the unit emits both vtables, the records and the names.
- * Class actions are a stack: clFloatCounter's destructor is defined before
- * clCounterInterface's, so clCounterInterface's table comes out first.
+ * counters it fades with, clFloatCounter : clCounterInterface (the
+ * FlowFaderF / FlowFader of game/FlowScene.h). Both destructors are inline,
+ * so their tables, records and names are weak/local data of this unit; the
+ * other units that use the counters only reference them.
+ *
+ * Built with -inline deferred, the functions are generated in reverse source
+ * order, which is why the source runs Init, Destroy, FrameUpdate, Show. That
+ * gives the data order (clCounterInterface's table first) and ~clFloatCounter
+ * inlining ~clCounterInterface's body as in the target, but the generated
+ * .text order is Show, FrameUpdate, ~ResCtrl, Destroy, ~clFloatCounter, Init,
+ * ~clCounterInterface. FAKEMATCH: tools/text_order.json moves
+ * ~clFloatCounter after Init (tools/reorder_text.py, docs/matching_rules.md
+ * §0 2026-12-01); the bytes of every function are the compiler's.
  */
 #include "game/types/LineTable.h"
 
@@ -24,7 +32,7 @@ extern void *Alloc(unsigned long size);
 
 class clCounterInterface {
 public:
-    virtual ~clCounterInterface();
+    virtual ~clCounterInterface() {}
     short from;
     short to;
     clCounterInterface() : from(0), to(0) {}
@@ -38,7 +46,7 @@ public:
     float value;
     float speed;
     clFloatCounter() : t(lbl_806D4E90), value(lbl_806D4E90), speed(lbl_806D4E90) {}
-    virtual ~clFloatCounter();
+    virtual ~clFloatCounter() {}
 };
 
 /* Sprite draw request (ResCtrl_Init / dtor_80082960). */
@@ -89,14 +97,14 @@ struct ResCtrl {
 extern "C" {
 /* Sound effect per character, the frame-update scale per line kind and the
  * generic voice lines. */
-const int HitMessageOverlay_Show_rodata_80328B98[11] = {
+extern const int HitMessageOverlay_Show_rodata_80328B98[11] = {
     235, 256, 277, 298, 319, 341, 362, 383,
     404, 425, 446
 };
-const float HitMessageOverlay_FrameUpdate_rodata_80328BC4[3] = {
+extern const float HitMessageOverlay_FrameUpdate_rodata_80328BC4[3] = {
     1.3f, 1.0f, 1.0f
 };
-const LineTable HitMessageOverlay_Show_rodata_80328BD0 = {
+extern const LineTable HitMessageOverlay_Show_rodata_80328BD0 = {
     { 11008, 11009, 11010, 11011 }
 };
 
@@ -151,68 +159,44 @@ extern void PreloadResource(int id);
 extern void fn_80120A08(int);
 }
 
-extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char playSe)
+extern "C" int HitMessageOverlay_Init(void)
 {
-    int line;
-    LineTable voices;
-    int set;
-
-    if (src == 0 || dst == 0) {
+    if (HitMessageOverlay_bss_806D1478 == 1) {
         return 0;
     }
-    if (HitMessageOverlay_bss_806D1478 == 0) {
-        return 0;
-    }
-    if (dst->state == 0) {
-        return 0;
-    }
-    if (src->state == 1) {
-        return 0;
-    }
-    if (playSe == 1) {
-        SoundMgr_PlaySE(HitMessageOverlay_Show_rodata_80328B98[src->character]);
-    }
-    line = -1;
-    voices = HitMessageOverlay_Show_rodata_80328BD0;
-    set = src->lineSet;
-    if (g_gameMode == 0) {
-        if (set != 6 && g_namCamFlag == 1) {
-            line = fn_80231BD4(set, src->character, 1);
-            HitMessageOverlay_data_806CF278 = voices.lines[set];
-            HitMessageOverlay_bss_806D1494 = fn_80231B94(set);
-            HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1) + 1;
-        } else {
-            line = fn_80231BD4(6, src->character, 1);
-            HitMessageOverlay_data_806CF278 = -1;
-            HitMessageOverlay_bss_806D1494 = -1;
-            HitMessageOverlay_bss_806D1498 = 0;
-        }
-    }
-    if (g_gameMode == 2) {
-        if (set != 6) {
-            if (fn_80231644(&HitMessageOverlay_data_806CF278, &line, &HitMessageOverlay_bss_806D1494, set, src->character) == 0) {
-                line = fn_80231BD4(6, src->character, 0);
-                HitMessageOverlay_bss_806D1494 = fn_80231B94(src->lineSet);
-                HitMessageOverlay_bss_806D1498 = 0;
-            } else {
-                HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1) + 1;
-            }
-        } else {
-            line = fn_80231BD4(6, src->character, 1);
-            HitMessageOverlay_data_806CF278 = -1;
-            HitMessageOverlay_bss_806D1494 = -1;
-            HitMessageOverlay_bss_806D1498 = 0;
-        }
-    }
-    HitMessageOverlay_data_806CF274 = line;
+    lbl_806CF270 = 1;
+    HitMessageOverlay_bss_806D1478 = 1;
+    HitMessageOverlay_data_806CF274 = -1;
+    HitMessageOverlay_data_806CF278 = -1;
     HitMessageOverlay_bss_806D147C = 0;
     HitMessageOverlay_bss_806D1480 = 0;
     HitMessageOverlay_bss_806D1484 = lbl_806D4E90;
-    HitMessageOverlay_bss_806D1488 = lbl_806D4E94;
-    fn_8020A734(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E98, lbl_806D4E90);
-    fn_8020A734(HitMessageOverlay_bss_806D1490, 0xA, lbl_806D4E90, lbl_806D4E94);
+    HitMessageOverlay_bss_806D1488 = lbl_806D4EE0;
+    HitMessageOverlay_bss_806D148C = new clFloatCounter;
+    HitMessageOverlay_bss_806D1490 = new clFloatCounter;
+    PreloadResource(0xC6C);
+    PreloadResource(0xC6D);
+    PreloadResource(0xC6E);
     return 1;
 }
+
+
+extern "C" int HitMessageOverlay_Destroy(void)
+{
+    if (HitMessageOverlay_bss_806D1478 == 0) {
+        return 0;
+    }
+    delete HitMessageOverlay_bss_806D1490;
+    delete HitMessageOverlay_bss_806D148C;
+    HitMessageOverlay_bss_806D1490 = 0;
+    HitMessageOverlay_bss_806D148C = 0;
+    HitMessageOverlay_bss_806D1478 = 0;
+    fn_80120A08(0xC6C);
+    fn_80120A08(0xC6D);
+    fn_80120A08(0xC6E);
+    return 1;
+}
+
 
 static inline void Tween_Tick(clFloatCounter *t)
 {
@@ -323,43 +307,67 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     return 1;
 }
 
-extern "C" int HitMessageOverlay_Destroy(void)
+
+extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char playSe)
 {
+    int line;
+    LineTable voices;
+    int set;
+
+    if (src == 0 || dst == 0) {
+        return 0;
+    }
     if (HitMessageOverlay_bss_806D1478 == 0) {
         return 0;
     }
-    delete HitMessageOverlay_bss_806D1490;
-    delete HitMessageOverlay_bss_806D148C;
-    HitMessageOverlay_bss_806D1490 = 0;
-    HitMessageOverlay_bss_806D148C = 0;
-    HitMessageOverlay_bss_806D1478 = 0;
-    fn_80120A08(0xC6C);
-    fn_80120A08(0xC6D);
-    fn_80120A08(0xC6E);
-    return 1;
-}
-
-extern "C" int HitMessageOverlay_Init(void)
-{
-    if (HitMessageOverlay_bss_806D1478 == 1) {
+    if (dst->state == 0) {
         return 0;
     }
-    lbl_806CF270 = 1;
-    HitMessageOverlay_bss_806D1478 = 1;
-    HitMessageOverlay_data_806CF274 = -1;
-    HitMessageOverlay_data_806CF278 = -1;
+    if (src->state == 1) {
+        return 0;
+    }
+    if (playSe == 1) {
+        SoundMgr_PlaySE(HitMessageOverlay_Show_rodata_80328B98[src->character]);
+    }
+    line = -1;
+    voices = HitMessageOverlay_Show_rodata_80328BD0;
+    set = src->lineSet;
+    if (g_gameMode == 0) {
+        if (set != 6 && g_namCamFlag == 1) {
+            line = fn_80231BD4(set, src->character, 1);
+            HitMessageOverlay_data_806CF278 = voices.lines[set];
+            HitMessageOverlay_bss_806D1494 = fn_80231B94(set);
+            HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1 ? 1 : 0) + 1;
+        } else {
+            line = fn_80231BD4(6, src->character, 1);
+            HitMessageOverlay_data_806CF278 = -1;
+            HitMessageOverlay_bss_806D1494 = -1;
+            HitMessageOverlay_bss_806D1498 = 0;
+        }
+    }
+    if (g_gameMode == 2) {
+        if (set != 6) {
+            if (fn_80231644(&HitMessageOverlay_data_806CF278, &line, &HitMessageOverlay_bss_806D1494, set, src->character) == 0) {
+                line = fn_80231BD4(6, src->character, 0);
+                HitMessageOverlay_bss_806D1494 = fn_80231B94(src->lineSet);
+                HitMessageOverlay_bss_806D1498 = 0;
+            } else {
+                HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1 ? 1 : 0) + 1;
+            }
+        } else {
+            line = fn_80231BD4(6, src->character, 1);
+            HitMessageOverlay_data_806CF278 = -1;
+            HitMessageOverlay_bss_806D1494 = -1;
+            HitMessageOverlay_bss_806D1498 = 0;
+        }
+    }
+    HitMessageOverlay_data_806CF274 = line;
     HitMessageOverlay_bss_806D147C = 0;
     HitMessageOverlay_bss_806D1480 = 0;
     HitMessageOverlay_bss_806D1484 = lbl_806D4E90;
-    HitMessageOverlay_bss_806D1488 = lbl_806D4EE0;
-    HitMessageOverlay_bss_806D148C = new clFloatCounter;
-    HitMessageOverlay_bss_806D1490 = new clFloatCounter;
-    PreloadResource(0xC6C);
-    PreloadResource(0xC6D);
-    PreloadResource(0xC6E);
+    HitMessageOverlay_bss_806D1488 = lbl_806D4E94;
+    fn_8020A734(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E98, lbl_806D4E90);
+    fn_8020A734(HitMessageOverlay_bss_806D1490, 0xA, lbl_806D4E90, lbl_806D4E94);
     return 1;
 }
 
-clFloatCounter::~clFloatCounter() {}
-
-clCounterInterface::~clCounterInterface() {}

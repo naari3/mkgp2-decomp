@@ -2039,15 +2039,18 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/HitMessageOverlay_FrameUpdate.cpp": {
+  "src/game/HitMessageOverlay.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/HitMessageOverlay_Init.c": {
-    "extab_TweenInterp_Dtor": "@etb_8000A138",
-    "extab_HitMessageOverlay_Init": "@etb_8000A140",
-    "extabindex_HitMessageOverlay_Init": "@eti_800227C0",
-    "extabindex_TweenInterp_Dtor": "@eti_800227CC"
+    "__dt__7ResCtrlFv": "dtor_80082960",
+    "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
+    "__dt__18clCounterInterfaceFv": "TweenInterp_VtableTrim",
+    "__vt__18clCounterInterface": "FlowFader_vtable_80419DC8",
+    "__vt__14clFloatCounter": "lbl_80419DE0",
+    "__RTTI__18clCounterInterface": "lbl_806CF27C",
+    "__RTTI__14clFloatCounter": "lbl_806CF284",
+    "@247": "lbl_80328BE0",
+    "@248": "lbl_80328BF4",
+    "@249": "lbl_80419DD4"
   },
   "src/game/DrawEffect_TickAndCull.c": {
     "@36": "@etb_8000A4D8",

@@ -2803,39 +2803,16 @@ game/clLineManager.cpp:
 	.data       start:0x80412158 end:0x80419DC8
 	.sdata      start:0x806CF260 end:0x806CF270
 
-game/autodata/sdata_806CF270.c:
+game/HitMessageOverlay.cpp:
+	extab       start:0x8000A110 end:0x8000A150
+	extabindex  start:0x8002279C end:0x800227E4
+	.text       start:0x800ABF58 end:0x800AC884
+	.rodata     start:0x80328B98 end:0x80328C08
+	.data       start:0x80419DC8 end:0x80419DF0
 	.sdata      start:0x806CF270 end:0x806CF290
 
-game/autodata/data_80419DC8.c:
-	.data       start:0x80419DC8 end:0x80419DF0
-
-game/autodata/rodata_80328B98.c:
-	.rodata     start:0x80328B98 end:0x80328D90
-
-game/HitMessageOverlay_Show.c:
-	extab       start:0x8000A110 end:0x8000A118
-	extabindex  start:0x8002279C end:0x800227A8
-	.text       start:0x800ABF58 end:0x800AC1C4
-
-game/HitMessageOverlay_FrameUpdate.cpp:
-	extab       start:0x8000A118 end:0x8000A130
-	extabindex  start:0x800227A8 end:0x800227B4
-	.text       start:0x800AC1C4 end:0x800AC634
-
-game/HitMessageOverlay_Destroy.c:
-	extab       start:0x8000A130 end:0x8000A138
-	extabindex  start:0x800227B4 end:0x800227C0
-	.text       start:0x800AC634 end:0x800AC6D0
-
-game/HitMessageOverlay_Init.c:
-	extab       start:0x8000A138 end:0x8000A148
-	extabindex  start:0x800227C0 end:0x800227D8
-	.text       start:0x800AC6D0 end:0x800AC83C
-
-game/TweenInterp_VtableTrim.c:
-	extab       start:0x8000A148 end:0x8000A150
-	extabindex  start:0x800227D8 end:0x800227E4
-	.text       start:0x800AC83C end:0x800AC884
+game/autodata/rodata_80328C08.c:
+	.rodata     start:0x80328C08 end:0x80328D90
 
 game/DemoFlow_ResetTwoFlags.c:
 	.text       start:0x800AC884 end:0x800AC894
