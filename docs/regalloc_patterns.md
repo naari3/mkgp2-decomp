@@ -3813,3 +3813,17 @@ Other rules used on the way:
    (`Sub3(d, p->x, p->y, p->z, m)`), the same inline
    KartItem_ApplyImpactImpulseAndRumble uses. Written in place, each load is
    numbered next to its own result and is coloured between them.
+
+## 117. A 1258-instruction frame function from 94.6 to 100: the TU's own .bss objects, a zeroing loop, getter inlines and temporaries instead of named locals (VSMode_FrameUpdate, asm -> C, GC/2.6, 12-01)
+
+The NON_MATCHING equivalent was complete but 175 lines off, all registers and order. Five independent causes, each visible in the target:
+
+1. **`lis/addi r0` of the unit's .bss block spilled to the stack at function entry, and `addi r24,r3,0` where the block is used.** That is the `...bss.0` section anchor, which only exists when the TU *defines* the objects. A named pointer local (`Shared *shared = (Shared *)lbl`) gives a different prologue and no `addi rX,rY,0`. Fix: the split now owns .bss 0x805D2AA8..0x805D2AE0 and the file defines `static long long s_vsIdleSince[4]; static VsVec s_vsProj; static VsVec s_vsScissor;`. Check symbols.txt for a `<unit>_bss_<addr>` block that sits between two other splits and is referenced from one file only.
+2. **`addi r21,r1,84` (address of a stack array) kept in a saved register for the whole function, and loop walkers start as `mr rW,r21`.** Four separate stores `held[0] = 0; ...` never create that base, and a named `unsigned int *hp = held` is coloured too late (named locals have the lowest vreg numbers). Writing the zeroing as `for (int i = 0; i < 4; i++) held[i] = 0;` does: the loop is unrolled to four `stw`, but its strength-reduction base stays as a temporary that every later `held[i]` loop reuses. This alone took 124 diff lines to 60.
+3. **A value loaded before a call and compared after it, in a register handed out before the loop walkers** (`lwz r22,444(r21); bl ...; addi r0,r22,-1; cmpw r3,r0`). A named local (`int rank = ...`) is coloured after the walkers, a plain expression is loaded after the call. A getter inline on both sides gives the temporary: `VsRank(GetRenderObj(car[j])) == VsRank(render) - 1` with `static inline int VsRank(char *r)`. Inline-return temporaries are numbered above strength-reduction temporaries, so they are coloured first.
+4. **Same symptom with a call argument:** pass `*(unsigned short *)(GetKartSlot(i) + 0x20)` directly as the last argument instead of through a named local; the frontend evaluates the nested call first into a temporary. Likewise `obj->f = g_global;` across a call picks f31 where a named `float t` got f30.
+5. **A 64-bit store split around a byte store** (`stw lo; li r0,0; stb r0; stw hi`): the byte store is the earlier statement (`flag[i] = 0; idle[i] = now;`).
+
+Also needed earlier in the same function: bitfield struct for the sync byte (`phase : 5`, `ready : 1`), `(float)(double)t <= 0.0f` for a `frsp` before the compare, block-local loop counters, `#pragma use_lmw_stmw on`.
+
+Method note: every one of these was found by asking "is this register a named local or a temporary in the target?" from the colouring order (first coloured takes the lowest already-used saved register), not by sweeping.
