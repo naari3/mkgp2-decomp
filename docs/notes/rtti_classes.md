@@ -2573,6 +2573,37 @@ order and no `extab_order`/`text_order` entry is needed.
   C++ TU with `-Cpp_exceptions on` does not give: the block is probably
   several original TUs. Settle its TU boundaries first.
 
+### Probes for the last blocked classes (lane 1, 2026-12-01 late)
+
+- **nsG2DLoad**: the 12 units are one TU for sure: the helpers
+  (fn_801F6C2C, 6D58, 7198, 7344) and fn_801F7604.cpp share the `.sdata2`
+  constants 806DA710/714/718, which two TUs would each have their own copy
+  of. The two behaviours: GC/1.3.2 never moves a load through a pointer
+  parameter above the callee-save `stw rN,x(r1)` stores (treats them as
+  possible aliases); 2.x does. The helpers match 1.3.2, NodeDesc::operator=
+  (fn_801F7DAC) needs 2.x. Under GC/2.6 fn_801F6C2C is 10 to 12 lines off
+  (one `lfs` of `rect->width` scheduled early into another register); all 72
+  orders of its four loads, the two stores and the two constants were tried,
+  best 10. Still blocked.
+- **std::exception / logic_error / length_error**: `ClStrPcb.cpp` matches
+  under GC/2.0 as well, so the merged TU (0x80038824..0x80038F54) can be
+  GC/2.0. With the classes written as in MSL (`exception` with an
+  out-of-line dtor and what(); `logic_error` holding the `_RefCountedPtr`
+  string view `SharedPtr`, what() out of line, dtor implicit;
+  `length_error` with only an inline ctor) and ONE dead function at the top
+  of the TU, `void f() { throw std::length_error("x"); }`, GC/2.0 in normal
+  (not deferred) mode gives the target text order exactly once f is
+  stripped: ~length_error, ~logic_error, sinit, tree code, ~exception,
+  exception::what, logic_error::what, ~_RefCountedPtr, its ctor. Without a
+  user nothing emits length_error. The data order still differs
+  (we get logicBL, vt logic, vt exception, lengthBL, vt length; the target
+  has logicBL, lengthBL, vt length, vt logic, vt exception; names
+  logic, exception, length against the target's length, exception, logic),
+  so the real dead user was probably something else. Waiting on the user's
+  call about adding dead code (asked 2026-12-01); probe sources were
+  `STLContainer.cpp` plus the classes, flags `-RTTI on -rostr
+  -Cpp_exceptions on -use_lmw_stmw on`.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see
