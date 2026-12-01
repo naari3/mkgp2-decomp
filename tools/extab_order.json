@@ -4257,8 +4257,10 @@
     "fn_80123FDC",
     "fn_80124064"
   ],
-  "src/game/RankLog.c": {
+  "src/game/RankLog.cpp": {
     "extab": [
+      "RankLog_UpdatePerFrame",
+      "TitleTracker_Dtor",
       "TitleTrackerSingleton_Dtor",
       "RankLog_SetRaceResult",
       "TitleTracker_ResetPerRound",
@@ -4299,6 +4301,8 @@
       "DateTitle_GetMonthSeasonIndex"
     ],
     "extabindex": [
+      "RankLog_UpdatePerFrame",
+      "TitleTracker_Dtor",
       "RankLog_SetRaceResult",
       "TitleTracker_ResetPerRound",
       "TitleStats_AccumDistanceCounter",

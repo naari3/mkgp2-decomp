@@ -2093,6 +2093,42 @@ Fakematches / tooling:
 - The .sdata2 floats stay externs into `autodata/sdata2_806DAE20.c`.
 - clang check: needs the MSL headers (same as fn_801BAA88.cpp).
 
+### clRankLog + teSingleton<clRankLog> (ranklog.cpp, GC/1.3.2, 2026-12-01, lane 1)
+
+`src/game/RankLog.cpp` replaces `RankLog.c` (1800 lines of C),
+`RankLog_UpdatePerFrame.c`, `TitleTracker_Dtor.c`, `TitleTracker_Stubs.c` and
+the data-only `autodata/data_80411B18.c`; main.dol unchanged. The file name
+is in the game's own error strings ("game/ranklog.cpp Line.719").
+
+- **Deferred.** The .data order is the unit's tables, then base list,
+  clRankLog vtable, weak teSingleton vtable; names derived first. Flags
+  `-RTTI on -rostr -inline deferred,noauto -use_lmw_stmw on`; the 76 C
+  functions were moved in reverse address order by a script (plain
+  `deferred` inlined DateTitle_GetMonthSeasonIndex into
+  TitleCheck_MidpointMilestone; `noauto` fixes it).
+- **The weak teSingleton destructor sits mid-unit** (0x800A7500, after
+  DateTitle_GetMonthSeasonIndex), not after the constructing
+  GetOrCreateSingleton where the compiler would put it. An explicit
+  specialization `template <> teSingleton<clRankLog>::~teSingleton() {}`
+  defined at that place (with `#pragma auto_inline on/reset` so that
+  ~clRankLog still inlines it) gives the position, as in clItemBoxManager.
+  Possibly the original had a function there that the linker dropped.
+- **C to C++ differences that changed code:** `int lr = a == 1;` gives a
+  `bool` that is masked (`clrlwi 24`) after cntlzw/srwi; `a == 1 ? 1 : 0`
+  gives C's int (3 sites). `pos = constVec;` copies floats, while
+  `Vec pos = constVec;` (initialisation) copies words like the C did.
+- **The "NameEntry" table was four objects**: 38 name pairs, then the
+  per-mode title-check arrays (GP 32, TA 16, battle 40; total 0x290). As
+  separate arrays the compiler keeps the .data and .rodata anchors in
+  r30/r31 in DetermineTitle like the target; one `tbl` pointer local
+  swapped them.
+- The string literals after the RTTI names had been explicit arrays in
+  `RankLog_rodata.inc`; they are literals in the code again, the rest of
+  the .inc stays explicit (it comes before the names).
+- `.sdata` 806CF228..806CF238 (the two RTTI records) carved from
+  `autodata/sdata_806CF1C0.c`; `g_warpDashMgrs` is `autodata/sdata_806CF238.c`
+  behind the unit.
+
 ### Looked at and skipped by lane 2 (2026-12-01)
 
 - **std::length_error / logic_error / exception**: the StrPcb, ClStrPcb and
@@ -2172,7 +2208,7 @@ Looked at and not done:
 | clEzNamCam2 family, clMnPopup/clMnPopupCoin/clMnTaskManager, clCTaskManager, nsG2DLoad / clTPLLoad | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. Not started. (n3, 2026-12-01) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (fn_801F7DAC) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clGame + teSingleton<clGame> | `SetCourseParams.c` (2100 lines of C) | The whole unit would have to become C++ first. |
-| clRankLog + teSingleton<clRankLog> | `RankLog.c`, `RankLog_UpdatePerFrame.c`, `TitleTracker_Dtor.c`, `TitleTracker_Stubs.c` | Same: a large C unit to turn into C++ first. |
+| clRankLog + teSingleton<clRankLog> | `RankLog.cpp` | Done 2026-12-01 (lane 1), see its section. |
 | clPlaneHitManager + teSingleton | `SpecialFaceMesh_Dtor.cpp`, `_Ctor.cpp`, `SpecialFace_Init.cpp`, `SpecialFace_BuildPlaneAndEdges.cpp`, `SpecialFaceMesh_Raycast.cpp` | One GC/2.6 TU with a `std::vector<SpecialFace *>` instantiation (`vector::insert` / `vector::reserve` texts, `!std::exception!!...` pool); the units emulate the vector by hand with fakematches. Needs the vector template first (see the RankPanel `PtrVector` section). |
 | coin-mileage family (clCSSceneCoinMilage, clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum) | `csSceneCoinMilage.cpp` | **Landed 2026-12-01 by lane 3**, see "csSceneCoinMilage.cpp". |
 

@@ -2058,17 +2058,4 @@ const int TitleCheck_NewClearedRecord_Race_rodata_80326B04[8] = {
 const Vec RankLog_UpdatePerFrame_rodata_80326B24[1] = {
     { 0.0f, 0.0f, 0.0f }
 };
-const char lbl_80326B30[] = "clRankLog";
-const char lbl_80326B3C[] = "teSingleton<clRankLog>";
-const char lbl_80326B54[] = "BeforeRank : %d, Rank : %d\n";
-const char lbl_80326B70[] = "clRanklog::Reset\n";
-const char RankLog_InitStartRace_rodata_80326B84[28] = "clRanklog::initStartRace\n";
-const char RankLog_titleIdError[48] = "TitleID error %d - game/ranklog.cpp Line.719\n";
-const char RankLog_nameIdError[48] = "NameID error %d - game/ranklog.cpp Line.723\n";
-const char RankLog_titleNameError[28] = "title name error %d %d %d\n";
-const char RankLog_rankIdError[40] = "checkRankID error: no match game mode\n";
-const char RankLog_beforeTitle[24] = "Before TitleID is %d";
-const char RankLog_extraTitle[20] = "Extra TitleID is %d";
-const char RankLog_fixedTitle[40] = "Fixed TitleID loop No : %d, id : %d\n";
-const char RankLog_normalTitle[24] = "Normal TitleID is %d\n";
 #pragma pop

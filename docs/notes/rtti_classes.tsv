@@ -62,8 +62,8 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8040EA1C	clGameSingle	clGameWorld	g_RaceModeVtable	game/RaceScene_RenderPass.cpp	RaceScene_Dtor,RaceScene_FrameUpdate,RaceScene_RenderPass	0
 0x8040F0B0	clGameTimeAttack	clGameWorld	TaMode_vtable_8040F0B0	game/TaMode_FrameUpdate.cpp	TaMode_Dtor,TaMode_FrameUpdate,BtMode_RenderFrame	0
 0x8040F154	clGameRuleSelector	clJobRunner	clGameRuleSelector_vtable_8040F154	game/VSModeIntro.cpp	DebugStageSelect_UpdateInput,fn_800A5608,VSModeIntro_Dtor	0
-0x80411DB4	clRankLog	teSingleton<clRankLog>	TitleTracker_data_80411DB4	game/autodata/data_80411B18.c	TitleTracker_Dtor	0
-0x80411DC0	teSingleton<clRankLog>		TitleTracker_data_80411DC0	game/autodata/data_80411B18.c	TitleTrackerSingleton_Dtor	0
+0x80411DB4	clRankLog	teSingleton<clRankLog>	TitleTracker_data_80411DB4	game/RankLog.cpp	TitleTracker_Dtor	0
+0x80411DC0	teSingleton<clRankLog>		TitleTracker_data_80411DC0	game/RankLog.cpp	TitleTrackerSingleton_Dtor	0
 0x80411DD0	clHitReaction		WarpZone_vtable_80411DD0	game/WarpZone_Dtor.cpp	fn_800AA8F4,fn_800AA8F0,fn_800AA8E8,fn_800AA8E0,0,0,dtor_800AA888	0
 0x80411E04	clShadowManager	teSingleton<clShadowManager>	ShadowAreaMgr_vtable_80411E04	game/ShadowAreaMgr.cpp	ShadowAreaMgr_Dtor	0
 0x80411E10	teSingleton<clShadowManager>		ShadowAreaBase_vtable_80411E10	game/ShadowAreaMgr.cpp	dtor_800AB134	0
