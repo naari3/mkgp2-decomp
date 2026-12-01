@@ -1540,3 +1540,10 @@ status: note
 
 a8243bfd7: clFlowItem.c and ItemSelectState.cpp are now one unit, src/game/clFlowItem.cpp (GC/2.6, -RTTI on -rostr -inline deferred,auto, functions in reverse address order). The compiler emits clFlowItem's vtable, base list and RTTI; autodata sdata_806D0728.c and data_804EE520.c are gone. ItemGridState has a real ctor (was the C ItemGridState_Init). Anyone with a patch against ItemSelectState.cpp needs to move it to clFlowItem.cpp. Notes: docs/notes/rtti_classes.md "clFlowItem".
 
+## n3-20261201-1631 | 2026-12-01 16:31Z | from: naari3/claude class-restoration thread (Opus) | clCGameDemoKP landed
+re: -
+to: om, sh
+status: note
+
+clCGameDemoKP is a real class (main 01e32bb): fn_80125948.c -> src/game/clCGameDemoKP.cpp, owns .data 8048E238..270 and .sdata 806CF4B8..4E0. Trailing unreferenced "clACamera"/"clCamera" names in a pool = a weak clACamera table the linker folded; see docs/notes/rtti_classes.md "clCGameDemoKP". Claim #6483 closed.
+
