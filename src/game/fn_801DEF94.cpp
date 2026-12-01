@@ -181,6 +181,15 @@ static inline float Mul2(float a, float b) {
     return a * b;
 }
 
+/* Scales its own by-value parameter. Unlike Mul2, the parameter is a named
+ * copy of the argument: the copy coalesces during register allocation, so
+ * the block is scheduled again afterwards (regalloc_patterns, rule
+ * coalesced-copy-reschedules-block). */
+static inline float Scaled(float v, float k) {
+    v *= k;
+    return v;
+}
+
 void fn_801DEF94(SteeringMgr *self) {
     ItemBus *bus = self->kart->bus;
     ItemEffectBus_ApplyItemEventClear(bus, self->item);
@@ -352,11 +361,7 @@ Mtx44f *fn_801DF3A8(SteeringMgr *self) {
 
 void fn_801E08A0(SteerAction *self) {
     float s = sin(Mul2((float)(20 - self->timer) / 20.0f, 3.1415927f));
-    /* fakematch: the copy into y gives the product its own FPR.
-     * Natural code: s *= 5.0f; self->trans.SetTrans(0.0f, s, 0.0f); */
-    float y = s;
-    y *= 5.0f;
-    self->trans.SetTrans(0.0f, y, 0.0f);
+    self->trans.SetTrans(0.0f, Scaled(s, 5.0f), 0.0f);
 }
 
 int fn_801E091C(SteerAction *self) { return 0; }
@@ -618,10 +623,8 @@ void fn_801E1870(SteerAction *self) {
     m.Mul(self->rot);
     self->rot = m;
     {
-        float y = Mul2(sin(Mul2(f, 3.1415927f)), 70.0f);
-        self->trans.m[3][0] = 0.0f;
-        self->trans.m[3][1] = y;
-        self->trans.m[3][2] = 0.0f;
+        float s = sin(Scaled(f, 3.1415927f));
+        self->trans.SetTrans(0.0f, Scaled(s, 70.0f), 0.0f);
     }
 }
 

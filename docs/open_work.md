@@ -1,6 +1,6 @@
 # Open work, cut for parallel agents
 
-After matching KartController_Update on 2026-12-01, the build reports 7610 of 7612 functions matched.
+After matching fn_801E1870 on 2026-12-01, the build reports 7611 of 7612 functions matched.
 Sections A and B were regenerated that day; section C still carries the
 2026-11-12 numbers. Regenerate before relying on them:
 `build/GNLJ82/report.json` after a build,
@@ -53,14 +53,13 @@ with `main.dol: OK`, until the whole unit matches and its flag is flipped.
 | Unit (claim path under `src/`) | Function | % on main | Insns | What is left | Draft | Claim (2026-12-01) |
 | --- | --- | --- | --- | --- | --- | --- |
 | game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 96.96 | 960 | Draft 99.71: all opcodes align, 29 words of FPR numbering in the velocity rotation; one extra weak destructor in extab | `docs/wip/nearmiss/KartMovement_CollisionUpdate.cpp` | #6442 (n3) |
-| game/fn_801DEF94 | `fn_801E1870` | 79.84 | 273 | Same length; scheduling of the `self->rot = m` copy (float and word copies interleave differently) and the f0/f1 pair after it. The unit also cannot flip yet: weak-function order, `docs/notes/msl_cpp.md` | none | #6443 (n3) |
 
 Units where every function is at 100 % but the unit is still `NonMatching`
 (flipping the flag breaks `main.dol`; they do not change the function count):
 
 | Unit | Functions | What is left |
 | --- | --- | --- |
-| game/fn_801DEF94 | 98 | `fn_801E1870` above, then weak-function order and extab |
+| game/fn_801DEF94 | 98 | weak-function order (`docs/notes/msl_cpp.md`, "Open") and extab |
 
 ## B. Game functions that are still inline asm (25 functions in 12 units)
 

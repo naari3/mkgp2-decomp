@@ -3509,3 +3509,41 @@ coefficient loads after the frontend has formed their products. A named first
 row supplies the expected two FMADDS multiplicands for X and Y. A single
 indexed left-point query retains its early address in r3. All 1,179
 instructions and the full linked DOL match.
+
+## 111. A struct copy whose word moves interleave with the float copy before it (fn_801E1870, 79.84 -> 100, GC/2.6, 12-01)
+
+`m.Mul(self->rot); self->rot = m;` is one block: 16 `lfs`/`stfs` pairs (the
+inline's copy back into `m`), 16 `lwz`/`stw` pairs (the struct copy) and the
+argument of the next call. The target alternates the two chains from the first
+word on; ours issued the whole float chain first. Same opcodes, 64 lines off.
+
+`python3 tools/mwsched.py resched game/fn_801DEF94 fn_801E1870` said it at
+once: with that block scheduled again after register allocation the copy is
+the target's. The pre-RA pass prefers the float pairs (each `lfs` uncovers its
+`stfs`; a `lwz` uncovers nothing while the previous `stw` through the same
+pointer is pending). The post-RA pass sees real registers (f0/f1 and r0/r3
+alternate, so WAR edges tie each chain to two registers) and has no opcode-rank
+key, which gives the interleaved order. A block is scheduled a second time only
+if regalloc deleted or inserted an instruction in it
+(docs/mwcc_internals.md, "Post-RA scheduling").
+
+So the original had a copy in that block that coalesced. The block ends with
+the argument of `sin`, `f * pi`, and `f` is a saved FPR that is still needed.
+With `Mul2(f, pi)` (`return a * b`) the product is computed straight into f1
+and nothing is deleted. With a helper that scales its own by-value parameter,
+
+```c
+static inline float Scaled(float v, float k) { v *= k; return v; }
+float s = sin(Scaled(f, 3.1415927f));
+self->trans.SetTrans(0.0f, Scaled(s, 70.0f), 0.0f);
+```
+
+the parameter `v` is a named copy of `f` (`fmr v,f; fmuls v,v,k`); the copy
+coalesces, the block loses an instruction and is scheduled again. `f *= pi`
+on the saved register itself does not do it (no copy, 61 lines). The second
+`Scaled` and `SetTrans` fix the f0/f1 pair after the call (the product gets f1,
+the zero f0). The same pair removes the `float y = s; y *= 5.0f;` fakematch in
+fn_801E08A0.
+
+First step for any "same opcodes, two independent chains in a different
+interleaving" diff: run `mwsched.py resched` before reading pick keys.
