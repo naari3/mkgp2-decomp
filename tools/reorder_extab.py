@@ -211,36 +211,53 @@ def main() -> int:
     # auto_ONKARTHIT_block: 76 extabindex rows, 62 extab entries), so the
     # extab list names one REPRESENTATIVE fn per unique entry while the
     # extabindex list names every fn.
-    by_fn = {e["fn"]: e for e in entries}
+    # A name can own several entries: weak inline copies renamed to the
+    # global they duplicate (mwld drops them at link). The lists then name
+    # it once per entry, and the n-th mention takes the n-th entry in
+    # object order.
+    by_fns: dict[str, list] = {}
+    for e in entries:
+        by_fns.setdefault(e["fn"], []).append(e)
+
+    def resolve(names, whole):
+        used: dict[str, int] = {}
+        out = []
+        for n in names:
+            k = used.get(n, 0)
+            if k >= len(by_fns.get(n, ())):
+                return None
+            out.append(by_fns[n][k])
+            used[n] = k + 1
+        if whole and any(used.get(n, 0) != len(v) for n, v in by_fns.items()):
+            return None
+        return out
+
     uniq_keys = {(e["esec"], e["eoff"]) for e in entries}
-    e_order_names = i_order_names = None
-    fn_set = set(by_fn)
+    order = iorder = None
     for tu, decl in orders.items():
         if isinstance(decl, dict):
             en, inames = decl.get("extab"), decl.get("extabindex")
         else:
             en = inames = decl
-        if not en or not inames:
+        if not en or not inames or len(inames) != len(entries):
             continue
-        if set(inames) != fn_set or len(inames) != len(entries):
+        io = resolve(inames, True)
+        eo = resolve(en, False) if io is not None else None
+        if eo is None:
             continue
-        if not set(en) <= fn_set:
-            continue
-        keys = [(by_fn[n]["esec"], by_fn[n]["eoff"]) for n in en]
+        keys = [(e["esec"], e["eoff"]) for e in eo]
         if len(keys) != len(uniq_keys) or set(keys) != uniq_keys:
             continue
-        e_order_names, i_order_names = en, inames
+        order, iorder = eo, io
         break
-    if e_order_names is None:
+    if order is None:
         return 0
-    decl_keys = [(by_fn[n]["esec"], by_fn[n]["eoff"]) for n in e_order_names]
-    if ([e["fn"] for e in entries] == i_order_names
+    decl_keys = [(e["esec"], e["eoff"]) for e in order]
+    if ([id(e) for e in entries] == [id(e) for e in iorder]
             and decl_keys == sorted(uniq_keys)
             and len(etabs) == 1 and len(eidxs) == 1):
         return 0  # single pair already in declared index and extab order
 
-    order = [by_fn[n] for n in e_order_names]       # extab placement order
-    iorder = [by_fn[n] for n in i_order_names]      # extabindex placement order
 
     # entry boundaries per extab section
     starts = {i: sorted({e["eoff"] for e in entries if e["esec"] == i})

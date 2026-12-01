@@ -1417,6 +1417,42 @@ About 30 minutes, 4 compiles.
   the code addresses every string from the section start, so the object
   stays as a defined zero array.
 
+### clEnemyThinkBox (GC/1.3.2, 2026-12-01)
+
+`src/game/ThinkBoxCreate.cpp` is the TU 0x801E93AC..0x801EC404: the 19 units
+from `AI_CalcVSTargetSpeed.c` to `fn_801EC3DC.c` (its static initializer),
+merged with `tools/merge_tus.py` and then turned around by hand. It owns
+`.data` 804E4B68..804E4BE0 (three base lists and four tables), `.rodata` up
+to 803BD91C (the zero vector and the four names) and `.sdata`
+806CFFB8..806CFFD8 (the four records); `data_804E4B68.c`,
+`sdata_806CFFB8.c`, `rodata_803BD8A8.c` and `ThinkBoxCreatePrivate.h` went.
+About 4 hours, most of it on the merge.
+
+- `clEnemyThinkBoxInterface` has pure Update / UpdateKart /
+  CalcTargetSpeed (0 in its table); `VScli` (versus, client cabinet), `VSsvr`
+  (versus, host) and `GrandPrix` implement them. Their ctors are inline in
+  `ThinkBox_Create`.
+- Flags `-Cpp_exceptions on -RTTI on -rostr -inline deferred,noauto`, parts
+  in reverse address order. merge_tus refuses differing flags: `-proc 750`
+  (two units) and `-inline auto,deferred` (`fn_801EB708.c`) gave the same
+  bytes as the default and were dropped first.
+- A part's `#pragma opt_propagation off` without a reset leaks into every
+  later part in deferred mode; add `reset` at the part end.
+- A slot function becomes a member through a macro,
+  `#define self_p1 ((KartAI_p1 *)this)`. A local
+  `KartAI_p1 *self_p1 = (KartAI_p1 *)this;` changes register allocation.
+- `VSsvr::Update` was C. `position = zero` in C copies the struct as three
+  words; in C++ the copy goes through float registers. A cast to a struct
+  of three ints gives the C copy back.
+- The weak inline dtors of `AIFramePosition` and `AISystemBox` are renamed
+  to the globals they duplicate (`dtor_80036E40`, `dtor_801EC388`) and mwld
+  drops them. Their extab entries remain in the object, so
+  `tools/reorder_extab.py` now accepts a name once per entry (the n-th
+  mention takes the n-th entry); the declaration lists `dtor_801EC388`
+  twice.
+- Not done: members still read the object through their part's view type,
+  and the parts keep their `_pN` types.
+
 ### clFlow + clFlowProcess (GC/1.3.2, 2026-12-01)
 
 `src/game/clFlow.cpp` is the TU 0x801B7B04..0x801BA1A4: the 12 units from
@@ -1901,7 +1937,6 @@ Looked at and not done:
 | clDKBirdB + clMapEffectParts | `CourseMarker.cpp` | Same blocker; smallest repro, see "clDKBirdB / clMapEffectParts". (n3, 2026-12-01) |
 | clFlowGpPlease + clItemInfoNode + clFilterNode | `fn_801CCAAC.cpp` .. `PanelCda40.cpp` (6 units) | Same inline-export ordering blocker as clCSSceneAttract, see "clFlowGpPlease (blocked)". (n3, 2026-12-01) |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
-| clEnemyThinkBox{Interface,VScli,VSsvr,GrandPrix} | 19 units 0x801E93AC..0x801EC404 (`AI_CalcVSTargetSpeed.c` .. `ThinkBoxCreate.cpp`, `fn_801EC3DC.c` = its static initializer) | One TU by the data (`autodata/data_804E4B68.c`, `.sdata` 0x806CFFB8..) and the `.ctors` entry at its end. ~1650 lines of mixed C/C++ with mixed flags (`-proc 750` on two units, `-inline auto,deferred` on `fn_801EB708.c`); settle one flag set first. (n3, 2026-12-01) |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` (0x801EC5A4..0x801F0C80, ~30 units, kart physics) | Slots spread over the whole range; too big for one step. (n3, 2026-12-01) |
 | clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
 | clFlowCard, what was tried (+ nsMenuUtil::clStringNode = TextNode) | `fn_801BA9A0.cpp` (Draw, GC/1.3.2 but trivially movable), `fn_801BAA88.cpp` (GC/2.6 deferred, MSL `vector`) | Tried 2026-12-01 (lane 3): compiling `fn_801BAA88.cpp` with `-RTTI on -rostr` gives the right base list + clFlowCard vtable and four jump tables (sizes 0x20,0x24,0x24,0x2C; the target has 0x24,0x20,0x24,0x2C), but also local base lists and RTTI records for std::exception / logic_error / length_error / out_of_range from the MSL `vector` instantiation, which the target does not have here (8049A9B0+0x2C is directly the TextNode base list; .sdata 0x806CFD90.. holds only 4 RTTI records). Our cw25 MSL headers define those exception classes inline; the original's apparently did not. The exception locals might be dead-stripped at link once the weak vtables dedupe (untested). A second mismatch: the target emits the jump tables in the order fn_801C02C4, fn_801BBAF0, fn_801BD038, fn_801C0C30, while deferred generation gives address order (BBAF0, BD038, C02C4, C0C30); the jump tables (0x8049A948..0x8049A9DC) are now in the dtk auto unit `auto_07_8049A948_data`. Settle both first; the TU also owns `.rodata` 0x80399870..0x8039A5A0 (now `autodata/rodata_80399870.c`). (n3, 2026-12-01) |
