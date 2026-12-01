@@ -2069,6 +2069,53 @@ RTTI records, the three names, and the weak `VHolder<EnemyRunPath>` dtor.
   through `char *` and private structs; turning them into members is the
   next step (port-neutral).
 
+### nsCarBodyDamage: 20 units merged into CarBodyDamage.cpp (lane 2, landed 2026-12-01)
+
+`game/CarBodyDamage.cpp` replaces `ItemEffect_BossGrab.cpp` ..
+`ItemEffectTicks.cpp` (0x80052FB0..0x80056150: the ItemEffect*_Init /
+_Dtor / _TryArm units, `ExplosionTumble_Init.cpp`, `ItemEffect_TornadoLift.cpp`,
+`ItemEffectImpact_TryArmInit.cpp`, `KartItemSubObject_Ctor/Dtor.cpp`,
+`ItemEffectTicks.cpp`). Real classes: `nsCarBodyDamage::clDamageAction`
+(pure Init/Tick, virtual dtor; its table has zero slots) and the five
+actions clDamage (impact), clTornadoDamage, clFlyDamage, clSlipDamage,
+clTractorBeamDamage, owned by `C7ItemOwners` through `C7Owner<T>`. The
+compiler emits all six tables, base lists, RTTI records and names.
+
+- **TU bounds.** The block's `.rodata` is the Ticks initializer templates
+  (802EDB20..) then the six names (..802EDC30); `.data` 803F76B8..803F776C
+  is only class data; `.sdata` 806CEE20..806CEE50 the six records. The
+  zero 0x14 bytes after clDamage's table and everything from 802EDC30 /
+  803F776C on belong to the next TUs (autodata carved). The
+  `ItemStateGuard_*` units at 0x80052F20 are not part of it (the
+  `auto_ONKARTHIT_block` side: clCarObject / clCollPlayer, see below).
+- **GC/2.0**: every unit matches as C++ under GC/2.0 with `-inline
+  deferred` (2.5..2.7 break BossGrab, ExplosionTumble_Init and
+  TryArmInit; 1.3.2 breaks BossGrab, TornadoLift and Damp_TryArm). No
+  `-use_lmw_stmw`.
+- **Reverse source order.** The five derived dtors are out of line and
+  defined between the C7ItemOwners ctor and dtor (implicit ones land
+  elsewhere: clTractorBeamDamage's came out first in the TU).
+  `clFlyDamage::Snap` (inline, two `Vec3f` aggregate locals) must be
+  defined after the tornado functions: its initializer templates follow
+  theirs in `.rodata`.
+- FAKEMATCH (`tools/text_order.json`): the weak `C7Owner<T>` dtors of the
+  damage, tornado, fly and slip owners are generated right after the
+  C7ItemOwners ctor (their extab entries are there in the target too) but
+  sit behind the Tick functions in the target text (the documented MWCC
+  pattern, docs/notes/msl_cpp.md "Open"). The spin owner's dtor is
+  generated too, never referenced, and dead-stripped.
+- FAKEMATCH (`tools/data_order.json`): the class data come out as clDamage,
+  Tornado, Fly, Slip, Tractor (names with clDamageAction second, records
+  with clDamageAction first); the target has the derived classes in the
+  opposite order and, in `.data`, clDamageAction's table between Tornado
+  and clDamage. Same stack-order effect as clIntCounter.
+- `autodata/data_803F776C.c` (the zero tail + KartItem_FlushRender's image
+  descriptor) starts on a 4-byte boundary: added to `DATA_ALIGN4_TUS`.
+- Still views: the Init bodies read the object through their old C
+  structs (cast of `this`); the arming helpers (BossGrab, the TryArm
+  functions, ExplosionTumble_Init, TornadoLift, TryArmInit) keep their own
+  views of the action objects. One layout per action is the next step.
+
 ### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
 
 **Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer fn_801232E0 compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
@@ -2220,12 +2267,26 @@ is in the game's own error strings ("game/ranklog.cpp Line.719").
   0x80052FB0..0x80055F10): the units need GC/1.3.2, 2.0 and 2.6 between
   them and no single compiler builds all of them (TornadoLift and BossGrab
   differ under 1.3.2; TryArmInit, ExplosionTumble_Init and Ticks under 2.6),
-  so they cannot become one class unit yet.
+  so they cannot become one class unit yet. **Landed later the same day**: all of them build as C++ under GC/2.0
+  with `-inline deferred`, see "nsCarBodyDamage: 20 units merged into
+  CarBodyDamage.cpp".
 - **clCGame**: landed later by lane 3 in `MiniGameBase.cpp` (no ZoneList change).
 - **clSceneInterface** (`lbl_803FE0C8`): a weak copy whose owning unit is not
   clear (the DrawNamCamImage / GXChannel area).
 - **clCarObject / clCollPlayer**: inside `auto_ONKARTHIT_block`, which was
-  claimed.
+  claimed. Looked at again 2026-12-01 18:xx (lane 2, claim gone): the block's
+  `.rodata` (802EBA18..802EDB20) holds the names clCarObject,
+  clItemBoxResponder, teSingleton<clCollPlayer>, clCollPlayer and the MSL
+  `vector` strings and std::exception names, so these classes are its own;
+  the nsCarBodyDamage names come after (802EDB68..), i.e. the ItemEffect*
+  TU. Its `.data` is the `short` table at 803F75D0, clCarObject's base list
+  + table, the block's jump tables (803F7640), then teSingleton<clCollPlayer>
+  and clCollPlayer (803F7690..803F76B8): the deferred shape, so the whole
+  7700-line hybrid C/C++ block would have to be written last-first. But only
+  76 of its 200 functions have an extabindex entry while dozens of
+  non-leaf functions have none (`#pragma exceptions off` today), which one
+  C++ TU with `-Cpp_exceptions on` does not give: the block is probably
+  several original TUs. Settle its TU boundaries first.
 
 ### Tried and left: clTestMode (2026-12-01)
 

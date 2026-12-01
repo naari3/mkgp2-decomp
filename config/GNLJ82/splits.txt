@@ -1046,7 +1046,7 @@ game/CourseEnvironment.cpp:
 	.sdata      start:0x806CEDF0 end:0x806CEDF8
 
 game/autodata/sdata_806CEDF8.c:
-	.sdata      start:0x806CEDF8 end:0x806CEE58
+	.sdata      start:0x806CEDF8 end:0x806CEE20
 
 game/autodata/rodata_802EB4E0.c:
 	.rodata     start:0x802EB4E0 end:0x802EBA14
@@ -1161,7 +1161,7 @@ game/auto_ONKARTHIT_block.c:
 	.data       start:0x803F7640 end:0x803F7690
 
 game/autodata/data_803F7690.c:
-	.data       start:0x803F7690 end:0x803F7798
+	.data       start:0x803F7690 end:0x803F76B8
 
 game/ItemStateGuard_PruneIfDeadAndReport.cpp:
 	extab       start:0x8000718C end:0x80007194
@@ -1171,105 +1171,22 @@ game/ItemStateGuard_PruneIfDeadAndReport.cpp:
 game/ItemStateGuard_IsActive.c:
 	.text       start:0x80052F9C end:0x80052FB0
 
-game/ItemEffect_BossGrab.cpp:
-	extab       start:0x80007194 end:0x8000719C
-	extabindex  start:0x80020588 end:0x80020594
-	.text       start:0x80052FB0 end:0x80053168
+game/CarBodyDamage.cpp:
+	extab       start:0x80007194 end:0x8000754C
+	extabindex  start:0x80020588 end:0x800206E4
+	.text       start:0x80052FB0 end:0x80056150
+	.rodata     start:0x802EDB20 end:0x802EDC30
+	.data       start:0x803F76B8 end:0x803F776C
+	.sdata      start:0x806CEE20 end:0x806CEE50
 
-game/ItemState_InitKeyframeBufferAndArm.c:
-	extab       start:0x8000719C end:0x800071A4
-	extabindex  start:0x80020594 end:0x800205A0
-	.text       start:0x80053168 end:0x80053290
+game/autodata/sdata_806CEE50.c:
+	.sdata      start:0x806CEE50 end:0x806CEE58
 
-game/ItemStateSlotC_TryArm.c:
-	extab       start:0x800071A4 end:0x800071AC
-	extabindex  start:0x800205A0 end:0x800205AC
-	.text       start:0x80053290 end:0x800532D4
+game/autodata/data_803F776C.c:
+	.data       start:0x803F776C end:0x803F7798
 
-game/ExplosionTumble_Init.cpp:
-	extab       start:0x800071AC end:0x800071DC
-	extabindex  start:0x800205AC end:0x800205B8
-	.text       start:0x800532D4 end:0x8005399C
-
-game/ItemEffectJump_Init.c:
-	extab       start:0x800071DC end:0x800071E4
-	extabindex  start:0x800205B8 end:0x800205C4
-	.text       start:0x8005399C end:0x80053AE0
-
-game/ItemEffect_TornadoLift.cpp:
-	extab       start:0x800071E4 end:0x800071EC
-	extabindex  start:0x800205C4 end:0x800205D0
-	.text       start:0x80053AE0 end:0x80053C70
-
-game/ItemEffectQuake_Init.c:
-	extab       start:0x800071EC end:0x800071F4
-	extabindex  start:0x800205D0 end:0x800205DC
-	.text       start:0x80053C70 end:0x80053D80
-
-game/ItemEffectDamp_TryArm.cpp:
-	extab       start:0x800071F4 end:0x800071FC
-	extabindex  start:0x800205DC end:0x800205E8
-	.text       start:0x80053D80 end:0x80053E68
-
-game/ItemEffectDamp_Init.c:
-	.text       start:0x80053E68 end:0x80053E8C
-
-game/ItemEffectImpact_TryArm.c:
-	extab       start:0x800071FC end:0x80007204
-	extabindex  start:0x800205E8 end:0x800205F4
-	.text       start:0x80053E8C end:0x80053ED0
-
-game/ItemEffectImpact_TryArmInit.cpp:
-	extab       start:0x80007204 end:0x80007234
-	extabindex  start:0x800205F4 end:0x80020600
-	.text       start:0x80053ED0 end:0x8005453C
-
-game/ItemEffectImpact_Init.c:
-	.text       start:0x8005453C end:0x80054660
-
-game/KartItemSubObject_Dtor.cpp:
-	extab       start:0x80007234 end:0x800072DC
-	extabindex  start:0x80020600 end:0x8002060C
-	.text       start:0x80054660 end:0x800547D8
-
-game/ItemEffectImpact_Dtor.c:
-	extab       start:0x800072DC end:0x800072E4
-	extabindex  start:0x8002060C end:0x80020618
-	.text       start:0x800547D8 end:0x80054834
-
-game/ItemEffectQuake_Dtor.c:
-	extab       start:0x800072E4 end:0x800072EC
-	extabindex  start:0x80020618 end:0x80020624
-	.text       start:0x80054834 end:0x80054890
-
-game/ItemEffectJump_Dtor.c:
-	extab       start:0x800072EC end:0x800072F4
-	extabindex  start:0x80020624 end:0x80020630
-	.text       start:0x80054890 end:0x800548EC
-
-game/ItemEffectDamp_Dtor.c:
-	extab       start:0x800072F4 end:0x800072FC
-	extabindex  start:0x80020630 end:0x8002063C
-	.text       start:0x800548EC end:0x80054948
-
-game/ItemEffectSpin_Dtor.c:
-	extab       start:0x800072FC end:0x80007304
-	extabindex  start:0x8002063C end:0x80020648
-	.text       start:0x80054948 end:0x800549A4
-
-game/KartItemSubObject_Ctor.cpp:
-	extab       start:0x80007304 end:0x8000745C
-	extabindex  start:0x80020648 end:0x80020654
-	.text       start:0x800549A4 end:0x80054B2C
-
-game/ItemEffectTicks.cpp:
-	extab       start:0x8000745C end:0x8000754C
-	extabindex  start:0x80020654 end:0x800206E4
-	.text       start:0x80054B2C end:0x80056150
-	.rodata     start:0x802EDB20 end:0x802EDB68
-
-game/autodata/rodata_802EDB68.c:
-	.rodata     start:0x802EDB68 end:0x802EDC6C
+game/autodata/rodata_802EDC30.c:
+	.rodata     start:0x802EDC30 end:0x802EDC6C
 
 game/KartEffectFadeTransit_Tick.c:
 	extab       start:0x8000754C end:0x80007554

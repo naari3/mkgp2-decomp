@@ -1,4 +1,35 @@
 {
+  "src/game/CarBodyDamage.cpp": {
+    ".data": [
+      "data_803F7690_data_803F76B8",
+      "C7Spin_vtable_803F76C4",
+      "data_803F7690_data_803F76D8",
+      "C7Damp_vtable_803F76E4",
+      "data_803F7690_data_803F76F8",
+      "C7Jump_vtable_803F7704",
+      "data_803F7690_data_803F7718",
+      "C7Quake_vtable_803F7724",
+      "KartItemSubObject_vtable_803F7738",
+      "data_803F7690_data_803F774C",
+      "C7Impact_vtable_803F7758"
+    ],
+    ".rodata": [
+      "lbl_802EDB68",
+      "lbl_802EDB90",
+      "lbl_802EDBB0",
+      "lbl_802EDBD0",
+      "lbl_802EDBF0",
+      "lbl_802EDC14"
+    ],
+    ".sdata": [
+      "lbl_806CEE20",
+      "data_803F7690_data_806CEE28",
+      "data_803F7690_data_806CEE30",
+      "data_803F7690_data_806CEE38",
+      "data_803F7690_data_806CEE40",
+      "data_803F7690_data_806CEE48"
+    ]
+  },
   "src/game/fn_801F0CBC.cpp": {
     ".data": [
       "data_804E5248_data_804E5248",

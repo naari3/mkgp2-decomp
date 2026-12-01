@@ -15,17 +15,6 @@ template<class T> struct C7Owner {
     C7Owner(T* value):p(value) {}
     ~C7Owner() throw() { delete p; }
 };
-struct C7ItemOwners {
-    void* kart;
-    C7Owner<C7Effect<0> > impact;
-    C7Owner<C7Effect<1> > quake;
-    C7Owner<C7Effect<2> > jump;
-    C7Owner<C7Effect<3> > damp;
-    C7Owner<C7Effect<4> > spin;
-    int state;
-    C7ItemOwners(void*);
-    ~C7ItemOwners();
-};
 struct C7SpeedOwners {
     char state[0x20];
     C7Owner<C7Effect<5> > first;
