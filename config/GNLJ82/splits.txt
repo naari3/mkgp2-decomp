@@ -7519,13 +7519,10 @@ game/objview/clSea.cpp:
 	.sdata2     start:0x806D94C0 end:0x806D94F0
 
 game/autodata/sdata2_806D94F0.c:
-	.sdata2     start:0x806D94F0 end:0x806D9ED8
+	.sdata2     start:0x806D94F0 end:0x806D9550
 
 game/autodata/sdata_806CFCA0.c:
 	.sdata      start:0x806CFCA0 end:0x806CFCAC
-
-game/autodata/sdata_806CFCB0.c:
-	.sdata      start:0x806CFCB0 end:0x806CFCC0
 
 game/objtable/fn_8019032C.c:
 	extab       start:0x80012144 end:0x8001214C
@@ -7592,9 +7589,6 @@ game/clsound/fn_801913B0.c:
 	extabindex  start:0x800270F8 end:0x800271A0
 	.text       start:0x801913B0 end:0x801933D0
 	.data       start:0x80495F20 end:0x80495F48
-
-game/autodata/data_80495F48.c:
-	.data       start:0x80495F48 end:0x80495F6C
 
 game/clsound/fn_801933D0.c:
 	extab       start:0x800122C4 end:0x800122CC
@@ -7719,55 +7713,17 @@ game/clstream/fn_801952EC.c:
 	extabindex  start:0x8002726C end:0x80027278
 	.text       start:0x801952EC end:0x801954F4
 
-game/objview/fn_801954F4.c:
-	extab       start:0x80012354 end:0x8001235C
-	extabindex  start:0x80027278 end:0x80027284
-	.text       start:0x801954F4 end:0x8019561C
+game/objview/clWater.cpp:
+	extab       start:0x80012354 end:0x800123E8
+	extabindex  start:0x80027278 end:0x800272E4
+	.text       start:0x801954F4 end:0x80196028
+	.rodata     start:0x8037D220 end:0x8037D884
+	.data       start:0x80495F48 end:0x80495F98
+	.sdata      start:0x806CFCB0 end:0x806CFCC0
+	.sdata2     start:0x806D9550 end:0x806D9560
 
-game/objview/fn_8019561C.c:
-	extab       start:0x8001235C end:0x80012364
-	extabindex  start:0x80027284 end:0x80027290
-	.text       start:0x8019561C end:0x8019571C
-
-game/objview/fn_8019571C.c:
-	extab       start:0x80012364 end:0x8001236C
-	extabindex  start:0x80027290 end:0x8002729C
-	.text       start:0x8019571C end:0x801957AC
-
-game/objview/fn_801957AC.cpp:
-	extab       start:0x8001236C end:0x80012374
-	extabindex  start:0x8002729C end:0x800272A8
-	.text       start:0x801957AC end:0x80195A7C
-
-game/objview/fn_80195A7C.cpp:
-	extab       start:0x80012374 end:0x8001237C
-	extabindex  start:0x800272A8 end:0x800272B4
-	.text       start:0x80195A7C end:0x80195B94
-
-game/objview/MapWaterEffect_Init.c:
-	extab       start:0x8001237C end:0x800123B0
-	extabindex  start:0x800272B4 end:0x800272C0
-	.text       start:0x80195B94 end:0x80195CD4
-	.rodata     start:0x8037D220 end:0x8037D61C
-	.data       start:0x80495F6C end:0x80495F98
-
-game/autodata/rodata_8037D61C.c:
-	.rodata     start:0x8037D61C end:0x8037D884
-
-game/objview/fn_80195CD4.c:
-	extab       start:0x800123B0 end:0x800123B8
-	extabindex  start:0x800272C0 end:0x800272CC
-	.text       start:0x80195CD4 end:0x80195DA8
-
-game/objview/fn_80195DA8.cpp:
-	extab       start:0x800123B8 end:0x800123E0
-	extabindex  start:0x800272CC end:0x800272D8
-	.text       start:0x80195DA8 end:0x80195F54
-
-game/objview/fn_80195F54.c:
-	extab       start:0x800123E0 end:0x800123E8
-	extabindex  start:0x800272D8 end:0x800272E4
-	.text       start:0x80195F54 end:0x80196028
+game/autodata/sdata2_806D9560.c:
+	.sdata2     start:0x806D9560 end:0x806D9ED8
 
 game/objview/fn_80196028.cpp:
 	extab       start:0x800123E8 end:0x800124B0

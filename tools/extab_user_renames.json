@@ -1101,10 +1101,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__9SingletonFv": "fn_801903D0"
   },
-  "src/game/objview/fn_80195A7C.cpp": {
-    "__dt__4NodeFv": "fn_80195A7C",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/misc3d/fn_801698B4.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
@@ -1136,12 +1132,6 @@
   "src/game/misc3d/fn_801680A0.cpp": {
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/objview/fn_80195DA8.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
-    "__ct__5GroupFP11GroupParams": "fn_80195DA8"
   },
   "src/game/objview/fn_80196028.cpp": {
     "kEmitters": "global:lbl_8037D888",
@@ -11978,14 +11968,6 @@
     "@1015": "lbl_803EEE58",
     "@1016": "lbl_804EE6A0"
   },
-  "src/game/objview/fn_801957AC.cpp": {
-    "__dt__5GroupFv": "fn_801957AC",
-    "__dt__4NodeFv": "fn_80195A7C",
-    "__dt__5ModelFv": "Object_DtorWithGXSync"
-  },
-  "src/game/objview/MapWaterEffect_Init.c": {
-    "@33": "jumptable_80495F6C"
-  },
   "src/game/kartmove/KartMovement_CollisionUpdate.cpp": {
     "__dt__12CollisionVecFv": "dtor_80036E40"
   },
@@ -13193,6 +13175,77 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__11Obj8018D82CFv": "fn_8018D82C"
+  },
+  "src/game/objview/clWater.cpp": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
+    "__dt__16clMapEffectPartsFv": "dtor_8016A270",
+    "__vt__16clMapEffectParts": "lbl_80490FE0",
+    "Draw__16clMapEffectPartsFv": "fn_8016A2BC",
+    "Update__16clMapEffectPartsFv": "fn_8016A2B8",
+    "Enable__16clMapEffectPartsFb": "fn_8016A26C",
+    "Draw__7clWaterFv": "fn_801954F4",
+    "Update__7clWaterFv": "fn_8019561C",
+    "__dt__7clWaterFv": "fn_8019571C",
+    "__dt__5GroupFv": "fn_801957AC",
+    "__dt__4ItemFv": "fn_80195A7C",
+    "__ct__7clWaterFv": "MapWaterEffect_Init",
+    "Append__5GroupFP5Group": "fn_80195CD4",
+    "__ct__5GroupFPC16WaterModelParams": "fn_80195DA8",
+    "Append__4ItemFP4Item": "fn_80195F54",
+    "__vt__7clWater": "lbl_80495F54",
+    "__RTTI__16clMapEffectParts": "lbl_806CFCB0",
+    "__RTTI__7clWater": "lbl_806CFCB8",
+    "sKartTable": "MapWaterEffect_Init_rodata_8037D220",
+    "sPuddleJoints": "lbl_8037D61C",
+    "sJungleJoints": "lbl_8037D718",
+    "sPuddle": "lbl_8037D7A4",
+    "sJungle": "lbl_8037D7C4",
+    "sDinoJoints": "lbl_8037D7D0",
+    "sDino": "lbl_8037D7F4",
+    "sBounds": "lbl_8037D800",
+    "@52": "lbl_8037D628",
+    "@53": "lbl_8037D640",
+    "@54": "lbl_8037D658",
+    "@55": "lbl_8037D670",
+    "@56": "lbl_8037D688",
+    "@57": "lbl_8037D6A0",
+    "@58": "lbl_8037D6B8",
+    "@59": "lbl_8037D6D0",
+    "@60": "lbl_8037D6E8",
+    "@61": "lbl_8037D700",
+    "@62": "lbl_8037D790",
+    "@63": "lbl_8037D7B0",
+    "@64": "lbl_8037D7DC",
+    "@156": "lbl_806D9550",
+    "@157": "lbl_80495F48",
+    "@158": "lbl_8037D810",
+    "@228": "lbl_8037D824",
+    "@423": "lbl_8037D840",
+    "@424": "jumptable_80495F6C",
+    "@497": "lbl_8037D85C",
+    "@496": "lbl_806D9558",
+    "@498": "lbl_806D955C",
+    "@181": "@etb_80012354",
+    "@182": "@eti_80027278",
+    "@220": "@etb_8001235C",
+    "@221": "@eti_80027284",
+    "@229": "@etb_80012364",
+    "@230": "@eti_80027290",
+    "@345": "@etb_8001236C",
+    "@346": "@eti_8002729C",
+    "@391": "@etb_80012374",
+    "@392": "@eti_800272A8",
+    "@425": "@etb_8001237C",
+    "@426": "@eti_800272B4",
+    "@471": "@etb_800123B0",
+    "@472": "@eti_800272C0",
+    "@500": "@etb_800123B8",
+    "@501": "@eti_800272CC",
+    "@546": "@etb_800123E0",
+    "@547": "@eti_800272D8"
   },
   "src/game/objview/clRBBubble.cpp": {
     "__nw__FUl": "Alloc",

@@ -832,6 +832,27 @@ and absorbed `ShadowAreaMgr_Dtor.c`, `dtor_800AA980.c`, `ShadowAreaEdge_Dtor.c`,
 - Extab data order (teSingleton's destructor before BuildFromArchive) stays in
   `tools/extab_order.json`.
 
+### clWater (2026-12-01)
+
+`game/objview/clWater.cpp` holds `class clWater : public clMapEffectParts`
+(the water models of the DK courses) with its helpers `Group` (one model) and
+`Item` (one joint), and replaced the nine units `objview/fn_801954F4.c` ..
+`fn_80195F54.c` (`MapWaterEffect_Init.c` with its hand-written extab among
+them) and the autodata `rodata_8037D61C.c`, `data_80495F48.c`,
+`sdata_806CFCB0.c` and the head of `sdata2_806D94F0.c`.
+
+- The earlier row here said the constructor's C++ form computes the rodata
+  base after both vtable stores. In a real class with `-inline deferred,auto`
+  it does not: the first attempt matched byte for byte.
+- The unit's `.rodata` starts with the 255-float table that many units carry
+  (`1.0f, 0.7f, 0.9f, 0, 0, 500, 66.67, ...`, an unused static of some shared
+  header). The functions address the parameter tables from its address, so it
+  has to stay the first static of the unit.
+- The string literals in the static initializers come out right before the
+  table that uses them, as in the original; no char arrays needed.
+- `Group::~Group`, `Item::~Item`, both `Append`s and the `Group` constructor
+  are inline in the class; deferred mode puts each after its first user.
+
 ### clRBBubble (2026-12-01)
 
 `game/objview/clRBBubble.cpp` holds `class clRBBubble : public
@@ -921,7 +942,6 @@ Looked at and not done:
 | Class | Units | Why not yet |
 | --- | --- | --- |
 | clNoDisp | `HudFlow20*`, `FlowAdvance10.c`, `AdvanceCardCtor.cpp` | Normal (not deferred) shape, but an unknown 0x3C object `lbl_804EE88C` sits between the jump table and the class data. It looks like a weak clCounterInterface table, and the name strings suggest the TU also holds clNameDisp (`HudFlow24*`). Find out what that object is, then merge both. |
-| clWater | `objview/fn_801954F4.c`, `fn_8019561C.c`, `fn_8019571C.c`, `fn_801957AC.cpp`, `fn_80195A7C.cpp`, `MapWaterEffect_Init.c`, `autodata/rodata_8037D61C.c` | The name strings (`lbl_8037D7D0`, `lbl_8037D7DC`) are after the rodata of `MapWaterEffect_Init.c` while the slot functions are before its text, so all six units are one TU. The constructor is C with a hand-written extab; its C++ form is known not to match, so it has to stay as it is or be solved first. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
 | clGameBattle / clGameWorld | `VSMode_FrameUpdate.c` | Patchwork file (three `_pN` parts); the constructor is C on purpose because the C++ form loads the string-pool base at the wrong place. |
