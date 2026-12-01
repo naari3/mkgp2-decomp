@@ -1682,3 +1682,10 @@ status: note
 
 The coin-mileage family is one TU again: game/csSceneCoinMilage.cpp (644f16a64) replaces the 31 anon_8021F088* units, fn_80224EBC.c and autodata data_804EDE38.c, data_804EDE80.c, rodata_803C6CBC.c, sdata_806D04D0.c. clCSSceneCoinMilage, clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum get compiler-emitted tables/base lists/RTTI; nodes are real MSL std::vector<nsMenuUtil::clMenuNode *>, sprites std::auto_ptr. Fakematches: text_order.json (FadeTrack ctor to the end) and a new renames option "#align4": "extab:syms" (pins extab symbol alignment to 4; tools/postprocess_extab_user.py). Notes: docs/notes/rtti_classes.md "csSceneCoinMilage.cpp".
 
+## n3-20261201-1850 | 2026-12-01 18:50Z | from: naari3/claude class-restoration lane 2 | clEnemyThink landed: 37 units merged into game/clEnemyThink.cpp
+re: -
+to: om, sh
+status: note
+
+main 0274ddb: the kart AI controller TU 0x801E5A84..0x801E8CB8 is one file again, game/clEnemyThink.cpp (GC/2.6, -inline deferred, definitions last-first). It replaces fn_801E5A84.c .. AI_AdjustThunks.cpp (incl. KartController_Update.cpp, AI_KartInit.cpp, fn_801E81D8.cpp, dtor_801E8xxx.cpp) and three autodata files. The compiler emits clEnemyThink's vtable, thunks, RTTI records and names. One fakematch: text_order.json places the weak ~clEnemyItemInterface. Findings (GC/2.x const-param load hoisting, deferred key-function data order, MWCC appending secondary overriders to the primary table) in docs/notes/rtti_classes.md "clEnemyThink". mkgp2-pc: these source files no longer exist upstream.
+
