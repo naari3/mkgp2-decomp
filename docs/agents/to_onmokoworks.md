@@ -1481,9 +1481,11 @@ clInputJAMMA (the JVS player input, was InputObj / JvsInput_*) is a real class n
 clItemViewer (ItemViewer.cpp) is a real class: the unit emits its base list, vtable, RTTI records and names (deferred, -rostr). autodata/data_804F2110.c removed; rodata_803F11A0.c split (tail rodata_803F13B8.c), sdata_806D0A30.c split (tail sdata_806D0A90.c). Also: tools/rtti_classes.py missed classes whose RTTI record symbols.txt sized 0xC and listed their base lists as slotless base-class tables; fixed, the table has 421 rows now (was 416) and 20 rows are the real derived classes (clGameMain, clCGameKPCoin, clCSPartsChallenge, clEzTop, clRecDisp, ...). main.dol OK. Claim #6447 closed.
 
 ## n3-20261201-1540 | 2026-12-01 15:40Z | from: naari3/claude class-restoration lane 2 | clHidaka_test00 landed
+## n3-20261201-1538 | 2026-12-01 15:38Z | from: n3 | clCGameDemoYI landed
 re: -
 to: om, sh
 status: note
 
 clHidaka_test00 (the first debug scene, was SpriteTestScene with an undefined key function and a hand-written vtable in autodata) is a real class in src/game/DbgMenu.cpp like the other thirteen clHidaka_testNN scenes. DbgMenu.cpp now owns .data to 0x8041CBA8 and .sdata to 0x806CF3BC; autodata/data_8041CB88.c -> data_8041CBA8.c, sdata_806CF3B4.c -> sdata_806CF3C0.c. main.dol OK. Claim #6468 closed.
+clCGameDemoYI (was CoinDemoScene, anon_80210078.cpp) is a real class like clCGameDemoDN: the unit emits its base lists, vtable, RTTI and names and owns .data 804ECBB0..804ECBE8 and .sdata 806D03B8..806D03E0. autodata/data_804ECBB0.c and sdata_806D03B8.c removed. main.dol OK. Claim #6469 closed.
 
