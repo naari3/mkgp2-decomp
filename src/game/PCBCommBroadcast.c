@@ -1,10 +1,5 @@
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
-/* Complete NonMatching reconstruction: 89.06464% in the bounded
- * signed-bitfield retry. Typed wire overlays preserve all writes and the
- * signed ring remainder.
- * Only observed layouts are modeled; no storage or complete runtime class is
- * owned. Original object remains the linked fallback. */
 struct BroadcastInput {
     virtual ~BroadcastInput();
     virtual void Update();
@@ -18,29 +13,12 @@ struct BroadcastInput {
 };
 struct HeaderByte {
     BITFIELDS5(unsigned char active:1, unsigned char role:3, unsigned char host:1, unsigned char flag2:1, unsigned char low:2)
-    void SetActive(unsigned char value) { active = value; }
-    void SetRole(int value) { role = value; }
-    void SetHost(unsigned char value) { host = value; }
-    void SetFlag2(unsigned char value) { flag2 = value; }
 };
 struct StateByte {
-    BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, signed char flag5:1, unsigned char unused4:1, unsigned char active:1, unsigned char scratch:1, unsigned char scratchNext:1, unsigned char flag0:1)
-    void SetActive(unsigned char value) { active = value; }
-    void SetFlag5(unsigned char value) { flag5 = value; }
-    void SetRaceEnded(unsigned char value) { raceEnded = value; }
-    void SetScratch(unsigned char value) { scratch = value; }
-    void SetScratchNext(unsigned char value) { scratchNext = value; }
-    void SetFlag0(unsigned char value) { flag0 = value; }
+    BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, unsigned char flag5:1, unsigned char unused4:1, unsigned char active:1, unsigned char scratch:1, unsigned char scratchNext:1, unsigned char flag0:1)
 };
 struct StatusByte {
     BITFIELDS8(unsigned char flag7:1, unsigned char card:1, unsigned char confirmed:1, unsigned char display:1, unsigned char unused3:1, unsigned char flag2:1, unsigned char host:1, unsigned char displayLow:1)
-    void SetFlag7(unsigned char value) { flag7 = value; }
-    void SetCard(unsigned char value) { card = value; }
-    void SetConfirmed(unsigned char value) { confirmed = value; }
-    void SetDisplay(unsigned char value) { display = value; }
-    void SetFlag2(unsigned char value) { flag2 = value; }
-    void SetHost(unsigned char value) { host = value; }
-    void SetDisplayLow(unsigned char value) { displayLow = value; }
 };
 union BroadcastHeader {
     struct { HeaderByte first; unsigned char second; StateByte state; StatusByte status; } bytes;
@@ -109,29 +87,29 @@ void PCBComm_BuildBroadcastSlot(void)
 {
     BroadcastSlot* slot = &PCBComm_BuildBroadcastSlot_bss_805A60C4;
     BroadcastInput* input = InputMgr_GetPlayer(GetInputManager(), 0);
-    unsigned char card = 1;
-    unsigned char confirmed = 1;
+    int card = 1;
+    int confirmed = 1;
     if (g_playerData.card == 0) card = 0;
     if (!GetVBlankFlag() || VBlankValue_Get() == 1) confirmed = 0;
     if (g_confirmFlag == 0) confirmed = 0;
-    slot->header.bytes.first.SetActive(1);
-    slot->header.bytes.first.SetRole(g_localPcbRole);
-    slot->header.bytes.first.SetHost(g_isCommHost);
-    slot->header.bytes.first.SetFlag2(PCBComm_BuildBroadcastSlot_bss_806D12A0);
-    slot->header.bytes.state.SetActive(1);
-    slot->header.bytes.state.SetFlag5(lbl_806D129C);
+    slot->header.bytes.first.active = 1;
+    slot->header.bytes.first.role = g_localPcbRole;
+    slot->header.bytes.first.host = g_isCommHost;
+    slot->header.bytes.first.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12A0;
+    slot->header.bytes.state.active = 1;
+    slot->header.bytes.state.flag5 = lbl_806D129C;
     PCB_HDR_SET_SCENE(slot->header, g_currentSceneState);
-    slot->header.bytes.status.SetFlag7(lbl_806D12AD);
-    slot->header.bytes.status.SetCard(card);
-    slot->header.bytes.status.SetConfirmed(confirmed);
-    slot->header.bytes.status.SetDisplay(lbl_80598A60[0x23]);
-    slot->header.bytes.state.SetRaceEnded(g_raceEnded);
-    slot->header.bytes.state.SetScratch(lbl_806D11A4);
-    slot->header.bytes.state.SetScratchNext(lbl_806D11A8);
-    slot->header.bytes.state.SetFlag0(lbl_806D12AE);
-    slot->header.bytes.status.SetFlag2(PCBComm_BuildBroadcastSlot_bss_806D12C4);
-    slot->header.bytes.status.SetHost(g_isPcbHost);
-    slot->header.bytes.status.SetDisplayLow(lbl_80598A60[0x29]);
+    slot->header.bytes.state.raceEnded = g_raceEnded;
+    slot->header.bytes.state.scratch = lbl_806D11A4;
+    slot->header.bytes.state.scratchNext = lbl_806D11A8;
+    slot->header.bytes.state.flag0 = lbl_806D12AE;
+    slot->header.bytes.status.flag7 = lbl_806D12AD;
+    slot->header.bytes.status.card = card;
+    slot->header.bytes.status.confirmed = confirmed;
+    slot->header.bytes.status.display = lbl_80598A60[0x23];
+    slot->header.bytes.status.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12C4;
+    slot->header.bytes.status.host = g_isPcbHost;
+    slot->header.bytes.status.displayLow = lbl_80598A60[0x29];
     slot->display.buffer = GetDisplayBufferIndex();
     slot->display.character = (unsigned char)g_characterId;
     slot->round.round = lbl_806CF12C;
