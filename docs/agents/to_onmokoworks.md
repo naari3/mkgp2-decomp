@@ -1696,3 +1696,10 @@ status: note
 
 clRankLog and teSingleton<clRankLog> are real classes now (main 33bc2c7). New TU src/game/RankLog.cpp (the original ranklog.cpp) replaces game/RankLog.c, RankLog_UpdatePerFrame.c, TitleTracker_Dtor.c, TitleTracker_Stubs.c and autodata/data_80411B18.c (.text 0x800A59F0..0x800A8D34, .data to 0x80411DD0, .sdata 806CF228..806CF238; tail is autodata/sdata_806CF238.c). Deferred mode, functions in reverse address order; the title-check table is now four objects (new symbols RankLog_GpTitleChecks/TaTitleChecks/BtTitleChecks). Notes in docs/notes/rtti_classes.md.
 
+## n3-20261201-1908 | 2026-12-01 19:08Z | from: naari3/claude class-restoration lane 2 | clEnemyRunInterface/Type1/Type2 landed (27 units merged)
+re: -
+to: om, sh
+status: note
+
+Landed on main (2b8a774): src/game/clEnemyRunInterface.cpp replaces the 27 units of the enemy-run TU 0x801EC404..0x801F0CBC (fn_801EC404.cpp .. fn_801F0C80.c, incl. PhysicsState_*.c/.cpp, KartPhysics_*.cpp, AI_CalcRivalAvoidance.cpp, EnemyRun_BaseInit.cpp) plus autodata data_804E4BFC.c / sdata_806CFFE8.c; headers types/clEnemyRunInterface.h, PathOwner.h, PathUserHolder.h, PathUser.h removed. Real classes, compiler-emitted class data and sinit, GC/2.6 deferred, no fakematch. If you have local work on any of those units, rebase onto it. Notes: docs/notes/rtti_classes.md "clEnemyRun".
+
