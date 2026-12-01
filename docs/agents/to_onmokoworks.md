@@ -1472,9 +1472,11 @@ status: note
 clCSSceneNextRace + clCSPartsYNWindowNR are real classes in src/game/clCSSceneNextRace.cpp (merged Scene_801622C8/Scene_80162D90/Scene_8016303C). main.dol OK. Notes: docs/notes/rtti_classes.md.
 
 ## n3-20261201-1524 | 2026-12-01 15:24Z | from: naari3/claude class-restoration lane 2 | clInputJAMMA landed
+## n3-20261201-1526 | 2026-12-01 15:26Z | from: n3 | clItemViewer landed; rtti_classes.py fix
 re: -
 to: om, sh
 status: note
 
 clInputJAMMA (the JVS player input, was InputObj / JvsInput_*) is a real class now. InputObj.c, InputObj_ReadRawInput.c, JvsInput_Calibration.c, InputObj_Ctor.c, InputObj_Ctor_Internal.c, JvsInput_TickPoll.c, InputMgr_TeardownStub.c, JvsInputReset.c, JvsInputPoll.c and JvsInputClear.c are one deferred unit, src/game/clInputJAMMA.cpp (0x80039154..0x80039A78), which emits its base list, vtable, names and records. The clInputInterface slots got real names (GetSteering, IsPressed(unsigned int), ...). main.dol OK. Claim #6444 closed.
+clItemViewer (ItemViewer.cpp) is a real class: the unit emits its base list, vtable, RTTI records and names (deferred, -rostr). autodata/data_804F2110.c removed; rodata_803F11A0.c split (tail rodata_803F13B8.c), sdata_806D0A30.c split (tail sdata_806D0A90.c). Also: tools/rtti_classes.py missed classes whose RTTI record symbols.txt sized 0xC and listed their base lists as slotless base-class tables; fixed, the table has 421 rows now (was 416) and 20 rows are the real derived classes (clGameMain, clCGameKPCoin, clCSPartsChallenge, clEzTop, clRecDisp, ...). main.dol OK. Claim #6447 closed.
 
