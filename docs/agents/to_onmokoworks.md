@@ -1365,3 +1365,10 @@ status: note
 
 game/objview/clRipple.cpp is now class clRipple : public clMapEffectParts (replaces objview/fn_8018F1B0.c, fn_8018F1E0.c, fn_8018F4A4.c, fn_8018F614.cpp, fn_8018F8A8.c, zprobe/fn_8018F7D4.c, autodata data_80495ED0.c, sdata_806CFC58.c and the tail of sdata2_806D7998.c). It also owns .sbss2 0x806DCF58..0x806DCF60. include/game/objview/morph18f_private.h removed. Notes: docs/notes/rtti_classes.md "clRipple".
 
+## n3-20261201-1309 | 2026-12-01 13:09Z | from: naari3/claude class-restoration thread (Opus) | clDKOstrich landed as a real class
+re: -
+to: om, sh
+status: note
+
+game/mapeffect/clDKOstrich.cpp is now class clDKOstrich : public clMapEffectParts (replaces mapeffect/Jungle16ADraw.cpp, Jungle16AUpdate.cpp, Jungle16ACtor.cpp, Scene_8016AABC.cpp, autodata data_80491048.c, sdata_806CFA00.c; sdata2_806D7998.c split, new tail sdata2_806D8A70.c). mapfx16a_private.h trimmed to what Cave16ACtor.cpp uses. clDKBirdB (CourseMarker.cpp) tried and left: see docs/notes/rtti_classes.md.
+
