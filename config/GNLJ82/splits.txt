@@ -194,10 +194,10 @@ game/CObj_GlobalProjPushFrame.c:
 	.sdata      start:0x806CED50 end:0x806CED58
 
 game/autodata/sdata_806CED58.c:
-	.sdata      start:0x806CED58 end:0x806CED88
+	.sdata      start:0x806CED58 end:0x806CED78
 
 game/autodata/data_803F56D0.c:
-	.data       start:0x803F56D0 end:0x803F5788
+	.data       start:0x803F56D0 end:0x803F5720
 
 game/autodata/rodata_802E9780.c:
 	.rodata     start:0x802E9780 end:0x802E98DC
@@ -519,52 +519,13 @@ game/InputMgr.c:
 	extabindex  start:0x8001FA60 end:0x8001FA78
 	.text       start:0x8003907C end:0x80039154
 
-game/InputObj.c:
-	.text       start:0x80039154 end:0x800391B4
-
-game/InputObj_ReadRawInput.c:
-	extab       start:0x80005E28 end:0x80005E30
-	extabindex  start:0x8001FA78 end:0x8001FA84
-	.text       start:0x800391B4 end:0x8003951C
-
-game/JvsInput_Calibration.c:
-	extab       start:0x80005E30 end:0x80005E48
-	extabindex  start:0x8001FA84 end:0x8001FAA8
-	.text       start:0x8003951C end:0x800395EC
-
-game/InputObj_Ctor.c:
-	extab       start:0x80005E48 end:0x80005E50
-	extabindex  start:0x8001FAA8 end:0x8001FAB4
-	.text       start:0x800395EC end:0x8003964C
-
-game/InputObj_Ctor_Internal.c:
-	extab       start:0x80005E50 end:0x80005E58
-	extabindex  start:0x8001FAB4 end:0x8001FAC0
-	.text       start:0x8003964C end:0x800396C0
-
-game/JvsInput_TickPoll.c:
-	extab       start:0x80005E58 end:0x80005E60
-	extabindex  start:0x8001FAC0 end:0x8001FACC
-	.text       start:0x800396C0 end:0x800396E0
-
-game/InputMgr_TeardownStub.c:
-	.text       start:0x800396E0 end:0x800396E4
-
-game/JvsInputReset.c:
-	extab       start:0x80005E60 end:0x80005E68
-	extabindex  start:0x8001FACC end:0x8001FAD8
-	.text       start:0x800396E4 end:0x80039780
+game/clInputJAMMA.cpp:
+	extab       start:0x80005E28 end:0x80005E78
+	extabindex  start:0x8001FA78 end:0x8001FAF0
+	.text       start:0x80039154 end:0x80039A78
 	.rodata     start:0x802E98E0 end:0x802E994C
-
-game/JvsInputPoll.c:
-	extab       start:0x80005E68 end:0x80005E70
-	extabindex  start:0x8001FAD8 end:0x8001FAE4
-	.text       start:0x80039780 end:0x80039A34
-
-game/JvsInputClear.c:
-	extab       start:0x80005E70 end:0x80005E78
-	extabindex  start:0x8001FAE4 end:0x8001FAF0
-	.text       start:0x80039A34 end:0x80039A78
+	.data       start:0x803F5720 end:0x803F5788
+	.sdata      start:0x806CED78 end:0x806CED88
 
 game/JvsInputStubs.c:
 	extab       start:0x80005E78 end:0x80005E80

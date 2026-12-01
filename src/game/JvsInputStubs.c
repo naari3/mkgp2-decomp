@@ -5,12 +5,12 @@ extern "C" const float lbl_806D2440;
 clInputInterface::clInputInterface() {}
 clInputInterface::~clInputInterface() {}
 int clInputInterface::Update() { return 0; }
-float clInputInterface::GetValue0() { return lbl_806D2440; }
+float clInputInterface::GetSteering() { return lbl_806D2440; }
 float clInputInterface::GetDefaultFloat() { return lbl_806D2440; }
-float clInputInterface::GetValue1() { return lbl_806D2440; }
-float clInputInterface::GetValue2() { return lbl_806D2440; }
-int clInputInterface::GetState0() { return 0; }
-int clInputInterface::GetState1() { return 0; }
-int clInputInterface::GetState2() { return 0; }
-int clInputInterface::GetState3() { return 0; }
-void clInputInterface::Clear() {}
+float clInputInterface::GetAccelerator() { return lbl_806D2440; }
+float clInputInterface::GetBrake() { return lbl_806D2440; }
+int clInputInterface::IsPressed(unsigned int) { return 0; }
+int clInputInterface::IsHeld(unsigned int) { return 0; }
+unsigned int clInputInterface::GetPressed(unsigned int) { return 0; }
+unsigned int clInputInterface::GetHeld(unsigned int) { return 0; }
+void clInputInterface::Read() {}

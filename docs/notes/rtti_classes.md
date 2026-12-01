@@ -1277,6 +1277,39 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
   alone with `tools/helpers/rtti_probe_cc.sh` and the MSL include flags from
   `cflags_msl_cpp`.
 
+### clInputJAMMA (GC/1.3.2, 2026-12-01, lane 2)
+
+`src/game/clInputJAMMA.cpp` holds `class clInputJAMMA : public
+clInputInterface` (the player input read from the JVS board: axes, button
+masks, analog calibration and the JVS poll), 0x80039154..0x80039A78. It
+replaces ten units (`InputObj.c`, `InputObj_ReadRawInput.c`,
+`JvsInput_Calibration.c`, `InputObj_Ctor.c`, `InputObj_Ctor_Internal.c`,
+`JvsInput_TickPoll.c`, `InputMgr_TeardownStub.c`, `JvsInputReset.c`,
+`JvsInputPoll.c`, `JvsInputClear.c`, all C) and takes `.data`
+0x803F5720..0x803F5788 (`kRawGameMap_Raw0`, base list, vtable) and `.sdata`
+0x806CED78..0x806CED88 (the two records) out of autodata. Matched on the
+first link, 3 compiles.
+
+- Deferred mode: the two class names lead the unit's `.rodata`, followed by
+  the calibration format strings in the order the setters are generated.
+  An initialized global (`kRawGameMap_Raw0`) still comes before the base
+  list and vtable in `.data`.
+- `-inline deferred` inlined `ClearBuffers` into `Initialize`; `#pragma
+  dont_inline on` around the callee's definition stops it (around the
+  caller it does nothing).
+- `-use_lmw_stmw on` was a flag of `JvsInputPoll.c` only; as `#pragma
+  use_lmw_stmw on` around `Poll` it leaves the other functions alone.
+- One of the old units read the player button words through `volatile`,
+  the others did not. Declaring them volatile for the whole unit gives the
+  same code everywhere (no cast needed).
+- The base class's slots had placeholder names (`GetValue0`, `GetState0`
+  ...) without parameters, so the derived overrides did not override.
+  Renamed in `clInputInterface.h` / `JvsInputStubs.c` after what the
+  derived class does there (`GetSteering`, `IsPressed(unsigned int)` ...),
+  renames updated; same code.
+- Left: the unit's `.bss` (`g_jvsOperatorBits`, `g_jvsPlayerButtons`) and
+  `.sbss` (the six calibration ints) are still unsplit externs.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see

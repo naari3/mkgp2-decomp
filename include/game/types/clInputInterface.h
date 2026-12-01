@@ -4,15 +4,15 @@ class clInputInterface {
 public:
     virtual ~clInputInterface();
     virtual int Update();
-    virtual float GetValue0();
+    virtual float GetSteering();
     virtual float GetDefaultFloat();
-    virtual float GetValue1();
-    virtual float GetValue2();
-    virtual int GetState0();
-    virtual int GetState1();
-    virtual int GetState2();
-    virtual int GetState3();
-    virtual void Clear();
+    virtual float GetAccelerator();
+    virtual float GetBrake();
+    virtual int IsPressed(unsigned int mask);
+    virtual int IsHeld(unsigned int mask);
+    virtual unsigned int GetPressed(unsigned int mask);
+    virtual unsigned int GetHeld(unsigned int mask);
+    virtual void Read();
     clInputInterface();
 };
 #endif
