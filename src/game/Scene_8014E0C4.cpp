@@ -5815,7 +5815,7 @@ extern "C" void fn_80157378(NamCamPanel *self) {
     float u;
     float fade;
     NamCamObj *cam;
-    char info[4];
+    unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
     void *handle;
 
     if (self->state == 9) {
