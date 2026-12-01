@@ -956,14 +956,14 @@ asserts) are written with string literals, which land in `.sdata2` ("jobj.h",
 "jobj") or `.rodata` by length. `mapfx16a_private.h` keeps only what
 clDKRain (`Cave16ACtor.cpp`) still uses.
 
-### Tried and left: clDKBirdB (2026-12-01)
+### Tried and left: clDKBirdB (2026-12-01; landed since, see "clDKBirdB / clMapEffectParts (lane 2, landed 2026-12-01)")
 
 `game/CourseMarker.cpp` (0x80169E34..0x8016A2C0) is clDKBirdB (three birds
 of the DK course) followed by the out-of-line members of clMapEffectParts
 (`Enable` 0x8016A26C, the deleting destructor `dtor_8016A270`, `Update`,
 `Draw`), so this TU owns the clMapEffectParts vtable `lbl_80490FE0`. Its data
 is still in autodata (`rodata_8036C8B0.c`, `data_80490FE0.c`, `sdata_806CF9D8..`).
-A real-class draft is `docs/wip/classes/clDKBirdB.cpp`; every function
+A real-class draft was `docs/wip/classes/clDKBirdB.cpp` (now the unit); every function
 compiles to the right size, but the order does not come out:
 
 - Target: `.rodata` "clMapEffectParts", " DeleteMapEffect...",
@@ -1711,45 +1711,41 @@ is `dynamic_cast<clEzTopInterface *>`.
   the last deferred function and before the next class action. Whoever
   finds a compiler setting that does this unblocks all three.
 
-### clDKBirdB / clMapEffectParts: the smallest repro of the blocker (2026-12-01)
+### clDKBirdB / clMapEffectParts (lane 2, landed 2026-12-01)
 
-`CourseMarker.cpp` (0x80169E34..0x8016A2C0, GC/1.3.2, normal mode) is one
-small TU: `clDKBirdB : clMapEffectParts` (the DK course birds) and the
-keyless base `clMapEffectParts` (four inline virtuals; every map effect
-unit makes a weak copy of its table, this unit's is the one linked, and
-other units' derived tables point at its `fn_8016A26C`).
-`docs/wip/clDKBirdB/clDKBirdB.cpp` is the unit as real classes. With
-`-Cpp_exceptions on -RTTI on -rostr` every function has the target size and
-`.data`/`.sdata` are in target order, but on every GC compiler we have
-(1.0 .. 2.7):
+`CourseMarker.cpp` (0x80169E34..0x8016A2C0, GC/1.3.2, normal mode,
+`-RTTI on -rostr`) is one small TU: `clDKBirdB : clMapEffectParts` (the DK
+course birds) and the keyless base `clMapEffectParts` (four inline
+virtuals; every map effect unit makes a weak copy of its table, this unit's
+is the one linked, and other units' derived tables point at its
+`fn_8016A26C` / `fn_8016A2BC`). It now owns its `.rodata` 8036C8B0..990,
+`.data` 80490FE0..91020 and `.sdata` 806CF9D8..9F0 (three autodata files
+gone).
 
-- the weak base functions come out ~, Update, Draw, slot 3; the target has
-  slot 3 (0x8016A26C), ~ (0x8016A270), Update, Draw, and its extab lists
-  the base destructor FIRST (`tools/extab_order.json`);
-- the base name "clMapEffectParts" comes after the two DebugPrintf
-  literals; the target has it before them, i.e. the weak base table was
-  made while `~clDKBirdB` was compiled, not at the end of the file.
+In normal mode the data order is right (base table, base list, clDKBirdB
+table) and every function has the target bytes. Two things are not, and
+both are marked FAKEMATCHes:
 
-So the original compiler made weak tables on demand (as our compilers do
-only in deferred mode) but generated the inline functions they need after
-everything else, slot 3 (needed by clDKBirdB's own table) first. That is
-the same behaviour that blocks clCSSceneAttract, clFlowGpPlease and clEzTop
-(weak inline functions after the last function, extab entry first). This
-file is the one to test compiler ideas on: it compiles in a second.
+- The base name "clMapEffectParts" comes after the two DebugPrintf texts;
+  the target has it before them (the original compiler made the weak base
+  table on demand while `~clDKBirdB` was compiled). An uncalled
+  `static inline void *clMapEffectParts_Probe(clMapEffectParts *p)
+  { return dynamic_cast<void *>(p); }` right before `~clDKBirdB` allocates
+  the name at that parse point (same idea as the clCGameDK / clCGamePC
+  probes; `dynamic_cast<clDKBirdB *>` would also allocate the derived name
+  too early, `dynamic_cast<void *>` only the base's).
+- The weak base functions come out ~, Update, Draw, Unk14; the target has
+  Unk14 (0x8016A26C) first. `tools/text_order.json` moves it
+  (`tools/reorder_text.py`); `tools/extab_order.json` already puts the base
+  destructor's extab entry first.
 
-Ruled out: the linker. Built with `-inline deferred` and reverse order, the
-weak functions come out of the compiler in the target's relative order
-(slot 3, ~, Update, Draw) but slot 3 first in `.text`; mwld keeps the
-object's order, so main.dol had it at 0x80169E34. `#pragma dont_inline` /
-`auto_inline` around the base class and `#pragma defer_codegen on` without
-`-inline deferred` change nothing either.
-Also tried (lead from the fn_801E1870 thread, docs/notes/msl_cpp.md "Open"):
-the base members defined out of class as `inline` right after the class
-(same result as in-class), and the base as a class template with members
-defined out of class (GC/2.6, normal and deferred). The template members do
-land at the end, but the base destructor is then not inlined into
-`~clDKBirdB` (0x88 instead of 0x90), and the RTTI name would be
-`clMapEffectPartsT<0>`, so the base is not a template here.
+What was ruled out before reorder_text existed (kept for the other units
+with the same weak-inline-functions-last shape: clCSSceneAttract,
+clFlowGpPlease, clEzTop): every GC compiler 1.0 .. 2.7, `-inline deferred`
+in either source order (right relative order of the weak functions but
+before the strong ones, and the derived table first in `.data`),
+`dont_inline` / `auto_inline` / `defer_codegen`, base members defined out
+of class as `inline`, and the base as a template.
 
 ### clHidaka_test00 in DbgMenu.cpp (2026-12-01, lane 2)
 
@@ -1973,7 +1969,6 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | Blocked on one ordering conflict, see "clCSSceneAttract (blocked)" below: the data needs deferred-to-end-of-file, the code needs four inline functions kept back until after the page class actions, and our compilers cannot do both. (n3, 2026-12-01) |
 | clEzTop + clEzTopForText + clEzTopInterface | `DebugOverlay_RaceConfig.cpp`, `fn_801F52A8.cpp`, `fn_801F5A64.cpp`, `MenuModeLane.cpp` | Same blocker (weak ~clEzTopInterface must come last), see "clEzTop ... (blocked)". (n3, 2026-12-01) |
-| clDKBirdB + clMapEffectParts | `CourseMarker.cpp` | Same blocker; smallest repro, see "clDKBirdB / clMapEffectParts". (n3, 2026-12-01) |
 | clFlowGpPlease + clItemInfoNode + clFilterNode | `fn_801CCAAC.cpp` .. `PanelCda40.cpp` (6 units) | Same inline-export ordering blocker as clCSSceneAttract, see "clFlowGpPlease (blocked)". (n3, 2026-12-01) |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` (0x801EC5A4..0x801F0C80, ~30 units, kart physics) | Slots spread over the whole range; too big for one step. (n3, 2026-12-01) |

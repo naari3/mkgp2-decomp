@@ -703,11 +703,29 @@
     "__dt__9SceneBaseFv": "dtor_8007D0D4"
   },
   "src/game/CourseMarker.cpp": {
-    "__ct__12CourseMarkerFv": "fn_8016A1AC",
-    "__vt__16CourseMarkerBase": "lbl_80490FE0",
-    "__vt__12CourseMarker": "CourseMarker_vtable_80491004",
-    "__dt__16CourseMarkerBaseFv": "dtor_8016A270",
-    "__ct__10clNormal3DFPvi": "clNormal3D_Construct"
+    "Draw__9clDKBirdBFv": "fn_80169E34",
+    "Update__9clDKBirdBFv": "fn_80169EFC",
+    "__dt__9clDKBirdBFv": "fn_8016A11C",
+    "__ct__9clDKBirdBFv": "fn_8016A1AC",
+    "Unk14__16clMapEffectPartsFv": "fn_8016A26C",
+    "__dt__16clMapEffectPartsFv": "dtor_8016A270",
+    "Update__16clMapEffectPartsFv": "fn_8016A2B8",
+    "Draw__16clMapEffectPartsFv": "fn_8016A2BC",
+    "__vt__16clMapEffectParts": "lbl_80490FE0",
+    "__vt__9clDKBirdB": "CourseMarker_vtable_80491004",
+    "__RTTI__16clMapEffectParts": "lbl_806CF9DC",
+    "__RTTI__9clDKBirdB": "data_80490FE0_data_806CF9E4",
+    "sModelName": "CourseMarker_data_806CF9D8",
+    "sPaths": "CourseMarker_rodata_8036C8C0",
+    "@1": "lbl_8036C8B0",
+    "@100": "lbl_8036C92C",
+    "@109": "lbl_8036C940",
+    "@119": "lbl_8036C960",
+    "@129": "lbl_8036C980",
+    "@130": "sdata_806CF750_data_80490FF8",
+    "__ct__10clNormal3DFPvi": "clNormal3D_Construct",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/sound/SoundMgr_PointSetNew.cpp": {
     "__ct__11AmbPointSetFP10SpawnEntry": "fn_8016C94C"

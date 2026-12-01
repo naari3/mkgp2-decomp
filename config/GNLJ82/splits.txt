@@ -6155,9 +6155,6 @@ game/clCSSceneTest.cpp:
 	.data       start:0x80490E10 end:0x80490FB8
 	.sdata      start:0x806CF990 end:0x806CF9D8
 
-game/autodata/sdata_806CF9D8.c:
-	.sdata      start:0x806CF9D8 end:0x806CF9F0
-
 game/autodata/rodata_8036A390.c:
 	.rodata     start:0x8036A390 end:0x8036BF90
 
@@ -6177,9 +6174,6 @@ game/misc3d/fn_80167744.c:
 	.text       start:0x80167744 end:0x801678FC
 	.data       start:0x80490FB8 end:0x80490FDC
 
-game/autodata/data_80490FE0.c:
-	.data       start:0x80490FE0 end:0x80491020
-
 game/misc3d/fn_801678FC.cpp:
 	extab       start:0x8000FFA8 end:0x8000FFC0
 	extabindex  start:0x80025EA4 end:0x80025EB0
@@ -6195,9 +6189,6 @@ game/misc3d/fn_80167C60.cpp:
 	extabindex  start:0x80025EBC end:0x80025EC8
 	.text       start:0x80167C60 end:0x80167DDC
 	.rodata     start:0x8036BF90 end:0x8036C8B0
-
-game/autodata/rodata_8036C8B0.c:
-	.rodata     start:0x8036C8B0 end:0x8036C990
 
 game/misc3d/fn_80167DDC.cpp:
 	extab       start:0x8000FFE0 end:0x8000FFF8
@@ -6332,6 +6323,9 @@ game/CourseMarker.cpp:
 	extab       start:0x800101E0 end:0x80010234
 	extabindex  start:0x80025FE8 end:0x80026024
 	.text       start:0x80169E34 end:0x8016A2C0
+	.rodata     start:0x8036C8B0 end:0x8036C990
+	.data       start:0x80490FE0 end:0x80491020
+	.sdata      start:0x806CF9D8 end:0x806CF9F0
 
 game/Sound_8016A2C0.cpp:
 	extab       start:0x80010234 end:0x80010260

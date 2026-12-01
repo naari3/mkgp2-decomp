@@ -1,9 +1,18 @@
 /*
- * 0x80169E34..0x8016A2B8: course marker effect (three animated markers that
- * fly along a curve when a kart comes close). Vtable CourseMarker_vtable_80491004, base
- * vtable lbl_80490FE0 (deleting dtor dtor_8016A270). The constructor is real
- * C++ for its EH actions; mangled names are bridged in
- * tools/extab_user_renames.json.
+ * 0x80169E34..0x8016A2C0: the flock of birds on the DK course (three markers
+ * that fly along a curve when a kart comes close), clDKBirdB, and the weak
+ * copy of its base clMapEffectParts that mwld kept for every map effect
+ * (other units' tables point at its Unk14 / Draw). One TU with its .rodata
+ * (model name, paths, names, the two DebugPrintf texts), .data (base table,
+ * base list, clDKBirdB table) and .sdata (model name pointer, two records).
+ *
+ * GC/1.3.2 in normal mode gives the data order and every function body.
+ * Two marked FAKEMATCHes (docs/notes/rtti_classes.md, "clDKBirdB"):
+ * - clMapEffectParts_Probe below is never called; parsing its dynamic_cast
+ *   allocates the base name before ~clDKBirdB's text, where the target has
+ *   it (the original compiler made the weak base table on demand).
+ * - The weak base functions come out ~, Update, Draw, Unk14; the target has
+ *   Unk14 first. tools/text_order.json moves it (tools/reorder_text.py).
  */
 
 #include "game/types/Vec3f.h"
@@ -26,12 +35,6 @@ struct clNormal3D {
 };
 
 extern "C" {
-extern const MarkerPath CourseMarker_rodata_8036C8C0[3];
-extern char lbl_8036C940[];
-extern char lbl_8036C960[];
-extern char CourseMarker_vtable_80491004[];
-extern char lbl_80490FE0[];
-extern void *CourseMarker_data_806CF9D8;
 extern unsigned char fn_801379F0(Vec3f *, float);
 extern void Object_SetField8_AndDirty(clNormal3D *, float);
 extern void clNormal3D_Exec(clNormal3D *);
@@ -52,35 +55,56 @@ extern void clNormal3D_SetScale(clNormal3D *, int, float, float, float, float);
 extern void *FUN_8003b120(int);
 }
 
-#include "game/types/CourseMarkerBase.h"
+#include "game/types/size_t.h"
+void *operator new(size_t);
+void operator delete(void *) throw();
 
-struct CourseMarker : CourseMarkerBase {
-    clNormal3D *model;
-    Marker *markers;
-
-    CourseMarker();
-    virtual void vKeyFunction2();
+static const char *sModelName = "DKA_bbird.dat";
+static const MarkerPath sPaths[3] = {
+    { { 495.8888f, 219.7291f, -338.612f }, { 837.8581f, 86.7647f, -338.786f }, { 1179.826f, 219.7291f, -338.96f } },
+    { { 839.8747f, 303.484f, 1954.701f }, { 646.2736f, 79.5133f, 1742.35f }, { 416.6758f, 94.8638f, 1459.574f } },
+    { { -386.827f, 219.7291f, -1117.14f }, { -44.8578f, 86.7647f, -1117.32f }, { 297.111f, 219.7291f, -1117.49f } }
 };
 
-#pragma exceptions on
+/* Base of the course map effects; every member is inline, so each unit that
+ * needs the table makes a weak copy (this unit's is the one linked). */
+class clMapEffectParts {
+public:
+    clMapEffectParts() {}
+    virtual ~clMapEffectParts() {}
+    virtual void Update() {}
+    virtual void Draw() {}
+    virtual void Unk14() {}
+};
 
-extern "C" {
+/* The flock of birds on the DK course: three markers that fly along a curve
+ * when a kart comes close. */
+class clDKBirdB : public clMapEffectParts {
+public:
+    clDKBirdB();
+    virtual ~clDKBirdB();
+    virtual void Update();
+    virtual void Draw();
+    clNormal3D *model;
+    Marker *markers;
+};
 
-void fn_80169E34(CourseMarker *self) {
+void clDKBirdB::Draw() {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (self->markers[i].state == 1 && fn_801379F0(&self->markers[i].pos, 30.0f)) {
-            Object_SetField8_AndDirty(self->model, self->markers[i].frame);
-            clNormal3D_Exec(self->model);
-            Object_SetJObjPositionVec(self->model, &self->markers[i].pos);
-            Object_SetJObjRotationY(self->model, self->markers[i].rotY);
-            Object_RenderJObjTree(self->model, 7);
+        if (markers[i].state == 1 && fn_801379F0(&markers[i].pos, 30.0f)) {
+            Object_SetField8_AndDirty(model, markers[i].frame);
+            clNormal3D_Exec(model);
+            Object_SetJObjPositionVec(model, &markers[i].pos);
+            Object_SetJObjRotationY(model, markers[i].rotY);
+            Object_RenderJObjTree(model, 7);
         }
     }
 }
 
-void fn_80169EFC(CourseMarker *self) {
+void clDKBirdB::Update() {
+    clDKBirdB *self = this;
     int i;
     KartDriver *kart;
     Vec3f kp;
@@ -93,13 +117,13 @@ void fn_80169EFC(CourseMarker *self) {
             kp.y = KartDriver_GetKartRootMtx(kart)[7];
             kp.z = KartDriver_GetKartRootMtx(kart)[11];
             for (i = 0; i < 3; i++) {
-                Vec3_Subtract(&CourseMarker_rodata_8036C8C0[i].trigger, &kp, &d);
+                Vec3_Subtract(&sPaths[i].trigger, &kp, &d);
                 if (PSVECSquareMag(&d) < 1000000.0f) {
                     if (self->markers[i].state == 0) {
                         self->markers[i].state = 1;
                         self->markers[i].t = 0.0f;
                         self->markers[i].frame = 0.0f;
-                        kp = CourseMarker_rodata_8036C8C0[i].start;
+                        kp = sPaths[i].start;
                     }
                 } else if (self->markers[i].state == 2) {
                     self->markers[i].state = 0;
@@ -111,7 +135,7 @@ void fn_80169EFC(CourseMarker *self) {
                         d.x = self->markers[i].pos.x;
                         d.y = self->markers[i].pos.y;
                         d.z = self->markers[i].pos.z;
-                        fn_80181F18(&CourseMarker_rodata_8036C8C0[i].start, &CourseMarker_rodata_8036C8C0[i].trigger, &CourseMarker_rodata_8036C8C0[i].end, &self->markers[i].pos,
+                        fn_80181F18(&sPaths[i].start, &sPaths[i].trigger, &sPaths[i].end, &self->markers[i].pos,
                                     self->markers[i].t);
                         self->markers[i].rotY = atan2(self->markers[i].pos.x - d.x,
                                                       self->markers[i].pos.z - d.z);
@@ -125,57 +149,21 @@ void fn_80169EFC(CourseMarker *self) {
     }
 }
 
-CourseMarker *fn_8016A11C(CourseMarker *self, short flag) {
-    if (self) {
-        *(char **)self = CourseMarker_vtable_80491004;
-        Object_DtorWithGXSync(self->model, 1);
-        MemoryManager_Free(self->markers);
-        DebugPrintf(lbl_8036C940);
-        if (self) {
-            *(char **)self = lbl_80490FE0;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
+/* FAKEMATCH: never called, see the top of the file. */
+static inline void *clMapEffectParts_Probe(clMapEffectParts *p) { return dynamic_cast<void *>(p); }
+
+clDKBirdB::~clDKBirdB() {
+    Object_DtorWithGXSync(model, 1);
+    MemoryManager_Free(markers);
+    DebugPrintf(" DeleteMapEffect : clDKBirdB\n");
 }
 
-}
-
-/* real constructor @ 0x8016A1AC: the new-expression carries the
- * DELETEPOINTER guard, the ctor body the DESTROYBASE region. */
-CourseMarker::CourseMarker() {
-    DebugPrintf(lbl_8036C960);
-    model = new clNormal3D(CourseMarker_data_806CF9D8, 0);
+clDKBirdB::clDKBirdB() {
+    DebugPrintf(" CreateMapEffect : clDKBirdB\n");
+    model = new clNormal3D((void *)sModelName, 0);
     clNormal3D_SetScale(model, 0, 0.0f, 1.0f, 0.0f, 0.0f);
     markers = (Marker *)FUN_8003b120(sizeof(Marker) * 3);
     markers[0].state = 0;
     markers[1].state = 0;
     markers[2].state = 0;
 }
-
-extern "C" {
-
-void fn_8016A26C(void) {
-}
-
-CourseMarkerBase *dtor_8016A270(CourseMarkerBase *self, short flag) {
-    if (self) {
-        *(char **)self = lbl_80490FE0;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-void fn_8016A2B8(void) {
-}
-
-void fn_8016A2BC(void) {
-}
-
-}
-
-#pragma exceptions reset

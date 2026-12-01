@@ -1,4 +1,14 @@
 {
+  "src/game/CourseMarker.cpp": [
+    "fn_80169E34",
+    "fn_80169EFC",
+    "fn_8016A11C",
+    "fn_8016A1AC",
+    "fn_8016A26C",
+    "dtor_8016A270",
+    "fn_8016A2B8",
+    "fn_8016A2BC"
+  ],
   "src/game/HitMessageOverlay.cpp": [
     "HitMessageOverlay_Show",
     "HitMessageOverlay_FrameUpdate",

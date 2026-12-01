@@ -174,8 +174,8 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x80490F0C	clCSPartsGetItemTest	clYTaskInterface,clCTaskInterface	DebugTable163_vtable_80490F0C	game/clCSSceneTest.cpp	fn_801660EC,fn_801660B4,fn_801661FC,fn_80166B28	0
 0x80490F70	clCSPartsTitleTest	clYTaskInterface,clCTaskInterface	DebugName163_vtable_80490F70	game/clCSSceneTest.cpp	fn_80166B64,fn_80166B2C,fn_80166BE8,fn_8016700C	0
 0x80490F9C	clCSPartsSpriteTest	clYTaskInterface,clCTaskInterface	DebugTitle163_vtable_80490F9C	game/clCSSceneTest.cpp	fn_8016707C,fn_80167044,fn_801670FC,fn_8016730C	0
-0x80490FE0	clMapEffectParts		lbl_80490FE0	game/autodata/data_80490FE0.c	dtor_8016A270,fn_8016A2B8,fn_8016A2BC,fn_8016A26C	0
-0x80491004	clDKBirdB	clMapEffectParts	CourseMarker_vtable_80491004	game/autodata/data_80490FE0.c	fn_8016A11C,fn_80169EFC,fn_80169E34,fn_8016A26C	0
+0x80490FE0	clMapEffectParts		lbl_80490FE0	game/CourseMarker.cpp	dtor_8016A270,fn_8016A2B8,fn_8016A2BC,fn_8016A26C	0
+0x80491004	clDKBirdB	clMapEffectParts	CourseMarker_vtable_80491004	game/CourseMarker.cpp	fn_8016A11C,fn_80169EFC,fn_80169E34,fn_8016A26C	0
 0x8049102C	clDKFallSound	clMapEffectParts	Kiri16A_vtable_8049102C	game/Sound_8016A2C0.cpp	fn_8016A32C,fn_8016A2C0,fn_8016A2BC,fn_8016A26C	0
 0x80491054	clDKOstrich	clMapEffectParts	Jungle16A_vtable_80491054	game/mapeffect/clDKOstrich.cpp	fn_8016AABC,fn_8016A854,fn_8016A654,fn_8016A26C	0
 0x8049107C	clDKRain	clMapEffectParts	Cave16A_vtable_8049107C	game/mapeffect/Cave16ACtor.cpp	fn_8016AE8C,fn_8016AD40,fn_8016ACD4,fn_8016A26C	0
