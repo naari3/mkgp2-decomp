@@ -209,7 +209,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x80495DDC	clPCFruit	clMapEffectParts	S22Single_vtable_80495DDC	game/objview/fn_8018CD68.cpp	fn_8018CF34,fn_8018CE38,fn_8018CD68,fn_8016A26C	0
 0x80495E18	clPCGrass	clMapEffectParts	S22List_vtable_80495E18	game/objview/fn_8018D068.cpp	fn_8018D320,fn_8018D0F4,fn_8018D068,fn_8016A26C	0
 0x80495E5C	clMapEffectParts		data_80491988_data_80495E5C	game/autodata/data_80495E30.c		0
-0x80495E8C	clRBSatellite	clMapEffectParts	ObjViewEntry_vtable_80495E8C	game/autodata/data_80495E30.c	fn_8018E4B4,fn_8018E37C,fn_8016A2BC,fn_8016A26C	0
+0x80495E8C	clRBSatellite	clMapEffectParts	ObjViewEntry_vtable_80495E8C	game/objview/clRBSatellite.cpp	fn_8018E4B4,fn_8018E37C,fn_8016A2BC,fn_8016A26C	0
 0x80495EB4	clRBShootingStar	clMapEffectParts	EmitterCtor_vtable_80495EB4	game/objview/fn_8018E538.cpp	fn_8018ED1C,fn_8018E6FC,fn_8018E538,fn_8016A26C	0
 0x80495ED0	clMapEffectParts		data_80491988_data_80495ED0	game/autodata/data_80495ED0.c		0
 0x80495F04	clSea	clMapEffectParts	Obj8018FEAC_vtable_80495F04	game/objview/clSea.cpp	fn_8018FDA4,fn_8018FC24,fn_8018FBF4,fn_8016A26C	0

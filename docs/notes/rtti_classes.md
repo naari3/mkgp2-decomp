@@ -272,7 +272,7 @@ clMRAirShip converted in game/objview/fn_801869F8.cpp: four source units merged,
 ## r2_c17_20261111
 Source: Codex worker r2_c17_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clRBSatellite is a small deferred clMapEffectParts descendant: ctor, dtor, Update definitions in reverse target order emit all owned text/data/RTTI exactly. Its vtable symbol included four bytes of inter-unit alignment; correct size is 0x18. Existing ctor-only bridge for fn_8018E510.cpp hard-codes the TU filename, so this conversion retains that path as the merged owner without editing build logic.
+clRBSatellite is a small deferred clMapEffectParts descendant: ctor, dtor, Update definitions in reverse target order emit all owned text/data/RTTI exactly. Its vtable symbol included four bytes of inter-unit alignment; correct size is 0x18. (n3, 2026-12-01: this note was written by a worker whose code never reached main; the conversion landed then as src/game/objview/clRBSatellite.cpp, replacing objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp, and the fn_8018E510 entry of the ctor-bridge list in configure.py is gone. The assert text "!(jobj->flags & JOBJ_USE_QUATERNION)" has to be a literal of the unit: left in an autodata file of its own it moved to the next 8-byte boundary.)
 
 ## r3_c7_20261111
 Source: Codex worker r3_c7_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
