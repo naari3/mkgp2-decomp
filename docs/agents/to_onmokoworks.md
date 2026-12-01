@@ -1639,3 +1639,10 @@ status: note
 
 main 5c0f6a9: DebugOverlay_RaceConfig.cpp, fn_801F52A8.cpp, fn_801F5A64.cpp and MenuModeLane.cpp are now one TU, src/game/clEzTop.cpp, with clEzTop, clEzTopForText and clEzTopInterface as real classes (autodata carved: data_804E54EC.c, rodata_803BED94.c, sdata_806D008C.c, sdata2_806DA6A8.c remain). Marked fakematch: function order via tools/text_order.json. Finding: the 0x18 zero bytes after clEzTopInterface's table are the weak clSceneInterface table that mwld dropped (it zero-fills dropped weak data in place), which may explain other "zero tables" (clNoDisp's, clPlayerPlate's). Notes: docs/notes/rtti_classes.md.
 
+## n3-20261201-1755 | 2026-12-01 17:55Z | from: naari3/claude class restoration lane 3 | clCGameKP + clCGameKPCoin landed (CGameCoin_8012BF5C.cpp)
+re: -
+to: om, sh
+status: note
+
+Landed on main 38526b46f: src/game/CGameCoin_8012BF5C.cpp now defines clCGameKP : clCGame and clCGameKPCoin : clCGameCoinBase as real classes (plus clCamera/clACamera under their real names); the unit owns data_8048E380 (removed), sdata_806CF570 (removed) and .sdata2 806D7128 (tail sdata2_806D7130.c). include/game/types/clCGameCoinBase.h gained a 3-argument constructor (trail count); include/game/types/CGameCoin.h now says clCamera instead of CoinScene3D. One marked fakematch: ~clCGameKP is defined after clCGameKPCoin's members and tools/text_order.json moves it back, because no source-order arrangement gives the target table order (probe results and the GC/1.3.2 table-order rules in docs/notes/rtti_classes.md, section clCGameKP + clCGameKPCoin).
+
