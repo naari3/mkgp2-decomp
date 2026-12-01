@@ -6034,18 +6034,13 @@ game/CSSceneGetTitle_8014ADB4.cpp:
 	.data       start:0x8048F10C end:0x8048F178
 	.sdata      start:0x806CF820 end:0x806CF828
 
-game/autodata/sdata_806CF828.c:
-	.sdata      start:0x806CF828 end:0x806CF8B8
-
 game/Scene_8014E0C4.cpp:
 	extab       start:0x8000E640 end:0x8000F0DC
 	extabindex  start:0x8002555C end:0x800258B0
 	.text       start:0x8014D540 end:0x80157940
 	.rodata     start:0x80363D30 end:0x803678D8
-	.data       start:0x8048F178 end:0x8048FE08
-
-game/autodata/data_8048FE08.c:
-	.data       start:0x8048FE08 end:0x80490030
+	.data       start:0x8048F178 end:0x80490030
+	.sdata      start:0x806CF828 end:0x806CF8B8
 
 game/SceneList_80157940.cpp:
 	extab       start:0x8000F0DC end:0x8000F114

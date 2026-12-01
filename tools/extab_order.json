@@ -1306,7 +1306,12 @@
       "fn_80157278",
       "fn_80157378",
       "fn_801576EC",
-      "dtor_80082960"
+      "dtor_80082960",
+      "dtor_8007D0D4",
+      "SmallObj_Dtor_VtableA",
+      "dtor_80080330",
+      "SmallObj_Dtor_VtableB",
+      "clACamera_Dtor_WC"
     ],
     "extabindex": [
       "fn_8014D540",
@@ -1380,7 +1385,12 @@
       "fn_80157820",
       "dtor_80157850",
       "dtor_801578C8",
-      "dtor_80082960"
+      "dtor_80082960",
+      "dtor_8007D0D4",
+      "SmallObj_Dtor_VtableA",
+      "dtor_80080330",
+      "SmallObj_Dtor_VtableB",
+      "clACamera_Dtor_WC"
     ]
   },
   "src/game/RaceHud_80147470.cpp": [

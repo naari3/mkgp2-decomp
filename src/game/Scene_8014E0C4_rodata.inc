@@ -929,100 +929,53 @@ extern const AttractEntry Scene_8014E0C4_rodata_80367488[12] = {
     {6, 600, 1},
     {16, 0, 0},
 };
-extern const char lbl_80367518[] = "clCSSceneAttract";
-extern const unsigned int lbl_8036752C[5] = {
-    TEXT_WORD('c', 'l', 'S', 'c'), TEXT_WORD('e', 'n', 'e', 'I'), TEXT_WORD('n', 't', 'e', 'r'), TEXT_WORD('f', 'a', 'c', 'e'), 0x00000000,
-};
-static const char lbl_80367540[] = "dk_demo_map.dat";
-static const char lbl_80367550[] = "MR_highway_DEMO_A.dat";
-static const char lbl_80367568[] = "halation.dat";
-static const char lbl_80367578[] = "MR_highway_sun_joint";
-static const char lbl_80367590[] = "cream_l.dat";
-static const char lbl_8036759C[] = "eff_plate_cream_s.dat";
-static const char lbl_803675B4[] = "MAIN  BD ID %s";
-static const char lbl_803675C4[] = "MEDIA BD ID %s";
-static const char lbl_803675D4[] = "e_at_sp_nintendo.tpl";
-static const char lbl_803675EC[] = "at_sp_nintendo_j.tpl";
-static const char lbl_80367604[] = "e_at_sp_namco.tpl";
-static const char lbl_80367618[] = "at_sp_namco.tpl";
-static const unsigned int lbl_80367628[4] = {
-    TEXT_WORD('L', 'o', 'o', 'p'), TEXT_WORD('C', 'o', 'u', 'n'), TEXT_WORD('t', ' ', ':', ' '), TEXT_WORD('%', 'd', 0, 0),
-};
-static const unsigned int lbl_80367638[4] = {
-    TEXT_WORD('T', 'a', 's', 'k'), TEXT_WORD('I', 'n', 'd', 'e'), TEXT_WORD('x', ' ', ':', ' '), TEXT_WORD('%', 'd', 0, 0),
-};
-static const unsigned int lbl_80367648[4] = {
-    TEXT_WORD(' ', ' ', ' ', 'T'), TEXT_WORD('a', 's', 'k', 'I'), TEXT_WORD('D', ' ', ':', ' '), TEXT_WORD('%', 'd', 0, 0),
-};
-static const unsigned int lbl_80367658[4] = {
-    TEXT_WORD(' ', 'T', 'a', 's'), TEXT_WORD('k', 'N', 'a', 'm'), TEXT_WORD('e', ' ', ':', ' '), TEXT_WORD('%', 's', 0, 0),
-};
-static const unsigned int lbl_80367668[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '1'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_8036767C[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '2'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_80367690[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '3'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_803676A4[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '4'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_803676B8[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '5'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_803676CC[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '6'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_803676E0[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '7'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_803676F4[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '8'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_80367708[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '9'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_8036771C[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '1', '0'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_80367730[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '1', '1'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_80367744[5] = {
-    TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '1', '2'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0),
-};
-static const unsigned int lbl_80367758[4] = {
-    TEXT_WORD('m', 'a', 'r', 'i'), TEXT_WORD('o', '_', 'c', 'o'), TEXT_WORD('i', 'n', '.', 'd'), TEXT_WORD('a', 't', 0, 0),
-};
-extern const char lbl_80367768[] = "clCSPartsTitle";
-extern const char lbl_80367778[] = "clCSSceneAttract::clTaskInterface";
-extern const char lbl_8036779C[] = "clCSPartsRanking";
-static const unsigned int Scene_8014E0C4_rodata_803677B0[6] = {
-    TEXT_WORD('T', 'I', 'M', 'E'), TEXT_WORD(' ', 'A', 'T', 'T'), TEXT_WORD('A', 'C', 'K', 0x81), TEXT_WORD('@', 'R', 'A', 'N'), TEXT_WORD('K', 'I', 'N', 'G'), 0x00000000,
-};
-static const unsigned int Scene_8014E0C4_rodata_803677C8[7] = {
-    TEXT_WORD(0x83, '^', 0x83, 'C'), TEXT_WORD(0x83, 0x80, 0x83, 'A'), TEXT_WORD(0x83, '^', 0x83, 'b'), TEXT_WORD(0x83, 'N', 0x81, '@'), TEXT_WORD(0x83, 0x89, 0x83, 0x93), TEXT_WORD(0x83, 'L', 0x83, 0x93),
-    TEXT_WORD(0x83, 'O', 0, 0),
-};
-extern const char lbl_803677E4[] = "clCSPartsNamco";
-extern const char lbl_803677F4[] = "clCSPartsNintendo";
-extern const unsigned int sdata_806CF750_rodata_80367808[10] = {
-    TEXT_WORD('t', 'e', 'S', 'i'), TEXT_WORD('n', 'g', 'l', 'e'), TEXT_WORD('t', 'o', 'n', '<'), TEXT_WORD('c', 'l', 'M', 'e'), TEXT_WORD('n', 'u', 'I', 'n'), TEXT_WORD('p', 'u', 't', '>'),
-    0x00000000, TEXT_WORD('c', 'l', 'M', 'e'), TEXT_WORD('n', 'u', 'I', 'n'), TEXT_WORD('p', 'u', 't', 0),
-};
-extern const unsigned int sdata_806CF750_rodata_80367830[7] = {
-    TEXT_WORD('c', 'l', 'C', 'S'), TEXT_WORD('P', 'a', 'r', 't'), TEXT_WORD('s', 'S', 'a', 'l'), TEXT_WORD('e', 's', 0, 0), TEXT_WORD('c', 'l', 'A', 'C'), TEXT_WORD('a', 'm', 'e', 'r'),
-    TEXT_WORD('a', 0, 0, 0),
-};
-extern const char lbl_8036784C[] = "clCamera";
-extern const char lbl_80367858[] = "clCSPartsKart";
-extern const char lbl_80367868[] = "clItemBoxResponder";
-extern const char lbl_8036787C[] = "clCSPartsExplain";
-extern const char lbl_80367890[] = "clCSPartsNamcam";
-extern const char lbl_803678A0[] = "clCSPartsNamcam2";
-extern const char lbl_803678B4[] = "clCSPartsRogo2";
-extern const char lbl_803678C4[] = "clCSPartsSales2";
+/* lbl_80367518: clCSSceneAttract (RTTI name, emitted by the compiler) */
+/* lbl_8036752C: clSceneInterface (RTTI name, emitted by the compiler) */
+#define lbl_80367540 "dk_demo_map.dat"
+#define lbl_80367550 "MR_highway_DEMO_A.dat"
+#define lbl_80367568 "halation.dat"
+#define lbl_80367578 "MR_highway_sun_joint"
+#define lbl_80367590 "cream_l.dat"
+#define lbl_8036759C "eff_plate_cream_s.dat"
+#define lbl_803675B4 "MAIN  BD ID %s"
+#define lbl_803675C4 "MEDIA BD ID %s"
+#define lbl_803675D4 "e_at_sp_nintendo.tpl"
+#define lbl_803675EC "at_sp_nintendo_j.tpl"
+#define lbl_80367604 "e_at_sp_namco.tpl"
+#define lbl_80367618 "at_sp_namco.tpl"
+#define lbl_80367628 "LoopCount : %d"
+#define lbl_80367638 "TaskIndex : %d"
+#define lbl_80367648 "   TaskID : %d"
+#define lbl_80367658 " TaskName : %s"
+#define lbl_80367668 "chara_pop_01_joint"
+#define lbl_8036767C "chara_pop_02_joint"
+#define lbl_80367690 "chara_pop_03_joint"
+#define lbl_803676A4 "chara_pop_04_joint"
+#define lbl_803676B8 "chara_pop_05_joint"
+#define lbl_803676CC "chara_pop_06_joint"
+#define lbl_803676E0 "chara_pop_07_joint"
+#define lbl_803676F4 "chara_pop_08_joint"
+#define lbl_80367708 "chara_pop_09_joint"
+#define lbl_8036771C "chara_pop_10_joint"
+#define lbl_80367730 "chara_pop_11_joint"
+#define lbl_80367744 "chara_pop_12_joint"
+#define lbl_80367758 "mario_coin.dat"
+/* lbl_80367768: clCSPartsTitle (RTTI name, emitted by the compiler) */
+/* lbl_80367778: clCSSceneAttract::clTaskInterface (RTTI name, emitted by the compiler) */
+/* lbl_8036779C: clCSPartsRanking (RTTI name, emitted by the compiler) */
+#define Scene_8014E0C4_rodata_803677B0 "TIME ATTACK\201@RANKING"
+#define Scene_8014E0C4_rodata_803677C8 "\203^\203C\203\200\203A\203^\203b\203N\201@\203\211\203\223\203L\203\223\203O"
+/* lbl_803677E4: clCSPartsNamco (RTTI name, emitted by the compiler) */
+/* lbl_803677F4: clCSPartsNintendo (RTTI name, emitted by the compiler) */
+/* sdata_806CF750_rodata_80367808: teSingleton<clMenuInput>, clMenuInput (RTTI name, emitted by the compiler) */
+/* sdata_806CF750_rodata_80367830: clCSPartsSales, clACamera (RTTI name, emitted by the compiler) */
+/* lbl_8036784C: clCamera (RTTI name, emitted by the compiler) */
+/* lbl_80367858: clCSPartsKart (RTTI name, emitted by the compiler) */
+/* lbl_80367868: clItemBoxResponder (RTTI name, emitted by the compiler) */
+/* lbl_8036787C: clCSPartsExplain (RTTI name, emitted by the compiler) */
+/* lbl_80367890: clCSPartsNamcam (RTTI name, emitted by the compiler) */
+/* lbl_803678A0: clCSPartsNamcam2 (RTTI name, emitted by the compiler) */
+/* lbl_803678B4: clCSPartsRogo2 (RTTI name, emitted by the compiler) */
+/* lbl_803678C4: clCSPartsSales2 (RTTI name, emitted by the compiler) */
 }
 #pragma pop

@@ -435,10 +435,12 @@ in .rodata at 0x80368D80. A definition after its users puts it in .data.
 The ending object's exception table at 0x8000F644 needs four-byte
 alignment. The existing EXTAB_ALIGN4_TUS rule restores its linked address.
 
-### clCSSceneAttract (blocked, 2026-12-01)
+### clCSSceneAttract and its pages (GC/2.6, 2026-12-01, landed)
 
-`Scene_8014E0C4.cpp` (0x8014D540..0x80157940, GC/2.6) is the attract
-scene. What the RTTI and the vtables say:
+`Scene_8014E0C4.cpp` (0x8014D540..0x80157940) is the attract scene and its
+pages, all real classes now. The unit owns `.data` 8048F178..80490030 and
+`.sdata` 806CF828..806CF8B8 (`data_8048FE08.c` and `sdata_806CF828.c`
+removed); flags `-Cpp_exceptions on -RTTI on -inline deferred -rostr`.
 
 | class | vtable | ctor | slots (dtor, Release, Update, Draw, IsDone) |
 | --- | --- | --- | --- |
@@ -456,64 +458,51 @@ scene. What the RTTI and the vtables say:
 | clCSPartsRogo2 | 0x8048FFE8 (keyed) | 0x801500F4 | FE10, FEC4, 0004, FEFC, FE08 |
 | clCSPartsSales2 | 0x80490010 (keyed) | 0x80151F08 | 092C, 0BE4, 1234, 0C1C, 0924 |
 
-(addresses are 0x8015xxxx / 0x8014xxxx by context; the old names in the file
-are SceneFactory/StatusScene/StatusView = clCSSceneAttract, LoaderBase/
-SceneBase/Base = clTaskInterface, EntryScene = Title, CourseDemoScene =
-Ranking, StatusNoticeScene = Namco, StatusLogoScene = Nintendo, DemoScene1C0
-= Sales, DemoKart = Kart, DemoScene = Explain, AttractScene = Namcam,
-NamCamPanelC/RankingScene = Namcam2, TextPanelC/SelectScene = Rogo2,
-RaceSceneC/TitleScene = Sales2.) Title's Update (0x8014F164) is the only
-page member in the main code; the Title constructor calls it through the
-vtable.
+How it matches:
 
-The `.data` order is: clCSSceneAttract base list + vtable, the jump tables
-of the constructor and of `Update`, then Title, Ranking, Namco, Nintendo,
-Sales, Kart, Explain, Namcam, clTaskInterface, Namcam2, Rogo2, Sales2. That
-is exactly the class-action stack of a file deferred to its end (keys of
-Sales2, Rogo2, Namcam2 parsed before the scene's destructor, the other
-classes keyless and queued while the code is generated), so the unit is
-`-inline deferred` and the source is in reverse address order.
-
-The conflict is in `.text`. After the page members (class actions, in that
-same order) the target has clTaskInterface's five members and then
-0x80157820 (an inline list constructor passed to `__construct_array`),
-0x80157850 and 0x801578C8 (two inline list destructors). All four of
-clTaskInterface's destructor, 0x80157820, 0x80157850 and 0x801578C8 are
-referenced by address only (exception-table cleanups and the
-`__construct_array` argument) from the constructors 0x8014D540 and
-0x8014D88C, and their exception-table entries sit right after 0x8014E04C.
-Under deferred codegen to the end of the file our compilers drain these
-inline exports right after the first function that names them (toy files,
-GC/1.2.5, 1.3.2, 2.0, 2.6, 2.7, 3.0a3, 3.0a5.2: always immediate), which
-puts clTaskInterface's destructor right after 0x8014D540.
-
-What was tried:
-
-- The whole unit as real classes, reverse order, `-inline deferred,auto
-  -RTTI on`: every function's code identical (87 of 87, after the vtable
-  relocations are normalised), but the four exports land early.
-- Forward order, non-deferred, the main code inside one
-  `#pragma defer_codegen on` ... `off` region and the clTaskInterface
-  members, then the list functions, defined inline AFTER the region (the
-  export list is only flushed at the next non-function declaration, see
-  `docs/matching_rules.md`): code AND function order identical. But then
-  every vtable comes after the two jump tables (the `off` drains the
-  functions, the class actions still wait for the end of the file).
-- Needed for the target's `SprScene::Draw`/`~SprInst` order in that mode:
-  `~SprInst` declared in the class and defined `inline` right after
-  0x80154304, before `Draw`.
-
-So the open question is how one unit can have its class actions before the
-jump tables (deferred to the end) and still keep four address-only inline
-exports back until after the last class action. Until that is answered
-the hand tables stay. `docs/wip/clCSSceneAttract/` keeps the second
-attempt (`mix_forward_deferregion.cpp`: clCSSceneAttract and clTaskInterface
-already real, the pages still C views; compile it alone with
-`-Cpp_exceptions on -RTTI on -inline auto`, GC/2.6) and the scratch scripts
-used: `reorder.py` (reverse the function chunks, keep the per-function
-pragma state), `mix.py` (reverse only the functions before a marker into a
-`defer_codegen` region) and `ocmp.py` (compare two objects function by
-function with relocations normalised, then the function order).
+- **The pages are keyless.** Their virtuals are defined `inline` (only
+  `clCSPartsTitle::Update`, 0x8014F164, is a normal member). In deferred mode
+  a keyless class is queued when the generated code first references it and
+  the queue runs last-in first-out after one class (clCSSceneAttract) and all
+  normal functions; each class action emits the base list, vtable, RTTI name
+  and then generates the class's inline members. That one rule gives the
+  `.data` order, the `.sdata` type_info order, the pool order (the literals of
+  clCSPartsRanking::Draw, "TIME ATTACK RANKING", sit after its name) and the
+  text order of the page members. Within a class our members come out in
+  vtable order and the target has Release, dtor, Update, IsDone, Draw;
+  `tools/text_order.json` lists the whole unit, which also moves
+  clTaskInterface's members and 0x80157820/50/C8 back after the pages (the
+  "four exports land early" problem of the earlier attempt).
+- **Code under the class actions uses the end-of-file pragma state.** One
+  thing broke: clCSPartsSales::Update's inlined `aPos = ...` became a call to
+  a weak `PairPos::operator=`; copying the two floats by hand fixes it.
+- **Members through a view.** A member reading the object through
+  `#define self ((View *)this)` does not match here (it keeps `this+52` in a
+  register); a local `View *self = (View *)this;` matches everywhere except
+  clCSPartsSales/Explain/Sales2 Update and Draw (one `mr` scheduled after the
+  first load), which needed their real members: their field lists are now the
+  old view structs' (`CourseScene`, `CoursePanel`, `RaceScene`) and the
+  bodies use `this->`.
+- **IsDone returns `unsigned char`** (the target truncates with `rlwinm`;
+  `bool` gives `srwi`).
+- **Weak tables.** The unit also emits weak tables for clMenuInput (with
+  teSingleton<clMenuInput>) and clACamera (with clCamera's RTTI), which mwld
+  drops and zero-fills in place; only the local type_info of the bases and
+  the base lists survive, as in the target. clMenuInput's must be queued
+  between clCSPartsSales and clCSPartsNintendo, so the two
+  `delete g_pInputState` in the constructors go through `VObj *` and
+  `clCSSceneAttract::Draw` references clMenuInput through
+  `DropMenuInput(0)`, an inline call with no code (fakematch). A `delete`
+  in an `if (0)` block is queued at the wrong time.
+- **NamCamTexture's destructor is inline and empty**: the target's
+  constructors name the out-of-line copy 0x80080330 in their unwind actions
+  but the page destructors never call it.
+- **Rodata.** The `.inc` objects from 0x80367518 on are the string pool:
+  they are `#define`d literals now, and the RTTI names come from the
+  compiler. fn_8014F5E0's debug overlay uses its literals instead of the
+  section base plus offsets.
+- `tools/extab_order.json` gains the extab entries of the dropped weak
+  functions at its end.
 
 ### clCSPartsGetTitle and clCSSceneGetTitle (GC/2.6, 2026-12-01)
 
@@ -1796,7 +1785,7 @@ both are marked FAKEMATCHes:
 
 What was ruled out before reorder_text existed (kept for the other units
 with the same weak-inline-functions-last shape: clCSSceneAttract,
-clFlowGpPlease, clEzTop): every GC compiler 1.0 .. 2.7, `-inline deferred`
+clFlowGpPlease, clEzTop; all three landed since): every GC compiler 1.0 .. 2.7, `-inline deferred`
 in either source order (right relative order of the weak functions but
 before the strong ones, and the derived table first in `.data`),
 `dont_inline` / `auto_inline` / `defer_codegen`, base members defined out
@@ -2043,7 +2032,6 @@ Looked at and not done:
 | clCGame (mini-game base) | `MiniGameBase.cpp` | **Landed 2026-12-01 by lane 3**, see "clCGame in MiniGameBase.cpp". No merge was needed. |
 | clSceneInterface (weak table 803FE0C8 + weak dtor dtor_8007D0D4) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
-| clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | Blocked on one ordering conflict, see "clCSSceneAttract (blocked)" below: the data needs deferred-to-end-of-file, the code needs four inline functions kept back until after the page class actions, and our compilers cannot do both. (n3, 2026-12-01) |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` (0x801EC5A4..0x801F0C80, ~30 units, kart physics) | Slots spread over the whole range; too big for one step. (n3, 2026-12-01) |
 | clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
