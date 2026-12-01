@@ -1386,6 +1386,32 @@ is `dynamic_cast<clEzTopInterface *>`.
   the last deferred function and before the next class action. Whoever
   finds a compiler setting that does this unblocks all three.
 
+### clDKBirdB / clMapEffectParts: the smallest repro of the blocker (2026-12-01)
+
+`CourseMarker.cpp` (0x80169E34..0x8016A2C0, GC/1.3.2, normal mode) is one
+small TU: `clDKBirdB : clMapEffectParts` (the DK course birds) and the
+keyless base `clMapEffectParts` (four inline virtuals; every map effect
+unit makes a weak copy of its table, this unit's is the one linked, and
+other units' derived tables point at its `fn_8016A26C`).
+`docs/wip/clDKBirdB/clDKBirdB.cpp` is the unit as real classes. With
+`-Cpp_exceptions on -RTTI on -rostr` every function has the target size and
+`.data`/`.sdata` are in target order, but on every GC compiler we have
+(1.0 .. 2.7):
+
+- the weak base functions come out ~, Update, Draw, slot 3; the target has
+  slot 3 (0x8016A26C), ~ (0x8016A270), Update, Draw, and its extab lists
+  the base destructor FIRST (`tools/extab_order.json`);
+- the base name "clMapEffectParts" comes after the two DebugPrintf
+  literals; the target has it before them, i.e. the weak base table was
+  made while `~clDKBirdB` was compiled, not at the end of the file.
+
+So the original compiler made weak tables on demand (as our compilers do
+only in deferred mode) but generated the inline functions they need after
+everything else, slot 3 (needed by clDKBirdB's own table) first. That is
+the same behaviour that blocks clCSSceneAttract, clFlowGpPlease and clEzTop
+(weak inline functions after the last function, extab entry first). This
+file is the one to test compiler ideas on: it compiles in a second.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see
@@ -1439,6 +1465,7 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | Blocked on one ordering conflict, see "clCSSceneAttract (blocked)" below: the data needs deferred-to-end-of-file, the code needs four inline functions kept back until after the page class actions, and our compilers cannot do both. (n3, 2026-12-01) |
 | clEzTop + clEzTopForText + clEzTopInterface | `DebugOverlay_RaceConfig.cpp`, `fn_801F52A8.cpp`, `fn_801F5A64.cpp`, `MenuModeLane.cpp` | Same blocker (weak ~clEzTopInterface must come last), see "clEzTop ... (blocked)". (n3, 2026-12-01) |
+| clDKBirdB + clMapEffectParts | `CourseMarker.cpp` | Same blocker; smallest repro, see "clDKBirdB / clMapEffectParts". (n3, 2026-12-01) |
 | clFlowGpPlease + clItemInfoNode + clFilterNode | `fn_801CCAAC.cpp` .. `PanelCda40.cpp` (6 units) | Same inline-export ordering blocker as clCSSceneAttract, see "clFlowGpPlease (blocked)". (n3, 2026-12-01) |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
 | clFlowCard | `fn_801BA9A0.cpp`, `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6) | Its data (`autodata/data_8049A890.c`) also holds tables of the unit before (0x801BA14C..). A large TU; not started. (n3, 2026-12-01) |
