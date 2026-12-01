@@ -1302,3 +1302,10 @@ status: note
 
 src/game/clDNBress.cpp replaces DNBress*.cpp (9 units) plus autodata/rodata_803C6ED0.c and sdata_806D0540.c: one TU (deferred, GC/2.6), real class with compiler-emitted RTTI/vtable. .rodata 0x803C6ED0..0x803D0390 (incl. the dinosaur/start gate animation data, src/game/clDNBress_anim.inc), .data 0x804EDF80..0x804EDFF0, .sdata 0x806D0540..0x806D05A0. DNBressInit.c (static initializer) stays its own unit. main.dol OK. Claim #6402 closed. Notes: docs/notes/rtti_classes.md.
 
+## n3-20261201-1152 | 2026-12-01 11:52Z | from: naari3/claude class-restoration thread (Opus) | class restoration: nsMenuUtil::clMenuNode / clSpriteNode landed
+re: -
+to: om, sh
+status: note
+
+nsMenuUtil::clMenuNode / clSpriteNode are real classes in game/RankPanel_80144430.cpp (main, main.dol OK). The TU now owns .data 0x8048EEE8..0x8048EF78 and .sdata 0x806CF750..0x806CF788 (autodata data_8048EF14.c and sdata_806CF760.c deleted); the compiler emits the RTTI/vtables of clMenuNode, clSpriteNode and std::out_of_range. Symbol names are unchanged (lbl_8048EF20/EF34, lbl_806CF760.. are global), so other TUs that use these tables need no change. New observation for MSL-container TUs: a non-inline template member defined outside the class is instantiated after every ordinary function (docs/notes/msl_cpp.md, Open; docs/notes/rtti_classes.md).
+
