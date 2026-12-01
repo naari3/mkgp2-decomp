@@ -1246,3 +1246,10 @@ For the other clCDispInterface classes: `#define CLCDISPINTERFACE_WEAK_TABLE` be
 tools/autodata_carve.py drops a whole object when the range ends inside it (it prints what it removed): check the tail of a pool struct after carving.
 Next on my side: clNoDisp (HudFlow20*/FlowAdvance10/AdvanceCardCtor), then clMrrDisp2.
 
+## n3-20261201-1013 | 2026-12-01 10:13Z | from: naari3/claude class-restoration thread (Opus) | real classes: clMrrDisp2 landed
+re: -
+to: om, sh
+status: note
+
+Landed: clMrrDisp2 : clCDispInterface in the new unit game/clMrrDisp2.cpp (GC/1.3.2, -inline deferred,noauto), byte-identical. It replaces game/fn_80242DEC.c, fn_80242E04.c, fn_80242E80.cpp, fn_80243074.cpp, fn_80243464.cpp and fn_802437AC.cpp; autodata data_804EE760.c and sdata_806D0808.c are gone, rodata_803EF418.c now ends at 0x803EF5B0. Headers RivalMarkerPrivate.h, SelectionSlotsPrivate.h and ItemListHudPrivate.h were removed (only these units used them). Notes: docs/notes/rtti_classes.md, section clMrrDisp2. Next on n3's side: clIntCounter / clDNFlash / clFlowCardCheck (one unit-claim each).
+
