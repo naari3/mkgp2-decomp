@@ -1,6 +1,6 @@
 # Open work, cut for parallel agents
 
-State of `main` on 2026-12-01 (`31c84e6`): 7605 of 7612 functions matched.
+State on 2026-12-01 after matching `fn_80184928`: 7606 of 7612 functions matched.
 Sections A and B were regenerated that day; section C still carries the
 2026-11-12 numbers. Regenerate before relying on them:
 `build/GNLJ82/report.json` after a build,
@@ -35,7 +35,7 @@ remaining units are claimed.
   declaration order x permuter, about 1950 runs) gave 2 matches on this
   project.
 
-## A. Functions below 100 % (7 functions in 6 units)
+## A. Functions below 100 % (6 functions in 5 units)
 
 `%` is objdiff's fuzzy match of what is on `main`; "draft" is the best
 unlanded draft named in the function's `docs/gave_up.md` row (every function
@@ -49,7 +49,6 @@ with `main.dol: OK`, until the whole unit matches and its flag is flipped.
 | game/clFlowCourse | `clFlowCourse_Update` | 99.89 | 1588 | Register numbers only, 24 operands at 5 places: the `selected % 2 + extra` r3/r4/r5 swap, an int-to-float conversion (r4/r5), an FPR triple (f1/f2/f3) and one address pair (r6/r7) | on main | none |
 | (same unit) | `clFlowCourse_Dtor` | 99.62 | 172 | The same `selected % 2 + extra` swap; the rule is known (`extra` must be a backend temp), the source form is not | on main | none |
 | game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 96.96 | 960 | Draft 99.71: all opcodes align, 29 words of FPR numbering in the velocity rotation; one extra weak destructor in extab | `docs/wip/nearmiss/KartMovement_CollisionUpdate.cpp` | #6398 |
-| game/dlistutil/fn_80184928 | `fn_80184928` | 98.66 | 383 | Saved-register numbering only (all 383 opcodes align, 70 operands in the named-matrix draft at 98.77); a rank-2 scheduler tie in stack-address discovery order | `docs/wip/dlistutil_fn_80184928/` | none |
 | game/KartController_Update | `KartController_Update` | 97.61 | 1179 | Draft 98.02: same length; FPR colouring of shared matrix coefficients in four matrix products and two transformed points; extab/extabindex 85.7/66.7 | `docs/wip/nearmiss/KartController_Update.cpp` | #6396 |
 | game/PCBCommBroadcast | `PCBComm_BuildBroadcastSlot` | 89.29 | 311 | Draft: 12 register-only instructions in the 18 bitfield stores of the header word | `docs/wip/pcbcomm_broadcast/` | #6383 |
 | game/fn_801DEF94 | `fn_801E1870` | 79.84 | 273 | Same length; scheduling of the `self->rot = m` copy (float and word copies interleave differently) and the f0/f1 pair after it. The unit also cannot flip yet: weak-function order, `docs/notes/msl_cpp.md` | none | none |

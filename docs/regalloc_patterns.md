@@ -3456,3 +3456,21 @@ declared after the destination and source pointers. The search cursor and
 loaded ID then take r4 and r5, while the removal index and destination
 take r9 and r11. All 416 instruction words and the generated unwind record
 match.
+
+### Display-list quad extraction (GC/1.3.2)
+
+In `fn_80184928`, quad and strip primitives both read GX positions. The scan
+walks a descriptor table while the indexed fetch still names the table
+symbol. Reusing the display-list base for the quad scan gives that pointer
+a second lifetime. The allocator can now merge the table address into
+the saved register without emitting a copy. The explicitly advanced quad
+output cursor is declared before the quad index. Advancing it before the
+byte offset puts both additions in the original order.
+
+Sliding the strip copies two older positions and decodes the new third one.
+Using the named previous position for Y and Z and forming the typed address
+of position 1 for X creates the three stack-slot addresses in the original
+order. The pointer-sized conversion on the X load lets the backend use the
+stack-base displacement while keeping those pointer registers. The new
+position's X store uses the saved pointer to position 2. All 383 instructions
+and the two exception table sections match.
