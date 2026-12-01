@@ -30,6 +30,11 @@
       "CarObject_data_806CEE18"
     ]
   },
+  "src/game/clTimeupDisp.cpp": {
+    ".data": ["lbl_804ECA88", "sdata_806D0358_data_804ECA94", "FadeLogoScene_vtable_804ECAA8", "lbl_804ECAC0", "lbl_804ECAD4", "sdata_806D0358_data_804ECAE8", "FadeLogo_vtable_804ECB04", "FadeTaskBase_vtable_804ECB1C", "lbl_8048ED10", "lbl_8048ECF8"],
+    ".rodata": ["lbl_803C35F0", "lbl_803C3600", "lbl_803C3614", "lbl_803C3628", "lbl_803C364C", "lbl_803C365C"],
+    ".sdata": ["lbl_806D0358", "lbl_806D0360", "data_804ECA88_data_806D0368", "lbl_806D0370", "lbl_806D0378", "data_804ECA88_data_806D0380"]
+  },
   "src/game/clMnPopup.cpp": {
     ".rodata": ["lbl_803C2528", "lbl_803C2548", "lbl_803C2558"]
   },

@@ -2459,9 +2459,47 @@ builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
 - The header takes `clYTaskInterface::CanDraw`/`CanUpdate` from
   `game/types/clCpopTasks.h`: adding them to `clRaceCountNum.h` shifted the
   extab of `resultscene.cpp` by 4 bytes (it includes that header).
-- Still hand: `clYTaskManager<clCTaskInterface>` (804ECAC0), which needs the
-  clTimeupDisp TU merged with this header (KillAll and Add are template
-  members it defines).
+- `clYTaskManager<clCTaskInterface>` (804ECAC0) landed next with the
+  clTimeupDisp TU, see the following section.
+
+### clTimeupDisp in clTimeupDisp.cpp (GC/1.3.2 + MSL, 2026-12-01, lane 3)
+
+`src/game/clTimeupDisp.cpp` (0x8020E2D8..0x8020F02C) replaces
+`anon_8020E2D8.cpp`, `fn_8020E388.c`, `fn_8020E3AC.c`, `anon_8020E3D0.cpp`,
+`anon_8020E3D0_nm2.cpp` (which kept every vtable out of the TU with dummy key
+slots and a twin class for ~clYTaskManager) and three autodata files. Real
+classes clTimeupDisp, clTimeupTime, clTimeupInterface, plus the template
+members clYTaskManager<T>::Add / KillAll; the weak clYTaskManager table,
+~clCTaskManager, ~clYTaskManager and ~VHolder<clCTaskManager> come out of the
+compiler here. Every function compiled byte-identical at the first try once
+the helpers were natural (`int Count() { return tasks.size(); }` for the two
+signed `<= 0` / `> 0` tests, the local `clCTaskManager *l = list.p;` in the
+inline clTimeupDisp ctor).
+
+- Generation order: the target's extab blobs are not in address order while
+  extabindex is (the linker sorts extabindex). The extab order is Disp
+  Draw/Update/Finish/Unload/Preload, the factory, then the inline functions
+  it needs (~VHolder<clCTaskManager>, ~clCTaskManager, ~clYTaskManager),
+  ~clTimeupDisp, clTimeupTime Update/Finish, ~clTimeupTime, the clTimeupTime
+  ctor, ~clTimeupInterface, then the template members KillAll and Add at TU
+  end. That is exactly what `-inline deferred,noauto` gives for the source in
+  reverse of that order, and our extab comes out identical. The code itself
+  is in another order (ctor, ~clTimeupInterface and the inline functions
+  before ~clTimeupTime, which is last), so `tools/text_order.json` moves the
+  functions (marked fakematch, same rule as csSceneCoinMilage).
+- Data: the target allocates names, records and tables as factory (Y, C,
+  Disp, YTM), then ~clTimeupTime (Interface base list, Time base list and
+  table, Interface table); our compilers allocate them in front-end order of
+  the definitions, which the generation order above fixes the other way
+  round. `tools/data_order.json` puts `.data`, `.rodata` and `.sdata` in the
+  target order (marked fakematch). The weak clYTaskInterface /
+  clCTaskInterface tables are renamed to lbl_8048ECF8 / lbl_8048ED10 and
+  dropped by mwld; the unnamed std::list / alloc_ptr destructors the
+  compiler emits are unreferenced and dead-stripped.
+- This settles the old note in `docs/thread_tips.md` (thread B, 2026-11-07)
+  that called 0x8020E2D8..0x8020F220 one TU: the second
+  `clYTaskManager<clCTaskInterface>` name and record belong to
+  clCTaskManager.cpp, which builds byte-identical as its own TU.
 
 ### Looked at and skipped by lane 2 (2026-12-01)
 

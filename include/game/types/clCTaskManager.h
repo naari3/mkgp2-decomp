@@ -3,9 +3,9 @@
 
 /* The task list (RTTI names clYTaskManager<clCTaskInterface>, clCTaskManager):
  * an MSL std::list of tasks sorted by id. Needs the MSL C++ headers
- * (docs/notes/msl_cpp.md). The units around the clTimeupDisp task
- * (anon_8020E3D0*.cpp) still use the hand-written TaskListBase/TaskListImpl
- * view of the same object (game/FadeLogo.h). */
+ * (docs/notes/msl_cpp.md). Add and KillAll are defined in
+ * clTimeupDisp.cpp; the anon_80216568* units still use the hand-written
+ * TaskListBase/TaskListImpl view of the same object (game/FadeLogo.h). */
 
 #include <list>
 #include "game/types/clCpopTasks.h"
@@ -20,6 +20,7 @@ public:
     virtual void Draw() = 0;
     bool Add(T *task, int delay);
     void KillAll();
+    int Count() { return tasks.size(); }
 
     std::list<T *> tasks;
 };
