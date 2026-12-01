@@ -1238,6 +1238,45 @@ three autodata pieces) are one unit again, `game/clCSSceneNextRace.cpp`
 - The `clCSPartsYNWindow` base is only declared (`pad18` up to 0x84); its
   code lives in another unit.
 
+### clFlowGpPlease (blocked, 2026-12-01)
+
+The grand prix "next race" panel is one TU, 0x801CCAAC..0x801CDDC4
+(`fn_801CCAAC.cpp` Poll, `fn_801CCD14.cpp` Draw, `fn_801CCDA4.cpp` Update,
+`fn_801CCF2C.cpp` destructor, `GpPleaseInit.cpp` constructor,
+`PanelCda40.cpp` row members), `.rodata` 0x8039B3F8..0x8039B46C (names
+only), `.data` 0x8049B160..0x8049B1C0 (three base lists + vtables, no jump
+tables), `.sdata` 0x806CFE30..0x806CFE58. All six units also match under
+GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
+
+- Classes: `clFlowGpPlease : clFlowProcess` (list `std::list<clMenuNode *>`,
+  timer, active, next), `nsFlowGpPlease::clItemInfoNode :
+  nsMenuUtil::clMenuNode` (owns a 0x160 text object whose member's
+  destructor destroys a sprite: that is why the holder's destructor is 0xB0),
+  `nsMenuUtil::clFilterNode : clMenuNode` (rgb + layer; Poll creates one as
+  the closing fade). `GpLabelPanel` is `nsMenuUtil::clSpriteNode` (its table
+  0x8048EF20 is RankPanel's) and `GpPanelBase` is clMenuNode itself.
+- The five main functions come out byte-identical and in target order with
+  `-inline deferred,noauto` and the source in reverse address order
+  (constructor first). `.data`, `.sdata` and the first two names match.
+- Blocked on the same thing as clCSSceneAttract: after the constructor the
+  target has ItemInfo::Draw, the tween constructor (0x801CDA7C, passed to
+  `__construct_array`), ~clFilterNode, clFilterNode::Draw, the holder's
+  destructor, the list destructor and ~clItemInfoNode. Deferred mode emits
+  the tween constructor right after Poll (its first user) and the others in
+  the order holder, list, ItemInfo, Filter; neither the position of
+  out-of-class `inline` definitions nor `noauto`/`auto` changes that.
+  Normal mode with a `#pragma defer_codegen on/off` region for the five
+  main functions keeps them in order but still drains the inline exports
+  as list, tween, holder, ItemInfo, Filter, and puts the class names in the
+  wrong order (ItemInfo, clMenuNode, Filter, then clFlowGpPlease).
+- Also open: the target names clMenuNode before clItemInfoNode in `.rodata`;
+  deferred mode gives the reverse (the derived name first, as for the
+  clFlowGpPlease/clFlowProcess pair).
+- Drafts: `docs/wip/clFlowGpPlease/` (`_deferred.cpp` is the full TU in
+  reverse order; `_forward_deferregion.cpp` the normal-mode variant). Compile
+  alone with `tools/helpers/rtti_probe_cc.sh` and the MSL include flags from
+  `cflags_msl_cpp`.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see
@@ -1290,6 +1329,12 @@ Looked at and not done:
 | clNoDisp | `HudFlow20*`, `FlowAdvance10.c`, `AdvanceCardCtor.cpp` | Normal (not deferred) shape, but an unknown 0x3C object `lbl_804EE88C` sits between the jump table and the class data. It looks like a weak clCounterInterface table, and the name strings suggest the TU also holds clNameDisp (`HudFlow24*`). Find out what that object is, then merge both. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | Blocked on one ordering conflict, see "clCSSceneAttract (blocked)" below: the data needs deferred-to-end-of-file, the code needs four inline functions kept back until after the page class actions, and our compilers cannot do both. (n3, 2026-12-01) |
+| clFlowGpPlease + clItemInfoNode + clFilterNode | `fn_801CCAAC.cpp` .. `PanelCda40.cpp` (6 units) | Same inline-export ordering blocker as clCSSceneAttract, see "clFlowGpPlease (blocked)". (n3, 2026-12-01) |
+| clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
+| clFlowCard | `fn_801BA9A0.cpp`, `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6) | Its data (`autodata/data_8049A890.c`) also holds tables of the unit before (0x801BA14C..). A large TU; not started. (n3, 2026-12-01) |
+| nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | C units (the hit block is a large C file); would have to become C++ first. (n3, 2026-12-01) |
+| nsFlowBtPlease::clPlayerPlate | `autodata/data_8049B530.c` | Its data has typeinfo-prefixed zero blocks nobody explained yet. (n3, 2026-12-01) |
+| clEzNamCam2 family, clMnPopup/clMnPopupCoin/clMnTaskManager, clCTaskManager, nsG2DLoad / clTPLLoad | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. Not started. (n3, 2026-12-01) |
 | clGameBattle / clGameWorld | `VSMode_FrameUpdate.c` | Patchwork file (three `_pN` parts); the constructor is C on purpose because the C++ form loads the string-pool base at the wrong place. |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clItemBoxManager + teSingleton | `clItemBoxManager.cpp`, `_ListDtors.cpp`, `_nm1.cpp`, `clItemBox_FactoryCreate.cpp`, `SpawnTable.c` (`autodata/data_803F9CD8.c`) | One TU by the data (base list, table, weak base table right after `clItemBox.cpp`'s data) but the units match under three compilers (default, GC/2.7 for FactoryCreate, GC/2.0 for `_nm1` with its list template); `clItemBox.cpp` may be the same TU too. Settle one compiler first. (n3, 2026-12-01) |
