@@ -3257,3 +3257,13 @@ saved-register assignments throughout the constructor. The last mode argument
 of the driver constructor is a selection between two values of the same enum.
 The compiler branches between their immediates. With literal int zero and two
 it computes an arithmetic mask instead.
+
+### Interleaved floating-point arguments in a panel initializer (GC/1.3.2)
+
+In the ranking display, the panel initializer takes three coordinates directly
+after the frame count. Placing them last leaves the PowerPC GPR and FPR argument
+locations intact, but changes when MWCC schedules the conditional X coordinate
+relative to the integer arguments. The screen and character IDs occupy opposite
+nibbles of one byte. Expressing one access through a pointer-sized integer keeps
+the frontend from hoisting the shared load across the conditional. The backend
+then emits one byte load for both IDs at the original position.

@@ -2247,7 +2247,7 @@ config.libs = [
             Object(Matching, "game/fn_801D1800.cpp"),
             Object(Matching, "game/fn_801D1D9C.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/fn_801D1890.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-i include/libc"]),
-            Object(NonMatching, "game/ranking_display.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i include/libc"], mw_version="GC/1.3"),
+            Object(Matching, "game/ranking_display.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i include/libc"]),
             Object(Matching, "game/fn_801BA9A0.cpp"),
             Object(Matching, "game/fn_801E9594.cpp"),
             Object(Matching, "game/fn_801E81D8.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),

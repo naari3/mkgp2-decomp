@@ -1,6 +1,7 @@
 #include "game/RankingFlow_private.h"
 #include "game/clFlowCourse.h"
 #include "game/singleton.h"
+#include "game/types/size_t.h"
 extern "C" {
 extern const char lbl_8039C5BC[];
 extern const float ranking_display_rodata_8039C55C[];
@@ -149,10 +150,11 @@ struct RankingText : RankingAnim {
 };
 struct RankingFlow;
 struct RankingPanel {
-    char data[0x7A8];
+    char data[sizeof(RankingSpriteOwnerView)];
     RankingPanel(RankingFlow *, int, unsigned char *, const char *, int, const char *);
-    void Init(int, int, int, int, unsigned char, int, const char *, int, const char *, int,
-              RankingWorld *, RankingLights *, float, float, float);
+    void Init(int frames, float fromX, float toX, float y, int position, int screen, int character,
+              unsigned char variant, int style, const char *name, int number, const char *title,
+              int label, RankingWorld *world, RankingLights *lights);
 };
 #include "game/RankingDisplayBase_private.h"
 struct RankingFlow : RankingDisplayBase {
@@ -169,13 +171,17 @@ inline RankingPanel::RankingPanel(RankingFlow *owner, int i, unsigned char *slot
                                   int number, const char *title) {
     int label = !fn_802315F8(i) ? -1 : ((*(unsigned short *)(slot + 6) >> 5) & 15);
     unsigned int flag = (slot[6] >> 1) & 3;
-    int variant = flag >= 2;
+    int variant = flag >= 2 ? 1 : 0;
     int position = owner->count;
     int y = position / 2 == 0 ? 206 : 346;
     int target = (position & 1) == 0 ? 174 : 466;
-    Init(15, position, slot[4] & 15, (slot[4] >> 4) & 15, variant != 0, (slot[6] >> 6) & 3,
-        name, number, title, label, owner->world, owner->lights,
-        (float)((position & 1) == 0 ? -146 : 768), (float)target, (float)y);
+    /* fakematch (regalloc): forming the screen-byte address as an integer keeps
+     * IRO from hoisting both nibble reads. The backend shares one byte load. */
+    Init(15, (float)((position & 1) == 0 ? -146 : 768), (float)target, (float)y,
+         position, *reinterpret_cast<unsigned char *>(reinterpret_cast<size_t>(slot) + 4) & 15,
+         (slot[4] >> 4) & 15, variant != 0,
+         ((unsigned char)reinterpret_cast<const char *>(slot)[6] >> 6) & 3,
+         name, number, title, label, owner->world, owner->lights);
 }
 static inline RankingFlowIter RankingInsertAt(RankingFlowList *list, const RankingFlowIter &last, RankingAnim *const &entry) {
     return DoublyLinkedList_PushBefore(list, &last, &entry);
@@ -230,8 +236,10 @@ RankingFlow::RankingFlow() : RankingDisplayBase(), list() {
     RankingAdd(&list, entry);
     entry = new RankingLabel(0x17AE, lbl_806D9FDC);
     SetTrack(&entry->tracks[1], lbl_806D9FA8, lbl_806D9FE0, lbl_806D9FE4);
-    SetTrack(&entry->tracks[2], lbl_806D9FAC, lbl_806D9FAC, lbl_806D9FAC);
-    SetTrack(&entry->tracks[0], lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FD4);
+    RankingAnim *trackOwner = entry;
+    SetTrack(&trackOwner->tracks[2], lbl_806D9FAC, lbl_806D9FAC, lbl_806D9FAC);
+    trackOwner = entry;
+    SetTrack(&trackOwner->tracks[0], lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FD4);
     RankingAdd(&list, entry);
     RankingText *text = new RankingText(fn_8013C100(g_cupId, g_longRoundFlag, -1));
     text->layer = 5;
@@ -258,6 +266,6 @@ RankingFlow::RankingFlow() : RankingDisplayBase(), list() {
         }
     }
 }
-typedef char RankingFlowSizeCheck[sizeof(RankingFlow) == 0x3C ? 1 : -1];
-typedef char RankingTextSizeCheck[sizeof(RankingText) == 0x2C4 ? 1 : -1];
-typedef char RankingLabelSizeCheck[sizeof(RankingLabel) == 0x94 ? 1 : -1];
+typedef char RankingFlowSizeCheck[sizeof(void *) != 4 || sizeof(RankingFlow) == 0x3C ? 1 : -1];
+typedef char RankingTextSizeCheck[sizeof(void *) != 4 || sizeof(RankingText) == 0x2C4 ? 1 : -1];
+typedef char RankingLabelSizeCheck[sizeof(void *) != 4 || sizeof(RankingLabel) == 0x94 ? 1 : -1];
