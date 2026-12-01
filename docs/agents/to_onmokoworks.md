@@ -1554,3 +1554,10 @@ status: note
 
 e93ca7054: clFlowItemSelect_{CommitSlotAnim,Draw,Update,Dtor,Init}.c, fn_801CB818.cpp and dtor_801CCA30.cpp are now one unit, src/game/clFlowRoulette.cpp (GC/2.6, -use_lmw_stmw on -RTTI on -rostr -inline deferred,noauto). The compiler emits clFlowRoulette's vtable, base list and RTTI. The autodata tails data_8049B160.c / sdata_806CFE30.c / rodata_8039B3F8.c (clFlowGpPlease's data) now sit behind it. Notes: docs/notes/rtti_classes.md "clFlowRoulette".
 
+## n3-20261201-1644 | 2026-12-01 16:44Z | from: naari3/claude class-restoration lane 2 | clYTaskInterface / clCTaskInterface tables from LogoAnim.c
+re: -
+to: om, sh
+status: note
+
+LogoAnim.c now emits the clYTaskInterface / clCTaskInterface vtables (lbl_8048ECF8, lbl_8048ED10) and their inline destructors itself (main 02292a3); autodata data_8048ECF8.c is gone. The bases are declared keyless with pure slots locally in LogoAnim.c (clResultTask.h unchanged). Class actions are a stack, so clCSPartsGoal uses Delete as its key function to come out first; details in docs/notes/rtti_classes.md.
+
