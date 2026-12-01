@@ -433,6 +433,86 @@ in .rodata at 0x80368D80. A definition after its users puts it in .data.
 The ending object's exception table at 0x8000F644 needs four-byte
 alignment. The existing EXTAB_ALIGN4_TUS rule restores its linked address.
 
+### clCSSceneAttract (blocked, 2026-12-01)
+
+`Scene_8014E0C4.cpp` (0x8014D540..0x80157940, GC/2.6) is the attract
+scene. What the RTTI and the vtables say:
+
+| class | vtable | ctor | slots (dtor, Release, Update, Draw, IsDone) |
+| --- | --- | --- | --- |
+| clCSSceneAttract : clSceneInterface | 0x8048FD98 (keyed) | 0x8014D540 (mode, arg), 0x8014F3D8 () | F2DC, F5A8, E804, E618 (4 slots) |
+| clCSSceneAttract::clTaskInterface | 0x8048FF80 (keyless) | inline | 77D4, 781C, 77D0, 77C4, 77C8 |
+| clCSPartsTitle | 0x8048FE14 | inline | 2968, 2930, F164, 2A00, 29EC |
+| clCSPartsRanking | 0x8048FE3C | inline | 2B64, 2B2C, 2C00, 3518, 3504 |
+| clCSPartsNamco | 0x8048FE64 | inline | 35CC, 3594, 3668, 376C, 3758 |
+| clCSPartsNintendo | 0x8048FE8C | inline | 3A74, 3A3C, 3AFC, 3C00, 3BEC |
+| clCSPartsSales | 0x8048FED8 | 0x8014E118 | 3F08, 3ED0, 4304, 53AC, 5398 |
+| clCSPartsKart : clItemBoxResponder | 0x8048FF20 | inline | 571C, 56A0 |
+| clCSPartsExplain | 0x8048FF3C | 0x8014D88C | 5774, 573C, 58CC, 6FD4, 6FC0 |
+| clCSPartsNamcam | 0x8048FF64 | inline | 7278, 7240, 7378, 76EC, 76D8 |
+| clCSPartsNamcam2 | 0x8048FFC0 (keyed) | 0x8014FC40 | F6F4, F81C, F8FC, F854, F6E0 |
+| clCSPartsRogo2 | 0x8048FFE8 (keyed) | 0x801500F4 | FE10, FEC4, 0004, FEFC, FE08 |
+| clCSPartsSales2 | 0x80490010 (keyed) | 0x80151F08 | 092C, 0BE4, 1234, 0C1C, 0924 |
+
+(addresses are 0x8015xxxx / 0x8014xxxx by context; the old names in the file
+are SceneFactory/StatusScene/StatusView = clCSSceneAttract, LoaderBase/
+SceneBase/Base = clTaskInterface, EntryScene = Title, CourseDemoScene =
+Ranking, StatusNoticeScene = Namco, StatusLogoScene = Nintendo, DemoScene1C0
+= Sales, DemoKart = Kart, DemoScene = Explain, AttractScene = Namcam,
+NamCamPanelC/RankingScene = Namcam2, TextPanelC/SelectScene = Rogo2,
+RaceSceneC/TitleScene = Sales2.) Title's Update (0x8014F164) is the only
+page member in the main code; the Title constructor calls it through the
+vtable.
+
+The `.data` order is: clCSSceneAttract base list + vtable, the jump tables
+of the constructor and of `Update`, then Title, Ranking, Namco, Nintendo,
+Sales, Kart, Explain, Namcam, clTaskInterface, Namcam2, Rogo2, Sales2. That
+is exactly the class-action stack of a file deferred to its end (keys of
+Sales2, Rogo2, Namcam2 parsed before the scene's destructor, the other
+classes keyless and queued while the code is generated), so the unit is
+`-inline deferred` and the source is in reverse address order.
+
+The conflict is in `.text`. After the page members (class actions, in that
+same order) the target has clTaskInterface's five members and then
+0x80157820 (an inline list constructor passed to `__construct_array`),
+0x80157850 and 0x801578C8 (two inline list destructors). All four of
+clTaskInterface's destructor, 0x80157820, 0x80157850 and 0x801578C8 are
+referenced by address only (exception-table cleanups and the
+`__construct_array` argument) from the constructors 0x8014D540 and
+0x8014D88C, and their exception-table entries sit right after 0x8014E04C.
+Under deferred codegen to the end of the file our compilers drain these
+inline exports right after the first function that names them (toy files,
+GC/1.2.5, 1.3.2, 2.0, 2.6, 2.7, 3.0a3, 3.0a5.2: always immediate), which
+puts clTaskInterface's destructor right after 0x8014D540.
+
+What was tried:
+
+- The whole unit as real classes, reverse order, `-inline deferred,auto
+  -RTTI on`: every function's code identical (87 of 87, after the vtable
+  relocations are normalised), but the four exports land early.
+- Forward order, non-deferred, the main code inside one
+  `#pragma defer_codegen on` ... `off` region and the clTaskInterface
+  members, then the list functions, defined inline AFTER the region (the
+  export list is only flushed at the next non-function declaration, see
+  `docs/matching_rules.md`): code AND function order identical. But then
+  every vtable comes after the two jump tables (the `off` drains the
+  functions, the class actions still wait for the end of the file).
+- Needed for the target's `SprScene::Draw`/`~SprInst` order in that mode:
+  `~SprInst` declared in the class and defined `inline` right after
+  0x80154304, before `Draw`.
+
+So the open question is how one unit can have its class actions before the
+jump tables (deferred to the end) and still keep four address-only inline
+exports back until after the last class action. Until that is answered
+the hand tables stay. `docs/wip/clCSSceneAttract/` keeps the second
+attempt (`mix_forward_deferregion.cpp`: clCSSceneAttract and clTaskInterface
+already real, the pages still C views; compile it alone with
+`-Cpp_exceptions on -RTTI on -inline auto`, GC/2.6) and the scratch scripts
+used: `reorder.py` (reverse the function chunks, keep the per-function
+pragma state), `mix.py` (reverse only the functions before a marker into a
+`defer_codegen` region) and `ocmp.py` (compare two objects function by
+function with relocations normalised, then the function order).
+
 ### clCSPartsGetTitle and clCSSceneGetTitle (GC/2.6, 2026-12-01)
 
 `game/resultscene/resultscene_nm1.cpp` was a non-deferred file in address
@@ -1124,7 +1204,7 @@ Looked at and not done:
 | --- | --- | --- |
 | clNoDisp | `HudFlow20*`, `FlowAdvance10.c`, `AdvanceCardCtor.cpp` | Normal (not deferred) shape, but an unknown 0x3C object `lbl_804EE88C` sits between the jump table and the class data. It looks like a weak clCounterInterface table, and the name strings suggest the TU also holds clNameDisp (`HudFlow24*`). Find out what that object is, then merge both. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
-| clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
+| clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | Blocked on one ordering conflict, see "clCSSceneAttract (blocked)" below: the data needs deferred-to-end-of-file, the code needs four inline functions kept back until after the page class actions, and our compilers cannot do both. (n3, 2026-12-01) |
 | clGameBattle / clGameWorld | `VSMode_FrameUpdate.c` | Patchwork file (three `_pN` parts); the constructor is C on purpose because the C++ form loads the string-pool base at the wrong place. |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clItemBoxManager + teSingleton | `clItemBoxManager.cpp`, `_ListDtors.cpp`, `_nm1.cpp`, `clItemBox_FactoryCreate.cpp`, `SpawnTable.c` (`autodata/data_803F9CD8.c`) | One TU by the data (base list, table, weak base table right after `clItemBox.cpp`'s data) but the units match under three compilers (default, GC/2.7 for FactoryCreate, GC/2.0 for `_nm1` with its list template); `clItemBox.cpp` may be the same TU too. Settle one compiler first. (n3, 2026-12-01) |
