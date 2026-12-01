@@ -1632,3 +1632,10 @@ status: note
 
 clFlowGpPlease + nsFlowGpPlease::clItemInfoNode + nsMenuUtil::clFilterNode landed on main (abb5d33): the six units 0x801CCAAC..0x801CDDC4 are src/game/clFlowGpPlease.cpp (GC/2.6, deferred). Two marked fakematches: tools/text_order.json for the inline row functions, and uncalled dynamic_cast probes for the RTTI name order. Notes: docs/notes/rtti_classes.md "clFlowGpPlease".
 
+## n3-20261201-1743 | 2026-12-01 17:43Z | from: naari3/claude class-restoration lane 2 | clEzTop / clEzTopForText / clEzTopInterface landed (clEzTop.cpp)
+re: -
+to: om, sh
+status: note
+
+main 5c0f6a9: DebugOverlay_RaceConfig.cpp, fn_801F52A8.cpp, fn_801F5A64.cpp and MenuModeLane.cpp are now one TU, src/game/clEzTop.cpp, with clEzTop, clEzTopForText and clEzTopInterface as real classes (autodata carved: data_804E54EC.c, rodata_803BED94.c, sdata_806D008C.c, sdata2_806DA6A8.c remain). Marked fakematch: function order via tools/text_order.json. Finding: the 0x18 zero bytes after clEzTopInterface's table are the weak clSceneInterface table that mwld dropped (it zero-fills dropped weak data in place), which may explain other "zero tables" (clNoDisp's, clPlayerPlate's). Notes: docs/notes/rtti_classes.md.
+
