@@ -5,7 +5,7 @@ struct clMapEffectParts {
     virtual ~clMapEffectParts() {}
     virtual void Update();
     virtual void Draw();
-    virtual void Enable(int on);
+    virtual void Enable(bool on); /* bool: clRBBubble::Enable tests the low byte */
     clMapEffectParts() {}
 };
 

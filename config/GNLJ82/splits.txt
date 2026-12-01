@@ -7406,11 +7406,8 @@ game/objview/fn_8018D068.cpp:
 	.data       start:0x80495DF8 end:0x80495E30
 	.sdata      start:0x806CFC08 end:0x806CFC18
 
-game/autodata/sdata_806CFC18.c:
-	.sdata      start:0x806CFC18 end:0x806CFC30
-
 game/autodata/data_80495E30.c:
-	.data       start:0x80495E30 end:0x80495E80
+	.data       start:0x80495E30 end:0x80495E50
 
 game/autodata/rodata_80377F60.c:
 	.rodata     start:0x80377F60 end:0x80377F6C
@@ -7438,34 +7435,13 @@ game/objview/fn_8018D82C.cpp:
 	extabindex  start:0x80026F54 end:0x80026F60
 	.text       start:0x8018D82C end:0x8018D968
 
-game/objview/fn_8018D968.cpp:
-	extab       start:0x80011F50 end:0x80011F68
-	extabindex  start:0x80026F60 end:0x80026F6C
-	.text       start:0x8018D968 end:0x8018DAD0
-
-game/objview/fn_8018DAD0.c:
-	extab       start:0x80011F68 end:0x80011F70
-	extabindex  start:0x80026F6C end:0x80026F78
-	.text       start:0x8018DAD0 end:0x8018DFC4
-	.rodata     start:0x80377F70 end:0x80378018
-
-game/autodata/rodata_80378018.c:
-	.rodata     start:0x80378018 end:0x80378078
-
-game/misc3d/fn_8018DFC4.c:
-	extab       start:0x80011F70 end:0x80011F78
-	extabindex  start:0x80026F78 end:0x80026F84
-	.text       start:0x8018DFC4 end:0x8018E000
-
-game/objview/fn_8018E000.c:
-	extab       start:0x80011F78 end:0x80011F80
-	extabindex  start:0x80026F84 end:0x80026F90
-	.text       start:0x8018E000 end:0x8018E108
-
-game/objview/fn_8018E108.cpp:
-	extab       start:0x80011F80 end:0x80011FB4
-	extabindex  start:0x80026F90 end:0x80026F9C
-	.text       start:0x8018E108 end:0x8018E37C
+game/objview/clRBBubble.cpp:
+	extab       start:0x80011F50 end:0x80011FB4
+	extabindex  start:0x80026F60 end:0x80026F9C
+	.text       start:0x8018D968 end:0x8018E37C
+	.rodata     start:0x80377F70 end:0x80378078
+	.data       start:0x80495E50 end:0x80495E80
+	.sdata      start:0x806CFC18 end:0x806CFC30
 
 game/objview/clRBSatellite.cpp:
 	extab       start:0x80011FB4 end:0x80011FC4

@@ -832,6 +832,27 @@ and absorbed `ShadowAreaMgr_Dtor.c`, `dtor_800AA980.c`, `ShadowAreaEdge_Dtor.c`,
 - Extab data order (teSingleton's destructor before BuildFromArchive) stays in
   `tools/extab_order.json`.
 
+### clRBBubble (2026-12-01)
+
+`game/objview/clRBBubble.cpp` holds `class clRBBubble : public
+clMapEffectParts` (the rising bubbles of the Rainbow course) and replaced
+`objview/fn_8018D968.cpp`, `fn_8018DAD0.c`, `fn_8018E000.c`,
+`fn_8018E108.cpp`, `misc3d/fn_8018DFC4.c` and the autodata
+`rodata_80378018.c`, `sdata_806CFC18.c` and the tail of `data_80495E30.c`.
+
+- `clMapEffectParts::Enable` takes `bool`, not `int`: `clRBBubble::Enable`
+  tests only the low byte. The header and every `Enable__16clMapEffectPartsFi`
+  rename are now `Fb`.
+- `-inline deferred,auto`, definitions in reverse address order.
+- `Update` copies a Vec3 constant with integer loads and stores: the local
+  `Vec3` is a `#pragma cplusplus off` typedef (a C aggregate). A C++ struct
+  copies it member by member with float loads, 4 bytes longer.
+- The RainLens helpers at 0x8018D64C..0x8018D968 (`fn_8018D64C.c`,
+  `fn_8018D6F0.c`, `fn_8018D7CC.c`, `fn_8018D82C.cpp`, "rain_l.dat") are not
+  part of this unit: put in it, they move its `.rodata` by 4. They belong to
+  the TU before (clDKRain, `fn_8018D068.cpp`), whose `.rodata` ends at
+  0x80377F6C; the bubble unit starts 16-aligned at 0x80377F70.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange and their base clCSPartsInerface**
