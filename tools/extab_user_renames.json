@@ -1,4 +1,42 @@
 {
+  "src/game/clEnemyRunInterface.cpp": {
+    "#preserve_comment": "1",
+    "__dt__15clEnemyRunType2Fv": "fn_801EC404",
+    "CalcSteering__15clEnemyRunType2Ff": "EnemyRunType2_CalcSteering",
+    "__ct__15clEnemyRunType2Fiiiii": "EnemyRunType2_Init",
+    "CalcSteering__15clEnemyRunType1Ff": "EnemyRunType1_CalcSteering",
+    "__ct__15clEnemyRunType1Fiiiii": "EnemyRunType1_Init",
+    "__dt__15clEnemyRunType1Fv": "fn_801F0BD4",
+    "__ct__19clEnemyRunInterfaceFiiiii": "EnemyRun_BaseInit",
+    "__dt__19clEnemyRunInterfaceFv": "fn_801F05A8",
+    "CalcSteering__19clEnemyRunInterfaceFf": "fn_801ECAFC",
+    "__sinit_clEnemyRunInterface_cpp": "fn_801F0C80",
+    "__vt__15clEnemyRunType2": "lbl_804E4BEC",
+    "__vt__15clEnemyRunType1": "lbl_804E4C08",
+    "__vt__19clEnemyRunInterface": "lbl_804E4C18",
+    "__RTTI__19clEnemyRunInterface": "lbl_806CFFD8",
+    "__RTTI__15clEnemyRunType2": "lbl_806CFFE0",
+    "__RTTI__15clEnemyRunType1": "lbl_806CFFE8",
+    "@918": "lbl_804E4BE0",
+    "@2433": "lbl_804E4BFC",
+    "@917": "lbl_803BDE48",
+    "@919": "lbl_803BDE58",
+    "@1041": "lbl_803BDE6C",
+    "@1042": "lbl_803BDE94",
+    "@1043": "lbl_803BDEA8",
+    "@1044": "lbl_803BDEB4",
+    "@2432": "lbl_803BDEC4",
+    "__ct__12EnemyRunPathFii": "PathFollower_Init",
+    "__dt__12EnemyRunPathFv": "fn_801DC29C",
+    "__dt__23VHolder<12EnemyRunPath>Fv": "dtor_801F0B58",
+    "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",
+    "__dt__12CollisionVecFv": "dtor_80036E40",
+    "__dt__23RivalAvoidanceCandidateFv": "dtor_801EECD8",
+    "__ct__21PhysicsCollisionShapeFii": "fn_802091BC",
+    "__dt__21PhysicsCollisionShapeFv": "dtor_80209180",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree"
+  },
   "src/game/clEnemyThink.cpp": {
     "#preserve_comment": "1",
     "Respond__12clEnemyThinkFPfPfPf": "fn_801E5A84",
@@ -434,19 +472,10 @@
     "extab_MemoryManager_TimedFree": "@etb_80005FDC",
     "extabindex_MemoryManager_TimedFree": "@eti_8001FC34"
   },
-  "src/game/KartPhysics_ApplyCollisionForce.cpp": {
-    "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",
-    "@108": "@etb_80016CEC",
-    "@109": "@eti_80028B5C"
-  },
   "src/game/Terrain_WallEdgeTest.c": {
     "emptyWallSegment": "extern:Terrain_WallEdgeTest_rodata_802E9828",
     "@53": "@etb_80005C88",
     "@54": "@eti_8001F8C8"
-  },
-  "src/game/KartPhysics_GroundedMovement.cpp": {
-    "@418": "@etb_80016D5C",
-    "@419": "@eti_80028B8C"
   },
   "src/game/Object_Color.c": {
     "extab_Object_SetColorRGBA": "@etb_80005960",
@@ -3279,10 +3308,6 @@
     "__dt__14Holder801DC460Fv": "dtor_801DC460",
     "__dt__13Owned801DC460Fv": "PathCursor_Free"
   },
-  "src/game/dtor_801F0B58.cpp": {
-    "__dt__14Holder801F0B58Fv": "dtor_801F0B58",
-    "__dt__13Owned801F0B58Fv": "fn_801DC29C"
-  },
   "src/game/clFlowAttract_Init.cpp": {
     "__ct__11AttractFlowFv": "clFlowAttract_Init",
     "__ct__8FlowBaseFv": "InitializeFrameSelection",
@@ -3454,40 +3479,6 @@
   },
   "src/game/dtor_801F6B44.cpp": {
     "__dt__10PaletteRefFv": "dtor_801F6B44",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/fn_801F05A8.cpp": {
-    "__dt__17PathOwner801F05A8Fv": "fn_801F05A8",
-    "__dt__8PathUserFv": "fn_801DC29C",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/fn_801EC404.cpp": {
-    "__dt__17PathOwner801EC404Fv": "fn_801EC404",
-    "__dt__15clEnemyRunType2Fv": "fn_801EC404",
-    "CalcSteering__15clEnemyRunType2Ff": "EnemyRunType2_CalcSteering",
-    "__ct__15clEnemyRunType2Fiiiii": "EnemyRunType2_Init",
-    "__ct__19clEnemyRunInterfaceFiiiii": "EnemyRun_BaseInit",
-    "__dt__19clEnemyRunInterfaceFv": "fn_801F05A8",
-    "CalcSteering__19clEnemyRunInterfaceFf": "fn_801ECAFC",
-    "__vt__15clEnemyRunType2": "lbl_804E4BEC",
-    "__vt__19clEnemyRunInterface": "extern:lbl_804E4C18",
-    "__RTTI__15clEnemyRunType2": "lbl_806CFFE0",
-    "__RTTI__19clEnemyRunInterface": "global:lbl_806CFFD8",
-    "__dt__8PathUserFv": "fn_801DC29C",
-    "@25": "extern:lbl_803BDE48",
-    "@27": "extern:lbl_803BDE58",
-    "@26": "lbl_804E4BE0",
-    "@40": "@etb_80016BDC",
-    "@41": "@eti_80028AA8",
-    "@51": "@etb_80016C04",
-    "@52": "@eti_80028AB4",
-    "@54": "@etb_80016C0C",
-    "@55": "@eti_80028AC0",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/fn_801F0BD4.cpp": {
-    "__dt__17PathOwner801F0BD4Fv": "fn_801F0BD4",
-    "__dt__8PathUserFv": "fn_801DC29C",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/fn_801F6860.cpp": {
@@ -9098,16 +9089,6 @@
     "@81": "@etb_80017688",
     "@82": "@eti_8002906C"
   },
-  "src/game/PhysicsState_KartCollisionCheck.cpp": {
-    "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",
-    "__ct__21PhysicsCollisionShapeFii": "fn_802091BC",
-    "__dt__21PhysicsCollisionShapeFv": "dtor_80209180",
-    "@162": "@etb_80016C5C",
-    "@163": "@eti_80028B38"
-  },
-  "src/game/PhysicsState_WallCollisionCheck.cpp": {
-    "__dt__19PhysicsCollisionVecFv": "dtor_80036E40"
-  },
   "src/game/mapobject/fn_8017BCF8.cpp": {
     "__ct__8clModelMFP10clNormal3DP8ModelDef": "fn_8017BCF8",
     "__vt__7clModel": "clModel_vtable_80491758",
@@ -13422,18 +13403,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/fn_801EE36C.cpp": {
-    "__dt__12CollisionVecFv": "dtor_80036E40"
-  },
-  "src/game/fn_801ED798.cpp": {
-    "__dt__12CollisionVecFv": "dtor_80036E40",
-    "@244": "@etb_80016CD4",
-    "@245": "@eti_80028B50",
-    "@248": "@etb_80016CD4",
-    "@249": "@eti_80028B50",
-    "@262": "@etb_80016CD4",
-    "@263": "@eti_80028B50"
-  },
   "src/game/fn_801F7604.cpp": {
     "__dt__12ColorDrawS56Fv": "dtor_801F7AD0",
     "__dt__10TexDrawS56Fv": "dtor_801F7A74",
@@ -13585,27 +13554,6 @@
     "__ct__12FigureSpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/AI_CalcRivalAvoidance.cpp": {
-    "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",
-    "__dt__23RivalAvoidanceCandidateFv": "dtor_801EECD8",
-    "@184": "@etb_80016D1C",
-    "@185": "@eti_80028B74"
-  },
-  "src/game/EnemyRun_BaseInit.cpp": {
-    "@152": "@etb_80016D94",
-    "@153": "@eti_80028BB0",
-    "@144": "@etb_80016D94",
-    "@145": "@eti_80028BB0",
-    "__ct__13EnemyRunStateFiiiii": "EnemyRun_BaseInit",
-    "__ct__12EnemyRunPathFii": "PathFollower_Init",
-    "__dt__12EnemyRunPathFv": "fn_801DC29C",
-    "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",
-    "__dt__23VHolder<12EnemyRunPath>Fv": "dtor_801F0B58",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "@147": "@etb_80016D94",
-    "@148": "@eti_80028BB0"
   },
   "src/game/fn_8023F5B4.cpp": {
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",

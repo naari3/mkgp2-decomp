@@ -2023,6 +2023,52 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   through `char *` / private structs. Turning them into members with the
   real fields is the next step (port-neutral, no codegen change expected).
 
+### clEnemyRun: 27 units merged into clEnemyRunInterface.cpp (lane 2, landed 2026-12-01)
+
+`game/clEnemyRunInterface.cpp` replaces `fn_801EC404.cpp` .. `fn_801F0C80.c`
+(0x801EC404..0x801F0CBC, 27 units: the PhysicsState accessors,
+`PhysicsState_*Collision*.cpp`, `KartPhysics_*.cpp`, `AI_CalcRivalAvoidance.cpp`,
+`EnemyRun_BaseInit.cpp`, the Type1/Type2 units and the old hand-written
+destructors) and `autodata/data_804E4BFC.c`, `sdata_806CFFE8.c`; the headers
+`types/clEnemyRunInterface.h`, `PathOwner.h`, `PathUserHolder.h`,
+`PathUser.h` went with them. Real classes: `clEnemyRunInterface` (the
+0x198-byte enemy-run state, `VHolder<EnemyRunPath>` at +4, virtual dtor,
+virtual `CalcSteering`) and its two steering variants `clEnemyRunType1` /
+`clEnemyRunType2`. The compiler emits both base lists, all three vtables and
+RTTI records, the three names, and the weak `VHolder<EnemyRunPath>` dtor.
+
+- **GC/2.6, `-use_lmw_stmw on -RTTI on -rostr -Cpp_exceptions on -inline
+  deferred`**; every unit matched under that one flag set as C++ except
+  `dtor_801EECD8.c` (a parameter named `this`), which is now simply the weak
+  `~RivalAvoidanceCandidate` of the rival-avoidance part.
+- **Reverse source order**, as in clEnemyThink, including inside the old
+  multi-function units (the 25 PhysicsState accessors and the two byte
+  setters are written last-first too).
+- **All three dtors are out of line**: the target has `~clEnemyRunInterface`
+  (fn_801F05A8) right before the ctor and `~clEnemyRunType1` (fn_801F0BD4)
+  after the weak VHolder dtor, i.e. defined second in the file. Inline ones
+  land after their first user instead.
+- **The sinit is real.** The seven floats at 0x806D1930 are this TU's
+  globals initialised from `.sdata2` constants; defining them here makes the
+  compiler's `__sinit_clEnemyRunInterface_cpp` (= fn_801F0C80) the last
+  function, after the Type1 dtor, as in the target. The TU now owns `.sbss`
+  0x806D1930..0x806D194C (the rival-avoidance function statics after it are
+  still dtk's).
+- Data then come out in target order on their own: `.data` Type2 base list +
+  table, Type1 base list + table, Interface table; `.sdata` the Interface,
+  Type2, Type1 records; `.rodata` the hand-defined pool block (0x803BD920..),
+  the Type2 and Interface names, the four renewal-line format strings (now
+  literals), then the Type1 name. No fakematch.
+- The free functions keep their old views; each old unit sits in
+  `namespace unit_<name>` so its helpers and views keep their names. The
+  in-TU calls now go through one set of declarations with the real
+  parameter types (clang check), and `constView::lbl_806DA42C` is the const
+  read of the shared zero that GroundedMovement and fn_801ECB04 need
+  (a non-const read reloads it per store).
+- Still byte views: the accessors and the physics functions read the state
+  through `char *` and private structs; turning them into members is the
+  next step (port-neutral).
+
 ### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
 
 `clCGame : clJobRunner` (float x4) now lives in `MiniGameBase.cpp`, flags
@@ -2200,7 +2246,7 @@ Looked at and not done:
 | clSceneInterface (weak table 803FE0C8 + weak dtor dtor_8007D0D4) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) Update: the tables at 804EC1C8..804EC200 and the weak dtors 801FE8B8..801FEBD8 belong to the clMnSetting TU (`anon_801FE3BC.cpp`: .text 801FE3BC..801FEBD8, .data 804EC1A0..804EC200, .sdata 806D01B8..806D01E0, names at 803BFFD8). Nothing references these tables (same open question as clNoDisp). clFloatCntScheduler is keyed in the 8020A454 TU, but its dtor's weak copy fn_801FE970 sits here. Blocked. (n3, 2026-12-01) |
-| clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` (0x801EC5A4..0x801F0C80, ~30 units, kart physics) | Slots spread over the whole range; too big for one step. (n3, 2026-12-01) |
+| clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
 | clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
 | clFlowCard, what was tried (+ nsMenuUtil::clStringNode = TextNode) | `fn_801BA9A0.cpp` (Draw, GC/1.3.2 but trivially movable), `fn_801BAA88.cpp` (GC/2.6 deferred, MSL `vector`) | Tried 2026-12-01 (lane 3): compiling `fn_801BAA88.cpp` with `-RTTI on -rostr` gives the right base list + clFlowCard vtable and four jump tables (sizes 0x20,0x24,0x24,0x2C; the target has 0x24,0x20,0x24,0x2C), but also local base lists and RTTI records for std::exception / logic_error / length_error / out_of_range from the MSL `vector` instantiation, which the target does not have here (8049A9B0+0x2C is directly the TextNode base list; .sdata 0x806CFD90.. holds only 4 RTTI records). Our cw25 MSL headers define those exception classes inline; the original's apparently did not. The exception locals might be dead-stripped at link once the weak vtables dedupe (untested). A second mismatch: the target emits the jump tables in the order fn_801C02C4, fn_801BBAF0, fn_801BD038, fn_801C0C30, while deferred generation gives address order (BBAF0, BD038, C02C4, C0C30); the jump tables (0x8049A948..0x8049A9DC) are now in the dtk auto unit `auto_07_8049A948_data`. Settle both first; the TU also owns `.rodata` 0x80399870..0x8039A5A0 (now `autodata/rodata_80399870.c`). (n3, 2026-12-01) |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | C units (the hit block is a large C file); would have to become C++ first. (n3, 2026-12-01) |
