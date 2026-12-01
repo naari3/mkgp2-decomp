@@ -1004,7 +1004,7 @@ config.libs = [
             Object(Matching, "game/ItemEffectDamp_TryArm.cpp", mw_version="GC/2.6", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemEffectDamp_Init.c"),
             Object(Matching, "game/ItemEffectImpact_TryArm.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(NonMatching, "game/ItemEffectImpact_TryArmInit.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/ItemEffectImpact_TryArmInit.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemEffectImpact_Init.c"),
             Object(Matching, "game/ExplosionTumble_Init.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/KartItemSubObject_Ctor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),

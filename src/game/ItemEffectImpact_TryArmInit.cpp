@@ -1,4 +1,3 @@
-/* NonMatching (99.8): instruction sequence and frame match. Left (24 diff lines): in the cross product up.y and v.z sit in f8/f6 (target f6/f8), and ay/ax of the axis-angle step sit in f28/f27 (target f31/f30). Attempts in docs/gave_up.md. */
 #include "game/ItemEffectImpactArmPrivate.h"
 
 // Scalar length arguments preserve the matrix-row evaluation boundary.
@@ -34,27 +33,42 @@ static inline void ArmAxisNormalize(C7Vec* v) {
     else { float inv=lbl_806D27FC/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }
 
-static inline void ArmCross(C7Vec* a, const C7Vec* o, const C7Vec* u) {
-    float ty, tz, tx;
-    ty=o->z*u->x-o->x*u->z; tz=o->x*u->y-o->y*u->x; tx=o->y*u->z-o->z*u->y;
-    a->x=tx; a->y=ty; a->z=tz;
+/* fakematch (register allocation): the copy of `src` and the cross product share one inline, the
+ * copied components are locals declared z,y,x after the results, and the vectors arrive as PlainVec
+ * pointers (a pointer of another type keeps tx/ty/tz from being forwarded into the stores).
+ * natural: C7Vec axis = up; Cross(&axis, &v);  (a = b x a, as fn_8019E9C0 in carobject.cpp)
+ * See docs/regalloc_patterns.md section 105. */
+struct PlainVec { float x,y,z; };
+static inline void ArmCrossCopy(PlainVec* out, const PlainVec* o, const PlainVec* src) {
+    float tx, ty, tz;
+    float z=src->z; float y=src->y; float x=src->x;
+    out->x=x; out->y=y; out->z=z;
+    tx=o->y*z-o->z*y; ty=o->z*x-o->x*z; tz=o->x*y-o->y*x;
+    out->x=tx; out->y=ty; out->z=tz;
 }
 static inline void ArmSet(C7Vec* v,float x,float y,float z){v->x=x;v->y=y;v->z=z;}
-static inline float ArmHalfCos() { return (float)cos(lbl_806D2828); }
-static inline void ArmAxisAngle(ImpactArmQuat* q, float x, float y, float z) {
+// The axis components are locals of this inline (declared z,x,y): they are coloured before the
+// matrix products and take f31/f30/f29 first.
+static inline void ArmAxisAngle(ImpactArmQuat* q, const C7Vec* axis) {
+    float az,ax,ay;
+    az=axis->z; ay=axis->y; ax=axis->x;
     float sine=(float)sin(lbl_806D2828);
-    q->x=x*sine; q->y=y*sine; q->z=z*sine;
+    q->x=ax*sine; q->y=ay*sine; q->z=az*sine;
 }
-static inline void ArmQuatMatrix(ImpactArmMatrix* m, const ImpactArmQuat* q) {
-    float xx=q->x*q->x;
-    float yy=q->y*q->y;
-    float zz=q->z*q->z;
-    float xy=q->x*q->y;
-    float xz=q->x*q->z;
-    float yz=q->y*q->z;
-    float wx=q->w*q->x;
-    float wy=q->w*q->y;
-    float wz=q->w*q->z;
+// The cosine is a local of the same inline as the products, declared after yy and xx, so that it
+// is coloured before them (w f29, xx f30, yy f31).
+static inline void ArmHalfAngleMatrix(ImpactArmMatrix* m, ImpactArmQuat* q) {
+    float yy,xx,w,zz,xy,xz,yz,wx,wy,wz;
+    w=(float)cos(lbl_806D2828); q->w=w;
+    xx=q->x*q->x;
+    yy=q->y*q->y;
+    zz=q->z*q->z;
+    xy=q->x*q->y;
+    xz=q->x*q->z;
+    yz=q->y*q->z;
+    wx=w*q->x;
+    wy=w*q->y;
+    wz=w*q->z;
     m->m[0][0]=lbl_806D27FC-lbl_806D281C*(yy+zz);
     m->m[1][0]=lbl_806D281C*(xy-wz);
     m->m[2][0]=lbl_806D281C*(xz+wy);
@@ -65,7 +79,6 @@ static inline void ArmQuatMatrix(ImpactArmMatrix* m, const ImpactArmQuat* q) {
     m->m[1][2]=lbl_806D281C*(yz+wx);
     m->m[2][2]=lbl_806D27FC-lbl_806D281C*(xx+yy);
 }
-struct ArmVec : C7Vec { ArmVec(float ax, float ay, float az) { x=ax; z=az; y=ay; } };
 extern "C" void ItemEffectImpact_TryArmInit(ImpactArmState* __restrict self, C7Vec* __restrict velocity, ImpactArmMatrix* __restrict pose, int timer) {
     self->Reset();
     self->pos=*velocity;
@@ -85,19 +98,15 @@ extern "C" void ItemEffectImpact_TryArmInit(ImpactArmState* __restrict self, C7V
     self->pos.x-=up.x; self->pos.y-=up.y; self->pos.z-=up.z;
     C7Vec v=self->pos;
     Normalize(&v);
-    ArmVec axis(up.x, up.y, up.z);
-    ArmCross(&axis,&v,&up);
+    C7Vec axis;
+    ArmCrossCopy((PlainVec*)&axis,(PlainVec*)&v,(PlainVec*)&up);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
     if(length2>0.0f) { ArmAxisNormalize(&axis); self->axis=axis; }
     else ArmSet(&self->axis,self->start.m[0][0],self->start.m[0][1],self->start.m[0][2]);
     ImpactArmQuat q;
     q.w=lbl_806D27F8; q.z=lbl_806D27F8; q.y=lbl_806D27F8; q.x=lbl_806D27F8;
-    float ax,ay,az;
-    az=self->axis.z; ay=self->axis.y; ax=self->axis.x;
-    float sine=(float)sin(lbl_806D2828);
-    q.x=ax*sine; q.y=ay*sine; q.z=az*sine;
-    q.w=ArmHalfCos();
-    ArmQuatMatrix(&self->rotation,&q);
+    ArmAxisAngle(&q,&self->axis);
+    ArmHalfAngleMatrix(&self->rotation,&q);
     self->elapsed=lbl_806D27F8;
     self->flags=0;
     self->pos.x*=lbl_806D2824;

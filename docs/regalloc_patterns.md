@@ -3347,3 +3347,58 @@ takes `C7VecData *` and the call needs no casts (same code here,
 so the unit uses casts marked as a fakematch until that function is settled.
 `ItemEffectImpact_TryArmInit` has the same f6/f8 leftover in its cross
 product.
+
+## 106. Saved FPRs of an axis-angle quaternion and its matrix: which inline owns the locals (ItemEffectImpact_TryArmInit, 99.82 -> 100, GC/1.3.2, 12-01)
+
+Target, after the cross product: the axis components wait across `sin` in
+f29 (z), f31 (y), f30 (x); after `cos` the quaternion products reuse the same
+three registers, `w` in f29, `xx` in f30, `yy` in f31, and the reloaded
+`q.x` / `q.z` take f28 / f27. With the components as locals of the function
+(`float ax,ay,az;` in the caller) they came out in f27/f28/f29: named locals
+of the function have the lowest vreg numbers and are coloured last, after the
+products had already been handed f31, f30, f29.
+
+What decides it (colorgraph: descending vreg number; a value live across a
+call gets the next NEW saved register, f31 downwards; later values take the
+LOWEST register already handed out that no coloured neighbour holds):
+
+1. The components must be coloured before the matrix products, so they are
+   locals of an inline expanded before the matrix inline:
+   `ArmAxisAngle(ImpactArmQuat* q, const C7Vec* axis) { float az,ax,ay; az=axis->z; ay=axis->y; ax=axis->x; float sine=(float)sin(k); ... }`.
+   Among locals of one inline the later declared one is coloured first, so
+   `az,ax,ay` gives ay f31, ax f30, az f29. The statement order z,y,x is the
+   load order of the target and is independent of the declaration order.
+   (Float PARAMETERS of the inline also give f31/f30/f29 but flip the y/x
+   loads.)
+2. Now f29..f31 are already handed out when the products are coloured, and
+   they pick the lowest free one: the order has to be w, xx, yy. While
+   `q.w = cos` was assigned in the caller, `w` was a CSE temp of `q->w`
+   (lowest number, coloured last, f31) and a `float w = q->w;` local in the
+   matrix inline was propagated away (no effect). The cosine has to be a
+   local OF THE MATRIX INLINE defined by the call, which cannot be
+   propagated: `float yy,xx,w,zz,xy,xz,yz,wx,wy,wz; w=(float)cos(k); q->w=w;`
+   then the products read `w`. Declaration order `yy,xx,w` = colouring
+   order w, xx, yy. The statement order of the products stays
+   xx,yy,zz,xy,xz,yz,wx,wy,wz (it decides the emitted order and the fifth
+   saved FPR, as before).
+
+Sweeps behind this: 432 axis-angle inline forms (declaration x statement
+order x where `sine` is declared x cos inside/outside x pointer type; best
+16 lines, the w/yy swap), 90 product declaration orders with and without a
+`w = q->w` local (no change), then 300 forms of the cosine local (5 forms x
+declaration positions): every form with `yy,xx,w` first gives 0 lines.
+
+The cross product in the same function (f6/f8 swap, shared with
+ExplosionTumble_Init) is the copy-and-cross inline found by the
+ExplosionTumble_Init thread on the same day (section 105): the copied components are locals
+of the cross inline declared z,y,x after the results, and the vectors arrive
+as pointers of another struct type so the results are not forwarded into the
+stores.  What the trace showed here before that:
+with a natural `axis = up; Cross(&axis, &v)` (a = b x a, the form of
+fn_8019E9C0) the three copied loads are backend temps numbered x,y,z, so z is
+coloured first and gets f5 (target: x f5, y f6, z f7), an exact mirror of the
+target; storing the copy z,y,x fixes the numbers but moves the stores. IRO
+CSE temps are created at the SECOND occurrence of an expression in linear
+order, statements in order, and inside `a*b - c*d` the linear order is
+d, c, b, a; the first single-use local (`tx`) is forwarded into its store, so
+the effective statement order is ty, tz, tx.
