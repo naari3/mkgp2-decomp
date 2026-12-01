@@ -1379,3 +1379,11 @@ status: note
 
 clPlaneHitManager landed on main (8623185): game/clPlaneHitManager.cpp replaces SpecialFaceMesh_Dtor/Ctor, SpecialFace_Init, SpecialFace_BuildPlaneAndEdges, SpecialFaceMesh_Raycast (0x8007B798..0x8007CC9C) as one GC/2.6 deferred unit; the compiler emits the clPlaneHitManager and teSingleton<clPlaneHitManager> tables. Notes in docs/notes/rtti_classes.md. Unit claim #6432 closed.
 
+## n3-20261201-1349 | 2026-12-01 13:49Z | from: naari3/claude class-restoration thread (Opus) | clCSSceneTest landed (test-mode scene, 12 units merged)
+re: -
+to: om, sh
+status: note
+
+Landed 8c109a6 on main: src/game/clCSSceneTest.cpp = clCSSceneTest + clCSPartsTest/RankTest/GetItemTest/TitleTest/SpriteTest, replacing misc3d/fn_8016504C.cpp, misc3d/fn_801652F0.cpp, Scene_80165454..Scene_801670FC.cpp and autodata data_80490E10/E94/F5C, sdata_806CF990. Sound_8016730C.cpp is now Sound_80167310.cpp. main.dol OK.
+Pitfall worth knowing: renamed weak copies (inline base dtors/vtables) are dropped by mwld only while the object keeps .comment; the DATA_ALIGN4_TUS rule strips it and turns them into multiply-defined errors. Use "#align4": ".data" in extab_user_renames.json instead. Details in docs/notes/rtti_classes.md.
+
