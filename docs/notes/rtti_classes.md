@@ -1215,6 +1215,29 @@ a dummy key), `fn_8021ED0C.c` and `fn_8021ED1C.cpp` are one unit again,
   before the code; the code is byte-identical. The symbol is now
   `__sinit_clCSSceneAccoladeTA_cpp`.
 
+### clCSSceneNextRace, clCSPartsYNWindowNR (2026-12-01)
+
+`Scene_801622C8.cpp`, `Scene_80162D90.cpp` and `Scene_8016303C.cpp` (with
+three autodata pieces) are one unit again, `game/clCSSceneNextRace.cpp`
+(0x801622C8..0x801634C4), `-inline deferred -rostr`, default compiler.
+
+- The credit window of the next-race screen is `clCSPartsYNWindowNR :
+  clCSPartsYNWindow` (both had hand-written vtables, `CreditChild162` and
+  friends). Its only out-of-line member is the destructor (the key
+  function); `Poll` (was the `Tick` at 0x80162D90) and `SetLabels` (was
+  `fn_8016303C`) are inline virtuals defined in the class. They are
+  emitted at the class action at end of file, which is why they sat after
+  every other function of the unit and looked like two more units.
+- `Scene_8016303C` had been matched under GC/2.7 alone, but it matches under
+  the unit's default compiler too, so one compiler is enough.
+- `SetLabels` uses real string literals; the old `strings + 0x460` offsets
+  into an autodata pool go away, and the 255-float table at the start of
+  `.rodata` is a file-scope `static const` at the top.
+- `.rodata` now starts at the 8-aligned 0x80369288, so the old block's
+  `"#align4": ".rodata"` (right for its 0x80369684 start) had to go.
+- The `clCSPartsYNWindow` base is only declared (`pad18` up to 0x84); its
+  code lives in another unit.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see

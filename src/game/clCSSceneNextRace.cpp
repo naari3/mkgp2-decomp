@@ -1,0 +1,383 @@
+/*
+ * clCSSceneNextRace (the "next race" scene after a result) and the panel it
+ * opens, clCSPartsYNWindowNR (the credit yes/no window asking for coins).
+ *
+ * `-inline deferred`: ordinary definitions in reverse address order. The
+ * scene's key function (its destructor) is defined last, so its class action
+ * comes first (base list, table, names), then all ordinary code, then the
+ * panel's class action. The panel's Poll and SetLabels are inline in the
+ * class: they are only generated for its table, i.e. after its names, which
+ * is why the label strings follow "clCSPartsYNWindow" in `.rodata` and the
+ * two functions are the last code of the unit (0x80162D90, 0x8016303C).
+ */
+#include "game/types/clSceneInterface.h"
+#include "game/CSParts.h"
+#include "game/DemoKartScene.h"
+#include "game/singleton.h"
+#include "game/Scene_8016234CPrivate.h"
+
+/* The 255-float table every unit including this header family starts its
+ * .rodata with (the section anchor; see clYokome in docs/notes/rtti_classes.md). */
+#pragma force_active on
+static const float sHeaderFloats[255] = {
+    1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
+    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
+    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
+    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
+    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
+    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
+    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
+    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
+    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
+    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
+    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
+};
+
+#pragma force_active reset
+
+struct InputState162 { char pad0[0x14]; int state; };
+
+extern "C" {
+extern InputState162 *g_pInputState;
+extern void *lbl_806D10A0;
+extern unsigned char lbl_806D17F0;
+unsigned char CreditMgr_TryConfirmPlay(int);
+unsigned char fn_80147530(void *);
+void fn_80147470(void *, int);
+int fn_80147468(void *);
+void fn_801474FC(void *, int);
+void SetRumbleMode(int, int, int);
+void TitleStats_ResetRaceStagingState(void *);
+void RankLog_OnRoundComplete(void *);
+extern const char lbl_806D88DC[8];
+extern const float lbl_806D8890;
+extern const float lbl_806D88CC, lbl_806D88D0, lbl_806D88D4;
+extern const float lbl_806D88D8, lbl_806D88E4, lbl_806D88E8;
+int isJapanese();
+void fn_801473DC(void *, int, int, int, float, float, float, float, float, float, float, float);
+void fn_80147200(void *, int, const char *, float, float, float, float, float, float, float, float, ...);
+}
+
+static inline InputState162 *InputState() { return SINGLETON_INSTANCE(g_pInputState); }
+static inline void *TitleTracker() { return SINGLETON_INSTANCE(lbl_806D10A0); }
+
+#define LABEL(p, slot, text, y) fn_80147200(p, slot, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
+#define COUNT_LABEL(p, text, y) fn_80147200(p, 0, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
+#define TEXTURE(p, slot, text, x) fn_80147200(p, slot, text, x, lbl_806D8890, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
+
+/* Yes/no window (fn_8014640C.c, table 0x8048EFD4). Poll and SetLabels are
+ * its last two slots, overridden by the credit panel. */
+struct clCSPartsYNWindow : clCSPartsInerface {
+    clCSPartsYNWindow(int mode);
+    virtual ~clCSPartsYNWindow();
+    virtual void Update();
+    virtual void Draw();
+    virtual void m1C();
+    virtual int Poll();
+    virtual void SetLabels();
+    char pad18[0x84 - 0x18];
+};
+
+struct clCSPartsYNWindowNR;
+static inline unsigned char HasNoCredits(const clCSPartsYNWindowNR *panel);
+
+struct clCSPartsYNWindowNR : clCSPartsYNWindow {
+    int credits;
+    unsigned char noCredits, expired, multiple, changed, confirmed;
+    clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
+        fn_80147574(this, 1200);
+        credits = CreditMgr_GetCreditCount(1);
+        changed = 0;
+        int coins = CreditMgr_GetCoinsPerCredit(1);
+        if (coins > 1 && coins != credits) changed = 1;
+        noCredits = 0;
+        expired = 0;
+        multiple = lbl_80598A60[0x27];
+        confirmed = 0;
+        CreditMgr_SetActiveSlot(1);
+    }
+    virtual ~clCSPartsYNWindowNR();
+    virtual int Poll() {
+        clCSPartsYNWindowNR *s = this;
+    int oldCredits = s->credits;
+    s->credits = CreditMgr_GetCreditCount(1);
+    if (oldCredits != s->credits) {
+        s->changed = 1;
+        fn_80147574(s, 1200);
+    }
+    unsigned char noCredits = HasNoCredits(s);
+    int state = 0;
+    unsigned char pressed = 0;
+    if (InputState()) state = InputState()->state;
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x100) ||
+        InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x2000)) pressed = 1;
+    if (!fn_80147530(s)) {
+        fn_80147470(s, 1);
+    } else {
+        if (fn_80147468(s) == 0) {
+            if (s->credits > 0) {
+                if (pressed) {
+                    SetRumbleMode(0, 1, 1);
+                    fn_801474FC(s, 0);
+                    if (!s->confirmed) {
+                        s->confirmed = 1;
+                        fn_80147574(s, 1200);
+                    }
+                }
+            } else if (pressed) {
+                SetRumbleMode(0, 4, 10);
+                goto finish;
+            }
+            if (state == 1) fn_80147470(s, 1);
+        } else {
+            if (pressed) {
+                SetRumbleMode(0, 4, 10);
+                goto finish;
+            }
+            if (state == -1) {
+                fn_80147470(s, 0);
+            } else if (noCredits && noCredits != s->noCredits && !s->expired) {
+                s->expired = 1;
+                fn_80147470(s, 0);
+            }
+        }
+        s->noCredits = noCredits;
+        return 0;
+    }
+finish:
+    if (fn_80147468(s) == 0) {
+        if (s->credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
+            lbl_806D17F0 = 1;
+            void *t = TitleTracker();
+            if (t) {
+                TitleStats_ResetRaceStagingState(t);
+                RankLog_OnRoundComplete(t);
+            }
+        } else {
+            fn_80147470(s, 1);
+        }
+    }
+    return 1;
+}
+    virtual void SetLabels() {
+        clCSPartsYNWindowNR *s = this;
+    fn_801473DC(s, 0, 0x737, 0, lbl_806D88CC, lbl_806D88D0, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    if (s->credits > 0) {
+        if (isJapanese() == 1) {
+            if (s->changed) {
+                LABEL(s, 0, "Please insert", lbl_806D8890);
+                COUNT_LABEL(s, "\201@\201@more %d coin(s)", lbl_806D88D8);
+            } else {
+                LABEL(s, 0, "Please insert", lbl_806D8890);
+                COUNT_LABEL(s, "\201@\201@\201@\201@\201@\201@ %d coin(s)", lbl_806D88D8);
+            }
+        } else if (s->multiple) {
+            if (s->changed) {
+                COUNT_LABEL(s, "\202\240\202\306%d00\211~", lbl_806D8890);
+                LABEL(s, 0, "\201@\201@\223\374\202\352\202\304\202\255\202\276\202\263\202\242", lbl_806D88D8);
+            } else {
+                COUNT_LABEL(s, lbl_806D88DC, lbl_806D8890);
+                LABEL(s, 0, "\201@\201@\223\374\202\352\202\304\202\255\202\276\202\263\202\242", lbl_806D88D8);
+            }
+        } else {
+            if (s->changed) {
+                COUNT_LABEL(s, "\203R\203C\203\223\202\360\202\240\202\306%d\226\207", lbl_806D8890);
+                LABEL(s, 0, "\201@\201@\223\374\202\352\202\304\202\255\202\276\202\263\202\242", lbl_806D88D8);
+            } else {
+                COUNT_LABEL(s, "\203R\203C\203\223\202\360%d\226\207", lbl_806D8890);
+                LABEL(s, 0, "\201@\201@\223\374\202\352\202\304\202\255\202\276\202\263\202\242", lbl_806D88D8);
+            }
+        }
+    } else {
+        if (isJapanese() == 1) {
+            if (s->credits < 0) {
+                LABEL(s, 0, "Step on gas pedal", lbl_806D8890);
+                LABEL(s, 0, "\201@\201@\201@\201@\201@\201@to start", lbl_806D88D8);
+            }
+        } else {
+            TEXTURE(s, 0, (const char *)GetTextureByIdAndLang(0x4f, -1), lbl_806D88E4);
+        }
+    }
+    fn_801473DC(s, 1, 0x73d, 0, lbl_806D88CC, lbl_806D88D0, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    TEXTURE(s, 1, (const char *)GetTextureByIdAndLang(0x50, -1), lbl_806D88E8);
+}
+};
+
+static inline unsigned char HasNoCredits(const clCSPartsYNWindowNR *panel) {
+    return panel->credits <= 0;
+}
+
+struct clCSSceneNextRace : clSceneInterface {
+    virtual ~clCSSceneNextRace();
+    virtual void Destroy();
+    virtual void Update();
+    virtual void Draw();
+    clCSPartsYNWindow *panel;
+    int padC;
+    unsigned char active;
+    unsigned char pad11[3];
+    int phase;
+    float timer;
+    unsigned char service;
+    unsigned char pad1D[3];
+    int a, b, c, d, item;
+    clCSSceneNextRace();
+};
+extern "C" {
+void fn_8011F994(int); void HSD_StateInvalidate(int);
+void fn_80121210(); void fn_80169C44();
+}
+extern "C" {
+extern const float lbl_806D8894;
+unsigned char ServiceEnable_Get(void);
+unsigned char ServiceValue_Get(void);
+int *fn_8024F588(void);
+void *fn_801F98CC(void);
+int fn_801F9868(void *p, int a, int b);
+int fn_801F9844(void *p, int a, int b);
+int fn_80209AC4(int a, int b);
+void fn_801F9888(void);
+void InitRumbleController(int on);
+}
+
+extern "C" clCSSceneNextRace *fn_80162C3C() { return new clCSSceneNextRace; }
+inline clCSSceneNextRace::clCSSceneNextRace() {
+    void *p;
+    panel = 0;
+    active = 0;
+    phase = 0;
+    timer = lbl_806D8894;
+    service = 1;
+    if (!ServiceEnable_Get() || ServiceValue_Get() == 1) service = 0;
+    a = fn_8024F588()[1];
+    b = fn_8024F588()[2];
+    c = -1;
+    d = -1;
+    item = 0;
+    p = fn_801F98CC();
+    if (p != 0) {
+        c = fn_801F9868(p, a, b);
+        d = fn_801F9844(p, a, b);
+        item = fn_80209AC4(a, b);
+        if (item <= 0 || item >= 0x115) {
+            item = 0;
+        } else if (service == 0) {
+            item = 0;
+        }
+        fn_801F9888();
+    }
+    CreditMgr_SetActiveSlot(1);
+    InitRumbleController(1);
+}
+void clCSSceneNextRace::Destroy() { delete this; }
+clCSPartsYNWindowNR::~clCSPartsYNWindowNR() {
+    CreditMgr_SetActiveSlot(0);
+}
+clCSSceneNextRace::~clCSSceneNextRace() {
+    fn_80121210();
+    if (panel) delete panel;
+    fn_80169C44();
+}
+static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
+    fn_801695E0(0, fn_8013BEF4(s->a, s->c, s->d), 0, 104.0f, 113.0f, alpha);
+    const char *first = fn_8013C100(s->a, s->c, -1);
+    const char *second = fn_8013C204(s->b, -1);
+    fn_80168798(0, lbl_806D88A8, 185.0f, 93.0f, alpha, second, first);
+    if (s->service && s->item != 0) {
+        int special = (s->item >= 159) ? 1 : 0;
+        int descriptor = Item_GetDescriptorField8(s->item);
+        Item_GetDescriptorFieldC(s->item);
+        ItemTransform162 *transform = fn_8013BEC8(descriptor);
+        fn_801695E0(0, Item_GetDescriptorField0(s->item, 0), 0, 281.0f, 134.0f, alpha);
+        if (special) fn_801695E0(0, 0x7c5, 0, 301.0f, 120.0f, alpha);
+        fn_80168D84(0, GetTextureByIdAndLang(0x4c, -1), 332.0f, 121.0f, alpha);
+        if (transform) {
+            fn_80168B90(0, fn_8023DAA8(s->item), 332.0f, 141.0f, transform->x, transform->y, transform->z, transform->scale * alpha);
+        } else {
+            fn_80168D84(0, fn_8023DAA8(s->item), 332.0f, 141.0f, alpha);
+        }
+    }
+}
+
+void clCSSceneNextRace::Update() {
+    clCSSceneNextRace *s = this;
+    float t;
+    if (s->done) return;
+    if (s->phase == 99) { s->done = 1; return; }
+    switch (s->phase) {
+    case 0:
+        fn_801698B4(0, 0x8a9, 0, 640.0f * (1.0f - s->timer / 30.0f) + 284.0f, 46.0f);
+        if (s->timer >= 30.0f) { s->phase = 1; s->timer = 0.0f; }
+        break;
+    case 1:
+        {
+            t = s->timer / 30.0f;
+            DrawCredit162(s, t);
+        }
+        fn_801698B4(0, 0x8a9, 0, 284.0f, 46.0f);
+        if (s->timer >= 30.0f) {
+            s->phase = 2;
+            s->timer = 0.0f;
+            if (!s->panel) {
+                fn_801699D8(0, 1);
+                s->panel = new clCSPartsYNWindowNR;
+            }
+        }
+        break;
+    case 2:
+        {
+            DrawCredit162(s, lbl_806D8888);
+        }
+        fn_801698B4(0, 0x8a9, 0, 284.0f, 46.0f);
+        if (s->panel) {
+            s->panel->Update();
+            if (s->panel->active) { s->phase = 3; s->timer = 0.0f; }
+        } else { s->phase = 3; s->timer = 0.0f; }
+        break;
+    case 3: {
+        t = s->timer / 30.0f;
+        DrawCredit162(s, 1.0f - t);
+        fn_801698B4(0, 0x8a9, 0, 284.0f - 640.0f * t, 46.0f);
+        if (s->timer >= 30.0f) { s->phase = 99; s->timer = 0.0f; }
+        break;
+    }
+    }
+    if (s->panel) s->panel->Draw();
+    RumbleUpdate();
+    s->timer += 1.0f;
+    if (!s->active) s->active = 1;
+}
+void clCSSceneNextRace::Draw() {
+    clCSSceneNextRace *self = this;
+    int i;
+    if (!self->done && self->active == 1) {
+        for (i = 0; i < 8; i++) {
+            fn_8011F994(i);
+        }
+        if (self->panel) {
+            self->panel->m1C();
+        }
+        HSD_StateInvalidate(-1);
+    }
+}
