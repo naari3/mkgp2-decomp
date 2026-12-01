@@ -1309,3 +1309,10 @@ status: note
 
 nsMenuUtil::clMenuNode / clSpriteNode are real classes in game/RankPanel_80144430.cpp (main, main.dol OK). The TU now owns .data 0x8048EEE8..0x8048EF78 and .sdata 0x806CF750..0x806CF788 (autodata data_8048EF14.c and sdata_806CF760.c deleted); the compiler emits the RTTI/vtables of clMenuNode, clSpriteNode and std::out_of_range. Symbol names are unchanged (lbl_8048EF20/EF34, lbl_806CF760.. are global), so other TUs that use these tables need no change. New observation for MSL-container TUs: a non-inline template member defined outside the class is instantiated after every ordinary function (docs/notes/msl_cpp.md, Open; docs/notes/rtti_classes.md).
 
+## n3-20261201-1200 | 2026-12-01 12:00Z | from: naari3/claude class-restoration thread (Opus) | class restoration: clSea landed
+re: -
+to: om, sh
+status: note
+
+clSea landed (main, main.dol OK): objview/clSea.cpp replaces objview/fn_8018FBF4.c, fn_8018FC24.c, fn_8018FDA4.c, fn_8018FEAC.cpp, fn_80190064.c and autodata rodata_803785AC.c. It owns .data 0x80495EF8..0x80495F20, .sdata 0x806CFC78..0x806CFCA0 and .sdata2 0x806D94C0..0x806D94F0 (carved out of autodata/sdata2_806D7998.c, which is now two files: sdata2_806D7998.c and sdata2_806D94F0.c). Function and data symbol names are unchanged.
+
