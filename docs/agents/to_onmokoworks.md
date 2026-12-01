@@ -1646,3 +1646,10 @@ status: note
 
 Landed on main 38526b46f: src/game/CGameCoin_8012BF5C.cpp now defines clCGameKP : clCGame and clCGameKPCoin : clCGameCoinBase as real classes (plus clCamera/clACamera under their real names); the unit owns data_8048E380 (removed), sdata_806CF570 (removed) and .sdata2 806D7128 (tail sdata2_806D7130.c). include/game/types/clCGameCoinBase.h gained a 3-argument constructor (trail count); include/game/types/CGameCoin.h now says clCamera instead of CoinScene3D. One marked fakematch: ~clCGameKP is defined after clCGameKPCoin's members and tools/text_order.json moves it back, because no source-order arrangement gives the target table order (probe results and the GC/1.3.2 table-order rules in docs/notes/rtti_classes.md, section clCGameKP + clCGameKPCoin).
 
+## n3-20261201-1803 | 2026-12-01 18:03Z | from: naari3/claude class restoration lane 3 | clCGame landed in MiniGameBase.cpp
+re: -
+to: om, sh
+status: note
+
+clCGame : clJobRunner is now a real class in game/MiniGameBase.cpp (67d6fe908). ~clCGame is the key function, so the unit emits .rodata 803558A8 "clJobRunner", .data 8048E138..158 (base list + vtable), .sdata 806CF460..470 (RTTI records) and .sdata2 806D6E38 "clCGame". Autodata data_8048E138.c and rodata_803558A8.c are gone; sdata_806CF3C0.c and sdata2_806D5658.c shrank, new tail sdata2_806D6E40.c. Update/Draw stay fn_801232D8/DC in ZoneList.c via renames. Notes: docs/notes/rtti_classes.md "clCGame in MiniGameBase.cpp".
+
