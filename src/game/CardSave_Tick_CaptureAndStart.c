@@ -1,13 +1,91 @@
 #include "game/types/c_region.h"
 #ifdef NON_MATCHING
 C_REGION_BEGIN
-/* NON_MATCHING: equivalent C++ (docs/wip/r1-drafts/CardSave_Tick_CaptureAndStart_83.c, 83 % when
- * written; the g_playerData snapshot copy is scheduled differently, docs/gave_up.md). */
+/* NON_MATCHING: equivalent C++, 94.18 %. The g_playerData snapshot copy is written in the
+ * ranges the target copies (0..0x64, 0x68..0xA4, two byte arrays, the inventory). Still
+ * different: the target keeps &lbl_80598A60 in r28 and &lbl_80598A60.player in r31, and
+ * loads 0x68/0x6C only after the first range is stored (docs/gave_up.md). */
 #pragma inline_max_size(1000)
 C_REGION_END
 #pragma cplusplus on
 extern "C" {
-#include "game/CardLoadShadowPrivate.h"
+#pragma use_lmw_stmw on
+#pragma pack(push, 1)
+/* PlayerData::cupRank occupies six words at 0x1BA. */
+struct CardPackedWords {
+    unsigned int word1BA, word1BE, word1C2, word1C6, word1CA, word1CE;
+};
+#pragma pack(pop)
+
+struct CardStatsHead {
+    unsigned int word000, word004, word008;
+    unsigned char byte00C;
+    unsigned char byte00D;
+    unsigned short half00E;
+    unsigned short half010;
+    unsigned int word014;
+    unsigned char byte018;
+    unsigned char byte019;
+    unsigned char byte01A;
+    unsigned int word01C, word020, word024, word028, word02C;
+    unsigned int word030, word034, word038, word03C;
+    unsigned int word040, word044, word048, word04C, word050;
+    unsigned int word054, word058, word05C, word060, word064;
+};
+struct CardStatsRecords {
+    unsigned int word068, word06C, word070, word074, word078;
+    unsigned int word07C, word080, word084, word088, word08C;
+    unsigned int word090, word094, word098, word09C, word0A0;
+    unsigned int word0A4;
+};
+struct CardPlayerStats {
+    CardStatsHead head;
+    CardStatsRecords records;
+};
+struct CardUnlockFlags { unsigned char data[0x79]; };
+struct CardBytes121 { unsigned char data[0x69]; };
+struct CardPlayerInventory {
+    unsigned int unlockIdx;
+    unsigned int word190, word194;
+    unsigned char byte198, byte199, byte19A, byte19B, byte19C;
+    unsigned char byte19D, byte19E, byte19F, byte1A0;
+    unsigned int word1A4;
+    unsigned char byte1A8;
+    unsigned int word1AC;
+    unsigned char byte1B0, byte1B1;
+    unsigned int word1B4;
+    unsigned char byte1B8, byte1B9;
+    struct CardPackedWords words1BA;
+    unsigned int word1D4;
+    unsigned char byte1D8, byte1D9, byte1DA;
+};
+struct CardPlayerSnapshot {
+    CardPlayerStats stats;
+    CardUnlockFlags unlockFlags;
+    CardBytes121 bytes121;
+    CardPlayerInventory inventory;
+
+    CardPlayerSnapshot &operator=(const CardPlayerSnapshot &other) {
+        stats.head = other.stats.head;
+        stats.records = other.stats.records;
+        unlockFlags = other.unlockFlags;
+        bytes121 = other.bytes121;
+        inventory = other.inventory;
+        return *this;
+    }
+};
+struct CardBackupSnapshot {
+    unsigned char prefix000[0x64];
+    unsigned char captured;
+    unsigned char prefix065[0x90 - 0x65];
+    struct CardPlayerSnapshot player;
+    int receiptCount;
+};
+typedef char CheckSnapshotSize[sizeof(struct CardPlayerSnapshot) == 0x1DC ? 1 : -1];
+typedef char CheckPackedSize[sizeof(struct CardPackedWords) == 0x18 ? 1 : -1];
+extern struct CardPlayerSnapshot g_playerData;
+extern struct CardBackupSnapshot lbl_80598A60;
+
 extern unsigned char lbl_806D1228, lbl_806D122A, g_cardCmdResult, lbl_806D1227;
 extern unsigned int g_cardSaveStartTick;
 extern int lbl_806D1210, lbl_806CF0E4, lbl_806D1220, g_cardRwSubState;
@@ -48,10 +126,18 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
             break;
         case 1:
         case 3:
-            g_playerData.byte199 = 0;
-            g_playerData.byte198 = 50;
-            lbl_80598A60.captured = 1;
-            lbl_80598A60.player = g_playerData;
+            {
+                CardBackupSnapshot *bk = &lbl_80598A60;
+                CardPlayerSnapshot *dst = (CardPlayerSnapshot *)((char *)bk + 0x90);
+                g_playerData.inventory.byte199 = 0;
+                g_playerData.inventory.byte198 = 50;
+                bk->captured = 1;
+                bk->player.stats.head = g_playerData.stats.head;
+                dst->stats.records = g_playerData.stats.records;
+                dst->unlockFlags = g_playerData.unlockFlags;
+                dst->bytes121 = g_playerData.bytes121;
+                dst->inventory = g_playerData.inventory;
+            }
             card_backup();
             lbl_806D124C = 1;
             lbl_806D1210 = 0;
