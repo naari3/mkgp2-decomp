@@ -104,6 +104,26 @@ as a reference and for local experiments only.
   class right after those definitions also makes them inlinable into
   earlier functions (fakematch there). See docs/notes/rtti_classes.md,
   "nsMenuUtil::clMenuNode and clSpriteNode".
+  2026-12-01, after fn_801E1870 matched (all 98 functions of the unit are at
+  100 %): the order is a TU-boundary question first. `docs/reports/tu_boundary_audit.md`
+  M8 puts 0x801DE848..0x801E5A84 (15 of our units, ending at
+  `__sinit_fn_801E5A18_cpp`) in one original TU. Read that way the target is:
+  every normal function in source order up to fn_801E2B88, then every weak
+  function in order of first use (deque<DriveStep> members used by the drive
+  behaviour at 0x801DEAF4.., the eleven SteerPtr destructors used by
+  SteeringMgr_Init, the cdeque members, then 0x801E4524..0x801E5A00), then the
+  static initializer. Our object for this unit differs in three ways: the
+  manager constructor and fn_801DF774 are defined at the end of the file
+  instead of at their addresses; the `DriveQueueUser` stand-in adds four
+  functions the target does not have; and the in-class SteerPtr destructors
+  are emitted right after the constructor. A probe with GC/2.6 (templates
+  with in-class and out-of-class members, every `-inline` setting) confirms
+  the partial lever: only members defined outside the class body go to the
+  end of the TU, in instantiation order; in-class ones follow their first
+  user under every setting except that `-inline deferred` reverses the
+  normal functions. So the flip needs the M8 merge with the deque users in
+  their real place and SteerPtr's destructor defined outside the class (or
+  the real MSL smart pointer it stands for).
 
 ### Card flow keyboard storage and linker attributes
 
