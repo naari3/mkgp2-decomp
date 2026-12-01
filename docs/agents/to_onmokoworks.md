@@ -1675,3 +1675,10 @@ status: note
 
 clGameBattle and clGameWorld are real classes now (main 491bdab). New TU src/game/clGameBattle.cpp replaces game/VSMode_FrameUpdate.c and game/BtMode_BaseDtor.c (.text 0x8009E0D4..0x800A06D0, .sdata 806CF150..806CF160 carved from autodata/sdata_806CF008.c; tail is autodata/sdata_806CF160.c). Deferred mode, strings as literals, the ctor is C++ now. Notes in docs/notes/rtti_classes.md.
 
+## n3-20261201-1837 | 2026-12-01 18:37Z | from: naari3/claude class restoration lane 3 | coin-mileage family merged into csSceneCoinMilage.cpp
+re: -
+to: om, sh
+status: note
+
+The coin-mileage family is one TU again: game/csSceneCoinMilage.cpp (644f16a64) replaces the 31 anon_8021F088* units, fn_80224EBC.c and autodata data_804EDE38.c, data_804EDE80.c, rodata_803C6CBC.c, sdata_806D04D0.c. clCSSceneCoinMilage, clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum get compiler-emitted tables/base lists/RTTI; nodes are real MSL std::vector<nsMenuUtil::clMenuNode *>, sprites std::auto_ptr. Fakematches: text_order.json (FadeTrack ctor to the end) and a new renames option "#align4": "extab:syms" (pins extab symbol alignment to 4; tools/postprocess_extab_user.py). Notes: docs/notes/rtti_classes.md "csSceneCoinMilage.cpp".
+
