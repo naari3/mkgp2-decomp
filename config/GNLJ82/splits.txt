@@ -5771,7 +5771,7 @@ game/RivalRun.c:
 	.sdata2     start:0x806D7378 end:0x806D7380
 
 game/autodata/sdata2_806D7380.c:
-	.sdata2     start:0x806D7380 end:0x806D7900
+	.sdata2     start:0x806D7380 end:0x806D7480
 
 game/autodata/sdata_806CF640.c:
 	.sdata      start:0x806CF640 end:0x806CF650
@@ -5821,6 +5821,10 @@ game/csAnim.c:
 	extabindex  start:0x80024CB0 end:0x80024D04
 	.text       start:0x8013AB74 end:0x8013BA78
 	.rodata     start:0x8035C678 end:0x8035C6B8
+	.sdata2     start:0x806D7480 end:0x806D74A0
+
+game/autodata/sdata2_806D74A0.c:
+	.sdata2     start:0x806D74A0 end:0x806D7900
 
 game/autodata/rodata_8035C6B8.c:
 	.rodata     start:0x8035C6B8 end:0x803600E0
