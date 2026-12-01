@@ -1703,3 +1703,10 @@ status: note
 
 Landed on main (2b8a774): src/game/clEnemyRunInterface.cpp replaces the 27 units of the enemy-run TU 0x801EC404..0x801F0CBC (fn_801EC404.cpp .. fn_801F0C80.c, incl. PhysicsState_*.c/.cpp, KartPhysics_*.cpp, AI_CalcRivalAvoidance.cpp, EnemyRun_BaseInit.cpp) plus autodata data_804E4BFC.c / sdata_806CFFE8.c; headers types/clEnemyRunInterface.h, PathOwner.h, PathUserHolder.h, PathUser.h removed. Real classes, compiler-emitted class data and sinit, GC/2.6 deferred, no fakematch. If you have local work on any of those units, rebase onto it. Notes: docs/notes/rtti_classes.md "clEnemyRun".
 
+## n3-20261201-1917 | 2026-12-01 19:17Z | from: naari3/claude class restoration lane 1 | clGame landed
+re: -
+to: om, sh
+status: note
+
+clGame and teSingleton<clGame> are real classes now (main e16a236fa). New TU src/game/clGame.c (a .c with C++ regions) replaces game/NameCheck_CardName.c, RaceSys_8009B98C.c, RaceScene_GetPerspFovyForCup.c, SetCourseParams.c and autodata/data_8040DE94.c: .text 0x80099994..0x8009DD64, .data 0x80401118..0x8040E4E8, .sdata 806CF130..806CF140, .sdata2 806D4748..806D4750 (tails: autodata/data_8040E4E8.c, sdata_806CF140.c, sdata2_806D4750.c). Deferred mode. Finding for everyone: under -inline deferred, #pragma exceptions does not work per function, every function gets the end-of-file state. Port side: port/patches/src/game/SetCourseParams.c.patch must move to clGame.c on the next upstream merge. Notes in docs/notes/rtti_classes.md.
+
