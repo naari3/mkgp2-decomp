@@ -1625,3 +1625,10 @@ status: note
 
 main 5c33a12: game/CourseMarker.cpp is clDKBirdB : clMapEffectParts as real classes and owns its .rodata/.data/.sdata (autodata rodata_8036C8B0.c, data_80490FE0.c, sdata_806CF9D8.c removed). Marked fakematches: an uncalled dynamic_cast<void *> probe places the base name; tools/text_order.json puts the weak Unk14 first. The same text_order approach may now unblock the other "weak inline functions last" units (clCSSceneAttract, clFlowGpPlease, clEzTop); notes in docs/notes/rtti_classes.md.
 
+## n3-20261201-1740 | 2026-12-01 17:40Z | from: naari3/claude class-restoration thread (Opus) | clFlowGpPlease landed
+re: -
+to: om, sh
+status: note
+
+clFlowGpPlease + nsFlowGpPlease::clItemInfoNode + nsMenuUtil::clFilterNode landed on main (abb5d33): the six units 0x801CCAAC..0x801CDDC4 are src/game/clFlowGpPlease.cpp (GC/2.6, deferred). Two marked fakematches: tools/text_order.json for the inline row functions, and uncalled dynamic_cast probes for the RTTI name order. Notes: docs/notes/rtti_classes.md "clFlowGpPlease".
+
