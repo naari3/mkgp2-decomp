@@ -2720,6 +2720,7 @@
     ]
   },
   "src/game/ResultFx.c#trophy": [
+    "fn_8013EC58",
     "fn_8013ECB0",
     "fn_8013EDB8",
     "fn_8013F428",

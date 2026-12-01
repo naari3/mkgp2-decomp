@@ -1513,6 +1513,39 @@ change to the source order) and `.sdata` to 0x806CF3BC (the record).
   The autodata unit now starts at 0x806CF3C0 and the record is 8 bytes in
   symbols.txt.
 
+### clCSPartsChallenge in ResultFx.c (GC/2.6, 2026-12-01, lane 2)
+
+The cup trophy of the result screen (`TrophyFx`, vtable
+`TrophyFx_vtable_8048EBCC`) is `clCSPartsChallenge : clCSPartsInerface`.
+`clCSPartsChallenge_Draw.cpp` (its `Draw`, 0x8013EC58) is merged into
+`ResultFx.c`, which now runs 0x8013EC58..0x8014017C and owns `.data`
+0x8048EBC0.. (base list, vtable, then the three jump tables), `.rodata` to
+0x80360520 (the two names after the two id tables) and `.sdata`
+0x806CF688..0x806CF6A4 (three sprite-group ids, then the two records).
+Matched on the first link.
+
+- The layout said deferred although the functions are in address order in
+  the old file: class data in front of the jump tables, names after the
+  initialized const tables, records after the initialized ints. Under
+  `-inline deferred` GC/2.6 also generates in reverse source order, so the
+  definitions were reversed (constructor first, `Draw` last).
+- The base has its key in `clCSPartsPedal.cpp`, so here it is declared with
+  only the inline constructor and destructor; no base vtable copy is
+  emitted (none sits in this unit's data in the target).
+- `clCSPartsChallenge_Draw.cpp` (default compiler) is byte-identical under
+  GC/2.6. Its function goes to the front of the `#trophy` list in
+  `tools/extab_order.json`.
+- The three `.sdata` words in front of the records are ints the unit defines
+  (126, 67, 335); `ResultFxScene.c` reads two of them. Their addresses are
+  passed where the sprite-group call takes a name pointer.
+- As with clHidaka_test00, the record after them had been typed as 12 bytes;
+  the last 4 are the padding before `ResultFxScene.c`'s 8-aligned `.sdata`,
+  so the autodata unit after it starts at 0x806CF6A8.
+- `ResultFx` left `DATA_ALIGN4_WEAK_TUS`: its `.data` now starts 8-aligned.
+- Next door: `ResultFxScene.c` is `clCSPartsConquer` (vtable
+  `ResultFx_vtable_8048EC9C`), normal mode (names after its strings, tables
+  after its data); not done yet.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see
