@@ -3400,7 +3400,7 @@
       "__dt__12ResultBufMidFv",
       "__dt__9ResultBufFv",
       "dtor_801419C8",
-      "__dt__9ResultTopFv"
+      "fn_80141A24"
     ],
     "extabindex": [
       "fn_8015F0FC",
@@ -3434,7 +3434,7 @@
       "__dt__12ResultBufMidFv",
       "__dt__9ResultBufFv",
       "dtor_801419C8",
-      "__dt__9ResultTopFv"
+      "fn_80141A24"
     ]
   },
   "src/game/TornadoItem.c": [

@@ -431,3 +431,49 @@ directly by resultscene_nm1. Defining this table before its users keeps it
 in .rodata at 0x80368D80. A definition after its users puts it in .data.
 The ending object's exception table at 0x8000F644 needs four-byte
 alignment. The existing EXTAB_ALIGN4_TUS rule restores its linked address.
+
+### clCSPartsGetTitle and clCSSceneGetTitle (GC/2.6, 2026-12-01)
+
+`game/resultscene/resultscene_nm1.cpp` was a non-deferred file in address
+order with invented class names (`ResultSub`, `ResultSceneA`) and both
+tables in data-only units. What the data said, and what reproduced it:
+
+- **Two keyed classes with a jump table between their tables mean deferred
+  mode.** `.data` is Parts base lists and vtable, the jump table of
+  `clCSPartsGetTitle::Update`, then the Scene base list and vtable. Class
+  actions only run at the end of the file (`CParser_GlobalCleanup(TRUE)`,
+  CParser.c): it pops ONE class, then generates every deferred function,
+  then pops the next class. So the class whose key function is defined last
+  in the source comes first, all code (and its jump tables) second, the
+  other classes after. Without `-inline deferred` the functions are already
+  generated when the actions run and the jump table comes first.
+- The file therefore is `-inline deferred,noauto` with every definition in
+  reverse address order. `noauto` because with `auto` three functions
+  inline more than the target does. The old `#pragma defer_codegen on` at
+  the end of the file was the visible trace of this.
+- The two buffer destructors are inlined into `~CoinPopupDetail` and still
+  emitted after it, so they are ordinary definitions in front of it with
+  `#pragma auto_inline on` around the two of them only (marked in the
+  source). Declared inline they would be emitted after the constructor,
+  which needs them first.
+- **RTTI name order shows whether a base table was emitted here.** Names
+  are pooled derived class first, then its ancestors (Parts, YTask, CTask).
+  For the scene the target has `clSceneInterface` before
+  `clCSSceneGetTitle`: the base had its own (weak) table in this unit,
+  emitted lazily when the factory's code first names it, which is before
+  the derived class's action. `clSceneInterface` has no key function in the
+  original (its three slots are pure, the one table in the binary has null
+  slots). `#define CLSCENEINTERFACE_WEAK_TABLE` before including
+  `game/types/clSceneInterface.h` declares it that way; the weak table lands
+  between the jump table and the scene's base list in the object and mwld
+  drops it in favour of the first copy (`lbl_803FE0C8`). Units converted
+  earlier keep the keyed declaration and are unchanged.
+- `Draw` and `Finish` of the task were C functions over a second view
+  struct (`ResultScreen`); they are members now and the view is gone.
+- Removing two anonymous `typedef struct` from a shared header shifts every
+  `@N` of the other units that include it (here `resultscene.cpp`, by 2):
+  shift its non-extab `@N` keys by hand, then `tools/extab_renumber.py`.
+- `tools/extab_order.json` lists function names after renames. Renaming a
+  class changes those names (`__dt__9ResultTopFv` became `fn_80141A24`) and
+  the declared order then silently does not apply: check that
+  `reorder_extab: applied declared order` is printed for the unit.

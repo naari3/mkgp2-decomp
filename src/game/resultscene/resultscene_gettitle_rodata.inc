@@ -247,9 +247,4 @@ extern const void *const sdata_806CF750_rodata_80369054[96] = {
     lbl_806D8798,
     lbl_806D8798,
 };
-extern const char lbl_803691D4[] = "clCSPartsGetTitle";
-extern const char lbl_803691E8[] = "clYTaskInterface";
-extern const char lbl_803691FC[] = "clCTaskInterface";
-extern const char lbl_80369210[] = "clSceneInterface";
-extern const char lbl_80369224[] = "clCSSceneGetTitle";
 }

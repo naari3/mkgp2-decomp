@@ -452,23 +452,15 @@ static inline ItemMsgWnd *ItemMsg_Get() {
     return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new ItemMsgWnd);
 }
 
-struct ResultTop {
-    ResultTop(int id) : id(id), x8(0), xc(0) {}
-    virtual ~ResultTop() {}
-    int id, x8, xc;
-};
+/* clYTaskInterface, clCTaskInterface: their tables stay in the interface unit. */
+#include "game/types/clRaceCountNum.h"
 
-struct ResultMid : ResultTop {
-    ResultMid(int id) : ResultTop(id) {}
-    virtual ~ResultMid() {}
-};
-
-struct ResultSub : ResultMid {
-    ResultSub(int a, int b);
-    virtual void Destroy();
-    virtual ~ResultSub();
-    virtual void Update();
+struct clCSPartsGetTitle : clCTaskInterface {
+    clCSPartsGetTitle(int a, int b);
     virtual void Draw();
+    virtual void Update();
+    virtual ~clCSPartsGetTitle();
+    virtual void Finish();
     int mode;
     int state;
     float timer;
@@ -536,17 +528,17 @@ extern const float lbl_806D8790;
 void fn_8015E608(ResultPartE608 *o) ;
 }
 
-struct ResultSceneA : clSceneInterface {
-    ResultSceneA() {
+struct clCSSceneGetTitle : clSceneInterface {
+    clCSSceneGetTitle() {
         started = 0;
-        sub = new ResultSub(0, 0);
+        sub = new clCSPartsGetTitle(0, 0);
     }
-    virtual ~ResultSceneA();
+    virtual ~clCSSceneGetTitle();
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
     unsigned char started;
-    ResultSub *sub;
+    clCSPartsGetTitle *sub;
 };
 
 extern "C" {
@@ -591,7 +583,6 @@ void fn_8015E804(Obj8015E804 *o) ;
 unsigned char fn_8015E84C(Obj8015E804 *o) ;
 
 
-void fn_80160364(VObj *p) ;
 
 typedef struct {
     unsigned char active;
@@ -632,22 +623,7 @@ extern void fn_801F8A34(void *a, void *b, int c);
 extern void fn_8016039C(CoinPopupDetail *p);
 extern void fn_801678FC(int mode, float r, float g, float b, float a);
 
-typedef struct {
-    void *obj;
-} ResultItem;
 
-typedef struct {
-    char pad0[0x14];
-    int state;
-    char pad18[0x40 - 0x18];
-    void *texts[2];
-    ResultItem *items[3];
-    void *p54;
-    void *p58;
-    float alpha;
-} ResultScreen;
-
-void fn_8015F0FC(ResultScreen *s) ;
 
 
 extern void fn_80121E10(ResCtrlR *r);
@@ -1042,7 +1018,7 @@ static inline unsigned char RSDetail_Done(CoinPopupDetail *d) {
     return d->state == 6;
 }
 
-static inline void RSSub_SaveTitle(ResultSub *s) {
+static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
     void *t = TitleTracker_Get();
     if (s->titleChanged == 1 && t && get_title_result(t, &s->title, &s->rank, &s->character) == 1) {
         g_playerData[0x19b] = s->title;
@@ -1051,7 +1027,7 @@ static inline void RSSub_SaveTitle(ResultSub *s) {
     }
 }
 
-static inline void RSSub_DeletePrompt(ResultSub *s) {
+static inline void RSSub_DeletePrompt(clCSPartsGetTitle *s) {
     if (s->prompt) {
         delete s->prompt;
         s->prompt = 0;
