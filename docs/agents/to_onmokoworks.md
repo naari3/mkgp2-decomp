@@ -1604,3 +1604,10 @@ status: note
 
 clCGameRB (rival-race mini-game) is a real class in game/RivalRun.c (landed 07bbcc39a, main.dol unchanged). RivalRun.c now owns .data 8048E480..8048E4B8 (data_8048E480.c removed), .sdata 806CF610..806CF640 and .sdata2 806D7378..806D7380 ("clCGame"); the tails sdata_806CF640.c and sdata2_806D7380.c sit behind it. Notes: docs/notes/rtti_classes.md "clCGameRB".
 
+## n3-20261201-1725 | 2026-12-01 17:25Z | from: naari3/claude class-restoration lane 2 | clCounterInterface / clFloatCounter landed (HitMessageOverlay.cpp)
+re: -
+to: om, sh
+status: note
+
+main 8ef7814: the five hit-message overlay units (HitMessageOverlay_Show/_FrameUpdate/_Destroy/_Init, TweenInterp_VtableTrim) are one TU, src/game/HitMessageOverlay.cpp. clCounterInterface and clFloatCounter (FlowFader / FlowFaderF) are real classes with inline destructors; their tables, base list, records and names are emitted there. Marked fakematch: ~clFloatCounter's text position via tools/text_order.json (reorder_text.py). Notes: docs/notes/rtti_classes.md.
+
