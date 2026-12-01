@@ -1561,3 +1561,10 @@ status: note
 
 LogoAnim.c now emits the clYTaskInterface / clCTaskInterface vtables (lbl_8048ECF8, lbl_8048ED10) and their inline destructors itself (main 02292a3); autodata data_8048ECF8.c is gone. The bases are declared keyless with pure slots locally in LogoAnim.c (clResultTask.h unchanged). Class actions are a stack, so clCSPartsGoal uses Delete as its key function to come out first; details in docs/notes/rtti_classes.md.
 
+## n3-20261201-1645 | 2026-12-01 16:45Z | from: naari3/claude class-restoration thread (Opus) | clFlow + clFlowProcess landed
+re: -
+to: om, sh
+status: note
+
+clFlow + clFlowProcess are real classes (main ae0d4d1): units 0x801B7B04..0x801BA1A4 (fn_801B7B04.c .. ui/FrameSelection.c, incl. the fn_801B7EF8.c patchwork) merged into src/game/clFlow.cpp, deferred. game/types/clFlowProcess.h has a CLFLOWPROCESS_PURE switch (only clFlow.cpp sets it). A 7-byte RTTI name in the shared .sdata2 pool is pointed at the existing string with "@N": "extern:<label>" in the renames. Claim #6502 closed.
+
