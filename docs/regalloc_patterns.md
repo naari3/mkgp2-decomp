@@ -3439,3 +3439,20 @@ f9. The displacement belongs to the caller, the projected normal to the
 projection inline, and the lifted normal to the inline that performs the
 height query. Those lifetimes reproduce stack offsets 36, 24 and 12 and the
 232-byte cleanup table.
+
+## 109. SoundMgr_Play voice and queue cursors (GC/1.3.2)
+
+The 98.85% draft had all 416 opcodes in order. The slot table and its
+search cursor were initialized in the opposite registers. Holding the first
+voice and the group index in one scan state keeps the table in r6 and the
+search cursor in r7. The inline which stops conflicting voices and finds a
+free slot declares the group pointer before the voice pointer.
+
+The queue cursor had 29 neighbours in the allocator graph. A caller-owned
+cursor reused by the existing-voice stop and the final push gives it the
+target r3. In the search, keep an explicit entry pointer and advance it
+before the index. In the removal helper, copy the found index into a local
+declared after the destination and source pointers. The search cursor and
+loaded ID then take r4 and r5, while the removal index and destination
+take r9 and r11. All 416 instruction words and the generated unwind record
+match.

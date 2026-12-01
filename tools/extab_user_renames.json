@@ -13927,8 +13927,6 @@
     "__RTTI__11clGameWorld": "extern:GameModeBase_RTTI_806CF1A0"
   },
   "src/game/clsound/fn_801913B0.c": {
-    "extab_SoundMgr_Play": "@etb_800122A4",
-    "extabindex_SoundMgr_Play": "@eti_80027170",
     "lbl_80379554_p1": "lbl_80379554",
     "ClSound_Initialized_p2": "ClSound_Initialized",
     "lbl_80678378_p2": "ClSound_InitSoundSystem_bss_80678378",
@@ -13973,10 +13971,6 @@
     "lbl_80678378_p16": "ClSound_InitSoundSystem_bss_80678378",
     "lbl_80677F40_p16": "ClSound_InitSoundSystem_bss_80677F40",
     "fn_80194158_p16": "fn_80194158",
-    "ClSound_Initialized_p17": "ClSound_Initialized",
-    "lbl_80379554_p17": "lbl_80379554",
-    "lbl_80677F40_p17": "ClSound_InitSoundSystem_bss_80677F40",
-    "lbl_80678378_p17": "ClSound_InitSoundSystem_bss_80678378",
     "lbl_806D16C0_p18": "lbl_806D16C0",
     "g_playerData_p18": "g_playerData",
     "Sci2Card_GetByteFlag1224_p18": "Sci2Card_GetByteFlag1224",

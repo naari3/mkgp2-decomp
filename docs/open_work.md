@@ -67,7 +67,7 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 
 `game/clFlowCourse`: one agent for both functions, they share the difference.
 
-## B. Game functions that are still inline asm (27 functions in 14 units)
+## B. Game functions that are still inline asm (26 functions in 13 units)
 
 The report counts these as matched, because the asm assembles to the right
 bytes. Each has an equivalent C side under `NON_MATCHING` for the PC port
@@ -86,7 +86,6 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | game/Sci2Card_BuildRetryReceiptLine | `card_rw_state_machine` 93.56, `card_rw_state_machine_short` 93.37, `card_read_state_machine` 62.19 | none |
 | game/TornadoEffect | `TornadoEffect_ComposeRenderMatrix` 92.70 | none |
 | game/csAnim | `fn_8013AE20` 90.48 | none |
-| game/clsound/fn_801913B0 | `SoundMgr_Play` 88.59 | #6399 |
 | game/CardSave_Tick_CaptureAndStart | `CardSave_Tick_CaptureAndStart` 82.97 | none |
 | game/auto_ONKARTHIT_block | `KartItem_Tick` 98.68, `KartItem_PerFrameStep` 98.14, `KartItem_OnKartHit` 96.53, `CarObject_MainUpdate` 80.61, and six two-instruction this-adjusting thunks / getters at 0 (`fn_8005249C`, `KartItem_TryDropCoinsAndPlaySE_AdjThunk`, `fn_800524AC`, `fn_800524B4`, `KartItem_PlayHitSE_DifferentVictim_AdjThunk`, `KartItem_ApplyEffectToVictim_AdjThunk`) | none |
 | game/card_save_trigger | `card_save_trigger` 21.58 | none |
