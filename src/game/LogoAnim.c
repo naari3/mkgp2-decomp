@@ -3,10 +3,9 @@ C_REGION_BEGIN
 /*
  * A small sprite animation object (resource 0x139F): two layers of the
  * same sprite are scaled and faded in, held, and scaled back out from a
- * frame timer. clCSPartsGoal has a compiler-emitted vtable and RTTI;
- * the canonical task interfaces keep their existing external base tables.
- * Keep the strong base-destructor views at the tail. The canonical inline
- * copies use the old weak-only bridges and are discarded by MWLD.
+ * frame timer: clCSPartsGoal : clCTaskInterface : clYTaskInterface. The unit
+ * emits all three vtables, records and names, and the two inline base
+ * destructors at its end.
  *
  * The update keeps its seven scale/alpha temps at function scope, declared
  * in the order below: MWCC numbers locals in reverse declaration order and
@@ -18,8 +17,6 @@ C_REGION_END
 
 extern "C" {
 extern char LogoAnim_data_8048ECE0[];
-extern char lbl_8048ECF8[];
-extern char lbl_8048ED10[];
 #ifdef __MWERKS__
 extern void fn_8016918C(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
 #else
@@ -56,17 +53,40 @@ extern void PreloadResource(int resId);
 extern void MemoryManager_TimedFree(void *p);
 }
 
-struct AnimBaseView { void *volatile vptr; int arg, f8, fc; };
-struct AnimMidView : AnimBaseView {};
 #include "game/types/size_t.h"
 void operator delete(void *);
-#include "game/types/clResultTask.h"
+extern "C" void MemoryManager_TimedFree(void *p);
+
+/* The task interfaces are keyless here: inline destructor, pure task slots.
+ * Their vtables and destructors are emitted (weak) at the end of this unit,
+ * the first user in link order. */
+class clYTaskInterface {
+public:
+    virtual ~clYTaskInterface() {}
+    virtual void Delete() = 0;
+    virtual void Update() = 0;
+    virtual void Draw() = 0;
+    int id;
+    int f8;
+    int fC;
+    clYTaskInterface(int i) : id(i), f8(0), fC(0) {}
+};
+
+class clCTaskInterface : public clYTaskInterface {
+public:
+    clCTaskInterface(int i) : clYTaskInterface(i) {}
+    virtual ~clCTaskInterface() {}
+    virtual void Delete() = 0;
+    virtual void Update() = 0;
+    virtual void Draw() = 0;
+    static void operator delete(void *p) { MemoryManager_TimedFree(p); }
+};
 struct clCSPartsGoal : clCTaskInterface {
     void *obj;
     int done;
     float t;
-    virtual ~clCSPartsGoal();
     virtual void Delete();
+    virtual ~clCSPartsGoal();
     virtual void Update();
     virtual void Draw();
     clCSPartsGoal(void *o, int a);
@@ -153,27 +173,4 @@ extern "C" void fn_8014196C(void) {
 
 extern "C++" void clCSPartsGoal::Delete() {
     delete this;
-}
-
-extern "C" AnimMidView *dtor_801419C8(AnimMidView *p, short flag) {
-    if (p) {
-        p->vptr = lbl_8048ED10;
-        if (p) {
-            p->vptr = lbl_8048ECF8;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(p);
-        }
-    }
-    return p;
-}
-
-extern "C" AnimBaseView *fn_80141A24(AnimBaseView *p, short flag) {
-    if (p) {
-        p->vptr = lbl_8048ECF8;
-        if (flag > 0) {
-            MemoryManager_TimedFree(p);
-        }
-    }
-    return p;
 }

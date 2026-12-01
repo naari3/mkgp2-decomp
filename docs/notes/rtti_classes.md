@@ -1681,6 +1681,30 @@ source order was kept. Matched on the first link.
   bytes; the last word of each is padding before `LogoAnim.c`. Sizes fixed in
   symbols.txt and the three autodata files are gone.
 
+### clYTaskInterface / clCTaskInterface tables from LogoAnim.c (2026-12-01, lane 2)
+
+`LogoAnim.c` (clCSPartsGoal : clCTaskInterface : clYTaskInterface) already
+emitted the class records, base lists and names; the two base vtables
+(`lbl_8048ECF8`, `lbl_8048ED10`, autodata) and the two base destructors at
+the end of its `.text` (`dtor_801419C8`, `fn_80141A24`) were hand-written
+views. They are the weak copies of the keyless task interfaces: both bases
+have an inline destructor and three pure slots (the zero words in the
+tables). The unit now declares them that way locally (not in the shared
+`clResultTask.h`, whose users would all start emitting copies) and owns
+`.data` to 0x8048ED28; mwld keeps these copies, the first in link order.
+
+- Class actions run as a stack (`CParser_NewClassAction` pushes), so the
+  class queued last is emitted first. clCSPartsGoal is queued when its key
+  function is defined, the bases when generated code first takes their
+  vtable address. With the destructor as key, Goal was queued before the
+  bases and came out last. The target has Goal first, then Y, then C, so
+  `Delete` is declared first in the class: it becomes the key function, is
+  defined last, and Goal is queued after C and Y (from `~clCSPartsGoal`).
+  Declaration order inside the class does not move the vtable slots, which
+  follow the base.
+- `tools/extab_order.json` lost the two old `__dt__7AnimMidFv` /
+  `__dt__8AnimBaseFv` names (they are now the symbols.txt names).
+
 ### Looked at and skipped by lane 2 (2026-12-01)
 
 - **std::length_error / logic_error / exception**: the StrPcb, ClStrPcb and

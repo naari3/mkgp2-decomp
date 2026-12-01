@@ -1071,9 +1071,7 @@
     "fn_801418B8",
     "dtor_801419C8",
     "fn_80141A24",
-    "fn_8014196C",
-    "__dt__7AnimMidFv",
-    "__dt__8AnimBaseFv"
+    "fn_8014196C"
   ],
   "src/game/PushPrompt.c": [
     "fn_80141A70",

@@ -5077,8 +5077,6 @@
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
   "src/game/LogoAnim.c": {
-    "__dt__8LogoAnimFv": "fn_801418B8",
-    "__ct__8LogoAnimFPvi": "fn_80141924",
     "extab_fn_80141990": "@etb_8000D7AC",
     "extabindex_fn_80141990": "@eti_80025070",
     "Draw__13clCSPartsGoalFv": "fn_80141450",
@@ -5089,8 +5087,8 @@
     "__vt__13clCSPartsGoal": "LogoAnim_data_8048ECE0",
     "__vt__16clCTaskInterface": "lbl_8048ED10",
     "__vt__16clYTaskInterface": "lbl_8048ECF8",
-    "__dt__16clCTaskInterfaceFv": "__dt__7AnimMidFv",
-    "__dt__16clYTaskInterfaceFv": "__dt__8AnimBaseFv",
+    "__dt__16clCTaskInterfaceFv": "dtor_801419C8",
+    "__dt__16clYTaskInterfaceFv": "fn_80141A24",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clYTaskInterface": "global:lbl_806CF6D0",
     "__RTTI__16clCTaskInterface": "global:lbl_806CF6D8",
@@ -5110,8 +5108,8 @@
     "@131": "@eti_80025070",
     "@142": "@etb_8000D7C4",
     "@143": "@eti_8002507C",
-    "@152": "@etb_8000D7CC",
-    "@153": "@eti_80025088"
+    "@146": "@etb_8000D7CC",
+    "@147": "@eti_80025088"
   },
   "src/game/PushPrompt.c": {
     "m20__18clCSPartsMsgWindowFv": "fn_80141A6C",

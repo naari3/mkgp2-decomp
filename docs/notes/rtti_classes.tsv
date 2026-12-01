@@ -123,8 +123,8 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8048EBCC	clCSPartsChallenge	clCSPartsInerface	TrophyFx_vtable_8048EBCC	game/ResultFx.c	fn_8013FE4C,fn_8013EB44,fn_8013EB48,fn_8013F940,fn_8013ECB0,fn_8013EC58	0
 0x8048EC9C	clCSPartsConquer	clCSPartsInerface	ResultFx_vtable_8048EC9C	game/ResultFxScene.c	fn_80140EF0,fn_8013EB44,fn_8013EB48,fn_80140A38,fn_801409B0,fn_8013EB4C	0
 0x8048ECE0	clCSPartsGoal	clYTaskInterface,clCTaskInterface	LogoAnim_data_8048ECE0	game/LogoAnim.c	fn_801418B8,fn_80141990,fn_80141454,fn_80141450	0
-0x8048ECF8	clYTaskInterface		lbl_8048ECF8	game/autodata/data_8048ECF8.c	fn_80141A24	0
-0x8048ED10	clCTaskInterface	clYTaskInterface	lbl_8048ED10	game/autodata/data_8048ECF8.c	dtor_801419C8	0
+0x8048ECF8	clYTaskInterface		lbl_8048ECF8	game/LogoAnim.c	fn_80141A24	0
+0x8048ED10	clCTaskInterface	clYTaskInterface	lbl_8048ED10	game/LogoAnim.c	dtor_801419C8	0
 0x8048ED34	clCSPartsMsgWindow	clCSPartsInerface	PushPrompt_vtable_8048ED34	game/PushPrompt.c	fn_8014205C,fn_8013EB44,fn_8013EB48,fn_80141B08,fn_80141A94,fn_80141A70,fn_80141A6C	0
 0x8048EDE4	clCSPartsPlatform	clCSPartsInerface	WinPose_vtable_8048EDE4	game/PodiumPose.c	fn_80142830,fn_80143880,fn_8013EB48,fn_801422B0,fn_8013EB9C,fn_801421B0	0
 0x8048EE28	clCSPartsResultRank	clCSPartsInerface,clCSParts	clCSPartsResultRank_vtable_8048EE28	game/CSPartsResultRank.c	fn_8014388C,fn_80143E58,fn_80143E80,fn_80143EA8,fn_80143EDC,fn_8013EB4C	0
