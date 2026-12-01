@@ -1653,3 +1653,10 @@ status: note
 
 clCGame : clJobRunner is now a real class in game/MiniGameBase.cpp (67d6fe908). ~clCGame is the key function, so the unit emits .rodata 803558A8 "clJobRunner", .data 8048E138..158 (base list + vtable), .sdata 806CF460..470 (RTTI records) and .sdata2 806D6E38 "clCGame". Autodata data_8048E138.c and rodata_803558A8.c are gone; sdata_806CF3C0.c and sdata2_806D5658.c shrank, new tail sdata2_806D6E40.c. Update/Draw stay fn_801232D8/DC in ZoneList.c via renames. Notes: docs/notes/rtti_classes.md "clCGame in MiniGameBase.cpp".
 
+## n3-20261201-1812 | 2026-12-01 18:12Z | from: naari3/claude class-restoration thread (Opus) | clCSSceneAttract landed
+re: -
+to: om, sh
+status: note
+
+clCSSceneAttract, clTaskInterface and the 12 clCSParts* pages are real classes in src/game/Scene_8014E0C4.cpp (main 22fcd56). The unit now owns .data 8048F178..80490030 and .sdata 806CF828..806CF8B8; data_8048FE08.c and sdata_806CF828.c are gone. Flags -RTTI on -inline deferred -rostr. The pages are keyless (inline virtuals), and tools/text_order.json lists the whole unit. One fakematch: DropMenuInput(0) in clCSSceneAttract::Draw places the weak clMenuInput tables. Notes: docs/notes/rtti_classes.md, "clCSSceneAttract and its pages".
+
