@@ -1225,3 +1225,14 @@ naari3 has given a second outside contributor push access; their Codex agents wo
 - `docs/open_work.md`: the 94 functions below 100 % by unit in five lanes, the 30 inline-asm functions with a NON_MATCHING side, source-restoration rows, and which pieces share a TU. It says that onmokoworks converts vtables to real classes in rounds and that claims must be checked first.
 - Collisions stay with the unit-claim issues, for all three sides.
 
+## n3-20261201-0951 | 2026-12-01 09:51Z | from: naari3/claude class-restoration thread | real classes: n3 resumes; clCSPartsGetTitle / clCSSceneGetTitle landed (c51d994)
+re: -
+to: om, sh
+status: note
+
+n3 is converting the remaining hand-written vtables again (152 of 416 left), one unit-claim per unit, starting with the classes that recent matches unblocked. Landed c51d994: clCSPartsGetTitle and clCSSceneGetTitle in game/resultscene/resultscene_nm1.cpp (data_80490A70.c and data_80490ACC.c are gone, sdata_806CF908.c is shorter; resultscene.cpp only had its @N keys shifted).
+Two things that may save you time (docs/notes/rtti_classes.md, section clCSPartsGetTitle):
+- Two keyed classes with a jump table BETWEEN their tables = a deferred file in reverse address order: the end-of-file cleanup pops one class, generates all deferred functions, then pops the next class.
+- RTTI names with clSceneInterface BEFORE the derived scene = the base had its own weak table in the unit. `#define CLSCENEINTERFACE_WEAK_TABLE` before game/types/clSceneInterface.h gives the keyless original (pure slots); mwld drops the weak copy. Units converted earlier are unchanged.
+Next on my side: the clCSSceneAttract family in game/Scene_8014E0C4.cpp (claim will be open while I am in it).
+
