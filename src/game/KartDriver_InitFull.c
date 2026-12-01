@@ -1176,6 +1176,7 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
+#pragma use_lmw_stmw on
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
 typedef struct KartDriver Driver; /* EffectBus.h and DriverTail.h name it Driver */
