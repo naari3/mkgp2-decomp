@@ -8007,7 +8007,7 @@ game/clFlowCourse.cpp:
 	.sdata2     start:0x806D9ED8 end:0x806D9F70
 
 game/autodata/sdata2_806D9F70.c:
-	.sdata2     start:0x806D9F70 end:0x806DA700
+	.sdata2     start:0x806D9F70 end:0x806DA6A0
 
 game/autodata/sdata_806CFE78.c:
 	.sdata      start:0x806CFE78 end:0x806CFE98
@@ -8951,7 +8951,7 @@ game/fn_801F0CBC.cpp:
 	.sdata      start:0x806CFFF0 end:0x806D0000
 
 game/autodata/sdata_806D0000.c:
-	.sdata      start:0x806D0000 end:0x806D0108
+	.sdata      start:0x806D0000 end:0x806D0050
 
 game/autodata/data_804E5278.c:
 	.data       start:0x804E5278 end:0x804E531C
@@ -8977,37 +8977,26 @@ game/SceneListOperations.cpp:
 	extabindex  start:0x80028E20 end:0x80028E44
 	.text       start:0x801F4D3C end:0x801F4EB0
 
-game/DebugOverlay_RaceConfig.cpp:
-	extab       start:0x800173D8 end:0x800173E0
-	extabindex  start:0x80028E44 end:0x80028E50
-	.text       start:0x801F4EB0 end:0x801F52A8
-	.rodata     start:0x803BE6C0 end:0x803BED88
-	.data       start:0x804E53B0 end:0x804E5430
+game/clEzTop.cpp:
+	extab       start:0x800173D8 end:0x800174E4
+	extabindex  start:0x80028E44 end:0x80028EBC
+	.text       start:0x801F4EB0 end:0x801F6454
+	.rodata     start:0x803BE6C0 end:0x803BED94
+	.data       start:0x804E53B0 end:0x804E54EC
+	.sdata      start:0x806D0050 end:0x806D008C
+	.sdata2     start:0x806DA6A0 end:0x806DA6A8
 
-game/autodata/data_804E5430.c:
-	.data       start:0x804E5430 end:0x804E545C
+game/autodata/sdata2_806DA6A8.c:
+	.sdata2     start:0x806DA6A8 end:0x806DA700
 
-game/autodata/rodata_803BED88.c:
-	.rodata     start:0x803BED88 end:0x803BEDB0
+game/autodata/sdata_806D008C.c:
+	.sdata      start:0x806D008C end:0x806D0108
 
-game/fn_801F52A8.cpp:
-	extab       start:0x800173E0 end:0x800173E8
-	extabindex  start:0x80028E50 end:0x80028E5C
-	.text       start:0x801F52A8 end:0x801F5A64
-	.data       start:0x804E545C end:0x804E549C
+game/autodata/data_804E54EC.c:
+	.data       start:0x804E54EC end:0x804E83C0
 
-game/autodata/data_804E549C.c:
-	.data       start:0x804E549C end:0x804E83C0
-
-game/fn_801F5A64.cpp:
-	extab       start:0x800173E8 end:0x800173F0
-	extabindex  start:0x80028E5C end:0x80028E68
-	.text       start:0x801F5A64 end:0x801F5A9C
-
-game/MenuModeLane.cpp:
-	extab       start:0x800173F0 end:0x800174E4
-	extabindex  start:0x80028E68 end:0x80028EBC
-	.text       start:0x801F5A9C end:0x801F6454
+game/autodata/rodata_803BED94.c:
+	.rodata     start:0x803BED94 end:0x803BEDB0
 
 game/DisplayBuffer_GetByIndex.c:
 	extab       start:0x800174E4 end:0x800174EC

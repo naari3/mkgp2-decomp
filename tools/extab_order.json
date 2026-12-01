@@ -2438,8 +2438,11 @@
       "__dt__10WarpStringFv"
     ]
   },
-  "src/game/MenuModeLane.cpp": {
+  "src/game/clEzTop.cpp": {
     "extab": [
+      "DebugOverlay_RaceConfig",
+      "fn_801F52A8",
+      "fn_801F5A64",
       "dtor_801F63F8",
       "fn_801F5A9C",
       "fn_801F5BF4",
@@ -2450,6 +2453,9 @@
       "dtor_8007D0D4"
     ],
     "extabindex": [
+      "DebugOverlay_RaceConfig",
+      "fn_801F52A8",
+      "fn_801F5A64",
       "fn_801F5A9C",
       "fn_801F5BF4",
       "fn_801F5FB0",

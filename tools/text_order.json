@@ -1,4 +1,17 @@
 {
+  "src/game/clEzTop.cpp": [
+    "DebugOverlay_RaceConfig",
+    "fn_801F52A8",
+    "fn_801F5A64",
+    "fn_801F5A9C",
+    "fn_801F5B54",
+    "fn_801F5BF4",
+    "fn_801F5FB0",
+    "fn_801F6008",
+    "fn_801F6178",
+    "fn_801F63A4",
+    "dtor_801F63F8"
+  ],
   "src/game/CourseMarker.cpp": [
     "fn_80169E34",
     "fn_80169EFC",

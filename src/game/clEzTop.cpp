@@ -3,12 +3,21 @@
  * clEzTopForText scene (a clEzTopInterface, which is a clSceneInterface)
  * that lists the race settings as text and edits them.
  *
- * `-inline deferred,noauto`, definitions in reverse address order: the
+ * `-inline deferred`, definitions mostly in reverse address order: the
  * dynamic_cast in clEzTop's constructor makes the clEzTopInterface /
  * clSceneInterface typeinfos while parsing (they come first), the file-scope
  * pools follow, clEzTopForText's class action comes before the code (its
  * table is before Update's jump table), the keyless clEzTopInterface table is
  * made while the code is generated, and clEzTop's action is last.
+ * clEzTopInterface's constructor is defined after ~clEzTopForText so that it
+ * is generated first: it takes clSceneInterface's table address before
+ * clEzTopInterface's, which puts clEzTopInterface's table first in .data and
+ * the weak clSceneInterface table (dropped by mwld, zeros in the DOL) after
+ * it, as in the target.
+ *
+ * FAKEMATCH: the generated .text order differs (the constructor, and the
+ * weak ~clEzTopInterface that the target has last); tools/text_order.json
+ * puts the functions in target order (tools/reorder_text.py).
  * docs/notes/rtti_classes.md, "clEzTop".
  */
 #define CLSCENEINTERFACE_WEAK_TABLE
@@ -278,14 +287,6 @@ clEzTop::clEzTop() {
     }
 }
 
-clEzTopInterface::clEzTopInterface() {
-    cup = g_cupId; course = 0; variant = 0; round = 0; startAnim = 1; randomItem = 0;
-    role = g_localPcbRole; timer = 1; itemCount = 5; modeFlag = 1;
-    character = g_characterId; mode = g_gameMode; roundIndex = g_roundIndex;
-    cc = g_ccClass; gate = g_rendererGateFlag; kart = g_kartVariant; selection = 1;
-    if (kart < 0) kart = 0;
-}
-
 clEzTopForText::~clEzTopForText() {
     fn_8023E808(widgets[2], 1);
     fn_8023E808(widgets[1], 1);
@@ -294,6 +295,14 @@ clEzTopForText::~clEzTopForText() {
     fn_801F9888();
     g_ccClass = cc;
     InputCmd_SetGlobalConfig(input);
+}
+
+clEzTopInterface::clEzTopInterface() {
+    cup = g_cupId; course = 0; variant = 0; round = 0; startAnim = 1; randomItem = 0;
+    role = g_localPcbRole; timer = 1; itemCount = 5; modeFlag = 1;
+    character = g_characterId; mode = g_gameMode; roundIndex = g_roundIndex;
+    cc = g_ccClass; gate = g_rendererGateFlag; kart = g_kartVariant; selection = 1;
+    if (kart < 0) kart = 0;
 }
 
 void clEzTopForText::Destroy() {

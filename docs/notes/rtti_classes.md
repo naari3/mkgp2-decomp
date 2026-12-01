@@ -1682,43 +1682,39 @@ The list template code (`RaceDigitList*.cpp`) and the static initializer
   lists, or reorder_extab does not match the function set and leaves the
   compiler order.
 
-### clEzTop, clEzTopForText, clEzTopInterface (blocked, 2026-12-01)
+### clEzTop, clEzTopForText, clEzTopInterface (lane 2, landed 2026-12-01)
 
-The debug race-setup mode is one TU, 0x801F4EB0..0x801F6454
-(`DebugOverlay_RaceConfig.cpp` = clEzTopForText::Draw, `fn_801F52A8.cpp` =
-::Update, `fn_801F5A64.cpp` = ::Destroy, `MenuModeLane.cpp` = the rest),
-`.rodata` 0x803BE6C0..0x803BED94 (ends with the "clJobRunner" name),
-`.data` 0x804E53B0..0x804E54EC, `.sdata` 0x806D0050..0x806D008C, and in
-`.sdata2` the name "clEzTop" (0x806DA6A0; the RTTI tool misses this class
-because its 8-byte name sits in `.sdata2`). `MenuMode` = clEzTop :
-clJobRunner, `MenuModeBase` = clEzTopInterface : clSceneInterface (keyless,
-pure Destroy/Update/Draw), `MenuScene` = clEzTopForText. The
-`fn_80271340(..., lbl_806D005C, lbl_806D0054, 0)` in clEzTop's constructor
-is `dynamic_cast<clEzTopInterface *>`.
+The debug race-setup mode is one TU, `game/clEzTop.cpp`, 0x801F4EB0..0x801F6454
+(it was `DebugOverlay_RaceConfig.cpp` = clEzTopForText::Draw,
+`fn_801F52A8.cpp` = ::Update, `fn_801F5A64.cpp` = ::Destroy and
+`MenuModeLane.cpp` = the rest), with `.rodata` 0x803BE6C0..0x803BED94 (ends
+with the "clJobRunner" name), `.data` 0x804E53B0..0x804E54EC, `.sdata`
+0x806D0050..0x806D008C and `.sdata2` 0x806DA6A0..A8, the name "clEzTop" (the
+RTTI tool misses this class because its 8-byte name sits in `.sdata2`).
+`MenuMode` was clEzTop : clJobRunner, `MenuModeBase` clEzTopInterface :
+clSceneInterface (keyless, pure Destroy/Update/Draw), `MenuScene`
+clEzTopForText. The `fn_80271340(..., lbl_806D005C, lbl_806D0054, 0)` in
+clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
 
-- The data says deferred, reverse order: the dynamic_cast typeinfos (and
-  their names) at parse right after the 255-float table, the pools, then
-  clEzTopForText's base list and table, Update's jump table, the keyless
-  clEzTopInterface table (made while the code is generated), 0x18 bytes of
-  zeros (probably the dropped weak clSceneInterface table), clEzTop's base
-  list and table last. The draft in `docs/wip/clEzTop/clEzTop_deferred.cpp`
-  (GC/1.3.2, `-Cpp_exceptions on -use_lmw_stmw on -RTTI on -rostr -inline
-  deferred`) gives exactly these sizes and this order except that our weak
-  clSceneInterface table comes before clEzTopInterface's. Every function has
-  the target size; `auto` is needed because the target inlines the
-  (non-inline, called from other units) clEzTopInterface constructor into
-  clEzTop's.
-- Blocked on the clCSSceneAttract / clFlowGpPlease ordering: the weak
-  `~clEzTopInterface` (0x801F63F8, referenced by the constructor's cleanup;
-  other units' copies are linked to it) is the LAST function in the target,
-  after the creator. Our compilers emit it right after the constructor.
-  Making it the key function and defining it first fixes `.text` but moves
-  the clEzTopInterface table behind clEzTop's (class actions follow the key
-  definitions), so neither form gives both.
-- Third unit with this pattern: in the original, inline functions needed
-  out of line while the deferred functions are generated come out after
-  the last deferred function and before the next class action. Whoever
-  finds a compiler setting that does this unblocks all three.
+- The data says deferred: the dynamic_cast typeinfos (and their names) at
+  parse right after the 255-float table, the pools, then clEzTopForText's
+  base list and table, Update's jump table, the keyless clEzTopInterface
+  table (made while the code is generated), 0x18 bytes of zeros, clEzTop's
+  base list and table last. The zeros ARE the weak clSceneInterface table:
+  mwld keeps the copy at 0x803FE0C8 and leaves this one's space zero-filled
+  (confirmed by the build; the same probably explains other "zero tables").
+- GC/1.3.2, `-Cpp_exceptions on -use_lmw_stmw on -RTTI on -rostr -inline
+  deferred` (`auto` is needed: the target inlines the non-inline, other-unit
+  called clEzTopInterface constructor into clEzTop's). Tables are emitted
+  last-referenced first; ~clEzTopForText stores clEzTopInterface's table and
+  then clSceneInterface's, so when it is generated before the
+  clEzTopInterface constructor the clSceneInterface table comes first. The
+  constructor is therefore defined after ~clEzTopForText (generated before
+  it), which gives the target `.data`.
+- **FAKEMATCH**: `.text` then has the constructor before ~clEzTopForText and
+  the weak ~clEzTopInterface right after clEzTop's constructor; the target
+  has ~clEzTopInterface last, after the creator. `tools/text_order.json`
+  puts every function in target order (`tools/reorder_text.py`).
 
 ### clDKBirdB / clMapEffectParts (lane 2, landed 2026-12-01)
 
@@ -1977,7 +1973,6 @@ Looked at and not done:
 | clSceneInterface (weak table 803FE0C8 + weak dtor dtor_8007D0D4) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | Blocked on one ordering conflict, see "clCSSceneAttract (blocked)" below: the data needs deferred-to-end-of-file, the code needs four inline functions kept back until after the page class actions, and our compilers cannot do both. (n3, 2026-12-01) |
-| clEzTop + clEzTopForText + clEzTopInterface | `DebugOverlay_RaceConfig.cpp`, `fn_801F52A8.cpp`, `fn_801F5A64.cpp`, `MenuModeLane.cpp` | Same blocker (weak ~clEzTopInterface must come last), see "clEzTop ... (blocked)". (n3, 2026-12-01) |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` (0x801EC5A4..0x801F0C80, ~30 units, kart physics) | Slots spread over the whole range; too big for one step. (n3, 2026-12-01) |
 | clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
