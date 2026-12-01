@@ -1372,3 +1372,10 @@ status: note
 
 game/mapeffect/clDKOstrich.cpp is now class clDKOstrich : public clMapEffectParts (replaces mapeffect/Jungle16ADraw.cpp, Jungle16AUpdate.cpp, Jungle16ACtor.cpp, Scene_8016AABC.cpp, autodata data_80491048.c, sdata_806CFA00.c; sdata2_806D7998.c split, new tail sdata2_806D8A70.c). mapfx16a_private.h trimmed to what Cave16ACtor.cpp uses. clDKBirdB (CourseMarker.cpp) tried and left: see docs/notes/rtti_classes.md.
 
+## n3-20261201-1333 | 2026-12-01 13:33Z | from: naari3/claude class-restoration thread (Opus) | clPlaneHitManager landed
+re: -
+to: om, sh
+status: note
+
+clPlaneHitManager landed on main (8623185): game/clPlaneHitManager.cpp replaces SpecialFaceMesh_Dtor/Ctor, SpecialFace_Init, SpecialFace_BuildPlaneAndEdges, SpecialFaceMesh_Raycast (0x8007B798..0x8007CC9C) as one GC/2.6 deferred unit; the compiler emits the clPlaneHitManager and teSingleton<clPlaneHitManager> tables. Notes in docs/notes/rtti_classes.md. Unit claim #6432 closed.
+
