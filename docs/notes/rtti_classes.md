@@ -1369,10 +1369,11 @@ is `dynamic_cast<clEzTopInterface *>`.
   zeros (probably the dropped weak clSceneInterface table), clEzTop's base
   list and table last. The draft in `docs/wip/clEzTop/clEzTop_deferred.cpp`
   (GC/1.3.2, `-Cpp_exceptions on -use_lmw_stmw on -RTTI on -rostr -inline
-  deferred,noauto`) gives exactly these sizes and this order except that our
-  weak clSceneInterface table comes before clEzTopInterface's, and every
-  function but clEzTop's constructor (0x324 vs 0x3BC, not looked at yet) has
-  the target size.
+  deferred`) gives exactly these sizes and this order except that our weak
+  clSceneInterface table comes before clEzTopInterface's. Every function has
+  the target size; `auto` is needed because the target inlines the
+  (non-inline, called from other units) clEzTopInterface constructor into
+  clEzTop's.
 - Blocked on the clCSSceneAttract / clFlowGpPlease ordering: the weak
   `~clEzTopInterface` (0x801F63F8, referenced by the constructor's cleanup;
   other units' copies are linked to it) is the LAST function in the target,
