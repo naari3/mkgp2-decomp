@@ -46,6 +46,15 @@ class Dol:
         return s.decode('ascii') if all(32 <= c < 127 for c in s) else None
 
 
+
+# .data objects that start like a table {record, 0, ...} but are the base list
+# of a weak class whose table mwld zero-filled and whose record it dropped
+# (docs/notes/rtti_classes.md, "clFlowBtPlease"). Nothing marks them apart from
+# a pure-virtual table such as clJobRunner's {record, 0, 0, dtor}.
+DROPPED_WEAK_LEFTOVERS = {
+    0x8049B550,     # autodata/data_8049B550.c: clStringNode/clSpriteNode/clFilterNode
+}
+
 def find_dol():
     for p in ('orig/GNLJ82/sys/main.dol', 'build/GNLJ82/main.dol'):
         if os.path.exists(os.path.join(ROOT, p)): return os.path.join(ROOT, p)
@@ -140,6 +149,7 @@ def collect():
         starts = [i for i in range(len(words) - 1) if words[i] in records and
                   (words[i + 1] == 0 or words[i + 1] >= 0xFFFF0000) and (i == 0 or words[i + 1] >= 0xFFFF0000)]
         if len(words) > 2 and words[2] in records: continue      # an unreferenced base list
+        if a in DROPPED_WEAK_LEFTOVERS: continue
         for k, i in enumerate(starts):
             end = starts[k + 1] if k + 1 < len(starts) else len(words)
             slots = [fn_at.get(f, '0' if not f else '0x%08X' % f) for f in words[i + 2:end]]
