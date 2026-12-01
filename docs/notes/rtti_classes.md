@@ -1348,6 +1348,43 @@ About 30 minutes, 4 compiles.
   the code addresses every string from the section start, so the object
   stays as a defined zero array.
 
+### clEzTop, clEzTopForText, clEzTopInterface (blocked, 2026-12-01)
+
+The debug race-setup mode is one TU, 0x801F4EB0..0x801F6454
+(`DebugOverlay_RaceConfig.cpp` = clEzTopForText::Draw, `fn_801F52A8.cpp` =
+::Update, `fn_801F5A64.cpp` = ::Destroy, `MenuModeLane.cpp` = the rest),
+`.rodata` 0x803BE6C0..0x803BED94 (ends with the "clJobRunner" name),
+`.data` 0x804E53B0..0x804E54EC, `.sdata` 0x806D0050..0x806D008C, and in
+`.sdata2` the name "clEzTop" (0x806DA6A0; the RTTI tool misses this class
+because its 8-byte name sits in `.sdata2`). `MenuMode` = clEzTop :
+clJobRunner, `MenuModeBase` = clEzTopInterface : clSceneInterface (keyless,
+pure Destroy/Update/Draw), `MenuScene` = clEzTopForText. The
+`fn_80271340(..., lbl_806D005C, lbl_806D0054, 0)` in clEzTop's constructor
+is `dynamic_cast<clEzTopInterface *>`.
+
+- The data says deferred, reverse order: the dynamic_cast typeinfos (and
+  their names) at parse right after the 255-float table, the pools, then
+  clEzTopForText's base list and table, Update's jump table, the keyless
+  clEzTopInterface table (made while the code is generated), 0x18 bytes of
+  zeros (probably the dropped weak clSceneInterface table), clEzTop's base
+  list and table last. The draft in `docs/wip/clEzTop/clEzTop_deferred.cpp`
+  (GC/1.3.2, `-Cpp_exceptions on -use_lmw_stmw on -RTTI on -rostr -inline
+  deferred,noauto`) gives exactly these sizes and this order except that our
+  weak clSceneInterface table comes before clEzTopInterface's, and every
+  function but clEzTop's constructor (0x324 vs 0x3BC, not looked at yet) has
+  the target size.
+- Blocked on the clCSSceneAttract / clFlowGpPlease ordering: the weak
+  `~clEzTopInterface` (0x801F63F8, referenced by the constructor's cleanup;
+  other units' copies are linked to it) is the LAST function in the target,
+  after the creator. Our compilers emit it right after the constructor.
+  Making it the key function and defining it first fixes `.text` but moves
+  the clEzTopInterface table behind clEzTop's (class actions follow the key
+  definitions), so neither form gives both.
+- Third unit with this pattern: in the original, inline functions needed
+  out of line while the deferred functions are generated come out after
+  the last deferred function and before the next class action. Whoever
+  finds a compiler setting that does this unblocks all three.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see
@@ -1400,6 +1437,7 @@ Looked at and not done:
 | clNoDisp | `HudFlow20*`, `FlowAdvance10.c`, `AdvanceCardCtor.cpp` | Normal (not deferred) shape, but an unknown 0x3C object `lbl_804EE88C` sits between the jump table and the class data. It looks like a weak clCounterInterface table, and the name strings suggest the TU also holds clNameDisp (`HudFlow24*`). Find out what that object is, then merge both. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | Blocked on one ordering conflict, see "clCSSceneAttract (blocked)" below: the data needs deferred-to-end-of-file, the code needs four inline functions kept back until after the page class actions, and our compilers cannot do both. (n3, 2026-12-01) |
+| clEzTop + clEzTopForText + clEzTopInterface | `DebugOverlay_RaceConfig.cpp`, `fn_801F52A8.cpp`, `fn_801F5A64.cpp`, `MenuModeLane.cpp` | Same blocker (weak ~clEzTopInterface must come last), see "clEzTop ... (blocked)". (n3, 2026-12-01) |
 | clFlowGpPlease + clItemInfoNode + clFilterNode | `fn_801CCAAC.cpp` .. `PanelCda40.cpp` (6 units) | Same inline-export ordering blocker as clCSSceneAttract, see "clFlowGpPlease (blocked)". (n3, 2026-12-01) |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
 | clFlowCard | `fn_801BA9A0.cpp`, `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6) | Its data (`autodata/data_8049A890.c`) also holds tables of the unit before (0x801BA14C..). A large TU; not started. (n3, 2026-12-01) |
