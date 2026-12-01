@@ -1153,6 +1153,25 @@ clMapEffectParts` (the rising bubbles of the Rainbow course) and replaced
   the TU before (clDKRain, `fn_8018D068.cpp`), whose `.rodata` ends at
   0x80377F6C; the bubble unit starts 16-aligned at 0x80377F70.
 
+### clCSPartsContPlayerBT (GC/2.6, 2026-12-01)
+
+`anon_8021B568.cpp`, `_nm1.cpp` and `_exact2.cpp` (class `TeamIconRow`,
+each part declaring a different first virtual so that no part emitted the
+table) are one unit again, `game/clCSPartsContPlayerBT.cpp`, in address
+order and the normal (not deferred) mode: the unit has no jump table, so
+the class data only has to come last, which it does. Flags as before plus
+`-RTTI on -rostr`; it compiled byte-identical on the first try.
+
+- **The `.data` gap at 0x804EDD4C is the next unit's alignment, not a 7th
+  slot.** The old autodata array was 9 words; the vtable is 8
+  (`symbols.txt` size changed to 0x20, else dtk refuses a split ending
+  inside it). 0x804EDD50 starts the time-attack result unit: its first
+  object `lbl_804EDD50` is the 12-word array that `fn_8021ED1C.cpp` (the
+  `.ctors` entry of that unit) fills at start-up.
+- The table `lbl_803C53C0` (values of sprite key 0x157A per icon state) is
+  defined in the unit; with `-rostr` it lands in front of the two names as
+  in the original.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see

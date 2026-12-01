@@ -2258,10 +2258,9 @@
     "dtor_80082960",
     "dtor_8007D0D4"
   ],
-  "src/game/anon_8021B568.cpp": [
-    "fn_8021B638"
-  ],
-  "src/game/anon_8021B568_exact2.cpp": [
+  "src/game/clCSPartsContPlayerBT.cpp": [
+    "fn_8021B638",
+    "fn_8021B68C",
     "fn_8021B92C",
     "fn_8021BA20",
     "dtor_8013EB50"

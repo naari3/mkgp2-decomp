@@ -10395,29 +10395,19 @@ game/anon_8021A7C8.cpp:
 	.data       start:0x804EDC88 end:0x804EDD20
 	.sdata      start:0x806D0488 end:0x806D0498
 
-game/autodata/sdata_806D0498.c:
-	.sdata      start:0x806D0498 end:0x806D04C0
-
-game/autodata/data_804EDD20.c:
-	.data       start:0x804EDD20 end:0x804EDDB0
-
-game/autodata/rodata_803C53C0.c:
+game/clCSPartsContPlayerBT.cpp:
+	extab       start:0x8001AC8C end:0x8001ACE8
+	extabindex  start:0x8002A2D8 end:0x8002A308
+	.text       start:0x8021B568 end:0x8021BC44
 	.rodata     start:0x803C53C0 end:0x803C53FC
+	.data       start:0x804EDD20 end:0x804EDD4C
+	.sdata      start:0x806D0498 end:0x806D04A8
 
-game/anon_8021B568.cpp:
-	extab       start:0x8001AC8C end:0x8001AC94
-	extabindex  start:0x8002A2D8 end:0x8002A2E4
-	.text       start:0x8021B568 end:0x8021B68C
+game/autodata/sdata_806D04A8.c:
+	.sdata      start:0x806D04A8 end:0x806D04C0
 
-game/anon_8021B568_nm1.cpp:
-	extab       start:0x8001AC94 end:0x8001AC9C
-	extabindex  start:0x8002A2E4 end:0x8002A2F0
-	.text       start:0x8021B68C end:0x8021B92C
-
-game/anon_8021B568_exact2.cpp:
-	extab       start:0x8001AC9C end:0x8001ACE8
-	extabindex  start:0x8002A2F0 end:0x8002A308
-	.text       start:0x8021B92C end:0x8021BC44
+game/autodata/data_804EDD50.c:
+	.data       start:0x804EDD50 end:0x804EDDB0
 
 game/anon_8021BC44.cpp:
 	extab       start:0x8001ACE8 end:0x8001AD78

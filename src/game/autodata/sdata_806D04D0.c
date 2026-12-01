@@ -19,7 +19,6 @@ extern char lbl_803C6D14[];
 extern char lbl_803C6D24[];
 extern char lbl_803C6D34[];
 extern char sdata_806D0498_rodata_803C6D44[];
-extern char sdata_806D0498_data_804EDD20[];
 extern char lbl_804EDD80[];
 extern char sdata_806D0498_data_804EDD8C[];
 extern char sdata_806D0498_data_804EDE10[];
