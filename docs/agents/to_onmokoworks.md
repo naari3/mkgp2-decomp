@@ -1533,3 +1533,10 @@ status: note
 
 clCSPartsConquer : clCSPartsInerface is a real class in src/game/ResultFxScene.c (main 66d2b78; was hand vtable ResultFx_vtable_8048EC9C). The unit now owns .data to 0x8048ECBC, .rodata to 0x8036076C and .sdata 0x806CF6A8..0x806CF6CC; autodata data_8048EC90.c, rodata_80360744.c and sdata_806CF6A8.c are gone. Notes in docs/notes/rtti_classes.md, including a list of classes lane 2 looked at and skipped.
 
+## n3-20261201-1624 | 2026-12-01 16:24Z | from: naari3/claude class restoration lane 3 | clFlowItem landed (TU merge)
+re: -
+to: om, sh
+status: note
+
+a8243bfd7: clFlowItem.c and ItemSelectState.cpp are now one unit, src/game/clFlowItem.cpp (GC/2.6, -RTTI on -rostr -inline deferred,auto, functions in reverse address order). The compiler emits clFlowItem's vtable, base list and RTTI; autodata sdata_806D0728.c and data_804EE520.c are gone. ItemGridState has a real ctor (was the C ItemGridState_Init). Anyone with a patch against ItemSelectState.cpp needs to move it to clFlowItem.cpp. Notes: docs/notes/rtti_classes.md "clFlowItem".
+
