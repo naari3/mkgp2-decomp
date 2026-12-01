@@ -1,6 +1,7 @@
 extern signed long long OSGetTime(void);
 #define OSTicksToMilliseconds(ticks) ((ticks) / ((*(unsigned long *)0x800000F8 / 4) / 1000))
 #include "game/CardEncodePrivate.h"
+#include "libc/stdint.h"
 
 const unsigned char lbl_80377BC0[32] = "ztj6bkc9nh5v1sa2uwx47epymd08fgr3";
 const unsigned char lbl_80377BE0[32] = {8, 8, 8, 8, 8, 4, 1, 2, 3, 1, 1, 4, 3, 4, 4, 4, 4, 1, 8, 8, 8, 3, 6, 3, 3, 2, 2, 2, 0, 0, 0, 0};
@@ -22,11 +23,13 @@ static inline unsigned char EncodeNameChar(const unsigned short *name) {
     return (unsigned char)wchar_to_card_char(name);
 }
 
-static inline void WriteBits(int start, int n, int value) {
+static inline void WriteBits(int start, int n, unsigned char value) {
     int i;
     for (i = 0; i < n && i + start < 125; i++) {
-        lbl_80677EE8[(start + i) / 5] &= ~(1 << (4 - (start + i) % 5));
-        lbl_80677EE8[(start + i) / 5] |= ((value >> (n - (i + 1))) & 1) << (4 - (start + i) % 5);
+        int group = (start + i) / 5;
+        int shift = 4 - (start + i) % 5;
+        lbl_80677EE8[group] &= ~(1 << shift);
+        lbl_80677EE8[group] |= ((value >> (n - (i + 1))) & 1) << shift;
     }
 }
 
@@ -67,14 +70,40 @@ static inline void EncodeText(unsigned char *dst) {
         }
     }
     text[25] = 0;
-    for (i = 0; i < 26; i++) {
-        dst[i] = text[i];
+    {
+        int k;
+        for (k = 0; k < 26; k++) {
+            dst[k] = text[k];
+        }
     }
 }
 
 static inline void ClearPacked(void) {
     unsigned int i;
     for (i = 0; i < 25; i++) lbl_80677EE8[i] = 0;
+}
+
+static inline uintptr_t SwapRowOffset(unsigned char schedule) {
+    return schedule * sizeof(lbl_80377C20[0]);
+}
+
+static inline unsigned char ShufflePacked(unsigned int seed) {
+    const int (*swap)[2];
+    unsigned char schedule = seed % 6;
+    /* fakematch (permuter): the scale and table address use separate registers.
+     * natural: swap = lbl_80377C20[schedule]; */
+    {
+        uintptr_t address = SwapRowOffset(schedule);
+        address += (uintptr_t)lbl_80377C20;
+        swap = (const int (*)[2])address;
+    }
+    while ((*swap)[0] != -1) {
+        unsigned char tmp = lbl_80677EE8[(*swap)[0]];
+        lbl_80677EE8[(*swap)[0]] = lbl_80677EE8[(*swap)[1]];
+        lbl_80677EE8[(*swap)[1]] = tmp;
+        swap++;
+    }
+    return schedule;
 }
 
 #pragma exceptions on
@@ -87,7 +116,6 @@ void fn_8018B31C(const unsigned short *name, int item, int ccClass,
     int i;
     unsigned char rotation;
     unsigned char schedule;
-    const int (*swap)[2];
     unsigned char checksum;
 
     int encodedClass = ccClass >= 2 ? ccClass - 1 : ccClass;
@@ -106,7 +134,7 @@ void fn_8018B31C(const unsigned short *name, int item, int ccClass,
     WriteField(14, (unsigned char)((int)(10.0f * time) % 10));
     WriteField(15, (unsigned char)((int)(100.0f * time) % 10));
     WriteField(16, (unsigned char)((int)(1000.0f * time) % 10));
-    WriteField(17, (unsigned char)((flags >> 16) & 1));
+    WriteField(17, (unsigned char)((flags & 0x10000u) >> 16));
     WriteField(18, (unsigned char)(flags >> 8));
     WriteField(19, (unsigned char)flags);
     WriteField(20, a);
@@ -118,22 +146,16 @@ void fn_8018B31C(const unsigned short *name, int item, int ccClass,
     WriteField(28, (unsigned char)(seed & 0x300));
     WriteField(29, (unsigned char)(seed & 0xC00));
 
-    schedule = seed % 6;
-    swap = lbl_80377C20[schedule];
-    while ((*swap)[0] != -1) {
-        unsigned char tmp = lbl_80677EE8[(*swap)[0]];
-        lbl_80677EE8[(*swap)[0]] = lbl_80677EE8[(*swap)[1]];
-        lbl_80677EE8[(*swap)[1]] = tmp;
-        swap++;
-    }
+    schedule = ShufflePacked(seed);
     rotation = seed % 5;
     {
-    int i;
-    unsigned char *p = lbl_80677EE8;
-    for (i = 1; i < 24; i++) {
-        unsigned short value = p[i] << rotation;
-        p[i] = (value | ((value & 0x3E0) >> 5)) & 31;
-    }
+        unsigned char *p;
+        int i;
+        p = lbl_80677EE8;
+        for (i = 1; i < 24; i++) {
+            unsigned short value = p[i] << rotation;
+            p[i] = (value | ((value & 0x3E0) >> 5)) & 31;
+        }
     }
     WriteField(23, rotation);
     WriteField(24, schedule);
