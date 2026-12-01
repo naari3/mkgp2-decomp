@@ -2210,7 +2210,7 @@ config.libs = [
             Object(Matching, "game/fn_801F9F04.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/fn_801FAB58.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/clFlowChara.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
-            Object(NonMatching, "game/clFlowCourse.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr", "-inline deferred", "-RTTI on"], mw_version="GC/2.6"),
+            Object(Matching, "game/clFlowCourse.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr", "-inline deferred", "-RTTI on"], mw_version="GC/2.6"),
             Object(Matching, "game/fn_801D4060.cpp", extab_padding=b""),
             Object(Matching, "game/fn_801DC774.c"),
             Object(Matching, "game/fn_801DDD6C.c"),

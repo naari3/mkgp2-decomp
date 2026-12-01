@@ -83,8 +83,8 @@ struct CourseFlow : CourseBase {
 extern "C" int fn_801D161C(int);
 extern "C" void fn_801D1684(CourseBanner *);
 
-typedef char CourseSpriteSizeCheck[sizeof(CourseSprite) == 0x30 ? 1 : -1];
+typedef char CourseSpriteSizeCheck[sizeof(void *) != 4 || sizeof(CourseSprite) == 0x30 ? 1 : -1];
 typedef char CourseIconSizeCheck[sizeof(CourseIcon) == 0x60 ? 1 : -1];
 typedef char CourseBannerSizeCheck[sizeof(CourseBanner) == 0x110 ? 1 : -1];
-typedef char CourseFlowSizeCheck[sizeof(CourseFlow) == 0x160 ? 1 : -1];
+typedef char CourseFlowSizeCheck[sizeof(void *) != 4 || sizeof(CourseFlow) == 0x160 ? 1 : -1];
 #endif

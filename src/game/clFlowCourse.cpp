@@ -1,3 +1,8 @@
+#ifdef __MWERKS__
+#include "libc/stddef.h"
+#else
+#include <stddef.h>
+#endif
 /* Course select flow (0x801CE800..0x801D1800): one TU.
  * The TU owns .data 0x8049B1E0..0x8049B4A8 (row layouts, row animations,
  * cup map ids, then the compiler's RTTI/vtable and jump tables), .rodata
@@ -12,6 +17,17 @@
 #include "game/singleton.h"
 #include "game/CreditHud.h"
 
+extern "C" {
+extern const float CoursePageWidth;
+extern const float CourseOne;
+extern const float CourseZero;
+extern const float CourseMaxAlpha;
+extern const float CoursePreviewX;
+extern const float CoursePreviewY;
+extern const float CourseAnimStep;
+extern const float CourseFrameStep;
+extern const float CourseNegativeOne;
+}
 namespace course_rows {
 #include "game/C8CourseRowsPrivate.h"
 }
@@ -147,15 +163,9 @@ extern void fn_8011FAFC(void *ctrl, int layer);
 #include "game/clFlowCourse_Update_private.h"
 namespace course_update {
 
-/* clFlowCourse_Update, 801CF360..801D0C30 (6352 bytes).
- * Complete state-machine draft, retained as Object(NonMatching).
- * The four allocation guards use real C++ new expressions. */
+/* clFlowCourse_Update, 801CF360..801D0C30 (6352 bytes). */
 
-struct CourseLayout {
-    short id, field02;
-    int field04;
-    float x, y, field10;
-};
+typedef course_rows::RowLayout CourseLayout;
 struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
 struct CourseParams { int cup, round, field08; };
 struct CoursePlayerInput {
@@ -168,7 +178,7 @@ struct CoursePlayerInput {
 /* Shared constant pool, 8039B990..8039BF3C. The leading three scales and
  * eighteen seven-key XY curves are also read by the course slot helpers.
  * Keeping each table distinct lets MWCC address it from one pooled base. */
-static const float motionCurves[255] = {
+extern const float motionCurves[255] = {
         1.0f, 0.699999988f, 0.899999976f, 0.0f, 0.0f, 500.0f, 66.6666718f,
         1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
         66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
@@ -228,12 +238,8 @@ static const ArrowLayout courseArrows[16] = {
         { 492.0f, 185.0f, -130.0f, 0.0f, 0.0f, 0.0f },
     };
 
+using course_data::clFlowCourse_data_8049B1E0;
 extern "C" {
-#ifdef __MWERKS__
-extern CourseLayout clFlowCourse_data_8049B1E0[];
-#else /* this namespace sees clFlowCourse_data_8049B1E0 with another type: a view of the same object */
-static CourseLayout *const clFlowCourse_data_8049B1E0 = (CourseLayout *)course_data::clFlowCourse_data_8049B1E0;
-#endif
 extern short clFlowCourse_data_8049B388[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, lbl_806CF12C;
 extern signed char lbl_806D184C, lbl_806D184D;
@@ -302,9 +308,10 @@ static inline void SetSpritePosition(CourseSprite *sprite, float x, float y) {
     sprite->y = y;
 }
 
-static inline void SetAlpha(ResCtrl *ctrl, unsigned int color, float a) {
-    color = ((color) & 0xFFFFFF00 | (unsigned char)((int)((255.0f) * a)));
-    ctrl->SetColor(color);
+
+static inline void SetWhiteAlpha(ResCtrl *ctrl, float a) {
+    unsigned char alpha = (unsigned char)(int)(CourseMaxAlpha*a);
+    ctrl->SetColor(0xFFFFFF00u|alpha);
 }
 
 static inline int CourseCup(int i) {
@@ -320,7 +327,7 @@ static inline void UpdatePreview(CourseFlow *self, int selection) {
     *self->mapIdB = clFlowCourse_data_8049B388[cup][1];
     fn_80121E10(&self->preview);
     self->preview.resId = GetCourseShortIdByCupAndMirror(CourseCup(cup), selection % 2);
-    self->preview.Show((265.0f), (388.0f), (1.0f));
+    self->preview.Show((CoursePreviewX), (CoursePreviewY), (CourseOne));
 }
 static inline void UpdateArrows(CourseFlow *self, const ArrowLayout *arrows) {
     self->field140 = 0;
@@ -355,14 +362,9 @@ static inline void DeactivatePulse(CoursePulse *p) {
 }
 static inline void ShowPulse(CoursePulse *p) { if (p) ActivatePulse(p); }
 static inline void HidePulse(CoursePulse *p) { if (p) DeactivatePulse(p); }
-#ifdef __MWERKS__ /* a float literal of this unit, named after compiling (tools/postprocess_sdata2.py) */
-extern "C" const float lbl_806D9F30;
-#else
-extern "C" const float lbl_806D9F30 = 0.125f;
-#endif
 static inline float PulseAlpha(CoursePulse *p) {
-    if (p->flag == 0) return (float)p->timer * lbl_806D9F30;
-    return (1.0f) - (float)p->timer * (0.125f);
+    if (p->flag == 0) return (float)p->timer / 8.0f;
+    return CourseOne - (float)p->timer / 8.0f;
 }
 static inline void SetupExitSprites(CourseFlow *self) {
     if (self->left) Sprite_SetupAnim(self->left, 0x23, 1, 0);
@@ -375,10 +377,7 @@ static inline void SetupExitSprites(CourseFlow *self) {
 
 }
 
-/* 801D0C30..801D1800: indivisible reversed-extab group.
- * Native C++ draft; retain Object(NonMatching) until all four functions and
- * their EH records match. The constructor's original pooled-data base and
- * the destructor/fader register identities still differ. */
+/* 801D0C30..801D1800 share an exception table in reverse function order. */
 
 struct CourseResource { short id; char pad02[18]; };
 #include "game/types/CourseData.h"
@@ -430,54 +429,35 @@ static inline int FlowCourseCup(int i) {
 inline CoursePulse::CoursePulse() {
     active = 0; flag = 0; timer = 0;
     sprite = new CourseSprite(0x9E, 1, (394.0f), (394.0f),
-        (1.0f), (1.0f), (0.0f), (0.0f));
+        (CourseOne), (CourseOne), (CourseZero), (CourseZero));
 }
 inline CourseIcon::CourseIcon(int n) {
     layer = 5;
     index = n;
     ctrl.resId = (short)(index + 0x1EC5);
-    ctrl.Show((-3e+02f), (-3e+02f), (1.0f));
+    ctrl.Show((-3e+02f), (-3e+02f), (CourseOne));
     ctrl.SetColor(0xFFFFFF00);
 }
 inline CourseBanner::CourseBanner() : state(3), timer(0) {
     main.mode = 2;
-    main.width = (6.4e+02f);
+    main.width = (CoursePageWidth);
     main.height = (4.8e+02f);
-    main.Show((3.2e+02f), (2.4e+02f), (1.0f));
+    main.Show((3.2e+02f), (2.4e+02f), (CourseOne));
     labels[0].resId = 0x1B12;
-    labels[0].Show((3.2e+02f), (2.4e+02f), (1.0f));
+    labels[0].Show((3.2e+02f), (2.4e+02f), (CourseOne));
     labels[1].resId = 0x1B13;
-    labels[1].Show((3.2e+02f), (232.0f), (1.0f));
+    labels[1].Show((3.2e+02f), (232.0f), (CourseOne));
     main.SetColor(0);
     labels[0].SetColor(0xFFFFFF00);
     labels[1].SetColor(0xFFFFFF00);
 }
 
 static inline int FadeAlpha(int timer) {
-    return (int)((255.0f) * ((float)timer / (5.0f)));
+    return (int)((CourseMaxAlpha) * ((float)timer / (5.0f)));
 }
 static inline int FadeOutAlpha(int timer) {
-    return (int)((255.0f) * ((1.0f) - (float)timer / (5.0f)));
+    return (int)((CourseMaxAlpha) * ((CourseOne) - (float)timer / (5.0f)));
 }
-static inline void ApplyAlpha(CourseBanner *self, unsigned int color, int alpha) {
-    self->main.SetColor((alpha >> 1) & 0x7F);
-    color = __rlwimi(color, alpha, 0, 24, 31);
-    self->labels[0].SetColor(color);
-    self->labels[1].SetColor(color);
-}
-static inline void ApplyAlpha2(CourseBanner *self, unsigned int color, int alpha) {
-    self->main.SetColor((alpha >> 1) & 0x7F);
-    unsigned int c = __rlwimi(color, alpha, 0, 24, 31);
-    self->labels[0].SetColor(c);
-    self->labels[1].SetColor(c);
-}
-static inline void ApplyAlpha3(CourseBanner *self, int alpha, unsigned int color) {
-    self->main.SetColor((alpha >> 1) & 0x7F);
-    color = __rlwimi(color, alpha, 0, 24, 31);
-    self->labels[0].SetColor(color);
-    self->labels[1].SetColor(color);
-}
-
 /* With -inline deferred CW generates the functions at the end of the TU in
  * reverse source order, so they are defined here from last to first. */
 #pragma push
@@ -514,6 +494,9 @@ tick:
 #pragma pop
 extern "C" int fn_801D161C(int i) { return FlowCourseCup(i); }
 
+/* Fakematch: leave duplicate sprite arguments to backend load elimination. */
+#pragma push
+#pragma opt_common_subs off
 CourseFlow::CourseFlow() {
     int cup;
     int sel;
@@ -537,7 +520,7 @@ CourseFlow::CourseFlow() {
     if (g_gameMode == 1) SetSyncTarget(0x17); else SetSyncTarget(0x19);
     for (int i = 0; i < 18; i++) { slots[i].sprite = 0; slots[i].field4 = 0; }
     field04 = 0; selection = 0; reverse = 0; field20 = -1;
-    state = 0; advance = 0; timer = 0; field14 = (0.0f);
+    state = 0; advance = 0; timer = 0; field14 = (CourseZero);
     left = new CourseSprite(0x24, 1, 0);
     right = new CourseSprite(0x27, 1, 0);
     fieldC4 = 0; field06 = 0; fieldBC = 0; fieldC0 = 0;
@@ -545,7 +528,7 @@ CourseFlow::CourseFlow() {
     FlowSetSpritePosition(left, (3.2e+02f), (213.0f));
     FlowSetSpritePosition(right, (9.6e+02f), (213.0f));
     map = new CourseSprite(0x17F, 1, (92.0f), (383.0f),
-        (0.6f), (0.6f), (0.0f), (0.0f));
+        (0.6f), (0.6f), (CourseZero), (CourseZero));
     mapIdA = fn_801A0310(map, 0x1777);
     mapIdB = fn_801A0310(map, 0x1780);
     sel = selection;
@@ -555,32 +538,37 @@ CourseFlow::CourseFlow() {
     *mapIdB = mapIds[cup][1];
     fn_80121E10(&preview);
     preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), sel % 2);
-    preview.Show((265.0f), (388.0f), (1.0f));
+    preview.Show((CoursePreviewX), (CoursePreviewY), (CourseOne));
     preview.SetColor(0xFFFFFF00);
     field12C = new CourseSprite(0x16E, 1, (3.1e+02f), (215.0f),
-        (1.0f), (1.0f), (0.0f), (0.0f));
+        (CourseOne), (CourseOne), (CourseZero), (CourseZero));
     field130 = new CourseSprite(0x170, 1, (9.6e+02f), (215.0f),
-        (1.0f), (1.0f), (0.0f), (1.0f));
+        (CourseOne), (CourseOne), (CourseZero), (CourseOne));
     pulse = new CoursePulse;
     pulse->sprite->x = (418.0f);
     pulse->sprite->layer = 5;
-    field138 = new CourseSprite(0x9C, 1, (0.0f), (0.0f),
-        (0.7f), (0.7f), (0.0f), (1.0f));
-    field13C = new CourseSprite(0x9C, 1, (0.0f), (0.0f),
-        (0.7f), (0.7f), (0.0f), (1.0f));
+    field138 = new CourseSprite(0x9C, 1, (CourseZero), (CourseZero),
+        (0.7f), (0.7f), (CourseZero), (CourseOne));
+    field13C = new CourseSprite(0x9C, 1, (CourseZero), (CourseZero),
+        (0.7f), (0.7f), (CourseZero), (CourseOne));
     field140 = 0; field141 = 0;
     for (int i = 0; i < 4; i++) icons[i] = new CourseIcon(i);
     banner = new CourseBanner;
     if (g_ccClass == 0 && g_gameMode == 2) field15D = 1;
-    if (SINGLETON_INSTANCE(g_pInputState)) {
-        InputState *input = SINGLETON_INSTANCE(g_pInputState);
-        input->enabled = 1; input->held = 0; input->edge = 0;
+    InputState *raw = g_pInputState;
+    if (SINGLETON_INSTANCE(raw)) {
+        /* The repeated singleton getter keeps its result in the loaded pointer. */
+        if (!raw) raw = 0;
+        raw->enabled = 1; raw->held = 0; raw->edge = 0;
     }
-    SetScreenBrightness((-1.0f));
+    SetScreenBrightness((CourseNegativeOne));
     fn_801B8918(0x1AE5); InitBGM(); SetupBgSprites(1);
     lbl_806CF12C = 0; InitRumbleController(1);
 }
 
+#pragma pop
+#pragma push
+#pragma opt_propagation off
 CourseFlow::~CourseFlow() {
     fn_80169C44();
     if (SINGLETON_INSTANCE(g_pInputState)) {
@@ -589,18 +577,19 @@ CourseFlow::~CourseFlow() {
         input->held = 0;
         input->edge = 0;
     }
-    SetScreenBrightness((-1.0f));
+    SetScreenBrightness((CourseNegativeOne));
     if (g_gameMode == 2) {
         lbl_806CF12C = selected;
         g_cupId = FlowCourseCup(selected / 2);
         SetReverseRoundFlag(reverse);
-        int extra = 4;
-        int round = selected % 2;
-        if (reverse == 0) extra = 0;
-        g_roundIndex = round + extra;
+        int zero = 0;
+        g_roundIndex = selected % 2 + (reverse ? 4 : zero);
         g_longRoundFlag = selected % 2;
     }
-    for (int i = 0; i < 4; i++) delete icons[i];
+    for (int i = 0, offset = 0; i < 4; ++i, offset += sizeof(icons[0])) {
+        delete *reinterpret_cast<CourseIcon **>(
+            reinterpret_cast<unsigned char *>(this) + offset + offsetof(CourseFlow, icons));
+    }
     delete banner;
     delete field138;
     delete field13C;
@@ -613,35 +602,51 @@ CourseFlow::~CourseFlow() {
     delete fieldC4;
     delete fieldBC;
     delete fieldC0;
-    for (int i = 0; i < 18; i++) delete slots[i].sprite;
+    for (int i = 0, offset = 0; i < 18; ++i, offset += sizeof(slots[0])) {
+        delete reinterpret_cast<CourseSlot *>(
+            reinterpret_cast<unsigned char *>(this) + offset + offsetof(CourseFlow, slots))->sprite;
+    }
     fn_801B87D8();
     fn_801A1678();
 }
 
+#pragma pop
 namespace course_update {
-static inline void UpdateRemoteIcons(CourseFlow *self) {
-    for (int i = 0; i < 4; i++) {
+static inline CourseLayout *PeerCourse(const CourseRecvSlot *slot, int *out) {
+    int selected = slot->Selection();
+    *out = selected;
+    return &clFlowCourse_data_8049B1E0[selected];
+}
+
+static inline float ShowPeerIcon(CourseIcon &icon, const CourseLayout &row, float x) {
+    float alpha = CourseOne;
+    icon.ctrl.Show(x + iconOffsets[icon.index][0], row.y + iconOffsets[icon.index][1], alpha);
+    return alpha;
+}
+static inline void UpdateRemoteIcons(CourseFlow *self, float &pageX) {
+    for (int i = 0, offset = 0; i < 4; ++i, offset += sizeof(self->icons[0])) {
         if (i != GetDisplayBufferIndex()) {
             int role = g_localPcbRole;
             if (PcbSlot_GetByIndex(i)->HasRole(role)) {
-                CourseLayout *layout;
-                int selected = PcbSlot_GetByIndex(i)->Selection();
-                layout = &clFlowCourse_data_8049B1E0[selected];
-                float x = layout->x;
+                int selected;
+                CourseLayout *layout = PeerCourse(PcbSlot_GetByIndex(i), &selected);
+                pageX = layout->x;
                 float a;
-                if (self->selection >= 8) x -= (6.4e+02f);
-                CourseIcon *icon = self->icons[i];
-                a = (1.0f);
-                icon->ctrl.Show(x + iconOffsets[icon->index][0],
-                    layout->y + iconOffsets[icon->index][1], a);
-                if (self->state >= 3) a = (0.0f);
-                if (self->selection / 8 != selected / 8) a = (0.0f);
-                SetAlpha(&self->icons[i]->ctrl, 0xFFFFFF00, a);
+                if (self->selection >= 8) pageX -= (CoursePageWidth);
+                CourseIcon **slot = reinterpret_cast<CourseIcon **>(
+                    reinterpret_cast<unsigned char *>(self) + offset + offsetof(CourseFlow, icons));
+                CourseIcon *icon = *slot;
+                a = ShowPeerIcon(*icon, *layout, pageX);
+                if (self->state >= 3) a = (CourseZero);
+                if (self->selection / 8 != selected / 8) a = (CourseZero);
+                SetWhiteAlpha(&(*slot)->ctrl, a);
             }
         }
     }
 }
 
+#pragma push
+#pragma opt_propagation off
 extern "C" int clFlowCourse_Update(CourseFlow *self) {
     RumbleUpdate();
     if (self->advance) { self->state++; self->advance = 0; }
@@ -658,13 +663,13 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         if (self->timer == 30) fn_801CEB78(self, 7, 1);
         if (self->timer == 25) {
             self->fieldC4 = new CourseSprite(0x84, 0, (3.2e+02f), (386.0f),
-                (1.0f), (1.0f), (0.0f), (1.0f));
+                (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             Sprite_SetAnimParam(self->fieldC4, 0x1970, 0x196F);
         }
         if (self->timer >= 54) {
             float a = (float)(self->timer - 50) / (1e+01f);
             self->map->alpha = a; self->field12C->alpha = a; self->field130->alpha = a;
-            SetAlpha(&self->preview, 0xFFFFFF00, a);
+            SetWhiteAlpha(&self->preview, a);
         }
         if (self->timer == 60) {
             SetScreenBrightness(self->field18);
@@ -674,14 +679,14 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             for (int i = 1; i < 8; i++) fn_801CEB78(self, i, 6);
             for (int i = 8; i < 16; i++) fn_801CEB78(self, i, 5);
             self->fieldBC = new CourseSprite(0x25, 1, (585.0f), (2.8e+02f),
-                (1.0f), (1.0f), (0.0f), (1.0f));
+                (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             self->fieldC0 = new CourseSprite(0x28, 1, (704.0f), (2.8e+02f),
-                (1.0f), (1.0f), (0.0f), (1.0f));
+                (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             self->advance = 1;
             fn_801699D8(0, 1); fn_801699D8(1, 1);
             if (self->field15D) {
-                self->fieldBC->alpha = (0.0f);
-                self->fieldC0->alpha = (0.0f);
+                self->fieldBC->alpha = (CourseZero);
+                self->fieldC0->alpha = (CourseZero);
             }
         }
         break;
@@ -723,9 +728,9 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         int next = self->field20;
         switch (next) {
         case -1: {
-            self->field18 -= (0.016666668f);
+            self->field18 -= (CourseFrameStep);
             InputMgr_GetPlayer(GetInputManager(), 0);
-            if (CourseInput()->held == 1 || self->field18 < (0.0f)) {
+            if (CourseInput()->held == 1 || self->field18 < (CourseZero)) {
                 SetRumbleMode(0, 1, 1);
                 if (CourseInput()) {
                     InputState *input = CourseInput();
@@ -734,13 +739,10 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 CourseParams *params = GetCourseSelectEntry(self->selection);
                 lbl_806CF12C = self->selection;
                 SetCourseParams(params->cup, params->round, params->field08, self->reverse);
-                int extra;
-                int round = self->selection % 2;
-                extra = 4;
-                if (self->reverse == 0) extra = 0;
-                g_roundIndex = round + extra;
+                int zero = 0;
+                g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);
                 if (g_gameMode == 1) self->field20 = 0x26; else self->field04 = 1;
-                self->field18 = (-1.0f);
+                self->field18 = (CourseNegativeOne);
                 fn_801B7C64(); lbl_806D184C = -1;
                 self->field140 = 0; self->field141 = 0;
             }
@@ -794,20 +796,22 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             fn_801CEB78(self, self->selected, 3);
         }
         if (self->timer <= 10) {
-            float a = (1.0f) - (float)(self->timer - 5) / (5.0f);
+            float a = (CourseOne) - (float)(self->timer - 5) / (5.0f);
             self->field12C->alpha = a; self->field130->alpha = a;
         }
         if (self->timer < 20) break;
         if (self->timer <= 30) {
-            CourseLayout *p;
             float t = (float)(self->timer - 20) / (1e+01f);
-            p = &clFlowCourse_data_8049B1E0[self->selected];
-            float y = p->y + t * ((218.0f) - p->y);
+            float y = clFlowCourse_data_8049B1E0[self->selected].y +
+                t * (218.0f - clFlowCourse_data_8049B1E0[self->selected].y);
             float x;
             if (self->selection > 8) {
-                float from = p->x - (6.4e+02f);
+                float from = clFlowCourse_data_8049B1E0[self->selected].x - (CoursePageWidth);
                 x = from + t * ((3.2e+02f) - from);
-            } else x = p->x + t * ((3.2e+02f) - p->x);
+            } else {
+                x = clFlowCourse_data_8049B1E0[self->selected].x +
+                    t * (320.0f - clFlowCourse_data_8049B1E0[self->selected].x);
+            }
             SetSpritePosition(self->slots[self->selected].sprite, x, y);
         }
         if (self->timer == 30) self->field15C = 1;
@@ -818,8 +822,8 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         }
         break;
     case 4:
-        if (self->timer <= 5 && self->field12C->alpha > (0.0f)) {
-            float a = (1.0f) - (float)self->timer / (5.0f);
+        if (self->timer <= 5 && self->field12C->alpha > (CourseZero)) {
+            float a = (CourseOne) - (float)self->timer / (5.0f);
             self->field12C->alpha = a; self->field130->alpha = a;
         }
         if (self->timer > 42) {
@@ -829,9 +833,9 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         break;
     case 5:
         if (self->timer <= 5) {
-            float a = (1.0f) - (float)self->timer / (5.0f);
+            float a = (CourseOne) - (float)self->timer / (5.0f);
             self->map->alpha = a;
-            SetAlpha(&self->preview, 0xFFFFFF00, a);
+            SetWhiteAlpha(&self->preview, a);
             HidePulse(self->pulse);
         }
         if (self->timer >= 30) {
@@ -841,69 +845,93 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         break;
     case 98:
         self->field14 = -((32.0f) * (float)self->timer);
-        for (int i = 0; i < 18; i++)
-            if (self->slots[i].sprite) self->slots[i].sprite->x = self->field14 + clFlowCourse_data_8049B1E0[i].x;
+        {
+            CourseSprite *sprite;
+            CourseLayout *row;
+            int i, slotOffset, rowOffset;
+            for (i = 0, slotOffset = 0, rowOffset = 0; i < 18;
+                 slotOffset += sizeof(self->slots[0]), rowOffset += sizeof(CourseLayout), ++i) {
+                sprite = reinterpret_cast<CourseSlot *>(
+                    reinterpret_cast<unsigned char *>(self) + slotOffset + offsetof(CourseFlow, slots))->sprite;
+                row = reinterpret_cast<CourseLayout *>(
+                    reinterpret_cast<unsigned char *>(clFlowCourse_data_8049B1E0) + rowOffset);
+                if (sprite) sprite->x = self->field14 + row->x;
+            }
+        }
         if (self->field12C) self->field12C->x = (3.1e+02f) + self->field14;
         if (self->field130) self->field130->x = (9.6e+02f) + self->field14;
         if (self->timer >= 20) { self->state = 1; UpdateArrows(self, courseArrows); }
         break;
     case 99:
         self->field14 = (32.0f) * (float)self->timer + (-6.4e+02f);
-        for (int i = 0; i < 18; i++)
-            if (self->slots[i].sprite) self->slots[i].sprite->x = self->field14 + clFlowCourse_data_8049B1E0[i].x;
+        {
+            CourseSprite *sprite;
+            CourseLayout *row;
+            int i, slotOffset, rowOffset;
+            for (i = 0, slotOffset = 0, rowOffset = 0; i < 18;
+                 slotOffset += sizeof(self->slots[0]), rowOffset += sizeof(CourseLayout), ++i) {
+                sprite = reinterpret_cast<CourseSlot *>(
+                    reinterpret_cast<unsigned char *>(self) + slotOffset + offsetof(CourseFlow, slots))->sprite;
+                row = reinterpret_cast<CourseLayout *>(
+                    reinterpret_cast<unsigned char *>(clFlowCourse_data_8049B1E0) + rowOffset);
+                if (sprite) sprite->x = self->field14 + row->x;
+            }
+        }
         if (self->field12C) self->field12C->x = (3.1e+02f) + self->field14;
         if (self->field130) self->field130->x = (9.6e+02f) + self->field14;
         if (self->timer >= 20) { self->state = 1; UpdateArrows(self, courseArrows); }
         break;
     }
     if (self->left) {
-        if (!Sprite_AdvanceAnim(self->left, (0.0165f)) && !self->field06) {
+        if (!Sprite_AdvanceAnim(self->left, (CourseAnimStep)) && !self->field06) {
             Sprite_SetupAnim(self->left, 0x16D, 1, 0); fn_8019FF6C(self->left, 1);
         }
         SetSpritePosition(self->left, (3.2e+02f) + self->field14, (213.0f));
     }
     if (self->right) {
-        if (!Sprite_AdvanceAnim(self->right, (0.0165f)) && !self->field06) {
+        if (!Sprite_AdvanceAnim(self->right, (CourseAnimStep)) && !self->field06) {
             Sprite_SetupAnim(self->right, 0x16F, 1, 0); fn_8019FF6C(self->right, 1);
         }
         SetSpritePosition(self->right, (9.6e+02f) + self->field14, (213.0f));
     }
-    if (self->fieldC4 && !Sprite_AdvanceAnim(self->fieldC4, (0.0165f)) && !self->field06) {
+    if (self->fieldC4 && !Sprite_AdvanceAnim(self->fieldC4, (CourseAnimStep)) && !self->field06) {
         Sprite_SetupAnim(self->fieldC4, 0x1BF, 0, 0);
         Sprite_SetAnimParam(self->fieldC4, 0x1970, 0x196F);
         fn_801A0550(self->fieldC4); fn_8019FF6C(self->fieldC4, 1);
     }
     if (self->fieldBC) {
-        Sprite_AdvanceAnim(self->fieldBC, (0.0165f));
+        Sprite_AdvanceAnim(self->fieldBC, (CourseAnimStep));
         self->fieldBC->x = (585.0f) + self->field14;
     }
     if (self->fieldC0) {
-        Sprite_AdvanceAnim(self->fieldC0, (0.0165f));
+        Sprite_AdvanceAnim(self->fieldC0, (CourseAnimStep));
         self->fieldC0->x = (704.0f) + self->field14;
     }
-    if (self->field12C) Sprite_AdvanceAnim(self->field12C, (0.0165f));
-    if (self->field130) Sprite_AdvanceAnim(self->field130, (0.0165f));
-    if (self->map) Sprite_AdvanceAnim(self->map, (0.0165f));
+    if (self->field12C) Sprite_AdvanceAnim(self->field12C, (CourseAnimStep));
+    if (self->field130) Sprite_AdvanceAnim(self->field130, (CourseAnimStep));
+    if (self->map) Sprite_AdvanceAnim(self->map, (CourseAnimStep));
     CoursePulse *p = self->pulse;
     if (p && p->active) {
         if (p->timer <= 8) {
             p->sprite->alpha = PulseAlpha(p);
             if (p->timer++ == 8 && p->flag) { p->active = 0; p->flag = 0; }
         }
-        Sprite_AdvanceAnim(p->sprite, (0.0165f));
+        Sprite_AdvanceAnim(p->sprite, (CourseAnimStep));
     }
-    if (self->field138) Sprite_AdvanceAnim(self->field138, (0.0165f));
-    if (self->field13C) Sprite_AdvanceAnim(self->field13C, (0.0165f));
+    if (self->field138) Sprite_AdvanceAnim(self->field138, (CourseAnimStep));
+    if (self->field13C) Sprite_AdvanceAnim(self->field13C, (CourseAnimStep));
     for (int i = 0; i < 18; i++) fn_801CE918(self, i);
     if (self->field15C == 1 && self->slots[self->selected].sprite) {
         SetSpritePosition(self->slots[self->selected].sprite, (3.2e+02f), (218.0f));
     }
     if (g_gameMode == 2) {
-        UpdateRemoteIcons(self);
+        float pageX;
+        UpdateRemoteIcons(self, pageX);
         if (self->banner) fn_801D1684(self->banner);
     }
     return -1;
 }
+#pragma pop
 
 }
 namespace course_draw {
@@ -1081,7 +1109,7 @@ extern "C" int fn_801CEB78(CourseRows *self, int index, int state) {
 extern "C" int fn_801CE918(CourseRows *self, int index) {
     CourseRow *row = &self->rows[index];
     if (!row->sprite) return 0;
-    if (Sprite_AdvanceAnim(row->sprite,(0.0165f)) == 1) return 1;
+    if (Sprite_AdvanceAnim(row->sprite,(CourseAnimStep)) == 1) return 1;
     switch(row->state) {
     case 1: {
         RowAnimation *animations = clFlowCourse_data_8049B348;
@@ -1163,10 +1191,21 @@ void fn_801CE800(CourseSel *sel, int index) {
     }
     sel->course = GetCourseShortIdByCupAndMirror(cupId, index % 2);
     sel->dirty = 1;
-    sel->fadeE8 = (265.0f);
-    sel->fadeEC = (388.0f);
-    sel->fadeF0 = (1.0f);
+    sel->fadeE8 = (CoursePreviewX);
+    sel->fadeEC = (CoursePreviewY);
+    sel->fadeF0 = (CourseOne);
 }
 
 }
+}
+extern "C" {
+extern const float CoursePageWidth = 640.0f;
+extern const float CourseOne = 1.0f;
+extern const float CourseZero = 0.0f;
+extern const float CourseMaxAlpha = 255.0f;
+extern const float CoursePreviewX = 265.0f;
+extern const float CoursePreviewY = 388.0f;
+extern const float CourseAnimStep = 0.0165f;
+extern const float CourseFrameStep = 0.0166666675f;
+extern const float CourseNegativeOne = -1.0f;
 }

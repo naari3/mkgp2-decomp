@@ -3474,3 +3474,19 @@ order. The pointer-sized conversion on the X load lets the backend use the
 stack-base displacement while keeping those pointer registers. The new
 position's X store uses the saved pointer to position 2. All 383 instructions
 and the two exception table sections match.
+
+## 110. A peer icon's X coordinate and opacity (clFlowCourse_Update, GC/2.6)
+
+The seven differing bytes near Update+0x17e4 were all register operands.
+The row pointer needed r6 and the icon-array cursor needed r7. A trace of the
+pre-allocation schedule showed that the icon index, which gets r3, no longer
+overlapped the row pointer. Reading full opacity inside the inlined icon
+display helper introduces a floating-point copy. The scheduler can issue
+the independent opacity load first, so the index becomes live before the
+row's Y load. Allocation then assigns the expected GPRs. The floating-point
+copy coalesces and the final schedule preserves the original load order.
+
+The last difference was f3/f4. Declaring pageX in the outer update and
+passing it by reference to the inline loop numbers it before the helper's
+opacity temporary. Opacity gets f3 and pageX gets f4. All 1,588 instructions
+and the linked DOL match.

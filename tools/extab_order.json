@@ -2734,6 +2734,30 @@
       "fn_801FD2E8"
     ]
   },
+  "src/game/clFlowCourse.cpp": {
+    "extab": [
+      "fn_801CE800",
+      "fn_801CE918",
+      "fn_801CEB78",
+      "fn_801CF188",
+      "clFlowCourse_Update",
+      "fn_801D1684",
+      "clFlowCourse_Dtor",
+      "clFlowCourse_Init",
+      "dtor_80082960"
+    ],
+    "extabindex": [
+      "fn_801CE800",
+      "fn_801CE918",
+      "fn_801CEB78",
+      "fn_801CF188",
+      "clFlowCourse_Update",
+      "clFlowCourse_Dtor",
+      "clFlowCourse_Init",
+      "fn_801D1684",
+      "dtor_80082960"
+    ]
+  },
   "src/game/anon_801D2F0C.cpp": {
     "extab": [
       "fn_801D3364",
