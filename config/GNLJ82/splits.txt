@@ -10921,52 +10921,13 @@ game/anon_80226670.cpp:
 	.data       start:0x804EDF58 end:0x804EDF80
 	.sdata      start:0x806D0530 end:0x806D0540
 
-game/autodata/sdata_806D0540.c:
-	.sdata      start:0x806D0540 end:0x806D05A0
-
-game/autodata/rodata_803C6ED0.c:
-	.rodata     start:0x803C6ED0 end:0x803D0300
-
-game/DNBress.cpp:
-	extab       start:0x8001BA88 end:0x8001BAA8
-	extabindex  start:0x8002A6BC end:0x8002A6C8
-	.text       start:0x80226954 end:0x80226B20
-
-game/DNBress_nm1.cpp:
-	extab       start:0x8001BAA8 end:0x8001BAB0
-	extabindex  start:0x8002A6C8 end:0x8002A6D4
-	.text       start:0x80226B20 end:0x80226EEC
-
-game/DNBress_tick.cpp:
-	extab       start:0x8001BAB0 end:0x8001BAB8
-	extabindex  start:0x8002A6D4 end:0x8002A6E0
-	.text       start:0x80226EEC end:0x802271A4
-
-game/DNBress_nm2.cpp:
-	.text       start:0x802271A4 end:0x80227318
-
-game/DNBress_spawn1_nm.cpp:
-	.text       start:0x80227318 end:0x80227490
-
-game/DNBress_update2.cpp:
-	.text       start:0x80227490 end:0x8022760C
-
-game/DNBress_spawn2_nm.cpp:
-	extab       start:0x8001BAB8 end:0x8001BAC0
-	extabindex  start:0x8002A6E0 end:0x8002A6EC
-	.text       start:0x8022760C end:0x802277A0
-
-game/DNBress_breath.cpp:
-	extab       start:0x8001BAC0 end:0x8001BAD0
-	extabindex  start:0x8002A6EC end:0x8002A704
-	.text       start:0x802277A0 end:0x80227B98
-	.rodata     start:0x803D0300 end:0x803D0390
-
-game/DNBress_nm3.cpp:
-	extab       start:0x8001BAD0 end:0x8001BB70
-	extabindex  start:0x8002A704 end:0x8002A710
-	.text       start:0x80227B98 end:0x80227FA4
+game/clDNBress.cpp:
+	extab       start:0x8001BA88 end:0x8001BB70
+	extabindex  start:0x8002A6BC end:0x8002A710
+	.text       start:0x80226954 end:0x80227FA4
+	.rodata     start:0x803C6ED0 end:0x803D0390
 	.data       start:0x804EDF80 end:0x804EDFF0
+	.sdata      start:0x806D0540 end:0x806D05A0
 
 game/DNBressInit.c:
 	extab       start:0x8001BB70 end:0x8001BB78

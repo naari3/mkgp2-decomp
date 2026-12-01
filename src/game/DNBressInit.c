@@ -1,4 +1,6 @@
-/* Derive squared spawn radii, accelerations and breath spawn extents. */
+/* Derive squared spawn radii, accelerations and breath spawn extents.
+ * The static initializer of clDNBress.cpp (0x80227FA4), kept as its own unit:
+ * see docs/notes/rtti_classes.md, "clDNBress". */
 extern float DNBressInit_data_806D0540, DNBressInit_data_806D0544, DNBressInit_data_806D0550, DNBressInit_data_806D0554;
 extern float DNBressInit_data_806D0560, DNBressInit_data_806D0564, DNBressInit_data_806D0570, DNBressInit_data_806D0574;
 extern float lbl_806D0548[2], DNBressInit_data_806D0558[2], DNBressInit_data_806D0568[2], DNBressInit_data_806D0578[2];

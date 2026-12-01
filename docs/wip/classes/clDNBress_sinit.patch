@@ -1,0 +1,99 @@
+--- a/src/game/clDNBress.cpp	2026-12-01 11:31:30.138685897 +0000
++++ b/src/game/clDNBress.cpp	2026-12-01 11:31:55.012278167 +0000
+@@ -10,9 +10,8 @@
+  * so the definitions are in reverse address order. Its .rodata starts with the
+  * dinosaur and start gate animation data (clDNBress_anim.inc); the constructor
+  * reaches its file names and strings off that section's base. The squared
+- * radii, turn rates and the breath box sizes are filled in by the static
+- * initializer at 0x80227FA4, still a separate unit (DNBressInit.c): written
+- * as dynamic initializers here, its schedule differs (see the notes).
++ * radii, turn rates and the breath box sizes are dynamically initialized
++ * (the static initializer at 0x80227FA4).
+  */
+ 
+ #include "game/types/size_t.h"
+@@ -227,58 +226,65 @@
+ };
+ 
+ extern "C" {
+-extern const int lbl_803D0240[4][2] = {
++const int lbl_803D0240[4][2] = {
+     { 130, 60 },
+     { 150, 160 },
+     { 60, 50 },
+     { 120, 120 }
+ };
+-extern const float DNBress_tick_rodata_803D0260[3] = {
++const float DNBress_tick_rodata_803D0260[3] = {
+     1.0f, 0.3f, 0.3f
+ };
+-extern const float lbl_803D026C[3] = {
++const float lbl_803D026C[3] = {
+     1.0f, 1.0f, 1.0f
+ };
+-extern const float DNBress_breath_rodata_803D0278[10] = {
++const float DNBress_breath_rodata_803D0278[10] = {
+     2e+03f, -4.2e+03f, 5e+03f, -2e+03f, 0.6f, 0.75f, 0.6f, 7e+01f,
+     7e+01f, 7e+01f
+ };
+-extern const Vec3f lbl_803D02A0[2] = {
++const Vec3f lbl_803D02A0[2] = {
+     { 3670.0f, 150.0f, -3250.0f },
+     { 3880.0f, 150.0f, -2846.0f }
+ };
+-extern const float DNBressInit_rodata_803D02B8[10] = {
++const float DNBressInit_rodata_803D02B8[10] = {
+     3.75e+03f, 2.3e+02f, -2971.0f, 4049.0f, 2.3e+02f, -2.8e+03f, 3122.0f, 4412.0f,
+     -3.7e+03f, -2.39e+03f
+ };
+ 
+-float DNBressInit_data_806D0540 = 1e+03f;
+-float DNBressInit_data_806D0544 = 1e+03f;
++float DNBressInit_data_806D0540[2] = { 1e+03f, 1e+03f };
+ float lbl_806D0548[2] = {
+-    0.0f, 0.0f
++    DNBressInit_data_806D0540[0] * DNBressInit_data_806D0540[0],
++    DNBressInit_data_806D0540[1] * DNBressInit_data_806D0540[1]
+ };
+-float DNBressInit_data_806D0550 = 8e+02f;
+-float DNBressInit_data_806D0554 = 1.3e+03f;
++float DNBressInit_data_806D0550[2] = { 8e+02f, 1.3e+03f };
+ float DNBressInit_data_806D0558[2] = {
+-    0.0f, 0.0f
++    DNBressInit_data_806D0550[0] * DNBressInit_data_806D0550[0],
++    DNBressInit_data_806D0550[1] * DNBressInit_data_806D0550[1]
+ };
+-float DNBressInit_data_806D0560 = 45.0f;
+-float DNBressInit_data_806D0564 = 6e+01f;
++float DNBressInit_data_806D0560[2] = { 45.0f, 6e+01f };
+ float DNBressInit_data_806D0568[2] = {
+-    0.0f, 0.0f
++    -(0.017453288659453392f * DNBressInit_data_806D0560[0]),
++    -(0.017453288659453392f * DNBressInit_data_806D0560[1])
+ };
+-float DNBressInit_data_806D0570 = 15.0f;
+-float DNBressInit_data_806D0574 = 135.0f;
++float DNBressInit_data_806D0570[2] = { 15.0f, 135.0f };
+ float DNBressInit_data_806D0578[2] = {
+-    0.0f, 0.0f
++    -(0.017453288659453392f * DNBressInit_data_806D0570[0]),
++    -(0.017453288659453392f * DNBressInit_data_806D0570[1])
+ };
+ float DNBress_breath_data_806D0580 = 0.0f;
+ float DNBress_breath_data_806D0584 = 0.0f;
+ float DNBress_breath_data_806D0588 = -1.0f;
+ 
++/* The breath box sizes: the endpoints are read 0x18 past each point list
++ * (the second row runs into the class name). */
++#define A lbl_803D02A0
++#define B DNBressInit_rodata_803D02B8
+ float DNBress_nm3_data_804EDF80[2][3] = {
+-    { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }
++    { B[6] - A[2].x, B[7] - A[2].y, B[8] - A[2].z },
++    { B[9] - A[3].x, B[10] - A[3].y, B[11] - A[3].z }
+ };
++#undef A
++#undef B
+ }
+ #pragma force_active reset
+ #pragma explicit_zero_data reset

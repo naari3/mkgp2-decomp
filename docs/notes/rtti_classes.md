@@ -579,6 +579,41 @@ three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
   `Max<float>` before `Min<float>` although the initializer calls `Min`
   first. No explicit specialization was needed.
 
+### clDNBress (GC/2.6, 2026-12-01)
+
+`game/clDNBress.cpp` replaces the nine `DNBress*.cpp` units,
+`autodata/rodata_803C6ED0.c` and `autodata/sdata_806D0540.c`; same flags and
+shape as clDNFlash (`-inline deferred,noauto`, reverse address order, no
+`Enable` declaration in the derived class).
+
+- **The TU's `.rodata` starts 37 KB earlier than its own tables.** The
+  constructor loads the section base 0x803C6ED0 (`addis +1` and negative
+  offsets) to reach its file names and strings, so everything from
+  0x803C6ED0 is this TU: the dinosaur and start gate animation data
+  (`src/game/clDNBress_anim.inc`, the former autodata text inside
+  `extern "C" {}`), then `DNA_dino_e.dat` / `DNA_dino_er.dat` and their file
+  list, the start gate list, the tables, the two names and the five literals.
+  The objects the constructor reaches off the base are `static`; the ones
+  other units or code name directly are `extern const` (MWCC keeps a const
+  definition local even inside `extern "C" {}`).
+- **A 0x30-byte "table" of member-function pointers was four PMF constants.**
+  `lbl_804EDF98` held `{0, -1, fn}` four times. A real `FireFuncs[2]` table
+  initialized with `&clDNBress::SpawnFire1` etc. is filled at run time (the
+  constants come first, then a copy in the initializer); the original has no
+  table: the constructor assigns `spawn = &clDNBress::SpawnFire1;` and MWCC
+  emits the four constants in `.data`, off the same base as the vtable.
+- **The static initializer stays a separate unit (`DNBressInit.c`).** As
+  dynamic initializers in the TU (`float sq[2] = { r[0] * r[0], ... }`,
+  `diff = B[6] - A[2].x`, ...) the code is the same but the schedule is
+  not: the original loads and computes everything first and keeps five
+  values in f27..f31; ours stores as it goes (0x10C bytes, original 0x154).
+  The diff entries read past both point lists (the second row into the name
+  string), which is probably why. Moving the hand-written initializer into
+  the TU gives the short schedule too; as its own unit with `extern`
+  declarations it matches. The dynamic-initializer attempt (needs the
+  `extern` definitions and a deletion of `DNBressInit.c` and its split):
+  `docs/wip/classes/clDNBress_sinit.patch`.
+
 ### clDNStartCamera (GC/2.6, 2026-12-01)
 
 `game/clDNStartCamera.cpp` replaces `DNStartCamera.cpp`, `_nm1.cpp`,
@@ -741,7 +776,6 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
 | clGameBattle / clGameWorld | `VSMode_FrameUpdate.c` | Patchwork file (three `_pN` parts); the constructor is C on purpose because the C++ form loads the string-pool base at the wrong place. |
-| clDNBress | `DNBress*.cpp` (10 units), `DNBressInit.c` | Same shape as clDNFlash but bigger: hand ABI view of clMapEffectParts, pointer-to-member tables, a `.ctors` initializer that squares radii, and its `.rodata`/`.sdata` sit in neighbouring units. A clDNFlash-style merge, a few hours. |
 | clCSPartsTest family + clCSSceneTest | `misc3d/fn_8016504C.cpp` .. `Scene_801670FC.cpp` (about 12 units) | One deferred TU (class tables and jump tables interleave in `.data`), all C-style views with hand-written destructor chains. Same kind of job as clCSSceneAttract. |
 | coin-mileage family (clCSSceneCoinMilage, clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum) | `anon_8021F088*.cpp` (31 units) | Already real classes, but split into 31 units steered by per-unit defines (`COIN_EXTERNAL_VTABLE_KEY`, `COIN_LINE_DTOR_INLINE`, `COIN_RESCTRL_IMPLICIT_PADDING`, ...). `.data` order (first class table, jump table, the other four) says one deferred TU. Merge is the job, and it is big: `anon_8021F088_nm_8021F508.cpp` writes the first two class names as explicit pool strings (`kSceneName`, `kBaseName`) that the other units reach by `lbl_` names with different view types (`Int5` vs `int[5]`), `anon_8021F088_private.h` has no include guard, and the strings after the class names in `autodata/rodata_803C6CBC.c` are `std::vector` / `std::out_of_range` exception texts, so the TU also instantiates MSL `vector` with exceptions. |
 
