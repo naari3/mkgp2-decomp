@@ -7902,79 +7902,17 @@ game/fn_801B785C.cpp:
 	.data       start:0x8049A228 end:0x8049A248
 	.sdata      start:0x806CFD50 end:0x806CFD60
 
-game/autodata/sdata_806CFD60.c:
+game/clFlow.cpp:
+	extab       start:0x80012C38 end:0x8001311C
+	extabindex  start:0x80027890 end:0x800279C8
+	.text       start:0x801B7B04 end:0x801BA1A4
+	.rodata     start:0x80399830 end:0x80399850
+	.data       start:0x8049A248 end:0x8049A858
+	.bss        start:0x80679280 end:0x806792B0
 	.sdata      start:0x806CFD60 end:0x806CFD80
 
-game/autodata/data_8049A248.c:
-	.data       start:0x8049A248 end:0x8049A748
-
-game/autodata/rodata_80399830.c:
-	.rodata     start:0x80399830 end:0x80399850
-
-game/fn_801B7B04.c:
-	.text       start:0x801B7B04 end:0x801B7B64
-
-game/fn_801B7B64.c:
-	extab       start:0x80012C38 end:0x80012C40
-	extabindex  start:0x80027890 end:0x8002789C
-	.text       start:0x801B7B64 end:0x801B7C1C
-	.data       start:0x8049A748 end:0x8049A77C
-
-game/fn_801B7C1C.c:
-	extab       start:0x80012C40 end:0x80012C48
-	extabindex  start:0x8002789C end:0x800278A8
-	.text       start:0x801B7C1C end:0x801B7C40
-
-game/fn_801B7C40.c:
-	extab       start:0x80012C48 end:0x80012C50
-	extabindex  start:0x800278A8 end:0x800278B4
-	.text       start:0x801B7C40 end:0x801B7C64
-
-game/fn_801B7C64.c:
-	extab       start:0x80012C50 end:0x80012C58
-	extabindex  start:0x800278B4 end:0x800278C0
-	.text       start:0x801B7C64 end:0x801B7C88
-
-ui/CursorSound.c:
-	extab       start:0x80012C58 end:0x80012C60
-	extabindex  start:0x800278C0 end:0x800278CC
-	.text       start:0x801B7C88 end:0x801B7CAC
-
-game/fn_801B7CAC.c:
-	extab       start:0x80012C60 end:0x80012C68
-	extabindex  start:0x800278CC end:0x800278D8
-	.text       start:0x801B7CAC end:0x801B7CD0
-
-game/fn_801B7CD0.cpp:
-	extab       start:0x80012C68 end:0x80012C80
-	extabindex  start:0x800278D8 end:0x800278E4
-	.text       start:0x801B7CD0 end:0x801B7EF8
-
-game/fn_801B7EF8.c:
-	extab       start:0x80012C80 end:0x800130FC
-	extabindex  start:0x800278E4 end:0x800279B0
-	.text       start:0x801B7EF8 end:0x801BA034
-	.data       start:0x8049A77C end:0x8049A844
-	.bss        start:0x80679280 end:0x806792B0
-
-game/autodata/data_8049A844.c:
-	.data       start:0x8049A844 end:0x8049A86C
-
-game/GetCourseSelectEntry.c:
-	.text       start:0x801BA034 end:0x801BA110
-
-game/fn_801BA110.cpp:
-	extab       start:0x800130FC end:0x80013114
-	extabindex  start:0x800279B0 end:0x800279BC
-	.text       start:0x801BA110 end:0x801BA14C
-
-game/dtor_801BA14C.c:
-	extab       start:0x80013114 end:0x8001311C
-	extabindex  start:0x800279BC end:0x800279C8
-	.text       start:0x801BA14C end:0x801BA194
-
-ui/FrameSelection.c:
-	.text       start:0x801BA194 end:0x801BA1A4
+game/autodata/data_8049A858.c:
+	.data       start:0x8049A858 end:0x8049A86C
 
 game/fn_801BA1A4.cpp:
 	extab       start:0x8001311C end:0x80013124

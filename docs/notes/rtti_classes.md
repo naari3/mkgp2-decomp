@@ -1417,6 +1417,33 @@ About 30 minutes, 4 compiles.
   the code addresses every string from the section start, so the object
   stays as a defined zero array.
 
+### clFlow + clFlowProcess (GC/1.3.2, 2026-12-01)
+
+`src/game/clFlow.cpp` is the TU 0x801B7B04..0x801BA1A4: the 12 units from
+`fn_801B7B04.c` to `ui/FrameSelection.c`, with the 18-part patchwork of
+`fn_801B7EF8.c` in the middle. It owns `.data` 8049A248..8049A858 (course
+tables, clFlow's base list and table, two jump tables, clFlowProcess's
+table), `.rodata` 80399830..80399850, `.sdata` 806CFD60..806CFD80 and `.bss`.
+
+- Flags `-RTTI on -rostr -inline deferred,noauto`; everything is in reverse
+  address order, the patchwork parts included. The per-part pragmas
+  (`cplusplus off`, `use_lmw_stmw`, `optimize_for_size`) keep working in
+  deferred mode; `fn_801B7CD0` needs `use_lmw_stmw on` around it. The text
+  order came out right on the first compile.
+- `clFlowProcess` (`game/types/clFlowProcess.h` with `CLFLOWPROCESS_PURE`)
+  has its out-of-line ctor (`InitializeFrameSelection`) and dtor
+  (`dtor_801BA14C`) here and pure Update/Draw (0 in its table).
+  `fn_801BA110` is `new clFlow`.
+- The name "clFlow" is 7 bytes and lands in `.sdata2`, which is the shared
+  pool; `"@649": "extern:lbl_806D9880"` in the renames points it at the
+  existing string.
+- The second jump table sits at a 4-aligned address, so the unit is in
+  `DATA_ALIGN4_TUS` (as `fn_801B7EF8` was).
+- Not done: the clFlow members still read the object through their part's
+  view (`MenuOwnerView_p14 *self_p14 = (MenuOwnerView_p14 *)this`), and the
+  parts keep their `_pN` types. Giving clFlow its real members (`finished`,
+  the child scene) and one set of types is the next step.
+
 ### clCGameDemoKP (GC/1.3.2, 2026-12-01)
 
 `src/game/clCGameDemoKP.cpp` (was `fn_80125948.c`, `ChallengeDemoBlock :
@@ -1780,7 +1807,6 @@ Looked at and not done:
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
 | clEnemyThinkBox{Interface,VScli,VSsvr,GrandPrix} | 19 units 0x801E93AC..0x801EC404 (`AI_CalcVSTargetSpeed.c` .. `ThinkBoxCreate.cpp`, `fn_801EC3DC.c` = its static initializer) | One TU by the data (`autodata/data_804E4B68.c`, `.sdata` 0x806CFFB8..) and the `.ctors` entry at its end. ~1650 lines of mixed C/C++ with mixed flags (`-proc 750` on two units, `-inline auto,deferred` on `fn_801EB708.c`); settle one flag set first. (n3, 2026-12-01) |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` (0x801EC5A4..0x801F0C80, ~30 units, kart physics) | Slots spread over the whole range; too big for one step. (n3, 2026-12-01) |
-| clFlow + clFlowProcess | `fn_801B7B04.c` .. `ui/FrameSelection.c` (0x801B7B04..0x801BA1A4, 12 units incl. the 1931-line patchwork `fn_801B7EF8.c`; all GC/1.3.2) | One TU by the data: `autodata/data_8049A248.c` (the cup/course tables `GetCourseSelectEntry` reads, then clFlow's base list and table), the jump tables of `fn_801B7B64.c` and `fn_801B7EF8.c`, then clFlowProcess's table (`autodata/data_8049A844.c`, keyed by `dtor_801BA14C`, slots 2 and 3 pure = 0; `lbl_8049A858` after it is `fn_801BA318.cpp`'s). Records in `.sdata` 806CFD64..806CFD80 after `lbl_806CFD60 = -1`; names "clJobRunner", "clFlowProcess" in `rodata_80399830.c`, "clFlow" in `.sdata2` at 806D9880 among the float constants, so the TU has to own its `.sdata2` too. Table before the jump tables = deferred, so all functions reversed; `InitializeFrameSelection` (last in text) is the out-of-line `clFlowProcess()` defined first. `fn_801B7EF8.c` compiled as C++ gives the same `.text`, but it is 16 `_pN` parts with their own view types and `#pragma cplusplus off`; the three clFlow slots (`MenuScene_Dispatch`, `fn_801B8BD8`, `fn_801B9740`) take different views of the object. Large; not started. (n3, 2026-12-01) |
 | clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
 | clFlowCard, what was tried (+ nsMenuUtil::clStringNode = TextNode) | `fn_801BA9A0.cpp` (Draw, GC/1.3.2 but trivially movable), `fn_801BAA88.cpp` (GC/2.6 deferred, MSL `vector`) | Tried 2026-12-01 (lane 3): compiling `fn_801BAA88.cpp` with `-RTTI on -rostr` gives the right base list + clFlowCard vtable and four jump tables (sizes 0x20,0x24,0x24,0x2C; the target has 0x24,0x20,0x24,0x2C), but also local base lists and RTTI records for std::exception / logic_error / length_error / out_of_range from the MSL `vector` instantiation, which the target does not have here (8049A9B0+0x2C is directly the TextNode base list; .sdata 0x806CFD90.. holds only 4 RTTI records). Our cw25 MSL headers define those exception classes inline; the original's apparently did not. The exception locals might be dead-stripped at link once the weak vtables dedupe (untested). A second mismatch: the target emits the jump tables in the order fn_801C02C4, fn_801BBAF0, fn_801BD038, fn_801C0C30, while deferred generation gives address order (BBAF0, BD038, C02C4, C0C30); the jump tables (0x8049A948..0x8049A9DC) are now in the dtk auto unit `auto_07_8049A948_data`. Settle both first; the TU also owns `.rodata` 0x80399870..0x8039A5A0 (now `autodata/rodata_80399870.c`). (n3, 2026-12-01) |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | C units (the hit block is a large C file); would have to become C++ first. (n3, 2026-12-01) |

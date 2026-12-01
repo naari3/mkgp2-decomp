@@ -3207,9 +3207,7 @@
     "__dt__14Holder801F0B58Fv": "dtor_801F0B58",
     "__dt__13Owned801F0B58Fv": "fn_801DC29C"
   },
-  "src/game/fn_801BA110.cpp": {
-    "__ct__11Obj801BA110Fv": "fn_801B9928"
-  },
+
   "src/game/clFlowAttract_Init.cpp": {
     "__ct__11AttractFlowFv": "clFlowAttract_Init",
     "__ct__8FlowBaseFv": "InitializeFrameSelection",
@@ -12263,11 +12261,7 @@
     "@171": "@etb_8001DB2C",
     "@172": "@eti_8002B370"
   },
-  "src/game/fn_801B7CD0.cpp": {
-    "__ct__6SpriteFiii": "Sprite_InitWithAnim",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
+
   "src/game/CupTile_StateChange.cpp": {
     "__ct__10TileSpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
@@ -16936,7 +16930,26 @@
     "__ct__14LampTester_p25Fi": "fn_801DAB7C",
     "__vt__15ServiceMenu_p34": "CardCreate_Page_data_803FDE64"
   },
-  "src/game/fn_801B7EF8.c": {
+  "src/game/clFlow.cpp": {
+    "Draw__6clFlowFv": "fn_801B8BD8",
+    "Update__6clFlowFv": "MenuScene_Dispatch",
+    "__dt__6clFlowFv": "fn_801B9740",
+    "__ct__6clFlowFv": "fn_801B9928",
+    "__vt__6clFlow": "lbl_8049A734",
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__dt__13clFlowProcessFv": "dtor_801BA14C",
+    "__vt__13clFlowProcess": "clFlowProcess_vtable_8049A844",
+    "__ct__11clJobRunnerFv": "GameMode_BaseInit",
+    "__dt__11clJobRunnerFv": "dtor_8002CDF4",
+    "__RTTI__11clJobRunner": "lbl_806CFD64",
+    "__RTTI__6clFlow": "lbl_806CFD6C",
+    "__RTTI__13clFlowProcess": "data_8049A844_data_806CFD74",
+    "@649": "extern:lbl_806D9880",
+    "@650": "lbl_8049A728",
+    "@651": "lbl_80399830",
+    "@1333": "lbl_8039983C",
+    "@679": "jumptable_8049A748",
+    "@1162": "jumptable_8049A77C",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",

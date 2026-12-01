@@ -222,8 +222,8 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804963A4	clWCYukinko	clMapEffectParts	Obj987_vtable_804963A4	game/objview/fn_80197F24.cpp	fn_801986D8,fn_801980C8,fn_80197F24,fn_8016A26C	0
 0x8049A214	clLiveTest	clJobRunner	lbl_8049A214	game/fn_801B70EC.cpp	fn_801B739C,fn_801B70EC,fn_801B75A0	0
 0x8049A234	clFlowTitle	clFlowProcess	lbl_8049A234	game/fn_801B785C.cpp	fn_801B78E0,fn_801B7894,fn_801B785C	0
-0x8049A734	clFlow	clJobRunner	lbl_8049A734	game/autodata/data_8049A248.c	MenuScene_Dispatch,fn_801B8BD8,fn_801B9740	0
-0x8049A844	clFlowProcess		clFlowProcess_vtable_8049A844	game/autodata/data_8049A844.c	dtor_801BA14C	0
+0x8049A734	clFlow	clJobRunner	lbl_8049A734	game/clFlow.cpp	MenuScene_Dispatch,fn_801B8BD8,fn_801B9740	0
+0x8049A844	clFlowProcess		clFlowProcess_vtable_8049A844	game/clFlow.cpp	dtor_801BA14C	0
 0x8049A878	clFlowEntry	clFlowProcess	lbl_8049A878	game/fn_801BA318.cpp	fn_801BA6A4,clFlowEntry_Update,fn_801BA318	0
 0x8049A934	clFlowCard	clFlowProcess	clFlowCard_vtable_8049A934	game/autodata/data_8049A890.c	fn_801BB06C,fn_801BAA88,fn_801BA9A0	0
 0x8049A9E8	nsMenuUtil::clStringNode	nsMenuUtil::clMenuNode	lbl_8049A9E8	game/autodata/data_8049A9DC.c	fn_801BCD38,fn_80145DAC,fn_801BCC70	0

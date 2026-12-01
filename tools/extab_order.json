@@ -3541,7 +3541,14 @@
     "ServiceMenu_Dtor",
     "ServiceMenu_Init"
   ],
-  "src/game/fn_801B7EF8.c": [
+  "src/game/clFlow.cpp": [
+    "fn_801B7B64",
+    "fn_801B7C1C",
+    "fn_801B7C40",
+    "fn_801B7C64",
+    "PlayCursorMoveSE",
+    "fn_801B7CAC",
+    "fn_801B7CD0",
     "fn_801B7EF8",
     "SetScreenBrightness",
     "InitBGM",
@@ -3558,7 +3565,9 @@
     "fn_801B8BD8",
     "MenuScene_Dispatch",
     "fn_801B9740",
-    "fn_801B9928"
+    "fn_801B9928",
+    "fn_801BA110",
+    "dtor_801BA14C"
   ],
   "src/game/clItemBoxManager_nm1.cpp": {
     "extab": [
