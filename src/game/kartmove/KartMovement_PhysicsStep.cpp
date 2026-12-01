@@ -33,6 +33,12 @@ unsigned char Terrain_GetGroundHeight(Vec3 *, float *, void *, void *);
 static inline float Param(MovementInit *k, int offset) {
     return *(float *)(k->config + offset);
 }
+static inline float HalfPlusBase(float value) {
+    return value * lbl_806D9704 + lbl_806D9768;
+}
+static inline float YawScale(float gain, float offset, float turnMagnitude) {
+    return gain * (offset + turnMagnitude);
+}
 static inline float MinimumResponse(MovementInit *k) {
     return *(float *)(k->config + 0x2c) * k->field2f0;
 }
@@ -60,14 +66,47 @@ static inline int QuantizeSteering(float value) {
     return (int)(lbl_806D9750 * value);
 }
 
-static inline void ProjectSubtract(Vec3 &v, const Vec3 &b) {
-    for (int i = 0; i < 3; ++i) (&v.x)[i] -= (&b.x)[i];
-}
 static inline void ProjectScale(Vec3 &v, float scale) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] *= scale;
 }
 static inline void ProjectAdd(Vec3 &v, const Vec3 &b) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] += (&b.x)[i];
+}
+
+#pragma fp_contract off
+static inline float ProjectionDot(float zProduct, const Vec3 &delta, const Vec3 &normal) {
+    float xProduct = delta.x * normal.x;
+    float yProduct = delta.y * normal.y;
+    return zProduct + (xProduct + yProduct);
+}
+#pragma fp_contract reset
+
+static inline void ProjectOntoGround(InitVec &delta, MovementInit *k,
+                                     float x, float y, float z, float normalY, float normalZ) {
+    delta.Set(x, y, z);
+    delta.x = x - k->v298.x;
+    delta.y = y - k->v298.y;
+    delta.z = z - k->v298.z;
+
+    /* fakematch (permuter): MWCC takes a second normal-Z sample for the dot
+     * product and assigns the product before it loads the copy's X component.
+     * natural: copy the normal and scale it by -Dot(delta, normal). */
+    float zProduct;
+    InitVec projected((zProduct = delta.z * *(const volatile float *)&k->v2b0.z,
+                       k->v2b0.x), normalY, normalZ);
+    ProjectScale(projected, -ProjectionDot(zProduct, delta, k->v2b0));
+    ProjectAdd(projected, k->pos);
+    Copy(k->v298, projected);
+}
+
+static inline void ApplyLift(MovementInit *k, float lift) {
+    InitVec normal(k->v2b0.x, k->v2b0.y, k->v2b0.z);
+    Scale(normal, lbl_806D9740 * lift);
+    Add(k->v298, normal);
+    float height;
+    if (Terrain_GetGroundHeight(&k->v298, &height, 0, 0) == 1 && height > k->v298.y) {
+        k->v298.y = height;
+    }
 }
 
 static inline void ApplyDisplacement(MovementInit *k, Vec3 &displacement, float scale) {
@@ -96,11 +135,11 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         else k->field2be = 0;
         k->field2bd = 0;
     }
-    float quantized = (float)QuantizeSteering(steering) * lbl_806D9754;
-    float absolute = Abs(quantized);
-    if (absolute < lbl_806D9740) turn = lbl_806D96D0;
+    float quantized = (float)QuantizeSteering(steering) / 32.0f;
+    float absolute = SteeringMagnitude(quantized);
+    if (absolute < 0.1f) turn = lbl_806D96D0;
     else {
-        float v = absolute - lbl_806D9740;
+        float v = absolute - 0.1f;
         if (quantized < lbl_806D96D0) v = -v;
         turn = lbl_806D9758 * v;
     }
@@ -150,8 +189,9 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     if (airborne != 4 && k->v2a4.y <= lbl_806D96D0) fn_8019ADF4(k, &k->v164);
     force = fn_8019EA08(&k->v164);
     float previousSpeed = fn_8019EA08(&k->v188);
+    float drag = Param(k, 0x18);
     float response = k->field1d8;
-    previousSpeed = Param(k, 0x18) * previousSpeed;
+    previousSpeed = drag * previousSpeed;
     force += response * previousSpeed;
     float targetSpeed = fn_8019EA08(&k->v170);
     if (fn_8019EA08(&k->v17c) > targetSpeed) force *= lbl_806D9768;
@@ -210,7 +250,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
             {
                 InitVec extra(desired.x, desired.y, desired.z);
                 fn_8019EA8C(&extra);
-                Scale(extra, Param(k, 0x84)+k->field2e4);
+                Scale(extra, *(float *)(k->config + 0x84) + k->field2e4);
                 Add(desired, extra);
                 Scale(desired, lbl_806D9704+k->field2e8);
                 Add(velocity, desired);
@@ -224,7 +264,9 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     if (k->field2fc == 1 || k->field2fd == 1) brake *= lbl_806D9774*Param(k, 0x18);
     else {
         Saturate_Double(lbl_806D9768+k->field1d8, lbl_806D96D0, lbl_806D96D4);
-        brake *= lbl_806D977C*(Param(k, 0x18)*k->field1d8) + lbl_806D9778*(lbl_806D96D4-k->field1d8);
+        float response = k->field1d8;
+        float drag = Param(k, 0x18);
+        brake *= lbl_806D9778 * (lbl_806D96D4 - response) + lbl_806D977C * (drag * response);
     }
     {
         InitVec velocity(k->v17c.x, k->v17c.y, k->v17c.z);
@@ -254,16 +296,16 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         if (magnitude > k->field2d4) k->v194.y *= k->field2d4 / magnitude;
     }
     {
-    float dx = k->v17c.x;
-    dx = lbl_806D9780*(lbl_806D9790*dx+dx);
-    float dz = k->v17c.z;
-    dz = lbl_806D9780*(lbl_806D9790*dz+dz);
-    float dy = k->v2a4.y+(k->v17c.y+k->v194.y);
-    dy = lbl_806D9780*(lbl_806D9790*dy+dy);
-    InitVec displacement(dx, dy, dz);
-    ApplyDisplacement(k, displacement, lbl_806D973C+k->field2e0);
-    Add(k->pos, k->v310);
-    Add(k->pos, (Vec3 &)k->v1ac);
+        float dx = k->v17c.x;
+        float dz = k->v17c.z;
+        float dy = k->v2a4.y+(k->v17c.y+k->v194.y);
+        float dxOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dx + dx);
+        float dzOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dz + dz);
+        float dyOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dy + dy);
+        InitVec displacement(dxOut, dyOut, dzOut);
+        ApplyDisplacement(k, displacement, lbl_806D973C+k->field2e0);
+        Add(k->pos, k->v310);
+        Add(k->pos, (Vec3 &)k->v1ac);
     }
     Copy(k->v188, k->v17c);
     Scale(k->v188, Param(k, 0x60));
@@ -278,24 +320,30 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         angle = Saturate_Double(angle, lbl_806D9794, lbl_806D96D4);
         angle = (float)(lbl_806D96F8*(float)asin(angle));
         angle = Saturate_Double(angle, -Param(k, 0x6c), Param(k, 0x6c));
+        float yawCorrection = angle;
         if (Abs(angle) > Param(k, 0x64)) {
             k->field2dc = 1;
             if (k->field2fc == 1 || k->field2fd == 1) {
-                float a = angle*Param(k, 0x70);
-                float b = (angle-lbl_806D9704*angle)*(yawTurn*Param(k, 0x74));
-                k->yaw -= a + b;
+                float basis = angle;
+                basis *= Param(k, 0x70);
+                yawCorrection -= lbl_806D9704 * angle;
+                yawCorrection *= yawTurn * Param(k, 0x74);
+                k->yaw -= basis + yawCorrection;
             } else {
-                float correction = angle*(Param(k, 0x7c)*(Param(k, 0x78)+Abs(turn)));
-                k->yaw -= correction;
+                float offset = *(const float *)(k->config + 0x78);
+                float gain = *(const float *)(k->config + 0x7c);
+                float turnMagnitude = Abs(turn);
+                yawCorrection *= YawScale(gain, offset, turnMagnitude);
+                k->yaw -= yawCorrection;
             }
         } else if (lbl_806D96D0 == k->pad1c4) {
-            float correction = angle*Param(k, 0x68);
-            k->yaw += correction;
+            yawCorrection *= Param(k, 0x68);
+            k->yaw += yawCorrection;
         }
     }
     {
     InitVec scaled(k->v17c.x, k->v17c.y, k->v17c.z);
-    Scale(scaled, lbl_806D9780);
+    Scale(scaled, 1.0f / 60.0f);
     if (active == 1) { k->field18 = lbl_806D9798*(lbl_806D96D4-grip); k->field1c = lbl_806D96D4; }
     else { k->field18 = lbl_806D96D0; k->field1c = lbl_806D979C; }
     {
@@ -306,7 +354,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         forward.y = lbl_806D96D0;
         fn_8019EA8C(&forward);
         float speed = fn_8019EA08(&k->v17c);
-        float factor = Saturate_Double((lbl_806D96D4+Dot(velocity, forward))*lbl_806D9704+lbl_806D9768, lbl_806D9704, lbl_806D96D4);
+        float factor = Saturate_Double(HalfPlusBase(lbl_806D96D4 + Dot(velocity, forward)), lbl_806D9704, lbl_806D96D4);
         SpeedCurve_UpdateSpeedCap(&k->field08, (float)(lbl_806D97A0*(speed*factor)));
     }
     }
@@ -338,20 +386,12 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     offset *= lbl_806D97A8;
     k->previous.m[3][1] = k->previous.m[3][1] - offset;
     {
-    InitVec delta(k->pos.x, k->pos.y, k->pos.z);
-    ProjectSubtract(delta, k->v298);
-    InitVec projected(k->v2b0.x, k->v2b0.y, k->v2b0.z);
-    ProjectScale(projected, -Dot(delta, k->v2b0));
-    ProjectAdd(projected, k->pos);
-    Copy(k->v298, projected);
+        InitVec delta;
+        ProjectOntoGround(delta, k, k->pos.x, k->pos.y, k->pos.z, k->v2b0.y, k->v2b0.z);
     }
     float lift = fn_8019EA08(&k->v2a4);
     if (lift > lbl_806D96D0) {
-        InitVec normal(k->v2b0.x, k->v2b0.y, k->v2b0.z);
-        Scale(normal, lbl_806D9740*lift);
-        Add(k->v298, normal);
-        float height;
-        if (Terrain_GetGroundHeight(&k->v298, &height, 0, 0) == 1 && height > k->v298.y) k->v298.y = height;
+        ApplyLift(k, lift);
     }
     for (int i = 0; i < 16; ++i) ((float *)&k->matrixD8)[i] = ((float *)&k->orientation)[i];
     Clear(k->v310);

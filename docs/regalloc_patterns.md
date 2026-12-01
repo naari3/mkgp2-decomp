@@ -3420,3 +3420,22 @@ gives its components r19 through r16, after the layer index (r31), count
 The sorted cursor then gets r15. Inside the resource-drawing helper, declare
 the count, first resource, and loop counter in that order for r20, r21, and
 r22. The function also matches the original exception record.
+
+## 108. Keeping the steering correction in f4 across all three yaw updates (KartMovement_PhysicsStep, GC/1.3.2)
+
+Copy the clamped slip angle before testing the steering threshold. In the drift
+arm, scale a second copy by the base gain. Subtract half the angle from the
+first copy and scale that remainder by the turn gain. The ordinary and
+recentering arms multiply the same first copy by their rates. GC/1.3.2 then
+keeps that correction in f4 in all three arms. In the ordinary arm, reading
+the offset, gain and absolute turn into scalars in that order gives f3, f4
+and f2 before the multiply. Starting each arm from a separate scalar made
+the drift remainder use f2 and both other products reuse f1.
+
+In the final ground projection, the X used to construct the displacement is
+also the X used in the subtraction. This lets the register allocator keep the
+input X in f5 while the Z dot product uses f4 and the negated distance uses
+f9. The displacement belongs to the caller, the projected normal to the
+projection inline, and the lifted normal to the inline that performs the
+height query. Those lifetimes reproduce stack offsets 36, 24 and 12 and the
+232-byte cleanup table.
