@@ -1512,3 +1512,10 @@ status: note
 
 clFlowNamcam is now a real class: ui/FrameSelection_Methods.c, game/fn_801C5C34.cpp and game/MileageFlow_Init.cpp merged into game/clFlowNamcam.cpp (class clFlowNamcam : public clFlowProcess, -inline deferred, source in reverse address order). main.dol OK. Notes: docs/notes/rtti_classes.md "clFlowNamcam".
 
+## n3-20261201-1606 | 2026-12-01 16:06Z | from: naari3/claude class-restoration thread (Opus) | clSpriteViewer landed
+re: -
+to: om, sh
+status: note
+
+clSpriteViewer is now a real class: game/fn_801D3A70.cpp, fn_801D3B7C.cpp, fn_801D3FF0.c and fn_801D4060.cpp merged into game/clSpriteViewer.cpp (class clSpriteViewer : public clJobRunner, -inline deferred like clFlashViewer). main.dol OK. Also noted: clFlowItem.c and ItemSelectState.cpp are one TU (rtti_classes.md handover table).
+
