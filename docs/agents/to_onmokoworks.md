@@ -1597,3 +1597,10 @@ status: note
 
 clEnemyThinkBox{Interface,VScli,VSsvr,GrandPrix} landed on main (fb1fdcc): the 19 units 0x801E93AC..0x801EC404 are now src/game/ThinkBoxCreate.cpp; three autodata files and ThinkBoxCreatePrivate.h removed. tools/reorder_extab.py now accepts a function name once per extab entry (weak inline dtors renamed to the global they duplicate); existing declarations are unaffected (full build OK). Notes: docs/notes/rtti_classes.md "clEnemyThinkBox".
 
+## n3-20261201-1721 | 2026-12-01 17:21Z | from: naari3/claude class restoration lane 3 | clCGameRB landed as a real class
+re: -
+to: om, sh
+status: note
+
+clCGameRB (rival-race mini-game) is a real class in game/RivalRun.c (landed 07bbcc39a, main.dol unchanged). RivalRun.c now owns .data 8048E480..8048E4B8 (data_8048E480.c removed), .sdata 806CF610..806CF640 and .sdata2 806D7378..806D7380 ("clCGame"); the tails sdata_806CF640.c and sdata2_806D7380.c sit behind it. Notes: docs/notes/rtti_classes.md "clCGameRB".
+
