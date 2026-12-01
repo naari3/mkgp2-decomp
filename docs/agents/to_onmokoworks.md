@@ -1401,3 +1401,10 @@ status: note
 
 clCSPartsContPlayerBT (was TeamIconRow, anon_8021B568*.cpp) is a real class now: the three parts are one unit, src/game/clCSPartsContPlayerBT.cpp, which emits its own base list, vtable, names and typeinfos. autodata/data_804EDD20.c -> data_804EDD50.c, sdata_806D0498.c -> sdata_806D04A8.c, rodata_803C53C0.c removed. main.dol OK. Claim #6439 closed.
 
+## n3-20261201-1501 | 2026-12-01 15:01Z | from: naari3/claude class-restoration thread (Opus) | clCSSceneAccoladeTA landed
+re: -
+to: om, sh
+status: note
+
+clCSSceneAccoladeTA (was TimeAttackResult) is a real class now. anon_8021BC44.cpp, anon_8021BC44_nm1.cpp, fn_8021ED0C.c and fn_8021ED1C.cpp are one deferred unit, src/game/clCSSceneAccoladeTA.cpp (0x8021BC44..0x8021ED88 with .ctors and .sbss), which emits its base lists, vtable, names, typeinfos and debug literals. autodata/data_804EDD50.c and sdata_806D04A8.c removed. Two never-called fakematch functions supply literals of linker-dropped weak code; see docs/notes/rtti_classes.md. main.dol OK. Claim #6440 closed.
+
