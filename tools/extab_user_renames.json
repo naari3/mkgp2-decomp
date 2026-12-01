@@ -3532,12 +3532,17 @@
     "__dt__13Owned801DC29CFv": "PathCursor_Free",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/dtor_801F6B44.cpp": {
-    "__dt__10PaletteRefFv": "dtor_801F6B44",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/fn_801F6860.cpp": {
-    "__dt__13PaletteBufferFv": "fn_801F6860",
+  "src/game/clTPLLoad.cpp": {
+    "__dt__8clTPLexpFv": "dtor_801F6B44",
+    "__dt__9clTPLLoadFv": "fn_801F6860",
+    "__ct__9clTPLLoadFPCc": "fn_801F6918",
+    "__vt__9clTPLLoad": "lbl_804E54FC",
+    "__vt__8clTPLexp": "lbl_804E5508",
+    "__RTTI__8clTPLexp": "lbl_806D0090",
+    "__RTTI__9clTPLLoad": "lbl_806D0098",
+    "@27": "lbl_803BED98",
+    "@28": "lbl_804E54F0",
+    "@29": "lbl_803BEDA4",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_Free"
   },
@@ -8948,11 +8953,6 @@
     "__vt__9clModelPR": "clModelPR_vtable_8049172C",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/PaletteBufferCtor.cpp": {
-    "__ct__13PaletteBufferFPCc": "fn_801F6918",
-    "__dt__10PaletteRefFv": "dtor_801F6B44",
-    "@19": "global:lbl_806DA700"
   },
   "src/game/fn_801F9B64.cpp": {
     "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",

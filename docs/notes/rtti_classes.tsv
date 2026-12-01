@@ -276,12 +276,12 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804E5444	clEzTopForText	clSceneInterface,clEzTopInterface	MenuScene_vtable_804E5444	game/clEzTop.cpp	fn_801F5A9C,fn_801F5A64,fn_801F52A8,DebugOverlay_RaceConfig	0
 0x804E549C	clEzTopInterface	clSceneInterface	MenuModeBase_vtable_804E549C	game/clEzTop.cpp	dtor_801F63F8	0
 0x804E54D8	clEzTop	clJobRunner	MenuModeLane_data_804E54D8	game/clEzTop.cpp	fn_801F6008,fn_801F5FB0,fn_801F6178	0
-0x804E54FC	clTPLLoad	clTPLexp	lbl_804E54FC	game/autodata/data_804E54EC.c	fn_801F6860	0
-0x804E5508	clTPLexp		lbl_804E5508	game/autodata/data_804E54EC.c	dtor_801F6B44	0
-0x804E5524	nsG2DLoad::clSprite	nsG2DLoad::clSprInterface	lbl_804E5524	game/autodata/data_804E54EC.c	dtor_801F6BD0,fn_801F8250,fn_801F7F50	0
-0x804E5538	nsG2DLoad::clSprInterface		lbl_804E5538	game/autodata/data_804E54EC.c	fn_801F7B2C	0
-0x804E5558	nsG2DLoad::clLightSpr	nsG2DLoad::clSprInterface	lbl_804E5558	game/autodata/data_804E54EC.c	dtor_801F7A74,fn_801F8668,fn_801F8404	0
-0x804E5578	nsG2DLoad::clTile	nsG2DLoad::clSprInterface	lbl_804E5578	game/autodata/data_804E54EC.c	dtor_801F7AD0,fn_801F894C,fn_801F8728	0
+0x804E54FC	clTPLLoad	clTPLexp	lbl_804E54FC	game/clTPLLoad.cpp	fn_801F6860	0
+0x804E5508	clTPLexp		lbl_804E5508	game/clTPLLoad.cpp	dtor_801F6B44	0
+0x804E5524	nsG2DLoad::clSprite	nsG2DLoad::clSprInterface	lbl_804E5524	game/autodata/data_804E5518.c	dtor_801F6BD0,fn_801F8250,fn_801F7F50	0
+0x804E5538	nsG2DLoad::clSprInterface		lbl_804E5538	game/autodata/data_804E5518.c	fn_801F7B2C	0
+0x804E5558	nsG2DLoad::clLightSpr	nsG2DLoad::clSprInterface	lbl_804E5558	game/autodata/data_804E5518.c	dtor_801F7A74,fn_801F8668,fn_801F8404	0
+0x804E5578	nsG2DLoad::clTile	nsG2DLoad::clSprInterface	lbl_804E5578	game/autodata/data_804E5518.c	dtor_801F7AD0,fn_801F894C,fn_801F8728	0
 0x804EBE38	clMnCard	clSceneInterface	CardOwner_vtable_804EBE38	game/fn_801F9F04.cpp	fn_801FA214,fn_801F9FEC,fn_801F9F54,fn_801F9F04	0
 0x804EBE78	clMnCardT0	clYTaskInterface,clMnTaskInterface	ReadTask_vtable_804EBE78	game/fn_801F9F04.cpp	fn_801FAA18,fn_801FAB20,fn_801FA310,fn_801FA2E0	0
 0x804EBECC	clMnCardT00	clYTaskInterface,clMnTaskInterface,clMnCardT0Interface	WaitFlowScene_vtable_804EBECC	game/fn_801FAB58.cpp	fn_801FB6C0,fn_801FB5FC,fn_801FAB88,fn_801FAB58	0

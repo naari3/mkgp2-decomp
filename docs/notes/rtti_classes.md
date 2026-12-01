@@ -162,11 +162,21 @@ written. Went straight through with the rules above:
 - The weak `ScopedTimer` destructor lands in the middle of the object and
   the linker drops it, as before.
 
-### Fifth: clTPLLoad / clTPLexp, parked after 75 minutes
+### Fifth: clTPLLoad / clTPLexp (parked, then landed 2026-12-01)
 
-Code, vtables, RTTI and strings match as one deferred unit, but mwld puts
-the constructor's exception table entry 4 bytes late and the cause was not
-found. Draft, findings and every test: `docs/wip/real_classes/clTPLLoad.md`.
+First try (parked after 75 minutes): code, vtables, RTTI and strings matched
+as one deferred unit, but mwld put the constructor's exception table entry 4
+bytes late. Draft and every test: `docs/wip/real_classes/clTPLLoad.md`.
+
+Landed 2026-12-01 as `src/game/clTPLLoad.cpp` (replaces fn_801F6860.cpp,
+PaletteBufferCtor.cpp, dtor_801F6B44.cpp). What changed: the class data was
+first carved into the unit's own ranges (.rodata 803BED98..803BEDB0, .data
+804E54F0..804E5518, .sdata 806D0090..806D00A0) and every compiler symbol got
+a plain rename (`@27/@28/@29`, `__vt__`, `__RTTI__`, ctor/dtors) instead of
+the old `extern:`/`global:` round trips. With no globalization step the ctor's
+extab symbol keeps its 4-byte .comment alignment, so the 4-byte shift is gone
+(the r9_c5 mechanism below), and the unit no longer needs `EXTAB_ALIGN4_TUS`.
+The second (unused) constructor of the draft was dropped.
 Two rules from it that hold in general:
 
 - MWCC puts the vtable pointer where the first virtual function is
@@ -252,9 +262,10 @@ Things that are easy to get wrong:
   stores of the vptr by hand in constructors written as C) keep linking,
   because the symbol name is kept by the rename; converting those
   constructors is part of the same class and should go in the same unit.
-- Open problem: mwld put one exception table entry 4 bytes late
-  (clTPLLoad, `docs/wip/real_classes/clTPLLoad.md`). If you see a 4-byte
-  shift that starts in extab, compare with that note before spending time.
+- A 4-byte shift that starts in extab: usually an `extern:`/`global:`
+  rename on a symbol in that unit turning the extab symbol's .comment
+  alignment into 8 (r9_c5 below). Carve the data into the unit and use plain
+  renames; that fixed clTPLLoad.
 
 What this says about the other 345: each needs the unit that holds the
 class's first non-inline virtual function to own the class data, which often
@@ -2592,7 +2603,7 @@ Looked at and not done:
 | clFlowCard, what was tried (+ nsMenuUtil::clStringNode = TextNode) | `fn_801BA9A0.cpp` (Draw, GC/1.3.2 but trivially movable), `fn_801BAA88.cpp` (GC/2.6 deferred, MSL `vector`) | Tried 2026-12-01 (lane 3): compiling `fn_801BAA88.cpp` with `-RTTI on -rostr` gives the right base list + clFlowCard vtable and four jump tables (sizes 0x20,0x24,0x24,0x2C; the target has 0x24,0x20,0x24,0x2C), but also local base lists and RTTI records for std::exception / logic_error / length_error / out_of_range from the MSL `vector` instantiation, which the target does not have here (8049A9B0+0x2C is directly the TextNode base list; .sdata 0x806CFD90.. holds only 4 RTTI records). Our cw25 MSL headers define those exception classes inline; the original's apparently did not. The exception locals might be dead-stripped at link once the weak vtables dedupe (untested). A second mismatch: the target emits the jump tables in the order fn_801C02C4, fn_801BBAF0, fn_801BD038, fn_801C0C30, while deferred generation gives address order (BBAF0, BD038, C02C4, C0C30); the jump tables (0x8049A948..0x8049A9DC) are now in the dtk auto unit `auto_07_8049A948_data`. Settle both first; the TU also owns `.rodata` 0x80399870..0x8039A5A0 (now `autodata/rodata_80399870.c`). (n3, 2026-12-01) |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | **All landed 2026-12-01** (CarBodyDamage.cpp; clCarObject/clCollPlayer by lane 1, see their section). |
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | (done) | Landed by lane 2 on 2026-12-01: see "clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp". |
-| clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad / clTPLLoad | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (fn_801F7DAC) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
+| clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (fn_801F7DAC) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clGame + teSingleton<clGame> | `clGame.c` | Done 2026-12-01 (lane 1), see its section. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.cpp` | Done 2026-12-01 (lane 1), see its section. |

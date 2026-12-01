@@ -8368,15 +8368,6 @@ game/clEzTop.cpp:
 game/autodata/sdata2_806DA6A8.c:
 	.sdata2     start:0x806DA6A8 end:0x806DA700
 
-game/autodata/sdata_806D008C.c:
-	.sdata      start:0x806D008C end:0x806D0108
-
-game/autodata/data_804E54EC.c:
-	.data       start:0x804E54EC end:0x804E83C0
-
-game/autodata/rodata_803BED94.c:
-	.rodata     start:0x803BED94 end:0x803BEDB0
-
 game/DisplayBuffer_GetByIndex.c:
 	extab       start:0x800174E4 end:0x800174EC
 	extabindex  start:0x80028EBC end:0x80028EC8
@@ -8407,24 +8398,23 @@ game/fn_801F6804.c:
 	extabindex  start:0x80028EEC end:0x80028EF8
 	.text       start:0x801F6804 end:0x801F6860
 
-game/fn_801F6860.cpp:
-	extab       start:0x8001750C end:0x80017514
-	extabindex  start:0x80028EF8 end:0x80028F04
-	.text       start:0x801F6860 end:0x801F6918
-
-game/PaletteBufferCtor.cpp:
-	extab       start:0x80017514 end:0x80017530
-	extabindex  start:0x80028F04 end:0x80028F10
-	.text       start:0x801F6918 end:0x801F6B44
+game/clTPLLoad.cpp:
+	extab       start:0x8001750C end:0x80017538
+	extabindex  start:0x80028EF8 end:0x80028F1C
+	.text       start:0x801F6860 end:0x801F6BD0
+	.rodata     start:0x803BED98 end:0x803BEDB0
+	.data       start:0x804E54F0 end:0x804E5518
+	.sdata      start:0x806D0090 end:0x806D00A0
 	.sdata2     start:0x806DA700 end:0x806DA708
 
 game/autodata/sdata2_806DA708.c:
 	.sdata2     start:0x806DA708 end:0x806DAAC8
 
-game/dtor_801F6B44.cpp:
-	extab       start:0x80017530 end:0x80017538
-	extabindex  start:0x80028F10 end:0x80028F1C
-	.text       start:0x801F6B44 end:0x801F6BD0
+game/autodata/sdata_806D00A0.c:
+	.sdata      start:0x806D00A0 end:0x806D0108
+
+game/autodata/data_804E5518.c:
+	.data       start:0x804E5518 end:0x804E83C0
 
 game/dtor_801F6BD0.c:
 	extab       start:0x80017538 end:0x80017540

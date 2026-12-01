@@ -1989,9 +1989,8 @@ config.libs = [
             Object(Matching, "game/CupTile_StateChange.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/fn_801F6790.c"),
             Object(Matching, "game/fn_801DC29C.cpp", extab_padding=b""),
-            Object(Matching, "game/dtor_801F6B44.cpp", extab_padding=b""),
             Object(Matching, "game/clEnemyRunInterface.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
-            Object(Matching, "game/fn_801F6860.cpp", extab_padding=b""),
+            Object(Matching, "game/clTPLLoad.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/fn_801F7040.c"),
             Object(Matching, "game/fn_801F70F0.c"),
             Object(Matching, "game/fn_801F6D58.cpp"),
@@ -2052,7 +2051,6 @@ config.libs = [
             Object(Matching, "game/RaceHudDraw.cpp", extab_padding=b"\xC6\x02\xC6\x02", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
             Object(Matching, "game/DisplayBuffersReset.c", extra_cflags=["-lang=c++"]),
             Object(Matching, "game/OverlayViewSetup.cpp"),
-            Object(Matching, "game/PaletteBufferCtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/fn_801F0CBC.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/NamCamFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/clEzTop.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
@@ -3220,7 +3218,6 @@ def _inject_sdata2_align4_tus() -> None:
 # before it and shifts every later extab entry. Pin the extab section and its
 # symbols to 4 (keeping .comment).
 EXTAB_ALIGN4_TUS = [
-    "game/PaletteBufferCtor",
     "game/resultscene/resultscene",
 ]
 
