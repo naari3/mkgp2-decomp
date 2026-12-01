@@ -3989,3 +3989,21 @@ Writing `(float)(double)q->w` instead also gives an `frsp`, but into a backend t
 
 **Sign to look for**: `frsp fA, fB` where fB was already rounded and is stored with `stfs` nearby; operations grouped by operand rather than by the statement that uses them.
 
+
+## 125. `li r4, 0` instead of `li r0, 0` for a stored constant: the NEXT statement's value went through a temporary (ItemEffectBus_ApplyItemEventClear, asm -> C 100 %, 877294e)
+
+Target, one switch case: `lwz r3, 0(r30); li r4, 0; lwz r31, lbl_806D3500(r2); stb r4, 0x2b1(r3); b tail`. Every draft gave `li r0, 0` / `stb r0`. Four threads tried about 80 forms of the STORE (inline setters, parameter types, locals, pragmas, C++ members). The store was never the problem.
+
+**Why r0 is automatic**: virtual registers are coloured from the highest number down and take the lowest free register. The zero is a backend temporary of the store statement, its only neighbours are `bus`, `bits` (saved registers) and the loaded pointer (r3, a base register cannot be r0), so r0 is free.
+
+**What the original had**: something coloured r0 that overlaps the zero and is gone from the final code. It is the load of the next statement. Written `bits |= lbl_806D3500;` (bits is 0 on that path, IRO folds the `or` away) the code generator emits `LWZ temp, lbl; MR bits, temp` instead of loading straight into `bits`. Then:
+- InterferenceGraph.c `coalescenodes` merges a move only when BOTH registers are temporaries; a move into a named local stays;
+- the load's temporary belongs to the later statement, so it has a HIGHER number than the zero and is coloured first: r0. The scheduler has put the load between `li` and `stb`, so the two overlap and the zero takes the next free register after r3: r4;
+- after colouring, the peephole `L_MR` folds `lwz r0, lbl; mr r31, r0` into `lwz r31, lbl`. Nothing of the temporary is left.
+Same instruction count, same order, one register different.
+
+Forms that give the temporary + move: `bits |= x`, `bits = bits | x`, `bits += x` (with `bits` known to be 0), or the high word of a 64-bit load. Forms that load straight into the local: `bits = x`, casts, `*&x`, an inline getter, a comma expression, `a = bits = x`.
+
+**Sign to look for**: a constant (or any short-lived value) in r4/r5 where r0 was free, next to a load into a named local or a saved register. Do not vary the statement that owns the odd register; ask which neighbouring statement could have had a value in r0 that a peephole removed afterwards (`lwz`+`mr`, `li`+`mr`: Peephole.c `L_MR`, `LI_MR`). The traced compiler shows it at once: `python3 tools/mwtrace.py UNIT FN --only PCODE` and look for an `MR named, temp` in the "pre" listing.
+
+Also needed for this function: the four `lbl_806D34F8..3504` as `extern const unsigned int` (a load from a const object may be scheduled before the pointer store; non-const 98.40), and the unit's `.data` starting at the jump table.
