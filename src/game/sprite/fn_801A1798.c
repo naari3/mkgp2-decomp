@@ -3462,7 +3462,6 @@ RaceVoiceEntry_p11 *first_p11;
 unsigned char cond_p11;
 unsigned char pushed2_p11;
 float timer_p11;
-short voice_p11;
 VoiceList3_p11 backCur_p11;
 VoiceList3_p11 backList_p11;
 if (!RaceVoice_Queued_p11(0x10)) {
@@ -3673,6 +3672,7 @@ return;
 }
 }
 if (((float)((now_p11 - (g_voiceTickTimeHi_p11)) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f) >= lbl_806D981C_p11) {
+const RaceVoiceEntry_p11 *entry_p11;
 if (!(((float)((now_p11 - (g_voiceLastTime_p11)) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f) >= lbl_806D9820_p11)) {
 return;
 }
@@ -3688,6 +3688,7 @@ if (first_p11 == 0 || first_p11->distance_p11 >= 7) {
 {
 int i_p11;
 for (i_p11 = 0; i_p11 < 6; i_p11++) {
+short voice_p11;
 short farCur_p11[6] = {609, 610, 611, 381, 382, 383};
 voice_p11 = farCur_p11[(lbl_806D1750_p11 + i_p11) % 6];
 if (g_voicePlayCountTable[voice_p11].playCount == 0) {
@@ -3701,6 +3702,7 @@ break;
 {
 int i_p11;
 for (i_p11 = 0; i_p11 < 5; i_p11++) {
+short voice_p11;
 short nearCur_p11[5] = {612, 613, 614, 384, 385};
 voice_p11 = nearCur_p11[(lbl_806D1750_p11 + i_p11) % 5];
 if (g_voicePlayCountTable[voice_p11].playCount == 0) {
@@ -3714,6 +3716,7 @@ break;
 {
 int i_p11;
 for (i_p11 = 0; i_p11 < 5; i_p11++) {
+short voice_p11;
 short closeCur_p11[5] = {615, 616, 617, 386, 620};
 voice_p11 = closeCur_p11[(lbl_806D1750_p11 + i_p11) % 5];
 if (g_voicePlayCountTable[voice_p11].playCount == 0) {
@@ -3736,6 +3739,7 @@ case 4:
 {
 int i_p11;
 for (i_p11 = 0; i_p11 < 10; i_p11++) {
+short voice_p11;
 short chaseCur_p11[10] = {618, 275, 619, 620, 621, 387, 388, 389, 390, 391};
 voice_p11 = chaseCur_p11[(lbl_806D1750_p11 + i_p11) % 10];
 if (voice_p11 == 0x113) {
@@ -3761,6 +3765,7 @@ backList_p11 = lbl_806D97E8_p11;
 {
 int i_p11;
 for (i_p11 = 0; i_p11 < 3; i_p11++) {
+short voice_p11;
 backCur_p11 = backList_p11;
 voice_p11 = backCur_p11.v_p11[(lbl_806D1750_p11 + i_p11) % 3];
 if (g_voicePlayCountTable[voice_p11].playCount == 0) {
@@ -8403,39 +8408,47 @@ return -1;
 static inline float ItemVoiceLength801B_p47(VoiceItemData_p47 *data_p47, short voice_p47) {
 return lbl_806D9838_p47 + (g_voicePlayCountTable[0x1C5].length + g_voicePlayCountTable[voice_p47].length);
 }
-static inline int FindNearestVoiceKart801B_p47(void) {
+static inline short ItemVoiceCharacterForEntry_p47(RaceVoiceData_p47 *data, const RaceVoiceEntry_p47 *entry) {
+return RaceVoice_Character_p47(data, entry->character_p47, entry->id_p47);
+}
+static inline RaceVoiceEntry_p47 *MarkItemEntry_p47(int kart_p47, int item_p47) {
+RaceVoiceEntry_p47 *active_p47;
+(active_p47 = &g_raceEntryArray_p47[kart_p47])->present_p47 = 1;
+active_p47->kind_p47 = item_p47;
+return active_p47;
+}
+static inline void FindNearestVoiceKart801B_p47(int *chosen_p47) {
 int i_p47;
-int nearest_p47;
 RaceVoiceEntry_p47 *e_p47;
 float distance_p47;
 float best_p47;
 best_p47 = 10000.0f;
-nearest_p47 = -1;
+*chosen_p47 = -1;
 for (e_p47 = g_raceEntryArray_p47, i_p47 = 0; i_p47 < 8; i_p47++, e_p47++) {
 if ((*e_p47).id_p47 != -1) {
 distance_p47 = fn_801A19FC_p47(ItemVoice_Kart_p47(&g_raceEntryArray_p47[g_taMinLapPlayerIndex_p47]),
 ItemVoice_Kart_p47(e_p47));
 if (0.0f <= distance_p47 && distance_p47 <= best_p47) {
-nearest_p47 = i_p47;
+*chosen_p47 = i_p47;
 best_p47 = distance_p47;
 }
 }
 }
-return nearest_p47;
 }
 #pragma use_lmw_stmw on
 int fn_801B4548(int kart_p47, int item_p47) {
 VoiceItemData_p47 *data_p47 = (VoiceItemData_p47 *)&(*(RaceVoiceData_p47 *)&lbl_80496C38);
+RaceVoiceEntry_p47 *active_p47;
+VoiceItemMap *maps_p47;
+int nearest_p47;
 int category_p47;
 int i_p47;
-int nearest_p47;
 short voice_p47;
 unsigned int variant_p47;
 OSTime_p47 now_p47;
 if (!g_voiceSystemInitDone_p47) return 0;
 if (kart_p47 < 0 || kart_p47 >= 8) return 0;
-g_raceEntryArray_p47[kart_p47].present_p47 = 1;
-g_raceEntryArray_p47[kart_p47].kind_p47 = item_p47;
+active_p47 = MarkItemEntry_p47(kart_p47, item_p47);
 category_p47 = GetItemDataEntry_Bounded_p47(item_p47)->category_p47;
 if (category_p47 == 5) g_raceEntryArray_p47[kart_p47].rank_p47 = 1;
 else if (category_p47 == 6) g_raceEntryArray_p47[kart_p47].rank_p47 = 2;
@@ -8460,9 +8473,9 @@ if (g_goalFanfareTriggered_p47) return 1;
 if ((signed char)g_bgmStateId_p47 != 0) return 1;
 if (!RaceVoice_CanQueue_p47(11)) return 1;
 if (kart_p47 == g_taMinLapPlayerIndex_p47 && (signed char)ItemClass_GetFlagByte1_p47(item_p47) == 7) {
-nearest_p47 = FindNearestVoiceKart801B_p47();
+FindNearestVoiceKart801B_p47(&nearest_p47);
 if (nearest_p47 != -1) {
-VoiceItemMap *maps_p47 = lbl_80497DC4;
+maps_p47 = lbl_80497DC4;
 if (ItemVoiceAttack801B_p47(maps_p47, item_p47) != -1) {
 if (VoiceQueue_Push_p47(RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, (&g_raceEntryArray_p47[g_taMinLapPlayerIndex_p47])->character_p47, (&g_raceEntryArray_p47[g_taMinLapPlayerIndex_p47])->id_p47) , 7, 1, 1)) {
 VoiceQueue_Push_p47(ItemVoiceAttackRef801B_p47(&maps_p47, item_p47), 7, 1, 1);
@@ -8485,7 +8498,7 @@ for (i_p47 = 0; i_p47 < 8; i_p47++) {
 if (g_raceEntryArray_p47[i_p47].id_p47 != -1 &&
 fn_801A1828_p47(ItemVoice_Kart_p47(&g_raceEntryArray_p47[g_taMinLapPlayerIndex_p47]),
 ItemVoice_Kart_p47(&g_raceEntryArray_p47[i_p47])) > 0.0f) {
-voice_p47 = RaceVoice_Character_p47((RaceVoiceData_p47 *)data_p47, g_raceEntryArray_p47[kart_p47].character_p47, g_raceEntryArray_p47[kart_p47].id_p47) ;
+voice_p47 = ItemVoiceCharacterForEntry_p47((RaceVoiceData_p47 *)data_p47, active_p47) ;
 if (VoiceQueue_Push_p47(voice_p47, 11, 1, 1)) {
 variant_p47 = g_voiceTickCounter_p47 % 3;
 if (variant_p47 == 0) {
