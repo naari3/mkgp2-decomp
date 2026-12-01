@@ -322,6 +322,10 @@
     "@108": "@etb_80016CEC",
     "@109": "@eti_80028B5C"
   },
+  "src/game/KartPhysics_GroundedMovement.cpp": {
+    "@418": "@etb_80016D5C",
+    "@419": "@eti_80028B8C"
+  },
   "src/game/Object_Color.c": {
     "extab_Object_SetColorRGBA": "@etb_80005960",
     "extab_Object_SetColorAlphaOnly": "@etb_80005968",

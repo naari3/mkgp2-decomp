@@ -2273,7 +2273,7 @@ config.libs = [
             Object(Matching, "game/fn_801DC29C.cpp", extab_padding=b""),
             Object(Matching, "game/dtor_801F6B44.cpp", extab_padding=b""),
             Object(Matching, "game/fn_801F05A8.cpp", extab_padding=b""),
-            Object(NonMatching, "game/KartPhysics_GroundedMovement.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/KartPhysics_GroundedMovement.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/KartPhysics_UpdateSmoothing.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/AI_CalcRivalAvoidance.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/EnemyRun_BaseInit.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
