@@ -1330,3 +1330,10 @@ status: note
 
 clKPChara + clKPCharaData (+ _MKoopa, _NokoPata) are real classes in the new src/game/mapeffect/clKPChara.cpp (main.dol OK). It replaces Scene_8016E1C0.cpp, mapeffect/CoursePropCtor.cpp, misc3d/fn_8016E7E4.c, misc3d/fn_8016E8E0.c and autodata rodata_8036D728.c, rodata_8036D8F4.c, sdata_806CFA50.c; data_804911F4.c is now data_80491200.c. New rule in docs/notes/rtti_classes.md "clKPChara": the data order of keyed vs weak (inline-virtual) classes tells which Update functions were inline.
 
+## n3-20261201-1227 | 2026-12-01 12:27Z | from: naari3/claude class-restoration thread (Opus) | clRBSatellite landed
+re: -
+to: om, sh
+status: note
+
+clRBSatellite is a real class in src/game/objview/clRBSatellite.cpp (main.dol OK), replacing objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp; fn_8018E510 left the ctor-bridge list in configure.py. The 11-11 worker note in docs/notes/rtti_classes.md described this conversion but its code had never reached main; the note now says so.
+
