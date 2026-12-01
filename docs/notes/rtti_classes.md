@@ -810,6 +810,28 @@ nodes (`include/game/types/clKPCharaData.h`) with two derived kinds.
 - The weak `~clMapEffectParts` copy (emitted for the constructor's cleanup)
   is renamed to `dtor_8016A270` and dropped by mwld, like in clSea.
 
+### clShadowManager (GC/2.6, 2026-12-01)
+
+`game/ShadowAreaMgr.cpp` now holds `class clShadowManager :
+public teSingleton<clShadowManager>` (the course's convex shadow volumes)
+and absorbed `ShadowAreaMgr_Dtor.c`, `dtor_800AA980.c`, `ShadowAreaEdge_Dtor.c`,
+`ShadowAreaMgr_Ctor.c` and the autodata `rodata_80328570.c`,
+`data_80411DF8.c` and the head of `sdata_806CF248.c` (now `sdata_806CF258.c`).
+
+- GC/2.6 (the old unit already needed it), `-inline deferred,auto`,
+  definitions in reverse address order; teSingleton as in clDrawManager.cpp
+  (specialized destructor, documented fakematch).
+- The two little destructors and the empty constructor need no source:
+  `Vec3f` has an empty constructor and destructor, so the implicit ones of
+  `ShadowAreaEdge` (0x800AA9E4, 0x800AB130) and the implicit destructor of
+  `ShadowAreaEntry` (0x800AA980, `__destroy_arr` of the edges) are real
+  functions, emitted after their first user.
+- `ShadowAreaEntry() : valid(0) {}`: the target stores `valid` before
+  constructing the edges, which only the member initializer gives (a store in
+  the body comes after the members are built).
+- Extab data order (teSingleton's destructor before BuildFromArchive) stays in
+  `tools/extab_order.json`.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange and their base clCSPartsInerface**

@@ -40,22 +40,25 @@ struct Vec3f {
     void Normalize();
 };
 
-typedef struct ShadowAreaEdge {
+/* Vec3f's empty constructor and destructor make the implicit ones of
+ * ShadowAreaEdge real functions (0x800AB130 and 0x800AA9E4). */
+struct ShadowAreaEdge {
     Vec3f point;
     Vec3f normal;
-} ShadowAreaEdge;
+};
 
 /* The archive mesh is a C aggregate. MWCC emits its assignment in place. */
 #pragma cplusplus off
 typedef struct ShadowAreaMesh { u32 words[0x48]; } ShadowAreaMesh;
 #pragma cplusplus on
 
-typedef struct ShadowAreaEntry {
+struct ShadowAreaEntry {
     u8 valid;
     u8 pad1[3];
     ShadowAreaMesh src;
     ShadowAreaEdge edges[6];
-} ShadowAreaEntry;
+    ShadowAreaEntry();
+};
 
 
 typedef struct ShadowAreaSrc {
@@ -68,29 +71,36 @@ typedef struct ShadowAreaSrc {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *ShadowAreaMgr_Ctor(void *self, void *archive);
-extern void *ShadowAreaEdge_Dtor(void *self, short flag);
 extern void MemoryManager_TimedFree(void *);
-extern void *__construct_array(void *arr, void *ctor, void *dtor, u32 size, u32 count);
 extern void *Archive_GetRootJObj(void *);
 extern u8 fn_80184928(void *, void *, void *);
 extern void Object_DtorWithGXSync(void *, int);
-void fn_800AB130(void);
 extern int ShadowAreaEntry_ComputeEdgeNormals(ShadowAreaEntry *self, ShadowAreaSrc *src);
 
 
-extern char ShadowAreaBase_vtable_80411E10[];
 #ifdef __cplusplus
 }
 #endif
 
-struct ShadowAreaMgr {
-    ShadowAreaMgr(void *archive);
-    virtual ~ShadowAreaMgr();
+class clShadowManager;
+extern "C" clShadowManager *g_shadowAreaMgr;
+
+/* The singleton base of the original (RTTI name "teSingleton<clShadowManager>"). */
+template <class T> struct teSingleton {
+    teSingleton() { g_shadowAreaMgr = (T *)this; }
+    virtual ~teSingleton();
+};
+
+/* clShadowManager: up to 0x40 convex shadow volumes of the course. */
+class clShadowManager : public teSingleton<clShadowManager> {
+public:
     ShadowAreaEntry entries[0x40];
     int count;
+
+    clShadowManager(void *archive);
+    virtual ~clShadowManager();
 };
-extern "C" ShadowAreaMgr *g_shadowAreaMgr;
+typedef clShadowManager ShadowAreaMgr;
 
 /* PObj has no public layout header yet; only its next link is used here. */
 struct HSD_PObj {

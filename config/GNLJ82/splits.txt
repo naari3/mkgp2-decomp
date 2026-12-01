@@ -2852,39 +2852,16 @@ game/WarpZone_Dtor.cpp:
 	.data       start:0x80411DD0 end:0x80411DF8
 	.sdata      start:0x806CF240 end:0x806CF248
 
-game/autodata/sdata_806CF248.c:
-	.sdata      start:0x806CF248 end:0x806CF260
-
-game/autodata/data_80411DF8.c:
-	.data       start:0x80411DF8 end:0x80411E20
-
-game/autodata/rodata_80328570.c:
-	.rodata     start:0x80328570 end:0x803285BC
-
-game/ShadowAreaMgr_Dtor.c:
-	extab       start:0x80009F88 end:0x80009F90
-	extabindex  start:0x800226AC end:0x800226B8
-	.text       start:0x800AA8FC end:0x800AA980
-
-game/dtor_800AA980.c:
-	extab       start:0x80009F90 end:0x80009F98
-	extabindex  start:0x800226B8 end:0x800226C4
-	.text       start:0x800AA980 end:0x800AA9E4
-
-game/ShadowAreaEdge_Dtor.c:
-	extab       start:0x80009F98 end:0x80009FA0
-	extabindex  start:0x800226C4 end:0x800226D0
-	.text       start:0x800AA9E4 end:0x800AAA20
-
-game/ShadowAreaMgr_Ctor.c:
-	extab       start:0x80009FA0 end:0x80009FD8
-	extabindex  start:0x800226D0 end:0x800226DC
-	.text       start:0x800AAA20 end:0x800AAAC4
-
 game/ShadowAreaMgr.cpp:
-	extab       start:0x80009FD8 end:0x8000A074
-	extabindex  start:0x800226DC end:0x80022730
-	.text       start:0x800AAAC4 end:0x800AB17C
+	extab       start:0x80009F88 end:0x8000A074
+	extabindex  start:0x800226AC end:0x80022730
+	.text       start:0x800AA8FC end:0x800AB17C
+	.rodata     start:0x80328570 end:0x803285BC
+	.data       start:0x80411DF8 end:0x80411E20
+	.sdata      start:0x806CF248 end:0x806CF258
+
+game/autodata/sdata_806CF258.c:
+	.sdata      start:0x806CF258 end:0x806CF260
 
 game/Tachometer.c:
 	extab       start:0x8000A074 end:0x8000A0C4

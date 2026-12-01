@@ -3037,6 +3037,10 @@
   ],
   "src/game/ShadowAreaMgr.cpp": {
     "extab": [
+      "ShadowAreaMgr_Dtor",
+      "dtor_800AA980",
+      "ShadowAreaEdge_Dtor",
+      "ShadowAreaMgr_Ctor",
       "dtor_800AB134",
       "ShadowAreaMgr_BuildFromArchive",
       "ShadowAreaMgr_QueryPoint",
@@ -3048,6 +3052,10 @@
       "__dt__5Vec3fFv"
     ],
     "extabindex": [
+      "ShadowAreaMgr_Dtor",
+      "dtor_800AA980",
+      "ShadowAreaEdge_Dtor",
+      "ShadowAreaMgr_Ctor",
       "ShadowAreaMgr_BuildFromArchive",
       "ShadowAreaMgr_QueryPoint",
       "ShadowAreaMgr_Destroy",
