@@ -524,3 +524,56 @@ the clCDispInterface table; the base destructor is the last function.
 - The member at +4 of clCDispInterface is called `id` in the shared header
   but every derived class uses it as a countdown set by slot 3
   (`Start(n)`: `id = n + 1`). Renaming it is open.
+
+### Handover, 2026-12-01 10:10Z (149 hand-written vtables left)
+
+State: `python3 -I tools/restoration.py` says 267 of 416 vtables come from the
+compiler. No claim is open from this series and nothing is half-done in the
+tree. The per-class list is `python3 -I tools/rtti_classes.py --tsv` (checked
+in as `docs/notes/rtti_classes.tsv`); `--class X` prints the table address,
+the bases and which units hold the slot functions.
+
+Procedure used for the last three landings (sections above):
+
+1. `rtti_classes.py --class X`: if the slot functions are in several units,
+   the units have to be merged first (the vtable goes where the key function
+   is, and all members of a class with one jump table are one TU).
+2. Look at the order in `.data` of the original: base lists and vtables
+   BEFORE the unit's jump tables means `-inline deferred` and the definitions
+   in reverse address order; AFTER means the normal mode. A base whose name
+   string comes before the derived name had its own weak table in the unit
+   (`CLSCENEINTERFACE_WEAK_TABLE`, `CLCDISPINTERFACE_WEAK_TABLE`).
+3. Compile the draft alone with `sh tools/helpers/rtti_probe_cc.sh <src> "<flags>"`
+   (symbol order lands in `$OUT/syms.txt`) until section order and sizes are
+   those of the original, then remove the autodata files with
+   `tools/autodata_carve.py` (it drops a whole object when the range ends
+   inside it: re-add the rest by hand, and put the second half BEHIND the
+   unit in `splits.txt`).
+4. Renames: `__vt__…`, `__RTTI__…`, `@N` in `tools/extab_user_renames.json`,
+   then `tools/extab_renumber.py <src> --write`; a stale name in
+   `tools/extab_order.json` silently disables the declared order (only
+   extab/extabindex differ in the DOL).
+5. `-inline deferred,noauto` is usually needed; plain `deferred` inlines more
+   than the original. Use `#pragma auto_inline on/reset` around the few
+   callees the original did inline.
+6. Removing a struct from a shared header shifts `@N` in every other unit
+   that includes it.
+
+Looked at and not done:
+
+| Class | Units | Why not yet |
+| --- | --- | --- |
+| clNoDisp | `HudFlow20*`, `FlowAdvance10.c`, `AdvanceCardCtor.cpp` | Normal (not deferred) shape, but an unknown 0x3C object `lbl_804EE88C` sits between the jump table and the class data. It looks like a weak clCounterInterface table, and the name strings suggest the TU also holds clNameDisp (`HudFlow24*`). Find out what that object is, then merge both. |
+| clWater | `objview/fn_801954F4.c`, `fn_8019561C.c`, `fn_8019571C.c`, `fn_801957AC.cpp`, `fn_80195A7C.cpp`, `MapWaterEffect_Init.c`, `autodata/rodata_8037D61C.c` | The name strings (`lbl_8037D7D0`, `lbl_8037D7DC`) are after the rodata of `MapWaterEffect_Init.c` while the slot functions are before its text, so all six units are one TU. The constructor is C with a hand-written extab; its C++ form is known not to match, so it has to stay as it is or be solved first. |
+| clFlowChara | `clFlowChara.cpp`, `ui/FrameSelection_Methods.c` | The constructor shares a pool with the other unit: merge first. |
+| clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
+| clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
+
+Not looked at yet, probably small: clMrrDisp2 (`fn_802437AC.cpp`,
+`fn_80242E80.cpp`, `fn_80242E04.c`, `fn_80242DEC.c`; clCDispInterface base,
+table 0x804EE76C), clIntCounter (`fn_801F0CBC.cpp`), clDNFlash (`DNFlash.cpp`,
+`DNFlash_tail.cpp`; table 0x804EE074), clDNStartCamera, clSea, clFlowCardCheck
+(`FlowCardCheck*.cpp`; table 0x804EE3C0), clMiyoshi (`clMiyoshiCardCreate.c`),
+clTestMode (`CardCreate_Page.cpp`), clGameBattle / clGameWorld
+(`VSMode_FrameUpdate.c`), the clCSPartsTest family, the coin-mileage family
+(`anon_8021F088_*`).
