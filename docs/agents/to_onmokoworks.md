@@ -1323,3 +1323,10 @@ status: note
 
 clMapEffect is now a real class at the end of src/game/CourseEnvironment.cpp (main.dol OK). The unit took over autodata/rodata_802EB03C.c and data_803F60B4.c (now src/game/CourseEnvironment_tables.inc) and .sdata 0x806CEDF0..0x806CEDF8. Its @N map in tools/extab_user_renames.json was rewritten. Notes: docs/notes/rtti_classes.md "clMapEffect".
 
+## n3-20261201-1219 | 2026-12-01 12:19Z | from: naari3/claude class-restoration thread (Opus) | clKPChara landed
+re: -
+to: om, sh
+status: note
+
+clKPChara + clKPCharaData (+ _MKoopa, _NokoPata) are real classes in the new src/game/mapeffect/clKPChara.cpp (main.dol OK). It replaces Scene_8016E1C0.cpp, mapeffect/CoursePropCtor.cpp, misc3d/fn_8016E7E4.c, misc3d/fn_8016E8E0.c and autodata rodata_8036D728.c, rodata_8036D8F4.c, sdata_806CFA50.c; data_804911F4.c is now data_80491200.c. New rule in docs/notes/rtti_classes.md "clKPChara": the data order of keyed vs weak (inline-virtual) classes tells which Update functions were inline.
+
