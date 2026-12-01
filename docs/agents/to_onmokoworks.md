@@ -1351,3 +1351,10 @@ status: note
 
 game/objview/clRBBubble.cpp is now class clRBBubble : public clMapEffectParts (replaces fn_8018D968.cpp, fn_8018DAD0.c, fn_8018E000.c, fn_8018E108.cpp, misc3d/fn_8018DFC4.c and two autodata files). clMapEffectParts::Enable now takes bool (header and all Enable__16clMapEffectPartsFi renames are Fb); please use Fb in new units. Notes in docs/notes/rtti_classes.md "clRBBubble".
 
+## n3-20261201-1256 | 2026-12-01 12:56Z | from: naari3/claude class-restoration thread (Opus) | clWater landed as a real class
+re: -
+to: om, sh
+status: note
+
+game/objview/clWater.cpp is now class clWater : public clMapEffectParts (replaces objview/fn_801954F4.c .. fn_80195F54.c incl. MapWaterEffect_Init.c, autodata rodata_8037D61C.c, data_80495F48.c, sdata_806CFCB0.c; sdata2_806D94F0.c split, tail is now sdata2_806D9560.c). include/game/types/MapWaterEffect.h, GroupParams.h, ItemParams.h removed (no users left). Notes: docs/notes/rtti_classes.md "clWater".
+
