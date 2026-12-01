@@ -8526,29 +8526,13 @@ game/fn_801F0CBC.cpp:
 	.data       start:0x804E4C28 end:0x804E529C
 	.sdata      start:0x806CFFF0 end:0x806D0010
 
-game/autodata/sdata_806D0010.c:
-	.sdata      start:0x806D0010 end:0x806D0050
-
-game/autodata/data_804E529C.c:
-	.data       start:0x804E529C end:0x804E531C
-
 game/NamCamFlow.cpp:
-	extab       start:0x80016FB4 end:0x800173C0
-	extabindex  start:0x80028D24 end:0x80028E20
-	.text       start:0x801F2B70 end:0x801F4D3C
-	.rodata     start:0x803BDF20 end:0x803BE56C
-	.data       start:0x804E531C end:0x804E533C
-
-game/autodata/data_804E533C.c:
-	.data       start:0x804E533C end:0x804E53B0
-
-game/autodata/rodata_803BE56C.c:
-	.rodata     start:0x803BE56C end:0x803BE6BC
-
-game/SceneListOperations.cpp:
-	extab       start:0x800173C0 end:0x800173D8
-	extabindex  start:0x80028E20 end:0x80028E44
-	.text       start:0x801F4D3C end:0x801F4EB0
+	extab       start:0x80016FB4 end:0x800173D8
+	extabindex  start:0x80028D24 end:0x80028E44
+	.text       start:0x801F2B70 end:0x801F4EB0
+	.rodata     start:0x803BDF20 end:0x803BE6BC
+	.data       start:0x804E529C end:0x804E53B0
+	.sdata      start:0x806D0010 end:0x806D0050
 
 game/clEzTop.cpp:
 	extab       start:0x800173D8 end:0x800174E4

@@ -1581,18 +1581,7 @@
       "dtor_8007D0D4"
     ]
   },
-  "src/game/SceneListOperations.cpp": {
-    "extab": [
-      "fn_801F4E78",
-      "fn_801F4D3C",
-      "fn_801F4DF0"
-    ],
-    "extabindex": [
-      "fn_801F4D3C",
-      "fn_801F4DF0",
-      "fn_801F4E78"
-    ]
-  },
+
   "src/game/SpeedHud.cpp": [
     "fn_80251CEC",
     "fn_802524C8",
@@ -3868,15 +3857,23 @@
       "fn_801F4190",
       "fn_801F4310",
       "fn_801F43F8",
+      "fn_801F4E78",
+      "fn_801F4D3C",
+      "fn_801F4DF0",
       "dtor_80082960",
       "dtor_801F2724",
       "fn_801F26C8",
+      "TweenInterp_VtableTrim",
       "dtor_8007D0D4",
       "TweenInterp_Dtor",
-      "__ct__10NamCamBaseFi",
+      "__dt__11clYTaskListFv",
+      "__ct__21clNamcamMenuInterfaceFi",
       "__ct__13NamCamCaptureFv",
       "__ct__13NamCamBuffersFv",
-      "__ct__11NamCamImageFv"
+      "__ct__11NamCamImageFv",
+      "Draw__15clEzNamCamDebugFv",
+      "__dt__15clEzNamCamDebugFv",
+      "Destroy__15clEzNamCamDebugFv"
     ],
     "extabindex": [
       "fn_801F2B70",
@@ -3900,15 +3897,23 @@
       "dtor_801F4B10",
       "fn_801F4BA0",
       "fn_801F4C7C",
+      "fn_801F4D3C",
+      "fn_801F4DF0",
+      "fn_801F4E78",
       "dtor_80082960",
       "dtor_801F2724",
       "fn_801F26C8",
+      "TweenInterp_VtableTrim",
       "dtor_8007D0D4",
       "TweenInterp_Dtor",
-      "__ct__10NamCamBaseFi",
+      "__dt__11clYTaskListFv",
+      "__ct__21clNamcamMenuInterfaceFi",
       "__ct__13NamCamCaptureFv",
       "__ct__13NamCamBuffersFv",
-      "__ct__11NamCamImageFv"
+      "__ct__11NamCamImageFv",
+      "Draw__15clEzNamCamDebugFv",
+      "__dt__15clEzNamCamDebugFv",
+      "Destroy__15clEzNamCamDebugFv"
     ]
   },
   "src/game/anon_801FE3BC.cpp": {

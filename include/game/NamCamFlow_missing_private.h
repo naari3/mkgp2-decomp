@@ -54,7 +54,7 @@ extern const float lbl_806DA5F0, lbl_806DA5F4, lbl_806DA5F8;
 #ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (NamCamFlow_layout_private.h) */
 extern const float NamCamFlow_rodata_803BE3C4[4][2], NamCamFlow_rodata_803BE3E4[4][2];
 #endif
-extern short NamCamFlow_data_804E52E0[8], NamCamFlow_data_804E52C0[8];
+extern short NamCamFlow_data_804E52E0[8], NamCamFlow_data_804E52C0[16];
 extern short NamCamFlow_data_806D0010, NamCamFlow_data_806D0012;
 extern float NamCamFlow_data_806D0014;
 void fn_801F6804(void *);
@@ -63,27 +63,6 @@ void fn_801F6790(void *);
 void fn_801F32BC(NamCamFlow *);
 void fn_801F36D0(NamCamFlow *);
 void fn_801F3198(NamCamFlow *);
-ListIter DoublyLinkedList_EraseRange(void *, const ListIter &, const ListIter &);
 }
 
-struct NamCamListStorage {
-    int count;
-    ListNode *last, *first;
-    void EraseAll() {
-        ListNode *end = (ListNode *)&last;
-        DoublyLinkedList_EraseRange(this, ListIter(end->next), ListIter(end));
-    }
-    ~NamCamListStorage() { EraseAll(); }
-};
-struct NamCamListBase : NamCamListStorage { ~NamCamListBase() {} };
-struct NamCamListEntries : NamCamListBase { ~NamCamListEntries() {} };
-struct NamCamList {
-    virtual void _key();
-    virtual ~NamCamList();
-    NamCamListEntries entries;
-};
-struct NamCamListImpl : NamCamList {
-    virtual void _key2();
-    ~NamCamListImpl();
-};
 #endif

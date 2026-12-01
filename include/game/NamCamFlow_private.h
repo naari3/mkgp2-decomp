@@ -2,6 +2,10 @@
 #define GAME_NAMCAMFLOW_PRIVATE_H
 #include "game/types/size_t.h"
 #include "game/FlowScene.h"
+#define CLSCENEINTERFACE_WEAK_TABLE
+#include "game/types/clSceneInterface.h"
+#include "game/types/clMnTaskInterface.h"
+#include "game/types/clYTaskManager.h"
 extern "C" const float lbl_806DA59C, lbl_806DA5C4, lbl_806DA5C8;
 extern "C" void PreloadResource(int);
 
@@ -56,72 +60,120 @@ struct NamCamCaptureHolder {
     ~NamCamCaptureHolder() throw();
 };
 
+/* The counters (FlowFaderI / FlowFaderF of game/FlowScene.h) under their
+ * real names. Every unit that constructs one emits weak tables for all
+ * three; mwld keeps the earlier copies (fn_801F0CBC.cpp, HitMessageOverlay.cpp)
+ * and zero-fills these, the nine zero words at 0x804E529C. */
+class clCounterInterface {
+public:
+    virtual ~clCounterInterface() {}
+    short a;
+    short b;
+    clCounterInterface() : a(0), b(0) {}
+    void Step() {
+        b++;
+        short lim = a;
+        if (b >= lim) {
+            b = lim;
+        }
+    }
+    bool Done() { return b >= a; }
+};
+class clFloatCounter : public clCounterInterface {
+public:
+    float x;
+    float y;
+    float z;
+    clFloatCounter(float v) : x(v), y(v), z(v) {}
+    virtual ~clFloatCounter() {}
+    float Value();                       /* fn_8020A6CC */
+    void Set(float from, float to, short dur); /* fn_8020A734 */
+};
+class clIntCounter : public clCounterInterface {
+public:
+    int x;
+    int y;
+    int z;
+    clIntCounter() : x(0), y(0), z(0) {}
+    virtual ~clIntCounter() {}
+    int Value();                         /* fn_8020A788 */
+    void Set(int from, int to, short dur); /* fn_8020A7CC */
+};
+
+/* Plain access view of clEzNamCam2 for the helper functions. */
 struct NamCamFlow {
     void *vptr;
     unsigned char finished;
     char pad05[3];
     NamCamCapture *capture;
     int player;
-    FlowFaderI *fade;
+    clIntCounter *fade;
     int color;
     int timer;
     unsigned char camera;
     char pad1D[3];
     int state;
-    FlowSceneList *list;
+    clYTaskManager<clMnTaskInterface> *list;
     TextManager *text;
 };
 
 struct NamCamScaleHolder {
-    FlowFaderF *p;
-    NamCamScaleHolder(FlowFaderF *q) : p(q) {}
+    clFloatCounter *p;
+    NamCamScaleHolder(clFloatCounter *q) : p(q) {}
     ~NamCamScaleHolder() throw();
 };
 
-struct NamCamCountdown : FlowTask {
-    virtual void _keyCountdown();
-    VHolder<FlowFaderI> fade;
+/* The countdown digit task ("3", "2", "1"). */
+class clEzNamCamCount : public clMnTaskInterface {
+public:
+    VHolder<clIntCounter> fade;
     NamCamScaleHolder scale;
     int timer;
     float x, y;
     int resource;
     int layer;
-    NamCamCountdown(int id, int res) : FlowTask(id), fade(new FlowFaderI),
-        scale(new FlowFaderF(lbl_806DA59C)), timer(0),
+    clEzNamCamCount(int id, int res) : clMnTaskInterface(id), fade(new clIntCounter),
+        scale(new clFloatCounter(lbl_806DA59C)), timer(0),
         x(lbl_806DA59C), y(lbl_806DA59C), resource(res), layer(7) {
         if (res < 0 || res > 5) resource = 0;
         PreloadResource(resource + 0x68C);
         fade.p->Set(0, 255, 15);
         scale.p->Set(lbl_806DA5C4, lbl_806DA5C8, 15);
     }
-    ~NamCamCountdown();
+    virtual ~clEzNamCamCount();
+    virtual void Finish() { delete this; }
+    virtual void Update();
+    virtual void Draw();
+};
+
+/* The scene list the camera scene owns (keyed in the popup unit; its
+ * destructor's weak copy fn_801F4BA0 is this unit's). */
+class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
+public:
+    clMnTaskManager() {}
+    virtual void Update();
+    virtual void Draw();
+    virtual ~clMnTaskManager();
 };
 
 struct NamCamListHolder {
-    FlowSceneList *p;
-    NamCamListHolder(FlowSceneList *q) : p(q) {}
+    clYTaskManager<clMnTaskInterface> *p;
+    NamCamListHolder(clYTaskManager<clMnTaskInterface> *q) : p(q) {}
     ~NamCamListHolder() throw();
 };
 
-/* Destructor hierarchy; NamCamFlow above remains the plain access view. */
-struct NamCamRoot {
-    virtual void _keyRoot();
-    unsigned char finished;
-    char pad05[3];
-    NamCamRoot() : finished(0) {}
-    ~NamCamRoot() {}
-};
-struct NamCamBase : NamCamRoot {
-    virtual void _keyBase();
+/* The camera scenes' base: capture, fade and the countdown timer. */
+class clNamcamMenuInterface : public clSceneInterface {
+public:
     NamCamCaptureHolder capture;
     int player;
-    VHolder<FlowFaderI> fade;
+    VHolder<clIntCounter> fade;
     int color;
     int timer;
     unsigned char camera;
     char pad1D[3];
-    NamCamBase(int player);
-    ~NamCamBase();
+    clNamcamMenuInterface(int player);
+    virtual ~clNamcamMenuInterface();
 };
 /* Text arrays use the UI allocator's untimed array cleanup. */
 struct NamCamText : TextManager {
@@ -130,13 +182,17 @@ struct NamCamText : TextManager {
     NamCamText();
     ~NamCamText();
 };
-struct NamCamScene : NamCamBase {
-    virtual void _keyScene();
+/* The photo-taking scene. */
+class clEzNamCam2 : public clNamcamMenuInterface {
+public:
     int state;
     NamCamListHolder list;
     NamCamText *text;
-    NamCamScene(int player, int mode);
-    ~NamCamScene();
+    clEzNamCam2(int player, int mode);
+    virtual ~clEzNamCam2();
+    virtual void Destroy();
+    virtual void Update();
+    virtual void Draw();
 };
 
 extern "C" {
@@ -178,7 +234,6 @@ NamCamPlayerInput *InputMgr_GetPlayer(void *, int);
 void fn_801FE1FC(int);
 void fn_801FE1D8();
 void *fn_80271340(void *, int, const void *, const void *, int);
-extern const unsigned int lbl_806D0028[2], lbl_806D0020[2];
 extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
 extern const int lbl_806DA858;
 void fn_80120A08(int);

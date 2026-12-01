@@ -269,10 +269,10 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804E4C18	clEnemyRunInterface		lbl_804E4C18	game/clEnemyRunInterface.cpp	fn_801F05A8,fn_801ECAFC	0
 0x804E5254	clEzMenu	clSceneInterface	Menu801F_vtable_804E5254	game/fn_801F0CBC.cpp	fn_801F25BC,fn_801F2690,fn_801F2560,fn_801F24E8	0
 0x804E5284	clIntCounter	clCounterInterface	FlowFaderI_vtable_804E5284	game/fn_801F0CBC.cpp	fn_801F26C8	0
-0x804E533C	clYTaskManager<clMnTaskInterface>		lbl_804E533C	game/autodata/data_804E533C.c	fn_801F4C7C	0
-0x804E5364	clEzNamCam2	clSceneInterface,clNamcamMenuInterface	NamCamScene_vtable_804E5364	game/autodata/data_804E533C.c	fn_801F3970,fn_801F38DC,fn_801F2BC8,fn_801F2B70	0
-0x804E537C	clNamcamMenuInterface	clSceneInterface	NamCamBase_vtable_804E537C	game/autodata/data_804E533C.c	dtor_801F402C	0
-0x804E5394	clEzNamCamCount	clYTaskInterface,clMnTaskInterface	NamCamCountdown_vtable_804E5394	game/autodata/data_804E533C.c	fn_801F4310,fn_801F4E78,fn_801F4190,fn_801F418C	0
+0x804E533C	clYTaskManager<clMnTaskInterface>		lbl_804E533C	game/NamCamFlow.cpp	fn_801F4C7C	0
+0x804E5364	clEzNamCam2	clSceneInterface,clNamcamMenuInterface	NamCamScene_vtable_804E5364	game/NamCamFlow.cpp	fn_801F3970,fn_801F38DC,fn_801F2BC8,fn_801F2B70	0
+0x804E537C	clNamcamMenuInterface	clSceneInterface	NamCamBase_vtable_804E537C	game/NamCamFlow.cpp	dtor_801F402C	0
+0x804E5394	clEzNamCamCount	clYTaskInterface,clMnTaskInterface	NamCamCountdown_vtable_804E5394	game/NamCamFlow.cpp	fn_801F4310,fn_801F4E78,fn_801F4190,fn_801F418C	0
 0x804E5444	clEzTopForText	clSceneInterface,clEzTopInterface	MenuScene_vtable_804E5444	game/clEzTop.cpp	fn_801F5A9C,fn_801F5A64,fn_801F52A8,DebugOverlay_RaceConfig	0
 0x804E549C	clEzTopInterface	clSceneInterface	MenuModeBase_vtable_804E549C	game/clEzTop.cpp	dtor_801F63F8	0
 0x804E54D8	clEzTop	clJobRunner	MenuModeLane_data_804E54D8	game/clEzTop.cpp	fn_801F6008,fn_801F5FB0,fn_801F6178	0

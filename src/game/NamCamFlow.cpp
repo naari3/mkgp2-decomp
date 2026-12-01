@@ -1,17 +1,80 @@
-/* Native reconstruction of the indivisible 801F2B70 EH group.
- * Deferred code generation emits the definitions in reverse source order.
+/* clEzNamCam2: the photo-taking scene, with its countdown digits
+ * (clEzNamCamCount) and the task list it owns (clYTaskManager /
+ * clMnTaskManager); one TU 0x801F2B70..0x801F4EB0.
+ * `-inline deferred,auto`: definitions in reverse address order.
+ * docs/notes/rtti_classes.md, "clEzNamCam2 family".
  * The root cleanup uses dtor_8007D0D4 via the per-TU EH name bridge. */
 #include "game/NamCamFlow_private.h"
 #include "game/NamCamFlow_layout_private.h"
 #include "game/NamCamFlow_missing_private.h"
+
+/* Vertex texture coordinates and positions of the photo quad (written by
+ * fn_801F43F8), and the photo position and scale. */
+#pragma explicit_zero_data on
+/* FAKEMATCH: nine zero words at 0x804E529C, the size of this unit's three
+ * weak counter tables (clCounterInterface, clFloatCounter, clIntCounter;
+ * 3 words each). The original mwld zero-filled dropped weak tables in place
+ * (see clEzTop in docs/notes/rtti_classes.md); ours removes them, so the
+ * space is spelled out here. */
+#pragma force_active on
+static unsigned int NamCamFlow_droppedWeakTables[9] = {0};
+#pragma force_active reset
+short NamCamFlow_data_804E52C0[16] = {0};
+short NamCamFlow_data_804E52E0[8] = {0};
+#pragma explicit_zero_data reset
+short NamCamFlow_data_806D0010 = 305;
+short NamCamFlow_data_806D0012 = 140;
+float NamCamFlow_data_806D0014 = 1.0f;
+
+/* clYTaskManager<T> list operations (0x801F4D3C..0x801F4E78). */
+extern "C" ListIter DoublyLinkedList_PushBefore(DoublyLinkedList *, const ListIter &, FlowTask *const &);
+
+template <class T> int clYTaskManager<T>::Add(T *task, int mode) {
+    if (!task) return 0;
+    ListIter n;
+    ListIter end;
+    n = entries.first;
+    end = entries.End();
+    ListIter result;
+    ListIter position;
+    for (; n.node != end.node; n.node = n.node->next) {
+        T *other = (T *)n.node->task;
+        if (other && (unsigned)task->id < (unsigned)other->id) break;
+    }
+    task->field08 = mode;
+    position.node = n.node;
+    result = DoublyLinkedList_PushBefore((DoublyLinkedList *)&entries, position, (FlowTask *)task);
+    return 1;
+}
+
+template <class T> T *clYTaskManager<T>::Find(int id) {
+    ListIter n;
+    ListIter end;
+    n = entries.first;
+    end = entries.End();
+    for (; n.node != end.node; n.node = n.node->next) {
+        T *task = (T *)n.node->task;
+        if ((unsigned)id == (unsigned)task->id) return task;
+    }
+    return 0;
+}
+
+template <class T> void clYTaskManager<T>::KillAll() {
+    ListIter n;
+    ListIter end;
+    n = entries.first;
+    end = entries.End();
+    for (; n.node != end.node; n.node = n.node->next) n.node->task->field0C = 1;
+    while (entries.count > 0) { Update(); Draw(); }
+}
 
 struct NamCamTexture {
     char data[0x4C];
     NamCamTexture();
 };
 
-static inline void NamCamAddCountdown(FlowSceneList *list, int id, int number) {
-    fn_801F4DF0(list, new NamCamCountdown(id, number), 0);
+static inline void NamCamAddCountdown(clYTaskManager<clMnTaskInterface> *list, int id, int number) {
+    list->Add(new clEzNamCamCount(id, number), 0);
 }
 
 static inline void NamCamDrawBorders() {
@@ -68,21 +131,16 @@ NamCamBuffers::NamCamBuffers() : size(0x4B000), pixels(0) {
 NamCamCapture::NamCamCapture() : image(new NamCamImage), buffers(new NamCamBuffers),
     ready(0), pixels(FUN_8003b120(0x4B000)) { NamCam_Init(); }
 
-NamCamBase::NamCamBase(int whichPlayer) : capture(new NamCamCapture),
-    player(whichPlayer), fade(new FlowFaderI), color(0) {
+clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamCapture),
+    player(whichPlayer), fade(new clIntCounter), color(0) {
     if (!GetVBlankFlag()) timer = lbl_806DA850;
     else if (VBlankValue_Get() == 1) timer = lbl_806DA850;
     else timer = lbl_806DA84C;
     fade.p->Set(255, 0, 22);
 }
 
-NamCamList::~NamCamList() {
-    fn_801F4D3C((FlowSceneList *)this);
-    entries.EraseAll();
-}
-
-NamCamListImpl::~NamCamListImpl() {
-    fn_801F4D3C((FlowSceneList *)this);
+clMnTaskManager::~clMnTaskManager() {
+    KillAll();
 }
 
 NamCamListHolder::~NamCamListHolder() throw() { delete p; }
@@ -157,9 +215,10 @@ extern "C" void fn_801F43F8(NamCamImage *self) {
     fn_801F6790(self->display.p);
 }
 
-NamCamCountdown::~NamCamCountdown() {}
+clEzNamCamCount::~clEzNamCamCount() {}
 
-extern "C" void fn_801F4190(NamCamCountdown *self) {
+void clEzNamCamCount::Update() {
+    clEzNamCamCount *self = this;
     ResCtrl rc;
     rc.resId = self->resource + 0x68C;
     rc.Show(self->x, self->y, lbl_806DA590);
@@ -179,12 +238,12 @@ extern "C" void fn_801F4190(NamCamCountdown *self) {
     if (self->timer > 60) self->field0C = 1;
 }
 
-extern "C" void fn_801F418C() {}
+void clEzNamCamCount::Draw() {}
 
-NamCamBase::~NamCamBase() {}
+clNamcamMenuInterface::~clNamcamMenuInterface() {}
 
-NamCamScene::NamCamScene(int whichPlayer, int mode) : NamCamBase(whichPlayer),
-    state(0), list(new SceneListImpl) {
+clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whichPlayer),
+    state(0), list(new clMnTaskManager) {
     if (!GetVBlankFlag()) camera = 0;
     else if (VBlankValue_Get() == 1) camera = 0;
     else camera = 1;
@@ -228,8 +287,8 @@ NamCamScene::NamCamScene(int whichPlayer, int mode) : NamCamBase(whichPlayer),
     }
 }
 
-NamCamScene::~NamCamScene() {
-    fn_801F4D3C(list.p);
+clEzNamCam2::~clEzNamCam2() {
+    list.p->KillAll();
     /* Normal array destruction uses the global array-delete runtime. */
     ::delete[] text;
     fn_80120A08(0x50B);
@@ -248,10 +307,10 @@ NamCamScene::~NamCamScene() {
 }
 
 extern "C" NamCamFlow *fn_801F3914(int player, int mode) {
-    return (NamCamFlow *)new NamCamScene(player, mode);
+    return (NamCamFlow *)new clEzNamCam2(player, mode);
 }
 
-extern "C" void fn_801F38DC(VObject *p) { delete p; }
+void clEzNamCam2::Destroy() { delete this; }
 
 extern "C" void fn_801F36D0(NamCamFlow *self) {
     ResCtrl rc;
@@ -304,16 +363,16 @@ extern "C" void fn_801F32BC(NamCamFlow *self) {
     do {
         if (self->timer == time) {
             NamCamAddCountdown(self->list, id, number);
-            FlowTask *task = fn_801F4DC0(self->list, id);
+            clMnTaskInterface *task = self->list->Find(id);
             if (task) {
-                NamCamCountdown *counter = (NamCamCountdown *)fn_80271340(task, 0, lbl_806D0028, lbl_806D0020, 0);
+                clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
                 counter->x = lbl_806DA5CC;
                 counter->y = lbl_806DA5D0;
             }
             NamCamAddCountdown(self->list, id + 1, number);
-            task = fn_801F4DC0(self->list, id + 1);
+            task = self->list->Find(id + 1);
             if (task) {
-                NamCamCountdown *counter = (NamCamCountdown *)fn_80271340(task, 0, lbl_806D0028, lbl_806D0020, 0);
+                clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
                 counter->x = lbl_806DA5D4;
                 counter->y = lbl_806DA5D0;
             }
@@ -336,9 +395,34 @@ extern "C" void fn_801F32BC(NamCamFlow *self) {
         self->fade->Set(255, 0, 8);
         self->color = 0xFFFFFF00;
         fn_801FE1D8();
-        fn_801F4D3C(self->list);
+        self->list->KillAll();
     }
 }
+
+/* The photo position debug scene. Nothing in the game creates it, so the
+ * linker drops its code, table and record; its coordinates, strings and
+ * class name stay in the unit's .rodata (0x803BE5A4..0x803BE658). */
+extern "C" void OverlayText(int, int, int, const char *, ...);
+class clEzNamCamDebug : public clNamcamMenuInterface {
+public:
+    clEzNamCamDebug(int player) : clNamcamMenuInterface(player) {}
+    virtual ~clEzNamCamDebug() {}
+    virtual void Destroy() { delete this; }
+    virtual void Update();
+    virtual void Draw();
+};
+
+void clEzNamCamDebug::Draw() {
+    static const float kPos[4][2] = {
+        {160.0f, 400.0f}, {170.0f, 420.0f}, {200.0f, 400.0f}, {207.5f, 420.0f},
+    };
+    OverlayText((int)kPos[0][0], (int)kPos[0][1], 0, "PHOTO SCALE = %7.3f\201\223", NamCamFlow_data_806D0014);
+    OverlayText((int)kPos[1][0], (int)kPos[1][1], 0, "PHOTO POS X = %d", NamCamFlow_data_806D0010);
+    OverlayText((int)kPos[2][0], (int)kPos[2][1], 0, "PHOTO POS Y = %d", NamCamFlow_data_806D0012);
+    OverlayText((int)kPos[3][0], (int)kPos[3][1], 0, "FRAME SCALE = %7.3f\201\223", NamCamFlow_data_806D0014);
+}
+
+void clEzNamCamDebug::Update() {}
 
 #pragma auto_inline off
 extern "C" void fn_801F3198(NamCamFlow *self) {
@@ -367,7 +451,10 @@ extern "C" void fn_801F3198(NamCamFlow *self) {
 }
 #pragma auto_inline reset
 
-extern "C" void fn_801F2BC8(NamCamFlow *self) {
+/* The body uses the plain view through a cast of this (a local alias
+ * moves the first mr below the first load). */
+#define self ((NamCamFlow *)this)
+void clEzNamCam2::Update() {
     NamCamImage *image;
     void *pixels;
     NamCamCapture *capture;
@@ -465,8 +552,10 @@ extern "C" void fn_801F2BC8(NamCamFlow *self) {
     overlay.SetColor(color);
     fn_8011FAFC(&overlay, 7);
 }
+#undef self
 
-extern "C" void fn_801F2B70(NamCamFlow *self) {
+void clEzNamCam2::Draw() {
+    NamCamFlow *self = (NamCamFlow *)this;
     if (!self->finished) {
         fn_8011F994(0);
         if (self->camera == 1) fn_801F43F8(self->capture->image.p);

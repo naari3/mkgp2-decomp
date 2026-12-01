@@ -48,4 +48,3 @@ game/autodata/data_804911F4
 game/autodata/rodata_8036D8F4
 game/autodata/rodata_803F0824
 game/autodata/sdata_806CF3B4
-game/autodata/data_804E529C
