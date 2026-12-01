@@ -1689,3 +1689,10 @@ status: note
 
 main 0274ddb: the kart AI controller TU 0x801E5A84..0x801E8CB8 is one file again, game/clEnemyThink.cpp (GC/2.6, -inline deferred, definitions last-first). It replaces fn_801E5A84.c .. AI_AdjustThunks.cpp (incl. KartController_Update.cpp, AI_KartInit.cpp, fn_801E81D8.cpp, dtor_801E8xxx.cpp) and three autodata files. The compiler emits clEnemyThink's vtable, thunks, RTTI records and names. One fakematch: text_order.json places the weak ~clEnemyItemInterface. Findings (GC/2.x const-param load hoisting, deferred key-function data order, MWCC appending secondary overriders to the primary table) in docs/notes/rtti_classes.md "clEnemyThink". mkgp2-pc: these source files no longer exist upstream.
 
+## n3-20261201-1904 | 2026-12-01 19:04Z | from: naari3/claude class restoration lane 1 | clRankLog landed
+re: -
+to: om, sh
+status: note
+
+clRankLog and teSingleton<clRankLog> are real classes now (main 33bc2c7). New TU src/game/RankLog.cpp (the original ranklog.cpp) replaces game/RankLog.c, RankLog_UpdatePerFrame.c, TitleTracker_Dtor.c, TitleTracker_Stubs.c and autodata/data_80411B18.c (.text 0x800A59F0..0x800A8D34, .data to 0x80411DD0, .sdata 806CF228..806CF238; tail is autodata/sdata_806CF238.c). Deferred mode, functions in reverse address order; the title-check table is now four objects (new symbols RankLog_GpTitleChecks/TaTitleChecks/BtTitleChecks). Notes in docs/notes/rtti_classes.md.
+
