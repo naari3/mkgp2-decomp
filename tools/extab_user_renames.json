@@ -322,6 +322,11 @@
     "@108": "@etb_80016CEC",
     "@109": "@eti_80028B5C"
   },
+  "src/game/Terrain_WallEdgeTest.c": {
+    "emptyWallSegment": "extern:Terrain_WallEdgeTest_rodata_802E9828",
+    "@53": "@etb_80005C88",
+    "@54": "@eti_8001F8C8"
+  },
   "src/game/KartPhysics_GroundedMovement.cpp": {
     "@418": "@etb_80016D5C",
     "@419": "@eti_80028B8C"
