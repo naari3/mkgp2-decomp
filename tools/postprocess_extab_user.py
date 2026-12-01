@@ -347,12 +347,15 @@ def main() -> int:
         make_undefined(obj, externs)
     if actives:
         force_active(obj, actives)
+    # "extab:syms" also pins the object symbols in the section (MWCC sometimes
+    # gives one extab entry 8-byte alignment; mwld then pads before it).
     for section in filter(None, align4.split(",")):
+        section, _, syms = section.partition(":")
         subprocess.check_call([
             sys.executable,
             str(Path(__file__).resolve().parent / "postprocess_data_align4_keep_comment.py"),
             str(obj), section,
-        ])
+        ] + ([syms] if syms else []))
     patch_memorymanager_timedfree_extab(obj)
     # Fakematch: functions moved into a declared .text order (tools/text_order.json,
     # tools/reorder_text.py). Runs before reorder_extab so the extab entries are

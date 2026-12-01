@@ -1997,6 +1997,55 @@ sdata2_806D5658.c; the tail is the new `sdata2_806D6E40.c`).
   table.
 - Byte-identical on the first build; no fakematch.
 
+### csSceneCoinMilage.cpp: the coin-mileage family (GC/2.6, 2026-12-01, lane 3)
+
+The 31 `anon_8021F088*` units, `fn_80224EBC.c` and four autodata units
+(`data_804EDE38.c`, `data_804EDE80.c`, `rodata_803C6CBC.c`,
+`sdata_806D04D0.c`) are one TU again, `game/csSceneCoinMilage.cpp` (the
+name is the `__FILE__` string the scene prints). It owns .text
+8021F088..80224ECC, .rodata 803C6610..6E58, .data 804EDE38..DF08 and .sdata
+806D04D0..0508. Compiler-emitted: clCSSceneCoinMilage (base
+clSceneInterface), clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum
+(base nsMenuUtil::clMenuNode), all base lists, RTTI records and names.
+
+How the layout came out (all from the compiler, no table payload):
+- `-inline deferred,noauto`, definitions in reverse address order. `auto`
+  inlines the clGetCoinLine constructor into StateLines; `noauto` keeps all
+  40 functions at their target sizes.
+- Deferred mode writes the strong tables in the order their key functions
+  are generated (address order): clCSSceneCoinMilage declares `Draw` first,
+  so its key is Draw (80221104) and its table lands before Update's jump
+  table; clGetCoinLine declares `Update` first (key 80224260), so its table
+  comes after the jump table, followed by SumLine/Perfect/CoinSum.
+- `~clGetCoinLine` is inline: the target inlines it into `~clGetSumLine`
+  and emits the out-of-line copy (dtor_80220780) right after the first
+  user, the clGetSumLine constructor. The NextWnd/ItemWnd constructors are
+  ordinary out-of-line functions.
+- nsMenuUtil::clFilterNode is fully inline (as in clFlowGpPlease.cpp): the
+  constructor makes its weak table, which allocates "nsMenuUtil::clFilterNode"
+  and then "nsMenuUtil::clMenuNode" in the target spot. mwld drops the weak
+  table, its base list and record entirely (nothing left in .data/.sdata,
+  not zero-filled), as well as the copies of its dtor/Draw.
+- The node list is the real MSL `std::vector<clMenuNode *>` and the sprite
+  holders `std::auto_ptr<Sprite>`: the instantiation puts the
+  `vector::insert` / `vector::at` texts and the std exception names at the
+  end of .rodata exactly as in the target; the weak vector/exception tables
+  and records at the end of .data/.sdata are dropped by mwld.
+- The explicit pool objects (kOrigin, kLineY, kItemPoses, zero aggregates,
+  kDigitPositions) stay file-scope statics; the old explicit strings
+  (scene/base names, debug texts, "mario_coin.dat") are now literals and
+  compiler names.
+
+Fakematches / tooling:
+- tools/text_order.json moves the weak FadeTrack constructor (fn_80224EBC)
+  to the end; our compiler emits it after the clGetCoinSum constructor.
+- MWCC gives the extab entry of clCSSceneCoinMilage::Draw 8-byte alignment
+  in .comment, so mwld padded 4 bytes before it. New renames option
+  `"#align4": "extab:syms"` (tools/postprocess_extab_user.py passes `syms`
+  to postprocess_data_align4_keep_comment.py) pins the extab symbols to 4.
+- The .sdata2 floats stay externs into `autodata/sdata2_806DAE20.c`.
+- clang check: needs the MSL headers (same as fn_801BAA88.cpp).
+
 ### Looked at and skipped by lane 2 (2026-12-01)
 
 - **std::length_error / logic_error / exception**: the StrPcb, ClStrPcb and
@@ -2078,7 +2127,7 @@ Looked at and not done:
 | clGame + teSingleton<clGame> | `SetCourseParams.c` (2100 lines of C) | The whole unit would have to become C++ first. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.c`, `RankLog_UpdatePerFrame.c`, `TitleTracker_Dtor.c`, `TitleTracker_Stubs.c` | Same: a large C unit to turn into C++ first. |
 | clPlaneHitManager + teSingleton | `SpecialFaceMesh_Dtor.cpp`, `_Ctor.cpp`, `SpecialFace_Init.cpp`, `SpecialFace_BuildPlaneAndEdges.cpp`, `SpecialFaceMesh_Raycast.cpp` | One GC/2.6 TU with a `std::vector<SpecialFace *>` instantiation (`vector::insert` / `vector::reserve` texts, `!std::exception!!...` pool); the units emulate the vector by hand with fakematches. Needs the vector template first (see the RankPanel `PtrVector` section). |
-| coin-mileage family (clCSSceneCoinMilage, clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum) | `anon_8021F088*.cpp` (31 units) | Already real classes, but split into 31 units steered by per-unit defines (`COIN_EXTERNAL_VTABLE_KEY`, `COIN_LINE_DTOR_INLINE`, `COIN_RESCTRL_IMPLICIT_PADDING`, ...). `.data` order (first class table, jump table, the other four) says one deferred TU. Merge is the job, and it is big: `anon_8021F088_nm_8021F508.cpp` writes the first two class names as explicit pool strings (`kSceneName`, `kBaseName`) that the other units reach by `lbl_` names with different view types (`Int5` vs `int[5]`), `anon_8021F088_private.h` has no include guard, and the strings after the class names in `autodata/rodata_803C6CBC.c` are `std::vector` / `std::out_of_range` exception texts, so the TU also instantiates MSL `vector` with exceptions. |
+| coin-mileage family (clCSSceneCoinMilage, clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum) | `csSceneCoinMilage.cpp` | **Landed 2026-12-01 by lane 3**, see "csSceneCoinMilage.cpp". |
 
 Not looked at yet, probably small (clMrrDisp2, clDNFlash, clDNStartCamera and
 clFlowCardCheck, clMiyoshi done since, sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
