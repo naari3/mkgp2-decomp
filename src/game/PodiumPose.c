@@ -101,25 +101,7 @@ extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 #define s_jointB PodiumPose_bss_806D1574
 #define s_propRef PodiumPose_bss_806D1578
 
-extern "C" {
-extern void Alloc();
-extern void clNormal3D_Construct();
-extern unsigned int lbl_806D7A78;
-extern unsigned int lbl_806D7A88;
-extern void MemoryManager_TimedFree();
-#ifndef NON_MATCHING
-void __ct__8PoseCharFiiP4Vec3P4Vec3Pf(void);
-
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; void *f9; unsigned int f10; void *f11; unsigned int f12; void *f13; } extab_fn_80143450 = { 0x404A0000, 0x00000074, 0x00000020, 0x00000094, 0x00000028, 0x0000017C, 0x00000030, 0x00000000, 0x8A800018, (void *)&MemoryManager_TimedFree, 0x8A800018, (void *)&MemoryManager_TimedFree, 0x8A800018, (void *)&MemoryManager_TimedFree };
-
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80143450 = {
-    (void *)&__ct__8PoseCharFiiP4Vec3P4Vec3Pf, 0x00000430, (void *)&extab_fn_80143450
-};
-
-#endif
-}
+extern "C" const volatile float lbl_806D7A88;
 
 static inline unsigned char JObjMtxIsDirty(JObj *jobj) {
     unsigned char result;
@@ -300,7 +282,7 @@ struct PoseChar {
     JObj *propJointA;
     float frame;
 
-    PoseChar(int kind, int mode, Vec3 *pos, Vec3 *rot, float *scale);
+    PoseChar(int kind, int mode, Vec3 *__restrict pos, Vec3 *rot, float *scale);
     ~PoseChar() {
         if (model) {
             Object_DtorWithGXSync(model, 1);
@@ -626,16 +608,7 @@ void PoseChar::Draw() {
     }
 }
 
-#ifdef NON_MATCHING
-/* Equivalent C++ for the PC port (docs/nonmatching_c.md); 13 FPR instructions
- * off the target (docs/gave_up.md). */
-static inline void PoseVecSet(Vec3 *v, float x, float y, float z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
-PoseChar::PoseChar(int kind, int mode, Vec3 *pos, Vec3 *rot, float *scale) {
+PoseChar::PoseChar(int kind, int mode, Vec3 *__restrict pos, Vec3 *rot, float *scale) {
     char nameA[32];
     char nameB[32];
     char nameC[32];
@@ -656,16 +629,33 @@ PoseChar::PoseChar(int kind, int mode, Vec3 *pos, Vec3 *rot, float *scale) {
             s_jointB = Archive_GetRootJObj(s_propB);
         }
     }
-    s_propRef++;
-    this->kind = kind;
-    this->mode = mode;
-    PoseVecSet(&this->pos, pos->x, pos->y, pos->z);
-    PoseVecSet(&this->rot, rot->x, rot->y, rot->z);
-    model = 0;
-    head = 0;
-    propJointB = 0;
-    propJointA = 0;
-    frame = 0.0f;
+    {
+        /* fakematch (permuter): the independent position input and ordered Y
+         * store let CW reuse the same register for position Y and frame zero.
+         * natural: copy both vectors and initialize the frame to zero. */
+        float py, zero, px, rz, ry, rx, pz;
+        px = pos->x;
+        ++s_propRef;
+        py = pos->y;
+        pz = pos->z;
+        this->kind = kind;
+        rx = rot->x;
+        this->mode = mode;
+        ry = rot->y;
+        this->pos.x = px;
+        rz = rot->z;
+        *(volatile float *)&this->pos.y = py;
+        zero = lbl_806D7A88;
+        this->pos.z = pz;
+        this->rot.x = rx;
+        this->rot.y = ry;
+        this->rot.z = rz;
+        model = 0;
+        head = 0;
+        propJointB = 0;
+        propJointA = 0;
+        frame = zero;
+    }
     if (this->kind < 0 || this->kind >= 13) {
         return;
     }
@@ -707,291 +697,6 @@ PoseChar::PoseChar(int kind, int mode, Vec3 *pos, Vec3 *rot, float *scale) {
         HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), 0x10);
     }
 }
-#else
-extern "C" asm void __ct__8PoseCharFiiP4Vec3P4Vec3Pf(void) { /* 0x80143450 size:0x430 */
-    nofralloc
-    stwu r1, -0xc0(r1)
-    mflr r0
-    stw r0, 0xc4(r1)
-    stfd f31, 0xb0(r1)
-    psq_st f31, 0xb8(r1), 0, 0
-    stmw r24, 0x90(r1)
-    lwz r0, PodiumPose_bss_806D1578(r13)
-    lis r9, lbl_803608D0@ha
-    mr r29, r3
-    mr r30, r4
-    cmpwi r0, 0x0
-    mr r25, r5
-    mr r26, r6
-    mr r27, r7
-    mr r28, r8
-    addi r31, r9, lbl_803608D0@l
-    bne fn_80143450_L_80143510
-    li r0, 0x0
-    li r3, 0x5c
-    stw r0, PodiumPose_bss_806D1568(r13)
-    stw r0, PodiumPose_bss_806D156C(r13)
-    stw r0, PodiumPose_bss_806D1570(r13)
-    stw r0, PodiumPose_bss_806D1574(r13)
-    bl Alloc
-    mr. r24, r3
-    beq fn_80143450_L_801434C4
-    addi r4, r31, 0x384
-    li r5, 0x0
-    bl clNormal3D_Construct
-    fn_80143450_L_801434C4:
-    stw r24, PodiumPose_bss_806D1568(r13)
-    li r3, 0x5c
-    bl Alloc
-    mr. r24, r3
-    beq fn_80143450_L_801434E4
-    addi r4, r31, 0x394
-    li r5, 0x0
-    bl clNormal3D_Construct
-    fn_80143450_L_801434E4:
-    lwz r3, PodiumPose_bss_806D1568(r13)
-    stw r24, PodiumPose_bss_806D156C(r13)
-    cmplwi r3, 0x0
-    beq fn_80143450_L_801434FC
-    bl Archive_GetRootJObj
-    stw r3, PodiumPose_bss_806D1570(r13)
-    fn_80143450_L_801434FC:
-    lwz r3, PodiumPose_bss_806D156C(r13)
-    cmplwi r3, 0x0
-    beq fn_80143450_L_80143510
-    bl Archive_GetRootJObj
-    stw r3, PodiumPose_bss_806D1574(r13)
-    fn_80143450_L_80143510:
-    lwz r3, PodiumPose_bss_806D1578(r13)
-    li r0, 0x0
-    lfs f1, 0x0(r26)
-    addi r3, r3, 0x1
-    lfs f0, 0x4(r26)
-    stw r3, PodiumPose_bss_806D1578(r13)
-    lfs f4, 0x8(r26)
-    stw r30, 0x0(r29)
-    lfs f3, 0x0(r27)
-    stw r25, 0x4(r29)
-    lfs f2, 0x4(r27)
-    stfs f1, 0x8(r29)
-    lfs f1, 0x8(r27)
-    stfs f0, 0xc(r29)
-    lfs f0, lbl_806D7A88(r2)
-    stfs f4, 0x10(r29)
-    stfs f3, 0x14(r29)
-    stfs f2, 0x18(r29)
-    stfs f1, 0x1c(r29)
-    stw r0, 0x20(r29)
-    stw r0, 0x24(r29)
-    stw r0, 0x28(r29)
-    stw r0, 0x2c(r29)
-    stfs f0, 0x30(r29)
-    lwz r0, 0x0(r29)
-    cmpwi r0, 0x0
-    blt fn_80143450_L_80143584
-    cmpwi r0, 0xd
-    blt fn_80143450_L_8014358C
-    fn_80143450_L_80143584:
-    mr r3, r29
-    b fn_80143450_L_80143864
-    fn_80143450_L_8014358C:
-    slwi r0, r0, 2
-    addi r4, r31, 0x164
-    lfs f1, 0x0(r28)
-    li r3, 0x5c
-    lfsx f0, r4, r0
-    fmuls f31, f1, f0
-    bl Alloc
-    mr. r24, r3
-    beq fn_80143450_L_801435CC
-    lwz r0, 0x0(r29)
-    lis r4, PodiumPose_data_8048ED70@ha
-    addi r4, r4, PodiumPose_data_8048ED70@l
-    li r5, 0x0
-    slwi r0, r0, 2
-    lwzx r4, r4, r0
-    bl clNormal3D_Construct
-    fn_80143450_L_801435CC:
-    stw r24, 0x20(r29)
-    fmr f1, f31
-    fmr f2, f31
-    fmr f3, f31
-    lwz r3, 0x20(r29)
-    bl Object_SetJObjScaleXYZ
-    lfs f1, lbl_806D7A88(r2)
-    li r4, 0x0
-    lwz r3, 0x20(r29)
-    fmr f3, f1
-    lfs f2, lbl_806D7A78(r2)
-    fmr f4, f1
-    bl clNormal3D_SetScale
-    lis r3, PodiumPose_data_8048EDA4@ha
-    slwi r28, r30, 2
-    addi r30, r3, PodiumPose_data_8048EDA4@l
-    lwz r4, 0x2b4(r31)
-    lwzx r5, r30, r28
-    addi r3, r1, 0x68
-    crxor 6, 6, 6
-    bl sprintf
-    addi r3, r31, 0x2b4
-    lwzx r5, r30, r28
-    lwz r4, 0x8(r3)
-    addi r3, r1, 0x48
-    crxor 6, 6, 6
-    bl sprintf
-    addi r3, r31, 0x2b4
-    lwzx r5, r30, r28
-    lwz r4, 0x4(r3)
-    addi r3, r1, 0x28
-    crxor 6, 6, 6
-    bl sprintf
-    addi r3, r31, 0x2b4
-    lwzx r5, r30, r28
-    lwz r4, 0xc(r3)
-    addi r3, r1, 0x8
-    crxor 6, 6, 6
-    bl sprintf
-    lwz r0, 0x4(r29)
-    cmpwi r0, 0x0
-    bne fn_80143450_L_801436EC
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x68
-    bl ResolveJointByName
-    stw r3, 0x24(r29)
-    addi r3, r31, 0x2b4
-    lwz r4, 0x10(r3)
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    stw r3, 0x28(r29)
-    addi r3, r31, 0x2b4
-    lwz r4, 0x14(r3)
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    stw r3, 0x2c(r29)
-    addi r4, r1, 0x48
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x28
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x8
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    b fn_80143450_L_80143860
-    fn_80143450_L_801436EC:
-    cmpwi r0, 0x1
-    bne fn_80143450_L_8014376C
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x48
-    bl ResolveJointByName
-    stw r3, 0x24(r29)
-    addi r3, r31, 0x2b4
-    lwz r4, 0x20(r3)
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    stw r3, 0x28(r29)
-    addi r3, r31, 0x2b4
-    lwz r4, 0x24(r3)
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    stw r3, 0x2c(r29)
-    addi r4, r1, 0x68
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x28
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x8
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    b fn_80143450_L_80143860
-    fn_80143450_L_8014376C:
-    cmpwi r0, 0x2
-    bne fn_80143450_L_801437EC
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x28
-    bl ResolveJointByName
-    stw r3, 0x24(r29)
-    addi r3, r31, 0x2b4
-    lwz r4, 0x18(r3)
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    stw r3, 0x28(r29)
-    addi r3, r31, 0x2b4
-    lwz r4, 0x1c(r3)
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    stw r3, 0x2c(r29)
-    addi r4, r1, 0x68
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x48
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x8
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    b fn_80143450_L_80143860
-    fn_80143450_L_801437EC:
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x8
-    bl ResolveJointByName
-    stw r3, 0x24(r29)
-    addi r3, r31, 0x2b4
-    lwz r4, 0x28(r3)
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    stw r3, 0x28(r29)
-    addi r3, r31, 0x2b4
-    lwz r4, 0x2c(r3)
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    stw r3, 0x2c(r29)
-    addi r4, r1, 0x68
-    lwz r3, 0x20(r29)
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x48
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    lwz r3, 0x20(r29)
-    addi r4, r1, 0x28
-    bl ResolveJointByName
-    li r4, 0x10
-    bl HSD_JObjSetFlagsAll
-    fn_80143450_L_80143860:
-    mr r3, r29
-    fn_80143450_L_80143864:
-    psq_l f31, 0xb8(r1), 0, 0
-    lfd f31, 0xb0(r1)
-    lmw r24, 0x90(r1)
-    lwz r0, 0xc4(r1)
-    mtlr r0
-    addi r1, r1, 0xc0
-    blr
-}
-#endif
 
 void clCSPartsPlatform::m0C() {
     started = 1;
