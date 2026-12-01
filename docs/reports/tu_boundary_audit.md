@@ -102,6 +102,7 @@ Every TU between the first and last user of a shared private object was one TU. 
   - smallest merge for `Effect_DustBurst4_Update [sched] 98.43%`: 14 TUs `game/EffectVfx88_DustHelix_Tick.c` .. `game/EffectDustBurst4.cpp` (13 Matching)
 
 ### M8. 15 TUs 801DE848..801E5A84 (score 60.0)
+- **DONE 2026-12-01: merged into `game/clEnemyHitPosture.cpp` (Matching, 118 functions, main.dol OK). The weak-function order needs the marked fakematch `tools/reorder_text.py`; docs/notes/msl_cpp.md has the details.**
 - **note: 12 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/DriveBehavior_HandleWpType.c, game/fn_801DEAF4.c, game/fn_801DEC3C.c, game/fn_801DEC74.c, game/fn_801DEE38.cpp, game/fn_801DEEB8.cpp**
 - TUs: `game/DriveBehavior_HandleWpType.c` (Matching), `game/fn_801DEAF4.c` (Matching), `game/fn_801DEC3C.c` (Matching), `game/fn_801DEC74.c` (Matching), `game/fn_801DEE38.cpp` (Matching), `game/fn_801DEEB8.cpp` (Matching), `game/fn_801DEF94.cpp` (NonMatching), `game/fn_801E4524.c` (Matching), `game/fn_801E4544.cpp` (Matching), `game/fn_801E4824.cpp` (Matching), `game/fn_801E4AF4.cpp` (NonMatching), `game/fn_801E5454.cpp` (NonMatching), `game/fn_801E5724.cpp` (Matching), `game/fn_801E5A00.c` (Matching) ...
 - evidence: 6 shared objects {".sdata2": 5, ".rodata": 1}, e.g. `lbl_803BD228`, `lbl_806DA2D0`, `lbl_806DA2DC`, `lbl_806DA2E0`, `lbl_806DA2F0`, `lbl_806DA358`

@@ -980,7 +980,8 @@ def generate_build_ninja(
         extab_slice_dir = build_path / "extab_deps"
         extab_slice_srcs: List[str] = []
         postprocess_scripts = sorted(config.tools_dir.glob("postprocess_*.py")) + [
-            config.tools_dir / "reorder_extab.py"
+            config.tools_dir / "reorder_extab.py",
+            config.tools_dir / "reorder_text.py",
         ]
 
         if config.precompiled_headers:
@@ -1240,6 +1241,7 @@ def generate_build_ninja(
             implicit=[
                 config.tools_dir / "extab_user_renames.json",
                 config.tools_dir / "extab_order.json",
+                config.tools_dir / "text_order.json",
                 extab_slices_script,
             ],
         )

@@ -93,37 +93,42 @@ as a reference and for local experiments only.
   many template functions use a long repeat (`b"\x02\x55" * 40`).
 - The MSL headers are not UTF-8; `fetch_msl.py` replaces the few non-ASCII
   comment bytes so sjiswrap accepts them.
-- Open: in the target every weak function (deque members, the SteerPtr
-  destructors, then the cdeque<const void*> members) sits after all normal
-  functions of the TU; our compiles emit in-class inline functions right after
-  the first function that needs them out of line.  The lever for that order
-  is not known yet, so `game/fn_801DEF94.cpp` cannot flip.
-  Partial lever (game/RankPanel_80144430.cpp, 2026-12-01): a non-inline
-  template member defined outside the class is instantiated at the end of
-  the TU, after every normal function; an explicit instantiation of the
-  class right after those definitions also makes them inlinable into
-  earlier functions (fakematch there). See docs/notes/rtti_classes.md,
-  "nsMenuUtil::clMenuNode and clSpriteNode".
-  2026-12-01, after fn_801E1870 matched (all 98 functions of the unit are at
-  100 %): the order is a TU-boundary question first. `docs/reports/tu_boundary_audit.md`
-  M8 puts 0x801DE848..0x801E5A84 (15 of our units, ending at
-  `__sinit_fn_801E5A18_cpp`) in one original TU. Read that way the target is:
-  every normal function in source order up to fn_801E2B88, then every weak
-  function in order of first use (deque<DriveStep> members used by the drive
-  behaviour at 0x801DEAF4.., the eleven SteerPtr destructors used by
-  SteeringMgr_Init, the cdeque members, then 0x801E4524..0x801E5A00), then the
-  static initializer. Our object for this unit differs in three ways: the
-  manager constructor and fn_801DF774 are defined at the end of the file
-  instead of at their addresses; the `DriveQueueUser` stand-in adds four
-  functions the target does not have; and the in-class SteerPtr destructors
-  are emitted right after the constructor. A probe with GC/2.6 (templates
-  with in-class and out-of-class members, every `-inline` setting) confirms
-  the partial lever: only members defined outside the class body go to the
-  end of the TU, in instantiation order; in-class ones follow their first
-  user under every setting except that `-inline deferred` reverses the
-  normal functions. So the flip needs the M8 merge with the deque users in
-  their real place and SteerPtr's destructor defined outside the class (or
-  the real MSL smart pointer it stands for).
+- Resolved 2026-12-01 (game/clEnemyHitPosture.cpp, the M8 merge of the 15
+  units 0x801DE848..0x801E5A84; Matching, 118 functions): in the target
+  every weak function (deque<DriveStep> members, the eleven SteerPtr
+  destructors, the cdeque members) sits after all normal functions of the
+  TU, grouped in an order that is not the order the original compiler
+  generated them in. The target's own extab proves it: the SteerPtr
+  destructors' extab entries follow SteeringMgr_Init's (generated right
+  after their first user, as ours are), while their code follows the deque
+  members. So no source arrangement reproduces the .text order, and MWCC
+  2.6 has no per-member explicit instantiation (`template X<T>::~X();` is
+  "illegal explicit template instantiation"; a class instantiation puts
+  every member in the first pass). The unit therefore uses a marked
+  fakematch post-process, `tools/reorder_text.py`: it moves whole functions
+  of the compiled object into the order declared in `tools/text_order.json`
+  (bytes of every function untouched; relocations, symbol values and
+  unrelocated cross-function branches remapped). It runs from
+  `tools/postprocess_extab_user.py` before `reorder_extab.py`.
+  Other things this unit needed:
+  - `SteerPtr` (a stand-in for MSL `auto_ptr`) with an in-class `throw()`
+    destructor; an out-of-class one makes the manager destructor 0x2D0
+    instead of 0x2CC.
+  - The fifteen tuning floats in .sbss are `extern const float x = <sdata2
+    value>;` (dynamic initialisation in `__sinit`). As plain `float` the
+    scheduler keeps their loads below byte stores (they may alias), and four
+    functions differ by a swapped load.
+  - std RTTI records, their base lists and name strings live in another TU:
+    `"extern:"` renames (`lbl_806CED60/68/70`, `lbl_803F56D0/DC`,
+    `lbl_802E9898..98D0`), plus `"#preserve_comment"` because globalising
+    them reorders the ELF symbols (without it MWLD read the wrong alignment
+    from `.comment` and the linked extabindex gained 4 bytes).
+  - Weak copies that only their own extabindex entry references
+    (`cdeque<const void *>::~cdeque`, `swap`, `_MSLstring::~_MSLstring`) are
+    dead-stripped by MWLD; list them last in `tools/extab_order.json`.
+  - The rename table, extab order and text order were generated from the
+    compiled object and the DOL (by position per section, sdata2 literals by
+    value); the script is kept in docs/wip/clEnemyHitPosture/genmap.py.
 
 ### Card flow keyboard storage and linker attributes
 

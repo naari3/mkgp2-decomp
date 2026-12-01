@@ -8360,7 +8360,7 @@ game/fn_801DAB20.cpp:
 	.sdata      start:0x806CFEE8 end:0x806CFEF0
 
 game/autodata/sdata_806CFEF0.c:
-	.sdata      start:0x806CFEF0 end:0x806CFFA0
+	.sdata      start:0x806CFEF0 end:0x806CFF20
 
 game/autodata/data_8049BC30.c:
 	.data       start:0x8049BC30 end:0x8049D030
@@ -8591,9 +8591,6 @@ game/AI_CalcLapSpeedBonus.c:
 game/autodata/rodata_803BD08C.c:
 	.rodata     start:0x803BD08C end:0x803BD0EC
 
-game/autodata/rodata_803BD0F0.c:
-	.rodata     start:0x803BD0F0 end:0x803BD228
-
 game/fn_801DD8E4.c:
 	.text       start:0x801DD8E4 end:0x801DD934
 
@@ -8638,7 +8635,7 @@ game/AI_GetItemList.c:
 	.data       start:0x8049D030 end:0x804E21B0
 
 game/autodata/data_804E21B0.c:
-	.data       start:0x804E21B0 end:0x804E4850
+	.data       start:0x804E21B0 end:0x804E4828
 
 game/fn_801DE6E8.c:
 	extab       start:0x800159C8 end:0x800159D0
@@ -8663,86 +8660,21 @@ game/fn_801DE810.c:
 	extabindex  start:0x800284A8 end:0x800284B4
 	.text       start:0x801DE810 end:0x801DE848
 
-game/DriveBehavior_HandleWpType.c:
-	extab       start:0x800159F8 end:0x80015A00
-	extabindex  start:0x800284B4 end:0x800284C0
-	.text       start:0x801DE848 end:0x801DEAF4
-	.data       start:0x804E4850 end:0x804E4878
-
-game/autodata/data_804E4878.c:
-	.data       start:0x804E4878 end:0x804E4A78
-
-game/fn_801DEAF4.c:
-	extab       start:0x80015A00 end:0x80015A08
-	extabindex  start:0x800284C0 end:0x800284CC
-	.text       start:0x801DEAF4 end:0x801DEC3C
-
-game/fn_801DEC3C.c:
-	.text       start:0x801DEC3C end:0x801DEC74
-
-game/fn_801DEC74.c:
-	extab       start:0x80015A08 end:0x80015A10
-	extabindex  start:0x800284CC end:0x800284D8
-	.text       start:0x801DEC74 end:0x801DEE38
-
-game/fn_801DEE38.cpp:
-	extab       start:0x80015A10 end:0x80015A18
-	extabindex  start:0x800284D8 end:0x800284E4
-	.text       start:0x801DEE38 end:0x801DEEB8
-
-game/fn_801DEEB8.cpp:
-	extab       start:0x80015A18 end:0x80015A34
-	extabindex  start:0x800284E4 end:0x800284F0
-	.text       start:0x801DEEB8 end:0x801DEF94
-
-game/fn_801DEF94.cpp:
-	extab       start:0x80015A34 end:0x800162A8
-	extabindex  start:0x800284F0 end:0x80028784
-	.text       start:0x801DEF94 end:0x801E4524
-
-game/fn_801E4524.c:
-	extab       start:0x800162A8 end:0x800162B0
-	extabindex  start:0x80028784 end:0x80028790
-	.text       start:0x801E4524 end:0x801E4544
-
-game/fn_801E4544.cpp:
-	extab       start:0x800162B0 end:0x80016324
-	extabindex  start:0x80028790 end:0x8002879C
-	.text       start:0x801E4544 end:0x801E4824
-	.rodata     start:0x803BD228 end:0x803BD260
-
-game/autodata/rodata_803BD260.c:
-	.rodata     start:0x803BD260 end:0x803BD31C
-
-game/fn_801E4824.cpp:
-	extab       start:0x80016324 end:0x8001632C
-	extabindex  start:0x8002879C end:0x800287A8
-	.text       start:0x801E4824 end:0x801E4AF4
-
-game/fn_801E4AF4.cpp:
-	extab       start:0x8001632C end:0x800163A0
-	extabindex  start:0x800287A8 end:0x800287B4
-	.text       start:0x801E4AF4 end:0x801E5454
-
-game/fn_801E5454.cpp:
-	extab       start:0x800163A0 end:0x80016414
-	extabindex  start:0x800287B4 end:0x800287C0
-	.text       start:0x801E5454 end:0x801E5724
-
-game/fn_801E5724.cpp:
-	extab       start:0x80016414 end:0x80016488
-	extabindex  start:0x800287C0 end:0x800287CC
-	.text       start:0x801E5724 end:0x801E5A00
-
-game/fn_801E5A00.c:
-	extab       start:0x80016488 end:0x80016490
-	extabindex  start:0x800287CC end:0x800287D8
-	.text       start:0x801E5A00 end:0x801E5A18
-
-game/fn_801E5A18.cpp:
-	.text       start:0x801E5A18 end:0x801E5A84
+game/clEnemyHitPosture.cpp:
+	extab       start:0x800159F8 end:0x80016490
+	extabindex  start:0x800284B4 end:0x800287D8
+	.text       start:0x801DE848 end:0x801E5A84
 	.ctors      start:0x802E8920 end:0x802E8924
-	.sbss       start:0x806D18C8 end:0x806D1904
+	.rodata     start:0x803BD0F0 end:0x803BD31C
+	.data       start:0x804E4828 end:0x804E4A28
+	.sdata      start:0x806CFF20 end:0x806CFF90
+	.sbss       start:0x806D18C8 end:0x806D1910
+
+game/autodata/sdata_806CFF90.c:
+	.sdata      start:0x806CFF90 end:0x806CFFA0
+
+game/autodata/data_804E4A28.c:
+	.data       start:0x804E4A28 end:0x804E4A78
 
 game/fn_801E5A84.c:
 	extab       start:0x80016490 end:0x80016498
