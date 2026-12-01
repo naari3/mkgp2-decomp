@@ -626,6 +626,29 @@ string pairs and the two records) from the autodata file. The eleven
 land in front of them in `.rodata`, as in the target. Matched on the first
 build.
 
+### Tried and left: clFlowChara, clTestMode (2026-12-01)
+
+- **clFlowChara** (`game/clFlowChara.cpp`): the data side works. With
+  `-RTTI on -rostr -inline deferred`, the definitions in reverse order,
+  the joint name back as a literal in `CharaSelect_SetupCharacterDisplay`
+  and `~ResCtrl() {}` inline (the class destructor must not call it, the
+  constructor's cleanup still names the weak copy), the names, base list,
+  table, jump table and records all land where the target has them, and
+  `Draw` and the constructor match. `Update` and the destructor still read
+  the object through their old views (`CharaView`, `DtorView`) and do not:
+  `CharaView *self = (CharaView *)this;` moves one `mr r31,r3` below the
+  first load (`Update`) and changes the destructor's registers; using the
+  cast through a macro instead (`#define self ((CharaView *)this)`) is
+  worse. The fix is probably one real member layout instead of the five
+  views (`CharaView`, `CharaDrawView`, `DtorView`, `CharaDisplay`,
+  `ConfirmView`, plus `FrameSelection`). Attempt:
+  `docs/wip/classes/clFlowChara.patch` (also needs the `.sdata`
+  0x806CFDC0..0x806CFDD0 carve, flags and renames described here).
+- **clTestMode** (`game/CardCreate_Page.cpp`, 11k lines, mostly C): the
+  unit owns no `.rodata`; its strings, the name "clTestMode" among them,
+  sit in `autodata/rodata_8030E588.c`. The compiler can only place the
+  names once the unit owns that whole string pool. Not a class job yet.
+
 ### Handover, 2026-12-01 10:10Z (149 hand-written vtables left)
 
 State: `python3 -I tools/restoration.py` says 267 of 416 vtables come from the
