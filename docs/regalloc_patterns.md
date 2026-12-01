@@ -3755,3 +3755,61 @@ vectors became objects of a class with a destructor. What was learned:
    register) keeps it in place. Marked fakematch.
 6. `x += k` / `x *= k` on a member decide which of the two loads gets the
    lower register, as in section 113.
+
+## 116. The two parameters in r31 / r30 and the long-lived locals below them: the colouring order is pass order, and coalesced nodes still count (KartItem_OnKartHit, asm -> C, 96.53 -> 100, GC/2.6, 12-01)
+
+Target: `victim` r31, `self` r30, then the root-matrix pointer r29 and four
+flag bytes r28..r25, with two more locals sharing r26 / r25. The draft gave
+the parameters r26 / r27 and everything else shifted; no declaration order
+changes that. `tools/mwtrace_passes.py` shows why.
+
+**How the order is made** (Coloring.c, `simplifygraph` / `colorgraph`). A
+pass walks the virtual registers upwards and pushes every node whose degree
+is below the number of free machine registers (29 for GPRs); the rest wait
+for the next pass. Colouring pops the stack, so the nodes of the LAST pass
+are coloured first, highest number first, and each takes the lowest free
+volatile register or else the next callee-saved one (r31 downwards). A
+parameter has the lowest number, so inside one pass it is coloured last.
+It is coloured first only when it sits in a later pass than the other
+long-lived values.
+
+**What puts it there.** The degree is the neighbour count minus the pushed
+neighbours. It includes the 12 volatile machine registers (a value that lives
+across a call) and it also includes neighbours that were coalesced away:
+those are never pushed, so they are never subtracted. In this function the
+second pass starts with `self` at 12 + 8 not yet pushed + N coalesced; with
+N = 8 it is 28 and `self` is pushed at once (coloured last, r25), with N = 9
+it is 29, `self` and `victim` wait for a third pass and get r30 / r31.
+
+**Where the ninth coalesced neighbour came from.** A named local is never
+coalesced with a machine register (trace: `COALESCE ... named`), a compiler
+temporary is. The singleton test written with a named local,
+`if ((rank = lbl) == 0) rank = 0;`, keeps a node for `rank`; written with the
+repo's macro, `rank = SINGLETON_INSTANCE(lbl);`, the value sits in a temporary
+that is coalesced into r3. Same instructions, one more coalesced neighbour for
+everything live at that point. Seven more come from the flag tests: each
+`Flags_Test()` inline leaves a `mr result, zero` that is coalesced.
+
+Other rules used on the way:
+
+1. **`li rX,0` reused as the zero of a 64-bit mask test** (`and r0,r0,r28`):
+   `isCSEop` (ValueNumbering.c) accepts a `li` only when its destination is a
+   front-end or backend temporary, so the flag must be the local of an inline
+   (`Flags_Test`), not a named local of the function. `fresh = 0` on a named
+   local is not reused, which is what the target shows for that one. Value
+   numbering follows the dominator tree, so the reuse crosses blocks.
+2. **Locals of several expansions of one inline:** the earlier call gets the
+   HIGHER register. Four calls of the same inline give r28, r27, r26, r25 in
+   call order; mixing two inlines (one nested in another) splits them into two
+   groups.
+3. **`lwz r12,0(r3); lwz r12,8(r12); mtctr` is a C++ virtual call.** A C call
+   through a hand-written vtable struct loads the vtable into a scratch
+   register (`lwz r6,0(r3); lwz r12,8(r6)`). Declare a class with the virtual
+   at the right slot (first virtual = +8) in a `#pragma cplusplus on` region
+   and call through it; no vtable is emitted as long as none is defined.
+4. **`d[i] = p.x - m[12+i]` with the three loads of `p` numbered below the
+   three results** (results in f3, f4, f2 and the loads above them): the
+   subtraction is an inline taking the coordinates as float parameters
+   (`Sub3(d, p->x, p->y, p->z, m)`), the same inline
+   KartItem_ApplyImpactImpulseAndRumble uses. Written in place, each load is
+   numbered next to its own result and is coloured between them.

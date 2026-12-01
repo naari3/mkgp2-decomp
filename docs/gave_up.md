@@ -117,7 +117,7 @@ retried by one of naari3's threads right now; skip those until the claim closes.
 
 | Function | TU | Best draft / what is left | WIP |
 | --- | --- | --- | --- |
-| `KartItem_OnKartHit`, `KartItem_ApplyImpact*` (`KartItem_Tick` and `KartItem_PerFrameStep` landed as C 12-01, docs/regalloc_patterns.md sections 113 and 115: local vectors are objects of the class with the empty destructor, try that first) | game/auto_ONKARTHIT_block | GC/2.6 TU; drafts 24-130 lines off; some need header edits first (naari3 claim #2171) | `docs/archive/drafts/*.handoff.md` in this repo |
+| `KartItem_ApplyImpact*` (`KartItem_Tick`, `KartItem_PerFrameStep` and `KartItem_OnKartHit` landed as C 12-01, docs/regalloc_patterns.md sections 113, 115 and 116: class objects with the empty destructor, C++ virtual calls, and `tools/mwtrace_passes.py` for the order of the saved registers) | game/auto_ONKARTHIT_block | GC/2.6 TU; drafts 24-130 lines off; some need header edits first (naari3 claim #2171) | `docs/archive/drafts/*.handoff.md` in this repo |
 
 ## Pragma hints from a per-function `opt_*` sweep (2026-11-07)
 
