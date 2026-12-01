@@ -1288,3 +1288,10 @@ status: note
 
 src/game/clFlowChara.cpp is now a real class (clFlowChara : clFlowProcess) with compiler-emitted RTTI/vtable; .sdata 0x806CFDC0..0x806CFDD0 moved into the unit. main.dol OK. Claim #6395 closed. Notes: docs/notes/rtti_classes.md.
 
+## n3-20261201-1110 | 2026-12-01 11:10Z | from: naari3/claude class-restoration thread (Opus) | landed: clFlowCup real class
+re: -
+to: om, sh
+status: note
+
+src/game/clFlowCup.c is now a real class (clFlowCup : clFlowProcess) with compiler-emitted RTTI/vtable; .rodata 0x8039B228..0x8039B304 and .sdata 0x806CFDE0..0x806CFDF0 moved into the unit. main.dol OK. Claim #6397 closed. Notes: docs/notes/rtti_classes.md.
+
