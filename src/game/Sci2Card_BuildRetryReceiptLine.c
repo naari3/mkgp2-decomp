@@ -1403,836 +1403,162 @@ extern unsigned int g_playerData_p6[];
 extern unsigned int lbl_80598A60_p6[];
 extern unsigned int lbl_805AC55C_p6[];
 extern unsigned int lbl_805D275C_p6[];
-#ifndef NON_MATCHING /* C version: end of this file */
-void card_read_state_machine(void);
-
-#pragma section R".extab_user"
-
-__declspec(section ".extab_user") static const unsigned char extab_card_read_state_machine_p6[8] = {
-0x90, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+#pragma push
+#pragma cplusplus on
+#pragma exceptions on
+#pragma use_lmw_stmw on
+#pragma inline_max_size(10000)
+extern "C" {
+extern unsigned char lbl_806D1224;
+extern struct CardPlayerSnapshot_p14 SetCourseParams_bss_805D275C;
+extern void Sci2Card_GetResponsePayload(void *card, void *payload);
+extern unsigned char fn_801D4FF4(void *player, const void *raw, unsigned char publish);
+extern void PlayerData_ResetForFlow(void);
+extern int lbl_806D1214_p15;
+/* The player data as this function's copies show it
+ * (docs/regalloc_patterns.md sections 122 and 128):
+ * - words 0/4/8 and 0x18C/0x190/0x194 are 12-byte structs: they are moved as
+ *   blocks (destination address first, source read through a freshly made
+ *   &g_playerData), every other scalar is its own statement of the implicit
+ *   operator=;
+ * - the conditions read the same typed object so that they reuse the bytes
+ *   the copy loaded;
+ * - the cast on the snapshot destination keeps it in a pointer temporary.
+ * The base classes only exist so that the first copy can be written in
+ * pieces (see the fakematch note in the function). */
+#pragma pack(push, 4)
+struct CardReadT3_p23 { unsigned int a, b, c; };
+struct CardReadHead_p23 { CardReadT3_p23 t; };
+struct CardReadRest_p23 {
+    unsigned char byte00C_p14;
+    unsigned char byte00D_p14;
+    unsigned short half00E_p14;
+    unsigned short half010_p14;
+    unsigned int word014_p14;
+    unsigned char byte018_p14;
+    unsigned char byte019_p14;
+    unsigned char byte01A_p14;
+    unsigned int word01C_p14, word020_p14, word024_p14, word028_p14, word02C_p14;
+    unsigned int word030_p14, word034_p14, word038_p14, word03C_p14;
+    unsigned int word040_p14, word044_p14, word048_p14, word04C_p14, word050_p14;
+    unsigned int word054_p14, word058_p14, word05C_p14, word060_p14, word064_p14;
 };
-
-#pragma section R".extabindex_user"
-
-__declspec(section ".extabindex_user") static const struct { void *fn_p6; unsigned int fn_size_p6; void *extab_p6; } extabindex_card_read_state_machine_p6 = {
-(void *)&card_read_state_machine, 0x00000C60, (void *)extab_card_read_state_machine_p6
+struct CardReadH8_p23 { unsigned int v[8]; };
+struct CardReadRec_p23 {
+    unsigned int rec[16];
 };
-asm void card_read_state_machine(void) {
-nofralloc
-stwu r1, -0x140(r1)
-mflr r0
-stw r0, 0x144(r1)
-stmw r14, 0xf8(r1)
-bl ServiceLatch_CheckTriggered_p6
-clrlwi. r0, r3, 24
-bne card_read_state_machine_L_800976EC
-li r0, 0x1
-li r3, 0x1
-stw r0, lbl_806D1210_p6(r13)
-b card_read_state_machine_L_8009830C
-card_read_state_machine_L_800976EC:
-lwz r0, lbl_806D1210_p6(r13)
-cmpwi r0, 0x0
-beq card_read_state_machine_L_80097700
-li r3, 0x1
-b card_read_state_machine_L_8009830C
-card_read_state_machine_L_80097700:
-bl Sci2Card_Singleton_Get_p6
-lbz r0, lbl_806D121C_p6(r13)
-mr r14, r3
-cmplwi r0, 0x0
-bne card_read_state_machine_L_8009772C
-li r4, 0x1
-li r5, 0x0
-bl Sci2Card_SendCmdOptions_p6
-stb r3, lbl_806D121C_p6(r13)
-li r3, 0x0
-b card_read_state_machine_L_8009830C
-card_read_state_machine_L_8009772C:
-bl Sci2Card_IsIdleOrExhausted_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_80098308
-mr r3, r14
-bl Sci2Card_IsStatusOkNonTerm_p6
-clrlwi. r0, r3, 24
-bne card_read_state_machine_L_80097864
-bl Sci2Card_Singleton_Get_p6
-li r0, 0x0
-mr r14, r3
-stw r0, lbl_806D1210_p6(r13)
-bl Sci2Card_IsStatus3Five_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_80097774
-li r0, 0x2
-stw r0, lbl_806D1210_p6(r13)
-card_read_state_machine_L_80097774:
-mr r3, r14
-bl Sci2Card_IsRetryExhausted_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_80097790
-li r0, 0x65
-stw r0, lbl_806D1210_p6(r13)
-card_read_state_machine_L_80097790:
-mr r3, r14
-bl Sci2Card_IsStatus2Two_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_800977AC
-li r0, 0x66
-stw r0, lbl_806D1210_p6(r13)
-card_read_state_machine_L_800977AC:
-mr r3, r14
-bl Sci2Card_IsStatus2One_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_800977C8
-li r0, 0x67
-stw r0, lbl_806D1210_p6(r13)
-card_read_state_machine_L_800977C8:
-mr r3, r14
-bl Sci2Card_IsStatus2Three_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_800977E4
-li r0, 0x68
-stw r0, lbl_806D1210_p6(r13)
-card_read_state_machine_L_800977E4:
-mr r3, r14
-bl Sci2Card_IsStatus2Five_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_80097800
-li r0, 0x69
-stw r0, lbl_806D1210_p6(r13)
-card_read_state_machine_L_80097800:
-mr r3, r14
-bl Sci2Card_IsStatus2A_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_8009781C
-li r0, 0x6a
-stw r0, lbl_806D1210_p6(r13)
-card_read_state_machine_L_8009781C:
-lwz r0, lbl_806D1210_p6(r13)
-cmpwi r0, 0x0
-bne card_read_state_machine_L_8009785C
-mr r3, r14
-addi r4, r1, 0x8
-addi r5, r1, 0x9
-addi r6, r1, 0xa
-bl Sci2Card_GetResponseStatus_p6
-lbz r0, 0xa(r1)
-cmplwi r0, 0x32
-bne card_read_state_machine_L_80097854
-li r0, 0x64
-stw r0, lbl_806D1210_p6(r13)
-b card_read_state_machine_L_8009785C
-card_read_state_machine_L_80097854:
-li r0, 0x1
-stw r0, lbl_806D1210_p6(r13)
-card_read_state_machine_L_8009785C:
-li r3, 0x1
-b card_read_state_machine_L_8009830C
-card_read_state_machine_L_80097864:
-mr r3, r14
-bl Sci2Card_IsStatusOkNonTerm_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_800982F8
-li r0, 0x1
-lis r3, lbl_805AC55C_p6@ha
-stb r0, lbl_806D1224_p6(r13)
-addi r3, r3, lbl_805AC55C_p6@l
-li r4, 0x0
-li r5, 0x45
-bl memset_p6
-lis r4, lbl_805AC55C_p6@ha
-mr r3, r14
-addi r4, r4, lbl_805AC55C_p6@l
-bl Sci2Card_GetResponsePayload_p6
-lis r3, g_playerData_p6@ha
-lis r4, lbl_805AC55C_p6@ha
-addi r3, r3, g_playerData_p6@l
-li r5, 0x1
-addi r4, r4, lbl_805AC55C_p6@l
-bl fn_801D4FF4_p6
-clrlwi r0, r3, 24
-cmplwi r0, 0x1
-bne card_read_state_machine_L_800982D8
-lis r3, g_playerData_p6@ha
-lis r4, lbl_805D275C_p6@ha
-addi r15, r3, g_playerData_p6@l
-lwz r30, 0x58(r15)
-addi r6, r4, lbl_805D275C_p6@l
-lwz r0, 0x50(r15)
-stw r30, 0xd8(r1)
-lwz r30, 0x5c(r15)
-stw r0, 0x50(r6)
-lwz r0, 0xd8(r1)
-stw r30, 0x14(r1)
-lwz r30, 0x60(r15)
-stw r0, 0x58(r6)
-lwz r0, 0x14(r1)
-stw r30, 0x18(r1)
-lwz r30, 0x64(r15)
-stw r0, 0x5c(r6)
-lwz r0, 0x18(r1)
-lwz r29, 0x0(r15)
-lwz r28, 0x4(r15)
-lwz r27, 0x8(r15)
-lbz r26, 0xc(r15)
-lbz r25, 0xd(r15)
-lhz r24, 0xe(r15)
-lhz r23, 0x10(r15)
-lwz r22, 0x14(r15)
-lbz r21, 0x18(r15)
-lbz r20, 0x19(r15)
-lbz r19, 0x1a(r15)
-lwz r18, 0x1c(r15)
-lwz r17, 0x20(r15)
-lwz r16, 0x24(r15)
-lwz r14, 0x28(r15)
-lwz r12, 0x2c(r15)
-lwz r11, 0x30(r15)
-lwz r10, 0x34(r15)
-lwz r9, 0x38(r15)
-lwz r8, 0x3c(r15)
-lwz r7, 0x40(r15)
-lwz r5, 0x44(r15)
-lwz r4, 0x48(r15)
-lwz r3, 0x4c(r15)
-lwz r31, 0x54(r15)
-stw r0, 0x60(r6)
-mr r0, r30
-stw r30, 0x1c(r1)
-stw r29, 0x0(r6)
-stw r28, 0x4(r6)
-stw r27, 0x8(r6)
-stb r26, 0xc(r6)
-stb r25, 0xd(r6)
-sth r24, 0xe(r6)
-sth r23, 0x10(r6)
-stw r22, 0x14(r6)
-stb r21, 0x18(r6)
-stb r20, 0x19(r6)
-stb r19, 0x1a(r6)
-stw r18, 0x1c(r6)
-stw r17, 0x20(r6)
-stw r16, 0x24(r6)
-stw r14, 0x28(r6)
-stw r12, 0x2c(r6)
-stw r11, 0x30(r6)
-stw r10, 0x34(r6)
-stw r9, 0x38(r6)
-stw r8, 0x3c(r6)
-stw r7, 0x40(r6)
-stw r5, 0x44(r6)
-stw r4, 0x48(r6)
-stw r3, 0x4c(r6)
-stw r31, 0x54(r6)
-stw r0, 0x64(r6)
-addi r0, r15, 0xa8
-lwz r23, 0x68(r15)
-lwz r22, 0x6c(r15)
-mr r4, r0
-stw r0, 0x10(r1)
-addi r3, r6, 0xa8
-lwz r21, 0x70(r15)
-li r5, 0x79
-lwz r20, 0x74(r15)
-lwz r19, 0x78(r15)
-lwz r18, 0x7c(r15)
-lwz r17, 0x80(r15)
-lwz r16, 0x84(r15)
-lwz r14, 0x88(r15)
-lwz r12, 0x8c(r15)
-lwz r11, 0x90(r15)
-lwz r10, 0x94(r15)
-lwz r9, 0x98(r15)
-lwz r8, 0x9c(r15)
-lwz r7, 0xa0(r15)
-lwz r0, 0xa4(r15)
-stw r23, 0x68(r6)
-stw r22, 0x6c(r6)
-stw r21, 0x70(r6)
-stw r20, 0x74(r6)
-stw r19, 0x78(r6)
-stw r18, 0x7c(r6)
-stw r17, 0x80(r6)
-stw r16, 0x84(r6)
-stw r14, 0x88(r6)
-stw r12, 0x8c(r6)
-stw r11, 0x90(r6)
-stw r10, 0x94(r6)
-stw r9, 0x98(r6)
-stw r8, 0x9c(r6)
-stw r7, 0xa0(r6)
-stw r0, 0xa4(r6)
-bl __copy
-lis r3, g_playerData_p6@ha
-lis r4, lbl_805D275C_p6@ha
-addi r3, r3, g_playerData_p6@l
-li r5, 0x69
-addi r0, r3, 0x121
-addi r6, r4, lbl_805D275C_p6@l
-stw r0, 0xc(r1)
-mr r4, r0
-addi r3, r6, 0x121
-bl __copy
-lis r4, g_playerData_p6@ha
-lis r3, lbl_805D275C_p6@ha
-addi r30, r4, g_playerData_p6@l
-lbz r27, 0x198(r30)
-addi r26, r3, lbl_805D275C_p6@l
-lwz r29, 0x1ce(r30)
-extsb. r0, r27
-lwz r0, 0x1c6(r30)
-stw r29, 0xdc(r1)
-lwz r29, 0x1d4(r30)
-stw r0, 0x1c6(r26)
-lwz r0, 0xdc(r1)
-stw r29, 0x20(r1)
-lbz r29, 0x1d8(r30)
-stw r0, 0x1ce(r26)
-lwz r0, 0x20(r1)
-stw r29, 0x24(r1)
-lbz r29, 0x1d9(r30)
-stw r0, 0x1d4(r26)
-lwz r0, 0x24(r1)
-stw r29, 0x28(r1)
-lbz r29, 0x1da(r30)
-stb r0, 0x1d8(r26)
-lwz r0, 0x28(r1)
-lwz r25, 0x18c(r30)
-lwz r24, 0x190(r30)
-lwz r23, 0x194(r30)
-lbz r28, 0x199(r30)
-lbz r22, 0x19a(r30)
-lbz r21, 0x19b(r30)
-lbz r20, 0x19c(r30)
-lbz r19, 0x19d(r30)
-lbz r18, 0x19e(r30)
-lbz r17, 0x19f(r30)
-lbz r16, 0x1a0(r30)
-lwz r14, 0x1a4(r30)
-lbz r12, 0x1a8(r30)
-lwz r11, 0x1ac(r30)
-lbz r10, 0x1b0(r30)
-lbz r9, 0x1b1(r30)
-lwz r8, 0x1b4(r30)
-lbz r7, 0x1b8(r30)
-lbz r6, 0x1b9(r30)
-lwz r5, 0x1ba(r30)
-lwz r4, 0x1be(r30)
-lwz r3, 0x1c2(r30)
-lwz r31, 0x1ca(r30)
-stb r0, 0x1d9(r26)
-mr r0, r29
-stw r29, 0x2c(r1)
-stw r25, 0x18c(r26)
-stw r24, 0x190(r26)
-stw r23, 0x194(r26)
-stb r27, 0x198(r26)
-stb r28, 0x199(r26)
-stb r22, 0x19a(r26)
-stb r21, 0x19b(r26)
-stb r20, 0x19c(r26)
-stb r19, 0x19d(r26)
-stb r18, 0x19e(r26)
-stb r17, 0x19f(r26)
-stb r16, 0x1a0(r26)
-stw r14, 0x1a4(r26)
-stb r12, 0x1a8(r26)
-stw r11, 0x1ac(r26)
-stb r10, 0x1b0(r26)
-stb r9, 0x1b1(r26)
-stw r8, 0x1b4(r26)
-stb r7, 0x1b8(r26)
-stb r6, 0x1b9(r26)
-stw r5, 0x1ba(r26)
-stw r4, 0x1be(r26)
-stw r3, 0x1c2(r26)
-stw r31, 0x1ca(r26)
-stb r0, 0x1da(r26)
-ble card_read_state_machine_L_80097F50
-cmplwi r28, 0x0
-bne card_read_state_machine_L_80097F50
-lwz r0, 0x54(r15)
-lis r3, lbl_80598A60_p6@ha
-addi r31, r3, lbl_80598A60_p6@l
-lwz r3, 0x4c(r15)
-stw r0, 0xe0(r1)
-lwz r0, 0x58(r15)
-stw r3, 0xdc(r31)
-lwz r3, 0xe0(r1)
-stw r0, 0x30(r1)
-lwz r0, 0x5c(r15)
-stw r3, 0xe4(r31)
-lwz r3, 0x30(r1)
-stw r0, 0x34(r1)
-lwz r0, 0x60(r15)
-stw r3, 0xe8(r31)
-lwz r3, 0x34(r1)
-stw r0, 0x38(r1)
-lwz r0, 0x64(r15)
-stw r3, 0xec(r31)
-lwz r3, 0x38(r1)
-stw r0, 0x3c(r1)
-lwz r0, 0x68(r15)
-stw r3, 0xf0(r31)
-lwz r3, 0x3c(r1)
-stw r0, 0x40(r1)
-lwz r0, 0x6c(r15)
-stw r3, 0xf4(r31)
-lwz r3, 0x40(r1)
-stw r0, 0x44(r1)
-lwz r0, 0x70(r15)
-stw r3, 0xf8(r31)
-lwz r3, 0x44(r1)
-stw r0, 0x48(r1)
-lwz r0, 0x74(r15)
-stw r3, 0xfc(r31)
-lwz r3, 0x48(r1)
-stw r0, 0x4c(r1)
-lwz r0, 0x78(r15)
-stw r3, 0x100(r31)
-lwz r3, 0x4c(r1)
-stw r0, 0x50(r1)
-lwz r0, 0x7c(r15)
-stw r3, 0x104(r31)
-lwz r3, 0x50(r1)
-stw r0, 0x54(r1)
-lwz r0, 0x80(r15)
-stw r3, 0x108(r31)
-lwz r3, 0x54(r1)
-stw r0, 0x58(r1)
-lwz r0, 0x84(r15)
-stw r3, 0x10c(r31)
-lwz r3, 0x58(r1)
-stw r0, 0x5c(r1)
-lwz r0, 0x88(r15)
-stw r3, 0x110(r31)
-lwz r3, 0x5c(r1)
-stw r0, 0x60(r1)
-lwz r0, 0x8c(r15)
-stw r3, 0x114(r31)
-lwz r3, 0x60(r1)
-stw r0, 0x64(r1)
-lwz r0, 0x90(r15)
-stw r3, 0x118(r31)
-lwz r3, 0x64(r1)
-stw r0, 0x68(r1)
-lwz r0, 0x94(r15)
-stw r3, 0x11c(r31)
-lwz r3, 0x68(r1)
-stw r0, 0x6c(r1)
-lwz r0, 0x98(r15)
-stw r3, 0x120(r31)
-lwz r3, 0x6c(r1)
-stw r0, 0x70(r1)
-lwz r0, 0x9c(r15)
-stw r3, 0x124(r31)
-lwz r3, 0x70(r1)
-stw r0, 0x74(r1)
-lwz r0, 0xa0(r15)
-lbz r25, 0xc(r15)
-lbz r24, 0xd(r15)
-lhz r23, 0xe(r15)
-lhz r22, 0x10(r15)
-lwz r21, 0x14(r15)
-lbz r20, 0x18(r15)
-lbz r19, 0x19(r15)
-lbz r18, 0x1a(r15)
-lwz r17, 0x1c(r15)
-lwz r16, 0x20(r15)
-lwz r14, 0x24(r15)
-lwz r12, 0x28(r15)
-lwz r11, 0x2c(r15)
-lwz r10, 0x30(r15)
-lwz r9, 0x34(r15)
-lwz r8, 0x38(r15)
-lwz r7, 0x3c(r15)
-lwz r6, 0x40(r15)
-lwz r5, 0x44(r15)
-lwz r4, 0x48(r15)
-lwz r29, 0x50(r15)
-stw r0, 0x78(r1)
-lwz r0, 0xa4(r15)
-li r15, 0x2
-stw r15, lbl_806D1214_p6(r13)
-li r15, 0x0
-lwz r28, 0x0(r30)
-stw r3, 0x128(r31)
-lwz r3, 0x74(r1)
-stb r15, lbl_806D122A_p6(r13)
-li r15, 0x1
-lwz r27, 0x4(r30)
-lwz r26, 0x8(r30)
-stw r15, lbl_806D1210_p6(r13)
-li r15, 0x0
-stw r3, 0x12c(r31)
-lwz r3, 0x78(r1)
-stb r15, lbl_806D122B_p6(r13)
-li r15, 0x1
-stb r15, 0x64(r31)
-stw r28, 0x90(r31)
-stw r27, 0x94(r31)
-stw r26, 0x98(r31)
-stb r25, 0x9c(r31)
-stb r24, 0x9d(r31)
-sth r23, 0x9e(r31)
-sth r22, 0xa0(r31)
-stw r21, 0xa4(r31)
-stb r20, 0xa8(r31)
-stb r19, 0xa9(r31)
-stb r18, 0xaa(r31)
-stw r17, 0xac(r31)
-stw r16, 0xb0(r31)
-stw r14, 0xb4(r31)
-stw r12, 0xb8(r31)
-stw r11, 0xbc(r31)
-stw r10, 0xc0(r31)
-stw r9, 0xc4(r31)
-stw r8, 0xc8(r31)
-stw r7, 0xcc(r31)
-stw r6, 0xd0(r31)
-stw r5, 0xd4(r31)
-stw r4, 0xd8(r31)
-stw r29, 0xe0(r31)
-stw r3, 0x130(r31)
-stw r0, 0x134(r31)
-lwz r4, 0x10(r1)
-addi r3, r31, 0x138
-li r5, 0x79
-bl __copy
-lwz r4, 0xc(r1)
-addi r3, r31, 0x1b1
-li r5, 0x69
-bl __copy
-lwz r15, 0x1d4(r30)
-lwz r0, 0x1ca(r30)
-stw r15, 0xe4(r1)
-lbz r15, 0x1d8(r30)
-stw r0, 0x25a(r31)
-lwz r0, 0xe4(r1)
-stw r15, 0x7c(r1)
-lbz r15, 0x1d9(r30)
-stw r0, 0x264(r31)
-lwz r0, 0x7c(r1)
-stw r15, 0x80(r1)
-lwz r16, 0x18c(r30)
-lwz r17, 0x190(r30)
-lwz r18, 0x194(r30)
-lbz r19, 0x198(r30)
-lbz r20, 0x199(r30)
-lbz r21, 0x19a(r30)
-lbz r22, 0x19b(r30)
-lbz r23, 0x19c(r30)
-lbz r24, 0x19d(r30)
-lbz r25, 0x19e(r30)
-lbz r26, 0x19f(r30)
-lbz r27, 0x1a0(r30)
-lwz r28, 0x1a4(r30)
-lbz r29, 0x1a8(r30)
-lwz r12, 0x1ac(r30)
-lbz r11, 0x1b0(r30)
-lbz r10, 0x1b1(r30)
-lwz r9, 0x1b4(r30)
-lbz r8, 0x1b8(r30)
-lbz r7, 0x1b9(r30)
-lwz r6, 0x1ba(r30)
-lwz r5, 0x1be(r30)
-lwz r4, 0x1c2(r30)
-lwz r3, 0x1c6(r30)
-lwz r14, 0x1ce(r30)
-lbz r15, 0x1da(r30)
-stb r0, 0x268(r31)
-lwz r0, 0x80(r1)
-stw r16, 0x21c(r31)
-stw r17, 0x220(r31)
-stw r18, 0x224(r31)
-stb r19, 0x228(r31)
-stb r20, 0x229(r31)
-stb r21, 0x22a(r31)
-stb r22, 0x22b(r31)
-stb r23, 0x22c(r31)
-stb r24, 0x22d(r31)
-stb r25, 0x22e(r31)
-stb r26, 0x22f(r31)
-stb r27, 0x230(r31)
-stw r28, 0x234(r31)
-stb r29, 0x238(r31)
-stw r12, 0x23c(r31)
-stb r11, 0x240(r31)
-stb r10, 0x241(r31)
-stw r9, 0x244(r31)
-stb r8, 0x248(r31)
-stb r7, 0x249(r31)
-stw r6, 0x24a(r31)
-stw r5, 0x24e(r31)
-stw r4, 0x252(r31)
-stw r3, 0x256(r31)
-stw r14, 0x25e(r31)
-stb r0, 0x269(r31)
-stb r15, 0x26a(r31)
-bl card_backup_p6
-b card_read_state_machine_L_800982F0
-card_read_state_machine_L_80097F50:
-li r3, 0x0
-li r0, 0x3
-cmplwi r28, 0x1
-stb r3, lbl_806D122A_p6(r13)
-stw r0, lbl_806D1210_p6(r13)
-stb r3, lbl_806D122B_p6(r13)
-bne card_read_state_machine_L_80097F7C
-li r0, 0x6
-stb r3, 0x198(r30)
-stw r0, lbl_806D1214_p6(r13)
-b card_read_state_machine_L_800982F0
-card_read_state_machine_L_80097F7C:
-lis r3, g_playerData_p6@ha
-lwzu r29, g_playerData_p6@l(r3)
-lwz r0, 0x54(r15)
-lis r4, lbl_80598A60_p6@ha
-lwz r28, 0x4(r3)
-addi r14, r4, lbl_80598A60_p6@l
-lwz r27, 0x8(r3)
-lwz r3, 0x4c(r15)
-stw r0, 0xe8(r1)
-lwz r0, 0x58(r15)
-stw r3, 0xdc(r14)
-lwz r3, 0xe8(r1)
-stw r0, 0x84(r1)
-lwz r0, 0x5c(r15)
-stw r3, 0xe4(r14)
-lwz r3, 0x84(r1)
-stw r0, 0x88(r1)
-lwz r0, 0x60(r15)
-stw r3, 0xe8(r14)
-lwz r3, 0x88(r1)
-stw r0, 0x8c(r1)
-lwz r0, 0x64(r15)
-stw r3, 0xec(r14)
-lwz r3, 0x8c(r1)
-stw r0, 0x90(r1)
-lwz r0, 0x68(r15)
-stw r3, 0xf0(r14)
-lwz r3, 0x90(r1)
-stw r0, 0x94(r1)
-lwz r0, 0x6c(r15)
-stw r3, 0xf4(r14)
-lwz r3, 0x94(r1)
-stw r0, 0x98(r1)
-lwz r0, 0x70(r15)
-stw r3, 0xf8(r14)
-lwz r3, 0x98(r1)
-stw r0, 0x9c(r1)
-lwz r0, 0x74(r15)
-stw r3, 0xfc(r14)
-lwz r3, 0x9c(r1)
-stw r0, 0xa0(r1)
-lwz r0, 0x78(r15)
-stw r3, 0x100(r14)
-lwz r3, 0xa0(r1)
-stw r0, 0xa4(r1)
-lwz r0, 0x7c(r15)
-stw r3, 0x104(r14)
-lwz r3, 0xa4(r1)
-stw r0, 0xa8(r1)
-lwz r0, 0x80(r15)
-stw r3, 0x108(r14)
-lwz r3, 0xa8(r1)
-stw r0, 0xac(r1)
-lwz r0, 0x84(r15)
-stw r3, 0x10c(r14)
-lwz r3, 0xac(r1)
-stw r0, 0xb0(r1)
-lwz r0, 0x88(r15)
-stw r3, 0x110(r14)
-lwz r3, 0xb0(r1)
-stw r0, 0xb4(r1)
-lwz r0, 0x8c(r15)
-stw r3, 0x114(r14)
-lwz r3, 0xb4(r1)
-stw r0, 0xb8(r1)
-lwz r0, 0x90(r15)
-stw r3, 0x118(r14)
-lwz r3, 0xb8(r1)
-stw r0, 0xbc(r1)
-lwz r0, 0x94(r15)
-stw r3, 0x11c(r14)
-lwz r3, 0xbc(r1)
-stw r0, 0xc0(r1)
-lwz r0, 0x98(r15)
-stw r3, 0x120(r14)
-lwz r3, 0xc0(r1)
-stw r0, 0xc4(r1)
-lwz r0, 0x9c(r15)
-stw r3, 0x124(r14)
-lwz r3, 0xc4(r1)
-stw r0, 0xc8(r1)
-lwz r0, 0xa0(r15)
-stw r3, 0x128(r14)
-lwz r3, 0xc8(r1)
-stw r0, 0xcc(r1)
-lbz r26, 0xc(r15)
-lbz r25, 0xd(r15)
-lhz r24, 0xe(r15)
-lhz r23, 0x10(r15)
-lwz r22, 0x14(r15)
-lbz r21, 0x18(r15)
-lbz r20, 0x19(r15)
-lbz r19, 0x1a(r15)
-lwz r18, 0x1c(r15)
-lwz r17, 0x20(r15)
-lwz r16, 0x24(r15)
-lwz r12, 0x28(r15)
-lwz r11, 0x2c(r15)
-lwz r10, 0x30(r15)
-lwz r9, 0x34(r15)
-lwz r8, 0x38(r15)
-lwz r7, 0x3c(r15)
-lwz r6, 0x40(r15)
-lwz r5, 0x44(r15)
-lwz r4, 0x48(r15)
-lwz r31, 0x50(r15)
-lwz r0, 0xa4(r15)
-li r15, 0x5
-stw r3, 0x12c(r14)
-lwz r3, 0xcc(r1)
-stw r15, lbl_806D1214_p6(r13)
-li r15, 0x1
-stb r15, 0x64(r14)
-stw r29, 0x90(r14)
-stw r28, 0x94(r14)
-stw r27, 0x98(r14)
-stb r26, 0x9c(r14)
-stb r25, 0x9d(r14)
-sth r24, 0x9e(r14)
-sth r23, 0xa0(r14)
-stw r22, 0xa4(r14)
-stb r21, 0xa8(r14)
-stb r20, 0xa9(r14)
-stb r19, 0xaa(r14)
-stw r18, 0xac(r14)
-stw r17, 0xb0(r14)
-stw r16, 0xb4(r14)
-stw r12, 0xb8(r14)
-stw r11, 0xbc(r14)
-stw r10, 0xc0(r14)
-stw r9, 0xc4(r14)
-stw r8, 0xc8(r14)
-stw r7, 0xcc(r14)
-stw r6, 0xd0(r14)
-stw r5, 0xd4(r14)
-stw r4, 0xd8(r14)
-stw r31, 0xe0(r14)
-stw r3, 0x130(r14)
-stw r0, 0x134(r14)
-lwz r4, 0x10(r1)
-addi r3, r14, 0x138
-li r5, 0x79
-bl __copy
-lwz r4, 0xc(r1)
-addi r3, r14, 0x1b1
-li r5, 0x69
-bl __copy
-lwz r29, 0x1d4(r30)
-lwz r0, 0x1ca(r30)
-stw r29, 0xec(r1)
-lbz r29, 0x1d8(r30)
-stw r0, 0x25a(r14)
-lwz r0, 0xec(r1)
-stw r29, 0xd0(r1)
-lbz r29, 0x1d9(r30)
-stw r0, 0x264(r14)
-lwz r0, 0xd0(r1)
-stw r29, 0xd4(r1)
-lwz r28, 0x18c(r30)
-lwz r27, 0x190(r30)
-lwz r26, 0x194(r30)
-lbz r25, 0x198(r30)
-lbz r24, 0x199(r30)
-lbz r23, 0x19a(r30)
-lbz r22, 0x19b(r30)
-lbz r21, 0x19c(r30)
-lbz r20, 0x19d(r30)
-lbz r19, 0x19e(r30)
-lbz r18, 0x19f(r30)
-lbz r17, 0x1a0(r30)
-lwz r16, 0x1a4(r30)
-lbz r15, 0x1a8(r30)
-lwz r12, 0x1ac(r30)
-lbz r11, 0x1b0(r30)
-lbz r10, 0x1b1(r30)
-lwz r9, 0x1b4(r30)
-lbz r8, 0x1b8(r30)
-lbz r7, 0x1b9(r30)
-lwz r6, 0x1ba(r30)
-lwz r5, 0x1be(r30)
-lwz r4, 0x1c2(r30)
-lwz r3, 0x1c6(r30)
-lwz r31, 0x1ce(r30)
-lbz r29, 0x1da(r30)
-stb r0, 0x268(r14)
-lwz r0, 0xd4(r1)
-stw r28, 0x21c(r14)
-stw r27, 0x220(r14)
-stw r26, 0x224(r14)
-stb r25, 0x228(r14)
-stb r24, 0x229(r14)
-stb r23, 0x22a(r14)
-stb r22, 0x22b(r14)
-stb r21, 0x22c(r14)
-stb r20, 0x22d(r14)
-stb r19, 0x22e(r14)
-stb r18, 0x22f(r14)
-stb r17, 0x230(r14)
-stw r16, 0x234(r14)
-stb r15, 0x238(r14)
-stw r12, 0x23c(r14)
-stb r11, 0x240(r14)
-stb r10, 0x241(r14)
-stw r9, 0x244(r14)
-stb r8, 0x248(r14)
-stb r7, 0x249(r14)
-stw r6, 0x24a(r14)
-stw r5, 0x24e(r14)
-stw r4, 0x252(r14)
-stw r3, 0x256(r14)
-stw r31, 0x25e(r14)
-stb r0, 0x269(r14)
-stb r29, 0x26a(r14)
-bl card_backup_p6
-b card_read_state_machine_L_800982F0
-card_read_state_machine_L_800982D8:
-bl PlayerData_ResetForFlow_p6
-li r3, 0x0
-li r0, 0x4
-stb r3, lbl_806D122A_p6(r13)
-stw r0, lbl_806D1210_p6(r13)
-stb r3, lbl_806D122B_p6(r13)
-card_read_state_machine_L_800982F0:
-li r3, 0x1
-b card_read_state_machine_L_8009830C
-card_read_state_machine_L_800982F8:
-mr r3, r14
-li r4, 0x1
-li r5, 0x0
-bl Sci2Card_SendCmdOptions_p6
-card_read_state_machine_L_80098308:
-li r3, 0x0
-card_read_state_machine_L_8009830C:
-lmw r14, 0xf8(r1)
-lwz r0, 0x144(r1)
-mtlr r0
-addi r1, r1, 0x140
-blr
+struct CardReadArr_p23 {
+    unsigned char unlockFlags[0x79];
+};
+struct CardReadArr2_p23 {
+    unsigned char bytes121[0x69];
+};
+struct CardReadInv_p23 {
+    CardReadT3_p23 t18C;
+    signed char byte198_p14; unsigned char byte199_p14, byte19A_p14, byte19B_p14, byte19C_p14;
+    unsigned char byte19D_p14, byte19E_p14, byte19F_p14, byte1A0_p14;
+    unsigned int word1A4_p14;
+    unsigned char byte1A8_p14;
+    unsigned int word1AC_p14;
+    unsigned char byte1B0_p14, byte1B1_p14;
+    unsigned int word1B4_p14;
+    unsigned char byte1B8_p14, byte1B9_p14;
+    struct CardPackedWords_p14 words1BA_p14;
+    unsigned int word1D4_p14;
+    unsigned char byte1D8_p14, byte1D9_p14, byte1DA_p14;
+};
+struct CardReadPlayer_p23 : CardReadHead_p23, CardReadRest_p23, CardReadRec_p23, CardReadArr_p23, CardReadArr2_p23, CardReadInv_p23 {};
+#pragma pack(pop)
+typedef char CheckCardReadPlayer_p23[sizeof(CardReadPlayer_p23) == 0x1DC ? 1 : -1];
+
+struct CardReadBackup_p23 {
+    unsigned char prefix000[0x64];
+    unsigned char captured;
+    unsigned char prefix065[0x90 - 0x65];
+    CardReadPlayer_p23 player;
+    int receiptCount;
+};
+extern CardReadPlayer_p23 g_playerData_p23;
+extern CardReadPlayer_p23 SetCourseParams_bss_805D275C_p23;
+extern CardReadBackup_p23 lbl_80598A60_p23;
+static inline void CardSM_Snapshot(void)
+{
+    lbl_80598A60_p23.captured = 1;
+    *(CardReadPlayer_p23 *)&lbl_80598A60_p23.player = g_playerData_p23;
+    card_backup_p14();
 }
-#endif
+
+unsigned char card_read_state_machine(void)
+{
+    void *card;
+
+    if (!ServiceLatch_CheckTriggered_p2()) {
+        lbl_806D1210_p2 = 1;
+        return 1;
+    }
+    if (lbl_806D1210_p2 != 0) {
+        return 1;
+    }
+    card = Sci2Card_Singleton_Get_p2();
+    if (lbl_806D121C_p2 == 0) {
+        lbl_806D121C_p2 = Sci2Card_SendCmdOptions_p5(card, 1, 0);
+        return 0;
+    }
+    if (Sci2Card_IsIdleOrExhausted_p2(card) == 1) {
+        if (!Sci2Card_IsStatusOkNonTerm_p2(card)) {
+            Sci2Card_SetFailCode_p2();
+            return 1;
+        }
+        if (Sci2Card_IsStatusOkNonTerm_p2(card) == 1) {
+            lbl_806D1224 = 1;
+            memset_p0(lbl_805AC55C_p2, 0, 0x45);
+            Sci2Card_GetResponsePayload(card, lbl_805AC55C_p2);
+            if (fn_801D4FF4(&g_playerData_p23, lbl_805AC55C_p2, 1) == 1) {
+                /* fakematch (hand): the copy is written base by base, and the 16
+                 * record words go through `rs` in two halves. `rs` has two uses, so
+                 * its address is made in a statement of its own; those three raw
+                 * instructions push the block past 100 and the code generator starts
+                 * a new block exactly at the record words, as in the target
+                 * (docs/regalloc_patterns.md 128).
+                 * natural: SetCourseParams_bss_805D275C = g_playerData; */
+                (CardReadHead_p23 &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
+                (CardReadRest_p23 &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
+                { const unsigned int *rs = g_playerData_p23.rec; *(CardReadH8_p23 *)&SetCourseParams_bss_805D275C_p23.rec[0] = *(const CardReadH8_p23 *)rs; *(CardReadH8_p23 *)&SetCourseParams_bss_805D275C_p23.rec[8] = *(const CardReadH8_p23 *)(rs + 8); }
+                (CardReadArr_p23 &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
+                (CardReadArr2_p23 &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
+                (CardReadInv_p23 &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
+                if (g_playerData_p23.byte198_p14 > 0 && g_playerData_p23.byte199_p14 == 0) {
+                    lbl_806D1214_p15 = 2;
+                    lbl_806D122A_p2 = 0;
+                    lbl_806D1210_p2 = 1;
+                    lbl_806D122B_p2 = 0;
+                    CardSM_Snapshot();
+                } else {
+                    lbl_806D122A_p2 = 0;
+                    lbl_806D1210_p2 = 3;
+                    lbl_806D122B_p2 = 0;
+                    if (g_playerData_p23.byte199_p14 == 1) {
+                        g_playerData_p23.byte198_p14 = 0;
+                        lbl_806D1214_p15 = 6;
+                    } else {
+                        lbl_806D1214_p15 = 5;
+                        CardSM_Snapshot();
+                    }
+                }
+            } else {
+                PlayerData_ResetForFlow();
+                lbl_806D122A_p2 = 0;
+                lbl_806D1210_p2 = 4;
+                lbl_806D122B_p2 = 0;
+            }
+            return 1;
+        }
+        Sci2Card_SendCmdOptions_p5(card, 1, 0);
+    }
+    return 0;
+}
+}
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
 
@@ -3113,139 +2439,3 @@ return lbl_80401018_p22[page_p22];
 #pragma exceptions reset
 
 C_REGION_END
-#ifdef NON_MATCHING
-#pragma push
-#pragma cplusplus on
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma inline_max_size(10000)
-extern "C" {
-extern unsigned char lbl_806D1224;
-extern struct CardPlayerSnapshot_p14 SetCourseParams_bss_805D275C;
-extern void Sci2Card_GetResponsePayload(void *card, void *payload);
-extern unsigned char fn_801D4FF4(void *player, const void *raw, unsigned char publish);
-extern void PlayerData_ResetForFlow(void);
-/* Draft notes (92.83%, same instruction count as the target, see
- * docs/regalloc_patterns.md section 122):
- * - the player data is one flat class copied with the implicit operator=;
- *   every scalar member is its own statement, `rec[16]` is one block move,
- *   which gives the target's two blocks in the first copy and one block of
- *   46 loads in the snapshots;
- * - the conditions read the same typed object so that they reuse the
- *   bytes the copy loaded;
- * - the cast on the snapshot destination keeps it in a pointer temporary.
- * Left: both snapshots read words 4 and 8 through the freshly made
- * &g_playerData (with word 0) in the target, here through the base shared
- * with the first copy; two register swaps in the first copy. */
-#pragma pack(push, 4)
-struct CardReadPlayer_p23 {
-    unsigned int word000_p14, word004_p14, word008_p14;
-    unsigned char byte00C_p14;
-    unsigned char byte00D_p14;
-    unsigned short half00E_p14;
-    unsigned short half010_p14;
-    unsigned int word014_p14;
-    unsigned char byte018_p14;
-    unsigned char byte019_p14;
-    unsigned char byte01A_p14;
-    unsigned int word01C_p14, word020_p14, word024_p14, word028_p14, word02C_p14;
-    unsigned int word030_p14, word034_p14, word038_p14, word03C_p14;
-    unsigned int word040_p14, word044_p14, word048_p14, word04C_p14, word050_p14;
-    unsigned int word054_p14, word058_p14, word05C_p14, word060_p14, word064_p14;
-    unsigned int rec[16];
-    unsigned char unlockFlags[0x79];
-    unsigned char bytes121[0x69];
-    unsigned int unlockIdx_p14;
-    unsigned int word190_p14, word194_p14;
-    signed char byte198_p14; unsigned char byte199_p14, byte19A_p14, byte19B_p14, byte19C_p14;
-    unsigned char byte19D_p14, byte19E_p14, byte19F_p14, byte1A0_p14;
-    unsigned int word1A4_p14;
-    unsigned char byte1A8_p14;
-    unsigned int word1AC_p14;
-    unsigned char byte1B0_p14, byte1B1_p14;
-    unsigned int word1B4_p14;
-    unsigned char byte1B8_p14, byte1B9_p14;
-    struct CardPackedWords_p14 words1BA_p14;
-    unsigned int word1D4_p14;
-    unsigned char byte1D8_p14, byte1D9_p14, byte1DA_p14;
-};
-#pragma pack(pop)
-typedef char CheckCardReadPlayer_p23[sizeof(CardReadPlayer_p23) == 0x1DC ? 1 : -1];
-
-struct CardReadBackup_p23 {
-    unsigned char prefix000[0x64];
-    unsigned char captured;
-    unsigned char prefix065[0x90 - 0x65];
-    CardReadPlayer_p23 player;
-    int receiptCount;
-};
-extern CardReadPlayer_p23 g_playerData_p23;
-extern CardReadPlayer_p23 SetCourseParams_bss_805D275C_p23;
-extern CardReadBackup_p23 lbl_80598A60_p23;
-static inline void CardSM_Snapshot(void)
-{
-    lbl_80598A60_p23.captured = 1;
-    *(CardReadPlayer_p23 *)&lbl_80598A60_p23.player = g_playerData_p23;
-    card_backup_p14();
-}
-
-unsigned char card_read_state_machine(void)
-{
-    void *card;
-
-    if (!ServiceLatch_CheckTriggered_p2()) {
-        lbl_806D1210_p2 = 1;
-        return 1;
-    }
-    if (lbl_806D1210_p2 != 0) {
-        return 1;
-    }
-    card = Sci2Card_Singleton_Get_p2();
-    if (lbl_806D121C_p2 == 0) {
-        lbl_806D121C_p2 = Sci2Card_SendCmdOptions_p5(card, 1, 0);
-        return 0;
-    }
-    if (Sci2Card_IsIdleOrExhausted_p2(card) == 1) {
-        if (!Sci2Card_IsStatusOkNonTerm_p2(card)) {
-            Sci2Card_SetFailCode_p2();
-            return 1;
-        }
-        if (Sci2Card_IsStatusOkNonTerm_p2(card) == 1) {
-            lbl_806D1224 = 1;
-            memset_p0(lbl_805AC55C_p2, 0, 0x45);
-            Sci2Card_GetResponsePayload(card, lbl_805AC55C_p2);
-            if (fn_801D4FF4(&g_playerData_p23, lbl_805AC55C_p2, 1) == 1) {
-                SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
-                if (g_playerData_p23.byte198_p14 > 0 && g_playerData_p23.byte199_p14 == 0) {
-                    lbl_806D1214_p15 = 2;
-                    lbl_806D122A_p2 = 0;
-                    lbl_806D1210_p2 = 1;
-                    lbl_806D122B_p2 = 0;
-                    CardSM_Snapshot();
-                } else {
-                    lbl_806D122A_p2 = 0;
-                    lbl_806D1210_p2 = 3;
-                    lbl_806D122B_p2 = 0;
-                    if (g_playerData_p23.byte199_p14 == 1) {
-                        g_playerData_p23.byte198_p14 = 0;
-                        lbl_806D1214_p15 = 6;
-                    } else {
-                        lbl_806D1214_p15 = 5;
-                        CardSM_Snapshot();
-                    }
-                }
-            } else {
-                PlayerData_ResetForFlow();
-                lbl_806D122A_p2 = 0;
-                lbl_806D1210_p2 = 4;
-                lbl_806D122B_p2 = 0;
-            }
-            return 1;
-        }
-        Sci2Card_SendCmdOptions_p5(card, 1, 0);
-    }
-    return 0;
-}
-}
-#pragma pop
-#endif
