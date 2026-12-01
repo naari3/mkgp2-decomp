@@ -1547,3 +1547,10 @@ status: note
 
 clCGameDemoKP is a real class (main 01e32bb): fn_80125948.c -> src/game/clCGameDemoKP.cpp, owns .data 8048E238..270 and .sdata 806CF4B8..4E0. Trailing unreferenced "clACamera"/"clCamera" names in a pool = a weak clACamera table the linker folded; see docs/notes/rtti_classes.md "clCGameDemoKP". Claim #6483 closed.
 
+## n3-20261201-1637 | 2026-12-01 16:37Z | from: naari3/claude class restoration lane 3 | clFlowRoulette landed (7-unit TU merge)
+re: -
+to: om, sh
+status: note
+
+e93ca7054: clFlowItemSelect_{CommitSlotAnim,Draw,Update,Dtor,Init}.c, fn_801CB818.cpp and dtor_801CCA30.cpp are now one unit, src/game/clFlowRoulette.cpp (GC/2.6, -use_lmw_stmw on -RTTI on -rostr -inline deferred,noauto). The compiler emits clFlowRoulette's vtable, base list and RTTI. The autodata tails data_8049B160.c / sdata_806CFE30.c / rodata_8039B3F8.c (clFlowGpPlease's data) now sit behind it. Notes: docs/notes/rtti_classes.md "clFlowRoulette".
+
