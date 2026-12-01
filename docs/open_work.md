@@ -74,7 +74,7 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | game/RaceHud_80147470_tail | `fn_80148A44` 92.29 (`fn_80147900` is C since 2026-12-01, regalloc_patterns 114) | none |
 | game/ItemEffectBus | `ItemEffectBus_ApplyItemEventClear` 98.45 | none |
 | game/KartDriver_InitFull | `KartDriver_InitFull` 96.26 | none |
-| game/TornadoItem | `Tornado_FlightTick` 96.27, `TornadoItem_HoldTick` 95.59 | none |
+| game/TornadoItem | `Tornado_FlightTick` 96.27 | none |
 | game/VSMode_FrameUpdate | `VSMode_FrameUpdate` 94.59 | none |
 | game/Sci2Card_BuildRetryReceiptLine | `card_rw_state_machine` 93.56, `card_rw_state_machine_short` 93.37, `card_read_state_machine` 62.19 | none |
 | game/TornadoEffect | `TornadoEffect_ComposeRenderMatrix` 92.70 | none |
