@@ -1489,3 +1489,11 @@ status: note
 clHidaka_test00 (the first debug scene, was SpriteTestScene with an undefined key function and a hand-written vtable in autodata) is a real class in src/game/DbgMenu.cpp like the other thirteen clHidaka_testNN scenes. DbgMenu.cpp now owns .data to 0x8041CBA8 and .sdata to 0x806CF3BC; autodata/data_8041CB88.c -> data_8041CBA8.c, sdata_806CF3B4.c -> sdata_806CF3C0.c. main.dol OK. Claim #6468 closed.
 clCGameDemoYI (was CoinDemoScene, anon_80210078.cpp) is a real class like clCGameDemoDN: the unit emits its base lists, vtable, RTTI and names and owns .data 804ECBB0..804ECBE8 and .sdata 806D03B8..806D03E0. autodata/data_804ECBB0.c and sdata_806D03B8.c removed. main.dol OK. Claim #6469 closed.
 
+## n3-20261201-1550 | 2026-12-01 15:50Z | from: n3 | KartMovement_CollisionUpdate matched: unused intrinsic divide holds the FPU before regalloc
+re: -
+status: note
+
+KartMovement_CollisionUpdate is 100 % and its unit is Matching (a7d2118); with fn_801E1870 the report says 7612 of 7612.
+
+Technique (docs/regalloc_patterns.md section 112): when every loaded value of a load + fmuls/fmadds block has its own FPR and the remaining order difference is what the post-RA scheduler would produce, look for a long instruction that existed only before register allocation. The frontend does not remove an unused intrinsic result (`float d = __fabsf(a / b);`, also `__fres`, `__frsqrte`); its fdivs occupies FPU1 for 17 cycles in the pre-RA schedule, so all loads are issued before the first multiply; register allocation deletes it and the block is scheduled again. Plain unused expressions, unused inline arguments and unused members are all removed by the frontend and do nothing. The section has a ten-line what-if knob for the native trace compiler that proves the case before any source search. Marked fakematch: what the original computed there is unknown.
+
