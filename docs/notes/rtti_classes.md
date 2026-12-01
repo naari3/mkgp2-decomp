@@ -647,6 +647,28 @@ copy). The unit takes `.sdata` 0x806CFDC0..0x806CFDD0 (the two records).
   local `DtorView *v = self;`.
 - `ui/FrameSelection_Methods.c` did not have to be merged after all.
 
+### clFlowCup (2026-12-01)
+
+`game/clFlowCup.c` (built as C++) now declares `class clFlowCup : public
+clFlowProcess` with one layout: the nine tiles at 0x20 are
+`{state, timer, frame, sprite}` rows (as `CupTile_StateChange.cpp` already
+had them), followed by the music sprite, its state and the selected track
+at 0xB0..0xC0; the old Draw/Update view had them shifted as `CupSlot` at
+0x2C, the constructor's `CupFlow` view as `int[9][4]`. The unit takes
+`.rodata` 0x8039B228..0x8039B304 (the CupSide table and the names) and
+`.sdata` 0x806CFDE0..0x806CFDF0.
+
+- **Normal mode is not enough when the constructor reads the vtable off the
+  `.data` pool base.** In the original, the constructor forms the table
+  address as `addi r0,r30,0x104` from the pool base of the TU's tables. In
+  normal mode the table is generated after the functions, so the
+  constructor loads it with its own `lis/addi` (4 bytes longer). With
+  `-inline deferred` and the definitions in reverse order (constructor,
+  destructor, Update, Draw), plus the explicit tables defined before them,
+  the table is known when the constructor is compiled, and it matched.
+  Section order alone (tables, base list, table at the end) does not tell
+  the two modes apart here: look at how the constructor stores the vtable.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clTestMode** (`game/CardCreate_Page.cpp`, 11k lines, mostly C): the
@@ -696,7 +718,6 @@ Looked at and not done:
 | clWater | `objview/fn_801954F4.c`, `fn_8019561C.c`, `fn_8019571C.c`, `fn_801957AC.cpp`, `fn_80195A7C.cpp`, `MapWaterEffect_Init.c`, `autodata/rodata_8037D61C.c` | The name strings (`lbl_8037D7D0`, `lbl_8037D7DC`) are after the rodata of `MapWaterEffect_Init.c` while the slot functions are before its text, so all six units are one TU. The constructor is C with a hand-written extab; its C++ form is known not to match, so it has to stay as it is or be solved first. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
-| clFlowCup | `clFlowCup.c` | The `.rodata` (CupSide table + names, 0x8039B228..0x8039B302) is easy to carve, but the constructor uses its own view `CupFlow` whose fields overlap `clFlowCup`'s differently (slots at 0x20 in 16-byte rows vs `CupSlot` at 0x2C; `pairs[2][4]` vs `CupPair[4]`). Needs one real layout first. |
 | clGameBattle / clGameWorld | `VSMode_FrameUpdate.c` | Patchwork file (three `_pN` parts); the constructor is C on purpose because the C++ form loads the string-pool base at the wrong place. |
 | clDNBress | `DNBress*.cpp` (10 units), `DNBressInit.c` | Same shape as clDNFlash but bigger: hand ABI view of clMapEffectParts, pointer-to-member tables, a `.ctors` initializer that squares radii, and its `.rodata`/`.sdata` sit in neighbouring units. A clDNFlash-style merge, a few hours. |
 | clCSPartsTest family + clCSSceneTest | `misc3d/fn_8016504C.cpp` .. `Scene_801670FC.cpp` (about 12 units) | One deferred TU (class tables and jump tables interleave in `.data`), all C-style views with hand-written destructor chains. Same kind of job as clCSSceneAttract. |

@@ -939,7 +939,7 @@ config.libs = [
             Object(Matching, "game/TornadoItem.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/StarItem.c", extab_padding=b""),
             Object(Matching, "game/MukadeItem.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/clFlowCup.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-lang=c++", "-use_lmw_stmw on"]),
+            Object(Matching, "game/clFlowCup.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-lang=c++", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/clFlowRound.c", extab_padding=b"\x00\x00", extra_cflags=["-lang=c++", "-use_lmw_stmw on", "-Cpp_exceptions on", "-inline deferred", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/clFlowItemSelect_CommitSlotAnim.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/clFlowItemSelect_Draw.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),

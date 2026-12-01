@@ -1646,9 +1646,18 @@
     "__ct__6CupSprFiii": "Sprite_InitWithAnim",
     "extab_clFlowCup_Dtor": "@etb_800142DC",
     "extabindex_clFlowCup_Dtor": "@eti_80027E18",
-    "__ct__7CupFlowFv": "clFlowCup_Init",
-    "__ct__8FlowBaseFv": "InitializeFrameSelection",
-    "__dt__8FlowBaseFv": "dtor_801BA14C"
+    "__ct__9clFlowCupFv": "clFlowCup_Init",
+    "__dt__9clFlowCupFv": "clFlowCup_Dtor",
+    "Update__9clFlowCupFv": "clFlowCup_Update",
+    "Draw__9clFlowCupFv": "clFlowCup_Draw",
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__dt__13clFlowProcessFv": "dtor_801BA14C",
+    "__vt__9clFlowCup": "clFlowCup_Dtor_data_8049AE5C",
+    "__RTTI__13clFlowProcess": "clFlowCup_data_806CFDE0",
+    "__RTTI__9clFlowCup": "clFlowCup_data_806CFDE8",
+    "@370": "clFlowCup_data_8049AE50",
+    "@369": "clFlowCup",
+    "@371": "lbl_8039B2F4"
   },
   "src/game/clFlowRound.c": {
     "extab_clFlowRound_Draw": "@etb_800145E4",

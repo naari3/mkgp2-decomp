@@ -8400,10 +8400,10 @@ game/clFlowChara.cpp:
 	.sdata      start:0x806CFDC0 end:0x806CFDD0
 
 game/autodata/sdata_806CFDD0.c:
-	.sdata      start:0x806CFDD0 end:0x806CFDF0
+	.sdata      start:0x806CFDD0 end:0x806CFDE0
 
 game/autodata/rodata_8039B1F8.c:
-	.rodata     start:0x8039B1F8 end:0x8039B304
+	.rodata     start:0x8039B1F8 end:0x8039B228
 
 ui/FrameSelection_Methods.c:
 	extab       start:0x80013FE0 end:0x80014018
@@ -8440,7 +8440,9 @@ game/clFlowCup.c:
 	extab       start:0x8001428C end:0x8001457C
 	extabindex  start:0x80027E00 end:0x80027E30
 	.text       start:0x801C7360 end:0x801C9288
+	.rodata     start:0x8039B228 end:0x8039B304
 	.data       start:0x8049AD58 end:0x8049AE70
+	.sdata      start:0x806CFDE0 end:0x806CFDF0
 
 game/clFlowRound.c:
 	extab       start:0x8001457C end:0x80014720
