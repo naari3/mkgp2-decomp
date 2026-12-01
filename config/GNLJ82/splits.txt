@@ -6112,14 +6112,8 @@ game/RankPanel_80144430.cpp:
 	extabindex  start:0x800251D8 end:0x80025280
 	.text       start:0x80144430 end:0x80146160
 	.rodata     start:0x80361D60 end:0x80361ED0
-	.data       start:0x8048EEE8 end:0x8048EF14
-	.sdata      start:0x806CF750 end:0x806CF760
-
-game/autodata/sdata_806CF760.c:
-	.sdata      start:0x806CF760 end:0x806CF788
-
-game/autodata/data_8048EF14.c:
-	.data       start:0x8048EF14 end:0x8048EF78
+	.data       start:0x8048EEE8 end:0x8048EF78
+	.sdata      start:0x806CF750 end:0x806CF788
 
 game/fn_80146160.c:
 	extab       start:0x8000DE5C end:0x8000DE64

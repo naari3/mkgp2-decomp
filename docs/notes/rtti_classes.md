@@ -704,6 +704,45 @@ at 0xB0..0xC0; the old Draw/Update view had them shifted as `CupSlot` at
   Section order alone (tables, base list, table at the end) does not tell
   the two modes apart here: look at how the constructor stores the vtable.
 
+### nsMenuUtil::clMenuNode and clSpriteNode (GC/2.6, 2026-12-01)
+
+`game/RankPanel_80144430.cpp` (clCSPartsTARanking) now declares the row
+classes `nsMenuUtil::clMenuNode` (sprite, delay, five tweens) and
+`clSpriteNode : clMenuNode` (resource id, layer, flip) and lets the compiler
+emit every table: the RTTI of clMenuNode, clSpriteNode, std::exception,
+std::logic_error and std::out_of_range, the two base lists, the three
+vtables, and all class-name strings. The unit takes `.data` up to 0x8048EF78
+and `.sdata` up to 0x806CF788; `autodata/data_8048EF14.c` and
+`autodata/sdata_806CF760.c` are gone. The `PrintTypeNames` fakematch that
+seeded the clCSPartsTARanking names is gone as well: the names now come
+from the compiler in target order.
+
+- **The data order said deferred, and it was.** With `-inline deferred,auto`
+  and the definitions in reverse address order, `.data`, `.rodata` and
+  `.sdata` come out in target order without help. clSpriteNode's destructor
+  (0x80145D34) inlines clMenuNode's (0x80145DB0, defined later in the
+  address order) only under deferred mode with `auto`: with `noauto` it
+  calls it, and normal mode cannot see it.
+- **Template members land after every ordinary function.** The row list and
+  the cursor holder are written as class templates (`PtrVector<T>`, a
+  stand-in for MSL `vector<T*>`, and `ScopedPtr<T>` for `auto_ptr<T>`).
+  A non-inline template member defined outside the class is instantiated
+  at the end of the TU, which is where the target has `~ScopedPtr`,
+  `~PtrVector`, `at()` and `~out_of_range` (0x80145F04..0x80146160). An
+  in-class (inline) member is instead emitted right after the first
+  function that needs it out of line (here the first constructor).
+- **But the target also inlines those destructors into ~clCSPartsTARanking,**
+  and a template member instantiated at the end cannot be inlined into an
+  earlier function. An explicit instantiation (`template struct
+  ScopedPtr<Cursor>; template struct PtrVector<clMenuNode *>;`) right after
+  the member definitions gives both, and is marked fakematch. The extab
+  order of the target (the inline copies' entries right after their first
+  user) suggests the original had them in-class; see docs/notes/msl_cpp.md,
+  "Open".
+- `std::logic_error::what` is declared non-inline so its vtable (and
+  `std::exception`'s) stays in the MSL unit; the out_of_range vtable's
+  second slot is bridged to `fn_80038E28`.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange and their base clCSPartsInerface**

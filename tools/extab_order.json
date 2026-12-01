@@ -1294,8 +1294,10 @@
     "fn_801460D0",
     "dtor_80082960",
     "dtor_8013EB50",
-    "__dt__10PtrVecBaseFv",
-    "PrintTypeNames__18clCSPartsTARankingFv"
+    "__dt__39PtrVecBase<PQ210nsMenuUtil10clMenuNode>Fv",
+    "__dt__Q23std11logic_errorFv",
+    "__dt__6ExcStrFv",
+    "dtor_80038DD4"
   ],
   "src/game/RankPanelBase_801461B0.cpp": [
     "fn_801461B0",

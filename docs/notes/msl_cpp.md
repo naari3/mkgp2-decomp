@@ -98,6 +98,12 @@ as a reference and for local experiments only.
   functions of the TU; our compiles emit in-class inline functions right after
   the first function that needs them out of line.  The lever for that order
   is not known yet, so `game/fn_801DEF94.cpp` cannot flip.
+  Partial lever (game/RankPanel_80144430.cpp, 2026-12-01): a non-inline
+  template member defined outside the class is instantiated at the end of
+  the TU, after every normal function; an explicit instantiation of the
+  class right after those definitions also makes them inlinable into
+  earlier functions (fakematch there). See docs/notes/rtti_classes.md,
+  "nsMenuUtil::clMenuNode and clSpriteNode".
 
 ## Where else to look
 

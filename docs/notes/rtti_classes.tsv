@@ -129,9 +129,9 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8048EE88	clCSPartsResultStage	clCSPartsInerface,clCSParts	clCSPartsResultStage_vtable_8048EE88	game/CSPartsResultStage.c	fn_80143F8C,fn_80143E58,fn_80143E80,fn_80143EA8,fn_80143EDC,fn_8013EB4C	0
 0x8048EEC8	clCSPartsResultTimeNum	clCSPartsInerface,clCSParts	clCSPartsResultTimeNum_vtable_8048EEC8	game/CSPartsResultTimeNum.c	fn_80144258,fn_80143E58,fn_80143E80,fn_80143EA8,fn_80143EDC,fn_8013EB4C	0
 0x8048EEF4	clCSPartsTARanking	clCSPartsInerface	clCSPartsResultRecord_vtable_8048EEF4	game/RankPanel_80144430.cpp	fn_80144AF0,fn_80144ADC,fn_801449D4,fn_80144500,fn_80144430,fn_8013EB4C	0
-0x8048EF20	nsMenuUtil::clSpriteNode	nsMenuUtil::clMenuNode	lbl_8048EF20	game/autodata/data_8048EF14.c	fn_80145D34,fn_80145DAC,fn_80145E14	0
-0x8048EF34	nsMenuUtil::clMenuNode		lbl_8048EF34	game/autodata/data_8048EF14.c	dtor_80145DB0,fn_80145DAC,fn_80145DA8	0
-0x8048EF68	std::out_of_range	std::exception,std::logic_error	lbl_8048EF68	game/autodata/data_8048EF14.c	fn_801460D0,fn_80038E28	0
+0x8048EF20	nsMenuUtil::clSpriteNode	nsMenuUtil::clMenuNode	lbl_8048EF20	game/RankPanel_80144430.cpp	fn_80145D34,fn_80145DAC,fn_80145E14	0
+0x8048EF34	nsMenuUtil::clMenuNode		lbl_8048EF34	game/RankPanel_80144430.cpp	dtor_80145DB0,fn_80145DAC,fn_80145DA8	0
+0x8048EF68	std::out_of_range	std::exception,std::logic_error	lbl_8048EF68	game/RankPanel_80144430.cpp	fn_801460D0,fn_80038E28	0
 0x8048EF98	clCSPartsWindowArrow	clCSPartsInerface,clCSParts	clCSPartsResultPanel_vtable_8048EF98	game/RankPanelBase_801461B0.cpp	fn_801461B0,fn_80143E58,fn_80143E80,fn_80143EA8,fn_80143EDC,fn_8013EB4C	0
 0x8048EFD4	clCSPartsYNWindow	clCSPartsInerface	LapHud_vtable_8048EFD4	game/fn_8014640C.c	dtor_80147584,fn_8013EB44,fn_8013EB48,fn_80146960,fn_8014660C,fn_80146574,fn_80146410,fn_8014640C	0
 0x8048F020	clCSResultChallenge	clYTaskInterface,clCTaskInterface	RecordHud_vtable_8048F020	game/RaceHud_80147470_tail.cpp	fn_80148648,fn_801491DC,fn_8014816C,fn_80147EE8	0

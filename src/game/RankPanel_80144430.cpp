@@ -6,11 +6,11 @@
 /* sdata symbols referenced from asm */
 extern unsigned char lbl_806D7B0C[1];
 /*
- * 0x80144430..0x80146160: clCSPartsTARanking and its entry vector.
- * Single-declaration C++ linkage on the member definitions postpones inline
- * destructor exports until the declaration after fn_80145E14. Keep the
- * intervening declarations above the constructors: their order is visible
- * in the retained cursor/vector destructor positions.
+ * 0x80144430..0x80146160: clCSPartsTARanking (the time attack ranking board)
+ * and its rows, nsMenuUtil::clMenuNode / clSpriteNode. Compiled with
+ * -inline deferred,auto: the definitions are written in reverse address
+ * order and the compiler emits the RTTI, vtables and base lists of all five
+ * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
  */
 #pragma cplusplus on
 
@@ -47,15 +47,16 @@ struct Tween {
         }
     }
 };
-class PanelItem {
+namespace nsMenuUtil {
+class clMenuNode {
 public:
-    PanelItem(SpriteObj *s, int d) : sprite(s), delay(d) {
+    clMenuNode(SpriteObj *s, int d) : sprite(s), delay(d) {
         active = 0;
         flag85 = 0;
         for (int i = 0; i < 5; i++)
             tw[i].on = 0;
     }
-    virtual ~PanelItem();
+    virtual ~clMenuNode();
     virtual void Update();
     virtual void Draw();
     SpriteObj *sprite;
@@ -66,68 +67,74 @@ public:
     unsigned char pad86[2]; /* tail padding, named so a derived class cannot use it */
 };
 
-/* resource label (vtable lbl_8048EF20) */
-class PanelIcon : public PanelItem {
+/* one resource label */
+class clSpriteNode : public clMenuNode {
 public:
-    PanelIcon(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)
-        : PanelItem(0, delay), resId(id), layer(layer_), flip(flip_) {
+    clSpriteNode(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)
+        : clMenuNode(0, delay), resId(id), layer(layer_), flip(flip_) {
         tw[3].Start(x, x, 1.0f);
         tw[4].Start(y, y, 1.0f);
     }
-    virtual ~PanelIcon();
+    virtual ~clSpriteNode();
+    virtual void Draw();
     short resId;
     char pad8A[2];
     int layer;
     unsigned char flip;
 };
+}
+typedef nsMenuUtil::clMenuNode PanelItem;
+typedef nsMenuUtil::clSpriteNode PanelIcon;
 struct PanelEntry {
     char pad0[0xc];
     unsigned char on;
     char padD[3];
     float f10, f14, f18, f1c, f20;
 };
-struct PtrVecStorage {
+/* The row list and the cursor holder stand in for std::vector<clMenuNode *>
+ * and std::auto_ptr<Cursor>: as class templates their out-of-line copies
+ * (0x80145F04, 0x80145F9C, at() 0x80146000) come after every ordinary
+ * function of the TU. */
+template <class T> struct PtrVector;
+extern "C" void PtrVec_InsertFill(PtrVector<struct nsMenuUtil::clMenuNode *> *v, nsMenuUtil::clMenuNode **pos, int n, nsMenuUtil::clMenuNode *const *val);
+template <class T> struct PtrVecStorage {
     int cap;
     int size;
-    PanelItem **data;
+    T *data;
     ~PtrVecStorage() { if (data) MemoryManager_TimedFree(data); }
 };
-struct PtrVecBase : PtrVecStorage {
+template <class T> struct PtrVecBase : PtrVecStorage<T> {
     ~PtrVecBase() {}
 };
-struct EntryVec : PtrVecBase {
-    EntryVec() { cap = 0; size = 0; data = 0; }
-    ~EntryVec() {}
-    PanelItem **begin() { return data; }
-    PanelItem **end() { return data + size; }
-    void push_back(PanelItem *const &x);
+template <class T> struct PtrVector : PtrVecBase<T> {
+    PtrVector() { this->cap = 0; this->size = 0; this->data = 0; }
+    ~PtrVector();
+    T *begin() { return this->data; }
+    T *end() { return this->data + this->size; }
+    void push_back(const T &x) { PtrVec_InsertFill(this, end(), 1, &x); }
+    T &at(unsigned long id);
 };
+typedef PtrVector<PanelItem *> EntryVec;
 struct Sprite;
 struct Cursor {
     Cursor();
+    ~Cursor() { Sprite_Destroy(sprite, 1); }
     SpriteObj *sprite;
     unsigned char on;
     unsigned char state;
     char pad6[2];
     int timer;
 };
-struct CursorPtr {
-    Cursor *p;
-    CursorPtr(Cursor *c) : p(c) {}
-    Cursor *operator->() { return p; }
-    ~CursorPtr() throw() {
-        Cursor *c = p;
-        if (c) {
-            Sprite_Destroy(c->sprite, 1);
-            MemoryManager_TimedFree(c);
-        }
-    }
+template <class T> struct ScopedPtr {
+    T *p;
+    ScopedPtr(T *c) : p(c) {}
+    T *operator->() { return p; }
+    ~ScopedPtr() throw();
 };
+typedef ScopedPtr<Cursor> CursorPtr;
 struct clCSPartsTARanking;
 typedef clCSPartsTARanking RankPanel;
 struct Pair { char pad[0xc]; float a, b; };
-struct SpriteHolder { void **vt; void *sprite; };
-struct VecHolder { int pad0; int pad4; void *data; };
 
 /* TOP-END */
 
@@ -172,19 +179,13 @@ extern const float lbl_806D7B34;
 extern const float lbl_806D7B38;
 extern const float lbl_806D7B3C;
 extern const short RankPanel_80144430_rodata_80361D60[][2];
-extern void *lbl_8048EF20[];
-extern void *lbl_8048EF34[];
 extern void ResCtrl_Init();
 void fn_8011FAFC(struct ResCtrl *ctrl, int layer);
 extern const float lbl_806D7B4C;
 extern void dtor_80082960();
 void *FUN_8003b120(unsigned long n);
 void SharedPtr_Init(void *sp, void *p);
-extern unsigned int lbl_803F5700[];
-extern unsigned int lbl_803F5710[];
-extern unsigned int lbl_8048EF68[];
 extern void dtor_80038DD4();
-extern void dtor_80038E30(struct ExcString *s, int flag);
 void fn_80144430(RankPanel *self);
 void fn_80144500(RankPanel *self);
 void fn_801449D4(RankPanel *self);
@@ -192,15 +193,6 @@ void fn_80144ADC(RankPanel *self);
 RankPanel *fn_80144AF0(RankPanel *self, short flag);
 void fn_80144C1C(RankPanel *self);
 void fn_801458A4(Pair *p);
-SpriteHolder *fn_80145D34(SpriteHolder *self, short flag);
-void fn_80145DA8(void);
-void fn_80145DAC(void);
-SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag);
-void fn_80145E14(struct PanelIcon *self);
-struct SpriteBoxPtr *dtor_80145F04(struct SpriteBoxPtr *self, short flag) throw();
-VecHolder *dtor_80145F9C(VecHolder *self, short flag);
-struct PanelEntry **fn_80146000(struct EntryVec *v, unsigned long id);
-struct ExcObj *fn_801460D0(struct ExcObj *self, short flag);
 
 
 
@@ -250,7 +242,6 @@ struct clCSPartsTARanking : clCSPartsInerface {
     float xs[0x26];
     EntryVec vec;
     CursorPtr cursor;
-    void PrintTypeNames();
     virtual ~clCSPartsTARanking();
     virtual void m0C();
     virtual void m10();
@@ -285,16 +276,6 @@ extern const float RankPanel_80144430_rodata_80361DCC[2][3] = {
 };
 }
 extern "C" void DebugPrintf(const char *, ...);
-/* fakematch: the stripped diagnostic seeds the RTTI-name literal pool.
- * Natural: an unknown original diagnostic printed these class names. */
-void clCSPartsTARanking::PrintTypeNames() {
-    DebugPrintf("clCSPartsTARanking");
-    DebugPrintf("clCSPartsInerface");
-}
-extern "C" {
-extern const char lbl_80361E0C[0x19] = "nsMenuUtil::clSpriteNode";
-extern const char lbl_80361E28[0x17] = "nsMenuUtil::clMenuNode";
-}
 
 
 static inline void DrawItem(PanelItem *p)
@@ -321,18 +302,6 @@ static inline void SetEntry(PanelEntry *e, float y)
 
 
 
-extern "C++" void clCSPartsTARanking::Draw() {
-    RankPanel *self = this;
-    if (self->state != 0 && self->visible) {
-        for (PanelItem **it = self->vec.data; it != self->vec.data + self->vec.size; it++) {
-            DrawItem(*it);
-        }
-        if (self->cursor->on) {
-            fn_801A0004(self->cursor->sprite);
-        }
-    }
-}
-
 #define RP_F(x) (*(float *)&(x))
 static inline void PanelItem_Tick(PanelItem *p)
 {
@@ -357,107 +326,6 @@ static inline void PanelItem_Tick(PanelItem *p)
     }
 }
 
-extern "C++" void clCSPartsTARanking::Update() {
-    RankPanel *self = this;
-    if (self->state != 0 && self->visible) {
-        int row = IsCardValid() == 1 ? 0 : 1;
-        switch (self->state) {
-        case 1:
-            for (int i = 0; i < 10; i++) {
-                if ((int)self->f1c == i * 2) {
-                    int off = i * 0x26;
-                    for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)*fn_80146000(&self->vec, off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][0], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], lbl_806D7AE0);
-                    }
-                    break;
-                }
-            }
-            if (self->f1c >= RP_F(lbl_806D7AE8)) {
-                self->f1c = 0.0f;
-                self->state = 2;
-                if (g_reverseRoundFlag == 1) {
-                    Cursor *c = self->cursor.p;
-                    if (c->on != 1 || c->state != 0) {
-                        c->on = 1;
-                        c->state = 0;
-                        c->timer = 0;
-                    }
-                }
-            }
-            break;
-        case 3:
-            fn_801699D8(0, 0);
-            for (int i = 0; i < 10; i++) {
-                if ((int)self->f1c == i * 2) {
-                    int off = i * 0x26;
-                    for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)*fn_80146000(&self->vec, off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][2], lbl_806D7AE0);
-                    }
-                    break;
-                }
-            }
-            if (self->f1c >= RP_F(lbl_806D7AEC)) {
-                self->f1c = 0.0f;
-                self->state = 0;
-                self->b24 = 1;
-            }
-            break;
-        }
-        self->f1c += 1.0f;
-        for (PanelItem **it = self->vec.data; it != self->vec.data + self->vec.size; it++) {
-            PanelItem_Tick(*it);
-        }
-        Cursor *c = self->cursor.p;
-        if (c->on) {
-            if (c->timer <= 8) {
-                float a;
-                if (c->state == 0) {
-                    a = (float)c->timer * lbl_806D7AF8;
-                } else {
-                    a = 1.0f - (float)c->timer * lbl_806D7AF8;
-                }
-                c->sprite->f20 = a;
-                if (c->timer++ == 8 && c->state != 0) {
-                    c->on = 0;
-                    c->state = 0;
-                }
-            }
-            Sprite_AdvanceAnim(c->sprite, RP_F(lbl_806D7AF4));
-        }
-    }
-}
-
-extern "C++" void clCSPartsTARanking::m10() {
-    RankPanel *self = this;
-    self->state = 3;
-    self->f1c = lbl_806D7AE4;
-    PanelEntry *e;
-    e = *fn_80146000(&self->vec, 0x17d);
-    e->f10 = lbl_806D7AF0; e->f14 = lbl_806D7AE4; e->f18 = lbl_806D7AF8; e->f1c = lbl_806D7AE4; e->f20 = lbl_806D7AF0; e->on = 1;
-    e = *fn_80146000(&self->vec, 0x17e);
-    e->f10 = lbl_806D7AF0; e->f14 = lbl_806D7AE4; e->f18 = lbl_806D7B08; e->f1c = lbl_806D7AE4; e->f20 = lbl_806D7AF0; e->on = 1;
-    e = *fn_80146000(&self->vec, 0x17f);
-    e->f10 = lbl_806D7AF0; e->f14 = lbl_806D7AE4; e->f18 = lbl_806D7B08; e->f1c = lbl_806D7AE4; e->f20 = lbl_806D7AF0; e->on = 1;
-    Cursor *c = self->cursor.p;
-    if (c->on && c->state != 1) {
-        c->state = 1;
-        c->timer = 0;
-    }
-}
-
-extern "C++" void clCSPartsTARanking::m0C() {
-    RankPanel *self = this;
-    self->state = 1;
-    self->f1c = lbl_806D7AE4;
-}
-
-extern "C++" clCSPartsTARanking::~clCSPartsTARanking() {
-    for (PanelItem **it = vec.begin(); it != vec.end(); it++) { delete *it; }
-}
-
-extern "C" void PtrVec_InsertFill(EntryVec *v, PanelItem **pos, int n, PanelItem *const *val);
-inline void EntryVec::push_back(PanelItem *const &x) { PtrVec_InsertFill(this, end(), 1, &x); }
-
 /* time attack record row (TaRecord_GetEntry_Current) */
 #include "game/types/TaEntry.h"
 
@@ -474,6 +342,163 @@ const char *get_title_name(void *mgr, int a, int b, int chara, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
 float fn_801D8D3C(int cup, int longRound);
 void fn_8019FF6C(Sprite *s, int a);
+}
+struct ResCtrl {
+    int resId;
+    int field4;
+    int mode;
+    int fieldc;
+    unsigned char flag;
+    char pad11[3];
+    float x, y, z, width, height, field28, scaleX, scaleY;
+    unsigned int colors[4];
+    bool flipX;
+    bool flipY;
+    char pad46[2];
+    int tail[4];
+    ResCtrl();
+    ~ResCtrl() {}
+    void Show(float px, float py, float pz) {
+        flag = 1;
+        x = px;
+        y = py;
+        z = pz;
+    }
+    void SetColor(unsigned int c) {
+        colors[0] = c;
+        colors[1] = c;
+        colors[2] = c;
+        colors[3] = c;
+    }
+};
+extern "C" {
+unsigned long strlen(const char *s);
+char *strcpy(char *d, const char *s);
+}
+
+struct ExcStrRef {
+    char *ptr;
+    unsigned long *refs;
+    ExcStrRef(void *p) { SharedPtr_Init(this, p); }
+    ~ExcStrRef();
+};
+struct ExcStr {
+    ExcStrRef value;
+    ExcStr(const char *s) : value(FUN_8003b120(strlen(s) + 1)) {
+        strcpy(value.ptr, s);
+    }
+};
+namespace std {
+struct exception {
+    exception() {}
+    virtual ~exception() {}
+    virtual const char *what() const;
+};
+struct logic_error : exception {
+    ExcStr msg;
+    logic_error(const char *s) : msg(s) {}
+    virtual const char *what() const;
+};
+struct out_of_range : logic_error {
+    out_of_range(const char *s) : logic_error(s) {}
+};
+
+}
+using namespace std;
+
+template <class T> ScopedPtr<T>::~ScopedPtr() throw() { delete p; }
+template <class T> PtrVector<T>::~PtrVector() {}
+/* fakematch: explicit instantiation. The target inlines both destructors
+ * into ~clCSPartsTARanking yet keeps their out-of-line copies after every
+ * ordinary function (0x80145F04, 0x80145F9C); in-class inline definitions
+ * put the copies right after the first constructor instead.
+ * Natural: probably in-class inline members (std::auto_ptr / std::vector),
+ * with a placement rule not found yet (docs/notes/msl_cpp.md, "Open"). */
+template struct PtrVector<PanelItem *>;
+template struct ScopedPtr<Cursor>;
+template <class T> T &PtrVector<T>::at(unsigned long id) {
+    if (id >= this->size) {
+        throw out_of_range("vector::at index out of range");
+    }
+    return this->data[id];
+}
+
+/* Definitions in reverse address order: -inline deferred emits them backwards. */
+
+
+extern "C++" void nsMenuUtil::clSpriteNode::Draw()
+{
+    ResCtrl rc;
+    rc.resId = resId;
+    rc.Show(tw[3].Get(), tw[4].Get(), 1.0f);
+    if (tw[0].on == 1) {
+        rc.SetColor(0xFFFFFF00 | ((int)(255.0f * tw[0].Get()) & 0xFF));
+    }
+    float sx = 1.0f;
+    float sy = 1.0f;
+    if (tw[1].on == 1) {
+        sx = tw[1].Get();
+    }
+    if (tw[2].on == 1) {
+        sy = tw[2].Get();
+    }
+    rc.scaleX = sx;
+    rc.scaleY = sy;
+    if (flip) {
+        rc.tail[0] = 1;
+        rc.tail[1] = 4;
+        rc.tail[2] = 1;
+    }
+    fn_8011FAFC(&rc, layer);
+}
+
+
+extern "C++" nsMenuUtil::clMenuNode::~clMenuNode() {
+    Sprite_Destroy(sprite, 1);
+}
+
+extern "C++" void nsMenuUtil::clMenuNode::Update() {}
+
+extern "C++" void nsMenuUtil::clMenuNode::Draw() {}
+
+extern "C++" nsMenuUtil::clSpriteNode::~clSpriteNode() {}
+
+extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), f1c(0.0f), state(0), b24(0), cursor(new Cursor)
+{
+    Sprite *s = new Sprite(0x1c5, 0, 0);
+    LoadColumns(s);
+    if (isJapanese()) {
+        float x = xs[7];
+        for (int i = 0; i < 0x16; i++) {
+            xs[7 + i] = x;
+            x += lbl_806D7B40;
+        }
+    } else {
+        xs[0x12] = lbl_806D7B44 + xs[0x11];
+    }
+    delete s;
+}
+
+extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), f1c(0.0f), state(0), b24(0), cursor(new Cursor)
+{
+    Sprite *s = new Sprite(0x1c5, 0, 0);
+    LoadColumns(s);
+    if (isJapanese()) {
+        float x = xs[7];
+        for (int i = 0; i < 0x16; i++) {
+            xs[7 + i] = x;
+            x += lbl_806D7B40;
+        }
+    } else {
+        xs[0x12] = lbl_806D7B44 + xs[0x11];
+    }
+    delete s;
+}
+
+extern "C" void fn_801458A4(Pair *p)
+{
+    p->a = lbl_806D7AE4;
+    p->b = lbl_806D7AE4;
 }
 
 extern "C" void fn_80144C1C(RankPanel *self)
@@ -566,193 +591,112 @@ extern "C" void fn_80144C1C(RankPanel *self)
     fn_801699D8(0, 1);
 }
 
-extern "C" void fn_801458A4(Pair *p)
-{
-    p->a = lbl_806D7AE4;
-    p->b = lbl_806D7AE4;
+extern "C++" clCSPartsTARanking::~clCSPartsTARanking() {
+    for (PanelItem **it = vec.begin(); it != vec.end(); it++) { delete *it; }
 }
 
-struct ResCtrl {
-    int resId;
-    int field4;
-    int mode;
-    int fieldc;
-    unsigned char flag;
-    char pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-};
+extern "C++" void clCSPartsTARanking::m0C() {
+    RankPanel *self = this;
+    self->state = 1;
+    self->f1c = lbl_806D7AE4;
+}
 
-extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), f1c(0.0f), state(0), b24(0), cursor(new Cursor)
-{
-    Sprite *s = new Sprite(0x1c5, 0, 0);
-    LoadColumns(s);
-    if (isJapanese()) {
-        float x = xs[7];
-        for (int i = 0; i < 0x16; i++) {
-            xs[7 + i] = x;
-            x += lbl_806D7B40;
+extern "C++" void clCSPartsTARanking::m10() {
+    RankPanel *self = this;
+    self->state = 3;
+    self->f1c = lbl_806D7AE4;
+    PanelEntry *e;
+    e = (PanelEntry *)self->vec.at(0x17d);
+    e->f10 = lbl_806D7AF0; e->f14 = lbl_806D7AE4; e->f18 = lbl_806D7AF8; e->f1c = lbl_806D7AE4; e->f20 = lbl_806D7AF0; e->on = 1;
+    e = (PanelEntry *)self->vec.at(0x17e);
+    e->f10 = lbl_806D7AF0; e->f14 = lbl_806D7AE4; e->f18 = lbl_806D7B08; e->f1c = lbl_806D7AE4; e->f20 = lbl_806D7AF0; e->on = 1;
+    e = (PanelEntry *)self->vec.at(0x17f);
+    e->f10 = lbl_806D7AF0; e->f14 = lbl_806D7AE4; e->f18 = lbl_806D7B08; e->f1c = lbl_806D7AE4; e->f20 = lbl_806D7AF0; e->on = 1;
+    Cursor *c = self->cursor.p;
+    if (c->on && c->state != 1) {
+        c->state = 1;
+        c->timer = 0;
+    }
+}
+
+extern "C++" void clCSPartsTARanking::Update() {
+    RankPanel *self = this;
+    if (self->state != 0 && self->visible) {
+        int row = IsCardValid() == 1 ? 0 : 1;
+        switch (self->state) {
+        case 1:
+            for (int i = 0; i < 10; i++) {
+                if ((int)self->f1c == i * 2) {
+                    int off = i * 0x26;
+                    for (int k = 0; k < 0x26; k++) {
+                        ((PanelItem *)(PanelEntry *)self->vec.at(off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][0], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], lbl_806D7AE0);
+                    }
+                    break;
+                }
+            }
+            if (self->f1c >= RP_F(lbl_806D7AE8)) {
+                self->f1c = 0.0f;
+                self->state = 2;
+                if (g_reverseRoundFlag == 1) {
+                    Cursor *c = self->cursor.p;
+                    if (c->on != 1 || c->state != 0) {
+                        c->on = 1;
+                        c->state = 0;
+                        c->timer = 0;
+                    }
+                }
+            }
+            break;
+        case 3:
+            fn_801699D8(0, 0);
+            for (int i = 0; i < 10; i++) {
+                if ((int)self->f1c == i * 2) {
+                    int off = i * 0x26;
+                    for (int k = 0; k < 0x26; k++) {
+                        ((PanelItem *)(PanelEntry *)self->vec.at(off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][2], lbl_806D7AE0);
+                    }
+                    break;
+                }
+            }
+            if (self->f1c >= RP_F(lbl_806D7AEC)) {
+                self->f1c = 0.0f;
+                self->state = 0;
+                self->b24 = 1;
+            }
+            break;
         }
-    } else {
-        xs[0x12] = lbl_806D7B44 + xs[0x11];
-    }
-    delete s;
-}
-
-extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), f1c(0.0f), state(0), b24(0), cursor(new Cursor)
-{
-    Sprite *s = new Sprite(0x1c5, 0, 0);
-    LoadColumns(s);
-    if (isJapanese()) {
-        float x = xs[7];
-        for (int i = 0; i < 0x16; i++) {
-            xs[7 + i] = x;
-            x += lbl_806D7B40;
+        self->f1c += 1.0f;
+        for (PanelItem **it = self->vec.data; it != self->vec.data + self->vec.size; it++) {
+            PanelItem_Tick(*it);
         }
-    } else {
-        xs[0x12] = lbl_806D7B44 + xs[0x11];
-    }
-    delete s;
-}
-
-extern "C" SpriteHolder *fn_80145D34(SpriteHolder *self, short flag)
-{
-    if (self) {
-        self->vt = lbl_8048EF20;
-        if (self) {
-            self->vt = lbl_8048EF34;
-            Sprite_Destroy(self->sprite, 1);
+        Cursor *c = self->cursor.p;
+        if (c->on) {
+            if (c->timer <= 8) {
+                float a;
+                if (c->state == 0) {
+                    a = (float)c->timer * lbl_806D7AF8;
+                } else {
+                    a = 1.0f - (float)c->timer * lbl_806D7AF8;
+                }
+                c->sprite->f20 = a;
+                if (c->timer++ == 8 && c->state != 0) {
+                    c->on = 0;
+                    c->state = 0;
+                }
+            }
+            Sprite_AdvanceAnim(c->sprite, RP_F(lbl_806D7AF4));
         }
-        if (flag > 0) MemoryManager_TimedFree(self);
     }
-    return self;
 }
 
-extern "C" void fn_80145DA8(void) {}
-
-extern "C" void fn_80145DAC(void) {}
-
-extern "C" SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag)
-{
-    if (self) {
-        self->vt = lbl_8048EF34;
-        Sprite_Destroy(self->sprite, 1);
-        if (flag > 0) MemoryManager_TimedFree(self);
-    }
-    return self;
-}
-
-
-extern "C" void fn_80145E14(PanelIcon *self)
-{
-    ResCtrl rc;
-    rc.resId = self->resId;
-    rc.Show(self->tw[3].Get(), self->tw[4].Get(), 1.0f);
-    if (self->tw[0].on == 1) {
-        rc.SetColor(0xFFFFFF00 | ((int)(255.0f * self->tw[0].Get()) & 0xFF));
-    }
-    float sx = 1.0f;
-    float sy = 1.0f;
-    if (self->tw[1].on == 1) {
-        sx = self->tw[1].Get();
-    }
-    if (self->tw[2].on == 1) {
-        sy = self->tw[2].Get();
-    }
-    rc.scaleX = sx;
-    rc.scaleY = sy;
-    if (self->flip) {
-        rc.tail[0] = 1;
-        rc.tail[1] = 4;
-        rc.tail[2] = 1;
-    }
-    fn_8011FAFC(&rc, self->layer);
-}
-
-extern "C" {
-unsigned long strlen(const char *s);
-char *strcpy(char *d, const char *s);
-extern const char lbl_80361E40[0x1E] = "vector::at index out of range";
-}
-
-struct ExcStrRef {
-    char *ptr;
-    unsigned long *refs;
-    ExcStrRef(void *p) { SharedPtr_Init(this, p); }
-    ~ExcStrRef();
-};
-struct ExcStr {
-    ExcStrRef value;
-    ExcStr(const char *s) : value(FUN_8003b120(strlen(s) + 1)) {
-        strcpy(value.ptr, s);
-    }
-    ~ExcStr();
-};
-namespace std {
-struct exception {
-    exception() {}
-    virtual ~exception();
-};
-struct logic_error : exception {
-    ExcStr msg;
-    logic_error(const char *s) : msg(s) {}
-    virtual ~logic_error();
-};
-struct out_of_range : logic_error {
-    out_of_range(const char *s) : logic_error(s) {}
-    virtual ~out_of_range();
-};
-
-}
-using namespace std;
-
-#pragma push
-#pragma readonly_strings on
-extern "C" struct PanelEntry **fn_80146000(struct EntryVec *v, unsigned long id) {
-    if (id >= v->size) {
-        throw out_of_range(lbl_80361E40);
-    }
-    return (struct PanelEntry **)&v->data[id];
-}
-#pragma pop
-
-extern "C" {
-extern const char lbl_80361E98[0x12] = "std::out_of_range";
-extern const char lbl_80361EAC[0xF] = "std::exception";
-extern const char lbl_80361EBC[0x11] = "std::logic_error";
-}
-
-struct ExcString { char *p; };
-struct ExcObj { void **vt; ExcString str; };
-
-extern "C" ExcObj *fn_801460D0(ExcObj *self, short flag)
-{
-    if (self) {
-        self->vt = (void **)lbl_8048EF68;
-        if (self) {
-            self->vt = (void **)lbl_803F5700;
-            if (&self->str) dtor_80038E30(&self->str, -1);
-            if (self) self->vt = (void **)lbl_803F5710;
+extern "C++" void clCSPartsTARanking::Draw() {
+    RankPanel *self = this;
+    if (self->state != 0 && self->visible) {
+        for (PanelItem **it = self->vec.data; it != self->vec.data + self->vec.size; it++) {
+            DrawItem(*it);
         }
-        if (flag > 0) MemoryManager_TimedFree(self);
+        if (self->cursor->on) {
+            fn_801A0004(self->cursor->sprite);
+        }
     }
-    return self;
 }
