@@ -35,8 +35,8 @@ SERIES = [
      'tools/text_order.json and data_order.json: a tool moves functions or data into the original order'),
     ('pragmas', 'Code-generation pragmas', lambda r: r.get('codegen_pragmas'), '', 'down',
      '#pragma opt_*, scheduling, peephole and the like inside game sources'),
-    ('asm', 'Inline-asm game functions', lambda r: r.get('asm_fns'), '', 'down',
-     'matched as asm, not yet as C'),
+    ('asm', 'Inline-asm functions still to become C', lambda r: r.get('asm_fns'), '', 'down',
+     'matched as asm, not yet as C; asm that the SDK and libraries have as asm in the original is not counted'),
     ('handvt', 'Vtables written by hand', lambda r: _left(r, 'vt_real', 'vt_total'), '', 'down',
      'arrays of function pointers where the original had a class'),
 ]
@@ -132,8 +132,12 @@ def tiles(s):
     if 'codegen_pragmas' in s:
         out.append(tile('Code-generation pragmas', fmt(s['codegen_pragmas']), '#pragma opt_*, scheduling and the like'))
     if 'asm_fns' in s:
-        out.append(tile('Inline-asm functions left', fmt(s['asm_fns']), 'game functions matched as asm; %s have a C body for the port'
+        out.append(tile('Inline-asm functions left', fmt(s['asm_fns']), 'matched as asm, not yet C; %s have a C body for the port'
                         % fmt(g('asm_with_c', 0))))
+    if 'asm_original' in s:
+        out.append(tile('Original asm (SDK, libraries)', fmt(s['asm_original']),
+                        'functions that are asm in the original sources too, plus %s asm blocks: done, not counted as left'
+                        % fmt(g('asm_blocks_original', 0))))
     return '\n'.join(out)
 
 
@@ -188,7 +192,9 @@ def overall_cards(s, rows):
                       sub('units; %s functions, %s data moved by a tool' % (fmt(g('fm_reorder_text_fns', 0)), fmt(g('fm_reorder_data_syms', 0))),
                           'fm_reorder_units'), 'restoration.html#fakematch'))
     if 'asm_fns' in s:
-        cards.append(('Inline-asm functions left', fmt(s['asm_fns']), sub('game functions not yet C', 'asm_fns'), 'restoration.html'))
+        cards.append(('Inline-asm functions left', fmt(s['asm_fns']),
+                      sub('not yet C' + ('; SDK original asm (%s) not counted' % fmt(s['asm_original']) if 'asm_original' in s else ''),
+                          'asm_fns'), 'restoration.html#asm'))
     if 'vt_total' in s:
         cards.append(('Hand-written vtables left', fmt(s['vt_total'] - s['vt_real']),
                       '%s / %s emitted by the compiler' % (fmt(s['vt_real']), fmt(s['vt_total'])), 'restoration.html'))
@@ -299,8 +305,27 @@ def render(d, hist_rows, version='GNLJ82', commit=None, repo_url='https://github
     a = d.get('asm', {})
     asm_line = ''
     if 'asm_functions' in a:
-        asm_line = ('<p class="meta">%d game functions are still inline asm in the default build; %d of them have an equivalent C body '
-                    'under <code>NON_MATCHING</code>.</p>' % (a['asm_functions'], a['with_c_body']))
+        asm_line = ('<h3 id="asm">Inline asm</h3><p class="meta">%d functions are still inline asm in the default build and should become C; '
+                    '%d of them have an equivalent C body under <code>NON_MATCHING</code>.' % (a['asm_functions'], a['with_c_body']))
+        if a.get('names'):
+            asm_line += ' They are: %s.' % ', '.join('<code>%s</code>' % E(n) for n in a['names'])
+        if a.get('thunks'):
+            asm_line += ' %d more are two-instruction thunks.' % a['thunks']
+        asm_line += '</p>'
+        if 'original_functions' in a:
+            ab = d.get('asm_blocks', {})
+            ref = commit or 'main'
+            asm_line += ('<p class="meta"><b>Not counted as left:</b> %d functions (%s bytes)%s in the SDK and libraries '
+                         '(Dolphin OS / PPCArch / mtx, TRK, MusyX, init, HSD) are asm in the original sources too: SPR access, '
+                         'cache ops, paired singles, exception stubs. They are done as they are. The list of units is '
+                         '<a href="%s/blob/%s/tools/original_asm.json">tools/original_asm.json</a>, the check against the '
+                         'reference decomps <a href="%s/blob/%s/docs/agents/asm_fn_split_20261109.md">docs/agents/asm_fn_split_20261109.md</a>.</p>'
+                         % (a['original_functions'], fmt(a['original_bytes']),
+                            (' and %d <code>asm { }</code> blocks' % ab['original']) if 'original' in ab else '',
+                            E(repo_url), E(ref), E(repo_url), E(ref)))
+            if ab.get('work_files'):
+                asm_line += ('<p class="meta"><code>asm { }</code> blocks outside those units (%d): %s.</p>'
+                             % (ab['work'], ', '.join('<code>%s</code>' % E(f) for f, _ in ab['work_files'])))
 
     commit_part = ' · commit <code>%s</code>' % E(commit) if commit else ''
     return PAGE.format(

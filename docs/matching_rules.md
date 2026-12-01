@@ -24,6 +24,7 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-01 22:50Z (n3) Asm that is asm in the original too now has a machine-readable list, `tools/original_asm.json` (unit path prefixes: dolphin, init, TRK, Runtime, MSL, musyx, sysdolphin, thp; plus `functions` / `not_original` for single exceptions). `tools/scan_asm_fns.py` marks those functions `original`, and the Pages site and `tools/restoration.py` show them apart (90 functions, 65 `asm { }` blocks: done) from asm that is still to become C (5 functions + 6 thunks; the scanner now also sees `.inc` files and `asm int Class::Method()`). If an SDK function turns out to be compiled C, add it to `not_original`. Full text: docs/notes/restoration.md.
 - 2026-12-01 18:50Z (n3) New renames option `"#align4": "extab:syms"` in tools/extab_user_renames.json: pins the alignment of the extab entry symbols to 4 in .comment (MWCC sometimes gives one entry 8, and mwld then pads 4 bytes before it). First user: `game/csSceneCoinMilage.cpp` (coin-mileage merge of 31 units, docs/notes/rtti_classes.md).
 - 2026-12-01 18:40Z (n3) New marked-fakematch tool `tools/reorder_data.py` + `tools/data_order.json` (approved by naari3 18:03Z): moves whole `.data`/`.rodata`/`.sdata` objects of one compiled TU into a declared order, for TUs whose class data (tables, base lists, RTTI records, names) come out of the compiler's class-action stack in an order no source arrangement gives. The bytes of every object stay the compiler's; listed objects must be one contiguous run. First user: `game/fn_801F0CBC.cpp` (clIntCounter, docs/notes/rtti_classes.md).
 - 2026-12-01 16:40Z (n3) M8 merged: the 15 units 0x801DE848..0x801E5A84 are one TU, `game/clEnemyHitPosture.cpp` (Matching, 118 functions). New marked-fakematch tool `tools/reorder_text.py` + `tools/text_order.json`: moves whole functions of a compiled object into a declared .text order, for TUs whose weak/template functions sit in an order no source arrangement gives (proved there by the target's extab order). Also: dynamically initialised tuning floats are `extern const float`; globalising extern: renames needs `"#preserve_comment"`. Full text: docs/notes/msl_cpp.md ("Resolved 2026-12-01").
@@ -394,7 +395,10 @@ A change can land on `main` (directly or by PR) when all of these hold:
   work". The full check against reference decomps (2026-11-09, 90 of the 91
   SDK/library asm functions) is in `docs/agents/asm_fn_split_20261109.md`.
   `HSD_MtxInverseConcat` was compiled C (MWCC prologue, C in melee) and is C
-  now.
+  now. The machine-readable form of this rule is `tools/original_asm.json`:
+  `tools/scan_asm_fns.py` marks asm in those units `original`, and the Pages
+  site shows it apart from the asm that is still to become C. If a function
+  there turns out to be compiled C, add it to `not_original`.
 - Inline-asm bodies with hard-coded small-data addresses
   (`addi r3, r13, -0x7AE8`) must use relocations instead (`la r3, sym(r13)`,
   `sym@ha` / `sym@l`), with the symbol declared with a size

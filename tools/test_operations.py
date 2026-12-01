@@ -32,6 +32,27 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(source_metrics(report, scan)["true_matched_code"], 100)
         self.assertEqual(source_metrics(report, scan)["true_matched_functions"], 1)
 
+    def test_original_asm_is_apart_from_true_c_and_from_work(self):
+        report = {"measures": {"total_code": "1000"}, "units": [
+            {"name": "main/dolphin/os/OS", "metadata": {"complete": True}, "functions": [
+                {"name": "c_fn", "size": "100", "fuzzy_match_percent": 100},
+                {"name": "sdk_asm", "size": "40", "fuzzy_match_percent": 100},
+                {"name": "game_asm", "size": "30", "fuzzy_match_percent": 100}]}]}
+        scan = {"asm_fns": {"sdk_asm": {"original": True}, "game_asm": {"original": False}},
+                "nonmatching_units": []}
+        m = source_metrics(report, scan)
+        self.assertEqual(m["true_matched_code"], 100)
+        self.assertEqual(m["original_asm_code"], 40)
+        self.assertEqual(m["source_matched_code"], 140)
+
+    def test_scanner_marks_original_asm_by_unit_and_exception(self):
+        import scan_asm_fns
+        orig = {"unit_prefixes": ("dolphin/",), "functions": {"GameOriginal"}, "not_original": {"WasC"}}
+        self.assertTrue(scan_asm_fns.is_original("PPCMfmsr", "dolphin/base/PPCArch.c", orig))
+        self.assertFalse(scan_asm_fns.is_original("WasC", "dolphin/os/OS.c", orig))
+        self.assertTrue(scan_asm_fns.is_original("GameOriginal", "game/A.c", orig))
+        self.assertFalse(scan_asm_fns.is_original("CarObject_MainUpdate", "game/A.c", orig))
+
     def test_old_metric_series_is_not_joined_to_new_definition(self):
         row = {"sha": "a" * 40, "ts": "2026-10-23T00:00:00Z",
                "matched_code_percent": 10, "true_matched_code_percent": 2}

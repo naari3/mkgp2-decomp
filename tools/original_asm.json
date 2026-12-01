@@ -1,0 +1,28 @@
+{
+  "#": [
+    "Inline asm that is asm in the original sources too. tools/scan_asm_fns.py marks",
+    "these functions `original`; the pages show them apart from the asm that is still",
+    "work (a game function matched as asm, not yet as C) and do not count them as left.",
+    "",
+    "unit_prefixes: every asm function (and asm { } block) in a unit under one of these",
+    "paths of src/ is original. Checked against doldecomp/dolsdk2004, doldecomp/mkdd,",
+    "doldecomp/melee, AxioDL/musyx and projectPiki/pikmin2 on 2026-11-09 and again on",
+    "2026-12-01: docs/agents/asm_fn_split_20261109.md.",
+    "functions: single functions outside those paths that are original asm (by symbol name).",
+    "not_original: functions inside those paths that were compiled C in the original and",
+    "are still to be converted (by symbol name)."
+  ],
+  "unit_prefixes": [
+    "dolphin/",
+    "init/",
+    "TRK_MINNOW_DOLPHIN/",
+    "Runtime.PPCEABI.H/",
+    "MSL_C/",
+    "musyx/",
+    "sysdolphin/",
+    "thp/",
+    "odemuexi2/"
+  ],
+  "functions": [],
+  "not_original": []
+}

@@ -31,6 +31,10 @@ from progress_metrics import is_nonmatching, source_metrics  # noqa: E402
 
 # asm_fn / NonMatching accent (amber / red) — used in treemap, tables, timeline
 C_ASM = "#b58a00"
+C_ORIG_ASM = "#2aa198"
+# asm functions that are asm in the original sources too (tools/original_asm.json);
+# set in main(). They are shown apart and are not work that is left.
+ORIG_ASM: set = set()
 C_NONMATCH = "#e66767"
 
 
@@ -266,6 +270,9 @@ def build_treemap(
             if fn_name in asm_names:
                 fill = C_ASM
                 status_attr = ' data-status="asm_fn (byte-identical, not C)"'
+            elif fn_name in ORIG_ASM and not unit_nonmatching and fn_fuzzy >= 99.999:
+                fill = C_ORIG_ASM
+                status_attr = ' data-status="original asm (asm in the SDK source too)"'
             elif unit_nonmatching:
                 fill = C_NONMATCH
                 status_attr = ' data-status="nonmatching (not linked)"'
@@ -438,9 +445,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="card"><div class="label">Linked (complete)</div><div class="value">{complete_pct:.2f}%</div>
       <div class="sub">{complete_units} / {total_units} files</div></div>
     <div class="card"><div class="label">True C matched</div><div class="value">{true_pct:.2f}%</div>
-      <div class="sub">{true_bytes} · linked source / exact native functions only (ASM・未リンク除外)</div></div>
+      <div class="sub">{true_bytes} · linked source / exact native functions only (ASM・未リンク除外)<br>
+        SDK・ライブラリの元から asm ({orig_asm_count} 関数, {orig_asm_bytes}) を含めると {source_pct:.2f}%</div></div>
     <div class="card"><div class="label">Matched functions</div><div class="value">{matched_fns} / {total_fns}</div>
-      <div class="sub">{fn_pct:.2f}% · うち asm_fn {asm_fn_count}</div></div>
+      <div class="sub">{fn_pct:.2f}% · うち asm のまま: 残作業 {work_asm_count} · 元から asm (SDK) {orig_asm_count}</div></div>
     <div class="card"><div class="label">Fuzzy match</div><div class="value">{fuzzy_pct:.2f}%</div>
       <div class="sub">objdiff fuzzy score</div></div>
   </div>
@@ -450,7 +458,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   {category_rows}
 
   <h2>Treemap (sized by code bytes, colored by matched%, ordered by address)</h2>
-  <p class="meta"><span style="color:#b58a00">■</span> asm_fn (byte-identical だが C 化されていない退避) · <span style="color:#e66767">■</span> NonMatching (未リンク隔離) · <span style="color:#1f9d3a">■</span> matched</p>
+  <p class="meta"><span style="color:#b58a00">■</span> asm_fn (byte-identical だが C 化されていない退避) · <span style="color:#2aa198">■</span> original asm (SDK・ライブラリで元から asm、完了扱い) · <span style="color:#e66767">■</span> NonMatching (未リンク隔離) · <span style="color:#1f9d3a">■</span> matched</p>
   <div class="treemap-wrap">
     {treemap_svg}
     <div id="treemap-tooltip"></div>
@@ -581,6 +589,7 @@ def unit_row(
 MATCH_BUCKETS = [
     ("c", "100% C", None, None, "#1f9d3a"),
     ("asm", "100% asm_fn", None, None, C_ASM),
+    ("oasm", "100% original asm", None, None, C_ORIG_ASM),
     ("unl", "100% unlinked", None, None, "#2f7d8c"),
     ("b99", "99–100%", 99.0, 100.0, "#3fa9ff"),
     ("b95", "95–99%", 95.0, 99.0, "#3987e5"),
@@ -590,10 +599,12 @@ MATCH_BUCKETS = [
 ]
 
 
-def _fn_bucket(fuzzy: float, is_asm: bool, linked: bool) -> str:
+def _fn_bucket(fuzzy: float, is_asm: bool, linked: bool, is_orig_asm: bool = False) -> str:
     if fuzzy >= 99.999:
         if is_asm:
             return "asm"
+        if is_orig_asm and linked:
+            return "oasm"
         return "c" if linked else "unl"
     for key, _, lo, hi, _ in MATCH_BUCKETS:
         if lo is not None and lo <= fuzzy < hi:
@@ -624,7 +635,7 @@ def build_match_rate_section(
             size = _to_int(f.get("size"))
             fuzzy = _to_float(f.get("fuzzy_match_percent"))
             name = f.get("name", "?")
-            key = _fn_bucket(fuzzy, name in asm_names, linked)
+            key = _fn_bucket(fuzzy, name in asm_names, linked, name in ORIG_ASM)
             counts[key] += 1
             sizes[key] += size
             if key == "c":
@@ -1482,14 +1493,21 @@ def main() -> int:
         scan = scan_repo()
     except Exception as e:
         raise RuntimeError("Cannot publish trustworthy native metrics: source scan failed") from e
-    asm_names = set(scan["asm_fns"])
+    # asm that is still to become C; asm that the original has as asm too
+    # (SDK and libraries, tools/original_asm.json) is shown apart
+    asm_names = {n for n, v in scan["asm_fns"].items() if not v.get("original")}
+    ORIG_ASM.clear()
+    ORIG_ASM.update(n for n, v in scan["asm_fns"].items() if v.get("original"))
     # report unit names have no extension (e.g. "game/ItemTracker");
     # configure.py NonMatching paths do — normalize both ways
     nonmatching_units = set(scan["nonmatching_units"])
     nonmatching_units |= {n.rsplit(".", 1)[0] for n in scan["nonmatching_units"]}
     asm_fn_count = scan["asm_fn_count"]
     asm_fn_code = scan["asm_fn_code"]
-    true_matched_code = source_metrics(report, scan)["true_matched_code"]
+    sm = source_metrics(report, scan)
+    true_matched_code = sm["true_matched_code"]
+    source_matched_code = sm["source_matched_code"]
+    source_pct = (source_matched_code / measures.total_code * 100.0) if measures.total_code else 0.0
     true_pct = (true_matched_code / measures.total_code * 100.0) if measures.total_code else 0.0
 
     # per-unit asm counts for the tables (match by report fn names)
@@ -1588,6 +1606,10 @@ def main() -> int:
         true_pct=true_pct,
         true_bytes=format_bytes(true_matched_code),
         asm_fn_count=asm_fn_count,
+        work_asm_count=scan.get("work_asm_count", asm_fn_count),
+        orig_asm_count=scan.get("original_asm_count", 0),
+        orig_asm_bytes=format_bytes(sm["original_asm_code"]),
+        source_pct=source_pct,
         asm_bytes=format_bytes(asm_fn_code),
         category_rows="\n".join(category_rows) or '<p class="meta">No categories defined.</p>',
         treemap_svg=treemap_svg,

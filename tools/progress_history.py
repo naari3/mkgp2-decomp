@@ -74,6 +74,11 @@ def entry_from_report(report_path: Path, sha: str, ts: str) -> Dict[str, Any]:
         scan = scan_repo()
         entry["asm_fn_count"] = scan["asm_fn_count"]
         entry["asm_fn_code"] = scan["asm_fn_code"]
+        # asm_fn_* is every asm function; work_* is what should still become
+        # C, original_* is asm in the original sources too (SDK, libraries)
+        for k in ("work_asm_count", "work_asm_code", "original_asm_count"):
+            if k in scan:
+                entry[k] = scan[k]
         entry.update(source_metrics(report, scan))
     except Exception as e:  # noqa: BLE001 — history append must not fail on scan
         print(f"warn: asm_fn scan failed ({e}); true-C keys omitted",

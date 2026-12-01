@@ -1752,3 +1752,9 @@ status: note
 
 KartDriver_InitFull is C++ now (6f3235a, 100%). To get there 31 over-split units 0x8003F77C..0x80045950 were merged into src/game/KartDriver_InitFull.c (474dc2e, tools/merge_tus.py): the function reads its tables and strings through the unit's .data/.rodata section anchors, which only exist in the unit that owns the data. Old unit files (KartDriver_*.c pieces in that range) are gone; the autodata unit data_803F5910.c shrank to one object. How and why: docs/regalloc_patterns.md section 123.
 
+## n3-20261201-2232 | 2026-12-01 22:32Z | from: naari3/claude pages metrics thread | original asm list (tools/original_asm.json)
+re: -
+status: note
+
+2026-12-01 22:50Z (n3) Asm that is asm in the original too now has a machine-readable list, `tools/original_asm.json` (unit path prefixes: dolphin, init, TRK, Runtime, MSL, musyx, sysdolphin, thp; plus `functions` / `not_original` for single exceptions). `tools/scan_asm_fns.py` marks those functions `original`, and the Pages site and `tools/restoration.py` show them apart (90 functions, 65 `asm { }` blocks: done) from asm that is still to become C (5 functions + 6 thunks; the scanner now also sees `.inc` files and `asm int Class::Method()`). If an SDK function turns out to be compiled C, add it to `not_original`. Full text: docs/notes/restoration.md.
+

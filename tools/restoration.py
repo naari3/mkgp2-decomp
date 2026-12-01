@@ -52,7 +52,7 @@ FAKEMATCH_KINDS = [
 # text and data order are fakematches; the extab table repairs the order of
 # hand-written exception tables and is counted apart.
 ORDER_TABLES = {'text': 'tools/text_order.json', 'data': 'tools/data_order.json', 'extab': 'tools/extab_order.json'}
-SCHEMA = 2      # raise when a number is added: `backfill` then measures each past day again
+SCHEMA = 3      # raise when a number is added: `backfill` then measures each past day again
 TYPEDEF = re.compile(r'^(?:typedef\s+)?(struct|union|class)\s+([A-Za-z_]\w*)\s*(?::[^{;]*)?\{', re.M)
 
 
@@ -242,6 +242,34 @@ def pragma_numbers(src):
             'top_files': sorted(per.items(), key=lambda kv: (-kv[1], kv[0]))[:40]}
 
 
+def asm_block_numbers(root):
+    """`asm { }` blocks inside C functions, apart from whole asm functions:
+    in units whose asm is the original's too (tools/original_asm.json), and elsewhere."""
+    from pathlib import Path
+    import scan_asm_fns
+    orig = scan_asm_fns.load_original(Path(root))
+    names = subprocess.run(['git', 'ls-files', '--', 'src'], cwd=root, capture_output=True, text=True).stdout.split('\n')
+    work = {}
+    original = 0
+    for f in names:
+        if not f.endswith(SRC_EXT):
+            continue
+        try:
+            t = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        if 'asm' not in t:
+            continue
+        n = len(re.findall(r'\basm\s*\{', scan_asm_fns._strip_comments(t)))
+        if not n:
+            continue
+        if scan_asm_fns.is_original('', f[len('src/'):], orig):
+            original += n
+        else:
+            work[f] = n
+    return {'work': sum(work.values()), 'original': original, 'work_files': sorted(work.items())}
+
+
 def nonmatching_numbers(root):
     """Units configure.py still links from the original object."""
     from pathlib import Path
@@ -273,6 +301,7 @@ def collect(root=ROOT, dol=None):
     part('offsets', lambda: offset_numbers(src))
     part('units', lambda: unit_numbers(src))
     part('asm', P.asm_numbers)
+    part('asm_blocks', lambda: asm_block_numbers(root))
     part('fakematch', lambda: fakematch_numbers(root))
     part('pragmas', lambda: pragma_numbers(src))
     part('nonmatching', lambda: nonmatching_numbers(root))
@@ -309,6 +338,10 @@ def summary(d):
         s.update(units=u['units'], units_addr_named=u['addr_named'], units_data_only=u['data_only'])
     if ok('asm'):
         s.update(asm_fns=d['asm']['asm_functions'], asm_with_c=d['asm']['with_c_body'])
+        if 'original_functions' in d['asm']:
+            s.update(asm_thunks=d['asm']['thunks'], asm_original=d['asm']['original_functions'])
+    if ok('asm_blocks'):
+        s.update(asm_blocks=d['asm_blocks']['work'], asm_blocks_original=d['asm_blocks']['original'])
     if ok('fakematch'):
         f = d['fakematch']
         o = f['order']
@@ -341,7 +374,9 @@ def table(s):
         ('Accesses by byte offset', '%s' % g('offset_accesses'), ''),
         ('Source units still named by address', '%s / %s' % (g('units_addr_named'), g('units')), pct(g('units_addr_named', 0), g('units', 0))),
         ('Data-only units', '%s' % g('units_data_only'), ''),
-        ('Inline-asm game functions', '%s (%s with C)' % (g('asm_fns'), g('asm_with_c')), ''),
+        ('Inline-asm functions still to become C', '%s (%s with C), +%s thunks' % (g('asm_fns'), g('asm_with_c'), g('asm_thunks')), ''),
+        ('  asm { } blocks still to become C', '%s' % g('asm_blocks'), ''),
+        ('Asm that is asm in the original too (SDK, libraries)', '%s fns, %s blocks' % (g('asm_original'), g('asm_blocks_original')), 'done'),
         ('Marked fakematches (comments)', '%s in %s files' % (g('fm_marks'), g('fm_files')), ''),
         ('Units reordered after compiling (text / data)', '%s (%s fns, %s data)' % (g('fm_reorder_units'), g('fm_reorder_text_fns'), g('fm_reorder_data_syms')), ''),
         ('Units with a declared extab order', '%s' % g('extab_order_units'), ''),
