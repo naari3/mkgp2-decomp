@@ -3793,7 +3793,7 @@ game/DrawEffect_Cb_KartTwoPlaneRing_Tick.c:
 	.sdata2     start:0x806D5640 end:0x806D5658
 
 game/autodata/sdata2_806D5658.c:
-	.sdata2     start:0x806D5658 end:0x806D6E38
+	.sdata2     start:0x806D5658 end:0x806D6E18
 
 game/DrawEffect_SmokePuff_Update.c:
 	extab       start:0x8000AB20 end:0x8000AB28
@@ -5510,9 +5510,6 @@ game/auto_801223E8_block.c:
 	.rodata     start:0x80332678 end:0x80355078
 	.data       start:0x80422208 end:0x8048DAA8
 
-game/autodata/data_8048DAA8.c:
-	.data       start:0x8048DAA8 end:0x8048DFB8
-
 game/autodata/rodata_80355078.c:
 	.rodata     start:0x80355078 end:0x80355840
 
@@ -5527,35 +5524,23 @@ game/NokoNokoChallenge_TransitionToResult.c:
 	extabindex  start:0x80024764 end:0x80024770
 	.text       start:0x80122E58 end:0x80122E80
 
-game/NokoNokoChallenge_GetCoinDivisor.c:
-	extab       start:0x8000BCF4 end:0x8000BCFC
-	extabindex  start:0x80024770 end:0x8002477C
-	.text       start:0x80122E80 end:0x80122FD8
-	.data       start:0x8048DFB8 end:0x8048E138
-
-game/MiniGameBase.cpp:
-	extab       start:0x8000BCFC end:0x8000BD04
-	extabindex  start:0x8002477C end:0x80024788
-	.text       start:0x80122FD8 end:0x80123050
+game/MiniGame.c:
+	extab       start:0x8000BCF4 end:0x8000BD9C
+	extabindex  start:0x80024770 end:0x800247AC
+	.text       start:0x80122E80 end:0x8012347C
+	.ctors      start:0x802E8908 end:0x802E890C
 	.rodata     start:0x803558A8 end:0x803558B8
-	.data       start:0x8048E138 end:0x8048E158
+	.data       start:0x8048DAA8 end:0x8048E178
 	.sdata      start:0x806CF460 end:0x806CF470
-	.sdata2     start:0x806D6E38 end:0x806D6E40
+	.sdata2     start:0x806D6E18 end:0x806D6E40
 
 game/autodata/sdata2_806D6E40.c:
 	.sdata2     start:0x806D6E40 end:0x806D7040
 
-game/MiniGame.c:
-	extab       start:0x8000BD04 end:0x8000BD8C
-	extabindex  start:0x80024788 end:0x80024794
-	.text       start:0x80123050 end:0x8012318C
-	.data       start:0x8048E158 end:0x8048E178
-
 game/ZoneList.c:
-	extab       start:0x8000BD8C end:0x8000BE44
-	extabindex  start:0x80024794 end:0x8002483C
-	.text       start:0x8012318C end:0x80123F34
-	.ctors      start:0x802E8908 end:0x802E890C
+	extab       start:0x8000BD9C end:0x8000BE44
+	extabindex  start:0x800247AC end:0x8002483C
+	.text       start:0x8012347C end:0x80123F34
 	.rodata     start:0x803558B8 end:0x803558E8
 	.data       start:0x8048E178 end:0x8048E1C0
 	.sdata      start:0x806CF470 end:0x806CF488

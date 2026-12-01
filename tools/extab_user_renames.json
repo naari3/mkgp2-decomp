@@ -2942,7 +2942,24 @@
     "__ct__9CGameCoinFv": "CGameCoin_Init",
     "__ct__8RivalRunFv": "RivalRun_Init",
     "__ct__22MiniGame_CoinChallengeFv": "MiniGame_CoinChallenge_Init",
-    "__ct__16JumpDistanceModeFv": "JumpDistanceMode_Init"
+    "__ct__16JumpDistanceModeFv": "JumpDistanceMode_Init",
+    "__dt__7clCGameFv": "dtor_80122FD8",
+    "__dt__11clJobRunnerFv": "dtor_8002CDF4",
+    "__vt__7clCGame": "lbl_8048E144",
+    "Update__7clCGameFv": "fn_801232D8",
+    "Draw__7clCGameFv": "fn_801232DC",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__sinit_MiniGame_c": "fn_801232E0",
+    "@121": "@etb_8000BCF4",
+    "@122": "@eti_80024770",
+    "@125": "@etb_8000BCFC",
+    "@126": "@eti_8002477C",
+    "@146": "@etb_8000BD04",
+    "@147": "@eti_80024788",
+    "@179": "@etb_8000BD8C",
+    "@180": "@eti_80024794",
+    "@192": "@etb_8000BD94",
+    "@193": "@eti_800247A0"
   },
   "src/game/KartFx.c": {
     "extab_KartFx_MasterTick": "@etb_8000A720",
@@ -3486,14 +3503,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_Free"
   },
-  "src/game/MiniGameBase.cpp": {
-    "__dt__7clCGameFv": "dtor_80122FD8",
-    "__dt__11clJobRunnerFv": "dtor_8002CDF4",
-    "__vt__7clCGame": "lbl_8048E144",
-    "Update__7clCGameFv": "fn_801232D8",
-    "Draw__7clCGameFv": "fn_801232DC",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/CardUnpackLegacy.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -3770,10 +3779,6 @@
     "__vt__7BoxZone": "BoxZone_vtable_8048E1A0",
     "__vt__8QuadZone": "QuadZone_vtable_8048E184",
     "__vt__8TaskMode": "TaskMode_vtable_8048E1CC",
-    "extab_MiniGame_GetTimerValue": "@etb_8000BD8C",
-    "extabindex_MiniGame_GetTimerValue": "@eti_80024794",
-    "extab_fn_801232E0": "@etb_8000BD94",
-    "extabindex_fn_801232E0": "@eti_800247A0",
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
     "__dt__11clJobRunnerFv": "dtor_8002CDF4",
     "__dt__9clAttractFv": "fn_80123FDC",

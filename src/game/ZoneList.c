@@ -1,16 +1,14 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
- * Mini-game helpers: the per-cup timer lookup and the trigger-zone lists
- * (box and quad zones chained through `next`, vtable at +4) plus a small
- * game-mode wrapper clAttract (now in ZoneList_Attract.cpp). The area
- * classes own their compiler-emitted vtables and RTTI.
+ * Trigger-zone lists (box and quad zones chained through `next`, vtable at
+ * +4). The area classes own their compiler-emitted vtables and RTTI. The
+ * game-mode wrapper clAttract is in ZoneList_Attract.cpp; the mini-game
+ * lookups that used to head this file are in MiniGame.c, whose translation
+ * unit ends right before this one.
  *
  * Built with GC/2.7: the zone ctors schedule src loads across the stores
  * to `this`, which GC/1.3.2 never does.
- *
- * Still asm: the colour table init (dynamic init of tables this unit does
- * not own).
  */
 #include "game/types/size_t.h"
 C_REGION_END
@@ -19,13 +17,7 @@ C_REGION_END
 #include "game/types/Vec3.h"
 
 extern "C" {
-extern int g_cupId;
-extern int g_roundIndex;
-extern int g_ccClass;
-extern int MiniGame_GetTimerValue_rodata_80355078[][3][2];
-extern int MiniGame_GetTimerValue_rodata_803554E0[][3][2];
 extern const float lbl_806D6E50;
-extern unsigned char IsCardValid(void);
 extern float Vec3_Magnitude(const Vec3 *v);
 extern void Vec3_Normalize(const Vec3 *in, Vec3 *out);
 extern void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
@@ -34,215 +26,9 @@ extern void *fn_8014F6A4(void);
 }
 
 
-extern "C" {
-extern unsigned int lbl_806D6E18;
-extern unsigned int lbl_806D6E1C;
-extern unsigned int lbl_806D6E20;
-extern unsigned int lbl_806D6E24;
-extern unsigned int lbl_806D6E28;
-extern unsigned int lbl_806D6E2C;
-extern unsigned int lbl_806D6E30;
-extern unsigned int lbl_806D6E34;
-extern unsigned int lbl_8048DAA8[];
-#ifdef NON_MATCHING
-void fn_801232E0(void);
-#else
-void fn_801232E0(void);
-#endif
-
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_fn_801232E0[8] = {
-    0x90, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-
-
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801232E0 = {
-    (void *)&fn_801232E0, 0x0000019C, (void *)extab_fn_801232E0
-};
-
-
-
-}
-
-
 void *operator new(size_t size);
 
 void operator delete(void *p);
-
-extern "C" int IsUraCourseFromSubMode(void) {
-    return g_roundIndex > 3 ? 1 : 0;
-}
-
-static inline int CupIndex(void) {
-    int cup = g_cupId;
-    if (cup >= 9) {
-        cup -= 9;
-    } else {
-        cup -= 1;
-    }
-    return cup;
-}
-
-extern "C" int fn_801231AC(void) {
-    int cup = CupIndex();
-    if (cup < 0 || IsUraCourseFromSubMode() < 0) {
-        return 0;
-    }
-    return 0;
-}
-
-extern "C" int MiniGame_GetTimerValue(void) {
-    int cup = CupIndex();
-    int ura = IsUraCourseFromSubMode();
-    int cc = g_ccClass;
-    if (cup < 0 || ura < 0 || cc < 0) {
-        return 0;
-    }
-    if (IsCardValid() == 0) {
-        return MiniGame_GetTimerValue_rodata_803554E0[cup][cc][ura];
-    }
-    return MiniGame_GetTimerValue_rodata_80355078[cup][cc][ura];
-}
-
-extern "C" void fn_801232D8(void) {
-}
-
-extern "C" void fn_801232DC(void) {
-}
-
-#ifdef NON_MATCHING
-/*
- * Equivalent C for the PC port (docs/nonmatching_c.md). Dynamic initializer
- * of 24 {int,int} tables that follow the 0xC0-byte pointer table at
- * lbl_8048DAA8: it writes the terminating pair of each table from four
- * constant {-1,-1}-style end markers in .sdata2 (see docs/gave_up.md for the
- * original shape: `Pair tbl[N] = { ..., kEndX };`).
- */
-static void ZoneList_SetEnd(unsigned int base, unsigned int pairOff, unsigned int a, unsigned int b) {
-    unsigned int *p = (unsigned int *)((char *)lbl_8048DAA8 + base + pairOff);
-    p[0] = a;
-    p[1] = b;
-}
-
-extern "C" void fn_801232E0(void) {
-    int i;
-    for (i = 0; i < 6; i++) {
-        ZoneList_SetEnd(0x0C0 + i * 0x30, 0x28, lbl_806D6E18, lbl_806D6E1C);
-        ZoneList_SetEnd(0x1E0 + i * 0x28, 0x20, lbl_806D6E28, lbl_806D6E2C);
-        ZoneList_SetEnd(0x2D0 + i * 0x28, 0x20, lbl_806D6E20, lbl_806D6E24);
-        ZoneList_SetEnd(0x3C0 + i * 0x38, 0x30, lbl_806D6E30, lbl_806D6E34);
-    }
-}
-#else
-extern "C" asm void fn_801232E0(void) { /* 0x801232E0 size:0x19C */
-    nofralloc
-    stwu r1, -0x80(r1)
-    lis r3, lbl_8048DAA8@ha
-    lwz r11, lbl_806D6E20(r2)
-    stmw r14, 0x38(r1)
-    addi r16, r3, lbl_8048DAA8@l
-    addi r15, r16, 0x3f8
-    lwz r10, lbl_806D6E24(r2)
-    addi r4, r16, 0x398
-    addi r9, r16, 0x2d0
-    addi r8, r16, 0x2f8
-    addi r7, r16, 0x320
-    addi r6, r16, 0x348
-    addi r5, r16, 0x370
-    stw r15, 0x34(r1)
-    addi r15, r16, 0x430
-    lwz r3, lbl_806D6E30(r2)
-    addi r14, r16, 0x3c0
-    lwz r0, lbl_806D6E34(r2)
-    addi r19, r16, 0xc0
-    lwz r17, lbl_806D6E18(r2)
-    addi r20, r16, 0xf0
-    lwz r18, lbl_806D6E1C(r2)
-    addi r21, r16, 0x120
-    stw r15, 0x28(r1)
-    addi r22, r16, 0x150
-    addi r15, r16, 0x468
-    addi r23, r16, 0x180
-    stw r15, 0x2c(r1)
-    addi r24, r16, 0x1b0
-    addi r15, r16, 0x4a0
-    lwz r25, lbl_806D6E28(r2)
-    stw r15, 0x30(r1)
-    addi r15, r16, 0x4d8
-    lwz r26, lbl_806D6E2C(r2)
-    addi r27, r16, 0x1e0
-    stw r11, 0x20(r4)
-    addi r28, r16, 0x208
-    addi r29, r16, 0x230
-    addi r30, r16, 0x258
-    addi r31, r16, 0x280
-    addi r12, r16, 0x2a8
-    stw r10, 0x24(r4)
-    lwz r4, 0x34(r1)
-    stw r17, 0x20(r1)
-    stw r3, 0x30(r4)
-    stw r0, 0x34(r4)
-    lwz r4, 0x28(r1)
-    stw r18, 0x24(r1)
-    stw r3, 0x30(r4)
-    stw r0, 0x34(r4)
-    lwz r4, 0x2c(r1)
-    stw r17, 0x28(r19)
-    stw r3, 0x30(r4)
-    stw r0, 0x34(r4)
-    lwz r4, 0x30(r1)
-    stw r18, 0x2c(r19)
-    stw r17, 0x28(r20)
-    stw r18, 0x2c(r20)
-    stw r17, 0x28(r21)
-    stw r18, 0x2c(r21)
-    stw r17, 0x28(r22)
-    stw r18, 0x2c(r22)
-    stw r17, 0x28(r23)
-    stw r18, 0x2c(r23)
-    stw r17, 0x28(r24)
-    stw r18, 0x2c(r24)
-    stw r25, 0x18(r1)
-    stw r26, 0x1c(r1)
-    stw r25, 0x20(r27)
-    stw r26, 0x24(r27)
-    stw r25, 0x20(r28)
-    stw r26, 0x24(r28)
-    stw r25, 0x20(r29)
-    stw r26, 0x24(r29)
-    stw r25, 0x20(r30)
-    stw r26, 0x24(r30)
-    stw r25, 0x20(r31)
-    stw r26, 0x24(r31)
-    stw r25, 0x20(r12)
-    stw r26, 0x24(r12)
-    stw r11, 0x10(r1)
-    stw r10, 0x14(r1)
-    stw r11, 0x20(r9)
-    stw r10, 0x24(r9)
-    stw r11, 0x20(r8)
-    stw r10, 0x24(r8)
-    stw r11, 0x20(r7)
-    stw r10, 0x24(r7)
-    stw r11, 0x20(r6)
-    stw r10, 0x24(r6)
-    stw r11, 0x20(r5)
-    stw r10, 0x24(r5)
-    stw r3, 0x8(r1)
-    stw r0, 0xc(r1)
-    stw r3, 0x30(r14)
-    stw r0, 0x34(r14)
-    stw r3, 0x30(r4)
-    stw r0, 0x34(r4)
-    stw r3, 0x30(r15)
-    stw r0, 0x34(r15)
-    lmw r14, 0x38(r1)
-    addi r1, r1, 0x80
-    blr
-}
-#endif
 
 extern "C" void fn_8012347C(void) {
 }
@@ -494,5 +280,3 @@ unsigned char clAreaDataSimple::Contains(Vec3 *pos) {
 
 clAreaDataSimple::~clAreaDataSimple() {
 }
-
-__declspec(section ".ctors") static void *const fn_801232E0_ctor_ref = (void *)fn_801232E0;

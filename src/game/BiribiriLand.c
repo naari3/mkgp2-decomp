@@ -106,7 +106,7 @@ struct BiribiriScene {
 
 #include "game/types/clJobRunner.h"
 
-/* The mini-game base; its key function and table live with MiniGameBase.cpp. */
+/* The mini-game base; its key function and table live in MiniGame.c. */
 struct clCGame : clJobRunner {
     float x4;
     clCGame() {
