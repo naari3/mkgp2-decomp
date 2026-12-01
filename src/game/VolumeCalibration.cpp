@@ -103,31 +103,42 @@ void clCab::Draw()
     }
 }
 
-#ifdef NON_MATCHING
-/* NON_MATCHING: equivalent C++, instruction-identical except a register
- * permutation in the jvs-load head (see below). */
+/* fakematch (hand): `#pragma scheduling 603` for this one function. With the
+ * default 750 model the pre-colouring scheduler issues the entry move
+ * `mr r30,r3` in the same cycle as the `lis`, the jvs address `addi` then
+ * does not overlap r3 and takes it (base r3, `this` through r30 everywhere).
+ * The 603 model issues one integer instruction per cycle, the `addi` comes
+ * before the move, interferes with r3 and takes r5; the first block then
+ * keeps using `this` in r3 (target). Putting the pragma on the whole file
+ * breaks the other three functions. Natural: unknown, the same body without
+ * the pragma.
+ * The two pedals are a loop over a local array (the compiler unrolls it and
+ * turns the array into registers): that gives accel r4 / brake r0 / steer r5
+ * and r3 for the compare temporaries. Three named locals and three written
+ * out blocks give accel r4 / brake r5 / steer r3 / temp r0. */
+#pragma scheduling 603
 int clCab::Update()
 {
     InputPlayer *pad;
-    int accel = g_jvsOperatorBits.accel;
-    int brake = g_jvsOperatorBits.brake;
-    int s = g_jvsOperatorBits.steer;
+    int v[2];
+    int i;
+    int s;
 
+    v[0] = g_jvsOperatorBits.accel;
+    v[1] = g_jvsOperatorBits.brake;
+    s = g_jvsOperatorBits.steer;
     steer = s;
     if (steerMin > s) {
         steerMin = s;
     } else if (steerMax < s) {
         steerMax = s;
     }
-    if (accelMin > accel) {
-        accelMin = accel;
-    } else if (accelMax < accel) {
-        accelMax = accel;
-    }
-    if (brakeMin > brake) {
-        brakeMin = brake;
-    } else if (brakeMax < brake) {
-        brakeMax = brake;
+    for (i = 0; i < 2; i++) {
+        if ((&accelMin)[i * 2] > v[i]) {
+            (&accelMin)[i * 2] = v[i];
+        } else if ((&accelMax)[i * 2] < v[i]) {
+            (&accelMax)[i * 2] = v[i];
+        }
     }
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (pad->Pressed(0x401) == 1) {
@@ -139,102 +150,7 @@ int clCab::Update()
     }
     return -2;
 }
-#else
-/* Update stays asm: the C body above is instruction-identical except a
- * register permutation in the jvs-load head (target keeps `this` in r3 for
- * the first store/load and loads the channels into base=r5/accel=r4/
- * brake=r0; CW moves `this` to r30 at entry, so base=r3/brake=r5/temp=r0).
- */
-asm int clCab::Update()
-{
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, g_jvsOperatorBits@ha
-    stw r0, 0x14(r1)
-    addi r5, r4, g_jvsOperatorBits@l
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lhz r4, 0xa(r5)
-    lhz r0, 0xc(r5)
-    lhz r5, 0x8(r5)
-    stw r5, 0x4(r3)
-    lwz r3, 0x10(r3)
-    cmpw r3, r5
-    ble VolumeCalibration_Tick_L_80039F20
-    stw r5, 0x10(r30)
-    b VolumeCalibration_Tick_L_80039F30
-    VolumeCalibration_Tick_L_80039F20:
-    lwz r3, 0x14(r30)
-    cmpw r3, r5
-    bge VolumeCalibration_Tick_L_80039F30
-    stw r5, 0x14(r30)
-    VolumeCalibration_Tick_L_80039F30:
-    lwz r3, 0x18(r30)
-    cmpw r3, r4
-    ble VolumeCalibration_Tick_L_80039F44
-    stw r4, 0x18(r30)
-    b VolumeCalibration_Tick_L_80039F54
-    VolumeCalibration_Tick_L_80039F44:
-    lwz r3, 0x1c(r30)
-    cmpw r3, r4
-    bge VolumeCalibration_Tick_L_80039F54
-    stw r4, 0x1c(r30)
-    VolumeCalibration_Tick_L_80039F54:
-    lwz r3, 0x20(r30)
-    cmpw r3, r0
-    ble VolumeCalibration_Tick_L_80039F68
-    stw r0, 0x20(r30)
-    b VolumeCalibration_Tick_L_80039F78
-    VolumeCalibration_Tick_L_80039F68:
-    lwz r3, 0x24(r30)
-    cmpw r3, r0
-    bge VolumeCalibration_Tick_L_80039F78
-    stw r0, 0x24(r30)
-    VolumeCalibration_Tick_L_80039F78:
-    bl GetInputManager
-    li r4, 0x0
-    bl InputMgr_GetPlayer
-    lwz r12, 0x0(r3)
-    mr r31, r3
-    li r4, 0x401
-    lwz r12, 0x20(r12)
-    mtctr r12
-    bctrl
-    clrlwi r0, r3, 24
-    cmplwi r0, 0x1
-    bne VolumeCalibration_Tick_L_80039FB0
-    li r3, -0x4
-    b VolumeCalibration_Tick_L_80039FF4
-    VolumeCalibration_Tick_L_80039FB0:
-    bl StrPcb_GetInstance
-    bl StrPcb_GetReceivedPosData
-    stw r3, 0x8(r30)
-    mr r3, r31
-    li r4, 0x40
-    lwz r12, 0x0(r31)
-    lwz r12, 0x20(r12)
-    mtctr r12
-    bctrl
-    clrlwi r0, r3, 24
-    cmplwi r0, 0x1
-    bne VolumeCalibration_Tick_L_80039FF0
-    bl StrPcb_GetInstance
-    li r4, 0xc
-    li r5, 0x0
-    bl StrPcb_SetStatusBits
-    VolumeCalibration_Tick_L_80039FF0:
-    li r3, -0x2
-    VolumeCalibration_Tick_L_80039FF4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
-}
-#endif
+#pragma scheduling reset
 
 clCab::~clCab()
 {
@@ -253,22 +169,3 @@ extern "C" clCab *VolumeCalibration_Ctor(void)
 {
     return new clCab;
 }
-
-/* Update is asm, so CW emits no extab for it; its entry is emitted by hand
- * (renamed into extab/extabindex by tools/postprocess_extab_user.py and put
- * in place by tools/extab_order.json). */
-extern "C" void Update__5clCabFv(void);
-
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned int extab_clCab_Update[2] = {
-    0x10080000, 0x00000000
-};
-
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct {
-    void *fn;
-    unsigned int fn_size;
-    const void *extab;
-} extabindex_clCab_Update = {
-    (void *)&Update__5clCabFv, 0x00000130, extab_clCab_Update
-};
