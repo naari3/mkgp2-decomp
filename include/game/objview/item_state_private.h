@@ -11,7 +11,9 @@ typedef struct Item {
     float scale;
     unsigned char pad30[0x3C - 0x30];
     unsigned char x3c;
-    unsigned char pad3d[0x8C - 0x3D];
+    unsigned char pad3d[0x48 - 0x3D];
+    float transform[3][4];
+    unsigned char pad78[0x8C - 0x78];
     unsigned char flags8c;
     char tracking;
     char hit;

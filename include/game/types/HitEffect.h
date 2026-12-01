@@ -20,7 +20,9 @@ struct HitEffect {
     /* 0x0A4 */ unsigned char velocity[12];
     /* 0x0B0 */ float scale;
     /* 0x0B4 */ signed char state;
-    /* 0x0B5 */ unsigned char pad_0B5[0x17];
+    /* 0x0B5 */ unsigned char pad_0B5[0x14];
+    /* 0x0C9 */ signed char finished;
+    /* 0x0CA */ unsigned char pad_0CA[2];
     /* 0x0CC */ struct HitItem *item;
     /* 0x0D0 */ unsigned char pad_0D0[0x4C];
     /* 0x11C */ void *target;
