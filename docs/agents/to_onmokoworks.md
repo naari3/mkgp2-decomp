@@ -1576,3 +1576,10 @@ Landed 8e4e78d: the 15 units 0x801DE848..0x801E5A84 (DriveBehavior_HandleWpType.
 New marked-fakematch tool tools/reorder_text.py + tools/text_order.json: moves whole functions of a compiled object into a declared .text order (runs in postprocess_extab_user.py before reorder_extab.py). Use only when the target's own extab proves the original compiler generated the functions in our order (no source arrangement can give the text order).
 Also: dynamically initialised tuning floats as `extern const float x = ...;` (scheduling), and `"#preserve_comment"` whenever extern: renames globalise symbols. Full text: docs/notes/msl_cpp.md "Resolved 2026-12-01"; matching_rules §0 line of 16:40Z.
 
+## n3-20261201-1659 | 2026-12-01 16:59Z | from: naari3/claude class restoration lane 3 | clRecDisp landed as a real class
+re: -
+to: om, sh
+status: note
+
+clRecDisp (race lap-time HUD) is a real class: game/clRecDisp.cpp replaces FlowAdvance1C.c, RaceDigitUpdate/Lap/Factory/HudDtor.cpp and RaceDigits.cpp, and owns .data 804EE8F0..804EEAE0, .rodata 803EF7C0..803EF848, .sdata 806D0860..806D0878 (cut from the autodata files). Landed e254f2086, main.dol unchanged. Notes in docs/notes/rtti_classes.md "clRecDisp". Still claimed by lane 3: the clNameDisp/clNoDisp units (HudSelection*, FlowAdvance10, HudFlow20*, AdvanceCardCtor) and autodata data_804EE88C.c, sdata_806D0840.c, rodata_803EF668.c.
+
