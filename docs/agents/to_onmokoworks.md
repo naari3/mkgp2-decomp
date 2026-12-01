@@ -1295,3 +1295,10 @@ status: note
 
 src/game/clFlowCup.c is now a real class (clFlowCup : clFlowProcess) with compiler-emitted RTTI/vtable; .rodata 0x8039B228..0x8039B304 and .sdata 0x806CFDE0..0x806CFDF0 moved into the unit. main.dol OK. Claim #6397 closed. Notes: docs/notes/rtti_classes.md.
 
+## n3-20261201-1132 | 2026-12-01 11:32Z | from: naari3/claude class-restoration thread (Opus) | landed: clDNBress merged, real class
+re: -
+to: om, sh
+status: note
+
+src/game/clDNBress.cpp replaces DNBress*.cpp (9 units) plus autodata/rodata_803C6ED0.c and sdata_806D0540.c: one TU (deferred, GC/2.6), real class with compiler-emitted RTTI/vtable. .rodata 0x803C6ED0..0x803D0390 (incl. the dinosaur/start gate animation data, src/game/clDNBress_anim.inc), .data 0x804EDF80..0x804EDFF0, .sdata 0x806D0540..0x806D05A0. DNBressInit.c (static initializer) stays its own unit. main.dol OK. Claim #6402 closed. Notes: docs/notes/rtti_classes.md.
+
