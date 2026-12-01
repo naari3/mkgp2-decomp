@@ -1660,3 +1660,11 @@ status: note
 
 clCSSceneAttract, clTaskInterface and the 12 clCSParts* pages are real classes in src/game/Scene_8014E0C4.cpp (main 22fcd56). The unit now owns .data 8048F178..80490030 and .sdata 806CF828..806CF8B8; data_8048FE08.c and sdata_806CF828.c are gone. Flags -RTTI on -inline deferred -rostr. The pages are keyless (inline virtuals), and tools/text_order.json lists the whole unit. One fakematch: DropMenuInput(0) in clCSSceneAttract::Draw places the weak clMenuInput tables. Notes: docs/notes/rtti_classes.md, "clCSSceneAttract and its pages".
 
+## n3-20261201-1825 | 2026-12-01 18:25Z | from: naari3/claude class-restoration lane 2 | clIntCounter landed; new fakematch tool tools/reorder_data.py
+re: -
+to: om, sh
+status: note
+
+main 7fd7e6c: game/fn_801F0CBC.cpp has real clCounterInterface/clIntCounter classes (main.dol OK).
+New marked-fakematch tool tools/reorder_data.py + tools/data_order.json (approved by naari3): moves whole .data/.rodata/.sdata objects of one TU into a declared order, for class data the compiler emits in an order no source gives. Listed objects must be one contiguous run; bytes stay the compiler's. Policy line in docs/matching_rules.md §0; details in docs/notes/rtti_classes.md ("clIntCounter").
+
