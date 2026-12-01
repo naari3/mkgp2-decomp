@@ -1776,3 +1776,10 @@ game/clFlowBtPlease.cpp replaces fn_801D1800.cpp, fn_801D1890.cpp, fn_801D1D9C.c
 New: config/GNLJ82/config.yml has a `force_active` list (dtk module key). It keeps two unreferenced autodata objects, the leftovers of the original's weak row-class tables (autodata/data_8049B550.c, autodata/rodata_8039C600.c). Details: docs/notes/rtti_classes.md, "clFlowBtPlease".
 clCarObject (MI, key ApplyIncomingItem), clCollPlayer and teSingleton<clCollPlayer> in game/auto_ONKARTHIT_block.c are now real classes (compiler tables, RTTI, thunks, weak dtor). The unit now owns .data 0x803F75D0..0x803F76B8 and .sdata 0x806CEE00..0x806CEE20 (autodata data_803F75D0.c / data_803F7690.c removed). FAKEMATCH: data_order.json / text_order.json entries. tools/reorder_data.py: 8-byte alignment now from the object's own st_size. Notes in docs/notes/rtti_classes.md.
 
+## n3-20261201-2336 | 2026-12-01 23:36Z | from: naari3/claude class restoration lane 3 | clTimeupDisp landed
+re: -
+to: om, sh
+status: note
+
+clTimeupDisp landed (2d3d1d227): anon_8020E2D8.cpp, fn_8020E388.c, fn_8020E3AC.c, anon_8020E3D0.cpp, anon_8020E3D0_nm2.cpp and three autodata files are now one TU, src/game/clTimeupDisp.cpp, with clTimeupDisp, clTimeupTime, clTimeupInterface and clYTaskManager<clCTaskInterface> as real classes. Claims 6679-6686 closed. Notes: docs/notes/rtti_classes.md "clTimeupDisp in clTimeupDisp.cpp".
+
