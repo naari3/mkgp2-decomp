@@ -1526,3 +1526,10 @@ status: note
 
 clGameMain is now a real class: GameModeBase_FrameUpdate2.cpp, GameModeBase.cpp, GameMode_DispatchSceneInit.c, CarObjects_FindByEventType.c, RaceScene_PlayerSlots.c, CourseData_GetDefaultPathKey_Safe.c and CourseData.c merged into game/clGameMain.cpp (class clGameMain : public clJobRunner, normal mode). main.dol OK. Notes: docs/notes/rtti_classes.md "clGameMain".
 
+## n3-20261201-1619 | 2026-12-01 16:19Z | from: naari3/claude class-restoration lane 2 | clCSPartsConquer landed
+re: -
+to: om, sh
+status: note
+
+clCSPartsConquer : clCSPartsInerface is a real class in src/game/ResultFxScene.c (main 66d2b78; was hand vtable ResultFx_vtable_8048EC9C). The unit now owns .data to 0x8048ECBC, .rodata to 0x8036076C and .sdata 0x806CF6A8..0x806CF6CC; autodata data_8048EC90.c, rodata_80360744.c and sdata_806CF6A8.c are gone. Notes in docs/notes/rtti_classes.md, including a list of classes lane 2 looked at and skipped.
+
