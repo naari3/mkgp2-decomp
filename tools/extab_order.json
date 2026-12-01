@@ -1581,7 +1581,6 @@
       "dtor_8007D0D4"
     ]
   },
-
   "src/game/SpeedHud.cpp": [
     "fn_80251CEC",
     "fn_802524C8",
@@ -4558,5 +4557,43 @@
       "__dt__14NodeHolder<Pv>Fv",
       "dtor_8005FF74"
     ]
-  }
+  },
+  "src/game/KartDriver_InitFull.c": [
+    "RenderObj_UseItem",
+    "KartMovement_EquipItem",
+    "KartItem_CancelIfNotForced",
+    "KartMovement_ResetOnTimeout",
+    "KartMovement_ResetOnGoal",
+    "ItemHit_CommonKnockdown",
+    "SetAnimWallHitA",
+    "SetAnimWallHitB",
+    "SetAnimSpin",
+    "KartReaction_Front",
+    "KartReaction_Side",
+    "KartReaction_Rear",
+    "KartDriver_GetJointPosition",
+    "KartDriver_GetJointMatrix4x3",
+    "KartDriver_GetJointByIdx",
+    "KartDriver_GetKartRootMtx",
+    "KartDriver_SetJointPosY_Slot3d",
+    "KartDriver_SetJointPosY_Slot3c",
+    "KartDriver_SetJointPosY_Slot3b",
+    "KartDriver_SetJointPosY_Slot3a",
+    "KartDriver_SetEulerY_4Joints_LastMirrored",
+    "KartDriver_SetUniformScale_4Wheels",
+    "KartDriver_TriggerSlotC3Action",
+    "KartDriver_TickAction_79234",
+    "KartDriver_TickAction_79244",
+    "KartDriver_TickAction_79260",
+    "KartDriver_TickAction_79268_AndSetSlot5aEulerZ",
+    "KartDriver_TickAction_78778",
+    "KartDriver_TickAction_78a3c",
+    "KartDriver_TickAction_78d00",
+    "KartDriver_Render",
+    "KartDriver_RenderTimed",
+    "RenderObj_ItemStateMachine",
+    "RenderObj_ItemStateMachine_Timed",
+    "KartDriver_Init",
+    "KartDriver_InitFull"
+  ]
 }

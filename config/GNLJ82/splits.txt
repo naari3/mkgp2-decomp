@@ -628,7 +628,7 @@ game/autodata/sdata_806CEDB8.c:
 	.sdata      start:0x806CEDB8 end:0x806CEDF0
 
 game/autodata/data_803F5910.c:
-	.data       start:0x803F5910 end:0x803F5BF4
+	.data       start:0x803F5910 end:0x803F5928
 
 game/ClRomTable_PurgeAll.c:
 	extab       start:0x80005F6C end:0x80005F74
@@ -820,158 +820,12 @@ game/KartItem_CancelAndQueueDefault.c:
 	extabindex  start:0x8001FDCC end:0x8001FDD8
 	.text       start:0x8003F668 end:0x8003F77C
 
-game/RenderObj_UseItem.c:
-	extab       start:0x80006180 end:0x80006188
-	extabindex  start:0x8001FDD8 end:0x8001FDE4
-	.text       start:0x8003F77C end:0x8003FFD0
-	.data       start:0x803F5BF4 end:0x803F5C24
-
-game/KartMovement_EquipItem.c:
-	extab       start:0x80006188 end:0x80006190
-	extabindex  start:0x8001FDE4 end:0x8001FDF0
-	.text       start:0x8003FFD0 end:0x800404C4
-
-game/KartItem_CancelIfNotForced.c:
-	extab       start:0x80006190 end:0x80006198
-	extabindex  start:0x8001FDF0 end:0x8001FDFC
-	.text       start:0x800404C4 end:0x80040600
-
-game/KartMovement_GetCurrentItemId.c:
-	.text       start:0x80040600 end:0x80040608
-
-game/KartMovement_Reset.c:
-	extab       start:0x80006198 end:0x800061C8
-	extabindex  start:0x8001FDFC end:0x8001FE44
-	.text       start:0x80040608 end:0x80040C24
-
-game/KartReaction.c:
-	extab       start:0x800061C8 end:0x800061E0
-	extabindex  start:0x8001FE44 end:0x8001FE68
-	.text       start:0x80040C24 end:0x80040D84
-
-game/KartDriver_GetJointPosition.c:
-	extab       start:0x800061E0 end:0x800061E8
-	extabindex  start:0x8001FE68 end:0x8001FE74
-	.text       start:0x80040D84 end:0x80040DFC
-
-game/KartDriver_GetJointMatrix4x3.c:
-	extab       start:0x800061E8 end:0x800061F0
-	extabindex  start:0x8001FE74 end:0x8001FE80
-	.text       start:0x80040DFC end:0x80040E9C
-
-game/KartDriver_GetJointByIdx.c:
-	extab       start:0x800061F0 end:0x800061F8
-	extabindex  start:0x8001FE80 end:0x8001FE8C
-	.text       start:0x80040E9C end:0x80041748
-
-game/KartDriver_GetKartRootMtx.c:
-	extab       start:0x800061F8 end:0x80006200
-	extabindex  start:0x8001FE8C end:0x8001FE98
-	.text       start:0x80041748 end:0x8004178C
-
-game/KartDriver_SetJointPosY_Slot3d.c:
-	extab       start:0x80006200 end:0x80006208
-	extabindex  start:0x8001FE98 end:0x8001FEA4
-	.text       start:0x8004178C end:0x80041858
-
-game/KartDriver_SetJointPosY_Slot3c.c:
-	extab       start:0x80006208 end:0x80006210
-	extabindex  start:0x8001FEA4 end:0x8001FEB0
-	.text       start:0x80041858 end:0x80041924
-
-game/KartDriver_SetJointPosY_Slot3b.c:
-	extab       start:0x80006210 end:0x80006218
-	extabindex  start:0x8001FEB0 end:0x8001FEBC
-	.text       start:0x80041924 end:0x800419F0
-
-game/KartDriver_SetJointPosY_Slot3a.c:
-	extab       start:0x80006218 end:0x80006220
-	extabindex  start:0x8001FEBC end:0x8001FEC8
-	.text       start:0x800419F0 end:0x80041ABC
-
-game/KartDriver_SetEulerY_4Joints_LastMirrored.c:
-	extab       start:0x80006220 end:0x80006228
-	extabindex  start:0x8001FEC8 end:0x8001FED4
-	.text       start:0x80041ABC end:0x80041D80
-
-game/KartDriver_SetUniformScale_4Wheels.c:
-	extab       start:0x80006228 end:0x80006230
-	extabindex  start:0x8001FED4 end:0x8001FEE0
-	.text       start:0x80041D80 end:0x80041FE0
-
-game/KartDriver_TriggerSlotC3Action.c:
-	extab       start:0x80006230 end:0x80006238
-	extabindex  start:0x8001FEE0 end:0x8001FEEC
-	.text       start:0x80041FE0 end:0x80042030
-
-game/KartDriver_TickAction_79234.c:
-	extab       start:0x80006238 end:0x80006240
-	extabindex  start:0x8001FEEC end:0x8001FEF8
-	.text       start:0x80042030 end:0x80042080
-
-game/KartDriver_TickAction_79244.c:
-	extab       start:0x80006240 end:0x80006248
-	extabindex  start:0x8001FEF8 end:0x8001FF04
-	.text       start:0x80042080 end:0x800420D0
-
-game/KartDriver_TickAction_79260.c:
-	extab       start:0x80006248 end:0x80006250
-	extabindex  start:0x8001FF04 end:0x8001FF10
-	.text       start:0x800420D0 end:0x80042120
-
-game/KartDriver_TickAction_79268_AndSetSlot5aEulerZ.c:
-	extab       start:0x80006250 end:0x80006258
-	extabindex  start:0x8001FF10 end:0x8001FF1C
-	.text       start:0x80042120 end:0x80042238
-
-game/KartDriver_TickAction_78778.c:
-	extab       start:0x80006258 end:0x80006260
-	extabindex  start:0x8001FF1C end:0x8001FF28
-	.text       start:0x80042238 end:0x80042288
-
-game/KartDriver_TickAction_78a3c.c:
-	extab       start:0x80006260 end:0x80006268
-	extabindex  start:0x8001FF28 end:0x8001FF34
-	.text       start:0x80042288 end:0x800422D8
-
-game/KartDriver_TickAction_78d00.c:
-	extab       start:0x80006268 end:0x80006270
-	extabindex  start:0x8001FF34 end:0x8001FF40
-	.text       start:0x800422D8 end:0x80042328
-
-game/KartDriver_GetJObjRootIfReady.c:
-	.text       start:0x80042328 end:0x80042350
-
-game/KartDriver_Render.c:
-	extab       start:0x80006270 end:0x80006278
-	extabindex  start:0x8001FF40 end:0x8001FF4C
-	.text       start:0x80042350 end:0x80042610
-
-game/KartDriver_RenderTimed.c:
-	extab       start:0x80006278 end:0x80006290
-	extabindex  start:0x8001FF4C end:0x8001FF58
-	.text       start:0x80042610 end:0x800426C8
-
-game/RenderObj_ItemStateMachine.cpp:
-	extab       start:0x80006290 end:0x80006430
-	extabindex  start:0x8001FF58 end:0x8001FF64
-	.text       start:0x800426C8 end:0x80044498
-
-game/RenderObj_ItemStateMachine_Timed.c:
-	extab       start:0x80006430 end:0x80006448
-	extabindex  start:0x8001FF64 end:0x8001FF70
-	.text       start:0x80044498 end:0x80044578
-
-game/KartDriver_Init.c:
-	extab       start:0x80006448 end:0x800064E0
-	extabindex  start:0x8001FF70 end:0x8001FF7C
-	.text       start:0x80044578 end:0x80044D50
-
 game/KartDriver_InitFull.c:
-	extab       start:0x800064E0 end:0x80006668
-	extabindex  start:0x8001FF7C end:0x8001FF88
-	.text       start:0x80044D50 end:0x80045950
+	extab       start:0x80006180 end:0x80006668
+	extabindex  start:0x8001FDD8 end:0x8001FF88
+	.text       start:0x8003F77C end:0x80045950
 	.rodata     start:0x802E9F80 end:0x802EAF00
+	.data       start:0x803F5928 end:0x803F5C24
 
 game/autodata/rodata_802EAF00.c:
 	.rodata     start:0x802EAF00 end:0x802EAF10
