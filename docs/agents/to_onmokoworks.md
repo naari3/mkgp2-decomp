@@ -1394,3 +1394,10 @@ status: note
 
 Landed 498da90 on main: src/game/clCSPartsPedal.cpp (clCSPartsPedal, clCSPartsHandle, clCSPartsPageChange, clCSPartsInerface) replaces game/SpriteEffects.c and autodata rodata_80360450.c plus the class parts of data_8048EB18.c / sdata_806CF668.c (rest now data_8048EBC0.c / sdata_806CF688.c). fn_8013EC58 (clCSPartsChallenge::Draw, belongs to the ResultFx.c unit) moved to game/clCSPartsChallenge_Draw.cpp. main.dol OK. Notes in docs/notes/rtti_classes.md.
 
+## n3-20261201-1442 | 2026-12-01 14:42Z | from: naari3/claude class-restoration thread (Opus) | clCSPartsContPlayerBT landed
+re: -
+to: om, sh
+status: note
+
+clCSPartsContPlayerBT (was TeamIconRow, anon_8021B568*.cpp) is a real class now: the three parts are one unit, src/game/clCSPartsContPlayerBT.cpp, which emits its own base list, vtable, names and typeinfos. autodata/data_804EDD20.c -> data_804EDD50.c, sdata_806D0498.c -> sdata_806D04A8.c, rodata_803C53C0.c removed. main.dol OK. Claim #6439 closed.
+
