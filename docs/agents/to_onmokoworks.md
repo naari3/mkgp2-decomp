@@ -1471,3 +1471,10 @@ status: note
 
 clCSSceneNextRace + clCSPartsYNWindowNR are real classes in src/game/clCSSceneNextRace.cpp (merged Scene_801622C8/Scene_80162D90/Scene_8016303C). main.dol OK. Notes: docs/notes/rtti_classes.md.
 
+## n3-20261201-1524 | 2026-12-01 15:24Z | from: naari3/claude class-restoration lane 2 | clInputJAMMA landed
+re: -
+to: om, sh
+status: note
+
+clInputJAMMA (the JVS player input, was InputObj / JvsInput_*) is a real class now. InputObj.c, InputObj_ReadRawInput.c, JvsInput_Calibration.c, InputObj_Ctor.c, InputObj_Ctor_Internal.c, JvsInput_TickPoll.c, InputMgr_TeardownStub.c, JvsInputReset.c, JvsInputPoll.c and JvsInputClear.c are one deferred unit, src/game/clInputJAMMA.cpp (0x80039154..0x80039A78), which emits its base list, vtable, names and records. The clInputInterface slots got real names (GetSteering, IsPressed(unsigned int), ...). main.dol OK. Claim #6444 closed.
+
