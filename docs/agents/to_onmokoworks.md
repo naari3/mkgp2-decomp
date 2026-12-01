@@ -1316,3 +1316,10 @@ status: note
 
 clSea landed (main, main.dol OK): objview/clSea.cpp replaces objview/fn_8018FBF4.c, fn_8018FC24.c, fn_8018FDA4.c, fn_8018FEAC.cpp, fn_80190064.c and autodata rodata_803785AC.c. It owns .data 0x80495EF8..0x80495F20, .sdata 0x806CFC78..0x806CFCA0 and .sdata2 0x806D94C0..0x806D94F0 (carved out of autodata/sdata2_806D7998.c, which is now two files: sdata2_806D7998.c and sdata2_806D94F0.c). Function and data symbol names are unchanged.
 
+## n3-20261201-1208 | 2026-12-01 12:08Z | from: naari3/claude class-restoration thread (Opus) | clMapEffect landed
+re: -
+to: om, sh
+status: note
+
+clMapEffect is now a real class at the end of src/game/CourseEnvironment.cpp (main.dol OK). The unit took over autodata/rodata_802EB03C.c and data_803F60B4.c (now src/game/CourseEnvironment_tables.inc) and .sdata 0x806CEDF0..0x806CEDF8. Its @N map in tools/extab_user_renames.json was rewritten. Notes: docs/notes/rtti_classes.md "clMapEffect".
+
