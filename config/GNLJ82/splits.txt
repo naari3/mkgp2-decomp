@@ -2037,7 +2037,7 @@ game/TransitionEffect.cpp:
 	.sdata2     start:0x806D2FD0 end:0x806D3060
 
 game/autodata/sdata2_806D3060.c:
-	.sdata2     start:0x806D3060 end:0x806D47D8
+	.sdata2     start:0x806D3060 end:0x806D4748
 
 game/autodata/sdata_806CEFB8.c:
 	.sdata      start:0x806CEFB8 end:0x806CEFD0
@@ -2279,7 +2279,7 @@ game/CardTaskManager_RenderOverlay.cpp:
 	.sdata      start:0x806CEFE0 end:0x806CF008
 
 game/autodata/sdata_806CF008.c:
-	.sdata      start:0x806CF008 end:0x806CF150
+	.sdata      start:0x806CF008 end:0x806CF130
 
 game/autodata/data_803FE8D8.c:
 	.data       start:0x803FE8D8 end:0x803FED70
@@ -2516,32 +2516,25 @@ game/Sci2Card_BuildRetryReceiptLine.c:
 	.rodata     start:0x80317948 end:0x80318270
 	.data       start:0x803FFDF0 end:0x80401118
 
-game/NameCheck_CardName.c:
-	extab       start:0x80009588 end:0x80009598
-	extabindex  start:0x80022178 end:0x80022190
-	.text       start:0x80099994 end:0x8009B98C
-	.rodata     start:0x80318270 end:0x80320960
-
-game/RaceSys_8009B98C.c:
-	.text       start:0x8009B98C end:0x8009B9D0
-
-game/RaceScene_GetPerspFovyForCup.c:
-	.text       start:0x8009B9D0 end:0x8009BAC4
-	.data       start:0x80401118 end:0x8040DE94
-
-game/autodata/data_8040DE94.c:
-	.data       start:0x8040DE94 end:0x8040E1C4
-
-game/SetCourseParams.c:
-	extab       start:0x80009598 end:0x80009624
-	extabindex  start:0x80022190 end:0x8002222C
-	.text       start:0x8009BAC4 end:0x8009DD64
+game/clGame.c:
+	extab       start:0x80009588 end:0x80009624
+	extabindex  start:0x80022178 end:0x8002222C
+	.text       start:0x80099994 end:0x8009DD64
 	.ctors      start:0x802E88FC end:0x802E8900
-	.data       start:0x8040E1C4 end:0x8040E450
+	.rodata     start:0x80318270 end:0x80320960
+	.data       start:0x80401118 end:0x8040E4E8
 	.bss        start:0x805AC600 end:0x805D2AA8
+	.sdata      start:0x806CF130 end:0x806CF140
+	.sdata2     start:0x806D4748 end:0x806D4750
 
-game/autodata/data_8040E450.c:
-	.data       start:0x8040E450 end:0x8040E728
+game/autodata/sdata2_806D4750.c:
+	.sdata2     start:0x806D4750 end:0x806D47D8
+
+game/autodata/sdata_806CF140.c:
+	.sdata      start:0x806CF140 end:0x806CF150
+
+game/autodata/data_8040E4E8.c:
+	.data       start:0x8040E4E8 end:0x8040E728
 
 game/RaceScene_RenderFrame.cpp:
 	extab       start:0x80009624 end:0x8000962C

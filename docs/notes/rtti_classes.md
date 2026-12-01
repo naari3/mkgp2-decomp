@@ -2139,6 +2139,39 @@ Fakematches / tooling:
 - The .sdata2 floats stay externs into `autodata/sdata2_806DAE20.c`.
 - clang check: needs the MSL headers (same as fn_801BAA88.cpp).
 
+### clGame + teSingleton<clGame> (clGame.c, GC/1.3.2, 2026-12-01, lane 1)
+
+`src/game/clGame.c` replaces `NameCheck_CardName.c`, `RaceSys_8009B98C.c`,
+`RaceScene_GetPerspFovyForCup.c`, `SetCourseParams.c` (itself 14 merged
+parts) and `autodata/data_8040DE94.c`; main.dol unchanged. One TU,
+0x80099994..0x8009DD64: the name "teSingleton<clGame>" sits at the end of
+the card-name check's .rodata, "clGame" in .sdata2 among its strings, and the
+banned-word tables (.data 0x8040E450) sit between SetCourseParams' table and
+the class tables.
+
+- **Deferred** (base list, clGame vtable, weak teSingleton vtable after all
+  .data). Flags `-Cpp_exceptions on -RTTI on -rostr -inline deferred,noauto`.
+  The file stays a .c with C++ regions (`C_REGION`, `#pragma cplusplus`);
+  only the class code is C++. The functions were moved into reverse address
+  order part by part; the data definitions were moved to the top, in
+  address order.
+- **New rule: under `-inline deferred` `#pragma exceptions` has no per-function
+  effect.** Every function gets the state at the end of the file (tested on
+  a two-function file, C and C++). The "exceptions off" parts of
+  SetCourseParams.c were therefore an artefact of the split; with the flag on
+  for the whole unit the compiler emits exactly the target's 15 extab entries
+  (leaf functions get none). `#pragma use_lmw_stmw` still works per function.
+- The weak `teSingleton<clGame>` destructor follows
+  RaceContext_EnsureSingleton in the target, not the constructor; an explicit
+  specialization defined there (with `auto_inline on`) gives the place, as
+  in clRankLog. Its extab entry comes before EnsureSingleton's
+  (`tools/extab_order.json`).
+- `~clGame` deletes the clRankLog singleton through its virtual destructor;
+  the hand-written extab of the old RaceContext_Dtor part is gone.
+- Port: mkgp2-pc `port/patches/src/game/SetCourseParams.c.patch` (gold kart
+  model fallback in GetKartModelNameEntry) has to move to `clGame.c` when the
+  port takes this commit.
+
 ### clRankLog + teSingleton<clRankLog> (ranklog.cpp, GC/1.3.2, 2026-12-01, lane 1)
 
 `src/game/RankLog.cpp` replaces `RankLog.c` (1800 lines of C),
@@ -2253,7 +2286,7 @@ Looked at and not done:
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | `fn_801D1800.cpp`, `fn_801D1890.cpp`, `fn_801D1D9C.cpp`, `ranking_display.cpp`, `anon_801D286C.cpp`, `anon_801D2F0C.cpp` (0x801D1800..0x801D3480, one TU: all GC/1.3.2, `-use_lmw_stmw on` changes none of them; deferred shape) | The zero blocks after clPlayerPlate's table (`autodata/data_8049B530.c`) are explained: the pool (`rodata_8039C55C.c`) also holds the names `nsMenuUtil::clStringNode`, `clSpriteNode`, `clFilterNode`, so each block is a weak node table: a base list {clMenuNode record, 0, 0} and a 5-word vtable that is all zero, record pointer included; the last 0x18 bytes are the same for clMenuNode itself (no base list). Our compilers fill a table they emit, and mwld drops or keeps a weak table whole, so these empty tables cannot come out of a real class yet. Find what makes the compiler emit an empty table (a queued weak table whose inline functions were never generated?) before merging the six units, which also need one layout for four ad-hoc views of the two classes. (n3, 2026-12-01) Update (lane 2, 2026-12-01): mwld does zero-fill a dropped weak table in place (proved by clEzTop), so the zero vtables are the three node classes' weak tables. Still unexplained: a GC/1.3.2 probe emits a LOCAL `.sdata` record per weak class (`__RTTI__...clStringNode` etc.), and the target `.sdata` (806CFE78..98) has only clMenuNode's record, although the three base lists stay. Find what drops (or never makes) those records first. |
 | clEzNamCam2 family, clMnPopup/clMnPopupCoin/clMnTaskManager, clCTaskManager, nsG2DLoad / clTPLLoad | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. Not started. (n3, 2026-12-01) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (fn_801F7DAC) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
-| clGame + teSingleton<clGame> | `SetCourseParams.c` (2100 lines of C) | The whole unit would have to become C++ first. |
+| clGame + teSingleton<clGame> | `clGame.c` | Done 2026-12-01 (lane 1), see its section. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.cpp` | Done 2026-12-01 (lane 1), see its section. |
 | clPlaneHitManager + teSingleton | `SpecialFaceMesh_Dtor.cpp`, `_Ctor.cpp`, `SpecialFace_Init.cpp`, `SpecialFace_BuildPlaneAndEdges.cpp`, `SpecialFaceMesh_Raycast.cpp` | One GC/2.6 TU with a `std::vector<SpecialFace *>` instantiation (`vector::insert` / `vector::reserve` texts, `!std::exception!!...` pool); the units emulate the vector by hand with fakematches. Needs the vector template first (see the RankPanel `PtrVector` section). |
 | coin-mileage family (clCSSceneCoinMilage, clGetCoinLine, clGetSumLine, clCoinPerfect, clGetCoinSum) | `csSceneCoinMilage.cpp` | **Landed 2026-12-01 by lane 3**, see "csSceneCoinMilage.cpp". |

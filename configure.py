@@ -1140,8 +1140,6 @@ config.libs = [
             Object(Matching, "game/CharaPop12_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Boomerang_ReturnAndAcquireTargetTick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/EffectVfx84_85_BoostChargeRing_Tick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/RaceSys_8009B98C.c"),  #g2
-            Object(Matching, "game/RaceScene_GetPerspFovyForCup.c"),  #g2
             Object(Matching, "game/GameMode_TitleSelect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),  #g2
             Object(Matching, "game/RankLog.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto", "-use_lmw_stmw on"]),
             Object(Matching, "game/DbgMenu.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"], extab_padding=b""),  #g2
@@ -1207,7 +1205,7 @@ config.libs = [
             Object(Matching, "game/fn_80105EB4.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/fn_8010670C.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/fn_80107040.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/SetCourseParams.c", extab_padding=b""),
+            Object(Matching, "game/clGame.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto"]),
             Object(Matching, "game/AnimState_Step.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/ItemCollision_Check.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
             Object(Matching, "game/ItemHit_Dispatch.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
@@ -1252,7 +1250,6 @@ config.libs = [
             Object(Matching, "game/CardSaveData_Parser.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CardUnpackLegacy.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/InputCmdLifetime.cpp", extab_padding=b"\xc6\x02", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/NameCheck_CardName.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Sci2Card_GetResponsePayload.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Sci2Card_ForceFail.c"),
             Object(Matching, "game/card_send_track_data.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b""),
@@ -3135,7 +3132,7 @@ DATA_ALIGN4_TUS = [
     "game/autodata/data_8048E34C",
     "game/autodata/data_80490B14",
     "game/autodata/data_804EE79C",
-    "game/SetCourseParams",
+    "game/clGame",
     "game/clFlow",
     "game/VoiceIntro_PushForRaceMode",
     "game/fn_801B1D5C",

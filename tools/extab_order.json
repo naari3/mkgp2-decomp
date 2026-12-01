@@ -3205,8 +3205,10 @@
       "__dt__11ScopedTimerFv"
     ]
   },
-  "src/game/SetCourseParams.c": {
+  "src/game/clGame.c": {
     "extab": [
+      "NameCheck_CardName",
+      "NameCheck_ScanBannedWords",
       "RankSlot_AppendOrUpdate",
       "VSMode_SeedRandomItemSequence",
       "SetCourseParams",
@@ -3222,6 +3224,8 @@
       "KartDriverArray_StaticCtor"
     ],
     "extabindex": [
+      "NameCheck_CardName",
+      "NameCheck_ScanBannedWords",
       "RankSlot_AppendOrUpdate",
       "VSMode_SeedRandomItemSequence",
       "SetCourseParams",

@@ -54,8 +54,8 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x803FE86C	nsWakeup::clButtonChecker	nsWakeup::clInterface	WaitInputObject_vtable_803FE86C	game/CardTaskManager_RenderOverlay.cpp	fn_80089E70,CardTaskWaitInput_Dtor,CardTaskWaitInput_StateInit,CardTaskWaitInput_DrawByButtons,CardTaskWaitInput_StepPoll,fn_8008ABFC	0
 0x803FE898	nsWakeup::clSteerChecker	nsWakeup::clInterface	WelcomeObject_vtable_803FE898	game/CardTaskManager_RenderOverlay.cpp	fn_8008A6B0,CardTaskBase_Dtor,CardTaskWelcome_StateInit,CardTaskWelcome_DrawByPhase,CardTaskWelcome_TickCounter,fn_8008A760	0
 0x803FE8B8	nsWakeup::clInterface		CardTaskObject_vtable_803FE8B8	game/CardTaskManager_RenderOverlay.cpp	fn_80089E70,dtor_8008A058,fn_80089F9C,fn_80089E6C,0,fn_80089FA0	0
-0x8040E4D0	clGame	teSingleton<clGame>	SetCourseParams_data_8040E4D0	game/autodata/data_8040E450.c	RaceContext_Dtor	0
-0x8040E4DC	teSingleton<clGame>		SetCourseParams_data_8040E4DC	game/autodata/data_8040E450.c	dtor_8009DCE0	0
+0x8040E4D0	clGame	teSingleton<clGame>	SetCourseParams_data_8040E4D0	game/clGame.c	RaceContext_Dtor	0
+0x8040E4DC	teSingleton<clGame>		SetCourseParams_data_8040E4DC	game/clGame.c	dtor_8009DCE0	0
 0x8040E734	clGameBattle	clGameWorld	VSMode_FrameUpdate_data_8040E734	game/clGameBattle.cpp	BtMode_Dtor,VSMode_FrameUpdate,RaceScene_RenderFrame	0
 0x8040E76C	clGameWorld		GameModeBase_vtable_8040E76C	game/clGameBattle.cpp	dtor_800A0688	0
 0x8040E7BC	clGameMain	clJobRunner	g_GameModeBaseVtable	game/clGameMain.cpp	GameModeBase_FrameUpdate,GameModeBase_FrameUpdate2,GameModeBase_Dtor	0
