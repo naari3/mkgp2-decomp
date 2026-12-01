@@ -871,6 +871,29 @@ compiles to the right size, but the order does not come out:
 What is missing is how the original got the clMapEffectParts RTTI name out
 before the destructor's string while the clDKBirdB name came last.
 
+### Looked at, not started: the test-mode scene (2026-12-01)
+
+clCSSceneTest and its five pages clCSPartsTest, clCSPartsRankTest,
+clCSPartsGetItemTest, clCSPartsTitleTest, clCSPartsSpriteTest (all
+`clYTaskInterface, clCTaskInterface`) are one TU, 0x8016504C..0x80167310,
+now twelve units (`misc3d/fn_8016504C.cpp` .. `Scene_801670FC.cpp`). The
+proof: `fn_80166BE8` (clCSPartsTitleTest::Update) addresses its strings from
+0x80369D78, the shared 255-float table that starts `Scene_801661FC.cpp`'s
+`.rodata`, i.e. the first static of the unit. The unit owns `.rodata`
+0x80369D78..0x8036A390, `.data` 0x80490E10..0x80490FB8 and `.sdata`
+0x806CF990..0x806CF9D8 (the last two pieces are in autodata).
+
+What makes it hard: `.data` is scene base list + vtable, the two jump tables
+of `fn_8016504C` and the constructor, three page tables, the two jump tables
+of `fn_801661FC`, then the last two page tables; `.rodata` likewise has each
+class name just before the strings of that class's functions. Vtables and
+names therefore come out one class at a time in code order, which neither
+`-inline deferred` (all first) nor normal mode with `auto`/`noauto` (all at
+the end, see clDKBirdB) gives in the experiments so far. In every page class
+the one-line `Release` (`delete this`) comes right before the destructor.
+Find the mode that interleaves first (clDKBirdB has the same question on a
+small scale).
+
 ### clRipple (2026-12-01)
 
 `game/objview/clRipple.cpp` holds `class clRipple : public clMapEffectParts`
