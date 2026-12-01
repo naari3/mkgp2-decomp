@@ -743,6 +743,28 @@ from the compiler in target order.
   `std::exception`'s) stays in the MSL unit; the out_of_range vtable's
   second slot is bridged to `fn_80038E28`.
 
+### clSea (GC/2.6, 2026-12-01)
+
+`game/objview/clSea.cpp` replaces `objview/fn_8018FBF4.c`, `fn_8018FC24.c`,
+`fn_8018FDA4.c`, `fn_8018FEAC.cpp`, `fn_80190064.c` and
+`autodata/rodata_803785AC.c`: `class clSea : public clMapEffectParts` (the
+sea surface of the Mario highway courses) with its `WaveTex` helper (a copy
+of the sea joint's texture-coordinate list whose UVs are rewritten from two
+sine waves each frame). The unit owns `.rodata` 0x80378528..0x803785F8,
+`.data` 0x80495EF8..0x80495F20, `.sdata` 0x806CFC78..0x806CFCA0 and `.sdata2`
+0x806D94C0..0x806D94F0 (carved out of the big sdata2 autodata; the short
+class name "clSea" is the first `.sdata2` object).
+
+- Deferred (`-inline deferred,noauto`), definitions in reverse address
+  order, like clDNBress. The six model/joint names are `static const char *`
+  variables in `.sdata`, so the strings lead `.rodata`.
+- The destructor tests both pointers before deleting them (`if (wave != 0)
+  delete wave;`): the target has the doubled null test of the inlined
+  WaveTex destructor, and MWCC's `delete` of a class with a destructor does
+  not test by itself.
+- The UV loop keeps the old unit's declaration order (`src`, `dst`, `i`,
+  `fu`, `fv` before the loop); declaring them in the loop swaps r29/r31.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange and their base clCSPartsInerface**
@@ -822,4 +844,4 @@ Not looked at yet, probably small (clMrrDisp2, clDNFlash, clDNStartCamera and
 clFlowCardCheck, clMiyoshi done since, sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
 `game/FlowScene.h` and clCounterInterface is `FlowFader`: keyless header
 classes used by many units, so removing their dummy keys changes every
-user's object; not a one-unit job), clSea.
+user's object; not a one-unit job).

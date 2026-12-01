@@ -212,7 +212,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x80495E8C	clRBSatellite	clMapEffectParts	ObjViewEntry_vtable_80495E8C	game/autodata/data_80495E30.c	fn_8018E4B4,fn_8018E37C,fn_8016A2BC,fn_8016A26C	0
 0x80495EB4	clRBShootingStar	clMapEffectParts	EmitterCtor_vtable_80495EB4	game/objview/fn_8018E538.cpp	fn_8018ED1C,fn_8018E6FC,fn_8018E538,fn_8016A26C	0
 0x80495ED0	clMapEffectParts		data_80491988_data_80495ED0	game/autodata/data_80495ED0.c		0
-0x80495F04	clSea	clMapEffectParts	Obj8018FEAC_vtable_80495F04	game/autodata/data_80495ED0.c	fn_8018FDA4,fn_8018FC24,fn_8018FBF4,fn_8016A26C	0
+0x80495F04	clSea	clMapEffectParts	Obj8018FEAC_vtable_80495F04	game/objview/clSea.cpp	fn_8018FDA4,fn_8018FC24,fn_8018FBF4,fn_8016A26C	0
 0x80495F54	clWater	clMapEffectParts	lbl_80495F54	game/autodata/data_80495F48.c	fn_8019571C,fn_8019561C,fn_801954F4,fn_8016A26C	0
 0x80495FA4	clWCBlossom	clMapEffectParts	ParticleView_vtable_80495FA4	game/objview/fn_80196028.cpp	fn_80196758,fn_8019618C,fn_80196028,fn_8016A26C	0
 0x8049637C	clWCSnow	clMapEffectParts	P_fn_80197D20_vtable_8049637C	game/objview/fn_80197130.cpp	fn_80197C84,fn_801972E0,fn_80197130,fn_8016A26C	0
