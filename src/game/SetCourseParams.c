@@ -1137,7 +1137,7 @@ C_REGION_END
 #define KartDriverArray_StaticCtor_bss_805AC6C0 ((unsigned char *)KartDriverArray_StaticCtor_bss_805AC6C0)
 #define SetCourseParams_bss_805AC6CC ((unsigned char *)SetCourseParams_bss_805AC6CC)
 #define SetCourseParams_bss_805B24CC ((LapEntry *)SetCourseParams_bss_805B24CC)
-#define RaceResult_StoreLatest_bss_805B256C (*(struct LapExtra *)RaceResult_StoreLatest_bss_805B256C)
+#define RaceResult_StoreLatest_bss_805B256C (*(volatile struct LapExtra *)RaceResult_StoreLatest_bss_805B256C)
 #define SetCourseParams_bss_805B2580 ((unsigned char *)SetCourseParams_bss_805B2580)
 #define g_playerData ((unsigned char *)g_playerData)
 #define SetCourseParams_bss_805D275C ((unsigned char *)SetCourseParams_bss_805D275C)
@@ -1151,8 +1151,7 @@ C_REGION_END
  * The target addresses these .bss objects pooled off one base. Compiled as
  * C++ (-lang=c++, extern "C" names) MWCC lays uninitialized globals out in
  * definition order, which matches; as C it uses first-use order.
- * NonMatching: ~50 lines of constant/pointer register order left in the
- * lap/rank reset block. */
+ */
 
 extern "C" {
 typedef struct KartSlot {
@@ -1199,14 +1198,14 @@ extern int g_longRoundFlag;
 extern int g_courseVariantIdx;
 extern int g_reverseRoundFlag;
 extern unsigned char g_raceStarted;
-extern unsigned char SetCourseParams_bss_806D1258;
+extern volatile unsigned char SetCourseParams_bss_806D1258;
 extern int SetCourseParams_data_806CF10C;
-extern int SetCourseParams_bss_806D1280;
+extern volatile int SetCourseParams_bss_806D1280;
 extern int SetCourseParams_bss_806D12D8;
-extern const float lbl_806D4790;
-extern const float lbl_806D4798;
+extern volatile const float lbl_806D4790;
+extern volatile const float lbl_806D4798;
 
-static inline void ResetRankSlot(RankSlot *slot)
+static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
 {
     slot->active = 0;
     slot->count = 0;
@@ -1215,11 +1214,25 @@ static inline void ResetRankSlot(RankSlot *slot)
     slot->flag18 = 0;
     slot->flag19 = 0;
     slot->timer = 0;
-    slot->value20 = lbl_806D4790;
-    slot->value24 = lbl_806D4790;
-    slot->enabled = 1;
+    slot->value20 = zero;
+    slot->value24 = zero;
+    slot->enabled = enabled;
 }
 
+
+static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
+{
+    int i;
+    for (i = 0; i < 8; ++i) {
+        ResetRankSlot(&rank[i], zero, enabled);
+    }
+    SetCourseParams_bss_806D12D8 = 0;
+}
+
+#pragma push
+/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
+ * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
+#pragma opt_dead_assignments off
 int SetCourseParams(int cup, int longRound, int variant, int reverse)
 {
     int i;
@@ -1250,38 +1263,37 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         g_raceStarted = 0;
     }
     SetCourseParams_data_806CF10C = 0;
-    if (0 == SetCourseParams_bss_806D1258) {
-        struct LapExtra *extra = &RaceResult_StoreLatest_bss_805B256C;
+    if (!SetCourseParams_bss_806D1258) {
         RankSlot *rank = SetCourseParams_bss_805D2948;
-        LapEntry *lap = SetCourseParams_bss_805B24CC;
-        for (i = 0; 5 > i; ++i) {
+        volatile LapEntry *lap = SetCourseParams_bss_805B24CC;
+        float limit, zero;
+        int enabled = 1;
+
+        lap[0].a = 0;
+        zero = lbl_806D4790;
+        lap[0].b = 0;
+        limit = lbl_806D4798;
+        lap[0].c = zero;
+        lap[0].d = limit;
+        for (i = 1; i < 5; ++i) {
             lap[i].a = 0;
             lap[i].b = 0;
-            lap[i].c = lbl_806D4790;
-            lap[i].d = lbl_806D4798;
+            lap[i].c = zero;
+            lap[i].d = limit;
         }
         for (i = 5; i < 10; i++) {
             lap[i].a = 0;
-            lap[i].b = 1;
-            lap[i].c = lbl_806D4790;
-            lap[i].d = lbl_806D4798;
+            lap[i].b = enabled;
+            lap[i].c = zero;
+            lap[i].d = limit;
         }
         RaceResult_StoreLatest_bss_805B256C.e.a = 0;
-        extra->e.b = 0;
-        extra->e.c = lbl_806D4790;
-        extra->e.d = lbl_806D4798;
+        RaceResult_StoreLatest_bss_805B256C.e.b = 0;
+        RaceResult_StoreLatest_bss_805B256C.e.c = zero;
+        RaceResult_StoreLatest_bss_805B256C.e.d = limit;
         SetCourseParams_bss_806D1280 = 4;
-        SetCourseParams_bss_806D1258 = 1;
-        /* The original resets each rank explicitly rather than retaining a loop. */
-        ResetRankSlot(&rank[0]);
-        ResetRankSlot(&rank[1]);
-        ResetRankSlot(&rank[2]);
-        ResetRankSlot(&rank[3]);
-        ResetRankSlot(&rank[4]);
-        ResetRankSlot(&rank[5]);
-        ResetRankSlot(&rank[6]);
-        ResetRankSlot(&rank[7]);
-        SetCourseParams_bss_806D12D8 = 0;
+        SetCourseParams_bss_806D1258 = enabled;
+        ResetCourseRanks(rank, zero, enabled);
     }
     return 1;
 }
@@ -1291,6 +1303,8 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 #undef LapEntry
 #undef LapExtra
 #undef RankSlot
+#pragma pop
+
 #undef ResetRankSlot
 #undef g_courseVariantIdx
 #undef g_cupId
@@ -1404,7 +1418,7 @@ void PlayerData_ResetForFlow(void)
 #define SetCourseParams_bss_805D2948 ((RaceEntry *)SetCourseParams_bss_805D2948)
 #define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
 #define SetCourseParams_bss_805B24CC ((RankRow *)SetCourseParams_bss_805B24CC)
-#define RaceResult_StoreLatest_bss_805B256C (*(RankRow *)RaceResult_StoreLatest_bss_805B256C)
+#define RaceResult_StoreLatest_bss_805B256C (*(volatile RankRow *)RaceResult_StoreLatest_bss_805B256C)
 #define g_playerData ((unsigned char *)g_playerData)
 #pragma exceptions on
 #pragma use_lmw_stmw off
@@ -1417,11 +1431,7 @@ void PlayerData_ResetForFlow(void)
  * extend into the first race entry at pool+0x26348. A four-element score
  * member indexed eight times would exceed that member's bounds.
  *
- * NonMatching (95%): left are the anchor/upper-bank saved registers (r31/r30
- * swapped), row/entries pointer numbering (r8/r7) and an early `li r0,-1`
- * in the last block. Levers that got here: explicit `RankRow *row` local
- * (all unrolled stores go through the pointer) and the entry reset loop as
- * an inline taking the array pointer. */
+ */
 
 typedef struct KartSlot {
     int character;      /* 0x00 */
@@ -1471,8 +1481,8 @@ extern unsigned char lbl_806D12B0;
 extern int lbl_806D12C0;
 extern int SetCourseParams_bss_806D12D8;
 extern unsigned char lbl_806D12E4[3];
-extern unsigned char SetCourseParams_bss_806D1258;
-extern int SetCourseParams_bss_806D1280;
+extern volatile unsigned char SetCourseParams_bss_806D1258;
+extern volatile int SetCourseParams_bss_806D1280;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
@@ -1490,10 +1500,10 @@ extern int g_reverseRoundFlag;
 extern int g_ccClass;
 
 extern void *memset(void *, int, unsigned long);
-extern void fn_801D7610(void *playerData, int flag);
+extern void fn_801D7610(void *playerData, int enabled);
 extern void fn_8018CC64(void);
 
-static inline void RaceEntry_Init(RaceEntry *e, float zero)
+static inline void RaceEntry_Init(RaceEntry *e, float zero, int enabled)
 {
     e->used = 0;
     e->count = 0;
@@ -1504,26 +1514,30 @@ static inline void RaceEntry_Init(RaceEntry *e, float zero)
     e->lap = 0;
     e->time = zero;
     e->lapTime = zero;
-    e->alive = 1;
+    e->alive = enabled;
 }
 
-static inline void RaceEntries_Reset(RaceEntry *e)
+static inline void RaceEntries_Reset(RaceEntry *e, float zero, int enabled)
 {
     int i;
 
     for (i = 0; i < 8; i++) {
-        RaceEntry_Init(&e[i], lbl_806D4790);
+        RaceEntry_Init(&e[i], zero, enabled);
     }
     SetCourseParams_bss_806D12D8 = 0;
 }
 
+#pragma push
+/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
+ * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
+#pragma opt_dead_assignments off
 void RaceFlow_ResetState_FullColdInit(void)
 {
     int i;
 
     memset(g_playerData, 0, 0x1DC);
     fn_801D7610(g_playerData, 1);
-    RaceEntries_Reset(SetCourseParams_bss_805D2948);
+    RaceEntries_Reset(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
     fn_8018CC64();
 
     lbl_806D12AD = 0;
@@ -1559,28 +1573,36 @@ void RaceFlow_ResetState_FullColdInit(void)
 
     SetCourseParams_data_806CF10C = 0;
     if (!SetCourseParams_bss_806D1258) {
-        RankRow *extra = &RaceResult_StoreLatest_bss_805B256C;
-        RaceEntry *e = SetCourseParams_bss_805D2948;
-        RankRow *row = SetCourseParams_bss_805B24CC;
-        for (i = 0; 5 > i; ++i) {
+        RaceEntry *rank = SetCourseParams_bss_805D2948;
+        volatile RankRow *row = SetCourseParams_bss_805B24CC;
+        float limit, zero;
+        int enabled = 1;
+
+        row[0].id = 0;
+        zero = *(volatile const float *)&lbl_806D4790;
+        row[0].group = 0;
+        limit = *(volatile const float *)&lbl_806D4798;
+        row[0].time = zero;
+        row[0].best = limit;
+        for (i = 1; i < 5; ++i) {
             row[i].id = 0;
             row[i].group = 0;
-            row[i].time = lbl_806D4790;
-            row[i].best = lbl_806D4798;
+            row[i].time = zero;
+            row[i].best = limit;
         }
         for (i = 5; i < 10; i++) {
             row[i].id = 0;
-            row[i].group = 1;
-            row[i].time = lbl_806D4790;
-            row[i].best = lbl_806D4798;
+            row[i].group = enabled;
+            row[i].time = zero;
+            row[i].best = limit;
         }
         RaceResult_StoreLatest_bss_805B256C.id = 0;
-        extra->group = 0;
-        extra->time = lbl_806D4790;
-        extra->best = lbl_806D4798;
+        RaceResult_StoreLatest_bss_805B256C.group = 0;
+        RaceResult_StoreLatest_bss_805B256C.time = zero;
+        RaceResult_StoreLatest_bss_805B256C.best = limit;
         SetCourseParams_bss_806D1280 = 4;
-        SetCourseParams_bss_806D1258 = 1;
-        RaceEntries_Reset(e);
+        SetCourseParams_bss_806D1258 = enabled;
+        RaceEntries_Reset(rank, zero, enabled);
     }
 
     g_ccClass = 0;
@@ -1590,6 +1612,8 @@ void RaceFlow_ResetState_FullColdInit(void)
     lbl_806D12E4[1] = 0;
     lbl_806D12E4[2] = 0;
 }
+#pragma pop
+
 #undef KartSlot
 #undef RaceEntries_Reset
 #undef RaceEntry
