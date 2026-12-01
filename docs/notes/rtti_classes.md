@@ -1759,6 +1759,49 @@ tables). The unit now declares them that way locally (not in the shared
 - `tools/extab_order.json` lost the two old `__dt__7AnimMidFv` /
   `__dt__8AnimBaseFv` names (they are now the symbols.txt names).
 
+### clCounterInterface / clFloatCounter in the hit overlay (blocked, lane 2)
+
+The hit message overlay, `HitMessageOverlay_Show.c`, `_FrameUpdate.cpp`,
+`_Destroy.c`, `_Init.c` and `TweenInterp_VtableTrim.c`
+(0x800ABF58..0x800AC884), is one TU: its `.rodata` is the sound table, the
+frame-update scales, the line table and then the names "clCounterInterface"
+and "clFloatCounter" (0x80328B98..0x80328C03), its `.data` the
+clCounterInterface vtable, the clFloatCounter base list and vtable
+(0x80419DC8..), its `.sdata` the flag, two ints and the two records
+(0x806CF270..). `TweenInterp_Dtor` and `TweenInterp_VtableTrim` are
+~clFloatCounter and ~clCounterInterface (the FlowFaderF / FlowFader of
+`game/FlowScene.h`). All five units match under GC/2.6 (the four C units
+match under 1.3.2 and 2.6 alike). The merged draft is
+`docs/wip/classes/HitMessageOverlay.cpp`; with it all four overlay
+functions are byte-identical except two `bool` results in Show (C++ masks
+`(x == 1) + 1` with `rlwinm`, the C original used `srwi`).
+
+What blocks it is one ordering conflict. The target needs (a) the
+clCounterInterface table before clFloatCounter's, (b) the text order Show,
+FrameUpdate, Destroy, Init, ~clFloatCounter, ~clCounterInterface, and
+(c) ~clCounterInterface inlined into ~clFloatCounter. GC/2.6 class actions
+are a stack (the class pushed last is emitted first); a keyed class is
+pushed when its key function is defined, a keyless one the first time
+generated code takes its vtable address. Every arrangement tried gets two
+of the three:
+
+- Both destructors out of line, ~clFloatCounter then ~clCounterInterface
+  after Init, normal mode: (a) and (b), but ~clFloatCounter calls the base
+  destructor (it is not defined yet). Same for every compiler from GC/1.2.5n
+  to 2.7.
+- Both destructors inline in the class, source in reverse order,
+  `-inline deferred`: (a) and (c), but ~clFloatCounter comes right after
+  Destroy (the `delete` there references it first) instead of after Init.
+  Deleting through `clCounterInterface *` in Destroy moves it to the end but
+  flips the tables.
+- A brute force over key/inline/implicit destructors, their positions,
+  forward and reverse order, normal and `defer_codegen` (about 1400
+  compiles, scripts not kept) found nothing that gives all three.
+
+Next idea to test: something in Init that references ~clFloatCounter (or the
+FC vtable before the CI vtable) while the deferred reverse-order layout above
+is kept.
+
 ### Looked at and skipped by lane 2 (2026-12-01)
 
 - **std::length_error / logic_error / exception**: the StrPcb, ClStrPcb and
