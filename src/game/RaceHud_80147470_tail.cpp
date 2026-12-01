@@ -427,11 +427,7 @@ HudPanel *dtor_80147584(HudPanel *self, short flag);
 void fn_80147778(void);
 void fn_801477BC(void);
 void fn_801478B0(StepHolder *self);
-#ifdef NON_MATCHING
 extern "C" void fn_80147900(HudResSet *set);
-#else
-void fn_80147900(struct HudResSet *o);
-#endif
 void fn_80147AF4(struct HudResSet *o);
 void fn_80147CE8(struct HudResSet *o);
 void fn_80147EE8(StepHolder *self);
@@ -471,9 +467,6 @@ void fn_8014C53C(void);
 
 
 
-__declspec(section ".extab_user") static const unsigned char extab_fn_80147900[8] = {
-    0x10, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
 
 
 
@@ -512,9 +505,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 
 
 
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80147900 = {
-    (void *)&fn_80147900, 0x000001F4, (void *)extab_fn_80147900
-};
 
 
 
@@ -787,151 +777,13 @@ extern "C" void fn_801478B0(StepHolder *self) {
 }
 #pragma auto_inline reset
 
-#ifndef NON_MATCHING /* C version: end of this file */
-extern "C" asm void fn_80147900(struct HudResSet *o) { /* 0x80147900 size:0x1F4 */
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    stw r30, 0x18(r1)
-    lwz r0, 0x0(r3)
-    cmpwi r0, 0x3
-    beq fn_80147900_L_80147A68
-    bge fn_80147900_L_80147940
-    cmpwi r0, 0x1
-    beq fn_80147900_L_801479BC
-    bge fn_80147900_L_80147A60
-    cmpwi r0, 0x0
-    bge fn_80147900_L_80147950
-    b fn_80147900_L_80147AD0
-    fn_80147900_L_80147940:
-    cmpwi r0, 0x5
-    beq fn_80147900_L_80147ADC
-    bge fn_80147900_L_80147AD0
-    b fn_80147900_L_80147A70
-    fn_80147900_L_80147950:
-    lwz r0, 0x8(r31)
-    cmpwi r0, 0xf
-    bgt fn_80147900_L_801479A0
-    xoris r3, r0, 0x8000
-    lis r0, 0x4330
-    stw r3, 0xc(r1)
-    lfs f0, lbl_806D7C38(r2)
-    stw r0, 0x8(r1)
-    lfd f3, lbl_806D7C20(r2)
-    lfd f2, 0x8(r1)
-    lfs f1, lbl_806D7C34(r2)
-    fsubs f2, f2, f3
-    stfs f0, 0xa94(r31)
-    fdivs f1, f2, f1
-    stfs f1, 0xa98(r31)
-    stfs f0, 0xaec(r31)
-    stfs f1, 0xaf0(r31)
-    stfs f0, 0xb44(r31)
-    stfs f1, 0xb48(r31)
-    b fn_80147900_L_80147AD0
-    fn_80147900_L_801479A0:
-    cmpwi r0, 0x2d
-    blt fn_80147900_L_80147AD0
-    li r3, 0x1
-    li r0, 0x0
-    stw r3, 0x0(r31)
-    stw r0, 0x8(r31)
-    b fn_80147900_L_80147AD0
-    fn_80147900_L_801479BC:
-    lwz r0, 0x8(r31)
-    cmpwi r0, 0x14
-    bgt fn_80147900_L_80147A30
-    xoris r3, r0, 0x8000
-    lis r0, 0x4330
-    stw r3, 0xc(r1)
-    li r4, -0x100
-    lfd f2, lbl_806D7C20(r2)
-    mr r3, r4
-    stw r0, 0x8(r1)
-    lfs f0, lbl_806D7C40(r2)
-    lfd f1, 0x8(r1)
-    lfs f3, lbl_806D7C3C(r2)
-    fsubs f1, f1, f2
-    fdivs f0, f1, f0
-    fmuls f0, f3, f0
-    fctiwz f0, f0
-    stfd f0, 0x10(r1)
-    lwz r0, 0x14(r1)
-    rlwimi r4, r0, 0, 24, 31
-    rlwimi r3, r0, 0, 24, 31
-    stw r4, 0x3f8(r31)
-    stw r4, 0x628(r31)
-    stw r4, 0x858(r31)
-    stw r3, 0x44(r31)
-    stw r3, 0x48(r31)
-    stw r3, 0x4c(r31)
-    stw r3, 0x50(r31)
-    b fn_80147900_L_80147AD0
-    fn_80147900_L_80147A30:
-    cmpwi r0, 0x50
-    blt fn_80147900_L_80147AD0
-    li r3, 0x2
-    li r0, 0x0
-    stw r3, 0x0(r31)
-    stw r0, 0x8(r31)
-    lbz r0, 0xc(r31)
-    cmplwi r0, 0x0
-    bne fn_80147900_L_80147AD0
-    li r0, 0x3
-    stw r0, 0x0(r31)
-    b fn_80147900_L_80147AD0
-    fn_80147900_L_80147A60:
-    bl fn_80147CE8
-    b fn_80147900_L_80147AD0
-    fn_80147900_L_80147A68:
-    bl fn_80147AF4
-    b fn_80147900_L_80147AD0
-    fn_80147900_L_80147A70:
-    bl GetInputManager
-    li r4, 0x0
-    bl InputMgr_GetPlayer
-    lwz r12, 0x0(r3)
-    mr r30, r3
-    lwz r12, 0x18(r12)
-    mtctr r12
-    bctrl
-    lfs f0, lbl_806D7C44(r2)
-    fcmpo cr0, f1, f0
-    cror eq, gt, eq
-    beq fn_80147900_L_80147AB8
-    mr r3, r30
-    li r4, 0x2000
-    lwz r12, 0x0(r30)
-    lwz r12, 0x20(r12)
-    mtctr r12
-    bctrl
-    fn_80147900_L_80147AB8:
-    li r3, 0x5
-    li r0, 0x0
-    stw r3, 0x0(r31)
-    stw r0, 0x8(r31)
-    b fn_80147900_L_80147AD0
-    b fn_80147900_L_80147ADC
-    fn_80147900_L_80147AD0:
-    lwz r3, 0x8(r31)
-    addi r0, r3, 0x1
-    stw r0, 0x8(r31)
-    fn_80147900_L_80147ADC:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
-}
-#endif
 
 /* Views of the HudResSet sub-objects touched by the intro steps. */
 static inline unsigned int HudColor_SetAlpha(unsigned int c, int a) {
-    return (c & ~0xFF) | (a & 0xFF);
+    return (c & ~0xFF) | (unsigned char)a;
+}
+static inline int HudColor_SetAlpha(int c, int a) {
+    return (c & ~0xFF) | (unsigned char)a;
 }
 struct HudResCtrlView {
     char pad0[0x2C];
@@ -975,6 +827,58 @@ static inline void HudTail_SetScale(HudResSetView *o, float sx, float sy) {
         o->tail[i].scaleX = sx;
         o->tail[i].scaleY = sy;
     }
+}
+
+extern "C" void fn_80147900(HudResSet *set) {
+    HudResSetView *o = (HudResSetView *)set;
+
+    switch (o->state) {
+    case 0:
+        if (o->timer <= 15) {
+            HudTail_SetScale(o, 1.0f, o->timer / 15.0f);
+        } else if (o->timer >= 45) {
+            o->state = 1;
+            o->timer = 0;
+        }
+        break;
+    case 1:
+        if (o->timer <= 20) {
+            int a = (int)(255.0f * (o->timer / 20.0f));
+            unsigned int color = HudColor_SetAlpha(0xFFFFFF00u, a);
+            for (int i = 0; i < 3; i++) {
+                o->texts[i].color = HudColor_SetAlpha((int)0xFFFFFF00, a);
+            }
+            o->res[0].colors[0] = color;
+            o->res[0].colors[1] = color;
+            o->res[0].colors[2] = color;
+            o->res[0].colors[3] = color;
+        } else if (o->timer >= 80) {
+            o->state = 2;
+            o->timer = 0;
+            if (o->skipCheck == 0) {
+                o->state = 3;
+            }
+        }
+        break;
+    case 2:
+        fn_80147CE8(set);
+        break;
+    case 3:
+        fn_80147AF4(set);
+        break;
+    case 4: {
+        HudInput *in = InputMgr_GetPlayer(GetInputManager(), 0);
+        if (!(in->v18() >= 0.7f)) {
+            in->Pressed(0x2000);
+        }
+        o->state = 5;
+        o->timer = 0;
+        break;
+    }
+    case 5:
+        return;
+    }
+    o->timer++;
 }
 
 extern "C" void fn_80147AF4(HudResSet *set) {
@@ -1795,63 +1699,6 @@ extern "C" void *fn_80149214(void *t) {
 
 
 __declspec(section ".ctors") static void *const fn_80147778_ctor_ref = (void *)fn_80147778;
-
-#ifdef NON_MATCHING
-/* NON_MATCHING: equivalent C++, 99.52 % (target shares one 0xFFFFFF00 constant via mr; docs/gave_up.md). */
-extern "C" void fn_80147900(HudResSet *set) {
-    HudResSetView *o = (HudResSetView *)set;
-
-    switch (o->state) {
-    case 0:
-        if (o->timer <= 15) {
-            HudTail_SetScale(o, 1.0f, o->timer / 15.0f);
-        } else if (o->timer >= 45) {
-            o->state = 1;
-            o->timer = 0;
-        }
-        break;
-    case 1:
-        if (o->timer <= 20) {
-            int a = (int)(255.0f * (o->timer / 20.0f));
-            int textColor = 0xFFFFFF00;
-            textColor = (textColor & ~0xFF) | (a & 0xFF);
-            for (int i = 0; i < 3; i++) {
-                o->texts[i].color = textColor;
-            }
-            unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
-            o->res[0].colors[0] = color;
-            o->res[0].colors[1] = color;
-            o->res[0].colors[2] = color;
-            o->res[0].colors[3] = color;
-        } else if (o->timer >= 80) {
-            o->state = 2;
-            o->timer = 0;
-            if (o->skipCheck == 0) {
-                o->state = 3;
-            }
-        }
-        break;
-    case 2:
-        fn_80147CE8(set);
-        break;
-    case 3:
-        fn_80147AF4(set);
-        break;
-    case 4: {
-        HudInput *in = InputMgr_GetPlayer(GetInputManager(), 0);
-        if (!(in->v18() >= 0.7f)) {
-            in->Pressed(0x2000);
-        }
-        o->state = 5;
-        o->timer = 0;
-        break;
-    }
-    case 5:
-        return;
-    }
-    o->timer++;
-}
-#endif
 
 #ifdef NON_MATCHING
 /* NON_MATCHING: equivalent C++ for the HudResSet ctor (coins, record value, layer).

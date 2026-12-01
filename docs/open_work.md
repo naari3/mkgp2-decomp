@@ -71,7 +71,7 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 
 | Unit | Functions (% of the C side) | Claim (2026-12-01) |
 | --- | --- | --- |
-| game/RaceHud_80147470_tail | `fn_80147900` 99.52, `fn_80148A44` 92.29 | none |
+| game/RaceHud_80147470_tail | `fn_80148A44` 92.29 (`fn_80147900` is C since 2026-12-01, regalloc_patterns 114) | none |
 | game/ItemEffectBus | `ItemEffectBus_ApplyItemEventClear` 98.45 | none |
 | game/KartDriver_InitFull | `KartDriver_InitFull` 96.26 | none |
 | game/TornadoItem | `Tornado_FlightTick` 96.27, `TornadoItem_HoldTick` 95.59 | none |

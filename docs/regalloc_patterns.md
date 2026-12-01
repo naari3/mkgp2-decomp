@@ -3674,3 +3674,41 @@ PCODE lines) and the compiler source under `build/mweppc/src` gave the rule each
    A hand-written second counter (`off = i; ... off += 8`) can never give the
    `mr`: IRO folds `off = i` to `off = 0`.
 
+## 114. Two `0xFFFFFF00 | alpha` colours share one `li` through `mr`: the alpha operand is a cast, not `& 0xFF`, and the two colours have different types (fn_80147900, asm -> C, 99.52 -> 100, GC/2.6, 12-01)
+
+Target (one fade step writes the same colour to three text labels and to the four corners of a sprite):
+
+    li     r4, -0x100
+    mr     r3, r4
+    ...
+    lwz    r0, 0x14(r1)        ; alpha
+    rlwimi r4, r0, 0, 24, 31   ; text colour
+    rlwimi r3, r0, 0, 24, 31   ; sprite colour
+
+Every form with `(c & ~0xFF) | (a & 0xFF)` gave two `li` (about 135 forms in two earlier passes).
+
+Compiler rule (build/mweppc, Peephole.c `adjustforward`, InstrSelection.c `or_xor_immediate`):
+- `rlwimi` is not selected directly. The peephole turns `rlwinm X,a,0,24,31` + `or D,V,X` into
+  `mr D,V` + `rlwimi D,a,0,24,31`, and stops at the first `or` it converts for one `rlwinm`.
+- With `(K & ~0xFF) | (a & 0xFF)` the frontend folds the left side to `K`, so each `or` gets its own
+  `li` temp from `or_xor_immediate`; the `mr` is then coalesced away and two `li` remain. `li` is never
+  commoned before colouring (`isCSEop` wants the aggressive pass, which only runs after colouring, when
+  the registers are no longer temporaries).
+- With `(c & ~0xFF) | (unsigned char)a` and `c` a constant, the masked constant is ONE shared value
+  (`LI r50` in the mwtrace PCODE), and both `or`s read it: `mr D1,V; rlwimi D1; mr D2,V; rlwimi D2`.
+  The second copy disappears when D2 and V get the same colour.
+- The two results must not be the same expression, or they are commoned into one register: one helper
+  works on `unsigned int`, the other on `int` (the text colour field is an `int`).
+- Registers: the sprite colour is a named local declared before the loop over the labels, the label
+  colour is written inline in the loop (`unsigned int color = SetAlpha(0xFFFFFF00u, a); for (...)
+  texts[i].color = SetAlpha((int)0xFFFFFF00, a);`). The other three orders give the same instructions
+  with r3/r4 swapped or the constant in r0.
+
+Source: `HudColor_SetAlpha` (both overloads) in src/game/RaceHud_80147470_tail.cpp. fn_80147AF4 and
+fn_80147CE8 use the same helper and stayed 100 % with the cast.
+
+**Check:** a `li rN,-0x100` followed by `mr` and two `rlwimi`: write the alpha as `(unsigned char)a`
+through an inline that takes the colour as a parameter, and give the two colours different integer
+types. How it was found: /tmp sweep over (helper, operand, named or not, order) with the native traced
+compiler, 6400 forms in 4 minutes, compared on the instruction list of the one basic block.
+
