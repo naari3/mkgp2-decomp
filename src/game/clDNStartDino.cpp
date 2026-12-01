@@ -7,6 +7,11 @@
  * player is near the gate, and a small ember emitter (Hinoko) follows them.
  * The TU owns .rodata 0x803D0DB0..0x803DA278 (the gate's animation data
  * tables plus strings, addressed off one hoisted base).
+ *
+ * A real class: the unit emits the base list, vtable, RTTI records and
+ * names (-RTTI on -rostr -inline deferred,auto, so the members are written
+ * in reverse address order). Was four units (DNStartDino.cpp, _hinoko,
+ * _nm1, _tail) with an undefined Enable(int) as a dummy key.
  */
 
 #include "game/types/size_t.h"
@@ -170,7 +175,6 @@ struct clDNStartDino : clMapEffectParts {
     unsigned char challenge;
 
     clDNStartDino(HSD_JObj *at);
-    virtual void Enable(int on);
     virtual ~clDNStartDino();
     virtual void Update();
     virtual void Draw();
@@ -1132,20 +1136,6 @@ extern const void *const lbl_803DA100[];
 extern const float DNStartDino_tail_rodata_803DA120[];
 extern const float lbl_803DA12C[];
 extern const float lbl_803DA13C[];
-extern const char lbl_803DA14C[];
-extern const char lbl_803DA15C[];
-extern const char lbl_803DA170[];
-extern const char lbl_803DA180[];
-extern const char lbl_803DA190[];
-extern const char lbl_803DA1A0[];
-extern const char lbl_803DA1B0[];
-extern const char lbl_803DA1C4[];
-extern const char lbl_803DA1D8[];
-extern const char lbl_803DA1EC[];
-extern const char lbl_803DA200[];
-extern const char lbl_803DA224[];
-extern const char lbl_803DA248[];
-extern const char lbl_803DA264[];
 extern const char lbl_806DB500[];
 
 extern const unsigned int DNStartDino_tail_rodata_803D0DB0[258] = {0x3F800000, 0x3F333333, 0x3F666666, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x00000000};
@@ -2095,20 +2085,6 @@ extern const void *const lbl_803DA100[8] = {lbl_803DA0EC, DNStartDino_tail_rodat
 extern const float DNStartDino_tail_rodata_803DA120[3] = {1.0f, 0.2f, 1.0f};
 extern const float lbl_803DA12C[4] = {300.0f, -7900.0f, 1500.0f, -300.0f};
 extern const float lbl_803DA13C[4] = {0.0f, -5400.0f, 1200.0f, -3500.0f};
-extern const char lbl_803DA14C[0x10] = "clDNStartDino";
-extern const char lbl_803DA15C[0x14] = "clMapEffectParts";
-extern const char lbl_803DA170[0x10] = "ef_hinokos.dat";
-extern const char lbl_803DA180[0x10] = "_hinoko_o_joint";
-extern const char lbl_803DA190[0x10] = "_hinoko_r_joint";
-extern const char lbl_803DA1A0[0x10] = "_hinoko_y_joint";
-extern const char lbl_803DA1B0[0x14] = "DNA_FIRE_L_joint";
-extern const char lbl_803DA1C4[0x14] = "DNA_FIRE_R_joint";
-extern const char lbl_803DA1D8[0x14] = "DNA_FIRE_L_1_joint";
-extern const char lbl_803DA1EC[0x14] = "DNA_FIRE_R_1_joint";
-extern const char lbl_803DA200[0x24] = " DeleteMapEffect : clDNStartDino\n";
-extern const char lbl_803DA224[0x24] = " CreateMapEffect : clDNStartDino\n";
-extern const char lbl_803DA248[0x1C] = "DNA_startgate_challenge.dat";
-extern const char lbl_803DA264[0x14] = "koopa_fire.dat";
 
 Vec3f DNStartDino_tail_data_804EE0E0 = {30.0f * DNStartDino_tail_rodata_803DA120[0], 80.0f * DNStartDino_tail_rodata_803DA120[1], 0.0f};
 
@@ -2161,40 +2137,128 @@ static inline float (*JObjGetMtx(HSD_JObj *jobj))[4] {
     return jobj->mtx;
 }
 
-#pragma auto_inline off
-void clDNStartDino::SpawnFire() {
-    for (int i = 0; i < 2; i++) {
-        FirePuff *p = freePuffs[i];
-        if (p) {
-            float n = lbl_806DB54C * (lbl_80495A94[rnd] - lbl_806DB508);
-            p->vel.x = fireDir[i].x;
-            p->vel.y = fireDir[i].y;
-            p->vel.z = fireDir[i].z + n;
-            p->pos.x = firePos[i].x;
-            p->pos.y = firePos[i].y;
-            p->pos.z = firePos[i].z;
-            p->scale = lbl_806DB550;
-            p->alpha = lbl_806DB534;
-            p->lift = lbl_806DB530 * n;
-            if (n < lbl_806DB524) {
-                n = -n;
+static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float velocityZ) {
+    float half;
+    float vx, vy, vz;
+    float sx, sy, sz;
+    float px, py, pz;
+    half = lbl_806DB508;
+    sx = DNStartDino_tail_data_804EE0E0.x;
+    sy = DNStartDino_tail_data_804EE0E0.y;
+    sz = DNStartDino_tail_data_804EE0E0.z;
+    ember->vel.z = velocityZ;
+    /* fakematch (register allocation): reloading each velocity component keeps
+     * the scaled results in the scale vector's FPRs.
+     * natural: read ember->vel directly. */
+    const volatile Vec3f &velocity = ember->vel;
+    vx = velocity.x;
+    px = position->x;
+    sx = vx * sx;
+    ember->pos.x = half * sx + px;
+    vy = velocity.y;
+    py = position->y;
+    sy = vy * sy;
+    ember->pos.y = half * sy + py;
+    vz = velocity.z;
+    pz = position->z;
+    sz = vz * sz;
+    ember->pos.z = half * sz + pz;
+}
+
+static inline void DrawHinoko(Hinoko *h) {
+    int c;
+    int i;
+    if (h->model && h->joints[0] && h->joints[1] && h->joints[2] && fn_801379F0(h->pos, lbl_806DB540)) {
+        for (c = 0; c < 3; c++) {
+            Mtx em;
+            GXChannel ch(h->joints[c], HSD_JObjGetDObj(h->joints[c]), 0x40000000, 1);
+            for (i = 0; i < 20; i++) {
+                if (h->embers[i].active && h->embers[i].color == c) {
+                    PSMTXScale(em, h->embers[i].scale, h->embers[i].scale, h->embers[i].scale);
+                    em[0][3] = h->embers[i].pos.x;
+                    em[1][3] = h->embers[i].pos.y;
+                    em[2][3] = h->embers[i].pos.z;
+                    Object_SetColorAlphaOnly(h->model, 0, h->embers[i].alpha);
+                    ch.PushTransform(em);
+                }
             }
-            n = n / lbl_806DB54C;
-            float s = lbl_806DB534 - n;
-            if (lbl_80495A94[rnd] >= lbl_806DB558) {
-                s = lbl_806DB554;
-            }
-            p->speed = lbl_806DB560 * s + lbl_806DB55C;
-            p->dscale = lbl_806DB568 * n + lbl_806DB564;
-            p->fade = lbl_806DB570 * n + lbl_806DB56C;
-            p->active = 1;
-            freePuffs[i] = 0;
         }
     }
-    cooldown = 5;
-    if (++rnd >= 48) {
-        rnd = 0;
+}
+
+/* Members in reverse address order: -inline deferred generates them last to first. */
+clDNStartDino::clDNStartDino(HSD_JObj *at) {
+    gate = 0;
+    anim = 0;
+    unused = 0;
+    fire = 0;
+    f1C = lbl_806DB524;
+    rnd = 0;
+    fireOn = 0;
+    cooldown = 0;
+    hideGate = 0;
+    hideFire = 0;
+    timer = 0;
+    challenge = 0;
+    DebugPrintf(" CreateMapEffect : clDNStartDino\n");
+    anim = new GateAnim;
+    if (g_cupId >= 9) {
+        challenge = 1;
+        gate = new clNormal3D("DNA_startgate_challenge.dat", 0);
+        anim->Load("DNA_startgate_challenge.dat", 0, gate, lbl_803DA100);
+    } else {
+        gate = new clNormal3D(lbl_803DA0EC, 0);
+        anim->Load(lbl_803DA0EC, 0, gate, lbl_803DA100);
     }
+    if (gate && at) {
+        Object_SetJObjPositionX(gate, JObjGetTranslationX(at));
+        Object_SetJObjPositionY(gate, JObjGetTranslationY(at));
+        Object_SetJObjField40(gate, JObjGetTranslationZ(at));
+    }
+    clNormal3D_SetScale(gate, 0, lbl_806DB524, lbl_806DB534, lbl_806DB524, lbl_806DB524);
+    if (gate) {
+        fireL = ResolveJointByName(gate, "DNA_FIRE_L_joint");
+        fireR = ResolveJointByName(gate, "DNA_FIRE_R_joint");
+    }
+    fire = new clNormal3D("koopa_fire.dat", 1);
+    if (fire) {
+        fn_80182954(Archive_GetRootJObj(fire), 1);
+        HSD_JObjSetFlags(Archive_GetRootJObj(fire), 0x200);
+    }
+    for (int i = 0; i < 20; i++) {
+        puffs[i].active = 0;
+    }
+    for (int i = 0; i < 2; i++) {
+        firePos[i].x = firePos[i].y = firePos[i].z = lbl_806DB524;
+        fireDir[i].x = fireDir[i].y = fireDir[i].z = lbl_806DB524;
+        freePuffs[0] = 0;
+    }
+    hinoko = new Hinoko;
+}
+
+clDNStartDino::~clDNStartDino() {
+    fn_8016C394(0x34);
+    if (anim) {
+        delete anim;
+        anim = 0;
+    }
+    if (gate) {
+        delete gate;
+        gate = 0;
+    }
+    if (unused) {
+        delete unused;
+        unused = 0;
+    }
+    if (fire) {
+        delete fire;
+        fire = 0;
+    }
+    if (hinoko) {
+        delete hinoko;
+        hinoko = 0;
+    }
+    DebugPrintf(" DeleteMapEffect : clDNStartDino\n");
 }
 
 void clDNStartDino::Update() {
@@ -2220,12 +2284,12 @@ void clDNStartDino::Update() {
         hideFire = 0;
         if (z >= lbl_806DB544) {
             if (jointSet != 0) {
-                fireL = ResolveJointByName(gate, lbl_803DA1B0);
-                fireR = ResolveJointByName(gate, lbl_803DA1C4);
+                fireL = ResolveJointByName(gate, "DNA_FIRE_L_joint");
+                fireR = ResolveJointByName(gate, "DNA_FIRE_R_joint");
             }
         } else if (jointSet != 1) {
-            fireL = ResolveJointByName(gate, lbl_803DA1D8);
-            fireR = ResolveJointByName(gate, lbl_803DA1EC);
+            fireL = ResolveJointByName(gate, "DNA_FIRE_L_1_joint");
+            fireR = ResolveJointByName(gate, "DNA_FIRE_R_1_joint");
         }
     } else {
         CObj_LoadProjMatrix(GetCourseScene3D(), &eye);
@@ -2321,41 +2385,141 @@ void clDNStartDino::Update() {
     hinoko->Update();
     }
 }
-clDNStartDino::~clDNStartDino() {
-    fn_8016C394(0x34);
-    if (anim) {
-        delete anim;
-        anim = 0;
+
+void clDNStartDino::SpawnFire() {
+    for (int i = 0; i < 2; i++) {
+        FirePuff *p = freePuffs[i];
+        if (p) {
+            float n = lbl_806DB54C * (lbl_80495A94[rnd] - lbl_806DB508);
+            p->vel.x = fireDir[i].x;
+            p->vel.y = fireDir[i].y;
+            p->vel.z = fireDir[i].z + n;
+            p->pos.x = firePos[i].x;
+            p->pos.y = firePos[i].y;
+            p->pos.z = firePos[i].z;
+            p->scale = lbl_806DB550;
+            p->alpha = lbl_806DB534;
+            p->lift = lbl_806DB530 * n;
+            if (n < lbl_806DB524) {
+                n = -n;
+            }
+            n = n / lbl_806DB54C;
+            float s = lbl_806DB534 - n;
+            if (lbl_80495A94[rnd] >= lbl_806DB558) {
+                s = lbl_806DB554;
+            }
+            p->speed = lbl_806DB560 * s + lbl_806DB55C;
+            p->dscale = lbl_806DB568 * n + lbl_806DB564;
+            p->fade = lbl_806DB570 * n + lbl_806DB56C;
+            p->active = 1;
+            freePuffs[i] = 0;
+        }
     }
-    if (gate) {
-        delete gate;
-        gate = 0;
+    cooldown = 5;
+    if (++rnd >= 48) {
+        rnd = 0;
     }
-    if (unused) {
-        delete unused;
-        unused = 0;
-    }
-    if (fire) {
-        delete fire;
-        fire = 0;
-    }
-    if (hinoko) {
-        delete hinoko;
-        hinoko = 0;
-    }
-    DebugPrintf(lbl_803DA200);
 }
 
-inline Hinoko::Hinoko() {
+void clDNStartDino::Draw() {
+    Mtx m;
+    Hinoko *h;
+    int c;
+    int i;
+
+    if (hideGate == 1) {
+        return;
+    }
+    if (gate) {
+        Object_RenderJObjTree(gate, 7);
+    }
+    if (hideFire == 1) {
+        return;
+    }
+    if (fire) {
+        GXChannel ch(Archive_GetRootJObj(fire), HSD_JObjGetDObj(Archive_GetRootJObj(fire)), 0x40000000, 1);
+        for (i = 0; i < 20; i++) {
+            if (puffs[i].active) {
+                PSMTXScale(m, puffs[i].scale, puffs[i].scale, puffs[i].scale);
+                m[0][3] = puffs[i].pos.x;
+                m[1][3] = puffs[i].pos.y;
+                m[2][3] = puffs[i].pos.z;
+                Object_SetColorAlphaOnly(fire, 0, puffs[i].alpha);
+                ch.PushTransform(m);
+            }
+        }
+    }
+    DrawHinoko(hinoko);
+}
+
+void Hinoko::Update() {
+    if (model == 0) {
+        return;
+    }
+    for (int i = 0; i < 20; i++) {
+        Ember *e = &embers[i];
+        if (e->active == 1) {
+            e->pos.x += e->vel.x * e->speed * (lbl_806DB50C * Rand() + lbl_806DB508);
+            e->pos.y += e->vel.y * e->speed + lbl_806DB510 * Rand();
+            e->pos.z += e->vel.z * e->speed + (Rand() - lbl_806DB508);
+            e->vel.x += e->accel.x;
+            e->vel.y += e->accel.y;
+            e->vel.z += e->accel.z;
+            e->speed -= lbl_806DB514;
+            e->scale += lbl_806DB518;
+            e->alpha -= lbl_806DB51C;
+            e->vel.y *= lbl_806DB520;
+            if (e->alpha <= lbl_806DB524) {
+                e->active = 0;
+            }
+        } else if (active == 1 && cooldown == 0) {
+            Spawn();
+        }
+    }
+    if (cooldown != 0) {
+        cooldown--;
+    }
+}
+
+void Hinoko::Spawn() {
+    int k = 0;
+    for (int i = 0; i < 2; i++) {
+        for (; k < 20; k++) {
+            if (embers[k].active != 1) {
+                embers[k].active = 1;
+                embers[k].vel.x = dir[i].x * (lbl_806DB50C * Rand() + lbl_806DB508);
+                embers[k].vel.y = dir[i].y;
+                float sample = Rand();
+                float velocityZ = lbl_806DB50C;
+                velocityZ = velocityZ * (sample - lbl_806DB508) + dir[i].z;
+                SetEmberPosition(&embers[k], &pos[i], velocityZ);
+                embers[k].color = lbl_806DB528 * Rand();
+                embers[k].speed = lbl_806DB52C;
+                embers[k].scale = lbl_806DB530;
+                embers[k].alpha = lbl_806DB534;
+                embers[k].accel.x = lbl_806DB524;
+                embers[k].accel.y = lbl_806DB538 * Rand() - lbl_806DB53C;
+                embers[k].accel.z = lbl_806DB530 * (Rand() - lbl_806DB508);
+                break;
+            }
+        }
+    }
+    cooldown = 15;
+}
+
+/* Defined last, so generated first: its literals start the string pool ahead
+ * of Update's. -inline deferred,auto inlines it into the constructor and the
+ * linker drops the out-of-line copy. */
+Hinoko::Hinoko() {
     active = 0;
     model = 0;
     cooldown = 0;
     rnd = 0;
     if (g_gameMode != 2) {
-        model = new clNormal3D(lbl_803DA170, 1);
-        joints[0] = ResolveJointByName(model, lbl_803DA180);
-        joints[1] = ResolveJointByName(model, lbl_803DA190);
-        joints[2] = ResolveJointByName(model, lbl_803DA1A0);
+        model = new clNormal3D("ef_hinokos.dat", 1);
+        joints[0] = ResolveJointByName(model, "_hinoko_o_joint");
+        joints[1] = ResolveJointByName(model, "_hinoko_r_joint");
+        joints[2] = ResolveJointByName(model, "_hinoko_y_joint");
         fn_80182954(Archive_GetRootJObj(model), 1);
         HSD_JObjSetFlags(joints[0], 0x200);
         HSD_JObjSetFlags(joints[1], 0x200);
@@ -2368,53 +2532,4 @@ inline Hinoko::Hinoko() {
             embers[i].active = 0;
         }
     }
-}
-
-clDNStartDino::clDNStartDino(HSD_JObj *at) {
-    gate = 0;
-    anim = 0;
-    unused = 0;
-    fire = 0;
-    f1C = lbl_806DB524;
-    rnd = 0;
-    fireOn = 0;
-    cooldown = 0;
-    hideGate = 0;
-    hideFire = 0;
-    timer = 0;
-    challenge = 0;
-    DebugPrintf(lbl_803DA224);
-    anim = new GateAnim;
-    if (g_cupId >= 9) {
-        challenge = 1;
-        gate = new clNormal3D(lbl_803DA248, 0);
-        anim->Load(lbl_803DA248, 0, gate, lbl_803DA100);
-    } else {
-        gate = new clNormal3D(lbl_803DA0EC, 0);
-        anim->Load(lbl_803DA0EC, 0, gate, lbl_803DA100);
-    }
-    if (gate && at) {
-        Object_SetJObjPositionX(gate, JObjGetTranslationX(at));
-        Object_SetJObjPositionY(gate, JObjGetTranslationY(at));
-        Object_SetJObjField40(gate, JObjGetTranslationZ(at));
-    }
-    clNormal3D_SetScale(gate, 0, lbl_806DB524, lbl_806DB534, lbl_806DB524, lbl_806DB524);
-    if (gate) {
-        fireL = ResolveJointByName(gate, lbl_803DA1B0);
-        fireR = ResolveJointByName(gate, lbl_803DA1C4);
-    }
-    fire = new clNormal3D(lbl_803DA264, 1);
-    if (fire) {
-        fn_80182954(Archive_GetRootJObj(fire), 1);
-        HSD_JObjSetFlags(Archive_GetRootJObj(fire), 0x200);
-    }
-    for (int i = 0; i < 20; i++) {
-        puffs[i].active = 0;
-    }
-    for (int i = 0; i < 2; i++) {
-        firePos[i].x = firePos[i].y = firePos[i].z = lbl_806DB524;
-        fireDir[i].x = fireDir[i].y = fireDir[i].z = lbl_806DB524;
-        freePuffs[0] = 0;
-    }
-    hinoko = new Hinoko;
 }

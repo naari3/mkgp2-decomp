@@ -1386,6 +1386,31 @@ the model and joint names; written that way their literals come first in
 the pool, then the class names, then the ctor's `"%s_%d_joint"`, as in the
 target. First compile matched every section; 10 minutes.
 
+### clDNStartDino (GC/2.6, 2026-12-01)
+
+`src/game/clDNStartDino.cpp` replaces `DNStartDino.cpp`, `_hinoko`, `_nm1`
+and `_tail` (the first three were copies of the same 1200-line preamble
+with one function each) and owns `.data` 804EE0E0..804EE110 and the two
+records in `.sdata` (806D05DC..806D05F0, `"#align4": ".sdata"`). About 40
+minutes.
+
+- `-inline deferred,auto`, members in reverse address order. With `noauto`
+  `Hinoko::Spawn` came out 12 bytes short (its outer loop was not rotated
+  the way the target has it); with `auto` every function has the target
+  size and nothing extra is inlined.
+- The strings after the names (`ef_hinokos.dat`, the joint names, the two
+  DebugPrintf texts, the gate and fire model files) are literals now. Their
+  target order is: Hinoko constructor's, Update's, the destructor's, the
+  constructor's. With reverse order the Hinoko constructor's literals come
+  in the constructor's place, after Update's. As with clItemViewer's
+  `PrintTrans`, defining `Hinoko::Hinoko()` as an ordinary (not `inline`)
+  function LAST in the file makes it generated first; `auto` inlines it
+  into `clDNStartDino`'s constructor and mwld drops the copy (and its
+  extab entry; `tools/extab_order.json` lists it so the declared order
+  still applies).
+- The dummy key `virtual void Enable(int on)` went; the inherited slot 3
+  needs `"Enable__16clMapEffectPartsFb": "fn_8016A26C"` in the renames.
+
 ### clEzTop, clEzTopForText, clEzTopInterface (blocked, 2026-12-01)
 
 The debug race-setup mode is one TU, 0x801F4EB0..0x801F6454

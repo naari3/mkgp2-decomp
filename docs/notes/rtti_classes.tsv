@@ -356,7 +356,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EE074	clDNFlash	clMapEffectParts	clDNFlash_vtable_804EE074	game/clDNFlash.cpp	fn_802287EC,fn_802286B4,fn_802280F8,fn_8016A26C	0
 0x804EE09C	clDNLensflare	clMapEffectParts	clDNLensflare_vtable_804EE09C	game/DNLensflare.cpp	fn_802290D8,fn_80229080,fn_80228FB0,fn_8016A26C	0
 0x804EE0C4	clDNStartCamera	clMapEffectParts	clDNStartCamera_vtable_804EE0C4	game/clDNStartCamera.cpp	fn_802296C4,fn_80229398,fn_8022929C,fn_8016A26C	0
-0x804EE0F8	clDNStartDino	clMapEffectParts	clDNStartDino_vtable_804EE0F8	game/autodata/data_804EE0EC.c	fn_8022A758,fn_8022A160,fn_80229E0C,fn_8016A26C	0
+0x804EE0F8	clDNStartDino	clMapEffectParts	clDNStartDino_vtable_804EE0F8	game/clDNStartDino.cpp	fn_8022A758,fn_8022A160,fn_80229E0C,fn_8016A26C	0
 0x804EE11C	clEnemyFace	clCDispInterface	clEnemyFace_vtable_804EE11C	game/EnemyFace_exact2.cpp	fn_8022BA58,fn_8022B53C,fn_8022B414,fn_8022B3FC	0
 0x804EE134	clEFace3D		clEFace3D_vtable_804EE134	game/EnemyFace_nm4.cpp	fn_8022BEB4	0
 0x804EE140	clEFacePoly		clEFacePoly_vtable_804EE140	game/EnmyFaceEffect.cpp	fn_8022CE34	0

@@ -2124,7 +2124,11 @@
     "fn_8020A9EC",
     "fn_801FE8B8"
   ],
-  "src/game/DNStartDino_tail.cpp": [
+  "src/game/clDNStartDino.cpp": [
+    "__ct__6HinokoFv",
+    "fn_80229998",
+    "fn_80229BEC",
+    "fn_80229E0C",
     "fn_8022A160",
     "fn_8022A758",
     "fn_8022A890",
