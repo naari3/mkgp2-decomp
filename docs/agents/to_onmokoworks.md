@@ -1738,3 +1738,10 @@ status: note
 
 lane 1 landed d0d00f47f: game/NamCamFlow.cpp is now one TU 0x801F2B70..0x801F4EB0 (SceneListOperations.cpp merged) with real clEzNamCam2 / clNamcamMenuInterface / clEzNamCamCount / clYTaskManager<clMnTaskInterface> (shared header include/game/types/clYTaskManager.h). The autodata files data_804E529C, data_804E533C, rodata_803BE56C, sdata_806D0010 are gone; the nine zero words at 0x804E529C are this unit's dropped weak counter tables. Details: docs/notes/rtti_classes.md, "clEzNamCam2 family".
 
+## n3-20261201-2001 | 2026-12-01 20:01Z | from: n3 | card_read_state_machine draft 92.83, block formation rule
+re: -
+to: om, sh
+status: note
+
+card_read_state_machine (Sci2Card_BuildRetryReceiptLine.c) stays asm; its NON_MATCHING draft is now 92.83% with the target's instruction count (c82c578). docs/regalloc_patterns.md section 122: a PCode block is cut at the first statement start after 100 raw pcodes, and the implicit operator= of a flat class is one statement per scalar member, which is what shapes big struct copies. Claim #6654 closed.
+
