@@ -71,7 +71,7 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 
 | Unit | Functions (% of the C side) | Claim (2026-12-01) |
 | --- | --- | --- |
-| game/TornadoItem | `Tornado_FlightTick` 96.27 | none |
+| game/TornadoItem | `Tornado_FlightTick` 99.96 (one float register pair at the `SpriteSlot_SetScaleXYZ` call, docs/gave_up.md) | none |
 | game/Sci2Card_BuildRetryReceiptLine | `card_read_state_machine` 92.83 (same instruction count; what is left: docs/regalloc_patterns.md §122) | none |
 | game/TornadoEffect | `TornadoEffect_ComposeRenderMatrix` 93.75 | none |
 | game/auto_ONKARTHIT_block | `CarObject_MainUpdate` 87.60 (C++ NON_MATCHING side, notes in docs/gave_up.md and regalloc_patterns.md sections 118 and 124), and six two-instruction this-adjusting thunks / getters at 0 (`fn_8005249C`, `KartItem_TryDropCoinsAndPlaySE_AdjThunk`, `fn_800524AC`, `fn_800524B4`, `KartItem_PlayHitSE_DifferentVictim_AdjThunk`, `KartItem_ApplyEffectToVictim_AdjThunk`) | none |
