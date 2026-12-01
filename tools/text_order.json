@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "src/game/clEzTop.cpp": [
     "DebugOverlay_RaceConfig",
     "fn_801F52A8",
@@ -36,7 +35,7 @@
     "dtor_801CDBB8",
     "dtor_801CDC68",
     "fn_801CDCE0"
-=======
+  ],
   "src/game/CGameCoin_8012BF5C.cpp": [
     "fn_8012BF5C",
     "CGameCoin_Draw",
@@ -54,7 +53,6 @@
     "CoinParticle_Update",
     "CoinParticleManager_Destroy",
     "CGameCoin_ProcessInput"
->>>>>>> 3f1abd4a3 (CGameCoin: clCGameKP and clCGameKPCoin as real classes)
   ],
   "src/game/HitMessageOverlay.cpp": [
     "HitMessageOverlay_Show",
