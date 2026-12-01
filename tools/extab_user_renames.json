@@ -1,4 +1,43 @@
 {
+  "src/game/clFlowRoulette.cpp": {
+    "@318": "@etb_80014720",
+    "@319": "@eti_80027E6C",
+    "@390": "@etb_80014728",
+    "@391": "@eti_80027E78",
+    "@414": "@etb_80014730",
+    "@415": "@eti_80027E84",
+    "@470": "@etb_80014738",
+    "@471": "@eti_80027E90",
+    "@538": "@etb_80014740",
+    "@539": "@eti_80027E9C",
+    "@719": "@etb_80014768",
+    "@720": "@eti_80027EA8",
+    "@727": "@etb_80014804",
+    "@728": "@eti_80027EB4",
+    "Draw__14clFlowRouletteFv": "clFlowItemSelect_Draw",
+    "Update__14clFlowRouletteFv": "clFlowItemSelect_Update",
+    "__dt__14clFlowRouletteFv": "clFlowItemSelect_Dtor",
+    "__ct__14clFlowRouletteFv": "clFlowItemSelect_Init",
+    "Decide__14clFlowRouletteFv": "fn_801CB818",
+    "CommitSlotAnim__14clFlowRouletteFii": "clFlowItemSelect_CommitSlotAnim",
+    "__vt__14clFlowRoulette": "clFlowItemSelect_data_8049B148",
+    "__RTTI__13clFlowProcess": "clFlowItemSelect_data_806CFE1C",
+    "__RTTI__14clFlowRoulette": "clFlowItemSelect_data_806CFE24",
+    "@293": "clFlowItemSelect_data_8049B13C",
+    "@292": "clFlowRoulette",
+    "@294": "lbl_8039B3E4",
+    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
+    "__dt__13clFlowProcessFv": "dtor_801BA14C",
+    "__ct__9FlowChildFiiiii": "fn_8023D080",
+    "__dt__9FlowChildFv": "fn_8023CFE0",
+    "__dt__14FlowChildOwnerFv": "dtor_801CCA30",
+    "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
+    "__ct__6TexMgrFv": "TexMgr_Init",
+    "__ct__7ResCtrlFv": "ResCtrl_Init",
+    "__dt__7ResCtrlFv": "dtor_80082960",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree"
+  },
   "src/game/clGameMain.cpp": {
     "@150": "lbl_803211C0",
     "@151": "sdata_806CEFE0_data_8040E7B0",
@@ -170,37 +209,6 @@
   "src/game/NamCam_Init.c": {
     "@5": "@etb_80006880",
     "@6": "@eti_8002012C"
-  },
-  "src/game/clFlowItemSelect_CommitSlotAnim.c": {
-    "extab_clFlowItemSelect_CommitSlotAnim": "@etb_80014720",
-    "extabindex_clFlowItemSelect_CommitSlotAnim": "@eti_80027E6C"
-  },
-  "src/game/clFlowItemSelect_Draw.c": {
-    "extab_clFlowItemSelect_Draw": "@etb_80014730",
-    "extabindex_clFlowItemSelect_Draw": "@eti_80027E84"
-  },
-  "src/game/clFlowItemSelect_Update.c": {
-    "extab_clFlowItemSelect_Update": "@etb_80014738",
-    "extabindex_clFlowItemSelect_Update": "@eti_80027E90"
-  },
-  "src/game/clFlowItemSelect_Dtor.c": {
-    "__dt__13FlowOwnerDtorFv": "clFlowItemSelect_Dtor",
-    "__vt__13FlowOwnerDtor": "clFlowItemSelect_data_8049B148",
-    "__dt__12FlowAnimDtorFv": "SpriteAnimHandle_Destroy",
-    "__dt__12FlowBaseDtorFv": "dtor_801BA14C"
-  },
-  "src/game/clFlowItemSelect_Init.c": {
-    "__ct__14FlowItemSelectFv": "clFlowItemSelect_Init",
-    "__vt__14FlowItemSelect": "clFlowItemSelect_data_8049B148",
-    "__ct__14FrameSelectionFv": "InitializeFrameSelection",
-    "__dt__14FrameSelectionFv": "dtor_801BA14C",
-    "__ct__9FlowChildFiiiii": "fn_8023D080",
-    "__dt__14FlowChildOwnerFv": "dtor_801CCA30",
-    "__ct__6TexMgrFv": "TexMgr_Init",
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960",
-    "@242": "@etb_80014768",
-    "@243": "@eti_80027EA8"
   },
   "src/game/BananaField_Render.c": {
     "extab_BananaField_Render": "@etb_800124B0",
@@ -3172,10 +3180,6 @@
   "src/game/fn_801DAAA4.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
-  },
-  "src/game/dtor_801CCA30.cpp": {
-    "__dt__14Holder801CCA30Fv": "dtor_801CCA30",
-    "__dt__13Owned801CCA30Fv": "fn_8023CFE0"
   },
   "src/game/dtor_801DC460.cpp": {
     "__dt__14Holder801DC460Fv": "dtor_801DC460",

@@ -1503,6 +1503,33 @@ called it clFlowBase).
   ItemSelectState.cpp). The weak `~ResCtrl` copy and its extab are dropped by
   the linker.
 
+### clFlowRoulette (GC/2.6, 2026-12-01)
+
+`src/game/clFlowRoulette.cpp` replaces seven units: `clFlowItemSelect_CommitSlotAnim.c`,
+`fn_801CB818.cpp`, `clFlowItemSelect_Draw.c`, `_Update.c`, `_Dtor.c`,
+`_Init.c` and `dtor_801CCA30.cpp` (0x801CB620..0x801CCAAC), plus the front of
+`autodata/data_8049AFD0.c` (weighted reel tables, base list, vtable),
+`sdata_806CFE08.c` (descriptors, RTTI records) and `rodata_8039B3C8.c`
+(table sizes, RTTI names). The rest of those autodata files moved behind the
+unit (`data_8049B160.c`, `sdata_806CFE30.c`, `rodata_8039B3F8.c`; they belong
+to clFlowGpPlease's TU).
+
+- The five C units matched under GC/2.6 too, so one compiler fits.
+- Flags `-use_lmw_stmw on -RTTI on -rostr -inline deferred,noauto`. With
+  `deferred,auto` CommitSlotAnim is inlined three times into Decide
+  (fn_801CB818). Without `-use_lmw_stmw on` four functions grow by 8.
+- `dtor_801CCA30` is the weak `~FlowChildOwner` (an owning pointer member
+  whose dtor deletes a FlowChild); deferred mode emits it right after the
+  ctor, which needs it for the exception cleanup, so it lands last as in the
+  target.
+- One layout for five views: RandomState is the reel (`active`, `selected`,
+  `last`, `counter`, table, unlocked ids), the labels are TexMgr (`color` at
+  0x20), the sprite groups are a `SpriteAnimHandle` whose out-of-line dtor is
+  SpriteAnimHandle_Destroy. fn_801CB818 and CommitSlotAnim became the
+  members `Decide()` and `CommitSlotAnim(int, int)`.
+- Update keeps the old fakematch-style cursor walk
+  (`(clFlowRoulette *)((char *)cursor + 4)`) over `random[0]` / `groups[0]`.
+
 ### clEzTop, clEzTopForText, clEzTopInterface (blocked, 2026-12-01)
 
 The debug race-setup mode is one TU, 0x801F4EB0..0x801F6454

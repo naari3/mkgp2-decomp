@@ -8078,49 +8078,22 @@ game/clFlowRound.c:
 	.data       start:0x8049AE70 end:0x8049AFD0
 	.sdata      start:0x806CFDF0 end:0x806CFE08
 
-game/autodata/sdata_806CFE08.c:
-	.sdata      start:0x806CFE08 end:0x806CFE58
+game/clFlowRoulette.cpp:
+	extab       start:0x80014720 end:0x8001482C
+	extabindex  start:0x80027E6C end:0x80027EC0
+	.text       start:0x801CB620 end:0x801CCAAC
+	.rodata     start:0x8039B3C8 end:0x8039B3F8
+	.data       start:0x8049AFD0 end:0x8049B160
+	.sdata      start:0x806CFE08 end:0x806CFE30
 
-game/autodata/data_8049AFD0.c:
-	.data       start:0x8049AFD0 end:0x8049B1C0
+game/autodata/sdata_806CFE30.c:
+	.sdata      start:0x806CFE30 end:0x806CFE58
 
-game/autodata/rodata_8039B3C8.c:
-	.rodata     start:0x8039B3C8 end:0x8039B46C
+game/autodata/data_8049B160.c:
+	.data       start:0x8049B160 end:0x8049B1C0
 
-game/clFlowItemSelect_CommitSlotAnim.c:
-	extab       start:0x80014720 end:0x80014728
-	extabindex  start:0x80027E6C end:0x80027E78
-	.text       start:0x801CB620 end:0x801CB818
-
-game/fn_801CB818.cpp:
-	extab       start:0x80014728 end:0x80014730
-	extabindex  start:0x80027E78 end:0x80027E84
-	.text       start:0x801CB818 end:0x801CBCAC
-
-game/clFlowItemSelect_Draw.c:
-	extab       start:0x80014730 end:0x80014738
-	extabindex  start:0x80027E84 end:0x80027E90
-	.text       start:0x801CBCAC end:0x801CBD58
-
-game/clFlowItemSelect_Update.c:
-	extab       start:0x80014738 end:0x80014740
-	extabindex  start:0x80027E90 end:0x80027E9C
-	.text       start:0x801CBD58 end:0x801CC104
-
-game/clFlowItemSelect_Dtor.c:
-	extab       start:0x80014740 end:0x80014768
-	extabindex  start:0x80027E9C end:0x80027EA8
-	.text       start:0x801CC104 end:0x801CC2EC
-
-game/clFlowItemSelect_Init.c:
-	extab       start:0x80014768 end:0x80014804
-	extabindex  start:0x80027EA8 end:0x80027EB4
-	.text       start:0x801CC2EC end:0x801CCA30
-
-game/dtor_801CCA30.cpp:
-	extab       start:0x80014804 end:0x8001482C
-	extabindex  start:0x80027EB4 end:0x80027EC0
-	.text       start:0x801CCA30 end:0x801CCAAC
+game/autodata/rodata_8039B3F8.c:
+	.rodata     start:0x8039B3F8 end:0x8039B46C
 
 game/fn_801CCAAC.cpp:
 	extab       start:0x8001482C end:0x80014844
