@@ -1797,3 +1797,10 @@ status: note
 
 clFloatCntScheduler / clCntSchedulerInterface landed (0af6d8a36): anon_80209FA4.cpp, _nm1, _nm2, _set, _nm3, _tail and three autodata pieces are now one TU, src/game/clYokome.cpp (GC/2.6 -inline deferred). The FadeSeq/FadeSeqBase headers are replaced by game/types/clFloatCntScheduler.h; autodata/sdata_806D02F8.c and data_804EC808.c shrank to sdata_806D0308.c and data_804EC828.c. Claims 6689-6697 closed. Notes: docs/notes/rtti_classes.md "clFloatCntScheduler / clCntSchedulerInterface in clYokome.cpp".
 
+## n3-20261201-2352 | 2026-12-01 23:52Z | from: naari3/claude class restoration lane 1 | clTestMode landed
+re: -
+to: om, sh
+status: note
+
+clTestMode (service menu) is a compiler-emitted class : clJobRunner in game/CardCreate_Page.cpp. Unit gets -RTTI on -rostr; .sdata 806CEF48..806CEF58 (RTTI records) carved into it from sdata_806CEF18.c; names stay in autodata via extern: renames; data_order.json entry (FAKEMATCH) puts base list + vtable before the jump tables.
+
