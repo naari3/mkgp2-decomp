@@ -8253,34 +8253,16 @@ game/fn_801D3480.cpp:
 	.data       start:0x8049B5C8 end:0x8049B5E8
 	.sdata      start:0x806CFE98 end:0x806CFEA8
 
-game/autodata/sdata_806CFEA8.c:
+game/clSpriteViewer.cpp:
+	extab       start:0x80015260 end:0x800152BC
+	extabindex  start:0x80028064 end:0x80028094
+	.text       start:0x801D3A70 end:0x801D4118
+	.rodata     start:0x8039C6C0 end:0x8039C718
+	.data       start:0x8049B5E8 end:0x8049B608
 	.sdata      start:0x806CFEA8 end:0x806CFEC0
 
-game/autodata/data_8049B5E8.c:
-	.data       start:0x8049B5E8 end:0x8049BB30
-
-game/autodata/rodata_8039C6C0.c:
-	.rodata     start:0x8039C6C0 end:0x8039C718
-
-game/fn_801D3A70.cpp:
-	extab       start:0x80015260 end:0x80015268
-	extabindex  start:0x80028064 end:0x80028070
-	.text       start:0x801D3A70 end:0x801D3B7C
-
-game/fn_801D3B7C.cpp:
-	extab       start:0x80015268 end:0x80015270
-	extabindex  start:0x80028070 end:0x8002807C
-	.text       start:0x801D3B7C end:0x801D3FF0
-
-game/fn_801D3FF0.c:
-	extab       start:0x80015270 end:0x80015278
-	extabindex  start:0x8002807C end:0x80028088
-	.text       start:0x801D3FF0 end:0x801D4060
-
-game/fn_801D4060.cpp:
-	extab       start:0x80015278 end:0x800152BC
-	extabindex  start:0x80028088 end:0x80028094
-	.text       start:0x801D4060 end:0x801D4118
+game/autodata/data_8049B608.c:
+	.data       start:0x8049B608 end:0x8049BB30
 
 game/fn_801D4118.cpp:
 	extab       start:0x800152BC end:0x800152C4

@@ -1263,6 +1263,22 @@ compiler.
   stay in `autodata/rodata_8039B218.c`. The vtable is 0x14 bytes; the last
   word of the old 0x18 symbol is alignment padding.
 
+### clSpriteViewer (2026-12-01)
+
+`game/fn_801D3A70.cpp`, `fn_801D3B7C.cpp`, `fn_801D3FF0.c` and
+`fn_801D4060.cpp` (with three autodata pieces) are one unit again,
+`game/clSpriteViewer.cpp` (0x801D3A70..0x801D4118), `class clSpriteViewer :
+public clJobRunner`, the same shape and flags as its neighbour
+`fn_801D3480.cpp` (clFlashViewer): `-inline deferred -rostr`, factory first
+in the source.
+
+- The two sdata halfwords 0x806CFEA8/0x806CFEAA are one `short[2] = {0, -1}`:
+  the sprite parameter list (one value, `-1` terminated) that Update and the
+  constructor write. As two separate variables the second one, never
+  referenced, was dead-stripped.
+- Draw's `s + 0x1C` offsets from the class name were the literal pool; real
+  string literals give the same code.
+
 ### clFlowGpPlease (blocked, 2026-12-01)
 
 The grand prix "next race" panel is one TU, 0x801CCAAC..0x801CDDC4
@@ -1602,6 +1618,7 @@ Looked at and not done:
 | clDKBirdB + clMapEffectParts | `CourseMarker.cpp` | Same blocker; smallest repro, see "clDKBirdB / clMapEffectParts". (n3, 2026-12-01) |
 | clFlowGpPlease + clItemInfoNode + clFilterNode | `fn_801CCAAC.cpp` .. `PanelCda40.cpp` (6 units) | Same inline-export ordering blocker as clCSSceneAttract, see "clFlowGpPlease (blocked)". (n3, 2026-12-01) |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
+| clFlowItem | `clFlowItem.c` + `ItemSelectState.cpp` (0x802379F8..0x8023B1A8) | One TU: the class names sit inside ItemSelectState's `.rodata` (already defined there), the vtable just before its `.data`, and the `.sdata` 0x806D0728.. mixes statics of both. `clFlowItem.c` also matches under ItemSelectState's GC/2.6, so the compilers agree. Not done: two layouts of `ItemSelectState` to unify and the interleaved `.sdata` order to reproduce. (n3, 2026-12-01) |
 | clFlowCard | `fn_801BA9A0.cpp`, `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6) | Its data (`autodata/data_8049A890.c`) also holds tables of the unit before (0x801BA14C..). A large TU; not started. (n3, 2026-12-01) |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | C units (the hit block is a large C file); would have to become C++ first. (n3, 2026-12-01) |
 | nsFlowBtPlease::clPlayerPlate | `autodata/data_8049B530.c` | Its data has typeinfo-prefixed zero blocks nobody explained yet. (n3, 2026-12-01) |

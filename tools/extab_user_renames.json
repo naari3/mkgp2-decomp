@@ -1,4 +1,22 @@
 {
+  "src/game/clSpriteViewer.cpp": {
+    "@73": "global:clFlowCCInterface",
+    "@74": "global:lbl_8049B5E8",
+    "@75": "global:lbl_8039C6D0",
+    "@80": "global:SpriteViewer_mode",
+    "@81": "global:SpriteViewer_id",
+    "@82": "global:SpriteViewer_file",
+    "@83": "global:SpriteViewer_name",
+    "__ct__11clJobRunnerFv": "GameMode_BaseInit",
+    "__dt__11clJobRunnerFv": "dtor_8002CDF4",
+    "__ct__12ViewerSpriteFiiPs": "Sprite_InitWithAnim",
+    "__dt__14clSpriteViewerFv": "fn_801D3FF0",
+    "Update__14clSpriteViewerFv": "fn_801D3B7C",
+    "Draw__14clSpriteViewerFv": "fn_801D3A70",
+    "__vt__14clSpriteViewer": "lbl_8049B5F4",
+    "__RTTI__14clSpriteViewer": "lbl_806CFEB4",
+    "__RTTI__11clJobRunner": "lbl_806CFEAC"
+  },
   "src/game/clFlowNamcam.cpp": {
     "Confirm__12clFlowNamcamFv": "FrameSelection_Confirm",
     "Draw__12clFlowNamcamFv": "FrameSelection_Draw",
@@ -3135,11 +3153,6 @@
     "__dt__8FlowBaseFv": "dtor_801BA14C",
     "__ct__9SpriteObjFiii": "Sprite_InitWithAnim",
     "__ct__9SpriteObjFiiffffff": "Sprite_CreateWithParams"
-  },
-  "src/game/fn_801D4060.cpp": {
-    "__ct__12GameModeBaseFv": "GameMode_BaseInit",
-    "__dt__12GameModeBaseFv": "dtor_8002CDF4",
-    "__ct__9SpriteObjFiiPs": "Sprite_InitWithAnim"
   },
   "src/game/fn_801BAA88.cpp": {
     "__nw__FUl": "Alloc",

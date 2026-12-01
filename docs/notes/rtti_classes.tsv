@@ -240,7 +240,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8049B51C	clFlowBtPlease	clFlowProcess	RankingFlow_vtable_8049B51C	game/ranking_display.cpp	fn_801D1D9C,fn_801D1890,fn_801D1800	0
 0x8049B53C	nsFlowBtPlease::clPlayerPlate	nsMenuUtil::clMenuNode	RankingSpriteOwnerCtor_vtable_8049B53C	game/autodata/data_8049B530.c	fn_801D3364,fn_801D2F0C,fn_801D3118,0x806CFE88,0,0,0,0,0,0,0,0x806CFE88,0,0,0,0,0,0,0,0x806CFE88	0
 0x8049B5D4	clFlashViewer	clJobRunner	lbl_8049B5D4	game/fn_801D3480.cpp	fn_801D35D4,fn_801D3480,fn_801D394C	0
-0x8049B5F4	clSpriteViewer	clJobRunner	lbl_8049B5F4	game/autodata/data_8049B5E8.c	fn_801D3B7C,fn_801D3A70,fn_801D3FF0	0
+0x8049B5F4	clSpriteViewer	clJobRunner	lbl_8049B5F4	game/clSpriteViewer.cpp	fn_801D3B7C,fn_801D3A70,fn_801D3FF0	0
 0x8049BBD0	clFlowKart	clFlowProcess	FKOwner_vtable_8049BBD0	game/clFlowKart_Init.c	dtor,clFlowKart_Update,fn_801D7CC4	0
 0x8049BC08	clFlowFigure	clFlowProcess	lbl_8049BC08	game/fn_801DA46C.cpp	fn_801DA700,fn_801DA574,fn_801DA46C	0
 0x8049BC20	clAdjustment		lbl_8049BC20	game/fn_801DAB20.cpp	fn_801DAB20	0
