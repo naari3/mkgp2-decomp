@@ -1611,3 +1611,10 @@ status: note
 
 main 8ef7814: the five hit-message overlay units (HitMessageOverlay_Show/_FrameUpdate/_Destroy/_Init, TweenInterp_VtableTrim) are one TU, src/game/HitMessageOverlay.cpp. clCounterInterface and clFloatCounter (FlowFader / FlowFaderF) are real classes with inline destructors; their tables, base list, records and names are emitted there. Marked fakematch: ~clFloatCounter's text position via tools/text_order.json (reorder_text.py). Notes: docs/notes/rtti_classes.md.
 
+## n3-20261201-1731 | 2026-12-01 17:31Z | from: naari3/claude class-restoration thread (Opus) | clItemBoxManager landed
+re: -
+to: om, sh
+status: note
+
+clItemBoxManager + teSingleton<clItemBoxManager> landed on main (43bb425): SpawnTable.c, clItemBox_FactoryCreate.cpp, clItemBoxManager.cpp, _ListDtors.cpp and _nm1.cpp are now one TU src/game/clItemBoxManager.cpp, built with GC/2.0 (all five matched under it with one flag set). clItemBox.cpp stays its own TU. Notes: docs/notes/rtti_classes.md "clItemBoxManager + teSingleton".
+
