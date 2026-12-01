@@ -1952,6 +1952,27 @@ moves it after Init (`tools/reorder_text.py`, matching_rules §0
 `(x == 1 ? 1 : 0) + 1`: a C++ `bool` is masked with `rlwinm ..,24,31`, the
 target uses `srwi` (an int).
 
+### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
+
+`clCGame : clJobRunner` (float x4) now lives in `MiniGameBase.cpp`, flags
+`-Cpp_exceptions on -RTTI on -rostr`. `~clCGame` is declared first, so it is
+the key function and this unit emits everything: `.rodata` 803558A8
+("clJobRunner"), `.data` 8048E138..158 (base list + vtable, was autodata
+data_8048E138.c), `.sdata` 806CF460..470 (the two RTTI records, carved out of
+sdata_806CF3C0.c) and `.sdata2` 806D6E38 ("clCGame", carved out of
+sdata2_806D5658.c; the tail is the new `sdata2_806D6E40.c`).
+
+- The earlier attempt thought the class needed MiniGameBase + MiniGame +
+  ZoneList merged into one TU because of the `.data` order (table, then the
+  factory jump table, then the zone tables). It does not: the units stay
+  separate and the link order gives that `.data` order by itself.
+- Update/Draw are still the plain functions fn_801232D8/DC in GC/2.7
+  `ZoneList.c`; the vtable reaches them through renames
+  (`Update__7clCGameFv` -> fn_801232D8, `Draw__7clCGameFv` -> fn_801232DC).
+  Making them real members means reversing ZoneList.c, not needed for the
+  table.
+- Byte-identical on the first build; no fakematch.
+
 ### Looked at and skipped by lane 2 (2026-12-01)
 
 - **std::length_error / logic_error / exception**: the StrPcb, ClStrPcb and
@@ -1963,7 +1984,7 @@ target uses `srwi` (an int).
   them and no single compiler builds all of them (TornadoLift and BossGrab
   differ under 1.3.2; TryArmInit, ExplosionTumble_Init and Ticks under 2.6),
   so they cannot become one class unit yet.
-- **clCGame**: `ZoneList.c` is GC/2.7 with inline asm and was claimed.
+- **clCGame**: landed later by lane 3 in `MiniGameBase.cpp` (no ZoneList change).
 - **clSceneInterface** (`lbl_803FE0C8`): a weak copy whose owning unit is not
   clear (the DrawNamCamImage / GXChannel area).
 - **clCarObject / clCollPlayer**: inside `auto_ONKARTHIT_block`, which was
@@ -2019,7 +2040,7 @@ Looked at and not done:
 | Class | Units | Why not yet |
 | --- | --- | --- |
 | clNoDisp + clNameDisp | `HudSelectionStep.c`, `HudSelectionUpdate.cpp` (clNameDisp = `HudFlow24`), `FlowAdvance10.c`, `HudFlow20*`, `AdvanceCardCtor.cpp` | One TU 0x80245834..0x80246460: both base lists point at the same `__RTTI__16clCDispInterface` (806D0840) and the names 803EF77C..7B0 are one pool. Text is clNameDisp Start/Draw/Update/factory/dtor/ctor, then the same six for clNoDisp. `.data`: clNameDisp table before both jump tables, clNoDisp table after them. The 0x3C object `lbl_804EE88C` is 12 zero bytes plus a 0x30 table at 804EE898 = {`__RTTI__18clCounterInterface`, 0, ten zero slots}: a probe shows MWCC emits exactly that (weak, pure slots as 0) for an abstract class with ten pure virtuals and an inline ctor that a TU uses. Still open: what the 12 zero bytes are, and which class here builds a clCounterInterface (nothing references 804EE898). Lane 3 tried 2026-12-01 and moved on. |
-| clCGame (mini-game base) | `MiniGameBase.cpp` (~clCGame), `MiniGame.c` (factory, jump table 8048E158), `ZoneList.c` (Update/Draw = fn_801232D8/DC, zone classes, GC/2.7) | One TU 0x80122FD8..0x80123F34; MiniGameBase and MiniGame compile byte-identical under GC/2.7, so the merge itself works. Blocker is `.data` order: target is clCGame base list + table (8048E138), then the factory jump table, then the zone tables. Non-deferred (as ZoneList is now) puts every class table at the end (class-action stack), deferred puts every table before every jump table. The target looks like deferred with the zone classes keyless (tables queued lazily at codegen), which means reversing ZoneList.c (asm fn_801232E0, .ctors) and making the zone virtuals inline. Also needs the "clCGame" .sdata2 name owned (806D6E38) and "clJobRunner" first in `.rodata` (803558A8). Tried by lane 3 2026-12-01, reverted. |
+| clCGame (mini-game base) | `MiniGameBase.cpp` | **Landed 2026-12-01 by lane 3**, see "clCGame in MiniGameBase.cpp". No merge was needed. |
 | clSceneInterface (weak table 803FE0C8 + weak dtor dtor_8007D0D4) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | Blocked on one ordering conflict, see "clCSSceneAttract (blocked)" below: the data needs deferred-to-end-of-file, the code needs four inline functions kept back until after the page class actions, and our compilers cannot do both. (n3, 2026-12-01) |

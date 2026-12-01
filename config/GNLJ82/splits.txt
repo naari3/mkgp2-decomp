@@ -3813,7 +3813,7 @@ game/DrawEffect_Cb_KartTwoPlaneRing_Tick.c:
 	.sdata2     start:0x806D5640 end:0x806D5658
 
 game/autodata/sdata2_806D5658.c:
-	.sdata2     start:0x806D5658 end:0x806D7040
+	.sdata2     start:0x806D5658 end:0x806D6E38
 
 game/DrawEffect_SmokePuff_Update.c:
 	extab       start:0x8000AB20 end:0x8000AB28
@@ -3948,7 +3948,7 @@ game/DbgMenu.cpp:
 	.sdata      start:0x806CF330 end:0x806CF3BC
 
 game/autodata/sdata_806CF3C0.c:
-	.sdata      start:0x806CF3C0 end:0x806CF470
+	.sdata      start:0x806CF3C0 end:0x806CF460
 
 game/autodata/data_8041CBA8.c:
 	.data       start:0x8041CBA8 end:0x8041E8B0
@@ -5542,9 +5542,6 @@ game/NokoNokoChallenge.c:
 	.text       start:0x80122C0C end:0x80122E58
 	.rodata     start:0x80355840 end:0x803558A8
 
-game/autodata/rodata_803558A8.c:
-	.rodata     start:0x803558A8 end:0x803558B8
-
 game/NokoNokoChallenge_TransitionToResult.c:
 	extab       start:0x8000BCEC end:0x8000BCF4
 	extabindex  start:0x80024764 end:0x80024770
@@ -5556,13 +5553,17 @@ game/NokoNokoChallenge_GetCoinDivisor.c:
 	.text       start:0x80122E80 end:0x80122FD8
 	.data       start:0x8048DFB8 end:0x8048E138
 
-game/autodata/data_8048E138.c:
-	.data       start:0x8048E138 end:0x8048E158
-
 game/MiniGameBase.cpp:
 	extab       start:0x8000BCFC end:0x8000BD04
 	extabindex  start:0x8002477C end:0x80024788
 	.text       start:0x80122FD8 end:0x80123050
+	.rodata     start:0x803558A8 end:0x803558B8
+	.data       start:0x8048E138 end:0x8048E158
+	.sdata      start:0x806CF460 end:0x806CF470
+	.sdata2     start:0x806D6E38 end:0x806D6E40
+
+game/autodata/sdata2_806D6E40.c:
+	.sdata2     start:0x806D6E40 end:0x806D7040
 
 game/MiniGame.c:
 	extab       start:0x8000BD04 end:0x8000BD8C

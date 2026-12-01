@@ -3459,9 +3459,11 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/MiniGameBase.cpp": {
-    "__dt__7MBOwnerFv": "dtor_80122FD8",
-    "__dt__6MBRootFv": "dtor_8002CDF4",
-    "__vt__7MBOwner": "lbl_8048E144",
+    "__dt__7clCGameFv": "dtor_80122FD8",
+    "__dt__11clJobRunnerFv": "dtor_8002CDF4",
+    "__vt__7clCGame": "lbl_8048E144",
+    "Update__7clCGameFv": "fn_801232D8",
+    "Draw__7clCGameFv": "fn_801232DC",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/CardUnpackLegacy.cpp": {
