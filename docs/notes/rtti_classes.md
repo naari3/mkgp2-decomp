@@ -1593,6 +1593,26 @@ to clFlowGpPlease's TU).
 - Update keeps the old fakematch-style cursor walk
   (`(clFlowRoulette *)((char *)cursor + 4)`) over `random[0]` / `groups[0]`.
 
+### clCGameRB (RivalRun.c, GC/2.6, 2026-12-01)
+
+The rival-race mini-game. `RivalRun.c` keeps its C regions; the C++ islands
+now hold `clCGame : clJobRunner` and `clCGameRB : clCGame` (Update = RivalRun_Update,
+Draw = RivalRun_Draw, dtor = RivalRun_Destroy, ctor = RivalRun_Init). The unit
+took `.data` 8048E480..4B8 (clCGame/clCGameRB base lists, vtable; the whole
+`data_8048E480.c`), `.sdata` 806CF610..640 (RivalAIUpdate tuning floats, RTTI
+records) and `.sdata2` 806D7378..380 (the "clCGame" name); the tails
+`sdata_806CF640.c` and `sdata2_806D7380.c` moved behind the unit.
+
+- Flags `-RTTI on -rostr` added; non-deferred, so the tables come at the end.
+- An uncalled `clCGameRB::CheckType` (dynamic_cast, marked fakematch) where
+  the explicit name strings were puts "clCGameRB" and "clJobRunner" ahead of
+  the Lakitu file name; mwld strips it. The tuning floats have to be defined
+  before it, or the RTTI records land ahead of them in `.sdata`.
+- Draw/Update/dtor read the fields through `#define self ((RivalRunState *)this)`;
+  a local `RivalRunState *self = this` swaps two instructions in Update.
+- "clCGame" has to be owned (.sdata2 carve + plain rename). An `extern:` rename
+  shifts the ctor's extab by 4 in the link (same as clCGameDK, r9_c5).
+
 ### clRecDisp (GC/2.6, 2026-12-01)
 
 `src/game/clRecDisp.cpp` replaces six units: `FlowAdvance1C.c`,

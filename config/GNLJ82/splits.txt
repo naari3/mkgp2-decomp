@@ -5802,19 +5802,22 @@ game/BiribiriLand.c:
 	.sdata2     start:0x806D7318 end:0x806D7320
 
 game/autodata/sdata2_806D7320.c:
-	.sdata2     start:0x806D7320 end:0x806D7900
-
-game/autodata/sdata_806CF610.c:
-	.sdata      start:0x806CF610 end:0x806CF650
-
-game/autodata/data_8048E480.c:
-	.data       start:0x8048E480 end:0x8048E4B8
+	.sdata2     start:0x806D7320 end:0x806D7378
 
 game/RivalRun.c:
 	extab       start:0x8000D014 end:0x8000D220
 	extabindex  start:0x80024BA8 end:0x80024C14
 	.text       start:0x8013558C end:0x80137588
 	.rodata     start:0x803580F8 end:0x8035C240
+	.data       start:0x8048E480 end:0x8048E4B8
+	.sdata      start:0x806CF610 end:0x806CF640
+	.sdata2     start:0x806D7378 end:0x806D7380
+
+game/autodata/sdata2_806D7380.c:
+	.sdata2     start:0x806D7380 end:0x806D7900
+
+game/autodata/sdata_806CF640.c:
+	.sdata      start:0x806CF640 end:0x806CF650
 
 game/RivalRun_PathFollowerInit.c:
 	extab       start:0x8000D220 end:0x8000D228

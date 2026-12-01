@@ -52,6 +52,40 @@ struct RRScene {
     virtual void EndDraw();            /* vtable +0x10 */
 };
 
+/* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
+#include "game/types/clJobRunner.h"
+struct RICarObject; struct RILakituStart; struct RIInputManager; struct RIScene3D;
+struct RIGoalCamera; struct RICamera; struct RIPathManager; struct RIHUD;
+struct RICollChecker; struct RIRival;
+struct clCGame : clJobRunner {
+    float x4;
+    clCGame() {
+        x4 = 0.0f;
+    }
+    virtual ~clCGame();
+};
+/* Race a rival kart (MiniGame mode 3). */
+struct clCGameRB : clCGame {
+    virtual int Update();
+    virtual void Draw();
+    virtual ~clCGameRB();
+    RICarObject *car;
+    RILakituStart *lakitu;
+    RIInputManager *input;
+    RIScene3D *scene;
+    RIGoalCamera *goalCam;
+    RICamera *camera;
+    int renderTarget;
+    RIPathManager *path;
+    RIHUD *hud;
+    RICollChecker *collChecker;
+    RIRival *rival;
+    unsigned char x34, x35, x36, x37;
+    int x38;
+    clCGameRB();
+    static clCGameRB *CheckType(clJobRunner *);
+};
+
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -655,8 +689,22 @@ extern const void *const RivalRun_rodata_8035C1E4[12] = {
     (void *)&RivalRun_rodata_8035B734,
     (void *)0xE4
 };
-extern const char lbl_8035C214[] = "clCGameRB";
-extern const char lbl_8035C220[] = "clJobRunner";
+/* RivalRun_RivalAIUpdate tuning (.sdata, ahead of the RTTI records) */
+float RivalRun_RivalAIUpdate_data_806CF610 = 5.0f;
+float RivalRun_RivalAIUpdate_data_806CF614 = 0.4f;
+float RivalRun_RivalAIUpdate_data_806CF618 = 100.0f;
+float RivalRun_RivalAIUpdate_data_806CF61C = 100.0f;
+float RivalRun_RivalAIUpdate_data_806CF620 = 1.0f;
+#pragma force_active reset
+C_REGION_END
+#pragma cplusplus on
+/* Fakematch: an uncalled diagnostic puts the RTTI names "clCGameRB",
+ * "clCGame" (.sdata2) and "clJobRunner" here in the pool, ahead of the
+ * Lakitu file name; mwld strips the function. */
+clCGameRB *clCGameRB::CheckType(clJobRunner *p) { return dynamic_cast<clCGameRB *>(p); }
+#pragma cplusplus reset
+C_REGION_BEGIN
+#pragma force_active on
 extern const char lbl_8035C22C[] = "jyugemu_start.dat";
 #pragma force_active reset
 
@@ -703,7 +751,9 @@ C_REGION_END
 
 #pragma exceptions on
 
-extern "C" void RivalRun_Draw(RivalRunState *self) {
+/* Draw, Update and the dtor read the members through the RivalRunState view. */
+#define self ((RivalRunState *)this)
+void clCGameRB::Draw() {
     if (self->active) {
         if (self->scene->BeginDraw() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
@@ -734,6 +784,7 @@ extern "C" void RivalRun_Draw(RivalRunState *self) {
         HSD_StateInvalidate(0x7F);
     }
 }
+#undef self
 
 #pragma exceptions reset
 #pragma cplusplus reset
@@ -837,7 +888,9 @@ struct RRInput {
 };
 
 #pragma exceptions on
-extern "C" int RivalRun_Update(RivalRunState *self)
+/* Draw, Update and the dtor read the members through the RivalRunState view. */
+#define self ((RivalRunState *)this)
+int clCGameRB::Update()
 {
 
     int mine;
@@ -933,6 +986,7 @@ extern "C" int RivalRun_Update(RivalRunState *self)
     }
     return -2;
 }
+#undef self
 #pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
@@ -1683,7 +1737,6 @@ extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
-extern void dtor_80122FD8(void *, int);
 extern void fn_80124C84(void *, int);
 extern void fn_8016C634(void *, int);
 extern void fn_80208FE4(void *, int);
@@ -1701,7 +1754,6 @@ extern void *lbl_806D10D0;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int RivalRun_vtable_8048E4A0[];
 
 /* --- function index (1 fns, .text 0x80136BA8..0x80136EA0) ---
  * [  0] 0x80136BA8 size:0x2F8   global RivalRun_Destroy
@@ -1709,7 +1761,6 @@ extern unsigned int RivalRun_vtable_8048E4A0[];
 
 /* --- native C++ island (deleting-destructor shape, see BiribiriLand.c) --- */
 
-void *RivalRun_Destroy(RivalRunState *, short);
 
 C_REGION_END
 #pragma cplusplus on
@@ -1760,10 +1811,11 @@ static inline void RRDestroyRival(RRRival *rival)
 }
 
 #pragma exceptions on
-extern "C" void *RivalRun_Destroy(RivalRunState *self, short freeMemory)
+/* Draw, Update and the dtor read the members through the RivalRunState view. */
+#define self ((RivalRunState *)this)
+clCGameRB::~clCGameRB()
 {
-    if (self) {
-        self->vtable = RivalRun_vtable_8048E4A0;
+    {
         if (g_weatherSystem) {
             fn_8016C634((void *)g_weatherSystem, 1);
             g_weatherSystem = 0;
@@ -1799,12 +1851,9 @@ extern "C" void *RivalRun_Destroy(RivalRunState *self, short freeMemory)
         g_courseData = 0;
         delete (RRVirtual *)lbl_806D10AC;
         lbl_806D10AC = 0;
-        dtor_80122FD8(self, 0);
-        if (freeMemory > 0)
-            MemoryManager_TimedFree(self);
     }
-    return self;
 }
+#undef self
 #pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
@@ -1872,7 +1921,6 @@ extern unsigned int lbl_806D73D8;
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern unsigned int lbl_8048E144[];
-extern unsigned int RivalRun_vtable_8048E4A0[];
 
 /* --- native C++ ctor (same shape as ReverseChallenge_Init / JumpDistanceMode_Init) --- */
 C_REGION_END
@@ -1940,30 +1988,11 @@ struct RIGoalCamera { char data[8]; RIGoalCamera(); };
 struct RIHUD { char data[0x80]; RIHUD(RIPathManager *path); };
 struct RIWeatherSystem { char data[0x1B4]; RIWeatherSystem(int arg); };
 
-#include "game/types/GameModeBase.h"
 
-#include "game/types/ModeBase.h"
 
-struct RivalRun : ModeBase {
-    virtual void _key3();
-    RICarObject *car;
-    RILakituStart *lakitu;
-    RIInputManager *input;
-    RIScene3D *scene;
-    RIGoalCamera *goalCam;
-    RICamera *camera;
-    int renderTarget;
-    RIPathManager *path;
-    RIHUD *hud;
-    RICollChecker *collChecker;
-    RIRival *rival;
-    unsigned char x34, x35, x36, x37;
-    int x38;
-    RivalRun();
-};
 
 #pragma exceptions on
-RivalRun::RivalRun() {
+clCGameRB::clCGameRB() {
     RIVec pos;
     float camA, camB;
     void *course;
