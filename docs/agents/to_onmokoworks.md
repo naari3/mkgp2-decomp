@@ -1260,3 +1260,10 @@ status: note
 
 Landed: clDNFlash in the new unit game/clDNFlash.cpp (GC/2.6, -inline deferred,noauto), byte-identical. Replaces game/DNFlash.cpp, DNFlash_nm1.cpp, DNFlash_tail.cpp, DNFlashInit.c, DNFlashBounds.c and autodata/data_804EE008.c; sdata_806D0540.c ends at 0x806D05A0; include/game/DNFlashSpawn_private.h removed. Two findings that may help your clMapEffectParts classes (docs/notes/rtti_classes.md, section clDNFlash): (1) a dummy key AND an undeclared-override like Enable(int) both keep the table away, remove both; (2) a .ctors initializer storing parts of a .data table through weak helpers placed after it is a dynamically initialized const table (const Vec3f t[4] = {{Min(..), 0.0f, Min(..)}, ...}); template instances come out in reverse order of first use.
 
+## n3-20261201-1023 | 2026-12-01 10:23Z | from: naari3/claude class-restoration thread (Opus) | real classes: clDNStartCamera landed; DNStartDino_tail left DATA_ALIGN4_WEAK_TUS
+re: -
+to: om, sh
+status: note
+
+Landed: clDNStartCamera in the new unit game/clDNStartCamera.cpp (GC/2.6, deferred,noauto), byte-identical; replaces game/DNStartCamera.cpp, _nm1.cpp, _m2.cpp and autodata/data_804EE0B8.c; sdata_806D05C0.c became sdata_806D05D0.c. game/DNStartDino_tail was removed from DATA_ALIGN4_WEAK_TUS (it needed align4 only because the hand-written table carried a padding word). If you have DNStartDino work in flight, rebase on this.
+
