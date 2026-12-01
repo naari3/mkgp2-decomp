@@ -46,14 +46,24 @@ map: see `TGT` in `scripts/an.py`.
   (`scripts/wsweep.py`): best 25 differing instructions, worse than 12.
   The hypothesis is refuted; extra store-to-store edges are not the mechanism.
 
-## Ideas not tried
+## Second round, same day (helper inlines, regalloc_patterns 105/106 style)
 
-- The three early loads look like values computed before the header block in
-  the original source (for example locals initialised at the top of the
-  function, before the code that precedes the header block), with a type or
-  inline boundary that keeps them from being re-sunk. Hoists inside the block
-  were swept; hoists above the preceding statements with different inline
-  wrappers were not.
+Correction to the above: "12" is the count of header instructions that have no
+exact twin in the target (multiset). Line by line the draft still differs in
+order too (about 60 diff lines): the target issues the loads of `lbl_806D11A4`,
+`g_raceEnded` and `lbl_80598A60[0x23]` several slots earlier.
+
+- `scripts/hs.py`: random local search (4 workers, 25 min, real GC/1.3.2) over
+  up to two helper inlines taking the slot by pointer or reference; each value
+  is a parameter (u8 or int), a local of the helper, a local of the function or
+  read in place; parameter order, local declaration order, statement order in
+  and around the helpers all mutate. Best: 12, same as without helpers.
+- `scripts/hs2.py`: the same plus function locals declared in the middle of the
+  block (C++ style, any distance ahead of their use), 20 min. Best: 12.
+- Reading the values before the `card`/`confirmed` code is not possible: the
+  target loads them inside the header block, after `g_confirmFlag`.
+
+So helper-inline locals and early reads do not give the target schedule.
 
 ## Scripts
 
