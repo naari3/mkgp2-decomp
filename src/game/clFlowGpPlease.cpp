@@ -4,9 +4,12 @@
  * nsFlowGpPlease::clItemInfoNode and nsMenuUtil::clFilterNode.
  *
  * `-inline deferred,noauto`, GC/2.6, definitions in reverse address order.
- * The row classes have only inline virtuals; their code is emitted at the
- * end of the file after the constructor (docs/notes/rtti_classes.md,
- * "clFlowGpPlease").
+ * Two marked FAKEMATCHes (docs/notes/rtti_classes.md, "clFlowGpPlease"):
+ * - tools/text_order.json (tools/reorder_text.py) moves the row classes'
+ *   inline functions after the constructor in the target's order; our
+ *   compilers emit them right after their first user.
+ * - The never-called dynamic_cast probes at the end of the file allocate
+ *   the RTTI names in the target's order (clMenuNode before clItemInfoNode).
  */
 #include <list>
 #include "game/clFlowCourse.h"
@@ -55,11 +58,15 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 struct GpTween {
     unsigned char active;
     float x, y, z, w, v;
-    GpTween();
+    GpTween() { z = lbl_806D9E20; w = lbl_806D9E20; }
     void Set(float a, float b, float c, float d, float e) {
         x = a; y = b; z = c; w = d; v = e; active = 1;
     }
 };
+
+static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+    return (r << 24) | (g << 16) | (b << 8) | a;
+}
 
 namespace nsMenuUtil {
 /* Defined in game/RankPanel_80144430.cpp (key function Update). */
@@ -106,8 +113,16 @@ public:
         : clMenuNode(0, d) {
         r = r_; g = g_; b = b_; layer = layer_;
     }
-    virtual ~clFilterNode();
-    virtual void Draw();
+    virtual ~clFilterNode() {}
+    virtual void Draw() {
+        ResCtrl ctrl;
+        ctrl.mode = 2;
+        ctrl.SetSize(lbl_806D9E7C, lbl_806D9E80);
+        ctrl.Show(lbl_806D9E30, lbl_806D9E34, lbl_806D9E24);
+        unsigned int color = PackRGBA(r, g, b, (unsigned char)(lbl_806D9E78 * tween[0].v));
+        ctrl.SetColor(color);
+        fn_8011FAFC(&ctrl, layer);
+    }
     unsigned char r, g, b, pad8B;
     int layer;
 };
@@ -126,7 +141,7 @@ struct GpTextPayload {
 struct GpPayloadHolder {
     GpTextPayload *p;
     GpPayloadHolder(GpTextPayload *q) : p(q) {}
-    ~GpPayloadHolder() throw();
+    ~GpPayloadHolder() throw() { delete p; }
 };
 
 namespace nsFlowGpPlease {
@@ -136,8 +151,11 @@ public:
         fn_801D896C(holder.p, (float)x, lbl_806D9E40);
         fn_801D898C(holder.p, id, 1);
     }
-    virtual ~clItemInfoNode();
-    virtual void Draw();
+    virtual ~clItemInfoNode() {}
+    virtual void Draw() {
+        fn_801D895C(holder.p, tween[0].v);
+        fn_801D878C(holder.p);
+    }
     GpPayloadHolder holder;
 };
 }
@@ -157,7 +175,7 @@ public:
     int next;
 };
 
-#pragma defer_codegen on
+#pragma use_lmw_stmw on
 clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(37);
     active = 0; timer = 0; next = -1;
@@ -213,6 +231,7 @@ clFlowGpPlease::clFlowGpPlease() {
     fn_80209C88();
     fn_80209AC4(g_cupId, g_roundIndex);
 }
+#pragma use_lmw_stmw reset
 
 clFlowGpPlease::~clFlowGpPlease() {
     for (GpNodeList::iterator it = list.begin(); it != list.end(); ++it) {
@@ -224,9 +243,8 @@ clFlowGpPlease::~clFlowGpPlease() {
     input->edge = 0;
 }
 
-int clFlowGpPlease::Update() {
-    GpNodeList::iterator end = list.end();
-    for (GpNodeList::iterator it = list.begin(); it != end; ++it) {
+static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) {
+    for (; it != end; ++it) {
         nsMenuUtil::clMenuNode *entry = *it;
         if (entry->delay > 0) { --entry->delay; }
         else {
@@ -249,11 +267,15 @@ int clFlowGpPlease::Update() {
             }
         }
     }
+}
+int clFlowGpPlease::Update() {
+    GpNodeList::iterator it = list.begin();
+    TickNodes(it, list.end());
     return Poll();
 }
 
-void clFlowGpPlease::Draw() {
-    for (GpNodeList::iterator it = list.begin(); it != list.end(); ++it) {
+static inline void DrawNodes(GpNodeList::iterator it, GpNodeList::iterator end) {
+    for (; it != end; ++it) {
         nsMenuUtil::clMenuNode *e = *it;
         if (e->active) {
             if (e->sprite != 0) {
@@ -265,6 +287,9 @@ void clFlowGpPlease::Draw() {
             }
         }
     }
+}
+void clFlowGpPlease::Draw() {
+    DrawNodes(list.begin(), list.end());
 }
 
 int clFlowGpPlease::Poll() {
@@ -297,27 +322,9 @@ int clFlowGpPlease::Poll() {
     }
     return next;
 }
-#pragma defer_codegen off
 
-inline void nsFlowGpPlease::clItemInfoNode::Draw() {
-    fn_801D895C(holder.p, tween[0].v);
-    fn_801D878C(holder.p);
-}
-
-inline GpTween::GpTween() { z = lbl_806D9E20; w = lbl_806D9E20; }
-
-inline nsMenuUtil::clFilterNode::~clFilterNode() {}
-
-inline void nsMenuUtil::clFilterNode::Draw() {
-    ResCtrl ctrl;
-    ctrl.mode = 2;
-    ctrl.SetSize(lbl_806D9E7C, lbl_806D9E80);
-    ctrl.Show(lbl_806D9E30, lbl_806D9E34, lbl_806D9E24);
-    unsigned int color = (r << 24) | (g << 16) | (b << 8) | (unsigned char)(lbl_806D9E78 * tween[0].v);
-    ctrl.SetColor(color);
-    fn_8011FAFC(&ctrl, layer);
-}
-
-inline GpPayloadHolder::~GpPayloadHolder() throw() { delete p; }
-
-inline nsFlowGpPlease::clItemInfoNode::~clItemInfoNode() {}
+/* FAKEMATCH: never called, see the top of the file. Parsing the casts
+ * allocates the RTTI names in the target's order. */
+static inline void *clFlowGpPlease_Probe(clFlowGpPlease *p) { return dynamic_cast<void *>(p); }
+static inline void *clFlowProcess_Probe(clFlowProcess *p) { return dynamic_cast<void *>(p); }
+static inline void *clMenuNode_Probe(nsMenuUtil::clMenuNode *p) { return dynamic_cast<void *>(p); }

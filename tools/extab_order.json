@@ -2438,26 +2438,6 @@
       "__dt__10WarpStringFv"
     ]
   },
-  "src/game/PanelCda40.cpp": {
-    "extab": [
-      "dtor_801CDBB8",
-      "dtor_801CDC68",
-      "fn_801CDCE0",
-      "fn_801CDA40",
-      "fn_801CDA8C",
-      "fn_801CDB00",
-      "dtor_80082960"
-    ],
-    "extabindex": [
-      "fn_801CDA40",
-      "fn_801CDA8C",
-      "fn_801CDB00",
-      "dtor_801CDBB8",
-      "dtor_801CDC68",
-      "fn_801CDCE0",
-      "dtor_80082960"
-    ]
-  },
   "src/game/MenuModeLane.cpp": {
     "extab": [
       "dtor_801F63F8",

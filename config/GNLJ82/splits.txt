@@ -7981,44 +7981,13 @@ game/clFlowRoulette.cpp:
 	.data       start:0x8049AFD0 end:0x8049B160
 	.sdata      start:0x806CFE08 end:0x806CFE30
 
-game/autodata/sdata_806CFE30.c:
-	.sdata      start:0x806CFE30 end:0x806CFE58
-
-game/autodata/data_8049B160.c:
-	.data       start:0x8049B160 end:0x8049B1C0
-
-game/autodata/rodata_8039B3F8.c:
+game/clFlowGpPlease.cpp:
+	extab       start:0x8001482C end:0x80014B08
+	extabindex  start:0x80027EC0 end:0x80027F44
+	.text       start:0x801CCAAC end:0x801CDDC4
 	.rodata     start:0x8039B3F8 end:0x8039B46C
-
-game/fn_801CCAAC.cpp:
-	extab       start:0x8001482C end:0x80014844
-	extabindex  start:0x80027EC0 end:0x80027ECC
-	.text       start:0x801CCAAC end:0x801CCD14
-
-game/fn_801CCD14.cpp:
-	extab       start:0x80014844 end:0x8001484C
-	extabindex  start:0x80027ECC end:0x80027ED8
-	.text       start:0x801CCD14 end:0x801CCDA4
-
-game/fn_801CCDA4.cpp:
-	extab       start:0x8001484C end:0x80014854
-	extabindex  start:0x80027ED8 end:0x80027EE4
-	.text       start:0x801CCDA4 end:0x801CCF2C
-
-game/fn_801CCF2C.cpp:
-	extab       start:0x80014854 end:0x8001485C
-	extabindex  start:0x80027EE4 end:0x80027EF0
-	.text       start:0x801CCF2C end:0x801CD030
-
-game/GpPleaseInit.cpp:
-	extab       start:0x8001485C end:0x80014A30
-	extabindex  start:0x80027EF0 end:0x80027EFC
-	.text       start:0x801CD030 end:0x801CDA40
-
-game/PanelCda40.cpp:
-	extab       start:0x80014A30 end:0x80014B08
-	extabindex  start:0x80027EFC end:0x80027F44
-	.text       start:0x801CDA40 end:0x801CDDC4
+	.data       start:0x8049B160 end:0x8049B1C0
+	.sdata      start:0x806CFE30 end:0x806CFE58
 
 game/fn_801CDDC4.cpp:
 	extab       start:0x80014B08 end:0x80014C44

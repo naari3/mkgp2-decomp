@@ -232,9 +232,9 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8049AD40	clFlowNamcam	clFlowProcess	MileageFlow_Init_data_8049AD40	game/clFlowNamcam.cpp	fn_801C5C34,FrameSelection_Update,FrameSelection_Draw	0
 0x8049AE5C	clFlowCup	clFlowProcess	clFlowCup_Dtor_data_8049AE5C	game/clFlowCup.c	clFlowCup_Dtor,clFlowCup_Update,clFlowCup_Draw	0
 0x8049B148	clFlowRoulette	clFlowProcess	clFlowItemSelect_data_8049B148	game/clFlowRoulette.cpp	clFlowItemSelect_Dtor,clFlowItemSelect_Update,clFlowItemSelect_Draw	0
-0x8049B16C	clFlowGpPlease	clFlowProcess	clFlowGpPlease_vtable_8049B16C	game/autodata/data_8049B160.c	fn_801CCF2C,fn_801CCDA4,fn_801CCD14	0
-0x8049B18C	nsFlowGpPlease::clItemInfoNode	nsMenuUtil::clMenuNode	GpTextPanel_vtable_8049B18C	game/autodata/data_8049B160.c	fn_801CDCE0,fn_80145DAC,fn_801CDA40	0
-0x8049B1AC	nsMenuUtil::clFilterNode	nsMenuUtil::clMenuNode	lbl_8049B1AC	game/autodata/data_8049B160.c	fn_801CDA8C,fn_80145DAC,fn_801CDB00	0
+0x8049B16C	clFlowGpPlease	clFlowProcess	clFlowGpPlease_vtable_8049B16C	game/clFlowGpPlease.cpp	fn_801CCF2C,fn_801CCDA4,fn_801CCD14	0
+0x8049B18C	nsFlowGpPlease::clItemInfoNode	nsMenuUtil::clMenuNode	GpTextPanel_vtable_8049B18C	game/clFlowGpPlease.cpp	fn_801CDCE0,fn_80145DAC,fn_801CDA40	0
+0x8049B1AC	nsMenuUtil::clFilterNode	nsMenuUtil::clMenuNode	lbl_8049B1AC	game/clFlowGpPlease.cpp	fn_801CDA8C,fn_80145DAC,fn_801CDB00	0
 0x8049B1CC	clFlowTaPlease	clFlowProcess	C8TaPlease_vtable_8049B1CC	game/fn_801CDDC4.cpp	fn_801CE1EC,fn_801CDF10,fn_801CDDC4	0
 0x8049B3B4	clFlowCourse	clFlowProcess	clFlowCourse_vtable_8049B3B4	game/clFlowCourse.cpp	clFlowCourse_Dtor,clFlowCourse_Update,fn_801CF188	0
 0x8049B51C	clFlowBtPlease	clFlowProcess	RankingFlow_vtable_8049B51C	game/ranking_display.cpp	fn_801D1D9C,fn_801D1890,fn_801D1800	0

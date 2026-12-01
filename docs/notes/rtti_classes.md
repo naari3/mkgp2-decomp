@@ -1309,7 +1309,7 @@ normal mode, `-rostr`, default compiler): `GameModeBase_FrameUpdate2.cpp`,
   even with `-Cpp_exceptions on`, which is why the old units of those had
   none.
 
-### clFlowGpPlease (blocked, 2026-12-01)
+### clFlowGpPlease (blocked, 2026-12-01; landed since, see the end)
 
 The grand prix "next race" panel is one TU, 0x801CCAAC..0x801CDDC4
 (`fn_801CCAAC.cpp` Poll, `fn_801CCD14.cpp` Draw, `fn_801CCDA4.cpp` Update,
@@ -1343,10 +1343,19 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
 - Also open: the target names clMenuNode before clItemInfoNode in `.rodata`;
   deferred mode gives the reverse (the derived name first, as for the
   clFlowGpPlease/clFlowProcess pair).
-- Drafts: `docs/wip/clFlowGpPlease/` (`_deferred.cpp` is the full TU in
-  reverse order; `_forward_deferregion.cpp` the normal-mode variant). Compile
-  alone with `tools/helpers/rtti_probe_cc.sh` and the MSL include flags from
-  `cflags_msl_cpp`.
+- Landed (middle lane, 2026-12-01): `src/game/clFlowGpPlease.cpp` is the
+  deferred draft with two marked fakematches. `tools/text_order.json` puts
+  the seven inline functions after the constructor in the target's order,
+  and three never-called `dynamic_cast<void *>` probes at the end of the
+  file (clFlowGpPlease, clFlowProcess, clMenuNode) allocate the names in the
+  target's order; with only the clMenuNode probe it came first. The draft's
+  Draw and Update were not byte-identical after all: both loops have to be
+  a static inline helper taking `(iterator it, iterator end)`, called as
+  `DrawNodes(list.begin(), list.end())` and, for Update,
+  `GpNodeList::iterator it = list.begin(); TickNodes(it, list.end());`.
+  The constructor needs `#pragma use_lmw_stmw on`, clFilterNode::Draw packs
+  the colour through an inline function with `unsigned char` parameters.
+  The extab came out right with no declaration.
 
 ### clInputJAMMA (GC/1.3.2, 2026-12-01, lane 2)
 
@@ -1969,7 +1978,6 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | Blocked on one ordering conflict, see "clCSSceneAttract (blocked)" below: the data needs deferred-to-end-of-file, the code needs four inline functions kept back until after the page class actions, and our compilers cannot do both. (n3, 2026-12-01) |
 | clEzTop + clEzTopForText + clEzTopInterface | `DebugOverlay_RaceConfig.cpp`, `fn_801F52A8.cpp`, `fn_801F5A64.cpp`, `MenuModeLane.cpp` | Same blocker (weak ~clEzTopInterface must come last), see "clEzTop ... (blocked)". (n3, 2026-12-01) |
-| clFlowGpPlease + clItemInfoNode + clFilterNode | `fn_801CCAAC.cpp` .. `PanelCda40.cpp` (6 units) | Same inline-export ordering blocker as clCSSceneAttract, see "clFlowGpPlease (blocked)". (n3, 2026-12-01) |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` (0x801EC5A4..0x801F0C80, ~30 units, kart physics) | Slots spread over the whole range; too big for one step. (n3, 2026-12-01) |
 | clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
