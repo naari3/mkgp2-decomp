@@ -4027,43 +4027,63 @@ C_REGION_END
 #pragma cplusplus on
 
 extern "C"{
+#pragma pack(push, 1)
+/* PlayerData::cupRank occupies six words at 0x1BA. */
 struct CardPackedWords_p14 {
-unsigned int word1BA_p14, word1BE_p14, word1C2_p14, word1C6_p14, word1CA_p14, word1CE_p14;
+    unsigned int word1BA_p14, word1BE_p14, word1C2_p14, word1C6_p14, word1CA_p14, word1CE_p14;
+};
+#pragma pack(pop)
+
+struct CardPlayerStats_p14 {
+    unsigned int word000_p14, word004_p14, word008_p14;
+    unsigned char byte00C_p14, byte00D_p14;
+    unsigned short half00E_p14, half010_p14;
+    unsigned int word014_p14;
+    unsigned char byte018_p14, byte019_p14, byte01A_p14;
+    unsigned int word01C_p14, word020_p14, word024_p14, word028_p14, word02C_p14;
+    unsigned int word030_p14, word034_p14, word038_p14, word03C_p14, word040_p14;
+    unsigned int word044_p14, word048_p14, word04C_p14, word050_p14, word054_p14;
+    unsigned int word058_p14, word05C_p14, word060_p14, word064_p14, word068_p14;
+    unsigned int word06C_p14, word070_p14, word074_p14, word078_p14, word07C_p14;
+    unsigned int word080_p14, word084_p14, word088_p14, word08C_p14, word090_p14;
+    unsigned int word094_p14, word098_p14, word09C_p14, word0A0_p14, word0A4_p14;
+};
+struct CardUnlockFlags_p14 { unsigned char data[0x79]; };
+struct CardBytes121_p14 { unsigned char data[0x69]; };
+struct CardPlayerInventory_p14 {
+    unsigned int unlockIdx_p14;
+    unsigned int word190_p14, word194_p14;
+    unsigned char byte198_p14, byte199_p14, byte19A_p14, byte19B_p14, byte19C_p14;
+    unsigned char byte19D_p14, byte19E_p14, byte19F_p14, byte1A0_p14;
+    unsigned int word1A4_p14;
+    unsigned char byte1A8_p14;
+    unsigned int word1AC_p14;
+    unsigned char byte1B0_p14, byte1B1_p14;
+    unsigned int word1B4_p14;
+    unsigned char byte1B8_p14, byte1B9_p14;
+    struct CardPackedWords_p14 words1BA_p14;
+    unsigned int word1D4_p14;
+    unsigned char byte1D8_p14, byte1D9_p14, byte1DA_p14;
 };
 struct CardPlayerSnapshot_p14 {
-unsigned int word000_p14, word004_p14, word008_p14;
-unsigned char byte00C_p14, byte00D_p14;
-unsigned short half00E_p14, half010_p14;
-unsigned int word014_p14;
-unsigned char byte018_p14, byte019_p14, byte01A_p14;
-unsigned int word01C_p14, word020_p14, word024_p14, word028_p14, word02C_p14;
-unsigned int word030_p14, word034_p14, word038_p14, word03C_p14, word040_p14;
-unsigned int word044_p14, word048_p14, word04C_p14, word050_p14, word054_p14;
-unsigned int word058_p14, word05C_p14, word060_p14, word064_p14, word068_p14;
-unsigned int word06C_p14, word070_p14, word074_p14, word078_p14, word07C_p14;
-unsigned int word080_p14, word084_p14, word088_p14, word08C_p14, word090_p14;
-unsigned int word094_p14, word098_p14, word09C_p14, word0A0_p14, word0A4_p14;
-unsigned char bytes0A8_p14[0x79];
-unsigned char bytes121_p14[0x69];
-unsigned int unlockIdx_p14;
-unsigned int word190_p14, word194_p14;
-unsigned char byte198_p14, byte199_p14, byte19A_p14, byte19B_p14, byte19C_p14;
-unsigned char byte19D_p14, byte19E_p14, byte19F_p14, byte1A0_p14;
-unsigned int word1A4_p14;
-unsigned char byte1A8_p14;
-unsigned int word1AC_p14;
-unsigned char byte1B0_p14, byte1B1_p14;
-unsigned int word1B4_p14;
-unsigned char byte1B8_p14, byte1B9_p14;
-struct CardPackedWords_p14 words1BA_p14;
-unsigned int word1D4_p14;
-unsigned char byte1D8_p14, byte1D9_p14, byte1DA_p14;
+    CardPlayerStats_p14 stats;
+    CardUnlockFlags_p14 unlockFlags;
+    CardBytes121_p14 bytes121;
+    CardPlayerInventory_p14 inventory;
+
+    CardPlayerSnapshot_p14 &operator=(const CardPlayerSnapshot_p14 &other) {
+        stats = other.stats;
+        unlockFlags = other.unlockFlags;
+        bytes121 = other.bytes121;
+        inventory = other.inventory;
+        return *this;
+    }
 };
 struct CardBackupSnapshot_p14 {
-unsigned char prefix000_p14[0x64];
-unsigned char captured_p14;
-unsigned char prefix065_p14[0x90 - 0x65];
-struct CardPlayerSnapshot_p14 player_p14;
+    unsigned char prefix000_p14[0x64];
+    unsigned char captured_p14;
+    unsigned char prefix065_p14[0x90 - 0x65];
+    struct CardPlayerSnapshot_p14 player_p14;
 };
 typedef char CheckSnapshotSize_p14[sizeof(struct CardPlayerSnapshot_p14) == 0x1DC ? 1 : -1];
 typedef char CheckPackedSize_p14[sizeof(struct CardPackedWords_p14) == 0x18 ? 1 : -1];
@@ -4072,10 +4092,15 @@ extern struct CardBackupSnapshot_p14 lbl_80598A60_p14;
 extern void card_backup_p14(void);
 void card_force_backup_now_p14(void)
 {
-struct CardPlayerSnapshot_p14 *d_p14 = &lbl_80598A60_p14.player_p14;
-*d_p14 = g_playerData_p14;
-lbl_80598A60_p14.captured_p14 = 1;
-card_backup_p14();
+    CardPlayerSnapshot_p14 *dst = &lbl_80598A60_p14.player_p14;
+    const CardPlayerStats_p14 *__restrict stats = &g_playerData_p14.stats;
+
+    lbl_80598A60_p14.captured_p14 = 1;
+    dst->stats = *stats;
+    dst->unlockFlags = g_playerData_p14.unlockFlags;
+    dst->bytes121 = g_playerData_p14.bytes121;
+    dst->inventory = g_playerData_p14.inventory;
+    card_backup_p14();
 }
 }
 
@@ -4689,9 +4714,9 @@ static inline int CardSM_WriteAndPrint(int doneState)
         }
         Backup_PublishShadowCopy_Inline();
         if (lbl_806D1225 == 1) {
-            g_playerData_p14.byte1A0_p14 = 0;
-            g_playerData_p14.byte199_p14 = 0;
-            g_playerData_p14.byte198_p14 = 50;
+            g_playerData_p14.inventory.byte1A0_p14 = 0;
+            g_playerData_p14.inventory.byte199_p14 = 0;
+            g_playerData_p14.inventory.byte198_p14 = 50;
             CardSM_Snapshot();
         }
         return doneState;
@@ -4809,7 +4834,7 @@ unsigned char card_read_state_machine(void)
             Sci2Card_GetResponsePayload(card, lbl_805AC55C_p2);
             if (fn_801D4FF4(&g_playerData_p14, lbl_805AC55C_p2, 1) == 1) {
                 SetCourseParams_bss_805D275C = g_playerData_p14;
-                if ((signed char)g_playerData_p14.byte198_p14 > 0 && g_playerData_p14.byte199_p14 == 0) {
+                if ((signed char)g_playerData_p14.inventory.byte198_p14 > 0 && g_playerData_p14.inventory.byte199_p14 == 0) {
                     lbl_806D1214_p15 = 2;
                     lbl_806D122A_p2 = 0;
                     lbl_806D1210_p2 = 1;
@@ -4819,8 +4844,8 @@ unsigned char card_read_state_machine(void)
                     lbl_806D122A_p2 = 0;
                     lbl_806D1210_p2 = 3;
                     lbl_806D122B_p2 = 0;
-                    if (g_playerData_p14.byte199_p14 == 1) {
-                        g_playerData_p14.byte198_p14 = 0;
+                    if (g_playerData_p14.inventory.byte199_p14 == 1) {
+                        g_playerData_p14.inventory.byte198_p14 = 0;
                         lbl_806D1214_p15 = 6;
                     } else {
                         lbl_806D1214_p15 = 5;
