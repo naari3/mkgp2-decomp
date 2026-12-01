@@ -4007,3 +4007,19 @@ Forms that give the temporary + move: `bits |= x`, `bits = bits | x`, `bits += x
 **Sign to look for**: a constant (or any short-lived value) in r4/r5 where r0 was free, next to a load into a named local or a saved register. Do not vary the statement that owns the odd register; ask which neighbouring statement could have had a value in r0 that a peephole removed afterwards (`lwz`+`mr`, `li`+`mr`: Peephole.c `L_MR`, `LI_MR`). The traced compiler shows it at once: `python3 tools/mwtrace.py UNIT FN --only PCODE` and look for an `MR named, temp` in the "pre" listing.
 
 Also needed for this function: the four `lbl_806D34F8..3504` as `extern const unsigned int` (a load from a const object may be scheduled before the pointer store; non-const 98.40), and the unit's `.data` starting at the jump table.
+
+## 126. A pointer `base + 0x90` that keeps its own register, and where a long member copy is cut into groups (CardSave_Tick_CaptureAndStart, asm -> C++ 100 %, 6debb75, fakematch)
+
+Target: `addi r28, r3, lbl@l; addi r31, r28, 0x90`, the first 30 members stored as `0x90+k(r28)`, everything after through `k(r31)`; all 30 loads before the 30 stores, then the 16 record words as a second group. Drafts folded the pointer (`0xF8(r31)`) and pulled two or three record words into the first group.
+
+**Why `dst = (T *)((char *)bk + 0x90)` is folded and how it survives** (AddPropagation.c + Alias.c, confirmed on GC/1.3.2):
+- an `ADDI reg, reg, imm` is folded into its loads/stores/`addi` uses, unless the ADDI carries a WHOLE-object alias of a global (`alias->type == AliasType_Object`), then never;
+- Alias.c gives an ADDI on an object address a PART alias (object, offset, size 1), so normally it folds. Aliases are not reset between the alias passes: when the same instruction gets a different offset in a later pass, the two are merged into the whole-object alias;
+- that happens when the pointer is derived in TWO steps from an address that something else also uses: `dst = (T *)((char *)&bk->captured + 0x2C); bk->captured = 1;`. IRO keeps `&bk->captured` as a shared temporary, the first add-propagation pass folds `tmp + 0x2C` into `base + 0x90` (alias changes from "tmp + 0x2C" to "base + 0x90"), the next alias pass merges, and from then on `dst` is unfoldable. Members written through the global (`bk->player.stats.head = ...`) still use the base register directly.
+A 1-byte declared object gives the whole-object alias too, but then every store is "anywhere in the object" and loads and stores interleave.
+
+**Where the groups are cut** (CodeGen.c `newstatement`, Peephole.c `peepholemergeblocks`): a new block starts at a statement whose block already holds more than 100 raw pcodes; later, neighbouring straight-line blocks are merged only while the sum of their (optimized) sizes is <= 100. So the first group of loads ends where a raw cut falls, if the merged size passes 100 there. A global-to-global scalar member costs 6 raw pcodes (lis/addi/load, lis/addi/store), through a pointer on one side 4, both sides 2; `T *p = &q->member` costs 1 (3 for a global) and only stays when it has several uses. For 30 head members to end a block exactly, the statements before them must cost 23..28 (13 members in the first block, 17 = 102 in the second). The landed form reaches 25 with destination and source pointers for two record halves; an `(signed char)` cast on byte members also adds pcodes but moves the byte loads forward in the schedule.
+
+**Tools**: one `fprintf` in `newstatement` (block index, pcodeCount) on the native build shows the counts per statement; `mwtrace_pcode("init")` before `globallyoptimizepcode` shows the unoptimized code, which is where `ADDI dst, tmp, 44` vs `ADDI dst, base, 144` is visible.
+
+**Sign to look for**: `addi rA, rB, imm` right after `addi rB, rX, sym@l` with later accesses through rA although `imm+k(rB)` would do; a group of loads that stops at a member boundary without a call in between.
