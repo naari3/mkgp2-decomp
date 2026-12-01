@@ -62,7 +62,6 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 | game/Normal3DScale | 1 | extab 95.7 %, extabindex 66.7 % |
 | game/fn_801BAA88 | 67 | extab / extabindex (MSL C++ unit) |
 | game/anon_8021BC44_nm1 | 13 | extab / extabindex |
-| game/fn_801B7EF8 | 18 | report shows code and data at 100 %, the linked `main.dol` still differs (tried 2026-12-01); cause not looked for |
 | game/fn_801DEF94 | 98 | `fn_801E1870` above, then weak-function order and extab |
 
 `game/clFlowCourse`: one agent for both functions, they share the difference.
