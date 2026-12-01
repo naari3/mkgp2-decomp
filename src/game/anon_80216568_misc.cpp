@@ -73,20 +73,7 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
 
 /* ---- "insert card" prompt ---- */
 
-#include "game/types/FadeKeyBase.h"
-
-#include "game/types/FadeKey.h"
-
-struct FadeSeq {
-    virtual ~FadeSeq();
-    virtual bool Done();
-    virtual void Update();
-    bool loop;
-    FadeKey *head;
-    FadeKey *cur;
-    FlowFaderF *tween;
-    FadeSeq(FadeKey *h, bool l);
-};
+#include "game/types/clFloatCntScheduler.h"
 
 extern "C" {
 extern const float lbl_803C4B90[6];
@@ -154,12 +141,12 @@ struct clCpopFail : clCTaskInterface {
 /* Card logo bouncing in (vtable CardLogo_vtable_804EDC08). */
 struct clCpopFail1 : clCTaskInterface {
     int layer;
-    VHolder<FadeKey> key1;
-    VHolder<FadeSeq> seq1;
-    VHolder<FadeKey> key2;
-    VHolder<FadeSeq> seq2;
-    VHolder<FadeKey> key3;
-    VHolder<FadeSeq> seq3;
+    VHolder<clFloatCntSchedule> key1;
+    VHolder<clFloatCntScheduler> seq1;
+    VHolder<clFloatCntSchedule> key2;
+    VHolder<clFloatCntScheduler> seq2;
+    VHolder<clFloatCntSchedule> key3;
+    VHolder<clFloatCntScheduler> seq3;
     clCpopFail1(int layer_, int id_);
     ~clCpopFail1();
     void Finish();
@@ -176,21 +163,21 @@ void clCpopSuccess::Finish() {
 }
 
 clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {
-    key1.Reset(new FadeKey(11, lbl_806DAF14, lbl_806DAF18));
+    key1.Reset(new clFloatCntSchedule(11, lbl_806DAF14, lbl_806DAF18));
     key1.p->Append(8, lbl_806DAF1C);
     key1.p->Append(7, lbl_806DAF18);
     key1.p->Append(0x5A, lbl_806DAF18);
-    key2.Reset(new FadeKey(11, lbl_806DAED8, lbl_806DAF20));
+    key2.Reset(new clFloatCntSchedule(11, lbl_806DAED8, lbl_806DAF20));
     key2.p->Append(8, lbl_806DAF24);
     key2.p->Append(7, lbl_806DAED8);
     key2.p->Append(0x5A, lbl_806DAED8);
-    key3.Reset(new FadeKey(11, lbl_806DAED8, lbl_806DAF28));
+    key3.Reset(new clFloatCntSchedule(11, lbl_806DAED8, lbl_806DAF28));
     key3.p->Append(8, lbl_806DAEF8);
     key3.p->Append(7, lbl_806DAED8);
     key3.p->Append(0x5A, lbl_806DAED8);
-    seq1.Reset(new FadeSeq(key1.p, false));
-    seq2.Reset(new FadeSeq(key2.p, false));
-    seq3.Reset(new FadeSeq(key3.p, false));
+    seq1.Reset(new clFloatCntScheduler(key1.p, false));
+    seq2.Reset(new clFloatCntScheduler(key2.p, false));
+    seq3.Reset(new clFloatCntScheduler(key3.p, false));
 }
 
 clCpopFail1::~clCpopFail1() {
@@ -209,8 +196,8 @@ void clCpopFail1::Update() {
     } else {
         rc.resId = 0xCD8;
     }
-    rc.Show(lbl_806DAF10, seq1.p->tween->Value(), lbl_806DAED8);
-    rc.SetScaleXY(seq2.p->tween->Value(), seq3.p->tween->Value());
+    rc.Show(lbl_806DAF10, seq1.p->tween.p->Value(), lbl_806DAED8);
+    rc.SetScaleXY(seq2.p->tween.p->Value(), seq3.p->tween.p->Value());
     fn_8011FAFC(&rc, layer);
     seq1.p->Update();
     seq2.p->Update();

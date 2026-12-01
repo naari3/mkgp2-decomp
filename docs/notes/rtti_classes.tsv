@@ -292,9 +292,9 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EC190	clCardErrCheck		FlowSceneHost_vtable_804EC190	game/anon_801FD924.cpp	dtor_801FD958	0
 0x804EC1AC	clMnSetting	clMnCardInfo	CardFlowMgr_vtable_804EC1AC	game/anon_801FE3BC.cpp	fn_801FE4D0	0
 0x804EC1B8	clMnCardInfo		CardFlowMgrBase_vtable_804EC1B8	game/anon_801FE3BC.cpp	dtor_801FE870	0
-0x804EC1C8	clCntSchedulerInterface		lbl_804EC1C8	game/autodata/data_804EC1C8.c	dtor_801FEA70	0
-0x804EC1DC	clCntScheduleInterface		lbl_804EC1DC	game/autodata/data_804EC1C8.c	fn_801FEA28	0
-0x804EC1F4	clFloatCntSchedule	clCntScheduleInterface	lbl_804EC1F4	game/autodata/data_804EC1C8.c	fn_801FE8B8	0
+0x804EC1C8	clCntSchedulerInterface		lbl_804EC1C8	game/clFloatCntSchedule.cpp	dtor_801FEA70	0
+0x804EC1DC	clCntScheduleInterface		lbl_804EC1DC	game/clFloatCntSchedule.cpp	fn_801FEA28	0
+0x804EC1F4	clFloatCntSchedule	clCntScheduleInterface	lbl_804EC1F4	game/clFloatCntSchedule.cpp	fn_801FE8B8	0
 0x804EC248	clMnTimeSprTask	clYTaskInterface,clMnTaskInterface	Countdown_vtable_804EC248	game/anon_801FEBD8.cpp	fn_801FF068,fn_801FEFD4,fn_801FEC08,fn_801FEBD8	0
 0x804EC260	clMnTimeLightsSpr	clYTaskInterface,clMnTaskInterface	CountdownDot_vtable_804EC260	game/anon_801FEBD8.cpp	fn_801FF6A8,fn_801FF670,fn_801FF3E8,fn_801FF3E4	0
 0x804EC278	clMnTimeNumSpr	clYTaskInterface,clMnTaskInterface	CountdownDigit_vtable_804EC278	game/anon_801FEBD8.cpp	fn_801FF9D4,fn_801FF99C,fn_801FF794,fn_801FF790	0

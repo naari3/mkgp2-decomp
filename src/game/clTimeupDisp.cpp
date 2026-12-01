@@ -12,11 +12,15 @@
  * ~clTimeupInterface, then KillAll and Add), the code is in address order,
  * so tools/text_order.json puts the functions back (marked fakematch,
  * docs/notes/rtti_classes.md, "clTimeupDisp").
+ *
+ * clTimeupTime's keyframes and schedulers are the real clFloatCntSchedule /
+ * clFloatCntScheduler (game/types/clFloatCntScheduler.h); their key
+ * functions live elsewhere, so this TU emits no tables or records for them.
  */
 
 #include "game/types/clCTaskManager.h"
 #include "game/FlowScene.h"
-#include "game/types/FadeKey.h"
+#include "game/types/clFloatCntScheduler.h"
 
 extern "C" {
 extern const float lbl_806DACD8;
@@ -32,26 +36,6 @@ void fn_8011FAFC(ResCtrl *ctrl, int layer);
 void fn_80120A08(int);
 void PreloadResource(int);
 }
-
-/* clFloatCntScheduler's tween (its own unit). */
-struct Tween : FlowFader {
-    float from;
-    float to;
-    float rate;
-    float Value();
-};
-
-/* clFloatCntScheduler (its own unit). */
-struct FadeSeq {
-    virtual ~FadeSeq();
-    virtual bool Done();
-    virtual void Update();
-    bool loop;
-    FadeKey *head;
-    FadeKey *cur;
-    Tween *tween;
-    FadeSeq(FadeKey *h, bool l);
-};
 
 class clTimeupInterface : public clCTaskInterface {
 public:
@@ -69,12 +53,12 @@ public:
     virtual void Update();
     virtual void Draw();
 
-    VHolder<FadeKey> key1;
-    VHolder<FadeSeq> seq1;
-    VHolder<FadeKey> key2;
-    VHolder<FadeSeq> seq2;
-    VHolder<FadeKey> key3;
-    VHolder<FadeSeq> seq3;
+    VHolder<clFloatCntSchedule> key1;
+    VHolder<clFloatCntScheduler> seq1;
+    VHolder<clFloatCntSchedule> key2;
+    VHolder<clFloatCntScheduler> seq2;
+    VHolder<clFloatCntSchedule> key3;
+    VHolder<clFloatCntScheduler> seq3;
 };
 
 class clTimeupDisp : public clCTaskInterface {
@@ -122,21 +106,21 @@ template <class T> void clYTaskManager<T>::KillAll() {
 }
 
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
-    key1.Reset(new FadeKey(11, lbl_806DACE0, lbl_806DACE4));
+    key1.Reset(new clFloatCntSchedule(11, lbl_806DACE0, lbl_806DACE4));
     key1.p->Append(8, lbl_806DACE8);
     key1.p->Append(7, lbl_806DACE4);
     key1.p->Append(0x5A, lbl_806DACE4);
-    key2.Reset(new FadeKey(11, lbl_806DACDC, lbl_806DACEC));
+    key2.Reset(new clFloatCntSchedule(11, lbl_806DACDC, lbl_806DACEC));
     key2.p->Append(8, lbl_806DACF0);
     key2.p->Append(7, lbl_806DACDC);
     key2.p->Append(0x5A, lbl_806DACDC);
-    key3.Reset(new FadeKey(11, lbl_806DACDC, lbl_806DACF4));
+    key3.Reset(new clFloatCntSchedule(11, lbl_806DACDC, lbl_806DACF4));
     key3.p->Append(8, lbl_806DACF8);
     key3.p->Append(7, lbl_806DACDC);
     key3.p->Append(0x5A, lbl_806DACDC);
-    seq1.Reset(new FadeSeq(key1.p, false));
-    seq2.Reset(new FadeSeq(key2.p, false));
-    seq3.Reset(new FadeSeq(key3.p, false));
+    seq1.Reset(new clFloatCntScheduler(key1.p, false));
+    seq2.Reset(new clFloatCntScheduler(key2.p, false));
+    seq3.Reset(new clFloatCntScheduler(key3.p, false));
 }
 
 clTimeupTime::~clTimeupTime() {
@@ -149,8 +133,8 @@ void clTimeupTime::Finish() {
 void clTimeupTime::Update() {
     ResCtrl rc;
     rc.resId = 0x2AFA;
-    rc.Show(lbl_806DACD8, seq1.p->tween->Value(), lbl_806DACDC);
-    rc.SetScaleXY(seq2.p->tween->Value(), seq3.p->tween->Value());
+    rc.Show(lbl_806DACD8, seq1.p->tween.p->Value(), lbl_806DACDC);
+    rc.SetScaleXY(seq2.p->tween.p->Value(), seq3.p->tween.p->Value());
     fn_8011FAFC(&rc, layer);
     seq1.p->Update();
     seq2.p->Update();

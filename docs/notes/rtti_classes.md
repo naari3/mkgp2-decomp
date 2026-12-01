@@ -2585,9 +2585,41 @@ order and no `extab_order`/`text_order` entry is needed.
 - `.rodata`: MWCC puts the four class names after the Draw format strings and
   the digit tables, and `clCntSchedulerInterface` before `clFloatCntScheduler`;
   `tools/data_order.json` restores the target order (marked fakematch).
-- Tween and FadeKey keep their dummy-key views: the target has no records
-  for them in this TU. `Tween::Value`/`TweenI::Value` stay the extern "C"
+- Tween keeps its dummy-key view: the target has no record for it in this
+  TU. FadeKey became the real clFloatCntSchedule later the same day (see
+  "clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp"). `Tween::Value`/`TweenI::Value` stay the extern "C"
   `fn_8020A6CC`/`fn_8020A788` forms that matched before.
+
+### clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp (GC/2.6, 2026-12-01, lane 3)
+
+`anon_801FE8B8.cpp`, `dtor_801FEA70.c` and the autodata tables 804EC1C8..0200,
+records 806D01C8..01E0 and names 803BFFD8..0020 are one TU,
+`src/game/clFloatCntSchedule.cpp` (`-inline deferred -RTTI on -rostr`), a TU
+of its own: the names end where the 8-aligned `select_bg.dat`
+pool of the next TU starts.
+
+- The four destructors (~clCntSchedulerInterface, ~clCntScheduleInterface,
+  ~clFloatCntScheduler, ~clFloatCntSchedule) are out of line here, so they
+  are the key functions of clCntSchedulerInterface, clCntScheduleInterface
+  and clFloatCntSchedule: this TU owns their tables and records, and every
+  other user (clYokome.cpp, clTimeupDisp.cpp, anon_80216568_misc.cpp) gets no
+  tables or records for them, as in the target. FadeKey/FadeKeyBase views are
+  gone.
+- clFloatCntScheduler declares its destructor after Done/Update. The slot
+  order stays {dtor, Done, Update} (inherited from the interface), but the
+  key function is the first out-of-line virtual in declaration order, Done,
+  so its table stays in clYokome.cpp while its destructor lives here.
+- The two weak `~VHolder<clFloatCntScheduler>` / `~VHolder<clFloatCntSchedule>`
+  (dtor_801FEAB8, dtor_801FEB48) need a user in this TU. None survives in the
+  DOL, so `ScheduleOwner` (a ctor that fills both holders) is a
+  **reconstruction** of a user mwld dead-stripped; the build confirms the
+  linker strips it and its extab entry. With it first in the file, the text
+  comes out in target order; extab_order moves ~clCntSchedulerInterface
+  behind the two holder dtors (the target extab order) and data_order puts
+  the tables, records and names into target order (marked fakematch).
+- Probes that did not give the target text: all-inline destructors (then
+  every user TU also emits weak tables and local records), and a holder user
+  placed after the destructors.
 
 ### Looked at and skipped by lane 2 (2026-12-01)
 
@@ -2789,7 +2821,7 @@ Looked at and not done:
 | clSceneInterface (weak table 803FE0C8 + weak dtor dtor_8007D0D4) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
 | std::exception / logic_error / length_error | `ClStrPcb.cpp` (default compiler), `STLContainer.cpp` (GC/2.0) | Lane 3, 2026-12-01: one TU 0x80038824..0x80038F54 (one `.ctors` entry 802E88EC; StrPcb_* up to 0x80038824 is the TU before, with its own `.ctors` 802E88E8). It owns the tables 803F56D0..5720, records 806CED60..78 and names 802E9898..98DC. Text: ~length_error, ~logic_error, the `__sinit` (global MSL tree), the tree code, ~exception, exception::what, logic_error::what, ~_RefCountedPtrArray, its ctor; the extab order is the weak exception/refcount functions first, then sinit and tree code, so it is a deferred-style TU. The tree is a hand view of an MSL `__tree` (recursive dispose expanded three levels with `__restrict`), so this needs the original MSL tree header, not just the classes. Not tried further. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
-| clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) Update: the tables at 804EC1C8..804EC200 and the weak dtors 801FE8B8..801FEBD8 belong to the clMnSetting TU (`anon_801FE3BC.cpp`: .text 801FE3BC..801FEBD8, .data 804EC1A0..804EC200, .sdata 806D01B8..806D01E0, names at 803BFFD8). Nothing references these tables (same open question as clNoDisp). clFloatCntScheduler is keyed in the 8020A454 TU, but its dtor's weak copy fn_801FE970 sits here. Blocked. (n3, 2026-12-01) Update: clFloatCntScheduler and clCntSchedulerInterface **landed** (lane 3, see "clFloatCntScheduler / clCntSchedulerInterface in clYokome.cpp"); their weak dtors and the weak clCntSchedulerInterface table stay where mwld keeps them. Left: clFloatCntSchedule / clCntScheduleInterface (804EC1DC/804EC1F4) in the clMnSetting TU, which nothing visible builds. Probed 2026-12-01 23:5x (lane 3): FadeKey = clFloatCntSchedule (vptr, dur, from, to, `VHolder<clFloatCntSchedule> next`), FadeKeyBase = clCntScheduleInterface, both without a key function. The block 801FE8B8..801FEBD8 is ~clFloatCntSchedule, ~clFloatCntScheduler, ~clCntScheduleInterface, ~clCntSchedulerInterface, ~VHolder<clFloatCntScheduler>, ~VHolder<clFloatCntSchedule>, and the tables/records/names (804EC1C8.., 806D01C8.., 803BFFD8..) sit at the head of the **clMnHandle TU** (`anon_801FEBD8.cpp`, its extab starts right after them), not clMnSetting. A GC/2.6 `-inline deferred -RTTI on` probe with one class holding `VHolder<clFloatCntSchedule> key1; VHolder<clFloatCntScheduler> seq1;` and a ctor doing `key1.Reset(new clFloatCntSchedule(..)); seq1.Reset(new clFloatCntScheduler(key1.p, false));` emits exactly these six weak dtors (plus ~Tween, which drops) and the three tables, records and names **in the target data order**; only the text order differs (we get ~clCntSchedulerInterface last, the target has it right after ~clCntScheduleInterface; an inline scheduler ctor or a member-init ctor reorder other pairs). So the emitter is a user of the clTimeupTime kind at the end of the clMnHandle source that the linker dead-stripped. Restoring it means adding that (hypothetical) dead code to the TU plus a text_order entry: a policy question, not done. |
+| clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | (was `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp`) | **Landed 2026-12-01 by lane 3**: clFloatCntScheduler in clYokome.cpp, the rest in clFloatCntSchedule.cpp (see both sections). |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
 | clFlowCard | `fn_801BA9A0.cpp`, `fn_801BAA88.cpp` | **Landed 2026-12-01 by lane 2**, see "clFlowCard: Draw merged into clFlowCard.cpp". |
 | nsMenuUtil::clStringNode (TextNode) | `fn_801BAA88.cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
