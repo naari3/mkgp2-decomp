@@ -1,0 +1,23 @@
+{
+  "src/game/fn_801F0CBC.cpp": {
+    ".data": [
+      "data_804E5248_data_804E5248",
+      "Menu801F_vtable_804E5254",
+      "data_804E5248_data_804E5278",
+      "FlowFaderI_vtable_804E5284",
+      "FlowFader_vtable_80419DC8"
+    ],
+    ".rodata": [
+      "lbl_803BDED8",
+      "lbl_803BDEE4",
+      "lbl_803BDEF8",
+      "lbl_803BDF0C"
+    ],
+    ".sdata": [
+      "data_804E5248_data_806CFFF0",
+      "data_804E5248_data_806CFFF8",
+      "data_804E5248_data_806D0000",
+      "data_804E5248_data_806D0008"
+    ]
+  }
+}

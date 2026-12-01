@@ -268,7 +268,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804E4C08	clEnemyRunType1	clEnemyRunInterface	lbl_804E4C08	game/autodata/data_804E4BFC.c	fn_801F0BD4,EnemyRunType1_CalcSteering	0
 0x804E4C18	clEnemyRunInterface		lbl_804E4C18	game/autodata/data_804E4BFC.c	fn_801F05A8,fn_801ECAFC	0
 0x804E5254	clEzMenu	clSceneInterface	Menu801F_vtable_804E5254	game/fn_801F0CBC.cpp	fn_801F25BC,fn_801F2690,fn_801F2560,fn_801F24E8	0
-0x804E5284	clIntCounter	clCounterInterface	FlowFaderI_vtable_804E5284	game/autodata/data_804E5278.c	fn_801F26C8	0
+0x804E5284	clIntCounter	clCounterInterface	FlowFaderI_vtable_804E5284	game/fn_801F0CBC.cpp	fn_801F26C8	0
 0x804E533C	clYTaskManager<clMnTaskInterface>		lbl_804E533C	game/autodata/data_804E533C.c	fn_801F4C7C	0
 0x804E5364	clEzNamCam2	clSceneInterface,clNamcamMenuInterface	NamCamScene_vtable_804E5364	game/autodata/data_804E533C.c	fn_801F3970,fn_801F38DC,fn_801F2BC8,fn_801F2B70	0
 0x804E537C	clNamcamMenuInterface	clSceneInterface	NamCamBase_vtable_804E537C	game/autodata/data_804E533C.c	dtor_801F402C	0

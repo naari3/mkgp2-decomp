@@ -20003,6 +20003,7 @@
     "@21": "lbl_8039FCE0"
   },
   "src/game/fn_801F0CBC.cpp": {
+    "#preserve_comment": "1",
     "__sinit_fn_801F0CBC_cpp": "global:fn_801F27B4",
     "Draw__8clEzMenuFv": "fn_801F24E8",
     "Update__8clEzMenuFv": "fn_801F2560",
@@ -20134,9 +20135,18 @@
     "@54": "lbl_804E517C",
     "@55": "lbl_804E5188",
     "@56": "lbl_804E5194",
-    "@829": "lbl_803BDED8",
-    "@831": "lbl_803BDEE4",
-    "@830": "data_804E5248_data_804E5248"
+    "@832": "lbl_803BDED8",
+    "@834": "lbl_803BDEE4",
+    "@833": "data_804E5248_data_804E5248",
+    "@825": "lbl_803BDEF8",
+    "@830": "lbl_803BDF0C",
+    "@831": "data_804E5248_data_804E5278",
+    "__RTTI__18clCounterInterface": "data_804E5248_data_806D0000",
+    "__RTTI__12clIntCounter": "data_804E5248_data_806D0008",
+    "__vt__12clIntCounter": "FlowFaderI_vtable_804E5284",
+    "__vt__18clCounterInterface": "FlowFader_vtable_80419DC8",
+    "__dt__12clIntCounterFv": "fn_801F26C8",
+    "__dt__18clCounterInterfaceFv": "TweenInterp_VtableTrim"
   },
   "src/game/fn_80245780.cpp": {
     "@15": "lbl_803EF658",

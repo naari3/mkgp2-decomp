@@ -8946,18 +8946,15 @@ game/fn_801F0CBC.cpp:
 	extabindex  start:0x80028BD4 end:0x80028D24
 	.text       start:0x801F0CBC end:0x801F2B70
 	.ctors      start:0x802E8930 end:0x802E8934
-	.rodata     start:0x803BDED8 end:0x803BDEF8
-	.data       start:0x804E4C28 end:0x804E5278
-	.sdata      start:0x806CFFF0 end:0x806D0000
+	.rodata     start:0x803BDED8 end:0x803BDF1C
+	.data       start:0x804E4C28 end:0x804E529C
+	.sdata      start:0x806CFFF0 end:0x806D0010
 
-game/autodata/sdata_806D0000.c:
-	.sdata      start:0x806D0000 end:0x806D0050
+game/autodata/sdata_806D0010.c:
+	.sdata      start:0x806D0010 end:0x806D0050
 
-game/autodata/data_804E5278.c:
-	.data       start:0x804E5278 end:0x804E531C
-
-game/autodata/rodata_803BDEF8.c:
-	.rodata     start:0x803BDEF8 end:0x803BDF1C
+game/autodata/data_804E529C.c:
+	.data       start:0x804E529C end:0x804E531C
 
 game/NamCamFlow.cpp:
 	extab       start:0x80016FB4 end:0x800173C0

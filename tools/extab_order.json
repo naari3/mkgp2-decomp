@@ -3920,6 +3920,7 @@
       "fn_801F25BC",
       "fn_801F26C8",
       "dtor_801F2724",
+      "TweenInterp_VtableTrim",
       "fn_801F27B4",
       "__dt__10FlowFaderIFv"
     ],
@@ -3951,6 +3952,7 @@
       "fn_801F2690",
       "fn_801F26C8",
       "dtor_801F2724",
+      "TweenInterp_VtableTrim",
       "fn_801F27B4",
       "__dt__10FlowFaderIFv"
     ]

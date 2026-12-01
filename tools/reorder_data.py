@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Move whole data objects of a CW .o into a declared order (fakematch).
+
+Why: GC/2.6 and older emit a TU's class data (vtables, base lists, RTTI
+records, the type names) in the order their class actions come off a stack,
+which for some original TUs is the reverse of what the target shows (e.g.
+game/fn_801F0CBC.cpp: clEzMenu's base list and table come before
+clIntCounter's in the target, after them in every arrangement our compilers
+give; docs/notes/rtti_classes.md, "clIntCounter"). This tool only moves whole
+objects inside one section; the bytes of each object are the compiler's.
+Approved by the user 2026-12-01 together with tools/reorder_text.py's sibling
+rule (docs/matching_rules.md §0).
+
+The order is declared per TU and section in tools/data_order.json:
+
+  {
+    "src/game/fn_801F0CBC.cpp": {
+      ".data": ["data_804E5248_data_804E5248", "Menu801F_vtable_804E5254", ...]
+    }
+  }
+
+Names are object symbols after the tools/extab_user_renames.json renames. The
+listed objects must be one contiguous run of the section (each object owns
+the padding up to the next symbol); they are laid out again inside that run
+in the listed order, and everything outside the run stays where it is. Every
+moved object must keep its alignment (4 bytes, or 8 when it started on 8).
+The TU is identified by every listed name of every section being an object
+of that section in the object file; other objects are never touched. A
+section whose size is not a multiple of 4 is padded with zeros to one (the
+next unit's data starts aligned anyway).
+
+What is rewritten: the section bytes, the value of every symbol in the
+section, the offsets of relocations applied to the section, and the addends
+of relocations against the section symbol (anywhere in the object).
+"""
+from __future__ import annotations
+
+import json
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reorder_extab import Elf  # noqa: E402
+
+ORDER_JSON = Path(__file__).resolve().parent / "data_order.json"
+
+STT_SECTION = 3
+SHT_RELA = 4
+
+
+def section_plan(elf: Elf, syms, sec_name: str, order: list[str]):
+    secs = [s for s in elf.secs if s["name"] == sec_name and s["type"] == 1]
+    if len(secs) != 1:
+        return None
+    sec = secs[0]
+    si = sec["i"]
+    # A string at the end of the section has no padding after it; give the
+    # section a 4-byte multiple size so that it can move in front of others.
+    if sec["size"] % 4:
+        pad = -sec["size"] % 4
+        sec["data"] = bytes(sec["data"]) + b"\0" * pad
+        sec["size"] += pad
+    objs = {}
+    for s in syms:
+        if s["shndx"] == si and (s["info"] & 0xF) != STT_SECTION and s["name"]:
+            objs.setdefault(s["value"], s)
+    by_name = {s["name"]: s for s in objs.values()}
+    if not set(order) <= set(by_name):
+        return None
+    starts = sorted(objs)
+    blocks = []
+    for k, start in enumerate(starts):
+        end = starts[k + 1] if k + 1 < len(starts) else sec["size"]
+        blocks.append({"name": objs[start]["name"], "start": start, "end": end})
+    pos_of = {b["name"]: k for k, b in enumerate(blocks)}
+    idx = sorted(pos_of[n] for n in order)
+    if idx != list(range(idx[0], idx[0] + len(idx))):
+        sys.exit(f"{sec_name}: the objects of data_order.json are not one contiguous run")
+    run = [blocks[i] for i in idx]
+    pos = run[0]["start"]
+    for name in order:
+        b = blocks[pos_of[name]]
+        align = 8 if b["start"] % 8 == 0 and (b["end"] - b["start"]) % 8 == 0 else 4
+        if b["start"] % 4 or pos % align:
+            sys.exit(f"{sec_name}: {name} would lose its alignment at {pos:#x}")
+        b["new"] = pos
+        pos += b["end"] - b["start"]
+    assert pos == run[-1]["end"]
+    for b in blocks:
+        b.setdefault("new", b["start"])
+    return sec, blocks
+
+
+def apply(elf: Elf, syms, sec, blocks) -> None:
+    si = sec["i"]
+
+    def remap(off: int) -> int:
+        for b in blocks:
+            if b["start"] <= off < b["end"]:
+                return off - b["start"] + b["new"]
+        if off == sec["size"]:
+            return off
+        sys.exit(f"{sec['name']}: offset {off:#x} is outside every object")
+
+    old = sec["data"]
+    new = bytearray(len(old))
+    for b in blocks:
+        new[b["new"]:b["new"] + b["end"] - b["start"]] = old[b["start"]:b["end"]]
+    sec["data"] = bytes(new)
+
+    for rs in elf.secs:
+        if rs["type"] != SHT_RELA:
+            continue
+        data = bytearray(rs["data"])
+        entries = []
+        for i in range(0, len(data), 12):
+            off, info, addend = struct.unpack_from(">IIi", data, i)
+            sym = syms[info >> 8]
+            if sym["shndx"] == si and (sym["info"] & 0xF) == STT_SECTION:
+                addend = remap(addend)
+            if rs["info"] == si:
+                off = remap(off)
+            entries.append((off, info, addend))
+        if rs["info"] == si:
+            entries.sort(key=lambda e: e[0])
+        rs["data"] = b"".join(struct.pack(">IIi", *e) for e in entries)
+
+    st = elf.symtab()
+    sd = bytearray(st["data"])
+    for s in syms:
+        if s["shndx"] == si and (s["info"] & 0xF) != STT_SECTION:
+            struct.pack_into(">I", sd, s["idx"] * 16 + 4, remap(s["value"]))
+    st["data"] = bytes(sd)
+
+
+def reorder(path: Path, per_section: dict) -> bool:
+    elf = Elf(path.read_bytes())
+    syms = elf.symbols()
+    plans = []
+    for sec_name, order in per_section.items():
+        plan = section_plan(elf, syms, sec_name, order)
+        if plan is None:
+            return False
+        plans.append(plan)
+    for sec, blocks in plans:
+        apply(elf, syms, sec, blocks)
+        syms = elf.symbols()
+    path.write_bytes(elf.rewrite())
+    return True
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        sys.exit("usage: reorder_data.py <object.o>")
+    path = Path(sys.argv[1])
+    if not ORDER_JSON.is_file():
+        return 0
+    for _src, per_section in json.loads(ORDER_JSON.read_text(encoding="utf-8")).items():
+        if reorder(path, per_section):
+            break
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

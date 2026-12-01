@@ -540,28 +540,30 @@ clEzMenu::~clEzMenu() {
 
 void clEzMenu::Destroy() { delete this; }
 
-extern "C" {
-extern void *FlowFaderI_vtable_804E5284[];
-extern void *FlowFader_vtable_80419DC8[];
-extern void MemoryManager_TimedFree(void *p);
+extern "C" void MemoryManager_TimedFree(void *p);
 
-static inline void BaseDtor(void **self) {
-    if (self != 0) {
-        *self = FlowFader_vtable_80419DC8;
-    }
-}
+/* The counter base of the flow scenes (FlowFader of game/FlowScene.h); as in
+ * game/HitMessageOverlay.cpp its destructor is inline, so this unit makes a
+ * weak copy of its table, which mwld drops (zeros at 0x804E5290). */
+class clCounterInterface {
+public:
+    virtual ~clCounterInterface() {}
+    short from;
+    short to;
+    clCounterInterface() : from(0), to(0) {}
+};
 
-void **fn_801F26C8(void **self, short flag) {
-    if (self != 0) {
-        *self = FlowFaderI_vtable_804E5284;
-        BaseDtor(self);
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-}
+/* Integer counter (FlowFaderI of game/FlowScene.h); its destructor is the
+ * key function, so this unit emits its table. FAKEMATCH: the base list,
+ * table, record and name come out before clEzMenu's (class actions are a
+ * stack); tools/data_order.json puts them after, as in the target. */
+class clIntCounter : public clCounterInterface {
+public:
+    virtual ~clIntCounter();
+    static void operator delete(void *p) { MemoryManager_TimedFree(p); }
+};
+
+clIntCounter::~clIntCounter() {}
 
 /* Owning holder whose throw() destructor deletes the held object. */
 class Owned801F2724 {

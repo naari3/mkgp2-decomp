@@ -2069,3 +2069,18 @@ the 3-word clCounterInterface table alone; with clNoDisp's 0x30 weak table
 {CI record, 0, ten zero slots} in mind, the original clCounterInterface of
 these units may have had nine more pure virtuals than the HitMessageOverlay
 one. Settle that (lane 3, clNoDisp) before trying again.
+
+Landed by lane 2 (2026-12-01, main.dol OK): `fn_801F0CBC.cpp` now has
+`class clCounterInterface` (inline dtor, as in `HitMessageOverlay.cpp`) and
+`class clIntCounter : clCounterInterface { virtual ~clIntCounter(); }` with
+its destructor defined last; the hand-written table is gone. FAKEMATCH: the
+`.data`, `.rodata` and `.sdata` objects of the TU are put back into the
+target order (clEzMenu's first) by the new `tools/reorder_data.py` with
+`tools/data_order.json` (user-approved 2026-12-01). The weak
+clCounterInterface table is dropped at link (its copy in another TU is kept),
+so mwld zero-fills its 3 words at 0x804E5290; the remaining 9 zero words
+(0x804E529C..0x804E52C0) stay in `autodata/data_804E529C.c` (4-aligned, in
+`align4.txt`) until their owner is known (the nine-more-virtuals theory above
+is still open). The weak `~clCounterInterface` (renamed
+`TweenInterp_VtableTrim`) adds an extab entry, listed in
+`tools/extab_order.json`.
