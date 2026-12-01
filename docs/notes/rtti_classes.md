@@ -477,3 +477,26 @@ tables in data-only units. What the data said, and what reproduced it:
   class changes those names (`__dt__9ResultTopFv` became `fn_80141A24`) and
   the declared order then silently does not apply: check that
   `reorder_extab: applied declared order` is printed for the unit.
+
+### clYokome (GC/2.6, 2026-12-01)
+
+`game/anon_80209FA4.cpp` already had the class (as `JobRunnerMode`) but kept
+the compiler's table away with a dummy first virtual `_key2()` and wrote the
+table as an array with the RTTI pointer in it. With `clJobRunner.h` as the
+base, `-RTTI on -rostr` and the array removed, the compiler emits exactly
+the base list, table, two records and two names.
+
+- The class data sat in the middle of three data-only units, so each was
+  cut in two (`tools/autodata_carve.py`) and the second halves moved BEHIND
+  the unit in `splits.txt`: a unit's sections must come in link order in
+  every section, and the carve tool puts both halves in front.
+- **The carve tool drops a whole object when the range ends inside it.**
+  The name "clJobRunner" was the first member of a pool struct that also
+  held the three format strings of `Draw`; they went with it and had to be
+  written back into the second half (`rodata_803C2DA8`). Read what the tool
+  prints.
+- Not done: `Draw` still reads its format strings through the
+  `lbl_803C2840` anchor (`JobRodata`). The anchor is the start of the
+  original file's `.rodata` (a 255-float table used by code in front of
+  this unit), so the real file is larger than this unit; literals in place
+  will only work after that merge.

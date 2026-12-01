@@ -1744,7 +1744,7 @@ config.libs = [
             Object(Matching, "game/CardRewardSnapshot.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
             Object(Matching, "game/anon_80209330_nm2.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
             Object(Matching, "game/anon_80209330_nm2_tail.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
-            Object(Matching, "game/anon_80209FA4.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"], mw_version="GC/2.6"),
+            Object(Matching, "game/anon_80209FA4.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-RTTI on", "-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"], mw_version="GC/2.6"),
             Object(Matching, "game/anon_80209FA4_nm1.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"], mw_version="GC/2.6"),
             Object(Matching, "game/anon_80209FA4_nm2.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"], mw_version="GC/2.6"),
             Object(Matching, "game/anon_80209FA4_set.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"], mw_version="GC/2.6"),

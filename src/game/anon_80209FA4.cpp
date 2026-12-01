@@ -57,21 +57,20 @@ extern const char lbl_806DABCC[8];
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSTicksToMicroseconds(ticks) (((ticks) * 8) / (OS_TIMER_CLOCK / 125000))
 
-#include "game/types/GameModeBase.h"
+#include "game/types/clJobRunner.h"
 
-struct JobRunnerMode : GameModeBase {
+class clYokome : public clJobRunner {
+public:
     JobTask *task;
     unsigned int updateStart;
     unsigned int updateEnd;
     unsigned int drawStart;
     unsigned int drawEnd;
     int sel;
-    /* First non-inline virtual keeps the compiler vtable external. */
-    virtual void _key2();
-    JobRunnerMode() : task(0), sel(3) {}
+    clYokome() : task(0), sel(3) {}
     virtual int Update();
     virtual void Draw();
-    virtual ~JobRunnerMode();
+    virtual ~clYokome();
 };
 
 static inline JobTask *CreateJob(int type) {
@@ -169,14 +168,14 @@ extern const float lbl_806DABF0;
 
 
 /* Deferred emission reverses definitions; keep target text in address order. */
-extern "C" GameModeBase *fn_8020A3FC(void) {
-    return new JobRunnerMode;
+extern "C" clJobRunner *fn_8020A3FC(void) {
+    return new clYokome;
 }
 
-JobRunnerMode::~JobRunnerMode() {
+clYokome::~clYokome() {
 }
 
-int JobRunnerMode::Update() {
+int clYokome::Update() {
     InputPlayer *in;
 
     updateStart = OSGetTick();
@@ -206,7 +205,7 @@ int JobRunnerMode::Update() {
     return -2;
 }
 
-void JobRunnerMode::Draw() {
+void clYokome::Draw() {
     const JobRodata *rd = &lbl_803C2840;
     const JobEntry *e;
     int i;
@@ -248,28 +247,4 @@ extern "C" void fn_80209FA4(void) {
         }
         lbl_806D1A00 = 0;
     }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Target vtable includes its existing RTTI descriptor with RTTI disabled. */
-extern "C" {
-extern const char JobRunnerMode_data_806D02F0[];
-int fn_8020A194(void *);
-void fn_8020A004(void *);
-void *fn_8020A39C(void *, short);
-const void *JobRunnerMode_vtable_804EC7F4[5] = {
-    JobRunnerMode_data_806D02F0, 0, (const void *)fn_8020A194,
-    (const void *)fn_8020A004, (const void *)fn_8020A39C
-};
 }

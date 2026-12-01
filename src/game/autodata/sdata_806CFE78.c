@@ -133,7 +133,6 @@ extern char lbl_803C26D8[];
 extern char YesNoButtonR_rodata_803C26E4[];
 extern char lbl_803C27F4[];
 extern char lbl_803C2D90[];
-extern char data_804EC754_rodata_803C2D9C[];
 extern char lbl_803C2E20[];
 extern char lbl_803C2E34[];
 extern char lbl_803C3508[];

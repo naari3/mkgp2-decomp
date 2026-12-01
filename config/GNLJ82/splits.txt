@@ -10173,7 +10173,7 @@ game/anon_80204474.cpp:
 	.sdata      start:0x806D0298 end:0x806D02D8
 
 game/autodata/sdata_806D02D8.c:
-	.sdata      start:0x806D02D8 end:0x806D0318
+	.sdata      start:0x806D02D8 end:0x806D02E8
 
 game/autodata/rodata_803C2808.c:
 	.rodata     start:0x803C2808 end:0x803C2820
@@ -10235,19 +10235,27 @@ game/anon_80209330_nm2_tail.cpp:
 	.data       start:0x804EC568 end:0x804EC754
 
 game/autodata/data_804EC754.c:
-	.data       start:0x804EC754 end:0x804EC7F4
+	.data       start:0x804EC754 end:0x804EC7E8
 
 game/autodata/rodata_803C2840.c:
-	.rodata     start:0x803C2840 end:0x803C2E4C
+	.rodata     start:0x803C2840 end:0x803C2D90
 
 game/anon_80209FA4.cpp:
 	extab       start:0x800193B4 end:0x800193FC
 	extabindex  start:0x80029AC8 end:0x80029B04
 	.text       start:0x80209FA4 end:0x8020A454
-	.data       start:0x804EC7F4 end:0x804EC808
+	.rodata     start:0x803C2D90 end:0x803C2DA8
+	.data       start:0x804EC7E8 end:0x804EC808
+	.sdata      start:0x806D02E8 end:0x806D02F8
+
+game/autodata/sdata_806D02F8.c:
+	.sdata      start:0x806D02F8 end:0x806D0318
 
 game/autodata/data_804EC808.c:
 	.data       start:0x804EC808 end:0x804EC834
+
+game/autodata/rodata_803C2DA8.c:
+	.rodata     start:0x803C2DA8 end:0x803C2E4C
 
 game/anon_80209FA4_nm1.cpp:
 	extab       start:0x800193FC end:0x80019420
