@@ -871,6 +871,24 @@ compiles to the right size, but the order does not come out:
 What is missing is how the original got the clMapEffectParts RTTI name out
 before the destructor's string while the clDKBirdB name came last.
 
+Follow-up experiments (toy classes, GC/1.0 to 3.0a5.2) found the rule for
+which tables `-inline deferred` puts in front:
+
+- **Exactly one class goes in front: the one whose key function (first
+  virtual not defined in the class body) is defined last in the source.**
+  Its name and vtable come before every function literal; all other classes
+  follow at the end, in reverse order of their key functions. Declaration
+  order of the classes does not matter; the same holds in every version
+  from 1.0 to 2.7 (3.0a puts all names first).
+- With the base's key function defined last the toy gives exactly the
+  target's `.rodata` ("clMapEffectParts", the clDKBirdB strings,
+  "clDKBirdB") and `.data` (clMapEffectParts vtable, clDKBirdB base list
+  and vtable), but then `Enable` is generated first and sits at the start
+  of `.text`. A brute force over 256 placements of the four
+  clMapEffectParts members (in the class body, defined before or after the
+  clDKBirdB members, with or without `inline`) gave either the right text
+  order or the right name order, never both.
+
 ### Looked at, not started: the test-mode scene (2026-12-01)
 
 clCSSceneTest and its five pages clCSPartsTest, clCSPartsRankTest,
@@ -893,6 +911,13 @@ the end, see clDKBirdB) gives in the experiments so far. In every page class
 the one-line `Release` (`delete this`) comes right before the destructor.
 Find the mode that interleaves first (clDKBirdB has the same question on a
 small scale).
+
+The key-function rule above explains why: deferred mode can put one class in
+front, not one class per stretch of code. Toggling `#pragma defer_codegen`
+between classes flushes the functions but not the tables (they still come
+at the end). No version or flag tried (`-inline` all/smart/off/noauto,
+`-O0`, `-sym on`, GC/1.0 to 3.0a5.2) emits tables in the middle of a unit,
+so the interleaved layout here is still unexplained.
 
 ### clRipple (2026-12-01)
 
