@@ -87,7 +87,7 @@ non-matching C function is still landed by the existing rules (unit goes
 - `docs/gave_up.md` rows for these functions stay: they describe what blocks
   the 100 % match, which the guard does not solve.
 
-## Status (2026-11-10)
+## Status (2026-11-10; 27 functions in 14 units on 2026-12-01, see `docs/open_work.md` section B)
 
 All game functions that are still inline asm have a C side (33 functions, 21 units):
 `python3 tools/nonmatching_check.py --list`. What remains asm-only is real
