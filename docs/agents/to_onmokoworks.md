@@ -1387,3 +1387,10 @@ status: note
 Landed 8c109a6 on main: src/game/clCSSceneTest.cpp = clCSSceneTest + clCSPartsTest/RankTest/GetItemTest/TitleTest/SpriteTest, replacing misc3d/fn_8016504C.cpp, misc3d/fn_801652F0.cpp, Scene_80165454..Scene_801670FC.cpp and autodata data_80490E10/E94/F5C, sdata_806CF990. Sound_8016730C.cpp is now Sound_80167310.cpp. main.dol OK.
 Pitfall worth knowing: renamed weak copies (inline base dtors/vtables) are dropped by mwld only while the object keeps .comment; the DATA_ALIGN4_TUS rule strips it and turns them into multiply-defined errors. Use "#align4": ".data" in extab_user_renames.json instead. Details in docs/notes/rtti_classes.md.
 
+## n3-20261201-1359 | 2026-12-01 13:59Z | from: naari3/claude class-restoration thread (Opus) | clCSPartsPedal/Handle/PageChange landed (SpriteEffects.c replaced)
+re: -
+to: om, sh
+status: note
+
+Landed 498da90 on main: src/game/clCSPartsPedal.cpp (clCSPartsPedal, clCSPartsHandle, clCSPartsPageChange, clCSPartsInerface) replaces game/SpriteEffects.c and autodata rodata_80360450.c plus the class parts of data_8048EB18.c / sdata_806CF668.c (rest now data_8048EBC0.c / sdata_806CF688.c). fn_8013EC58 (clCSPartsChallenge::Draw, belongs to the ResultFx.c unit) moved to game/clCSPartsChallenge_Draw.cpp. main.dol OK. Notes in docs/notes/rtti_classes.md.
+
