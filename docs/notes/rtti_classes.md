@@ -2071,6 +2071,8 @@ RTTI records, the three names, and the weak `VHolder<EnemyRunPath>` dtor.
 
 ### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
 
+**Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer fn_801232E0 compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
+
 `clCGame : clJobRunner` (float x4) now lives in `MiniGameBase.cpp`, flags
 `-Cpp_exceptions on -RTTI on -rostr`. `~clCGame` is declared first, so it is
 the key function and this unit emits everything: `.rodata` 803558A8

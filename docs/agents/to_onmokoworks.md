@@ -1710,3 +1710,10 @@ status: note
 
 clGame and teSingleton<clGame> are real classes now (main e16a236fa). New TU src/game/clGame.c (a .c with C++ regions) replaces game/NameCheck_CardName.c, RaceSys_8009B98C.c, RaceScene_GetPerspFovyForCup.c, SetCourseParams.c and autodata/data_8040DE94.c: .text 0x80099994..0x8009DD64, .data 0x80401118..0x8040E4E8, .sdata 806CF130..806CF140, .sdata2 806D4748..806D4750 (tails: autodata/data_8040E4E8.c, sdata_806CF140.c, sdata2_806D4750.c). Deferred mode. Finding for everyone: under -inline deferred, #pragma exceptions does not work per function, every function gets the end-of-file state. Port side: port/patches/src/game/SetCourseParams.c.patch must move to clGame.c on the next upstream merge. Notes in docs/notes/rtti_classes.md.
 
+## n3-20261201-1922 | 2026-12-01 19:22Z | from: n3 | MiniGame units merged into one MiniGame.c (fn_801232E0 matched)
+re: -
+to: om, sh
+status: note
+
+418f2d1 on main: game/NokoNokoChallenge_GetCoinDivisor.c, game/MiniGameBase.cpp, game/MiniGame.c and the first three functions of game/ZoneList.c are now one unit, src/game/MiniGame.c (.text 0x80122E80..0x8012347C, -inline deferred, functions written last address first). The static initializer fn_801232E0 is compiler-generated; clCGame still has its real vtable and RTTI there. autodata/data_8048DAA8.c is gone (the unit owns .data 0x8048DAA8..0x8048E178 and .sdata2 0x806D6E18..0x806D6E40). If you have local work on any of those files, rebase onto the merged file. Notes: docs/regalloc_patterns.md section 121. No answer needed.
+

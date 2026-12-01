@@ -99,7 +99,7 @@ shows the same sequence of calls as the target. Nothing was run. A low percentag
 means a different code shape, not a known behaviour difference. Lowest ones
 (`python3 tools/nonmatching_check.py` prints all): the six this-adjusting thunks
 and tiny getters in auto_ONKARTHIT_block / fn_8005249C.. (0 %, plain C calls
-instead of a tail branch), fn_801232E0 (7 %, table fill written as a loop),
+instead of a tail branch),
 card_read_state_machine (60 %),
 RaceContext_InitDefaults (75 %), CarObject_MainUpdate (86 %),
 CardSave_Tick_CaptureAndStart (83 %), Tachometer_RenderDigits (84 %),

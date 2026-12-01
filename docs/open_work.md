@@ -78,7 +78,6 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | game/TornadoEffect | `TornadoEffect_ComposeRenderMatrix` 93.75 | none |
 | game/CardSave_Tick_CaptureAndStart | `CardSave_Tick_CaptureAndStart` 94.18 | none |
 | game/auto_ONKARTHIT_block | `CarObject_MainUpdate` 86.19 (C++ NON_MATCHING side, notes in docs/gave_up.md and regalloc_patterns.md section 118), and six two-instruction this-adjusting thunks / getters at 0 (`fn_8005249C`, `KartItem_TryDropCoinsAndPlaySE_AdjThunk`, `fn_800524AC`, `fn_800524B4`, `KartItem_PlayHitSE_DifferentVictim_AdjThunk`, `KartItem_ApplyEffectToVictim_AdjThunk`) | none |
-| game/ZoneList | `fn_801232E0` 7.36 | none |
 
 Independent of each other, one unit per agent. `game/auto_ONKARTHIT_block`
 is nine functions in one unit, the largest piece of the project, with
