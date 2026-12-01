@@ -8816,45 +8816,19 @@ game/autodata/data_804EC754.c:
 game/autodata/rodata_803C2840.c:
 	.rodata     start:0x803C2840 end:0x803C2D90
 
-game/anon_80209FA4.cpp:
-	extab       start:0x800193B4 end:0x800193FC
-	extabindex  start:0x80029AC8 end:0x80029B04
-	.text       start:0x80209FA4 end:0x8020A454
-	.rodata     start:0x803C2D90 end:0x803C2DA8
-	.data       start:0x804EC7E8 end:0x804EC808
-	.sdata      start:0x806D02E8 end:0x806D02F8
+game/clYokome.cpp:
+	extab       start:0x800193B4 end:0x80019460
+	extabindex  start:0x80029AC8 end:0x80029B4C
+	.text       start:0x80209FA4 end:0x8020AA98
+	.rodata     start:0x803C2D90 end:0x803C2E4C
+	.data       start:0x804EC7E8 end:0x804EC828
+	.sdata      start:0x806D02E8 end:0x806D0308
 
-game/autodata/sdata_806D02F8.c:
-	.sdata      start:0x806D02F8 end:0x806D0318
+game/autodata/sdata_806D0308.c:
+	.sdata      start:0x806D0308 end:0x806D0318
 
-game/autodata/data_804EC808.c:
-	.data       start:0x804EC808 end:0x804EC834
-
-game/autodata/rodata_803C2DA8.c:
-	.rodata     start:0x803C2DA8 end:0x803C2E4C
-
-game/anon_80209FA4_nm1.cpp:
-	extab       start:0x800193FC end:0x80019420
-	extabindex  start:0x80029B04 end:0x80029B1C
-	.text       start:0x8020A454 end:0x8020A6CC
-
-game/anon_80209FA4_nm2.cpp:
-	extab       start:0x80019420 end:0x80019428
-	extabindex  start:0x80029B1C end:0x80029B28
-	.text       start:0x8020A6CC end:0x8020A734
-
-game/anon_80209FA4_set.cpp:
-	extab       start:0x80019428 end:0x80019430
-	extabindex  start:0x80029B28 end:0x80029B34
-	.text       start:0x8020A734 end:0x8020A788
-
-game/anon_80209FA4_nm3.cpp:
-	.text       start:0x8020A788 end:0x8020A7CC
-
-game/anon_80209FA4_tail.cpp:
-	extab       start:0x80019430 end:0x80019460
-	extabindex  start:0x80029B34 end:0x80029B4C
-	.text       start:0x8020A7CC end:0x8020AA98
+game/autodata/data_804EC828.c:
+	.data       start:0x804EC828 end:0x804EC834
 
 game/ItemDisplay_Stop.c:
 	extab       start:0x80019460 end:0x80019468

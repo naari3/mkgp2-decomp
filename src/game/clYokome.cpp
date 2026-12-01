@@ -1,7 +1,10 @@
 /*
- * 0x80209FA4..0x8020AA98: job-runner singleton, the clJobRunner debug mode
- * (mode select menu + per-frame timing overlay), the fade keyframe
- * sequence, the float/int tween helpers and decimal digit helpers.
+ * clYokome.cpp, 0x80209FA4..0x8020AA98: the job-runner singleton, clYokome
+ * (the clJobRunner debug mode: mode select menu and per-frame timing
+ * overlay), clFloatCntScheduler (game/types/clFloatCntScheduler.h), the
+ * float/int tween helpers and the decimal digit helpers. One TU: the extab
+ * blob follows the address order, so the definitions below run in reverse
+ * address order (deferred code generation reverses them).
  */
 
 #include "game/FlowScene.h"
@@ -22,10 +25,6 @@ void *GetInputManager(void);
 
 extern "C" JobRunner *lbl_806D1A00;
 extern "C" JobRunner lbl_806D1A20;
-
-
-
-
 
 /* ---- clJobRunner debug mode ---- */
 
@@ -99,75 +98,175 @@ static inline JobTask *CreateJob(int type) {
     }
 }
 
-
-
-
-
-
-
-
-
 /* ---- fade keyframe sequence ---- */
 
-#include "game/types/FadeKeyBase.h"
-
-#include "game/types/FadeKey.h"
-
-#include "game/types/FadeSeqBase.h"
-
-struct Tween : FlowFader {
-    float from;
-    float to;
-    float rate;
-    Tween(float v) : from(v), to(v), rate(v) {}
-    float Value();
-    void Set(float f, float t, short d);
-};
-
-#include "game/types/FadeSeq.h"
+#include "game/types/clFloatCntScheduler.h"
+#include "game/types/TweenI.h"
 
 extern "C" const float lbl_806DABD8;
 extern "C" const float lbl_806DABE8;
 extern "C" const float lbl_806DABEC;
 
-
-
-
-
-
-
-
-
-
-
-struct TweenI : FlowFader {
-    int from;
-    int to;
-    int rate;
-    int Value();
-    void Set(int f, int t, short d);
-};
-
-
-
-
-
-
-
 /* ---- decimal digit helpers ---- */
 
+extern "C" const float lbl_806DABF0;
+
+/* The three format strings of clYokome::Draw (read through the lbl_803C2840
+ * anchor, include/game/types/JobRodata.h) and the pad to the next 8. */
+struct YokomeFormats {
+    char selectFmt[20];
+    char runFmt[20];
+    char drawFmt[20];
+    int pad;
+};
+
+/* Draw reaches these through the anchor only, so keep them from dead-stripping. */
+#pragma force_active on
 extern "C" {
-extern const unsigned int lbl_803C2DE8[7];
-extern const unsigned int lbl_803C2E04[7];
-extern const float lbl_806DABF0;
+extern const YokomeFormats rodata_803C2DA8;
+const YokomeFormats rodata_803C2DA8 = {
+    "Select ID Number %d",
+    "run proc  : %d(us)",
+    "draw proc : %d(us)",
+    0
+};
+const unsigned int lbl_803C2DE8[7] = {
+    0x36EE80, 0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA
+};
+const unsigned int lbl_803C2E04[7] = {
+    0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA, 0x1
+};
+}
+#pragma force_active reset
+
+extern "C" unsigned int fn_8020A9EC(int pos, float time) {
+    unsigned int r = 0;
+    unsigned int v;
+    int i;
+
+    if ((pos | (6 - pos)) >= 0) {
+        v = lbl_806DABF0 * time;
+        if (v >= lbl_803C2DE8[0]) {
+            if (pos & ~2) {
+                r = 9;
+            } else {
+                r = 5;
+            }
+        } else {
+            for (i = 0; i <= pos; i++) {
+                unsigned int u = lbl_803C2DE8[i];
+                while (v >= u) {
+                    v -= u;
+                }
+            }
+            r = v / lbl_803C2E04[pos];
+        }
+    }
+    return r;
 }
 
+extern "C" unsigned int fn_8020A900(unsigned int value, int pos) {
+    unsigned int digit = 0;
+    if ((pos & ~3) == 0) {
+        unsigned int p = 10;
+        int i;
+        for (i = 0; i < pos; i++) {
+            p = (p << 3) + (p << 1);
+        }
+        while (value >= p) {
+            value -= p;
+        }
+        digit = ((value << 3) + (value << 1)) / p;
+    }
+    return digit;
+}
 
+void FadeKey::Append(int dur, float to) {
+    FadeKey *tail = this;
+    FadeKey *n = next.p;
+    while (n != 0) {
+        tail = n;
+        n = n->next.p;
+    }
+    float from = tail->to;
+    tail->next.Reset(new FadeKey(dur, from, to));
+}
 
+void TweenI::Set(int f, int t, short d) {
+    from = f;
+    to = t;
+    a = d;
+    b = 0;
+    rate = ((t - f) << 16) / d;
+}
 
+extern "C" int fn_8020A788(TweenI *self) {
+    short n = self->a;
+    short t = self->b;
+    int result;
 
+    if (t <= 0) {
+        result = self->from;
+    } else if (t >= n) {
+        result = self->to;
+    } else {
+        int value = self->rate * t;
+        int step = value >> 16;
+        value = step + self->from;
+        result = value;
+    }
+    return result;
+}
 
-/* Deferred emission reverses definitions; keep target text in address order. */
+void Tween::Set(float f, float t, short d) {
+    from = f;
+    to = t;
+    a = d;
+    b = 0;
+    rate = (lbl_806DABD8 * (t - f)) / d;
+}
+
+extern "C" float fn_8020A6CC(const FlowFaderF *__restrict self) {
+    int t = self->b;
+    int n = self->a;
+    float value;
+    if ((short)t <= 0) {
+        value = self->x;
+    } else if (t >= n) {
+        value = self->y;
+    } else {
+        float step = self->z * t;
+        step = self->x + lbl_806DABEC * step;
+        value = step;
+    }
+    return value;
+}
+
+clFloatCntScheduler::clFloatCntScheduler(FadeKey *h, bool l)
+    : clCntSchedulerInterface(l), head(h), cur(head), tween(new Tween(lbl_806DABE8)) {
+    Load();
+}
+
+bool clFloatCntScheduler::Done() {
+    if (!loop) {
+        Tween *t = tween.p;
+        return t->Done() && cur == 0;
+    }
+    return false;
+}
+
+void clFloatCntScheduler::Update() {
+    tween.p->Step();
+    if (tween.p->Done()) {
+        if (cur != 0) {
+            Load();
+        } else if (loop) {
+            cur = head;
+            Load();
+        }
+    }
+}
+
 extern "C" clJobRunner *fn_8020A3FC(void) {
     return new clYokome;
 }

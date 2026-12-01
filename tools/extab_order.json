@@ -2020,18 +2020,6 @@
     "fn_801FE030",
     "dtor_801F4B10"
   ],
-  "src/game/anon_80209FA4.cpp": [
-    "fn_80209FA4",
-    "fn_8020A004",
-    "fn_8020A194",
-    "fn_8020A39C",
-    "fn_8020A3FC"
-  ],
-  "src/game/anon_80209FA4_tail.cpp": [
-    "fn_8020A7F8",
-    "fn_8020A9EC",
-    "fn_801FE8B8"
-  ],
   "src/game/clDNStartDino.cpp": [
     "__ct__6HinokoFv",
     "fn_80229998",

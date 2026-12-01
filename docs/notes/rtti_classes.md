@@ -2512,6 +2512,35 @@ inline clTimeupDisp ctor).
   `clYTaskManager<clCTaskInterface>` name and record belong to
   clCTaskManager.cpp, which builds byte-identical as its own TU.
 
+### clFloatCntScheduler / clCntSchedulerInterface in clYokome.cpp (GC/2.6, 2026-12-01, lane 3)
+
+`anon_80209FA4.cpp`, `_nm1`, `_nm2`, `_set`, `_nm3`, `_tail` and the autodata
+pieces 0x806D02F8..0308, 0x804EC808..0828 and 0x803C2DA8..2E4C are one TU,
+`src/game/clYokome.cpp` (`-inline deferred`, `-RTTI on`, `-rostr`). The extab
+blob follows the address order, so the definitions run in reverse address
+order and no `extab_order`/`text_order` entry is needed.
+
+- The real classes are in `game/types/clFloatCntScheduler.h`:
+  `clCntSchedulerInterface` (inline ctor and virtual dtor, pure `Done`/`Update`,
+  `bool loop`) and `clFloatCntScheduler` (`head`, `cur`, `VHolder<Tween>
+  tween`; inline dtor; `Done`/`Update` out of line, so the vtable 0x804EC814,
+  the base list 0x804EC808 and both records come from this TU). The old
+  `FadeSeq`/`FadeSeqBase` views are gone.
+- `Tween::Set` is non-inline here and still auto-inlined into the ctor and
+  `Update` by deferred inlining; the split `_nm1`/`_set` pair only existed to
+  get the inline and the out-of-line copy in separate units.
+- The weak copies this TU emits are renamed to the copies mwld already keeps
+  and drop out: `~clFloatCntScheduler` = fn_801FE970,
+  `~clCntSchedulerInterface` = dtor_801FEA70 (with its table lbl_804EC1C8),
+  `~VHolder<Tween>` = dtor_801F4A80, `~Tween` = TweenInterp_Dtor,
+  `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = fn_801FE8B8.
+- `.rodata`: MWCC puts the four class names after the Draw format strings and
+  the digit tables, and `clCntSchedulerInterface` before `clFloatCntScheduler`;
+  `tools/data_order.json` restores the target order (marked fakematch).
+- Tween and FadeKey keep their dummy-key views: the target has no records
+  for them in this TU. `Tween::Value`/`TweenI::Value` stay the extern "C"
+  `fn_8020A6CC`/`fn_8020A788` forms that matched before.
+
 ### Looked at and skipped by lane 2 (2026-12-01)
 
 - **std::length_error / logic_error / exception**: the StrPcb, ClStrPcb and
@@ -2597,7 +2626,7 @@ Looked at and not done:
 | clCGame (mini-game base) | `MiniGameBase.cpp` | **Landed 2026-12-01 by lane 3**, see "clCGame in MiniGameBase.cpp". No merge was needed. |
 | clSceneInterface (weak table 803FE0C8 + weak dtor dtor_8007D0D4) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
-| clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) Update: the tables at 804EC1C8..804EC200 and the weak dtors 801FE8B8..801FEBD8 belong to the clMnSetting TU (`anon_801FE3BC.cpp`: .text 801FE3BC..801FEBD8, .data 804EC1A0..804EC200, .sdata 806D01B8..806D01E0, names at 803BFFD8). Nothing references these tables (same open question as clNoDisp). clFloatCntScheduler is keyed in the 8020A454 TU, but its dtor's weak copy fn_801FE970 sits here. Blocked. (n3, 2026-12-01) |
+| clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) Update: the tables at 804EC1C8..804EC200 and the weak dtors 801FE8B8..801FEBD8 belong to the clMnSetting TU (`anon_801FE3BC.cpp`: .text 801FE3BC..801FEBD8, .data 804EC1A0..804EC200, .sdata 806D01B8..806D01E0, names at 803BFFD8). Nothing references these tables (same open question as clNoDisp). clFloatCntScheduler is keyed in the 8020A454 TU, but its dtor's weak copy fn_801FE970 sits here. Blocked. (n3, 2026-12-01) Update: clFloatCntScheduler and clCntSchedulerInterface **landed** (lane 3, see "clFloatCntScheduler / clCntSchedulerInterface in clYokome.cpp"); their weak dtors and the weak clCntSchedulerInterface table stay where mwld keeps them. Left: clFloatCntSchedule / clCntScheduleInterface (804EC1DC/804EC1F4) in the clMnSetting TU, which nothing visible builds. |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
 | clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
 | clFlowCard, what was tried (+ nsMenuUtil::clStringNode = TextNode) | `fn_801BA9A0.cpp` (Draw, GC/1.3.2 but trivially movable), `fn_801BAA88.cpp` (GC/2.6 deferred, MSL `vector`) | Tried 2026-12-01 (lane 3): compiling `fn_801BAA88.cpp` with `-RTTI on -rostr` gives the right base list + clFlowCard vtable and four jump tables (sizes 0x20,0x24,0x24,0x2C; the target has 0x24,0x20,0x24,0x2C), but also local base lists and RTTI records for std::exception / logic_error / length_error / out_of_range from the MSL `vector` instantiation, which the target does not have here (8049A9B0+0x2C is directly the TextNode base list; .sdata 0x806CFD90.. holds only 4 RTTI records). Our cw25 MSL headers define those exception classes inline; the original's apparently did not. The exception locals might be dead-stripped at link once the weak vtables dedupe (untested). A second mismatch: the target emits the jump tables in the order fn_801C02C4, fn_801BBAF0, fn_801BD038, fn_801C0C30, while deferred generation gives address order (BBAF0, BD038, C02C4, C0C30); the jump tables (0x8049A948..0x8049A9DC) are now in the dtk auto unit `auto_07_8049A948_data`. Settle both first; the TU also owns `.rodata` 0x80399870..0x8039A5A0 (now `autodata/rodata_80399870.c`). (n3, 2026-12-01) |
