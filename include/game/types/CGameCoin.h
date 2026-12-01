@@ -3,7 +3,7 @@
 
 struct BossKoopa;
 struct CoinHsdObj;
-struct CoinScene3D;
+struct clCamera;
 struct CoinShellSet;
 struct CoinVObj;
 struct DefeatDemo;
@@ -49,7 +49,7 @@ struct CGameCoin {
     /* 0x04C */ struct CoinShellSet *shellSet;
     /* 0x050 */ void *lakitu;
     /* 0x054 */ void *env;
-    /* 0x058 */ struct CoinScene3D *scene;
+    /* 0x058 */ struct clCamera *scene;
     /* 0x05C */ void *goalCam;
     /* 0x060 */ struct CoinVObj *m60;
     /* 0x064 */ struct CoinHsdObj *lights;

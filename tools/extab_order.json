@@ -1513,7 +1513,11 @@
     "CGameCoin_Init",
     "CGameCoin_InitDefeatDemo",
     "BossKoopa_Init",
-    "CGameCoin_InitFields"
+    "CGameCoin_InitFields",
+    "CheckType__9clCGameKPFP11clJobRunner",
+    "CheckCoinType__9clCGameKPFP11clJobRunner",
+    "dtor_8012A5AC",
+    "clACamera_Dtor_WC"
   ],
   "src/game/SuikaBall_801313D0.cpp": [
     "SuikaBall_Render",

@@ -17,6 +17,7 @@ struct clCGameCoinBase {
     CoinShot shots[6];
     int trailCount;
     clCGameCoinBase(const char *modelFile, const char *trailFile);
+    clCGameCoinBase(const char *modelFile, const char *trailFile, int trails); /* clCGameKPCoin */
 };
 
 #endif /* GAME_TYPES_CLGAMECOINBASE_H */

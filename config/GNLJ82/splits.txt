@@ -5687,13 +5687,7 @@ game/NokoNoko_801287F8.cpp:
 	.sdata2     start:0x806D7040 end:0x806D7048
 
 game/autodata/sdata2_806D7048.c:
-	.sdata2     start:0x806D7048 end:0x806D7318
-
-game/autodata/sdata_806CF570.c:
-	.sdata      start:0x806CF570 end:0x806CF5C8
-
-game/autodata/data_8048E380.c:
-	.data       start:0x8048E380 end:0x8048E3D8
+	.sdata2     start:0x806D7048 end:0x806D7128
 
 game/autodata/rodata_80356708.c:
 	.rodata     start:0x80356708 end:0x80356730
@@ -5739,6 +5733,12 @@ game/CGameCoin_8012BF5C.cpp:
 	extabindex  start:0x80024A58 end:0x80024B18
 	.text       start:0x8012BF5C end:0x801313D0
 	.rodata     start:0x80356730 end:0x80357008
+	.data       start:0x8048E380 end:0x8048E3D8
+	.sdata      start:0x806CF570 end:0x806CF5C8
+	.sdata2     start:0x806D7128 end:0x806D7130
+
+game/autodata/sdata2_806D7130.c:
+	.sdata2     start:0x806D7130 end:0x806D7318
 
 game/SuikaBall_801313D0.cpp:
 	extab       start:0x8000CBA0 end:0x8000CE64

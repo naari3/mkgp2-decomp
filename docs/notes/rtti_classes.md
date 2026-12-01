@@ -1655,6 +1655,56 @@ records) and `.sdata2` 806D7378..380 (the "clCGame" name); the tails
 - "clCGame" has to be owned (.sdata2 carve + plain rename). An `extern:` rename
   shifts the ctor's extab by 4 in the link (same as clCGameDK, r9_c5).
 
+### clCGameKP + clCGameKPCoin (CGameCoin_8012BF5C.cpp, GC/1.3.2, 2026-12-01)
+
+The Koopa coin challenge and its coin shots. `clCGame : clJobRunner` (local
+copy as in RivalRun/NokoNoko), `clCGameKP : clCGame` (Update =
+CGameCoin_Update, Draw = CGameCoin_Draw, dtor = CGameCoin_Destroy, ctor =
+CGameCoin_Init; was `KPCoinMode : ModeBase` with dummy keys),
+`clCGameKPCoin : clCGameCoinBase` (`game/types/clCGameCoinBase.h`, which got a
+second constructor with the trail count, 7 here; dtor/Update/Draw =
+CoinParticleManager_Destroy/CoinParticle_Update/CoinParticle_Draw), and the
+scene classes under their real names (`clCamera`, `clACamera` with an inline
+dtor; were CoinScene3D/CoinAnimScene3D). The unit took all of `data_8048E380.c`,
+`sdata_806CF570.c` (tuning floats + 5 RTTI records) and `.sdata2` 806D7128
+("clCGame"; the tail is `sdata2_806D7130.c`, behind the unit). Flags
+`-RTTI on -rostr`, non-deferred (as before).
+
+- Target order: `.data` KP base lists, KP vtable, KPCoin base list, KPCoin
+  vtable; pool tail "clCGameCoinBase", "clCGameKPCoin", "clACamera",
+  "clCamera". Found with a probe search (2160 small arrangements, deferred and
+  not, KPCoin strong / all-inline, KP strong / all-inline): the rules seen in
+  GC/1.3.2 are
+  - non-deferred: strong tables are queued at their key function's
+    definition and written at the end, the last queued first; weak tables
+    (inline-only classes) are written when first needed during code
+    generation, before all strong ones;
+  - a strong table's base list and name are made when the table is written,
+    so "clCGameKPCoin" comes after the weak clACamera names unless the
+    KPCoin table is written first;
+  - mwld drops weak tables at the END of a unit's `.data` completely (the
+    tail of the object is longer than the split); lane 2 saw a dropped weak
+    table in the middle zero-filled in place.
+  The only arrangements that give both orders define clCGameKP's key function
+  after clCGameKPCoin's. The class declares its dtor first (key = dtor) and
+  `~clCGameKP` is defined after `~clCGameKPCoin`; `tools/text_order.json`
+  moves it back (marked fakematch, comment at the definition).
+- "clCGameKP"/"clJobRunner" come from an uncalled `clCGameKP::CheckType`
+  where the strings were, "clCGameCoinBase" from an uncalled
+  `clCGameKP::CheckCoinType` (NokoNoko already defines
+  `clCGameCoinBase::CheckType`). The tuning floats are defined before the
+  first one so they stay ahead of the records in `.sdata`.
+- Members read the fields through `#define self ((CGameCoin *)this)` /
+  `((CoinParticleManager *)this)`. In Update `self->kartMtx` (offset 0x18) was
+  then computed once into r25 for the whole function (8 bytes longer); a
+  local `CGameCoin *self = this` moves the first load before `mr r28,r3`.
+  What matches: the define, plus `CGameCoin *me = self;` declared last and
+  used only for the kart matrix calls.
+- extab_order.json lists the stripped CheckType functions and the dropped
+  weak dtors (`dtor_8012A5AC`, `clACamera_Dtor_WC`) too.
+- The fields are still read through the `CGameCoin` / `CoinParticleManager`
+  views; giving clCGameKP one set of member types is the next step.
+
 ### clRecDisp (GC/2.6, 2026-12-01)
 
 `src/game/clRecDisp.cpp` replaces six units: `FlowAdvance1C.c`,
