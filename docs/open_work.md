@@ -102,6 +102,16 @@ counted: `docs/notes/restoration.md`). Every change here must leave
 | Data symbols with a name | 1006 of 32426 | by owning unit | Same as naming |
 | Marked fakematches | 185 comments in 119 files of `src/` and `include/` (`python3 tools/restoration.py`, charted on the restoration page) | one function per agent: find the natural form (`docs/matching_rules.md` section 3) | Yes, by unit, with a claim |
 
+Fakematch sweep of 2026-12-01 (n3; nothing below needs repeating until the
+sources change): removing each marked `#pragma` (alone and together), each
+unit of `tools/text_order.json` / `tools/data_order.json`, each uncalled
+pool-owner function, and the plain "natural:" form of about 40 small markers
+was tried one by one. Everything is still needed except two, now landed
+(9c3e50d): the volatile reads in `clGame.c`, and `acPollResponse`, where the
+real cause was the member (`AcSock::ready` is `volatile`). So what is left is
+one function at a time; look for a cause in a type or declaration (volatile
+or const member, parameter type) before trying statement shapes.
+
 The PC port benefits most from the first row (each real class removes a
 piece of the port's C++ ABI bridge) and from typed members.
 
