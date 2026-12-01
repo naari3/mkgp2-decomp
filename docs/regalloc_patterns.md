@@ -3712,3 +3712,46 @@ through an inline that takes the colour as a parameter, and give the two colours
 types. How it was found: /tmp sweep over (helper, operand, named or not, order) with the native traced
 compiler, 6400 forms in 4 minutes, compared on the instruction list of the one basic block.
 
+
+## 115. KartItem_PerFrameStep: the function was C++, and three things followed from that (2026-12-01)
+
+`KartItem_PerFrameStep` (auto_ONKARTHIT_block, 0xC44) sat at 97.9 % for
+months as "scratch register numbering". It reached 100 % once the local
+vectors became objects of a class with a destructor. What was learned:
+
+1. **Local vectors that stay in memory with dead stores are class objects.**
+   The extab of the function names `dtor_80036E40` for two stack slots. A
+   class with a user destructor (`struct PfsVec { float x, y, z; PfsVec() {}
+   ~PfsVec() {} };`, in a `#pragma cplusplus on` region, function
+   `extern "C"`) is never turned into registers, keeps `v.y = a; v.y = 0`
+   as two stores and still forwards the stored value from its register. A
+   plain C struct is scalar-replaced, and neither `(void)&v` nor an inline
+   taking its address stops that. The old draft faked the pinning with one
+   umbrella struct whose last member escaped through a call; that cost a
+   CSE'd `&G.member` (`addi r7,r1,off; mr r4,r7` and the wrong order of the
+   two parameter moves in the prologue) and the wrong word-copy schedule.
+2. **Equal-sized locals are laid out by declaration, first = highest
+   address.** Five 12-byte objects at 0x54, 0x48, 0x3c, 0x30, 0x24 are
+   simply declared in that order.
+3. **Vector helpers are inlines over pointers.** `Set(v, x, y, z)` gives the
+   store order y, x, z after scheduling and evaluates z, y, x; the cross
+   product is `Cross(o, a, b) { float x = ...; float y = ...; float z = ...;
+   Set(o, x, y, z); }` (148 other spellings of the same product gave at most
+   99.87 %); normalize is `len = sqrtf(z*z + (x*x + y*y)); if (len <= 0)
+   x = y = z = 0; else { inv = 1/len; x *= inv; ... }`.
+4. **A load is forwarded into its only use when no store that may alias sits
+   between.** `Set(&nb, vb.x, vb.y, vb.z)` with `vb` a local: all three
+   loads are forwarded and numbered in use order (x lowest). Reading through
+   a float pointer (`((float *)&vb)[0]`) blocks it for y and z, which then
+   keep the parameter registers (z < y) and x gets a new, highest one. That
+   is the target's numbering; the natural source is probably the class's own
+   copy (marked fakematch).
+5. **16-float copy with eight values in flight** (`lfs f7..f0`, then
+   `stfs`/`lfs` pairs, then eight `stfs`): 16 temporaries whose virtual
+   registers ascend in load order. Block locals: later declared = lower, so
+   declare them last to first. The first one has no store between its load
+   and its use and is forwarded (its load moves down); giving it a second
+   definition (reuse it for element 15, whose second web gets a new highest
+   register) keeps it in place. Marked fakematch.
+6. `x += k` / `x *= k` on a member decide which of the two loads gets the
+   lower register, as in section 113.

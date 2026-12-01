@@ -80,7 +80,7 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | game/TornadoEffect | `TornadoEffect_ComposeRenderMatrix` 92.70 | none |
 | game/csAnim | `fn_8013AE20` 90.48 | none |
 | game/CardSave_Tick_CaptureAndStart | `CardSave_Tick_CaptureAndStart` 82.97 | none |
-| game/auto_ONKARTHIT_block | `KartItem_PerFrameStep` 98.14, `KartItem_OnKartHit` 96.53, `CarObject_MainUpdate` 80.61, and six two-instruction this-adjusting thunks / getters at 0 (`fn_8005249C`, `KartItem_TryDropCoinsAndPlaySE_AdjThunk`, `fn_800524AC`, `fn_800524B4`, `KartItem_PlayHitSE_DifferentVictim_AdjThunk`, `KartItem_ApplyEffectToVictim_AdjThunk`) | none |
+| game/auto_ONKARTHIT_block | `KartItem_OnKartHit` 96.53, `CarObject_MainUpdate` 80.61, and six two-instruction this-adjusting thunks / getters at 0 (`fn_8005249C`, `KartItem_TryDropCoinsAndPlaySE_AdjThunk`, `fn_800524AC`, `fn_800524B4`, `KartItem_PlayHitSE_DifferentVictim_AdjThunk`, `KartItem_ApplyEffectToVictim_AdjThunk`) | none |
 | game/card_save_trigger | `card_save_trigger` 21.58 | none |
 | game/ZoneList | `fn_801232E0` 7.36 | none |
 
