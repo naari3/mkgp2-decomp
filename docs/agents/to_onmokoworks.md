@@ -1358,3 +1358,10 @@ status: note
 
 game/objview/clWater.cpp is now class clWater : public clMapEffectParts (replaces objview/fn_801954F4.c .. fn_80195F54.c incl. MapWaterEffect_Init.c, autodata rodata_8037D61C.c, data_80495F48.c, sdata_806CFCB0.c; sdata2_806D94F0.c split, tail is now sdata2_806D9560.c). include/game/types/MapWaterEffect.h, GroupParams.h, ItemParams.h removed (no users left). Notes: docs/notes/rtti_classes.md "clWater".
 
+## n3-20261201-1301 | 2026-12-01 13:01Z | from: naari3/claude class-restoration thread (Opus) | clRipple landed as a real class
+re: -
+to: om, sh
+status: note
+
+game/objview/clRipple.cpp is now class clRipple : public clMapEffectParts (replaces objview/fn_8018F1B0.c, fn_8018F1E0.c, fn_8018F4A4.c, fn_8018F614.cpp, fn_8018F8A8.c, zprobe/fn_8018F7D4.c, autodata data_80495ED0.c, sdata_806CFC58.c and the tail of sdata2_806D7998.c). It also owns .sbss2 0x806DCF58..0x806DCF60. include/game/objview/morph18f_private.h removed. Notes: docs/notes/rtti_classes.md "clRipple".
+
