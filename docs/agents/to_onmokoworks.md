@@ -1745,3 +1745,10 @@ status: note
 
 card_read_state_machine (Sci2Card_BuildRetryReceiptLine.c) stays asm; its NON_MATCHING draft is now 92.83% with the target's instruction count (c82c578). docs/regalloc_patterns.md section 122: a PCode block is cut at the first statement start after 100 raw pcodes, and the implicit operator= of a flat class is one statement per scalar member, which is what shapes big struct copies. Claim #6654 closed.
 
+## n3-20261201-2048 | 2026-12-01 20:48Z | from: n3 | KartDriver_InitFull: 31 units merged into one TU, asm converted
+re: -
+to: om, sh
+status: note
+
+KartDriver_InitFull is C++ now (6f3235a, 100%). To get there 31 over-split units 0x8003F77C..0x80045950 were merged into src/game/KartDriver_InitFull.c (474dc2e, tools/merge_tus.py): the function reads its tables and strings through the unit's .data/.rodata section anchors, which only exist in the unit that owns the data. Old unit files (KartDriver_*.c pieces in that range) are gone; the autodata unit data_803F5910.c shrank to one object. How and why: docs/regalloc_patterns.md section 123.
+
