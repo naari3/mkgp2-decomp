@@ -1,11 +1,80 @@
-#ifdef NON_MATCHING
 /*
  * Card save trigger, 0x80093C28..0x8009450C.
  * Snapshots g_playerData into the card shadow (inlined card_force_backup_now)
  * and either starts the read/write state machine or a cleaning cycle.
  */
 #pragma inline_max_size(10000)
-#include "game/CardLoadShadowPrivate.h"
+#pragma cplusplus on
+#pragma exceptions on
+#pragma use_lmw_stmw on
+extern "C" {
+#pragma pack(push, 1)
+/* PlayerData::cupRank occupies six words at 0x1BA. */
+struct CardPackedWords {
+    unsigned int word1BA, word1BE, word1C2, word1C6, word1CA, word1CE;
+};
+#pragma pack(pop)
+
+/* fakematch (hand): the 0xA8 bytes of statistics are one flat struct that is
+ * read through a __restrict pointer, and the rest of the snapshot is assigned
+ * member by member. A flat struct is copied field by field (a struct of
+ * structs is copied as words), and the restricted input lets MWCC load all
+ * 42 fields before `captured` and the destination are stored.
+ * natural: lbl_80598A60.player = g_playerData; */
+struct CardPlayerStats {
+    unsigned int word000, word004, word008;
+    unsigned char byte00C;
+    unsigned char byte00D;
+    unsigned short half00E;
+    unsigned short half010;
+    unsigned int word014;
+    unsigned char byte018;
+    unsigned char byte019;
+    unsigned char byte01A;
+    unsigned int word01C, word020, word024, word028, word02C;
+    unsigned int word030, word034, word038, word03C;
+    unsigned int word040, word044, word048, word04C, word050;
+    unsigned int word054, word058, word05C, word060, word064;
+    unsigned int word068, word06C, word070, word074, word078;
+    unsigned int word07C, word080, word084, word088, word08C;
+    unsigned int word090, word094, word098, word09C, word0A0;
+    unsigned int word0A4;
+};
+struct CardUnlockFlags { unsigned char data[0x79]; };
+struct CardBytes121 { unsigned char data[0x69]; };
+struct CardPlayerInventory {
+    unsigned int unlockIdx;
+    unsigned int word190, word194;
+    unsigned char byte198, byte199, byte19A, byte19B, byte19C;
+    unsigned char byte19D, byte19E, byte19F, byte1A0;
+    unsigned int word1A4;
+    unsigned char byte1A8;
+    unsigned int word1AC;
+    unsigned char byte1B0, byte1B1;
+    unsigned int word1B4;
+    unsigned char byte1B8, byte1B9;
+    struct CardPackedWords words1BA;
+    unsigned int word1D4;
+    unsigned char byte1D8, byte1D9, byte1DA;
+};
+struct CardPlayerSnapshot {
+    CardPlayerStats stats;
+    CardUnlockFlags unlockFlags;
+    CardBytes121 bytes121;
+    CardPlayerInventory inventory;
+};
+struct CardBackupSnapshot {
+    unsigned char prefix000[0x64];
+    unsigned char captured;
+    unsigned char prefix065[0x90 - 0x65];
+    struct CardPlayerSnapshot player;
+    int receiptCount;
+};
+typedef char CheckSnapshotSize[sizeof(struct CardPlayerSnapshot) == 0x1DC ? 1 : -1];
+typedef char CheckPackedSize[sizeof(struct CardPackedWords) == 0x18 ? 1 : -1];
+extern struct CardPlayerSnapshot g_playerData;
+extern struct CardBackupSnapshot lbl_80598A60;
+
 
 extern unsigned char lbl_806D122A, g_cardCmdResult, lbl_806D1225, lbl_806D1248;
 extern unsigned char lbl_806D1228, lbl_806D1227, lbl_806CF0D4;
@@ -15,33 +84,27 @@ extern int lbl_806D124C, lbl_806CF0D0, lbl_806CF0E8;
 unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
 unsigned char card_rw_state_machine(void);
+void card_backup(void);
 void *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_SendCmdCleaning(void *card);
-void card_backup(void);
 int rand(void);
 void SoundMgr_PlaySE(int id);
 void fn_801D647C(struct CardPlayerSnapshot *pd, unsigned char a, unsigned char b, unsigned char c, int d);
 
 static inline void CaptureSnapshot(void)
 {
-    struct CardBackupSnapshot *bk = &lbl_80598A60;
-    bk->player = g_playerData;
-    bk->captured = 1;
+    CardPlayerSnapshot *dst = &lbl_80598A60.player;
+    const CardPlayerStats *__restrict stats = &g_playerData.stats;
+
+    lbl_80598A60.captured = 1;
+    dst->stats = *stats;
+    dst->unlockFlags = g_playerData.unlockFlags;
+    dst->bytes121 = g_playerData.bytes121;
+    dst->inventory = g_playerData.inventory;
     card_backup();
 }
 
-static inline int BeginRW(void)
-{
-    lbl_806D1210 = 0;
-    lbl_806D122A = 1;
-    g_cardCmdResult = 0;
-    lbl_806CF0E4 = 5;
-    if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
-        return 0;
-    }
-    return 1;
-}
+static inline int OneIn(int n) { return (rand() % n == 0) ? 1 : 0; }
 
 unsigned char card_save_trigger(unsigned char mode)
 {
@@ -60,10 +123,16 @@ unsigned char card_save_trigger(unsigned char mode)
     lbl_806D1248 = 0;
     if (mode == 1) {
         CaptureSnapshot();
-        g_playerData.byte199 = 1;
+        g_playerData.inventory.byte199 = 1;
         if (lbl_806D1228 != 1) {
             g_cardSaveStartTick = OSGetTick();
-            if (BeginRW()) {
+            lbl_806D1210 = 0;
+            lbl_806D122A = 1;
+            g_cardCmdResult = 0;
+            lbl_806CF0E4 = 5;
+            if (!ServiceLatch_CheckTriggered()) {
+                lbl_806D1210 = 1;
+            } else {
                 lbl_806D1227 = 0;
                 lbl_806D1220 = 0;
                 g_cardRwSubState = 0;
@@ -78,9 +147,9 @@ unsigned char card_save_trigger(unsigned char mode)
         lbl_806D124C = 1;
         lbl_806CF0D0 = 4;
         lbl_806CF0D4 = 1;
-        a = rand() % 20 == 0;
-        b = rand() % 20 == 0;
-        c = rand() % 20 == 0;
+        a = (bool)OneIn(20);
+        b = (bool)OneIn(20);
+        c = (bool)OneIn(20);
         if (a == 1 || b == 1 || c == 1) {
             SoundMgr_PlaySE(0xab);
         }
@@ -90,660 +159,7 @@ unsigned char card_save_trigger(unsigned char mode)
     lbl_806CF0E8 = 3;
     return 1;
 }
-#else
-/*
- * dtk reversed-extab group `auto_card_save_trigger_text` bundle (1 TU, indivisible).
- * Held as asm_fn with manually emitted extab/extabindex via __declspec(section ".extab_user"/".extabindex_user"). tools/postprocess_extab_user.py renames sections + symbols to the
- * extab/extabindex + @etb_/@eti_ form dtk expects.
- *
- * Phase 3a/3b probe: all fns held as asm_fn initially, promote 1 fn at a
- * time via sub-agent dispatch (asm_fn -> matched).
- *
- * Generated by `python tools/scaffold_mega_bundle.py --group auto_card_save_trigger_text`.
- * Re-run to regenerate; hand edits below this header may be overwritten.
- *
- * See docs/archive/per_fn_matching_strategy.md and docs/archive/large_extab_group_strategy.md.
- */
-
-/* === extracted from auto_card_save_trigger_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-extern void OSGetTick();
-extern void Sci2Card_SendCmdCleaning();
-extern void Sci2Card_Singleton_Get();
-extern void ServiceLatch_CheckTriggered();
-extern void SoundMgr_PlaySE();
-extern void __copy();
-extern void card_backup();
-extern void card_rw_state_machine();
-extern void fn_801D647C();
-extern int rand(void);
-
-/* --- extern decls: sda21-referenced data --- */
-extern unsigned int lbl_806CF0D0;
-extern unsigned char lbl_806CF0D4;
-extern unsigned int g_cardRwSubState;
-extern unsigned int lbl_806CF0E4;
-extern unsigned int lbl_806CF0E8;
-extern unsigned int lbl_806D1210;
-extern unsigned int g_cardCmdResult;
-extern unsigned int lbl_806D1220;
-extern unsigned int lbl_806D1225;
-extern unsigned int lbl_806D1227;
-extern unsigned int lbl_806D1228;
-extern unsigned int lbl_806D122A;
-extern unsigned int g_cardSaveStartTick;
-extern unsigned int lbl_806D1248;
-extern unsigned int lbl_806D124C;
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int g_playerData[];
-extern unsigned int lbl_80598A60[];
-
-/* --- function index (1 fns, .text 0x80093C28..0x8009450C) ---
- * [  0] 0x80093C28 size:0x8E4   global card_save_trigger
- */
-
-/* --- forward decls --- */
-void card_save_trigger(void);
-
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_card_save_trigger[8] = {
-    0x90, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_card_save_trigger = {
-    (void *)&card_save_trigger, 0x000008E4, (void *)extab_card_save_trigger
-};
-
-/* --- asm function bodies (.text order = fn address order) --- */
-asm void card_save_trigger(void) { /* 0x80093C28 size:0x8E4 */
-    nofralloc
-    stwu r1, -0x110(r1)
-    mflr r0
-    li r5, 0x0
-    li r4, 0x1
-    stw r0, 0x114(r1)
-    li r0, 0x5
-    stmw r14, 0xc8(r1)
-    mr r14, r3
-    stw r5, lbl_806D1210(r13)
-    stb r4, lbl_806D122A(r13)
-    stb r5, g_cardCmdResult(r13)
-    stw r0, lbl_806CF0E4(r13)
-    bl ServiceLatch_CheckTriggered
-    clrlwi. r0, r3, 24
-    bne card_save_trigger_L_80093C74
-    li r0, 0x1
-    li r3, 0x1
-    stw r0, lbl_806D1210(r13)
-    b card_save_trigger_L_800944F8
-    card_save_trigger_L_80093C74:
-    bl Sci2Card_Singleton_Get
-    clrlwi r0, r14, 24
-    li r4, 0x0
-    cmplwi r0, 0x1
-    stb r14, lbl_806D1225(r13)
-    stb r4, lbl_806D1248(r13)
-    bne card_save_trigger_L_80094074
-    lis r3, g_playerData@ha
-    lis r5, lbl_80598A60@ha
-    addi r4, r3, g_playerData@l
-    lwz r30, 0x58(r4)
-    addi r15, r5, lbl_80598A60@l
-    lwz r0, 0x50(r4)
-    stw r30, 0xb4(r1)
-    lwz r30, 0x5c(r4)
-    stw r0, 0xe0(r15)
-    lwz r0, 0xb4(r1)
-    stw r30, 0x8(r1)
-    lwz r30, 0x60(r4)
-    stw r0, 0xe8(r15)
-    lwz r0, 0x8(r1)
-    stw r30, 0xc(r1)
-    lwz r30, 0x64(r4)
-    stw r0, 0xec(r15)
-    lwz r0, 0xc(r1)
-    stw r30, 0x10(r1)
-    lwz r30, 0x68(r4)
-    stw r0, 0xf0(r15)
-    lwz r0, 0x10(r1)
-    stw r30, 0x14(r1)
-    lwz r30, 0x6c(r4)
-    stw r0, 0xf4(r15)
-    lwz r0, 0x14(r1)
-    stw r30, 0x18(r1)
-    lwz r30, 0x70(r4)
-    stw r0, 0xf8(r15)
-    lwz r0, 0x18(r1)
-    stw r30, 0x1c(r1)
-    lwz r30, 0x74(r4)
-    stw r0, 0xfc(r15)
-    lwz r0, 0x1c(r1)
-    stw r30, 0x20(r1)
-    lwz r30, 0x78(r4)
-    stw r0, 0x100(r15)
-    lwz r0, 0x20(r1)
-    stw r30, 0x24(r1)
-    lwz r30, 0x7c(r4)
-    stw r0, 0x104(r15)
-    lwz r0, 0x24(r1)
-    stw r30, 0x28(r1)
-    lwz r30, 0x80(r4)
-    stw r0, 0x108(r15)
-    lwz r0, 0x28(r1)
-    stw r30, 0x2c(r1)
-    lwz r30, 0x84(r4)
-    stw r0, 0x10c(r15)
-    lwz r0, 0x2c(r1)
-    stw r30, 0x30(r1)
-    lwz r30, 0x88(r4)
-    stw r0, 0x110(r15)
-    lwz r0, 0x30(r1)
-    stw r30, 0x34(r1)
-    lwz r30, 0x8c(r4)
-    stw r0, 0x114(r15)
-    lwz r0, 0x34(r1)
-    stw r30, 0x38(r1)
-    lwz r30, 0x90(r4)
-    stw r0, 0x118(r15)
-    lwz r0, 0x38(r1)
-    stw r30, 0x3c(r1)
-    lwz r30, 0x94(r4)
-    stw r0, 0x11c(r15)
-    lwz r0, 0x3c(r1)
-    stw r30, 0x40(r1)
-    lwz r30, 0x98(r4)
-    stw r0, 0x120(r15)
-    lwz r0, 0x40(r1)
-    stw r30, 0x44(r1)
-    lwz r30, 0x9c(r4)
-    stw r0, 0x124(r15)
-    lwz r0, 0x44(r1)
-    stw r30, 0x48(r1)
-    lwz r30, 0xa0(r4)
-    stw r0, 0x128(r15)
-    lwz r0, 0x48(r1)
-    stw r30, 0x4c(r1)
-    lwz r30, 0xa4(r4)
-    stw r0, 0x12c(r15)
-    lwz r0, 0x4c(r1)
-    stw r30, 0x50(r1)
-    li r30, 0x1
-    lwz r29, 0x0(r4)
-    lwz r28, 0x4(r4)
-    lwz r27, 0x8(r4)
-    lbz r26, 0xc(r4)
-    lbz r25, 0xd(r4)
-    lhz r24, 0xe(r4)
-    lhz r23, 0x10(r4)
-    lwz r22, 0x14(r4)
-    lbz r21, 0x18(r4)
-    lbz r20, 0x19(r4)
-    lbz r19, 0x1a(r4)
-    lwz r18, 0x1c(r4)
-    lwz r17, 0x20(r4)
-    lwz r16, 0x24(r4)
-    lwz r14, 0x28(r4)
-    lwz r12, 0x2c(r4)
-    lwz r11, 0x30(r4)
-    lwz r10, 0x34(r4)
-    lwz r9, 0x38(r4)
-    lwz r8, 0x3c(r4)
-    lwz r7, 0x40(r4)
-    lwz r6, 0x44(r4)
-    lwz r5, 0x48(r4)
-    lwz r3, 0x4c(r4)
-    lwz r31, 0x54(r4)
-    stw r0, 0x130(r15)
-    lwz r0, 0x50(r1)
-    stb r30, 0x64(r15)
-    stw r29, 0x90(r15)
-    stw r28, 0x94(r15)
-    stw r27, 0x98(r15)
-    stb r26, 0x9c(r15)
-    stb r25, 0x9d(r15)
-    sth r24, 0x9e(r15)
-    sth r23, 0xa0(r15)
-    stw r22, 0xa4(r15)
-    stb r21, 0xa8(r15)
-    stb r20, 0xa9(r15)
-    stb r19, 0xaa(r15)
-    stw r18, 0xac(r15)
-    stw r17, 0xb0(r15)
-    stw r16, 0xb4(r15)
-    stw r14, 0xb8(r15)
-    stw r12, 0xbc(r15)
-    stw r11, 0xc0(r15)
-    stw r10, 0xc4(r15)
-    stw r9, 0xc8(r15)
-    stw r8, 0xcc(r15)
-    stw r7, 0xd0(r15)
-    stw r6, 0xd4(r15)
-    stw r5, 0xd8(r15)
-    stw r3, 0xdc(r15)
-    stw r31, 0xe4(r15)
-    stw r0, 0x134(r15)
-    addi r3, r15, 0x138
-    addi r4, r4, 0xa8
-    li r5, 0x79
-    bl __copy
-    lis r4, g_playerData@ha
-    addi r3, r15, 0x1b1
-    addi r4, r4, g_playerData@l
-    li r5, 0x69
-    addi r4, r4, 0x121
-    bl __copy
-    lis r3, g_playerData@ha
-    addi r14, r3, g_playerData@l
-    lwz r30, 0x1d4(r14)
-    lwz r0, 0x1ca(r14)
-    stw r30, 0xb8(r1)
-    lbz r30, 0x1d8(r14)
-    stw r0, 0x25a(r15)
-    lwz r0, 0xb8(r1)
-    stw r30, 0x54(r1)
-    lbz r30, 0x1d9(r14)
-    stw r0, 0x264(r15)
-    lwz r0, 0x54(r1)
-    stw r30, 0x58(r1)
-    lbz r30, 0x1da(r14)
-    stb r0, 0x268(r15)
-    lwz r0, 0x58(r1)
-    lwz r29, 0x18c(r14)
-    lwz r28, 0x190(r14)
-    lwz r27, 0x194(r14)
-    lbz r26, 0x198(r14)
-    lbz r25, 0x199(r14)
-    lbz r24, 0x19a(r14)
-    lbz r23, 0x19b(r14)
-    lbz r22, 0x19c(r14)
-    lbz r21, 0x19d(r14)
-    lbz r20, 0x19e(r14)
-    lbz r19, 0x19f(r14)
-    lbz r18, 0x1a0(r14)
-    lwz r17, 0x1a4(r14)
-    lbz r16, 0x1a8(r14)
-    lwz r12, 0x1ac(r14)
-    lbz r11, 0x1b0(r14)
-    lbz r10, 0x1b1(r14)
-    lwz r9, 0x1b4(r14)
-    lbz r8, 0x1b8(r14)
-    lbz r7, 0x1b9(r14)
-    lwz r6, 0x1ba(r14)
-    lwz r5, 0x1be(r14)
-    lwz r4, 0x1c2(r14)
-    lwz r3, 0x1c6(r14)
-    lwz r31, 0x1ce(r14)
-    stb r0, 0x269(r15)
-    mr r0, r30
-    stw r30, 0x5c(r1)
-    stw r29, 0x21c(r15)
-    stw r28, 0x220(r15)
-    stw r27, 0x224(r15)
-    stb r26, 0x228(r15)
-    stb r25, 0x229(r15)
-    stb r24, 0x22a(r15)
-    stb r23, 0x22b(r15)
-    stb r22, 0x22c(r15)
-    stb r21, 0x22d(r15)
-    stb r20, 0x22e(r15)
-    stb r19, 0x22f(r15)
-    stb r18, 0x230(r15)
-    stw r17, 0x234(r15)
-    stb r16, 0x238(r15)
-    stw r12, 0x23c(r15)
-    stb r11, 0x240(r15)
-    stb r10, 0x241(r15)
-    stw r9, 0x244(r15)
-    stb r8, 0x248(r15)
-    stb r7, 0x249(r15)
-    stw r6, 0x24a(r15)
-    stw r5, 0x24e(r15)
-    stw r4, 0x252(r15)
-    stw r3, 0x256(r15)
-    stw r31, 0x25e(r15)
-    stb r0, 0x26a(r15)
-    bl card_backup
-    lbz r0, lbl_806D1228(r13)
-    li r3, 0x1
-    stb r3, 0x199(r14)
-    cmplwi r0, 0x1
-    beq card_save_trigger_L_80094060
-    bl OSGetTick
-    li r5, 0x0
-    li r4, 0x1
-    li r0, 0x5
-    stw r3, g_cardSaveStartTick(r13)
-    stw r5, lbl_806D1210(r13)
-    stb r4, lbl_806D122A(r13)
-    stb r5, g_cardCmdResult(r13)
-    stw r0, lbl_806CF0E4(r13)
-    bl ServiceLatch_CheckTriggered
-    clrlwi. r0, r3, 24
-    bne card_save_trigger_L_8009404C
-    li r0, 0x1
-    stw r0, lbl_806D1210(r13)
-    b card_save_trigger_L_80094060
-    card_save_trigger_L_8009404C:
-    li r0, 0x0
-    stb r0, lbl_806D1227(r13)
-    stw r0, lbl_806D1220(r13)
-    stw r0, g_cardRwSubState(r13)
-    bl card_rw_state_machine
-    card_save_trigger_L_80094060:
-    li r3, 0x0
-    li r0, 0x1
-    stw r3, lbl_806D124C(r13)
-    stb r0, lbl_806CF0D4(r13)
-    b card_save_trigger_L_800944EC
-    card_save_trigger_L_80094074:
-    bl Sci2Card_SendCmdCleaning
-    li r4, 0x1
-    li r0, 0x4
-    stb r3, g_cardCmdResult(r13)
-    stw r4, lbl_806D124C(r13)
-    stw r0, lbl_806CF0D0(r13)
-    stb r4, lbl_806CF0D4(r13)
-    bl rand
-    lis r4, 0x6666
-    addi r0, r4, 0x6667
-    mulhw r0, r0, r3
-    srawi r0, r0, 3
-    srwi r4, r0, 31
-    add r0, r0, r4
-    mulli r0, r0, 0x14
-    subf r0, r0, r3
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    neg r0, r3
-    or r0, r0, r3
-    srwi r0, r0, 31
-    mr r14, r0
-    bl rand
-    lis r4, 0x6666
-    addi r0, r4, 0x6667
-    mulhw r0, r0, r3
-    srawi r0, r0, 3
-    srwi r4, r0, 31
-    add r0, r0, r4
-    mulli r0, r0, 0x14
-    subf r0, r0, r3
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    neg r0, r3
-    or r0, r0, r3
-    srwi r0, r0, 31
-    mr r15, r0
-    bl rand
-    lis r4, 0x6666
-    clrlwi r0, r14, 24
-    addi r4, r4, 0x6667
-    mulhw r4, r4, r3
-    cmplwi r0, 0x1
-    srawi r0, r4, 3
-    srwi r4, r0, 31
-    add r0, r0, r4
-    mulli r0, r0, 0x14
-    subf r0, r0, r3
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    mr r16, r3
-    beq card_save_trigger_L_80094164
-    clrlwi r0, r15, 24
-    cmplwi r0, 0x1
-    beq card_save_trigger_L_80094164
-    cmplwi r3, 0x1
-    bne card_save_trigger_L_8009416C
-    card_save_trigger_L_80094164:
-    li r3, 0xab
-    bl SoundMgr_PlaySE
-    card_save_trigger_L_8009416C:
-    lis r3, g_playerData@ha
-    mr r4, r14
-    addi r3, r3, g_playerData@l
-    mr r5, r15
-    mr r6, r16
-    li r7, 0x0
-    bl fn_801D647C
-    lis r3, g_playerData@ha
-    lis r5, lbl_80598A60@ha
-    addi r4, r3, g_playerData@l
-    lwz r29, 0x58(r4)
-    addi r31, r5, lbl_80598A60@l
-    lwz r0, 0x50(r4)
-    stw r29, 0xbc(r1)
-    lwz r29, 0x5c(r4)
-    stw r0, 0xe0(r31)
-    lwz r0, 0xbc(r1)
-    stw r29, 0x60(r1)
-    lwz r29, 0x60(r4)
-    stw r0, 0xe8(r31)
-    lwz r0, 0x60(r1)
-    stw r29, 0x64(r1)
-    lwz r29, 0x64(r4)
-    stw r0, 0xec(r31)
-    lwz r0, 0x64(r1)
-    stw r29, 0x68(r1)
-    lwz r29, 0x68(r4)
-    stw r0, 0xf0(r31)
-    lwz r0, 0x68(r1)
-    stw r29, 0x6c(r1)
-    lwz r29, 0x6c(r4)
-    stw r0, 0xf4(r31)
-    lwz r0, 0x6c(r1)
-    stw r29, 0x70(r1)
-    lwz r29, 0x70(r4)
-    stw r0, 0xf8(r31)
-    lwz r0, 0x70(r1)
-    stw r29, 0x74(r1)
-    lwz r29, 0x74(r4)
-    stw r0, 0xfc(r31)
-    lwz r0, 0x74(r1)
-    stw r29, 0x78(r1)
-    lwz r29, 0x78(r4)
-    stw r0, 0x100(r31)
-    lwz r0, 0x78(r1)
-    stw r29, 0x7c(r1)
-    lwz r29, 0x7c(r4)
-    stw r0, 0x104(r31)
-    lwz r0, 0x7c(r1)
-    stw r29, 0x80(r1)
-    lwz r29, 0x80(r4)
-    stw r0, 0x108(r31)
-    lwz r0, 0x80(r1)
-    stw r29, 0x84(r1)
-    lwz r29, 0x84(r4)
-    stw r0, 0x10c(r31)
-    lwz r0, 0x84(r1)
-    stw r29, 0x88(r1)
-    lwz r29, 0x88(r4)
-    stw r0, 0x110(r31)
-    lwz r0, 0x88(r1)
-    stw r29, 0x8c(r1)
-    lwz r29, 0x8c(r4)
-    stw r0, 0x114(r31)
-    lwz r0, 0x8c(r1)
-    stw r29, 0x90(r1)
-    lwz r29, 0x90(r4)
-    stw r0, 0x118(r31)
-    lwz r0, 0x90(r1)
-    stw r29, 0x94(r1)
-    lwz r29, 0x94(r4)
-    stw r0, 0x11c(r31)
-    lwz r0, 0x94(r1)
-    stw r29, 0x98(r1)
-    lwz r29, 0x98(r4)
-    stw r0, 0x120(r31)
-    lwz r0, 0x98(r1)
-    stw r29, 0x9c(r1)
-    lwz r29, 0x9c(r4)
-    stw r0, 0x124(r31)
-    lwz r0, 0x9c(r1)
-    stw r29, 0xa0(r1)
-    lwz r29, 0xa0(r4)
-    stw r0, 0x128(r31)
-    lwz r0, 0xa0(r1)
-    stw r29, 0xa4(r1)
-    lwz r29, 0xa4(r4)
-    stw r0, 0x12c(r31)
-    lwz r0, 0xa4(r1)
-    stw r29, 0xa8(r1)
-    li r29, 0x1
-    lwz r28, 0x0(r4)
-    lwz r27, 0x4(r4)
-    lwz r26, 0x8(r4)
-    lbz r25, 0xc(r4)
-    lbz r24, 0xd(r4)
-    lhz r23, 0xe(r4)
-    lhz r22, 0x10(r4)
-    lwz r21, 0x14(r4)
-    lbz r20, 0x18(r4)
-    lbz r19, 0x19(r4)
-    lbz r18, 0x1a(r4)
-    lwz r17, 0x1c(r4)
-    lwz r16, 0x20(r4)
-    lwz r15, 0x24(r4)
-    lwz r14, 0x28(r4)
-    lwz r12, 0x2c(r4)
-    lwz r11, 0x30(r4)
-    lwz r10, 0x34(r4)
-    lwz r9, 0x38(r4)
-    lwz r8, 0x3c(r4)
-    lwz r7, 0x40(r4)
-    lwz r6, 0x44(r4)
-    lwz r5, 0x48(r4)
-    lwz r3, 0x4c(r4)
-    lwz r30, 0x54(r4)
-    stw r0, 0x130(r31)
-    lwz r0, 0xa8(r1)
-    stb r29, 0x64(r31)
-    stw r28, 0x90(r31)
-    stw r27, 0x94(r31)
-    stw r26, 0x98(r31)
-    stb r25, 0x9c(r31)
-    stb r24, 0x9d(r31)
-    sth r23, 0x9e(r31)
-    sth r22, 0xa0(r31)
-    stw r21, 0xa4(r31)
-    stb r20, 0xa8(r31)
-    stb r19, 0xa9(r31)
-    stb r18, 0xaa(r31)
-    stw r17, 0xac(r31)
-    stw r16, 0xb0(r31)
-    stw r15, 0xb4(r31)
-    stw r14, 0xb8(r31)
-    stw r12, 0xbc(r31)
-    stw r11, 0xc0(r31)
-    stw r10, 0xc4(r31)
-    stw r9, 0xc8(r31)
-    stw r8, 0xcc(r31)
-    stw r7, 0xd0(r31)
-    stw r6, 0xd4(r31)
-    stw r5, 0xd8(r31)
-    stw r3, 0xdc(r31)
-    stw r30, 0xe4(r31)
-    stw r0, 0x134(r31)
-    addi r3, r31, 0x138
-    addi r4, r4, 0xa8
-    li r5, 0x79
-    bl __copy
-    lis r4, g_playerData@ha
-    addi r3, r31, 0x1b1
-    addi r4, r4, g_playerData@l
-    li r5, 0x69
-    addi r4, r4, 0x121
-    bl __copy
-    lis r3, g_playerData@ha
-    addi r16, r3, g_playerData@l
-    lwz r15, 0x1d4(r16)
-    lwz r0, 0x1ca(r16)
-    stw r15, 0xc0(r1)
-    lbz r15, 0x1d8(r16)
-    stw r0, 0x25a(r31)
-    lwz r0, 0xc0(r1)
-    stw r15, 0xac(r1)
-    lbz r15, 0x1d9(r16)
-    stw r0, 0x264(r31)
-    lwz r0, 0xac(r1)
-    stw r15, 0xb0(r1)
-    lwz r17, 0x18c(r16)
-    lwz r18, 0x190(r16)
-    lwz r19, 0x194(r16)
-    lbz r20, 0x198(r16)
-    lbz r21, 0x199(r16)
-    lbz r22, 0x19a(r16)
-    lbz r23, 0x19b(r16)
-    lbz r24, 0x19c(r16)
-    lbz r25, 0x19d(r16)
-    lbz r26, 0x19e(r16)
-    lbz r27, 0x19f(r16)
-    lbz r28, 0x1a0(r16)
-    lwz r29, 0x1a4(r16)
-    lbz r30, 0x1a8(r16)
-    lwz r12, 0x1ac(r16)
-    lbz r11, 0x1b0(r16)
-    lbz r10, 0x1b1(r16)
-    lwz r9, 0x1b4(r16)
-    lbz r8, 0x1b8(r16)
-    lbz r7, 0x1b9(r16)
-    lwz r6, 0x1ba(r16)
-    lwz r5, 0x1be(r16)
-    lwz r4, 0x1c2(r16)
-    lwz r3, 0x1c6(r16)
-    lwz r14, 0x1ce(r16)
-    lbz r15, 0x1da(r16)
-    stb r0, 0x268(r31)
-    lwz r0, 0xb0(r1)
-    stw r17, 0x21c(r31)
-    stw r18, 0x220(r31)
-    stw r19, 0x224(r31)
-    stb r20, 0x228(r31)
-    stb r21, 0x229(r31)
-    stb r22, 0x22a(r31)
-    stb r23, 0x22b(r31)
-    stb r24, 0x22c(r31)
-    stb r25, 0x22d(r31)
-    stb r26, 0x22e(r31)
-    stb r27, 0x22f(r31)
-    stb r28, 0x230(r31)
-    stw r29, 0x234(r31)
-    stb r30, 0x238(r31)
-    stw r12, 0x23c(r31)
-    stb r11, 0x240(r31)
-    stb r10, 0x241(r31)
-    stw r9, 0x244(r31)
-    stb r8, 0x248(r31)
-    stb r7, 0x249(r31)
-    stw r6, 0x24a(r31)
-    stw r5, 0x24e(r31)
-    stw r4, 0x252(r31)
-    stw r3, 0x256(r31)
-    stw r14, 0x25e(r31)
-    stb r0, 0x269(r31)
-    stb r15, 0x26a(r31)
-    bl card_backup
-    card_save_trigger_L_800944EC:
-    li r0, 0x3
-    li r3, 0x1
-    stw r0, lbl_806CF0E8(r13)
-    card_save_trigger_L_800944F8:
-    lmw r14, 0xc8(r1)
-    lwz r0, 0x114(r1)
-    mtlr r0
-    addi r1, r1, 0x110
-    blr
 }
-#endif
+#pragma use_lmw_stmw reset
+#pragma exceptions reset
+#pragma cplusplus reset
