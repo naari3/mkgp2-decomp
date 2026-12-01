@@ -6034,7 +6034,7 @@ game/LogoAnim.c:
 	.sdata2     start:0x806D7900 end:0x806D7998
 
 game/autodata/sdata2_806D7998.c:
-	.sdata2     start:0x806D7998 end:0x806D94C0
+	.sdata2     start:0x806D7998 end:0x806D9488
 
 game/autodata/data_8048ECF8.c:
 	.data       start:0x8048ECF8 end:0x8048ED28
@@ -7459,12 +7459,6 @@ game/objview/fn_8018E538.cpp:
 	.data       start:0x80495EA8 end:0x80495ED0
 	.sdata      start:0x806CFC40 end:0x806CFC58
 
-game/autodata/sdata_806CFC58.c:
-	.sdata      start:0x806CFC58 end:0x806CFC78
-
-game/autodata/data_80495ED0.c:
-	.data       start:0x80495ED0 end:0x80495EF8
-
 game/zprobe/dtor_8018F088.c:
 	extab       start:0x80012044 end:0x8001204C
 	extabindex  start:0x80026FE4 end:0x80026FF0
@@ -7478,36 +7472,15 @@ game/zprobe/fn_8018F14C.c:
 	extabindex  start:0x80026FF0 end:0x80026FFC
 	.text       start:0x8018F14C end:0x8018F1B0
 
-game/objview/fn_8018F1B0.c:
-	extab       start:0x80012054 end:0x8001205C
-	extabindex  start:0x80026FFC end:0x80027008
-	.text       start:0x8018F1B0 end:0x8018F1E0
-
-game/objview/fn_8018F1E0.c:
-	extab       start:0x8001205C end:0x80012064
-	extabindex  start:0x80027008 end:0x80027014
-	.text       start:0x8018F1E0 end:0x8018F4A4
-
-game/objview/fn_8018F4A4.c:
-	extab       start:0x80012064 end:0x8001206C
-	extabindex  start:0x80027014 end:0x80027020
-	.text       start:0x8018F4A4 end:0x8018F614
-
-game/objview/fn_8018F614.cpp:
-	extab       start:0x8001206C end:0x800120C4
-	extabindex  start:0x80027020 end:0x8002702C
-	.text       start:0x8018F614 end:0x8018F7D4
+game/objview/clRipple.cpp:
+	extab       start:0x80012054 end:0x800120D4
+	extabindex  start:0x80026FFC end:0x80027044
+	.text       start:0x8018F1B0 end:0x8018FBF4
 	.rodata     start:0x80378210 end:0x80378524
-
-game/zprobe/fn_8018F7D4.c:
-	extab       start:0x800120C4 end:0x800120CC
-	extabindex  start:0x8002702C end:0x80027038
-	.text       start:0x8018F7D4 end:0x8018F8A8
-
-game/objview/fn_8018F8A8.c:
-	extab       start:0x800120CC end:0x800120D4
-	extabindex  start:0x80027038 end:0x80027044
-	.text       start:0x8018F8A8 end:0x8018FBF4
+	.data       start:0x80495ED0 end:0x80495EF8
+	.sdata      start:0x806CFC58 end:0x806CFC78
+	.sdata2     start:0x806D9488 end:0x806D94C0
+	.sbss2      start:0x806DCF58 end:0x806DCF60
 
 game/objview/clSea.cpp:
 	extab       start:0x800120D4 end:0x80012144

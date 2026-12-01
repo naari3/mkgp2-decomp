@@ -832,6 +832,24 @@ and absorbed `ShadowAreaMgr_Dtor.c`, `dtor_800AA980.c`, `ShadowAreaEdge_Dtor.c`,
 - Extab data order (teSingleton's destructor before BuildFromArchive) stays in
   `tools/extab_order.json`.
 
+### clRipple (2026-12-01)
+
+`game/objview/clRipple.cpp` holds `class clRipple : public clMapEffectParts`
+(the ripples on the Mario highway water: two copies of a mesh blended into
+each other) with its helper `MorphNode`, and replaced `objview/fn_8018F1B0.c`,
+`fn_8018F1E0.c`, `fn_8018F4A4.c`, `fn_8018F614.cpp`, `fn_8018F8A8.c`,
+`zprobe/fn_8018F7D4.c` and the autodata `data_80495ED0.c`, `sdata_806CFC58.c`
+and the tail of `sdata2_806D7998.c`. Matched on the first build.
+
+- The old C units read `sizes[2]` and `handles[2]` from `lbl_806D9488` (two
+  -1s in `.sdata2`) and `lbl_806DCF58` (two zeros in `.sbss2`): those are the
+  compiler's copies of the local initializers `int sizes[2] = { -1, -1 }` and
+  `MorphHandle *handles[2] = { 0, 0 }`. The unit therefore owns
+  `.sbss2` 0x806DCF58..0x806DCF60 too.
+- The MorphNode constructor keeps its permuter fakematch (`n | n`) as it was.
+- The zprobe functions before it (0x8018F088..0x8018F1B0) are left alone:
+  nothing tells whether they end the previous unit or start this one.
+
 ### clWater (2026-12-01)
 
 `game/objview/clWater.cpp` holds `class clWater : public clMapEffectParts`
