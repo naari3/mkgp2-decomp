@@ -8391,15 +8391,16 @@ game/fn_801C2238.cpp:
 	.data       start:0x8049AA00 end:0x8049AA54
 	.sdata      start:0x806CFDB0 end:0x806CFDC0
 
-game/autodata/sdata_806CFDC0.c:
-	.sdata      start:0x806CFDC0 end:0x806CFDF0
-
 game/clFlowChara.cpp:
 	extab       start:0x80013E64 end:0x80013FE0
 	extabindex  start:0x80027D4C end:0x80027DA0
 	.text       start:0x801C3470 end:0x801C53A0
 	.rodata     start:0x8039AA40 end:0x8039B1F4
 	.data       start:0x8049AA58 end:0x8049ACB0
+	.sdata      start:0x806CFDC0 end:0x806CFDD0
+
+game/autodata/sdata_806CFDD0.c:
+	.sdata      start:0x806CFDD0 end:0x806CFDF0
 
 game/autodata/rodata_8039B1F8.c:
 	.rodata     start:0x8039B1F8 end:0x8039B304

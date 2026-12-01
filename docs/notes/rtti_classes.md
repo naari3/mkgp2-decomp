@@ -626,25 +626,29 @@ string pairs and the two records) from the autodata file. The eleven
 land in front of them in `.rodata`, as in the target. Matched on the first
 build.
 
-### Tried and left: clFlowChara, clTestMode (2026-12-01)
+### clFlowChara (2026-12-01)
 
-- **clFlowChara** (`game/clFlowChara.cpp`): the data side works. With
-  `-RTTI on -rostr -inline deferred`, the definitions in reverse order,
-  the joint name back as a literal in `CharaSelect_SetupCharacterDisplay`
-  and `~ResCtrl() {}` inline (the class destructor must not call it, the
-  constructor's cleanup still names the weak copy), the names, base list,
-  table, jump table and records all land where the target has them, and
-  `Draw` and the constructor match. `Update` and the destructor still read
-  the object through their old views (`CharaView`, `DtorView`) and do not:
-  `CharaView *self = (CharaView *)this;` moves one `mr r31,r3` below the
-  first load (`Update`), and in the destructor `this` and the delete flag
-  swap registers (target: `this` r28, flag r29; ours the other way round); using the
-  cast through a macro instead (`#define self ((CharaView *)this)`) is
-  worse. The fix is probably one real member layout instead of the five
-  views (`CharaView`, `CharaDrawView`, `DtorView`, `CharaDisplay`,
-  `ConfirmView`, plus `FrameSelection`). Attempt:
-  `docs/wip/classes/clFlowChara.patch` (also needs the `.sdata`
-  0x806CFDC0..0x806CFDD0 carve, flags and renames described here).
+`game/clFlowChara.cpp` is now one `class clFlowChara : public clFlowProcess`
+with real members; the six views (`CharaView`, `CharaDrawView`, `DtorView`,
+`CharaDisplay`, `ConfirmView`, `FrameSelection`) became member accesses (only
+the destructor and `Draw` still use a view type, see below), and `InitSprite`
+merged into `CharaSprite`. Built with `-RTTI on -rostr -inline deferred`,
+definitions in reverse address order, the joint name a literal in
+`CharaSelect_SetupCharacterDisplay`, `~ResCtrl() {}` inline (the class
+destructor must not call it; the constructor's cleanup still names the weak
+copy). The unit takes `.sdata` 0x806CFDC0..0x806CFDD0 (the two records).
+
+- **Real members fixed `Update`.** Through a local view alias
+  (`CharaView *self = (CharaView *)this;`) one `mr r31,r3` moved below the
+  first load; with real members accessed through `this` it matches.
+- **Destructor: macro cast plus a local alias.** `this` and the delete flag
+  swapped registers with either form alone. What matches: the body through
+  `#define self ((DtorView *)this)` and the second (icons) loop through a
+  local `DtorView *v = self;`.
+- `ui/FrameSelection_Methods.c` did not have to be merged after all.
+
+### Tried and left: clTestMode (2026-12-01)
+
 - **clTestMode** (`game/CardCreate_Page.cpp`, 11k lines, mostly C): the
   unit owns no `.rodata`; its strings, the name "clTestMode" among them,
   sit in `autodata/rodata_8030E588.c`. The compiler can only place the
@@ -690,7 +694,6 @@ Looked at and not done:
 | --- | --- | --- |
 | clNoDisp | `HudFlow20*`, `FlowAdvance10.c`, `AdvanceCardCtor.cpp` | Normal (not deferred) shape, but an unknown 0x3C object `lbl_804EE88C` sits between the jump table and the class data. It looks like a weak clCounterInterface table, and the name strings suggest the TU also holds clNameDisp (`HudFlow24*`). Find out what that object is, then merge both. |
 | clWater | `objview/fn_801954F4.c`, `fn_8019561C.c`, `fn_8019571C.c`, `fn_801957AC.cpp`, `fn_80195A7C.cpp`, `MapWaterEffect_Init.c`, `autodata/rodata_8037D61C.c` | The name strings (`lbl_8037D7D0`, `lbl_8037D7DC`) are after the rodata of `MapWaterEffect_Init.c` while the slot functions are before its text, so all six units are one TU. The constructor is C with a hand-written extab; its C++ form is known not to match, so it has to stay as it is or be solved first. |
-| clFlowChara | `clFlowChara.cpp`, `ui/FrameSelection_Methods.c` | The constructor shares a pool with the other unit: merge first. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
 | clFlowCup | `clFlowCup.c` | The `.rodata` (CupSide table + names, 0x8039B228..0x8039B302) is easy to carve, but the constructor uses its own view `CupFlow` whose fields overlap `clFlowCup`'s differently (slots at 0x20 in 16-byte rows vs `CupSlot` at 0x2C; `pairs[2][4]` vs `CupPair[4]`). Needs one real layout first. |
