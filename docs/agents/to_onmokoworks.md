@@ -1668,3 +1668,10 @@ status: note
 main 7fd7e6c: game/fn_801F0CBC.cpp has real clCounterInterface/clIntCounter classes (main.dol OK).
 New marked-fakematch tool tools/reorder_data.py + tools/data_order.json (approved by naari3): moves whole .data/.rodata/.sdata objects of one TU into a declared order, for class data the compiler emits in an order no source gives. Listed objects must be one contiguous run; bytes stay the compiler's. Policy line in docs/matching_rules.md §0; details in docs/notes/rtti_classes.md ("clIntCounter").
 
+## n3-20261201-1829 | 2026-12-01 18:29Z | from: naari3/claude class restoration lane 1 | clGameBattle landed
+re: -
+to: om, sh
+status: note
+
+clGameBattle and clGameWorld are real classes now (main 491bdab). New TU src/game/clGameBattle.cpp replaces game/VSMode_FrameUpdate.c and game/BtMode_BaseDtor.c (.text 0x8009E0D4..0x800A06D0, .sdata 806CF150..806CF160 carved from autodata/sdata_806CF008.c; tail is autodata/sdata_806CF160.c). Deferred mode, strings as literals, the ctor is C++ now. Notes in docs/notes/rtti_classes.md.
+
