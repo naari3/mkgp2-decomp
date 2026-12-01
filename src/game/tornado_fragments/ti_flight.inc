@@ -116,11 +116,11 @@ static inline void TornadoFlight_Shrink(char *self, char *sub)
         }
         Vec3_Scale(self + 0xb8, self + 0xb8, 0.9f);
         if (Item_AdvanceFallingDrop(self, 0, 0, 0.0f) != 0) {
-            TI_F32(self, 0xbc) = TI_F32(self, 0xbc) + -0.6f;
+            TI_F32(self, 0xbc) += -0.6f;
         } else {
             TI_F32(self, 0xbc) = 0.0f;
         }
-        TI_F32(sub, 0x18) = TI_F32(sub, 0x18) * 0.8f;
+        TI_F32(sub, 0x18) *= 0.8f;
         TI_F32(sub, 0x20) = TI_F32(sub, 0x20) + TI_F32(sub, 0x18);
         break;
     case 2:
@@ -132,17 +132,24 @@ static inline void TornadoFlight_Shrink(char *self, char *sub)
     }
 }
 
+#pragma use_lmw_stmw on
+#define SLOT(p) (*(char **)((p) + 0x5c))
 void Tornado_FlightTick(char *self)
 {
     TIVec3 sePos;
+    TIVec3 sePos2;
     TIVec3 v;
-    char *sub = self + 0xec;
-    char **slot;
+    TIVec3 v2;
+    int j;
+    char *p;
+    char *slot;
+    char *sub;
     float phase;
     float sx;
     float sy;
     int i;
 
+    sub = self + 0xec;
     switch (TI_S8(self, 0xc8)) {
     case 0:
         TI_U32(self, 8) = 0x4f;
@@ -153,20 +160,20 @@ void Tornado_FlightTick(char *self)
         TI_F32(sub, 0x1c) = 0.0f;
         TI_F32(sub, 0x20) = 1.0f;
         *(int *)(sub + 0x30) = -1;
-        slot = (char **)(sub + 0x5c);
-        for (i = 0; i < 3; i++, slot++) {
-            *slot = ItemObject_AllocFromPool(fn_800D748C);
-            if (*slot != 0) {
-                SpriteSlot_InitNonLoop(*slot + 0x14, 0x50);
+        slot = sub;
+        for (i = 0; i < 3; i++, slot += 4) {
+            SLOT(slot) = ItemObject_AllocFromPool(fn_800D748C);
+            if (SLOT(slot) != 0) {
+                SpriteSlot_InitNonLoop(SLOT(slot) + 0x14, 0x50);
                 if (i == 0) {
-                    SpriteSlot_SetTranslateDxDy(*slot + 0x14, 0.08888889f, 0.0f);
+                    SpriteSlot_SetTranslateDxDy(SLOT(slot) + 0x14, 0.08888889f, 0.0f);
                 }
                 if (i == 0) {
-                    SpriteSlot_SetJointVisibilityByName(*slot + 0x14, lbl_8032FE74, 0x10, 0);
-                    SpriteSlot_SetJointVisibilityByName(*slot + 0x14, Tornado_FlightTick_rodata_8032FE8C, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(SLOT(slot) + 0x14, lbl_8032FE74, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(SLOT(slot) + 0x14, Tornado_FlightTick_rodata_8032FE8C, 0x10, 1);
                 } else {
-                    SpriteSlot_SetJointVisibilityByName(*slot + 0x14, lbl_8032FE74, 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(*slot + 0x14, Tornado_FlightTick_rodata_8032FE8C, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(SLOT(slot) + 0x14, lbl_8032FE74, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(SLOT(slot) + 0x14, Tornado_FlightTick_rodata_8032FE8C, 0x10, 0);
                 }
             }
         }
@@ -216,10 +223,10 @@ void Tornado_FlightTick(char *self)
         }
         break;
     case 3:
-        slot = (char **)(sub + 0x5c);
-        for (i = 0; i < 3; i++, slot++) {
-            SpriteSlot_Container_Free(*slot);
-            *slot = 0;
+        slot = sub;
+        for (i = 0; i < 3; i++, slot += 4) {
+            SpriteSlot_Container_Free(SLOT(slot));
+            SLOT(slot) = 0;
         }
         if (*(int *)(sub + 0x30) >= 0) {
             SoundMgr_StopSE_OrSpecial(0x82, *(int *)(sub + 0x30));
@@ -237,55 +244,59 @@ void Tornado_FlightTick(char *self)
             SoundMgr_PlaySE_Positional(0x82, &sePos, *(int *)(sub + 0x30));
         }
     } else {
-        sePos = *(TIVec3 *)(self + 0xa0);
-        SoundMgr_PlaySE_WithChannel(0x82, &sePos, *(int *)(sub + 0x30));
+        sePos2 = *(TIVec3 *)(self + 0xa0);
+        SoundMgr_PlaySE_WithChannel(0x82, &sePos2, *(int *)(sub + 0x30));
     }
 
-    TI_F32(sub, 0x1c) = TI_F32(sub, 0x1c) + 0.0055555557f;
+    TI_F32(sub, 0x1c) += 0.0055555557f;
     if (1.0f < TI_F32(sub, 0x1c)) {
-        TI_F32(sub, 0x1c) = TI_F32(sub, 0x1c) - 1.0f;
+        TI_F32(sub, 0x1c) -= 1.0f;
     }
 
-    slot = (char **)(sub + 0x5c);
-    for (i = 0; i < 3; i++, slot++) {
-        if (*slot == 0) {
+    j = 0;
+    p = sub;
+    for (; j < 3; j++, p += 4) {
+        if (SLOT(p) == 0) {
             continue;
         }
-        Vec3_Copy((float *)(*slot + 0xa0), (float *)(self + 0xa0));
-        v = *(TIVec3 *)(*slot + 0xa0);
-        SpriteSlot_SetPositionFromVec(*slot + 0x14, &v);
+        Vec3_Copy((float *)(SLOT(p) + 0xa0), (float *)(self + 0xa0));
+        v = *(TIVec3 *)(SLOT(p) + 0xa0);
+        SpriteSlot_SetPositionFromVec(SLOT(p) + 0x14, &v);
         phase = TI_F32(sub, 0x1c);
-        if (i == 2) {
+        if (j == 2) {
             phase += 0.5f;
             if (1.0f < phase) {
                 phase -= 1.0f;
             }
         }
-        Vec3_Copy((float *)(*slot + 0xac), (float *)(self + 0xac));
-        switch (i) {
+        Vec3_Copy((float *)(SLOT(p) + 0xac), (float *)(self + 0xac));
+        switch (j) {
         case 0:
-            TI_F32(*slot, 0xb0) = BuildOrientationFromYaw(-12.566368f * phase + TI_F32(*slot, 0xb0));
+            TI_F32(SLOT(p), 0xb0) = BuildOrientationFromYaw(-12.566368f * phase + TI_F32(SLOT(p), 0xb0));
             break;
         case 1:
-            TI_F32(*slot, 0xb0) = BuildOrientationFromYaw(25.132736f * phase + TI_F32(*slot, 0xb0));
+            TI_F32(SLOT(p), 0xb0) = BuildOrientationFromYaw(25.132736f * phase + TI_F32(SLOT(p), 0xb0));
             break;
         case 2:
-            TI_F32(*slot, 0xb0) = BuildOrientationFromYaw(25.132736f * phase + TI_F32(*slot, 0xb0));
+            TI_F32(SLOT(p), 0xb0) = BuildOrientationFromYaw(25.132736f * phase + TI_F32(SLOT(p), 0xb0));
             break;
         }
-        v = *(TIVec3 *)(*slot + 0xac);
-        SpriteSlot_SetRotationQuatFromVec(*slot + 0x14, &v);
-        TI_F32(*slot, 0xc4) = TI_F32(self, 0xc4);
-        sy = TI_F32(*slot, 0xc4);
+        v2 = *(TIVec3 *)(SLOT(p) + 0xac);
+        SpriteSlot_SetRotationQuatFromVec(SLOT(p) + 0x14, &v2);
+        TI_F32(SLOT(p), 0xc4) = TI_F32(self, 0xc4);
+        sy = TI_F32(SLOT(p), 0xc4);
         sx = sy * TI_F32(sub, 0x20);
-        if (i != 0) {
+        if (j != 0) {
             sy = sy * (0.8f * phase + 0.2f);
         }
-        SpriteSlot_SetScaleXYZ(*slot + 0x14, sx, sy, sx);
-        TI_F32(*slot, 0x2c) = TI_F32(self, 0x2c);
-        if (i != 0) {
-            TI_F32(*slot, 0x2c) = TI_F32(*slot, 0x2c) *
-                ((1.0f + (float)sin(0.017453289f * (360.0f * phase + 270.0f))) * 0.5f);
+        /* The only code difference left (99.96 %): the target keeps this product
+         * in f3 and copies it to f1 after the branch (fmr f1,f3; 0.8 in f1),
+         * the draft keeps it in f1 (fmr f3,f1; 0.8 in f3). docs/gave_up.md. */
+        SpriteSlot_SetScaleXYZ(SLOT(p) + 0x14, sx, sy, sx);
+        TI_F32(SLOT(p), 0x2c) = TI_F32(self, 0x2c);
+        if (j != 0) {
+            float k = (float)sin(0.017453289f * (360.0f * phase + 270.0f));
+            TI_F32(SLOT(p), 0x2c) *= (1.0f + k) / 2.0f;
         }
     }
 
@@ -302,6 +313,7 @@ void Tornado_FlightTick(char *self)
         TI_U32(sub, 0x10) = TI_U32(sub, 0x10) - 1;
     }
 }
+#pragma use_lmw_stmw reset
 #else
 asm void Tornado_FlightTick(void) { /* 0x800F9618 size:0x9BC */
     nofralloc
