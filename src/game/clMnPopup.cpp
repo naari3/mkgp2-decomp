@@ -11,6 +11,7 @@
  */
 #include "game/FlowScene.h"
 #include "game/types/clMnTaskInterface.h"
+#include "game/types/clYTaskManager.h"
 #include "game/types/MsgPopupState.h"
 #include <list>
 
@@ -54,17 +55,6 @@ extern const int lbl_803C20D4[14];
 extern const int lbl_803C1650[30];
 extern unsigned char lbl_80598A60[0x2A];
 }
-
-/* Task list of the popup service (base clYTaskManager<clMnTaskInterface>,
- * whose functions live in the NamCam TU: fn_801F4D3C / 4DC0 / 4DF0). */
-template <class T> class clYTaskManager {
-public:
-    virtual ~clYTaskManager() {}
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    DoublyLinkedList entries;
-    clYTaskManager() {}
-};
 
 class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
 public:

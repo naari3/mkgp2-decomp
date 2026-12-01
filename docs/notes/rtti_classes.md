@@ -2075,10 +2075,9 @@ RTTI records, the three names, and the weak `VHolder<EnemyRunPath>` dtor.
 and `anon_80203EA0*.cpp` except `anon_80203EA0_m2.cpp` (0x80202BCC..
 0x802043EC). Real classes clMnPopup and clMnPopupCoin (on the real
 clMnTaskInterface of `types/clMnTaskInterface.h`, not FlowScene.h's
-FlowTask) and clMnTaskManager : clYTaskManager<clMnTaskInterface> (local
-template copy until lane 1's `types/clYTaskManager.h` lands; the template's
-functions and the weak ~clMnTaskManager copy fn_801F4BA0 live in the NamCam
-TU). The compiler emits the three tables, base lists, six RTTI records and
+FlowTask) and clMnTaskManager : clYTaskManager<clMnTaskInterface> (the
+template of `types/clYTaskManager.h`; its functions and the weak
+~clMnTaskManager copy fn_801F4BA0 live in the NamCam TU). The compiler emits the three tables, base lists, six RTTI records and
 names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 
 - **TU bounds.** .data 804EC370..804EC418 (bases, coin table, Update's jump
