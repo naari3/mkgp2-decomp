@@ -25,6 +25,11 @@ The order is declared per TU and section in tools/data_order.json:
     }
   }
 
+An optional "_align4": [names] entry of the TU lists objects that keep 4-byte
+alignment even though the rule above would give them 8 (game/clFlowCard.cpp:
+a 40-byte string that happened to start on 8 in our object sits on a 4-byte
+boundary in the target).
+
 Names are object symbols after the tools/extab_user_renames.json renames. The
 listed objects must be one contiguous run of the section (each object owns
 the padding up to the next symbol); they are laid out again inside that run
@@ -55,7 +60,7 @@ STT_SECTION = 3
 SHT_RELA = 4
 
 
-def section_plan(elf: Elf, syms, sec_name: str, order: list[str]):
+def section_plan(elf: Elf, syms, sec_name: str, order: list[str], align4=()):
     secs = [s for s in elf.secs if s["name"] == sec_name and s["type"] == 1]
     if len(secs) != 1:
         return None
@@ -92,6 +97,8 @@ def section_plan(elf: Elf, syms, sec_name: str, order: list[str]):
         # string that happened to start on 8 stays 4-aligned
         # (game/auto_ONKARTHIT_block.c, lbl_802EDAA4).
         align = 8 if b["start"] % 8 == 0 and b["size"] % 8 == 0 else 4
+        if name in align4:
+            align = 4
         if b["start"] % 4:
             sys.exit(f"{sec_name}: {name} would lose its alignment at {pos:#x}")
         # An 8-aligned object that lands on a 4-byte boundary gets 4 zero
@@ -158,8 +165,11 @@ def reorder(path: Path, per_section: dict) -> bool:
     elf = Elf(path.read_bytes())
     syms = elf.symbols()
     plans = []
+    align4 = set(per_section.get("_align4", ()))
     for sec_name, order in per_section.items():
-        plan = section_plan(elf, syms, sec_name, order)
+        if sec_name.startswith("_"):
+            continue
+        plan = section_plan(elf, syms, sec_name, order, align4)
         if plan is None:
             return False
         plans.append(plan)

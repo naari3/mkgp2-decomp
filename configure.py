@@ -1979,7 +1979,6 @@ config.libs = [
             Object(Matching, "game/fn_801F8A34.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/fn_801F89F0.c"),
             Object(Matching, "game/clFlowBtPlease.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-i include/libc"]),
-            Object(Matching, "game/fn_801BA9A0.cpp"),
             Object(Matching, "game/AI_CalcLapSpeedBonus.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CupTile_StateChange.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/fn_801F6790.c"),
@@ -2069,7 +2068,7 @@ config.libs = [
             Object(Matching, "game/fn_801F6EEC.c"),
             Object(Matching, "game/fn_801D898C.c"),
             MslObject(Matching, "game/clEnemyHitPosture.cpp", extab_padding=b"\x02\x55" * 40, extra_cflags=["-use_lmw_stmw on", "-rostr", "-RTTI on", "-inline deferred", *cflags_msl_cpp], mw_version="GC/2.6"),
-            MslObject(Matching, "game/fn_801BAA88.cpp", extab_padding=b"\xC7\x02" * 6, extra_cflags=["-use_lmw_stmw on", "-inline deferred,noauto", *cflags_msl_cpp], mw_version="GC/2.6"),
+            MslObject(Matching, "game/clFlowCard.cpp", extab_padding=b"\xC7\x02" * 6, extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto", *cflags_msl_cpp], mw_version="GC/2.6"),
         ],
     },
     {

@@ -2116,6 +2116,54 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
   learned to keep the 16-byte name 8-aligned (4 zero bytes in front, the
   section grows by the same 4 bytes as in the target).
 
+### clFlowCard: Draw merged into clFlowCard.cpp, whole data in the TU (lane 2, landed 2026-12-01)
+
+`src/game/clFlowCard.cpp` (was `fn_801BAA88.cpp`, GC/2.6 deferred + MSL
+`vector`, now `-RTTI on -rostr`) holds `clFlowCard : clFlowProcess` and
+`nsMenuUtil::clStringNode` (was `TextNode`; `FadeObj`/`ResNode` are
+`nsMenuUtil::clMenuNode`/`clSpriteNode`, typedefs kept). `fn_801BA9A0.cpp`
+(Draw, GC/1.3.2) is merged as `clFlowCard::Draw`, last in the file (lowest
+address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
+800131A4.., `.rodata` 80399870..8039A5A0, `.data` 8049A890..8049AA00 and
+`.sdata` 806CFD90..806CFDB0; the autodata files `rodata_80399870.c`,
+`data_8049A890.c`, `data_8049A9DC.c`, `sdata_806CFD90.c` and the old
+`extern:` renames for the jump tables, vtables and pool strings are gone.
+
+- The explicit pool data (keyboard tables, Shift-JIS strings) is defined in
+  the TU in address order; it comes out first, as in the target. The two
+  string-pointer tables and `KeyTable lbl_8049A8F8[4] = { 0 }` (an
+  initialized aggregate stays in `.data`; the sinit fills it) are defined
+  too. The CardBuy debug strings are literals again: the compiler addresses
+  them from the section base (`lbl_80399870 + 0xACC`) by itself.
+- The MSL exception classes' local base lists, records and weak tables are
+  dropped at link (the weak tables are renamed to the kept copies); only
+  their names stay in `.rodata`, as in the target. So the lane 3 worry about
+  exception locals is settled: nothing to do.
+- `reserve`/`assign` of `__vector_imp<KeyGroup>` must not be emitted (their
+  length-error strings are not in the target). GC/2.6 rejects explicit
+  instantiation of single members ("illegal explicit template
+  instantiation"); an unused `template <> inline` specialization of the two
+  members before the class instantiation keeps them out (marked fakematch).
+- String pool order. Literals inside functions are allocated when their
+  function is generated, in address order; class names of tables when the
+  table is generated (clFlowCard first, clStringNode last); dynamic_cast
+  probes and namespace-scope initializers at parse time, before all of
+  those. The target has NameCheck/name_entry.hpp right after the class
+  names, so two unused `static const char *const` initializers allocate them
+  at parse time (this keeps the base-relative offsets of the CardBuy
+  strings right), and `tools/data_order.json` moves clFlowCard/clFlowProcess
+  in front of them and clStringNode/clMenuNode/clSpriteNode behind the
+  CardBuy strings. `"nsMenuUtil::clSpriteNode"` (the original emitted that
+  weak table here; only the name survived) comes from a never-called static
+  function's literal (the linker drops the function). All three marked
+  FAKEMATCH in the source.
+- Jump tables: target order fn_801C02C4, fn_801BBAF0, fn_801BD038,
+  fn_801C0C30; deferred mode gives address order. `tools/data_order.json`.
+- `tools/reorder_data.py` learned `"_align4": [names]`: the 8-alignment
+  guess (8-aligned start + 8-multiple block) was wrong for strings and jump
+  tables that merely started on 8 here.
+- Not clang-checkable as before (the TU includes `<memory>`/MSL vector).
+
 ### clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp (lane 2, landed 2026-12-01)
 
 `game/clFlowBtPlease.cpp` replaces `fn_801D1800.cpp`, `fn_801D1890.cpp`,
@@ -2721,8 +2769,8 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp` | Patchwork around 0x801FD924..0x801FEBD8 with C views and two compilers; the scheduler's slots live 0xC000 bytes away in another unit. Settle the TU boundaries first. (n3, 2026-12-01) Update: the tables at 804EC1C8..804EC200 and the weak dtors 801FE8B8..801FEBD8 belong to the clMnSetting TU (`anon_801FE3BC.cpp`: .text 801FE3BC..801FEBD8, .data 804EC1A0..804EC200, .sdata 806D01B8..806D01E0, names at 803BFFD8). Nothing references these tables (same open question as clNoDisp). clFloatCntScheduler is keyed in the 8020A454 TU, but its dtor's weak copy fn_801FE970 sits here. Blocked. (n3, 2026-12-01) Update: clFloatCntScheduler and clCntSchedulerInterface **landed** (lane 3, see "clFloatCntScheduler / clCntSchedulerInterface in clYokome.cpp"); their weak dtors and the weak clCntSchedulerInterface table stay where mwld keeps them. Left: clFloatCntSchedule / clCntScheduleInterface (804EC1DC/804EC1F4) in the clMnSetting TU, which nothing visible builds. Probed 2026-12-01 23:5x (lane 3): FadeKey = clFloatCntSchedule (vptr, dur, from, to, `VHolder<clFloatCntSchedule> next`), FadeKeyBase = clCntScheduleInterface, both without a key function. The block 801FE8B8..801FEBD8 is ~clFloatCntSchedule, ~clFloatCntScheduler, ~clCntScheduleInterface, ~clCntSchedulerInterface, ~VHolder<clFloatCntScheduler>, ~VHolder<clFloatCntSchedule>, and the tables/records/names (804EC1C8.., 806D01C8.., 803BFFD8..) sit at the head of the **clMnHandle TU** (`anon_801FEBD8.cpp`, its extab starts right after them), not clMnSetting. A GC/2.6 `-inline deferred -RTTI on` probe with one class holding `VHolder<clFloatCntSchedule> key1; VHolder<clFloatCntScheduler> seq1;` and a ctor doing `key1.Reset(new clFloatCntSchedule(..)); seq1.Reset(new clFloatCntScheduler(key1.p, false));` emits exactly these six weak dtors (plus ~Tween, which drops) and the three tables, records and names **in the target data order**; only the text order differs (we get ~clCntSchedulerInterface last, the target has it right after ~clCntScheduleInterface; an inline scheduler ctor or a member-init ctor reorder other pairs). So the emitter is a user of the clTimeupTime kind at the end of the clMnHandle source that the linker dead-stripped. Restoring it means adding that (hypothetical) dead code to the TU plus a text_order entry: a policy question, not done. |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
-| clFlowCard | `fn_801BA9A0.cpp` (GC/1.3.2), `fn_801BAA88.cpp` (0x7500 bytes, GC/2.6 + MSL) | The TU owns `.data` 8049A890..8049AA00 (two string-pointer tables and a key table, base list + table, its four jump tables, then the weak clStringNode table that mwld kept), `.sdata` 806CFD90..806CFDB0 and the whole pool `rodata_80399870.c` (0xD30). The names come at 8039A300 after the explicit pool data; after them come codegen literals, the weak node names (clStringNode, clMenuNode, clSpriteNode) and the MSL vector/exception strings, which the unit references today as externs. The unit already compiles a `__vt__10clFlowCard` of its own. Large; not started. (n3, 2026-12-01) |
-| clFlowCard, what was tried (+ nsMenuUtil::clStringNode = TextNode) | `fn_801BA9A0.cpp` (Draw, GC/1.3.2 but trivially movable), `fn_801BAA88.cpp` (GC/2.6 deferred, MSL `vector`) | Tried 2026-12-01 (lane 3): compiling `fn_801BAA88.cpp` with `-RTTI on -rostr` gives the right base list + clFlowCard vtable and four jump tables (sizes 0x20,0x24,0x24,0x2C; the target has 0x24,0x20,0x24,0x2C), but also local base lists and RTTI records for std::exception / logic_error / length_error / out_of_range from the MSL `vector` instantiation, which the target does not have here (8049A9B0+0x2C is directly the TextNode base list; .sdata 0x806CFD90.. holds only 4 RTTI records). Our cw25 MSL headers define those exception classes inline; the original's apparently did not. The exception locals might be dead-stripped at link once the weak vtables dedupe (untested). A second mismatch: the target emits the jump tables in the order fn_801C02C4, fn_801BBAF0, fn_801BD038, fn_801C0C30, while deferred generation gives address order (BBAF0, BD038, C02C4, C0C30); the jump tables (0x8049A948..0x8049A9DC) are now in the dtk auto unit `auto_07_8049A948_data`. Settle both first; the TU also owns `.rodata` 0x80399870..0x8039A5A0 (now `autodata/rodata_80399870.c`). (n3, 2026-12-01) |
+| clFlowCard | `fn_801BA9A0.cpp`, `fn_801BAA88.cpp` | **Landed 2026-12-01 by lane 2**, see "clFlowCard: Draw merged into clFlowCard.cpp". |
+| nsMenuUtil::clStringNode (TextNode) | `fn_801BAA88.cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | **All landed 2026-12-01** (CarBodyDamage.cpp; clCarObject/clCollPlayer by lane 1, see their section). |
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | (done) | Landed by lane 2 on 2026-12-01: see "clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp". |
 | clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (fn_801F7DAC) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |

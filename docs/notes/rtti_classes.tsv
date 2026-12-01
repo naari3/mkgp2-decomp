@@ -225,8 +225,8 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8049A734	clFlow	clJobRunner	lbl_8049A734	game/clFlow.cpp	MenuScene_Dispatch,fn_801B8BD8,fn_801B9740	0
 0x8049A844	clFlowProcess		clFlowProcess_vtable_8049A844	game/clFlow.cpp	dtor_801BA14C	0
 0x8049A878	clFlowEntry	clFlowProcess	lbl_8049A878	game/fn_801BA318.cpp	fn_801BA6A4,clFlowEntry_Update,fn_801BA318	0
-0x8049A934	clFlowCard	clFlowProcess	clFlowCard_vtable_8049A934	game/autodata/data_8049A890.c	fn_801BB06C,fn_801BAA88,fn_801BA9A0	0
-0x8049A9E8	nsMenuUtil::clStringNode	nsMenuUtil::clMenuNode	lbl_8049A9E8	game/autodata/data_8049A9DC.c	fn_801BCD38,fn_80145DAC,fn_801BCC70	0
+0x8049A934	clFlowCard	clFlowProcess	clFlowCard_vtable_8049A934	game/clFlowCard.cpp	fn_801BB06C,fn_801BAA88,fn_801BA9A0	0
+0x8049A9E8	nsMenuUtil::clStringNode	nsMenuUtil::clMenuNode	lbl_8049A9E8	game/clFlowCard.cpp	fn_801BCD38,fn_80145DAC,fn_801BCC70	0
 0x8049AA0C	clFlowClass	clFlowProcess	lbl_8049AA0C	game/fn_801C2238.cpp	fn_801C3108,clFlowClass_Update,fn_801C2238	0
 0x8049AC7C	clFlowChara	clFlowProcess	clFlowChara_Destructor_data_8049AC7C	game/clFlowChara.cpp	clFlowChara_Destructor,clFlowChara_Update,fn_801C3AA4	0
 0x8049AD40	clFlowNamcam	clFlowProcess	MileageFlow_Init_data_8049AD40	game/clFlowNamcam.cpp	fn_801C5C34,FrameSelection_Update,FrameSelection_Draw	0

@@ -1,7 +1,15 @@
+#include "game/types/text_word.h"
 #include "game/types/sjis_word.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include <new>
+/* FAKEMATCH: never called (the linker drops it). The target's string pool
+ * holds "nsMenuUtil::clSpriteNode" after clMenuNode's name: the original
+ * emitted clSpriteNode's table here (weak, discarded at link) and only the
+ * name survived. A dynamic_cast probe would allocate the name while parsing,
+ * in front of the CardBuy strings; this literal is allocated when the function
+ * is generated, after them. tools/data_order.json moves it next to clMenuNode. */
+static const char *clSpriteNode_Name() { return "nsMenuUtil::clSpriteNode"; }
 #include <vector>
 #include <memory>
 /*
@@ -209,9 +217,7 @@ extern const float lbl_806D9AEC;
 extern const float lbl_806D9A0C[2];
 extern const float lbl_806D9A14[2];
 extern const float lbl_806D9A1C[2];
-extern char lbl_8039A33C[];
 extern const char lbl_806D9A44[4];
-extern char lbl_80399870[];
 extern char SetCourseParams_bss_805D275C[];
 extern unsigned char g_playerData[];
 
@@ -319,9 +325,10 @@ struct FadeTrack {
     }
 };
 
-/* nsMenuUtil::clMenuNode */
-struct FadeObj {
-    virtual ~FadeObj() { delete sprite; }
+namespace nsMenuUtil {
+/* Keyed in game/RankPanel_80144430.cpp (Update). */
+struct clMenuNode {
+    virtual ~clMenuNode() { delete sprite; }
     virtual void Update();
     virtual void Draw();
     Sprite *sprite;
@@ -330,7 +337,7 @@ struct FadeObj {
     unsigned char shown;
     unsigned char flush;
     unsigned char pad86[2]; /* tail padding, named so a derived class cannot use it */
-    FadeObj(Sprite *s, int d) : sprite(s), delay(d) {
+    clMenuNode(Sprite *s, int d) : sprite(s), delay(d) {
         shown = 0;
         flush = 0;
         tracks[0].active = 0;
@@ -339,7 +346,7 @@ struct FadeObj {
         tracks[3].active = 0;
         tracks[4].active = 0;
     }
-    FadeObj() : sprite(0), delay(0) {
+    clMenuNode() : sprite(0), delay(0) {
         shown = 0;
         flush = 0;
         tracks[0].active = 0;
@@ -393,14 +400,14 @@ struct FadeObj {
 };
 
 /* A caption line: a fade node drawing one text sprite. */
-struct TextNode : FadeObj {
+struct clStringNode : clMenuNode {
     TextSprite text;
     int layer;
     unsigned char r;
     unsigned char g;
     unsigned char b;
     float scale;
-    TextNode(float x, float y, const char *s) {
+    clStringNode(float x, float y, const char *s) {
         tracks[3].Set(x, x, lbl_806D9A34);
         tracks[4].Set(y, y, lbl_806D9A34);
         text.visible = 1;
@@ -417,9 +424,12 @@ struct TextNode : FadeObj {
         text.spacing = spacing;
         fn_801F8E90(&text);
     }
-    ~TextNode();
+    ~clStringNode();
     void Draw();
 };
+}
+typedef nsMenuUtil::clMenuNode FadeObj;
+typedef nsMenuUtil::clStringNode TextNode;
 
 /* The card reader error screen: a dimmed backdrop, the error caption
  * and the "E<code>" line. */
@@ -487,30 +497,6 @@ void fn_801BC1E4(CardEntry *self);
 
 extern "C" void fn_801BBAF0(CardEntry *self);
 
-static inline bool CardEntry_EjectDone(CardEntry *self) {
-    switch (Sci2Card_GetPrintErrorCode()) {
-    case 0x69:
-        DebugPrintf(lbl_8039A33C);
-        break;
-    case 2:
-        self->errTex = GetTextureByIdAndLang(0x9F, -1);
-        self->state = 7;
-        break;
-    case 0x64:
-    case 0x6A:
-        self->SetError(0x37, 0x9C);
-        break;
-    case 0x68:
-        self->SetError(0x35, 0x9A);
-        break;
-    case 0x65:
-        self->SetError(0x33, 0x9B);
-        break;
-    case 1:
-        return false;
-    }
-    return true;
-}
 
 extern "C" void fn_801BBDD4(CardEntry *self);
 
@@ -835,8 +821,630 @@ struct KeyGroup {
 
 /* 0x154: card name entry keyboard (main flow +0x14). */
 extern "C" KeyGroup lbl_806792B8;
-extern "C" const int lbl_80399E6C[4][3];
-extern "C" const KeyGroup lbl_80399E9C[5];
+/* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
+extern "C" {
+extern char lbl_806D9988[];
+extern char lbl_806D998C[];
+extern char lbl_806D9994[];
+extern char lbl_806D999C[];
+extern char lbl_806D99A4[];
+extern char lbl_806D99AC[];
+}
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399994_Pool {
+    char s_000[12];
+} lbl_80399994_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_803999A0_Pool {
+    char s_000[16];
+} lbl_803999A0_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_803999B0_Pool {
+    char s_000[16];
+} lbl_803999B0_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_803999C0_Pool {
+    char s_000[16];
+} lbl_803999C0_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_803999D0_Pool {
+    char s_000[12];
+} lbl_803999D0_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_803999DC_Pool {
+    char s_000[12];
+} lbl_803999DC_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_803999E8_Pool {
+    char s_000[12];
+} lbl_803999E8_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_803999F4_Pool {
+    char s_000[12];
+} lbl_803999F4_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399A00_Pool {
+    char s_000[16];
+} lbl_80399A00_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399A10_Pool {
+    char s_000[16];
+} lbl_80399A10_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399A20_Pool {
+    char s_000[12];
+} lbl_80399A20_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399A2C_Pool {
+    char s_000[12];
+} lbl_80399A2C_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399A38_Pool {
+    char s_000[12];
+} lbl_80399A38_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399D78_Pool {
+    char s_000[12];
+} lbl_80399D78_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399D84_Pool {
+    char s_000[12];
+} lbl_80399D84_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399D90_Pool {
+    char s_000[12];
+} lbl_80399D90_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399D9C_Pool {
+    char s_000[12];
+} lbl_80399D9C_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399DA8_Pool {
+    char s_000[12];
+} lbl_80399DA8_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399DB4_Pool {
+    char s_000[12];
+} lbl_80399DB4_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399DC0_Pool {
+    char s_000[12];
+} lbl_80399DC0_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399DCC_Pool {
+    char s_000[12];
+} lbl_80399DCC_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399DD8_Pool {
+    char s_000[12];
+} lbl_80399DD8_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399DE4_Pool {
+    char s_000[12];
+} lbl_80399DE4_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399DF0_Pool {
+    char s_000[12];
+} lbl_80399DF0_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399DFC_Pool {
+    char s_000[12];
+} lbl_80399DFC_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399E08_Pool {
+    char s_000[12];
+} lbl_80399E08_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399E14_Pool {
+    char s_000[12];
+} lbl_80399E14_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399E20_Pool {
+    char s_000[12];
+} lbl_80399E20_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399E2C_Pool {
+    char s_000[12];
+} lbl_80399E2C_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399E38_Pool {
+    char s_000[12];
+} lbl_80399E38_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399E44_Pool {
+    char s_000[12];
+} lbl_80399E44_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399E50_Pool {
+    char s_000[12];
+} lbl_80399E50_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399F28_Pool {
+    char s_000[120];
+} lbl_80399F28_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_80399FA0_Pool {
+    char s_000[120];
+} lbl_80399FA0_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_8039A018_Pool {
+    char s_000[120];
+} lbl_8039A018_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_8039A090_Pool {
+    char s_000[120];
+} lbl_8039A090_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_8039A108_Pool {
+    char s_000[120];
+} lbl_8039A108_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_8039A180_Pool {
+    char s_000[120];
+} lbl_8039A180_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_8039A1F8_Pool {
+    char s_000[120];
+} lbl_8039A1F8_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_8039A270_Pool {
+    char s_000[120];
+} lbl_8039A270_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct lbl_8039A50C_Pool {
+    char s_000[56];
+    char s_038[20];
+    char s_04C[16];
+    char s_05C[20];
+    char s_070[20];
+    char s_084[12];
+    int i_090;
+} lbl_8039A50C_Pool;
+
+
+/* 8-aligned in the original: probably the first object of a TU */
+/* element type read off the values (all small integers), not from code */
+extern "C" const int lbl_80399870[73] __attribute__((aligned(8))) = {
+    0, 0, 0, 96, 255, 0, 200, 64,
+    0, 0, 96, 255, 0, 96, 255, 0,
+    96, 255, 0, 96, 255, 0, 96, 255,
+    0, 96, 255, 0, 96, 255, 0, 96,
+    255, 0, 96, 255, 0, 96, 255, 0,
+    96, 255, 0, 96, 255, 137, 135, 134,
+    136, 106, 436, 105, 141, 139, 138, 140,
+    108, 437, 107, 145, 143, 142, 144, 110,
+    438, 109, 149, 147, 146, 148, 112, 439,
+    111
+};
+extern "C" const lbl_80399994_Pool lbl_80399994 = {
+    "\203J\201[\203h\202\360"
+};
+extern "C" const lbl_803999A0_Pool lbl_803999A0 = {
+    "\223\374\202\352\202\304\202\255\202\276\202\263\202\242"
+};
+extern "C" const lbl_803999B0_Pool lbl_803999B0 = {
+    "\216\235\202\301\202\304\202\242\202\310\202\242"
+};
+extern "C" const lbl_803999C0_Pool lbl_803999C0 = {
+    "\203R\203C\203\223\202\360%d\226\207"
+};
+extern "C" const lbl_803999D0_Pool lbl_803999D0 = {
+    "\215\354\202\347\202\310\202\242"
+};
+extern "C" const lbl_803999DC_Pool lbl_803999DC = {
+    "\215X\220V\202\267\202\351"
+};
+extern "C" const lbl_803999E8_Pool lbl_803999E8 = {
+    "\215X\220V\202\265\202\310\202\242"
+};
+extern "C" const lbl_803999F4_Pool lbl_803999F4 = {
+    "\217\221\202\253\202\251\202\246\202\351"
+};
+extern "C" const lbl_80399A00_Pool lbl_80399A00 = {
+    "\217\221\202\253\202\251\202\246\202\310\202\242"
+};
+extern "C" const lbl_80399A10_Pool lbl_80399A10 = {
+    "\203R\203\223\203e\203B\203j\203\205\201["
+};
+extern "C" const lbl_80399A20_Pool lbl_80399A20 = {
+    "\221\316\220\355\202\267\202\351"
+};
+extern "C" const lbl_80399A2C_Pool lbl_80399A2C = {
+    "\221\316\220\355\202\265\202\310\202\242"
+};
+extern "C" const lbl_80399A38_Pool lbl_80399A38 = {
+    "\213L\230^\202\267\202\351"
+};
+/* pointers mixed with values */
+extern "C" void *const lbl_80399A44[99] = {
+    (void *)TEXT_WORD(0x8B, 'L', 0x98, '^'),
+    (void *)TEXT_WORD(0x82, 0xB5, 0x82, 0xC8),
+    (void *)TEXT_WORD(0x82, 0xA2, 0, 0),
+    0,
+    (void *)0x1CFB,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    (void *)0x2,
+    (void *)0x1CFD,
+    (void *)&lbl_80399994,
+    (void *)&lbl_803999A0,
+    (void *)0x1,
+    (void *)0x1D05,
+    (void *)&lbl_803999B0,
+    (void *)&lbl_806D9988,
+    (void *)0x2,
+    (void *)0x1CFE,
+    (void *)&lbl_803999C0,
+    (void *)&lbl_803999A0,
+    (void *)0x1,
+    (void *)0x1D05,
+    (void *)&lbl_803999D0,
+    (void *)&lbl_806D9988,
+    (void *)0x2,
+    (void *)0x1CFE,
+    (void *)&lbl_806D998C,
+    (void *)&lbl_803999A0,
+    (void *)0x1,
+    (void *)0x1D05,
+    (void *)&lbl_803999D0,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1CFB,
+    (void *)&lbl_806D9994,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1D05,
+    (void *)&lbl_803999D0,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1D03,
+    (void *)&lbl_803999DC,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1D05,
+    (void *)&lbl_803999E8,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1D03,
+    (void *)&lbl_803999F4,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1D05,
+    (void *)&lbl_80399A00,
+    (void *)&lbl_806D9988,
+    (void *)0x2,
+    (void *)0x1D02,
+    (void *)&lbl_80399A10,
+    (void *)&lbl_806D999C,
+    (void *)0x2,
+    (void *)0x1D05,
+    (void *)&lbl_80399A10,
+    (void *)&lbl_806D99A4,
+    (void *)0x1,
+    (void *)0x1D02,
+    (void *)&lbl_80399A20,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1D05,
+    (void *)&lbl_80399A2C,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D01,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D07,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1D03,
+    (void *)&lbl_803999F4,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1D05,
+    (void *)&lbl_80399A00,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1CFF,
+    (void *)&lbl_80399A38,
+    (void *)&lbl_806D9988,
+    (void *)0x1,
+    (void *)0x1D05,
+    (void *)&lbl_80399A44,
+    (void *)&lbl_806D9988
+};
+extern "C" const char lbl_80399BD0[] = "insert card";
+extern "C" const char lbl_80399BDC[] = "Please insert";
+/* pointers mixed with values */
+extern "C" void *const lbl_80399BEC[99] = {
+    (void *)TEXT_WORD('%', 'd', ' ', 'c'),
+    (void *)TEXT_WORD('o', 'i', 'n', '('),
+    (void *)TEXT_WORD('s', ')', 0, 0),
+    0,
+    (void *)0x1CFB,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    (void *)0x2,
+    (void *)0x1CFD,
+    (void *)&lbl_806D99AC,
+    (void *)&lbl_80399BD0,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    (void *)0x2,
+    (void *)0x1CFE,
+    (void *)&lbl_80399BDC,
+    (void *)&lbl_80399BEC,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    (void *)0x2,
+    (void *)0x1CFE,
+    (void *)&lbl_80399BDC,
+    (void *)&lbl_80399BEC,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1CFB,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D03,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D03,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D02,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D02,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D01,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D07,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D03,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1CFF,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988,
+    0,
+    (void *)0x1D05,
+    (void *)&lbl_806D9988,
+    (void *)&lbl_806D9988
+};
+extern "C" const lbl_80399D78_Pool lbl_80399D78 = {
+    "\203\213\203C\201[\203W"
+};
+extern "C" const lbl_80399D84_Pool lbl_80399D84 = {
+    "\203L\203m\203s\203I"
+};
+extern "C" const lbl_80399D90_Pool lbl_80399D90 = {
+    "\203h\203\223\203L\201["
+};
+extern "C" const lbl_80399D9C_Pool lbl_80399D9C = {
+    "\203\210\203b\203V\201["
+};
+extern "C" const lbl_80399DA8_Pool lbl_80399DA8 = {
+    "\203p\203b\203N\203}\203\223"
+};
+extern "C" const lbl_80399DB4_Pool lbl_80399DB4 = {
+    "\203~\203Y\203p\203b\203N"
+};
+extern "C" const lbl_80399DC0_Pool lbl_80399DC0 = {
+    "\203A\203J\203x\203C"
+};
+extern "C" const lbl_80399DCC_Pool lbl_80399DCC = {
+    "\203\217\203\213\203C\201[\203W"
+};
+extern "C" const lbl_80399DD8_Pool lbl_80399DD8 = {
+    "\202\334\202\337\202\301\202\277"
+};
+extern "C" const lbl_80399DE4_Pool lbl_80399DE4 = {
+    "\202l\202`\202q\202h\202n"
+};
+extern "C" const lbl_80399DF0_Pool lbl_80399DF0 = {
+    "\202k\202t\202h\202f\202h"
+};
+extern "C" const lbl_80399DFC_Pool lbl_80399DFC = {
+    "\202v\202`\202q\202h\202n"
+};
+extern "C" const lbl_80399E08_Pool lbl_80399E08 = {
+    "\202o\202d\202`\202b\202g"
+};
+extern "C" const lbl_80399E14_Pool lbl_80399E14 = {
+    "\202j\202h\202m\202f"
+};
+extern "C" const lbl_80399E20_Pool lbl_80399E20 = {
+    "\202s\202n\202`\202c"
+};
+extern "C" const lbl_80399E2C_Pool lbl_80399E2C = {
+    "\202x\202n\202r\202g\202h"
+};
+extern "C" const lbl_80399E38_Pool lbl_80399E38 = {
+    "\202l\202\223\201D\202o"
+};
+extern "C" const lbl_80399E44_Pool lbl_80399E44 = {
+    "\202v\202`\202k\202t"
+};
+extern "C" const lbl_80399E50_Pool lbl_80399E50 = {
+    "\202l\202`\202l\202d"
+};
+extern "C" const int lbl_80399E5C[4] = {
+    6421, 6413, 6415, 6414
+};
+extern "C" const int lbl_80399E6C[4][3] = {
+    { 1, 2, 3 },
+    { 0, 2, 3 },
+    { 0, 1, 3 },
+    { 0, 1, 2 }
+};
+/* decl: KeyGroup */
+/* KeyGroup of fn_801BAA88.cpp */
+extern "C" const KeyGroup lbl_80399E9C[5] = {
+    { { { 92, 388, 0x1909 }, { 92, 388, 0x190A } }, { 92, 388 }, 0x190D, { 0, 1, 2, 100 } },
+    { { { 188, 388, 0x1909 }, { 188, 388, 0x190A } }, { 188, 388 }, 0x190F, { 3, 4, 100, 100 } },
+    { { { 284, 388, 0x1909 }, { 284, 388, 0x190A } }, { 284, 388 }, 0x190E, { 5, 6, 7, 100 } },
+    { { { 395, 388, 0x1909 }, { 395, 388, 0x190A } }, { 395, 388 }, 0x1910, { 8, 9, 10, 100 } },
+    { { { 521, 388, 0x190B }, { 521, 388, 0x190C } }, { 521, 388 }, 0x1911, { 11, 12, 13, 14 } }
+};
+extern "C" const lbl_80399F28_Pool lbl_80399F28 = {
+    "\202\240\202\242\202\244\202\246\202\250\202\251\202\253\202\255\202\257\202\261\202\263\202\265\202\267\202\271\202\273\202\275\202\277\202\302\202\304\202\306\202\310\202\311\202\312\202\313\202\314\202\315\202\320\202\323\202\326\202\331\202\334\202\335\202\336\202\337\202\340\202\342\202\344\202\346\201J\201\213\202\347\202\350\202\351\202\352\202\353\202\355\202\360\202\361\202\301\201@\202\237\202\241\202\243\202\245\202\247\202\341\202\343\202\345\201["
+};
+extern "C" const lbl_80399FA0_Pool lbl_80399FA0 = {
+    "\201@\201@\201@\201@\201@\202\252\202\254\202\256\202\260\202\262\202\264\202\266\202\270\202\272\202\274\202\276\202\300\202\303\202\305\202\307\201@\201@\201@\201@\201@\202\316\202\321\202\324\202\327\202\332\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@"
+};
+extern "C" const lbl_8039A018_Pool lbl_8039A018 = {
+    "\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\202\317\202\322\202\325\202\330\202\333\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@"
+};
+extern "C" const lbl_8039A090_Pool lbl_8039A090 = {
+    "\203A\203C\203E\203G\203I\203J\203L\203N\203P\203R\203T\203V\203X\203Z\203\\\203^\203`\203c\203e\203g\203i\203j\203k\203l\203m\203n\203q\203t\203w\203z\203}\203~\203\200\203\201\203\202\203\204\203\206\203\210\201J\201\213\203\211\203\212\203\213\203\214\203\215\203\217\203\222\203\223\203b\201@\203@\203B\203D\203F\203H\203\203\203\205\203\207\201["
+};
+extern "C" const lbl_8039A108_Pool lbl_8039A108 = {
+    "\201@\201@\201@\201@\201@\203K\203M\203O\203Q\203S\203U\203W\203Y\203[\203]\203_\203a\203d\203f\203h\201@\201@\201@\201@\201@\203o\203r\203u\203x\203{\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@"
+};
+extern "C" const lbl_8039A180_Pool lbl_8039A180 = {
+    "\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\203p\203s\203v\203y\203|\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@"
+};
+extern "C" const lbl_8039A1F8_Pool lbl_8039A1F8 = {
+    "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\201I\201H\201\225\201\227\202P\202Q\202R\202S\202T\202U\202V\202W\202X\202O\201i\201j\201\203\201\204\201O\201{\201[\201~\201\200\201\201\201^\201_\201Q\201D\201E\201G\201F\201\226\201\236"
+};
+extern "C" const lbl_8039A270_Pool lbl_8039A270 = {
+    "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201I\201H\201\225\201\227\202P\202Q\202R\202S\202T\202U\202V\202W\202X\202O\201i\201j\201\203\201\204\201O\201{\201[\201~\201\200\201\201\201^\201_\201Q\201D\201E\201G\201F\201\226\201\236"
+};
+/* element type read off the values (all small integers), not from code */
+extern "C" const int lbl_8039A2E8[6] = {
+    6261, 244, 450, 6260, 400, 450
+};
 
 static inline int FindCol(const KeyGroup &kg, int dir) {
     if (dir == 0) {
@@ -973,21 +1581,24 @@ struct NameBuf {
     }
 };
 
-/* 0x94: fading resource label node (vtable lbl_8048EF20). */
-struct ResNode : FadeObj {
+namespace nsMenuUtil {
+/* 0x94: fading resource label node (keyed in RankPanel, lbl_8048EF20). */
+struct clSpriteNode : clMenuNode {
     short res;
     int layer;
     unsigned char flag;
-    ResNode(short r, float x, float y) : FadeObj(0, 30) {
+    clSpriteNode(short r, float x, float y) : clMenuNode(0, 30) {
         res = r;
         layer = 7;
         flag = 0;
         tracks[3].Set(x, x, lbl_806D9A34);
         tracks[4].Set(y, y, lbl_806D9A34);
     }
-    virtual void Update();
+    virtual ~clSpriteNode();
     virtual void Draw();
 };
+}
+typedef nsMenuUtil::clSpriteNode ResNode;
 
 struct NameEntry {
     KeyBoard board;
@@ -1032,6 +1643,7 @@ struct NameEntry {
 struct PrintJob {
     virtual ~PrintJob();
     virtual int Update();
+    virtual void Draw();
     char pad04[0x40];
     PrintJob();
 };
@@ -1056,9 +1668,9 @@ struct SpritePair {
     }
 };
 
-#include "game/types/clFlowBase.h"
+#include "game/types/clFlowProcess.h"
 
-struct clFlowCard : clFlowBase {
+struct clFlowCard : clFlowProcess {
     int next;
     Own<SpritePair> sprites;
     CardRead *read;
@@ -1073,6 +1685,7 @@ struct clFlowCard : clFlowBase {
     clFlowCard();
     ~clFlowCard();
     virtual int Update();
+    virtual void Draw();
 };
 
 static inline int IsAsciiKeyboard() {
@@ -1144,7 +1757,6 @@ extern const float lbl_806D9A58;
 extern const float lbl_806D9A5C;
 extern const double lbl_806D9A60;
 extern const float lbl_806D9A6C;
-extern const int lbl_80399E5C[4];
 int fn_801F9778(unsigned short ch);
 void fn_80121E10(ResCtrl *rc);
 double sin(double x);
@@ -1192,10 +1804,44 @@ static inline void DrawKeyGroups(KeyBoard &board) {
 
 extern "C" {
 extern int g_characterId;
-extern const unsigned short *lbl_8049A890[];
-extern const unsigned short *lbl_8049A8C4[];
-extern const char lbl_8039A31C[];
-extern const char lbl_8039A32C[];
+extern const char lbl_806D99B4[];
+extern const char lbl_806D99BC[];
+extern const char lbl_806D99C4[];
+extern const char lbl_806D99CC[];
+extern const char lbl_806D99D4[];
+extern const char lbl_806D99DC[];
+extern const char lbl_806D99E4[];
+const unsigned short *lbl_8049A890[13] = {
+    (const unsigned short *)lbl_806D99B4,
+    (const unsigned short *)&lbl_80399D78,
+    (const unsigned short *)lbl_806D99BC,
+    (const unsigned short *)lbl_806D99C4,
+    (const unsigned short *)lbl_806D99CC,
+    (const unsigned short *)&lbl_80399D84,
+    (const unsigned short *)&lbl_80399D90,
+    (const unsigned short *)&lbl_80399D9C,
+    (const unsigned short *)&lbl_80399DA8,
+    (const unsigned short *)&lbl_80399DB4,
+    (const unsigned short *)&lbl_80399DC0,
+    (const unsigned short *)&lbl_80399DCC,
+    (const unsigned short *)&lbl_80399DD8,
+};
+const unsigned short *lbl_8049A8C4[13] = {
+    (const unsigned short *)&lbl_80399DE4,
+    (const unsigned short *)&lbl_80399DF0,
+    (const unsigned short *)&lbl_80399DFC,
+    (const unsigned short *)&lbl_80399E08,
+    (const unsigned short *)&lbl_80399E14,
+    (const unsigned short *)&lbl_80399E20,
+    (const unsigned short *)lbl_806D99D4,
+    (const unsigned short *)&lbl_80399E2C,
+    (const unsigned short *)lbl_806D99DC,
+    (const unsigned short *)&lbl_80399E38,
+    (const unsigned short *)lbl_806D99E4,
+    (const unsigned short *)&lbl_80399E44,
+    (const unsigned short *)&lbl_80399E50,
+};
+KeyTable lbl_8049A8F8[4] = { 0 };
 /* The game library copies 16-bit code units on every host. Keep its C symbol
  * separate from the host CRT's wchar_t overload in this C++ file. */
 #ifdef __MWERKS__
@@ -1376,6 +2022,11 @@ template <> void __vector_deleter<KeyGroup, allocator<KeyGroup> >::clear() {
     size_ = 0;
 }
 template class __vector_deleter<KeyGroup, allocator<KeyGroup> >;
+/* fakematch (hand): the original unit emits no reserve/assign (their
+ * length-error strings are not in its .rodata); declaring the two members
+ * specialized keeps the explicit instantiation below from emitting them. */
+template <> inline void __vector_imp<KeyGroup, allocator<KeyGroup>, false>::reserve(size_type) {}
+template <> inline void __vector_imp<KeyGroup, allocator<KeyGroup>, false>::assign(size_type, const KeyGroup &) {}
 template class __vector_imp<KeyGroup, allocator<KeyGroup>, false>;
 }
 #endif
@@ -2173,7 +2824,7 @@ void NameEntry::Commit() {
         return;
     }
     if (n >= 5) {
-        DebugPrintf(lbl_8039A31C, lbl_8039A32C);
+        DebugPrintf("NameCheck %s\n", "name_entry.hpp");
         int chr = g_characterId;
         CopyCardWide(buf, isJapanese() == 0 ? lbl_8049A890[chr] : lbl_8049A8C4[chr], 5);
         for (int i = 0; i < 5; i++) {
@@ -2425,14 +3076,13 @@ extern "C" void fn_801BD744(CardBuy *self) {
 }
 
 extern "C" void fn_801BD56C(CardBuy *self) {
-    char *s = lbl_80399870;
     if (CardSave_Tick() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case 0x66:
-            DebugPrintf(s + 0xB4C);
+            DebugPrintf("flow_card_renew - create - ERR_WRITE\n");
             break;
         case 0x69:
-            DebugPrintf(s + 0xB74);
+            DebugPrintf("flow_card_renew - create - ERR_PRINT\n");
             break;
         case 2:
             self->SetError(0, 0x9F);
@@ -2448,7 +3098,7 @@ extern "C" void fn_801BD56C(CardBuy *self) {
             self->SetError(0x33, 0x9B);
             break;
         case 1:
-            DebugPrintf(s + 0xB9C);
+            DebugPrintf("flow_card_renew - create - ERR_NOTHING\n");
             fn_801BD32C(self);
             CreditMgr_TryConfirmPlay(3);
             self->state = 5;
@@ -2506,14 +3156,13 @@ extern "C" void fn_801BD32C(CardBuy *self) {
 }
 
 extern "C" void fn_801BD1E4(CardBuy *self) {
-    char *s = lbl_80399870;
     if (card_eject_state_machine() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case 0x69:
-            DebugPrintf(s + 0xACC);
+            DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
             break;
         case 2:
-            DebugPrintf(s + 0xAF4);
+            DebugPrintf("flow_card_renew - eject - ERR_EMPTY_DISPENSER\n");
             break;
         case 0x64:
         case 0x6A:
@@ -2526,7 +3175,7 @@ extern "C" void fn_801BD1E4(CardBuy *self) {
             self->SetError(0x33, 0x9B);
             break;
         case 1:
-            DebugPrintf(s + 0xB24);
+            DebugPrintf("flow_card_renew - eject - ERR_NOTHING\n");
             fn_801BD32C(self);
             self->state = 5;
             break;
@@ -2609,9 +3258,9 @@ extern "C" void fn_801BCDAC(CardBuy *self) {
     }
 }
 
-TextNode::~TextNode() {}
+nsMenuUtil::clStringNode::~clStringNode() {}
 
-void TextNode::Draw() {
+void nsMenuUtil::clStringNode::Draw() {
     fn_801F93EC(&text, tracks[3].value, tracks[4].value);
     if (tracks[0].active == 1) {
         text.color = PackColor(r, g, b, (int)(lbl_806D9A68 * tracks[0].value));
@@ -2786,6 +3435,31 @@ extern "C" void fn_801BBF24(CardEntry *self) {
         n->tracks[0].Set(lbl_806D9A34, lbl_806D9A74, lbl_806D9AC0);
     }
     fn_801699D8(0, 0);
+}
+
+static inline bool CardEntry_EjectDone(CardEntry *self) {
+    switch (Sci2Card_GetPrintErrorCode()) {
+    case 0x69:
+        DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
+        break;
+    case 2:
+        self->errTex = GetTextureByIdAndLang(0x9F, -1);
+        self->state = 7;
+        break;
+    case 0x64:
+    case 0x6A:
+        self->SetError(0x37, 0x9C);
+        break;
+    case 0x68:
+        self->SetError(0x35, 0x9A);
+        break;
+    case 0x65:
+        self->SetError(0x33, 0x9B);
+        break;
+    case 1:
+        return false;
+    }
+    return true;
 }
 
 extern "C" void fn_801BBDD4(CardEntry *self) {
@@ -3032,6 +3706,38 @@ int clFlowCard::Update() {
     return next;
 }
 
+void clFlowCard::Draw() {
+    SpritePair *pair = sprites.p;
+    if (pair->show) {
+        fn_801A0004(pair->a.get());
+        fn_801A0004(pair->b.get());
+        fn_801BB474((const KeyLabel *)lbl_8039A2E8, 2, 5);
+    }
+    if (state == 0) {
+        fn_801C0A0C(read);
+    } else if (state == 1) {
+        fn_801C0060(coin);
+    } else if (state == 2) {
+        name->Draw();
+    } else if (state == 3) {
+        print->Draw();
+    } else if (state == 4) {
+        fn_801BCDAC(buy);
+    } else if (state == 5) {
+        fn_801BB6D4(entry);
+    }
+}
+
 __declspec(section ".ctors") static void (*const initKeyboardTables)() = fn_801C1C14;
 
 #pragma inline_max_size(100000)
+
+/* FAKEMATCH: never used. The target's string pool has NameEntry::Commit's
+ * two debug strings in front of the class names, i.e. allocated while the
+ * unit was parsed; literals inside functions are only allocated when their
+ * function is generated (in address order). These two initializers allocate
+ * them at parse time, so that the CardBuy strings, which the code reaches
+ * from the section base (`lbl_80399870 + 0xACC`), land at their offsets.
+ * tools/data_order.json then puts the class names first. */
+static const char *const kNameCheckFmt = "NameCheck %s\n";
+static const char *const kNameCheckFile = "name_entry.hpp";
