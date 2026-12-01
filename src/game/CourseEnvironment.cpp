@@ -263,6 +263,9 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0
 };
+#pragma explicit_zero_data on
+#include "src/game/CourseEnvironment_tables.inc"
+#pragma explicit_zero_data reset
 #pragma force_active reset
 
 extern "C" {
@@ -276,7 +279,6 @@ extern const char lbl_806D2684[7], lbl_806D268C[5];
 extern const float lbl_806D2680, lbl_806D2694, lbl_806D269C, lbl_806D26A8;
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int lbl_806CF128;
-extern void *clMapEffect_vtable_803F7494[];
 void fn_801746A8(void *);
 void fn_8017A52C(void *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
@@ -814,10 +816,17 @@ void JObj_EvalIfDirty(HSD_JObj *joint) {
     HSD_JObjSetupMatrixSub(joint);
 }
 int JObj_NeedsEval(HSD_JObj *joint) { return NeedsEval(joint); }
-void fn_800488EC() {}
-void fn_800488F0() {}
-void *dtor_800488F4(void **self, short flag) {
-    if (self) { *self = clMapEffect_vtable_803F7494; if (flag > 0) MemoryManager_TimedFree(self); }
-    return self;
 }
-}
+
+/* Its two empty methods are the key functions, so the vtable, the RTTI and
+ * the inline destructor (0x800488F4) are emitted here, after them. */
+class clMapEffect {
+public:
+    virtual ~clMapEffect() {}
+    virtual void Update();
+    virtual void Draw();
+};
+
+void clMapEffect::Draw() {}
+
+void clMapEffect::Update() {}

@@ -765,6 +765,26 @@ class name "clSea" is the first `.sdata2` object).
 - The UV loop keeps the old unit's declaration order (`src`, `dst`, `i`,
   `fu`, `fv` before the loop); declaring them in the loop swaps r29/r31.
 
+### clMapEffect (2026-12-01)
+
+`game/CourseEnvironment.cpp` now declares `class clMapEffect` (the base of
+the map effects in `mapeffect/mapeffect.cpp`): two empty out-of-line
+virtuals (`Draw` 0x800488EC, `Update` 0x800488F0, the key functions) and an
+inline destructor (0x800488F4), at the end of the unit. Its vtable is the
+last object of the unit's `.data` and its name the last of `.rodata`, so the
+unit took over `autodata/rodata_802EB03C.c` and `autodata/data_803F60B4.c`
+(now `src/game/CourseEnvironment_tables.inc`, included as data: the course
+code reaches the zone tables by pool offsets, so they stay as named
+objects) and the RTTI record `.sdata` 0x806CEDF0..0x806CEDF8.
+
+- Normal mode is enough (the class is at the end of the file). Flags added:
+  `-RTTI on -rostr`. The table strings became `extern const char` (C++
+  gives a namespace-scope `const` internal linkage) and the ZoneObject row
+  pointers `const void *`.
+- The destructor's extab entry is the unit's last (`@eti_800200CC`, which
+  the old hand-written C destructor also had); the unit's `@N` map was
+  rewritten (it had piled up three generations of duplicate keys).
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange and their base clCSPartsInerface**

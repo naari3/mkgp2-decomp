@@ -664,7 +664,7 @@ game/Camera_Create.cpp:
 	.sdata      start:0x806CEDA8 end:0x806CEDB8
 
 game/autodata/sdata_806CEDB8.c:
-	.sdata      start:0x806CEDB8 end:0x806CEE58
+	.sdata      start:0x806CEDB8 end:0x806CEDF0
 
 game/autodata/data_803F5910.c:
 	.data       start:0x803F5910 end:0x803F5BF4
@@ -1080,14 +1080,12 @@ game/CourseEnvironment.cpp:
 	extab       start:0x800066E8 end:0x80006848
 	extabindex  start:0x80020030 end:0x800200D8
 	.text       start:0x80046D84 end:0x8004893C
-	.rodata     start:0x802EAF10 end:0x802EB03C
-	.data       start:0x803F5CE8 end:0x803F60B4
+	.rodata     start:0x802EAF10 end:0x802EB4DC
+	.data       start:0x803F5CE8 end:0x803F74A8
+	.sdata      start:0x806CEDF0 end:0x806CEDF8
 
-game/autodata/data_803F60B4.c:
-	.data       start:0x803F60B4 end:0x803F74A8
-
-game/autodata/rodata_802EB03C.c:
-	.rodata     start:0x802EB03C end:0x802EB4DC
+game/autodata/sdata_806CEDF8.c:
+	.sdata      start:0x806CEDF8 end:0x806CEE58
 
 game/autodata/rodata_802EB4E0.c:
 	.rodata     start:0x802EB4E0 end:0x802EBA14
