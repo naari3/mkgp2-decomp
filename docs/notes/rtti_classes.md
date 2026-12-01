@@ -1412,6 +1412,13 @@ the same behaviour that blocks clCSSceneAttract, clFlowGpPlease and clEzTop
 (weak inline functions after the last function, extab entry first). This
 file is the one to test compiler ideas on: it compiles in a second.
 
+Ruled out: the linker. Built with `-inline deferred` and reverse order, the
+weak functions come out of the compiler in the target's relative order
+(slot 3, ~, Update, Draw) but slot 3 first in `.text`; mwld keeps the
+object's order, so main.dol had it at 0x80169E34. `#pragma dont_inline` /
+`auto_inline` around the base class and `#pragma defer_codegen on` without
+`-inline deferred` change nothing either.
+
 ### clHidaka_test00 in DbgMenu.cpp (2026-12-01, lane 2)
 
 The first debug scene (`DbgScene01_SprMng2Test_*`) was `SpriteTestScene`
