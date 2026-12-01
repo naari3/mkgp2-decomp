@@ -64,7 +64,7 @@ Units where every function is at 100 % but the unit is still `NonMatching`
 
 `game/clFlowCourse`: one agent for both functions, they share the difference.
 
-## B. Game functions that are still inline asm (26 functions in 13 units)
+## B. Game functions that are still inline asm (25 functions in 12 units)
 
 The report counts these as matched, because the asm assembles to the right
 bytes. Each has an equivalent C side under `NON_MATCHING` for the PC port
@@ -75,7 +75,6 @@ the target, `python3 tools/nonmatching_check.py` on 2026-12-01.
 | Unit | Functions (% of the C side) | Claim (2026-12-01) |
 | --- | --- | --- |
 | game/RaceHud_80147470_tail | `fn_80147900` 99.52, `fn_80148A44` 92.29 | none |
-| game/CGameCoin_8012BF5C | `CGameCoin_Update` 99.30 | none |
 | game/ItemEffectBus | `ItemEffectBus_ApplyItemEventClear` 98.45 | none |
 | game/KartDriver_InitFull | `KartDriver_InitFull` 96.26 | #6400 |
 | game/TornadoItem | `Tornado_FlightTick` 96.27, `TornadoItem_HoldTick` 95.59 | none |
