@@ -842,8 +842,8 @@
     "extabindex_CardSave_Tick_PollCleaningResult": "@eti_80022004"
   },
   "src/game/CardSave_Tick_CaptureAndStart.c": {
-    "extab_CardSave_Tick_CaptureAndStart": "@etb_80009498",
-    "extabindex_CardSave_Tick_CaptureAndStart": "@eti_80022010"
+    "@63": "@etb_80009498",
+    "@64": "@eti_80022010"
   },
   "src/game/Scene_8015B6D0.cpp": {
     "__ct__13Scene8015AFCCFv": "fn_8015AFCC"
