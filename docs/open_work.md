@@ -47,7 +47,6 @@ with `main.dol: OK`, until the whole unit matches and its flag is flipped.
 | Unit (claim path under `src/`) | Function | % on main | Insns | What is left | Draft | Claim (2026-12-01) |
 | --- | --- | --- | --- | --- | --- | --- |
 | game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 96.96 | 960 | Draft 99.71: all opcodes align, 29 words of FPR numbering in the velocity rotation; one extra weak destructor in extab | `docs/wip/nearmiss/KartMovement_CollisionUpdate.cpp` | #6398 |
-| game/PCBCommBroadcast | `PCBComm_BuildBroadcastSlot` | 89.29 | 311 | Draft: 12 register-only instructions in the 18 bitfield stores of the header word | `docs/wip/pcbcomm_broadcast/` | #6383 |
 | game/fn_801DEF94 | `fn_801E1870` | 79.84 | 273 | Same length; scheduling of the `self->rot = m` copy (float and word copies interleave differently) and the f0/f1 pair after it. The unit also cannot flip yet: weak-function order, `docs/notes/msl_cpp.md` | none | none |
 
 Units where every function is at 100 % but the unit is still `NonMatching`
