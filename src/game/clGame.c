@@ -5726,9 +5726,7 @@ static inline void ResetCourseKarts(int cup, int longRound, int variant, int rev
         }
 #endif
     }
-    /* fakematch: the target reloads both globals after the slot loop;
-     * natural code: if (g_cupId >= 0 && g_longRoundFlag >= 0) */
-    if (*(volatile int *)&g_cupId >= 0 && *(volatile int *)&g_longRoundFlag >= 0) {
+    if (g_cupId >= 0 && g_longRoundFlag >= 0) {
         g_raceStarted = 0;
     }
 }

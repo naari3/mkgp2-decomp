@@ -20,9 +20,7 @@ s32 acPollResponse(s32 s) {
             OSSignalSemaphore(sem);
         }
     }
-    /* fakematch (volatile read): the target reloads k->ready after the
-     * saved-register restores. Natural code: return k->ready; */
-    return *(volatile s32*)&k->ready;
+    return k->ready;
 }
 
 static inline s32 ReadResponse(s32 s) {

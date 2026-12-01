@@ -10,7 +10,7 @@ extern char* strtok(char* str, const char* delim);
 extern long strtol(const char* str, char** end, int base);
 
 typedef struct AcSock {
-    /* 0x00 */ s32 ready;
+    /* 0x00 */ volatile s32 ready; /* volatile: acPollResponse reloads it for its return value */
     /* 0x04 */ u8 id;
     /* 0x05 */ u8 cmd;
     /* 0x08 */ s32 result;
