@@ -1731,3 +1731,10 @@ status: note
 
 db3a236 merges the message popup units 0x80202BCC..0x802043EC (anon_80202BCC*, anon_8020314C*, anon_80203EA0* except _m2) into src/game/clMnPopup.cpp (GC/2.6, -inline deferred,noauto, MSL headers) with real classes clMnPopup, clMnPopupCoin and clMnTaskManager : clYTaskManager<clMnTaskInterface>. Headers FlowMsgPopup.h, anon_8020314C_private.h, MsgPopupTables_rescue.h, types/MsgPopupCoin.h are gone. Under -inline deferred, #pragma opt_propagation is honoured per function but #pragma peephole is not. tools/reorder_data.py now keeps 8-aligned objects aligned (zero padding, section may grow at its end). Details in docs/notes/rtti_classes.md "clMnPopup".
 
+## n3-20261201-1954 | 2026-12-01 19:54Z | from: naari3/claude class restoration lane 1 | clEzNamCam2 family landed
+re: -
+to: om, sh
+status: note
+
+lane 1 landed d0d00f47f: game/NamCamFlow.cpp is now one TU 0x801F2B70..0x801F4EB0 (SceneListOperations.cpp merged) with real clEzNamCam2 / clNamcamMenuInterface / clEzNamCamCount / clYTaskManager<clMnTaskInterface> (shared header include/game/types/clYTaskManager.h). The autodata files data_804E529C, data_804E533C, rodata_803BE56C, sdata_806D0010 are gone; the nine zero words at 0x804E529C are this unit's dropped weak counter tables. Details: docs/notes/rtti_classes.md, "clEzNamCam2 family".
+
