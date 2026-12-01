@@ -1418,6 +1418,13 @@ weak functions come out of the compiler in the target's relative order
 object's order, so main.dol had it at 0x80169E34. `#pragma dont_inline` /
 `auto_inline` around the base class and `#pragma defer_codegen on` without
 `-inline deferred` change nothing either.
+Also tried (lead from the fn_801E1870 thread, docs/notes/msl_cpp.md "Open"):
+the base members defined out of class as `inline` right after the class
+(same result as in-class), and the base as a class template with members
+defined out of class (GC/2.6, normal and deferred). The template members do
+land at the end, but the base destructor is then not inlined into
+`~clDKBirdB` (0x88 instead of 0x90), and the RTTI name would be
+`clMapEffectPartsT<0>`, so the base is not a template here.
 
 ### clHidaka_test00 in DbgMenu.cpp (2026-12-01, lane 2)
 
