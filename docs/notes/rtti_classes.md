@@ -579,6 +579,21 @@ three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
   `Max<float>` before `Min<float>` although the initializer calls `Min`
   first. No explicit specialization was needed.
 
+### clDNStartCamera (GC/2.6, 2026-12-01)
+
+`game/clDNStartCamera.cpp` replaces `DNStartCamera.cpp`, `_nm1.cpp`,
+`_m2.cpp` and `autodata/data_804EE0B8.c`; same shape and same two fixes as
+clDNFlash (deferred,noauto in reverse address order; no `Enable`
+declaration). The assert text of the inline `JObjSetRotationY` is a literal
+in the header now, so it pools with `Update`.
+
+- **A following unit in `DATA_ALIGN4(_WEAK)_TUS` can stop fitting.** The
+  class data ends at 0x804EE0DC; the original object's `.data` is 8-aligned
+  so the linker pads to 0x804EE0E0. `game/DNStartDino_tail` was in
+  `DATA_ALIGN4_WEAK_TUS` only because the hand-written table used to include
+  that padding word; with the compiler's table it has to leave the list
+  (otherwise everything after it moves 4 bytes back).
+
 ### Handover, 2026-12-01 10:10Z (149 hand-written vtables left)
 
 State: `python3 -I tools/restoration.py` says 267 of 416 vtables come from the
@@ -623,11 +638,11 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
 
-Not looked at yet, probably small (clMrrDisp2 and clDNFlash done since,
-sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
+Not looked at yet, probably small (clMrrDisp2, clDNFlash and clDNStartCamera
+done since, sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
 `game/FlowScene.h` and clCounterInterface is `FlowFader`: keyless header
 classes used by many units, so removing their dummy keys changes every
-user's object; not a one-unit job), clDNStartCamera, clSea, clFlowCardCheck
+user's object; not a one-unit job), clSea, clFlowCardCheck
 (`FlowCardCheck*.cpp`; table 0x804EE3C0), clMiyoshi (`clMiyoshiCardCreate.c`),
 clTestMode (`CardCreate_Page.cpp`), clGameBattle / clGameWorld
 (`VSMode_FrameUpdate.c`), the clCSPartsTest family, the coin-mileage family

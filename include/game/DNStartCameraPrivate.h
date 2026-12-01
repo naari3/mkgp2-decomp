@@ -50,7 +50,8 @@ struct CamFlash {
 
 #include "game/types/clMapEffectParts.h"
 
-struct clDNStartCamera : clMapEffectParts {
+class clDNStartCamera : public clMapEffectParts {
+public:
     clNormal3D *flash;
     clNormal3D *cam;
     HSD_JObj *men[10];
@@ -59,7 +60,6 @@ struct clDNStartCamera : clMapEffectParts {
     CamFlash flashes[6];
 
     clDNStartCamera(HSD_JObj *at);
-    virtual void Enable(int on);
     virtual ~clDNStartCamera();
     virtual void Update();
     virtual void Draw();
@@ -98,14 +98,6 @@ int rand(void);
 
 extern const unsigned int DNStartCamera_m2_rodata_803D08F0[0x102];
 extern const float DNStartCamera_nm1_rodata_803D0CF8[4];
-extern const char lbl_803D0D08[0x10];
-extern const char lbl_803D0D18[0x11];
-extern const char lbl_803D0D2C[0x25];
-extern const char lbl_803D0D54[0x14];
-extern const char lbl_803D0D68[0x10];
-extern const char lbl_803D0D78[0xB];
-extern const char lbl_803D0D84[0x17];
-extern const char lbl_803D0D9C[0x13];
 
 static inline float JObjGetTranslationX(HSD_JObj *jobj) {
     if (jobj == 0) {
@@ -156,7 +148,7 @@ static inline void JObjSetRotationY(HSD_JObj *jobj, float y) {
         __assert(lbl_806DB4E0, 0x2B8, lbl_806DB4E8);
     }
     if (jobj->flags & 0x20000) {
-        __assert(lbl_806DB4E0, 0x2B9, lbl_803D0D2C);
+        __assert(lbl_806DB4E0, 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
     if (!(jobj->flags & 0x02000000)) {
