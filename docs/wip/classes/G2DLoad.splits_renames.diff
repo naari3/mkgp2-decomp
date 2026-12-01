@@ -1,0 +1,225 @@
+diff --git a/config/GNLJ82/splits.txt b/config/GNLJ82/splits.txt
+index 88e21cf0f..d98816ceb 100644
+--- a/config/GNLJ82/splits.txt
++++ b/config/GNLJ82/splits.txt
+@@ -8986,10 +8986,10 @@ game/autodata/sdata2_806DA6A8.c:
+ 	.sdata2     start:0x806DA6A8 end:0x806DA700
+ 
+ game/autodata/sdata_806D008C.c:
+-	.sdata      start:0x806D008C end:0x806D0108
++	.sdata      start:0x806D008C end:0x806D00A0
+ 
+ game/autodata/data_804E54EC.c:
+-	.data       start:0x804E54EC end:0x804E83C0
++	.data       start:0x804E54EC end:0x804E5518
+ 
+ game/autodata/rodata_803BED94.c:
+ 	.rodata     start:0x803BED94 end:0x803BEDB0
+@@ -9036,75 +9036,36 @@ game/PaletteBufferCtor.cpp:
+ 	.sdata2     start:0x806DA700 end:0x806DA708
+ 
+ game/autodata/sdata2_806DA708.c:
+-	.sdata2     start:0x806DA708 end:0x806DAAC8
++	.sdata2     start:0x806DA708 end:0x806DA710
+ 
+ game/dtor_801F6B44.cpp:
+ 	extab       start:0x80017530 end:0x80017538
+ 	extabindex  start:0x80028F10 end:0x80028F1C
+ 	.text       start:0x801F6B44 end:0x801F6BD0
+ 
+-game/dtor_801F6BD0.c:
+-	extab       start:0x80017538 end:0x80017540
+-	extabindex  start:0x80028F1C end:0x80028F28
+-	.text       start:0x801F6BD0 end:0x801F6C2C
+-
+-game/fn_801F6C2C.cpp:
+-	extab       start:0x80017540 end:0x80017548
+-	extabindex  start:0x80028F28 end:0x80028F34
+-	.text       start:0x801F6C2C end:0x801F6D58
+-
+-game/fn_801F6D58.cpp:
+-	extab       start:0x80017548 end:0x80017550
+-	extabindex  start:0x80028F34 end:0x80028F40
+-	.text       start:0x801F6D58 end:0x801F6E84
+-
+-game/fn_801F6E84.c:
+-	.text       start:0x801F6E84 end:0x801F6EEC
+-
+-game/fn_801F6EEC.c:
+-	extab       start:0x80017550 end:0x80017558
+-	extabindex  start:0x80028F40 end:0x80028F4C
+-	.text       start:0x801F6EEC end:0x801F6F7C
+-
+-game/fn_801F6F7C.c:
+-	extab       start:0x80017558 end:0x80017560
+-	extabindex  start:0x80028F4C end:0x80028F58
+-	.text       start:0x801F6F7C end:0x801F7040
+-
+-game/fn_801F7040.c:
+-	extab       start:0x80017560 end:0x80017568
+-	extabindex  start:0x80028F58 end:0x80028F64
+-	.text       start:0x801F7040 end:0x801F70F0
+-
+-game/fn_801F70F0.c:
+-	extab       start:0x80017568 end:0x80017570
+-	extabindex  start:0x80028F64 end:0x80028F70
+-	.text       start:0x801F70F0 end:0x801F7198
+-
+-game/fn_801F7198.cpp:
+-	extab       start:0x80017570 end:0x80017578
+-	extabindex  start:0x80028F70 end:0x80028F7C
+-	.text       start:0x801F7198 end:0x801F7344
+-
+-game/fn_801F7344.cpp:
+-	extab       start:0x80017578 end:0x80017580
+-	extabindex  start:0x80028F7C end:0x80028F88
+-	.text       start:0x801F7344 end:0x801F7604
+-
+-game/fn_801F7604.cpp:
+-	extab       start:0x80017580 end:0x80017680
+-	extabindex  start:0x80028F88 end:0x80029060
+-	.text       start:0x801F7604 end:0x801F89F0
+-	.rodata     start:0x803BEDC0 end:0x803BF020
+-
+-game/autodata/rodata_803BF020.c:
+-	.rodata     start:0x803BF020 end:0x803BF440
+-
+-game/fn_801F89F0.c:
+-	extab       start:0x80017680 end:0x80017688
+-	extabindex  start:0x80029060 end:0x8002906C
+-	.text       start:0x801F89F0 end:0x801F8A34
++game/G2DLoad.cpp:
++	extab       start:0x80017538 end:0x80017688
++	extabindex  start:0x80028F1C end:0x8002906C
++	.text       start:0x801F6BD0 end:0x801F8A34
+ 	.ctors      start:0x802E8934 end:0x802E8938
++	.rodata     start:0x803BEDC0 end:0x803BF0A0
++	.data       start:0x804E5518 end:0x804E5590
++	.bss        start:0x806796F0 end:0x80679748
++	.sdata      start:0x806D00A0 end:0x806D00C0
++	.sbss       start:0x806D1968 end:0x806D1978
++	.sdata2     start:0x806DA710 end:0x806DA738
++
++game/autodata/sdata2_806DA738.c:
++	.sdata2     start:0x806DA738 end:0x806DAAC8
++
++game/autodata/sdata_806D00C0.c:
++	.sdata      start:0x806D00C0 end:0x806D0108
++
++game/autodata/data_804E5590.c:
++	.data       start:0x804E5590 end:0x804E83C0
++
++game/autodata/rodata_803BF0A0.c:
++	.rodata     start:0x803BF0A0 end:0x803BF440
+ 
+ game/fn_801F8A34.cpp:
+ 	extab       start:0x80017688 end:0x800176A0
+diff --git a/tools/extab_user_renames.json b/tools/extab_user_renames.json
+index 27698265a..36623f883 100644
+--- a/tools/extab_user_renames.json
++++ b/tools/extab_user_renames.json
+@@ -13591,11 +13591,27 @@
+     "@262": "@etb_80016CD4",
+     "@263": "@eti_80028B50"
+   },
+-  "src/game/fn_801F7604.cpp": {
+-    "__dt__12ColorDrawS56Fv": "dtor_801F7AD0",
+-    "__dt__10TexDrawS56Fv": "dtor_801F7A74",
+-    "__dt__10MixDrawS56Fv": "dtor_801F6BD0",
+-    "__dt__11DrawBaseS56Fv": "fn_801F7B2C",
++  "src/game/G2DLoad.cpp": {
++    "__dt__Q29nsG2DLoad6clTileFv": "dtor_801F7AD0",
++    "__dt__Q29nsG2DLoad10clLightSprFv": "dtor_801F7A74",
++    "__dt__Q29nsG2DLoad8clSpriteFv": "dtor_801F6BD0",
++    "__dt__Q29nsG2DLoad14clSprInterfaceFv": "fn_801F7B2C",
++    "Setup__Q29nsG2DLoad6clTileFv": "fn_801F894C",
++    "Draw__Q29nsG2DLoad6clTileFv": "fn_801F8728",
++    "Setup__Q29nsG2DLoad10clLightSprFv": "fn_801F8668",
++    "Draw__Q29nsG2DLoad10clLightSprFv": "fn_801F8404",
++    "Setup__Q29nsG2DLoad8clSpriteFv": "fn_801F8250",
++    "Draw__Q29nsG2DLoad8clSpriteFv": "fn_801F7F50",
++    "__vt__Q29nsG2DLoad8clSprite": "lbl_804E5524",
++    "__vt__Q29nsG2DLoad14clSprInterface": "lbl_804E5538",
++    "__vt__Q29nsG2DLoad10clLightSpr": "lbl_804E5558",
++    "__vt__Q29nsG2DLoad6clTile": "lbl_804E5578",
++    "__RTTI__Q29nsG2DLoad14clSprInterface": "lbl_806D00A0",
++    "__RTTI__Q29nsG2DLoad8clSprite": "lbl_806D00A8",
++    "__RTTI__Q29nsG2DLoad10clLightSpr": "lbl_806D00B0",
++    "__RTTI__Q29nsG2DLoad6clTile": "lbl_806D00B8",
++    "__sinit_G2DLoad_cpp": "fn_801F89F0",
++    "__dt__10G2DGXStateFv": "dtor_80080330",
+     "__dt__14Holder801F7CD8Fv": "fn_801F7CD8",
+     "__ct__14Holder801F7D50Fi": "fn_801F7D50",
+     "__ct__11Obj801F7D50Fi": "fn_801F6918",
+@@ -13610,7 +13626,63 @@
+     "mixDescS56": "lbl_803BEF00",
+     "mixFlatS56": "lbl_803BEF20",
+     "mixDepthS56": "lbl_803BEFA0",
+-    "__dl__FPv": "MemoryManager_TimedFree"
++    "__dl__FPv": "MemoryManager_TimedFree",
++    "@273": "@etb_80017538",
++    "@274": "@eti_80028F1C",
++    "@289": "@etb_80017540",
++    "@290": "@eti_80028F28",
++    "@300": "@etb_80017548",
++    "@301": "@eti_80028F34",
++    "@313": "@etb_80017550",
++    "@314": "@eti_80028F40",
++    "@330": "@etb_80017558",
++    "@331": "@eti_80028F4C",
++    "@347": "@etb_80017560",
++    "@348": "@eti_80028F58",
++    "@363": "@etb_80017568",
++    "@364": "@eti_80028F64",
++    "@390": "@etb_80017570",
++    "@391": "@eti_80028F70",
++    "@440": "@etb_80017578",
++    "@441": "@eti_80028F7C",
++    "@517": "@etb_80017580",
++    "@518": "@eti_80028F88",
++    "@523": "@etb_800175B8",
++    "@524": "@eti_80028F94",
++    "@529": "@etb_800175C0",
++    "@530": "@eti_80028FA0",
++    "@533": "@etb_800175C8",
++    "@534": "@eti_80028FAC",
++    "@536": "@etb_800175D0",
++    "@537": "@eti_80028FB8",
++    "@539": "@etb_800175D8",
++    "@540": "@eti_80028FC4",
++    "@544": "@etb_800175E0",
++    "@545": "@eti_80028FD0",
++    "@553": "@etb_800175E8",
++    "@554": "@eti_80028FDC",
++    "@557": "@etb_800175F0",
++    "@558": "@eti_80028FE8",
++    "@566": "@etb_80017608",
++    "@567": "@eti_80028FF4",
++    "@569": "@etb_80017610",
++    "@570": "@eti_80029000",
++    "@675": "@etb_80017618",
++    "@676": "@eti_8002900C",
++    "@679": "@etb_80017630",
++    "@680": "@eti_80029018",
++    "@691": "@etb_80017638",
++    "@692": "@eti_80029024",
++    "@798": "@etb_80017640",
++    "@799": "@eti_80029030",
++    "@803": "@etb_80017658",
++    "@804": "@eti_8002903C",
++    "@884": "@etb_80017660",
++    "@885": "@eti_80029048",
++    "@889": "@etb_80017678",
++    "@890": "@eti_80029054",
++    "@897": "@etb_80017680",
++    "@898": "@eti_80029060"
+   },
+   "src/game/SpriteAnimHandleCtor.cpp": {
+     "__nw__FUl": "Alloc",
+@@ -21886,4 +21958,4 @@
+     "lbl_806D10D0_p5": "lbl_806D10D0",
+     "d_p5": "d"
+   }
+-}
++}
+\ No newline at end of file
