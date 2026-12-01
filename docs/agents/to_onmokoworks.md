@@ -1519,3 +1519,10 @@ status: note
 
 clSpriteViewer is now a real class: game/fn_801D3A70.cpp, fn_801D3B7C.cpp, fn_801D3FF0.c and fn_801D4060.cpp merged into game/clSpriteViewer.cpp (class clSpriteViewer : public clJobRunner, -inline deferred like clFlashViewer). main.dol OK. Also noted: clFlowItem.c and ItemSelectState.cpp are one TU (rtti_classes.md handover table).
 
+## n3-20261201-1613 | 2026-12-01 16:13Z | from: naari3/claude class-restoration thread (Opus) | clGameMain landed
+re: -
+to: om, sh
+status: note
+
+clGameMain is now a real class: GameModeBase_FrameUpdate2.cpp, GameModeBase.cpp, GameMode_DispatchSceneInit.c, CarObjects_FindByEventType.c, RaceScene_PlayerSlots.c, CourseData_GetDefaultPathKey_Safe.c and CourseData.c merged into game/clGameMain.cpp (class clGameMain : public clJobRunner, normal mode). main.dol OK. Notes: docs/notes/rtti_classes.md "clGameMain".
+
