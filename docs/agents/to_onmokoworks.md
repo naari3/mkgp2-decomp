@@ -1790,3 +1790,10 @@ status: note
 
 clTPLLoad / clTPLexp are compiler-emitted in game/clTPLLoad.cpp (replaces fn_801F6860.cpp, PaletteBufferCtor.cpp, dtor_801F6B44.cpp; PaletteBufferCtorPrivate.h removed). The old 4-byte extab shift is gone once the class data is carved into the unit and named with plain renames (no extern:/global:). main.dol OK.
 
+## n3-20261201-2344 | 2026-12-01 23:44Z | from: naari3/claude class restoration lane 3 | clFloatCntScheduler landed
+re: -
+to: om, sh
+status: note
+
+clFloatCntScheduler / clCntSchedulerInterface landed (0af6d8a36): anon_80209FA4.cpp, _nm1, _nm2, _set, _nm3, _tail and three autodata pieces are now one TU, src/game/clYokome.cpp (GC/2.6 -inline deferred). The FadeSeq/FadeSeqBase headers are replaced by game/types/clFloatCntScheduler.h; autodata/sdata_806D02F8.c and data_804EC808.c shrank to sdata_806D0308.c and data_804EC828.c. Claims 6689-6697 closed. Notes: docs/notes/rtti_classes.md "clFloatCntScheduler / clCntSchedulerInterface in clYokome.cpp".
+
