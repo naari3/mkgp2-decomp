@@ -348,7 +348,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EDF3C	clCSSceneNextRaceBT	clSceneInterface	clCSSceneNextRaceBT_vtable_804EDF3C	game/anon_802253EC.cpp	fn_80225A98,fn_80225F34,fn_8022546C,fn_802253EC	0
 0x804EDF64	clCSSceneNextRaceGP	clSceneInterface	clCSSceneNextRaceGP_vtable_804EDF64	game/anon_80226670.cpp	fn_802267A0,fn_80226828,fn_80226670,fn_8022664C	0
 0x804EDFC8	clMapEffectParts		sdata_806D0540_data_804EDFC8	game/DNBress_nm3.cpp		0
-0x804EE074	clDNFlash	clMapEffectParts	clDNFlash_vtable_804EE074	game/autodata/data_804EE008.c	fn_802287EC,fn_802286B4,fn_802280F8,fn_8016A26C	0
+0x804EE074	clDNFlash	clMapEffectParts	clDNFlash_vtable_804EE074	game/clDNFlash.cpp	fn_802287EC,fn_802286B4,fn_802280F8,fn_8016A26C	0
 0x804EE09C	clDNLensflare	clMapEffectParts	clDNLensflare_vtable_804EE09C	game/DNLensflare.cpp	fn_802290D8,fn_80229080,fn_80228FB0,fn_8016A26C	0
 0x804EE0C4	clDNStartCamera	clMapEffectParts	clDNStartCamera_vtable_804EE0C4	game/autodata/data_804EE0B8.c	fn_802296C4,fn_80229398,fn_8022929C,fn_8016A26C	0
 0x804EE0EC	clMapEffectParts		sdata_806D0540_data_804EE0EC	game/autodata/data_804EE0EC.c		0

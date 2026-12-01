@@ -550,6 +550,35 @@ three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
   from the compiler either; `extab_renumber.py` mapped the 12 entries.
 - Linked on the first build, main.dol OK, 7601 functions as before.
 
+### clDNFlash and a dynamically initialized const table (GC/2.6, 2026-12-01)
+
+`game/clDNFlash.cpp` replaces `DNFlash.cpp`, `DNFlash_nm1.cpp`,
+`DNFlash_tail.cpp`, `DNFlashInit.c` (the static initializer) and
+`DNFlashBounds.c` (its two helpers), plus `autodata/data_804EE008.c`.
+
+- Shape: `.rodata` has the tables, then the names clDNFlash,
+  clMapEffectParts, then the four literals of the destructor and the
+  constructor: deferred, reverse address order, `-inline deferred,noauto`.
+- The class had a dummy `_key()` AND an `Enable(int)` it never overrides
+  (slot 3 is `clMapEffectParts::Enable`, fn_8016A26C). Removing only
+  `_key` made `Enable` the key function and still no table was emitted;
+  both had to go. Units that use clMapEffectParts need
+  `"Enable__16clMapEffectPartsFi": "fn_8016A26C"` in their renames.
+- **A static initializer with weak helpers after it is a dynamically
+  initialized table.** `fn_80228D64` (in `.ctors`) stored only x and z of
+  two `Vec3f[4]` in `.data`, through `fn_80228F98` (min) and `fn_80228F80`
+  (max) that sit after it. The original is
+  `const Vec3f lo[4] = { { Min(a.x, b.x), 0.0f, Min(a.z, b.z) }, ... }`
+  with a non-inline template `Min` / `Max`: MWCC keeps the constant parts
+  in `.data` and stores only the dynamic ones in `__sinit_<file>_cpp`.
+- The table must be `const`. Non-const, `Check` reorders a byte store
+  (`inside = 0`) after the table loads because they may alias; that was the
+  only byte difference of the first link.
+- Template instances are emitted after the deferred functions in REVERSE
+  order of first use: `Min<int>` (used by `Spawn`) before the initializer,
+  `Max<float>` before `Min<float>` although the initializer calls `Min`
+  first. No explicit specialization was needed.
+
 ### Handover, 2026-12-01 10:10Z (149 hand-written vtables left)
 
 State: `python3 -I tools/restoration.py` says 267 of 416 vtables come from the
@@ -594,9 +623,11 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clCSSceneAttract + 12 clCSParts* | `Scene_8014E0C4.cpp` | One unit, about 6000 lines of C-style views. Biggest single gain; do it part by part with the clCSSceneGetTitle section as the model. |
 
-Not looked at yet, probably small (clMrrDisp2 done since, section above):
-clIntCounter (`fn_801F0CBC.cpp`), clDNFlash (`DNFlash.cpp`,
-`DNFlash_tail.cpp`; table 0x804EE074), clDNStartCamera, clSea, clFlowCardCheck
+Not looked at yet, probably small (clMrrDisp2 and clDNFlash done since,
+sections above): clIntCounter (`fn_801F0CBC.cpp`; it is `FlowFaderI` of
+`game/FlowScene.h` and clCounterInterface is `FlowFader`: keyless header
+classes used by many units, so removing their dummy keys changes every
+user's object; not a one-unit job), clDNStartCamera, clSea, clFlowCardCheck
 (`FlowCardCheck*.cpp`; table 0x804EE3C0), clMiyoshi (`clMiyoshiCardCreate.c`),
 clTestMode (`CardCreate_Page.cpp`), clGameBattle / clGameWorld
 (`VSMode_FrameUpdate.c`), the clCSPartsTest family, the coin-mileage family

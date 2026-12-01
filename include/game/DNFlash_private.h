@@ -2,14 +2,15 @@
 #define DNFLASH_PRIVATE_H
 #include "game/types/size_t.h"
 /*
- * 0x802280F8..0x80228D64: clDNFlash (Dino Dino Jungle camera flashes).
+ * 0x802280F8..0x80228FB0: clDNFlash (Dino Dino Jungle camera flashes),
+ * src/game/clDNFlash.cpp.
  * Flash points are read from DNA_cameraF_trans.dat into a 3x3 grid of
  * areas; while the player is near, flashes pop at random points of the
  * player's row and column, and a burst plays when the player drives through
  * one of four trigger boxes in the right direction. The TU owns .rodata
- * 0x803D0390..0x803D08A8, addressed off one hoisted base. The static
- * initializer (fn_80228D64, fills the trigger box bounds) and its min/max
- * helpers stay in asm.
+ * 0x803D0390..0x803D08A8, addressed off one hoisted base. The trigger box
+ * bounds are dynamically initialized (fn_80228D64 is the static
+ * initializer, Max<float> / Min<float> follow it).
  */
 
 void *operator new(size_t size);
@@ -59,7 +60,8 @@ struct TriggerBox {
 
 #include "game/types/clMapEffectParts.h"
 
-struct clDNFlash : clMapEffectParts {
+class clDNFlash : public clMapEffectParts {
+public:
     clNormal3D *fx;
     int timer;
     unsigned char inside;
@@ -69,9 +71,7 @@ struct clDNFlash : clMapEffectParts {
     FlashPart parts[20];
     FlashPart *free[2];
 
-    virtual void _key();
     clDNFlash();
-    virtual void Enable(int on);
     virtual ~clDNFlash();
     virtual void Update();
     virtual void Draw();
@@ -113,12 +113,6 @@ extern const float DNFlash_tail_rodata_803D0798[3];
 extern const float lbl_803D07A4[3];
 extern const float lbl_803D07B0[3];
 extern const TriggerBox DNFlash_tail_rodata_803D07BC[4];
-extern const char lbl_803D081C[0xA];
-extern const char lbl_803D0828[0x11];
-extern const char lbl_803D083C[0x1E];
-extern const char lbl_803D085C[0x1E];
-extern const char lbl_803D087C[0x10];
-extern const char lbl_803D088C[0x16];
 
 
 template <class T> T Min(const T &a, const T &b) {
