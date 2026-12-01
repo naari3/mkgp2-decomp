@@ -16,7 +16,7 @@ typedef struct {
 
 /* This TU owns its rodata (0x803682B0..0x80369238). Code reaches it through
  * the section anchor, which is what schedules the pool address early in the
- * ResultPartY ctor. */
+ * clStaffrollTask ctor. */
 extern "C" {
 extern const char lbl_806D8798[];
 extern const char lbl_806D879C[];
@@ -112,10 +112,10 @@ extern const char lbl_80368C60[];
 extern const char lbl_80368C74[];
 extern const int Scene_8015BF18_rodata_80368C84[6];
 extern const char lbl_80368C9C[];
-extern const char lbl_80368CAC[0x14];
-extern const char lbl_80368CC0[0xC];
-extern const char lbl_80368CCC[0x14];
-extern const char lbl_80368CE0[0x10];
+extern const char lbl_80368CAC[];
+extern const char lbl_80368CC0[];
+extern const char lbl_80368CCC[];
+extern const char lbl_80368CE0[];
 extern const char lbl_80368CF0[];
 extern const char lbl_80368D28[];
 extern const char lbl_80368D38[];
@@ -165,15 +165,7 @@ extern void *Alloc(unsigned long size);
 extern void HSD_StateInvalidate(int state);
 }
 
-struct SceneBase {
-    SceneBase() { done = 0; }
-    virtual ~SceneBase() {}
-    virtual void Destroy() = 0;
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    unsigned char done;
-    unsigned char pad5[3]; /* tail padding, named so a derived class cannot use it */
-};
+#include "game/types/clSceneInterface.h"
 
 
 
@@ -189,18 +181,19 @@ extern void fn_8014017C(void *p);
 extern void fn_8011F994(int i);
 }
 
-struct ResultSceneX : SceneBase {
-    ResultSceneX(int c) {
+struct clCSSceneEnding : clSceneInterface {
+    struct clTaskInterface;
+    clCSSceneEnding(int c) {
         cup = c;
         xc = 0;
         obj = 0;
         g_cupId = 0;
         if (cup < 0 || cup > 5) {
-            DebugPrintf(lbl_80368CF0);
+            DebugPrintf("ERROR:csSceneEndeing  EndeingID is outside the range!!\n");
             cup = 0;
         }
     }
-    virtual ~ResultSceneX();
+    virtual ~clCSSceneEnding();
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
@@ -265,15 +258,18 @@ extern void fn_80140810(void *p, int flag);
 extern void fn_80121210(void);
 }
 
-struct ResultPart {
-    virtual ~ResultPart() {}
-    virtual void v0C() {}
-    virtual void v10() {}
-    virtual int v14() { return 1; }
+struct clCSSceneEnding::clTaskInterface {
+    virtual ~clTaskInterface();
+    virtual void v0C();
+    virtual void v10();
+    virtual int v14();
 };
 
-struct ResultPartB : ResultPart {
-    virtual ~ResultPartB();
+struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
+    virtual ~clAccoladeTask();
+    virtual void v0C();
+    virtual void v10();
+    virtual int v14();
     char pad4[0x1c - 4];
     void *p1c;
     ResultInner *inner;
@@ -288,8 +284,11 @@ extern "C" void fn_80192348(int id);
 
 
 
-struct ResultPartC : ResultPart {
-    virtual ~ResultPartC();
+struct clMessageTask : clCSSceneEnding::clTaskInterface {
+    virtual ~clMessageTask();
+    virtual void v0C();
+    virtual void v10();
+    virtual int v14();
     int idx;
     char pad8[0x6c - 8];
     SpriteHolder spr;
@@ -351,20 +350,23 @@ struct ResCtrlR {
     char pad44[0x58 - 0x44];
 };
 
-struct ResultPartY : ResultPart {
-    ResultPartY(int idx);
-    virtual ~ResultPartY();
+struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
+    clStaffrollTask(int idx);
+    virtual ~clStaffrollTask();
+    virtual void v0C();
+    virtual void v10();
+    virtual int v14();
     int mode;
     int half;
     int idx;
-    float x10;
-    unsigned char x14;
+    float timer;
+    unsigned char started;
     char pad15[3];
     int x18;
-    float x1c;
+    float wait;
     int x20;
     float x24;
-    float x28;
+    float fade;
     ResultKarts *karts;
     char *buf;
     ResultPair *pair;
@@ -534,7 +536,7 @@ extern const float lbl_806D8790;
 void fn_8015E608(ResultPartE608 *o) ;
 }
 
-struct ResultSceneA : SceneBase {
+struct ResultSceneA : clSceneInterface {
     ResultSceneA() {
         started = 0;
         sub = new ResultSub(0, 0);
@@ -603,9 +605,9 @@ int fn_801618CC(Obj80161888 *o, int v, bool unused);
 
 void fn_80161888(Obj80161888 *o);
 
-SceneBase *fn_80160238(void) ;
+clSceneInterface *fn_80160238(void) ;
 
-SceneBase *fn_8015CB5C(int cup) ;
+clSceneInterface *fn_8015CB5C(int cup) ;
 
 typedef struct {
     char pad0[0x10];
@@ -1220,8 +1222,8 @@ struct ResultKartSet {
     ResultKartSet() {
         int i;
         ResultVec v;
-        cam = (VObj *)new ResultCam(lbl_80368CC0);
-        model = new ResultModel(lbl_80368CC0, 0);
+        cam = (VObj *)new ResultCam("cone.dat");
+        model = new ResultModel("cone.dat", 0);
         on = 0;
         on2 = 0;
         v.x = lbl_806D8678;
@@ -1283,8 +1285,8 @@ struct ResultFlakes : RYPair {
         stopped = 0;
         timer = 0;
         interval = 0x78;
-        a = (VObj *)new ResultFlake(lbl_80368CCC, 1);
-        b = (VObj *)new ResultFlake(lbl_80368CE0, 1);
+        a = (VObj *)new ResultFlake("it_l_00_star.dat", 1);
+        b = (VObj *)new ResultFlake("k_kira13.dat", 1);
         fn_8013D738(a, lbl_806D8678, lbl_806D8674);
         { const ResultVec *v = (const ResultVec *)lbl_803686EC; fn_8013D634(a, lbl_803686EC[0], v->y, v->z); }
         fn_8013D608(a, lbl_806D86B4, lbl_806D86B4, lbl_806D86B4);

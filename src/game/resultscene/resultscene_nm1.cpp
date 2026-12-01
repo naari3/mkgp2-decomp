@@ -1,5 +1,6 @@
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/resultscene_shared.h"
+#include "src/game/resultscene/resultscene_gettitle_rodata.inc"
 
 extern "C" {
 void fn_8015F0FC(ResultScreen *s) {
@@ -271,7 +272,7 @@ ResultSceneA::~ResultSceneA() {
 void ResultSceneA::Destroy() { delete this; }
 
 extern "C" {
-SceneBase *fn_80160238(void) {
+clSceneInterface *fn_80160238(void) {
     return new ResultSceneA;
 }
 }

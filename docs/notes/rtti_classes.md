@@ -413,3 +413,21 @@ r9_c5 metadata observation (existing r7_c24 mechanism, not a new compiler rule):
 Source: Codex worker r9_c5_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
 r9_c5 RTTI inventory correction: 8048E3B4 is NOT a second clCGameCoinBase vtable. Its words are {806CF5B4,0,0}; the real clCGameKPCoin RTTI record at 806CF5BC is {80356FE0,8048E3B4}, so it is that derived class's base list. symbols.txt gives the latter record size 0xC (8-byte record plus four alignment bytes); tools/rtti_classes.py collect() only accepts z==8, misses clCGameKPCoin and consequently mislabels its base list as a zero-slot CoinBase table. Actual KPCoin vtable is 8048E3C0. No tool, symbol-size or unassigned KPCoin range was edited. This removes the packet's supposed second-CoinBase-table/asm dependency; the sole actual CoinBase table 8048E34C is now compiler emitted.
+
+### clCSSceneEnding and the ending tasks (GC/2.6)
+
+The ending scene owns the read-only pool at 0x803682B0..0x80368D80.
+With deferred inline generation, reverse-address definitions put the 23
+functions in link order. The class names for clCSSceneEnding and
+clSceneInterface come first in the RTTI portion of the pool. The three
+resource names in the staff-roll constructor and the factory's diagnostic
+follow them. The final four names belong to the task classes, including
+the nested clCSSceneEnding::clTaskInterface.
+
+The compiler emits the four base lists and five vtables at
+0x804909C8..0x80490A70 and six RTTI records at 0x806CF8D8..0x806CF908.
+The next read-only data starts with the popup animation table, referenced
+directly by resultscene_nm1. Defining this table before its users keeps it
+in .rodata at 0x80368D80. A definition after its users puts it in .data.
+The ending object's exception table at 0x8000F644 needs four-byte
+alignment. The existing EXTAB_ALIGN4_TUS rule restores its linked address.

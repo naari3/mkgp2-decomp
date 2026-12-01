@@ -6235,11 +6235,8 @@ game/Scene_8015B70C.cpp:
 	.data       start:0x80490058 end:0x80490080
 	.sdata      start:0x806CF8C8 end:0x806CF8D8
 
-game/autodata/sdata_806CF8D8.c:
-	.sdata      start:0x806CF8D8 end:0x806CF948
-
 game/autodata/data_80490080.c:
-	.data       start:0x80490080 end:0x80490AA8
+	.data       start:0x80490080 end:0x804909C8
 
 game/Scene_8015BED4.cpp:
 	extab       start:0x8000F2F0 end:0x8000F2F8
@@ -6255,7 +6252,15 @@ game/resultscene/resultscene.cpp:
 	extab       start:0x8000F45C end:0x8000F67C
 	extabindex  start:0x80025A0C end:0x80025AD8
 	.text       start:0x8015C41C end:0x8015E928
-	.rodata     start:0x803682B0 end:0x80369238
+	.rodata     start:0x803682B0 end:0x80368D80
+	.data       start:0x804909C8 end:0x80490A70
+	.sdata      start:0x806CF8D8 end:0x806CF908
+
+game/autodata/sdata_806CF908.c:
+	.sdata      start:0x806CF908 end:0x806CF948
+
+game/autodata/data_80490A70.c:
+	.data       start:0x80490A70 end:0x80490AA8
 
 game/resultscene/resultscene_init.cpp:
 	extab       start:0x8000F67C end:0x8000F684
@@ -6267,6 +6272,7 @@ game/resultscene/resultscene_nm1.cpp:
 	extab       start:0x8000F684 end:0x8000F9D8
 	extabindex  start:0x80025AE4 end:0x80025C10
 	.text       start:0x8015F0FC end:0x8016219C
+	.rodata     start:0x80368D80 end:0x80369238
 	.data       start:0x80490AA8 end:0x80490ACC
 
 game/autodata/data_80490ACC.c:
