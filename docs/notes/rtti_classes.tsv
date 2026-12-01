@@ -100,7 +100,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8048E1B0	clAreaData		Zone_vtable_8048E1B0	game/ZoneList.c	dtor_80123870,fn_801234F0	0
 0x8048E1CC	clAttract	clJobRunner	TaskMode_vtable_8048E1CC	game/ZoneList_Attract.cpp	fn_80123F6C,fn_80123F34,fn_80123FDC	0
 0x8048E220	clCGameDemoDK	clJobRunner,clCGameDemo	ShellDemoScene_vtable_8048E220	game/ChallengeDemoShell.cpp	fn_801250E8,fn_80124F2C,fn_80125558	0
-0x8048E258	clCGameDemoKP	clJobRunner,clCGameDemo	ChallengeDemoBlock_vtable_8048E258	game/autodata/data_8048E234.c	fn_80125B04,fn_80125948,fn_80126728	0
+0x8048E258	clCGameDemoKP	clJobRunner,clCGameDemo	ChallengeDemoBlock_vtable_8048E258	game/clCGameDemoKP.cpp	fn_80125B04,fn_80125948,fn_80126728	0
 0x8048E290	clCGameDemoMR	clJobRunner,clCGameDemo	MapDemoScene_vtable_8048E290	game/ChallengeDemoObj.cpp	fn_80126E6C,fn_80126CC4,fn_801271A0	0
 0x8048E2C8	clCGameDemoPC	clJobRunner,clCGameDemo	RoboDemoScene_vtable_8048E2C8	game/ChallengeDemoTornado.cpp	fn_8012772C,fn_80127584,fn_80127AB8	0
 0x8048E300	clCGameDemoRB	clJobRunner,clCGameDemo	UraDemoScene_vtable_8048E300	game/ChallengeDemoUra.cpp	fn_80128074,fn_80127ECC,fn_801283C0	0

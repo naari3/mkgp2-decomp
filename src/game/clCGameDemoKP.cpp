@@ -1,5 +1,17 @@
-#pragma cplusplus on
+/*
+ * 0x80125948..0x80126CC4: clCGameDemoKP, the Koopa challenge demo. A real
+ * class like clCGameDemoRB (ChallengeDemoUra.cpp): the unit emits its base
+ * lists, vtable, RTTI and names. -inline deferred, so the members are in
+ * reverse address order.
+ */
+/* The scene classes under their real names; the inline clACamera dtor makes
+ * the unit emit (and the linker fold) clACamera's table, leaving its names at
+ * the end of the pool as in the target. */
+#define DemoSceneBase clCamera
+#define DemoScene clACamera
+#define DEMO_SCENE_INLINE_DTOR
 #include "game/ChallengeDemoPrivate.h"
+#include "game/types/clCGameDemo.h"
 /* .rodata 0x80355A58..0x80356070: this TU's pool. The constructor reaches
  * its string literals through the hoisted section base like the target. */
 extern "C" {
@@ -50,22 +62,25 @@ const unsigned int lbl_80355A58[0xFF] = {
     0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000,
     0x42A6AAAB, 0x459C4000, 0x42A6AAAB,
 };
-extern const char lbl_80355E54[], lbl_80355E6C[], lbl_80355E8C[];
-extern const char lbl_80355E9C[], lbl_80355EA8[], lbl_80355EB4[];
-const char lbl_80355E54[] = "challenge_demo_KP.dat";
-const char lbl_80355E6C[] = "KP_callenge_player_set_joint";
-const char lbl_80355E8C[] = "clCGameDemoKP";
-const char lbl_80355E9C[] = "clJobRunner";
-const char lbl_80355EA8[] = "clCGameDemo";
-const char lbl_80355EB4[] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
 }
+/* The model file and the camera path joint. */
+char *lbl_806CF4B8 = "challenge_demo_KP.dat";
+char *lbl_806CF4BC = "KP_callenge_player_set_joint";
+extern "C" {
+float lbl_806CF4C0 = 1.0f;
+extern void fn_8016EACC(void *);
+extern void fn_801825C8();
+extern void fn_801825FC();
+}
+
 /* Particle/VFX holder (0x898 bytes, ctor fn_8016F010). */
 struct DemoVfx {
     unsigned char opaque[0x898];
     DemoVfx();
+    ~DemoVfx();
 };
 
-struct ChallengeDemoBlock : DemoBase {
+struct clCGameDemoKP : clCGameDemo {
     unsigned char first;
     float time;
     DemoScene *scene;
@@ -83,10 +98,10 @@ struct ChallengeDemoBlock : DemoBase {
     HSD_JObj *bones[5];
     float boneFrame;
     float boneSpeed;
-    ChallengeDemoBlock();
-    virtual void _keyK();
+    clCGameDemoKP();
     virtual int Update();
-    virtual ~ChallengeDemoBlock();
+    virtual void Draw();
+    virtual ~clCGameDemoKP();
 };
 
 
@@ -154,7 +169,7 @@ static inline void DemoJObjSetRotationY(HSD_JObj *jobj, float y) {
         __assert(lbl_806D6F24, 0x2B8, lbl_806D6F2C);
     }
     if (jobj->flags & 0x20000) {
-        __assert(lbl_806D6F24, 0x2B9, (char *)lbl_80355EB4);
+        __assert(lbl_806D6F24, 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     ((DemoJObjXform *)jobj)->rotY = y;
     if (!(jobj->flags & 0x2000000)) {
@@ -204,51 +219,100 @@ static inline void DemoJObjSetTranslate(HSD_JObj *jobj, const Vec *t) {
     }
 }
 
-#pragma cplusplus reset
-#include "game/types/c_region.h"
-C_REGION_BEGIN
-
-/* callees used by the plain C views below */
-extern void fn_8016EACC(void *);
-extern void MemoryManager_TimedFree(void *);
-extern void dtor_8002CDF4(void *, int);
-extern void fn_8016EFA8(void *, int);
-extern unsigned int lbl_80419F0C[];
-extern unsigned int ChallengeDemoBlock_vtable_8048E258[];
-extern void fn_801825C8();
-extern void fn_801825FC();
-
-C_REGION_END
-#pragma cplusplus on
-extern "C" void fn_80125948(DemoMode *self)
-{
-    if (self->camera->Ready() == 1) {
-        clDrawMan_Buckets_Reset(GetDrawMan());
-        TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(self->camera);
-        fn_8016B0C4();
-        Object_RenderJObjTree(self->world, 7);
-        Object_RenderJObjTree(self->extra, 7);
-        KartDriver_RenderTimed(self->driver, 0, 1);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        Object_RenderJObjTree(self->effect, 7);
-        fn_8016EACC(self->vfx);
-        clDrawMan_EndFrame_NoOp(GetDrawMan());
-        clDrawMan_Buckets_Dispatch(GetDrawMan());
-        unsigned char alpha = 0;
-        float frame = self->frame;
-        if (frame < 30.0f) alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));
-        if (frame > 350.0f) alpha = (255.0f - 255.0f * DemoClamp((380.0f - frame) / 30.0f, 0.0f, 1.0f));
-        if ((unsigned char)alpha) fn_80181790(self->camera, 0, 1.0f, 0, 0, alpha, 0);
-        self->camera->Render();
-        HSD_StateInvalidate(0x7f);
+clCGameDemoKP::clCGameDemoKP() {
+    first = 1;
+    time = 0.0f;
+    scene = 0;
+    drawHandle = -1;
+    normal = 0;
+    extra = 0;
+    joint = 0;
+    effect = 0;
+    effectJoints[0] = 0;
+    effectJoints[1] = 0;
+    effectJoints[2] = 0;
+    effectJoints[3] = 0;
+    effectJoints[4] = 0;
+    driver = 0;
+    tornado = 0;
+    anchor = 0;
+    PSMTXIdentity(matrix);
+    vfx = 0;
+    bones[0] = 0;
+    bones[1] = 0;
+    bones[2] = 0;
+    bones[3] = 0;
+    bones[4] = 0;
+    boneFrame = 0.0f;
+    boneSpeed = 0.0f;
+    SetResourceLoadingFlag(0);
+    DrawManager_GetOrCreate();
+    DMAChannelManager_Init();
+    SoundChannels_ClearAll();
+    ItemObjectManager_Init();
+    CourseObjectManager_Init();
+    scene = new DemoScene(lbl_806CF4B8, -1.0f, 0.0f);
+    scene->Start(0.0f, 1.0f);
+    normal = new DemoNormal(lbl_806CF4B8, 0);
+    clNormal3D_SetScale(normal, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    ProcessSystemTick(0);
+    driver = new DemoDriver(g_characterId, matrix);
+    tornado = new DemoTornado(0, driver, g_characterId, 0, 0.0f, 0.0f, 0.0f);
+    anchor = ResolveJointByName(normal, lbl_806CF4BC);
+    if (g_characterId == 4) {
+        extra = new DemoNormal("boss_meka_koopa.dat", 0);
+        joint = ResolveJointByName(extra, "challenge_meka_koopa_effect_set_joint");
+    } else {
+        extra = new DemoNormal("boss_koopa.dat", 0);
+        joint = ResolveJointByName(extra, "challenge_koopa_effect_set_joint");
     }
+    clNormal3D_SetScale(extra, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    ProcessSystemTick(0);
+    fn_801825FC();
+    effect = new DemoNormal("ef_cm5_02_opening.dat", 0);
+    fn_801825C8();
+    clNormal3D_SetScale(effect, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    effectJoints[0] = ResolveJointByName(effect, "_circle_wind2_joint");
+    effectJoints[1] = ResolveJointByName(effect, "_circle_wind4_joint");
+    effectJoints[2] = ResolveJointByName(effect, "_wind_sphere_joint");
+    effectJoints[3] = ResolveJointByName(effect, "_b_wind_joint");
+    effectJoints[4] = ResolveJointByName(effect, "_g_wind_joint");
+    bones[0] = ResolveJointByName(normal, "KP_callenge_zyougan01_joint");
+    bones[1] = ResolveJointByName(normal, "KP_callenge_zyougan02_joint");
+    bones[2] = ResolveJointByName(normal, "KP_callenge_zyougan03_joint");
+    bones[3] = ResolveJointByName(normal, "KP_callenge_kp01_skydome_joint");
+    bones[4] = ResolveJointByName(normal, "KP_callenge_kp03_skycloud_joint");
+    g_raceCamera = 0;
+    g_lakituStartAnimDone = 0;
+    SetCourseScene3D(scene);
+    drawHandle = SceneDrawList_RegisterArchive(normal->archive, 4);
+    vfx = new DemoVfx;
+    SetResourceLoadingFlag(1);
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
-int ChallengeDemoBlock::Update() {
+clCGameDemoKP::~clCGameDemoKP() {
+    SetActiveCamera(0, 0);
+    if (drawHandle >= 0) TransparentDraw_RemoveByOwner(drawHandle);
+    SetPlayerCarObject(0);
+    SetCourseScene3D(0);
+    delete scene;
+    Object_DtorWithGXSync(normal, 1);
+    Object_DtorWithGXSync(extra, 1);
+    Object_DtorWithGXSync(effect, 1);
+    VisualEffectHolder_Dtor(tornado, 1);
+    KartDriver_Dtor(driver, 1);
+    delete vfx;
+    ItemObjectManager_Reset();
+    VfxSlotMgr_Shutdown();
+    ClRomTable_PurgeAll();
+    SceneDrawList_Reset();
+    delete lbl_806D10AC;
+    lbl_806D10AC = 0;
+    SetResourceLoadingFlag(0);
+    clRom_PurgeAll();
+}
+
+int clCGameDemoKP::Update() {
     if (first) {
         first = 0;
     } else {
@@ -379,125 +443,29 @@ int ChallengeDemoBlock::Update() {
     }
     return -2;
 }
-#pragma cplusplus reset
 
-
-#pragma cplusplus on
-extern "C" DemoMode *fn_80126728(DemoMode *self, short free_flag)
+void clCGameDemoKP::Draw()
 {
-    if (self) {
-        self->vtable = ChallengeDemoBlock_vtable_8048E258;
-        SetActiveCamera(0, 0);
-        if (self->owner >= 0) TransparentDraw_RemoveByOwner(self->owner);
-        SetPlayerCarObject(0);
-        SetCourseScene3D(0);
-        if (self->camera) ((DemoDeleteView *)self->camera)->Destroy(1);
-        Object_DtorWithGXSync(self->world, 1);
-        Object_DtorWithGXSync(self->extra, 1);
-        Object_DtorWithGXSync(self->effect, 1);
-        VisualEffectHolder_Dtor(self->tornado, 1);
-        KartDriver_Dtor(self->driver, 1);
-        fn_8016EFA8(self->vfx, 1);
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        ClRomTable_PurgeAll();
-        SceneDrawList_Reset();
-        if (lbl_806D10AC) ((DemoDeleteView *)lbl_806D10AC)->Destroy(1);
-        lbl_806D10AC = 0;
-        SetResourceLoadingFlag(0);
-        clRom_PurgeAll();
-        if (self) {
-            self->vtable = lbl_80419F0C;
-            dtor_8002CDF4(self, 0);
-        }
-        if (free_flag > 0) MemoryManager_TimedFree(self);
+    if (scene->Ready() == 1) {
+        clDrawMan_Buckets_Reset(GetDrawMan());
+        TransparentDraw_SortAndDispatch();
+        CObj_DebugVizPathFlush(scene);
+        fn_8016B0C4();
+        Object_RenderJObjTree(normal, 7);
+        Object_RenderJObjTree(extra, 7);
+        KartDriver_RenderTimed(driver, 0, 1);
+        ItemObjectManager_Render();
+        DrawEffect_TickAndCull();
+        Object_RenderJObjTree(effect, 7);
+        fn_8016EACC(vfx);
+        clDrawMan_EndFrame_NoOp(GetDrawMan());
+        clDrawMan_Buckets_Dispatch(GetDrawMan());
+        unsigned char alpha = 0;
+        float frame = time;
+        if (frame < 30.0f) alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));
+        if (frame > 350.0f) alpha = (255.0f - 255.0f * DemoClamp((380.0f - frame) / 30.0f, 0.0f, 1.0f));
+        if ((unsigned char)alpha) fn_80181790(scene, 0, 1.0f, 0, 0, alpha, 0);
+        scene->Render();
+        HSD_StateInvalidate(0x7f);
     }
-    return self;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma readonly_strings on
-extern "C" {
-extern const char *lbl_806CF4B8;
-extern const char *lbl_806CF4BC;
-}
-
-ChallengeDemoBlock::ChallengeDemoBlock() {
-    first = 1;
-    time = 0.0f;
-    scene = 0;
-    drawHandle = -1;
-    normal = 0;
-    extra = 0;
-    joint = 0;
-    effect = 0;
-    effectJoints[0] = 0;
-    effectJoints[1] = 0;
-    effectJoints[2] = 0;
-    effectJoints[3] = 0;
-    effectJoints[4] = 0;
-    driver = 0;
-    tornado = 0;
-    anchor = 0;
-    PSMTXIdentity(matrix);
-    vfx = 0;
-    bones[0] = 0;
-    bones[1] = 0;
-    bones[2] = 0;
-    bones[3] = 0;
-    bones[4] = 0;
-    boneFrame = 0.0f;
-    boneSpeed = 0.0f;
-    SetResourceLoadingFlag(0);
-    DrawManager_GetOrCreate();
-    DMAChannelManager_Init();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
-    scene = new DemoScene(lbl_806CF4B8, -1.0f, 0.0f);
-    scene->Start(0.0f, 1.0f);
-    normal = new DemoNormal(lbl_806CF4B8, 0);
-    clNormal3D_SetScale(normal, 0, 0.0f, 1.0f, 0.0f, 0.0f);
-    ProcessSystemTick(0);
-    driver = new DemoDriver(g_characterId, matrix);
-    tornado = new DemoTornado(0, driver, g_characterId, 0, 0.0f, 0.0f, 0.0f);
-    anchor = ResolveJointByName(normal, lbl_806CF4BC);
-    if (g_characterId == 4) {
-        extra = new DemoNormal("boss_meka_koopa.dat", 0);
-        joint = ResolveJointByName(extra, "challenge_meka_koopa_effect_set_joint");
-    } else {
-        extra = new DemoNormal("boss_koopa.dat", 0);
-        joint = ResolveJointByName(extra, "challenge_koopa_effect_set_joint");
-    }
-    clNormal3D_SetScale(extra, 0, 0.0f, 1.0f, 0.0f, 0.0f);
-    ProcessSystemTick(0);
-    fn_801825FC();
-    effect = new DemoNormal("ef_cm5_02_opening.dat", 0);
-    fn_801825C8();
-    clNormal3D_SetScale(effect, 0, 0.0f, 1.0f, 0.0f, 0.0f);
-    effectJoints[0] = ResolveJointByName(effect, "_circle_wind2_joint");
-    effectJoints[1] = ResolveJointByName(effect, "_circle_wind4_joint");
-    effectJoints[2] = ResolveJointByName(effect, "_wind_sphere_joint");
-    effectJoints[3] = ResolveJointByName(effect, "_b_wind_joint");
-    effectJoints[4] = ResolveJointByName(effect, "_g_wind_joint");
-    bones[0] = ResolveJointByName(normal, "KP_callenge_zyougan01_joint");
-    bones[1] = ResolveJointByName(normal, "KP_callenge_zyougan02_joint");
-    bones[2] = ResolveJointByName(normal, "KP_callenge_zyougan03_joint");
-    bones[3] = ResolveJointByName(normal, "KP_callenge_kp01_skydome_joint");
-    bones[4] = ResolveJointByName(normal, "KP_callenge_kp03_skycloud_joint");
-    g_raceCamera = 0;
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    drawHandle = SceneDrawList_RegisterArchive(normal->archive, 4);
-    vfx = new DemoVfx;
-    SetResourceLoadingFlag(1);
-}
-extern "C" {
-/* camera class names that follow the literals in the pool (unreferenced) */
-extern const char lbl_80356054[], lbl_80356060[];
-const char lbl_80356054[] = "clACamera";
-const char lbl_80356060[] = "clCamera";
-}
-#pragma readonly_strings reset
-#pragma cplusplus reset

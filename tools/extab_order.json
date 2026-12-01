@@ -1564,7 +1564,7 @@
   "src/game/SuikaBallObj_UpdatePhysics.c": [
     "SuikaBallObj_UpdatePhysics"
   ],
-  "src/game/fn_80125948.c": [
+  "src/game/clCGameDemoKP.cpp": [
     "fn_80125948",
     "fn_80125B04",
     "fn_80126728",

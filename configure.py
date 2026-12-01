@@ -2049,7 +2049,7 @@ config.libs = [
             Object(Matching, "game/fn_80117E08.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/fn_801193F4.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/SuikaBallObj_UpdatePhysics.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/fn_80125948.c", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/clCGameDemoKP.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
         ],
     },
     {

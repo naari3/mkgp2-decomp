@@ -1417,6 +1417,24 @@ About 30 minutes, 4 compiles.
   the code addresses every string from the section start, so the object
   stays as a defined zero array.
 
+### clCGameDemoKP (GC/1.3.2, 2026-12-01)
+
+`src/game/clCGameDemoKP.cpp` (was `fn_80125948.c`, `ChallengeDemoBlock :
+DemoBase` with a dummy slot). Recipe of clCGameDemoRB: `clCGameDemo` from
+`game/types/clCGameDemo.h`, flags `-RTTI on -inline deferred,noauto -rostr`,
+members in reverse address order. The unit owns `.data` 8048E238..8048E270 and
+`.sdata` 806CF4B8..806CF4E0 (`data_8048E234.c` removed, the last two words of
+`.sdata` are ChallengeDemoObj's and stay in `sdata_806CF4E0.c`).
+
+The pool ends with `"clACamera"`, `"clCamera"` after the ctor's literals,
+referenced by nothing. They are the names of a weak `clACamera` table: the
+unit sees the scene class under its real name with an inline dtor
+(`#define DemoScene clACamera`, `DEMO_SCENE_INLINE_DTOR` in
+`game/DemoKartScene.h`), so it emits a weak table, dtor and RTTI for it. The
+linker keeps the copy of `clCGameDemoWC/Dtor.cpp` and drops this one with its
+records, and only the pooled names stay, as in the target. The same trick
+should explain other unreferenced class names at the end of a pool.
+
 ### clCGameDemoYI (GC/2.6, 2026-12-01)
 
 `src/game/anon_80210078.cpp` (was `CoinDemoScene : DemoBase` with a dummy

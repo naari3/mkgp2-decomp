@@ -86,7 +86,11 @@ struct DemoScene : DemoSceneBase {
         speed = s;
         frame = f;
     }
+#ifdef DEMO_SCENE_INLINE_DTOR
+    virtual ~DemoScene() {}
+#else
     virtual ~DemoScene();
+#endif
     void Start(float f, float s) {
         if (camera) {
             active = 1;

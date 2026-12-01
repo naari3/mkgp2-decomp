@@ -5685,17 +5685,16 @@ game/ChallengeDemoShell.cpp:
 	.data       start:0x8048E200 end:0x8048E234
 	.sdata      start:0x806CF4A0 end:0x806CF4B8
 
-game/autodata/sdata_806CF4B8.c:
-	.sdata      start:0x806CF4B8 end:0x806CF4E8
-
-game/autodata/data_8048E234.c:
-	.data       start:0x8048E234 end:0x8048E270
-
-game/fn_80125948.c:
+game/clCGameDemoKP.cpp:
 	extab       start:0x8000C044 end:0x8000C18C
 	extabindex  start:0x800248FC end:0x8002492C
 	.text       start:0x80125948 end:0x80126CC4
 	.rodata     start:0x80355A58 end:0x80356070
+	.data       start:0x8048E238 end:0x8048E270
+	.sdata      start:0x806CF4B8 end:0x806CF4E0
+
+game/autodata/sdata_806CF4E0.c:
+	.sdata      start:0x806CF4E0 end:0x806CF4E8
 
 game/ChallengeDemoObj.cpp:
 	extab       start:0x8000C18C end:0x8000C268
