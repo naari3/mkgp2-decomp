@@ -28,9 +28,9 @@ SHIPPED compiler and asserts the instrumented .o is byte-identical (proof the
 instrumentation did not perturb codegen).
 
 Usage:
-  python tools/mwcc_dump.py src/game/clFlowItem.c
-  python tools/mwcc_dump.py src/game/clFlowItem.c --colorer
-  python tools/mwcc_dump.py src/game/clFlowItem.c --ir --keep-obj
+  python tools/mwcc_dump.py src/game/clFlowItem.cpp
+  python tools/mwcc_dump.py src/game/clFlowItem.cpp --colorer
+  python tools/mwcc_dump.py src/game/clFlowItem.cpp --ir --keep-obj
 
 Typical use: a matching task hits a register-identity residue -> run with
 --colorer, grep the fn's webs for key/home vs target, and check the
@@ -350,7 +350,7 @@ def run_colorer(priv_exe: Path, flags: list[str], src: Path) -> Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("source", help="TU path, e.g. src/game/clFlowItem.c")
+    ap.add_argument("source", help="TU path, e.g. src/game/clFlowItem.cpp")
     ap.add_argument("--ir", action="store_true", help="IR-optimizer per-pass dump")
     ap.add_argument("--colorer", action="store_true", help="frida colorer dump")
     ap.add_argument("--regdiff", action="store_true",

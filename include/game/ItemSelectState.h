@@ -4,7 +4,7 @@ typedef unsigned int u32;
 struct IconValue { char opaque[4]; ~IconValue() {} };
 extern "C" void SpriteAnimHandle_Destroy(void *, int);
 struct IconPack {
-    void *handles[4]; IconValue *values[4]; char tail[0x34];
+    void *handles[4]; IconValue *values[4]; char pad20[0x18]; int mode; char tail[0x18];
     IconPack();
     ~IconPack() {
         for(int i=0;i<4;i++) if(handles[i]) {SpriteAnimHandle_Destroy(handles[i],1);handles[i]=0;}

@@ -1455,6 +1455,36 @@ minutes.
 - The dummy key `virtual void Enable(int on)` went; the inherited slot 3
   needs `"Enable__16clMapEffectPartsFb": "fn_8016A26C"` in the renames.
 
+### clFlowItem (GC/2.6, 2026-12-01)
+
+`src/game/clFlowItem.cpp` replaces `clFlowItem.c` and `ItemSelectState.cpp`
+plus the autodata `sdata_806D0728.c` / `data_804EE520.c`: one TU,
+0x802379F8..0x8023B1A8. Evidence that the two halves were one file: the RTTI
+names "clFlowItem"/"clFlowProcess" (.rodata 0x803DC2C0) sit between the
+ItemSelectState tables and its two message strings, and .sdata 0x806D0728
+interleaves the sprite-group descriptors of both halves before the two RTTI
+records. The base is clFlowProcess (the name string says so; the old view
+called it clFlowBase).
+
+- Flags `-RTTI on -rostr -inline deferred,auto`, GC/2.6. Without deferred the
+  RTTI names come after every literal; with it the functions are defined in
+  reverse address order. All 14 functions came out the right size at the first
+  try, so nothing was inlined differently.
+- One set of types for both halves: the clFlowItem views (ItemMsgWnd,
+  InputRec, GridCell, its own ItemSelectState / ItemGridState) became the
+  ItemSelectState ones (RefillSingleton gained `state`, ItemSelectInput gained
+  `active`/`submode`, IconPack its `mode`). ItemSelectPresentation and
+  GridInitState are ItemGridState, whose C init became the real ctor and whose
+  inline dtor is the double-beq `delete itemGrid`.
+- `delete itemSelection` through the out-of-line ~ItemSelectState gives the
+  single beq of the old C Dtor; `~clFlowItem` needs no `if (this)` or flag
+  test by hand.
+- The two message strings are literals in the ItemSelectState ctor; the
+  descriptors are plain file-scope `int`s in address order.
+- `extab_padding=b"\xc7\x02" * 7` (6 from the old clFlowItem.c, 1 from
+  ItemSelectState.cpp). The weak `~ResCtrl` copy and its extab are dropped by
+  the linker.
+
 ### clEzTop, clEzTopForText, clEzTopInterface (blocked, 2026-12-01)
 
 The debug race-setup mode is one TU, 0x801F4EB0..0x801F6454

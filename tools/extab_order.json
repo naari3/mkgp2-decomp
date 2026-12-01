@@ -946,22 +946,6 @@
       "dtor_80082960"
     ]
   },
-  "src/game/clFlowItem.c": {
-    "extab": [
-      "clFlowItem_Draw",
-      "clFlowItem_Update",
-      "clFlowItem_Dtor",
-      "clFlowItem_Init",
-      "dtor_80082960"
-    ],
-    "extabindex": [
-      "clFlowItem_Draw",
-      "clFlowItem_Update",
-      "clFlowItem_Dtor",
-      "clFlowItem_Init",
-      "dtor_80082960"
-    ]
-  },
   "src/game/PowItem.c": [
     "PowItem_TickHitResolve",
     "PowItem_TickActive",
