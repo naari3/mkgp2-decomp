@@ -11384,22 +11384,19 @@ game/TitleNameHudUpdate.cpp:
 	.sdata      start:0x806D0A20 end:0x806D0A30
 
 game/autodata/sdata_806D0A30.c:
-	.sdata      start:0x806D0A30 end:0x806D0A98
+	.sdata      start:0x806D0A30 end:0x806D0A7C
 
 game/autodata/data_804F2060.c:
 	.data       start:0x804F2060 end:0x804F20B4
 
 game/autodata/rodata_803F11A0.c:
-	.rodata     start:0x803F11A0 end:0x803F141C
+	.rodata     start:0x803F11A0 end:0x803F1208
 
 game/HudManager.cpp:
 	extab       start:0x8001F078 end:0x8001F090
 	extabindex  start:0x8002B988 end:0x8002B9AC
 	.text       start:0x80253294 end:0x80253658
 	.data       start:0x804F20B4 end:0x804F2110
-
-game/autodata/data_804F2110.c:
-	.data       start:0x804F2110 end:0x804F2134
 
 game/HUD_FrameUpdate.c:
 	extab       start:0x8001F090 end:0x8001F098
@@ -11474,7 +11471,15 @@ game/ItemViewer.cpp:
 	extab       start:0x8001F184 end:0x8001F218
 	extabindex  start:0x8002BA6C end:0x8002BAB4
 	.text       start:0x80254398 end:0x80255000
-	.data       start:0x804F2134 end:0x804F2160
+	.rodata     start:0x803F1208 end:0x803F13B8
+	.data       start:0x804F2110 end:0x804F2160
+	.sdata      start:0x806D0A7C end:0x806D0A90
+
+game/autodata/sdata_806D0A90.c:
+	.sdata      start:0x806D0A90 end:0x806D0A98
+
+game/autodata/rodata_803F13B8.c:
+	.rodata     start:0x803F13B8 end:0x803F141C
 
 game/acLib.cpp:
 	extab       start:0x8001F218 end:0x8001F220

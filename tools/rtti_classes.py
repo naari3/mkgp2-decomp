@@ -109,7 +109,8 @@ def collect():
     records = {}
     for s in ('.sdata', '.data'):
         for a, z, n in sec.get(s, []):
-            if z != 8: continue
+            # 12 bytes when symbols.txt folded the alignment word into the record
+            if z != 8 and not (z == 12 and dol.u32(a + 8) == 0): continue
             p, b = dol.u32(a), dol.u32(a + 4)
             if p is None: continue
             nm = dol.cstr(p)

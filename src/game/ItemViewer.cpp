@@ -1,15 +1,16 @@
 /*
- * clItemViewer @ 0x80254398..0x80255000 (vtable clItemViewer_vtable_804F211C): debug item
- * model viewer scene. The stick edits the selected field (position,
- * rotation, scale, light color, or the item number itself), Y toggles the
- * field list and B leaves.
+ * clItemViewer @ 0x80254398..0x80255000: debug item model viewer scene. The
+ * stick edits the selected field (position, rotation, scale, light color, or
+ * the item number itself), Y toggles the field list and B leaves.
  *
- * Base class clSceneInterface has vtable lbl_803FE0C8 (dtor dtor_8007D0D4).
- * The longer strings sit in this unit's .rodata pool at ItemViewer_rodata_803F1208 and are
- * referenced as ItemViewer_rodata_803F1208 + offset, the way the compiler addressed them.
+ * A real class: the compiler emits its base list, vtable (804F211C), RTTI
+ * records and names. The base clSceneInterface keeps its table elsewhere
+ * (lbl_803FE0C8). Built with -inline deferred, so the functions are written
+ * in reverse address order (docs/notes/rtti_classes.md, "clItemViewer").
  */
 
 #include "game/FlowScene.h"
+#include "game/types/clSceneInterface.h"
 
 struct ShowModel {
     ShowModel(void *res, int flag);
@@ -35,8 +36,6 @@ struct InfoText {
 };
 
 extern "C" {
-extern const char ItemViewer_rodata_803F1208[];
-extern const ViewerEntry ItemViewer_rodata_803F1234[];
 extern float ItemViewer_data_806D0A70;
 extern float ItemViewer_data_806D0A74;
 extern float ItemViewer_data_806D0A78;
@@ -60,19 +59,17 @@ void *fn_801F8E58(void);
 void fn_801F8A34(void *ctx, InfoText *text, int a);
 }
 
-struct clSceneInterface {
-    clSceneInterface() : done(0) {}
-    virtual ~clSceneInterface() {}
-    virtual void Release() = 0;
-    virtual void Update() = 0;
-    virtual void Draw() = 0;
-    virtual void _keyS();
-    unsigned char done;
+/* Leading zero object of the unit's .rodata; nothing in the unit reads it. */
+extern "C" const char ItemViewer_rodata_803F1208[12] = { 0 };
+
+/* The two coin models after the 0x9F item models. */
+extern "C" const ViewerEntry ItemViewer_rodata_803F1234[2] = {
+    { "item_coin.dat", { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f } },
+    { "mario_coin.dat", { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f } }
 };
 
-struct clItemViewer : clSceneInterface {
-    /* Declare the undefined key first to keep the original vtable external. */
-    virtual void _key();
+class clItemViewer : public clSceneInterface {
+public:
     int item;
     ShowModel *model;
     int field;
@@ -90,10 +87,11 @@ struct clItemViewer : clSceneInterface {
         LoadModel();
     }
     ~clItemViewer();
-    void Release();
+    void Destroy();
     void Update();
     void Draw();
     void LoadModel();
+    void PrintTrans();
 };
 
 /* Wraps an angle into [0, 360). */
@@ -118,109 +116,22 @@ static inline float WrapUnit(float v) {
     return v;
 }
 
-void clItemViewer::LoadModel() {
-    float s;
+extern "C" clItemViewer *fn_80254F74(void) {
+    return new clItemViewer;
+}
+
+void clItemViewer::Destroy() {
+    delete this;
+}
+
+clItemViewer::~clItemViewer() {
     if (model) {
         delete model;
         model = 0;
     }
-    if (item < 0x9F) {
-        ShowXform *xf = fn_8013BE98(item);
-        s = 0.02f * xf->scale;
-        model = new ShowModel(ItemRes_LookupByKey_Thunk(item), 0);
-        fn_8013D738(model, 0.0f, 1.0f);
-        fn_8013D660(model, 320.0f, 240.0f);
-        fn_8013D634(model, 0.02f * xf->pos[0], 0.02f * xf->pos[1], 0.02f * xf->pos[2]);
-        fn_8013D59C(model, 0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
-        fn_8013D608(model, s, s, s);
-        pos[0] = xf->pos[0];
-        pos[1] = xf->pos[1];
-        pos[2] = xf->pos[2];
-        rot[0] = xf->rot[0];
-        rot[1] = xf->rot[1];
-        rot[2] = xf->rot[2];
-        scale = xf->scale;
-    } else {
-        const ViewerEntry *e = &ItemViewer_rodata_803F1234[item - 0x9F];
-        s = 0.02f * e->xf.scale;
-        model = new ShowModel((void *)e->file, 0);
-        fn_8013D738(model, 0.0f, 1.0f);
-        fn_8013D660(model, 320.0f, 240.0f);
-        fn_8013D634(model, 0.02f * e->xf.pos[0], 0.02f * e->xf.pos[1], 0.02f * e->xf.pos[2]);
-        fn_8013D59C(model, 0.017453292f * e->xf.rot[0], 0.017453292f * e->xf.rot[1], 0.017453292f * e->xf.rot[2]);
-        fn_8013D608(model, s, s, s);
-        pos[0] = e->xf.pos[0];
-        pos[1] = e->xf.pos[1];
-        pos[2] = e->xf.pos[2];
-        rot[0] = e->xf.rot[0];
-        rot[1] = e->xf.rot[1];
-        rot[2] = e->xf.rot[2];
-        scale = e->xf.scale;
-    }
-}
-
-void clItemViewer::Draw() {
-    const char *strs = ItemViewer_rodata_803F1208;
-    ResCtrl rc;
-    unsigned int c;
-    rc.mode = 2;
-    rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f, 1.0f);
-    c = ((unsigned char)(int)(255.0f * color[0]) << 24) |
-        ((unsigned char)(int)(255.0f * color[1]) << 16) |
-        ((unsigned char)(int)(255.0f * color[2]) << 8) | 0xFF;
-    rc.SetColor(c);
-    fn_8011FAFC(&rc, 0);
-    fn_8011F994(0);
-    if (model) {
-        model->Render();
-    }
-    if (showInfo == 1) {
-        void *ctx = fn_801F8E58();
-        InfoText text;
-        text.color = 0xFFFFFFFF;
-        fn_801F93EC(text.tm(), 20.0f, 20.0f * field + 50.0f);
-        TexMgr_SetTexture(text.tm(), lbl_806DC218);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 50.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x104, pos[0]); /* "Pos   x=%3.1f" */
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 70.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x114, pos[1]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 90.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x124, pos[2]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 110.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x134, rot[0]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 130.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x144, rot[1]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 150.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x154, rot[2]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 170.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x164, scale); /* "Scale  =%2.2f" */
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 190.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x174, color[0]); /* "Color r=%1.2f" */
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 210.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x184, color[1]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 230.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x194, color[2]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 250.0f);
-        TexMgr_SetTexture(text.tm(), strs + 0x1A4); /* "Next Item" */
-        fn_801F8A34(ctx, &text, 7);
-    }
-    fn_8011FAB8();
 }
 
 void clItemViewer::Update() {
-    const char *strs = ItemViewer_rodata_803F1208;
     InputPlayer *pad;
     float d;
     if (done == 1) {
@@ -285,16 +196,7 @@ void clItemViewer::Update() {
         case 10:
             if (printWait <= 0) {
                 printWait = 10;
-                DebugPrintf(lbl_806DC1E8);
-                DebugPrintf(strs + 0x90); /* "[ItemTrans]\n" */
-                DebugPrintf(strs + 0xA0, fn_8023DAA8(item)); /* "ItemName = %s\n" */
-                DebugPrintf(strs + 0xB0, pos[0]);
-                DebugPrintf(strs + 0xBC, pos[1]);
-                DebugPrintf(strs + 0xC8, pos[2]);
-                DebugPrintf(strs + 0xD4, rot[0]);
-                DebugPrintf(strs + 0xE0, rot[1]);
-                DebugPrintf(strs + 0xEC, rot[2]);
-                DebugPrintf(strs + 0xF8, scale);
+                PrintTrans();
                 item += d > 0.0f ? 1 : -1;
                 if (item >= 0xA1) {
                     item = 0;
@@ -315,17 +217,119 @@ void clItemViewer::Update() {
     }
 }
 
-clItemViewer::~clItemViewer() {
+void clItemViewer::Draw() {
+    ResCtrl rc;
+    unsigned int c;
+    rc.mode = 2;
+    rc.SetSize(640.0f, 480.0f);
+    rc.Show(320.0f, 240.0f, 1.0f);
+    c = ((unsigned char)(int)(255.0f * color[0]) << 24) |
+        ((unsigned char)(int)(255.0f * color[1]) << 16) |
+        ((unsigned char)(int)(255.0f * color[2]) << 8) | 0xFF;
+    rc.SetColor(c);
+    fn_8011FAFC(&rc, 0);
+    fn_8011F994(0);
+    if (model) {
+        model->Render();
+    }
+    if (showInfo == 1) {
+        void *ctx = fn_801F8E58();
+        InfoText text;
+        text.color = 0xFFFFFFFF;
+        fn_801F93EC(text.tm(), 20.0f, 20.0f * field + 50.0f);
+        TexMgr_SetTexture(text.tm(), lbl_806DC218);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 50.0f);
+        TexMgr_SetTexture(text.tm(), "Pos   x=%3.1f", pos[0]);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 70.0f);
+        TexMgr_SetTexture(text.tm(), "Pos   y=%3.1f", pos[1]);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 90.0f);
+        TexMgr_SetTexture(text.tm(), "Pos   z=%3.1f", pos[2]);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 110.0f);
+        TexMgr_SetTexture(text.tm(), "Rot   x=%3.1f", rot[0]);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 130.0f);
+        TexMgr_SetTexture(text.tm(), "Rot   y=%3.1f", rot[1]);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 150.0f);
+        TexMgr_SetTexture(text.tm(), "Rot   z=%3.1f", rot[2]);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 170.0f);
+        TexMgr_SetTexture(text.tm(), "Scale  =%2.2f", scale);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 190.0f);
+        TexMgr_SetTexture(text.tm(), "Color r=%1.2f", color[0]);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 210.0f);
+        TexMgr_SetTexture(text.tm(), "Color g=%1.2f", color[1]);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 230.0f);
+        TexMgr_SetTexture(text.tm(), "Color b=%1.2f", color[2]);
+        fn_801F8A34(ctx, &text, 7);
+        fn_801F93EC(text.tm(), 50.0f, 250.0f);
+        TexMgr_SetTexture(text.tm(), "Next Item");
+        fn_801F8A34(ctx, &text, 7);
+    }
+    fn_8011FAB8();
+}
+
+void clItemViewer::LoadModel() {
+    float s;
     if (model) {
         delete model;
         model = 0;
     }
+    if (item < 0x9F) {
+        ShowXform *xf = fn_8013BE98(item);
+        s = 0.02f * xf->scale;
+        model = new ShowModel(ItemRes_LookupByKey_Thunk(item), 0);
+        fn_8013D738(model, 0.0f, 1.0f);
+        fn_8013D660(model, 320.0f, 240.0f);
+        fn_8013D634(model, 0.02f * xf->pos[0], 0.02f * xf->pos[1], 0.02f * xf->pos[2]);
+        fn_8013D59C(model, 0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
+        fn_8013D608(model, s, s, s);
+        pos[0] = xf->pos[0];
+        pos[1] = xf->pos[1];
+        pos[2] = xf->pos[2];
+        rot[0] = xf->rot[0];
+        rot[1] = xf->rot[1];
+        rot[2] = xf->rot[2];
+        scale = xf->scale;
+    } else {
+        const ViewerEntry *e = &ItemViewer_rodata_803F1234[item - 0x9F];
+        s = 0.02f * e->xf.scale;
+        model = new ShowModel((void *)e->file, 0);
+        fn_8013D738(model, 0.0f, 1.0f);
+        fn_8013D660(model, 320.0f, 240.0f);
+        fn_8013D634(model, 0.02f * e->xf.pos[0], 0.02f * e->xf.pos[1], 0.02f * e->xf.pos[2]);
+        fn_8013D59C(model, 0.017453292f * e->xf.rot[0], 0.017453292f * e->xf.rot[1], 0.017453292f * e->xf.rot[2]);
+        fn_8013D608(model, s, s, s);
+        pos[0] = e->xf.pos[0];
+        pos[1] = e->xf.pos[1];
+        pos[2] = e->xf.pos[2];
+        rot[0] = e->xf.rot[0];
+        rot[1] = e->xf.rot[1];
+        rot[2] = e->xf.rot[2];
+        scale = e->xf.scale;
+    }
 }
 
-void clItemViewer::Release() {
-    delete this;
-}
-
-extern "C" clItemViewer *fn_80254F74(void) {
-    return new clItemViewer;
+/* Prints the current transform for pasting into the item table. Inlined
+ * into Update and dropped by the linker; it is generated first (last in the
+ * file under -inline deferred), which is why its strings start the pool
+ * ahead of Draw's. An inference from the string order, not a fakematch. */
+void clItemViewer::PrintTrans() {
+    DebugPrintf(lbl_806DC1E8);
+    DebugPrintf("[ItemTrans]\n");
+    DebugPrintf("ItemName = %s\n", fn_8023DAA8(item));
+    DebugPrintf("Pos.x = %f\n", pos[0]);
+    DebugPrintf("Pos.y = %f\n", pos[1]);
+    DebugPrintf("Pos.z = %f\n", pos[2]);
+    DebugPrintf("Rot.x = %f\n", rot[0]);
+    DebugPrintf("Rot.y = %f\n", rot[1]);
+    DebugPrintf("Rot.z = %f\n", rot[2]);
+    DebugPrintf("Scal = %f\n", scale);
 }

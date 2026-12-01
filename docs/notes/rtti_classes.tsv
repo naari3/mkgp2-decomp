@@ -58,7 +58,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8040E4DC	teSingleton<clGame>		SetCourseParams_data_8040E4DC	game/autodata/data_8040E450.c	dtor_8009DCE0	0
 0x8040E734	clGameBattle	clGameWorld	VSMode_FrameUpdate_data_8040E734	game/VSMode_FrameUpdate.c	BtMode_Dtor,VSMode_FrameUpdate,RaceScene_RenderFrame	0
 0x8040E76C	clGameWorld		GameModeBase_vtable_8040E76C	game/VSMode_FrameUpdate.c	dtor_800A0688	0
-0x8040E7B0	clJobRunner		sdata_806CEFE0_data_8040E7B0	game/autodata/data_8040E780.c		0
+0x8040E7BC	clGameMain	clJobRunner	g_GameModeBaseVtable	game/autodata/data_8040E780.c	GameModeBase_FrameUpdate,GameModeBase_FrameUpdate2,GameModeBase_Dtor	0
 0x8040EA1C	clGameSingle	clGameWorld	g_RaceModeVtable	game/RaceScene_RenderPass.cpp	RaceScene_Dtor,RaceScene_FrameUpdate,RaceScene_RenderPass	0
 0x8040F0B0	clGameTimeAttack	clGameWorld	TaMode_vtable_8040F0B0	game/TaMode_FrameUpdate.cpp	TaMode_Dtor,TaMode_FrameUpdate,BtMode_RenderFrame	0
 0x8040F154	clGameRuleSelector	clJobRunner	clGameRuleSelector_vtable_8040F154	game/VSModeIntro.cpp	DebugStageSelect_UpdateInput,fn_800A5608,VSModeIntro_Dtor	0
@@ -70,7 +70,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x80419DB0	clLineManager	teSingleton<clLineManager>	CourseLookup_vtable_80419DB0	game/clLineManager.cpp	HitMessageOverlay_Dtor	0
 0x80419DBC	teSingleton<clLineManager>		CourseLookupBase_vtable_80419DBC	game/clLineManager.cpp	dtor_800ABF10	0
 0x80419DC8	clCounterInterface		FlowFader_vtable_80419DC8	game/autodata/data_80419DC8.c	TweenInterp_VtableTrim	0
-0x80419DD4	clCounterInterface		lbl_80419DD4	game/autodata/data_80419DC8.c		0
+0x80419DE0	clFloatCounter	clCounterInterface	lbl_80419DE0	game/autodata/data_80419DC8.c	TweenInterp_Dtor	0
 0x80419DFC	clSeqEnding	clJobRunner	GameMode_TitleSelect_data_80419DFC	game/GameMode_TitleSelect.cpp	GameMode_CharacterSelect_TickStateMachine,GameMode_CharacterSelect_Draw,GameMode_CharacterSelect_Dtor	0
 0x80419E1C	clStageSelect	clJobRunner	GameMode_TitleSelect_data_80419E1C	game/GameMode_TitleSelect.cpp	fn_800ACAC0,GameMode_StageSelect_DrawDebugLabel,GameMode_StageSelect_Dtor	0
 0x80419E3C	clTitle	clJobRunner	GameMode_Title_data_80419E3C	game/GameMode_TitleSelect.cpp	fn_800AC9AC,GameMode_Title_DrawDebugLabel,GameMode_Title_Dtor	0
@@ -93,13 +93,14 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8041CB34	clHidaka_test03	clHidaka_base	AnmTestScene_vtable_8041CB34	game/DbgMenu.cpp	DbgScene04_AnmTest_InputCheck,DbgScene04_AnmTest_Draw,DbgScene04_AnmTest_Dtor	0
 0x8041CB54	clHidaka_test02	clHidaka_base	TplTestScene_vtable_8041CB54	game/DbgMenu.cpp	DbgScene03_TplTest_InputCheck,DbgScene03_TplTest_Draw,DbgScene03_TplTest_Dtor	0
 0x8041CB74	clHidaka_test01	clHidaka_base	MapViewerScene_vtable_8041CB74	game/DbgMenu.cpp	DbgScene02_MapViewer_InputCheck,DbgScene02_MapViewer_SetupBlit,DbgScene02_MapViewer_Dtor	0
-0x8041CB88	clHidaka_base		sdata_806CF1C0_data_8041CB88	game/autodata/data_8041CB88.c		0
+0x8041CB94	clHidaka_test00	clHidaka_base	SpriteTestScene_vtable_8041CB94	game/autodata/data_8041CB88.c	DbgScene01_SprMng2Test_InputCheck,DbgScene01_SprMng2Test_SetupBlit,DbgScene01_SprMng2Test_Dtor	0
 0x8048E144	clCGame	clJobRunner	lbl_8048E144	game/autodata/data_8048E138.c	fn_801232D8,fn_801232DC,dtor_80122FD8	0
 0x8048E184	clAreaDataExact	clAreaData	QuadZone_vtable_8048E184	game/ZoneList.c	fn_80123BEC,fn_80123C78	0
 0x8048E1A0	clAreaDataSimple	clAreaData	BoxZone_vtable_8048E1A0	game/ZoneList.c	fn_80123D90,fn_80123E1C	0
 0x8048E1B0	clAreaData		Zone_vtable_8048E1B0	game/ZoneList.c	dtor_80123870,fn_801234F0	0
 0x8048E1CC	clAttract	clJobRunner	TaskMode_vtable_8048E1CC	game/ZoneList_Attract.cpp	fn_80123F6C,fn_80123F34,fn_80123FDC	0
 0x8048E220	clCGameDemoDK	clJobRunner,clCGameDemo	ShellDemoScene_vtable_8048E220	game/ChallengeDemoShell.cpp	fn_801250E8,fn_80124F2C,fn_80125558	0
+0x8048E258	clCGameDemoKP	clJobRunner,clCGameDemo	ChallengeDemoBlock_vtable_8048E258	game/autodata/data_8048E234.c	fn_80125B04,fn_80125948,fn_80126728	0
 0x8048E290	clCGameDemoMR	clJobRunner,clCGameDemo	MapDemoScene_vtable_8048E290	game/ChallengeDemoObj.cpp	fn_80126E6C,fn_80126CC4,fn_801271A0	0
 0x8048E2C8	clCGameDemoPC	clJobRunner,clCGameDemo	RoboDemoScene_vtable_8048E2C8	game/ChallengeDemoTornado.cpp	fn_8012772C,fn_80127584,fn_80127AB8	0
 0x8048E300	clCGameDemoRB	clJobRunner,clCGameDemo	UraDemoScene_vtable_8048E300	game/ChallengeDemoUra.cpp	fn_80128074,fn_80127ECC,fn_801283C0	0
@@ -107,9 +108,11 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8048E34C	clCGameCoinBase		CoinShotBase_vtable_8048E34C	game/NokoNoko_801287F8.cpp	dtor_8012A5AC	0
 0x8048E36C	clCGameDKCoin	clCGameCoinBase	CoinShots_vtable_8048E36C	game/NokoNoko_801287F8.cpp	fn_8012A52C,fn_8012A22C,fn_8012A070	0
 0x8048E3A0	clCGameKP	clJobRunner,clCGame	vtable	game/autodata/data_8048E380.c	CGameCoin_Update,CGameCoin_Draw,CGameCoin_Destroy	0
-0x8048E3B4	clCGameCoinBase		sdata_806CF1C0_data_8048E3B4	game/autodata/data_8048E380.c		0
+0x8048E3C0	clCGameKPCoin	clCGameCoinBase	KPCoinShots_vtable_8048E3C0	game/autodata/data_8048E380.c	CoinParticleManager_Destroy,CoinParticle_Update,CoinParticle_Draw	0
 0x8048E3F8	clCGameMR	clJobRunner,clCGame	SuikaBallMode_vtable_8048E3F8	game/SuikaBall_801313D0.cpp	SuikaBall_Update,SuikaBall_Render,fn_80133008	0
 0x8048E418	clCGameMRCoin	clCGameCoinBase	SuikaCoinShots_vtable_8048E418	game/SuikaBall_801313D0.cpp	fn_80134164,fn_80133E64,fn_80133CA8	0
+0x8048E46C	clCGamePC	clJobRunner,clCGame	BiribiriLand_vtable_8048E46C	game/autodata/data_8048E42C.c	BiribiriLand_Update,BiribiriLand_Render,BiribiriLand_Destroy	0
+0x8048E4A0	clCGameRB	clJobRunner,clCGame	RivalRun_vtable_8048E4A0	game/autodata/data_8048E42C.c	RivalRun_Update,RivalRun_Draw,RivalRun_Destroy	0
 0x8048EAD8	clCSKartModel	clCSModelInterface	KartPreview_data_8048EAD8	game/KartPreview.c	fn_8013CB10,fn_8013C7BC	0
 0x8048EAE8	clCSModelInterface		clCSModelInterface_vtable_8048EAE8	game/PreviewModel.c	dtor_8013DCBC,fn_8013DD04	0
 0x8048EB04	clCSModel	clCSModelInterface	PreviewModel_data_8048EB04	game/PreviewModel.c	fn_8013D778,fn_8013D66C	0
@@ -117,8 +120,8 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8048EB44	clCSPartsInerface		lbl_8048EB44	game/clCSPartsPedal.cpp	dtor_8013EB50,fn_8013EB44,fn_8013EB48,fn_8013EB98,fn_8013EB9C,fn_8013EB4C	0
 0x8048EB70	clCSPartsHandle	clCSPartsInerface	SpriteEffects_data_8048EB70	game/clCSPartsPedal.cpp	fn_8013EBA0,fn_8013EB44,fn_8013EB48,fn_8013E6B4,fn_8013E194,fn_8013EB4C	0
 0x8048EB9C	clCSPartsPageChange	clCSPartsInerface	SpriteEffects_data_8048EB9C	game/clCSPartsPedal.cpp	fn_8013EBFC,fn_8013EB44,fn_8013EB48,fn_8013EAB4,fn_8013E744,fn_8013EB4C	0
-0x8048EBC0	clCSPartsInerface		sdata_806CF1C0_data_8048EBC0	game/autodata/data_8048EBC0.c		0
-0x8048EC90	clCSPartsInerface		sdata_806CF1C0_data_8048EC90	game/autodata/data_8048EC90.c		0
+0x8048EBCC	clCSPartsChallenge	clCSPartsInerface	TrophyFx_vtable_8048EBCC	game/autodata/data_8048EBC0.c	fn_8013FE4C,fn_8013EB44,fn_8013EB48,fn_8013F940,fn_8013ECB0,fn_8013EC58	0
+0x8048EC9C	clCSPartsConquer	clCSPartsInerface	ResultFx_vtable_8048EC9C	game/autodata/data_8048EC90.c	fn_80140EF0,fn_8013EB44,fn_8013EB48,fn_80140A38,fn_801409B0,fn_8013EB4C	0
 0x8048ECE0	clCSPartsGoal	clYTaskInterface,clCTaskInterface	LogoAnim_data_8048ECE0	game/LogoAnim.c	fn_801418B8,fn_80141990,fn_80141454,fn_80141450	0
 0x8048ECF8	clYTaskInterface		lbl_8048ECF8	game/autodata/data_8048ECF8.c	fn_80141A24	0
 0x8048ED10	clCTaskInterface	clYTaskInterface	lbl_8048ED10	game/autodata/data_8048ECF8.c	dtor_801419C8	0
@@ -172,7 +175,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x80490F70	clCSPartsTitleTest	clYTaskInterface,clCTaskInterface	DebugName163_vtable_80490F70	game/clCSSceneTest.cpp	fn_80166B64,fn_80166B2C,fn_80166BE8,fn_8016700C	0
 0x80490F9C	clCSPartsSpriteTest	clYTaskInterface,clCTaskInterface	DebugTitle163_vtable_80490F9C	game/clCSSceneTest.cpp	fn_8016707C,fn_80167044,fn_801670FC,fn_8016730C	0
 0x80490FE0	clMapEffectParts		lbl_80490FE0	game/autodata/data_80490FE0.c	dtor_8016A270,fn_8016A2B8,fn_8016A2BC,fn_8016A26C	0
-0x80490FF8	clMapEffectParts		sdata_806CF750_data_80490FF8	game/autodata/data_80490FE0.c		0
+0x80491004	clDKBirdB	clMapEffectParts	CourseMarker_vtable_80491004	game/autodata/data_80490FE0.c	fn_8016A11C,fn_80169EFC,fn_80169E34,fn_8016A26C	0
 0x8049102C	clDKFallSound	clMapEffectParts	Kiri16A_vtable_8049102C	game/Sound_8016A2C0.cpp	fn_8016A32C,fn_8016A2C0,fn_8016A2BC,fn_8016A26C	0
 0x80491054	clDKOstrich	clMapEffectParts	Jungle16A_vtable_80491054	game/mapeffect/clDKOstrich.cpp	fn_8016AABC,fn_8016A854,fn_8016A654,fn_8016A26C	0
 0x8049107C	clDKRain	clMapEffectParts	Cave16A_vtable_8049107C	game/mapeffect/Cave16ACtor.cpp	fn_8016AE8C,fn_8016AD40,fn_8016ACD4,fn_8016A26C	0
@@ -220,6 +223,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8049A214	clLiveTest	clJobRunner	lbl_8049A214	game/fn_801B70EC.cpp	fn_801B739C,fn_801B70EC,fn_801B75A0	0
 0x8049A234	clFlowTitle	clFlowProcess	lbl_8049A234	game/fn_801B785C.cpp	fn_801B78E0,fn_801B7894,fn_801B785C	0
 0x8049A734	clFlow	clJobRunner	lbl_8049A734	game/autodata/data_8049A248.c	MenuScene_Dispatch,fn_801B8BD8,fn_801B9740	0
+0x8049A844	clFlowProcess		clFlowProcess_vtable_8049A844	game/autodata/data_8049A844.c	dtor_801BA14C	0
 0x8049A878	clFlowEntry	clFlowProcess	lbl_8049A878	game/fn_801BA318.cpp	fn_801BA6A4,clFlowEntry_Update,fn_801BA318	0
 0x8049A934	clFlowCard	clFlowProcess	clFlowCard_vtable_8049A934	game/autodata/data_8049A890.c	fn_801BB06C,fn_801BAA88,fn_801BA9A0	0
 0x8049A9E8	nsMenuUtil::clStringNode	nsMenuUtil::clMenuNode	lbl_8049A9E8	game/autodata/data_8049A9DC.c	fn_801BCD38,fn_80145DAC,fn_801BCC70	0
@@ -227,7 +231,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8049AC7C	clFlowChara	clFlowProcess	clFlowChara_Destructor_data_8049AC7C	game/clFlowChara.cpp	clFlowChara_Destructor,clFlowChara_Update,fn_801C3AA4	0
 0x8049AD40	clFlowNamcam	clFlowProcess	MileageFlow_Init_data_8049AD40	game/MileageFlow_Init.cpp	fn_801C5C34,FrameSelection_Update,FrameSelection_Draw	0
 0x8049AE5C	clFlowCup	clFlowProcess	clFlowCup_Dtor_data_8049AE5C	game/clFlowCup.c	clFlowCup_Dtor,clFlowCup_Update,clFlowCup_Draw	0
-0x8049B13C	clFlowProcess		clFlowItemSelect_data_8049B13C	game/autodata/data_8049AFD0.c		0
+0x8049B148	clFlowRoulette	clFlowProcess	clFlowItemSelect_data_8049B148	game/autodata/data_8049AFD0.c	clFlowItemSelect_Dtor,clFlowItemSelect_Update,clFlowItemSelect_Draw	0
 0x8049B16C	clFlowGpPlease	clFlowProcess	clFlowGpPlease_vtable_8049B16C	game/autodata/data_8049AFD0.c	fn_801CCF2C,fn_801CCDA4,fn_801CCD14	0
 0x8049B18C	nsFlowGpPlease::clItemInfoNode	nsMenuUtil::clMenuNode	GpTextPanel_vtable_8049B18C	game/autodata/data_8049AFD0.c	fn_801CDCE0,fn_80145DAC,fn_801CDA40	0
 0x8049B1AC	nsMenuUtil::clFilterNode	nsMenuUtil::clMenuNode	lbl_8049B1AC	game/autodata/data_8049AFD0.c	fn_801CDA8C,fn_80145DAC,fn_801CDB00	0
@@ -236,7 +240,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x8049B51C	clFlowBtPlease	clFlowProcess	RankingFlow_vtable_8049B51C	game/ranking_display.cpp	fn_801D1D9C,fn_801D1890,fn_801D1800	0
 0x8049B53C	nsFlowBtPlease::clPlayerPlate	nsMenuUtil::clMenuNode	RankingSpriteOwnerCtor_vtable_8049B53C	game/autodata/data_8049B530.c	fn_801D3364,fn_801D2F0C,fn_801D3118,0x806CFE88,0,0,0,0,0,0,0,0x806CFE88,0,0,0,0,0,0,0,0x806CFE88	0
 0x8049B5D4	clFlashViewer	clJobRunner	lbl_8049B5D4	game/fn_801D3480.cpp	fn_801D35D4,fn_801D3480,fn_801D394C	0
-0x8049B5E8	clJobRunner		lbl_8049B5E8	game/autodata/data_8049B5E8.c		0
+0x8049B5F4	clSpriteViewer	clJobRunner	lbl_8049B5F4	game/autodata/data_8049B5E8.c	fn_801D3B7C,fn_801D3A70,fn_801D3FF0	0
 0x8049BBD0	clFlowKart	clFlowProcess	FKOwner_vtable_8049BBD0	game/clFlowKart_Init.c	dtor,clFlowKart_Update,fn_801D7CC4	0
 0x8049BC08	clFlowFigure	clFlowProcess	lbl_8049BC08	game/fn_801DA46C.cpp	fn_801DA700,fn_801DA574,fn_801DA46C	0
 0x8049BC20	clAdjustment		lbl_8049BC20	game/fn_801DAB20.cpp	fn_801DAB20	0
@@ -271,7 +275,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804E5394	clEzNamCamCount	clYTaskInterface,clMnTaskInterface	NamCamCountdown_vtable_804E5394	game/autodata/data_804E533C.c	fn_801F4310,fn_801F4E78,fn_801F4190,fn_801F418C	0
 0x804E5444	clEzTopForText	clSceneInterface,clEzTopInterface	MenuScene_vtable_804E5444	game/autodata/data_804E5430.c	fn_801F5A9C,fn_801F5A64,fn_801F52A8,DebugOverlay_RaceConfig	0
 0x804E549C	clEzTopInterface	clSceneInterface	MenuModeBase_vtable_804E549C	game/autodata/data_804E549C.c	dtor_801F63F8	0
-0x804E54CC	clJobRunner		data_804E549C_data_804E54CC	game/autodata/data_804E549C.c		0
+0x804E54D8	clEzTop	clJobRunner	MenuModeLane_data_804E54D8	game/autodata/data_804E549C.c	fn_801F6008,fn_801F5FB0,fn_801F6178	0
 0x804E54FC	clTPLLoad	clTPLexp	lbl_804E54FC	game/autodata/data_804E549C.c	fn_801F6860	0
 0x804E5508	clTPLexp		lbl_804E5508	game/autodata/data_804E549C.c	dtor_801F6B44	0
 0x804E5524	nsG2DLoad::clSprite	nsG2DLoad::clSprInterface	lbl_804E5524	game/autodata/data_804E549C.c	dtor_801F6BD0,fn_801F8250,fn_801F7F50	0
@@ -326,6 +330,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804ECB1C	clTimeupInterface	clYTaskInterface,clCTaskInterface	FadeTaskBase_vtable_804ECB1C	game/anon_8020E3D0_nm2.cpp	dtor_8020EA98	0
 0x804ECB44	clCTaskManager	clYTaskManager<clCTaskInterface>	lbl_804ECB44	game/autodata/data_804ECB38.c	fn_8020EB94,fn_8020F18C,fn_8020F080	0
 0x804ECB9C	clCGameDemoDN	clJobRunner,clCGameDemo	ObjDemoScene_vtable_804ECB9C	game/anon_8020F44C.cpp	fn_8020F658,fn_8020F44C,fn_8020F9C4	0
+0x804ECBD0	clCGameDemoYI	clJobRunner,clCGameDemo	CoinDemoScene_vtable_804ECBD0	game/autodata/data_804ECBB0.c	fn_80210288,fn_80210078,fn_8021058C	0
 0x804ECC08	clCGameDN	clJobRunner,clCGame	JumpDistanceMode_vtable_804ECC08	game/anon_80211B10.cpp	JumpDistanceMode_Update,fn_80211B10,fn_80212EA4	0
 0x804EDA98	clCGameYI	clJobRunner,clCGame	clCGameYI_vtable_804EDA98	game/CoinChallenge.cpp	MiniGame_CoinChallenge_Update,MiniGame_CoinChallenge_Destroy,fn_80214B3C	0
 0x804EDAD0	clRaceCountNum	clYTaskInterface,clCTaskInterface	ScorePopup_vtable_804EDAD0	game/fn_80215508.cpp	fn_802158E8,fn_8021574C,fn_8021550C,fn_80215508	0
@@ -344,14 +349,14 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EDEB4	clGetSumLine	nsMenuUtil::clMenuNode,clGetCoinLine	clGetSumLine_vtable_804EDEB4	game/autodata/data_804EDE80.c	fn_80224484,fn_80224260,fn_8022459C	0
 0x804EDED4	clCoinPerfect	nsMenuUtil::clMenuNode	clCoinPerfect_vtable_804EDED4	game/autodata/data_804EDE80.c	fn_802246A4,fn_80224734,fn_802247A0	0
 0x804EDEF4	clGetCoinSum	nsMenuUtil::clMenuNode	clGetCoinSum_vtable_804EDEF4	game/autodata/data_804EDE80.c	fn_80224800,fn_802248F8,fn_80224E20	0
-0x804EDF08	clSceneInterface		clCSSceneGetRace_data_804EDF08	game/anon_80224ECC.cpp		0
+0x804EDF14	clCSSceneGetRace	clSceneInterface	clCSSceneGetRace_vtable_804EDF14	game/anon_80224ECC.cpp	fn_80225124,fn_80225378,fn_80224F0C,fn_80224ECC	0
 0x804EDF3C	clCSSceneNextRaceBT	clSceneInterface	clCSSceneNextRaceBT_vtable_804EDF3C	game/anon_802253EC.cpp	fn_80225A98,fn_80225F34,fn_8022546C,fn_802253EC	0
 0x804EDF64	clCSSceneNextRaceGP	clSceneInterface	clCSSceneNextRaceGP_vtable_804EDF64	game/anon_80226670.cpp	fn_802267A0,fn_80226828,fn_80226670,fn_8022664C	0
-0x804EDFC8	clMapEffectParts		sdata_806D0540_data_804EDFC8	game/clDNBress.cpp		0
+0x804EDFD4	clDNBress	clMapEffectParts	clDNBress_vtable_804EDFD4	game/clDNBress.cpp	fn_80227AA4,fn_80226B20,fn_80226954,fn_8016A26C	0
 0x804EE074	clDNFlash	clMapEffectParts	clDNFlash_vtable_804EE074	game/clDNFlash.cpp	fn_802287EC,fn_802286B4,fn_802280F8,fn_8016A26C	0
 0x804EE09C	clDNLensflare	clMapEffectParts	clDNLensflare_vtable_804EE09C	game/DNLensflare.cpp	fn_802290D8,fn_80229080,fn_80228FB0,fn_8016A26C	0
 0x804EE0C4	clDNStartCamera	clMapEffectParts	clDNStartCamera_vtable_804EE0C4	game/clDNStartCamera.cpp	fn_802296C4,fn_80229398,fn_8022929C,fn_8016A26C	0
-0x804EE0EC	clMapEffectParts		sdata_806D0540_data_804EE0EC	game/autodata/data_804EE0EC.c		0
+0x804EE0F8	clDNStartDino	clMapEffectParts	clDNStartDino_vtable_804EE0F8	game/autodata/data_804EE0EC.c	fn_8022A758,fn_8022A160,fn_80229E0C,fn_8016A26C	0
 0x804EE11C	clEnemyFace	clCDispInterface	clEnemyFace_vtable_804EE11C	game/EnemyFace_exact2.cpp	fn_8022BA58,fn_8022B53C,fn_8022B414,fn_8022B3FC	0
 0x804EE134	clEFace3D		clEFace3D_vtable_804EE134	game/EnemyFace_nm4.cpp	fn_8022BEB4	0
 0x804EE140	clEFacePoly		clEFacePoly_vtable_804EE140	game/EnmyFaceEffect.cpp	fn_8022CE34	0
@@ -366,8 +371,8 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EE45C	clFlowCCGP	clFlowCCInterface	clFlowCCGP_vtable_804EE45C	game/FlowCardCheck.cpp	fn_80234164,fn_80233E2C,fn_80233D24,fn_80233D18,fn_80233D20,SlideOut__17clFlowCCInterfaceFi,OnShown__17clFlowCCInterfaceFv,fn_80233D1C	0
 0x804EE490	clFlowCCCharaItem	clFlowCCInterface	clFlowCCCharaItem_vtable_804EE490	game/FlowCardCheck.cpp	fn_802351F4,fn_80234F70,fn_80234EDC,fn_80234834,fn_8023483C,SlideOut__17clFlowCCInterfaceFi,OnShown__17clFlowCCInterfaceFv,fn_80234838	0
 0x804EE4C4	clFlowCCItem	clFlowCCInterface	clFlowCCItem_vtable_804EE4C4	game/FlowCardCheck.cpp	fn_802363F0,fn_80235FA4,fn_80235F10,fn_80235C28,fn_80235C6C,fn_80235C2C,OnShown__17clFlowCCInterfaceFv,fn_80235C68	0
-0x804EE4EC	clFlowCCInterface		FlowCardCheck_nm2_data_804EE4EC	game/FlowCardCheck.cpp		0
-0x804EE520	clFlowProcess		sdata_806D0728_data_804EE520	game/autodata/data_804EE520.c		0
+0x804EE4F8	clFlowCCDate	clFlowCCInterface	clFlowCCDate_vtable_804EE4F8	game/FlowCardCheck.cpp	fn_802372E8,fn_80236CDC,fn_80236C28,fn_80236BD8,fn_80236C24,SlideOut__17clFlowCCInterfaceFi,OnShown__17clFlowCCInterfaceFv,fn_80236BDC	0
+0x804EE52C	clFlowItem	clFlowProcess	clFlowItem_vtable_804EE52C	game/autodata/data_804EE520.c	clFlowItem_Dtor,clFlowItem_Update,clFlowItem_Draw	0
 0x804EE56C	clFRnkDisp	clCDispInterface	KartChoiceOwner_vtable_804EE56C	game/KartChoiceRequest.cpp	fn_8023BBB8,fn_8023B838,fn_8023B7FC,fn_8023B7E4	0
 0x804EE5A0	clFaceRank		ChoiceChild_vtable_804EE5A0	game/KartChoiceChildDtor.cpp	fn_8023C0D8	0
 0x804EE5BC	clGameOver	clSceneInterface	ChoiceFinish_vtable_804EE5BC	game/KartChoiceFinish.cpp	fn_8023C5A4,fn_8023C878,fn_8023C3C8,fn_8023C394	0
@@ -384,7 +389,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EE7B8	clMslDisp		lbl_804EE7B8	game/fn_80245780.cpp	fn_80245780	0
 0x804EE83C	clNameDisp	clCDispInterface	HudFlow24_vtable_804EE83C	game/HudSelectionUpdate.cpp	fn_80245B10,fn_80245850,fn_8024584C,fn_80245834	0
 0x804EE8D4	clNoDisp	clCDispInterface	lbl_804EE8D4	game/autodata/data_804EE88C.c	fn_8024619C,fn_80245E6C,fn_80245E68,fn_80245E50	0
-0x804EEA80	clCDispInterface		lbl_804EEA80	game/autodata/data_804EE88C.c		0
+0x804EEA8C	clRecDisp	clCDispInterface	lbl_804EEA8C	game/autodata/data_804EE88C.c	fn_80246BD4,fn_80246484,fn_80246478,fn_80246460	0
 0x804EEAEC	clResult	clJobRunner	lbl_804EEAEC	game/RaceHudTransition.cpp	fn_80248088,fn_80248028,fn_80248150	0
 0x804EEB20	clResultType00	clSceneInterface,clResultInterface	HudFlow_data_804EEB20	game/HudFlow.cpp	fn_80248778,fn_802488C4,fn_80249130,fn_80249054	0
 0x804EEB38	clResultType00	clSceneInterface,clResultInterface	HudFlow_data_804EEB20+0x18	game/HudFlow.cpp	fn_802488FC,fn_8024858C,fn_802483B4	-8
@@ -412,6 +417,6 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x804EF18C	clStartGo	clYTaskInterface,clCTaskInterface	FlashPopup_vtable_804EF18C	game/RacePopups.cpp	fn_80251948,fn_80251C98,fn_80251594,fn_80251590	0
 0x804EF1B4	clTimDisp	clCDispInterface	SpeedHud_vtable_804EF1B4	game/SpeedHud.cpp	fn_80252514,fn_80251CEC,fn_80251CE8,fn_80251CD0	0
 0x804F202C	clTitleDisp2	clCDispInterface	TitleNameHud_vtable_804F202C	game/TitleNameHudUpdate.cpp	fn_80252DDC,fn_802529E4,fn_802529E0,fn_802529C8	0
-0x804F2110	clSceneInterface		sdata_806D09E8_data_804F2110	game/autodata/data_804F2110.c		0
+0x804F211C	clItemViewer	clSceneInterface	clItemViewer_vtable_804F211C	game/ItemViewer.cpp	fn_80254EA4,fn_80254F3C,fn_802549CC,fn_80254604	0
 0x804F47B4	std::bad_cast	std::exception	lbl_804F47B4	Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp	fn_802715A4,fn_80271600	0
 0x804F48A0	std::bad_exception	std::exception	Gecko_ExceptionPPC_data_804F48A0	Runtime.PPCEABI.H/Gecko_ExceptionPPC.cpp	__dt__Q23std13bad_exceptionFv,what__Q23std13bad_exceptionCFv	0

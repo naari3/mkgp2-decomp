@@ -1310,6 +1310,44 @@ first link, 3 compiles.
 - Left: the unit's `.bss` (`g_jvsOperatorBits`, `g_jvsPlayerButtons`) and
   `.sbss` (the six calibration ints) are still unsplit externs.
 
+### clItemViewer, and the tool's missing classes (GC/2.6, 2026-12-01)
+
+`src/game/ItemViewer.cpp` (one unit, already C++) now emits its base list,
+vtable 804F211C, both RTTI records and the names. It owns .rodata
+803F1208..803F13B8, .data 804F2110..804F2160 and .sdata 806D0A7C..806D0A90
+(`data_804F2110.c` removed, `rodata_803F11A0.c` and `sdata_806D0A30.c` split).
+About 30 minutes, 4 compiles.
+
+- **`rtti_classes.py` missed classes whose record symbols.txt sized 0xC**
+  (the 8-byte record plus the alignment word). Without the record, the base
+  list was not known as one, so it was listed as a vtable of the BASE class
+  with no slots ("clSceneInterface at 804F2110") and the real table after it
+  was missing. The tool now accepts such 12-byte records; the table went
+  from 416 to 421 rows and 20 slotless "base" rows became the real derived
+  classes (clGameMain, clFloatCounter, clHidaka_test00, clCGameKPCoin,
+  clCSPartsChallenge, clCSPartsConquer, clDKBirdB, clFlowRoulette,
+  clSpriteViewer, clEzTop, clCSSceneGetRace, clDNBress, clDNStartDino,
+  clFlowCCDate, clFlowItem, clRecDisp, clItemViewer, ...). A slotless row of
+  an interface class right before another table is suspect: read the
+  record first.
+- clSceneInterface comes from `game/types/clSceneInterface.h` without
+  `CLSCENEINTERFACE_WEAK_TABLE`: the names have the derived class first and
+  no base table sits in the unit. The slot is called `Destroy` there, so
+  `Release` became `Destroy`.
+- Deferred (base list, vtable, then the jump table), so the functions are in
+  reverse address order. The string pool has Update's debug prints BEFORE
+  Draw's strings although Update comes after Draw in the text. Reverse order
+  generates Draw first, so the prints were in a function generated before
+  Draw and dropped by mwld: `PrintTrans()`, defined last in the file and
+  inlined into Update by `-inline deferred,auto`. Its pool comes first and
+  Update reuses the strings. Not marked fakematch (an ordinary member that
+  the original plausibly had), but it is an inference from the pool order.
+- The records start 4-aligned (806D0A7C): `"#align4": ".sdata"` in the
+  unit's rename block.
+- The 12 zero bytes at the start of the unit's .rodata are read by nothing;
+  the code addresses every string from the section start, so the object
+  stays as a defined zero array.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see
