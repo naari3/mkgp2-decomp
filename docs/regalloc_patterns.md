@@ -3874,3 +3874,31 @@ it, each checked with `tools/mwtrace.py` (`COLOR` and `PCODE pre` lines).
    opcode rank, then the first in list order. Used to read why ours emits
    `yy+zz` first among the seven sums and the target last (see gave_up.md).
 
+## 119. Reading the evaluation order of a pack expression from the stack slots of its float -> int conversions, and the named locals behind a float schedule (fn_8013AE20, csAnim, asm -> C, 90.48 -> 100, GC/2.6, 12-01)
+
+`(u8)(int)(255 * r) << 24 | (u8)(int)(255 * g) << 16 | ...` gives one `fctiwz; stfd tmp; lwz` per component. Which 8-byte stack slot each conversion uses is decided by three compiler rules, and together they tell in which order the source evaluated the four conversions.
+
+1. **Slots** (CodeGen.c `maketemporary` / `free_temporaries`): conversion temporaries live in one list per function, newest first. A request takes the first list entry that is not in use, else creates a new one at the next (higher) offset. They are released only at a label, a goto, a conditional branch or a return, not at the end of a statement. So inside one basic block every conversion (and the two of an `(float)int / (float)int`) holds its own slot, and a later block reuses the earlier block's slots newest first.
+2. **Operand order** (CExpr.c `optimizecomm`, called for every commutative int/float node at parse time): the operands are swapped when `left->cost > right->cost`. Cost (CExpr2.c `makediadicnode`): max of the two, plus 1 when equal; a monadic node inherits; a call is 4. With four equal-cost components `((R | G) | B) | A` becomes `B | (R | G)` and then, if `A` is no more expensive than that, `A | (B | (R | G))`. The backend (`binary_operator`) then evaluates left before right. The body of an inline is parsed once, so every expansion has the same order.
+3. **Propagation**: `int ir = (int)(255.0f * r);` with `r` a local is substituted into its single use, so separate statements change nothing. It stays a statement of its own when its right side reads memory (`k->r`) and a store that may alias (`n->x = ...`) sits between it and the use.
+
+fn_8013AE20 has two packs. The "type 4" block uses slots a, b, r, g = 8, 16, 24, 32: order a, b, r, g, the swapped tree of rule 2 (an inline `Pack2(r, g, b, a)` whose last argument is passed whole). The interpolation tail has `count` and `frame` (the `t` division) in 24 and 32, then r = 16, g = 8, b = 40, a = 48: order r, g, b, a. No single expression over four equal-cost operands gives that order, so the tail converts in four statements of its own before the stores:
+
+    ir = (int)(255.0f * (k->r + t * (k2->r - k->r)));   /* likewise ig, ib */
+    ia = (int)(alpha * (255.0f * (k->a + t * (k2->a - k->a))));
+    n->visible = 1; n->x = px + x; ...
+    c = ((unsigned char)ir << 24) | ((unsigned char)ig << 16) | ((unsigned char)ib << 8) | (unsigned char)ia;
+
+With this form the whole integer side of the tail matches (slots, `rlwinm r0` + three `rlwimi r0,r3`, result in r0 instead of a named `c` in r3), which the earlier drafts never had. Also seen: `c = R; c |= G; ...` breaks the `rlwimi` chain into `mr` + `or`.
+
+The float side of the tail (what took it from 26 diff lines to 0). The final instruction order comes out of two scheduler passes (Scheduler.c, before and after register allocation: critical nodes first, then the node that readies more successors, then height, then original order; the second pass adds register dependences), so the target's load order x, x2, y, y2, r, r2, b, g, g2, b2, a, a2 cannot be read back into statement order directly. The colouring order can: k->x f10, k->y f11, k->r f13, then k->g, k->b, k->a in f28, f27, f26 and the x result in f25, all handed out after the `t` conversion temporaries. That says which values are named locals and in which order they were declared (a later declaration has the lower number and is coloured later):
+
+- the four colour start values are named locals (`r0 = k->r;` ...), declared **before** the position results `qx`, `qy`; declaring `qx`/`qy` first costs about 40 lines;
+- the three scale results (`s10`, `s14`, `s18`) are declared first of all in the same block;
+- the position lerps are written `k->x + t * (k2->x - k->x)` with the field read twice (no named start value for x and y);
+- `k2 = &n->keys[n->index + 1]` is computed before `t = (float)n->frame / (float)k->count`;
+- statement order: qx, qy, the four colour starts, s10, s14, s18, then the four conversions, then the stores, then the pack.
+
+How it was found: fix the integer side first (above), then enumerate declaration orders and statement orders of the nine float locals with a register-blind score, and read the first differing register against the colouring rule instead of the total. Tools used were throwaway; the method is `tools/nonmatching_check.py --diff`.
+
+The unit also had to own its `.sdata2` range (0x806D7480..0x806D74A0: a flag word, the function's literals, a second flag word defined after the function) so the literals are emitted by the compiler: `tools/autodata_carve.py .sdata2 LO HI`.
