@@ -1348,6 +1348,19 @@ About 30 minutes, 4 compiles.
   the code addresses every string from the section start, so the object
   stays as a defined zero array.
 
+### clCGameDemoYI (GC/2.6, 2026-12-01)
+
+`src/game/anon_80210078.cpp` (was `CoinDemoScene : DemoBase` with a dummy
+key). Same recipe as clCGameDemoDN in the unit before it: base
+`clCGameDemo` from `game/types/clCGameDemoMR.h`, flags
+`-RTTI on -rostr -inline deferred,auto`, members in reverse address order.
+The unit now also owns `.data` 804ECBB0..804ECBE8 and `.sdata`
+806D03B8..806D03E0 (`data_804ECBB0.c`, `sdata_806D03B8.c` removed). The
+three `char *` at the start of `.sdata` are file-scope variables pointing at
+the model and joint names; written that way their literals come first in
+the pool, then the class names, then the ctor's `"%s_%d_joint"`, as in the
+target. First compile matched every section; 10 minutes.
+
 ### clEzTop, clEzTopForText, clEzTopInterface (blocked, 2026-12-01)
 
 The debug race-setup mode is one TU, 0x801F4EB0..0x801F6454
