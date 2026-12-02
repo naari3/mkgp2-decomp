@@ -184,9 +184,7 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
         }
         base = BSWAP16(hdr[1]);
         base <<= 16;
-        /* fakematch (hand): natural code is BSWAP16(hdr[0]). Narrowing each
-         * shifted part keeps hdr[0] in r4 until both bytes have been merged. */
-        base |= (u8)((u32)hdr[0] >> 8) | (u16)(hdr[0] << 8);
+        base |= BSWAP16(hdr[0]);
         amnet_nm3_bss_80699140.hwFlags = ReadDeviceHalf(0x80000000);
         if (amnet_nm3_bss_80699140.hwFlags & 0x100) {
             amnet_nm3_bss_80699140.prio = 0;
