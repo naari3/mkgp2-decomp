@@ -5,6 +5,11 @@
 #include "game/types/SpriteSlot.h"
 #include "game/types/Vec.h"
 
+struct BoomerangReturnState {
+    unsigned char state;
+    unsigned char step;
+};
+
 /* An item object: one entry of g_itemObjectManager (0x100 entries of 0x1EC
  * bytes, handed out by ItemObject_AllocFromPool). The tick callback runs it
  * through the states in `state` / `step`; everything a kind needs beyond the
@@ -45,6 +50,7 @@ struct ItemObject {
     /* 0x0EC */ union {
         unsigned char work[0x100];
         ItemWorkCommon common;
+        struct BoomerangReturnState boomerangReturn;  /* hand part of the boomerang, kind 0x57 */
         struct {
             unsigned char pad_00[0x20];
             float radiusScale;  /* scales both ends of the kart collision cone */
