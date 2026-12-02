@@ -11355,10 +11355,6 @@
   "src/game/clsound/fn_801913B0.c": {
     "lbl_80379554_p1": "lbl_80379554",
     "Vec3_Subtract_p7": "Vec3_Subtract",
-    "lbl_80677F40_p12": "ClSound_InitSoundSystem_bss_80677F40",
-    "lbl_80677F40_p14": "ClSound_InitSoundSystem_bss_80677F40",
-    "lbl_80677F40_p15": "ClSound_InitSoundSystem_bss_80677F40",
-    "lbl_80677F40_p16": "ClSound_InitSoundSystem_bss_80677F40",
     "fn_80194158_p16": "ClampU8",
     "fn_801913B0_ext1": "fn_801913B0",
     "fn_801913B0_ext2": "fn_801913B0",

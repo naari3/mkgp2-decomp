@@ -3,7 +3,7 @@
 #include "game/types/ClStreamSlot.h"
 
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
+extern SndSlot g_soundVoices[32];
 extern ClStreamSlot ClSound_ActiveStreams[4];
 extern int lbl_806CF010;
 extern void *lbl_806D16B4;
@@ -35,10 +35,10 @@ void ClSound_Shutdown(void) {
         lbl_806D16B8 = 0;
         lbl_806D16BC = 0;
         for (i = 0; i < 32; i++) {
-            ClSound_InitSoundSystem_bss_80678378[i].id = -1;
-            ClSound_InitSoundSystem_bss_80678378[i].group = 0xff;
-            ClSound_InitSoundSystem_bss_80678378[i].x18 = 0xff;
-            ClSound_InitSoundSystem_bss_80678378[i].flags = 0;
+            g_soundVoices[i].id = -1;
+            g_soundVoices[i].group = 0xff;
+            g_soundVoices[i].x18 = 0xff;
+            g_soundVoices[i].flags = 0;
         }
         ClSound_Initialized = 0;
         for (i = 0; i < 4; i++) {

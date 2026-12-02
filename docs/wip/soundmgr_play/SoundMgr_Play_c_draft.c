@@ -29,19 +29,19 @@ typedef struct SndQueue {
 
 extern unsigned char ClSound_Initialized;
 extern SndDef lbl_80379554[];
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-extern SndQueue ClSound_InitSoundSystem_bss_80677F40[37];
+extern SndSlot g_soundVoices[32];
+extern SndQueue g_soundQueue[37];
 
 static inline void SndQueue_Stop(unsigned int id) {
     int i;
     for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) break;
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) {
+        if (g_soundQueue[i].id == 0xFFFFFFFF) break;
+        if (id == g_soundQueue[i].id) {
             SndQueue *q;
             SndQueue *e;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 3;
-            ClSound_InitSoundSystem_bss_80677F40[i].timer = 0;
-            q = ClSound_InitSoundSystem_bss_80677F40;
+            g_soundQueue[i].state = 3;
+            g_soundQueue[i].timer = 0;
+            q = g_soundQueue;
             e = &q[i];
             for (; i > 0; e--) {
                 SndQueue t;
@@ -71,8 +71,8 @@ static inline int FindPlaying(SndSlot *slots, unsigned int id) {
 static inline int FindQueued(unsigned int id) {
     int i;
     for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) return -1;
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) return i;
+        if (g_soundQueue[i].id == 0xFFFFFFFF) return -1;
+        if (id == g_soundQueue[i].id) return i;
     }
     return -1;
 }
@@ -81,16 +81,16 @@ static inline void QueuePush(unsigned int *pid) {
     unsigned int id = *pid;
     int i = FindQueued(id);
     if (i >= 0) {
-        SndQueue *q = ClSound_InitSoundSystem_bss_80677F40;
+        SndQueue *q = g_soundQueue;
         SndQueue *d = &q[i];
         for (; i < 36; i++, d++) { int k = i + 1; d->id = q[k].id; d->state = q[k].state; d->timer = q[k].timer; }
-        ClSound_InitSoundSystem_bss_80677F40[36].id = 0xFFFFFFFF;
+        g_soundQueue[36].id = 0xFFFFFFFF;
     }
     for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) {
-            ClSound_InitSoundSystem_bss_80677F40[i].id = id;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 1;
-            ClSound_InitSoundSystem_bss_80677F40[i].timer = 10;
+        if (g_soundQueue[i].id == 0xFFFFFFFF) {
+            g_soundQueue[i].id = id;
+            g_soundQueue[i].state = 1;
+            g_soundQueue[i].timer = 10;
             break;
         }
     }
@@ -121,12 +121,12 @@ int SoundMgr_Play(unsigned int id) {
     index = id & ~0x78000000;
     variant = id & 0x78000000;
     if (index >= 490) return 0;
-    slots = ClSound_InitSoundSystem_bss_80678378;
+    slots = g_soundVoices;
     i = FindPlaying(slots, id);
     if (i >= 0) {
-        if (ClSound_InitSoundSystem_bss_80678378[i].delay != 0) return 1;
-        SndQueue_Stop(ClSound_InitSoundSystem_bss_80678378[i].id);
-        ClSound_InitSoundSystem_bss_80678378[i].flags = (ClSound_InitSoundSystem_bss_80678378[i].flags & ~6) | 4;
+        if (g_soundVoices[i].delay != 0) return 1;
+        SndQueue_Stop(g_soundVoices[i].id);
+        g_soundVoices[i].flags = (g_soundVoices[i].flags & ~6) | 4;
     }
     if (lbl_80379554[index].mode == 2) {
         unsigned char *group = &lbl_80379554[index].group;
@@ -146,10 +146,10 @@ int SoundMgr_Play(unsigned int id) {
     if (i >= 32) return 0;
     {
         SndDef *def = &lbl_80379554[index];
-        ClSound_InitSoundSystem_bss_80678378[i].flags = ((def->attributes & 2) ? 0 : 0x200) | 0x11;
-        SlotSetup(&ClSound_InitSoundSystem_bss_80678378[i], id, def);
-        if (ClSound_InitSoundSystem_bss_80678378[i].pitch != 0x2000) ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x80;
-        QueuePush(&ClSound_InitSoundSystem_bss_80678378[i].id);
+        g_soundVoices[i].flags = ((def->attributes & 2) ? 0 : 0x200) | 0x11;
+        SlotSetup(&g_soundVoices[i], id, def);
+        if (g_soundVoices[i].pitch != 0x2000) g_soundVoices[i].flags |= 0x80;
+        QueuePush(&g_soundVoices[i].id);
     }
     return 1;
 }

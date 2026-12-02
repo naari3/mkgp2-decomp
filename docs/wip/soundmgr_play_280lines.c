@@ -49,8 +49,8 @@ typedef struct SoundQueue {
 
 extern u8 ClSound_Initialized;
 extern SoundDef lbl_80379554[];
-extern SoundQueue ClSound_InitSoundSystem_bss_80677F40[];
-extern SoundSlot ClSound_InitSoundSystem_bss_80678378[];
+extern SoundQueue g_soundQueue[];
+extern SoundSlot g_soundVoices[];
 
 static inline void SoundQueue_Stop(u32 id) {
     SoundQueue *p;
@@ -58,11 +58,11 @@ static inline void SoundQueue_Stop(u32 id) {
     int i;
 
     for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) {
+        if (g_soundQueue[i].id == 0xFFFFFFFF) {
             break;
         }
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) {
-            p = &ClSound_InitSoundSystem_bss_80677F40[i];
+        if (id == g_soundQueue[i].id) {
+            p = &g_soundQueue[i];
             p->state = 3;
             p->timer = 0;
             for (; i > 0; i--) {
@@ -70,7 +70,7 @@ static inline void SoundQueue_Stop(u32 id) {
                 if (p[-1].state == 3) {
                     break;
                 }
-                q = &ClSound_InitSoundSystem_bss_80677F40[i - 1];
+                q = &g_soundQueue[i - 1];
                 tmp = *p;
                 p->id = q->id;
                 p->state = q->state;
@@ -87,10 +87,10 @@ static inline int SoundQueue_Find(u32 id) {
     int i;
 
     for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) {
+        if (g_soundQueue[i].id == 0xFFFFFFFF) {
             return -1;
         }
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) {
+        if (id == g_soundQueue[i].id) {
             return i;
         }
     }
@@ -103,21 +103,21 @@ static inline void SoundQueue_Push(SoundInfo *info) {
 
     i = SoundQueue_Find(id);
     if (i >= 0) {
-        SoundQueue *p = &ClSound_InitSoundSystem_bss_80677F40[i];
+        SoundQueue *p = &g_soundQueue[i];
         for (; i < 36; i++) {
-            SoundQueue *q = &ClSound_InitSoundSystem_bss_80677F40[i + 1];
+            SoundQueue *q = &g_soundQueue[i + 1];
             p->id = q->id;
             p->state = q->state;
             p->timer = q->timer;
             p++;
         }
-        ClSound_InitSoundSystem_bss_80677F40[36].id = 0xFFFFFFFF;
+        g_soundQueue[36].id = 0xFFFFFFFF;
     }
     for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) {
-            ClSound_InitSoundSystem_bss_80677F40[i].id = id;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 1;
-            ClSound_InitSoundSystem_bss_80677F40[i].timer = 10;
+        if (g_soundQueue[i].id == 0xFFFFFFFF) {
+            g_soundQueue[i].id = id;
+            g_soundQueue[i].state = 1;
+            g_soundQueue[i].timer = 10;
             break;
         }
     }
@@ -153,14 +153,14 @@ int SoundMgr_Play(u32 id) {
     if (index >= 0x1EA) {
         return 0;
     }
-    slots = ClSound_InitSoundSystem_bss_80678378;
+    slots = g_soundVoices;
     slot = SoundSlot_Find(slots, id);
     if (slot >= 0) {
-        if (ClSound_InitSoundSystem_bss_80678378[slot].info.x19 != 0) {
+        if (g_soundVoices[slot].info.x19 != 0) {
             return 1;
         }
-        SoundQueue_Stop(ClSound_InitSoundSystem_bss_80678378[slot].info.id);
-        ClSound_InitSoundSystem_bss_80678378[slot].flags = (ClSound_InitSoundSystem_bss_80678378[slot].flags & ~6) | 4;
+        SoundQueue_Stop(g_soundVoices[slot].info.id);
+        g_soundVoices[slot].flags = (g_soundVoices[slot].flags & ~6) | 4;
     }
     if (lbl_80379554[index].info.type == 2) {
         info = &lbl_80379554[index].info;
@@ -183,7 +183,7 @@ int SoundMgr_Play(u32 id) {
         return 0;
     }
     def = &lbl_80379554[index];
-    ns = &ClSound_InitSoundSystem_bss_80678378[i];
+    ns = &g_soundVoices[i];
     ns->flags = (((def->info.x18 >> 1) & 1) ? 0 : 0x200) | 0x11;
     ns->info.id = id;
     ns->info.group = def->info.group;
@@ -199,6 +199,6 @@ int SoundMgr_Play(u32 id) {
     if (ns->info.x14 != 0x2000) {
         ns->flags |= 0x80;
     }
-    SoundQueue_Push(&ClSound_InitSoundSystem_bss_80678378[i].info);
+    SoundQueue_Push(&g_soundVoices[i].info);
     return 1;
 }

@@ -19,7 +19,7 @@ int fn_801913B0(int index, const ClSoundVec* position) {
     ClSoundVec delta;
     float near_distance, far_distance, distance;
     int volume, pan, surround;
-    sound_id = ClSound_InitSoundSystem_bss_80678378[index].id & ~0x78000000;
+    sound_id = g_soundVoices[index].id & ~0x78000000;
     definition = &lbl_80379554[sound_id];
     near_distance = definition->near_distance;
     far_distance = definition->far_distance;
@@ -38,9 +38,9 @@ int fn_801913B0(int index, const ClSoundVec* position) {
         else if (distance <= -near_distance) surround=0;
         else surround=(int)(lbl_806D9518+lbl_806D951C*(distance/near_distance));
     }
-    if ((unsigned char)volume != ClSound_InitSoundSystem_bss_80678378[index].volume) { ClSound_InitSoundSystem_bss_80678378[index].volume=volume; ClSound_InitSoundSystem_bss_80678378[index].flags |= 0x10; }
-    if ((unsigned char)pan != ClSound_InitSoundSystem_bss_80678378[index].pan) { ClSound_InitSoundSystem_bss_80678378[index].pan=pan; ClSound_InitSoundSystem_bss_80678378[index].flags |= 0x20; }
-    if ((unsigned char)surround != ClSound_InitSoundSystem_bss_80678378[index].surround) { ClSound_InitSoundSystem_bss_80678378[index].surround=surround; ClSound_InitSoundSystem_bss_80678378[index].flags |= 0x40; }
+    if ((unsigned char)volume != g_soundVoices[index].volume) { g_soundVoices[index].volume=volume; g_soundVoices[index].flags |= 0x10; }
+    if ((unsigned char)pan != g_soundVoices[index].pan) { g_soundVoices[index].pan=pan; g_soundVoices[index].flags |= 0x20; }
+    if ((unsigned char)surround != g_soundVoices[index].surround) { g_soundVoices[index].surround=surround; g_soundVoices[index].flags |= 0x40; }
     return 1;
 }
 
@@ -68,7 +68,7 @@ unsigned char fn_801915DC(int i) {
 static inline int FindSlot(unsigned int id) {
     int i;
     for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
+        if (id == g_soundVoices[i].id && !(g_soundVoices[i].flags & 6)) {
             return i;
         }
     }
@@ -84,9 +84,9 @@ int ClSound_SetPitch(unsigned int id, unsigned short vol) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != ClSound_InitSoundSystem_bss_80678378[i].pitch) {
-            ClSound_InitSoundSystem_bss_80678378[i].pitch = vol;
-            ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x80;
+        if (vol != g_soundVoices[i].pitch) {
+            g_soundVoices[i].pitch = vol;
+            g_soundVoices[i].flags |= 0x80;
         }
         return 1;
     }
@@ -105,9 +105,9 @@ int ClSound_SetSurround(unsigned int id, unsigned char vol) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != ClSound_InitSoundSystem_bss_80678378[i].surround) {
-            ClSound_InitSoundSystem_bss_80678378[i].surround = vol;
-            ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x40;
+        if (vol != g_soundVoices[i].surround) {
+            g_soundVoices[i].surround = vol;
+            g_soundVoices[i].flags |= 0x40;
         }
         return 1;
     }
@@ -126,9 +126,9 @@ int ClSound_SetPan(unsigned int id, unsigned char vol) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != ClSound_InitSoundSystem_bss_80678378[i].pan) {
-            ClSound_InitSoundSystem_bss_80678378[i].pan = vol;
-            ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x20;
+        if (vol != g_soundVoices[i].pan) {
+            g_soundVoices[i].pan = vol;
+            g_soundVoices[i].flags |= 0x20;
         }
         return 1;
     }
@@ -147,9 +147,9 @@ int ClSound_SetVolume(unsigned int id, unsigned char vol) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != ClSound_InitSoundSystem_bss_80678378[i].volume) {
-            ClSound_InitSoundSystem_bss_80678378[i].volume = vol;
-            ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x10;
+        if (vol != g_soundVoices[i].volume) {
+            g_soundVoices[i].volume = vol;
+            g_soundVoices[i].flags |= 0x10;
         }
         return 1;
     }
@@ -166,9 +166,9 @@ extern const float lbl_806D950C;
 extern const float lbl_806D9510;
 
 static inline void SetVol(int i, unsigned char vol) {
-    if (vol != ClSound_InitSoundSystem_bss_80678378[i].scale) {
-        ClSound_InitSoundSystem_bss_80678378[i].scale = vol;
-        ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x10;
+    if (vol != g_soundVoices[i].scale) {
+        g_soundVoices[i].scale = vol;
+        g_soundVoices[i].flags |= 0x10;
     }
 }
 
@@ -308,7 +308,7 @@ int fn_80191F1C(unsigned int id) {
         return 0;
     }
     i = FindSlot(id);
-    if (i >= 0 && ClSound_InitSoundSystem_bss_80678378[i].delay) {
+    if (i >= 0 && g_soundVoices[i].delay) {
         return 0;
     }
     return 1;
@@ -327,30 +327,29 @@ int ClSound_IsActive(unsigned int id) {
 #pragma exceptions reset
 
 /* ==== game/clsound/fn_801920D4.c (0x801920D4) ==== */
-#define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p12
 #pragma exceptions on
-typedef struct SndQueue {
+typedef struct SoundQueueEntry {
     unsigned int id;
     int state;
     int timer;
-} SndQueue;
+} SoundQueueEntry;
 
 extern unsigned char ClSound_Initialized;
-extern SndQueue ClSound_InitSoundSystem_bss_80677F40[37];
+extern SoundQueueEntry g_soundQueue[37];
 
-static inline void SndQueue_Stop(unsigned int id) {
+static inline void SoundQueue_Stop(unsigned int id) {
     int i;
     for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) break;
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) {
-            SndQueue *q;
-            SndQueue *e;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 3;
-            ClSound_InitSoundSystem_bss_80677F40[i].timer = 0;
-            q = ClSound_InitSoundSystem_bss_80677F40;
+        if (g_soundQueue[i].id == 0xFFFFFFFF) break;
+        if (id == g_soundQueue[i].id) {
+            SoundQueueEntry *q;
+            SoundQueueEntry *e;
+            g_soundQueue[i].state = 3;
+            g_soundQueue[i].timer = 0;
+            q = g_soundQueue;
             e = &q[i];
             for (; i > 0; e--) {
-                SndQueue t;
+                SoundQueueEntry t;
                 int k;
                 if (e[-1].state == 3) break;
                 k = i - 1;
@@ -370,38 +369,48 @@ int fn_801920D4(void) {
     int i;
     if (!ClSound_Initialized) return 1;
     for (i = 0; i < 32; i++) {
-        ClSoundVoice *s = &ClSound_InitSoundSystem_bss_80678378[i];
+        ClSoundVoice *s = &g_soundVoices[i];
         if (s->id != 0xFFFFFFFF && !(s->flags & 6)) {
-            SndQueue_Stop(s->id);
+            SoundQueue_Stop(s->id);
             s->flags = (s->flags & ~6) | 4;
         }
     }
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_InitSoundSystem_bss_80677F40
 
 /* ==== game/clsound/fn_80192208.c (0x80192208) ==== */
 #pragma exceptions on
-typedef struct SoundQueueEntry {
-    unsigned int id;
-    int state;
-    int timer;
-} SoundQueueEntry;
 
-extern unsigned char ClSound_Initialized;
-extern SoundQueueEntry ClSound_InitSoundSystem_bss_80677F40[37];
+int fn_80192208(unsigned int group) {
+    int i;
+    if (!ClSound_Initialized) return 1;
+    for (i = 0; i < 32; i++) {
+        ClSoundVoice *s = &g_soundVoices[i];
+        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
+            SoundQueue_Stop(s->id);
+            s->flags = (s->flags & ~6) | 4;
+        }
+    }
+    return 1;
+}
+#pragma exceptions reset
 
-static inline void SoundQueue_Stop(unsigned int id) {
+/* ==== game/clsound/fn_80192348.c (0x80192348) ==== */
+#pragma exceptions on
+
+/* Same queue removal as SoundQueue_Stop; this copy declares the cursor
+   before the loop, which changes register allocation in its callers. */
+static inline void SoundQueue_Release(unsigned int h) {
+    SoundQueueEntry *e;
     int i;
     for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) break;
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) {
+        if (g_soundQueue[i].id == -1) break;
+        if (h == g_soundQueue[i].id) {
             SoundQueueEntry *q;
-            SoundQueueEntry *e;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 3;
-            ClSound_InitSoundSystem_bss_80677F40[i].timer = 0;
-            q = ClSound_InitSoundSystem_bss_80677F40;
+            g_soundQueue[i].state = 3;
+            g_soundQueue[i].timer = 0;
+            q = g_soundQueue;
             e = &q[i];
             for (; i > 0; e--) {
                 SoundQueueEntry t;
@@ -420,61 +429,6 @@ static inline void SoundQueue_Stop(unsigned int id) {
     }
 }
 
-int fn_80192208(unsigned int group) {
-    int i;
-    if (!ClSound_Initialized) return 1;
-    for (i = 0; i < 32; i++) {
-        ClSoundVoice *s = &ClSound_InitSoundSystem_bss_80678378[i];
-        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
-            SoundQueue_Stop(s->id);
-            s->flags = (s->flags & ~6) | 4;
-        }
-    }
-    return 1;
-}
-#pragma exceptions reset
-
-/* ==== game/clsound/fn_80192348.c (0x80192348) ==== */
-#define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p14
-#pragma exceptions on
-typedef struct Voice {
-    unsigned int handle;
-    int state;
-    int x8;
-} Voice;
-
-extern unsigned char ClSound_Initialized;
-extern Voice ClSound_InitSoundSystem_bss_80677F40[37];
-
-
-static inline void ReleaseVoice(unsigned int h) {
-    Voice *e;
-    int i;
-    for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].handle == -1) break;
-        if (h == ClSound_InitSoundSystem_bss_80677F40[i].handle) {
-            Voice *q;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 3;
-            ClSound_InitSoundSystem_bss_80677F40[i].x8 = 0;
-            q = ClSound_InitSoundSystem_bss_80677F40;
-            e = &q[i];
-            for (; i > 0; e--) {
-                Voice t;
-                int k;
-                if (e[-1].state == 3) break;
-                k = i - 1;
-                t = *e;
-                i--;
-                e->handle = q[k].handle;
-                e->state = q[k].state;
-                e->x8 = q[k].x8;
-                q[k] = t;
-            }
-            break;
-        }
-    }
-}
-
 int ClSound_Stop(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
@@ -482,55 +436,15 @@ int ClSound_Stop(unsigned int id) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        ReleaseVoice(ClSound_InitSoundSystem_bss_80678378[i].id);
-        ClSound_InitSoundSystem_bss_80678378[i].flags = (ClSound_InitSoundSystem_bss_80678378[i].flags & ~6) | 4;
+        SoundQueue_Release(g_soundVoices[i].id);
+        g_soundVoices[i].flags = (g_soundVoices[i].flags & ~6) | 4;
     }
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_InitSoundSystem_bss_80677F40
 
 /* ==== game/clsound/fn_80192514.c (0x80192514) ==== */
-#define SndQueue SndQueue_p15
-#define SndQueue_Stop SndQueue_Stop_p15
-#define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p15
 #pragma exceptions on
-typedef struct SndQueue {
-    unsigned int id;
-    int state;
-    int timer;
-} SndQueue;
-
-extern unsigned char ClSound_Initialized;
-extern SndQueue ClSound_InitSoundSystem_bss_80677F40[37];
-
-static inline void SndQueue_Stop(unsigned int id) {
-    int i;
-    for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == 0xFFFFFFFF) break;
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) {
-            SndQueue *q;
-            SndQueue *e;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 3;
-            ClSound_InitSoundSystem_bss_80677F40[i].timer = 0;
-            q = ClSound_InitSoundSystem_bss_80677F40;
-            e = &q[i];
-            for (; i > 0; e--) {
-                SndQueue t;
-                int k;
-                if (e[-1].state == 3) break;
-                k = i - 1;
-                t = *e;
-                i--;
-                e->id = q[k].id;
-                e->state = q[k].state;
-                e->timer = q[k].timer;
-                q[k] = t;
-            }
-            break;
-        }
-    }
-}
 
 extern unsigned char ClampU8(int a, int b, int c);
 
@@ -540,60 +454,21 @@ int fn_80192514(unsigned int group, int a) {
     if (!ClSound_Initialized) return 1;
     v = ClampU8(a, 1, 7) << 11;
     for (i = 0; i < 32; i++) {
-        ClSoundVoice *s = &ClSound_InitSoundSystem_bss_80678378[i];
+        ClSoundVoice *s = &g_soundVoices[i];
         if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
-            SndQueue_Stop(s->id);
+            SoundQueue_Stop(s->id);
             s->flags = v | ((s->flags & ~6) | 2);
         }
     }
     return 1;
 }
 #pragma exceptions reset
-#undef SndQueue
-#undef SndQueue_Stop
-#undef ClSound_InitSoundSystem_bss_80677F40
 
 /* ==== game/clsound/fn_80192688.c (0x80192688) ==== */
 #define ClampU8 fn_80194158_p16
-#define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p16
 #pragma exceptions on
-typedef struct SndPrio {
-    unsigned int id;
-    int state;
-    int x;
-} SndPrio;
 
-extern unsigned char ClSound_Initialized;
-extern SndPrio ClSound_InitSoundSystem_bss_80677F40[37];
 extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
-
-static inline void TouchPrio(unsigned int id) {
-    SndPrio *e;
-    int i;
-    for (i = 0; i < 37; i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == -1) break;
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) {
-            SndPrio *q;
-            ClSound_InitSoundSystem_bss_80677F40[i].state = 3;
-            ClSound_InitSoundSystem_bss_80677F40[i].x = 0;
-            q = ClSound_InitSoundSystem_bss_80677F40;
-            e = &q[i];
-            for (; i > 0; e--) {
-                SndPrio t;
-                int k;
-                if (e[-1].state == 3) break;
-                k = i - 1;
-                t = *e;
-                i--;
-                e->id = q[k].id;
-                e->state = q[k].state;
-                e->x = q[k].x;
-                q[k] = t;
-            }
-            break;
-        }
-    }
-}
 
 int fn_80192688(unsigned int id, unsigned char v) {
     int slot;
@@ -604,23 +479,22 @@ int fn_80192688(unsigned int id, unsigned char v) {
     slot = FindSlot(id);
     c = ClampU8(v, 1, 7);
     if (slot >= 0) {
-        TouchPrio(ClSound_InitSoundSystem_bss_80678378[slot].id);
-        ClSound_InitSoundSystem_bss_80678378[slot].flags = (c << 11) | ((ClSound_InitSoundSystem_bss_80678378[slot].flags & ~6) | 2);
+        SoundQueue_Release(g_soundVoices[slot].id);
+        g_soundVoices[slot].flags = (c << 11) | ((g_soundVoices[slot].flags & ~6) | 2);
     }
     return 1;
 }
 #pragma exceptions reset
 #undef ClampU8
-#undef ClSound_InitSoundSystem_bss_80677F40
 
 /* ==== game/SoundMgr_Play.c (0x80192884) ==== */
 #pragma exceptions on
 
-extern SoundQueueEntry ClSound_InitSoundSystem_bss_80677F40[37];
+extern SoundQueueEntry g_soundQueue[37];
 
 #define SP_DEFS lbl_80379554
-#define SP_QUEUE ClSound_InitSoundSystem_bss_80677F40
-#define SP_SLOTS ClSound_InitSoundSystem_bss_80678378
+#define SP_QUEUE g_soundQueue
+#define SP_SLOTS g_soundVoices
 
 /* fakematch (permuter): keeping the queue cursor in the caller gives the
  * two inlined queue searches their original register assignments.
@@ -846,8 +720,8 @@ void fn_80193134(unsigned char v) {
     }
     lbl_806D16C0 = v;
     for (i = 0; i < 32; i++) {
-        if (ClSound_InitSoundSystem_bss_80678378[i].id != -1) {
-            ClSound_InitSoundSystem_bss_80678378[i].flags |= (lbl_80379554[ClSound_InitSoundSystem_bss_80678378[i].id & ~0x78000000].attributes & 2) ? 0 : 0x200;
+        if (g_soundVoices[i].id != -1) {
+            g_soundVoices[i].flags |= (lbl_80379554[g_soundVoices[i].id & ~0x78000000].attributes & 2) ? 0 : 0x200;
         }
     }
 }

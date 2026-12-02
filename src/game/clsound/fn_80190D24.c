@@ -1,6 +1,6 @@
 #include "game/clsound_spatial_private.h"
 typedef struct ClSoundQueue { unsigned int id; int state, delay; } ClSoundQueue;
-extern ClSoundQueue ClSound_InitSoundSystem_bss_80677F40[37];
+extern ClSoundQueue g_soundQueue[37];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern unsigned char lbl_806CFCA0, lbl_806D16C0;
@@ -25,13 +25,13 @@ static inline void ResetVoice(ClSoundVoice* voice) {
 static inline void RemoveQueued(unsigned int id) {
     int i;
     for (i=0;i<37;i++) {
-        if (ClSound_InitSoundSystem_bss_80677F40[i].id == -1) break;
-        if (id == ClSound_InitSoundSystem_bss_80677F40[i].id) {
+        if (g_soundQueue[i].id == -1) break;
+        if (id == g_soundQueue[i].id) {
             ClSoundQueue *q;
             ClSoundQueue *e;
-            ClSound_InitSoundSystem_bss_80677F40[i].state=3;
-            ClSound_InitSoundSystem_bss_80677F40[i].delay=0;
-            q=ClSound_InitSoundSystem_bss_80677F40;
+            g_soundQueue[i].state=3;
+            g_soundQueue[i].delay=0;
+            q=g_soundQueue;
             e=&q[i];
             for (;i>0;e--) {
                 ClSoundQueue tmp;
@@ -56,7 +56,7 @@ void fn_80190D24(void) {
     unsigned int id;
     interrupts=OSDisableInterrupts();
     for (i=0;i<32;i++) {
-        voice=&ClSound_InitSoundSystem_bss_80678378[i];
+        voice=&g_soundVoices[i];
         if (voice->id == -1) continue;
         id=voice->id & ~0x78000000;
         if ((voice->flags & 6)==2) {
