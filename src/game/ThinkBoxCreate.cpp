@@ -1990,7 +1990,9 @@ int lap_p4;
 extern void *Read_U32_p4[8];
 extern AIPairRecord_p4 lbl_806793D8_p4[8];
 extern int lbl_806D1920_p4;
-extern int g_cupId_p4, g_roundIndex_p4, g_totalLaps_p4;
+/* s32 (long) in the original: the int conversion of the cup and round
+ * reads keeps them in their own registers without opt_propagation off. */
+extern long g_cupId_p4, g_roundIndex_p4, g_totalLaps_p4;
 extern const float lbl_806DA3E0_p4, lbl_806DA3E4_p4;
 extern void *GetEnemyParam_p4(void);
 extern float GetBaseSpeedMax_p4(void *, int, int);
@@ -2021,7 +2023,6 @@ int difference_p4 = AI_GetLapDifference_p4(ctrl_p4);
 return AI_CalcLapSpeedBonus_p4(kart_p4, g_totalLaps_p4 - lap_p4, difference_p4, rank_p4);
 }
 
-#pragma opt_propagation off
 
 static inline void PairSetSpeed_p4(void *ctrl_p4, float max_p4, float min_p4) {
 KartController_SetTargetSpeed_p4(ctrl_p4, 10.0f * (1000.0f * max_p4), 10.0f * (1000.0f * min_p4));
@@ -2101,7 +2102,6 @@ PairSetSpeed_p4(ctrl_p4, max_p4, min_p4);
 void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart_p4) {
 Pair_p4(self_p4, kart_p4);
 }
-#pragma opt_propagation reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
