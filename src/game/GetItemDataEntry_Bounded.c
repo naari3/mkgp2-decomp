@@ -1,9 +1,6 @@
-extern void *GetItemDataEntry(int id);
+#include "game/ItemClassTable.h"
 
-void *GetItemDataEntry_Bounded(int id)
+ItemClassRow *GetItemDataEntry_Bounded(int id)
 {
-    if (id >= 0x115) {
-        return 0;
-    }
-    return GetItemDataEntry(id);
+    return ItemClass_LookupBounded(id);
 }
