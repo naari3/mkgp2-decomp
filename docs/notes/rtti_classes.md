@@ -2782,6 +2782,15 @@ autodata `data_803F56D0.c` is gone.
   parameter. Probe sources: /tmp only; the temporaries form is in this note.
   So operator= is 2.x code, and the fix has to come from the helpers' side
   (lane 3), or from a compiler build we do not have.
+- **nsG2DLoad, helpers under GC/2.6 (lane 3, 2026-12-02)**: for
+  fn_801F6C2C the target keeps every rect load behind the preceding stack
+  store (the 1.3.x alias model). Tried under 2.6: a by-value rect (8 words
+  off), `volatile` with all 24 read orders before/after the reciprocals
+  (best 5 off), a union u16-to-float conversion, `-O4,s`,
+  `-opt noschedule`, `-fp_contract off`, `-proc 750`, `-opt nolifetimes`,
+  opt_* pragmas. None reproduce it. An implicit operator= with Name16/Mtx34
+  member classes copies in member order, not the target's order.
+  GC/1.2.5e is the only listed GC compiler we do not have (older than 1.3).
 - **std::exception / logic_error / length_error**: `ClStrPcb.cpp` matches
   under GC/2.0 as well, so the merged TU (0x80038824..0x80038F54) can be
   GC/2.0. With the classes written as in MSL (`exception` with an
