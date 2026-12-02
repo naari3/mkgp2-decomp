@@ -1474,6 +1474,78 @@ piece of the port's C++ ABI bridge) and from typed members.
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.
 
+- Eighth round (n3 thread B, 12-02):
+  - Constructors have one argument order per target now
+    (tools/ctor_order.py, ARGS_ORDER and arg_order.h removed;
+    docs/notes/port_abi.md). `rename_order.py -v` prints 0 targets.
+  - Hand-written `.ctors` initializers that only copy another unit's
+    constant are dynamic consts with the compiler's own `__sinit`:
+    clMnCardRenewFadeLength, BattleContinueSceneTimer, ContinueSceneTimer,
+    clCSSceneNextRaceBTTimer, PathFollowerCooldown (after
+    clMnCardFadeLength). Evidence for a header constant: the six
+    initializers copy only lbl_806DA848 or lbl_806DA85C, each sits right
+    after one unit's text (clMnCardT02, CardCreditFlow, ContinueScene_tail,
+    BattleContinueScene, clCSSceneNextRaceBT_tail), and
+    BattleContinueScene's copy is read by nobody (`#pragma force_active`
+    keeps it; a local `__sinit` cannot be named in FORCEACTIVE). So the
+    original was probably `const int X = <other constant>;` in a header
+    that each of these TUs includes, and the standalone units are a
+    stopgap. Folding one into its TU did not work yet (CardCreditFlow,
+    `-inline deferred -sym on`): the target has [unit text][inline virtual
+    Finish, header section][__sinit], and `__sinit` goes to the section of
+    the LAST GENERATED function. Under `-inline deferred` that is the first
+    function of the source, so it lands in a header section only when the
+    source-first function is defined in a header (checked with a dummy
+    function in a header included first: `__sinit` follows it; included
+    last: `__sinit` stays in the unit's own text). Finish as an in-class or
+    out-of-class inline is generated first (extab first, as in the target),
+    Finish out of line at the top of the .cpp gives the text order and
+    loses the extab order. What is missing is a function generated last in
+    that header (or a later one) that the link drops, e.g. a weak copy kept
+    in an earlier unit. The same question decides clMnCardT02.
+  - Still hand-written `.ctors` entries (candidates for the same
+    restoration; most build tables, not single constants): DNBressInit
+    (docs/wip/classes/clDNBress_sinit.patch), RaceDigitPositions,
+    DbgScene_InitAnimSlotArray, Cleanup_DtorMinimal,
+    StrPcb_RegisterAtExitCleanup, Sci2Card_BuildRetryReceiptLine,
+    sprite/fn_801A1714, CoinReward_lookup, resultscene_init, SpriteHandle,
+    clCSResultChallenge, FaceEffect, clGame, clFlowCard, ThinkBoxCreate,
+    STLContainer.
+  - Probes that did not land:
+    - clFlowCard `bool press = (unsigned char)(in->held == 1)` (two
+      functions): an `unsigned char` local needs neg/or/srwi at the call;
+      ChoicePanel_Update with an `unsigned char` or `int` parameter matches
+      CoinWait_TickChoice but breaks CardEntry/CardBuy (clrlwi) which pass
+      a plain bool. An inline `unsigned char InputPressed(InputState *)`
+      matches CardRead_TickCleaning but not CoinWait_TickChoice (its
+      opt_propagation off pragma emits the conversion). Calling the panel
+      as a member (`panel->Update(dir, press)`) does not move the panel
+      load after `dir` either: `this` is not evaluated last here.
+    - clCSSceneCourceAdj: the target keeps the scaled index in the entry
+      register (`add r4, r0, r4`, base in r0). &table[i], reference,
+      `models` local, `+=`, index local, unsigned index and direct
+      `table[i].field` uses all put the base in r4. A struct copy of the
+      entry gives the right roles (and 60 lines of copy).
+    - clGame constructor: the seven identical slot statements as a
+      7-count loop is 148 lines off (the target is not an unrolled loop).
+    - clCSSceneAccolade ItemTrio_Init: `h->parts[i]` forms only permute
+      the saved registers (best 40 lines against 18 for the marked form);
+      a `Part3D **p` cursor gives 16 lines, displacement 0 instead of 4.
+    - PCBCheckRecv PCBComm_Process: the natural 4-slot loop is a 2-line
+      swap (`li r8,0` against `lbz r0`).
+    - AI_CalcLapSpeedBonus common table: plain, 2D and struct-member
+      declarations are all 4 lines off.
+    - TextRenderer_Draw: `#pragma exceptions off` around the weak ResCtrl
+      destructor is still the only form without its table.
+    - clMiyoshiCardCreate (`return status == 3 ? -4 : -2`) not retried;
+      the note there covers the plain forms.
+  - Build cache: a rename in a header does not rebuild its users (link
+    fails with `undefined: fn_...` from an old object). `rm -rf
+    build/GNLJ82/src/<dir>` for the directory named in the error.
+  - A unit whose name differs between src/ and configure.py/splits.txt is
+    not built at all and main.dol stays OK: the only sign is the function
+    count (7604 / 7612). Check the count line after every unit rename.
+
 ### Who is on what (2026-12-01 15:12Z)
 
 The unit-claim issues stay the only lock; this table only says where a

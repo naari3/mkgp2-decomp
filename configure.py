@@ -1860,7 +1860,7 @@ config.libs = [
             Object(Matching, "game/fn_801DB928.c"),
             Object(Matching, "game/fn_801DB95C.c"),
             Object(Matching, "game/fn_801DB9C4.c"),
-            Object(Matching, "game/fn_801DC4DC.c"),
+            Object(Matching, "game/PathFollowerCooldown.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/fn_801DC5C0.c"),
             Object(Matching, "game/fn_801DC630.c"),
             Object(Matching, "game/fn_801DC664.c"),

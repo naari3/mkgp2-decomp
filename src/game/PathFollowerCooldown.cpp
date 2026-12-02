@@ -1,0 +1,14 @@
+/*
+ * The two cooldown lengths of the path follower in frames (static
+ * initializer at 0x801DC4DC, after PathFollower_Init and its destructor).
+ * PathFollower_Update.cpp reads the first one across stores, which only a
+ * const object allows: constants initialised from calls the compiler could
+ * not fold. Nothing reads the second.
+ */
+extern "C" {
+int fn_801DE7D4(void);
+int fn_801DE7CC(void);
+}
+
+extern const int lbl_806D1898 = fn_801DE7D4() * 60;
+extern const int lbl_806D189C = fn_801DE7CC() * 60;
