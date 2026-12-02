@@ -370,8 +370,8 @@ void *SceneCache_AcquireModel(void *spr, int phase);
 void *SceneCache_AcquireACamera(void *spr, int phase);
 extern void fn_80157B20();
 extern void fn_80157D18();
-extern unsigned char fn_80169E10(void);
-int fn_80169E20(void);
+extern unsigned char Backup_IsCardRwAvailable(void);
+int Backup_GetRegion(void);
 extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
 char *AmSys_GetInfo(void);
 int isJapanese(void);
@@ -604,7 +604,7 @@ extern void VfxSlotMgr_Update(struct VfxVec *, struct VfxVec *);
 #endif
 void __assert(char *file, int line, char *expr);
 void clStream_setVolume(int id, int vol);
-float fn_800D3184(void *a, void *b);
+float Vec3_DistanceSqrt(void *a, void *b);
 void clCSModel_SetRotation(void *p, float x, float y, float z);
 void clCSModel_SetScale(void *p, float x, float y, float z);
 void clCSModel_SetPos(void *p, float x, float y, float z);
@@ -2088,7 +2088,7 @@ public:
     virtual void Draw();
     virtual unsigned char IsDone();
     clCSPartsTitle(int arg, unsigned char flag) {
-        lang = fn_80169E20();
+        lang = Backup_GetRegion();
         f8 = 0;
         fC = 0.0f;
         f10 = flag;
@@ -4206,7 +4206,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    switch (fn_80169E20()) {
+    switch (Backup_GetRegion()) {
     case 1:
         if (IsCardValid() == 1) {
             script = lbl_8048F5BC;
@@ -4519,7 +4519,7 @@ void clCSPartsSales2::Update() {
                     PSMTXCopy(((HSD_JObj *)jobj)->mtx, this->mtx[i]);
                     Mtx44_GetTranslation_RowMajor(&to, this->mtx[i]);
                     yaw1 = Mtx44_GetYawOfPosZ_Padded(this->mtx[i]);
-                    dist = fn_800D3184(&from, &to);
+                    dist = Vec3_DistanceSqrt(&from, &to);
                     RenderObj_ItemStateMachine_Timed(this->drivers[i], 0, BuildOrientationFromYaw(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
                     col = 0;
                     if (this->timer < clCSSceneAttract_rodata_80366EF0[this->mode].fC) {
@@ -5042,7 +5042,7 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
     if (sprA != 0) {
         sprA->SetPos(320.0f, 137.0f);
     }
-    if (fn_80169E20() == 0) {
+    if (Backup_GetRegion() == 0) {
         sprB = new SceneSprite(0x13D, 1, 0);
         width = 450.0f;
     } else {
@@ -5501,7 +5501,7 @@ void clCSSceneAttract::Draw() {
             scene->Draw();
         }
         ServiceMode_UpdateScheduleGate();
-        if (fn_80169E10() && IsCardValid() == 1) {
+        if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
             if (!ServiceEnable_Get() || ServiceValue_Get()) {
                 fn_80169334(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1553, 0);
             } else if (Sci2Card_GetReceiptTestFlag()) {
@@ -5537,7 +5537,7 @@ clCSPartsSales::clCSPartsSales(int a)
 
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
-    variant = fn_80169E20();
+    variant = Backup_GetRegion();
     state = 0;
     t = lbl_806D8070;
     alpha = lbl_806D8064;
@@ -5557,13 +5557,13 @@ clCSPartsSales::clCSPartsSales(int a)
         bgmOn = 1;
     }
     if (isJapanese() == 1) {
-        if (fn_80169E10() == 1) {
+        if (Backup_IsCardRwAvailable() == 1) {
             tracks = (CourseSprTrack *)lbl_80366A64;
         } else {
             tracks = (CourseSprTrack *)lbl_80366BD8;
         }
     } else {
-        if (fn_80169E10() == 1) {
+        if (Backup_IsCardRwAvailable() == 1) {
             tracks = (CourseSprTrack *)lbl_80366848;
         } else {
             tracks = (CourseSprTrack *)lbl_8036698C;

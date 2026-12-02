@@ -19,7 +19,7 @@ extern "C" {
 extern UvCamera lbl_805DF3D0;
 extern const float lbl_806D57BC, lbl_806D57C0, lbl_806D57C4;
 extern const float lbl_806D5770, lbl_806D5790, lbl_806D57C8;
-float fn_800D3184(UvVec *, const UvVec *);
+float Vec3_DistanceSqrt(UvVec *, const UvVec *);
 void VfxSlot_SetUVScroll(void *, float, float);
 void Vec3_Copy(UvVec *, const UvVec *);
 void Vec3_Subtract_DestFirst(UvVec *, const UvVec *, const UvVec *);
@@ -39,7 +39,7 @@ void Effect_ApplyUvScrollAlong_E4(UvEffect *effect, const UvVec *position, float
     UvVec offset;
     if (!effect) return;
     if (effect->scrollEnabled) {
-        float uv = fn_800D3184(&effect->previous, position) / lbl_806D57BC;
+        float uv = Vec3_DistanceSqrt(&effect->previous, position) / lbl_806D57BC;
         if (0.033333335f < uv) uv = 0.033333335f;
         if (uv < lbl_806D57C4) uv = lbl_806D57C4;
         VfxSlot_SetUVScroll(effect->slot, uv, lbl_806D5770);

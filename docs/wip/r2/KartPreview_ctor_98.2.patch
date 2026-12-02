@@ -33,7 +33,7 @@ index 9d90b15..1b8c2f3 100644
 -extern void ResolveJointByName();
 -extern void clNormal3D_Construct();
 -extern void clNormal3D_SetFlags();
--extern void fn_8013BD7C();
+-extern void OrthoCam_Acquire();
 -extern void sprintf();
 -extern void HSD_JObjSetFlagsAll();
 -extern void HSD_JObjSetMtxDirtySub();
@@ -83,7 +83,7 @@ index 9d90b15..1b8c2f3 100644
 +extern KPJObj *ResolveJointByName(void *model, const char *name);
 +extern void clNormal3D_Construct(void *self, const char *name, int flags);
 +extern void clNormal3D_SetFlags(void *model, unsigned int flags, int b);
-+extern void fn_8013BD7C(void);
++extern void OrthoCam_Acquire(void);
 +extern int sprintf(char *buf, const char *fmt, ...);
 +extern void HSD_JObjSetFlagsAll(void *jobj, int flags);
 +extern void HSD_JObjSetMtxDirtySub(KPJObj *jobj);
@@ -204,7 +204,7 @@ index 9d90b15..1b8c2f3 100644
 -    mr r29, r5
 -    addi r30, r8, KartPreview_rodata_803600E0@l
 -    stw r0, 0x0(r28)
--    bl fn_8013BD7C
+-    bl OrthoCam_Acquire
 -    bl PreviewLight_Acquire
 -    lfs f1, lbl_806D76E0(r2)
 -    li r0, 0x0
@@ -782,7 +782,7 @@ index 9d90b15..1b8c2f3 100644
 +
 +    p->vtbl = __vt__18clCSModelInterface;
 +    p->vtbl = __vt__13clCSKartModel;
-+    fn_8013BD7C();
++    OrthoCam_Acquire();
 +    PreviewLight_Acquire();
 +    p->view_x = lbl_806D76E0;
 +    p->view_y = lbl_806D76E0;

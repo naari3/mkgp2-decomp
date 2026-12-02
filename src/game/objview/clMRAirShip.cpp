@@ -148,7 +148,7 @@ void clMRAirShip::Update() {
         }
         Vec3f old = p->position;
         Vec3f delta;
-        fn_80181EA4(&p->control[0], &p->control[1], &p->control[2], &p->position, p->time);
+        Curve_QuadBezier(&p->control[0], &p->control[1], &p->control[2], &p->position, p->time);
         Vec3_Subtract(&p->position, &old, &delta);
         p->yaw = (float)atan2(delta.x, delta.z);
     }

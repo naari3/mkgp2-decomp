@@ -69,7 +69,7 @@ void GXSetTexCopySrc(int,int,int,int);
 void GXSetTexCopyDst(int,int,int,int);
 void GXCopyTex(void *, int);
 void GXDrawDone();
-void fn_8018F14C();
+void ZProbe_SampleAll();
 void HSD_VICopyXFBAsync(int);
 void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
@@ -90,7 +90,7 @@ void InputMgr_Shutdown();
 void StrPcb_Shutdown();
 void PlayStats_ShutdownStub();
 void Backup_Shutdown();
-void fn_80255620();
+void AcLib_Shutdown();
 void fn_80287EE4(int,void *);
 void SpriteHandle_ResetAll();
 void *DVDGetFSTLocation();
@@ -303,7 +303,7 @@ static inline void FinishFrame() {
         OverlayText(1,12,29,lbl_802E9578,&g_bootState.f2C);
     }
     GXDrawDone();
-    fn_8018F14C();
+    ZProbe_SampleAll();
     SetBootColor(lbl_806CED34);
     HSD_VICopyXFBAsync(0);
     HSD_VIDrawDoneXFBAll();
@@ -344,7 +344,7 @@ static inline void Shutdown() {
     Backup_Shutdown();
     if (lbl_806D12DC) ((BootShutdownObject *)lbl_806D12DC)->Destroy(1);
     lbl_806D12DC=0;
-    fn_80255620();
+    AcLib_Shutdown();
     char *tail=(char *)OSGetArenaHi()-256;
     memset(tail,0,256);
     *(int *)tail=1;

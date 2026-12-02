@@ -12,7 +12,7 @@ static inline void ServiceFrame() {
         OverlayText(1,12,29,lbl_802E9578,g_bootState.v2C);
     }
     GXDrawDone();
-    fn_8018F14C();
+    ZProbe_SampleAll();
     ServiceColor color=lbl_806CED34;
     HSD_VIData.r=color.r; HSD_VIData.g=color.g;
     HSD_VIData.b=color.b; HSD_VIData.a=color.a;
@@ -53,7 +53,7 @@ extern "C" int ServiceButton_Handler() {
             MemoryManager_Free(lbl_806D0FC8); lbl_806D0FC8=0;
             PlayStats_ShutdownStub(); Backup_Shutdown();
             delete lbl_806D12DC; lbl_806D12DC=0;
-            fn_80255620();
+            AcLib_Shutdown();
             unsigned int *arena=(unsigned int *)((char *)OSGetArenaHi()-0x100);
             memset(arena,0,0x100); *arena=1; fn_80287EE4(0,arena);
             return 0;

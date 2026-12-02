@@ -56,7 +56,7 @@ extern void fn_8013BB1C(void *cam, float x, float y);
 extern unsigned char fn_8013BC38(void *cam);
 extern void fn_8013BBFC(void *cam);
 extern void fn_8013BB9C(void *cam);
-extern void fn_8013BCA0(void);
+extern void OrthoCam_Release(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
@@ -197,7 +197,7 @@ extern KPModelName *GetKartModelNameEntry(int chara, int kind);
 extern KPJObj *ResolveJointByName(void *model, const char *name);
 extern void clNormal3D_Construct(void *self, const char *name, int flags);
 extern void clNormal3D_SetFlags(void *model, unsigned int flags, int b);
-extern void fn_8013BD7C(void);
+extern void OrthoCam_Acquire(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void HSD_JObjSetFlagsAll(void *jobj, int flags);
 extern void HSD_JObjSetMtxDirtySub(KPJObj *jobj);
@@ -300,7 +300,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     KPJObj *src;
     int i;
 
-    fn_8013BD7C();
+    OrthoCam_Acquire();
     PreviewLight_Acquire();
     view_x = lbl_806D76E0;
     view_y = lbl_806D76E0;
@@ -465,7 +465,7 @@ clCSKartModel::~clCSKartModel() {
         if (p->obj24) {
             Object_DtorWithGXSync(p->obj24, 1);
         }
-        fn_8013BCA0();
+        OrthoCam_Release();
         PreviewLight_Release();
 
     }

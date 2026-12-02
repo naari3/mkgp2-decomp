@@ -32,7 +32,7 @@ extern "C" int acLibUpdateMedia(void) {
         } else {
             fn_80286A74(info, 0);
         }
-        fn_802947CC();
+        AmSys_Shutdown();
         fn_80286774();
         GXAbortFrame();
         VISetBlack(1);

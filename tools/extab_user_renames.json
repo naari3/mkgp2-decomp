@@ -983,7 +983,7 @@
     "Enable__16clMapEffectPartsFb": "fn_8016A26C",
     "__RTTI__16clMapEffectParts": "data_804911C4_data_806CFAB8",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
-    "__ct__10FlareStateFv": "fn_8018F100",
+    "__ct__10FlareStateFv": "ZProbe_Register",
     "__dt__10FlareStateFv": "dtor_8018F088"
   },
   "src/game/Scene_801734B0.cpp": {

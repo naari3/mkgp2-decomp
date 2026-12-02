@@ -88,7 +88,7 @@ void Vec2_RotateX(FlightVec *,const FlightVec *,float);
 void Vec2_RotateY(FlightVec *,const FlightVec *,float);
 void *KartDriver_GetJointByIdx(void *,int);
 void Mtx44_GetTranslation_RowMajor(FlightVec *,void *);
-float fn_800D3184(const FlightVec *,const FlightVec *);
+float Vec3_DistanceSqrt(const FlightVec *,const FlightVec *);
 #ifdef __MWERKS__
 void Item_ComputeYawRelativeApproach(FlightVec *,void *,FlightVec,FlightVec);
 #else
@@ -217,7 +217,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
             PARTICLES(0,0.0f)
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,15));
-            if(fn_800D3184(&item->position,&hand)<lbl_806D6324) {SET_REASON(0); return;}
+            if(Vec3_DistanceSqrt(&item->position,&hand)<lbl_806D6324) {SET_REASON(0); return;}
             item->velocity.y=lbl_806D6300; item->velocity.x*=lbl_806D6328; item->velocity.z*=lbl_806D6328;
             SET_REASON(1); return;
         }

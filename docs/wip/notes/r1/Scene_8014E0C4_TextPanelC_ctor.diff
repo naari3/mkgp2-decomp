@@ -12,8 +12,8 @@ index 21c0389..d9a3988 100644
  void TornadoEffect_SetFlagC0(void *e);
  extern void __construct_array();
 @@ -368,7 +368,7 @@ extern void fn_80157D18();
- extern unsigned char fn_80169E10(void);
- int fn_80169E20(void);
+ extern unsigned char Backup_IsCardRwAvailable(void);
+ int Backup_GetRegion(void);
  extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
 -extern void AmSys_GetInfo();
 +char *AmSys_GetInfo(void);

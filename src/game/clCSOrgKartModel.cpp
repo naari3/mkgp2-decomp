@@ -50,9 +50,9 @@ void PreviewLight_Apply(void *l);
 void fn_8013BBFC(void *cam);
 void fn_8013BB9C(void *cam);
 void PreviewLight_Deactivate(void *l);
-void fn_8013BCA0(void);
+void OrthoCam_Release(void);
 void PreviewLight_Release(void);
-void fn_8013BD7C(void);
+void OrthoCam_Acquire(void);
 void PreviewLight_Acquire(void);
 void Object_RenderJObjTree(clNormal3D *n, int mask);
 void Object_SetAnimBinding(clNormal3D *n, void *anim, int a);
@@ -199,7 +199,7 @@ static const char *tireFiles[13] = {pool_803C4E7C, pool_803C4E94, pool_803C4EAC,
 #pragma push
 #pragma optimize_for_size on
 clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag) {
-    fn_8013BD7C();
+    OrthoCam_Acquire();
     PreviewLight_Acquire();
     camA = lbl_806DAFE8;
     camB = lbl_806DAFE8;
@@ -332,7 +332,7 @@ clCSOrgKartModel::~clCSOrgKartModel() {
     if (pony != 0) {
         delete pony;
     }
-    fn_8013BCA0();
+    OrthoCam_Release();
     PreviewLight_Release();
 }
 

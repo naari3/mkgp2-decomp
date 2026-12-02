@@ -39,7 +39,7 @@ void DebugPrintf(const char *fmt, ...);
 void PSMTXRotRad(Mtx m, char axis, float rad);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
-void fn_80181EA4(const Vec3f *p0, const Vec3f *p1, const Vec3f *p2, Vec3f *out, float t);
+void Curve_QuadBezier(const Vec3f *p0, const Vec3f *p1, const Vec3f *p2, Vec3f *out, float t);
 double atan2(double y, double x);
 extern char lbl_806D8EA8[7];
 extern char lbl_806D8EB0[5];

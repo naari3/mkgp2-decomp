@@ -82,8 +82,8 @@ void dtor_8018F088(void *, int);
 void MemoryManager_TimedFree(void *);
 void *Archive_GetRootJObj(void *);
 HSD_DObj *HSD_JObjGetDObj(void *);
-void fn_801825FC(void);
-void fn_801825C8(void);
+void MObjDefaultClass_Override(void);
+void MObjDefaultClass_Restore(void);
 void fn_80182644(void *, unsigned int);
 void SetMObjFlag(void *, int);
 void HSD_DObjSetFlags(HSD_DObj *, int);
@@ -156,9 +156,9 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     this->spread = spread;
     screenW = HSD_VIData.fbWidth;
     screenH = HSD_VIData.xfbHeight;
-    fn_801825FC();
+    MObjDefaultClass_Override();
     model = new clNormal3D(res, 0);
-    fn_801825C8();
+    MObjDefaultClass_Restore();
     if (model) {
         Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
         for (dobj = HSD_JObjGetDObj(Archive_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
@@ -207,9 +207,9 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
         HSD_JObjGetTranslation(at, &pos);
         screenW = HSD_VIData.fbWidth;
         screenH = HSD_VIData.xfbHeight;
-        fn_801825FC();
+        MObjDefaultClass_Override();
         model = new clNormal3D(res, 0);
-        fn_801825C8();
+        MObjDefaultClass_Restore();
         if (model) {
             Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
             for (dobj = HSD_JObjGetDObj(Archive_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {

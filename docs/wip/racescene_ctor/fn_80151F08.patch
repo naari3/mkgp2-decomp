@@ -104,7 +104,7 @@ index 8777e0e..db771ce 100644
 -    bl SoundChannels_ClearAll
 -    bl ItemObjectManager_Init
 -    bl CourseObjectManager_Init
--    bl fn_80169E20
+-    bl Backup_GetRegion
 -    cmpwi r3, 0x2
 -    beq fn_80151F08_L_80151FB8
 -    bge fn_80151F08_L_80151FCC
@@ -687,7 +687,7 @@ index 8777e0e..db771ce 100644
 +    ItemObjectManager_Init();
 +    CourseObjectManager_Init();
 +    scripts = (char *)Scene_8014E0C4_data_8048F178;
-+    switch (fn_80169E20()) {
++    switch (Backup_GetRegion()) {
 +    case 1:
 +        if (IsCardValid() == 1) {
 +            script = (RaceScriptEntry *)(scripts + 0x444);

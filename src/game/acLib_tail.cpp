@@ -70,8 +70,8 @@ extern "C" int fn_802554DC(void) {
     return 0;
 }
 
-extern "C" void fn_80255620(void) {
-    fn_802947CC();
+extern "C" void AcLib_Shutdown(void) {
+    AmSys_Shutdown();
 }
 
 extern "C" int fn_80255640(int a, int b, int c) {

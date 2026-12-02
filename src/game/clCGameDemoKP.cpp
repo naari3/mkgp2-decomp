@@ -69,8 +69,8 @@ char *lbl_806CF4BC = "KP_callenge_player_set_joint";
 extern "C" {
 float lbl_806CF4C0 = 1.0f;
 extern void fn_8016EACC(void *);
-extern void fn_801825C8();
-extern void fn_801825FC();
+extern void MObjDefaultClass_Restore();
+extern void MObjDefaultClass_Override();
 }
 
 /* Particle/VFX holder (0x898 bytes, ctor fn_8016F010). */
@@ -268,9 +268,9 @@ clCGameDemoKP::clCGameDemoKP() {
     }
     clNormal3D_SetScale(extra, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
-    fn_801825FC();
+    MObjDefaultClass_Override();
     effect = new DemoNormal("ef_cm5_02_opening.dat", 0);
-    fn_801825C8();
+    MObjDefaultClass_Restore();
     clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     effectJoints[0] = ResolveJointByName(effect, "_circle_wind2_joint");
     effectJoints[1] = ResolveJointByName(effect, "_circle_wind4_joint");

@@ -44,7 +44,7 @@ extern KartDriver *GetKartSlotKartVariant(int);
 extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern void Vec3_Subtract(const Vec3f *, Vec3f *, Vec3f *);
 extern float PSVECSquareMag(Vec3f *);
-extern void fn_80181F18(const Vec3f *, const Vec3f *, const Vec3f *, Vec3f *, float);
+extern void Curve_SinArcPoint(const Vec3f *, const Vec3f *, const Vec3f *, Vec3f *, float);
 extern double atan2(double, double);
 extern void Object_DtorWithGXSync(clNormal3D *, int);
 extern void MemoryManager_Free(void *);
@@ -129,7 +129,7 @@ void clDKBirdB::Update() {
                         d.x = self->markers[i].pos.x;
                         d.y = self->markers[i].pos.y;
                         d.z = self->markers[i].pos.z;
-                        fn_80181F18(&sPaths[i].start, &sPaths[i].trigger, &sPaths[i].end, &self->markers[i].pos,
+                        Curve_SinArcPoint(&sPaths[i].start, &sPaths[i].trigger, &sPaths[i].end, &self->markers[i].pos,
                                     self->markers[i].t);
                         self->markers[i].rotY = atan2(self->markers[i].pos.x - d.x,
                                                       self->markers[i].pos.z - d.z);

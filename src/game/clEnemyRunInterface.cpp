@@ -368,7 +368,7 @@ int fn_801DBA58(void *);
 int fn_801DBA34(void *);
 void *fn_801DBA2C(void *);
 int PathIndex_AdvanceCircular(void *, int);
-float fn_800D3184(const PhysicsPlainVec *, const PhysicsPlainVec *);
+float Vec3_DistanceSqrt(const PhysicsPlainVec *, const PhysicsPlainVec *);
 #ifdef __MWERKS__
 void Vec3_Lerp(PhysicsPlainVec *, PhysicsPlainVec, PhysicsPlainVec, float);
 #else
@@ -550,7 +550,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
                         point.x=record->x;
                         point.y=record->y;
                         point.z=record[1].metadata;
-                        float distance=fn_800D3184(&other,&point);
+                        float distance=Vec3_DistanceSqrt(&other,&point);
                         PhysicsPlainVec delta=*(const PhysicsPlainVec *)(constants+0x474);
                         delta.set(point.x-start.x,point.y-start.y,point.z-startZ);
                         if (direction.x*delta.z-directionZ*delta.x>0.0f) {

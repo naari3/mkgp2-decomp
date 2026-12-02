@@ -11,7 +11,7 @@ extern void MemoryManager_TimedFree(void *ptr);
 extern void MemoryManager_Free(void *ptr);
 extern void PlayStats_ShutdownStub(void);
 extern void Backup_Shutdown(void);
-extern void fn_80255620(void);
+extern void AcLib_Shutdown(void);
 extern void *OSGetArenaHi(void);
 extern void *memset(void *dst, int value, unsigned int size);
 extern void fn_80287EE4(int, void *);
@@ -59,7 +59,7 @@ void Game_Shutdown(void)
     }
 
     lbl_806D12DC = 0;
-    fn_80255620();
+    AcLib_Shutdown();
 
     arena_tail = (char *)OSGetArenaHi() - 0x100;
     memset(arena_tail, 0, 0x100);

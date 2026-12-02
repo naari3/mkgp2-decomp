@@ -546,7 +546,7 @@ clCSSceneEnding::~clCSSceneEnding() {
 
 clStaffrollTask::clStaffrollTask(int n) {
     SpriteHandle_ResetAll();
-    mode = fn_80169E20();
+    mode = Backup_GetRegion();
     half = n / 2;
     idx = n;
     timer = lbl_806D8678;

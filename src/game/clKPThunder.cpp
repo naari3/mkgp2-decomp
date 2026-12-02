@@ -4,8 +4,8 @@
 extern "C" {
 extern const float lbl_806D8CD4;
 void DebugPrintf(const char *, ...);
-void fn_801825FC();
-void fn_801825C8();
+void MObjDefaultClass_Override();
+void MObjDefaultClass_Restore();
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 RenderJoint *ResolveJointByName(clNormal3D *, const char *);
 }
@@ -35,9 +35,9 @@ clKPThunder::clKPThunder(RenderJoint *at) {
     for (RenderJoint *j = GetChild(root); j; j = j->next) {
         count++;
     }
-    fn_801825FC();
+    MObjDefaultClass_Override();
     modelB = new clNormal3D((void *)"skythunder.dat", 0);
-    fn_801825C8();
+    MObjDefaultClass_Restore();
     modelA = new clNormal3D((void *)"KP_sky_kasan.dat", 1);
     if (modelB) {
         Object_SetJObjScaleXYZ(modelB, lbl_806D8CD4, lbl_806D8CD4, lbl_806D8CD4);

@@ -16,7 +16,7 @@ void Object_SetJObjRotationX(void *, float);
 void Object_SetJObjRotationY(void *, float);
 void Object_SetJObjRotationZ(void *, float);
 void Object_RenderJObjTree(void *, int);
-void fn_80181F18(const Vec3 *, const Vec3 *, const Vec3 *, Vec3 *, float);
+void Curve_SinArcPoint(const Vec3 *, const Vec3 *, const Vec3 *, Vec3 *, float);
 double atan2(double, double);
 float LookupSin(float);
 extern const float lbl_806D92F0;
@@ -84,7 +84,7 @@ void clMRPukupuku::Update() {
             s->t += lbl_806D92F8;
             ox = s->pos.x;
             oz = s->pos.z;
-            fn_80181F18(&lbl_80377368[i].p0, &lbl_80377368[i].p1, &lbl_80377368[i].p2, &s->pos, s->t);
+            Curve_SinArcPoint(&lbl_80377368[i].p0, &lbl_80377368[i].p1, &lbl_80377368[i].p2, &s->pos, s->t);
             s->yaw = atan2(s->pos.x - ox, s->pos.z - oz);
             s->bob = lbl_806D92FC * LookupSin(lbl_806D9300 * s->t) - lbl_806D9300;
             s->yaw = lbl_806D9304 * LookupSin(lbl_806D9308 * (lbl_806D930C * s->t)) + s->yaw;

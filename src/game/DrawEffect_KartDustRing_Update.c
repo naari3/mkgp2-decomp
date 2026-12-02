@@ -327,7 +327,7 @@ extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeLateralGroundPitch(&pos, a, b, c); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-extern float fn_800D3184(const Vec *a, const Vec *b);
+extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 #ifdef __MWERKS__
 extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
@@ -345,7 +345,7 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
     signed char ground;
     int i;
 
-    if (lbl_806D5740 < fn_800D3184((Vec *)(lbl_805DF3D0 + 0x80), at)) {
+    if (lbl_806D5740 < Vec3_DistanceSqrt((Vec *)(lbl_805DF3D0 + 0x80), at)) {
         return;
     }
     Vec3_Copy(&pos, at);
@@ -401,7 +401,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
     DrawEffect *e;
     int type;
 
-    if (500.0f < fn_800D3184((Vec *)(lbl_805DF3D0 + 0x80), pos)) {
+    if (500.0f < Vec3_DistanceSqrt((Vec *)(lbl_805DF3D0 + 0x80), pos)) {
         return;
     }
     Vec3_Copy(&p, pos);
@@ -531,7 +531,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
     float yaw2;
     float yaw;
 
-    if (lbl_806D5740 < fn_800D3184((Vec *)(lbl_805DF3D0 + 0x80), pos)) {
+    if (lbl_806D5740 < Vec3_DistanceSqrt((Vec *)(lbl_805DF3D0 + 0x80), pos)) {
         return;
     }
     Vec3_Copy(&p, pos);

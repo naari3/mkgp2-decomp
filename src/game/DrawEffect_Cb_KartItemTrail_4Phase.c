@@ -13,7 +13,7 @@ extern PeriodTable DrawEffect_Cb_KartItemTrail_4Phase_rodata_8032A7D0;
 extern unsigned char lbl_805DF3D0[];
 extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *driver);
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
-extern float fn_800D3184(const Vec *a, const Vec *b);
+extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 
 void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
 {
@@ -162,7 +162,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
     }
 
     if (self->flags[1]) {
-        d = (fn_800D3184(&self->pos, (Vec *)(lbl_805DF3D0 + 0x80)) - 40.0f) / 20.0f;
+        d = (Vec3_DistanceSqrt(&self->pos, (Vec *)(lbl_805DF3D0 + 0x80)) - 40.0f) / 20.0f;
         if (1.0f < d) {
             d = 1.0f;
         }

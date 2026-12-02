@@ -3,7 +3,7 @@ extern unsigned char lbl_80495B58[];
 extern void *HSD_MObjGetDefaultClass(void);
 extern void HSD_MObjSetDefaultClass(void *info);
 
-int fn_801825FC(void) {
+int MObjDefaultClass_Override(void) {
     if (lbl_806D167C != 0) {
         return 0;
     }

@@ -61,7 +61,7 @@ index c46c27b..8a89a3d 100644
 @@ -140,7 +148,7 @@ void Item_PropagateHitToDriversInRadius(HitItem *item, HitDriver *excluded)
              origin = position;
              Mtx44_TransformVec3(&position, &matrix, &origin);
-             if (fn_800D3184(&item->position, &position) < radius) {
+             if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
 -                classification = HitDriver_Classify(driver);
 +                classification = HitDriver_Classify((HitKartObject *)driver);
                  switch (classification) {

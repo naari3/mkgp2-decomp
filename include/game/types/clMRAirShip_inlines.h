@@ -10,7 +10,7 @@ extern "C" {
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 void DebugPrintf(const char *, ...);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
-void fn_80181EA4(const Vec3f *, const Vec3f *, const Vec3f *, Vec3f *, float);
+void Curve_QuadBezier(const Vec3f *, const Vec3f *, const Vec3f *, Vec3f *, float);
 double atan2(double, double);
 extern char lbl_806D8EA8[7];
 extern char lbl_806D8EB0[5];

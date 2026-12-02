@@ -20,9 +20,9 @@ MapEffectFA::MapEffectFA() {
         lbl_806D15D0 = new clNormal3D(data + 0x71c, 1);
         clNormal3D_SetScale(lbl_806D15D0, lbl_806D8C28, 0, lbl_806D8C30, lbl_806D8C28, lbl_806D8C28);
         lbl_806D15D4 = ResolveJointByName(lbl_806D15D0, data + 0x72c);
-        fn_801825FC();
+        MObjDefaultClass_Override();
         InitModels();
-        fn_801825C8();
+        MObjDefaultClass_Restore();
     }
     lbl_806D15D8++;
     position.x = lbl_806D8C28;

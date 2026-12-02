@@ -45,8 +45,8 @@ void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-void fn_801825FC(void);
-void fn_801825C8(void);
+void MObjDefaultClass_Override(void);
+void MObjDefaultClass_Restore(void);
 extern int g_cupId;
 extern int g_courseVariantIdx;
 }
@@ -255,9 +255,9 @@ clRipple::clRipple() {
     case 9: name=sDayModel; pairs=sDayPairs; count=3; break;
     }
     if (!name || !pairs) return;
-    fn_801825FC();
+    MObjDefaultClass_Override();
     model=new clNormal3D(name,0);
-    fn_801825C8();
+    MObjDefaultClass_Restore();
     cursor=(const char *)pairs;
     for (int i=0;i<count;cursor+=8,i++) {
         a=ResolveJointByName(model,((const Pair *)cursor)->a);

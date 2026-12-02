@@ -24,9 +24,9 @@ extern void PreviewLight_Apply(void *rt);
 extern void fn_8013BBFC(void *rt);
 extern void PreviewLight_Deactivate(void *rt);
 extern void fn_8013BB9C(void *rt);
-extern void fn_8013BCA0(void);
+extern void OrthoCam_Release(void);
 extern void PreviewLight_Release(void);
-extern int fn_8013BD7C(void);
+extern int OrthoCam_Acquire(void);
 extern int PreviewLight_Acquire(void);
 extern float fn_8013BA90(void *rt);
 extern float fn_8013BAE8(void *rt);
@@ -245,14 +245,14 @@ ConfettiField::~ConfettiField() {
     if (pieces) {
         MemoryManager_Free(pieces);
     }
-    fn_8013BCA0();
+    OrthoCam_Release();
     PreviewLight_Release();
 }
 
 ConfettiField::ConfettiField() {
     int i;
 
-    fn_8013BD7C();
+    OrthoCam_Acquire();
     PreviewLight_Acquire();
     size = lbl_806D788C;
     count = 10;

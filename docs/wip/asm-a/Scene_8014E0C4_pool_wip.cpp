@@ -357,8 +357,8 @@ extern void fn_8014E004();
 extern void fn_8014E028();
 extern void fn_80157B20();
 extern void fn_80157D18();
-extern unsigned char fn_80169E10(void);
-int fn_80169E20(void);
+extern unsigned char Backup_IsCardRwAvailable(void);
+int Backup_GetRegion(void);
 extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
 extern void AmSys_GetInfo();
 int isJapanese(void);
@@ -591,7 +591,7 @@ extern void Vec3_Copy();
 extern void VfxSlotMgr_Update();
 extern void __assert();
 extern void clStream_setVolume();
-extern void fn_800D3184();
+extern void Vec3_DistanceSqrt();
 extern void fn_8013D59C();
 void fn_8013D608(void *p, float x, float y, float z);
 extern void fn_8013D634();
@@ -2304,7 +2304,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     stw r0, 0x0(r30)
     bl SpriteHandle_ResetAll
     bl DrawManager_GetOrCreate
-    bl fn_80169E20
+    bl Backup_GetRegion
     stw r3, 0x4(r30)
     li r3, 0x0
     lfs f1, lbl_806D8070(r2)
@@ -2332,7 +2332,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     bl isJapanese
     cmpwi r3, 0x1
     bne fn_8014E118_L_8014E1EC
-    bl fn_80169E10
+    bl Backup_IsCardRwAvailable
     clrlwi r0, r3, 24
     cmplwi r0, 0x1
     bne fn_8014E118_L_8014E1E0
@@ -2344,7 +2344,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     stw r0, 0x24(r30)
     b fn_8014E118_L_8014E210
     fn_8014E118_L_8014E1EC:
-    bl fn_80169E10
+    bl Backup_IsCardRwAvailable
     clrlwi r0, r3, 24
     cmplwi r0, 0x1
     bne fn_8014E118_L_8014E208
@@ -2634,7 +2634,7 @@ extern "C" void Draw__16clCSSceneAttractFv(AttractPanel *self) {
             self->obj->v14();
         }
         ServiceMode_UpdateScheduleGate();
-        if (fn_80169E10() && IsCardValid() == 1) {
+        if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
             if (!ServiceEnable_Get() || ServiceValue_Get()) {
                 fn_80169334(0, 0x1553, 0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f);
             } else if (Sci2Card_GetReceiptTestFlag()) {
@@ -2979,7 +2979,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     stw r0, 0x0(r30)
     addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
-    bl fn_80169E20
+    bl Backup_GetRegion
     stw r3, 0x4(r30)
     li r4, 0x0
     lfs f0, lbl_806D8064(r2)
@@ -3056,7 +3056,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     stw r0, 0x0(r30)
     addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
-    bl fn_80169E20
+    bl Backup_GetRegion
     stw r3, 0x4(r30)
     li r0, 0x0
     lfs f0, lbl_806D8064(r2)
@@ -3711,7 +3711,7 @@ NamCamPanelC::NamCamPanelC() {
     if (sprA != 0) {
         sprA->SetPos(320.0f, 137.0f);
     }
-    if (fn_80169E20() == 0) {
+    if (Backup_GetRegion() == 0) {
         sprB = new SceneSprite(0x13D, 1, 0);
         width = 450.0f;
     } else {
@@ -5207,7 +5207,7 @@ extern "C" asm void Update__15clCSPartsSales2Fv(void) { /* 0x80151234 size:0xCD4
     fmr f30, f1
     addi r3, r1, 0x44
     addi r4, r1, 0x38
-    bl fn_800D3184
+    bl Vec3_DistanceSqrt
     fmr f0, f1
     fsubs f1, f30, f31
     fmr f30, f0
@@ -5536,7 +5536,7 @@ extern "C" asm void __ct__15clCSPartsSales2FUci(void) { /* 0x80151F08 size:0x7BC
     bl SoundChannels_ClearAll
     bl ItemObjectManager_Init
     bl CourseObjectManager_Init
-    bl fn_80169E20
+    bl Backup_GetRegion
     cmpwi r3, 0x2
     beq fn_80151F08_L_80151FB8
     bge fn_80151F08_L_80151FCC

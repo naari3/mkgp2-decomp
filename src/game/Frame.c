@@ -78,7 +78,7 @@ extern void *StrPcb_GetInstance(void);
 extern void StrPcb_OutputTick(void *pcb);
 extern void ClSound_Update(void);
 extern void FrameUpdate(void);
-extern void fn_8018F14C(void);
+extern void ZProbe_SampleAll(void);
 extern void CreditMgr_PollInsertAndPlay(int arg);
 extern void OverlayText(int, int, int, const char *, ...);
 extern void GXDrawDone(void);
@@ -160,7 +160,7 @@ void Frame_PostDrawOverlay(void) { /* 0x8002D978 size:0xC4 */
         OverlayText(1, 12, 0x1D, lbl_802E9578, &g_bootState.statB);
     }
     GXDrawDone();
-    fn_8018F14C();
+    ZProbe_SampleAll();
     {
         u32 v = lbl_806CED34;
         HSD_VIData.color48 = *(Color4 *)&v;

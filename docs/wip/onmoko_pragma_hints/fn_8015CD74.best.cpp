@@ -2442,7 +2442,7 @@ extern void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern void CObj_LoadIntoGX(VObj *cam, ResultVec *v);
 extern void CObj_ApplyViewport(VObj *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
-extern int fn_80169E20(void);
+extern int Backup_GetRegion(void);
 extern void fn_8013D738(VObj *f, float a, float b);
 extern void fn_8013D634(VObj *f, float x, float y, float z);
 extern void ClSound_PlayBgmStream(int ch, int n);
@@ -2592,7 +2592,7 @@ struct ResultFlakes : RYPair {
 
 ResultPartY::ResultPartY(int n) {
     SpriteHandle_ResetAll();
-    mode = fn_80169E20();
+    mode = Backup_GetRegion();
     half = n / 2;
     idx = n;
     x10 = lbl_806D8678;

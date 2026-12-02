@@ -40,7 +40,7 @@ extern void fn_8013BB1C(void *cam, float x, float y);
 extern unsigned char fn_8013BC38(void *cam);
 extern void fn_8013BBFC(void *cam);
 extern void fn_8013BB9C(void *cam);
-extern void fn_8013BCA0(void);
+extern void OrthoCam_Release(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);

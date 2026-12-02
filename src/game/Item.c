@@ -1382,7 +1382,7 @@ extern void ItemEffectBus_OrMask(HitEffectBus *effects, unsigned long long mask)
 extern const void *KartDriver_GetKartRootMtx_p13(HitDriver *driver);
 extern void Mtx44_TransformVec3_p13(Vec *dest, const HitMtx44 *matrix,
 const Vec *source);
-extern float fn_800D3184(const Vec *a, const Vec *b);
+extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 extern HitDescriptor g_itemDescriptorTable[];
 extern const Vec Item_PropagateHitToDriversInRadius_rodata_8032DDF4;
 static inline unsigned char HitEffect_HasProtected(const HitEffectBus *effects)
@@ -1476,7 +1476,7 @@ Mtx_TransposeToMtx44(&matrix, KartDriver_GetKartRootMtx_p13(driver));
 position = Item_PropagateHitToDriversInRadius_rodata_8032DDF4;
 origin = position;
 Mtx44_TransformVec3_p13(&position, &matrix, &origin);
-if (fn_800D3184(&item->position, &position) < radius) {
+if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
 classification = HitDriver_Classify((const HitKartObject *)driver);
 switch (classification) {
 case 1:

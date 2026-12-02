@@ -161,7 +161,7 @@ static inline void CamHolder_Free(CamHolder *h) {
     }
 }
 
-void fn_8013BCA0(void) {
+void OrthoCam_Release(void) {
     if (OrthoCam_bss_806D1550 != 0) {
         if (--OrthoCam_bss_806D1550 == 0) {
             CamHolder_Free((CamHolder *)OrthoCam_bss_806D1554);
@@ -203,7 +203,7 @@ struct OrthoCamObj {
     }
 };
 
-extern "C" int fn_8013BD7C(void) {
+extern "C" int OrthoCam_Acquire(void) {
     if (OrthoCam_bss_806D1550 == 0) {
         OrthoCamObj *v = new OrthoCamObj;
         OrthoCam_bss_806D1554 = (CamView *)v;

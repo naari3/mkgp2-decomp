@@ -55,7 +55,7 @@ extern void Mtx44_GetTranslation_RowMajor(Vec *,void *);
 extern void VfxSlot_BindResourceEx(void *,unsigned int,int);
 extern void Vec3_Subtract_DestFirst(Vec *,const Vec *,const Vec *);
 extern void Vec3_Add_DestFirst(Vec *,const Vec *,const Vec *);
-extern float fn_800D3184(const Vec *,const Vec *);
+extern float Vec3_DistanceSqrt(const Vec *,const Vec *);
 extern float Vec3_Magnitude_Wrapper(const Vec *);
 #ifdef __MWERKS__
 extern void Vec3_Scale(float,Vec *,const Vec *);
@@ -126,7 +126,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     self->scale*=lbl_806D518C;
     if(self->driver) Vec3_Add_DestFirst(&self->pos,&parent,&self->offset);
     camera=(Vec *)(lbl_805DF3D0+0x80);
-    phase=fn_800D3184(&self->pos,camera);
+    phase=Vec3_DistanceSqrt(&self->pos,camera);
     if(lbl_806D5190<phase) self->scale*=lbl_806D5194*(phase-lbl_806D5190)+lbl_806D5178;
     pos=self->pos;VfxSlot_SetPositionFromVec(&self->slot,&pos);
     VfxSlot_SetRotationZ(self->rot.z,&self->slot);VfxSlot_SetScaleUniform(self->scale,&self->slot);

@@ -40,7 +40,7 @@ static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n
 extern void Vec3_Copy(void *dst, const void *src);
 extern unsigned char *DrawEffect_SpawnDirect(void *callback);
 extern unsigned char *PcbSlot_GetByIndex(int idx);
-extern float fn_800D3184(const Vec *a, const void *b);
+extern float Vec3_DistanceSqrt(const Vec *a, const void *b);
 extern void Vec3_Subtract_DestFirst(void *out, const void *a, const void *b);
 extern float Vec3_ToPitch(const void *v);
 extern float Vec3_ToYaw(const void *v);
@@ -269,7 +269,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
     }
     case 1:
         if (c->type == 0) {
-            if (lbl_806D5270 < fn_800D3184(&pos, &c->prevPos)) {
+            if (lbl_806D5270 < Vec3_DistanceSqrt(&pos, &c->prevPos)) {
                 for (i = 4; i >= 1; i--) {
                     DrawEffect *cur = CHILD(c, i);
                     if (cur != 0 && CHILD(c, i - 1) != 0) {

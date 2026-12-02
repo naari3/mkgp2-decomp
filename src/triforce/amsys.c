@@ -472,7 +472,7 @@ s32 fn_802946A4(u8 id) {
     return 0;
 }
 
-s32 fn_802947CC(void) {
+s32 AmSys_Shutdown(void) {
     fn_8028BFB0();
     fn_8028F0E8();
     fn_80289E20();

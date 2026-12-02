@@ -36,7 +36,7 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void Vec3_Copy(void *dst, void *src);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern float fn_800D3184(void *a, void *b);
+extern float Vec3_DistanceSqrt(void *a, void *b);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float BuildOrientationFromYaw(float yaw);
 extern float FAbs_FloatAsDouble(float x);
@@ -156,7 +156,7 @@ void fn_80101A58(ItemObject *self, SealMissileWork *w)
             w->seCh = -1;
             self->subStep++;
         case 1:
-            dist = fn_800D3184(&w->anchor, &self->position);
+            dist = Vec3_DistanceSqrt(&w->anchor, &self->position);
             if (2.0f < dist) {
                 dist = 2.0f;
             }

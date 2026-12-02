@@ -9,7 +9,7 @@ extern float Vec3_Magnitude_Wrapper(const Vec *v);
 extern void Vec3_Scale(Vec *dst, const Vec *src, float scale);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 
-extern float fn_800D3184(const Vec *a, const Vec *b);
+extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 
 void ItemObject_CheckPairCollision(ItemObject *a, ItemObject *b)
 {
@@ -34,7 +34,7 @@ void ItemObject_CheckPairCollision(ItemObject *a, ItemObject *b)
         rad[i] = obj[i]->radius;
     }
 
-    if (fn_800D3184(&pos[0], &pos[1]) - rad[0] - rad[1] < 0.0f) {
+    if (Vec3_DistanceSqrt(&pos[0], &pos[1]) - rad[0] - rad[1] < 0.0f) {
         if (obj[0]->hitPriority < obj[1]->hitPriority) {
             hit[0] = 1;
             hit[1] = 0;

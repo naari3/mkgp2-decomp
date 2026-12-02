@@ -498,7 +498,7 @@ extern void Vec3_Copy(Vec3 *dst, Vec3 *src);
 extern void Vec3_Lerp(Vec3 *dst, Vec3 *a, Vec3 *b, float t);
 extern float Vec3_HorizontalYawTo(Vec3 *a, Vec3 *b);
 extern float Vec3_PitchTo(Vec3 *a, Vec3 *b);
-extern float fn_800D3184(Vec3 *a, Vec3 *b);
+extern float Vec3_DistanceSqrt(Vec3 *a, Vec3 *b);
 extern float BuildOrientationFromYaw(float a);
 extern void GetCourseBgmEntry(void);
 extern void SoundDriver_GetOrCreate(void);
@@ -1699,7 +1699,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
         }
         self->yaw = Vec3_HorizontalYawTo(&self->pos, &self->target);
         self->pitch = Vec3_PitchTo(&self->pos, &self->target);
-        self->dist = fn_800D3184(&self->pos, &self->target);
+        self->dist = Vec3_DistanceSqrt(&self->pos, &self->target);
     }
     switch (self->mode) {
     case 0: {

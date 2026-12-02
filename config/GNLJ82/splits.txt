@@ -3705,7 +3705,7 @@ game/Vec3_HorizontalDistance.c:
 	extabindex  start:0x800236E4 end:0x800236F0
 	.text       start:0x800D30F4 end:0x800D3184
 
-game/fn_800D3184.c:
+game/Vec3_DistanceSqrt.c:
 	extab       start:0x8000B0EC end:0x8000B0F4
 	extabindex  start:0x800236F0 end:0x800236FC
 	.text       start:0x800D3184 end:0x800D31FC
@@ -5883,10 +5883,10 @@ game/fn_80169DF0.c:
 	extabindex  start:0x80025FDC end:0x80025FE8
 	.text       start:0x80169DF0 end:0x80169E10
 
-game/misc3d/fn_80169E10.c:
+game/misc3d/Backup_IsCardRwAvailable.c:
 	.text       start:0x80169E10 end:0x80169E20
 
-game/misc3d/fn_80169E20.c:
+game/misc3d/Backup_GetRegion.c:
 	.text       start:0x80169E20 end:0x80169E34
 
 game/CourseMarker.cpp:
@@ -6392,10 +6392,10 @@ game/debugdraw/fn_80181D28.c:
 	extabindex  start:0x80026B40 end:0x80026B4C
 	.text       start:0x80181D28 end:0x80181EA4
 
-game/curveutil/fn_80181EA4.c:
+game/curveutil/Curve_QuadBezier.c:
 	.text       start:0x80181EA4 end:0x80181F18
 
-game/curveutil/fn_80181F18.c:
+game/curveutil/Curve_SinArcPoint.c:
 	extab       start:0x80011B28 end:0x80011B30
 	extabindex  start:0x80026B4C end:0x80026B58
 	.text       start:0x80181F18 end:0x8018201C
@@ -6420,12 +6420,12 @@ game/mobjclass/fn_80182204.cpp:
 	extabindex  start:0x80026B7C end:0x80026BA0
 	.text       start:0x80182204 end:0x801825C8
 
-game/mobjclass/fn_801825C8.c:
+game/mobjclass/MObjDefaultClass_Restore.c:
 	extab       start:0x80011B60 end:0x80011B68
 	extabindex  start:0x80026BA0 end:0x80026BAC
 	.text       start:0x801825C8 end:0x801825FC
 
-game/mobjclass/fn_801825FC.c:
+game/mobjclass/MObjDefaultClass_Override.c:
 	extab       start:0x80011B68 end:0x80011B70
 	extabindex  start:0x80026BAC end:0x80026BB8
 	.text       start:0x801825FC end:0x80182644
@@ -6799,10 +6799,10 @@ game/zprobe/dtor_8018F088.c:
 	extabindex  start:0x80026FE4 end:0x80026FF0
 	.text       start:0x8018F088 end:0x8018F100
 
-game/zprobe/fn_8018F100.c:
+game/zprobe/ZProbe_Register.c:
 	.text       start:0x8018F100 end:0x8018F14C
 
-game/zprobe/fn_8018F14C.c:
+game/zprobe/ZProbe_SampleAll.c:
 	extab       start:0x8001204C end:0x80012054
 	extabindex  start:0x80026FF0 end:0x80026FFC
 	.text       start:0x8018F14C end:0x8018F1B0

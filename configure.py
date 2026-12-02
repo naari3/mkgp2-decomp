@@ -970,7 +970,7 @@ config.libs = [
             Object(Matching, "game/Vec3_HorizontalYawTo.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Vec3_PitchTo.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Vec3_HorizontalDistance.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/fn_800D3184.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
+            Object(Matching, "game/Vec3_DistanceSqrt.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Mtx44_TransformVec3.c"),  #g2
             Object(Matching, "game/fn_800D4174.c", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/1.3"),
             Object(Matching, "game/Mtx44_FromEulerXYZTrans.c", extra_cflags=["-Cpp_exceptions on"], mw_version="GC/2.0"),
@@ -2108,8 +2108,8 @@ config.libs = [
             Object(Matching, "game/miyazakiconsole/fn_80181144.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/miyazakiconsole/fn_8018137C.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/miyazakiconsole/fn_801816AC.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/curveutil/fn_80181EA4.c"),
-            Object(Matching, "game/curveutil/fn_80181F18.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/curveutil/Curve_QuadBezier.c"),
+            Object(Matching, "game/curveutil/Curve_SinArcPoint.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/mobjclass/fn_8018201C.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/mobjclass/fn_80182138.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/mobjclass/fn_8018219C.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
@@ -2120,8 +2120,8 @@ config.libs = [
             Object(Matching, "game/debugdraw/fn_80181B7C.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/debugdraw/fn_80181D28.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/mobjclass/fn_80182204.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/mobjclass/fn_801825C8.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/mobjclass/fn_801825FC.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/mobjclass/MObjDefaultClass_Restore.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/mobjclass/MObjDefaultClass_Override.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/mobjclass/fn_80182644.c"),
             Object(Matching, "game/mobjclass/fn_80182684.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/mobjclass/TObjTranslate.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
@@ -2168,8 +2168,8 @@ config.libs = [
             Object(Matching, "game/objview/clRBBubble.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/objview/clRBShootingStar.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/zprobe/dtor_8018F088.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/zprobe/fn_8018F100.c"),
-            Object(Matching, "game/zprobe/fn_8018F14C.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/zprobe/ZProbe_Register.c"),
+            Object(Matching, "game/zprobe/ZProbe_SampleAll.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/objview/clRipple.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/objtable/fn_8019032C.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/objtable/fn_80190660.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
@@ -2255,8 +2255,8 @@ config.libs = [
             Object(Matching, "game/sprite/SpriteSystem_ReleaseResources.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/sprite/fn_801A1714.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/sprite/fn_801A175C.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/misc3d/fn_80169E10.c"),
-            Object(Matching, "game/misc3d/fn_80169E20.c"),
+            Object(Matching, "game/misc3d/Backup_IsCardRwAvailable.c"),
+            Object(Matching, "game/misc3d/Backup_GetRegion.c"),
             Object(Matching, "game/objview/DObjGetNext.c"),
             Object(Matching, "game/objview/DObjGetMObj.c"),
             Object(Matching, "game/bitread/fn_8018B248.c"),

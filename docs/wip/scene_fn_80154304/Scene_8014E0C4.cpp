@@ -365,8 +365,8 @@ void *fn_8014E004(void *spr, int phase);
 void *fn_8014E028(void *spr, int phase);
 extern void fn_80157B20();
 extern void fn_80157D18();
-extern unsigned char fn_80169E10(void);
-int fn_80169E20(void);
+extern unsigned char Backup_IsCardRwAvailable(void);
+int Backup_GetRegion(void);
 extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
 extern void AmSys_GetInfo();
 int isJapanese(void);
@@ -591,7 +591,7 @@ void Vec3_Copy(void *dst, void *src);
 void VfxSlotMgr_Update(struct VfxVec eye, struct VfxVec target);
 void __assert(char *file, int line, char *expr);
 void clStream_setVolume(int id, int vol);
-float fn_800D3184(void *a, void *b);
+float Vec3_DistanceSqrt(void *a, void *b);
 void fn_8013D59C(void *p, float x, float y, float z);
 void fn_8013D608(void *p, float x, float y, float z);
 void fn_8013D634(void *p, float x, float y, float z);
@@ -2395,7 +2395,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     stw r0, 0x0(r30)
     bl SpriteHandle_ResetAll
     bl DrawManager_GetOrCreate
-    bl fn_80169E20
+    bl Backup_GetRegion
     stw r3, 0x4(r30)
     li r3, 0x0
     lfs f1, lbl_806D8070(r2)
@@ -2423,7 +2423,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     bl isJapanese
     cmpwi r3, 0x1
     bne fn_8014E118_L_8014E1EC
-    bl fn_80169E10
+    bl Backup_IsCardRwAvailable
     clrlwi r0, r3, 24
     cmplwi r0, 0x1
     bne fn_8014E118_L_8014E1E0
@@ -2435,7 +2435,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     stw r0, 0x24(r30)
     b fn_8014E118_L_8014E210
     fn_8014E118_L_8014E1EC:
-    bl fn_80169E10
+    bl Backup_IsCardRwAvailable
     clrlwi r0, r3, 24
     cmplwi r0, 0x1
     bne fn_8014E118_L_8014E208
@@ -2725,7 +2725,7 @@ extern "C" void Draw__16clCSSceneAttractFv(AttractPanel *self) {
             self->obj->v14();
         }
         ServiceMode_UpdateScheduleGate();
-        if (fn_80169E10() && IsCardValid() == 1) {
+        if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
             if (!ServiceEnable_Get() || ServiceValue_Get()) {
                 fn_80169334(0, 0x1553, 0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f);
             } else if (Sci2Card_GetReceiptTestFlag()) {
@@ -3070,7 +3070,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     stw r0, 0x0(r30)
     addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
-    bl fn_80169E20
+    bl Backup_GetRegion
     stw r3, 0x4(r30)
     li r4, 0x0
     lfs f0, lbl_806D8064(r2)
@@ -3147,7 +3147,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     stw r0, 0x0(r30)
     addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
-    bl fn_80169E20
+    bl Backup_GetRegion
     stw r3, 0x4(r30)
     li r0, 0x0
     lfs f0, lbl_806D8064(r2)
@@ -3802,7 +3802,7 @@ NamCamPanelC::NamCamPanelC() {
     if (sprA != 0) {
         sprA->SetPos(320.0f, 137.0f);
     }
-    if (fn_80169E20() == 0) {
+    if (Backup_GetRegion() == 0) {
         sprB = new SceneSprite(0x13D, 1, 0);
         width = 450.0f;
     } else {
@@ -4963,7 +4963,7 @@ extern "C" void Update__15clCSPartsSales2Fv(RaceScene *self) {
                     PSMTXCopy((char *)jobj + 0x44, self->mtx[i]);
                     Mtx44_GetTranslation_RowMajor(&to, self->mtx[i]);
                     yaw1 = Mtx44_GetYawOfPosZ_Padded(self->mtx[i]);
-                    dist = fn_800D3184(&from, &to);
+                    dist = Vec3_DistanceSqrt(&from, &to);
                     RenderObj_ItemStateMachine_Timed(self->drivers[i], 0, BuildOrientationFromYaw(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
                     col = 0;
                     if (self->timer < Scene_8014E0C4_rodata_80366EF0[self->mode].fC) {
@@ -5126,7 +5126,7 @@ RaceSceneC::RaceSceneC(unsigned char card, int mode) {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    switch (fn_80169E20()) {
+    switch (Backup_GetRegion()) {
     case 1:
         if (IsCardValid() == 1) {
             script = lbl_8048F5BC;

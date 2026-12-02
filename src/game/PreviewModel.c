@@ -36,8 +36,8 @@ extern void fn_8013BB1C(void *cam, float x, float y);
 extern unsigned char fn_8013BC38(void *cam);
 extern void fn_8013BBFC(void *cam);
 extern void fn_8013BB9C(void *cam);
-extern int fn_8013BD7C(void);
-extern void fn_8013BCA0(void);
+extern int OrthoCam_Acquire(void);
+extern void OrthoCam_Release(void);
 extern void *PreviewLight_Get(void);
 extern void PreviewLight_Apply(void *rt);
 extern void PreviewLight_Deactivate(void *rt);
@@ -219,7 +219,7 @@ extern "C" void PreviewModel_RenderLayer(int layer) {
 extern "C++" PreviewList::~PreviewList() {}
 
 extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
-    fn_8013BD7C();
+    OrthoCam_Acquire();
     PreviewLight_Acquire();
     model = 0;
     x = lbl_806D76E0;
@@ -237,7 +237,7 @@ clCSModel::~clCSModel() {
     if (model) {
         delete model;
     }
-    fn_8013BCA0();
+    OrthoCam_Release();
     PreviewLight_Release();
 }
 

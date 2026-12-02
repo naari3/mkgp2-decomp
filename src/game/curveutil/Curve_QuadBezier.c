@@ -1,6 +1,6 @@
 #include "game/types/Vec3f.h"
 
-void fn_80181EA4(const Vec3f *p0, const Vec3f *p1, const Vec3f *p2, Vec3f *out, float t) {
+void Curve_QuadBezier(const Vec3f *p0, const Vec3f *p1, const Vec3f *p2, Vec3f *out, float t) {
     float u = 1.0f - t;
     float uu = u * u;
     float b1 = 2.0f * t * u;

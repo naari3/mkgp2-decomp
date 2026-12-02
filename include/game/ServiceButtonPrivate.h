@@ -44,7 +44,7 @@ void SetSyncTarget(int);
 void Timer_Decrement();
 void PCBComm_Process(int,int);
 void OverlayText(int,int,int,char *,...);
-void GXDrawDone(); void fn_8018F14C();
+void GXDrawDone(); void ZProbe_SampleAll();
 void HSD_VICopyXFBAsync(int); void HSD_VIDrawDoneXFBAll();
 void VIWaitForRetrace(); void GXInvalidateTexAll();
 void Sci2Card_Tick(void *); void fn_802554DC();
@@ -56,7 +56,7 @@ void PcbComm_Shutdown(); void FreeMediaBuffers();
 void CardTaskManager_Dtor(void *,int); void Sci2Card_Shutdown();
 void ClSound_Shutdown(); void InputMgr_Shutdown(); void StrPcb_Shutdown();
 void MemoryManager_TimedFree(void *); void MemoryManager_Free(void *);
-void PlayStats_ShutdownStub(); void Backup_Shutdown(); void fn_80255620();
+void PlayStats_ShutdownStub(); void Backup_Shutdown(); void AcLib_Shutdown();
 void *OSGetArenaHi(); void *memset(void *,int,unsigned long);
 void fn_80287EE4(int,void *);
 }
