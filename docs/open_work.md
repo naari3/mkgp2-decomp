@@ -180,6 +180,20 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `extrwi r0; mr r29,r0` copy, and the prototype is shared.
 - clMiyoshiCardCreate goto, clMnPopup fn_80203E30: ternary, if/else, switch
   and result-variable forms all let the peephole merge the two exits.
+- (lane 3, 2026-12-02) Removed in G2DLoad.cpp: the integer-address
+  helpers. Under GC/2.5+ a pointer-to-const PARAMETER gets its own alias set,
+  so its loads are hoisted above earlier stack stores; a plain `T *`
+  parameter keeps them in order (regalloc_patterns 130 has the same rule from
+  TornadoEffect). Check this first wherever a 2.x unit uses a volatile or a
+  cast to keep loads behind stores. Tried without result:
+  SpecialFaceMesh_Raycast (clPlaneHitManager): every const/non-const mix of
+  `from`/`to`, field and struct copies of the endpoints and delta, the
+  delta precomputed in a local, all orders: best 24 words off; the target
+  reloads `from` (not `to`) after storing `ray.delta`. Hinoko::Spawn's
+  SetEmberPosition (clDNStartDino): without the volatile the instructions
+  are the same and only the velocity registers differ (13 words); a
+  non-const position, `Vec3f *vel = &ember->vel`, a scale local and
+  `sx = v * sx` forms all give the same 13.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
