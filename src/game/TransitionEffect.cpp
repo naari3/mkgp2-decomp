@@ -401,8 +401,14 @@ extern "C" int ShadowBillboard_SetEffectParams(TransitionEffectView *self, int m
     return 1;
 }
 
-/* The target keeps copies that copy propagation would fold here. */
-#pragma opt_propagation off
+/* The view transform goes through a null-checking helper. The check on
+ * &position folds away, but it splits the block, so the camera table base
+ * stays in a saved register from the top of the function (no
+ * opt_propagation pragma needed). */
+static inline void TransformToView(MtxPtr m, Vec *v)
+{
+    if (v) PSMTXMultVec(m, v, v);
+}
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self, float fade, float angle)
 {
     const Vec *camera = TransitionEffect_rodata_80311CA0;
@@ -411,7 +417,7 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
     position.x = 0.0f;
     position.y = 0.0f;
     position.z = (-5e+02f) * fade + (-1e+03f) * (1.0f - fade);
-    PSMTXMultVec(matrix, &position, &position);
+    TransformToView(matrix, &position);
     Object_SetJObjPositionXYZ(self->holder.object, position.x, position.y, position.z);
     Object_SetJObjScaleXYZ(self->holder.object, 4e+01f, 4e+01f, 4e+01f);
     Object_SetColorRGBA(self->holder.object, 0, fade, fade, fade, fade);
@@ -451,7 +457,6 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
     ScreenPosition(x0, y1); ScreenColor(r,g,b,a);
     RestoreScreenChannel();
 }
-#pragma opt_propagation reset
 
 /* fakematch: with automatic inlining on, RenderPass would swallow this. */
 #pragma dont_inline on
