@@ -28,28 +28,6 @@ static inline unsigned char FindBonus(signed char cc, const AILapRule *table, si
     }
     return 0;
 }
-/* The non-race common table is searched by name, not through the table
- * parameter: the target folds the member offset into the index
- * (`addi rI, rI, 0x10; lfsx f1, rBase, rI`) only for this copy.
- * fakematch (hand): the float-array view of the table gives that form.
- * natural: *bonus = kAILapBonusRules_NonRaceCommon[i].bonus; */
-static inline unsigned char FindBonusCommon(signed char cc, signed char round,
-                                     int kart, signed char laps, int difference, signed char rank, float *bonus) {
-    int i = 0;
-    for (; kAILapBonusRules_NonRaceCommon[i].cc != -100; ++i) {
-        const AILapRule *p = &kAILapBonusRules_NonRaceCommon[i];
-        if ((p->cc == -1 || cc == p->cc) &&
-            (p->round == -1 || round == p->round) &&
-            (p->kart == -1 || kart == -1 || kart == p->kart) &&
-            (p->remainingLaps == -1 || laps == p->remainingLaps - 1) &&
-            p->minDifference <= difference && p->maxDifference >= difference &&
-            (p->excludedRank == -1 || rank != p->excludedRank - 1)) {
-            *bonus = ((const float *)kAILapBonusRules_NonRaceCommon)[i * 5 + 4];
-            return 1;
-        }
-    }
-    return 0;
-}
 /* The three rule tables are indexed [variant or cc][course][round or section]
  * (docs/regalloc_patterns.md section 134). `course` is a block local each
  * time: with `cup - 1` written inside the subscript the constant is folded
@@ -74,7 +52,14 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
             FindBonus(g_ccClass, kAILapBonusRuleTable_RaceFallback[variant][course][round], round, kart, laps, difference, rank, &bonus);
         }
     } else {
-        if (!FindBonusCommon(g_ccClass, round, kart, laps, difference, rank, &bonus)) {
+        /* fakematch (hand): the common table goes through a cast of its own
+         * type. With the cast the bonus read folds the member offset into
+         * the index (`addi rI, rI, 0x10; lfsx f1, rBase, rI`) as the target
+         * does for this copy only; without it the offset is the load's
+         * displacement (docs/regalloc_patterns.md section 135).
+         * natural: unknown; probably the table's declared type differs from
+         * the parameter's, so that the call converts it. */
+        if (!FindBonus(g_ccClass, (const AILapRule *)kAILapBonusRules_NonRaceCommon, round, kart, laps, difference, rank, &bonus)) {
             int course = cup - 1;
             FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, laps, difference, rank, &bonus);
         }
