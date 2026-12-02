@@ -484,6 +484,9 @@ Tried without result this round:
   example HeapStats.c, StrPcb_Lifetime_nm1.cpp, FlowDispatcher_ScopedTimer.c);
   generation order gives both tables the same order, so these look like the
   original linker's doing rather than source order.
+- clItemBoxResponder_SpawnDebris pointer walk: `particles[i]` is 81 lines;
+  a `BoxParticle *pp` stepped in the body or in the for header: 27 (one
+  instruction longer).
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
