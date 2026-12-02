@@ -12,8 +12,13 @@ extern unsigned char lbl_805DF3D0[];
 extern const ChildOffsets DrawEffect_KartWheel_TripleChildUpdate_rodata_8032A76C;
 extern double sin(double x);
 
-#define CH (*(unsigned char **)(d + 0x10 + i * 4))
-#define C(o) (*(float *)(CH + (o)))
+/* The wheel effect's view of itself from 0xCC on: three sub-effects. */
+typedef struct WheelTrio {
+    unsigned char pad00[0x10];
+    DrawEffect *child[3];  /* 0xDC */
+} WheelTrio;
+
+#define CH (d->child[i])
 
 /* Keep the offset and child-size products separate: each rounds to float. */
 static inline float ChildLineScale(float inverseLength, float offset,
@@ -30,7 +35,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
     Vec dir;
     ChildOffsets offs;
     Vec cpos;
-    unsigned char *d;
+    WheelTrio *d;
     float len;
     float s1;
     float s2;
@@ -43,7 +48,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
     int i;
 
     if (self != 0) {
-        d = (unsigned char *)self + 0xCC;
+        d = (WheelTrio *)&self->target;
         Vec3_Subtract_DestFirst(&diff, &self->pos, pos);
         len = Vec3_Magnitude_Wrapper(&diff);
         if (0.1f < len) {
@@ -57,19 +62,19 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
         self->slot.alpha = alpha;
         for (i = 0; i < 3; i++) {
             if (CH != 0) {
-                C(0x2C) = alpha;
+                CH->slot.alpha = alpha;
                 switch (self->variant) {
                 case 0:
-                    *(float *)(CH + 0xB0) = scale;
+                    CH->scale = scale;
                     break;
                 case 0x5B:
-                    *(float *)(CH + 0xB0) = s1;
+                    CH->scale = s1;
                     break;
                 case 0x5C:
-                    *(float *)(CH + 0xB0) = s2;
+                    CH->scale = s2;
                     break;
                 case 0x5D:
-                    *(float *)(CH + 0xB0) = s2;
+                    CH->scale = s2;
                     break;
                 }
                 switch (self->variant) {
@@ -87,30 +92,30 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
                 Vec3_Subtract_DestFirst(&dir, &self->pos, (Vec *)(lbl_805DF3D0 + 0x80));
                 len = Vec3_Magnitude_Wrapper(&dir);
                 len = 1.0f / len;
-                Vec3_Scale(&dir, &dir, ChildLineScale(len, offs.v[i], C(0xB0), k));
-                Vec3_Add_DestFirst(V_(CH, 0x8C), &self->pos, &dir);
+                Vec3_Scale(&dir, &dir, ChildLineScale(len, offs.v[i], CH->scale, k));
+                Vec3_Add_DestFirst(&CH->pos, &self->pos, &dir);
                 if (i != 0) {
-                    t = C(0x150);
+                    t = CH->param[0];
                     t += 0.008333334f;
                     if (1.0f < t) {
                         t = 0.0f;
-                        *(float *)(CH + 0xA0) =
+                        CH->rot.z =
                             0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
                     }
-                    C(0x150) = t;
-                    C(0x90) += s3 * t + -1.0f;
-                    C(0xA0) = BuildOrientationFromYaw(0.006544983f + C(0xA0));
+                    CH->param[0] = t;
+                    CH->pos.y += s3 * t + -1.0f;
+                    CH->rot.z = BuildOrientationFromYaw(0.006544983f + CH->rot.z);
                     sn = sin(0.017453289f * (360.0f * t + 270.0f));
-                    C(0x2C) = C(0x2C) * ((1.0f + sn) / 2.0f);
+                    CH->slot.alpha = CH->slot.alpha * ((1.0f + sn) / 2.0f);
                 }
                 if (i != 0) {
-                    *(float *)(CH + 0x2C) = 0.0f;
+                    CH->slot.alpha = 0.0f;
                 }
-                cpos = *V_(CH, 0x8C);
-                VfxSlot_SetPositionFromVec(SLOT(CH), &cpos);
-                VfxSlot_SetRotationZ(SLOT(CH), C(0xA0));
-                VfxSlot_SetScaleUniform(SLOT(CH), C(0xB0));
-                *(unsigned char *)(CH + 0x28) = 1;
+                cpos = CH->pos;
+                VfxSlot_SetPositionFromVec(&CH->slot, &cpos);
+                VfxSlot_SetRotationZ(&CH->slot, CH->rot.z);
+                VfxSlot_SetScaleUniform(&CH->slot, CH->scale);
+                CH->slot.visible = 1;
             }
         }
     }
