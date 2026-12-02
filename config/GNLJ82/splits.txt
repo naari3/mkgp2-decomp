@@ -3522,7 +3522,7 @@ game/DrawEffect_Cb_KartTwoPlaneRing_Tick.c:
 	.sdata2     start:0x806D5640 end:0x806D5658
 
 game/autodata/sdata2_806D5658.c:
-	.sdata2     start:0x806D5658 end:0x806D6E18
+	.sdata2     start:0x806D5658 end:0x806D5AB8
 
 game/DrawEffect_SmokePuff_Update.c:
 	extab       start:0x8000AB20 end:0x8000AB28
@@ -4040,6 +4040,10 @@ game/Item.c:
 	extabindex  start:0x80023A20 end:0x80023BAC
 	.text       start:0x800D8E20 end:0x800DCA70
 	.data       start:0x8041E8B0 end:0x8041EB88
+	.sdata2     start:0x806D5AB8 end:0x806D5B60
+
+game/autodata/sdata2_806D5B60.c:
+	.sdata2     start:0x806D5B60 end:0x806D6E18
 
 game/ItemHit_Dispatch.cpp:
 	extab       start:0x8000B464 end:0x8000B46C

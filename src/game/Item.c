@@ -105,7 +105,6 @@ return y_p0;
 }
 return x_p0;
 }
-extern const float lbl_806D5AC8_p0;
 extern float Vec3_Magnitude_Wrapper_p0(const Vec3f_p0 *);
 extern void Vec3_Scale_p0(Vec3f_p0 *out_p0, const Vec3f_p0 *v_p0, float s_p0);
 extern void Vec3_Add_DestFirst_p0(Vec3f_p0 *out_p0, const Vec3f_p0 *a_p0, const Vec3f_p0 *b_p0);
@@ -117,11 +116,11 @@ if (owner_p0 == 0) {
 return;
 }
 mag_p0 = Vec3_Magnitude_Wrapper_p0(dir_p0);
-if (mag_p0 == lbl_806D5AC8_p0) {
+if (!mag_p0) {
 return;
 }
 Vec3_Scale_p0(&step_p0, dir_p0, 0.5f * (1.0f / mag_p0));
-step_p0.y_p0 = lbl_806D5AC8_p0;
+step_p0.y_p0 = (0.0f);
 Vec3_Add_DestFirst_p0(pos_p0, pos_p0, &step_p0);
 }
 #pragma cplusplus reset
@@ -166,16 +165,12 @@ extern void Vec3_Copy_p1(Vec3_p1 *out_p1, const Vec3_p1 *in_p1);
 extern void GetSpawnPosition_p1(Vec3_p1 *out_p1, float x_p1, float y_p1, float z_p1);
 extern float Vec3_Magnitude_Wrapper_p1(Vec3_p1 *v_p1);
 extern void Vec3_Scale_p1(Vec3_p1 *out_p1, const Vec3_p1 *in_p1, float scale_p1);
-extern const float lbl_806D5AB8_p1;
-extern const float lbl_806D5AC8_p1;
-extern const float lbl_806D5AD0_p1;
 extern u8_p1 g_finalLapCoinJumpEnabled_p1;
 extern int ItemAlias_HitRemapLookup_p1(int alias_p1);
 extern int ItemAlias_DestToSource_p1(int alias_p1, int zero_p1);
 extern u8_p1 ItemAliasTable_LookupSlotIndex_p1(u8_p1 source_p1);
 extern void *KartDriver_GetJointByIdx_p1(KartDriverView_p1 *driver_p1, int index_p1);
 extern float BuildOrientationFromYaw_p1(float angle_p1);
-extern const float lbl_806D5AD4_p1;
 void Item_PrepareHitRebound(ItemView_p1 *item_p1, Vec3_p1 *rebound_p1, Vec3_p1 *oldPosition_p1,
 int *state_p1)
 {
@@ -190,11 +185,11 @@ Mtx44_GetTranslation_RowMajor_p1(
 Vec3_Subtract_DestFirst_p1(&item_p1->velocity_p1, &item_p1->velocity_p1, &item_p1->position_p1);
 Vec3_Subtract_DestFirst_p1(&item_p1->velocity_p1, &item_p1->velocity_p1, &item_p1->position_p1);
 Vec3_Copy_p1(oldPosition_p1, &item_p1->position_p1);
-GetSpawnPosition_p1(&item_p1->position_p1, lbl_806D5AC8_p1, lbl_806D5AC8_p1,
-lbl_806D5AC8_p1);
+GetSpawnPosition_p1(&item_p1->position_p1, (0.0f), (0.0f),
+(0.0f));
 Vec3_Subtract_DestFirst_p1(rebound_p1, &item_p1->velocity_p1, &kartPosition_p1);
 Vec3_Scale_p1(rebound_p1, rebound_p1,
-lbl_806D5AD0_p1 * (lbl_806D5AB8_p1 / Vec3_Magnitude_Wrapper_p1(rebound_p1)));
+(13.0f) * ((1.0f) / Vec3_Magnitude_Wrapper_p1(rebound_p1)));
 if (item_p1->driver_p1 == 0) {
 allowed_p1 = 0;
 } else {
@@ -261,13 +256,13 @@ void *dispatcher_p1;
 if (item_p1 == 0) {
 return 1;
 }
-if (lbl_806D5AB8_p1 == *progress_p1) {
+if ((1.0f) == *progress_p1) {
 return 1;
 }
-*progress_p1 += lbl_806D5AD4_p1;
-if (lbl_806D5AB8_p1 < *progress_p1) {
-*progress_p1 = lbl_806D5AB8_p1;
-item_p1->tetherAlpha_p1 = lbl_806D5AC8_p1;
+*progress_p1 += (0.02f);
+if ((1.0f) < *progress_p1) {
+*progress_p1 = (1.0f);
+item_p1->tetherAlpha_p1 = (0.0f);
 alias_p1 = ItemAlias_HitRemapLookup_p1(item_p1->alias_p1);
 driver_p1 = item_p1->driver_p1;
 if (driver_p1 != 0 && alias_p1 != -1) {
@@ -283,7 +278,7 @@ Mtx44_GetTranslation_RowMajor_p1(
 &jointPosition_p1, KartDriver_GetJointByIdx_p1(item_p1->driver_p1, 13));
 Vec3_Subtract_DestFirst_p1(&item_p1->position_p1, &jointPosition_p1, &item_p1->velocity_p1);
 Vec3_Scale_p1(&item_p1->position_p1, &item_p1->position_p1, *progress_p1);
-item_p1->tetherAlpha_p1 = tetherScale_p1 * (lbl_806D5AB8_p1 - *progress_p1);
+item_p1->tetherAlpha_p1 = tetherScale_p1 * ((1.0f) - *progress_p1);
 item_p1->yaw_p1 = BuildOrientationFromYaw_p1(item_p1->yaw_p1 + yawStep_p1);
 item_p1->pitch_p1 = BuildOrientationFromYaw_p1(item_p1->pitch_p1 + pitchStep_p1);
 return 0;
@@ -340,14 +335,6 @@ if (*t_p2 != 0) {
 (*t_p2)--;
 }
 }
-extern const float lbl_806D5AB8_p2;
-extern const float lbl_806D5AC8_p2;
-extern const float lbl_806D5ACC_p2;
-extern const float lbl_806D5AD8_p2;
-extern const float lbl_806D5ADC_p2;
-extern const float lbl_806D5AE0_p2;
-extern const float lbl_806D5AE4_p2;
-extern const float lbl_806D5AE8_p2;
 extern float FAbs_FloatAsDouble_p2(float x_p2);
 extern float Vec3_HorizontalMagnitude_p2(const Vec_p2 *v_p2);
 extern void Vec3_ScaleXZ_p2(Vec_p2 *out_p2, const Vec_p2 *in_p2, float s_p2);
@@ -369,32 +356,34 @@ float target_p2;
 float h_p2;
 float len_p2;
 Vec3_Copy_p2(&tmp_p2, (Vec_p2 *)(anchor_p2 + 0xA0));
-h_p2 = lbl_806D5AD8_p2 * *(float *)(anchor_p2 + 0xC4);
+h_p2 = (5e+01f) * *(float *)(anchor_p2 + 0xC4);
 {
-unsigned int gainOfs_p2 = 0x10C;
-inner_p2 = lbl_806D5ADC_p2 * *(float *)(anchor_p2 + 0xC4) * *(float *)(anchor_p2 + gainOfs_p2);
-outer_p2 = lbl_806D5AE0_p2 * *(float *)(anchor_p2 + 0xC4) * *(float *)(anchor_p2 + gainOfs_p2);
+
+inner_p2 = (1e+01f) * *(float *)(anchor_p2 + 0xC4) * *(float *)(anchor_p2 + 0x10C);
+outer_p2 = (4e+01f) * *(float *)(anchor_p2 + 0xC4) * *(float *)(anchor_p2 + 0x10C);
 }
-if (FAbs_FloatAsDouble_p2(h_p2 - off_p2->y_p2) < lbl_806D5AB8_p2) {
+if (FAbs_FloatAsDouble_p2(h_p2 - off_p2->y_p2) < (1.0f)) {
 off_p2->y_p2 = h_p2;
 } else if (off_p2->y_p2 < h_p2) {
-off_p2->y_p2 += lbl_806D5AB8_p2;
+off_p2->y_p2 += (1.0f);
 } else {
-off_p2->y_p2 -= lbl_806D5AB8_p2;
+off_p2->y_p2 -= (1.0f);
 }
 target_p2 = inner_p2 + off_p2->y_p2 * ((outer_p2 - inner_p2) / h_p2);
 len_p2 = Vec3_HorizontalMagnitude_p2(off_p2);
-Vec3_ScaleXZ_p2(off_p2, off_p2, lbl_806D5AB8_p2 / len_p2);
-if (FAbs_FloatAsDouble_p2(target_p2 - len_p2) < lbl_806D5ACC_p2) {
+Vec3_ScaleXZ_p2(off_p2, off_p2, (1.0f) / len_p2);
+if (FAbs_FloatAsDouble_p2(target_p2 - len_p2) < (0.5f)) {
 if (off_p2 && off_p2 && off_p2) {
 }
 } else if (len_p2 < target_p2) {
-target_p2 = len_p2 + lbl_806D5ACC_p2;
+target_p2 = len_p2;
+target_p2 += (0.5f);
 } else {
-target_p2 = len_p2 - lbl_806D5ACC_p2;
+target_p2 = len_p2;
+target_p2 -= (0.5f);
 }
 Vec3_ScaleXZ_p2(off_p2, off_p2, target_p2);
-Vec2_RotateY_p2(off_p2, off_p2, lbl_806D5AE4_p2);
+Vec2_RotateY_p2(off_p2, off_p2, (0.31415918f));
 if ((int)*(unsigned char *)(anchor_p2 + 0xC8) == 2) {
 lost_p2 = 1;
 } else {
@@ -402,7 +391,7 @@ lost_p2 = 0;
 }
 }
 if (lost_p2 || keep_p2 == 0) {
-(*(float *)(self_p2 + (0x2C))) -= lbl_806D5AE8_p2;
+(*(float *)(self_p2 + (0x2C))) -= (0.05f);
 if ((*(float *)(self_p2 + (0x2C))) < 0.0f) {
 (*(float *)(self_p2 + (0x2C))) = 0.0f;
 return 1;
@@ -448,9 +437,6 @@ extern void Vec3_Subtract_DestFirst_p3(Vec3_p3 *out_p3, const Vec3_p3 *a_p3, con
 extern float Vec3_ToPitch_p3(const Vec3_p3 *v_p3);
 extern float Vec3_Magnitude_Wrapper_p3(const Vec3_p3 *v_p3);
 extern void Vec3_Scale_p3(Vec3_p3 *out_p3, const Vec3_p3 *in_p3, float scale_p3);
-extern const float lbl_806D5AB8_p3;
-extern const float lbl_806D5AC8_p3;
-extern const float lbl_806D5AEC_p3;
 int Item_AdvanceProjectileGravity(ItemMotionView_p3 *item_p3, float *height_p3,
 float targetHeight_p3, float heightStep_p3,
 float gravity_p3)
@@ -493,12 +479,12 @@ Vec3_Subtract_DestFirst_p3(&nextPosition_p3, &nextPosition_p3, &item_p3->positio
 pitch_p3 = Vec3_ToPitch_p3(&nextPosition_p3);
 if (Vec3_ToPitch_p3(&item_p3->velocity_p3) < pitch_p3) {
 item_p3->velocity_p3.y_p3 += gravity_p3;
-if (lbl_806D5AC8_p3 < item_p3->velocity_p3.y_p3) {
-item_p3->velocity_p3.y_p3 *= lbl_806D5AEC_p3;
+if ((0.0f) < item_p3->velocity_p3.y_p3) {
+item_p3->velocity_p3.y_p3 *= (0.8f);
 }
 } else {
 speed_p3 = Vec3_Magnitude_Wrapper_p3(&item_p3->velocity_p3);
-inverseLength_p3 = lbl_806D5AB8_p3 / Vec3_Magnitude_Wrapper_p3(&nextPosition_p3);
+inverseLength_p3 = (1.0f) / Vec3_Magnitude_Wrapper_p3(&nextPosition_p3);
 Vec3_Scale_p3(&item_p3->velocity_p3, &nextPosition_p3,
 inverseLength_p3 * speed_p3);
 }
@@ -587,7 +573,7 @@ if (*height_p3 < targetHeight_p3) {
 nextPosition_p3.y_p3 = groundY_p3 + *height_p3;
 Vec3_Subtract_DestFirst_p3(&nextPosition_p3, &nextPosition_p3, &item_p3->position_p3);
 speed_p3 = Vec3_Magnitude_Wrapper_p3(&item_p3->velocity_p3);
-inverseLength_p3 = lbl_806D5AB8_p3 / Vec3_Magnitude_Wrapper_p3(&nextPosition_p3);
+inverseLength_p3 = (1.0f) / Vec3_Magnitude_Wrapper_p3(&nextPosition_p3);
 Vec3_Scale_p3(&item_p3->velocity_p3, &nextPosition_p3,
 inverseLength_p3 * speed_p3);
 return 1;
@@ -602,14 +588,12 @@ extern void Vec3_OrthoProjectThenScaleByLen_p3(Vec3_p3 *out_p3, const Vec3_p3 *v
 const Vec3_p3 *normal_p3);
 extern float Vec3_ToYaw_p3(const Vec3_p3 *v_p3);
 extern float BuildOrientationFromYaw_p3(float yaw_p3);
-extern double FAbs_FloatAsDouble_p3(float value_p3);
+extern float FAbs_FloatAsDouble_p3(float value_p3);
 extern void Vec2_RotateY_p3(Vec3_p3 *out_p3, const Vec3_p3 *in_p3, float angle_p3);
 extern unsigned char ItemObject_RaycastWallStub_p3(Vec3_p3 *from_p3, Vec3_p3 *to_p3,
 Vec3_p3 *hitPosition_p3, Vec3_p3 *normal_p3);
 extern void Vec3_Copy_p3(Vec3_p3 *out_p3, const Vec3_p3 *in_p3);
 extern int Voice_TryEnqueueAnnouncerByPhase_p3(void *driver_p3);
-extern const float lbl_806D5AF0_p3;
-extern const float lbl_806D5AF4_p3;
 void Item_BounceOffWall(ItemMotionView_p3 *item_p3, const Vec3_p3 *normal_p3,
 unsigned int sound_p3, signed char effect_p3,
 float horizontalScale_p3, float verticalVelocity_p3)
@@ -639,13 +623,13 @@ Vec3_OrthoProjectThenScaleByLen_p3(&item_p3->velocity_p3, &incomingVelocity_p3,
 item_p3->velocity_p3.y_p3 = verticalVelocity_p3;
 item_p3->velocity_p3.x_p3 *= horizontalScale_p3;
 item_p3->velocity_p3.z_p3 *= horizontalScale_p3;
-wallYaw_p3 = BuildOrientationFromYaw_p3(lbl_806D5AF0_p3 + Vec3_ToYaw_p3(normal_p3));
+wallYaw_p3 = BuildOrientationFromYaw_p3((3.141592f) + Vec3_ToYaw_p3(normal_p3));
 yawDifference_p3 = BuildOrientationFromYaw_p3(Vec3_ToYaw_p3(&item_p3->velocity_p3) - wallYaw_p3);
-if (lbl_806D5AF4_p3 < FAbs_FloatAsDouble_p3(yawDifference_p3)) {
-if (lbl_806D5AC8_p3 < yawDifference_p3) {
-yawDifference_p3 = BuildOrientationFromYaw_p3(yawDifference_p3 - lbl_806D5AF4_p3);
+if ((1.0471973f) < FAbs_FloatAsDouble_p3(yawDifference_p3)) {
+if ((0.0f) < yawDifference_p3) {
+yawDifference_p3 = BuildOrientationFromYaw_p3(yawDifference_p3 - (1.0471973f));
 } else {
-yawDifference_p3 = BuildOrientationFromYaw_p3(lbl_806D5AF4_p3 + yawDifference_p3);
+yawDifference_p3 = BuildOrientationFromYaw_p3((1.0471973f) + yawDifference_p3);
 }
 Vec2_RotateY_p3(&item_p3->velocity_p3, &item_p3->velocity_p3, -yawDifference_p3);
 }
@@ -695,13 +679,11 @@ return 0;
 #pragma exceptions off
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern const float lbl_806D5AF8_p4;
-extern const float lbl_806D5AFC_p4;
 void Item_DecayVelocityScalar(void *item_p4, float scalar_p4)
 {
 if (item_p4 != 0) {
 float *velocity_p4 = (float *)((char *)item_p4 + 0xC4);
-*velocity_p4 = lbl_806D5AF8_p4 * *velocity_p4 + lbl_806D5AFC_p4 * scalar_p4;
+*velocity_p4 = (0.9f) * *velocity_p4 + (0.1f) * scalar_p4;
 }
 }
 #pragma cplusplus reset
@@ -747,18 +729,10 @@ Vec3_p5 *hit_p5, Vec3_p5 *normal_p5);
 extern float BuildOrientationFromYaw_p5(float yaw_p5);
 extern void *GetRaceContextPtr_p5(void);
 extern RaceSlotView_p5 *RaceContextSlot_GetIfAlive_p5(void *context_p5, int index_p5);
-extern double FAbs_FloatAsDouble_p5(float value_p5);
+extern float FAbs_FloatAsDouble_p5(float value_p5);
 extern float Vec3_HorizontalDistance_p5(const Vec3_p5 *a_p5, const Vec3_p5 *b_p5);
 extern Float3_p5 Item_HomingScanAndSteer_rodata_8032DDC4_p5[];
 extern Float3_p5 Item_HomingScanAndSteer_rodata_8032DDD0_p5[];
-extern const float lbl_806D5AC4_p5;
-extern float lbl_806D5AC8_p5;
-extern const float lbl_806D5B00_p5;
-extern const float lbl_806D5B04_p5;
-extern const float lbl_806D5B08_p5;
-extern const float lbl_806D5B0C_p5;
-extern const float lbl_806D5B10_p5;
-extern const float lbl_806D5B14_p5;
 static inline float ItemHoming_GetTargetYaw_p5(const Vec3_p5 *origin_p5, void *driver_p5)
 {
 Vec3_p5 targetPosition_p5;
@@ -771,8 +745,8 @@ static inline void *ItemHoming_FindTarget_p5(Vec3_p5 *scanOrigin_p5, void *owner
 void *bestDriver_p5;
 int index_p5;
 void *driver_p5;
-double bestAngle_p5;
-double angle_p5;
+float bestAngle_p5;
+float angle_p5;
 Vec3_p5 candidatePosition_p5;
 bestDriver_p5 = 0;
 index_p5 = 0;
@@ -787,7 +761,7 @@ KartDriver_GetKartRootMtx_p5(driver_p5));
 angle_p5 = FAbs_FloatAsDouble_p5(BuildOrientationFromYaw_p5(
 Vec3_HorizontalYawTo_p5(scanOrigin_p5, &candidatePosition_p5) - currentYaw_p5));
 distance_p5 = Vec3_HorizontalDistance_p5(scanOrigin_p5, &candidatePosition_p5);
-if (angle_p5 < lbl_806D5B00_p5 && distance_p5 < lbl_806D5B04_p5 &&
+if (angle_p5 < (0.785398f) && distance_p5 < (3e+02f) &&
 (bestDriver_p5 == 0 || angle_p5 < bestAngle_p5)) {
 bestDriver_p5 = driver_p5;
 bestAngle_p5 = angle_p5;
@@ -827,7 +801,7 @@ origin_p5 = item_p5->position_p5;
 if (item_p5->targetDriver_p5 != 0) {
 {
 float targetYaw_p5 = ItemHoming_GetTargetYaw_p5(&origin_p5, item_p5->targetDriver_p5);
-GetSpawnPosition_p5(&directProbe_p5, lbl_806D5AC8_p5, lbl_806D5AC8_p5, lbl_806D5AC4_p5);
+GetSpawnPosition_p5(&directProbe_p5, (0.0f), (0.0f), (15.0f));
 Vec2_RotateY_p5(&directProbe_p5, &directProbe_p5, targetYaw_p5);
 Vec3_Add_DestFirst_p5(&directProbe_p5, &origin_p5, &directProbe_p5);
 directTo_p5 = directProbe_p5;
@@ -851,10 +825,10 @@ turnFactor_p5 = turnFactors_p5.value_p5;
 for (index_p5 = 0; index_p5 < 3; index_p5++, probeDistance_p5++, turnFactor_p5++) {
 probeDistances_p5 = Item_HomingScanAndSteer_rodata_8032DDC4_p5[0];
 turnFactors_p5 = Item_HomingScanAndSteer_rodata_8032DDD0_p5[0];
-GetSpawnPosition_p5(&avoidProbe_p5, lbl_806D5AC8_p5, lbl_806D5AC8_p5,
+GetSpawnPosition_p5(&avoidProbe_p5, (0.0f), (0.0f),
 *probeDistance_p5);
 Vec2_RotateY_p5(&avoidProbe_p5, &avoidProbe_p5, BuildOrientationFromYaw_p5(
-lbl_806D5B08_p5 * (lbl_806D5B0C_p5 * *turnFactor_p5) + currentYaw_p5));
+(0.017453289f) * ((45.0f) * *turnFactor_p5) + currentYaw_p5));
 Vec3_Add_DestFirst_p5(&avoidProbe_p5, &origin_p5, &avoidProbe_p5);
 avoidTo_p5 = avoidProbe_p5;
 avoidFrom_p5 = origin_p5;
@@ -863,18 +837,18 @@ if (ItemObject_RaycastWallStub_p5(&avoidFrom_p5, &avoidTo_p5,
 float relativeYaw_p5;
 currentYaw_p5 -= Vec3_ToYaw_p5(&avoidNormal_p5);
 relativeYaw_p5 = BuildOrientationFromYaw_p5(currentYaw_p5);
-if (lbl_806D5AC8_p5 < BuildOrientationFromYaw_p5(currentYaw_p5)) {
-adjustment_p5 = BuildOrientationFromYaw_p5(lbl_806D5B10_p5 - relativeYaw_p5);
+if ((0.0f) < BuildOrientationFromYaw_p5(currentYaw_p5)) {
+adjustment_p5 = BuildOrientationFromYaw_p5((1.570796f) - relativeYaw_p5);
 } else {
-adjustment_p5 = BuildOrientationFromYaw_p5(lbl_806D5B14_p5 - relativeYaw_p5);
+adjustment_p5 = BuildOrientationFromYaw_p5((-1.570796f) - relativeYaw_p5);
 }
 goto steer_p5;
 }
 }
 }
-adjustment_p5 = lbl_806D5AC8_p5;
+adjustment_p5 = (0.0f);
 steer_p5:
-if (adjustment_p5 != lbl_806D5AC8_p5) {
+if (adjustment_p5) {
 Vec2_RotateY_p5(&item_p5->velocity_p5, &item_p5->velocity_p5, adjustment_p5);
 if (yaw_p5 != 0) {
 *yaw_p5 = Vec3_ToYaw_p5(&item_p5->velocity_p5);
@@ -904,8 +878,6 @@ extern float Vec3_Magnitude_Wrapper_p6(const Vec3_p6 *v_p6);
 extern void Vec3_Scale_p6(Vec3_p6 *out_p6, const Vec3_p6 *in_p6, float scale_p6);
 extern void GetSpawnPosition_p6(Vec3_p6 *out_p6, float x_p6, float y_p6, float z_p6);
 extern void Vec2_RotateY_p6(Vec3_p6 *out_p6, const Vec3_p6 *in_p6, float yaw_p6);
-extern const float lbl_806D5AB8_p6;
-extern const float lbl_806D5AC8_p6;
 void Item_AccelClampVelocity(ItemAccelerationView_p6 *item_p6, float maxSpeed_p6,
 float increment_p6)
 {
@@ -920,19 +892,19 @@ nextSpeed_p6 = speed_p6 + increment_p6;
 if (maxSpeed_p6 < nextSpeed_p6) {
 nextSpeed_p6 = maxSpeed_p6;
 }
-if (lbl_806D5AC8_p6 < nextSpeed_p6) {
-if (lbl_806D5AC8_p6 < speed_p6) {
-inverseSpeed_p6 = lbl_806D5AB8_p6 / speed_p6;
+if ((0.0f) < nextSpeed_p6) {
+if ((0.0f) < speed_p6) {
+inverseSpeed_p6 = (1.0f) / speed_p6;
 Vec3_Scale_p6(&item_p6->velocity_p6, &item_p6->velocity_p6,
 inverseSpeed_p6 * nextSpeed_p6);
 } else {
-GetSpawnPosition_p6(&item_p6->velocity_p6, lbl_806D5AC8_p6, lbl_806D5AC8_p6,
+GetSpawnPosition_p6(&item_p6->velocity_p6, (0.0f), (0.0f),
 nextSpeed_p6);
 Vec2_RotateY_p6(&item_p6->velocity_p6, &item_p6->velocity_p6, item_p6->yaw_p6);
 }
 } else {
-GetSpawnPosition_p6(&item_p6->velocity_p6, lbl_806D5AC8_p6, lbl_806D5AC8_p6,
-lbl_806D5AC8_p6);
+GetSpawnPosition_p6(&item_p6->velocity_p6, (0.0f), (0.0f),
+(0.0f));
 }
 }
 #pragma cplusplus reset
@@ -962,7 +934,6 @@ void *kart_p7;
 unsigned char pad188_p7[8];
 Vec3_p7 direction_p7;
 } ItemLaunchView_p7;
-extern const float lbl_806D5AB8_p7, lbl_806D5AC8_p7, lbl_806D5B18_p7;
 extern float Vec3_ToYaw_p7(const Vec3_p7 *v_p7);
 extern float Vec3_Magnitude_Wrapper_p7(const Vec3_p7 *v_p7);
 extern void Vec3_Scale_p7(Vec3_p7 *out_p7, const Vec3_p7 *in_p7, float scale_p7);
@@ -984,10 +955,10 @@ float yaw_p7, float length_p7, float bend_p7)
 {
 Vec3_p7 probe_p7;
 float heightA_p7, heightB_p7;
-GetSpawnPosition_p7(velocity_p7, lbl_806D5AC8_p7, lbl_806D5AC8_p7, length_p7);
+GetSpawnPosition_p7(velocity_p7, (0.0f), (0.0f), length_p7);
 Vec2_RotateY_p7(velocity_p7, velocity_p7, yaw_p7);
 if (ItemObject_GetGroundTypeAt_p7(position_p7, &heightA_p7, 0) != 0) {
-GetSpawnPosition_p7(&probe_p7, lbl_806D5AC8_p7, lbl_806D5AC8_p7, lbl_806D5B18_p7);
+GetSpawnPosition_p7(&probe_p7, (0.0f), (0.0f), (2e+01f));
 Vec2_RotateY_p7(&probe_p7, &probe_p7, yaw_p7);
 Vec3_Add_DestFirst_p7(&probe_p7, &position_p7, &probe_p7);
 if (ItemObject_GetGroundTypeAt_p7(probe_p7, &heightB_p7, 0) != 0) {
@@ -995,7 +966,7 @@ float reciprocal_p7;
 heightA_p7 = position_p7.y_p7 - heightA_p7;
 probe_p7.y_p7 = heightB_p7 + heightA_p7;
 Vec3_Subtract_DestFirst_p7(velocity_p7, &probe_p7, &position_p7);
-reciprocal_p7 = lbl_806D5AB8_p7 / Vec3_Magnitude_Wrapper_p7(velocity_p7);
+reciprocal_p7 = (1.0f) / Vec3_Magnitude_Wrapper_p7(velocity_p7);
 Vec3_Scale_p7(velocity_p7, velocity_p7, length_p7 * reciprocal_p7);
 }
 }
@@ -1015,7 +986,7 @@ Mtx_TransposeToMtx44_p7(matrix_p7, KartDriver_GetKartRootMtx_p7(kart_p7));
 Mtx44_Inverse_GaussJordan_p7(inverse_p7, matrix_p7);
 transformCopy1_p7 = localPosition_p7;
 Mtx44_TransformVec3_p7(&localPosition_p7, inverse_p7, &transformCopy1_p7);
-localPosition_p7.x_p7 = lbl_806D5AC8_p7;
+localPosition_p7.x_p7 = (0.0f);
 transformCopy2_p7 = localPosition_p7;
 Mtx44_TransformVec3_p7(&self_p7->position_p7, matrix_p7, &transformCopy2_p7);
 }
@@ -1026,7 +997,7 @@ float inverse_p7[16];
 float matrix_p7[16];
 Vec3_p7 jointRelative_p7;
 if (self_p7 != 0) {
-self_p7->launchScalar_p7 = lbl_806D5AB8_p7;
+self_p7->launchScalar_p7 = (1.0f);
 self_p7->yaw_p7 = Vec3_ToYaw_p7(&self_p7->direction_p7);
 if (origin_p7 != 0) {
 Mtx44_GetTranslation_RowMajor_p7(&jointRelative_p7,
@@ -1085,9 +1056,6 @@ float x_p8, float y_p8, float z_p8);
 extern void Matrix4_Multiply_p8(Matrix4_p8 out_p8, const Matrix4_p8 a_p8, const Matrix4_p8 b_p8);
 extern void DbgScene_CopyMatrix3x4Transpose_p8(Matrix3x4_p8 out_p8, const Matrix4_p8 in_p8);
 extern void Mtx44_GetTranslation_RowMajor_p8(Vec3_p8 *out_p8, const Matrix3x4_p8 in_p8);
-extern const float lbl_806D5AB8_p8;
-extern const float lbl_806D5AC8_p8;
-extern const float lbl_806D5AFC_p8;
 void Item_RenderFlyingFromKart(ItemFlyingRenderView_p8 *item_p8, void *attachment_p8,
 int mode_p8, float height_p8, float yaw_p8, float scale_p8)
 {
@@ -1100,7 +1068,7 @@ switch (mode_p8) {
 case 0:
 break;
 case 1:
-item_p8->renderBlend_p8 += lbl_806D5AFC_p8;
+item_p8->renderBlend_p8 += (0.1f);
 if (1.0f < item_p8->renderBlend_p8) {
 item_p8->renderBlend_p8 = 1.0f;
 }
@@ -1113,8 +1081,8 @@ Matrix4_Identity_p8(localTransform_p8);
 Mtx44_Scale_Uniform_p8(localTransform_p8, localTransform_p8, item_p8->scale_p8);
 Matrix4_PreMultiplyRotY_p8(localTransform_p8, localTransform_p8, yaw_p8);
 Matrix4_PreMultiplyTranslation_p8(localTransform_p8, localTransform_p8,
-lbl_806D5AC8_p8, height_p8 * item_p8->scale_p8,
-lbl_806D5AC8_p8);
+(0.0f), height_p8 * item_p8->scale_p8,
+(0.0f));
 Matrix4_Multiply_p8(attachmentTransform_p8, localTransform_p8, attachmentTransform_p8);
 DbgScene_CopyMatrix3x4Transpose_p8(item_p8->renderMatrix_p8, attachmentTransform_p8);
 Mtx44_GetTranslation_RowMajor_p8(&item_p8->position_p8, item_p8->renderMatrix_p8);
@@ -1160,10 +1128,6 @@ extern void KartDriver_BuildJoint12EulerTransform_p9(ItemRenderStateView_p9 *ren
 KartDriverCharacterView_p9 *driver_p9, const Vec3_p9 *offset_p9, const Vec3_p9 *euler_p9,
 float scale_p9);
 extern void Mtx44_GetTranslation_RowMajor_p9(Vec3_p9 *out_p9, const Matrix3x4_p9 matrix_p9);
-extern const float lbl_806D5AB8_p9;
-extern const float lbl_806D5AC8_p9;
-extern const float lbl_806D5AEC_p9;
-extern const float lbl_806D5AFC_p9;
 void Item_RenderCharacterScaledFromJoint12(ItemCharacterRenderView_p9 *item_p9,
 Vec3_p9 offset_p9, Vec3_p9 euler_p9, int mode_p9, float scale_p9)
 {
@@ -1177,27 +1141,27 @@ switch (mode_p9) {
 case 0:
 break;
 case 1:
-item_p9->render_p9.blend_p9 += lbl_806D5AFC_p9;
+item_p9->render_p9.blend_p9 += (0.1f);
 if (1.0f < item_p9->render_p9.blend_p9) {
 item_p9->render_p9.blend_p9 = 1.0f;
 }
 break;
 }
 switch (item_p9->driver_p9->characterId_p9) {
-case 0: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 1: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 2: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 3: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 4: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 5: characterScale_p9 = lbl_806D5AEC_p9; break;
-case 6: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 7: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 8: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 9: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 10: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 11: characterScale_p9 = lbl_806D5AB8_p9; break;
-case 12: characterScale_p9 = lbl_806D5AB8_p9; break;
-default: characterScale_p9 = lbl_806D5AC8_p9; break;
+case 0: characterScale_p9 = (1.0f); break;
+case 1: characterScale_p9 = (1.0f); break;
+case 2: characterScale_p9 = (1.0f); break;
+case 3: characterScale_p9 = (1.0f); break;
+case 4: characterScale_p9 = (1.0f); break;
+case 5: characterScale_p9 = (0.8f); break;
+case 6: characterScale_p9 = (1.0f); break;
+case 7: characterScale_p9 = (1.0f); break;
+case 8: characterScale_p9 = (1.0f); break;
+case 9: characterScale_p9 = (1.0f); break;
+case 10: characterScale_p9 = (1.0f); break;
+case 11: characterScale_p9 = (1.0f); break;
+case 12: characterScale_p9 = (1.0f); break;
+default: characterScale_p9 = (0.0f); break;
 }
 item_p9->scale_p9 = scale_p9 * characterScale_p9;
 eulerCopy_p9 = euler_p9;
@@ -1253,14 +1217,6 @@ extern void Matrix4_PreMultiplyRotY_p10(Matrix4_p10 out_p10, const Matrix4_p10 i
 extern void Matrix4_Multiply_p10(Matrix4_p10 out_p10, const Matrix4_p10 a_p10, const Matrix4_p10 b_p10);
 extern void Mtx44_Scale_Uniform_p10(Matrix4_p10 out_p10, const Matrix4_p10 in_p10, float);
 extern void DbgScene_CopyMatrix3x4Transpose_p10(Matrix3x4_p10 out_p10, const Matrix4_p10 in_p10);
-extern const float lbl_806D5AB8_p10;
-extern const float lbl_806D5AC8_p10;
-extern const float lbl_806D5ACC_p10;
-extern const float lbl_806D5ADC_p10;
-extern const float lbl_806D5AEC_p10;
-extern const float lbl_806D5AFC_p10;
-extern const float lbl_806D5B1C_p10;
-extern const float lbl_806D5B20_p10;
 void Item_RenderHandheldByCharacter(ItemHandheldRenderView_p10 *item_p10,
 const Vec3_p10 *offset_p10, const Vec3_p10 *rotation_p10,
 int mode_p10, float baseScale_p10)
@@ -1274,40 +1230,35 @@ Vec3_p10 translation_p10;
 float characterScale_p10;
 float height_p10;
 float renderScale_p10;
-float blendLimit_p10;
-float blendValue_p10;
+
 float scale_p10;
 if (item_p10 == 0) return;
 switch (item_p10->driver_p10->characterId_p10) {
-case 0: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 1: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 2: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 3: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 4: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 5: characterScale_p10 = lbl_806D5AEC_p10; break;
-case 6: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 7: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 8: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 9: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 10: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 11: characterScale_p10 = lbl_806D5AB8_p10; break;
-case 12: characterScale_p10 = lbl_806D5AB8_p10; break;
-default: characterScale_p10 = lbl_806D5AC8_p10; break;
+case 0: characterScale_p10 = (1.0f); break;
+case 1: characterScale_p10 = (1.0f); break;
+case 2: characterScale_p10 = (1.0f); break;
+case 3: characterScale_p10 = (1.0f); break;
+case 4: characterScale_p10 = (1.0f); break;
+case 5: characterScale_p10 = (0.8f); break;
+case 6: characterScale_p10 = (1.0f); break;
+case 7: characterScale_p10 = (1.0f); break;
+case 8: characterScale_p10 = (1.0f); break;
+case 9: characterScale_p10 = (1.0f); break;
+case 10: characterScale_p10 = (1.0f); break;
+case 11: characterScale_p10 = (1.0f); break;
+case 12: characterScale_p10 = (1.0f); break;
+default: characterScale_p10 = (0.0f); break;
 }
 scale_p10 = baseScale_p10 * characterScale_p10;
 switch (mode_p10) {
 case 0: item_p10->scale_p10 = scale_p10; break;
 case 1:
-blendValue_p10 = item_p10->blend_p10;
-blendLimit_p10 = lbl_806D5AB8_p10;
-if (lbl_806D5ACC_p10 && lbl_806D5ACC_p10 && lbl_806D5ACC_p10) {
-}
-item_p10->blend_p10 = blendValue_p10 + lbl_806D5AFC_p10;
-if (blendLimit_p10 < item_p10->blend_p10) item_p10->blend_p10 = blendLimit_p10;
+item_p10->blend_p10 += (0.1f);
+if ((1.0f) < item_p10->blend_p10) item_p10->blend_p10 = (1.0f);
 item_p10->scale_p10 = scale_p10;
 break;
 case 2:
-item_p10->scale_p10 += scale_p10 / lbl_806D5ADC_p10;
+item_p10->scale_p10 += scale_p10 / (1e+01f);
 if (scale_p10 < item_p10->scale_p10) item_p10->scale_p10 = scale_p10;
 break;
 }
@@ -1325,20 +1276,20 @@ Matrix4_PreMultiplyRotX_p10(local_p10, local_p10, rotation_p10->x_p10);
 Matrix4_PreMultiplyRotZ_p10(local_p10, local_p10, rotation_p10->z_p10);
 Matrix4_PreMultiplyRotY_p10(local_p10, local_p10, rotation_p10->y_p10);
 switch (item_p10->driver_p10->characterId_p10) {
-case 0: height_p10 = lbl_806D5ACC_p10; break;
-case 1: height_p10 = lbl_806D5ACC_p10; break;
-case 2: height_p10 = lbl_806D5ACC_p10; break;
-case 3: height_p10 = lbl_806D5B1C_p10; break;
-case 4: height_p10 = lbl_806D5B1C_p10; break;
-case 5: height_p10 = lbl_806D5B1C_p10; break;
-case 6: height_p10 = lbl_806D5ACC_p10; break;
-case 7: height_p10 = lbl_806D5B20_p10; break;
-case 8: height_p10 = lbl_806D5ACC_p10; break;
-case 9: height_p10 = lbl_806D5ACC_p10; break;
-case 10: height_p10 = lbl_806D5ACC_p10; break;
-case 11: height_p10 = lbl_806D5ACC_p10; break;
-case 12: height_p10 = lbl_806D5ACC_p10; break;
-default: height_p10 = lbl_806D5AC8_p10; break;
+case 0: height_p10 = (0.5f); break;
+case 1: height_p10 = (0.5f); break;
+case 2: height_p10 = (0.5f); break;
+case 3: height_p10 = (0.3f); break;
+case 4: height_p10 = (0.3f); break;
+case 5: height_p10 = (0.3f); break;
+case 6: height_p10 = (0.5f); break;
+case 7: height_p10 = (0.2f); break;
+case 8: height_p10 = (0.5f); break;
+case 9: height_p10 = (0.5f); break;
+case 10: height_p10 = (0.5f); break;
+case 11: height_p10 = (0.5f); break;
+case 12: height_p10 = (0.5f); break;
+default: height_p10 = (0.0f); break;
 }
 renderScale_p10 = item_p10->scale_p10;
 Matrix4_PreMultiplyTranslation_p10(local_p10, local_p10,
@@ -1416,8 +1367,6 @@ unsigned char pad78_p11[0x28]; Vec3_p11 position_p11;
 unsigned char padac_p11[0x18]; float scale_p11;
 unsigned char padc8_p11[0xbc]; HandDriver_p11 *driver_p11;
 } GabyouHandItem_p11;
-extern float lbl_806D5AB8_p11, lbl_806D5AC8_p11, lbl_806D5ACC_p11, lbl_806D5AEC_p11;
-extern float lbl_806D5B1C_p11, lbl_806D5B20_p11;
 extern void *KartDriver_GetKartRootMtx_p11(void *);
 extern void *KartDriver_GetJointByIdx_p11(void *, int);
 extern void Mtx_TransposeToMtx44_p11(float [4][4], void *);
@@ -1457,20 +1406,20 @@ GabyouItem_Grow_p11(item_p11, 0.1f);
 break;
 }
 switch (item_p11->driver_p11->kind_p11) {
-case 0: factor_p11 = lbl_806D5AB8_p11; break;
-case 1: factor_p11 = lbl_806D5AB8_p11; break;
-case 2: factor_p11 = lbl_806D5AB8_p11; break;
-case 3: factor_p11 = lbl_806D5AB8_p11; break;
-case 4: factor_p11 = lbl_806D5AB8_p11; break;
-case 5: factor_p11 = lbl_806D5AEC_p11; break;
-case 6: factor_p11 = lbl_806D5AB8_p11; break;
-case 7: factor_p11 = lbl_806D5AB8_p11; break;
-case 8: factor_p11 = lbl_806D5AB8_p11; break;
-case 9: factor_p11 = lbl_806D5AB8_p11; break;
-case 10: factor_p11 = lbl_806D5AB8_p11; break;
-case 11: factor_p11 = lbl_806D5AB8_p11; break;
-case 12: factor_p11 = lbl_806D5AB8_p11; break;
-default: factor_p11 = lbl_806D5AC8_p11; break;
+case 0: factor_p11 = (1.0f); break;
+case 1: factor_p11 = (1.0f); break;
+case 2: factor_p11 = (1.0f); break;
+case 3: factor_p11 = (1.0f); break;
+case 4: factor_p11 = (1.0f); break;
+case 5: factor_p11 = (0.8f); break;
+case 6: factor_p11 = (1.0f); break;
+case 7: factor_p11 = (1.0f); break;
+case 8: factor_p11 = (1.0f); break;
+case 9: factor_p11 = (1.0f); break;
+case 10: factor_p11 = (1.0f); break;
+case 11: factor_p11 = (1.0f); break;
+case 12: factor_p11 = (1.0f); break;
+default: factor_p11 = (0.0f); break;
 }
 item_p11->scale_p11 = scale_p11 * factor_p11;
 Mtx_TransposeToMtx44_p11(root_p11, KartDriver_GetKartRootMtx_p11(item_p11->driver_p11));
@@ -1481,22 +1430,22 @@ Matrix4_PreMultiplyTranslation_p11(local_p11, local_p11, -rootPos_p11.x_p11, -ro
 Mtx44_Translate_p11(local_p11, local_p11, handPos_p11);
 Matrix4_Identity_p11(adjust_p11);
 switch (item_p11->driver_p11->kind_p11) {
-case 0: offset_p11 = lbl_806D5ACC_p11; break;
-case 1: offset_p11 = lbl_806D5ACC_p11; break;
-case 2: offset_p11 = lbl_806D5ACC_p11; break;
-case 3: offset_p11 = lbl_806D5B1C_p11; break;
-case 4: offset_p11 = lbl_806D5B1C_p11; break;
-case 5: offset_p11 = lbl_806D5B1C_p11; break;
-case 6: offset_p11 = lbl_806D5ACC_p11; break;
-case 7: offset_p11 = lbl_806D5B20_p11; break;
-case 8: offset_p11 = lbl_806D5ACC_p11; break;
-case 9: offset_p11 = lbl_806D5ACC_p11; break;
-case 10: offset_p11 = lbl_806D5ACC_p11; break;
-case 11: offset_p11 = lbl_806D5ACC_p11; break;
-case 12: offset_p11 = lbl_806D5ACC_p11; break;
-default: offset_p11 = lbl_806D5AC8_p11; break;
+case 0: offset_p11 = (0.5f); break;
+case 1: offset_p11 = (0.5f); break;
+case 2: offset_p11 = (0.5f); break;
+case 3: offset_p11 = (0.3f); break;
+case 4: offset_p11 = (0.3f); break;
+case 5: offset_p11 = (0.3f); break;
+case 6: offset_p11 = (0.5f); break;
+case 7: offset_p11 = (0.2f); break;
+case 8: offset_p11 = (0.5f); break;
+case 9: offset_p11 = (0.5f); break;
+case 10: offset_p11 = (0.5f); break;
+case 11: offset_p11 = (0.5f); break;
+case 12: offset_p11 = (0.5f); break;
+default: offset_p11 = (0.0f); break;
 }
-Matrix4_PreMultiplyTranslation_p11(adjust_p11, adjust_p11, lbl_806D5AC8_p11, height_p11 * item_p11->scale_p11 + offset_p11, lbl_806D5AC8_p11);
+Matrix4_PreMultiplyTranslation_p11(adjust_p11, adjust_p11, (0.0f), height_p11 * item_p11->scale_p11 + offset_p11, (0.0f));
 Matrix4_PreMultiplyRotY_p11(adjust_p11, adjust_p11, yaw_p11);
 Matrix4_Multiply_p11(local_p11, adjust_p11, local_p11);
 Matrix4_Identity_p11(adjust_p11);
@@ -1592,7 +1541,6 @@ const HitVec3_p13 *source_p13);
 extern float fn_800D3184_p13(const HitVec3_p13 *a_p13, const HitVec3_p13 *b_p13);
 extern HitDescriptor_p13 g_itemDescriptorTable_p13[];
 extern const HitVec3_p13 Item_PropagateHitToDriversInRadius_rodata_8032DDF4_p13;
-extern const float lbl_806D5B24_p13;
 static inline unsigned char HitEffect_HasProtected_p13(const HitEffectBus_p13 *effects_p13)
 {
 unsigned char result_p13;
@@ -1668,7 +1616,7 @@ if (item_p13 == 0) {
 return;
 }
 radius_p13 = item_p13->radiusScale_p13 * g_itemDescriptorTable_p13[item_p13->kind_01C_p13].radius_p13;
-radius_p13 = lbl_806D5B24_p13 + radius_p13;
+radius_p13 = (5.0f) + radius_p13;
 for (i_p13 = 0; i_p13 < 128; i_p13++) {
 HitRaceSlot_p13 *slot_p13 = RaceContextSlot_GetIfAlive_p13(GetRaceContextPtr_p13(), i_p13);
 int classification_p13;
@@ -1788,8 +1736,6 @@ Vec3_p15 localPosition_p15;
 unsigned char pad12C_p15[0x65];
 unsigned char active_p15;
 } ExplosionEffectView_p15;
-extern const float lbl_806D5AB8_p15, lbl_806D5AC8_p15, lbl_806D5ADC_p15, lbl_806D5B08_p15;
-extern const float lbl_806D5B18_p15, lbl_806D5B28_p15, lbl_806D5B2C_p15, lbl_806D5B30_p15;
 extern float Vec3_ToYaw_p15(const Vec3_p15*);
 extern void GetSpawnPosition_p15(Vec3_p15*, float, float, float);
 extern void Vec2_RotateY_p15(Vec3_p15*, const Vec3_p15*, float);
@@ -1821,11 +1767,11 @@ if (self_p15 != 0) {
 self_p15->yaw_p15 = Vec3_ToYaw_p15(&self_p15->orientation_p15);
 yaw_p15 = self_p15->yaw_p15;
 origin_p15 = self_p15->position_p15;
-GetSpawnPosition_p15(&self_p15->direction_p15, lbl_806D5AC8_p15, lbl_806D5AC8_p15, lbl_806D5ADC_p15);
+GetSpawnPosition_p15(&self_p15->direction_p15, (0.0f), (0.0f), (1e+01f));
 Vec2_RotateY_p15(&self_p15->direction_p15, &self_p15->direction_p15, yaw_p15);
 firstPosition_p15 = origin_p15;
 if (ItemObject_GetGroundTypeAt_p15(&firstPosition_p15, &firstHeight_p15, 0) != 0) {
-GetSpawnPosition_p15(&probe_p15, lbl_806D5AC8_p15, lbl_806D5AC8_p15, lbl_806D5B18_p15);
+GetSpawnPosition_p15(&probe_p15, (0.0f), (0.0f), (2e+01f));
 Vec2_RotateY_p15(&probe_p15, &probe_p15, yaw_p15);
 Vec3_Add_DestFirst_p15(&probe_p15, &origin_p15, &probe_p15);
 secondPosition_p15 = probe_p15;
@@ -1834,25 +1780,25 @@ firstHeight_p15 = origin_p15.y_p15 - firstHeight_p15;
 probe_p15.y_p15 = secondHeight_p15 + firstHeight_p15;
 Vec3_Subtract_DestFirst_p15(&self_p15->direction_p15, &probe_p15, &origin_p15);
 Vec3_Scale_p15(&self_p15->direction_p15, &self_p15->direction_p15,
-lbl_806D5ADC_p15 * (lbl_806D5AB8_p15 / Vec3_Magnitude_Wrapper_p15(&self_p15->direction_p15)));
+(1e+01f) * ((1.0f) / Vec3_Magnitude_Wrapper_p15(&self_p15->direction_p15)));
 }
 }
 firstHeight_p15 = Vec3_ToYaw_p15(&self_p15->direction_p15);
 Vec2_RotateY_p15(&self_p15->direction_p15, &self_p15->direction_p15, -firstHeight_p15);
-Vec2_RotateX_p15(&self_p15->direction_p15, &self_p15->direction_p15, lbl_806D5B28_p15);
+Vec2_RotateX_p15(&self_p15->direction_p15, &self_p15->direction_p15, (-0.26179934f));
 Vec2_RotateY_p15(&self_p15->direction_p15, &self_p15->direction_p15, firstHeight_p15);
 for (i_p15 = 0; i_p15 < 6; ++i_p15) {
 effect_p15 = DrawEffect_SpawnDirect_p15(Effect_ExplosionPiece_Update_p15);
 if (effect_p15 != 0) {
 Vec3_Copy_p15(&effect_p15->position_p15, &self_p15->position_p15);
-GetSpawnPosition_p15(&effect_p15->velocity_p15, lbl_806D5AC8_p15, lbl_806D5AC8_p15, lbl_806D5AB8_p15);
+GetSpawnPosition_p15(&effect_p15->velocity_p15, (0.0f), (0.0f), (1.0f));
 Vec2_RotateX_p15(&effect_p15->velocity_p15, &effect_p15->velocity_p15,
-lbl_806D5B08_p15 * Rand_RangeFloat_p15(lbl_806D5B2C_p15, lbl_806D5B30_p15));
+(0.017453289f) * Rand_RangeFloat_p15((-1.8e+02f), (1.8e+02f)));
 Vec2_RotateY_p15(&effect_p15->velocity_p15, &effect_p15->velocity_p15,
-lbl_806D5B08_p15 * Rand_RangeFloat_p15(lbl_806D5B2C_p15, lbl_806D5B30_p15));
+(0.017453289f) * Rand_RangeFloat_p15((-1.8e+02f), (1.8e+02f)));
 effect_p15->active_p15 = 1;
 effect_p15->driver_p15 = self_p15->driver_p15;
-GetSpawnPosition_p15(&effect_p15->localPosition_p15, lbl_806D5AB8_p15, lbl_806D5AB8_p15, lbl_806D5AB8_p15);
+GetSpawnPosition_p15(&effect_p15->localPosition_p15, (1.0f), (1.0f), (1.0f));
 }
 }
 effect_p15 = DrawEffect_SpawnDirect_p15(Effect_KartJoint12_3Stage_Update_p15);
@@ -2045,7 +1991,6 @@ extern float Vec3_HorizontalYawTo_p17(const Vec3_p17 *from_p17, const Vec3_p17 *
 extern float BuildOrientationFromYaw_p17(float yaw_p17);
 extern void Vec2_RotateY_p17(Vec3_p17 *out_p17, const Vec3_p17 *in_p17, float yaw_p17);
 extern void Vec3_Scale_p17(Vec3_p17 *out_p17, const Vec3_p17 *in_p17, float scale_p17);
-extern float lbl_806D5ACC_p17;
 void Item_ComputeYawRelativeApproach(Vec3_p17 *out_p17, void *kart_p17,
 const Vec3_p17 *position_p17, const Vec3_p17 *direction_p17)
 {
@@ -2060,7 +2005,7 @@ Mtx44_GetTranslation_RowMajor_p17(&kartPosition_p17, KartDriver_GetKartRootMtx_p
 Vec3_Subtract_DestFirst_p17(&relativePosition_p17, position_p17, direction_p17);
 Vec2_RotateY_p17(&approach_p17, &approach_p17, BuildOrientationFromYaw_p17(
 -yaw_p17 + Vec3_HorizontalYawTo_p17(&kartPosition_p17, &relativePosition_p17)));
-Vec3_Scale_p17(&approach_p17, &approach_p17, lbl_806D5ACC_p17);
+Vec3_Scale_p17(&approach_p17, &approach_p17, (0.5f));
 Vec3_Copy_p17(out_p17, &approach_p17);
 }
 #pragma cplusplus reset
@@ -2091,13 +2036,6 @@ extern double FAbs_FloatAsDouble_p18(float value_p18);
 extern float Vec3_HorizontalMagnitude_p18(const Vec3_p18 *v_p18);
 extern void Vec3_ScaleXZ_p18(Vec3_p18 *out_p18, const Vec3_p18 *in_p18, float scale_p18);
 extern void Vec2_RotateY_p18(Vec3_p18 *out_p18, const Vec3_p18 *in_p18, float yaw_p18);
-extern float lbl_806D5AB8_p18;
-extern float lbl_806D5ACC_p18;
-extern float lbl_806D5AD8_p18;
-extern float lbl_806D5ADC_p18;
-extern float lbl_806D5AE0_p18;
-extern float lbl_806D5B08_p18;
-extern float lbl_806D5B34_p18;
 int Item_AdvanceTrackedHomingState(ItemTrackedHomingView_p18 *item_p18, Vec3_p18 *velocity_p18,
 float step_p18)
 {
@@ -2113,10 +2051,10 @@ if (item_p18 == 0 || velocity_p18 == 0) {
 return 1;
 }
 Vec3_Copy_p18(&position_p18, &item_p18->position_p18);
-targetY_p18 = lbl_806D5AD8_p18 * item_p18->scale_p18;
-lowProduct_p18 = ItemTrackedHoming_GetGain_p18(item_p18) * (lbl_806D5ADC_p18 * item_p18->scale_p18);
+targetY_p18 = (5e+01f) * item_p18->scale_p18;
+lowProduct_p18 = ItemTrackedHoming_GetGain_p18(item_p18) * ((1e+01f) * item_p18->scale_p18);
 lowSpeed_p18 = lowProduct_p18;
-highSpeed_p18 = ItemTrackedHoming_GetGain_p18(item_p18) * (lbl_806D5AE0_p18 * item_p18->scale_p18);
+highSpeed_p18 = ItemTrackedHoming_GetGain_p18(item_p18) * ((4e+01f) * item_p18->scale_p18);
 if (FAbs_FloatAsDouble_p18(targetY_p18 - velocity_p18->y_p18) < step_p18) {
 velocity_p18->y_p18 = targetY_p18;
 } else if (velocity_p18->y_p18 < targetY_p18) {
@@ -2126,16 +2064,16 @@ velocity_p18->y_p18 -= step_p18;
 }
 desiredSpeed_p18 = velocity_p18->y_p18 * ((highSpeed_p18 - lowSpeed_p18) / targetY_p18) + lowSpeed_p18;
 currentSpeed_p18 = Vec3_HorizontalMagnitude_p18(velocity_p18);
-Vec3_ScaleXZ_p18(velocity_p18, velocity_p18, lbl_806D5AB8_p18 / currentSpeed_p18);
-if (FAbs_FloatAsDouble_p18(desiredSpeed_p18 - currentSpeed_p18) < lbl_806D5ACC_p18 * step_p18) {
+Vec3_ScaleXZ_p18(velocity_p18, velocity_p18, (1.0f) / currentSpeed_p18);
+if (FAbs_FloatAsDouble_p18(desiredSpeed_p18 - currentSpeed_p18) < (0.5f) * step_p18) {
 nextSpeed_p18 = desiredSpeed_p18;
 } else if (currentSpeed_p18 < desiredSpeed_p18) {
-nextSpeed_p18 = currentSpeed_p18 + lbl_806D5ACC_p18 * step_p18;
+nextSpeed_p18 = currentSpeed_p18 + (0.5f) * step_p18;
 } else {
-nextSpeed_p18 = currentSpeed_p18 - lbl_806D5ACC_p18 * step_p18;
+nextSpeed_p18 = currentSpeed_p18 - (0.5f) * step_p18;
 }
 Vec3_ScaleXZ_p18(velocity_p18, velocity_p18, nextSpeed_p18);
-Vec2_RotateY_p18(velocity_p18, velocity_p18, lbl_806D5B08_p18 * (lbl_806D5B34_p18 * step_p18));
+Vec2_RotateY_p18(velocity_p18, velocity_p18, (0.017453289f) * ((18.0f) * step_p18));
 return item_p18->state_p18 == 2;
 }
 #pragma cplusplus reset
@@ -2157,7 +2095,6 @@ extern void Vec3_Add_DestFirst_p19(Vec3_p19 *out_p19, const Vec3_p19 *a_p19, con
 extern void Vec3_Subtract_DestFirst_p19(Vec3_p19 *out_p19, const Vec3_p19 *a_p19, const Vec3_p19 *b_p19);
 extern signed char ItemObject_GetGroundTypeAt_p19(Vec3_p19 *position_p19, float *groundY_p19, int mode_p19);
 extern float Vec3_ToPitch_p19(const Vec3_p19 *v_p19);
-extern float lbl_806D5AC8_p19;
 float Item_ProbeLateralGroundPitch(const Vec3_p19 *origin_p19, float yaw_p19,
 float distance_p19, float heightAdjustment_p19)
 {
@@ -2174,7 +2111,7 @@ probe_p19.y_p19 += heightAdjustment_p19;
 Vec3_Subtract_DestFirst_p19(&probe_p19, &probe_p19, origin_p19);
 pitch_p19 = Vec3_ToPitch_p19(&probe_p19);
 } else {
-GetSpawnPosition_p19(&probe_p19, distance_p19, lbl_806D5AC8_p19, lbl_806D5AC8_p19);
+GetSpawnPosition_p19(&probe_p19, distance_p19, (0.0f), (0.0f));
 Vec2_RotateY_p19(&probe_p19, &probe_p19, yaw_p19);
 Vec3_Add_DestFirst_p19(&probe_p19, &probe_p19, origin_p19);
 secondPosition_p19 = probe_p19;
@@ -2202,7 +2139,7 @@ probe_p19.y_p19 += heightAdjustment_p19;
 Vec3_Subtract_DestFirst_p19(&probe_p19, &probe_p19, origin_p19);
 pitch_p19 = Vec3_ToPitch_p19(&probe_p19);
 } else {
-GetSpawnPosition_p19(&probe_p19, lbl_806D5AC8_p19, lbl_806D5AC8_p19, -distance_p19);
+GetSpawnPosition_p19(&probe_p19, (0.0f), (0.0f), -distance_p19);
 Vec2_RotateY_p19(&probe_p19, &probe_p19, yaw_p19);
 Vec3_Add_DestFirst_p19(&probe_p19, &probe_p19, origin_p19);
 secondPosition_p19 = probe_p19;
@@ -2965,7 +2902,6 @@ extern void Mtx44_Inverse_GaussJordan_p26(float inv_p26[4][4], float m_p26[4][4]
 extern void Mtx44_TransformVec3_p26(Vec3_p26 *out_p26, float m_p26[4][4], Vec3_p26 v_p26);
 extern void Mtx_TransposeToMtx44_p26(float out_p26[4][4], float *m_p26);
 extern void Vec3_Copy_p26(Vec3_p26 *dst_p26, const Vec3_p26 *src_p26);
-extern const float lbl_806D5AC8_p26;
 void KartDriver_TransformWorldToLocalY0(Vec3_p26 *out_p26, const Vec3_p26 *world_p26, void *kart_p26)
 {
 float m_p26[4][4];
@@ -2975,7 +2911,7 @@ Vec3_Copy_p26(&v_p26, world_p26);
 Mtx_TransposeToMtx44_p26(m_p26, KartDriver_GetKartRootMtx_p26(kart_p26));
 Mtx44_Inverse_GaussJordan_p26(inv_p26, m_p26);
 Mtx44_TransformVec3_p26(&v_p26, inv_p26, v_p26);
-v_p26.x_p26 = lbl_806D5AC8_p26;
+v_p26.x_p26 = (0.0f);
 Mtx44_TransformVec3_p26(out_p26, m_p26, v_p26);
 }
 #pragma cplusplus reset
@@ -2990,97 +2926,84 @@ typedef struct KartCharacterView_p27 {
 unsigned char pad00_p27[0x1F8];
 unsigned int characterId_p27;
 } KartCharacterView_p27;
-extern const float lbl_806D5AB8_p27;
-extern const float lbl_806D5ABC_p27;
-extern const float lbl_806D5AC0_p27;
-extern const float lbl_806D5AC8_p27;
-extern const float lbl_806D5ACC_p27;
-extern const float lbl_806D5AEC_p27;
-extern const float lbl_806D5AF8_p27;
-extern const float lbl_806D5B1C_p27;
-extern const float lbl_806D5B20_p27;
-extern const float lbl_806D5B4C_p27;
-extern const float lbl_806D5B50_p27;
-extern const float lbl_806D5B54_p27;
-extern const float lbl_806D5B58_p27;
 float KartCharacterParam_GetBoostFxSizeFactor(const KartCharacterView_p27* self_p27)
 {
 switch (self_p27->characterId_p27) {
-case 0: return lbl_806D5AB8_p27;
-case 1: return lbl_806D5AB8_p27;
-case 2: return lbl_806D5ABC_p27;
-case 3: return lbl_806D5AB8_p27;
-case 4: return lbl_806D5AC0_p27;
-case 5: return lbl_806D5AB8_p27;
-case 6: return lbl_806D5AC0_p27;
-case 7: return lbl_806D5AB8_p27;
-case 8: return lbl_806D5AB8_p27;
-case 9: return lbl_806D5AB8_p27;
-case 10: return lbl_806D5AB8_p27;
-case 11: return lbl_806D5AB8_p27;
-case 12: return lbl_806D5AB8_p27;
-default: return lbl_806D5AB8_p27;
+case 0: return (1.0f);
+case 1: return (1.0f);
+case 2: return (1.1f);
+case 3: return (1.0f);
+case 4: return (1.2f);
+case 5: return (1.0f);
+case 6: return (1.2f);
+case 7: return (1.0f);
+case 8: return (1.0f);
+case 9: return (1.0f);
+case 10: return (1.0f);
+case 11: return (1.0f);
+case 12: return (1.0f);
+default: return (1.0f);
 }
 }
 float KartFxParam_GetConst1p5(void)
 {
-return lbl_806D5B4C_p27;
+return (1.5f);
 }
 float KartCharacterParam_GetFxSizeFactor(const KartCharacterView_p27* self_p27)
 {
 switch (self_p27->characterId_p27) {
-case 0: return lbl_806D5AB8_p27;
-case 1: return lbl_806D5B50_p27;
-case 2: return lbl_806D5ABC_p27;
-case 3: return lbl_806D5AB8_p27;
-case 4: return lbl_806D5B54_p27;
-case 5: return lbl_806D5B58_p27;
-case 6: return lbl_806D5B54_p27;
-case 7: return lbl_806D5B50_p27;
-case 8: return lbl_806D5AF8_p27;
-case 9: return lbl_806D5AF8_p27;
-case 10: return lbl_806D5AF8_p27;
-case 11: return lbl_806D5B50_p27;
-case 12: return lbl_806D5AF8_p27;
-default: return lbl_806D5AB8_p27;
+case 0: return (1.0f);
+case 1: return (1.05f);
+case 2: return (1.1f);
+case 3: return (1.0f);
+case 4: return (1.15f);
+case 5: return (0.95f);
+case 6: return (1.15f);
+case 7: return (1.05f);
+case 8: return (0.9f);
+case 9: return (0.9f);
+case 10: return (0.9f);
+case 11: return (1.05f);
+case 12: return (0.9f);
+default: return (1.0f);
 }
 }
 float KartCharacterParam_GetVfxBindHeightOffset(const KartCharacterView_p27* self_p27)
 {
 switch (self_p27->characterId_p27) {
-case 0: return lbl_806D5ACC_p27;
-case 1: return lbl_806D5ACC_p27;
-case 2: return lbl_806D5ACC_p27;
-case 3: return lbl_806D5B1C_p27;
-case 4: return lbl_806D5B1C_p27;
-case 5: return lbl_806D5B1C_p27;
-case 6: return lbl_806D5ACC_p27;
-case 7: return lbl_806D5B20_p27;
-case 8: return lbl_806D5ACC_p27;
-case 9: return lbl_806D5ACC_p27;
-case 10: return lbl_806D5ACC_p27;
-case 11: return lbl_806D5ACC_p27;
-case 12: return lbl_806D5ACC_p27;
-default: return lbl_806D5AC8_p27;
+case 0: return (0.5f);
+case 1: return (0.5f);
+case 2: return (0.5f);
+case 3: return (0.3f);
+case 4: return (0.3f);
+case 5: return (0.3f);
+case 6: return (0.5f);
+case 7: return (0.2f);
+case 8: return (0.5f);
+case 9: return (0.5f);
+case 10: return (0.5f);
+case 11: return (0.5f);
+case 12: return (0.5f);
+default: return (0.0f);
 }
 }
 float KartCharacterParam_GetKinopioBoostBonus(const KartCharacterView_p27* self_p27)
 {
 switch (self_p27->characterId_p27) {
-case 0: return lbl_806D5AB8_p27;
-case 1: return lbl_806D5AB8_p27;
-case 2: return lbl_806D5AB8_p27;
-case 3: return lbl_806D5AB8_p27;
-case 4: return lbl_806D5AB8_p27;
-case 5: return lbl_806D5AEC_p27;
-case 6: return lbl_806D5AB8_p27;
-case 7: return lbl_806D5AB8_p27;
-case 8: return lbl_806D5AB8_p27;
-case 9: return lbl_806D5AB8_p27;
-case 10: return lbl_806D5AB8_p27;
-case 11: return lbl_806D5AB8_p27;
-case 12: return lbl_806D5AB8_p27;
-default: return lbl_806D5AC8_p27;
+case 0: return (1.0f);
+case 1: return (1.0f);
+case 2: return (1.0f);
+case 3: return (1.0f);
+case 4: return (1.0f);
+case 5: return (0.8f);
+case 6: return (1.0f);
+case 7: return (1.0f);
+case 8: return (1.0f);
+case 9: return (1.0f);
+case 10: return (1.0f);
+case 11: return (1.0f);
+case 12: return (1.0f);
+default: return (0.0f);
 }
 }
 int KartCharacterParam_GetIdentityIndex(const KartCharacterView_p27* self_p27)
