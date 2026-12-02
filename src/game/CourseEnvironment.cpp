@@ -362,6 +362,8 @@ private:
     volatile int slot;
 };
 
+#include "game/JObjEvalInline.h"
+
 extern "C" {
 void Subsystem36c_DispatchPass4_Timed(CourseEnvironmentView *self) {
     ScopedTimer timer(0x21);
@@ -791,42 +793,14 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
     }
     return self;
 }
+}
+
+#include "game/clMapEffect.h"
+
+extern "C" {
 CourseEnvironmentView *InputManager_Init(CourseEnvironmentView *self) {
     CourseEnvironment_ZeroInit(self);
     if (g_cupId >= 0) CourseScene_Load(self, g_cupId);
     return self;
 }
 }
-
-/* Define these first in the file's inline graph, as in the original TU. */
-static inline unsigned char NeedsEval(HSD_JObj *joint) {
-    if (!joint) __assert(lbl_806D2684, 0x25D, lbl_806D268C);
-    unsigned char dirty = 0;
-    if (!(joint->flags & 0x800000) && (joint->flags & 0x40)) dirty = 1;
-    return dirty;
-}
-extern "C" {
-void *JObj_EvalIfDirtyAndGetMtxPtr(HSD_JObj *joint) {
-    if (!joint) __assert(lbl_806D2684, 0x47C, lbl_806D268C);
-    if (joint && NeedsEval(joint)) HSD_JObjSetupMatrixSub(joint);
-    return (char *)joint + 0x44;
-}
-void JObj_EvalIfDirty(HSD_JObj *joint) {
-    if (!joint || !NeedsEval(joint)) return;
-    HSD_JObjSetupMatrixSub(joint);
-}
-int JObj_NeedsEval(HSD_JObj *joint) { return NeedsEval(joint); }
-}
-
-/* Its two empty methods are the key functions, so the vtable, the RTTI and
- * the inline destructor (0x800488F4) are emitted here, after them. */
-class clMapEffect {
-public:
-    virtual ~clMapEffect() {}
-    virtual void Update();
-    virtual void Draw();
-};
-
-void clMapEffect::Draw() {}
-
-void clMapEffect::Update() {}

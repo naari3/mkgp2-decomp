@@ -783,6 +783,16 @@ Tried without result this round:
     header included after StrPcb_Shutdown and -sym on. Same for
     clFlowCourse (fn_801D1684). A function whose extab entry is earlier than
     its .text position is usually a header definition under -sym on.
+  - resultscene.cpp (12-02): ~SpriteHolder is referenced by other units
+    (clFlowCard, clFlowBtPlease), so it is a header function whose kept
+    copy is this one. ~clTaskInterface in a header that includes the
+    ~SpriteHolder header after it, with v14/v0C/v10 defined after the
+    include, all at the end of the file with -sym on, gives the target
+    extab and .text exactly. But then the clTaskInterface vtable is emitted
+    first (the key function is generated second); the target has it last in
+    .data and its name after clStaffrollTask, as when ~clTaskInterface is
+    generated last. `inline` members drop the key function but flush
+    ~clTaskInterface after the clStaffrollTask ctor. Unsolved.
   - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
     the target .text; the target generates ~clEzTopInterface right after
     Destroy (ours after the clEzTop ctor, whose cleanup names it) and the
