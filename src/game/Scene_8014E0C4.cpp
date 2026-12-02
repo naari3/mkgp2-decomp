@@ -24,6 +24,7 @@
 #include "game/types/VoiceClip.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/ItemModelTables.h"
 
 /* sdata symbols referenced from asm */
 extern unsigned char lbl_806D7F70[8];
@@ -641,7 +642,8 @@ extern const float lbl_806D8180;
 extern unsigned int lbl_80419FB8[];
 extern void Camera_Create();
 extern void DMAChannelManager_Init();
-extern void FileLoader_Open(void *path);
+struct FileLoader;
+extern FileLoader *FileLoader_Open(const char *path);
 extern void *GetCourseDataPtr();
 extern void *HSD_LObjLoadDesc(void *desc);
 extern void InputManager_Init();
@@ -650,7 +652,6 @@ extern unsigned int g_courseVariantIdx;
 extern unsigned int g_longRoundFlag;
 extern const float lbl_806D80C0;
 extern const float lbl_806D8184;
-extern unsigned int lbl_8041BC00[];
 extern void C_MTXLookAt(float m[3][4], const struct Vec3f *eye, const struct Vec3f *up, const struct Vec3f *target);
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
 extern void GXBegin(int prim, int fmt, unsigned short n);
@@ -4315,8 +4316,9 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         models[i] = 0;
     }
     ((void (*)(clCSPartsSales2 *, int))fn_801502AC)(this, this->mode);
-    FileLoader_Open(((void **)lbl_8041BC00)[0xBA4 / 4]);
-    FileLoader_Open(((void **)lbl_8041BC00)[0xBB8 / 4]);
+    enum { ToonSmoke = 149, ToonSmokeS = 150 };
+    FileLoader_Open(lbl_8041BC00[ToonSmoke].archive);
+    FileLoader_Open(lbl_8041BC00[ToonSmokeS].archive);
     for (i = 0; i < scriptCount; i++) {
         RaceScriptEntry *e = &script[i];
         int type = e->type;
