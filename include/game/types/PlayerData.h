@@ -8,25 +8,25 @@
  * and the receipt and backup paths copy the whole record. */
 typedef struct PlayerData PlayerData;
 struct PlayerData {
-    /* 0x000 */ unsigned int head[3];
+    /* 0x000 */ char name[12];
     /* 0x00C */ unsigned char byte00C;
-    /* 0x00D */ unsigned char byte00D;
+    /* 0x00D */ unsigned char item;
     /* 0x00E */ unsigned short wins;
     /* 0x010 */ unsigned short losses;
-    /* 0x014 */ unsigned int word014;
-    /* 0x018 */ unsigned char byte018;
-    /* 0x019 */ unsigned char byte019;
-    /* 0x01A */ unsigned char byte01A;
-    /* 0x01C */ unsigned int w01C;
-    /* 0x020 */ unsigned int w020;
-    /* 0x024 */ unsigned int w024;
+    /* 0x014 */ unsigned int raceTime;
+    /* 0x018 */ unsigned char cup;
+    /* 0x019 */ unsigned char longRound;
+    /* 0x01A */ unsigned char reverse;
+    /* 0x01C */ int ccClass;
+    /* 0x020 */ int character;
+    /* 0x024 */ int kart;
     /* 0x028 */ unsigned int w028[8];
     /* 0x048 */ unsigned char cleared[32];
     /* 0x068 */ unsigned int w068[16];
     /* 0x0A8 */ unsigned char unlockFlags[0x79];
     /* 0x121 */ unsigned char unk_121[0x69];
     /* 0x18C */ int selected[3];
-    /* 0x198 */ signed char b198;
+    /* 0x198 */ signed char cardVersion; /* 50 once the card has been written */
     /* 0x199 */ unsigned char b199;
     /* 0x19A */ unsigned char b19A;
     /* 0x19B */ unsigned char b19B;

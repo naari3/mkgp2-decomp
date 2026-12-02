@@ -460,23 +460,6 @@ return line;
 /* ==== game/Sci2Card_BuildScoreReceiptLine.c (0x80095388) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef struct ScoreReceiptPlayer {
-char name[13];
-unsigned char item;
-unsigned short wins;
-unsigned char pad10[4];
-unsigned int raceTime;
-unsigned char cup, longRound, reverse;
-unsigned char pad1B;
-int ccClass, character, kart;
-unsigned char pad28[0x199 - 0x28];
-unsigned char hasTitle;
-unsigned char pad19A;
-unsigned char b19B, b19C;
-unsigned char pad19D[0x1B1 - 0x19D];
-unsigned char b1B1;
-} ScoreReceiptPlayer;
-extern ScoreReceiptPlayer g_playerData_p1;
 
 extern const char *Sci2Card_BuildRetryReceiptLine_data_803FFDF0[26];
 extern const char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2];
@@ -498,14 +481,14 @@ extern int sprintf(char *, const char *, ...);
 extern char *strcat(char *, const char *);
 extern int isJapanese(void);
 extern char *Sci2Card_GetReceiptStringEntry(int);
-extern int GetCoinMilage(ScoreReceiptPlayer *);
+extern int GetCoinMilage(PlayerData *);
 extern char *get_title_name_global(void *);
 extern char *Sci2Card_BuildItemGetReceiptLine(void);
 extern void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
 extern void fn_8018CC64(void);
 extern char *fn_8018B2E4(void);
 extern char *fn_8018B300(void);
-extern void fn_8018B31C(ScoreReceiptPlayer *, int, int, int, int, int, int, int, int, int, int, int, float);
+extern void fn_8018B31C(PlayerData *, int, int, int, int, int, int, int, int, int, int, int, float);
 static inline void *Receipt_TitleTracker(void)
 {
 void *tracker = lbl_806D10A0;
@@ -524,7 +507,7 @@ static inline const char *Receipt_WinDigits(void)
 char number[4];
 char *numberCursor;
 int i;
-int wins = g_playerData_p1.wins;
+int wins = g_playerData.wins;
 memset(Sci2Card_BuildRetryReceiptLine_bss_806D1230, 0, 7);
 sprintf(number, lbl_806D35D0, wins > 999 ? 999 : wins);
 numberCursor = number;
@@ -552,7 +535,7 @@ memset(output, 0, sizeof(output));
 switch (line) {
 case 0:
 memset(row, 0, sizeof(row));
-sprintf(output, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, &g_playerData_p1);
+sprintf(output, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, &g_playerData);
 if (lbl_806D123C == line) highlight = 1;
 strcat(output, lbl_806D35BC);
 line++;
@@ -576,7 +559,7 @@ memset(row, 0, sizeof(row));
 if (lbl_806D123C == line) highlight = 1;
 {
 const char *title;
-if (g_playerData_p1.hasTitle == 0) title = lbl_806D35E4;
+if (g_playerData.b199 == 0) title = lbl_806D35E4;
 else title = Sci2Card_BuildRetryReceiptLine_data_806CF0F0[isJapanese()];
 sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, title);
 }
@@ -586,12 +569,12 @@ line++;
 case 3:
 memset(row, 0, sizeof(row));
 if (lbl_806D123C == line) highlight = 1;
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, GetCoinMilage(&g_playerData_p1));
+sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, GetCoinMilage(&g_playerData));
 strcat(output, row);
 strcat(output, lbl_806D35BC);
 line++;
 case 4:
-if (g_playerData_p1.wins != 0) {
+if (g_playerData.wins != 0) {
 const char *label;
 const char *digits;
 const char *suffix;
@@ -680,17 +663,17 @@ break;
 case 9:
 final = 1;
 if (lbl_806D1225 == 0) {
-ScoreReceiptPlayer *player;
+PlayerData *player;
 char *record;
 memset(row, 0, sizeof(row));
 if (lbl_806D123C == line) highlight = 1;
-player = &g_playerData_p1;
+player = &g_playerData;
 fn_8018CC64();
 record = fn_8018B2E4();
 if (record == 0) {
 fn_8018B31C(player, player->character, player->kart, player->ccClass,
 player->cup, player->longRound, player->reverse, GetCoinMilage(player),
-player->b19B, player->b19C, player->b1B1, 0, player->raceTime / lbl_806D35F0);
+player->b19B, player->b19C, player->byte1B1, 0, player->raceTime / lbl_806D35F0);
 record = fn_8018B300();
 }
 if (record != 0) {
@@ -1065,7 +1048,7 @@ static inline void CardSM_SaveWrittenPlayer(CardBackupSnapshot *backup, PlayerDa
 {
     player->b1A0 = 0;
     player->b199 = 0;
-    player->b198 = 50;
+    player->cardVersion = 50;
     backup->captured = 1;
     backup->player = *player;
     card_backup();
@@ -1321,7 +1304,6 @@ extern unsigned int lbl_806D121C_p6;
 extern unsigned int lbl_806D1224_p6;
 extern unsigned int lbl_806D122A_p6;
 extern unsigned int lbl_806D122B_p6;
-extern unsigned int g_playerData_p6[];
 extern unsigned int lbl_80598A60_p6[];
 extern unsigned int lbl_805AC55C_p6[];
 extern unsigned int lbl_805D275C_p6[];
@@ -2081,22 +2063,15 @@ lbl_806D1214 = 0;
 /* ==== game/Sci2Card_BuildItemGetReceiptLine.c (0x800992c0) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef struct ReceiptPlayer_p19 {
-unsigned char pad0_p19[0xD];
-unsigned char item_p19;
-unsigned char padE_p19[0x198 - 0xE];
-signed char cardVersion_p19;
-} ReceiptPlayer_p19;
-extern ReceiptPlayer_p19 g_playerData_p19;
 extern const char *lbl_803FFDF0_p19[10];
 
 
 extern char lbl_805AC5A4_p19[64];
 extern const char lbl_806D35D4_p19[3];
 extern const char lbl_806D35E4_p19[4];
-extern int fn_801D5E80_p19(ReceiptPlayer_p19 *);
-extern int fn_801D5DE8_p19(ReceiptPlayer_p19 *);
-extern unsigned char fn_801D5F40_p19(ReceiptPlayer_p19 *);
+extern int fn_801D5E80_p19(PlayerData *);
+extern int fn_801D5DE8_p19(PlayerData *);
+extern unsigned char fn_801D5F40_p19(PlayerData *);
 extern int ItemAlias_DestToSource_p19(int, unsigned char *);
 extern int isJapanese_p19(void);
 extern void *memset_p19(void *, int, unsigned long);
@@ -2139,13 +2114,13 @@ unsigned char extra_p19;
 unsigned char ordinary_p19;
 unsigned char special_p19;
 int remaining_p19;
-ReceiptPlayer_p19 *player_p19;
+PlayerData *player_p19;
 const char *hundreds_p19;
 const char *tens_p19;
 const char *ones_p19;
-player_p19 = &g_playerData_p19;
+player_p19 = &g_playerData;
 count_p19 = fn_801D5E80_p19(player_p19);
-if (count_p19 >= fn_801D5DE8_p19(&g_playerData_p19)) {
+if (count_p19 >= fn_801D5DE8_p19(&g_playerData)) {
 if (isJapanese_p19() == 0) return (char *)receiptEnglish_p19[6];
 else return (char *)receiptJapanese_p19[6];
 }
@@ -2153,10 +2128,10 @@ extra_p19 = fn_801D5F40_p19(player_p19);
 ordinary_p19 = 0;
 special_p19 = 0;
 remaining_p19 = fn_801D5DE8_p19(player_p19) - count_p19;
-if (player_p19->item_p19 != 0x7F) {
-int itemClass_p19 = Receipt_ItemClass_p19(g_playerData_p19.item_p19);
+if (player_p19->item != 0x7F) {
+int itemClass_p19 = Receipt_ItemClass_p19(g_playerData.item);
 if (itemClass_p19 >= 0 && itemClass_p19 <= 1) ordinary_p19 = 1;
-if (Receipt_IsSpecialItem_p19(player_p19->item_p19) == 1) special_p19 = 1;
+if (Receipt_IsSpecialItem_p19(player_p19->item) == 1) special_p19 = 1;
 }
 memset_p19(lbl_805AC5A4_p19, 0, 64);
 if (count_p19 / 100 == 0) hundreds_p19 = lbl_806D35E4_p19;
@@ -2165,14 +2140,14 @@ if (count_p19 < 10) tens_p19 = lbl_806D35D4_p19;
 else tens_p19 = lbl_803FFDF0_p19[(count_p19 / 10) % 10];
 if (count_p19 <= 0) ones_p19 = lbl_806D35D4_p19;
 else ones_p19 = lbl_803FFDF0_p19[count_p19 % 10];
-if (g_playerData_p19.cardVersion_p19 >= 49 && extra_p19 == 1) {
+if (g_playerData.cardVersion >= 49 && extra_p19 == 1) {
 if (isJapanese_p19() == 0) {
 sprintf_p19(lbl_805AC5A4_p19, receiptEnglish_p19[2], hundreds_p19, tens_p19, ones_p19);
 } else {
 sprintf_p19(lbl_805AC5A4_p19, receiptJapanese_p19[2], hundreds_p19, tens_p19, ones_p19);
 }
 }
-else if (g_playerData_p19.cardVersion_p19 >= 49 && count_p19 == 14) {
+else if (g_playerData.cardVersion >= 49 && count_p19 == 14) {
 if (isJapanese_p19() == 0) {
 sprintf_p19(lbl_805AC5A4_p19, receiptEnglish_p19[1], hundreds_p19, tens_p19, ones_p19);
 } else {
@@ -2217,19 +2192,17 @@ return lbl_805AC5A4_p19;
 #pragma use_lmw_stmw on
 extern unsigned char fn_801D5B8C_p20(void *data_p20, int key_p20, int rank_p20, int kind_p20);
 extern int g_gameMode_p20;
-extern unsigned char g_playerData_p20[];
-extern unsigned char lbl_805D275C_p20[];
 void Sci2Card_PopulateRankRowByMode(int *key_p20, unsigned char *ranks_p20, unsigned char *mode_p20)
 {
-unsigned char *alt_p20 = lbl_805D275C_p20;
-unsigned char *data_p20 = g_playerData_p20;
+PlayerData *alt_p20 = &SetCourseParams_bss_805D275C;
+PlayerData *data_p20 = &g_playerData;
 int i_p20;
 for (i_p20 = 0; i_p20 < 8; i_p20++) {
 ranks_p20[i_p20] = 0;
 }
 if (g_gameMode_p20 != 0) {
-int k_p20 = *(int *)(alt_p20 + 0x1D4);
-unsigned char m_p20 = alt_p20[0x1D8];
+int k_p20 = alt_p20->word1D4;
+unsigned char m_p20 = alt_p20->byte1D8;
 int r_p20;
 *key_p20 = k_p20;
 for (r_p20 = 1; r_p20 <= 8; r_p20++) {
@@ -2239,8 +2212,8 @@ ranks_p20[r_p20 - 1] = 1;
 }
 *mode_p20 = m_p20;
 } else {
-int k_p20 = *(int *)(data_p20 + 0x1D4);
-unsigned char m_p20 = data_p20[0x1D8];
+int k_p20 = data_p20->word1D4;
+unsigned char m_p20 = data_p20->byte1D8;
 int r_p20;
 *key_p20 = k_p20;
 for (r_p20 = 1; r_p20 <= 8; r_p20++) {
