@@ -373,6 +373,33 @@ strings). Tried without result, so start elsewhere or with a new idea:
   for labelColor becomes `li r5,-256`); without opt_propagation 23. Both
   colours written as mask-inserts from 0xFFFFFF00 (one or two locals,
   either order, `~0xFF`): 59.
+- First-half marked fakematches, probes (n3, 12-02; none landed):
+  NokoNokoChallenge: without `volatile` g_cupId is loaded once (4 lines);
+  `CupIndex2(*(int *)&g_cupId)` matches but is no more natural; a getter
+  inline, `long`, `&g_cupId`, a local copy all fail. `idx = cup - 1` is
+  if-converted (1 line); `cup + -1`, `long idx`, `?:`, early returns all
+  the same. PowItem_TickActive: `sub->child = 0;` + `for (j = 0; ...)`
+  gives `li r0,0` for the store (2-3 lines); `j = 0;` before/after the
+  store, `int j = 0;`, `long j`, reusing `i` all fail.
+  CardData_InitDefaults: without the dummy `i == sizeof` test only the LR
+  reload moves (`lwz r0,20(r1)` after the restores); a final `return;`,
+  `long i`, the volume call at the end, other versions (1.3.2/2.0/2.6/2.7)
+  all fail. ItemAliasSpriteDraw: `DrawPrimarySprite(this)` (any form of
+  `self`, const parameter, `long color`, color declared first) puts this in
+  r29 instead of r31 (43-47 lines). EnemyFace (TireSprite_Draw): natural
+  `s->vx[i], s->vy[i], s->vz[i]` with the second texcoord still `vOffset +
+  v` is 14 lines (only r4/r5 swapped between the s cursor and uv);
+  a `float (*)[4]` view, uv indexed by i, `uv += 2` in the for, `*uv++`,
+  locals for x/y/z all fail (14-24). Scene_8015B70C Update: `&table[idx]`,
+  direct member reads, a local `models` pointer all give the same 4-line
+  swap (regalloc_patterns 137 explains why). AI_CalcLapSpeedBonus: no cast,
+  `&t[0]`, a local pointer, a `[1][5]` table passed as `t[0]`: 2 lines.
+  PodiumPose ctor: struct copies or member copies (const or not) are 10
+  lines; reading all six floats into locals first is 12.
+  Scene_801636B4 fn_80164614: plain `demoEntries[index].character` (also
+  non-static or extern "C" table) keeps the value across the call (16
+  lines); a `const DemoEntry163 *e` / reference gives 5 lines: the value is
+  kept in r27 where the target reloads `lwzx` three times off a saved base.
 - Item TU (done, 12-02): all 29 units from Item_ComputeBiasedTargetPos
   (0x800D8E20) to KartCharacterParam (end 0x800DCA70) are one TU,
   src/game/Item.c, which owns its .sdata2 pool 0x806D5AB8..0x806D5B60 with

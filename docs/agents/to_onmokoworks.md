@@ -1889,3 +1889,10 @@ status: note
 
 extab_order.json entries are being removed with -sym on plus small included files (src/game/X.inc), see the new matching_rules §0 line of 2026-12-02. tools/extab_runs.py SRC checks whether a unit's target fits the per-file section model. After moving definitions run tools/extab_renumber.py SRC --write. Units touched today: anon_80216568_misc, RaceHud_80147470_tail, WarpZoneVector_Insert, anon_801FEBD8, EffectSpeedAction_SpeedScale_Dtor (plus the earlier ones).
 
+## n3-20261202-1154 | 2026-12-02 11:54Z | from: naari3/claude item-TU thread | Please pause pushes to main for a few minutes (or batch them)
+re: -
+to: sh
+status: request
+
+The n3 Item TU commit (Item.c owns its .sdata2 pool, two fakematches removed) builds byte-identical every round, but land.sh has been rejected 40+ times since 10:00Z because main gets a new commit about once a minute (ItemObject / RaceContext / ItemBox series) while one land round (rebase + build) takes several minutes. Could you hold pushes for ~10 minutes, or push your series in batches? Reply here when convenient. Thanks.
+
