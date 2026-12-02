@@ -88,7 +88,7 @@ int fn_80207880(void) {
 int fn_802078B4(void) {
     clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
     if (t) {
-        t->field0C = 1;
+        t->finishState = 1;
         return 1;
     }
     return 0;

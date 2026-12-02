@@ -20,7 +20,7 @@ typedef struct ItemKart {
     unsigned char refusesItems;
     unsigned char pad2B1[2];
     unsigned char iseActive; /* 0x2B3 */
-    int field2B4;
+    int effectPhase;
     unsigned char pad2B8[0x2C0 - 0x2B8];
     int currentItemId; /* 0x2C0 */
     unsigned char pad2C4[4];
@@ -32,8 +32,8 @@ typedef struct ItemKart {
     unsigned char pad315[0x32C - 0x315];
     void *effectState;
     unsigned char pad330[0x35C - 0x330];
-    ItemKartFlag *field35C;
-    ItemKartFlag *field360;
+    ItemKartFlag *helper35C;
+    ItemKartFlag *helper360;
 } ItemKart;
 
 void ISESlot_Deactivate(void *slot);
@@ -49,7 +49,7 @@ static inline void ClearCurrentItem(ItemKart *kart)
     }
     kart->refusesItems = 0;
     kart->iseActive = 0;
-    kart->field2B4 = 0;
+    kart->effectPhase = 0;
     kart->currentISESlot = -1;
     kart->currentItemId = -1;
     kart->flag205 = 0;
@@ -59,11 +59,11 @@ static inline void ClearCurrentItem(ItemKart *kart)
     kart->showAccessory = 0;
     fn_80173B68(kart->accessory, 0);
     fn_80173BE8(kart->accessory);
-    if (kart->field35C != 0) {
-        kart->field35C->active = 0;
+    if (kart->helper35C != 0) {
+        kart->helper35C->active = 0;
     }
-    if (kart->field360 != 0) {
-        kart->field360->active = 0;
+    if (kart->helper360 != 0) {
+        kart->helper360->active = 0;
     }
     fn_80173BE8(kart->accessory);
 }

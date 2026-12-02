@@ -318,7 +318,7 @@ void clMnHandleTask::Update() {
         case 1:
             break;
         case 2:
-            self->field0C = 1;
+            self->finishState = 1;
             self->state = 3;
             break;
         }
@@ -661,7 +661,7 @@ void clMnPedalSprTask::Update() {
             case 1:
                 break;
             case 2:
-                self->field0C = 1;
+                self->finishState = 1;
                 self->state = 3;
                 break;
             }
@@ -724,7 +724,7 @@ void clMnTimeNumSpr::Update() {
         if (lbl_806DA87C == fn_8020A6CC(self->scale.p)) {
             fn_8020A734(self->scale.p, 0x1E, lbl_806DA87C, lbl_806DA878);
         } else {
-            self->field0C = 1;
+            self->finishState = 1;
         }
     }
 }
@@ -876,7 +876,7 @@ void clMnTimeSprTask::Update() {
             }
         }
     }
-    if (self->field0C >= 2) {
+    if (self->finishState >= 2) {
         fn_801F4D3C(self->list.p);
     }
     self->list.p->Update();

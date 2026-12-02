@@ -41,7 +41,7 @@ template <class T> int clYTaskManager<T>::Add(T *task, int mode) {
         T *other = (T *)n.node->task;
         if (other && (unsigned)task->id < (unsigned)other->id) break;
     }
-    task->field08 = mode;
+    task->wait = mode;
     position.node = n.node;
     result = DoublyLinkedList_PushBefore((DoublyLinkedList *)&entries, position, (FlowTask *)task);
     return 1;
@@ -64,7 +64,7 @@ template <class T> void clYTaskManager<T>::KillAll() {
     ListIter end;
     n = entries.first;
     end = entries.End();
-    for (; n.node != end.node; n.node = n.node->next) n.node->task->field0C = 1;
+    for (; n.node != end.node; n.node = n.node->next) n.node->task->finishState = 1;
     while (entries.count > 0) { Update(); Draw(); }
 }
 
@@ -235,7 +235,7 @@ void clEzNamCamCount::Update() {
     self->fade.p->Step();
     self->scale.p->Step();
     self->timer++;
-    if (self->timer > 60) self->field0C = 1;
+    if (self->timer > 60) self->finishState = 1;
 }
 
 void clEzNamCamCount::Draw() {}

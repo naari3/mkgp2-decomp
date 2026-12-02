@@ -46,9 +46,9 @@ template <class T> struct VHolder {
 struct FlowRoot {
     virtual void _key();
     int id;
-    int field08;
-    int field0C;
-    FlowRoot(int id_) : id(id_), field08(0), field0C(0) {}
+    int wait;
+    int finishState;
+    FlowRoot(int id_) : id(id_), wait(0), finishState(0) {}
     ~FlowRoot() {}
 };
 
@@ -59,10 +59,10 @@ struct FlowTask : FlowRoot {
     virtual void Update();
     virtual void Draw();
     bool CanUpdate() {
-        if (field08 > 0) {
+        if (wait > 0) {
             return 0;
         }
-        return field0C <= 0;
+        return finishState <= 0;
     }
 };
 

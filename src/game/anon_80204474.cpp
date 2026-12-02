@@ -740,7 +740,7 @@ void clMnYesNoInterface::Animate() {
             state = 3;
             return;
         case 3:
-            field0C = 1;
+            finishState = 1;
             state = -1;
             break;
         }
@@ -1021,7 +1021,7 @@ void clMnCdAllowDraw::Update() {
             fn_8020A734(alpha.p, 0xA, lbl_806DAB20, lbl_806DAB5C);
             return;
         }
-        field0C = 1;
+        finishState = 1;
     }
 }
 
@@ -1136,7 +1136,7 @@ void clMnYesNoWindow::Update() {
         cur->visible = sel == 0;
     }
     if (list.p->entries.count <= 0) {
-        field0C = 1;
+        finishState = 1;
     }
     list.p->Update();
 }

@@ -66,10 +66,10 @@ public:
 };
 
 static inline bool CanUpdate(clMnTaskInterface *t) {
-    if (t->field08 > 0) {
+    if (t->wait > 0) {
         return 0;
     }
-    return t->field0C <= 0;
+    return t->finishState <= 0;
 }
 
 static inline clMnTaskInterface *TaskFind(clMnTaskManager *list, int id) {
@@ -1361,7 +1361,7 @@ void clMnTaskManager::Kill(unsigned int id) {
     while (it.node != entries.End()) {
         FlowTask *t = it.node->task;
         if (id == (unsigned int)t->id) {
-            t->field0C = 1;
+            t->finishState = 1;
         }
         it.node = it.node->next;
     }
@@ -1396,19 +1396,19 @@ void clMnTaskManager::Draw() {
     while (it != self->entries.end()) {
         clMnTaskInterface *t = *it;
         bool run;
-        if (t->field08 > 0) {
+        if (t->wait > 0) {
             run = 0;
-            t->field08--;
+            t->wait--;
         } else {
-            if (t->field0C == 1) {
-                t->field0C = 2;
+            if (t->finishState == 1) {
+                t->finishState = 2;
             }
-            run = t->field0C <= 0;
+            run = t->finishState <= 0;
         }
         if (run) {
             t->Draw();
         }
-        if (t->field0C >= 2) {
+        if (t->finishState >= 2) {
             t->Finish();
             it = self->entries.erase(it);
         } else {
@@ -1507,7 +1507,7 @@ extern "C" int fn_80203E4C(void) {
     }
     clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
     if (t) {
-        t->field0C = 1;
+        t->finishState = 1;
         return 1;
     }
     return 0;
@@ -1665,7 +1665,7 @@ void clMnPopup::Update() {
         }
         break;
     case 6:
-        field0C = 1;
+        finishState = 1;
         state = -1;
         break;
     }

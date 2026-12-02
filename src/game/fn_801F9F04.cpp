@@ -208,7 +208,7 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         break;
     }
     case 9:
-        if (self->seq.p->entries.count <= 0 && fn_80203E30() == -1) { self->field0C = 1; self->state = -1; }
+        if (self->seq.p->entries.count <= 0 && fn_80203E30() == -1) { self->finishState = 1; self->state = -1; }
         break;
     }
     self->seq.p->Update();
