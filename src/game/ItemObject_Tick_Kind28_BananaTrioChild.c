@@ -1,8 +1,11 @@
 /* ItemObject_Tick_Kind28_BananaTrioChild (0x800E076C): one of the three
- * bananas orbiting a kart. I(0x10) picks the slot: it hides that banana's
+ * bananas orbiting a kart. The variant picks the slot: it hides that banana's
  * joint and offsets the orbit start by 120 degrees per slot. It circles
  * the kart, faces it, and fades out once the driver's trio flag drops or
  * its 600-frame life ends. */
+#include "game/types/ItemObject.h"
+#include "game/types/HandheldItemWork.h"
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 
 extern const char ItemObject_Tick_rodata_8032E060[];
@@ -21,12 +24,6 @@ extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
-#define F(o) (*(float *)(self + (o)))
-#define I(o) (*(int *)(self + (o)))
-#define U32(o) (*(unsigned int *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define P(o) (*(unsigned char **)(self + (o)))
-#define V(o) ((Vec *)(self + (o)))
 
 static inline void Timer_Tick(unsigned int *t)
 {
@@ -35,8 +32,9 @@ static inline void Timer_Tick(unsigned int *t)
     }
 }
 
-void ItemObject_Tick_Kind28_BananaTrioChild(unsigned char *self)
+void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
 {
+    HandheldItemWork *w = (HandheldItemWork *)self->work;
     float root[4][4];
     Vec scaled;
     Vec kart;
@@ -45,61 +43,61 @@ void ItemObject_Tick_Kind28_BananaTrioChild(unsigned char *self)
     Vec rot;
     const char *names = ItemObject_Tick_rodata_8032E060;
 
-    switch (S8(0xC8)) {
+    switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(self + 0x14, 0x28);
-        switch (I(0x10)) {
+        SpriteSlot_InitNonLoop(&self->sprite, 0x28);
+        switch (self->variant) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x4F8, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x508, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x51C, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, 0x10, 1);
             break;
         case 1:
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x4F8, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x508, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x51C, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, 0x10, 1);
             break;
         case 2:
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x4F8, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x508, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x51C, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, 0x10, 0);
             break;
         }
-        F(0x2C) = 0.0f;
-        GetSpawnPosition(V(0x120), 0.0f, 3.0f, 5.0f);
-        if (I(0x10) == 1) {
-            Vec2_RotateY(V(0x120), V(0x120), 2.0943947f);
+        self->sprite.alpha = 0.0f;
+        GetSpawnPosition(&w->offset, 0.0f, 3.0f, 5.0f);
+        if (self->variant == 1) {
+            Vec2_RotateY(&w->offset, &w->offset, 2.0943947f);
         }
-        if (I(0x10) == 2) {
-            Vec2_RotateY(V(0x120), V(0x120), 4.1887894f);
+        if (self->variant == 2) {
+            Vec2_RotateY(&w->offset, &w->offset, 4.1887894f);
         }
-        U32(0xF0) = 600;
-        S8(0xC8) = 1;
+        w->timers[0] = 600;
+        self->state = 1;
     case 1:
-        F(0xC4) = 2.0f * KartFxParam_GetConst1p5(P(0x184));
-        Vec2_RotateY(V(0x120), V(0x120), 0.087266445f);
-        if (P(0x184) != 0) {
-            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(P(0x184)));
-            Vec3_Scale(&scaled, V(0x120), KartFxParam_GetConst1p5(P(0x184)));
+        self->scale = 2.0f * KartFxParam_GetConst1p5(w->driver);
+        Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
+        if (w->driver != 0) {
+            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(w->driver));
+            Vec3_Scale(&scaled, &w->offset, KartFxParam_GetConst1p5(w->driver));
             local = scaled;
-            Mtx44_TransformVec3(V(0xA0), root, &local);
+            Mtx44_TransformVec3(&self->position, root, &local);
         }
-        if (P(0x184) != 0) {
-            Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(P(0x184)));
-            F(0xB0) = Vec3_HorizontalYawTo(&kart, V(0xA0));
+        if (w->driver != 0) {
+            Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(w->driver));
+            self->rotation.y = Vec3_HorizontalYawTo(&kart, &self->position);
         }
-        if (!(*(unsigned long long *)(*(unsigned char **)(P(0x184) + 0x304) + 0x10) & 0x20000000ULL)) {
-            U32(0xF0) = 0;
+        if (!(w->driver->itemBus->mask & 0x20000000ULL)) {
+            w->timers[0] = 0;
         }
-        if (U32(0xF0) != 0) {
-            F(0x2C) += 0.1f;
-            if (1.0f < F(0x2C)) {
-                F(0x2C) = 1.0f;
+        if (w->timers[0] != 0) {
+            self->sprite.alpha += 0.1f;
+            if (1.0f < self->sprite.alpha) {
+                self->sprite.alpha = 1.0f;
             }
         } else {
-            F(0x2C) -= 0.1f;
-            if (F(0x2C) < 0.0f) {
-                self[0x28] = 0;
+            self->sprite.alpha -= 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
                 SpriteSlot_Container_Free(self);
                 return;
             }
@@ -107,16 +105,16 @@ void ItemObject_Tick_Kind28_BananaTrioChild(unsigned char *self)
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x184))) {
-        self[0x28] = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+        self->sprite.animated = 0;
     } else {
-        self[0x28] = 1;
+        self->sprite.animated = 1;
     }
-    rot = *(Vec *)(self + 0xAC);
-    pos = *(Vec *)(self + 0xA0);
-    SpriteSlot_SetTransform(self + 0x14, &pos, &rot, F(0xC4));
-    Timer_Tick((unsigned int *)(self + 0xF0));
-    Timer_Tick((unsigned int *)(self + 0xF4));
-    Timer_Tick((unsigned int *)(self + 0xF8));
-    Timer_Tick((unsigned int *)(self + 0xFC));
+    rot = self->rotation;
+    pos = self->position;
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Timer_Tick((unsigned int *)(&w->timers[0]));
+    Timer_Tick((unsigned int *)(&w->timers[1]));
+    Timer_Tick((unsigned int *)(&w->timers[2]));
+    Timer_Tick((unsigned int *)(&w->timers[3]));
 }
