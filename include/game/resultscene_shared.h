@@ -206,7 +206,7 @@ struct clCSSceneEnding : clSceneInterface {
 
 
 extern "C" {
-extern void fn_8016219C(void *, int, void *);
+extern void PtrVector_ConstructFill(void *, int, void *);
 extern char resultscene_nm1_data_806CF910[4];
 }
 
@@ -216,7 +216,7 @@ struct ResultBuf {
     void **data;
     ResultBuf(int count) {
         a = 0; b = 0; data = 0;
-        fn_8016219C(this, count, resultscene_nm1_data_806CF910);
+        PtrVector_ConstructFill(this, count, resultscene_nm1_data_806CF910);
     }
     ~ResultBuf() { if (data) delete data; }
 };

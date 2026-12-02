@@ -5634,7 +5634,7 @@ game/clCSSceneCardBrowse.cpp:
 	.data       start:0x80490030 end:0x80490054
 	.sdata      start:0x806CF8B8 end:0x806CF8C8
 
-game/Scene_8015B6D0.cpp:
+game/clCSSceneCardBrowse_Create.cpp:
 	extab       start:0x8000F26C end:0x8000F284
 	extabindex  start:0x800259A0 end:0x800259AC
 	.text       start:0x8015B6D0 end:0x8015B70C
@@ -5650,7 +5650,7 @@ game/clCSSceneCourceAdj.cpp:
 game/autodata/data_80490080.c:
 	.data       start:0x80490080 end:0x804909C8
 
-game/Scene_8015BED4.cpp:
+game/clCSSceneEnding_Draw.cpp:
 	extab       start:0x8000F2F0 end:0x8000F2F8
 	extabindex  start:0x800259F4 end:0x80025A00
 	.text       start:0x8015BED4 end:0x8015BF18
@@ -5685,7 +5685,7 @@ game/resultscene/resultscene_nm1.cpp:
 	.data       start:0x80490A70 end:0x80490AF0
 	.sdata      start:0x806CF920 end:0x806CF948
 
-game/Scene_8016219C.cpp:
+game/PtrVector_ConstructFill.cpp:
 	extab       start:0x8000F9D8 end:0x8000FA08
 	extabindex  start:0x80025C10 end:0x80025C1C
 	.text       start:0x8016219C end:0x801622C8
@@ -6118,7 +6118,7 @@ game/Scene_801734B0.cpp:
 	extabindex  start:0x800264C8 end:0x8002651C
 	.text       start:0x801734B0 end:0x80173F5C
 
-game/Scene_80173F5C.cpp:
+game/FloatClampWrap.cpp:
 	.text       start:0x80173F5C end:0x80173FA4
 
 game/ZoneVisibilityUpdate.cpp:

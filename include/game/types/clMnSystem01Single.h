@@ -58,7 +58,7 @@ FlowMgrInfo *clMnSetting_GetInstance(void);
 void clMnCardInfo_CopyName(FlowMgrInfo *mgr, PlayerData *pd);
 SceneBase *clMnCard_Create(void);
 SceneBase *clEzNamCam2_Create(int chara, int arg);
-SceneBase *fn_8015B6D0(void);
+SceneBase *clCSSceneCardBrowse_Create(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 unsigned char ServiceEnable_Get(void);
@@ -118,7 +118,7 @@ struct clMnSystem01Single : clSceneInterface {
                 break;
             case 5:
                 clMnLabel_Select(0xF);
-                task = fn_8015B6D0();
+                task = clCSSceneCardBrowse_Create();
                 break;
             case 7:
                 if (TweenI_GetValue(fade.p) == 0xFF) {

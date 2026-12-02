@@ -63,8 +63,8 @@ struct Marker {
     MarkerPart part[5];
 };
 extern "C" {
-float fn_80173F5C(float, float, float);
-float fn_80173F7C(float, float, float);
+float ClampFloat(float, float, float);
+float WrapFloat(float, float, float);
 }
 extern const float HomingMarkerUpdate_rodata_8036E924[4], HomingMarkerUpdate_rodata_8036E934[4], HomingMarkerUpdate_rodata_8036E944[4];
 extern const float lbl_806D8D90;
@@ -134,13 +134,13 @@ extern const float lbl_806D8E0C;
 extern const float lbl_806D8E10;
 #define C8E10 0.87266463f
 
-static inline float Clamp(float v) { return fn_80173F5C(v, C8D90, C8D94); }
+static inline float Clamp(float v) { return ClampFloat(v, C8D90, C8D94); }
 static inline void PulsePhase(float sample, float &out) {
     if (sample >= C8DB4) out = C8D94 - (sample - C8DB4) / C8DB4;
     else out = sample / C8DB4;
 }
 static inline float Pulse(float v) {
-    v = fn_80173F7C(v, C8D90, C8DA4);
+    v = WrapFloat(v, C8D90, C8DA4);
     PulsePhase(v, v);
     return v;
 }
@@ -173,7 +173,7 @@ extern "C" void fn_80172948(Marker *self) {
     }
     case 2: {
         if (self->time < C8DC0) {
-            float sample = fn_80173F7C(self->time, C8D90, C8DA4);
+            float sample = WrapFloat(self->time, C8D90, C8DA4);
             float t;
             PulsePhase(sample, t);
             self->part[0].Set(C8DA8, C8D90, HomingMarkerUpdate_rodata_8036E924, t);
@@ -202,7 +202,7 @@ extern "C" void fn_80172948(Marker *self) {
         break;
     }
     case 3: {
-        float t = fn_80173F7C(self->time, C8D90, C8DA4);
+        float t = WrapFloat(self->time, C8D90, C8DA4);
         if (t < C8DB4) {
             t = Clamp(t / C8DB4);
             self->part[0].SetInterpolated(C8DF8, C8D90, HomingMarkerUpdate_rodata_8036E934, HomingMarkerUpdate_rodata_8036E944, t, C8D94);
@@ -211,7 +211,7 @@ extern "C" void fn_80172948(Marker *self) {
             self->part[0].SetInterpolated(C8DF8, C8D90, HomingMarkerUpdate_rodata_8036E944, HomingMarkerUpdate_rodata_8036E934, t, C8D94);
         }
         self->part[1].Set(C8DFC, C8D90, HomingMarkerUpdate_rodata_8036E944, C8D94);
-        t = fn_80173F7C(self->time, C8D90, C8DC0);
+        t = WrapFloat(self->time, C8D90, C8DC0);
         self->part[2].SetRGBA(C8E04 * Clamp(t / C8DA4) + C8E00, C8D90, HomingMarkerUpdate_rodata_8036E934);
         if (t < C8DEC) self->part[2].color[3] = C8D94;
         else {
@@ -221,11 +221,11 @@ extern "C" void fn_80172948(Marker *self) {
         }
         self->part[3].visible = 1;
         self->part[3].sy = C8E08; self->part[3].sx = C8E08;
-        t = fn_80173F7C(self->time, C8D90, C8DC4) / C8DC4;
+        t = WrapFloat(self->time, C8D90, C8DC4) / C8DC4;
         self->part[3].angle = C8DE8 * t;
         self->part[3].color[0] = HomingMarkerUpdate_rodata_8036E944[0]; self->part[3].color[1] = HomingMarkerUpdate_rodata_8036E944[1];
         self->part[3].color[2] = HomingMarkerUpdate_rodata_8036E944[2]; self->part[3].color[3] = HomingMarkerUpdate_rodata_8036E944[3];
-        t = fn_80173F7C(self->time, C8D90, C8DC4);
+        t = WrapFloat(self->time, C8D90, C8DC4);
         if (t < C8DC0) self->part[3].color[3] = C8D94 - Clamp(t / C8DC0);
         else self->part[3].color[3] = Clamp((t - C8DC0) / C8DC0);
         self->part[4].visible = 0;

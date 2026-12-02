@@ -4,7 +4,7 @@
 
 extern "C" {
 
-float fn_80173F5C(float v, float lo, float hi) {
+float ClampFloat(float v, float lo, float hi) {
     if (v > hi) {
         return hi;
     }
@@ -14,7 +14,7 @@ float fn_80173F5C(float v, float lo, float hi) {
     return v;
 }
 
-float fn_80173F7C(float v, float lo, float hi) {
+float WrapFloat(float v, float lo, float hi) {
     float range = hi - lo;
 
     for (;;) {

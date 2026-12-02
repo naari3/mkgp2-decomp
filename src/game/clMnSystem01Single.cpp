@@ -175,7 +175,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new Flo
                 break;
             case 5:
                 clMnLabel_Select(0xF);
-                task = fn_8015B6D0();
+                task = clCSSceneCardBrowse_Create();
                 break;
             case 7:
                 if (TweenI_GetValue(fade.p) == 0xFF) {

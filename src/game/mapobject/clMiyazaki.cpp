@@ -1374,7 +1374,7 @@ extern float lbl_806D9080;
 void ItemUse_ResetAllKartUseSlots();
 int RankSlot_AppendOrUpdate(unsigned char,int,int,void *,unsigned char,unsigned char,int,unsigned char,float,float,int);
 VObject *clCSSceneAccolade_Create();
-VObject *fn_8015B6D0();
+VObject *clCSSceneCardBrowse_Create();
 VObject *clCSSceneAttract_Create();
 VObject *clCSSceneGetTitle_Create();
 VObject *clCSSceneNextRace_Create();
@@ -1601,7 +1601,7 @@ extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int s
                 return 0;
             case 1:
                 g_playerData.variant = character;
-                SetScene(fn_8015B6D0()); return 0;
+                SetScene(clCSSceneCardBrowse_Create()); return 0;
             case 2: SetScene(clCSSceneAttract_Create()); return 0;
             case 3: {
                 void *menu = fn_80180670(base + 0x5C8, 1);

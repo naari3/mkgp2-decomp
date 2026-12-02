@@ -852,8 +852,8 @@
     "@63": "@etb_80009498",
     "@64": "@eti_80022010"
   },
-  "src/game/Scene_8015B6D0.cpp": {
-    "__ct__13Scene8015AFCCFv": "fn_8015AFCC"
+  "src/game/clCSSceneCardBrowse_Create.cpp": {
+    "__ct__19clCSSceneCardBrowseFv": "clCSSceneCardBrowse_ctor"
   },
   "src/game/Scene_8015BE44.cpp": {
     "__vt__9SceneBase": "__vt__16clSceneInterface",
@@ -6372,7 +6372,7 @@
     "extabindex_fn_80157FB4": "@eti_80025928",
     "extab_fn_801589BC": "@etb_8000F168",
     "extabindex_fn_801589BC": "@eti_80025934",
-    "__ct__19clCSSceneCardBrowseFv": "fn_8015AFCC",
+    "__ct__19clCSSceneCardBrowseFv": "clCSSceneCardBrowse_ctor",
     "__vt__19clCSSceneCardBrowse": "Scene8015AFCC_vtable_8049003C",
     "__ct__11SelectBadgeFv": "__ct__19clCSPartsPageChangeFv",
     "__ct__12SelectPromptFv": "__ct__14clCSPartsPedalFv",
@@ -7751,7 +7751,7 @@
     "@156": "@etb_8001CA3C",
     "@157": "@eti_8002AD64"
   },
-  "src/game/Scene_8016219C.cpp": {
+  "src/game/PtrVector_ConstructFill.cpp": {
     "__ct__5ClStrFPv": "SharedPtr_Init",
     "__dt__5ClStrFv": "dtor_80038E30",
     "__dt__Q23std12length_errorFv": "ClStrPcb_Dtor",
@@ -13562,7 +13562,7 @@
     "ItemUse_ResetAllKartUseSlots__5view0Fv": "ItemUse_ResetAllKartUseSlots",
     "RankSlot_AppendOrUpdate__5view0FUciiPvUcUciUcffi": "RankSlot_AppendOrUpdate",
     "clCSSceneAccolade_Create__5view0Fv": "clCSSceneAccolade_Create",
-    "fn_8015B6D0__5view0Fv": "fn_8015B6D0",
+    "clCSSceneCardBrowse_Create__5view0Fv": "clCSSceneCardBrowse_Create",
     "clCSSceneAttract_Create__5view0Fv": "clCSSceneAttract_Create",
     "fn_80180670__5view0FPCci": "fn_80180670",
     "fn_801804CC__5view0FPvPCc": "fn_801804CC",
