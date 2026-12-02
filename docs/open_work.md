@@ -1470,6 +1470,16 @@ piece of the port's C++ ABI bridge) and from typed members.
   for task classes. `tools/name_from_extab.py [LO-HI ...]` lists fn_ symbols
   that the extab rename json already ties to one real Class::Method (lane 2
   applied it to its ranges on 12-02; about 130 remain elsewhere).
+  Later (12-02 evening): the attract parts (clCSPartsNintendo/Namco/Ranking/
+  Title/Rogo2/Kart/Explain/Sales/Namcam*) use their own members, no views;
+  clFlow globals are g_flowBg*/g_flowBanner*/g_flowGuide*/g_flowCoin*/
+  g_screenFade*/g_flowHint*/g_flowTimer*; card command state is
+  g_cardCmdBusy/Step/SubStep/RetriesLeft, g_cardPrintErrorCode; singletons
+  g_drawManager, g_rankLog, g_itemBoxManager; CoinPopupDetail is now spelled
+  ChoicePanel in every TU (layouts still per-TU views). Local stand-in types
+  whose constructor the extab json maps to a real class were given that
+  class name where no header already defines it (clCSSceneTest had six
+  clCSParts* names swapped).
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.
