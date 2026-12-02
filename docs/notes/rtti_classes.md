@@ -2660,8 +2660,14 @@ inline clTimeupDisp ctor).
   end. That is exactly what `-inline deferred,noauto` gives for the source in
   reverse of that order, and our extab comes out identical. The code itself
   is in another order (ctor, ~clTimeupInterface and the inline functions
-  before ~clTimeupTime, which is last), so `tools/text_order.json` moves the
-  functions (marked fakematch, same rule as csSceneCoinMilage).
+  before ~clTimeupTime, which is last). Solved 2026-12-02 with `-sym on`
+  (no text_order entry): Add/KillAll are defined at the end of
+  game/types/clCTaskManager.h (under CLCTASKMANAGER_MEMBERS), so they share
+  that header's section with ~clCTaskManager/~clYTaskManager, and
+  ~clTimeupTime stays the non-inline key function but is defined in
+  src/game/clTimeupDisp_dtor.inc, included at its old place: its section is
+  created when it is generated, after the headers', so it lands last.
+  ~clTimeupInterface stays in the main file, right after the ctor.
 - Data: the target allocates names, records and tables as factory (Y, C,
   Disp, YTM), then ~clTimeupTime (Interface base list, Time base list and
   table, Interface table); our compilers allocate them in front-end order of

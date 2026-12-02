@@ -735,12 +735,8 @@ Tried without result this round:
     TransitionEffect solved 12-02, docs/notes/rtti_classes.md.)
   - TornadoItem and TornadoFlight (12-02): all six callbacks now emit their
     own exception entries. Their natural order matches the target.
-  - clTimeupDisp (12-02): with -sym on, Add/KillAll defined in
-    clCTaskManager.h and clTimeupTime in its own header with an inline
-    destructor, extab and .text match with no text_order entry, but the
-    class data order changes (the key function moves from ~clTimeupTime to
-    Finish, one function earlier). It needs ~clTimeupTime out of line (the
-    key function) yet in a header section after clCTaskManager.h's.
+  - clTimeupDisp: solved 12-02 (the key destructor defined in an included
+    .inc file of its own, docs/notes/rtti_classes.md).
   - STLContainer (12-02, text_order): under -sym on the main file's .text
     is always the first section, whatever is generated first. With
     <exception>+<stdexcept> in one header, the logic_error message holder

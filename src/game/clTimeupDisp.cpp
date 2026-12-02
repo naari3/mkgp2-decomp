@@ -6,11 +6,10 @@
  * clTimeupDisp, clTimeupTime and clTimeupInterface, the weak
  * clYTaskManager<clCTaskInterface> table (804ECAC0) and the template members
  * KillAll/Add. Definitions are in reverse generation order (-inline
- * deferred). The original text is not in generation order: the target's
- * extab entries are (Draw, ..., the factory with the inline destructors it
- * needs, ~clTimeupDisp, ..., ~clTimeupTime, the clTimeupTime ctor with
- * ~clTimeupInterface, then KillAll and Add), the code is in address order,
- * so tools/text_order.json puts the functions back (marked fakematch,
+ * deferred). The code is not in generation order, but -sym on gives it:
+ * each file's functions land in that file's .text section, sections in the
+ * order they are created (this file, FlowScene.h, clCTaskManager.h, then
+ * the included clTimeupDisp_dtor.inc with the key destructor;
  * docs/notes/rtti_classes.md, "clTimeupDisp").
  *
  * clTimeupTime's keyframes and schedulers are the real clFloatCntSchedule /
@@ -18,6 +17,7 @@
  * functions live elsewhere, so this TU emits no tables or records for them.
  */
 
+#define CLCTASKMANAGER_MEMBERS /* this unit generates Add and KillAll */
 #include "game/types/clCTaskManager.h"
 #include "game/FlowScene.h"
 #include "game/types/clFloatCntScheduler.h"
@@ -78,33 +78,6 @@ public:
     VHolder<clCTaskManager> list;
 };
 
-template <class T> bool clYTaskManager<T>::Add(T *task, int delay) {
-    if (task == 0) {
-        return false;
-    }
-    typename std::list<T *>::iterator it = tasks.begin();
-    while (it != tasks.end()) {
-        T *t = *it;
-        if (t != 0 && task->id < t->id) {
-            break;
-        }
-        ++it;
-    }
-    task->wait = delay;
-    tasks.insert(it, task);
-    return true;
-}
-
-template <class T> void clYTaskManager<T>::KillAll() {
-    for (typename std::list<T *>::iterator it = tasks.begin(); it != tasks.end(); ++it) {
-        (*it)->finishState = 1;
-    }
-    while (Count() > 0) {
-        Update();
-        Draw();
-    }
-}
-
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
     key1.Reset(new clFloatCntSchedule(11, lbl_806DACE0, lbl_806DACE4));
     key1.p->Append(8, lbl_806DACE8);
@@ -123,8 +96,9 @@ clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_)
     seq3.Reset(new clFloatCntScheduler(key3.p, false));
 }
 
-clTimeupTime::~clTimeupTime() {
-}
+/* The key function, in a file of its own: under -sym on its .text section
+ * is created when it is generated, after clCTaskManager.h's. */
+#include "src/game/clTimeupDisp_dtor.inc"
 
 void clTimeupTime::Finish() {
     delete this;
