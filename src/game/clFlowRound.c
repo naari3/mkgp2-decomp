@@ -491,18 +491,8 @@ int fn_801C9288(::clFlowRound *self_, int index, int state) {
 /* Draw is generated in place; with -inline deferred the rest of the TU is
  * generated at the end in reverse order (Init after Dtor in .text). */
 #pragma defer_codegen off
-#pragma exceptions off
+#pragma exceptions on
 extern "C" {
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_clFlowRound_Draw[8] = {
-    0x18, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_clFlowRound_Draw = {
-    (void *)&clFlowRound_Draw, 0x00000284, (void *)extab_clFlowRound_Draw
-};
-
 static inline void DrawSprite(void *spr) {
     if (spr != 0) {
         fn_801A0004(spr);

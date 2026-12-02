@@ -793,6 +793,12 @@ Tried without result this round:
     .data and its name after clStaffrollTask, as when ~clTaskInterface is
     generated last. `inline` members drop the key function but flush
     ~clTaskInterface after the clStaffrollTask ctor. Unsolved.
+  - HudFlow, HudResultFlow, HudAlternate (12-02): Destroy (`delete this`)
+    is generated first and its .text is the last but the destructor thunk.
+    Destroy as an inline virtual in the class (or out of line in a header
+    included last) with -sym on gives the extab order and puts its .text
+    after the file's, but the @8@ destructor thunk stays in the main
+    section, before Destroy (target: after it).
   - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
     the target .text; the target generates ~clEzTopInterface right after
     Destroy (ours after the clEzTop ctor, whose cleanup names it) and the
