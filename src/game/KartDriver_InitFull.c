@@ -4360,7 +4360,15 @@ void Object_DriveAnimMatrix_p27(void *);
 void Object_DriveAnimAndSkin_p27(void *, float, float, void *);
 HSD_JObj_p27 *Archive_GetRootJObj_p27(void *);
 void ObjectTree_BlendOrCopy_Timed_p27(void *, HSD_JObj_p27 *, HSD_JObj_p27 *, HSD_JObj_p27 *, float);
-void *GetCharacterDataEntry_p27(int);
+/* The character table row (as CharacterEntry_p4): the end frames of the
+ * state 42 and 43 animations. */
+typedef struct CharacterEntry_p27 {
+unsigned char pad_000_p27[0x1C];
+float endFrame42_p27;
+unsigned char pad_020_p27[0x4];
+float endFrame43_p27;
+} CharacterEntry_p27;
+CharacterEntry_p27 *GetCharacterDataEntry_p27(int);
 void clNormal3D_Exec_p27(void *);
 void Object_SetAnimBinding_p27(void *, const Mtx_p27, int);
 void Object_BindMatrixSource_p27(void *, const Mtx_p27, int);
@@ -4485,8 +4493,8 @@ ScopedTimer_p26 timer_p27(24);
 Object_DriveAnimAndSkin_p27(obj_p27->primary_p27, obj_p27->frame_p27, lbl_806D2540_p27, anim_p27);
 { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); } ;
 float end_p27;
-if (obj_p27->state_p27 == 42) end_p27 = *(float *)((char *)GetCharacterDataEntry_p27(obj_p27->character_p27) + 0x1C);
-else end_p27 = *(float *)((char *)GetCharacterDataEntry_p27(obj_p27->character_p27) + 0x24);
+if (obj_p27->state_p27 == 42) end_p27 = GetCharacterDataEntry_p27(obj_p27->character_p27)->endFrame42_p27;
+else end_p27 = GetCharacterDataEntry_p27(obj_p27->character_p27)->endFrame43_p27;
 if ((obj_p27->frame_p27 += obj_p27->frameStep_p27) >= end_p27) obj_p27->frame_p27 = lbl_806D2540_p27;
 } else if (obj_p27->state_p27 == 1) {
 ScopedTimer_p26 timer_p27(24);
