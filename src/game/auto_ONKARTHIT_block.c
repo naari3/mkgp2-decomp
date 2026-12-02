@@ -2930,9 +2930,10 @@ static inline void TickFindSpeed(KartMovementTickView *mv5, float *best, SpeedTa
     }
 }
 static inline void TickVecSet(float *v, float x, float y, float z) { v[0] = x; v[1] = y; v[2] = z; }
-/* fakematch (hand): VF() marks the stores the target reloads straight after writing
- * (the sqrtf result slot and the two wrap-around subtractions).
- * natural: sqrtf() from the SDK header and plain `x -= 1.0f`. */
+/* fakematch (hand): VF() marks the sqrtf result slot (s.sqD), which the target
+ * reloads straight after writing. natural: sqrtf() from the SDK header; as an
+ * inline call the result takes an extra register (+0x14) or a second return
+ * path (+8), and a block-local volatile moves the TU's constants. */
 #define VF(x) (*(volatile float *)&(x))
 #pragma exceptions off
 void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
@@ -3047,13 +3048,13 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         s.vel[2] = u2;
         self->postFxV = self->postFxV - u1;
         while (self->postFxU > 1.0f) {
-            self->postFxU = VF(self->postFxU) - 1.0f;
+            self->postFxU -= 1.0f;
         }
         while (self->postFxU < 0.0f) {
             self->postFxU = 1.0f + self->postFxU;
         }
         while (self->postFxV > 1.0f) {
-            self->postFxV = VF(self->postFxV) - 1.0f;
+            self->postFxV -= 1.0f;
         }
         while (self->postFxV < 0.0f) {
             self->postFxV = 1.0f + self->postFxV;

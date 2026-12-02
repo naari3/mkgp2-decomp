@@ -154,6 +154,14 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `C7VecData` and passing `&up, &v, &axis` fixes the tumble block, but
   `*v = *src` in ArmNormalizeCopy then copies by words (lwz/stw) instead of
   floats, so TryArmInit grows 0xC; would need that copy rewritten too.
+- auto_ONKARTHIT_block.c (lane 2, 2026-12-02): KartItem_Tick's two
+  wrap-around `VF(x) - 1.0f` are gone (plain `x -= 1.0f` matches). Still
+  needed: the sqrtf slot (inline sqrtf: +0x14 with `x = y; return x`, +8
+  with `return y` / `return x`, 73 register diffs when the argument is
+  `pz + sum`; a block-local volatile moves .sdata2/.rodata constants);
+  OnKartHit's owner bus reload (OnHit_Test / plain chains / drv2 all CSE the
+  load, -0xC); PerFrameStep mode snapshots (a two-field struct with a ctor
+  goes to registers, -8).
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
