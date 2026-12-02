@@ -239,11 +239,11 @@ extern "C"{
 extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; extern short *lbl_8067929C[5]; }
 extern void *__vt__6clFlow[];
 extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, lbl_806D17F3, lbl_806D17F4;
-extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, lbl_806D1810;
-extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *lbl_806D180C;
-extern unsigned char lbl_806D1819, lbl_806D184F, lbl_806D1850;
+extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, g_flowCaptionTimer;
+extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *g_flowCaptionSprite;
+extern unsigned char g_flowCaptionAlt, lbl_806D184F, lbl_806D1850;
 extern signed char lbl_806D1858;
-extern signed char lbl_806D1818;
+extern signed char g_flowCaptionState;
 extern Sprite *lbl_806D1820;
 extern float lbl_806D1854, lbl_806D1848;
 extern signed char lbl_806D184D;
@@ -299,8 +299,8 @@ PreloadResource(0x1872); PreloadResource(0x1873); PreloadResource(0x1874); Prelo
 ProcessSystemTick(0);
 finished=0; lbl_806D17F3=1; lbl_806D17F4=0; lbl_806CFD60=-1;
 lbl_806D17F8=0; lbl_806D17FC=0; lbl_806D1800=0; lbl_806D1804=0;
-lbl_806D1808=0; lbl_806D180C=0; lbl_806D1810=0;
-lbl_806D1818=0; lbl_806D1819=0; lbl_806D1820=0;
+lbl_806D1808=0; g_flowCaptionSprite=0; g_flowCaptionTimer=0;
+g_flowCaptionState=0; g_flowCaptionAlt=0; lbl_806D1820=0;
 lbl_806D184F=0; lbl_806D1850=0; lbl_806D1854=lbl_806D9890; lbl_806D1858=0;
 FlowTimer_Set(lbl_806D98B8);
 lbl_80679280[0]=new Sprite(0xA2,1,0);
@@ -364,7 +364,7 @@ extern Sprite *lbl_806D1820;
 extern Sprite *lbl_806D17F8;
 extern Sprite *lbl_806D17FC;
 extern Sprite *lbl_806D1800;
-extern Sprite *lbl_806D180C;
+extern Sprite *g_flowCaptionSprite;
 extern Sprite *lbl_806D1840;
 extern Sprite *lbl_806D1844;
 extern Sprite *lbl_80679280[3];
@@ -400,13 +400,13 @@ delete lbl_806D1820;
 delete lbl_806D17F8;
 delete lbl_806D17FC;
 delete lbl_806D1800;
-delete lbl_806D180C;
+delete g_flowCaptionSprite;
 lbl_806D1820 = 0;
 lbl_806CFD60 = -1;
 lbl_806D17F8 = 0;
 lbl_806D17FC = 0;
 lbl_806D1800 = 0;
-lbl_806D180C = 0;
+g_flowCaptionSprite = 0;
 lbl_806D17F3 = 0;
 delete lbl_806D1840;
 delete lbl_806D1844;
@@ -451,7 +451,7 @@ unsigned char padding[3];
 MenuChildView *child;
 };
 extern "C"{
-extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *lbl_806D180C;
+extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *g_flowCaptionSprite;
 extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
 extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
 extern unsigned char lbl_806D184F, lbl_806D1850;
@@ -493,11 +493,11 @@ void Sprite_SetAnimParam_p15(Sprite *, int, short);
 void fn_801A0550(struct Sprite *); void Sprite_Destroy(struct Sprite *, int);
 int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);
-extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, lbl_806D1810, lbl_806D1814, lbl_806D1824;
+extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, g_flowCaptionTimer, g_flowCaptionKind, lbl_806D1824;
 extern signed char lbl_806D184C;
-extern signed char lbl_806D1818;
-extern unsigned char lbl_806D1819;
-extern short lbl_806D181A;
+extern signed char g_flowCaptionState;
+extern unsigned char g_flowCaptionAlt;
+extern short g_flowCaptionParam;
 extern short *lbl_806D1828, *lbl_806D182C, *lbl_806D1830, *lbl_806D1834;
 extern const float lbl_806D9890, lbl_806D98E0, lbl_806D98E8, lbl_806D98EC, lbl_806D98F8, lbl_806D98FC;
 extern const float lbl_806D9924, lbl_806D9928, lbl_806D992C, lbl_806D9930, lbl_806D9934;
@@ -613,49 +613,49 @@ lbl_806D1800 = 0;
 lbl_806D1808 = 0;
 }
 }
-if (lbl_806D180C) {
-unsigned char active = Sprite_AdvanceAnim(lbl_806D180C, lbl_806D9924);
-if (lbl_806D1818 == 0 && !active) {
-if (lbl_806D1814 == 13) {
-Sprite_SetupAnim(lbl_806D180C, 0x167, 1, 0);
-Sprite_SetAnimParam_p15(lbl_806D180C, 0x1D3E, lbl_806D181A);
+if (g_flowCaptionSprite) {
+unsigned char active = Sprite_AdvanceAnim(g_flowCaptionSprite, lbl_806D9924);
+if (g_flowCaptionState == 0 && !active) {
+if (g_flowCaptionKind == 13) {
+Sprite_SetupAnim(g_flowCaptionSprite, 0x167, 1, 0);
+Sprite_SetAnimParam_p15(g_flowCaptionSprite, 0x1D3E, g_flowCaptionParam);
 }
-if (lbl_806D1814 == 21) {
-if (lbl_806D1819) Sprite_SetupAnim(lbl_806D180C, 0x18E, 1, 0);
-else Sprite_SetupAnim(lbl_806D180C, 0x184, 1, 0);
+if (g_flowCaptionKind == 21) {
+if (g_flowCaptionAlt) Sprite_SetupAnim(g_flowCaptionSprite, 0x18E, 1, 0);
+else Sprite_SetupAnim(g_flowCaptionSprite, 0x184, 1, 0);
 }
-SpriteAnim_SetFlag(lbl_806D180C, 1);
-++lbl_806D1818;
+SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+++g_flowCaptionState;
 }
-if (lbl_806D1818 == 2) {
-++lbl_806D1810;
-if (lbl_806D1814 == 13 && !active) {
-Sprite_SetupAnim(lbl_806D180C, 0x150, 1, 0);
-Sprite *sprite = lbl_806D180C;
+if (g_flowCaptionState == 2) {
+++g_flowCaptionTimer;
+if (g_flowCaptionKind == 13 && !active) {
+Sprite_SetupAnim(g_flowCaptionSprite, 0x150, 1, 0);
+Sprite *sprite = g_flowCaptionSprite;
 sprite->x = lbl_806D98E8;
 sprite->y = lbl_806D9928;
-SpriteAnim_SetFlag(lbl_806D180C, 1);
+SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
 }
-if (lbl_806D1814 == 21) {
-int frame = lbl_806D1810;
+if (g_flowCaptionKind == 21) {
+int frame = g_flowCaptionTimer;
 float scale;
 float y;
 y = lbl_806D98EC + lbl_806D9930 * (float)frame;
 scale = lbl_806D992C * (float)frame;
-lbl_806D180C->y = y;
-lbl_806D180C->scaleY = lbl_806D98E0 + scale;
-if (lbl_806D1810 >= 10) ++lbl_806D1818;
+g_flowCaptionSprite->y = y;
+g_flowCaptionSprite->scaleY = lbl_806D98E0 + scale;
+if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
 }
-if (lbl_806D1814 == 27) {
-lbl_806D180C->scaleY = lbl_806D9934 * (float)lbl_806D1810;
-if (lbl_806D1810 >= 10) ++lbl_806D1818;
+if (g_flowCaptionKind == 27) {
+g_flowCaptionSprite->scaleY = lbl_806D9934 * (float)g_flowCaptionTimer;
+if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
 }
 }
-if (lbl_806D1818 == 4 && !active) {
-Sprite_Destroy(lbl_806D180C, 1);
-lbl_806D180C = 0;
-lbl_806D1810 = 0;
-lbl_806D1818 = 0;
+if (g_flowCaptionState == 4 && !active) {
+Sprite_Destroy(g_flowCaptionSprite, 1);
+g_flowCaptionSprite = 0;
+g_flowCaptionTimer = 0;
+g_flowCaptionState = 0;
 }
 }
 FlowTimer_UpdateDigits();
@@ -724,7 +724,7 @@ C_REGION_END
 #include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
 extern "C"{
-extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *lbl_806D180C;
+extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *g_flowCaptionSprite;
 extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
 extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
 extern unsigned char lbl_806D184F, lbl_806D1850;
@@ -745,7 +745,7 @@ MenuOwnerView *self = (MenuOwnerView *)this;
 if (lbl_806D17F8) SpriteAnim_Draw(lbl_806D17F8);
 if (lbl_806D17FC) SpriteAnim_Draw(lbl_806D17FC);
 if (lbl_806D1800) SpriteAnim_Draw(lbl_806D1800);
-if (lbl_806D180C) SpriteAnim_Draw(lbl_806D180C);
+if (g_flowCaptionSprite) SpriteAnim_Draw(g_flowCaptionSprite);
 if (self->child) self->child->Draw();
 if (lbl_806D184F || lbl_806D1850) {
 SprSlot_Create(2, 6, 0, 0, 0);
@@ -1010,58 +1010,58 @@ return lbl_806D1808 != 0;
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B85DC.cpp (0x801b85dc) ==== */
+/* ==== game/FlowCaption_Open.cpp (0x801b85dc) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 C_REGION_END
 #pragma cplusplus on
 extern "C"{
-extern Sprite *lbl_806D180C;
-extern int lbl_806D1810;
-extern int lbl_806D1814;
-extern signed char lbl_806D1818;
-extern unsigned char lbl_806D1819;
-extern short lbl_806D181A;
+extern Sprite *g_flowCaptionSprite;
+extern int g_flowCaptionTimer;
+extern int g_flowCaptionKind;
+extern signed char g_flowCaptionState;
+extern unsigned char g_flowCaptionAlt;
+extern short g_flowCaptionParam;
 void Sprite_SetAnimParam_p7(Sprite *sprite, short id, short value);
 void SpriteAnim_SetFlag(struct Sprite *, int);
-int fn_801B85DC(int kind, unsigned char alt, short param);
+int FlowCaption_Open(int kind, unsigned char alt, short param);
 }
-int fn_801B85DC(int kind, unsigned char alt, short param)
+int FlowCaption_Open(int kind, unsigned char alt, short param)
 {
-if (lbl_806D180C != 0) {
+if (g_flowCaptionSprite != 0) {
 return 0;
 }
-lbl_806D1810 = 0;
-lbl_806D1814 = kind;
-lbl_806D1819 = alt;
-lbl_806D181A = param;
+g_flowCaptionTimer = 0;
+g_flowCaptionKind = kind;
+g_flowCaptionAlt = alt;
+g_flowCaptionParam = param;
 if (kind == 0x1B) {
 if (alt) {
-lbl_806D180C = new Sprite(0x18E, 1, 0);
+g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
 } else {
-lbl_806D180C = new Sprite(0x184, 1, 0);
+g_flowCaptionSprite = new Sprite(0x184, 1, 0);
 }
-lbl_806D180C->SetPos(320.0f, 210.0f);
-lbl_806D180C->SetScaleY(0.0f);
-SpriteAnim_SetFlag(lbl_806D180C, 1);
-lbl_806D1818 = 2;
+g_flowCaptionSprite->SetPos(320.0f, 210.0f);
+g_flowCaptionSprite->SetScaleY(0.0f);
+SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+g_flowCaptionState = 2;
 return 1;
 }
 if (kind == 0xD) {
 Sprite *s = new Sprite(0x1C, 1, 0);
-lbl_806D180C = s;
+g_flowCaptionSprite = s;
 Sprite_SetAnimParam_p7(s, 0x1D3E, param);
-lbl_806D180C->SetPos(320.0f, 348.0f);
+g_flowCaptionSprite->SetPos(320.0f, 348.0f);
 }
 if (kind == 0x15) {
 if (alt) {
-lbl_806D180C = new Sprite(0x18E, 1, 0);
+g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
 } else {
-lbl_806D180C = new Sprite(0x184, 1, 0);
+g_flowCaptionSprite = new Sprite(0x184, 1, 0);
 }
-lbl_806D180C->SetPos(320.0f, 191.0f);
+g_flowCaptionSprite->SetPos(320.0f, 191.0f);
 }
-lbl_806D1818 = 0;
+g_flowCaptionState = 0;
 return 1;
 }
 #pragma cplusplus reset
@@ -1070,31 +1070,31 @@ C_REGION_BEGIN
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B8540.c (0x801b8540) ==== */
+/* ==== game/FlowCaption_Decide.c (0x801b8540) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D180C;
-extern int lbl_806D1810;
-extern int lbl_806D1814;
-extern signed char lbl_806D1818;
+extern struct Sprite *g_flowCaptionSprite;
+extern int g_flowCaptionTimer;
+extern int g_flowCaptionKind;
+extern signed char g_flowCaptionState;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p6(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
-int fn_801B8540(int value) {
-void *sprite = lbl_806D180C;
+int FlowCaption_Decide(int value) {
+void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
 return 0;
 }
-if (lbl_806D1818 != 1) {
+if (g_flowCaptionState != 1) {
 return 0;
 }
-lbl_806D1810 = 0;
-lbl_806D1818 = 2;
-if (lbl_806D1814 == 0xD) {
+g_flowCaptionTimer = 0;
+g_flowCaptionState = 2;
+if (g_flowCaptionKind == 0xD) {
 Sprite_SetupAnim(sprite, 0x1A, 0, 0);
-Sprite_SetAnimParam_p6(lbl_806D180C, 0x1D3E, value);
-fn_801A0550(lbl_806D180C);
+Sprite_SetAnimParam_p6(g_flowCaptionSprite, 0x1D3E, value);
+fn_801A0550(g_flowCaptionSprite);
 }
 return 1;
 }
@@ -1103,29 +1103,29 @@ return 1;
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B84B4.c (0x801b84b4) ==== */
+/* ==== game/FlowCaption_SetValue.c (0x801b84b4) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D180C;
-extern signed char lbl_806D1818;
-extern unsigned char lbl_806D1819;
+extern struct Sprite *g_flowCaptionSprite;
+extern signed char g_flowCaptionState;
+extern unsigned char g_flowCaptionAlt;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p5(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
 void SpriteAnim_SetFlag(struct Sprite *, int);
-int fn_801B84B4(int value) {
-void *sprite = lbl_806D180C;
+int FlowCaption_SetValue(int value) {
+void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
 return 0;
 }
-if (lbl_806D1818 != 1) {
+if (g_flowCaptionState != 1) {
 return 0;
 }
 Sprite_SetupAnim(sprite, 0x167, 0, 0);
-Sprite_SetAnimParam_p5(lbl_806D180C, 0x1D3E, value);
-fn_801A0550(lbl_806D180C);
-SpriteAnim_SetFlag(lbl_806D180C, 1);
+Sprite_SetAnimParam_p5(g_flowCaptionSprite, 0x1D3E, value);
+fn_801A0550(g_flowCaptionSprite);
+SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
 return 1;
 }
 #pragma cplusplus reset
@@ -1133,31 +1133,31 @@ return 1;
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B8434.c (0x801b8434) ==== */
+/* ==== game/FlowCaption_Exit.c (0x801b8434) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D180C;
-extern signed char lbl_806D1818;
-extern unsigned char lbl_806D1819;
+extern struct Sprite *g_flowCaptionSprite;
+extern signed char g_flowCaptionState;
+extern unsigned char g_flowCaptionAlt;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p4(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
 void SpriteAnim_SetFlag(struct Sprite *, int);
-int fn_801B8434(void) {
-void *sprite = lbl_806D180C;
+int FlowCaption_Exit(void) {
+void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
 return 0;
 }
-if (lbl_806D1818 != 3) {
+if (g_flowCaptionState != 3) {
 return 0;
 }
-if (lbl_806D1819) {
+if (g_flowCaptionAlt) {
 Sprite_SetupAnim(sprite, 0x39, 1, 0);
 } else {
 Sprite_SetupAnim(sprite, 0x37, 1, 0);
 }
-lbl_806D1818 = 4;
+g_flowCaptionState = 4;
 return 1;
 }
 #pragma cplusplus reset
@@ -1165,30 +1165,30 @@ return 1;
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B8398.c (0x801b8398) ==== */
+/* ==== game/FlowCaption_Close.c (0x801b8398) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D180C;
-extern signed char lbl_806D1818;
-extern unsigned char lbl_806D1819;
+extern struct Sprite *g_flowCaptionSprite;
+extern signed char g_flowCaptionState;
+extern unsigned char g_flowCaptionAlt;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p3(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
 void SpriteAnim_SetFlag(struct Sprite *, int);
-int fn_801B8398(int value) {
-void *sprite = lbl_806D180C;
+int FlowCaption_Close(int value) {
+void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
 return 0;
 }
-if (lbl_806D1818 <= 1) {
+if (g_flowCaptionState <= 1) {
 Sprite_SetupAnim(sprite, 0x1B, 0, 0);
-Sprite_SetAnimParam_p3(lbl_806D180C, 0x1D3E, value);
-fn_801A0550(lbl_806D180C);
+Sprite_SetAnimParam_p3(g_flowCaptionSprite, 0x1D3E, value);
+fn_801A0550(g_flowCaptionSprite);
 } else {
 Sprite_SetupAnim(sprite, 0x13, 1, 0);
 }
-lbl_806D1818 = 4;
+g_flowCaptionState = 4;
 return 1;
 }
 #pragma cplusplus reset

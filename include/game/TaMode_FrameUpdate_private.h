@@ -120,7 +120,7 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void fn_80253BE4(void *hud);
+void HudManager_ShowTimeUp(void *hud);
 void fn_8016C554(int flag);
 void Tachometer_RenderDigits(void);
 void HUD_SetCurrentLap(void *hud, int lap);
@@ -138,7 +138,7 @@ void fn_80253DF0(void *hud);
 void KartItem_OnFallOffOrDeath(void *car);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 int GetKartSlotCharId(int slot);
-void fn_80253D00(void *hud);
+void HudManager_ShowFinish(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
@@ -251,6 +251,6 @@ void PlayerData_IncStreak(PlayerData *);
 void PlayStats_IncTaBestRecord(void);
 void TitleStats_CaptureRoundContext(void *, int, float);
 void TitleStats_FinalizeRace_PlayCountThenTitle(void *);
-unsigned char fn_80253C40(void *);
+unsigned char HudManager_ResultOverlayDone(void *);
 }
 #endif

@@ -152,12 +152,12 @@ void SpriteHandle_RecomputeCull(void *);
 void TransitionEffect_Tick(void *);
 void SetCoinCount(int);
 int NokoNokoChallenge_CalcResultText(void *, int, int);
-void fn_80253C74(void *, int, int, int);
+void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
 int Object_SetByte10_Return1(void *, int);
-unsigned char fn_80253C40(void *);
+unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
 void fn_8016B32C(void *);
 
@@ -469,18 +469,18 @@ int clCGameYI::Update() {
                 SetCoinCount(awards);
                 if (won != 0) {
                     KartDriver *render = CarObject_GetRenderObj(car);
-                    fn_80253C74(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), render->coins);
+                    HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), render->coins);
                     KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
                 } else {
                     KartDriver *render = CarObject_GetRenderObj(car);
-                    fn_80253C74(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), render->coins);
+                    HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), render->coins);
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
                 NokoNokoChallenge_SaveResult(this, awards, won);
                 icons->exiting = 1;
                 Object_SetByte10_Return1(scene, 1);
                 g_lakituStartAnimDone = 0;
-            } else if (fn_80253C40(hud)) return NokoNokoChallenge_TransitionToResult(this);
+            } else if (HudManager_ResultOverlayDone(hud)) return NokoNokoChallenge_TransitionToResult(this);
             ++resultFrames;
         }
     }

@@ -827,8 +827,8 @@ extern void clItemBoxManager_Update(void *);
 extern void fn_8016B32C(void *);
 extern void fn_8016C554(int);
 extern void SprSlot_ClearAll();
-extern unsigned char fn_80253C40(void *hud);
-extern void fn_80253C74(void *, int, int, int);
+extern unsigned char HudManager_ResultOverlayDone(void *hud);
+extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *hud, float v);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -946,17 +946,17 @@ int clCGameRB::Update()
         if (self->resultFrames == 0) {
             if (self->won) {
                 SetCoinCount(*NokoNokoChallenge_GetCoinDivisor());
-                fn_80253C74(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 15);
+                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 15);
                 fn_8016C554(1);
             } else {
                 SetCoinCount(0);
-                fn_80253C74(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
+                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
                 fn_8016C554(0);
             }
             NokoNokoChallenge_SaveResult(self, self->won ? 15 : 0, self->won);
             *(unsigned char *)&g_raceEnded = 1;
             *(unsigned char *)&g_lakituStartAnimDone = 0;
-        } else if (fn_80253C40(self->hud)) {
+        } else if (HudManager_ResultOverlayDone(self->hud)) {
             return NokoNokoChallenge_TransitionToResult(self);
         }
         self->resultFrames++;

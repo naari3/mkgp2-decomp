@@ -881,7 +881,7 @@ static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Upda
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 CommRingEntry *RingBuffer_GetEntryHead(void);
-void fn_80253BE4(void *hud);
+void HudManager_ShowTimeUp(void *hud);
 void fn_8016C554(int flag);
 void fn_801B12A0(void);
 void Tachometer_RenderDigits(void);
@@ -905,7 +905,7 @@ int GetKartSlotCharId(int slot);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
-void fn_80253D00(void *hud);
+void HudManager_ShowFinish(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void CoinEvent_PlayResultSE(void *car, int pos);
@@ -1374,7 +1374,7 @@ int clGameBattle::Update()
         g_raceTimeRemaining = t;
         if ((float)(double)t <= 0.0f) {
             if (g_playerRenderObj->goalReached == 0) {
-                fn_80253BE4(hud);
+                HudManager_ShowTimeUp(hud);
             }
             g_sceneTransitionTimer = 0xB4;
             g_raceTimeRemaining = 0.0f;
@@ -1417,7 +1417,7 @@ int clGameBattle::Update()
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(VSMode_FrameUpdate_bss_806D12EC), g_finalRacePosition,
                                                            g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
-            fn_80253D00(hud);
+            HudManager_ShowFinish(hud);
             Object_SetByte10_Return1(scene, 1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(goalFlag, g_playerRenderObj);

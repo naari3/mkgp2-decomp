@@ -267,7 +267,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   slots are load-bearing.
   `__restrict` parameters in 2.x units (b429e3d69): six became plain
   pointer-to-const parameters with the same code (Vec3_ToPitch,
-  StrPcb_ParseResponse, fn_80253C40, fn_8019ADF4, the two
+  StrPcb_ParseResponse, HudManager_ResultOverlayDone, fn_8019ADF4, the two
   KartMovement_CalcSpeed functions). Still `__restrict`: the parameters that
   are written (STLContainer DisposeBranch, SpriteGroupCreate, the
   clPlaneHitManager constructor, the `self` of the CarBodyDamage functions,

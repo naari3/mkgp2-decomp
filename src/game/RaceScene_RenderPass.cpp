@@ -331,7 +331,7 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void fn_80253BE4(void *hud);
+void HudManager_ShowTimeUp(void *hud);
 void fn_8016C554(int flag);
 void fn_801B12A0(void);
 void Tachometer_RenderDigits(void);
@@ -356,7 +356,7 @@ int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 void PlayerData_RecordRoundClear(PlayerData *playerData, int cup, int round, int win);
 void PlayerData_SetMissGp(PlayerData *playerData);
-void fn_80253D00(void *hud);
+void HudManager_ShowFinish(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void PlayStats_OnRace1stPlace_Stub(void);
@@ -979,7 +979,7 @@ int clGameSingle::Update()
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             if (!g_raceEnded) {
-                fn_80253BE4(this->hud);
+                HudManager_ShowTimeUp(this->hud);
                 g_sceneTransitionTimer = 0x3C;
                 fn_8016C554(0);
                 fn_801B12A0();
@@ -1027,7 +1027,7 @@ int clGameSingle::Update()
                 PlayerData_RecordRoundClear(&g_playerData, g_cupId - 1, g_roundIndex, 0);
                 PlayerData_SetMissGp(&g_playerData);
             }
-            fn_80253D00(this->hud);
+            HudManager_ShowFinish(this->hud);
             Object_SetByte10_Return1(this->scene, 1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(this->jyugemuFlag, CarObject_GetRenderObj(g_carObjects[0]));

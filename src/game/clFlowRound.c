@@ -138,8 +138,8 @@ void Sprite_CreateWithParams(void *spr, int id, int flag, float a, float b, floa
 void Sprite_InitWithAnim(void *spr, int id, int a, int b);
 void Sprite_SetAnimParam(void *spr, int a, int b);
 void fn_801A0550(void *spr);
-void fn_801B8540(int);
-void fn_801B85DC(int, int, int);
+void FlowCaption_Decide(int);
+void FlowCaption_Open(int, int, int);
 int RoundTiles_SetState(clFlowRound *self, int i, int flag);
 extern int g_ccClass;
 extern int g_cupId;
@@ -661,7 +661,7 @@ void SetRumbleOutput(int a, int b);
 void SpriteAnim_SetFlag(void *spr, int flag);
 void PlayDecideSE(void);
 void PlaySelectChangeSE(void);
-void fn_801B8434(void);
+void FlowCaption_Exit(void);
 void FlowGuide_Close(void);
 CourseParams *CupCourse_GetRoundEntry(int round);
 extern signed char lbl_806D184C;
@@ -930,7 +930,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             Sprite_SetupAnim(self->sprF0, 0xC7, 1, 0);
             Sprite_SetAnimParam(self->sprF0, 0x1AD4, 0x1AE4);
             RoundTiles_SetState((::clFlowRound *)self, self->round, 6);
-            fn_801B8434();
+            FlowCaption_Exit();
             if (self->spr88 != 0 && self->x80 == 1) {
                 self->x80 = 2;
                 Sprite_SetupAnim(self->spr88, 0x83, 0, 0);
@@ -1210,8 +1210,8 @@ clFlowRound::clFlowRound() {
         state->edge = 0;
     }
     FlowTimer_Set(lbl_806D9D48);
-    fn_801B85DC(0x1B, self->mode, 0);
-    fn_801B8540(0);
+    FlowCaption_Open(0x1B, self->mode, 0);
+    FlowCaption_Decide(0);
     InitBGM();
     SetupBgSprites(1);
     if (self->spr88 == 0) {

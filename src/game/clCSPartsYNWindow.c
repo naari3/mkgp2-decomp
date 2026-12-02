@@ -110,8 +110,8 @@ void fn_80146574(LapSel *self);
 class LapPanel;
 void Draw__17clCSPartsYNWindowFv(LapPanel *self);
 void Update__17clCSPartsYNWindowFv(LapPanel *self);
-void fn_80147200(XfPanel *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...);
-void fn_801473DC(XfPanel *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
+void clCSPartsYNWindow_DrawText(XfPanel *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...);
+void clCSPartsYNWindow_DrawSprite(XfPanel *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
 
 }
 
@@ -530,7 +530,7 @@ void clCSPartsYNWindow::Update()
     }
 }
 
-extern "C" void fn_80147200(XfPanel *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...)
+extern "C" void clCSPartsYNWindow_DrawText(XfPanel *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...)
 {
     if (idx < 0 || idx >= 2) {
         return;
@@ -543,7 +543,7 @@ extern "C" void fn_80147200(XfPanel *self, int idx, const char *fmt, float x, fl
     Draw2D_TextF1ScaledRGBA(self->ctx, buf, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3);
 }
 
-extern "C" void fn_801473DC(XfPanel *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3)
+extern "C" void clCSPartsYNWindow_DrawSprite(XfPanel *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3)
 {
     if (idx < 0 || idx >= 2) {
         return;
@@ -557,7 +557,7 @@ typedef struct Obj {
     int f_20;
 } Obj;
 
-extern "C" int fn_80147468(Obj *obj) {
+extern "C" int clCSPartsYNWindow_GetCursor(Obj *obj) {
     return obj->f_20;
 }
 
@@ -579,7 +579,7 @@ extern "C" int clCSPartsYNWindow_SetCursor(LapCtrl *self, int idx) {
     return 0;
 }
 
-extern "C" void fn_801474FC(LapCtrl *self, int idx) {
+extern "C" void clCSPartsYNWindow_StartSlotAnim(LapCtrl *self, int idx) {
     if (idx < 0 || idx >= 2) {
         return;
     }

@@ -294,8 +294,8 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void fn_8016B32C(void *w);
-unsigned char fn_80253C40(void *hud);
-void fn_80253C74(void *hud, int success, int text, int time);
+unsigned char HudManager_ResultOverlayDone(void *hud);
+void HudManager_ShowChallengeResult(void *hud, int success, int text, int time);
 void fn_80253EBC(void *hud, float v);
 void fn_80253EC0(void *hud, float v);
 void HudManager_SetSpeed(void *hud, float v);
@@ -442,16 +442,16 @@ int clCGamePC::Update()
             }
             SetCoinCount(coins);
             if (self->success) {
-                fn_80253C74(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), (int)g_raceTimeRemaining);
+                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), (int)g_raceTimeRemaining);
                 Object_SetByte10_Return1(self->scene, 1);
             } else {
-                fn_80253C74(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), (int)g_raceTimeRemaining);
+                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), (int)g_raceTimeRemaining);
                 Object_SetByte10_Return1(self->scene, 1);
             }
             NokoNokoChallenge_SaveResult(self, coins, self->success);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-        } else if (fn_80253C40(self->hud)) {
+        } else if (HudManager_ResultOverlayDone(self->hud)) {
             return NokoNokoChallenge_TransitionToResult(self);
         }
         self->resultTimer++;

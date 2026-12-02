@@ -397,7 +397,7 @@ extern unsigned int lbl_806D7EF8;
 extern PlayerData g_playerData;
 extern void __dt__16clSceneInterfaceFv();
 int clCSPartsYNWindow_SetCursor(LapCtrl *self, int idx);
-void fn_801474FC(LapCtrl *self, int idx);
+void clCSPartsYNWindow_StartSlotAnim(LapCtrl *self, int idx);
 int clCSPartsYNWindow_TickTimer(char *self);
 void clCSPartsYNWindow_SetTimer(char *self, int v);
 HudPanel *__dt__17clCSPartsYNWindowFv(HudPanel *self, short flag);

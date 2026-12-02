@@ -171,7 +171,7 @@ void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
 void SprSlot_Create(int,int,int,int,int); void SprSlot_SetPos(float,float); void SprSlot_Commit();
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void SpriteAnim_Draw(void*);
 void RumbleUpdate(); void SetRumbleOutput(unsigned int,unsigned char);
-void PlaySelectChangeSE(); int FlowGuide_Close(); int fn_801B8398(int);
+void PlaySelectChangeSE(); int FlowGuide_Close(); int FlowCaption_Close(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 int Sprite_AdvanceAnim(FKSprite*,float);
 void DestroyRumbleController(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
@@ -349,7 +349,7 @@ int clFlowKart::Update() {
     case 2:
         if (frame == 50) {
             FlowGuide_Close();
-            fn_801B8398(0);
+            FlowCaption_Close(0);
             KartDriver_Dtor(drivers[0], 1);
             KartDriver_Dtor(drivers[1], 1);
             Sprite_Destroy(sprites[0], 1);

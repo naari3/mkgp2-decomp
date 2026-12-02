@@ -65,8 +65,8 @@ extern unsigned char lbl_806D17F0;
 unsigned char CreditMgr_TryConfirmPlay(int);
 unsigned char clCSPartsYNWindow_TickTimer(void *);
 void clCSPartsYNWindow_SetCursor(void *, int);
-int fn_80147468(void *);
-void fn_801474FC(void *, int);
+int clCSPartsYNWindow_GetCursor(void *);
+void clCSPartsYNWindow_StartSlotAnim(void *, int);
 void SetRumbleMode(int, int, int);
 void TitleStats_ResetRaceStagingState(void *);
 void RankLog_OnRoundComplete(void *);
@@ -75,16 +75,16 @@ extern const float lbl_806D8890;
 extern const float lbl_806D88CC, lbl_806D88D0, lbl_806D88D4;
 extern const float lbl_806D88D8, lbl_806D88E4, lbl_806D88E8;
 int isJapanese();
-void fn_801473DC(void *, int, int, int, float, float, float, float, float, float, float, float);
-void fn_80147200(void *, int, const char *, float, float, float, float, float, float, float, float, ...);
+void clCSPartsYNWindow_DrawSprite(void *, int, int, int, float, float, float, float, float, float, float, float);
+void clCSPartsYNWindow_DrawText(void *, int, const char *, float, float, float, float, float, float, float, float, ...);
 }
 
 static inline InputState *GetInputState() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline void *TitleTracker() { return SINGLETON_INSTANCE(lbl_806D10A0); }
 
-#define LABEL(p, slot, text, y) fn_80147200(p, slot, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
-#define COUNT_LABEL(p, text, y) fn_80147200(p, 0, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
-#define TEXTURE(p, slot, text, x) fn_80147200(p, slot, text, x, lbl_806D8890, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
+#define LABEL(p, slot, text, y) clCSPartsYNWindow_DrawText(p, slot, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
+#define COUNT_LABEL(p, text, y) clCSPartsYNWindow_DrawText(p, 0, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
+#define TEXTURE(p, slot, text, x) clCSPartsYNWindow_DrawText(p, slot, text, x, lbl_806D8890, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 
 /* Yes/no window (fn_8014640C.c, table 0x8048EFD4). Poll and SetLabels are
  * its last two slots, overridden by the credit panel. */
@@ -135,11 +135,11 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     if (!clCSPartsYNWindow_TickTimer(s)) {
         clCSPartsYNWindow_SetCursor(s, 1);
     } else {
-        if (fn_80147468(s) == 0) {
+        if (clCSPartsYNWindow_GetCursor(s) == 0) {
             if (s->credits > 0) {
                 if (pressed) {
                     SetRumbleMode(0, 1, 1);
-                    fn_801474FC(s, 0);
+                    clCSPartsYNWindow_StartSlotAnim(s, 0);
                     if (!s->confirmed) {
                         s->confirmed = 1;
                         clCSPartsYNWindow_SetTimer(s, 1200);
@@ -166,7 +166,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         return 0;
     }
 finish:
-    if (fn_80147468(s) == 0) {
+    if (clCSPartsYNWindow_GetCursor(s) == 0) {
         if (s->credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
             lbl_806D17F0 = 1;
             void *t = TitleTracker();
@@ -182,7 +182,7 @@ finish:
 }
     virtual void SetLabels() {
         clCSPartsYNWindowNR *s = this;
-    fn_801473DC(s, 0, 0x737, 0, lbl_806D88CC, lbl_806D88D0, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    clCSPartsYNWindow_DrawSprite(s, 0, 0x737, 0, lbl_806D88CC, lbl_806D88D0, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     if (s->credits > 0) {
         if (isJapanese() == 1) {
             if (s->changed) {
@@ -219,7 +219,7 @@ finish:
             TEXTURE(s, 0, (const char *)GetTextureByIdAndLang(0x4f, -1), lbl_806D88E4);
         }
     }
-    fn_801473DC(s, 1, 0x73d, 0, lbl_806D88CC, lbl_806D88D0, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    clCSPartsYNWindow_DrawSprite(s, 1, 0x73d, 0, lbl_806D88CC, lbl_806D88D0, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     TEXTURE(s, 1, (const char *)GetTextureByIdAndLang(0x50, -1), lbl_806D88E8);
 }
 };

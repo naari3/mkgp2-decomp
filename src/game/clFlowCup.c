@@ -260,7 +260,7 @@ extern void SpriteAnim_SetFlag(CupSpr *spr, int v);
 extern void fn_801A0550(CupSpr *spr);
 extern void PlayDecideSE(void);
 extern void PlaySelectChangeSE(void);
-extern void fn_801B85DC(int a, int b, int c);
+extern void FlowCaption_Open(int a, int b, int c);
 extern void FlowGuide_Close(void);
 extern void fn_801C64DC(clFlowCup *self, int round);
 extern void fn_801C6744(clFlowCup *self, int idx);
@@ -795,7 +795,7 @@ int clFlowCup::Update() {
             self->sprite10C = 0;
             self->advance = 1;
             lbl_806D184C = -1;
-            fn_801B85DC(0x15, self->mode, 0);
+            FlowCaption_Open(0x15, self->mode, 0);
         }
         break;
     }

@@ -404,7 +404,7 @@ extern const char lbl_806D9BC4[7], lbl_806D9BCC[5];
 void RumbleUpdate();
 void* FileLoader_Open(const char*);
 const char** GetKartModelNameEntry(int, int);
-int fn_801B85DC(int, unsigned char, short);
+int FlowCaption_Open(int, unsigned char, short);
 int FlowGuide_Open(int);
 void PSMTXScale(CharaMatrix*, float, float, float);
 void PSMTXRotRad(CharaMatrix*, int, float);
@@ -414,12 +414,12 @@ void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 int Sprite_AdvanceAnim(CharaSprite*, float);
 int SpriteAnim_SetFlag(CharaSprite*, unsigned char);
 void SetRumbleOutput(unsigned int, unsigned char);
-int fn_801B84B4(int);
+int FlowCaption_SetValue(int);
 void PlaySelectChangeSE();
 int SpriteAnim_IsPlaying2(CharaSprite*);
 int FlowGuide_Close();
-int fn_801B8540(int);
-int fn_801B8398(int);
+int FlowCaption_Decide(int);
+int FlowCaption_Close(int);
 int clNormal3D_Exec(CharaNormal*);
 float Object_GetField8(CharaNormal*);
 int Object_DriveAnimMatrix(CharaNormal*);
@@ -741,7 +741,7 @@ int clFlowChara::Update()
         }
         if (self->frame == 13) {
             fn_801C37E8((FrameSet*)self, 0, 0x169, 16, FLOAT_ARROW_SCALE);
-            fn_801B85DC(13, 0, soundCopy.ids[self->selection]);
+            FlowCaption_Open(13, 0, soundCopy.ids[self->selection]);
         }
         if (self->frame == 22) {
             self->header = new CharaSprite(0x16A, 1, 0);
@@ -796,7 +796,7 @@ int clFlowChara::Update()
                 fn_801C37E8((FrameSet*)self, previous, 0x168, -1, FLOAT_ARROW_SCALE);
                 fn_801C37E8((FrameSet*)self, self->selection, 0x1E, -1, FLOAT_FULL_ALPHA);
                 CharaSelect_SetupCharacterDisplay((CharaDisplay*)self, GetFrameIdxFromVisualIdx(self, self->selection));
-                fn_801B84B4(soundCopy.ids[self->selection]); PlaySelectChangeSE();
+                FlowCaption_SetValue(soundCopy.ids[self->selection]); PlaySelectChangeSE();
             if (self->leftArrow) {
                 self->leftArrow->SetPos(g_tierCursorPosTable[self->selection][0], g_tierCursorPosTable[self->selection][1]);
             }
@@ -826,8 +826,8 @@ int clFlowChara::Update()
         break;
     case 5:
         if (self->frame == 14) {
-            if (self->result == 15) fn_801B8540(soundCopy.ids[self->selection]);
-            else fn_801B8398(soundCopy.ids[self->selection]);
+            if (self->result == 15) FlowCaption_Decide(soundCopy.ids[self->selection]);
+            else FlowCaption_Close(soundCopy.ids[self->selection]);
             if (self->owner) self->owner->Destroy(1);
             LObjList_Destroy(self->lightList, 1);
             self->owner = 0; self->lightList = 0; self->display = 0;

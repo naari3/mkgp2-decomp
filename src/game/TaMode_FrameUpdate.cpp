@@ -793,7 +793,7 @@ int TaMode::FrameUpdate()
         tafu::g_raceTimeRemaining -= 0.016666668f;
         if (tafu::g_raceTimeRemaining <= 0.0f) {
             tafu::g_raceTimeRemaining = 0.0f;
-            fn_80253BE4(self->hud);
+            HudManager_ShowTimeUp(self->hud);
             tafu::g_sceneTransitionTimer = 180;
             fn_8016C554(0);
         }
@@ -840,7 +840,7 @@ int TaMode::FrameUpdate()
                 TitleStats_CaptureRoundContext(stats, rank, tafu::g_totalRaceTime);
                 TitleStats_FinalizeRace_PlayCountThenTitle(stats);
             }
-            fn_80253D00(self->hud);
+            HudManager_ShowFinish(self->hud);
             Object_SetByte10_Return1(self->scene, 1);
             fn_8016C554(1);
             tafu::g_raceEnded = 1;
@@ -858,7 +858,7 @@ int TaMode::FrameUpdate()
         }
     } else if (self->finishFrames != 0) {
         if (++self->finishFrames > 300) self->demoCamera = 1;
-        if (fn_80253C40(self->hud)) {
+        if (HudManager_ResultOverlayDone(self->hud)) {
             tafu::SetSyncTarget(0x2d);
             return 13;
         }

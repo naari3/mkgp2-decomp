@@ -152,8 +152,8 @@ extern void fn_80173500(void *);
 extern void fn_8017351C(void *);
 extern void fn_80182B50(void *, float, float);
 extern void fn_80192688(int, int);
-extern unsigned char fn_80253C40(void *);
-extern void fn_80253C74(void *, int, int, int);
+extern unsigned char HudManager_ResultOverlayDone(void *);
+extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *, float);
 extern unsigned char g_lakituStartAnimDone;
 extern struct InputState *g_pInputState;
@@ -1644,7 +1644,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
-                fn_80253C74(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), fn_8016DEF4(self->m70));
+                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), fn_8016DEF4(self->m70));
                 SetCourseScene3D(self->defeatDemo->scene);
                 g_raceEnded = 1;
                 g_lakituStartAnimDone = 0;
@@ -1654,7 +1654,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     SoundMgr_Stop(0x37);
                 }
                 fn_8012BDA4(self->m48);
-                fn_80253C74(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), fn_8016DEF4(self->m70));
+                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), fn_8016DEF4(self->m70));
                 Object_SetByte10_Return1(self->scene, 1);
                 fn_8016C554(0);
                 g_lakituStartAnimDone = 0;
@@ -1673,7 +1673,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             CoinParticleManager_Spawn((CoinParticleManager *)self->particles, 2, coinPos, -25.0f);
             CoinParticleManager_Spawn((CoinParticleManager *)self->particles, 2, coinPos, -50.0f);
         }
-        if (fn_80253C40(self->hud)) {
+        if (HudManager_ResultOverlayDone(self->hud)) {
             return NokoNokoChallenge_TransitionToResult(self);
         }
     } else {

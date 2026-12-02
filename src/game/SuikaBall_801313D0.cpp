@@ -215,8 +215,8 @@ extern void fn_8016B32C(void *ws);
 extern unsigned char SoundMgr_IsActive(int id);
 void SoundMgr_Stop(int n);
 extern void fn_80192688(int id, int mode);
-extern unsigned char fn_80253C40(void *hud);
-extern void fn_80253C74(void *hud, int goal, int text, int flag);
+extern unsigned char HudManager_ResultOverlayDone(void *hud);
+extern void HudManager_ShowChallengeResult(void *hud, int goal, int text, int flag);
 extern void fn_80253EBC(void *hud, float v);
 extern void fn_80253EC0(void *hud, float v);
 extern void HudManager_SetSpeed(void *hud, float t);
@@ -1266,17 +1266,17 @@ int clCGameMR::Update()
             fn_80192688(0xd5, 2);
             if (self->goalReached != 0) {
                 KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
-                fn_80253C74(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 0);
+                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 0);
                 Object_SetByte10_Return1(self->m18, 1);
                 SoundMgr_Play(0xd6);
             } else {
-                fn_80253C74(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
+                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
                 Object_SetByte10_Return1(self->m18, 1);
             }
             NokoNokoChallenge_SaveResult(self, self->coins, self->goalReached);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-        } else if (self->state > 0 && fn_80253C40(self->hud)) {
+        } else if (self->state > 0 && HudManager_ResultOverlayDone(self->hud)) {
             return NokoNokoChallenge_TransitionToResult(self);
         }
         self->state++;
