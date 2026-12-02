@@ -2,8 +2,8 @@
 /* clGameTimeAttack (time-attack mode scene): one TU, 0x800A2B90..0x800A4578.
  * Built with -inline deferred, so functions are written in reverse address
  * order (ctor, dtor, FrameUpdate). Deferred codegen runs the class action
- * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
- * the vtable through the .data section anchor (target: anchor+0x658).
+ * (__vt__9clCGameKP + RTTI base list) before the ctor is generated, so the ctor reaches
+ * the __vt__9clCGameKP through the .data section anchor (target: anchor+0x658).
  * Render is BtMode_RenderFrame (own TU). */
 #ifdef __MWERKS__
 /* These class names appear in the original RTTI string pool. */
@@ -246,7 +246,7 @@ struct HsdRefObj {
 };
 
 struct RaceScene {
-    void *vtable;
+    void *__vt__9clCGameKP;
     void *lakitu;          /* 0x04 */
     void *jyugemuFlag;     /* 0x08 */
     void *jyugemuReverse;  /* 0x0C */
@@ -269,7 +269,7 @@ extern char TaMode_FrameUpdate_rodata_80321980[];
 #else /* this namespace sees TaMode_FrameUpdate_rodata_80321980 with another type: a view of the same object */
 static char *const TaMode_FrameUpdate_rodata_80321980 = (char *)::TaMode_FrameUpdate_rodata_80321980;
 #endif
-extern char GameModeBase_vtable_8040E76C[];
+extern char __vt__11clGameWorld[];
 #ifdef __MWERKS__
 extern void *g_weatherSystem;
 #else /* this namespace sees g_weatherSystem with another type: a view of the same object */

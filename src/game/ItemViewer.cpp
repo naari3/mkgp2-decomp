@@ -3,7 +3,7 @@
  * stick edits the selected field (position, rotation, scale, light color, or
  * the item number itself), Y toggles the field list and B leaves.
  *
- * A real class: the compiler emits its base list, vtable (804F211C), RTTI
+ * A real class: the compiler emits its base list, __vt__9clCGameKP (804F211C), RTTI
  * records and names. The base clSceneInterface keeps its table elsewhere
  * (__vt__16clSceneInterface). Built with -inline deferred, so the functions are written
  * in reverse address order (docs/notes/rtti_classes.md, "clItemViewer").

@@ -353,7 +353,7 @@ under MWCC and keep the 12-byte layout elsewhere:
 | macro | MWCC | elsewhere |
 |---|---|---|
 | `PMF_TYPE(Name, Class, Ret, Args);` | `typedef Ret (Class::*Name) Args;` | `typedef PortPmf<Ret (Class::*) Args> Name;` (12-byte struct) |
-| `PMF_CALL(obj, pmf)(args)` | `((obj)->*(pmf))(args)` | adds `thisDelta`, takes `func` or the vtable entry at `*(this + vptrOffset) + vtableOffset`, calls it with `this` first |
+| `PMF_CALL(obj, pmf)(args)` | `((obj)->*(pmf))(args)` | adds `thisDelta`, takes `func` or the __vt__9clCGameKP entry at `*(this + vptrOffset) + vtableOffset`, calls it with `this` first |
 | `PMF_OF(&Class::Method)` | the constant | built at run time from the host's `{ ptr, adj }` (Itanium ABI; a virtual function gets `vptrOffset` 0) |
 | `PMF_IS_SET(pmf)` | `(pmf)` | any of the three words non-zero |
 
@@ -373,12 +373,12 @@ MSVC `thiscall`).
 
 ## Vtable pointer position (measured by the port thread, 2026-11-10)
 
-MWCC GC/1.3.2 puts the vtable pointer where the first virtual function is
+MWCC GC/1.3.2 puts the __vt__9clCGameKP pointer where the first virtual function is
 declared, not at the start of the class: `struct { int a; virtual void f();
 int b; }` has it at +4 and `b` at +8; at +0 when the virtual comes first;
 after a non-polymorphic base when there is one. A virtual destructor takes
-one vtable slot. Itanium-ABI compilers always put the pointer first and use
-two destructor slots. The port rewrites clang's output for the vtable target
+one __vt__9clCGameKP slot. Itanium-ABI compilers always put the pointer first and use
+two destructor slots. The port rewrites clang's output for the __vt__9clCGameKP target
 and the destructor slot (mkgp2-pc `port/tools/mwcc_cxx_abi.py`); the pointer
 position is not handled there yet and affects base-less classes with data
 members before the first virtual (about 12 in `src`, 5 in `include`:

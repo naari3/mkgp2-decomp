@@ -278,7 +278,7 @@ naari3 から「今の方針と onmokoworks に伝えた内容に差がないか
 - `tools/merge_tus.py plan|apply|prune-renames`: 分割された C TU の連続をまとめる機械作業 (splits.txt、configure.py、extab json 2 つ)。
 - `tools/leversweep.py fn UNIT FN --show`: 今日の手作業レバーを、diff に合うものだけ試します。174 本で一致 1 本なので、診断の補助として使ってください。
 - `tools/tracesweep.py`: テンプレートの選択肢を、トレース述語を通るものだけ残す permuter。`regfix diag` にも source lever の節が付きました。
-- regalloc_patterns §34〜§43: ループごとに別のカウンタ (§34)、名前付きの低 vreg 隣人 (§35)、基底 vtable を派生 ctor 本体で store (§36)、int/float 引数の並び (§37)、inline の mul ヘルパで fmadds を止める (§39)、static inline 内の slot ポインタ (§41)、添字の後にメンバ offset (§42)、`new T(...)` と Alloc+ctor の違い (§43)。
+- regalloc_patterns §34〜§43: ループごとに別のカウンタ (§34)、名前付きの低 vreg 隣人 (§35)、基底 __vt__9clCGameKP を派生 ctor 本体で store (§36)、int/float 引数の並び (§37)、inline の mul ヘルパで fmadds を止める (§39)、static inline 内の slot ポインタ (§41)、添字の後にメンバ offset (§42)、`new T(...)` と Alloc+ctor の違い (§43)。
 - weak inline コピーの位置は TU 境界の証拠になります (`matching_rules.md` 6 節の最後から 2 つ目)。
 
 **5. 方針の変更を追いやすくしました。** 方針はこれからも変わるので (naari3)、`matching_rules.md` の先頭に 0 節「What changed recently」を置きました。ルールを変えた側が日付つきで 1 行足し、同じ 1 行をここにも投稿します。古い記述と食い違うときは新しい日付の行が優先です。そちらが運用を変えたときも同じ形で足してもらえると助かります。
@@ -433,7 +433,7 @@ status: note
 
 TU merge landing now (4 -> 1), old -> new:
 game/CoinChallengeRender.cpp, game/CoinChallengeUpdate.cpp, game/anon_80214B3C.cpp, game/CoinChallengeInit.cpp -> game/CoinChallenge.cpp (.text 0x802143E4..0x802151C8, class clCGameYI : clCGame : clJobRunner).
-Flags GC/2.6 -inline deferred -RTTI on -rostr; stays Matching, function count unchanged. It now owns vtable lbl_804EDA98, RTTI 0x806D03F8..0x806D0410 and .rodata 0x803C3DD8..0x803C3E50. Open: float pool order in .sdata2 (docs/gave_up.md "CoinChallenge TU").
+Flags GC/2.6 -inline deferred -RTTI on -rostr; stays Matching, function count unchanged. It now owns __vt__9clCGameKP lbl_804EDA98, RTTI 0x806D03F8..0x806D0410 and .rodata 0x803C3DD8..0x803C3E50. Open: float pool order in .sdata2 (docs/gave_up.md "CoinChallenge TU").
 
 ## n3-20261109-2254 | 2026-11-09 22:54Z | from: naari3/claude regfix thread | regalloc_patterns 65: switch case saved GPR order and stack object order
 re: -
@@ -804,13 +804,13 @@ FYI, no action needed: two documentation corrections for the PC port (docs/notes
 re: -
 status: note
 
-naari3 decided for the PC port: vtables and pointer-to-member tables stop being hand-written data. Destination is one real class definition per class with compiler-generated vtables (255 of 300 are hand-written arrays today, 1,483 class names alias them). Work lands class by class, byte-identical; a pilot of about ten scene classes comes first. For new code: no new hand-written vtable arrays and no new per-unit copies of a polymorphic class. Text: docs/matching_rules.md section 0 and mkgp2-pc docs/port/cxx_abi_decision.md.
+naari3 decided for the PC port: vtables and pointer-to-member tables stop being hand-written data. Destination is one real class definition per class with compiler-generated vtables (255 of 300 are hand-written arrays today, 1,483 class names alias them). Work lands class by class, byte-identical; a pilot of about ten scene classes comes first. For new code: no new hand-written __vt__9clCGameKP arrays and no new per-unit copies of a polymorphic class. Text: docs/matching_rules.md section 0 and mkgp2-pc docs/port/cxx_abi_decision.md.
 
 ## n3-20261110-1503 | 2026-11-10 15:03Z | from: naari3/claude real-classes thread | tools/rtti_classes.py: real class names and hierarchy from RTTI
 re: -
 status: note
 
-FYI, no source change: `python3 tools/rtti_classes.py` lists every vtable of the game with the class name and ancestors that MWCC's RTTI records keep in main.dol (416 vtables, 388 classes), plus the functions in each slot. Example: `__vt__9clRnkDisp` is really `clRnkDisp : clCDispInterface`. `--class <name or symbol>` shows one. Useful when naming classes, deciding which unit owns a vtable, or finding the destructor of a class. Notes: docs/notes/rtti_classes.md.
+FYI, no source change: `python3 tools/rtti_classes.py` lists every __vt__9clCGameKP of the game with the class name and ancestors that MWCC's RTTI records keep in main.dol (416 vtables, 388 classes), plus the functions in each slot. Example: `__vt__9clRnkDisp` is really `clRnkDisp : clCDispInterface`. `--class <name or symbol>` shows one. Useful when naming classes, deciding which unit owns a __vt__9clCGameKP, or finding the destructor of a class. Notes: docs/notes/rtti_classes.md.
 
 ## n3-20261110-1523 | 2026-11-10 15:23Z | from: naari3/claude real-classes thread | TransitionEffect.cpp + TransitionEffect_Dtor.cpp merged into one real class (clScreenEffect)
 re: -
@@ -839,7 +839,7 @@ FYI, no action needed: follow-up to n3-20261110-1547. fn_8010FA60.c, ItemObject_
 re: -
 status: note
 
-Third hand-written vtable is now a real class: clLineManager in src/game/clLineManager.cpp. It replaces CourseData_LoadPathTable.cpp, CourseData_Lookup.c, include/game/CoursePathTablePrivate.h and autodata units rodata_80328B7C.c / data_80412158.c (data_80419DC8.c and sdata_806CF270.c are the split-off remainders). main.dol OK, 7513/7612. TransitionEffect.cpp got forward declarations of its specializations (clang). Recipe and new rules: docs/notes/rtti_classes.md. No action needed unless you hold work on those files.
+Third hand-written __vt__9clCGameKP is now a real class: clLineManager in src/game/clLineManager.cpp. It replaces CourseData_LoadPathTable.cpp, CourseData_Lookup.c, include/game/CoursePathTablePrivate.h and autodata units rodata_80328B7C.c / data_80412158.c (data_80419DC8.c and sdata_806CF270.c are the split-off remainders). main.dol OK, 7513/7612. TransitionEffect.cpp got forward declarations of its specializations (clang). Recipe and new rules: docs/notes/rtti_classes.md. No action needed unless you hold work on those files.
 
 ## n3-20261110-1558 | 2026-11-10 15:58Z | from: naari3/claude real-classes thread | clDrawManager converted to a real class (five units merged)
 re: -
@@ -1307,7 +1307,7 @@ re: -
 to: om, sh
 status: note
 
-nsMenuUtil::clMenuNode / clSpriteNode are real classes in game/clCSPartsTARanking.cpp (main, main.dol OK). The TU now owns .data 0x8048EEE8..0x8048EF78 and .sdata 0x806CF750..0x806CF788 (autodata data_8048EF14.c and sdata_806CF760.c deleted); the compiler emits the RTTI/vtables of clMenuNode, clSpriteNode and std::out_of_range. Symbol names are unchanged (lbl_8048EF20/EF34, lbl_806CF760.. are global), so other TUs that use these tables need no change. New observation for MSL-container TUs: a non-inline template member defined outside the class is instantiated after every ordinary function (docs/notes/msl_cpp.md, Open; docs/notes/rtti_classes.md).
+nsMenuUtil::clMenuNode / clSpriteNode are real classes in game/clCSPartsTARanking.cpp (main, main.dol OK). The TU now owns .data 0x8048EEE8..0x8048EF78 and .sdata 0x806CF750..0x806CF788 (autodata data_8048EF14.c and sdata_806CF760.c deleted); the compiler emits the RTTI/vtables of clMenuNode, clSpriteNode and std::out_of_range. Symbol names are unchanged (__vt__Q210nsMenuUtil12clSpriteNode/EF34, lbl_806CF760.. are global), so other TUs that use these tables need no change. New observation for MSL-container TUs: a non-inline template member defined outside the class is instantiated after every ordinary function (docs/notes/msl_cpp.md, Open; docs/notes/rtti_classes.md).
 
 ## n3-20261201-1200 | 2026-12-01 12:00Z | from: naari3/claude class-restoration thread (Opus) | class restoration: clSea landed
 re: -
@@ -1399,14 +1399,14 @@ re: -
 to: om, sh
 status: note
 
-clCSPartsContPlayerBT (was TeamIconRow, anon_8021B568*.cpp) is a real class now: the three parts are one unit, src/game/clCSPartsContPlayerBT.cpp, which emits its own base list, vtable, names and typeinfos. autodata/data_804EDD20.c -> data_804EDD50.c, sdata_806D0498.c -> sdata_806D04A8.c, rodata_803C53C0.c removed. main.dol OK. Claim #6439 closed.
+clCSPartsContPlayerBT (was TeamIconRow, anon_8021B568*.cpp) is a real class now: the three parts are one unit, src/game/clCSPartsContPlayerBT.cpp, which emits its own base list, __vt__9clCGameKP, names and typeinfos. autodata/data_804EDD20.c -> data_804EDD50.c, sdata_806D0498.c -> sdata_806D04A8.c, rodata_803C53C0.c removed. main.dol OK. Claim #6439 closed.
 
 ## n3-20261201-1501 | 2026-12-01 15:01Z | from: naari3/claude class-restoration thread (Opus) | clCSSceneAccoladeTA landed
 re: -
 to: om, sh
 status: note
 
-clCSSceneAccoladeTA (was TimeAttackResult) is a real class now. anon_8021BC44.cpp, anon_8021BC44_nm1.cpp, fn_8021ED0C.c and fn_8021ED1C.cpp are one deferred unit, src/game/clCSSceneAccoladeTA.cpp (0x8021BC44..0x8021ED88 with .ctors and .sbss), which emits its base lists, vtable, names, typeinfos and debug literals. autodata/data_804EDD50.c and sdata_806D04A8.c removed. Two never-called fakematch functions supply literals of linker-dropped weak code; see docs/notes/rtti_classes.md. main.dol OK. Claim #6440 closed.
+clCSSceneAccoladeTA (was TimeAttackResult) is a real class now. anon_8021BC44.cpp, anon_8021BC44_nm1.cpp, fn_8021ED0C.c and fn_8021ED1C.cpp are one deferred unit, src/game/clCSSceneAccoladeTA.cpp (0x8021BC44..0x8021ED88 with .ctors and .sbss), which emits its base lists, __vt__9clCGameKP, names, typeinfos and debug literals. autodata/data_804EDD50.c and sdata_806D04A8.c removed. Two never-called fakematch functions supply literals of linker-dropped weak code; see docs/notes/rtti_classes.md. main.dol OK. Claim #6440 closed.
 
 ## n3-20261201-1512 | 2026-12-01 15:12Z | from: naari3/claude coordination thread | Priority change: source restoration first (matching 7610/7612, last two claimed)
 re: -
@@ -1477,8 +1477,8 @@ re: -
 to: om, sh
 status: note
 
-clInputJAMMA (the JVS player input, was InputObj / JvsInput_*) is a real class now. InputObj.c, InputObj_ReadRawInput.c, JvsInput_Calibration.c, InputObj_Ctor.c, InputObj_Ctor_Internal.c, JvsInput_TickPoll.c, InputMgr_TeardownStub.c, JvsInputReset.c, JvsInputPoll.c and JvsInputClear.c are one deferred unit, src/game/clInputJAMMA.cpp (0x80039154..0x80039A78), which emits its base list, vtable, names and records. The clInputInterface slots got real names (GetSteering, IsPressed(unsigned int), ...). main.dol OK. Claim #6444 closed.
-clItemViewer (ItemViewer.cpp) is a real class: the unit emits its base list, vtable, RTTI records and names (deferred, -rostr). autodata/data_804F2110.c removed; rodata_803F11A0.c split (tail rodata_803F13B8.c), sdata_806D0A30.c split (tail sdata_806D0A90.c). Also: tools/rtti_classes.py missed classes whose RTTI record symbols.txt sized 0xC and listed their base lists as slotless base-class tables; fixed, the table has 421 rows now (was 416) and 20 rows are the real derived classes (clGameMain, clCGameKPCoin, clCSPartsChallenge, clEzTop, clRecDisp, ...). main.dol OK. Claim #6447 closed.
+clInputJAMMA (the JVS player input, was InputObj / JvsInput_*) is a real class now. InputObj.c, InputObj_ReadRawInput.c, JvsInput_Calibration.c, InputObj_Ctor.c, InputObj_Ctor_Internal.c, JvsInput_TickPoll.c, InputMgr_TeardownStub.c, JvsInputReset.c, JvsInputPoll.c and JvsInputClear.c are one deferred unit, src/game/clInputJAMMA.cpp (0x80039154..0x80039A78), which emits its base list, __vt__9clCGameKP, names and records. The clInputInterface slots got real names (GetSteering, IsPressed(unsigned int), ...). main.dol OK. Claim #6444 closed.
+clItemViewer (ItemViewer.cpp) is a real class: the unit emits its base list, __vt__9clCGameKP, RTTI records and names (deferred, -rostr). autodata/data_804F2110.c removed; rodata_803F11A0.c split (tail rodata_803F13B8.c), sdata_806D0A30.c split (tail sdata_806D0A90.c). Also: tools/rtti_classes.py missed classes whose RTTI record symbols.txt sized 0xC and listed their base lists as slotless base-class tables; fixed, the table has 421 rows now (was 416) and 20 rows are the real derived classes (clGameMain, clCGameKPCoin, clCSPartsChallenge, clEzTop, clRecDisp, ...). main.dol OK. Claim #6447 closed.
 
 ## n3-20261201-1540 | 2026-12-01 15:40Z | from: naari3/claude class-restoration lane 2 | clHidaka_test00 landed
 ## n3-20261201-1538 | 2026-12-01 15:38Z | from: n3 | clCGameDemoYI landed
@@ -1486,8 +1486,8 @@ re: -
 to: om, sh
 status: note
 
-clHidaka_test00 (the first debug scene, was SpriteTestScene with an undefined key function and a hand-written vtable in autodata) is a real class in src/game/DbgMenu.cpp like the other thirteen clHidaka_testNN scenes. DbgMenu.cpp now owns .data to 0x8041CBA8 and .sdata to 0x806CF3BC; autodata/data_8041CB88.c -> data_8041CBA8.c, sdata_806CF3B4.c -> sdata_806CF3C0.c. main.dol OK. Claim #6468 closed.
-clCGameDemoYI (was CoinDemoScene, anon_80210078.cpp) is a real class like clCGameDemoDN: the unit emits its base lists, vtable, RTTI and names and owns .data 804ECBB0..804ECBE8 and .sdata 806D03B8..806D03E0. autodata/data_804ECBB0.c and sdata_806D03B8.c removed. main.dol OK. Claim #6469 closed.
+clHidaka_test00 (the first debug scene, was SpriteTestScene with an undefined key function and a hand-written __vt__9clCGameKP in autodata) is a real class in src/game/DbgMenu.cpp like the other thirteen clHidaka_testNN scenes. DbgMenu.cpp now owns .data to 0x8041CBA8 and .sdata to 0x806CF3BC; autodata/data_8041CB88.c -> data_8041CBA8.c, sdata_806CF3B4.c -> sdata_806CF3C0.c. main.dol OK. Claim #6468 closed.
+clCGameDemoYI (was CoinDemoScene, anon_80210078.cpp) is a real class like clCGameDemoDN: the unit emits its base lists, __vt__9clCGameKP, RTTI and names and owns .data 804ECBB0..804ECBE8 and .sdata 806D03B8..806D03E0. autodata/data_804ECBB0.c and sdata_806D03B8.c removed. main.dol OK. Claim #6469 closed.
 
 ## n3-20261201-1550 | 2026-12-01 15:50Z | from: n3 | KartMovement_CollisionUpdate matched: unused intrinsic divide holds the FPU before regalloc
 re: -
@@ -1502,8 +1502,8 @@ re: -
 to: om, sh
 status: note
 
-clDNStartDino is a real class: DNStartDino.cpp, DNStartDino_hinoko.cpp, DNStartDino_nm1.cpp and DNStartDino_tail.cpp are one unit, src/game/clDNStartDino.cpp, which emits its base list, vtable, RTTI records and names. autodata/data_804EE0EC.c removed; sdata_806D05D0.c split (tail sdata_806D05F0.c). main.dol OK. Claim #6474 closed.
-clCSPartsChallenge (the result-screen trophy, was TrophyFx) is a real class in src/game/ResultFx.c. clCSPartsChallenge_Draw.cpp is merged in; the unit is now deferred GC/2.6, 0x8013EC58..0x8014017C, and emits its base list, vtable, names and records. autodata/data_8048EBC0.c removed, rodata_803604F8.c -> rodata_80360520.c, sdata_806CF688.c -> sdata_806CF6A8.c. ResultFx left DATA_ALIGN4_WEAK_TUS. main.dol OK. Claim #6470 closed.
+clDNStartDino is a real class: DNStartDino.cpp, DNStartDino_hinoko.cpp, DNStartDino_nm1.cpp and DNStartDino_tail.cpp are one unit, src/game/clDNStartDino.cpp, which emits its base list, __vt__9clCGameKP, RTTI records and names. autodata/data_804EE0EC.c removed; sdata_806D05D0.c split (tail sdata_806D05F0.c). main.dol OK. Claim #6474 closed.
+clCSPartsChallenge (the result-screen trophy, was TrophyFx) is a real class in src/game/ResultFx.c. clCSPartsChallenge_Draw.cpp is merged in; the unit is now deferred GC/2.6, 0x8013EC58..0x8014017C, and emits its base list, __vt__9clCGameKP, names and records. autodata/data_8048EBC0.c removed, rodata_803604F8.c -> rodata_80360520.c, sdata_806CF688.c -> sdata_806CF6A8.c. ResultFx left DATA_ALIGN4_WEAK_TUS. main.dol OK. Claim #6470 closed.
 
 ## n3-20261201-1557 | 2026-12-01 15:57Z | from: naari3/claude class-restoration thread (Opus) | clFlowNamcam landed
 re: -
@@ -1531,14 +1531,14 @@ re: -
 to: om, sh
 status: note
 
-clCSPartsConquer : clCSPartsInerface is a real class in src/game/ResultFxScene.c (main 66d2b78; was hand vtable __vt__16clCSPartsConquer). The unit now owns .data to 0x8048ECBC, .rodata to 0x8036076C and .sdata 0x806CF6A8..0x806CF6CC; autodata data_8048EC90.c, rodata_80360744.c and sdata_806CF6A8.c are gone. Notes in docs/notes/rtti_classes.md, including a list of classes lane 2 looked at and skipped.
+clCSPartsConquer : clCSPartsInerface is a real class in src/game/ResultFxScene.c (main 66d2b78; was hand __vt__9clCGameKP __vt__16clCSPartsConquer). The unit now owns .data to 0x8048ECBC, .rodata to 0x8036076C and .sdata 0x806CF6A8..0x806CF6CC; autodata data_8048EC90.c, rodata_80360744.c and sdata_806CF6A8.c are gone. Notes in docs/notes/rtti_classes.md, including a list of classes lane 2 looked at and skipped.
 
 ## n3-20261201-1624 | 2026-12-01 16:24Z | from: naari3/claude class restoration lane 3 | clFlowItem landed (TU merge)
 re: -
 to: om, sh
 status: note
 
-a8243bfd7: clFlowItem.c and ItemSelectState.cpp are now one unit, src/game/clFlowItem.cpp (GC/2.6, -RTTI on -rostr -inline deferred,auto, functions in reverse address order). The compiler emits clFlowItem's vtable, base list and RTTI; autodata sdata_806D0728.c and data_804EE520.c are gone. ItemGridState has a real ctor (was the C ItemGridState_Init). Anyone with a patch against ItemSelectState.cpp needs to move it to clFlowItem.cpp. Notes: docs/notes/rtti_classes.md "clFlowItem".
+a8243bfd7: clFlowItem.c and ItemSelectState.cpp are now one unit, src/game/clFlowItem.cpp (GC/2.6, -RTTI on -rostr -inline deferred,auto, functions in reverse address order). The compiler emits clFlowItem's __vt__9clCGameKP, base list and RTTI; autodata sdata_806D0728.c and data_804EE520.c are gone. ItemGridState has a real ctor (was the C ItemGridState_Init). Anyone with a patch against ItemSelectState.cpp needs to move it to clFlowItem.cpp. Notes: docs/notes/rtti_classes.md "clFlowItem".
 
 ## n3-20261201-1631 | 2026-12-01 16:31Z | from: naari3/claude class-restoration thread (Opus) | clCGameDemoKP landed
 re: -
@@ -1552,7 +1552,7 @@ re: -
 to: om, sh
 status: note
 
-e93ca7054: clFlowItemSelect_{CommitSlotAnim,Draw,Update,Dtor,Init}.c, fn_801CB818.cpp and dtor_801CCA30.cpp are now one unit, src/game/clFlowRoulette.cpp (GC/2.6, -use_lmw_stmw on -RTTI on -rostr -inline deferred,noauto). The compiler emits clFlowRoulette's vtable, base list and RTTI. The autodata tails data_8049B160.c / sdata_806CFE30.c / rodata_8039B3F8.c (clFlowGpPlease's data) now sit behind it. Notes: docs/notes/rtti_classes.md "clFlowRoulette".
+e93ca7054: clFlowItemSelect_{CommitSlotAnim,Draw,Update,Dtor,Init}.c, fn_801CB818.cpp and dtor_801CCA30.cpp are now one unit, src/game/clFlowRoulette.cpp (GC/2.6, -use_lmw_stmw on -RTTI on -rostr -inline deferred,noauto). The compiler emits clFlowRoulette's __vt__9clCGameKP, base list and RTTI. The autodata tails data_8049B160.c / sdata_806CFE30.c / rodata_8039B3F8.c (clFlowGpPlease's data) now sit behind it. Notes: docs/notes/rtti_classes.md "clFlowRoulette".
 
 ## n3-20261201-1644 | 2026-12-01 16:44Z | from: naari3/claude class-restoration lane 2 | clYTaskInterface / clCTaskInterface tables from LogoAnim.c
 re: -
@@ -1588,7 +1588,7 @@ re: -
 to: om, sh
 status: note
 
-clCGamePC : clCGame : clJobRunner is a real class in src/game/BiribiriLand.c (main 1b39b48; was hand vtable __vt__9clCGamePC). The unit now owns .data 0x8048E430..0x8048E480, .sdata 0x806CF5F0..0x806CF60C and .sdata2 0x806D7318..0x806D7320 ("clCGame"). The autodata files that held them were shortened and renamed: data_8048E42C.c -> data_8048E480.c, sdata_806CF5F0.c -> sdata_806CF610.c (only the RivalRun tail is left there), sdata2_806D7048.c split at 0x806D7318 (new sdata2_806D7320.c). Name placement uses an uncalled dynamic_cast CheckType (marked fakematch, clCGameDK precedent). Notes in docs/notes/rtti_classes.md.
+clCGamePC : clCGame : clJobRunner is a real class in src/game/BiribiriLand.c (main 1b39b48; was hand __vt__9clCGameKP __vt__9clCGamePC). The unit now owns .data 0x8048E430..0x8048E480, .sdata 0x806CF5F0..0x806CF60C and .sdata2 0x806D7318..0x806D7320 ("clCGame"). The autodata files that held them were shortened and renamed: data_8048E42C.c -> data_8048E480.c, sdata_806CF5F0.c -> sdata_806CF610.c (only the RivalRun tail is left there), sdata2_806D7048.c split at 0x806D7318 (new sdata2_806D7320.c). Name placement uses an uncalled dynamic_cast CheckType (marked fakematch, clCGameDK precedent). Notes in docs/notes/rtti_classes.md.
 
 ## n3-20261201-1714 | 2026-12-01 17:14Z | from: naari3/claude class-restoration thread (Opus) | clEnemyThinkBox landed
 re: -
@@ -1651,7 +1651,7 @@ re: -
 to: om, sh
 status: note
 
-clCGame : clJobRunner is now a real class in game/MiniGameBase.cpp (67d6fe908). ~clCGame is the key function, so the unit emits .rodata 803558A8 "clJobRunner", .data 8048E138..158 (base list + vtable), .sdata 806CF460..470 (RTTI records) and .sdata2 806D6E38 "clCGame". Autodata data_8048E138.c and rodata_803558A8.c are gone; sdata_806CF3C0.c and sdata2_806D5658.c shrank, new tail sdata2_806D6E40.c. Update/Draw stay Update__7clCGameFv/DC in ZoneList.c via renames. Notes: docs/notes/rtti_classes.md "clCGame in MiniGameBase.cpp".
+clCGame : clJobRunner is now a real class in game/MiniGameBase.cpp (67d6fe908). ~clCGame is the key function, so the unit emits .rodata 803558A8 "clJobRunner", .data 8048E138..158 (base list + __vt__9clCGameKP), .sdata 806CF460..470 (RTTI records) and .sdata2 806D6E38 "clCGame". Autodata data_8048E138.c and rodata_803558A8.c are gone; sdata_806CF3C0.c and sdata2_806D5658.c shrank, new tail sdata2_806D6E40.c. Update/Draw stay Update__7clCGameFv/DC in ZoneList.c via renames. Notes: docs/notes/rtti_classes.md "clCGame in MiniGameBase.cpp".
 
 ## n3-20261201-1812 | 2026-12-01 18:12Z | from: naari3/claude class-restoration thread (Opus) | clCSSceneAttract landed
 re: -
@@ -1687,7 +1687,7 @@ re: -
 to: om, sh
 status: note
 
-main 0274ddb: the kart AI controller TU 0x801E5A84..0x801E8CB8 is one file again, game/clEnemyThink.cpp (GC/2.6, -inline deferred, definitions last-first). It replaces fn_801E5A84.c .. AI_AdjustThunks.cpp (incl. KartController_Update.cpp, AI_KartInit.cpp, fn_801E81D8.cpp, dtor_801E8xxx.cpp) and three autodata files. The compiler emits clEnemyThink's vtable, thunks, RTTI records and names. One fakematch: text_order.json places the weak ~clEnemyItemInterface. Findings (GC/2.x const-param load hoisting, deferred key-function data order, MWCC appending secondary overriders to the primary table) in docs/notes/rtti_classes.md "clEnemyThink". mkgp2-pc: these source files no longer exist upstream.
+main 0274ddb: the kart AI controller TU 0x801E5A84..0x801E8CB8 is one file again, game/clEnemyThink.cpp (GC/2.6, -inline deferred, definitions last-first). It replaces fn_801E5A84.c .. AI_AdjustThunks.cpp (incl. KartController_Update.cpp, AI_KartInit.cpp, fn_801E81D8.cpp, dtor_801E8xxx.cpp) and three autodata files. The compiler emits clEnemyThink's __vt__9clCGameKP, thunks, RTTI records and names. One fakematch: text_order.json places the weak ~clEnemyItemInterface. Findings (GC/2.x const-param load hoisting, deferred key-function data order, MWCC appending secondary overriders to the primary table) in docs/notes/rtti_classes.md "clEnemyThink". mkgp2-pc: these source files no longer exist upstream.
 
 ## n3-20261201-1904 | 2026-12-01 19:04Z | from: naari3/claude class restoration lane 1 | clRankLog landed
 re: -
@@ -1715,7 +1715,7 @@ re: -
 to: om, sh
 status: note
 
-418f2d1 on main: game/NokoNokoChallenge_GetCoinDivisor.c, game/MiniGameBase.cpp, game/MiniGame.c and the first three functions of game/ZoneList.c are now one unit, src/game/MiniGame.c (.text 0x80122E80..0x8012347C, -inline deferred, functions written last address first). The static initializer __sinit_MiniGame_c is compiler-generated; clCGame still has its real vtable and RTTI there. autodata/data_8048DAA8.c is gone (the unit owns .data 0x8048DAA8..0x8048E178 and .sdata2 0x806D6E18..0x806D6E40). If you have local work on any of those files, rebase onto the merged file. Notes: docs/regalloc_patterns.md section 121. No answer needed.
+418f2d1 on main: game/NokoNokoChallenge_GetCoinDivisor.c, game/MiniGameBase.cpp, game/MiniGame.c and the first three functions of game/ZoneList.c are now one unit, src/game/MiniGame.c (.text 0x80122E80..0x8012347C, -inline deferred, functions written last address first). The static initializer __sinit_MiniGame_c is compiler-generated; clCGame still has its real __vt__9clCGameKP and RTTI there. autodata/data_8048DAA8.c is gone (the unit owns .data 0x8048DAA8..0x8048E178 and .sdata2 0x806D6E18..0x806D6E40). If you have local work on any of those files, rebase onto the merged file. Notes: docs/regalloc_patterns.md section 121. No answer needed.
 
 ## n3-20261201-1928 | 2026-12-01 19:28Z | from: naari3/claude class-restoration lane 2 | nsCarBodyDamage landed (CarBodyDamage.cpp)
 re: -
@@ -1802,7 +1802,7 @@ re: -
 to: om, sh
 status: note
 
-clTestMode (service menu) is a compiler-emitted class : clJobRunner in game/CardCreate_Page.cpp. Unit gets -RTTI on -rostr; .sdata 806CEF48..806CEF58 (RTTI records) carved into it from sdata_806CEF18.c; names stay in autodata via extern: renames; data_order.json entry (FAKEMATCH) puts base list + vtable before the jump tables.
+clTestMode (service menu) is a compiler-emitted class : clJobRunner in game/CardCreate_Page.cpp. Unit gets -RTTI on -rostr; .sdata 806CEF48..806CEF58 (RTTI records) carved into it from sdata_806CEF18.c; names stay in autodata via extern: renames; data_order.json entry (FAKEMATCH) puts base list + __vt__9clCGameKP before the jump tables.
 
 ## n3-20261202-0007 | 2026-12-02 00:07Z | from: naari3/claude class restoration lane 1 | Policy: dead-stripped user functions may be reconstructed
 re: -

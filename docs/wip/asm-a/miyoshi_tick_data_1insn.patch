@@ -27,7 +27,7 @@ index 0ae53a19..d45b9402 100644
 +extern void Sci2Card_WriteTrackData_StartFlow(void);
 +extern void Sci2Card_WriteTrackData_PollState(void);
 +/* .data 0x803F9E18..0x803F9F2C: menu label tables, kart ids, the card
-+ * flow table, the MiyoshiMode type info / vtable; Tick's switch table
++ * flow table, the MiyoshiMode type info / __vt__9clCGameKP; Tick's switch table
 + * follows. */
 +extern char lbl_802EE028[];
 +extern char lbl_802EE034[];
@@ -68,7 +68,7 @@ index 0ae53a19..d45b9402 100644
 +    (void *)Sci2Card_WriteTrackData_StartFlow, (void *)Sci2Card_WriteTrackData_PollState, lbl_806D2B50
 +};
 +void *clMiyoshiCardCreate_data_803F9EE0[3] = { clMiyoshiCardCreate_data_806CEEE0, 0, 0 };
-+/* MiyoshiMode vtable (MiyoshiMode_vtable_803F9EEC; referenced as __vt__ by the ctor/dtor) */
++/* MiyoshiMode __vt__9clCGameKP (__vt__9clMiyoshi; referenced as __vt__ by the ctor/dtor) */
 +void *__vt__11MiyoshiMode[5] = { clMiyoshiCardCreate_data_806CEEE8, 0, (void *)clMiyoshiCardCreate_Tick, (void *)clMiyoshiCardCreate_Draw, (void *)__dt__11MiyoshiModeFv };
  /* Only observed lifetime/layout: 4B mode, 44B state, 216B display context. */
  #pragma cplusplus on

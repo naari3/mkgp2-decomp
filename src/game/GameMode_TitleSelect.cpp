@@ -42,9 +42,9 @@ static inline void CreateInputState(void)
 {
     InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->vtable = lbl_803FDF28;
+        p->__vt__9clCGameKP = lbl_803FDF28;
         g_pInputState = p;
-        p->vtable = lbl_803FDF40;
+        p->__vt__9clCGameKP = lbl_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;

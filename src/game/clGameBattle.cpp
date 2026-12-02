@@ -5,10 +5,10 @@
  * Original layout, read off the data: a keyed class (clGameBattle, key = the
  * destructor) and a keyless pure base (clGameWorld). The file is compiled in
  * deferred mode, so the definitions below are in REVERSE address order:
- * the class action of clGameBattle runs first (base list, vtable, names
+ * the class action of clGameBattle runs first (base list, __vt__9clCGameKP, names
  * "clGameBattle" then "clGameWorld"), then every function (their strings,
  * VSMode_Init's jump table), then clGameWorld's table and its inline
- * destructor (0x800A0688), queued by the constructor's base vtable store.
+ * destructor (0x800A0688), queued by the constructor's base __vt__9clCGameKP store.
  * Draw is RaceScene_RenderFrame (src/game/RaceScene_RenderFrame.cpp, lower
  * address, still a separate unit).
  *
@@ -715,7 +715,7 @@ clGameBattle::~clGameBattle() {
 extern unsigned char VSMode_FrameUpdate_bss_806D12F0[4];
 extern unsigned char VSMode_FrameUpdate_bss_806D131C[1];
 /*
- * clGameBattle::Update (0x8009E0D4, vtable slot 3). VS mode per-frame
+ * clGameBattle::Update (0x8009E0D4, __vt__9clCGameKP slot 3). VS mode per-frame
  * update: the net-play version of RaceScene_FrameUpdate (same file layout as
  * src/game/RaceScene_FrameUpdate.cpp). The host simulates all karts from the
  * inputs in the ring buffer and publishes positions / ranks / time; clients

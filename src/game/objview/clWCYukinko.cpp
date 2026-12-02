@@ -1,5 +1,5 @@
 /* clWCYukinko: deferred definitions follow reverse target address order.
- * The compiler owns the class vtable, base list, RTTI and type names. */
+ * The compiler owns the class __vt__9clCGameKP, base list, RTTI and type names. */
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec3f.h"

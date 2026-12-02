@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CAROBJECTVIEW_H
 #define GAME_TYPES_CAROBJECTVIEW_H
 
-/* The CarObject members (C++ class, vtable at 0) that plain-pointer code
+/* The CarObject members (C++ class, __vt__9clCGameKP at 0) that plain-pointer code
  * reads; see also the per-TU views in auto_ONKARTHIT_block.c. */
 typedef struct CarObjectView {
     char pad_00[0x24];

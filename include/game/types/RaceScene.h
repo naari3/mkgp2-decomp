@@ -7,7 +7,7 @@ struct Deletable;
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct RaceScene RaceScene;
 struct RaceScene {
-    /* 0x000 */ void *vtable;
+    /* 0x000 */ void *__vt__9clCGameKP;
     /* 0x004 */ void *lakitu;  /* also: object */
     /* 0x008 */ void *jyugemuFlag;
     /* 0x00C */ void *jyugemuReverse;

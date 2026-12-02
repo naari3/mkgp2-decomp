@@ -1,7 +1,7 @@
 /*
  * 0x80210078..0x80210A50: clCGameDemoYI, the kart demo scene on a course
  * with collision and a line of coins. A real class like clCGameDemoDN
- * (anon_8020F44C.cpp): the unit emits its base lists, vtable, RTTI and
+ * (anon_8020F44C.cpp): the unit emits its base lists, __vt__9clCGameKP, RTTI and
  * names. -inline deferred, so the members are in reverse address order.
  */
 

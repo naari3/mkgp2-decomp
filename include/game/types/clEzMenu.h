@@ -15,7 +15,7 @@ struct clEzMenu : clSceneInterface {
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
-    /* Three additional null vtable slots in the target; original names unknown. */
+    /* Three additional null __vt__9clCGameKP slots in the target; original names unknown. */
     virtual void Slot18() = 0;
     virtual void Slot1C() = 0;
     virtual void Slot20() = 0;

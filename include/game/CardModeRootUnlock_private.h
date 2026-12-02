@@ -1,7 +1,7 @@
 #ifndef CARD_MODE_ROOT_UNLOCK_PRIVATE_H
 #define CARD_MODE_ROOT_UNLOCK_PRIVATE_H
 /* Private declaration view: existing virtual overrides precede inline dtors
- * to leave vtable ownership with the original defining translation units.
+ * to leave __vt__9clCGameKP ownership with the original defining translation units.
  * 0x8020C974..0x8020D1C0: card mode root scene. Runs the card attract /
  * entry / menu tasks in turn and writes the chosen race settings back to the
  * globals when it goes away.
@@ -19,7 +19,7 @@
 
 #include "game/types/DispFlags.h"
 
-/* Menu mode base (vtable MenuModeBase_vtable_804E549C, ctor __ct__16clEzTopInterfaceFv). */
+/* Menu mode base (__vt__9clCGameKP __vt__16clEzTopInterface, ctor __ct__16clEzTopInterfaceFv). */
 struct MenuModeBase : SceneBase {
     int f08;
     int f0C;
@@ -39,7 +39,7 @@ struct MenuModeBase : SceneBase {
     ~MenuModeBase() {}
 };
 
-/* Holds the scene list at +4 (vtable FlowSceneHost_vtable_804EC190). */
+/* Holds the scene list at +4 (__vt__9clCGameKP FlowSceneHost_vtable_804EC190). */
 struct FlowSceneHost {
     virtual ~FlowSceneHost();
     VHolder<FlowSceneList> list;

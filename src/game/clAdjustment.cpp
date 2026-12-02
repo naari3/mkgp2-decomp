@@ -1,4 +1,4 @@
-/* clAdjustment: compiler-owned vtable and RTTI. */
+/* clAdjustment: compiler-owned __vt__9clCGameKP and RTTI. */
 void operator delete(void *) throw();
 extern "C" void fn_80121210(void);
 extern "C" void PreloadResource(int);

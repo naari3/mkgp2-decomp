@@ -5,7 +5,7 @@
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct HudSprite2457 HudSprite2457;
 struct HudSprite2457 {
-    /* 0x000 */ void *vtable;
+    /* 0x000 */ void *__vt__9clCGameKP;
 };
 
 #endif /* GAME_TYPES_HUDSPRITE2457_H */

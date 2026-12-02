@@ -66,9 +66,9 @@ static inline void SetMatrix(HSD_JObj *j, float (*m)[4]) {
 struct TrackSet { const TrackKey *channels[9]; };
 struct TrackState { int key, frame; };
 struct JointTask {
-    const unsigned char *vtable;
+    const unsigned char *__vt__9clCGameKP;
     HSD_JObj *joint;
-    JointTask(HSD_JObj *j) { vtable = __vt__13clMapAnimBase; joint = j; }
+    JointTask(HSD_JObj *j) { __vt__9clCGameKP = __vt__13clMapAnimBase; joint = j; }
     ~JointTask();
 };
 struct MatrixChild {
@@ -94,7 +94,7 @@ struct TrackTask : JointTask {
     TrackState state[9];
     ChildVector children;
     TrackTask(HSD_JObj *j, const TrackSet *t) : JointTask(j) {
-        vtable = __vt__9clMapAnim;
+        __vt__9clCGameKP = __vt__9clMapAnim;
         tracks = t;
         children.allocation = 0; children.count = 0; children.start = 0;
         state[0].frame = 0; state[0].key = 0;
@@ -110,7 +110,7 @@ struct TrackTask : JointTask {
 };
 struct AnimTask : JointTask {
     AnimTask(HSD_JObj *j) : JointTask(j) {
-        vtable = __vt__12clMapAnimHSD;
+        __vt__9clCGameKP = __vt__12clMapAnimHSD;
         HSD_JObjReqAnim(joint, lbl_806DBDE0);
     }
 };

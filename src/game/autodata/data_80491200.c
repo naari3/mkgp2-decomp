@@ -28,7 +28,7 @@ extern char __RTTI__11clLensFlare[];
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
-/* 0x18 zero bytes after the clKPCharaData vtable; no user known. */
+/* 0x18 zero bytes after the clKPCharaData __vt__9clCGameKP; no user known. */
 void *lbl_80491200[6] = {
     0, 0, 0, 0, 0, 0
 };

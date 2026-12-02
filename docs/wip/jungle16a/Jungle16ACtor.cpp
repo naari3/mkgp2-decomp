@@ -1,7 +1,7 @@
 #include "../src/game/mapeffect/mapfx16a_private.h"
 
 /* This TU owns its rodata pool (0x8036CA00..0x8036CF68): the ctor reaches it
- * through the section anchor, which puts the pool lis ahead of the vtable
+ * through the section anchor, which puts the pool lis ahead of the __vt__9clCGameKP
  * stores. */
 extern "C" {
 extern const unsigned char Jungle16ACtor_rodata_8036CA00[0x3FC] = {
@@ -159,12 +159,12 @@ extern "C" void Update__11clDKOstrichFv(Jungle16A *self) {
 #pragma use_lmw_stmw reset
 
 /*
- * 0x8016AABC..0x8016AB58: deleting destructor of a course object (vtable
- * __vt__11clDKOstrich, base vtable __vt__16clMapEffectParts).
+ * 0x8016AABC..0x8016AB58: deleting destructor of a course object (__vt__9clCGameKP
+ * __vt__11clDKOstrich, base __vt__9clCGameKP __vt__16clMapEffectParts).
  */
 
 struct CourseObj8016AABC {
-    void *vtable;
+    void *__vt__9clCGameKP;
     void *model;
     void *anim;
     void *buffer;
@@ -182,13 +182,13 @@ extern void MemoryManager_TimedFree(void *);
 
 CourseObj8016AABC *__dt__11clDKOstrichFv(CourseObj8016AABC *self, short flag) {
     if (self) {
-        self->vtable = __vt__11clDKOstrich;
+        self->__vt__9clCGameKP = __vt__11clDKOstrich;
         Object_DtorWithGXSync(self->model, 1);
         fn_80123B48(self->anim, 1);
         MemoryManager_Free(self->buffer);
         DebugPrintf(lbl_8036CF24);
         if (self) {
-            self->vtable = __vt__16clMapEffectParts;
+            self->__vt__9clCGameKP = __vt__16clMapEffectParts;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);

@@ -8,7 +8,7 @@
  * The TU owns .rodata 0x803D0DB0..0x803DA278 (the gate's animation data
  * tables plus strings, addressed off one hoisted base).
  *
- * A real class: the unit emits the base list, vtable, RTTI records and
+ * A real class: the unit emits the base list, __vt__9clCGameKP, RTTI records and
  * names (-RTTI on -rostr -inline deferred,auto, so the members are written
  * in reverse address order). Was four units (DNStartDino.cpp, _hinoko,
  * _nm1, _tail) with an undefined Enable(int) as a dummy key.

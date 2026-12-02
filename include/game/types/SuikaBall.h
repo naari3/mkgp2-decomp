@@ -15,7 +15,7 @@ struct SuikaSlot;
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct SuikaBall SuikaBall;
 struct SuikaBall {
-    /* 0x000 */ void *vtable;
+    /* 0x000 */ void *__vt__9clCGameKP;
     /* 0x004 */ unsigned char pad_004[0x8];
     /* 0x00C */ struct Destroyable *car;
     /* 0x010 */ void *lakitu;

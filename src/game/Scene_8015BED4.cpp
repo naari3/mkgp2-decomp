@@ -7,7 +7,7 @@ struct Child {
 };
 
 struct Owner {
-    void *vtable;
+    void *__vt__9clCGameKP;
     unsigned char disabled;
     char pad[0xB];
     Child *child;

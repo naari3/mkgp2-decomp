@@ -119,16 +119,16 @@
   "src/game/CarBodyDamage.cpp": {
     ".data": [
       "data_803F7690_data_803F76B8",
-      "C7Spin_vtable_803F76C4",
+      "__vt__Q215nsCarBodyDamage19clTractorBeamDamage",
       "data_803F7690_data_803F76D8",
-      "C7Damp_vtable_803F76E4",
+      "__vt__Q215nsCarBodyDamage12clSlipDamage",
       "data_803F7690_data_803F76F8",
-      "C7Jump_vtable_803F7704",
+      "__vt__Q215nsCarBodyDamage11clFlyDamage",
       "data_803F7690_data_803F7718",
-      "C7Quake_vtable_803F7724",
-      "KartItemSubObject_vtable_803F7738",
+      "__vt__Q215nsCarBodyDamage15clTornadoDamage",
+      "__vt__Q215nsCarBodyDamage14clDamageAction",
       "data_803F7690_data_803F774C",
-      "C7Impact_vtable_803F7758"
+      "__vt__Q215nsCarBodyDamage8clDamage"
     ],
     ".rodata": [
       "lbl_802EDB68",
@@ -152,8 +152,8 @@
       "data_804E5248_data_804E5248",
       "__vt__8clEzMenu",
       "data_804E5248_data_804E5278",
-      "FlowFaderI_vtable_804E5284",
-      "FlowFader_vtable_80419DC8"
+      "__vt__12clIntCounter",
+      "__vt__18clCounterInterface"
     ],
     ".rodata": [
       "lbl_803BDED8",

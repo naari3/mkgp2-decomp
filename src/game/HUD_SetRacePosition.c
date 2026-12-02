@@ -4,7 +4,7 @@
  * Forward the new race position to the RnkDisp owned by the HUD object at
  * offset 0x20 (a generic class-instance pointer). The fn_80271340 call
  * looks like a CDispInterface lookup factory: it takes the parent object,
- * an empty key (0), the two sdata vtable pointers (HUD_SetRacePosition_data_806D0A50 = clRnkDisp,
+ * an empty key (0), the two sdata __vt__9clCGameKP pointers (HUD_SetRacePosition_data_806D0A50 = clRnkDisp,
  * s_clCDispInterface = clCDispInterface), and another null arg, and returns the
  * RnkDisp slot pointer in r3. That return is then passed to
  * RnkDisp_SetPosition along with the new position value (preserved in r31

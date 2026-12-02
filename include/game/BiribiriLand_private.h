@@ -23,7 +23,7 @@ typedef struct BiribiriLight {
     unsigned short references;
 } BiribiriLight;
 typedef struct BiribiriState {
-    void *vtable;
+    void *__vt__9clCGameKP;
     float baseTimer;
     void *car, *lakitu, *environment, *scene, *goalCamera, *camera;
     BiribiriLight *lights;

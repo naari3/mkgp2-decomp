@@ -6,7 +6,7 @@
 #include "game/types/PlayerData.h"
 
 /*
- * 0x8021BC44..0x8021ED88: time attack result scene clCSSceneAccoladeTA (vtable 0x804EDD98,
+ * 0x8021BC44..0x8021ED88: time attack result scene clCSSceneAccoladeTA (__vt__9clCGameKP 0x804EDD98,
  * base __vt__16clSceneInterface). Shows the lap time and rank, lets a new record enter
  * its name, then offers the coin continue panel.
  *

@@ -3,7 +3,7 @@
  * world position: draw, update (projects the anchor to the screen and fades
  * in or out), destructor and two constructors. Real C++ ctors for their EH
  * actions. Deferred generation emits the definitions in reverse source order;
- * the compiler owns the vtable and RTTI. Mangled names are bridged in
+ * the compiler owns the __vt__9clCGameKP and RTTI. Mangled names are bridged in
  * tools/extab_user_renames.json.
  */
 

@@ -49,8 +49,8 @@ index 1aff80f..2456f3d 100644
 +void *sdata_806CF750_data_804911A0[] = { CoursePropCtor_data_806CFA50, 0, 0 };
 +void *__vt__9clKPChara[] = { __RTTI__9clKPChara, 0, (void *)__dt__9clKPCharaFv, (void *)Update__9clKPCharaFv, (void *)Draw__9clKPCharaFv, (void *)fn_8016A26C };
  struct CoursePropBase {
-     void *vtable;
-     CoursePropBase() { vtable = __vt__16clMapEffectParts; }
+     void *__vt__9clCGameKP;
+     CoursePropBase() { __vt__9clCGameKP = __vt__16clMapEffectParts; }
 @@ -42,9 +52,17 @@ struct CoursePropList : CoursePropBase {
      CoursePropNode *nodes;
      CoursePropList();
@@ -66,8 +66,8 @@ index 1aff80f..2456f3d 100644
 +}
  CoursePropList::CoursePropList() {
 -    char *table = CoursePropCtor_data_80491150;
--    vtable = table + 0x5c;
-+    vtable = __vt__9clKPChara;
+-    __vt__9clCGameKP = table + 0x5c;
++    __vt__9clCGameKP = __vt__9clKPChara;
      DebugPrintf(lbl_8036D8BC);
      for (int i = 0; i < 3; i++) {
          models[i] = new clNormal3D(lbl_8036D75C[i].resource, 0);

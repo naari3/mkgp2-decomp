@@ -430,7 +430,7 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
 #pragma cplusplus on
 extern "C"{
 typedef struct AISpeedOwner {
-void *vtable;
+void *__vt__9clCGameKP;
 void *car;
 void *partnerCar;
 int frame;
@@ -1399,7 +1399,7 @@ int itemTimer;
 int hitTimer;
 };
 struct AIItemOwner {
-void *vtable;
+void *__vt__9clCGameKP;
 void *car;
 };
 struct AIItemRender {
@@ -1932,7 +1932,7 @@ fn_801DC6E4(kart, ((PairItemRender *)target)->kartId);
 #pragma cplusplus on
 extern "C" {
 typedef struct AISystemState {
-void *vtable;
+void *__vt__9clCGameKP;
 void *car;
 int field08;
 int frame;

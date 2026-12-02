@@ -644,7 +644,7 @@ Tried without result this round:
 - FlowCardCheck `DeleteCardPage` under `defer_codegen off`: the plain loop
   (or a static inline helper) emits ~clFlowCCInterface right after the scene
   destructor. A strong (non-inline) ~clFlowCCInterface gives the target text
-  order but makes the vtable global and moves it in .data.
+  order but makes the __vt__9clCGameKP global and moves it in .data.
 - BattleContinueScene: the VHolder<Panel> explicit specialization was not
   needed (removed, 151505398).
 - amnet_priv.h TraceAdd integer accumulate: `&tbl[n & 7]`, `tbl + (n & 7)`,
@@ -741,13 +741,13 @@ Tried without result this round:
   anon_801FC1E0_nm1, CardCreditFlow, clCSResultGP, RaceHudResultTA,
   fn_801F0CBC, RacePopups, DbgMenu, FlowCardCheck, clRecDisp, ItemBanner,
   RankPanel_80144430, clFlowBtPlease, cLNormal3DWrap. Generation order facts: inline virtuals named
-  by a vtable at parse time come first (`Destroy() { delete this; }` in the
+  by a __vt__9clCGameKP at parse time come first (`Destroy() { delete this; }` in the
   class body); an inline function first referenced while generating an
   export comes right after that export; a non-inline function defined in a
   header is generated where the header is parsed (non-deferred) or in
   reverse definition order (deferred). More facts (2026-12-02):
   a class with no key function (all virtuals inline, implicit dtor) gets
-  its vtable where its constructor first uses it, and the inline virtuals
+  its __vt__9clCGameKP where its constructor first uses it, and the inline virtuals
   are generated right after that constructor in slot order (clFlowBtPlease
   clPlayerPlate); an implicit destructor goes to the .text of the file that
   is current when it is generated (the file of the last function generated
@@ -787,11 +787,11 @@ Tried without result this round:
     the <stdexcept> section first) and the _RefCountedPtr members in a third
     header included after RefCountedStringUser, extab and .text match except
     that the two what()s come out logic_error's first (the end-of-unit
-    vtable flush order). Naming exception::what earlier (devirtualised call
+    __vt__9clCGameKP flush order). Naming exception::what earlier (devirtualised call
     `(new std::exception)->what()`) fixes .text but allocates the
     "exception" literal before the RTTI names (.rodata differs);
     `#pragma dont_inline` leaks into every later inline function. Changing
-    which vtable the stand-in references first, throw vs new/delete, and
+    which __vt__9clCGameKP the stand-in references first, throw vs new/delete, and
     out-of-class what() definitions do not change the flush order. Open.
   - Without -sym on, an inline defined after its last user did not move the
     FadeTrack constructor in csSceneCoinMilage (deferred); the header +
@@ -916,11 +916,11 @@ Tried without result this round:
     before the clFlowCard methods, since header functions are compiled when
     first generated) changes KeyLabel_MakeResCtrl and others; without it they match
     but the steps inline into Draw/Update. A small test shows inline virtuals
-    of a class whose vtable is emitted by a later non-inline function are
+    of a class whose __vt__9clCGameKP is emitted by a later non-inline function are
     generated in reverse slot order (Draw, Update, ~: the target's 0, 7,
     54), and a callee defined after its inline caller is never inlined but
     still generated depth-first when the caller is. So the likely layout:
-    clFlowCard's methods inline (vtable-driven), the step classes declared
+    clFlowCard's methods inline (__vt__9clCGameKP-driven), the step classes declared
     before them but their member functions defined after them, in the step
     headers. ~CardRead (0x98) and the other small direct callees must not
     inline into Update, which this layout gives without any size pragma.
@@ -959,11 +959,11 @@ Tried without result this round:
     bridged by extab_user_renames) after fn_801578C8, every pair swapped
     (0x80152968 before 0x80152930 and so on), and 0x801577C4..0x8015781C
     and __dt__Q216clCSSceneAttract15clTaskInterfaceFv early; -sym on alone changes nothing. Needs the
-    clCSSceneAttract task classes laid out as classes (vtable-first
+    clCSSceneAttract task classes laid out as classes (__vt__9clCGameKP-first
     generation) before the order can come out by itself. Not landed.
     Second try (12-02, lane 2, claim #7637), with -sym on: declaring each
     page class's virtuals as Release, ~X, Update, IsDone, Draw (any order
-    keeps the vtable) fixes all the swapped pairs with no data change;
+    keeps the __vt__9clCGameKP) fixes all the swapped pairs with no data change;
     deferred generates a keyless class's members in declaration order.
     Making SprScene::Draw inline puts 0x80154FB0/dtor_8015535C right but
     the weak copies shrink the DOL by 0x760 (duplicates in other units).
@@ -1010,7 +1010,7 @@ Tried without result this round:
     caller; inline virtuals defined out of class flush in their in-body
     declaration order.
   - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
-    clCSPartsGetTitle::Finish (inline, generated first through the vtable)
+    clCSPartsGetTitle::Finish (inline, generated first through the __vt__9clCGameKP)
     and the CoinPopupDetail functions (ChoicePanel_Draw..fn_80161914, its
     destructor fn_80161F28) in one file, the two ResultBuf destructors in a
     second; the CoinPopupDetail functions would have to be generated out of
@@ -1036,7 +1036,7 @@ Tried without result this round:
     header definitions under -sym on (12-02).
   - JointTracks: `virtual ~clMapAnimBase() {}` in the class gives the
     target order (it comes right after the dead-stripped static AddAnimated,
-    the first user of the vtable), but then the first extab entry is
+    the first user of the __vt__9clCGameKP), but then the first extab entry is
     AddAnimated's and mwld 1.3.2 stops with ELF_gen.c 819 (2.6 the same, 2.7
     ELF_linker.c 8993, 3.0a5.2 crashes). `static inline` AddAnimated moves
     the dtor after MapAnim_AddInstances. (12-02, n3) The target's late .text run is
@@ -1059,7 +1059,7 @@ Tried without result this round:
     copy is this one. ~clTaskInterface in a header that includes the
     ~SpriteHolder header after it, with v14/v0C/v10 defined after the
     include, all at the end of the file with -sym on, gives the target
-    extab and .text exactly. But then the clTaskInterface vtable is emitted
+    extab and .text exactly. But then the clTaskInterface __vt__9clCGameKP is emitted
     first (the key function is generated second); the target has it last in
     .data and its name after clStaffrollTask, as when ~clTaskInterface is
     generated last. `inline` members drop the key function but flush

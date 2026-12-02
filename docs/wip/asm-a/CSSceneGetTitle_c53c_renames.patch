@@ -23,7 +23,7 @@ index 5af618b..4eae202 100644
 +    "__ct__9GetSpriteFiii": "Sprite_InitWithAnim",
 +    "__ct__4VObjFPCvUc": "__ct__9clCSModelFPvUc",
 +    "__vt__9SceneBase": "__vt__16clSceneInterface",
-+    "__vt__17clCSSceneGetTitle": "CSSceneGetTitle_vtable_8048F118",
++    "__vt__17clCSSceneGetTitle": "__vt__17clCSSceneAccolade",
 +    "__dt__9SceneBaseFv": "__dt__16clSceneInterfaceFv",
 +    "__ct__17clCSSceneGetTitleFv": "__ct__17clCSSceneAccoladeFv"
    },

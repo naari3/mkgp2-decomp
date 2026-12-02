@@ -41,7 +41,7 @@ struct C8TaPlease : C8FlowBase {
     C8TaPlease();
 };
 extern "C" {
-extern void *C8TaPlease_vtable_8049B1CC[];
+extern void *__vt__14clFlowTaPlease[];
 struct C8TaTables { char pad[0x3FC]; int labels[8][2][2]; int symbols[8][2]; int rounds[8][2]; };
 extern const C8TaTables clFlowTaPlease_Init_rodata_8039B470;
 extern InputState *g_pInputState;

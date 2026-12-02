@@ -31,7 +31,7 @@ diff in the batch HANDOFF appendix (docs/archive/drafts/CarObject_Init_98pct.han
 - Stack locals: 4-byte locals are laid out in REVERSE declaration order (last declared at the
   lowest offset); the 8-byte tm struct (declared last) sits above them. To get
   itRet@0x8/pos@0xc/val@0x10/tm@0x14, declare val, pos, itRet, tm.
-- Double same-slot vtable store with interleaved global store: source order
+- Double same-slot __vt__9clCGameKP store with interleaved global store: source order
   `m->vt = A; g_list = m; m->vt = B;` reproduces target store order (no DSE).
 - Prototype int/float interleave moves scheduler emission of arg loads: moving the int
   isPlayer arg after the floats in TornadoEffect_Ctor moved the lfs f2 emission ahead of the

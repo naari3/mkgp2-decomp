@@ -51,5 +51,5 @@ is in this file's header.
   the anchor matches and the diff goes 598 -> 236 (a register swap is left). But the
   merge also needs SetCourseParams (stuck at ~95%, see gave_up) and 3 small Matching
   TUs in between. Parked. Scratch copy: docs/wip/asm-a/RaceFlow_in_SetCourseParams.c
-- TaMode_Init: needs BATTLE plus the vtable (BATTLE+0x658) owned in one TU together
+- TaMode_Init: needs BATTLE plus the __vt__9clCGameKP (BATTLE+0x658) owned in one TU together
   with TaMode_FrameUpdate (99.48%, register allocation) and TaMode_Dtor. Parked.

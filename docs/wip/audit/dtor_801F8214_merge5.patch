@@ -75,7 +75,7 @@ index ca940641..f9cd4c1c 100644
  void GXSetTevAlphaIn(int,int,int,int,int); void GXSetTevAlphaOp(int,int,int,int,int,int);
  void GXClearVtxDesc(); void GXSetVtxDescv(const void *); void GXSetVtxAttrFmtv(int,const void *);
 -struct DrawNode801F {
--    void *vtable; void *description; unsigned char depth; unsigned char pad[3]; int mode;
+-    void *__vt__9clCGameKP; void *description; unsigned char depth; unsigned char pad[3]; int mode;
 -};
 -void *dtor_801F8214(void *self, short flag) {
 -    if (self != 0 && flag > 0) MemoryManager_TimedFree(self);

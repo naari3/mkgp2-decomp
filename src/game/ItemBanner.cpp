@@ -1,8 +1,8 @@
 /*
  * Result item banner @ 0x8024F618..0x802506F8.
  *
- * clRubDisp (vtable clRubDisp_vtable_804EF0A0) owns a clRubMark (vtable clRubMark_vtable_804EF0B8,
- * four sprites) and a clRubBack (vtable clRubBack_vtable_804EF0AC, one sprite).
+ * clRubDisp (__vt__9clCGameKP __vt__9clRubDisp) owns a clRubMark (__vt__9clCGameKP __vt__9clRubMark,
+ * four sprites) and a clRubBack (__vt__9clCGameKP __vt__9clRubBack, one sprite).
  */
 
 #include "game/FlowCountdown.h"

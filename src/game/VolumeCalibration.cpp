@@ -3,7 +3,7 @@
  * the min/max excursion of each, and on teardown publishes the calibration
  * to the JVS input layer and the backup shadow block.
  *
- * Built with RTTI: the clJobRunner / clCab type_info objects, the vtable
+ * Built with RTTI: the clJobRunner / clCab type_info objects, the __vt__9clCGameKP
  * and the TU's string pool (pedal names, "clJobRunner", overlay formats)
  * are all owned here. */
 

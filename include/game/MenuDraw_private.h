@@ -7,7 +7,7 @@ struct MenuChildView {
     virtual void Draw();
 };
 struct MenuOwnerView {
-    void *vtable;
+    void *__vt__9clCGameKP;
     unsigned char finished;
     unsigned char padding[3];
     MenuChildView *child;

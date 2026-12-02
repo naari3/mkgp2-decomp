@@ -8,7 +8,7 @@ extern const int ResultFx_rodata_803604D8[8] = { 5286, 5284, 5283, 5287, 5285, 5
 /*
  * clCSPartsChallenge : clCSPartsInerface, the cup trophy part of the result
  * screen (0x8013EC58..0x8014017C). Built with -RTTI on -inline deferred: the
- * unit emits the base list, vtable, names and records of the class.
+ * unit emits the base list, __vt__9clCGameKP, names and records of the class.
  */
 C_REGION_END
 #pragma cplusplus on

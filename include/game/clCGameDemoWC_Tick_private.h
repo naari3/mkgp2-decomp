@@ -9,7 +9,7 @@ struct DemoWCTickAux {
     virtual void Tick();
 };
 struct DemoWCTick {
-    void *vtable;
+    void *__vt__9clCGameKP;
     unsigned char first, pad5[3];
     float frame;
     DemoScene *scene;

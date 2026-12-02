@@ -54,7 +54,7 @@ extern volatile int lbl_806D12C0;
 extern int DebugOverlay_RaceConfig_data_804E53B0[3];
 extern char __RTTI__16clEzTopInterface[8], lbl_806D0054[8];
 extern PlayerData g_playerData;
-extern void *__vt__14clEzTopForText[], *MenuModeBase_vtable_804E549C[], *__vt__16clSceneInterface[], *__vt__7clEzTop[];
+extern void *__vt__14clEzTopForText[], *__vt__16clEzTopInterface[], *__vt__16clSceneInterface[], *__vt__7clEzTop[];
 extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();

@@ -5,7 +5,7 @@
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct ViewerScene ViewerScene;
 struct ViewerScene {
-    /* 0x000 */ void *vtable;
+    /* 0x000 */ void *__vt__9clCGameKP;
 };
 
 #endif /* GAME_TYPES_VIEWERSCENE_H */

@@ -1577,7 +1577,7 @@ struct NameBuf {
 };
 
 namespace nsMenuUtil {
-/* 0x94: fading resource label node (keyed in RankPanel, lbl_8048EF20). */
+/* 0x94: fading resource label node (keyed in RankPanel, __vt__Q210nsMenuUtil12clSpriteNode). */
 struct clSpriteNode : clMenuNode {
     short res;
     int layer;

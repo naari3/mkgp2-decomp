@@ -25,11 +25,11 @@ extern const float lbl_806DA6C4,lbl_806DA708;
 }
 class clTPLexp {
 public:
-    /* the destructor is declared first so that the vtable pointer is at 0 */
+    /* the destructor is declared first so that the __vt__9clCGameKP pointer is at 0 */
     virtual ~clTPLexp();
     PaletteView *palette;
     int refs;
-    int count; /* set before clTPLLoad's vtable pointer is stored, so it is the base's */
+    int count; /* set before clTPLLoad's __vt__9clCGameKP pointer is stored, so it is the base's */
     clTPLexp(const char *name) : palette(0), refs(1) {
         TEXLoadPalette_Retry(&palette, name);
         count = palette->count;

@@ -285,7 +285,7 @@ index be17be7..a7931a2 100644
 -    FlowKartSprite(int id, int flag, float x, float y);
 -};
 -struct FlowKartDisplay {
--    void *vtable;
+-    void *__vt__9clCGameKP;
 -    int state;
 -    unsigned char unknown08[0x6c];
 -    FlowKartSprite *first, *second, *third;

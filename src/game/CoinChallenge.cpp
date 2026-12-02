@@ -2,7 +2,7 @@
 /*
  * Coin challenge mini game (clCGameYI), .text 0x802143E4..0x802151C8.
  * One TU: Draw, Update, destructor, constructor; it owns the coin course
- * tables, the vtable and the RTTI of clCGameYI / clCGame / clJobRunner.
+ * tables, the __vt__9clCGameKP and the RTTI of clCGameYI / clCGame / clJobRunner.
  * Flags: GC/2.6, -inline deferred (functions below are in reverse address
  * order), -RTTI on, -rostr.
  * Open: the float literals 0x806DAE20..0x806DAE58 belong to this TU too, but
@@ -208,7 +208,7 @@ void CourseObjects_Activate();
 }
 
 /* Construction views: the kart and the scene are built in place by their
- * init functions, without a vtable store of their own. */
+ * init functions, without a __vt__9clCGameKP store of their own. */
 struct CICar {
     unsigned char opaque[0x118];
     CICar(const float* x,const float* z) {

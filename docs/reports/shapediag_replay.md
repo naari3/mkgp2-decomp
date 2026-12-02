@@ -267,7 +267,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | not reproducible | data-ownership | `CarObjectManager_RunKartKartCollisionSweep` | c7e7f098 | 219/219 | 0 | same |  |
 | not reproducible | data-ownership | `TaMode_Dtor` | 722589b | / |  | no_source | commit not in this clone |
 | not reproducible | data-ownership | `Update__19clCSSceneNextRaceGPFv` | 317cee33 | 76/76 | 0 | same |  |
-| not reproducible | deferred-vtable-key-function-order | `UpdBanana__17clEFacePolyEffectFv` | 2ce236c2 | 482/482 | 0 | same |  |
+| not reproducible | deferred-__vt__9clCGameKP-key-function-order | `UpdBanana__17clEFacePolyEffectFv` | 2ce236c2 | 482/482 | 0 | same |  |
 | not reproducible | extab-entry-size-diff | `DbgScene03_TplTest_UpdateCamera` | 7fdf07e0 | 624/624 | 0 | same |  |
 | not reproducible | float-literal-and-local-roles | `CarObject_Init` | c9a9d8dd | 495/495 | 0 | same |  |
 | not reproducible | float-literal-and-local-roles | `ItemEffect_Projectile` | ed5747a1 | 146/146 | 0 | same |  |

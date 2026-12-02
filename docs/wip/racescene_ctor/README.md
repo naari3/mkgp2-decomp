@@ -10,7 +10,7 @@
 - `#pragma use_lmw_stmw on` is required.
 
 **Left:**
-1. Prologue: target `lis r8, Scene_8014E0C4_data_8048F178@ha`, with the SceneBase vtable in r3. Ours gives lis r3 and the vtable in r7.
+1. Prologue: target `lis r8, Scene_8014E0C4_data_8048F178@ha`, with the SceneBase __vt__9clCGameKP in r3. Ours gives lis r3 and the __vt__9clCGameKP in r7.
 2. Kart loop: target schedules `lbz desc->enabled` between the two uv[i] float stores. Ours puts it after both.
 
 **Tried, no gain:** literal vs extern floats, uv store forms (ptr/struct/chained), `en` temp in several places, desc pointer types, two 9-10 min cperm runs.

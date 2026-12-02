@@ -92,7 +92,7 @@ index cedd084..26fa42e 100644
  
  struct CourseBase {
 +#ifdef CLFLOWCOURSE_REAL_VTABLE
-+    /* The merged course TU (clFlowCourse.cpp) emits the real vtable and RTTI;
++    /* The merged course TU (clFlowCourse.cpp) emits the real __vt__9clCGameKP and RTTI;
 +     * it renames CourseBase/CourseFlow to clFlowProcess/clFlowCourse. */
 +    CourseBase();
 +    virtual ~CourseBase();
@@ -130,7 +130,7 @@ index 5f6e567..0856e65 100644
 + * The TU owns .data 0x8049B1E0..0x8049B4A8 (row layouts, row animations,
 + * cup map ids, then the compiler's RTTI/vtable and jump tables), .rodata
 + * 0x8039B990..0x8039BF88 and the RTTI .sdata. clFlowCourse_Init addresses
-+ * the row table and the vtable off one pooled .data base.
++ * the row table and the __vt__9clCGameKP off one pooled .data base.
 + * Each former file keeps its own declarations in a namespace. */
 +#define CourseFlow clFlowCourse
 +#define CourseBase clFlowProcess
@@ -459,7 +459,7 @@ index 5f6e567..0856e65 100644
  /* 801D0C30..801D1800: indivisible reversed-extab group.
   * Native C++ draft; retain Object(NonMatching) until all four functions and
 @@ -15,17 +342,8 @@ struct CourseData {
-     int vtable[5];
+     int __vt__9clCGameKP[5];
  };
  extern "C" {
 -extern CourseData clFlowCourse_data_8049B1E0;
@@ -2221,7 +2221,7 @@ index 95d2beb..da7bb7c 100644
    "src/game/ItemSelectSetup.cpp": {
      "__ct__11TextManagerFv": "TexMgr_Init"
 @@ -11599,23 +11614,6 @@
-     "__vt__12GpColorPanel": "lbl_8049B1AC",
+     "__vt__12GpColorPanel": "__vt__Q210nsMenuUtil12clFilterNode",
      "__dt__15GpPayloadHolderFv": "dtor_801CDBB8"
    },
 -  "src/game/fn_801CE918.cpp": {

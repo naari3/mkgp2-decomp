@@ -18,7 +18,7 @@
 
 #include "game/types/DispFlags.h"
 
-/* Menu mode base (vtable MenuModeBase_vtable_804E549C, ctor __ct__16clEzTopInterfaceFv). */
+/* Menu mode base (__vt__9clCGameKP __vt__16clEzTopInterface, ctor __ct__16clEzTopInterfaceFv). */
 struct MenuModeBase : SceneBase {
     int f08;
     int f0C;
@@ -37,7 +37,7 @@ struct MenuModeBase : SceneBase {
     ~MenuModeBase() {}
 };
 
-/* Holds the scene list at +4 (vtable FlowSceneHost_vtable_804EC190). */
+/* Holds the scene list at +4 (__vt__9clCGameKP FlowSceneHost_vtable_804EC190). */
 struct FlowSceneHost {
     virtual ~FlowSceneHost();
     VHolder<FlowSceneList> list;

@@ -69,7 +69,7 @@ placeholder 名の関数も `pending` (旧 `excluded`)。名前 prefix が無い
 
 - 名前の由来が無いだけで、選定基準 (§2) は named unit と同じ
 - 元 TU 境界の手がかりが prefix に無いので、run が複数の元 TU を跨いでいる
-  可能性がある。Ghidra で caller/callee・vtable・struct を見て TU を切る判断は
+  可能性がある。Ghidra で caller/callee・__vt__9clCGameKP・struct を見て TU を切る判断は
   main / worker が行う
 - 意味が分かったら HANDOFF の `symbols_txt.rename[]` で named 化してよい
   (必須ではない)。rename すると次回以降その関数は prefix の unit に移り、
@@ -109,10 +109,10 @@ C++ class だった可能性が高い。C + idiom で寄せず、**最初から 
     `-Cpp_exceptions on` の C++ ctor でしか自然に出ない
   - virtual call の r12/r12 dispatch は `-lang=c++` の実 virtual でのみ再現
     (SeqMenuScene_HandleInput、Vtable_CallSlot2.cpp 先例)
-  - 各 unit の Dtor は「vtable demote → __dt__11clJobRunnerFv(self, 0) →
+  - 各 unit の Dtor は「__vt__9clCGameKP demote → __dt__11clJobRunnerFv(self, 0) →
     flag > 0 で MemoryManager_TimedFree」の CW deleting-dtor 定型 =
     共通基底 + 仮想 dtor の継承階層が存在した
-- 前提作業: 共通基底 (__dt__11clJobRunnerFv / vtable layout) を `include/game/` に
+- 前提作業: 共通基底 (__dt__11clJobRunnerFv / __vt__9clCGameKP layout) を `include/game/` に
   1 回だけ class としてモデル化し全 unit で共有する。各 sub が独自定義すると
   header conflict になるので main が管理
 - 注意: C++ 化で symbol が mangled 名になる場合は symbols.txt rename が要る

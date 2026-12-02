@@ -829,11 +829,11 @@ CW 1.3.2 はメモリ operand 同士の add では **RHS-side register** を des
 
 頻出シーン: 単純な global accumulator (`g_total += delta;`)、struct field 更新 (`obj->count += n;`)。target asm の `add rA, rA, rB` の rA が load-reg と一致しているなら、intermediate local pattern を試す。
 
-### 16.6 vtable indirect-call thunk は C++ virtual fn idiom 必須 (2026-05-18, batch_text_8002cdc8_vtable_callslot2)
+### 16.6 __vt__9clCGameKP indirect-call thunk は C++ virtual fn idiom 必須 (2026-05-18, batch_text_8002cdc8_vtable_callslot2)
 
 `Vtable_CallSlot2` (0x8002CDC8, size 0x2C, `(**(code**)(*self+8))();` 形式の thunk) を matching。
 
-target asm: `lwz r12, 0(r3); lwz r12, 0x8(r12); mtctr r12; bctrl;` (vtable ptr → +0x8 slot を一度 r12 経由で chain)。
+target asm: `lwz r12, 0(r3); lwz r12, 0x8(r12); mtctr r12; bctrl;` (__vt__9clCGameKP ptr → +0x8 slot を一度 r12 経由で chain)。
 
 | C source | CW 1.3.2 出力 | 結果 |
 |---|---|---|
@@ -841,15 +841,15 @@ target asm: `lwz r12, 0(r3); lwz r12, 0x8(r12); mtctr r12; bctrl;` (vtable ptr �
 | `void(**vtbl)(void) = (void(**)(void))*(int*)self; vtbl[2]();` (intermediate local) | 同上 (CW が local を optimize) | × |
 | C++ virtual fn (`struct VT { virtual void f0(); }; self->f0();`) | `lwz r12, 0(r3); lwz r12, 0x8(r12); ...` (r12-only chain) | ✓ byte-identical |
 
-**mkgp2 vtable layout** (Itanium-like): `+0x0` offset_to_top, `+0x4` __RTTI__12clGameSingle (metadata 2 slot), `+0x8` 最初の user virtual fn。よって `*self + 0x8` で呼ばれているのは class の **1 個目の virtual fn**。関数名の "Slot2" は byte offset 2 ではなく **0/4/8 の 3 slot 目** (= 1st user virtual fn) を指す。
+**mkgp2 __vt__9clCGameKP layout** (Itanium-like): `+0x0` offset_to_top, `+0x4` __RTTI__12clGameSingle (metadata 2 slot), `+0x8` 最初の user virtual fn。よって `*self + 0x8` で呼ばれているのは class の **1 個目の virtual fn**。関数名の "Slot2" は byte offset 2 ではなく **0/4/8 の 3 slot 目** (= 1st user virtual fn) を指す。
 
 **実装手順**:
 1. `.cpp` ファイルとして書く (拡張子だけで CW MWCC は C++ コンパイラに切替、`game` lib の C cflags でも OK)
-2. `struct ClassName { virtual void method(); };` で local class 定義 (vtable は TU 内自動生成)
+2. `struct ClassName { virtual void method(); };` で local class 定義 (__vt__9clCGameKP は TU 内自動生成)
 3. C symbol name 維持のため `extern "C"` で wrap
 4. extab/extabindex 自動 emit は CursorSound 系と同じ `#pragma exceptions on / reset` でも、または `.cpp` の C++ exceptions default ON でも自動
 
-実例: `src/game/Vtable_CallSlot2.cpp` (commit TBD)。同じ pattern で vtable +0xC / +0x10 を呼ぶ thunk が他にも存在する場合は同 idiom 適用可能 (Slot3/Slot4 等)。
+実例: `src/game/Vtable_CallSlot2.cpp` (commit TBD)。同じ pattern で __vt__9clCGameKP +0xC / +0x10 を呼ぶ thunk が他にも存在する場合は同 idiom 適用可能 (Slot3/Slot4 等)。
 
 ### 16.7 cmplwi (unsigned) vs cmpwi (signed): Ghidra `int` hint を上書きする (2026-05-18, batch_text_800302ec_scene3d_getcampos)
 
@@ -962,7 +962,7 @@ mkgp2 全体で **20+ auto_* groups** に同 lwz-first pattern が見られる (
 
 ### 16.12 SDA21 trap: 4-byte pointer extern を `[4]` で large-data に追いやる (2026-05-18, batch_text_801ec568_enemyrun_init)
 
-`EnemyRunType1_Init` / `EnemyRunType2_Init` で発見。.data 居住の vtable pointer を `extern void *lbl;` (4-byte single ptr) で宣言すると CW が SDA21 reloc 経路を選ぶが、symbol が `.data` にあって sdata threshold (8B) を超える可能性あり → linker error:
+`EnemyRunType1_Init` / `EnemyRunType2_Init` で発見。.data 居住の __vt__9clCGameKP pointer を `extern void *lbl;` (4-byte single ptr) で宣言すると CW が SDA21 reloc 経路を選ぶが、symbol が `.data` にあって sdata threshold (8B) を超える可能性あり → linker error:
 
 ```
 Small data relocation (109) requires that symbol be in a small data section but is in .data
@@ -977,7 +977,7 @@ Small data relocation (109) requires that symbol be in a small data section but 
 
 `FrameSelection.c` の `extern char lbl[]` と同 idiom。.data / .rodata 居住の symbol を C TU から参照する際は **必ず array form (`[]` または `[N]`)** で書く。
 
-頻出シーン: vtable pointer 参照 (C++ ctor で `*self = &vtable;`)、global pool table reference、constant table reference。`Small data relocation (109)` を見たら array form に切り替える。
+頻出シーン: __vt__9clCGameKP pointer 参照 (C++ ctor で `*self = &__vt__9clCGameKP;`)、global pool table reference、constant table reference。`Small data relocation (109)` を見たら array form に切り替える。
 
 ### 適用パターン (asm_fn 退避を即決すべきケース)
 
@@ -1865,10 +1865,10 @@ not more declaration permutations. Runtime/CI/Ghidra remain unverified.
 
 The72B destructor matches on the first genuine C++ approach, with automatic
 8B EH and12B index100%. An undefined preceding key virtual leaves the target
-vtable external; the empty virtual destructor naturally emits self preservation,
+__vt__9clCGameKP external; the empty virtual destructor naturally emits self preservation,
 vptr restoration, signed-short deleting flag and self return. No throw()
 specification is needed for this plain EH record. Scoped mangled bridges bind
-the existing vtable and deleting destructor, using the shared operator-delete
+the existing __vt__9clCGameKP and deleting destructor, using the shared operator-delete
 bridge. Main independently verified source linkage, all payloads100% and full
 DOL SHA1; gain1/72B. Runtime/CI/Ghidra remain unverified.
 
@@ -1876,7 +1876,7 @@ DOL SHA1; gain1/72B. Runtime/CI/Ghidra remain unverified.
 
 All three members match as genuine C/C++,308B, on the first source approach.
 An empty real constructor with undefined virtual key destructor keeps the
-external vtable; the table has49 floats but reset clears only48. Signed index
+external __vt__9clCGameKP; the table has49 floats but reset clears only48. Signed index
 guards normalize through an unsigned-byte diamond and divide only positives.
 The existing extab rule cannot clean an EH-free object. A TU-only normal-SJIS
 clone applies the existing symbol bridge without changing flags or instructions.
@@ -2279,7 +2279,7 @@ independent Render/Update/Init ranges and Object lines in conflict resolution;
 only the Init TU rename key was added. Genuine gain0; no fourth permutation.
 
 
-MiniGame intermediate base dtor 80122FD8 (120B) genuinely matches as real derived C++ destructor: MBOwner : MBRoot, body resets global context through fn802C8B48(0), fn801DE6E8(), SetCourseScene3D(0), then compiler emits real base dtor8002CDF4(this,0), signed-short deletion flag and implicit this return. Plain automatic EH8/index12 match, no throw() or manual EH. Important CW vtable ownership: undefined identity virtual must precede defined destructor; placing it after destructor emitted vtable and caused duplicate lbl8048E144. Unique TU-specific mangled bridges and extab_padding empty route suffice. Target/callee actual ASM audited because Ghidra unavailable.
+MiniGame intermediate base dtor 80122FD8 (120B) genuinely matches as real derived C++ destructor: MBOwner : MBRoot, body resets global context through fn802C8B48(0), fn801DE6E8(), SetCourseScene3D(0), then compiler emits real base dtor8002CDF4(this,0), signed-short deletion flag and implicit this return. Plain automatic EH8/index12 match, no throw() or manual EH. Important CW __vt__9clCGameKP ownership: undefined identity virtual must precede defined destructor; placing it after destructor emitted __vt__9clCGameKP and caused duplicate lbl8048E144. Unique TU-specific mangled bridges and extab_padding empty route suffice. Target/callee actual ASM audited because Ghidra unavailable.
 
 
 MiniGame_GetCourseData 80122EFC..80122FD8 precompile gate: actual target computes signed round>=4 via xor3/srawi1/and/subf/srwi31 then still checks normalized r30<0. Two192B external pointer tables have cup stride24/class stride8/round stride4. CoinChallengeRender's genuine assignment-shaped pointer-null accessor does not establish normalized signed-round negative-guard retention. Historical three source approaches peaked96.05454; absent new numeric accessor provenance, no fourth probe is justified. Zero source/SoT changes, unchanged original-object fallback and independent foreground full-DOL SHA1 exact. This is a bounded evidence stop, not proof of universal C/C++ impossibility. Future unlock must predict both normalization and retained negative guard with natural source semantics, not encode the instruction sequence or sweep declarations.

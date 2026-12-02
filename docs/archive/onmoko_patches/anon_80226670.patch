@@ -19,7 +19,7 @@ index b0a9276..f1c621c 100644
      int state;
      float time;
      FlowPanel *panel;
-+    virtual void _key(); /* undefined key stub: vtable __vt__19clCSSceneNextRaceGP is not owned */
++    virtual void _key(); /* undefined key stub: __vt__9clCGameKP __vt__19clCSSceneNextRaceGP is not owned */
      clCSSceneJoinMsg();
      ~clCSSceneJoinMsg();
      void Destroy();

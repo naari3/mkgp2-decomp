@@ -36,8 +36,8 @@ C_REGION_END
 /* scene camera object (self->scene) */
 struct RRScene {
     virtual void v08();
-    virtual unsigned char BeginDraw(); /* vtable +0x0C */
-    virtual void EndDraw();            /* vtable +0x10 */
+    virtual unsigned char BeginDraw(); /* __vt__9clCGameKP +0x0C */
+    virtual void EndDraw();            /* __vt__9clCGameKP +0x10 */
 };
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
@@ -100,7 +100,7 @@ typedef struct RRRival {
 } RRRival;
 
 typedef struct RivalRunState {
-    void *vtable;         /* 0x00 */
+    void *__vt__9clCGameKP;         /* 0x00 */
     unsigned char pad4[4];
     void *car;            /* 0x08 */
     void *lakitu;         /* 0x0C */

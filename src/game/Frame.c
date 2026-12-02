@@ -11,7 +11,7 @@
  * extabindex (0x8001F448..0x8001F478) ranges.
  *
  * Compiled with -lang=c++ (Vtable_CallSlot2 / SeqMenuScene precedent): the
- * pre/post-frame hook dispatch is a real virtual call (both vtable loads
+ * pre/post-frame hook dispatch is a real virtual call (both __vt__9clCGameKP loads
  * through r12), which the CW 1.3.2 C front end never emits.
  *
  * Built with -Cpp_exceptions on: every function gets its extab from the

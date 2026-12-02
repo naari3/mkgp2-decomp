@@ -37,7 +37,7 @@ extern char data_803F7690_data_806CEE48[];
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
-/* 0x14 zero bytes behind clDamage's vtable (CarBodyDamage.cpp). */
+/* 0x14 zero bytes behind clDamage's __vt__9clCGameKP (CarBodyDamage.cpp). */
 unsigned int lbl_803F776C[5] = {
     0, 0, 0, 0, 0
 };

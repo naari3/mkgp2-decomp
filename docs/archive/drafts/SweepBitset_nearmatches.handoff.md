@@ -54,7 +54,7 @@
       "status": "asm_fn",
       "src_path": "game/auto_ONKARTHIT_block.c",
       "objdiff_percent": 100.0,
-      "notes": "parked at 81% after 2 probes (both produced identical output): approach-B exceptions-off class. Structure fully decoded (throw length_error inline, 3 dead vtable stores DO survive plain C, cap math, CW auto-8x-unrolled word fill reproduced). Blockers: exception-object this/str webs (target r28/r27 + stmw r27) remat to sp-addi with exceptions off; param webs flip n=r31/pval=r30. 81% C in appendix C"
+      "notes": "parked at 81% after 2 probes (both produced identical output): approach-B exceptions-off class. Structure fully decoded (throw length_error inline, 3 dead __vt__9clCGameKP stores DO survive plain C, cap math, CW auto-8x-unrolled word fill reproduced). Blockers: exception-object this/str webs (target r28/r27 + stmw r27) remat to sp-addi with exceptions off; param webs flip n=r31/pval=r30. 81% C in appendix C"
     },
     {
       "addr": "0x80052494",
@@ -311,10 +311,10 @@ static inline void StlList_DtorInline(StlList *l) {
 #pragma exceptions off
 CarObjectManager *CarObjectManager_Dtor(CarObjectManager *self, short flag) { /* 0x80052158 */
     if (self) {
-        self->vtable = __vt__12clCollPlayer;
+        self->__vt__9clCGameKP = __vt__12clCollPlayer;
         StlList_DtorInline(&self->list);
         if (self) {
-            self->vtable = CarObjectManager_vtable_803F7690;
+            self->__vt__9clCGameKP = CarObjectManager_vtable_803F7690;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -338,11 +338,11 @@ void Bitset_Init(Bitset *self, unsigned long n, const unsigned char *pval) { /* 
         BitsetLengthErr e;
         BitsetLengthErr *ep = &e;
         char **sp = &ep->str;
-        e.vt = lbl_803F5710;
-        e.vt = lbl_803F5700;
+        e.vt = __vt__Q23std9exception;
+        e.vt = __vt__Q23std11logic_error;
         SharedPtr_Init(sp, FUN_8003b120(strlen((const char *)lbl_802EDA80) + 1));
         fn_802791BC(*sp, (const char *)lbl_802EDA80);
-        e.vt = lbl_803F56F0;
+        e.vt = __vt__Q23std12length_error;
         fn_80271EF4(lbl_802EDAA4, ep, ClStrPcb_Dtor);
     }
     if (n != 0) {

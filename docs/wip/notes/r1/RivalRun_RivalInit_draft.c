@@ -43,8 +43,8 @@ typedef struct RRRivalAI {
 /* scene camera object (self->scene) */
 struct RRScene {
     virtual void v08();
-    virtual unsigned char BeginDraw(); /* vtable +0x0C */
-    virtual void EndDraw();            /* vtable +0x10 */
+    virtual unsigned char BeginDraw(); /* __vt__9clCGameKP +0x0C */
+    virtual void EndDraw();            /* __vt__9clCGameKP +0x10 */
 };
 
 #pragma cplusplus reset
@@ -72,7 +72,7 @@ typedef struct RRRival {
 } RRRival;
 
 typedef struct RivalRunState {
-    void *vtable;         /* 0x00 */
+    void *__vt__9clCGameKP;         /* 0x00 */
     unsigned char pad4[4];
     void *car;            /* 0x08 */
     void *lakitu;         /* 0x0C */
@@ -1620,7 +1620,7 @@ static inline void RRDestroyRival(RRRival *rival)
 extern "C" void *RivalRun_Destroy(RivalRunState *self, short freeMemory)
 {
     if (self) {
-        self->vtable = __vt__9clCGameRB;
+        self->__vt__9clCGameKP = __vt__9clCGameRB;
         if (g_weatherSystem) {
             fn_8016C634((void *)g_weatherSystem, 1);
             g_weatherSystem = 0;

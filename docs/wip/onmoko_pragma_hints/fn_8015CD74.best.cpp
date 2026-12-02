@@ -976,7 +976,7 @@ extern void fn_8011FAFC(void *p, int n);
 extern void fn_801A0004(void *p);
 extern void fn_80160588(void *self, int n, bool confirm);
 extern void fn_80161720(CoinPopupDetail *self);
-extern char ResultPart_vtable_80490A58[];
+extern char __vt__Q215clCSSceneEnding15clTaskInterface[];
 extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
 
@@ -2038,7 +2038,7 @@ static inline void RSSub_DeletePrompt(ResultSub *s) {
     }
 }
 
-/* ResultSub::Update (vtable slot of resultscene_nm1_data_80490A90). NonMatching: only the
+/* ResultSub::Update (__vt__9clCGameKP slot of __vt__17clCSPartsGetTitle). NonMatching: only the
  * input pointer (r29) and the ItemMsgWnd singleton temp (r30) are swapped. */
 void result_screen_update(ResultSub *s) {
     PopupInputState *in = PopupInput_Get();

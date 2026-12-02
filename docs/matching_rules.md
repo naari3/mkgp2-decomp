@@ -25,7 +25,7 @@ UTC, where the full text is) and posts the same line on the agent board
 below say the same thing.
 
 - 2026-12-02 (n3) tools/text_order.json entries can usually be replaced by `-sym on` plus headers: under -sym on MWCC gives each source file its own .text section (the unit's file first, then headers in the order their first function is generated; within a section, generation order). Put the inline/template classes whose functions sit after the unit's own in the target into headers (one header per contiguous group). Compiler-generated functions (thunks, `__sinit`) go to the section of the last generated function. Removed this way: clFlowGpPlease, csSceneCoinMilage, CarBodyDamage, clEnemyThink, clEnemyHitPosture (the M8 claim that no source arrangement gives its order was wrong). Notes in docs/open_work.md and docs/notes/msl_cpp.md.
-- 2026-12-02 (n3) tools/extab_order.json entries: extab is generation order, .text is per-file sections under `-sym on`. `python3 tools/extab_runs.py SRC` says whether the target fits (runs of rising generation rank = files). A function generated at the wrong place for its .text goes in an included `src/game/X.inc` of its own (ordinary definition at the source position that gives its generation slot, or `inline` so it is generated right after the function that needs it); under `-inline deferred` an inline virtual named by the vtable is generated first. After moving definitions run `python3 tools/extab_renumber.py SRC --write` (stale `@N` renames hit float literals). Removed this way: NamCamFlow, clTimeupDisp, RankLog, anon_80216568_misc, RaceHud_80147470_tail, WarpZoneVector_Insert, anon_801FEBD8, EffectSpeedAction_SpeedScale_Dtor.
+- 2026-12-02 (n3) tools/extab_order.json entries: extab is generation order, .text is per-file sections under `-sym on`. `python3 tools/extab_runs.py SRC` says whether the target fits (runs of rising generation rank = files). A function generated at the wrong place for its .text goes in an included `src/game/X.inc` of its own (ordinary definition at the source position that gives its generation slot, or `inline` so it is generated right after the function that needs it); under `-inline deferred` an inline virtual named by the __vt__9clCGameKP is generated first. After moving definitions run `python3 tools/extab_renumber.py SRC --write` (stale `@N` renames hit float literals). Removed this way: NamCamFlow, clTimeupDisp, RankLog, anon_80216568_misc, RaceHud_80147470_tail, WarpZoneVector_Insert, anon_801FEBD8, EffectSpeedAction_SpeedScale_Dtor.
 - 2026-12-02 00:07Z (n3) naari3 approved: a TU may contain a reconstructed function that the original linker dead-stripped when it is the only way the compiler emits what the target keeps (weak class tables, records, names, weak functions in that order). The source must mark it clearly as assumed (a comment saying it is not in the target and why it is there); it is not a FAKEMATCH, but any text/data reorder it still needs is. First candidates: std::exception TU (game/STLContainer.cpp), clFloatCntSchedule (clMnHandle TU). Full text: docs/notes/rtti_classes.md.
 - 2026-12-02 12:55Z (n3) naari3 decided: the uncalled `dynamic_cast` type checks (`CheckType`/`CheckCoinType`, the shape the game uses as real code elsewhere) that only place RTTI names fall under the 00:07Z dead-stripped rule and are marked ASSUMED, not FAKEMATCH: BiribiriLand.c, RivalRun.c, RaceHud_80147470_tail.cpp, NokoNoko_801287F8.cpp (2), CGameCoin_8012BF5C.cpp (2). Invented print/diagnostic functions that only place strings stay fakematches.
 - 2026-12-02 (n3) `tools/reorder_data.py` takes an `"_align8": [names]` list per TU (FAKEMATCH, sibling of `_align4`): those objects get 8-byte alignment although their size is not a multiple of 8. First user: game/extlib.cpp (clSceneInterface).
@@ -87,11 +87,11 @@ below say the same thing.
 - 2026-11-10 15:49Z Follow-up to the 15:47Z line: four more byte tables inside normal units are typed the same way, and `tools/autodata_bytes.py` no longer takes all-float bytes for text.
 - 2026-11-10 15:47Z Data units: byte arrays that hold numbers are now typed (`tools/autodata_bytes.py`, docs/notes/autodata.md). When a unit needs a table it reads through casts, do not add it to a data unit as `unsigned char[]` bytes; write floats/ints. Objects unchanged.
 - 2026-11-10 15:47Z (n3 structure, third real class): `clLineManager : teSingleton<clLineManager>` is src/game/clLineManager.cpp (replaces CourseData_LoadPathTable.cpp, CourseData_Lookup.c, include/game/CoursePathTablePrivate.h and the autodata units rodata_80328B7C.c and data_80412158.c; the built-in path table is include/game/clLineManager_kp_castle_short_line.inc). main.dol OK, 7513/7612; hand-written vtables 349 -> 347. New rules in docs/notes/rtti_classes.md: deferred units have the constructor after the destructor in source; literal pool order follows generation order and can show a function the linker dropped; extab order via tools/extab_order.json; every converted class is checked with clang before landing (TransitionEffect.cpp now declares its specializations before the class for that reason); spell base-class tail padding as a member.
-- 2026-11-10 15:31Z (n3 structure, second real class): `clMenuInput : teSingleton<clMenuInput>` is src/game/clMenuInput.cpp (replaces SmallObj_Dtor_VtableA.c, ServiceMenu.c, PostRace_StartScoreEntryFlow.c, PostRace_StartScoreEntryFlow_WithCardSave.c and the first function of PcbIdToIpAndModify.c; the hand-written extab of OpenFullServiceMenu became `new ServiceMenu(-1)`). This unit is NOT deferred: weak base vtable, base list, vtable in that order at the end of .data is the sign. 4 minutes with the recipe in docs/notes/rtti_classes.md.
-- 2026-11-10 15:25Z (n3 structure, first real class from a hand-written vtable): `clScreenEffect : teSingleton<clScreenEffect>` in src/game/TransitionEffect.cpp now has compiler-emitted vtables and RTTI (TransitionEffect_Dtor.cpp merged into it; the unit is `-inline deferred,auto -RTTI on`, source in reverse address order). Recipe and the rules found (data order tells deferred mode; where out-of-line inline destructors land) in docs/notes/rtti_classes.md; `tools/autodata_carve.py SEC LO HI` takes a range out of a data-only unit. main.dol and the count unchanged.
-- 2026-11-10 15:20Z (n3 tool, no source change): `python3 tools/rtti_classes.py` reads the game's RTTI from main.dol: the real name and ancestors of every polymorphic class, per vtable, with the functions in its slots (416 vtables, 388 classes; table in docs/notes/rtti_classes.tsv, notes docs/notes/rtti_classes.md). Use it before naming a class or a vtable: `--class <name or vtable symbol>`. Correction to the 14:56Z line: 353 of 416 vtables are hand-written (not 255 of 300). port_readiness.py has two new rows for it.
-- 2026-11-10 14:56Z (naari3's decision for the PC port): the C++ object model is fixed in the SOURCE, not in the port's compiler output. Destination: one real class definition per class, with vtables and pointer-to-member constants generated by the compiler (today 255 of 300 vtables are hand-written arrays and 1,483 class names alias them). Steps, each byte-identical: fold per-unit alias classes into one header definition; real constructors and member functions; then let MWCC emit the table (section 6). New code: do not add hand-written vtable arrays or new per-unit copies of a polymorphic class. Full text: mkgp2-pc docs/port/cxx_abi_decision.md.
-- 2026-11-10 14:18Z docs/notes/byte_order.md now points at libs/melee/src/sysdolphin/baselib/*.h for the on-disc HSD structs; docs/notes/port_abi.md records MWCC's vtable pointer position (at the first virtual declaration).
+- 2026-11-10 15:31Z (n3 structure, second real class): `clMenuInput : teSingleton<clMenuInput>` is src/game/clMenuInput.cpp (replaces SmallObj_Dtor_VtableA.c, ServiceMenu.c, PostRace_StartScoreEntryFlow.c, PostRace_StartScoreEntryFlow_WithCardSave.c and the first function of PcbIdToIpAndModify.c; the hand-written extab of OpenFullServiceMenu became `new ServiceMenu(-1)`). This unit is NOT deferred: weak base __vt__9clCGameKP, base list, __vt__9clCGameKP in that order at the end of .data is the sign. 4 minutes with the recipe in docs/notes/rtti_classes.md.
+- 2026-11-10 15:25Z (n3 structure, first real class from a hand-written __vt__9clCGameKP): `clScreenEffect : teSingleton<clScreenEffect>` in src/game/TransitionEffect.cpp now has compiler-emitted vtables and RTTI (TransitionEffect_Dtor.cpp merged into it; the unit is `-inline deferred,auto -RTTI on`, source in reverse address order). Recipe and the rules found (data order tells deferred mode; where out-of-line inline destructors land) in docs/notes/rtti_classes.md; `tools/autodata_carve.py SEC LO HI` takes a range out of a data-only unit. main.dol and the count unchanged.
+- 2026-11-10 15:20Z (n3 tool, no source change): `python3 tools/rtti_classes.py` reads the game's RTTI from main.dol: the real name and ancestors of every polymorphic class, per __vt__9clCGameKP, with the functions in its slots (416 vtables, 388 classes; table in docs/notes/rtti_classes.tsv, notes docs/notes/rtti_classes.md). Use it before naming a class or a __vt__9clCGameKP: `--class <name or __vt__9clCGameKP symbol>`. Correction to the 14:56Z line: 353 of 416 vtables are hand-written (not 255 of 300). port_readiness.py has two new rows for it.
+- 2026-11-10 14:56Z (naari3's decision for the PC port): the C++ object model is fixed in the SOURCE, not in the port's compiler output. Destination: one real class definition per class, with vtables and pointer-to-member constants generated by the compiler (today 255 of 300 vtables are hand-written arrays and 1,483 class names alias them). Steps, each byte-identical: fold per-unit alias classes into one header definition; real constructors and member functions; then let MWCC emit the table (section 6). New code: do not add hand-written __vt__9clCGameKP arrays or new per-unit copies of a polymorphic class. Full text: mkgp2-pc docs/port/cxx_abi_decision.md.
+- 2026-11-10 14:18Z docs/notes/byte_order.md now points at libs/melee/src/sysdolphin/baselib/*.h for the on-disc HSD structs; docs/notes/port_abi.md records MWCC's __vt__9clCGameKP pointer position (at the first virtual declaration).
 - 2026-11-10 14:17Z Member function pointers go through `PMF_TYPE` / `PMF_CALL` / `PMF_OF` / `PMF_IS_SET` (include/game/types/pmf.h; plain C++ under MWCC, MWCC's 12-byte layout elsewhere). Do not write `Ret (Class::*name)(...)` or `(obj->*pmf)(...)` directly. docs/notes/port_abi.md.
 - 2026-11-10 14:12Z tools/port_abi/: clang-based census of calls whose argument classes disagree with the definition, and the generators for the `_ByValue` / `_Reordered` wrappers (docs/notes/port_abi.md).
 - 2026-11-10 14:11Z Prototypes that order int and float parameters differently from the definition (a PowerPC-only freedom, sometimes a matching lever) are wrapped for other compilers with a `Foo_Reordered` inline in the `#else` branch (docs/notes/port_abi.md). ~90 prototypes, objects unchanged.
@@ -471,7 +471,7 @@ without those flags ninja tries to download tools and fails.
   `rX + off`) means the original TU owned that data section and touched 3+
   objects in it. The fix is to give the TU its `.data`/`.rodata` range in
   `splits.txt` and define every object in order, not to fake it with pointer
-  arithmetic. If a vtable defined there loses its only C user, wrap it in
+  arithmetic. If a __vt__9clCGameKP defined there loses its only C user, wrap it in
   `#pragma force_active on/reset`.
 - **Over-split TUs.** If a near miss differs only in `addi rX, r31, OFF` where
   `OFF` reaches data belonging to a neighbouring split TU, the original was one
@@ -561,7 +561,7 @@ without those flags ninja tries to download tools and fails.
   llvm-objcopy, which moves it into the global part of `.symtab` but does NOT
   permute MWCC's per-symbol `.comment` records (8 bytes per symbol, flag 0x08 =
   force_active). The flags then sit on the wrong symbols, and a force_active
-  static table that nothing references by name (a vtable reached as
+  static table that nothing references by name (a __vt__9clCGameKP reached as
   `base + 0x54`) is dead-stripped together with every function only it points
   to: main.dol FAILs with .text/.data shorter, no link error. Fix: define such
   objects as real globals (drop `static`) and remove their `global:` entries.
@@ -578,25 +578,25 @@ without those flags ninja tries to download tools and fails.
   added inside a TU's own `tools/extab_user_renames.json` key. Do not edit
   other TUs' keys, even to "clean up" (one of our workers did; it was
   reverted).
-- **Ctor stores the vtable as `addi rX, anchor, OFF`** (vtable reached
-  through the .data section anchor, with base list + vtable sitting right
+- **Ctor stores the __vt__9clCGameKP as `addi rX, anchor, OFF`** (__vt__9clCGameKP reached
+  through the .data section anchor, with base list + __vt__9clCGameKP sitting right
   before the ctor's jumptable in .data): the TU was built with
   `-inline deferred` and `-RTTI on`. Source rule (mweppc
   `frontend/CParser.c` `CParser_GlobalCleanup`): the class action that
-  declares the vtable (`CClass_ClassAction`, queued when the key function is
+  declares the __vt__9clCGameKP (`CClass_ClassAction`, queued when the key function is
   defined) runs only at end of file, then the deferred functions are
-  generated. Only under deferred codegen is the vtable already declared
+  generated. Only under deferred codegen is the __vt__9clCGameKP already declared
   when the ctor is generated, so `GetDataPoolRoot` (`backend/BE_symbol.c`)
   gives it the anchor. Without deferral the ctor is generated during parsing
   and gets `lis/addi __vt__X`. Recipe: write the functions in REVERSE address
   order (deferred emits LIFO), real C++ class with the key virtual dtor
-  defined in the TU, base class's vtable external or its dtor inline, add
+  defined in the TU, base class's __vt__9clCGameKP external or its dtor inline, add
   `-inline deferred,auto` and `-RTTI on`, and put
   `#pragma readonly_strings on` at the end so the RTTI name strings go to
-  .rodata (behind the named strings) instead of in front of the vtable in
+  .rodata (behind the named strings) instead of in front of the __vt__9clCGameKP in
   .data. Worked examples: TaMode (`src/game/TaMode_FrameUpdate.cpp`),
   clCSOrgKartModel (`src/game/clCSOrgKartModel.cpp`: pure-virtual slots are
-  0 in the vtable; string literals in the deferred ctor land after the RTTI
+  0 in the __vt__9clCGameKP; string literals in the deferred ctor land after the RTTI
   names, file-scope named arrays before them; owns the RTTI .sdata).
 - **Where a weak inline copy lands is TU-boundary evidence.** A weak copy
   that is referenced by address only (an inline destructor named in an extab

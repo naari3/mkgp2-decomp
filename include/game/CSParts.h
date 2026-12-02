@@ -4,7 +4,7 @@
 
 /*
  * Result-screen model parts (clCSParts family). clCSPartsInerface is the
- * effect base whose vtable (__vt__17clCSPartsInerface) and dtor live in SpriteEffects.c;
+ * effect base whose __vt__9clCGameKP (__vt__17clCSPartsInerface) and dtor live in SpriteEffects.c;
  * clCSParts owns a chain of clCSModel instances and forwards its virtuals to
  * the head model. Built with RTTI on: every TU carries its own type-info
  * names in .rodata and records in .sdata.

@@ -16,7 +16,7 @@ struct DrawDesc801F {
     unsigned int colors[4];
 };
 struct DrawNode801F {
-    void *vtable;
+    void *__vt__9clCGameKP;
     DrawDesc801F *description;
     unsigned char depth;
     unsigned char pad[3];

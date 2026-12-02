@@ -58,7 +58,7 @@ public:
     unsigned char flag85;
 };
 
-/* resource label (vtable lbl_8048EF20) */
+/* resource label (__vt__9clCGameKP __vt__Q210nsMenuUtil12clSpriteNode) */
 class PanelIcon : public PanelItem {
 public:
     PanelIcon(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)
@@ -171,17 +171,17 @@ extern const float lbl_806D7B34;
 extern const float lbl_806D7B38;
 extern const float lbl_806D7B3C;
 extern const short RankPanel_80144430_rodata_80361D60[][2];
-extern void *lbl_8048EF20[];
-extern void *lbl_8048EF34[];
+extern void *__vt__Q210nsMenuUtil12clSpriteNode[];
+extern void *__vt__Q210nsMenuUtil10clMenuNode[];
 extern void ResCtrl_Init();
 void fn_8011FAFC(struct ResCtrl *ctrl, int layer);
 extern const float lbl_806D7B4C;
 extern void dtor_80082960();
 void *FUN_8003b120(unsigned long n);
 void SharedPtr_Init(void *sp, void *p);
-extern unsigned int lbl_803F5700[];
-extern unsigned int lbl_803F5710[];
-extern unsigned int lbl_8048EF68[];
+extern unsigned int __vt__Q23std11logic_error[];
+extern unsigned int __vt__Q23std9exception[];
+extern unsigned int __vt__Q23std12out_of_range[];
 extern void __dt__Q23std9exceptionFv();
 extern void dtor_80038E30(struct ExcString *s, int flag);
 void Draw__18clCSPartsTARankingFv(RankPanel *self);
@@ -901,9 +901,9 @@ clCSPartsResultRecord::clCSPartsResultRecord(int, int, int) : visible(0), f1c(lb
 extern "C" SpriteHolder *__dt__Q210nsMenuUtil12clSpriteNodeFv(SpriteHolder *self, short flag)
 {
     if (self) {
-        self->vt = lbl_8048EF20;
+        self->vt = __vt__Q210nsMenuUtil12clSpriteNode;
         if (self) {
-            self->vt = lbl_8048EF34;
+            self->vt = __vt__Q210nsMenuUtil10clMenuNode;
             Sprite_Destroy(self->sprite, 1);
         }
         if (flag > 0) MemoryManager_TimedFree(self);
@@ -918,7 +918,7 @@ extern "C" void fn_80145DAC(void) {}
 extern "C" SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag)
 {
     if (self) {
-        self->vt = lbl_8048EF34;
+        self->vt = __vt__Q210nsMenuUtil10clMenuNode;
         Sprite_Destroy(self->sprite, 1);
         if (flag > 0) MemoryManager_TimedFree(self);
     }
@@ -1056,11 +1056,11 @@ struct ExcObj { void **vt; ExcString str; };
 extern "C" ExcObj *__dt__Q23std12out_of_rangeFv(ExcObj *self, short flag)
 {
     if (self) {
-        self->vt = (void **)lbl_8048EF68;
+        self->vt = (void **)__vt__Q23std12out_of_range;
         if (self) {
-            self->vt = (void **)lbl_803F5700;
+            self->vt = (void **)__vt__Q23std11logic_error;
             if (&self->str) dtor_80038E30(&self->str, -1);
-            if (self) self->vt = (void **)lbl_803F5710;
+            if (self) self->vt = (void **)__vt__Q23std9exception;
         }
         if (flag > 0) MemoryManager_TimedFree(self);
     }

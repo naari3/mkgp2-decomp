@@ -84,7 +84,7 @@ extern const unsigned int JumpDistanceMode_rodata_803C3D80[3] = { 0, 0, 0 };
 
 
 extern char __vt__7clCGame[];
-extern char JumpDistanceMode_vtable_804ECC08[];
+extern char __vt__9clCGameDN[];
 extern int g_ccClass;
 extern int g_characterId;
 extern int g_kartStartSlot;

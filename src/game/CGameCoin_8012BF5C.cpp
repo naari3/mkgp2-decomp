@@ -1134,7 +1134,7 @@ struct CoinCourseParams {
     unsigned char loseShellOnHit; /* 0x10 */
 };
 
-/* same vtable as CoinInputPlayer, with the slot at 0x28 typed */
+/* same __vt__9clCGameKP as CoinInputPlayer, with the slot at 0x28 typed */
 struct CoinUpdatePad {
     virtual void v08();
     virtual void v0C();
@@ -1593,7 +1593,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(self->lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(self->env);
-    self->particles->Begin(); /* vtable slot 0xC: the particle manager's update */
+    self->particles->Begin(); /* __vt__9clCGameKP slot 0xC: the particle manager's update */
     fn_8016DA78(self->m70);
     fn_8016EC80(self->m74);
     fn_80182B50(self->update.spinA, 0.0f, 0.002f);
@@ -2134,9 +2134,9 @@ static inline void CreateInputState(void)
 {
     InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->vtable = lbl_803FDF28;
+        p->__vt__9clCGameKP = lbl_803FDF28;
         g_pInputState = p;
-        p->vtable = lbl_803FDF40;
+        p->__vt__9clCGameKP = lbl_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;

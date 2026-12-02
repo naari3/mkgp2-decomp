@@ -1,8 +1,8 @@
 /* clGameTimeAttack (time-attack mode scene): one TU, 0x800A2B90..0x800A4578.
  * Built with -inline deferred, so functions are written in reverse address
  * order (ctor, dtor, FrameUpdate). Deferred codegen runs the class action
- * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
- * the vtable through the .data section anchor (target: anchor+0x658).
+ * (__vt__9clCGameKP + RTTI base list) before the ctor is generated, so the ctor reaches
+ * the __vt__9clCGameKP through the .data section anchor (target: anchor+0x658).
  * Render is BtMode_RenderFrame (own TU). */
 /* Time-attack scene constructor; native C++ draft, retained NonMatching. */
 #include "game/TaModeInitPrivate.h"
@@ -244,7 +244,7 @@ struct HsdRefObj {
 };
 
 struct RaceScene {
-    void *vtable;
+    void *__vt__9clCGameKP;
     void *lakitu;          /* 0x04 */
     void *jyugemuFlag;     /* 0x08 */
     void *jyugemuReverse;  /* 0x0C */
@@ -263,7 +263,7 @@ struct RaceScene {
 
 extern "C" {
 extern char TaMode_FrameUpdate_rodata_80321980[];
-extern char GameModeBase_vtable_8040E76C[];
+extern char __vt__11clGameWorld[];
 extern void *g_weatherSystem;
 extern CarObject *g_carObjects[];
 extern void *g_itemSelects[];

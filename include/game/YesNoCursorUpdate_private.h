@@ -15,7 +15,7 @@ int fn_8020A788(FlowFader *fader);
 
 #include "game/types/YesNoSpark.h"
 
-/* TU-local declaration view: the undefined key keeps the existing vtable external. */
+/* TU-local declaration view: the undefined key keeps the existing __vt__9clCGameKP external. */
 struct YesNoCursor : FlowTask {
     VHolder<FlowSceneList> list;
     VHolder<FlowFaderI> timer;

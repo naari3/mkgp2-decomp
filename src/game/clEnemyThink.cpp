@@ -1,7 +1,7 @@
 /* clEnemyThink: the controller of one computer kart (0x801E5A84..0x801E8CB8).
  *
  * One TU (GC/2.6, -inline deferred, -sym on). It used to be 37 units cut out of it
- * function by function. The compiler now emits the class's vtable (with the
+ * function by function. The compiler now emits the class's __vt__9clCGameKP (with the
  * clHitReaction part, the `this -= 12` thunks at the end of the TU, and the
  * overriders appended to the primary table, which KartController_Update calls
  * through), the RTTI records and class names, and the weak AIOwn<T>

@@ -1,4 +1,4 @@
-# Weak vtable duplicates under our mwld (lane 1, 2026-12-02)
+# Weak __vt__9clCGameKP duplicates under our mwld (lane 1, 2026-12-02)
 
 Two TUs each emit a weak `__vt__2CI`: `a.cpp` a 3-word table (inline dtor
 only), `b.cpp` a 13-word one (ten pure virtuals + inline dtor). Compile with

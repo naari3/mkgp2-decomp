@@ -1,7 +1,7 @@
 /* __ct__9clPCFruitFv: S22Single ctor (ObjView S22 variant with one model + joint).
- * Written in C with explicit vtable stores (base __vt__16clMapEffectParts, then derived
+ * Written in C with explicit __vt__9clCGameKP stores (base __vt__16clMapEffectParts, then derived
  * __vt__9clPCFruit): the C++ ctor form computes the string-pool base after both
- * vtable stores instead of between them. The extab (DELETEPOINTER for the
+ * __vt__9clCGameKP stores instead of between them. The extab (DELETEPOINTER for the
  * new'd clNormal3D, DESTROYBASE __dt__16clMapEffectPartsFv) is emitted by hand. */
 extern void *__vt__16clMapEffectParts[];
 extern void *__vt__9clPCFruit[];

@@ -1,10 +1,10 @@
 #include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
 /* clFlowRound: the round (race 1-4) select flow of a cup.
- * A real polymorphic class with RTTI: the ctor stores the vtable between the
+ * A real polymorphic class with RTTI: the ctor stores the __vt__9clCGameKP between the
  * clFlowProcess base ctor and the ResCtrl member ctors, and -inline deferred
- * makes CW pool the compiler-generated vtable with the TU's .data.
- * Draw and Update stay C/asm functions that the vtable reaches by rename.
+ * makes CW pool the compiler-generated __vt__9clCGameKP with the TU's .data.
+ * Draw and Update stay C/asm functions that the __vt__9clCGameKP reaches by rename.
  */
 
 #include "game/types/size_t.h"
@@ -554,7 +554,7 @@ void clFlowRound_Draw(RoundView *self) {
 
 
 }
-/* clFlowRound_Update (0x801C9EAC). The vtable reaches it by rename; it works on
+/* clFlowRound_Update (0x801C9EAC). The __vt__9clCGameKP reaches it by rename; it works on
  * its own field view of the object. */
 namespace upd {
 

@@ -1,7 +1,7 @@
 /*
  * 0x8014219C..0x8014388C: podium pose effect. A camera fly-in over a stage
  * model with up to six posed character models (PoseChar). Vtable
- * WinPose_vtable_8048EDE4, base FxBase (__vt__17clCSPartsInerface, see SpriteEffects.c). Two shared
+ * __vt__17clCSPartsPlatform, base FxBase (__vt__17clCSPartsInerface, see SpriteEffects.c). Two shared
  * prop models (s_propA/s_propB) are reference-counted across PoseChars and
  * have their matrices copied from character joints each frame.
  */

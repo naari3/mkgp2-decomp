@@ -15,7 +15,7 @@ struct ISESlotOwner {
 };
 
 struct BtScene {
-    void *vtable;
+    void *__vt__9clCGameKP;
     void *object;          /* 0x04 */
     void *jyugemuFlag;     /* 0x08 */
     void *jyugemuReverse;  /* 0x0C */

@@ -16,11 +16,11 @@ extern char lbl_806CFE88[];
 
 void *lbl_8049B550[30] = {
     (void *)&lbl_806CFE88, 0, 0,    /* clStringNode base list */
-    0, 0, 0, 0, 0,                  /* clStringNode vtable, zero-filled */
+    0, 0, 0, 0, 0,                  /* clStringNode __vt__9clCGameKP, zero-filled */
     (void *)&lbl_806CFE88, 0, 0,    /* clSpriteNode base list */
-    0, 0, 0, 0, 0,                  /* clSpriteNode vtable, zero-filled */
+    0, 0, 0, 0, 0,                  /* clSpriteNode __vt__9clCGameKP, zero-filled */
     (void *)&lbl_806CFE88, 0, 0,    /* clFilterNode base list */
-    0, 0, 0, 0, 0,                  /* clFilterNode vtable, zero-filled */
+    0, 0, 0, 0, 0,                  /* clFilterNode __vt__9clCGameKP, zero-filled */
     0, 0, 0, 0, 0, 0
 };
 

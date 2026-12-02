@@ -7,7 +7,7 @@
  * inlining emits the functions in reverse source order, so they are written
  * here from the last address to the first. The base dtor (dtor_800897B8) is
  * the inline template dtor from game/types/clNodeManager.h: generated right
- * after the ctor that first uses the base vtable, placed in the header's
+ * after the ctor that first uses the base __vt__9clCGameKP, placed in the header's
  * own .text after every function of this file.
  */
 

@@ -9,7 +9,7 @@
  * Sound_8016730C.cpp and the autodata they read), compiled with
  * -inline deferred: the scene's members are in reverse address order. The
  * page classes are written entirely inside their class bodies, so they have
- * no key function: each page's vtable is emitted when the scene constructor
+ * no key function: each page's __vt__9clCGameKP is emitted when the scene constructor
  * first takes its address, and its inline members right after it, which
  * gives the original's name/vtable/code interleaving one page at a time
  * (docs/notes/rtti_classes.md, "the test-mode scene").

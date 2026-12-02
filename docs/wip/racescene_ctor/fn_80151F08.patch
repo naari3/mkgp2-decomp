@@ -87,11 +87,11 @@ index 8777e0e..db771ce 100644
 -    stfd f31, 0x30(r1)
 -    psq_st f31, 0x38(r1), 0, 0
 -    stmw r25, 0x14(r1)
--    lis r7, lbl_8048FF80@ha
+-    lis r7, __vt__Q216clCSSceneAttract15clTaskInterface@ha
 -    lis r6, __vt__15clCSPartsSales2@ha
 -    mr r26, r3
 -    lis r8, Scene_8014E0C4_data_8048F178@ha
--    addi r3, r7, lbl_8048FF80@l
+-    addi r3, r7, __vt__Q216clCSSceneAttract15clTaskInterface@l
 -    addi r0, r6, __vt__15clCSPartsSales2@l
 -    stw r3, 0x0(r26)
 -    mr r27, r4

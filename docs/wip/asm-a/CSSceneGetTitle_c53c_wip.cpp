@@ -188,7 +188,7 @@ void fn_801FE27C(int n);
 void MemoryManager_TimedFree(void *p);
 void fn_801676AC(void *p, int flag);
 extern unsigned int __vt__17clCSPartsInerface[];
-extern unsigned int LapHud_vtable_8048EFD4[];
+extern unsigned int __vt__17clCSPartsYNWindow[];
 extern void Alloc();
 extern void __ct__20clCSPartsWindowArrowFv();
 extern void fn_80167730();
@@ -262,7 +262,7 @@ void fn_80140810(void *p, int flag);
 extern void fn_801F8E54();
 extern unsigned int __vt__16clYTaskInterface[];
 extern unsigned int __vt__16clCTaskInterface[];
-extern unsigned int RecordHud_vtable_8048F020[];
+extern unsigned int __vt__19clCSResultChallenge[];
 int Clamp_Int(int v, int lo, int hi);
 int GetCoinCount(void);
 void fn_8013D634(void *m, float x, float y, float z);
@@ -342,7 +342,7 @@ extern unsigned int lbl_806D7D48;
 extern const float lbl_806D7D4C;
 extern const float lbl_806D7D50;
 extern const float RaceHud_80147470_rodata_80362858[6];
-extern unsigned int CountHud_vtable_8048F058[];
+extern unsigned int __vt__12clCSResultGP[];
 extern void __ct__13clCSPartsGoalFPvi();
 extern void __ct__19clCSPartsResultRankFv();
 struct KartVariant *GetKartSlotKartVariant(int slot);
@@ -407,7 +407,7 @@ extern unsigned int __vt__20clCSPartsAppearGhost[];
 void __dt__18clCSPartsMsgWindowFv(void *self, int flag);
 void StrPcb_ClearStatusBits(void *p, int bits);
 void fn_8023CFE0(void *p, int flag);
-extern unsigned int StrHud_vtable_8048F090[];
+extern unsigned int __vt__12clCSResultTA[];
 int TaRecord_GetLastInsertedRank(void);
 extern void __ct__20clCSPartsResultStageFv();
 extern void __ct__22clCSPartsResultTimeNumFi();
@@ -522,7 +522,7 @@ extern void fn_80121210();
 extern void fn_8013DB9C();
 extern void fn_80169C44();
 extern unsigned int __vt__16clSceneInterface[];
-extern unsigned int CSSceneGetTitle_vtable_8048F118[];
+extern unsigned int __vt__17clCSSceneAccolade[];
 void CalcEarnedCoins(void);
 void InitRumbleController(int a);
 void *ItemRes_LookupByKey_Thunk(int key);
@@ -1666,7 +1666,7 @@ extern "C" void DrawItem__17clCSSceneAccoladeFf(ResultPanel *self, float alpha) 
 #pragma use_lmw_stmw on
 extern "C" ResultPanel *__dt__17clCSSceneAccoladeFv(ResultPanel *self, short flag) {
     if (self != 0) {
-        self->vt = CSSceneGetTitle_vtable_8048F118;
+        self->vt = __vt__17clCSSceneAccolade;
         fn_8013DB9C();
         if (self->f64 != 0) {
             Sprite_Destroy(self->f64, 1);

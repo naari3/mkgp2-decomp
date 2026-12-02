@@ -11,7 +11,7 @@
  * definitions are in reverse address order. It owns .rodata
  * 0x8037D220..0x8037D884, .data 0x80495F48..0x80495F98, .sdata
  * 0x806CFCB0..0x806CFCC0 and .sdata2 0x806D9550..0x806D9560; the compiler
- * emits the class names, RTTI, base list and vtable.
+ * emits the class names, RTTI, base list and __vt__9clCGameKP.
  */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"

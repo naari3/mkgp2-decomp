@@ -434,7 +434,7 @@ static inline float (*JObjGetMtxPtr(JObj *jobj))[4] {
 
 #include "game/types/clMapEffectParts.h"
 
-// Named namespace gives vtable references external linkage across the TU split.
+// Named namespace gives __vt__9clCGameKP references external linkage across the TU split.
 namespace MapEffectPrivate {
 
 struct clReverbCtrl : clMapEffectParts {

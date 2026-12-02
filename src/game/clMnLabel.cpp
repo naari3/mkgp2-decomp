@@ -37,7 +37,7 @@ extern int g_ccClass;
 void fn_80120A08(int id);
 }
 
-/* Character-class selector (vtable ClassSelTask_vtable_804EC358). */
+/* Character-class selector (__vt__9clCGameKP __vt__9clMnLabel). */
 struct clMnLabel : clMnTaskInterface {
     VHolder<FlowSceneList> list;
     int cur;

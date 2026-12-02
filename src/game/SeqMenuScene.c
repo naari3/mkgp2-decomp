@@ -21,7 +21,7 @@ struct clMenu : clJobRunner {
 
 void operator delete(void *) throw();
 
-/* Input player object: virtual button-state query at vtable +0x20. */
+/* Input player object: virtual button-state query at __vt__9clCGameKP +0x20. */
 struct InputObject {
     virtual unsigned char vf08();
     virtual unsigned char vf0c();

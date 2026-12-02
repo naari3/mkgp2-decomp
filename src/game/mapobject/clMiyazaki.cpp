@@ -1,7 +1,7 @@
 /* Original console TU: 0x8017CE1C..0x8017FF10.
  * Deferred generation uses reverse source order. The namespaces retain the
  * existing external type views; per-TU ABI bridges keep the public symbols.
- * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
+ * clMiyazaki owns its compiler-emitted __vt__9clCGameKP, base list and RTTI records.
  */
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
@@ -91,7 +91,7 @@ clMiyazaki::clMiyazaki(const char *s) {
 
 namespace view11 {
 extern "C++" {
-extern char MiyazakiMode_vtable_80491880[];
+extern char __vt__10clMiyazaki[];
 void fn_801DAE54(void);
 void fn_8018137C(void);
 void fn_8018013C(void);

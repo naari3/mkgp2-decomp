@@ -2,7 +2,7 @@
 #define GAME_TITLENAMEHUD_H
 
 /*
- * Player title name HUD part @ 0x802529C8..0x80253294 (vtable __vt__12clTitleDisp2).
+ * Player title name HUD part @ 0x802529C8..0x80253294 (__vt__9clCGameKP __vt__12clTitleDisp2).
  *
  * Shows a badge (resource 0xBC7, or 0xBC7 + display buffer in mode 2)
  * followed by one glyph sprite per character of the player's title name.

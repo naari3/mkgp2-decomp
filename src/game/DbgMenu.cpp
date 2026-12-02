@@ -228,20 +228,20 @@ extern int DbgMenu_HandleInput_data_806CF330;
 extern int TestMenuScrollList_Update_data_806CF32C;
 extern char lbl_806D5870[4];
 extern char lbl_806D5874[4];
-extern void *SpriteViewerScene_vtable_8041C99C[];
-extern void *MenuSceneBase_vtable_8041C9D4[];
+extern void *__vt__8clHidaka[];
+extern void *__vt__13clHidaka_base[];
 extern void *clHidaka_test13_vtable_8041C9F4[];
-extern void *ItemTestScene_vtable_8041CA14[];
-extern void *PrizeTestScene_vtable_8041CA34[];
+extern void *__vt__15clHidaka_test12[];
+extern void *__vt__15clHidaka_test11[];
 extern void *__vt__15clHidaka_test10[];
-extern void *TitleTestScene_vtable_8041CA74[];
+extern void *__vt__15clHidaka_test09[];
 extern void *__vt__15clHidaka_test08[];
-extern void *AtrTestScene_vtable_8041CAB4[];
-extern void *ScreenEffScene_vtable_8041CAD4[];
-extern void *PaletteTestScene_vtable_8041CAF4[];
-extern void *AnmTestScene_vtable_8041CB34[];
-extern void *TplTestScene_vtable_8041CB54[];
-extern void *MapViewerScene_vtable_8041CB74[];
+extern void *__vt__15clHidaka_test07[];
+extern void *__vt__15clHidaka_test06[];
+extern void *__vt__15clHidaka_test05[];
+extern void *__vt__15clHidaka_test03[];
+extern void *__vt__15clHidaka_test02[];
+extern void *__vt__15clHidaka_test01[];
 extern int DbgMenu_bss_806D14C4;
 extern int DbgMenu_bss_806D14C0;
 extern int DbgMenu_data_8041C7E0[16];
@@ -335,7 +335,7 @@ extern void DbgScene_PreloadResourceTree(ResNode *tree);
 extern unsigned char DbgMenu_data_8041C8A0[];
 extern Particle DbgScene_bss_80618C68[500];
 extern char DbgMenu_bss_80638068[500];
-extern void *ParticleTestScene_vtable_8041CB14[];
+extern void *__vt__15clHidaka_test04[];
 extern char lbl_806D58CC[8];
 extern const float lbl_806D58AC;
 extern const float lbl_806D58B0;
@@ -518,7 +518,7 @@ extern void AnimState_New(void *anim, void *src);
 
 static inline void SceneBase_Init(void *p)
 {
-    ((SceneHdr *)p)->vt = MenuSceneBase_vtable_8041C9D4;
+    ((SceneHdr *)p)->vt = __vt__13clHidaka_base;
 }
 
 #define Pad0() InputMgr_GetPlayer(GetInputManager(), 0)

@@ -7,7 +7,7 @@ struct HSD_JObj;
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct MarkerChain MarkerChain;
 struct MarkerChain {
-    /* 0x000 */ void *vtable;
+    /* 0x000 */ void *__vt__9clCGameKP;
     /* 0x004 */ void *model;
     /* 0x008 */ struct HSD_JObj *chain;
 };

@@ -7,7 +7,7 @@
 
 #include "game/FlowScene.h"
 
-/* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
+/* Scene object with a done flag (base __vt__9clCGameKP __vt__16clSceneInterface). */
 #include "game/types/SceneBase.h"
 
 struct FlowMgrInfo {

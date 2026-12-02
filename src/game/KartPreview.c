@@ -8,7 +8,7 @@ C_REGION_BEGIN
  * The model setters and the render function start with
  * `if (kart == 0 || driver == 0) return;`, which is what produces the
  * `beq end; ...; bne body; b end` branch-over-branch on the second test.
- * clCSKartModel owns its compiler-emitted vtable and RTTI. Deferred
+ * clCSKartModel owns its compiler-emitted __vt__9clCGameKP and RTTI. Deferred
  * generation requires the out-of-line definitions in reverse address order.
  * The base Draw method and strong destructor remain in PreviewModel.c.
  */

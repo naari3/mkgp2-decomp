@@ -3,7 +3,7 @@
  * cabinet slot (was TeamIconRow). Update reads each slot's state from the
  * PCB sync table and switches the icon's sprite keys.
  *
- * One unit with its class data: base list and vtable in .data, the RTTI
+ * One unit with its class data: base list and __vt__9clCGameKP in .data, the RTTI
  * names in .rodata after lbl_803C53C0, the typeinfos in .sdata. The base
  * clCSPartsInerface is keyed in clCSPartsPedal.cpp.
  */

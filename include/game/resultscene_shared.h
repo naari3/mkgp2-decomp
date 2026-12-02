@@ -549,7 +549,7 @@ extern void fn_8011FAFC(void *p, int n);
 extern void fn_801A0004(void *p);
 extern void ChoicePanel_Update(void *self, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(CoinPopupDetail *self);
-extern char ResultPart_vtable_80490A58[];
+extern char __vt__Q215clCSSceneEnding15clTaskInterface[];
 extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
 

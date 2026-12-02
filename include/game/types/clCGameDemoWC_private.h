@@ -9,7 +9,7 @@
  * a fade in / fade out.
  *
  *   DemoRoot (ctor GameMode_BaseInit, dtor __dt__11clJobRunnerFv)
- *     DemoBase (vtable __vt__11clCGameDemo, inline)
+ *     DemoBase (__vt__9clCGameKP __vt__11clCGameDemo, inline)
  */
 
 void *operator new(size_t size);
@@ -80,7 +80,7 @@ struct clCamera {
     clCamera(const char *path);
 };
 
-/* Course scene with a camera animation (vtable __vt__9clACamera). */
+/* Course scene with a camera animation (__vt__9clCGameKP __vt__9clACamera). */
 struct clACamera : clCamera {
     float speed;
     float frame;

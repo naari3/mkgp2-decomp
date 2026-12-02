@@ -357,9 +357,9 @@ extern unsigned int ClStrPcb_Dtor[];
 extern unsigned int jumptable_803F7640[];
 extern unsigned int jumptable_803F7668[];
 
-extern unsigned int lbl_803F56F0[];
-extern unsigned int lbl_803F5700[];
-extern unsigned int lbl_803F5710[];
+extern unsigned int __vt__Q23std12length_error[];
+extern unsigned int __vt__Q23std11logic_error[];
+extern unsigned int __vt__Q23std9exception[];
 /* the unit's first .data object (0x803F75D0) */
 short CarObject_HandleItemEffect_data_803F75D0[14] = {
     0x24, 0x26, 0x25, 0x0C, 0x14, 0x0D, 0x11, 0x18, 0x13, 0x27, 0x0F, 0x8B, 0x91, 0
@@ -795,7 +795,7 @@ typedef struct ItemRemapEntry {
     int values[3];                     /* 0xc */
 } ItemRemapEntry;
 
-/* vtable slot 13 (offset 0x34) dispatch fn used by ItemEffect_SelectAndDispatch */
+/* __vt__9clCGameKP slot 13 (offset 0x34) dispatch fn used by ItemEffect_SelectAndDispatch */
 typedef int (*EffectDispatchFn)(void *obj, void *args, int mode);
 
 /* 58-entry x 0x64 item effect descriptor table (.rodata ItemEffect_GenericHandler_rodata_802EBF0C) */
@@ -901,7 +901,7 @@ typedef struct BitsetLengthErr {
 } BitsetLengthErr;
 
 typedef struct CarObjectManager {
-    void *vtable;           /* 0x0 */
+    void *__vt__9clCGameKP;           /* 0x0 */
     StlList list;           /* 0x4: count=carObject count, head/tail node ring */
     int frame;              /* 0x10: sweep cadence counter, signed cmp vs g_carObjectCount */
 } CarObjectManager;
@@ -1569,7 +1569,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 C_REGION_END
 #pragma cplusplus on
 struct OnHitDispatcherCpp {
-    virtual void onHitEvent(OnHitEvent *ev, int param);     /* vtable +0x8 */
+    virtual void onHitEvent(OnHitEvent *ev, int param);     /* __vt__9clCGameKP +0x8 */
 };
 struct OnHitSelfCpp {
     virtual void v08();
@@ -1583,7 +1583,7 @@ struct OnHitSelfCpp {
     virtual void v28();
     virtual void v2c();
     virtual void v30();
-    virtual void applyEffect(OnHitEvent *ev, int param);    /* vtable +0x34 */
+    virtual void applyEffect(OnHitEvent *ev, int param);    /* __vt__9clCGameKP +0x34 */
 };
 static inline void OnHit_Sub3(float *o, float x, float y, float z, const float *q) { o[0] = x - q[12]; o[1] = y - q[13]; o[2] = z - q[14]; }
 static inline unsigned char OnHit_Test(OnHitBusView *bus, unsigned long long mask) {
@@ -2072,7 +2072,7 @@ public:
     clCarObject(int slot, int character, int a18, int a1c, unsigned char isPlayer, int pathId,
                 int camArg, unsigned char flag21, float x, float y, float z);
     /* ApplyIncomingItem is the key function (first declared, defined here
-     * as a member, so the vtable, the RTTI and the `this -= 12` thunks are
+     * as a member, so the __vt__9clCGameKP, the RTTI and the `this -= 12` thunks are
      * generated in this unit). The declaration order also gives the order of
      * the overriders appended to the primary table. PlayHitSE is a member
      * too; the others are the C view functions below, renamed in
@@ -4984,7 +4984,7 @@ int ItemEffect_SelectAndDispatch_Wrap(ItemEffectTable *self, int itemId, void *i
 /* Matched (GC/2.6, compiler-emitted extab): the remap scan is an inline
  * returning the pick (keeps the sel<0 branch pair), the ignore-list scan is
  * `while (p--, n-- > 0)` over a 1-entry table, and the owner message send
- * is a real virtual call (slot 0x34) so the vtable temp is r12/r12. */
+ * is a real virtual call (slot 0x34) so the __vt__9clCGameKP temp is r12/r12. */
 C_REGION_END
 #pragma cplusplus on
 struct ItemMsgTarget {
@@ -6166,7 +6166,7 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
 #pragma cplusplus off
 
 #pragma cplusplus on
-/* The vtable, the base list and the RTTI of clCollPlayer and the weak
+/* The __vt__9clCGameKP, the base list and the RTTI of clCollPlayer and the weak
  * teSingleton<clCollPlayer> table and destructor are generated here. */
 clCollPlayer::~clCollPlayer() {} /* 0x80052158 CarObjectManager_Dtor */
 #pragma cplusplus off

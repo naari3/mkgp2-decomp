@@ -6,7 +6,7 @@
  * NonMatching only because of layout: every function is 100%, but the
  * target has virtual dtors with RTTI (vtables __vt__21clNormal3DNodeManager/cLNormal3DWrap_data_803FE470,
  * type names in .rodata 0x80312810) and emits the base dtor
- * (dtor_800897B8) after ModelHandle_SetInstance. Here the vtable pointers
+ * (dtor_800897B8) after ModelHandle_SetInstance. Here the __vt__9clCGameKP pointers
  * are stored by hand, and CW places the weak base dtor right after the
  * ctor; with real virtuals CW puts the RTTI names in .data instead.
  */

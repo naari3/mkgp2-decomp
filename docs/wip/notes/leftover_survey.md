@@ -75,7 +75,7 @@ PPCArch 23、OSCache 10、OSContext 10、TRK targimpl 7、HSD mtx 6、OS 5、mtx
 
 ### C. データの所有・プール（文字列・.rodata・.bss）
 関数が `lis/addi` で TU の先頭ラベルを基底にしてオフセットで参照する形は、その TU が該当 .rodata/.data/.bss を「定義」していないと再現しない。分割済み TU の境界と元のファイル境界がずれていると直せない。
-- 例: Sci2Card_Tick / AllocAndOpenSci2（3 TU を 1 つに統合しないと無理）、FinalLapBanner_Init、Card_VerifyChecksum、PcbIdToIpAndModify、ClSound_PlayBgmStream、__ct__9clPCFruitFv / __ct__8clDKRainFv / __ct__11clDKOstrichFv（文字列プール基底が vtable ストアより前に巻き上げられる）、acLibMedia / acLibInit（.bss 共有基底。3 TU の統合が必要）、Gecko `__unexpected`。
+- 例: Sci2Card_Tick / AllocAndOpenSci2（3 TU を 1 つに統合しないと無理）、FinalLapBanner_Init、Card_VerifyChecksum、PcbIdToIpAndModify、ClSound_PlayBgmStream、__ct__9clPCFruitFv / __ct__8clDKRainFv / __ct__11clDKOstrichFv（文字列プール基底が __vt__9clCGameKP ストアより前に巻き上げられる）、acLibMedia / acLibInit（.bss 共有基底。3 TU の統合が必要）、Gecko `__unexpected`。
 - DrawEffect_KartDustRing_Update: オフセット 0 のアンカーで target は `addi rX,rY,0`、CW 1.3.2 は `mr` を出す（98%）。
 
 ### D. C++ 固有の構造（extab・RTTI・弱シンボル・sinit・STL）
@@ -102,7 +102,7 @@ Triforce 52（acsocket 12、amnet 10、amjvs 8、ambackup 6 など。ほぼレ�
 ## 4. 「ほとんど C++ のクラスでは？」という前提について
 
 **前提はほぼ正しい。**
-- 元バイナリの extabindex は 4284 エントリあり、ゲーム側 5492 関数のうち 4252（77%）が extab を持つ（ライブラリは 32 だけ）。extab は「例外有効でコンパイルされた」印で、zlib のような C でも付くので単独では証拠にならない。ただし vtable、RTTI、`__ct__`/`__dt__`、`new`/`delete` の cleanup action、sinit がゲーム全域に出ていることも合わせると、ゲーム本体は C++ と見てよい。
+- 元バイナリの extabindex は 4284 エントリあり、ゲーム側 5492 関数のうち 4252（77%）が extab を持つ（ライブラリは 32 だけ）。extab は「例外有効でコンパイルされた」印で、zlib のような C でも付くので単独では証拠にならない。ただし __vt__9clCGameKP、RTTI、`__ct__`/`__dt__`、`new`/`delete` の cleanup action、sinit がゲーム全域に出ていることも合わせると、ゲーム本体は C++ と見てよい。
 - **ところがリポジトリ側は C で書いたものが多い**:
   - ゲームの Object は .c が 1543、.cpp が 480。
   - 一致済みゲーム関数は .c 2241 / .cpp 1494。
@@ -114,7 +114,7 @@ Triforce 52（acsocket 12、amnet 10、amjvs 8、ambackup 6 など。ほぼレ�
 **クラスのメソッドに書き直せば合いやすくなるか:**
 - レジスタ割り当て・スケジューリング（A/B、最多）: **ほぼ効かない**。`this` 付きメンバ関数と self 付き自由関数は r3 に同じものが入り、生成コードは同じ。
 - 効くのは C/D の「構造」系:
-  - 元の .cpp 単位で TU をまとめ直すと、プール基底（C）、extab の逆順（D）、弱い inline の出力順、vtable/RTTI の置き場所、sinit がまとめて自然に再現できる見込みが高い。今の 1 関数 1 ファイル構成は、これらと相性が悪い。
+  - 元の .cpp 単位で TU をまとめ直すと、プール基底（C）、extab の逆順（D）、弱い inline の出力順、__vt__9clCGameKP/RTTI の置き場所、sinit がまとめて自然に再現できる見込みが高い。今の 1 関数 1 ファイル構成は、これらと相性が悪い。
   - 手書き extab の asm TU に入った 482 個と、未分割 745 個の EH 関数は、最初から「クラス + ローカルオブジェクトの dtor + new/delete」で書くのが一番素直。C で extab を真似る回り道（手書き extab → 1 関数ずつ昇格）が、昇格の止まった asm を大量に残した原因でもある。
 - 注意点: RTTI 名が .rodata に出ない件と GC/2.6 でしか出ない形がある件から、ゲーム本体の一部は 1.3.2 ではない別バージョン（2.x 系）でビルドされた可能性がある。クラス化と並行して、TU ごとのコンパイラ版の見直しも必要。
 

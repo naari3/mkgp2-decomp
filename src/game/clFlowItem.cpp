@@ -6,7 +6,7 @@
    tables and the two message strings, and its .sdata holds the sprite-group
    descriptors of both halves followed by the two RTTI records, so the halves
    were one file. Built with -RTTI on -rostr -inline deferred,auto: the
-   compiler emits the vtable, base list and RTTI, and generates the functions
+   compiler emits the __vt__9clCGameKP, base list and RTTI, and generates the functions
    last to first, so they are defined below in reverse address order.
 
    Every table and string below is in the .rodata pool (0x803DC0C0..

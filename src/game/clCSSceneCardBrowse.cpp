@@ -489,7 +489,7 @@ static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&lbl_806D10A0; 
 /* ---- formerly game/Scene_8015AE3C.cpp ---- */
 /*
  * 0x8015AE3C..0x8015AFCC: deleting destructor of the scene object built by
- * fn_8015AFCC (vtable Scene8015AFCC_vtable_8049003C, base vtable __vt__16clSceneInterface).
+ * fn_8015AFCC (__vt__9clCGameKP Scene8015AFCC_vtable_8049003C, base __vt__9clCGameKP __vt__16clSceneInterface).
  */
 
 struct VObj {

@@ -1,4 +1,4 @@
-/* clMnCardT00 card read/print/cleaning task; RTTI and vtable emitted by C++. */
+/* clMnCardT00 card read/print/cleaning task; RTTI and __vt__9clCGameKP emitted by C++. */
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/InputPlayer.h"

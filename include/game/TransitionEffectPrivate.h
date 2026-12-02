@@ -21,7 +21,7 @@ struct TransitionRoulette {
     unsigned char active;
 };
 struct TransitionEffectView {
-    void **vtable;
+    void **__vt__9clCGameKP;
     TransitionFade *fade;
     TransitionIris *iris;
     float *shake;

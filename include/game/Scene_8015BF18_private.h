@@ -31,7 +31,7 @@ struct ResultIntro : ResultPart {
     ResultIntro(int);
 };
 struct ResultSequence {
-    void *vtable;
+    void *__vt__9clCGameKP;
     unsigned char done; char pad5[3]; int idx,state;
     ResultPart *part;
 };

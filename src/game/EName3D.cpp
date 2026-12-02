@@ -1,7 +1,7 @@
 /*
  * 0x802300CC..0x80230400: clEName3D, the driver name plate shown with a
  * rival's face icon. Owns .rodata 0x803DAE88..0x803DAF98 and the name table
- * plus vtable in .data 0x804EE1C8..0x804EE23C.
+ * plus __vt__9clCGameKP in .data 0x804EE1C8..0x804EE23C.
  */
 
 #include "game/types/size_t.h"

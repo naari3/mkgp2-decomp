@@ -722,27 +722,27 @@ is K+1 or K+2, and few of its neighbours have lower numbers. Add named locals
 push; re-run until it is pushed in sweep 1. A quick simulator of the sweep
 order on the IGNODE dump tells how many neighbours must go.
 
-## 36. Address constants coloured in the wrong order because a base-class initializer is generated first: store the base vtable in the derived ctor body (__ct__9clDNBressFv, 11-09)
+## 36. Address constants coloured in the wrong order because a base-class initializer is generated first: store the base __vt__9clCGameKP in the derived ctor body (__ct__9clDNBressFv, 11-09)
 
 Vreg numbers follow codegen order, and simplify/colour gives the HIGHEST
 number first pick (Coloring.c `simplifygraph`/`colorgraph`). In a derived ctor
-the base initializer (`clMapEffectParts() : vtable(__vt__16clMapEffectParts)`) is
-generated before the body, so the `lis` of the base vtable gets the lowest
+the base initializer (`clMapEffectParts() : __vt__9clCGameKP(__vt__16clMapEffectParts)`) is
+generated before the body, so the `lis` of the base __vt__9clCGameKP gets the lowest
 vreg of the prologue address constants and is coloured last. In
-clDNBress::clDNBress the target has base vtable r4, data r6, strings r5, i.e.
-the base vtable numbered ABOVE the body's `data`/`strings` bases. The
+clDNBress::clDNBress the target has base __vt__9clCGameKP r4, data r6, strings r5, i.e.
+the base __vt__9clCGameKP numbered ABOVE the body's `data`/`strings` bases. The
 `lis` order in the final code follows the registers (r4, r6, r5 both ways),
 so objdiff showed it as a "lis order" diff with masked symbols, and regfix
 diag reported no GPR difference.
 
-Fix: give the base an empty ctor and store the base vtable in the derived ctor
+Fix: give the base an empty ctor and store the base __vt__9clCGameKP in the derived ctor
 body, after the locals that load the other bases:
 
     clMapEffectParts() {}
     ...
     const char *data = ...; const char *strings = ...;
-    *(const void **)this = __vt__16clMapEffectParts;   /* base vtable, kept: not dead */
-    vtable = data + 0x54;
+    *(const void **)this = __vt__16clMapEffectParts;   /* base __vt__9clCGameKP, kept: not dead */
+    __vt__9clCGameKP = data + 0x54;
 
 **Check:** dump both objects with relocations (`objdump -dr`), map each
 `lis`/`addi` to its symbol and compare the registers; `mwtrace` PCODE pre
@@ -1122,7 +1122,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `fn_8017EFFC` | game/miyazakiconsole/fn_8017EC90.cpp | 99.90 | Resolved: target 0x8017F1D4 lwz r0,0x64(r1) then 0x8017F1D8 lwz r28,0x50(r1); old declaration emitted these in reverse order. Root cause: unsigned-int... | H4: Match the real callee signature unsigned char fn_801915DC(int), established by src/game/clsound/fn_801915DC.c and target lbz return. 100%; fixes LR/r28 epilogue scheduling and preserves both other functions.... | 055c08da |
 | `fn_80204F68` | game/anon_80204474_nm3.cpp | 99.86 | Resolved four register-argument differences: cached list r30 vs target r31 and visible r31 vs target r30, at offsets 0x58/0x68/0x18C/0x1C0. | Control experiment with original unsigned-char local and separately named allocated YesNoSpark pointer before list insertion: 99.863014%, invariant; reverted. | 359f90e4 |
 | `fn_8016C94C` | game/mapeffect/PointListConstruct.cpp | 99.84 | Initial residual: two adjacent Z lfs instructions at function offsets +0x70/+0x74 reversed. Final residual: none. | {"id": 6, "family": "alias information / types", "description": "Qualify constructor spawn parameter and walking cur pointer with __restrict.", "percent": 100.0, "result": "Corrects adjacent Z-load scheduling,... | 9f025c5c |
-| `Camera_Create` | game/Camera_Create.cpp | 99.82 | Resolved: +0x38/+0x50 pool HA/LO r3 instead of target r9; +0x40/+0x54 derived-vtable LO/store r7 instead of target r3. | H2: Reference each owned static array directly and remove the obsolete explicit pointer/offset interface. Actual instructions and relocations reach 100%; target string boundaries plus the exact 83-byte split make... | 4c3ace93 |
+| `Camera_Create` | game/Camera_Create.cpp | 99.82 | Resolved: +0x38/+0x50 pool HA/LO r3 instead of target r9; +0x40/+0x54 derived-__vt__9clCGameKP LO/store r7 instead of target r3. | H2: Reference each owned static array directly and remove the obsolete explicit pointer/offset interface. Actual instructions and relocations reach 100%; target string boundaries plus the exact 83-byte split make... | 4c3ace93 |
 | `Effect_KartOrbitSpark_Update` | game/EffectKartOrbitSpark.cpp | 99.71 | Resolved: half constant f2 vs target f1, amplitude f1 vs target f2, and first two pulse multiply operand identities (five instructions at offsets... | H2: express both half scalings as division by 2.0f so reciprocal lowering retains left accumulator operand: 100.0%; both multiply instructions exact. | 4e10fffb |
 | `dtor_8005F778` | game/clItemBoxManager_ListDtors.cpp | 99.67 | None in the produced Matching TU. | Direct sentinel/next construction in the real three-level C++ destructor hierarchy: 100%; isolated private layout avoids affecting the manager destructor. | 3832c94e |
 | `dtor_8005F7F0` | game/clItemBoxManager_ListDtors.cpp | 99.67 | None in the produced Matching TU. | Direct sentinel/next construction in the real three-level C++ destructor hierarchy: 100%; isolated private layout avoids affecting the manager destructor. | 3832c94e |
@@ -1161,7 +1161,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 
 | Function | TU | from % | Residual | Fix | commit |
 | --- | --- | --- | --- | --- | --- |
-| `fn_8016D2D0` | game/ItemBoxConstruct.cpp | 99.93 | Resolved four setup rows at +0x24/+0x28/+0x30/+0x34: native pool high scratch r7, base-vtable low/store r3. No remaining instruction/relocation or... | 1 Semantic pool ownership: replace external base+offset access with seven original file-static strings and direct references. Unwired probe99.90228 solely due pool relocation naming, all four scratch rows exact;... | f77e48f6 |
+| `fn_8016D2D0` | game/ItemBoxConstruct.cpp | 99.93 | Resolved four setup rows at +0x24/+0x28/+0x30/+0x34: native pool high scratch r7, base-__vt__9clCGameKP low/store r3. No remaining instruction/relocation or... | 1 Semantic pool ownership: replace external base+offset access with seven original file-static strings and direct references. Unwired probe99.90228 solely due pool relocation naming, all four scratch rows exact;... | f77e48f6 |
 | `Draw__Q214nsFlowBtPlease13clPlayerPlateFv` | game/anon_801D2F0C.cpp | 99.90 | Resolved: three 1.0f relocation references had been renamed to @etb_800151E4 by a stale existing bridge. | No body probe: anonymous-name change from the coordinate getters clears stale collisions, producing 100.0%. | 88ce6cad |
 | `KartFx_FlashOrbitTick` | game/KartFxFlash.cpp | 99.86 | Resolved: phase f4 vs target f5 and multiplier 2.0 f3 vs target f4 at 800BA828/838/83C/840/848. Root cause was omitted third floating-point call argument,... | H3: Correct VfxSlot_SetScaleVec3 to three float arguments and pass effect->scale as Z: 100.0, all 700B text plus EH8/index12 exact. Supported by other callers and cLNormal3DWrap_Slot_SetScaleVec3 definition. | c80e7e87 |
 | `HSD_TExpSchedule` | sysdolphin/baselib/texpdag_unlock.c | 99.84 | None. | Correct alpha selection from child c_dst to a_dst; restore canonical diagnostic filename and genuine data symbol boundaries: 100%. | edb11fbf |
@@ -3161,9 +3161,9 @@ record and the season lookup the last.
 
 The constructor reads the timeout initialized by fn_80226640. Declaring
 the global const for MWCC lets its load move across the base-class byte
-store and the derived vtable store. A const reference to a mutable extern
+store and the derived __vt__9clCGameKP store. A const reference to a mutable extern
 does not have this effect. With the increment in the member assignment,
-the base vtable store uses the incoming r3 and all 194 instructions match.
+the base __vt__9clCGameKP store uses the incoming r3 and all 194 instructions match.
 Keeping the increment in an earlier local still changes 19 instructions.
 
 ### MorphNode loop cursor (GC/1.3.2, 99.05% to 100%)
@@ -3803,10 +3803,10 @@ Other rules used on the way:
    call order; mixing two inlines (one nested in another) splits them into two
    groups.
 3. **`lwz r12,0(r3); lwz r12,8(r12); mtctr` is a C++ virtual call.** A C call
-   through a hand-written vtable struct loads the vtable into a scratch
+   through a hand-written __vt__9clCGameKP struct loads the __vt__9clCGameKP into a scratch
    register (`lwz r6,0(r3); lwz r12,8(r6)`). Declare a class with the virtual
    at the right slot (first virtual = +8) in a `#pragma cplusplus on` region
-   and call through it; no vtable is emitted as long as none is defined.
+   and call through it; no __vt__9clCGameKP is emitted as long as none is defined.
 4. **`d[i] = p.x - m[12+i]` with the three loads of `p` numbered below the
    three results** (results in f3, f4, f2 and the loads above them): the
    subtraction is an inline taking the coordinates as float parameters
@@ -3918,7 +3918,7 @@ Scheduler facts used on the way (Scheduler.c, 750 model): issue width 2; a candi
 **Function order after the constructor.** With the constructor as real C++ the unit's last functions have to come out as: constructor, `~ResTrio` (inline, needed out of line by the constructor's exception table), `Delete`, the text constructor, the two holder destructors, while `~clCSResultChallenge` inlines the holder destructors and `~ResTrio`. The front end model (CInline.c `CInline_GenFunc`, `CInline_ObjectAddrRef`, `CInline_GenerateDeferredFuncs`; CParser.c `CParser_GlobalCleanup`):
 
 - a function is generated where it is defined unless it depends on something not generated yet or `copts.defer_codegen` is set; then it is pushed on the export list;
-- an inline function is pushed when another function's code generation first takes its address (exception table entries, `__construct_array` arguments, vtable data);
+- an inline function is pushed when another function's code generation first takes its address (exception table entries, `__construct_array` arguments, __vt__9clCGameKP data);
 - the list is a stack and is emptied after every ordinary global declaration, last in first out, depth first (what a function pushes while being generated comes directly after it);
 - `extern "C++" f() {}` (single-declaration linkage form) does not empty the list; class actions (vtables, hence inline virtuals) run only at the end of the unit, one class at a time, each followed by emptying the list.
 
@@ -3936,7 +3936,7 @@ The function is a compiler-generated static initializer: 24 step tables in `.dat
 
 **Sign to look for**: a static initializer (or any function with `stmw`) whose loads and address materialisations sit in front of `stwu`/`stmw` in the target, and which stores into objects of its own unit.
 
-**The unit.** A static initializer can only be generated in the unit that defines the objects, so four units became one: `NokoNokoChallenge_GetCoinDivisor.c`, `MiniGameBase.cpp`, `MiniGame.c` and the first three functions of `ZoneList.c` are now `src/game/MiniGame.c` (.text 0x80122E80..0x8012347C; the initializer is the last function, where the compiler puts it). `.data` has clCGame's base list and vtable before the factory's jump table, the sign of `-inline deferred` (docs/notes/rtti_classes.md), so the functions are written from the last address to the first and `clCGame::Update` / `Draw` (empty, but not inline: inline ones come out first in deferred mode) are defined at the top. Moving `MiniGame_GetCourseData` from a C unit into this C++ unit swapped two saved registers; `g_roundIndex > 3 ? 1 : 0` in the shared inline helper instead of the bare comparison gives the target's order (in C++ the comparison is `bool` and converting it makes one more temporary).
+**The unit.** A static initializer can only be generated in the unit that defines the objects, so four units became one: `NokoNokoChallenge_GetCoinDivisor.c`, `MiniGameBase.cpp`, `MiniGame.c` and the first three functions of `ZoneList.c` are now `src/game/MiniGame.c` (.text 0x80122E80..0x8012347C; the initializer is the last function, where the compiler puts it). `.data` has clCGame's base list and __vt__9clCGameKP before the factory's jump table, the sign of `-inline deferred` (docs/notes/rtti_classes.md), so the functions are written from the last address to the first and `clCGame::Update` / `Draw` (empty, but not inline: inline ones come out first in deferred mode) are defined at the top. Moving `MiniGame_GetCourseData` from a C unit into this C++ unit swapped two saved registers; `g_roundIndex > 3 ? 1 : 0` in the shared inline helper instead of the bare comparison gives the target's order (in C++ the comparison is `bool` and converting it makes one more temporary).
 
 ## 122. Memberwise copies of a big class: where the code generator starts a new block, and what the implicit `operator=` costs per member (card_read_state_machine, asm, NON_MATCHING C++ 62.19 -> 92.83 with the target's instruction count, GC/2.6, 12-01)
 

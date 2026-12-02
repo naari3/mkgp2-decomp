@@ -30,7 +30,7 @@ void fn_80121E10(ResCtrl *ctrl);
 int fn_8020A900(int value, int digit);
 }
 
-/* One of the fifteen blinking timer dots (vtable CountdownDot_vtable_804EC260). */
+/* One of the fifteen blinking timer dots (__vt__9clCGameKP __vt__17clMnTimeLightsSpr). */
 struct CountdownDot : FlowTask {
     int active;
     int index;
@@ -59,7 +59,7 @@ struct CountdownDot : FlowTask {
     virtual void _key3();
 };
 
-/* Big seconds numeral (vtable CountdownDigit_vtable_804EC278). */
+/* Big seconds numeral (__vt__9clCGameKP __vt__14clMnTimeNumSpr). */
 struct CountdownDigit : FlowTask {
     int layer;
     float x;
@@ -89,7 +89,7 @@ struct CountdownDigit : FlowTask {
     virtual void _key3();
 };
 
-/* Countdown host (vtable Countdown_vtable_804EC248). */
+/* Countdown host (__vt__9clCGameKP __vt__15clMnTimeSprTask). */
 struct Countdown : FlowTask {
     VHolder<FlowSceneList> list;
     int layer;

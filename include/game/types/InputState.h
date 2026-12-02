@@ -6,7 +6,7 @@
  * steps read the stick direction and the button edges through it and set
  * `enabled` (with held/edge cleared) while they take input. */
 typedef struct InputState {
-    void *vtable;
+    void *__vt__9clCGameKP;
     unsigned char enabled; /* 0x04 */
     unsigned char flag5;   /* 0x05: 1 after construction */
     unsigned char flag6;   /* 0x06: 1 after construction */

@@ -30,7 +30,7 @@ void clNormal3D_SetScale(void *, int, float, float, float, float);
 void Object_SetColorRGBA(void *, int, float, float, float, float);
 }
 
-/* Gauge sprite (vtable __vt__14clMnHandleFont). */
+/* Gauge sprite (__vt__9clCGameKP __vt__14clMnHandleFont). */
 struct clMnHandleFont {
     virtual ~clMnHandleFont();
     void Draw();
@@ -57,7 +57,7 @@ struct clMnHandleFont {
 
 
 
-/* Gauge task (vtable CountdownGauge_vtable_804EC2E8). */
+/* Gauge task (__vt__9clCGameKP __vt__14clMnHandleTask). */
 struct clMnHandleTask : clMnTaskInterface {
     int layer;
     int state;
@@ -94,7 +94,7 @@ struct CcNormal3D {
     ~CcNormal3D();
 };
 
-/* Character-class 3D badge (vtable CcClassModel_vtable_804EC320). */
+/* Character-class 3D badge (__vt__9clCGameKP __vt__12clMnBackTask). */
 struct clMnBackTask : clMnTaskInterface {
     VHolder<CcScene> scene;
     VHolder<CcLObjList> lobj;

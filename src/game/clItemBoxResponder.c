@@ -1,7 +1,7 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* Arm the responder's command timer and fetch the world position through
- * its vtable. */
+ * its __vt__9clCGameKP. */
 C_REGION_END
 #pragma cplusplus on
 

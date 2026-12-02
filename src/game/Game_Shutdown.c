@@ -22,7 +22,7 @@ extern void *lbl_806D0FD8;
 extern void *lbl_806D12DC;
 }
 
-/* C++ object with a virtual deleting dtor in vtable slot 0 (+8). */
+/* C++ object with a virtual deleting dtor in __vt__9clCGameKP slot 0 (+8). */
 struct ShutdownObj {
     virtual void Destroy(int free_flag);
 };
@@ -53,7 +53,7 @@ void Game_Shutdown(void)
     PlayStats_ShutdownStub();
     Backup_Shutdown();
 
-    /* A C++ virtual call: the object stays in r3 and both vtable loads go through r12. */
+    /* A C++ virtual call: the object stays in r3 and both __vt__9clCGameKP loads go through r12. */
     if (lbl_806D12DC != 0) {
         ((ShutdownObj *)lbl_806D12DC)->Destroy(1);
     }

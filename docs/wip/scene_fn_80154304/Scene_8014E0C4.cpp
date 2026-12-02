@@ -382,7 +382,7 @@ extern unsigned int lbl_806D8080;
 extern unsigned int dtor_800869D0[];
 extern unsigned int fn_80149214[];
 extern unsigned int __vt__14clCSPartsSales[];
-extern unsigned int lbl_8048FF80[];
+extern unsigned int __vt__Q216clCSSceneAttract15clTaskInterface[];
 extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
 extern void HSD_StateInvalidate(int mask);
 extern unsigned char IsCardValid(void);
@@ -1582,7 +1582,7 @@ int isJapanese(void);
 extern bool lbl_806D117C;
 extern unsigned char lbl_806D12B0;
 extern const float lbl_806D8064;
-extern unsigned int lbl_8048FF80[];
+extern unsigned int __vt__Q216clCSSceneAttract15clTaskInterface[];
 void MemoryManager_TimedFree(void *p);
 extern void __dt__16clSceneInterfaceFv();
 extern void CoinSystem_Init();
@@ -1802,14 +1802,14 @@ extern "C" asm void __ct__16clCSPartsExplainFv(void *p) { /* 0x8014D88C size:0x4
     nofralloc
     stwu r1, -0x50(r1)
     mflr r0
-    lis r5, lbl_8048FF80@ha
+    lis r5, __vt__Q216clCSSceneAttract15clTaskInterface@ha
     lis r4, __vt__16clCSPartsExplain@ha
     stw r0, 0x54(r1)
     addi r0, r4, __vt__16clCSPartsExplain@l
     lis r6, Scene_8014E0C4_rodata_80363D30@ha
     stmw r24, 0x30(r1)
     mr r27, r3
-    addi r3, r5, lbl_8048FF80@l
+    addi r3, r5, __vt__Q216clCSSceneAttract15clTaskInterface@l
     addi r31, r6, Scene_8014E0C4_rodata_80363D30@l
     stw r3, 0x0(r27)
     stw r0, 0x0(r27)
@@ -2381,14 +2381,14 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r6, lbl_8048FF80@ha
+    lis r6, __vt__Q216clCSSceneAttract15clTaskInterface@ha
     lis r5, __vt__14clCSPartsSales@ha
     stw r0, 0x34(r1)
     addi r0, r5, __vt__14clCSPartsSales@l
     lis r7, Scene_8014E0C4_rodata_80363D30@ha
     stmw r24, 0x10(r1)
     mr r30, r3
-    addi r3, r6, lbl_8048FF80@l
+    addi r3, r6, __vt__Q216clCSSceneAttract15clTaskInterface@l
     mr r25, r4
     addi r31, r7, Scene_8014E0C4_rodata_80363D30@l
     stw r3, 0x0(r30)
@@ -2904,9 +2904,9 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     bl Alloc
     mr. r29, r3
     beq fn_8014E804_L_8014EAC0
-    lis r4, lbl_8048FF80@ha
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
     lis r3, __vt__17clCSPartsNintendo@ha
-    addi r0, r4, lbl_8048FF80@l
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     stw r0, 0x0(r29)
     addi r0, r3, __vt__17clCSPartsNintendo@l
     addi r3, r29, 0x34
@@ -2953,9 +2953,9 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     bl Alloc
     mr. r29, r3
     beq fn_8014E804_L_8014EB4C
-    lis r4, lbl_8048FF80@ha
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
     lis r3, __vt__14clCSPartsNamco@ha
-    addi r0, r4, lbl_8048FF80@l
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     stw r0, 0x0(r29)
     addi r0, r3, __vt__14clCSPartsNamco@l
     addi r3, r29, 0x34
@@ -3029,9 +3029,9 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     bl Alloc
     mr. r29, r3
     beq fn_8014E804_L_8014EC34
-    lis r4, lbl_8048FF80@ha
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
     lis r3, __vt__16clCSPartsRanking@ha
-    addi r0, r4, lbl_8048FF80@l
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     lfs f0, lbl_806D8064(r2)
     stw r0, 0x0(r29)
     addi r3, r3, __vt__16clCSPartsRanking@l
@@ -3064,9 +3064,9 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     bl Alloc
     mr. r30, r3
     beq fn_8014E804_L_8014ED58
-    lis r4, lbl_8048FF80@ha
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
     lis r3, __vt__14clCSPartsTitle@ha
-    addi r0, r4, lbl_8048FF80@l
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     stw r0, 0x0(r30)
     addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
@@ -3141,9 +3141,9 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     bl Alloc
     mr. r30, r3
     beq fn_8014E804_L_8014EE70
-    lis r4, lbl_8048FF80@ha
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
     lis r3, __vt__14clCSPartsTitle@ha
-    addi r0, r4, lbl_8048FF80@l
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     stw r0, 0x0(r30)
     addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
@@ -3208,9 +3208,9 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     bl Alloc
     mr. r30, r3
     beq fn_8014E804_L_8014EF7C
-    lis r4, lbl_8048FF80@ha
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
     lis r3, __vt__15clCSPartsNamcam@ha
-    addi r0, r4, lbl_8048FF80@l
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     lfs f0, lbl_806D8064(r2)
     stw r0, 0x0(r30)
     addi r3, r3, __vt__15clCSPartsNamcam@l
@@ -3608,7 +3608,7 @@ extern "C" CamPanel *__dt__16clCSPartsNamcam2Fv(CamPanel *self, short flag) {
         fn_80121210();
         clRom_PurgeAll();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -3827,7 +3827,7 @@ extern "C" Base *__dt__14clCSPartsRogo2Fv(Base *self, short flag) {
         clRom_PurgeAll();
         fn_8002CFB8(0, 0, 0, 0);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -3899,14 +3899,14 @@ extern "C" asm void __ct__14clCSPartsRogo2Fii(void) { /* 0x801500F4 size:0x1B8 *
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r7, lbl_8048FF80@ha
+    lis r7, __vt__Q216clCSSceneAttract15clTaskInterface@ha
     lis r6, __vt__14clCSPartsRogo2@ha
     stw r0, 0x34(r1)
     addi r0, r6, __vt__14clCSPartsRogo2@l
     lis r8, Scene_8014E0C4_rodata_80363D30@ha
     stmw r26, 0x18(r1)
     mr r29, r3
-    addi r3, r7, lbl_8048FF80@l
+    addi r3, r7, __vt__Q216clCSSceneAttract15clTaskInterface@l
     addi r31, r8, Scene_8014E0C4_rodata_80363D30@l
     mr r27, r4
     mr r30, r5
@@ -4558,7 +4558,7 @@ extern "C" RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag) {
         clRom_PurgeAll();
         SetResourceLoadingFlag(0);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5305,7 +5305,7 @@ extern "C" Base *__dt__14clCSPartsTitleFv(Base *self, short flag) {
         }
         fn_80121210();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5356,7 +5356,7 @@ extern "C" Base *__dt__16clCSPartsRankingFv(Base *self, short flag) {
         fn_80121210();
         clRom_PurgeAll();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5563,7 +5563,7 @@ extern "C" PalObj *__dt__14clCSPartsNamcoFv(PalObj *self, short flag) {
         clRom_PurgeAll();
         fn_8002CFB8(0, 0, 0, 0xFF);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5659,7 +5659,7 @@ extern "C" PalObj *__dt__17clCSPartsNintendoFv(PalObj *self, short flag) {
         fn_80121210();
         clRom_PurgeAll();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5782,7 +5782,7 @@ extern "C" CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag) 
         clRom_PurgeAll();
         SetResourceLoadingFlag(0);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -6441,7 +6441,7 @@ extern "C" CoursePanel *__dt__16clCSPartsExplainFv(CoursePanel *self, short flag
         clRom_PurgeAll();
         SetResourceLoadingFlag(0);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -6810,7 +6810,7 @@ extern "C" CamPanel *__dt__15clCSPartsNamcamFv(CamPanel *self, short flag) {
         fn_80121210();
         clRom_PurgeAll();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -6925,7 +6925,7 @@ extern "C" void Update__Q216clCSSceneAttract15clTaskInterfaceFv(void) {
 
 extern "C" Base *__dt__Q216clCSSceneAttract15clTaskInterfaceFv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = lbl_8048FF80;
+        self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }

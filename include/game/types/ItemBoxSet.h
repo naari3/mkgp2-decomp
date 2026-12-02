@@ -8,7 +8,7 @@ struct ListNode;
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct ItemBoxSet ItemBoxSet;
 struct ItemBoxSet {
-    /* 0x000 */ void *vtable;
+    /* 0x000 */ void *__vt__9clCGameKP;
     /* 0x004 */ void *sound;
     /* 0x008 */ void *modelA;
     /* 0x00C */ void *modelB;

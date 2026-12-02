@@ -5,9 +5,9 @@
 /*
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
  *
- *   FlowRoot (vtable __vt__16clYTaskInterface, inline dtor)
- *     FlowTask (ctor __ct__17clMnTaskInterfaceFi, dtor __dt__17clMnTaskInterfaceFv, vtable FlowTask_vtable_804EC424)
- *       FlowScene (ctor fn_801FD41C, dtor dtor_801FD32C, vtable FlowScene_vtable_804EC098)
+ *   FlowRoot (__vt__9clCGameKP __vt__16clYTaskInterface, inline dtor)
+ *     FlowTask (ctor __ct__17clMnTaskInterfaceFi, dtor __dt__17clMnTaskInterfaceFv, __vt__9clCGameKP __vt__17clMnTaskInterface)
+ *       FlowScene (ctor fn_801FD41C, dtor dtor_801FD32C, __vt__9clCGameKP FlowScene_vtable_804EC098)
  *
  * Every class carries an undefined `_key` virtual so CW never emits the
  * vtables here; the vptr stores resolve to the real lbl_* tables through
@@ -165,7 +165,7 @@ struct FlowFader {
 
 extern "C" const float lbl_806DA880;
 
-/* Fade helper variant with three floats (vtable __vt__14clFloatCounter). */
+/* Fade helper variant with three floats (__vt__9clCGameKP __vt__14clFloatCounter). */
 struct FlowFaderF : FlowFader {
     float x;
     float y;

@@ -3,11 +3,11 @@
 #include "game/types/size_t.h"
 
 /*
- * Jump-distance minigame mode (ctor JumpDistanceMode_Init, vtable
- * JumpDistanceMode_vtable_804ECC08). Field names follow src/game/JumpDistanceMode_Init.c.
+ * Jump-distance minigame mode (ctor JumpDistanceMode_Init, __vt__9clCGameKP
+ * __vt__9clCGameDN). Field names follow src/game/JumpDistanceMode_Init.c.
  *
  *   GameModeBase (ctor GameMode_BaseInit, dtor __dt__11clJobRunnerFv)
- *     ModeBase (vtable __vt__7clCGame, dtor __dt__7clCGameFv)
+ *     ModeBase (__vt__9clCGameKP __vt__7clCGame, dtor __dt__7clCGameFv)
  *       JumpDistanceMode
  */
 
@@ -141,7 +141,7 @@ struct JumpDistanceMode : ModeBase {
     int x80, x84;
     unsigned char x88;
 #ifdef JUMPDISTANCEMODE_EXTERNAL_VTABLE
-    /* Keep the canonical vtable external in independently rescued TUs. */
+    /* Keep the canonical __vt__9clCGameKP external in independently rescued TUs. */
     virtual int Update();
 #endif
     virtual void Draw();

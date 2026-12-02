@@ -1,7 +1,7 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
- * Trigger-zone lists (box and quad zones chained through `next`, vtable at
+ * Trigger-zone lists (box and quad zones chained through `next`, __vt__9clCGameKP at
  * +4). The area classes own their compiler-emitted vtables and RTTI. The
  * game-mode wrapper clAttract is in ZoneList_Attract.cpp; the mini-game
  * lookups that used to head this file are in MiniGame.c, whose translation

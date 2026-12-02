@@ -1,5 +1,5 @@
 /*
- * 0x80218F40..0x80219FF4: course minimap HUD (vtable __vt__9clCrsDisp, base
+ * 0x80218F40..0x80219FF4: course minimap HUD (__vt__9clCGameKP __vt__9clCrsDisp, base
  * __vt__16clCDispInterface shared with the start countdown in anon_8021550C.cpp).
  *
  * sprites[0] is the course map, [1] the blinking own-kart ring, [2] the
