@@ -1,0 +1,76 @@
+#ifndef GAME_TYPES_KARTFXSTATE_H
+#define GAME_TYPES_KARTFXSTATE_H
+
+#include "game/types/DrawEffect.h"
+#include "game/types/KartDriver.h"
+#include "game/types/Vec.h"
+
+/* The kart effect controller: a DrawEffect (KartFx_MasterTick) whose bytes
+ * from 0xCC on hold this state. KartFx_MasterTick passes it to the
+ * dispatch groups (KartFxDispatchA/B, KartFx_DispatchByStateBits, D, E),
+ * which spawn the kart's effects into these slots;
+ * DrawEffect_ReleaseCallbackResources ends them all. */
+typedef struct KartFxState KartFxState;
+struct KartFxState {
+    /* 0x000 */ KartDriver *kart;
+    /* 0x004 */ unsigned char pad_004[0x4];
+    /* 0x008 */ signed char state[2];  /* state byte this frame and last (ring kind) */
+    /* 0x00A */ unsigned char pad_00A[0x2];
+    /* 0x00C */ Vec prevRoot;   /* kart root position last frame */
+    /* 0x018 */ Vec travel;     /* moved since last frame */
+    /* 0x024 */ float speed;    /* length of travel, at most 15 */
+    /* 0x028 */ Vec viewPos;    /* kart position in view space */
+    /* 0x034 */ float viewDist;
+    /* 0x038 */ signed char auxAccel;
+    /* 0x039 */ unsigned char pad_039[0x3];
+    /* 0x03C */ float charge;
+    /* 0x040 */ signed char active;
+    /* 0x041 */ unsigned char pad_041[0x3];
+    /* 0x044 */ float strength;    /* ring burst */
+    /* 0x048 */ float sparkAccum;  /* drift spark spawn accumulator */
+    /* 0x04C */ DrawEffect *horn;
+    /* 0x050 */ DrawEffect *drift;
+    /* 0x054 */ unsigned char flashDelay;
+    /* 0x055 */ unsigned char flashIndex;
+    /* 0x056 */ unsigned char landDelay;
+    /* 0x057 */ unsigned char boostPrevious[2];
+    /* 0x059 */ unsigned char pad_059[0x3];
+    /* 0x05C */ DrawEffect *streak;
+    /* 0x060 */ DrawEffect *spark;
+    /* 0x064 */ unsigned char auxDelay;
+    /* 0x065 */ unsigned char pad_065[0x3];
+    /* 0x068 */ DrawEffect *wheel;
+    /* 0x06C */ unsigned char wheelPrevious;
+    /* 0x06D */ unsigned char wheelDelay;
+    /* 0x06E */ unsigned char pad_06E[0x2];
+    /* 0x070 */ DrawEffect *fire;
+    /* 0x074 */ DrawEffect *status;
+    /* 0x078 */ DrawEffect *matrix;
+    /* 0x07C */ DrawEffect *trail;
+    /* 0x080 */ unsigned char timer;
+    /* 0x081 */ unsigned char previousActive;
+    /* 0x082 */ unsigned char mutekiCooldown;
+    /* 0x083 */ unsigned char pad_083[0x1];
+    /* 0x084 */ DrawEffect *coinJump;
+    /* 0x088 */ DrawEffect *effect88;  /* released with the others; no spawner seen yet */
+    /* 0x08C */ DrawEffect *burnoutA;
+    /* 0x090 */ DrawEffect *burnoutB;
+    /* 0x094 */ unsigned char smokeCooldown;
+    /* 0x095 */ unsigned char pad_095[0x3];
+    /* 0x098 */ DrawEffect *chain[3][2];
+    /* 0x0B0 */ DrawEffect *flamePair;
+    /* 0x0B4 */ unsigned char hitCooldown;
+    /* 0x0B5 */ unsigned char mushroomCooldown;
+    /* 0x0B6 */ unsigned char pad_0B6[0x2];
+    /* 0x0B8 */ DrawEffect *starAura;
+    /* 0x0BC */ unsigned char starCooldown;
+    /* 0x0BD */ unsigned char driftCooldown;
+    /* 0x0BE */ unsigned char driftSide;
+    /* 0x0BF */ unsigned char pad_0BF[0x1];
+    /* 0x0C0 */ float driftGrowth;
+    /* 0x0C4 */ DrawEffect *exhaust;
+    /* 0x0C8 */ float exhaustGrowth;
+    /* 0x0CC */ unsigned char pad_0CC[0x34];
+};
+
+#endif /* GAME_TYPES_KARTFXSTATE_H */

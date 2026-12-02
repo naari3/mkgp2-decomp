@@ -110,7 +110,8 @@ struct KartDriver {
     /* 0x330 */ unsigned char pad_330[0x8];
     /* 0x338 */ float velocity[3];
     /* 0x344 */ struct DriverTail *tail;
-    /* 0x348 */ unsigned char pad_348[0x14];
+    /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_MasterTick pops the boost charge icon and clears it */
+    /* 0x349 */ unsigned char pad_349[0x13];
     /* 0x35C */ struct KartHelper *helper35C;
     /* 0x360 */ struct KartHelper *helper360;
     /* 0x364 */ void *itemSelect;  /* the kart's ItemSelect */

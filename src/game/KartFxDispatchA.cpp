@@ -1,94 +1,78 @@
-/* Dispatch-only ABI views. The flags and latches are independent: callbacks
+/* KartFx_DispatchGroupA: the kart effect controller (KartFxState) spawns
+ * the effects for the kart's item effect bus flags. The flags and latches are independent: callbacks
  * can mutate kart state, so later dispatches deliberately reload their flags.
  */
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
-typedef struct DispatchKart DispatchKart;
-struct DispatchKart {
-    /* 0x000 */ unsigned char pad_000[0x238];
-    /* 0x238 */ int wingEnabled;
-    /* 0x23C */ unsigned char pad_23C[0x94];
-    /* 0x2D0 */ unsigned char mode2Enabled;
-    /* 0x2D1 */ unsigned char pad_2D1[0x3];
-};
-#include "game/types/DispatchEffect.h"
-struct DispatchMotion {
-    unsigned char pad00[0x10];
-    unsigned long long flags;
-    unsigned char pad18[0x10];
-    float horn;
-    int boostSide;
-};
-#include "game/types/DispatchPayload.h"
+#include "game/types/KartFxState.h"
+#include "game/ItemEffectBusPrivate.h"
 struct DispatchFlames { unsigned char side[2]; };
 extern "C" {
 extern const DispatchFlames lbl_806DCF30;
 extern const float lbl_806D51C0, lbl_806D51BC;
 double FAbs_FloatAsDouble(float);
-DispatchEffect *DrawEffect_SpawnDirect(void (*)(DispatchEffect *));
-void KartFx_HornBlastTick(DispatchEffect *);
-void KartFx_DriftPuffTick(DispatchEffect *);
-void KartFx_FlashOrbitTick(DispatchEffect *);
-void KartFx_JumpLandPuffTick(DispatchEffect *);
-void KartFx_Slot57_BoostFlameTick(DispatchEffect *);
-void KartFx_Slot5C_TripleStreakTick(DispatchEffect *);
-void KartFx_Slot50_RingExplodeTick(DispatchEffect *);
-void KartFx_Slot68_JumpDustSpawner(DispatchEffect *);
-void KartFx_DustStreamerSpawnerTick(DispatchEffect *);
-void KartFx_Slot60_DriftSparkTick(DispatchEffect *);
-void KartFx_Slot4C_AuxAccelBurstTick(DispatchEffect *);
-void DrawEffect_Cb_KartWheel_DualSpawn(DispatchEffect *);
-void DrawEffect_Cb_DualBurstSpawner_2x4(DispatchEffect *);
-void DrawEffect_Cb_WheelSpark_Bind4D(DispatchEffect *);
-void DrawEffect_Cb_KartFire_WithSE99(DispatchEffect *);
-void DrawEffect_Cb_KartItemStatus_Bind0C(DispatchEffect *);
-void DrawEffect_Cb_MatrixSourced_Bind63(DispatchEffect *);
-void DrawEffect_Cb_KartTrail_Bind3E(DispatchEffect *);
-void DrawEffect_Cb_BurstSpawner_30Frame(DispatchEffect *);
+DrawEffect *DrawEffect_SpawnDirect(void (*)(DrawEffect *));
+void KartFx_HornBlastTick(DrawEffect *);
+void KartFx_DriftPuffTick(DrawEffect *);
+void KartFx_FlashOrbitTick(DrawEffect *);
+void KartFx_JumpLandPuffTick(DrawEffect *);
+void KartFx_Slot57_BoostFlameTick(DrawEffect *);
+void KartFx_Slot5C_TripleStreakTick(DrawEffect *);
+void KartFx_Slot50_RingExplodeTick(DrawEffect *);
+void KartFx_Slot68_JumpDustSpawner(DrawEffect *);
+void KartFx_DustStreamerSpawnerTick(DrawEffect *);
+void KartFx_Slot60_DriftSparkTick(DrawEffect *);
+void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *);
+void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *);
+void DrawEffect_Cb_DualBurstSpawner_2x4(DrawEffect *);
+void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *);
+void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *);
+void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *);
+void DrawEffect_Cb_MatrixSourced_Bind63(DrawEffect *);
+void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *);
+void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *);
 }
 
-static inline unsigned char Flag(DispatchMotion *motion, unsigned long long mask) {
+static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask) {
     unsigned char result;
-    if ((motion->flags & mask) == 0) result = 0;
+    if ((motion->mask & mask) == 0) result = 0;
     else result = 1;
     return result;
 }
 
-extern "C" void KartFx_DispatchGroupA(void *, DispatchPayload *payload,
-                                      DispatchMotion *motion, int enabled) {
+extern "C" void KartFx_DispatchGroupA(void *, KartFxState *payload,
+                                      ItemEffectBus *motion, int enabled) {
     if (enabled) {
         /* Keep the double result named: this also preserves compare direction. */
-        double magnitude = FAbs_FloatAsDouble(motion->horn);
+        double magnitude = FAbs_FloatAsDouble(motion->timer28);
         if (magnitude != lbl_806D51C0 && !payload->horn) {
             payload->horn = DrawEffect_SpawnDirect(KartFx_HornBlastTick);
-            if (payload->horn) payload->horn->kart = payload->kart;
+            if (payload->horn) payload->horn->driver = payload->kart;
         }
     }
     if (enabled && (Flag(motion, 0x20000ULL) ||
-                    (motion->flags & 0x4000000000000000ULL) != 0) && !payload->drift) {
+                    (motion->mask & 0x4000000000000000ULL) != 0) && !payload->drift) {
         payload->drift = DrawEffect_SpawnDirect(KartFx_DriftPuffTick);
-        if (payload->drift) payload->drift->kart = payload->kart;
+        if (payload->drift) payload->drift->driver = payload->kart;
     }
-    if (enabled && (motion->flags & 0x80000ULL) != 0 && payload->flashDelay == 0) {
-        DispatchEffect *effect = DrawEffect_SpawnDirect(KartFx_FlashOrbitTick);
+    if (enabled && (motion->mask & 0x80000ULL) != 0 && payload->flashDelay == 0) {
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_FlashOrbitTick);
         if (effect) {
-            effect->kart = payload->kart;
-            effect->index = payload->flashIndex;
+            effect->driver = payload->kart;
+            effect->variant = payload->flashIndex;
             payload->flashIndex = (payload->flashIndex + 1) % 4;
         }
         payload->flashDelay = 10;
     }
     if (payload->flashDelay) --payload->flashDelay;
-    if ((motion->flags & 0x80000ULL) != 0) payload->landDelay = 30;
-    else if (payload->landDelay && enabled && payload->kart->wingEnabled) {
-        DispatchEffect *effect = DrawEffect_SpawnDirect(KartFx_JumpLandPuffTick);
-        if (effect) effect->kart = payload->kart;
+    if ((motion->mask & 0x80000ULL) != 0) payload->landDelay = 30;
+    else if (payload->landDelay && enabled && payload->kart->visible_238) {
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_JumpLandPuffTick);
+        if (effect) effect->driver = payload->kart;
     }
     if (payload->landDelay) --payload->landDelay;
     if (enabled) {
         DispatchFlames flames = lbl_806DCF30;
-        if ((motion->flags & 0x20ULL) != 0) {
-            switch (motion->boostSide) {
+        if ((motion->mask & 0x20ULL) != 0) {
+            switch (motion->actionMode) {
             case 0: flames.side[0] = 1; flames.side[1] = 1; break;
             case 1: flames.side[0] = 1; break;
             case 2: flames.side[1] = 1; break;
@@ -96,95 +80,95 @@ extern "C" void KartFx_DispatchGroupA(void *, DispatchPayload *payload,
         }
         for (int i = 0; i < 2; ++i) {
             if (payload->boostPrevious[i] == 0 && flames.side[i] != 0) {
-                DispatchEffect *effect = DrawEffect_SpawnDirect(KartFx_Slot57_BoostFlameTick);
+                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Slot57_BoostFlameTick);
                 if (effect) {
-                    effect->kart = payload->kart;
-                    effect->index = i;
+                    effect->driver = payload->kart;
+                    effect->variant = i;
                 }
             }
         }
         payload->boostPrevious[0] = flames.side[0];
         payload->boostPrevious[1] = flames.side[1];
     }
-    if (enabled && (motion->flags & 0x0200000000000000ULL) != 0 && !payload->streak) {
+    if (enabled && (motion->mask & 0x0200000000000000ULL) != 0 && !payload->streak) {
         payload->streak = DrawEffect_SpawnDirect(KartFx_Slot5C_TripleStreakTick);
-        if (payload->streak) payload->streak->kart = payload->kart;
+        if (payload->streak) payload->streak->driver = payload->kart;
     }
-    if (enabled && (motion->flags & 0x2000ULL) != 0) {
-        DispatchEffect *effect = DrawEffect_SpawnDirect(KartFx_Slot50_RingExplodeTick);
-        if (effect) effect->kart = payload->kart;
+    if (enabled && (motion->mask & 0x2000ULL) != 0) {
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Slot50_RingExplodeTick);
+        if (effect) effect->driver = payload->kart;
     }
-    if ((motion->flags & 0x2000ULL) != 0 && payload->kart->wingEnabled) {
-        DispatchEffect *effect = DrawEffect_SpawnDirect(KartFx_Slot68_JumpDustSpawner);
-        if (effect) effect->kart = payload->kart;
+    if ((motion->mask & 0x2000ULL) != 0 && payload->kart->visible_238) {
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Slot68_JumpDustSpawner);
+        if (effect) effect->driver = payload->kart;
     }
-    if ((motion->flags & 0x200ULL) != 0 && payload->kart->wingEnabled) {
-        DispatchEffect *effect = DrawEffect_SpawnDirect(KartFx_DustStreamerSpawnerTick);
-        if (effect) effect->kart = payload->kart;
+    if ((motion->mask & 0x200ULL) != 0 && payload->kart->visible_238) {
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DustStreamerSpawnerTick);
+        if (effect) effect->driver = payload->kart;
     }
-    if ((Flag(motion, 0x800ULL) || (motion->flags & 0x200000000ULL) != 0 ||
-         (motion->flags & 0x4000000000ULL) != 0) && payload->kart->wingEnabled && !payload->spark) {
+    if ((Flag(motion, 0x800ULL) || (motion->mask & 0x200000000ULL) != 0 ||
+         (motion->mask & 0x4000000000ULL) != 0) && payload->kart->visible_238 && !payload->spark) {
         payload->spark = DrawEffect_SpawnDirect(KartFx_Slot60_DriftSparkTick);
         if (payload->spark) {
-            payload->spark->kart = payload->kart;
+            payload->spark->driver = payload->kart;
             KartFx_Slot60_DriftSparkTick(payload->spark);
         }
     }
     if (enabled && payload->auxAccel && payload->auxDelay == 0) {
-        DispatchEffect *effect = DrawEffect_SpawnDirect(KartFx_Slot4C_AuxAccelBurstTick);
-        if (effect) effect->kart = payload->kart;
+        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Slot4C_AuxAccelBurstTick);
+        if (effect) effect->driver = payload->kart;
         payload->auxDelay = 15;
     }
     if (payload->auxDelay) --payload->auxDelay;
-    if (enabled && (Flag(motion, 8ULL) || (motion->flags & 0x10ULL) != 0) && !payload->wheel) {
+    if (enabled && (Flag(motion, 8ULL) || (motion->mask & 0x10ULL) != 0) && !payload->wheel) {
         payload->wheel = DrawEffect_SpawnDirect(DrawEffect_Cb_KartWheel_DualSpawn);
-        if (payload->wheel) payload->wheel->kart = payload->kart;
+        if (payload->wheel) payload->wheel->driver = payload->kart;
     }
     if (enabled) {
         signed char edge = 0;
-        if (Flag(motion, 8ULL) || (motion->flags & 0x10ULL) != 0) edge = 1;
+        if (Flag(motion, 8ULL) || (motion->mask & 0x10ULL) != 0) edge = 1;
         if (payload->wheelPrevious == 0 && edge) {
-            DispatchEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_DualBurstSpawner_2x4);
-            if (effect) effect->kart = payload->kart;
+            DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_DualBurstSpawner_2x4);
+            if (effect) effect->driver = payload->kart;
         }
         payload->wheelPrevious = edge;
     }
-    if (enabled && (motion->flags & 0x40000ULL) != 0 &&
-        lbl_806D51BC <= payload->wheelSpeed && payload->wheelDelay == 0) {
+    if (enabled && (motion->mask & 0x40000ULL) != 0 &&
+        lbl_806D51BC <= payload->speed && payload->wheelDelay == 0) {
         for (int i = 0; i < 2; ++i) {
-            DispatchEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_WheelSpark_Bind4D);
+            DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_WheelSpark_Bind4D);
             if (effect) {
-                effect->index = (unsigned char)i;
-                effect->kart = payload->kart;
+                effect->variant = (unsigned char)i;
+                effect->driver = payload->kart;
             }
             payload->wheelDelay = 3;
         }
     }
     if (payload->wheelDelay) --payload->wheelDelay;
-    if ((motion->flags & 0x1000000000000000ULL) != 0 && !payload->fire) {
+    if ((motion->mask & 0x1000000000000000ULL) != 0 && !payload->fire) {
         payload->fire = DrawEffect_SpawnDirect(DrawEffect_Cb_KartFire_WithSE99);
-        if (payload->fire) payload->fire->kart = payload->kart;
+        if (payload->fire) payload->fire->driver = payload->kart;
     }
-    if ((motion->flags & 0x400000ULL) != 0 && !payload->status) {
+    if ((motion->mask & 0x400000ULL) != 0 && !payload->status) {
         payload->status = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemStatus_Bind0C);
-        if (payload->status) payload->status->kart = payload->kart;
+        if (payload->status) payload->status->driver = payload->kart;
     }
-    if (enabled && (motion->flags & 0x40000000ULL) != 0 && !payload->matrix) {
+    if (enabled && (motion->mask & 0x40000000ULL) != 0 && !payload->matrix) {
         payload->matrix = DrawEffect_SpawnDirect(DrawEffect_Cb_MatrixSourced_Bind63);
-        if (payload->matrix) payload->matrix->kart = payload->kart;
+        if (payload->matrix) payload->matrix->driver = payload->kart;
     }
-    if ((motion->flags & 0x2000000ULL) != 0 && !payload->trail) {
+    if ((motion->mask & 0x2000000ULL) != 0 && !payload->trail) {
         payload->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_KartTrail_Bind3E);
-        if (payload->trail) payload->trail->kart = payload->kart;
+        if (payload->trail) payload->trail->driver = payload->kart;
     }
-    if ((Flag(motion, 0x800ULL) || (motion->flags & 0x200000000ULL) != 0 ||
-         (motion->flags & 0x2000000000ULL) != 0) && payload->kart->wingEnabled == 0) {
-        DispatchEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_BurstSpawner_30Frame);
+    if ((Flag(motion, 0x800ULL) || (motion->mask & 0x200000000ULL) != 0 ||
+         (motion->mask & 0x2000000000ULL) != 0) && payload->kart->visible_238 == 0) {
+        DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_BurstSpawner_30Frame);
         if (effect) {
-            effect->kart = payload->kart;
-            if (Flag(motion, 0x800ULL)) effect->index = 0;
-            else if ((motion->flags & 0x200000000ULL) != 0) effect->index = 1;
-            else effect->index = 2;
+            effect->driver = payload->kart;
+            if (Flag(motion, 0x800ULL)) effect->variant = 0;
+            else if ((motion->mask & 0x200000000ULL) != 0) effect->variant = 1;
+            else effect->variant = 2;
         }
     }
 }
