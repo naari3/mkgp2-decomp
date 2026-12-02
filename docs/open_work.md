@@ -475,6 +475,15 @@ Tried without result this round:
 - Scene_8015B70C integer table address: `&table[lbl_806D1594]`, through an
   `index` local, `table + idx`, through a `models` pointer: all differ (the
   table is defined in the unit already).
+- Lane 3's non-const pointer finding (6e6bb5254) tried on the 2.x units of
+  this half: fn_8019ADF4 ApplyHorizontalForce with a `Vec3 *` or
+  `const Vec3 *` normal and no volatile: 38 to 230 lines; fn_801D92D0
+  ShowPanelIcon as FKShowIcon, with a `const FKPosition &`, or a pointer: 8+.
+- The remaining tools/extab_order.json entries mostly list the weak
+  destructors' extab records first and their extabindex records last (for
+  example HeapStats.c, StrPcb_Lifetime_nm1.cpp, FlowDispatcher_ScopedTimer.c);
+  generation order gives both tables the same order, so these look like the
+  original linker's doing rather than source order.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
