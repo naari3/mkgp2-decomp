@@ -2376,7 +2376,7 @@ C_REGION_END
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-struct InputPlayer_p1 {
+struct InputPlayer {
 virtual void v0();
 virtual void v1();
 virtual float v2();
@@ -2386,7 +2386,7 @@ virtual float StickLeft();
 virtual unsigned char Pressed(int mask);
 virtual unsigned char Held(int mask);
 };
-struct MenuItem_p1 {
+struct MenuItem {
 int x;
 int y;
 const char *text;
@@ -2408,10 +2408,10 @@ void *data;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
-InputPlayer_p1 *InputMgr_GetPlayer_p1(void *, int);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p1 *self, MenuItem_p1 *it, int sel)
+static inline void TestPage_DrawItems(TestPage_p1 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -2462,12 +2462,12 @@ VariantNames variants;
 OSCalendarTime t;
 void *boot;
 if (phase == 1) {
-if (InputMgr_GetPlayer_p1(GetInputManager(), 0)->Pressed(0x1000)) {
+if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x1000)) {
 self->next = 0;
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem_p1 (*)[])&SystemInfo_UI_data_803FDA94), 4);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&SystemInfo_UI_data_803FDA94), 4);
 if (self->text != 0) {
 days = *(DayNames *)(pool + 0x1B2C);
 variants = *(VariantNames *)(pool + 0x1B48);
@@ -2500,21 +2500,6 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-struct InputPlayer_p2 {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
-struct MenuItem_p2 {
-int x;
-int y;
-const char *text;
-};
 struct TestPage_p2 {
 unsigned char pad_0[8];
 int blink;
@@ -2532,10 +2517,10 @@ void *data;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
-InputPlayer_p2 *InputMgr_GetPlayer_p2(void *, int);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p2 *self, MenuItem_p2 *it, int sel)
+static inline void TestPage_DrawItems(TestPage_p2 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -2560,13 +2545,13 @@ void Backup_PublishShadowCopy_Inline(void);
 extern "C"int BackupMemoryInitialize_Page(TestPage_p2 *self, int phase)
 {
 char *pool = lbl_8030E598;
-InputPlayer_p2 *pl;
+InputPlayer *pl;
 if (phase == 0) {
 self->cursor = 3;
 self->sub = 0;
 }
 if (phase == 1) {
-pl = InputMgr_GetPlayer_p2(GetInputManager(), 0);
+pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->sub == 0) {
 if (pl->Pressed(0x800)) {
 self->blink = 0x1F;
@@ -2612,7 +2597,7 @@ self->sub = 0;
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem_p2 (*)[])&BackupMemoryInitialize_Page_data_803FDAE8), -1);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&BackupMemoryInitialize_Page_data_803FDAE8), -1);
 if (self->text != 0) {
 if (self->cursor == 0) {
 if (self->sub == 0) {
@@ -2706,21 +2691,6 @@ return 1;
 #pragma cplusplus off
 #pragma cplusplus on
 
-struct InputPlayer {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
-struct MenuItem {
-int x;
-int y;
-const char *text;
-};
 struct TestPage {
 unsigned char pad_0[8];
 int blink;
@@ -2954,21 +2924,6 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct InputPlayer_p5 {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
-struct MenuItem_p5 {
-int x;
-int y;
-const char *text;
-};
 struct TestPage_p5 {
 unsigned char pad_0[8];
 int blink;
@@ -2986,10 +2941,10 @@ void *data;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
-InputPlayer_p5 *InputMgr_GetPlayer_p5(void *, int);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p5 *self, MenuItem_p5 *it, int sel)
+static inline void TestPage_DrawItems(TestPage_p5 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -3014,7 +2969,7 @@ extern "C"int Stats_PacketStats_UI(TestPage_p5 *self, int phase, int unused)
 char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
-InputPlayer_p5 *input = InputMgr_GetPlayer_p5(GetInputManager(), 0);
+InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (input->Pressed(0x800)) {
 self->blink = 31;
 if (++self->cursor > 1) self->cursor = 0;
@@ -3072,13 +3027,13 @@ ratio25 = ratio26 = ratio27 = ratio28 = ratio29 = ratio30 = ratio31 = ratio32 = 
 int row;
 if (self->variant != 2) {
 if (self->variant == 0)
-TestPage_DrawItems(self, (MenuItem_p5 *)(tables + 0x1520), self->cursor + 13);
+TestPage_DrawItems(self, (MenuItem *)(tables + 0x1520), self->cursor + 13);
 else
-TestPage_DrawItems(self, (MenuItem_p5 *)(tables + 0x15F8), self->cursor + 13);
+TestPage_DrawItems(self, (MenuItem *)(tables + 0x15F8), self->cursor + 13);
 DrawText(self->text, 420, 96, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * ratio0);
 row = 7;
 } else {
-TestPage_DrawItems(self, (MenuItem_p5 *)(tables + 0x16D0), self->cursor + 12);
+TestPage_DrawItems(self, (MenuItem *)(tables + 0x16D0), self->cursor + 12);
 row = 6;
 }
 DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_806D2D80, (int)total);
@@ -3108,21 +3063,6 @@ return 1;
 
 #pragma use_lmw_stmw on
 
-struct InputPlayer_p6 {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
-struct MenuItem_p6 {
-int x;
-int y;
-const char *text;
-};
 struct TestPage_p6 {
 unsigned char pad_0[8];
 int blink;
@@ -3140,10 +3080,10 @@ void *data;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
-InputPlayer_p6 *InputMgr_GetPlayer_p6(void *, int);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p6 *self, MenuItem_p6 *it, int sel)
+static inline void TestPage_DrawItems(TestPage_p6 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -3169,7 +3109,7 @@ int NetDiag_PacketPage(TestPage_p6 *self, int phase, int arg)
 char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
-InputPlayer_p6 *input = InputMgr_GetPlayer_p6(GetInputManager(), 0);
+InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (input->Pressed(0x800)) {
 self->blink = 31;
 if (++self->cursor > 1) self->cursor = 0;
@@ -3227,14 +3167,14 @@ ratio25 = ratio26 = ratio27 = ratio28 = ratio29 = ratio30 = ratio31 = ratio32 = 
 }
 if (self->variant != 2) {
 if (self->variant == 0)
-TestPage_DrawItems(self, (MenuItem_p6 *)(tables + 0x12A4), self->cursor + 13);
+TestPage_DrawItems(self, (MenuItem *)(tables + 0x12A4), self->cursor + 13);
 else
-TestPage_DrawItems(self, (MenuItem_p6 *)(tables + 0x137C), self->cursor + 13);
+TestPage_DrawItems(self, (MenuItem *)(tables + 0x137C), self->cursor + 13);
 DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_806D2D80, (int)total);
 DrawText(self->text, 420, 96, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * ratio0);
 row = 8;
 } else {
-TestPage_DrawItems(self, (MenuItem_p6 *)(tables + 0x1454), self->cursor + 12);
+TestPage_DrawItems(self, (MenuItem *)(tables + 0x1454), self->cursor + 12);
 DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_806D2D80, total);
 row = 6;
 }
@@ -3258,21 +3198,6 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct InputPlayer_p7 {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
-struct MenuItem_p7 {
-int x;
-int y;
-const char *text;
-};
 struct TestPage_p7 {
 unsigned char pad_0[8];
 int blink;
@@ -3290,10 +3215,10 @@ void *data;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
-InputPlayer_p7 *InputMgr_GetPlayer_p7(void *, int);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p7 *self, MenuItem_p7 *it, int sel)
+static inline void TestPage_DrawItems(TestPage_p7 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -3326,7 +3251,7 @@ void NetDiag_PacketPage_p7(TestPage_p7 *self, int phase, int arg);
 
 extern "C"int Stats_Display_UI(TestPage_p7 *self, int phase)
 {
-InputPlayer_p7 *pl;
+InputPlayer *pl;
 NetStats_p7 *st;
 unsigned int total;
 float ratio;
@@ -3335,7 +3260,7 @@ if (phase == 0) {
 self->cursor = 0;
 }
 if (phase == 1) {
-pl = InputMgr_GetPlayer_p7(GetInputManager(), 0);
+pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (pl->Pressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 1) {
@@ -3359,11 +3284,11 @@ if (total == 0) {
 ratio = 0.0f;
 }
 if (self->variant != 2) {
-TestPage_DrawItems(self, (*(MenuItem_p7 (*)[])&Stats_Display_UI_data_803FD0C8), self->cursor + 10);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&Stats_Display_UI_data_803FD0C8), self->cursor + 10);
 DrawText(self->text, 0x1A4, 0x60, 7, 1.0f, lbl_80310478, 100.0f * ratio);
 row = 6;
 } else {
-TestPage_DrawItems(self, (*(MenuItem_p7 (*)[])&Stats_Display_UI_data_803FD17C), self->cursor + 9);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&Stats_Display_UI_data_803FD17C), self->cursor + 9);
 row = 5;
 }
 DrawText(self->text, 0x1A4, 0x48, 7, 1.0f, lbl_806D2D80, total);
@@ -3391,21 +3316,6 @@ return 1;
 
 #pragma exceptions on
 
-struct InputPlayer_p8 {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
-struct MenuItem_p8 {
-int x;
-int y;
-const char *text;
-};
 struct TestPage_p8 {
 unsigned char pad_0[8];
 int blink;
@@ -3423,10 +3333,10 @@ void *data;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
-InputPlayer_p8 *InputMgr_GetPlayer_p8(void *, int);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p8 *self, MenuItem_p8 *it, int sel)
+static inline void TestPage_DrawItems(TestPage_p8 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -3446,7 +3356,7 @@ int NetDiag_PacketRatioPage(TestPage_p8 *self, int phase, int arg)
 {
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
-InputPlayer_p8 *input = InputMgr_GetPlayer_p8(GetInputManager(), 0);
+InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (input->Pressed(0x800)) {
 self->blink = 31;
 if (++self->cursor > 1) self->cursor = 0;
@@ -3476,7 +3386,7 @@ if (total == 0) {
 r0 = r1 = r8 = r9 = r5 = r6 = r7 = r2 = r3 = r4 = lbl_806D2D70;
 }
 if (self->variant != 2) {
-TestPage_DrawItems(self, (*(MenuItem_p8 (*)[])&NetDiag_PacketRatioPage_data_803FCF24), self->cursor + 15);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&NetDiag_PacketRatioPage_data_803FCF24), self->cursor + 15);
 DrawText(self->text, 420, 48, 7, lbl_806D2D44, lbl_806D2D80, ((unsigned int *)self->data)[0x28C/4]);
 DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r0);
 DrawText(self->text, 420, 96, 7, lbl_806D2D44, lbl_806D2D80, ((unsigned int *)self->data)[0x294/4]);
@@ -3484,7 +3394,7 @@ DrawText(self->text, 420, 120, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r1)
 DrawText(self->text, 420, 144, 7, lbl_806D2D44, lbl_806D2D80, ((unsigned int *)self->data)[0x29C/4]);
 row = 8;
 } else {
-TestPage_DrawItems(self, (*(MenuItem_p8 (*)[])&NetDiag_PacketRatioPage_data_803FD014), self->cursor + 10);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&NetDiag_PacketRatioPage_data_803FD014), self->cursor + 10);
 row = 3;
 }
 DrawText(self->text, 420, row * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r2);
@@ -3509,21 +3419,6 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-struct InputPlayer_p9 {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
-struct MenuItem_p9 {
-int x;
-int y;
-const char *text;
-};
 struct TestPage_p9 {
 unsigned char pad_0[8];
 int blink;
@@ -3541,10 +3436,10 @@ void *data;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
-InputPlayer_p9 *InputMgr_GetPlayer_p9(void *, int);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p9 *self, MenuItem_p9 *it, int sel)
+static inline void TestPage_DrawItems(TestPage_p9 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -3578,7 +3473,7 @@ DrawText(self->text, 0x1A4, y, 7, 1.0f, OperationTime_Page_rodata_803104C4, secs
 
 extern "C"int OperationTime_Page(TestPage_p9 *self, int phase)
 {
-InputPlayer_p9 *pl;
+InputPlayer *pl;
 OperationStats *st;
 unsigned int life;
 unsigned int play;
@@ -3588,7 +3483,7 @@ if (phase == 0) {
 self->cursor = 0;
 }
 if (phase == 1) {
-pl = InputMgr_GetPlayer_p9(GetInputManager(), 0);
+pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (pl->Pressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 1) {
@@ -3606,7 +3501,7 @@ self->next = 0;
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem_p9 (*)[])&OperationTime_Page_data_803FCE88), self->cursor + 8);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&OperationTime_Page_data_803FCE88), self->cursor + 8);
 if (self->text != 0) {
 life = OperationClock_GetLifetimeSeconds();
 st = (OperationStats *)self->data;
@@ -3841,21 +3736,6 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-struct InputPlayer_p11 {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
-struct MenuItem_p11 {
-int x;
-int y;
-const char *text;
-};
 struct TestPage_p11 {
 unsigned char pad_0[8];
 int blink;
@@ -3873,10 +3753,10 @@ void *data;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
-InputPlayer_p11 *InputMgr_GetPlayer_p11(void *, int);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p11 *self, MenuItem_p11 *it, int sel)
+static inline void TestPage_DrawItems(TestPage_p11 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -3904,13 +3784,13 @@ void Backup_PublishShadowCopy_Inline(void);
 
 extern "C"int CabinetSetting_Page(TestPage_p11 *self, int phase)
 {
-InputPlayer_p11 *pl;
+InputPlayer *pl;
 CabinetSettings *cs;
 if (phase == 0) {
 self->cursor = 2;
 }
 if (phase == 1) {
-pl = InputMgr_GetPlayer_p11(GetInputManager(), 0);
+pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (pl->Pressed(0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 2) {
@@ -3941,7 +3821,7 @@ self->next = 0;
 }
 }
 if (phase == 2) {
-TestPage_DrawItems(self, (*(MenuItem_p11 (*)[])&CabinetSetting_Page_data_803FCDEC), self->cursor + 2);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&CabinetSetting_Page_data_803FCDEC), self->cursor + 2);
 if (self->text != 0) {
 DrawText(self->text, 0x16C, 0x30, 2, 1.0f, lbl_806D2DA4);
 if (((CabinetSettings *)self->data)->flagA != 0) {
@@ -6332,21 +6212,6 @@ return 1;
 #pragma cplusplus off
 #pragma cplusplus on
 
-struct InputPlayer_p23 {
-virtual void v0();
-virtual void v1();
-virtual float v2();
-virtual void v3();
-virtual float StickRight();
-virtual float StickLeft();
-virtual unsigned char Pressed(int mask);
-virtual unsigned char Held(int mask);
-};
-struct MenuItem_p23 {
-int x;
-int y;
-const char *text;
-};
 struct TestPage_p23 {
 unsigned char pad_0[8];
 int blink;
@@ -6364,10 +6229,10 @@ void *data;
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
-InputPlayer_p23 *InputMgr_GetPlayer_p23(void *, int);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p23 *self, MenuItem_p23 *it, int sel)
+static inline void TestPage_DrawItems(TestPage_p23 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -6426,7 +6291,7 @@ else self->cursor = arg;
 if (CardRW_TestTopMenu_Page_bss_806D1108 == 0) CardPrintJob_KickFontTransfer();
 }
 if (phase == 1) {
-InputPlayer_p23 *input = InputMgr_GetPlayer_p23(GetInputManager(), 0);
+InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->error != 1) {
 if (input->Pressed(0x1000)) self->next = 0;
 return 1;
@@ -6496,7 +6361,7 @@ DrawText(self->text, 84, 264, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80
 if (self->blink <= 30)
 DrawText(self->text, 154, 216, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80310A0C);
 } else {
-TestPage_DrawItems((TestPage_p23 *)self, (*(MenuItem_p23 (*)[])&CardRW_TestTopMenu_Page_data_803FC8B8), self->cursor + 1);
+TestPage_DrawItems((TestPage_p23 *)self, (*(MenuItem (*)[])&CardRW_TestTopMenu_Page_data_803FC8B8), self->cursor + 1);
 }
 }
 return 1;
@@ -7144,2222 +7009,2222 @@ return 1;
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 C_REGION_BEGIN
-typedef signed char s8_p27;
-typedef unsigned char u8_p27;
-typedef signed short int s16_p27;
-typedef unsigned short int u16_p27;
-typedef signed long s32_p27;
-typedef unsigned long u32_p27;
-typedef signed long long int s64_p27;
-typedef unsigned long long int u64_p27;
-typedef float f32_p27;
-typedef double f64_p27;
-typedef char *Ptr_p27;
-typedef int BOOL_p27;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short int s16;
+typedef unsigned short int u16;
+typedef signed long s32;
+typedef unsigned long u32;
+typedef signed long long int s64;
+typedef unsigned long long int u64;
+typedef float f32;
+typedef double f64;
+typedef char *Ptr;
+typedef int BOOL;
 typedef struct {
-char gpr_p27;
-char fpr_p27;
-char reserved_p27[2];
-char* input_arg_area_p27;
-char* reg_save_area_p27;
+char gpr;
+char fpr;
+char reserved[2];
+char* input_arg_area;
+char* reg_save_area;
 } __va_list[1];
-typedef __va_list va_list_p27;
-void* __va_arg(va_list_p27 v_list_p27, unsigned char type_p27);
-int puts_p27(const char *s_p27);
-int printf_p27(const char *, ...);
-int sprintf_p27(char *s_p27, const char *format_p27, ...);
-int vprintf_p27(const char *format_p27, va_list_p27 arg_p27);
-int vsprintf_p27(char *s_p27, const char *format_p27, va_list_p27 arg_p27);
-typedef unsigned int size_t_p27;
-void *memcpy_p27(void *dest_p27, const void *src_p27, size_t_p27 num_p27);
-void *memmove_p27(void *dest_p27, const void *src_p27, size_t_p27 num_p27);
-void *memset_p27(void *dest_p27, int ch_p27, size_t_p27 count_p27);
-int memcmp_p27(const void *ptr1_p27, const void *ptr2_p27, size_t_p27 num_p27);
-size_t_p27 strlen_p27(const char *s_p27);
-char *strcpy_p27(char *dest_p27, const char *src_p27);
-char *strncpy_p27(char *dest_p27, const char *src_p27, size_t_p27 num_p27);
-int strcmp_p27(const char *s1_p27, const char *s2_p27);
-int strncmp_p27(const char *s1_p27, const char *s2_p27, size_t_p27 n_p27);
-char *strncat_p27(char *dest_p27, const char *src_p27, size_t_p27 n_p27);
-char *strchr_p27(const char *str_p27, int c_p27);
-int tolower_p27(int c_p27);
-float powf_p27(float x_p27, float y_p27);
-float tanf_p27(float);
-extern float sinf_p27(float);
-extern float cosf_p27(float);
-extern float acosf_p27(float);
-extern float atan2f_p27(float, float);
-typedef u8_p27 GXBool_p27;
-typedef enum _GXProjectionType_p27 {
-GX_PERSPECTIVE_p27,
-GX_ORTHOGRAPHIC_p27,
-} GXProjectionType_p27;
-typedef enum _GXCompare_p27 {
-GX_NEVER_p27,
-GX_LESS_p27,
-GX_EQUAL_p27,
-GX_LEQUAL_p27,
-GX_GREATER_p27,
-GX_NEQUAL_p27,
-GX_GEQUAL_p27,
-GX_ALWAYS_p27,
-} GXCompare_p27;
-typedef enum _GXAlphaOp_p27 {
-GX_AOP_AND_p27,
-GX_AOP_OR_p27,
-GX_AOP_XOR_p27,
-GX_AOP_XNOR_p27,
-GX_MAX_ALPHAOP_p27,
-} GXAlphaOp_p27;
-typedef enum _GXZFmt16_p27 {
-GX_ZC_LINEAR_p27,
-GX_ZC_NEAR_p27,
-GX_ZC_MID_p27,
-GX_ZC_FAR_p27,
-} GXZFmt16_p27;
-typedef enum _GXGamma_p27 {
-GX_GM_1_0_p27,
-GX_GM_1_7_p27,
-GX_GM_2_2_p27,
-} GXGamma_p27;
-typedef enum _GXPixelFmt_p27 {
-GX_PF_RGB8_Z24_p27,
-GX_PF_RGBA6_Z24_p27,
-GX_PF_RGB565_Z16_p27,
-GX_PF_Z24_p27,
-GX_PF_Y8_p27,
-GX_PF_U8_p27,
-GX_PF_V8_p27,
-GX_PF_YUV420_p27,
-} GXPixelFmt_p27;
-typedef enum _GXPrimitive_p27 {
-GX_QUADS_p27 = 0x80,
-GX_TRIANGLES_p27 = 0x90,
-GX_TRIANGLESTRIP_p27 = 0x98,
-GX_TRIANGLEFAN_p27 = 0xA0,
-GX_LINES_p27 = 0xA8,
-GX_LINESTRIP_p27 = 0xB0,
-GX_POINTS_p27 = 0xB8,
-} GXPrimitive_p27;
-typedef enum _GXVtxFmt_p27 {
-GX_VTXFMT0_p27,
-GX_VTXFMT1_p27,
-GX_VTXFMT2_p27,
-GX_VTXFMT3_p27,
-GX_VTXFMT4_p27,
-GX_VTXFMT5_p27,
-GX_VTXFMT6_p27,
-GX_VTXFMT7_p27,
-GX_MAX_VTXFMT_p27,
-} GXVtxFmt_p27;
-typedef enum _GXAttr_p27 {
-GX_VA_PNMTXIDX_p27,
-GX_VA_TEX0MTXIDX_p27,
-GX_VA_TEX1MTXIDX_p27,
-GX_VA_TEX2MTXIDX_p27,
-GX_VA_TEX3MTXIDX_p27,
-GX_VA_TEX4MTXIDX_p27,
-GX_VA_TEX5MTXIDX_p27,
-GX_VA_TEX6MTXIDX_p27,
-GX_VA_TEX7MTXIDX_p27,
-GX_VA_POS_p27,
-GX_VA_NRM_p27,
-GX_VA_CLR0_p27,
-GX_VA_CLR1_p27,
-GX_VA_TEX0_p27,
-GX_VA_TEX1_p27,
-GX_VA_TEX2_p27,
-GX_VA_TEX3_p27,
-GX_VA_TEX4_p27,
-GX_VA_TEX5_p27,
-GX_VA_TEX6_p27,
-GX_VA_TEX7_p27,
-GX_POS_MTX_ARRAY_p27,
-GX_NRM_MTX_ARRAY_p27,
-GX_TEX_MTX_ARRAY_p27,
-GX_LIGHT_ARRAY_p27,
-GX_VA_NBT_p27,
-GX_VA_MAX_ATTR_p27,
-GX_VA_NULL_p27 = 0xFF,
-} GXAttr_p27;
-typedef enum _GXAttrType_p27 {
-GX_NONE_p27,
-GX_DIRECT_p27,
-GX_INDEX8_p27,
-GX_INDEX16_p27,
-} GXAttrType_p27;
-typedef enum _GXTexFmt_p27 {
-GX_TF_I4_p27 = 0x0,
-GX_TF_I8_p27 = 0x1,
-GX_TF_IA4_p27 = 0x2,
-GX_TF_IA8_p27 = 0x3,
-GX_TF_RGB565_p27 = 0x4,
-GX_TF_RGB5A3_p27 = 0x5,
-GX_TF_RGBA8_p27 = 0x6,
-GX_TF_CMPR_p27 = 0xE,
-GX_CTF_R4_p27 = 0x0 | 0x20 ,
-GX_CTF_RA4_p27 = 0x2 | 0x20 ,
-GX_CTF_RA8_p27 = 0x3 | 0x20 ,
-GX_CTF_YUVA8_p27 = 0x6 | 0x20 ,
-GX_CTF_A8_p27 = 0x7 | 0x20 ,
-GX_CTF_R8_p27 = 0x8 | 0x20 ,
-GX_CTF_G8_p27 = 0x9 | 0x20 ,
-GX_CTF_B8_p27 = 0xA | 0x20 ,
-GX_CTF_RG8_p27 = 0xB | 0x20 ,
-GX_CTF_GB8_p27 = 0xC | 0x20 ,
-GX_TF_Z8_p27 = 0x1 | 0x10 ,
-GX_TF_Z16_p27 = 0x3 | 0x10 ,
-GX_TF_Z24X8_p27 = 0x6 | 0x10 ,
-GX_CTF_Z4_p27 = 0x0 | 0x10 | 0x20 ,
-GX_CTF_Z8M_p27 = 0x9 | 0x10 | 0x20 ,
-GX_CTF_Z8L_p27 = 0xA | 0x10 | 0x20 ,
-GX_CTF_Z16L_p27 = 0xC | 0x10 | 0x20 ,
-GX_TF_A8_p27 = GX_CTF_A8_p27,
-} GXTexFmt_p27;
-typedef enum _GXCITexFmt_p27 {
-GX_TF_C4_p27 = 0x8,
-GX_TF_C8_p27 = 0x9,
-GX_TF_C14X2_p27 = 0xA,
-} GXCITexFmt_p27;
-typedef enum _GXTexWrapMode_p27 {
-GX_CLAMP_p27,
-GX_REPEAT_p27,
-GX_MIRROR_p27,
-GX_MAX_TEXWRAPMODE_p27,
-} GXTexWrapMode_p27;
-typedef enum _GXTexFilter_p27 {
-GX_NEAR_p27,
-GX_LINEAR_p27,
-GX_NEAR_MIP_NEAR_p27,
-GX_LIN_MIP_NEAR_p27,
-GX_NEAR_MIP_LIN_p27,
-GX_LIN_MIP_LIN_p27,
-} GXTexFilter_p27;
-typedef enum _GXAnisotropy_p27 {
-GX_ANISO_1_p27,
-GX_ANISO_2_p27,
-GX_ANISO_4_p27,
-GX_MAX_ANISOTROPY_p27,
-} GXAnisotropy_p27;
-typedef enum _GXTexMapID_p27 {
-GX_TEXMAP0_p27,
-GX_TEXMAP1_p27,
-GX_TEXMAP2_p27,
-GX_TEXMAP3_p27,
-GX_TEXMAP4_p27,
-GX_TEXMAP5_p27,
-GX_TEXMAP6_p27,
-GX_TEXMAP7_p27,
-GX_MAX_TEXMAP_p27,
-GX_TEXMAP_NULL_p27 = 0xFF,
-GX_TEX_DISABLE_p27 = 0x100,
-} GXTexMapID_p27;
-typedef enum _GXTexCoordID_p27 {
-GX_TEXCOORD0_p27,
-GX_TEXCOORD1_p27,
-GX_TEXCOORD2_p27,
-GX_TEXCOORD3_p27,
-GX_TEXCOORD4_p27,
-GX_TEXCOORD5_p27,
-GX_TEXCOORD6_p27,
-GX_TEXCOORD7_p27,
-GX_MAX_TEXCOORD_p27,
-GX_TEXCOORD_NULL_p27 = 0xFF,
-} GXTexCoordID_p27;
-typedef enum _GXTevStageID_p27 {
-GX_TEVSTAGE0_p27,
-GX_TEVSTAGE1_p27,
-GX_TEVSTAGE2_p27,
-GX_TEVSTAGE3_p27,
-GX_TEVSTAGE4_p27,
-GX_TEVSTAGE5_p27,
-GX_TEVSTAGE6_p27,
-GX_TEVSTAGE7_p27,
-GX_TEVSTAGE8_p27,
-GX_TEVSTAGE9_p27,
-GX_TEVSTAGE10_p27,
-GX_TEVSTAGE11_p27,
-GX_TEVSTAGE12_p27,
-GX_TEVSTAGE13_p27,
-GX_TEVSTAGE14_p27,
-GX_TEVSTAGE15_p27,
-GX_MAX_TEVSTAGE_p27,
-} GXTevStageID_p27;
-typedef enum _GXTevMode_p27 {
-GX_MODULATE_p27,
-GX_DECAL_p27,
-GX_BLEND_p27,
-GX_REPLACE_p27,
-GX_PASSCLR_p27,
-} GXTevMode_p27;
-typedef enum _GXTexMtxType_p27 {
-GX_MTX3x4_p27,
-GX_MTX2x4_p27,
-} GXTexMtxType_p27;
-typedef enum _GXTexGenType_p27 {
-GX_TG_MTX3x4_p27,
-GX_TG_MTX2x4_p27,
-GX_TG_BUMP0_p27,
-GX_TG_BUMP1_p27,
-GX_TG_BUMP2_p27,
-GX_TG_BUMP3_p27,
-GX_TG_BUMP4_p27,
-GX_TG_BUMP5_p27,
-GX_TG_BUMP6_p27,
-GX_TG_BUMP7_p27,
-GX_TG_SRTG_p27,
-} GXTexGenType_p27;
-typedef enum _GXPosNrmMtx_p27 {
-GX_PNMTX0_p27 = 0,
-GX_PNMTX1_p27 = 3,
-GX_PNMTX2_p27 = 6,
-GX_PNMTX3_p27 = 9,
-GX_PNMTX4_p27 = 12,
-GX_PNMTX5_p27 = 15,
-GX_PNMTX6_p27 = 18,
-GX_PNMTX7_p27 = 21,
-GX_PNMTX8_p27 = 24,
-GX_PNMTX9_p27 = 27,
-} GXPosNrmMtx_p27;
-typedef enum _GXTexMtx_p27 {
-GX_TEXMTX0_p27 = 30,
-GX_TEXMTX1_p27 = 33,
-GX_TEXMTX2_p27 = 36,
-GX_TEXMTX3_p27 = 39,
-GX_TEXMTX4_p27 = 42,
-GX_TEXMTX5_p27 = 45,
-GX_TEXMTX6_p27 = 48,
-GX_TEXMTX7_p27 = 51,
-GX_TEXMTX8_p27 = 54,
-GX_TEXMTX9_p27 = 57,
-GX_IDENTITY_p27 = 60,
-} GXTexMtx_p27;
-typedef enum _GXChannelID_p27 {
-GX_COLOR0_p27,
-GX_COLOR1_p27,
-GX_ALPHA0_p27,
-GX_ALPHA1_p27,
-GX_COLOR0A0_p27,
-GX_COLOR1A1_p27,
-GX_COLOR_ZERO_p27,
-GX_ALPHA_BUMP_p27,
-GX_ALPHA_BUMPN_p27,
-GX_COLOR_NULL_p27 = 0xFF,
-} GXChannelID_p27;
-typedef enum _GXTexGenSrc_p27 {
-GX_TG_POS_p27,
-GX_TG_NRM_p27,
-GX_TG_BINRM_p27,
-GX_TG_TANGENT_p27,
-GX_TG_TEX0_p27,
-GX_TG_TEX1_p27,
-GX_TG_TEX2_p27,
-GX_TG_TEX3_p27,
-GX_TG_TEX4_p27,
-GX_TG_TEX5_p27,
-GX_TG_TEX6_p27,
-GX_TG_TEX7_p27,
-GX_TG_TEXCOORD0_p27,
-GX_TG_TEXCOORD1_p27,
-GX_TG_TEXCOORD2_p27,
-GX_TG_TEXCOORD3_p27,
-GX_TG_TEXCOORD4_p27,
-GX_TG_TEXCOORD5_p27,
-GX_TG_TEXCOORD6_p27,
-GX_TG_COLOR0_p27,
-GX_TG_COLOR1_p27,
-} GXTexGenSrc_p27;
-typedef enum _GXBlendMode_p27 {
-GX_BM_NONE_p27,
-GX_BM_BLEND_p27,
-GX_BM_LOGIC_p27,
-GX_BM_SUBTRACT_p27,
-GX_MAX_BLENDMODE_p27,
-} GXBlendMode_p27;
-typedef enum _GXBlendFactor_p27 {
-GX_BL_ZERO_p27,
-GX_BL_ONE_p27,
-GX_BL_SRCCLR_p27,
-GX_BL_INVSRCCLR_p27,
-GX_BL_SRCALPHA_p27,
-GX_BL_INVSRCALPHA_p27,
-GX_BL_DSTALPHA_p27,
-GX_BL_INVDSTALPHA_p27,
-GX_BL_DSTCLR_p27 = GX_BL_SRCCLR_p27,
-GX_BL_INVDSTCLR_p27 = GX_BL_INVSRCCLR_p27,
-} GXBlendFactor_p27;
-typedef enum _GXLogicOp_p27 {
-GX_LO_CLEAR_p27,
-GX_LO_AND_p27,
-GX_LO_REVAND_p27,
-GX_LO_COPY_p27,
-GX_LO_INVAND_p27,
-GX_LO_NOOP_p27,
-GX_LO_XOR_p27,
-GX_LO_OR_p27,
-GX_LO_NOR_p27,
-GX_LO_EQUIV_p27,
-GX_LO_INV_p27,
-GX_LO_REVOR_p27,
-GX_LO_INVCOPY_p27,
-GX_LO_INVOR_p27,
-GX_LO_NAND_p27,
-GX_LO_SET_p27,
-} GXLogicOp_p27;
-typedef enum _GXCompCnt_p27 {
-GX_POS_XY_p27 = 0,
-GX_POS_XYZ_p27 = 1,
-GX_NRM_XYZ_p27 = 0,
-GX_NRM_NBT_p27 = 1,
-GX_NRM_NBT3_p27 = 2,
-GX_CLR_RGB_p27 = 0,
-GX_CLR_RGBA_p27 = 1,
-GX_TEX_S_p27 = 0,
-GX_TEX_ST_p27 = 1,
-} GXCompCnt_p27;
-typedef enum _GXCompType_p27 {
-GX_U8_p27 = 0,
-GX_S8_p27 = 1,
-GX_U16_p27 = 2,
-GX_S16_p27 = 3,
-GX_F32_p27 = 4,
-GX_RGB565_p27 = 0,
-GX_RGB8_p27 = 1,
-GX_RGBX8_p27 = 2,
-GX_RGBA4_p27 = 3,
-GX_RGBA6_p27 = 4,
-GX_RGBA8_p27 = 5,
-} GXCompType_p27;
-typedef enum _GXPTTexMtx_p27 {
-GX_PTTEXMTX0_p27 = 64,
-GX_PTTEXMTX1_p27 = 67,
-GX_PTTEXMTX2_p27 = 70,
-GX_PTTEXMTX3_p27 = 73,
-GX_PTTEXMTX4_p27 = 76,
-GX_PTTEXMTX5_p27 = 79,
-GX_PTTEXMTX6_p27 = 82,
-GX_PTTEXMTX7_p27 = 85,
-GX_PTTEXMTX8_p27 = 88,
-GX_PTTEXMTX9_p27 = 91,
-GX_PTTEXMTX10_p27 = 94,
-GX_PTTEXMTX11_p27 = 97,
-GX_PTTEXMTX12_p27 = 100,
-GX_PTTEXMTX13_p27 = 103,
-GX_PTTEXMTX14_p27 = 106,
-GX_PTTEXMTX15_p27 = 109,
-GX_PTTEXMTX16_p27 = 112,
-GX_PTTEXMTX17_p27 = 115,
-GX_PTTEXMTX18_p27 = 118,
-GX_PTTEXMTX19_p27 = 121,
-GX_PTIDENTITY_p27 = 125,
-} GXPTTexMtx_p27;
-typedef enum _GXTevRegID_p27 {
-GX_TEVPREV_p27,
-GX_TEVREG0_p27,
-GX_TEVREG1_p27,
-GX_TEVREG2_p27,
-GX_MAX_TEVREG_p27,
-} GXTevRegID_p27;
-typedef enum _GXDiffuseFn_p27 {
-GX_DF_NONE_p27,
-GX_DF_SIGN_p27,
-GX_DF_CLAMP_p27,
-} GXDiffuseFn_p27;
-typedef enum _GXColorSrc_p27 {
-GX_SRC_REG_p27,
-GX_SRC_VTX_p27,
-} GXColorSrc_p27;
-typedef enum _GXAttnFn_p27 {
-GX_AF_SPEC_p27,
-GX_AF_SPOT_p27,
-GX_AF_NONE_p27,
-} GXAttnFn_p27;
-typedef enum _GXLightID_p27 {
-GX_LIGHT0_p27 = 0x001,
-GX_LIGHT1_p27 = 0x002,
-GX_LIGHT2_p27 = 0x004,
-GX_LIGHT3_p27 = 0x008,
-GX_LIGHT4_p27 = 0x010,
-GX_LIGHT5_p27 = 0x020,
-GX_LIGHT6_p27 = 0x040,
-GX_LIGHT7_p27 = 0x080,
-GX_MAX_LIGHT_p27 = 0x100,
-GX_LIGHT_NULL_p27 = 0,
-} GXLightID_p27;
-typedef enum _GXTexOffset_p27 {
-GX_TO_ZERO_p27,
-GX_TO_SIXTEENTH_p27,
-GX_TO_EIGHTH_p27,
-GX_TO_FOURTH_p27,
-GX_TO_HALF_p27,
-GX_TO_ONE_p27,
-GX_MAX_TEXOFFSET_p27,
-} GXTexOffset_p27;
-typedef enum _GXSpotFn_p27 {
-GX_SP_OFF_p27,
-GX_SP_FLAT_p27,
-GX_SP_COS_p27,
-GX_SP_COS2_p27,
-GX_SP_SHARP_p27,
-GX_SP_RING1_p27,
-GX_SP_RING2_p27,
-} GXSpotFn_p27;
-typedef enum _GXDistAttnFn_p27 {
-GX_DA_OFF_p27,
-GX_DA_GENTLE_p27,
-GX_DA_MEDIUM_p27,
-GX_DA_STEEP_p27,
-} GXDistAttnFn_p27;
-typedef enum _GXCullMode_p27 {
-GX_CULL_NONE_p27,
-GX_CULL_FRONT_p27,
-GX_CULL_BACK_p27,
-GX_CULL_ALL_p27
-} GXCullMode_p27;
-typedef enum _GXTevSwapSel_p27 {
-GX_TEV_SWAP0_p27 = 0,
-GX_TEV_SWAP1_p27,
-GX_TEV_SWAP2_p27,
-GX_TEV_SWAP3_p27,
-GX_MAX_TEVSWAP_p27
-} GXTevSwapSel_p27;
-typedef enum _GXTevColorChan_p27 {
-GX_CH_RED_p27 = 0,
-GX_CH_GREEN_p27,
-GX_CH_BLUE_p27,
-GX_CH_ALPHA_p27
-} GXTevColorChan_p27;
-typedef enum _GXFogType_p27 {
-GX_FOG_NONE_p27 = 0,
-GX_FOG_PERSP_LIN_p27 = 2,
-GX_FOG_PERSP_EXP_p27 = 4,
-GX_FOG_PERSP_EXP2_p27 = 5,
-GX_FOG_PERSP_REVEXP_p27 = 6,
-GX_FOG_PERSP_REVEXP2_p27 = 7,
-GX_FOG_ORTHO_LIN_p27 = 10,
-GX_FOG_ORTHO_EXP_p27 = 12,
-GX_FOG_ORTHO_EXP2_p27 = 13,
-GX_FOG_ORTHO_REVEXP_p27 = 14,
-GX_FOG_ORTHO_REVEXP2_p27 = 15,
-GX_FOG_LIN_p27 = 2,
-GX_FOG_EXP_p27 = 4,
-GX_FOG_EXP2_p27 = 5,
-GX_FOG_REVEXP_p27 = 6,
-GX_FOG_REVEXP2_p27 = 7,
-} GXFogType_p27;
-typedef enum _GXTevColorArg_p27 {
-GX_CC_CPREV_p27 = 0,
-GX_CC_APREV_p27 = 1,
-GX_CC_C0_p27 = 2,
-GX_CC_A0_p27 = 3,
-GX_CC_C1_p27 = 4,
-GX_CC_A1_p27 = 5,
-GX_CC_C2_p27 = 6,
-GX_CC_A2_p27 = 7,
-GX_CC_TEXC_p27 = 8,
-GX_CC_TEXA_p27 = 9,
-GX_CC_RASC_p27 = 10,
-GX_CC_RASA_p27 = 11,
-GX_CC_ONE_p27 = 12,
-GX_CC_HALF_p27 = 13,
-GX_CC_KONST_p27 = 14,
-GX_CC_ZERO_p27 = 15,
-GX_CC_TEXRRR_p27 = 16,
-GX_CC_TEXGGG_p27 = 17,
-GX_CC_TEXBBB_p27 = 18,
-GX_CC_QUARTER_p27 = 14,
-} GXTevColorArg_p27;
-typedef enum _GXTevAlphaArg_p27 {
-GX_CA_APREV_p27 = 0,
-GX_CA_A0_p27 = 1,
-GX_CA_A1_p27 = 2,
-GX_CA_A2_p27 = 3,
-GX_CA_TEXA_p27 = 4,
-GX_CA_RASA_p27 = 5,
-GX_CA_KONST_p27 = 6,
-GX_CA_ZERO_p27 = 7,
-GX_CA_ONE_p27 = 6,
-} GXTevAlphaArg_p27;
-typedef enum _GXTevOp_p27 {
-GX_TEV_ADD_p27 = 0,
-GX_TEV_SUB_p27 = 1,
-GX_TEV_COMP_R8_GT_p27 = 8,
-GX_TEV_COMP_R8_EQ_p27 = 9,
-GX_TEV_COMP_GR16_GT_p27 = 10,
-GX_TEV_COMP_GR16_EQ_p27 = 11,
-GX_TEV_COMP_BGR24_GT_p27 = 12,
-GX_TEV_COMP_BGR24_EQ_p27 = 13,
-GX_TEV_COMP_RGB8_GT_p27 = 14,
-GX_TEV_COMP_RGB8_EQ_p27 = 15,
-GX_TEV_COMP_A8_GT_p27 = GX_TEV_COMP_RGB8_GT_p27,
-GX_TEV_COMP_A8_EQ_p27 = GX_TEV_COMP_RGB8_EQ_p27
-} GXTevOp_p27;
-typedef enum _GXTevBias_p27 {
-GX_TB_ZERO_p27,
-GX_TB_ADDHALF_p27,
-GX_TB_SUBHALF_p27,
-GX_MAX_TEVBIAS_p27
-} GXTevBias_p27;
-typedef enum _GXTevScale_p27 {
-GX_CS_SCALE_1_p27,
-GX_CS_SCALE_2_p27,
-GX_CS_SCALE_4_p27,
-GX_CS_DIVIDE_2_p27,
-GX_MAX_TEVSCALE_p27
-} GXTevScale_p27;
-typedef enum _GXTevKColorSel_p27 {
-GX_TEV_KCSEL_1_p27 = 0x00,
-GX_TEV_KCSEL_7_8_p27 = 0x01,
-GX_TEV_KCSEL_3_4_p27 = 0x02,
-GX_TEV_KCSEL_5_8_p27 = 0x03,
-GX_TEV_KCSEL_1_2_p27 = 0x04,
-GX_TEV_KCSEL_3_8_p27 = 0x05,
-GX_TEV_KCSEL_1_4_p27 = 0x06,
-GX_TEV_KCSEL_1_8_p27 = 0x07,
-GX_TEV_KCSEL_K0_p27 = 0x0C,
-GX_TEV_KCSEL_K1_p27 = 0x0D,
-GX_TEV_KCSEL_K2_p27 = 0x0E,
-GX_TEV_KCSEL_K3_p27 = 0x0F,
-GX_TEV_KCSEL_K0_R_p27 = 0x10,
-GX_TEV_KCSEL_K1_R_p27 = 0x11,
-GX_TEV_KCSEL_K2_R_p27 = 0x12,
-GX_TEV_KCSEL_K3_R_p27 = 0x13,
-GX_TEV_KCSEL_K0_G_p27 = 0x14,
-GX_TEV_KCSEL_K1_G_p27 = 0x15,
-GX_TEV_KCSEL_K2_G_p27 = 0x16,
-GX_TEV_KCSEL_K3_G_p27 = 0x17,
-GX_TEV_KCSEL_K0_B_p27 = 0x18,
-GX_TEV_KCSEL_K1_B_p27 = 0x19,
-GX_TEV_KCSEL_K2_B_p27 = 0x1A,
-GX_TEV_KCSEL_K3_B_p27 = 0x1B,
-GX_TEV_KCSEL_K0_A_p27 = 0x1C,
-GX_TEV_KCSEL_K1_A_p27 = 0x1D,
-GX_TEV_KCSEL_K2_A_p27 = 0x1E,
-GX_TEV_KCSEL_K3_A_p27 = 0x1F
-} GXTevKColorSel_p27;
-typedef enum _GXTevKAlphaSel_p27 {
-GX_TEV_KASEL_1_p27 = 0x00,
-GX_TEV_KASEL_7_8_p27 = 0x01,
-GX_TEV_KASEL_3_4_p27 = 0x02,
-GX_TEV_KASEL_5_8_p27 = 0x03,
-GX_TEV_KASEL_1_2_p27 = 0x04,
-GX_TEV_KASEL_3_8_p27 = 0x05,
-GX_TEV_KASEL_1_4_p27 = 0x06,
-GX_TEV_KASEL_1_8_p27 = 0x07,
-GX_TEV_KASEL_K0_R_p27 = 0x10,
-GX_TEV_KASEL_K1_R_p27 = 0x11,
-GX_TEV_KASEL_K2_R_p27 = 0x12,
-GX_TEV_KASEL_K3_R_p27 = 0x13,
-GX_TEV_KASEL_K0_G_p27 = 0x14,
-GX_TEV_KASEL_K1_G_p27 = 0x15,
-GX_TEV_KASEL_K2_G_p27 = 0x16,
-GX_TEV_KASEL_K3_G_p27 = 0x17,
-GX_TEV_KASEL_K0_B_p27 = 0x18,
-GX_TEV_KASEL_K1_B_p27 = 0x19,
-GX_TEV_KASEL_K2_B_p27 = 0x1A,
-GX_TEV_KASEL_K3_B_p27 = 0x1B,
-GX_TEV_KASEL_K0_A_p27 = 0x1C,
-GX_TEV_KASEL_K1_A_p27 = 0x1D,
-GX_TEV_KASEL_K2_A_p27 = 0x1E,
-GX_TEV_KASEL_K3_A_p27 = 0x1F
-} GXTevKAlphaSel_p27;
-typedef enum _GXTevKColorID_p27 {
-GX_KCOLOR0_p27 = 0,
-GX_KCOLOR1_p27,
-GX_KCOLOR2_p27,
-GX_KCOLOR3_p27,
-GX_MAX_KCOLOR_p27
-} GXTevKColorID_p27;
-typedef enum _GXZTexOp_p27 {
-GX_ZT_DISABLE_p27,
-GX_ZT_ADD_p27,
-GX_ZT_REPLACE_p27,
-GX_MAX_ZTEXOP_p27,
-} GXZTexOp_p27;
-typedef enum _GXIndTexFormat_p27 {
-GX_ITF_8_p27,
-GX_ITF_5_p27,
-GX_ITF_4_p27,
-GX_ITF_3_p27,
-GX_MAX_ITFORMAT_p27,
-} GXIndTexFormat_p27;
-typedef enum _GXIndTexBiasSel_p27 {
-GX_ITB_NONE_p27,
-GX_ITB_S_p27,
-GX_ITB_T_p27,
-GX_ITB_ST_p27,
-GX_ITB_U_p27,
-GX_ITB_SU_p27,
-GX_ITB_TU_p27,
-GX_ITB_STU_p27,
-GX_MAX_ITBIAS_p27,
-} GXIndTexBiasSel_p27;
-typedef enum _GXIndTexAlphaSel_p27 {
-GX_ITBA_OFF_p27,
-GX_ITBA_S_p27,
-GX_ITBA_T_p27,
-GX_ITBA_U_p27,
-GX_MAX_ITBALPHA_p27,
-} GXIndTexAlphaSel_p27;
-typedef enum _GXIndTexMtxID_p27 {
-GX_ITM_OFF_p27,
-GX_ITM_0_p27,
-GX_ITM_1_p27,
-GX_ITM_2_p27,
-GX_ITM_S0_p27 = 5,
-GX_ITM_S1_p27,
-GX_ITM_S2_p27,
-GX_ITM_T0_p27 = 9,
-GX_ITM_T1_p27,
-GX_ITM_T2_p27,
-} GXIndTexMtxID_p27;
-typedef enum _GXIndTexWrap_p27 {
-GX_ITW_OFF_p27,
-GX_ITW_256_p27,
-GX_ITW_128_p27,
-GX_ITW_64_p27,
-GX_ITW_32_p27,
-GX_ITW_16_p27,
-GX_ITW_0_p27,
-GX_MAX_ITWRAP_p27,
-} GXIndTexWrap_p27;
-typedef enum _GXIndTexStageID_p27 {
-GX_INDTEXSTAGE0_p27,
-GX_INDTEXSTAGE1_p27,
-GX_INDTEXSTAGE2_p27,
-GX_INDTEXSTAGE3_p27,
-GX_MAX_INDTEXSTAGE_p27,
-} GXIndTexStageID_p27;
-typedef enum _GXIndTexScale_p27 {
-GX_ITS_1_p27,
-GX_ITS_2_p27,
-GX_ITS_4_p27,
-GX_ITS_8_p27,
-GX_ITS_16_p27,
-GX_ITS_32_p27,
-GX_ITS_64_p27,
-GX_ITS_128_p27,
-GX_ITS_256_p27,
-GX_MAX_ITSCALE_p27,
-} GXIndTexScale_p27;
-typedef enum _GXPerf0_p27 {
-GX_PERF0_VERTICES_p27,
-GX_PERF0_CLIP_VTX_p27,
-GX_PERF0_CLIP_CLKS_p27,
-GX_PERF0_XF_WAIT_IN_p27,
-GX_PERF0_XF_WAIT_OUT_p27,
-GX_PERF0_XF_XFRM_CLKS_p27,
-GX_PERF0_XF_LIT_CLKS_p27,
-GX_PERF0_XF_BOT_CLKS_p27,
-GX_PERF0_XF_REGLD_CLKS_p27,
-GX_PERF0_XF_REGRD_CLKS_p27,
-GX_PERF0_CLIP_RATIO_p27,
-GX_PERF0_TRIANGLES_p27,
-GX_PERF0_TRIANGLES_CULLED_p27,
-GX_PERF0_TRIANGLES_PASSED_p27,
-GX_PERF0_TRIANGLES_SCISSORED_p27,
-GX_PERF0_TRIANGLES_0TEX_p27,
-GX_PERF0_TRIANGLES_1TEX_p27,
-GX_PERF0_TRIANGLES_2TEX_p27,
-GX_PERF0_TRIANGLES_3TEX_p27,
-GX_PERF0_TRIANGLES_4TEX_p27,
-GX_PERF0_TRIANGLES_5TEX_p27,
-GX_PERF0_TRIANGLES_6TEX_p27,
-GX_PERF0_TRIANGLES_7TEX_p27,
-GX_PERF0_TRIANGLES_8TEX_p27,
-GX_PERF0_TRIANGLES_0CLR_p27,
-GX_PERF0_TRIANGLES_1CLR_p27,
-GX_PERF0_TRIANGLES_2CLR_p27,
-GX_PERF0_QUAD_0CVG_p27,
-GX_PERF0_QUAD_NON0CVG_p27,
-GX_PERF0_QUAD_1CVG_p27,
-GX_PERF0_QUAD_2CVG_p27,
-GX_PERF0_QUAD_3CVG_p27,
-GX_PERF0_QUAD_4CVG_p27,
-GX_PERF0_AVG_QUAD_CNT_p27,
-GX_PERF0_CLOCKS_p27,
-GX_PERF0_NONE_p27,
-} GXPerf0_p27;
-typedef enum _GXPerf1_p27 {
-GX_PERF1_TEXELS_p27,
-GX_PERF1_TX_IDLE_p27,
-GX_PERF1_TX_REGS_p27,
-GX_PERF1_TX_MEMSTALL_p27,
-GX_PERF1_TC_CHECK1_2_p27,
-GX_PERF1_TC_CHECK3_4_p27,
-GX_PERF1_TC_CHECK5_6_p27,
-GX_PERF1_TC_CHECK7_8_p27,
-GX_PERF1_TC_MISS_p27,
-GX_PERF1_VC_ELEMQ_FULL_p27,
-GX_PERF1_VC_MISSQ_FULL_p27,
-GX_PERF1_VC_MEMREQ_FULL_p27,
-GX_PERF1_VC_STATUS7_p27,
-GX_PERF1_VC_MISSREP_FULL_p27,
-GX_PERF1_VC_STREAMBUF_LOW_p27,
-GX_PERF1_VC_ALL_STALLS_p27,
-GX_PERF1_VERTICES_p27,
-GX_PERF1_FIFO_REQ_p27,
-GX_PERF1_CALL_REQ_p27,
-GX_PERF1_VC_MISS_REQ_p27,
-GX_PERF1_CP_ALL_REQ_p27,
-GX_PERF1_CLOCKS_p27,
-GX_PERF1_NONE_p27,
-} GXPerf1_p27;
-typedef enum _GXVCachePerf_p27 {
-GX_VC_POS_p27 = 0,
-GX_VC_NRM_p27 = 1,
-GX_VC_CLR0_p27 = 2,
-GX_VC_CLR1_p27 = 3,
-GX_VC_TEX0_p27 = 4,
-GX_VC_TEX1_p27 = 5,
-GX_VC_TEX2_p27 = 6,
-GX_VC_TEX3_p27 = 7,
-GX_VC_TEX4_p27 = 8,
-GX_VC_TEX5_p27 = 9,
-GX_VC_TEX6_p27 = 10,
-GX_VC_TEX7_p27 = 11,
-GX_VC_ALL_p27 = 15,
-} GXVCachePerf_p27;
-typedef enum _GXClipMode_p27 {
-GX_CLIP_ENABLE_p27 = 0,
-GX_CLIP_DISABLE_p27 = 1,
-} GXClipMode_p27;
-typedef enum _GXFBClamp_p27 {
-GX_CLAMP_NONE_p27 = 0,
-GX_CLAMP_TOP_p27 = 1,
-GX_CLAMP_BOTTOM_p27 = 2,
-} GXFBClamp_p27;
-typedef enum _GXCopyMode_p27 {
-GX_COPY_PROGRESSIVE_p27 = 0,
-GX_COPY_INTLC_EVEN_p27 = 2,
-GX_COPY_INTLC_ODD_p27 = 3,
-} GXCopyMode_p27;
-typedef enum _GXAlphaReadMode_p27 {
-GX_READ_00_p27,
-GX_READ_FF_p27,
-GX_READ_NONE_p27,
-} GXAlphaReadMode_p27;
-typedef enum _GXTexCacheSize_p27 {
-GX_TEXCACHE_32K_p27,
-GX_TEXCACHE_128K_p27,
-GX_TEXCACHE_512K_p27,
-GX_TEXCACHE_NONE_p27,
-} GXTexCacheSize_p27;
-typedef enum _GXTlut_p27 {
-GX_TLUT0_p27,
-GX_TLUT1_p27,
-GX_TLUT2_p27,
-GX_TLUT3_p27,
-GX_TLUT4_p27,
-GX_TLUT5_p27,
-GX_TLUT6_p27,
-GX_TLUT7_p27,
-GX_TLUT8_p27,
-GX_TLUT9_p27,
-GX_TLUT10_p27,
-GX_TLUT11_p27,
-GX_TLUT12_p27,
-GX_TLUT13_p27,
-GX_TLUT14_p27,
-GX_TLUT15_p27,
-GX_BIGTLUT0_p27,
-GX_BIGTLUT1_p27,
-GX_BIGTLUT2_p27,
-GX_BIGTLUT3_p27,
-} GXTlut_p27;
-typedef enum _GXTlutFmt_p27 {
-GX_TL_IA8_p27,
-GX_TL_RGB565_p27,
-GX_TL_RGB5A3_p27,
-GX_MAX_TLUTFMT_p27,
-} GXTlutFmt_p27;
-typedef enum _GXTlutSize_p27 {
-GX_TLUT_16_p27 = 1,
-GX_TLUT_32_p27 = 2,
-GX_TLUT_64_p27 = 4,
-GX_TLUT_128_p27 = 8,
-GX_TLUT_256_p27 = 16,
-GX_TLUT_512_p27 = 32,
-GX_TLUT_1K_p27 = 64,
-GX_TLUT_2K_p27 = 128,
-GX_TLUT_4K_p27 = 256,
-GX_TLUT_8K_p27 = 512,
-GX_TLUT_16K_p27 = 1024,
-} GXTlutSize_p27;
-typedef enum _GXMiscToken_p27 {
-GX_MT_XF_FLUSH_p27 = 1,
-GX_MT_DL_SAVE_CONTEXT_p27 = 2,
-GX_MT_ABORT_WAIT_COPYOUT_p27 = 3,
-GX_MT_NULL_p27 = 0,
-} GXMiscToken_p27;
+typedef __va_list va_list;
+void* __va_arg(va_list v_list, unsigned char type);
+int puts(const char *s);
+int printf(const char *, ...);
+int sprintf(char *s, const char *format, ...);
+int vprintf(const char *format, va_list arg);
+int vsprintf(char *s, const char *format, va_list arg);
+typedef unsigned int size_t;
+void *memcpy(void *dest, const void *src, size_t num);
+void *memmove(void *dest, const void *src, size_t num);
+void *memset(void *dest, int ch, size_t count);
+int memcmp(const void *ptr1, const void *ptr2, size_t num);
+size_t strlen(const char *s);
+char *strcpy(char *dest, const char *src);
+char *strncpy(char *dest, const char *src, size_t num);
+int strcmp(const char *s1, const char *s2);
+int strncmp(const char *s1, const char *s2, size_t n);
+char *strncat(char *dest, const char *src, size_t n);
+char *strchr(const char *str, int c);
+int tolower(int c);
+float powf(float x, float y);
+float tanf(float);
+extern float sinf(float);
+extern float cosf(float);
+extern float acosf(float);
+extern float atan2f(float, float);
+typedef u8 GXBool;
+typedef enum _GXProjectionType {
+GX_PERSPECTIVE,
+GX_ORTHOGRAPHIC,
+} GXProjectionType;
+typedef enum _GXCompare {
+GX_NEVER,
+GX_LESS,
+GX_EQUAL,
+GX_LEQUAL,
+GX_GREATER,
+GX_NEQUAL,
+GX_GEQUAL,
+GX_ALWAYS,
+} GXCompare;
+typedef enum _GXAlphaOp {
+GX_AOP_AND,
+GX_AOP_OR,
+GX_AOP_XOR,
+GX_AOP_XNOR,
+GX_MAX_ALPHAOP,
+} GXAlphaOp;
+typedef enum _GXZFmt16 {
+GX_ZC_LINEAR,
+GX_ZC_NEAR,
+GX_ZC_MID,
+GX_ZC_FAR,
+} GXZFmt16;
+typedef enum _GXGamma {
+GX_GM_1_0,
+GX_GM_1_7,
+GX_GM_2_2,
+} GXGamma;
+typedef enum _GXPixelFmt {
+GX_PF_RGB8_Z24,
+GX_PF_RGBA6_Z24,
+GX_PF_RGB565_Z16,
+GX_PF_Z24,
+GX_PF_Y8,
+GX_PF_U8,
+GX_PF_V8,
+GX_PF_YUV420,
+} GXPixelFmt;
+typedef enum _GXPrimitive {
+GX_QUADS = 0x80,
+GX_TRIANGLES = 0x90,
+GX_TRIANGLESTRIP = 0x98,
+GX_TRIANGLEFAN = 0xA0,
+GX_LINES = 0xA8,
+GX_LINESTRIP = 0xB0,
+GX_POINTS = 0xB8,
+} GXPrimitive;
+typedef enum _GXVtxFmt {
+GX_VTXFMT0,
+GX_VTXFMT1,
+GX_VTXFMT2,
+GX_VTXFMT3,
+GX_VTXFMT4,
+GX_VTXFMT5,
+GX_VTXFMT6,
+GX_VTXFMT7,
+GX_MAX_VTXFMT,
+} GXVtxFmt;
+typedef enum _GXAttr {
+GX_VA_PNMTXIDX,
+GX_VA_TEX0MTXIDX,
+GX_VA_TEX1MTXIDX,
+GX_VA_TEX2MTXIDX,
+GX_VA_TEX3MTXIDX,
+GX_VA_TEX4MTXIDX,
+GX_VA_TEX5MTXIDX,
+GX_VA_TEX6MTXIDX,
+GX_VA_TEX7MTXIDX,
+GX_VA_POS,
+GX_VA_NRM,
+GX_VA_CLR0,
+GX_VA_CLR1,
+GX_VA_TEX0,
+GX_VA_TEX1,
+GX_VA_TEX2,
+GX_VA_TEX3,
+GX_VA_TEX4,
+GX_VA_TEX5,
+GX_VA_TEX6,
+GX_VA_TEX7,
+GX_POS_MTX_ARRAY,
+GX_NRM_MTX_ARRAY,
+GX_TEX_MTX_ARRAY,
+GX_LIGHT_ARRAY,
+GX_VA_NBT,
+GX_VA_MAX_ATTR,
+GX_VA_NULL = 0xFF,
+} GXAttr;
+typedef enum _GXAttrType {
+GX_NONE,
+GX_DIRECT,
+GX_INDEX8,
+GX_INDEX16,
+} GXAttrType;
+typedef enum _GXTexFmt {
+GX_TF_I4 = 0x0,
+GX_TF_I8 = 0x1,
+GX_TF_IA4 = 0x2,
+GX_TF_IA8 = 0x3,
+GX_TF_RGB565 = 0x4,
+GX_TF_RGB5A3 = 0x5,
+GX_TF_RGBA8 = 0x6,
+GX_TF_CMPR = 0xE,
+GX_CTF_R4 = 0x0 | 0x20 ,
+GX_CTF_RA4 = 0x2 | 0x20 ,
+GX_CTF_RA8 = 0x3 | 0x20 ,
+GX_CTF_YUVA8 = 0x6 | 0x20 ,
+GX_CTF_A8 = 0x7 | 0x20 ,
+GX_CTF_R8 = 0x8 | 0x20 ,
+GX_CTF_G8 = 0x9 | 0x20 ,
+GX_CTF_B8 = 0xA | 0x20 ,
+GX_CTF_RG8 = 0xB | 0x20 ,
+GX_CTF_GB8 = 0xC | 0x20 ,
+GX_TF_Z8 = 0x1 | 0x10 ,
+GX_TF_Z16 = 0x3 | 0x10 ,
+GX_TF_Z24X8 = 0x6 | 0x10 ,
+GX_CTF_Z4 = 0x0 | 0x10 | 0x20 ,
+GX_CTF_Z8M = 0x9 | 0x10 | 0x20 ,
+GX_CTF_Z8L = 0xA | 0x10 | 0x20 ,
+GX_CTF_Z16L = 0xC | 0x10 | 0x20 ,
+GX_TF_A8 = GX_CTF_A8,
+} GXTexFmt;
+typedef enum _GXCITexFmt {
+GX_TF_C4 = 0x8,
+GX_TF_C8 = 0x9,
+GX_TF_C14X2 = 0xA,
+} GXCITexFmt;
+typedef enum _GXTexWrapMode {
+GX_CLAMP,
+GX_REPEAT,
+GX_MIRROR,
+GX_MAX_TEXWRAPMODE,
+} GXTexWrapMode;
+typedef enum _GXTexFilter {
+GX_NEAR,
+GX_LINEAR,
+GX_NEAR_MIP_NEAR,
+GX_LIN_MIP_NEAR,
+GX_NEAR_MIP_LIN,
+GX_LIN_MIP_LIN,
+} GXTexFilter;
+typedef enum _GXAnisotropy {
+GX_ANISO_1,
+GX_ANISO_2,
+GX_ANISO_4,
+GX_MAX_ANISOTROPY,
+} GXAnisotropy;
+typedef enum _GXTexMapID {
+GX_TEXMAP0,
+GX_TEXMAP1,
+GX_TEXMAP2,
+GX_TEXMAP3,
+GX_TEXMAP4,
+GX_TEXMAP5,
+GX_TEXMAP6,
+GX_TEXMAP7,
+GX_MAX_TEXMAP,
+GX_TEXMAP_NULL = 0xFF,
+GX_TEX_DISABLE = 0x100,
+} GXTexMapID;
+typedef enum _GXTexCoordID {
+GX_TEXCOORD0,
+GX_TEXCOORD1,
+GX_TEXCOORD2,
+GX_TEXCOORD3,
+GX_TEXCOORD4,
+GX_TEXCOORD5,
+GX_TEXCOORD6,
+GX_TEXCOORD7,
+GX_MAX_TEXCOORD,
+GX_TEXCOORD_NULL = 0xFF,
+} GXTexCoordID;
+typedef enum _GXTevStageID {
+GX_TEVSTAGE0,
+GX_TEVSTAGE1,
+GX_TEVSTAGE2,
+GX_TEVSTAGE3,
+GX_TEVSTAGE4,
+GX_TEVSTAGE5,
+GX_TEVSTAGE6,
+GX_TEVSTAGE7,
+GX_TEVSTAGE8,
+GX_TEVSTAGE9,
+GX_TEVSTAGE10,
+GX_TEVSTAGE11,
+GX_TEVSTAGE12,
+GX_TEVSTAGE13,
+GX_TEVSTAGE14,
+GX_TEVSTAGE15,
+GX_MAX_TEVSTAGE,
+} GXTevStageID;
+typedef enum _GXTevMode {
+GX_MODULATE,
+GX_DECAL,
+GX_BLEND,
+GX_REPLACE,
+GX_PASSCLR,
+} GXTevMode;
+typedef enum _GXTexMtxType {
+GX_MTX3x4,
+GX_MTX2x4,
+} GXTexMtxType;
+typedef enum _GXTexGenType {
+GX_TG_MTX3x4,
+GX_TG_MTX2x4,
+GX_TG_BUMP0,
+GX_TG_BUMP1,
+GX_TG_BUMP2,
+GX_TG_BUMP3,
+GX_TG_BUMP4,
+GX_TG_BUMP5,
+GX_TG_BUMP6,
+GX_TG_BUMP7,
+GX_TG_SRTG,
+} GXTexGenType;
+typedef enum _GXPosNrmMtx {
+GX_PNMTX0 = 0,
+GX_PNMTX1 = 3,
+GX_PNMTX2 = 6,
+GX_PNMTX3 = 9,
+GX_PNMTX4 = 12,
+GX_PNMTX5 = 15,
+GX_PNMTX6 = 18,
+GX_PNMTX7 = 21,
+GX_PNMTX8 = 24,
+GX_PNMTX9 = 27,
+} GXPosNrmMtx;
+typedef enum _GXTexMtx {
+GX_TEXMTX0 = 30,
+GX_TEXMTX1 = 33,
+GX_TEXMTX2 = 36,
+GX_TEXMTX3 = 39,
+GX_TEXMTX4 = 42,
+GX_TEXMTX5 = 45,
+GX_TEXMTX6 = 48,
+GX_TEXMTX7 = 51,
+GX_TEXMTX8 = 54,
+GX_TEXMTX9 = 57,
+GX_IDENTITY = 60,
+} GXTexMtx;
+typedef enum _GXChannelID {
+GX_COLOR0,
+GX_COLOR1,
+GX_ALPHA0,
+GX_ALPHA1,
+GX_COLOR0A0,
+GX_COLOR1A1,
+GX_COLOR_ZERO,
+GX_ALPHA_BUMP,
+GX_ALPHA_BUMPN,
+GX_COLOR_NULL = 0xFF,
+} GXChannelID;
+typedef enum _GXTexGenSrc {
+GX_TG_POS,
+GX_TG_NRM,
+GX_TG_BINRM,
+GX_TG_TANGENT,
+GX_TG_TEX0,
+GX_TG_TEX1,
+GX_TG_TEX2,
+GX_TG_TEX3,
+GX_TG_TEX4,
+GX_TG_TEX5,
+GX_TG_TEX6,
+GX_TG_TEX7,
+GX_TG_TEXCOORD0,
+GX_TG_TEXCOORD1,
+GX_TG_TEXCOORD2,
+GX_TG_TEXCOORD3,
+GX_TG_TEXCOORD4,
+GX_TG_TEXCOORD5,
+GX_TG_TEXCOORD6,
+GX_TG_COLOR0,
+GX_TG_COLOR1,
+} GXTexGenSrc;
+typedef enum _GXBlendMode {
+GX_BM_NONE,
+GX_BM_BLEND,
+GX_BM_LOGIC,
+GX_BM_SUBTRACT,
+GX_MAX_BLENDMODE,
+} GXBlendMode;
+typedef enum _GXBlendFactor {
+GX_BL_ZERO,
+GX_BL_ONE,
+GX_BL_SRCCLR,
+GX_BL_INVSRCCLR,
+GX_BL_SRCALPHA,
+GX_BL_INVSRCALPHA,
+GX_BL_DSTALPHA,
+GX_BL_INVDSTALPHA,
+GX_BL_DSTCLR = GX_BL_SRCCLR,
+GX_BL_INVDSTCLR = GX_BL_INVSRCCLR,
+} GXBlendFactor;
+typedef enum _GXLogicOp {
+GX_LO_CLEAR,
+GX_LO_AND,
+GX_LO_REVAND,
+GX_LO_COPY,
+GX_LO_INVAND,
+GX_LO_NOOP,
+GX_LO_XOR,
+GX_LO_OR,
+GX_LO_NOR,
+GX_LO_EQUIV,
+GX_LO_INV,
+GX_LO_REVOR,
+GX_LO_INVCOPY,
+GX_LO_INVOR,
+GX_LO_NAND,
+GX_LO_SET,
+} GXLogicOp;
+typedef enum _GXCompCnt {
+GX_POS_XY = 0,
+GX_POS_XYZ = 1,
+GX_NRM_XYZ = 0,
+GX_NRM_NBT = 1,
+GX_NRM_NBT3 = 2,
+GX_CLR_RGB = 0,
+GX_CLR_RGBA = 1,
+GX_TEX_S = 0,
+GX_TEX_ST = 1,
+} GXCompCnt;
+typedef enum _GXCompType {
+GX_U8 = 0,
+GX_S8 = 1,
+GX_U16 = 2,
+GX_S16 = 3,
+GX_F32 = 4,
+GX_RGB565 = 0,
+GX_RGB8 = 1,
+GX_RGBX8 = 2,
+GX_RGBA4 = 3,
+GX_RGBA6 = 4,
+GX_RGBA8 = 5,
+} GXCompType;
+typedef enum _GXPTTexMtx {
+GX_PTTEXMTX0 = 64,
+GX_PTTEXMTX1 = 67,
+GX_PTTEXMTX2 = 70,
+GX_PTTEXMTX3 = 73,
+GX_PTTEXMTX4 = 76,
+GX_PTTEXMTX5 = 79,
+GX_PTTEXMTX6 = 82,
+GX_PTTEXMTX7 = 85,
+GX_PTTEXMTX8 = 88,
+GX_PTTEXMTX9 = 91,
+GX_PTTEXMTX10 = 94,
+GX_PTTEXMTX11 = 97,
+GX_PTTEXMTX12 = 100,
+GX_PTTEXMTX13 = 103,
+GX_PTTEXMTX14 = 106,
+GX_PTTEXMTX15 = 109,
+GX_PTTEXMTX16 = 112,
+GX_PTTEXMTX17 = 115,
+GX_PTTEXMTX18 = 118,
+GX_PTTEXMTX19 = 121,
+GX_PTIDENTITY = 125,
+} GXPTTexMtx;
+typedef enum _GXTevRegID {
+GX_TEVPREV,
+GX_TEVREG0,
+GX_TEVREG1,
+GX_TEVREG2,
+GX_MAX_TEVREG,
+} GXTevRegID;
+typedef enum _GXDiffuseFn {
+GX_DF_NONE,
+GX_DF_SIGN,
+GX_DF_CLAMP,
+} GXDiffuseFn;
+typedef enum _GXColorSrc {
+GX_SRC_REG,
+GX_SRC_VTX,
+} GXColorSrc;
+typedef enum _GXAttnFn {
+GX_AF_SPEC,
+GX_AF_SPOT,
+GX_AF_NONE,
+} GXAttnFn;
+typedef enum _GXLightID {
+GX_LIGHT0 = 0x001,
+GX_LIGHT1 = 0x002,
+GX_LIGHT2 = 0x004,
+GX_LIGHT3 = 0x008,
+GX_LIGHT4 = 0x010,
+GX_LIGHT5 = 0x020,
+GX_LIGHT6 = 0x040,
+GX_LIGHT7 = 0x080,
+GX_MAX_LIGHT = 0x100,
+GX_LIGHT_NULL = 0,
+} GXLightID;
+typedef enum _GXTexOffset {
+GX_TO_ZERO,
+GX_TO_SIXTEENTH,
+GX_TO_EIGHTH,
+GX_TO_FOURTH,
+GX_TO_HALF,
+GX_TO_ONE,
+GX_MAX_TEXOFFSET,
+} GXTexOffset;
+typedef enum _GXSpotFn {
+GX_SP_OFF,
+GX_SP_FLAT,
+GX_SP_COS,
+GX_SP_COS2,
+GX_SP_SHARP,
+GX_SP_RING1,
+GX_SP_RING2,
+} GXSpotFn;
+typedef enum _GXDistAttnFn {
+GX_DA_OFF,
+GX_DA_GENTLE,
+GX_DA_MEDIUM,
+GX_DA_STEEP,
+} GXDistAttnFn;
+typedef enum _GXCullMode {
+GX_CULL_NONE,
+GX_CULL_FRONT,
+GX_CULL_BACK,
+GX_CULL_ALL
+} GXCullMode;
+typedef enum _GXTevSwapSel {
+GX_TEV_SWAP0 = 0,
+GX_TEV_SWAP1,
+GX_TEV_SWAP2,
+GX_TEV_SWAP3,
+GX_MAX_TEVSWAP
+} GXTevSwapSel;
+typedef enum _GXTevColorChan {
+GX_CH_RED = 0,
+GX_CH_GREEN,
+GX_CH_BLUE,
+GX_CH_ALPHA
+} GXTevColorChan;
+typedef enum _GXFogType {
+GX_FOG_NONE = 0,
+GX_FOG_PERSP_LIN = 2,
+GX_FOG_PERSP_EXP = 4,
+GX_FOG_PERSP_EXP2 = 5,
+GX_FOG_PERSP_REVEXP = 6,
+GX_FOG_PERSP_REVEXP2 = 7,
+GX_FOG_ORTHO_LIN = 10,
+GX_FOG_ORTHO_EXP = 12,
+GX_FOG_ORTHO_EXP2 = 13,
+GX_FOG_ORTHO_REVEXP = 14,
+GX_FOG_ORTHO_REVEXP2 = 15,
+GX_FOG_LIN = 2,
+GX_FOG_EXP = 4,
+GX_FOG_EXP2 = 5,
+GX_FOG_REVEXP = 6,
+GX_FOG_REVEXP2 = 7,
+} GXFogType;
+typedef enum _GXTevColorArg {
+GX_CC_CPREV = 0,
+GX_CC_APREV = 1,
+GX_CC_C0 = 2,
+GX_CC_A0 = 3,
+GX_CC_C1 = 4,
+GX_CC_A1 = 5,
+GX_CC_C2 = 6,
+GX_CC_A2 = 7,
+GX_CC_TEXC = 8,
+GX_CC_TEXA = 9,
+GX_CC_RASC = 10,
+GX_CC_RASA = 11,
+GX_CC_ONE = 12,
+GX_CC_HALF = 13,
+GX_CC_KONST = 14,
+GX_CC_ZERO = 15,
+GX_CC_TEXRRR = 16,
+GX_CC_TEXGGG = 17,
+GX_CC_TEXBBB = 18,
+GX_CC_QUARTER = 14,
+} GXTevColorArg;
+typedef enum _GXTevAlphaArg {
+GX_CA_APREV = 0,
+GX_CA_A0 = 1,
+GX_CA_A1 = 2,
+GX_CA_A2 = 3,
+GX_CA_TEXA = 4,
+GX_CA_RASA = 5,
+GX_CA_KONST = 6,
+GX_CA_ZERO = 7,
+GX_CA_ONE = 6,
+} GXTevAlphaArg;
+typedef enum _GXTevOp {
+GX_TEV_ADD = 0,
+GX_TEV_SUB = 1,
+GX_TEV_COMP_R8_GT = 8,
+GX_TEV_COMP_R8_EQ = 9,
+GX_TEV_COMP_GR16_GT = 10,
+GX_TEV_COMP_GR16_EQ = 11,
+GX_TEV_COMP_BGR24_GT = 12,
+GX_TEV_COMP_BGR24_EQ = 13,
+GX_TEV_COMP_RGB8_GT = 14,
+GX_TEV_COMP_RGB8_EQ = 15,
+GX_TEV_COMP_A8_GT = GX_TEV_COMP_RGB8_GT,
+GX_TEV_COMP_A8_EQ = GX_TEV_COMP_RGB8_EQ
+} GXTevOp;
+typedef enum _GXTevBias {
+GX_TB_ZERO,
+GX_TB_ADDHALF,
+GX_TB_SUBHALF,
+GX_MAX_TEVBIAS
+} GXTevBias;
+typedef enum _GXTevScale {
+GX_CS_SCALE_1,
+GX_CS_SCALE_2,
+GX_CS_SCALE_4,
+GX_CS_DIVIDE_2,
+GX_MAX_TEVSCALE
+} GXTevScale;
+typedef enum _GXTevKColorSel {
+GX_TEV_KCSEL_1 = 0x00,
+GX_TEV_KCSEL_7_8 = 0x01,
+GX_TEV_KCSEL_3_4 = 0x02,
+GX_TEV_KCSEL_5_8 = 0x03,
+GX_TEV_KCSEL_1_2 = 0x04,
+GX_TEV_KCSEL_3_8 = 0x05,
+GX_TEV_KCSEL_1_4 = 0x06,
+GX_TEV_KCSEL_1_8 = 0x07,
+GX_TEV_KCSEL_K0 = 0x0C,
+GX_TEV_KCSEL_K1 = 0x0D,
+GX_TEV_KCSEL_K2 = 0x0E,
+GX_TEV_KCSEL_K3 = 0x0F,
+GX_TEV_KCSEL_K0_R = 0x10,
+GX_TEV_KCSEL_K1_R = 0x11,
+GX_TEV_KCSEL_K2_R = 0x12,
+GX_TEV_KCSEL_K3_R = 0x13,
+GX_TEV_KCSEL_K0_G = 0x14,
+GX_TEV_KCSEL_K1_G = 0x15,
+GX_TEV_KCSEL_K2_G = 0x16,
+GX_TEV_KCSEL_K3_G = 0x17,
+GX_TEV_KCSEL_K0_B = 0x18,
+GX_TEV_KCSEL_K1_B = 0x19,
+GX_TEV_KCSEL_K2_B = 0x1A,
+GX_TEV_KCSEL_K3_B = 0x1B,
+GX_TEV_KCSEL_K0_A = 0x1C,
+GX_TEV_KCSEL_K1_A = 0x1D,
+GX_TEV_KCSEL_K2_A = 0x1E,
+GX_TEV_KCSEL_K3_A = 0x1F
+} GXTevKColorSel;
+typedef enum _GXTevKAlphaSel {
+GX_TEV_KASEL_1 = 0x00,
+GX_TEV_KASEL_7_8 = 0x01,
+GX_TEV_KASEL_3_4 = 0x02,
+GX_TEV_KASEL_5_8 = 0x03,
+GX_TEV_KASEL_1_2 = 0x04,
+GX_TEV_KASEL_3_8 = 0x05,
+GX_TEV_KASEL_1_4 = 0x06,
+GX_TEV_KASEL_1_8 = 0x07,
+GX_TEV_KASEL_K0_R = 0x10,
+GX_TEV_KASEL_K1_R = 0x11,
+GX_TEV_KASEL_K2_R = 0x12,
+GX_TEV_KASEL_K3_R = 0x13,
+GX_TEV_KASEL_K0_G = 0x14,
+GX_TEV_KASEL_K1_G = 0x15,
+GX_TEV_KASEL_K2_G = 0x16,
+GX_TEV_KASEL_K3_G = 0x17,
+GX_TEV_KASEL_K0_B = 0x18,
+GX_TEV_KASEL_K1_B = 0x19,
+GX_TEV_KASEL_K2_B = 0x1A,
+GX_TEV_KASEL_K3_B = 0x1B,
+GX_TEV_KASEL_K0_A = 0x1C,
+GX_TEV_KASEL_K1_A = 0x1D,
+GX_TEV_KASEL_K2_A = 0x1E,
+GX_TEV_KASEL_K3_A = 0x1F
+} GXTevKAlphaSel;
+typedef enum _GXTevKColorID {
+GX_KCOLOR0 = 0,
+GX_KCOLOR1,
+GX_KCOLOR2,
+GX_KCOLOR3,
+GX_MAX_KCOLOR
+} GXTevKColorID;
+typedef enum _GXZTexOp {
+GX_ZT_DISABLE,
+GX_ZT_ADD,
+GX_ZT_REPLACE,
+GX_MAX_ZTEXOP,
+} GXZTexOp;
+typedef enum _GXIndTexFormat {
+GX_ITF_8,
+GX_ITF_5,
+GX_ITF_4,
+GX_ITF_3,
+GX_MAX_ITFORMAT,
+} GXIndTexFormat;
+typedef enum _GXIndTexBiasSel {
+GX_ITB_NONE,
+GX_ITB_S,
+GX_ITB_T,
+GX_ITB_ST,
+GX_ITB_U,
+GX_ITB_SU,
+GX_ITB_TU,
+GX_ITB_STU,
+GX_MAX_ITBIAS,
+} GXIndTexBiasSel;
+typedef enum _GXIndTexAlphaSel {
+GX_ITBA_OFF,
+GX_ITBA_S,
+GX_ITBA_T,
+GX_ITBA_U,
+GX_MAX_ITBALPHA,
+} GXIndTexAlphaSel;
+typedef enum _GXIndTexMtxID {
+GX_ITM_OFF,
+GX_ITM_0,
+GX_ITM_1,
+GX_ITM_2,
+GX_ITM_S0 = 5,
+GX_ITM_S1,
+GX_ITM_S2,
+GX_ITM_T0 = 9,
+GX_ITM_T1,
+GX_ITM_T2,
+} GXIndTexMtxID;
+typedef enum _GXIndTexWrap {
+GX_ITW_OFF,
+GX_ITW_256,
+GX_ITW_128,
+GX_ITW_64,
+GX_ITW_32,
+GX_ITW_16,
+GX_ITW_0,
+GX_MAX_ITWRAP,
+} GXIndTexWrap;
+typedef enum _GXIndTexStageID {
+GX_INDTEXSTAGE0,
+GX_INDTEXSTAGE1,
+GX_INDTEXSTAGE2,
+GX_INDTEXSTAGE3,
+GX_MAX_INDTEXSTAGE,
+} GXIndTexStageID;
+typedef enum _GXIndTexScale {
+GX_ITS_1,
+GX_ITS_2,
+GX_ITS_4,
+GX_ITS_8,
+GX_ITS_16,
+GX_ITS_32,
+GX_ITS_64,
+GX_ITS_128,
+GX_ITS_256,
+GX_MAX_ITSCALE,
+} GXIndTexScale;
+typedef enum _GXPerf0 {
+GX_PERF0_VERTICES,
+GX_PERF0_CLIP_VTX,
+GX_PERF0_CLIP_CLKS,
+GX_PERF0_XF_WAIT_IN,
+GX_PERF0_XF_WAIT_OUT,
+GX_PERF0_XF_XFRM_CLKS,
+GX_PERF0_XF_LIT_CLKS,
+GX_PERF0_XF_BOT_CLKS,
+GX_PERF0_XF_REGLD_CLKS,
+GX_PERF0_XF_REGRD_CLKS,
+GX_PERF0_CLIP_RATIO,
+GX_PERF0_TRIANGLES,
+GX_PERF0_TRIANGLES_CULLED,
+GX_PERF0_TRIANGLES_PASSED,
+GX_PERF0_TRIANGLES_SCISSORED,
+GX_PERF0_TRIANGLES_0TEX,
+GX_PERF0_TRIANGLES_1TEX,
+GX_PERF0_TRIANGLES_2TEX,
+GX_PERF0_TRIANGLES_3TEX,
+GX_PERF0_TRIANGLES_4TEX,
+GX_PERF0_TRIANGLES_5TEX,
+GX_PERF0_TRIANGLES_6TEX,
+GX_PERF0_TRIANGLES_7TEX,
+GX_PERF0_TRIANGLES_8TEX,
+GX_PERF0_TRIANGLES_0CLR,
+GX_PERF0_TRIANGLES_1CLR,
+GX_PERF0_TRIANGLES_2CLR,
+GX_PERF0_QUAD_0CVG,
+GX_PERF0_QUAD_NON0CVG,
+GX_PERF0_QUAD_1CVG,
+GX_PERF0_QUAD_2CVG,
+GX_PERF0_QUAD_3CVG,
+GX_PERF0_QUAD_4CVG,
+GX_PERF0_AVG_QUAD_CNT,
+GX_PERF0_CLOCKS,
+GX_PERF0_NONE,
+} GXPerf0;
+typedef enum _GXPerf1 {
+GX_PERF1_TEXELS,
+GX_PERF1_TX_IDLE,
+GX_PERF1_TX_REGS,
+GX_PERF1_TX_MEMSTALL,
+GX_PERF1_TC_CHECK1_2,
+GX_PERF1_TC_CHECK3_4,
+GX_PERF1_TC_CHECK5_6,
+GX_PERF1_TC_CHECK7_8,
+GX_PERF1_TC_MISS,
+GX_PERF1_VC_ELEMQ_FULL,
+GX_PERF1_VC_MISSQ_FULL,
+GX_PERF1_VC_MEMREQ_FULL,
+GX_PERF1_VC_STATUS7,
+GX_PERF1_VC_MISSREP_FULL,
+GX_PERF1_VC_STREAMBUF_LOW,
+GX_PERF1_VC_ALL_STALLS,
+GX_PERF1_VERTICES,
+GX_PERF1_FIFO_REQ,
+GX_PERF1_CALL_REQ,
+GX_PERF1_VC_MISS_REQ,
+GX_PERF1_CP_ALL_REQ,
+GX_PERF1_CLOCKS,
+GX_PERF1_NONE,
+} GXPerf1;
+typedef enum _GXVCachePerf {
+GX_VC_POS = 0,
+GX_VC_NRM = 1,
+GX_VC_CLR0 = 2,
+GX_VC_CLR1 = 3,
+GX_VC_TEX0 = 4,
+GX_VC_TEX1 = 5,
+GX_VC_TEX2 = 6,
+GX_VC_TEX3 = 7,
+GX_VC_TEX4 = 8,
+GX_VC_TEX5 = 9,
+GX_VC_TEX6 = 10,
+GX_VC_TEX7 = 11,
+GX_VC_ALL = 15,
+} GXVCachePerf;
+typedef enum _GXClipMode {
+GX_CLIP_ENABLE = 0,
+GX_CLIP_DISABLE = 1,
+} GXClipMode;
+typedef enum _GXFBClamp {
+GX_CLAMP_NONE = 0,
+GX_CLAMP_TOP = 1,
+GX_CLAMP_BOTTOM = 2,
+} GXFBClamp;
+typedef enum _GXCopyMode {
+GX_COPY_PROGRESSIVE = 0,
+GX_COPY_INTLC_EVEN = 2,
+GX_COPY_INTLC_ODD = 3,
+} GXCopyMode;
+typedef enum _GXAlphaReadMode {
+GX_READ_00,
+GX_READ_FF,
+GX_READ_NONE,
+} GXAlphaReadMode;
+typedef enum _GXTexCacheSize {
+GX_TEXCACHE_32K,
+GX_TEXCACHE_128K,
+GX_TEXCACHE_512K,
+GX_TEXCACHE_NONE,
+} GXTexCacheSize;
+typedef enum _GXTlut {
+GX_TLUT0,
+GX_TLUT1,
+GX_TLUT2,
+GX_TLUT3,
+GX_TLUT4,
+GX_TLUT5,
+GX_TLUT6,
+GX_TLUT7,
+GX_TLUT8,
+GX_TLUT9,
+GX_TLUT10,
+GX_TLUT11,
+GX_TLUT12,
+GX_TLUT13,
+GX_TLUT14,
+GX_TLUT15,
+GX_BIGTLUT0,
+GX_BIGTLUT1,
+GX_BIGTLUT2,
+GX_BIGTLUT3,
+} GXTlut;
+typedef enum _GXTlutFmt {
+GX_TL_IA8,
+GX_TL_RGB565,
+GX_TL_RGB5A3,
+GX_MAX_TLUTFMT,
+} GXTlutFmt;
+typedef enum _GXTlutSize {
+GX_TLUT_16 = 1,
+GX_TLUT_32 = 2,
+GX_TLUT_64 = 4,
+GX_TLUT_128 = 8,
+GX_TLUT_256 = 16,
+GX_TLUT_512 = 32,
+GX_TLUT_1K = 64,
+GX_TLUT_2K = 128,
+GX_TLUT_4K = 256,
+GX_TLUT_8K = 512,
+GX_TLUT_16K = 1024,
+} GXTlutSize;
+typedef enum _GXMiscToken {
+GX_MT_XF_FLUSH = 1,
+GX_MT_DL_SAVE_CONTEXT = 2,
+GX_MT_ABORT_WAIT_COPYOUT = 3,
+GX_MT_NULL = 0,
+} GXMiscToken;
 typedef enum {
-VI_TVMODE_NTSC_INT_p27 = (((0) << 2) + (0)) ,
-VI_TVMODE_NTSC_DS_p27 = (((0) << 2) + (1)) ,
-VI_TVMODE_NTSC_PROG_p27 = (((0) << 2) + (2)) ,
-VI_TVMODE_PAL_INT_p27 = (((1) << 2) + (0)) ,
-VI_TVMODE_PAL_DS_p27 = (((1) << 2) + (1)) ,
-VI_TVMODE_EURGB60_INT_p27 = (((5) << 2) + (0)) ,
-VI_TVMODE_EURGB60_DS_p27 = (((5) << 2) + (1)) ,
-VI_TVMODE_MPAL_INT_p27 = (((2) << 2) + (0)) ,
-VI_TVMODE_MPAL_DS_p27 = (((2) << 2) + (1)) ,
-VI_TVMODE_DEBUG_INT_p27 = (((3) << 2) + (0)) ,
-VI_TVMODE_DEBUG_PAL_INT_p27 = (((4) << 2) + (0)) ,
-VI_TVMODE_DEBUG_PAL_DS_p27 = (((4) << 2) + (1))
-} VITVMode_p27;
+VI_TVMODE_NTSC_INT = (((0) << 2) + (0)) ,
+VI_TVMODE_NTSC_DS = (((0) << 2) + (1)) ,
+VI_TVMODE_NTSC_PROG = (((0) << 2) + (2)) ,
+VI_TVMODE_PAL_INT = (((1) << 2) + (0)) ,
+VI_TVMODE_PAL_DS = (((1) << 2) + (1)) ,
+VI_TVMODE_EURGB60_INT = (((5) << 2) + (0)) ,
+VI_TVMODE_EURGB60_DS = (((5) << 2) + (1)) ,
+VI_TVMODE_MPAL_INT = (((2) << 2) + (0)) ,
+VI_TVMODE_MPAL_DS = (((2) << 2) + (1)) ,
+VI_TVMODE_DEBUG_INT = (((3) << 2) + (0)) ,
+VI_TVMODE_DEBUG_PAL_INT = (((4) << 2) + (0)) ,
+VI_TVMODE_DEBUG_PAL_DS = (((4) << 2) + (1))
+} VITVMode;
 typedef enum {
-VI_XFBMODE_SF_p27 = 0,
-VI_XFBMODE_DF_p27
-} VIXFBMode_p27;
-typedef void (*VIRetraceCallback_p27)(u32_p27 retraceCount_p27);
-typedef struct _GXRenderModeObj_p27 {
-VITVMode_p27 viTVmode_p27;
-u16_p27 fbWidth_p27;
-u16_p27 efbHeight_p27;
-u16_p27 xfbHeight_p27;
-u16_p27 viXOrigin_p27;
-u16_p27 viYOrigin_p27;
-u16_p27 viWidth_p27;
-u16_p27 viHeight_p27;
-VIXFBMode_p27 xFBmode_p27;
-u8_p27 field_rendering_p27;
-u8_p27 aa_p27;
-u8_p27 sample_pattern_p27[12][2];
-u8_p27 vfilter_p27[7];
-} GXRenderModeObj_p27;
-typedef struct _GXColor_p27 {
-u8_p27 r_p27, g_p27, b_p27, a_p27;
-} GXColor_p27;
-typedef struct _GXColorS10_p27 {
-s16_p27 r_p27, g_p27, b_p27, a_p27;
-} GXColorS10_p27;
-typedef struct _GXTexObj_p27 {
-u32_p27 dummy_p27[8];
-} GXTexObj_p27;
-typedef struct _GXLightObj_p27 {
-u32_p27 dummy_p27[16];
-} GXLightObj_p27;
-typedef struct _GXTexRegion_p27 {
-u32_p27 dummy_p27[4];
-} GXTexRegion_p27;
-typedef struct _GXTlutObj_p27 {
-u32_p27 dummy_p27[3];
-} GXTlutObj_p27;
-typedef struct _GXTlutRegion_p27 {
-u32_p27 dummy_p27[4];
-} GXTlutRegion_p27;
-typedef struct _GXFogAdjTable_p27 {
-u16_p27 r_p27[10];
-} GXFogAdjTable_p27;
-typedef struct _GXVtxDescList_p27 {
-GXAttr_p27 attr_p27;
-GXAttrType_p27 type_p27;
-} GXVtxDescList_p27;
-typedef struct _GXVtxAttrFmtList_p27 {
-GXAttr_p27 attr_p27;
-GXCompCnt_p27 cnt_p27;
-GXCompType_p27 type_p27;
-u8_p27 frac_p27;
-} GXVtxAttrFmtList_p27;
-void GXProject_p27(f32_p27 x_p27, f32_p27 y_p27, f32_p27 z_p27, const f32_p27 mtx_p27[3][4], const f32_p27* pm_p27, const f32_p27* vp_p27, f32_p27* sx_p27, f32_p27* sy_p27, f32_p27* sz_p27);
-void GXSetProjection_p27(const f32_p27 mtx_p27[4][4], GXProjectionType_p27 type_p27);
-void GXSetProjectionv_p27(const f32_p27* ptr_p27);
-void GXLoadPosMtxImm_p27(const f32_p27 mtx_p27[3][4], u32_p27 id_p27);
-void GXLoadPosMtxIndx_p27(u16_p27 mtx_indx_p27, u32_p27 id_p27);
-void GXLoadNrmMtxImm_p27(const f32_p27 mtx_p27[3][4], u32_p27 id_p27);
-void GXLoadNrmMtxImm3x3_p27(const f32_p27 mtx_p27[3][3], u32_p27 id_p27);
-void GXLoadNrmMtxIndx3x3_p27(u16_p27 mtx_indx_p27, u32_p27 id_p27);
-void GXSetCurrentMtx_p27(u32_p27 id_p27);
-void GXLoadTexMtxImm_p27(const f32_p27 mtx_p27[][4], u32_p27 id_p27, GXTexMtxType_p27 type_p27);
-void GXLoadTexMtxIndx_p27(u16_p27 mtx_indx_p27, u32_p27 id_p27, GXTexMtxType_p27 type_p27);
-void GXSetViewportJitter_p27(f32_p27 left_p27, f32_p27 top_p27, f32_p27 wd_p27, f32_p27 ht_p27, f32_p27 nearz_p27, f32_p27 farz_p27, u32_p27 field_p27);
-void GXSetViewport_p27(f32_p27 left_p27, f32_p27 top_p27, f32_p27 wd_p27, f32_p27 ht_p27, f32_p27 nearz_p27, f32_p27 farz_p27);
-void GXSetScissorBoxOffset_p27(s32_p27 x_off_p27, s32_p27 y_off_p27);
-void GXSetClipMode_p27(GXClipMode_p27 mode_p27);
-void GXSetZScaleOffset_p27(f32_p27 scale_p27, f32_p27 offset_p27);
-void GXSetTevOp_p27(GXTevStageID_p27 id_p27, GXTevMode_p27 mode_p27);
-void GXSetTevColorIn_p27(GXTevStageID_p27 stage_p27, GXTevColorArg_p27 a_p27, GXTevColorArg_p27 b_p27, GXTevColorArg_p27 c_p27, GXTevColorArg_p27 d_p27);
-void GXSetTevAlphaIn_p27(GXTevStageID_p27 stage_p27, GXTevAlphaArg_p27 a_p27, GXTevAlphaArg_p27 b_p27, GXTevAlphaArg_p27 c_p27, GXTevAlphaArg_p27 d_p27);
-void GXSetTevColorOp_p27(GXTevStageID_p27 stage_p27, GXTevOp_p27 op_p27, GXTevBias_p27 bias_p27, GXTevScale_p27 scale_p27, GXBool_p27 clamp_p27, GXTevRegID_p27 out_reg_p27);
-void GXSetTevAlphaOp_p27(GXTevStageID_p27 stage_p27, GXTevOp_p27 op_p27, GXTevBias_p27 bias_p27, GXTevScale_p27 scale_p27, GXBool_p27 clamp_p27, GXTevRegID_p27 out_reg_p27);
-void GXSetTevColor_p27(GXTevRegID_p27 id_p27, GXColor_p27 color_p27);
-void GXSetTevColorS10_p27(GXTevRegID_p27 id_p27, GXColorS10_p27 color_p27);
-void GXSetTevKColor_p27(GXTevKColorID_p27 id_p27, GXColor_p27 color_p27);
-void GXSetTevKColorSel_p27(GXTevStageID_p27 stage_p27, GXTevKColorSel_p27 sel_p27);
-void GXSetTevKAlphaSel_p27(GXTevStageID_p27 stage_p27, GXTevKAlphaSel_p27 sel_p27);
-void GXSetTevSwapMode_p27(GXTevStageID_p27 stage_p27, GXTevSwapSel_p27 ras_sel_p27, GXTevSwapSel_p27 tex_sel_p27);
-void GXSetTevSwapModeTable_p27(GXTevSwapSel_p27 table_p27, GXTevColorChan_p27 red_p27, GXTevColorChan_p27 green_p27, GXTevColorChan_p27 blue_p27, GXTevColorChan_p27 alpha_p27);
-void GXSetTevClampMode_p27(void);
-void GXSetAlphaCompare_p27(GXCompare_p27 comp0_p27, u8_p27 ref0_p27, GXAlphaOp_p27 op_p27, GXCompare_p27 comp1_p27, u8_p27 ref1_p27);
-void GXSetZTexture_p27(GXZTexOp_p27 op_p27, GXTexFmt_p27 fmt_p27, u32_p27 bias_p27);
-void GXSetTevOrder_p27(GXTevStageID_p27 stage_p27, GXTexCoordID_p27 coord_p27, GXTexMapID_p27 map_p27, GXChannelID_p27 color_p27);
-void GXSetNumTevStages_p27(u8_p27 nStages_p27);
-void GXSetFog_p27(GXFogType_p27 type_p27, f32_p27 startz_p27, f32_p27 endz_p27, f32_p27 nearz_p27, f32_p27 farz_p27, GXColor_p27 color_p27);
-void GXInitFogAdjTable_p27(GXFogAdjTable_p27* table_p27, u16_p27 width_p27, const f32_p27 projmtx_p27[4][4]);
-void GXSetFogRangeAdj_p27(GXBool_p27 enable_p27, u16_p27 center_p27, const GXFogAdjTable_p27* table_p27);
-void GXSetBlendMode_p27(GXBlendMode_p27 type_p27, GXBlendFactor_p27 src_factor_p27, GXBlendFactor_p27 dst_factor_p27, GXLogicOp_p27 op_p27);
-void GXSetColorUpdate_p27(GXBool_p27 update_enable_p27);
-void GXSetAlphaUpdate_p27(GXBool_p27 update_enable_p27);
-void GXSetZMode_p27(GXBool_p27 compare_enable_p27, GXCompare_p27 func_p27, GXBool_p27 update_enable_p27);
-void GXSetZCompLoc_p27(GXBool_p27 before_tex_p27);
-void GXSetPixelFmt_p27(GXPixelFmt_p27 pix_fmt_p27, GXZFmt16_p27 z_fmt_p27);
-void GXSetDither_p27(GXBool_p27 dither_p27);
-void GXSetDstAlpha_p27(GXBool_p27 enable_p27, u8_p27 alpha_p27);
-void GXSetFieldMask_p27(GXBool_p27 odd_mask_p27, GXBool_p27 even_mask_p27);
-void GXSetFieldMode_p27(GXBool_p27 field_mode_p27, GXBool_p27 half_aspect_ratio_p27);
-void GXSetFogColor_p27(GXColor_p27 color_p27);
-typedef struct OSContext_p27 {
-u32_p27 gpr_p27[32];
-u32_p27 cr_p27;
-u32_p27 lr_p27;
-u32_p27 ctr_p27;
-u32_p27 xer_p27;
-f64_p27 fpr_p27[32];
-u32_p27 fpscr_pad_p27;
-u32_p27 fpscr_p27;
-u32_p27 srr0_p27;
-u32_p27 srr1_p27;
-u16_p27 mode_p27;
-u16_p27 state_p27;
-u32_p27 gqr_p27[8];
-u32_p27 psf_pad_p27;
-f64_p27 psf_p27[32];
-} OSContext_p27;
-u32_p27 OSGetStackPointer_p27(void);
-void OSDumpContext_p27(OSContext_p27* context_p27);
-void OSLoadContext_p27(OSContext_p27* context_p27);
-u32_p27 OSSaveContext_p27(OSContext_p27* context_p27);
-void OSClearContext_p27(OSContext_p27* context_p27);
-OSContext_p27* OSGetCurrentContext_p27(void);
-void OSSetCurrentContext_p27(OSContext_p27* context_p27);
-void OSLoadFPUContext_p27(OSContext_p27* fpucontext_p27);
-void OSSaveFPUContext_p27(OSContext_p27* fpucontext_p27);
-u32_p27 OSSwitchStack_p27(u32_p27 newsp_p27);
-int OSSwitchFiber_p27(u32_p27 pc_p27, u32_p27 newsp_p27);
-void OSInitContext_p27(OSContext_p27* context_p27, u32_p27 pc_p27, u32_p27 newsp_p27);
-void OSFillFPUContext_p27(OSContext_p27* context_p27);
-typedef s32_p27 OSPriority_p27;
-typedef struct OSThread_p27 OSThread_p27;
-typedef struct OSMutex_p27 OSMutex_p27;
-typedef struct OSThreadQueue_p27 OSThreadQueue_p27;
-typedef struct OSMutexQueue_p27 OSMutexQueue_p27;
-typedef struct OSThreadLink_p27 OSThreadLink_p27;
-typedef struct OSMutexLink_p27 OSMutexLink_p27;
-struct OSThreadQueue_p27 {
-OSThread_p27* head_p27;
-OSThread_p27* tail_p27;
+VI_XFBMODE_SF = 0,
+VI_XFBMODE_DF
+} VIXFBMode;
+typedef void (*VIRetraceCallback)(u32 retraceCount);
+typedef struct _GXRenderModeObj {
+VITVMode viTVmode;
+u16 fbWidth;
+u16 efbHeight;
+u16 xfbHeight;
+u16 viXOrigin;
+u16 viYOrigin;
+u16 viWidth;
+u16 viHeight;
+VIXFBMode xFBmode;
+u8 field_rendering;
+u8 aa;
+u8 sample_pattern[12][2];
+u8 vfilter[7];
+} GXRenderModeObj;
+typedef struct _GXColor {
+u8 r, g, b, a;
+} GXColor;
+typedef struct _GXColorS10 {
+s16 r, g, b, a;
+} GXColorS10;
+typedef struct _GXTexObj {
+u32 dummy[8];
+} GXTexObj;
+typedef struct _GXLightObj {
+u32 dummy[16];
+} GXLightObj;
+typedef struct _GXTexRegion {
+u32 dummy[4];
+} GXTexRegion;
+typedef struct _GXTlutObj {
+u32 dummy[3];
+} GXTlutObj;
+typedef struct _GXTlutRegion {
+u32 dummy[4];
+} GXTlutRegion;
+typedef struct _GXFogAdjTable {
+u16 r[10];
+} GXFogAdjTable;
+typedef struct _GXVtxDescList {
+GXAttr attr;
+GXAttrType type;
+} GXVtxDescList;
+typedef struct _GXVtxAttrFmtList {
+GXAttr attr;
+GXCompCnt cnt;
+GXCompType type;
+u8 frac;
+} GXVtxAttrFmtList;
+void GXProject(f32 x, f32 y, f32 z, const f32 mtx[3][4], const f32* pm, const f32* vp, f32* sx, f32* sy, f32* sz);
+void GXSetProjection(const f32 mtx[4][4], GXProjectionType type);
+void GXSetProjectionv(const f32* ptr);
+void GXLoadPosMtxImm(const f32 mtx[3][4], u32 id);
+void GXLoadPosMtxIndx(u16 mtx_indx, u32 id);
+void GXLoadNrmMtxImm(const f32 mtx[3][4], u32 id);
+void GXLoadNrmMtxImm3x3(const f32 mtx[3][3], u32 id);
+void GXLoadNrmMtxIndx3x3(u16 mtx_indx, u32 id);
+void GXSetCurrentMtx(u32 id);
+void GXLoadTexMtxImm(const f32 mtx[][4], u32 id, GXTexMtxType type);
+void GXLoadTexMtxIndx(u16 mtx_indx, u32 id, GXTexMtxType type);
+void GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz, u32 field);
+void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz);
+void GXSetScissorBoxOffset(s32 x_off, s32 y_off);
+void GXSetClipMode(GXClipMode mode);
+void GXSetZScaleOffset(f32 scale, f32 offset);
+void GXSetTevOp(GXTevStageID id, GXTevMode mode);
+void GXSetTevColorIn(GXTevStageID stage, GXTevColorArg a, GXTevColorArg b, GXTevColorArg c, GXTevColorArg d);
+void GXSetTevAlphaIn(GXTevStageID stage, GXTevAlphaArg a, GXTevAlphaArg b, GXTevAlphaArg c, GXTevAlphaArg d);
+void GXSetTevColorOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale scale, GXBool clamp, GXTevRegID out_reg);
+void GXSetTevAlphaOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale scale, GXBool clamp, GXTevRegID out_reg);
+void GXSetTevColor(GXTevRegID id, GXColor color);
+void GXSetTevColorS10(GXTevRegID id, GXColorS10 color);
+void GXSetTevKColor(GXTevKColorID id, GXColor color);
+void GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel);
+void GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel);
+void GXSetTevSwapMode(GXTevStageID stage, GXTevSwapSel ras_sel, GXTevSwapSel tex_sel);
+void GXSetTevSwapModeTable(GXTevSwapSel table, GXTevColorChan red, GXTevColorChan green, GXTevColorChan blue, GXTevColorChan alpha);
+void GXSetTevClampMode(void);
+void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, u8 ref1);
+void GXSetZTexture(GXZTexOp op, GXTexFmt fmt, u32 bias);
+void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color);
+void GXSetNumTevStages(u8 nStages);
+void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);
+void GXInitFogAdjTable(GXFogAdjTable* table, u16 width, const f32 projmtx[4][4]);
+void GXSetFogRangeAdj(GXBool enable, u16 center, const GXFogAdjTable* table);
+void GXSetBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor, GXLogicOp op);
+void GXSetColorUpdate(GXBool update_enable);
+void GXSetAlphaUpdate(GXBool update_enable);
+void GXSetZMode(GXBool compare_enable, GXCompare func, GXBool update_enable);
+void GXSetZCompLoc(GXBool before_tex);
+void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt);
+void GXSetDither(GXBool dither);
+void GXSetDstAlpha(GXBool enable, u8 alpha);
+void GXSetFieldMask(GXBool odd_mask, GXBool even_mask);
+void GXSetFieldMode(GXBool field_mode, GXBool half_aspect_ratio);
+void GXSetFogColor(GXColor color);
+typedef struct OSContext {
+u32 gpr[32];
+u32 cr;
+u32 lr;
+u32 ctr;
+u32 xer;
+f64 fpr[32];
+u32 fpscr_pad;
+u32 fpscr;
+u32 srr0;
+u32 srr1;
+u16 mode;
+u16 state;
+u32 gqr[8];
+u32 psf_pad;
+f64 psf[32];
+} OSContext;
+u32 OSGetStackPointer(void);
+void OSDumpContext(OSContext* context);
+void OSLoadContext(OSContext* context);
+u32 OSSaveContext(OSContext* context);
+void OSClearContext(OSContext* context);
+OSContext* OSGetCurrentContext(void);
+void OSSetCurrentContext(OSContext* context);
+void OSLoadFPUContext(OSContext* fpucontext);
+void OSSaveFPUContext(OSContext* fpucontext);
+u32 OSSwitchStack(u32 newsp);
+int OSSwitchFiber(u32 pc, u32 newsp);
+void OSInitContext(OSContext* context, u32 pc, u32 newsp);
+void OSFillFPUContext(OSContext* context);
+typedef s32 OSPriority;
+typedef struct OSThread OSThread;
+typedef struct OSMutex OSMutex;
+typedef struct OSThreadQueue OSThreadQueue;
+typedef struct OSMutexQueue OSMutexQueue;
+typedef struct OSThreadLink OSThreadLink;
+typedef struct OSMutexLink OSMutexLink;
+struct OSThreadQueue {
+OSThread* head;
+OSThread* tail;
 };
-struct OSThreadLink_p27 {
-OSThread_p27* next_p27;
-OSThread_p27* prev_p27;
+struct OSThreadLink {
+OSThread* next;
+OSThread* prev;
 };
-struct OSMutexQueue_p27 {
-OSMutex_p27* head_p27;
-OSMutex_p27* tail_p27;
+struct OSMutexQueue {
+OSMutex* head;
+OSMutex* tail;
 };
-struct OSMutexLink_p27 {
-OSMutex_p27* next_p27;
-OSMutex_p27* prev_p27;
+struct OSMutexLink {
+OSMutex* next;
+OSMutex* prev;
 };
-struct OSThread_p27 {
-OSContext_p27 context_p27;
-u16_p27 state_p27;
-u16_p27 attr_p27;
-s32_p27 suspend_p27;
-OSPriority_p27 priority_p27;
-OSPriority_p27 base_p27;
-void* val_p27;
-OSThreadQueue_p27* queue_p27;
-OSThreadLink_p27 link_p27;
-OSThreadQueue_p27 queueJoin_p27;
-OSMutex_p27* mutex_p27;
-OSMutexQueue_p27 queueMutex_p27;
-OSThreadLink_p27 linkActive_p27;
-u8_p27* stackBase_p27;
-u32_p27* stackEnd_p27;
-s32_p27 error_p27;
-void* specific_p27[2];
+struct OSThread {
+OSContext context;
+u16 state;
+u16 attr;
+s32 suspend;
+OSPriority priority;
+OSPriority base;
+void* val;
+OSThreadQueue* queue;
+OSThreadLink link;
+OSThreadQueue queueJoin;
+OSMutex* mutex;
+OSMutexQueue queueMutex;
+OSThreadLink linkActive;
+u8* stackBase;
+u32* stackEnd;
+s32 error;
+void* specific[2];
 };
-enum OS_THREAD_STATE_p27 {
-OS_THREAD_STATE_READY_p27 = 1,
-OS_THREAD_STATE_RUNNING_p27 = 2,
-OS_THREAD_STATE_WAITING_p27 = 4,
-OS_THREAD_STATE_MORIBUND_p27 = 8,
+enum OS_THREAD_STATE {
+OS_THREAD_STATE_READY = 1,
+OS_THREAD_STATE_RUNNING = 2,
+OS_THREAD_STATE_WAITING = 4,
+OS_THREAD_STATE_MORIBUND = 8,
 };
-typedef void (*OSSwitchThreadCallback_p27)(OSThread_p27*, OSThread_p27*);
-typedef void (*OSIdleFunction_p27)(void*);
-void OSInitThreadQueue_p27(OSThreadQueue_p27* queue_p27);
-void OSSleepThread_p27(OSThreadQueue_p27* queue_p27);
-void OSWakeupThread_p27(OSThreadQueue_p27* queue_p27);
-s32_p27 OSSuspendThread_p27(OSThread_p27* thread_p27);
-s32_p27 OSResumeThread_p27(OSThread_p27* thread_p27);
-OSThread_p27* OSGetCurrentThread_p27(void);
-s32_p27 OSEnableScheduler_p27(void);
-s32_p27 OSDisableScheduler_p27(void);
-void OSCancelThread_p27(OSThread_p27* thread_p27);
-void OSClearStack_p27(u8_p27 val_p27);
-BOOL_p27 OSIsThreadSuspended_p27(OSThread_p27* thread_p27);
-BOOL_p27 OSIsThreadTerminated_p27(OSThread_p27* thread_p27);
-void OSYieldThread_p27(void);
-int OSCreateThread_p27(OSThread_p27* thread_p27, void* (*func_p27)(void*), void* param_p27, void* stack_p27, u32_p27 stackSize_p27, OSPriority_p27 priority_p27, u16_p27 attr_p27);
-void OSExitThread_p27(void* val_p27);
-int OSJoinThread_p27(OSThread_p27* thread_p27, void* val_p27);
-void OSDetachThread_p27(OSThread_p27* thread_p27);
-int OSSetThreadPriority_p27(OSThread_p27* thread_p27, OSPriority_p27 priority_p27);
-s32_p27 OSGetThreadPriority_p27(OSThread_p27* thread_p27);
-OSThread_p27* OSSetIdleFunction_p27(OSIdleFunction_p27 idleFunction_p27, void* param_p27, void* stack_p27, u32_p27 stackSize_p27);
-OSThread_p27* OSGetIdleFunction_p27(void);
-s32_p27 OSCheckActiveThreads_p27(void);
-void OSSetThreadSpecific_p27(s32_p27 index_p27, void* ptr_p27);
-void* OSGetThreadSpecific_p27(s32_p27 index_p27);
-OSSwitchThreadCallback_p27 OSSetSwitchThreadCallback_p27(OSSwitchThreadCallback_p27 callback_p27);
+typedef void (*OSSwitchThreadCallback)(OSThread*, OSThread*);
+typedef void (*OSIdleFunction)(void*);
+void OSInitThreadQueue(OSThreadQueue* queue);
+void OSSleepThread(OSThreadQueue* queue);
+void OSWakeupThread(OSThreadQueue* queue);
+s32 OSSuspendThread(OSThread* thread);
+s32 OSResumeThread(OSThread* thread);
+OSThread* OSGetCurrentThread(void);
+s32 OSEnableScheduler(void);
+s32 OSDisableScheduler(void);
+void OSCancelThread(OSThread* thread);
+void OSClearStack(u8 val);
+BOOL OSIsThreadSuspended(OSThread* thread);
+BOOL OSIsThreadTerminated(OSThread* thread);
+void OSYieldThread(void);
+int OSCreateThread(OSThread* thread, void* (*func)(void*), void* param, void* stack, u32 stackSize, OSPriority priority, u16 attr);
+void OSExitThread(void* val);
+int OSJoinThread(OSThread* thread, void* val);
+void OSDetachThread(OSThread* thread);
+int OSSetThreadPriority(OSThread* thread, OSPriority priority);
+s32 OSGetThreadPriority(OSThread* thread);
+OSThread* OSSetIdleFunction(OSIdleFunction idleFunction, void* param, void* stack, u32 stackSize);
+OSThread* OSGetIdleFunction(void);
+s32 OSCheckActiveThreads(void);
+void OSSetThreadSpecific(s32 index, void* ptr);
+void* OSGetThreadSpecific(s32 index);
+OSSwitchThreadCallback OSSetSwitchThreadCallback(OSSwitchThreadCallback callback);
 typedef struct {
-u8_p27 pad_p27[128];
-} GXFifoObj_p27;
-typedef void (*GXBreakPtCallback_p27)(void);
-void GXInitFifoBase_p27(GXFifoObj_p27* fifo_p27, void* base_p27, u32_p27 size_p27);
-void GXInitFifoPtrs_p27(GXFifoObj_p27* fifo_p27, void* readPtr_p27, void* writePtr_p27);
-void GXInitFifoLimits_p27(GXFifoObj_p27* fifo_p27, u32_p27 hiWatermark_p27, u32_p27 loWatermark_p27);
-void GXSetCPUFifo_p27(GXFifoObj_p27* fifo_p27);
-void GXSetGPFifo_p27(GXFifoObj_p27* fifo_p27);
-void GXSaveCPUFifo_p27(GXFifoObj_p27* fifo_p27);
-void GXSaveGPFifo_p27(GXFifoObj_p27* fifo_p27);
-void GXGetGPStatus_p27(GXBool_p27* overhi_p27, GXBool_p27* underlow_p27, GXBool_p27* readIdle_p27, GXBool_p27* cmdIdle_p27, GXBool_p27* brkpt_p27);
-void GXGetFifoStatus_p27(GXFifoObj_p27* fifo_p27, GXBool_p27* overhi_p27, GXBool_p27* underflow_p27, u32_p27* fifoCount_p27, GXBool_p27* cpuWrite_p27, GXBool_p27* gpRead_p27, GXBool_p27* fifowrap_p27);
-void GXGetFifoPtrs_p27(GXFifoObj_p27* fifo_p27, void** readPtr_p27, void** writePtr_p27);
-void* GXGetFifoBase_p27(const GXFifoObj_p27* fifo_p27);
-u32_p27 GXGetFifoSize_p27(const GXFifoObj_p27* fifo_p27);
-void GXGetFifoLimits_p27(const GXFifoObj_p27* fifo_p27, u32_p27* hi_p27, u32_p27* lo_p27);
-GXBreakPtCallback_p27 GXSetBreakPtCallback_p27(GXBreakPtCallback_p27 cb_p27);
-void GXEnableBreakPt_p27(void* break_pt_p27);
-void GXDisableBreakPt_p27(void);
-OSThread_p27* GXSetCurrentGXThread_p27(void);
-OSThread_p27* GXGetCurrentGXThread_p27(void);
-GXFifoObj_p27* GXGetCPUFifo_p27(void);
-GXFifoObj_p27* GXGetGPFifo_p27(void);
-u32_p27 GXGetOverflowCount_p27(void);
-u32_p27 GXResetOverflowCount_p27(void);
-volatile void* GXRedirectWriteGatherPipe_p27(void* ptr_p27);
-void GXRestoreWriteGatherPipe_p27(void);
-typedef void (*GXDrawSyncCallback_p27)(u16_p27 token_p27);
-typedef void (*GXDrawDoneCallback_p27)(void);
-BOOL_p27 IsWriteGatherBufferEmpty_p27(void);
-GXFifoObj_p27* GXInit_p27(void* base_p27, u32_p27 size_p27);
-void GXSetMisc_p27(GXMiscToken_p27 token_p27, u32_p27 val_p27);
-void GXFlush_p27(void);
-void GXResetWriteGatherPipe_p27(void);
-void GXAbortFrame_p27(void);
-void GXSetDrawSync_p27(u16_p27 token_p27);
-u16_p27 GXReadDrawSync_p27(void);
-void GXSetDrawDone_p27(void);
-void GXWaitDrawDone_p27(void);
-void GXDrawDone_p27(void);
-void GXPixModeSync_p27(void);
-void GXTexModeSync_p27(void);
-GXDrawSyncCallback_p27 GXSetDrawSyncCallback_p27(GXDrawSyncCallback_p27 cb_p27);
-GXDrawDoneCallback_p27 GXSetDrawDoneCallback_p27(GXDrawDoneCallback_p27 cb_p27);
-void GXSetScissor_p27(u32_p27 left_p27, u32_p27 top_p27, u32_p27 wd_p27, u32_p27 ht_p27);
-void GXSetCullMode_p27(GXCullMode_p27 mode_p27);
-void GXSetCoPlanar_p27(GXBool_p27 enable_p27);
+u8 pad[128];
+} GXFifoObj;
+typedef void (*GXBreakPtCallback)(void);
+void GXInitFifoBase(GXFifoObj* fifo, void* base, u32 size);
+void GXInitFifoPtrs(GXFifoObj* fifo, void* readPtr, void* writePtr);
+void GXInitFifoLimits(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark);
+void GXSetCPUFifo(GXFifoObj* fifo);
+void GXSetGPFifo(GXFifoObj* fifo);
+void GXSaveCPUFifo(GXFifoObj* fifo);
+void GXSaveGPFifo(GXFifoObj* fifo);
+void GXGetGPStatus(GXBool* overhi, GXBool* underlow, GXBool* readIdle, GXBool* cmdIdle, GXBool* brkpt);
+void GXGetFifoStatus(GXFifoObj* fifo, GXBool* overhi, GXBool* underflow, u32* fifoCount, GXBool* cpuWrite, GXBool* gpRead, GXBool* fifowrap);
+void GXGetFifoPtrs(GXFifoObj* fifo, void** readPtr, void** writePtr);
+void* GXGetFifoBase(const GXFifoObj* fifo);
+u32 GXGetFifoSize(const GXFifoObj* fifo);
+void GXGetFifoLimits(const GXFifoObj* fifo, u32* hi, u32* lo);
+GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback cb);
+void GXEnableBreakPt(void* break_pt);
+void GXDisableBreakPt(void);
+OSThread* GXSetCurrentGXThread(void);
+OSThread* GXGetCurrentGXThread(void);
+GXFifoObj* GXGetCPUFifo(void);
+GXFifoObj* GXGetGPFifo(void);
+u32 GXGetOverflowCount(void);
+u32 GXResetOverflowCount(void);
+volatile void* GXRedirectWriteGatherPipe(void* ptr);
+void GXRestoreWriteGatherPipe(void);
+typedef void (*GXDrawSyncCallback)(u16 token);
+typedef void (*GXDrawDoneCallback)(void);
+BOOL IsWriteGatherBufferEmpty(void);
+GXFifoObj* GXInit(void* base, u32 size);
+void GXSetMisc(GXMiscToken token, u32 val);
+void GXFlush(void);
+void GXResetWriteGatherPipe(void);
+void GXAbortFrame(void);
+void GXSetDrawSync(u16 token);
+u16 GXReadDrawSync(void);
+void GXSetDrawDone(void);
+void GXWaitDrawDone(void);
+void GXDrawDone(void);
+void GXPixModeSync(void);
+void GXTexModeSync(void);
+GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback cb);
+GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback cb);
+void GXSetScissor(u32 left, u32 top, u32 wd, u32 ht);
+void GXSetCullMode(GXCullMode mode);
+void GXSetCoPlanar(GXBool enable);
 void __GXCalculateVLim();
-void GXSetVtxDesc_p27(GXAttr_p27 attr_p27, GXAttrType_p27 type_p27);
-void GXSetVtxDescv_p27(const GXVtxDescList_p27* attrPtr_p27);
-void GXClearVtxDesc_p27(void);
-void GXSetVtxAttrFmt_p27(GXVtxFmt_p27 vtxfmt_p27, GXAttr_p27 attr_p27, GXCompCnt_p27 cnt_p27, GXCompType_p27 type_p27, u8_p27 frac_p27);
-void GXSetVtxAttrFmtv_p27(GXVtxFmt_p27 vtxfmt_p27, const GXVtxAttrFmtList_p27* list_p27);
-void GXSetArray_p27(GXAttr_p27 attr_p27, void* base_ptr_p27, u8_p27 stride_p27);
-void GXInvalidateVtxCache_p27(void);
-void GXSetTexCoordGen2_p27(GXTexCoordID_p27 dst_coord_p27, GXTexGenType_p27 func_p27, GXTexGenSrc_p27 src_param_p27, u32_p27 mtx_p27, GXBool_p27 normalize_p27, u32_p27 pt_texmtx_p27);
-void GXSetNumTexGens_p27(u8_p27 nTexGens_p27);
-static inline void GXSetTexCoordGen_p27(GXTexCoordID_p27 dst_coord_p27, GXTexGenType_p27 func_p27, GXTexGenSrc_p27 src_param_p27, u32_p27 mtx_p27) {
-GXSetTexCoordGen2_p27(dst_coord_p27, func_p27, src_param_p27, mtx_p27, ((GXBool_p27)0) , GX_PTIDENTITY_p27);
+void GXSetVtxDesc(GXAttr attr, GXAttrType type);
+void GXSetVtxDescv(const GXVtxDescList* attrPtr);
+void GXClearVtxDesc(void);
+void GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac);
+void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, const GXVtxAttrFmtList* list);
+void GXSetArray(GXAttr attr, void* base_ptr, u8 stride);
+void GXInvalidateVtxCache(void);
+void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx, GXBool normalize, u32 pt_texmtx);
+void GXSetNumTexGens(u8 nTexGens);
+static inline void GXSetTexCoordGen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx) {
+GXSetTexCoordGen2(dst_coord, func, src_param, mtx, ((GXBool)0) , GX_PTIDENTITY);
 }
-void GXBegin_p27(GXPrimitive_p27 type_p27, GXVtxFmt_p27 vtxfmt_p27, u16_p27 nverts_p27);
-static inline void GXEnd_p27(void) {
+void GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts);
+static inline void GXEnd(void) {
 }
-void GXSetLineWidth_p27(u8_p27 width_p27, GXTexOffset_p27 texOffsets_p27);
-void GXSetPointSize_p27(u8_p27 pointSize_p27, GXTexOffset_p27 texOffsets_p27);
-void GXEnableTexOffsets_p27(GXTexCoordID_p27 coord_p27, u8_p27 line_enable_p27, u8_p27 point_enable_p27);
-typedef s64_p27 OSTime_p27;
-typedef u32_p27 OSTick_p27;
-typedef int OSHeapHandle_p27;
-extern volatile OSHeapHandle_p27 __OSCurrHeap;
-void* OSAllocFromHeap_p27(int heap_p27, u32_p27 size_p27);
-void* OSAllocFixed_p27(void* rstart_p27, void* rend_p27);
-void OSFreeToHeap_p27(int heap_p27, void* ptr_p27);
-int OSSetCurrentHeap_p27(int heap_p27);
-void* OSInitAlloc_p27(void* arenaStart_p27, void* arenaEnd_p27, int maxHeaps_p27);
-int OSCreateHeap_p27(void* start_p27, void* end_p27);
-void OSDestroyHeap_p27(int heap_p27);
-void OSAddToHeap_p27(int heap_p27, void* start_p27, void* end_p27);
-s32_p27 OSCheckHeap_p27(int heap_p27);
-u32_p27 OSReferentSize_p27(void* ptr_p27);
-void OSDumpHeap_p27(int heap_p27);
-void OSVisitAllocated_p27(void (*visitor_p27)(void*, u32_p27));
-void DCInvalidateRange_p27(void* addr_p27, u32_p27 nBytes_p27);
-void DCFlushRange_p27(void* addr_p27, u32_p27 nBytes_p27);
-void DCStoreRange_p27(void* addr_p27, u32_p27 nBytes_p27);
-void DCFlushRangeNoSync_p27(void* addr_p27, u32_p27 nBytes_p27);
-void DCStoreRangeNoSync_p27(void* addr_p27, u32_p27 nBytes_p27);
-void DCZeroRange_p27(void* addr_p27, u32_p27 nBytes_p27);
-void DCTouchRange_p27(void* addr_p27, u32_p27 nBytes_p27);
-void ICInvalidateRange_p27(void* addr_p27, u32_p27 nBytes_p27);
-void LCEnable_p27(void);
-void LCDisable_p27(void);
-void LCLoadBlocks_p27(void* destTag_p27, void* srcAddr_p27, u32_p27 numBlocks_p27);
-void LCStoreBlocks_p27(void* destAddr_p27, void* srcTag_p27, u32_p27 numBlocks_p27);
-u32_p27 LCLoadData_p27(void* destAddr_p27, void* srcAddr_p27, u32_p27 nBytes_p27);
-u32_p27 LCStoreData_p27(void* destAddr_p27, void* srcAddr_p27, u32_p27 nBytes_p27);
-u32_p27 LCQueueLength_p27(void);
-void LCQueueWait_p27(u32_p27 len_p27);
-void LCFlushQueue_p27(void);
+void GXSetLineWidth(u8 width, GXTexOffset texOffsets);
+void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets);
+void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable);
+typedef s64 OSTime_p27;
+typedef u32 OSTick;
+typedef int OSHeapHandle;
+extern volatile OSHeapHandle __OSCurrHeap;
+void* OSAllocFromHeap(int heap, u32 size);
+void* OSAllocFixed(void* rstart, void* rend);
+void OSFreeToHeap(int heap, void* ptr);
+int OSSetCurrentHeap(int heap);
+void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps);
+int OSCreateHeap(void* start, void* end);
+void OSDestroyHeap(int heap);
+void OSAddToHeap(int heap, void* start, void* end);
+s32 OSCheckHeap(int heap);
+u32 OSReferentSize(void* ptr);
+void OSDumpHeap(int heap);
+void OSVisitAllocated(void (*visitor)(void*, u32));
+void DCInvalidateRange(void* addr, u32 nBytes);
+void DCFlushRange(void* addr, u32 nBytes);
+void DCStoreRange(void* addr, u32 nBytes);
+void DCFlushRangeNoSync(void* addr, u32 nBytes);
+void DCStoreRangeNoSync(void* addr, u32 nBytes);
+void DCZeroRange(void* addr, u32 nBytes);
+void DCTouchRange(void* addr, u32 nBytes);
+void ICInvalidateRange(void* addr, u32 nBytes);
+void LCEnable(void);
+void LCDisable(void);
+void LCLoadBlocks(void* destTag, void* srcAddr, u32 numBlocks);
+void LCStoreBlocks(void* destAddr, void* srcTag, u32 numBlocks);
+u32 LCLoadData(void* destAddr, void* srcAddr, u32 nBytes);
+u32 LCStoreData(void* destAddr, void* srcAddr, u32 nBytes);
+u32 LCQueueLength(void);
+void LCQueueWait(u32 len);
+void LCFlushQueue(void);
 void __OSCacheInit(void);
-typedef u8_p27 __OSException;
-typedef void (*__OSExceptionHandler)(__OSException exception_p27, OSContext_p27* context_p27);
-__OSExceptionHandler __OSSetExceptionHandler(__OSException exception_p27, __OSExceptionHandler handler_p27);
-__OSExceptionHandler __OSGetExceptionHandler(__OSException exception_p27);
-typedef s16_p27 __OSInterrupt;
-typedef u32_p27 OSInterruptMask_p27;
-typedef void (*__OSInterruptHandler)(__OSInterrupt interrupt_p27, OSContext_p27* context_p27);
+typedef u8 __OSException;
+typedef void (*__OSExceptionHandler)(__OSException exception, OSContext* context);
+__OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler);
+__OSExceptionHandler __OSGetExceptionHandler(__OSException exception);
+typedef s16 __OSInterrupt;
+typedef u32 OSInterruptMask;
+typedef void (*__OSInterruptHandler)(__OSInterrupt interrupt, OSContext* context);
 extern volatile __OSInterrupt __OSLastInterrupt;
-extern volatile u32_p27 __OSLastInterruptSrr0;
+extern volatile u32 __OSLastInterruptSrr0;
 extern volatile OSTime_p27 __OSLastInterruptTime;
-__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt_p27, __OSInterruptHandler handler_p27);
-__OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt_p27);
-void __OSDispatchInterrupt(__OSException exception_p27, OSContext_p27* context_p27);
-OSInterruptMask_p27 OSGetInterruptMask_p27(void);
-OSInterruptMask_p27 OSSetInterruptMask_p27(OSInterruptMask_p27 mask_p27);
-OSInterruptMask_p27 __OSMaskInterrupts(OSInterruptMask_p27 mask_p27);
-OSInterruptMask_p27 __OSUnmaskInterrupts(OSInterruptMask_p27 mask_p27);
-typedef struct OSModuleHeader_p27 OSModuleHeader_p27;
-typedef u32_p27 OSModuleID_p27;
-typedef struct OSModuleQueue_p27 OSModuleQueue_p27;
-typedef struct OSModuleLink_p27 OSModuleLink_p27;
-typedef struct OSModuleInfo_p27 OSModuleInfo_p27;
-typedef struct OSSectionInfo_p27 OSSectionInfo_p27;
-typedef struct OSImportInfo_p27 OSImportInfo_p27;
-typedef struct OSRel_p27 OSRel_p27;
-struct OSModuleQueue_p27 {
-OSModuleInfo_p27* head_p27;
-OSModuleInfo_p27* tail_p27;
+__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
+__OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt);
+void __OSDispatchInterrupt(__OSException exception, OSContext* context);
+OSInterruptMask OSGetInterruptMask(void);
+OSInterruptMask OSSetInterruptMask(OSInterruptMask mask);
+OSInterruptMask __OSMaskInterrupts(OSInterruptMask mask);
+OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask mask);
+typedef struct OSModuleHeader OSModuleHeader;
+typedef u32 OSModuleID;
+typedef struct OSModuleQueue OSModuleQueue;
+typedef struct OSModuleLink OSModuleLink;
+typedef struct OSModuleInfo OSModuleInfo;
+typedef struct OSSectionInfo OSSectionInfo;
+typedef struct OSImportInfo OSImportInfo;
+typedef struct OSRel OSRel;
+struct OSModuleQueue {
+OSModuleInfo* head;
+OSModuleInfo* tail;
 };
-struct OSModuleLink_p27 {
-OSModuleInfo_p27* next_p27;
-OSModuleInfo_p27* prev_p27;
+struct OSModuleLink {
+OSModuleInfo* next;
+OSModuleInfo* prev;
 };
-struct OSModuleInfo_p27 {
-OSModuleID_p27 id_p27;
-OSModuleLink_p27 link_p27;
-u32_p27 numSections_p27;
-u32_p27 sectionInfoOffset_p27;
-u32_p27 nameOffset_p27;
-u32_p27 nameSize_p27;
-u32_p27 version_p27;
+struct OSModuleInfo {
+OSModuleID id;
+OSModuleLink link;
+u32 numSections;
+u32 sectionInfoOffset;
+u32 nameOffset;
+u32 nameSize;
+u32 version;
 };
-struct OSModuleHeader_p27 {
-OSModuleInfo_p27 info_p27;
-u32_p27 bssSize_p27;
-u32_p27 relOffset_p27;
-u32_p27 impOffset_p27;
-u32_p27 impSize_p27;
-u8_p27 prologSection_p27;
-u8_p27 epilogSection_p27;
-u8_p27 unresolvedSection_p27;
-u8_p27 bssSection_p27;
-u32_p27 prolog_p27;
-u32_p27 epilog_p27;
-u32_p27 unresolved_p27;
-u32_p27 align_p27;
-u32_p27 bssAlign_p27;
-u32_p27 fixSize_p27;
+struct OSModuleHeader {
+OSModuleInfo info;
+u32 bssSize;
+u32 relOffset;
+u32 impOffset;
+u32 impSize;
+u8 prologSection;
+u8 epilogSection;
+u8 unresolvedSection;
+u8 bssSection;
+u32 prolog;
+u32 epilog;
+u32 unresolved;
+u32 align;
+u32 bssAlign;
+u32 fixSize;
 };
-struct OSSectionInfo_p27 {
-u32_p27 offset_p27;
-u32_p27 size_p27;
+struct OSSectionInfo {
+u32 offset;
+u32 size;
 };
-struct OSImportInfo_p27 {
-OSModuleID_p27 id_p27;
-u32_p27 offset_p27;
+struct OSImportInfo {
+OSModuleID id;
+u32 offset;
 };
-struct OSRel_p27 {
-u16_p27 offset_p27;
-u8_p27 type_p27;
-u8_p27 section;
-u32_p27 addend_p27;
+struct OSRel {
+u16 offset;
+u8 type;
+u8 section;
+u32 addend;
 };
-void OSSetStringTable_p27(void* stringTable_p27);
-BOOL_p27 OSLink_p27(OSModuleInfo_p27* newModule_p27, void* bss_p27);
-BOOL_p27 OSLinkFixed_p27(OSModuleInfo_p27* newModule_p27, void* bss_p27);
-BOOL_p27 OSUnlink_p27(OSModuleInfo_p27* oldModule_p27);
-OSModuleInfo_p27* OSSearchModule_p27(void* ptr_p27, u32_p27* section, u32_p27* offset_p27);
-void OSNotifyLink_p27(OSModuleInfo_p27* module_p27);
-void OSNotifyUnlink_p27(OSModuleInfo_p27* module_p27);
-struct OSMutex_p27 {
-OSThreadQueue_p27 queue_p27;
-OSThread_p27* thread_p27;
-s32_p27 count_p27;
-OSMutexLink_p27 link_p27;
+void OSSetStringTable(void* stringTable);
+BOOL OSLink(OSModuleInfo* newModule, void* bss);
+BOOL OSLinkFixed(OSModuleInfo* newModule, void* bss);
+BOOL OSUnlink(OSModuleInfo* oldModule);
+OSModuleInfo* OSSearchModule(void* ptr, u32* section, u32* offset);
+void OSNotifyLink(OSModuleInfo* module);
+void OSNotifyUnlink(OSModuleInfo* module);
+struct OSMutex {
+OSThreadQueue queue;
+OSThread* thread;
+s32 count;
+OSMutexLink link;
 };
-typedef struct OSCond_p27 {
-OSThreadQueue_p27 queue_p27;
-} OSCond_p27;
-void OSInitMutex_p27(OSMutex_p27* mutex_p27);
-void OSLockMutex_p27(OSMutex_p27* mutex_p27);
-void OSUnlockMutex_p27(OSMutex_p27* mutex_p27);
-BOOL_p27 OSTryLockMutex_p27(OSMutex_p27* mutex_p27);
-void OSInitCond_p27(OSCond_p27* cond_p27);
-void OSWaitCond_p27(OSCond_p27* cond_p27, OSMutex_p27* mutex_p27);
-void OSSignalCond_p27(OSCond_p27* cond_p27);
-char* OSUTF8to32_p27(const char* utf8_p27, u32_p27* utf32_p27);
-char* OSUTF32to8_p27(u32_p27 utf32_p27, char* utf8_p27);
-u16_p27* OSUTF16to32_p27(const u16_p27* utf16_p27, u32_p27* utf32_p27);
-u16_p27* OSUTF32to16_p27(u32_p27 utf32_p27, u16_p27* utf16_p27);
-u8_p27 OSUTF32toANSI_p27(u32_p27 utf32_p27);
-u32_p27 OSANSItoUTF32_p27(u8_p27 ansi_p27);
-u16_p27 OSUTF32toSJIS_p27(u32_p27 utf32_p27);
-u32_p27 OSSJIStoUTF32_p27(u16_p27 sjis_p27);
-typedef struct OSFontHeader_p27 {
-u16_p27 fontType_p27;
-u16_p27 firstChar_p27;
-u16_p27 lastChar_p27;
-u16_p27 invalChar_p27;
-u16_p27 ascent_p27;
-u16_p27 descent_p27;
-u16_p27 width_p27;
-u16_p27 leading_p27;
-u16_p27 cellWidth_p27;
-u16_p27 cellHeight_p27;
-u32_p27 sheetSize_p27;
-u16_p27 sheetFormat_p27;
-u16_p27 sheetColumn_p27;
-u16_p27 sheetRow_p27;
-u16_p27 sheetWidth_p27;
-u16_p27 sheetHeight_p27;
-u16_p27 widthTable_p27;
-u32_p27 sheetImage_p27;
-u32_p27 sheetFullSize_p27;
-u8_p27 c0_p27;
-u8_p27 c1_p27;
-u8_p27 c2_p27;
-u8_p27 c3_p27;
-} OSFontHeader_p27;
-u16_p27 OSGetFontEncode_p27(void);
-u16_p27 OSSetFontEncode_p27(u16_p27 encode_p27);
-BOOL_p27 OSInitFont_p27(OSFontHeader_p27* fontData_p27);
-u32_p27 OSLoadFont_p27(OSFontHeader_p27* fontData_p27, void* tmp_p27);
-char* OSGetFontTexture_p27(const char* string_p27, void** image_p27, s32_p27* x_p27, s32_p27* y_p27, s32_p27* width_p27);
-char* OSGetFontWidth_p27(const char* string_p27, s32_p27* width_p27);
-char* OSGetFontTexel_p27(const char* string_p27, void* image_p27, s32_p27 pos_p27, s32_p27 stride_p27, s32_p27* width_p27);
-int OSSetFontWidth_p27(int fixed_p27);
-typedef struct OSResetFunctionInfo_p27 OSResetFunctionInfo_p27;
-typedef struct OSResetFunctionQueue_p27 {
-OSResetFunctionInfo_p27* head_p27;
-OSResetFunctionInfo_p27* tail_p27;
-} OSResetFunctionQueue_p27;
-typedef BOOL_p27 (*OSResetFunction_p27)(BOOL_p27);
-struct OSResetFunctionInfo_p27 {
-OSResetFunction_p27 func_p27;
-u32_p27 priority_p27;
-OSResetFunctionInfo_p27* next_p27;
-OSResetFunctionInfo_p27* prev_p27;
+typedef struct OSCond {
+OSThreadQueue queue;
+} OSCond;
+void OSInitMutex(OSMutex* mutex);
+void OSLockMutex(OSMutex* mutex);
+void OSUnlockMutex(OSMutex* mutex);
+BOOL OSTryLockMutex(OSMutex* mutex);
+void OSInitCond(OSCond* cond);
+void OSWaitCond(OSCond* cond, OSMutex* mutex);
+void OSSignalCond(OSCond* cond);
+char* OSUTF8to32(const char* utf8, u32* utf32);
+char* OSUTF32to8(u32 utf32, char* utf8);
+u16* OSUTF16to32(const u16* utf16, u32* utf32);
+u16* OSUTF32to16(u32 utf32, u16* utf16);
+u8 OSUTF32toANSI(u32 utf32);
+u32 OSANSItoUTF32(u8 ansi);
+u16 OSUTF32toSJIS(u32 utf32);
+u32 OSSJIStoUTF32(u16 sjis);
+typedef struct OSFontHeader {
+u16 fontType;
+u16 firstChar;
+u16 lastChar;
+u16 invalChar;
+u16 ascent;
+u16 descent;
+u16 width;
+u16 leading;
+u16 cellWidth;
+u16 cellHeight;
+u32 sheetSize;
+u16 sheetFormat;
+u16 sheetColumn;
+u16 sheetRow;
+u16 sheetWidth;
+u16 sheetHeight;
+u16 widthTable;
+u32 sheetImage;
+u32 sheetFullSize;
+u8 c0;
+u8 c1;
+u8 c2;
+u8 c3;
+} OSFontHeader;
+u16 OSGetFontEncode(void);
+u16 OSSetFontEncode(u16 encode);
+BOOL OSInitFont(OSFontHeader* fontData);
+u32 OSLoadFont(OSFontHeader* fontData, void* tmp);
+char* OSGetFontTexture(const char* string, void** image, s32* x, s32* y, s32* width);
+char* OSGetFontWidth(const char* string, s32* width);
+char* OSGetFontTexel(const char* string, void* image, s32 pos, s32 stride, s32* width);
+int OSSetFontWidth(int fixed);
+typedef struct OSResetFunctionInfo OSResetFunctionInfo;
+typedef struct OSResetFunctionQueue {
+OSResetFunctionInfo* head;
+OSResetFunctionInfo* tail;
+} OSResetFunctionQueue;
+typedef BOOL (*OSResetFunction)(BOOL);
+struct OSResetFunctionInfo {
+OSResetFunction func;
+u32 priority;
+OSResetFunctionInfo* next;
+OSResetFunctionInfo* prev;
 };
-void OSRegisterResetFunction_p27(OSResetFunctionInfo_p27* info_p27);
-void OSUnregisterResetFunction_p27(OSResetFunctionInfo_p27* info_p27);
-void OSResetSystem_p27(int reset_p27, u32_p27 resetCode_p27, BOOL_p27 forceMenu_p27);
-u32_p27 OSGetResetCode_p27();
-u32_p27 OSSetBootDol_p27(u32_p27 dolOffset_p27);
-typedef void (*OSResetCallback_p27)(void);
-OSResetCallback_p27 OSSetResetCallback_p27(OSResetCallback_p27 callback_p27);
-BOOL_p27 OSGetResetSwitchState_p27(void);
-BOOL_p27 OSGetResetButtonState_p27(void);
-typedef u16_p27 OSError_p27;
-typedef void (*OSErrorHandler_p27)(OSError_p27 error_p27, OSContext_p27* context_p27, ...);
-OSErrorHandler_p27 OSSetErrorHandler_p27(OSError_p27 error_p27, OSErrorHandler_p27 handler_p27);
-extern u32_p27 __OSFpscrEnableBits;
-extern OSErrorHandler_p27 __OSErrorTable[17];
+void OSRegisterResetFunction(OSResetFunctionInfo* info);
+void OSUnregisterResetFunction(OSResetFunctionInfo* info);
+void OSResetSystem(int reset, u32 resetCode, BOOL forceMenu);
+u32 OSGetResetCode();
+u32 OSSetBootDol(u32 dolOffset);
+typedef void (*OSResetCallback)(void);
+OSResetCallback OSSetResetCallback(OSResetCallback callback);
+BOOL OSGetResetSwitchState(void);
+BOOL OSGetResetButtonState(void);
+typedef u16 OSError;
+typedef void (*OSErrorHandler)(OSError error, OSContext* context, ...);
+OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler);
+extern u32 __OSFpscrEnableBits;
+extern OSErrorHandler __OSErrorTable[17];
 #include "game/types/at_address.h"
-volatile u16_p27 __VIRegs[59] AT_ADDRESS(0xCC002000);
-volatile u32_p27 __PIRegs[12] AT_ADDRESS(0xCC003000);
-volatile u16_p27 __MEMRegs[64] AT_ADDRESS(0xCC004000);
+volatile u16 __VIRegs[59] AT_ADDRESS(0xCC002000);
+volatile u32 __PIRegs[12] AT_ADDRESS(0xCC003000);
+volatile u16 __MEMRegs[64] AT_ADDRESS(0xCC004000);
 #ifndef __MWERKS__
 extern /* no size: cannot be a definition without the absolute address */
 #endif
-volatile u16_p27 __DSPRegs[] AT_ADDRESS(0xCC005000);
+volatile u16 __DSPRegs[] AT_ADDRESS(0xCC005000);
 #ifndef __MWERKS__
 extern /* no size: cannot be a definition without the absolute address */
 #endif
-volatile u32_p27 __DIRegs[] AT_ADDRESS(0xCC006000);
-volatile u32_p27 __SIRegs[0x100] AT_ADDRESS(0xCC006400);
-volatile u32_p27 __EXIRegs[0x40] AT_ADDRESS(0xCC006800);
-volatile u32_p27 __AIRegs[8] AT_ADDRESS(0xCC006C00);
-typedef struct OSSram_p27 {
-u16_p27 checkSum_p27;
-u16_p27 checkSumInv_p27;
-u32_p27 ead0_p27;
-u32_p27 ead1_p27;
-u32_p27 counterBias_p27;
-s8_p27 displayOffsetH_p27;
-u8_p27 ntd_p27;
-u8_p27 language_p27;
-u8_p27 flags_p27;
-} OSSram_p27;
-typedef struct OSSramEx_p27 {
-u8_p27 flashID_p27[2][12];
-u32_p27 wirelessKeyboardID_p27;
-u16_p27 wirelessPadID_p27[4];
-u8_p27 dvdErrorCode_p27;
-u8_p27 _padding0_p27;
-u8_p27 flashIDCheckSum_p27[2];
-u16_p27 gbs_p27;
-u8_p27 _padding1_p27[2];
-} OSSramEx_p27;
-typedef struct SramControl_p27 {
-u8_p27 sram_p27[(sizeof(OSSram_p27) + sizeof(OSSramEx_p27)) ];
-u32_p27 offset_p27;
-BOOL_p27 enabled_p27;
-BOOL_p27 locked_p27;
-int sync_p27;
-void (*callback_p27)();
-} SramControl_p27;
-u32_p27 OSGetSoundMode_p27(void);
-void OSSetSoundMode_p27(u32_p27 mode_p27);
-u32_p27 OSGetVideoMode_p27(void);
-void OSSetVideoMode_p27(u32_p27 mode_p27);
-u8_p27 OSGetLanguage_p27(void);
-void OSSetLanguage_p27(u8_p27 language_p27);
-u16_p27 OSGetGbsMode_p27(void);
-void OSSetGbsMode_p27(u16_p27 mode_p27);
-u32_p27 OSGetProgressiveMode_p27(void);
-void OSSetProgressiveMode_p27(u32_p27 on_p27);
-u32_p27 OSGetEuRgb60Mode_p27(void);
-void OSSetEuRgb60Mode_p27(u32_p27 on_p27);
-u16_p27 OSGetWirelessID_p27(s32_p27 chan_p27);
-void OSSetWirelessID_p27(s32_p27 chan_p27, u16_p27 id_p27);
+volatile u32 __DIRegs[] AT_ADDRESS(0xCC006000);
+volatile u32 __SIRegs[0x100] AT_ADDRESS(0xCC006400);
+volatile u32 __EXIRegs[0x40] AT_ADDRESS(0xCC006800);
+volatile u32 __AIRegs[8] AT_ADDRESS(0xCC006C00);
+typedef struct OSSram {
+u16 checkSum;
+u16 checkSumInv;
+u32 ead0;
+u32 ead1;
+u32 counterBias;
+s8 displayOffsetH;
+u8 ntd;
+u8 language;
+u8 flags;
+} OSSram;
+typedef struct OSSramEx {
+u8 flashID[2][12];
+u32 wirelessKeyboardID;
+u16 wirelessPadID[4];
+u8 dvdErrorCode;
+u8 _padding0;
+u8 flashIDCheckSum[2];
+u16 gbs;
+u8 _padding1[2];
+} OSSramEx;
+typedef struct SramControl {
+u8 sram[(sizeof(OSSram) + sizeof(OSSramEx)) ];
+u32 offset;
+BOOL enabled;
+BOOL locked;
+int sync;
+void (*callback)();
+} SramControl;
+u32 OSGetSoundMode(void);
+void OSSetSoundMode(u32 mode);
+u32 OSGetVideoMode(void);
+void OSSetVideoMode(u32 mode);
+u8 OSGetLanguage(void);
+void OSSetLanguage(u8 language);
+u16 OSGetGbsMode(void);
+void OSSetGbsMode(u16 mode);
+u32 OSGetProgressiveMode(void);
+void OSSetProgressiveMode(u32 on);
+u32 OSGetEuRgb60Mode(void);
+void OSSetEuRgb60Mode(u32 on);
+u16 OSGetWirelessID(s32 chan);
+void OSSetWirelessID(s32 chan, u16 id);
 typedef struct {
-OSThreadQueue_p27 queueSend_p27;
-OSThreadQueue_p27 queueReceive_p27;
-void* msgArray_p27;
-s32_p27 msgCount_p27;
-s32_p27 firstIndex_p27;
-s32_p27 usedCount_p27;
-} OSMessageQueue_p27;
-void OSInitMessageQueue_p27(OSMessageQueue_p27* mq_p27, void* msgArray_p27, s32_p27 msgCount_p27);
-int OSSendMessage_p27(OSMessageQueue_p27* mq_p27, void* msg_p27, s32_p27 flags_p27);
-int OSReceiveMessage_p27(OSMessageQueue_p27* mq_p27, void* msg_p27, s32_p27 flags_p27);
-int OSJamMessage_p27(OSMessageQueue_p27* mq_p27, void* msg_p27, s32_p27 flags_p27);
-typedef struct OSAlarm_p27 OSAlarm_p27;
-typedef void (*OSAlarmHandler_p27)(OSAlarm_p27* alarm_p27, OSContext_p27* context_p27);
-struct OSAlarm_p27 {
-OSAlarmHandler_p27 handler_p27;
-u32_p27 tag_p27;
-OSTime_p27 fire_p27;
-OSAlarm_p27* prev_p27;
-OSAlarm_p27* next_p27;
-OSTime_p27 period_p27;
-OSTime_p27 start_p27;
+OSThreadQueue queueSend;
+OSThreadQueue queueReceive;
+void* msgArray;
+s32 msgCount;
+s32 firstIndex;
+s32 usedCount;
+} OSMessageQueue;
+void OSInitMessageQueue(OSMessageQueue* mq, void* msgArray, s32 msgCount);
+int OSSendMessage(OSMessageQueue* mq, void* msg, s32 flags);
+int OSReceiveMessage(OSMessageQueue* mq, void* msg, s32 flags);
+int OSJamMessage(OSMessageQueue* mq, void* msg, s32 flags);
+typedef struct OSAlarm OSAlarm;
+typedef void (*OSAlarmHandler)(OSAlarm* alarm, OSContext* context);
+struct OSAlarm {
+OSAlarmHandler handler;
+u32 tag;
+OSTime_p27 fire;
+OSAlarm* prev;
+OSAlarm* next;
+OSTime_p27 period;
+OSTime_p27 start;
 };
-BOOL_p27 OSCheckAlarmQueue_p27(void);
-void OSInitAlarm_p27(void);
-void OSCreateAlarm_p27(OSAlarm_p27* alarm_p27);
-void OSSetAlarm_p27(OSAlarm_p27* alarm_p27, OSTime_p27 tick_p27, OSAlarmHandler_p27 handler_p27);
-void OSSetAbsAlarm_p27(OSAlarm_p27* alarm_p27, OSTime_p27 time_p27, OSAlarmHandler_p27 handler_p27);
-void OSSetPeriodicAlarm_p27(OSAlarm_p27* alarm_p27, OSTime_p27 start_p27, OSTime_p27 period_p27, OSAlarmHandler_p27 handler_p27);
-void OSCancelAlarm_p27(OSAlarm_p27 *alarm_p27);
-void OSSetAlarmTag_p27(OSAlarm_p27* alarm_p27, u32_p27 tag_p27);
-void OSCancelAlarms_p27(u32_p27 tag_p27);
-void DCFlashInvalidate_p27(void);
-void DCEnable_p27(void);
-void DCDisable_p27(void);
-void DCFreeze_p27(void);
-void DCUnfreeze_p27(void);
-void DCTouchLoad_p27(void* addr_p27);
-void DCBlockZero_p27(void* addr_p27);
-void DCBlockStore_p27(void* addr_p27);
-void DCBlockFlush_p27(void* addr_p27);
-void DCBlockInvalidate_p27(void* addr_p27);
-void ICFlashInvalidate_p27(void);
-void ICEnable_p27(void);
-void ICDisable_p27(void);
-void ICFreeze_p27(void);
-void ICUnfreeze_p27(void);
-void ICBlockInvalidate_p27(void *addr_p27);
-void ICSync_p27(void);
-void LCAllocOneTag_p27(BOOL_p27 invalidate_p27, void *tag_p27);
-void LCAllocTags_p27(BOOL_p27 invalidate_p27, void *startTag_p27, u32_p27 numBlocks_p27);
-void LCAlloc_p27(void *addr_p27, u32_p27 nBytes_p27);
-void LCAllocNoInvalidate_p27(void *addr_p27, u32_p27 nBytes_p27);
-void L2Enable_p27(void);
-void L2Disable_p27(void);
-void L2GlobalInvalidate_p27(void);
-void L2SetDataOnly_p27(BOOL_p27 dataOnly_p27);
-void L2SetWriteThrough_p27(BOOL_p27 writeThrough_p27);
-void OSSetSaveRegion_p27(void* start_p27, void* end_p27);
-void OSGetSaveRegion_p27(void** start_p27, void** end_p27);
-void OSGetSavedRegion_p27(void** start_p27, void** end_p27);
-void __OSReboot(u32_p27 resetCode_p27, u32_p27 bootDol_p27);
+BOOL OSCheckAlarmQueue(void);
+void OSInitAlarm(void);
+void OSCreateAlarm(OSAlarm* alarm);
+void OSSetAlarm(OSAlarm* alarm, OSTime_p27 tick, OSAlarmHandler handler);
+void OSSetAbsAlarm(OSAlarm* alarm, OSTime_p27 time, OSAlarmHandler handler);
+void OSSetPeriodicAlarm(OSAlarm* alarm, OSTime_p27 start, OSTime_p27 period, OSAlarmHandler handler);
+void OSCancelAlarm(OSAlarm *alarm);
+void OSSetAlarmTag(OSAlarm* alarm, u32 tag);
+void OSCancelAlarms(u32 tag);
+void DCFlashInvalidate(void);
+void DCEnable(void);
+void DCDisable(void);
+void DCFreeze(void);
+void DCUnfreeze(void);
+void DCTouchLoad(void* addr);
+void DCBlockZero(void* addr);
+void DCBlockStore(void* addr);
+void DCBlockFlush(void* addr);
+void DCBlockInvalidate(void* addr);
+void ICFlashInvalidate(void);
+void ICEnable(void);
+void ICDisable(void);
+void ICFreeze(void);
+void ICUnfreeze(void);
+void ICBlockInvalidate(void *addr);
+void ICSync(void);
+void LCAllocOneTag(BOOL invalidate, void *tag);
+void LCAllocTags(BOOL invalidate, void *startTag, u32 numBlocks);
+void LCAlloc(void *addr, u32 nBytes);
+void LCAllocNoInvalidate(void *addr, u32 nBytes);
+void L2Enable(void);
+void L2Disable(void);
+void L2GlobalInvalidate(void);
+void L2SetDataOnly(BOOL dataOnly);
+void L2SetWriteThrough(BOOL writeThrough);
+void OSSetSaveRegion(void* start, void* end);
+void OSGetSaveRegion(void** start, void** end);
+void OSGetSavedRegion(void** start, void** end);
+void __OSReboot(u32 resetCode, u32 bootDol);
 typedef struct {
-BOOL_p27 valid_p27;
-u32_p27 restartCode_p27;
-u32_p27 bootDol_p27;
-void* regionStart_p27;
-void* regionEnd_p27;
-int argsUseDefault_p27;
-void* argsAddr_p27;
-} OSExecParams_p27;
-typedef int (*appGetNextCallback_p27)(void*, u32_p27*, u32_p27*);
-typedef void (*appInitCallback_p27)(void (*)(char*));
-typedef void* (*appGetEntryCallback_p27)();
-typedef void (*AppLoaderCallback_p27)(appInitCallback_p27*, appGetNextCallback_p27*, appGetEntryCallback_p27*);
-OSExecParams_p27* __OSExecParams AT_ADDRESS(0x800030F0);
-s32_p27 __OSAppLoaderOffset AT_ADDRESS(0x800030F4);
-void OSExecv_p27(const char* dolfile_p27, const char** argv_p27);
-void OSExecl_p27(const char* dolfile_p27, const char* arg0_p27, ...);
-void OSProtectRange_p27(u32_p27 chan_p27, void* addr_p27, u32_p27 nBytes_p27, u32_p27 control_p27);
-u32_p27 OSGetPhysicalMemSize_p27(void);
-u32_p27 OSGetConsoleSimulatedMemSize_p27(void);
-typedef struct OSSemaphore_p27 {
-s32_p27 count_p27;
-OSThreadQueue_p27 queue_p27;
-} OSSemaphore_p27;
-void OSInitSemaphore_p27(OSSemaphore_p27* sem_p27, s32_p27 count_p27);
-s32_p27 OSWaitSemaphore_p27(OSSemaphore_p27* sem_p27);
-s32_p27 OSTryWaitSemaphore_p27(OSSemaphore_p27* sem_p27);
-s32_p27 OSSignalSemaphore_p27(OSSemaphore_p27* sem_p27);
-s32_p27 OSGetSemaphoreCount_p27(OSSemaphore_p27* sem_p27);
-typedef void (*OSTimerCallback_p27)(void);
-OSTimerCallback_p27 OSSetTimerCallback_p27(OSTimerCallback_p27 callback_p27);
-void OSInitTimer_p27(u32_p27 time_p27, u32_p27 mode_p27);
-void OSStartTimer_p27(void);
-void OSStopTimer_p27(void);
-u32_p27 __OSPhysicalMemSize AT_ADDRESS(((0x8000 << 16) | 0x0028));
+BOOL valid;
+u32 restartCode;
+u32 bootDol;
+void* regionStart;
+void* regionEnd;
+int argsUseDefault;
+void* argsAddr;
+} OSExecParams;
+typedef int (*appGetNextCallback)(void*, u32*, u32*);
+typedef void (*appInitCallback)(void (*)(char*));
+typedef void* (*appGetEntryCallback)();
+typedef void (*AppLoaderCallback)(appInitCallback*, appGetNextCallback*, appGetEntryCallback*);
+OSExecParams* __OSExecParams AT_ADDRESS(0x800030F0);
+s32 __OSAppLoaderOffset AT_ADDRESS(0x800030F4);
+void OSExecv(const char* dolfile, const char** argv);
+void OSExecl(const char* dolfile, const char* arg0, ...);
+void OSProtectRange(u32 chan, void* addr, u32 nBytes, u32 control);
+u32 OSGetPhysicalMemSize(void);
+u32 OSGetConsoleSimulatedMemSize(void);
+typedef struct OSSemaphore {
+s32 count;
+OSThreadQueue queue;
+} OSSemaphore;
+void OSInitSemaphore(OSSemaphore* sem, s32 count);
+s32 OSWaitSemaphore(OSSemaphore* sem);
+s32 OSTryWaitSemaphore(OSSemaphore* sem);
+s32 OSSignalSemaphore(OSSemaphore* sem);
+s32 OSGetSemaphoreCount(OSSemaphore* sem);
+typedef void (*OSTimerCallback)(void);
+OSTimerCallback OSSetTimerCallback(OSTimerCallback callback);
+void OSInitTimer(u32 time, u32 mode);
+void OSStartTimer(void);
+void OSStopTimer(void);
+u32 __OSPhysicalMemSize AT_ADDRESS(((0x8000 << 16) | 0x0028));
 volatile int __OSTVMode AT_ADDRESS(((0x8000 << 16) | 0x00CC));
-OSThreadQueue_p27 __OSActiveThreadQueue AT_ADDRESS(((0x8000 << 16) | 0x00DC));
-OSThread_p27* __OSCurrentThread AT_ADDRESS(((0x8000 << 16) | 0x00E4));
-u32_p27 __OSSimulatedMemSize AT_ADDRESS(((0x8000 << 16) | 0x00F0));
-u32_p27 __OSBusClock AT_ADDRESS(((0x8000 << 16) | 0x00F8));
-u32_p27 __OSCoreClock AT_ADDRESS(((0x8000 << 16) | 0x00FC));
-volatile u16_p27 __OSDeviceCode AT_ADDRESS(((0x8000 << 16) | 0x30E6));
-u16_p27 __OSWirelessPadFixMode AT_ADDRESS(((0x8000 << 16) | 0x30E0));
-OSThread_p27* __gUnkThread1 AT_ADDRESS(((0x8000 << 16) | 0x00D8));
+OSThreadQueue __OSActiveThreadQueue AT_ADDRESS(((0x8000 << 16) | 0x00DC));
+OSThread* __OSCurrentThread AT_ADDRESS(((0x8000 << 16) | 0x00E4));
+u32 __OSSimulatedMemSize AT_ADDRESS(((0x8000 << 16) | 0x00F0));
+u32 __OSBusClock AT_ADDRESS(((0x8000 << 16) | 0x00F8));
+u32 __OSCoreClock AT_ADDRESS(((0x8000 << 16) | 0x00FC));
+volatile u16 __OSDeviceCode AT_ADDRESS(((0x8000 << 16) | 0x30E6));
+u16 __OSWirelessPadFixMode AT_ADDRESS(((0x8000 << 16) | 0x30E0));
+OSThread* __gUnkThread1 AT_ADDRESS(((0x8000 << 16) | 0x00D8));
 int __gUnknown800030C0[2] AT_ADDRESS(((0x8000 << 16) | 0x30C0));
-u8_p27 __gUnknown800030E3 AT_ADDRESS(((0x8000 << 16) | 0x30E3));
-u32_p27 OSGetConsoleType_p27(void);
-void OSInit_p27(void);
-void OSRegisterVersion_p27(const char* id_p27);
-void* OSGetArenaHi_p27(void);
-void* OSGetArenaLo_p27(void);
-void OSSetArenaHi_p27(void* newHi_p27);
-void OSSetArenaLo_p27(void* newLo_p27);
-void* OSAllocFromArenaLo_p27(u32_p27 size_p27, u32_p27 align_p27);
-void* OSAllocFromArenaHi_p27(u32_p27 size_p27, u32_p27 align_p27);
-u32_p27 OSGetPhysicalMemSize_p27(void);
+u8 __gUnknown800030E3 AT_ADDRESS(((0x8000 << 16) | 0x30E3));
+u32 OSGetConsoleType(void);
+void OSInit(void);
+void OSRegisterVersion(const char* id);
+void* OSGetArenaHi(void);
+void* OSGetArenaLo(void);
+void OSSetArenaHi(void* newHi);
+void OSSetArenaLo(void* newLo);
+void* OSAllocFromArenaLo(u32 size, u32 align);
+void* OSAllocFromArenaHi(u32 size, u32 align);
+u32 OSGetPhysicalMemSize(void);
 void __OSPSInit(void);
 void __OSFPRInit(void);
-u32_p27 __OSGetDIConfig(void);
-void OSDefaultExceptionHandler_p27(__OSException exception_p27, OSContext_p27* context_p27);
+u32 __OSGetDIConfig(void);
+void OSDefaultExceptionHandler(__OSException exception, OSContext* context);
 typedef struct OSCalendarTime_p27 {
-int sec_p27;
-int min_p27;
-int hour_p27;
-int mday_p27;
-int mon_p27;
-int year_p27;
-int wday_p27;
-int yday_p27;
-int msec_p27;
-int usec_p27;
+int sec;
+int min;
+int hour;
+int mday;
+int mon;
+int year;
+int wday;
+int yday;
+int msec;
+int usec;
 } OSCalendarTime_p27;
-typedef struct DVDDiskID_p27 {
-char gameName_p27[4];
-char company_p27[2];
-u8_p27 diskNumber_p27;
-u8_p27 gameVersion_p27;
-u8_p27 streaming_p27;
-u8_p27 streamingBufSize_p27;
-u8_p27 padding_p27[22];
-} DVDDiskID_p27;
-typedef struct DVDCommandBlock_p27 DVDCommandBlock_p27;
-typedef void (*DVDCBCallback_p27)(s32_p27 result_p27, DVDCommandBlock_p27* block_p27);
-typedef void (*DVDLowCallback_p27)(u32_p27);
-typedef void (*DVDCommandCheckerCallback_p27)(u32_p27);
-typedef void (*DVDCommandChecker_p27)(DVDCommandBlock_p27*, DVDCommandCheckerCallback_p27);
-struct DVDCommandBlock_p27 {
-DVDCommandBlock_p27* next_p27;
-DVDCommandBlock_p27* prev_p27;
-u32_p27 command_p27;
-s32_p27 state_p27;
-u32_p27 offset_p27;
-u32_p27 length_p27;
-void* addr_p27;
-u32_p27 currTransferSize_p27;
-u32_p27 transferredSize_p27;
-DVDDiskID_p27* id_p27;
-DVDCBCallback_p27 callback_p27;
-void* userData_p27;
+typedef struct DVDDiskID {
+char gameName[4];
+char company[2];
+u8 diskNumber;
+u8 gameVersion;
+u8 streaming;
+u8 streamingBufSize;
+u8 padding[22];
+} DVDDiskID;
+typedef struct DVDCommandBlock DVDCommandBlock;
+typedef void (*DVDCBCallback)(s32 result, DVDCommandBlock* block);
+typedef void (*DVDLowCallback)(u32);
+typedef void (*DVDCommandCheckerCallback)(u32);
+typedef void (*DVDCommandChecker)(DVDCommandBlock*, DVDCommandCheckerCallback);
+struct DVDCommandBlock {
+DVDCommandBlock* next;
+DVDCommandBlock* prev;
+u32 command;
+s32 state;
+u32 offset;
+u32 length;
+void* addr;
+u32 currTransferSize;
+u32 transferredSize;
+DVDDiskID* id;
+DVDCBCallback callback;
+void* userData;
 };
-typedef struct DVDFileInfo_p27 DVDFileInfo_p27;
-typedef void (*DVDCallback_p27)(s32_p27 result_p27, DVDFileInfo_p27 *fileInfo_p27);
-struct DVDFileInfo_p27 {
-DVDCommandBlock_p27 cb_p27;
-u32_p27 startAddr_p27;
-u32_p27 length_p27;
-DVDCallback_p27 callback_p27;
+typedef struct DVDFileInfo DVDFileInfo;
+typedef void (*DVDCallback)(s32 result, DVDFileInfo *fileInfo);
+struct DVDFileInfo {
+DVDCommandBlock cb;
+u32 startAddr;
+u32 length;
+DVDCallback callback;
 };
 typedef struct {
-u32_p27 entryNum_p27;
-u32_p27 location_p27;
-u32_p27 next_p27;
-} DVDDir_p27;
+u32 entryNum;
+u32 location;
+u32 next;
+} DVDDir;
 typedef struct {
-u32_p27 entryNum_p27;
-BOOL_p27 isDir_p27;
-char* name_p27;
-} DVDDirEntry_p27;
-typedef struct DVDBB2_p27 {
-u32_p27 bootFilePosition_p27;
-u32_p27 FSTPosition_p27;
-u32_p27 FSTLength_p27;
-u32_p27 FSTMaxLength_p27;
-void* FSTAddress_p27;
-u32_p27 userPosition_p27;
-u32_p27 userLength_p27;
-u32_p27 padding0_p27;
-} DVDBB2_p27;
-typedef struct DVDDriveInfo_p27 {
-u16_p27 revisionLevel_p27;
-u16_p27 deviceCode_p27;
-u32_p27 releaseDate_p27;
-u8_p27 padding_p27[24];
-} DVDDriveInfo_p27;
-void DVDInit_p27(void);
-int DVDReadAbsAsyncPrio_p27(DVDCommandBlock_p27* block_p27, void* addr_p27, s32_p27 length_p27, s32_p27 offset_p27, DVDCBCallback_p27 callback_p27, s32_p27 prio_p27);
-int DVDSeekAbsAsyncPrio_p27(DVDCommandBlock_p27* block_p27, s32_p27 offset_p27, DVDCBCallback_p27 callback_p27, s32_p27 prio_p27);
-int DVDReadAbsAsyncForBS_p27(DVDCommandBlock_p27* block_p27, void* addr_p27, s32_p27 length_p27, s32_p27 offset_p27, DVDCBCallback_p27 callback_p27);
-int DVDReadDiskID_p27(DVDCommandBlock_p27* block_p27, DVDDiskID_p27* diskID_p27, DVDCBCallback_p27 callback_p27);
-int DVDPrepareStreamAbsAsync_p27(DVDCommandBlock_p27* block_p27, u32_p27 length_p27, u32_p27 offset_p27, DVDCBCallback_p27 callback_p27);
-int DVDCancelStreamAsync_p27(DVDCommandBlock_p27* block_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDCancelStream_p27(DVDCommandBlock_p27* block_p27);
-int DVDStopStreamAtEndAsync_p27(DVDCommandBlock_p27* block_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDStopStreamAtEnd_p27(DVDCommandBlock_p27* block_p27);
-int DVDGetStreamErrorStatusAsync_p27(DVDCommandBlock_p27* block_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDGetStreamErrorStatus_p27(DVDCommandBlock_p27* block_p27);
-int DVDGetStreamPlayAddrAsync_p27(DVDCommandBlock_p27* block_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDGetStreamPlayAddr_p27(DVDCommandBlock_p27* block_p27);
-int DVDGetStreamStartAddrAsync_p27(DVDCommandBlock_p27* block_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDGetStreamStartAddr_p27(DVDCommandBlock_p27* block_p27);
-int DVDGetStreamLengthAsync_p27(DVDCommandBlock_p27* block_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDGetStreamLength_p27(DVDCommandBlock_p27* block_p27);
-int DVDChangeDiskAsyncForBS_p27(DVDCommandBlock_p27* block_p27, DVDCBCallback_p27 callback_p27);
-int DVDChangeDiskAsync_p27(DVDCommandBlock_p27* block_p27, DVDDiskID_p27* id_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDChangeDisk_p27(DVDCommandBlock_p27* block_p27, DVDDiskID_p27* id_p27);
-int DVDStopMotorAsync_p27(DVDCommandBlock_p27* block_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDStopMotor_p27(DVDCommandBlock_p27* block_p27);
-int DVDInquiryAsync_p27(DVDCommandBlock_p27* block_p27, DVDDriveInfo_p27* info_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDInquiry_p27(DVDCommandBlock_p27* block_p27, DVDDriveInfo_p27* info_p27);
-void DVDReset_p27(void);
-int DVDResetRequired_p27(void);
-s32_p27 DVDGetCommandBlockStatus_p27(const DVDCommandBlock_p27* block_p27);
-s32_p27 DVDGetDriveStatus_p27(void);
-BOOL_p27 DVDSetAutoInvalidation_p27(BOOL_p27 autoInval_p27);
-void DVDPause_p27(void);
-void DVDResume_p27(void);
-int DVDCancelAsync_p27(DVDCommandBlock_p27* block_p27, DVDCBCallback_p27 callback_p27);
-s32_p27 DVDCancel_p27(volatile DVDCommandBlock_p27* block_p27);
-int DVDCancelAllAsync_p27(DVDCBCallback_p27 callback_p27);
-s32_p27 DVDCancelAll_p27(void);
-DVDDiskID_p27* DVDGetCurrentDiskID_p27(void);
-BOOL_p27 DVDCheckDisk_p27(void);
-int DVDSetAutoFatalMessaging_p27(BOOL_p27 enable_p27);
-s32_p27 DVDConvertPathToEntrynum_p27(const char* pathPtr_p27);
-BOOL_p27 DVDFastOpen_p27(s32_p27 entrynum_p27, DVDFileInfo_p27* fileInfo_p27);
-BOOL_p27 DVDOpen_p27(const char* fileName_p27, DVDFileInfo_p27* fileInfo_p27);
-BOOL_p27 DVDClose_p27(DVDFileInfo_p27* fileInfo_p27);
-BOOL_p27 DVDGetCurrentDir_p27(char* path_p27, u32_p27 maxlen_p27);
-BOOL_p27 DVDChangeDir_p27(const char* dirName_p27);
-BOOL_p27 DVDReadAsyncPrio_p27(DVDFileInfo_p27* fileInfo_p27, void* addr_p27, s32_p27 length_p27, s32_p27 offset_p27,
-DVDCallback_p27 callback_p27, s32_p27 prio_p27);
-s32_p27 DVDReadPrio_p27(DVDFileInfo_p27* fileInfo_p27, void* addr_p27, s32_p27 length_p27, s32_p27 offset_p27, s32_p27 prio_p27);
-int DVDSeekAsyncPrio_p27(DVDFileInfo_p27* fileInfo_p27, s32_p27 offset_p27, void (* callback_p27)(s32_p27, DVDFileInfo_p27 *), s32_p27 prio_p27);
-s32_p27 DVDSeekPrio_p27(DVDFileInfo_p27* fileInfo_p27, s32_p27 offset_p27, s32_p27 prio_p27);
-s32_p27 DVDGetFileInfoStatus_p27(const DVDFileInfo_p27* fileInfo_p27);
-BOOL_p27 DVDFastOpenDir_p27(s32_p27 entrynum_p27, DVDDir_p27* dir_p27);
-int DVDOpenDir_p27(const char* dirName_p27, DVDDir_p27* dir_p27);
-int DVDReadDir_p27(DVDDir_p27* dir_p27, DVDDirEntry_p27* dirent_p27);
-int DVDCloseDir_p27(DVDDir_p27* dir_p27);
-void DVDRewindDir_p27(DVDDir_p27* dir_p27);
-void* DVDGetFSTLocation_p27(void);
-BOOL_p27 DVDPrepareStreamAsync_p27(DVDFileInfo_p27* fileInfo_p27, u32_p27 length_p27, u32_p27 offset_p27, DVDCallback_p27 callback_p27);
-s32_p27 DVDPrepareStream_p27(DVDFileInfo_p27* fileInfo_p27, u32_p27 length_p27, u32_p27 offset_p27);
-s32_p27 DVDGetTransferredSize_p27(DVDFileInfo_p27* fileinfo_p27);
-int DVDCompareDiskID_p27(const DVDDiskID_p27* id1_p27, const DVDDiskID_p27* id2_p27);
-DVDDiskID_p27* DVDGenerateDiskID_p27(DVDDiskID_p27* id_p27, const char* game_p27, const char* company_p27, u8_p27 diskNum_p27, u8_p27 version_p27);
-BOOL_p27 DVDLowRead_p27(void* addr_p27, u32_p27 length_p27, u32_p27 offset_p27, DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowSeek_p27(u32_p27 offset_p27, DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowWaitCoverClose_p27(DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowReadDiskID_p27(DVDDiskID_p27* diskID_p27, DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowStopMotor_p27(DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowRequestError_p27(DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowInquiry_p27(DVDDriveInfo_p27* info_p27, DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowAudioStream_p27(u32_p27 subcmd_p27, u32_p27 length_p27, u32_p27 offset_p27, DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowRequestAudioStatus_p27(u32_p27 subcmd_p27, DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowAudioBufferConfig_p27(BOOL_p27 enable_p27, u32_p27 size_p27, DVDLowCallback_p27 callback_p27);
-void DVDLowReset_p27(void);
-DVDLowCallback_p27 DVDLowSetResetCoverCallback_p27(DVDLowCallback_p27 callback_p27);
-BOOL_p27 DVDLowBreak_p27(void);
-DVDLowCallback_p27 DVDLowClearCallback_p27(void);
-u32_p27 DVDLowGetCoverStatus_p27(void);
-void DVDDumpWaitingQueue_p27(void);
-typedef struct OSBootInfo_s_p27 {
-DVDDiskID_p27 DVDDiskID_p27;
-u32_p27 magic_p27;
-u32_p27 version_p27;
-u32_p27 memorySize_p27;
-u32_p27 consoleType_p27;
-void* arenaLo_p27;
-void* arenaHi_p27;
-void* FSTLocation_p27;
-u32_p27 FSTMaxLength_p27;
-} OSBootInfo_p27;
-typedef struct OSStopwatch_p27 {
-char* name_p27;
-u32_p27 hits_p27;
-OSTime_p27 total_p27;
-OSTime_p27 min_p27;
-OSTime_p27 max_p27;
-OSTime_p27 last_p27;
-BOOL_p27 running_p27;
-u32_p27 _padding_p27;
-} OSStopwatch_p27;
-void OSInitStopwatch_p27(OSStopwatch_p27* sw_p27, char* name_p27);
-void OSStartStopwatch_p27(OSStopwatch_p27* sw_p27);
-void OSStopStopwatch_p27(OSStopwatch_p27* sw_p27);
-OSTime_p27 OSCheckStopwatch_p27(OSStopwatch_p27* sw_p27);
-void OSResetStopwatch_p27(OSStopwatch_p27* sw_p27);
-void OSDumpStopwatch_p27(OSStopwatch_p27* sw_p27);
-OSTick_p27 OSGetTick_p27(void);
-OSTime_p27 OSGetTime_p27(void);
-void OSTicksToCalendarTime_p27(OSTime_p27 ticks_p27, OSCalendarTime_p27* td_p27);
-OSTime_p27 OSCalendarTimeToTicks_p27(OSCalendarTime_p27* td_p27);
-BOOL_p27 OSEnableInterrupts_p27(void);
-BOOL_p27 OSDisableInterrupts_p27(void);
-BOOL_p27 OSRestoreInterrupts_p27(BOOL_p27 level_p27);
-u32_p27 OSGetSoundMode_p27(void);
-void OSSetSoundMode_p27(u32_p27 mode_p27);
-__declspec(weak) void OSReport_p27(const char* msg_p27, ...);
-__declspec(weak) void OSVReport_p27(const char* msg_p27, va_list_p27 list_p27);
-__declspec(weak) void OSPanic_p27(const char* file_p27, int line_p27, const char* msg_p27, ...);
-void OSFatal_p27(GXColor_p27 fg_p27, GXColor_p27 bg_p27, const char* msg_p27);
-void* OSPhysicalToCached_p27(u32_p27 paddr_p27);
-void* OSPhysicalToUncached_p27(u32_p27 paddr_p27);
-u32_p27 OSCachedToPhysical_p27(void* caddr_p27);
-u32_p27 OSUncachedToPhysical_p27(void* ucaddr_p27);
-void* OSCachedToUncached_p27(void* caddr_p27);
-void* OSUncachedToCached_p27(void* ucaddr_p27);
+u32 entryNum;
+BOOL isDir;
+char* name;
+} DVDDirEntry;
+typedef struct DVDBB2 {
+u32 bootFilePosition;
+u32 FSTPosition;
+u32 FSTLength;
+u32 FSTMaxLength;
+void* FSTAddress;
+u32 userPosition;
+u32 userLength;
+u32 padding0;
+} DVDBB2;
+typedef struct DVDDriveInfo {
+u16 revisionLevel;
+u16 deviceCode;
+u32 releaseDate;
+u8 padding[24];
+} DVDDriveInfo;
+void DVDInit(void);
+int DVDReadAbsAsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback, s32 prio);
+int DVDSeekAbsAsyncPrio(DVDCommandBlock* block, s32 offset, DVDCBCallback callback, s32 prio);
+int DVDReadAbsAsyncForBS(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback);
+int DVDReadDiskID(DVDCommandBlock* block, DVDDiskID* diskID, DVDCBCallback callback);
+int DVDPrepareStreamAbsAsync(DVDCommandBlock* block, u32 length, u32 offset, DVDCBCallback callback);
+int DVDCancelStreamAsync(DVDCommandBlock* block, DVDCBCallback callback);
+s32 DVDCancelStream(DVDCommandBlock* block);
+int DVDStopStreamAtEndAsync(DVDCommandBlock* block, DVDCBCallback callback);
+s32 DVDStopStreamAtEnd(DVDCommandBlock* block);
+int DVDGetStreamErrorStatusAsync(DVDCommandBlock* block, DVDCBCallback callback);
+s32 DVDGetStreamErrorStatus(DVDCommandBlock* block);
+int DVDGetStreamPlayAddrAsync(DVDCommandBlock* block, DVDCBCallback callback);
+s32 DVDGetStreamPlayAddr(DVDCommandBlock* block);
+int DVDGetStreamStartAddrAsync(DVDCommandBlock* block, DVDCBCallback callback);
+s32 DVDGetStreamStartAddr(DVDCommandBlock* block);
+int DVDGetStreamLengthAsync(DVDCommandBlock* block, DVDCBCallback callback);
+s32 DVDGetStreamLength(DVDCommandBlock* block);
+int DVDChangeDiskAsyncForBS(DVDCommandBlock* block, DVDCBCallback callback);
+int DVDChangeDiskAsync(DVDCommandBlock* block, DVDDiskID* id, DVDCBCallback callback);
+s32 DVDChangeDisk(DVDCommandBlock* block, DVDDiskID* id);
+int DVDStopMotorAsync(DVDCommandBlock* block, DVDCBCallback callback);
+s32 DVDStopMotor(DVDCommandBlock* block);
+int DVDInquiryAsync(DVDCommandBlock* block, DVDDriveInfo* info, DVDCBCallback callback);
+s32 DVDInquiry(DVDCommandBlock* block, DVDDriveInfo* info);
+void DVDReset(void);
+int DVDResetRequired(void);
+s32 DVDGetCommandBlockStatus(const DVDCommandBlock* block);
+s32 DVDGetDriveStatus(void);
+BOOL DVDSetAutoInvalidation(BOOL autoInval);
+void DVDPause(void);
+void DVDResume(void);
+int DVDCancelAsync(DVDCommandBlock* block, DVDCBCallback callback);
+s32 DVDCancel(volatile DVDCommandBlock* block);
+int DVDCancelAllAsync(DVDCBCallback callback);
+s32 DVDCancelAll(void);
+DVDDiskID* DVDGetCurrentDiskID(void);
+BOOL DVDCheckDisk(void);
+int DVDSetAutoFatalMessaging(BOOL enable);
+s32 DVDConvertPathToEntrynum(const char* pathPtr);
+BOOL DVDFastOpen(s32 entrynum, DVDFileInfo* fileInfo);
+BOOL DVDOpen(const char* fileName, DVDFileInfo* fileInfo);
+BOOL DVDClose(DVDFileInfo* fileInfo);
+BOOL DVDGetCurrentDir(char* path, u32 maxlen);
+BOOL DVDChangeDir(const char* dirName);
+BOOL DVDReadAsyncPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset,
+DVDCallback callback, s32 prio);
+s32 DVDReadPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 prio);
+int DVDSeekAsyncPrio(DVDFileInfo* fileInfo, s32 offset, void (* callback)(s32, DVDFileInfo *), s32 prio);
+s32 DVDSeekPrio(DVDFileInfo* fileInfo, s32 offset, s32 prio);
+s32 DVDGetFileInfoStatus(const DVDFileInfo* fileInfo);
+BOOL DVDFastOpenDir(s32 entrynum, DVDDir* dir);
+int DVDOpenDir(const char* dirName, DVDDir* dir);
+int DVDReadDir(DVDDir* dir, DVDDirEntry* dirent);
+int DVDCloseDir(DVDDir* dir);
+void DVDRewindDir(DVDDir* dir);
+void* DVDGetFSTLocation(void);
+BOOL DVDPrepareStreamAsync(DVDFileInfo* fileInfo, u32 length, u32 offset, DVDCallback callback);
+s32 DVDPrepareStream(DVDFileInfo* fileInfo, u32 length, u32 offset);
+s32 DVDGetTransferredSize(DVDFileInfo* fileinfo);
+int DVDCompareDiskID(const DVDDiskID* id1, const DVDDiskID* id2);
+DVDDiskID* DVDGenerateDiskID(DVDDiskID* id, const char* game, const char* company, u8 diskNum, u8 version);
+BOOL DVDLowRead(void* addr, u32 length, u32 offset, DVDLowCallback callback);
+BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
+BOOL DVDLowWaitCoverClose(DVDLowCallback callback);
+BOOL DVDLowReadDiskID(DVDDiskID* diskID, DVDLowCallback callback);
+BOOL DVDLowStopMotor(DVDLowCallback callback);
+BOOL DVDLowRequestError(DVDLowCallback callback);
+BOOL DVDLowInquiry(DVDDriveInfo* info, DVDLowCallback callback);
+BOOL DVDLowAudioStream(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback);
+BOOL DVDLowRequestAudioStatus(u32 subcmd, DVDLowCallback callback);
+BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
+void DVDLowReset(void);
+DVDLowCallback DVDLowSetResetCoverCallback(DVDLowCallback callback);
+BOOL DVDLowBreak(void);
+DVDLowCallback DVDLowClearCallback(void);
+u32 DVDLowGetCoverStatus(void);
+void DVDDumpWaitingQueue(void);
+typedef struct OSBootInfo_s {
+DVDDiskID DVDDiskID;
+u32 magic;
+u32 version;
+u32 memorySize;
+u32 consoleType;
+void* arenaLo;
+void* arenaHi;
+void* FSTLocation;
+u32 FSTMaxLength;
+} OSBootInfo;
+typedef struct OSStopwatch {
+char* name;
+u32 hits;
+OSTime_p27 total;
+OSTime_p27 min;
+OSTime_p27 max;
+OSTime_p27 last;
+BOOL running;
+u32 _padding;
+} OSStopwatch;
+void OSInitStopwatch(OSStopwatch* sw, char* name);
+void OSStartStopwatch(OSStopwatch* sw);
+void OSStopStopwatch(OSStopwatch* sw);
+OSTime_p27 OSCheckStopwatch(OSStopwatch* sw);
+void OSResetStopwatch(OSStopwatch* sw);
+void OSDumpStopwatch(OSStopwatch* sw);
+OSTick OSGetTick(void);
+OSTime_p27 OSGetTime(void);
+void OSTicksToCalendarTime_p27(OSTime_p27 ticks_p27, OSCalendarTime_p27* td);
+OSTime_p27 OSCalendarTimeToTicks(OSCalendarTime_p27* td);
+BOOL OSEnableInterrupts(void);
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+u32 OSGetSoundMode(void);
+void OSSetSoundMode(u32 mode);
+__declspec(weak) void OSReport(const char* msg, ...);
+__declspec(weak) void OSVReport(const char* msg, va_list list);
+__declspec(weak) void OSPanic(const char* file, int line, const char* msg, ...);
+void OSFatal(GXColor fg, GXColor bg, const char* msg);
+void* OSPhysicalToCached(u32 paddr);
+void* OSPhysicalToUncached(u32 paddr);
+u32 OSCachedToPhysical(void* caddr);
+u32 OSUncachedToPhysical(void* ucaddr);
+void* OSCachedToUncached(void* caddr);
+void* OSUncachedToCached(void* ucaddr);
 extern OSTime_p27 __OSGetSystemTime(void);
 __declspec(weak) extern int __OSIsGcam;
-extern OSExecParams_p27 __OSRebootParams;
+extern OSExecParams __OSRebootParams;
 extern OSTime_p27 __OSStartTime;
 extern int __OSInIPL;
 typedef union {
-u8_p27 u8_p27;
-u16_p27 u16_p27;
-u32_p27 u32_p27;
-u64_p27 u64_p27;
-s8_p27 s8_p27;
-s16_p27 s16_p27;
-s32_p27 s32_p27;
-s64_p27 s64_p27;
-f32_p27 f32_p27;
-f64_p27 f64_p27;
-} PPCWGPipe_p27;
-volatile PPCWGPipe_p27 GXWGFifo_p27 AT_ADDRESS(0xCC008000);
-static inline void GXCmd1u8_p27(u8_p27 x_p27) { GXWGFifo_p27.u8_p27 = x_p27; }
-static inline void GXCmd1u16_p27(u16_p27 x_p27) { GXWGFifo_p27.u16_p27 = x_p27; }
-static inline void GXCmd1u32_p27(u32_p27 x_p27) { GXWGFifo_p27.u32_p27 = x_p27; }
-static inline void GXParam1u8_p27(u8_p27 x_p27) { GXWGFifo_p27.u8_p27 = x_p27; }
-static inline void GXParam1u16_p27(u16_p27 x_p27) { GXWGFifo_p27.u16_p27 = x_p27; }
-static inline void GXParam1u32_p27(u32_p27 x_p27) { GXWGFifo_p27.u32_p27 = x_p27; }
-static inline void GXParam1s8_p27(s8_p27 x_p27) { GXWGFifo_p27.s8_p27 = x_p27; }
-static inline void GXParam1s16_p27(s16_p27 x_p27) { GXWGFifo_p27.s16_p27 = x_p27; }
-static inline void GXParam1s32_p27(s32_p27 x_p27) { GXWGFifo_p27.s32_p27 = x_p27; }
-static inline void GXParam1f32_p27(f32_p27 x_p27) { GXWGFifo_p27.f32_p27 = x_p27; }
-static inline void GXParam3f32_p27(f32_p27 x_p27, f32_p27 y_p27, f32_p27 z_p27) { GXWGFifo_p27.f32_p27 = x_p27; GXWGFifo_p27.f32_p27 = y_p27; GXWGFifo_p27.f32_p27 = z_p27; }
-static inline void GXParam4f32_p27(f32_p27 x_p27, f32_p27 y_p27, f32_p27 z_p27, f32_p27 w_p27) { GXWGFifo_p27.f32_p27 = x_p27; GXWGFifo_p27.f32_p27 = y_p27; GXWGFifo_p27.f32_p27 = z_p27; GXWGFifo_p27.f32_p27 = w_p27; }
-static inline void GXPosition3f32_p27(f32_p27 x_p27, f32_p27 y_p27, f32_p27 z_p27) { GXWGFifo_p27.f32_p27 = x_p27; GXWGFifo_p27.f32_p27 = y_p27; GXWGFifo_p27.f32_p27 = z_p27; }
-static inline void GXPosition3u8_p27(u8_p27 x_p27, u8_p27 y_p27, u8_p27 z_p27) { GXWGFifo_p27.u8_p27 = x_p27; GXWGFifo_p27.u8_p27 = y_p27; GXWGFifo_p27.u8_p27 = z_p27; }
-static inline void GXPosition3s8_p27(s8_p27 x_p27, s8_p27 y_p27, s8_p27 z_p27) { GXWGFifo_p27.s8_p27 = x_p27; GXWGFifo_p27.s8_p27 = y_p27; GXWGFifo_p27.s8_p27 = z_p27; }
-static inline void GXPosition3u16_p27(u16_p27 x_p27, u16_p27 y_p27, u16_p27 z_p27) { GXWGFifo_p27.u16_p27 = x_p27; GXWGFifo_p27.u16_p27 = y_p27; GXWGFifo_p27.u16_p27 = z_p27; }
-static inline void GXPosition3s16_p27(s16_p27 x_p27, s16_p27 y_p27, s16_p27 z_p27) { GXWGFifo_p27.s16_p27 = x_p27; GXWGFifo_p27.s16_p27 = y_p27; GXWGFifo_p27.s16_p27 = z_p27; }
-static inline void GXPosition2f32_p27(f32_p27 x_p27, f32_p27 y_p27) { GXWGFifo_p27.f32_p27 = x_p27; GXWGFifo_p27.f32_p27 = y_p27; }
-static inline void GXPosition2u8_p27(u8_p27 x_p27, u8_p27 y_p27) { GXWGFifo_p27.u8_p27 = x_p27; GXWGFifo_p27.u8_p27 = y_p27; }
-static inline void GXPosition2s8_p27(s8_p27 x_p27, s8_p27 y_p27) { GXWGFifo_p27.s8_p27 = x_p27; GXWGFifo_p27.s8_p27 = y_p27; }
-static inline void GXPosition2u16_p27(u16_p27 x_p27, u16_p27 y_p27) { GXWGFifo_p27.u16_p27 = x_p27; GXWGFifo_p27.u16_p27 = y_p27; }
-static inline void GXPosition2s16_p27(s16_p27 x_p27, s16_p27 y_p27) { GXWGFifo_p27.s16_p27 = x_p27; GXWGFifo_p27.s16_p27 = y_p27; }
-static inline void GXPosition1x16_p27(u16_p27 x_p27) { GXWGFifo_p27.u16_p27 = x_p27; }
-static inline void GXPosition1x8_p27(u8_p27 x_p27) { GXWGFifo_p27.u8_p27 = x_p27; }
-static inline void GXNormal3f32_p27(f32_p27 x_p27, f32_p27 y_p27, f32_p27 z_p27) { GXWGFifo_p27.f32_p27 = x_p27; GXWGFifo_p27.f32_p27 = y_p27; GXWGFifo_p27.f32_p27 = z_p27; }
-static inline void GXNormal3s16_p27(s16_p27 x_p27, s16_p27 y_p27, s16_p27 z_p27) { GXWGFifo_p27.s16_p27 = x_p27; GXWGFifo_p27.s16_p27 = y_p27; GXWGFifo_p27.s16_p27 = z_p27; }
-static inline void GXNormal3s8_p27(s8_p27 x_p27, s8_p27 y_p27, s8_p27 z_p27) { GXWGFifo_p27.s8_p27 = x_p27; GXWGFifo_p27.s8_p27 = y_p27; GXWGFifo_p27.s8_p27 = z_p27; }
-static inline void GXNormal1x16_p27(u16_p27 x_p27) { GXWGFifo_p27.u16_p27 = x_p27; }
-static inline void GXNormal1x8_p27(u8_p27 x_p27) { GXWGFifo_p27.u8_p27 = x_p27; }
-static inline void GXColor4u8_p27(u8_p27 x_p27, u8_p27 y_p27, u8_p27 z_p27, u8_p27 w_p27) { GXWGFifo_p27.u8_p27 = x_p27; GXWGFifo_p27.u8_p27 = y_p27; GXWGFifo_p27.u8_p27 = z_p27; GXWGFifo_p27.u8_p27 = w_p27; }
-static inline void GXColor1u32_p27(u32_p27 x_p27) { GXWGFifo_p27.u32_p27 = x_p27; }
-static inline void GXColor3u8_p27(u8_p27 x_p27, u8_p27 y_p27, u8_p27 z_p27) { GXWGFifo_p27.u8_p27 = x_p27; GXWGFifo_p27.u8_p27 = y_p27; GXWGFifo_p27.u8_p27 = z_p27; }
-static inline void GXColor1u16_p27(u16_p27 x_p27) { GXWGFifo_p27.u16_p27 = x_p27; }
-static inline void GXColor1x16_p27(u16_p27 x_p27) { GXWGFifo_p27.u16_p27 = x_p27; }
-static inline void GXColor1x8_p27(u8_p27 x_p27) { GXWGFifo_p27.u8_p27 = x_p27; }
-static inline void GXTexCoord2f32_p27(f32_p27 x_p27, f32_p27 y_p27) { GXWGFifo_p27.f32_p27 = x_p27; GXWGFifo_p27.f32_p27 = y_p27; }
-static inline void GXTexCoord2s16_p27(s16_p27 x_p27, s16_p27 y_p27) { GXWGFifo_p27.s16_p27 = x_p27; GXWGFifo_p27.s16_p27 = y_p27; }
-static inline void GXTexCoord2u16_p27(u16_p27 x_p27, u16_p27 y_p27) { GXWGFifo_p27.u16_p27 = x_p27; GXWGFifo_p27.u16_p27 = y_p27; }
-static inline void GXTexCoord2s8_p27(s8_p27 x_p27, s8_p27 y_p27) { GXWGFifo_p27.s8_p27 = x_p27; GXWGFifo_p27.s8_p27 = y_p27; }
-static inline void GXTexCoord2u8_p27(u8_p27 x_p27, u8_p27 y_p27) { GXWGFifo_p27.u8_p27 = x_p27; GXWGFifo_p27.u8_p27 = y_p27; }
-static inline void GXTexCoord1f32_p27(f32_p27 x_p27) { GXWGFifo_p27.f32_p27 = x_p27; }
-static inline void GXTexCoord1s16_p27(s16_p27 x_p27) { GXWGFifo_p27.s16_p27 = x_p27; }
-static inline void GXTexCoord1u16_p27(u16_p27 x_p27) { GXWGFifo_p27.u16_p27 = x_p27; }
-static inline void GXTexCoord1s8_p27(s8_p27 x_p27) { GXWGFifo_p27.s8_p27 = x_p27; }
-static inline void GXTexCoord1u8_p27(u8_p27 x_p27) { GXWGFifo_p27.u8_p27 = x_p27; }
-static inline void GXTexCoord1x16_p27(u16_p27 x_p27) { GXWGFifo_p27.u16_p27 = x_p27; }
-static inline void GXTexCoord1x8_p27(u8_p27 x_p27) { GXWGFifo_p27.u8_p27 = x_p27; }
-static inline void GXMatrixIndex1u8_p27(u8_p27 x_p27) { GXWGFifo_p27.u8_p27 = x_p27; }
-typedef GXTexRegion_p27 *(*GXTexRegionCallback_p27)(GXTexObj_p27* t_obj_p27, GXTexMapID_p27 id_p27);
-typedef GXTlutRegion_p27 *(*GXTlutRegionCallback_p27)(u32_p27 idx_p27);
-u32_p27 GXGetTexBufferSize_p27(u16_p27 width_p27, u16_p27 height_p27, u32_p27 format_p27, u8_p27 mipmap_p27, u8_p27 max_lod_p27);
-void GXInitTexObj_p27(GXTexObj_p27* obj_p27, void* image_ptr_p27, u16_p27 width_p27, u16_p27 height_p27, GXTexFmt_p27 format_p27, GXTexWrapMode_p27 wrap_s_p27, GXTexWrapMode_p27 wrap_t_p27, u8_p27 mipmap_p27);
-void GXInitTexObjCI_p27(GXTexObj_p27* obj_p27, void* image_ptr_p27, u16_p27 width_p27, u16_p27 height_p27, GXCITexFmt_p27 format_p27, GXTexWrapMode_p27 wrap_s_p27, GXTexWrapMode_p27 wrap_t_p27, u8_p27 mipmap_p27, u32_p27 tlut_name_p27);
-void GXInitTexObjLOD_p27(GXTexObj_p27* obj_p27, GXTexFilter_p27 min_filt_p27, GXTexFilter_p27 mag_filt_p27,
-f32_p27 min_lod_p27, f32_p27 max_lod_p27, f32_p27 lod_bias_p27, GXBool_p27 bias_clamp_p27,
-GXBool_p27 do_edge_lod_p27, GXAnisotropy_p27 max_aniso_p27);
-void GXInitTexObjData_p27(GXTexObj_p27* obj_p27, void* image_ptr_p27);
-void GXInitTexObjWrapMode_p27(GXTexObj_p27* obj_p27, GXTexWrapMode_p27 s_p27, GXTexWrapMode_p27 t_p27);
-void GXInitTexObjTlut_p27(GXTexObj_p27* obj_p27, u32_p27 tlut_name_p27);
-void GXInitTexObjUserData_p27(GXTexObj_p27* obj_p27, void* user_data_p27);
-void* GXGetTexObjUserData_p27(const GXTexObj_p27* obj_p27);
-void GXLoadTexObjPreLoaded_p27(GXTexObj_p27* obj_p27, GXTexRegion_p27* region_p27, GXTexMapID_p27 id_p27);
-void GXLoadTexObj_p27(GXTexObj_p27* obj_p27, GXTexMapID_p27 id_p27);
-void GXInitTlutObj_p27(GXTlutObj_p27* tlut_obj_p27, void* lut_p27, GXTlutFmt_p27 fmt_p27, u16_p27 n_entries_p27);
-void GXLoadTlut_p27(GXTlutObj_p27* tlut_obj_p27, u32_p27 tlut_name_p27);
-void GXInitTexCacheRegion_p27(GXTexRegion_p27* region_p27, u8_p27 is_32b_mipmap_p27, u32_p27 tmem_even_p27, GXTexCacheSize_p27 size_even_p27, u32_p27 tmem_odd_p27, GXTexCacheSize_p27 size_odd_p27);
-void GXInitTexPreLoadRegion_p27(GXTexRegion_p27* region_p27, u32_p27 tmem_even_p27, u32_p27 size_even_p27, u32_p27 tmem_odd_p27, u32_p27 size_odd_p27);
-void GXInitTlutRegion_p27(GXTlutRegion_p27* region_p27, u32_p27 tmem_addr_p27, GXTlutSize_p27 tlut_size_p27);
-void GXInvalidateTexRegion_p27(GXTexRegion_p27* region_p27);
-void GXInvalidateTexAll_p27(void);
-GXTexRegionCallback_p27 GXSetTexRegionCallback_p27(GXTexRegionCallback_p27 f_p27);
-GXTlutRegionCallback_p27 GXSetTlutRegionCallback_p27(GXTlutRegionCallback_p27 f_p27);
-void GXPreLoadEntireTexture_p27(GXTexObj_p27* tex_obj_p27, GXTexRegion_p27* region_p27);
-void GXSetTexCoordScaleManually_p27(GXTexCoordID_p27 coord_p27, u8_p27 enable_p27, u16_p27 ss_p27, u16_p27 ts_p27);
-void GXSetTexCoordCylWrap_p27(GXTexCoordID_p27 coord_p27, u8_p27 s_enable_p27, u8_p27 t_enable_p27);
-void GXSetTexCoordBias_p27(GXTexCoordID_p27 coord_p27, u8_p27 s_enable_p27, u8_p27 t_enable_p27);
-void GXInitTexObjFilter_p27(GXTexObj_p27* obj_p27, GXTexFilter_p27 min_filt_p27, GXTexFilter_p27 mag_filt_p27);
-void GXInitTexObjMaxLOD_p27(GXTexObj_p27* obj_p27, f32_p27 max_lod_p27);
-void GXInitTexObjMinLOD_p27(GXTexObj_p27* obj_p27, f32_p27 min_lod_p27);
-void GXInitTexObjLODBias_p27(GXTexObj_p27* obj_p27, f32_p27 lod_bias_p27);
-void GXInitTexObjBiasClamp_p27(GXTexObj_p27* obj_p27, u8_p27 bias_clamp_p27);
-void GXInitTexObjEdgeLOD_p27(GXTexObj_p27* obj_p27, u8_p27 do_edge_lod_p27);
-void GXInitTexObjMaxAniso_p27(GXTexObj_p27* obj_p27, GXAnisotropy_p27 max_aniso_p27);
-void GXInitLightAttn_p27(GXLightObj_p27* lt_obj_p27, f32_p27 a0_p27, f32_p27 a1_p27, f32_p27 a2_p27, f32_p27 k0_p27, f32_p27 k1_p27, f32_p27 k2_p27);
-void GXInitLightAttnA_p27(GXLightObj_p27* lt_obj_p27, f32_p27 a0_p27, f32_p27 a1_p27, f32_p27 a2_p27);
-void GXInitLightAttnK_p27(GXLightObj_p27* lt_obj_p27, f32_p27 k0_p27, f32_p27 k1_p27, f32_p27 k2_p27);
-void GXInitLightSpot_p27(GXLightObj_p27* lt_obj_p27, f32_p27 cutoff_p27, GXSpotFn_p27 spot_func_p27);
-void GXInitLightDistAttn_p27(GXLightObj_p27* lt_obj_p27, f32_p27 ref_dist_p27, f32_p27 ref_br_p27, GXDistAttnFn_p27 dist_func_p27);
-void GXInitLightPos_p27(GXLightObj_p27* lt_obj_p27, f32_p27 x_p27, f32_p27 y_p27, f32_p27 z_p27);
-void GXInitLightDir_p27(GXLightObj_p27* lt_obj_p27, f32_p27 nx_p27, f32_p27 ny_p27, f32_p27 nz_p27);
-void GXInitSpecularDir_p27(GXLightObj_p27* lt_obj_p27, f32_p27 nx_p27, f32_p27 ny_p27, f32_p27 nz_p27);
-void GXInitSpecularDirHA_p27(GXLightObj_p27* lt_obj_p27, f32_p27 nx_p27, f32_p27 ny_p27, f32_p27 nz_p27, f32_p27 hx_p27, f32_p27 hy_p27, f32_p27 hz_p27);
-void GXInitLightColor_p27(GXLightObj_p27* lt_obj_p27, GXColor_p27 color_p27);
-void GXLoadLightObjImm_p27(const GXLightObj_p27* lt_obj_p27, GXLightID_p27 light_p27);
-void GXLoadLightObjIndx_p27(u32_p27 lt_obj_indx_p27, GXLightID_p27 light_p27);
-void GXSetChanAmbColor_p27(GXChannelID_p27 chan_p27, GXColor_p27 amb_color_p27);
-void GXSetChanMatColor_p27(GXChannelID_p27 chan_p27, GXColor_p27 mat_color_p27);
-void GXSetNumChans_p27(u8_p27 nChans_p27);
-void GXSetChanCtrl_p27(GXChannelID_p27 chan_p27, GXBool_p27 enable_p27, GXColorSrc_p27 amb_src_p27, GXColorSrc_p27 mat_src_p27, u32_p27 light_mask_p27, GXDiffuseFn_p27 diff_fn_p27, GXAttnFn_p27 attn_fn_p27);
-void GXBeginDisplayList_p27(void* list_p27, u32_p27 size_p27);
-u32_p27 GXEndDisplayList_p27(void);
-void GXCallDisplayList_p27(void* list_p27, u32_p27 nbytes_p27);
-extern u8_p27 GXTexMode0Ids_p27[8];
-extern u8_p27 GXTexMode1Ids_p27[8];
-extern u8_p27 GXTexImage0Ids_p27[8];
-extern u8_p27 GXTexImage1Ids_p27[8];
-extern u8_p27 GXTexImage2Ids_p27[8];
-extern u8_p27 GXTexImage3Ids_p27[8];
-extern u8_p27 GXTexTlutIds_p27[8];
-void GXSetTevIndirect_p27(GXTevStageID_p27 tev_stage_p27, GXIndTexStageID_p27 ind_stage_p27, GXIndTexFormat_p27 format_p27, GXIndTexBiasSel_p27 bias_sel_p27, GXIndTexMtxID_p27 matrix_sel_p27, GXIndTexWrap_p27 wrap_s_p27, GXIndTexWrap_p27 wrap_t_p27, GXBool_p27 add_prev_p27, GXBool_p27 utc_lod_p27, GXIndTexAlphaSel_p27 alpha_sel_p27);
-void GXSetIndTexMtx_p27(GXIndTexMtxID_p27 mtx_id_p27, const f32_p27 offset_p27[2][3], s8_p27 scale_exp_p27);
-void GXSetIndTexCoordScale_p27(GXIndTexStageID_p27 ind_state_p27, GXIndTexScale_p27 scale_s_p27, GXIndTexScale_p27 scale_t_p27);
-void GXSetIndTexOrder_p27(GXIndTexStageID_p27 ind_stage_p27, GXTexCoordID_p27 tex_coord_p27, GXTexMapID_p27 tex_map_p27);
-void GXSetNumIndStages_p27(u8_p27 nIndStages_p27);
-void GXSetTevDirect_p27(GXTevStageID_p27 tev_stage_p27);
-void GXSetTevIndWarp_p27(GXTevStageID_p27 tev_stage_p27, GXIndTexStageID_p27 ind_stage_p27, u8_p27 signed_offset_p27, u8_p27 replace_mode_p27, GXIndTexMtxID_p27 matrix_sel_p27);
-void GXSetTevIndTile_p27(GXTevStageID_p27 tev_stage_p27, GXIndTexStageID_p27 ind_stage_p27, u16_p27 tilesize_s_p27,
-u16_p27 tilesize_t_p27, u16_p27 tilespacing_s_p27, u16_p27 tilespacing_t_p27, GXIndTexFormat_p27 format_p27,
-GXIndTexMtxID_p27 matrix_sel_p27, GXIndTexBiasSel_p27 bias_sel_p27, GXIndTexAlphaSel_p27 alpha_sel_p27);
-void GXSetTevIndBumpST_p27(GXTevStageID_p27 tev_stage_p27, GXIndTexStageID_p27 ind_stage_p27, GXIndTexMtxID_p27 matrix_sel_p27);
-void GXSetTevIndBumpXYZ_p27(GXTevStageID_p27 tev_stage_p27, GXIndTexStageID_p27 ind_stage_p27, GXIndTexMtxID_p27 matrix_sel_p27);
-void GXSetTevIndRepeat_p27(GXTevStageID_p27 tev_stage_p27);
-void __GXSetIndirectMask(u32_p27 mask_p27);
-extern GXRenderModeObj_p27 GXNtsc240Ds_p27;
-extern GXRenderModeObj_p27 GXNtsc240DsAa_p27;
-extern GXRenderModeObj_p27 GXNtsc240Int_p27;
-extern GXRenderModeObj_p27 GXNtsc240IntAa_p27;
-extern GXRenderModeObj_p27 GXNtsc480IntDf_p27;
-extern GXRenderModeObj_p27 GXNtsc480Int_p27;
-extern GXRenderModeObj_p27 GXNtsc480IntAa_p27;
-extern GXRenderModeObj_p27 GXNtsc480Prog_p27;
-extern GXRenderModeObj_p27 GXNtsc480ProgAa_p27;
-extern GXRenderModeObj_p27 GXMpal240Ds_p27;
-extern GXRenderModeObj_p27 GXMpal240DsAa_p27;
-extern GXRenderModeObj_p27 GXMpal240Int_p27;
-extern GXRenderModeObj_p27 GXMpal240IntAa_p27;
-extern GXRenderModeObj_p27 GXMpal480IntDf_p27;
-extern GXRenderModeObj_p27 GXMpal480Int_p27;
-extern GXRenderModeObj_p27 GXMpal480IntAa_p27;
-extern GXRenderModeObj_p27 GXPal264Ds_p27;
-extern GXRenderModeObj_p27 GXPal264DsAa_p27;
-extern GXRenderModeObj_p27 GXPal264Int_p27;
-extern GXRenderModeObj_p27 GXPal264IntAa_p27;
-extern GXRenderModeObj_p27 GXPal528IntDf_p27;
-extern GXRenderModeObj_p27 GXPal528Int_p27;
-extern GXRenderModeObj_p27 GXPal528IntAa_p27;
-extern GXRenderModeObj_p27 GXEurgb60Hz240Ds_p27;
-extern GXRenderModeObj_p27 GXEurgb60Hz240DsAa_p27;
-extern GXRenderModeObj_p27 GXEurgb60Hz240Int_p27;
-extern GXRenderModeObj_p27 GXEurgb60Hz240IntAa_p27;
-extern GXRenderModeObj_p27 GXEurgb60Hz480IntDf_p27;
-extern GXRenderModeObj_p27 GXEurgb60Hz480Int_p27;
-extern GXRenderModeObj_p27 GXEurgb60Hz480IntAa_p27;
-void GXAdjustForOverscan_p27(const GXRenderModeObj_p27* rmin_p27, GXRenderModeObj_p27* rmout_p27, u16_p27 hor_p27, u16_p27 ver_p27);
-void GXSetDispCopySrc_p27(u16_p27 left_p27, u16_p27 top_p27, u16_p27 wd_p27, u16_p27 ht_p27);
-void GXSetTexCopySrc_p27(u16_p27 left_p27, u16_p27 top_p27, u16_p27 wd_p27, u16_p27 ht_p27);
-void GXSetDispCopyDst_p27(u16_p27 wd_p27, u16_p27 ht_p27);
-void GXSetTexCopyDst_p27(u16_p27 wd_p27, u16_p27 ht_p27, GXTexFmt_p27 fmt_p27, GXBool_p27 mipmap_p27);
-void GXSetDispCopyFrame2Field_p27(GXCopyMode_p27 mode_p27);
-void GXSetCopyClamp_p27(GXFBClamp_p27 clamp_p27);
-u32_p27 GXSetDispCopyYScale_p27(f32_p27 vscale_p27);
-void GXSetCopyClear_p27(GXColor_p27 clear_clr_p27, u32_p27 clear_z_p27);
-void GXSetCopyFilter_p27(GXBool_p27 aa_p27, const u8_p27 sample_pattern_p27[12][2], GXBool_p27 vf_p27, const u8_p27 vfilter_p27[7]);
-void GXSetDispCopyGamma_p27(GXGamma_p27 gamma_p27);
-void GXCopyDisp_p27(void* dest_p27, GXBool_p27 clear_p27);
-void GXCopyTex_p27(void* dest_p27, GXBool_p27 clear_p27);
-void GXClearBoundingBox_p27(void);
-void GXReadBoundingBox_p27(u16_p27* left_p27, u16_p27* top_p27, u16_p27* right_p27, u16_p27* bottom_p27);
-u16_p27 GXGetNumXfbLines_p27(u16_p27 efbHeight_p27, f32_p27 yScale_p27);
-f32_p27 GXGetYScaleFactor_p27(u16_p27 efbHeight_p27, u16_p27 xfbHeight_p27);
-void GXGetVtxDesc_p27(GXAttr_p27 attr_p27, GXAttrType_p27* type_p27);
-void GXGetVtxDescv_p27(GXVtxDescList_p27* vcd_p27);
-void GXGetVtxAttrFmt_p27(GXVtxFmt_p27 fmt_p27, GXAttr_p27 attr_p27, GXCompCnt_p27* cnt_p27, GXCompType_p27* type_p27, u8_p27* frac_p27);
-void GXGetVtxAttrFmtv_p27(GXVtxFmt_p27 fmt_p27, GXVtxAttrFmtList_p27* vat_p27);
-void GXGetLineWidth_p27(u8_p27* width_p27, GXTexOffset_p27* texOffsets_p27);
-void GXGetPointSize_p27(u8_p27* pointSize_p27, GXTexOffset_p27* texOffsets_p27);
-void GXGetCullMode_p27(GXCullMode_p27* mode_p27);
-void GXGetLightAttnA_p27(const GXLightObj_p27* lt_obj_p27, f32_p27* a0_p27, f32_p27* a1_p27, f32_p27* a2_p27);
-void GXGetLightAttnK_p27(const GXLightObj_p27* lt_obj_p27, f32_p27* k0_p27, f32_p27* k1_p27, f32_p27* k2_p27);
-void GXGetLightPos_p27(const GXLightObj_p27* lt_obj_p27, f32_p27* x_p27, f32_p27* y_p27, f32_p27* z_p27);
-void GXGetLightDir_p27(const GXLightObj_p27* lt_obj_p27, f32_p27* nx_p27, f32_p27* ny_p27, f32_p27* nz_p27);
-void GXGetLightColor_p27(const GXLightObj_p27* lt_obj_p27, GXColor_p27* color_p27);
-GXBool_p27 GXGetTexObjMipMap_p27(const GXTexObj_p27* to_p27);
-GXTexFmt_p27 GXGetTexObjFmt_p27(const GXTexObj_p27* to_p27);
-u16_p27 GXGetTexObjWidth_p27(const GXTexObj_p27* to_p27);
-u16_p27 GXGetTexObjHeight_p27(const GXTexObj_p27* to_p27);
-GXTexWrapMode_p27 GXGetTexObjWrapS_p27(const GXTexObj_p27* to_p27);
-GXTexWrapMode_p27 GXGetTexObjWrapT_p27(const GXTexObj_p27* to_p27);
-void* GXGetTexObjData_p27(const GXTexObj_p27* to_p27);;
-void GXGetTexObjAll_p27(const GXTexObj_p27* obj_p27, void** image_ptr_p27, u16_p27* width_p27, u16_p27* height_p27, GXTexFmt_p27* format_p27, GXTexWrapMode_p27* wrap_s_p27, GXTexWrapMode_p27* wrap_t_p27, u8_p27* mipmap_p27);
-void GXGetTexObjLODAll_p27(const GXTexObj_p27* tex_obj_p27, GXTexFilter_p27* min_filt_p27, GXTexFilter_p27* mag_filt_p27, f32_p27* min_lod_p27, f32_p27* max_lod_p27, f32_p27* lod_bias_p27, u8_p27* bias_clamp_p27, u8_p27* do_edge_lod_p27, GXAnisotropy_p27* max_aniso_p27);
-GXTexFilter_p27 GXGetTexObjMinFilt_p27(const GXTexObj_p27* tex_obj_p27);
-GXTexFilter_p27 GXGetTexObjMagFilt_p27(const GXTexObj_p27* tex_obj_p27);
-f32_p27 GXGetTexObjMinLOD_p27(const GXTexObj_p27* tex_obj_p27);
-f32_p27 GXGetTexObjMaxLOD_p27(const GXTexObj_p27* tex_obj_p27);
-f32_p27 GXGetTexObjLODBias_p27(const GXTexObj_p27* tex_obj_p27);
-GXBool_p27 GXGetTexObjBiasClamp_p27(const GXTexObj_p27* tex_obj_p27);
-GXBool_p27 GXGetTexObjEdgeLOD_p27(const GXTexObj_p27* tex_obj_p27);
-GXAnisotropy_p27 GXGetTexObjMaxAniso_p27(const GXTexObj_p27* tex_obj_p27);
-u32_p27 GXGetTexObjTlut_p27(const GXTexObj_p27* tex_obj_p27);
-void GXGetTlutObjAll_p27(const GXTlutObj_p27* tlut_obj_p27, void** data_p27, GXTlutFmt_p27* format_p27, u16_p27* numEntries_p27);
-void* GXGetTlutObjData_p27(const GXTlutObj_p27* tlut_obj_p27);
-GXTlutFmt_p27 GXGetTlutObjFmt_p27(const GXTlutObj_p27* tlut_obj_p27);
-u16_p27 GXGetTlutObjNumEntries_p27(const GXTlutObj_p27* tlut_obj_p27);
-void GXGetTexRegionAll_p27(const GXTexRegion_p27* region_p27, u8_p27* is_cached_p27, u8_p27* is_32b_mipmap_p27, u32_p27* tmem_even_p27, u32_p27* size_even_p27, u32_p27* tmem_odd_p27, u32_p27* size_odd_p27);
-void GXGetTlutRegionAll_p27(const GXTlutRegion_p27* region_p27, u32_p27* tmem_addr_p27, GXTlutSize_p27* tlut_size_p27);
-void GXGetProjectionv_p27(f32_p27* ptr_p27);
-void GXGetViewportv_p27(f32_p27* vp_p27);
-void GXGetScissor_p27(u32_p27* left_p27, u32_p27* top_p27, u32_p27* wd_p27, u32_p27* ht_p27);
-void GXDrawCylinder_p27(u8_p27 numEdges_p27);
-void GXDrawTorus_p27(f32_p27 rc_p27, u8_p27 numc_p27, u8_p27 numt_p27);
-void GXDrawSphere_p27(u8_p27 numMajor_p27, u8_p27 numMinor_p27);
-void GXDrawCube_p27(void);
-void GXDrawDodeca_p27(void);
-void GXDrawOctahedron_p27(void);
-void GXDrawIcosahedron_p27(void);
-void GXDrawSphere1_p27(u8_p27 depth_p27);
-u32_p27 GXGenNormalTable_p27(u8_p27 depth_p27, f32_p27* table_p27);
-void GXSetGPMetric_p27(GXPerf0_p27 perf0_p27, GXPerf1_p27 perf1_p27);
-void GXReadGPMetric_p27(u32_p27* cnt0_p27, u32_p27* cnt1_p27);
-void GXClearGPMetric_p27(void);
-u32_p27 GXReadGP0Metric_p27(void);
-u32_p27 GXReadGP1Metric_p27(void);
-void GXReadMemMetric_p27(u32_p27* cp_req_p27, u32_p27* tc_req_p27, u32_p27* cpu_rd_req_p27, u32_p27* cpu_wr_req_p27, u32_p27* dsp_req_p27, u32_p27* io_req_p27, u32_p27* vi_req_p27, u32_p27* pe_req_p27, u32_p27* rf_req_p27, u32_p27* fi_req_p27);
-void GXClearMemMetric_p27(void);
-void GXReadPixMetric_p27(u32_p27* top_pixels_in_p27, u32_p27* top_pixels_out_p27, u32_p27* bot_pixels_in_p27, u32_p27* bot_pixels_out_p27, u32_p27* clr_pixels_in_p27, u32_p27* copy_clks_p27);
-void GXClearPixMetric_p27(void);
-void GXSetVCacheMetric_p27(GXVCachePerf_p27 attr_p27);
-void GXReadVCacheMetric_p27(u32_p27* check_p27, u32_p27* miss_p27, u32_p27* stall_p27);
-void GXClearVCacheMetric_p27(void);
-void GXInitXfRasMetric_p27(void);
-void GXReadXfRasMetric_p27(u32_p27* xf_wait_in_p27, u32_p27* xf_wait_out_p27, u32_p27* ras_busy_p27, u32_p27* clocks_p27);
-u32_p27 GXReadClksPerVtx_p27(void);
-void GXPokeAlphaMode_p27(GXCompare_p27 func_p27, u8_p27 threshold_p27);
-void GXPokeAlphaRead_p27(GXAlphaReadMode_p27 mode_p27);
-void GXPokeAlphaUpdate_p27(GXBool_p27 update_enable_p27);
-void GXPokeBlendMode_p27(GXBlendMode_p27 type_p27, GXBlendFactor_p27 src_factor_p27, GXBlendFactor_p27 dst_factor_p27, GXLogicOp_p27 op_p27);
-void GXPokeColorUpdate_p27(GXBool_p27 update_enable_p27);
-void GXPokeDstAlpha_p27(GXBool_p27 enable_p27, u8_p27 alpha_p27);
-void GXPokeDither_p27(GXBool_p27 dither_p27);
-void GXPokeZMode_p27(GXBool_p27 compare_enable_p27, GXCompare_p27 func_p27, GXBool_p27 update_enable_p27);
-void GXPeekARGB_p27(u16_p27 x_p27, u16_p27 y_p27, u32_p27* color_p27);
-void GXPokeARGB_p27(u16_p27 x_p27, u16_p27 y_p27, u32_p27 color_p27);
-void GXPeekZ_p27(u16_p27 x_p27, u16_p27 y_p27, u32_p27* z_p27);
-void GXPokeZ_p27(u16_p27 x_p27, u16_p27 y_p27, u32_p27 z_p27);
-u32_p27 GXCompressZ16_p27(u32_p27 z24_p27, GXZFmt16_p27 zfmt_p27);
-u32_p27 GXDecompressZ16_p27(u32_p27 z16_p27, GXZFmt16_p27 zfmt_p27);
+u8 u8;
+u16 u16;
+u32 u32;
+u64 u64;
+s8 s8;
+s16 s16;
+s32 s32;
+s64 s64;
+f32 f32;
+f64 f64;
+} PPCWGPipe;
+volatile PPCWGPipe GXWGFifo AT_ADDRESS(0xCC008000);
+static inline void GXCmd1u8(u8 x) { GXWGFifo.u8 = x; }
+static inline void GXCmd1u16(u16 x) { GXWGFifo.u16 = x; }
+static inline void GXCmd1u32(u32 x) { GXWGFifo.u32 = x; }
+static inline void GXParam1u8(u8 x) { GXWGFifo.u8 = x; }
+static inline void GXParam1u16(u16 x) { GXWGFifo.u16 = x; }
+static inline void GXParam1u32(u32 x) { GXWGFifo.u32 = x; }
+static inline void GXParam1s8(s8 x) { GXWGFifo.s8 = x; }
+static inline void GXParam1s16(s16 x) { GXWGFifo.s16 = x; }
+static inline void GXParam1s32(s32 x) { GXWGFifo.s32 = x; }
+static inline void GXParam1f32(f32 x) { GXWGFifo.f32 = x; }
+static inline void GXParam3f32(f32 x, f32 y, f32 z) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z; }
+static inline void GXParam4f32(f32 x, f32 y, f32 z, f32 w) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z; GXWGFifo.f32 = w; }
+static inline void GXPosition3f32(f32 x, f32 y, f32 z) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z; }
+static inline void GXPosition3u8(u8 x, u8 y, u8 z) { GXWGFifo.u8 = x; GXWGFifo.u8 = y; GXWGFifo.u8 = z; }
+static inline void GXPosition3s8(s8 x, s8 y, s8 z) { GXWGFifo.s8 = x; GXWGFifo.s8 = y; GXWGFifo.s8 = z; }
+static inline void GXPosition3u16(u16 x, u16 y, u16 z) { GXWGFifo.u16 = x; GXWGFifo.u16 = y; GXWGFifo.u16 = z; }
+static inline void GXPosition3s16(s16 x, s16 y, s16 z) { GXWGFifo.s16 = x; GXWGFifo.s16 = y; GXWGFifo.s16 = z; }
+static inline void GXPosition2f32(f32 x, f32 y) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; }
+static inline void GXPosition2u8(u8 x, u8 y) { GXWGFifo.u8 = x; GXWGFifo.u8 = y; }
+static inline void GXPosition2s8(s8 x, s8 y) { GXWGFifo.s8 = x; GXWGFifo.s8 = y; }
+static inline void GXPosition2u16(u16 x, u16 y) { GXWGFifo.u16 = x; GXWGFifo.u16 = y; }
+static inline void GXPosition2s16(s16 x, s16 y) { GXWGFifo.s16 = x; GXWGFifo.s16 = y; }
+static inline void GXPosition1x16(u16 x) { GXWGFifo.u16 = x; }
+static inline void GXPosition1x8(u8 x) { GXWGFifo.u8 = x; }
+static inline void GXNormal3f32(f32 x, f32 y, f32 z) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z; }
+static inline void GXNormal3s16(s16 x, s16 y, s16 z) { GXWGFifo.s16 = x; GXWGFifo.s16 = y; GXWGFifo.s16 = z; }
+static inline void GXNormal3s8(s8 x, s8 y, s8 z) { GXWGFifo.s8 = x; GXWGFifo.s8 = y; GXWGFifo.s8 = z; }
+static inline void GXNormal1x16(u16 x) { GXWGFifo.u16 = x; }
+static inline void GXNormal1x8(u8 x) { GXWGFifo.u8 = x; }
+static inline void GXColor4u8(u8 x, u8 y, u8 z, u8 w) { GXWGFifo.u8 = x; GXWGFifo.u8 = y; GXWGFifo.u8 = z; GXWGFifo.u8 = w; }
+static inline void GXColor1u32(u32 x) { GXWGFifo.u32 = x; }
+static inline void GXColor3u8(u8 x, u8 y, u8 z) { GXWGFifo.u8 = x; GXWGFifo.u8 = y; GXWGFifo.u8 = z; }
+static inline void GXColor1u16(u16 x) { GXWGFifo.u16 = x; }
+static inline void GXColor1x16(u16 x) { GXWGFifo.u16 = x; }
+static inline void GXColor1x8(u8 x) { GXWGFifo.u8 = x; }
+static inline void GXTexCoord2f32(f32 x, f32 y) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; }
+static inline void GXTexCoord2s16(s16 x, s16 y) { GXWGFifo.s16 = x; GXWGFifo.s16 = y; }
+static inline void GXTexCoord2u16(u16 x, u16 y) { GXWGFifo.u16 = x; GXWGFifo.u16 = y; }
+static inline void GXTexCoord2s8(s8 x, s8 y) { GXWGFifo.s8 = x; GXWGFifo.s8 = y; }
+static inline void GXTexCoord2u8(u8 x, u8 y) { GXWGFifo.u8 = x; GXWGFifo.u8 = y; }
+static inline void GXTexCoord1f32(f32 x) { GXWGFifo.f32 = x; }
+static inline void GXTexCoord1s16(s16 x) { GXWGFifo.s16 = x; }
+static inline void GXTexCoord1u16(u16 x) { GXWGFifo.u16 = x; }
+static inline void GXTexCoord1s8(s8 x) { GXWGFifo.s8 = x; }
+static inline void GXTexCoord1u8(u8 x) { GXWGFifo.u8 = x; }
+static inline void GXTexCoord1x16(u16 x) { GXWGFifo.u16 = x; }
+static inline void GXTexCoord1x8(u8 x) { GXWGFifo.u8 = x; }
+static inline void GXMatrixIndex1u8(u8 x) { GXWGFifo.u8 = x; }
+typedef GXTexRegion *(*GXTexRegionCallback)(GXTexObj* t_obj, GXTexMapID id);
+typedef GXTlutRegion *(*GXTlutRegionCallback)(u32 idx);
+u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmap, u8 max_lod);
+void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, u8 mipmap);
+void GXInitTexObjCI(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXCITexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, u8 mipmap, u32 tlut_name);
+void GXInitTexObjLOD(GXTexObj* obj, GXTexFilter min_filt, GXTexFilter mag_filt,
+f32 min_lod, f32 max_lod, f32 lod_bias, GXBool bias_clamp,
+GXBool do_edge_lod, GXAnisotropy max_aniso);
+void GXInitTexObjData(GXTexObj* obj, void* image_ptr);
+void GXInitTexObjWrapMode(GXTexObj* obj, GXTexWrapMode s, GXTexWrapMode t);
+void GXInitTexObjTlut(GXTexObj* obj, u32 tlut_name);
+void GXInitTexObjUserData(GXTexObj* obj, void* user_data);
+void* GXGetTexObjUserData(const GXTexObj* obj);
+void GXLoadTexObjPreLoaded(GXTexObj* obj, GXTexRegion* region, GXTexMapID id);
+void GXLoadTexObj(GXTexObj* obj, GXTexMapID id);
+void GXInitTlutObj(GXTlutObj* tlut_obj, void* lut, GXTlutFmt fmt, u16 n_entries);
+void GXLoadTlut(GXTlutObj* tlut_obj, u32 tlut_name);
+void GXInitTexCacheRegion(GXTexRegion* region, u8 is_32b_mipmap, u32 tmem_even, GXTexCacheSize size_even, u32 tmem_odd, GXTexCacheSize size_odd);
+void GXInitTexPreLoadRegion(GXTexRegion* region, u32 tmem_even, u32 size_even, u32 tmem_odd, u32 size_odd);
+void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size);
+void GXInvalidateTexRegion(GXTexRegion* region);
+void GXInvalidateTexAll(void);
+GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback f);
+GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback f);
+void GXPreLoadEntireTexture(GXTexObj* tex_obj, GXTexRegion* region);
+void GXSetTexCoordScaleManually(GXTexCoordID coord, u8 enable, u16 ss, u16 ts);
+void GXSetTexCoordCylWrap(GXTexCoordID coord, u8 s_enable, u8 t_enable);
+void GXSetTexCoordBias(GXTexCoordID coord, u8 s_enable, u8 t_enable);
+void GXInitTexObjFilter(GXTexObj* obj, GXTexFilter min_filt, GXTexFilter mag_filt);
+void GXInitTexObjMaxLOD(GXTexObj* obj, f32 max_lod);
+void GXInitTexObjMinLOD(GXTexObj* obj, f32 min_lod);
+void GXInitTexObjLODBias(GXTexObj* obj, f32 lod_bias);
+void GXInitTexObjBiasClamp(GXTexObj* obj, u8 bias_clamp);
+void GXInitTexObjEdgeLOD(GXTexObj* obj, u8 do_edge_lod);
+void GXInitTexObjMaxAniso(GXTexObj* obj, GXAnisotropy max_aniso);
+void GXInitLightAttn(GXLightObj* lt_obj, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2);
+void GXInitLightAttnA(GXLightObj* lt_obj, f32 a0, f32 a1, f32 a2);
+void GXInitLightAttnK(GXLightObj* lt_obj, f32 k0, f32 k1, f32 k2);
+void GXInitLightSpot(GXLightObj* lt_obj, f32 cutoff, GXSpotFn spot_func);
+void GXInitLightDistAttn(GXLightObj* lt_obj, f32 ref_dist, f32 ref_br, GXDistAttnFn dist_func);
+void GXInitLightPos(GXLightObj* lt_obj, f32 x, f32 y, f32 z);
+void GXInitLightDir(GXLightObj* lt_obj, f32 nx, f32 ny, f32 nz);
+void GXInitSpecularDir(GXLightObj* lt_obj, f32 nx, f32 ny, f32 nz);
+void GXInitSpecularDirHA(GXLightObj* lt_obj, f32 nx, f32 ny, f32 nz, f32 hx, f32 hy, f32 hz);
+void GXInitLightColor(GXLightObj* lt_obj, GXColor color);
+void GXLoadLightObjImm(const GXLightObj* lt_obj, GXLightID light);
+void GXLoadLightObjIndx(u32 lt_obj_indx, GXLightID light);
+void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color);
+void GXSetChanMatColor(GXChannelID chan, GXColor mat_color);
+void GXSetNumChans(u8 nChans);
+void GXSetChanCtrl(GXChannelID chan, GXBool enable, GXColorSrc amb_src, GXColorSrc mat_src, u32 light_mask, GXDiffuseFn diff_fn, GXAttnFn attn_fn);
+void GXBeginDisplayList(void* list, u32 size);
+u32 GXEndDisplayList(void);
+void GXCallDisplayList(void* list, u32 nbytes);
+extern u8 GXTexMode0Ids[8];
+extern u8 GXTexMode1Ids[8];
+extern u8 GXTexImage0Ids[8];
+extern u8 GXTexImage1Ids[8];
+extern u8 GXTexImage2Ids[8];
+extern u8 GXTexImage3Ids[8];
+extern u8 GXTexTlutIds[8];
+void GXSetTevIndirect(GXTevStageID tev_stage, GXIndTexStageID ind_stage, GXIndTexFormat format, GXIndTexBiasSel bias_sel, GXIndTexMtxID matrix_sel, GXIndTexWrap wrap_s, GXIndTexWrap wrap_t, GXBool add_prev, GXBool utc_lod, GXIndTexAlphaSel alpha_sel);
+void GXSetIndTexMtx(GXIndTexMtxID mtx_id, const f32 offset[2][3], s8 scale_exp);
+void GXSetIndTexCoordScale(GXIndTexStageID ind_state, GXIndTexScale scale_s, GXIndTexScale scale_t);
+void GXSetIndTexOrder(GXIndTexStageID ind_stage, GXTexCoordID tex_coord, GXTexMapID tex_map);
+void GXSetNumIndStages(u8 nIndStages);
+void GXSetTevDirect(GXTevStageID tev_stage);
+void GXSetTevIndWarp(GXTevStageID tev_stage, GXIndTexStageID ind_stage, u8 signed_offset, u8 replace_mode, GXIndTexMtxID matrix_sel);
+void GXSetTevIndTile(GXTevStageID tev_stage, GXIndTexStageID ind_stage, u16 tilesize_s,
+u16 tilesize_t, u16 tilespacing_s, u16 tilespacing_t, GXIndTexFormat format,
+GXIndTexMtxID matrix_sel, GXIndTexBiasSel bias_sel, GXIndTexAlphaSel alpha_sel);
+void GXSetTevIndBumpST(GXTevStageID tev_stage, GXIndTexStageID ind_stage, GXIndTexMtxID matrix_sel);
+void GXSetTevIndBumpXYZ(GXTevStageID tev_stage, GXIndTexStageID ind_stage, GXIndTexMtxID matrix_sel);
+void GXSetTevIndRepeat(GXTevStageID tev_stage);
+void __GXSetIndirectMask(u32 mask);
+extern GXRenderModeObj GXNtsc240Ds;
+extern GXRenderModeObj GXNtsc240DsAa;
+extern GXRenderModeObj GXNtsc240Int;
+extern GXRenderModeObj GXNtsc240IntAa;
+extern GXRenderModeObj GXNtsc480IntDf;
+extern GXRenderModeObj GXNtsc480Int;
+extern GXRenderModeObj GXNtsc480IntAa;
+extern GXRenderModeObj GXNtsc480Prog;
+extern GXRenderModeObj GXNtsc480ProgAa;
+extern GXRenderModeObj GXMpal240Ds;
+extern GXRenderModeObj GXMpal240DsAa;
+extern GXRenderModeObj GXMpal240Int;
+extern GXRenderModeObj GXMpal240IntAa;
+extern GXRenderModeObj GXMpal480IntDf;
+extern GXRenderModeObj GXMpal480Int;
+extern GXRenderModeObj GXMpal480IntAa;
+extern GXRenderModeObj GXPal264Ds;
+extern GXRenderModeObj GXPal264DsAa;
+extern GXRenderModeObj GXPal264Int;
+extern GXRenderModeObj GXPal264IntAa;
+extern GXRenderModeObj GXPal528IntDf;
+extern GXRenderModeObj GXPal528Int;
+extern GXRenderModeObj GXPal528IntAa;
+extern GXRenderModeObj GXEurgb60Hz240Ds;
+extern GXRenderModeObj GXEurgb60Hz240DsAa;
+extern GXRenderModeObj GXEurgb60Hz240Int;
+extern GXRenderModeObj GXEurgb60Hz240IntAa;
+extern GXRenderModeObj GXEurgb60Hz480IntDf;
+extern GXRenderModeObj GXEurgb60Hz480Int;
+extern GXRenderModeObj GXEurgb60Hz480IntAa;
+void GXAdjustForOverscan(const GXRenderModeObj* rmin, GXRenderModeObj* rmout, u16 hor, u16 ver);
+void GXSetDispCopySrc(u16 left, u16 top, u16 wd, u16 ht);
+void GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht);
+void GXSetDispCopyDst(u16 wd, u16 ht);
+void GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, GXBool mipmap);
+void GXSetDispCopyFrame2Field(GXCopyMode mode);
+void GXSetCopyClamp(GXFBClamp clamp);
+u32 GXSetDispCopyYScale(f32 vscale);
+void GXSetCopyClear(GXColor clear_clr, u32 clear_z);
+void GXSetCopyFilter(GXBool aa, const u8 sample_pattern[12][2], GXBool vf, const u8 vfilter[7]);
+void GXSetDispCopyGamma(GXGamma gamma);
+void GXCopyDisp(void* dest, GXBool clear);
+void GXCopyTex(void* dest, GXBool clear);
+void GXClearBoundingBox(void);
+void GXReadBoundingBox(u16* left, u16* top, u16* right, u16* bottom);
+u16 GXGetNumXfbLines(u16 efbHeight, f32 yScale);
+f32 GXGetYScaleFactor(u16 efbHeight, u16 xfbHeight);
+void GXGetVtxDesc(GXAttr attr, GXAttrType* type);
+void GXGetVtxDescv(GXVtxDescList* vcd);
+void GXGetVtxAttrFmt(GXVtxFmt fmt, GXAttr attr, GXCompCnt* cnt, GXCompType* type, u8* frac);
+void GXGetVtxAttrFmtv(GXVtxFmt fmt, GXVtxAttrFmtList* vat);
+void GXGetLineWidth(u8* width, GXTexOffset* texOffsets);
+void GXGetPointSize(u8* pointSize, GXTexOffset* texOffsets);
+void GXGetCullMode(GXCullMode* mode);
+void GXGetLightAttnA(const GXLightObj* lt_obj, f32* a0, f32* a1, f32* a2);
+void GXGetLightAttnK(const GXLightObj* lt_obj, f32* k0, f32* k1, f32* k2);
+void GXGetLightPos(const GXLightObj* lt_obj, f32* x, f32* y, f32* z);
+void GXGetLightDir(const GXLightObj* lt_obj, f32* nx, f32* ny, f32* nz);
+void GXGetLightColor(const GXLightObj* lt_obj, GXColor* color);
+GXBool GXGetTexObjMipMap(const GXTexObj* to);
+GXTexFmt GXGetTexObjFmt(const GXTexObj* to);
+u16 GXGetTexObjWidth(const GXTexObj* to);
+u16 GXGetTexObjHeight(const GXTexObj* to);
+GXTexWrapMode GXGetTexObjWrapS(const GXTexObj* to);
+GXTexWrapMode GXGetTexObjWrapT(const GXTexObj* to);
+void* GXGetTexObjData(const GXTexObj* to);;
+void GXGetTexObjAll(const GXTexObj* obj, void** image_ptr, u16* width, u16* height, GXTexFmt* format, GXTexWrapMode* wrap_s, GXTexWrapMode* wrap_t, u8* mipmap);
+void GXGetTexObjLODAll(const GXTexObj* tex_obj, GXTexFilter* min_filt, GXTexFilter* mag_filt, f32* min_lod, f32* max_lod, f32* lod_bias, u8* bias_clamp, u8* do_edge_lod, GXAnisotropy* max_aniso);
+GXTexFilter GXGetTexObjMinFilt(const GXTexObj* tex_obj);
+GXTexFilter GXGetTexObjMagFilt(const GXTexObj* tex_obj);
+f32 GXGetTexObjMinLOD(const GXTexObj* tex_obj);
+f32 GXGetTexObjMaxLOD(const GXTexObj* tex_obj);
+f32 GXGetTexObjLODBias(const GXTexObj* tex_obj);
+GXBool GXGetTexObjBiasClamp(const GXTexObj* tex_obj);
+GXBool GXGetTexObjEdgeLOD(const GXTexObj* tex_obj);
+GXAnisotropy GXGetTexObjMaxAniso(const GXTexObj* tex_obj);
+u32 GXGetTexObjTlut(const GXTexObj* tex_obj);
+void GXGetTlutObjAll(const GXTlutObj* tlut_obj, void** data, GXTlutFmt* format, u16* numEntries);
+void* GXGetTlutObjData(const GXTlutObj* tlut_obj);
+GXTlutFmt GXGetTlutObjFmt(const GXTlutObj* tlut_obj);
+u16 GXGetTlutObjNumEntries(const GXTlutObj* tlut_obj);
+void GXGetTexRegionAll(const GXTexRegion* region, u8* is_cached, u8* is_32b_mipmap, u32* tmem_even, u32* size_even, u32* tmem_odd, u32* size_odd);
+void GXGetTlutRegionAll(const GXTlutRegion* region, u32* tmem_addr, GXTlutSize* tlut_size);
+void GXGetProjectionv(f32* ptr);
+void GXGetViewportv(f32* vp);
+void GXGetScissor(u32* left, u32* top, u32* wd, u32* ht);
+void GXDrawCylinder(u8 numEdges);
+void GXDrawTorus(f32 rc, u8 numc, u8 numt);
+void GXDrawSphere(u8 numMajor, u8 numMinor);
+void GXDrawCube(void);
+void GXDrawDodeca(void);
+void GXDrawOctahedron(void);
+void GXDrawIcosahedron(void);
+void GXDrawSphere1(u8 depth);
+u32 GXGenNormalTable(u8 depth, f32* table);
+void GXSetGPMetric(GXPerf0 perf0, GXPerf1 perf1);
+void GXReadGPMetric(u32* cnt0, u32* cnt1);
+void GXClearGPMetric(void);
+u32 GXReadGP0Metric(void);
+u32 GXReadGP1Metric(void);
+void GXReadMemMetric(u32* cp_req, u32* tc_req, u32* cpu_rd_req, u32* cpu_wr_req, u32* dsp_req, u32* io_req, u32* vi_req, u32* pe_req, u32* rf_req, u32* fi_req);
+void GXClearMemMetric(void);
+void GXReadPixMetric(u32* top_pixels_in, u32* top_pixels_out, u32* bot_pixels_in, u32* bot_pixels_out, u32* clr_pixels_in, u32* copy_clks);
+void GXClearPixMetric(void);
+void GXSetVCacheMetric(GXVCachePerf attr);
+void GXReadVCacheMetric(u32* check, u32* miss, u32* stall);
+void GXClearVCacheMetric(void);
+void GXInitXfRasMetric(void);
+void GXReadXfRasMetric(u32* xf_wait_in, u32* xf_wait_out, u32* ras_busy, u32* clocks);
+u32 GXReadClksPerVtx(void);
+void GXPokeAlphaMode(GXCompare func, u8 threshold);
+void GXPokeAlphaRead(GXAlphaReadMode mode);
+void GXPokeAlphaUpdate(GXBool update_enable);
+void GXPokeBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor, GXLogicOp op);
+void GXPokeColorUpdate(GXBool update_enable);
+void GXPokeDstAlpha(GXBool enable, u8 alpha);
+void GXPokeDither(GXBool dither);
+void GXPokeZMode(GXBool compare_enable, GXCompare func, GXBool update_enable);
+void GXPeekARGB(u16 x, u16 y, u32* color);
+void GXPokeARGB(u16 x, u16 y, u32 color);
+void GXPeekZ(u16 x, u16 y, u32* z);
+void GXPokeZ(u16 x, u16 y, u32 z);
+u32 GXCompressZ16(u32 z24, GXZFmt16 zfmt);
+u32 GXDecompressZ16(u32 z16, GXZFmt16 zfmt);
 typedef enum {
-GX_WARN_NONE_p27,
-GX_WARN_SEVERE_p27,
-GX_WARN_MEDIUM_p27,
-GX_WARN_ALL_p27
-} GXWarningLevel_p27;
-typedef void (*GXVerifyCallback_p27)(GXWarningLevel_p27 level_p27, u32_p27 id_p27, char* msg_p27);
-void GXSetVerifyLevel_p27(GXWarningLevel_p27 level_p27);
-GXVerifyCallback_p27 GXSetVerifyCallback_p27(GXVerifyCallback_p27 cb_p27);
-void __GXVerifyVATImm(GXAttr_p27 attr_p27, GXCompCnt_p27 cnt_p27, GXCompType_p27 type_p27, u8_p27 frac_p27);
-void (*GXSetDrawSyncCallback_p27(void (*cb_p27)(u16_p27)))(u16_p27);
-void GXSetDrawSync_p27(u16_p27 token_p27);
+GX_WARN_NONE,
+GX_WARN_SEVERE,
+GX_WARN_MEDIUM,
+GX_WARN_ALL
+} GXWarningLevel;
+typedef void (*GXVerifyCallback)(GXWarningLevel level, u32 id, char* msg);
+void GXSetVerifyLevel(GXWarningLevel level);
+GXVerifyCallback GXSetVerifyCallback(GXVerifyCallback cb);
+void __GXVerifyVATImm(GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac);
+void (*GXSetDrawSyncCallback(void (*cb)(u16)))(u16);
+void GXSetDrawSync(u16 token);
 typedef struct {
-f32_p27 x_p27, y_p27, z_p27;
-} Vec_p27, *VecPtr_p27, Point3d_p27, *Point3dPtr_p27;
+f32 x, y, z;
+} Vec, *VecPtr, Point3d, *Point3dPtr;
 typedef struct {
-s16_p27 x_p27, y_p27, z_p27;
-} S16Vec_p27, *S16VecPtr_p27;
+s16 x, y, z;
+} S16Vec, *S16VecPtr;
 typedef struct {
-f32_p27 x_p27, y_p27, z_p27, w_p27;
-} Quaternion_p27, *QuaternionPtr_p27, Qtrn_p27, *QtrnPtr_p27;
-typedef f32_p27 Mtx_p27[3][4];
-typedef f32_p27 (*MtxPtr_p27)[4];
-typedef f32_p27 Mtx44_p27[4][4];
-typedef f32_p27 (*Mtx44Ptr_p27)[4];
-typedef f32_p27 ROMtx_p27[4][3];
-typedef f32_p27 (*ROMtxPtr_p27)[4];
+f32 x, y, z, w;
+} Quaternion, *QuaternionPtr, Qtrn, *QtrnPtr;
+typedef f32 Mtx[3][4];
+typedef f32 (*MtxPtr)[4];
+typedef f32 Mtx44[4][4];
+typedef f32 (*Mtx44Ptr)[4];
+typedef f32 ROMtx[4][3];
+typedef f32 (*ROMtxPtr)[4];
 typedef struct {
-u32_p27 numMtx_p27;
-MtxPtr_p27 stackBase_p27;
-MtxPtr_p27 stackPtr_p27;
-} MTXStack_p27;
-void C_MTXIdentity_p27(Mtx_p27 m_p27);
-void C_MTXCopy_p27(const Mtx_p27 src_p27, Mtx_p27 dst_p27);
-void C_MTXConcat_p27(const Mtx_p27 a_p27, const Mtx_p27 b_p27, Mtx_p27 ab_p27);
-void C_MTXConcatArray_p27(const Mtx_p27 a_p27, const Mtx_p27* srcBase_p27, Mtx_p27* dstBase_p27, u32_p27 count_p27);
-void C_MTXTranspose_p27(const Mtx_p27 src_p27, Mtx_p27 xPose_p27);
-u32_p27 C_MTXInverse_p27(const Mtx_p27 src_p27, Mtx_p27 inv_p27);
-u32_p27 C_MTXInvXpose_p27(const Mtx_p27 src_p27, Mtx_p27 invX_p27);
-void C_MTXRotRad_p27(Mtx_p27 m_p27, char axis_p27, f32_p27 rad_p27);
-void C_MTXRotTrig_p27(Mtx_p27 m_p27, char axis_p27, f32_p27 sinA_p27, f32_p27 cosA_p27);
-void C_MTXRotAxisRad_p27(Mtx_p27 m_p27, const Vec_p27* axis_p27, f32_p27 rad_p27);
-void C_MTXTrans_p27(Mtx_p27 m_p27, f32_p27 xT_p27, f32_p27 yT_p27, f32_p27 zT_p27);
-void C_MTXTransApply_p27(const Mtx_p27 src_p27, Mtx_p27 dst_p27, f32_p27 xT_p27, f32_p27 yT_p27, f32_p27 zT_p27);
-void C_MTXScale_p27(Mtx_p27 m_p27, f32_p27 xS_p27, f32_p27 yS_p27, f32_p27 zS_p27);
-void C_MTXScaleApply_p27(const Mtx_p27 src_p27, Mtx_p27 dst_p27, f32_p27 xS_p27, f32_p27 yS_p27, f32_p27 zS_p27);
-void C_MTXQuat_p27(Mtx_p27 m_p27, const Quaternion_p27* q_p27);
-void C_MTXReflect_p27(Mtx_p27 m_p27, const Vec_p27* p_p27, const Vec_p27* n_p27);
-void PSMTXIdentity_p27(Mtx_p27 m_p27);
-void PSMTXCopy_p27(const Mtx_p27 src_p27, Mtx_p27 dst_p27);
-void PSMTXConcat_p27(const Mtx_p27 a_p27, const Mtx_p27 b_p27, Mtx_p27 ab_p27);
-void PSMTXConcatArray_p27(const Mtx_p27 a_p27, const Mtx_p27* srcBase_p27, Mtx_p27* dstBase_p27, u32_p27 count_p27);
-void PSMTXTranspose_p27(const Mtx_p27 src_p27, Mtx_p27 xPose_p27);
-u32_p27 PSMTXInverse_p27(const Mtx_p27 src_p27, Mtx_p27 inv_p27);
-u32_p27 PSMTXInvXpose_p27(const Mtx_p27 src_p27, Mtx_p27 invX_p27);
-void PSMTXRotRad_p27(Mtx_p27 m_p27, char axis_p27, f32_p27 rad_p27);
-void PSMTXRotTrig_p27(Mtx_p27 m_p27, char axis_p27, f32_p27 sinA_p27, f32_p27 cosA_p27);
-void PSMTXRotAxisRad_p27(Mtx_p27 m_p27, const Vec_p27* axis_p27, f32_p27 rad_p27);
-void PSMTXTrans_p27(Mtx_p27 m_p27, f32_p27 xT_p27, f32_p27 yT_p27, f32_p27 zT_p27);
-void PSMTXTransApply_p27(const Mtx_p27 src_p27, Mtx_p27 dst_p27, f32_p27 xT_p27, f32_p27 yT_p27, f32_p27 zT_p27);
-void PSMTXScale_p27(Mtx_p27 m_p27, f32_p27 xS_p27, f32_p27 yS_p27, f32_p27 zS_p27);
-void PSMTXScaleApply_p27(const Mtx_p27 src_p27, Mtx_p27 dst_p27, f32_p27 xS_p27, f32_p27 yS_p27, f32_p27 zS_p27);
-void PSMTXQuat_p27(Mtx_p27 m_p27, const Quaternion_p27* q_p27);
-void PSMTXReflect_p27(Mtx_p27 m_p27, const Vec_p27* p_p27, const Vec_p27* n_p27);
-void C_MTXLookAt_p27(Mtx_p27 m_p27, const Point3d_p27* camPos_p27, const Vec_p27* camUp_p27, const Point3d_p27* target_p27);
-void C_MTXLightFrustum_p27(Mtx_p27 m_p27, f32_p27 t_p27, f32_p27 b_p27, f32_p27 l_p27, f32_p27 r_p27, f32_p27 n_p27, f32_p27 scaleS_p27, f32_p27 scaleT_p27, f32_p27 transS_p27, f32_p27 transT_p27);
-void C_MTXLightPerspective_p27(Mtx_p27 m_p27, f32_p27 fovY_p27, f32_p27 aspect_p27, f32_p27 scaleS_p27, f32_p27 scaleT_p27, f32_p27 transS_p27, f32_p27 transT_p27);
-void C_MTXLightOrtho_p27(Mtx_p27 m_p27, f32_p27 t_p27, f32_p27 b_p27, f32_p27 l_p27, f32_p27 r_p27, f32_p27 scaleS_p27, f32_p27 scaleT_p27, f32_p27 transS_p27, f32_p27 transT_p27);
-void C_MTXMultVec_p27(const Mtx_p27 m_p27, const Vec_p27* src_p27, Vec_p27* dst_p27);
-void C_MTXMultVecArray_p27(const Mtx_p27 m_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void C_MTXMultVecSR_p27(const Mtx_p27 m_p27, const Vec_p27* src_p27, Vec_p27* dst_p27);
-void C_MTXMultVecArraySR_p27(const Mtx_p27 m_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void PSMTXMultVec_p27(const Mtx_p27 m_p27, const Vec_p27* src_p27, Vec_p27* dst_p27);
-void PSMTXMultVecArray_p27(const Mtx_p27 m_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void PSMTXMultVecSR_p27(const Mtx_p27 m_p27, const Vec_p27* src_p27, Vec_p27* dst_p27);
-void PSMTXMultVecArraySR_p27(const Mtx_p27 m_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void C_MTX44Identity_p27(Mtx44_p27 m_p27);
-void C_MTX44Copy_p27(const Mtx44_p27 src_p27, Mtx44_p27 dst_p27);
-void C_MTX44Concat_p27(const Mtx44_p27 a_p27, const Mtx44_p27 b_p27, Mtx44_p27 ab_p27);
-void C_MTX44Transpose_p27(const Mtx44_p27 src_p27, Mtx44_p27 xPose_p27);
-void C_MTX44Trans_p27(Mtx44_p27 m_p27, f32_p27 xT_p27, f32_p27 yT_p27, f32_p27 zT_p27);
-void C_MTX44TransApply_p27(const Mtx44_p27 src_p27, Mtx44_p27 dst_p27, f32_p27 xT_p27, f32_p27 yT_p27, f32_p27 zT_p27);
-void C_MTX44Scale_p27(Mtx44_p27 m_p27, f32_p27 xS_p27, f32_p27 yS_p27, f32_p27 zS_p27);
-void C_MTX44ScaleApply_p27(const Mtx44_p27 src_p27, Mtx44_p27 dst_p27, f32_p27 xS_p27, f32_p27 yS_p27, f32_p27 zS_p27);
-void C_MTX44RotRad_p27(Mtx44_p27 m_p27, char axis_p27, f32_p27 rad_p27);
-void C_MTX44RotTrig_p27(Mtx44_p27 m_p27, char axis_p27, f32_p27 sinA_p27, f32_p27 cosA_p27);
-void C_MTX44RotAxisRad_p27(Mtx44_p27 m_p27, const Vec_p27* axis_p27, f32_p27 rad_p27);
-void PSMTX44Identity_p27(Mtx44_p27 m_p27);
-void PSMTX44Copy_p27(const Mtx44_p27 src_p27, Mtx44_p27 dst_p27);
-void PSMTX44Concat_p27(const Mtx44_p27 a_p27, const Mtx44_p27 b_p27, Mtx44_p27 ab_p27);
-void PSMTX44Transpose_p27(const Mtx44_p27 src_p27, Mtx44_p27 xPose_p27);
-void PSMTX44Trans_p27(Mtx44_p27 m_p27, f32_p27 xT_p27, f32_p27 yT_p27, f32_p27 zT_p27);
-void PSMTX44TransApply_p27(const Mtx44_p27 src_p27, Mtx44_p27 dst_p27, f32_p27 xT_p27, f32_p27 yT_p27, f32_p27 zT_p27);
-void PSMTX44Scale_p27(Mtx44_p27 m_p27, f32_p27 xS_p27, f32_p27 yS_p27, f32_p27 zS_p27);
-void PSMTX44ScaleApply_p27(const Mtx44_p27 src_p27, Mtx44_p27 dst_p27, f32_p27 xS_p27, f32_p27 yS_p27, f32_p27 zS_p27);
-void PSMTX44RotRad_p27(Mtx44_p27 m_p27, char axis_p27, f32_p27 rad_p27);
-void PSMTX44RotTrig_p27(Mtx44_p27 m_p27, char axis_p27, f32_p27 sinA_p27, f32_p27 cosA_p27);
-void PSMTX44RotAxisRad_p27(Mtx44_p27 m_p27, const Vec_p27* axis_p27, f32_p27 rad_p27);
-void C_MTXFrustum_p27(Mtx44_p27 m_p27, f32_p27 t_p27, f32_p27 b_p27, f32_p27 l_p27, f32_p27 r_p27, f32_p27 n_p27, f32_p27 f_p27);
-void C_MTXPerspective_p27(Mtx44_p27 m_p27, f32_p27 fovY_p27, f32_p27 aspect_p27, f32_p27 n_p27, f32_p27 f_p27);
-void C_MTXOrtho_p27(Mtx44_p27 m_p27, f32_p27 t_p27, f32_p27 b_p27, f32_p27 l_p27, f32_p27 r_p27, f32_p27 n_p27, f32_p27 f_p27);
-u32_p27 C_MTX44Inverse_p27(const Mtx44_p27 src_p27, Mtx44_p27 inv_p27);
-void C_MTX44MultVec_p27(const Mtx44_p27 m_p27, const Vec_p27* src_p27, Vec_p27* dst_p27);
-void C_MTX44MultVecArray_p27(const Mtx44_p27 m_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void C_MTX44MultVecSR_p27(const Mtx44_p27 m_p27, const Vec_p27* src_p27, Vec_p27* dst_p27);
-void C_MTX44MultVecArraySR_p27(const Mtx44_p27 m_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void PSMTX44MultVec_p27(const Mtx44_p27 m_p27, const Vec_p27* src_p27, Vec_p27* dst_p27);
-void PSMTX44MultVecArray_p27(const Mtx44_p27 m_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void PSMTX44MultVecSR_p27(const Mtx44_p27 m_p27, const Vec_p27* src_p27, Vec_p27* dst_p27);
-void PSMTX44MultVecArraySR_p27(const Mtx44_p27 m_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void PSMTXReorder_p27(const Mtx_p27 src_p27, ROMtx_p27 dest_p27);
-void PSMTXROMultVecArray_p27(const ROMtx_p27 m_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void PSMTXROSkin2VecArray_p27(const ROMtx_p27 m0_p27, const ROMtx_p27 m1_p27, const f32_p27* wtBase_p27, const Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void PSMTXROMultS16VecArray_p27(const Mtx_p27 m_p27, const S16Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void PSMTXMultS16VecArray_p27(const ROMtx_p27* m_p27, const S16Vec_p27* srcBase_p27, Vec_p27* dstBase_p27, u32_p27 count_p27);
-void MTXInitStack_p27(MTXStack_p27* sPtr_p27, u32_p27 numMtx_p27);
-MtxPtr_p27 MTXPush_p27(MTXStack_p27* sPtr_p27, const Mtx_p27 m_p27);
-MtxPtr_p27 MTXPushFwd_p27(MTXStack_p27* sPtr_p27, const Mtx_p27 m_p27);
-MtxPtr_p27 MTXPushInv_p27(MTXStack_p27* sPtr_p27, const Mtx_p27 m_p27);
-MtxPtr_p27 MTXPushInvXpose_p27(MTXStack_p27* sPtr_p27, const Mtx_p27 m_p27);
-MtxPtr_p27 MTXPop_p27(MTXStack_p27* sPtr_p27);
-MtxPtr_p27 MTXGetStackPtr_p27(const MTXStack_p27* sPtr_p27);
-void C_VECAdd_p27(const Vec_p27* a_p27, const Vec_p27* b_p27, Vec_p27* ab_p27);
-void C_VECSubtract_p27(const Vec_p27* a_p27, const Vec_p27* b_p27, Vec_p27* a_b_p27);
-void C_VECScale_p27(const Vec_p27* src_p27, Vec_p27* dst_p27, f32_p27 scale_p27);
-void C_VECNormalize_p27(const Vec_p27* src_p27, Vec_p27* unit_p27);
-f32_p27 C_VECSquareMag_p27(const Vec_p27* v_p27);
-f32_p27 C_VECMag_p27(const Vec_p27* v_p27);
-f32_p27 C_VECDotProduct_p27(const Vec_p27* a_p27, const Vec_p27* b_p27);
-void C_VECCrossProduct_p27(const Vec_p27* a_p27, const Vec_p27* b_p27, Vec_p27* axb_p27);
-f32_p27 C_VECSquareDistance_p27(const Vec_p27* a_p27, const Vec_p27* b_p27);
-f32_p27 C_VECDistance_p27(const Vec_p27* a_p27, const Vec_p27* b_p27);
-void PSVECAdd_p27(const Vec_p27* a_p27, const Vec_p27* b_p27, Vec_p27* ab_p27);
-void PSVECSubtract_p27(const Vec_p27* a_p27, const Vec_p27* b_p27, Vec_p27* a_b_p27);
-void PSVECScale_p27(const Vec_p27* src_p27, Vec_p27* dst_p27, f32_p27 scale_p27);
-void PSVECNormalize_p27(const Vec_p27* src_p27, Vec_p27* dst_p27);
-f32_p27 PSVECSquareMag_p27(const Vec_p27* v_p27);
-f32_p27 PSVECMag_p27(const Vec_p27* v_p27);
-f32_p27 PSVECDotProduct_p27(const Vec_p27* a_p27, const Vec_p27* b_p27);
-void PSVECCrossProduct_p27(const Vec_p27* a_p27, const Vec_p27* b_p27, Vec_p27* axb_p27);
-f32_p27 PSVECSquareDistance_p27(const Vec_p27* a_p27, const Vec_p27* b_p27);
-f32_p27 PSVECDistance_p27(const Vec_p27* a_p27, const Vec_p27* b_p27);
-void C_VECHalfAngle_p27(const Vec_p27* a_p27, const Vec_p27* b_p27, Vec_p27* half_p27);
-void C_VECReflect_p27(const Vec_p27* src_p27, const Vec_p27* normal_p27, Vec_p27* dst_p27);
-void C_QUATAdd_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* r_p27);
-void C_QUATSubtract_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* r_p27);
-void C_QUATMultiply_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* pq_p27);
-void C_QUATScale_p27(const Quaternion_p27* q_p27, Quaternion_p27* r_p27, f32_p27 scale_p27);
-f32_p27 C_QUATDotProduct_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27);
-void C_QUATNormalize_p27(const Quaternion_p27* src_p27, Quaternion_p27* unit_p27);
-void C_QUATInverse_p27(const Quaternion_p27* src_p27, Quaternion_p27* inv_p27);
-void C_QUATDivide_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* r_p27);
-void PSQUATAdd_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* r_p27);
-void PSQUATSubtract_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* r_p27);
-void PSQUATMultiply_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* pq_p27);
-void PSQUATScale_p27(const Quaternion_p27* q_p27, Quaternion_p27* r_p27, f32_p27 scale_p27);
-f32_p27 PSQUATDotProduct_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27);
-void PSQUATNormalize_p27(const Quaternion_p27* src_p27, Quaternion_p27* unit_p27);
-void PSQUATInverse_p27(const Quaternion_p27* src_p27, Quaternion_p27* inv_p27);
-void PSQUATDivide_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* r_p27);
-void C_QUATExp_p27(const Quaternion_p27* q_p27, Quaternion_p27* r_p27);
-void C_QUATLogN_p27(const Quaternion_p27* q_p27, Quaternion_p27* r_p27);
-void C_QUATMakeClosest_p27(const Quaternion_p27* q_p27, const Quaternion_p27* qto_p27, Quaternion_p27* r_p27);
-void C_QUATRotAxisRad_p27(Quaternion_p27* r_p27, const Vec_p27* axis_p27, f32_p27 rad_p27);
-void C_QUATMtx_p27(Quaternion_p27* r_p27, const Mtx_p27 m_p27);
-void C_QUATLerp_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* r_p27, f32_p27 t_p27);
-void C_QUATSlerp_p27(const Quaternion_p27* p_p27, const Quaternion_p27* q_p27, Quaternion_p27* r_p27, f32_p27 t_p27);
-void C_QUATSquad_p27(const Quaternion_p27* p_p27, const Quaternion_p27* a_p27, const Quaternion_p27* b_p27, const Quaternion_p27* q_p27, Quaternion_p27* r_p27, f32_p27 t_p27);
-void C_QUATCompA_p27(const Quaternion_p27* qprev_p27, const Quaternion_p27* q_p27, const Quaternion_p27* qnext_p27, Quaternion_p27* a_p27);
-extern unsigned char GetVBlankFlag_p27(void);
-extern void HSD_StateInvalidate_p27(unsigned int);
-extern double cos_p27(double), sin_p27(double);
-struct FlashOverlay_p27 { unsigned char unused_p27, enabled_p27; unsigned short pad_p27; void *texture_p27; };
-struct FlashVectors_p27 { unsigned char prefix_p27[0x80]; Vec_p27 eye_p27, up_p27, target_p27; };
-extern struct FlashVectors_p27 lbl_8030E598_p27;
-extern signed char lbl_806D0F8C_p27;
-extern float lbl_806D0F88_p27;
+u32 numMtx;
+MtxPtr stackBase;
+MtxPtr stackPtr;
+} MTXStack;
+void C_MTXIdentity(Mtx m);
+void C_MTXCopy(const Mtx src, Mtx dst);
+void C_MTXConcat(const Mtx a, const Mtx b, Mtx ab);
+void C_MTXConcatArray(const Mtx a, const Mtx* srcBase, Mtx* dstBase, u32 count);
+void C_MTXTranspose(const Mtx src, Mtx xPose);
+u32 C_MTXInverse(const Mtx src, Mtx inv);
+u32 C_MTXInvXpose(const Mtx src, Mtx invX);
+void C_MTXRotRad(Mtx m, char axis, f32 rad);
+void C_MTXRotTrig(Mtx m, char axis, f32 sinA, f32 cosA);
+void C_MTXRotAxisRad(Mtx m, const Vec* axis, f32 rad);
+void C_MTXTrans(Mtx m, f32 xT, f32 yT, f32 zT);
+void C_MTXTransApply(const Mtx src, Mtx dst, f32 xT, f32 yT, f32 zT);
+void C_MTXScale(Mtx m, f32 xS, f32 yS, f32 zS);
+void C_MTXScaleApply(const Mtx src, Mtx dst, f32 xS, f32 yS, f32 zS);
+void C_MTXQuat(Mtx m, const Quaternion* q);
+void C_MTXReflect(Mtx m, const Vec* p, const Vec* n);
+void PSMTXIdentity(Mtx m);
+void PSMTXCopy(const Mtx src, Mtx dst);
+void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
+void PSMTXConcatArray(const Mtx a, const Mtx* srcBase, Mtx* dstBase, u32 count);
+void PSMTXTranspose(const Mtx src, Mtx xPose);
+u32 PSMTXInverse(const Mtx src, Mtx inv);
+u32 PSMTXInvXpose(const Mtx src, Mtx invX);
+void PSMTXRotRad(Mtx m, char axis, f32 rad);
+void PSMTXRotTrig(Mtx m, char axis, f32 sinA, f32 cosA);
+void PSMTXRotAxisRad(Mtx m, const Vec* axis, f32 rad);
+void PSMTXTrans(Mtx m, f32 xT, f32 yT, f32 zT);
+void PSMTXTransApply(const Mtx src, Mtx dst, f32 xT, f32 yT, f32 zT);
+void PSMTXScale(Mtx m, f32 xS, f32 yS, f32 zS);
+void PSMTXScaleApply(const Mtx src, Mtx dst, f32 xS, f32 yS, f32 zS);
+void PSMTXQuat(Mtx m, const Quaternion* q);
+void PSMTXReflect(Mtx m, const Vec* p, const Vec* n);
+void C_MTXLookAt(Mtx m, const Point3d* camPos, const Vec* camUp, const Point3d* target);
+void C_MTXLightFrustum(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
+void C_MTXLightPerspective(Mtx m, f32 fovY, f32 aspect, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
+void C_MTXLightOrtho(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
+void C_MTXMultVec(const Mtx m, const Vec* src, Vec* dst);
+void C_MTXMultVecArray(const Mtx m, const Vec* srcBase, Vec* dstBase, u32 count);
+void C_MTXMultVecSR(const Mtx m, const Vec* src, Vec* dst);
+void C_MTXMultVecArraySR(const Mtx m, const Vec* srcBase, Vec* dstBase, u32 count);
+void PSMTXMultVec(const Mtx m, const Vec* src, Vec* dst);
+void PSMTXMultVecArray(const Mtx m, const Vec* srcBase, Vec* dstBase, u32 count);
+void PSMTXMultVecSR(const Mtx m, const Vec* src, Vec* dst);
+void PSMTXMultVecArraySR(const Mtx m, const Vec* srcBase, Vec* dstBase, u32 count);
+void C_MTX44Identity(Mtx44 m);
+void C_MTX44Copy(const Mtx44 src, Mtx44 dst);
+void C_MTX44Concat(const Mtx44 a, const Mtx44 b, Mtx44 ab);
+void C_MTX44Transpose(const Mtx44 src, Mtx44 xPose);
+void C_MTX44Trans(Mtx44 m, f32 xT, f32 yT, f32 zT);
+void C_MTX44TransApply(const Mtx44 src, Mtx44 dst, f32 xT, f32 yT, f32 zT);
+void C_MTX44Scale(Mtx44 m, f32 xS, f32 yS, f32 zS);
+void C_MTX44ScaleApply(const Mtx44 src, Mtx44 dst, f32 xS, f32 yS, f32 zS);
+void C_MTX44RotRad(Mtx44 m, char axis, f32 rad);
+void C_MTX44RotTrig(Mtx44 m, char axis, f32 sinA, f32 cosA);
+void C_MTX44RotAxisRad(Mtx44 m, const Vec* axis, f32 rad);
+void PSMTX44Identity(Mtx44 m);
+void PSMTX44Copy(const Mtx44 src, Mtx44 dst);
+void PSMTX44Concat(const Mtx44 a, const Mtx44 b, Mtx44 ab);
+void PSMTX44Transpose(const Mtx44 src, Mtx44 xPose);
+void PSMTX44Trans(Mtx44 m, f32 xT, f32 yT, f32 zT);
+void PSMTX44TransApply(const Mtx44 src, Mtx44 dst, f32 xT, f32 yT, f32 zT);
+void PSMTX44Scale(Mtx44 m, f32 xS, f32 yS, f32 zS);
+void PSMTX44ScaleApply(const Mtx44 src, Mtx44 dst, f32 xS, f32 yS, f32 zS);
+void PSMTX44RotRad(Mtx44 m, char axis, f32 rad);
+void PSMTX44RotTrig(Mtx44 m, char axis, f32 sinA, f32 cosA);
+void PSMTX44RotAxisRad(Mtx44 m, const Vec* axis, f32 rad);
+void C_MTXFrustum(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
+void C_MTXPerspective(Mtx44 m, f32 fovY, f32 aspect, f32 n, f32 f);
+void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
+u32 C_MTX44Inverse(const Mtx44 src, Mtx44 inv);
+void C_MTX44MultVec(const Mtx44 m, const Vec* src, Vec* dst);
+void C_MTX44MultVecArray(const Mtx44 m, const Vec* srcBase, Vec* dstBase, u32 count);
+void C_MTX44MultVecSR(const Mtx44 m, const Vec* src, Vec* dst);
+void C_MTX44MultVecArraySR(const Mtx44 m, const Vec* srcBase, Vec* dstBase, u32 count);
+void PSMTX44MultVec(const Mtx44 m, const Vec* src, Vec* dst);
+void PSMTX44MultVecArray(const Mtx44 m, const Vec* srcBase, Vec* dstBase, u32 count);
+void PSMTX44MultVecSR(const Mtx44 m, const Vec* src, Vec* dst);
+void PSMTX44MultVecArraySR(const Mtx44 m, const Vec* srcBase, Vec* dstBase, u32 count);
+void PSMTXReorder(const Mtx src, ROMtx dest);
+void PSMTXROMultVecArray(const ROMtx m, const Vec* srcBase, Vec* dstBase, u32 count);
+void PSMTXROSkin2VecArray(const ROMtx m0, const ROMtx m1, const f32* wtBase, const Vec* srcBase, Vec* dstBase, u32 count);
+void PSMTXROMultS16VecArray(const Mtx m, const S16Vec* srcBase, Vec* dstBase, u32 count);
+void PSMTXMultS16VecArray(const ROMtx* m, const S16Vec* srcBase, Vec* dstBase, u32 count);
+void MTXInitStack(MTXStack* sPtr, u32 numMtx);
+MtxPtr MTXPush(MTXStack* sPtr, const Mtx m);
+MtxPtr MTXPushFwd(MTXStack* sPtr, const Mtx m);
+MtxPtr MTXPushInv(MTXStack* sPtr, const Mtx m);
+MtxPtr MTXPushInvXpose(MTXStack* sPtr, const Mtx m);
+MtxPtr MTXPop(MTXStack* sPtr);
+MtxPtr MTXGetStackPtr(const MTXStack* sPtr);
+void C_VECAdd(const Vec* a, const Vec* b, Vec* ab);
+void C_VECSubtract(const Vec* a, const Vec* b, Vec* a_b);
+void C_VECScale(const Vec* src, Vec* dst, f32 scale);
+void C_VECNormalize(const Vec* src, Vec* unit);
+f32 C_VECSquareMag(const Vec* v);
+f32 C_VECMag(const Vec* v);
+f32 C_VECDotProduct(const Vec* a, const Vec* b);
+void C_VECCrossProduct(const Vec* a, const Vec* b, Vec* axb);
+f32 C_VECSquareDistance(const Vec* a, const Vec* b);
+f32 C_VECDistance(const Vec* a, const Vec* b);
+void PSVECAdd(const Vec* a, const Vec* b, Vec* ab);
+void PSVECSubtract(const Vec* a, const Vec* b, Vec* a_b);
+void PSVECScale(const Vec* src, Vec* dst, f32 scale);
+void PSVECNormalize(const Vec* src, Vec* dst);
+f32 PSVECSquareMag(const Vec* v);
+f32 PSVECMag(const Vec* v);
+f32 PSVECDotProduct(const Vec* a, const Vec* b);
+void PSVECCrossProduct(const Vec* a, const Vec* b, Vec* axb);
+f32 PSVECSquareDistance(const Vec* a, const Vec* b);
+f32 PSVECDistance(const Vec* a, const Vec* b);
+void C_VECHalfAngle(const Vec* a, const Vec* b, Vec* half);
+void C_VECReflect(const Vec* src, const Vec* normal, Vec* dst);
+void C_QUATAdd(const Quaternion* p, const Quaternion* q, Quaternion* r);
+void C_QUATSubtract(const Quaternion* p, const Quaternion* q, Quaternion* r);
+void C_QUATMultiply(const Quaternion* p, const Quaternion* q, Quaternion* pq);
+void C_QUATScale(const Quaternion* q, Quaternion* r, f32 scale);
+f32 C_QUATDotProduct(const Quaternion* p, const Quaternion* q);
+void C_QUATNormalize(const Quaternion* src, Quaternion* unit);
+void C_QUATInverse(const Quaternion* src, Quaternion* inv);
+void C_QUATDivide(const Quaternion* p, const Quaternion* q, Quaternion* r);
+void PSQUATAdd(const Quaternion* p, const Quaternion* q, Quaternion* r);
+void PSQUATSubtract(const Quaternion* p, const Quaternion* q, Quaternion* r);
+void PSQUATMultiply(const Quaternion* p, const Quaternion* q, Quaternion* pq);
+void PSQUATScale(const Quaternion* q, Quaternion* r, f32 scale);
+f32 PSQUATDotProduct(const Quaternion* p, const Quaternion* q);
+void PSQUATNormalize(const Quaternion* src, Quaternion* unit);
+void PSQUATInverse(const Quaternion* src, Quaternion* inv);
+void PSQUATDivide(const Quaternion* p, const Quaternion* q, Quaternion* r);
+void C_QUATExp(const Quaternion* q, Quaternion* r);
+void C_QUATLogN(const Quaternion* q, Quaternion* r);
+void C_QUATMakeClosest(const Quaternion* q, const Quaternion* qto, Quaternion* r);
+void C_QUATRotAxisRad(Quaternion* r, const Vec* axis, f32 rad);
+void C_QUATMtx(Quaternion* r, const Mtx m);
+void C_QUATLerp(const Quaternion* p, const Quaternion* q, Quaternion* r, f32 t);
+void C_QUATSlerp(const Quaternion* p, const Quaternion* q, Quaternion* r, f32 t);
+void C_QUATSquad(const Quaternion* p, const Quaternion* a, const Quaternion* b, const Quaternion* q, Quaternion* r, f32 t);
+void C_QUATCompA(const Quaternion* qprev, const Quaternion* q, const Quaternion* qnext, Quaternion* a);
+extern unsigned char GetVBlankFlag(void);
+extern void HSD_StateInvalidate(unsigned int);
+extern double cos(double), sin(double);
+struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
+struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
+extern struct FlashVectors lbl_8030E598_p27;
+extern signed char FlashFadeOverlay_Draw_bss_806D0F8C;
+extern float FlashFadeOverlay_Draw_bss_806D0F88;
 
 #pragma exceptions on
 
-void FlashFadeOverlay_Draw(struct FlashOverlay_p27 *self_p27, float x0_p27, float y0_p27, float x1_p27, float y1_p27, float u_p27, float v_p27)
+void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v)
 {
-struct FlashVectors_p27 *vectors_p27 = &lbl_8030E598_p27;
-Mtx44_p27 projection_p27;
-Mtx_p27 view_p27;
-GXTexObj_p27 texture_p27;
-Vec_p27 eye_p27, up_p27, target_p27;
-float u0_p27, v0_p27, u1_p27, v1_p27, pu_p27, pv_p27;
-if (GetVBlankFlag_p27() && self_p27->enabled_p27) {
-GXSetZMode_p27(0, (GXCompare_p27)0, 0);
-GXSetZCompLoc_p27(0);
-GXSetCullMode_p27((GXCullMode_p27)2);
-C_MTXOrtho_p27(projection_p27, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
-GXSetProjection_p27(projection_p27, (GXProjectionType_p27)1);
-GXSetViewport_p27(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
-GXSetScissor_p27(0, 0, 640, 480);
-eye_p27 = vectors_p27->eye_p27;
-if (!lbl_806D0F8C_p27) {
-lbl_806D0F88_p27 = 90.0f;
-lbl_806D0F8C_p27 = 1;
+struct FlashVectors *vectors = &lbl_8030E598_p27;
+Mtx44 projection;
+Mtx view;
+GXTexObj texture;
+Vec eye, up, target;
+float u0, v0, u1, v1, pu, pv;
+if (GetVBlankFlag() && self->enabled) {
+GXSetZMode(0, (GXCompare)0, 0);
+GXSetZCompLoc(0);
+GXSetCullMode((GXCullMode)2);
+C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
+GXSetProjection(projection, (GXProjectionType)1);
+GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
+GXSetScissor(0, 0, 640, 480);
+eye = vectors->eye;
+if (!FlashFadeOverlay_Draw_bss_806D0F8C) {
+FlashFadeOverlay_Draw_bss_806D0F88 = 90.0f;
+FlashFadeOverlay_Draw_bss_806D0F8C = 1;
 }
-up_p27 = vectors_p27->up_p27;
-up_p27.x_p27 = (float)cos_p27((float)(0.017453292519943295 * lbl_806D0F88_p27));
-up_p27.y_p27 = -(float)sin_p27((float)(0.017453292519943295 * lbl_806D0F88_p27));
-target_p27 = vectors_p27->target_p27;
-C_MTXLookAt_p27(view_p27, &eye_p27, &up_p27, &target_p27);
-GXLoadPosMtxImm_p27(view_p27, 0);
-GXInitTexObj_p27(&texture_p27, self_p27->texture_p27, 320, 240, (GXTexFmt_p27)6, (GXTexWrapMode_p27)0, (GXTexWrapMode_p27)0, 0);
-GXLoadTexObj_p27(&texture_p27, (GXTexMapID_p27)0);
-GXSetNumTexGens_p27(1);
-GXSetTexCoordGen2_p27((GXTexCoordID_p27)0, (GXTexGenType_p27)0, (GXTexGenSrc_p27)4, 60, 0, 125);
-GXSetNumTevStages_p27(1);
-GXSetTevOrder_p27((GXTevStageID_p27)0, (GXTexCoordID_p27)0, (GXTexMapID_p27)0, (GXChannelID_p27)4);
-GXSetTevOp_p27((GXTevStageID_p27)0, (GXTevMode_p27)0);
-GXSetBlendMode_p27((GXBlendMode_p27)1, (GXBlendFactor_p27)4, (GXBlendFactor_p27)5, (GXLogicOp_p27)15);
-GXSetChanCtrl_p27((GXChannelID_p27)4, 0, (GXColorSrc_p27)1, (GXColorSrc_p27)1, 0, (GXDiffuseFn_p27)0, (GXAttnFn_p27)2);
-GXSetNumChans_p27(1);
-GXClearVtxDesc_p27();
-GXSetVtxAttrFmt_p27((GXVtxFmt_p27)0, (GXAttr_p27)9, (GXCompCnt_p27)0, (GXCompType_p27)4, 0);
-GXSetVtxDesc_p27((GXAttr_p27)9, (GXAttrType_p27)1);
-GXSetVtxAttrFmt_p27((GXVtxFmt_p27)0, (GXAttr_p27)11, (GXCompCnt_p27)1, (GXCompType_p27)5, 0);
-GXSetVtxDesc_p27((GXAttr_p27)11, (GXAttrType_p27)1);
-GXSetVtxAttrFmt_p27((GXVtxFmt_p27)0, (GXAttr_p27)13, (GXCompCnt_p27)1, (GXCompType_p27)4, 0);
-GXSetVtxDesc_p27((GXAttr_p27)13, (GXAttrType_p27)1);
-x0_p27 -= 320.0f;
-y0_p27 -= 240.0f;
-x1_p27 -= 320.0f;
-y1_p27 -= 240.0f;
-u0_p27 = 0.003125f * (16.0f - u_p27);
-v0_p27 = (1.0f / 240.0f) * (12.0f - v_p27);
-pu_p27 = 0.003125f * (16.0f + u_p27);
-pv_p27 = (1.0f / 240.0f) * (12.0f + v_p27);
-u1_p27 = 1.0f - pu_p27;
-v1_p27 = 1.0f - pv_p27;
-GXBegin_p27((GXPrimitive_p27)0x80, (GXVtxFmt_p27)0, 4);
-GXPosition2f32_p27(x0_p27, y0_p27); GXColor1u32_p27(0xFFFFFFFF); GXTexCoord2f32_p27(u0_p27, v0_p27);
-GXPosition2f32_p27(x1_p27, y0_p27); GXColor1u32_p27(0xFFFFFFFF); GXTexCoord2f32_p27(u1_p27, v0_p27);
-GXPosition2f32_p27(x1_p27, y1_p27); GXColor1u32_p27(0xFFFFFFFF); GXTexCoord2f32_p27(u1_p27, v1_p27);
-GXPosition2f32_p27(x0_p27, y1_p27); GXColor1u32_p27(0xFFFFFFFF); GXTexCoord2f32_p27(u0_p27, v1_p27);
-GXSetChanCtrl_p27((GXChannelID_p27)4, 1, (GXColorSrc_p27)1, (GXColorSrc_p27)1, 1, (GXDiffuseFn_p27)2, (GXAttnFn_p27)2);
-HSD_StateInvalidate_p27(0x7F);
+up = vectors->up;
+up.x = (float)cos((float)(0.017453292519943295 * FlashFadeOverlay_Draw_bss_806D0F88));
+up.y = -(float)sin((float)(0.017453292519943295 * FlashFadeOverlay_Draw_bss_806D0F88));
+target = vectors->target;
+C_MTXLookAt(view, &eye, &up, &target);
+GXLoadPosMtxImm(view, 0);
+GXInitTexObj(&texture, self->texture, 320, 240, (GXTexFmt)6, (GXTexWrapMode)0, (GXTexWrapMode)0, 0);
+GXLoadTexObj(&texture, (GXTexMapID)0);
+GXSetNumTexGens(1);
+GXSetTexCoordGen2((GXTexCoordID)0, (GXTexGenType)0, (GXTexGenSrc)4, 60, 0, 125);
+GXSetNumTevStages(1);
+GXSetTevOrder((GXTevStageID)0, (GXTexCoordID)0, (GXTexMapID)0, (GXChannelID)4);
+GXSetTevOp((GXTevStageID)0, (GXTevMode)0);
+GXSetBlendMode((GXBlendMode)1, (GXBlendFactor)4, (GXBlendFactor)5, (GXLogicOp)15);
+GXSetChanCtrl((GXChannelID)4, 0, (GXColorSrc)1, (GXColorSrc)1, 0, (GXDiffuseFn)0, (GXAttnFn)2);
+GXSetNumChans(1);
+GXClearVtxDesc();
+GXSetVtxAttrFmt((GXVtxFmt)0, (GXAttr)9, (GXCompCnt)0, (GXCompType)4, 0);
+GXSetVtxDesc((GXAttr)9, (GXAttrType)1);
+GXSetVtxAttrFmt((GXVtxFmt)0, (GXAttr)11, (GXCompCnt)1, (GXCompType)5, 0);
+GXSetVtxDesc((GXAttr)11, (GXAttrType)1);
+GXSetVtxAttrFmt((GXVtxFmt)0, (GXAttr)13, (GXCompCnt)1, (GXCompType)4, 0);
+GXSetVtxDesc((GXAttr)13, (GXAttrType)1);
+x0 -= 320.0f;
+y0 -= 240.0f;
+x1 -= 320.0f;
+y1 -= 240.0f;
+u0 = 0.003125f * (16.0f - u);
+v0 = (1.0f / 240.0f) * (12.0f - v);
+pu = 0.003125f * (16.0f + u);
+pv = (1.0f / 240.0f) * (12.0f + v);
+u1 = 1.0f - pu;
+v1 = 1.0f - pv;
+GXBegin((GXPrimitive)0x80, (GXVtxFmt)0, 4);
+GXPosition2f32(x0, y0); GXColor1u32(0xFFFFFFFF); GXTexCoord2f32(u0, v0);
+GXPosition2f32(x1, y0); GXColor1u32(0xFFFFFFFF); GXTexCoord2f32(u1, v0);
+GXPosition2f32(x1, y1); GXColor1u32(0xFFFFFFFF); GXTexCoord2f32(u1, v1);
+GXPosition2f32(x0, y1); GXColor1u32(0xFFFFFFFF); GXTexCoord2f32(u0, v1);
+GXSetChanCtrl((GXChannelID)4, 1, (GXColorSrc)1, (GXColorSrc)1, 1, (GXDiffuseFn)2, (GXAttnFn)2);
+HSD_StateInvalidate(0x7F);
 }
 }
 
