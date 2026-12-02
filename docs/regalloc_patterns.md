@@ -4234,3 +4234,21 @@ kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round]
 **Sign to look for:** a table read through `(char *)table + a * K1 + b * K2` with K1 a multiple of K2; helper inlines that only exist to order the terms of an address sum. Divide the strides, declare the dimensions, then try named and unnamed index terms.
 
 Sweep hygiene: a sweep script must fail on a compile error. Two "100%" results in this session were a stale report after `int course = ...;` in the middle of a C block did not compile.
+
+## 135. A member offset folded into the index (`addi rI, rI, off; lfsx f1, rBase, rI`): the global array is read through a cast (AI_CalcLapSpeedBonus FindBonus, one duplicate inline removed)
+
+The common-table copy of the rule search read its result with `addi r8, r8, 0x10; lfsx f1, r11, r8`, where every other copy (same inline, table passed as a pointer value) has `add r8, r11, r8; lfs f1, 0x10(r8)`. It had been written as a second inline that named the table and read the float through `((const float *)table)[i * 5 + 4]`.
+
+What decides it is a cast node on the array's address, of any type, even its own:
+
+| read | result |
+|---|---|
+| `table[i].bonus`, `(table + i)->bonus`, `(&table[0])[i].bonus`, `p->bonus` | displacement form (99.57% or worse) |
+| `((const AILapRule *)table)[i].bonus` | index form, 100% |
+| `((const AILapRule *)(const void *)table)[i].bonus`, a `[5]`-float row view, a view with `float bonus[1]` | index form, 100% |
+
+So the natural call is the ONE inline with the table converted in the argument: `FindBonus(cc, (const AILapRule *)kAILapBonusRules_NonRaceCommon, ...)`. Plain `FindBonus(cc, kAILapBonusRules_NonRaceCommon, ...)` (array decay) gives the displacement form. The cast is still marked: the original table probably has a declared type that the call has to convert.
+
+**Sign to look for:** one expansion of an inline differs from its siblings only in `addi idx, off; l*x base, idx` against `add; l* off(r)`; a scalar-array view of a struct table. Try the sibling inline with a cast argument.
+
+**Not the same thing:** the "scaled index first" element addresses (`mulli rI; add rP, rB, rI` with the table address in a register of its own: bitread fn_8018B31C, Scene_8015B70C fn_8015B790, amnet TracePacket, RankLog get_title_name_global). The same-type cast changes nothing there, nor do eleven table-walk spellings of fn_8018B31C (pointer, index loop, row local, base local, base inline, row inline). In all of them the landed form keeps the scaled index in a variable with two definitions, so the add reads two ready registers; a natural source that gives the index two definitions has not been found.
