@@ -878,6 +878,14 @@ Tried without result this round:
     right before this unit's vtables), so the first step is folding that
     split back into this unit (check that every object in it belongs here;
     it also references lbl_80313648.. rodata of the next unit).
+    Those CardStep tables are {0, -1, fn} pointer-to-member constants
+    (groups of 12 are four of them), i.e. the compiler's anonymous PMF
+    constants for `step = &clCameraChecker::Entry`-style assignments, and
+    g_cardTaskFactories (803FE7E8) is the unit's factory table. So the
+    restoration is: the state functions become members of their checker
+    class (mangled names, renames to the current labels), the transitions
+    plain PMF assignments, the factory table defined in the unit; the
+    autodata split then disappears.
   - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
     clCSPartsGetTitle::Finish (inline, generated first through the vtable)
     and the CoinPopupDetail functions (fn_8016039C..fn_80161914, its
