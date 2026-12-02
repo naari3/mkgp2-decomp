@@ -1,6 +1,12 @@
 /* Update two orbiting children and maintain their positional sound. */
 #include "game/DrawEffectAccess.h"
 #include "game/types/DrawEffect.h"
+#ifdef __MWERKS__
+#include "libc/stddef.h"
+#else
+#include <stddef.h>
+#endif
+
 
 extern double sin(double);
 extern int SoundMgr_CountActiveSEInstances(int sound);
@@ -10,9 +16,11 @@ extern int SoundMgr_CountActiveSEInstances(int sound);
 extern void SoundMgr_PlaySE_Positional(int sound, const Vec *position, int channel);
 extern void SoundMgr_PlaySE_WithChannel(int sound, const Vec *position, int channel);
 
-#define CHILD (*(DrawEffect **)(cursor + 0x10))
-#define ANGLE (*(float *)(state + 0x84))
-#define CHANNEL (*(signed char *)(state + 0xC4))
+/* The loop advances one pointer slot from the start of the effect work. */
+#define SPIN_WORK_OFFSET(member) (offsetof(DrawEffect, member) - offsetof(DrawEffect, target))
+#define CHILD (*(DrawEffect **)(cursor + SPIN_WORK_OFFSET(children)))
+#define ANGLE (*(float *)(state + SPIN_WORK_OFFSET(param)))
+#define CHANNEL (*(signed char *)(state + SPIN_WORK_OFFSET(flags)))
 
 #pragma use_lmw_stmw on
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self,
@@ -21,13 +29,13 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self,
 {
     if (self != 0) {
         unsigned char *cursor;
-        unsigned char *state = (unsigned char *)self + 0xCC;
+        unsigned char *state = (unsigned char *)self + offsetof(DrawEffect, target);
         int i;
         float childScale;
         Vec3_Copy(&self->pos, position);
         ANGLE = BuildOrientationFromYaw(0.26179933547973633f + ANGLE);
         childScale = 0.2f * scale;
-        for (i = 0, cursor = state; i < 2; i++, cursor += 4) {
+        for (i = 0, cursor = state; i < 2; i++, cursor += sizeof(self->children[0])) {
             if (CHILD != 0) {
                 Vec3_Copy(&CHILD->pos, position);
                 CHILD->pos.x += Rand_RangeFloat(-0.5f, 0.5f);
