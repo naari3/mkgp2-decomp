@@ -88,15 +88,11 @@ extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVecto
     out[8] = forward.z;
 
     const QuadVector &right = bd - ac;
-    normalize(const_cast<QuadVector &>(right));
-    /* fakematch: MWCC loads this vector separately for the output and cross product.
-     * natural: assign out[0..2] directly from right. */
-    const volatile QuadVector &outputRight = right;
-    out[0] = outputRight.x;
-    out[1] = outputRight.y;
-    out[2] = outputRight.z;
-
-    forward = QuadVector(right, forward, QuadVector::Cross);
+    QuadVector &side = normalize(const_cast<QuadVector &>(right));
+    out[0] = side.x;
+    out[1] = side.y;
+    out[2] = side.z;
+    forward = QuadVector(side, forward, QuadVector::Cross);
     normalize(forward);
     *height = (b->y + a->y + d->y + c->y) / 4.0f;
 }
