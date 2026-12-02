@@ -13,7 +13,7 @@ extern void Backup_PublishShadowCopy_Inline();
 
 extern int g_cardPrintErrorCode;
 extern int g_cardUnpackStatus;
-extern unsigned char lbl_806D1224;
+extern unsigned char g_cardInReader;
 extern unsigned char g_cardReceiptTestFlag;
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
@@ -71,7 +71,7 @@ unsigned char Sci2Card_WaitResetComplete(void)
     }
     if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
         g_cardUnpackStatus = 0;
-        lbl_806D1224 = 1;
+        g_cardInReader = 1;
         g_cardCmdBusy = 0;
         g_cardPrintErrorCode = 1;
         g_cardReceiptRetry = 0;

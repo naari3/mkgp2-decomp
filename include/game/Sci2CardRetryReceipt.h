@@ -11,7 +11,7 @@ extern void Sci2Card_SendCmdRegister(void *, char *, unsigned char, unsigned cha
 extern const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317948[];
 extern const char *g_receiptDigitGlyphs[];
 extern const char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2];
-extern unsigned char lbl_806D1225;
+extern unsigned char g_cardSaveMode;
 extern char g_receiptNumberText[7];
 extern const char lbl_806D35BC[2], lbl_806D35C0[4], lbl_806D35C4[3];
 extern const char lbl_806D35C8[7], lbl_806D35D0[4], lbl_806D35D4[3];

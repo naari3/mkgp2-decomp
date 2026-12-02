@@ -4,10 +4,10 @@ extern unsigned char Sci2Card_SendCmdCleaning(void *card);
 extern void Sci2Card_ResetRetryCount(void *card);
 extern void Backup_PublishShadowCopy_Inline(void);
 extern int g_cardCmdSubStep;
-extern unsigned char lbl_806D1224;
-extern unsigned char lbl_806D1225;
+extern unsigned char g_cardInReader;
+extern unsigned char g_cardSaveMode;
 extern unsigned char g_cardReceiptTestFlag;
-extern unsigned char lbl_806D1248;
+extern unsigned char g_cardSaveCleaning;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 
@@ -43,7 +43,7 @@ int CardSave_Tick_PollCleaningResult(void)
     }
     Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
     if (!Sci2Card_IsStatusOkNonTerm(card)) {
-        if (lbl_806D1248 == 0) {
+        if (g_cardSaveCleaning == 0) {
             Sci2Card_SetFailCode();
             if (g_cardPrintErrorCode == 2) {
                 Cleaning_MarkFailed();
@@ -64,14 +64,14 @@ int CardSave_Tick_PollCleaningResult(void)
         g_cardCmdBusy = 0;
         g_cardPrintErrorCode = 1;
         g_cardReceiptRetry = 0;
-        if (lbl_806D1248 == 1) {
+        if (g_cardSaveCleaning == 1) {
             return 1;
         }
-        lbl_806D1224 = 1;
-        g_cardUnpackStatus = lbl_806D1225 == 1 ? 4 : 1;
-        lbl_806D1225 = 0;
+        g_cardInReader = 1;
+        g_cardUnpackStatus = g_cardSaveMode == 1 ? 4 : 1;
+        g_cardSaveMode = 0;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
-        lbl_806D1248 = 1;
+        g_cardSaveCleaning = 1;
         g_cardPrintErrorCode = 0;
         if (ServiceLatch_CheckTriggered()) {
             g_registerReceiptPending = 1;

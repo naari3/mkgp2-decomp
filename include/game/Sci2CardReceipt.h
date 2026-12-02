@@ -36,7 +36,7 @@ extern unsigned char g_abortReceiptPending;
 extern unsigned char g_registerReceiptPending;
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
-extern int lbl_806D123C;
+extern int g_receiptHighlightLine;
 extern PlayerData g_playerData;
 
 /* Map the card's failure status to an error code (0 = not determined). */
@@ -135,7 +135,7 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     g_cardReceiptLine = 0;
-    lbl_806D123C = 0;
+    g_receiptHighlightLine = 0;
     Sci2Card_Singleton_Get();
     if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
         if (header == 1) {

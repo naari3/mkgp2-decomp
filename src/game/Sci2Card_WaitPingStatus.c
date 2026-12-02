@@ -14,7 +14,7 @@ extern unsigned char Sci2Card_IsStatus1OneTwoThree(void *card);
 
 extern int g_cardPrintErrorCode;
 extern int g_cardUnpackStatus;
-extern unsigned char lbl_806D1224;
+extern unsigned char g_cardInReader;
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
 
@@ -71,9 +71,9 @@ unsigned char Sci2Card_WaitPingStatus(void)
         g_cardPrintErrorCode = 1;
         g_cardUnpackStatus = 0;
         if (Sci2Card_IsStatus1Zero(card) == 1) {
-            lbl_806D1224 = 0;
+            g_cardInReader = 0;
         } else if (Sci2Card_IsStatus1OneTwoThree(card) == 1) {
-            lbl_806D1224 = 1;
+            g_cardInReader = 1;
         }
         g_cardCmdBusy = 0;
         g_cardPrintErrorCode = 1;

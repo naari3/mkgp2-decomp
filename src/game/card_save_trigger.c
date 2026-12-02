@@ -15,7 +15,7 @@ extern PlayerData g_playerData;
 extern BackupData g_backupData;
 
 
-extern unsigned char g_cardCmdBusy, g_cardCmdResult, lbl_806D1225, lbl_806D1248;
+extern unsigned char g_cardCmdBusy, g_cardCmdResult, g_cardSaveMode, g_cardSaveCleaning;
 extern unsigned char g_abortReceiptPending, g_cardEjected, lbl_806CF0D4;
 extern unsigned int g_cardSaveStartTick;
 extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
@@ -53,8 +53,8 @@ unsigned char card_save_trigger(unsigned char mode)
         return 1;
     }
     card = Sci2Card_Singleton_Get();
-    lbl_806D1225 = mode;
-    lbl_806D1248 = 0;
+    g_cardSaveMode = mode;
+    g_cardSaveCleaning = 0;
     if (mode == 1) {
         CaptureSnapshot();
         g_playerData.update = 1;

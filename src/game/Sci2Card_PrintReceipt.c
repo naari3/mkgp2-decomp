@@ -51,7 +51,7 @@ unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, un
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     g_cardReceiptLine = 0;
-    lbl_806D123C = 0;
+    g_receiptHighlightLine = 0;
     Sci2Card_Singleton_Get();
     if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
         if (header == 1) {

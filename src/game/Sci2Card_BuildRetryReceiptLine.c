@@ -152,15 +152,15 @@ extern int g_registerReceiptStep;
 extern int g_abortReceiptStep;
 extern int g_cardCmdRetriesLeft;
 extern int g_receiptErrorSource;
-extern int lbl_806CF0EC;
+extern int g_cardReceiptMode;
 extern int g_cardUnpackStatus;
-extern int lbl_806D1218;
-extern unsigned char lbl_806D121C;
+extern int g_cardReceiptLine;
+extern unsigned char g_cardCmdResult;
 extern unsigned char g_abortReceiptPending;
 extern unsigned char g_registerReceiptPending;
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
-extern int lbl_806D123C;
+extern int g_receiptHighlightLine;
 extern PlayerData g_playerData;
 static inline void Sci2Card_SetFailCode(void)
 {
@@ -202,11 +202,11 @@ g_cardPrintErrorCode = 1;
 static inline unsigned char Receipt_IsDone(int line)
 {
 unsigned char done = 0;
-if (line >= 9 && lbl_806CF0EC == 1) {
+if (line >= 9 && g_cardReceiptMode == 1) {
 done = 1;
 } else if (line >= 10) {
 done = 1;
-} else if (line >= 2 && lbl_806CF0EC == 0) {
+} else if (line >= 2 && g_cardReceiptMode == 0) {
 done = 1;
 }
 return done;
@@ -219,11 +219,11 @@ next = Sci2Card_BuildScoreReceiptLine(line);
 } else {
 next = Sci2Card_BuildRetryReceiptLine(line);
 }
-lbl_806D1218 = next;
+g_cardReceiptLine = next;
 }
 static inline unsigned char Receipt_Advance(void)
 {
-int line = lbl_806D1218;
+int line = g_cardReceiptLine;
 if (Receipt_IsDone(line) == 1) {
 g_cardCmdBusy = 0;
 g_cardPrintErrorCode = 1;
@@ -238,27 +238,27 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
 g_cardReceiptRetry = retry;
 if (!ServiceLatch_CheckTriggered()) {
 g_cardCmdBusy = 1;
-lbl_806D121C = 0;
+g_cardCmdResult = 0;
 g_cardCmdRetriesLeft = 5;
 g_cardPrintErrorCode = 1;
 return 1;
 }
-lbl_806CF0EC = mode;
+g_cardReceiptMode = mode;
 g_cardPrintErrorCode = 0;
 g_cardCmdBusy = 1;
-lbl_806D121C = 0;
+g_cardCmdResult = 0;
 g_cardCmdRetriesLeft = 5;
-lbl_806D1218 = 0;
-lbl_806D123C = 0;
+g_cardReceiptLine = 0;
+g_receiptHighlightLine = 0;
 Sci2Card_Singleton_Get();
-if (lbl_806CF0EC == 0 || lbl_806CF0EC == 3) {
+if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
 if (header == 1) {
 Receipt_BuildLine(-3);
 } else {
 Receipt_BuildLine(0);
 }
 } else {
-lbl_806D1218 = lbl_806CF0EC == 2 ? 9 : 2;
+g_cardReceiptLine = g_cardReceiptMode == 2 ? 9 : 2;
 if (Receipt_Advance() == 1) {
 return 1;
 }
@@ -306,7 +306,7 @@ extern void Sci2Card_SendCmdRegister(void *, char *, unsigned char, unsigned cha
 
 extern const char *g_receiptDigitGlyphs[];
 extern const char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2];
-extern unsigned char lbl_806D1225;
+extern unsigned char g_cardSaveMode;
 extern char g_receiptNumberText[7];
 extern const char lbl_806D35BC[2], lbl_806D35C0[4], lbl_806D35C4[3];
 extern const char lbl_806D35C8[7], lbl_806D35D0[4], lbl_806D35D4[3];
@@ -340,7 +340,7 @@ unsigned char finish = 0;
 unsigned char update = 0;
 void *card = Sci2Card_Singleton_Get();
 if (line < 0) {
-if (lbl_806D1225 == 0) Sci2Card_SendCmdLedSet(card, 12, 1);
+if (g_cardSaveMode == 0) Sci2Card_SendCmdLedSet(card, 12, 1);
 return line + 1;
 }
 memset(output, 0, 0x1400);
@@ -348,7 +348,7 @@ switch (line) {
 case 0:
 memset(scratch, 0, 0x200) ;
 sprintf(output, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , (const char *)lbl_803180FC);
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, lbl_806D35BC) ;
 ++line;
 break;
@@ -358,7 +358,7 @@ memset(scratch, 0, 0x200) ;
 if (isJapanese() == 0) text = Sci2Card_GetReceiptStringEntry_p0(22);
 else text = Sci2Card_GetReceiptStringEntry_p0(23);
 sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , text, lbl_806D35C0);
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35C4);
 ++line;
@@ -366,7 +366,7 @@ break;
 }
 case 2:
 memset(scratch, 0, 0x200) ;
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 { const char *text = Sci2Card_BuildRetryReceiptLine_data_806CF0F0[isJapanese()];
 sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , text); }
 strcat(output, scratch) ;
@@ -374,7 +374,7 @@ strcat(output, lbl_806D35BC) ;
 ++line;
 case 3:
 memset(scratch, 0, 0x200) ;
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , 99999);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
@@ -388,7 +388,7 @@ label = Retry_WinLabel();
 digits = Retry_WinDigits();
 suffix = isJapanese() == 0 ? lbl_806D35D8 : lbl_806D35DC;
 sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , label, digits, suffix);
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
@@ -396,14 +396,14 @@ break;
 }
 case 5:
 memset(scratch, 0, 0x200) ;
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , (const char *)lbl_80318114);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
 case 6:
 memset(scratch, 0, 0x200) ;
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , (const char *)lbl_80318120);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35C4);
@@ -417,7 +417,7 @@ b = Retry_Text(0);
 c = Retry_Text(7);
 d = Retry_Text(1);
 sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , Sci2Card_GetReceiptStringEntry_p0(18), a, b, c, d);
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
@@ -431,7 +431,7 @@ b = Retry_Text(3);
 c = Retry_Text(4);
 d = Retry_Text(5);
 sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , Sci2Card_GetReceiptStringEntry_p0(19), a, b, c, d);
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
@@ -440,7 +440,7 @@ break;
 case 9: {
 finish = 1;
 memset(scratch, 0, 0x200) ;
-if (lbl_806D123C == line) update = 1 ;
+if (g_receiptHighlightLine == line) update = 1 ;
 { int i; for (i = 0; i < 25; i++) scratch[i] = 'A'; scratch[i] = 0; }
 strcat(output, scratch) ;
 ++line;
@@ -518,7 +518,7 @@ unsigned char final = 0;
 unsigned char highlight = 0;
 void *card = Sci2Card_Singleton_Get();
 if (line < 0) {
-if (lbl_806D1225 == 0) Sci2Card_SendCmdLedSet_p1(card, 12, 1);
+if (g_cardSaveMode == 0) Sci2Card_SendCmdLedSet_p1(card, 12, 1);
 return line + 1;
 }
 memset(output, 0, sizeof(output));
@@ -526,7 +526,7 @@ switch (line) {
 case 0:
 memset(row, 0, sizeof(row));
 sprintf(output, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, &g_playerData);
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, lbl_806D35BC);
 line++;
 break;
@@ -539,14 +539,14 @@ if (isJapanese() == 0) text = Sci2Card_GetReceiptStringEntry(22);
 else text = Sci2Card_GetReceiptStringEntry(23);
 sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, text, scratch);
 }
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
 strcat(output, lbl_806D35C4);
 line++;
 break;
 case 2:
 memset(row, 0, sizeof(row));
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 {
 const char *title;
 if (g_playerData.update == 0) title = lbl_806D35E4;
@@ -558,7 +558,7 @@ strcat(output, lbl_806D35BC);
 line++;
 case 3:
 memset(row, 0, sizeof(row));
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, GetCoinMilage(&g_playerData));
 strcat(output, row);
 strcat(output, lbl_806D35BC);
@@ -573,7 +573,7 @@ label = isJapanese() == 0 ? (*(const char (*)[])&Sci2Card_BuildScoreReceiptLine_
 digits = Receipt_WinDigits();
 suffix = isJapanese() == 0 ? lbl_806D35D8 : lbl_806D35DC;
 sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, label, digits, suffix);
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
 strcat(output, lbl_806D35BC);
 } else strcat(output, lbl_806D35BC);
@@ -581,7 +581,7 @@ line++;
 break;
 case 5:
 memset(row, 0, sizeof(row));
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 {
 void *title = Receipt_TitleTracker();
 const char *text;
@@ -594,7 +594,7 @@ strcat(output, lbl_806D35BC);
 line++;
 case 6:
 memset(row, 0, sizeof(row));
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, Sci2Card_BuildItemGetReceiptLine());
 strcat(output, row);
 strcat(output, lbl_806D35C4);
@@ -620,7 +620,7 @@ c = Receipt_RankText(ranks[7], mode, 7);
 d = Receipt_RankText(ranks[1], mode, 1);
 sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, Sci2Card_GetReceiptStringEntry(key7 * 2 + 16), a, b, c, d);
 }
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
 strcat(output, lbl_806D35BC);
 line++;
@@ -645,18 +645,18 @@ c = Receipt_RankText(ranks[4], mode, 4);
 d = Receipt_RankText(ranks[5], mode, 5);
 sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, Sci2Card_GetReceiptStringEntry(key8 * 2 + 17), a, b, c, d);
 }
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
 strcat(output, lbl_806D35BC);
 line++;
 break;
 case 9:
 final = 1;
-if (lbl_806D1225 == 0) {
+if (g_cardSaveMode == 0) {
 PlayerData *player;
 char *record;
 memset(row, 0, sizeof(row));
-if (lbl_806D123C == line) highlight = 1;
+if (g_receiptHighlightLine == line) highlight = 1;
 player = &g_playerData;
 fn_8018CC64();
 record = fn_8018B2E4();
@@ -901,7 +901,7 @@ static inline unsigned char CardSM_ReceiptStart(int mode, bool header, unsigned 
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     g_cardReceiptLine = 0;
-    lbl_806D123C = 0;
+    g_receiptHighlightLine = 0;
     Sci2Card_Singleton_Get();
     if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
         if (header == 1) {
@@ -1057,7 +1057,7 @@ unsigned char card_rw_state_machine_short(void)
         {
             BackupData *backup = &g_backupData;
             CardSM_CountReceipt(backup);
-            if (lbl_806D1225 == 1) {
+            if (g_cardSaveMode == 1) {
                 CardSM_SaveWrittenPlayer(backup, &g_playerData);
             }
         }
@@ -1112,7 +1112,7 @@ unsigned char card_rw_state_machine(void)
         {
             BackupData *backup = &g_backupData;
             CardSM_CountReceipt(backup);
-            if (lbl_806D1225 == 1) {
+            if (g_cardSaveMode == 1) {
                 CardSM_SaveWrittenPlayer(backup, &g_playerData);
             }
         }
@@ -1269,7 +1269,7 @@ extern unsigned int lbl_805D275C[];
 #pragma use_lmw_stmw on
 #pragma inline_max_size(10000)
 extern "C" {
-extern unsigned char lbl_806D1224;
+extern unsigned char g_cardInReader;
 extern PlayerData SetCourseParams_bss_805D275C;
 extern void Sci2Card_GetResponsePayload(void *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
@@ -1375,7 +1375,7 @@ unsigned char card_read_state_machine(void)
             return 1;
         }
         if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
-            lbl_806D1224 = 1;
+            g_cardInReader = 1;
             memset(g_cardTrackBuf, 0, 0x45);
             Sci2Card_GetResponsePayload(card, g_cardTrackBuf);
             if (PlayerData_LoadFromCard(&g_playerData_p23, g_cardTrackBuf, 1) == 1) {
@@ -1465,7 +1465,7 @@ extern unsigned char Sci2Card_GetResponseStatus_p9(void *card,
 unsigned char *status1,
 unsigned char *status2,
 unsigned char *status3);
-extern unsigned char Sci2Card_BuildRetryReceiptLine_bss_806D1237;
+extern unsigned char g_cleaningForceReset;
 static inline unsigned char CardPing_Begin(void)
 {
 g_cardPrintErrorCode = 0;
@@ -1476,7 +1476,7 @@ if (!ServiceLatch_CheckTriggered()) {
 g_cardPrintErrorCode = 1;
 return 1;
 }
-if (lbl_806D1224 == 1) {
+if (g_cardInReader == 1) {
 return 1;
 }
 g_cardCmdStep = 0;
@@ -1492,9 +1492,9 @@ unsigned char completedStatus1;
 unsigned char activeStatus3;
 unsigned char activeStatus2;
 unsigned char activeStatus1;
-if (!ServiceLatch_CheckTriggered() || lbl_806D1224 == 1) {
+if (!ServiceLatch_CheckTriggered() || g_cardInReader == 1) {
 g_cardPrintErrorCode = 1;
-lbl_806D1224 = 0;
+g_cardInReader = 0;
 return 1;
 }
 if (g_cardPrintErrorCode != 0) {
@@ -1539,11 +1539,11 @@ g_cardPrintErrorCode = 1;
 }
 }
 if (g_cardPrintErrorCode == 100) {
-Sci2Card_BuildRetryReceiptLine_bss_806D1237 = 0;
+g_cleaningForceReset = 0;
 }
 return 1;
 }
-Sci2Card_BuildRetryReceiptLine_bss_806D1237 = 0;
+g_cleaningForceReset = 0;
 g_cardCmdBusy = 0;
 g_cardPrintErrorCode = 1;
 g_cardReceiptRetry = 0;
@@ -1595,7 +1595,7 @@ if (!ServiceLatch_CheckTriggered()) {
 g_cardPrintErrorCode = 1;
 return 1;
 }
-if (lbl_806D1224 == 1) {
+if (g_cardInReader == 1) {
 return 1;
 }
 g_cardCmdStep = 0;
@@ -1609,8 +1609,8 @@ return 1;
 #pragma exceptions off
 #pragma use_lmw_stmw off
 void card_ping_clear_pending_flag(void) {
-if (lbl_806D1224 == 0) {
-Sci2Card_BuildRetryReceiptLine_bss_806D1237 = 0;
+if (g_cardInReader == 0) {
+g_cleaningForceReset = 0;
 }
 }
 #pragma use_lmw_stmw reset
@@ -1622,24 +1622,24 @@ Sci2Card_BuildRetryReceiptLine_bss_806D1237 = 0;
 extern unsigned char Sci2Card_SendCmdOptions(void *card, unsigned char read,
 unsigned char option);
 extern unsigned char Sci2Card_ForceFailState(void *card);
-extern unsigned char Sci2Card_BuildRetryReceiptLine_bss_806D1238;
+extern unsigned char g_cleaningBusy;
 extern unsigned char Sci2Card_IsStatusOk02(void *card);
 extern unsigned char Sci2Card_IsStatus1OneTwoThree(void *card);
 static inline unsigned char CardCleaning_Begin(void)
 {
 void *card;
-Sci2Card_BuildRetryReceiptLine_bss_806D1238 = 1;
+g_cleaningBusy = 1;
 if (!ServiceLatch_CheckTriggered()) {
 g_cardCmdBusy = 1;
 g_cardCmdResult = 0;
 g_cardCmdRetriesLeft = 5;
-lbl_806D1224 = 0;
+g_cardInReader = 0;
 g_cardUnpackStatus = 0;
 g_cardPrintErrorCode = 1;
 return 1;
 }
 card = Sci2Card_Singleton_Get();
-if (Sci2Card_BuildRetryReceiptLine_bss_806D1237 == 0) {
+if (g_cleaningForceReset == 0) {
 g_cardPrintErrorCode = 0;
 g_cardCmdBusy = 1;
 g_cardCmdResult = 0;
@@ -1657,10 +1657,10 @@ unsigned char card_cleaning_state_machine(void)
 {
 void *card;
 if (!ServiceLatch_CheckTriggered()) {
-lbl_806D1224 = 0;
+g_cardInReader = 0;
 g_cardUnpackStatus = 0;
 g_cardPrintErrorCode = 1;
-Sci2Card_BuildRetryReceiptLine_bss_806D1238 = 0;
+g_cleaningBusy = 0;
 return 1;
 }
 if (g_cardPrintErrorCode != 0) {
@@ -1679,29 +1679,29 @@ g_cardReceiptRetry = 0;
 if (--g_cardCmdRetriesLeft <= 0) {
 g_cardPrintErrorCode = 104;
 }
-Sci2Card_BuildRetryReceiptLine_bss_806D1237 = 0;
+g_cleaningForceReset = 0;
 } else if (!Sci2Card_IsStatusOkNonTerm(card)) {
 g_cardCmdBusy = 0;
 g_cardPrintErrorCode = 6;
 g_cardReceiptRetry = 0;
-Sci2Card_BuildRetryReceiptLine_bss_806D1237 = 0;
+g_cleaningForceReset = 0;
 if (--g_cardCmdRetriesLeft <= 0) {
 g_cardPrintErrorCode = 104;
 }
 } else if (Sci2Card_IsStatus1OneTwoThree(card) == 1) {
-lbl_806D1224 = 1;
-Sci2Card_BuildRetryReceiptLine_bss_806D1237 = 0;
+g_cardInReader = 1;
+g_cleaningForceReset = 0;
 lbl_806CF0D4 = 0;
 g_cardCmdBusy = 0;
 g_cardPrintErrorCode = 1;
 g_cardReceiptRetry = 0;
 } else {
-Sci2Card_BuildRetryReceiptLine_bss_806D1237 = 1;
+g_cleaningForceReset = 1;
 g_cardCmdBusy = 0;
 g_cardPrintErrorCode = 6;
 g_cardReceiptRetry = 0;
 }
-Sci2Card_BuildRetryReceiptLine_bss_806D1238 = 0;
+g_cleaningBusy = 0;
 return 1;
 }
 return 0;
@@ -1709,21 +1709,21 @@ return 0;
 unsigned char card_send_cleaning_cmd_init(void)
 {
 void *card;
-if (Sci2Card_BuildRetryReceiptLine_bss_806D1238 == 1) {
+if (g_cleaningBusy == 1) {
 return 1;
 }
-Sci2Card_BuildRetryReceiptLine_bss_806D1238 = 1;
+g_cleaningBusy = 1;
 if (!ServiceLatch_CheckTriggered()) {
 g_cardCmdBusy = 1;
 g_cardCmdResult = 0;
 g_cardCmdRetriesLeft = 5;
-lbl_806D1224 = 0;
+g_cardInReader = 0;
 g_cardUnpackStatus = 0;
 g_cardPrintErrorCode = 1;
 return 1;
 }
 card = Sci2Card_Singleton_Get();
-if (Sci2Card_BuildRetryReceiptLine_bss_806D1237 == 0) {
+if (g_cleaningForceReset == 0) {
 g_cardPrintErrorCode = 0;
 g_cardCmdBusy = 1;
 g_cardCmdResult = 0;
@@ -1811,7 +1811,7 @@ CardEject_Begin();
 return 0;
 }
 if (Sci2Card_IsStatus1Zero(card) == 1) {
-lbl_806D1224 = 0;
+g_cardInReader = 0;
 g_cardUnpackStatus = 0;
 card_eject_state_machine_data_806CF0F8[0] = 5;
 g_cardCmdBusy = 0;
@@ -1888,7 +1888,7 @@ int Sci2Card_GetUnpackStatusCode(void) {
 return g_cardUnpackStatus;
 }
 unsigned char Sci2Card_GetByteFlag1224(void) {
-return lbl_806D1224;
+return g_cardInReader;
 }
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
@@ -2115,9 +2115,9 @@ unsigned char g_cardReceiptRetry;
 Stopwatch g_cardSaveStartTick;
 unsigned char g_cardTrackBuf[0x48];
 char g_receiptNumberText[7];
-unsigned char Sci2Card_BuildRetryReceiptLine_bss_806D1237;
-unsigned char Sci2Card_BuildRetryReceiptLine_bss_806D1238;
-int lbl_806D123C;
+unsigned char g_cleaningForceReset;
+unsigned char g_cleaningBusy;
+int g_receiptHighlightLine;
 int g_printFontPage;
 char lbl_805AC5A4_p19[64];
 Stopwatch g_cardFontTransferStartTick;
