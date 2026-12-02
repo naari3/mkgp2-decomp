@@ -33,7 +33,7 @@ C_REGION_BEGIN
 int g_flowBannerState = -1;
 #include "game/types/CupCourseEntry.h"
 #include "game/types/CourseSelectEntry.h"
-CupCourseEntry GetCourseSelectEntry_data_8049A248[9][8] = {
+CupCourseEntry g_cupCourseEntries[9][8] = {
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 1, 0, 1 }, { 0, 0, 0 }, { 1, 0, 0 } },
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 1, 2, 0 }, { 0, 0, 1 }, { 1, 1, 1 }, { 0, 2, 0 }, { 1, 2, 0 } },
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 1, 0, 1 }, { 0, 0, 0 }, { 1, 0, 0 } },
@@ -45,7 +45,7 @@ CupCourseEntry GetCourseSelectEntry_data_8049A248[9][8] = {
     { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },
 };
 
-CourseSelectEntry GetCourseSelectEntry_data_8049A5A8[16] = {
+CourseSelectEntry g_courseSelectEntries[16] = {
     { 7, 0, 0, 0x1B4F, 0x1B4F, 0x1729 },
     { 7, 1, 0, 0x1B4F, 0x1B4F, 0x1729 },
     { 1, 0, 0, 0x1B4F, 0x1B4F, 0x172A },
@@ -99,8 +99,8 @@ extern "C" clFlow *clFlow_Create(void) {
 
 #include "game/types/CupCourseEntry.h"
 
-extern CourseSelectEntry GetCourseSelectEntry_data_8049A5A8[];
-extern CupCourseEntry GetCourseSelectEntry_data_8049A248[][8];
+extern CourseSelectEntry g_courseSelectEntries[];
+extern CupCourseEntry g_cupCourseEntries[][8];
 extern int g_roundIndex;
 extern int g_cupId;
 
@@ -129,7 +129,7 @@ CupCourseEntry *CupCourse_GetRoundEntry(int round) {
     } else {
         cup = 0;
     }
-    return &GetCourseSelectEntry_data_8049A248[cup][round];
+    return &g_cupCourseEntries[cup][round];
 }
 
 CourseSelectEntry *GetCourseSelectEntry(int idx) {
@@ -139,7 +139,7 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
     if (idx > 15) {
         idx = 15;
     }
-    return &GetCourseSelectEntry_data_8049A5A8[idx];
+    return &g_courseSelectEntries[idx];
 }
 
 

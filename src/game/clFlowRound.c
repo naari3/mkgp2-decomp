@@ -224,7 +224,7 @@ short g_cupBannerRes[8] = {
 };
 
 /* === .sdata 0x806CFDF0 (RTTI objects follow) === */
-short clFlowRound_data_806CFDF0[4] = { 0x1977, 0x1978, 0x1979, 0x197A };
+short g_roundMirrorLabels[4] = { 0x1977, 0x1978, 0x1979, 0x197A };
 
 /* === .rodata 0x8039B308..0x8039B3C8 (class names and the debug string follow) === */
 extern const short clFlowRound_Init_rodata_8039B308[8][3];
@@ -514,7 +514,7 @@ void clFlowRound_Draw(RoundView *self) {
     SpriteHandle_DrawOnce(self->layerF4, 5);
 
     cup = g_cupRoundResRow[g_cupId];
-    SprSlot_Create(clFlowRound_data_806CFDF0[self->mirror], 5, 0, 0, 0);
+    SprSlot_Create(g_roundMirrorLabels[self->mirror], 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D4C, lbl_806D9D50);
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha158);
     SprSlot_Commit();
@@ -1236,7 +1236,7 @@ clFlowRound::~clFlowRound() {
     }
     FlowTimer_Set(lbl_806D9D48);
     ReleaseResource(g_cupBannerRes[g_cupRoundResRow[g_cupId]]);
-    ReleaseResource(clFlowRound_data_806CFDF0[0]);
+    ReleaseResource(g_roundMirrorLabels[0]);
     Sprite_Destroy(spr160, 1);
     Sprite_Destroy(spr15C, 1);
     Sprite_Destroy(sprEC, 1);
