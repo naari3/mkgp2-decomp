@@ -1,6 +1,6 @@
 extern void PSMTXIdentity(float (*mtx)[4]);
 
-void Mtx4x4_TransposeTo4x3(float (*__restrict src)[4], float (*__restrict dst)[4]) {
+void Mtx4x4_TransposeTo4x3(const float (*src)[4], float (*dst)[4]) {
     PSMTXIdentity(dst);
     dst[0][0] = src[0][0];
     dst[0][1] = src[1][0];

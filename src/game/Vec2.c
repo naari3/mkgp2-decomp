@@ -8,9 +8,9 @@
  *
  * Load-bearing idioms for the fp scratch register assignment
  * (target: passthrough=f0, t=b*c temp=f2, b=f3, a=f4, fmadds result=f1):
- * (1) `__restrict` on both pointer params (same as sibling Vec3_ScaleXZ.c)
- *     -- without it CW reloads in->x/in->y after the first out-> store and
- *     the passthrough load cannot join the pre-store load group;
+ * (1) `in` is a pointer to const: the unit is GC/2.6, where such a parameter
+ *     has its own alias set (docs/regalloc_patterns.md section 130), so
+ *     in->x/in->y are not reloaded after the first out-> store;
  * (2) passthrough component read directly (`out->z = in->z;` as last
  *     statement, no named local) -- its web then takes f0 ahead of the
  *     product temps; a named local instead lands it in f4;
@@ -25,7 +25,7 @@
 extern float LUT_Sine(float angle);
 extern float LUT_Cosine(float angle);
 
-void Vec2_RotateZ(Vec3 *__restrict out, const Vec3 *__restrict in, float angle) {
+void Vec2_RotateZ(Vec3 *out, const Vec3 *in, float angle) {
     float s = LUT_Sine(angle);
     float c = LUT_Cosine(angle);
     float rx = in->x * s - in->y * c;
@@ -35,7 +35,7 @@ void Vec2_RotateZ(Vec3 *__restrict out, const Vec3 *__restrict in, float angle) 
     out->z = in->z;
 }
 
-void Vec2_RotateY(Vec3 *__restrict out, const Vec3 *__restrict in, float angle) {
+void Vec2_RotateY(Vec3 *out, const Vec3 *in, float angle) {
     float s = LUT_Sine(angle);
     float c = LUT_Cosine(angle);
     float rz = in->z * s - in->x * c;
@@ -45,7 +45,7 @@ void Vec2_RotateY(Vec3 *__restrict out, const Vec3 *__restrict in, float angle) 
     out->y = in->y;
 }
 
-void Vec2_RotateX(Vec3 *__restrict out, const Vec3 *__restrict in, float angle) {
+void Vec2_RotateX(Vec3 *out, const Vec3 *in, float angle) {
     float s = LUT_Sine(angle);
     float c = LUT_Cosine(angle);
     float ry = in->y * s - in->z * c;
