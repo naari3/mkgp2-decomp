@@ -598,7 +598,7 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
 {
     static const int courses[8] = {7, 1, 8, 2, 3, 4, 5, 6};
     PlayerData *pd = &g_playerData;
-    int base = pd->b19A == 0 ? 0 : 6;
+    int base = pd->missGp == 0 ? 0 : 6;
     int j;
     int cur;
     int prev;

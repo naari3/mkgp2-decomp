@@ -2128,10 +2128,10 @@ extra_p19 = fn_801D5F40_p19(player_p19);
 ordinary_p19 = 0;
 special_p19 = 0;
 remaining_p19 = fn_801D5DE8_p19(player_p19) - count_p19;
-if (player_p19->item != 0x7F) {
-int itemClass_p19 = Receipt_ItemClass_p19(g_playerData.item);
+if (player_p19->lastGetItem != 0x7F) {
+int itemClass_p19 = Receipt_ItemClass_p19(g_playerData.lastGetItem);
 if (itemClass_p19 >= 0 && itemClass_p19 <= 1) ordinary_p19 = 1;
-if (Receipt_IsSpecialItem_p19(player_p19->item) == 1) special_p19 = 1;
+if (Receipt_IsSpecialItem_p19(player_p19->lastGetItem) == 1) special_p19 = 1;
 }
 memset_p19(lbl_805AC5A4_p19, 0, 64);
 if (count_p19 / 100 == 0) hundreds_p19 = lbl_806D35E4_p19;
@@ -2201,8 +2201,8 @@ for (i_p20 = 0; i_p20 < 8; i_p20++) {
 ranks_p20[i_p20] = 0;
 }
 if (g_gameMode_p20 != 0) {
-int k_p20 = alt_p20->lastCupCc;
-unsigned char m_p20 = alt_p20->lastCupFinal;
+int k_p20 = alt_p20->lastClearCupClass;
+unsigned char m_p20 = alt_p20->lastClearCupUra;
 int r_p20;
 *key_p20 = k_p20;
 for (r_p20 = 1; r_p20 <= 8; r_p20++) {
@@ -2212,8 +2212,8 @@ ranks_p20[r_p20 - 1] = 1;
 }
 *mode_p20 = m_p20;
 } else {
-int k_p20 = data_p20->lastCupCc;
-unsigned char m_p20 = data_p20->lastCupFinal;
+int k_p20 = data_p20->lastClearCupClass;
+unsigned char m_p20 = data_p20->lastClearCupUra;
 int r_p20;
 *key_p20 = k_p20;
 for (r_p20 = 1; r_p20 <= 8; r_p20++) {

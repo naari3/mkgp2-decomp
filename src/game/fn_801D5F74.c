@@ -263,7 +263,7 @@ void fn_801D5F74(PlayerData *p, int id, unsigned char select) {
     if (select == 1) {
         int after;
         for (i = 0; i < 0x79; i++) {
-            if (id == Resolve(p, i)) { p->item = i; break; }
+            if (id == Resolve(p, i)) { p->lastGetItem = i; break; }
         }
         after = CountUnlocked(p);
         if (before != after && after == ExcludePairs(p, 0x79)) {

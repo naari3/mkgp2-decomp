@@ -1,7 +1,7 @@
 // Ownership-dependent item aliases. Tables remain owned by the original data TU.
-struct Items { unsigned char pad[0xB4]; unsigned char slots[60]; unsigned char aliases[104]; };
 struct AliasRow { int source; int ownedIndex; int result; };
 #include "game/types/PlayerData.h"
+#include "game/types/LegacyCardData.h"
 extern "C" {
 extern int Items_rodata_803159B8[60];
 extern AliasRow Items_rodata_80315AA8[104];
@@ -9,11 +9,11 @@ extern int *Items_data_803FED28[6];
 extern PlayerData g_playerData;
 int ItemAlias_DestToSource(int, unsigned char*);
 }
-static inline int OwnedAlias(Items* self, const AliasRow* row, int item) {
-    if (row->source == item && self->aliases[row->ownedIndex] == 1) return row->result;
+static inline int OwnedAlias(LegacyCardData* self, const AliasRow* row, int item) {
+    if (row->source == item && self->getItemList[row->ownedIndex] == 1) return row->result;
     return -1;
 }
-static inline int Resolve(Items* self, int slot) {
+static inline int Resolve(LegacyCardData* self, int slot) {
     if (slot < 0 || (unsigned int)slot >= 60) return 0;
     const AliasRow* row;
     int item = Items_rodata_803159B8[slot];
@@ -30,7 +30,7 @@ static inline int Resolve(Items* self, int slot) {
     }
     return item;
 }
-extern "C" int Items_ResolveOwnedAlias(Items* self, int slot) {
+extern "C" int Items_ResolveOwnedAlias(LegacyCardData* self, int slot) {
     if (slot < 0 || (unsigned int)slot >= 60) return 0;
     int item = Items_rodata_803159B8[slot];
     int i;
@@ -44,11 +44,11 @@ extern "C" int Items_ResolveOwnedAlias(Items* self, int slot) {
     }
     return item;
 }
-extern "C" unsigned char Items_PlayerOwnsAnyAlias(Items* self, int wanted, unsigned char aliasMode) {
+extern "C" unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData* self, int wanted, unsigned char aliasMode) {
     signed char wantedFlag = 0;
     int wantedSource = ItemAlias_DestToSource((unsigned char)wanted, (unsigned char*)&wantedFlag);
     for (int i = 0; i < 60; ++i) {
-        if (self->slots[i] == 1) {
+        if (self->items[i] == 1) {
             int resolved = Resolve(self, i);
             unsigned char found = 0;
             if (0 == aliasMode) { if (wanted == resolved) found = 1; }

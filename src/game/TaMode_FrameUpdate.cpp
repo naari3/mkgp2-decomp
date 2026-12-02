@@ -451,7 +451,7 @@ TaMode::TaMode() {
     int round = g_longRoundFlag;
     int index = round + cup * 4 + g_reverseRoundFlag * 2;
     if (g_ccClass == 2) {
-        if (g_playerData.completed[1][index] == 1) TaMode_FrameUpdate_bss_806D13A0 = 1;
+        if ((&g_playerData.completed[1][0][0])[index] == 1) TaMode_FrameUpdate_bss_806D13A0 = 1;
         else TaMode_FrameUpdate_bss_806D13A0 = 0;
     }
     TaMode_FrameUpdate_bss_806D1394 = 0;

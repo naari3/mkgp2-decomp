@@ -390,7 +390,7 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     grp[3] = 0; grp[4] = 0; grp[5] = 0;
     PlayerData *pd = &g_playerData;
     datePage = pd->camera;
-    dateMode = pd->voice;
+    dateMode = pd->live;
     SpriteGroup_CreateOrInit(&grp[0], kDateGrp0, 0, kDateGrpPos[0].x, kDateGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kDateGrp1, 0, kDateGrpPos[1].x, kDateGrpPos[1].y);
     if (datePage == 1) {
@@ -441,7 +441,7 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
 clFlowCCDate::~clFlowCCDate() {
     PlayerData *pd = &g_playerData;
     pd->camera = datePage;
-    pd->voice = dateMode;
+    pd->live = dateMode;
     for (int i = 0; i < 12; i++) {
         if (i < 6) fn_801F9518(text[i]);
         else fn_801F95A0(text[i]);

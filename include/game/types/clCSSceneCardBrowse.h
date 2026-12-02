@@ -23,8 +23,8 @@ struct clCSSceneCardBrowse : clSceneInterface {
     SelectDriver *driver; int resource;
     void *panel; SelectPanel *panel2;
     SelectBadge *badge; SelectPrompt *prompt; SelectItem *item,*extraItem;
-    float f44; int character; unsigned char card; char pad4d[3];
-    float f50,f54; unsigned char track; char pad59[3];
+    float f44; int character; unsigned char camera; char pad4d[3];
+    float f50,f54; unsigned char volume; char pad59[3];
     float f5c; int count,first,kind; char pad6c[12];
     unsigned short valueA,valueB; signed char hundredsA,tensA; unsigned char onesA;
     signed char hundredsB,tensB; unsigned char onesB; char pad82[2];

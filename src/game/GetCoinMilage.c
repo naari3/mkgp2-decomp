@@ -26,8 +26,8 @@ void fn_801D5DB4(PlayerData *p, int v) {
 }
 
 void fn_801D5DD0(PlayerData *p) {
-    if (p->raceCount < 50) {
-        p->raceCount++;
+    if (p->playCount < 50) {
+        p->playCount++;
     }
 }
 

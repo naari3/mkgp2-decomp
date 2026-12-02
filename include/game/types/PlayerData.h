@@ -1,52 +1,54 @@
 #ifndef GAME_TYPES_PLAYERDATA_H
 #define GAME_TYPES_PLAYERDATA_H
 
-/* The save record a card holds (0x1DC bytes).
+/* The save record a card holds (0x1DC bytes). card_unpack fills it from a
+ * version 2 card; the tag names in the comments are the card fields it reads
+ * (fn_801D4118 converts an older card, LegacyCardData.h).
  * Keep the member count at 42 or below and leave padding unnamed: a C++
  * copy of a struct with more than 42 members becomes an out-of-line
  * __as call, and named padding would be copied too. CardRW_DataRepair_Page
  * and the receipt and backup paths copy the whole record. */
 typedef struct PlayerData PlayerData;
 struct PlayerData {
-    /* 0x000 */ unsigned short name[6]; /* six UTF-16 units */
-    /* 0x00C */ unsigned char volume; /* 0..4, default 2; WeatherSystem_PickVariant maps it to 0x00..0x7F */
-    /* 0x00D */ unsigned char item; /* last selected item index (fn_801D5F74) */
-    /* 0x00E */ unsigned short wins;
-    /* 0x010 */ unsigned short losses;
-    /* 0x014 */ unsigned int raceTime;
-    /* 0x018 */ unsigned char cup;
-    /* 0x019 */ unsigned char longRound;
-    /* 0x01A */ unsigned char reverse;
-    /* 0x01C */ int ccClass;
-    /* 0x020 */ int character;
-    /* 0x024 */ int kart;
-    /* 0x028 */ unsigned char completed[2][32]; /* [cc - 1][index] */
-    /* 0x068 */ unsigned char visited[2][32];
+    /* 0x000 */ unsigned short name[6]; /* NAME, six UTF-16 units */
+    /* 0x00C */ unsigned char volume; /* VOLUME, 0..4, default 2 (WeatherSystem_PickVariant maps it to a stream volume) */
+    /* 0x00D */ unsigned char lastGetItem; /* LAST-GET-ITEM, an item index, 0x7F for none */
+    /* 0x00E */ unsigned short wins; /* WINS */
+    /* 0x010 */ unsigned short losses; /* LOSE */
+    /* 0x014 */ unsigned int raceTime; /* TA-RECORD-TA */
+    /* 0x018 */ unsigned char cup; /* TA-RECORD-STG */
+    /* 0x019 */ unsigned char longRound; /* TA-RECORD-CRS */
+    /* 0x01A */ unsigned char reverse; /* TA-RECORD-DIR */
+    /* 0x01C */ int ccClass; /* TA-RECORD-CLASS */
+    /* 0x020 */ int character; /* TA-RECORD-CHARA */
+    /* 0x024 */ int kart; /* TA-RECORD-KART */
+    /* 0x028 */ unsigned char completed[2][8][4]; /* [cc - 1][cup][reverse * 2 + long]; [1] is GHOST-xx */
+    /* 0x068 */ unsigned char visited[2][8][4]; /* [1] is WIN-GHOST-xx */
     /* 0x0A8 */ unsigned char unlockFlags[0x79];
-    /* 0x121 */ unsigned char extraFlags[0x69];
-    /* 0x18C */ int selected[3];
-    /* 0x198 */ signed char playsLeft; /* a written card starts with 50; shown on the card check page */
-    /* 0x199 */ unsigned char update; /* set when a save starts (card tag UPDATE) */
-    /* 0x19A */ unsigned char b19A;
-    /* 0x19B */ unsigned char title; /* get_title_name(title, titleParam, titleName) */
-    /* 0x19C */ unsigned char titleParam; /* default 0xFF */
-    /* 0x19D */ unsigned char camera; /* NamCam photo on (card tag CAMERA-TAG), default 1 */
-    /* 0x19E */ unsigned char voice; /* voice stream volume 255 or 0, default 1 */
-    /* 0x19F */ unsigned char volumeFlag; /* SetCardVolumeFlagByte */
+    /* 0x121 */ unsigned char extraFlags[0x69]; /* GET-ITEM-LIST */
+    /* 0x18C */ int selected[3]; /* ITEMPACK-1 */
+    /* 0x198 */ signed char playsLeft; /* REMAIN: a written card starts with 50; shown on the card check page */
+    /* 0x199 */ unsigned char update; /* UPDATE: set when a save starts */
+    /* 0x19A */ unsigned char missGp; /* MISS-GP */
+    /* 0x19B */ unsigned char title; /* TITLE (decoded by TitleDecode) */
+    /* 0x19C */ unsigned char titleParam; /* TITLE-PARAM, default 0xFF */
+    /* 0x19D */ unsigned char camera; /* CAMERA-TAG: NamCam photo on, default 1 */
+    /* 0x19E */ unsigned char live; /* LIVE-TAG: voice stream on, default 1 */
+    /* 0x19F */ unsigned char volumeFlag; /* passed to SetCardVolumeFlagByte */
     /* 0x1A0 */ unsigned char b1A0;
-    /* 0x1A4 */ unsigned int language; /* isJapanese() at reset */
+    /* 0x1A4 */ unsigned int country; /* COUNTRY, isJapanese() at reset */
     /* 0x1A8 */ unsigned char allItems; /* set when every item is unlocked */
-    /* 0x1AC */ int raceCount;
+    /* 0x1AC */ int playCount; /* PLAYCOUNT-TAG */
     /* 0x1B0 */ unsigned char special; /* PlayerData_Construct `special` */
-    /* 0x1B1 */ unsigned char titleName;
-    /* 0x1B4 */ int coinMilage;
-    /* 0x1B8 */ signed char variant;
-    /* 0x1B9 */ unsigned char kartVariant;
-    /* 0x1BA */ unsigned char cupRank[3][8];
-    /* 0x1D4 */ unsigned int lastCupCc; /* cc of the last GP cup that raised cupRank */
-    /* 0x1D8 */ unsigned char lastCupFinal; /* that cup was a round >= 4 */
-    /* 0x1D9 */ signed char cardState;
-    /* 0x1DA */ signed char streak;
+    /* 0x1B1 */ unsigned char titleName; /* third TitleDecode output */
+    /* 0x1B4 */ int coinMilage; /* COIN_MILAGE_TAG */
+    /* 0x1B8 */ signed char variant; /* LAST_CHARA_TAG */
+    /* 0x1B9 */ signed char kartVariant; /* LAST_KART_TAG */
+    /* 0x1BA */ unsigned char cupRank[3][8]; /* RESULT-GP-50/100/150-xx */
+    /* 0x1D4 */ unsigned int lastClearCupClass; /* LAST-CLEAR-CUP-CLASS-TAG */
+    /* 0x1D8 */ unsigned char lastClearCupUra; /* LAST-CLEAR-CUP-URA-TAG (round >= 4) */
+    /* 0x1D9 */ signed char cardState; /* card format version (fn_801D4FF4: 2 = current, 0/1 = legacy) */
+    /* 0x1DA */ signed char streak; /* RANKIN-TAG */
 };
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];

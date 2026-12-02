@@ -562,13 +562,13 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     prompt = new SelectPrompt;
     item = new SelectItem(0);
     character = (signed char)player->variant;
-    card = ((unsigned char *)player)[0x19d];
-    track = player->volume;
+    camera = player->camera;
+    volume = player->volume;
     if (character >= 13) character = 0;
     if (character < 0) character = 0;
     driver = new SelectDriver(character,1);
     extraItem = new SelectItem(1);
-    kind = player->item;
+    kind = player->lastGetItem;
     valueA = player->wins;
     valueB = player->losses;
     hundredsA = (int)valueA / 100;
@@ -608,7 +608,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     switch(mode) {
     case 0:
         f44 = lbl_806D8394; f50 = lbl_806D8398; f54 = lbl_806D839C;
-        { i = track; if(fn_8019083C(1)) clStream_setVolume(1,WeatherSystem_PickVariant(i)); }
+        { i = volume; if(fn_8019083C(1)) clStream_setVolume(1,WeatherSystem_PickVariant(i)); }
         break;
     case 1:
         i=0; f5c=lbl_806D8394; first=i; count=i;
@@ -1222,7 +1222,7 @@ void clCSSceneCardBrowse::Update()
                 f44 = lbl_806D8394;
                 f50 = lbl_806D8398;
                 f54 = lbl_806D839C;
-                unsigned char v = track;
+                unsigned char v = volume;
                 if (fn_8019083C(1)) {
                     clStream_setVolume(1, WeatherSystem_PickVariant(v));
                 }

@@ -246,7 +246,7 @@ static inline int CourseClearIndex(int course, int reverse, int isLong) {
 }
 
 static inline unsigned char IsCourseCleared(int index) {
-    return g_playerData.completed[1][index];
+    return (&g_playerData.completed[1][0][0])[index];
 }
 
 int CalcEarnedCoins(void) {
