@@ -4,7 +4,8 @@
  * by kind. */
 #include "game/DrawEffectAccess.h"
 
-#include "game/types/DropWork.h"
+#include "game/types/ItemObject.h"
+#include "game/types/StickyItemWork.h"
 
 extern const float lbl_806D65E0; /* 0.0 */
 extern const float lbl_806D65E4; /* 1.0 */
@@ -22,70 +23,70 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
 
-void fn_80104ED4(unsigned char *self, DropWork *w)
+void fn_80104ED4(ItemObject *self, StickyItemWork *w)
 {
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        ItemObject_GetGroundTypeAt(*V(0xA0), &w->groundY, 0);
-        if ((int)U8(0xCB) != 5) {
-            w->timer = 10;
+        ItemObject_GetGroundTypeAt(*&self->position, &w->u14.groundY, 0);
+        if (self->mode != 5) {
+            w->timers[0] = 10;
         } else {
-            w->timer = 0;
+            w->timers[0] = 0;
         }
-        if ((int)U8(0xCB) == 5) {
-            F(0xBC) = lbl_806D65E0;
+        if (self->mode == 5) {
+            self->velocity.y = lbl_806D65E0;
         }
-        if (w->kart != 0) {
+        if (w->target != 0) {
             Vec kartPos;
-            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->kart));
-            Vec3_Subtract_DestFirst(&w->offset, V(0xA0), &kartPos);
-            Vec3_Copy(&w->vel, V(0xB8));
-            GetSpawnPosition(V(0xB8), lbl_806D65E0, lbl_806D65E0, lbl_806D65E0);
+            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
+            Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
+            Vec3_Copy(&w->vel, &self->velocity);
+            GetSpawnPosition(&self->velocity, lbl_806D65E0, lbl_806D65E0, lbl_806D65E0);
         }
-        SpriteSlot_SetAnimFrameAndApplyScale(SLOT(self), 0, lbl_806D65E0);
-        SpriteSlot_SetScale(SLOT(self), lbl_806D65E4);
-        S8(0xC9)++;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, lbl_806D65E0);
+        SpriteSlot_SetScale(&self->sprite, lbl_806D65E4);
+        self->step++;
     case 1:
         break;
     }
 
-    if (w->timer == 0) {
-        F(0x2C) -= lbl_806D65FC;
-        if (F(0x2C) < lbl_806D65E0) {
-            U8(0x28) = 0;
-            S8(0xC8) = 3;
-            S8(0xC9) = 0;
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= lbl_806D65FC;
+        if (self->sprite.alpha < lbl_806D65E0) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
     }
-    if (w->kart == 0) {
+    if (w->target == 0) {
         float groundY;
-        if ((int)U8(0xCB) != 5) {
-            F(0xBC) += lbl_806D6624;
+        if (self->mode != 5) {
+            self->velocity.y += lbl_806D6624;
         }
-        if (ItemObject_GetGroundTypeAt(*V(0xA0), &groundY, 0)) {
-            F(0xA4) += groundY - w->groundY;
-            w->groundY = groundY;
+        if (ItemObject_GetGroundTypeAt(*&self->position, &groundY, 0)) {
+            self->position.y += groundY - w->u14.groundY;
+            w->u14.groundY = groundY;
         }
     } else {
         Vec kartPos;
         w->vel.y += lbl_806D6624;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->kart));
-        Vec3_Add_DestFirst(V(0xA0), &kartPos, &w->offset);
+        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
+        Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     }
-    switch (S8(0xCB)) {
+    switch (self->mode) {
     case 1:
-        F(0xAC) = BuildOrientationFromYaw(F(0xAC) - lbl_806D65F4);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D65F4);
         break;
     case 4:
-        F(0xAC) = BuildOrientationFromYaw(F(0xAC) - lbl_806D65F4);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D65F4);
         break;
     case 7:
-        F(0xAC) = BuildOrientationFromYaw(F(0xAC) - lbl_806D65F4);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D65F4);
         break;
     case 9:
-        F(0xAC) = BuildOrientationFromYaw(lbl_806D65F4 + F(0xAC));
+        self->rotation.x = BuildOrientationFromYaw(lbl_806D65F4 + self->rotation.x);
         break;
     }
 }

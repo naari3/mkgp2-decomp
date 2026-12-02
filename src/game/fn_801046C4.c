@@ -1,3 +1,5 @@
+#include "game/types/ItemObject.h"
+#include "game/types/StickyItemWork.h"
 #include "game/ItemEffectBusPrivate.h"
 
 #include "game/types/Vec.h"
@@ -34,16 +36,11 @@ extern float Vec3_HorizontalYawTo(void *a, void *b);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern float KartFxParam_GetConst1p5(void *kart);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
 extern Vec lbl_803315D8;
 
-#define F(o) (*(float *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define WF(o) (*(float *)(w + (o)))
-#define WU(o) (*(unsigned int *)(w + (o)))
-#define WP(o) (*(void **)(w + (o)))
 
 static inline unsigned char Bus_TestFlag(ItemEffectBus *bus, ItemEffectMask mask)
 {
@@ -62,7 +59,7 @@ static inline float LerpF(float a, float b, float t)
     return t;
 }
 
-void fn_801046C4(unsigned char *self, unsigned char *w)
+void fn_801046C4(ItemObject *self, StickyItemWork *w)
 {
     Vec home = lbl_803315D8;
     float m[4][4];
@@ -79,10 +76,10 @@ void fn_801046C4(unsigned char *self, unsigned char *w)
     float m0;
     float mag;
 
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(WP(0x9C)));
+    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->target));
     Mtx44_GetTranslation_ColMajor(&root, m);
     boost = 0;
-    bus = *(ItemEffectBus **)(*(unsigned char **)(w + 0x9C) + 0x304);
+    bus = w->target->itemBus;
     if (Bus_TestFlag(bus, 0x10000)) {
         boost = 1;
     }
@@ -94,162 +91,162 @@ void fn_801046C4(unsigned char *self, unsigned char *w)
     if (flags & 0x100000000ULL) {
         mode = 2;
     }
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
-        self[0x3C] = 0;
-        WP(0x4C) = DrawEffect_SpawnDirect(VfxLaughInner_Tick);
-        WU(0x8) = 10;
-        self[0xC9]++;
-        self[0xCA] = 0;
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        w->fx = DrawEffect_SpawnDirect(VfxLaughInner_Tick);
+        w->timers[1] = 10;
+        self->step++;
+        self->subStep = 0;
     case 1:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 4, 0.0f);
-            SpriteSlot_SetScale(self + 0x14, 1.0f);
-            GetSpawnPosition(self + 0xAC, 0.0f, 0.0f, 0.0f);
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
+            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            GetSpawnPosition(&self->rotation, 0.0f, 0.0f, 0.0f);
             Mtx44_Inverse_GaussJordan(inv, m);
-            Mtx44_TransformVec3(w + 0x34, inv, *(Vec *)(self + 0xA0));
-            WF(0x14) = 0.0f;
-            WF(0x18) = 0.785398f;
-            WF(0x1C) = 0.0f;
-            y0 = Vec3_ToYaw(w + 0x34);
-            WF(0x20) = (1.0f / FAbs_FloatAsDouble(Vec3_ToYaw(&home) - y0)) / 0.17453289f;
-            if (0.03f < WF(0x20)) {
-                WF(0x20) = 0.03f;
+            Mtx44_TransformVec3(&w->offset, inv, self->position);
+            w->u14.angle = 0.0f;
+            w->u18.amplitude = 0.785398f;
+            w->t = 0.0f;
+            y0 = Vec3_ToYaw(&w->offset);
+            w->rate = (1.0f / FAbs_FloatAsDouble(Vec3_ToYaw(&home) - y0)) / 0.17453289f;
+            if (0.03f < w->rate) {
+                w->rate = 0.03f;
             }
-            if (*(signed char *)(w + 0xF0)) {
-                WU(0x4) = 660;
+            if (w->longLife) {
+                w->timers[0] = 660;
             } else {
-                WU(0x4) = 480;
+                w->timers[0] = 480;
             }
-            self[0xCA]++;
+            self->subStep++;
         case 1:
-            t = WF(0x1C);
-            WF(0x38) = WF(0x38) * (1.0f - t) + home.y * t;
-            m0 = Vec3_HorizontalMagnitude(w + 0x34);
-            t = WF(0x1C);
+            t = w->t;
+            w->offset.y = w->offset.y * (1.0f - t) + home.y * t;
+            m0 = Vec3_HorizontalMagnitude(&w->offset);
+            t = w->t;
             mag = m0 * (1.0f - t) + t * Vec3_HorizontalMagnitude(&home);
             if (m0) {
-                Vec3_ScaleXZ(w + 0x34, w + 0x34, (1.0f / m0) * mag);
+                Vec3_ScaleXZ(&w->offset, &w->offset, (1.0f / m0) * mag);
             } else {
-                GetSpawnPosition(w + 0x34, 0.0f, WF(0x38), mag);
+                GetSpawnPosition(&w->offset, 0.0f, w->offset.y, mag);
             }
-            y0 = Vec3_ToYaw(w + 0x34);
-            t = WF(0x1C);
-            Vec2_RotateY(w + 0x34, w + 0x34, -y0 + LerpF(y0, Vec3_ToYaw(&home), t));
-            WF(0x1C) += WF(0x20);
-            if (1.0f < WF(0x1C)) {
-                Vec3_Copy(w + 0x34, &home);
-                self[0xCA]++;
+            y0 = Vec3_ToYaw(&w->offset);
+            t = w->t;
+            Vec2_RotateY(&w->offset, &w->offset, -y0 + LerpF(y0, Vec3_ToYaw(&home), t));
+            w->t += w->rate;
+            if (1.0f < w->t) {
+                Vec3_Copy(&w->offset, &home);
+                self->subStep++;
             }
             break;
         case 2:
             switch (mode) {
             case 1:
-                if (*(char *)(self + 0x1D) != 3) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 2, 0.0f);
-                    SoundMgr_PlaySE_Positional(0xA5, *(Vec *)(self + 0xA0), 0);
+                if (self->sprite.anim != 3) {
+                    SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+                    SoundMgr_PlaySE_Positional(0xA5, self->position, 0);
                 }
                 break;
             case 2:
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 3, 0.0f);
-                SoundMgr_PlaySE_Positional(0xA6, *(Vec *)(self + 0xA0), 0);
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+                SoundMgr_PlaySE_Positional(0xA6, self->position, 0);
                 break;
             }
             break;
         }
-        if (WU(0x4) == 0) {
-            F(0x2C) -= 0.05f;
-            if (F(0x2C) < 0.0f) {
-                self[0x28] = 0;
-                DrawEffect_Free(WP(0x4C));
-                WP(0x4C) = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+        if (w->timers[0] == 0) {
+            self->sprite.alpha -= 0.05f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                DrawEffect_Free(w->fx);
+                w->fx = 0;
+                self->state = 3;
+                self->step = 0;
                 return;
             }
         }
-        switch (S8(0x1D)) {
+        switch (self->sprite.anim) {
         case 4:
-            if (0.785398f < WF(0x18)) {
-                WF(0x18) = BuildOrientationFromYaw(WF(0x18) - 0.017453289f);
+            if (0.785398f < w->u18.amplitude) {
+                w->u18.amplitude = BuildOrientationFromYaw(w->u18.amplitude - 0.017453289f);
             }
             break;
         case 2:
-            if (0.785398f < WF(0x18)) {
-                WF(0x18) = BuildOrientationFromYaw(WF(0x18) - 0.017453289f);
+            if (0.785398f < w->u18.amplitude) {
+                w->u18.amplitude = BuildOrientationFromYaw(w->u18.amplitude - 0.017453289f);
             }
-            if (*(char *)(self + 0x1E) == 2) {
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 4, 0.0f);
+            if (self->sprite.state == 2) {
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             }
             break;
         case 3:
-            if (WF(0x18) < 1.3089967f) {
-                WF(0x18) = BuildOrientationFromYaw(0.034906577f + WF(0x18));
+            if (w->u18.amplitude < 1.3089967f) {
+                w->u18.amplitude = BuildOrientationFromYaw(0.034906577f + w->u18.amplitude);
             }
-            if (*(char *)(self + 0x1E) == 2) {
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 4, 0.0f);
+            if (self->sprite.state == 2) {
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             }
             break;
         }
-        switch (S8(0x1D)) {
+        switch (self->sprite.anim) {
         case 0:
-            WF(0x14) = BuildOrientationFromYaw(0.034906577f + WF(0x14));
+            w->u14.angle = BuildOrientationFromYaw(0.034906577f + w->u14.angle);
             break;
         case 2:
-            WF(0x14) = BuildOrientationFromYaw(0.034906577f + WF(0x14));
+            w->u14.angle = BuildOrientationFromYaw(0.034906577f + w->u14.angle);
             break;
         case 3:
-            WF(0x14) = BuildOrientationFromYaw(0.078539796f + WF(0x14));
+            w->u14.angle = BuildOrientationFromYaw(0.078539796f + w->u14.angle);
             break;
         }
-        Vec2_RotateY(&rot, w + 0x34, WF(0x18) * (float)sin(WF(0x14)));
-        rot.y += 4.0f * FAbs_FloatAsDouble((float)cos(WF(0x14))) + -4.0f;
-        Mtx44_TransformVec3(self + 0xA0, m, rot);
+        Vec2_RotateY(&rot, &w->offset, w->u18.amplitude * (float)sin(w->u14.angle));
+        rot.y += 4.0f * FAbs_FloatAsDouble((float)cos(w->u14.angle)) + -4.0f;
+        Mtx44_TransformVec3(&self->position, m, rot);
         GetSpawnPosition(&fw, 0.0f, 0.0f, -10.0f);
         Mtx44_TransformVec3(&fw, m, fw);
-        F(0xB0) = Vec3_HorizontalYawTo(self + 0xA0, &fw);
-        if (boost && WU(0x8) == 0) {
-            Vec3_Subtract_DestFirst(w + 0x34, self + 0xA0, &root);
-            self[0xC9]++;
-            self[0xCA] = 0;
+        self->rotation.y = Vec3_HorizontalYawTo(&self->position, &fw);
+        if (boost && w->timers[1] == 0) {
+            Vec3_Subtract_DestFirst(&w->offset, &self->position, &root);
+            self->step++;
+            self->subStep = 0;
             return;
         }
         break;
     case 2:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
-            WU(0x4) = 10;
-            GetSpawnPosition(w + 0x40, 0.0f, 2.0f, -1.0f);
-            Vec2_RotateY(w + 0x40, w + 0x40, F(0xB0));
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 0, 0.0f);
-            SpriteSlot_SetScale(self + 0x14, 0.0f);
-            self[0xCA]++;
+            w->timers[0] = 10;
+            GetSpawnPosition(&w->vel, 0.0f, 2.0f, -1.0f);
+            Vec2_RotateY(&w->vel, &w->vel, self->rotation.y);
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            SpriteSlot_SetScale(&self->sprite, 0.0f);
+            self->subStep++;
         case 1:
             break;
         }
-        if (WU(0x4) == 0) {
-            F(0x2C) -= 0.05f;
-            if (F(0x2C) < 0.0f) {
-                self[0x28] = 0;
-                DrawEffect_Free(WP(0x4C));
-                WP(0x4C) = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+        if (w->timers[0] == 0) {
+            self->sprite.alpha -= 0.05f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                DrawEffect_Free(w->fx);
+                w->fx = 0;
+                self->state = 3;
+                self->step = 0;
                 return;
             }
         }
-        WF(0x44) += -0.1f;
-        Vec3_Add_DestFirst(w + 0x34, w + 0x34, w + 0x40);
-        Vec3_Add_DestFirst(self + 0xA0, &root, w + 0x34);
-        F(0xAC) = BuildOrientationFromYaw(F(0xAC) - 0.17453289f);
+        w->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
+        Vec3_Add_DestFirst(&self->position, &root, &w->offset);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     }
-    Item_DecayVelocityScalar(self, 0.8f * KartFxParam_GetConst1p5(WP(0x9C)));
-    if (FinalLapCoinJump_CheckActiveForObject(WP(0x9C))) {
-        self[0x28] = 0;
+    Item_DecayVelocityScalar(self, 0.8f * KartFxParam_GetConst1p5(w->target));
+    if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
+        self->sprite.animated = 0;
     } else {
-        self[0x28] = 1;
+        self->sprite.animated = 1;
     }
 }
