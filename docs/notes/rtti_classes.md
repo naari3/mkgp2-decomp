@@ -2599,6 +2599,14 @@ is in the game's own error strings ("game/ranklog.cpp Line.719").
   defined at that place (with `#pragma auto_inline on/reset` so that
   ~clRankLog still inlines it) gives the position, as in clItemBoxManager.
   Possibly the original had a function there that the linker dropped.
+  Superseded 2026-12-02 (no extab_order entry): the unit has `-sym on`;
+  the specialization is in src/game/RankLog_singleton.inc, included right
+  before ~clRankLog (so it is generated right after it, as the target's
+  extab says), and the title checks (TaTitle_CheckAllCoursesRecorded ..
+  DetermineNameId) are in src/game/RankLog_titlecheck.inc. Sections in
+  creation order give the target's text: the main file (ending with
+  DateTitle_GetMonthSeasonIndex, now defined above the title checks so it
+  is generated last), the base destructor, the title checks.
 - **C to C++ differences that changed code:** `int lr = a == 1;` gives a
   `bool` that is masked (`clrlwi 24`) after cntlzw/srwi; `a == 1 ? 1 : 0`
   gives C's int (3 sites). `pos = constVec;` copies floats, while

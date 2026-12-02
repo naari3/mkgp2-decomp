@@ -767,6 +767,15 @@ Tried without result this round:
     destructor; an explicit specialization behaves like the in-class
     definition. Open: how the original had it inlined into ~clGame yet
     generated at the end.
+  - clGame (12-02, later): the target's extab has the base destructor
+    before RaceContext_EnsureSingleton, its .text after it. With -sym on and
+    the specialization in an included file of its own, placed after
+    EnsureSingleton in the source, the extab order is right with no
+    extab_order entry. But the __sinit (KartDriverArray_StaticCtor, real or
+    hand-written) then goes to the main file's section, before the base
+    destructor: like the Hud* thunks, it follows the last generated
+    function, so the original's last generated function was a leaf or
+    dropped one from the base destructor's file. Open.
   - EffectSpeedAction_SpeedScale_Dtor (12-02): the target order (holder
     destructors interleaved with the two Reset methods after the
     constructor) comes out exactly with the holder destructors inline in
@@ -797,10 +806,12 @@ Tried without result this round:
     longer be inlined into anything defined before it. clGame and
     RaceHud_80147470_tail both need "inlined into the destructor, yet
     generated last"; neither is reproduced yet.
-  - RankLog (12-02): teSingleton.h + -sym on generates ~teSingleton after
-    GetOrCreate (target: after ~clRankLog) and moves
-    DateTitle_GetMonthSeasonIndex; the unit is `noauto`, so the dead
-    out-of-line constructor trick would change GetOrCreate's code.
+  - RankLog: solved 12-02 with -sym on and two included files (the base
+    destructor, the title checks); docs/notes/rtti_classes.md. The same
+    "non-inline definition in an included file of its own" works whenever
+    a function's extab (generation) position and its .text position
+    disagree and its .text comes after the main file's (clTimeupDisp,
+    NamCamFlow's ~clMnTaskManager).
   - clItemBoxManager: the merged `_p5` text is not in a shape to try the
     header rules yet (two weak copies of the list dtors, ~teSingleton last).
   - anon_801FEBD8: with the plain VHolder template every holder dtor is in
