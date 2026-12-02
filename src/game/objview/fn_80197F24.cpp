@@ -164,22 +164,16 @@ clWCYukinko::~clWCYukinko() {
 }
 
 static inline float NextScale(Owner *o) {
-    int i;
     if (o->scaleIndex >= 48) o->scaleIndex = 0;
-    i = o->scaleIndex++;
-    return lbl_80495A94[i];
+    return lbl_80495A94[o->scaleIndex++];
 }
 static inline float NextVelocity(Owner *o) {
-    int i;
     if (o->velocityIndex >= 64) o->velocityIndex = 0;
-    i = o->velocityIndex++;
-    return lbl_80495994[i];
+    return lbl_80495994[o->velocityIndex++];
 }
 static inline float NextDelay(Owner *o) {
-    int i;
     if (o->delayIndex >= 64) o->delayIndex = 0;
-    i = o->delayIndex++;
-    return lbl_80495994[i];
+    return lbl_80495994[o->delayIndex++];
 }
 static inline Particle *FindFree(Owner *o) {
     int i;
@@ -234,8 +228,6 @@ static inline void UpdateParticle(Particle *p) {
                 }
             }
 }
-#pragma push
-#pragma opt_dead_assignments off
 void clWCYukinko::Update() {
     Owner *o = this;
     Particle *p;
@@ -274,7 +266,6 @@ void clWCYukinko::Update() {
         }
     }
 }
-#pragma pop
 
 extern "C" {
 extern const float lbl_806D9648, lbl_806D964C, lbl_806D9650, lbl_806D9654, lbl_806D9658;
