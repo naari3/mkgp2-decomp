@@ -320,11 +320,11 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
 -}
 +#pragma use_lmw_stmw on
 +extern "C" void RaceScene_LoadModeModel(RaceScene *self, int part) {
-+    const CourseModeInfo *info = &clCSSceneAttract_rodata_80366EF0[part];
++    const CourseModeInfo *info = &g_salesPages[part];
 +    const char *name;
 +    SceneCacheAnimScene *cam;
 +    if (info->id == -1) return;
-+    name = ((const char *const *)&clCSSceneAttract_rodata_80364368)[info->id];
++    name = ((const char *const *)&g_attractModelFiles)[info->id];
 +    if (self->objs[part] == 0) {
 +        self->objs[part] = (RaceCam *)new SceneCacheAnimScene(name);
 +        cam = (SceneCacheAnimScene *)self->objs[part];

@@ -52,8 +52,8 @@ void *Alloc(unsigned long);
 extern void *CardTaskObject_vtable_803FE8B8[], *__vt__Q28nsWakeup15clButtonChecker[];
 extern CardTextLine CardTaskChecks_data_803FE480[][2];
 extern CardTextLine CardTaskWaitInput_DrawByButtons_data_803FE5FC[][2];
-extern const void *const CameraChecker_Draw_rodata_80312CC4[64];
-extern const void *const CardPrinterChecker_Draw_rodata_80312BA8[26];
+extern const void *const g_cameraCheckerTexts[64];
+extern const void *const g_printerCheckerTexts[26];
 extern BackupData g_backupData;
 extern const char Card_rodata_80312850[];
 extern const char  lbl_80312DEC[], lbl_80312DFC[], lbl_80312E1C[], CardTaskPrintJob_StepNoCardPrinter_rodata_80312E40[];
@@ -129,7 +129,7 @@ static inline void CardDrawWait(unsigned int offset) {
     CardDrawLine((CardTextLine *)((unsigned char *)CardTaskWaitInput_DrawByButtons_data_803FE5FC + offset) + isJapanese());
 }
 static inline void CardDrawCamera(unsigned int offset) {
-    CardDrawLine((CardTextLine *)((unsigned char *)CameraChecker_Draw_rodata_80312CC4 + offset) + isJapanese());
+    CardDrawLine((CardTextLine *)((unsigned char *)g_cameraCheckerTexts + offset) + isJapanese());
 }
 #endif
 

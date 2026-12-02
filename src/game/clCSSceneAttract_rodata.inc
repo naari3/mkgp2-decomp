@@ -161,7 +161,7 @@ static const char lbl_80364318[] = "AT_demo_cut15_1.dat";
 static const char lbl_8036432C[] = "AT_demo_cut15_2.dat";
 static const char lbl_80364340[] = "AT_demo_cut16.dat";
 static const char lbl_80364354[] = "AT_demo_cut17.dat";
-extern const R_80364368 clCSSceneAttract_rodata_80364368 = {
+extern const R_80364368 g_attractModelFiles = {
     lbl_806D7F00,
     lbl_806D7F08,
     lbl_806D7F10,
@@ -204,7 +204,7 @@ extern const char lbl_8036447C[] = "e_at_sp_comment.tpl";
 extern const char lbl_80364490[] = "e_at_sp_comment2.tpl";
 extern const char lbl_803644A8[] = "e_at_sp_tech01.tpl";
 extern const char lbl_803644BC[] = "e_at_sp_namcam.tpl";
-static const SprEntry clCSSceneAttract_rodata_803644D0[80] = {
+static const SprEntry g_attractSprites[80] = {
     {0x0, 0.0f, 0.0f, 512.0f, 96.0f},
     {0x0, 0.0f, 96.0f, 512.0f, 96.0f},
     {0x0, 0.0f, 288.0f, 512.0f, 96.0f},
@@ -286,7 +286,7 @@ static const SprEntry clCSSceneAttract_rodata_803644D0[80] = {
     {0xB, 650.0f, 0.0f, 2.4e+02f, 32.0f},
     {0xB, 0.0f, 0.0f, 6.4e+02f, 4.8e+02f},
 };
-static const unsigned int lbl_80364B10[6] = {
+static const unsigned int g_opDemoCharacters[6] = {
     0x00000000, 0x00000003, 0x00000004, 0x00000002, 0x0000000A, 0x00000008,
 };
 extern const char lbl_80364B28[] = "op_demo_mario_joint";
@@ -829,7 +829,7 @@ static const float lbl_80366E4C[10] = {
 static const float lbl_80366E74[5] = {
     6.0f, 8.0f, 10.0f, 5.0f, 7.0f,
 };
-static const DemoPhase lbl_80366E88[10] = {
+static const DemoPhase g_salesCameraKeys[10] = {
     {200.0f, 0},
     {100.0f, 1},
     {120.0f, 2},
@@ -842,7 +842,7 @@ static const DemoPhase lbl_80366E88[10] = {
     {240.0f, 9},
 };
 static const char lbl_80366ED8[] = "DN_stadium_short_a.dat";
-static const CourseModeInfo clCSSceneAttract_rodata_80366EF0[21] = {
+static const CourseModeInfo g_salesPages[21] = {
     {0x1, -1, 0, 0, {0, 0}, 0x0, 0x0, lbl_806D7F78},
     {0x78, 0xD, 1, 0, {0, 0}, 0x0, 0x0, lbl_806D7F80},
     {0x78, 0xE, 1, 0, {0, 0}, 0x0, 0x0, lbl_806D7F88},
@@ -876,7 +876,7 @@ static const char lbl_80367194[] = "chara_luigi_null_joint";
 static const char lbl_803671AC[] = "chara_kinopio_null_joint";
 static const char lbl_803671C8[] = "chara_mamechi_null_joint";
 static const char lbl_803671E4[] = "chara_waluigi_null_joint";
-static const RaceKartDescR clCSSceneAttract_rodata_80367200[11] = {
+static const RaceKartDescR g_salesKarts[11] = {
     {0x00000000, lbl_803670E8, 1, 1},
     {0x00000003, lbl_80367100, 1, 1},
     {0x00000006, lbl_80367118, 1, 1},
@@ -889,7 +889,7 @@ static const RaceKartDescR clCSSceneAttract_rodata_80367200[11] = {
     {0x0000000C, lbl_803671C8, 0, 1},
     {0x0000000B, lbl_803671E4, 0, 1},
 };
-static const int lbl_80367284[48] = {
+static const int g_salesSpriteIds[48] = {
     0x000000D3, 0x00000139, 0x000000D4, 0x000000D7, 0x000000D8, 0x000000D6, 0x000000D1, 0x000000CF, 0x000000CE, 0x0000012D, 0x000000D0, 0x0000012C, 0x0000012E, 0x0000012F, 0x00000130, 0x000000D2, 0x00000131, 0x00000132, 0x00000133, 0x00000134, 0x00000135, 0x00000136, 0x00000137, 0x00000138, 0x000000D3, 0x00000139, 0x000000D4, 0x000000D7, 0x000000D8, 0x000000D6, 0x000000D1, 0x000000CF, 0x000000CE, 0x0000012D, 0x000000D0, 0x0000012C, 0x0000012E, 0x0000012F, 0x00000130, 0x000000D2, 0x00000131, 0x00000132, 0x00000133, 0x00000134, 0x00000135, 0x00000136, 0x00000137, 0x00000138,
 };
 static const Vec3R lbl_80367344 = {0.0f, 0.0f, 0.0f};
@@ -915,7 +915,7 @@ extern const char lbl_80367454[] = "NINTENDO_LOGO";
 extern const char lbl_80367464[] = "BNG_NAME";
 extern const char lbl_80367470[] = "NAMCO_LOGO";
 extern const char lbl_8036747C[] = "BNG_LOGO";
-extern const AttractEntry clCSSceneAttract_rodata_80367488[12] = {
+extern const AttractEntry g_attractStatusEntries[12] = {
     {11, 0, 0},
     {10, 0, 0},
     {13, 0, 0},

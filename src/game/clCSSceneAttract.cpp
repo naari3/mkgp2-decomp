@@ -1411,7 +1411,7 @@ public:
 
     void Preload(unsigned int i) {
         if (i < 80) {
-            SprCache_Get(&cache, clCSSceneAttract_rodata_803644D0[i].key);
+            SprCache_Get(&cache, g_attractSprites[i].key);
         }
     }
 };
@@ -1731,7 +1731,7 @@ struct StatusEntry {
     int pad;
 };
 
-#define STATUS_TABLE ((const StatusEntry *)clCSSceneAttract_rodata_80367488)
+#define STATUS_TABLE ((const StatusEntry *)g_attractStatusEntries)
 
 
 
@@ -3072,8 +3072,8 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
     if (id >= 80) {
         return;
     }
-    hw = sx * (0.5f * clCSSceneAttract_rodata_803644D0[id].w);
-    hh = sy * (0.5f * clCSSceneAttract_rodata_803644D0[id].h);
+    hw = sx * (0.5f * g_attractSprites[id].w);
+    hh = sy * (0.5f * g_attractSprites[id].h);
     if (rot != 0.0f) {
         float s = LookupSin(rot);
         float c = LookupCos(rot);
@@ -3091,7 +3091,7 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
     if (x - hw > 640.0f || x + hw < 0.0f || y - hh > 480.0f || x + hw < 0.0f) {
         return;
     }
-    e = (SprEntry *)&clCSSceneAttract_rodata_803644D0[id];
+    e = (SprEntry *)&g_attractSprites[id];
     res = SprCache_Get(&cache, e->key);
     if (res == 0) {
         return;
@@ -3132,17 +3132,17 @@ inline void clCSPartsSales::Update() {
     } else {
         this->keyT += 1.0f;
     }
-    if (this->keyT >= lbl_80366E88[this->keyIdx].time) {
+    if (this->keyT >= g_salesCameraKeys[this->keyIdx].time) {
         if (this->keyIdx == 9) {
-            this->keyT = lbl_80366E88[this->keyIdx].time - 1.0f;
+            this->keyT = g_salesCameraKeys[this->keyIdx].time - 1.0f;
         } else {
             this->keyIdx++;
             this->keyT = 0.0f;
         }
     }
-    this->cam = (SceneCam *)SceneCache_AcquireACamera(this->list, lbl_80366E88[this->keyIdx].id);
-    this->lobjs = SceneCache_AcquireModel(this->list, lbl_80366E88[this->keyIdx].id);
-    this->obj20 = SceneCache_AcquireNormal(this->list, lbl_80366E88[this->keyIdx].id);
+    this->cam = (SceneCam *)SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->lobjs = SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->obj20 = SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
         CamAnim_SetFrame((CourseCamAnim *)this->cam, this->keyT);
         CamAnim_Tick((CourseCamAnim *)this->cam);
@@ -3900,12 +3900,12 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         PSMTXIdentity(mtx[i]);
         uv[i].u = lbl_806D8064;
         uv[i].v = lbl_806D8064;
-        if (clCSSceneAttract_rodata_80367200[i].enabled) {
+        if (g_salesKarts[i].enabled) {
             drivers[i] = new RaceDriver;
             if (drivers[i] != 0) {
-                KartDriver_Init(drivers[i], 0, clCSSceneAttract_rodata_80367200[i].character, mtx[i], i, 0, 0);
+                KartDriver_Init(drivers[i], 0, g_salesKarts[i].character, mtx[i], i, 0, 0);
             }
-            effects[i] = new RaceTornado(0, drivers[i], lbl_806D8064, lbl_806D8064, clCSSceneAttract_rodata_80367200[i].character, 1, lbl_806D8064);
+            effects[i] = new RaceTornado(0, drivers[i], lbl_806D8064, lbl_806D8064, g_salesKarts[i].character, 1, lbl_806D8064);
             TireEffect_ResetSpin(effects[i], lbl_806D8064, lbl_806D8068);
             if (i == 0) {
                 g_playerRenderObj = (unsigned int)drivers[i];
@@ -3945,7 +3945,7 @@ void clCSPartsSales2::Update() {
     if (!this->done) {
         this->timer++;
     }
-    if (clCSSceneAttract_rodata_80366EF0[this->mode].time <= this->timer) {
+    if (g_salesPages[this->mode].time <= this->timer) {
         if (this->started == 0) {
             int next = this->mode + 1;
             if (next < 21) {
@@ -3993,16 +3993,16 @@ void clCSPartsSales2::Update() {
         }
     }
     {
-        int k = clCSSceneAttract_rodata_80366EF0[this->mode].f10 * 3;
+        int k = g_salesPages[this->mode].f10 * 3;
         fn_8002CFB8(lbl_806D7F70[k], lbl_806D7F70[k + 1], lbl_806D7F70[k + 2], 0);
     }
     {
         int next = this->mode + 1;
-        if (next < 21 && clCSSceneAttract_rodata_80366EF0[this->mode].time - 15 <= this->timer) {
+        if (next < 21 && g_salesPages[this->mode].time - 15 <= this->timer) {
             ((void (*)(RaceScene *, int))RaceScene_LoadModeModel)((RaceScene *)this, next);
         }
     }
-    if (clCSSceneAttract_rodata_80366EF0[this->mode].id != -1) {
+    if (g_salesPages[this->mode].id != -1) {
         if (this->objs[this->mode] != 0) {
             CamAnim_SetFrame((CourseCamAnim *)this->objs[this->mode], (float)this->timer);
             CamAnim_Tick((CourseCamAnim *)this->objs[this->mode]);
@@ -4044,8 +4044,8 @@ void clCSPartsSales2::Update() {
                 }
             }
             if (this->sprites[idx] == 0) {
-                if (lbl_80367284[idx] != -1) {
-                    this->sprites[idx] = new SceneSprite(lbl_80367284[idx], 1, 0);
+                if (g_salesSpriteIds[idx] != -1) {
+                    this->sprites[idx] = new SceneSprite(g_salesSpriteIds[idx], 1, 0);
                     this->spriteOn[idx] = 1;
                 }
             }
@@ -4122,7 +4122,7 @@ void clCSPartsSales2::Update() {
             if (this->drivers[i] != 0) {
                 void *jobj = 0;
                 if (this->models[this->mode] != 0) {
-                    jobj = ResolveJointByName(this->models[this->mode], (char *)clCSSceneAttract_rodata_80367200[i].joint);
+                    jobj = ResolveJointByName(this->models[this->mode], (char *)g_salesKarts[i].joint);
                 }
                 if (jobj != 0) {
                     float yaw0;
@@ -4138,7 +4138,7 @@ void clCSPartsSales2::Update() {
                     dist = Vec3_DistanceSqrt(&from, &to);
                     RenderObj_ItemStateMachine_Timed(this->drivers[i], 0, BuildOrientationFromYaw(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
                     col = 0;
-                    if (this->timer < clCSSceneAttract_rodata_80366EF0[this->mode].fC) {
+                    if (this->timer < g_salesPages[this->mode].fC) {
                         col = 0x20;
                     }
                     TornadoEffect_SetScalePairB0BC(this->effects[i], 0.0f, 1.0f);
@@ -4230,11 +4230,11 @@ void clCSPartsSales2::Draw() {
             unsigned char wave;
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             LObjList_ApplyForCObj(this->lists[this->mode]);
-            if (clCSSceneAttract_rodata_80366EF0[this->mode].transparent) {
+            if (g_salesPages[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
             }
             CObj_DebugVizPathFlush(this->objs[this->mode]);
-            if (this->env != 0 && clCSSceneAttract_rodata_80366EF0[this->mode].env) {
+            if (this->env != 0 && g_salesPages[this->mode].env) {
                 CourseEnvironment_RenderObjects_Timed(this->env);
                 Subsystem36c_DispatchPass2_Timed(this->env);
             }
@@ -4422,7 +4422,7 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
         }
         break;
     case 5: {
-        const RaceKartDescR *k = clCSSceneAttract_rodata_80367200;
+        const RaceKartDescR *k = g_salesKarts;
         for (i = 0; i < 11; i++) {
             if (arg == (int)k[i].character) {
                 self->drivers[i] = new KartDrv;
@@ -4461,8 +4461,8 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
         break;
     case 8:
         if (self->sprites[arg] == 0) {
-            if (lbl_80367284[arg] != -1) {
-                self->sprites[arg] = new SceneSprite(lbl_80367284[arg], 1, 0);
+            if (g_salesSpriteIds[arg] != -1) {
+                self->sprites[arg] = new SceneSprite(g_salesSpriteIds[arg], 1, 0);
                 self->spriteOn[arg] = 1;
             }
         }
@@ -4472,10 +4472,10 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
 extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
     const char *path;
 
-    if (clCSSceneAttract_rodata_80366EF0[mode].id == -1) {
+    if (g_salesPages[mode].id == -1) {
         return;
     }
-    path = ((const char *const *)&clCSSceneAttract_rodata_80364368)[clCSSceneAttract_rodata_80366EF0[mode].id];
+    path = ((const char *const *)&g_attractModelFiles)[g_salesPages[mode].id];
     LoadCam_(self, mode, path);
     if (self->lists[mode] == 0) {
         self->lists[mode] = new SceneCacheModel(path, 1);
@@ -4488,7 +4488,7 @@ extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
         if (self->models[mode] != 0) {
             clNormal3D_Exec(self->models[mode]);
         }
-        if (clCSSceneAttract_rodata_80366EF0[mode].id == 0x15) {
+        if (g_salesPages[mode].id == 0x15) {
             ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)lbl_80367668), 0x10);
             ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)lbl_8036767C), 0x10);
             ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)lbl_80367690), 0x10);
@@ -5069,7 +5069,7 @@ void clCSSceneAttract::Draw() {
             }
         }
         SpriteHandle_DrawSingleLayer(0);
-        if (clCSSceneAttract_rodata_80367488[index].on) {
+        if (g_attractStatusEntries[index].on) {
             float s = LUT_Sin12Bit(Saturate_Double(1.5f * bannerT, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
             CreditMgr_DrawCoinCreditBanner(0, 0xFFFFFF00 | ((unsigned int)(255.0f * s) & 0xFF), n);
@@ -5132,8 +5132,8 @@ clCSPartsSales::clCSPartsSales(int a)
     for (i = 0; i < 6; i++) {
         PSMTXIdentity(mtx[i]);
         drivers[i] = new KartDrv;
-        KartDriver_Init(drivers[i], 0, lbl_80364B10[i], mtx[i], i, 0, 0);
-        effects[i] = new TornadoFx(0, drivers[i], lbl_806D8064, lbl_806D8064, lbl_80364B10[i], 1, lbl_806D8064);
+        KartDriver_Init(drivers[i], 0, g_opDemoCharacters[i], mtx[i], i, 0, 0);
+        effects[i] = new TornadoFx(0, drivers[i], lbl_806D8064, lbl_806D8064, g_opDemoCharacters[i], 1, lbl_806D8064);
         jobjs[i] = 0;
         TornadoEffect_SetFlagC0(effects[i]);
         hidden[i] = 1;
@@ -5160,9 +5160,9 @@ clCSPartsSales::clCSPartsSales(int a)
     SetResourceLoadingFlag(1);
     for (j = 0; j < 10; j++) {
         void *o;
-        SceneCache_AcquireACamera(list, lbl_80366E88[j].id);
-        SceneCache_AcquireModel(list, lbl_80366E88[j].id);
-        if ((o = SceneCache_AcquireNormal(list, lbl_80366E88[j].id)) != 0) {
+        SceneCache_AcquireACamera(list, g_salesCameraKeys[j].id);
+        SceneCache_AcquireModel(list, g_salesCameraKeys[j].id);
+        if ((o = SceneCache_AcquireNormal(list, g_salesCameraKeys[j].id)) != 0) {
             clNormal3D_SetScale(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
@@ -5227,19 +5227,19 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
     entry.refCount = 1;
     switch (type) {
     case 0:
-        entry.obj = new SceneCacheNormal(((const char *const *)&clCSSceneAttract_rodata_80364368)[id], 0);
+        entry.obj = new SceneCacheNormal(((const char *const *)&g_attractModelFiles)[id], 0);
         if (entry.obj == 0) {
             return 0;
         }
         break;
     case 1:
-        entry.obj = new clCamera(((const char *const *)&clCSSceneAttract_rodata_80364368)[id]);
+        entry.obj = new clCamera(((const char *const *)&g_attractModelFiles)[id]);
         if (entry.obj == 0) {
             return 0;
         }
         break;
     case 2: {
-        clACamera *scene = new clACamera(((const char *const *)&clCSSceneAttract_rodata_80364368)[id]);
+        clACamera *scene = new clACamera(((const char *const *)&g_attractModelFiles)[id]);
         entry.obj = scene;
         if (scene == 0) {
             return 0;
@@ -5248,7 +5248,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
         break;
     }
     case 3:
-        entry.obj = new SceneCacheModel(((const char *const *)&clCSSceneAttract_rodata_80364368)[id], 1);
+        entry.obj = new SceneCacheModel(((const char *const *)&g_attractModelFiles)[id], 1);
         if (entry.obj == 0) {
             return 0;
         }

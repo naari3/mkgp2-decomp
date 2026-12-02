@@ -654,7 +654,7 @@ struct TexIdPair {
 /* .rodata 0x80362778..0x80362858 (record HUD). */
 extern const float clCSResultChallenge_rodata_80362778[3] = {0.0f, 0.0f, 0.0f};
 static const float sRecordModelPos[3] = {0.0f, 0.0f, -5.0f};
-extern const TexIdPair clCSResultChallenge_rodata_80362790[8] = {
+extern const TexIdPair g_challengeCupTexIds[8] = {
     {0, 0}, {0x8D, 0x92}, {0x8E, 0x93}, {0x8E, 0x93},
     {0x8F, 0x94}, {0, 0}, {0x8B, 0x90}, {0x8C, 0x91},
 };
@@ -681,9 +681,9 @@ extern "C" void clCSResultChallenge_Load(void) {
     TexMgr_Apply(&tm);
     int idx = g_cupId - 8;
     if (idx != 9 && idx != 6) {
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
+        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
         TexMgr_Apply(&tm);
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
+        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
         TexMgr_Apply(&tm);
     }
 }
@@ -1165,8 +1165,8 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         int len1, len2, n, m, total;
         float x0, x;
         flagC = 1;
-        len1 = strlen(GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
-        len2 = strlen(GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
+        len1 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
+        len2 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
         n = 1;
         if (param / 10 > 0) n = 2;
         if (param / 100 > 0) n = 3;
@@ -1190,8 +1190,8 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
             x += (float)m * w / (float)n;
         }
         TexMgr_SetPos(&texts[2], x, lbl_806D7CD0);
-        TexMgr_SetTexture((TextManager *)&texts[1], GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
-        TexMgr_SetTexture((TextManager *)&texts[2], GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
+        TexMgr_SetTexture((TextManager *)&texts[1], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
+        TexMgr_SetTexture((TextManager *)&texts[2], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
     }
     if (isJapanese() == 1) {
         texts[0].y = lbl_806D7CD4;
