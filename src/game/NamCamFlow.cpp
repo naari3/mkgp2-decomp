@@ -21,8 +21,8 @@
 #pragma force_active on
 static unsigned int NamCamFlow_droppedWeakTables[9] = {0};
 #pragma force_active reset
-short NamCamFlow_data_804E52C0[16] = {0};
-short NamCamFlow_data_804E52E0[8] = {0};
+short g_namCamTexCoords[16] = {0};
+short g_namCamQuadPos[8] = {0};
 #pragma explicit_zero_data reset
 short NamCamFlow_data_806D0010 = 305;
 short NamCamFlow_data_806D0012 = 140;
@@ -100,14 +100,14 @@ extern "C" void NamCamImage_Draw(NamCamImage *self) {
     int u1 = (int)(0.8f * (lbl_806DA588 - (float)right));
     int v0 = (int)(1.0666667f * (float)top);
     int v1 = (int)(1.0666667f * (lbl_806DA58C - (float)bottom));
-    NamCamFlow_data_804E52E0[0] = x0; NamCamFlow_data_804E52E0[1] = y0;
-    NamCamFlow_data_804E52E0[2] = x1; NamCamFlow_data_804E52E0[3] = y0;
-    NamCamFlow_data_804E52E0[4] = x1; NamCamFlow_data_804E52E0[5] = y1;
-    NamCamFlow_data_804E52E0[6] = x0; NamCamFlow_data_804E52E0[7] = y1;
-    NamCamFlow_data_804E52C0[0] = u0; NamCamFlow_data_804E52C0[1] = v0;
-    NamCamFlow_data_804E52C0[2] = u1; NamCamFlow_data_804E52C0[3] = v0;
-    NamCamFlow_data_804E52C0[4] = u1; NamCamFlow_data_804E52C0[5] = v1;
-    NamCamFlow_data_804E52C0[6] = u0; NamCamFlow_data_804E52C0[7] = v1;
+    g_namCamQuadPos[0] = x0; g_namCamQuadPos[1] = y0;
+    g_namCamQuadPos[2] = x1; g_namCamQuadPos[3] = y0;
+    g_namCamQuadPos[4] = x1; g_namCamQuadPos[5] = y1;
+    g_namCamQuadPos[6] = x0; g_namCamQuadPos[7] = y1;
+    g_namCamTexCoords[0] = u0; g_namCamTexCoords[1] = v0;
+    g_namCamTexCoords[2] = u1; g_namCamTexCoords[3] = v0;
+    g_namCamTexCoords[4] = u1; g_namCamTexCoords[5] = v1;
+    g_namCamTexCoords[6] = u0; g_namCamTexCoords[7] = v1;
     NamCamTexture_ctor(self->display.p);
     OverlayView_Setup(0);
     GXSetZCompLoc(0);
@@ -124,7 +124,7 @@ extern "C" void NamCamImage_Draw(NamCamImage *self) {
     GXSetVtxAttrFmt(0, 13, 1, 2, 8);
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(13, 2);
-    GXSetArray(13, NamCamFlow_data_804E52C0, 4);
+    GXSetArray(13, g_namCamTexCoords, 4);
     GXBegin(128, 0, 4);
     short halfWidth;
     halfWidth = (short)(lbl_806DA594 * NamCamFlow_data_806D0014);

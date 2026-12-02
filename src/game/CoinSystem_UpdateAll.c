@@ -52,9 +52,9 @@ typedef struct Coin {
 
 extern Coin *g_coinRows;
 extern int g_coinRowCount;
-extern int CoinSystem_bss_806D153C;
-extern int CoinSystem_bss_806D1540;
-extern int CoinSystem_bss_806D1544;
+extern int g_coinSparkDelay;
+extern int g_coinSparkAngleIdx;
+extern int g_coinSparkYIdx;
 extern unsigned char lbl_806D1548;
 extern unsigned char g_raceEnded;
 extern int g_coinsCollectedBySlot[];
@@ -152,8 +152,8 @@ void CoinSystem_UpdateAll(void)
         }
     }
 
-    if (CoinSystem_bss_806D153C != 0) {
-        CoinSystem_bss_806D153C--;
+    if (g_coinSparkDelay != 0) {
+        g_coinSparkDelay--;
     }
 
     for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
@@ -161,7 +161,7 @@ void CoinSystem_UpdateAll(void)
         case 0:
             if (c->timer > 0.0f) {
                 c->timer -= 1.0f;
-            } else if (CoinSystem_bss_806D153C == 0) {
+            } else if (g_coinSparkDelay == 0) {
                 c->state = 1;
                 c->timer = 0.0f;
                 c->cur.x = c->pos.x;
@@ -169,7 +169,7 @@ void CoinSystem_UpdateAll(void)
                 c->cur.z = c->pos.z;
                 c->spin = 0.0f;
                 c->scale = 0.0f;
-                CoinSystem_bss_806D153C = 5;
+                g_coinSparkDelay = 5;
             }
             break;
         case 1:
@@ -244,14 +244,14 @@ void CoinSystem_UpdateAll(void)
                 for (i = 0; i < 5; i++) {
                     if (c->sparks[i].life < 0.0f) {
                         c->sparks[i].life = 0.0f;
-                        c->sparks[i].x = 5.0f * LUT_Sin12Bit(360.0f * lbl_80495994[CoinSystem_bss_806D1540]);
-                        c->sparks[i].y = 10.0f * lbl_80495A94[CoinSystem_bss_806D1544];
-                        c->sparks[i].z = 5.0f * LUT_CosineDeg(360.0f * lbl_80495994[CoinSystem_bss_806D1540]);
-                        if (++CoinSystem_bss_806D1540 >= 64) {
-                            CoinSystem_bss_806D1540 = 0;
+                        c->sparks[i].x = 5.0f * LUT_Sin12Bit(360.0f * lbl_80495994[g_coinSparkAngleIdx]);
+                        c->sparks[i].y = 10.0f * lbl_80495A94[g_coinSparkYIdx];
+                        c->sparks[i].z = 5.0f * LUT_CosineDeg(360.0f * lbl_80495994[g_coinSparkAngleIdx]);
+                        if (++g_coinSparkAngleIdx >= 64) {
+                            g_coinSparkAngleIdx = 0;
                         }
-                        if (++CoinSystem_bss_806D1544 >= 48) {
-                            CoinSystem_bss_806D1544 = 0;
+                        if (++g_coinSparkYIdx >= 48) {
+                            g_coinSparkYIdx = 0;
                         }
                         break;
                     }
@@ -308,11 +308,11 @@ void CoinSystem_UpdateAll(void)
                 c->timer -= 1.0f;
             } else {
                 c->timer = 0.0f;
-                c->rot = 1.570796f * lbl_80495A94[CoinSystem_bss_806D1544] - 0.785398f;
+                c->rot = 1.570796f * lbl_80495A94[g_coinSparkYIdx] - 0.785398f;
                 c->scale = 0.0f;
                 c->state = (c->state == 8) ? 9 : 6;
-                if (++CoinSystem_bss_806D1544 >= 48) {
-                    CoinSystem_bss_806D1544 = 0;
+                if (++g_coinSparkYIdx >= 48) {
+                    g_coinSparkYIdx = 0;
                 }
             }
             break;

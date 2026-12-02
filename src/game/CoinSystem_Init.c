@@ -42,7 +42,7 @@ struct CoinProgress { unsigned char opaque[0x18]; int coins, coinGoal; };
 extern "C" {
 extern CoinNormal *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
 extern CoinRow *g_coinRows;
-extern int g_coinRowCount, CoinSystem_bss_806D153C, CoinSystem_bss_806D1540, CoinSystem_bss_806D1544;
+extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
 extern unsigned char lbl_806D1548[8];
 extern void *g_rankLog;
 extern int g_coinsCollectedBySlot[4];
@@ -136,7 +136,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     g_coinRows = (CoinRow *)FUN_8003b120(g_coinRowCount * sizeof(CoinRow));
     if (!g_coinRows) goto fail;
     CoinFill(table, mode);
-    CoinSystem_bss_806D153C = 0; CoinSystem_bss_806D1540 = 0; CoinSystem_bss_806D1544 = 0;
+    g_coinSparkDelay = 0; g_coinSparkAngleIdx = 0; g_coinSparkYIdx = 0;
     {
         CoinProgress *progress = RoundResult_GetInstance();
         progress->coinGoal = 0;

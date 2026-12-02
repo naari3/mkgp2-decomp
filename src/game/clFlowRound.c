@@ -194,7 +194,7 @@ struct RoundPos {
     float y;
 };
 
-RoundPos clFlowRound_data_8049AE70[4] = { { 6481, 6476, 84.0f, 200.0f }, { 6482, 6477, 208.0f, 260.0f }, { 6483, 6478, 323.0f, 200.0f }, { 6484, 6479, 456.0f, 260.0f } };
+RoundPos g_roundTilePos[4] = { { 6481, 6476, 84.0f, 200.0f }, { 6482, 6477, 208.0f, 260.0f }, { 6483, 6478, 323.0f, 200.0f }, { 6484, 6479, 456.0f, 260.0f } };
 struct RoundResPair {
     short a;
     short b;
@@ -215,7 +215,7 @@ static int s_roundAnim[18] = {
     401, 446, 442, 60, 128, 60, 62, 130, 62, 61, 129, 61, 59, 127, 114, 400, 445, 441
 };
 static short s_roundTitle[10] = { 6511, 6512, 6513, 6514, 6515, 6516, 6517, 6518, 0, 0 };
-short clFlowRound_Draw_data_8049AF8C[10] = {
+short g_cupRoundResRow[10] = {
     -1, 1, 3, 4, 5, 6, 7, 0,
     2, 0
 };
@@ -292,8 +292,8 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
         int anim;
         RoundResPair *param;
         RoundPos *pos;
-        pos = &clFlowRound_data_8049AE70[index];
-        param = &s_roundRes[clFlowRound_Draw_data_8049AF8C[g_cupId]][index];
+        pos = &g_roundTilePos[index];
+        param = &s_roundRes[g_cupRoundResRow[g_cupId]][index];
         anim = s_roundAnim[slot->variant];
         float offset = lbl_806D9D38;
         if (index == 2 || index == 4) offset = -lbl_806D9D38;
@@ -323,8 +323,8 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
         int anim;
         RoundResPair *param;
         RoundPos *pos;
-        pos = &clFlowRound_data_8049AE70[index];
-        param = &s_roundRes[clFlowRound_Draw_data_8049AF8C[g_cupId]][index];
+        pos = &g_roundTilePos[index];
+        param = &s_roundRes[g_cupRoundResRow[g_cupId]][index];
         anim = s_roundAnim[15 + slot->variant];
         float offset = lbl_806D9D38;
         if (index == 2 || index == 4) offset = -lbl_806D9D38;
@@ -355,8 +355,8 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
         int anim;
         RoundResPair *param;
         RoundPos *pos;
-        pos = &clFlowRound_data_8049AE70[index];
-        param = &s_roundRes[clFlowRound_Draw_data_8049AF8C[g_cupId]][index];
+        pos = &g_roundTilePos[index];
+        param = &s_roundRes[g_cupRoundResRow[g_cupId]][index];
         anim = s_roundAnim[12 + slot->variant];
         float offset = lbl_806D9D38;
         if (index == 2 || index == 4) offset = -lbl_806D9D38;
@@ -386,8 +386,8 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
         int anim;
         RoundResPair *param;
         RoundPos *pos;
-        pos = &clFlowRound_data_8049AE70[index];
-        param = &s_roundRes[clFlowRound_Draw_data_8049AF8C[g_cupId]][index];
+        pos = &g_roundTilePos[index];
+        param = &s_roundRes[g_cupRoundResRow[g_cupId]][index];
         anim = s_roundAnim[9 + slot->variant];
         float offset = lbl_806D9D40;
         if (index == 2 || index == 4) offset = -lbl_806D9D40;
@@ -418,8 +418,8 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
         int anim;
         RoundResPair *param;
         RoundPos *pos;
-        pos = &clFlowRound_data_8049AE70[index];
-        param = &s_roundRes[clFlowRound_Draw_data_8049AF8C[g_cupId]][index];
+        pos = &g_roundTilePos[index];
+        param = &s_roundRes[g_cupRoundResRow[g_cupId]][index];
         anim = s_roundAnim[6 + slot->variant];
         float offset = lbl_806D9D40;
         if (index == 2 || index == 4) offset = -lbl_806D9D40;
@@ -449,8 +449,8 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
         int anim;
         RoundResPair *param;
         RoundPos *pos;
-        pos = &clFlowRound_data_8049AE70[index];
-        param = &s_roundRes[clFlowRound_Draw_data_8049AF8C[g_cupId]][index];
+        pos = &g_roundTilePos[index];
+        param = &s_roundRes[g_cupRoundResRow[g_cupId]][index];
         anim = s_roundAnim[3 + slot->variant];
         float offset = lbl_806D9D38;
         if (index == 2 || index == 4) offset = -lbl_806D9D38;
@@ -513,7 +513,7 @@ void clFlowRound_Draw(RoundView *self) {
     SpriteHandle_DrawOnce(self->layer94, 5);
     SpriteHandle_DrawOnce(self->layerF4, 5);
 
-    cup = clFlowRound_Draw_data_8049AF8C[g_cupId];
+    cup = g_cupRoundResRow[g_cupId];
     SprSlot_Create(clFlowRound_data_806CFDF0[self->mirror], 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D4C, lbl_806D9D50);
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha158);
@@ -724,7 +724,7 @@ static inline void SetTitle(clFlowRound *self, int idx) {
     if (self->spr88 != 0 && self->x80 == 1) {
         self->x84 = idx;
         Sprite_SetupAnim(self->spr88, 0x1BF, 0, 0);
-        Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[clFlowRound_Draw_data_8049AF8C[g_cupId]]);
+        Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         fn_801A0550(self->spr88);
         SpriteAnim_SetFlag(self->spr88, 1);
     }
@@ -927,7 +927,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             if (self->spr88 != 0 && self->x80 == 1) {
                 self->x80 = 2;
                 Sprite_SetupAnim(self->spr88, 0x83, 0, 0);
-                Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[clFlowRound_Draw_data_8049AF8C[g_cupId]]);
+                Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
                 fn_801A0550(self->spr88);
             }
             self->x24 = 0;
@@ -995,7 +995,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             case 1:
                 if (self->slots[j].step == 0) {
                     self->slots[j].count++;
-                    self->slots[j].spr->x = (lbl_806D9D1C + clFlowRound_data_8049AE70[j].x) - (lbl_806D9D1C * (float)self->slots[j].count) / lbl_806D9D20;
+                    self->slots[j].spr->x = (lbl_806D9D1C + g_roundTilePos[j].x) - (lbl_806D9D1C * (float)self->slots[j].count) / lbl_806D9D20;
                     if (self->slots[j].count >= 12) {
                         self->slots[j].step++;
                         SpriteAnim_SetFlag(self->slots[j].spr, 1);
@@ -1003,9 +1003,9 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 }
                 break;
             case 5: {
-                pos = &clFlowRound_data_8049AE70[j];
+                pos = &g_roundTilePos[j];
                 dy = lbl_806D9D24;
-                res = &s_roundRes[clFlowRound_Draw_data_8049AF8C[g_cupId]][j];
+                res = &s_roundRes[g_cupRoundResRow[g_cupId]][j];
                 anim = s_roundAnim[self->slots[j].state];
                 if (j == 2 || j == 4) {
                     dy = ndy;
@@ -1083,7 +1083,7 @@ clFlowRound::clFlowRound() {
     Sprite *spr;
 
     SpriteSystem_EnsureInit();
-    cup = clFlowRound_Draw_data_8049AF8C[g_cupId];
+    cup = g_cupRoundResRow[g_cupId];
     SetSyncTarget(0x1B);
     PreloadResource(clFlowRound_Draw_data_8049AFA0[cup]);
     PreloadResource(clFlowRound_Draw_data_8049AFA0[cup] + 12);
@@ -1211,7 +1211,7 @@ clFlowRound::clFlowRound() {
         self->x80 = 0;
         self->x84 = 0;
         self->spr88 = new Sprite(0x84, 0, 0);
-        Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[clFlowRound_Draw_data_8049AF8C[g_cupId]]);
+        Sprite_SetAnimParam(self->spr88, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         fn_801A0550(self->spr88);
         spr = self->spr88;
         spr->x = lbl_806D9D10;
@@ -1235,7 +1235,7 @@ clFlowRound::~clFlowRound() {
         state->edge = 0;
     }
     FlowTimer_Set(lbl_806D9D48);
-    ReleaseResource(clFlowRound_Draw_data_8049AFA0[clFlowRound_Draw_data_8049AF8C[g_cupId]]);
+    ReleaseResource(clFlowRound_Draw_data_8049AFA0[g_cupRoundResRow[g_cupId]]);
     ReleaseResource(clFlowRound_data_806CFDF0[0]);
     Sprite_Destroy(spr160, 1);
     Sprite_Destroy(spr15C, 1);
