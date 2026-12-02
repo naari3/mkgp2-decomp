@@ -38,15 +38,15 @@ extern "C" void fn_8019C15C(MovementInit *k) {
     if (up.y < lbl_806D96D0) inverted = 1;
     else inverted = 0;
     if (Terrain_GetGroundHeightWithPenetration(&k->pos, &height, &normal, &terrain, lbl_806D973C) == 1) {
-        k->field2c4 = terrain;
-        k->field2c8 = terrain;
+        k->flagsL = terrain;
+        k->flagsR = terrain;
         if (k->field2bd == 0) {
-            float traction = Terrain_GetTractionFactor(k->field2c8);
-            float tractionB = Terrain_GetTractionFactor(k->field2c4);
+            float traction = Terrain_GetTractionFactor(k->flagsR);
+            float tractionB = Terrain_GetTractionFactor(k->flagsL);
             tractionB = tractionB + traction;
             traction = lbl_806D9704 * tractionB;
-            float slip = Terrain_GetSlipFactor(k->field2c8);
-            float slipB = Terrain_GetSlipFactor(k->field2c4);
+            float slip = Terrain_GetSlipFactor(k->flagsR);
+            float slipB = Terrain_GetSlipFactor(k->flagsL);
             slipB = slipB + slip;
             k->field2f0 = lbl_806D9704 * slipB;
             if (k->field2f4 > traction) {

@@ -129,7 +129,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     v298.Set(0.0f, 0.0f, 0.0f);
     v2a4.Set(0.0f, 0.0f, 0.0f);
     field2bc = 0; field2bd = 0;
-    field2c0 = 1; field2c4 = 1; field2c8 = 1;
+    field2c0 = 1; flagsL = 1; flagsR = 1;
     field2d4 = 35.0f; field2d8 = 1.0f; field2dc = 0;
     field2e0 = 0.0f; field2f4 = 1.0f; field2f0 = 1.0f;
     field2fc = 0; field2fd = 0; field2fe = 0;

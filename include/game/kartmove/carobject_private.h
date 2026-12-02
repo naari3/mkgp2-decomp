@@ -67,7 +67,7 @@ struct MovementInit {
     float wheelValues[4];
     InitVec v298, v2a4, v2b0;
     unsigned char field2bc, field2bd, field2be, pad2bf;
-    int field2c0, field2c4, field2c8, pad2cc, pad2d0;
+    int field2c0, flagsL, flagsR, pad2cc, pad2d0;
     float field2d4, field2d8;
     unsigned char field2dc, pad2dd[3];
     float field2e0, field2e4, field2e8, field2ec, field2f0, field2f4, field2f8;
