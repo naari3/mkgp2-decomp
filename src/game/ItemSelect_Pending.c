@@ -1,27 +1,7 @@
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
-typedef struct ItemSelect {
-    unsigned char pad00[0x1c];
-    int itemId;            /* 0x1C */
-    int hasItem;           /* 0x20 */
-    unsigned char pad24[0x30];
-    int slot;              /* 0x54 */
-    int lastSlot;          /* 0x58 */
-    int result;            /* 0x5C */
-    unsigned char spinning; /* 0x60 */
-    unsigned char active;  /* 0x61 */
-    unsigned char pad62[0x2];
-    int timer;             /* 0x64 */
-    unsigned char pad68[0x4];
-    int state;             /* 0x6C */
-    int queuedItem;        /* 0x70 */
-    unsigned char pad74[0x4];
-    void *hud;             /* 0x78 */
-    unsigned char playSE;  /* 0x7C */
-    unsigned char pad7d[0x3];
-    int cooldown;          /* 0x80 */
-    unsigned char dropped; /* 0x84 */
-} ItemSelect;
+#include "game/types/ItemSelectView.h"
+typedef ItemSelectView ItemSelect;
 
 #include "game/types/KartDriver.h"
 

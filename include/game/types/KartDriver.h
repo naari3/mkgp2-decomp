@@ -57,7 +57,12 @@ struct KartDriver {
     /* 0x175 */ unsigned char pad_175[0x3];
     /* 0x178 */ int a178;
     /* 0x17C */ void *matrixSource;  /* also: matrix */
-    /* 0x180 */ unsigned char pad_180[0x68];
+    /* 0x180 */ unsigned char pad_180[0x30];
+    /* 0x1B0 */ int gapToNext;  /* progress behind the next human (VS) */
+    /* 0x1B4 */ int gapToLeader;  /* progress behind the leading human (VS) */
+    /* 0x1B8 */ int wallHitTimer;
+    /* 0x1BC */ int humanRank;  /* place among the human karts (VS) */
+    /* 0x1C0 */ unsigned char pad_1C0[0x28];
     /* 0x1E8 */ int visible;
     /* 0x1EC */ unsigned char pad_1EC[0x4];
     /* 0x1F0 */ long currentState;
@@ -80,7 +85,9 @@ struct KartDriver {
     /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
     /* 0x2A0 */ unsigned char pad_2A0[0x11];
     /* 0x2B1 */ unsigned char noItems;
-    /* 0x2B2 */ unsigned char pad_2B2[0xE];
+    /* 0x2B2 */ unsigned char pad_2B2[0x6];
+    /* 0x2B8 */ unsigned char goalReached;
+    /* 0x2B9 */ unsigned char pad_2B9[0x7];
     /* 0x2C0 */ long currentItemId;
     /* 0x2C4 */ unsigned char pad_2C4[0x8];
     /* 0x2CC */ int coins;  /* also: section */
@@ -103,7 +110,7 @@ struct KartDriver {
     /* 0x348 */ unsigned char pad_348[0x14];
     /* 0x35C */ struct KartHelper *helper35C;
     /* 0x360 */ struct KartHelper *helper360;
-    /* 0x364 */ unsigned char pad_364[0x4];
+    /* 0x364 */ void *itemSelect;  /* the kart's ItemSelect */
     /* 0x368 */ unsigned char a368;
     /* 0x369 */ unsigned char pad_369[0xB];
     /* 0x374 */ int a374;
