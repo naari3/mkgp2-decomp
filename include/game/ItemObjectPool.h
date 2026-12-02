@@ -10,6 +10,7 @@ extern "C" {
 extern ItemObjectManager g_itemObjectManager;
 extern int ItemObject_bss_806D14D0;
 void *memset(void *, int, size_t);
+void SpriteSlot_Destroy(SpriteSlot *slot);
 #ifdef __cplusplus
 }
 #endif
@@ -41,6 +42,14 @@ static inline ItemObject *ItemPool_SetTick(ItemObject *item, void (*tick)(ItemOb
     }
     item->tick = tick;
     return item;
+}
+
+static inline void ItemPool_Release(ItemObject *item)
+{
+    if (item != 0) {
+        SpriteSlot_Destroy(&item->sprite);
+        item->inUse = 0;
+    }
 }
 
 #endif /* GAME_ITEMOBJECTPOOL_H */
