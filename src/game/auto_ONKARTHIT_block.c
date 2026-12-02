@@ -3274,12 +3274,6 @@ typedef struct PfsKartView {
     unsigned char coinPenaltyFD;/* 0xfd */
 } PfsKartView;
 
-/* fakematch (hand): the saved matrix m and the compose buffer c share one
- * struct, so that c escaping through TornadoEffect_ComposeRenderMatrix keeps
- * the 13 unread slots of m in memory.
- * natural: two matrix objects of a class type (the function is C++, see
- * PfsVec below); what their copy looked like in source is not known. */
-
 C_REGION_END
 #pragma cplusplus on
 /* The game's vector class: its empty destructor is dtor_80036E40 (the two
@@ -3314,11 +3308,15 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     PfsVec v_na;
     PfsVec v_nb;
     Vec3 v304;                  /* sp+0x18 */
-    /* fakematch (hand): volatile keeps the two mode snapshots in stack slots
-     * across the call (lwz r5 / lwz r0, stw 0x14 / stw 0x10).
-     * natural: unknown; plain locals take r29, struct members go through r0. */
-    volatile unsigned int modeA;/* sp+0x14: mov->mode2c4 snapshot */
-    volatile unsigned int modeB;/* sp+0x10: mov->mode2c8 snapshot */
+    /* fakematch (hand): the two mode snapshots are written and read through
+     * pointer locals, which keeps them in stack slots across the call
+     * (lwz r5 / lwz r0, stw 0x14 / stw 0x10; docs/regalloc_patterns.md
+     * section 131). natural: unknown; plain locals take r29, struct members
+     * go through r0. */
+    unsigned int modeA;         /* sp+0x14: mov->mode2c4 snapshot */
+    unsigned int modeB;         /* sp+0x10: mov->mode2c8 snapshot */
+    unsigned int *pmA = &modeA;
+    unsigned int *pmB = &modeB;
     KartDriverBusView *drv;
     ItemSecondaryLane *sl;
     void *t;
@@ -3356,10 +3354,10 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     if (self->slowTimerF8 > 0) {
         self->slowTimerF8--;
     }
-    modeA = self->movement->mode2c4;
-    modeB = self->movement->mode2c8;
+    *pmA = self->movement->mode2c4;
+    *pmB = self->movement->mode2c8;
     if (KartMovement_CalcSpeedWithCoinBonus(self->movement, 0) > 0.0f) {
-        if (fwdSpeed < 0.999f || modeA == 4 || modeB == 4) {
+        if (fwdSpeed < 0.999f || *pmA == 4 || *pmB == 4) {
             if (self->slowTimerF8 <= 0) {
                 self->decayE4 *= -1.0f;
                 fwdSpeed = 0.7f * self->decayE4;

@@ -4165,3 +4165,7 @@ Two marked fakematches in `game/auto_ONKARTHIT_block.c` were one fact seen from 
 **Sign to look for:** a copy into a local that needs named temporaries to get "N loads first"; locals that only stay in memory when packed into one struct or marked volatile; a struct of unrelated float blocks.
 
 **Bookkeeping.** Adding or removing locals renumbers the unit's `@N` symbols: `tools/extab_renumber.py SRC --write`, then check the data keys by hand (`objdump -t` of the object, the `@N` in .data/.rodata). `--write` can put an extab name on a key that a data rename used (here `@3120`): re-add the data name under its new number.
+
+**Scalars too (KartItem_PerFrameStep, two mode snapshots).** Two `volatile unsigned int` locals that had to sit in stack slots across a call (`stw 0x14 / stw 0x10`, reloaded after the call) come out the same as plain locals written and read through pointer locals (`unsigned int a; unsigned int *pa = &a; *pa = ...; if (*pa == 4)`): 100% without `volatile`. A reload straight after the store, with no call in between, is NOT reproduced this way (the sqrtf result slot in KartItem_Tick is forwarded, one `lfs` short); that one needs the `volatile float y` of the SDK's sqrtf.
+
+**Tried here without result.** CarObject_HandleItemEffect expands one cancel routine three times with three colourings. One body for all three sites gives 99.41% at best; calling it through one, two or three wrapper levels (all 64 combinations of depth per site) changes nothing beyond the first wrapper, so nesting depth is not what tells the three sites apart.
