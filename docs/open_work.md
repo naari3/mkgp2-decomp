@@ -227,6 +227,9 @@ Tried without result this round:
   0x803C3CF0 table in the unit, `tens` declared at the top or after
   sprites[4], computed with `digit`, written inline in the store: 38 to 40;
   `(input % 100) / 10` is 54.
+- ItemAliasSpriteDraw one-element range: `DrawPrimarySprite(this)` or via a
+  `self = this` copy is 92 lines; the inline returning its argument, 92; an
+  inline member `DrawPrimary()` (called on `this` or `self`), 92 to 102.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
