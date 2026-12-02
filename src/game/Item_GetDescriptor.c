@@ -12,7 +12,7 @@
  *
  * The two fns differ only by which struct field they fetch
  * (Item_GetDescriptorFieldC -> field_C, Item_GetDescriptorField8 ->
- * field_8). Both live in the `game` lib (CW 1.3.2) and each carries its
+ * tier). Both live in the `game` lib (CW 1.3.2) and each carries its
  * own extab/extabindex entry (Has Large Frame: Yes); `#pragma exceptions
  * on` lets CW auto-emit them so they match the original layout.
  */
@@ -23,7 +23,7 @@ extern unsigned int g_itemIdToIndexTable[0x148];
 struct ItemDescriptor {
     unsigned int nameMsgId;
     unsigned int pad_4;
-    unsigned int field_8;
+    unsigned int tier;
     unsigned int field_C;
 };
 
@@ -56,7 +56,7 @@ unsigned int Item_GetDescriptorField8(unsigned int itemDestId) {
         aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
-    return lbl_803DC530[descriptorIndex].field_8;
+    return lbl_803DC530[descriptorIndex].tier;
 }
 
 #pragma exceptions reset

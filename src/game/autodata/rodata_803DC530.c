@@ -128,7 +128,7 @@ extern char lbl_806DBD84[];
 /* layout as declared in src/game/Item_GetDescriptor.c */
 typedef struct ItemDescriptor {
     unsigned int pad[2];
-    unsigned int field_8;
+    unsigned int tier;
     unsigned int field_C;
 } ItemDescriptor;
 

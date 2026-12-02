@@ -341,7 +341,7 @@ public:
     virtual void Update() {
         ParamValues *p;
         int next;
-        int field8;
+        int tier;
         int fieldC;
         int icon8;
         int iconC;
@@ -428,12 +428,12 @@ public:
             fn_80168A4C(text, "\202q\202x\201F%f", 100.0f, 170.0f, p->v[4]);
             fn_80168A4C(text, "\202q\202y\201F%f", 100.0f, 194.0f, p->v[5]);
             fn_80168A4C(text, "\202r\201@\201F%f", 100.0f, 218.0f, p->v[6]);
-            field8 = Item_GetDescriptorField8(item);
+            tier = Item_GetDescriptorField8(item);
             fieldC = Item_GetDescriptorFieldC(item);
-            if (field8 < 0) icon8 = -1;
-            else icon8 = field8 + 0x503;
+            if (tier < 0) icon8 = -1;
+            else icon8 = tier + 0x503;
             iconC = fieldC < 0 ? -1 : fieldC + 0x4f3;
-            params = fn_8013BEC8(field8);
+            params = fn_8013BEC8(tier);
             fn_8016918C(text, 0x8c7, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
             fn_80169468(text, 0x8c9, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
             int icon = fn_8013BF70(g_cupId, 0);
