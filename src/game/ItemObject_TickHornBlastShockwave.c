@@ -116,7 +116,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
                     memcpy(&hit, self, sizeof(ItemObject));
                     hit.kind = 0x2A;
                     hit.sprite.cls = 0x9B;
-                    ((HornWork *)hit.work)->unk_0F0 = w->unk_0F0;
+                    ((HornWork *)hit.work)->aliased = w->aliased;
                     Vec3_Copy(&hit.position, &self->position);
                     hit.scale = 200.0f;
                     Item_PropagateHitToDriversInRadius(&hit, w->driver);

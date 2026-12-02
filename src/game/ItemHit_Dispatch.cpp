@@ -12,7 +12,8 @@ typedef struct ItemKindEntry {
     unsigned char pad11[3];
 } ItemKindEntry;
 
-#include "game/types/ItemObjectCopy.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 
 struct KartHitSink {
     virtual unsigned char onHit(void *item, int arg); /* vtable +0x8 */
@@ -45,22 +46,19 @@ extern void Vec3_ScaleXZ(Vec *dst, const Vec *src, float s);
 extern unsigned char *DrawEffect_SpawnByType(int type);
 }
 
-#define F(o) (*(float *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define P(o) (*(unsigned char **)(self + (o)))
-#define KIND (*(int *)(self + 0x8))
 
-static inline unsigned char *ItemHit_GetContactKart(unsigned char *self)
+static inline unsigned char *ItemHit_GetContactKart(ItemObject *self)
 {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int slot;
 
     if (self == 0) {
         return 0;
     }
-    if (S8(0x174) == 0) {
+    if (w->contactState == 0) {
         return 0;
     }
-    slot = *(int *)(self + 0x170);
+    slot = w->contactSlot;
     if (slot == -1) {
         return 0;
     }
@@ -92,9 +90,10 @@ static inline unsigned char Kart_IsFinalLapCoinJump(unsigned char *kart)
     return 0;
 }
 
-extern "C" void ItemHit_Dispatch(unsigned char *self, signed char kind, Vec *pos, unsigned char *kart)
+extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, unsigned char *kart)
 {
-    ItemObjectCopy copy;
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemObject copy;
     Vec out;
     Vec kp;
     Vec jp;
@@ -117,45 +116,45 @@ extern "C" void ItemHit_Dispatch(unsigned char *self, signed char kind, Vec *pos
     target = 0;
     if (kart != 0) {
         target = kart;
-    } else if (*(int *)(self + 0x170) != -1) {
+    } else if (w->contactSlot != -1) {
         target = ItemHit_GetContactKart(self);
     }
     if (target == 0) {
         return;
     }
-    if (S8(0x1DC) == 0) {
+    if (w->aliased == 0) {
         hit = (*(KartHitSink **)(target + 0x308))->onHit(self, -1);
     } else {
-        alias = ItemAlias_SourceToDest(ItemAlias_HitRemapLookup(KIND));
-        if (KIND == 0x63) {
+        alias = ItemAlias_SourceToDest(ItemAlias_HitRemapLookup(self->kind));
+        if (self->kind == 0x63) {
             alias = 0x14;
         }
         memcpy(&copy, self, 0x1EC);
-        *(int *)(copy.b + 0x8) = alias;
-        if (*(int *)(self + 0x1E0) != 0 && *(int *)(self + 0x1E0) != 0xFF) {
-            *(int *)(copy.b + 0x8) = *(int *)(self + 0x1E0);
-            copy.b[0x1DC] = 1;
+        copy.kind = alias;
+        if (w->aliasKind != 0 && w->aliasKind != 0xFF) {
+            copy.kind = w->aliasKind;
+            ((ItemWorkCommon *)copy.work)->aliased = 1;
         }
         hit = (*(KartHitSink **)(target + 0x308))->onHit(&copy, -1);
     }
     if (hit) {
         flag = 1;
-        if (KIND == 0x52 || KIND == 0x53) {
+        if (self->kind == 0x52 || self->kind == 0x53) {
             flag = 0;
         }
-        HitMessageOverlay_Show(P(0x184), target, flag);
-        fn_8023D21C(target, KIND, self[0x1C]);
+        HitMessageOverlay_Show(w->driver, target, flag);
+        fn_8023D21C(target, self->kind, self->sprite.cls);
     }
     if (pos == 0) {
         Mtx44_GetTranslation_RowMajor(&kp, KartDriver_GetKartRootMtx(target));
-        if (g_itemDescriptorTable[self[0x1C]].hasJoint) {
-            if (!JointByName_GetWorldPosition(&jp, self + 0x14, g_itemDescriptorTable[self[0x1C]].joint)) {
-                Vec3_Copy(&jp, self + 0xA0);
+        if (g_itemDescriptorTable[self->sprite.cls].hasJoint) {
+            if (!JointByName_GetWorldPosition(&jp, &self->sprite, g_itemDescriptorTable[self->sprite.cls].joint)) {
+                Vec3_Copy(&jp, &self->position);
             }
         } else {
-            Vec3_Copy(&jp, self + 0xA0);
+            Vec3_Copy(&jp, &self->position);
         }
-        r = F(0xC4) * g_itemDescriptorTable[self[0x1C]].radius;
+        r = self->scale * g_itemDescriptorTable[self->sprite.cls].radius;
         if (r < 0.0f) {
             r = 1.0f;
         }
@@ -236,7 +235,7 @@ extern "C" void ItemHit_Dispatch(unsigned char *self, signed char kind, Vec *pos
         return;
     }
     e = 0;
-    switch (g_itemClassTable[KIND].effect) {
+    switch (g_itemClassTable[self->kind].effect) {
     case 2:
         e = DrawEffect_SpawnByType(2);
         break;

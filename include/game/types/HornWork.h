@@ -18,7 +18,7 @@ struct HornWork {
     /* 0x09C */ unsigned char pad_09C[0x4];
     /* 0x0A0 */ signed char launch;
     /* 0x0A1 */ unsigned char pad_0A1[0x4F];
-    /* 0x0F0 */ unsigned char unk_0F0;  /* copied into the hit item */
+    /* 0x0F0 */ signed char aliased;  /* hits as another kind (ItemWorkCommon) */
 };
 
 #endif /* GAME_TYPES_HORNWORK_H */
