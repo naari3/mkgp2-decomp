@@ -9,16 +9,16 @@ extern "C" {
 extern const float lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7FC;
 extern const int lbl_806DA848;
 BuyMode *PcbLink_GetInstance();
-PanelText *fn_80146000(void *, int);
+PanelText *PtrVec_At(void *, int);
 
 void ChoicePanel_Choose(void *, int, int); void ChoicePanel_Close(void *);
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void FlowPanel_Close(void *); int MsgPopup_GetCurrent();
-void fn_8023CFC8(void *); void fn_80232284(ItemMsgWnd *, float);
+void fn_8023CFC8(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
 void *TextRenderer_GetInstance(); void TextRenderer_Draw(void *, void *, int);
 void ChoicePanel_Update(void *, int, int); void fn_8024E094(void *);
-void fn_801D9B70(void *, unsigned char); void fn_8023CDA8(CoinPrompt *);
+void fn_801D9B70(void *, unsigned char); void SceneObj_Update(CoinPrompt *);
 }
 static inline void SetPanelTextPosition(TextManager *tm, float x, float y) {
     tm->scaleX = x;
@@ -26,12 +26,12 @@ static inline void SetPanelTextPosition(TextManager *tm, float x, float y) {
 }
 static inline void PanelPosition(CardChoicePanel *p, float px, float py, float px2, float py2) {
     p->x = px; p->y = py; p->x2 = px2; p->y2 = py2;
-    SetPanelTextPosition(fn_80146000(p->pad + 4, 0)->p, p->x, p->y);
-    SetPanelTextPosition(fn_80146000(p->pad + 4, 1)->p, p->x2, p->y2);
-    TexMgr_SetPos(fn_80146000(p->group50, 0)->p, p->x + p->offset[0], p->y + p->offset[1]);
-    TexMgr_SetPos(fn_80146000(p->group50, 1)->p, p->x + p->offset[2], p->y + p->offset[3]);
-    TexMgr_SetPos(fn_80146000(p->group50, 2)->p, p->x2 + p->offset[4], p->y2 + p->offset[5]);
-    TexMgr_SetPos(fn_80146000(p->group50, 3)->p, p->x2 + p->offset[6], p->y2 + p->offset[7]);
+    SetPanelTextPosition(PtrVec_At(p->pad + 4, 0)->p, p->x, p->y);
+    SetPanelTextPosition(PtrVec_At(p->pad + 4, 1)->p, p->x2, p->y2);
+    TexMgr_SetPos(PtrVec_At(p->group50, 0)->p, p->x + p->offset[0], p->y + p->offset[1]);
+    TexMgr_SetPos(PtrVec_At(p->group50, 1)->p, p->x + p->offset[2], p->y + p->offset[3]);
+    TexMgr_SetPos(PtrVec_At(p->group50, 2)->p, p->x2 + p->offset[4], p->y2 + p->offset[5]);
+    TexMgr_SetPos(PtrVec_At(p->group50, 3)->p, p->x2 + p->offset[6], p->y2 + p->offset[7]);
     SetPanelTextPosition(p->center,
         p->x + 0.5f * (p->x2 - p->x),
         p->y + 0.5f * (p->y2 - p->y));
@@ -58,7 +58,7 @@ extern PlayerData g_playerData;
 int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
 void fn_8024E1DC(void *); void ChoicePanel_Choose(void *, int, int);
-void ChoicePanel_Close(void *); void fn_80232284(ItemMsgWnd *, float);
+void ChoicePanel_Close(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
 void *ItemDisplay_GetOrCreate(); void fn_8020AAD4(void *);
 void fn_8023CFC8(void *); void card_save_trigger(int);
@@ -110,13 +110,13 @@ clMnCardT01::clMnCardT01(int arg)
     fn_8023CCF8(prompt.p, lbl_806DA7EC, lbl_806DA7E8);
     fn_8023CD24(prompt.p, lbl_806DA810, lbl_806DA7E8);
     fn_8023CCCC(prompt.p, lbl_806DA7E4, lbl_806DA7E8);
-    fn_8023CDA8(prompt.p);
+    SceneObj_Update(prompt.p);
     fn_8023CFD4(prompt.p);
     *((unsigned char *)window.p + 0x20) = 1;
 }
 
 clMnCardT01::~clMnCardT01() {
-    fn_80232284(ItemMsg_Get(), lbl_806DA800);
+    clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
     if (detail) {
         fn_80161F28(detail, 1);
     }
@@ -177,7 +177,7 @@ void clMnCardT01::Select() {
         }
     }
     if (self->timer > 0) self->timer--;
-    fn_80232284(ItemMsg_Get(), self->timer / lbl_806DA81C);
+    clTimerDisp_SetTime(ItemMsg_Get(), self->timer / lbl_806DA81C);
     UiSE_CountdownTick(self->timer);
     if (old != self->cursor) UiSE_SelectChange();
     if (self->timer <= 0) {
@@ -190,7 +190,7 @@ void clMnCardT01::Select() {
     return;
 purchase:
     fn_8020AAD4(ItemDisplay_GetOrCreate());
-    fn_80232284(ItemMsg_Get(), lbl_806DA800);
+    clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
     fn_8023CFC8(self->prompt.p); ChoicePanel_Close(self->detail); UiSE_Decide2();
     self->state = 6; self->subState = 1;
     card_save_trigger(0);
@@ -272,7 +272,7 @@ void clMnCardT01::Update() {
         if (*((unsigned char *)self->counter + 8) == 1) self->state = 2;
         break;
     case 7:
-        fn_8023CFC8(self->prompt.p); fn_80232284(ItemMsg_Get(), lbl_806DA800);
+        fn_8023CFC8(self->prompt.p); clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
         if (self->detail->state == 6) self->state = 8;
         break;
     case 8: self->finishState = 1; self->state = -1; break;
@@ -288,7 +288,7 @@ void clMnCardT01::Update() {
     }
     fn_8024E094(self->counter);
     UpdateKart(self->window.p);
-    fn_8023CDA8(self->prompt.p);
+    SceneObj_Update(self->prompt.p);
 }
 
 extern "C" { void ChoicePanel_Draw(void *); void fn_8024E05C(void *); void FlowPanel_Draw(void *); void fn_8023CD54(void *); }

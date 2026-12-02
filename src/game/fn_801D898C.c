@@ -18,7 +18,7 @@ extern int Item_GetDescriptorField8(int item);
 extern int Item_GetDescriptorFieldC(int item);
 extern int Item_GetDescriptorField0(int item, int variant);
 extern void Sprite_SetAnimParam(void *sprite, short id, short value);
-extern int fn_8023DAA8(int item);
+extern int Item_GetLocalizedName(int item);
 extern const char *Item_GetLocalizedAsset(int id, int variant);
 
 void fn_801D898C(ItemInfoPanel *self, int item, unsigned char loadText)
@@ -45,7 +45,7 @@ void fn_801D898C(ItemInfoPanel *self, int item, unsigned char loadText)
         self->anim158 = a;
     }
     if (loadText) {
-        self->itemName = fn_8023DAA8(item);
+        self->itemName = Item_GetLocalizedName(item);
         for (i = 0; i < 3; i++) {
             self->texts[i].asset = Item_GetLocalizedAsset(item, i);
         }

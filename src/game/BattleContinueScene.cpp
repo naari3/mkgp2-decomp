@@ -114,17 +114,17 @@ void fn_8023CCF8(CoinPrompt *p, float a, float b);
 void fn_8023CD24(CoinPrompt *p, float a, float b);
 void fn_8023CCCC(CoinPrompt *p, float a, float b);
 void fn_8023CD54(CoinPrompt *p);
-void fn_8023CDA8(CoinPrompt *p);
+void SceneObj_Update(CoinPrompt *p);
 void fn_8023CFD4(CoinPrompt *p);
 void fn_8023CFC8(CoinPrompt *p);
-void fn_80232284(ItemMsgWnd *wnd, float t);
+void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void fn_802321D4(ItemMsgWnd *wnd);
 void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
 void ChoicePanel_Close(CoinPopupDetail *p);
 void fn_80161F28(CoinPopupDetail *p, int flag);
 void ChoicePanel_Draw(CoinPopupDetail *p);
 void ChoicePanel_Update(CoinPopupDetail *p, int dir, int b);
-void **fn_80146000(void *list, int index);
+void **PtrVec_At(void *list, int index);
 void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void fn_8020AAD4(ItemDisplay *d);
@@ -203,12 +203,12 @@ inline void CoinPopupDetail::SetRect(float x0, float y0, float x1, float y1) {
     rect[1] = y0;
     rect[2] = x1;
     rect[3] = y1;
-    SetXY((Sprite *)*fn_80146000(list04, 0), rect[0], rect[1]);
-    SetXY((Sprite *)*fn_80146000(list04, 1), rect[2], rect[3]);
-    TexMgr_SetPos((TextManager *)*fn_80146000(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
-    TexMgr_SetPos((TextManager *)*fn_80146000(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
-    TexMgr_SetPos((TextManager *)*fn_80146000(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
-    TexMgr_SetPos((TextManager *)*fn_80146000(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
+    SetXY((Sprite *)*PtrVec_At(list04, 0), rect[0], rect[1]);
+    SetXY((Sprite *)*PtrVec_At(list04, 1), rect[2], rect[3]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
     SetXY(center, 0.5f * (rect[2] - rect[0]) + rect[0], 0.5f * (rect[3] - rect[1]) + rect[1]);
 }
 
@@ -332,7 +332,7 @@ void clRsContinueTaskBT::Select() {
     noCred = IsNoCredit();
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     UiSE_CountdownTick((int)timeLeft);
-    fn_80232284(ItemMsg_Get(), timeLeft);
+    clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
     if (timeLeft > lbl_806DC05C && noCred && noCredit != noCred && !started && cursor > 0) {
         TweenI_Set(fader.p, 0, 0xF, 0xF);
         started = 1;
@@ -456,7 +456,7 @@ void clRsContinueTaskBT::Update() {
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
         UiSE_CountdownTick((int)timeLeft);
-        fn_80232284(ItemMsg_Get(), timeLeft);
+        clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
         if (CountFlagged__21clCSPartsContPlayerBTFv(waiter) == 0 && waiting == 0) {
             waiting = 1;
             field38 = 0;
@@ -525,7 +525,7 @@ void clRsContinueTaskBT::Update() {
     }
     waiter->Update();
     list.p->Update();
-    fn_8023CDA8(prompt.p);
+    SceneObj_Update(prompt.p);
     if (detail) {
         if (state == 6) {
             ChoicePanel_Update(detail, 0, 0);

@@ -158,9 +158,9 @@ void CoinContinue::Update() {
     case 2:
         if (detail.p->state == 6) {
             fn_8020AAD4(ItemDisplay_GetOrCreate());
-            FadeObj *o = *(FadeObj **)fn_80146000(&objs, 0);
+            FadeObj *o = *(FadeObj **)PtrVec_At(&objs, 0);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
-            o = *(FadeObj **)fn_80146000(&objs, 1);
+            o = *(FadeObj **)PtrVec_At(&objs, 1);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
             state = 3;
         }
@@ -168,11 +168,11 @@ void CoinContinue::Update() {
     case 3:
         break;
     }
-    fn_80232284(ItemMsg_Get(), timer);
+    clTimerDisp_SetTime(ItemMsg_Get(), timer);
     if (state != 1) {
         ChoicePanel_Update(detail.p, 0, 0);
     }
-    fn_8023CDA8(prompt.p);
+    SceneObj_Update(prompt.p);
     for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
         (*it)->Tick();
     }
@@ -665,7 +665,7 @@ void clCSSceneAccoladeTA::Update() {
     }
     timer += lbl_806DB07C;
     Sprite_AdvanceAnim(course.p, lbl_806DB0E4);
-    fn_8023CDA8(prompt.p);
+    SceneObj_Update(prompt.p);
     RumbleUpdate();
     Blink *b = blink.p;
     if (b->active) {

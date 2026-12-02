@@ -93,14 +93,14 @@ extern InputState *g_pInputState;
 extern RefillSingleton *lbl_806D1A88;
 void RefillChoice_MoveCursor(RefillChoice *, int);
 void RefillChoice_Update(RefillChoice *);
-int fn_8023D844(int, int);
-unsigned char fn_8023D860(int);
-int fn_8023D7A8(int);
+int ItemUnlock_Get(int, int);
+unsigned char ItemUnlock_Contains(int);
+int ItemUnlock_FindColumn(int);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *, int);
 int Item_GetDescriptorField0(int, void *);
 int Item_GetDescriptorFieldC(int);
 int Item_GetDescriptorField8(int);
-const char *fn_8023DAA8(int);
+const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
 void SpriteAnimParamBlock_Reload(void *, int);
 void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
@@ -128,7 +128,7 @@ void UiSE_KeyPress();
 void UiSE_Decide2();
 void UiSE_CursorMove();
 void UiSE_SelectChange();
-void fn_80232284(RefillSingleton *, float);
+void clTimerDisp_SetTime(RefillSingleton *, float);
 void fn_8023F1C8(void *);
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
 int ItemSelectState_data_806D0728 = 81;
@@ -195,7 +195,7 @@ static inline int RefillItem(int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
-    if (column >= 10) return fn_8023D844(character, row);
+    if (column >= 10) return ItemUnlock_Get(character, row);
     const int (*items)[10] = ItemSelectState_rodata_803DC180;
     return items[row][column];
 }
@@ -206,7 +206,7 @@ static inline int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
-    if (column >= 10) return fn_8023D844(character, row);
+    if (column >= 10) return ItemUnlock_Get(character, row);
     return items[row][column];
 }
 static inline void SelectChoice(RefillChoice *choice, int slot, const int *resources) {
@@ -337,9 +337,9 @@ static inline void SetTextAlpha(ItemGridState *self, int alpha) {
 static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, int *ids, int i) {
     int id;
     unsigned char found;
-    if(fn_8023D860(player->selected[i])==1) {
+    if(ItemUnlock_Contains(player->selected[i])==1) {
         int character=g_characterId;
-        id=fn_8023D844(character,fn_8023D7A8(player->selected[i]));
+        id=ItemUnlock_Get(character,ItemUnlock_FindColumn(player->selected[i]));
         if(player->unlockFlags[id]==0) {
             int j;
             const int *p=ItemGridState_Init_rodata_803DC174;
@@ -364,7 +364,7 @@ static inline int ChoiceItem(RefillChoice *self) {
     int column = self->column;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
-    if (column >= 10) return fn_8023D844(character, row);
+    if (column >= 10) return ItemUnlock_Get(character, row);
     return ItemSelectState_rodata_803DC180[row][column];
 }
 static inline unsigned char ChoiceOccupied(RefillChoice *self) {
@@ -404,7 +404,7 @@ static inline int ChoiceItemRC(int row, int column) {
     int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
-    if (column >= 10) return fn_8023D844(character, row);
+    if (column >= 10) return ItemUnlock_Get(character, row);
     return ItemSelectState_rodata_803DC180[row][column];
 }
 
@@ -591,7 +591,7 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
                 int row = self->row;
                 int column = self->column;
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItemRC(row, column));
-                TexMgr_SetTexture(self->text[0], fn_8023DAA8(descriptor));
+                TexMgr_SetTexture(self->text[0], Item_GetLocalizedName(descriptor));
                 TexMgr_SetTexture(self->text[1], Item_GetLocalizedAsset(descriptor, 0));
                 TexMgr_SetTexture(self->text[2], Item_GetLocalizedAsset(descriptor, 1));
                 TexMgr_SetTexture(self->text[3], Item_GetLocalizedAsset(descriptor, 2));
@@ -837,7 +837,7 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         TexMgr_SetPos(self->texts[i][2], pos.x, pos.y);
         SpriteAnim_Sample(self->groups[group]->sprite, 0x1ed3, &pos);
         TexMgr_SetPos(self->texts[i][3], pos.x, pos.y);
-        TexMgr_SetTexture(self->texts[i][0], fn_8023DAA8(item));
+        TexMgr_SetTexture(self->texts[i][0], Item_GetLocalizedName(item));
         TexMgr_SetTexture(self->texts[i][1], Item_GetLocalizedAsset(item, 0));
         TexMgr_SetTexture(self->texts[i][2], Item_GetLocalizedAsset(item, 1));
         TexMgr_SetTexture(self->texts[i][3], Item_GetLocalizedAsset(item, 2));
@@ -886,7 +886,7 @@ ItemSelectState::ItemSelectState() {
    unsigned int resource=0x1422;
    if(character<0)character=0;if(character>=13)character=0;
    int index;
-   if(col>=10)index=fn_8023D844(character,row);else index=table[col];
+   if(col>=10)index=ItemUnlock_Get(character,row);else index=table[col];
    if(player->unlockFlags[index]==1)resource=Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0);
    itemSprites[idx]=MakeCell(resource,ys);
  }
@@ -927,7 +927,7 @@ ItemSelectState::~ItemSelectState() {
         SpriteHandle_Destroy(itemSprites[i]);
         int character=characterId();
         int index;
-        if(i%11>=10) index=fn_8023D844(character,i/11);
+        if(i%11>=10) index=ItemUnlock_Get(character,i/11);
         else index=ItemSelectState_rodata_803DC180[i/11][i%11];
         ReleaseResource(Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0));
     }
@@ -1029,7 +1029,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
         break;
     }
     case 6:
-        fn_80232284(GetRefillSingleton(), lbl_806DB8A0);
+        clTimerDisp_SetTime(GetRefillSingleton(), lbl_806DB8A0);
         if (self->resultCode == 90) self->doneFlag = 1;
         break;
     }
@@ -1337,7 +1337,7 @@ int clFlowItem::Update() {
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
         this->fadeAlpha = lbl_806DB8A0;
-        fn_80232284(GetRefillSingleton(), lbl_806DB8A0);
+        clTimerDisp_SetTime(GetRefillSingleton(), lbl_806DB8A0);
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],
                                     (int)(lbl_806DB894 * ((float)this->frameCounter / lbl_806DB8A4)));
         if (this->frameCounter >= 0x28) {
@@ -1369,7 +1369,7 @@ int clFlowItem::Update() {
         if (this->fadeAlpha < lbl_806DB888) {
             this->fadeAlpha = lbl_806DB8A0;
         }
-        fn_80232284(GetRefillSingleton(), this->fadeAlpha);
+        clTimerDisp_SetTime(GetRefillSingleton(), this->fadeAlpha);
     }
     ItemDisplay_Update(ItemDisplay_GetOrCreate());
     return this->nextSceneId;

@@ -97,7 +97,7 @@ template <class T> struct PtrVecBase : PtrVecData<T> {
 
 extern "C" {
 void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
-void **fn_80146000(void *vec, int index);
+void **PtrVec_At(void *vec, int index);
 }
 
 template <class T> struct PtrVec : PtrVecBase<T> {
@@ -106,7 +106,7 @@ template <class T> struct PtrVec : PtrVecBase<T> {
     T *begin() { return this->data; }
     T *end() { return this->data + this->count; }
     void push_back(const T &v) { PtrVec_InsertFill(this, end(), 1, &v); }
-    T &at(int i) { return *(T *)fn_80146000(this, i); }
+    T &at(int i) { return *(T *)PtrVec_At(this, i); }
 };
 
 /* 0x230-byte text sprite (ctor TexMgr_Init). */
@@ -349,8 +349,8 @@ void ObjGroup_SetRotation(ItemModel *m, float x, float y, float z);
 void ObjGroup_SetScale(ItemModel *m, float x, float y, float z);
 void fn_8021A7BC(ItemModel *m, float x, float y);
 int fn_8023D710(int id);
-const char *fn_8023D938(int id, int idx);
-const char *fn_8023DAA8(int id);
+const char *Item_GetLocalizedVariantText(int id, int idx);
+const char *Item_GetLocalizedName(int id);
 const void *ItemRes_LookupByKey_Thunk(int id);
 int Item_GetDescriptorField8(int id);
 int Item_GetDescriptorFieldC(int id);
@@ -1297,10 +1297,10 @@ void ItemWnd::ShowItem() {
         TexMgr_SetPos(&texts[5], pos[0], pos[1]);
         SpriteAnim_Sample(spr[1], 0x1ED3, pos);
         TexMgr_SetPos(&texts[6], pos[0], pos[1]);
-        TexMgr_SetTexture(&texts[3], fn_8023DAA8(itemId));
-        TexMgr_SetTexture(&texts[4], fn_8023D938(itemId, 0));
-        TexMgr_SetTexture(&texts[5], fn_8023D938(itemId, 1));
-        TexMgr_SetTexture(&texts[6], fn_8023D938(itemId, 2));
+        TexMgr_SetTexture(&texts[3], Item_GetLocalizedName(itemId));
+        TexMgr_SetTexture(&texts[4], Item_GetLocalizedVariantText(itemId, 0));
+        TexMgr_SetTexture(&texts[5], Item_GetLocalizedVariantText(itemId, 1));
+        TexMgr_SetTexture(&texts[6], Item_GetLocalizedVariantText(itemId, 2));
         struct Buf40 { char c[0x40]; };
         *(struct Buf40 *)buf = *(const struct Buf40 *)kWork;
         int kind = fn_8023D710(itemId);
@@ -2252,13 +2252,13 @@ void ItemWnd::Setup(int n, MilageItem *e) {
             clCSModel_SetScale(kart, s, s, s);
             TextSprite tmp;
             tmp.visible = 0;
-            TexMgr_SetTexture(&tmp, fn_8023DAA8(itemId));
+            TexMgr_SetTexture(&tmp, Item_GetLocalizedName(itemId));
             TexMgr_Apply(&tmp);
-            TexMgr_SetTexture(&tmp, fn_8023D938(itemId, 0));
+            TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 0));
             TexMgr_Apply(&tmp);
-            TexMgr_SetTexture(&tmp, fn_8023D938(itemId, 1));
+            TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 1));
             TexMgr_Apply(&tmp);
-            TexMgr_SetTexture(&tmp, fn_8023D938(itemId, 2));
+            TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 2));
             TexMgr_Apply(&tmp);
         } else if (e->type == 3 || e->type == 4) {
             int k = fn_80216960(entry->id);

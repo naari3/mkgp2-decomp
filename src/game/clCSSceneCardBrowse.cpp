@@ -195,8 +195,8 @@ extern void fn_8016918C(int, int, float, float, float, float, float, float, floa
 static inline void fn_8016918C_Reordered(int layer, int id, int f, float x, float y, float sx, float sy, float r, float g, float b, float a) { fn_8016918C(layer, id, x, y, sx, sy, r, g, b, a, f); }
 #define fn_8016918C fn_8016918C_Reordered
 #endif
-extern const char *fn_8023D938(int, int);
-extern const char *fn_8023DAA8(int);
+extern const char *Item_GetLocalizedVariantText(int, int);
+extern const char *Item_GetLocalizedName(int);
 extern const float lbl_806D84DC;
 extern const float lbl_806D84E0;
 extern const float lbl_806D84E4;
@@ -883,13 +883,13 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
                 fn_801695E0(layer, 0x7c5, 0, px - 20.0f, py - 6.0f, alpha);
             }
             if (col) {
-                fn_80168B90(layer, fn_8023DAA8(id), px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha);
+                fn_80168B90(layer, Item_GetLocalizedName(id), px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha);
             } else {
-                fn_80168D84(layer, fn_8023DAA8(id), px - 192.0f, py - 29.0f, alpha);
+                fn_80168D84(layer, Item_GetLocalizedName(id), px - 192.0f, py - 29.0f, alpha);
             }
-            fn_80168D84(layer, fn_8023D938(id, 0), tx = 12.0f + px, py - 25.0f, alpha);
-            fn_80168D84(layer, fn_8023D938(id, 1), tx, py - 3.0f, alpha);
-            fn_80168D84(layer, fn_8023D938(id, 2), tx, 19.0f + py, alpha);
+            fn_80168D84(layer, Item_GetLocalizedVariantText(id, 0), tx = 12.0f + px, py - 25.0f, alpha);
+            fn_80168D84(layer, Item_GetLocalizedVariantText(id, 1), tx, py - 3.0f, alpha);
+            fn_80168D84(layer, Item_GetLocalizedVariantText(id, 2), tx, 19.0f + py, alpha);
         } else {
             fn_80169334(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(0, 0), 0);
         }

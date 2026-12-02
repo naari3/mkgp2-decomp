@@ -247,7 +247,7 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new C8Prompt(0x74,-1,0x1872,-1,5)), bo
     flag=0; state=0; selection=-1;
     SetupBgSprites(0);
     text=new C8Text;
-    TexMgr_SetTexture(text,fn_8023DAA8(0x7D));
+    TexMgr_SetTexture(text,Item_GetLocalizedName(0x7D));
     text->color=0xE02020FF;
     for(int i=0;i<3;i++) {
         texts[i]=new C8Text;
@@ -315,7 +315,7 @@ extern "C" {
 void RumbleUpdate();
 void SpriteAnim_Sample(void *, int, float *);
 void Sprite_AdvanceAnim(void *, float);
-void fn_8023CDA8(void *);
+void SceneObj_Update(void *);
 void SetRumbleOutput(int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 void SetTimerModeEnabled(int);
@@ -363,7 +363,7 @@ int clFlowTaPlease::Update() {
     SpriteAnim_Sample(self->sprite, *self->params[3], pos);
     TexMgr_SetPos(self->texts[2], pos[0], pos[1]);
     Sprite_AdvanceAnim(self->sprite, lbl_806D9EB0);
-    fn_8023CDA8(self->prompt.p);
+    SceneObj_Update(self->prompt.p);
     C8SpriteBox *badge = self->box.p;
     if (badge->enabled) {
         if (badge->timer <= 8) {

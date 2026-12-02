@@ -102,7 +102,7 @@ static inline void fn_8016918C_Reordered(int obj, int id, int flag, float x, flo
 #define fn_8016918C fn_8016918C_Reordered
 #endif
 extern void SpriteHandle_DrawOnce(void *res, int n);
-extern const char *fn_8013BFF8(int cup, int line, int lang);
+extern const char *Course_GetTexture(int cup, int line, int lang);
 extern unsigned char IsCardValid(void);
 extern int MiniGame_GetTimerValue(void);
 extern const float *MiniGame_GetCourseData(void);
@@ -494,8 +494,8 @@ void clCSPartsChallenge::DrawCaption(float a) {
     TexMgr t2;
     s = 0.1f * (1.0f - a) + 1.0f;
     if (lbl_80598A60.f20 == 0) {
-        TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-        TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
+        TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+        TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
         TexMgr_SetTexture(&t2, lbl_806D77C4);
         TexMgr_SetPos(&t0, 330.0f, 340.0f);
         TexMgr_SetPos(&t1, 330.0f, 374.0f);
@@ -504,9 +504,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
         t1.fade = -4.0f;
         t2.fade = -2.0f;
     } else if (IsCardValid() == 1) {
-        TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-        TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
-        TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
+        TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+        TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
+        TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
         TexMgr_SetPos(&t0, 335.0f, 330.0f);
         TexMgr_SetPos(&t1, 335.0f, 355.0f);
         TexMgr_SetPos(&t2, 335.0f, 380.0f);
@@ -515,14 +515,14 @@ void clCSPartsChallenge::DrawCaption(float a) {
         switch (g_cupId) {
         case 1:
         case 3:
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1), MiniGame_GetTimerValue());
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1), MiniGame_GetTimerValue());
             break;
         case 4:
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1), MiniGame_GetTimerValue());
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1), MiniGame_GetTimerValue());
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         case 2: {
             const float *cd = MiniGame_GetCourseData();
@@ -531,9 +531,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
             } else {
                 n = 15;
             }
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1), n);
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1), MiniGame_GetTimerValue());
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1), n);
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1), MiniGame_GetTimerValue());
             break;
         }
         case 7: {
@@ -543,9 +543,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
             } else {
                 f = 75.0f;
             }
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1), (int)f);
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1), MiniGame_GetTimerValue());
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1), (int)f);
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1), MiniGame_GetTimerValue());
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         }
         case 8: {
@@ -555,16 +555,16 @@ void clCSPartsChallenge::DrawCaption(float a) {
             } else {
                 f = 70.0f;
             }
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1), (int)f);
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1), (int)f);
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         }
         case 5:
         case 6:
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         }
         TexMgr_SetPos(&t0, 335.0f, 330.0f);

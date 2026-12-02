@@ -151,7 +151,7 @@ void fn_8023CD24(SceneObj *p, float a, float b);
 void fn_8023CCCC(SceneObj *p, float a, float b);
 void fn_8023CEB4(SceneObj *p);
 void fn_8023CFD4(SceneObj *p);
-void fn_80232284(ItemMsgWnd *wnd, float t);
+void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);

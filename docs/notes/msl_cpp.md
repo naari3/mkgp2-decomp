@@ -41,7 +41,7 @@ fn_801E4AF4, fn_801E5454).
 | DoublyLinkedList_PushBefore | `__list_deleter<const void*>::insert(iterator, const T&)` (what `push_back` calls) |
 | fn_8012215C | `__list_deleter<const void*>::erase(iterator)` |
 | PtrVec_InsertFill | `std::__vector_pod<unsigned long>::insert(pointer, size_type, const T&)` (every `vector<T*>::push_back`) |
-| fn_80146000 | `__vector_pod<unsigned long>::at(size_type)` |
+| PtrVec_At | `__vector_pod<unsigned long>::at(size_type)` |
 | __dt__Q23std12out_of_rangeFv | `std::out_of_range::~out_of_range` |
 | dtor_80145F9C | `std::vector<FadeObj*>::~vector` |
 | fn_801C1964 / 1AA8 / 1BD8, dtor_801C1B78 / 1CE8 | `__vector_imp<KeyGroup,...,0>::init` / `at`, `__vector_deleter::clear` / dtor, `vector<KeyGroup>` dtor |

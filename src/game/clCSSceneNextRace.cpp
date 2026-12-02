@@ -313,9 +313,9 @@ static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
         if (special) fn_801695E0(0, 0x7c5, 0, 301.0f, 120.0f, alpha);
         fn_80168D84(0, GetTextureByIdAndLang(0x4c, -1), 332.0f, 121.0f, alpha);
         if (transform) {
-            fn_80168B90(0, fn_8023DAA8(s->item), 332.0f, 141.0f, transform->x, transform->y, transform->z, transform->scale * alpha);
+            fn_80168B90(0, Item_GetLocalizedName(s->item), 332.0f, 141.0f, transform->x, transform->y, transform->z, transform->scale * alpha);
         } else {
-            fn_80168D84(0, fn_8023DAA8(s->item), 332.0f, 141.0f, alpha);
+            fn_80168D84(0, Item_GetLocalizedName(s->item), 332.0f, 141.0f, alpha);
         }
     }
 }

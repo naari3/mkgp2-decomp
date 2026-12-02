@@ -1,7 +1,7 @@
 /* Raw item-unlock table queries. The 13 rows each contain six item IDs. */
 extern const int lbl_803E56B0[13][6];
 
-int fn_8023D7A8(int id)
+int ItemUnlock_FindColumn(int id)
 {
     int row, column;
     for (row = 0; row < 13; ++row) {
@@ -12,12 +12,12 @@ int fn_8023D7A8(int id)
     return 0;
 }
 
-int fn_8023D844(int row, int column)
+int ItemUnlock_Get(int row, int column)
 {
     return lbl_803E56B0[row][column];
 }
 
-unsigned char fn_8023D860(int id)
+unsigned char ItemUnlock_Contains(int id)
 {
     int row, column;
     for (row = 0; row < 13; ++row) {

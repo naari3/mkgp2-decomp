@@ -441,7 +441,7 @@ struct CoinPopupDetail {
 
 extern "C" {
 extern ItemMsgWnd *lbl_806D1A88;
-extern void fn_80232284(ItemMsgWnd *wnd, float t);
+extern void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);
 extern void SetRumbleOutput(int a, int b);
@@ -657,7 +657,7 @@ typedef struct {
 extern PopupInfo *resultscene_nm1_data_806CF908[2];
 extern const PopupAnim resultscene_nm1_rodata_80368D80[];
 extern int isJapanese(void);
-extern void **fn_80146000(void *v, int i);
+extern void **PtrVec_At(void *v, int i);
 extern unsigned char fn_801A024C(void *s);
 extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
 extern void ChoicePanel_RefreshLayout(CoinPopupDetail *o);
@@ -708,8 +708,8 @@ static inline void PopupText_SetCol(PopupText *t, unsigned int c) {
     t->col = c;
 }
 
-#define POPUP_SPR(o, i) ((PopupSprite *)*fn_80146000(&(o)->sprites, (i)))
-#define POPUP_TXT(o, i) ((PopupText *)*fn_80146000(&(o)->bufs, (i)))
+#define POPUP_SPR(o, i) ((PopupSprite *)*PtrVec_At(&(o)->sprites, (i)))
+#define POPUP_TXT(o, i) ((PopupText *)*PtrVec_At(&(o)->bufs, (i)))
 
 void ChoicePanel_RefreshLayout(CoinPopupDetail *o) ;
 
@@ -963,7 +963,7 @@ extern void SpriteAnimParamBlock_Reload(void *, int);
 extern void SpriteHandle_SetCornerAlpha(void *, int);
 extern void fn_8023CD24(CoinPrompt *, float, float);
 extern void fn_8023CCCC(CoinPrompt *, float, float);
-extern void fn_8023CDA8(CoinPrompt *);
+extern void SceneObj_Update(CoinPrompt *);
 extern void fn_8021A0B0(void *);
 extern void *lbl_806D1A60;
 extern const float lbl_806D87F8, lbl_806D8808, lbl_806D8810, lbl_806D8814;
@@ -974,7 +974,7 @@ static inline bool RSInput_Pressed(InputState *in) {
 }
 
 static inline void *RSDetail_GetLabel(CoinPopupDetail *d, int index) {
-    return *fn_80146000(&d->bufs, index);
+    return *PtrVec_At(&d->bufs, index);
 }
 
 static inline void RSDetail_Layout(CoinPopupDetail *d) {
@@ -990,9 +990,9 @@ static inline void RSDetail_Layout(CoinPopupDetail *d) {
         float dy = (const volatile float &)d->offs[0][1];
         TexMgr_SetPos(label, x + dx, y + dy);
     }
-    TexMgr_SetPos(*fn_80146000(&d->bufs, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
-    TexMgr_SetPos(*fn_80146000(&d->bufs, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
-    TexMgr_SetPos(*fn_80146000(&d->bufs, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
+    TexMgr_SetPos(*PtrVec_At(&d->bufs, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
+    TexMgr_SetPos(*PtrVec_At(&d->bufs, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
+    TexMgr_SetPos(*PtrVec_At(&d->bufs, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
     {
         float k = lbl_806D8820;
         PopupSprite_SetPos((PopupSprite *)d->h60.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);

@@ -373,7 +373,7 @@ void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteHandle_RecomputeCull(int sprite);
 void fn_80144C1C(clCSPartsResultRecord *p);
-void **fn_80146000(void *vec, int index);
+void **PtrVec_At(void *vec, int index);
 clSceneInterface *fn_80160238(void);
 void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
 void ChoicePanel_Draw(CoinPopupDetail *p);
@@ -421,13 +421,13 @@ void fn_80217298(TextRow *row, const char *text, unsigned char r, unsigned char 
 void fn_80217390(TextRow *row);
 void fn_8021A0B0(void *fx);
 void fn_8021A0DC(void *fx);
-void fn_80232284(ItemMsgWnd *w, float t);
+void clTimerDisp_SetTime(ItemMsgWnd *w, float t);
 void fn_8023CCCC(CoinPrompt *p, float a, float b);
 void fn_8023CCF8(CoinPrompt *p, float a, float b);
 void fn_8023CD24(CoinPrompt *p, float a, float b);
 void fn_8023CD3C(CoinPrompt *p, float a, float b);
 void fn_8023CD54(CoinPrompt *p);
-void fn_8023CDA8(CoinPrompt *p);
+void SceneObj_Update(CoinPrompt *p);
 void fn_8023CEB4(CoinPrompt *p);
 void fn_8023CFC8(CoinPrompt *p);
 void fn_8023CFD4(CoinPrompt *p);
@@ -481,12 +481,12 @@ inline void CoinPopupDetail::SetRect(float x0, float y0, float x1, float y1) {
     rect[1] = y0;
     rect[2] = x1;
     rect[3] = y1;
-    SetXY((Sprite *)*fn_80146000(list04, 0), rect[0], rect[1]);
-    SetXY((Sprite *)*fn_80146000(list04, 1), rect[2], rect[3]);
-    TexMgr_SetPos(*fn_80146000(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
-    TexMgr_SetPos(*fn_80146000(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
-    TexMgr_SetPos(*fn_80146000(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
-    TexMgr_SetPos(*fn_80146000(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
+    SetXY((Sprite *)*PtrVec_At(list04, 0), rect[0], rect[1]);
+    SetXY((Sprite *)*PtrVec_At(list04, 1), rect[2], rect[3]);
+    TexMgr_SetPos(*PtrVec_At(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
+    TexMgr_SetPos(*PtrVec_At(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
+    TexMgr_SetPos(*PtrVec_At(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
+    TexMgr_SetPos(*PtrVec_At(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
     SetXY(center, 0.5f * (rect[2] - rect[0]) + rect[0], 0.5f * (rect[3] - rect[1]) + rect[1]);
 }
 

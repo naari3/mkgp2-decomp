@@ -25,7 +25,7 @@ int Item_GetDescriptorFieldC(int);
 ItemTransform162 *fn_8013BEC8(int);
 int Item_GetDescriptorField0(int, int);
 int GetTextureByIdAndLang(int, int);
-int fn_8023DAA8(int);
+int Item_GetLocalizedName(int);
 #ifdef __MWERKS__
 void fn_801695E0(int, int, int, float, float, float);
 #else

@@ -97,7 +97,7 @@ void fn_8023CD3C(CoinPrompt *p, float a, float b);
 void fn_8023CCF8(CoinPrompt *p, float a, float b);
 void fn_8023CD24(CoinPrompt *p, float a, float b);
 void fn_8023CCCC(CoinPrompt *p, float a, float b);
-void fn_80232284(ItemMsgWnd *wnd, float t);
+void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
 void fn_80161F28(CoinPopupDetail *p, int flag);
 void ChoicePanel_Close(CoinPopupDetail *p);

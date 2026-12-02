@@ -43,7 +43,7 @@ extern "C" RefillChoice *fn_8023B1A8(RefillChoice *self) {
         for (column = 0; column < 11; ++column) {
             int character = ChoiceCharacter();
             int id;
-            if (column >= 10) id = fn_8023D844(character, row);
+            if (column >= 10) id = ItemUnlock_Get(character, row);
             else id = ItemSelectState_rodata_803DC180[row][column];
             if (player->unlockFlags[id] == 1) {
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, id);

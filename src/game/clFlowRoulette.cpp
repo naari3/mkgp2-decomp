@@ -105,16 +105,16 @@ void fn_801A0550(Sprite *);
 void TextRenderer_Draw(void *, void *, int);
 void *TextRenderer_GetInstance(void);
 void fn_8020AC34(void *);
-int fn_8023D844(int, int);
+int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
 void fn_8023CD3C(FlowChild *, float, float);
 void fn_8023CCF8(FlowChild *, float, float);
 void fn_8023CD54(FlowChild *);
-void fn_8023CDA8(FlowChild *);
+void SceneObj_Update(FlowChild *);
 unsigned int OSGetTick();
 void Rand_SetSeedDebug(unsigned int);
 int Rand15();
-const char *fn_8023DAA8(int);
+const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
 int Item_GetDescriptorField0(int, unsigned char *);
 int Item_GetDescriptorFieldC(int);
@@ -296,7 +296,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     {
         PlayerData *pd = &g_playerData;
         for (i = 0; i < 5; ++i)
-            unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, fn_8023D844(character, i + 1));
+            unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
     }
     fn_8023CD3C(child.payload, lbl_806D9E10, lbl_806D9E14);
     fn_8023CCF8(child.payload, lbl_806D9E18, lbl_806D9E1C);
@@ -326,7 +326,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
         }
     }
     for (i = 0; i < 3; ++i) {
-        TexMgr_SetTexture(textures[i][0], fn_8023DAA8(selected[i]));
+        TexMgr_SetTexture(textures[i][0], Item_GetLocalizedName(selected[i]));
         TexMgr_SetTexture(textures[i][1], Item_GetLocalizedAsset(selected[i], 0));
         TexMgr_SetTexture(textures[i][2], Item_GetLocalizedAsset(selected[i], 1));
         TexMgr_SetTexture(textures[i][3], Item_GetLocalizedAsset(selected[i], 2));
@@ -448,7 +448,7 @@ int clFlowRoulette::Update() {
         if (animCursor->groups[0]) Sprite_AdvanceAnim(animCursor->groups[0]->sprite, lbl_806D9DF0);
     }
     SpriteHandle_RecomputeCull(self->sprite[0]);
-    fn_8023CDA8(self->child.payload);
+    SceneObj_Update(self->child.payload);
     if (self->stage <= 1) {
         self->timeLeft -= lbl_806D9DF4;
         if (self->timeLeft < lbl_806D9DB0) self->timeLeft = lbl_806D9DF8;

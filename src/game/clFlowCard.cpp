@@ -252,7 +252,7 @@ void fn_8024E05C(CreditView *v);
 void fn_8024E094(CreditView *v);
 void fn_8024E1DC(CreditView *v);
 void fn_802321F8(Fader *f);
-void fn_80232284(Fader *f, float b);
+void clTimerDisp_SetTime(Fader *f, float b);
 void *ItemDisplay_GetOrCreate(void);
 void fn_8020AAD4(void *d);
 void fn_8020AC34(void *d);
@@ -2902,7 +2902,7 @@ void NameEntry::Update() {
     if (timeLeft < 0.0f) {
         timeLeft = 0.0f;
     }
-    fn_80232284(GetFader(), timeLeft);
+    clTimerDisp_SetTime(GetFader(), timeLeft);
     if (state != 4 && state != 5 && timeLeft <= 0.0f) {
         Commit();
     }
@@ -3303,7 +3303,7 @@ CardEntry::CardEntry(unsigned char items)
         FlowTimer_Set(timeLeft);
     } else {
         ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD6);
-        fn_80232284(GetFader(), timeLeft);
+        clTimerDisp_SetTime(GetFader(), timeLeft);
     }
     SetInput(1);
     int xOffset;
@@ -3506,7 +3506,7 @@ extern "C" void CardEntry_Update(CardEntry *self) {
     if (self->withItems == 0) {
         FlowTimer_Set(self->timeLeft);
     } else {
-        fn_80232284(GetFader(), self->timeLeft);
+        clTimerDisp_SetTime(GetFader(), self->timeLeft);
         ItemDisplay_Update(ItemDisplay_GetOrCreate());
     }
     for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
@@ -3520,7 +3520,7 @@ CardEntry::~CardEntry() {
         FlowTimer_Set(lbl_806D9AB0);
     } else {
         fn_8020AAD4(ItemDisplay_GetOrCreate());
-        fn_80232284(GetFader(), lbl_806D9AB0);
+        clTimerDisp_SetTime(GetFader(), lbl_806D9AB0);
     }
     SetInput(0);
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {

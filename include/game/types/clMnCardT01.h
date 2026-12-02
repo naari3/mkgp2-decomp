@@ -37,7 +37,7 @@ extern const float lbl_806DA7E4;
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
-void fn_80232284(ItemMsgWnd *wnd, float t);
+void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void fn_80161F28(CardChoicePanel *p, int flag);
 void fn_8024E244(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
@@ -49,7 +49,7 @@ void fn_8023CD3C(CoinPrompt *p, float a, float b);
 void fn_8023CCF8(CoinPrompt *p, float a, float b);
 void fn_8023CD24(CoinPrompt *p, float a, float b);
 void fn_8023CCCC(CoinPrompt *p, float a, float b);
-void fn_8023CDA8(CoinPrompt *p);
+void SceneObj_Update(CoinPrompt *p);
 void fn_8023CFD4(CoinPrompt *p);
 }
 

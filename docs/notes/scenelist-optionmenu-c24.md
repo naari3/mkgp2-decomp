@@ -195,7 +195,7 @@ extern "C" void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, 
 ## c24_a13_20261109
 Source: Codex worker c24_a13_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-CardBrowse_DrawItemData full natural draft, H2 best93.65444%, 2824B versus target2836B; frameE0 versusF0. NOT accepted source. Requires private WidgetBase fields int layer/reserved; float x/y/alpha (still20B), and OptionMenu pad68[4] replaced by int selectedAlias. Correct prototypes: int Item_GetDescriptorField0(int,int); int Item_GetDescriptorField8(int); int Item_GetDescriptorFieldC(int); int PlayerData_GetUnlockedItemIdByIndex_U8(int); float *fn_8013BEC8(int); void fn_80168B90(int,const char*,float,float,float,float,float,float,...); void fn_8016918C(int,int,int,float,float,float,float,float,float,float,float); const char *fn_8023D938(int,int); const char *fn_8023DAA8(int). Existing canonical CourseTables lookup confirms16-byte RGBA entry. H2 literal/postprocess collisions must be diagnosed before treating remaining instruction differences as allocator-only. H1 without literal changes was90.12271%/2880B; H3 styled DrawItemIcon/DrawTintedItemIcon helpers92.963326%/2824B. No source retained in TU.
+CardBrowse_DrawItemData full natural draft, H2 best93.65444%, 2824B versus target2836B; frameE0 versusF0. NOT accepted source. Requires private WidgetBase fields int layer/reserved; float x/y/alpha (still20B), and OptionMenu pad68[4] replaced by int selectedAlias. Correct prototypes: int Item_GetDescriptorField0(int,int); int Item_GetDescriptorField8(int); int Item_GetDescriptorFieldC(int); int PlayerData_GetUnlockedItemIdByIndex_U8(int); float *fn_8013BEC8(int); void fn_80168B90(int,const char*,float,float,float,float,float,float,...); void fn_8016918C(int,int,int,float,float,float,float,float,float,float,float); const char *Item_GetLocalizedVariantText(int,int); const char *Item_GetLocalizedName(int). Existing canonical CourseTables lookup confirms16-byte RGBA entry. H2 literal/postprocess collisions must be diagnosed before treating remaining instruction differences as allocator-only. H1 without literal changes was90.12271%/2880B; H3 styled DrawItemIcon/DrawTintedItemIcon helpers92.963326%/2824B. No source retained in TU.
 
 ```cpp
 extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, float y, float alpha)
@@ -315,14 +315,14 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
             fn_801695E0(layer, Item_GetDescriptorField0(item, 0), 0, detailX - lbl_806D8564, lbl_806D8434 + detailY, alpha);
             if (special) fn_801695E0(layer, 0x7c5, 0, detailX - lbl_806D855C, detailY - lbl_806D8430, alpha);
             if (rgba) {
-                fn_80168B90(layer, fn_8023DAA8(item), detailX - lbl_806D8568, detailY - lbl_806D856C, rgba[0], rgba[1], rgba[2], rgba[3] * alpha);
+                fn_80168B90(layer, Item_GetLocalizedName(item), detailX - lbl_806D8568, detailY - lbl_806D856C, rgba[0], rgba[1], rgba[2], rgba[3] * alpha);
             } else {
-                fn_80168D84(layer, fn_8023DAA8(item), detailX - lbl_806D8568, detailY - lbl_806D856C, alpha);
+                fn_80168D84(layer, Item_GetLocalizedName(item), detailX - lbl_806D8568, detailY - lbl_806D856C, alpha);
             }
             float textX = lbl_806D8544 + detailX;
-            fn_80168D84(layer, fn_8023D938(item, 0), textX, detailY - lbl_806D839C, alpha);
-            fn_80168D84(layer, fn_8023D938(item, 1), textX, detailY - lbl_806D8550, alpha);
-            fn_80168D84(layer, fn_8023D938(item, 2), textX, lbl_806D8570 + detailY, alpha);
+            fn_80168D84(layer, Item_GetLocalizedVariantText(item, 0), textX, detailY - lbl_806D839C, alpha);
+            fn_80168D84(layer, Item_GetLocalizedVariantText(item, 1), textX, detailY - lbl_806D8550, alpha);
+            fn_80168D84(layer, Item_GetLocalizedVariantText(item, 2), textX, lbl_806D8570 + detailY, alpha);
         } else {
             fn_80169334(layer, Item_GetDescriptorField0(0, 0), 0, px, py, sx, sy, alpha);
         }

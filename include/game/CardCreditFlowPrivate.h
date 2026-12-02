@@ -41,9 +41,9 @@ int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditM
 void CreditHud_SetActiveSlot(int); void fn_8024E094(CreditPrompt*); void fn_8024E1DC(CreditPrompt*);
 void fn_8024E244(CreditPrompt*,int); void FlowPanel_Destroy(CardText*,int); void fn_80161F28(CardChoice*,int); void fn_8023CFE0(CreditMark*,int);
 void dtor_801FD32C(FlowScene*,int); void MemoryManager_TimedFree(void*);
-void fn_8023CFC8(CreditMark*); void fn_8023CFD4(CreditMark*); void fn_8023CDA8(CreditMark*);
+void fn_8023CFC8(CreditMark*); void fn_8023CFD4(CreditMark*); void SceneObj_Update(CreditMark*);
 void fn_8023CD3C(CreditMark*,float,float); void fn_8023CCF8(CreditMark*,float,float); void fn_8023CD24(CreditMark*,float,float); void fn_8023CCCC(CreditMark*,float,float); void fn_8023CEB4(CreditMark*);
-void fn_80232284(CreditMessage*,float);
+void clTimerDisp_SetTime(CreditMessage*,float);
 unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSave(int); int card_rw_get_substate(); int CardRW_GetSubState();
 void card_eject_init(); unsigned char card_eject_state_machine(); int CardErr_CheckEject(int);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Start(void*,int); void DebugPrintf(const char*,...);

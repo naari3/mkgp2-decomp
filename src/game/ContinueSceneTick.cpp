@@ -4,7 +4,7 @@ extern "C" {
 ContinueMode *PcbLink_GetInstance();
 void fn_8023CFD4(CoinPrompt *);
 void fn_8023CFC8(CoinPrompt *);
-void fn_8023CDA8(CoinPrompt *);
+void SceneObj_Update(CoinPrompt *);
 void fn_802321D4(ItemMsgWnd *);
 void ChoicePanel_Update(CoinPopupDetail *, int, int);
 static inline void CounterDraw(CoinCounter *c, const char *base) {
@@ -77,7 +77,7 @@ void clRsContinueTask::Update() {
         break;
     }
     this->list.p->Update();
-    fn_8023CDA8(this->prompt.p);
+    SceneObj_Update(this->prompt.p);
     if (this->detail) {
         if (this->state == 5) ChoicePanel_Update(this->detail, 0, 0);
         else {

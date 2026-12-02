@@ -159,7 +159,7 @@ void clCSSceneNextRaceBT::Update() {
     } else {
         UiSE_CountdownTick((int)t);
     }
-    fn_80232284(ItemMsg_Get(), t);
+    clTimerDisp_SetTime(ItemMsg_Get(), t);
     time += lbl_806DB37C;
 }
 

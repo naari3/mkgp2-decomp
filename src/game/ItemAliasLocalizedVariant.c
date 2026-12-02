@@ -7,7 +7,7 @@ extern int g_itemIdToIndexTable[];
 extern const char *ItemAliasLocalizedVariant_rodata_803DFF74[][3];
 extern const char *ItemAliasLocalizedVariant_rodata_803E3868[][3];
 
-const char *fn_8023D938(int id, int variant) {
+const char *Item_GetLocalizedVariantText(int id, int variant) {
     int index;
     unsigned char aliasScratch[8];
 

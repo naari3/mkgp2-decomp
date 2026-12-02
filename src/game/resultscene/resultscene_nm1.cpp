@@ -44,14 +44,14 @@ CoinPopupDetail::CoinPopupDetail(int initialMode, int enabled, int index)
     void **it;
     for (it = sprites.data; it != sprites.data + sprites.b; ++it) *it = 0;
     for (it = bufs.data; it != bufs.data + bufs.b; ++it) *it = 0;
-    *fn_80146000(&sprites, 0) = new ResultPopupSprite(
+    *PtrVec_At(&sprites, 0) = new ResultPopupSprite(
         mode == 0 ? resultscene_nm1_rodata_80368D80[PopupInfo_Get(idxA)->a].pad0 : resultscene_nm1_rodata_80368D80[PopupInfo_Get(idxA)->a].anim10,
         1, 0);
-    *fn_80146000(&sprites, 1) = new ResultPopupSprite(
+    *PtrVec_At(&sprites, 1) = new ResultPopupSprite(
         mode == 1 ? resultscene_nm1_rodata_80368D80[PopupInfo_Get(idxB)->b].pad0 : resultscene_nm1_rodata_80368D80[PopupInfo_Get(idxB)->b].anim10,
         1, 0);
-    Sprite_SetAnimParam(*fn_80146000(&sprites, 0), 0x23e7, 0x1ecd);
-    Sprite_SetAnimParam(*fn_80146000(&sprites, 1), 0x23e7, 0x1ecd);
+    Sprite_SetAnimParam(*PtrVec_At(&sprites, 0), 0x23e7, 0x1ecd);
+    Sprite_SetAnimParam(*PtrVec_At(&sprites, 1), 0x23e7, 0x1ecd);
     for (it = bufs.data; it != bufs.data + bufs.b; ++it) {
         *it = new ResultPopupText;
         TexMgr_SetTexture(*it, lbl_806D884C);
@@ -61,19 +61,19 @@ CoinPopupDetail::CoinPopupDetail(int initialMode, int enabled, int index)
     }
     {
         PopupInfo *info = PopupInfo_Get(idxA);
-        TexMgr_SetTexture(*fn_80146000(&bufs, 0), info->textA);
+        TexMgr_SetTexture(*PtrVec_At(&bufs, 0), info->textA);
     }
     {
         PopupInfo *info = PopupInfo_Get(idxA);
-        TexMgr_SetTexture(*fn_80146000(&bufs, 1), info->textB);
+        TexMgr_SetTexture(*PtrVec_At(&bufs, 1), info->textB);
     }
     {
         PopupInfo *info = PopupInfo_Get(idxB);
-        TexMgr_SetTexture(*fn_80146000(&bufs, 2), info->textC);
+        TexMgr_SetTexture(*PtrVec_At(&bufs, 2), info->textC);
     }
     {
         PopupInfo *info = PopupInfo_Get(idxB);
-        TexMgr_SetTexture(*fn_80146000(&bufs, 3), info->textD);
+        TexMgr_SetTexture(*PtrVec_At(&bufs, 3), info->textD);
     }
     for (it = bufs.data; it != bufs.data + bufs.b; ++it) TexMgr_ApplyAlign(*it);
     ChoicePanel_UpdateCredits(this);
@@ -113,13 +113,13 @@ void ChoicePanel_StartConfirm(CoinPopupDetail *o) {
     } else {
         anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxA)->a].anim14;
     }
-    Sprite_SetupAnim(*fn_80146000(&o->sprites, 0), anim, 1, 0);
+    Sprite_SetupAnim(*PtrVec_At(&o->sprites, 0), anim, 1, 0);
     if (o->mode == 1) {
         anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].animC;
     } else {
         anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim14;
     }
-    Sprite_SetupAnim(*fn_80146000(&o->sprites, 1), anim, 1, 0);
+    Sprite_SetupAnim(*PtrVec_At(&o->sprites, 1), anim, 1, 0);
     ChoicePanel_RefreshLayout(o);
     o->state = 3;
 }
@@ -130,13 +130,13 @@ void ChoicePanel_TickConfirm(CoinPopupDetail *o) {
     if (o->active) {
         UiSE_Decide2();
         if (o->mode == 0) {
-            Sprite_SetupAnim(*fn_80146000(&o->sprites, 1), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim18, 1, 0);
-            TexMgr_SetTexture(*fn_80146000(&o->bufs, 2), lbl_806D884C);
-            TexMgr_SetTexture(*fn_80146000(&o->bufs, 3), lbl_806D884C);
+            Sprite_SetupAnim(*PtrVec_At(&o->sprites, 1), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim18, 1, 0);
+            TexMgr_SetTexture(*PtrVec_At(&o->bufs, 2), lbl_806D884C);
+            TexMgr_SetTexture(*PtrVec_At(&o->bufs, 3), lbl_806D884C);
         } else {
-            Sprite_SetupAnim(*fn_80146000(&o->sprites, 0), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxA)->a].anim18, 1, 0);
-            TexMgr_SetTexture(*fn_80146000(&o->bufs, 0), lbl_806D884C);
-            TexMgr_SetTexture(*fn_80146000(&o->bufs, 1), lbl_806D884C);
+            Sprite_SetupAnim(*PtrVec_At(&o->sprites, 0), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxA)->a].anim18, 1, 0);
+            TexMgr_SetTexture(*PtrVec_At(&o->bufs, 0), lbl_806D884C);
+            TexMgr_SetTexture(*PtrVec_At(&o->bufs, 1), lbl_806D884C);
         }
         fn_801A0500(o->h60.s);
         ChoicePanel_RefreshLayout(o);
@@ -154,9 +154,9 @@ void ChoicePanel_TickHide(CoinPopupDetail *o) {
     }
     if (cnt == 2) {
         if (o->mode == 0) {
-            Sprite_SetupAnim(*fn_80146000(&o->sprites, 0), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxA)->a].anim8, 1, 0);
+            Sprite_SetupAnim(*PtrVec_At(&o->sprites, 0), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxA)->a].anim8, 1, 0);
         } else {
-            Sprite_SetupAnim(*fn_80146000(&o->sprites, 1), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim8, 1, 0);
+            Sprite_SetupAnim(*PtrVec_At(&o->sprites, 1), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim8, 1, 0);
         }
         ChoicePanel_RefreshLayout(o);
         o->x40 = 0x80;
@@ -172,21 +172,21 @@ extern "C" {
 void ChoicePanel_RefreshLayout(CoinPopupDetail *o) {
     PopupSprite_SetPos(POPUP_SPR(o, 0), o->ax, o->ay);
     PopupSprite_SetPos(POPUP_SPR(o, 1), o->bx, o->by);
-    Sprite_SetAnimParam(*fn_80146000(&o->sprites, 0), 0x23e7, 0x1ecd);
-    Sprite_SetAnimParam(*fn_80146000(&o->sprites, 1), 0x23e7, 0x1ecd);
+    Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 0), 0x23e7, 0x1ecd);
+    Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x23e7, 0x1ecd);
     {
         PopupInfo *inf = PopupInfo_Get(o->idxA);
-        Sprite_SetAnimParam(*fn_80146000(&o->sprites, 0), 0x1cfb, inf->a4);
+        Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 0), 0x1cfb, inf->a4);
     }
     {
         PopupInfo *inf = PopupInfo_Get(o->idxB);
-        Sprite_SetAnimParam(*fn_80146000(&o->sprites, 1), 0x1cfb, inf->b14);
+        Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1cfb, inf->b14);
     }
-    Sprite_SetAnimParam(*fn_80146000(&o->sprites, 1), 0x1565, 0x1566);
-    Sprite_SetAnimParam(*fn_80146000(&o->sprites, 1), 0x1cf5, 0x1cf6);
-    Sprite_SetAnimParam(*fn_80146000(&o->sprites, 1), 0x1563, 0x1564);
+    Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1565, 0x1566);
+    Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1cf5, 0x1cf6);
+    Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1563, 0x1564);
     if ((signed char)lbl_80598A60[0x20] == 2) {
-        Sprite_SetAnimParam(*fn_80146000(&o->sprites, 0), 0x1cfb, 0x1d01);
+        Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 0), 0x1cfb, 0x1d01);
     }
     if (o->mode == 0) {
         PopupSprite_SetScale(POPUP_SPR(o, 0), 1.0f);
@@ -217,14 +217,14 @@ void ChoicePanel_UpdateCredits(CoinPopupDetail *o) {
             o->credits = credits;
             if (!isJapanese()) {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                void **text = fn_80146000(&o->bufs, 0);
+                void **text = PtrVec_At(&o->bufs, 0);
                 TexMgr_SetTexture(*text, info->textA, CreditMgr_GetCreditCount(o->creditMgr));
-                TexMgr_ApplyAlign(*fn_80146000(&o->bufs, 0));
+                TexMgr_ApplyAlign(*PtrVec_At(&o->bufs, 0));
             } else {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                void **text = fn_80146000(&o->bufs, 1);
+                void **text = PtrVec_At(&o->bufs, 1);
                 TexMgr_SetTexture(*text, info->textB, CreditMgr_GetCreditCount(o->creditMgr));
-                TexMgr_ApplyAlign(*fn_80146000(&o->bufs, 1));
+                TexMgr_ApplyAlign(*PtrVec_At(&o->bufs, 1));
             }
         } else if (unavailable == 1) {
             o->creditOn = 0;
@@ -233,21 +233,21 @@ void ChoicePanel_UpdateCredits(CoinPopupDetail *o) {
             o->mode = 0;
             {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                TexMgr_SetTexture(*fn_80146000(&o->bufs, 0), info->textA);
+                TexMgr_SetTexture(*PtrVec_At(&o->bufs, 0), info->textA);
             }
             {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                TexMgr_SetTexture(*fn_80146000(&o->bufs, 1), info->textB);
+                TexMgr_SetTexture(*PtrVec_At(&o->bufs, 1), info->textB);
             }
-            TexMgr_ApplyAlign(*fn_80146000(&o->bufs, 0));
-            TexMgr_ApplyAlign(*fn_80146000(&o->bufs, 1));
+            TexMgr_ApplyAlign(*PtrVec_At(&o->bufs, 0));
+            TexMgr_ApplyAlign(*PtrVec_At(&o->bufs, 1));
             if (o->state == 0) {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                Sprite_SetupAnim(*fn_80146000(&o->sprites, 0), resultscene_nm1_rodata_80368D80[info->a].pad0, 1, 0);
+                Sprite_SetupAnim(*PtrVec_At(&o->sprites, 0), resultscene_nm1_rodata_80368D80[info->a].pad0, 1, 0);
             } else {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                Sprite_SetupAnim(*fn_80146000(&o->sprites, 0), resultscene_nm1_rodata_80368D80[info->a].pad4, 1, 0);
-                SpriteAnim_SetFlag(*fn_80146000(&o->sprites, 0), 1);
+                Sprite_SetupAnim(*PtrVec_At(&o->sprites, 0), resultscene_nm1_rodata_80368D80[info->a].pad4, 1, 0);
+                SpriteAnim_SetFlag(*PtrVec_At(&o->sprites, 0), 1);
             }
             if (PopupInput_Peek()) {
                 InputState *input = PopupInput_Get();
@@ -271,37 +271,37 @@ void ChoicePanel_PlaceTexts(CoinPopupDetail *o) {
         offset = lbl_806D87C4;
         scale = lbl_806D8848;
     }
-    SpriteAnim_Sample(*fn_80146000(&o->sprites, 0), 0x23e5, pos);
-    TexMgr_SetPos(*fn_80146000(&o->bufs, 0), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
-    TexMgr_SetScale(*fn_80146000(&o->bufs, 0), pos[2] * scale, pos[3] * scale);
-    TexMgr_SetAngle(*fn_80146000(&o->bufs, 0), pos[4]);
+    SpriteAnim_Sample(*PtrVec_At(&o->sprites, 0), 0x23e5, pos);
+    TexMgr_SetPos(*PtrVec_At(&o->bufs, 0), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
+    TexMgr_SetScale(*PtrVec_At(&o->bufs, 0), pos[2] * scale, pos[3] * scale);
+    TexMgr_SetAngle(*PtrVec_At(&o->bufs, 0), pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 0)->col;
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
         POPUP_TXT(o, 0)->col = c;
     }
-    SpriteAnim_Sample(*fn_80146000(&o->sprites, 0), 0x1ecd, pos);
-    TexMgr_SetPos(*fn_80146000(&o->bufs, 1), pos[0] + offset, pos[1]);
-    TexMgr_SetScale(*fn_80146000(&o->bufs, 1), pos[2] * scale, pos[3] * scale);
-    TexMgr_SetAngle(*fn_80146000(&o->bufs, 1), pos[4]);
+    SpriteAnim_Sample(*PtrVec_At(&o->sprites, 0), 0x1ecd, pos);
+    TexMgr_SetPos(*PtrVec_At(&o->bufs, 1), pos[0] + offset, pos[1]);
+    TexMgr_SetScale(*PtrVec_At(&o->bufs, 1), pos[2] * scale, pos[3] * scale);
+    TexMgr_SetAngle(*PtrVec_At(&o->bufs, 1), pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 1)->col;
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
         POPUP_TXT(o, 1)->col = c;
     }
-    SpriteAnim_Sample(*fn_80146000(&o->sprites, 1), 0x23e5, pos);
-    TexMgr_SetPos(*fn_80146000(&o->bufs, 2), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
-    TexMgr_SetScale(*fn_80146000(&o->bufs, 2), pos[2] * scale, pos[3] * scale);
-    TexMgr_SetAngle(*fn_80146000(&o->bufs, 2), pos[4]);
+    SpriteAnim_Sample(*PtrVec_At(&o->sprites, 1), 0x23e5, pos);
+    TexMgr_SetPos(*PtrVec_At(&o->bufs, 2), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
+    TexMgr_SetScale(*PtrVec_At(&o->bufs, 2), pos[2] * scale, pos[3] * scale);
+    TexMgr_SetAngle(*PtrVec_At(&o->bufs, 2), pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 2)->col;
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
         POPUP_TXT(o, 2)->col = c;
     }
-    SpriteAnim_Sample(*fn_80146000(&o->sprites, 1), 0x1ecd, pos);
-    TexMgr_SetPos(*fn_80146000(&o->bufs, 3), pos[0] + offset, pos[1]);
-    TexMgr_SetScale(*fn_80146000(&o->bufs, 3), pos[2] * scale, pos[3] * scale);
-    TexMgr_SetAngle(*fn_80146000(&o->bufs, 3), pos[4]);
+    SpriteAnim_Sample(*PtrVec_At(&o->sprites, 1), 0x1ecd, pos);
+    TexMgr_SetPos(*PtrVec_At(&o->bufs, 3), pos[0] + offset, pos[1]);
+    TexMgr_SetScale(*PtrVec_At(&o->bufs, 3), pos[2] * scale, pos[3] * scale);
+    TexMgr_SetAngle(*PtrVec_At(&o->bufs, 3), pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 3)->col;
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
@@ -365,12 +365,12 @@ void ChoicePanel_Update(void *self, int step, bool confirm) {
         int anim;
         if (o->mode == 0) anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxA)->a].pad4;
         else anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxA)->a].anim14;
-        Sprite_SetupAnim(*fn_80146000(&o->sprites, 0), anim, 1, 0);
+        Sprite_SetupAnim(*PtrVec_At(&o->sprites, 0), anim, 1, 0);
         if (o->mode == 1) anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].pad4;
         else anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim14;
-        Sprite_SetupAnim(*fn_80146000(&o->sprites, 1), anim, 1, 0);
-        SpriteAnim_SetFlag(*fn_80146000(&o->sprites, 0), 1);
-        SpriteAnim_SetFlag(*fn_80146000(&o->sprites, 1), 1);
+        Sprite_SetupAnim(*PtrVec_At(&o->sprites, 1), anim, 1, 0);
+        SpriteAnim_SetFlag(*PtrVec_At(&o->sprites, 0), 1);
+        SpriteAnim_SetFlag(*PtrVec_At(&o->sprites, 1), 1);
         ((PopupCursorSprite *)o->h60.s)->y = o->mode == 0 ? lbl_806D87C8 : lbl_806D8838;
         ChoicePanel_RefreshLayout(o);
         o->pad14 = o->mode;
@@ -570,7 +570,7 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
     ReleaseResource(0x1ad9);
     ReleaseResource(0x1ada);
     ReleaseResource(0x152c);
-    fn_80232284(ItemMsg_Get(), -1.0f);
+    clTimerDisp_SetTime(ItemMsg_Get(), -1.0f);
 }
 
 void clCSPartsGetTitle::Update() {
@@ -701,14 +701,14 @@ void clCSPartsGetTitle::Update() {
     for (i = 0; i < 3; i++) {
         if (s->anims[i]) Sprite_AdvanceAnim(*(void **)s->anims[i], lbl_806D8830);
     }
-    if (s->prompt) fn_8023CDA8(s->prompt);
+    if (s->prompt) SceneObj_Update(s->prompt);
     if (s->detail) {
         if (s->state == 6) ChoicePanel_Update(s->detail, in->dir, RSInput_Pressed(in));
         else ChoicePanel_Update(s->detail, 0, 0);
     }
     SpriteHandle_RecomputeCull(s->sprite);
     RumbleUpdate();
-    fn_80232284(ItemMsg_Get(), s->scale);
+    clTimerDisp_SetTime(ItemMsg_Get(), s->scale);
 }
 
 void clCSPartsGetTitle::Draw() {

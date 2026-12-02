@@ -51,7 +51,7 @@ extern const float lbl_806D9EC0,lbl_806D9EC4,lbl_806D9EC8,lbl_806D9ECC,lbl_806D9
 void Sprite_CreateWithParams(C8ParamSprite *,int,int,float,float,float,float,float,float);
 void SetSyncTarget(int);
 void SetupBgSprites(int);
-int fn_8023DAA8(int);
+int Item_GetLocalizedName(int);
 int Item_GetLocalizedAsset(int,int);
 void TexMgr_SetTexture(C8Text *, int, ...);
 short *fn_801A0310(AnimSprite *,int);

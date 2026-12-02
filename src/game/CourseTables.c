@@ -1859,7 +1859,7 @@ extern BackupData lbl_80598A60;
 extern unsigned char IsCardValid(void);
 
 #pragma exceptions on
-void *fn_8013BFF8(int course, int kind, int lang)
+void *Course_GetTexture(int course, int kind, int lang)
 {
     int idx;
     const CourseTexRow *row;

@@ -62,8 +62,8 @@ unsigned int Item_GetDescriptorFieldC(unsigned int);
 float *fn_8013BEC8(int);
 int fn_8013BF70(int, int);
 int Item_GetDescriptorField0(int, int);
-char *fn_8023DAA8(int);
-char *fn_8023D938(int, int);
+char *Item_GetLocalizedName(int);
+char *Item_GetLocalizedVariantText(int, int);
 void fn_8016918C(void *, int, float, float, float, float, float, float, float, float, int);
 void fn_80169468(void *, int, float, float, float, float, float, float, int);
 void fn_801685A4(void *, const char *, float, float, float, float, float, float, ...);
@@ -445,12 +445,12 @@ public:
             fn_80169468(text, icon, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
             fn_801685A4(text, "\220V\202\265\202\242\203A\203C\203e\203\200\202\360\212l\223\276\202\265\202\334\202\265\202\275\201I\201I", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             if (params) {
-                char *name = fn_8023DAA8(item);
+                char *name = Item_GetLocalizedName(item);
                 fn_801681E8(text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);
             }
-            fn_80168B90(text, fn_8023D938(item, 0), 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            fn_80168B90(text, fn_8023D938(item, 1), 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            fn_80168B90(text, fn_8023D938(item, 2), 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            fn_80168B90(text, Item_GetLocalizedVariantText(item, 0), 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            fn_80168B90(text, Item_GetLocalizedVariantText(item, 1), 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            fn_80168B90(text, Item_GetLocalizedVariantText(item, 2), 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             clCSModel_SetAlpha(model, 1.0f);
             PreviewModel_Queue(model, 0);
         }

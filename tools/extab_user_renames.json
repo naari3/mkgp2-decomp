@@ -1432,7 +1432,7 @@
     "__vt__9ResultTop": "__vt__16clYTaskInterface",
     "__ct__8ResCtrlRFv": "ResCtrl_Init",
     "SpriteHandle_DrawOnce_r": "SpriteHandle_DrawOnce",
-    "fn_80146000__FP6PtrVeci": "fn_80146000",
+    "PtrVec_At__FP6PtrVeci": "PtrVec_At",
     "__ct__15CoinPopupDetailFiii": "fn_80161914",
     "__ct__17ResultPopupSpriteFiii": "Sprite_InitWithAnim",
     "__ct__15ResultPopupTextFv": "TexMgr_Init",
@@ -3025,7 +3025,7 @@
     "__ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc": "SharedPtr_Init",
     "__nwa__FUl": "FUN_8003b120",
     "__dt__Q23std82vector<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv": "dtor_80145F9C",
-    "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "fn_80146000",
+    "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "PtrVec_At",
     "insert__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FPUlUlRCUl": "PtrVec_InsertFill",
     "__dt__Q23std17auto_ptr<6Sprite>Fv": "dtor_8015E8AC",
     "#preserve_comment": "1",
@@ -5757,7 +5757,7 @@
     "__dt__Q23std82vector<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv": "dtor_80145F9C",
     "__nw__FUl": "Alloc",
     "__nwa__FUl": "FUN_8003b120",
-    "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "fn_80146000",
+    "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "PtrVec_At",
     "fn_8013BE98__Fi": "fn_8013BE98",
     "insert__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FPUlUlRCUl": "PtrVec_InsertFill",
     "kCoinAnimation": "global:lbl_803C6610",
@@ -5804,7 +5804,7 @@
     "__ct__15CoinPopupDetailFiii": "fn_80161914",
     "__ct__8SceneObjFiiiii": "fn_8023D080",
     "__dt__8SceneObjFv": "fn_8023CFE0",
-    "Update__8SceneObjFv": "fn_8023CDA8",
+    "Update__8SceneObjFv": "SceneObj_Update",
     "Draw__8SceneObjFv": "fn_8023CD54",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
@@ -6584,7 +6584,7 @@
     "@903": "global:lbl_80361EBC",
     "__dt__18ScopedPtr<6Cursor>Fv": "dtor_80145F04",
     "__dt__38PtrVector<PQ210nsMenuUtil10clMenuNode>Fv": "dtor_80145F9C",
-    "at__38PtrVector<PQ210nsMenuUtil10clMenuNode>FUl": "fn_80146000",
+    "at__38PtrVector<PQ210nsMenuUtil10clMenuNode>FUl": "PtrVec_At",
     "__dt__9ExcStrRefFv": "dtor_80038E30",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
@@ -7254,7 +7254,7 @@
   "src/game/TimerDisp.cpp": {
     "Reset__11clTimerDispFv": "fn_802321D4",
     "Draw__11clTimerDispFv": "fn_802321F8",
-    "SetTime__11clTimerDispFf": "fn_80232284",
+    "SetTime__11clTimerDispFf": "clTimerDisp_SetTime",
     "__dt__11clTimerDispFv": "fn_80232550",
     "__ct__11clTimerDispFv": "fn_802325FC",
     "__nw__FUl": "Alloc",
@@ -7277,7 +7277,7 @@
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
   "src/game/SpritePairOwnerTick.cpp": {
-    "Tick__15SpritePairOwnerFv": "fn_8023CDA8",
+    "Tick__15SpritePairOwnerFv": "SceneObj_Update",
     "Reset__15SpritePairOwnerFv": "fn_8023CEB4"
   },
   "src/game/ItemAliasSpriteDraw.cpp": {
@@ -8322,7 +8322,7 @@
     "__ct__15CoinPopupDetailFiii": "fn_80161914",
     "__ct__8SceneObjFiiiii": "fn_8023D080",
     "__dt__8SceneObjFv": "fn_8023CFE0",
-    "Update__8SceneObjFv": "fn_8023CDA8",
+    "Update__8SceneObjFv": "SceneObj_Update",
     "Draw__8SceneObjFv": "fn_8023CD54",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
@@ -8362,7 +8362,7 @@
     "__ct__15CoinPopupDetailFiii": "fn_80161914",
     "__ct__8SceneObjFiiiii": "fn_8023D080",
     "__dt__8SceneObjFv": "fn_8023CFE0",
-    "Update__8SceneObjFv": "fn_8023CDA8",
+    "Update__8SceneObjFv": "SceneObj_Update",
     "Draw__8SceneObjFv": "fn_8023CD54",
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
@@ -11014,7 +11014,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__8SceneObjFiiiii": "fn_8023D080",
     "__dt__8SceneObjFv": "fn_8023CFE0",
-    "Update__8SceneObjFv": "fn_8023CDA8",
+    "Update__8SceneObjFv": "SceneObj_Update",
     "Draw__8SceneObjFv": "fn_8023CD54",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D050C"
@@ -11141,7 +11141,7 @@
     "__RTTI__17clCSSceneGetTitle": "data_80490ACC_data_806CF940",
     "__ct__8ResCtrlRFv": "ResCtrl_Init",
     "SpriteHandle_DrawOnce_r": "SpriteHandle_DrawOnce",
-    "fn_80146000__FP6PtrVeci": "fn_80146000",
+    "PtrVec_At__FP6PtrVeci": "PtrVec_At",
     "__ct__15CoinPopupDetailFiii": "fn_80161914",
     "__ct__17ResultPopupSpriteFiii": "Sprite_InitWithAnim",
     "__ct__15ResultPopupTextFv": "TexMgr_Init",

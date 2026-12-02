@@ -368,7 +368,7 @@ void clCSResultTA::Update() {
         }
         break;
     }
-    fn_8023CDA8(self->box);
+    SceneObj_Update(self->box);
     if (self->text != 0) {
         if (Countdown_IsDone((Countdown *)self->text)) {
             ((VObjC *)self->text)->v10();

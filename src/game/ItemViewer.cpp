@@ -50,7 +50,7 @@ void clCSModel_SetScreenPos(ShowModel *m, float x, float y);
 void clCSModel_SetScreenScale(ShowModel *m, float a, float b);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
-const char *fn_8023DAA8(int item);
+const char *Item_GetLocalizedName(int item);
 void DebugPrintf(const char *fmt, ...);
 void SpriteHandle_DrawOnce(ResCtrl *rc, int a);
 void SpriteHandle_DrawSingleLayer(int mode);
@@ -324,7 +324,7 @@ void clItemViewer::LoadModel() {
 void clItemViewer::PrintTrans() {
     DebugPrintf(lbl_806DC1E8);
     DebugPrintf("[ItemTrans]\n");
-    DebugPrintf("ItemName = %s\n", fn_8023DAA8(item));
+    DebugPrintf("ItemName = %s\n", Item_GetLocalizedName(item));
     DebugPrintf("Pos.x = %f\n", pos[0]);
     DebugPrintf("Pos.y = %f\n", pos[1]);
     DebugPrintf("Pos.z = %f\n", pos[2]);

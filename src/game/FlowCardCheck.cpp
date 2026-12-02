@@ -319,7 +319,7 @@ static inline void SetSpecialCharaCards(Sprite **group, int res) {
 
 static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     res = 0x1422;
-    int unlocked = fn_8023D844(id, j + 1);
+    int unlocked = ItemUnlock_Get(id, j + 1);
     if (pd->unlockFlags[unlocked] == 1) res = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, unlocked), 0);
 }
 
@@ -335,7 +335,7 @@ static inline void SetCharaGroupForPlayer(Sprite ***groups, int slot, const int 
         }
     } else {
         int res = 0x1422;
-        if (pd->unlockFlags[fn_8023D844(0, 0)] == 1) res = 0x140A;
+        if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) res = 0x140A;
         SetSpecialCharaCards(group, res);
     }
     SetCharaGroupFrame(group, which, index);
@@ -359,7 +359,7 @@ static inline void SetPageCharaGroup(clFlowCCCharaItem *page, int index) {
         }
     } else {
         int res = 0x1422;
-        if (pd->unlockFlags[fn_8023D844(0, 0)] == 1) res = 0x140A;
+        if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) res = 0x140A;
         SetSpecialCharaCards(group, res);
     }
     SetCharaGroupFrame(group, page->which, index);
@@ -534,7 +534,7 @@ int clFlowCCDate::Update() {
     for (int i = 0; i < 6; i++) {
         if (grp[i] != 0) Sprite_AdvanceAnim(*grp[i], 0.0165f);
     }
-    if (indicator != 0) fn_8023CDA8(indicator);
+    if (indicator != 0) SceneObj_Update(indicator);
 }
 
 void clFlowCCDate::Draw() {
@@ -710,7 +710,7 @@ int clFlowCCItem::Update() {
     }
     SpriteHandle_RecomputeCull(handle);
     for (int i = 0; i < 60; i++) SpriteHandle_RecomputeCull(handles[i]);
-    fn_8023CDA8(indicator);
+    SceneObj_Update(indicator);
 }
 
 void clFlowCCItem::Draw() {
@@ -737,10 +737,10 @@ void clFlowCCItem::Select(int delta) {
         SpriteAnim_SetFlag(*grp[4], 1);
         PositionSelection();
         SpriteAnimParamBlock_SetAnimParamCached(grp[1], resId, res);
-        TexMgr_SetTexture(text[4], fn_8023DAA8(item));
-        TexMgr_SetTexture(text[5], fn_8023D938(item, 0));
-        TexMgr_SetTexture(text[6], fn_8023D938(item, 1));
-        TexMgr_SetTexture(text[7], fn_8023D938(item, 2));
+        TexMgr_SetTexture(text[4], Item_GetLocalizedName(item));
+        TexMgr_SetTexture(text[5], Item_GetLocalizedVariantText(item, 0));
+        TexMgr_SetTexture(text[6], Item_GetLocalizedVariantText(item, 1));
+        TexMgr_SetTexture(text[7], Item_GetLocalizedVariantText(item, 2));
         int param = Item_GetDescriptorFieldC(item);
         int anim = -1;
         if (param >= 0) anim = param + 0x1E1D;
@@ -816,10 +816,10 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
     for (int group = 0; group < 13; group++) {
         if (group != 1 && group != 9) {
-            for (int j = 0; j < 5; j++) if (pd->unlockFlags[fn_8023D844(group, j + 1)] == 1) ++unlockedCount;
+            for (int j = 0; j < 5; j++) if (pd->unlockFlags[ItemUnlock_Get(group, j + 1)] == 1) ++unlockedCount;
         }
     }
-    if (pd->unlockFlags[fn_8023D844(0, 0)] == 1) ++unlockedCount;
+    if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) ++unlockedCount;
     TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x7F, -1), unlockedCount, 56);
     TexMgr_SetTexture(text[4], lbl_806DB82C);
     TexMgr_SetTexture(text[5], lbl_806DB82C);
@@ -860,10 +860,10 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
     }
     for (int i = 0; i < 6; i++) {
         if ((int)kCharaGroups[which][i] == -1) {
-            ReleaseResource((short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, fn_8023D844(0, 0)), 0));
+            ReleaseResource((short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(0, 0)), 0));
         } else {
             for (int j = 0; j < 5; j++) {
-                int index = fn_8023D844(kCharaGroups[which][i], j + 1);
+                int index = ItemUnlock_Get(kCharaGroups[which][i], j + 1);
                 ReleaseResource((short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, index), 0));
             }
         }
@@ -938,7 +938,7 @@ void clFlowCCCharaItem::Select(int delta) {
             if (id == -1) {
                 if (cursorSlot == 0 && pd->unlockFlags[60] == 1) { special = 1; break; }
             } else {
-                if (!(id == -1 && cursorSlot >= 1) && pd->unlockFlags[fn_8023D844(id, cursorSlot + 1)] == 1) break;
+                if (!(id == -1 && cursorSlot >= 1) && pd->unlockFlags[ItemUnlock_Get(id, cursorSlot + 1)] == 1) break;
             }
         }
         if (oldGroup == cursorGroup && oldSlot == cursorSlot) return;
@@ -954,15 +954,15 @@ void clFlowCCCharaItem::Select(int delta) {
             return;
         }
         int item = !special
-            ? PlayerData_ResolveUnlockedIdByIndex(pd, fn_8023D844(kCharaGroups[which][cursorGroup], cursorSlot + 1))
+            ? PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(kCharaGroups[which][cursorGroup], cursorSlot + 1))
             : PlayerData_ResolveUnlockedIdByIndex(pd, 60);
         short res = Item_GetDescriptorField0(item, 0);
         SpriteAnimParamBlock_SetAnimParamCached(grp[8], resId, res);
         SpriteAnimParamBlock_SetAnimParamCached(grp[1], resId, res);
-        TexMgr_SetTexture(text[4], fn_8023DAA8(item));
-        TexMgr_SetTexture(text[5], fn_8023D938(item, 0));
-        TexMgr_SetTexture(text[6], fn_8023D938(item, 1));
-        TexMgr_SetTexture(text[7], fn_8023D938(item, 2));
+        TexMgr_SetTexture(text[4], Item_GetLocalizedName(item));
+        TexMgr_SetTexture(text[5], Item_GetLocalizedVariantText(item, 0));
+        TexMgr_SetTexture(text[6], Item_GetLocalizedVariantText(item, 1));
+        TexMgr_SetTexture(text[7], Item_GetLocalizedVariantText(item, 2));
         int anim = Item_GetDescriptorFieldC(item);
         int newParam = -1;
         if (anim >= 0) newParam = anim + 0x1E1D;
@@ -1390,7 +1390,7 @@ clFlowCardCheck::clFlowCardCheck()
     fn_8023CD24(indicator, 193.0f, 454.0f);
     fn_8023CCF8(indicator, 451.0f, 450.0f);
     fn_8023CCCC(indicator, 265.0f, 450.0f);
-    fn_8023CDA8(indicator);
+    SceneObj_Update(indicator);
     InitRumbleController(1);
 }
 
@@ -1516,7 +1516,7 @@ int clFlowCardCheck::Update() {
             p->Update();
         }
     }
-    fn_8023CDA8(indicator);
+    SceneObj_Update(indicator);
     timeLeft -= lbl_806DB7AC;
     if (timeLeft < 0.0f) {
         timeLeft = -1.0f;

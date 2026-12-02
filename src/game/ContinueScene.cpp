@@ -79,7 +79,7 @@ void clRsContinueTask::Select() {
     if (timer > 0) {
         timer--;
     }
-    fn_80232284(ItemMsg_Get(), (float)timer / lbl_806DC024);
+    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
     UiSE_CountdownTick(timer);
     if (noCred && noCredit != noCred && !started && cursor > 0) {
         TweenI_Set(fader.p, 0, 0xF, 0xF);
@@ -204,7 +204,7 @@ clRsContinueTask::clRsContinueTask(int id)
     state = 1;
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
-    fn_80232284(ItemMsg_Get(), (float)timer / lbl_806DC024);
+    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
     fn_8023CD3C(prompt.p, lbl_806DC028, lbl_806DC02C);
     fn_8023CCF8(prompt.p, lbl_806DC014, lbl_806DC010);
     fn_8023CD24(prompt.p, lbl_806DC030, lbl_806DC010);

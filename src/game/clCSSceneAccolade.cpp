@@ -240,7 +240,7 @@ extern void StrPcb_SetStatusBits();
 extern void TaRecord_GetEntry_Current();
 extern void __ct__18clCSPartsMsgWindowFv();
 void fn_801678FC(int layer, float r, float g, float b, float a);
-extern void fn_8023CDA8();
+extern void SceneObj_Update();
 extern void fn_8023CFC8();
 extern void fn_8023CFD4();
 extern void get_title_result();
@@ -363,7 +363,7 @@ static inline void fn_801695E0_Reordered(void *obj, int id, int flag, float x, f
 #define fn_801695E0 fn_801695E0_Reordered
 #endif
 void TexMgr_SetScale(void *tm, float x, float y);
-const char *fn_8023DAA8(int item);
+const char *Item_GetLocalizedName(int item);
 extern const float lbl_806D7E58;
 extern unsigned int lbl_806D7E5C;
 extern unsigned int lbl_806D7E60;
@@ -385,7 +385,7 @@ void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void fn_80168B90(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
 void fn_80168D84(void *obj, const char *s, float x, float y, float a, ...);
-const char *fn_8023D938(int item, int line);
+const char *Item_GetLocalizedVariantText(int item, int line);
 extern unsigned int lbl_806D7E9C;
 extern unsigned int lbl_806D7EA0;
 extern unsigned int lbl_806D7EA4;
@@ -1420,13 +1420,13 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     fn_801695E0(0, 0x14E6, 0, 418.0f, 316.0f, alpha);
     fn_80168798(0, GetTextureByIdAndLang(0x4D, -1), 228.0f, 316.0f, alpha);
     if (col != 0) {
-        fn_80168B90(0, fn_8023DAA8(item), 224.0f, 362.0f, col[0], col[1], col[2], col[3] * alpha);
+        fn_80168B90(0, Item_GetLocalizedName(item), 224.0f, 362.0f, col[0], col[1], col[2], col[3] * alpha);
     } else {
-        fn_80168D84(0, fn_8023DAA8(item), 224.0f, 362.0f, alpha);
+        fn_80168D84(0, Item_GetLocalizedName(item), 224.0f, 362.0f, alpha);
     }
-    fn_80168D84(0, fn_8023D938(item, 0), 424.0f, 378.0f, alpha);
-    fn_80168D84(0, fn_8023D938(item, 1), 424.0f, 398.0f, alpha);
-    fn_80168D84(0, fn_8023D938(item, 2), 424.0f, 418.0f, alpha);
+    fn_80168D84(0, Item_GetLocalizedVariantText(item, 0), 424.0f, 378.0f, alpha);
+    fn_80168D84(0, Item_GetLocalizedVariantText(item, 1), 424.0f, 398.0f, alpha);
+    fn_80168D84(0, Item_GetLocalizedVariantText(item, 2), 424.0f, 418.0f, alpha);
     if (self->f68 != 0) {
         self->f68->SetColor(alpha);
         self->f68->Apply();
@@ -1456,12 +1456,12 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     fn_801695E0(0, Item_GetDescriptorField0(item, 0), 0, FK(lbl_806D7E70), FK(lbl_806D7E74), alpha);
     if (!isJapanese()) {
         if (col != 0) {
-            fn_801685A4(0, fn_8023DAA8(item), FK(lbl_806D7E64), FK(lbl_806D7E78), col[0], col[1], col[2], col[3] * alpha);
+            fn_801685A4(0, Item_GetLocalizedName(item), FK(lbl_806D7E64), FK(lbl_806D7E78), col[0], col[1], col[2], col[3] * alpha);
         } else {
-            fn_80168798(0, fn_8023DAA8(item), FK(lbl_806D7E64), FK(lbl_806D7E78), alpha);
+            fn_80168798(0, Item_GetLocalizedName(item), FK(lbl_806D7E64), FK(lbl_806D7E78), alpha);
         }
     } else {
-        TexMgr_SetTexture(&tm, fn_8023DAA8(item));
+        TexMgr_SetTexture(&tm, Item_GetLocalizedName(item));
         if (col != 0) {
             float k = FK(lbl_806D7E7C);
             unsigned char r = (int)(k * col[0]);

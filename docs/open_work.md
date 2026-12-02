@@ -652,7 +652,7 @@ Tried without result this round:
   all fail (header test: delete the users' .o files, the build has no header
   dependencies).
 - resultscene_shared.h RSDetail_Layout volatile reads: the plain call with
-  `*fn_80146000(&d->bufs, 0)`, with RSDetail_GetLabel inline, or through a
+  `*PtrVec_At(&d->bufs, 0)`, with RSDetail_GetLabel inline, or through a
   `label` temporary: all fail.
 - acsocket_staging.h member pointer: `&req->address[n]` (cast inline or a
   local `req`), `address + n`, the offsetof sum (as u32 or through `u8 *`):
