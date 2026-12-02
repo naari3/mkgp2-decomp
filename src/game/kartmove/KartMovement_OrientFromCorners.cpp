@@ -28,7 +28,7 @@ extern void QuadFrame_FromPackedCorners(Vec *corners, Vec *axes, float *h);
 extern void Mtx34_Orthonormalize(float *mtx);
 }
 
-extern "C" void fn_8019BF80(KartFrame *k) {
+extern "C" void KartMovement_OrientFromCorners(KartFrame *k) {
     Vec c[4];
     Vec axes[3];
     float h;

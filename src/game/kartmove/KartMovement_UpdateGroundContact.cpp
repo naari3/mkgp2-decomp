@@ -21,7 +21,7 @@ static inline void TransformCorner(Vec3 *dst, Matrix44 *m, Vec3 *v) {
     dst->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
 }
 
-extern "C" void fn_8019C15C(MovementInit *k) {
+extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
     InitVec up;
     Vec3 normal;
     int terrain;

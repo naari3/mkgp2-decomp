@@ -102,7 +102,7 @@ static inline void Turn(MovementInit *k, InitVec &target, MovementQuat &q, float
     }
 }
 
-extern "C" void fn_8019C6B4(MovementInit *k) {
+extern "C" void KartMovement_ApplyYaw(MovementInit *k) {
     float dz = k->orientation.m[2][2];
     float dx = k->orientation.m[2][0];
     InitVec direction(dx, lbl_806D96D0, dz);

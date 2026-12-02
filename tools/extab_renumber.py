@@ -23,7 +23,7 @@ non-extab object; this broke main.dol in b853d71, though not every such case
 does). Run it whenever main.dol fails after an edit in a C++/EH TU.
 
 Usage (repo root, after configure.py):
-  python3 tools/extab_renumber.py src/game/kartmove/fn_8019C15C.cpp   # dry run
+  python3 tools/extab_renumber.py src/game/kartmove/KartMovement_UpdateGroundContact.cpp   # dry run
   python3 tools/extab_renumber.py src/game/Foo.cpp --write
   python3 tools/extab_renumber.py --all-changed [--write]  # TUs changed vs origin/main
 Exit code 1 when a dry run finds stale entries (usable as a pre-push check).

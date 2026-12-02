@@ -7181,20 +7181,20 @@ game/kartmove/KartMovement_CollisionUpdate.cpp:
 	extabindex  start:0x80027428 end:0x80027434
 	.text       start:0x8019B080 end:0x8019BF80
 
-game/kartmove/fn_8019BF80.cpp:
+game/kartmove/KartMovement_OrientFromCorners.cpp:
 	extab       start:0x800126B0 end:0x800126F8
 	extabindex  start:0x80027434 end:0x80027440
 	.text       start:0x8019BF80 end:0x8019C078
 
-game/kartmove/fn_8019C078.c:
+game/kartmove/KartMovement_UpdateSuspension.c:
 	.text       start:0x8019C078 end:0x8019C15C
 
-game/kartmove/fn_8019C15C.cpp:
+game/kartmove/KartMovement_UpdateGroundContact.cpp:
 	extab       start:0x800126F8 end:0x80012710
 	extabindex  start:0x80027440 end:0x8002744C
 	.text       start:0x8019C15C end:0x8019C6B4
 
-game/kartmove/fn_8019C6B4.cpp:
+game/kartmove/KartMovement_ApplyYaw.cpp:
 	extab       start:0x80012710 end:0x80012740
 	extabindex  start:0x8002744C end:0x80027458
 	.text       start:0x8019C6B4 end:0x8019CC2C

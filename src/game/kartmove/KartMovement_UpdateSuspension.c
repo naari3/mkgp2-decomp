@@ -16,7 +16,7 @@ extern const float lbl_806D96D0;
 extern const float lbl_806D9740;
 extern double __fabs(double);
 
-void fn_8019C078(Car *car) {
+void KartMovement_UpdateSuspension(Car *car) {
     int i;
     if (car->speed < lbl_806D96D0) {
         return;

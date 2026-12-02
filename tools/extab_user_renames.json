@@ -1529,7 +1529,7 @@
     "__dt__12GroundHeightFv": "dtor_80036E40",
     "__dt__13MovementStateFv": "dtor_8019EB60"
   },
-  "src/game/kartmove/fn_8019BF80.cpp": {
+  "src/game/kartmove/KartMovement_OrientFromCorners.cpp": {
     "__dt__3VecFv": "dtor_80036E40"
   },
   "src/game/bbox/fn_80189808.cpp": {
@@ -9394,7 +9394,7 @@
     "@385": "@etb_80009F78",
     "@386": "@eti_80022664"
   },
-  "src/game/kartmove/fn_8019C15C.cpp": {
+  "src/game/kartmove/KartMovement_UpdateGroundContact.cpp": {
     "__dt__7InitVecFv": "dtor_80036E40",
     "@118": "@etb_800126F8",
     "@119": "@eti_80027440"
@@ -9406,7 +9406,7 @@
   "src/game/kartmove/fn_8019A9BC.cpp": {
     "__dt__12MovementQuatFv": "dtor_800524CC"
   },
-  "src/game/kartmove/fn_8019C6B4.cpp": {
+  "src/game/kartmove/KartMovement_ApplyYaw.cpp": {
     "__dt__12MovementQuatFv": "dtor_800524CC",
     "__dt__7InitVecFv": "dtor_80036E40"
   },

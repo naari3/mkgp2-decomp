@@ -22,11 +22,11 @@ float LUT_Cosine(float);
 double asin(double);
 void SpeedCurve_UpdateSpeedCap(void *, float);
 float KartMovement_CalcSpeedWithCoinBonus(MovementInit *, unsigned char);
-void fn_8019C6B4(MovementInit *);
+void KartMovement_ApplyYaw(MovementInit *);
 void KartMovement_CollisionUpdate(MovementInit *);
-void fn_8019C15C(MovementInit *);
-void fn_8019C078(MovementInit *);
-void fn_8019BF80(MovementInit *);
+void KartMovement_UpdateGroundContact(MovementInit *);
+void KartMovement_UpdateSuspension(MovementInit *);
+void KartMovement_OrientFromCorners(MovementInit *);
 unsigned char Terrain_GetGroundHeight(Vec3 *, float *, void *, void *);
 }
 
@@ -366,13 +366,13 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         if (Abs(rotation) < Abs(minimum)) rotation = minimum;
         if (active == 1) k->field1e8 += lbl_806D9780*rotation;
     }
-    fn_8019C6B4(k);
+    KartMovement_ApplyYaw(k);
     k->hit = 0; k->frontHit = 0; k->rearHit = 0;
     KartMovement_CollisionUpdate(k);
-    fn_8019C15C(k);
+    KartMovement_UpdateGroundContact(k);
     Clear(k->v1f8);
-    fn_8019C078(k);
-    fn_8019BF80(k);
+    KartMovement_UpdateSuspension(k);
+    KartMovement_OrientFromCorners(k);
     unsigned char collision = k->hit;
     k->hit = 0;
     KartMovement_CollisionUpdate(k);
