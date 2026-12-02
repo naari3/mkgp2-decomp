@@ -688,6 +688,15 @@ Tried without result this round:
     __sinit), clPlaneHitManager (~FacePtrVec and the base destructor come
     after BuildPlaneAndEdges in the target), clDrawManager, TransitionEffect
     and RankLog (inline constructor in GetOrCreate), clItemBoxManager.
+  - EffectSpeedAction_SpeedScale_Dtor (12-02): the target order (holder
+    destructors interleaved with the two Reset methods after the
+    constructor) comes out exactly with the holder destructors inline in
+    nsEffectSpeed.h, both Reset methods `inline` where they are, and -sym on:
+    the constructor's pending inlines are flushed after it in reverse order
+    of reference. But an inline Reset moves clActionMueScale's key function:
+    with Process first the class names come out clAction, MueScale,
+    SpeedScale (target MueScale, clAction, SpeedScale); with the destructor
+    first the names are right but MueScale::Reset is generated first.
   - clDrawManager (and the other teSingleton units): with the template in
     a header (`static T *ms_instance`, inline dtor) the dtor comes right
     after DrawManager_GetOrCreate; the target has it one export earlier.
