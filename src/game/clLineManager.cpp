@@ -103,25 +103,25 @@ extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
     return CourseData_Current();
 }
 
-extern "C" void *CourseData_GetPath(void *p, int idx) {
+extern "C" void *CourseData_GetPath(clLineManager *p, int idx) {
     if (idx < 0) goto bad;
     if (idx < 6) goto good;
 bad:
     return 0;
 good:
-    return ((void **)*(void **)((char *)p + 4))[idx];
+    return ((void **)p->keys)[idx];
 }
 
-extern "C" void *CourseData_GetDefaultPathKey(void *p) {
-    return *(void **)((char *)*(void **)((char *)p + 4) + 0x18);
+extern "C" void *CourseData_GetDefaultPathKey(clLineManager *p) {
+    return ((void **)p->keys)[6];
 }
 
-extern "C" int CourseData_ResolveByKey(void *p, unsigned int key) {
-    unsigned int *keys = ((unsigned int **)p)[1];
+extern "C" int CourseData_ResolveByKey(clLineManager *p, unsigned int key) {
+    unsigned int *keys = (unsigned int *)p->keys;
     int i = 0;
     while (*keys != 0) {
         if (*keys == key) {
-            return ((int **)p)[2][i];
+            return p->values[i];
         }
         keys++;
         i++;

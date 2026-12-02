@@ -12,6 +12,8 @@
 struct AnimObj {
     int x0;
     int layer;
+    int field8;
+    float x, y;
 };
 
 struct SpriteAnim {
@@ -240,7 +242,7 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     for (int i = 0; i < 4; i++) {
         icons[i] = new TeamIcon(i);
         AnimObj *o = icons[i]->anim->obj;
-        *(float *)((char *)o + 0xC) = 143.0f * i + 105.0f;
-        *(float *)((char *)o + 0x10) = 387.0f;
+        o->x = 143.0f * i + 105.0f;
+        o->y = 387.0f;
     }
 }

@@ -862,7 +862,8 @@ z_p15 = pz_p15;
 struct Sprite_p15 {
 int field0_p15, layer_p15, field8_p15;
 float x_p15, y_p15;
-char pad14_p15[0x20 - 0x14];
+float sx_p15, sy_p15;
+char pad1C_p15[0x20 - 0x1C];
 float alpha_p15;
 char pad24_p15[0x30 - 0x24];
 Sprite_p15(int resource_p15, int mode_p15, int flags_p15);
@@ -1092,11 +1093,11 @@ float y_p15;
 y_p15 = lbl_806D98EC_p15 + lbl_806D9930_p15 * (float)frame_p15;
 scale_p15 = lbl_806D992C_p15 * (float)frame_p15;
 lbl_806D180C_p15->y_p15 = y_p15;
-*(float *)((char *)lbl_806D180C_p15 + 0x18) = lbl_806D98E0_p15 + scale_p15;
+lbl_806D180C_p15->sy_p15 = lbl_806D98E0_p15 + scale_p15;
 if (lbl_806D1810_p15 >= 10) ++lbl_806D1818_p15;
 }
 if (lbl_806D1814_p15 == 27) {
-*(float *)((char *)lbl_806D180C_p15 + 0x18) = lbl_806D9934_p15 * (float)lbl_806D1810_p15;
+lbl_806D180C_p15->sy_p15 = lbl_806D9934_p15 * (float)lbl_806D1810_p15;
 if (lbl_806D1810_p15 >= 10) ++lbl_806D1818_p15;
 }
 }

@@ -21,6 +21,7 @@
 #include "game/singleton.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/HSD_JObj.h"
+#include "game/types/VoiceClip.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 
@@ -575,7 +576,7 @@ void CObj_ApplyScissor(void *cam, void *out);
 void CObj_LoadProjMatrix(void *cam, void *out);
 unsigned char ClSound_PlayBgmStream(int id, int a);
 unsigned char ClStream_IsActive(int h);
-int ClStream_PlayMono(int id, int a, int b);
+int ClStream_PlayMono(void *path, int a, int b);
 void ClStream_Stop(int h);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 void *DrawEffect_SpawnByType(unsigned char type);
@@ -617,7 +618,7 @@ void fn_8013D660(void *p, float x, float y);
 void fn_8013D704(void *p);
 void fn_8013DAC8(void *p, int layer);
 void fn_80194AE0(int h, int vol);
-void *fn_801B3A50(int id);
+VoiceClip *fn_801B3A50(int id);
 extern unsigned int g_pcbSyncReady;
 extern unsigned int lbl_806D80BC;
 extern unsigned int lbl_806D80CC;
@@ -4623,7 +4624,7 @@ void clCSPartsSales2::Update() {
                     ClStream_Stop(this->stream);
                     this->stream = -1;
                 }
-                this->stream = ClStream_PlayMono(*(int *)((char *)fn_801B3A50(this->script[this->scriptIdx].arg) + 8), 0, 0);
+                this->stream = ClStream_PlayMono(fn_801B3A50(this->script[this->scriptIdx].arg)->path, 0, 0);
                 if (this->stream != -1) {
                     fn_80194AE0(this->stream, (((unsigned char *)lbl_80598A60)[0x31] & 0x7F) * 2);
                 }
