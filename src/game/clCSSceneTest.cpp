@@ -139,13 +139,13 @@ struct clCSPartsInerface {
     virtual void Animate() {}
     virtual void Draw() {}
 };
-struct clCSPartsTitle : clCTaskInterface { char bytes[0x78 - 0x10]; clCSPartsTitle(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
-struct clCSPartsRanking : clCTaskInterface { char bytes[0x7c - 0x10]; clCSPartsRanking(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
+struct clCSResultGP : clCTaskInterface { char bytes[0x78 - 0x10]; clCSResultGP(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
+struct clCSResultTA : clCTaskInterface { char bytes[0x7c - 0x10]; clCSResultTA(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 struct clCSPartsKart : clCTaskInterface { char bytes[0xa0 - 0x10]; clCSPartsKart(int, int, int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
-struct clCSPartsPedal : clCSPartsInerface { char bytes[0x44 - 0x18]; clCSPartsPedal(); };
-struct clCSPartsHandle : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPartsHandle(int); };
-struct clCSPartsPageChange : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsPageChange(); };
-struct clCSPartsModelD : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsModelD(int, int, int); };
+struct clCSPartsChallenge : clCSPartsInerface { char bytes[0x44 - 0x18]; clCSPartsChallenge(); };
+struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPartsYNWindow(int); };
+struct clCSPartsMsgWindow : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsMsgWindow(); };
+struct clCSPartsTARanking : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsTARanking(int, int, int); };
 
 struct ParamModel {
     virtual ~ParamModel();
@@ -526,11 +526,11 @@ public:
     clCSPartsTest(int t) {
         type = t; model = 0;
         switch (t) {
-        case 0: model = new clCSPartsPedal; break;
-        case 1: model = new clCSPartsHandle(0); break;
-        case 2: model = new clCSPartsPageChange; break;
+        case 0: model = new clCSPartsChallenge; break;
+        case 1: model = new clCSPartsYNWindow(0); break;
+        case 2: model = new clCSPartsMsgWindow; break;
         case 3:
-            model = new clCSPartsModelD(1, 0, 0);
+            model = new clCSPartsTARanking(1, 0, 0);
             model->Start();
             break;
         }
@@ -583,11 +583,11 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
     kind = id;
     switch (kind) {
     case 0:
-        panel = new clCSPartsTitle(0, 0);
+        panel = new clCSResultGP(0, 0);
         break;
     case 1:
         TaRecord_InsertResult(&g_playerData, 0, 0, 0, g_characterId, lbl_806D8918);
-        panel = new clCSPartsRanking(0, 0);
+        panel = new clCSResultTA(0, 0);
         break;
     case 2:
         if (!value) panel = new clCSPartsKart(0, 0, 1, 0);
@@ -612,7 +612,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
     case 8: panel = new clCSPartsTest(1); break;
     case 9: panel = new clCSPartsTest(2); break;
     case 10: panel = new clCSPartsTest(3); break;
-    case 11: panel = new clCSPartsRanking(0, 0); break;
+    case 11: panel = new clCSResultTA(0, 0); break;
     default:
         done = 1;
         return;
@@ -630,7 +630,7 @@ void clCSSceneTest::Update() {
     if (done != 0) return;
     if (active == 0) active = 1;
     if (kind == 11) {
-        if (panel == 0) panel = new clCSPartsRanking(0, 0);
+        if (panel == 0) panel = new clCSResultTA(0, 0);
         if (panel == 0) return;
         if (panel->done >= 2) {
             panel->Finish();

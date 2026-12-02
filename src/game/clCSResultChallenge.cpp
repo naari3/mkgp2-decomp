@@ -590,21 +590,21 @@ struct RecFx {
     RecFx();
 };
 
-class RecCounterCard : public RecordCounter {
+class clCpopSuccess : public RecordCounter {
 public:
     char pad10[0x10];
-    RecCounterCard(int layer, int flag);
+    clCpopSuccess(int layer, int flag);
     static RecordCounter *Create(int layer) {
-        return new RecCounterCard(layer, 0);
+        return new clCpopSuccess(layer, 0);
     }
 };
 
-class RecCounterFree : public RecordCounter {
+class clCpopFail : public RecordCounter {
 public:
     char pad10[0x4];
-    RecCounterFree(int layer, int flag);
+    clCpopFail(int layer, int flag);
     static RecordCounter *Create(int layer) {
-        return new RecCounterFree(layer, 0);
+        return new clCpopFail(layer, 0);
     }
 };
 
@@ -1213,9 +1213,9 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
     int i;
     glow = 0;
     if (active == 1) {
-        counter = RecCounterCard::Create(layer);
+        counter = clCpopSuccess::Create(layer);
     } else {
-        counter = RecCounterFree::Create(layer);
+        counter = clCpopFail::Create(layer);
     }
     clCSModel_SetScreenScale(m24.p, lbl_806D7C2C, lbl_806D7C38);
     clCSModel_SetScale(m24.p, lbl_806D7C8C, lbl_806D7C8C, lbl_806D7C8C);

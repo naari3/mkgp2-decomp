@@ -5845,10 +5845,10 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-class LampTester {
+class clAdjustment {
 public:
-LampTester(int mode);
-virtual ~LampTester();
+clAdjustment(int mode);
+virtual ~clAdjustment();
 void Select(int group);
 void Update();
 void Draw();
@@ -5868,7 +5868,7 @@ InputPlayer *pl;
 if (phase == 0) {
 self->cursor = 4;
 self->sub = -1;
-self->lampTester = new LampTester(0);
+self->lampTester = new clAdjustment(0);
 SpriteHandle_ResetAll();
 }
 if (phase == 1) {
@@ -5881,28 +5881,28 @@ self->cursor = 0;
 }
 if (pl->Pressed(0x1000)) {
 if (self->cursor == 4) {
-delete (LampTester *)self->lampTester;
+delete (clAdjustment *)self->lampTester;
 self->lampTester = 0;
 self->next = 0;
 }
 if (self->sub == -1) {
 self->sub = self->cursor;
 if (self->lampTester != 0) {
-((class LampTester *)self->lampTester)->Select(self->sub);
+((class clAdjustment *)self->lampTester)->Select(self->sub);
 }
 } else {
 self->sub = -1;
 }
 }
 if (self->lampTester != 0) {
-((class LampTester *)self->lampTester)->Update();
+((class clAdjustment *)self->lampTester)->Update();
 }
 }
 if (phase == 2) {
 if (self->sub == -1) {
 TestPage_DrawItems(self, (*(MenuItem (*)[])&LampTest_Page_data_803FC7B0), self->cursor + 1);
 } else if (self->lampTester != 0) {
-((class LampTester *)self->lampTester)->Draw();
+((class clAdjustment *)self->lampTester)->Draw();
 }
 SpriteHandlePool_GC();
 }

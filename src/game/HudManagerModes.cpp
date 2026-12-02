@@ -12,14 +12,14 @@ struct OverlayA {
     OverlayA(int layer, int a, int b, int id);
 };
 
-struct OverlayB {
+struct clCSResultTA {
     char body[0x7C];
-    OverlayB(int layer, int id);
+    clCSResultTA(int layer, int id);
 };
 
-struct OverlayC {
+struct clCSResultGP {
     char body[0x78];
-    OverlayC(int layer, int id);
+    clCSResultGP(int layer, int id);
 };
 
 extern "C" {
@@ -63,11 +63,11 @@ extern "C" void HudManager_ShowFinish(HudManager *self) {
         }
         if (g_gameMode == 1) {
             FlowSceneList *list = self->list.p;
-            TaskList_Add(list, new OverlayB(5, 0x10), 0);
+            TaskList_Add(list, new clCSResultTA(5, 0x10), 0);
             self->style = 1;
         } else {
             FlowSceneList *list = self->list.p;
-            TaskList_Add(list, new OverlayC(5, 0x10), 0);
+            TaskList_Add(list, new clCSResultGP(5, 0x10), 0);
             self->style = 0;
         }
         self->HideAll();

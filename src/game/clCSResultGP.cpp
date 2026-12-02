@@ -26,10 +26,10 @@ struct CountText {
     CountText(int layer, int flag);
 };
 
-class CountGauge : public HudGauge {
+class clCSPartsResultRank : public HudGauge {
 public:
     char pad18[0x10];
-    CountGauge();
+    clCSPartsResultRank();
 };
 
 struct clCSResultGPEntry {
@@ -210,9 +210,9 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     layer = ly;
     t = lbl_806D7CE8;
     countText = (RecordCounter *)new CountText(ly, 0);
-    gauge = (VObj14 *)new CountGauge;
-    ((CountGauge *)gauge)->SetKind(ly);
-    ((CountGauge *)gauge)->Start();
+    gauge = (VObj14 *)new clCSPartsResultRank;
+    ((clCSPartsResultRank *)gauge)->SetKind(ly);
+    ((clCSPartsResultRank *)gauge)->Start();
     f28 = 0;
     for (i = 0; i < 6; i++) {
         e[i].count = 0;

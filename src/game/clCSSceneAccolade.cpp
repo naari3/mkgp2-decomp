@@ -797,14 +797,14 @@ struct GtPanel14 {
     char data[0x24];
     GtPanel14();
 };
-struct GtCoinPanel {
+struct clCSPartsChallenge {
     char data[0x44];
-    GtCoinPanel();
+    clCSPartsChallenge();
 };
-struct GtTitlePanel {
+struct clCSPartsConquer {
     int f0;
     char pad4[0x280];
-    GtTitlePanel();
+    clCSPartsConquer();
 };
 struct GtFlowInfo {
     unsigned char f0;
@@ -952,9 +952,9 @@ TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s)
 
 }
 
-struct PreviewPart {
+struct clCSModel {
     char pad[0x20];
-    PreviewPart(void *resource, unsigned char flag);
+    clCSModel(void *resource, unsigned char flag);
 };
 struct PartVec { float x, y, z; };
 
@@ -1038,7 +1038,7 @@ extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float 
     h->arg = arg;
     k = lbl_806D7EF4;
     for (i = 0; i < 3; i++) {
-        c->parts[0] = (Part3D *)new PreviewPart((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
+        c->parts[0] = (Part3D *)new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
         clCSModel_SetScreenScale(c->parts[0], lbl_806D7E30, lbl_806D7E2C);
         clCSModel_SetScreenPos(c->parts[0], x, y);
         clCSModel_SetPos(c->parts[0], pos->x * s, pos->y * s, pos->z * s);
@@ -1259,7 +1259,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         fn_801DC870(2);
     }
     if (cupCleared) {
-        coinPanel = (VObj14F *)new GtCoinPanel;
+        coinPanel = (VObj14F *)new clCSPartsChallenge;
         GtFlowInfo *info = (GtFlowInfo *)RoundResult_GetInstance();
         info->fC = 1;
     }
@@ -1302,8 +1302,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         clStream_stop(1);
     }
     if (titleEarned == 1) {
-        titlePanel = (VObj14 *)new GtTitlePanel;
-        ((GtTitlePanel *)titlePanel)->f0 = 0;
+        titlePanel = (VObj14 *)new clCSPartsConquer;
+        ((clCSPartsConquer *)titlePanel)->f0 = 0;
     }
     PreloadResource(0x14E5);
     if (item != 0) {

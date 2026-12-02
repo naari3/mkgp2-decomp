@@ -305,12 +305,12 @@ class CharaNormal {
 public:
     CharaNormal(const char*, int);
 };
-class CharaModel {
+class clCSOrgKartModel {
 public:
     unsigned char beforeMatrix[0x58];
     CharaMatrix* matrix;
     unsigned char tail[8];
-    CharaModel(int, int, unsigned char, unsigned char);
+    clCSOrgKartModel(int, int, unsigned char, unsigned char);
 };
 class CharaSprite {
 public:
@@ -352,7 +352,7 @@ struct CharaView {
     int variants[13];
     CharaNormal* normals[13];
     CharaNormal* alternateNormals[13];
-    CharaModel* models[13];
+    clCSOrgKartModel* models[13];
     unsigned char pad178[0x5C];
     CharaJoint* joint;
 };
@@ -383,7 +383,7 @@ public:
     int variants[13];               /* 0x0A8 */
     CharaNormal* normals[13];       /* 0x0DC */
     CharaNormal* alternateNormals[13]; /* 0x110 */
-    CharaModel* models[13];         /* 0x144 */
+    clCSOrgKartModel* models[13];         /* 0x144 */
     TexMgr* texMgr;                 /* 0x178 */
     ResCtrl resCtrl;                /* 0x17C */
     unsigned char pad1B0[0x1D4 - 0x1B0];
@@ -424,9 +424,9 @@ int clNormal3D_Exec(CharaNormal*);
 float Object_GetField8(CharaNormal*);
 int Object_DriveAnimMatrix(CharaNormal*);
 int Object_SetAnimBinding(CharaNormal*, CharaMatrix*, CharaJoint*);
-void ObjGroup_SetScale(CharaModel*, float, float, float);
-void ObjGroup_SetPos(CharaModel*, float, float, float);
-void Update__16clCSOrgKartModelFv(CharaModel*);
+void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
+void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);
+void Update__16clCSOrgKartModelFv(clCSOrgKartModel*);
 void __assert(const char*, int, const char*);
 void HSD_JObjSetupMatrixSub(CharaJoint*);
 }
@@ -707,7 +707,7 @@ int clFlowChara::Update()
         if (self->frame == 29) {
             for (int i = 0; i < 13; ++i) {
                 if (self->variants[GetFrameIdxFromVisualIdx(self, i)] >= 1) {
-                    self->models[i] = new CharaModel(GetFrameIdxFromVisualIdx(self, i), 2, 0, 0);
+                    self->models[i] = new clCSOrgKartModel(GetFrameIdxFromVisualIdx(self, i), 2, 0, 0);
                     ObjGroup_SetScale(self->models[i], lbl_806D9BB0, lbl_806D9BB0, lbl_806D9BB0);
                     ObjGroup_SetPos(self->models[i], lbl_806D9B7C, FLOAT_BRIGHTNESS_DARK, lbl_806D9BB4);
                 } else {

@@ -238,8 +238,8 @@ virtual void Draw();
 struct MenuEntryScene : MenuChildView { char state[0x14 - 4]; MenuEntryScene(); };
 struct MenuTitleScene : MenuChildView { char state[0x20 - 4]; MenuTitleScene(); };
 struct MenuAttractScene : MenuChildView { char state[0x38 - 4]; MenuAttractScene(); };
-struct MenuUnknown8020E0E0Scene : MenuChildView { char state[0x28 - 4]; MenuUnknown8020E0E0Scene(); };
-struct MenuUnknown8020D850Scene : MenuChildView { char state[0x38 - 4]; MenuUnknown8020D850Scene(); };
+struct clFlowEntryBT : MenuChildView { char state[0x28 - 4]; clFlowEntryBT(); };
+struct clFlowFigureBT : MenuChildView { char state[0x38 - 4]; clFlowFigureBT(); };
 struct MenuCardScene : MenuChildView { char state[0x2c - 4]; MenuCardScene(); };
 struct MenuClassScene : MenuChildView { char state[0x58 - 4]; MenuClassScene(); };
 struct MenuFrameSelectionScene : MenuChildView { char state[0x1d8 - 4]; MenuFrameSelectionScene(); };
@@ -521,10 +521,10 @@ case 6:
 child = new MenuAttractScene;
 break;
 case 49:
-child = new MenuUnknown8020E0E0Scene;
+child = new clFlowEntryBT;
 break;
 case 48:
-child = new MenuUnknown8020D850Scene;
+child = new clFlowFigureBT;
 break;
 case 9:
 child = new MenuCardScene;
