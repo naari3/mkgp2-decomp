@@ -1022,9 +1022,9 @@ static inline unsigned char RSDetail_Done(CoinPopupDetail *d) {
 static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
     void *t = TitleTracker_Get();
     if (s->titleChanged == 1 && t && get_title_result(t, &s->title, &s->rank, &s->character) == 1) {
-        g_playerData.b19B = s->title;
-        g_playerData.b19C = s->rank;
-        g_playerData.byte1B1 = s->character;
+        g_playerData.title = s->title;
+        g_playerData.titleParam = s->rank;
+        g_playerData.titleName = s->character;
     }
 }
 

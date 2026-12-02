@@ -267,7 +267,7 @@ void fn_801D5F74(PlayerData *p, int id, unsigned char select) {
         }
         after = CountUnlocked(p);
         if (before != after && after == ExcludePairs(p, 0x79)) {
-            p->byte1A8 = 1;
+            p->allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
     }

@@ -80,7 +80,7 @@ void PCBComm_BuildBroadcastSlot(void)
     BroadcastInput* input = InputMgr_GetPlayer(GetInputManager(), 0);
     int card = 1;
     int confirmed = 1;
-    if (g_playerData.b19D == 0) card = 0;
+    if (g_playerData.camera == 0) card = 0;
     if (!GetVBlankFlag() || VBlankValue_Get() == 1) confirmed = 0;
     if (g_confirmFlag == 0) confirmed = 0;
     slot->header.bytes.first.active = 1;
@@ -116,9 +116,9 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->counters[2] = lbl_806D1264[2];
     slot->score0 = g_playerData.wins;
     slot->score1 = g_playerData.losses;
-    slot->titles[0] = g_playerData.b19B;
-    slot->titles[1] = g_playerData.b19C;
-    slot->titles[2] = g_playerData.byte1B1;
+    slot->titles[0] = g_playerData.title;
+    slot->titles[1] = g_playerData.titleParam;
+    slot->titles[2] = g_playerData.titleName;
     for (int i = 0; i < 6; ++i) slot->name[i] = g_playerData.name[i];
     slot->steering = QuantizeBroadcastInput(input->Steering());
     slot->accelerator = QuantizeBroadcastInput(input->Accelerator());

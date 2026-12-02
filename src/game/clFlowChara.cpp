@@ -972,10 +972,10 @@ extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
             SetKartVariant(0);
             flag = 0;
             if (g_gameMode != 2) {
-                if (pd->b19F == 0) {
+                if (pd->volumeFlag == 0) {
                     flag = 1;
                 }
-                if (pd->b19D == 1) {
+                if (pd->camera == 1) {
                     flag = 1;
                 }
             } else {

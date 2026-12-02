@@ -743,7 +743,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     case 2:
         SetSyncTarget(0x1A);
         if (IsSyncReached()) {
-            if (g_playerData.b19F) self->nextFlow = 0x21;
+            if (g_playerData.volumeFlag) self->nextFlow = 0x21;
             else self->nextFlow = 0x22;
             CourseBanner *banner = self->banner;
             if (banner->state == 0 || banner->state == 1) {

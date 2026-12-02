@@ -292,8 +292,8 @@ public:
         }
         if (!preview) {
             g_playerData.variant = character;
-            g_playerData.b19B = title;
-            g_playerData.b19C = variant;
+            g_playerData.title = title;
+            g_playerData.titleParam = variant;
             preview = fn_80252D90(text);
             if (!preview) return;
         }

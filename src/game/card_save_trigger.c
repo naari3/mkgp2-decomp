@@ -63,7 +63,7 @@ unsigned char card_save_trigger(unsigned char mode)
     lbl_806D1248 = 0;
     if (mode == 1) {
         CaptureSnapshot();
-        g_playerData.b199 = 1;
+        g_playerData.update = 1;
         if (lbl_806D1228 != 1) {
             g_cardSaveStartTick = OSGetTick();
             lbl_806D1210 = 0;

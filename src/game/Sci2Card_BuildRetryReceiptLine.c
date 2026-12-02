@@ -559,7 +559,7 @@ memset(row, 0, sizeof(row));
 if (lbl_806D123C == line) highlight = 1;
 {
 const char *title;
-if (g_playerData.b199 == 0) title = lbl_806D35E4;
+if (g_playerData.update == 0) title = lbl_806D35E4;
 else title = Sci2Card_BuildRetryReceiptLine_data_806CF0F0[isJapanese()];
 sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, title);
 }
@@ -673,7 +673,7 @@ record = fn_8018B2E4();
 if (record == 0) {
 fn_8018B31C(player, player->character, player->kart, player->ccClass,
 player->cup, player->longRound, player->reverse, GetCoinMilage(player),
-player->b19B, player->b19C, player->byte1B1, 0, player->raceTime / lbl_806D35F0);
+player->title, player->titleParam, player->titleName, 0, player->raceTime / lbl_806D35F0);
 record = fn_8018B300();
 }
 if (record != 0) {
@@ -1047,7 +1047,7 @@ static inline unsigned char CardSM_WritePoll(void)
 static inline void CardSM_SaveWrittenPlayer(CardBackupSnapshot *backup, PlayerData *player)
 {
     player->b1A0 = 0;
-    player->b199 = 0;
+    player->update = 0;
     player->playsLeft = 50;
     backup->captured = 1;
     backup->player = *player;
@@ -2201,8 +2201,8 @@ for (i_p20 = 0; i_p20 < 8; i_p20++) {
 ranks_p20[i_p20] = 0;
 }
 if (g_gameMode_p20 != 0) {
-int k_p20 = alt_p20->word1D4;
-unsigned char m_p20 = alt_p20->byte1D8;
+int k_p20 = alt_p20->lastCupCc;
+unsigned char m_p20 = alt_p20->lastCupFinal;
 int r_p20;
 *key_p20 = k_p20;
 for (r_p20 = 1; r_p20 <= 8; r_p20++) {
@@ -2212,8 +2212,8 @@ ranks_p20[r_p20 - 1] = 1;
 }
 *mode_p20 = m_p20;
 } else {
-int k_p20 = data_p20->word1D4;
-unsigned char m_p20 = data_p20->byte1D8;
+int k_p20 = data_p20->lastCupCc;
+unsigned char m_p20 = data_p20->lastCupFinal;
 int r_p20;
 *key_p20 = k_p20;
 for (r_p20 = 1; r_p20 <= 8; r_p20++) {

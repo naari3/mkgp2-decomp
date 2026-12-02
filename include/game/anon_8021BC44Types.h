@@ -270,10 +270,10 @@ struct PlayerData {
     char pad000[0x14];
     TaEntry last;
     char pad028[0x19B - 0x28];
-    unsigned char b19B;
-    unsigned char b19C;
+    unsigned char title;
+    unsigned char titleParam;
     char pad19D[0x1B1 - 0x19D];
-    unsigned char b1B1;
+    unsigned char titleName;
 };
 
 struct RecName {

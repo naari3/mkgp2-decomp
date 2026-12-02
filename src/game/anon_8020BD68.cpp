@@ -54,7 +54,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             pd->variant = fn_801FE404()->chara;
             if (Sci2Card_GetUnpackStatusCode() == 1) {
                 state = 3;
-            } else if (g_playerData.b19D == 0) {
+            } else if (g_playerData.camera == 0) {
                 state = 0;
             } else {
                 fn_8020A7CC(fade.p, 0, 0xFF, 0xF);
@@ -68,7 +68,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             break;
         case 4:
             if (!Sci2Card_GetByteFlag1224()) {
-                if (g_playerData.b19D == 0) {
+                if (g_playerData.camera == 0) {
                     state = 0;
                 } else {
                     fn_8020A7CC(fade.p, 0, 0xFF, 0xF);
@@ -79,7 +79,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             }
             break;
         case 5:
-            if (pd->b19D == 0) {
+            if (pd->camera == 0) {
                 state = 0;
             } else {
                 fn_8020A7CC(fade.p, 0, 0xFF, 0xF);

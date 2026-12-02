@@ -489,7 +489,7 @@ int FaceEffect_GetRes(int *flag, int *name, int *emblem, int slot, int chara, un
         ok = 0;
     } else if (VBlankValue_Get() == 1) {
         ok = 0;
-    } else if (!g_playerData.b19D) {
+    } else if (!g_playerData.camera) {
         ok = 0;
     } else if (!g_namCamFlag) {
         ok = 0;

@@ -88,7 +88,7 @@ static inline void Carrot_InitVoice(Carrots *c)
     lines = Kart_rodata_803292E0;
     character = kart->character;
     if (g_gameMode == 0) {
-        if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.b19D && g_namCamFlag &&
+        if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.camera && g_namCamFlag &&
             character != 6) {
             c->voice = fn_80231BD4(character, kart->lineSet, 0);
             c->line = lines.v[character];

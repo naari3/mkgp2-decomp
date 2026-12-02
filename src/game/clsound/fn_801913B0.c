@@ -864,7 +864,7 @@ unsigned char WeatherSystem_PickVariant(int forcedId) {
         if ((Sci2Card_GetByteFlag1224() & 0xFF) == 0) {
             return 0x5F;
         }
-        forcedId = g_playerData.byte00C;
+        forcedId = g_playerData.volume;
     }
     switch (forcedId) {
     case 0:

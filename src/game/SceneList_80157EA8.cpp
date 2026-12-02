@@ -563,7 +563,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     item = new SelectItem(0);
     character = (signed char)player->variant;
     card = ((unsigned char *)player)[0x19d];
-    track = player->byte00C;
+    track = player->volume;
     if (character >= 13) character = 0;
     if (character < 0) character = 0;
     driver = new SelectDriver(character,1);

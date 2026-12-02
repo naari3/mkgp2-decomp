@@ -300,7 +300,7 @@ clFlowNamcam::clFlowNamcam() {
     if(GetInput()) { InputState* input=GetInput(); input->enabled=1; input->held=0; input->edge=0; }
     SetupBgSprites(0); g_confirmFlag=0;
     unsigned char allow=1;
-    if(g_gameMode != 2 && !g_playerData.b19D) allow=0;
+    if(g_gameMode != 2 && !g_playerData.camera) allow=0;
     if(!allow || !GetVBlankFlag() || VBlankValue_Get() == 1) {
         if(g_gameMode == 0) next=0x15;
         else if(g_gameMode == 1) next=0x17;

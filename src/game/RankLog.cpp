@@ -660,7 +660,7 @@ void DetermineTitle(unsigned char mode)
     }
     DebugPrintf("Before TitleID is %d", g_stagingTitleId);
     skip = 0;
-    if (pre != 0 && pre() == 1 && g_stagingTitleId > 0 && g_stagingTitleId != g_playerData.b19B) {
+    if (pre != 0 && pre() == 1 && g_stagingTitleId > 0 && g_stagingTitleId != g_playerData.title) {
         skip = 1;
     }
     DebugPrintf("Extra TitleID is %d", g_stagingTitleId);
@@ -668,7 +668,7 @@ void DetermineTitle(unsigned char mode)
         for (i = 0; i < count; i++) {
             if (checks[i]() == 1 && g_stagingTitleId > 0) {
                 g_stagingTitleId += 0x2D;
-                if (g_stagingTitleId != g_playerData.b19B || g_stagingTitleId == 0x42) {
+                if (g_stagingTitleId != g_playerData.title || g_stagingTitleId == 0x42) {
                     DebugPrintf("Fixed TitleID loop No : %d, id : %d\n", i, g_stagingTitleId);
                     break;
                 }
@@ -712,7 +712,7 @@ char *get_title_name(void *self, int title, unsigned char count, int unused, int
 
 char *get_title_name_global(void *self)
 {
-    return get_title_name(self, g_playerData.b19B, g_playerData.b19C, 0, g_playerData.byte1B1);
+    return get_title_name(self, g_playerData.title, g_playerData.titleParam, 0, g_playerData.titleName);
 }
 
 char *get_title_name(void *self, int title, unsigned char count, int unused, int name)

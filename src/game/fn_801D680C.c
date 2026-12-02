@@ -1,4 +1,4 @@
-#include "game/PlayerDataResetPrivate.h"
+#include "game/PlayerDataProgressPrivate.h"
 extern int lbl_806D09C8;
 extern PlayerData g_playerData;
 extern unsigned char lbl_806D12E4[3];
@@ -78,7 +78,7 @@ void fn_801D680C(PlayerData *self, int cup, int round, unsigned char update) {
             *(int *)(fn_8024F588() + 0x10) = award;
         }
         if (AllCupsComplete(self, cc) == 1) lbl_806D12E4[cc] = 1;
-        ((PlayerDataReset *)self)->field1D4 = cc;
-        ((PlayerDataReset *)self)->field1D8 = round >= 4;
+        self->lastCupCc = cc;
+        self->lastCupFinal = round >= 4;
     }
 }

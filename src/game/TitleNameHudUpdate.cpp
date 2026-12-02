@@ -29,9 +29,9 @@ clTitleDisp2::clTitleDisp2(int layer_)
       slide(new FlowFaderF(lbl_806DC160)), scale(new FlowFaderF(lbl_806DC160)) {
     int i;
     fn_8020A734(scale.p, 1, lbl_806DC158, lbl_806DC158);
-    title = g_playerData.b19B;
-    field78 = g_playerData.b19C;
-    field7C = g_playerData.byte1B1;
+    title = g_playerData.title;
+    field78 = g_playerData.titleParam;
+    field7C = g_playerData.titleName;
     if (title < 0) {
         DebugPrintf("Cancel !!\n");
         return;

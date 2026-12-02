@@ -34,7 +34,7 @@ void KartShellRibbon_Update(DrawEffect *self)
         tex = Kart_rodata_803292E0;
         slot = driver->slot;
         if (g_gameMode == 0) {
-            if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.b19D != 0 &&
+            if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.camera != 0 &&
                 g_namCamFlag != 0 && slot != 6) {
                 self->handle[0].id = fn_80231BD4(slot, driver->chara, 0);
                 self->handle[1].id = tex.id[slot];

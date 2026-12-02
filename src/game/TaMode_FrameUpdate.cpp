@@ -439,7 +439,7 @@ TaMode::TaMode() {
     g_carObjects[0] = new CarObject ARGS_ORDER((GetDisplayBufferIndex(), GetKartSlotCharId(TaMode_FrameUpdate_bss_806D13A8), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 0, 0), (GetDisplayBufferIndex(), GetKartSlotCharId(TaMode_FrameUpdate_bss_806D13A8), CcClass_Get(), KartVariant_Get(), 1, -1, 0, 0, startX, startY, GetCourseStartYaw()));
     Render_SetReady(CarObject_GetRenderObj(g_carObjects[0]));
     KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[0]), &g_playerData);
-    if (GetVBlankFlag() && !g_playerData.b19D) KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[0]), 0);
+    if (GetVBlankFlag() && !g_playerData.camera) KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[0]), 0);
     g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[0]);
     ProcessSystemTick("OK Player car");
     SetPlayerCarObject(g_carObjects[0]);
@@ -820,7 +820,7 @@ int TaMode::FrameUpdate()
             CoinJumpFlasher_SetArmed(tafu::g_carObjects[0], 0);
             tafu::g_finalRacePosition = ((TaRender *)tafu::g_playerRenderObj)->position;
             tafu::g_raceResultCode = -1;
-            int rank = TaRecord_InsertResult(&tafu::g_playerData, tafu::g_playerData.b19B, tafu::g_playerData.b19C, tafu::g_playerData.byte1B1, tafu::GetKartSlotCharId(tafu::TaMode_FrameUpdate_bss_806D13A8), tafu::g_totalRaceTime);
+            int rank = TaRecord_InsertResult(&tafu::g_playerData, tafu::g_playerData.title, tafu::g_playerData.titleParam, tafu::g_playerData.titleName, tafu::GetKartSlotCharId(tafu::TaMode_FrameUpdate_bss_806D13A8), tafu::g_totalRaceTime);
             Jyugemu_Flag_SetKartDriver(self->jyugemuFlag, CarObject_GetRenderObj(tafu::g_carObjects[0]));
             if (tafu::g_ccClass == 2) {
                 if (tafu::TaMode_FrameUpdate_bss_806D13A0) {

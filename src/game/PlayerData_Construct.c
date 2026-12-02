@@ -51,17 +51,17 @@ static inline void GrantMilageItem(int character, const ConstructPool *pool) {
     DebugPrintf(pool->grantMessage, item, 0x22B);
 }
 
-void PlayerData_Construct(PlayerDataReset *self, int character, int count, int b, int c,
+void PlayerData_Construct(PlayerData *self, int character, int count, int b, int c,
     unsigned char freePlay, unsigned char allRare, unsigned char special,
     int value, int coins, unsigned char allItems) {
     const ConstructPool *pool = &lbl_8039C718;
     strcpy((char *)self->name, PlayerData_Construct_data_8049B608[character][isJapanese()]);
     self->wins = value;
     self->coinMilage = coins;
-    self->field1B0 = special;
-    if (freePlay == 1) self->speed = 0;
-    if (special == 1) self->speed = 0;
-    if (self->field1B0 != 1) {
+    self->special = special;
+    if (freePlay == 1) self->playsLeft = 0;
+    if (special == 1) self->playsLeft = 0;
+    if (self->special != 1) {
         ThreeModes modes = pool->defaults;
         int cc;
         int mode;
@@ -93,16 +93,16 @@ void PlayerData_Construct(PlayerDataReset *self, int character, int count, int b
         }
         if (allItems == 1) {
             for (i = 14; i <= 59; i++) self->unlockFlags[i] = 1;
-            for (i = 3; i <= 48; i++) self->remapFlags[i] = 1;
+            for (i = 3; i <= 48; i++) self->extraFlags[i] = 1;
         }
         if (allRare == 1) {
-            self->remapFlags[0] = 1;
-            self->remapFlags[1] = 1;
-            self->remapFlags[2] = 1;
+            self->extraFlags[0] = 1;
+            self->extraFlags[1] = 1;
+            self->extraFlags[2] = 1;
         } else {
-            self->remapFlags[0] = RollRareItem() != 0;
-            self->remapFlags[1] = RollRareItem() != 0;
-            self->remapFlags[2] = RollRareItem() != 0;
+            self->extraFlags[0] = RollRareItem() != 0;
+            self->extraFlags[1] = RollRareItem() != 0;
+            self->extraFlags[2] = RollRareItem() != 0;
         }
         {
             int maximum;

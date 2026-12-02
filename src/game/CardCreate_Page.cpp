@@ -4625,16 +4625,16 @@ self->step = 0;
 self->failed = 0;
 }
 if (self->step == 4) {
-if (g_playerData.b199 != 0) {
+if (g_playerData.update != 0) {
 self->step = 0x10;
 self->error = 5;
 self->failed = 1;
 } else {
-g_playerData.b199 = 1;
+g_playerData.update = 1;
 }
 }
 if (self->step == 8) {
-g_playerData.b199 = 0;
+g_playerData.update = 0;
 }
 self->step ++;
 self->tick = CardDataTransfer_UI_data_803FDC98[self->step ].fn;
@@ -4948,7 +4948,7 @@ case 5:
 case 6:
 if (g_playerData.b1A0) {
 DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22BC);
-} else if (g_playerData.b199) {
+} else if (g_playerData.update) {
 DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22D8);
 } else {
 DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22F8);

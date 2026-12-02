@@ -627,7 +627,7 @@ void clCSSceneAccoladeTA::Update() {
             int kart = TA_kart();
             int chara = TA_chara();
             fn_8018B31C(&g_playerData, chara, kart, cc, cup, lng, rev, GetCoinMilage(&g_playerData) + GetEarnedCoins(),
-                        g_playerData.b19B, g_playerData.b19C, g_playerData.b1B1, 1, g_totalRaceTime);
+                        g_playerData.title, g_playerData.titleParam, g_playerData.titleName, 1, g_totalRaceTime);
             DebugPrintf("password : %s\n", fn_8018B300());
             coin = new CoinContinue;
         }

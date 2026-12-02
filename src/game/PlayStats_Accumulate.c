@@ -68,7 +68,7 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
     int n;
     int i;
 
-    if ((int)lbl_80598A60[0x20] == 2 || g_playerData.b19F == 0) {
+    if ((int)lbl_80598A60[0x20] == 2 || g_playerData.volumeFlag == 0) {
         PlayStats_data_806CF00C = 1;
         return;
     }

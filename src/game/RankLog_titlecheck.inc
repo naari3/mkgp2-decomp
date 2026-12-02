@@ -96,7 +96,7 @@ unsigned char fn_800A8974(void)
     if (RankLog_bss_805D2F40.losses == losses) {
         return 0;
     }
-    if (pd->b19B == 0x2E) {
+    if (pd->title == 0x2E) {
         SetTitle(2, 0);
         return 1;
     }
