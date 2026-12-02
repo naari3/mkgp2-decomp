@@ -65,6 +65,8 @@ public:
     }
 };
 
+inline clFlowCCInterface::~clFlowCCInterface() {}
+
 class clIndicator;
 #include "game/types/clFlowProcess.h"
 

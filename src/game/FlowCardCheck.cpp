@@ -1,7 +1,5 @@
 #include "game/FlowCardCheckPages_private.h"
 
-inline clFlowCCInterface::~clFlowCCInterface() {}
-
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
 static int kDateGrp2a[] = {0x166};
@@ -378,17 +376,6 @@ static inline void PositionOffsetText(TextMgr *text, const Vec2 &position, float
     fn_801F93EC(text, x + slide, position.y);
 }
 
-/* fakematch (deferred code generation): emitting this helper first queues
- * the weak interface destructor after the page methods.
- * natural: delete the page and clear its slot in the scene destructor. */
-#pragma defer_codegen off
-static void DeleteCardPage(clFlowCCInterface *&slot) {
-    if (slot != 0) {
-        delete slot;
-        slot = 0;
-    }
-}
-#pragma defer_codegen on
 
 clFlowCCDate::clFlowCCDate() : field1C(1), field1D(1), field1E(0), field20(0), indicator(0) {
     int i;
@@ -1414,7 +1401,10 @@ clFlowCardCheck::~clFlowCardCheck() {
         fn_80120A08(CardRes(pd, i));
     }
     for (int i = 0; i < 8; i++) {
-        DeleteCardPage(pages[i]);
+        if (pages[i] != 0) {
+            delete pages[i];
+            pages[i] = 0;
+        }
     }
     if (indicator != 0) {
         delete indicator;
