@@ -40,7 +40,7 @@
 {"t": "2026-11-09T05:49:45.151669Z", "who": "shapesweep", "op": "add", "id": "Ndf56b2", "text": "Update__17clFlowCCCharaItemFv | game/FlowCardCheck_nm2 | 99.91 | autopipe"}
 {"t": "2026-11-09T05:49:45.152358Z", "who": "shapesweep", "op": "take", "id": "Ndf56b2"}
 {"t": "2026-11-09T05:50:52.745718Z", "who": "shapesweep", "op": "park", "id": "Ndf56b2", "note": "shapesweep: 6 -> 6 lines ()"}
-{"t": "2026-11-09T05:50:52.912234Z", "who": "shapesweep", "op": "add", "id": "N15e8c4", "text": "fn_801F8728 | game/dtor_801F8214 | 99.90 | autopipe"}
+{"t": "2026-11-09T05:50:52.912234Z", "who": "shapesweep", "op": "add", "id": "N15e8c4", "text": "Draw__Q29nsG2DLoad6clTileFv | game/dtor_801F8214 | 99.90 | autopipe"}
 {"t": "2026-11-09T05:50:52.913001Z", "who": "shapesweep", "op": "take", "id": "N15e8c4"}
 {"t": "2026-11-09T05:51:30.907877Z", "who": "shapesweep", "op": "park", "id": "N15e8c4", "note": "shapesweep: 12 -> 12 lines ()"}
 {"t": "2026-11-09T05:51:31.083543Z", "who": "shapesweep", "op": "add", "id": "Nb15e40", "text": "TitleCheck_NewClearedRecord_Race | game/RankLog | 99.88 | autopipe"}
@@ -126,7 +126,7 @@
 {"t": "2026-11-09T06:16:28.361824Z", "who": "shapesweep", "op": "add", "id": "N3ecad8", "text": "fn_8015DEBC | game/resultscene/resultscene | 99.62 | autopipe"}
 {"t": "2026-11-09T06:16:28.362621Z", "who": "shapesweep", "op": "take", "id": "N3ecad8"}
 {"t": "2026-11-09T06:17:05.685742Z", "who": "shapesweep", "op": "park", "id": "N3ecad8", "note": "shapesweep: 16 -> 16 lines ()"}
-{"t": "2026-11-09T06:17:05.982586Z", "who": "shapesweep", "op": "add", "id": "N3e8172", "text": "fn_801F8404 | game/dtor_801F8214 | 99.61 | autopipe"}
+{"t": "2026-11-09T06:17:05.982586Z", "who": "shapesweep", "op": "add", "id": "N3e8172", "text": "Draw__Q29nsG2DLoad10clLightSprFv | game/dtor_801F8214 | 99.61 | autopipe"}
 {"t": "2026-11-09T06:17:05.983195Z", "who": "shapesweep", "op": "take", "id": "N3e8172"}
 {"t": "2026-11-09T06:17:49.559918Z", "who": "shapesweep", "op": "park", "id": "N3e8172", "note": "shapesweep: 22 -> 22 lines ()"}
 {"t": "2026-11-09T06:17:49.739958Z", "who": "shapesweep", "op": "add", "id": "N0bd7c6", "text": "fn_80243464 | game/fn_80243464 | 99.60 | autopipe"}

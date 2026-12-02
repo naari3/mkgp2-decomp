@@ -40,7 +40,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | unrated | codex:other | `acReadResponse` | 8544fc12 | 98/98 | 23 | reg_only |  |
 | unrated | codex:other | `fn_8016D2D0` | f77e48f6 | 307/307 | 3 | repro |  |
 | unrated | codex:other | `Update__11clMRAirShipFv` | fd33dad6 | 187/187 | 15 | reg_only |  |
-| unrated | codex:other | `fn_801D3118` | 88ce6cad | 143/143 | 0 | repro |  |
+| unrated | codex:other | `Draw__Q214nsFlowBtPlease13clPlayerPlateFv` | 88ce6cad | 143/143 | 0 | repro |  |
 | unrated | codex:other | `fn_801FC364` | aaa29b32 | 172/172 | 0 | order:store (1) | order:store: target loads BEFORE the store (no alias assumed in the target) |
 | unrated | codex:other | `fn_802055F4` | 484e8743 | 106/106 | 22 | repro |  |
 | unrated | codex:other | `fn_8022B278` | c928fb29 | 73/73 | 33 | reg_only |  |
@@ -59,7 +59,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register lever, other classes shown | codex:types | `fn_801A9D58` | 28da83ed | 1155/1157 | 4 | saved-regs (1), order:args (3) | saved-regs: target saves 6 GPR / 0 FPR, ours 6 / 0; one side calls _savegpr, the other uses stmw/stw |
 | register lever, other classes shown | counters-last-loop-not-inline | `Update__14clFlowCCBattleFv` | 51781f62 | 231/231 | 20 | order:load (1) |  |
 | register lever, other classes shown | inline-boundary | `ClSound_InitSoundSystem` | 0b362350 | 483/483 | 13 | operand-order (3) |  |
-| register lever, other classes shown | inline-matched-sibling | `fn_801F8728` | e65ad939 | 137/137 | 2 | order:load (1) |  |
+| register lever, other classes shown | inline-matched-sibling | `Draw__Q29nsG2DLoad6clTileFv` | e65ad939 | 137/137 | 2 | order:load (1) |  |
 | register lever, other classes shown | loop-unroll-budget | `fn_8028AAC0` | afe7ea51 | 87/87 | 0 | select:compare (1) | select:compare: target `ble` / ours `beq` |
 | register lever, other classes shown | loop-unroll-budget | `fn_80293070` | 833c85a8 | 107/108 | 61 | address:materialise (2), order:store (3) | address:materialise: target has lix1 |
 | register lever, other classes shown | named-local-among-inline-temps | `fn_8019C6B4` | 9f253c6a | 350/350 | 7 | order:store (1) |  |
@@ -75,7 +75,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:declaration-order | `GameTestTopMenu_Page` | ac5be6a6 | 162/163 | 1 | copy:ours-extra (1) |  |
 | hit | codex:declaration-order | `card_unpack_v1` | e5223334 | 153/152 | 7 | address:materialise (1) | address:materialise: target has lix1 |
 | hit | codex:declaration-order | `fn_801807E0` | 10f7f8cf | 213/215 | 3 | address:materialise (2) | address:materialise: ours has lix1 |
-| hit | codex:declaration-order | `fn_801F7F50` | 8258c4ef | 177/177 | 2 | order:load (1) |  |
+| hit | codex:declaration-order | `Draw__Q29nsG2DLoad8clSpriteFv` | 8258c4ef | 177/177 | 2 | order:load (1) |  |
 | hit | codex:declaration-order | `__ct__12clMnBackTaskFi` | 4a39829f | 169/169 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs; global `g_ccClass` involved |
 | hit | codex:declaration-order | `StateLines__19clCSSceneCoinMilageFv` | 854e9a5e | 651/651 | 40 | select:indexed (2), address:materialise (2) | select:indexed: target uses lfsx |
 | hit | codex:expression-form | `GabyouItem_FlightAndLockOnTick` | 6e750f17 | 931/932 | 4 | loop:shape (2), select:signedness (2), copy:target-extra (1), address:materialise (1), imm (1) | loop:shape: target beqx1 / ours - |
@@ -90,7 +90,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:inline-helper | `Item_HomingScanAndSteer` | 18c3dd0f | 233/234 | 1 | copy:ours-extra (1), load:const-vs-copy (1) | load:const-vs-copy: target `mr r28,r29` / ours `li r28,0` |
 | hit | codex:inline-helper | `Sci2Card_BuildScoreReceiptLine` | b0571482 | 565/568 | 6 | saved-regs (1), loop:shape (1) | saved-regs: target saves 8 GPR / 0 FPR, ours 8 / 0; one side calls _savegpr, the other uses stmw/stw |
 | hit | codex:inline-helper | `__ct__9clKPCharaFv` | d328db64 | 159/159 | 11 | copy:target-extra (1), address:materialise (3), order:const (1) | address:materialise: ours has addix1 |
-| hit | codex:inline-helper | `fn_801D2F0C` | 88ce6cad | 131/131 | 0 | order:args (1) | order:args: before `bl PSMTXTrans` |
+| hit | codex:inline-helper | `Update__Q214nsFlowBtPlease13clPlayerPlateFv` | 88ce6cad | 131/131 | 0 | order:args (1) | order:args: before `bl PSMTXTrans` |
 | hit | codex:inline-helper | `fn_801F6C2C` | e4054d04 | 75/75 | 2 | operand-order (2) |  |
 | hit | codex:inline-helper | `fn_8020579C` | 484e8743 | 230/230 | 1 | operand-order (1) |  |
 | hit | codex:inline-helper | `fn_802064D8` | 354e45b4 | 237/235 | 21 | load:target-reloads (1), order:store (2), order:load (2) | load:target-reloads: 2 reload(s); `lfs f7,64(r29)` was already loaded 8 insns earlier (2 stores, 0 calls in between; memory) |
@@ -209,7 +209,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:types | `Update__14clEzTopForTextFv` | f7657d3f | 495/495 | 37 | reg_only |  |
 | register-only (right) | codex:types | `fn_80204F68` | 359f90e4 | 146/146 | 4 | repro |  |
 | register-only (right) | codex:types | `fn_8024A2F0` | fe646cad | 479/479 | 31 | repro |  |
-| register-only (right) | cse-const-into-local | `fn_801F8404` | e65ad939 | 153/153 | 8 | reg_only |  |
+| register-only (right) | cse-const-into-local | `Draw__Q29nsG2DLoad10clLightSprFv` | e65ad939 | 153/153 | 8 | reg_only |  |
 | register-only (right) | dead-def-split | `PCBCheck_ProcessLinks` | a5a84ae4 | 356/356 | 2 | reg_only |  |
 | register-only (right) | decl-order | `AI_CalcVSTargetSpeed` | be54f07e | 122/122 | 12 | reg_only |  |
 | register-only (right) | decl-order | `AI_DecideAndUseItem_PairTracking` | b2538be6 | 145/145 | 17 | reg_only |  |

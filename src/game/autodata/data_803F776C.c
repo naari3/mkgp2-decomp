@@ -23,7 +23,7 @@ extern void ItemEffectSpin_Dtor();
 extern void ItemEffectSpin_Tick();
 extern void ItemState_InitKeyframeBufferAndArm();
 extern void dtor_80052744();
-extern void dtor_80054B2C();
+extern void __dt__Q215nsCarBodyDamage14clDamageActionFv();
 extern unsigned char data_803F7690_data_803F7820[];
 extern char lbl_806CEE10[];
 extern char __RTTI__12clCollPlayer[];

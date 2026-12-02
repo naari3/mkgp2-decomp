@@ -191,11 +191,11 @@ void fn_80144ADC(RankPanel *self);
 RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag);
 void fn_80144C1C(RankPanel *self);
 void fn_801458A4(Pair *p);
-SpriteHolder *fn_80145D34(SpriteHolder *self, short flag);
-void fn_80145DA8(void);
+SpriteHolder *__dt__Q210nsMenuUtil12clSpriteNodeFv(SpriteHolder *self, short flag);
+void Draw__Q210nsMenuUtil10clMenuNodeFv(void);
 void fn_80145DAC(void);
 SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag);
-void fn_80145E14(struct PanelIcon *self);
+void Draw__Q210nsMenuUtil12clSpriteNodeFv(struct PanelIcon *self);
 struct SpriteBoxPtr *dtor_80145F04(struct SpriteBoxPtr *self, short flag) throw();
 VecHolder *dtor_80145F9C(VecHolder *self, short flag);
 struct PanelEntry **fn_80146000(struct EntryVec *v, unsigned long id);
@@ -898,7 +898,7 @@ clCSPartsResultRecord::clCSPartsResultRecord(int, int, int) : visible(0), f1c(lb
     delete s;
 }
 
-extern "C" SpriteHolder *fn_80145D34(SpriteHolder *self, short flag)
+extern "C" SpriteHolder *__dt__Q210nsMenuUtil12clSpriteNodeFv(SpriteHolder *self, short flag)
 {
     if (self) {
         self->vt = lbl_8048EF20;
@@ -911,7 +911,7 @@ extern "C" SpriteHolder *fn_80145D34(SpriteHolder *self, short flag)
     return self;
 }
 
-extern "C" void fn_80145DA8(void) {}
+extern "C" void Draw__Q210nsMenuUtil10clMenuNodeFv(void) {}
 
 extern "C" void fn_80145DAC(void) {}
 
@@ -954,7 +954,7 @@ struct ResCtrl {
     }
 };
 
-extern "C" void fn_80145E14(PanelIcon *self)
+extern "C" void Draw__Q210nsMenuUtil12clSpriteNodeFv(PanelIcon *self)
 {
     ResCtrl rc;
     rc.resId = self->resId;

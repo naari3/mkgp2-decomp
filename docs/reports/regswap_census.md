@@ -183,7 +183,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | Update__8clNoDispFv | 98.92 | 2 | none | body | load |  | game/HudFlow20Update.cpp |
 | fn_8024AD8C | 97.97 | 4 | none | body | const |  | game/CardSetupFlowInitial.cpp |
 | IsItemSelectAllowed | 97.51 | 6 | none | body | const |  | game/ItemSelectAllowed.c |
-| fn_801F894C | 97.44 | 2 | none | after_call | address_calc |  | game/fn_801F894C.c |
+| Setup__Q29nsG2DLoad6clTileFv | 97.44 | 2 | none | after_call | address_calc |  | game/fn_801F894C.c |
 
 ### r0 / reg_only (10)
 
@@ -271,8 +271,8 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
-| fn_801F8404 | 99.48 | 14 | cycle | body | float_arith | f0->f5 f2->f0 f3->f2 f5->f3 | game/fn_801F8404.cpp |
-| fn_801F8728 | 99.42 | 14 | cycle | body | float_arith | f0->f5 f2->f0 f3->f2 f5->f3 | game/fn_801F8728.cpp [claimed] |
+| Draw__Q29nsG2DLoad10clLightSprFv | 99.48 | 14 | cycle | body | float_arith | f0->f5 f2->f0 f3->f2 f5->f3 | game/fn_801F8404.cpp |
+| Draw__Q29nsG2DLoad6clTileFv | 99.42 | 14 | cycle | body | float_arith | f0->f5 f2->f0 f3->f2 f5->f3 | game/fn_801F8728.cpp [claimed] |
 | SetLapTime__9clRecDispFif | 99.9 | 4 | swap | epilogue | load | f0->f1 f1->f0 | game/RaceDigitLap.cpp [ours] |
 
 ### mixed / reg_only (2)

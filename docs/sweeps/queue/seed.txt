@@ -32,7 +32,7 @@ Q031|fn_80291134 | triforce/amsrv_nm1 | 93.71 | Register allocation / scheduling
 Q032|KartShellRibbonDraw | game/KartShellRibbonDraw | 99.91 | Register allocation / scheduling only
 Q033|fn_8023A148 | game/fn_8023A148 | 99.44 | Register allocation / scheduling only
 Q034|fn_8023AC14 | game/ItemSelectChoiceUpdate | 97.91 | Register allocation / scheduling only
-Q035|fn_801D2F0C | game/anon_801D2F0C | 99.91 | Register allocation / scheduling only
+Q035|Update__Q214nsFlowBtPlease13clPlayerPlateFv | game/anon_801D2F0C | 99.91 | Register allocation / scheduling only
 Q036|Update__10clMrrDisp2Fv | game/fn_80242E80 | 99.40 | Register allocation / scheduling only
 Q037|Spawn__9clDNFlashFv | game/DNFlash_nm2 | 94.60 | Register allocation / scheduling only
 Q038|SpriteGroup_CreateOrInit | game/SpriteGroupCreate | 95.65 | Register allocation / scheduling only
@@ -131,7 +131,7 @@ Q130|RankingMgr_UpdatePositions | game/RankingMgr_UpdatePositions | 99.30 | onmo
 Q131|fn_8028EAA8 | triforce/amnet_nm2_rest | 99.28 | onmokoworks Codex near misses (>= 99%)
 Q132|setupTopHalfCamera | sysdolphin/baselib/cobj_nm1 | 99.28 | onmokoworks Codex near misses (>= 99%)
 Q133|fn_80243074 | game/fn_80243074 | 99.28 | onmokoworks Codex near misses (>= 99%)
-Q134|fn_801F7F50 | game/fn_801F7F50 | 99.12 | onmokoworks Codex near misses (>= 99%)
+Q134|Draw__Q29nsG2DLoad8clSpriteFv | game/fn_801F7F50 | 99.12 | onmokoworks Codex near misses (>= 99%)
 Q135|__dt__11clEFacePolyFv | game/EnmyFaceEffect_nm1 | 99.11 | onmokoworks Codex near misses (>= 99%)
 Q136|fn_801BEDF0 | game/fn_801BAA88 | 99.11 | onmokoworks Codex near misses (>= 99%)
 Q137|HSD_LObjSetupInit | sysdolphin/baselib/lobj_init_nm | 99.07 | onmokoworks Codex near misses (>= 99%)
@@ -152,8 +152,8 @@ Q151|fn_80204218 (SceneListImpl::Draw) | game/anon_80203EA0_nm2 | 98.42 | Contro
 Q152|fn_8020A788, fn_8020A6CC (Tween Value) | game/anon_80209FA4_nm3 / _nm2 |  | Control-flow / branch shape
 Q153|fn_80288BCC | triforce/ambackup_nm3 | 92.94 | Control-flow / branch shape
 Q154|fn_801934F4 | game/clsound/fn_801934F4 | 97.7 | Control-flow / branch shape
-Q155|fn_801F8250 | game/fn_801F8250 | 96.33 | Control-flow / branch shape
-Q156|fn_801F894C | game/fn_801F894C | 97.44 | Control-flow / branch shape
+Q155|Setup__Q29nsG2DLoad8clSpriteFv | game/fn_801F8250 | 96.33 | Control-flow / branch shape
+Q156|Setup__Q29nsG2DLoad6clTileFv | game/fn_801F894C | 97.44 | Control-flow / branch shape
 Q157|Effect_KartAuraCompound_Update | game/EffectKartAuraCompound | 94.68 | Control-flow / branch shape
 Q158|RankLog_OnMatchEnd | game/RankLog | 93.43 | Control-flow / branch shape
 Q159|fn_8015E928 | game/resultscene/resultscene | 61.37 | Control-flow / branch shape

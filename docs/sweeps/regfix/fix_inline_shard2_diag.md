@@ -14,7 +14,7 @@
 | fn_8017DF00 | ok | GPR 1 | 2 / 552: local `node` (line 90) created after temp @238 (line 87), or r28 busy while node live | lifetime-block-reuse, decl-order, inline-matched-sibling, nested-inline-level |
 | fn_8019A9BC | ok | FPR 34 | 0 / 125756 | - |
 | fn_801EE36C | ok | FPR 2 | 4 / 11698: temp @140 (line 76 `lfs previous.x`, reused line 80) created after the line-79 literal temps | lifetime-block-reuse |
-| fn_801F8404 | - | - | diag sees 0 target insns with the autopipe99 best start TU (tool issue) | - |
+| Draw__Q29nsG2DLoad10clLightSprFv | - | - | diag sees 0 target insns with the autopipe99 best start TU (tool issue) | - |
 | fn_8023AC14 | MISMATCH | GPR 1 | 8 (unreliable): `self` numbered after early temps + r27 busy over `li 0x1422` | - |
 | fn_80282F54 | ok | GPR 15 | 0 / 43879 | - |
 | fn_80291134 | MISMATCH | GPR 3 | 1 (unreliable): swap r38/r54 + r0 busy | - |

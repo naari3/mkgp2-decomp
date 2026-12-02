@@ -2841,7 +2841,7 @@ autodata `data_803F56D0.c` is gone.
   2026-12-02)**: the extabindex rows 0x80028F1C..0x8002906C are in address
   order with no gap; the `.sdata2` pool 806DA710..73C is first-use ordered
   in address order (1.0/0.5/0.0 first used by fn_801F6C2C, -0.5 at 734 first
-  by fn_801F7F50), and fn_801F7E98/7F50/8404/8728 (after operator= at
+  by Draw__Q29nsG2DLoad8clSpriteFv), and fn_801F7E98/7F50/8404/8728 (after operator= at
   0x801F7DAC) use 710/714/718 too, so nothing after the helpers can be a
   separate TU with its own pool. NodeDesc::operator= has exactly one caller,
   fn_80157DE0 (another TU, GC/2.6, earlier in link order, which calls it out

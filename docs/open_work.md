@@ -886,7 +886,7 @@ Tried without result this round:
     Fits: SpriteHandle (main; ~ProfTimer first plus the LList helpers;
     the __sinit alone), JointTracks, HudFlow, anon_801FEBD8. Does not fit:
     carobject, clFlowCard (only fn_801BCD38 is out of place), Scene_8014E0C4
-    (dtor_801577D4 before fn_80157820's run), resultscene, clItemBoxManager.
+    (__dt__Q216clCSSceneAttract15clTaskInterfaceFv before fn_80157820's run), resultscene, clItemBoxManager.
   - clFlowCard (12-02, lane 2): the target extab order is a depth-first
     walk from the four clFlowCard methods: Draw (0) is followed by the step
     Draws it calls, in reverse call order (CardEntry 1, CardBuy 2,
@@ -958,7 +958,7 @@ Tried without result this round:
     deferred build puts the C++ member block 0x80152930..0x801576EC (names
     bridged by extab_user_renames) after fn_801578C8, every pair swapped
     (0x80152968 before 0x80152930 and so on), and 0x801577C4..0x8015781C
-    and dtor_801577D4 early; -sym on alone changes nothing. Needs the
+    and __dt__Q216clCSSceneAttract15clTaskInterfaceFv early; -sym on alone changes nothing. Needs the
     clCSSceneAttract task classes laid out as classes (vtable-first
     generation) before the order can come out by itself. Not landed.
     Second try (12-02, lane 2, claim #7637), with -sym on: declaring each

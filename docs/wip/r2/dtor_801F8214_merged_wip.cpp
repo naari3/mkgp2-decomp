@@ -45,7 +45,7 @@ void *dtor_801F8214(void *self, short flag) {
     return self;
 }
 
-void fn_801F8250(DrawNode801F *self) {
+void Setup__Q29nsG2DLoad8clSpriteFv(DrawNode801F *self) {
     int offset;
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
@@ -86,7 +86,7 @@ static inline void DrawPositionDepth8404(float x, float y, const DrawDesc801F *d
     float z = description->z;
     DrawPositionDepth801F(x, y, z);
 }
-extern "C" void fn_801F8404(DrawNode801F *self) {
+extern "C" void Draw__Q29nsG2DLoad10clLightSprFv(DrawNode801F *self) {
     DrawQuad8404 quad(self->description);
     GXBegin(128,0,4);
     if (!self->depth) {
@@ -111,7 +111,7 @@ extern "C" void fn_801F8404(DrawNode801F *self) {
 }
 
 extern "C" {
-void fn_801F8668(DrawNode801F *self) {
+void Setup__Q29nsG2DLoad10clLightSprFv(DrawNode801F *self) {
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
     GXSetNumChans(0);
@@ -133,7 +133,7 @@ static inline void DrawPositionDepth8728(float x, float y, const DrawDesc801F *d
     float z = description->z;
     DrawPositionDepth801F(x, y, z);
 }
-extern "C" void fn_801F8728(DrawNode801F *self) {
+extern "C" void Draw__Q29nsG2DLoad6clTileFv(DrawNode801F *self) {
     DrawQuad7F50 quad(self->description);
     GXBegin(128,0,4);
     if (!self->depth) {
@@ -158,7 +158,7 @@ extern "C" void fn_801F8728(DrawNode801F *self) {
 }
 
 extern "C" {
-void fn_801F894C(DrawNode801F *self) {
+void Setup__Q29nsG2DLoad6clTileFv(DrawNode801F *self) {
     GXSetNumTexGens(0);
     GXSetNumChans(1);
     GXSetNumTevStages(1);

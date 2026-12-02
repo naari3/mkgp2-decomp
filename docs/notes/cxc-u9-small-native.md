@@ -12,4 +12,4 @@ Resume 1: source-only .sdata2 sections must be included in validation, even when
 ## c17_u44_20261107
 Source: Codex worker c17_u44_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 616 B.
 
-c17_u44: RankDispControls split at 0x802494BC rescues Finish__9clRnkDispFv (24 B) and Draw__9clRnkDispFv (12 B) unchanged as Matching game/RankDispControls_tail.c. Existing C destructor thunk fn_802494B4 stays NonMatching: target subi+b versus 36-byte LR-saving C wrapper plus extra EH. No source-only loadable sections in tail. Full service DOL SHA-1 ea30f3b1 OK; main.elf exact addresses/bytes and source link input verified.
+c17_u44: RankDispControls split at 0x802494BC rescues Finish__9clRnkDispFv (24 B) and Draw__9clRnkDispFv (12 B) unchanged as Matching game/RankDispControls_tail.c. Existing C destructor thunk @8@__dt__17clResultInterfaceFv stays NonMatching: target subi+b versus 36-byte LR-saving C wrapper plus extra EH. No source-only loadable sections in tail. Full service DOL SHA-1 ea30f3b1 OK; main.elf exact addresses/bytes and source link input verified.

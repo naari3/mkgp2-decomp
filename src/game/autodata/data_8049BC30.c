@@ -7,9 +7,9 @@
 
 extern void clFlowKart_Update();
 extern void dtor();
-extern void fn_801D2F0C();
-extern void fn_801D3118();
-extern void fn_801D3364();
+extern void Update__Q214nsFlowBtPlease13clPlayerPlateFv();
+extern void Draw__Q214nsFlowBtPlease13clPlayerPlateFv();
+extern void __dt__Q214nsFlowBtPlease13clPlayerPlateFv();
 extern void Draw__13clFlashViewerFv();
 extern void Update__13clFlashViewerFv();
 extern void __dt__13clFlashViewerFv();

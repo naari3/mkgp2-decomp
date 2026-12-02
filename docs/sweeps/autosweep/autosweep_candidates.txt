@@ -28,7 +28,7 @@
 26 9 src/game/mapeffect/PointListConstruct.cpp game/mapeffect/PointListConstruct fn_8016C94C -
 27 9 src/sysdolphin/baselib/tobj_setup_nm1.c sysdolphin/baselib/tobj_setup_nm1 HSD_TObjSetup -
 28 10 src/game/EffectVfx10_KartTrail_Tick.c game/EffectVfx10_KartTrail_Tick EffectVfx10_KartTrail_Tick -
-29 10 src/game/anon_801D2F0C.cpp game/anon_801D2F0C fn_801D2F0C -
+29 10 src/game/anon_801D2F0C.cpp game/anon_801D2F0C Update__Q214nsFlowBtPlease13clPlayerPlateFv -
 30 10 src/game/fn_801BAA88.cpp game/fn_801BAA88 fn_801C1964 2.5
 31 10 src/game/fn_801DEF94.cpp game/fn_801DEF94 fn_801DF318 2.0
 32 10 src/game/fn_801DEF94.cpp game/fn_801DEF94 fn_801DF358 2.0
@@ -74,7 +74,7 @@
 72 30 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F1664 2.0
 73 30 src/game/mapeffect/Cave16ACtor.cpp game/mapeffect/Cave16ACtor __ct__8clDKRainFv -
 74 31 src/game/fn_801BAA88.cpp game/fn_801BAA88 fn_801BEDF0 2.5
-75 32 src/game/anon_801D2F0C.cpp game/anon_801D2F0C fn_801D3118 -
+75 32 src/game/anon_801D2F0C.cpp game/anon_801D2F0C Draw__Q214nsFlowBtPlease13clPlayerPlateFv -
 76 32 src/sysdolphin/baselib/texpdag_nm2.c sysdolphin/baselib/texpdag_nm2 HSD_TExpSimplify -
 77 32 src/triforce/ambackup_nm2.c triforce/ambackup_nm2 fn_802889AC 1.3
 78 34 src/game/AI_CalcTargetSpeed_PairTracking.c game/AI_CalcTargetSpeed_PairTracking AI_CalcTargetSpeed_PairTracking -

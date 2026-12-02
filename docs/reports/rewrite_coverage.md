@@ -61,7 +61,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | SwitchTest_Page (game/SwitchTest_Page) | 99.91 | saved+volatile/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | Update__17clFlowCCCharaItemFv (game/FlowCardCheck_nm2) | 99.91 | volatile/reg_only/load | keep temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | fn_801ED798 (game/fn_801ED798) | 99.91 | fpr/reg_only/load | create_before ? | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
-| fn_801F8728 (game/dtor_801F8214_nm1) | 99.90 | fpr/reg+other/float_arith | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
+| Draw__Q29nsG2DLoad6clTileFv (game/dtor_801F8214_nm1) | 99.90 | fpr/reg+other/float_arith | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | TitleCheck_NewClearedRecord_Race (game/RankLog) | 99.88 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | fn_802854B0 (triforce/jvsio) | 99.88 | volatile/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | Update__16clRsContinueTaskFv (game/ContinueSceneTick) | 99.87 | saved/reg_only/call_result | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
@@ -89,7 +89,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_80203C24 (game/anon_8020314C_nm2) | 99.73 | volatile/reg_only/load | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | AI_CalcTargetSpeed_PairTracking (game/AI_CalcTargetSpeed_PairTracking) | 99.72 | saved/reg_only/address_calc | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801B1D5C (game/fn_801B1D5C) | 99.72 | volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_801F8404 (game/dtor_801F8214_nm1) | 99.71 | fpr/reg_only/float_const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
+| Draw__Q29nsG2DLoad10clLightSprFv (game/dtor_801F8214_nm1) | 99.71 | fpr/reg_only/float_const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | ClRomTable_PurgeAll (game/ClRomTable_PurgeAll) | 99.70 | saved/reg_only/global | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | CourseData_LoadPathTable (game/CourseData_LoadPathTable) | 99.70 | saved/reg_only/load | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | EffectItemChainIndicator_Tick (game/EffectItemChainIndicator_Tick) | 99.70 | -/no_reg/address_calc | - | `ref-local-across-loop`*, `compiler-version`, `no-cached-pointer` |

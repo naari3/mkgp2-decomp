@@ -1840,19 +1840,19 @@
   "obj": "game/anon_801D2F0C",
   "fns": [
    [
-    "fn_801D2F0C",
+    "Update__Q214nsFlowBtPlease13clPlayerPlateFv",
     99.908394
    ],
    [
-    "fn_801D3118",
+    "Draw__Q214nsFlowBtPlease13clPlayerPlateFv",
     99.405594
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801D2F0C": 10,
-   "fn_801D3118": 32
+   "Update__Q214nsFlowBtPlease13clPlayerPlateFv": 10,
+   "Draw__Q214nsFlowBtPlease13clPlayerPlateFv": 32
   },
   "hits": [],
   "improved": []

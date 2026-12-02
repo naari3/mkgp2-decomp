@@ -24,7 +24,7 @@ index 5179d40..507edf8 100644
  extern unsigned int lbl_803F5710[];
  extern unsigned int lbl_8048EF68[];
 @@ -203,8 +203,8 @@ SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag);
- void fn_80145E14(struct PanelIcon *self);
+ void Draw__Q210nsMenuUtil12clSpriteNodeFv(struct PanelIcon *self);
  struct SpriteBoxPtr *dtor_80145F04(struct SpriteBoxPtr *self, short flag) throw();
  VecHolder *dtor_80145F9C(VecHolder *self, short flag);
 -asm struct PanelEntry **fn_80146000(struct EntryVec *v, int id);
