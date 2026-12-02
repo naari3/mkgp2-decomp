@@ -38,7 +38,7 @@ struct CGameCoin {
     /* 0x000 */ void *vt;
     /* 0x004 */ unsigned char pad_004[0x4];
     /* 0x008 */ void *input;
-    /* 0x00C */ void *driver;
+    /* 0x00C */ struct KartDriver *driver;
     /* 0x010 */ void *effects;
     /* 0x014 */ void *audio;
     /* 0x018 */ union {

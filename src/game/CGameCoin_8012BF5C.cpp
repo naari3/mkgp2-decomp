@@ -311,6 +311,10 @@ extern void Scene3D_Init();
 void SoundChannels_ClearAll(void);
 void SoundDriver_GetOrCreate(int arg);
 void StrPcb_ForceRun_Neutral(void *pcb);
+struct CoinStrPcb {
+    unsigned char pad0[0x48];
+    float speed;  /* coin wheel step speed */
+};
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
 void TireEffect_ResetSpin(void *o, float a, float b);
@@ -388,7 +392,9 @@ struct CoinQuat {
 };
 
 struct CoinJObj {
-    unsigned char pad0[0x14];
+    unsigned char pad0[0x8];
+    CoinJObj *next;
+    unsigned char padC[0x8];
     unsigned int flags;
     unsigned char pad18[0x4];
     CoinQuat rotate;
@@ -650,7 +656,15 @@ struct CoinShot {
 struct InputCmd; struct TornadoEffect; struct KPRival; struct KPShell;
 struct LakituStart; struct InputManager; struct Scene3D; struct ChallengeGoalCamera;
 struct HUD; struct KPUnk70; struct KPUnk74; struct KPCourseData; struct clCGameKPCoin;
-struct KartDriver; struct KartAudioChannel;
+struct KartAudioChannel;
+struct KartDriver {
+    char pad0[0x238];
+    int x238;
+    char pad23C[0x304 - 0x23C];
+    void *itemBus;  /* the kart's ItemEffectBus */
+    char pad308[0x384 - 0x308];
+    KartDriver(int disp, int chara, void *start, int a, int b, int c);
+};
 struct clCGame : clJobRunner {
     float x4;
     clCGame() {
@@ -1337,7 +1351,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
 
     if (self->demoMode == 0) {
         steer = pad->Steer();
-        bus = *(void **)((char *)self->driver + 0x304);
+        bus = self->driver->itemBus;
         ItemEffectBus_SnapshotAndFullReset(bus);
         if (IsRaceStarted()) {
             busy = 0;
@@ -1522,7 +1536,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             if (CoinShell_IsFlying(ss)) {
                 CoinShell_EndFlight(ss);
             }
-            ItemEffectBus_ApplyItemEventSet(*(void **)((char *)self->driver + 0x304), 0x5F, 1);
+            ItemEffectBus_ApplyItemEventSet(self->driver->itemBus, 0x5F, 1);
             TornadoEffect_ApplyItemVisual_Secondary(self->effects, 0x5F, 1);
             SoundObj_PlaySE(self->audio, 0xC);
             fn_8012BD2C(self->m48);
@@ -1533,7 +1547,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             hitT += 1.0f;
             self->update.hitT = hitT;
             if (hitT > 60.0f) {
-                ItemEffectBus_ApplyItemEventClear(*(void **)((char *)self->driver + 0x304), 0x5F);
+                ItemEffectBus_ApplyItemEventClear(self->driver->itemBus, 0x5F);
                 TornadoEffect_ApplyItemVisual_Primary(self->effects, 0x5F);
                 self->update.hitT = -1.0f;
             }
@@ -1542,7 +1556,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         TornadoEffect_Tick(self->effects, GetDisplayBufferIndex());
         SoundVolumePan_Update(self->audio);
         fn_8012A71C(self->m48, -steer);
-        ItemEffectBus_TickTornadoCooldown(*(void **)((char *)self->driver + 0x304));
+        ItemEffectBus_TickTornadoCooldown(self->driver->itemBus);
 
         at.x = eye.x = 0.0f;
         at.y = eye.y = 0.0f;
@@ -2143,12 +2157,6 @@ static inline void CreateInputState(void)
 
 #include "game/types/InputManager.h"
 struct InputCmd { char data[0x30]; InputCmd(int frames); };
-struct KartDriver {
-    char pad0[0x238];
-    int x238;
-    char pad23C[0x384 - 0x23C];
-    KartDriver(int disp, int chara, void *start, int a, int b, int c);
-};
 struct PlayerDriver : KartDriver {
     PlayerDriver(int chara, void *start) : KartDriver(GetDisplayBufferIndex(), chara, start, 0, 0, 0) {}
 };
@@ -2505,7 +2513,7 @@ void clCGameKPCoin::Draw() { /* 0x80130B5C size:0x1D0 */
             Object_SetColorAlphaOnly(self->jobj, 0, self->particles[i].alpha);
             Object_RenderJObjEx(self->jobj, LinkedNode_GetField10_OrFallback(self->jobj, 0), 7);
             node = LinkedNode_GetField10_OrFallback(self->jobj, 0);
-            Object_RenderJObjEx(self->jobj, node == 0 ? 0 : *(void **)((char *)node + 8), 7);
+            Object_RenderJObjEx(self->jobj, node == 0 ? 0 : ((CoinJObj *)node)->next, 7);
             for (j = 0; j < self->trailCount; j++) {
                 t = self->particles[i].trail[j].t / 10.0f;
                 scale = 2.0f - t;
@@ -2658,7 +2666,7 @@ struct CoinInputPlayer {
 
 static inline float CoinPcbSpeed(void)
 {
-    return *(float *)((char *)StrPcb_GetInstance() + 0x48);
+    return StrPcb_GetInstance()->speed;
 }
 
 extern "C" void CGameCoin_ProcessInput(CoinInput *s)
