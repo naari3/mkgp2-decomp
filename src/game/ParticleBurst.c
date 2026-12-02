@@ -23,6 +23,7 @@ typedef struct Particle {
     signed char dead;  /* 0x1D */
 } Particle;
 
+#include "game/types/DrawEffect.h"
 #include "game/types/WGPipe.h"
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
@@ -40,7 +41,7 @@ static inline void GXColor4u8(unsigned char r, unsigned char g, unsigned char b,
     GXFIFO.u8 = a;
 }
 
-#define PARTICLES(self) (*(Particle **)((self) + 0xCC))
+#define PARTICLES(self) ((Particle *)(self)->target)  /* the effect keeps its particle array there */
 #define NUM_PARTICLES 36
 
 extern void GXSetZMode(int enable, int func, int update);
@@ -87,12 +88,12 @@ extern const float lbl_806D5158;
 extern const float lbl_806D515C;
 extern const unsigned char ParticleBurst_Draw_rodata_803292B4[6][3];
 
-void ParticleBurst_Draw(char *self);
+void ParticleBurst_Draw(DrawEffect *self);
 
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-void ParticleBurst_Draw(char *self) {
+void ParticleBurst_Draw(DrawEffect *self) {
     Mtx44 m;
     Mtx34 m34;
     Particle *p;
@@ -154,7 +155,7 @@ extern void Mtx44_TransformVec3(PBVec3 *, const float *, PBVec3 *);
 static inline PBVec3 Mtx44_TransformVec3_ByValue(const float *m, PBVec3 v) { PBVec3 port_ret; Mtx44_TransformVec3(&port_ret, m, &v); return port_ret; }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-extern void clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(char *), char *obj,
+extern void clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(DrawEffect *), DrawEffect *obj,
                                             float x, float y, float z, float bias);
 extern void *lbl_806D10AC;
 extern PBVec3 ParticleBurst_DrawCb_rodata_803292C8;
@@ -162,7 +163,7 @@ extern float lbl_805DF3D0[];
 
 #pragma exceptions on
 
-void ParticleBurst_DrawCb(char *self) {
+void ParticleBurst_DrawCb(DrawEffect *self) {
     PBVec3 p = ParticleBurst_DrawCb_rodata_803292C8;
     p = Mtx44_TransformVec3(lbl_805DF3D0, p);
     clDrawMan_AddSorted_NoDepthBias(lbl_806D10AC == 0 ? 0 : lbl_806D10AC,
@@ -185,7 +186,7 @@ static inline float cosf(float x)
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-void ParticleBurst_Update(char *self)
+void ParticleBurst_Update(DrawEffect *self)
 {
     float edge;
     float angle;
@@ -195,10 +196,10 @@ void ParticleBurst_Update(char *self)
     int late;
 
     allDead = 1;
-    switch (*(signed char *)(self + 0xB4)) {
+    switch (self->state) {
     case 0:
-        self[0x14] = 1;
-        PARTICLES(self) = FUN_8003b120(NUM_PARTICLES * sizeof(Particle));
+        self->slot.active = 1;
+        self->target = (unsigned char *)FUN_8003b120(NUM_PARTICLES * sizeof(Particle));
         for (i = 0; i < NUM_PARTICLES; i++) {
             late = i >= NUM_PARTICLES / 2;
             PARTICLES(self)[i].x = 320.0f;
@@ -228,9 +229,9 @@ void ParticleBurst_Update(char *self)
             }
             PARTICLES(self)[i].dead = 0;
         }
-        *(void (**)(char *))(self + 0x78) = (void (*)(char *))ParticleBurst_DrawCb;
-        *(char **)(self + 0x7C) = self;
-        self[0xB4]++;
+        self->slot.draw = (void (*)(VfxSlot *))ParticleBurst_DrawCb;
+        self->slot.drawArg = self;
+        self->state++;
     case 1:
         edge = -lbl_806D50E4;
         for (i = 0; i < NUM_PARTICLES; i++) {

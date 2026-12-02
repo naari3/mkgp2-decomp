@@ -1,4 +1,5 @@
 /* Actor is opaque in Ghidra; named accessors document the observed layout. */
+#include "game/types/DrawEffect.h"
 #include "game/types/Vec.h"
 const float KartFootEffect_Tick_rodata_80329908[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 5e+02f, 66.66667f, 1e+03f,
@@ -82,61 +83,58 @@ static inline void VfxSlot_SetScaleUniform_Reordered(float a0, void *a1) { VfxSl
 #define VfxSlot_SetScaleUniform VfxSlot_SetScaleUniform_Reordered
 #endif
 extern void DrawEffect_Free(void *);
-#define F(o) (*(float *)(self+(o)))
-#define V(o) ((Vec *)(self+(o)))
-#define DRIVER (*(void **)(self+0x11c))
-#define BANK ((signed char)self[0x190])
-#define ROLE ((signed char)self[0x191])
-#define SLOT ((signed char)self[0x192])
-void KartFootEffect_Tick(unsigned char *self) {
+#define BANK (self->flags[0])
+#define ROLE (self->flags[1])
+#define SLOT (self->flags[2])
+void KartFootEffect_Tick(DrawEffect *self) {
     Vec parent,delta,pos,attractor;
     float t0,t1,t2,s0,s1,s2,a0,a1,a2,phase,blend;
     Vec *camera;
     const float *keys;
-    if (DRIVER) Mtx44_GetTranslation_RowMajor(&parent,KartDriver_GetKartRootMtx(DRIVER));
-    switch ((signed char)self[0xb4]) {
+    if (self->driver) Mtx44_GetTranslation_RowMajor(&parent,KartDriver_GetKartRootMtx(self->driver));
+    switch (self->state) {
     case 0:
-        self[0x1c]=KartFootEffect_Spawn_rodata_80329DB8[BANK][ROLE][SLOT];
-        VfxSlot_BindResourceEx(self+0x14,self[0x1c],0);
-        if (ROLE==1) F(0xa0)=lbl_806D5168*footRoleScale[SLOT];
-        F(0x150)=lbl_806D516C;
-        F(0x154)=footBase[BANK][SLOT];
-        if(DRIVER) Vec3_Subtract_DestFirst(V(0x120),V(0x8c),&parent);
-        self[0xb4]++;
+        self->slot.resource=KartFootEffect_Spawn_rodata_80329DB8[BANK][ROLE][SLOT];
+        VfxSlot_BindResourceEx(&self->slot,(unsigned char)self->slot.resource,0);
+        if (ROLE==1) self->rot.z=lbl_806D5168*footRoleScale[SLOT];
+        self->param[0]=lbl_806D516C;
+        self->param[1]=footBase[BANK][SLOT];
+        if(self->driver) Vec3_Subtract_DestFirst(&self->offset,&self->pos,&parent);
+        self->state++;
         break;
     case 1: break;
     }
-    F(0x150)+=lbl_806D5170;
-    phase=F(0x150);
+    self->param[0]+=lbl_806D5170;
+    phase=self->param[0];
     if(lbl_806D5174<phase) { DrawEffect_Free(self); return; }
     {int k=footKeyIdx[BANK][ROLE][SLOT];
-    t0=F(0x154)+footKeys[k][0];t1=F(0x154)+footKeys[k][1];t2=F(0x154)+footKeys[k][2];
+    t0=self->param[1]+footKeys[k][0];t1=self->param[1]+footKeys[k][1];t2=self->param[1]+footKeys[k][2];
     s0=footKeys[k][3];s1=footKeys[k][4];s2=footKeys[k][5];a0=footKeys[k][6];a1=footKeys[k][7];a2=footKeys[k][8];}
-    if(phase<t0) { F(0xb0)=lbl_806D516C; F(0x2c)=lbl_806D516C; }
+    if(phase<t0) { self->scale=lbl_806D516C; self->slot.alpha=lbl_806D516C; }
     else if(phase<t1) {
         blend=(lbl_806D5178/(t1-t0))*(phase-t0);
-        F(0xb0)=blend*(s1-s0)+s0;F(0x2c)=blend*(a1-a0)+a0;
+        self->scale=blend*(s1-s0)+s0;self->slot.alpha=blend*(a1-a0)+a0;
     } else if(phase<t2) {
         blend=(lbl_806D5178/(t2-t1))*(phase-t1);
-        F(0xb0)=blend*(s2-s1)+s1;F(0x2c)=blend*(a2-a1)+a1;
-    } else {F(0xb0)=s2;F(0x2c)=a2;}
+        self->scale=blend*(s2-s1)+s1;self->slot.alpha=blend*(a2-a1)+a1;
+    } else {self->scale=s2;self->slot.alpha=a2;}
     switch(ROLE) {
-    case 0:F(0xb0)*=lbl_806D517C;break;
-    case 1:F(0xb0)*=lbl_806D5180;break;
-    case 2:F(0xb0)*=lbl_806D5184;F(0x2c)*=lbl_806D5188;break;
+    case 0:self->scale*=lbl_806D517C;break;
+    case 1:self->scale*=lbl_806D5180;break;
+    case 2:self->scale*=lbl_806D5184;self->slot.alpha*=lbl_806D5188;break;
     }
-    F(0xb0)*=lbl_806D518C;
-    if(DRIVER) Vec3_Add_DestFirst(V(0x8c),&parent,V(0x120));
+    self->scale*=lbl_806D518C;
+    if(self->driver) Vec3_Add_DestFirst(&self->pos,&parent,&self->offset);
     camera=(Vec *)(lbl_805DF3D0+0x80);
-    phase=fn_800D3184(V(0x8c),camera);
-    if(lbl_806D5190<phase) F(0xb0)*=lbl_806D5194*(phase-lbl_806D5190)+lbl_806D5178;
-    pos=*V(0x8c);VfxSlot_SetPositionFromVec(self+0x14,&pos);
-    VfxSlot_SetRotationZ(F(0xa0),self+0x14);VfxSlot_SetScaleUniform(F(0xb0),self+0x14);
-    if(self[0x1c]==0x22) {
-        Vec3_Subtract_DestFirst(&delta,V(0x8c),camera);
+    phase=fn_800D3184(&self->pos,camera);
+    if(lbl_806D5190<phase) self->scale*=lbl_806D5194*(phase-lbl_806D5190)+lbl_806D5178;
+    pos=self->pos;VfxSlot_SetPositionFromVec(&self->slot,&pos);
+    VfxSlot_SetRotationZ(self->rot.z,&self->slot);VfxSlot_SetScaleUniform(self->scale,&self->slot);
+    if((unsigned char)self->slot.resource==0x22) {
+        Vec3_Subtract_DestFirst(&delta,&self->pos,camera);
         {float inv=lbl_806D5178/Vec3_Magnitude_Wrapper(&delta);
         Vec3_Scale(lbl_806D5198*inv,&delta,&delta);
-        Vec3_Add_DestFirst(&delta,V(0x8c),&delta);
-        }attractor=delta;VfxSlot_SetPositionFromVec(self+0x14,&attractor);
+        Vec3_Add_DestFirst(&delta,&self->pos,&delta);
+        }attractor=delta;VfxSlot_SetPositionFromVec(&self->slot,&attractor);
     }
 }
