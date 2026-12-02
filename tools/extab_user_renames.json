@@ -472,6 +472,7 @@
     "extabindex_clItemBox_StepFn_Bobbing": "@eti_80020BE8"
   },
   "src/game/clItemBox_StepFn_PopOut.c": {
+    "PopOut__9clItemBoxFv": "clItemBox_StepFn_PopOut",
     "extab_clItemBox_StepFn_PopOut": "@etb_80007BA4",
     "extabindex_clItemBox_StepFn_PopOut": "@eti_80020BF4"
   },
