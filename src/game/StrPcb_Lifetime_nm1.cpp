@@ -2,13 +2,6 @@
  * compared as int (target cmpwi), so the TU keeps its own inline. */
 #include "game/StrPcbLifetimePrivate.h"
 
-StrPcbBuffer::~StrPcbBuffer()
-{
-    if (p != 0) {
-        delete p;
-    }
-}
-
 extern "C" void StrPcb_EnsureInstance(void)
 {
     if (StrPcb_bss_806D1010 == 0) {
@@ -56,3 +49,4 @@ extern "C" void StrPcb_Shutdown(void)
     StrPcb_bss_806D1010 = 0;
 }
 
+#include "game/StrPcbBufferDtor.h"

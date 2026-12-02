@@ -745,9 +745,10 @@ Tried without result this round:
     AddAnimated's and mwld 1.3.2 stops with ELF_gen.c 819 (2.6 the same, 2.7
     ELF_linker.c 8993, 3.0a5.2 crashes). `static inline` AddAnimated moves
     the dtor after fn_802400A4.
-  - StrPcb_Lifetime_nm1: the target generates ~StrPcbBuffer first and puts
-    it last in .text: defining it after StrPcb_Shutdown gives the extab
-    order, but it also has to be in another file's .text.
+  - StrPcb_Lifetime_nm1: SOLVED (12-02) with ~StrPcbBuffer defined in a
+    header included after StrPcb_Shutdown and -sym on. Same for
+    clFlowCourse (fn_801D1684). A function whose extab entry is earlier than
+    its .text position is usually a header definition under -sym on.
   - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
     the target .text; the target generates ~clEzTopInterface right after
     Destroy (ours after the clEzTop ctor, whose cleanup names it) and the
