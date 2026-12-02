@@ -8071,7 +8071,7 @@ extern void fn_801920D4(void);
 extern void clStream_StopAll(void);
 extern void fn_8002CFB8(int, int, int, int);
 extern int isJapanese(void);
-extern unsigned int fn_8028B090(void);
+extern unsigned int AmJvs_GetBaseStatus(void);
 extern void PreloadResource(int resId);
 extern void Backup_PublishShadowCopy_Inline(void);
 extern void *StrPcb_GetInstance(void);
@@ -8189,7 +8189,7 @@ this->cabinetType = g_backupData[0x20];
 this->field_0x38 = -2;
 this->field_0x5C = 0;
 this->field_0x288 = 1;
-if ((~fn_8028B090() & 1) != 0) {
+if ((~AmJvs_GetBaseStatus() & 1) != 0) {
 this->field_0x5C = 1;
 }
 if (pageId_ == -1) {

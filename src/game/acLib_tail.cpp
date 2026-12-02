@@ -25,7 +25,7 @@ extern "C" int fn_802554DC(void) {
     if (AmSys_IsReady()) {
         fn_8028B9A4();
         if (acLib_tail_bss_80679E28.busy == 0) {
-            int boards = fn_8028B0B4();
+            int boards = AmJvs_GetNodeCount();
             if (boards) {
                 fn_80255154(boards, 1);
                 int second = boards - 1;
@@ -50,7 +50,7 @@ extern "C" int fn_802554DC(void) {
                     } else {
                         port = acLib_tail_bss_80679E28.port0;
                     }
-                    if (fn_8028A8B4(port, cur->params.arg, cur->len) == 0) {
+                    if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
                         cur->state = 0;
                     }
                     break;
@@ -98,7 +98,7 @@ extern "C" int fn_80255640(int a, int b, int c) {
         while (wait-- != 0) {
         }
     }
-    boards = fn_8028B0B4();
+    boards = AmJvs_GetNodeCount();
     switch (boards) {
     case 1:
         fn_80289C68(0x20, 0);

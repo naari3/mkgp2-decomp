@@ -192,7 +192,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `Draw__Q29nsG2DLoad6clTileFv` | game/fn_801F8728 | 98.32 | GC/1.3.2: 60 | 46 | GC/1.3.2 + opt_common_subs off | onmokoworks |
 | `fn_801E5454` | game/fn_801E5454 | 98.97 | GC/2.7: 70 | 48 | GC/2.7 + opt_dead_assignments off | onmokoworks |
 | `HSD_CObjSetUpVector` | sysdolphin/baselib/cobj_nm3 | 97.08 | GC/1.3.2: 66 | 50 | GC/1.3.2 + opt_propagation off | onmokoworks |
-| `fn_8028AAC0` | triforce/amjvs_nm3 | 96.15 | GC/1.3.2: 75 | 50 | GC/1.3.2 + opt_common_subs off | onmokoworks |
+| `AmJvs_GetCoinsNoLock` | triforce/amjvs_nm3 | 96.15 | GC/1.3.2: 75 | 50 | GC/1.3.2 + opt_common_subs off | onmokoworks |
 | `fn_801B7EF8` | game/fn_801B7EF8 | 91.87 | GC/1.3.2: 50 | 50 | GC/1.3.2 | onmokoworks |
 | `ShadowAreaMgr_QueryPoint` | game/ShadowAreaMgr | 81.52 | GC/1.3.2: 51 | 51 | GC/1.3.2 | naari3 |
 | `fn_801F20A0` | game/Menu801F0CC0 | 95.89 | GC/1.3.2: 60 | 52 | GC/1.3.2 + scheduling off | onmokoworks |
@@ -281,7 +281,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `PtrVec_InsertFill` | game/SpecialFaceMesh_Raycast | 96.33 | GC/2.6: 181 | 181 | GC/2.6 | onmokoworks |
 | `Update__16clRBShootingStarFv` | game/objview/fn_8018E6FC | 98.89 | GC/1.3.2: 194 | 184 | GC/1.3.2 + opt_dead_assignments off | onmokoworks |
 | `Update__12clFlowCCDateFv` | game/FlowCardCheck_nm1 | 98.22 | GC/2.6: 189 | 186 | GC/2.6 + opt_lifetimes off | onmokoworks |
-| `fn_8028B48C` | triforce/amjvs_nm6 | 96.81 | GC/1.3.2: 300 | 188 | GC/1.3.2 + opt_strength_reduction off | onmokoworks |
+| `AmJvs_QueueNodeRequests` | triforce/amjvs_nm6 | 96.81 | GC/1.3.2: 300 | 188 | GC/1.3.2 + opt_strength_reduction off | onmokoworks |
 | `fn_8028C1B8` | triforce/amnet_nm3 | 94.82 | GC/1.3.2: 204 | 190 | GC/1.3.2 + opt_propagation off, opt_lifetimes off | onmokoworks |
 | `ItemEffectImpact_TryArmInit` | game/ItemEffectImpact_TryArmInit | 93.87 | GC/1.3.2: 196 | 196 | GC/1.3.2 | onmokoworks |
 | `Terrain_GetGroundHeightWithPenetration` | game/Terrain_GetGroundHeight | 95.97 | GC/1.3.2: 203 | 203 | GC/1.3.2 | onmokoworks |

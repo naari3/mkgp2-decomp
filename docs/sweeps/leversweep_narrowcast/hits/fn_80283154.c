@@ -539,11 +539,11 @@ void JvsRx_DecodeReplies(void) {
     }
 }
 
-u8 fn_80283E3C(void) {
+u8 Jvs_GetEventCount(void) {
     return cmd.qwr - cmd.qrd;
 }
 
-JvsEvent fn_80283E54(void) {
+JvsEvent Jvs_PopEvent(void) {
     if (cmd.qwr == cmd.qrd) {
         return cmd.queue[cmd.qrd];
     }
@@ -886,7 +886,7 @@ BOOL fn_802854B0(void) {
     return FALSE;
 }
 
-void fn_80285638(u8 node) {
+void JvsReq_Begin(u8 node) {
     if (cmd.next[node] == 2) {
         cmd.next[node] = 0;
     } else {

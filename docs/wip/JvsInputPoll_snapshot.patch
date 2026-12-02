@@ -18,5 +18,5 @@
 -    g_jvsPlayerButtons[2 * PLAYER_STRIDE + PREVIOUS] = g_jvsPlayerButtons[2 * PLAYER_STRIDE + CURRENT];
 -    g_jvsPlayerButtons[3 * PLAYER_STRIDE + PREVIOUS] = g_jvsPlayerButtons[3 * PLAYER_STRIDE + CURRENT];
      operatorBits = (unsigned char)~operatorBits << 8;
-     node = fn_8028B0B4();
+     node = AmJvs_GetNodeCount();
      for (;;) {

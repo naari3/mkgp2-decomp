@@ -13,7 +13,7 @@
 11 5 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F2400 2.0
 12 5 src/game/SpecialFaceMesh_Dtor.cpp game/SpecialFaceMesh_Dtor SpecialFaceMesh_Dtor -
 13 6 src/game/anon_80209FA4_nm3.cpp game/anon_80209FA4_nm3 fn_8020A788 -
-14 6 src/triforce/amjvs_nm2.c triforce/amjvs_nm2 fn_8028A934 -
+14 6 src/triforce/amjvs_nm2.c triforce/amjvs_nm2 AmJvs_DecCoinNoLock -
 15 7 src/Runtime.PPCEABI.H/MWRTTI.cpp Runtime.PPCEABI.H/MWRTTI __dynamic_cast -
 16 7 src/game/ItemSelectState_Dtor.cpp game/ItemSelectState_Dtor ItemSelectState_Dtor -
 17 7 src/game/KartShellRibbonDraw.c game/KartShellRibbonDraw KartShellRibbonDraw -

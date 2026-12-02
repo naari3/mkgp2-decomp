@@ -27,13 +27,13 @@ extern const float lbl_806D23E8;
 extern const float lbl_806D23F8;
 extern const float lbl_806D23FC;
 
-extern void *fn_8028B0B4(void);
-extern void fn_8028B0D8(void *chan, StrPcbChanStatus *status);
-extern int fn_8028A598(void *chan, int count, u8 *data);
+extern void *AmJvs_GetNodeCount(void);
+extern void AmJvs_GetErrorStats(void *chan, StrPcbChanStatus *status);
+extern int AmJvs_SetGpOut(void *chan, int count, u8 *data);
 extern int sprintf(char *buf, const char *fmt, ...);
-extern int fn_80293290(int chan, int *count);
-extern u8 fn_8029321C(int chan);
-extern int fn_80293338(int chan, u8 data);
+extern int AmUart_GetRxCount(int chan, int *count);
+extern u8 AmUart_GetByte(int chan);
+extern int AmUart_PutByte(int chan, u8 data);
 extern int fn_80038798(int value, int min, int max);
 extern float Saturate_Double(float value, float min, float max);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
@@ -60,7 +60,7 @@ static inline void StrPcb_SendPacket(StrPcbCmd *pcb, u8 *data, int len)
     int i;
 
     for (i = 0; i < len; i++) {
-        if (fn_80293338(0, data[i]) != 0) {
+        if (AmUart_PutByte(0, data[i]) != 0) {
             StrPcb_SetCommError(pcb);
             break;
         }
@@ -113,9 +113,9 @@ void StrPcb_StateTick(StrPcbCmd *pcb)
         pcb->status24 &= 0x7F;
     }
     pcb->statusSent25 = pcb->status24;
-    chan = fn_8028B0B4();
-    fn_8028B0D8(chan, &status);
-    if (fn_8028A598(chan, 1, &pcb->status24) != 0 || status.errorCount >= 10) {
+    chan = AmJvs_GetNodeCount();
+    AmJvs_GetErrorStats(chan, &status);
+    if (AmJvs_SetGpOut(chan, 1, &pcb->status24) != 0 || status.errorCount >= 10) {
         pcb->commError26 = 1;
         pcb->stickyError5C = 1;
         pcb->state20 = 4;
@@ -235,10 +235,10 @@ void StrPcb_InputTick(StrPcbCmd *pcb)
         return;
     }
     StrPcb_InputTick_bss_806D0FFC = StrPcb_InputTick_bss_806D0FF8;
-    if (fn_80293290(0, &count) == 0) {
+    if (AmUart_GetRxCount(0, &count) == 0) {
         if (count > 0) {
             while (count-- > 0) {
-                u8 c = fn_8029321C(0);
+                u8 c = AmUart_GetByte(0);
 
                 StrPcb_bss_806D1000[StrPcb_bss_806D1004++] = StrPcb_InputTick_bss_8059850C[StrPcb_InputTick_bss_806D0FF8++] = c;
                 if (StrPcb_bss_806D1004 >= 3) {

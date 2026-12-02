@@ -82,7 +82,7 @@
 {"t": "2026-11-08T05:48:03.923658Z", "who": "R6", "op": "add", "id": "Na81f70", "text": "fn_801FCD9C | game/anon_801FC1E0_nm1 | 96.34 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:03.975779Z", "who": "R6", "op": "add", "id": "N6b2938", "text": "__ct__12clFlowCCItemFv | game/FlowCardCheck_nm1 | 96.27 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:04.027722Z", "who": "R6", "op": "add", "id": "N2b5a2d", "text": "fn_801D286C | game/anon_801D286C | 96.25 | unqueued near miss (R6 report sweep 11-08)"}
-{"t": "2026-11-08T05:48:04.083343Z", "who": "R6", "op": "add", "id": "N945253", "text": "fn_8028AAC0 | triforce/amjvs_nm3 | 96.15 | unqueued near miss (R6 report sweep 11-08)"}
+{"t": "2026-11-08T05:48:04.083343Z", "who": "R6", "op": "add", "id": "N945253", "text": "AmJvs_GetCoinsNoLock | triforce/amjvs_nm3 | 96.15 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:04.135434Z", "who": "R6", "op": "add", "id": "N4f36cb", "text": "AI_CalcRivalAvoidance | game/AI_CalcRivalAvoidance | 96.13 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:04.201360Z", "who": "R6", "op": "add", "id": "N0a380c", "text": "fn_801F1664 | game/Menu801F0CC0 | 96.04 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:04.257628Z", "who": "R6", "op": "add", "id": "N30458b", "text": "Race_PerFrameTickAndAudio | game/RacePerFrame | 96.03 | unqueued near miss (R6 report sweep 11-08)"}

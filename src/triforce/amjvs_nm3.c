@@ -2,7 +2,7 @@
 
 s16 amjvs_nm3_bss_806D1E30[4];
 
-static inline s32 ReadAnalog(s32 node, s16** out, u8* chans) {
+static inline s32 ReadCoins(s32 node, s16** out, u8* chans) {
     u8* count = Jvs_GetNodeCountPtr();
     JvsNode* nodes = Jvs_GetNodes();
     u8* p;
@@ -23,7 +23,7 @@ static inline s32 ReadAnalog(s32 node, s16** out, u8* chans) {
     if (p == (u8*)nodes) {
         return 5;
     }
-    dst = AnalogBuf;
+    dst = CoinBuf;
     {
         u32 i;
         for (i = 0; i < n; i++) {
@@ -31,7 +31,7 @@ static inline s32 ReadAnalog(s32 node, s16** out, u8* chans) {
             p += 2;
         }
     }
-    *out = AnalogBuf;
+    *out = CoinBuf;
     return 0;
 }
 
@@ -39,7 +39,7 @@ static inline s32 ReadAnalog(s32 node, s16** out, u8* chans) {
    budget makes MWCC unroll it 4x (srwi. 2 / andi. 3) instead of 8x. */
 #pragma push
 #pragma opt_unroll_instr_count 16
-s32 fn_8028AAC0(s32 node, s16** out, u8* chans) {
-    return ReadAnalog(node, out, chans);
+s32 AmJvs_GetCoinsNoLock(s32 node, s16** out, u8* chans) {
+    return ReadCoins(node, out, chans);
 }
 #pragma pop

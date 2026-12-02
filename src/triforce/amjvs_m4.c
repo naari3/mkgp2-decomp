@@ -1,6 +1,6 @@
 #include <triforce/amjvs_internal.h>
 
-s32 fn_8028ACEC(s32 node, u8* chans) {
+s32 AmJvs_GetCoinSlotCount(s32 node, u8* chans) {
     OSSemaphore* sem = &Mgr.sem;
     u8* count;
     JvsNode* nodes;
@@ -21,7 +21,7 @@ s32 fn_8028ACEC(s32 node, u8* chans) {
     return ret;
 }
 
-s32 fn_8028AD94(s32 node, u8** sw, u8* players, u8* bits) {
+s32 AmJvs_GetSwitches(s32 node, u8** sw, u8* players, u8* bits) {
     OSSemaphore* sem = &Mgr.sem;
     u8* count;
     JvsNode* nodes;

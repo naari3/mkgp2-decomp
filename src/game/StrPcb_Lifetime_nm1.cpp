@@ -40,7 +40,7 @@ inline StrPcb::~StrPcb()
             }
         }
     }
-    fn_80293998();
+    AmUart_Close0();
 }
 
 extern "C" void StrPcb_Shutdown(void)

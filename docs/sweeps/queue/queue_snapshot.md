@@ -45,7 +45,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [done migrated: already 100% in report (R5 check 05:35)] Q025 fn_8016C94C (PointList ctor) | game/mapeffect/PointListConstruct | 99.84 | Register allocation / scheduling only
 - [done auto: ae58acb] Q026 fn_801BDEB4 | game/fn_801BAA88 | 99.71 | Register allocation / scheduling only
 - [parked migrated: r0/r3 swap, see gave_up.md] Q027 fn_8028A3EC | triforce/amcoin_nm2 | 99.49 | Register allocation / scheduling only
-- [done migrated: already 100% on main e33ad59] Q028 fn_8028A934 | triforce/amjvs_nm2 | 99.6 | Register allocation / scheduling only
+- [done migrated: already 100% on main e33ad59] Q028 AmJvs_DecCoinNoLock | triforce/amjvs_nm2 | 99.6 | Register allocation / scheduling only
 - [parked R6: R6: 17 lines left (GC/1.2.5n): target reuses ret's li r31,0 as the u64 hi-zero in the 64-bit mul and ends with mullw r0 + mr r4,r0 before __shr2u; ours has a separate li 0. ~20 variants (ret forms, u64 temps, RandRange forms, ret-as-min, hi-or tricks), pragmasweep --set all 48->46. Sibling fn_802867B8 also off by an adde schedule.] Q029 fn_80286864 | triforce/random_nm1 | 84.8 | Register allocation / scheduling only
 - [done migrated: already 100% in report (R5 check 05:35)] Q030 clItemBoxManager_InitStateTable | game/clItemBoxManager_StepTable | 91.8 | Register allocation / scheduling only
 - [parked autopipe4: now 98.97 (16 lines): r4/r6 swap result-bswap vs arg0 load; pragmasweep --set all, declsweep --hoist, src ptr/loop/inline bswap all no gain (autopipe4 11-08 09:15)] Q031 fn_80291134 | triforce/amsrv_nm1 | 93.71 | Register allocation / scheduling only
@@ -322,7 +322,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked R6: R6: 3-line schedule only: target li r0,<state>; lwz lbl_806D19C8; stw subState; li r4,0 (ours lwz first, li r4 before stw). Tried state-store/duration orders, short temps, direct globals, pragmasweep (all versions 4).] Na81f70 fn_801FCD9C | game/anon_801FC1E0_nm1 | 96.34 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N6b2938 __ct__12clFlowCCItemFv | game/FlowCardCheck_nm1 | 96.27 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N2b5a2d fn_801D286C | game/anon_801D286C | 96.25 | unqueued near miss (R6 report sweep 11-08)
-- [parked autopipe4: autopipe4 11-08: target loop guard is cmplwi n,0 + ble (ours beq) and keeps n in one reg for the unrolled remainder (ours mr r3,r6 copy); n/mulli temp r5/r6 swap. Tried s32 n (cmpwi, 95.6), while(n--), n!=0, up-count i (66%), dst end ptr, count local: no gain.] N945253 fn_8028AAC0 | triforce/amjvs_nm3 | 96.15 | unqueued near miss (R6 report sweep 11-08)
+- [parked autopipe4: autopipe4 11-08: target loop guard is cmplwi n,0 + ble (ours beq) and keeps n in one reg for the unrolled remainder (ours mr r3,r6 copy); n/mulli temp r5/r6 swap. Tried s32 n (cmpwi, 95.6), while(n--), n!=0, up-count i (66%), dst end ptr, count local: no gain.] N945253 AmJvs_GetCoinsNoLock | triforce/amjvs_nm3 | 96.15 | unqueued near miss (R6 report sweep 11-08)
 - [parked shapesweep3: shapesweep: 122 -> 74 lines (sym-wrap-loc distance * c x2 | id Waypoint_FindNearest(path, 0, candidate.)] N4f36cb AI_CalcRivalAvoidance | game/AI_CalcRivalAvoidance | 96.13 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N0a380c fn_801F1664 | game/Menu801F0CC0 | 96.04 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N30458b Race_PerFrameTickAndAudio | game/RacePerFrame | 96.03 | unqueued near miss (R6 report sweep 11-08)
@@ -461,7 +461,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe4: autopipe4 11-08: still 99.83 after rodata ownership (KartItem_ApplyImpactReflectAndDampVelocity_rodata_802ED9E4 now static const). Only sec r5 / ret flag r6 swapped. Tried: id/sec/self params, goto-flag forms, in-body flag, call-site forms, 12 single pragmas: no gain.] Nd0811d KartItem_ApplyImpactReflectAndDampVelocity (asm->C draft 99.83%) | game/auto_ONKARTHIT_block | 99.83 | wip/onkarthit_ap4/KartItem_ApplyImpactReflectAndDampVelocity_99.83pct.c; needs int(self,float*,float*,float*) prototype
 - [parked autopipe3: autopipe3 11-08: this-in-r3 head; see text] N6f18f9 clCab::Update (VolumeCalibration_Tick) | game/VolumeCalibration | asm | autopipe3 11-08: draft in file comment = 42 lines, only 'this' stays in r3 for first stw/lwz in target (ours moves to r30 first). self-copy, range helper, jvs pointer, pragmasweep --set all (all cc): no change
 - [parked autopipe4: autopipe4 11-08: hwFlags temp/u16 cast/SetupDev inline/dev alias/stmt reorder no gain; cperm 37k iters (fn + InitializeDevClear + ReadDeviceWordImpl) best unchanged] N6f3577 fn_8028D8CC near-miss | triforce/amnet_setup_nm | 99.97 | case 0x29 tail: kind=2 const r4/base r5 swapped (target), then memset arg li order
-- [parked autopipe99: autopipe: pragma/decl best 6 (base 6, GC/1.3.2 -), perm best None] N04a41c fn_8028AAC0 | triforce/amjvs_nm3 | 99.94 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 6 (base 6, GC/1.3.2 -), perm best None] N04a41c AmJvs_GetCoinsNoLock | triforce/amjvs_nm3 | 99.94 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 7 (base 7, GC/2.6 -), perm best None] N260454 fn_8023AC14 | game/ItemSelectChoiceUpdate | 99.94 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 6 (base 6, GC/1.3 -), perm best None] Na499df fn_80204218 | game/anon_80203EA0_nm2 | 99.94 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 10 (base 10, GC/2.6 -), perm best None] N155e0e result_screen_update | game/resultscene/resultscene_nm1 | 99.93 | autopipe
@@ -521,7 +521,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe99: autopipe: pragma/decl best 15 (base 25, GC/2.6 opt_propagation off), perm best None] Nbd334d UpdateMarkers__9clCrsDispFv | game/anon_80218F40_nm1_tail | 99.85 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 3 (base None, GC/1.2.5n -), perm best None] Nec156b fn_8029B54C | thp/THPDec | 99.97 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 7 (base 7, GC/2.6 -), perm best None] N9433a9 fn_8023AC14 | game/ItemSelectChoiceUpdate | 99.94 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 6 (base 6, GC/1.3.2 -), perm best None] Ne6bb2b fn_8028AAC0 | triforce/amjvs_nm3 | 99.94 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 6 (base 6, GC/1.3.2 -), perm best None] Ne6bb2b AmJvs_GetCoinsNoLock | triforce/amjvs_nm3 | 99.94 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 6 (base 6, GC/1.3 -), perm best None] N1f8fc2 fn_80204218 | game/anon_80203EA0_nm2 | 99.94 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 6 (base 6, GC/1.3.2 -), perm best None] Na60fa0 Draw__14clCTaskManagerFv | game/anon_8020E3D0_nm1 | 99.94 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 6 (base 6, GC/1.3.2 -), perm best None] N2f77c7 fn_801D7610 | game/fn_801D7610 | 99.94 | autopipe

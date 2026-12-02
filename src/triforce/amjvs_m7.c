@@ -10,7 +10,7 @@ s32 fn_8028B9A4(void) {
     JvsTx_Begin();
     BaseReq_GetStatus();
     for (i = 1; i <= *count; i++) {
-        fn_8028B48C(i);
+        AmJvs_QueueNodeRequests(i);
     }
     sem = &Mgr.sem;
     OSWaitSemaphore(sem);
@@ -30,10 +30,10 @@ s32 fn_8028B9A4(void) {
         BaseReq_GetAnalog();
     }
     OSSignalSemaphore(sem);
-    ret = fn_80293580();
+    ret = AmUart_Update();
     JvsTx_Finish();
     Jvs_GetTxState();
     JvsTx_Send();
-    fn_8028B180(FALSE);
+    AmJvs_UpdateErrorStats(FALSE);
     return ret == 0 ? 0 : ret;
 }

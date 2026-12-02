@@ -24,7 +24,7 @@ static inline s32 ReadSwitch(s32 node, u8 player, u8 byte) {
     return ret;
 }
 
-s32 fn_8028AE64(s32 node, u8 player, u8 byte) {
+s32 AmJvs_GetSwitchByte(s32 node, u8 player, u8 byte) {
     OSSemaphore* sem = &Mgr.sem;
     s32 ret;
     OSWaitSemaphore(sem);

@@ -67,7 +67,7 @@ StrPcb::StrPcb(int target) : buffer(new int)
     errorCode[1] = 0;
     errorCode[2] = 0;
     stickyError5C = 0;
-    fn_802939F0(lbl_80598300, 0x200, StrPcb_Init_bss_80598100, 0x200, this);
+    AmUart_Open0(lbl_80598300, 0x200, StrPcb_Init_bss_80598100, 0x200, this);
     {
         Stopwatch sw;
         sw.Start();
@@ -76,9 +76,9 @@ StrPcb::StrPcb(int target) : buffer(new int)
     }
     for (int i = 0; i < 20; i++) {
         int count;
-        if (fn_80293290(0, &count) == 0 && count > 0) {
+        if (AmUart_GetRxCount(0, &count) == 0 && count > 0) {
             while (count-- > 0) {
-                fn_8029321C(0);
+                AmUart_GetByte(0);
             }
         }
     }

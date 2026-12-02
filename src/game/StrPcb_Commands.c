@@ -17,8 +17,8 @@ extern unsigned int StrPcb_bss_806D1008;
 extern int Clamp_Int(int value, int min, int max);
 extern void fn_802554DC(void);
 extern void fn_802E5380(void);
-extern int fn_80293290(int chan, int *count);
-extern void fn_8029321C(int chan);
+extern int AmUart_GetRxCount(int chan, int *count);
+extern void AmUart_GetByte(int chan);
 
 int StrPcb_RunAndWaitIdle(StrPcbCmd *pcb)
 {
@@ -155,9 +155,9 @@ void StrPcb_DrainInputBuffer(void)
     fn_802554DC();
     fn_802E5380();
     for (i = 0; i < 20; i++) {
-        if (fn_80293290(0, &count) == 0 && count > 0) {
+        if (AmUart_GetRxCount(0, &count) == 0 && count > 0) {
             while (count-- > 0) {
-                fn_8029321C(0);
+                AmUart_GetByte(0);
             }
         }
     }

@@ -4,7 +4,7 @@ u8* Jvs_GetNodeCountPtr(void) {
     return &jvsio_bss_8067E2A0.nodeCount;
 }
 
-u8* fn_80285788(void) {
+u8* Jvs_GetBaseStatusPtr(void) {
     return &jvsio_bss_80683280.unk12A;
 }
 

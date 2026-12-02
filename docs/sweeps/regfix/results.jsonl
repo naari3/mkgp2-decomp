@@ -1,5 +1,5 @@
 {"unit": "game/anon_80203EA0_nm2", "fn": "fn_80204218", "pct": 99.9403, "start": null, "score": 8, "metric": [0, 0, 0, 0], "bad": {"gpr": []}, "decl_order": null, "edits": [], "outcome": "nomatch"}
-{"unit": "triforce/amjvs_nm3", "fn": "fn_8028AAC0", "pct": 99.94253, "start": null, "score": 2, "metric": [1, 0, 0, 0], "bad": {"gpr": []}, "decl_order": null, "edits": [], "outcome": "nomatch"}
+{"unit": "triforce/amjvs_nm3", "fn": "AmJvs_GetCoinsNoLock", "pct": 99.94253, "start": null, "score": 2, "metric": [1, 0, 0, 0], "bad": {"gpr": []}, "decl_order": null, "edits": [], "outcome": "nomatch"}
 {"unit": "game/anon_8020E3D0_nm1", "fn": "Draw__14clCTaskManagerFv", "pct": 99.9403, "start": null, "score": 8, "metric": [0, 0, 0, 0], "bad": {"gpr": []}, "decl_order": null, "edits": [], "outcome": "nomatch"}
 {"unit": "game/anon_80218F40_nm1_tail", "fn": "UpdateMarkers__9clCrsDispFv", "pct": 99.84772, "start": "/mnt/project-files/setup/autopipe99/best/fn_80219538_99.95_GC2.6.cpp", "score": 2, "metric": [0, 0, 0, 0], "bad": {"gpr": [], "fpr": []}, "decl_order": null, "edits": [], "outcome": "nomatch"}
 {"unit": "game/fn_801D7610", "fn": "fn_801D7610", "pct": 99.938774, "start": null, "score": 2, "metric": [0, 0, 0, 0], "bad": {"gpr": []}, "decl_order": null, "edits": [], "outcome": "nomatch"}

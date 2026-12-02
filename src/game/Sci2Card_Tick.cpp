@@ -10,13 +10,13 @@ void MemoryManager_Free(void *ptr);
 void *memset(void *dst, int val, unsigned int n);
 void *memcpy(void *dst, const void *src, unsigned int n);
 void DebugPrintf(const char *fmt, ...);
-int fn_80293860(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
+int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
                 unsigned short txSize, void *port);
-int fn_802937C8(int ch, int arg);
-int fn_80293808(void);
-int fn_80293338(int ch, unsigned char c);
-int fn_80293290(int ch, int *count);
-unsigned char fn_8029321C(int ch);
+int AmUart_SetMaxRead(int ch, int arg);
+int AmUart_Close1(void);
+int AmUart_PutByte(int ch, unsigned char c);
+int AmUart_GetRxCount(int ch, int *count);
+unsigned char AmUart_GetByte(int ch);
 
 extern const double lbl_806D2EC0;
 extern const double lbl_806D2EC8;
@@ -79,7 +79,7 @@ public:
             DebugPrintf(pool + 0xE0);
             return 2;
         }
-        switch (fn_80293338(1, c)) {
+        switch (AmUart_PutByte(1, c)) {
         case 0:
             return 0;
         case 2:
@@ -118,7 +118,7 @@ public:
         if (count == 0) {
             return 3;
         }
-        if (fn_80293290(1, count) == 0) {
+        if (AmUart_GetRxCount(1, count) == 0) {
             return 0;
         }
         return 4;
@@ -126,11 +126,11 @@ public:
 
     inline int RecvByte(unsigned char *c, int &count)
     {
-        if (fn_80293290(1, &count) == 0) {
+        if (AmUart_GetRxCount(1, &count) == 0) {
             if (count <= 0) {
                 return 5;
             }
-            *c = fn_8029321C(1);
+            *c = AmUart_GetByte(1);
             return 0;
         }
         return 1;

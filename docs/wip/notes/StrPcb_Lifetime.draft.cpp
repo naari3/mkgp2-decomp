@@ -20,10 +20,10 @@ extern int StrPcb_bss_806D1004;
 unsigned int OSGetTick(void);
 int Clamp_Int(int value, int min, int max);
 void *memset(void *dst, int c, unsigned long n);
-void fn_802939F0(void *rxBuf, int rxSize, void *txBuf, int txSize, void *ctx);
-void fn_80293998(void);
-int fn_80293290(int chan, int *count);
-u8 fn_8029321C(int chan);
+void AmUart_Open0(void *rxBuf, int rxSize, void *txBuf, int txSize, void *ctx);
+void AmUart_Close0(void);
+int AmUart_GetRxCount(int chan, int *count);
+u8 AmUart_GetByte(int chan);
 void Frame_PostDrawOverlay(void);
 void Frame_UpdatePerFrameState(void);
 }
@@ -70,7 +70,7 @@ public:
 class StrPcb {
 public:
     StrPcb(int position);
-    ~StrPcb() { fn_80293998(); }
+    ~StrPcb() { AmUart_Close0(); }
 
     u8 HasError(void)
     {
@@ -244,7 +244,7 @@ StrPcb::StrPcb(int position) : scratch(operator new(4))
     errorCode[1] = 0;
     errorCode[2] = 0;
     stickyError5C = 0;
-    fn_802939F0(bufs->rx, 0x200, bufs->tx, 0x200, this);
+    AmUart_Open0(bufs->rx, 0x200, bufs->tx, 0x200, this);
     {
         StrPcbStopwatch stopwatch;
 
@@ -252,9 +252,9 @@ StrPcb::StrPcb(int position) : scratch(operator new(4))
         }
     }
     for (i = 0; i < 20; i++) {
-        if (fn_80293290(0, &count) == 0 && count > 0) {
+        if (AmUart_GetRxCount(0, &count) == 0 && count > 0) {
             while (count-- > 0) {
-                fn_8029321C(0);
+                AmUart_GetByte(0);
             }
         }
     }

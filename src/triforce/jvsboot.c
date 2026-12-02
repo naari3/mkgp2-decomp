@@ -2,7 +2,7 @@
 #include <dolphin.h>
 
 void JvsTx_Begin(void);
-void fn_80285638(u8 node);
+void JvsReq_Begin(u8 node);
 BOOL JvsReq_MainBoardId(u8* str);
 BOOL JvsReq_Raw(u8 len, u8* data, u8 rlen);
 BOOL fn_802854B0(void);
@@ -11,7 +11,7 @@ void JvsTx_Send(void);
 
 void fn_802E5380(void) {
     JvsTx_Begin();
-    fn_80285638(1);
+    JvsReq_Begin(1);
     JvsReq_MainBoardId((u8*)"namco ltd.;GC-AM BASE PCB;Ver1.00;JPN,TRIFORCE");
     {
         u8 cmd[6] = { 0x70, 0x18, 0x50, 0x4C, 0x14, 0xFE };

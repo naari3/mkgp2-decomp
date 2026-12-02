@@ -18,7 +18,7 @@ unsigned int PPCMfhid0();
 void PPCMthid0(unsigned int);
 void fn_80287FDC(void *);
 int fn_80255640(int, int, BootError *);
-unsigned int fn_8028B090();
+unsigned int AmJvs_GetBaseStatus();
 void *fn_80287EC4(int);
 void fn_80289D4C(int);
 BootState *AmSys_GetInfo();
@@ -385,7 +385,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     error.enabled = mode;
     if (isService) mode=2;
     if (fn_80255640(serviceArg, mode, &error) == 0) {
-        component=fn_80287EC4((~fn_8028B090()>>5)&1);
+        component=fn_80287EC4((~AmJvs_GetBaseStatus()>>5)&1);
         BootState *state=AmSys_GetInfo();
         fn_80289D4C(255);
         g_bootState=*state;
@@ -460,7 +460,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         SpriteHandle_InitSystem();
         return;
     }
-    if ((~fn_8028B090())&1) {
+    if ((~AmJvs_GetBaseStatus())&1) {
         g_serviceEnable=0;
         g_serviceValue=1;
         vblank_flag=0;

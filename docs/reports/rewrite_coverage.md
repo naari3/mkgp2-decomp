@@ -48,7 +48,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | LakituStart_UpdateCountdown (game/LakituStart_UpdateCountdown) | 99.96 | fpr/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | PCBCheck_ProcessLinks (game/PCBCheckProcess) | 99.96 | saved/reg_only/global | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_8023AC14 (game/ItemSelectChoiceUpdate) | 99.94 | saved/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_8028AAC0 (triforce/amjvs_nm3) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
+| AmJvs_GetCoinsNoLock (triforce/amjvs_nm3) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
 | fn_80204218 (game/anon_80203EA0_nm2) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
 | Draw__14clCTaskManagerFv (game/anon_8020E3D0_nm1) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
 | fn_801D7610 (game/fn_801D7610) | 99.94 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
