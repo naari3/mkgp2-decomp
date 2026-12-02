@@ -16,6 +16,7 @@ struct ItemWorkCommon {
         unsigned char directHit;  /* hits again when the rebound ends */
         unsigned char count;
         unsigned char pattern;
+        unsigned char kind;  /* shell pile piece: kind of the item it broke from */
     } u00;
     /* 0x001 */ unsigned char directHit;  /* kinds that keep 0x00 for something else */
     /* 0x002 */ unsigned char bounces;  /* wall bounces left */
@@ -27,6 +28,7 @@ struct ItemWorkCommon {
         float tether;   /* returning to the owner: progress */
         float t;        /* blend, 0..1 */
         float angle;
+        float spin;     /* shell pile piece: tumble speed */
     } u14;
     /* 0x018 */ union {
         float f;
