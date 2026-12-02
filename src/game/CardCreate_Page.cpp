@@ -5243,11 +5243,19 @@ int next_p17;
 unsigned char pad_14_p17[4];
 int cursor_p17;
 int sub_p17;
-unsigned char pad_20_p17[0x14];
+unsigned char pad_20_p17[0xC];
+int step_p17;  /* 0x2C */
+unsigned char pad_30_p17[0x4];
 int variant_p17;
-unsigned char pad_38_p17[0x238];
-void *text_p17;
-void *data_p17;
+unsigned char pad_38_p17[0x23];
+unsigned char errorShown_p17;  /* 0x5B */
+unsigned char pad_5C_p17[0x214];
+void * text_p17;
+void * data_p17;
+unsigned char pad_278_p17[0x4];
+unsigned char (*handler_p17)(void);  /* 0x27C */
+unsigned char pad_280_p17[0x4];
+int status_p17;  /* 0x284 */
 };
 extern "C"{
 extern char lbl_8030E598_p17[];
@@ -5286,7 +5294,7 @@ int CardRW_TestTopMenu_Page_p17(TestPage_p17 *self_p17, int phase_p17, int arg_p
 }
 static inline unsigned char CardDataTransfer_IsError_p17(TestPage_p17 *self_p17)
 {
-int s_p17 = (*(int *)((char *)(self_p17) + 0x284)) ;
+int s_p17 = self_p17->status_p17 ;
 if (s_p17 == 1) {
 return 0;
 }
@@ -5329,11 +5337,11 @@ static inline int CardDataTransfer_Begin_p17(TestPage_p17 *self_p17, int st_p17)
 {
 void *card_p17;
 self_p17->sub_p17 = 0x64;
-(*(int *)((char *)(self_p17) + 0x2C)) = st_p17;
+self_p17->step_p17 = st_p17;
 self_p17->blink_p17 = 0;
-(*(unsigned char (**)(void))((char *)(self_p17) + 0x27C)) = CardDataTransfer_UI_data_803FDC98[(*(int *)((char *)(self_p17) + 0x2C)) ].fn_p17;
-(*(int *)((char *)(self_p17) + 0x284)) = st_p17;
-(*(unsigned char *)((char *)(self_p17) + 0x5B)) = 0;
+self_p17->handler_p17 = CardDataTransfer_UI_data_803FDC98[self_p17->step_p17 ].fn_p17;
+self_p17->status_p17 = st_p17;
+self_p17->errorShown_p17 = 0;
 card_p17 = Sci2Card_Singleton_Get_p17();
 if (Sci2Card_IsRetryExhausted_p17(card_p17) == 1) {
 st_p17 = 0x65;
@@ -5371,16 +5379,16 @@ char *pool_p17 = lbl_8030E598_p17;
 InputPlayer_p17 *pl_p17;
 if (phase_p17 == 0) {
 self_p17->sub_p17 = 1;
-(*(int *)((char *)(self_p17) + 0x2C)) = 0;
-(*(unsigned char (**)(void))((char *)(self_p17) + 0x27C)) = 0;
-(*(int *)((char *)(self_p17) + 0x284)) = 1;
-(*(unsigned char *)((char *)(self_p17) + 0x5B)) = 0;
+self_p17->step_p17 = 0;
+self_p17->handler_p17 = 0;
+self_p17->status_p17 = 1;
+self_p17->errorShown_p17 = 0;
 PlayerData_ResetForFlow_p17();
 }
 if (phase_p17 == 1) {
 pl_p17 = InputMgr_GetPlayer_p17(GetInputManager_p17(), 0);
-if ((*(int *)((char *)(self_p17) + 0x2C)) == 0) {
-if ((*(int *)((char *)(self_p17) + 0x284)) == 1 && pl_p17->Pressed_p17(0x800)) {
+if (self_p17->step_p17 == 0) {
+if (self_p17->status_p17 == 1 && pl_p17->Pressed_p17(0x800)) {
 self_p17->blink_p17 = 0x1F;
 if (++self_p17->sub_p17 > 1) {
 self_p17->sub_p17 = 0;
@@ -5390,46 +5398,46 @@ if (pl_p17->Pressed_p17(0x1000)) {
 if (self_p17->sub_p17 == 0) {
 int st_p17;
 st_p17 = CardDataTransfer_Begin_p17(self_p17, 1);
-(*(int *)((char *)(self_p17) + 0x284)) = st_p17;
-if ((*(int *)((char *)(self_p17) + 0x284)) != 1) {
-(*(unsigned char *)((char *)(self_p17) + 0x5B)) = 1;
+self_p17->status_p17 = st_p17;
+if (self_p17->status_p17 != 1) {
+self_p17->errorShown_p17 = 1;
 self_p17->blink_p17 = 0x1F;
-(*(int *)((char *)(self_p17) + 0x2C)) = 0;
+self_p17->step_p17 = 0;
 }
 } else {
 self_p17->next_p17 = 5;
 CardRW_TestTopMenu_Page_p17(self_p17, 0, 5);
 }
 }
-} else if ((*(unsigned char (**)(void))((char *)(self_p17) + 0x27C)) != 0) {
-if ((*(unsigned char (**)(void))((char *)(self_p17) + 0x27C)) () == 1) {
-if ((*(unsigned char *)((char *)(self_p17) + 0x5B)) == 0 && CardDataTransfer_UI_data_803FDC98[(*(int *)((char *)(self_p17) + 0x2C)) ].checkError_p17) {
-(*(int *)((char *)(self_p17) + 0x284)) = Sci2Card_GetPrintErrorCode_p17();
+} else if (self_p17->handler_p17 != 0) {
+if (self_p17->handler_p17 () == 1) {
+if (self_p17->errorShown_p17 == 0 && CardDataTransfer_UI_data_803FDC98[self_p17->step_p17 ].checkError_p17) {
+self_p17->status_p17 = Sci2Card_GetPrintErrorCode_p17();
 if (CardRW_ErrorDisplay_p17(self_p17, 0, 1, 1)) {
-(*(int *)((char *)(self_p17) + 0x2C)) = 0x10;
-(*(unsigned char *)((char *)(self_p17) + 0x5B)) = 1;
+self_p17->step_p17 = 0x10;
+self_p17->errorShown_p17 = 1;
 }
 }
-if ((*(int *)((char *)(self_p17) + 0x2C)) == 2 && !Sci2Card_GetByteFlag1224_p17()) {
-(*(int *)((char *)(self_p17) + 0x2C)) = 0;
-(*(unsigned char *)((char *)(self_p17) + 0x5B)) = 0;
+if (self_p17->step_p17 == 2 && !Sci2Card_GetByteFlag1224_p17()) {
+self_p17->step_p17 = 0;
+self_p17->errorShown_p17 = 0;
 }
-if ((*(int *)((char *)(self_p17) + 0x2C)) == 4) {
+if (self_p17->step_p17 == 4) {
 if (g_playerData_p17[0x199] != 0) {
-(*(int *)((char *)(self_p17) + 0x2C)) = 0x10;
-(*(int *)((char *)(self_p17) + 0x284)) = 5;
-(*(unsigned char *)((char *)(self_p17) + 0x5B)) = 1;
+self_p17->step_p17 = 0x10;
+self_p17->status_p17 = 5;
+self_p17->errorShown_p17 = 1;
 } else {
 g_playerData_p17[0x199] = 1;
 }
 }
-if ((*(int *)((char *)(self_p17) + 0x2C)) == 8) {
+if (self_p17->step_p17 == 8) {
 g_playerData_p17[0x199] = 0;
 }
-(*(int *)((char *)(self_p17) + 0x2C)) ++;
-(*(unsigned char (**)(void))((char *)(self_p17) + 0x27C)) = CardDataTransfer_UI_data_803FDC98[(*(int *)((char *)(self_p17) + 0x2C)) ].fn_p17;
+self_p17->step_p17 ++;
+self_p17->handler_p17 = CardDataTransfer_UI_data_803FDC98[self_p17->step_p17 ].fn_p17;
 }
-if ((*(unsigned char *)((char *)(self_p17) + 0x5B)) && CardDataTransfer_IsError_p17(self_p17)) {
+if (self_p17->errorShown_p17 && CardDataTransfer_IsError_p17(self_p17)) {
 self_p17->blink_p17 = 0x1F;
 }
 } else {
@@ -5456,7 +5464,7 @@ if (!CardRW_ErrorDisplay_p17(self_p17, 1, 1, 1) && self_p17->text_p17 != 0) {
 DrawText_p17(self_p17->text_p17, 0x2A, 0x60, 4, 1.0f, pool_p17 + 0x21F0);
 DrawText_p17(self_p17->text_p17, 0x2A, 0x78, 4, 1.0f, pool_p17 + 0x2214);
 DrawText_p17(self_p17->text_p17, 0x2A, 0x90, 4, 1.0f, pool_p17 + 0x2238);
-switch ((*(int *)((char *)(self_p17) + 0x2C)) ) {
+switch (self_p17->step_p17 ) {
 case 1:
 case 2:
 DrawText_p17(self_p17->text_p17, 0x54, 0x108, 7, 1.0f, pool_p17 + 0x225C);
@@ -5495,7 +5503,7 @@ DrawText_p17(self_p17->text_p17, 0x54, 0x120, 7, 1.0f, pool_p17 + 0x2064);
 break;
 case 17:
 case 18:
-if ((*(int *)((char *)(self_p17) + 0x284)) == 1) {
+if (self_p17->status_p17 == 1) {
 DrawText_p17(self_p17->text_p17, 0x54, 0x108, 7, 1.0f, pool_p17 + 0x2278);
 }
 if (self_p17->blink_p17 <= 0x1E) {
@@ -5540,11 +5548,19 @@ int next_p18;
 unsigned char pad_14_p18[4];
 int cursor_p18;
 int sub_p18;
-unsigned char pad_20_p18[0x14];
+unsigned char pad_20_p18[0xC];
+int step_p18;  /* 0x2C */
+unsigned char pad_30_p18[0x4];
 int variant_p18;
-unsigned char pad_38_p18[0x238];
-void *text_p18;
-void *data_p18;
+unsigned char pad_38_p18[0x23];
+unsigned char errorShown_p18;  /* 0x5B */
+unsigned char pad_5C_p18[0x214];
+void * text_p18;
+void * data_p18;
+unsigned char pad_278_p18[0x4];
+unsigned char (*handler_p18)(void);  /* 0x27C */
+unsigned char pad_280_p18[0x4];
+int status_p18;  /* 0x284 */
 };
 extern "C"{
 extern char lbl_8030E598_p18[];
@@ -5602,7 +5618,7 @@ int CardRW_TestTopMenu_Page_p18(TestPage_p18 *self_p18, int phase_p18, int arg_p
 }
 static inline unsigned char CardDataCheck_IsError_p18(TestPage_p18 *self_p18)
 {
-int s_p18 = (*(int *)((char *)(self_p18) + 0x284)) ;
+int s_p18 = self_p18->status_p18 ;
 if (s_p18 == 1) {
 return 0;
 }
@@ -5663,9 +5679,9 @@ char *pool_p18 = lbl_8030E598_p18;
 InputPlayer_p18 *pl_p18;
 if (phase_p18 == 0) {
 self_p18->sub_p18 = 1;
-(*(int *)((char *)(self_p18) + 0x2C)) = 0;
-(*(unsigned char (**)(void))((char *)(self_p18) + 0x27C)) = 0;
-(*(int *)((char *)(self_p18) + 0x284)) = 1;
+self_p18->step_p18 = 0;
+self_p18->handler_p18 = 0;
+self_p18->status_p18 = 1;
 CardCheckData_p18 *backup_p18 = CardCheck_BackupData_p18(self_p18);
 CardCheckData_p18 *page_p18 = CardCheck_PageData_p18(self_p18);
 page_p18->enabled_p18 = backup_p18->enabled_p18;
@@ -5676,8 +5692,8 @@ page_p18->flag_p18 = backup_p18->flag_p18;
 }
 if (phase_p18 == 1) {
 pl_p18 = InputMgr_GetPlayer_p18(GetInputManager_p18(), 0);
-if ((*(int *)((char *)(self_p18) + 0x2C)) == 0) {
-if ((*(int *)((char *)(self_p18) + 0x284)) == 1 && pl_p18->Pressed_p18(0x800)) {
+if (self_p18->step_p18 == 0) {
+if (self_p18->status_p18 == 1 && pl_p18->Pressed_p18(0x800)) {
 self_p18->blink_p18 = 0x1F;
 if (++self_p18->sub_p18 > 1) {
 self_p18->sub_p18 = 0;
@@ -5688,10 +5704,10 @@ if (self_p18->sub_p18 == 0) {
 int st_p18;
 void *card_p18;
 self_p18->sub_p18 = 0x64;
-(*(int *)((char *)(self_p18) + 0x2C)) = 1;
+self_p18->step_p18 = 1;
 self_p18->blink_p18 = 0;
-(*(unsigned char (**)(void))((char *)(self_p18) + 0x27C)) = CardDataCheck_UI_data_803FDC58[(*(int *)((char *)(self_p18) + 0x2C)) ].fn_p18;
-(*(int *)((char *)(self_p18) + 0x284)) = 1;
+self_p18->handler_p18 = CardDataCheck_UI_data_803FDC58[self_p18->step_p18 ].fn_p18;
+self_p18->status_p18 = 1;
 fn_801D7610_p18(g_playerData_p18, 1);
 st_p18 = 1;
 card_p18 = Sci2Card_Singleton_Get_p18();
@@ -5708,27 +5724,27 @@ st_p18 = 0x6A;
 } else if (Sci2Card_IsStatus3Five_p18(card_p18) == 1) {
 st_p18 = 2;
 }
-(*(int *)((char *)(self_p18) + 0x284)) = st_p18;
-if ((*(int *)((char *)(self_p18) + 0x284)) != 1) {
-(*(unsigned char *)((char *)(self_p18) + 0x5B)) = 1;
+self_p18->status_p18 = st_p18;
+if (self_p18->status_p18 != 1) {
+self_p18->errorShown_p18 = 1;
 self_p18->blink_p18 = 0x1F;
-(*(int *)((char *)(self_p18) + 0x2C)) = 0;
+self_p18->step_p18 = 0;
 }
 } else {
 self_p18->next_p18 = 5;
 CardRW_TestTopMenu_Page_p18(self_p18, 0, 4);
 }
 }
-} else if ((*(unsigned char (**)(void))((char *)(self_p18) + 0x27C)) != 0) {
-if ((*(unsigned char (**)(void))((char *)(self_p18) + 0x27C)) () == 1) {
-if (CardDataCheck_UI_data_803FDC58[(*(int *)((char *)(self_p18) + 0x2C)) ].checkError_p18) {
-(*(int *)((char *)(self_p18) + 0x284)) = Sci2Card_GetPrintErrorCode_p18();
+} else if (self_p18->handler_p18 != 0) {
+if (self_p18->handler_p18 () == 1) {
+if (CardDataCheck_UI_data_803FDC58[self_p18->step_p18 ].checkError_p18) {
+self_p18->status_p18 = Sci2Card_GetPrintErrorCode_p18();
 }
-if ((*(int *)((char *)(self_p18) + 0x2C)) == 2 && !Sci2Card_GetByteFlag1224_p18()) {
-(*(int *)((char *)(self_p18) + 0x2C)) = 0;
+if (self_p18->step_p18 == 2 && !Sci2Card_GetByteFlag1224_p18()) {
+self_p18->step_p18 = 0;
 }
-(*(int *)((char *)(self_p18) + 0x2C)) ++;
-(*(unsigned char (**)(void))((char *)(self_p18) + 0x27C)) = CardDataCheck_UI_data_803FDC58[(*(int *)((char *)(self_p18) + 0x2C)) ].fn_p18;
+self_p18->step_p18 ++;
+self_p18->handler_p18 = CardDataCheck_UI_data_803FDC58[self_p18->step_p18 ].fn_p18;
 }
 } else {
 unsigned char done_p18 = 1;
@@ -5759,7 +5775,7 @@ Sci2Card_GetResponseStatus_p18(Sci2Card_Singleton_Get_p18(), &a_p18, &b_p18, &c_
 DrawText_p18(self_p18->text_p18, 0xA8, 0x48, 7, 1.0f, pool_p18 + 0x1C78, a_p18, b_p18, c_p18);
 }
 if (!CardRW_ErrorDisplay_p18(self_p18, 1, 1, 1) && self_p18->text_p18 != 0) {
-switch ((*(int *)((char *)(self_p18) + 0x2C)) ) {
+switch (self_p18->step_p18 ) {
 case 1:
 case 2:
 DrawText_p18(self_p18->text_p18, 0x54, 0xC0, 7, 1.0f, pool_p18 + 0x2290);
@@ -6803,11 +6819,12 @@ int next_p24;
 unsigned char pad_14_p24[4];
 int cursor_p24;
 int sub_p24;
-unsigned char pad_20_p24[0x14];
+int timer_p24;  /* 0x20 */
+unsigned char pad_24_p24[0x10];
 int variant_p24;
 unsigned char pad_38_p24[0x238];
-void *text_p24;
-void *data_p24;
+void * text_p24;
+void * data_p24;
 };
 extern "C"{
 extern char lbl_8030E598_p24[];
@@ -6859,11 +6876,11 @@ InputPlayer_p24 *pl_p24;
 if (phase_p24 == 0) {
 self_p24->cursor_p24 = 7;
 self_p24->sub_p24 = 0;
-(*(int *)((char *)(self_p24) + 0x20)) = -1;
+self_p24->timer_p24 = -1;
 }
 if (phase_p24 == 1) {
 pl_p24 = InputMgr_GetPlayer_p24(GetInputManager_p24(), 0);
-if ((*(int *)((char *)(self_p24) + 0x20)) == -1) {
+if (self_p24->timer_p24 == -1) {
 if (pl_p24->Pressed_p24(0x800)) {
 self_p24->blink_p24 = 0x1F;
 if (++self_p24->cursor_p24 > 7) {
@@ -6886,14 +6903,14 @@ if (++((unsigned char *)(self_p24)->data_p24) [0x2D] > 15) {
 }
 if (self_p24->cursor_p24 == 6) {
 self_p24->blink_p24 = 0x1F;
-(*(int *)((char *)(self_p24) + 0x20)) = 0;
+self_p24->timer_p24 = 0;
 }
 if (self_p24->cursor_p24 == 7) {
 Backup_PublishShadowCopy_Inline_p24();
 self_p24->next_p24 = 0;
 }
 }
-} else if ((*(int *)((char *)(self_p24) + 0x20)) == 0) {
+} else if (self_p24->timer_p24 == 0) {
 if (pl_p24->Pressed_p24(0x800)) {
 if (++self_p24->sub_p24 > 3) {
 self_p24->sub_p24 = 0;
@@ -6912,22 +6929,22 @@ fn_801933D0_p24(1);
 fn_801933D0_p24(0);
 }
 if (self_p24->sub_p24 == 1) {
-(*(int *)((char *)(self_p24) + 0x20)) = 0xB4;
+self_p24->timer_p24 = 0xB4;
 SoundMgr_Play_p24(0);
 } else {
-(*(int *)((char *)(self_p24) + 0x20)) = 0x258;
+self_p24->timer_p24 = 0x258;
 ClSound_PlayBgmStream_p24(streams_p24[self_p24->sub_p24 - 2], 0);
 }
 } else {
-(*(int *)((char *)(self_p24) + 0x20)) = 0x258;
+self_p24->timer_p24 = 0x258;
 }
 }
 } else {
 self_p24->blink_p24 = 0;
-(*(int *)((char *)(self_p24) + 0x20)) --;
-if ((*(int *)((char *)(self_p24) + 0x20)) <= 0 || pl_p24->Pressed_p24(0x1000)) {
+self_p24->timer_p24 --;
+if (self_p24->timer_p24 <= 0 || pl_p24->Pressed_p24(0x1000)) {
 self_p24->blink_p24 = 0x1F;
-(*(int *)((char *)(self_p24) + 0x20)) = -1;
+self_p24->timer_p24 = -1;
 if (self_p24->sub_p24 != 0) {
 if (self_p24->sub_p24 == 1) {
 fn_80192348_p24(0);
@@ -6955,20 +6972,20 @@ DrawText_p24(self_p24->text_p24, 0x1DC, 0x78, 2, 1.0f, lbl_806D2DCC_p24, ((unsig
 DrawText_p24(self_p24->text_p24, 0x1DC, 0x78, 4, 1.0f, lbl_806D2DCC_p24, ((unsigned char *)(self_p24)->data_p24) [0x2D]);
 }
 DrawText_p24(self_p24->text_p24, 0x2A, 0x108, 7, 1.0f, lbl_806D2DD0_p24);
-if (self_p24->cursor_p24 != 6 || (*(int *)((char *)(self_p24) + 0x20)) != -1) {
+if (self_p24->cursor_p24 != 6 || self_p24->timer_p24 != -1) {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x108, 7, 1.0f, lbl_806D2DD8_p24);
 } else if (self_p24->blink_p24 <= 0x1E) {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x108, 7, 1.0f, lbl_806D2DD8_p24);
 }
 DrawText_p24(self_p24->text_p24, 0x2A, 0x138, 7, 1.0f, lbl_806D2DE0_p24);
-if ((*(int *)((char *)(self_p24) + 0x20)) != 0) {
+if (self_p24->timer_p24 != 0) {
 DrawText_p24(self_p24->text_p24, 0x1DC, 0x108, 7, 1.0f, lbl_806D2DCC_p24, self_p24->sub_p24);
 if (self_p24->sub_p24 == 0) {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x138, 7, 1.0f, pool_p24 + 0x248C);
 } else if (self_p24->sub_p24 == 1) {
-if ((*(int *)((char *)(self_p24) + 0x20)) > 0x78) {
+if (self_p24->timer_p24 > 0x78) {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x138, 7, 1.0f, lbl_806D2DE8_p24);
-} else if ((*(int *)((char *)(self_p24) + 0x20)) > 0x3C) {
+} else if (self_p24->timer_p24 > 0x3C) {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x138, 7, 1.0f, lbl_806D2DF0_p24);
 } else {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x138, 7, 1.0f, pool_p24 + 0x2498);
@@ -6983,9 +7000,9 @@ DrawText_p24(self_p24->text_p24, 0x1DC, 0x108, 7, 1.0f, lbl_806D2DCC_p24, self_p
 if (self_p24->sub_p24 == 0) {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x138, 7, 1.0f, pool_p24 + 0x248C);
 } else if (self_p24->sub_p24 == 1) {
-if ((*(int *)((char *)(self_p24) + 0x20)) > 0x2D) {
+if (self_p24->timer_p24 > 0x2D) {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x138, 7, 1.0f, lbl_806D2DF0_p24);
-} else if ((*(int *)((char *)(self_p24) + 0x20)) > 0x19) {
+} else if (self_p24->timer_p24 > 0x19) {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x138, 7, 1.0f, lbl_806D2DE8_p24);
 } else {
 DrawText_p24(self_p24->text_p24, 0xB6, 0x138, 7, 1.0f, pool_p24 + 0x2498);
@@ -7036,8 +7053,9 @@ int sub_p25;
 unsigned char pad_20_p25[0x14];
 int variant_p25;
 unsigned char pad_38_p25[0x238];
-void *text_p25;
-void *data_p25;
+void * text_p25;
+void * data_p25;
+class LampTester_p25 *lampTester_p25;  /* 0x278 */
 };
 extern "C"{
 extern char lbl_8030E598_p25[];
@@ -7079,7 +7097,7 @@ InputPlayer_p25 *pl_p25;
 if (phase_p25 == 0) {
 self_p25->cursor_p25 = 4;
 self_p25->sub_p25 = -1;
-(*(LampTester_p25 **)((char *)(self_p25) + 0x278)) = new LampTester_p25(0);
+self_p25->lampTester_p25 = new LampTester_p25(0);
 fn_80121210_p25();
 }
 if (phase_p25 == 1) {
@@ -7092,28 +7110,28 @@ self_p25->cursor_p25 = 0;
 }
 if (pl_p25->Pressed_p25(0x1000)) {
 if (self_p25->cursor_p25 == 4) {
-delete (*(LampTester_p25 **)((char *)(self_p25) + 0x278)) ;
-(*(LampTester_p25 **)((char *)(self_p25) + 0x278)) = 0;
+delete self_p25->lampTester_p25 ;
+self_p25->lampTester_p25 = 0;
 self_p25->next_p25 = 0;
 }
 if (self_p25->sub_p25 == -1) {
 self_p25->sub_p25 = self_p25->cursor_p25;
-if ((*(LampTester_p25 **)((char *)(self_p25) + 0x278)) != 0) {
-(*(LampTester_p25 **)((char *)(self_p25) + 0x278)) ->Select_p25(self_p25->sub_p25);
+if (self_p25->lampTester_p25 != 0) {
+self_p25->lampTester_p25 ->Select_p25(self_p25->sub_p25);
 }
 } else {
 self_p25->sub_p25 = -1;
 }
 }
-if ((*(LampTester_p25 **)((char *)(self_p25) + 0x278)) != 0) {
-(*(LampTester_p25 **)((char *)(self_p25) + 0x278)) ->Update_p25();
+if (self_p25->lampTester_p25 != 0) {
+self_p25->lampTester_p25 ->Update_p25();
 }
 }
 if (phase_p25 == 2) {
 if (self_p25->sub_p25 == -1) {
 TestPage_DrawItems_p25(self_p25, (*(MenuItem_p25 (*)[])&LampTest_Page_data_803FC7B0), self_p25->cursor_p25 + 1);
-} else if ((*(LampTester_p25 **)((char *)(self_p25) + 0x278)) != 0) {
-(*(LampTester_p25 **)((char *)(self_p25) + 0x278)) ->Draw_p25();
+} else if (self_p25->lampTester_p25 != 0) {
+self_p25->lampTester_p25 ->Draw_p25();
 }
 SpriteHandlePool_GC_p25();
 }
@@ -7152,11 +7170,12 @@ int next_p26;
 unsigned char pad_14_p26[4];
 int cursor_p26;
 int sub_p26;
-unsigned char pad_20_p26[0x14];
+int timer_p26;  /* 0x20 */
+unsigned char pad_24_p26[0x10];
 int variant_p26;
 unsigned char pad_38_p26[0x238];
-void *text_p26;
-void *data_p26;
+void * text_p26;
+void * data_p26;
 };
 extern "C"{
 extern char lbl_8030E598_p26[];
@@ -7263,7 +7282,7 @@ InputPlayer_p26 *pl_p26;
 if (phase_p26 == 0) {
 self_p26->cursor_p26 = 2;
 self_p26->sub_p26 = 0;
-(*(int *)((char *)(self_p26) + 0x20)) = -1;
+self_p26->timer_p26 = -1;
 DestroyImage_p26();
 }
 if (phase_p26 == 1) {
@@ -7298,7 +7317,7 @@ self_p26->sub_p26 = 1;
 self_p26->sub_p26 = 0;
 }
 }
-if ((*(int *)((char *)(self_p26) + 0x20)) == -1) {
+if (self_p26->timer_p26 == -1) {
 if (pl_p26->Pressed_p26(0x800)) {
 self_p26->blink_p26 = 0x1F;
 if (++self_p26->cursor_p26 > 2) {
@@ -7307,7 +7326,7 @@ self_p26->cursor_p26 = 0;
 }
 if (pl_p26->Pressed_p26(0x1000)) {
 if (self_p26->cursor_p26 == 0 || self_p26->cursor_p26 == 1) {
-(*(int *)((char *)(self_p26) + 0x20)) = 0;
+self_p26->timer_p26 = 0;
 }
 if (self_p26->cursor_p26 == 2) {
 DestroyImage_p26();
@@ -7319,13 +7338,13 @@ MonitorTest_Page_p26(self_p26, 0, 3);
 } else {
 if (pl_p26->Pressed_p26(0x1000)) {
 self_p26->blink_p26 = 0x1F;
-if (++(*(int *)((char *)(self_p26) + 0x20)) >= 2) {
-(*(int *)((char *)(self_p26) + 0x20)) = -1;
+if (++self_p26->timer_p26 >= 2) {
+self_p26->timer_p26 = -1;
 }
 }
 if (pl_p26->Pressed_p26(0x800)) {
 if (self_p26->cursor_p26 == 0) {
-if ((*(int *)((char *)(self_p26) + 0x20)) == 0) {
+if (self_p26->timer_p26 == 0) {
 if (--(*(int *)((char *)(self_p26)->data_p26 + 0x48)) < -12) {
 (*(int *)((char *)(self_p26)->data_p26 + 0x48)) = -12;
 }
@@ -7335,7 +7354,7 @@ if (++(*(int *)((char *)(self_p26)->data_p26 + 0x48)) > 12) {
 }
 }
 } else {
-if ((*(int *)((char *)(self_p26) + 0x20)) == 0) {
+if (self_p26->timer_p26 == 0) {
 if (--(*(int *)((char *)(self_p26)->data_p26 + 0x4C)) < -16) {
 (*(int *)((char *)(self_p26)->data_p26 + 0x4C)) = -16;
 }
@@ -7369,7 +7388,7 @@ colX_p26 = 4;
 if ((*(int *)((char *)(self_p26)->data_p26 + 0x4C)) != -16) {
 colY_p26 = 4;
 }
-if ((*(int *)((char *)(self_p26) + 0x20)) == -1) {
+if (self_p26->timer_p26 == -1) {
 if (self_p26->cursor_p26 != 0) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x24E0);
 } else if (self_p26->blink_p26 <= 0x1E) {
@@ -7394,12 +7413,12 @@ DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x2570);
 if (self_p26->cursor_p26 != 0) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x2598);
 } else {
-if ((*(int *)((char *)(self_p26) + 0x20)) != 0) {
+if (self_p26->timer_p26 != 0) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x25B4);
 } else if (self_p26->blink_p26 <= 0x1E) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x25B4);
 }
-if ((*(int *)((char *)(self_p26) + 0x20)) != 1) {
+if (self_p26->timer_p26 != 1) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x25C8);
 } else if (self_p26->blink_p26 <= 0x1E) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x25C8);
@@ -7410,12 +7429,12 @@ DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x25E4);
 if (self_p26->cursor_p26 != 1) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x260C);
 } else {
-if ((*(int *)((char *)(self_p26) + 0x20)) != 0) {
+if (self_p26->timer_p26 != 0) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x2628);
 } else if (self_p26->blink_p26 <= 0x1E) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x2628);
 }
-if ((*(int *)((char *)(self_p26) + 0x20)) != 1) {
+if (self_p26->timer_p26 != 1) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x2640);
 } else if (self_p26->blink_p26 <= 0x1E) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x2640);
