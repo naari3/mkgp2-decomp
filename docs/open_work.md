@@ -1706,6 +1706,20 @@ piece of the port's C++ ABI bridge) and from typed members.
     in the derived struct, two member objects with their own copy
     constructors, a float[2], passing x and y apart. None matches; the
     icon's Y load without the volatile cast is 46 bytes off. Left as is.
+  - NamCam_TickCountdown (NamCamFlow.cpp, timer reload): same picture as
+    ItemAliasSprite::Draw. Target has self r31; every natural spelling of
+    the decrement and the voice call (pre/post decrement, `x = x - 1`,
+    through a pointer, a reference, a local, inline helpers for either
+    half) gives self r26 and shifts the five other saved registers.
+    `UiSE_TimeVoice(--self->timer)` keeps the registers but forwards the
+    stored value (no reload). clEzNamCam2's first label (Y loaded before
+    X): direct, pointer, x/y locals in both orders and a two-pass loop
+    do not give it. Both marks stay.
+  - bitpack_init: the byte offset is a real third variable in the target
+    (r8, zeroed at the top next to bits and i, before the field stores).
+    `schema[i]` loops in six spellings let MWCC create the offset in the
+    loop preheader instead (18 to 24 bytes off), also with a second index
+    that counts in step. The marked form may be close to the original.
 
 ### Who is on what (2026-12-01 15:12Z)
 
