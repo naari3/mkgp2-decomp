@@ -30,7 +30,12 @@ fn relocations). A plain list declares the extab order; extabindex is then
 sorted by function address. That is a rule, not a guess: in all 70 declared
 target units extabindex is in address order (the runtime binary-searches
 it), while extab keeps the original emission order (2026-12-02; until then
-every unit declared both lists). The object form {"extab": [...],
+every unit declared both lists). Emission order differs from .text order
+because the original objects were built with -sym on: functions from another
+file (headers) go to that file's own .text section after the main one. A TU
+built with "-sym on" in its extra_cflags and the right source shape needs no
+declaration (clFloatCntSchedule; docs/thread_tips.md). The object form
+{"extab": [...],
 "extabindex": [...]} still declares the two separately. Objects without
 a declaration are never touched, regardless of section layout.
 

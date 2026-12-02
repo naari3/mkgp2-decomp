@@ -9,11 +9,20 @@
  * follow them in the target need a user in this TU that the linker later
  * dead-stripped (nothing outside references it, so it is not in the DOL).
  * ScheduleOwner below is the smallest such user; it is a reconstruction, not
- * recovered code. It must stay first: deferred generation runs last-first,
- * and its weak helpers have to come after the destructors.
+ * recovered code. Deferred generation runs last-first, so its weak helpers
+ * come after the destructors defined below it.
+ *
+ * Built with -sym on like the original: the weak VHolder destructors come
+ * from a header, so they go to that header's own .text section and land after
+ * every function of this file, while extab keeps generation order. That puts
+ * ~clCntSchedulerInterface (defined first, generated last) at the end of
+ * extab but before the VHolder destructors in .text, as in the target.
  */
 
 #include "game/types/clFloatCntScheduler.h"
+
+clCntSchedulerInterface::~clCntSchedulerInterface() {
+}
 
 struct ScheduleOwner {
     VHolder<clFloatCntSchedule> key;
@@ -24,9 +33,6 @@ struct ScheduleOwner {
 ScheduleOwner::ScheduleOwner(int dur, float from, float to, bool loop) {
     key.Reset(new clFloatCntSchedule(dur, from, to));
     seq.Reset(new clFloatCntScheduler(key.p, loop));
-}
-
-clCntSchedulerInterface::~clCntSchedulerInterface() {
 }
 
 clCntScheduleInterface::~clCntScheduleInterface() {
