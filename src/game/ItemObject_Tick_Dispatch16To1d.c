@@ -144,7 +144,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         self->sprite.flags = 4;
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.alpha = 0.0f;
-        w->fade = 0.0f;
+        w->u14.fade = 0.0f;
         w->phase = 0.0f;
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
         switch (self->kind) {
@@ -229,11 +229,11 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         }
     }
     SpriteSlot_TickAnim(&self->sprite);
-    w->fade += 0.1f;
-    if (1.0f < w->fade) {
-        w->fade = 1.0f;
+    w->u14.fade += 0.1f;
+    if (1.0f < w->u14.fade) {
+        w->u14.fade = 1.0f;
     }
-    self->sprite.alpha = w->fade;
+    self->sprite.alpha = w->u14.fade;
     if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;
     } else {
