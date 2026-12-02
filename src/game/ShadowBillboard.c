@@ -40,7 +40,7 @@ typedef struct ShadowBillboard {
     float fade60;
     float fade64;
     int fadeMode; /* 0x68 */
-    int field6C;
+    int holdMode;
     Vec3f vec70;
     Vec3f camPos;
     Vec3f axis;
@@ -200,7 +200,7 @@ void ShadowBillboard_SetField0x6CAndComputeAxis(ShadowBillboard *sb, int value) 
     float len;
     float inv;
 
-    sb->field6C = value;
+    sb->holdMode = value;
     CObj_LoadProjMatrix(GetCourseScene3D(), &cam);
     Vec3f_Set(&sb->camPos, cam.x, cam.y, cam.z);
     Vec3f_Set(&sb->axis, sb->src->mtx[8], 0.0f, sb->src->mtx[10]);
@@ -654,7 +654,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
         lo = 0.8333333f * sCamTable[sb->mode][sb->level][2];
         hi = 0.8333333f * sCamTable[sb->mode][sb->level][3] + lo;
         src = sb->src;
-        if (sb->field6C == 0) {
+        if (sb->holdMode == 0) {
             Vec3f sh = SBShake_GetOffset(&sb->shake);
             Mtx44_SetTrans(sb->camMtx, sh.x + src->mtx[12], sh.y + src->mtx[13], sh.z + src->mtx[14]);
             if (sb->fadeMode == 0) {
@@ -682,7 +682,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
         } else {
             Vec3f sh = SBShake_GetOffset(&sb->shake);
             Vec3f pos;
-            int mode = sb->field6C;
+            int mode = sb->holdMode;
             if (mode == 1) {
                 pos.x = src->mtx[12];
                 pos.y = y + src->mtx[13];
@@ -879,14 +879,14 @@ struct clPlayCamera {
     float fade60;
     float fade64;
     int fadeMode;
-    int field6C;
+    int holdMode;
     PCVec3 vec70;
     PCVec3 camPos;
     PCVec3 axis;
     float field94;
-    float field98;
     float targetSaturation;
-    float fieldA0;
+    float saturation;
+    float introA0;
     float heightA4;
     float fieldA8;
     PCSpin spin;
@@ -923,10 +923,10 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
     : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
       src(src_), flag18(flag18_), flag19(1),
       view((float *)MemoryManager_AllocTagged(0x40, lbl_802EE4FC, 0x8E)),
-      fade60(0.0f), fade64(0.0f), fadeMode(0), field6C(0),
-      field98(0.0f), targetSaturation(0.0f), fieldA0(0.0f), heightA4(0.0f), fieldA8(0.0f) {
+      fade60(0.0f), fade64(0.0f), fadeMode(0), holdMode(0),
+      targetSaturation(0.0f), saturation(0.0f), introA0(0.0f), heightA4(0.0f), fieldA8(0.0f) {
     if (isPlayer == 1) {
-        fieldA0 = 1.0f;
+        introA0 = 1.0f;
     }
     Mtx44_Identity(view.m);
     RotateByYaw(180.0f + yaw);
@@ -966,7 +966,7 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
             }
         }
         if (courseCam == -1) {
-            fieldA0 = 0.0f;
+            introA0 = 0.0f;
         }
     }
 }

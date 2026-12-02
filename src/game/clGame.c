@@ -6759,15 +6759,15 @@ typedef struct RankSlot {
     unsigned char pad01;
     unsigned short time[6];
     unsigned char pad0e[2];
-    int field10;
-    int field14;
+    int driverId;
+    int charId;
     unsigned char field18;
     unsigned char field19;
     unsigned char pad1a[2];
     int field1c;
     float field20;
     float field24;
-    unsigned char field28;
+    unsigned char finished;
     unsigned char pad29[3];
 } RankSlot;
 
@@ -6789,14 +6789,14 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
     p = &SetCourseParams_bss_805D2948[slot];
     SetCourseParams_bss_806D12D8 = slot + 1;
     p->kart = kart;
-    p->field10 = a1;
-    p->field14 = a2;
+    p->driverId = a1;
+    p->charId = a2;
     p->field18 = b18;
     p->field19 = b19;
     p->field1c = a1c;
     p->field20 = f20;
     p->field24 = f24;
-    p->field28 = b28;
+    p->finished = b28;
     if (time == 0) {
         p->time[0] = 0;
     } else {

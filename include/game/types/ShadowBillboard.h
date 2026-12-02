@@ -24,7 +24,7 @@ struct ShadowBillboard {
     /* 0x060 */ float fade60;
     /* 0x064 */ float fade64;
     /* 0x068 */ int fadeMode;
-    /* 0x06C */ int field6C;
+    /* 0x06C */ int holdMode;
     /* 0x070 */ Vec3f vec70;
     /* 0x07C */ Vec3f camPos;
     /* 0x088 */ Vec3f axis;

@@ -77,7 +77,7 @@ public:
     float speed,smoothYaw,targetYaw,smoothPitch,targetPitch,yaw,roll,matrixYaw;
     unsigned char enabled;
     char reserved89[3];
-    float angularVelocity,field90,field94,field98;
+    float angularVelocity,speedScale,acceleration,field98;
     unsigned char field9C,avoiding;
     char reserved9E[2];
     int cooldown;
@@ -102,7 +102,7 @@ public:
     unsigned char airborne;
     char reserved16D[3];
     PhysicsPlainVec field170,velocity;
-    unsigned char field188;
+    unsigned char warped;
     char reserved189[3];
     int field18C,field190;
     float field194;
@@ -158,8 +158,8 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     fieldC8=0;
     scale=1.0f;
     field98=0.0f;
-    field90=0.0f;
-    field94=0.0f;
+    speedScale=0.0f;
+    acceleration=0.0f;
     avoiding=0;
     field9C=0;
     fieldA5=0;
@@ -221,7 +221,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     velocity.z=0.0f;
     velocity.y=0.0f;
     velocity.x=0.0f;
-    field188=0;
+    warped=0;
 
 }
 
@@ -1831,8 +1831,8 @@ void PhysicsState_SetSpeedImmediate(clEnemyRunInterface *self, float a, float b)
     self->smoothPitch = b;
     self->targetPitch = b;
 }
-void PhysicsState_SetField90(clEnemyRunInterface *self, float v) { self->field90 = v; }
-void PhysicsState_SetField94(clEnemyRunInterface *self, float v) { self->field94 = v; }
+void PhysicsState_SetField90(clEnemyRunInterface *self, float v) { self->speedScale = v; }
+void PhysicsState_SetField94(clEnemyRunInterface *self, float v) { self->acceleration = v; }
 void PhysicsState_SetGrounded(clEnemyRunInterface *self, unsigned char v) { self->grounded = v; }
 void PhysicsState_SetPosition(clEnemyRunInterface *self, float *pos) {
     PhysicsCollisionVec *p = &self->position;
@@ -1862,7 +1862,7 @@ void fn_801EC7B4(clEnemyRunInterface *self, const float *v) {
     p->y = p->y + v[1];
     p->z = p->z + v[2];
 }
-void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->field188 = v; }
+void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
 int fn_801EC784(clEnemyRunInterface *self) {
     int result = 0;
     if (self->fieldA5 != 0 || self->fieldC0 > 0) {
