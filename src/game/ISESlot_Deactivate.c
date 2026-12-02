@@ -17,19 +17,20 @@
  * Frame flag (0x08080000 / 0x00000000).
  */
 
+#include "game/types/ISESlot.h"
+
 extern void ItemObject_SetByte18c(void *item, int val); /* ItemObject_SetByte18c */
 
 #pragma exceptions on
-int ISESlot_Deactivate(void *slot) {
-    if (*((unsigned char *)slot + 4) == 0) {
+int ISESlot_Deactivate(ISESlot *slot) {
+    if (slot->active == 0) {
         return 0;
     }
-    if (*(int *)((char *)slot + 0x14) != 0x51 &&
-        *(void **)((char *)slot + 0x18) != 0) {
-        ItemObject_SetByte18c(*(void **)((char *)slot + 0x18), 2);
+    if (slot->typeId != 0x51 && slot->item != 0) {
+        ItemObject_SetByte18c(slot->item, 2);
     }
-    *(void **)((char *)slot + 0x18) = 0;
-    *((unsigned char *)slot + 4) = 0;
+    slot->item = 0;
+    slot->active = 0;
     return 1;
 }
 #pragma exceptions reset
