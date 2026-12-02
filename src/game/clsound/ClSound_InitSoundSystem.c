@@ -32,7 +32,7 @@ extern void fn_801951B4(unsigned char);
 
 static inline void LoadSoundFile(const char *strings, unsigned int offset, void **output) {
     DVDFileInfo file;
-    unsigned int size;
+    unsigned long size; /* u32 */
     int result;
     void *data = 0;
     unsigned int end;
@@ -82,8 +82,6 @@ static inline void ResetStreams(ActiveStream *streams) {
     int i;
     for (i = 0; i < 4; i++) streams[i].id = -1;
 }
-#pragma push
-#pragma opt_common_subs off
 void ClSound_InitSoundSystem(void) {
     const char *strings = ClSound_rodata_80379100;
     void *samples;
@@ -142,4 +140,3 @@ fail:
         ClSound_Initialized = 0;
     }
 }
-#pragma pop
