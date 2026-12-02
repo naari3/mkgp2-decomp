@@ -94,10 +94,10 @@ extern PlayerData g_playerData;
 extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 extern const char lbl_806DA68C[3];
 void fn_8023E808(MenuWidget *, int);
-void fn_80209FA4(); void fn_801F9888();
+void JobRunner_Destroy(); void fn_801F9888();
 void fn_801F6494(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
-void *fn_801F98CC(); void fn_80209FE8();
+void *fn_801F98CC(); void JobRunner_GetInstance();
 void CreditHud_Draw(MenuDisplay *); void CreditHud_Update(MenuDisplay *);
 void CreditHud_dtor(MenuDisplay *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int, int, int, int);
@@ -277,7 +277,7 @@ clEzTopForText::~clEzTopForText() {
     fn_8023E808(widgets[2], 1);
     fn_8023E808(widgets[1], 1);
     fn_8023E808(widgets[0], 1);
-    fn_80209FA4();
+    JobRunner_Destroy();
     fn_801F9888();
     g_ccClass = cc;
     InputCmd_SetGlobalConfig(jumpMode);
@@ -285,7 +285,7 @@ clEzTopForText::~clEzTopForText() {
 
 clEzTopForText::clEzTopForText() {
     state2 = 0;
-    fn_801F98CC(); fn_80209FE8(); state = 0;
+    fn_801F98CC(); JobRunner_GetInstance(); state = 0;
     widgets[0] = new MenuWidget(0); widgets[1] = new MenuWidget(0); widgets[2] = new MenuWidget(0);
     widgets[0]->SetPosition(lbl_806DA690, lbl_806DA694);
     widgets[1]->SetPosition(lbl_806DA698, lbl_806DA694);

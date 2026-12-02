@@ -3,7 +3,7 @@
 
 /* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
 extern "C" {
-void fn_80147574(void *, int);
+void clCSPartsYNWindow_SetTimer(void *, int);
 int CreditMgr_GetCreditCount(int);
 int CreditMgr_GetCoinsPerCredit(int);
 void CreditMgr_SetActiveSlot(int);

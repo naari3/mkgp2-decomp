@@ -570,7 +570,7 @@ extern "C" int fn_80147468(Obj *obj) {
     return obj->f_20;
 }
 
-extern "C" int fn_80147470(LapCtrl *self, int idx) {
+extern "C" int clCSPartsYNWindow_SetCursor(LapCtrl *self, int idx) {
     if (idx < 0 || idx >= 2) {
         return 0;
     }
@@ -597,7 +597,7 @@ extern "C" void fn_801474FC(LapCtrl *self, int idx) {
     }
 }
 
-extern "C" int fn_80147530(char *self) {
+extern "C" int clCSPartsYNWindow_TickTimer(char *self) {
     if (*(int *)(self + 0x74) > 0) {
         *(int *)(self + 0x74) = *(int *)(self + 0x74) - 1;
         UiSE_CountdownTick(*(int *)(self + 0x74));
@@ -606,7 +606,7 @@ extern "C" int fn_80147530(char *self) {
     return 0;
 }
 
-extern "C" void fn_80147574(char *self, int v) {
+extern "C" void clCSPartsYNWindow_SetTimer(char *self, int v) {
     if (v < 0) {
         return;
     }

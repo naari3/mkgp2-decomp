@@ -5,7 +5,7 @@ extern "C" {
 void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void fn_801A0B70(int); void CardSession_Step();
 extern HudModeInput *g_pInputState;
 extern void *lbl_806D1A88;
-void fn_801F9888(); void fn_80209FA4(); void PreviewModel_FreeLists();
+void fn_801F9888(); void JobRunner_Destroy(); void PreviewModel_FreeLists();
 void clMnSetting_Destroy(); void clMnLabelManager_Free(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
 void ItemDisplay_Destroy(); void fn_80232550(void *,int);
 void FlashFx_Destroy(); void PreviewLight_Release(); void fn_801F8E54(); void fn_8018B248();
@@ -14,7 +14,7 @@ void __dt__11clJobRunnerFv(void *,int);
 }
 extern "C" clResult *clResult_Create() { return new clResult; }
 clResult::~clResult() {
-    fn_801F9888(); fn_80209FA4(); PreviewModel_FreeLists(); clMnSetting_Destroy();
+    fn_801F9888(); JobRunner_Destroy(); PreviewModel_FreeLists(); clMnSetting_Destroy();
         clMnLabelManager_Free(); clMnPopupManager_Free(); clMnYesNoManager_Free(); ItemDisplay_Destroy();
         if(lbl_806D1A88) { fn_80232550(lbl_806D1A88,1); lbl_806D1A88=0; }
         FlashFx_Destroy(); RoundResult_Destroy(); PreviewLight_Release(); fn_801F8E54();

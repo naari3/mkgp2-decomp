@@ -144,11 +144,11 @@ void DigitPanel::Update() {
     for(int i=1;i<10;i++) {
         float size=scale;
         if(style==2) {
-            if(map.digits[i]>=0) resource=fn_8020A9EC(map.digits[i],number)+0xBE5;
+            if(map.digits[i]>=0) resource=Time_GetDigit(map.digits[i],number)+0xBE5;
             else resource=0xBEF;
             if(i>=5) size*=0.7f;
         } else {
-            if(map.digits[i]>=0) resource=fn_8020A9EC(map.digits[i],number)+0xB53;
+            if(map.digits[i]>=0) resource=Time_GetDigit(map.digits[i],number)+0xB53;
             else resource=0xB5D;
         }
         float value=tweens[i].Value();

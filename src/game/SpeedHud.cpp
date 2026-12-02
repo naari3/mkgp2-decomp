@@ -40,7 +40,7 @@ void Tween_Set(FlowFader *fader, int frames, float from, float to);
 void TweenI_Set(FlowFader *fader, int a, int b, int c);
 float Tween_GetValue(FlowFader *fader);
 int TweenI_GetValue(FlowFader *fader);
-int fn_8020A900(int value, int digit);
+int Fraction_GetDigit(int value, int digit);
 void PreloadResource(int id);
 }
 
@@ -275,7 +275,7 @@ void clTimDisp::Update() {
         }
         if (showDigits) {
             for (int i = 0; i < 3; i++) {
-                int d = fn_8020A900((int)v, i);
+                int d = Fraction_GetDigit((int)v, i);
                 x = SpeedHud_rodata_803F10C0[side][i].x - off;
                 SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
                 SpriteHandle_SetPos(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i].y);
@@ -284,7 +284,7 @@ void clTimDisp::Update() {
             SpriteHandle_SetActiveFlag(sprites[1], 1);
             SpriteHandle_SetActiveFlag(sprites[2], 1);
         } else if (low) {
-            int d = fn_8020A900((int)v, 0);
+            int d = Fraction_GetDigit((int)v, 0);
             if (d != lastDigit) {
                 mark->Start(d);
             }
@@ -295,7 +295,7 @@ void clTimDisp::Update() {
             SpriteHandle_SetActiveFlag(sprites[2], 0);
         } else {
             for (i = 0; i < 2; i++) {
-                int d = fn_8020A900((int)v, i);
+                int d = Fraction_GetDigit((int)v, i);
                 x = SpeedHud_rodata_803F10C0[side][i + 3].x - off;
                 SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
                 SpriteHandle_SetPos(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i + 3].y);

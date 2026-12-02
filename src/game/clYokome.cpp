@@ -23,7 +23,7 @@ void *GetInputManager(void);
 
 #include "game/types/JobRunner.h"
 
-extern "C" JobRunner *lbl_806D1A00;
+extern "C" JobRunner *g_jobRunner;
 extern "C" JobRunner lbl_806D1A20;
 
 /* ---- clJobRunner debug mode ---- */
@@ -139,7 +139,7 @@ const unsigned int lbl_803C2E04[7] = {
 }
 #pragma force_active reset
 
-extern "C" unsigned int fn_8020A9EC(int pos, float time) {
+extern "C" unsigned int Time_GetDigit(int pos, float time) {
     unsigned int r = 0;
     unsigned int v;
     int i;
@@ -165,7 +165,7 @@ extern "C" unsigned int fn_8020A9EC(int pos, float time) {
     return r;
 }
 
-extern "C" unsigned int fn_8020A900(unsigned int value, int pos) {
+extern "C" unsigned int Fraction_GetDigit(unsigned int value, int pos) {
     unsigned int digit = 0;
     if ((pos & ~3) == 0) {
         unsigned int p = 10;
@@ -332,18 +332,18 @@ void clYokome::Draw() {
     DeadCounter_Set_ced48(7);
 }
 
-extern "C" JobRunner *fn_80209FE8(void) {
-    if (lbl_806D1A00 == 0) {
-        lbl_806D1A00 = &lbl_806D1A20;
+extern "C" JobRunner *JobRunner_GetInstance(void) {
+    if (g_jobRunner == 0) {
+        g_jobRunner = &lbl_806D1A20;
     }
-    return lbl_806D1A00;
+    return g_jobRunner;
 }
 
-extern "C" void fn_80209FA4(void) {
-    if (lbl_806D1A00 != 0) {
-        if (lbl_806D1A00 != 0) {
+extern "C" void JobRunner_Destroy(void) {
+    if (g_jobRunner != 0) {
+        if (g_jobRunner != 0) {
             memset(&lbl_806D1A20, 0, sizeof(JobRunner));
         }
-        lbl_806D1A00 = 0;
+        g_jobRunner = 0;
     }
 }

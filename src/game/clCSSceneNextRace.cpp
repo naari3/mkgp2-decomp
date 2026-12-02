@@ -63,8 +63,8 @@ extern InputState *g_pInputState;
 extern void *lbl_806D10A0;
 extern unsigned char lbl_806D17F0;
 unsigned char CreditMgr_TryConfirmPlay(int);
-unsigned char fn_80147530(void *);
-void fn_80147470(void *, int);
+unsigned char clCSPartsYNWindow_TickTimer(void *);
+void clCSPartsYNWindow_SetCursor(void *, int);
 int fn_80147468(void *);
 void fn_801474FC(void *, int);
 void SetRumbleMode(int, int, int);
@@ -106,7 +106,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int credits;
     unsigned char noCredits, expired, multiple, changed, confirmed;
     clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
-        fn_80147574(this, 1200);
+        clCSPartsYNWindow_SetTimer(this, 1200);
         credits = CreditMgr_GetCreditCount(1);
         changed = 0;
         int coins = CreditMgr_GetCoinsPerCredit(1);
@@ -124,7 +124,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     s->credits = CreditMgr_GetCreditCount(1);
     if (oldCredits != s->credits) {
         s->changed = 1;
-        fn_80147574(s, 1200);
+        clCSPartsYNWindow_SetTimer(s, 1200);
     }
     unsigned char noCredits = HasNoCredits(s);
     int state = 0;
@@ -132,8 +132,8 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     if (GetInputState()) state = GetInputState()->dir;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x100) ||
         InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x2000)) pressed = 1;
-    if (!fn_80147530(s)) {
-        fn_80147470(s, 1);
+    if (!clCSPartsYNWindow_TickTimer(s)) {
+        clCSPartsYNWindow_SetCursor(s, 1);
     } else {
         if (fn_80147468(s) == 0) {
             if (s->credits > 0) {
@@ -142,24 +142,24 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
                     fn_801474FC(s, 0);
                     if (!s->confirmed) {
                         s->confirmed = 1;
-                        fn_80147574(s, 1200);
+                        clCSPartsYNWindow_SetTimer(s, 1200);
                     }
                 }
             } else if (pressed) {
                 SetRumbleMode(0, 4, 10);
                 goto finish;
             }
-            if (state == 1) fn_80147470(s, 1);
+            if (state == 1) clCSPartsYNWindow_SetCursor(s, 1);
         } else {
             if (pressed) {
                 SetRumbleMode(0, 4, 10);
                 goto finish;
             }
             if (state == -1) {
-                fn_80147470(s, 0);
+                clCSPartsYNWindow_SetCursor(s, 0);
             } else if (noCredits && noCredits != s->noCredits && !s->expired) {
                 s->expired = 1;
-                fn_80147470(s, 0);
+                clCSPartsYNWindow_SetCursor(s, 0);
             }
         }
         s->noCredits = noCredits;
@@ -175,7 +175,7 @@ finish:
                 RankLog_OnRoundComplete(t);
             }
         } else {
-            fn_80147470(s, 1);
+            clCSPartsYNWindow_SetCursor(s, 1);
         }
     }
     return 1;

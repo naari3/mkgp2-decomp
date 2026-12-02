@@ -21,7 +21,7 @@ void SpriteHandle_SetPos(void *, float, float);
 void SpriteHandle_SetScale(void *, float, float);
 void ResCtrl_Clear(ResCtrl *);
 unsigned char IsRaceStarted();
-int fn_8020A9EC(int, float);
+int Time_GetDigit(int, float);
 }
 struct DigitPanel {
     int layer;

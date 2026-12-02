@@ -28,7 +28,7 @@ void SpriteHandle_RecomputeCull(int sprite);
 void SpriteLayer_SetResource(int sprite, int res);
 void SpriteHandle_SetPos(int sprite, float x, float y);
 void SpriteHandle_SetScale(int sprite, float sx, float sy);
-int fn_8020A900(int value, int digit);
+int Fraction_GetDigit(int value, int digit);
 void Tachometer_SetDisplaySpeedRef(float v);
 void Tachometer_SetMaxSpeedRef(float v);
 }
@@ -205,8 +205,8 @@ void clCoinDisp::Update() {
     if (g_gameMode == 2) {
         big = 1;
     }
-    SpriteLayer_SetResource(sprites[2], fn_8020A900(value, 1) + 0xB69);
-    SpriteLayer_SetResource(sprites[3], fn_8020A900(value, 0) + 0xB69);
+    SpriteLayer_SetResource(sprites[2], Fraction_GetDigit(value, 1) + 0xB69);
+    SpriteLayer_SetResource(sprites[3], Fraction_GetDigit(value, 0) + 0xB69);
     for (int i = 0; i < 6; i++) {
         const CountPos *p = &countPos[big][i];
         float x = p->x - off;

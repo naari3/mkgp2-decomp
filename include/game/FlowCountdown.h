@@ -27,7 +27,7 @@ int TweenI_GetValue(FlowFader *fader);
 extern float lbl_803C014C[15][2];
 extern float lbl_803C0228[2][2];
 void ResCtrl_Clear(ResCtrl *ctrl);
-int fn_8020A900(int value, int digit);
+int Fraction_GetDigit(int value, int digit);
 }
 
 /* One of the fifteen blinking timer dots (__vt__9clCGameKP __vt__17clMnTimeLightsSpr). */

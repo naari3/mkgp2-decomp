@@ -678,7 +678,7 @@ void clMnTimeNumSpr::Update() {
     float s = Tween_GetValue(self->scale.p);
     int col = (TweenI_GetValue(self->fade.p) & 0xFF) | ~0xFF;
     int d;
-    d = fn_8020A900(self->seconds, 1);
+    d = Fraction_GetDigit(self->seconds, 1);
     ResCtrl_Clear(&ctrl);
     ctrl.resId = lbl_803C0200[d];
     {
@@ -689,7 +689,7 @@ void clMnTimeNumSpr::Update() {
     ctrl.SetScale(s);
     ctrl.SetColor(col);
     SpriteHandle_DrawOnce(&ctrl, self->layer);
-    d = fn_8020A900(self->seconds, 0);
+    d = Fraction_GetDigit(self->seconds, 0);
     ResCtrl_Clear(&ctrl);
     ctrl.resId = lbl_803C0200[d];
     {

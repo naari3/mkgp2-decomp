@@ -37,7 +37,7 @@ struct clMnSetting : clMnCardInfo {
     clMnSetting() : flag194(0), flag195(0), flag196(0), flag197(0) {
         DebugPrintf("clMnSetting _ct\n");
         fn_801F98CC();
-        fn_80209FE8();
+        JobRunner_GetInstance();
         role = 0;
         mode = 0;
         roundIndex = 0;

@@ -31,7 +31,7 @@ void SpriteHandle_RecomputeCull(int sprite);
 void SpriteLayer_SetResource(int sprite, int res);
 void SpriteHandle_SetPos(int sprite, float x, float y);
 void SpriteHandle_SetScale(int sprite, float sx, float sy);
-int fn_8020A900(int value, int digit);
+int Fraction_GetDigit(int value, int digit);
 void Tachometer_SetDisplaySpeedRef(float v);
 void Tachometer_SetMaxSpeedRef(float v);
 }
