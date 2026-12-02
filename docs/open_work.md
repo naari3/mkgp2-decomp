@@ -767,6 +767,18 @@ Tried without result this round:
     cleanup flushes the inline base dtor): docs/notes/rtti_classes.md. The
     same trick should work where the inline is generated too late, provided
     the unit inlines non-inline functions (`auto`); RankLog is `noauto`.
+  - Flush rule (12-02, clPlaneHitManager): a function leaves the inline
+    functions it calls without inlining (dont_inline) and the destructors
+    its cleanups name pending; they are generated right after it in reverse
+    order of reference, each flushing its own the same way. So an
+    `inline` definition in the main file can explain a main-.text function
+    that is generated earlier than its source position says.
+  - RankLog (12-02): teSingleton.h + -sym on generates ~teSingleton after
+    GetOrCreate (target: after ~clRankLog) and moves
+    DateTitle_GetMonthSeasonIndex; the unit is `noauto`, so the dead
+    out-of-line constructor trick would change GetOrCreate's code.
+  - clItemBoxManager: the merged `_p5` text is not in a shape to try the
+    header rules yet (two weak copies of the list dtors, ~teSingleton last).
   - anon_801FEBD8: with the plain VHolder template every holder dtor is in
     place except VHolder<CcScene>/<CcLObjList>, which the target generates
     after ~clMnHandleFont (before clMnBackTask::Draw); ours after the
