@@ -60,7 +60,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
     if (self->timer > 0) {
         if (g_gameMode != 2 || g_isCommHost != 0) {
             if (self->timer > 1 && self->spinning && Input_IsItemButtonPressed(input)) {
-                self->lastSlot = (self->timer / 3) % (lbl_806CF110 == 1 ? 3 : 5);
+                self->lastSlot = (self->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
                 self->result = self->lastSlot;
                 self->timer = 1;
                 self->spinning = 0;
@@ -118,7 +118,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
             }
             self->spinning = 0;
         } else {
-            int slot = (self->timer / 3) % (lbl_806CF110 == 1 ? 3 : 5);
+            int slot = (self->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
             if (self->hud) {
                 int item = self->slots[slot].itemId;
                 switch (item) {

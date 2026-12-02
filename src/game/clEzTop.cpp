@@ -88,7 +88,7 @@ extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
 extern unsigned char g_rendererGateFlag, g_lakituStartAnimDone, g_namCamFlag;
 extern unsigned char lbl_806D1290;
 extern unsigned char g_roundItemChoices[3];
-extern int lbl_806CF110;
+extern int g_itemChoiceMode;
 extern volatile int lbl_806D12C0;
 extern PlayerData g_playerData;
 extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
@@ -168,13 +168,13 @@ public:
 };
 
 extern "C" {
-unsigned char MenuModeLane_data_806D0050 = 1;
-unsigned char lbl_806D0051 = 1;
+unsigned char g_ezTopFirstCreate = 1;
+unsigned char g_ezTopUseMenuSystem = 1;
 int DebugOverlay_RaceConfig_data_804E53B0[3] = {114, 115, 115};
 }
 
 extern "C" clEzTop *clEzTop_Create() {
-    if (MenuModeLane_data_806D0050 == 1) { lbl_806D0051 = 0; MenuModeLane_data_806D0050 = 0; }
+    if (g_ezTopFirstCreate == 1) { g_ezTopUseMenuSystem = 0; g_ezTopFirstCreate = 0; }
     return new clEzTop;
 }
 
@@ -188,7 +188,7 @@ clEzTop::~clEzTop() {
     RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
     g_characterId = character;
     signed char firstItem = DebugOverlay_RaceConfig_data_804E53B0[0];
-    lbl_806CF110 = modeFlag;
+    g_itemChoiceMode = modeFlag;
     RaceSlot_SetItemSlotByte(slot, 0, firstItem);
     signed char item = DebugOverlay_RaceConfig_data_804E53B0[1];
     RaceSlot_SetItemSlotByte(slot, 1, item);
@@ -253,7 +253,7 @@ clEzTop::clEzTop() {
     default: selection = 1; break;
     }
     display = new MenuDisplay(0);
-    if (lbl_806D0051) scene = dynamic_cast<clEzTopInterface *>(clMnSystem_Create());
+    if (g_ezTopUseMenuSystem) scene = dynamic_cast<clEzTopInterface *>(clMnSystem_Create());
     else scene = dynamic_cast<clEzTopInterface *>((clSceneInterface *)new clEzTopForText);
     if (scene) {
         scene->timer = timer; scene->cup = cup; scene->course = course;

@@ -40,8 +40,8 @@ extern const float lbl_806DAB98;
 extern const float lbl_806DABA4;
 extern const char lbl_803C2764[];
 extern const char lbl_803C2780[];
-extern FlowSceneList *lbl_806D19F8;
-extern int lbl_806D19FC;
+extern FlowSceneList *g_yesNoTasks;
+extern int g_yesNoLayer;
 
 void YesNo_ShowButtonText(bool show);
 void clMnYesNoManager_Draw(void);
@@ -59,7 +59,7 @@ void clMnYesNoManager_Load(int layer);
 
 
 void YesNo_ShowButtonText(bool show) {
-    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
@@ -70,23 +70,23 @@ void YesNo_ShowButtonText(bool show) {
 }
 
 void clMnYesNoManager_Draw(void) {
-    if (lbl_806D19F8) {
-        lbl_806D19F8->Draw();
+    if (g_yesNoTasks) {
+        g_yesNoTasks->Draw();
     }
 }
 
 void clMnYesNoManager_Update(void) {
-    if (lbl_806D19F8) {
-        lbl_806D19F8->Update();
+    if (g_yesNoTasks) {
+        g_yesNoTasks->Update();
     }
 }
 
 int YesNo_IsOpen(void) {
-    return MnTaskManager_Find(lbl_806D19F8, 0) != 0;
+    return MnTaskManager_Find(g_yesNoTasks, 0) != 0;
 }
 
 int YesNo_Finish(void) {
-    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
     if (t) {
         t->finishState = 1;
         return 1;
@@ -109,7 +109,7 @@ static inline void CloseButton(clMnYesNoInterface *b) {
 }
 
 int YesNo_Close(void) {
-    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
@@ -123,18 +123,18 @@ int YesNo_Close(void) {
 }
 
 int YesNo_Open(int kind, unsigned char defYes) {
-    if (lbl_806D19F8 == 0) {
+    if (g_yesNoTasks == 0) {
         return 0;
     }
-    MnTaskManager_Add(lbl_806D19F8, clMnYesNoWindow_Create(kind, defYes, lbl_806D19FC, 0), 0);
+    MnTaskManager_Add(g_yesNoTasks, clMnYesNoWindow_Create(kind, defYes, g_yesNoLayer, 0), 0);
     return 1;
 }
 
 int YesNo_SetPromptActive(unsigned char v) {
-    if (lbl_806D19F8 == 0) {
+    if (g_yesNoTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         task->promptActive = v;
@@ -159,10 +159,10 @@ int YesNo_SetPromptActive(unsigned char v) {
 }
 
 unsigned char YesNo_GetPromptActive(void) {
-    if (lbl_806D19F8 == 0) {
+    if (g_yesNoTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
     if (t) {
         return CastYesNoTask(t)->promptActive;
     }
@@ -170,10 +170,10 @@ unsigned char YesNo_GetPromptActive(void) {
 }
 
 int YesNo_SetChoice(int choice) {
-    if (lbl_806D19F8 == 0) {
+    if (g_yesNoTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = MnTaskManager_Find(lbl_806D19F8, 0);
+    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
     if (t) {
         CastYesNoTask(t)->choice = choice;
         return 1;
@@ -182,11 +182,11 @@ int YesNo_SetChoice(int choice) {
 }
 
 void clMnYesNoManager_Free(void) {
-    if (lbl_806D19F8) {
-        delete lbl_806D19F8;
-        lbl_806D19F8 = 0;
+    if (g_yesNoTasks) {
+        delete g_yesNoTasks;
+        g_yesNoTasks = 0;
     }
-    lbl_806D19FC = 0;
+    g_yesNoLayer = 0;
     ReleaseResource(0x72E);
     ReleaseResource(0x74C);
     DebugPrintf(lbl_803C2764);
@@ -194,10 +194,10 @@ void clMnYesNoManager_Free(void) {
 
 void clMnYesNoManager_Load(int layer) {
     DebugPrintf(lbl_803C2780);
-    if (lbl_806D19F8 == 0) {
-        lbl_806D19F8 = new SceneListImpl;
+    if (g_yesNoTasks == 0) {
+        g_yesNoTasks = new SceneListImpl;
     }
-    lbl_806D19FC = layer;
+    g_yesNoLayer = layer;
     PreloadResource(0x72E);
     PreloadResource(0x74C);
 }

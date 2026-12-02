@@ -14,7 +14,7 @@ typedef struct PickupState {
     int cooldown;
     unsigned char visible;
 } PickupState;
-extern int g_gameMode, lbl_806CF110;
+extern int g_gameMode, g_itemChoiceMode;
 extern unsigned char g_isCommHost;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;

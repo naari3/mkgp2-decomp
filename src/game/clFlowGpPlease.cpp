@@ -17,7 +17,7 @@
 #include "game/singleton.h"
 
 extern "C" {
-extern int g_cupId, g_roundIndex, g_characterId, lbl_806CF110;
+extern int g_cupId, g_roundIndex, g_characterId, g_itemChoiceMode;
 extern unsigned char g_roundItemChoices[3];
 extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
 extern PlayerData g_playerData;
@@ -215,7 +215,7 @@ int clFlowGpPlease::Poll() {
         g_lakituStartAnimDone = 0; lbl_806D1290 = 0;
         character = g_characterId;
         RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
-        lbl_806CF110 = 1;
+        g_itemChoiceMode = 1;
         RaceSlot_SetItemSlotByte(slot, 0, g_roundItemChoices[0]);
         RaceSlot_SetItemSlotByte(slot, 1, g_roundItemChoices[1]);
         RaceSlot_SetItemSlotByte(slot, 2, g_roundItemChoices[2]);

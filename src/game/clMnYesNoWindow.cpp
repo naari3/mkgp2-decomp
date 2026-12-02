@@ -535,8 +535,8 @@ extern const float lbl_806DAB98;
 extern const float lbl_806DABA4;
 extern const char lbl_803C2764[];
 extern const char lbl_803C2780[];
-extern FlowSceneList *lbl_806D19F8;
-extern int lbl_806D19FC;
+extern FlowSceneList *g_yesNoTasks;
+extern int g_yesNoLayer;
 
 void YesNo_ShowButtonText(bool show);
 void clMnYesNoManager_Draw(void);

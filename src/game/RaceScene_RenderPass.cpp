@@ -185,7 +185,7 @@ extern unsigned char g_lakituDropOrderIssued;
 extern unsigned char g_lakituStartAnimDone;
 extern ObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
-extern int lbl_806CF110;
+extern int g_itemChoiceMode;
 extern unsigned char g_roundItemChoices[3];
 extern unsigned char g_raceEnded;
 extern int g_raceEndExitTimer;
@@ -284,7 +284,7 @@ extern Vec RaceScene_FrameUpdate_bss_805D2B1C;
 extern unsigned char g_rendererGateFlag;
 extern unsigned char g_nonFirstFinishFlag;
 extern unsigned char lbl_806CF270;
-extern unsigned char lbl_806D0051;
+extern unsigned char g_ezTopUseMenuSystem;
 
 void Race_PerFrameTickAndAudio(void);
 unsigned char Live_IsConnectReady(void);
@@ -636,7 +636,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("itemSelect", heap);
     g_carObjects[0]->itemSelect = g_itemSelects[0];
     KartRender_SetItemSelect(CarObject_GetRenderObj(g_carObjects[0]), g_itemSelects[0]);
-    if (lbl_806CF110 == 1) {
+    if (g_itemChoiceMode == 1) {
         ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[1], 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[2], 1);
@@ -703,7 +703,7 @@ clGameSingle::clGameSingle()
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
     PreloadEffectResources(10);
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
-    for (i = 0; i < (lbl_806CF110 == 1 ? 3 : 5); i++) {
+    for (i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
         unsigned char item = ItemSelect_GetSlotItemId(g_itemSelects[0], i);
         if (item != 0) {
             PreloadItemResources(item);
@@ -1072,7 +1072,7 @@ int clGameSingle::Update()
     if (g_weatherSystem != 0) {
         fn_8016B32C(g_weatherSystem);
     }
-    if (!lbl_806D0051 && pad->Pressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) {
         return 2;
     }
     return -2;

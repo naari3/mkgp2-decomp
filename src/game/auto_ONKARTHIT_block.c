@@ -261,7 +261,7 @@ extern unsigned char g_lakituDropStarted;
 extern void *g_objCollChecker;
 extern unsigned int g_playerCarObject;
 extern unsigned int g_raceCamera;
-extern unsigned int lbl_806D0051;
+extern unsigned int g_ezTopUseMenuSystem;
 extern void *g_shadowAreaMgr;
 extern float KartMovement_UpdateBoostVisualBlend_bss_806D1080;
 extern float KartMovement_UpdateBoostVisualBlend_bss_806D1084;
@@ -4176,7 +4176,7 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
       f10c(lbl_806D275C), f110(lbl_806D26EC), f114(lbl_806D26EC)
 {
     if (isPlayer20 == 1 && flag21 == 0) {
-        if (*(unsigned char *)&lbl_806D0051 == 0) {
+        if (*(unsigned char *)&g_ezTopUseMenuSystem == 0) {
             StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
             StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
         }

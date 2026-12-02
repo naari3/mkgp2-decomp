@@ -47,9 +47,9 @@ extern "C" {
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
 extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
 extern unsigned char g_rendererGateFlag, g_lakituStartAnimDone, g_namCamFlag;
-extern unsigned char MenuModeLane_data_806D0050, lbl_806D0051, lbl_806D1290;
+extern unsigned char g_ezTopFirstCreate, g_ezTopUseMenuSystem, lbl_806D1290;
 extern unsigned char g_roundItemChoices[3];
-extern int lbl_806CF110;
+extern int g_itemChoiceMode;
 extern volatile int lbl_806D12C0;
 extern int DebugOverlay_RaceConfig_data_804E53B0[3];
 extern char __RTTI__16clEzTopInterface[8], lbl_806D0054[8];

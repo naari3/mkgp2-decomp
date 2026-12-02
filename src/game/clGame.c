@@ -4853,7 +4853,7 @@ void PlayerData_Reset(void *, int);
 void *memset(void *, int, unsigned long);
 extern int g_ccClass, g_consecutiveWinsTier;
 extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
-extern int g_localPcbRole, g_timerModeEnabled, lbl_806CF110, lbl_806CF12C;
+extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, lbl_806CF12C;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern signed char g_isPcbHost;
 extern unsigned char g_noCreditAtTitle, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
@@ -4914,7 +4914,7 @@ clGame::clGame() {
     g_roundItemChoices[2] = 0x32;
     g_lakituStartAnimDone = 0;
     lbl_806D1290 = 0;
-    lbl_806CF110 = 1;
+    g_itemChoiceMode = 1;
     g_gameMode = 0;
     g_isCommHost = 0;
     g_currentSceneState = 2;

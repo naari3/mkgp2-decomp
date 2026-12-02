@@ -94,9 +94,9 @@ clMnCardT01::clMnCardT01(int arg)
     TexMgr_SetPos(&texts[1], lbl_806DA820, lbl_806DA820);
     TexMgr_SetPos(&texts[2], lbl_806DA820, lbl_806DA828);
     jp = isJapanese() != 0;
-    TexMgr_SetTexture(&texts[0], lbl_804EBF58[jp][0]);
-    TexMgr_SetTexture(&texts[1], lbl_804EBF58[jp][1]);
-    TexMgr_SetTexture(&texts[2], lbl_804EBF58[jp][2]);
+    TexMgr_SetTexture(&texts[0], g_noCardWarningText[jp][0]);
+    TexMgr_SetTexture(&texts[1], g_noCardWarningText[jp][1]);
+    TexMgr_SetTexture(&texts[2], g_noCardWarningText[jp][2]);
     if (jp == 1) {
         texts[0].scale = lbl_806DA82C;
         texts[1].scale = lbl_806DA82C;
@@ -307,7 +307,7 @@ extern const char lbl_803BFD20[] = "If you do not have a card,";
 extern const char lbl_803BFD3C[] = "you will lose all MARIO COIN";
 extern const char lbl_803BFD5C[] = "received in this race.";
 extern const char lbl_806DA7E0[];
-const char *lbl_804EBF58[2][3] = {
+const char *g_noCardWarningText[2][3] = {
     lbl_803BFCD8, lbl_803BFCFC, lbl_806DA7E0,
     lbl_803BFD20, lbl_803BFD3C, lbl_803BFD5C
 };

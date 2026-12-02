@@ -22,7 +22,7 @@ extern "C" {
 extern InputState *g_pInputState;
 extern ItemMsgWnd *g_flowCardFader;
 extern int lbl_803BFF40[];
-extern const char *lbl_804EBF58[][3];
+extern const char *g_noCardWarningText[][3];
 extern const float lbl_806DA800;
 extern const float lbl_806DA820;
 extern const float lbl_806DA824;

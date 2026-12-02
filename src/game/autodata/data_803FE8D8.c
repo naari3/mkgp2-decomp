@@ -706,7 +706,7 @@ int *Items_data_803FED28[6] = {
     (int *)&data_803FE480_rodata_8031608C
 };
 /* decl: u8 */
-void *Card_VerifyChecksum_data_803FED40[12] = {
+void *g_cardHeaderFields[12] = {
     (void *)&lbl_803170FC,
     (void *)0x8,
     (void *)0x3,

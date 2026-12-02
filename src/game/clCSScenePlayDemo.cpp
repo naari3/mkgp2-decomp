@@ -406,7 +406,7 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     RaceSlot_InitSlot(sequence, 0, demoEntries[index].character, 1, 0);
     g_characterId = demoEntries[index].character;
     HSD_FObjForceLinearInterp(1);
-    lbl_806CF110 = 1;
+    g_itemChoiceMode = 1;
     SetLocalPcbRole(0);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
@@ -484,7 +484,7 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     g_itemSelects[0] = select;
     ((CarObjectView *)g_carObjects[0])->itemSelect = select;
     ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->itemSelect = g_itemSelects[0];
-    if (lbl_806CF110 == 1) {
+    if (g_itemChoiceMode == 1) {
         ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[1], 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[2], 1);
@@ -522,7 +522,7 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     PreloadEffectResources(9);
     PreloadEffectResources(10);
     ProcessSystemTick(0);
-    for (int i = 0; i < (lbl_806CF110 == 1 ? 3 : 5); i++) {
+    for (int i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
         unsigned char id = ItemSelect_GetSlotItemId(g_itemSelects[0], i);
         if (id) PreloadItemResources(id);
     }

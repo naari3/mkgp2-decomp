@@ -119,7 +119,7 @@ int g_cupId = 1;
 /* decl: int / unsigned int */
 int SetCourseParams_data_806CF10C = -1;
 /* decl: int / unsigned int */
-int lbl_806CF110 = 1;
+int g_itemChoiceMode = 1;
 /* decl: int / unsigned int */
 int g_currentSceneState = 2;
 /* decl: int / unsigned int */

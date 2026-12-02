@@ -81,7 +81,7 @@ extern void *g_weatherSystem;
 #else /* this namespace sees g_weatherSystem with another type: a view of the same object */
 static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
 #endif
-extern unsigned char lbl_806D0051;
+extern unsigned char g_ezTopUseMenuSystem;
 
 void SetSyncTarget(int target);
 void *GetInputManager(void);

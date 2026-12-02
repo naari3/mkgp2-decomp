@@ -216,7 +216,7 @@ extern int RaceScene_PlayerSlots_bss_805D2B00[];
 extern unsigned char VS_MODE[];
 extern const float lbl_806D47A4, lbl_806D47A8, lbl_806D47AC, lbl_806D47C0, lbl_806D47D0;
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
-extern int lbl_806CF110, lbl_806CF140, VSMode_Init_data_806CF144, lbl_806D129C, VSMode_FrameUpdate_bss_806D12F0;
+extern int g_itemChoiceMode, lbl_806CF140, VSMode_Init_data_806CF144, lbl_806D129C, VSMode_FrameUpdate_bss_806D12F0;
 extern int VSMode_FrameUpdate_bss_806D12EC, VSMode_FrameUpdate_bss_806D12FC, lbl_806D1050, g_kartStartSlot;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, VSMode_FrameUpdate_bss_806D1300, g_totalLaps;
@@ -460,7 +460,7 @@ void VSMode_Init(void* self_)
             g_carObjects[i]->itemSelect = g_itemSelects[i];
             VSItems* select = g_itemSelects[i];
             CarObject_GetRenderObj(g_carObjects[i])->itemSelect = select;
-            if (lbl_806CF110 == 1) {
+            if (g_itemChoiceMode == 1) {
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[0], 1);
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[1], 1);
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[2], 1);
@@ -526,7 +526,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
     for (int i = 0; i < 4; ++i) {
         if (g_itemSelects[i])
-            for (int slot = 0; slot < (lbl_806CF110 == 1 ? 3 : 5); ++slot) {
+            for (int slot = 0; slot < (g_itemChoiceMode == 1 ? 3 : 5); ++slot) {
                 unsigned int item = ItemSelect_GetSlotItemId(g_itemSelects[i], slot);
                 if (item) {
                     PreloadItemResources(item);
@@ -787,7 +787,7 @@ extern int VSMode_FrameUpdate_bss_806D1300;
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;
 extern void *g_weatherSystem;
-extern unsigned char lbl_806D0051;
+extern unsigned char g_ezTopUseMenuSystem;
 
 unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);
@@ -1464,7 +1464,7 @@ int clGameBattle::Update()
             }
         }
     }
-    if (!lbl_806D0051 && pad->Pressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->Pressed(0x400) == 1) {
         return 4;
     }
     return -2;

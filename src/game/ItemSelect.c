@@ -15,7 +15,7 @@ C_REGION_BEGIN
  *   };
  *
  * The number of usable slots depends on a global mode flag at
- * lbl_806CF110 (sdata): when == 1, the loop bound is 4 (maxSlot=3);
+ * g_itemChoiceMode (sdata): when == 1, the loop bound is 4 (maxSlot=3);
  * otherwise the loop bound is 6 (maxSlot=5).
  *
  * Field offsets in the wider ItemSelect state object (the `self` arg of
@@ -59,7 +59,7 @@ typedef struct SlotEntry {
     int itemId;
 } SlotEntry;
 
-extern int lbl_806CF110;
+extern int g_itemChoiceMode;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 
@@ -81,7 +81,7 @@ void *ItemSelect_Init(void *self, void *__vt__9clCGameKP, int mode);
 int ItemSelect_GetSlotItemId(SlotEntry *arr, int idx) {
     int maxSlot;
     if (idx <= -1) {
-        maxSlot = (lbl_806CF110 == 1) ? 3 : 5;
+        maxSlot = (g_itemChoiceMode == 1) ? 3 : 5;
         if (maxSlot + 1 <= idx) {
             return -1;
         }
@@ -91,7 +91,7 @@ int ItemSelect_GetSlotItemId(SlotEntry *arr, int idx) {
 
 int ItemSelect_AddSlotItem(SlotEntry *arr, int itemId, int slot8) {
     SlotEntry *cursor = arr;
-    int mode = lbl_806CF110;
+    int mode = g_itemChoiceMode;
     int i = 0;
     while (i < ((mode == 1) ? 3 : 5) + 1) {
         if (cursor->itemId == 0) {
@@ -166,7 +166,7 @@ extern "C" void *ItemSelect_Init(void *selfArg, void *__vt__9clCGameKP, int mode
     SlotEntry *cursor = (SlotEntry *)self;
     int i = 0;
     *(void **)self = __vt__9clCGameKP;
-    while (i < ((lbl_806CF110 == 1) ? 3 : 5) + 1) {
+    while (i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1) {
         cursor->itemId = 0;
         cursor++;
         i++;

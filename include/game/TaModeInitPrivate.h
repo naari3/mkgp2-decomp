@@ -130,7 +130,7 @@ extern unsigned char g_lakituDropOrderIssued;
 extern unsigned char g_lakituStartAnimDone;
 extern ObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
-extern int lbl_806CF110;
+extern int g_itemChoiceMode;
 extern unsigned char g_roundItemChoices[3];
 extern unsigned char g_raceEnded;
 extern int g_raceEndExitTimer;
