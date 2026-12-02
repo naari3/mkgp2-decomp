@@ -1183,18 +1183,18 @@ public:
     clTaskInterface *scene;
     int index;
     unsigned int kind;
-    int f14;
-    unsigned char f18;
+    int loopCount;
+    unsigned char firstLoop;
     int course;
-    int f20;
+    int demoIndex;
     char pad24[4];
-    float f28;
-    int f2C;
+    float bannerT;
+    int bannerPhase;
     int credits;
-    unsigned char f34;
+    unsigned char creditChanged;
     int f38;
     unsigned char rumble;
-    int f40;
+    int rogoShown;
 
     clCSSceneAttract(int mode, void *arg);
     clCSSceneAttract();
@@ -4922,15 +4922,15 @@ void clCSSceneAttract::Release() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 clCSSceneAttract::clCSSceneAttract() {
-    f14 = 0;
+    loopCount = 0;
     scene = 0;
     index = 0;
     kind = 0;
-    f18 = 1;
-    f28 = 0.0f;
-    f2C = 0;
+    firstLoop = 1;
+    bannerT = 0.0f;
+    bannerPhase = 0;
     credits = CreditMgr_GetCreditCount(0);
-    f34 = 0;
+    creditChanged = 0;
     f38 = 0;
     if ((int)((unsigned char *)g_backupData)[0x20] == 2) {
         rumble = 0;
@@ -4939,10 +4939,10 @@ clCSSceneAttract::clCSSceneAttract() {
     }
     rumble = 0;
     course = 0;
-    f20 = 0;
-    f40 = 0;
+    demoIndex = 0;
+    rogoShown = 0;
     if (lbl_806D12E2 == 0) {
-        f40 = 1;
+        rogoShown = 1;
         index = 1;
     }
     lbl_806D12E2 = 0;
@@ -5036,7 +5036,7 @@ void clCSSceneAttract::Update() {
     credits = CreditMgr_GetCreditCount(0);
     if (credits != prev) {
         const StatusEntry *e;
-        f34 = 1;
+        creditChanged = 1;
         e = STATUS_TABLE;
         if (e[index].kind != 6) {
             int i = 0;
@@ -5076,7 +5076,7 @@ void clCSSceneAttract::Update() {
             }
             if (STATUS_TABLE[index].kind >= 15) {
                 index = 1;
-                f18 = 0;
+                firstLoop = 0;
                 TitleDB *db = SINGLETON_INSTANCE(g_rankLog);
                 if (db != 0) {
                     TitleTracker_OnAttract_Stub(db);
@@ -5089,7 +5089,7 @@ void clCSSceneAttract::Update() {
         kind = table[index].kind;
         switch (kind) {
         case 0:
-            f14++;
+            loopCount++;
             ServiceMode_UpdateScheduleGate();
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
@@ -5103,7 +5103,7 @@ void clCSSceneAttract::Update() {
             scene = new clCSPartsNamco;
             break;
         case 2:
-            if (f18) {
+            if (firstLoop) {
                 scene = (clTaskInterface *)clCSPartsSales_Create(0);
             } else {
                 scene = (clTaskInterface *)clCSPartsSales_Create(1);
@@ -5147,13 +5147,13 @@ void clCSSceneAttract::Update() {
             scene = new clCSPartsNamcam;
             break;
         case 8:
-            scene = (clTaskInterface *)clCSPartsPlayDemo_Create((void *)f20);
-            if (++f20 >= 4) {
-                f20 = 0;
+            scene = (clTaskInterface *)clCSPartsPlayDemo_Create((void *)demoIndex);
+            if (++demoIndex >= 4) {
+                demoIndex = 0;
             }
             break;
         case 9:
-            if (f18) {
+            if (firstLoop) {
                 Frame_PostDrawOverlay();
                 Frame_UpdatePerFrameState();
                 scene = new clCSPartsSales2(0, -1);
@@ -5164,16 +5164,16 @@ void clCSSceneAttract::Update() {
             }
             break;
         case 10:
-            f14++;
+            loopCount++;
             ServiceMode_UpdateScheduleGate();
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
-            if (f40) {
+            if (rogoShown) {
                 scene = new clCSPartsRogo2(0, 0);
             } else {
                 scene = new clCSPartsRogo2(0, 1);
             }
-            f40 = 1;
+            rogoShown = 1;
             break;
         case 11:
             scene = new clCSPartsRogo2(1, 0);
@@ -5218,16 +5218,16 @@ void clCSSceneAttract::Draw() {
         }
         SpriteHandle_DrawSingleLayer(0);
         if (clCSSceneAttract_rodata_80367488[index].on) {
-            float s = LUT_Sin12Bit(Saturate_Double(1.5f * f28, 0.0f, 180.0f));
+            float s = LUT_Sin12Bit(Saturate_Double(1.5f * bannerT, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
             CreditMgr_DrawCoinCreditBanner(0, 0xFFFFFF00 | ((unsigned int)(255.0f * s) & 0xFF), n);
-            if ((f28 += 1.0f) >= 120.0f) {
-                f28 = 0.0f;
-                f2C = (f2C + 1) & 1;
+            if ((bannerT += 1.0f) >= 120.0f) {
+                bannerT = 0.0f;
+                bannerPhase = (bannerPhase + 1) & 1;
             }
         } else {
-            f28 = 0.0f;
-            f2C = 0;
+            bannerT = 0.0f;
+            bannerPhase = 0;
         }
         SpriteHandle_DrawSingleLayer(6);
         HSD_StateInvalidate(-1);
@@ -5502,18 +5502,18 @@ extern "C" void *clCSPartsExplain_Create(void)
 clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
 {
     clCSSceneAttract_bss_806D1580 = (StatusInfo *)this;
-    f14 = 0;
+    loopCount = 0;
     scene = 0;
     index = 0;
     kind = 0;
-    f18 = 1;
-    f28 = 0.0f;
-    f2C = 0;
+    firstLoop = 1;
+    bannerT = 0.0f;
+    bannerPhase = 0;
     credits = CreditMgr_GetCreditCount(0);
-    f34 = 0;
+    creditChanged = 0;
     f38 = 0;
     course = 0;
-    f20 = 0;
+    demoIndex = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     if (SINGLETON_INSTANCE(g_pInputState) != 0) {
