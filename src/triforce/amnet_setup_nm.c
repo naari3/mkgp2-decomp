@@ -88,11 +88,8 @@ static inline u32 ReadDeviceWordImpl(u32 addr) {
     void* buf = (void*)(((size_t)&raw[31] >> 5) * 32u);
     u32 v;
     DevRead(addr, buf, 0x20);
-    /* fakematch (hand): natural code is BSWAP32(v). Mask each byte before
-     * shifting so the device kind and the memset arguments use the original GPRs. */
     v = *(u32*)buf;
-    return ((v & 0xffu) << 24) | ((v & 0xff00u) << 8) |
-           ((v & 0xff0000u) >> 8) | (v >> 24);
+    return BSWAP32(v);
 }
 
 static inline void ReadDeviceInfo(u32 addr, void* info) {
