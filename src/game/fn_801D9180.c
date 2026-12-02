@@ -1,8 +1,21 @@
-void fn_801D9180(char *self, int v) {
-    char *p;
-    *(int *)(self + 0x14) = v;
-    p = *(char **)(self + 0x4C);
+/* FlowPanel (game/FlowPanelNative.h): set the layer of the panel and of its
+ * label sprite. */
+typedef struct PanelSprite {
+    int resource;
+    int layer;
+} PanelSprite;
+
+typedef struct FlowPanel {
+    int state, layout, timer, field0C, alpha, layer;
+    char pad18[0x48 - 0x18];
+    PanelSprite *labelB, *labelA;
+} FlowPanel;
+
+void fn_801D9180(FlowPanel *self, int v) {
+    PanelSprite *p;
+    self->layer = v;
+    p = self->labelA;
     if (p != 0) {
-        *(int *)(p + 0x4) = *(int *)(self + 0x14);
+        p->layer = self->layer;
     }
 }

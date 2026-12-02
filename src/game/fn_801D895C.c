@@ -1,7 +1,14 @@
 /* The item info panel (FKDrawView in game/FlowKartDraw_private.h). */
+typedef struct PanelSprite { /* the C view of Sprite (game/types/Sprite.h) */
+    int field0;
+    int layer;
+    float time;
+    float x, y, scaleX, scaleY, rot, alpha;
+} PanelSprite;
+
 typedef struct Obj801D895C {
     int index;
-    char *child;              /* 0x04: sprite */
+    PanelSprite *child;       /* 0x04 */
     int layer;
     float x;
     float y;
@@ -10,13 +17,13 @@ typedef struct Obj801D895C {
 } Obj801D895C;
 
 void fn_801D895C(Obj801D895C *self, float v) {
-    *(float *)(self->child + 0x20) = v;
+    self->child->alpha = v;
     self->alpha = v;
 }
 
-static inline void SetChildPos(char *child, float x, float y) {
-    *(float *)(child + 0xC) = x;
-    *(float *)(child + 0x10) = y;
+static inline void SetChildPos(PanelSprite *child, float x, float y) {
+    child->x = x;
+    child->y = y;
 }
 
 void fn_801D896C(Obj801D895C *self, float x, float y) {
