@@ -5,7 +5,8 @@ merge_tus.py suffixes every identifier of each part so that the parts'
 headers cannot clash. Most of those names can lose the suffix again: locals,
 members, and externs that every part declares the same way. This tool finds
 them by compiling: a change is kept only when every function of the object
-disassembles the same (relocation names compared with the suffixes removed)
+disassembles the same (relocation names compared after the unit's extab_user_renames.json
+mapping, i.e. as they are linked)
 and the data sections and defined symbols are unchanged.
 
 Passes, each kept only when the object stays the same:
@@ -41,9 +42,17 @@ def unit_flags(src):
     return re.search(r'cflags = (.*)', blk).group(1), re.search(r'mw_version = (\S+)', blk).group(1)
 
 
+def unit_renames(src):
+    """The unit's block of tools/extab_user_renames.json (read only)."""
+    import json
+    d = json.load(open('tools/extab_user_renames.json'))
+    return {k: v for k, v in d.get(os.path.relpath(src), {}).items() if isinstance(v, str)}
+
+
 class Compiler:
     def __init__(self, src):
         self.cf, self.ver = unit_flags(src)
+        self.renames = unit_renames(src)
         self.ext = os.path.splitext(src)[1]
         self.dir = tempfile.mkdtemp(prefix='strip_part_')
 
@@ -62,7 +71,9 @@ class Compiler:
         o = self.obj(text)
         if o is None:
             return None
-        norm = lambda t: re.sub(r'@\d+', '@', re.sub(r'(\w)_p\d+\b', r'\1', t))
+        ren = self.renames
+        # symbol names as they end up after tools/postprocess_extab_user.py
+        norm = lambda t: re.sub(r'@\d+', '@', re.sub(r'[A-Za-z_$][\w$@.]*', lambda m: ren.get(m.group(0), m.group(0)), t))
         d = subprocess.run([OD, '-dr', '--no-show-raw-insn', o], capture_output=True, text=True).stdout
         d = '\n'.join(l.split(':', 1)[1] if re.match(r'\s+[0-9a-f]+:', l) else l for l in d.splitlines()[3:])
         s = subprocess.run([OD, '-s', '-j', '.data', '-j', '.sdata2', '-j', '.rodata', '-j', 'extab',

@@ -761,8 +761,6 @@ unsigned char pad364[0x370 - 0x364];
 int spinFrame;
 } EquipKart;
 extern const float lbl_806D256C;
-extern const float lbl_806D2570;
-extern const float lbl_806D25B8;
 extern float lbl_806CF07C;
 extern float lbl_806CF080;
 extern float lbl_806CF084;
@@ -948,9 +946,6 @@ unsigned char pad330[0x35C - 0x330];
 CancelFlag *helper35C;
 CancelFlag *helper360;
 } CancelKart;
-extern const float lbl_806D256C;
-extern const float lbl_806D2570;
-extern const float lbl_806D25B8;
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
 void fn_80173B68(void *p, int v);
@@ -1092,8 +1087,6 @@ unsigned char pad330[0x35C - 0x330];
 ResetFlag *helper35C;
 ResetFlag *helper360;
 } ResetKart;
-extern const float lbl_806D2540;
-extern const float lbl_806D2570;
 extern const float lbl_806D2574;
 extern float lbl_806CF04C;
 extern float lbl_806CF050;
@@ -1614,121 +1607,121 @@ out[3][2] = m[2][3];
 #pragma exceptions off
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-typedef struct HSD_AObj_p8 HSD_AObj_p8;
-typedef struct HSD_DObj_p8 HSD_DObj_p8;
-typedef struct HSD_RObj_p8 HSD_RObj_p8;
+typedef struct HSD_AObj HSD_AObj;
+typedef struct HSD_DObj HSD_DObj;
+typedef struct HSD_RObj HSD_RObj;
 typedef struct HSD_JObj_p8 {
-char _pad_00_p8[0x08];
-struct HSD_JObj_p8* next_p8;
-char _pad_0c_p8[0x04];
-struct HSD_JObj_p8* child_p8;
-unsigned int flags_p8;
-HSD_DObj_p8* dobj_p8;
-char _pad_1c_p8[0x60];
-HSD_AObj_p8* aobj_p8;
-HSD_RObj_p8* robj_p8;
-char _pad_84_p8[0x4];
+char _pad_00[0x08];
+struct HSD_JObj_p8* next;
+char _pad_0c[0x04];
+struct HSD_JObj_p8* child;
+unsigned int flags;
+HSD_DObj* dobj;
+char _pad_1c[0x60];
+HSD_AObj* aobj;
+HSD_RObj* robj;
+char _pad_84[0x4];
 } HSD_JObj_p8;
-extern void HSD_AObjReqAnim_p8(HSD_AObj_p8* aobj_p8, float frame_p8);
-extern void HSD_DObjReqAnimAllByFlags_p8(HSD_DObj_p8* dobj_p8, float frame_p8, unsigned int flags_p8);
-extern void HSD_RObjReqAnimAllByFlags_p8(HSD_RObj_p8* robj_p8, float frame_p8, unsigned int flags_p8);
-void HSD_JObjReqAnimByFlags_p8(HSD_JObj_p8* jobj_p8, unsigned int flags_p8, float frame_p8);
-typedef struct KartDriverJoints_p8 {
-unsigned char pad000_p8[0xE8];
-HSD_JObj_p8 *joints_p8[18];
-} KartDriverJoints_p8;
+extern void HSD_AObjReqAnim(HSD_AObj* aobj, float frame);
+extern void HSD_DObjReqAnimAllByFlags(HSD_DObj* dobj, float frame, unsigned int flags);
+extern void HSD_RObjReqAnimAllByFlags(HSD_RObj* robj, float frame, unsigned int flags);
+void HSD_JObjReqAnimByFlags(HSD_JObj_p8* jobj, unsigned int flags, float frame);
+typedef struct KartDriverJoints {
+unsigned char pad000[0xE8];
+HSD_JObj_p8 *joints[18];
+} KartDriverJoints;
 extern char lbl_806D2548_p8[7];
 extern char lbl_806D2550_p8[5];
-extern void __assert(const char *file_p8, int line_p8, const char *expr_p8);
-extern void HSD_JObjSetupMatrixSub_p8(HSD_JObj_p8 *jobj_p8);
-static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj_p8 *jobj_p8)
+extern void __assert(const char *file, int line, const char *expr);
+extern void HSD_JObjSetupMatrixSub_p8(HSD_JObj_p8 *jobj);
+static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj_p8 *jobj)
 {
-unsigned char result_p8;
-if (jobj_p8 == 0) {
+unsigned char result;
+if (jobj == 0) {
 __assert(lbl_806D2548_p8, 0x25D, lbl_806D2550_p8);
 }
-result_p8 = 0;
-if (!(jobj_p8->flags_p8 & 0x00800000) && (jobj_p8->flags_p8 & 0x40)) {
-result_p8 = 1;
+result = 0;
+if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
+result = 1;
 }
-return result_p8;
+return result;
 }
-static inline void HSD_JObjSetupMatrix_p8(HSD_JObj_p8 *jobj_p8)
+static inline void HSD_JObjSetupMatrix(HSD_JObj_p8 *jobj)
 {
-if (jobj_p8 == 0) {
+if (jobj == 0) {
 return;
 }
-if (HSD_JObjMtxIsDirty_p8(jobj_p8)) {
-HSD_JObjSetupMatrixSub_p8(jobj_p8);
+if (HSD_JObjMtxIsDirty_p8(jobj)) {
+HSD_JObjSetupMatrixSub_p8(jobj);
 }
 }
-static inline float (*HSD_JObjGetMtxPtr_p8(HSD_JObj_p8 *jobj_p8))[4]
+static inline float (*HSD_JObjGetMtxPtr(HSD_JObj_p8 *jobj))[4]
 {
-if (jobj_p8 == 0) {
+if (jobj == 0) {
 __assert(lbl_806D2548_p8, 0x47C, lbl_806D2550_p8);
 }
-HSD_JObjSetupMatrix_p8(jobj_p8);
-return (float (*)[4])((char *)jobj_p8 + 0x44);
+HSD_JObjSetupMatrix(jobj);
+return (float (*)[4])((char *)jobj + 0x44);
 }
-static inline float (*JointMatrix_p8(HSD_JObj_p8 *jobj_p8))[4]
+static inline float (*JointMatrix_p8(HSD_JObj_p8 *jobj))[4]
 {
-return jobj_p8 == 0 ? 0 : HSD_JObjGetMtxPtr_p8(jobj_p8);
+return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
 
 #pragma exceptions on
 
-float (*KartDriver_GetJointByIdx_p8(KartDriverJoints_p8 *driver_p8, int idx_p8))[4]
+float (*KartDriver_GetJointByIdx_p8(KartDriverJoints *driver, int idx))[4]
 {
-if (idx_p8 == 0) {
-return JointMatrix_p8(driver_p8->joints_p8[0]);
+if (idx == 0) {
+return JointMatrix_p8(driver->joints[0]);
 }
-if (idx_p8 == 1) {
-return JointMatrix_p8(driver_p8->joints_p8[1]);
+if (idx == 1) {
+return JointMatrix_p8(driver->joints[1]);
 }
-if (idx_p8 == 2) {
-return JointMatrix_p8(driver_p8->joints_p8[2]);
+if (idx == 2) {
+return JointMatrix_p8(driver->joints[2]);
 }
-if (idx_p8 == 3) {
-return JointMatrix_p8(driver_p8->joints_p8[3]);
+if (idx == 3) {
+return JointMatrix_p8(driver->joints[3]);
 }
-if (idx_p8 == 4) {
-return JointMatrix_p8(driver_p8->joints_p8[4]);
+if (idx == 4) {
+return JointMatrix_p8(driver->joints[4]);
 }
-if (idx_p8 == 5) {
-return JointMatrix_p8(driver_p8->joints_p8[5]);
+if (idx == 5) {
+return JointMatrix_p8(driver->joints[5]);
 }
-if (idx_p8 == 6) {
-return JointMatrix_p8(driver_p8->joints_p8[6]);
+if (idx == 6) {
+return JointMatrix_p8(driver->joints[6]);
 }
-if (idx_p8 == 7) {
-return JointMatrix_p8(driver_p8->joints_p8[7]);
+if (idx == 7) {
+return JointMatrix_p8(driver->joints[7]);
 }
-if (idx_p8 == 8) {
-return JointMatrix_p8(driver_p8->joints_p8[9]);
+if (idx == 8) {
+return JointMatrix_p8(driver->joints[9]);
 }
-if (idx_p8 == 9) {
-return JointMatrix_p8(driver_p8->joints_p8[10]);
+if (idx == 9) {
+return JointMatrix_p8(driver->joints[10]);
 }
-if (idx_p8 == 12) {
-return JointMatrix_p8(driver_p8->joints_p8[13]);
+if (idx == 12) {
+return JointMatrix_p8(driver->joints[13]);
 }
-if (idx_p8 == 13) {
-return JointMatrix_p8(driver_p8->joints_p8[14]);
+if (idx == 13) {
+return JointMatrix_p8(driver->joints[14]);
 }
-if (idx_p8 == 14) {
-return JointMatrix_p8(driver_p8->joints_p8[15]);
+if (idx == 14) {
+return JointMatrix_p8(driver->joints[15]);
 }
-if (idx_p8 == 15) {
-return JointMatrix_p8(driver_p8->joints_p8[16]);
+if (idx == 15) {
+return JointMatrix_p8(driver->joints[16]);
 }
-if (idx_p8 == 16 && driver_p8->joints_p8[17] != 0) {
-return JointMatrix_p8(driver_p8->joints_p8[17]);
+if (idx == 16 && driver->joints[17] != 0) {
+return JointMatrix_p8(driver->joints[17]);
 }
-if (idx_p8 == 10) {
-return JointMatrix_p8(driver_p8->joints_p8[11]);
+if (idx == 10) {
+return JointMatrix_p8(driver->joints[11]);
 }
-if (idx_p8 == 11) {
-return JointMatrix_p8(driver_p8->joints_p8[12]);
+if (idx == 11) {
+return JointMatrix_p8(driver->joints[12]);
 }
 return 0;
 }
@@ -2051,7 +2044,6 @@ return 1;
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 struct Vec3;
-typedef struct HSD_JObj HSD_JObj;
 struct Accessory_p11;
 struct DriverTail_p11;
 struct EffectState_p11;
@@ -2159,10 +2151,6 @@ struct KartHelper *helper378;
 unsigned char pad_37C[0x4];
 struct KartHelper *helper380;
 };
-extern char lbl_806D2548[7];
-extern char lbl_806D2550[5];
-extern void __assert(const char *file, int line, const char *cond);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 static inline int HSD_JObjMtxIsDirty_p11(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -2208,7 +2196,6 @@ return 1;
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 struct Vec3;
-typedef struct HSD_JObj HSD_JObj;
 struct Accessory_p12;
 struct DriverTail_p12;
 struct EffectState_p12;
@@ -2316,10 +2303,6 @@ struct KartHelper *helper378;
 unsigned char pad_37C[0x4];
 struct KartHelper *helper380;
 };
-extern char lbl_806D2548[7];
-extern char lbl_806D2550[5];
-extern void __assert(const char *file, int line, const char *cond);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 static inline int HSD_JObjMtxIsDirty_p12(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -2365,7 +2348,6 @@ return 1;
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 struct Vec3;
-typedef struct HSD_JObj HSD_JObj;
 struct Accessory_p13;
 struct DriverTail_p13;
 struct EffectState_p13;
@@ -2473,10 +2455,6 @@ struct KartHelper *helper378;
 unsigned char pad_37C[0x4];
 struct KartHelper *helper380;
 };
-extern char lbl_806D2548[7];
-extern char lbl_806D2550[5];
-extern void __assert(const char *file, int line, const char *cond);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 static inline int HSD_JObjMtxIsDirty_p13(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -2522,7 +2500,6 @@ return 1;
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 struct Vec3;
-typedef struct HSD_JObj HSD_JObj;
 struct Accessory_p14;
 struct DriverTail_p14;
 struct EffectState_p14;
@@ -2630,11 +2607,7 @@ struct KartHelper *helper378;
 unsigned char pad_37C[0x4];
 struct KartHelper *helper380;
 };
-extern char lbl_806D2548[7];
-extern char lbl_806D2550[5];
 extern char KartDriver_InitFull_rodata_802EADBC_p14[];
-extern void __assert(const char *file, int line, const char *cond);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 static inline int HSD_JObjMtxIsDirty_p14(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -2695,7 +2668,6 @@ return 1;
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 struct Vec3;
-typedef struct HSD_JObj HSD_JObj;
 struct Accessory_p15;
 struct DriverTail_p15;
 struct EffectState_p15;
@@ -2803,10 +2775,6 @@ struct KartHelper *helper378;
 unsigned char pad_37C[0x4];
 struct KartHelper *helper380;
 };
-extern char lbl_806D2548[7];
-extern char lbl_806D2550[5];
-extern void __assert(const char *file, int line, const char *cond);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 static inline int HSD_JObjMtxIsDirty_p15(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -3365,7 +3333,6 @@ return 1;
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 struct Vec3;
-typedef struct HSD_JObj HSD_JObj;
 struct Accessory_p20;
 struct DriverTail_p20;
 struct EffectState_p20;
@@ -3473,11 +3440,7 @@ struct KartHelper *helper378;
 unsigned char pad_37C[0x4];
 struct KartHelper *helper380;
 };
-extern char lbl_806D2548[7];
-extern char lbl_806D2550[5];
 extern char KartDriver_InitFull_rodata_802EADBC_p20[];
-extern void __assert(const char *file, int line, const char *cond);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 extern void KartTireFX_SetPitch(void *fx, float pitch);
 static inline int HSD_JObjMtxIsDirty_p20(HSD_JObj *jobj)
 {
@@ -4198,517 +4161,510 @@ KartDriver_Render_p26(driver, mode, context);
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-typedef struct HSD_AObj_p27 HSD_AObj_p27;
-typedef struct HSD_DObj_p27 HSD_DObj_p27;
-typedef struct HSD_RObj_p27 HSD_RObj_p27;
 typedef struct HSD_JObj_p27 {
-char _pad_00_p27[0x08];
-struct HSD_JObj_p27* next_p27;
-char _pad_0c_p27[0x04];
-struct HSD_JObj_p27* child_p27;
-unsigned int flags_p27;
-HSD_DObj_p27* dobj_p27;
-float rotateX_p27;
-char _pad_20_p27[0x1C];
-float translateY_p27;
-char _pad_40_p27[0x4];
-float mtx_p27[3][4];
-char _pad_74_p27[0x8];
-HSD_AObj_p27* aobj_p27;
-HSD_RObj_p27* robj_p27;
-char _pad_84_p27[0x4];
+char _pad_00[0x08];
+struct HSD_JObj_p27* next;
+char _pad_0c[0x04];
+struct HSD_JObj_p27* child;
+unsigned int flags;
+HSD_DObj* dobj;
+float rotateX;
+char _pad_20[0x1C];
+float translateY;
+char _pad_40[0x4];
+float mtx[3][4];
+char _pad_74[0x8];
+HSD_AObj* aobj;
+HSD_RObj* robj;
+char _pad_84[0x4];
 } HSD_JObj_p27;
-extern void HSD_AObjReqAnim_p27(HSD_AObj_p27* aobj_p27, float frame_p27);
-extern void HSD_DObjReqAnimAllByFlags_p27(HSD_DObj_p27* dobj_p27, float frame_p27, unsigned int flags_p27);
-extern void HSD_RObjReqAnimAllByFlags_p27(HSD_RObj_p27* robj_p27, float frame_p27, unsigned int flags_p27);
-void HSD_JObjReqAnimByFlags_p27(HSD_JObj_p27* jobj_p27, unsigned int flags_p27, float frame_p27);
-typedef float Mtx_p27[3][4];
-typedef struct Vec3f_p27 {
-float x_p27;
-float y_p27;
-float z_p27;
-} Vec3f_p27;
-struct RenderFlags_p27 { char pad_p27[0x10]; unsigned long long bits_p27; };
-struct RenderVisibility_p27 { char pad_p27[0x14]; unsigned char a_p27, b_p27; };
-struct RenderOverlay_p27 { char pad_p27[4]; unsigned char active_p27; char pad5_p27[3]; float x_p27, y_p27; };
-struct RenderItemState_p27 {
-void * root_p27;
-char pad004_p27[0x8];
-void * output_p27;
-void * primary_p27;
-void * secondary_p27;
-void * accessory_p27;
-char pad01c_p27[0x4];
-void * effect_p27;
-void * animations_p27[49];
-char pad0e8_p27[0x20];
-HSD_JObj_p27 * bounceJoint_p27;
-HSD_JObj_p27 * leftJoint_p27;
-HSD_JObj_p27 * rightJoint_p27;
-char pad114_p27[0x1C];
-HSD_JObj_p27 * face0_p27;
-HSD_JObj_p27 * face1_p27;
-HSD_JObj_p27 * face2_p27;
-char pad13c_p27[0x14];
-HSD_JObj_p27 * effectJoint_p27;
-HSD_JObj_p27 * bindingJoint_p27;
-char pad158_p27[0x10];
-void * field168_p27;
-char pad16c_p27[0x4];
-float field170_p27;
-char pad174_p27[0x8];
-float (*worldMatrix_p27)[4];
-float matrix_p27[3][4];
-char pad1b0_p27[0x8];
-int countdown_p27;
-char pad1bc_p27[0x4];
-float steering_p27;
-float smoothSteering_p27;
-float turnBlend_p27;
-float frameStep_p27;
-float blendStep_p27;
-float stateBlend_p27;
-float returnBlendStep_p27;
-float returnBlend_p27;
-float frame_p27;
-float frameEnd_p27;
-int active_p27;
-int previousState_p27;
-int state_p27;
-char pad1f4_p27[0x4];
-int character_p27;
-char pad1fc_p27[0x8];
-unsigned char stateDone_p27;
-unsigned char cleanup_p27;
-char pad206_p27[0x96];
-void * itemDisplay_p27;
-char pad2a0_p27[0x4];
-int animIndex_p27;
-signed char face_p27;
-signed char lastFace_p27;
-char pad2aa_p27[0x7];
-unsigned char field2b1_p27;
-unsigned char field2b2_p27;
-char pad2b3_p27[0xD];
-int item_p27;
-char pad2c4_p27[0xC];
-unsigned char hasSecondary_p27;
-char pad2d1_p27[0x3];
-float turnTransition_p27;
-int turnBank_p27;
-void * slots_p27[10];
-RenderFlags_p27 * flags_p27;
-char pad308_p27[0x4];
-void * tireFx_p27;
-char pad310_p27[0x8];
-float bouncePhase_p27;
-float sway_p27;
-float swayPhase_p27;
-float leftY_p27;
-float rightY_p27;
-void * itemEffects_p27;
-char pad330_p27[0x8];
-Vec3f_p27 velocity_p27;
-RenderVisibility_p27 * visibility_p27;
-char pad348_p27[0x14];
-void * helper35C_p27;
-RenderOverlay_p27 * overlay_p27;
-char pad364_p27[0x4];
-unsigned char freezeAnim_p27;
-char pad369_p27[0xB];
-int field374_p27;
-void * field378_p27;
-float idleFrameStep_p27;
-void * field380_p27;
+void HSD_JObjReqAnimByFlags(HSD_JObj_p27* jobj, unsigned int flags, float frame);
+typedef struct Vec3f {
+float x;
+float y;
+float z;
+} Vec3f;
+struct RenderFlags { char pad[0x10]; unsigned long long bits; };
+struct RenderVisibility { char pad[0x14]; unsigned char a, b; };
+struct RenderOverlay { char pad[4]; unsigned char active; char pad5[3]; float x, y; };
+struct RenderItemState {
+void * root;
+char pad004[0x8];
+void * output;
+void * primary;
+void * secondary;
+void * accessory;
+char pad01c[0x4];
+void * effect;
+void * animations[49];
+char pad0e8[0x20];
+HSD_JObj_p27 * bounceJoint;
+HSD_JObj_p27 * leftJoint;
+HSD_JObj_p27 * rightJoint;
+char pad114[0x1C];
+HSD_JObj_p27 * face0;
+HSD_JObj_p27 * face1;
+HSD_JObj_p27 * face2;
+char pad13c[0x14];
+HSD_JObj_p27 * effectJoint;
+HSD_JObj_p27 * bindingJoint;
+char pad158[0x10];
+void * field168;
+char pad16c[0x4];
+float field170;
+char pad174[0x8];
+float (*worldMatrix)[4];
+float matrix[3][4];
+char pad1b0[0x8];
+int countdown;
+char pad1bc[0x4];
+float steering;
+float smoothSteering;
+float turnBlend;
+float frameStep;
+float blendStep;
+float stateBlend;
+float returnBlendStep;
+float returnBlend;
+float frame;
+float frameEnd;
+int active;
+int previousState;
+int state;
+char pad1f4[0x4];
+int character;
+char pad1fc[0x8];
+unsigned char stateDone;
+unsigned char cleanup;
+char pad206[0x96];
+void * itemDisplay;
+char pad2a0[0x4];
+int animIndex;
+signed char face;
+signed char lastFace;
+char pad2aa[0x7];
+unsigned char field2b1;
+unsigned char field2b2;
+char pad2b3[0xD];
+int item;
+char pad2c4[0xC];
+unsigned char hasSecondary;
+char pad2d1[0x3];
+float turnTransition;
+int turnBank;
+void * slots[10];
+RenderFlags * flags;
+char pad308[0x4];
+void * tireFx;
+char pad310[0x8];
+float bouncePhase;
+float sway;
+float swayPhase;
+float leftY;
+float rightY;
+void * itemEffects;
+char pad330[0x8];
+Vec3f velocity;
+RenderVisibility * visibility;
+char pad348[0x14];
+void * helper35C;
+RenderOverlay * overlay;
+char pad364[0x4];
+unsigned char freezeAnim;
+char pad369[0xB];
+int field374;
+void * field378;
+float idleFrameStep;
+void * field380;
 };
 extern "C"{
-unsigned int OSGetTick_p27(void);
-void Profiler_RecordFrame_p27(int, float);
-void C_MTXTrans_p27(Mtx_p27, float, float, float);
-void C_MTXConcat_p27(const Mtx_p27, const Mtx_p27, Mtx_p27);
-void PSMTXCopy_p27(const Mtx_p27, Mtx_p27);
-void Object_DriveAnimMatrix_p27(void *);
+unsigned int OSGetTick(void);
+void Profiler_RecordFrame(int, float);
+void C_MTXTrans(Mtx, float, float, float);
+void C_MTXConcat(const Mtx, const Mtx, Mtx);
+void PSMTXCopy(const Mtx, Mtx);
+void Object_DriveAnimMatrix(void *);
 void Object_DriveAnimAndSkin_p27(void *, float, float, void *);
 HSD_JObj_p27 *Archive_GetRootJObj_p27(void *);
 void ObjectTree_BlendOrCopy_Timed_p27(void *, HSD_JObj_p27 *, HSD_JObj_p27 *, HSD_JObj_p27 *, float);
 /* The character table row (as CharacterEntry_p4): the end frames of the
  * state 42 and 43 animations. */
 typedef struct CharacterEntry_p27 {
-unsigned char pad_000_p27[0x1C];
-float endFrame42_p27;
-unsigned char pad_020_p27[0x4];
-float endFrame43_p27;
+unsigned char pad_000[0x1C];
+float endFrame42;
+unsigned char pad_020[0x4];
+float endFrame43;
 } CharacterEntry_p27;
 CharacterEntry_p27 *GetCharacterDataEntry_p27(int);
-void clNormal3D_Exec_p27(void *);
-void Object_SetAnimBinding_p27(void *, const Mtx_p27, int);
-void Object_BindMatrixSource_p27(void *, const Mtx_p27, int);
+void clNormal3D_Exec(void *);
+void Object_SetAnimBinding(void *, const Mtx, int);
+void Object_BindMatrixSource_p27(void *, const Mtx, int);
 void HSD_JObjSetupMatrixSub_p27(HSD_JObj_p27 *);
 void HSD_JObjSetMtxDirtySub_p27(HSD_JObj_p27 *);
 void __assert(const char *, int, const char *);
 void JObj_Hide_p27(void *, HSD_JObj_p27 *, int);
 void JObj_Show_p27(void *, HSD_JObj_p27 *, int);
-float LUT_Sin12Bit_p27(float);
-void KartTireFX_AddSpinBoth_p27(void *, float);
-void KartDriver_SetEulerY_4Joints_LastMirrored_p27(RenderItemState_p27 *, float);
-void ItemEffectMgr_TickPickLowestTimer_p27(void *);
-int *ItemEffectMgr_GetPickedSlot_p27(void *);
-void fn_80173B68_p27(void *, int);
-void fn_80173C34_p27(void *);
-void fn_80173BE8_p27(void *);
-void RenderObj_CleanupItem_p27(RenderItemState_p27 *, int);
-void ItemHandler_Star_p27(RenderItemState_p27 *, int);
-void ItemHandler_Shell_p27(RenderItemState_p27 *);
-void KartItem_TickTrailingFx_p27(RenderItemState_p27 *);
-void KartItem_TickStunStateMachine_p27(RenderItemState_p27 *);
-void KartItem_TickEffectStage_a_p27(RenderItemState_p27 *);
-void KartItem_TickEffectStage_b_p27(RenderItemState_p27 *);
-unsigned char ISESlot_IsActive_p27(void *);
-void ISESlot_FrameUpdate_p27(void *);
-float Object_GetField8_p27(void *);
-float Vec3_Magnitude_p27(const Vec3f_p27 *);
-void Object_SetField8_10_14_p27(void *, float, float, float);
-void AnimState_UpdateEquipped_p27(RenderItemState_p27 *);
-void fn_80231D50_p27(void *);
+float LUT_Sin12Bit(float);
+void KartTireFX_AddSpinBoth(void *, float);
+void KartDriver_SetEulerY_4Joints_LastMirrored_p27(RenderItemState *, float);
+void ItemEffectMgr_TickPickLowestTimer(void *);
+int *ItemEffectMgr_GetPickedSlot(void *);
+void fn_80173B68(void *, int);
+void fn_80173C34(void *);
+void fn_80173BE8(void *);
+void RenderObj_CleanupItem(RenderItemState *, int);
+void ItemHandler_Star(RenderItemState *, int);
+void ItemHandler_Shell(RenderItemState *);
+void KartItem_TickTrailingFx(RenderItemState *);
+void KartItem_TickStunStateMachine(RenderItemState *);
+void KartItem_TickEffectStage_a(RenderItemState *);
+void KartItem_TickEffectStage_b(RenderItemState *);
+unsigned char ISESlot_IsActive(void *);
+void ISESlot_FrameUpdate(void *);
+float Object_GetField8(void *);
+float Vec3_Magnitude(const Vec3f *);
+void Object_SetField8_10_14(void *, float, float, float);
+void AnimState_UpdateEquipped(RenderItemState *);
+void fn_80231D50(void *);
 float (*Object_GetJObjLocalMatrix_p27(void *))[4];
-void *GetCourseScene3D_p27(void);
-float (*CObj_GetViewMatrix_Cached_p27(void *))[4];
-void Vec3_Normalize_p27(Vec3f_p27 *, Vec3f_p27 *);
-float Vec3_Dot_p27(const Vec3f_p27 *, const Vec3f_p27 *);
-void fn_80245704_p27(void *);
-void fn_8024F618_p27(void *);
-void fn_80250984_p27(void *);
-extern unsigned char g_finalLapCoinJumpEnabled_p27;
+void *GetCourseScene3D(void);
+float (*CObj_GetViewMatrix_Cached(void *))[4];
+void Vec3_Normalize(Vec3f *, Vec3f *);
+float Vec3_Dot(const Vec3f *, const Vec3f *);
+void fn_80245704(void *);
+void fn_8024F618(void *);
+void fn_80250984(void *);
+extern unsigned char g_finalLapCoinJumpEnabled;
 extern const char lbl_806D2548_p27[8], lbl_806D2550_p27[5], KartDriver_InitFull_rodata_802EADBC_p27[];
-extern float lbl_806CF018_p27;
-extern const float lbl_806D2540_p27, lbl_806D256C_p27, lbl_806D2570_p27;
-extern const float lbl_806D2574_p27, lbl_806D257C_p27, lbl_806D2590_p27;
-extern const float lbl_806D25B8_p27, lbl_806D25CC_p27, lbl_806D25E0_p27;
-extern const float lbl_806D25F0_p27, lbl_806D25F4_p27, lbl_806D25F8_p27, lbl_806D25FC_p27;
-extern const float lbl_806D2600_p27, lbl_806D2604_p27, lbl_806D2608_p27, lbl_806D260C_p27;
-extern const float lbl_806D2610_p27, lbl_806D2614_p27, lbl_806D2618_p27;
-extern const double lbl_806D2620_p27;
-extern const float lbl_806D2628_p27, lbl_806D262C_p27, lbl_806D2630_p27;
-extern const float lbl_806D2634_p27, lbl_806D2638_p27;
+extern float lbl_806CF018;
+extern const float lbl_806D2540, lbl_806D256C, lbl_806D2570;
+extern const float lbl_806D2574, lbl_806D257C, lbl_806D2590;
+extern const float lbl_806D25B8, lbl_806D25CC, lbl_806D25E0;
+extern const float lbl_806D25F0, lbl_806D25F4, lbl_806D25F8, lbl_806D25FC;
+extern const float lbl_806D2600, lbl_806D2604, lbl_806D2608, lbl_806D260C;
+extern const float lbl_806D2610, lbl_806D2614, lbl_806D2618;
+extern const double lbl_806D2620;
+extern const float lbl_806D2628, lbl_806D262C, lbl_806D2630;
+extern const float lbl_806D2634, lbl_806D2638;
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
-static inline unsigned char MatrixDirty_p27(HSD_JObj_p27 *joint_p27) {
-unsigned int flags_p27;
-unsigned char dirty_p27;
-if (!joint_p27) __assert(lbl_806D2548_p27, 0x25D, lbl_806D2550_p27);
-flags_p27 = joint_p27->flags_p27;
-dirty_p27 = 0;
-if (!(flags_p27 & 0x00800000) && (flags_p27 & 0x40)) dirty_p27 = 1;
-return dirty_p27;
+static inline unsigned char MatrixDirty(HSD_JObj_p27 *joint) {
+unsigned int flags;
+unsigned char dirty;
+if (!joint) __assert(lbl_806D2548_p27, 0x25D, lbl_806D2550_p27);
+flags = joint->flags;
+dirty = 0;
+if (!(flags & 0x00800000) && (flags & 0x40)) dirty = 1;
+return dirty;
 }
-static inline float (*JointMatrix_p27(HSD_JObj_p27 *joint_p27))[4] {
-if (!joint_p27) __assert(lbl_806D2548_p27, 0x47C, lbl_806D2550_p27);
-if (joint_p27 && MatrixDirty_p27(joint_p27)) HSD_JObjSetupMatrixSub_p27(joint_p27);
-return joint_p27->mtx_p27;
+static inline float (*JointMatrix_p27(HSD_JObj_p27 *joint))[4] {
+if (!joint) __assert(lbl_806D2548_p27, 0x47C, lbl_806D2550_p27);
+if (joint && MatrixDirty(joint)) HSD_JObjSetupMatrixSub_p27(joint);
+return joint->mtx;
 }
-static inline void SetJointY_p27(HSD_JObj_p27 *joint_p27, float value_p27) {
-if (!joint_p27) __assert(lbl_806D2548_p27, 0x3C6, lbl_806D2550_p27);
-joint_p27->translateY_p27 = value_p27;
-if (!(joint_p27->flags_p27 & 0x02000000) && joint_p27 && !MatrixDirty_p27(joint_p27))
-HSD_JObjSetMtxDirtySub_p27(joint_p27);
+static inline void SetJointY(HSD_JObj_p27 *joint, float value) {
+if (!joint) __assert(lbl_806D2548_p27, 0x3C6, lbl_806D2550_p27);
+joint->translateY = value;
+if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint))
+HSD_JObjSetMtxDirtySub_p27(joint);
 }
-extern "C"int RenderObj_ItemStateMachine(RenderItemState_p27 *obj_p27, int arg_p27, float steering_p27, float spin_p27) {
-float neutralFrame_p27;
-if (!obj_p27->root_p27 || !obj_p27->output_p27) return 0;
-if (obj_p27->active_p27 == 0) return 0;
-if (obj_p27->active_p27 > 0) --obj_p27->active_p27;
-if (obj_p27->field2b2_p27 == 1) {
-obj_p27->field2b2_p27 = 0;
-obj_p27->field2b1_p27 = 0;
+extern "C"int RenderObj_ItemStateMachine(RenderItemState *obj, int arg, float steering, float spin) {
+float neutralFrame;
+if (!obj->root || !obj->output) return 0;
+if (obj->active == 0) return 0;
+if (obj->active > 0) --obj->active;
+if (obj->field2b2 == 1) {
+obj->field2b2 = 0;
+obj->field2b1 = 0;
 }
-RenderVisibility_p27 *visibility_p27 = obj_p27->visibility_p27;
-visibility_p27->a_p27 = 0;
-visibility_p27->b_p27 = 0;
-C_MTXTrans_p27(obj_p27->matrix_p27, lbl_806D2540_p27, lbl_806D2540_p27, lbl_806D2540_p27);
-C_MTXConcat_p27(obj_p27->worldMatrix_p27, obj_p27->matrix_p27, obj_p27->matrix_p27);
-Object_DriveAnimMatrix_p27(obj_p27->root_p27);
-if (obj_p27->steering_p27 > steering_p27) {
-if ((obj_p27->steering_p27 -= lbl_806CF018_p27) < steering_p27) obj_p27->steering_p27 = steering_p27;
+RenderVisibility *visibility = obj->visibility;
+visibility->a = 0;
+visibility->b = 0;
+C_MTXTrans(obj->matrix, lbl_806D2540, lbl_806D2540, lbl_806D2540);
+C_MTXConcat(obj->worldMatrix, obj->matrix, obj->matrix);
+Object_DriveAnimMatrix(obj->root);
+if (obj->steering > steering) {
+if ((obj->steering -= lbl_806CF018) < steering) obj->steering = steering;
 } else {
-if ((obj_p27->steering_p27 += lbl_806CF018_p27) > steering_p27) obj_p27->steering_p27 = steering_p27;
+if ((obj->steering += lbl_806CF018) > steering) obj->steering = steering;
 }
-obj_p27->steering_p27 = steering_p27;
-if (obj_p27->smoothSteering_p27 > steering_p27) {
-if ((obj_p27->smoothSteering_p27 -= lbl_806CF018_p27) < steering_p27) obj_p27->smoothSteering_p27 = steering_p27;
+obj->steering = steering;
+if (obj->smoothSteering > steering) {
+if ((obj->smoothSteering -= lbl_806CF018) < steering) obj->smoothSteering = steering;
 } else {
-if ((obj_p27->smoothSteering_p27 += lbl_806CF018_p27) > steering_p27) obj_p27->smoothSteering_p27 = steering_p27;
+if ((obj->smoothSteering += lbl_806CF018) > steering) obj->smoothSteering = steering;
 }
-if (lbl_806D25F0_p27 < obj_p27->smoothSteering_p27 && obj_p27->smoothSteering_p27 < lbl_806D25F4_p27) {
-if (obj_p27->turnBlend_p27 < lbl_806D2540_p27) {
-if ((obj_p27->turnBlend_p27 += lbl_806D25F8_p27) > lbl_806D2540_p27) obj_p27->turnBlend_p27 = lbl_806D2540_p27;
-} else if (obj_p27->turnBlend_p27 > lbl_806D2540_p27) {
-if ((obj_p27->turnBlend_p27 -= lbl_806D25F8_p27) < lbl_806D2540_p27) obj_p27->turnBlend_p27 = lbl_806D2540_p27;
+if (lbl_806D25F0 < obj->smoothSteering && obj->smoothSteering < lbl_806D25F4) {
+if (obj->turnBlend < lbl_806D2540) {
+if ((obj->turnBlend += lbl_806D25F8) > lbl_806D2540) obj->turnBlend = lbl_806D2540;
+} else if (obj->turnBlend > lbl_806D2540) {
+if ((obj->turnBlend -= lbl_806D25F8) < lbl_806D2540) obj->turnBlend = lbl_806D2540;
 }
-} else if (obj_p27->smoothSteering_p27 < lbl_806D2540_p27) {
-float limit_p27 = -1.0f;
-float value_p27 = obj_p27->turnBlend_p27 - lbl_806D25F8_p27;
-obj_p27->turnBlend_p27 = value_p27;
-if (value_p27 < limit_p27) obj_p27->turnBlend_p27 = -1.0f;
+} else if (obj->smoothSteering < lbl_806D2540) {
+float limit = -1.0f;
+float value = obj->turnBlend - lbl_806D25F8;
+obj->turnBlend = value;
+if (value < limit) obj->turnBlend = -1.0f;
 } else {
-float limit_p27 = 1.0f;
-float value_p27 = obj_p27->turnBlend_p27 + lbl_806D25F8_p27;
-obj_p27->turnBlend_p27 = value_p27;
-if (value_p27 > limit_p27) obj_p27->turnBlend_p27 = 1.0f;
+float limit = 1.0f;
+float value = obj->turnBlend + lbl_806D25F8;
+obj->turnBlend = value;
+if (value > limit) obj->turnBlend = 1.0f;
 }
-neutralFrame_p27 = lbl_806D2574_p27 * (lbl_806D257C_p27 - (lbl_806D2570_p27 + obj_p27->turnBlend_p27));
-if (!obj_p27->freezeAnim_p27) {
-if (obj_p27->state_p27 == 42 || obj_p27->state_p27 == 43) {
-void *anim_p27 = obj_p27->animations_p27[obj_p27->state_p27];
-ScopedTimer timer_p27(24);
-Object_DriveAnimAndSkin_p27(obj_p27->primary_p27, obj_p27->frame_p27, lbl_806D2540_p27, anim_p27);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); } ;
-float end_p27;
-if (obj_p27->state_p27 == 42) end_p27 = GetCharacterDataEntry_p27(obj_p27->character_p27)->endFrame42_p27;
-else end_p27 = GetCharacterDataEntry_p27(obj_p27->character_p27)->endFrame43_p27;
-if ((obj_p27->frame_p27 += obj_p27->frameStep_p27) >= end_p27) obj_p27->frame_p27 = lbl_806D2540_p27;
-} else if (obj_p27->state_p27 == 1) {
-ScopedTimer timer_p27(24);
-Object_DriveAnimAndSkin_p27(obj_p27->primary_p27, neutralFrame_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->animIndex_p27]);
-if (obj_p27->hasSecondary_p27) { Object_DriveAnimAndSkin_p27(obj_p27->secondary_p27, lbl_806D256C_p27, lbl_806D2540_p27, obj_p27->animations_p27[0]); { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->secondary_p27), Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), obj_p27->returnBlend_p27); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); }; } ;
-if ((obj_p27->returnBlend_p27 += obj_p27->returnBlendStep_p27) >= lbl_806D2570_p27) { obj_p27->state_p27 = 0; obj_p27->stateDone_p27 = 1; }
-} else if (obj_p27->state_p27 != 0) {
-if (obj_p27->state_p27 != -1 && obj_p27->frame_p27 < obj_p27->frameEnd_p27) {
-ScopedTimer timer_p27(24);
-Object_DriveAnimAndSkin_p27(obj_p27->primary_p27, obj_p27->frame_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->state_p27]);
-obj_p27->frame_p27 += obj_p27->frameStep_p27;
-if (obj_p27->stateBlend_p27 < lbl_806D2570_p27) {
-ScopedTimer blendTimer_p27(24);
-if (obj_p27->hasSecondary_p27) { Object_DriveAnimAndSkin_p27(obj_p27->secondary_p27, lbl_806D256C_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->previousState_p27]); { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->secondary_p27), Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), obj_p27->stateBlend_p27); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); }; } ;
-obj_p27->stateBlend_p27 += obj_p27->blendStep_p27;
+neutralFrame = lbl_806D2574 * (lbl_806D257C - (lbl_806D2570 + obj->turnBlend));
+if (!obj->freezeAnim) {
+if (obj->state == 42 || obj->state == 43) {
+void *anim = obj->animations[obj->state];
+ScopedTimer timer(24);
+Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, anim);
+{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
+float end;
+if (obj->state == 42) end = GetCharacterDataEntry_p27(obj->character)->endFrame42;
+else end = GetCharacterDataEntry_p27(obj->character)->endFrame43;
+if ((obj->frame += obj->frameStep) >= end) obj->frame = lbl_806D2540;
+} else if (obj->state == 1) {
+ScopedTimer timer(24);
+Object_DriveAnimAndSkin_p27(obj->primary, neutralFrame, lbl_806D2540, obj->animations[obj->animIndex]);
+if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[0]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->returnBlend); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+if ((obj->returnBlend += obj->returnBlendStep) >= lbl_806D2570) { obj->state = 0; obj->stateDone = 1; }
+} else if (obj->state != 0) {
+if (obj->state != -1 && obj->frame < obj->frameEnd) {
+ScopedTimer timer(24);
+Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, obj->animations[obj->state]);
+obj->frame += obj->frameStep;
+if (obj->stateBlend < lbl_806D2570) {
+ScopedTimer blendTimer(24);
+if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->previousState]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->stateBlend); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+obj->stateBlend += obj->blendStep;
 } else {
-ScopedTimer copyTimer_p27(24);
-clNormal3D_Exec_p27(obj_p27->animations_p27[obj_p27->state_p27]);
-Object_DriveAnimAndSkin_p27(obj_p27->secondary_p27, obj_p27->frame_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->state_p27]);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->secondary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); } ;
-}
-} else {
-ScopedTimer timer_p27(24);
-Object_DriveAnimAndSkin_p27(obj_p27->primary_p27, neutralFrame_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->turnBank_p27 + obj_p27->animIndex_p27]);
-if (obj_p27->hasSecondary_p27) { Object_DriveAnimAndSkin_p27(obj_p27->secondary_p27, lbl_806D256C_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->state_p27]); { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->secondary_p27), Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), obj_p27->returnBlend_p27); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); }; } ;
-obj_p27->returnBlend_p27 += obj_p27->returnBlendStep_p27;
-if (obj_p27->returnBlend_p27 >= lbl_806D2570_p27) { obj_p27->state_p27 = 0; obj_p27->stateDone_p27 = 1; }
+ScopedTimer copyTimer(24);
+clNormal3D_Exec(obj->animations[obj->state]);
+Object_DriveAnimAndSkin_p27(obj->secondary, obj->frame, lbl_806D2540, obj->animations[obj->state]);
+{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
 }
 } else {
-if (-0.26f < obj_p27->turnBlend_p27 && obj_p27->turnBlend_p27 < 0.26f && -0.26f < steering_p27 && steering_p27 < 0.26f) {
-obj_p27->turnBank_p27 = 5;
-if ((obj_p27->frame_p27 += obj_p27->idleFrameStep_p27) > lbl_806D25CC_p27) obj_p27->frame_p27 = lbl_806D2540_p27;
-ScopedTimer timer_p27(24);
-Object_DriveAnimAndSkin_p27(obj_p27->primary_p27, obj_p27->frame_p27, lbl_806D2540_p27, obj_p27->animations_p27[5 + obj_p27->animIndex_p27]);
-if (obj_p27->turnTransition_p27 < lbl_806D2570_p27) {
-ScopedTimer blendTimer_p27(24);
-if (obj_p27->hasSecondary_p27) { Object_DriveAnimAndSkin_p27(obj_p27->secondary_p27, lbl_806D256C_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->animIndex_p27]); { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->secondary_p27), Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), obj_p27->turnTransition_p27); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); }; } ;
-float limit_p27 = 1.0f;
-float value_p27 = obj_p27->turnTransition_p27 + lbl_806D25B8_p27;
-obj_p27->turnTransition_p27 = value_p27;
-if (value_p27 >= limit_p27) obj_p27->turnTransition_p27 = 1.0f;
+ScopedTimer timer(24);
+Object_DriveAnimAndSkin_p27(obj->primary, neutralFrame, lbl_806D2540, obj->animations[obj->turnBank + obj->animIndex]);
+if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->state]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->returnBlend); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+obj->returnBlend += obj->returnBlendStep;
+if (obj->returnBlend >= lbl_806D2570) { obj->state = 0; obj->stateDone = 1; }
+}
 } else {
-ScopedTimer copyTimer_p27(24);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); } ;
-}
-}
-else if (lbl_806D25FC_p27 < obj_p27->turnBlend_p27) {
-obj_p27->turnBank_p27 = 10;
-if ((obj_p27->frame_p27 += obj_p27->idleFrameStep_p27) > lbl_806D25CC_p27) obj_p27->frame_p27 = lbl_806D2540_p27;
-ScopedTimer timer_p27(24);
-Object_DriveAnimAndSkin_p27(obj_p27->primary_p27, obj_p27->frame_p27, lbl_806D2540_p27, obj_p27->animations_p27[10 + obj_p27->animIndex_p27]);
-if (obj_p27->turnTransition_p27 < lbl_806D2570_p27) {
-ScopedTimer blendTimer_p27(24);
-if (obj_p27->hasSecondary_p27) { Object_DriveAnimAndSkin_p27(obj_p27->secondary_p27, lbl_806D256C_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->animIndex_p27]); { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->secondary_p27), Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), obj_p27->turnTransition_p27); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); }; } ;
-float limit_p27 = 1.0f;
-float value_p27 = obj_p27->turnTransition_p27 + lbl_806D25B8_p27;
-obj_p27->turnTransition_p27 = value_p27;
-if (value_p27 >= limit_p27) obj_p27->turnTransition_p27 = 1.0f;
+if (-0.26f < obj->turnBlend && obj->turnBlend < 0.26f && -0.26f < steering && steering < 0.26f) {
+obj->turnBank = 5;
+if ((obj->frame += obj->idleFrameStep) > lbl_806D25CC) obj->frame = lbl_806D2540;
+ScopedTimer timer(24);
+Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, obj->animations[5 + obj->animIndex]);
+if (obj->turnTransition < lbl_806D2570) {
+ScopedTimer blendTimer(24);
+if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->animIndex]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->turnTransition); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+float limit = 1.0f;
+float value = obj->turnTransition + lbl_806D25B8;
+obj->turnTransition = value;
+if (value >= limit) obj->turnTransition = 1.0f;
 } else {
-ScopedTimer copyTimer_p27(24);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); } ;
+ScopedTimer copyTimer(24);
+{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
 }
 }
-else if (obj_p27->turnBlend_p27 < lbl_806D2600_p27) {
-obj_p27->turnBank_p27 = 15;
-if ((obj_p27->frame_p27 += obj_p27->idleFrameStep_p27) > lbl_806D25CC_p27) obj_p27->frame_p27 = lbl_806D2540_p27;
-ScopedTimer timer_p27(24);
-Object_DriveAnimAndSkin_p27(obj_p27->primary_p27, obj_p27->frame_p27, lbl_806D2540_p27, obj_p27->animations_p27[15 + obj_p27->animIndex_p27]);
-if (obj_p27->turnTransition_p27 < lbl_806D2570_p27) {
-ScopedTimer blendTimer_p27(24);
-if (obj_p27->hasSecondary_p27) { Object_DriveAnimAndSkin_p27(obj_p27->secondary_p27, lbl_806D256C_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->animIndex_p27]); { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->secondary_p27), Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), obj_p27->turnTransition_p27); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); }; } ;
-float limit_p27 = 1.0f;
-float value_p27 = obj_p27->turnTransition_p27 + lbl_806D25B8_p27;
-obj_p27->turnTransition_p27 = value_p27;
-if (value_p27 >= limit_p27) obj_p27->turnTransition_p27 = 1.0f;
+else if (lbl_806D25FC < obj->turnBlend) {
+obj->turnBank = 10;
+if ((obj->frame += obj->idleFrameStep) > lbl_806D25CC) obj->frame = lbl_806D2540;
+ScopedTimer timer(24);
+Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, obj->animations[10 + obj->animIndex]);
+if (obj->turnTransition < lbl_806D2570) {
+ScopedTimer blendTimer(24);
+if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->animIndex]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->turnTransition); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+float limit = 1.0f;
+float value = obj->turnTransition + lbl_806D25B8;
+obj->turnTransition = value;
+if (value >= limit) obj->turnTransition = 1.0f;
 } else {
-ScopedTimer copyTimer_p27(24);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); } ;
+ScopedTimer copyTimer(24);
+{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
+}
+}
+else if (obj->turnBlend < lbl_806D2600) {
+obj->turnBank = 15;
+if ((obj->frame += obj->idleFrameStep) > lbl_806D25CC) obj->frame = lbl_806D2540;
+ScopedTimer timer(24);
+Object_DriveAnimAndSkin_p27(obj->primary, obj->frame, lbl_806D2540, obj->animations[15 + obj->animIndex]);
+if (obj->turnTransition < lbl_806D2570) {
+ScopedTimer blendTimer(24);
+if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->animIndex]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), obj->turnTransition); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+float limit = 1.0f;
+float value = obj->turnTransition + lbl_806D25B8;
+obj->turnTransition = value;
+if (value >= limit) obj->turnTransition = 1.0f;
+} else {
+ScopedTimer copyTimer(24);
+{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
 }
 }
 else {
-ScopedTimer timer_p27(24);
-Object_DriveAnimAndSkin_p27(obj_p27->primary_p27, neutralFrame_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->animIndex_p27]);
-if (obj_p27->turnTransition_p27 > lbl_806D2540_p27) {
-ScopedTimer blendTimer_p27(24);
-if (obj_p27->hasSecondary_p27) { Object_DriveAnimAndSkin_p27(obj_p27->secondary_p27, lbl_806D256C_p27, lbl_806D2540_p27, obj_p27->animations_p27[obj_p27->turnBank_p27 + obj_p27->animIndex_p27]); { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->secondary_p27), Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), lbl_806D2570_p27 - obj_p27->turnTransition_p27); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); }; } ;
-float limit_p27 = 0.0f;
-float value_p27 = obj_p27->turnTransition_p27 - lbl_806D25B8_p27;
-obj_p27->turnTransition_p27 = value_p27;
-if (value_p27 <= limit_p27) {
-obj_p27->turnTransition_p27 = 0.0f;
-obj_p27->turnBank_p27 = 0;
+ScopedTimer timer(24);
+Object_DriveAnimAndSkin_p27(obj->primary, neutralFrame, lbl_806D2540, obj->animations[obj->animIndex]);
+if (obj->turnTransition > lbl_806D2540) {
+ScopedTimer blendTimer(24);
+if (obj->hasSecondary) { Object_DriveAnimAndSkin_p27(obj->secondary, lbl_806D256C, lbl_806D2540, obj->animations[obj->turnBank + obj->animIndex]); { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->secondary), Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), lbl_806D2570 - obj->turnTransition); }; } else { { ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); }; } ;
+float limit = 0.0f;
+float value = obj->turnTransition - lbl_806D25B8;
+obj->turnTransition = value;
+if (value <= limit) {
+obj->turnTransition = 0.0f;
+obj->turnBank = 0;
 }
 } else {
-ScopedTimer copyTimer_p27(24);
-{ ObjectTree_BlendOrCopy_Timed_p27(obj_p27->output_p27, Archive_GetRootJObj_p27(obj_p27->primary_p27), Archive_GetRootJObj_p27(obj_p27->output_p27), 0, lbl_806D2540_p27); } ;
+ScopedTimer copyTimer(24);
+{ ObjectTree_BlendOrCopy_Timed_p27(obj->output, Archive_GetRootJObj_p27(obj->primary), Archive_GetRootJObj_p27(obj->output), 0, lbl_806D2540); } ;
 }
 }
 }
 }
-if (obj_p27->bindingJoint_p27) {
-const float (*matrix_p27)[4];
-if (!obj_p27->bindingJoint_p27) matrix_p27 = 0;
-else matrix_p27 = JointMatrix_p27(obj_p27->bindingJoint_p27);
-Object_SetAnimBinding_p27(obj_p27->output_p27, matrix_p27, 0);
+if (obj->bindingJoint) {
+const float (*matrix)[4];
+if (!obj->bindingJoint) matrix = 0;
+else matrix = JointMatrix_p27(obj->bindingJoint);
+Object_SetAnimBinding(obj->output, matrix, 0);
 }
-Object_DriveAnimMatrix_p27(obj_p27->output_p27);
-if (obj_p27->lastFace_p27 != obj_p27->face_p27) {
-if (obj_p27->face_p27 == 2) {
-if (obj_p27->face0_p27) JObj_Hide_p27(obj_p27->output_p27, obj_p27->face0_p27, 16);
-if (obj_p27->face1_p27) JObj_Hide_p27(obj_p27->output_p27, obj_p27->face1_p27, 16);
-if (obj_p27->face2_p27) JObj_Show_p27(obj_p27->output_p27, obj_p27->face2_p27, 16);
+Object_DriveAnimMatrix(obj->output);
+if (obj->lastFace != obj->face) {
+if (obj->face == 2) {
+if (obj->face0) JObj_Hide_p27(obj->output, obj->face0, 16);
+if (obj->face1) JObj_Hide_p27(obj->output, obj->face1, 16);
+if (obj->face2) JObj_Show_p27(obj->output, obj->face2, 16);
 }
-else if (obj_p27->face_p27 == 1) {
-if (obj_p27->face0_p27) JObj_Hide_p27(obj_p27->output_p27, obj_p27->face0_p27, 16);
-if (obj_p27->face1_p27) JObj_Show_p27(obj_p27->output_p27, obj_p27->face1_p27, 16);
-if (obj_p27->face2_p27) JObj_Hide_p27(obj_p27->output_p27, obj_p27->face2_p27, 16);
+else if (obj->face == 1) {
+if (obj->face0) JObj_Hide_p27(obj->output, obj->face0, 16);
+if (obj->face1) JObj_Show_p27(obj->output, obj->face1, 16);
+if (obj->face2) JObj_Hide_p27(obj->output, obj->face2, 16);
 }
 else {
-if (obj_p27->face0_p27) JObj_Show_p27(obj_p27->output_p27, obj_p27->face0_p27, 16);
-if (obj_p27->face1_p27) JObj_Hide_p27(obj_p27->output_p27, obj_p27->face1_p27, 16);
-if (obj_p27->face2_p27) JObj_Hide_p27(obj_p27->output_p27, obj_p27->face2_p27, 16);
+if (obj->face0) JObj_Show_p27(obj->output, obj->face0, 16);
+if (obj->face1) JObj_Hide_p27(obj->output, obj->face1, 16);
+if (obj->face2) JObj_Hide_p27(obj->output, obj->face2, 16);
 }
-obj_p27->lastFace_p27 = obj_p27->face_p27;
+obj->lastFace = obj->face;
 }
-if (obj_p27->state_p27 != 42 && obj_p27->state_p27 != 43 && obj_p27->animIndex_p27 == 0) obj_p27->face_p27 = 0;
-obj_p27->swayPhase_p27 += lbl_806D2604_p27;
-float swayY_p27 = obj_p27->sway_p27 * LUT_Sin12Bit_p27(obj_p27->swayPhase_p27);
-swayY_p27 = lbl_806D2608_p27 * swayY_p27;
-steering_p27 = swayY_p27 + obj_p27->leftY_p27;
-SetJointY_p27(obj_p27->leftJoint_p27, steering_p27);
-swayY_p27 = obj_p27->sway_p27 * LUT_Sin12Bit_p27(obj_p27->swayPhase_p27);
-swayY_p27 = lbl_806D260C_p27 * swayY_p27;
-steering_p27 = swayY_p27 + obj_p27->rightY_p27;
-SetJointY_p27(obj_p27->rightJoint_p27, steering_p27);
-if (obj_p27->root_p27 && obj_p27->output_p27 && obj_p27->tireFx_p27) KartTireFX_AddSpinBoth_p27(obj_p27->tireFx_p27, spin_p27);
-KartDriver_SetEulerY_4Joints_LastMirrored_p27(obj_p27, lbl_806D2610_p27 * obj_p27->steering_p27);
-signed char itemType_p27 = ItemClass_LookupBounded(obj_p27->item_p27)->equipEffect;
-if (obj_p27->item_p27 == 0x6C) itemType_p27 = 6;
-else if (obj_p27->item_p27 == 0x6D) itemType_p27 = 6;
-else if (obj_p27->item_p27 == 0x6E) itemType_p27 = 6;
-if (obj_p27->itemEffects_p27) ItemEffectMgr_TickPickLowestTimer_p27(obj_p27->itemEffects_p27);
-if (obj_p27->item_p27 >= 0 && itemType_p27 == 6 && obj_p27->itemEffects_p27) {
-if (!ItemEffectMgr_GetPickedSlot_p27(obj_p27->itemEffects_p27)) {
-fn_80173B68_p27(obj_p27->itemDisplay_p27, 0);
-fn_80173C34_p27(obj_p27->itemDisplay_p27);
-} else if (ItemEffectMgr_GetPickedSlot_p27(obj_p27->itemEffects_p27)[3] <= 1) {
-int id_p27 = ItemEffectMgr_GetPickedSlot_p27(obj_p27->itemEffects_p27)[0];
-if ((unsigned int)id_p27 == 0xFFFFFFFFU) {
-fn_80173B68_p27(obj_p27->itemDisplay_p27, 0);
-fn_80173BE8_p27(obj_p27->itemDisplay_p27);
+if (obj->state != 42 && obj->state != 43 && obj->animIndex == 0) obj->face = 0;
+obj->swayPhase += lbl_806D2604;
+float swayY = obj->sway * LUT_Sin12Bit(obj->swayPhase);
+swayY = lbl_806D2608 * swayY;
+steering = swayY + obj->leftY;
+SetJointY(obj->leftJoint, steering);
+swayY = obj->sway * LUT_Sin12Bit(obj->swayPhase);
+swayY = lbl_806D260C * swayY;
+steering = swayY + obj->rightY;
+SetJointY(obj->rightJoint, steering);
+if (obj->root && obj->output && obj->tireFx) KartTireFX_AddSpinBoth(obj->tireFx, spin);
+KartDriver_SetEulerY_4Joints_LastMirrored_p27(obj, lbl_806D2610 * obj->steering);
+signed char itemType = ItemClass_LookupBounded(obj->item)->equipEffect;
+if (obj->item == 0x6C) itemType = 6;
+else if (obj->item == 0x6D) itemType = 6;
+else if (obj->item == 0x6E) itemType = 6;
+if (obj->itemEffects) ItemEffectMgr_TickPickLowestTimer(obj->itemEffects);
+if (obj->item >= 0 && itemType == 6 && obj->itemEffects) {
+if (!ItemEffectMgr_GetPickedSlot(obj->itemEffects)) {
+fn_80173B68(obj->itemDisplay, 0);
+fn_80173C34(obj->itemDisplay);
+} else if (ItemEffectMgr_GetPickedSlot(obj->itemEffects)[3] <= 1) {
+int id = ItemEffectMgr_GetPickedSlot(obj->itemEffects)[0];
+if ((unsigned int)id == 0xFFFFFFFFU) {
+fn_80173B68(obj->itemDisplay, 0);
+fn_80173BE8(obj->itemDisplay);
 } else {
-fn_80173B68_p27(obj_p27->itemDisplay_p27, id_p27);
-fn_80173C34_p27(obj_p27->itemDisplay_p27);
+fn_80173B68(obj->itemDisplay, id);
+fn_80173C34(obj->itemDisplay);
 }
 }
 }
-if (obj_p27->cleanup_p27 == 1) RenderObj_CleanupItem_p27(obj_p27, 6);
-else if (obj_p27->item_p27 == 0x2C) ItemHandler_Star_p27(obj_p27, arg_p27);
-else if (obj_p27->state_p27 == 0x2D && obj_p27->item_p27 == 0xB) ItemHandler_Shell_p27(obj_p27);
-else if (obj_p27->state_p27 == 0x2E && obj_p27->item_p27 == 0xD) RenderObj_CleanupItem_p27(obj_p27, 5);
-else if (obj_p27->state_p27 == 0x2F && obj_p27->item_p27 == 0x51) RenderObj_CleanupItem_p27(obj_p27, 5);
-else if (obj_p27->state_p27 == 0x2D && obj_p27->item_p27 == 0x15) RenderObj_CleanupItem_p27(obj_p27, 5);
-else if (obj_p27->state_p27 == 0x2D && obj_p27->item_p27 == 0x14) RenderObj_CleanupItem_p27(obj_p27, 5);
-else if (obj_p27->state_p27 == 0x2F && obj_p27->item_p27 == 0x12) KartItem_TickTrailingFx_p27(obj_p27);
-else if (obj_p27->state_p27 == 0x2D && obj_p27->item_p27 == 0x37) RenderObj_CleanupItem_p27(obj_p27, 5);
-else if (obj_p27->state_p27 == 0x2F && obj_p27->item_p27 == 0x13) RenderObj_CleanupItem_p27(obj_p27, 5);
-else if (obj_p27->state_p27 == 0x30 && obj_p27->item_p27 == 0x2A) KartItem_TickStunStateMachine_p27(obj_p27);
-else if (obj_p27->state_p27 == 0x2D && obj_p27->item_p27 == 0xF) RenderObj_CleanupItem_p27(obj_p27, 5);
-else if (obj_p27->state_p27 == 0x2D && obj_p27->item_p27 == 0x7A) KartItem_TickEffectStage_a_p27(obj_p27);
-else if (obj_p27->state_p27 == 0x17) RenderObj_CleanupItem_p27(obj_p27, 5);
-else if (obj_p27->state_p27 == 0x1C) RenderObj_CleanupItem_p27(obj_p27, 6);
-else if (obj_p27->state_p27 == 0x26) RenderObj_CleanupItem_p27(obj_p27, 3);
-else if (obj_p27->state_p27 == 0x1D) RenderObj_CleanupItem_p27(obj_p27, 5);
-else if (obj_p27->state_p27 == 0x28) KartItem_TickEffectStage_b_p27(obj_p27);
-for (int i_p27 = 0; i_p27 < 10; ++i_p27) {
-if (ISESlot_IsActive_p27(obj_p27->slots_p27[i_p27]) == 1) ISESlot_FrameUpdate_p27(obj_p27->slots_p27[i_p27]);
+if (obj->cleanup == 1) RenderObj_CleanupItem(obj, 6);
+else if (obj->item == 0x2C) ItemHandler_Star(obj, arg);
+else if (obj->state == 0x2D && obj->item == 0xB) ItemHandler_Shell(obj);
+else if (obj->state == 0x2E && obj->item == 0xD) RenderObj_CleanupItem(obj, 5);
+else if (obj->state == 0x2F && obj->item == 0x51) RenderObj_CleanupItem(obj, 5);
+else if (obj->state == 0x2D && obj->item == 0x15) RenderObj_CleanupItem(obj, 5);
+else if (obj->state == 0x2D && obj->item == 0x14) RenderObj_CleanupItem(obj, 5);
+else if (obj->state == 0x2F && obj->item == 0x12) KartItem_TickTrailingFx(obj);
+else if (obj->state == 0x2D && obj->item == 0x37) RenderObj_CleanupItem(obj, 5);
+else if (obj->state == 0x2F && obj->item == 0x13) RenderObj_CleanupItem(obj, 5);
+else if (obj->state == 0x30 && obj->item == 0x2A) KartItem_TickStunStateMachine(obj);
+else if (obj->state == 0x2D && obj->item == 0xF) RenderObj_CleanupItem(obj, 5);
+else if (obj->state == 0x2D && obj->item == 0x7A) KartItem_TickEffectStage_a(obj);
+else if (obj->state == 0x17) RenderObj_CleanupItem(obj, 5);
+else if (obj->state == 0x1C) RenderObj_CleanupItem(obj, 6);
+else if (obj->state == 0x26) RenderObj_CleanupItem(obj, 3);
+else if (obj->state == 0x1D) RenderObj_CleanupItem(obj, 5);
+else if (obj->state == 0x28) KartItem_TickEffectStage_b(obj);
+for (int i = 0; i < 10; ++i) {
+if (ISESlot_IsActive(obj->slots[i]) == 1) ISESlot_FrameUpdate(obj->slots[i]);
 }
-if (obj_p27->accessory_p27) {
-if (!(obj_p27->flags_p27->bits_p27 & 0x8000000000ULL) &&
-(!obj_p27->hasSecondary_p27 || !g_finalLapCoinJumpEnabled_p27)) {
-Object_BindMatrixSource_p27(obj_p27->accessory_p27, obj_p27->worldMatrix_p27, 0);
+if (obj->accessory) {
+if (!(obj->flags->bits & 0x8000000000ULL) &&
+(!obj->hasSecondary || !g_finalLapCoinJumpEnabled)) {
+Object_BindMatrixSource_p27(obj->accessory, obj->worldMatrix, 0);
 } else {
-Mtx_p27 matrix_p27;
-PSMTXCopy_p27(obj_p27->worldMatrix_p27, matrix_p27);
-matrix_p27[1][3] += lbl_806D2614_p27;
-Object_SetAnimBinding_p27(obj_p27->accessory_p27, matrix_p27, 0);
+Mtx matrix;
+PSMTXCopy(obj->worldMatrix, matrix);
+matrix[1][3] += lbl_806D2614;
+Object_SetAnimBinding(obj->accessory, matrix, 0);
 }
-Object_DriveAnimMatrix_p27(obj_p27->accessory_p27);
+Object_DriveAnimMatrix(obj->accessory);
 }
-if (obj_p27->bounceJoint_p27) {
-obj_p27->bouncePhase_p27 += lbl_806D2590_p27;
-double bounce_p27 = __fabs(lbl_806D2618_p27 * LUT_Sin12Bit_p27(obj_p27->bouncePhase_p27));
-steering_p27 = (float)bounce_p27;
-HSD_JObj_p27 *joint_p27 = obj_p27->bounceJoint_p27;
-if (!joint_p27) __assert(lbl_806D2548_p27, 0x2A4, lbl_806D2550_p27);
-if (joint_p27->flags_p27 & 0x20000) __assert(lbl_806D2548_p27, 0x2A5, KartDriver_InitFull_rodata_802EADBC_p27);
-joint_p27->rotateX_p27 = (float)(lbl_806D2620_p27 * steering_p27);
-if (!(joint_p27->flags_p27 & 0x02000000) && joint_p27 && !MatrixDirty_p27(joint_p27)) HSD_JObjSetMtxDirtySub_p27(joint_p27);
+if (obj->bounceJoint) {
+obj->bouncePhase += lbl_806D2590;
+double bounce = __fabs(lbl_806D2618 * LUT_Sin12Bit(obj->bouncePhase));
+steering = (float)bounce;
+HSD_JObj_p27 *joint = obj->bounceJoint;
+if (!joint) __assert(lbl_806D2548_p27, 0x2A4, lbl_806D2550_p27);
+if (joint->flags & 0x20000) __assert(lbl_806D2548_p27, 0x2A5, KartDriver_InitFull_rodata_802EADBC_p27);
+joint->rotateX = (float)(lbl_806D2620 * steering);
+if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub_p27(joint);
 }
-if (obj_p27->field168_p27) obj_p27->field170_p27 += lbl_806D25B8_p27;
-if (obj_p27->effectJoint_p27 && obj_p27->effect_p27) {
-if ((int)Object_GetField8_p27(obj_p27->effect_p27) % 30 == 0) {
-int frame_p27 = 0;
-float speed_p27 = Vec3_Magnitude_p27(&obj_p27->velocity_p27);
-if (speed_p27 > lbl_806D2610_p27) frame_p27 = 90;
-else if (speed_p27 > lbl_806D2628_p27) frame_p27 = 60;
-else if (speed_p27 > lbl_806D2608_p27) frame_p27 = 30;
-Object_SetField8_10_14_p27(obj_p27->effect_p27, (float)frame_p27, lbl_806D2570_p27, (float)(frame_p27 + 30));
+if (obj->field168) obj->field170 += lbl_806D25B8;
+if (obj->effectJoint && obj->effect) {
+if ((int)Object_GetField8(obj->effect) % 30 == 0) {
+int frame = 0;
+float speed = Vec3_Magnitude(&obj->velocity);
+if (speed > lbl_806D2610) frame = 90;
+else if (speed > lbl_806D2628) frame = 60;
+else if (speed > lbl_806D2608) frame = 30;
+Object_SetField8_10_14(obj->effect, (float)frame, lbl_806D2570, (float)(frame + 30));
 }
-Object_SetAnimBinding_p27(obj_p27->effect_p27, JointMatrix_p27(obj_p27->effectJoint_p27), 0);
-clNormal3D_Exec_p27(obj_p27->effect_p27);
-Object_DriveAnimMatrix_p27(obj_p27->effect_p27);
+Object_SetAnimBinding(obj->effect, JointMatrix_p27(obj->effectJoint), 0);
+clNormal3D_Exec(obj->effect);
+Object_DriveAnimMatrix(obj->effect);
 }
-AnimState_UpdateEquipped_p27(obj_p27);
-if (obj_p27->countdown_p27 != 0) --obj_p27->countdown_p27;
-if (obj_p27->helper35C_p27) fn_80231D50_p27(obj_p27->helper35C_p27);
-if (obj_p27->overlay_p27) {
-if (obj_p27->overlay_p27->active_p27 == 1) {
-float (*matrix_p27)[4];
-if (!obj_p27->root_p27 || !obj_p27->output_p27) matrix_p27 = 0;
-else matrix_p27 = Object_GetJObjLocalMatrix_p27(obj_p27->root_p27);
-Vec3f_p27 forward_p27;
-forward_p27.x_p27 = matrix_p27[0][0];
-forward_p27.y_p27 = lbl_806D2540_p27;
-forward_p27.z_p27 = matrix_p27[2][0];
-float (*view_p27)[4] = CObj_GetViewMatrix_Cached_p27(GetCourseScene3D_p27());
-Vec3_Normalize_p27(&forward_p27, &forward_p27);
-Vec3f_p27 camera_p27;
-camera_p27.x_p27 = view_p27[0][2];
-camera_p27.y_p27 = lbl_806D2540_p27;
-camera_p27.z_p27 = -view_p27[2][2];
-Vec3_Normalize_p27(&camera_p27, &camera_p27);
-float dot_p27 = Vec3_Dot_p27(&camera_p27, &forward_p27);
-if (dot_p27 > lbl_806D262C_p27) dot_p27 = lbl_806D262C_p27;
-if (dot_p27 < lbl_806D2630_p27) dot_p27 = lbl_806D2630_p27;
-RenderOverlay_p27 *overlay_p27 = obj_p27->overlay_p27;
-overlay_p27->x_p27 = (float)((int)(lbl_806D2634_p27 * dot_p27) + 310);
-overlay_p27->y_p27 = (float)((int)(lbl_806D2638_p27 * (float)__fabs(dot_p27)) + 180);
+AnimState_UpdateEquipped(obj);
+if (obj->countdown != 0) --obj->countdown;
+if (obj->helper35C) fn_80231D50(obj->helper35C);
+if (obj->overlay) {
+if (obj->overlay->active == 1) {
+float (*matrix)[4];
+if (!obj->root || !obj->output) matrix = 0;
+else matrix = Object_GetJObjLocalMatrix_p27(obj->root);
+Vec3f forward;
+forward.x = matrix[0][0];
+forward.y = lbl_806D2540;
+forward.z = matrix[2][0];
+float (*view)[4] = CObj_GetViewMatrix_Cached(GetCourseScene3D());
+Vec3_Normalize(&forward, &forward);
+Vec3f camera;
+camera.x = view[0][2];
+camera.y = lbl_806D2540;
+camera.z = -view[2][2];
+Vec3_Normalize(&camera, &camera);
+float dot = Vec3_Dot(&camera, &forward);
+if (dot > lbl_806D262C) dot = lbl_806D262C;
+if (dot < lbl_806D2630) dot = lbl_806D2630;
+RenderOverlay *overlay = obj->overlay;
+overlay->x = (float)((int)(lbl_806D2634 * dot) + 310);
+overlay->y = (float)((int)(lbl_806D2638 * (float)__fabs(dot)) + 180);
 }
-fn_80245704_p27(obj_p27->overlay_p27);
+fn_80245704(obj->overlay);
 }
-if (obj_p27->field374_p27 != -1) fn_8024F618_p27(obj_p27->field378_p27);
-if (obj_p27->field380_p27) fn_80250984_p27(obj_p27->field380_p27);
+if (obj->field374 != -1) fn_8024F618(obj->field378);
+if (obj->field380) fn_80250984(obj->field380);
 return 1;
 }
 #pragma cplusplus reset
@@ -4725,7 +4681,6 @@ extern "C"{
 unsigned int OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
 int RenderObj_ItemStateMachine_p28(void *obj, int arg, float a, float b);
-extern const float lbl_806D25E0;
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
 extern "C"int RenderObj_ItemStateMachine_Timed(void *obj, int arg, float a, float b)
@@ -4984,8 +4939,6 @@ extern const char *KartDriver_InitFull_data_806CEDD8,*KartDriver_InitFull_data_8
 extern const float lbl_806D264C,lbl_806D2650,lbl_806D2654,lbl_806D2658;
 int fn_801B5BF4(int,int,int,KartDriver*);
 extern const char *chara_mario_hand_fin_joint[];
-extern int g_kartStartSlot; extern void *g_raceCamera;
-extern const float lbl_806D2540,lbl_806D2570,lbl_806D2574;
 int HeapStats_DumpForTag(const char *,int);
 ModelEntry *GetKartModelNameEntry(int,int);
 CharacterEntry *GetCharacterDataEntry(int);
@@ -5003,25 +4956,6 @@ JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 void SceneRender_CmdB_8aa20(void*,void*);
 void KartTireFX_SetVisibleAll4Wheels(TireFX*,int);
 int clNormal3D_SetScale(Normal3D*,Normal3D*,float,float,float,float);
-extern const char *chara_mario_hand_goo_joint[];
-extern const char *chara_mario_hand_pa_joint[];
-extern const char *chara_mario_head_null_joint[];
-extern const char *chara_mario_r_hand_null_joint[];
-extern const char *mario_cart_body_joint[];
-extern const char *mario_cart_engine_joint[];
-extern const char *mario_cart_ground_fl_joint[];
-extern const char *mario_cart_ground_fr_joint[];
-extern const char *mario_cart_ground_rl_joint[];
-extern const char *mario_cart_ground_rr_joint[];
-extern const char *mario_cart_info_null_joint[];
-extern const char *mario_cart_muffler_l_joint[];
-extern const char *mario_cart_muffler_r_joint[];
-extern const char *mario_cart_position_joint[];
-extern const char *mario_cart_teresa_null_joint[];
-extern const char *mario_cart_tire_fl_joint[];
-extern const char *mario_cart_tire_fr_joint[];
-extern const char *mario_cart_tire_rl_joint[];
-extern const char *mario_cart_tire_rr_joint[];
 }
 #define shadowNear ((const char **)mario_shadow_dat)
 #define shadowFar ((const char **)lbl_803F59D4)

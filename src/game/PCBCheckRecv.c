@@ -1851,18 +1851,18 @@ C_REGION_END
 #pragma cplusplus on
 /* ==== PcbDebugOverlay_link.cpp  declarations ==== */
 #define TexMgr_SetTexture TexMgr_SetTexture_p22
-#define fn_8011F994 fn_8011F994_p22
+#define fn_8011F994 fn_8011F994
 #define fn_801F8A34 fn_801F8A34_p22
-#define fn_801F8E58 fn_801F8E58_p22
+#define fn_801F8E58 fn_801F8E58
 #define fn_801F93EC fn_801F93EC_p22
-#define isJapanese isJapanese_p22
-#define lbl_806D1191 lbl_806D1191_p22
-#define lbl_806D3180 lbl_806D3180_p22
-#define lbl_806D3184 lbl_806D3184_p22
-#define lbl_806D3188 lbl_806D3188_p22
-#define lbl_806D318C lbl_806D318C_p22
-#define lbl_806D3190 lbl_806D3190_p22
-#define lbl_806D3194 lbl_806D3194_p22
+#define isJapanese isJapanese
+#define lbl_806D1191 lbl_806D1191
+#define lbl_806D3180 lbl_806D3180
+#define lbl_806D3184 lbl_806D3184
+#define lbl_806D3188 lbl_806D3188
+#define lbl_806D318C lbl_806D318C
+#define lbl_806D3190 lbl_806D3190
+#define lbl_806D3194 lbl_806D3194
 #define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
 #pragma exceptions on
 #pragma use_lmw_stmw on
@@ -1909,18 +1909,18 @@ extern void fn_8011F994(int arg);
 #undef PCBCheckRecv_rodata_80311E38
 /* ==== PcbDebugOverlay_link.cpp ==== */
 #define TexMgr_SetTexture TexMgr_SetTexture_p22
-#define fn_8011F994 fn_8011F994_p22
+#define fn_8011F994 fn_8011F994
 #define fn_801F8A34 fn_801F8A34_p22
-#define fn_801F8E58 fn_801F8E58_p22
+#define fn_801F8E58 fn_801F8E58
 #define fn_801F93EC fn_801F93EC_p22
-#define isJapanese isJapanese_p22
-#define lbl_806D1191 lbl_806D1191_p22
-#define lbl_806D3180 lbl_806D3180_p22
-#define lbl_806D3184 lbl_806D3184_p22
-#define lbl_806D3188 lbl_806D3188_p22
-#define lbl_806D318C lbl_806D318C_p22
-#define lbl_806D3190 lbl_806D3190_p22
-#define lbl_806D3194 lbl_806D3194_p22
+#define isJapanese isJapanese
+#define lbl_806D1191 lbl_806D1191
+#define lbl_806D3180 lbl_806D3180
+#define lbl_806D3184 lbl_806D3184
+#define lbl_806D3188 lbl_806D3188
+#define lbl_806D318C lbl_806D318C
+#define lbl_806D3190 lbl_806D3190
+#define lbl_806D3194 lbl_806D3194
 #define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
 #pragma exceptions on
 #pragma use_lmw_stmw on
@@ -1966,42 +1966,42 @@ extern "C" int DrawLinkErrorOverlay(void)
 #undef lbl_806D3194
 #undef PCBCheckRecv_rodata_80311E38
 /* ==== PCBCommLifecycle.cpp  declarations ==== */
-#define OSGetTick OSGetTick_p23
-#define OSGetTime OSGetTime_p23
-#define PCBCheck_ProcessLinks PCBCheck_ProcessLinks_p23
+#define OSGetTick OSGetTick
+#define OSGetTime OSGetTime
+#define PCBCheck_ProcessLinks PCBCheck_ProcessLinks
 #define PCBCheck_StateSet PCBCheck_StateSet_p23
-#define PcbConn_Close PcbConn_Close_p23
-#define PcbConn_RecycleIfOver PcbConn_RecycleIfOver_p23
-#define PcbIdToIp_GetCached PcbIdToIp_GetCached_p23
-#define PcbListener_Dtor PcbListener_Dtor_p23
-#define PcbListener_TakeAcceptedSocket PcbListener_TakeAcceptedSocket_p23
-#define TCPConn_Close TCPConn_Close_p23
-#define TCPConn_Init TCPConn_Init_p23
-#define TCPListen_Poll TCPListen_Poll_p23
-#define g_confirmFlag g_confirmFlag_p23
-#define g_gameMode g_gameMode_p23
-#define g_isCommHost g_isCommHost_p23
-#define g_myPcbId g_myPcbId_p23
-#define g_pcbCommEnabled g_pcbCommEnabled_p23
+#define PcbConn_Close PcbConn_Close
+#define PcbConn_RecycleIfOver PcbConn_RecycleIfOver
+#define PcbIdToIp_GetCached PcbIdToIp_GetCached
+#define PcbListener_Dtor PcbListener_Dtor
+#define PcbListener_TakeAcceptedSocket PcbListener_TakeAcceptedSocket
+#define TCPConn_Close TCPConn_Close
+#define TCPConn_Init TCPConn_Init
+#define TCPListen_Poll TCPListen_Poll
+#define g_confirmFlag g_confirmFlag
+#define g_gameMode g_gameMode
+#define g_isCommHost g_isCommHost
+#define g_myPcbId g_myPcbId
+#define g_pcbCommEnabled g_pcbCommEnabled
 #define g_pcbListener g_pcbListener_p23
 #define g_pcbSyncPhasePerPcb g_pcbSyncPhasePerPcb_p23
-#define g_pcbSyncReady g_pcbSyncReady_p23
-#define g_ringReadIdx g_ringReadIdx_p23
-#define lbl_80598A60 lbl_80598A60_p23
+#define g_pcbSyncReady g_pcbSyncReady
+#define g_ringReadIdx g_ringReadIdx
+#define lbl_80598A60 lbl_80598A60
 #define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
-#define lbl_806D1191 lbl_806D1191_p23
-#define lbl_806D1193 lbl_806D1193_p23
+#define lbl_806D1191 lbl_806D1191
+#define lbl_806D1193 lbl_806D1193
 #define g_ringWriteIdx lbl_806D11A0_p23
-#define lbl_806D11A4 lbl_806D11A4_p23
-#define lbl_806D11A8 lbl_806D11A8_p23
+#define lbl_806D11A4 lbl_806D11A4
+#define lbl_806D11A8 lbl_806D11A8
 #define PCBComm_Init_bss_806D11AC lbl_806D11AC_p23
 #define PCBCheckRecv_bss_806D11B0 lbl_806D11B0_p23
 #define PCBCheckRecv_bss_806D11C0 lbl_806D11C0_p23
 #define PCBCheckRecv_bss_806D11C8 lbl_806D11C8_p23
-#define lbl_806D3168 lbl_806D3168_p23
-#define lbl_806D316C lbl_806D316C_p23
-#define memset memset_p23
+#define lbl_806D3168 lbl_806D3168
+#define lbl_806D316C lbl_806D316C
+#define memset memset
 #define g_out ((LifecycleConn **)PCBCheck_ProcessLinks_bss_805A6134)
 #define g_in ((LifecycleConn **)lbl_805A6144)
 #define g_slots ((Slot *)PCBCheckRecv_bss_805A6154)
@@ -2196,42 +2196,42 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #undef g_slots
 #undef g_snaps
 /* ==== PCBCommLifecycle.cpp ==== */
-#define OSGetTick OSGetTick_p23
-#define OSGetTime OSGetTime_p23
-#define PCBCheck_ProcessLinks PCBCheck_ProcessLinks_p23
+#define OSGetTick OSGetTick
+#define OSGetTime OSGetTime
+#define PCBCheck_ProcessLinks PCBCheck_ProcessLinks
 #define PCBCheck_StateSet PCBCheck_StateSet_p23
-#define PcbConn_Close PcbConn_Close_p23
-#define PcbConn_RecycleIfOver PcbConn_RecycleIfOver_p23
-#define PcbIdToIp_GetCached PcbIdToIp_GetCached_p23
-#define PcbListener_Dtor PcbListener_Dtor_p23
-#define PcbListener_TakeAcceptedSocket PcbListener_TakeAcceptedSocket_p23
-#define TCPConn_Close TCPConn_Close_p23
-#define TCPConn_Init TCPConn_Init_p23
-#define TCPListen_Poll TCPListen_Poll_p23
-#define g_confirmFlag g_confirmFlag_p23
-#define g_gameMode g_gameMode_p23
-#define g_isCommHost g_isCommHost_p23
-#define g_myPcbId g_myPcbId_p23
-#define g_pcbCommEnabled g_pcbCommEnabled_p23
+#define PcbConn_Close PcbConn_Close
+#define PcbConn_RecycleIfOver PcbConn_RecycleIfOver
+#define PcbIdToIp_GetCached PcbIdToIp_GetCached
+#define PcbListener_Dtor PcbListener_Dtor
+#define PcbListener_TakeAcceptedSocket PcbListener_TakeAcceptedSocket
+#define TCPConn_Close TCPConn_Close
+#define TCPConn_Init TCPConn_Init
+#define TCPListen_Poll TCPListen_Poll
+#define g_confirmFlag g_confirmFlag
+#define g_gameMode g_gameMode
+#define g_isCommHost g_isCommHost
+#define g_myPcbId g_myPcbId
+#define g_pcbCommEnabled g_pcbCommEnabled
 #define g_pcbListener g_pcbListener_p23
 #define g_pcbSyncPhasePerPcb g_pcbSyncPhasePerPcb_p23
-#define g_pcbSyncReady g_pcbSyncReady_p23
-#define g_ringReadIdx g_ringReadIdx_p23
-#define lbl_80598A60 lbl_80598A60_p23
+#define g_pcbSyncReady g_pcbSyncReady
+#define g_ringReadIdx g_ringReadIdx
+#define lbl_80598A60 lbl_80598A60
 #define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
-#define lbl_806D1191 lbl_806D1191_p23
-#define lbl_806D1193 lbl_806D1193_p23
+#define lbl_806D1191 lbl_806D1191
+#define lbl_806D1193 lbl_806D1193
 #define g_ringWriteIdx lbl_806D11A0_p23
-#define lbl_806D11A4 lbl_806D11A4_p23
-#define lbl_806D11A8 lbl_806D11A8_p23
+#define lbl_806D11A4 lbl_806D11A4
+#define lbl_806D11A8 lbl_806D11A8
 #define PCBComm_Init_bss_806D11AC lbl_806D11AC_p23
 #define PCBCheckRecv_bss_806D11B0 lbl_806D11B0_p23
 #define PCBCheckRecv_bss_806D11C0 lbl_806D11C0_p23
 #define PCBCheckRecv_bss_806D11C8 lbl_806D11C8_p23
-#define lbl_806D3168 lbl_806D3168_p23
-#define lbl_806D316C lbl_806D316C_p23
-#define memset memset_p23
+#define lbl_806D3168 lbl_806D3168
+#define lbl_806D316C lbl_806D316C
+#define memset memset
 #define g_out ((LifecycleConn **)PCBCheck_ProcessLinks_bss_805A6134)
 #define g_in ((LifecycleConn **)lbl_805A6144)
 #define g_slots ((Slot *)PCBCheckRecv_bss_805A6154)

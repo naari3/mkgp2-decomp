@@ -1437,15 +1437,7 @@ return dist;
 /* ==== game/sprite/fn_801A19FC.c (0x801a19fc) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-extern float *KartDriver_GetKartRootMtx(KartDrv *k);
-extern void KartDriver_GetJointPosition(KartDrv *k, int joint, Vec3 *out);
-extern float Vec3_Magnitude(Vec3 *v);
-extern void Vec3_Normalize(Vec3 *src, Vec3 *dst);
-extern float Vec3_Dot(Vec3 *a, Vec3 *b);
-extern const float lbl_806D97F0;
-extern const float lbl_806D97F4;
 extern const float lbl_806D9800;
-extern const float lbl_806D97FC;
 static inline unsigned char HasFlag_p2(KartInfo *info, unsigned long long mask) {
 unsigned char r;
 if ((info->flags & mask) == 0) {
@@ -1673,7 +1665,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
 extern int g_gameMode;
 
 
@@ -1714,14 +1705,6 @@ g_bgmStateId = 0;
 /* ==== game/sprite/fn_801A24B8.c (0x801a24b8) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p6(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -1773,8 +1756,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p6(int character, int id) {
@@ -1789,9 +1770,7 @@ else voice = normal[character];
 }
 return voice;
 }
-extern int g_currentVoiceDispatchId;
 extern signed char lbl_806D1775, lbl_806D1776, lbl_806D1777, lbl_806D177C;
-extern unsigned char g_bgmStateId;
 void fn_801A24B8(void) {
 if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
 if (lbl_806D1777 > g_raceEntryArray[lbl_806D1775].player) {
@@ -1824,14 +1803,6 @@ g_bgmStateId = 0;
 /* ==== game/sprite/fn_801A32BC.c (0x801a32bc) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p7(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -1883,8 +1854,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p7(int character, int id) {
@@ -1902,7 +1871,6 @@ return voice;
 extern signed char lbl_806D1775, lbl_806D1776, lbl_806D1777;
 extern int lbl_806D1778;
 extern unsigned int g_voiceTickCounter;
-extern unsigned char g_bgmStateId;
 void fn_801A32BC(void) {
 RaceEntry *current;
 g_bgmStateId = 0;
@@ -1941,14 +1909,6 @@ SpriteVoice_Push_p7(0x1E4, 11, 1, 1);
 /* ==== game/sprite/fn_801A4A10.c (0x801a4a10) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p8(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -2000,8 +1960,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p8(int character, int id) {
@@ -2019,8 +1977,6 @@ return voice;
 extern OSTime g_bgmStateTimeHi;
 extern const float lbl_806D9804, lbl_806D980C;
 extern signed char lbl_806D1776;
-extern unsigned int g_voiceTickCounter;
-extern unsigned char g_bgmStateId;
 void fn_801A4A10(void) {
 if ((float)((OSGetTime() - g_bgmStateTimeHi) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 > lbl_806D980C) {
 SpriteVoice_Push_p8(SpriteVoice_Select_p8(g_raceEntryArray[lbl_806D1776].character,
@@ -2036,14 +1992,6 @@ g_bgmStateId = 0;
 /* ==== game/sprite/fn_801A4F38.c (0x801a4f38) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p9(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -2095,8 +2043,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p9(int character, int id) {
@@ -2124,7 +2070,6 @@ float goalLines[8 * 2 * 2 * 4];
 
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
 extern unsigned char IsRaceStarted(void);
 extern unsigned char fn_801A1BD0_p9(float *line, RaceEntry *entry);
 static inline int RaceVoice_Push(short id, short priority, unsigned char flag, unsigned char flush) {
@@ -2321,14 +2266,6 @@ VoiceQueue_Push(0x243, -2, 0, 1);
 /* ==== game/sprite/fn_801A5DC0.c (0x801a5dc0) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p10(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -2380,8 +2317,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p10(int character, int id) {
@@ -2396,9 +2331,7 @@ else voice = normal[character];
 }
 return voice;
 }
-extern unsigned char VoiceQueue_Push(short, short, unsigned char, unsigned char);
 extern int g_currentVoiceStreamHandle, g_goalFanfarePlayerIndex;
-extern unsigned int g_voiceTickCounter;
 extern signed char lbl_806D17B4;
 extern int lbl_806D17C0;
 extern OSTime lbl_806D17E0, lbl_806D17E8;
@@ -2524,12 +2457,6 @@ lbl_806D17E8 = now;
 /* ==== game/sprite/fn_801A6538.c (0x801a6538) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern int g_voiceQueueTail;
-extern OSTime g_voiceLastTime;
 extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
 typedef struct RaceVoiceDriver {
 unsigned char pad000[0x1F4];
@@ -2540,8 +2467,6 @@ typedef struct RaceVoiceRival {
 unsigned char pad000[0x248];
 int playerIndex;
 } RaceVoiceRival;
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 typedef struct RaceVoiceData {
 short f0[14];
 short normal[14];
@@ -2561,9 +2486,6 @@ unsigned char pad1[3];
 float line[4];
 } RaceVoiceCourseLine;
 extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
 extern unsigned char fn_801A1BD0_p11(float *line, RaceEntry *entry);
 extern unsigned char KartItem_GetByte_f4(void *item);
 extern unsigned char KartItem_GetBoostArmedAndTimer(void *item, float *timer);
@@ -3654,14 +3576,6 @@ lbl_806D1750++;
 /* ==== game/sprite/fn_801A7D0C.c (0x801a7d0c) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p12(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -3713,8 +3627,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p12(int character, int id) {
@@ -3796,9 +3708,6 @@ VoiceQueueEntry g_voiceQueue[64];
 VoiceSpeaker g_raceCurrentSpeakerId;
 RaceEntry g_raceEntryArray[8];
 extern int g_currentVoiceSubId, g_goalFanfareVariant;
-extern unsigned char g_bgmStateId;
-extern unsigned int g_voiceTickCounter;
-extern unsigned char IsRaceStarted(void);
 extern unsigned char KartItem_GetByte_f4(void *);
 static inline unsigned char Countdown_Push(short id, short priority, unsigned char flag, unsigned char flush) {
 if (id == -1) {
@@ -3877,23 +3786,8 @@ g_currentVoiceSubId = -1;
 /* ==== game/sprite/RaceAnnouncer_TickAndEnqueue.c (0x801a8688) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern int g_voiceQueueTail;
-extern OSTime g_voiceLastTime;
-extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
-extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
 extern unsigned char fn_801A1BD0_p13(float *line, RaceEntry *entry);
-extern unsigned char KartItem_GetByte_f4(void *item);
-extern unsigned char KartItem_GetBoostArmedAndTimer(void *item, float *timer);
 static inline short RaceVoice_Character_p13(RaceVoiceData *data, int character, int id) {
 short *normal = lbl_80496C54;
 short *special = lbl_80496CF4;
@@ -3944,7 +3838,6 @@ extern unsigned char lbl_806D1770, g_voiceQueueMuted;
 extern int g_currentVoiceSubId, g_lastPlayerIndexCrossingCheckpoint;
 extern int g_lastPlayerCurrentCheckpoint, g_goalTriggerCheckpoint;
 extern OSTime g_voiceStreamStartTime, g_voiceStreamLastPollTime;
-extern unsigned char IsRaceStarted(void);
 extern const float lbl_806D9818;
 static inline int TickWriteQueue(int index, short id) {
 g_voiceQueue[index].id = id;
@@ -4127,14 +4020,6 @@ return 0;
 /* ==== game/sprite/fn_801A9D58.c (0x801a9d58) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p14(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -4186,8 +4071,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p14(int character, int id) {
@@ -4203,10 +4086,6 @@ else voice = normal[character];
 return voice;
 }
 
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
-extern unsigned char IsRaceStarted(void);
 extern unsigned char fn_801A1BD0_p14(float *line, RaceEntry *entry);
 static inline int RaceVoice_Push_p14(short id, short priority, unsigned char flag, unsigned char flush) {
 if (id == -1) {
@@ -4258,8 +4137,6 @@ extern int g_voiceMidRaceCheckpoint;
 extern int g_lastPlayerIndexCrossingCheckpoint;
 
 
-extern const float lbl_806D9818;
-extern void *g_raceRankingPathObject;
 extern int fn_801B0F20(short id, short arg);
 extern short fn_801B0CE4(int character, int id, short variant);
 extern float fn_801B0D80(void);
@@ -4602,14 +4479,6 @@ lbl_806D176C++;
 /* ==== game/sprite/fn_801AAF64.c (0x801aaf64) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p15(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -4661,8 +4530,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p15(int character, int id) {
@@ -4678,10 +4545,6 @@ else voice = normal[character];
 return voice;
 }
 
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
-extern unsigned char IsRaceStarted(void);
 extern unsigned char fn_801A1BD0_p15(float *line, RaceEntry *entry);
 static inline int RaceVoice_Push_p15(short id, short priority, unsigned char flag, unsigned char flush) {
 if (id == -1) {
@@ -4724,9 +4587,7 @@ return &g_raceEntryArray[i];
 return 0;
 }
 extern unsigned char lbl_806D1768;
-extern int g_currentVoiceSubId;
 extern int g_voiceFinalLapCheckpoint;
-extern int g_lastPlayerIndexCrossingCheckpoint;
 static inline short SelectCharacter(int character) {
 short *table = lbl_80496C54;
 short voice = 0x43;
@@ -4851,14 +4712,6 @@ lbl_806D1768 = 1;
 /* ==== game/sprite/fn_801AC208.c (0x801ac208) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p16(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -4910,8 +4763,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p16(int character, int id) {
@@ -4927,10 +4778,6 @@ else voice = normal[character];
 return voice;
 }
 
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
-extern unsigned char IsRaceStarted(void);
 extern unsigned char fn_801A1BD0_p16(float *line, RaceEntry *entry);
 static inline int RaceVoice_Push_p16(short id, short priority, unsigned char flag, unsigned char flush) {
 if (id == -1) {
@@ -5059,14 +4906,6 @@ if (count == lbl_806D1764) lbl_806D175F = 1;
 /* ==== game/sprite/fn_801ACC18.c (0x801acc18) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p17(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -5118,8 +4957,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p17(int character, int id) {
@@ -5137,9 +4974,6 @@ return voice;
 extern unsigned char lbl_806D175E;
 extern unsigned int lbl_806D17A0, lbl_806D17A4;
 extern const float lbl_806D9804, lbl_806D9814;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
-extern unsigned char IsRaceStarted(void);
 extern int KartItem_AdvanceAnim3c(void *);
 static inline short SelectCharacter_p17(int character) {
 short *table = lbl_80496C54;
@@ -5221,14 +5055,6 @@ lbl_806D175E = 1;
 /* ==== game/sprite/VoiceEvent_PushRace.c (0x801ad534) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p18(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -5280,8 +5106,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p18(int character, int id) {
@@ -5303,9 +5127,7 @@ void *path;
 } RaceEventVoiceClip;
 
 extern int g_currentRaceEventPlayer;
-extern unsigned int g_voiceTickCounter;
 extern const float lbl_806D9828, lbl_806D982C;
-extern OSTime g_voiceStreamStartTime, g_voiceStreamLastPollTime;
 extern OSTime lbl_806D17C8;
 extern OSTime lbl_806D17D0;
 extern OSTime Voice_bss_806D17D8;
@@ -5450,14 +5272,6 @@ return 1;
 /* ==== game/sprite/fn_801AECF4.c (0x801aecf4) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p19(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -5509,8 +5323,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p19(int character, int id) {
@@ -5526,10 +5338,6 @@ else voice = normal[character];
 return voice;
 }
 
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
-extern unsigned char IsRaceStarted(void);
 extern unsigned char fn_801A1BD0_p19(float *line, RaceEntry *entry);
 static inline int RaceVoice_Push_p19(short id, short priority, unsigned char flag, unsigned char flush) {
 if (id == -1) {
@@ -5571,18 +5379,12 @@ return &g_raceEntryArray[i];
 }
 return 0;
 }
-extern int g_taMinLapPlayerIndex;
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern unsigned char fn_801A1BD0_p19(float *, RaceEntry *);
 extern unsigned char lbl_806D178D, lbl_806D17B4_p19;
-extern int g_lastPlayerCurrentCheckpoint, g_goalTriggerCheckpoint;
 extern int g_lastPlayerIndexCrossingCheckpoint, g_currentVoiceSubId;
 extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex, lbl_806D17BC, lbl_806D17C0;
 extern unsigned int lbl_806D17E0_p19, lbl_806D17E4, lbl_806D17E8_p19, lbl_806D17EC;
 extern RaceEntry *lbl_80679260[8];
-extern unsigned char VoiceQueue_Push(short, short, unsigned char, unsigned char);
-extern void *g_raceRankingPathObject;
-extern int Race_CompareKartProgress(void *, int, int);
 static inline int Goal_Participant_p19(RaceEntry *entry) {
 return entry->kart->participantIndex;
 }
@@ -5796,14 +5598,6 @@ return 0;
 /* ==== game/fn_801AF850.c (0x801af850) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p20(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -5855,8 +5649,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p20(int character, int id) {
@@ -5872,7 +5664,6 @@ else voice = normal[character];
 return voice;
 }
 extern int g_cupId, g_longRoundFlag, g_courseVariantIdx;
-extern unsigned int g_voiceTickCounter;
 extern int g_humanPlayerCount;
 
 static inline short SelectStartVoice(int character, int id) {
@@ -5958,10 +5749,8 @@ default: SpriteVoice_Push_p20(0x18F, 0, 0, 0); break;
 #pragma use_lmw_stmw off
 extern int g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundIndex;
 extern int g_gameMode, g_humanPlayerCount, g_kartStartSlot;
-extern unsigned int g_voiceTickCounter;
 
 extern int GetKartSlotCharId(int slot);
-extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
 static inline short SelectStartVoice_p21(int character, int id) {
 short *normal = g_charRaceStartVoiceTable;
 short *special = lbl_80496D5C;
@@ -6081,14 +5870,6 @@ break;
 /* ==== game/VoiceIntro_PushRaceStart.c (0x801b0af4) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p22(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -6140,8 +5921,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p22(int character, int id) {
@@ -6185,7 +5964,6 @@ fn_801AF850();
 /* ==== game/fn_801B0CE4.c (0x801b0ce4) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-extern int g_gameMode;
 
 /* Per-course voice lookup, with per-kart overrides in comm mode. */
 short fn_801B0CE4(int course, int kart, short variant) {
@@ -6222,10 +6000,6 @@ short fn_801B0CE4(int course, int kart, short variant) {
 /* ==== game/fn_801B0D80.c (0x801b0d80) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_voiceQueueHead;
-extern int g_voiceQueueTail;
 extern VoiceQueueEntry g_voiceQueue[];
 
 extern OSTime g_voiceStreamStartTime;
@@ -6250,9 +6024,6 @@ return total;
 /* ==== game/fn_801B0F20.c (0x801b0f20) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern VoiceQueueEntry g_voiceQueue[];
 int fn_801B0F20(short id, short arg) {
 if (g_voiceQueueHead >= 0x40) return 0;
 if (g_voiceQueueMuted && arg != -2) return 0;
@@ -6268,14 +6039,6 @@ return 1;
 /* ==== game/VoiceQueue_Push.c (0x801b0f88) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p26(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -6333,12 +6096,7 @@ return 1;
 /* ==== game/fn_801B11B8.c (0x801b11b8) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
 extern int g_currentVoiceStreamHandle;
-extern int g_countdownVoiceId;
-extern OSTime g_voiceStreamStartTime;
-extern OSTime g_voiceStreamLastPollTime;
 
 extern unsigned char ClStream_IsActive(int handle);
 extern void ClStream_Stop(int handle);
@@ -6378,15 +6136,7 @@ void fn_801B129C(void) {
 /* ==== game/fn_801B12A0.c (0x801b12a0) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
 extern unsigned char g_voiceSystemInitDone;
-extern unsigned char g_voiceQueueMuted;
-extern unsigned char g_goalFanfareSubState;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern int g_voiceQueueTail;
-extern OSTime g_voiceLastTime;
 static inline int Push(short id, short arg)
 {
 if (g_voiceQueueHead >= 0x40) {
@@ -6435,7 +6185,6 @@ typedef struct KartObj {
 char pad000[0x248];
 int entryIndex;
 } KartObj;
-extern unsigned char g_voiceSystemInitDone;
 extern Speaker g_raceCurrentSpeakerId_p30;
 extern RaceEntry g_raceEntryArray[];
 int fn_801B13B0(void *kart, int priority, unsigned char flag) {
@@ -6483,10 +6232,6 @@ return 1;
 /* ==== game/fn_801B14B8.c (0x801b14b8) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-extern unsigned char g_voiceSystemInitDone;
-extern unsigned char g_bgmStateId;
-extern RaceEntry g_raceEntryArray[];
-extern unsigned char KartItem_GetByte_f4(void *item);
 int fn_801B14B8(char *kart, char *target) {
 void *item;
 if (!g_voiceSystemInitDone) {
@@ -6513,10 +6258,6 @@ return 1;
 /* ==== game/fn_801B158C.c (0x801b158c) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-extern unsigned char g_voiceSystemInitDone;
-extern unsigned char g_bgmStateId;
-extern RaceEntry g_raceEntryArray[];
-extern unsigned char KartItem_GetByte_f4(void *item);
 int fn_801B158C(char *kart, char *target) {
 void *item;
 if (!g_voiceSystemInitDone) {
@@ -6543,14 +6284,6 @@ return 1;
 /* ==== game/fn_801B1660.c (0x801b1660) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p33(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -6602,8 +6335,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p33(int character, int id) {
@@ -6628,13 +6359,9 @@ typedef struct VoicePhaseFlags {
 unsigned char pad0[0x10];
 unsigned long long bits;
 } VoicePhaseFlags;
-extern unsigned char g_voiceSystemInitDone;
 extern unsigned char g_goalFanfareTriggered;
-extern unsigned char g_bgmStateId;
 extern signed char lbl_806D1774, lbl_806D1775, lbl_806D1776, lbl_806D177C;
-extern unsigned int g_voiceTickCounter;
 extern void *SyncSlot_GetHostSend_p33(void);
-extern unsigned char KartItem_GetByte_f4(void *);
 int fn_801B1660(VoicePhaseKart *kart, VoicePhaseKart *target) {
 int priority;
 int selectedEntry;
@@ -6694,23 +6421,8 @@ return 1;
 /* ==== game/fn_801B1D5C.c (0x801b1d5c) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern int g_voiceQueueTail;
-extern OSTime g_voiceLastTime;
-extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
-extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
 extern unsigned char fn_801A1BD0_p34(float *line, RaceEntry *entry);
-extern unsigned char KartItem_GetByte_f4(void *item);
-extern unsigned char KartItem_GetBoostArmedAndTimer(void *item, float *timer);
 static inline short RaceVoice_Character_p34(RaceVoiceData *data, int character, int id) {
 short *normal = lbl_80496C54;
 short *special = lbl_80496CF4;
@@ -7009,14 +6721,6 @@ return 1;
 /* ==== game/Voice_TryEnqueueAnnouncerByPhase.c (0x801b3190) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p35(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -7068,8 +6772,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p35(int character, int id) {
@@ -7084,13 +6786,7 @@ else voice = normal[character];
 }
 return voice;
 }
-extern unsigned char g_voiceSystemInitDone;
-extern unsigned char g_goalFanfareTriggered;
-extern unsigned char g_bgmStateId;
-extern signed char lbl_806D1774, lbl_806D1775, lbl_806D1776, lbl_806D177C;
-extern unsigned int g_voiceTickCounter;
 extern void *SyncSlot_GetHostSend_p35(void);
-extern unsigned char KartItem_GetByte_f4(void *);
 int Voice_TryEnqueueAnnouncerByPhase(VoicePhaseKart *kart) {
 int entryIndex;
 if (!g_voiceSystemInitDone) return 0;
@@ -7122,10 +6818,6 @@ return 1;
 /* ==== game/fn_801B377C.c (0x801b377c) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern unsigned char g_voiceSystemInitDone;
-extern signed char lbl_806D178F;
 extern OSTime lbl_806D1798;
 void fn_801B377C(void) {
 OSTime now;
@@ -7148,11 +6840,8 @@ lbl_806D1798 = now;
 typedef struct LapTable {
 int v[8];
 } LapTable;
-extern unsigned char g_voiceSystemInitDone;
 extern int g_voiceLapTimerScalar;
 extern int g_goalTriggerCheckpoint;
-extern int g_voiceFinalLapCheckpoint;
-extern int g_voiceMidRaceCheckpoint;
 extern LapTable kVoiceMidRaceCheckpointByTotalLaps_p37;
 extern LapTable kVoiceFinalLapCheckpointByTotalLaps_p37;
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {
@@ -7174,7 +6863,6 @@ g_voiceMidRaceCheckpoint = mid.v[totalLaps];
 /* ==== game/LiveConn.c (0x801b3914) ==== */
 #pragma exceptions off
 #pragma use_lmw_stmw off
-extern int g_currentVoiceStreamHandle;
 unsigned int Live_IsConnectReady(void) {
 return (g_currentVoiceStreamHandle == -1) ? 1 : 0;
 }
@@ -7203,16 +6891,8 @@ return 1;
 /* ==== game/fn_801B3980.c (0x801b3980) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_currentVoiceStreamHandle;
-extern int g_countdownVoiceId;
 extern int g_voiceStreamVolume;
-extern OSTime g_voiceStreamStartTime;
-extern OSTime g_voiceStreamLastPollTime;
 
-extern void ClStream_Stop(int handle);
-extern int ClStream_PlayMono(void *path, int volume, int channelFlag);
 extern int fn_80194AE0_p40(int handle, unsigned char volume);
 static inline void StopCurrentVoice(void) {
 if (g_currentVoiceStreamHandle != -1) {
@@ -7279,13 +6959,6 @@ return id;
 /* ==== game/VoiceQueue_Clear.c (0x801b3ab0) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern unsigned char g_voiceSystemInitDone;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern int g_voiceQueueTail;
-extern OSTime g_voiceLastTime;
 extern void VoiceIntro_PushRaceStart(void);
 int VoiceQueue_Clear(void) {
 int i;
@@ -7309,8 +6982,6 @@ return 1;
 /* ==== game/fn_801B3B7C.c (0x801b3b7c) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-extern unsigned char g_voiceSystemInitDone;
-extern RaceEntry g_raceEntryArray[];
 int fn_801B3B7C(int idx) {
 if (!g_voiceSystemInitDone) {
 return 0;
@@ -7327,10 +6998,6 @@ return 1;
 /* ==== game/fn_801B3BC8.c (0x801b3bc8) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern unsigned char g_voiceSystemInitDone;
-extern RaceEntry g_raceEntryArray[];
 int fn_801B3BC8(int kart) {
 OSTime now;
 if (!g_voiceSystemInitDone) {
@@ -7355,8 +7022,6 @@ return 1;
 /* ==== game/fn_801B3CE0.c (0x801b3ce0) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-extern unsigned char g_voiceSystemInitDone;
-extern RaceEntry g_raceEntryArray[];
 int fn_801B3CE0(int idx, int v) {
 if (!g_voiceSystemInitDone) {
 return 0;
@@ -7376,14 +7041,6 @@ return 1;
 /* ==== game/fn_801B3D40.c (0x801b3d40) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern int g_countdownVoiceId;
-extern OSTime g_voiceLastTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern unsigned char g_voiceQueueMuted;
-extern int g_voiceQueueTail;
 static inline unsigned char VoiceQueue_CanPush_p46(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -7435,8 +7092,6 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
 
 static inline short SpriteVoice_Select_p46(int character, int id) {
@@ -7451,8 +7106,6 @@ else voice = normal[character];
 }
 return voice;
 }
-extern unsigned char g_voiceSystemInitDone;
-extern unsigned char g_goalFanfareTriggered;
 extern int g_currentRaceEventPlayer_p46[2];
 extern unsigned int lbl_806D17C8_p46, lbl_806D17CC;
 extern unsigned int lbl_806D17D0_p46, lbl_806D17D4;
@@ -7505,22 +7158,8 @@ return 1;
 /* ==== game/fn_801B4548.c (0x801b4548) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern int g_voiceQueueTail;
-extern OSTime g_voiceLastTime;
-extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
-extern int g_gameMode;
 
-extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
 extern unsigned char fn_801A1BD0_p47(float *line, RaceEntry *entry);
-extern unsigned char KartItem_GetByte_f4(void *item);
-extern unsigned char KartItem_GetBoostArmedAndTimer(void *item, float *timer);
 static inline short RaceVoice_Character_p47(RaceVoiceData *data, int character, int id) {
 short *normal = lbl_80496C54;
 short *special = lbl_80496CF4;
@@ -7567,9 +7206,6 @@ return &g_raceEntryArray[i];
 }
 return 0;
 }
-extern unsigned char g_voiceSystemInitDone, g_goalFanfareTriggered, g_bgmStateId;
-extern signed char lbl_806D1774, lbl_806D1775, lbl_806D1776, lbl_806D1777, lbl_806D177C;
-extern short lbl_806CFD34;
 extern void *SyncSlot_GetHostSend_p47(void);
 static inline short ItemVoice_p47(VoiceItemData *data, int item, int response) {
 VoiceItemMap *map = lbl_80497DC4;
@@ -7590,7 +7226,6 @@ extern unsigned char ItemClass_GetFlagByte1(int);
 extern int fn_801B3D40(int);
 extern float fn_801A19FC_p47(void *, void *);
 extern float fn_801A1828_p47(void *, void *);
-extern int lbl_806D1778;
 extern unsigned int g_bgmStateTimeHi_p47, g_bgmStateTimeLo;
 extern float lbl_806D1788;
 static inline KartDriver *ItemVoice_Kart(RaceEntry *entry) {
@@ -7870,9 +7505,6 @@ return 1;
 /* ==== game/fn_801B5B60.c (0x801b5b60) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-extern RaceEntry g_raceEntryArray[8];
-extern int g_taMinLapPlayerIndex;
-extern unsigned char g_voiceSystemInitDone;
 int fn_801B5B60(int kart) {
 if (!g_voiceSystemInitDone) {
 return 0;
@@ -7921,24 +7553,12 @@ return 1;
 /* ==== game/fn_801B5C98.c (0x801b5c98) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
 typedef struct SyncSlot {
 char pad00[0x18];
 short voiceId;
 } SyncSlot;
-extern unsigned char g_voiceSystemInitDone;
-extern int g_currentVoiceStreamHandle;
-extern int g_countdownVoiceId;
-extern int g_currentVoiceDispatchId;
-extern int g_voiceStreamVolume;
-extern OSTime g_voiceStreamStartTime;
-extern OSTime g_voiceStreamLastPollTime;
 
 extern SyncSlot *SyncSlot_GetRecv(void);
-extern unsigned char ClStream_IsActive(int handle);
-extern void ClStream_Stop(int handle);
-extern int ClStream_PlayMono(void *path, int volume, int channelFlag);
 extern unsigned char fn_80194AE0_p49(unsigned int handle, unsigned char vol);
 static inline void StopVoice(void)
 {
@@ -8004,332 +7624,317 @@ return 1;
 /* ==== game/RacePerFrame.c (0x801b5e18) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef long long OSTime_p50;
-extern OSTime_p50 OSGetTime_p50(void);
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead_p50;
-extern int g_voiceQueueTail_p50;
-extern OSTime_p50 g_voiceLastTime_p50;
-extern unsigned char VoiceQueue_Push_p50(short id_p50, short priority_p50, unsigned char flag_p50, unsigned char flush_p50);
-extern int g_gameMode_p50;
 typedef struct RaceVoiceData_p50 {
-short f0_p50[14];
-short normal_p50[14];
-short raceStart_p50[14];
-short f54_p50[52];
-short special_p50[52];
-short f124_p50[52];
-unsigned char pad18C_p50[0xF8C - 0x18C];
-float goalLines_p50[8 * 2 * 2 * 4];
-unsigned char pad118C_p50[0x1534 - 0x118C];
-VoiceClip clips_p50[1];
+short f0[14];
+short normal[14];
+short raceStart[14];
+short f54[52];
+short special[52];
+short f124[52];
+unsigned char pad18C[0xF8C - 0x18C];
+float goalLines[8 * 2 * 2 * 4];
+unsigned char pad118C[0x1534 - 0x118C];
+VoiceClip clips[1];
 } RaceVoiceData_p50;
 
 typedef struct RaceVoiceCourseLine_p50 {
-unsigned char last_p50;
+unsigned char last;
 unsigned char pad1[3];
-float line_p50[4];
+float line[4];
 } RaceVoiceCourseLine_p50;
 extern RaceVoiceCourseLine_p50 *g_voiceCupLongRoundTable_p50;
-extern int g_cupId_p50, g_longRoundFlag_p50, g_reverseRoundFlag_p50;
-extern int g_taMinLapPlayerIndex_p50;
-extern unsigned int g_voiceTickCounter_p50;
-extern unsigned char fn_801A1BD0_p50(float *line_p50, RaceEntry *entry_p50);
-extern unsigned char KartItem_GetByte_f4_p50(void *item_p50);
-extern unsigned char KartItem_GetBoostArmedAndTimer_p50(void *item_p50, float *timer_p50);
-static inline short RaceVoice_Character_p50(RaceVoiceData_p50 *data_p50, int character_p50, int id_p50) {
-short *normal_p50 = lbl_80496C54;
-short *special_p50 = lbl_80496CF4;
-short voice_p50 = 0x43;
-if (character_p50 > -1 && character_p50 < 13) {
-if (g_gameMode_p50 == 2) {
-if (id_p50 >= 0 && id_p50 <= 3) voice_p50 = special_p50[character_p50 + id_p50 * 13];
-else voice_p50 = normal_p50[character_p50];
-} else voice_p50 = normal_p50[character_p50];
+extern unsigned char fn_801A1BD0_p50(float *line, RaceEntry *entry);
+static inline short RaceVoice_Character_p50(RaceVoiceData_p50 *data, int character, int id) {
+short *normal = lbl_80496C54;
+short *special = lbl_80496CF4;
+short voice = 0x43;
+if (character > -1 && character < 13) {
+if (g_gameMode == 2) {
+if (id >= 0 && id <= 3) voice = special[character + id * 13];
+else voice = normal[character];
+} else voice = normal[character];
 }
-return voice_p50;
+return voice;
 }
-static inline unsigned char RaceVoice_Queued_p50(short priority_p50) {
-int i_p50;
-for (i_p50 = g_voiceQueueTail_p50; i_p50 < g_voiceQueueHead_p50; i_p50++) {
-if (g_voiceQueue[i_p50].priority == priority_p50) {
+static inline unsigned char RaceVoice_Queued_p50(short priority) {
+int i;
+for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
+if (g_voiceQueue[i].priority == priority) {
 return 1;
 }
 }
 return 0;
 }
-static inline unsigned char RaceVoice_CanQueue_p50(short priority_p50) {
-VoiceQueueEntry *last_p50;
-if (priority_p50 > 0 && g_voiceQueueHead_p50 != 0) {
-last_p50 = &g_voiceQueue[g_voiceQueueHead_p50 - 1];
-if (last_p50->flag) {
-if (last_p50->priority != priority_p50) {
+static inline unsigned char RaceVoice_CanQueue_p50(short priority) {
+VoiceQueueEntry *last;
+if (priority > 0 && g_voiceQueueHead != 0) {
+last = &g_voiceQueue[g_voiceQueueHead - 1];
+if (last->flag) {
+if (last->priority != priority) {
 return 0;
 }
 } else {
-if (last_p50->priority < priority_p50) {
+if (last->priority < priority) {
 return 0;
 }
 }
 }
 return 1;
 }
-typedef struct TickSyncSlot_p50 { unsigned char pad00_p50[0x18]; short voiceId_p50; } TickSyncSlot_p50;
-extern unsigned char g_voiceRaceStartLatched_p50, g_voiceSystemInitDone_p50;
-extern unsigned char g_voiceQueueMuted_p50, g_bgmStateId_p50, g_goalFanfareTriggered_p50, g_goalFanfareSubState_p50;
-extern int g_lastPlayerCurrentCheckpoint_p50, g_lastPlayerIndexCrossingCheckpoint_p50;
-extern int g_voiceLapTimerScalar_p50, g_currentVoiceSubId_p50, g_goalTriggerCheckpoint_p50;
-extern int g_goalFanfareVariant_p50, g_goalFanfarePlayerIndex_p50, g_ccClass_p50;
-extern int g_currentTAVoiceId_p50, g_currentVoiceStreamHandle_p50, g_countdownVoiceId_p50;
-extern int g_currentVoiceDispatchId_p50, g_voiceStreamVolume_p50;
+typedef struct TickSyncSlot { unsigned char pad00[0x18]; short voiceId; } TickSyncSlot;
+extern unsigned char g_voiceRaceStartLatched, g_voiceSystemInitDone;
+extern unsigned char g_voiceQueueMuted, g_bgmStateId, g_goalFanfareTriggered, g_goalFanfareSubState;
+extern int g_lastPlayerCurrentCheckpoint, g_lastPlayerIndexCrossingCheckpoint;
+extern int g_voiceLapTimerScalar, g_currentVoiceSubId, g_goalTriggerCheckpoint;
+extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex, g_ccClass;
+extern int g_currentTAVoiceId, g_currentVoiceStreamHandle, g_countdownVoiceId;
+extern int g_currentVoiceDispatchId, g_voiceStreamVolume;
 extern void *g_raceRankingPathObject_p50;
-extern OSTime_p50 g_voiceTickTimeHi_p50, g_bgmStateTimeHi_p50, g_goalFanfareStartTimeHi_p50;
-extern OSTime_p50 g_voiceStreamTime_p50, g_voiceStreamStartTime_p50, g_voiceStreamLastPollTime_p50;
-extern const float lbl_806D9804_p50, lbl_806D9808_p50;
-extern float lbl_806D1788_p50;
+extern OSTime g_voiceTickTimeHi, g_bgmStateTimeHi_p50, g_goalFanfareStartTimeHi;
+extern OSTime g_voiceStreamTime, g_voiceStreamStartTime, g_voiceStreamLastPollTime;
+extern const float lbl_806D9804, lbl_806D9808;
 
 
-extern unsigned char IsRaceStarted_p50(void), RaceAnnouncer_TickAndEnqueue_p50(void), VoiceEvent_PushRace_p50(void), fn_801AECF4_p50(void);
-extern int Race_CompareKartProgress_p50(void *, int, int);
+extern unsigned char IsRaceStarted(void), RaceAnnouncer_TickAndEnqueue(void), VoiceEvent_PushRace(void), fn_801AECF4_p50(void);
 extern float *KartDriver_GetKartRootMtx_p50(KartDriver *);
-extern TickSyncSlot_p50 *SyncSlot_GetHostSend_p50(void);
-extern unsigned char ClStream_IsActive_p50(int);
-extern void ClStream_Stop_p50(int);
-extern int ClStream_PlayMono_p50(void *, int, int);
+extern TickSyncSlot *SyncSlot_GetHostSend_p50(void);
+extern unsigned char ClStream_IsActive(int);
+extern void ClStream_Stop(int);
+extern int ClStream_PlayMono(void *, int, int);
 extern unsigned char fn_80194AE0_p50(unsigned int, unsigned char);
-extern void fn_801A4A10_p50(void), fn_801A7D0C_p50(void), fn_801A32BC_p50(void), fn_801A24B8_p50(void), fn_801A1D98_p50(void);
-extern void fn_801ACC18_p50(void), fn_801AC208_p50(void), fn_801AAF64_p50(void), fn_801A9D58_p50(void), fn_801A6538_p50(void);
-extern void fn_801A5DC0_p50(void), fn_801A4F38_p50(void);
-#define TickBgmState_p50() (*(signed char *)&g_bgmStateId_p50)
-static inline void TickBgm_p50(void) {
-if (TickBgmState_p50() != 0) {
-if (TickBgmState_p50() == 7) fn_801A4A10_p50();
-if ((int)g_bgmStateId_p50 == 8) fn_801A7D0C_p50();
-if ((int)g_bgmStateId_p50 == 110 && g_voiceQueueHead_p50 == 0 && g_currentVoiceDispatchId_p50 == -1) {
-if ((float)((OSGetTime_p50() - g_bgmStateTimeHi_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804_p50 > lbl_806D9808_p50)
-g_bgmStateId_p50 = 0;
-else if (!((float)((OSGetTime_p50() - g_bgmStateTimeHi_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804_p50 <= lbl_806D1788_p50))
-fn_801A32BC_p50();
+extern void fn_801A4A10_p50(void), fn_801A7D0C(void), fn_801A32BC(void), fn_801A24B8_p50(void), fn_801A1D98_p50(void);
+extern void fn_801ACC18(void), fn_801AC208(void), fn_801AAF64(void), fn_801A9D58(void), fn_801A6538(void);
+extern void fn_801A5DC0(void), fn_801A4F38(void);
+#define TickBgmState() (*(signed char *)&g_bgmStateId)
+static inline void TickBgm(void) {
+if (TickBgmState() != 0) {
+if (TickBgmState() == 7) fn_801A4A10_p50();
+if ((int)g_bgmStateId == 8) fn_801A7D0C();
+if ((int)g_bgmStateId == 110 && g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
+if ((float)((OSGetTime() - g_bgmStateTimeHi_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 > lbl_806D9808)
+g_bgmStateId = 0;
+else if (!((float)((OSGetTime() - g_bgmStateTimeHi_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 <= lbl_806D1788))
+fn_801A32BC();
 }
-if ((int)g_bgmStateId_p50 == 111 && g_voiceQueueHead_p50 == 0 && g_currentVoiceDispatchId_p50 == -1) {
-if ((float)((OSGetTime_p50() - g_bgmStateTimeHi_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804_p50 > lbl_806D9808_p50)
-g_bgmStateId_p50 = 0;
-else fn_801A32BC_p50();
+if ((int)g_bgmStateId == 111 && g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
+if ((float)((OSGetTime() - g_bgmStateTimeHi_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 > lbl_806D9808)
+g_bgmStateId = 0;
+else fn_801A32BC();
 }
-if ((int)g_bgmStateId_p50 == 14) fn_801A24B8_p50();
-if ((int)g_bgmStateId_p50 == 15) fn_801A1D98_p50();
+if ((int)g_bgmStateId == 14) fn_801A24B8_p50();
+if ((int)g_bgmStateId == 15) fn_801A1D98_p50();
 } else {
-fn_801ACC18_p50(); fn_801AC208_p50(); fn_801AAF64_p50(); fn_801A9D58_p50(); fn_801A7D0C_p50(); fn_801A6538_p50();
+fn_801ACC18(); fn_801AC208(); fn_801AAF64(); fn_801A9D58(); fn_801A7D0C(); fn_801A6538();
 }
 }
-typedef struct TickPending_p50 { int pendingId_p50, pendingArg_p50; unsigned char pendingFlag_p50; } TickPending_p50;
-#define TICK_PENDING_p50 (*(TickPending_p50 *)&g_raceCurrentSpeakerId)
-static inline RaceEntry *TickFindLeader_p50(RaceEntry *entries_p50) {
-int i_p50;
-for (i_p50 = 0; i_p50 < 8; i_p50++) {
-if (entries_p50[i_p50].id != -1 && entries_p50[i_p50].player == 0)
-return &g_raceEntryArray[i_p50];
+typedef struct TickPending { int pendingId, pendingArg; unsigned char pendingFlag; } TickPending;
+#define TICK_PENDING (*(TickPending *)&g_raceCurrentSpeakerId)
+static inline RaceEntry *TickFindLeader(RaceEntry *entries) {
+int i;
+for (i = 0; i < 8; i++) {
+if (entries[i].id != -1 && entries[i].player == 0)
+return &g_raceEntryArray[i];
 }
 return 0;
 }
-static inline short TickPeek_p50(void) {
-if (g_voiceQueueTail_p50 >= g_voiceQueueHead_p50) return -1;
-return ((VoiceQueueEntry *)g_voiceQueue)[g_voiceQueueTail_p50].id;
+static inline short TickPeek(void) {
+if (g_voiceQueueTail >= g_voiceQueueHead) return -1;
+return ((VoiceQueueEntry *)g_voiceQueue)[g_voiceQueueTail].id;
 }
-static inline void TickPop_p50(void) {
-if (g_voiceQueueTail_p50 < g_voiceQueueHead_p50) g_voiceQueueTail_p50++;
-if (g_voiceQueueTail_p50 >= g_voiceQueueHead_p50) {
-g_voiceQueueHead_p50 = 0; g_voiceQueueTail_p50 = 0;
-g_voiceLastTime_p50 = OSGetTime_p50();
+static inline void TickPop(void) {
+if (g_voiceQueueTail < g_voiceQueueHead) g_voiceQueueTail++;
+if (g_voiceQueueTail >= g_voiceQueueHead) {
+g_voiceQueueHead = 0; g_voiceQueueTail = 0;
+g_voiceLastTime = OSGetTime();
 }
 }
-static inline void TickStopStream_p50(void) {
-if (g_currentVoiceStreamHandle_p50 != -1) ClStream_Stop_p50(g_currentVoiceStreamHandle_p50);
-g_currentVoiceStreamHandle_p50 = -1;
-g_voiceStreamStartTime_p50 = 0;
-g_voiceStreamLastPollTime_p50 = 0;
+static inline void TickStopStream(void) {
+if (g_currentVoiceStreamHandle != -1) ClStream_Stop(g_currentVoiceStreamHandle);
+g_currentVoiceStreamHandle = -1;
+g_voiceStreamStartTime = 0;
+g_voiceStreamLastPollTime = 0;
 }
-static inline void TickPlay_p50(int id_p50) {
-OSTime_p50 now_p50;
-if (g_currentVoiceStreamHandle_p50 != -1) TickStopStream_p50();
-g_countdownVoiceId_p50 = id_p50;
-g_currentVoiceStreamHandle_p50 = ClStream_PlayMono_p50(g_voicePlayCountTable[id_p50].path, 0, 1);
-if (g_currentVoiceStreamHandle_p50 != -1) fn_80194AE0_p50(g_currentVoiceStreamHandle_p50, g_voiceStreamVolume_p50);
-now_p50 = OSGetTime_p50();
-g_voiceStreamStartTime_p50 = now_p50;
-g_voiceStreamLastPollTime_p50 = now_p50;
-g_voicePlayCountTable[id_p50].playCount++;
+static inline void TickPlay(int id) {
+OSTime now;
+if (g_currentVoiceStreamHandle != -1) TickStopStream();
+g_countdownVoiceId = id;
+g_currentVoiceStreamHandle = ClStream_PlayMono(g_voicePlayCountTable[id].path, 0, 1);
+if (g_currentVoiceStreamHandle != -1) fn_80194AE0_p50(g_currentVoiceStreamHandle, g_voiceStreamVolume);
+now = OSGetTime();
+g_voiceStreamStartTime = now;
+g_voiceStreamLastPollTime = now;
+g_voicePlayCountTable[id].playCount++;
 }
-#define TickPlayerRank_p50(e) ((e)->player)
-static inline signed char TickRankOf_p50(const RaceEntry *entry_p50) {
-return entry_p50->player;
+#define TickPlayerRank(e) ((e)->player)
+static inline signed char TickRankOf(const RaceEntry *entry) {
+return entry->player;
 }
-static inline unsigned char TickFanfare_p50(RaceEntry *entries_p50) {
-RaceEntry *array_p50;
-if (g_voiceQueueMuted_p50) return 1;
-array_p50 = g_raceEntryArray;
-if (!array_p50[g_goalFanfarePlayerIndex_p50].kart->goalReached) {
-if (g_gameMode_p50 == 2 && TickPlayerRank_p50(&array_p50[g_goalFanfarePlayerIndex_p50]) != 0) {
-if (TickFindLeader_p50(entries_p50)->kart->goalReached) {
-g_voiceQueueMuted_p50 = 1;
-g_goalFanfareStartTimeHi_p50 = OSGetTime_p50();
-g_goalFanfareSubState_p50 = 0;
-g_currentVoiceSubId_p50 = -1;
-g_goalFanfareVariant_p50 = 1;
+static inline unsigned char TickFanfare(RaceEntry *entries) {
+RaceEntry *array;
+if (g_voiceQueueMuted) return 1;
+array = g_raceEntryArray;
+if (!array[g_goalFanfarePlayerIndex].kart->goalReached) {
+if (g_gameMode == 2 && TickPlayerRank(&array[g_goalFanfarePlayerIndex]) != 0) {
+if (TickFindLeader(entries)->kart->goalReached) {
+g_voiceQueueMuted = 1;
+g_goalFanfareStartTimeHi = OSGetTime();
+g_goalFanfareSubState = 0;
+g_currentVoiceSubId = -1;
+g_goalFanfareVariant = 1;
 }
 }
 return 0;
 } else {
-g_voiceQueueMuted_p50 = 1;
-g_goalFanfareStartTimeHi_p50 = OSGetTime_p50();
-g_goalFanfareSubState_p50 = 0;
-g_currentVoiceSubId_p50 = -1;
-g_goalFanfareVariant_p50 = 0;
+g_voiceQueueMuted = 1;
+g_goalFanfareStartTimeHi = OSGetTime();
+g_goalFanfareSubState = 0;
+g_currentVoiceSubId = -1;
+g_goalFanfareVariant = 0;
 return 0;
 }
 }
-static inline unsigned char TickGoalCheck_p50(void) {
-if (g_goalFanfareTriggered_p50) return 1;
-if (g_lastPlayerCurrentCheckpoint_p50 != g_goalTriggerCheckpoint_p50) return 0;
-if (!fn_801A1BD0_p50(&(&Race_PerFrameTickAndAudio_data_80496DC4[g_ccClass_p50 * 128])[(g_cupId_p50 - 1) * 16 + g_longRoundFlag_p50 * 8 + g_reverseRoundFlag_p50 * 4], &g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint_p50])) return 0;
-g_goalFanfareTriggered_p50 = 1;
-g_currentVoiceSubId_p50 = -1;
-g_goalFanfareVariant_p50 = 0;
-g_bgmStateId_p50 = 0;
+static inline unsigned char TickGoalCheck(void) {
+if (g_goalFanfareTriggered) return 1;
+if (g_lastPlayerCurrentCheckpoint != g_goalTriggerCheckpoint) return 0;
+if (!fn_801A1BD0_p50(&(&Race_PerFrameTickAndAudio_data_80496DC4[g_ccClass * 128])[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4], &g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint])) return 0;
+g_goalFanfareTriggered = 1;
+g_currentVoiceSubId = -1;
+g_goalFanfareVariant = 0;
+g_bgmStateId = 0;
 return 1;
 }
 int Race_PerFrameTickAndAudio(void) {
-RaceEntry *entries_p50;
-RaceEntry *entry_p50;
-int scalar_p50, minRank_p50, minIndex_p50;
-int i_p50, j_p50;
-unsigned char goal_p50;
-if (!g_voiceRaceStartLatched_p50) {
-if (IsRaceStarted_p50()) g_voiceRaceStartLatched_p50 = 1;
-g_voiceTickTimeHi_p50 = OSGetTime_p50();
+RaceEntry *entries;
+RaceEntry *entry;
+int scalar, minRank, minIndex;
+int i, j;
+unsigned char goal;
+if (!g_voiceRaceStartLatched) {
+if (IsRaceStarted()) g_voiceRaceStartLatched = 1;
+g_voiceTickTimeHi = OSGetTime();
 }
-if (!g_voiceSystemInitDone_p50) return 0;
-g_voiceTickCounter_p50++;
-g_lastPlayerCurrentCheckpoint_p50 = -1;
-g_lastPlayerIndexCrossingCheckpoint_p50 = -1;
-entries_p50 = g_raceEntryArray;
-scalar_p50 = g_voiceLapTimerScalar_p50;
-minRank_p50 = 10;
-minIndex_p50 = -1;
-entry_p50 = entries_p50;
-for (i_p50 = 0; i_p50 < 8; entry_p50++, i_p50++) {
-if (entry_p50->id != -1) {
-entry_p50->f32 = scalar_p50 - entry_p50->kart->lap;
-entry_p50->player = entry_p50->kart->airState;
-if (entry_p50->f32 < -1) entry_p50->f32 = -1;
-if (TickPlayerRank_p50(entry_p50) < minRank_p50 && entry_p50->participant) {
-minRank_p50 = TickPlayerRank_p50(entry_p50);
-minIndex_p50 = i_p50;
+if (!g_voiceSystemInitDone) return 0;
+g_voiceTickCounter++;
+g_lastPlayerCurrentCheckpoint = -1;
+g_lastPlayerIndexCrossingCheckpoint = -1;
+entries = g_raceEntryArray;
+scalar = g_voiceLapTimerScalar;
+minRank = 10;
+minIndex = -1;
+entry = entries;
+for (i = 0; i < 8; entry++, i++) {
+if (entry->id != -1) {
+entry->f32 = scalar - entry->kart->lap;
+entry->player = entry->kart->airState;
+if (entry->f32 < -1) entry->f32 = -1;
+if (TickPlayerRank(entry) < minRank && entry->participant) {
+minRank = TickPlayerRank(entry);
+minIndex = i;
 }
-if (TickPlayerRank_p50(entry_p50) == 0) {
-g_lastPlayerCurrentCheckpoint_p50 = entry_p50->f32;
-g_lastPlayerIndexCrossingCheckpoint_p50 = i_p50;
+if (TickPlayerRank(entry) == 0) {
+g_lastPlayerCurrentCheckpoint = entry->f32;
+g_lastPlayerIndexCrossingCheckpoint = i;
 }
 }
 }
-if (g_gameMode_p50 == 2 && g_currentVoiceSubId_p50 == -1) g_taMinLapPlayerIndex_p50 = minIndex_p50;
+if (g_gameMode == 2 && g_currentVoiceSubId == -1) g_taMinLapPlayerIndex = minIndex;
 if (g_raceRankingPathObject_p50) {
-for (i_p50 = 0, entry_p50 = entries_p50; i_p50 < 8; entry_p50++, i_p50++) {
-if (entry_p50->id != -1 && TickPlayerRank_p50(entry_p50) != 0) {
-for (j_p50 = 0; j_p50 < 8; j_p50++) {
-if (entries_p50[j_p50].id != -1 && TickPlayerRank_p50(&entries_p50[j_p50]) == TickRankOf_p50(entry_p50) - 1) {
-entry_p50->distance = Race_CompareKartProgress_p50(g_raceRankingPathObject_p50, g_raceEntryArray[j_p50].kart->participantIndex, entry_p50->kart->participantIndex);
-if (TickPlayerRank_p50(entry_p50) != entry_p50->previousRank) {
-entry_p50->hits = 0;
-entry_p50->previousRank = entry_p50->player;
+for (i = 0, entry = entries; i < 8; entry++, i++) {
+if (entry->id != -1 && TickPlayerRank(entry) != 0) {
+for (j = 0; j < 8; j++) {
+if (entries[j].id != -1 && TickPlayerRank(&entries[j]) == TickRankOf(entry) - 1) {
+entry->distance = Race_CompareKartProgress(g_raceRankingPathObject_p50, g_raceEntryArray[j].kart->participantIndex, entry->kart->participantIndex);
+if (TickPlayerRank(entry) != entry->previousRank) {
+entry->hits = 0;
+entry->previousRank = entry->player;
 }
-switch (entry_p50->hits) {
+switch (entry->hits) {
 case 0:
-if (entry_p50->distance >= 6) entry_p50->hits++;
+if (entry->distance >= 6) entry->hits++;
 break;
 case 1:
-if (entry_p50->distance <= 4) entry_p50->hits++;
+if (entry->distance <= 4) entry->hits++;
 break;
 default:
-if (++entry_p50->hits > 18) entry_p50->hits = 0;
+if (++entry->hits > 18) entry->hits = 0;
 break;
 }
 break;
 }
 }
 } else {
-entry_p50->distance = 0;
-entry_p50->hits = 0;
+entry->distance = 0;
+entry->hits = 0;
 }
 }
 }
-if (!RaceAnnouncer_TickAndEnqueue_p50()) {
-if (!VoiceEvent_PushRace_p50()) TickBgm_p50();
+if (!RaceAnnouncer_TickAndEnqueue()) {
+if (!VoiceEvent_PushRace()) TickBgm();
 } else {
-goal_p50 = TickGoalCheck_p50();
-if (!goal_p50) {
-if (!VoiceEvent_PushRace_p50()) TickBgm_p50();
+goal = TickGoalCheck();
+if (!goal) {
+if (!VoiceEvent_PushRace()) TickBgm();
 } else if (fn_801AECF4_p50()) {
-goal_p50 = TickFanfare_p50(entries_p50);
-if (!goal_p50) fn_801A5DC0_p50();
-else fn_801A4F38_p50();
+goal = TickFanfare(entries);
+if (!goal) fn_801A5DC0();
+else fn_801A4F38();
 }
 }
-TICK_PENDING_p50.pendingId_p50 = -1;
-TICK_PENDING_p50.pendingArg_p50 = 0;
-TICK_PENDING_p50.pendingFlag_p50 = 0;
-{ int k_p50;
-for (k_p50 = 0; k_p50 < 8; entries_p50++, k_p50++) {
-entry_p50 = entries_p50;
-if (entry_p50->id != -1) {
-float *matrix_p50 = KartDriver_GetKartRootMtx_p50(entry_p50->kart);
-entry_p50->lastX = matrix_p50[3];
-entry_p50->lastZ = matrix_p50[11];
-entry_p50->present = 0;
-entry_p50->kind = -1;
-entry_p50->rank = 0;
-entry_p50->state = 0;
-entry_p50->f28 = 0;
-entry_p50->driver = 0;
-entry_p50->rival = 0;
-entry_p50->announced = 0;
+TICK_PENDING.pendingId = -1;
+TICK_PENDING.pendingArg = 0;
+TICK_PENDING.pendingFlag = 0;
+{ int k;
+for (k = 0; k < 8; entries++, k++) {
+entry = entries;
+if (entry->id != -1) {
+float *matrix = KartDriver_GetKartRootMtx_p50(entry->kart);
+entry->lastX = matrix[3];
+entry->lastZ = matrix[11];
+entry->present = 0;
+entry->kind = -1;
+entry->rank = 0;
+entry->state = 0;
+entry->f28 = 0;
+entry->driver = 0;
+entry->rival = 0;
+entry->announced = 0;
 }
 }
-}if (g_gameMode_p50 == 2) {
-unsigned char ready_p50 = 0;
-if (g_currentTAVoiceId_p50 != -1) {
-if (g_voicePlayCountTable[g_currentTAVoiceId_p50].length < (float)((OSGetTime_p50() - g_voiceStreamTime_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804_p50) ready_p50 = 1;
-} else ready_p50 = 1;
-if (ready_p50) {
-if (TickPeek_p50() != -1) {
-g_currentTAVoiceId_p50 = TickPeek_p50();
-TickPop_p50();
-} else g_currentTAVoiceId_p50 = -1;
-SyncSlot_GetHostSend_p50()->voiceId_p50 = (short)g_currentTAVoiceId_p50;
-g_voiceStreamTime_p50 = OSGetTime_p50();
-} else SyncSlot_GetHostSend_p50()->voiceId_p50 = -1;
+}if (g_gameMode == 2) {
+unsigned char ready = 0;
+if (g_currentTAVoiceId != -1) {
+if (g_voicePlayCountTable[g_currentTAVoiceId].length < (float)((OSGetTime() - g_voiceStreamTime) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804) ready = 1;
+} else ready = 1;
+if (ready) {
+if (TickPeek() != -1) {
+g_currentTAVoiceId = TickPeek();
+TickPop();
+} else g_currentTAVoiceId = -1;
+SyncSlot_GetHostSend_p50()->voiceId = (short)g_currentTAVoiceId;
+g_voiceStreamTime = OSGetTime();
+} else SyncSlot_GetHostSend_p50()->voiceId = -1;
 } else {
-if (g_currentVoiceStreamHandle_p50 != -1) {
-if (ClStream_IsActive_p50(g_currentVoiceStreamHandle_p50)) {
-g_voiceStreamLastPollTime_p50 = OSGetTime_p50();
-if (g_voicePlayCountTable[g_countdownVoiceId_p50].length >
-(float)((g_voiceStreamLastPollTime_p50 - g_voiceStreamStartTime_p50) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804_p50)
-goto stream_polled_p50;
+if (g_currentVoiceStreamHandle != -1) {
+if (ClStream_IsActive(g_currentVoiceStreamHandle)) {
+g_voiceStreamLastPollTime = OSGetTime();
+if (g_voicePlayCountTable[g_countdownVoiceId].length >
+(float)((g_voiceStreamLastPollTime - g_voiceStreamStartTime) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804)
+goto stream_polled;
 }
-if (g_currentVoiceStreamHandle_p50 != -1) ClStream_Stop_p50(g_currentVoiceStreamHandle_p50);
-g_countdownVoiceId_p50 = -1;
-g_currentVoiceStreamHandle_p50 = -1;
-g_voiceStreamStartTime_p50 = 0;
-g_voiceStreamLastPollTime_p50 = 0;
+if (g_currentVoiceStreamHandle != -1) ClStream_Stop(g_currentVoiceStreamHandle);
+g_countdownVoiceId = -1;
+g_currentVoiceStreamHandle = -1;
+g_voiceStreamStartTime = 0;
+g_voiceStreamLastPollTime = 0;
 }
-stream_polled_p50:
-if (g_currentVoiceStreamHandle_p50 == -1) {
-int id_p50 = TickPeek_p50();
-if (id_p50 != -1) {
-TickPlay_p50(id_p50);
-g_currentVoiceDispatchId_p50 = id_p50;
-TickPop_p50();
-} else g_currentVoiceDispatchId_p50 = -1;
+stream_polled:
+if (g_currentVoiceStreamHandle == -1) {
+int id = TickPeek();
+if (id != -1) {
+TickPlay(id);
+g_currentVoiceDispatchId = id;
+TickPop();
+} else g_currentVoiceDispatchId = -1;
 }
 }
 return 1;
@@ -8340,18 +7945,6 @@ return 1;
 /* ==== game/fn_801B6B94.c (0x801b6b94) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern unsigned char g_voiceSystemInitDone;
-extern int g_currentVoiceStreamHandle;
-extern int g_countdownVoiceId;
-extern OSTime g_voiceStreamStartTime;
-extern OSTime g_voiceStreamLastPollTime;
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern int g_voiceQueueTail;
-extern OSTime g_voiceLastTime;
-extern void ClStream_Stop(int handle);
 int fn_801B6B94(void) {
 int i;
 if (!g_voiceSystemInitDone) {
@@ -8381,23 +7974,8 @@ return 0;
 /* ==== game/VoiceSystem_Init.c (0x801b6c94) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef long long OSTime;
-extern OSTime OSGetTime(void);
-extern VoiceQueueEntry g_voiceQueue[64];
-extern int g_voiceQueueHead;
-extern int g_voiceQueueTail;
-extern OSTime g_voiceLastTime;
-extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
-extern RaceEntry g_raceEntryArray[8];
-extern int g_gameMode;
 
-extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_taMinLapPlayerIndex;
-extern unsigned int g_voiceTickCounter;
 extern unsigned char fn_801A1BD0_p52(float *line, RaceEntry *entry);
-extern unsigned char KartItem_GetByte_f4(void *item);
-extern unsigned char KartItem_GetBoostArmedAndTimer(void *item, float *timer);
 static inline short RaceVoice_Character_p52(RaceVoiceData *data, int character, int id) {
 short *normal = lbl_80496C54;
 short *special = lbl_80496CF4;
@@ -8453,16 +8031,8 @@ RaceEntry entries[8];
 #include "game/types/BackupData.h"
 extern BackupData lbl_80598A60;
 extern PlayerData g_playerData;
-extern const float lbl_806D97F4;
-extern unsigned char lbl_806D1734[8];
-extern OSTime g_voiceStreamStartTime;
-extern OSTime g_voiceStreamLastPollTime;
 extern int g_goalFanfareVariant;
-extern int lbl_806D1764;
-extern int lbl_806D176C;
-extern unsigned char g_bgmStateId;
 extern unsigned char lbl_806D1774_p52;
-extern short lbl_806CFD34;
 extern unsigned char lbl_806D1775_p52;
 extern unsigned char lbl_806D1776_p52;
 extern unsigned char lbl_806D1777_p52;
@@ -8470,44 +8040,14 @@ extern unsigned char lbl_806D177C_p52;
 extern int g_raceRankingPathObject_p52;
 extern unsigned char lbl_806D178F_p52;
 extern unsigned char lbl_806D1730_p52;
-extern int g_goalTriggerCheckpoint;
-extern int g_voiceLapTimerScalar;
-extern int g_voiceFinalLapCheckpoint;
-extern int g_voiceMidRaceCheckpoint;
 extern int g_lastPlayerCurrentCheckpoint;
-extern int g_lastPlayerIndexCrossingCheckpoint;
-extern int g_countdownVoiceId;
-extern int g_currentVoiceStreamHandle;
-extern int g_currentVoiceDispatchId;
-extern int g_currentVoiceSubId;
-extern int g_currentRaceEventPlayer;
 extern int g_currentTAVoiceId;
-extern int g_voiceStreamVolume;
-extern int lbl_806D1778;
-extern float lbl_806D1788;
-extern OSTime g_voiceTickTimeHi;
-extern OSTime lbl_806D1728;
-extern OSTime lbl_806D17C8;
-extern OSTime lbl_806D17D0;
-extern OSTime Voice_bss_806D17D8;
 extern OSTime g_voiceStreamTime;
-extern OSTime lbl_806D1798;
-extern OSTime g_bgmStateTimeHi;
-extern unsigned char g_voiceSystemInitDone;
 extern unsigned char g_voiceRaceStartLatched;
-extern unsigned char lbl_806CFD36;
-extern unsigned char lbl_806D175E;
-extern unsigned char lbl_806D175F;
-extern unsigned char lbl_806D1760;
-extern unsigned char lbl_806D1768;
 extern unsigned char lbl_806D1770;
-extern unsigned char g_goalFanfareSubState;
-extern unsigned char g_voiceQueueMuted;
-extern unsigned char g_goalFanfareTriggered;
 extern unsigned char lbl_806D178D;
 extern unsigned char VoiceSystem_Init_bss_806D178E;
 extern unsigned char lbl_806D17B4_p52;
-extern unsigned char lbl_806D1750;
 extern float VoiceSystem_Init_bss_806D1790;
 static inline void VoiceSystem_ClearPlayCounts(VoiceClip *clips) {
 int i;
