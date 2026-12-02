@@ -4,7 +4,8 @@
  * by kind. */
 #include "game/DrawEffectAccess.h"
 
-#include "game/types/DropWork.h"
+#include "game/types/ItemObject.h"
+#include "game/types/SealMissileWork.h"
 
 extern const float lbl_806D64E8; /* 0.0 */
 extern const float lbl_806D64EC; /* 1.0 */
@@ -23,77 +24,77 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 #endif
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
-void fn_801022E0(unsigned char *self, DropWork *w)
+void fn_801022E0(ItemObject *self, SealMissileWork *w)
 {
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        ItemObject_GetGroundTypeAt(*V(0xA0), &w->groundY, 0);
-        if ((int)U8(0xCB) != 5) {
-            w->timer = 10;
+        ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
+        if (self->mode != 5) {
+            w->timers[0] = 10;
         } else {
-            w->timer = 0;
+            w->timers[0] = 0;
         }
-        if ((int)U8(0xCB) == 5) {
-            F(0xBC) = lbl_806D64E8;
+        if (self->mode == 5) {
+            self->velocity.y = lbl_806D64E8;
         }
-        if (w->kart != 0) {
+        if (w->target != 0) {
             Vec kartPos;
-            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->kart));
-            Vec3_Subtract_DestFirst(&w->offset, V(0xA0), &kartPos);
-            Vec3_Copy(&w->vel, V(0xB8));
-            GetSpawnPosition(V(0xB8), lbl_806D64E8, lbl_806D64E8, lbl_806D64E8);
+            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
+            Vec3_Subtract_DestFirst(&w->anchor, &self->position, &kartPos);
+            Vec3_Copy(&w->motion, &self->velocity);
+            GetSpawnPosition(&self->velocity, lbl_806D64E8, lbl_806D64E8, lbl_806D64E8);
         }
-        if ((int)U8(0x1D) == 1) {
-            SpriteSlot_SetAnimFrameAndApplyScale(SLOT(self), 2, lbl_806D64E8);
-            SpriteSlot_SetScale(SLOT(self), lbl_806D64EC);
+        if (self->sprite.anim == 1) {
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, lbl_806D64E8);
+            SpriteSlot_SetScale(&self->sprite, lbl_806D64EC);
         }
-        S8(0xC9)++;
+        self->step++;
     case 1:
         break;
     }
 
-    if (w->timer == 0) {
-        F(0x2C) -= lbl_806D6548;
-        if (F(0x2C) < lbl_806D64E8) {
-            U8(0x28) = 0;
-            S8(0xC8) = 3;
-            S8(0xC9) = 0;
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= lbl_806D6548;
+        if (self->sprite.alpha < lbl_806D64E8) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
     }
-    if (w->kart == 0) {
+    if (w->target == 0) {
         float groundY;
-        if ((int)U8(0xCB) != 5) {
-            F(0xBC) += lbl_806D6544;
+        if (self->mode != 5) {
+            self->velocity.y += lbl_806D6544;
         }
-        if (ItemObject_GetGroundTypeAt(*V(0xA0), &groundY, 0)) {
-            F(0xA4) += groundY - w->groundY;
-            w->groundY = groundY;
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+            self->position.y += groundY - w->u14.groundY;
+            w->u14.groundY = groundY;
         }
     } else {
         Vec kartPos;
-        w->vel.y += lbl_806D6544;
-        Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->kart));
-        Vec3_Add_DestFirst(V(0xA0), &kartPos, &w->offset);
+        w->motion.y += lbl_806D6544;
+        Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
+        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
+        Vec3_Add_DestFirst(&self->position, &kartPos, &w->anchor);
     }
-    switch (S8(0xCB)) {
+    switch (self->mode) {
     case 1:
-        F(0xAC) = BuildOrientationFromYaw(F(0xAC) - lbl_806D6500);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D6500);
         break;
     case 4:
-        F(0xAC) = BuildOrientationFromYaw(F(0xAC) - lbl_806D6500);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D6500);
         break;
     case 7:
-        F(0xAC) = BuildOrientationFromYaw(F(0xAC) - lbl_806D6500);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D6500);
         break;
     case 9:
-        F(0xAC) = BuildOrientationFromYaw(lbl_806D6500 + F(0xAC));
+        self->rotation.x = BuildOrientationFromYaw(lbl_806D6500 + self->rotation.x);
         break;
     }
-    if (I(0x8) == 0x59) {
+    if (self->kind == 0x59) {
         Item_DecayVelocityScalar(self, lbl_806D64F0);
     } else {
         Item_DecayVelocityScalar(self, lbl_806D64F4);
