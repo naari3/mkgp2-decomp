@@ -6,7 +6,7 @@ extern int Rand_RangeInt(int lo, int hi);
 
 void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self)
 {
-    unsigned char *e;
+    DrawEffect *e;
 
     switch (self->state) {
     case 0:
@@ -24,10 +24,10 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self)
         break;
     }
     if (self->timers[0] == 0) {
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartSparkleSpray_Tick);
+        e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartSparkleSpray_Tick);
         if (e != 0) {
-            Vec3_Copy((Vec *)(e + 0x8C), &self->pos);
-            *(int *)(e + 0x10) = self->variant;
+            Vec3_Copy(&e->pos, &self->pos);
+            e->variant = self->variant;
         }
         if (self->variant == 0) {
             self->timers[0] = (unsigned char)Rand_RangeInt(0x1E, 0x32);
