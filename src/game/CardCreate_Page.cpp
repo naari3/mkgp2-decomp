@@ -3657,7 +3657,7 @@ unsigned char pad_14[0x25C];
 void *text;
 void *data;
 unsigned char pad_278[8];
-CardCreateState *state;
+CardCreateState *createState;
 };
 struct CardCreateNames {
 const char *cc0[3];
@@ -3718,7 +3718,7 @@ st->extra = 0;
 st->phase = 0;
 st->timer = 0;
 }
-self->state = st;
+self->createState = st;
 }
 if (phase == 1) {
 up = 0;
@@ -3730,7 +3730,7 @@ up = 1;
 if (pl->Pressed(0x1000)) {
 ok = 1;
 }
-st = self->state;
+st = self->createState;
 if (st->phase == 0) {
 if (up == 1) {
 st->cursor = WrapInRange(st->cursor + 1, 0, 10);
@@ -3792,7 +3792,7 @@ st->phase = 3;
 }
 st->timer++;
 if (st->phase == 3) {
-MemoryManager_TimedFree(self->state);
+MemoryManager_TimedFree(self->createState);
 self->next = 5;
 CardRW_TestTopMenu_Page((struct CardRWTestPage *)self, 0, 10);
 }
@@ -3800,7 +3800,7 @@ CardRW_TestTopMenu_Page((struct CardRWTestPage *)self, 0, 10);
 if (phase == 2) {
 text = self->text;
 if (text != 0) {
-st = self->state;
+st = self->createState;
 DrawText(text, 0xE, 0x18, 7, lbl_806D2D44, pool + 0x1F50);
 DrawText(text, 0x1C, 0x48, 7, lbl_806D2D44, pool + 0x1F5C, lbl_803FBFA4[st->character]);
 DrawText(text, 0x1C, 0x60, 7, lbl_806D2D44, pool + 0x1F70, CardCreate_Page_data_803FBF80[st->cc[0]]);
@@ -4096,7 +4096,7 @@ unsigned char pad14[8];
 int selection;
 unsigned char pad20[12];
 int step;
-int error;
+int initError;
 unsigned char pad34[0x23C];
 void *text;
 unsigned char pad274[8];
@@ -4137,7 +4137,7 @@ char *strings = lbl_8030E598;
 if (phase == 0) {
 self->selection = 1;
 self->step = 0;
-self->error = 0;
+self->initError = 0;
 self->tick = 0;
 }
 if (phase == 1) {
@@ -4157,7 +4157,7 @@ self->next = 5;
 CardRW_TestTopMenu_Page((struct CardRWTestPage *)self, 0, 8);
 }
 }
-} else if (self->error != 0) {
+} else if (self->initError != 0) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (input->Pressed(0x1000)) {
 self->next = 5;
@@ -4171,12 +4171,12 @@ void *card = Sci2Card_Singleton_Get();
 if (Sci2Card_IsIdleOrExhausted(card) == 1) {
 if (Sci2Card_IsStatusOkNonTerm(card)) ++self->step;
 else {
-if (Sci2Card_IsRetryExhausted(card) == 1) self->error = 1;
-else if (Sci2Card_IsStatus2Two(card) == 1) self->error = 2;
-else if (Sci2Card_IsStatus2Three(card) == 1) self->error = 3;
-else if (Sci2Card_IsStatus2Five(card) == 1) self->error = 4;
-else if (Sci2Card_IsStatus2A(card) == 1) self->error = 5;
-else if (Sci2Card_IsStatus3Five(card) == 1) self->error = 6;
+if (Sci2Card_IsRetryExhausted(card) == 1) self->initError = 1;
+else if (Sci2Card_IsStatus2Two(card) == 1) self->initError = 2;
+else if (Sci2Card_IsStatus2Three(card) == 1) self->initError = 3;
+else if (Sci2Card_IsStatus2Five(card) == 1) self->initError = 4;
+else if (Sci2Card_IsStatus2A(card) == 1) self->initError = 5;
+else if (Sci2Card_IsStatus3Five(card) == 1) self->initError = 6;
 self->step = 5;
 self->selection = 1;
 }
@@ -4205,21 +4205,21 @@ DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x20bc);
 if (self->blink <= 30)
 DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2064);
 } else if (self->step >= 5) {
-if (self->error == 0) {
+if (self->initError == 0) {
 DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x20d0);
 } else {
-DrawText(self->text, 84, 168, 7, 1.0f, lbl_806D2DB4, self->error);
-if (self->error == 1)
+DrawText(self->text, 84, 168, 7, 1.0f, lbl_806D2DB4, self->initError);
+if (self->initError == 1)
 DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1b6c);
-if (self->error == 2)
+if (self->initError == 2)
 DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1b9c);
-if (self->error == 3)
+if (self->initError == 3)
 DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1bb8);
-if (self->error == 4)
+if (self->initError == 4)
 DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1bd0);
-if (self->error == 5)
+if (self->initError == 5)
 DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1be8);
-if (self->error == 6)
+if (self->initError == 6)
 DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1c00);
 if (self->blink <= 30)
 DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x1b80);
@@ -5977,7 +5977,7 @@ const char *name;
 struct CardRWTestPage {
 char pad_00[8];
 int blink;
-int timer;
+int ticks;
 int next;
 int pad_14;
 int cursor;
