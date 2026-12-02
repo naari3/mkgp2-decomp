@@ -7,4 +7,4 @@ Near misses where the target forms `addi rX, <anchor>, N` for an N that our buil
 | `ranking_display` | game/ranking_display | 96.10 | r30 | 0x34 |  |
 | `fn_801E32C8` | game/fn_801DEF94 | 92.67 | r31 | 0x24 | 0x34, 0x6c |
 | `fn_801B7EF8` | game/fn_801B7EF8 | 91.87 | r31 | 0xc, 0x1c |  |
-| `fn_8022BFA8` | game/EnemyFaceDraw | 88.04 | r31 | 0x444 |  |
+| `FaceDrawModel_Draw` | game/EnemyFaceDraw | 88.04 | r31 | 0x444 |  |

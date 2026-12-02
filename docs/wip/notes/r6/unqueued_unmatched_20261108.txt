@@ -121,7 +121,7 @@
 87.84 0x80094d80 Sci2Card_BuildRetryReceiptLine game/Sci2Card_BuildRetryReceiptLine 1544
 86.74 0x8019c6b4 fn_8019C6B4 game/kartmove/fn_8019C6B4 1400
 85.83 0x80255154 fn_80255154 game/acLib 904
-85.49 0x8022bfa8 fn_8022BFA8 game/EnemyFaceDraw 3644
+85.49 0x8022bfa8 FaceDrawModel_Draw game/EnemyFaceDraw 3644
 84.16 0x80098e50 card_force_backup_now game/CardForceBackup 904
 81.98 0x80293070 fn_80293070 triforce/acsocket_nm8 428
 81.74 0x80199bbc KartMovement_RotateByYaw game/kartmove/KartMovement_RotateByYaw 2276

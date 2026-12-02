@@ -115,7 +115,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801F2400 (game/fn_801F27B4) | 99.48 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | ItemGridState_Init (game/ItemGridState_Init) | 99.47 | saved/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | SpecialFaceMesh_Dtor (game/SpecialFaceMesh_Dtor) | 99.46 | saved/reg_only/global | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
-| fn_801F6588 (game/OverlayViewSetup) | 99.46 | fpr/reg_only/float_const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
+| OverlayView_Setup (game/OverlayViewSetup) | 99.46 | fpr/reg_only/float_const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | Sci2Card_Tick (game/Sci2Card_Tick) | 99.46 | r0/reg+other/&local | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | Draw__16clRBShootingStarFv (game/objview/fn_8018E538) | 99.42 | saved/reg_only/const | create_after temp | `lifetime-block-reuse`*, `ref-local-across-loop`*, `inline-boundary` |
 | Terrain_WallEdgeTest (game/Terrain_WallEdgeTest) | 99.42 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |

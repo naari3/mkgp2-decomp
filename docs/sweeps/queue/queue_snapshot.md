@@ -37,7 +37,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked R1: R1: C++ RIRival ctor draft 6 diff lines (notes/r1/RivalRun_RivalInit_draft.c + _renames.diff). Only the final info block: target schedules lwz hold, lfs 4(r31), stw, lfs 0.0 ... ours hoists lfs 4(r31)/const. Tried stmt/decl orders, info vs self->info, inline setters, ternary, pragmasweep, cperm 13k iters.] Q017 RivalRun_RivalInit | game/RivalRun.c | asm | Register allocation / scheduling only
 - [parked R1: R1: C draft 20 diff lines (notes/r1/RivalRun_UpdatePathFollower_draft.c: inline RRFindNearest + inline RRAdvance(pf,pts,last,x,z,&rel) with rel in outer = all GPRs + stack match). Left: FPRs in advance loop (target x f28, 0.0 f29, z f30, 150 f31; ours x f31, z f30, 0 f28, 150 f29). Tried param orders (720), decl perms, literal subsets, loop shapes, pragmasweep: no gain.] Q018 RivalRun_UpdatePathFollower | game/RivalRun.c | asm | Register allocation / scheduling only
 - [parked R1: R1: C draft (notes/r1/RivalRun_CalcPathDistance_draft.c): inline RRFindNearest x2 + RRSegmentLength/RRProjectOnSegment helpers with outer tmp/dir -> same 255 insns + same frame, ~200 diff lines all GPR/FPR numbering (target pts r31 count r30 b r29 a r28 i r27; dist f31). Decl sweeps outer/inline no big gain.] Q019 RivalRun_CalcPathDistance | game/RivalRun.c | asm | Register allocation / scheduling only
-- [parked R2: R2 11-08: 72 float decl orders + literal/extern + init-order variants all 99.46 (no change)] Q020 fn_801F6588 | game/OverlayViewSetup | 99.46 | Register allocation / scheduling only
+- [parked R2: R2 11-08: 72 float decl orders + literal/extern + init-order variants all 99.46 (no change)] Q020 OverlayView_Setup | game/OverlayViewSetup | 99.46 | Register allocation / scheduling only
 - [parked autopipe2: autopipe: pragma/decl best 18 (base 18, GC/1.3.2 -), perm best 6] Q021 Poll__19clCSPartsYNWindowNRFv | game/Scene_80162D90 | 99.82 | Register allocation / scheduling only (asm-A: TitleTracker local t gets r31, target r30; decl/inline variants no gain)
 - [parked asm-A: mode local r31 vs target r30 (base kept live); decl/inline variants + 15-min cperm: no gain] Q022 fn_8017CE1C | game/mapobject/fn_8017CE1C | 99.98 | Register allocation / scheduling only
 - [parked autopipe: autopipe: pragma/decl best 75 (base 75, GC/1.3.2 -), perm best 10] Q023 fn_8017EFFC | game/miyazakiconsole/fn_8017EFFC | 97.79 | Register allocation / scheduling only
@@ -374,7 +374,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [ ] Nac8a0e KartMovement_CollisionUpdate | game/kartmove/KartMovement_CollisionUpdate | 88.15 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N0218db Sci2Card_BuildRetryReceiptLine | game/Sci2Card_BuildRetryReceiptLine | 87.84 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Nff7f63 fn_8019C6B4 | game/kartmove/fn_8019C6B4 | 86.74 | unqueued near miss (R6 report sweep 11-08)
-- [ ] N65564b fn_8022BFA8 | game/EnemyFaceDraw | 85.49 | unqueued near miss (R6 report sweep 11-08)
+- [ ] N65564b FaceDrawModel_Draw | game/EnemyFaceDraw | 85.49 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N812a75 card_force_backup_now | game/CardForceBackup | 84.16 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe4: autopipe4 11-08: target hoists li 1/li 0x3f before mtctr and shares the 1 with alignTx/Rx stores (i r8, base r7); ours rematerializes them per loop. Tried for-64 (not unrolled, 10-19%), SOCK(i)-> direct (86.1, but loses k pointer addi r9,+0x3c), chain assigns, i placement/types, do-while: no gain.] Neaf8c5 fn_80293070 | triforce/acsocket_nm8 | 81.98 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N8b6d7e KartMovement_RotateByYaw | game/kartmove/KartMovement_RotateByYaw | 81.74 | unqueued near miss (R6 report sweep 11-08)
@@ -502,7 +502,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe99: autopipe: pragma/decl best 52 (base 52, GC/2.6 -), perm best None] Nc44549 fn_801F2400 | game/fn_801F27B4 | 99.48 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 53 (base 53, GC/1.3.2 -), perm best None] N80c3eb ItemGridState_Init | game/ItemGridState_Init | 99.47 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 54 (base 54, GC/1.3.2 -), perm best None] Nab82a9 SpecialFaceMesh_Dtor | game/SpecialFaceMesh_Dtor | 99.46 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 58 (base 58, GC/1.3.2 -), perm best None] N081bcb fn_801F6588 | game/OverlayViewSetup | 99.46 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 58 (base 58, GC/1.3.2 -), perm best None] N081bcb OverlayView_Setup | game/OverlayViewSetup | 99.46 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 54 (base 54, GC/1.3.2 -), perm best None] N8a4339 Sci2Card_Tick | game/Sci2Card_Tick | 99.46 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 58 (base 58, GC/1.3.2 -), perm best None] N33c068 Draw__16clRBShootingStarFv | game/objview/fn_8018E538 | 99.42 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 63 (base 63, GC/1.3.2 -), perm best None] Nccd2b9 fn_801AECF4 | game/sprite/fn_801AECF4 | 99.37 | autopipe
@@ -604,7 +604,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe99: autopipe: pragma/decl best 30 (base 30, GC/1.3.2 -), perm best None] N07b7b6 ClRomTable_PurgeAll | game/ClRomTable_PurgeAll | 99.70 | autopipe
 - [parked shapesweep: shapesweep: 22 -> 22 lines ()] N766010 ItemGridState_Init | game/ItemGridState_Init | 99.47 | autopipe
 - [parked shapesweep: shapesweep: 10 -> 10 lines ()] Nb2ffdf SpecialFaceMesh_Dtor | game/SpecialFaceMesh_Dtor | 99.46 | autopipe
-- [parked shapesweep: shapesweep: 24 -> 24 lines ()] Na81a78 fn_801F6588 | game/OverlayViewSetup | 99.46 | autopipe
+- [parked shapesweep: shapesweep: 24 -> 24 lines ()] Na81a78 OverlayView_Setup | game/OverlayViewSetup | 99.46 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 54 (base 54, GC/1.3.2 -), perm best None] N0de5b3 Sci2Card_Tick | game/Sci2Card_Tick | 99.46 | autopipe
 - [parked shapesweep: shapesweep: 24 -> 24 lines ()] N60faaf Draw__16clRBShootingStarFv | game/objview/fn_8018E538 | 99.42 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 30 (base 30, GC/1.3.2 -), perm best None] N1e5348 CourseData_LoadPathTable | game/CourseData_LoadPathTable | 99.70 | autopipe
@@ -664,7 +664,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked shapesweep: shapesweep: 76 -> 76 lines ()] Ndca529 JvsTx_OnTransferDone | triforce/jvsio | 98.01 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 53 (base 53, GC/1.3.2 -), perm best None] N1cbe79 ItemGridState_Init | game/ItemGridState_Init | 99.47 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 54 (base 54, GC/1.3.2 -), perm best None] N8037fb SpecialFaceMesh_Dtor | game/SpecialFaceMesh_Dtor | 99.46 | autopipe
-- [parked autopipe99: autopipe: pragma/decl best 58 (base 58, GC/1.3.2 -), perm best None] N69dfc8 fn_801F6588 | game/OverlayViewSetup | 99.46 | autopipe
+- [parked autopipe99: autopipe: pragma/decl best 58 (base 58, GC/1.3.2 -), perm best None] N69dfc8 OverlayView_Setup | game/OverlayViewSetup | 99.46 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 58 (base 58, GC/1.3.2 -), perm best None] N7ff19d Draw__16clRBShootingStarFv | game/objview/fn_8018E538 | 99.42 | autopipe
 - [parked shapesweep3: shapesweep: 16 -> 16 lines ()] N7ee84a BackupReadRecord | triforce/ambackup_nm2 | 97.40 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 68 (base 68, GC/1.3.2 -), perm best None] Nfde047 Terrain_WallEdgeTest | game/Terrain_WallEdgeTest | 99.42 | autopipe

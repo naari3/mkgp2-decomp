@@ -34,7 +34,7 @@ game/fn_801ED798 fn_801ED798
 game/fn_801EE36C fn_801EE36C 
 game/NamCamFlow Update__11clEzNamCam2Fv 
 game/NamCamFlow fn_801F43F8 
-game/OverlayViewSetup fn_801F6588 
+game/OverlayViewSetup OverlayView_Setup 
 game/dtor_801F8214 Draw__Q29nsG2DLoad10clLightSprFv /home/user/mkgp2-decomp/docs/sweeps/autopipe99/best/fn_801F8404_99.87_GC1.3.2.cpp
 game/anon_8020314C_nm2 fn_80203C24 
 game/FlowCardCheck_nm2 Update__14clFlowCCBattleFv 

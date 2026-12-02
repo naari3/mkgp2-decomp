@@ -242,7 +242,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_801E32C8` | game/fn_801DEF94 | 90.38 | GC/2.6: 104 | 104 | GC/2.6 | onmokoworks |
 | `__ct__12clFlowCCItemFv` | game/FlowCardCheck_nm1 | 96.27 | GC/2.6: 104 | 104 | GC/2.6 | onmokoworks |
 | `Update__9clRecDispFv` | game/RaceDigitUpdate | 98.89 | GC/2.6: 146 | 105 | GC/2.6 + opt_strength_reduction off | onmokoworks |
-| `fn_801F6588` | game/OverlayViewSetup | 85.72 | GC/1.3.2: 123 | 105 | GC/1.3.2 + opt_common_subs off, opt_dead_assignments off |  |
+| `OverlayView_Setup` | game/OverlayViewSetup | 85.72 | GC/1.3.2: 123 | 105 | GC/1.3.2 + opt_common_subs off, opt_dead_assignments off |  |
 | `Terrain_GetGroundHeight` | game/Terrain_GetGroundHeight | 97.69 | GC/1.3.2: 109 | 109 | GC/1.3.2 | onmokoworks |
 | `PCBComm_BuildBroadcastSlot` | game/PCBCommBroadcast | 88.57 | GC/1.3.2: 109 | 109 | GC/1.3.2 | naari3 |
 | `PCBComm_UpdateSyncPhase1` | game/PCBCommPhase1 | 94.97 | GC/1.3.2: 112 | 110 | GC/1.3.2 + opt_propagation off | onmokoworks |

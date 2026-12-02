@@ -147,7 +147,7 @@
 {"t": "2026-11-09T04:50:43.756100Z", "who": "autopipe99", "op": "add", "id": "Nab82a9", "text": "SpecialFaceMesh_Dtor | game/SpecialFaceMesh_Dtor | 99.46 | autopipe"}
 {"t": "2026-11-09T04:50:43.757034Z", "who": "autopipe99", "op": "take", "id": "Nab82a9"}
 {"t": "2026-11-09T04:51:26.340393Z", "who": "autopipe99", "op": "park", "id": "Nab82a9", "note": "autopipe: pragma/decl best 54 (base 54, GC/1.3.2 -), perm best None"}
-{"t": "2026-11-09T04:51:27.017621Z", "who": "autopipe99", "op": "add", "id": "N081bcb", "text": "fn_801F6588 | game/OverlayViewSetup | 99.46 | autopipe"}
+{"t": "2026-11-09T04:51:27.017621Z", "who": "autopipe99", "op": "add", "id": "N081bcb", "text": "OverlayView_Setup | game/OverlayViewSetup | 99.46 | autopipe"}
 {"t": "2026-11-09T04:51:27.018797Z", "who": "autopipe99", "op": "take", "id": "N081bcb"}
 {"t": "2026-11-09T04:51:49.495612Z", "who": "autopipe99", "op": "park", "id": "N081bcb", "note": "autopipe: pragma/decl best 58 (base 58, GC/1.3.2 -), perm best None"}
 {"t": "2026-11-09T04:51:50.134032Z", "who": "autopipe99", "op": "add", "id": "N8a4339", "text": "Sci2Card_Tick | game/Sci2Card_Tick | 99.46 | autopipe"}
@@ -372,7 +372,7 @@
 {"t": "2026-11-09T06:54:24.432277Z", "who": "autopipe99", "op": "add", "id": "N8037fb", "text": "SpecialFaceMesh_Dtor | game/SpecialFaceMesh_Dtor | 99.46 | autopipe"}
 {"t": "2026-11-09T06:54:24.433026Z", "who": "autopipe99", "op": "take", "id": "N8037fb"}
 {"t": "2026-11-09T06:55:05.371082Z", "who": "autopipe99", "op": "park", "id": "N8037fb", "note": "autopipe: pragma/decl best 54 (base 54, GC/1.3.2 -), perm best None"}
-{"t": "2026-11-09T06:55:06.129098Z", "who": "autopipe99", "op": "add", "id": "N69dfc8", "text": "fn_801F6588 | game/OverlayViewSetup | 99.46 | autopipe"}
+{"t": "2026-11-09T06:55:06.129098Z", "who": "autopipe99", "op": "add", "id": "N69dfc8", "text": "OverlayView_Setup | game/OverlayViewSetup | 99.46 | autopipe"}
 {"t": "2026-11-09T06:55:06.130264Z", "who": "autopipe99", "op": "take", "id": "N69dfc8"}
 {"t": "2026-11-09T06:55:29.422249Z", "who": "autopipe99", "op": "park", "id": "N69dfc8", "note": "autopipe: pragma/decl best 58 (base 58, GC/1.3.2 -), perm best None"}
 {"t": "2026-11-09T06:55:30.126545Z", "who": "autopipe99", "op": "take", "id": "N0de5b3"}

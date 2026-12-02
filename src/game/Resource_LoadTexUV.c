@@ -36,7 +36,7 @@ static inline ResourceSlot *FindSlot(int group)
     return 0;
 }
 
-int fn_8011D890(int id, float *uv, float *uv2)
+int Resource_LoadTexUV(int id, float *uv, float *uv2)
 {
     float sx, sy;
     float w, h;

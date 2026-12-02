@@ -1690,7 +1690,7 @@ extern unsigned int lbl_806D8238;
 extern unsigned int lbl_806D823C;
 extern unsigned int lbl_806D8240;
 extern unsigned int lbl_806D8244;
-extern void fn_801F6790(void *p);
+extern void GXSavedState_Restore(void *p);
 void fn_80140810(void *p, int flag);
 extern void __destroy_arr();
 void fn_80157940(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
@@ -6540,7 +6540,7 @@ extern "C" void Draw__17clCSPartsNintendoFv(TexFadePanel *self) {
         GXPosition2f32(left, bottom);
         GXTexCoord2f32(u0, u1);
     }
-    fn_801F6790(self->tlut);
+    GXSavedState_Restore(self->tlut);
 }
 
 extern "C" void Release__14clCSPartsSalesFv(VObj *p) {

@@ -1,6 +1,6 @@
 #ifndef GAME_ENEMY_FACE_DRAW_H
 #define GAME_ENEMY_FACE_DRAW_H
-/* Private layout views for fn_8022BFA8. */
+/* Private layout views for FaceDrawModel_Draw. */
 typedef float FaceMtx[3][4];
 struct FaceDrawVec { float x, y, z; };
 #include "game/types/Vec3c.h"

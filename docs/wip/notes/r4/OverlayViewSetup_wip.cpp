@@ -31,7 +31,7 @@ extern "C" void C_MTXLookAt(float [3][4],const float *,const float *,const float
 extern "C" void GXLoadPosMtxImm(float [3][4],int);
 extern "C" void GXSetCurrentMtx(int);
 #pragma exceptions on
-extern "C" void fn_801F6588(unsigned int mode) {
+extern "C" void OverlayView_Setup(unsigned int mode) {
     float projection[4][4];
 #define v (&OverlayViewSetup_bss_80679698)
     GXSetCullMode(2);

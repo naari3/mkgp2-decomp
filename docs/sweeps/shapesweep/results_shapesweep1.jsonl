@@ -56,7 +56,7 @@
 {"obj": "game/fn_801F27B4", "fn": "fn_801F2400", "pct": 99.48276, "size": 232, "start": 10, "best": 10, "moves": [], "secs": 4, "t": "2026-11-09T05:25:05Z"}
 {"obj": "game/ItemGridState_Init", "fn": "ItemGridState_Init", "pct": 99.47369, "size": 608, "start": 22, "best": 22, "moves": [], "secs": 10, "t": "2026-11-09T05:25:15Z"}
 {"obj": "game/SpecialFaceMesh_Dtor", "fn": "SpecialFaceMesh_Dtor", "pct": 99.46429, "size": 224, "start": 10, "best": 10, "moves": [], "secs": 0, "t": "2026-11-09T05:25:15Z"}
-{"obj": "game/OverlayViewSetup", "fn": "fn_801F6588", "pct": 99.46154, "size": 520, "start": 24, "best": 24, "moves": [], "secs": 5, "t": "2026-11-09T05:25:21Z"}
+{"obj": "game/OverlayViewSetup", "fn": "OverlayView_Setup", "pct": 99.46154, "size": 520, "start": 24, "best": 24, "moves": [], "secs": 5, "t": "2026-11-09T05:25:21Z"}
 {"obj": "game/Sci2Card_Tick", "fn": "Sci2Card_Tick", "pct": 99.45914, "size": 1664, "start": 10, "best": 10, "moves": [], "secs": 1, "t": "2026-11-09T05:25:23Z"}
 {"obj": "game/objview/fn_8018E538", "fn": "Draw__16clRBShootingStarFv", "pct": 99.42478, "size": 452, "start": 24, "best": 24, "moves": [], "secs": 7, "t": "2026-11-09T05:25:30Z"}
 {"obj": "game/clItemBoxManager_nm1", "fn": "SoundDriver_GetOrCreate", "pct": 99.416664, "size": 240, "start": 12, "best": 12, "moves": [], "secs": 0, "t": "2026-11-09T05:25:31Z"}

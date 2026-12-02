@@ -17,7 +17,7 @@ Q016|fn_80147900 / fn_80147AF4 | game/RaceHud_80147470 | asm | Register allocati
 Q017|RivalRun_RivalInit | game/RivalRun.c | asm | Register allocation / scheduling only
 Q018|RivalRun_UpdatePathFollower | game/RivalRun.c | asm | Register allocation / scheduling only
 Q019|RivalRun_CalcPathDistance | game/RivalRun.c | asm | Register allocation / scheduling only
-Q020|fn_801F6588 | game/OverlayViewSetup | 99.46 | Register allocation / scheduling only
+Q020|OverlayView_Setup | game/OverlayViewSetup | 99.46 | Register allocation / scheduling only
 Q021|Poll__19clCSPartsYNWindowNRFv | game/Scene_80162D90 | 99.82 | Register allocation / scheduling only (asm-A: TitleTracker local t gets r31, target r30; decl/inline variants no gain)
 Q022|fn_8017CE1C | game/mapobject/fn_8017CE1C | 99.98 | Register allocation / scheduling only
 Q023|fn_8017EFFC | game/miyazakiconsole/fn_8017EFFC | 97.79 | Register allocation / scheduling only

@@ -5090,7 +5090,7 @@ game/fn_8011D564.c:
 	extabindex  start:0x80024578 end:0x80024584
 	.text       start:0x8011D564 end:0x8011D890
 
-game/fn_8011D890.c:
+game/Resource_LoadTexUV.c:
 	extab       start:0x8000BAF4 end:0x8000BAFC
 	extabindex  start:0x80024584 end:0x80024590
 	.text       start:0x8011D890 end:0x8011DC20
@@ -8218,7 +8218,7 @@ game/OverlayViewSetup.cpp:
 	.text       start:0x801F6588 end:0x801F6790
 	.bss        start:0x80679698 end:0x806796F0
 
-game/fn_801F6790.c:
+game/GXSavedState_Restore.c:
 	extab       start:0x800174FC end:0x80017504
 	extabindex  start:0x80028EE0 end:0x80028EEC
 	.text       start:0x801F6790 end:0x801F6804

@@ -64,7 +64,7 @@ index 9b4c287..d6972b1 100644
 -extern void Vec3_Copy();
 -extern void Vec3_HorizontalYawTo();
 -extern void Vec3_PitchTo();
--extern void fn_8011D890();
+-extern void Resource_LoadTexUV();
 -extern void FaceEffect_IsEmblemId__Fi();
 -extern void PSMTXMultVec();
 -extern void GXSetAlphaCompare();
@@ -160,7 +160,7 @@ index 9b4c287..d6972b1 100644
 +extern void Object_RenderJObjTree(void *obj, int mask);
 +extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
 +extern void Mtx44_TransformVec3(Vec3 *out, Mtx44 m, Vec3 v);
-+extern unsigned char fn_8011D890(int id, float uv[2][2], int flags);
++extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
  
 -/* --- asm function bodies (.text order = fn address order) --- */
 -asm void CarrotItemEffect_Render(void) { /* 0x800B23CC size:0x698 */
@@ -517,7 +517,7 @@ index 9b4c287..d6972b1 100644
 -    beq CarrotItemEffect_Render_L_800B2A00
 -    addi r4, r1, 0x5c
 -    li r5, 0x0
--    bl fn_8011D890
+-    bl Resource_LoadTexUV
 -    clrlwi. r0, r3, 24
 -    beq CarrotItemEffect_Render_L_800B2A18
 -    mr r24, r26
@@ -739,7 +739,7 @@ index 9b4c287..d6972b1 100644
 +    }
 +    for (k = 1; k >= 0; k--) {
 +        if (q->ids[k] != -1) {
-+            if (!fn_8011D890(q->ids[k], uv, 0)) {
++            if (!Resource_LoadTexUV(q->ids[k], uv, 0)) {
 +                return;
 +            }
 +            for (j = 0; j < 3; j++) {

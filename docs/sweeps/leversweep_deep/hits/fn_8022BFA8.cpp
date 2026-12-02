@@ -1130,7 +1130,7 @@ void PSMTXCopy(const float (*)[4],FaceMtx);
 void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
 void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
-unsigned char fn_8011D890(int,float *,float *);
+unsigned char Resource_LoadTexUV(int,float *,float *);
 void DebugPrintf(const char *,...);
 void Object_SetAnimBinding(void *,FaceMtx,int);
 void Object_SetField8_AndDirty(void *,float);
@@ -1174,12 +1174,12 @@ static inline void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *off
     WriteFaceVertexPlain(p+3,uv+6,color);
 }
 
-extern "C" void fn_8022BFA8(FaceDrawModel *self);
+extern "C" void FaceDrawModel_Draw(FaceDrawModel *self);
 extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
-    fn_8022BFA8(self);
+    FaceDrawModel_Draw(self);
 }
 
-extern "C" void fn_8022BFA8(FaceDrawModel *self) {
+extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
     float mid;
     FaceDrawVec vertices[8];
     FaceMtx world[2], view, temporary, scale, translation, projection;
@@ -1240,7 +1240,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
             for (j=0;j<4;++j) { PSMTXMultVec(*matrix,p,q); ++p; ++q; }
             src+=4; ++matrix; out+=4;
         }
-        if (!fn_8011D890(self->left,rect,0)) {
+        if (!Resource_LoadTexUV(self->left,rect,0)) {
             DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d",0x5e2);
             HSD_StateInvalidate(0x7e); return;
         }
@@ -1259,7 +1259,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
             for (j=0;j<4;++j) { PSMTXMultVec(*matrix,p,q); ++p; ++q; }
             src+=4; ++matrix; out+=4;
         }
-        fn_8011D890(self->right,rect,0);
+        Resource_LoadTexUV(self->right,rect,0);
         FillFaceUV(uv,rect);
         tex=uv;
         for (i=0;i<2;++i) { DrawFaceQuad(draw,tex,&offset,0xffffffff); tex+=8; draw+=4; }
@@ -1283,7 +1283,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
         }
         normal+=4; alternate+=4; standard+=4; ++matrix; out+=4;
     }
-    fn_8011D890(self->face,rect,0);
+    Resource_LoadTexUV(self->face,rect,0);
     uvBase=uv;
     mid = lbl_806DB5EC * (rect[3] - rect[1]) + rect[1];
     uvBase[0]=rect[0];
@@ -1309,7 +1309,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
         p=sQuadTop;
         q=vertexBase;
         for (i=0;i<4;++i) { PSMTXMultVec(world[0],p,q); ++p; ++q; }
-        fn_8011D890(sFaceSprites[9],rect,0);
+        Resource_LoadTexUV(sFaceSprites[9],rect,0);
         uvBase[0]=rect[0]; uvBase[1]=rect[3]; uvBase[2]=rect[2]; uvBase[3]=rect[3];
         uvBase[4]=rect[2]; uvBase[5]=rect[1]; uvBase[6]=rect[0]; uvBase[7]=rect[1];
         offset.x+=offset.x; offset.z+=offset.z;
@@ -1330,7 +1330,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
             for (j=0;j<4;++j) { PSMTXMultVec(temporary,p,q); ++p; ++q; }
             dstRow+=4; alternateBase+=4;
         }
-        fn_8011D890(sFaceSprites[overlay],rect,0);
+        Resource_LoadTexUV(sFaceSprites[overlay],rect,0);
         offset.x+=offset.x; offset.z+=offset.z;
         FillFaceUV(uvBase,rect);
         unsigned int color=0xffffff00;

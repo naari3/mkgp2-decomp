@@ -58,9 +58,9 @@ void GXSetChanCtrl(int, int, int, int, int, int, int);
 void GXSetAlphaCompare(int, int, int, int, int);
 void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);
-void fn_801F6790(void *);
+void GXSavedState_Restore(void *);
 void NamCamTexture_ctor(void *);
-void fn_801F6588(unsigned int);
+void OverlayView_Setup(unsigned int);
 void HSD_StateInvalidate(unsigned int);
 }
 
@@ -581,7 +581,7 @@ void GX_EndDraw(unsigned int mode) {
         GXSetZMode(0, 7, 1);
     }
     NamCamTexture_ctor(&lbl_806796FC);
-    fn_801F6588(mode);
+    OverlayView_Setup(mode);
     GXSetAlphaCompare(4, 0, 1, 4, 0);
     GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
     lbl_806D196C.mode = 5;
@@ -596,7 +596,7 @@ void GX_BeginDraw(void) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    fn_801F6790(&lbl_806796FC);
+    GXSavedState_Restore(&lbl_806796FC);
     HSD_StateInvalidate(0xFFFFFFFF);
 }
 #pragma exceptions reset

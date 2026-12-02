@@ -54,7 +54,7 @@
 | `KartMovement_CollisionUpdate` | game/kartmove/KartMovement_CollisionUpdate | 96.96 | 714 | 705 | 96.95 -> 96.43 | mul-fuse | mul inline: stmt@2606 except @2657 |
 | `NameCheck_ScanBannedWords` | game/NameCheck_CardName | 99.81 | 140 | 771 | 97.35 -> 97.44 | index-for-walk | sets -> sCharacterSets[group] |
 | `TransitionEffect_RenderPass` | game/TransitionEffect | 99.77 | 824 | 818 | 99.75 -> 99.14 | inline-to-named-locals | ScreenFlatQuad@4391 locals front order a_,b_,g_,r_ |
-| `fn_8022BFA8` | game/EnemyFaceDraw | 88.04 | 996 | 976 | 86.82 -> 86.88 | inline-to-named-locals | FillFaceUV@3989 subst front |
+| `FaceDrawModel_Draw` | game/EnemyFaceDraw | 88.04 | 996 | 976 | 86.82 -> 86.88 | inline-to-named-locals | FillFaceUV@3989 subst front |
 | `fn_8018B31C` | game/bitread/fn_8018B31C | 94.34 | 1474 | 1440 | 94.26 -> 94.34 | block-local-counter | i: later loops block-local |
 
 ## Levers not automated here

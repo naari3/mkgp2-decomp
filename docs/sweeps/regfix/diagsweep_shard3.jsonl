@@ -27,7 +27,7 @@
 {"fn": "fn_801E35FC", "unit": "game/fn_801DEF94", "pct": 95.34884, "levers": [], "axes": ["h0", "h1", "h2", "h3", "h4", "h5", "h6", "h7"], "base": 2, "best": 2, "best_pick": "(all first)", "want_true": 0, "confirm": 95.35, "status": "same", "secs": 260}
 {"fn": "fn_801E5454", "unit": "game/fn_801E5454", "pct": 99.666664, "levers": ["inline-wrapper-named-locals", "restrict-input-ptrs"], "axes": ["h0"], "base": 18, "best": 18, "best_pick": "(all first)", "want_true": 3, "confirm": 99.61, "status": "same", "secs": 14}
 {"fn": "fn_801F32BC", "unit": "game/NamCamFlow", "pct": 99.0728, "levers": ["restrict-input-ptrs"], "axes": ["h0"], "base": 102, "best": 102, "best_pick": "(all first)", "want_true": 0, "confirm": 99.07, "status": "same", "secs": 16}
-{"fn": "fn_801F6588", "unit": "game/OverlayViewSetup", "pct": 99.46154, "levers": [], "axes": ["h0", "h1", "h2"], "base": 24, "best": 24, "best_pick": "(all first)", "want_true": 0, "confirm": 99.42, "status": "same", "secs": 3}
+{"fn": "OverlayView_Setup", "unit": "game/OverlayViewSetup", "pct": 99.46154, "levers": [], "axes": ["h0", "h1", "h2"], "base": 24, "best": 24, "best_pick": "(all first)", "want_true": 0, "confirm": 99.42, "status": "same", "secs": 3}
 {"fn": "fn_8020A788", "unit": "game/anon_80209FA4_nm3", "pct": 93.82353, "levers": ["dead-def-split"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
 {"fn": "Update__19clCSSceneAccoladeTAFv", "unit": "game/anon_8021BC44_nm1", "pct": 99.60272, "levers": [], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
 {"fn": "__ct__19clCSSceneNextRaceBTFv", "unit": "game/anon_802253EC_nm1", "pct": 94.64948, "levers": ["arg-order-prototype"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}

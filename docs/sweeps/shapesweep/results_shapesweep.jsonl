@@ -51,7 +51,7 @@
 {"obj": "game/fn_801F27B4", "fn": "fn_801F2400", "pct": 99.48276, "size": 232, "start_tu": null, "start": 10, "best": 10, "moves": [], "secs": 17, "t": "2026-11-09T06:24:16Z"}
 {"obj": "game/ItemGridState_Init", "fn": "ItemGridState_Init", "pct": 99.47369, "size": 608, "start_tu": null, "start": 22, "best": 22, "moves": [], "secs": 17, "t": "2026-11-09T06:24:50Z"}
 {"obj": "game/SpecialFaceMesh_Dtor", "fn": "SpecialFaceMesh_Dtor", "pct": 99.46429, "size": 224, "start_tu": null, "start": 10, "best": 10, "moves": [], "secs": 7, "t": "2026-11-09T06:25:13Z"}
-{"obj": "game/OverlayViewSetup", "fn": "fn_801F6588", "pct": 99.46154, "size": 520, "start_tu": null, "start": 24, "best": 24, "moves": [], "secs": 19, "t": "2026-11-09T06:25:48Z"}
+{"obj": "game/OverlayViewSetup", "fn": "OverlayView_Setup", "pct": 99.46154, "size": 520, "start_tu": null, "start": 24, "best": 24, "moves": [], "secs": 19, "t": "2026-11-09T06:25:48Z"}
 {"obj": "game/Sci2Card_Tick", "fn": "Sci2Card_Tick", "pct": 99.45914, "size": 1664, "start_tu": null, "start": 10, "best": 10, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:26:04Z"}
 {"obj": "game/objview/fn_8018E538", "fn": "Draw__16clRBShootingStarFv", "pct": 99.42478, "size": 452, "start_tu": null, "start": 24, "best": 24, "moves": [], "secs": 27, "t": "2026-11-09T06:26:47Z"}
 {"obj": "game/Terrain_WallEdgeTest", "fn": "Terrain_WallEdgeTest", "pct": 99.417725, "size": 632, "start_tu": null, "start": 28, "best": 28, "moves": [], "secs": 21, "t": "2026-11-09T06:27:24Z"}

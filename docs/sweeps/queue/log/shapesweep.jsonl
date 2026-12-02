@@ -159,7 +159,7 @@
 {"t": "2026-11-09T06:24:50.398014Z", "who": "shapesweep", "op": "add", "id": "Nb2ffdf", "text": "SpecialFaceMesh_Dtor | game/SpecialFaceMesh_Dtor | 99.46 | autopipe"}
 {"t": "2026-11-09T06:24:50.398803Z", "who": "shapesweep", "op": "take", "id": "Nb2ffdf"}
 {"t": "2026-11-09T06:25:13.618594Z", "who": "shapesweep", "op": "park", "id": "Nb2ffdf", "note": "shapesweep: 10 -> 10 lines ()"}
-{"t": "2026-11-09T06:25:13.795261Z", "who": "shapesweep", "op": "add", "id": "Na81a78", "text": "fn_801F6588 | game/OverlayViewSetup | 99.46 | autopipe"}
+{"t": "2026-11-09T06:25:13.795261Z", "who": "shapesweep", "op": "add", "id": "Na81a78", "text": "OverlayView_Setup | game/OverlayViewSetup | 99.46 | autopipe"}
 {"t": "2026-11-09T06:25:13.796267Z", "who": "shapesweep", "op": "take", "id": "Na81a78"}
 {"t": "2026-11-09T06:25:48.602172Z", "who": "shapesweep", "op": "park", "id": "Na81a78", "note": "shapesweep: 24 -> 24 lines ()"}
 {"t": "2026-11-09T06:25:48.778046Z", "who": "shapesweep", "op": "add", "id": "N0de5b3", "text": "Sci2Card_Tick | game/Sci2Card_Tick | 99.46 | autopipe"}

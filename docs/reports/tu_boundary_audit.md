@@ -319,8 +319,8 @@ Every TU between the first and last user of a shared private object was one TU. 
 - **note: 3 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/EnemyFace_exact5.cpp, game/fn_8022CDE4.c, game/EnmyFaceEffect.cpp**
 - TUs: `game/EnemyFace_exact5.cpp` (Matching), `game/EnemyFaceDraw.cpp` (NonMatching), `game/fn_8022CDE4.c` (Matching), `game/EnmyFaceEffect.cpp` (Matching), `game/EnmyFaceEffect_nm1.cpp` (NonMatching)
 - evidence: 6 shared objects {".sdata2": 6}, e.g. `lbl_806DB5E0`, `lbl_806DB5E4`, `lbl_806DB5E8`, `lbl_806DB5EC`, `lbl_806DB5F4`, `lbl_806DB5F8`
-- not yet matching: 1: fn_8022BFA8 [other] 88.04%; touching the shared data: 1
-  - smallest merge for `fn_8022BFA8 [other] 88.04%`: 5 TUs `game/EnemyFace_exact5.cpp` .. `game/EnmyFaceEffect_nm1.cpp` (3 Matching)
+- not yet matching: 1: FaceDrawModel_Draw [other] 88.04%; touching the shared data: 1
+  - smallest merge for `FaceDrawModel_Draw [other] 88.04%`: 5 TUs `game/EnemyFace_exact5.cpp` .. `game/EnmyFaceEffect_nm1.cpp` (3 Matching)
 
 ### M41. 17 TUs 80242E80..802455EC (score 18.0)
 - **note: 16 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/fn_80242E80.cpp, game/fn_80243464.cpp, game/fn_802437AC.cpp, game/fn_80243958.c, game/ItemListHudCreate.cpp, game/ItemListHudDestroy.cpp**
@@ -653,7 +653,7 @@ Unowned (auto_) data that only this TU's code uses. Add the range to the TU in s
 | O61 | `game/fn_801E5454.cpp` | NonMatching | .rodata | 803BD2DC..803BD2FB | 1 | fn_801E5454 [reg] 99.67% |  |
 | O62 | `game/fn_801E9E74.c` | NonMatching | .rodata | 803BD8A8..803BD8B4 | 1 | Update__20clEnemyThinkBoxVSsvrFv [other] 98.70% |  |
 | O63 | `game/anon_80218F40_nm1_tail.cpp` | NonMatching | .rodata | 803C4C10..803C4E2C | 1 | UpdateMarkers__9clCrsDispFv [reg] 99.95% |  |
-| O64 | `game/EnemyFaceDraw.cpp` | NonMatching | .rodata | 803DA710..803DAB54 | 1 | fn_8022BFA8 [other] 88.04% |  |
+| O64 | `game/EnemyFaceDraw.cpp` | NonMatching | .rodata | 803DA710..803DAB54 | 1 | FaceDrawModel_Draw [other] 88.04% |  |
 | O65 | `game/JointTracks.cpp` | NonMatching | .rodata | 803E5D38..803EEC28 | 77 | MapAnim_LoadGroup [reg] 98.42% |  |
 | O66 | `game/fn_80243074.cpp` | NonMatching | .rodata | 803EF600..803EF61F | 1 | fn_80243074 [sched] 99.28% |  |
 | O67 | `game/HudFlow20Update.cpp` | NonMatching | .rodata | 803EF74C..803EF75C | 1 | Update__8clNoDispFv [other] 98.92% |  |
@@ -709,7 +709,7 @@ Unowned (auto_) data that only this TU's code uses. Add the range to the TU in s
 | O117 | `game/PhysicsState_WallCollisionCheck.cpp` | NonMatching | .sdata2 | 806DA4A4..806DA4A8 | 1 | PhysicsState_WallCollisionCheck [sched] 99.15% |  |
 | O118 | `game/KartPhysics_ApplyCollisionForce.cpp` | NonMatching | .sdata2 | 806DA4B0..806DA4C4 | 5 | KartPhysics_ApplyCollisionForce [other] 98.64% |  |
 | O119 | `game/KartPhysics_GroundedMovement.cpp` | NonMatching | .sdata2 | 806DA4FC..806DA530 | 13 | KartPhysics_GroundedMovement [other] 97.73% |  |
-| O120 | `game/OverlayViewSetup.cpp` | NonMatching | .sdata2 | 806DA6B0..806DA6B8 | 2 | fn_801F6588 [other] 99.46% |  |
+| O120 | `game/OverlayViewSetup.cpp` | NonMatching | .sdata2 | 806DA6B0..806DA6B8 | 2 | OverlayView_Setup [other] 99.46% |  |
 
 ## SINIT: more than one static initializer in one TU
 

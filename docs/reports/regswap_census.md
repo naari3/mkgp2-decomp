@@ -164,7 +164,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | UpdBanana__17clEFacePolyEffectFv | 99.81 | 18 | multi | after_call | load | f24->f28 f25->f26 f26->f25 | game/EnmyFaceEffect_nm1.cpp |
 | FlashFadeOverlay_Draw | 99.65 | 12 | multi | after_call | float_const | f0->f3 f1->f4 f3->f0 f4->f5 f5->f1 | game/FlashFadeOverlay_Draw.c |
 | fn_80243464 | 99.6 | 12 | multi | loop | float_const | f0->f2 f1->f0 f2->f4 f4->f5 | game/fn_80243464.cpp |
-| fn_801F6588 | 99.46 | 12 | multi | body | float_const | f6->f9 f7->f10 f9->f6 f10->f7 | game/OverlayViewSetup.cpp |
+| OverlayView_Setup | 99.46 | 12 | multi | body | float_const | f6->f9 f7->f10 f9->f6 f10->f7 | game/OverlayViewSetup.cpp |
 | LakituStart_UpdateCountdown | 99.95 | 5 | swap | body | load | f27->f28 f28->f27 | game/LakituStart_UpdateCountdown.cpp |
 | Draw__10clFAllDispFv | 99.92 | 2 | swap | after_call | load | f2->f3 f3->f2 | game/FAllDisp.cpp [claimed] |
 | TransitionEffect_DrawCarRouletteOverlay | 99.82 | 8 | swap | after_call | float_const | f5->f6 f6->f5 | game/TransitionEffect.cpp [ours] |

@@ -46,7 +46,7 @@
 | `QuadFrame_FromCornerPtrs` | game/QuadFrame_FromCornerPtrs | 93.97 | 267 | 255 | 93.97 -> 87.75 | mul-fuse | [mid] mul inline: h*p->x@42 |
 | `Select__17clFlowCCCharaItemFi` | game/FlowCardCheck_nm2 | 95.97 | 426 | 398 | 95.97 -> 93.87 | local-array-init | kCharaY -> local array at top |
 | `KartMovement_CollisionUpdate` | game/kartmove/KartMovement_CollisionUpdate | 96.96 | 714 | 697 | 96.95 -> 96.44 | chain-assign-split+mul-fuse | all chains split, source order & mul inline: stmt@2606 except @2657 |
-| `fn_8022BFA8` | game/EnemyFaceDraw | 88.04 | 996 | 976 | 86.82 -> 86.88 | inline-to-named-locals | FillFaceUV@3989 subst front |
+| `FaceDrawModel_Draw` | game/EnemyFaceDraw | 88.04 | 996 | 976 | 86.82 -> 86.88 | inline-to-named-locals | FillFaceUV@3989 subst front |
 | `fn_8018B31C` | game/bitread/fn_8018B31C | 94.41 | 1440 | 1432 | 94.34 -> 94.36 | inline-to-named-locals | WriteBits@2100 subst front |
 
 ## Levers not automated here

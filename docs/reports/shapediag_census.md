@@ -91,7 +91,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 98.61 | game/EnemyFace | `fn_8022ACE4` | 283/283 | 27 | order:copyrun (1), order:load (1) | order:copyrun: 2 loads / 1 stores |
 | 98.51 | game/JointTracks | `MapAnim_LoadGroup` | 168/168 | 43 | register-only |  |
 | 98.49 | game/AI_CalcRivalAvoidance | `AI_CalcRivalAvoidance` | 314/314 | 35 | load:target-reloads (2), load:ours-reloads (2), address:materialise (3), reloc:symbol (1) | load:target-reloads: target lfsx1 / ours - (no identical earlier load found: may be a different value) |
-| 98.45 | game/EnmyFaceEffect | `fn_8022BFA8` | 911/911 | 213 | select:muldiv (1) | select:muldiv: target mr / ours mulli |
+| 98.45 | game/EnmyFaceEffect | `FaceDrawModel_Draw` | 911/911 | 213 | select:muldiv (1) | select:muldiv: target mr / ours mulli |
 | 98.44 | game/sprite/fn_8019FA30 | `SpriteAnim_DrawFrames` | 266/266 | 58 | address:materialise (1) | address:materialise: target `mr r5,r24` / ours `addi r10,r1,56` |
 | 98.43 | game/EffectDustBurst4 | `Effect_DustBurst4_Update` | 214/214 | 52 | order:regswap (1) | order:regswap: r27 <-> r30 (or the instructions are swapped) |
 | 98.38 | game/RankLog | `get_title_name` | 133/131 | 2 | copy:target-extra (2) | copy:target-extra: right after a conditional branch: section 76 shape |

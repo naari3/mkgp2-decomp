@@ -1114,7 +1114,7 @@ void PSMTXCopy(const float (*)[4],FaceMtx);
 void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
 void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
-unsigned char fn_8011D890(int,float *,float *);
+unsigned char Resource_LoadTexUV(int,float *,float *);
 void DebugPrintf(const char *,...);
 void Object_SetAnimBinding(void *,FaceMtx,int);
 void Object_SetField8_AndDirty(void *,float);
@@ -1290,9 +1290,9 @@ static inline void BuildOverlayQuads(FaceDrawModel *self, FaceDrawVec *vertexBas
 static inline void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, unsigned int color) {
     for (int i=0;i<2;++i) { DrawFaceQuadCached(vertexBase,uvBase,offset,color); uvBase+=8; vertexBase+=4; }
 }
-extern "C" void fn_8022BFA8(FaceDrawModel *self);
+extern "C" void FaceDrawModel_Draw(FaceDrawModel *self);
 extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
-    fn_8022BFA8(self);
+    FaceDrawModel_Draw(self);
 }
 
 /* The quad writers reuse `f`, `u`, `v` for every vertex and the target keeps
@@ -1302,7 +1302,7 @@ extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-extern "C" void fn_8022BFA8(FaceDrawModel *self) {
+extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
     FaceDrawVec vertices[8];
     FaceMtx world[2], view, temporary, scale, translation, projection;
     float uv[16];
@@ -1350,7 +1350,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
         FaceDrawVec *draw=vertices;
         int i, j;
         TransformQuads(draw,sQuadNormal,world,i,j);
-        if (!fn_8011D890(self->left,rect,0)) {
+        if (!Resource_LoadTexUV(self->left,rect,0)) {
             DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d",0x5e2);
             HSD_StateInvalidate(0x7e); return;
         }
@@ -1361,7 +1361,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
         FaceDrawVec *draw=vertices;
         int i, j;
         TransformQuads(draw,sQuadRight,world,i,j);
-        fn_8011D890(self->right,rect,0);
+        Resource_LoadTexUV(self->right,rect,0);
         FillFaceUV(uv,rect);
         DrawQuads(draw,uv,&offset,i);
     }
@@ -1369,7 +1369,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
     float *uvBase;
     const FaceDrawVec *alternateBase=sQuadWide;
     BuildFaceQuads(self,vertexBase,alternateBase,world);
-    fn_8011D890(self->face,rect,0);
+    Resource_LoadTexUV(self->face,rect,0);
     uvBase=uv;
     FillDisplacedFaceUV(uvBase,rect,&offset);
     {
@@ -1381,7 +1381,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
         FaceDrawVec *q=vertexBase;
         const FaceDrawVec *p=sQuadTop;
         for (int i=0;i<4;++i) { PSMTXMultVec(world[0],p,q); ++q; ++p; }
-        fn_8011D890(sFaceSprites[9],rect,0);
+        Resource_LoadTexUV(sFaceSprites[9],rect,0);
         FillTopFaceUV(uvBase,rect);
         offset.x+=offset.x; offset.z+=offset.z;
         DrawFaceQuad(vertexBase,uvBase,&offset,0xffffffff);
@@ -1389,7 +1389,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
     int kind=self->sub->overlay;
     if (kind!=-1) {
         BuildOverlayQuads(self,vertexBase,alternateBase,scale,translation,temporary,copy);
-        fn_8011D890(sFaceSprites[kind],rect,0);
+        Resource_LoadTexUV(sFaceSprites[kind],rect,0);
         offset.x+=offset.x; offset.z+=offset.z;
         FillFaceUVExpanded(uvBase,rect);
         unsigned int color=0xffffff00;

@@ -134,7 +134,7 @@
 {"t": "2026-11-08T05:48:07.190396Z", "who": "R6", "op": "add", "id": "Nac8a0e", "text": "KartMovement_CollisionUpdate | game/kartmove/KartMovement_CollisionUpdate | 88.15 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:07.243124Z", "who": "R6", "op": "add", "id": "N0218db", "text": "Sci2Card_BuildRetryReceiptLine | game/Sci2Card_BuildRetryReceiptLine | 87.84 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:07.295910Z", "who": "R6", "op": "add", "id": "Nff7f63", "text": "fn_8019C6B4 | game/kartmove/fn_8019C6B4 | 86.74 | unqueued near miss (R6 report sweep 11-08)"}
-{"t": "2026-11-08T05:48:07.349378Z", "who": "R6", "op": "add", "id": "N65564b", "text": "fn_8022BFA8 | game/EnemyFaceDraw | 85.49 | unqueued near miss (R6 report sweep 11-08)"}
+{"t": "2026-11-08T05:48:07.349378Z", "who": "R6", "op": "add", "id": "N65564b", "text": "FaceDrawModel_Draw | game/EnemyFaceDraw | 85.49 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:07.405887Z", "who": "R6", "op": "add", "id": "N812a75", "text": "card_force_backup_now | game/CardForceBackup | 84.16 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:07.461260Z", "who": "R6", "op": "add", "id": "Neaf8c5", "text": "fn_80293070 | triforce/acsocket_nm8 | 81.98 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:07.514632Z", "who": "R6", "op": "add", "id": "N8b6d7e", "text": "KartMovement_RotateByYaw | game/kartmove/KartMovement_RotateByYaw | 81.74 | unqueued near miss (R6 report sweep 11-08)"}

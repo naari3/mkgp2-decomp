@@ -416,7 +416,7 @@ extern "C" void fn_801F43F8(NamCamImage *self) {
     NamCamFlow_data_804E52C0[4] = u1; NamCamFlow_data_804E52C0[5] = v1;
     NamCamFlow_data_804E52C0[6] = u0; NamCamFlow_data_804E52C0[7] = v1;
     fn_801F6804(self->display.p);
-    fn_801F6588(0);
+    OverlayView_Setup(0);
     GXSetZCompLoc(0);
     GXSetZMode(0, 7, 1);
     GXLoadTexObj(self->texture, 0);
@@ -443,5 +443,5 @@ extern "C" void fn_801F43F8(NamCamImage *self) {
     NamCamPosition(x - halfWidth, halfHeight + y); NamCamTexCoord(3);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    fn_801F6790(self->display.p);
+    GXSavedState_Restore(self->display.p);
 }

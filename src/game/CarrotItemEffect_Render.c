@@ -87,7 +87,7 @@ extern void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
-extern unsigned char fn_8011D890(int id, float uv[2][2], int flags);
+extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v);
 #else
@@ -212,7 +212,7 @@ void CarrotItemEffect_Render(CarrotEffect *self)
         }
         for (i = 1; i >= 0; i--) {
             if (sub->ids[i] != -1) {
-                if (!fn_8011D890(sub->ids[i], uv, 0)) {
+                if (!Resource_LoadTexUV(sub->ids[i], uv, 0)) {
                     return;
                 }
                 for (j = 0; j < 3; j++) {
