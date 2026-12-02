@@ -3,14 +3,14 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
     resumeState=5; mode=mode_; delay=0; coins=CreditMgr_GetCoinCount(0,-1);
     first=1; slot=3; changing=0; unavailable=0; inputDelay=0; choice=0; text=0; mark=0;
     state=0; subState=0; timer=1201;
-    CreditMgr_SetActiveSlot(slot); fn_80218D90(slot);
+    CreditMgr_SetActiveSlot(slot); CreditHud_SetActiveSlot(slot);
     prompt=new CreditPrompt(slot); text=new CardText; mark=new CreditMark(0x74,0x4a,0x1874,0x1875,3);
     fn_8023CD3C(mark,lbl_806DBE4C,lbl_806DBE50); fn_8023CCF8(mark,lbl_806DBE3C,lbl_806DBE38);
     fn_8023CD24(mark,lbl_806DBE48,lbl_806DBE38); fn_8023CCCC(mark,lbl_806DBE34,lbl_806DBE38); fn_8023CEB4(mark);
 }
 
 clMnCardRenew::~clMnCardRenew() {
-    CreditMgr_SetActiveSlot(0); fn_80218D90(0); fn_8024E244(prompt,1);
+    CreditMgr_SetActiveSlot(0); CreditHud_SetActiveSlot(0); fn_8024E244(prompt,1);
     if(text) FlowPanel_Destroy(text,1);
     if(choice) fn_80161F28(choice,1);
     if(mark) fn_8023CFE0(mark,1);

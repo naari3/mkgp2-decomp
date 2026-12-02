@@ -8713,15 +8713,15 @@ game/clCTaskManager.cpp:
 game/autodata/sdata_806D0398.c:
 	.sdata      start:0x806D0398 end:0x806D03A0
 
-game/anon_8020F220.cpp:
+game/CardSession_Reset.cpp:
 	extab       start:0x80019C90 end:0x80019C98
 	extabindex  start:0x80029E7C end:0x80029E88
 	.text       start:0x8020F220 end:0x8020F268
 
-game/fn_8020F268.c:
+game/CardSession_GetEjectError.c:
 	.text       start:0x8020F268 end:0x8020F290
 
-game/anon_8020F290.cpp:
+game/CardSession.cpp:
 	extab       start:0x80019C98 end:0x80019CB8
 	extabindex  start:0x80029E88 end:0x80029EB8
 	.text       start:0x8020F290 end:0x8020F44C
@@ -8789,7 +8789,7 @@ game/CoinChallenge.cpp:
 game/autodata/sdata2_806DAE20.c:
 	.sdata2     start:0x806DAE20 end:0x806DB6D4
 
-game/anon_802151C8.cpp:
+game/ScoreDisplay.cpp:
 	extab       start:0x8001A300 end:0x8001A318
 	extabindex  start:0x80029FD8 end:0x80029FE4
 	.text       start:0x802151C8 end:0x80215508
@@ -8866,25 +8866,25 @@ game/clCpop.cpp:
 game/CoinReward_fader.cpp:
 	.text       start:0x80218B28 end:0x80218B5C
 
-game/fn_80218B5C.c:
+game/CreditHud_Draw.c:
 	extab       start:0x8001A8D4 end:0x8001A8DC
 	extabindex  start:0x8002A1A0 end:0x8002A1AC
 	.text       start:0x80218B5C end:0x80218B80
 
-game/anon_80218B80.cpp:
+game/CreditHud_Update.cpp:
 	extab       start:0x8001A8DC end:0x8001A8E4
 	extabindex  start:0x8002A1AC end:0x8002A1B8
 	.text       start:0x80218B80 end:0x80218D90
 
-game/fn_80218D90.c:
+game/CreditHud_SetActiveSlot.c:
 	.text       start:0x80218D90 end:0x80218D98
 
-game/anon_80218D98.cpp:
+game/CreditHud.cpp:
 	extab       start:0x8001A8E4 end:0x8001A938
 	extabindex  start:0x8002A1B8 end:0x8002A1D0
 	.text       start:0x80218D98 end:0x80218F1C
 
-game/fn_80218F1C.c:
+game/CreditHud_Load.c:
 	extab       start:0x8001A938 end:0x8001A940
 	extabindex  start:0x8002A1D0 end:0x8002A1DC
 	.text       start:0x80218F1C end:0x80218F40

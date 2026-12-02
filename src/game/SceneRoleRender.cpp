@@ -29,8 +29,8 @@ void TitleStats_ResetRaceStagingState(RankLog *);
 void RankLog_Reset(RankLog *);
 void HSD_StateInvalidate(unsigned int);
 void ItemDisplay_Start(ItemDisplay *, int);
-void fn_8020F3F0();
-void fn_8020F38C(int);
+void CardSession_AbortForService();
+void CardSession_Start(int);
 extern int g_gameMode;
 void SetSyncTarget(int);
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
@@ -48,8 +48,8 @@ clRsContinue00::clRsContinue00() : list(new SceneListImpl), result(0), missing(0
     in->enabled = 1;
     in->held = 0;
     in->edge = 0;
-    fn_8020F3F0();
-    fn_8020F38C(0);
+    CardSession_AbortForService();
+    CardSession_Start(0);
     if (g_gameMode == 2) {
         SetSyncTarget(0x31);
         PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */

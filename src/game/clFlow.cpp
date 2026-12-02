@@ -216,7 +216,7 @@ void fn_801F6494(); int GetTableVariant();
 SceneBase *fn_8020CEAC();
 MenuModeBase *fn_80271340(SceneBase *, int, char *, char *, int);
 void fn_801F98CC(); void fn_80209FE8();
-void fn_80218B5C(MenuDisplay *); void fn_80218B80(MenuDisplay *);
+void CreditHud_Draw(MenuDisplay *); void fn_80218B80(MenuDisplay *);
 void fn_80218D98(MenuDisplay *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int,int,int,int);
 int VSMode_SeedRandomItemSequence(int,int,int);
@@ -496,7 +496,7 @@ struct MenuTaPleaseScene : MenuChildView { char state[0x3c - 4]; MenuTaPleaseSce
 struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menuranking_displayScene(); };
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
-void SprSlot_ClearAll(); void fn_8020F290(); void *PcbLink_GetInstance(); void StatusOutput_Update(void *);
+void SprSlot_ClearAll(); void CardSession_Step(); void *PcbLink_GetInstance(); void StatusOutput_Update(void *);
 void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void Sprite_SetAnimParam_p15(Sprite *, int, short);
@@ -521,7 +521,7 @@ MenuOwnerView *self = (MenuOwnerView *)this;
 if (self->finished) return 4;
 if (GetInput()) CGameCoin_ProcessInput(GetInput());
 SprSlot_ClearAll();
-fn_8020F290();
+CardSession_Step();
 StatusOutput_Update(PcbLink_GetInstance());
 int next = -1;
 if (self->child) next = self->child->Update();

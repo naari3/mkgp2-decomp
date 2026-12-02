@@ -105,9 +105,9 @@ void fn_801BDB60(SetupName *);
 void fn_801BE170(SetupName *);
 void FlowPanel_Draw(PrintKart *);
 void HSD_StateInvalidate(int);
-void fn_8020F3F0();
-void fn_8020F38C(int);
-void fn_8020F35C();
+void CardSession_AbortForService();
+void CardSession_Start(int);
+void CardSession_RequestEject();
 void card_force_backup_now();
 void PreloadResource(int);
 }
@@ -115,12 +115,12 @@ extern "C" {
 void FlowPanel_Close(PrintKart *);
 void clFlowKart_SetupTextLayout(PrintKart *, int);
 void fn_801D9B70(PrintKart *, int);
-unsigned char fn_8020F278();
-unsigned char fn_8020F280();
-unsigned char fn_8020F288();
+unsigned char CardSession_IsFinished();
+unsigned char CardSession_IsRwDone();
+unsigned char CardSession_IsRwStarted();
 int Sci2Card_GetPrintErrorCode();
-int fn_8020F270();
-int fn_8020F268();
+int CardSession_GetRwError();
+int CardSession_GetEjectError();
 unsigned char card_is_ejected();
 int card_rw_get_substate();
 void DebugPrintf(const char *, ...);
@@ -135,11 +135,11 @@ inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new SceneListImpl),
     fader.p->Set(0, lbl_806D1AB0, (short)lbl_806D1AB0);
     kart.p->visible = 1;
     kart.p->active = 0;
-    if (fn_8020F280() == 1) clFlowKart_SetupTextLayout((PrintKart *)kart.p, 2);
+    if (CardSession_IsRwDone() == 1) clFlowKart_SetupTextLayout((PrintKart *)kart.p, 2);
     else clFlowKart_SetupTextLayout((PrintKart *)kart.p, 5);
-    fn_8020F3F0();
-    fn_8020F38C(1);
-    fn_8020F35C();
+    CardSession_AbortForService();
+    CardSession_Start(1);
+    CardSession_RequestEject();
 }
 
 
@@ -271,7 +271,7 @@ void clRsCard::Name() {
         this->state = 6;
         card_force_backup_now();
         fn_8020AAD4(ItemDisplay_GetOrCreate());
-        fn_8020F3F0();
+        CardSession_AbortForService();
     }
 }
 
@@ -371,7 +371,7 @@ void clRsCardT1::Update() {
     InputState *input = GetInput();
     switch (this->phase) {
     case 0:
-        if (!fn_8020F288()) DebugPrintf(lbl_803EFDE8);
+        if (!CardSession_IsRwStarted()) DebugPrintf(lbl_803EFDE8);
         else { DebugPrintf(lbl_803EFE0C); this->phase = 7; }
         break;
     case 7: CheckErrors(); break;

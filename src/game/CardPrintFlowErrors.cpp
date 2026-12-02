@@ -11,13 +11,13 @@ static inline void SetError(clRsCardT1 *self, int error) {
     }
 }
 void clRsCardT1::CheckErrors() {
-    if (fn_8020F278() == 1) {
+    if (CardSession_IsFinished() == 1) {
         if (this->phase != -1) SetError(this, Sci2Card_GetPrintErrorCode());
-        if (this->phase != -1) SetError(this, fn_8020F270());
-        if (this->phase != -1) SetError(this, fn_8020F268());
+        if (this->phase != -1) SetError(this, CardSession_GetRwError());
+        if (this->phase != -1) SetError(this, CardSession_GetEjectError());
         if (this->phase != -1 && card_is_ejected()) this->phase = 8;
-    } else if (fn_8020F280() == 1) {
-        SetError(this, fn_8020F270());
+    } else if (CardSession_IsRwDone() == 1) {
+        SetError(this, CardSession_GetRwError());
     }
     switch (card_rw_get_substate()) {
     case 0:

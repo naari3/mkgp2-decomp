@@ -32,7 +32,7 @@ unsigned char StrPcb_HasError(void *);
 unsigned char StrPcb_GetCommErrorFlag(void *);
 void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
-void fn_80218B5C(CreditHud *);
+void CreditHud_Draw(CreditHud *);
 void SpriteHandle_DrawSingleLayer(int);
 void SprSlot_ClearAll();
 void Game_Shutdown();
@@ -128,7 +128,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             if (lbl_806D1191) DrawLinkErrorOverlay();
             else CardTaskWelcome_DrawStatus(REG_ARGS1(0)); /* the callee ignores its parameter */
             hud->Update();
-            fn_80218B5C(hud);
+            CreditHud_Draw(hud);
             for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);
             SprSlot_ClearAll();
             SpriteHandlePool_GC();

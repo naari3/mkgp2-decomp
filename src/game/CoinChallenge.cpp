@@ -262,7 +262,7 @@ struct clCGameYI : clCGame {
     virtual ~clCGameYI();
 };
 
-/* Also read by ScoreDisplay_Init (anon_802151C8.cpp). */
+/* Also read by ScoreDisplay_Init (ScoreDisplay.cpp). */
 extern "C" extern const float CoinChallenge_rodata_803C3DD8[18];
 extern const float CoinChallenge_rodata_803C3DD8[18] = {
     320.0f, 71.25f, 250.0f, 69.25f, 320.0f, 33.25f, 285.0f, 71.25f, 315.0f, 69.25f,

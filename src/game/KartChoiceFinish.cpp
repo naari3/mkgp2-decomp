@@ -25,7 +25,7 @@ void fn_8011FAB8();
 unsigned char fn_8019FE78(Sprite *);
 FinishStatus *PcbLink_GetInstance();
 void SetKartVariant(int);
-void fn_8020F220();
+void CardSession_Reset();
 void RankLog_Reset(void *);
 void SpriteHandle_ResetAll();
 void ResEntry_ReleaseAll();
@@ -87,7 +87,7 @@ clGameOver::~clGameOver() {
     if (sprite) delete sprite;
     SetKartVariant(0);
     g_gameMode = 0;
-    fn_8020F220();
+    CardSession_Reset();
     if (SINGLETON_INSTANCE(lbl_806D10A0))
         RankLog_Reset(SINGLETON_INSTANCE(lbl_806D10A0));
     lbl_806D09C8 = -1;

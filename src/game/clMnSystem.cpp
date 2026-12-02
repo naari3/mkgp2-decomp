@@ -172,7 +172,7 @@ void clMnSystem::OnTaskDone(int st) {
         task = 0;
         switch (st) {
         case 0:
-            fn_80218F1C();
+            CreditHud_Load();
             ServiceMode_UpdateScheduleGate();
             if (GetInput() == 0) {
                 CreateInputState();

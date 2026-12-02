@@ -325,8 +325,8 @@ ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Start(ItemDisplay *d, int id);
 void ItemDisplay_Stop(ItemDisplay *d);
 void ItemDisplay_Destroy(void);
-void fn_8020F38C(int a);
-void fn_8020F3F0(void);
+void CardSession_Start(int a);
+void CardSession_AbortForService(void);
 int CardReward_PickForCategory(int chara);
 int GetCoinMilageBeforeRace(void);
 int GetExtraBattleBonus(void);
@@ -1168,8 +1168,8 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     }
     InitRumbleController(1);
     fn_801699D8(0, 1);
-    fn_8020F3F0();
-    fn_8020F38C(0);
+    CardSession_AbortForService();
+    CardSession_Start(0);
 }
 clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     delete wnd;

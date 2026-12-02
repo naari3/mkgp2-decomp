@@ -103,7 +103,7 @@ clMnCardT01::clMnCardT01(int arg)
         texts[2].scale = lbl_806DA82C;
     }
     CreditMgr_SetActiveSlot(2);
-    fn_80218D90(2);
+    CreditHud_SetActiveSlot(2);
     counter = new CoinCounter(2);
     fn_8023CEB4(prompt.p);
     fn_8023CD3C(prompt.p, lbl_806DA814, lbl_806DA818);
@@ -123,7 +123,7 @@ clMnCardT01::~clMnCardT01() {
     fn_8024E244(counter, 1);
     delete[] texts;
     CreditMgr_SetActiveSlot(0);
-    fn_80218D90(0);
+    CreditHud_SetActiveSlot(0);
     {
         BuyMode *mgr = PcbLink_GetInstance();
         mgr->light = 0;

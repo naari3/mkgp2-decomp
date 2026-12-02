@@ -46,7 +46,7 @@ void fn_801FE348(); void clMnSetting_Destroy(); void fn_801FE390(); void fn_801F
 void PlayerData_ResetForFlow(); void PlayerData_Reset(PlayerData *,int);
 CreditDisplay *PcbLink_GetInstance();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
-void fn_80218D90(int); void fn_8024E094(CreditPrompt*); void fn_8024E1DC(CreditPrompt*);
+void CreditHud_SetActiveSlot(int); void fn_8024E094(CreditPrompt*); void fn_8024E1DC(CreditPrompt*);
 void fn_8024E244(CreditPrompt*,int); void FlowPanel_Destroy(CardText*,int); void fn_80161F28(CardChoice*,int); void fn_8023CFE0(CreditMark*,int);
 void MemoryManager_TimedFree(void*);
 void fn_8023CFC8(CreditMark*); void fn_8023CFD4(CreditMark*); void fn_8023CDA8(CreditMark*);

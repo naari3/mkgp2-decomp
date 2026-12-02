@@ -98,7 +98,7 @@ void fn_80209FA4(); void fn_801F9888();
 void fn_801F6494(); int GetTableVariant();
 clSceneInterface *fn_8020CEAC();
 void *fn_801F98CC(); void fn_80209FE8();
-void fn_80218B5C(MenuDisplay *); void fn_80218B80(MenuDisplay *);
+void CreditHud_Draw(MenuDisplay *); void fn_80218B80(MenuDisplay *);
 void fn_80218D98(MenuDisplay *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
@@ -234,7 +234,7 @@ int clEzTop::Update() {
 void clEzTop::Draw() {
     if (scene) {
         if (!scene->done) scene->Draw();
-        fn_80218B5C(display);
+        CreditHud_Draw(display);
     }
 }
 

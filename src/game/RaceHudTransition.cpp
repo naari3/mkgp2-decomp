@@ -2,7 +2,7 @@
 #include "game/types/clResult.h"
 struct HudModeInput { virtual void Destroy(int); };
 extern "C" {
-void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void fn_801A0B70(int); void fn_8020F290();
+void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void fn_801A0B70(int); void CardSession_Step();
 extern HudModeInput *g_pInputState;
 extern void *lbl_806D1A88;
 void fn_801F9888(); void fn_80209FA4(); void PreviewModel_FreeLists();
@@ -45,14 +45,14 @@ int clResult::Update() {
         return 3;
     }
     scene->Update();
-    fn_8020F290();
+    CardSession_Step();
     fn_80218B80((MenuDisplay *)display);
     return -2;
 }
 void clResult::Draw() {
     if (scene) {
         if (!scene->done) scene->Draw();
-        fn_80218B5C((MenuDisplay *)display);
+        CreditHud_Draw((MenuDisplay *)display);
         SpriteHandle_DrawSingleLayer(7);
     }
 }

@@ -5,6 +5,6 @@ typedef struct Obj {
 
 extern void fn_801A0004(int);
 
-void fn_80218B5C(void *p0) {
+void CreditHud_Draw(void *p0) {
     fn_801A0004(((Obj *)p0)->f_4);
 }

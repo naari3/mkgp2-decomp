@@ -50,7 +50,7 @@ void PcbLink_Destroy(void);
 void fn_8011FAB8(void);
 void fn_8011F86C(void);
 void SpriteHandle_ResetAll(void);
-void fn_80218F1C(void);
+void CreditHud_Load(void);
 void ServiceMode_UpdateScheduleGate(void);
 void SetLocalPcbRole(int role);
 void *StrPcb_GetInstance(void);

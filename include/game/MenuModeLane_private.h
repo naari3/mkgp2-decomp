@@ -62,7 +62,7 @@ void fn_801F6494(); int GetTableVariant();
 SceneBase *fn_8020CEAC();
 MenuModeBase *fn_80271340(SceneBase *, int, char *, char *, int);
 void fn_801F98CC(); void fn_80209FE8();
-void fn_80218B5C(MenuDisplay *); void fn_80218B80(MenuDisplay *);
+void CreditHud_Draw(MenuDisplay *); void fn_80218B80(MenuDisplay *);
 void fn_80218D98(MenuDisplay *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int,int,int,int);
 int VSMode_SeedRandomItemSequence(int,int,int);

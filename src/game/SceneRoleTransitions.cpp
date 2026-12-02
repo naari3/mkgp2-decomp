@@ -9,7 +9,7 @@ extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2;
 extern PlayerData g_playerData;
 void PreloadResource(int);
 void card_force_backup_now();
-void fn_8020F3F0();
+void CardSession_AbortForService();
 void *ItemDisplay_GetOrCreate();
 void fn_8020AAD4(void *);
 void ReleaseResource(int);
@@ -38,7 +38,7 @@ inline clRsContinue::clRsContinue()
     if ((lbl_806DBFC8 == lbl_806D1A60->value) == 1)
         fader.p->Set(255, 0, 15);
     card_force_backup_now();
-    fn_8020F3F0();
+    CardSession_AbortForService();
 }
 inline clRsContinueBT::clRsContinueBT() {
     if (lbl_806D17F2) route = 4;

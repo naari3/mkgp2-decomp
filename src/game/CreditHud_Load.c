@@ -1,5 +1,5 @@
 extern void PreloadResource(int);
 
-void fn_80218F1C(void) {
+void CreditHud_Load(void) {
     PreloadResource(70);
 }

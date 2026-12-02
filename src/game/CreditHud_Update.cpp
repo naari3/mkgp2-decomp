@@ -5,7 +5,7 @@
 #include "game/CreditHud.h"
 
 extern "C" {
-extern int lbl_806D1A5C;
+extern int g_creditHudSlot;
 #include "game/types/BackupData.h"
 extern BackupData lbl_80598A60;
 extern const float lbl_806DAF30;
@@ -25,7 +25,7 @@ void CreditHud::Update() {
         *per10 = 0x1ECD;
         *per1 = 0x1ECD;
     } else {
-        int mode = lbl_806D1A5C;
+        int mode = g_creditHudSlot;
         if (mode == 2 && lbl_80598A60.freeVs2P == 1) {
             free = 1;
         }

@@ -8,7 +8,7 @@ struct HudModeOther { char opaque[0x18]; HudModeOther(); };
 struct HudModeLast { char opaque[0x18]; HudModeLast(); };
 extern "C" {
 extern unsigned char lbl_806D17F1, lbl_806D17F2;
-void fn_801F98CC(); void fn_8020F220();
+void fn_801F98CC(); void CardSession_Reset();
 void PlayerData_SetVariant(PlayerData *,int); void SetKartVariantOnPlayer(PlayerData *,int);
 }
 struct clResult : clJobRunner {
@@ -21,7 +21,7 @@ struct clResult : clJobRunner {
     clResult() {
         mode=0; scene=0;
         display=new HudModeDisplay(0);
-        fn_801F98CC(); fn_8020F220();
+        fn_801F98CC(); CardSession_Reset();
         PlayerData_SetVariant(&g_playerData,g_characterId);
         SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
         RoundResult_UpdateShowResult(fn_8024F588());

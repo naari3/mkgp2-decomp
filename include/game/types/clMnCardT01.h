@@ -40,7 +40,7 @@ void TexMgr_SetPos(TextManager *tm, float x, float y);
 void fn_80232284(ItemMsgWnd *wnd, float t);
 void fn_80161F28(CardChoicePanel *p, int flag);
 void fn_8024E244(CoinCounter *p, int flag);
-void fn_80218D90(int mode);
+void CreditHud_SetActiveSlot(int mode);
 
 void fn_8023CFE0(CoinPrompt *p, int flag);
 void FlowPanel_Destroy(CoinWindow *p, int flag);
