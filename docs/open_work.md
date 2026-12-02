@@ -271,6 +271,14 @@ Tried without result this round:
   a helper with its own `i`: 352, or 20 with a `right` local.
 - DbgMenu Particle_UpdatePool: removed (1d48d3082) by indexing both pools
   with the loop counter.
+- bitpack_init byte-offset walk: `self->schema[i]` (from 0 or from the
+  pre-set `i`), an `e = &self->schema[i]` local, `slots * width`: 24 lines;
+  an `e++` pointer walk: 26; the `schema` parameter: 89.
+- CardData_InitDefaults / fn_801D7610 epilogue order: compiler versions
+  1.0 to 3.0a5.2 do not give either target order for the plain form.
+- fn_80184928 ShiftWindow `(size_t)&head[1]`: `head[1].x` or `head[0].x`
+  is 2 lines (MWCC loads through `older` instead of the stack slot);
+  `older->x`: 24; struct copies: 62 or 274.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
