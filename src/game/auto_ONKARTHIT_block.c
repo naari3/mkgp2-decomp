@@ -1503,7 +1503,7 @@ void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovementSpe
 /* --- extern decls: extab symbolic refs (dtors / typeids) --- */
 extern void __dt__11ScopedTimerFv();
 extern void dtor_80036E40();
-extern void dtor_80038DD4();
+extern void __dt__Q23std9exceptionFv();
 extern void dtor_80038E30();
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */

@@ -182,7 +182,7 @@ void SharedPtr_Init(void *sp, void *p);
 extern unsigned int lbl_803F5700[];
 extern unsigned int lbl_803F5710[];
 extern unsigned int lbl_8048EF68[];
-extern void dtor_80038DD4();
+extern void __dt__Q23std9exceptionFv();
 extern void dtor_80038E30(struct ExcString *s, int flag);
 void Draw__18clCSPartsTARankingFv(RankPanel *self);
 asm void Update__18clCSPartsTARankingFv(void);
@@ -199,7 +199,7 @@ void Draw__Q210nsMenuUtil12clSpriteNodeFv(struct PanelIcon *self);
 struct SpriteBoxPtr *dtor_80145F04(struct SpriteBoxPtr *self, short flag) throw();
 VecHolder *dtor_80145F9C(VecHolder *self, short flag);
 struct PanelEntry **fn_80146000(struct EntryVec *v, unsigned long id);
-struct ExcObj *fn_801460D0(struct ExcObj *self, short flag);
+struct ExcObj *__dt__Q23std12out_of_rangeFv(struct ExcObj *self, short flag);
 
 #pragma section R ".extab_user"
 
@@ -1053,7 +1053,7 @@ extern "C" struct PanelEntry **fn_80146000(struct EntryVec *v, unsigned long id)
 struct ExcString { char *p; };
 struct ExcObj { void **vt; ExcString str; };
 
-extern "C" ExcObj *fn_801460D0(ExcObj *self, short flag)
+extern "C" ExcObj *__dt__Q23std12out_of_rangeFv(ExcObj *self, short flag)
 {
     if (self) {
         self->vt = (void **)lbl_8048EF68;

@@ -8,9 +8,9 @@
     "STLContainer_DisposeRecursive",
     "STLContainer_GetAllocatorSlot",
     "Stub_NoOp_38dd0",
-    "dtor_80038DD4",
-    "fn_80038E1C",
-    "fn_80038E28",
+    "__dt__Q23std9exceptionFv",
+    "what__Q23std9exceptionCFv",
+    "what__Q23std11logic_errorCFv",
     "dtor_80038E30",
     "SharedPtr_Init"
   ],

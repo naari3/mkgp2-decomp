@@ -877,7 +877,7 @@ from the compiler in target order.
   "Open".
 - `std::logic_error::what` is declared non-inline so its vtable (and
   `std::exception`'s) stays in the MSL unit; the out_of_range vtable's
-  second slot is bridged to `fn_80038E28`.
+  second slot is bridged to `what__Q23std11logic_errorCFv`.
 
 ### clSea (GC/2.6, 2026-12-01)
 

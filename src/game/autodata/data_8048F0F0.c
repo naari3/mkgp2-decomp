@@ -7,7 +7,7 @@
 
 extern void dtor_80145DB0();
 extern void __dt__17clCSPartsYNWindowFv();
-extern void fn_80038E28();
+extern void what__Q23std11logic_errorCFv();
 extern void fn_8013EB44();
 extern void fn_8013EB48();
 extern void fn_8013EB4C();
@@ -27,7 +27,7 @@ extern void __dt__Q210nsMenuUtil12clSpriteNodeFv();
 extern void Draw__Q210nsMenuUtil10clMenuNodeFv();
 extern void fn_80145DAC();
 extern void Draw__Q210nsMenuUtil12clSpriteNodeFv();
-extern void fn_801460D0();
+extern void __dt__Q23std12out_of_rangeFv();
 extern void __dt__20clCSPartsWindowArrowFv();
 extern void fn_8014640C();
 extern void fn_80146410();

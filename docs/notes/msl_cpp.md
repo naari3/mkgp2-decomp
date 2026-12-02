@@ -29,7 +29,7 @@ fn_801E4AF4, fn_801E5454).
 | fn_801E4504 / 4524 | `cdeque<T*>::reserve` / `resize` |
 | fn_801E4544 / 4824 / 4AF4 / 5454 / 5724 / 5A00 | `cdeque<const void*>::do_assign` / `erase` / `insert` / `push_back` / `push_front` / `max_size` |
 | lbl_806DA360 | `deque<T>::default_bufsize_s` |
-| ClStrPcb_Dtor / ClStrPcb_Mid_Dtor / dtor_80038DD4 | `std::length_error` / `logic_error` / `exception` destructors |
+| ClStrPcb_Dtor / ClStrPcb_Mid_Dtor / __dt__Q23std9exceptionFv | `std::length_error` / `logic_error` / `exception` destructors |
 | SharedPtr_Init / dtor_80038E30 | `std::_RefCountedPtr<char, _Array<char>>` ctor / dtor |
 | FUN_8003b120 / MemoryManager_Free / Alloc / MemoryManager_TimedFree | `operator new[]` / `delete[]` / `new` / `delete` |
 
@@ -42,7 +42,7 @@ fn_801E4AF4, fn_801E5454).
 | fn_8012215C | `__list_deleter<const void*>::erase(iterator)` |
 | PtrVec_InsertFill | `std::__vector_pod<unsigned long>::insert(pointer, size_type, const T&)` (every `vector<T*>::push_back`) |
 | fn_80146000 | `__vector_pod<unsigned long>::at(size_type)` |
-| fn_801460D0 | `std::out_of_range::~out_of_range` |
+| __dt__Q23std12out_of_rangeFv | `std::out_of_range::~out_of_range` |
 | dtor_80145F9C | `std::vector<FadeObj*>::~vector` |
 | fn_801C1964 / 1AA8 / 1BD8, dtor_801C1B78 / 1CE8 | `__vector_imp<KeyGroup,...,0>::init` / `at`, `__vector_deleter::clear` / dtor, `vector<KeyGroup>` dtor |
 

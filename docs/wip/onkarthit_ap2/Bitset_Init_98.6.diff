@@ -15,7 +15,7 @@ index 3a68648..c10e7c6 100644
      0x20, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
  };
  /* extab_StlList_InsertBefore: auto-emitted */
--__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; void *f8; unsigned int f9; unsigned int f10; void *f11; } extab_Bitset_Init = { 0x28080000, 0x00000054, 0x00050024, 0x00000078, 0x00000018, 0x00000000, 0x0780001B, 0x00000000, (void *)&dtor_80038E30, 0x8680001C, 0x00000000, (void *)&dtor_80038DD4 };
+-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; void *f8; unsigned int f9; unsigned int f10; void *f11; } extab_Bitset_Init = { 0x28080000, 0x00000054, 0x00050024, 0x00000078, 0x00000018, 0x00000000, 0x0780001B, 0x00000000, (void *)&dtor_80038E30, 0x8680001C, 0x00000000, (void *)&__dt__Q23std9exceptionFv };
  
  /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
  #pragma section R ".extabindex_user"

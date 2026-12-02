@@ -92,7 +92,7 @@ extern const float lbl_806D7B4C;
 extern void dtor_80082960();
 void *FUN_8003b120(unsigned long n);
 void SharedPtr_Init(void *sp, void *p);
-extern void dtor_80038DD4();
+extern void __dt__Q23std9exceptionFv();
 void Draw__18clCSPartsTARankingFv(RankPanel *self);
 void Update__18clCSPartsTARankingFv(RankPanel *self);
 void fn_801449D4(RankPanel *self);

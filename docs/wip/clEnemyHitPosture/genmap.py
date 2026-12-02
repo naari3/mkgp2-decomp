@@ -32,8 +32,8 @@ for m,(a,n,_,_) in zip(order,tf):
     fn_target[m]=(a,n)
     if m!=n: ren[m]=n
 # dropped weak duplicates -> names defined elsewhere
-for k,v in {"__dt__Q23std12length_errorFv":"ClStrPcb_Dtor","__dt__Q23std11logic_errorFv":"ClStrPcb_Mid_Dtor","__dt__Q23std9exceptionFv":"dtor_80038DD4",
- "what__Q23std11logic_errorCFv":"fn_80038E28","what__Q23std9exceptionCFv":"fn_80038E1C",
+for k,v in {"__dt__Q23std12length_errorFv":"ClStrPcb_Dtor","__dt__Q23std11logic_errorFv":"ClStrPcb_Mid_Dtor","__dt__Q23std9exceptionFv":"__dt__Q23std9exceptionFv",
+ "what__Q23std11logic_errorCFv":"what__Q23std11logic_errorCFv","what__Q23std9exceptionCFv":"what__Q23std9exceptionCFv",
  "__dt__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>Fv":"dtor_80038E30","__ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc":"SharedPtr_Init",
  "__nwa__FUl":"FUN_8003b120","__dla__FPv":"MemoryManager_Free","__nw__FUl":"Alloc","__dl__FPv":"MemoryManager_TimedFree",
  "__vt__Q23std9exception":"lbl_803F5710","__vt__Q23std11logic_error":"lbl_803F5700","__vt__Q23std12length_error":"lbl_803F56F0"}.items():

@@ -28,7 +28,7 @@ index 5179d40..507edf8 100644
  struct SpriteBoxPtr *dtor_80145F04(struct SpriteBoxPtr *self, short flag) throw();
  VecHolder *dtor_80145F9C(VecHolder *self, short flag);
 -asm struct PanelEntry **fn_80146000(struct EntryVec *v, int id);
- struct ExcObj *fn_801460D0(struct ExcObj *self, short flag);
+ struct ExcObj *__dt__Q23std12out_of_rangeFv(struct ExcObj *self, short flag);
 +struct PanelEntry **fn_80146000(struct EntryVec *v, unsigned long id);
  
  #pragma section R ".extab_user"
@@ -37,7 +37,7 @@ index 5179d40..507edf8 100644
  
  
  
--__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; void *f8; unsigned int f9; unsigned int f10; void *f11; } extab_fn_80146000 = { 0x20080000, 0x0000005C, 0x00050024, 0x00000080, 0x00000018, 0x00000000, 0x0780001C, 0x00000000, (void *)&dtor_80038E30, 0x8680001D, 0x00000000, (void *)&dtor_80038DD4 };
+-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; void *f8; unsigned int f9; unsigned int f10; void *f11; } extab_fn_80146000 = { 0x20080000, 0x0000005C, 0x00050024, 0x00000080, 0x00000018, 0x00000000, 0x0780001C, 0x00000000, (void *)&dtor_80038E30, 0x8680001D, 0x00000000, (void *)&__dt__Q23std9exceptionFv };
  
  
  #pragma section R ".extabindex_user"
@@ -92,9 +92,9 @@ index 5179d40..507edf8 100644
 -    lis r4, lbl_8048EF68@ha
 -    lis r3, lbl_80361E60@ha
 -    addi r0, r4, lbl_8048EF68@l
--    lis r4, fn_801460D0@ha
+-    lis r4, __dt__Q23std12out_of_rangeFv@ha
 -    stw r0, 0x8(r1)
--    addi r5, r4, fn_801460D0@l
+-    addi r5, r4, __dt__Q23std12out_of_rangeFv@l
 -    addi r3, r3, lbl_80361E60@l
 -    mr r4, r29
 -    bl __throw
@@ -144,7 +144,7 @@ index 5179d40..507edf8 100644
 +{
 +    if (id >= v->size) {
 +        AtOutOfRange e(lbl_80361E40);
-+        __throw(lbl_80361E60, &e, (void *)fn_801460D0);
++        __throw(lbl_80361E60, &e, (void *)__dt__Q23std12out_of_rangeFv);
 +    }
 +    return (PanelEntry **)&v->data[id];
  }
@@ -164,7 +164,7 @@ index 43fadb5..5cce833 100644
 +    "__vt__12AtLogicError": "lbl_803F5700",
 +    "__vt__12AtOutOfRange": "lbl_8048EF68",
 +    "__dt__11AtExcStrRefFv": "dtor_80038E30",
-+    "__dt__11AtExceptionFv": "dtor_80038DD4"
++    "__dt__11AtExceptionFv": "__dt__Q23std9exceptionFv"
    },
    "src/game/clCSPartsWindowArrow.cpp": {
      "extab_fn_801461B0": "@etb_8000DE6C",
