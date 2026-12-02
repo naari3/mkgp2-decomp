@@ -4,7 +4,7 @@
 #include "game/types/PcbMode.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
-struct Fader { int unk0; short duration, time; };
+struct Fader { int vptr; short duration, time; };
 struct CardSeq {
     virtual void v8(); virtual void Tick(); virtual void Draw();
     int count;
@@ -12,7 +12,7 @@ struct CardSeq {
 struct CardInfo { int unk0, printCount; };
 struct clYTaskInterface {
     virtual ~clYTaskInterface();
-    int id, field08, done;
+    int id, wait, done;
 };
 struct clMnTaskInterface : clYTaskInterface {
     virtual ~clMnTaskInterface();

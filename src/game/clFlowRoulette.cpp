@@ -20,7 +20,7 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 
 struct Sprite {
-    int field0, layer, field8;
+    int pad_0, layer, pad_8;
     float x, y;
     char pad14[0x20 - 0x14];
     float alpha;
@@ -31,7 +31,7 @@ struct SpriteAnimHandle {
     ~SpriteAnimHandle();
 };
 struct ResCtrl {
-    int resource, field4, field8, pad_C;
+    int resource, pad_4, pad_8, pad_C;
     unsigned char enabled, pad11[3];
     float x, y, z;
     unsigned char tail[0x38];
