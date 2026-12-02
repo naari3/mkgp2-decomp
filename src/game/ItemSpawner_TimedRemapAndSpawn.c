@@ -36,7 +36,6 @@ static inline int remap_item(int id) {
     return result;
 }
 
-#pragma exceptions on
 void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     int itemId;
 
@@ -55,4 +54,3 @@ void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     }
 }
 
-#pragma exceptions reset

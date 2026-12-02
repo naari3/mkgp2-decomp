@@ -43,4 +43,3 @@ ItemDisplay *ItemDisplay_GetOrCreate(void) {
     }
     return g_pItemDisplay;
 }
-#pragma exceptions reset

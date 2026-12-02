@@ -217,7 +217,6 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     if (publish == 1) g_characterId = dest->chara;
     return 1;
 }
-#pragma opt_propagation reset
 
 /* Assembly-grounded v1 unpack view; unknown player fields stay opaque. */
 
@@ -303,7 +302,6 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
     return 1;
 }
 
-#pragma use_lmw_stmw off
 /* Packed card integrity check; the first argument is unused by this format. */
 extern void *bitpack_init(void *, void *, int, void *, u8);
 extern void bitpack_write_field(void *, u32, const char *, int);
@@ -363,5 +361,3 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
     DebugPrintf(lbl_80317594, version);
     return version;
 }
-#pragma pop
-#pragma use_lmw_stmw reset

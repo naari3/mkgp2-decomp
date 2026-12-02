@@ -78,4 +78,3 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
     return 1;
 }
 
-#pragma exceptions reset

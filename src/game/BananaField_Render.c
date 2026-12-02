@@ -24,7 +24,6 @@ extern float LUT_Sin12Bit(float a);
 extern float LookupCos(float a);
 extern float LookupSin(float a);
 
-#pragma exceptions on
 void BananaField_Render(BananaField *self) {
     Banana *b;
     float yofs;
@@ -53,4 +52,3 @@ void BananaField_Render(BananaField *self) {
         }
     }
 }
-#pragma exceptions reset

@@ -73,7 +73,6 @@ struct clCGameRB : clCGame {
     static clCGameRB *CheckType(clJobRunner *);
 };
 
-#pragma cplusplus reset
 C_REGION_BEGIN
 
 typedef struct RRLight {
@@ -684,7 +683,6 @@ float RivalRun_RivalAIUpdate_data_806CF61C = 100.0f;
 float RivalRun_RivalAIUpdate_data_806CF620 = 1.0f;
 #pragma force_active reset
 C_REGION_END
-#pragma cplusplus on
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check puts the RTTI names "clCGameRB",
  * "clCGame" (.sdata2) and "clJobRunner" here in the pool, ahead of the
@@ -774,7 +772,6 @@ void clCGameRB::Draw() {
 }
 #undef self
 
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -868,7 +865,6 @@ struct RRInput {
     virtual float brake();
 };
 
-#pragma exceptions on
 /* Draw, Update and the dtor read the members through the RivalRunState view. */
 #define self ((RivalRunState *)this)
 int clCGameRB::Update()
@@ -968,7 +964,6 @@ int clCGameRB::Update()
     return -2;
 }
 #undef self
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -1016,7 +1011,6 @@ extern const float lbl_806D739C;
  * [  0] 0x80135B7C size:0x380   global RivalRun_RivalAIUpdate
  */
 
-#pragma exceptions on
 
 void RivalRun_RivalAIUpdate(RRRivalAI *self) {
     float steer;
@@ -1112,7 +1106,6 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
     }
 }
 
-#pragma exceptions reset
 
 
 /* === extracted from auto_RivalRun_UpdatePathF_text === */
@@ -1293,7 +1286,6 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
     }
 }
 
-#pragma exceptions on
 void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
     RRVec3 *pts = RR_Routes(pf->lane)[pf->route].pts;
     int count = RR_Routes(pf->lane)[pf->route].count;
@@ -1305,7 +1297,6 @@ void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
     }
     RR_Follow(pf, pts, count - 1, pos, &rel);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_RivalTactic_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1405,7 +1396,6 @@ static inline float RivalRun_RandF(void) {
     return ((float *)lbl_80495994)[RR_MILLISECONDS() % 64];
 }
 
-#pragma exceptions on
 void RivalRun_RivalTactics(RRRivalAI *self) {
     RRVec3 other;
     RRVec3 me;
@@ -1567,7 +1557,6 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(lbl_806D73C4 * RivalRun_RandF());
     }
 }
-#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_CalcPathDis_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1598,7 +1587,6 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to);
 
 
 /* --- asm function bodies (.text order = fn address order) --- */
-#pragma exceptions on
 float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     RRVec3 *pts = RR_Routes(pf->lane)[pf->route].pts;
     int count = RR_Routes(pf->lane)[pf->route].count;
@@ -1660,7 +1648,6 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     dist -= Vec3_Dot(&rel, &dir);
     return dist;
 }
-#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_Destroy_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1756,7 +1743,6 @@ static inline void RRDestroyRival(RRRival *rival)
     }
 }
 
-#pragma exceptions on
 /* Draw, Update and the dtor read the members through the RivalRunState view. */
 #define self ((RivalRunState *)this)
 clCGameRB::~clCGameRB()
@@ -1800,7 +1786,6 @@ clCGameRB::~clCGameRB()
     }
 }
 #undef self
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -1937,7 +1922,6 @@ struct RIWeatherSystem { char data[0x1B4]; RIWeatherSystem(int arg); };
 
 
 
-#pragma exceptions on
 clCGameRB::clCGameRB() {
     RIVec pos;
     float camA, camB;
@@ -2025,7 +2009,6 @@ clCGameRB::clCGameRB() {
     }
     SetResourceLoadingFlag(1);
 }
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -2033,7 +2016,6 @@ extern int PathManager_RegisterCarObject(void *path, float *x, float *y, float *
                                          void *car, void *render, int arg);
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 
 RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
     int i;
@@ -2090,5 +2072,3 @@ RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
         }
     }
 }
-#pragma exceptions reset
-#pragma cplusplus reset

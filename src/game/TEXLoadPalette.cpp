@@ -79,7 +79,6 @@ void TEXLoadPalette(TPLPalette** out, const char* path) {
     RelocatePalette(*out);
 }
 
-#pragma use_lmw_stmw reset
 void TEXLoadPalette_Retry(TPLPalette** out, const char* path) {
     while (!*out) { *out = 0; TEXLoadPalette(out, path); }
 }

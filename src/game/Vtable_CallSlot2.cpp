@@ -6,4 +6,3 @@ struct VtableSlot2 {
 extern "C" int Vtable_CallSlot2(VtableSlot2 *self) {
     return self->f0();
 }
-#pragma exceptions reset

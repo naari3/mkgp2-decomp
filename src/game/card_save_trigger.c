@@ -94,6 +94,3 @@ unsigned char card_save_trigger(unsigned char mode)
     return 1;
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
-#pragma cplusplus reset

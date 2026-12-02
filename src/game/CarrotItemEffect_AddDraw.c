@@ -30,4 +30,3 @@ void CarrotItemEffect_AddDraw(char *self) {
                                     lbl_806D5034);
 }
 
-#pragma exceptions reset

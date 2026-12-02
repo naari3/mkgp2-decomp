@@ -31,7 +31,6 @@ typedef struct rodata_803175A0_rodata_80383F28_Row {
     float f_4C;
 } rodata_803175A0_rodata_80383F28_Row;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const float lbl_80383CF8[14] = {

@@ -224,7 +224,6 @@ extern char lbl_806D5A68[];
 extern char lbl_806D5A70[];
 extern char lbl_806D5A78[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 ItemClassRow g_itemClassTable[278] = {

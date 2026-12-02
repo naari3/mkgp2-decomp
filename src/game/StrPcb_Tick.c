@@ -85,7 +85,6 @@ static inline u8 StrPcb_ResponseTimedOut(void)
     return 0;
 }
 
-#pragma exceptions on
 void StrPcb_StateTick(StrPcbCmd *pcb)
 {
     StrPcbChanStatus status;
@@ -271,7 +270,6 @@ void StrPcb_InputTick(StrPcbCmd *pcb)
     }
 }
 
-#pragma auto_inline reset
 
 void StrPcb_OutputTick(StrPcbCmd *pcb)
 {
@@ -369,4 +367,3 @@ int StrPcb_TimerTick(StrPcbCmd *pcb)
     }
     return 0;
 }
-#pragma exceptions reset

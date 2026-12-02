@@ -83,7 +83,6 @@ extern char lbl_806CF810[];
 extern char __RTTI__17clCSSceneAccolade[];
 extern char lbl_806D7E20[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *sdata_806CF750_data_8048F0F0[3] = {

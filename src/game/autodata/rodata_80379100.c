@@ -24,7 +24,6 @@ typedef struct ClSound_rodata_80379100_Pool {
     int i_3FC[22];
 } ClSound_rodata_80379100_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: char / unsigned char */

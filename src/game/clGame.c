@@ -4697,7 +4697,6 @@ float lbl_8040DE74[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
 #pragma push
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* element type read off the values (all floats), not from code */
@@ -4731,7 +4730,6 @@ float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
 };
 
 #pragma force_active reset
-#pragma pop
 /* Race context unit, .text 0x8009BAC4..0x8009DD64: race/rank/kart-slot
  * accessors, course table getters, SetCourseParams, the player-data
  * wrappers, the cold reset, the RaceContext class (ctor / dtor / singleton)
@@ -4789,11 +4787,9 @@ unsigned char SetCourseParams_bss_805D275C[0x1DC];
 unsigned char RaceSlot_ResetAll_bss_805D2938[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot SetCourseParams_bss_805D2948[8];
 }
-#pragma cplusplus off
 C_REGION_BEGIN
 
 C_REGION_END
-#pragma cplusplus on
 /* clGame: the race context singleton. */
 template <class T> class teSingleton {
 public:
@@ -4810,14 +4806,11 @@ public:
     virtual ~clGame();
 };
 static inline void SetDefaultCourseParameters(void);
-#pragma cplusplus off
 C_REGION_BEGIN
-#pragma use_lmw_stmw off
 /* ==== RaceContext_EnsureSingleton.c ==== */
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
 C_REGION_END
-#pragma cplusplus on
 
 /* Generated here, after RaceContext_EnsureSingleton, in the original (the
  * compiler alone would put it after the constructor); see
@@ -4835,12 +4828,10 @@ extern "C" clGame *RaceContext_EnsureSingleton(void)
     return (clGame *)SINGLETON_INSTANCE(lbl_806D12DC);
 }
 
-#pragma cplusplus off
 C_REGION_BEGIN
 
 /* ==== RaceContext_InitDefaults.c ==== */
 C_REGION_END
-#pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -4941,13 +4932,10 @@ clGame::clGame() {
 
 #undef RACE_SLOTS
 #pragma pop
-#pragma cplusplus off
 C_REGION_BEGIN
 
 /* ==== RaceContext_Dtor.c ==== */
 C_REGION_END
-#pragma cplusplus on
-#pragma use_lmw_stmw off
 /* The title tracker singleton (clRankLog, game/RankLog.cpp); only its
  * virtual destructor is used here. */
 class clRankLog {
@@ -5090,7 +5078,6 @@ void RaceFlow_ResetState_FullColdInit(void)
 
 #pragma pop
 
-#pragma cplusplus off
 
 /* ==== PlayerData_ResetForFlow.c ==== */
 extern void *memset(void *, int, unsigned long);
@@ -6012,7 +5999,6 @@ void *GetDisplayContext(int i)
 }
 
 #undef RaceSlot_ResetAll_bss_805D2938
-#pragma cplusplus off
 
 /* ==== VSMode_SeedRandomItemSequence.c ==== */
 /* VSMode_SeedRandomItemSequence (0x8009BDC0): fill `count` consecutive kart
@@ -6056,7 +6042,6 @@ int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
     return slot;
 }
 
-#pragma use_lmw_stmw off
 
 /* ==== RankSlot_AppendOrUpdate.c ==== */
 typedef struct RankSlotTime {
@@ -9647,7 +9632,6 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
     } \
 }
 
-#pragma use_lmw_stmw on
 NameBool NameCheck_ScanBannedWords(NameCode *name)
 {
     NameCode buf[6];
@@ -9853,7 +9837,6 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     CHECK_PARTS(0);
     return 0;
 }
-#pragma use_lmw_stmw reset
 unsigned char NameCheck_CardName(const unsigned short *name)
 {
     unsigned short buf[6];

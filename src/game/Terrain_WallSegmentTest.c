@@ -31,7 +31,6 @@ extern const double lbl_806D23A8;
 extern unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float bx, float bz, float cx,
                                                 float cz, float dx, float dz, float *out);
 
-#pragma exceptions on
 unsigned char Terrain_WallSegmentTest(TerrainWallHit *hit, TerrainWallList *list, float *seg)
 {
     float loZ;
@@ -94,4 +93,3 @@ unsigned char Terrain_WallSegmentTest(TerrainWallHit *hit, TerrainWallList *list
     }
     return 0;
 }
-#pragma exceptions reset

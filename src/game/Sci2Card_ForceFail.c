@@ -71,4 +71,3 @@ unsigned char Sci2Card_SendCmdCleaning(Sci2Card *card)
     }
     return 0;
 }
-#pragma exceptions reset

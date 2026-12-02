@@ -6,4 +6,3 @@ extern void KartMovement_SetReverse(void *, int);
 void CarObject_SetReverse(CarObjectView *self, int v) {
     KartMovement_SetReverse(self->movement, v);
 }
-#pragma exceptions reset

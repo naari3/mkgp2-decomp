@@ -16,4 +16,3 @@ void Rand_SetSeedDebug(int seed) {
         DebugPrintf(lbl_80321178, seed);
     }
 }
-#pragma exceptions reset

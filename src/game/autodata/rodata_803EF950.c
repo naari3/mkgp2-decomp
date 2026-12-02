@@ -299,7 +299,6 @@ typedef struct lbl_803EFEA0_Pool {
     int i_408[70];
 } lbl_803EFEA0_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const lbl_803EF950_Pool lbl_803EF950 = {

@@ -458,7 +458,6 @@ void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub 
     }
 }
 
-#pragma exceptions on
 void GabyouTripleChild_Update(GabyouTripleChild *self)
 {
     GabyouTripleChildSub *sub;
@@ -577,4 +576,3 @@ void GabyouTripleChild_Update(GabyouTripleChild *self)
         sub->timer_10 = sub->timer_10 - 1;
     }
 }
-#pragma exceptions reset

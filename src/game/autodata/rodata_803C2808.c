@@ -19,7 +19,6 @@ typedef struct YesNoButtonR_rodata_803C26E4_Pool {
     char s_070[16];
 } YesNoButtonR_rodata_803C26E4_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* 8-aligned in the original: probably the first object of a TU */

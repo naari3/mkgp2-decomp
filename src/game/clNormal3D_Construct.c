@@ -7,7 +7,6 @@ C_REGION_BEGIN
  */
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 
 typedef unsigned char u8;
 

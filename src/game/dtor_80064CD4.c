@@ -28,4 +28,3 @@ void *dtor_80064CD4(void *this, short flag) {
     }
     return this;
 }
-#pragma exceptions reset

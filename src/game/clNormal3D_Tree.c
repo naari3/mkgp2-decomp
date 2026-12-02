@@ -183,4 +183,3 @@ void clNormal3D_SetFlags(clNormal3DTree *self, unsigned int flags, JObjView *job
     }
 }
 
-#pragma exceptions reset

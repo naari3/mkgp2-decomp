@@ -1,5 +1,4 @@
 #pragma cplusplus on
-#pragma exceptions on
 /* Observed allocation sizes; external constructors own unobserved fields.
  * Automatic new-expression cleanup replaces the old manual exception tables. */
 struct Normal3D {

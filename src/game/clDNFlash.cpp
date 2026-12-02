@@ -323,7 +323,6 @@ unsigned char clDNFlash::Check() {
     inside = 1;
     return prev != 1;
 }
-#pragma pop
 
 
 void clDNFlash::Draw() {

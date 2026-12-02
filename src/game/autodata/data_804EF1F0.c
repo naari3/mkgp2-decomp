@@ -13,7 +13,6 @@ extern void __dt__12clTitleDisp2Fv();
 extern char data_804EF1F0_data_806D0A20[];
 extern char __RTTI__12clTitleDisp2[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 GlyphInfo TitleNameHud_nm1_data_804EF1F0[739] = {

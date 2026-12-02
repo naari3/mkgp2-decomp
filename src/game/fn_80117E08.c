@@ -153,4 +153,3 @@ extern "C" void fn_80117E08(ItemObject *self, BobItemWork *w)
     }
 }
 
-#pragma use_lmw_stmw reset

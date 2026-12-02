@@ -385,7 +385,6 @@ extern char lbl_806D5850[];
 extern char lbl_806D5858[];
 extern char lbl_806D5860[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 SpriteAnimEntry g_itemDescriptorTable_data_8041A4F8[11] = {

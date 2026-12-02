@@ -10,7 +10,6 @@ void SoundMgr_Play(int); void SpriteHandle_ResetAll(); void clCSPartsPlatform_Sp
 void GXDrawDone();
 void Sprite_CreateWithParams(void *,int,int,float,float,float,float,float,float);
 }
-#pragma exceptions on
 inline ResultParamsSprite::ResultParamsSprite() {
     float size = lbl_806D8674;
     float alpha = lbl_806D8678;
@@ -62,4 +61,3 @@ extern "C" void Update__15clCSSceneEndingFv(ResultSequence *self) {
         } else self->part->v0C();
     }
 }
-#pragma exceptions reset

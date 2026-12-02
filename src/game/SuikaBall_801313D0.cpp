@@ -5,7 +5,6 @@ extern unsigned char lbl_806D7288[5];
 /*
  * 0x801313D0..0x801341E4: Suika ball minigame.
  */
-#pragma cplusplus on
 
 #include "game/types/Vec3.h"
 #include "game/types/LNode.h"

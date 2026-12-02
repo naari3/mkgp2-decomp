@@ -9,4 +9,3 @@ void CourseBgm_Free(void) {
     g_courseBgm = 0;
     g_courseBgmSize = 0;
 }
-#pragma exceptions reset

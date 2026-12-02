@@ -314,7 +314,6 @@ extern "C" void fn_80243464(clMrrDisp2 *self) {
         }
     }
 }
-#pragma pop
 
 static inline float Root(float x) {
     if (x > 0.0f) {
@@ -355,7 +354,6 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
 }
 static inline RivalPath *PathOf(clMrrDisp2 *self) { return self->path; }
 #pragma push
-#pragma use_lmw_stmw off
 extern "C" float fn_80243074(clMrrDisp2 *self, int index, const RivalPosition *position) {
     RivalPath *path = PathOf(self);
     int total = Path_GetTotalCount(path);
@@ -460,4 +458,3 @@ void clMrrDisp2::Draw() {
 void clMrrDisp2::Start(int) {
     if (state < 2) state = 2;
 }
-#pragma pop

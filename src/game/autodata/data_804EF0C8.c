@@ -52,7 +52,6 @@ extern char lbl_806DC0C8[];
 extern char lbl_806DC0D0[];
 extern char lbl_806DC0D8[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 char *KartAlertPanel_data_804EF0C8[13] = {

@@ -18,7 +18,6 @@ DisplayBufferState lbl_80679608[4];
 }
 extern "C" const float lbl_806DA6A8;
 extern "C" void *GetDisplayContext(int);
-#pragma exceptions on
 extern "C" void fn_801F6494(void) {
     DisplayBufferState *state;
     BufferLink *link;
@@ -49,4 +48,3 @@ extern "C" void fn_801F6494(void) {
         state++; entry++; link++;
     }
 }
-#pragma exceptions reset

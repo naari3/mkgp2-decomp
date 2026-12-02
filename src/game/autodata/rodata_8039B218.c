@@ -5,7 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const short clFlowFigure_Unlocks_rodata_8039B218[8] = {

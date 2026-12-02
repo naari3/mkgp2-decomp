@@ -21,7 +21,6 @@ extern char lbl_8032A9B0[];
 extern char lbl_8032A9C8[];
 extern char lbl_8032A9E0[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *Effect_DriftExplosion_Res7A_JointChain_Update_data_8041A494[15] = {

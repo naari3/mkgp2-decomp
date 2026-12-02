@@ -23,4 +23,3 @@ extern int Asset_LoadAndDecompressByType(
 int NamCam_LoadImage(void *imageData, int imageId, void *pParams) {
     return Asset_LoadAndDecompressByType(imageData, pParams, (void *)imageId, 0, 0, 3, 0, 0, 0xFF);
 }
-#pragma exceptions reset

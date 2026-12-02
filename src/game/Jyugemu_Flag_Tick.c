@@ -18,6 +18,4 @@ inline int Flag::Tick() {
     return 1;
 }
 extern "C" int Jyugemu_Flag_Tick(Flag *self) { return self->Tick(); }
-#pragma exceptions reset
 
-#pragma cplusplus reset

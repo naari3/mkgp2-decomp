@@ -10,7 +10,6 @@ extern const float lbl_806D4FCC;
 
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 void* operator new(size_t);
 void operator delete(void*) throw();
 
@@ -78,7 +77,6 @@ extern "C" void AnimStatePool_FreeAll(void) {
 }
 #pragma cplusplus off
 C_REGION_BEGIN
-#pragma exceptions off
 
 void AnimStatePool_ZeroInit(void) {
     AnimStatePool_bss_805DF350[0] = 0;

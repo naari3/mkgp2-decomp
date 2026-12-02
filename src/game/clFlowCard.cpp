@@ -98,9 +98,7 @@ template <class T> struct Own {
 };
 
 #pragma push
-#pragma auto_inline on
 template <class T> Own<T>::~Own() throw() { delete p; }
-#pragma pop
 
 /* Same as Own, but its destructor is never inlined. */
 template <class T> struct OwnX {
@@ -2910,7 +2908,6 @@ void NameEntry::Update() {
         (*it)->Tick();
     }
 }
-#pragma pop
 
 void NameEntry::DrawKeys() {
     NameKey *k;

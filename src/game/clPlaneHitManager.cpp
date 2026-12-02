@@ -383,4 +383,3 @@ clPlaneHitManager::~clPlaneHitManager() {
         delete faces.data[i];
     }
 }
-#pragma opt_strength_reduction reset

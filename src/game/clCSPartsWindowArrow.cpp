@@ -2,7 +2,6 @@
  * Canonical clCSParts base, compiler-emitted __vt__9clCGameKP and RTTI, with the
  * model descriptor pool preserved. Deferred definitions are in reverse
  * address order. Weak base destructors are discarded by the linker. */
-#pragma cplusplus on
 
 #include "game/types/InputPlayer.h"
 #include "game/types/VObjC.h"

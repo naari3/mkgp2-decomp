@@ -10,7 +10,6 @@
 /* layout as declared in src/game/SuikaBallObj_UpdatePhysics.c */
 #include "game/types/BallProbes.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const Vec3 SuikaBallObj_Init_rodata_80355900[1] = {

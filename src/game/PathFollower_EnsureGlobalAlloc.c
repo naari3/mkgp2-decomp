@@ -12,11 +12,9 @@
 extern void *Alloc(int size);
 extern void *lbl_806D18A0;
 
-#pragma exceptions on
 void *PathFollower_EnsureGlobalAlloc(void) {
     if (lbl_806D18A0 == 0) {
         lbl_806D18A0 = Alloc(1);
     }
     return lbl_806D18A0;
 }
-#pragma exceptions reset

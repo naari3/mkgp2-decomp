@@ -63,7 +63,6 @@ static inline unsigned char NokoNoko_TryHit(NokoNoko *n, Vec *pos, float r, Vec 
     return 0;
 }
 
-#pragma exceptions on
 int NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
     int hit;
     NokoNoko *n;
@@ -85,4 +84,3 @@ int NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
     }
     return hit;
 }
-#pragma exceptions reset

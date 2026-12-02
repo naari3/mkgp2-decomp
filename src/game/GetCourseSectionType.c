@@ -13,11 +13,9 @@
 
 extern signed char ItemClass_GetFlagByte1(int idx);
 
-#pragma exceptions on
 int GetCourseSectionType(int idx) {
     if (idx < 0 || 0x115 < idx) {
         return 0;
     }
     return ItemClass_GetFlagByte1(idx);
 }
-#pragma exceptions reset

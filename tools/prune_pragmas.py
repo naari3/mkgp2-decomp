@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Find `#pragma` lines in a unit's source that do not change its object.
+
+Unit merges wrapped every fragment in its own `#pragma exceptions on` /
+`use_lmw_stmw on` / `cplusplus on` ... `reset` pairs.  Most of them repeat
+what the unit's compiler flags already say.  This tool removes pragma lines
+of the chosen kinds, compiles the unit with its real command line to a
+scratch object, and keeps a removal only when the object is byte-identical
+(all sections, relocations and symbols, as printed by objdump).
+
+    python3 -I tools/prune_pragmas.py [--write] [--jobs N] [--kinds a,b] SRC...
+
+Removal is greedy per kind: all lines at once, then halves, down to single
+lines (at most --budget compiles per file).  Without --write it only
+reports.  `force_active` is never touched (it acts at link time), and
+headers are not handled (a pragma there reaches every includer).
+
+Always finish with the full build: main.dol OK.
+"""
+import argparse
+import hashlib
+import os
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OBJDUMP = os.path.join(ROOT, 'build/binutils/powerpc-eabi-objdump')
+DEFAULT_KINDS = ('exceptions,use_lmw_stmw,cplusplus,explicit_zero_data,auto_inline,'
+                 'dont_inline,readonly_strings,opt_propagation,opt_common_subs,'
+                 'opt_strength_reduction,opt_lifetimes,opt_dead_assignments,'
+                 'opt_loop_invariants,scheduling,fp_contract,peephole,push,pop')
+
+
+def compile_cmd(src):
+    obj = 'build/GNLJ82/' + re.sub(r'\.(c|cpp)$', '.o', src)
+    out = subprocess.run(['ninja', '-t', 'commands', obj], capture_output=True, text=True, cwd=ROOT).stdout
+    for line in out.split('\n'):
+        if 'mwcceppc.exe' in line and ('-c ' + src) in line:
+            return line.split(' && ')[0]
+    return None
+
+
+def build(cmd, src, text, tmpdir):
+    """Compile `text` as a sibling of src; return a hash of the object or None."""
+    d, base = os.path.split(src)
+    tmpsrc = os.path.join(d, '__prune_' + base)
+    with open(os.path.join(ROOT, tmpsrc), 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
+        f.write(text)
+    try:
+        c = cmd.replace('-c ' + src, '-c ' + tmpsrc)
+        c = re.sub(r' -o \S+', ' -o ' + shlex.quote(tmpdir), c).replace(' -MMD', '')
+        try:
+            r = subprocess.run('exec timeout 120 ' + c, shell=True, capture_output=True, text=True, cwd=ROOT)
+        except Exception:
+            return None
+        obj = os.path.join(tmpdir, '__prune_' + re.sub(r'\.(c|cpp)$', '.o', base))
+        if r.returncode != 0 or not os.path.exists(obj):
+            return None
+        dump = subprocess.run([OBJDUMP, '-s', '-r', '-t', '-h', obj], capture_output=True).stdout
+        os.remove(obj)
+        dump = b'\n'.join(l for l in dump.split(b'\n') if b'file format' not in l)
+        return hashlib.md5(dump).hexdigest()
+    finally:
+        os.remove(os.path.join(ROOT, tmpsrc))
+
+
+def prune(src, kinds, budget):
+    cmd = compile_cmd(src)
+    if cmd is None:
+        return src, None, 'no compile command'
+    with open(os.path.join(ROOT, src), encoding='utf-8', errors='surrogateescape', newline='') as f:
+        lines = f.read().split('\n')
+    with tempfile.TemporaryDirectory() as tmpdir:
+        base = build(cmd, src, '\n'.join(lines), tmpdir)
+        if base is None:
+            return src, None, 'does not compile'
+        removed = set()
+        used = [0]
+
+        def ok(candidate):
+            if used[0] >= budget:
+                return False
+            used[0] += 1
+            gone = removed | set(candidate)
+            return build(cmd, src, '\n'.join(l for i, l in enumerate(lines) if i not in gone), tmpdir) == base
+
+        def attempt(idx):
+            if not idx:
+                return
+            if ok(idx):
+                removed.update(idx)
+            elif len(idx) > 1:
+                half = len(idx) // 2
+                attempt(idx[:half])
+                attempt(idx[half:])
+
+        for kind in kinds:
+            pat = re.compile(r'^\s*#\s*pragma\s+%s\b' % re.escape(kind))
+            attempt([i for i, l in enumerate(lines) if pat.match(l) and i not in removed])
+        new = '\n'.join(l for i, l in enumerate(lines) if i not in removed)
+        if removed and build(cmd, src, new, tmpdir) != base:
+            return src, None, 'final check failed'
+    return src, (new if removed else None), '%d removed, %d compiles' % (len(removed), used[0])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--write', action='store_true')
+    ap.add_argument('--jobs', type=int, default=4)
+    ap.add_argument('--budget', type=int, default=40)
+    ap.add_argument('--kinds', default=DEFAULT_KINDS)
+    ap.add_argument('src', nargs='+')
+    a = ap.parse_args()
+    kinds = a.kinds.split(',')
+    with ThreadPoolExecutor(a.jobs) as ex:
+        for src, new, msg in ex.map(lambda s: prune(s, kinds, a.budget), a.src):
+            print(src, msg, flush=True)
+            if new is not None and a.write:
+                with open(os.path.join(ROOT, src), 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
+                    f.write(new)
+
+
+if __name__ == '__main__':
+    main()

@@ -11,7 +11,6 @@
 /* layout as declared in src/game/KartFxDispatchE.cpp */
 #include "game/types/StatePair.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const TwinYaws lbl_806D5018[1] = {

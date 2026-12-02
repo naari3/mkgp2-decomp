@@ -22,7 +22,6 @@ extern unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, 
                                                 float cz, float dx, float dz, float *out);
 extern unsigned char Terrain_WallSegmentTest(TerrainStepper *stepper, void *walls, TerrainSegment *seg);
 
-#pragma exceptions on
 unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
 {
     int other;
@@ -101,4 +100,3 @@ tested:
     }
     return 0;
 }
-#pragma exceptions reset

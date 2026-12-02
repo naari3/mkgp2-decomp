@@ -9,10 +9,8 @@ struct clCSSceneCardBrowse {
     clCSSceneCardBrowse();
 };
 
-#pragma exceptions on
 
 extern "C" clCSSceneCardBrowse *clCSSceneCardBrowse_Create(void) {
     return new clCSSceneCardBrowse;
 }
 
-#pragma exceptions reset

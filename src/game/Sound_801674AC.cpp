@@ -98,5 +98,4 @@ void fn_80167730(AmbPair *self, int id) {
     self->b = 0;
 }
 
-#pragma exceptions reset
 }

@@ -7,7 +7,6 @@
 
 /* The ring/flash updaters save registers one by one; the item-hit spawners
  * below use stmw (TU built with -use_lmw_stmw on). */
-#pragma use_lmw_stmw off
 
 /* DrawEffect_KartDustRing_Update (0x800CAE78): coloured dust puff
  * (resource 0x6D) trailing a tracked item at a random offset. The colour
@@ -305,7 +304,6 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
 }
 
 
-#pragma use_lmw_stmw reset
 extern const float lbl_806D56F8; /* 1.0 */
 extern const float lbl_806D5708; /* 1.5 */
 extern const float lbl_806D5740; /* 500.0 */

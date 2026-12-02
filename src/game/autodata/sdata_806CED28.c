@@ -26,7 +26,6 @@ extern char lbl_806D22C0[];
 /* layout as declared in src/game/BootDispatcher.cpp */
 #include "game/types/BootColor.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 BootHooks lbl_806CED28[1] = {

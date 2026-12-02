@@ -77,7 +77,6 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     Object_RenderJObjTree(mgr->shadowObj, 7);
 }
 
-#pragma exceptions on
 void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
 {
     ItemObject *slot = mgr->slots;
@@ -124,4 +123,3 @@ void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
         }
     }
 }
-#pragma exceptions reset

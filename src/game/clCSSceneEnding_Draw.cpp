@@ -23,5 +23,4 @@ void Draw__15clCSSceneEndingFv(Owner *self) {
     }
 }
 
-#pragma exceptions reset
 }

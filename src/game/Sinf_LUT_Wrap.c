@@ -20,4 +20,3 @@ float Sinf_LUT_Wrap(float angle) {
     }
     return LUT_Sine_rodata_802EE580[(unsigned short)idx];
 }
-#pragma exceptions reset

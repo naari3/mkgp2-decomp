@@ -32,7 +32,6 @@ extern void SoundMgr_SetVolume(u32 se, int volume);
 extern void SoundMgr_SetPan(u32 se, int pan);
 extern void SoundMgr_SetSurround(u32 se, int pan);
 
-#pragma exceptions on
 void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
 {
     Vec local;
@@ -82,7 +81,6 @@ void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
     SoundMgr_SetPan(se, (int)pan_x);
     SoundMgr_SetSurround(se, (int)pan_z);
 }
-#pragma exceptions reset
 
 #ifndef __MWERKS__
 /* MWCC passes a struct argument as the address of a copy the caller makes.

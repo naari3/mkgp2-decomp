@@ -81,5 +81,4 @@ void fn_80167440(SndSlot4 *self) {
     SndVoice_SetFade(self->voice, 315.0f, 457.0f);
 }
 
-#pragma exceptions reset
 }

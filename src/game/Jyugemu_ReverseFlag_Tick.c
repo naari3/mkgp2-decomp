@@ -42,5 +42,3 @@ extern "C" int Jyugemu_ReverseFlag_Tick(ReverseFlag *self) {
     Object_DriveAnimMatrix(self->object);
     return 1;
 }
-#pragma exceptions reset
-#pragma cplusplus reset

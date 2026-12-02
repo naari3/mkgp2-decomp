@@ -42,7 +42,6 @@ extern char lbl_806D4F2C[];
 /* layout as declared in src/game/ReverseChallenge.c */
 #include "game/types/RCQuadPtsC.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const char lbl_80328DB8[] = "SeqStageSelect";

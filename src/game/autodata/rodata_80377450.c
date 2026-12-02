@@ -40,7 +40,6 @@ typedef struct lbl_803775C4_Row {
     float f_10;
 } lbl_803775C4_Row;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const Vec NokoNoko_InitEntity_rodata_80377450[21] = {

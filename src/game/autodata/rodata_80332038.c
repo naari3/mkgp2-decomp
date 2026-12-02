@@ -15,7 +15,6 @@ typedef struct lbl_80332038_Pool {
     char s_424[20];
 } lbl_80332038_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const lbl_80332038_Pool lbl_80332038 = {

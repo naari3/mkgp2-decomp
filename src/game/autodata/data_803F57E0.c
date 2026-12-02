@@ -120,7 +120,6 @@ extern char data_803F57E0_data_806CEDA0[];
 extern char data_803F57E0_data_806CEDA8[];
 extern char __RTTI__8clShadow[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: HSD_ClassInfo / char / unsigned int */

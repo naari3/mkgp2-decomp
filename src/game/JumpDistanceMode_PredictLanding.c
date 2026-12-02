@@ -21,7 +21,6 @@ extern void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 extern void Vec3_Normalize(Vec *src, Vec *dst);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 
-#pragma exceptions on
 void JumpDistanceMode_PredictLanding(JumpDistanceMode *self) {
     Vec land;
     Vec root;
@@ -89,4 +88,3 @@ void JumpDistanceMode_PredictLanding(JumpDistanceMode *self) {
     m[6] = camY;
     m[7] = camZ;
 }
-#pragma exceptions reset

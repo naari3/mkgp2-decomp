@@ -105,4 +105,3 @@ void TaruItem_OnGroundDriftTick_25(TaruItem *self, TaruTimers *timers)
         }
     }
 }
-#pragma exceptions reset

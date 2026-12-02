@@ -62,5 +62,4 @@ void SpriteSlot_InitLoop(LoopSpriteSlot* self, unsigned char modelIndex)
     }
 }
 }
-#pragma cplusplus off
 

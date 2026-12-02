@@ -57,4 +57,3 @@ int PcbIdToIpAndModify(int id)
     return 1;
 }
 
-#pragma exceptions reset

@@ -69,4 +69,3 @@ int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsig
     }
     return TaRecord_bss_806D112C;
 }
-#pragma exceptions reset

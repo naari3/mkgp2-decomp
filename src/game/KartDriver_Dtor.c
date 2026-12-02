@@ -79,4 +79,3 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
     return self;
 }
 
-#pragma exceptions reset

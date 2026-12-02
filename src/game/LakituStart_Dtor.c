@@ -42,4 +42,3 @@ void *LakituStart_Dtor(LakituStartView *this, short flag) {
     }
     return this;
 }
-#pragma exceptions reset

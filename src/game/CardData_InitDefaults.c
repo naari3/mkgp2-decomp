@@ -11,7 +11,6 @@ extern void *memset(void *dst, int c, unsigned long n);
 int isJapanese(void);
 void SetCardVolumeFlagByte(unsigned char v);
 
-#pragma exceptions on
 
 void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
 {
@@ -76,4 +75,3 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     }
 }
 
-#pragma exceptions reset

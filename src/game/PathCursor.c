@@ -7,7 +7,6 @@
 
 #include "game/PathCursor.h"
 
-#pragma exceptions on
 int Path_CountWaypointsAndSnapGround(Waypoint *list)
 {
     Waypoint *points = list;
@@ -32,7 +31,6 @@ int Path_CountWaypointsAndSnapGround(Waypoint *list)
     }
     return count;
 }
-#pragma exceptions reset
 
 int PathManager_HasPathLoaded(PathCursor *path)
 {
@@ -119,7 +117,6 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
     return dist * dot;
 }
 
-#pragma exceptions on
 int Waypoint_FindBestAhead(PathCursor *path, int start, int from, int to, float x, float y, float z, float *outDist)
 {
     int best;
@@ -159,4 +156,3 @@ int Waypoint_FindBestAhead(PathCursor *path, int start, int from, int to, float 
     }
     return best;
 }
-#pragma exceptions reset

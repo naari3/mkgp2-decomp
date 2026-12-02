@@ -61,7 +61,6 @@ extern int lbl_806D16E4;            /* .sbss live-sprite counter */
 extern void SpriteAnimData_Free(void *);    /* sprite resource release / detach, takes handle */
 extern void MemoryManager_TimedFree(void *);  /* MemoryManager_TimedFree */
 
-#pragma exceptions on
 void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
     void *handle;
     if (self != 0) {
@@ -78,4 +77,3 @@ void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
     }
     return self;
 }
-#pragma exceptions reset

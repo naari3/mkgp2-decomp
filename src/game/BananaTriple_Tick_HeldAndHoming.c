@@ -422,7 +422,5 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         break;
     }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 }

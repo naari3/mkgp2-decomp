@@ -29,7 +29,6 @@ extern unsigned char *RoundResult_GetInstance(void);
 const int NokoNokoChallenge_SaveResult_rodata_80355840[13][2] = { 234, 219, 255, 249, 268, 270, 297, 293, 318, 303, 340, 338, 361, 345, 382, 367, 403, 397, 424, 420, 445, 441, 467, 452, 488, 473 };
 #pragma force_active reset
 
-#pragma exceptions on
 void NokoNokoChallenge_SaveResult(void *param_1, int param_2, unsigned int param_3) {
     int characterId = g_characterId;
     if (IsCardValid() == 1) {
@@ -102,4 +101,3 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
     RoundResult_GetInstance()[0x20] = goal;
     return result;
 }
-#pragma exceptions reset

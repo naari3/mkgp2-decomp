@@ -16,7 +16,6 @@ extern unsigned char lbl_806D7E8C[7];
  * 0x80147470..0x8014CE74: race HUD controllers (lap/record panels,
  * countdowns and their text holders).
  */
-#pragma cplusplus on
 
 #include "game/types/VObj.h"
 
@@ -754,10 +753,8 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CC8[3] = {
 extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
     TEXT_WORD(0x82, 0xC9, 0x82, 0xCD), TEXT_WORD(0x8F, 0xDC, 0x95, 'i'), TEXT_WORD(0x82, 0xAA, 0x91, 0xA1), TEXT_WORD(0x82, 0xE7, 0x82, 0xEA), TEXT_WORD(0x82, 0xDC, 0x82, 0xB5), TEXT_WORD(0x82, 0xBD, 0x81, 'I'), 0x00000000,
 };
-#pragma use_lmw_stmw on
 #define SPR(obj, id, flag, x, y, sx, sy, a) Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, a, id, flag)
 
-#pragma use_lmw_stmw reset
 
 #define FK(x) (*(const float *)&(x))
 
@@ -773,13 +770,9 @@ struct TextManager {
     float scale;            /* 0x22C */
 };
 
-#pragma use_lmw_stmw on
 
-#pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw on
 
-#pragma use_lmw_stmw reset
 
 struct GtRankList {
     char data[0x48];
@@ -893,14 +886,11 @@ inline ObjPair::ObjPair() {
     }
 }
 
-#pragma use_lmw_stmw on
 
-#pragma use_lmw_stmw reset
 
 /* ---- 0x8014CE74..0x8014D540: result-screen 3D part holders (was
  * game/CSPartsHolders.c, merged so PumpPair_Init reaches sPumpPair* /
  * "it_w_09_pump.dat" through the section anchor, docs/regalloc_patterns.md §13). */
-#pragma use_lmw_stmw on
 
 void *operator new(size_t);
 void operator delete(void *);
@@ -964,7 +954,6 @@ struct PartVec { float x, y, z; };
  * time so that the parts pointer gets the target's register; the natural code
  * is `h->parts[i]` with i as the loop index. */
 
-#pragma use_lmw_stmw reset
 
 class clCSSceneAccolade : public clSceneInterface {
 public:
@@ -1014,18 +1003,14 @@ public:
     /* 0x071 */ unsigned char pad_071[0x3];
 };
 
-#pragma use_lmw_stmw on
 extern "C" unsigned char ModelView_UpdateDone(RunnerOwner *o) {
     o->runner->m10();
     return o->runner->m18();
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 extern "C" void ModelView_Draw(RunnerOwner *o) {
     o->runner->m14();
     HSD_StateInvalidate(-1);
 }
-#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s) {
     float *scale = (float *)((char *)clCSSceneAccolade_rodata_80362D90 + 0xEB8);
@@ -1052,8 +1037,6 @@ extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float 
     }
     return h;
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 TripleHolder::~TripleHolder() {
     int i;
 
@@ -1061,12 +1044,8 @@ TripleHolder::~TripleHolder() {
         delete (CSPVObj *)parts[i];
     }
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 extern "C" void ItemTrio_Update(void) {
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 extern "C" void ItemTrio_Queue(TripleHolder *h) {
     int i;
 
@@ -1074,8 +1053,6 @@ extern "C" void ItemTrio_Queue(TripleHolder *h) {
         PreviewModel_Queue(h->parts[i], h->arg);
     }
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 extern "C" void ItemTrio_SetAlpha(TripleHolder *h, float a) {
     int i;
 
@@ -1083,8 +1060,6 @@ extern "C" void ItemTrio_SetAlpha(TripleHolder *h, float a) {
         clCSModel_SetColor(h->parts[i], 2.0f, 2.0f, 2.0f, a);
     }
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 extern "C" ObjPair *PumpPair_Init(ObjPair *h, int arg, float x, float y, float s) {
     int i;
     h->f0 = arg;
@@ -1100,8 +1075,6 @@ extern "C" ObjPair *PumpPair_Init(ObjPair *h, int arg, float x, float y, float s
     }
     return h;
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 PairHolder::~PairHolder() {
     int i;
 
@@ -1109,12 +1082,8 @@ PairHolder::~PairHolder() {
         delete (CSPVObj *)parts[i];
     }
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 extern "C" void PumpPair_Update(void) {
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 extern "C" void PumpPair_Queue(PairHolder *h) {
     int i;
 
@@ -1122,8 +1091,6 @@ extern "C" void PumpPair_Queue(PairHolder *h) {
         PreviewModel_Queue(h->parts[i], h->arg);
     }
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 extern "C" void PumpPair_SetAlpha(PairHolder *h, float t) {
     int i;
 
@@ -1131,18 +1098,12 @@ extern "C" void PumpPair_SetAlpha(PairHolder *h, float t) {
         clCSModel_SetAlpha(h->parts[i], t);
     }
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 extern "C" clCSSceneAccolade *clCSSceneAccolade_Create(void) {
     return new clCSSceneAccolade();
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 void clCSSceneAccolade::Destroy() {
     delete this;
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     /* local declaration order is load-bearing (register coloring) */
     int cup;
@@ -1320,8 +1281,6 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         }
     }
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 clCSSceneAccolade::~clCSSceneAccolade() {
     clCSSceneAccolade *self = this;
         PreviewModel_FreeLists();
@@ -1358,8 +1317,6 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         clRom_PurgeAll();
 
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
 void clCSSceneAccolade::DrawItem(float alpha) {
     clCSSceneAccolade *self = this;
     int item = self->item;
@@ -1404,7 +1361,6 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     }
     self->itemFader->alpha = alpha;
 }
-#pragma use_lmw_stmw reset
 void clCSSceneAccolade::DrawPrize(float alpha) {
     clCSSceneAccolade *self = this;
     int item = self->item;
@@ -1712,7 +1668,6 @@ void clCSSceneAccolade::Update() {
         self->updated = 1;
     }
 }
-#pragma use_lmw_stmw on
 void clCSSceneAccolade::Draw()
 {
     clCSSceneAccolade *self = this;
@@ -1802,4 +1757,3 @@ void clCSSceneAccolade::Draw()
         HSD_StateInvalidate(-1);
     }
 }
-#pragma use_lmw_stmw reset

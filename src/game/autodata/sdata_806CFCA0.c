@@ -54,7 +54,6 @@ extern char data_80491988_data_80495ED0[];
 extern char data_80491988_data_80495EF8[];
 extern char lbl_806D94C0[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 unsigned char lbl_806CFCA0 = 0x80;

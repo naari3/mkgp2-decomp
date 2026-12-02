@@ -141,4 +141,3 @@ void CardPrinterChecker_DrawErrorOverlay(CardPrinterChecker *self)
     }
 }
 
-#pragma exceptions reset

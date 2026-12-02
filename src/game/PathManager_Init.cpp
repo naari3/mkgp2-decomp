@@ -34,7 +34,6 @@ public:
     unsigned char active[8];
 };
 
-#pragma exceptions on
 
 PathManager::PathManager(void *path, int c, int d, void *car, int a, int b) : cursor(0)
 {
@@ -46,4 +45,3 @@ PathManager::PathManager(void *path, int c, int d, void *car, int a, int b) : cu
     }
 }
 
-#pragma exceptions reset

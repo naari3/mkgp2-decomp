@@ -2,7 +2,6 @@
  * 0x80127ECC..0x801287F8: challenge demo on the normal or ura course
  * object model; the kart keeps its tornado cooldown ticking.
  */
-#pragma cplusplus on
 #include "game/DemoKartScene.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"

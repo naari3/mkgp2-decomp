@@ -140,8 +140,6 @@ void ParticleBurst_Draw(DrawEffect *self) {
     }
 }
 
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 typedef struct PBVec3 {
     float x, y, z;
@@ -161,7 +159,6 @@ extern void *g_drawManager;
 extern PBVec3 ParticleBurst_DrawCb_rodata_803292C8;
 extern float lbl_805DF3D0[];
 
-#pragma exceptions on
 
 void ParticleBurst_DrawCb(DrawEffect *self) {
     PBVec3 p = ParticleBurst_DrawCb_rodata_803292C8;
@@ -171,7 +168,6 @@ void ParticleBurst_DrawCb(DrawEffect *self) {
                                     lbl_806D5034);
 }
 
-#pragma exceptions reset
 
 static inline float sinf(float x)
 {
@@ -183,8 +179,6 @@ static inline float cosf(float x)
     return (float)cos(x);
 }
 
-#pragma exceptions on
-#pragma use_lmw_stmw on
 
 void ParticleBurst_Update(DrawEffect *self)
 {
@@ -269,5 +263,3 @@ void ParticleBurst_Update(DrawEffect *self)
     }
 }
 
-#pragma use_lmw_stmw reset
-#pragma exceptions reset

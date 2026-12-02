@@ -7,7 +7,6 @@ extern unsigned char lbl_806D708C[5];
 /*
  * 0x801287F8..0x8012A5AC: Noko Noko challenge and time trial scene.
  */
-#pragma cplusplus on
 
 typedef struct { float x, y, z; } Vec;
 void *operator new(size_t size);
@@ -333,8 +332,6 @@ static const char NkCourseHeaderName[] = "item_center_joint";
 
 
 
-#pragma exceptions on
-#pragma readonly_strings on
 /* NokoNokoChallenge_Update (0x801289B8): per-frame update of the Noko Noko
  * challenge. Same frame shape as MiniGame_CoinChallenge_Update; adds the
  * DK-coin shots fired at hit shells (CGameCoin.hpp inline), the defeated
@@ -591,7 +588,6 @@ static inline int NkShouldHoldBrake(float accel, float brake) {
 static const char s_lakituFile[20] = "jyugemu_start.dat";
 static const char s_coinFile[16] = "mario_coin.dat";
 static const char s_kiraFile[16] = "k_kira13.dat";
-#pragma exceptions reset
 
 static inline int RefDec(HsdObj *o)
 {
@@ -622,7 +618,6 @@ static inline void ObjUnref(HsdObj *o)
  * The TU owns .rodata 0x803561E8..0x80356708, so the icon table and the
  * model file names are addressed off one pool base (r30). Mangled names
  * are mapped in tools/extab_user_renames.json. */
-#pragma exceptions on
 
 #include "game/types/KartDriver.h"
 

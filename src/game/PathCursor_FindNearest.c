@@ -41,7 +41,6 @@ static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, 
     return PathCursor_sqrtf(dx);
 }
 
-#pragma exceptions on
 int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, float z,
                          float maxDist)
 {
@@ -72,4 +71,3 @@ int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, flo
     }
     return best;
 }
-#pragma exceptions reset

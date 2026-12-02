@@ -21,7 +21,6 @@ static inline FigureLabelId FigureLabel(FigureUnlocks* self) {
     int page = self->second == 1 ? 8 : 0;
     return (FigureLabelId)(label + page);
 }
-#pragma exceptions on
 void FigureUnlocks_Refresh(FigureUnlocks* self) {
     unsigned char first;
     int i;
@@ -53,4 +52,3 @@ void FigureUnlocks_Refresh(FigureUnlocks* self) {
         }
     }
 }
-#pragma exceptions reset

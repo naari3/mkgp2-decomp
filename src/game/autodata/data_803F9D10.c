@@ -12,7 +12,6 @@ extern char lbl_806CEEA8[];
 extern char __RTTI__16clItemBoxManager[];
 extern char clItemBoxResponder_data_806CEEB8[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 int ItemBox_ProcessPickup_data_803F9D10[39] = {

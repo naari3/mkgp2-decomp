@@ -113,4 +113,3 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(Item *item)
     if (state->timerc) state->timerc--;
     if (state->timer10) state->timer10--;
 }
-#pragma exceptions reset

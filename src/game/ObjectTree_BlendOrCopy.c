@@ -68,5 +68,3 @@ void ObjectTree_BlendOrCopy(void *object, HSD_JObj *src, HSD_JObj *dst,
         }
     }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset

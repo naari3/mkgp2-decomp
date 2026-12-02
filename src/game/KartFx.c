@@ -111,5 +111,3 @@ void KartFx_MasterTick(DrawEffect *self)
     }
 }
 
-#pragma use_lmw_stmw reset
-#pragma exceptions reset

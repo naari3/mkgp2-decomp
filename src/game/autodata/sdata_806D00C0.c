@@ -239,7 +239,6 @@ extern char lbl_806DA6A0[];
 /* layout as declared in src/game/anon_8020314C_nm2.cpp */
 #include "game/types/MsgPopupState.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 const char *lbl_806D00C0[2] = {
     (const char *)&lbl_803BFBA0, 0

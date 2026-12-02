@@ -82,4 +82,3 @@ extern "C" void KartItem_ApplyEffectToTarget(unsigned char *item, unsigned char 
     }
     }
 }
-#pragma cplusplus off

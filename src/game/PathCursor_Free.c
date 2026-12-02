@@ -7,4 +7,3 @@ void *PathCursor_Free(void *p, short should_delete) {
     }
     return p;
 }
-#pragma exceptions reset

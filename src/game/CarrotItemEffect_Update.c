@@ -118,4 +118,3 @@ void CarrotItemEffect_Update(CarrotItemEffect *self)
         self->timers[3]--;
     }
 }
-#pragma exceptions reset

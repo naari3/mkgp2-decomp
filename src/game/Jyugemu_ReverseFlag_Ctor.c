@@ -81,5 +81,4 @@ JyugemuReverseFlagCtor::JyugemuReverseFlagCtor(void* owner_)
     set_scale(Archive_GetRootJObj(normal), &scale);
     owner = owner_;
 }
-#pragma cplusplus off
 

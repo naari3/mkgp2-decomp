@@ -35,7 +35,6 @@ extern BackupData g_backupData;
 extern unsigned int PcbSlot_GetCharIdByte(int pcbIdx);
 extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
 
-#pragma exceptions on
 unsigned int IsCardValid(void) {
     BackupData *p = &g_backupData;
     int state = p->region;
@@ -59,4 +58,3 @@ unsigned int IsCardValid(void) {
     }
     return 1;
 }
-#pragma exceptions reset

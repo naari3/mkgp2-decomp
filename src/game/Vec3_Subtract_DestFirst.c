@@ -9,7 +9,6 @@ void Vec3_Subtract_DestFirst(float *dst, float *a, float *b) {
 void Vec3_Add_DestFirst(float *dst, float *a, float *b) {
     PSVECAdd(a, b, dst);
 }
-#pragma exceptions reset
 
 void GetSpawnPosition(float *dst, float x, float y, float z) {
     dst[0] = x;

@@ -132,4 +132,3 @@ extern "C" unsigned char Terrain_RaycastWall(const Vec3 *from, const Vec3 *to, V
     }
 }
 
-#pragma cplusplus off

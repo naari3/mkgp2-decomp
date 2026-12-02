@@ -56,4 +56,3 @@ void BananaTriple_OnImpactTick_32to36(Item *item, State *state)
             item->rotation.x = BuildOrientationFromYaw(lbl_806D5DA0 + item->rotation.x);
     }
 }
-#pragma exceptions reset

@@ -82,7 +82,6 @@ void clLavaSplash::UnusedResources() {
     DebugPrintf("clLavaFalls");
 }
 
-#pragma exceptions on
 
 clLavaSplash::clLavaSplash() {
     int i;
@@ -107,7 +106,6 @@ clLavaSplash::clLavaSplash() {
     randIdx = 0;
 }
 
-#pragma exceptions reset
 clLavaSplash::~clLavaSplash() {
     if (modelA) Object_DtorWithGXSync(modelA, 1);
     if (modelB) Object_DtorWithGXSync(modelB, 1);

@@ -3,7 +3,6 @@
  * gets a shell item, fires it at frame 100 and hit effects spawn on the
  * frames listed in ChallengeDemoShell_rodata_803559CC.
  */
-#pragma cplusplus on
 #include "game/DemoKartScene.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"

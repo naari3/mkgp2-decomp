@@ -9,7 +9,6 @@ extern char lbl_803C3508[];
 extern char lbl_803C351C[];
 extern char CardMenuRoot_data_804EC828[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: unsigned int */

@@ -25,7 +25,6 @@ extern char data_804911C4_data_806CFAB0[];
 extern char data_804911C4_data_806CFAB8[];
 extern char __RTTI__11clLensFlare[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* 0x18 zero bytes after the clKPCharaData __vt__9clCGameKP; no user known. */

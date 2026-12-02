@@ -7,7 +7,6 @@
 
 extern char lbl_802E8D9C[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const char lbl_806D22C8[] = "SeqMenu";

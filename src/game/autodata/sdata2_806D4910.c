@@ -185,7 +185,6 @@ typedef struct lbl_806D4DB0_Pool {
     char s_000[8];
 } lbl_806D4DB0_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const char lbl_806D4910[] = "Rookie";

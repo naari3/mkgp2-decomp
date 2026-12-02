@@ -34,4 +34,3 @@ int PcbConn_TryReceiveAck(PcbConnAckView *conn)
     conn->ackPending = 0;
     return 1;
 }
-#pragma exceptions reset

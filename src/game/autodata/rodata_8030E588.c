@@ -191,7 +191,6 @@ typedef struct data_803FDF28_rodata_80311280_Pool {
     char s_000[12];
 } data_803FDF28_rodata_80311280_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const char lbl_8030E588[] = "scene_data";

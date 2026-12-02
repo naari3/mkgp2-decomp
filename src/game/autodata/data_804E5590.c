@@ -34,7 +34,6 @@ extern char lbl_806D00B8[];
 /* layout as declared in src/game/CardCharLookup.c */
 #include "game/types/CardCharEntry.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 CardCharEntry g_glyphTable[739] = {
     { 0, 0x20, 7885, 9189, 10497 },

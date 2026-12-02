@@ -174,7 +174,6 @@ int clInputJAMMA::Poll()
     fn_80293580();
     return 1;
 }
-#pragma pop
 
 /* Default analog calibration values. */
 void clInputJAMMA::Initialize()

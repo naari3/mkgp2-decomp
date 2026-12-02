@@ -182,7 +182,6 @@ extern char sdata_806CF750_data_80491280[];
 extern char sdata_806CF750_data_804912A8[];
 extern char sdata_806CF750_data_804912D0[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: unsigned char */

@@ -319,7 +319,6 @@ void fn_80119AB4(ItemObject *self, GabyouTripleWork *sub)
     }
 }
 
-#pragma use_lmw_stmw reset
 
 void fn_80119D44(ItemObject *self)
 {

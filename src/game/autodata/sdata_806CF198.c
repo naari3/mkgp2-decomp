@@ -32,7 +32,6 @@ extern char lbl_806D46BC[];
 extern char lbl_806D46C4[];
 extern char lbl_806D4748[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 int TaMode_FrameUpdate_data_806CF198 = 3;

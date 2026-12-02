@@ -175,5 +175,3 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
     return 0;
 }
 }
-#pragma exceptions reset
-#pragma cplusplus reset

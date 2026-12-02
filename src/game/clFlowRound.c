@@ -486,7 +486,6 @@ int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
 /* Draw is generated in place; with -inline deferred the rest of the TU is
  * generated at the end in reverse order (Init after Dtor in .text). */
 #pragma defer_codegen off
-#pragma exceptions on
 extern "C" {
 static inline void DrawSprite(void *spr) {
     if (spr != 0) {
@@ -1059,11 +1058,9 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
     return -1;
 }
 
-#pragma exceptions off
 }
 extern "C" {
 }
-#pragma exceptions reset
 #pragma defer_codegen reset
 
 inline SprFlag::SprFlag() {

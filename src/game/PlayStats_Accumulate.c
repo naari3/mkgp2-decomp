@@ -275,4 +275,3 @@ void PlayStats_IncVsPeerCount(void) {
     }
 }
 
-#pragma exceptions reset

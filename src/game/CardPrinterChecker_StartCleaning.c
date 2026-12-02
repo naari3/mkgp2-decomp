@@ -32,4 +32,3 @@ void CardPrinterChecker_StartCleaningJob(CardPrinterChecker *self)
     card_send_cleaning_cmd_init();
 }
 
-#pragma exceptions reset

@@ -10,7 +10,6 @@ extern char lbl_803C07A8[];
 extern char lbl_803C10E4[];
 extern char lbl_803C10FC[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 const float lbl_806DA738[2] = {
     12.0f, 16.0f

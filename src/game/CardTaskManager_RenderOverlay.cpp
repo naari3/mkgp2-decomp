@@ -330,4 +330,3 @@ extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
         }
     }
 }
-#pragma use_lmw_stmw reset

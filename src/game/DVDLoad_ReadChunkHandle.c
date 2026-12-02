@@ -30,5 +30,3 @@ int DVDLoad_ReadChunkHandle(DVDLoadFile *file, void *dst, s32 length, s32 offset
     g_dvdLastReadTick = OSGetTick();
     return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset

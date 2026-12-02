@@ -40,7 +40,6 @@ extern void *Path_GetWaypointPtr(void *self, int waypointIndex);
 
 #include "game/types/PathSlot.h"
 
-#pragma exceptions on
 void *Path_LookupCheckpointOffset(void *self, int kartIndex, int offsetDelta) {
     int iv;
     int total;
@@ -75,9 +74,7 @@ neg_loop:
 done:
     return Path_GetWaypointPtr(self, iv);
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void *Path_LookupMaxProgressOffset(void *self, int kartIndex, int offsetDelta) {
     int iv;
     int total;
@@ -112,9 +109,7 @@ neg_loop:
 done:
     return Path_GetWaypointPtr(self, iv);
 }
-#pragma exceptions reset
 
-#pragma exceptions on
 void *PathManager_GetEntrySubStruct(void *self, int kartIndex) {
     if (PathManager_HasPathLoaded(self) == 0) {
         return 0;
@@ -127,4 +122,3 @@ void *PathManager_GetEntrySubStruct(void *self, int kartIndex) {
     }
     return (char *)self + kartIndex * 0x98 + 0x10;
 }
-#pragma exceptions reset

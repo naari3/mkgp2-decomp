@@ -178,4 +178,3 @@ int PCBCheck_ProcessLinks(void)
     else g_pcbSyncReady = 0;
     return 1;
 }
-#pragma pop

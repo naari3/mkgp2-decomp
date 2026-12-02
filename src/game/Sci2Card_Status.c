@@ -53,7 +53,6 @@ unsigned char Sci2Card_SendCmdRetry(Sci2Card *card, unsigned char flag)
     }
     return 0;
 }
-#pragma exceptions reset
 
 unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *status1,
                                          unsigned char *status2, unsigned char *status3)

@@ -191,7 +191,6 @@ extern char lbl_806D7318[];
 extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: WarpDashMgr * */

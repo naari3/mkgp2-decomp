@@ -345,7 +345,6 @@ extern char lbl_806D76B8[];
 extern char lbl_806D76C0[];
 extern char lbl_806D76C8[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *lbl_8048E548[160][2] = {

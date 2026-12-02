@@ -25,4 +25,3 @@ void ItemDisplay_Stop(ItemDisplay *self) {
         SpriteAnim_Release(self->sprite);
     }
 }
-#pragma exceptions reset

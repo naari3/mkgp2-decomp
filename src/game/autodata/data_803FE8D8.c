@@ -355,7 +355,6 @@ extern char lbl_806D3440[];
 /* layout as declared in src/game/CardTaskChecks.cpp */
 #include "game/types/CardTextLine.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 CardPrinterStatePtr CardPrinterChecker_StartCleaningJob_data_803FE8D8[1] = {

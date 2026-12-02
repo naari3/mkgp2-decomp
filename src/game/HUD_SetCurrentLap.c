@@ -20,7 +20,6 @@ extern void LapDisp_SetCurrentLap(int lapDisp, int currentLap);
 extern void *s_clLapDisp;
 extern void *s_clCDispInterface;
 
-#pragma exceptions on
 void HUD_SetCurrentLap(RaceHudSlots *hud, int currentLap) {
     unsigned int disp;
     hud->currentLap = currentLap;
@@ -30,4 +29,3 @@ void HUD_SetCurrentLap(RaceHudSlots *hud, int currentLap) {
         LapDisp_SetCurrentLap((int)disp, currentLap);
     }
 }
-#pragma exceptions reset

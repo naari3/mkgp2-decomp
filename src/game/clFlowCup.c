@@ -399,7 +399,6 @@ static inline void UpdateSides(clFlowCup *self) {
  */
 
 /* --- forward decls --- */
-#pragma exceptions on
 
 
 static inline int GetRound(clFlowCup *self) {
@@ -411,7 +410,6 @@ static inline int GetRound(clFlowCup *self) {
 }
 
 
-#pragma exceptions reset
 
 
 
@@ -437,7 +435,6 @@ static inline void SetScale(CupSpr *s, float v) {
 }
 
 
-#pragma exceptions reset
 
 
 clFlowCup::clFlowCup() {

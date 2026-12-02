@@ -128,7 +128,6 @@ static const char *receiptJapanese[8] = {
 };
 
 /* ==== game/Sci2Card_BuildRetryReceiptLine.c (0x80094d80) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 extern void *Sci2Card_Singleton_Get(void);
 extern unsigned char Sci2Card_IsIdleOrExhausted(void *card);
@@ -453,12 +452,8 @@ Sci2Card_SendCmdRegister(card, output,
 finish, update);
 return line;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Sci2Card_BuildScoreReceiptLine.c (0x80095388) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 
 extern const char *g_receiptDigitGlyphs[26];
 extern void *g_rankLog;
@@ -679,12 +674,8 @@ return line;
 Sci2Card_SendCmdRegister_p1(card, output, (unsigned char)(Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line - 1].line + 1), final, highlight);
 return line;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Sci2Card_WriteTrackData.c (0x80095c5c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 unsigned char Sci2Card_PrintReceipt_PollState(void);
 unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry);
 extern int g_cardReceiptMode;
@@ -868,15 +859,11 @@ return 1;
 }
 return 0;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== card write and print state machines (0x80096034..0x8009755C) ==== */
 C_REGION_END
 #pragma push
 #pragma cplusplus on
-#pragma exceptions on
-#pragma use_lmw_stmw on
 #pragma inline_max_size(10000)
 extern "C" {
 #include "game/types/BackupData.h"
@@ -1160,8 +1147,6 @@ unsigned char card_rw_state_machine(void)
 C_REGION_BEGIN
 
 /* ==== game/CardReadCommand.c (0x8009755c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern unsigned int OSGetTick(void);
 extern unsigned char card_rw_state_machine(void);
 extern unsigned char card_read_state_machine(void);
@@ -1230,12 +1215,8 @@ g_cardCmdResult = Sci2Card_SendCmdOptions(card, 1, 0);
 g_registerReceiptStep = -1;
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/card_read_state_machine.c (0x800976c0) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 extern void PlayerData_ResetForFlow_p6();
 extern void Sci2Card_GetResponsePayload_p6();
 extern void Sci2Card_GetResponseStatus_p6();
@@ -1265,8 +1246,6 @@ extern unsigned int lbl_805AC55C[];
 extern unsigned int lbl_805D275C[];
 #pragma push
 #pragma cplusplus on
-#pragma exceptions on
-#pragma use_lmw_stmw on
 #pragma inline_max_size(10000)
 extern "C" {
 extern unsigned char g_cardInReader;
@@ -1424,12 +1403,8 @@ unsigned char card_read_state_machine(void)
 }
 }
 #pragma pop
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardReadCommandUnused.c (0x80098320) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern unsigned char Sci2Card_SendCmdOptions(void *card, unsigned char read,
 unsigned char option);
 unsigned char card_send_read_cmd_init_dup_unused(void)
@@ -1445,21 +1420,13 @@ return 1;
 g_cardCmdResult = Sci2Card_SendCmdOptions(Sci2Card_Singleton_Get(), 1, 0);
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/card_is_ejected.c (0x8009838c) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 unsigned int card_is_ejected(void) {
 return g_cardEjected != 0;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardPingCommand.c (0x800983a0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern unsigned char Sci2Card_SendCmdPing(void *card);
 extern unsigned char Sci2Card_GetResponseStatus_p9(void *card,
 unsigned char *status1,
@@ -1602,23 +1569,15 @@ g_cardCmdStep = 0;
 g_cardCmdResult = Sci2Card_SendCmdPing(Sci2Card_Singleton_Get());
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/card_ping_clear_pending_flag.c (0x80098790) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 void card_ping_clear_pending_flag(void) {
 if (g_cardInReader == 0) {
 g_cleaningForceReset = 0;
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardCleaningCommand.c (0x800987a8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern unsigned char Sci2Card_SendCmdOptions(void *card, unsigned char read,
 unsigned char option);
 extern unsigned char Sci2Card_ForceFailState(void *card);
@@ -1737,12 +1696,8 @@ Sci2Card_ForceFailState(card);
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardEjectCommand.c (0x80098a90) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern unsigned int card_eject_p12(int *self);
 extern unsigned int Sci2Card_SendCmdSpace(int *self);
 extern unsigned char Sci2Card_IsStatus1OneTwoThree_p12(int *self);
@@ -1838,22 +1793,14 @@ g_cardCmdResult = card_eject_p12((int *)Sci2Card_Singleton_Get());
 lbl_806CF0D4 = 0;
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/card_rw_get_substate.c (0x80098e48) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 int card_rw_get_substate(void)
 {
 return g_cardCmdSubStep;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardForceBackup.c (0x80098e50) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 
 
 C_REGION_END
@@ -1871,12 +1818,8 @@ void card_force_backup_now(void)
 
 #pragma cplusplus reset
 C_REGION_BEGIN
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Sci2Card_FlagReceiptTestEnable.c (0x800991d8) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 extern unsigned char g_cardReceiptTestFlag;
 void Sci2Card_FlagReceiptTestEnable(void) {
 g_cardReceiptTestFlag = 1;
@@ -1890,16 +1833,11 @@ return g_cardUnpackStatus;
 unsigned char Sci2Card_GetByteFlag1224(void) {
 return g_cardInReader;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Sci2Card_PollResponseStatusTri.c (0x800991fc) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 extern unsigned char Sci2Card_GetResponseStatus_p16(void *card, unsigned char *status1,
 unsigned char *status2, unsigned char *status3);
 
-#pragma exceptions on
 
 int Sci2Card_PollResponseStatusTri(void)
 {
@@ -1917,26 +1855,16 @@ return 0;
 return -(unsigned char)(Sci2Card_GetResponseStatus_p16(card, &status1, &status2, &status3) == 0) + 2;
 }
 
-#pragma exceptions reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Sci2Card_GetPrintErrorCode.c (0x8009927c) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 int Sci2Card_GetPrintErrorCode(void)
 {
 return g_cardPrintErrorCode;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Sci2Card_ResetRetryAndStatus.c (0x80099284) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 extern void Sci2Card_ResetRetryCount(void *card);
 
-#pragma exceptions on
 
 void Sci2Card_ResetRetryAndStatus(void)
 {
@@ -1947,13 +1875,8 @@ g_cardUnpackStatus = 0;
 }
 }
 
-#pragma exceptions reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Sci2Card_BuildItemGetReceiptLine.c (0x800992c0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 extern const char *lbl_803FFDF0_p19[10];
 
 
@@ -2060,12 +1983,8 @@ sprintf(lbl_805AC5A4_p19, receiptJapanese[0], hundreds, tens, ones);
 }
 return lbl_805AC5A4_p19;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Sci2Card_PopulateRankRowByMode.c (0x800997e4) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 extern unsigned char PlayerData_HasReachedRound(void *data, int key, int rank, int kind);
 extern int g_gameMode;
 void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned char *mode)
@@ -2100,13 +2019,10 @@ ranks[r - 1] = 1;
 *mode = m;
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== the unit's zero-initialized globals (.bss 0x805AC550, .sbss 0x806D122C) ==== */
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 extern "C" {
 unsigned char g_abortReceiptPending;
 unsigned char g_registerReceiptPending;
@@ -2129,6 +2045,5 @@ unsigned char Sci2Card_bss_805AC5F0[0x10];
 }
 /* (exceptions stay on to the end of the file: the static initializer is
  * generated there and has an exception table entry in the original) */
-#pragma cplusplus reset
 C_REGION_BEGIN
 C_REGION_END

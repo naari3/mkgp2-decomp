@@ -13,7 +13,6 @@ extern const float lbl_806D95D8;
 extern unsigned char BananaField_TestHitBox(int chara, void *kart, Vec *pos, float radius);
 extern double atan2(double, double);
 
-#pragma exceptions on
 void BananaField_CheckCollision(BananaField *self, char *kart) {
     Banana *b;
     Vec pos;
@@ -41,4 +40,3 @@ void BananaField_CheckCollision(BananaField *self, char *kart) {
         }
     }
 }
-#pragma exceptions reset

@@ -52,7 +52,6 @@ extern char clFlowCup_data_8049AE50[];
 extern char lbl_806D9550[];
 extern char lbl_806D9880[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: SpawnEntry * */

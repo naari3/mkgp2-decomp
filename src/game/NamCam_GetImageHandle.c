@@ -253,4 +253,3 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
     }
     return 0;
 }
-#pragma exceptions reset

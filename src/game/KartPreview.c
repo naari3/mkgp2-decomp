@@ -439,7 +439,6 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     }
     return;
 }
-#pragma pop
 
 clCSKartModel::~clCSKartModel() {
     clCSKartModel *p = this;

@@ -41,4 +41,3 @@ unsigned int card_eject(Sci2Card *self) {
     }
     return 0;
 }
-#pragma exceptions reset

@@ -101,7 +101,6 @@ typedef struct ResultMessageRecord {
     char pad15[3];
 } ResultMessageRecord;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 ResultMessageRecord lbl_80490080[99] = {

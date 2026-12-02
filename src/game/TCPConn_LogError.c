@@ -7,4 +7,3 @@ int TCPConn_LogError(int result, unsigned int socket, const char *context) {
     }
     return result;
 }
-#pragma exceptions reset

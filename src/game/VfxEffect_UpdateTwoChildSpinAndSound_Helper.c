@@ -67,4 +67,3 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self,
         }
     }
 }
-#pragma use_lmw_stmw reset

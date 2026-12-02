@@ -1335,8 +1335,6 @@ lbl_80499F98_Row lbl_8049A038[2] = {
 
 
 /* ==== game/sprite/fn_801A1798.c (0x801a1798) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 short fn_801A1798(short id) {
 switch (id) {
 case 0x7b: return 0x3d;
@@ -1355,12 +1353,8 @@ case 0x87: return 0x3e;
 }
 return id;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A1828.c (0x801a1828) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 typedef struct Vec3 { float x, y, z; } Vec3;
 typedef struct KartInfo {
 unsigned char pad0[0x10];
@@ -1431,12 +1425,8 @@ return lbl_806D97F0;
 }
 return dist;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A19FC.c (0x801a19fc) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern const float lbl_806D9800;
 static inline unsigned char HasFlag_p2(KartInfo *info, unsigned long long mask) {
 unsigned char r;
@@ -1490,12 +1480,8 @@ return lbl_806D97F0;
 }
 return dist;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A1BD0.c (0x801a1bd0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 typedef struct Seg {
 float x1;
 float z1;
@@ -1579,12 +1565,8 @@ return 1;
 }
 return 0;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A1D40.c (0x801a1d40) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 extern RaceEntry g_raceEntryArray[8];
 RaceEntry *fn_801A1D40(int player) {
 int i;
@@ -1595,12 +1577,8 @@ return &g_raceEntryArray[i];
 }
 return 0;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A1D98.c (0x801a1d98) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 typedef long long OSTime;
 extern OSTime OSGetTime(void);
 typedef struct VoiceQueueEntry {
@@ -1699,12 +1677,8 @@ SpriteVoice_Push(0x1D1, 15, 1, 1);
 g_bgmStateId = 0;
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A24B8.c (0x801a24b8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p6(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -1797,12 +1771,8 @@ SpriteVoice_Push_p6(0x1E4, 14, 1, 1);
 g_bgmStateId = 0;
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A32BC.c (0x801a32bc) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p7(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -1903,12 +1873,8 @@ SpriteVoice_Push_p7(0x1E4, 11, 1, 1);
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A4A10.c (0x801a4a10) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p8(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -1986,12 +1952,8 @@ else SpriteVoice_Push_p8(0x1DA, 7, 1, 1);
 g_bgmStateId = 0;
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A4F38.c (0x801a4f38) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p9(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -2260,11 +2222,8 @@ VoiceQueue_Push(0x243, -2, 0, 1);
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A5DC0.c (0x801a5dc0) ==== */
-#pragma exceptions on
 #pragma use_lmw_stmw on
 static inline unsigned char VoiceQueue_CanPush_p10(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
@@ -2451,12 +2410,8 @@ lbl_806D17E8 = now;
 lbl_806D17E8 = now;
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A6538.c (0x801a6538) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
 typedef struct RaceVoiceDriver {
 unsigned char pad000[0x1F4];
@@ -3570,12 +3525,8 @@ lbl_806D1750++;
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A7D0C.c (0x801a7d0c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p12(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -3780,12 +3731,8 @@ g_currentVoiceSubId = -1;
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/RaceAnnouncer_TickAndEnqueue.c (0x801a8688) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 
 extern unsigned char fn_801A1BD0_p13(float *line, RaceEntry *entry);
 static inline short RaceVoice_Character_p13(RaceVoiceData *data, int character, int id) {
@@ -4014,12 +3961,8 @@ TickPush(0x1C1) ;
 lbl_806D1770 = 1;
 return 0;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801A9D58.c (0x801a9d58) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 static inline unsigned char VoiceQueue_CanPush_p14(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -4473,12 +4416,8 @@ lbl_806D176C++;
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801AAF64.c (0x801aaf64) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p15(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -4706,12 +4645,8 @@ lbl_806D1768 = 1;
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801AC208.c (0x801ac208) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p16(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -4900,12 +4835,8 @@ if (count == lbl_806D1764) lbl_806D175F = 1;
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801ACC18.c (0x801acc18) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 static inline unsigned char VoiceQueue_CanPush_p17(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -5049,12 +4980,8 @@ lbl_806D175E = 1;
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/VoiceEvent_PushRace.c (0x801ad534) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 static inline unsigned char VoiceQueue_CanPush_p18(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -5266,12 +5193,8 @@ lbl_806D17D0 = now;
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/sprite/fn_801AECF4.c (0x801aecf4) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p19(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -5592,12 +5515,8 @@ break;
 }
 return 0;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801AF850.c (0x801af850) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p20(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -5741,12 +5660,8 @@ default: SpriteVoice_Push_p20(0x18F, 0, 0, 0); break;
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/VoiceIntro_PushForRaceMode.c (0x801b03f0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern int g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundIndex;
 extern int g_gameMode, g_humanPlayerCount, g_kartStartSlot;
 
@@ -5864,12 +5779,8 @@ break;
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/VoiceIntro_PushRaceStart.c (0x801b0af4) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p22(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -5958,12 +5869,8 @@ if (g_gameMode == 2) {
 fn_801AF850();
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B0CE4.c (0x801b0ce4) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 
 /* Per-course voice lookup, with per-kart overrides in comm mode. */
 short Voice_LookupCharacterLine(int course, int kart, short variant) {
@@ -5994,12 +5901,8 @@ short Voice_LookupCharacterLine(int course, int kart, short variant) {
     }
     return result;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B0D80.c (0x801b0d80) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern VoiceQueueEntry g_voiceQueue[];
 
 extern OSTime g_voiceStreamStartTime;
@@ -6018,12 +5921,8 @@ total = 0.0f;
 }
 return total;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B0F20.c (0x801b0f20) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 int VoiceQueue_PushSimple(short id, short arg) {
 if (g_voiceQueueHead >= 0x40) return 0;
 if (g_voiceQueueMuted && arg != -2) return 0;
@@ -6033,12 +5932,8 @@ g_voiceQueue[g_voiceQueueHead].flag = 0;
 g_voiceQueueHead++;
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/VoiceQueue_Push.c (0x801b0f88) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p26(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -6090,12 +5985,8 @@ g_voiceQueue[g_voiceQueueHead].priority = priority;
 g_voiceQueue[g_voiceQueueHead++].flag = flag;
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B11B8.c (0x801b11b8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern int g_currentVoiceStreamHandle;
 
 extern unsigned char ClStream_IsActive(int handle);
@@ -6122,20 +6013,12 @@ g_voiceStreamStartTime = 0;
 g_voiceStreamLastPollTime = 0;
 return 0;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B129C.c (0x801b129c) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 void fn_801B129C(void) {
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B12A0.c (0x801b12a0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern unsigned char g_voiceSystemInitDone;
 static inline int Push(short id, short arg)
 {
@@ -6170,12 +6053,8 @@ Push(0x244, -2);
 }
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B13B0.c (0x801b13b0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 typedef struct Speaker {
 int priority;
 void *kart;
@@ -6226,12 +6105,8 @@ g_raceEntryArray[a->entryIndex].rival = (RaceVoiceRival *)(b);
 g_raceEntryArray[b->entryIndex].rival = (RaceVoiceRival *)(a);
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B14B8.c (0x801b14b8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 int fn_801B14B8(char *kart, char *target) {
 void *item;
 if (!g_voiceSystemInitDone) {
@@ -6252,12 +6127,8 @@ g_raceEntryArray[*(int *)(kart + 0x248)].state = 7;
 g_raceEntryArray[*(int *)(kart + 0x248)].driver = (RaceVoiceDriver *)(target);
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B158C.c (0x801b158c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 int fn_801B158C(char *kart, char *target) {
 void *item;
 if (!g_voiceSystemInitDone) {
@@ -6278,12 +6149,8 @@ g_raceEntryArray[*(int *)(kart + 0x248)].state = 6;
 g_raceEntryArray[*(int *)(kart + 0x248)].driver = (RaceVoiceDriver *)(target);
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B1660.c (0x801b1660) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 static inline unsigned char VoiceQueue_CanPush_p33(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -6415,12 +6282,8 @@ g_bgmStateId = 0;
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B1D5C.c (0x801b1d5c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 
 extern unsigned char fn_801A1BD0_p34(float *line, RaceEntry *entry);
 static inline short RaceVoice_Character_p34(RaceVoiceData *data, int character, int id) {
@@ -6715,12 +6578,8 @@ return 1;
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Voice_TryEnqueueAnnouncerByPhase.c (0x801b3190) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p35(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -6812,12 +6671,8 @@ return 1;
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B377C.c (0x801b377c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern OSTime lbl_806D1798;
 void fn_801B377C(void) {
 OSTime now;
@@ -6831,12 +6686,8 @@ lbl_806D178F = 1;
 lbl_806D1798 = now;
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/VoiceSystem_SetCheckpointsForTotalLaps.c (0x801b3830) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 typedef struct LapTable {
 int v[8];
 } LapTable;
@@ -6857,21 +6708,13 @@ g_voiceFinalLapCheckpoint = fin.v[totalLaps];
 g_voiceMidRaceCheckpoint = mid.v[totalLaps];
 }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/LiveConn.c (0x801b3914) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 unsigned int Live_IsConnectReady(void) {
 return (g_currentVoiceStreamHandle == -1) ? 1 : 0;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/PlaySoundDSP.c (0x801b3928) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern int ClStream_PlayMono(void *path, int volume, int channelFlag);
 extern int ClStream_SetVolume(int handle, int pan);
 
@@ -6885,12 +6728,8 @@ return 0;
 ClStream_SetVolume(handle, 0xff);
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B3980.c (0x801b3980) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern int g_voiceStreamVolume;
 
 extern int fn_80194AE0_p40(int handle, unsigned char volume);
@@ -6918,12 +6757,8 @@ g_voiceStreamLastPollTime = now;
 g_voicePlayCountTable[id].playCount++;
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B3A4C.c (0x801b3a4c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 
 void fn_801B3A4C(void) {
 }
@@ -6953,12 +6788,8 @@ id -= 0x282;
 }
 return id;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/VoiceQueue_Clear.c (0x801b3ab0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 extern void VoiceIntro_PushRaceStart(void);
 int VoiceQueue_Clear(void) {
 int i;
@@ -6976,12 +6807,8 @@ g_voiceLastTime = OSGetTime();
 VoiceIntro_PushRaceStart();
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B3B7C.c (0x801b3b7c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 int fn_801B3B7C(int idx) {
 if (!g_voiceSystemInitDone) {
 return 0;
@@ -6992,12 +6819,8 @@ return 0;
 g_raceEntryArray[idx].pending = -0x4C;
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B3BC8.c (0x801b3bc8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 int fn_801B3BC8(int kart) {
 OSTime now;
 if (!g_voiceSystemInitDone) {
@@ -7016,12 +6839,8 @@ g_raceEntryArray[kart].pending = -76;
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B3CE0.c (0x801b3ce0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 int fn_801B3CE0(int idx, int v) {
 if (!g_voiceSystemInitDone) {
 return 0;
@@ -7035,12 +6854,8 @@ return 0;
 g_raceEntryArray[idx].f28 = v;
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B3D40.c (0x801b3d40) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 static inline unsigned char VoiceQueue_CanPush_p46(short priority, unsigned char flush) {
 VoiceQueueEntry *last;
 int i;
@@ -7152,12 +6967,8 @@ break;
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B4548.c (0x801b4548) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 
 extern unsigned char fn_801A1BD0_p47(float *line, RaceEntry *entry);
 static inline short RaceVoice_Character_p47(RaceVoiceData *data, int character, int id) {
@@ -7309,7 +7120,6 @@ best = distance;
 }
 }
 }
-#pragma use_lmw_stmw on
 int fn_801B4548(int kart, int item) {
 VoiceItemData *data = (VoiceItemData *)&(*(RaceVoiceData *)&lbl_80496C38);
 RaceEntry *active;
@@ -7499,12 +7309,8 @@ return 1;
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B5B60.c (0x801b5b60) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 int fn_801B5B60(int kart) {
 if (!g_voiceSystemInitDone) {
 return 0;
@@ -7547,12 +7353,8 @@ g_raceEntryArray[kart].active = 1;
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B5C98.c (0x801b5c98) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 typedef struct SyncSlot {
 char pad00[0x18];
 short voiceId;
@@ -7618,12 +7420,8 @@ g_currentVoiceDispatchId = id;
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/RacePerFrame.c (0x801b5e18) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
 typedef struct RaceVoiceData_p50 {
 short f0[14];
 short normal[14];
@@ -7939,12 +7737,8 @@ TickPop();
 }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/fn_801B6B94.c (0x801b6b94) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 int VoiceSystem_Shutdown(void) {
 int i;
 if (!g_voiceSystemInitDone) {
@@ -7968,12 +7762,8 @@ g_voiceLastTime = OSGetTime();
 g_voiceSystemInitDone = 0;
 return 0;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/VoiceSystem_Init.c (0x801b6c94) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 
 extern unsigned char fn_801A1BD0_p52(float *line, RaceEntry *entry);
 static inline short RaceVoice_Character_p52(RaceVoiceData *data, int character, int id) {
@@ -8168,6 +7958,4 @@ entry->announced = 0;
 { int j; for (j = 0; j < 0x282; j++) g_voicePlayCountTable[j].playCount = 0; }
 return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 

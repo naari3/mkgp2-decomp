@@ -16,7 +16,6 @@ struct RumbleState {
 extern "C" {
 extern RumbleState *g_rumble;
 
-#pragma exceptions on
 
 void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
     RumbleState *r = g_rumble;
@@ -54,5 +53,4 @@ void SetRumbleOutput(unsigned int ch, bool on) {
     r->timer[ch] = 0;
 }
 
-#pragma exceptions reset
 }

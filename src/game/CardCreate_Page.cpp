@@ -2203,12 +2203,8 @@ struct RenewStep g_renewSteps[16] = {
     { 0, 0 }
 };
 C_REGION_END
-#pragma cplusplus reset
 
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
 C_REGION_BEGIN
 /* The clTestMode object (0x28C, see the class at the end of this file) as
  * the page handlers see it: every page gets the same object and keeps its
@@ -2393,15 +2389,9 @@ return 1;
 return 0;
 }
 
-#pragma exceptions reset
 C_REGION_END
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/SystemInfo_UI.cpp (0x80066b74) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus on
 struct InputPlayer {
 virtual void v0();
@@ -2503,15 +2493,8 @@ DrawText(self->text, 0xB6, 0x90, 7, 1.0f, lbl_806D2D64, variants.name[self->vari
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/BackupMemoryInitialize_Page.cpp (0x80066e10) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -2666,16 +2649,8 @@ DrawText(self->text, 0x2A, 0xF0, 7, 1.0f, lbl_806D2D68);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/NetDiag_QualityPage.c (0x80067494) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -2764,15 +2739,8 @@ DrawText(self->text, 98, 168, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * a12)
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/NetDiag_CounterPage.c (0x80067f74) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
 #pragma use_lmw_stmw on
@@ -2860,14 +2828,8 @@ s->link[5][0], s->link[5][2], s->link[5][4], s->link[5][6]);
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Stats_PacketStats_UI.cpp (0x8006830c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -2967,19 +2929,10 @@ DrawText(self->text, 126, (row + 7)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/NetDiag_PacketPage.c (0x80068d00) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -3083,14 +3036,8 @@ DrawText(self->text, 126, (row + 7) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/Stats_Display_UI.cpp (0x80069720) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3160,16 +3107,8 @@ DrawText(self->text, 0x1C0, (row + 6) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/NetDiag_PacketRatioPage.c (0x80069ab0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
 
@@ -3242,15 +3181,8 @@ return 1;
 }
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/OperationTime_Page.cpp (0x8006a160) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3332,15 +3264,8 @@ DrawText(self->text, 0x1A4, 0xC0, 7, 1.0f, lbl_806D2D80, ((OperationStats *)self
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ClockSetting_Page.cpp (0x8006a500) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3477,15 +3402,8 @@ days.name[t.wday], t.hour, t.min, t.sec);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CabinetSetting_Page.cpp (0x8006aa84) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3563,15 +3481,8 @@ DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, lbl_806D2D94);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardCreate_Page.cpp (0x8006ad0c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -3755,20 +3666,11 @@ DrawText(text, 0xE, y, 7, lbl_806D2D44, lbl_806D2DB0);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/CardRW_Renew_Page.c (0x8006b32c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -3946,19 +3848,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_HardwareInit_Page.c (0x8006bb04) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -4094,19 +3987,10 @@ DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x1b80);
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_Reprint_Page.c (0x8006c0f4) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -4264,19 +4148,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_DataRepair_Page.c (0x8006c810) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -4444,15 +4319,8 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardDataTransfer_UI.cpp (0x8006d308) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -4700,15 +4568,8 @@ break;
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardDataCheck_UI.cpp (0x8006db90) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -4944,19 +4805,10 @@ break;
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_PrintTest_Page.c (0x8006e308) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5082,19 +4934,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_DispenseTest_Page.c (0x8006e7d0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5214,19 +5057,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_ReadWriteTest_Page.c (0x8006ec24) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5387,19 +5221,10 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_CleaningTest_Page.c (0x8006f200) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5508,16 +5333,8 @@ break;
 return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CardRW_TestTopMenu_Page.c (0x8006f608) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -5629,14 +5446,8 @@ TestPage_DrawItems((TestPage *)self, (*(MenuItem (*)[])&CardRW_TestTopMenu_Page_
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/SpeakerTest_Page.cpp (0x8006fa1c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -5817,15 +5628,8 @@ DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x24B4);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/LampTest_Page.cpp (0x80070238) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -5895,15 +5699,8 @@ SpriteHandlePool_GC();
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/CameraTest_Page.cpp (0x8007044c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 /* The camera test's adjustment record: horizontal -12..12 (drawn negated)
  * and vertical -16..16. */
 struct CameraAdjust {
@@ -6179,15 +5976,9 @@ SpriteHandlePool_GC();
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 
 /* ==== game/FlashFadeOverlay_Draw.c (0x80070ea8) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 #pragma cplusplus off
 C_REGION_BEGIN
 typedef signed char s8;
@@ -8332,7 +8123,6 @@ extern struct FlashVectors lbl_8030E598_p27;
 extern signed char g_flashUpAngleInit;
 extern float g_flashUpAngle;
 
-#pragma exceptions on
 
 void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v)
 {
@@ -8398,15 +8188,9 @@ HSD_StateInvalidate(0x7F);
 }
 }
 
-#pragma exceptions reset
 C_REGION_END
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/LampTestIndiv_Page.cpp (0x800712d8) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
@@ -8488,15 +8272,8 @@ DrawText(self->text, 0x15E, 0x90, 7, 1.0f, lbl_806D2D94);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/SwitchTest_Page.cpp (0x800715ac) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C" {
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -8635,15 +8412,8 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
 
 #pragma pop
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -8741,15 +8511,8 @@ DrawText(self->text, 0x2A, 0x150, 4, 1.0f, pool + 0x26BC);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/MonitorTest_Page.cpp (0x80071e1c) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -8816,16 +8579,8 @@ DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, MonitorTest_Page_rodata_80310C90);
 return 1;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/GameSetting.c (0x80072074) ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
-#pragma cplusplus off
-#pragma cplusplus on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -8883,10 +8638,8 @@ static inline unsigned int GameSetting_Flag(unsigned int value)
 return ((0U - value) | value) >> 31;
 }
 
-#pragma exceptions on
 
 
-#pragma use_lmw_stmw on
 
 int GameSetting_Page_VariantA(TestPage *self, int phase, int arg)
 {
@@ -9009,16 +8762,12 @@ DrawText(self->text, 0x15e, 0x120, 4, 1.0f, lbl_806D2E50);
 return 1;
 }
 
-#pragma use_lmw_stmw reset
 
 
-#pragma exceptions reset
 
 
-#pragma exceptions on
 
 
-#pragma use_lmw_stmw on
 
 int GameSetting_Page_VariantB(TestPage *self, int phase, int arg)
 {
@@ -9188,16 +8937,12 @@ DrawText(self->text, 0x15e, 0x150, 4, 1.0f, lbl_806D2E50);
 return 1;
 }
 
-#pragma use_lmw_stmw reset
 
 
-#pragma exceptions reset
 
 
-#pragma exceptions on
 
 
-#pragma use_lmw_stmw on
 
 int GameSetting_Page(TestPage *self, int phase, int arg)
 {
@@ -9344,18 +9089,11 @@ DrawText(self->text, 0x15e, 0x138, 4, 1.0f, lbl_806D2E50);
 return 1;
 }
 
-#pragma use_lmw_stmw reset
 
 
-#pragma exceptions reset
 C_REGION_END
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/GameTestTopMenu_Page.cpp (0x80073878) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C"{
 extern char lbl_8030E598[];
@@ -9434,14 +9172,8 @@ DrawStandardItems(self, (*(MenuItem (*)[])&GameTestTopMenu_Page_data_803FC018));
 return 1;
 }
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
-#pragma exceptions on
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 #include "game/types/clJobRunner.h"
 extern "C"{
 int UI_PageDispatcher(TestPage *, int);
@@ -9515,7 +9247,6 @@ extern DisplayContext *lbl_806D1880;
 extern InputState *g_pInputState;
 }
 
-#pragma exceptions on
 
 /* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner".
  * The compiler emits its base list and table after the unit's jump tables;
@@ -9605,8 +9336,4 @@ spr = new Sprite(0x1AE, lbl_806D2E24, lbl_806D2E9C, 1);
 CardCreate_Page_bss_806D1100 = spr;
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 

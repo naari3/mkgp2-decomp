@@ -1742,6 +1742,17 @@ piece of the port's C++ ABI bridge) and from typed members.
     clDNFlash, WarpZoneVector_Insert, BattleContinueScene, ContinueScene,
     BBox_Clear). The 21 that remain change code when removed; for those,
     regalloc_patterns.md section 139 says what to try in the callee.
+  - `tools/prune_pragmas.py`: removes pragma lines of a unit that do not
+    change its object (compiled with the unit's real command line, whole
+    object compared: sections, relocations, symbols). 2206 lines in 541
+    files of src/game went this way, mostly the per-fragment
+    `exceptions` / `use_lmw_stmw` / `cplusplus` pairs left by unit
+    merges. Not done: headers and .inc files, units outside src/game,
+    `force_active` (link time), auto_800A8F4C_block.c (removing one of
+    its pragmas hangs the compiler, the tool now gives a compile 120 s),
+    clsound/fn_801913B0.c (changed upstream meanwhile), and the three
+    units claimed at the time (clEnemyThink, clEnemyHitPosture,
+    ThinkBoxCreate). Run it on a unit after merging fragments into it.
 
 ### Who is on what (2026-12-01 15:12Z)
 

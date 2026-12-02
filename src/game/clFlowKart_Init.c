@@ -510,4 +510,3 @@ void clFlowKart::UpdateDisplay(int kart) {
     for (int d = 0; d < 5 - clFlowKart_UpdateDisplay_data_8049BB30[level][kart][2]; d++) Sprite_SetAnimParam(sprites[5], arr[d], -1);
     }
 }
-#pragma pop

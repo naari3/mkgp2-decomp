@@ -68,4 +68,3 @@ extern "C" void ObjectTree_BlendOrCopy_Timed(void *object, void *source, void *d
         JObj_RequestMatrixDirty(blend);
     }
 }
-#pragma cplusplus off

@@ -170,4 +170,3 @@ extern "C" void fn_80117494(ItemObject *self, OrbitItemWork *w)
     }
 }
 
-#pragma use_lmw_stmw reset

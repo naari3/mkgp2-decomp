@@ -2526,7 +2526,6 @@ typedef struct g_itemAssetTable_EN_rodata_803E0F58_Pool {
     char s_000[24];
 } g_itemAssetTable_EN_rodata_803E0F58_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const ItemDescriptor lbl_803DC530[327] = {

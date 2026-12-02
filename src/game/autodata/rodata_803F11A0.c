@@ -150,7 +150,6 @@ typedef struct sdata_806D09E8_rodata_803F1284_Pool {
     char s_128[12];
 } sdata_806D09E8_rodata_803F1284_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const char lbl_803F11A0[] = "clTimDisp";

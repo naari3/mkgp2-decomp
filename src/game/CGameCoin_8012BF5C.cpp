@@ -6,7 +6,6 @@ extern char lbl_806D717C[5];
 /*
  * 0x8012BF5C..0x801313D0: coin game, boss Koopa, shells and coin particles.
  */
-#pragma cplusplus on
 
 #include "game/singleton.h"
 
@@ -1691,7 +1690,6 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     return -2;
 }
 #undef self
-#pragma pop
 
 extern "C" void DefeatDemo_Update(DefeatDemo *self) { /* 0x8012E69C size:0x5A8 */
     float s;

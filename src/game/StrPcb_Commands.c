@@ -20,7 +20,6 @@ extern void fn_802E5380(void);
 extern int fn_80293290(int chan, int *count);
 extern void fn_8029321C(int chan);
 
-#pragma exceptions on
 int StrPcb_RunAndWaitIdle(StrPcbCmd *pcb)
 {
     int timeout;
@@ -47,19 +46,16 @@ int StrPcb_RunAndWaitIdle(StrPcbCmd *pcb)
     }
     return 1;
 }
-#pragma exceptions reset
 
 void StrPcb_ResetCommands_NeutralDefault(StrPcbCmd *pcb)
 {
     StrPcb_ResetNeutralDefault(pcb);
 }
 
-#pragma exceptions on
 void StrPcb_ForceRun_Neutral(StrPcbCmd *pcb)
 {
     StrPcb_ForceRun(pcb);
 }
-#pragma exceptions reset
 
 void StrPcb_ClearStatusBits(StrPcbCmd *pcb, u8 bits)
 {
@@ -77,7 +73,6 @@ void StrPcb_SetStatusBits(StrPcbCmd *pcb, u8 bits, u8 force)
     pcb->status24 |= bits;
 }
 
-#pragma exceptions on
 void StrPcb_SetTimer3c40(StrPcbCmd *pcb, float time, int mode)
 {
     float scale = lbl_806D241C;
@@ -93,7 +88,6 @@ void StrPcb_SetTimer3034_38(StrPcbCmd *pcb, int value34,
     pcb->value34 = value34;
     pcb->value38 = value38;
 }
-#pragma exceptions reset
 
 void StrPcb_SetCmdByte2f(StrPcbCmd *pcb, u8 value)
 {
@@ -140,14 +134,12 @@ float StrPcb_GetIntensityScale(StrPcbCmd *pcb)
     return pcb->intensityScale;
 }
 
-#pragma exceptions on
 void StrPcb_SetIntensityMode(StrPcbCmd *pcb, int mode)
 {
     int m = Clamp_Int(mode, 0, 2);
     pcb->intensityMode = m;
     pcb->intensityScale = StrPcb_rodata_802E9848[m];
 }
-#pragma exceptions reset
 
 void StrPcb_BeginEffect(StrPcbCmd *pcb, int effect)
 {
@@ -155,7 +147,6 @@ void StrPcb_BeginEffect(StrPcbCmd *pcb, int effect)
     pcb->state60 = 1;
 }
 
-#pragma exceptions on
 void StrPcb_DrainInputBuffer(void)
 {
     int i;
@@ -172,4 +163,3 @@ void StrPcb_DrainInputBuffer(void)
     }
     StrPcb_bss_806D1008 = OSGetTick();
 }
-#pragma exceptions reset

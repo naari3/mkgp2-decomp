@@ -41,7 +41,6 @@ extern void Sprite_SetAnimParam(Sprite *sprite, short oldParam, short newParam);
 extern void SpriteAnim_Release(Sprite *sprite);
 extern void SpriteAnim_Load(Sprite *sprite, int arg, int a, int b);
 
-#pragma exceptions on
 
 void SpriteAnimParamBlock_SetKey(SpriteAnimParamBlock *block, int key, int param) {
     int i;
@@ -116,4 +115,3 @@ void SpriteAnimParamBlock_Reload(SpriteAnimParamBlock *block, int arg) {
     }
 }
 
-#pragma exceptions reset

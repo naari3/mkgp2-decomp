@@ -149,4 +149,3 @@ fail:
     CoinCleanup();
     return 0;
 }
-#pragma cplusplus off

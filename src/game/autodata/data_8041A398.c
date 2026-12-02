@@ -8,7 +8,6 @@
 /* layout as declared in src/game/EffectDustBurst4.cpp */
 #include "game/types/DustCurve.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 DustCurve Effect_DustBurst4_Update_data_8041A398[4] = {

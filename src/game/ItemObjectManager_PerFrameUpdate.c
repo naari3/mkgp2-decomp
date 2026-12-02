@@ -142,4 +142,3 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
     }
 }
 
-#pragma use_lmw_stmw reset

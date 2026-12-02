@@ -8,7 +8,6 @@
 extern char lbl_806D2414;
 extern char lbl_806D2418;
 
-#pragma exceptions on
 void StrPcb_BeginTimedNeutral(StrPcbCmd *pcb)
 {
     if (pcb->intensityMode != 0) {
@@ -17,7 +16,6 @@ void StrPcb_BeginTimedNeutral(StrPcbCmd *pcb)
         StrPcb_ForceRun(pcb);
     }
 }
-#pragma exceptions reset
 
 int StrPcb_HasError(StrPcbCmd *pcb)
 {

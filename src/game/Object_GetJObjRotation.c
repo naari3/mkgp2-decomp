@@ -80,4 +80,3 @@ float Object_GetJObjRotationX(ObjectJObjView *object) {
     }
     return jobj->rotate.x;
 }
-#pragma exceptions reset

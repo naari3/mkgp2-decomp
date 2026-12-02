@@ -9,7 +9,6 @@
 /* layout as declared in src/game/TornadoEffect.c */
 #include "game/types/TEPtr3.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const unsigned int TornadoEffect_rodata_802EDC30[3] = {

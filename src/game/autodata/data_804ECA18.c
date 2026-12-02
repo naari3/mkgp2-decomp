@@ -24,7 +24,6 @@ extern char __RTTI__18clMnSystem01Single[];
 extern char data_804EC990_data_806D0328[];
 extern char __RTTI__10clMnSystem[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 int lbl_804ECA18[5] = {

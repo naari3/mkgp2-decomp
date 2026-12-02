@@ -15,7 +15,6 @@ extern char lbl_806D00E8[];
 extern char data_804EB6B0_data_806D0110[];
 extern char data_804EB6B0_data_806D0118[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* decl: int / unsigned int */

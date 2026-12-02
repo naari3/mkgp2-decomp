@@ -94,7 +94,6 @@ extern char lbl_806D2C8C[];
 extern char lbl_806D2C90[];
 extern char lbl_806D2C94[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 int g_texPaletteHeap[2] = {

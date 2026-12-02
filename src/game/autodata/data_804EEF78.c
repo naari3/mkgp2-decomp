@@ -47,7 +47,6 @@ extern char lbl_806D0980[];
 extern char lbl_806D0990[];
 extern char __RTTI__14clRsContinue00[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *lbl_804EEF78[3] = {

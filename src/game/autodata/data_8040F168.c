@@ -73,7 +73,6 @@ typedef struct sdata_806CF1C0_data_80410CD4_Row {
     int i_30;
 } sdata_806CF1C0_data_80410CD4_Row;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 sdata_806CF1C0_data_8040F168_Row sdata_806CF1C0_data_8040F168[97] = {

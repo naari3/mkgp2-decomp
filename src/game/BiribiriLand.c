@@ -130,7 +130,6 @@ public:
     Vec unused;
     clCGamePC();
 };
-#pragma cplusplus reset
 C_REGION_BEGIN
 
 static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
@@ -172,7 +171,6 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
 }
 
 C_REGION_END
-#pragma cplusplus on
 #pragma exceptions on
 #pragma use_lmw_stmw on
 void clCGamePC::Draw()
@@ -206,8 +204,6 @@ void clCGamePC::Draw()
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
     HSD_StateInvalidate(0x7f);
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -347,7 +343,6 @@ static inline unsigned char BiribiriCheckGoal(BiribiriGoal *goal, Vec *pos)
     return Vec3_Dot(&d, &goal->normal) > lbl_806D7330;
 }
 
-#pragma exceptions on
 int clCGamePC::Update()
 {
     clCGamePC *self = this;
@@ -461,7 +456,6 @@ int clCGamePC::Update()
     }
     return -2;
 }
-#pragma exceptions reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -480,7 +474,6 @@ extern const float lbl_806D7358;
 extern const float lbl_806D735C;
 extern const float lbl_806D7360;
 
-#pragma exceptions on
 void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
 {
     Vec nearest = {0.0f, 0.0f, 0.0f};
@@ -543,7 +536,6 @@ void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
         SoundMgr_Stop(0x91);
     }
 }
-#pragma exceptions reset
 
 /* Model archive table (the scene's .data). */
 extern const char *BiribiriLand_Init_data_8048E430[7] = {
@@ -651,8 +643,6 @@ static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles)
     }
 }
 
-#pragma exceptions on
-#pragma use_lmw_stmw on
 clCGamePC::~clCGamePC()
 {
     clCGamePC *self = this;
@@ -691,15 +681,11 @@ clCGamePC::~clCGamePC()
         g_drawManager = 0;
     }
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
-#pragma cplusplus reset
 C_REGION_BEGIN
 
 
 /* === BiribiriLand_Init: C++ ctor (same template as ReverseChallenge_Init / RivalRun_Init) === */
 C_REGION_END
-#pragma cplusplus on
 void *operator new(size_t size);
 void operator delete(void *p);
 
@@ -734,7 +720,6 @@ extern const char *BiribiriLand_Init_data_8048E430[];
 extern char __vt__7clCGame[];
 }
 
-#pragma exceptions on
 struct BLInputManager { char data[0x37C]; BLInputManager(); };
 struct BLCamera { char data[0x2C]; BLCamera (float a, float b, int w, int h, int target); };
 struct BLCarObject {
@@ -811,7 +796,6 @@ struct BLGoalLine {
 };
 
 
-#pragma use_lmw_stmw on
 clCGamePC::clCGamePC() {
     Vec pos;
     float camA, camB;
@@ -884,6 +868,3 @@ clCGamePC::clCGamePC() {
     }
     SetResourceLoadingFlag(1);
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
-#pragma cplusplus reset

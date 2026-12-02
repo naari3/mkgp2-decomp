@@ -59,7 +59,6 @@ static inline void KAC_PlaySkid(KartAudioChannel *self)
     KAC_PLAY_POSITIONAL(self, 0x8A);
 }
 
-#pragma exceptions on
 
 void SoundVolumePan_Update(KartAudioChannel *self)
 {
@@ -168,4 +167,3 @@ void SoundVolumePan_Update(KartAudioChannel *self)
     }
 }
 
-#pragma exceptions reset

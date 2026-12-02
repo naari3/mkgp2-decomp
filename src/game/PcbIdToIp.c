@@ -33,7 +33,6 @@ unsigned int PcbIdToIp_GetCached(int id)
     }
     return 0;
 }
-#pragma exceptions reset
 
 const char *PcbIdToIpString(int id)
 {

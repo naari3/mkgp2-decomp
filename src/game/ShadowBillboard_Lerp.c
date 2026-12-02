@@ -45,4 +45,3 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
     CopyPosition((Vec3f *)(sb->mtx + 12), (const Vec3f *)(target + 12));
 }
 
-#pragma exceptions reset

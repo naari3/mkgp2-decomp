@@ -37,7 +37,6 @@ typedef struct ItemDescriptor {
 
 extern struct ItemDescriptor lbl_803DC530[];
 
-#pragma exceptions on
 
 unsigned int Item_GetDescriptorField0(unsigned int itemDestId, unsigned char *outAliasByte) {
     unsigned int descriptorIndex;
@@ -59,4 +58,3 @@ unsigned int Item_GetDescriptorField0(unsigned int itemDestId, unsigned char *ou
     return lbl_803DC530[descriptorIndex].nameMsgId;
 }
 
-#pragma exceptions reset

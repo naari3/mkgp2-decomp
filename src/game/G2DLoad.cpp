@@ -277,7 +277,6 @@ static inline void DrawPositionDepth7F50(float x, float y, const DrawDesc801F *d
 /* ==== definitions, highest address first ==== */
 
 /* clTile::Setup @ 0x801F894C */
-#pragma exceptions on
 void clTile::Setup() {
     GXSetNumTexGens(0);
     GXSetNumChans(1);
@@ -292,7 +291,6 @@ void clTile::Setup() {
         GXSetVtxAttrFmtv(0, colorFlatS56);
     }
 }
-#pragma exceptions reset
 
 /* clTile::Draw @ 0x801F8728 */
 void clTile::Draw() {
@@ -320,7 +318,6 @@ void clTile::Draw() {
 }
 
 /* clLightSpr::Setup @ 0x801F8668 */
-#pragma exceptions on
 void clLightSpr::Setup() {
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
@@ -336,7 +333,6 @@ void clLightSpr::Setup() {
         GXSetVtxAttrFmtv(0, texFlatS56);
     }
 }
-#pragma exceptions reset
 
 /* clLightSpr::Draw @ 0x801F8404 */
 void clLightSpr::Draw() {
@@ -571,7 +567,6 @@ Holder801F7CD8::~Holder801F7CD8() {
 extern "C" {
 
 /* GX_EndDraw @ 0x801F7C18: leaves the 2D pass. */
-#pragma exceptions on
 void GX_EndDraw(unsigned int mode) {
     lbl_806D1968 = (unsigned char)mode;
     GXSetZCompLoc(0);
@@ -587,10 +582,8 @@ void GX_EndDraw(unsigned int mode) {
     lbl_806D196C.mode = 5;
     lbl_806D196C.texture = 0;
 }
-#pragma exceptions reset
 
 /* GX_BeginDraw @ 0x801F7B98: enters the 2D pass. */
-#pragma exceptions on
 void GX_BeginDraw(void) {
     GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
@@ -599,7 +592,6 @@ void GX_BeginDraw(void) {
     GXSavedState_Restore(&lbl_806796FC);
     HSD_StateInvalidate(0xFFFFFFFF);
 }
-#pragma exceptions reset
 
 void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s);
 

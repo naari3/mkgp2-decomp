@@ -85,4 +85,3 @@ void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
     Mtx4x4_TransposeTo4x3(&m, transform);
     GXChannel_PushTransform(clItemBox_bss_806D10B8, transform);
 }
-#pragma use_lmw_stmw reset

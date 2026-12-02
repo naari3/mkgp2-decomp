@@ -597,5 +597,4 @@ int clFlowNamcam::Confirm() {
     }
     return ConfirmTick(this);
 }
-#pragma auto_inline reset
 

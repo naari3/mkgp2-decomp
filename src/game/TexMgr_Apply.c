@@ -41,4 +41,3 @@ void TexMgr_Apply(void *arg)
         }
     }
 }
-#pragma exceptions reset

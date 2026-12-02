@@ -215,4 +215,3 @@ extern "C" int OrthoCam_Acquire(void) {
     return 1;
 }
 
-#pragma cplusplus reset

@@ -10,4 +10,3 @@ int Rand_RangeIntMax(int max)
     }
     return value;
 }
-#pragma exceptions reset

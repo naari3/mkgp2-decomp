@@ -34,5 +34,4 @@ unsigned char IsItemSelectAllowed(void) {
     g_roundItemChoices[2] = selected[2];
     return 0;
 }
-#pragma pop
 

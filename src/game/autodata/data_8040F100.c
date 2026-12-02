@@ -8,7 +8,6 @@
 /* layout as declared in src/game/Terrain_FlagsToTypeId.c */
 #include "game/types/TerrainTypeEntry.h"
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 TerrainTypeEntry Terrain_FlagsToTypeId_data_8040F100[9] = {

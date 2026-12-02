@@ -19,4 +19,3 @@ int clItemBox::PopOut()
     }
     return 0;
 }
-#pragma exceptions reset

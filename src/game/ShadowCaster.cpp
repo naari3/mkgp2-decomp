@@ -262,7 +262,6 @@ int Caster_Setup(Caster *self, JObj *root, unsigned char proxy) {
 
 }
 
-#pragma exceptions on
 
 Caster::~Caster() {
     Caster_Clear(this);
@@ -285,6 +284,4 @@ Proxy::~Proxy() {
     }
 }
 
-#pragma exceptions reset
 
-#pragma auto_inline reset

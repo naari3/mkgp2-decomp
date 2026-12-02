@@ -76,7 +76,6 @@ extern void MemoryManager_TimedFree(void *self);            /* MemoryManager_Tim
 /* Init retains the ordinary three-argument C ABI. */
 void *ItemSelect_Init(void *self, void *__vt__9clCGameKP, int mode);
 
-#pragma exceptions off
 
 int ItemSelect_GetSlotItemId(SlotEntry *arr, int idx) {
     int maxSlot;
@@ -105,7 +104,6 @@ int ItemSelect_AddSlotItem(SlotEntry *arr, int itemId, int slot8) {
     return 0;
 }
 
-#pragma exceptions on
 
 void ItemSelect_Reset(unsigned char *self, unsigned char newValue) {
     void *pcb;
@@ -148,13 +146,11 @@ void *ItemSelect_Dtor(unsigned char *self, short freeSelf) {
     return self;
 }
 
-#pragma exceptions reset
 
 /* The child constructor's observed ABI is (self, mode), and its layout
  * reaches +0x40. A real new expression supplies allocation-failure cleanup. */
 C_REGION_END
 #pragma cplusplus on
-#pragma exceptions on
 class ItemSelectChild {
     unsigned char storage[0x44];
 public:
@@ -194,4 +190,3 @@ extern "C" void *ItemSelect_Init(void *selfArg, void *__vt__9clCGameKP, int mode
     }
     return self;
 }
-#pragma cplusplus off

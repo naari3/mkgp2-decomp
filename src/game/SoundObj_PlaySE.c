@@ -50,4 +50,3 @@ void SoundObj_PlaySE(SoundObj *self, int ofs)
     }
 }
 
-#pragma exceptions reset

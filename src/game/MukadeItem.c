@@ -236,7 +236,6 @@ void MukadeItem_Tick_HeldAndHoming_3839(Item *item, State *state)
         break;
     }
 }
-#pragma use_lmw_stmw reset
 
 void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
 {

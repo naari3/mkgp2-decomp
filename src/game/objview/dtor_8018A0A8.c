@@ -74,4 +74,3 @@ OctNode *dtor_8018A0A8(OctNode *n, short flag) {
     }
     return n;
 }
-#pragma auto_inline reset

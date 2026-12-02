@@ -21,4 +21,3 @@ void *dtor_80036E40(void *this, short flag) {
     }
     return this;
 }
-#pragma exceptions reset

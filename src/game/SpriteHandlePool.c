@@ -366,7 +366,6 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
         }
     }
 }
-#pragma use_lmw_stmw reset
 
 extern "C" void SpriteHandle_DrawLayer(int type) {
     ScopedAccum accum(1);

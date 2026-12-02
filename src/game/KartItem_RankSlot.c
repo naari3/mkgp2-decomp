@@ -46,4 +46,3 @@ int KartMovement_CalcFinishPosition(RankKart *kart, unsigned char finished) {
     return kart->rankSlot;
 }
 
-#pragma exceptions reset

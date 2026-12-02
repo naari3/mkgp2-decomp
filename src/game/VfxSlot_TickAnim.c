@@ -52,4 +52,3 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
         }
     }
 }
-#pragma exceptions reset

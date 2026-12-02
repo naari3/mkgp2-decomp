@@ -1,5 +1,4 @@
 #include "game/RumbleUpdate_private.h"
-#pragma exceptions on
 extern "C" void RumbleUpdate() {
     int ch;
     RumbleUpdateState *cursor;

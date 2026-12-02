@@ -7,7 +7,6 @@
 
 extern char s_clCDispInterface[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 void *sdata_806D09E8_data_804F2060[3] = {

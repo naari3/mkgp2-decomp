@@ -199,4 +199,3 @@ void Object_SetJObjPositionXYZ(ObjectRotationView *object, float position_x,
         }
     }
 }
-#pragma exceptions reset

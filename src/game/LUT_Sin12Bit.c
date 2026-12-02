@@ -17,4 +17,3 @@ extern const float g_sinLut[];
 float LUT_Sin12Bit(float angle) {
     return g_sinLut[(int)(lbl_806D9270 * angle) & 0xFFF];
 }
-#pragma exceptions reset

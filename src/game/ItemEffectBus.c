@@ -49,21 +49,18 @@ void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask)
     }
     bus->mask = mask;
 }
-#pragma exceptions reset
 
 /* Contiguous incumbent dtor at 0x80091284; folded into this TU so the
  * promoted split remains a single uninterrupted .text range. */
 extern void MemoryManager_TimedFree(void *this);
 void *dtor_80091284(void *bus, short deleting);
 
-#pragma exceptions on
 void *dtor_80091284(void *bus, short deleting)
 {
     if (bus != 0 && deleting > 0)
         MemoryManager_TimedFree(bus);
     return bus;
 }
-#pragma exceptions reset
 
 /* === extracted from auto_03_800912C0_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -80,7 +77,6 @@ extern unsigned int lbl_806D34B0;
 void ItemEffectBus_Init(ItemEffectBus *bus, void *driver);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_Init(ItemEffectBus *bus, void *driver)
 {
     bus->driver = driver;
@@ -95,7 +91,6 @@ void ItemEffectBus_Init(ItemEffectBus *bus, void *driver)
     bus->field4C = 0;
     bus->tornadoCooldown = 0;
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_ClearB_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -124,7 +119,6 @@ extern const ItemEffectMask lbl_806D34F0;
 void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags)
 {
     ItemEffectMask clear = 0;
@@ -155,7 +149,6 @@ void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags)
     }
     ItemEffectBus_Commit(bus, bus->mask & ~clear);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_Regist_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -174,7 +167,6 @@ void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags)
 void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *bus, float x, float y, float z);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *bus, float x, float y, float z)
 {
     bus->bonkPosition[0] = x;
@@ -183,7 +175,6 @@ void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *bus, float x, float y, fl
     bus->bonkPending = 1;
     ItemEffectBus_Commit(bus, bus->mask | 0x100000000ULL);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_ApplyI_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -258,7 +249,6 @@ static inline void ItemEffectBus_ClearBits(ItemEffectBus *bus, unsigned int flag
     ItemEffectBus_Commit(bus, bus->mask & ~clear);
 }
 
-#pragma exceptions on
 void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
 {
     unsigned int bits = 0;
@@ -418,7 +408,6 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     }
     ItemEffectBus_ClearBits(bus, bits);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_ApplyI_text_1 === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -446,7 +435,6 @@ void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 
 /* --- asm function bodies (.text order = fn address order) --- */
-#pragma exceptions on
 void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int mode)
 {
     ItemEffectMask add = 0;
@@ -567,7 +555,6 @@ void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int
     add |= bus->mask;
     ItemEffectBus_Commit(bus, add);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_ArmTor_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -586,7 +573,6 @@ void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int
 int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus)
 {
     bus->tornadoCooldown = 1;
@@ -596,7 +582,6 @@ int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus)
     if (bus->mask & 0x80ULL) return 0;
     return (bus->mask & 0x100000000000000ULL) == 0;
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_ApplyI_text_2 === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -630,7 +615,6 @@ extern const ItemEffectMask lbl_806D3568;
 void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item)
 {
     ItemEffectMask mask = bus->mask;
@@ -716,7 +700,6 @@ void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item)
     }
     ItemEffectBus_Commit(bus, mask);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_ClearM_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -735,12 +718,10 @@ void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item)
 void ItemEffectBus_ClearMask(ItemEffectBus *bus, ItemEffectMask mask);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_ClearMask(ItemEffectBus *bus, ItemEffectMask mask)
 {
     ItemEffectBus_Commit(bus, bus->mask & ~mask);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_OrMask_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -759,12 +740,10 @@ void ItemEffectBus_ClearMask(ItemEffectBus *bus, ItemEffectMask mask)
 void ItemEffectBus_OrMask(ItemEffectBus *bus, ItemEffectMask mask);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_OrMask(ItemEffectBus *bus, ItemEffectMask mask)
 {
     ItemEffectBus_Commit(bus, mask | bus->mask);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_TickTo_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -781,7 +760,6 @@ extern const ItemEffectMask lbl_806D3570;
 void ItemEffectBus_TickTornadoCooldown(ItemEffectBus *bus);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_TickTornadoCooldown(ItemEffectBus *bus)
 {
     ItemEffectMask clear = 0xC000000000000000ULL;
@@ -793,7 +771,6 @@ void ItemEffectBus_TickTornadoCooldown(ItemEffectBus *bus)
     }
     ItemEffectBus_Commit(bus, bus->mask & ~clear);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_Snapsh_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -812,13 +789,11 @@ void ItemEffectBus_TickTornadoCooldown(ItemEffectBus *bus)
 void ItemEffectBus_SnapshotAndClearSpawnFlags(ItemEffectBus *bus);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_SnapshotAndClearSpawnFlags(ItemEffectBus *bus)
 {
     bus->snapshot = bus->mask;
     ItemEffectBus_Commit(bus, bus->mask & 0xFFFFFFFFFFFF3EFFULL);
 }
-#pragma exceptions reset
 
 /* === extracted from auto_ItemEffectBus_Snapsh_text_1 === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -840,7 +815,6 @@ extern unsigned int lbl_806D34B0;
 void ItemEffectBus_SnapshotAndFullReset(ItemEffectBus *bus);
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_SnapshotAndFullReset(ItemEffectBus *bus)
 {
     bus->snapshot = bus->mask;
@@ -852,5 +826,4 @@ void ItemEffectBus_SnapshotAndFullReset(ItemEffectBus *bus)
     bus->position[1] = 0.0f;
     bus->position[2] = 0.0f;
 }
-#pragma exceptions reset
 

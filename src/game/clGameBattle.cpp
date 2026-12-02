@@ -562,7 +562,6 @@ void VSMode_Init(void* self_)
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = VSMode_FrameUpdate_bss_806D12F4;
 }
-#pragma use_lmw_stmw reset
 }
 #undef CarObject_GetRenderObj
 #undef CarObject_GetTransformMatrix
@@ -622,7 +621,6 @@ void HitMessageOverlay_Destroy();
 
 
 }
-#pragma use_lmw_stmw on
 clGameBattle::~clGameBattle() {
     BtModeView *self = (BtModeView *)this;
     VoiceSystem_Shutdown();
@@ -696,7 +694,6 @@ clGameBattle::~clGameBattle() {
         ProcessSystemTick((int)"all rom free!");
     }
 }
-#pragma use_lmw_stmw reset
 /* ==== VSMode_FrameUpdate ==== */
 #define CObj_ApplyScissor CObj_ApplyScissor_p0
 #define CObj_LoadProjMatrix CObj_LoadProjMatrix_p0
@@ -942,7 +939,6 @@ static inline void VsSeedRandom(void)
     ReplayRandCursor_Reset(REG_ARGS1(0)); /* the callee ignores its parameter */
 }
 
-#pragma use_lmw_stmw on
 
 struct VsSyncBits {
     unsigned char phase : 5;
@@ -1470,7 +1466,6 @@ int clGameBattle::Update()
     return -2;
 }
 #undef self
-#pragma use_lmw_stmw reset
 #undef CObj_ApplyScissor
 #undef CObj_LoadProjMatrix
 #undef HSD_RandSeedPtr

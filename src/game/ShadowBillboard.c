@@ -978,6 +978,5 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
 
 #pragma cplusplus reset
 C_REGION_BEGIN
-#pragma exceptions reset
 C_REGION_END
 

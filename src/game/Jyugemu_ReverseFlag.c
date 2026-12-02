@@ -48,4 +48,3 @@ int Jyugemu_ReverseFlag_Render(JyugemuReverseFlag *self) {
     Object_RenderJObjTree(jobj, 7);
     return 1;
 }
-#pragma exceptions reset

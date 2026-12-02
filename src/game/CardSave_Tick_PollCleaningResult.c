@@ -80,4 +80,3 @@ int CardSave_Tick_PollCleaningResult(void)
     }
     return 0;
 }
-#pragma exceptions reset

@@ -28,4 +28,3 @@ float Vec3_ToPitch(const float *v) {
 float Vec3_HorizontalMagnitude(const float *v) {
     return Vec3_sqrtf(v[0] * v[0] + v[2] * v[2]);
 }
-#pragma exceptions reset

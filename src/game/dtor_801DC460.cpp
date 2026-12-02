@@ -1,5 +1,4 @@
 /* Owning holder whose throw() destructor deletes the held object. */
-#pragma exceptions on
 class Owned801DC460 {
 public:
     ~Owned801DC460();

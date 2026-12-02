@@ -111,4 +111,3 @@ int PlayStats_PublishStatsBlockShadow(void)
     return 1;
 }
 
-#pragma exceptions reset

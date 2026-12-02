@@ -41,7 +41,6 @@ typedef struct ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool {
     char s_088[24];
 } ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const char DbgScene08_AtrTest_Ctor_rodata_8032D098[472] = {

@@ -39,4 +39,3 @@ int TCPConn_Reset(TCPConnResetView *conn) {
     }
     return ret;
 }
-#pragma exceptions reset

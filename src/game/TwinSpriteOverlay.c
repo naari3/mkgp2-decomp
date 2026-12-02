@@ -217,4 +217,3 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
     }
 }
 
-#pragma exceptions reset

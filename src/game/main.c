@@ -52,4 +52,3 @@ void main(void) {
     FlowDispatcher_Dtor(scene, 1);
     Game_Shutdown();
 }
-#pragma exceptions reset

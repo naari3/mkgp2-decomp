@@ -21,7 +21,6 @@ typedef struct sdata_806D0728_rodata_803F08B4_Pool {
     int i_110;
 } sdata_806D0728_rodata_803F08B4_Pool;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 const sdata_806D0728_rodata_803F08B4_Pool sdata_806D0728_rodata_803F08B4 = {

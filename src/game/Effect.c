@@ -115,6 +115,5 @@ void Effect_SmokeCloud_DriveSubslots(SmokePuff *e, SmokeVec pos, SmokeVec dir, f
         }
     }
 }
-#pragma exceptions reset
 
 #include "src/game/Effect_SmokeCloud_Update.inc"

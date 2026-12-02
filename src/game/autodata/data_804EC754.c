@@ -8,7 +8,6 @@
 extern char data_804EC754_data_804EC71C[];
 extern char data_804EC754_data_806D02E8[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 /* element type read off the values (all small integers), not from code */

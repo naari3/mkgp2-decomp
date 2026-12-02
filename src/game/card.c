@@ -12,4 +12,3 @@ void card_backup(void)
         Backup_CopyToPublished();
     }
 }
-#pragma use_lmw_stmw reset

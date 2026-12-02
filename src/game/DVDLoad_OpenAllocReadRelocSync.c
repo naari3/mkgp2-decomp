@@ -161,5 +161,3 @@ fail:
     return 0;
 }
 
-#pragma use_lmw_stmw reset
-#pragma exceptions reset

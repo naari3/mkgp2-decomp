@@ -11,4 +11,3 @@ void Scene3D_GetCameraPos(Scene3DView *scene3d, float *fov, float *aspect) {
         HSD_CObjGetPerspective(scene3d->camera, fov, aspect);
     }
 }
-#pragma exceptions reset

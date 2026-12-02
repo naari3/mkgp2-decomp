@@ -60,7 +60,6 @@ int ISESlot_Init(ISESlot *self, struct KartDriver *owner, int mode, int ownerSlo
     return 1;
 }
 
-#pragma exceptions on
 void *ISESlot_Dtor(ISESlot *self, short freeFlag) {
     if (self != 0) {
         if (self->active != 0) {
@@ -76,16 +75,13 @@ void *ISESlot_Dtor(ISESlot *self, short freeFlag) {
     }
     return self;
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void ISESlot_Construct(ISESlot *self) {
     self->owner = 0;
     self->kartIdx = 0;
     self->item = 0;
     self->active = 0;
 }
-#pragma exceptions reset
 
 struct CoinJumpFlasher_Partial {
     unsigned char pad_0x00[0x20];
@@ -98,7 +94,6 @@ struct CoinJumpFlasher_Partial {
 
 extern void FinalLapCoinJump_SetEnable(void *coinSystem, int enabled);
 
-#pragma exceptions on
 void CoinJumpFlasher_Toggle(CoinJumpFlasher_Partial *self) {
     if (self->armed != 0) {
         if (self->togglePhase == 1) {
@@ -109,10 +104,7 @@ void CoinJumpFlasher_Toggle(CoinJumpFlasher_Partial *self) {
         FinalLapCoinJump_SetEnable(self->coinSystem, self->togglePhase);
     }
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 void CoinJumpFlasher_SetArmed(CoinJumpFlasher_Partial *self, unsigned char armed) {
     self->armed = armed;
 }
-#pragma exceptions reset

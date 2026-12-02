@@ -16,7 +16,6 @@ extern unsigned char IsSpawnTableTerminator(const SpawnPoint *);
 extern void DebugPrintf(const char *, ...);
 extern void *FUN_8003b120(int);
 }
-#pragma exceptions on
 PointList::PointList(const SpawnPoint *spawn) {
     PointList *l = this;
     Vec points[20];

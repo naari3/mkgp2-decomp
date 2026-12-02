@@ -33,7 +33,6 @@ extern unsigned char lbl_806D813C[5];
  * 0x8014E0C4..0x80157940: scene objects (kart/driver demo scene, menu
  * panels and their list helpers).
  */
-#pragma cplusplus on
 
 
 
@@ -2469,7 +2468,6 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
 extern "C" void *CardBrowseList_ctor(void *l);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
-#pragma auto_inline on
 
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
@@ -4342,7 +4340,6 @@ void clCSPartsSales2::Draw() {
     PreviewModel_RenderLayer(7);
     SpriteHandle_DrawSingleLayer(6);
 }
-#pragma use_lmw_stmw off
 void clCSPartsSales2::Release() {
     delete this;
 }
@@ -4405,7 +4402,6 @@ unsigned char clCSPartsSales2::IsDone() {
     unsigned char *o = (unsigned char *)this;
     return o[0x10];
 }
-#pragma use_lmw_stmw on
 extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
     int i;
 
@@ -4543,7 +4539,6 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
         break;
     }
 }
-#pragma use_lmw_stmw off
 void clCSPartsRogo2::Update() {
     SprSlot_ClearAll();
     if (sprite != 0) {
@@ -5090,7 +5085,6 @@ void clCSSceneAttract::Draw() {
         HSD_StateInvalidate(-1);
     }
 }
-#pragma use_lmw_stmw on
 clCSPartsSales::clCSPartsSales(int a)
 {
     unsigned int j;
@@ -5178,14 +5172,12 @@ clCSPartsSales::clCSPartsSales(int a)
     PreloadItemResources(0x39);
     PreloadItemResources(8);
 }
-#pragma use_lmw_stmw off
 #pragma auto_inline off
 extern "C" void *clCSPartsSales_Create(int a) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
 }
-#pragma use_lmw_stmw on
 #pragma auto_inline on
 extern "C" List *LayerList_dtor(List *self, short flag)
 {
@@ -5273,7 +5265,6 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
 extern "C" void *SceneCache_AcquireNormal(void *p0, int p1) {
     return SceneCache_Acquire((SceneCacheList *)p0, p1, 0);
 }
-#pragma auto_inline on
 clCSPartsExplain::clCSPartsExplain()
 {
     int i;
@@ -5337,7 +5328,6 @@ clCSPartsExplain::clCSPartsExplain()
         }
     }
 }
-#pragma auto_inline off
 extern "C" void *clCSPartsExplain_Create(void)
 {
     Frame_PostDrawOverlay();

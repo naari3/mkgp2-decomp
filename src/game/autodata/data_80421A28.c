@@ -11,7 +11,6 @@ typedef struct ScaleKey {
     float v[9];
 } ScaleKey;
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 ScaleKey lbl_80421A28[2] = {

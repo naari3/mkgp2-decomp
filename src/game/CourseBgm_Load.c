@@ -38,7 +38,6 @@ extern int   lbl_806D10E4;               /* .sbss 0x806D10E4 (cursor reset) */
 extern int   lbl_806CEEF8;               /* .sdata 0x806CEEF8 (state) */
 extern int   lbl_806CEEFC;               /* .sdata 0x806CEEFC (reset) */
 
-#pragma exceptions on
 void CourseBgm_Load(void) {
     char *path;
     int *p;
@@ -60,4 +59,3 @@ void CourseBgm_Load(void) {
     lbl_806CEEFC = -1;
     lbl_806D10E4 = 0;
 }
-#pragma exceptions reset

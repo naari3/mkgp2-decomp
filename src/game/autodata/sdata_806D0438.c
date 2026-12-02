@@ -26,7 +26,6 @@ extern char sdata_806D0410_data_804EDBC8[];
 extern char sdata_806D0410_data_804EDBF4[];
 extern char sdata_806D0410_data_804EDC20[];
 
-#pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
 int winBonus = -1;

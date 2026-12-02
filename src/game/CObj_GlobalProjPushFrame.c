@@ -137,4 +137,3 @@ clCamera::clCamera(const char *name) {
 }
 
 
-#pragma cplusplus reset

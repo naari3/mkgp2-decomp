@@ -15,7 +15,6 @@
 
 extern int KartItem_GetOrAssignId(void *kartItem);
 
-#pragma exceptions on
 void PathManager_RefreshFinishPositions(int self) {
     int cursor;
     int playerIdx;
@@ -31,4 +30,3 @@ void PathManager_RefreshFinishPositions(int self) {
         cursor += 0x98;
     } while (playerIdx < 8);
 }
-#pragma exceptions reset

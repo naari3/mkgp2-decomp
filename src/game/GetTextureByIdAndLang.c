@@ -17,7 +17,6 @@ extern int isJapanese(void);
 extern void *lbl_806CF640;
 extern void *lbl_8048E548[0xA0][2];
 
-#pragma exceptions on
 void *GetTextureByIdAndLang(unsigned int id, int lang) {
     if (id >= 0xA0) {
         return lbl_806CF640;
@@ -27,4 +26,3 @@ void *GetTextureByIdAndLang(unsigned int id, int lang) {
     }
     return lbl_8048E548[id][lang];
 }
-#pragma exceptions reset
