@@ -1,4 +1,6 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/BobItemWork.h"
+#include "game/types/Vec.h"
 
 extern void ItemTracker_AcquireLock(void *self);
 extern void ItemTracker_SetTrackPhase(void *self, int enable);
@@ -20,112 +22,112 @@ extern void SpriteSlot_Container_Free(void *self);
 extern double sin(double);
 extern const double lbl_806D6BD8;
 
-void fn_80118858(char *self, char *sub)
+void fn_80118858(ItemObject *self, BobItemWork *sub)
 {
     float groundY;
-    Vec3 wallN;
-    Vec3 wallPos;
+    Vec wallN;
+    Vec wallPos;
     int collision;
     int alias;
     int lastHit;
     float s;
     float g;
 
-    switch (*(signed char *)(self + 0xca)) {
+    switch (self->subStep) {
     case 0:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self[0x8d] = 1;
-        self[0x3c] = 1;
-        *(int *)(sub + 4) = 900;
-        *(int *)(sub + 8) = 0;
-        *(int *)(sub + 0xc) = 10;
-        *(float *)(sub + 0x14) = 0.0f;
-        self[0xca]++;
+        self->hitState = 1;
+        self->sprite.castShadow = 1;
+        sub->timers[0] = 900;
+        sub->timers[1] = 0;
+        sub->timers[2] = 10;
+        sub->phase = 0.0f;
+        self->subStep++;
         ItemHitRegistry_AddEntry(self);
     case 1:
-        if (*(unsigned int *)(sub + 0xc) == 0) {
-            *(float *)(self + 0xb8) = 0.0f;
-            *(float *)(self + 0xc0) = 0.0f;
-            self[0xca]++;
+        if (sub->timers[2] == 0) {
+            self->velocity.x = 0.0f;
+            self->velocity.z = 0.0f;
+            self->subStep++;
         }
         break;
     case 2:
         break;
     }
-    *(float *)(self + 0xbc) = -1.0f;
+    self->velocity.y = -1.0f;
     Item_DecayVelocityScalar(self, 1.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
     case 1:
-        lastHit = *(signed char *)(self + 0xca) == 2;
-        alias = ItemAlias_HitRemapLookup(*(int *)(self + 8));
-        fn_801B1D5C(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self), alias, !!lastHit);
-        *(void **)(sub + 0x9c) = ItemTracker_GetTargetKart(self);
+        lastHit = self->subStep == 2;
+        alias = ItemAlias_HitRemapLookup(self->kind);
+        fn_801B1D5C(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
+        sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self[0x8d] = 0;
-        GetSpawnPosition((float *)(self + 0xb8), 0.0f, 0.0f, 0.0f);
-        self[0xc8] = 2;
-        self[0xc9] = 0;
-        self[0xcb] = 0;
+        self->hitState = 0;
+        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+        self->state = 2;
+        self->step = 0;
+        self->mode = 0;
         return;
     case 2:
-        fn_801B1660(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
+        fn_801B1660(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_ReleaseLock(self);
-        self[0x8d] = 0;
-        GetSpawnPosition((float *)(self + 0xb8), 0.0f, 0.0f, 0.0f);
-        self[0xc8] = 2;
-        self[0xc9] = 0;
-        self[0xcb] = 1;
+        self->hitState = 0;
+        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+        self->state = 2;
+        self->step = 0;
+        self->mode = 1;
         return;
     case 3:
-        fn_801B158C(*(void **)(sub + 0x98), ItemTracker_GetTargetKart(self));
+        fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_SetTrackPhase(self, 0);
-        *(int *)(sub + 8) = 5;
+        sub->timers[1] = 5;
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    if (*(unsigned int *)(sub + 8) == 0) {
+    if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)*(unsigned char *)(self + 0x8d) == 2) {
+    if ((int)self->hitState == 2) {
         ItemTracker_ReleaseLock(self);
-        self[0x8d] = 0;
-        GetSpawnPosition((float *)(self + 0xb8), 0.0f, 0.0f, 0.0f);
-        if ((int)*(unsigned char *)(self + 0x8e) == 1) {
-            self[0xc8] = 2;
-            self[0xc9] = 0;
-            self[0xcb] = 4;
+        self->hitState = 0;
+        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+        if ((int)self->hitSource == 1) {
+            self->state = 2;
+            self->step = 0;
+            self->mode = 4;
             return;
         }
-        self[0xc8] = 2;
-        self[0xc9] = 0;
-        self[0xcb] = 6;
+        self->state = 2;
+        self->step = 0;
+        self->mode = 6;
         return;
     }
     if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
-        *(float *)(self + 0xa0) = wallPos.x;
-        *(float *)(self + 0xa8) = wallPos.z;
+        self->position.x = wallPos.x;
+        self->position.z = wallPos.z;
     }
     Item_AdvanceFallingDrop(self, 0, &groundY, 0.0f);
-    s = sin(0.017453289f * (3.6e+02f * *(float *)(sub + 0x14)));
-    *(float *)(self + 0xa4) = *(float *)(self + 0xa4) - (lbl_806D6BD8 * s + lbl_806D6BD8);
-    if (*(float *)(self + 0xa4) + *(float *)(self + 0xbc) < 8.0f + groundY) {
-        *(float *)(self + 0xa4) = 8.0f + groundY;
-        *(float *)(self + 0xbc) = 0.0f;
+    s = sin(0.017453289f * (3.6e+02f * sub->phase));
+    self->position.y = self->position.y - (lbl_806D6BD8 * s + lbl_806D6BD8);
+    if (self->position.y + self->velocity.y < 8.0f + groundY) {
+        self->position.y = 8.0f + groundY;
+        self->velocity.y = 0.0f;
     }
-    *(float *)(sub + 0x14) += 0.01f;
-    if (1.0f <= *(float *)(sub + 0x14)) {
-        *(float *)(sub + 0x14) = 0.0f;
+    sub->phase += 0.01f;
+    if (1.0f <= sub->phase) {
+        sub->phase = 0.0f;
     }
-    s = sin(0.017453289f * (3.6e+02f * *(float *)(sub + 0x14)));
-    *(float *)(self + 0xa4) = *(float *)(self + 0xa4) + (lbl_806D6BD8 * s + lbl_806D6BD8);
-    if (ItemHitRegistry_RemoveEntry(self, *(int *)(sub + 4), 0)) {
+    s = sin(0.017453289f * (3.6e+02f * sub->phase));
+    self->position.y = self->position.y + (lbl_806D6BD8 * s + lbl_806D6BD8);
+    if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
         ItemTracker_ReleaseLock(self);
-        self[0x8d] = 0;
-        GetSpawnPosition((float *)(self + 0xb8), 0.0f, 0.0f, 0.0f);
+        self->hitState = 0;
+        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
     }

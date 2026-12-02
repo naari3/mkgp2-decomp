@@ -4,9 +4,10 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the item with model 0x82 (fn_80118438):
- * held (fn_80118230), then floating and bobbing on a sine wave
- * (fn_80117E08); on a hit it orbits the kart it hit. */
+/* Work area (ItemObject::work) of the bobbing items: model 0x82
+ * (fn_80118438; held by fn_80118230, floating on a sine wave in
+ * fn_80117E08) and model 0x90 (fn_80118C64, flying by fn_80118858).
+ * On a hit they orbit the kart they hit. */
 typedef struct BobItemWork BobItemWork;
 struct BobItemWork {
     /* 0x000 */ unsigned char pad_000[0x4];
@@ -17,7 +18,7 @@ struct BobItemWork {
     /* 0x040 */ unsigned char pad_040[0x54];
     /* 0x094 */ void *owner;
     /* 0x098 */ KartDriver *driver;
-    /* 0x09C */ unsigned char pad_09C[0x4];
+    /* 0x09C */ KartDriver *target;
     /* 0x0A0 */ signed char launch;
 };
 
