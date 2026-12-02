@@ -5,10 +5,12 @@
  * (spawn / active / release); while active it alternates between the carry
  * phase (item orbits above the holder's kart) and the release phase (glow
  * effects on every other kart holding an item, then the item drifts away).
- * `sub` is the per-item state block at self->work.
+ * `sub` is the item's common work area.
  */
 
+#include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
+#include "game/types/RaceContextSlot.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
@@ -16,11 +18,11 @@ typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
 extern float BuildOrientationFromYaw(float yaw);
-extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(char *));
+extern DrawEffect *DrawEffect_SpawnDirect(void *callback);
 extern void Effect_CompoundRing_PlaceChildren(unsigned char *ring, Mtx34 *m, float yaw, float scale, float alpha);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern double sin(double x);
-extern void *GetRaceContextPtr(void);
+extern RaceContextSlot *GetRaceContextPtr(void);
 extern void Item_DecayVelocityScalar(ItemObject *item, float k);
 #ifdef __MWERKS__
 extern void Item_RenderHandheldByCharacter(ItemObject *item, Vec ofs, Vec rot, int flag, float scale);
@@ -46,7 +48,7 @@ extern void Mtx44_TransformVec3(void *, Mtx44, Vec *);
 static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx44_TransformVec3(out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-extern int *RaceContextSlot_GetIfAlive(void *sub, int idx);
+extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *sub, int idx);
 extern void SpriteSlot_Container_Free(ItemObject *item);
 extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
@@ -60,7 +62,7 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #endif
 extern void SpriteSlot_TickAnim(void *slot);
 extern void Effect_KartAuraCompound_Update(char *self);
-extern void Effect_KartGlow_Update(char *self);
+extern void Effect_KartGlow_Update(DrawEffect *self);
 
 extern const char lbl_8032F580[];
 extern Vec HeartCompoundItem_TickCarryPhase_data_804216F8;
@@ -87,9 +89,9 @@ extern const double lbl_806D6078;
 void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
     int i;
-    int *slot;
-    void *kart;
-    unsigned char *eff;
+    RaceContextSlot *slot;
+    KartDriver *kart;
+    DrawEffect *eff;
 
     switch (self->subStep) {
     case 0:
@@ -99,20 +101,20 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[0] = 10;
         sub->timers[1] = 20;
         if (sub->fx != 0) {
-            *(signed char *)(sub->fx + 0x190) = 1;
+            ((DrawEffect *)sub->fx)->flags[0] = 1;
         }
         for (i = 0; i < 0x80; i++) {
             slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
-            if (slot != 0 && ((unsigned int)slot[0] <= 3 || slot[0] == 6)) {
-                kart = *(void **)(slot + 0xB4 / 4);
+            if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
+                kart = slot->ownerKart;
                 if (sub->driver != kart && KartMovement_GetCurrentItemId(kart) != -1) {
                     int j;
 
                     for (j = 0; j < 6; j++) {
                         eff = DrawEffect_SpawnDirect(Effect_KartGlow_Update);
-                        *(float *)(eff + 0x150) = lbl_806D6064 * j;
-                        *(int *)(eff + 0x180) = 0x28;
-                        *(void **)(eff + 0x11C) = kart;
+                        eff->param[0] = lbl_806D6064 * j;
+                        eff->timers[0] = 0x28;
+                        eff->driver = kart;
                     }
                 }
             }
@@ -122,8 +124,8 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->timers[1] == 0) {
             for (i = 0; i < 0x80; i++) {
                 slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
-                if (slot != 0 && ((unsigned int)slot[0] <= 3 || slot[0] == 6)) {
-                    void *other = *(void **)(slot + 0xB4 / 4);
+                if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
+                    KartDriver *other = slot->ownerKart;
 
                     if (sub->driver != other && KartMovement_GetCurrentItemId(other) != -1) {
                         ItemObject_DispatchVtable18_GetState(other);
@@ -224,13 +226,13 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
 
 void HeartCompoundItem_Update(ItemObject *self) {
     Mtx34 jm;
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, HeartCompoundItem_Update_data_806CF3C8);
         self->sprite.flags = 4;
-        sub->fx = DrawEffect_SpawnDirect(Effect_KartAuraCompound_Update);
+        sub->fx = (unsigned char *)DrawEffect_SpawnDirect(Effect_KartAuraCompound_Update);
         self->state = 1;
         self->step = 0;
         self->subStep = 0;
@@ -248,7 +250,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
         break;
     case 3:
         if (sub->fx != 0) {
-            *(signed char *)(sub->fx + 0xC9) = 2;
+            ((DrawEffect *)sub->fx)->finished = 2;
         }
         sub->fx = 0;
         sub->driver->noItems = 0;
