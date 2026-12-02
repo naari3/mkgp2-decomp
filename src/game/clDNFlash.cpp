@@ -88,7 +88,7 @@ template <class T> T Max(const T &a, const T &b) {
 
 #define BOX(i) DNFlash_tail_rodata_803D07BC[i]
 /* Bounds of the trigger boxes. Dynamically initialized: the compiler's
- * static initializer is fn_80228D64, Min<float> / Max<float> follow it. */
+ * static initializer is __sinit_clDNFlash_cpp, Min<float> / Max<float> follow it. */
 const Vec3f lbl_804EE008[4] = {
     { Min(BOX(0).a.x, BOX(0).b.x), 0.0f, Min(BOX(0).a.z, BOX(0).b.z) },
     { Min(BOX(1).a.x, BOX(1).b.x), 0.0f, Min(BOX(1).a.z, BOX(1).b.z) },

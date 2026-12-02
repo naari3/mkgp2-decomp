@@ -147,7 +147,7 @@ Q146|WarpDashMgr_Init | game/WarpDashMgr_Init | 94.48 | Data layout / TU split p
 Q147|__ct__15clStaffrollTaskFi (ResultPartY ctor) | game/resultscene/resultscene | 97.75 | Data layout / TU split problems
 Q148|fn_8015CD74 | game/resultscene/resultscene | 98.08 | Data layout / TU split problems
 Q149|fn_801E35FC | game/fn_801DEF94 | 86.79 | Data layout / TU split problems
-Q150|AI_AdjustThunks (and the AI TU ending at __sinit fn_801E8C7C) | game/AI_AdjustThunks + the AI TUs before it | 100 (TU NonMatching) | Data layout / TU split problems
+Q150|AI_AdjustThunks (and the AI TU ending at __sinit __sinit_clEnemyThink_cpp) | game/AI_AdjustThunks + the AI TUs before it | 100 (TU NonMatching) | Data layout / TU split problems
 Q151|fn_80204218 (SceneListImpl::Draw) | game/anon_80203EA0_nm2 | 98.42 | Control-flow / branch shape
 Q152|fn_8020A788, fn_8020A6CC (Tween Value) | game/anon_80209FA4_nm3 / _nm2 |  | Control-flow / branch shape
 Q153|fn_80288BCC | triforce/ambackup_nm3 | 92.94 | Control-flow / branch shape

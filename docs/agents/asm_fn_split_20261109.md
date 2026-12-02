@@ -202,7 +202,7 @@ still nothing to convert.
 | 8009E0D4 | 5032 | game/VSMode_FrameUpdate.c | VSMode_FrameUpdate |
 | 8009F814 | 3516 | game/VSMode_FrameUpdate.c | VSMode_Init |
 | 800A981C | 368 | game/auto_800A8F4C_block.c | WarpZone_CheckEntry |
-| 801232E0 | 412 | game/ZoneList.c | fn_801232E0 |
+| 801232E0 | 412 | game/ZoneList.c | __sinit_MiniGame_c |
 | 801289B8 | 3260 | game/NokoNoko_801287F8.cpp | NokoNokoChallenge_Update |
 | 8012C538 | 8548 | game/CGameCoin_8012BF5C.cpp | CGameCoin_Update |
 | 80135EFC | 588 | game/RivalRun.c | RivalRun_UpdatePathFollower |

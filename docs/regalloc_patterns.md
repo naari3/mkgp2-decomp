@@ -3926,7 +3926,7 @@ No arrangement of in-place definitions gives the target order (tried: implicit, 
 
 Also: after turning an asm function with a hand-written extab into C++, run `tools/extab_renumber.py SRC --write` until it prints ok (the `@N` renames shift), and filter traces by the mangled name (`__ct__9HudResSetFiii`), not the renamed symbol.
 
-## 121. `stmw` in the prologue and stores into the unit's own tables: make the tables const (fn_801232E0, static initializer of MiniGame.c, asm -> C++, 7 -> 100, GC/1.3.2, 12-01)
+## 121. `stmw` in the prologue and stores into the unit's own tables: make the tables const (__sinit_MiniGame_c, static initializer of MiniGame.c, asm -> C++, 7 -> 100, GC/1.3.2, 12-01)
 
 The function is a compiler-generated static initializer: 24 step tables in `.data` end with a copy of one of four `{-1, -1}` constants from `.sdata2`, which is not a constant expression for this compiler, so the last entry of each table is filled at start-up (24 pairs of load + store, r14..r31 saved with `stmw`). Written as real initialized data (`extern MiniGameStep tbl[6] = { {..}, .., kStepEnd0 };`) the source gave all 103 instructions, but 33 lines were in another order: the target starts with the `lis`/`addi` of the table base and the first loads before `stwu`/`stmw`, ours did the prologue first.
 

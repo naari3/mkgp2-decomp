@@ -9,7 +9,7 @@
  * player's row and column, and a burst plays when the player drives through
  * one of four trigger boxes in the right direction. The TU owns .rodata
  * 0x803D0390..0x803D08A8, addressed off one hoisted base. The trigger box
- * bounds are dynamically initialized (fn_80228D64 is the static
+ * bounds are dynamically initialized (__sinit_clDNFlash_cpp is the static
  * initializer, Max<float> / Min<float> follow it).
  */
 

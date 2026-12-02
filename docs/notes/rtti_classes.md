@@ -701,7 +701,7 @@ three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
   both had to go. Units that use clMapEffectParts need
   `"Enable__16clMapEffectPartsFi": "fn_8016A26C"` in their renames.
 - **A static initializer with weak helpers after it is a dynamically
-  initialized table.** `fn_80228D64` (in `.ctors`) stored only x and z of
+  initialized table.** `__sinit_clDNFlash_cpp` (in `.ctors`) stored only x and z of
   two `Vec3f[4]` in `.data`, through `fn_80228F98` (min) and `fn_80228F80`
   (max) that sit after it. The original is
   `const Vec3f lo[4] = { { Min(a.x, b.x), 0.0f, Min(a.z, b.z) }, ... }`
@@ -2087,7 +2087,7 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
 - (Text order solved 2026-12-02, no text_order entry.) With `-sym on` the
   weak `~clEnemyItemInterface` is the .text of
   game/types/clEnemyItemInterface.h and the AIOwn destructors that of
-  game/AIOwn.h, so both land after the constructor. fn_801E8C7C is the real
+  game/AIOwn.h, so both land after the constructor. __sinit_clEnemyThink_cpp is the real
   `__sinit_clEnemyThink_cpp` of two globals initialized from the float
   constants (`float lbl_806D1910 = lbl_806DA3C0;`, .sbss 806D1910..1918 now
   in this unit's split); being compiler-generated it and the `this -= 12`
@@ -2127,7 +2127,7 @@ RTTI records, the three names, and the weak `VHolder<EnemyRunPath>` dtor.
   land after their first user instead.
 - **The sinit is real.** The seven floats at 0x806D1930 are this TU's
   globals initialised from `.sdata2` constants; defining them here makes the
-  compiler's `__sinit_clEnemyRunInterface_cpp` (= fn_801F0C80) the last
+  compiler's `__sinit_clEnemyRunInterface_cpp` (= __sinit_clEnemyRunInterface_cpp) the last
   function, after the Type1 dtor, as in the target. The TU now owns `.sbss`
   0x806D1930..0x806D194C (the rival-avoidance function statics after it are
   still dtk's).
@@ -2368,7 +2368,7 @@ compiler emits all six tables, base lists, RTTI records and names.
 
 ### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
 
-**Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer fn_801232E0 compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
+**Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer __sinit_MiniGame_c compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
 
 `clCGame : clJobRunner` (float x4) now lives in `MiniGameBase.cpp`, flags
 `-Cpp_exceptions on -RTTI on -rostr`. `~clCGame` is declared first, so it is
