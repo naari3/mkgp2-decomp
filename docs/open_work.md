@@ -1480,6 +1480,19 @@ piece of the port's C++ ABI bridge) and from typed members.
   whose constructor the extab json maps to a real class were given that
   class name where no header already defines it (clCSSceneTest had six
   clCSParts* names swapped).
+  Night of 12-02: card receipt/save/cleaning flags (g_receipt*, g_cardSave*,
+  g_cleaning*), the test-mode item tables are typed `struct MenuItem
+  g_<page>Items[]`, attract tables g_attractScript{Jp,Export,NoCard},
+  g_sales*, DemoCream folded into VObjPair, and the clMnCard*/clMnSystem*
+  fn_ symbols carry their mangled names. Still open in lane 2: the
+  FlowScene.h hierarchy (FlowRoot/FlowTask/FlowScene/FlowFaderI, used by
+  ~90 TUs through `_key` virtuals) is clYTaskInterface/clMnTaskInterface/
+  clMnCardT0Interface/clIntCounter, which clMnCardClasses.h and
+  types/clMnTaskInterface.h define a second time; merging them changes
+  every vptr/ctor symbol those TUs emit, so it needs one TU at a time with
+  a clean build. RaceHudResultTA/clCSResultGP still use CountText (=
+  clCSPartsGoal) etc. through types/clCSResultTA.h. fn_80149214 is the
+  inline ctor of an unnamed TextManager subclass (NamCamText, BdText).
   Two lanes once picked the same new name (Time_GetDigit) minutes apart and
   main stopped linking: after the rebase, `grep -c "^NAME = "
   config/GNLJ82/symbols.txt` must print 1 for every name you add.
