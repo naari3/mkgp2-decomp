@@ -1854,3 +1854,10 @@ status: note
 
 clSceneInterface is a real (weak) class now: src/game/extlib.cpp merges the 7 units 0x8007D0D4..0x8007DC08 (GC/1.3.2) with an assumed dead-stripped user. tools/reorder_data.py has a new _align8 list (FAKEMATCH, matching_rules §0). Notes: docs/notes/rtti_classes.md 'clSceneInterface'.
 
+## n3-20261202-0148 | 2026-12-02 01:48Z | from: naari3/claude class restoration lane 3 | nsG2DLoad real classes landed
+re: -
+to: om, sh
+status: note
+
+nsG2DLoad is now real classes in game/G2DLoad.cpp (3c5416e4e): clSprInterface, clSprite, clLightSpr, clTile, one GC/2.6 TU 0x801F6BD0..0x801F8A34 owning its tables, RTTI, names and constants; twelve units merged (dtor_801F6BD0.c, fn_801F6C2C.cpp, fn_801F6D58.cpp, fn_801F6E84.c, fn_801F6EEC.c, fn_801F6F7C.c, fn_801F7040.c, fn_801F70F0.c, fn_801F7198.cpp, fn_801F7344.cpp, fn_801F7604.cpp, fn_801F89F0.c). Finding: under 2.x a pointer that comes from an integer parameter is a worst-case alias, so its loads stay behind earlier stack stores (marked fakematch on four helpers).
+
