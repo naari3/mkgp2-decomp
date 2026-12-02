@@ -25,7 +25,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     ShardAngles angles;
     Vec pos;
     Vec dir;
-    unsigned char *child;
+    DrawEffect *child;
     float *angle;
     int i;
 
@@ -34,22 +34,22 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     Mtx44_GetTranslation_ColMajor(&pos, m);
     Matrix4_PreMultiplyTranslation(m, m, -pos.x, -pos.y, -pos.z);
 
-    child = DrawEffect_SpawnDirect(KartFadeInEffect_Update);
-    Vec3_Copy(V_(child, 0x8C), &pos);
-    *(int *)(child + 0x11C) = (int)self->driver;
+    child = (DrawEffect *)DrawEffect_SpawnDirect(KartFadeInEffect_Update);
+    Vec3_Copy(&child->pos, &pos);
+    child->driver = self->driver;
 
     angle = angles.a;
     for (i = 0; i < 6; i++) {
-        child = DrawEffect_SpawnDirect(KartBurstShard_Update);
-        Vec3_Copy(V_(child, 0x8C), &pos);
-        GetSpawnPosition(V_(child, 0xA4), 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
-        Vec2_RotateX(V_(child, 0xA4), V_(child, 0xA4), 0.785398f);
-        Vec2_RotateZ(V_(child, 0xA4), V_(child, 0xA4),
+        child = (DrawEffect *)DrawEffect_SpawnDirect(KartBurstShard_Update);
+        Vec3_Copy(&child->pos, &pos);
+        GetSpawnPosition(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
+        Vec2_RotateX(&child->vel, &child->vel, 0.785398f);
+        Vec2_RotateZ(&child->vel, &child->vel,
                      0.017453289f * (*angle + Rand_RangeFloat(-18.0f, 18.0f)));
-        Vec2_RotateY(V_(child, 0xA4), V_(child, 0xA4), -1.570796f);
-        dir = *V_(child, 0xA4);
-        Mtx44_TransformVec3(V_(child, 0xA4), m, dir);
-        *(int *)(child + 0x11C) = (int)self->driver;
+        Vec2_RotateY(&child->vel, &child->vel, -1.570796f);
+        dir = child->vel;
+        Mtx44_TransformVec3(&child->vel, m, dir);
+        child->driver = self->driver;
         angle++;
     }
     DrawEffect_Free(self);
