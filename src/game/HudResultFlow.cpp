@@ -49,7 +49,7 @@ void clResultType01::Leave(unsigned int state) {
         case 1: this->state=2; FlashFx_Hide(g_flashFx); break;
         case 2: this->state=4; FlashFx_Hide(g_flashFx); break;
         case 4:
-            if (!lbl_806D17F0) this->state=6; else this->state=-1;
+            if (!g_continueChosen) this->state=6; else this->state=-1;
             FlashFx_FadeOut(g_flashFx); break;
         case 6: this->state=-1; break;
         }

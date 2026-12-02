@@ -23,7 +23,7 @@ extern CourseSprite *g_flowTimerDigitSprites[3];
 extern CourseSprite *g_flowTimerRingSprites[4];
 extern short *g_flowTimerDigitParams[5];
 extern void *__vt__6clFlow[];
-extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, g_flowActive, g_flowBgmStarted;
+extern unsigned char g_continueChosen, lbl_806D17F1, lbl_806D17F2, g_flowActive, g_flowBgmStarted;
 extern int g_flowBannerState, g_flowBgSprite, g_flowBannerSprite, g_flowGuideSprite, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionSprite, g_flowCaptionTimer;
 extern unsigned char g_flowCaptionState, g_flowCaptionAlt, g_screenFadeIn, g_screenFadeOut, g_screenFadeLevel;
 extern int g_flowCoinSprite;

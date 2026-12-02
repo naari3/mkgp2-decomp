@@ -40,13 +40,13 @@ void clResultType02::Leave(unsigned int state) {
         case 2: this->state=4; FlashFx_Hide(g_flashFx); break;
         case 4:
             FlashFx_FadeOut(g_flashFx);
-            if (lbl_806D17F0) {
+            if (g_continueChosen) {
                 if (clStream_IsPlaying(1)) clStream_stop(1);
                 this->state=-1;
             } else this->state=6;
             FlashFx_FadeOut(g_flashFx); break;
         case 6:
-            lbl_806D17F0=0; lbl_806D17F1=0; lbl_806D17F2=0;
+            g_continueChosen=0; lbl_806D17F1=0; lbl_806D17F2=0;
             this->state=-1; break;
         }
         if (this->child) { this->child->Stop(); this->child=0; }

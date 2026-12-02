@@ -93,7 +93,7 @@ void clRsContinueTask::Select() {
                     goto confirmed;
                 }
             } else if (!noCred) {
-                lbl_806D17F0 = 0;
+                g_continueChosen = 0;
                 state = 5;
                 counter->Show();
                 if (!active) {
@@ -105,7 +105,7 @@ void clRsContinueTask::Select() {
                 }
             }
         } else {
-            lbl_806D17F0 = 0;
+            g_continueChosen = 0;
             state = 7;
             {
                 RankLog *log = GetRankLog();
@@ -116,7 +116,7 @@ void clRsContinueTask::Select() {
         }
     }
     if (timer <= 0) {
-        lbl_806D17F0 = 0;
+        g_continueChosen = 0;
         if (cursor == 0) {
             TweenI_Set(fader.p, 0, 0xF, 0xF);
             state = 4;
@@ -136,7 +136,7 @@ void clRsContinueTask::Select() {
 
 confirmed:
     ChoicePanel_Close(detail);
-    lbl_806D17F0 = 1;
+    g_continueChosen = 1;
     {
         RoundResult *res = RoundResult_GetInstance();
         if (g_gameMode == 0) {

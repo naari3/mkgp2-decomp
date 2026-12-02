@@ -257,7 +257,7 @@ struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menurank
 extern "C"{
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
 extern void *__vt__6clFlow[];
-extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, g_flowActive, g_flowBgmStarted;
+extern unsigned char g_continueChosen, lbl_806D17F1, lbl_806D17F2, g_flowActive, g_flowBgmStarted;
 extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer;
 extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
 extern unsigned char g_flowCaptionAlt, g_screenFadeIn, g_screenFadeOut;
@@ -341,7 +341,7 @@ g_flowHintSpriteA=new Sprite(0x74,1,lbl_806D9954,lbl_806D9958);
 g_flowHintSpriteB=new Sprite(0x4A,1,lbl_806D995C,lbl_806D991C);
 g_flowHintAlpha=lbl_806D9890; g_flowHintFade=0; g_flowHintVariant=9;
 ProcessSystemTick(0);
-if (lbl_806D17F0) {
+if (g_continueChosen) {
 if (lbl_806D17F1) {
 CourseEnsureInput();
 if (CountPeersWithRole(-1)==1) { SetLocalPcbRole(0); g_gameMode=0; SetTimerModeEnabled(0); }
@@ -357,7 +357,7 @@ else child=new MenuRoundScene;
 CourseEnsureInput(); child=new MenuFrameSelectionScene;
 }
 } else child=new MenuEntryScene;
-lbl_806D17F0=0; lbl_806D17F1=0; lbl_806D17F2=0;
+g_continueChosen=0; lbl_806D17F1=0; lbl_806D17F2=0;
 FlowCoinDisplay_Show(0);
 CourseSetFlag(PcbLink_GetInstance_p17());
 CourseSetFlag(PcbLink_GetInstance_p17()+0x12);

@@ -79,7 +79,7 @@ struct RankLog;
 
 extern "C" {
 extern ItemMsgWnd *g_flowCardFader;
-extern unsigned char lbl_806D17F0;
+extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
 extern int lbl_806D11A8;
 extern RankLog *g_rankLog;
@@ -345,7 +345,7 @@ void clRsContinueTaskBT::Select() {
                     }
                 }
             } else if (!noCred) {
-                lbl_806D17F0 = 0;
+                g_continueChosen = 0;
                 CoinCounter_Show(counter);
                 state = 6;
                 if (!active) {
@@ -353,7 +353,7 @@ void clRsContinueTaskBT::Select() {
                 }
             }
         } else {
-            lbl_806D17F0 = 0;
+            g_continueChosen = 0;
             SetLocalPcbRole(0);
             SetSyncTarget(0x34);
             state = 9;
@@ -368,7 +368,7 @@ void clRsContinueTaskBT::Select() {
     }
     if (autoQuit && timeLeft <= lbl_806DC064) {
         cursor = 1;
-        lbl_806D17F0 = 0;
+        g_continueChosen = 0;
         SetLocalPcbRole(0);
         SetSyncTarget(0x34);
         ChoicePanel_Choose(detail, 1, 0);
@@ -469,7 +469,7 @@ void clRsContinueTaskBT::Update() {
                         p->kind = 2;
                         p->timer = 0;
                     }
-                    lbl_806D17F0 = 1;
+                    g_continueChosen = 1;
                     UiSE_Decide2();
                     lbl_806D17F1 = g_localPcbRole != 0;
                     state = 8;

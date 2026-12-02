@@ -61,7 +61,7 @@ static const float sHeaderFloats[255] = {
 extern "C" {
 extern InputState *g_pInputState;
 extern void *g_rankLog;
-extern unsigned char lbl_806D17F0;
+extern unsigned char g_continueChosen;
 unsigned char CreditMgr_TryConfirmPlay(int);
 unsigned char clCSPartsYNWindow_TickTimer(void *);
 void clCSPartsYNWindow_SetCursor(void *, int);
@@ -168,7 +168,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
 finish:
     if (clCSPartsYNWindow_GetCursor(s) == 0) {
         if (s->credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
-            lbl_806D17F0 = 1;
+            g_continueChosen = 1;
             void *t = TitleTracker();
             if (t) {
                 TitleStats_ResetRaceStagingState(t);

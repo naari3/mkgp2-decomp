@@ -21,7 +21,7 @@ struct RankLog;
 extern "C" {
 extern unsigned char lbl_806D0988[8], lbl_806D0980[8];
 extern RankLog *g_rankLog;
-extern unsigned char lbl_806D17F0;
+extern unsigned char g_continueChosen;
 SceneRoleResult *__dynamic_cast(void *, int, void *, void *, int);
 ItemDisplay *ItemDisplay_GetOrCreate();
 void ItemDisplay_Hide(ItemDisplay *);
@@ -82,7 +82,7 @@ void clRsContinue00::Update() {
             ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             RankLog *log = RoleRankLog();
             if (log) {
-                if (lbl_806D17F0 == 1) {
+                if (g_continueChosen == 1) {
                     TitleStats_ResetRaceStagingState(log);
                 } else {
                     RankLog_Reset(log);

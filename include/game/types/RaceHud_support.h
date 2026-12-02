@@ -390,7 +390,7 @@ extern void __dynamic_cast();
 extern void has_title_changed();
 extern unsigned int g_ccClass;
 extern unsigned int g_roundIndex;
-extern unsigned int lbl_806D17F0;
+extern unsigned int g_continueChosen;
 extern unsigned int lbl_806D17F2;
 extern unsigned int lbl_806D7EE8;
 extern unsigned int lbl_806D7EEC;

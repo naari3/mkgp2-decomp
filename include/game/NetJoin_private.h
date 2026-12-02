@@ -89,7 +89,7 @@ struct RankLog;
 extern "C" {
 extern ItemMsgWnd *g_flowCardFader;
 extern RankLog *g_rankLog;
-extern unsigned char lbl_806D17F0;
+extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
 /* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
  * original const object here; the host declaration follows the C initializer. */

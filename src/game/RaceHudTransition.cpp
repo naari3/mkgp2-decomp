@@ -21,7 +21,7 @@ clResult::~clResult() {
         if(g_pInputState) g_pInputState->Destroy(1);
         g_pInputState=0;
         fn_8018B248(); CreditHud_dtor((MenuDisplay *)display,1);
-        if(lbl_806D17F0==1) PlayStats_TickActiveSessionSeconds();
+        if(g_continueChosen==1) PlayStats_TickActiveSessionSeconds();
 }
 int clResult::Update() {
     SprSlot_ClearAll();
