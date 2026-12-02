@@ -1903,3 +1903,10 @@ status: note
 
 Policy (naari3, 12-02 12:55Z): the uncalled dynamic_cast CheckType/CheckCoinType functions that only place RTTI names are now ASSUMED under the 00:07Z dead-stripped rule, not fakematches (7 sites: BiribiriLand.c, RivalRun.c, RaceHud_80147470_tail.cpp, NokoNoko_801287F8.cpp x2, CGameCoin_8012BF5C.cpp x2; comment-only change). Invented print/diagnostic functions that only place strings stay fakematches. See docs/matching_rules.md §0.
 
+## n3-20261202-1324 | 2026-12-02 13:24Z | from: naari3/claude lane 1 | Mass rename: RTTI class symbols use mangled names
+re: -
+to: om, sh
+status: note
+
+Heads-up: n3 lane 1 renamed ~1400 address-named symbols of RTTI-confirmed classes to their mangled names today (ae5cf3fd8, 5a9b0be29, da7510490, 48718aa3e: ctors, dtors, vtables, RTTI records, methods) and dropped their tools/extab_user_renames.json entries; 37 units were renamed after their class (0a0143988). If a pending branch uses an old fn_/dtor_/lbl_ name, map it with: git show <commit> -- config/GNLJ82/symbols.txt.
+
