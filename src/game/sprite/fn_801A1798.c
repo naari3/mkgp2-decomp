@@ -1557,6 +1557,10 @@ return 0;
 #pragma use_lmw_stmw off
 /* One 0x68-byte entry of g_raceEntryArray, merged from the views the voice
  * and sprite parts declared (tools: per-offset union of their members). */
+#include "game/types/KartDriver.h"
+#include "libc/stddef.h"
+struct CarObject;
+
 typedef struct RaceEntry {
     unsigned char present; /* 0x00 */
     unsigned char silent; /* 0x01 */
@@ -1577,8 +1581,8 @@ typedef struct RaceEntry {
     unsigned char pad36[0x2];
     int id; /* 0x38 */
     int character; /* 0x3C */
-    void *item; /* 0x40 */
-    void *kart; /* 0x44 */
+    struct CarObject *item; /* 0x40 */
+    KartDriver *kart; /* 0x44 */
     unsigned char pad48[0x8];
     int distance; /* 0x50 */
     unsigned char overtaken; /* 0x54 */
@@ -2162,17 +2166,6 @@ return &g_raceEntryArray[i];
 }
 return 0;
 }
-typedef struct RaceVoiceKart {
-unsigned char pad000[0x2AC];
-void *progress;
-} RaceVoiceKart;
-static inline RaceVoiceKart *RaceVoice_Kart(RaceEntry *entry) {
-return (RaceVoiceKart *)entry->kart;
-}
-typedef struct MidRaceKart {
-unsigned char pad[0x2AC];
-int participantIndex;
-} MidRaceKart;
 extern unsigned char VoiceQueue_Push(short, short, unsigned char, unsigned char);
 extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex;
 extern int g_lastPlayerIndexCrossingCheckpoint, lbl_806D17BC;
@@ -2205,20 +2198,20 @@ else voice = normal[character];
 }
 return voice;
 }
-static inline int Goal_ParticipantOffset(int offset) {
-MidRaceKart **karts = (MidRaceKart **)((char *)g_raceEntryArray + 0x44);
-MidRaceKart *kart = *(MidRaceKart **)((char *)karts + offset);
-return kart->participantIndex;
+static inline int Goal_ParticipantOffset(size_t offset) {
+    const unsigned char *entries = (const unsigned char *)&g_raceEntryArray;
+    const unsigned char *kartFields = entries + offsetof(RaceEntry, kart);
+    KartDriver *kart = *(KartDriver *const *)(kartFields + offset);
+    return kart->participantIndex;
 }
 static inline int Goal_Participant(int index) {
-MidRaceKart **karts = (MidRaceKart **)((char *)g_raceEntryArray + 0x44);
-MidRaceKart *kart = *(MidRaceKart **)((char *)karts + index * sizeof(RaceEntry));
-return kart->participantIndex;
+    return Goal_ParticipantOffset(index * sizeof(RaceEntry));
 }
 void fn_801A4F38(void) {
 RaceEntry *entry;
 int player, comparison;
-int playerOffset;
+size_t playerOffset;
+int playerIndex;
 int i;
 OSTime now = OSGetTime();
 if (g_goalFanfareSubState != 0) return;
@@ -2261,8 +2254,9 @@ VoiceQueue_Push(0x241, -2, 0, 1);
 }
 return;
 }
-playerOffset = g_goalFanfarePlayerIndex * (int)sizeof(RaceEntry);
-player = ((RaceEntry *)((char *)g_raceEntryArray + playerOffset))->player;
+playerIndex = g_goalFanfarePlayerIndex;
+playerOffset = playerIndex * sizeof(RaceEntry);
+player = g_raceEntryArray[playerIndex].player;
 if (g_goalFanfarePlayerIndex == lbl_806D17BC && player != 0) {
 VoiceQueue_Push(0x238, -2, 0, 1);
 VoiceQueue_Push(Goal_SelectFirst(g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].character,
@@ -4258,9 +4252,6 @@ return &g_raceEntryArray[i];
 }
 return 0;
 }
-static inline RaceVoiceKart *RaceVoice_Kart_p14(RaceEntry *entry) {
-return (RaceVoiceKart *)entry->kart;
-}
 typedef struct MidRaceTrigger {
 signed char rank;
 unsigned char useLine;
@@ -4279,7 +4270,7 @@ extern float fn_801B0D80(void);
 extern RaceEntry *fn_801A1D40_p14(int rank);
 extern int Race_CompareKartProgress(void *path, int a, int b);
 static inline int MidRaceParticipant(RaceEntry *entry) {
-return ((MidRaceKart *)entry->kart)->participantIndex;
+return entry->kart->participantIndex;
 }
 static inline short RankVoice(int rank) {
 short voice;
@@ -4736,9 +4727,6 @@ return &g_raceEntryArray[i];
 }
 return 0;
 }
-static inline RaceVoiceKart *RaceVoice_Kart_p15(RaceEntry *entry) {
-return (RaceVoiceKart *)entry->kart;
-}
 extern unsigned char lbl_806D1768;
 extern int g_currentVoiceSubId;
 extern int g_voiceFinalLapCheckpoint;
@@ -4987,9 +4975,6 @@ return &g_raceEntryArray[i];
 }
 }
 return 0;
-}
-static inline RaceVoiceKart *RaceVoice_Kart_p16(RaceEntry *entry) {
-return (RaceVoiceKart *)entry->kart;
 }
 extern unsigned char lbl_806D175F;
 extern int lbl_806D1764;
@@ -5424,8 +5409,8 @@ return 1;
 }
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray[i].state == 5 &&
-(unsigned int)g_raceEntryArray[i].driver ==
-(unsigned int)g_raceEntryArray[g_currentRaceEventPlayer].kart) {
+(const void *)g_raceEntryArray[i].driver ==
+(const void *)g_raceEntryArray[g_currentRaceEventPlayer].kart) {
 if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
 RaceEvent_Push((RaceEvent_Select((&g_raceEntryArray[g_currentRaceEventPlayer])->character, (&g_raceEntryArray[g_currentRaceEventPlayer])->id)), -1, 0, 1) ;
 RaceEvent_Push((0x24E), -1, 0, 1) ;
@@ -5590,9 +5575,6 @@ return &g_raceEntryArray[i];
 }
 return 0;
 }
-static inline RaceVoiceKart *RaceVoice_Kart_p19(RaceEntry *entry) {
-return (RaceVoiceKart *)entry->kart;
-}
 extern int g_taMinLapPlayerIndex;
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern unsigned char fn_801A1BD0_p19(float *, RaceEntry *);
@@ -5606,7 +5588,7 @@ extern unsigned char VoiceQueue_Push(short, short, unsigned char, unsigned char)
 extern void *g_raceRankingPathObject;
 extern int Race_CompareKartProgress(void *, int, int);
 static inline int Goal_Participant_p19(RaceEntry *entry) {
-return ((MidRaceKart *)RaceVoice_Kart_p19(entry))->participantIndex;
+return entry->kart->participantIndex;
 }
 extern int g_ccClass;
 static inline short Goal_Select(int character, int id) {
@@ -7937,17 +7919,17 @@ return 0;
 g_raceEntryArray[kart].silent = 1;
 return 1;
 }
-int VoiceSystem_BindKartCarObject(int kart, int carObject) {
+int VoiceSystem_BindKartCarObject(int kart, struct CarObject *carObject) {
 if (!g_voiceSystemInitDone) {
 return 0;
 }
 if (kart < 0 || kart >= 8) {
 return 0;
 }
-g_raceEntryArray[kart].item = (void *)(carObject);
+g_raceEntryArray[kart].item = carObject;
 return 1;
 }
-int fn_801B5BF4(int kart, int playerType, int arg2, int arg3) {
+int fn_801B5BF4(int kart, int playerType, int character, KartDriver *driver) {
 if (!g_voiceSystemInitDone) {
 return 0;
 }
@@ -7956,8 +7938,8 @@ return 0;
 }
 g_raceEntryArray[kart].f32 = 0;
 g_raceEntryArray[kart].id = playerType;
-g_raceEntryArray[kart].character = arg2;
-g_raceEntryArray[kart].kart = (void *)(arg3);
+g_raceEntryArray[kart].character = character;
+g_raceEntryArray[kart].kart = driver;
 if (playerType >= 0 && playerType <= 3) {
 g_raceEntryArray[kart].participant = 1;
 }
