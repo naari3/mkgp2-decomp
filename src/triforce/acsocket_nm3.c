@@ -40,4 +40,3 @@ s32 acInetAddr(const char* str) {
     OSSignalSemaphore(sem);
     return k->result;
 }
-#pragma pop

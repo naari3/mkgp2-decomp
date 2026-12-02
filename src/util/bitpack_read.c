@@ -68,4 +68,3 @@ int bitpack_read_field_by_name(Bitpack *ctx, const char *name, unsigned int *out
     strcmp(name, lbl_806D3278);
     return ctx->options != 1;
 }
-#pragma exceptions reset

@@ -56,4 +56,3 @@ void SoundObj_PlaySE_Direct(KartAudioChannel *self, unsigned int mask) {
         }
     }
 }
-#pragma exceptions reset

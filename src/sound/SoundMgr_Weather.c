@@ -23,7 +23,6 @@ extern void clStream_stop(int);
 extern void fn_80192514(int, int);
 extern void MemoryManager_TimedFree(void *);
 
-#pragma exceptions on
 
 void fn_8016C444(unsigned char on) {
     if (g_weatherSystem) {
@@ -99,4 +98,3 @@ WeatherSystem *fn_8016C634(WeatherSystem *self, short flag) {
     return self;
 }
 
-#pragma exceptions reset

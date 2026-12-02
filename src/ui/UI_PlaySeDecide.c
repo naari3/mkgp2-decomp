@@ -4,4 +4,3 @@ extern void SoundMgr_Play(int);
 void UI_PlaySeDecide(void) {
     SoundMgr_Play(0x4D);
 }
-#pragma exceptions reset

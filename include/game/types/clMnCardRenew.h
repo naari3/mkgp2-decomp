@@ -37,7 +37,7 @@ extern unsigned char g_cardRenewSaving;
 extern int g_cardRenewWriteStep; extern const int lbl_806D1A98;
 extern CreditMessage *g_flowCardFader;
 extern char CardCreditFlow_rodata_803EEF00[];
-extern void *CardCreditFlow_vtable_804EE714[];
+extern void *__vt__13clMnCardRenew[];
 extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DBE4C,lbl_806DBE50,lbl_806DBE54,lbl_806DBE58;
 void ChoicePanel_Draw(CardChoice*); void FlowPanel_Draw(CardText*); void CoinCounter_Update(CreditPrompt*); void SpritePairOwner_Draw(CreditMark*);
 void FlowPanel_Update(CardText*,int); void FlowPanel_Close(CardText*); void clFlowKart_SetupTextLayout(CardText*,int);

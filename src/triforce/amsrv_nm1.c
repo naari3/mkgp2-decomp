@@ -34,4 +34,3 @@ s32 fn_80291134(u8 ch) {
     return 1;
 }
 
-#pragma pop
