@@ -1,4 +1,6 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/CloudItemWork.h"
+#include "game/types/Vec.h"
 
 extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -11,30 +13,30 @@ extern void Vec2_RotateY(void *dst, void *src, float a);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int id, Vec3 *pos, int a);
+extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 extern char lbl_80331698[];
 
-void fn_8010BF20(unsigned char *self, unsigned char *ctx)
+void fn_8010BF20(ItemObject *self, unsigned char *ctx)
 {
-    Vec3 pos;
-    Vec3 vel;
-    Vec3 spos;
+    Vec pos;
+    Vec vel;
+    Vec spos;
     int i;
     unsigned char *e;
     char *names = lbl_80331698;
 
-    switch (*(int *)(self + 0x8)) {
+    switch (self->kind) {
     case 0x71:
-        JointByName_GetWorldPosition(&pos, self + 0x14, names + 0x484);
+        JointByName_GetWorldPosition(&pos, &self->sprite, names + 0x484);
         break;
     case 0x72:
-        JointByName_GetWorldPosition(&pos, self + 0x14, names + 0x4A0);
+        JointByName_GetWorldPosition(&pos, &self->sprite, names + 0x4A0);
         break;
     case 0x73:
-        JointByName_GetWorldPosition(&pos, self + 0x14, names + 0x4BC);
+        JointByName_GetWorldPosition(&pos, &self->sprite, names + 0x4BC);
         break;
     }
-    switch (*(int *)(self + 0x8)) {
+    switch (self->kind) {
     case 0x71:
         GetSpawnPosition(&vel, 0.6000000238418579f, 0.6000000238418579f, 0.699999988079071f);
         break;
@@ -60,6 +62,6 @@ void fn_8010BF20(unsigned char *self, unsigned char *ctx)
             e[0x193] = 1;
         }
     }
-    spos = *(Vec3 *)(self + 0xA0);
+    spos = self->position;
     SoundMgr_PlaySE_Positional(0x87, &spos, 0);
 }
