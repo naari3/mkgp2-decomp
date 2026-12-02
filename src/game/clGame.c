@@ -4745,6 +4745,7 @@ float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
 
 #include "game/types/RankEntry.h"
 #include "game/types/RankSlot.h"
+#include "game/types/RaceContextSlot.h"
 
 /* The result RaceResult_StoreLatest keeps, next to the best-five tables. */
 typedef struct LatestResult {
@@ -4774,8 +4775,8 @@ C_REGION_END
 #pragma cplusplus on
 extern "C" {
 RaceKartSlot SetCourseParams_bss_805AC600[8];
-unsigned char KartDriverArray_StaticCtor_bss_805AC6C0[0xC];     /* global-object registration node */
-unsigned char SetCourseParams_bss_805AC6CC[0x5E00];  /* driver array */
+void *KartDriverArray_StaticCtor_bss_805AC6C0[3];  /* next, destructor, object */
+RaceContextSlot SetCourseParams_bss_805AC6CC[128];
 RankEntry SetCourseParams_bss_805B24CC[2][5];          /* best five per round length */
 volatile LatestResult RaceResult_StoreLatest_bss_805B256C;
 unsigned char SetCourseParams_bss_805B2580[0x20000]; /* four 0x8000 banks */
@@ -4809,9 +4810,9 @@ static inline void SetDefaultCourseParameters(void);
 C_REGION_BEGIN
 /* ==== KartDriverArray_StaticCtor.c ==== */
 #pragma use_lmw_stmw off
-extern void *RaceContextArray_Init(void *);
-extern void *RaceContextArray_Dtor(void *, short);
-extern void __register_global_object(void *object, void *dtor, void *regmem);
+extern RaceContextSlot *RaceContextArray_Init(RaceContextSlot *slots);
+extern RaceContextSlot *RaceContextArray_Dtor(RaceContextSlot *slots, short freeFlag);
+extern void *__register_global_object(void *object, void *dtor, void *regmem);
 
 void KartDriverArray_StaticCtor(void)
 {
@@ -5944,7 +5945,7 @@ void SetPlayerCarObject(void *p)
     SetCourseParams_bss_806D1278 = p;
 }
 
-void *GetRaceContextPtr(void)
+RaceContextSlot *GetRaceContextPtr(void)
 {
     return SetCourseParams_bss_805AC6CC;
 }
