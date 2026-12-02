@@ -60,7 +60,7 @@ typedef struct ItemKart {
     unsigned char pad120[0x13C - 0x120];
     HSD_JObj *muzzleJObj; /* 0x13C */
     unsigned char pad140[0x174 - 0x140];
-    unsigned char field174;
+    unsigned char showAccessory;
     unsigned char pad175[3];
     int equipTimer; /* 0x178 */
     float (*baseMtx)[4]; /* 0x17C */
@@ -71,22 +71,22 @@ typedef struct ItemKart {
     float stunTime; /* 0x1E0 */
     float pad_1E4;
     unsigned char pad1E8[0x1F0 - 0x1E8];
-    int field1F0;
+    int currentState;
     unsigned char pad1F4[0x204 - 0x1F4];
     unsigned char field204;
     unsigned char flag205;
     unsigned char pad206[0x218 - 0x206];
-    int field218;
+    int contextSlot;
     unsigned char pad21C[0x290 - 0x21C];
     int counter290;
     float pad_294;
     unsigned char pad_298;
     unsigned char pad299[0x29C - 0x299];
-    void *field29C;
+    void *accessory;
     float timer2A0;
     int hitDir; /* 0x2A4 */
     unsigned char pad2A8[0x2B0 - 0x2A8];
-    unsigned char field2B0;
+    unsigned char refusesItems;
     unsigned char pad2B1[2];
     unsigned char iseActive; /* 0x2B3 */
     int field2B4;
@@ -97,7 +97,7 @@ typedef struct ItemKart {
     int currentISESlot; /* 0x2C8 */
     unsigned char pad2CC[0x2DC - 0x2CC];
     void *iseSlots[20]; /* 0x2DC */
-    void *field32C;
+    void *effectState;
     unsigned char pad330[0x35C - 0x330];
     ItemKartFlag *field35C;
     ItemKartFlag *field360;
@@ -117,25 +117,25 @@ static inline void ClearCurrentItem(ItemKart *kart)
     if (kart->iseActive == 1) {
         ISESlot_Deactivate(kart->iseSlots[kart->currentISESlot]);
     }
-    kart->field2B0 = 0;
+    kart->refusesItems = 0;
     kart->iseActive = 0;
     kart->field2B4 = 0;
     kart->currentISESlot = -1;
     kart->currentItemId = -1;
     kart->flag205 = 0;
-    if (kart->field32C != 0) {
-        ItemEffectState_Init(kart->field32C, -1);
+    if (kart->effectState != 0) {
+        ItemEffectState_Init(kart->effectState, -1);
     }
-    kart->field174 = 0;
-    fn_80173B68(kart->field29C, 0);
-    fn_80173BE8(kart->field29C);
+    kart->showAccessory = 0;
+    fn_80173B68(kart->accessory, 0);
+    fn_80173BE8(kart->accessory);
     if (kart->field35C != 0) {
         kart->field35C->active = 0;
     }
     if (kart->field360 != 0) {
         kart->field360->active = 0;
     }
-    fn_80173BE8(kart->field29C);
+    fn_80173BE8(kart->accessory);
 }
 
 
@@ -184,7 +184,7 @@ int AnimState_UpdateEquipped(ItemKart *kart)
     if (jobj == 0) {
         return 0;
     }
-    if (kart->field174 == 0) {
+    if (kart->showAccessory == 0) {
         return 0;
     }
     bodyMtx = jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
@@ -217,7 +217,7 @@ int AnimState_UpdateEquipped(ItemKart *kart)
         kart->equipTimer--;
         if (kart->equipTimer == 0) {
             ClearCurrentItem(kart);
-            kart->field1F0 = 0;
+            kart->currentState = 0;
             kart->field204 = 1;
             kart->field1DC = lbl_806D2568;
         }
@@ -254,10 +254,10 @@ int AnimState_UpdateEquipped(ItemKart *kart)
             Vec3_Normalize(&dir, &dir);
             ItemObject_WritePositionTo(obj, pos);
             ItemObject_WriteVec3At0x190To(obj, dir);
-            ItemObject_SetPair180(obj, kart->field218, kart);
-            if (kart->itemKind == 6 && fn_80173BD0(kart->field29C) && kart->field32C != 0 &&
-                ItemEffectMgr_GetPickedSlot(kart->field32C) != 0) {
-                ItemObject_SetField168(obj, *ItemEffectMgr_GetPickedSlot(kart->field32C));
+            ItemObject_SetPair180(obj, kart->contextSlot, kart);
+            if (kart->itemKind == 6 && fn_80173BD0(kart->accessory) && kart->effectState != 0 &&
+                ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
+                ItemObject_SetField168(obj, *ItemEffectMgr_GetPickedSlot(kart->effectState));
             }
         }
     }
