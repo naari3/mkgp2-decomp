@@ -809,7 +809,10 @@ Tried without result this round:
     Destroy as an inline virtual in the class (or out of line in a header
     included last) with -sym on gives the extab order and puts its .text
     after the file's, but the @8@ destructor thunk stays in the main
-    section, before Destroy (target: after it).
+    section, before Destroy (target: after it). Making Destroy the key
+    function (declared before the destructor, out of line in a header)
+    does not move the thunk either: thunks are emitted at the end, in the
+    main file's section.
   - PreviewModel (12-02): ~clCSModelInterface must stay inline in the
     class (out of line, KartPreview loses 8 bytes: its derived dtor inlines
     the empty base). With Draw in a header included first it is flushed
@@ -834,6 +837,12 @@ Tried without result this round:
     before everything, .text after fn_801F43F8), ScaleHolder's comes after
     fn_801F32BC and ListHolder's and fn_801F4C7C after fn_801F3BD8: pending
     inlines flushed after their users, so the holder dtors were inline.
+    Checked: `inline` on the six holder dtors (in the .cpp) gives exactly
+    those two places, but the first four then follow the clEzNamCam2 ctor
+    (fn_801F3BD8) instead of leading, and for .text they would have to be
+    in one header. The target .text also puts ~clMnTaskManager (4BA0) and
+    ~clYTaskManager (4C7C) with KillAll/Find/Add after the holders, and
+    Finish (4E78) last.
   - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
     the target .text; the target generates ~clEzTopInterface right after
     Destroy (ours after the clEzTop ctor, whose cleanup names it) and the
