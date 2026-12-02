@@ -6,24 +6,24 @@ extern void DrawEffect_Cb_KartVfx_Bind4or5_Variant(unsigned char *self);
 
 void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
 {
-    unsigned char *child;
+    DrawEffect *child;
     int i;
 
     switch (self->state) {
     case 0:
-        child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind6_YawZ);
+        child = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind6_YawZ);
         if (child != 0) {
-            *(void **)(child + 0x11C) = self->driver;
+            child->driver = self->driver;
         }
         self->timers[0] = 0xE;
         self->state++;
     case 1:
         if (self->timers[0] == 0) {
             for (i = 0; i < 2; i++) {
-                child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind4or5_Variant);
+                child = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind4or5_Variant);
                 if (child != 0) {
-                    *(int *)(child + 0x10) = (unsigned char)i;
-                    *(void **)(child + 0x11C) = self->driver;
+                    child->variant = (unsigned char)i;
+                    child->driver = self->driver;
                 }
             }
             DrawEffect_Free(self);
