@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 typedef struct WheelWork {
     unsigned char pad00[0x10];
@@ -7,12 +8,12 @@ typedef struct WheelWork {
 
 extern void fn_800AF4F8(unsigned char *self);
 
-void DrawEffect_KartWheel_TripleChildSpawn(unsigned char *self)
+void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
 {
-    WheelWork *work = (WheelWork *)(self + 0xCC);
+    WheelWork *work = (WheelWork *)(&self->target);
     int i;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
         for (i = 0; i < 3; i++) {
             work->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
@@ -28,9 +29,9 @@ void DrawEffect_KartWheel_TripleChildSpawn(unsigned char *self)
                 }
             }
         }
-        STATE++;
+        self->state++;
     case 1:
-        if (FINISHED) {
+        if (self->finished) {
             for (i = 0; i < 3; i++) {
                 DrawEffect_Free(work->children[i]);
                 work->children[i] = 0;

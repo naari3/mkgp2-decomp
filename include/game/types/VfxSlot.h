@@ -17,10 +17,10 @@ struct VfxSlot {
     /* 0x00B */ unsigned char pad_00B[0x1];
     /* 0x00C */ float animFrame;  /* also: frame */
     /* 0x010 */ float scale;  /* also: speed */
-    /* 0x014 */ unsigned char visible;
+    /* 0x014 */ signed char visible;
     /* 0x015 */ unsigned char pad_015[0x3];
     /* 0x018 */ float alpha;
-    /* 0x01C */ float color[3];
+    /* 0x01C */ Vec color;
     /* 0x028 */ unsigned char pad_028[0x4];
     /* 0x02C */ float uvScroll[2];
     /* 0x034 */ float mtx[3][4];

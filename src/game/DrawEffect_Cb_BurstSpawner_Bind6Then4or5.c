@@ -1,28 +1,29 @@
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern void DrawEffect_Cb_KartVfx_Bind6_YawZ(unsigned char *self);
 extern void DrawEffect_Cb_KartVfx_Bind4or5_Variant(unsigned char *self);
 
-void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(unsigned char *self)
+void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
 {
     unsigned char *child;
     int i;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
         child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind6_YawZ);
         if (child != 0) {
-            *(void **)(child + 0x11C) = P(0x11C);
+            *(void **)(child + 0x11C) = self->driver;
         }
-        I(0x180) = 0xE;
-        STATE++;
+        self->timers[0] = 0xE;
+        self->state++;
     case 1:
-        if (U32(0x180) == 0) {
+        if (self->timers[0] == 0) {
             for (i = 0; i < 2; i++) {
                 child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind4or5_Variant);
                 if (child != 0) {
                     *(int *)(child + 0x10) = (unsigned char)i;
-                    *(void **)(child + 0x11C) = P(0x11C);
+                    *(void **)(child + 0x11C) = self->driver;
                 }
             }
             DrawEffect_Free(self);
@@ -30,5 +31,8 @@ void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(unsigned char *self)
         }
         break;
     }
-    TICK_TIMERS();
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
 }

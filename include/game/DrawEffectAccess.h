@@ -17,7 +17,7 @@
 #define STATE S8(0xB4)
 #define FINISHED S8(0xC9)
 
-extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern unsigned char *DrawEffect_SpawnDirect(void *callback);  /* void (*)(DrawEffect *) */
 extern void DrawEffect_Free(void *e);
 extern void VfxSlot_BindResource(void *slot, int res);
 extern void VfxSlot_BindResourceEx(void *slot, unsigned int res, int flags);

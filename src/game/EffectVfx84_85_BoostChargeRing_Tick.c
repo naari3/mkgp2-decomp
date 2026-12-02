@@ -3,6 +3,7 @@
  * upward/backward in kart space; it rides with the kart, sinks and fades
  * after 10 frames. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern const float lbl_806D51BC; /* 2.0 */
 extern const float lbl_806D51C0; /* 0.0 */
@@ -36,55 +37,58 @@ static inline void SetPosition(void *slot, Vec pos)
     VfxSlot_SetPositionFromVec(slot, &pos);
 }
 
-void EffectVfx84_85_BoostChargeRing_Tick(unsigned char *self)
+void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *self)
 {
     float kart[4][4];
     Vec origin;
     float yaw;
 
-    Mtx_TransposeToMtx44(kart, KartDriver_GetKartRootMtx(P(0x11C)));
+    Mtx_TransposeToMtx44(kart, KartDriver_GetKartRootMtx(self->driver));
     Mtx44_GetTranslation_ColMajor(&origin, kart);
-    switch (STATE) {
+    switch (self->state) {
     case 0:
         if (Rand_RangeIntMax(16) % 2) {
-            VfxSlot_BindResourceEx(SLOT(self), 0x84, 0);
+            VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
         } else {
-            VfxSlot_BindResourceEx(SLOT(self), 0x85, 0);
+            VfxSlot_BindResourceEx(&self->slot, 0x85, 0);
         }
-        yaw = BuildOrientationFromYaw(lbl_806D521C * Rand_RangeFloat(lbl_806D5388, lbl_806D51CC) + F(0x150));
-        GetSpawnPosition(V(0x120), lbl_806D51C0, lbl_806D51BC, Rand_RangeFloat(lbl_806D5338, lbl_806D538C));
-        Vec2_RotateY(V(0x120), V(0x120), yaw);
-        Mtx44_TransformVec3(V(0x120), kart, *V(0x120));
-        Vec3_Subtract_DestFirst(V(0x120), V(0x120), &origin);
-        GetSpawnPosition(V(0xA4), 0.0f, 0.0f, Rand_RangeFloat(lbl_806D51C4, lbl_806D5248));
-        Vec2_RotateX(V(0xA4), V(0xA4), lbl_806D521C * Rand_RangeFloat(lbl_806D5250, lbl_806D51E4));
-        Vec2_RotateY(V(0xA4), V(0xA4), yaw);
-        Mtx44_TransformVec3(V(0xA4), kart, *V(0xA4));
-        Vec3_Subtract_DestFirst(V(0xA4), V(0xA4), &origin);
-        F(0xB0) = Rand_RangeFloat(lbl_806D5280, lbl_806D51EC);
-        F(0x2C) = lbl_806D51C4;
-        U32(0x180) = 10;
-        STATE++;
+        yaw = BuildOrientationFromYaw(lbl_806D521C * Rand_RangeFloat(lbl_806D5388, lbl_806D51CC) + self->param[0]);
+        GetSpawnPosition(&self->offset, lbl_806D51C0, lbl_806D51BC, Rand_RangeFloat(lbl_806D5338, lbl_806D538C));
+        Vec2_RotateY(&self->offset, &self->offset, yaw);
+        Mtx44_TransformVec3(&self->offset, kart, self->offset);
+        Vec3_Subtract_DestFirst(&self->offset, &self->offset, &origin);
+        GetSpawnPosition(&self->vel, 0.0f, 0.0f, Rand_RangeFloat(lbl_806D51C4, lbl_806D5248));
+        Vec2_RotateX(&self->vel, &self->vel, lbl_806D521C * Rand_RangeFloat(lbl_806D5250, lbl_806D51E4));
+        Vec2_RotateY(&self->vel, &self->vel, yaw);
+        Mtx44_TransformVec3(&self->vel, kart, self->vel);
+        Vec3_Subtract_DestFirst(&self->vel, &self->vel, &origin);
+        self->scale = Rand_RangeFloat(lbl_806D5280, lbl_806D51EC);
+        self->slot.alpha = lbl_806D51C4;
+        self->timers[0] = 10;
+        self->state++;
     case 1:
         break;
     }
 
-    if (U32(0x180) == 0) {
-        F(0x2C) -= lbl_806D51D4;
-        if (F(0x2C) < lbl_806D51C0) {
+    if (self->timers[0] == 0) {
+        self->slot.alpha -= lbl_806D51D4;
+        if (self->slot.alpha < lbl_806D51C0) {
             DrawEffect_Free(self);
             return;
         }
     }
-    F(0xA8) -= lbl_806D5390;
-    Vec3_Add_DestFirst(V(0x120), V(0x120), V(0xA4));
-    Vec3_Add_DestFirst(V(0x8C), &origin, V(0x120));
-    SetPosition(SLOT(self), *V(0x8C));
-    VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
-    TICK_TIMERS();
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        S8(0x28) = 0;
+    self->vel.y -= lbl_806D5390;
+    Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
+    Vec3_Add_DestFirst(&self->pos, &origin, &self->offset);
+    SetPosition(&self->slot, self->pos);
+    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        S8(0x28) = 1;
+        self->slot.visible = 1;
     }
 }

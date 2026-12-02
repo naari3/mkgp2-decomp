@@ -2,6 +2,7 @@
  * (resource 0x4E). It pops in with a sine overshoot, re-aligns to the
  * ground slope whenever it moves, and shrinks or fades on finish. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern const float lbl_806D5400; /* 0.0 */
 extern const float lbl_806D5424; /* 1.0 */
@@ -44,74 +45,74 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 #endif
 extern double sin(double x);
 
-void EffectVfx4E_TextSplash_Tick(unsigned char *self)
+void EffectVfx4E_TextSplash_Tick(DrawEffect *self)
 {
     float m[4][4];
     int dirty = 0;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResource(SLOT(self), 0x4E);
-        VfxSlot_SetMatrixSourceEnabled(SLOT(self), 1);
-        U8(0x28) = 1;
-        F(0x2C) = 1.0f;
-        F(0xB0) = 0.0f;
-        GetSpawnPosition(V(0x120), 0.0f, 0.0f, 0.0f);
-        F(0x150) = 0.0f;
-        SoundMgr_PlaySE_Positional(0x8F, *V(0x8C), 0);
-        STATE++;
+        VfxSlot_BindResource(&self->slot, 0x4E);
+        VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
+        self->slot.visible = 1;
+        self->slot.alpha = 1.0f;
+        self->scale = 0.0f;
+        GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
+        self->param[0] = 0.0f;
+        SoundMgr_PlaySE_Positional(0x8F, self->pos, 0);
+        self->state++;
         dirty = 1;
     case 1:
-        if (F(0x8C) != F(0x120) || F(0x90) != F(0x124) || F(0x94) != F(0x128)) {
-            ItemObject_GetGroundTypeAt(*V(0x8C), &F(0x90), 0);
-            F(0x98) = Item_ProbeForwardGroundPitch(*V(0x8C), 0.0f, 5.0f, 0.0f);
-            F(0xA0) = Item_ProbeLateralGroundPitch(*V(0x8C), 0.0f, 5.0f, 0.0f);
-            F(0x90) += 1.0f;
-            Vec3_Copy(V(0x120), V(0x8C));
+        if (self->pos.x != self->offset.x || self->pos.y != self->offset.y || self->pos.z != self->offset.z) {
+            ItemObject_GetGroundTypeAt(self->pos, &self->pos.y, 0);
+            self->rot.x = Item_ProbeForwardGroundPitch(self->pos, 0.0f, 5.0f, 0.0f);
+            self->rot.z = Item_ProbeLateralGroundPitch(self->pos, 0.0f, 5.0f, 0.0f);
+            self->pos.y += 1.0f;
+            Vec3_Copy(&self->offset, &self->pos);
             dirty = 1;
         }
-        if (lbl_806D5424 != F(0x150)) {
-            F(0x150) += 0.01f;
-            if (lbl_806D5424 < F(0x150)) {
-                F(0x150) = lbl_806D5424;
+        if (lbl_806D5424 != self->param[0]) {
+            self->param[0] += 0.01f;
+            if (lbl_806D5424 < self->param[0]) {
+                self->param[0] = lbl_806D5424;
             }
-            F(0xB0) = 4.5f * (float)sin(0.017453289f * (90.0f * F(0x150)));
+            self->scale = 4.5f * (float)sin(0.017453289f * (90.0f * self->param[0]));
             dirty = 1;
         }
-        switch (FINISHED) {
+        switch (self->finished) {
         case 1:
-            STATE = 2;
-            S8(0xB5) = 0;
+            self->state = 2;
+            self->step = 0;
             break;
         case 2:
-            STATE = 3;
-            S8(0xB5) = 0;
+            self->state = 3;
+            self->step = 0;
             break;
         }
         break;
     case 2:
-        switch (S8(0xB5)) {
+        switch (self->step) {
         case 0:
-            F(0x150) = 0.0f;
-            F(0x154) = F(0xB0);
-            S8(0xB5)++;
+            self->param[0] = 0.0f;
+            self->param[1] = self->scale;
+            self->step++;
         case 1:
             break;
         }
-        F(0x150) += 0.06f;
-        if (1.0f < F(0x150)) {
+        self->param[0] += 0.06f;
+        if (1.0f < self->param[0]) {
             DrawEffect_Free(self);
             return;
         }
         {
-            float s = sin(lbl_806D5464 * F(0x150));
-            F(0xB0) = F(0x154) * (1.0f - s);
+            float s = sin(lbl_806D5464 * self->param[0]);
+            self->scale = self->param[1] * (1.0f - s);
         }
         dirty = 1;
         break;
     case 3:
-        F(0x2C) -= 0.05f;
-        if (F(0x2C) < 0.0f) {
+        self->slot.alpha -= 0.05f;
+        if (self->slot.alpha < 0.0f) {
             DrawEffect_Free(self);
             return;
         }
@@ -120,11 +121,14 @@ void EffectVfx4E_TextSplash_Tick(unsigned char *self)
 
     if (dirty) {
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, F(0xB0));
-        Matrix4_PreMultiplyRotZ(m, m, F(0xA0));
-        Matrix4_PreMultiplyRotX(m, m, F(0x98));
-        Mtx44_Translate(m, m, *V(0x8C));
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, m);
+        Mtx44_Scale_Uniform(m, m, self->scale);
+        Matrix4_PreMultiplyRotZ(m, m, self->rot.z);
+        Matrix4_PreMultiplyRotX(m, m, self->rot.x);
+        Mtx44_Translate(m, m, self->pos);
+        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
     }
-    TICK_TIMERS();
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
 }

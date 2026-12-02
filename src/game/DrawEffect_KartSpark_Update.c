@@ -2,6 +2,7 @@
  * 0x84/0x85 for tier 4) trailing a tracked item at a random offset; it
  * fades once the item stops homing or its 10..40-frame timer runs out. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern const float lbl_806D56F8; /* 1.0 */
 extern const float lbl_806D56FC; /* 0.4 */
@@ -17,60 +18,63 @@ extern int Rand_RangeIntMax(int max);
 extern int Rand_RangeInt(int lo, int hi);
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
-void DrawEffect_KartSpark_Update(unsigned char *self)
+void DrawEffect_KartSpark_Update(DrawEffect *self)
 {
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        if (P(0xCC) == 0) {
+        if (self->target == 0) {
             DrawEffect_Free(self);
             return;
         }
-        if ((int)U8(0x190) == 4) {
+        if ((int)(unsigned char)self->flags[0] == 4) {
             if (Rand_RangeIntMax(15) < 10) {
-                VfxSlot_BindResourceEx(SLOT(self), 0x84, 0);
+                VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
             } else {
-                VfxSlot_BindResourceEx(SLOT(self), 0x85, 0);
+                VfxSlot_BindResourceEx(&self->slot, 0x85, 0);
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            VfxSlot_BindResourceEx(SLOT(self), 0x14, 0);
+            VfxSlot_BindResourceEx(&self->slot, 0x14, 0);
         } else {
-            VfxSlot_BindResourceEx(SLOT(self), 0x13, 0);
+            VfxSlot_BindResourceEx(&self->slot, 0x13, 0);
         }
-        S8(0x28) = 1;
-        if ((int)U8(0x190) == 4) {
-            F(0x2C) = lbl_806D56F8;
+        self->slot.visible = 1;
+        if ((int)(unsigned char)self->flags[0] == 4) {
+            self->slot.alpha = lbl_806D56F8;
         } else {
-            F(0x2C) = lbl_806D56FC;
+            self->slot.alpha = lbl_806D56FC;
         }
-        if ((int)U8(0x190) == 4) {
-            F(0x150) = lbl_806D5700 * Rand_RangeFloat(lbl_806D5704, lbl_806D5708);
+        if ((int)(unsigned char)self->flags[0] == 4) {
+            self->param[0] = lbl_806D5700 * Rand_RangeFloat(lbl_806D5704, lbl_806D5708);
         } else {
-            F(0x150) = Rand_RangeFloat(lbl_806D5704, lbl_806D5708);
+            self->param[0] = Rand_RangeFloat(lbl_806D5704, lbl_806D5708);
         }
-        F(0x154) = lbl_806D56F8;
-        F(0x120) = Rand_RangeFloat(lbl_806D570C, lbl_806D5710);
-        F(0x124) = lbl_806D5714;
-        F(0x128) = Rand_RangeFloat(lbl_806D570C, lbl_806D5710);
-        U32(0x180) = Rand_RangeInt(10, 40);
-        STATE++;
+        self->param[1] = lbl_806D56F8;
+        self->offset.x = Rand_RangeFloat(lbl_806D570C, lbl_806D5710);
+        self->offset.y = lbl_806D5714;
+        self->offset.z = Rand_RangeFloat(lbl_806D570C, lbl_806D5710);
+        self->timers[0] = Rand_RangeInt(10, 40);
+        self->state++;
     case 1:
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(P(0xCC), V(0x120), lbl_806D56F8) == 1 || U32(0x180) == 0) {
-        F(0x2C) -= lbl_806D5718;
-        if (F(0x2C) < lbl_806D571C) {
-            S8(0x28) = 0;
+    if (Item_AdvanceTrackedHomingState(self->target, &self->offset, lbl_806D56F8) == 1 || self->timers[0] == 0) {
+        self->slot.alpha -= lbl_806D5718;
+        if (self->slot.alpha < lbl_806D571C) {
+            self->slot.visible = 0;
             DrawEffect_Free(self);
             return;
         }
     }
-    Vec3_Add_DestFirst(V(0x8C), V_(P(0xCC), 0xA0), V(0x120));
-    F(0xB0) = F(0x150) * F(0x154);
+    Vec3_Add_DestFirst(&self->pos, V_(self->target, 0xA0), &self->offset);
+    self->scale = self->param[0] * self->param[1];
     {
-        Vec pos = *V(0x8C);
-        VfxSlot_SetPositionFromVec(SLOT(self), &pos);
+        Vec pos = self->pos;
+        VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
-    VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
-    TICK_TIMERS();
+    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
 }

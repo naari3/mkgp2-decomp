@@ -2,6 +2,8 @@
  * at a rear wheel joint on the outer side of the slide. It pulses with a
  * sine over its short life and is aimed outward from the kart. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/KartDriver.h"
 
 extern int g_kartVariant;
 extern int g_gameMode;
@@ -19,7 +21,7 @@ extern float Vec3_ToPitch(const Vec *v);
 extern float Vec3_ToYaw(const Vec *v);
 extern double sin(double x);
 
-static inline int DriftSpark_GetCharacter(unsigned char *driver)
+static inline int DriftSpark_GetCharacter(KartDriver *driver)
 {
     int slot;
     int character;
@@ -27,7 +29,7 @@ static inline int DriftSpark_GetCharacter(unsigned char *driver)
     if (driver == 0) {
         return -1;
     }
-    slot = *(int *)(driver + 0x1F4);
+    slot = driver->slot;
     if (slot < 0 || slot > 3) {
         return -1;
     }
@@ -43,14 +45,14 @@ static inline int DriftSpark_GetCharacter(unsigned char *driver)
             return -1;
         }
     }
-    character = *(int *)(driver + 0x1F8);
+    character = driver->chara;
     if (character < 0 || character >= 15) {
         return -1;
     }
     return character;
 }
 
-void EffectVfx9_DriftSpark_Tick(unsigned char *self)
+void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
 {
     float root[4][4];
     Vec slide;
@@ -67,60 +69,60 @@ void EffectVfx9_DriftSpark_Tick(unsigned char *self)
     float yaw;
     float size;
 
-    Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(P(0x11C)));
+    Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResource(SLOT(self), 9);
-        Vec2_RotateY(&slide, V(0xA4), -Mtx44_GetYawOfPosZ(root));
+        VfxSlot_BindResource(&self->slot, 9);
+        Vec2_RotateY(&slide, &self->vel, -Mtx44_GetYawOfPosZ(root));
         if (slide.x < 0.0f) {
-            S8(0x190) = 1;
+            self->flags[0] = 1;
         } else {
-            S8(0x190) = 0;
+            self->flags[0] = 0;
         }
-        if (DriftSpark_GetCharacter(P(0x11C)) >= 0) {
-            F(0x30) = EffectVfx9_DriftSpark_Tick_rodata_8032A348.x;
-            F(0x34) = EffectVfx9_DriftSpark_Tick_rodata_8032A348.y;
-            F(0x38) = EffectVfx9_DriftSpark_Tick_rodata_8032A348.z;
+        if (DriftSpark_GetCharacter(self->driver) >= 0) {
+            self->slot.color.x = EffectVfx9_DriftSpark_Tick_rodata_8032A348.x;
+            self->slot.color.y = EffectVfx9_DriftSpark_Tick_rodata_8032A348.y;
+            self->slot.color.z = EffectVfx9_DriftSpark_Tick_rodata_8032A348.z;
         }
-        F(0x150) = 0.0f;
-        F(0x154) = 0.5f * F(0xB0) + 0.5f;
-        STATE++;
+        self->param[0] = 0.0f;
+        self->param[1] = 0.5f * self->scale + 0.5f;
+        self->state++;
     case 1:
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        U8(0x28) = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        U8(0x28) = 1;
+        self->slot.visible = 1;
     }
-    F(0x150) += 0.1f;
-    if (1.0f < F(0x150)) {
+    self->param[0] += 0.1f;
+    if (1.0f < self->param[0]) {
         DrawEffect_Free(self);
         return;
     }
 
-    F(0xB0) = 0.4f * KartCharacterParam_GetBoostFxSizeFactor(P(0x11C));
-    sx = F(0xB0);
+    self->scale = 0.4f * KartCharacterParam_GetBoostFxSizeFactor(self->driver);
+    sx = self->scale;
     {
-        float s = sin(lbl_806D5348 * F(0x150));
-        float sy = F(0x154) * (4.0f * (F(0xB0) * ((1.0f + s) / 2.0f)));
-        if (I(0x10) != 0) {
+        float s = sin(lbl_806D5348 * self->param[0]);
+        float sy = self->param[1] * (4.0f * (self->scale * ((1.0f + s) / 2.0f)));
+        if (self->variant != 0) {
             sy *= 0.5f;
         }
-        VfxSlot_SetScaleVec3(SLOT(self), sx, sy, F(0xB0));
+        VfxSlot_SetScaleVec3(&self->slot, sx, sy, self->scale);
     }
-    yaw = 0.017453289f * (45.0f * F(0x150) + 135.0f);
-    if (S8(0x190)) {
+    yaw = 0.017453289f * (45.0f * self->param[0] + 135.0f);
+    if (self->flags[0]) {
         yaw *= -1.0f;
     }
-    size = 2.2f * KartCharacterParam_GetBoostFxSizeFactor(P(0x11C));
+    size = 2.2f * KartCharacterParam_GetBoostFxSizeFactor(self->driver);
     Mtx44_GetTranslation_ColMajor(&trans, root);
-    if (!S8(0x190)) {
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(P(0x11C), 6));
+    if (!self->flags[0]) {
+        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->driver, 6));
     } else {
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(P(0x11C), 7));
+        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->driver, 7));
     }
     GetSpawnPosition(&pos, 0.0f, 0.0f, 1.5f * size);
     Vec2_RotateY(&pos, &pos, yaw);
@@ -137,12 +139,15 @@ void EffectVfx9_DriftSpark_Tick(unsigned char *self)
     rot.x = Vec3_ToPitch(&dir);
     rot.y = Vec3_ToYaw(&dir);
     rot.z = 0.0f;
-    Vec3_Copy(V(0x8C), &pos);
-    Vec3_Copy(V(0x98), &rot);
-    c3 = *V(0x8C);
-    VfxSlot_SetPositionFromVec(SLOT(self), &c3);
-    c4 = *V(0x98);
-    VfxSlot_SetRotationXYZFromVec(SLOT(self), &c4);
-    F(0x2C) = 1.0f;
-    TICK_TIMERS();
+    Vec3_Copy(&self->pos, &pos);
+    Vec3_Copy(&self->rot, &rot);
+    c3 = self->pos;
+    VfxSlot_SetPositionFromVec(&self->slot, &c3);
+    c4 = self->rot;
+    VfxSlot_SetRotationXYZFromVec(&self->slot, &c4);
+    self->slot.alpha = 1.0f;
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
 }

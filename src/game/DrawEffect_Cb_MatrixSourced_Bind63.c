@@ -1,52 +1,55 @@
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
 
 extern const float lbl_806D51C0; /* 0.0 */
 
 
-void DrawEffect_Cb_MatrixSourced_Bind63(unsigned char *self)
+void DrawEffect_Cb_MatrixSourced_Bind63(DrawEffect *self)
 {
     float root[4][4];
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResource(SLOT(self), 0x63);
-        VfxSlot_SetMatrixSourceEnabled(SLOT(self), 1);
-        U8(0x28) = 0;
-        F(0x2C) = 0.0f;
-        F(0xB0) = 1.0f;
-        STATE++;
+        VfxSlot_BindResource(&self->slot, 0x63);
+        VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
+        self->slot.visible = 0;
+        self->slot.alpha = 0.0f;
+        self->scale = 1.0f;
+        self->state++;
         break;
     case 1:
         break;
     }
-    if (FINISHED) {
+    if (self->finished) {
         DrawEffect_Free(self);
         return;
     }
-    if (*(unsigned long long *)(*(unsigned char **)(P(0x11C) + 0x304) + 0x10) & 0x40000000ULL) {
-        F(0x2C) += 0.1f;
-        if (1.0f < F(0x2C)) {
-            F(0x2C) = 1.0f;
+    if (self->driver->itemBus->mask & 0x40000000ULL) {
+        self->slot.alpha += 0.1f;
+        if (1.0f < self->slot.alpha) {
+            self->slot.alpha = 1.0f;
         }
     } else {
-        F(0x2C) -= 0.1f;
-        if (F(0x2C) < 0.0f) {
-            F(0x2C) = 0.0f;
+        self->slot.alpha -= 0.1f;
+        if (self->slot.alpha < 0.0f) {
+            self->slot.alpha = 0.0f;
         }
     }
-    if (F(0x2C) != lbl_806D51C0) {
-        S8(0x28) = 1;
+    if (self->slot.alpha != lbl_806D51C0) {
+        self->slot.visible = 1;
     } else {
-        S8(0x28) = 0;
+        self->slot.visible = 0;
     }
-    if (S8(0x28)) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(P(0x11C)));
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, root);
-        Mtx44_GetTranslation_RowMajor(V(0x8C), self + 0x48);
+    if (self->slot.visible) {
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
+        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
+        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        U8(0x28) = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        U8(0x28) = 1;
+        self->slot.visible = 1;
     }
 }

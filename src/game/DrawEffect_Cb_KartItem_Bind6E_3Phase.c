@@ -1,13 +1,14 @@
 /* DrawEffect_Cb_KartItem_Bind6E_3Phase (0x800B7864): puff (resource 0x6E)
- * thrown off one rear wheel (I(0x10) picks the side), drifting in the
+ * thrown off one rear wheel (self->variant picks the side), drifting in the
  * kart's local frame. Phase 1 fades it in, phase 2 fades it out. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 
-void DrawEffect_Cb_KartItem_Bind6E_3Phase(unsigned char *self)
+void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
 {
     float root[4][4];
     float inv[4][4];
@@ -17,73 +18,73 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(unsigned char *self)
     Vec cur;
     Vec pos;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResourceEx(SLOT(self), 0x6E, 0);
-        if (I(0x10) == 0) {
-            Mtx44_GetTranslation_RowMajor(V(0x8C), KartDriver_GetJointByIdx(P(0x11C), 2));
+        VfxSlot_BindResourceEx(&self->slot, 0x6E, 0);
+        if (self->variant == 0) {
+            Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->driver, 2));
         } else {
-            Mtx44_GetTranslation_RowMajor(V(0x8C), KartDriver_GetJointByIdx(P(0x11C), 3));
+            Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->driver, 3));
         }
-        F(0x150) = 1.0f;
-        F(0x154) = 0.2f * Rand_RangeFloat(0.5f, 1.5f);
-        F(0x158) = 0.0f;
-        F(0xA0) = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        F(0x15C) = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
-        GetSpawnPosition(V(0xA4), 0.0f, 0.0f, 0.2f * Rand_RangeFloat(0.5f, 1.5f));
-        Vec2_RotateX(V(0xA4), V(0xA4), 0.017453289f * Rand_RangeFloat(-90.0f, 0.0f));
-        Vec2_RotateY(V(0xA4), V(0xA4), 0.017453289f * Rand_RangeFloat(90.0f, 180.0f));
-        if (I(0x10) != 0) {
-            V(0xA4)->x *= -1.0f;
+        self->param[0] = 1.0f;
+        self->param[1] = 0.2f * Rand_RangeFloat(0.5f, 1.5f);
+        self->param[2] = 0.0f;
+        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->param[3] = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
+        GetSpawnPosition(&self->vel, 0.0f, 0.0f, 0.2f * Rand_RangeFloat(0.5f, 1.5f));
+        Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-90.0f, 0.0f));
+        Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(90.0f, 180.0f));
+        if (self->variant != 0) {
+            self->vel.x *= -1.0f;
         }
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(P(0x11C)));
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
         Mtx44_GetTranslation_ColMajor(&trans, root);
-        Mtx_TransposeToMtx44(inv, KartDriver_GetKartRootMtx(P(0x11C)));
+        Mtx_TransposeToMtx44(inv, KartDriver_GetKartRootMtx(self->driver));
         Mtx44_Inverse_GaussJordan(inv, inv);
-        local = *V(0x8C);
-        Mtx44_TransformVec3(V(0x120), inv, &local);
-        F(0x128) = F(0x128) - 3.0f;
-        STATE++;
+        local = self->pos;
+        Mtx44_TransformVec3(&self->offset, inv, &local);
+        self->offset.z = self->offset.z - 3.0f;
+        self->state++;
         break;
     case 1:
-        F(0x150) += 0.3f;
-        if (1.0f <= F(0x150)) {
-            F(0x150) = 1.0f;
+        self->param[0] += 0.3f;
+        if (1.0f <= self->param[0]) {
+            self->param[0] = 1.0f;
         }
-        F(0x158) += 0.3f;
-        if (1.0f <= F(0x158)) {
-            F(0x158) = 1.0f;
+        self->param[2] += 0.3f;
+        if (1.0f <= self->param[2]) {
+            self->param[2] = 1.0f;
         }
-        if (1.0f <= F(0x150) && 1.0f <= F(0x158)) {
-            STATE++;
+        if (1.0f <= self->param[0] && 1.0f <= self->param[2]) {
+            self->state++;
         }
         break;
     case 2:
-        F(0x150) += 0.005f;
-        F(0x158) -= 0.05f;
-        if (F(0x158) < 0.0f) {
+        self->param[0] += 0.005f;
+        self->param[2] -= 0.05f;
+        if (self->param[2] < 0.0f) {
             DrawEffect_Free(self);
             return;
         }
         break;
     }
 
-    Vec3_Scale(V(0xA4), V(0xA4), 0.95f);
-    F(0xA8) += 0.003f;
-    Vec3_Add_DestFirst(V(0x120), V(0x120), V(0xA4));
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(P(0x11C)));
-    cur = *V(0x120);
-    Mtx44_TransformVec3(V(0x8C), m, &cur);
-    F(0xA0) = BuildOrientationFromYaw(F(0xA0) + F(0x15C));
-    F(0xB0) = 3.0f * (F(0x150) * F(0x154));
-    F(0x2C) = F(0x158);
-    pos = *V(0x8C);
-    VfxSlot_SetPositionFromVec(SLOT(self), &pos);
-    VfxSlot_SetRotationZ(SLOT(self), F(0xA0));
-    VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        U8(0x28) = 0;
+    Vec3_Scale(&self->vel, &self->vel, 0.95f);
+    self->vel.y += 0.003f;
+    Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
+    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->driver));
+    cur = self->offset;
+    Mtx44_TransformVec3(&self->pos, m, &cur);
+    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->param[3]);
+    self->scale = 3.0f * (self->param[0] * self->param[1]);
+    self->slot.alpha = self->param[2];
+    pos = self->pos;
+    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetRotationZ(&self->slot, self->rot.z);
+    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        U8(0x28) = 1;
+        self->slot.visible = 1;
     }
 }

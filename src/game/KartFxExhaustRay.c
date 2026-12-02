@@ -2,6 +2,8 @@
  * One TU: both functions address the shared parameter pool (.rodata
  * 0x80329E20..) through one section anchor (regalloc_patterns 13). */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/KartDriver.h"
 
 extern int g_kartVariant;
 extern int g_gameMode;
@@ -274,7 +276,7 @@ typedef struct KartTrailPayload {
     float charge;
 } KartTrailPayload;
 
-static inline int KartTrail_GetCharacter(unsigned char *driver)
+static inline int KartTrail_GetCharacter(KartDriver *driver)
 {
     int slot;
     int character;
@@ -282,7 +284,7 @@ static inline int KartTrail_GetCharacter(unsigned char *driver)
     if (driver == 0) {
         return -1;
     }
-    slot = *(int *)(driver + 0x1F4);
+    slot = driver->slot;
     if (slot < 0 || slot > 3) {
         return -1;
     }
@@ -298,14 +300,14 @@ static inline int KartTrail_GetCharacter(unsigned char *driver)
             return -1;
         }
     }
-    character = *(int *)(driver + 0x1F8);
+    character = driver->chara;
     if (character < 0 || character >= 15) {
         return -1;
     }
     return character;
 }
 
-void EffectVfx10_KartTrail_Tick(unsigned char *self)
+void EffectVfx10_KartTrail_Tick(DrawEffect *self)
 {
     float root[4][4];
     float m[4][4];
@@ -314,86 +316,86 @@ void EffectVfx10_KartTrail_Tick(unsigned char *self)
     Vec off;
     KartTrailPayload *payload;
 
-    payload = (KartTrailPayload *)(P(0xDC) + 0xCC);
+    payload = (KartTrailPayload *)(self->child + 0xCC);
 
-    Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(P(0x11C)));
+    Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
 
-    switch (STATE) {
+    switch (self->state) {
     case 0: {
         int character;
 
-        VfxSlot_BindResource(SLOT(self), 0xA);
-        VfxSlot_SetMatrixSourceEnabled(SLOT(self), 1);
-        F(0x150) = 0.0f;
-        F(0x154) = 0.0f;
-        if (KartTrail_GetCharacter(P(0x11C)) >= 0) {
+        VfxSlot_BindResource(&self->slot, 0xA);
+        VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
+        self->param[0] = 0.0f;
+        self->param[1] = 0.0f;
+        if (KartTrail_GetCharacter(self->driver) >= 0) {
             const Vec *color = &EffectVfx9_DriftSpark_Tick_rodata_8032A348;
-            F(0x30) = color->x;
-            F(0x34) = color->y;
-            F(0x38) = color->z;
+            self->slot.color.x = color->x;
+            self->slot.color.y = color->y;
+            self->slot.color.z = color->z;
         }
-        STATE++;
-        S8(0x190) = 0;
-        character = KartTrail_GetCharacter(P(0x11C));
-        F(0x158) = character < 0 ? 1.0f : lbl_8032A294[character];
+        self->state++;
+        self->flags[0] = 0;
+        character = KartTrail_GetCharacter(self->driver);
+        self->param[2] = character < 0 ? 1.0f : lbl_8032A294[character];
     }
     case 1:
         break;
     }
 
     if (0.1f <= payload->charge) {
-        F(0x150) += 0.1f;
-        if (1.0f < F(0x150)) {
-            F(0x150) = 1.0f;
+        self->param[0] += 0.1f;
+        if (1.0f < self->param[0]) {
+            self->param[0] = 1.0f;
         }
-        S8(0x190) = 1;
+        self->flags[0] = 1;
     } else {
-        F(0x150) -= 0.05f;
-        if (F(0x150) < 0.0f) {
-            F(0x150) = 0.0f;
-            S8(0x190) = 0;
+        self->param[0] -= 0.05f;
+        if (self->param[0] < 0.0f) {
+            self->param[0] = 0.0f;
+            self->flags[0] = 0;
         }
     }
-    F(0x2C) = F(0x150);
-    if (S8(0x190)) {
-        if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-            U8(0x28) = 0;
+    self->slot.alpha = self->param[0];
+    if (self->flags[0]) {
+        if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+            self->slot.visible = 0;
         } else {
-            U8(0x28) = 1;
+            self->slot.visible = 1;
         }
     } else {
-        U8(0x28) = 0;
+        self->slot.visible = 0;
     }
 
-    if (S8(0x28)) {
+    if (self->slot.visible) {
         Vec2_RotateY(&slide, &payload->offset, -Mtx44_GetYawOfPosZ(root));
         if (slide.x < 0.0f) {
-            F(0x154) += 0.05f;
-            if (1.0f < F(0x154)) {
-                F(0x154) = 1.0f;
+            self->param[1] += 0.05f;
+            if (1.0f < self->param[1]) {
+                self->param[1] = 1.0f;
             }
         } else {
-            F(0x154) -= 0.05f;
-            if (F(0x154) < -1.0f) {
-                F(0x154) = -1.0f;
+            self->param[1] -= 0.05f;
+            if (self->param[1] < -1.0f) {
+                self->param[1] = -1.0f;
             }
         }
-        VfxSlot_SetUVScroll(SLOT(self), 0.05f * F(0x154), 0.0f);
+        VfxSlot_SetUVScroll(&self->slot, 0.05f * self->param[1], 0.0f);
     }
 
-    F(0xB0) = 1.5f * F(0x158);
-    if (S8(0x28)) {
+    self->scale = 1.5f * self->param[2];
+    if (self->slot.visible) {
         off = lbl_8032A418;
-        off.z = -8.0f * F(0x158);
+        off.z = -8.0f * self->param[2];
         Matrix4_Copy(m, root);
         Matrix4_Identity(t);
         Matrix4_PreMultiplyRotY(t, t, lbl_806D5348);
         Mtx44_Translate(t, t, off);
         Matrix4_Multiply(m, t, m);
         Matrix4_Identity(t);
-        Mtx44_Scale_PerAxis(t, t, F(0xB0) * EffectVfx10_KartTrail_Tick_data_8041A274.x, F(0xB0) * EffectVfx10_KartTrail_Tick_data_8041A274.y, F(0xB0) * EffectVfx10_KartTrail_Tick_data_8041A274.z);
+        Mtx44_Scale_PerAxis(t, t, self->scale * EffectVfx10_KartTrail_Tick_data_8041A274.x, self->scale * EffectVfx10_KartTrail_Tick_data_8041A274.y, self->scale * EffectVfx10_KartTrail_Tick_data_8041A274.z);
         Matrix4_Multiply(m, t, m);
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, m);
-        Mtx44_GetTranslation_RowMajor(V(0x8C), self + 0x48);
+        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
+        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
 }

@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern const float lbl_806D51C0; /* 0.0 */
 extern const float lbl_806D51C4; /* 1.0 */
@@ -13,27 +14,27 @@ extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
-static inline int VfxSlot_GetDoneFlag(unsigned char *self)
+static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
 {
-    return U8(0x1E);
+    return self->slot.animDone;
 }
 
-void EffectVfx16_StarItemBurst_Tick(unsigned char *self)
+void EffectVfx16_StarItemBurst_Tick(DrawEffect *self)
 {
     float root[4][4];
     float local[4][4];
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResource(SLOT(self), 0x10);
-        VfxSlot_SetMatrixSourceEnabled(SLOT(self), 1);
-        U8(0x28) = 1;
-        F(0x2C) = lbl_806D51C4;
-        F(0xB0) = lbl_806D51C4;
-        F(0x120) = Rand_RangeFloat(lbl_806D5230, lbl_806D51C4);
-        F(0x124) = lbl_806D51C0;
-        F(0x128) = lbl_806D51C0;
-        STATE++;
+        VfxSlot_BindResource(&self->slot, 0x10);
+        VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
+        self->slot.visible = 1;
+        self->slot.alpha = lbl_806D51C4;
+        self->scale = lbl_806D51C4;
+        self->offset.x = Rand_RangeFloat(lbl_806D5230, lbl_806D51C4);
+        self->offset.y = lbl_806D51C0;
+        self->offset.z = lbl_806D51C0;
+        self->state++;
         break;
     case 1:
         break;
@@ -42,24 +43,24 @@ void EffectVfx16_StarItemBurst_Tick(unsigned char *self)
         DrawEffect_Free(self);
         return;
     }
-    if (P(0x11C) != 0) {
+    if (self->driver != 0) {
         float x;
         float y;
         float z;
 
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(P(0x11C)));
-        x = lbl_806D51CC * F(0x120);
-        y = F(0x124);
-        z = F(0x128) - lbl_806D5308;
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
+        x = lbl_806D51CC * self->offset.x;
+        y = self->offset.y;
+        z = self->offset.z - lbl_806D5308;
         Matrix4_Identity(local);
         Matrix4_PreMultiplyTranslation(local, local, x, y, z);
         Matrix4_Multiply(root, local, root);
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, root);
-        Mtx44_GetTranslation_RowMajor(V(0x8C), self + 0x48);
+        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
+        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        U8(0x28) = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        U8(0x28) = 1;
+        self->slot.visible = 1;
     }
 }

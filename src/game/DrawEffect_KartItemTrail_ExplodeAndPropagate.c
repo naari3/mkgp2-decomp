@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern const float lbl_806D555C; /* 0.0 */
 extern const float lbl_806D5624; /* 0.0001 */
@@ -28,7 +29,7 @@ extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void Mtx_Copy(void *dst, const void *src);
 
-void DrawEffect_KartItemTrail_ExplodeAndPropagate(unsigned char *self, const void *mtx, float alpha)
+void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *mtx, float alpha)
 {
     float m[4][4];
     float inv[4][4];
@@ -44,15 +45,15 @@ void DrawEffect_KartItemTrail_ExplodeAndPropagate(unsigned char *self, const voi
         Matrix4_PreMultiplyTranslation(inv, inv, lbl_806D555C, lbl_806D555C, lbl_806D5624);
         Matrix4_PreMultiplyRotY(inv, inv, BuildOrientationFromYaw(atan2(local.x, local.z)));
         Matrix4_Multiply(m, inv, m);
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, m);
-        Mtx44_GetTranslation_RowMajor(V(0x8C), self + 0x48);
-        F(0x2C) = alpha;
-        work = (TrailWork *)(self + 0xCC);
+        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
+        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+        self->slot.alpha = alpha;
+        work = (TrailWork *)(&self->target);
         for (i = 0; i < 2; i++) {
             if (work->children[i] != 0) {
-                Mtx_Copy(work->children[i] + 0x48, self + 0x48);
-                Vec3_Copy((Vec *)(work->children[i] + 0x8C), V(0x8C));
-                *(float *)(work->children[i] + 0x2C) = F(0x2C);
+                Mtx_Copy(work->children[i] + 0x48, self->slot.mtx);
+                Vec3_Copy((Vec *)(work->children[i] + 0x8C), &self->pos);
+                *(float *)(work->children[i] + 0x2C) = self->slot.alpha;
                 work->children[i][0x28] = 1;
             }
         }

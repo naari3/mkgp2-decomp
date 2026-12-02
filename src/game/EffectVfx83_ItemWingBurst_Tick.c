@@ -3,6 +3,8 @@
  * and fall; the 0x190 variant flies toward the camera. The sprite is
  * rotated to face its screen-space velocity. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/KartDriver.h"
 
 #include "game/types/CameraView.h"
 
@@ -18,7 +20,7 @@ extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern double atan2(double, double);
 
-void EffectVfx83_ItemWingBurst_Tick(unsigned char *self)
+void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
 {
     float root[4][4];
     float inv[4][4];
@@ -30,70 +32,70 @@ void EffectVfx83_ItemWingBurst_Tick(unsigned char *self)
     Vec c2;
     Vec pos;
 
-    if (I(0x10) == 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(P(0x11C), 0xA));
+    if (self->variant == 0) {
+        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->driver, 0xA));
     } else {
-        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(P(0x11C), 0xB));
+        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->driver, 0xB));
     }
     Mtx44_GetTranslation_ColMajor(&trans, root);
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResourceEx(SLOT(self), 0x83, 0);
-        *(void (**)(unsigned char *))(self + 0x78) = EffectVfx_KartChildAttached_RenderHook;
-        GetSpawnPosition(V(0x30), 1.0f, 0.5f, 0.0f);
-        F(0x2C) = 1.0f;
-        Vec3_Copy(V(0x8C), &trans);
-        GetSpawnPosition(V(0x120), 0.0f, 0.0f, 0.0f);
-        F(0xB0) = 0.7f * Rand_RangeFloat(0.5f, 1.5f);
-        if (!S8(0x190)) {
-            GetSpawnPosition(V(0xA4), 0.0f, Rand_RangeFloat(0.6f, 1.0f), 1.3f);
-            Vec2_RotateX(V(0xA4), V(0xA4), 0.017453289f * Rand_RangeFloat(-25.0f, 15.0f));
-            Vec2_RotateY(V(0xA4), V(0xA4), 0.017453289f * (180.0f + Rand_RangeFloat(-15.0f, 15.0f)));
-            Vec3_Scale(V(0xA4), V(0xA4), Rand_RangeFloat(1.8f, 3.0f));
-            local = *V(0xA4);
-            Mtx44_TransformVec3(V(0xA4), root, &local);
-            Vec3_Subtract_DestFirst(V(0xA4), V(0xA4), &trans);
+        VfxSlot_BindResourceEx(&self->slot, 0x83, 0);
+        self->slot.draw = (void (*)(VfxSlot *))EffectVfx_KartChildAttached_RenderHook;
+        GetSpawnPosition(&self->slot.color, 1.0f, 0.5f, 0.0f);
+        self->slot.alpha = 1.0f;
+        Vec3_Copy(&self->pos, &trans);
+        GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
+        self->scale = 0.7f * Rand_RangeFloat(0.5f, 1.5f);
+        if (!self->flags[0]) {
+            GetSpawnPosition(&self->vel, 0.0f, Rand_RangeFloat(0.6f, 1.0f), 1.3f);
+            Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-25.0f, 15.0f));
+            Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * (180.0f + Rand_RangeFloat(-15.0f, 15.0f)));
+            Vec3_Scale(&self->vel, &self->vel, Rand_RangeFloat(1.8f, 3.0f));
+            local = self->vel;
+            Mtx44_TransformVec3(&self->vel, root, &local);
+            Vec3_Subtract_DestFirst(&self->vel, &self->vel, &trans);
         } else {
             Vec *eye = &lbl_805DF3D0.eye;
-            float yaw = Vec3_HorizontalYawTo(V(0x8C), eye);
-            float pitch = Vec3_PitchTo(V(0x8C), eye);
+            float yaw = Vec3_HorizontalYawTo(&self->pos, eye);
+            float pitch = Vec3_PitchTo(&self->pos, eye);
             yaw = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw);
             pitch = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + pitch);
-            GetSpawnPosition(V(0xA4), 0.0f, 0.0f, Rand_RangeFloat(1.5f, 3.0f));
-            Vec2_RotateX(V(0xA4), V(0xA4), pitch);
-            Vec2_RotateY(V(0xA4), V(0xA4), yaw);
+            GetSpawnPosition(&self->vel, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 3.0f));
+            Vec2_RotateX(&self->vel, &self->vel, pitch);
+            Vec2_RotateY(&self->vel, &self->vel, yaw);
         }
-        U32(0x180) = (signed char)Rand_RangeInt(5, 15);
-        Vec3_Scale(V(0xA4), V(0xA4), 0.2f);
-        if (!S8(0x190)) {
-            F(0x150) = 3.0f;
+        self->timers[0] = (signed char)Rand_RangeInt(5, 15);
+        Vec3_Scale(&self->vel, &self->vel, 0.2f);
+        if (!self->flags[0]) {
+            self->param[0] = 3.0f;
         } else {
-            F(0x150) = 1.0f;
+            self->param[0] = 1.0f;
         }
-        STATE++;
+        self->state++;
     case 1:
-        if (U32(0x180) == 0) {
-            Vec3_Scale(V(0xA4), V(0xA4), 5.0f);
-            if (!S8(0x190)) {
-                U32(0x180) = 0;
+        if (self->timers[0] == 0) {
+            Vec3_Scale(&self->vel, &self->vel, 5.0f);
+            if (!self->flags[0]) {
+                self->timers[0] = 0;
             } else {
-                U32(0x180) = (signed char)Rand_RangeInt(15, 30);
+                self->timers[0] = (signed char)Rand_RangeInt(15, 30);
             }
-            STATE++;
+            self->state++;
         }
         break;
     case 2:
-        F(0x150) -= 0.5f;
-        if (F(0x150) < 1.0f) {
-            F(0x150) = 1.0f;
+        self->param[0] -= 0.5f;
+        if (self->param[0] < 1.0f) {
+            self->param[0] = 1.0f;
         }
-        if (!S8(0x190)) {
-            F(0xA8) -= 0.07f;
+        if (!self->flags[0]) {
+            self->vel.y -= 0.07f;
         }
-        if (U32(0x180) == 0) {
-            F(0x2C) -= 0.1f;
-            if (F(0x2C) < 0.0f) {
+        if (self->timers[0] == 0) {
+            self->slot.alpha -= 0.1f;
+            if (self->slot.alpha < 0.0f) {
                 DrawEffect_Free(self);
                 return;
             }
@@ -101,32 +103,35 @@ void EffectVfx83_ItemWingBurst_Tick(unsigned char *self)
         break;
     }
 
-    Vec3_Add_DestFirst(V(0x120), V(0x120), V(0xA4));
-    F(0xA8) -= 0.015f;
-    Vec3_Add_DestFirst(V(0x8C), &trans, V(0x120));
+    Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
+    self->vel.y -= 0.015f;
+    Vec3_Add_DestFirst(&self->pos, &trans, &self->offset);
     Mtx44_Inverse_GaussJordan(inv, &lbl_805DF3D0);
-    c1 = *V(0x8C);
+    c1 = self->pos;
     Mtx44_TransformVec3(&a, inv, &c1);
-    Vec3_Add_DestFirst(&b, V(0x8C), V(0xA4));
+    Vec3_Add_DestFirst(&b, &self->pos, &self->vel);
     c2 = b;
     Mtx44_TransformVec3(&b, inv, &c2);
     Vec3_Subtract_DestFirst(&a, &b, &a);
-    F(0xA0) = atan2(a.x, a.y);
-    pos = *V(0x8C);
-    VfxSlot_SetPositionFromVec(SLOT(self), &pos);
-    VfxSlot_SetRotationZ(SLOT(self), lbl_806D51BC * F(0xA0));
-    VfxSlot_SetScaleVec3(SLOT(self), F(0xB0), F(0xB0), F(0xB0));
-    if (S8(0x190)) {
-        if (*(int *)(P(0x11C) + 0x238) == 0) {
-            U8(0x28) = 0;
+    self->rot.z = atan2(a.x, a.y);
+    pos = self->pos;
+    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetRotationZ(&self->slot, lbl_806D51BC * self->rot.z);
+    VfxSlot_SetScaleVec3(&self->slot, self->scale, self->scale, self->scale);
+    if (self->flags[0]) {
+        if (self->driver->visible_238 == 0) {
+            self->slot.visible = 0;
         } else {
-            U8(0x28) = 1;
+            self->slot.visible = 1;
         }
     }
-    TICK_TIMERS();
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        U8(0x28) = 0;
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        U8(0x28) = 1;
+        self->slot.visible = 1;
     }
 }

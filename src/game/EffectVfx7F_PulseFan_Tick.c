@@ -3,6 +3,7 @@
  * pulse (scale 1 + sin over a full turn) while spinning in a random
  * direction, and goes back to waiting. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern const float lbl_806D53E8; /* 0.8 */
 extern const float lbl_806D53EC; /* deg->rad */
@@ -20,63 +21,66 @@ extern const float lbl_806D5468; /* 1/36 */
 extern int Rand_RangeIntMax(int max);
 extern double sin(double x);
 
-void EffectVfx7F_PulseFan_Tick(unsigned char *self)
+void EffectVfx7F_PulseFan_Tick(DrawEffect *self)
 {
     float s;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResourceEx(SLOT(self), 0x7F, 0);
-        STATE++;
-        S8(0xB5) = 0;
+        VfxSlot_BindResourceEx(&self->slot, 0x7F, 0);
+        self->state++;
+        self->step = 0;
     case 1:
-        switch (S8(0xB5)) {
+        switch (self->step) {
         case 0:
-            U8(0x28) = 0;
-            U32(0x180) = Rand_RangeIntMax(120);
-            S8(0xB5)++;
+            self->slot.visible = 0;
+            self->timers[0] = Rand_RangeIntMax(120);
+            self->step++;
         case 1:
             break;
         }
-        if (U32(0x180) == 0) {
-            STATE++;
-            S8(0xB5) = 0;
+        if (self->timers[0] == 0) {
+            self->state++;
+            self->step = 0;
         }
         break;
     case 2:
-        switch (S8(0xB5)) {
+        switch (self->step) {
         case 0:
-            U8(0x28) = 1;
-            F(0x150) = lbl_806D5400;
-            F(0xA0) = lbl_806D53EC * Rand_RangeFloat(lbl_806D53F0, lbl_806D53F4);
+            self->slot.visible = 1;
+            self->param[0] = lbl_806D5400;
+            self->rot.z = lbl_806D53EC * Rand_RangeFloat(lbl_806D53F0, lbl_806D53F4);
             if (Rand_RangeIntMax(15) % 2) {
-                F(0x154) = lbl_806D5424;
+                self->param[1] = lbl_806D5424;
             } else {
-                F(0x154) = lbl_806D5434;
+                self->param[1] = lbl_806D5434;
             }
-            F(0x158) = lbl_806D544C * Rand_RangeFloat(lbl_806D53E8, lbl_806D5408);
-            S8(0xB5)++;
+            self->param[2] = lbl_806D544C * Rand_RangeFloat(lbl_806D53E8, lbl_806D5408);
+            self->step++;
         case 1:
             break;
         }
         {
-            Vec pos = *V(0x8C);
-            VfxSlot_SetPositionFromVec(SLOT(self), &pos);
+            Vec pos = self->pos;
+            VfxSlot_SetPositionFromVec(&self->slot, &pos);
         }
-        F(0xA0) = BuildOrientationFromYaw(lbl_806D53EC * (lbl_806D544C * F(0x154)) + F(0xA0));
-        VfxSlot_SetRotationZ(SLOT(self), F(0xA0));
-        if (F(0x150) < lbl_806D540C) {
-            s = lbl_806D5424 + (float)sin(lbl_806D53EC * (lbl_806D5458 * (lbl_806D544C * F(0x150)) + lbl_806D543C));
+        self->rot.z = BuildOrientationFromYaw(lbl_806D53EC * (lbl_806D544C * self->param[1]) + self->rot.z);
+        VfxSlot_SetRotationZ(&self->slot, self->rot.z);
+        if (self->param[0] < lbl_806D540C) {
+            s = lbl_806D5424 + (float)sin(lbl_806D53EC * (lbl_806D5458 * (lbl_806D544C * self->param[0]) + lbl_806D543C));
         } else {
-            s = lbl_806D5424 + (float)sin(lbl_806D53EC * (lbl_806D5458 * (lbl_806D544C * (F(0x150) - lbl_806D540C)) + lbl_806D53F4));
+            s = lbl_806D5424 + (float)sin(lbl_806D53EC * (lbl_806D5458 * (lbl_806D544C * (self->param[0] - lbl_806D540C)) + lbl_806D53F4));
         }
-        VfxSlot_SetScaleUniform(SLOT(self), s * (F(0xB0) * F(0x158)));
-        F(0x150) += lbl_806D5468;
-        if (lbl_806D5424 < F(0x150)) {
-            STATE = 1;
-            S8(0xB5) = 0;
+        VfxSlot_SetScaleUniform(&self->slot, s * (self->scale * self->param[2]));
+        self->param[0] += lbl_806D5468;
+        if (lbl_806D5424 < self->param[0]) {
+            self->state = 1;
+            self->step = 0;
         }
         break;
     }
-    TICK_TIMERS();
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
 }

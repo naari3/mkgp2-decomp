@@ -1,9 +1,10 @@
 /* DrawEffect_KartWheel_TripleChildUpdate (0x800C2AAC): drives one wheel
  * effect and its three sub-children. The parent trails `pos` on a 0.1
  * leash, and each child sits on the parent-to-camera line, scaled per
- * resource type (I(0x10) = 0x5B..0x5D). Children 1 and 2 also cycle a
+ * resource type (self->variant = 0x5B..0x5D). Children 1 and 2 also cycle a
  * flicker phase. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 #include "game/types/ChildOffsets.h"
 
@@ -23,7 +24,7 @@ static inline float ChildLineScale(float inverseLength, float offset,
     return factor * offset;
 }
 
-void DrawEffect_KartWheel_TripleChildUpdate(unsigned char *self, Vec *pos, float scale, float alpha)
+void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float scale, float alpha)
 {
     Vec diff;
     Vec dir;
@@ -42,22 +43,22 @@ void DrawEffect_KartWheel_TripleChildUpdate(unsigned char *self, Vec *pos, float
     int i;
 
     if (self != 0) {
-        d = self + 0xCC;
-        Vec3_Subtract_DestFirst(&diff, V(0x8C), pos);
+        d = (unsigned char *)self + 0xCC;
+        Vec3_Subtract_DestFirst(&diff, &self->pos, pos);
         len = Vec3_Magnitude_Wrapper(&diff);
         if (0.1f < len) {
             Vec3_Scale(&diff, &diff, 0.1f * (1.0f / len));
-            Vec3_Add_DestFirst(V(0x8C), pos, &diff);
+            Vec3_Add_DestFirst(&self->pos, pos, &diff);
         }
         s1 = 0.5f * scale;
-        F(0xB0) = scale;
+        self->scale = scale;
         s2 = 0.6f * scale;
         s3 = 3.0f * scale;
-        F(0x2C) = alpha;
+        self->slot.alpha = alpha;
         for (i = 0; i < 3; i++) {
             if (CH != 0) {
                 C(0x2C) = alpha;
-                switch (I(0x10)) {
+                switch (self->variant) {
                 case 0:
                     *(float *)(CH + 0xB0) = scale;
                     break;
@@ -71,7 +72,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(unsigned char *self, Vec *pos, float
                     *(float *)(CH + 0xB0) = s2;
                     break;
                 }
-                switch (I(0x10)) {
+                switch (self->variant) {
                 case 0x5B:
                     k = 3.0f;
                     break;
@@ -83,11 +84,11 @@ void DrawEffect_KartWheel_TripleChildUpdate(unsigned char *self, Vec *pos, float
                     break;
                 }
                 offs = DrawEffect_KartWheel_TripleChildUpdate_rodata_8032A76C;
-                Vec3_Subtract_DestFirst(&dir, V(0x8C), (Vec *)(lbl_805DF3D0 + 0x80));
+                Vec3_Subtract_DestFirst(&dir, &self->pos, (Vec *)(lbl_805DF3D0 + 0x80));
                 len = Vec3_Magnitude_Wrapper(&dir);
                 len = 1.0f / len;
                 Vec3_Scale(&dir, &dir, ChildLineScale(len, offs.v[i], C(0xB0), k));
-                Vec3_Add_DestFirst(V_(CH, 0x8C), V(0x8C), &dir);
+                Vec3_Add_DestFirst(V_(CH, 0x8C), &self->pos, &dir);
                 if (i != 0) {
                     t = C(0x150);
                     t += 0.008333334f;

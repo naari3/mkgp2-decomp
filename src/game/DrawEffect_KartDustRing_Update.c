@@ -3,6 +3,7 @@
  * DrawEffect_ItemHitBurst_Spawn reaches the tint table .data 0x8041A4D0
  * through one pooled base, which CW only does for objects its own TU defines. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 /* The ring/flash updaters save registers one by one; the item-hit spawners
  * below use stmw (TU built with -use_lmw_stmw on). */
@@ -29,56 +30,59 @@ Vec DrawEffect_ItemHitOriented_Spawn_data_8041A4E8 = { 0.65f, 0.55f, 0.25f };
 extern int Rand_RangeInt(int lo, int hi);
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
-void DrawEffect_KartDustRing_Update(unsigned char *self)
+void DrawEffect_KartDustRing_Update(DrawEffect *self)
 {
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        if (P(0xCC) == 0) {
+        if (self->target == 0) {
             DrawEffect_Free(self);
             return;
         }
-        VfxSlot_BindResourceEx(SLOT(self), 0x6D, 0);
-        switch (S8(0x190)) {
+        VfxSlot_BindResourceEx(&self->slot, 0x6D, 0);
+        switch (self->flags[0]) {
         case 1:
-            Vec3_Copy(V(0x30), &DrawEffect_KartDustRing_Update_data_8041A4D0);
+            Vec3_Copy(&self->slot.color, &DrawEffect_KartDustRing_Update_data_8041A4D0);
             break;
         case 2:
-            Vec3_Copy(V(0x30), &DrawEffect_ItemHitOriented_Spawn_data_8041A4DC);
+            Vec3_Copy(&self->slot.color, &DrawEffect_ItemHitOriented_Spawn_data_8041A4DC);
             break;
         case 3:
-            Vec3_Copy(V(0x30), &DrawEffect_ItemHitOriented_Spawn_data_8041A4E8);
+            Vec3_Copy(&self->slot.color, &DrawEffect_ItemHitOriented_Spawn_data_8041A4E8);
             break;
         }
-        S8(0x28) = 1;
-        F(0x2C) = lbl_806D56F8;
-        F(0x150) = lbl_806D5700 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
-        F(0x154) = lbl_806D56F8;
-        F(0x120) = Rand_RangeFloat(lbl_806D570C, lbl_806D5710);
-        F(0x124) = lbl_806D5714;
-        F(0x128) = Rand_RangeFloat(lbl_806D570C, lbl_806D5710);
-        U32(0x180) = Rand_RangeInt(5, 10);
-        STATE++;
+        self->slot.visible = 1;
+        self->slot.alpha = lbl_806D56F8;
+        self->param[0] = lbl_806D5700 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
+        self->param[1] = lbl_806D56F8;
+        self->offset.x = Rand_RangeFloat(lbl_806D570C, lbl_806D5710);
+        self->offset.y = lbl_806D5714;
+        self->offset.z = Rand_RangeFloat(lbl_806D570C, lbl_806D5710);
+        self->timers[0] = Rand_RangeInt(5, 10);
+        self->state++;
     case 1:
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(P(0xCC), V(0x120), lbl_806D56F8) == 1 || U32(0x180) == 0) {
-        F(0x154) += lbl_806D5728;
-        F(0x2C) -= lbl_806D5728;
-        if (F(0x2C) < lbl_806D571C) {
-            S8(0x28) = 0;
+    if (Item_AdvanceTrackedHomingState(self->target, &self->offset, lbl_806D56F8) == 1 || self->timers[0] == 0) {
+        self->param[1] += lbl_806D5728;
+        self->slot.alpha -= lbl_806D5728;
+        if (self->slot.alpha < lbl_806D571C) {
+            self->slot.visible = 0;
             DrawEffect_Free(self);
             return;
         }
     }
-    Vec3_Add_DestFirst(V(0x8C), V_(P(0xCC), 0xA0), V(0x120));
-    F(0xB0) = F(0x150) * F(0x154);
+    Vec3_Add_DestFirst(&self->pos, V_(self->target, 0xA0), &self->offset);
+    self->scale = self->param[0] * self->param[1];
     {
-        Vec pos = *V(0x8C);
-        VfxSlot_SetPositionFromVec(SLOT(self), &pos);
+        Vec pos = self->pos;
+        VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
-    VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
-    TICK_TIMERS();
+    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
 }
 
 /* DrawEffect_SmokeRingTimed_Update (0x800CB0C8): smoke ring (resource
@@ -96,68 +100,71 @@ extern const float lbl_806D572C; /* 20.0 */
 extern const float lbl_806D5730; /* 40.0 */
 extern void VfxSlot_BindResource(void *slot, int res);
 
-void DrawEffect_SmokeRingTimed_Update(unsigned char *self)
+void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
 {
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        switch (S8(0xB5)) {
+        switch (self->step) {
         case 0:
-            U32(0x180) = 3;
-            S8(0xB5)++;
+            self->timers[0] = 3;
+            self->step++;
         case 1:
-            if (U32(0x180) == 0) {
-                STATE++;
+            if (self->timers[0] == 0) {
+                self->state++;
             }
             break;
         }
         break;
     case 1:
-        VfxSlot_BindResource(SLOT(self), 0x86);
-        F(0x2C) = lbl_806D56F8;
-        switch (S8(0x190)) {
+        VfxSlot_BindResource(&self->slot, 0x86);
+        self->slot.alpha = lbl_806D56F8;
+        switch (self->flags[0]) {
         case 1:
-            F(0x150) = Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
+            self->param[0] = Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
             break;
         case 2:
-            F(0x150) = Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
+            self->param[0] = Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
             break;
         case 3:
-            F(0x150) = lbl_806D5700 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
+            self->param[0] = lbl_806D5700 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
             break;
         }
-        F(0x154) = lbl_806D56F8;
-        switch (S8(0x190)) {
+        self->param[1] = lbl_806D56F8;
+        switch (self->flags[0]) {
         case 1:
-            F(0x158) = lbl_806D5710;
+            self->param[2] = lbl_806D5710;
             break;
         case 2:
-            F(0x158) = lbl_806D572C;
+            self->param[2] = lbl_806D572C;
             break;
         case 3:
-            F(0x158) = lbl_806D5730;
+            self->param[2] = lbl_806D5730;
             break;
         }
-        STATE++;
+        self->state++;
     case 2:
-        if (U32(0x180) == 0) {
-            F(0x2C) -= lbl_806D56F8 / F(0x158);
-            if (F(0x2C) < lbl_806D571C) {
-                S8(0x28) = 0;
+        if (self->timers[0] == 0) {
+            self->slot.alpha -= lbl_806D56F8 / self->param[2];
+            if (self->slot.alpha < lbl_806D571C) {
+                self->slot.visible = 0;
                 DrawEffect_Free(self);
                 return;
             }
         }
-        F(0x154) += lbl_806D5728;
-        F(0xB0) = F(0x150) * F(0x154);
-        Vec3_Add_DestFirst(V(0x8C), V(0x8C), V(0xA4));
+        self->param[1] += lbl_806D5728;
+        self->scale = self->param[0] * self->param[1];
+        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         {
-            Vec pos = *V(0x8C);
-            VfxSlot_SetPositionFromVec(SLOT(self), &pos);
+            Vec pos = self->pos;
+            VfxSlot_SetPositionFromVec(&self->slot, &pos);
         }
-        VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
+        VfxSlot_SetScaleUniform(&self->slot, self->scale);
         break;
     }
-    TICK_TIMERS();
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
 }
 
 /* DrawEffect_KartSparkTier_Update (0x800CB344): free-flying spark
@@ -177,73 +184,76 @@ extern const float lbl_806D5734; /* 3.0 */
 extern const float lbl_806D5738; /* 0.09 */
 extern int Rand_RangeIntMax(int max);
 
-void DrawEffect_KartSparkTier_Update(unsigned char *self)
+void DrawEffect_KartSparkTier_Update(DrawEffect *self)
 {
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        if ((int)U8(0x191) == 4) {
+        if ((int)(unsigned char)self->flags[1] == 4) {
             if (Rand_RangeIntMax(16) % 2) {
-                VfxSlot_BindResourceEx(SLOT(self), 0x84, 0);
+                VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
             } else {
-                VfxSlot_BindResourceEx(SLOT(self), 0x85, 0);
+                VfxSlot_BindResourceEx(&self->slot, 0x85, 0);
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            VfxSlot_BindResourceEx(SLOT(self), 0x14, 0);
+            VfxSlot_BindResourceEx(&self->slot, 0x14, 0);
         } else {
-            VfxSlot_BindResourceEx(SLOT(self), 0x13, 0);
+            VfxSlot_BindResourceEx(&self->slot, 0x13, 0);
         }
-        if ((int)U8(0x191) == 4) {
-            F(0x2C) = lbl_806D56F8;
+        if ((int)(unsigned char)self->flags[1] == 4) {
+            self->slot.alpha = lbl_806D56F8;
         } else {
-            F(0x2C) = lbl_806D56FC;
+            self->slot.alpha = lbl_806D56FC;
         }
-        switch (S8(0x190)) {
+        switch (self->flags[0]) {
         case 1:
-            F(0x150) = lbl_806D5708 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
+            self->param[0] = lbl_806D5708 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
             break;
         case 2:
-            F(0x150) = lbl_806D5708 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
+            self->param[0] = lbl_806D5708 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
             break;
         case 3:
-            F(0x150) = lbl_806D5734 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
+            self->param[0] = lbl_806D5734 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724);
             break;
         }
-        if ((int)U8(0x191) == 5) {
-            F(0x150) *= lbl_806D5704;
+        if ((int)(unsigned char)self->flags[1] == 5) {
+            self->param[0] *= lbl_806D5704;
         }
-        F(0x154) = lbl_806D56F8;
-        switch (S8(0x190)) {
+        self->param[1] = lbl_806D56F8;
+        switch (self->flags[0]) {
         case 1:
-            U32(0x180) = 5;
+            self->timers[0] = 5;
             break;
         case 2:
-            U32(0x180) = 15;
+            self->timers[0] = 15;
             break;
         case 3:
-            U32(0x180) = 35;
+            self->timers[0] = 35;
             break;
         }
-        STATE++;
+        self->state++;
     case 1:
         break;
     }
 
-    F(0xA8) -= lbl_806D5738;
-    if (U32(0x180) == 0) {
-        F(0x154) -= lbl_806D5718;
-        if (F(0x154) < lbl_806D571C) {
+    self->vel.y -= lbl_806D5738;
+    if (self->timers[0] == 0) {
+        self->param[1] -= lbl_806D5718;
+        if (self->param[1] < lbl_806D571C) {
             DrawEffect_Free(self);
             return;
         }
     }
-    Vec3_Add_DestFirst(V(0x8C), V(0x8C), V(0xA4));
-    F(0xB0) = F(0x150) * F(0x154);
+    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->scale = self->param[0] * self->param[1];
     {
-        Vec pos = *V(0x8C);
-        VfxSlot_SetPositionFromVec(SLOT(self), &pos);
+        Vec pos = self->pos;
+        VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
-    VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
-    TICK_TIMERS();
+    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
 }
 
 
@@ -255,43 +265,43 @@ extern const float lbl_806D5728; /* 0.1 */
 extern const float lbl_806D5734; /* 3.0 */
 extern const float lbl_806D573C; /* 4.5 */
 
-void DrawEffect_HitFlash_Update(unsigned char *self)
+void DrawEffect_HitFlash_Update(DrawEffect *self)
 {
     Vec pos;
     Vec rot;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResourceEx(SLOT(self), 0x1B, 0);
-        switch (S8(0x190)) {
+        VfxSlot_BindResourceEx(&self->slot, 0x1B, 0);
+        switch (self->flags[0]) {
         case 1:
-            F(0x154) = lbl_806D5708;
+            self->param[1] = lbl_806D5708;
             break;
         case 2:
-            F(0x154) = lbl_806D5734;
+            self->param[1] = lbl_806D5734;
             break;
         case 3:
-            F(0x154) = lbl_806D573C;
+            self->param[1] = lbl_806D573C;
             break;
         }
-        pos = *V(0x8C);
-        VfxSlot_SetPositionFromVec(SLOT(self), &pos);
-        rot = *V(0x98);
-        VfxSlot_SetRotationXYZFromVec(SLOT(self), &rot);
-        F(0x150) = lbl_806D571C;
-        STATE++;
+        pos = self->pos;
+        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        rot = self->rot;
+        VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
+        self->param[0] = lbl_806D571C;
+        self->state++;
         break;
     case 1:
         break;
     }
-    F(0x150) += 0.1f;
-    if (1.0f < F(0x150)) {
+    self->param[0] += 0.1f;
+    if (1.0f < self->param[0]) {
         DrawEffect_Free(self);
         return;
     }
-    F(0x2C) = 1.0f - F(0x150);
-    F(0xB0) = lbl_806D5700 * (F(0x150) * F(0x154));
-    VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
+    self->slot.alpha = 1.0f - self->param[0];
+    self->scale = lbl_806D5700 * (self->param[0] * self->param[1]);
+    VfxSlot_SetScaleUniform(&self->slot, self->scale);
 }
 
 
@@ -326,8 +336,7 @@ extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-extern void DrawEffect_KartDustRing_Update(unsigned char *self);
-extern void DrawEffect_KartSpark_Update(unsigned char *self);
+extern void DrawEffect_KartSpark_Update(DrawEffect *self);
 
 void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
 {
@@ -379,10 +388,7 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
 extern void Matrix4_Identity(float m[4][4]);
 extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
 extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
-extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_ExplosionPiece_Update(unsigned char *e);
-extern void DrawEffect_SmokeRingTimed_Update(unsigned char *e);
-extern void DrawEffect_KartSparkTier_Update(unsigned char *e);
 extern float Rand_RangeFloat(float lo, float hi);
 
 void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
@@ -513,7 +519,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
 {
     float m[4][4];
     Vec p;
-    unsigned char *self;
+    DrawEffect *self;
     int count;
     int i;
     signed char ground;
@@ -563,36 +569,36 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
         yaw = lbl_806D5748 * Rand_RangeFloat(lbl_806D5750, lbl_806D5754);
         spread = lbl_806D5704 * speed;
         for (i = 0; i < count; i++) {
-            self = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            self = (DrawEffect *)DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (self != 0) {
-                Vec3_Copy(V(0x8C), &p);
-                F(0x90) += lbl_806D5708;
-                GetSpawnPosition(V(0xA4), 0.0f, 0.0f,
+                Vec3_Copy(&self->pos, &p);
+                self->pos.y += lbl_806D5708;
+                GetSpawnPosition(&self->vel, 0.0f, 0.0f,
                                  spread * Rand_RangeFloat(lbl_806D5720, lbl_806D5724));
-                Vec2_RotateY(V(0xA4), V(0xA4),
+                Vec2_RotateY(&self->vel, &self->vel,
                              BuildOrientationFromYaw(lbl_806D5748 * Rand_RangeFloat(lbl_806D5758, lbl_806D575C) + yaw));
-                TransformVelocity(V(0xA4), m);
+                TransformVelocity(&self->vel, m);
                 switch (strength) {
                 case 1:
-                    S8(0x191) = 1;
+                    self->flags[1] = 1;
                     break;
                 case 2:
-                    S8(0x191) = 1;
+                    self->flags[1] = 1;
                     break;
                 case 3:
-                    S8(0x191) = 2;
+                    self->flags[1] = 2;
                     break;
                 }
-                S8(0x193) = 2;
+                self->flags[3] = 2;
                 switch (ground) {
                 case 1:
-                    Vec3_Copy(V(0x120), &DrawEffect_KartDustRing_Update_data_8041A4D0);
+                    Vec3_Copy(&self->offset, &DrawEffect_KartDustRing_Update_data_8041A4D0);
                     break;
                 case 2:
-                    Vec3_Copy(V(0x120), &DrawEffect_ItemHitOriented_Spawn_data_8041A4DC);
+                    Vec3_Copy(&self->offset, &DrawEffect_ItemHitOriented_Spawn_data_8041A4DC);
                     break;
                 case 3:
-                    Vec3_Copy(V(0x120), &DrawEffect_ItemHitOriented_Spawn_data_8041A4E8);
+                    Vec3_Copy(&self->offset, &DrawEffect_ItemHitOriented_Spawn_data_8041A4E8);
                     break;
                 }
             }
@@ -626,17 +632,17 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
         yaw2 = lbl_806D5748 * Rand_RangeFloat(lbl_806D5750, lbl_806D5754);
         spread2 = lbl_806D5704 * speed;
         for (i = 0; i < count; i++) {
-            self = DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
+            self = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
             if (self != 0) {
-                Vec3_Copy(V(0x8C), &p);
-                GetSpawnPosition(V(0xA4), 0.0f, 0.0f,
+                Vec3_Copy(&self->pos, &p);
+                GetSpawnPosition(&self->vel, 0.0f, 0.0f,
                                  spread2 * Rand_RangeFloat(lbl_806D5720, lbl_806D5724));
-                Vec2_RotateX(V(0xA4), V(0xA4), lbl_806D576C);
-                Vec2_RotateY(V(0xA4), V(0xA4),
+                Vec2_RotateX(&self->vel, &self->vel, lbl_806D576C);
+                Vec2_RotateY(&self->vel, &self->vel,
                              BuildOrientationFromYaw(lbl_806D5748 * Rand_RangeFloat(lbl_806D5758, lbl_806D575C) + yaw2));
-                TransformVelocity(V(0xA4), m);
-                S8(0x190) = strength;
-                S8(0x191) = ground;
+                TransformVelocity(&self->vel, m);
+                self->flags[0] = strength;
+                self->flags[1] = ground;
             }
             switch (strength) {
             case 1:
@@ -651,11 +657,11 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
             }
         }
         if (ground == 4) {
-            self = DrawEffect_SpawnDirect(DrawEffect_SmokeRingTimed_Update);
+            self = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_SmokeRingTimed_Update);
             if (self != 0) {
-                Vec3_Copy(V(0x8C), &p);
-                F(0x90) += lbl_806D56F8;
-                S8(0x190) = strength;
+                Vec3_Copy(&self->pos, &p);
+                self->pos.y += lbl_806D56F8;
+                self->flags[0] = strength;
             }
         }
         break;

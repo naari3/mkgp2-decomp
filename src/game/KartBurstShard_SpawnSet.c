@@ -2,6 +2,7 @@
  * spawns a KartFadeInEffect at the parent's translation plus 6 burst shards
  * fanned around Z by the angle table, then frees itself. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 typedef struct ShardAngles { float a[6]; } ShardAngles;
 
@@ -18,7 +19,7 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) 
 extern void KartFadeInEffect_Update(unsigned char *self);
 extern void KartBurstShard_Update(unsigned char *self);
 
-void KartBurstShard_SpawnSet(unsigned char *self)
+void KartBurstShard_SpawnSet(DrawEffect *self)
 {
     float m[4][4];
     ShardAngles angles;
@@ -29,13 +30,13 @@ void KartBurstShard_SpawnSet(unsigned char *self)
     int i;
 
     angles = KartBurstShard_SpawnSet_rodata_80329474;
-    Mtx_TransposeToMtx44(m, self + 0x48);
+    Mtx_TransposeToMtx44(m, self->slot.mtx);
     Mtx44_GetTranslation_ColMajor(&pos, m);
     Matrix4_PreMultiplyTranslation(m, m, -pos.x, -pos.y, -pos.z);
 
     child = DrawEffect_SpawnDirect(KartFadeInEffect_Update);
     Vec3_Copy(V_(child, 0x8C), &pos);
-    *(int *)(child + 0x11C) = I(0x11C);
+    *(int *)(child + 0x11C) = (int)self->driver;
 
     angle = angles.a;
     for (i = 0; i < 6; i++) {
@@ -48,7 +49,7 @@ void KartBurstShard_SpawnSet(unsigned char *self)
         Vec2_RotateY(V_(child, 0xA4), V_(child, 0xA4), -1.570796f);
         dir = *V_(child, 0xA4);
         Mtx44_TransformVec3(V_(child, 0xA4), m, dir);
-        *(int *)(child + 0x11C) = I(0x11C);
+        *(int *)(child + 0x11C) = (int)self->driver;
         angle++;
     }
     DrawEffect_Free(self);

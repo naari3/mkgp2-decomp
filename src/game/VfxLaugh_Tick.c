@@ -1,33 +1,34 @@
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 
-void VfxLaugh_Tick(unsigned char *self, const Vec *pos, signed char visible, float scale, float alpha)
+void VfxLaugh_Tick(DrawEffect *self, const Vec *pos, signed char visible, float scale, float alpha)
 {
-    if (self != 0 && STATE) {
-        S8(0x28) = visible;
-        if (S8(0x28)) {
+    if (self != 0 && self->state) {
+        self->slot.visible = visible;
+        if (self->slot.visible) {
             int frames[3] = { 0, 1, 2 };
             float angles[3] = { -0.523598671f, 0.0f, 0.0f };
             unsigned char shown[3] = { 1, 1, 0 };
             signed char k;
             Vec p;
 
-            S8(0x190)++;
-            if (S8(0x190) >= 15) {
-                S8(0x190) = 0;
+            self->flags[0]++;
+            if (self->flags[0] >= 15) {
+                self->flags[0] = 0;
             }
-            k = frames[S8(0x190) / 5];
-            Vec3_Copy(V(0x8C), pos);
-            F(0xA0) = angles[k];
-            F(0xB0) = scale;
-            F(0x2C) = alpha;
-            p = *V(0x8C);
-            VfxSlot_SetPositionFromVec(SLOT(self), &p);
-            VfxSlot_SetRotationZ(SLOT(self), F(0xA0));
-            VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
-            U8(0x28) = shown[k];
+            k = frames[self->flags[0] / 5];
+            Vec3_Copy(&self->pos, pos);
+            self->rot.z = angles[k];
+            self->scale = scale;
+            self->slot.alpha = alpha;
+            p = self->pos;
+            VfxSlot_SetPositionFromVec(&self->slot, &p);
+            VfxSlot_SetRotationZ(&self->slot, self->rot.z);
+            VfxSlot_SetScaleUniform(&self->slot, self->scale);
+            self->slot.visible = shown[k];
         } else {
-            S8(0x190) = 0;
+            self->flags[0] = 0;
         }
     }
 }

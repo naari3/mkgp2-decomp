@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 typedef struct SwarmWork {
     void *owner;                 /* 0x0CC */
@@ -9,38 +10,38 @@ typedef struct SwarmWork {
 
 extern void DrawEffect_Cb_KartItemTrail_4Phase(unsigned char *self);
 
-void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(unsigned char *self)
+void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self)
 {
-    SwarmWork *work = (SwarmWork *)(self + 0xCC);
+    SwarmWork *work = (SwarmWork *)(&self->target);
     int i;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
         for (i = 0; i < 12; i++) {
             work->children[i] = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_4Phase);
             if (work->children[i] != 0) {
-                *(int *)(work->children[i] + 0x10) = I(0x10);
-                Vec3_Copy((Vec *)(work->children[i] + 0x120), V(0x8C));
+                *(int *)(work->children[i] + 0x10) = self->variant;
+                Vec3_Copy((Vec *)(work->children[i] + 0x120), &self->pos);
                 work->children[i][0x190] = i % 4;
             }
         }
-        STATE++;
+        self->state++;
         break;
     case 1:
         break;
     }
     for (i = 0; i < 16; i++) {
         if (work->children[i] != 0) {
-            Vec3_Copy((Vec *)(work->children[i] + 0x120), V(0x8C));
+            Vec3_Copy((Vec *)(work->children[i] + 0x120), &self->pos);
         }
     }
-    if (FINISHED) {
+    if (self->finished) {
         for (i = 0; i < 16; i++) {
             if (work->children[i] != 0) {
                 *(void **)(work->children[i] + 0x11C) = work->driver;
                 *(void **)(work->children[i] + 0xCC) = work->owner;
-                Vec3_Copy((Vec *)(work->children[i] + 0xA4), V(0xA4));
-                work->children[i][0xC9] = U8(0xC9);
+                Vec3_Copy((Vec *)(work->children[i] + 0xA4), &self->vel);
+                work->children[i][0xC9] = (unsigned char)self->finished;
                 work->children[i] = 0;
             }
         }

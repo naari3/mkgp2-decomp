@@ -2,6 +2,9 @@
  * a two-child flame on the kart's joint 15, pulled toward the camera, and
  * loops SE 0x99 while the kart's 0x1000000000000000 state bit is set. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
 
 #include "game/types/CameraView.h"
 
@@ -32,73 +35,73 @@ static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) 
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
 #endif
 
-void DrawEffect_Cb_KartFire_WithSE99(unsigned char *self)
+void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
 {
     int on;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        P(0xDC) = DrawEffect_SpawnDirect(Effect_TwoChild_Res3C_3D_Init);
-        if (P(0xDC) != 0) {
-            Effect_TwoChild_Res3C_3D_Init(P(0xDC));
+        self->child = DrawEffect_SpawnDirect(Effect_TwoChild_Res3C_3D_Init);
+        if (self->child != 0) {
+            Effect_TwoChild_Res3C_3D_Init(self->child);
         }
-        S8(0x190) = -1;
-        STATE++;
+        self->flags[0] = -1;
+        self->state++;
     case 1:
         break;
     }
 
-    if (FINISHED) {
-        if (S8(0x190) >= 0) {
-            SoundMgr_StopSE_OrSpecial(0x99, S8(0x190));
-            S8(0x190) = -1;
+    if (self->finished) {
+        if (self->flags[0] >= 0) {
+            SoundMgr_StopSE_OrSpecial(0x99, self->flags[0]);
+            self->flags[0] = -1;
         }
-        if (P(0xDC) != 0) {
-            *(signed char *)(P(0xDC) + 0xC9) = 1;
+        if (self->child != 0) {
+            *(signed char *)(self->child + 0xC9) = 1;
         }
-        P(0xDC) = 0;
+        self->child = 0;
         DrawEffect_Free(self);
         return;
     }
 
     on = 0;
-    if (*(unsigned long long *)(*(unsigned char **)(P(0x11C) + 0x304) + 0x10) & 0x1000000000000000ULL) {
+    if (self->driver->itemBus->mask & 0x1000000000000000ULL) {
         on = 1;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        S8(0x28) = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        S8(0x28) = 1;
+        self->slot.visible = 1;
     }
-    if (P(0xDC) != 0) {
+    if (self->child != 0) {
         Vec pos;
         Vec d;
         float size;
 
-        *(signed char *)(P(0xDC) + 0x190) = on;
-        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(P(0x11C), 0xF));
+        *(signed char *)(self->child + 0x190) = on;
+        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(self->driver, 0xF));
         Vec3_Subtract_DestFirst(&d, &lbl_805DF3D0.eye, &pos);
         Vec3_Scale(&d, &d, lbl_806D5200 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&d)));
         Vec3_Add_DestFirst(&pos, &pos, &d);
-        size = KartCharacterParam_GetFxSizeFactor(P(0x11C));
-        if (S8(0x28)) {
-            Effect_TwoChildRotate_FromPhase150(P(0xDC), pos, size, lbl_806D51C4);
+        size = KartCharacterParam_GetFxSizeFactor(self->driver);
+        if (self->slot.visible) {
+            Effect_TwoChildRotate_FromPhase150(self->child, pos, size, lbl_806D51C4);
         } else {
-            Effect_TwoChildRotate_FromPhase150(P(0xDC), pos, size, lbl_806D51C0);
+            Effect_TwoChildRotate_FromPhase150(self->child, pos, size, lbl_806D51C0);
         }
-        Vec3_Copy(V(0x8C), &pos);
+        Vec3_Copy(&self->pos, &pos);
     }
     if (on) {
-        if (S8(0x190) < 0) {
-            S8(0x190) = SoundMgr_CountActiveSEInstances(0x99);
-            if (S8(0x190) >= 0) {
-                SoundMgr_PlaySE_Positional(0x99, *V(0x8C), S8(0x190));
+        if (self->flags[0] < 0) {
+            self->flags[0] = SoundMgr_CountActiveSEInstances(0x99);
+            if (self->flags[0] >= 0) {
+                SoundMgr_PlaySE_Positional(0x99, self->pos, self->flags[0]);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0x99, *V(0x8C), S8(0x190));
+            SoundMgr_PlaySE_WithChannel(0x99, self->pos, self->flags[0]);
         }
-    } else if (S8(0x190) >= 0) {
-        SoundMgr_StopSE_OrSpecial(0x99, S8(0x190));
-        S8(0x190) = -1;
+    } else if (self->flags[0] >= 0) {
+        SoundMgr_StopSE_OrSpecial(0x99, self->flags[0]);
+        self->flags[0] = -1;
     }
 }

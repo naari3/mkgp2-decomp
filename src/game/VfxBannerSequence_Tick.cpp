@@ -4,6 +4,7 @@
  * frame 110 and tears both sprites down after frame 190. */
 extern "C" {
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 }
 
 #include "game/types/ResCtrl.h"
@@ -30,9 +31,9 @@ void PreloadResource(void *res);
 void fn_80120A08(void *res);
 }
 
-extern "C" void VfxBannerSequence_Tick(unsigned char *self)
+extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
 {
-    switch (STATE) {
+    switch (self->state) {
     case 0: {
         {
         ResCtrl banner;
@@ -48,8 +49,8 @@ extern "C" void VfxBannerSequence_Tick(unsigned char *self)
         banner.tail[1] = 1;
         banner.tail[2] = 4;
         banner.tail[3] = 1;
-        P(0x170) = (unsigned char *)SpriteHandle_CreateDefault(&banner, 6);
-        SpriteHandle_SetActiveFlag(P(0x170), 0);
+        self->handle[0].ptr = SpriteHandle_CreateDefault(&banner, 6);
+        SpriteHandle_SetActiveFlag(self->handle[0].ptr, 0);
         }
         {
         ResCtrl overlay;
@@ -65,29 +66,29 @@ extern "C" void VfxBannerSequence_Tick(unsigned char *self)
         overlay.colors[1] = 0;
         overlay.colors[2] = 0;
         overlay.colors[3] = 0;
-        P(0x174) = (unsigned char *)SpriteHandle_CreateDefault(&overlay, 0);
-        SpriteHandle_SetActiveFlag(P(0x174), 0);
+        self->handle[1].ptr = SpriteHandle_CreateDefault(&overlay, 0);
+        SpriteHandle_SetActiveFlag(self->handle[1].ptr, 0);
         }
 
-        F(0x150) = lbl_806D5034;
-        U32(0x180) = 0;
-        STATE++;
+        self->param[0] = lbl_806D5034;
+        self->timers[0] = 0;
+        self->state++;
     }
     case 1: {
         int frame;
         int ahead;
         int behind;
 
-        U32(0x180)++;
-        frame = U32(0x180) - 82;
+        self->timers[0]++;
+        frame = self->timers[0] - 82;
         ahead = frame + 2;
         behind = frame - 1;
         if (frame >= 0 && frame < 68) {
-            SpriteLayer_SetResource(P(0x170), VfxBannerSequence_Tick_rodata_803297E0[frame]);
-            SpriteHandle_SetActiveFlag(P(0x170), 1);
-            SpriteHandle_RecomputeCull(P(0x170));
+            SpriteLayer_SetResource(self->handle[0].ptr, VfxBannerSequence_Tick_rodata_803297E0[frame]);
+            SpriteHandle_SetActiveFlag(self->handle[0].ptr, 1);
+            SpriteHandle_RecomputeCull(self->handle[0].ptr);
         } else {
-            SpriteHandle_SetActiveFlag(P(0x170), 0);
+            SpriteHandle_SetActiveFlag(self->handle[0].ptr, 0);
         }
         if (ahead >= 0 && ahead < 68) {
             PreloadResource(VfxBannerSequence_Tick_rodata_803297E0[ahead]);
@@ -95,18 +96,18 @@ extern "C" void VfxBannerSequence_Tick(unsigned char *self)
         if (behind >= 0 && behind < 68) {
             fn_80120A08(VfxBannerSequence_Tick_rodata_803297E0[behind]);
         }
-        if (U32(0x180) > 110) {
-            F(0x150) += lbl_806D5044;
-            if (1.0f < F(0x150)) {
-                F(0x150) = 1.0f;
+        if (self->timers[0] > 110) {
+            self->param[0] += lbl_806D5044;
+            if (1.0f < self->param[0]) {
+                self->param[0] = 1.0f;
             }
-            SpriteHandle_SetCornerAlpha(P(0x174), (unsigned char)(int)(lbl_806D503C * F(0x150)));
-            SpriteHandle_SetActiveFlag(P(0x174), 1);
-            SpriteHandle_RecomputeCull(P(0x174));
+            SpriteHandle_SetCornerAlpha(self->handle[1].ptr, (unsigned char)(int)(lbl_806D503C * self->param[0]));
+            SpriteHandle_SetActiveFlag(self->handle[1].ptr, 1);
+            SpriteHandle_RecomputeCull(self->handle[1].ptr);
         }
-        if (U32(0x180) > 190) {
-            SpriteHandle_Destroy(P(0x170));
-            SpriteHandle_Destroy(P(0x174));
+        if (self->timers[0] > 190) {
+            SpriteHandle_Destroy(self->handle[0].ptr);
+            SpriteHandle_Destroy(self->handle[1].ptr);
             DrawEffect_Free(self);
         }
         break;

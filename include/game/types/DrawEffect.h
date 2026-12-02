@@ -40,7 +40,10 @@ struct DrawEffect {
     /* 0x144 */ unsigned char pad_144[0xC];
     /* 0x150 */ float param[6];  /* per effect: grow, base scale, spin, phase... */
     /* 0x168 */ unsigned char pad_168[0x8];
-    /* 0x170 */ void *handle[2];  /* sprite handles or SE channels */
+    /* 0x170 */ union {
+        int id;     /* texture / sprite id, -1 = none */
+        void *ptr;  /* sprite handle */
+    } handle[2];
     /* 0x178 */ unsigned char pad_178[0x8];
     /* 0x180 */ unsigned int timers[4];
     /* 0x190 */ signed char flags[4];  /* per effect: phase, character, mode */

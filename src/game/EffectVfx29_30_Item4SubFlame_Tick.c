@@ -4,6 +4,7 @@
  * The segment loop is unrolled by the compiler and the curve is passed as an
  * expression (regalloc_patterns 62). */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 #include "game/types/FlameCurve.h"
 
@@ -39,78 +40,78 @@ static inline float FlameCurve_Evaluate(FlameCurve *curve, float t)
     return height;
 }
 
-void EffectVfx29_30_Item4SubFlame_Tick(unsigned char *self)
+void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self)
 {
     float root[4][4];
     float scale[4][4];
     unsigned char *item;
     int active;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        if (I(0x10) == 0) {
-            VfxSlot_BindResource(SLOT(self), 0x1D);
+        if (self->variant == 0) {
+            VfxSlot_BindResource(&self->slot, 0x1D);
         } else {
-            VfxSlot_BindResource(SLOT(self), 0x1E);
+            VfxSlot_BindResource(&self->slot, 0x1E);
         }
-        VfxSlot_SetMatrixSourceEnabled(SLOT(self), 1);
-        F(0x2C) = 1.0f;
-        F(0xB0) = 1.0f;
-        U8(0x190) = 0;
-        F(0x150) = 0.0f;
-        F(0x154) = 0.0f;
-        STATE++;
+        VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
+        self->slot.alpha = 1.0f;
+        self->scale = 1.0f;
+        self->flags[0] = 0;
+        self->param[0] = 0.0f;
+        self->param[1] = 0.0f;
+        self->state++;
     case 1:
         break;
     }
 
-    item = P(0xDC);
+    item = self->child;
     active = 0;
     if (item != 0 && (int)item[0xD4] == 4 && (int)item[0xD5] == 4 && lbl_806D51BC <= *(float *)(item + 0xF0)) {
         active = 1;
     }
-    if (active && !S8(0x190)) {
-        F(0x150) = 0.0f;
+    if (active && !self->flags[0]) {
+        self->param[0] = 0.0f;
     }
-    U8(0x190) = active;
-    F(0x150) += 1.0f;
-    if (60.0f < F(0x150)) {
-        F(0x150) = 60.0f;
+    self->flags[0] = active;
+    self->param[0] += 1.0f;
+    if (60.0f < self->param[0]) {
+        self->param[0] = 60.0f;
     }
     if (active) {
-        F(0x154) = 1.0f;
+        self->param[1] = 1.0f;
     }
-    F(0x154) -= 0.3f;
-    if (F(0x154) < 0.0f) {
-        F(0x154) = 0.0f;
+    self->param[1] -= 0.3f;
+    if (self->param[1] < 0.0f) {
+        self->param[1] = 0.0f;
     }
-    if (F(0x154) != lbl_806D51C0) {
-        U8(0x28) = 1;
-        if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-            U8(0x28) = 0;
+    if (self->param[1] != lbl_806D51C0) {
+        self->slot.visible = 1;
+        if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+            self->slot.visible = 0;
         } else {
-            U8(0x28) = 1;
+            self->slot.visible = 1;
         }
     } else {
-        U8(0x28) = 0;
+        self->slot.visible = 0;
     }
 
-    if (S8(0x28)) {
+    if (self->slot.visible) {
         float height;
-        int idx = I(0x10);
+        int idx = self->variant;
 
-        height = FlameCurve_Evaluate(EffectVfx29_30_Item4SubFlame_Tick_data_8041A224 + idx, F(0x150));
+        height = FlameCurve_Evaluate(EffectVfx29_30_Item4SubFlame_Tick_data_8041A224 + idx, self->param[0]);
 
         height /= lbl_806D5344;
         if (height == lbl_806D51C0) {
-            U8(0x28) = 0;
+            self->slot.visible = 0;
             return;
         }
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(P(0x11C)));
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
         Matrix4_Identity(scale);
-        Mtx44_Scale_PerAxis(scale, scale, lbl_806D51C4, height * F(0x154), lbl_806D51C4);
+        Mtx44_Scale_PerAxis(scale, scale, lbl_806D51C4, height * self->param[1], lbl_806D51C4);
         Matrix4_Multiply(root, scale, root);
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, root);
-        Mtx44_GetTranslation_RowMajor(V(0x8C), self + 0x48);
+        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
+        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
 }

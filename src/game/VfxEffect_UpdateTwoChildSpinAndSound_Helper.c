@@ -1,5 +1,6 @@
 /* Update two orbiting children and maintain their positional sound. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern double sin(double);
 extern int SoundMgr_CountActiveSEInstances(int sound);
@@ -15,16 +16,16 @@ extern void SoundMgr_PlaySE_WithChannel(int sound, const Vec *position, int chan
 #define CHANNEL (*(signed char *)(state + 0xC4))
 
 #pragma use_lmw_stmw on
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(unsigned char *self,
+void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self,
                                                 const Vec *position,
                                                 float scale, float alpha)
 {
     if (self != 0) {
         unsigned char *cursor;
-        unsigned char *state = self + 0xCC;
+        unsigned char *state = (unsigned char *)self + 0xCC;
         int i;
         float childScale;
-        Vec3_Copy(V(0x8C), position);
+        Vec3_Copy(&self->pos, position);
         ANGLE = BuildOrientationFromYaw(0.26179933547973633f + ANGLE);
         childScale = 0.2f * scale;
         for (i = 0, cursor = state; i < 2; i++, cursor += 4) {
@@ -59,11 +60,11 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(unsigned char *self,
         if (CHANNEL < 0) {
             CHANNEL = SoundMgr_CountActiveSEInstances(0xBA);
             if (CHANNEL >= 0) {
-                Vec pos = *V(0x8C);
+                Vec pos = self->pos;
                 SoundMgr_PlaySE_Positional(0xBA, &pos, CHANNEL);
             }
         } else {
-            Vec pos = *V(0x8C);
+            Vec pos = self->pos;
             SoundMgr_PlaySE_WithChannel(0xBA, &pos, CHANNEL);
         }
     }

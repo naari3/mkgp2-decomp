@@ -4,6 +4,7 @@
  * NonMatching (98%): callee-saved register permutation only (self/ext and
  * the two hoisted function addresses of the spawn loop). */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 #include "game/types/HornBlastCurve.h"
 
@@ -20,7 +21,7 @@ extern HornBlastCurve EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[3];
 extern void fn_800AF4F8(unsigned char *self);
 extern void EffectVfx_KartChildAttached_RenderHook(unsigned char *self);
 
-void EffectVfx55_HornBlastTrio_Tick(unsigned char *self)
+void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 {
     HornBlastExt *ext;
     HornBlastCurve *curve;
@@ -28,12 +29,12 @@ void EffectVfx55_HornBlastTrio_Tick(unsigned char *self)
     int i;
     int j;
 
-    ext = (HornBlastExt *)(self + 0xCC);
-    switch (STATE) {
+    ext = (HornBlastExt *)(&self->target);
+    switch (self->state) {
     case 0:
         for (i = 0; i < 3; i++) {
             ext->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
-            *(void **)(self + 0x78) = EffectVfx_KartChildAttached_RenderHook;
+            self->slot.draw = (void (*)(VfxSlot *))EffectVfx_KartChildAttached_RenderHook;
             if (ext->children[i] != 0) {
                 switch (i) {
                 case 0:
@@ -50,7 +51,7 @@ void EffectVfx55_HornBlastTrio_Tick(unsigned char *self)
             }
         }
         ext->timer = 0.0f;
-        STATE++;
+        self->state++;
     case 1:
         break;
     }
@@ -67,22 +68,22 @@ void EffectVfx55_HornBlastTrio_Tick(unsigned char *self)
         return;
     }
 
-    if (I(0x10) == 0) {
-        Mtx44_GetTranslation_RowMajor(V(0x8C), KartDriver_GetJointByIdx(ext->driver, 0xA));
+    if (self->variant == 0) {
+        Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(ext->driver, 0xA));
     } else {
-        Mtx44_GetTranslation_RowMajor(V(0x8C), KartDriver_GetJointByIdx(ext->driver, 0xB));
+        Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(ext->driver, 0xB));
     }
     if (FinalLapCoinJump_CheckActiveForObject(ext->driver)) {
-        U8(0x28) = 0;
+        self->slot.visible = 0;
     } else {
-        U8(0x28) = 1;
+        self->slot.visible = 1;
     }
 
     for (i = 0; i < 3; i++) {
         if (ext->children[i] != 0) {
             Vec pos;
 
-            Vec3_Copy(V_(ext->children[i], 0x8C), V(0x8C));
+            Vec3_Copy(V_(ext->children[i], 0x8C), &self->pos);
             curve = &EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[i];
             if (curve->keys[0] <= ext->timer && ext->timer < curve->keys[2]) {
                 for (j = 0; j < 2; j++) {
@@ -98,7 +99,7 @@ void EffectVfx55_HornBlastTrio_Tick(unsigned char *self)
                 *(float *)(ext->children[i] + 0xB0) = 0.0f;
                 *(float *)(ext->children[i] + 0x2C) = 0.0f;
             }
-            ext->children[i][0x28] = U8(0x28);
+            ext->children[i][0x28] = self->slot.visible;
             pos = *V_(ext->children[i], 0x8C);
             VfxSlot_SetPositionFromVec(SLOT(ext->children[i]), &pos);
             VfxSlot_SetScaleUniform(SLOT(ext->children[i]), *(float *)(ext->children[i] + 0xB0));

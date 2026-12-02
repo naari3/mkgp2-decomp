@@ -4,6 +4,8 @@
  * to slot 6, preloads both textures and installs the draw callback. On
  * finish it releases them. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/KartDriver.h"
 
 typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
 
@@ -19,50 +21,50 @@ extern void PreloadResource(int id);
 extern void fn_80120A08(int id);
 extern void KartShellRibbon_DrawCb(unsigned char *self);
 
-void KartShellRibbon_Update(unsigned char *self)
+void KartShellRibbon_Update(DrawEffect *self)
 {
-    if (!STATE) {
-        unsigned char *driver = P(0x11C);
+    if (!self->state) {
+        KartDriver *driver = self->driver;
         RibbonTexIds tex;
         int slot;
 
-        I(0x170) = -1;
-        I(0x174) = -1;
+        self->handle[0].id = -1;
+        self->handle[1].id = -1;
         tex = Kart_rodata_803292E0;
-        slot = *(int *)(driver + 0x1F4);
+        slot = driver->slot;
         if (g_gameMode == 0) {
             if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData[0x19D] != 0 &&
                 g_namCamFlag != 0 && slot != 6) {
-                I(0x170) = fn_80231BD4(slot, *(int *)(driver + 0x1F8), 0);
-                I(0x174) = tex.id[slot];
+                self->handle[0].id = fn_80231BD4(slot, driver->chara, 0);
+                self->handle[1].id = tex.id[slot];
             }
         } else if (g_gameMode == 2) {
             if (slot != 6 && ((PcbSlot_GetByIndex(slot)[3] >> 5) & 1)) {
-                I(0x170) = fn_80231BD4(slot, *(int *)(driver + 0x1F8), 1);
-                I(0x174) = tex.id[slot];
+                self->handle[0].id = fn_80231BD4(slot, driver->chara, 1);
+                self->handle[1].id = tex.id[slot];
             }
         }
-        if (I(0x170) == -1 && I(0x174) == -1) {
-            I(0x170) = fn_80231BD4(6, *(int *)(driver + 0x1F8), 0);
-            I(0x174) = -1;
+        if (self->handle[0].id == -1 && self->handle[1].id == -1) {
+            self->handle[0].id = fn_80231BD4(6, driver->chara, 0);
+            self->handle[1].id = -1;
         }
-        if (I(0x170) != -1) {
-            PreloadResource(I(0x170));
+        if (self->handle[0].id != -1) {
+            PreloadResource(self->handle[0].id);
         }
-        if (I(0x174) != -1) {
-            PreloadResource(I(0x174));
+        if (self->handle[1].id != -1) {
+            PreloadResource(self->handle[1].id);
         }
-        *(void (**)(unsigned char *))(self + 0x78) = KartShellRibbon_DrawCb;
-        P(0x7C) = self;
-        STATE++;
+        self->slot.draw = (void (*)(VfxSlot *))KartShellRibbon_DrawCb;
+        self->slot.drawArg = self;
+        self->state++;
     }
 
-    if (FINISHED) {
-        if (I(0x170) != -1) {
-            fn_80120A08(I(0x170));
+    if (self->finished) {
+        if (self->handle[0].id != -1) {
+            fn_80120A08(self->handle[0].id);
         }
-        if (I(0x174) != -1) {
-            fn_80120A08(I(0x174));
+        if (self->handle[1].id != -1) {
+            fn_80120A08(self->handle[1].id);
         }
         DrawEffect_Free(self);
     }

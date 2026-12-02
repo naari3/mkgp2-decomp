@@ -2,6 +2,7 @@
  * where a field item drops. Grows to 2x while drifting down, holds for 120
  * frames, then fades out. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern const float lbl_806D5400; /* 0.0 */
 extern const float lbl_806D5414; /* 0.05 */
@@ -10,35 +11,35 @@ extern const float lbl_806D5424; /* 1.0 */
 extern const float lbl_806D5444; /* 0.99 */
 extern const float lbl_806D5448; /* 0.2 */
 
-void EffectVfx82_FieldItemDropPuff_Tick(unsigned char *self)
+void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self)
 {
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResource(SLOT(self), 0x82);
-        U8(0x28) = 1;
-        F(0x2C) = lbl_806D5424;
-        F(0xB0) = lbl_806D5400;
-        STATE++;
+        VfxSlot_BindResource(&self->slot, 0x82);
+        self->slot.visible = 1;
+        self->slot.alpha = lbl_806D5424;
+        self->scale = lbl_806D5400;
+        self->state++;
     case 1:
-        F(0xA8) += lbl_806D5418;
-        F(0xA4) *= lbl_806D5444;
-        F(0xAC) *= lbl_806D5444;
-        F(0xB0) += lbl_806D5448;
-        if (2.0f < F(0xB0)) {
-            F(0xB0) = 2.0f;
-            U32(0x180) = 0x78;
-            STATE++;
+        self->vel.y += lbl_806D5418;
+        self->vel.x *= lbl_806D5444;
+        self->vel.z *= lbl_806D5444;
+        self->scale += lbl_806D5448;
+        if (2.0f < self->scale) {
+            self->scale = 2.0f;
+            self->timers[0] = 0x78;
+            self->state++;
         }
         break;
     case 2:
-        if (U32(0x180) == 0) {
-            STATE++;
+        if (self->timers[0] == 0) {
+            self->state++;
         }
         break;
     case 3:
-        F(0x2C) -= lbl_806D5414;
-        if (F(0x2C) < lbl_806D5400) {
-            U8(0x28) = 0;
+        self->slot.alpha -= lbl_806D5414;
+        if (self->slot.alpha < lbl_806D5400) {
+            self->slot.visible = 0;
             DrawEffect_Free(self);
             return;
         }
@@ -46,13 +47,16 @@ void EffectVfx82_FieldItemDropPuff_Tick(unsigned char *self)
     }
 
     {
-        Vec pos = *V(0x8C);
-        VfxSlot_SetPositionFromVec(SLOT(self), &pos);
+        Vec pos = self->pos;
+        VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
     {
-        Vec rot = *V(0x98);
-        VfxSlot_SetRotationXYZFromVec(SLOT(self), &rot);
+        Vec rot = self->rot;
+        VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
     }
-    VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
-    TICK_TIMERS();
+    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
 }

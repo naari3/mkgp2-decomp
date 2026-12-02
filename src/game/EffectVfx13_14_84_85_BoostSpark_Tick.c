@@ -2,6 +2,7 @@
  * 0x13/0x14, or 0x84/0x85 for the type-4 variant) thrown from a wheel
  * joint. Sparks burst out, slow down, drop and fade. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern int Rand_RangeIntMax(int max);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
@@ -9,7 +10,7 @@ extern float Vec3_ToYaw(const Vec *v);
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 
-void EffectVfx13_14_84_85_BoostSpark_Tick(unsigned char *self)
+void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
 {
     float root[4][4];
     Vec joint;
@@ -18,63 +19,63 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(unsigned char *self)
     Vec local;
     Vec pos;
 
-    if (!S8(0x191)) {
-        if (I(0x10) == 0) {
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(P(0x11C), 6));
+    if (!self->flags[1]) {
+        if (self->variant == 0) {
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->driver, 6));
         } else {
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(P(0x11C), 7));
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->driver, 7));
         }
     } else {
-        if (I(0x10) == 0) {
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(P(0x11C), 2));
+        if (self->variant == 0) {
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->driver, 2));
         } else {
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(P(0x11C), 3));
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->driver, 3));
         }
     }
 
-    switch (STATE) {
+    switch (self->state) {
     case 0: {
         float yaw;
 
-        if ((int)U8(0x190) == 4) {
+        if ((int)(unsigned char)self->flags[0] == 4) {
             if (Rand_RangeIntMax(0x10) % 2 != 0) {
-                VfxSlot_BindResourceEx(SLOT(self), 0x84, 0);
+                VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
             } else {
-                VfxSlot_BindResourceEx(SLOT(self), 0x85, 0);
+                VfxSlot_BindResourceEx(&self->slot, 0x85, 0);
             }
         } else {
             if (Rand_RangeIntMax(0x10) % 2 != 0) {
-                VfxSlot_BindResourceEx(SLOT(self), 0x14, 0);
+                VfxSlot_BindResourceEx(&self->slot, 0x14, 0);
             } else {
-                VfxSlot_BindResourceEx(SLOT(self), 0x13, 0);
+                VfxSlot_BindResourceEx(&self->slot, 0x13, 0);
             }
         }
-        if ((int)U8(0x190) == 4) {
-            F(0x2C) = 1.0f;
+        if ((int)(unsigned char)self->flags[0] == 4) {
+            self->slot.alpha = 1.0f;
         } else {
-            F(0x2C) = 0.8f;
+            self->slot.alpha = 0.8f;
         }
-        F(0x150) = Rand_RangeFloat(0.6f, 1.4f);
-        F(0x154) = 1.0f;
-        switch ((int)U8(0x1C)) {
+        self->param[0] = Rand_RangeFloat(0.6f, 1.4f);
+        self->param[1] = 1.0f;
+        switch ((int)(unsigned char)self->slot.resource) {
         case 0x84:
-            F(0x150) *= 0.4f;
+            self->param[0] *= 0.4f;
             break;
         case 0x85:
-            F(0x150) *= 0.4f;
+            self->param[0] *= 0.4f;
             break;
         case 0x14:
-            F(0x150) *= 0.4f;
+            self->param[0] *= 0.4f;
             break;
         case 0x13:
-            F(0x150) *= 0.1f;
+            self->param[0] *= 0.1f;
             break;
         }
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(P(0x11C)));
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
         Mtx44_GetTranslation_ColMajor(&trans, root);
         yaw = Mtx44_GetYawOfPosZ(root);
-        if ((int)U8(0x190) == 4) {
-            if (!S8(0x191)) {
+        if ((int)(unsigned char)self->flags[0] == 4) {
+            if (!self->flags[1]) {
                 GetSpawnPosition(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
                 Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-60.0f, -45.0f));
                 Vec2_RotateY(&dir, &dir, 0.017453289f * (180.0f + Rand_RangeFloat(-20.0f, 20.0f)));
@@ -84,7 +85,7 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(unsigned char *self)
                 Vec2_RotateY(&dir, &dir, 0.017453289f * (180.0f + Rand_RangeFloat(-20.0f, 20.0f)));
             }
         } else {
-            float rel = BuildOrientationFromYaw(Vec3_ToYaw(V(0xA4)) - yaw);
+            float rel = BuildOrientationFromYaw(Vec3_ToYaw(&self->vel) - yaw);
             GetSpawnPosition(&dir, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-50.0f, -45.0f));
             Vec2_RotateY(&dir, &dir, rel);
@@ -92,32 +93,32 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(unsigned char *self)
         }
         local = dir;
         Mtx44_TransformVec3(&dir, root, &local);
-        Vec3_Subtract_DestFirst(V(0xA4), &dir, &trans);
-        F(0x120) = Rand_RangeFloat(-2.0f, 2.0f);
-        F(0x124) = Rand_RangeFloat(-2.0f, 2.0f);
-        F(0x128) = Rand_RangeFloat(-2.0f, 2.0f);
-        U32(0x180) = 0;
-        Vec3_Scale(V(0xA4), V(0xA4), 0.2f);
-        F(0xA0) = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        F(0x158) = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
-        STATE++;
+        Vec3_Subtract_DestFirst(&self->vel, &dir, &trans);
+        self->offset.x = Rand_RangeFloat(-2.0f, 2.0f);
+        self->offset.y = Rand_RangeFloat(-2.0f, 2.0f);
+        self->offset.z = Rand_RangeFloat(-2.0f, 2.0f);
+        self->timers[0] = 0;
+        Vec3_Scale(&self->vel, &self->vel, 0.2f);
+        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->param[2] = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
+        self->state++;
     }
     case 1:
-        if (U32(0x180) == 0) {
-            Vec3_Scale(V(0xA4), V(0xA4), 5.0f);
-            U32(0x180) = 5;
-            STATE++;
+        if (self->timers[0] == 0) {
+            Vec3_Scale(&self->vel, &self->vel, 5.0f);
+            self->timers[0] = 5;
+            self->state++;
         }
         break;
     case 2:
-        if ((int)U8(0x190) == 4) {
-            F(0xA8) -= 0.07f;
+        if ((int)(unsigned char)self->flags[0] == 4) {
+            self->vel.y -= 0.07f;
         } else {
-            F(0xA8) -= 0.11f;
+            self->vel.y -= 0.11f;
         }
-        if (U32(0x180) == 0) {
-            F(0x154) -= 0.34f;
-            if (F(0x154) < 0.0f) {
+        if (self->timers[0] == 0) {
+            self->param[1] -= 0.34f;
+            if (self->param[1] < 0.0f) {
                 DrawEffect_Free(self);
                 return;
             }
@@ -125,18 +126,21 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(unsigned char *self)
         break;
     }
 
-    Vec3_Add_DestFirst(V(0x120), V(0x120), V(0xA4));
-    Vec3_Add_DestFirst(V(0x8C), &joint, V(0x120));
-    F(0xA0) = BuildOrientationFromYaw(F(0xA0) + F(0x158));
-    F(0xB0) = F(0x150) * F(0x154);
-    pos = *V(0x8C);
-    VfxSlot_SetPositionFromVec(SLOT(self), &pos);
-    VfxSlot_SetRotationZ(SLOT(self), F(0xA0));
-    VfxSlot_SetScaleUniform(SLOT(self), F(0xB0));
-    TICK_TIMERS();
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        U8(0x28) = 0;
+    Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
+    Vec3_Add_DestFirst(&self->pos, &joint, &self->offset);
+    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->param[2]);
+    self->scale = self->param[0] * self->param[1];
+    pos = self->pos;
+    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetRotationZ(&self->slot, self->rot.z);
+    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    DrawEffect_TickTimer(&self->timers[0]);
+    DrawEffect_TickTimer(&self->timers[1]);
+    DrawEffect_TickTimer(&self->timers[2]);
+    DrawEffect_TickTimer(&self->timers[3]);
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        U8(0x28) = 1;
+        self->slot.visible = 1;
     }
 }

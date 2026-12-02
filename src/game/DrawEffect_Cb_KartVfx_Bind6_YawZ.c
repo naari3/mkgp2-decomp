@@ -2,6 +2,7 @@
  * (resource 6) that grows, spins around the kart yaw and rises over 45
  * frames, fading in over the first 10% and out over the last 30%. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern const float lbl_806D51C0; /* 0.0 */
 extern const float lbl_806D51C4; /* 1.0 */
@@ -18,53 +19,53 @@ extern float KartFxParam_GetConst1p5(void *driver);
 extern void VfxSlot_SetScaleVec3(void *slot, float x, float y, float z);
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
-void DrawEffect_Cb_KartVfx_Bind6_YawZ(unsigned char *self)
+void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self)
 {
     float s;
 
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResource(SLOT(self), 6);
-        F(0x150) = 0.0f;
-        STATE++;
+        VfxSlot_BindResource(&self->slot, 6);
+        self->param[0] = 0.0f;
+        self->state++;
     case 1:
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        U8(0x28) = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        U8(0x28) = 1;
+        self->slot.visible = 1;
     }
 
-    F(0x150) += 0.022222223f;
-    if (1.0f < F(0x150)) {
+    self->param[0] += 0.022222223f;
+    if (1.0f < self->param[0]) {
         DrawEffect_Free(self);
         return;
     }
-    if (F(0x150) < 0.1f) {
-        F(0x2C) = F(0x150) / 0.1f;
-    } else if (0.7f < F(0x150)) {
-        F(0x2C) = (1.0f - F(0x150)) / 0.3f;
+    if (self->param[0] < 0.1f) {
+        self->slot.alpha = self->param[0] / 0.1f;
+    } else if (0.7f < self->param[0]) {
+        self->slot.alpha = (1.0f - self->param[0]) / 0.3f;
     } else {
-        F(0x2C) = 1.0f;
+        self->slot.alpha = 1.0f;
     }
 
-    F(0xB0) = 0.6f * KartFxParam_GetConst1p5(P(0x11C));
-    s = F(0xB0) * (0.5f * F(0x150) + 1.0f);
-    VfxSlot_SetScaleVec3(SLOT(self), s, F(0xB0), s);
+    self->scale = 0.6f * KartFxParam_GetConst1p5(self->driver);
+    s = self->scale * (0.5f * self->param[0] + 1.0f);
+    VfxSlot_SetScaleVec3(&self->slot, s, self->scale, s);
 
-    F(0x9C) = BuildOrientationFromYaw(
-        lbl_806D51FC * F(0x150) + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(P(0x11C))));
+    self->rot.y = BuildOrientationFromYaw(
+        lbl_806D51FC * self->param[0] + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(self->driver)));
     {
-        Vec rot = *V(0x98);
-        VfxSlot_SetRotationXYZFromVec(SLOT(self), &rot);
+        Vec rot = self->rot;
+        VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
     }
 
-    Mtx44_GetTranslation_RowMajor(V(0x8C), KartDriver_GetKartRootMtx(P(0x11C)));
-    F(0x90) = (10.0f * (1.0f - F(0x150)) + 5.0f) * F(0xB0) + F(0x90);
+    Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetKartRootMtx(self->driver));
+    self->pos.y = (10.0f * (1.0f - self->param[0]) + 5.0f) * self->scale + self->pos.y;
     {
-        Vec pos = *V(0x8C);
-        VfxSlot_SetPositionFromVec(SLOT(self), &pos);
+        Vec pos = self->pos;
+        VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
 }

@@ -2,6 +2,7 @@
  * thrown backward in kart space; it grows by a random rate while it fades
  * and is drawn through an explicit model matrix offset 5 units up. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/DrawEffect.h"
 
 extern const float lbl_806D51C0; /* 0.0 */
 extern const float lbl_806D51C4; /* 1.0 */
@@ -35,55 +36,55 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 #endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
-void EffectVfx134_KartHitBurst_Tick(unsigned char *self)
+void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
 {
     float m[4][4];
     float t[4][4];
     float kart[4][4];
     Vec origin;
 
-    Mtx_TransposeToMtx44(kart, KartDriver_GetKartRootMtx(P(0x11C)));
+    Mtx_TransposeToMtx44(kart, KartDriver_GetKartRootMtx(self->driver));
     Mtx44_GetTranslation_ColMajor(&origin, kart);
-    switch (STATE) {
+    switch (self->state) {
     case 0:
-        VfxSlot_BindResource(SLOT(self), 0x86);
-        VfxSlot_SetMatrixSourceEnabled(SLOT(self), 1);
-        GetSpawnPosition(V(0xA4), lbl_806D51C0, lbl_806D51C0, lbl_806D51C4);
-        Vec2_RotateY(V(0xA4), V(0xA4), lbl_806D5348);
-        Mtx44_TransformVec3(V(0xA4), kart, *V(0xA4));
-        Vec3_Subtract_DestFirst(V(0xA4), V(0xA4), &origin);
-        F(0x2C) = lbl_806D51C4;
-        F(0x150) = Rand_RangeFloat(lbl_806D5304, lbl_806D5368);
-        F(0x154) = lbl_806D51C4;
-        F(0xB0) = F(0x150) * F(0x154);
-        F(0x158) = Rand_RangeFloat(lbl_806D51C8, lbl_806D536C);
-        GetSpawnPosition(V(0x120), 0.0f, 0.0f, 0.0f);
-        STATE++;
+        VfxSlot_BindResource(&self->slot, 0x86);
+        VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
+        GetSpawnPosition(&self->vel, lbl_806D51C0, lbl_806D51C0, lbl_806D51C4);
+        Vec2_RotateY(&self->vel, &self->vel, lbl_806D5348);
+        Mtx44_TransformVec3(&self->vel, kart, self->vel);
+        Vec3_Subtract_DestFirst(&self->vel, &self->vel, &origin);
+        self->slot.alpha = lbl_806D51C4;
+        self->param[0] = Rand_RangeFloat(lbl_806D5304, lbl_806D5368);
+        self->param[1] = lbl_806D51C4;
+        self->scale = self->param[0] * self->param[1];
+        self->param[2] = Rand_RangeFloat(lbl_806D51C8, lbl_806D536C);
+        GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
+        self->state++;
     case 1:
-        F(0x2C) -= lbl_806D51C8;
-        if (F(0x2C) < lbl_806D51C0) {
-            S8(0x28) = 0;
+        self->slot.alpha -= lbl_806D51C8;
+        if (self->slot.alpha < lbl_806D51C0) {
+            self->slot.visible = 0;
             DrawEffect_Free(self);
             return;
         }
-        F(0x154) += F(0x158);
-        F(0xB0) = F(0x150) * F(0x154);
-        Vec3_Add_DestFirst(V(0x120), V(0x120), V(0xA4));
+        self->param[1] += self->param[2];
+        self->scale = self->param[0] * self->param[1];
+        Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, F(0xB0));
+        Mtx44_Scale_Uniform(m, m, self->scale);
         Matrix4_PreMultiplyTranslation(m, m, lbl_806D51C0, lbl_806D51C0, lbl_806D51CC);
         Matrix4_Multiply(m, m, kart);
         Matrix4_Identity(t);
-        Mtx44_Translate(t, t, *V(0x120));
+        Mtx44_Translate(t, t, self->offset);
         Matrix4_Multiply(m, m, t);
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, m);
-        Mtx44_GetTranslation_RowMajor(V(0x8C), self + 0x48);
+        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
+        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x11C))) {
-        S8(0x28) = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
+        self->slot.visible = 0;
     } else {
-        S8(0x28) = 1;
+        self->slot.visible = 1;
     }
 }
