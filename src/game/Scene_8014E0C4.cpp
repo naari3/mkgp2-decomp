@@ -19,6 +19,10 @@
 #include "game/types/bitfields.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
 
 /* sdata symbols referenced from asm */
 extern unsigned char lbl_806D7F70[8];
@@ -2485,7 +2489,7 @@ static inline unsigned char JObjMtxIsDirty(void *j) {
     if (j == 0) {
         __assert((char *)lbl_806D8134, 0x25D, (char *)lbl_806D813C);
     }
-    unsigned int flags = *(unsigned int *)((char *)j + 0x14);
+    unsigned int flags = ((HSD_JObj *)j)->flags;
     unsigned char dirty = 0;
     if (!(flags & 0x00800000) && (flags & 0x40)) {
         dirty = 1;
@@ -3207,12 +3211,12 @@ inline void clCSPartsExplain::Update() {
     SetCourseScene3D(this->cam);
 
     for (i = 0; i < 2; i++) {
-        ItemEffectBus_SnapshotAndFullReset(*(void **)((char *)this->objs[i]->robj + 0x304));
+        ItemEffectBus_SnapshotAndFullReset(((KartDriver *)this->objs[i]->robj)->itemBus);
         this->jobjs[i] = ResolveJointByName(this->obj20, (char *)Scene_8014E0C4_data_806CF828[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
             JObjSetupMatrix(jobj);
-            VObjD_SetMtx(this->objs[i], (char *)jobj + 0x44);
+            VObjD_SetMtx(this->objs[i], ((HSD_JObj *)jobj)->mtx);
             if (this->hidden[i]) {
                 TornadoEffect_ClearFlagC0AndSetC4(this->objs[i]->effect, 0.0f);
                 TireEffect_ResetSpin(this->objs[i]->effect, 0.0f, 1.0f);
@@ -3227,7 +3231,7 @@ inline void clCSPartsExplain::Update() {
         }
         RenderObj_ItemStateMachine_Timed(this->objs[i]->robj, 0, 0.0f, 0.0f);
         TornadoEffect_Tick(this->objs[i]->effect, 0);
-        ItemEffectBus_TickTornadoCooldown(*(void **)((char *)this->objs[i]->robj + 0x304));
+        ItemEffectBus_TickTornadoCooldown(((KartDriver *)this->objs[i]->robj)->itemBus);
     }
 
     t = this->t;
@@ -3462,10 +3466,9 @@ inline void clCSPartsExplain::Release() {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline int clCSPartsKart::Respond(float *a, float *b, float *c) {
-    char *o = (char *)this;
-    *a = *(float *)(o + 0x1C);
-    *b = *(float *)(o + 0x2C);
-    *c = *(float *)(o + 0x3C);
+    *a = mtx[0][2];
+    *b = mtx[1][2];
+    *c = mtx[2][2];
     return 1;
 }
 #pragma use_lmw_stmw on
@@ -3620,7 +3623,7 @@ inline void clCSPartsSales::Update() {
     SetCourseScene3D(this->cam);
     CourseScene_UpdateJoints(this);
     for (n = 0; n < 6; n++) {
-        ItemEffectBus_SnapshotAndFullReset(*(void **)((char *)this->drivers[n] + 0x304));
+        ItemEffectBus_SnapshotAndFullReset(((KartDriver *)this->drivers[n])->itemBus);
     }
     for (i = 0;; i++) {
         if (lbl_80364BE0[i].time < 0.0f) {
@@ -3628,16 +3631,16 @@ inline void clCSPartsSales::Update() {
         }
             if (this->t == lbl_80364BE0[i].time) {
                 if (lbl_80364BE0[i].set) {
-                    ItemEffectBus_ApplyItemEventSet(*(void **)((char *)this->drivers[lbl_80364BE0[i].kart] + 0x304), lbl_80364BE0[i].item, 1);
+                    ItemEffectBus_ApplyItemEventSet(((KartDriver *)this->drivers[lbl_80364BE0[i].kart])->itemBus, lbl_80364BE0[i].item, 1);
                     TornadoEffect_ApplyItemVisual_Secondary(this->effects[lbl_80364BE0[i].kart], lbl_80364BE0[i].item, 1);
                     if (lbl_80364BE0[i].item == 50) {
-                        *(float *)((char *)*(void **)((char *)this->drivers[lbl_80364BE0[i].kart] + 0x304) + 0x28) = 0.20943947f;
+                        ((KartDriver *)this->drivers[lbl_80364BE0[i].kart])->itemBus->timer28 = 0.20943947f;
                     }
                 } else {
-                    ItemEffectBus_ApplyItemEventClear(*(void **)((char *)this->drivers[lbl_80364BE0[i].kart] + 0x304), lbl_80364BE0[i].item);
+                    ItemEffectBus_ApplyItemEventClear(((KartDriver *)this->drivers[lbl_80364BE0[i].kart])->itemBus, lbl_80364BE0[i].item);
                     TornadoEffect_ApplyItemVisual_Primary(this->effects[lbl_80364BE0[i].kart], lbl_80364BE0[i].item);
                     if (lbl_80364BE0[i].item == 50) {
-                        *(float *)((char *)*(void **)((char *)this->drivers[lbl_80364BE0[i].kart] + 0x304) + 0x28) = 0.0f;
+                        ((KartDriver *)this->drivers[lbl_80364BE0[i].kart])->itemBus->timer28 = 0.0f;
                     }
                 }
             }
@@ -3671,7 +3674,7 @@ inline void clCSPartsSales::Update() {
         }
     }
     for (n = 0; n < 6; n++) {
-        ItemEffectBus_TickTornadoCooldown(*(void **)((char *)this->drivers[n] + 0x304));
+        ItemEffectBus_TickTornadoCooldown(((KartDriver *)this->drivers[n])->itemBus);
     }
     for (i = 0; this->tracks[i].keys != 0; i++) {
         CourseSprKey *k = this->tracks[i].keys;
@@ -4592,8 +4595,8 @@ void clCSPartsSales2::Update() {
                     void *jobj = ResolveJointByName(this->models[this->mode], (char *)this->script[this->scriptIdx].joint);
                     if (jobj != 0) {
                         JObjSetupMatrix(jobj);
-                        Mtx44_GetTranslation_RowMajor(&pos, (char *)jobj + 0x44);
-                        Vec3_Copy((char *)eff + 0x8C, &pos);
+                        Mtx44_GetTranslation_RowMajor(&pos, ((HSD_JObj *)jobj)->mtx);
+                        Vec3_Copy(&((DrawEffect *)eff)->pos, &pos);
                     }
                 }
                 ((void (**)(void *))lbl_80419FB8)[this->script[this->scriptIdx].arg](eff);
@@ -4642,7 +4645,7 @@ void clCSPartsSales2::Update() {
     }
     for (i = 0; i < 11; i++) {
         if (this->drivers[i] != 0) {
-            ItemEffectBus_SnapshotAndFullReset(*(void **)((char *)this->drivers[i] + 0x304));
+            ItemEffectBus_SnapshotAndFullReset(((KartDriver *)this->drivers[i])->itemBus);
         }
     }
     {
@@ -4662,7 +4665,7 @@ void clCSPartsSales2::Update() {
                     Mtx44_GetTranslation_RowMajor(&from, this->mtx[i]);
                     yaw0 = Mtx44_GetYawOfPosZ_Padded(this->mtx[i]);
                     JObjSetupMatrix(jobj);
-                    PSMTXCopy((char *)jobj + 0x44, this->mtx[i]);
+                    PSMTXCopy(((HSD_JObj *)jobj)->mtx, this->mtx[i]);
                     Mtx44_GetTranslation_RowMajor(&to, this->mtx[i]);
                     yaw1 = Mtx44_GetYawOfPosZ_Padded(this->mtx[i]);
                     dist = fn_800D3184(&from, &to);
@@ -4675,7 +4678,7 @@ void clCSPartsSales2::Update() {
                     TornadoEffect_SetFlagB4(this->effects[i], 0);
                     TornadoEffect_SetColorPairC8CC(this->effects[i], col, col);
                     TornadoEffect_Tick(this->effects[i], 0);
-                    if (*(int *)((char *)this->drivers[i] + 0x1F8) == 10) {
+                    if (((KartDriver *)this->drivers[i])->chara == 10) {
                         KartDriver_TickAction_79268_AndSetSlot5aEulerZ(this->drivers[i], -Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(this->drivers[i], 0)));
                     }
                     this->active[i] = 1;
@@ -4688,7 +4691,7 @@ void clCSPartsSales2::Update() {
     }
     for (i = 0; i < 11; i++) {
         if (this->drivers[i] != 0) {
-            ItemEffectBus_TickTornadoCooldown(*(void **)((char *)this->drivers[i] + 0x304));
+            ItemEffectBus_TickTornadoCooldown(((KartDriver *)this->drivers[i])->itemBus);
         }
     }
     if (this->objs[this->mode] != 0 && this->env != 0) {
