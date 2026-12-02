@@ -1,7 +1,7 @@
 #include "game/FlowScene.h"
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *, void *);
-void fn_80169334(void *dst, int id, float x, float y, float sx, float sy, float alpha, unsigned int flags) {
+void fn_80169334(void *dst, float x, float y, float sx, float sy, float alpha, int id, unsigned int flags) {
     if (id < 0) return;
     ResCtrl r;
     r.resId = id;

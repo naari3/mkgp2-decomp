@@ -398,14 +398,7 @@ extern void ServiceMode_UpdateScheduleGate(void);
 extern unsigned char ServiceValue_Get(void);
 extern void __cvt_fp2unsigned();
 void SpriteHandle_DrawSingleLayer(int layer);
-#ifdef __MWERKS__
-extern void fn_80169334(int a, int res, int b, float x, float y, float sx, float sy, float alpha);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169334(int, int, float, float, float, float, float, int);
-static inline void fn_80169334_Reordered(int a, int res, int b, float x, float y, float sx, float sy, float alpha) { fn_80169334(a, res, x, y, sx, sy, alpha, b); }
-#define fn_80169334 fn_80169334_Reordered
-#endif
+extern void fn_80169334(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 extern unsigned int lbl_806D8084;
 extern unsigned int lbl_806D8088;
 extern unsigned int lbl_806D808C;
@@ -5510,11 +5503,11 @@ void clCSSceneAttract::Draw() {
         ServiceMode_UpdateScheduleGate();
         if (fn_80169E10() && IsCardValid() == 1) {
             if (!ServiceEnable_Get() || ServiceValue_Get()) {
-                fn_80169334(0, 0x1553, 0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f);
+                fn_80169334(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1553, 0);
             } else if (Sci2Card_GetReceiptTestFlag()) {
-                fn_80169334(0, 0x1554, 0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f);
+                fn_80169334(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1554, 0);
             } else {
-                fn_80169334(0, 0x1554, 0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f);
+                fn_80169334(0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f, 0x1554, 0);
             }
         }
         SpriteHandle_DrawSingleLayer(0);

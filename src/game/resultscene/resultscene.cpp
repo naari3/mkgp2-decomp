@@ -492,7 +492,7 @@ void clStaffrollTask::v0C() {
         } else {
             fn_801695E0(5, 0x17a1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
             fn_801695E0(5, 0x17a2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
-            fn_80169334(5, 0x2afc, 0, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f);
+            fn_80169334(5, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f, 0x2afc, 0);
         }
     }
     if ((InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x100)) &&

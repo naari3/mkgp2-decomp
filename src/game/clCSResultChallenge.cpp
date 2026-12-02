@@ -294,7 +294,7 @@ extern void fn_8011FAB8();
 extern void PreviewModel_RenderLayer();
 extern void Stop__16clCSPartsConquerFv();
 extern void fn_80167F24();
-void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
+void fn_80169334(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void fn_801A0004();
 extern void FaceEffect_GetSlotRes();
 extern void FaceEffect_GetRes();

@@ -198,7 +198,7 @@ void clCSSceneAccoladeTA::Destroy() {
 void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
-    fn_80169334(1, 0x152F, 0, 320.0f, 154.0f, 1.25f, 1.0f, alpha);
+    fn_80169334(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, 0x152F, 0);
     DrawResultSprite(1, lbl_806DB158, lbl_806DB0A4, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
     DrawResultSprite(1, 173.0f, 132.0f, alpha, 0x1530, 0);
     for (int i = 0; i < 9; i++) {
@@ -210,8 +210,8 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         digits[i]->Update();
         digits[i]->Draw();
     }
-    fn_80169334(1, 0x1540, 1, 320.0f, 102.0f, 1.25f, 1.0f, alpha);
-    fn_80169334(1, 0x1540, 1, 320.0f, 207.0f, 1.25f, 1.0f, alpha);
+    fn_80169334(1, 320.0f, 102.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
+    fn_80169334(1, 320.0f, 207.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
     const float *lx = &lbl_806DB064[isJapanese()];
     const float *vx = &lbl_806DB06C[isJapanese()];
     if (rank >= 0) {

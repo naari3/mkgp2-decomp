@@ -318,14 +318,7 @@ extern void fn_8011FAB8(void);
 extern void PreviewModel_RenderLayer(int i);
 extern void Stop__16clCSPartsConquerFv(void *p);
 extern void fn_80167F24(int layer, const unsigned short *s, float x, float y, ...);
-#ifdef __MWERKS__
-void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169334(void *, int, float, float, float, float, float, int);
-static inline void fn_80169334_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float a) { fn_80169334(obj, id, x, y, sx, sy, a, flag); }
-#define fn_80169334 fn_80169334_Reordered
-#endif
+void fn_80169334(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void fn_801A0004(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int chr, int kart);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int chr, int kart, int special);
@@ -797,16 +790,7 @@ struct RankBoard {
 };
 
 #pragma use_lmw_stmw on
-/* fakematch (callee prototype, regalloc_patterns 74): natural code calls
- * fn_80169334(obj, id, flag, x, y, sx, sy, a). Declaring the float
- * parameters first keeps the same argument registers but makes the compiler
- * evaluate the floats before `id`, as the target does (id is loaded last). */
-#ifdef __MWERKS__ /* same registers as the declaration above, another argument order in the source */
-namespace RankDraw { extern "C" void fn_80169334(float x, float y, float sx, float sy, float a, void *obj, int id, int flag); }
-#else
-namespace RankDraw { static inline void fn_80169334(float x, float y, float sx, float sy, float a, void *obj, int id, int flag) { ::fn_80169334(obj, id, flag, x, y, sx, sy, a); } }
-#endif
-#define SPR(obj, id, flag, x, y, sx, sy, a) RankDraw::fn_80169334(x, y, sx, sy, a, obj, id, flag)
+#define SPR(obj, id, flag, x, y, sx, sy, a) fn_80169334(obj, x, y, sx, sy, a, id, flag)
 
 #pragma use_lmw_stmw reset
 
@@ -1425,11 +1409,11 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     }
     idB = b >= 0 ? b + 0x1E1D : -1;
     float *col = fn_8013BEC8(a);
-    fn_80169334(0, 0x14E5, 0, lbl_806D7E58, 373.0f, 1.25f, lbl_806D7E2C, alpha);
+    fn_80169334(0, lbl_806D7E58, 373.0f, 1.25f, lbl_806D7E2C, alpha, 0x14E5, 0);
     fn_801695E0(0, 0x14E7, 0, 204.0f, 394.0f, alpha);
-    fn_80169334(0, 0x14E8, 0, 420.0f, 394.0f, 10.6f, lbl_806D7E2C, alpha);
+    fn_80169334(0, 420.0f, 394.0f, 10.6f, lbl_806D7E2C, alpha, 0x14E8, 0);
     fn_801695E0(0, 0x14E2, 0, 113.0f, 374.0f, alpha);
-    fn_80169334(0, 0x14EA, 0, 305.0f, 399.0f, lbl_806D7E2C, lbl_806D7E2C, alpha);
+    fn_80169334(0, 305.0f, 399.0f, lbl_806D7E2C, lbl_806D7E2C, alpha, 0x14EA, 0);
     fn_801695E0(0, idA, 0, 305.0f, 398.0f, alpha);
     fn_801695E0(0, idB, 0, 305.0f, 398.0f, alpha);
     fn_801695E0(0, Item_GetDescriptorField0(item, 0), 0, 365.0f, 402.0f, alpha);
@@ -1466,7 +1450,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     unsigned short *name;
 
     ctx = TextRenderer_GetInstance();
-    fn_80169334(0, 0x14E5, 0, lbl_806D7E58, FK(lbl_806D7E5C), FK(lbl_806D7E60), lbl_806D7E2C, alpha);
+    fn_80169334(0, lbl_806D7E58, FK(lbl_806D7E5C), FK(lbl_806D7E60), lbl_806D7E2C, alpha, 0x14E5, 0);
     fn_801695E0(0, 0x14E3, 0, FK(lbl_806D7E64), FK(lbl_806D7E68), alpha);
     fn_801695E0(0, 0x14E4, 0, FK(lbl_806D7E6C), FK(lbl_806D7E68), alpha);
     fn_801695E0(0, Item_GetDescriptorField0(item, 0), 0, FK(lbl_806D7E70), FK(lbl_806D7E74), alpha);
@@ -1496,7 +1480,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.scale = FK(lbl_806D7E84);
         TextRenderer_Draw(ctx, &tm, 0);
     }
-    fn_80169334(0, 0x14E9, 0, lbl_806D7E58, FK(lbl_806D7E88), FK(lbl_806D7E60), lbl_806D7E2C, alpha);
+    fn_80169334(0, lbl_806D7E58, FK(lbl_806D7E88), FK(lbl_806D7E60), lbl_806D7E2C, alpha, 0x14E9, 0);
     slot = RankSlot_GetByIndex(0);
     name = slot->name;
     if (name[0] != 0) {

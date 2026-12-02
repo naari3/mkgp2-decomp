@@ -1327,14 +1327,7 @@ extern void fn_801695E0(int, int, float, float, float, int);
 static inline void fn_801695E0_Reordered(int obj, int id, int flag, float x, float y, float a) { fn_801695E0(obj, id, x, y, a, flag); }
 #define fn_801695E0 fn_801695E0_Reordered
 #endif
-#ifdef __MWERKS__
-extern void fn_80169334(int obj, int id, int flag, float x, float y, float z, float a, float b);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169334(int, int, float, float, float, float, float, int);
-static inline void fn_80169334_Reordered(int obj, int id, int flag, float x, float y, float z, float a, float b) { fn_80169334(obj, id, x, y, z, a, b, flag); }
-#define fn_80169334 fn_80169334_Reordered
-#endif
+extern void fn_80169334(int obj, float x, float y, float z, float a, float b, int id, int flag);
 extern void clStream_fade(int a, int b);
 extern const float lbl_806D86DC, lbl_806D86E0, lbl_806D86E4, lbl_806D86F4, lbl_806D86F8, lbl_806D86FC;
 extern const float lbl_806D8700, lbl_806D8704, lbl_806D8708, lbl_806D870C, lbl_806D8710, lbl_806D8714;

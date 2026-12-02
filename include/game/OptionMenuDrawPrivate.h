@@ -17,7 +17,7 @@ void fn_80167C60(int,const void *,float,float,float,...);
 void fn_80168404(int,const char *,float,float,float,float,float,...);
 void fn_80168B90(int,const char *,float,float,float,float,float,float,...);
 void fn_801695E0(int,int,int,float,float,float);
-void fn_80169334(int,int,int,float,float,float,float,float);
+void fn_80169334(int, float, float, float, float, float, int, int);
 void fn_8013C7B0(void *,float,float);
 void fn_8013C5FC(void *,float);
 void fn_8013C674(void *,float);

@@ -1321,6 +1321,20 @@ Tried without result this round:
     (rule repeated-element-statements-are-a-short-loop). A struct for the
     three arrays is wrong: the ctor's single base register is MWCC's data
     pooling, the dtor addresses the arrays separately.
+  - LANDED: `fn_80169334(obj, x, y, sx, sy, alpha, id, flags)` is the one
+    order every caller and the definition match with (13 files). Evidence
+    came from two callers pulling in opposite directions: PushPrompt Draw
+    loads obj before the floats, clCSSceneAccolade's rank block loads id
+    after them. Ints-first, floats-first and the old definition order each
+    break one of them.
+  - OPEN, same method (about 100 `*_Reordered` shims left, `grep -rn
+    "_Reordered" src include`): each is a callee whose definition and
+    callers disagree on the int/float interleaving. The registers are the
+    same for every interleaving, so the definition matches with any of
+    them; the callers decide. Method: reorder the declaration and the calls
+    in every caller (/tmp-free recipe: split the arguments at depth-1
+    commas, permute, rebuild), look for the one order where all callers
+    match, then give the definition that order and delete the shims.
   - KartMovement_CollisionUpdate normal copy (loads z, y, x; stores y, x, z;
     z in f2). A setter inline `Set(v, x, y, z) { v.y = y; v.x = x; v.z = z; }`
     matches only when z alone is passed through a getter inline (z becomes a

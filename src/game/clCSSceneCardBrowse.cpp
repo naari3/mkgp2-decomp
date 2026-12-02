@@ -123,14 +123,7 @@ const char *GetTextureByIdAndLang(int id, int lang);
 int fn_80167744(int digit, float v);
 void fn_80168798(int layer, const void *s, float x, float y, float a, ...);
 void fn_80168D84(int layer, const void *s, float x, float y, float a, ...);
-#ifdef __MWERKS__
-void fn_80169334(int layer, int id, int f, float x, float y, float sx, float sy, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169334(int, int, float, float, float, float, float, int);
-static inline void fn_80169334_Reordered(int layer, int id, int f, float x, float y, float sx, float sy, float a) { fn_80169334(layer, id, x, y, sx, sy, a, f); }
-#define fn_80169334 fn_80169334_Reordered
-#endif
+void fn_80169334(int layer, float x, float y, float sx, float sy, float a, int id, int f);
 #ifdef __MWERKS__
 void fn_801695E0(int layer, int id, int f, float x, float y, float a);
 #else
@@ -418,7 +411,7 @@ namespace alt { static inline void fn_801695E0(int layer, float x, float y, floa
 #endif
 static inline void DrawSpriteScaled(int layer, int id, float x, float y, float scale, float alpha)
 {
-    fn_80169334(layer, id, 0, x, y, scale, scale, alpha);
+    fn_80169334(layer, x, y, scale, scale, alpha, id, 0);
 }
 
 static inline void DrawDigits(int layer, signed char *digits, float x, float y, float alpha)
@@ -737,7 +730,7 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
             pulseScale=1.0f+(t-10.0f)/10.0f;
             pulseAlpha=1.0f-(t-10.0f)/10.0f;
         }
-        fn_80169334(layer,0x67F,0,rowOrigin.x+optionPositions[self->selection],rowOrigin.y,pulseScale,pulseScale,pulseAlpha*alpha);
+        fn_80169334(layer, rowOrigin.x+optionPositions[self->selection], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
         t=self->fade54;
         if(t>5.0f) {
             if(t<15.0f) {
@@ -748,7 +741,7 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
                 pulseScale=1.0f+(t-15.0f)/10.0f;
                 pulseAlpha=1.0f-(t-15.0f)/10.0f;
             }
-            fn_80169334(layer,0x67F,0,rowOrigin.x+optionPositions[self->selection],rowOrigin.y,pulseScale,pulseScale,pulseAlpha*alpha);
+            fn_80169334(layer, rowOrigin.x+optionPositions[self->selection], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
         }
     }
 }
@@ -784,12 +777,12 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
             if (i == page) {
                 if (self->value != idx) {
                     if (self->target->unlocked[idx]) {
-                        fn_80169334(layer, Item_GetDescriptorField0(id, 0), 0, cx, cy, 0.75f, 0.75f, alpha);
+                        fn_80169334(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetDescriptorField0(id, 0), 0);
                         if (special) {
-                            fn_80169334(layer, 0x7c5, 0, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha);
+                            fn_80169334(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha, 0x7c5, 0);
                         }
                     } else {
-                        fn_80169334(layer, Item_GetDescriptorField0(0, 0), 0, cx, cy, 0.75f, 0.75f, alpha);
+                        fn_80169334(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetDescriptorField0(0, 0), 0);
                     }
                 }
             } else {
@@ -875,14 +868,14 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
         }
         cx2 = x + selX;
         cy2 = y + selY;
-        fn_80169334(layer, 0x7cf, 0, cx2, cy2, sx, sy, alpha);
+        fn_80169334(layer, cx2, cy2, sx, sy, alpha, 0x7cf, 0);
         if (self->target->unlocked[self->value]) {
-            fn_80169334(layer, Item_GetDescriptorField0(id, 0), 0, cx2, cy2, sx, sy, alpha);
+            fn_80169334(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(id, 0), 0);
             if (special) {
-                fn_80169334(layer, 0x7c5, 0, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha);
+                fn_80169334(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, 0x7c5, 0);
             }
             if (self->equipped == id) {
-                fn_80169334(layer, 0x7d3, 0, cx2, cy2, sx, sy, alpha);
+                fn_80169334(layer, cx2, cy2, sx, sy, alpha, 0x7d3, 0);
             }
             fn_801695E0(layer, spr, 0, px - 104.0f, 1.0f + py, alpha);
             fn_801695E0(layer, Item_GetDescriptorField0(id, 0), 0, px - 40.0f, 8.0f + py, alpha);
@@ -898,7 +891,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
             fn_80168D84(layer, fn_8023D938(id, 1), tx, py - 3.0f, alpha);
             fn_80168D84(layer, fn_8023D938(id, 2), tx, 19.0f + py, alpha);
         } else {
-            fn_80169334(layer, Item_GetDescriptorField0(0, 0), 0, cx2, cy2, sx, sy, alpha);
+            fn_80169334(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(0, 0), 0);
         }
     }
 }

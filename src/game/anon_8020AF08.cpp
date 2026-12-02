@@ -42,14 +42,7 @@ void fn_8011FAB8(void);
 void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);
-#ifdef __MWERKS__
-void fn_80169334(int a, int res, int b, float x, float y, float sx, float sy, float alpha);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169334(int, int, float, float, float, float, float, int);
-static inline void fn_80169334_Reordered(int a, int res, int b, float x, float y, float sx, float sy, float alpha) { fn_80169334(a, res, x, y, sx, sy, alpha, b); }
-#define fn_80169334 fn_80169334_Reordered
-#endif
+void fn_80169334(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 void clCSModel_SetAlpha(ShowModel *m, float alpha);
 void clCSModel_SetColor(ShowModel *m, float r, float g, float b, float alpha);
 void clCSModel_SetRotation(ShowModel *m, float x, float y, float z);
@@ -148,7 +141,7 @@ int ItemShowcase::Update() {
         }
     }
     if (loaded) {
-        fn_80169334(0, 0xBFF, 0, lbl_806DAC18, lbl_806DAC1C, lbl_806DAC20, lbl_806DAC20, glow);
+        fn_80169334(0, lbl_806DAC18, lbl_806DAC1C, lbl_806DAC20, lbl_806DAC20, glow, 0xBFF, 0);
     }
     if (model != 0) {
         clCSModel_SetAlpha(model, alpha);

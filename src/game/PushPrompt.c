@@ -44,14 +44,7 @@ extern void fn_8016918C(void *, int, float, float, float, float, float, float, f
 static inline void fn_8016918C_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a) { fn_8016918C((void *)obj, id, x, y, sx, sy, r, g, b, a, flag); }
 #define fn_8016918C fn_8016918C_Reordered
 #endif
-#ifdef __MWERKS__
-extern void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169334(void *, int, float, float, float, float, float, int);
-static inline void fn_80169334_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float a) { fn_80169334((void *)obj, id, x, y, sx, sy, a, flag); }
-#define fn_80169334 fn_80169334_Reordered
-#endif
+extern void fn_80169334(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void fn_801681E8(void *obj, const char *text, float x, float y, float sx, float sy, float r, float g, float b, float a, ...);
 extern int vsprintf(char *buf, const char *fmt, va_list args);
 extern void fn_80167440(void *p);
@@ -205,7 +198,7 @@ void clCSPartsMsgWindow::Update()
 
 void clCSPartsMsgWindow::Draw() {
     if (state != 3) {
-        fn_80169334((void *)obj, 0x57F, 0, px, py, sx, sy, fade);
+        fn_80169334((void *)obj, px, py, sx, sy, fade, 0x57F, 0);
         m20();
         fn_801675A4(anim);
     }
