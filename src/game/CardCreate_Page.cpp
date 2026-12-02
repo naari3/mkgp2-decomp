@@ -9499,7 +9499,7 @@ char pad_0x1C[0x34 - 0x1C];
 int variant;
 char pad_0x38[0x270 - 0x38];
 void *text;
-unsigned char *cfg;
+void *data;
 } ServiceMenuRec_p33;
 extern "C"{
 
@@ -9516,7 +9516,7 @@ if (i == selected && self->blink > 30) {
 continue;
 }
 int color = 7;
-if (i == 6 && (self->cfg[0x23] == 0 || self->cfg[0x24] == 0)) {
+if (i == 6 && (((unsigned char *)self->data)[0x23] == 0 || ((unsigned char *)self->data)[0x24] == 0)) {
 color = 8;
 }
 if (self->text != 0) {
@@ -9532,8 +9532,8 @@ int selected;
 if (mode == 1) {
 player = InputMgr_GetPlayer(GetInputManager(), 0);
 if (player->Pressed(0x800)) {
-signed char coinA = (signed char)self->cfg[0x23];
-signed char coinB = (signed char)self->cfg[0x24];
+signed char coinA = (signed char)((unsigned char *)self->data)[0x23];
+signed char coinB = (signed char)((unsigned char *)self->data)[0x24];
 self->blink = 0x1F;
 if (++self->pageCursor > 10) {
 self->pageCursor = 0;
