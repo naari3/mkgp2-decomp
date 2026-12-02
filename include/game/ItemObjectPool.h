@@ -21,9 +21,9 @@ static inline ItemObject *ItemPool_Alloc(void)
 
     for (i = 0; i < 256; i++) {
         int index = (cursor + 1) % 256;
-        ItemObject *item = &g_itemObjectManager.slots[index];
+        if (g_itemObjectManager.slots[index].inUse == 0) {
+            ItemObject *item = &g_itemObjectManager.slots[index];
 
-        if (item->inUse == 0) {
             memset(item, 0, sizeof(*item));
             ItemObject_bss_806D14D0 = index;
             item->inUse = 1;

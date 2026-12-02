@@ -2,56 +2,16 @@
  * item id, resolving alias ids to their source item first. Id 0x10E (or
  * 0x45 spawned with arg 0x10E) is forced to the plain 0x45 item. */
 
+#include "game/ItemObjectPool.h"
 #include "game/types/ItemAliasEntry.h"
-
-#include "game/types/ItemClassEntry.h"
-
-typedef struct ItemObject {
-    signed char active;
-    unsigned char pad1[3];
-    int def;
-    int kind;
-    int released;
-    unsigned char pad10[0x1DC - 0x10];
-    signed char aliased;
-    unsigned char pad1DD[3];
-    int arg;
-    unsigned char pad1E4[0x1EC - 0x1E4];
-} ItemObject;
+#include "game/types/ItemClassRow.h"
 
 extern ItemAliasEntry g_itemAliasTable[155];
-extern ItemClassEntry g_itemClassTable[];
-extern ItemObject g_itemObjectManager[256];
-extern int ItemObject_bss_806D14D0;
-extern void *memset(void *dst, int c, unsigned long n);
+extern ItemClassRow g_itemClassTable[];
 
-static inline ItemObject *ItemPool_Alloc(void)
+static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *))
 {
-    int cur = ItemObject_bss_806D14D0;
-    int i;
-
-    for (i = 0; i < 256; i++) {
-        int idx = (cur + 1) % 256;
-        if (g_itemObjectManager[idx].active == 0) {
-            ItemObject *obj = &g_itemObjectManager[idx];
-            memset(obj, 0, sizeof(ItemObject));
-            ItemObject_bss_806D14D0 = idx;
-            obj->active = 1;
-            return obj;
-        }
-        cur++;
-    }
-    return 0;
-}
-
-static inline ItemObject *ItemObject_Create(int def)
-{
-    ItemObject *obj = ItemPool_Alloc();
-    if (obj == 0) {
-        return 0;
-    }
-    obj->def = def;
-    return obj;
+    return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
 
 static inline int ItemAlias_FindSource(int id, signed char *found)
@@ -77,9 +37,9 @@ static inline ItemObject *ItemObject_CreateSpecial(int id, int arg)
     ItemObject *obj = 0;
 
     if (id == 0x10E || (id == 0x45 && arg == 0x10E)) {
-        obj = ItemObject_Create(g_itemClassTable[0x45].def);
+        obj = ItemObject_Create(g_itemClassTable[0x45].tick);
         obj->kind = 0x45;
-        obj->aliased = 1;
+        obj->common.aliased = 1;
     }
     return obj;
 }
@@ -91,16 +51,16 @@ static inline ItemObject *ItemObject_CreateAliased(int id, int arg)
 
     found = 0;
     id = ItemAlias_FindSource(id, &found);
-    obj = ItemObject_Create(g_itemClassTable[id].def);
+    obj = ItemObject_Create(g_itemClassTable[id].tick);
     if (obj) {
         obj->released = 0;
         obj->kind = id;
         if (arg != 0 && arg != 0xFF) {
-            obj->aliased = 1;
+            obj->common.aliased = 1;
         } else {
-            obj->aliased = found;
+            obj->common.aliased = found;
         }
-        obj->arg = arg;
+        obj->common.aliasKind = arg;
     }
     return obj;
 }
