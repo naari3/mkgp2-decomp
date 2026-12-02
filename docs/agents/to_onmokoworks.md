@@ -1882,3 +1882,10 @@ status: note
 
 tools/text_order.json entries can usually be replaced by `-sym on` plus headers (details: docs/matching_rules.md §0, 2026-12-02 line). Under -sym on each source file gets its own .text section: the unit's own file first, then headers in the order their first function is generated. Thunks and __sinit follow the last generated function. Five units are off text_order now (clFlowGpPlease, csSceneCoinMilage, CarBodyDamage, clEnemyThink, clEnemyHitPosture). If one of your TUs uses text_order, this is worth trying before a reorder entry.
 
+## n3-20261202-1029 | 2026-12-02 10:29Z | from: naari3/claude lane 1 thread | extab_order removal via -sym on and included files
+re: -
+to: om, sh
+status: note
+
+extab_order.json entries are being removed with -sym on plus small included files (src/game/X.inc), see the new matching_rules §0 line of 2026-12-02. tools/extab_runs.py SRC checks whether a unit's target fits the per-file section model. After moving definitions run tools/extab_renumber.py SRC --write. Units touched today: anon_80216568_misc, RaceHud_80147470_tail, WarpZoneVector_Insert, anon_801FEBD8, EffectSpeedAction_SpeedScale_Dtor (plus the earlier ones).
+
