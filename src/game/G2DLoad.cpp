@@ -17,13 +17,10 @@
  * The functions that are not virtual keep their old names and views of the
  * sprite description (SpriteTex801F and friends).
  *
- * Compiler: GC/2.6. Four helpers (fn_801F6C2C, fn_801F6D58, fn_801F6F7C,
- * fn_801F7040) take their source rectangle / position as an integer address
- * and cast it back: a pointer that comes from an integer is a worst-case
- * alias for 2.x, so each load stays behind the stack stores before it, as in
- * the target. A pointer parameter lets 2.6 hoist the loads (8 words off), and
- * the other compilers that do that ordering (1.3.x) cannot produce
- * NodeDesc::operator= (docs/notes/rtti_classes.md, nsG2DLoad). */
+ * Compiler: GC/2.6. The rect/position helpers (fn_801F6C2C, fn_801F6D58,
+ * fn_801F6F7C, fn_801F7040) take a NON-const pointer: under 2.5+ a
+ * pointer-to-const parameter gets its own alias set and its loads would be
+ * hoisted above the stack stores before them. */
 #include "game/types/size_t.h"
 #include "game/types/Vec2f.h"
 #include "game/types/ScrollState.h"
@@ -794,11 +791,7 @@ void fn_801F70F0(ScrollState *s, float x, float y, float speed) {
     Wrap(s);
 }
 
-/* fakematch (integer address): under GC/2.6 only a pointer made from an
- * integer keeps the loads behind the preceding stack stores.
- * natural: a `const Vec2f *pos` parameter. */
-void fn_801F7040(ScrollState *s, unsigned long posAddr, float speed) {
-    const Vec2f *pos = (const Vec2f *)posAddr;
+void fn_801F7040(ScrollState *s, Vec2f *pos, float speed) {
     float y = pos->y;
     float x = pos->x;
 
@@ -808,11 +801,7 @@ void fn_801F7040(ScrollState *s, unsigned long posAddr, float speed) {
     Wrap(s);
 }
 
-/* fakematch (integer address): under GC/2.6 only a pointer made from an
- * integer keeps the loads behind the preceding stack stores.
- * natural: a `const Vec2f *base` parameter. */
-void fn_801F6F7C(ScrollState *s, unsigned long baseAddr, float speed) {
-    const Vec2f *base = (const Vec2f *)baseAddr;
+void fn_801F6F7C(ScrollState *s, Vec2f *base, float speed) {
     float x = base->x;
     float y = base->y;
 
@@ -882,11 +871,7 @@ void fn_801F6E84(SpriteParams *s, int x, int y) {
 }
 
 /* Set a pixel-space texture rectangle, optionally reversing either axis (0x801F6D58). */
-/* fakematch (integer address): under GC/2.6 only a pointer made from an
- * integer keeps the loads behind the preceding stack stores.
- * natural: a `const TextureRect801F *rect` parameter. */
-void fn_801F6D58(SpriteTex801F *s, unsigned long rectAddr, unsigned char flipX, unsigned char flipY) {
-    const TextureRect801F *rect = (const TextureRect801F *)rectAddr;
+void fn_801F6D58(SpriteTex801F *s, TextureRect801F *rect, unsigned char flipX, unsigned char flipY) {
     float invW = 1.0f / s->h18;
     float invH = 1.0f / s->h1A;
     float x, y, h;
@@ -919,10 +904,7 @@ struct TextureRectB801F { float reserved[2]; float x, y, width, height; };
 static inline float TextureScaleCoordinate(float coordinate, float inverseSize) {
     return coordinate * inverseSize;
 }
-/* fakematch (integer address): under GC/2.6 only a pointer made from an
- * integer keeps the loads behind the preceding stack stores.
- * natural: a `const TextureRectB801F *rect` parameter. */
-extern "C" void fn_801F6C2C(TextureSprite801F *self, unsigned long rectAddr,
+extern "C" void fn_801F6C2C(TextureSprite801F *self, TextureRectB801F *rect,
                             unsigned char flipX, unsigned char flipY) {
     float half;
     float invHeight;
@@ -932,7 +914,6 @@ extern "C" void fn_801F6C2C(TextureSprite801F *self, unsigned long rectAddr,
     float x;
     float height;
     float width;
-    const TextureRectB801F *rect = (const TextureRectB801F *)rectAddr;
     one = 1.0f;
     half = 0.5f;
     invWidth = one / self->desc.h18;
