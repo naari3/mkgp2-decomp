@@ -109,11 +109,8 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
 #pragma push
 #pragma opt_common_subs off
 clCrsDisp::~clCrsDisp() {
-    clCrsDisp *cursor = this;
-    int i;
-    for (i = 0; i < 11; i++) {
-        SpriteHandle_Destroy(cursor->sprites[0]);
-        cursor = (clCrsDisp *)((char *)cursor + sizeof(int));
+    for (int i = 0; i < 11; i++) {
+        SpriteHandle_Destroy(sprites[i]);
     }
     delete[] order;
     fn_80120A08(resId);
@@ -143,17 +140,19 @@ extern "C" clCrsDisp *fn_80219900(int unused, int layer) {
 
 
 
+static inline bool IsDisplayPlayer(int playerId) {
+    return playerId == GetDisplayBufferIndex();
+}
+
 void clCrsDisp::SetPath(PathManager *pm) {
     if (pm == 0) {
         return;
     }
     path = pm;
     PathEntry *e;
-    int pid;
-    int offset;
     int n = 0;
     int i;
-    for (i = 0, offset = 0; i < 8; i++) {
+    for (i = 0; i < 8; i++) {
         e = PathManager_GetEntrySubStruct(pm, i);
         if (e == 0 || e->id == -1) {
             continue;
@@ -162,12 +161,10 @@ void clCrsDisp::SetPath(PathManager *pm) {
         if (c <= -1 || c >= 13) {
             continue;
         }
-        pid = e->kart->playerId;
-        if (pid == GetDisplayBufferIndex()) {
+        if (IsDisplayPlayer(e->kart->playerId)) {
             self = e->kart;
         }
-        *(int *)((char *)order + offset) = i;
-        offset += sizeof(int);
+        order[n] = i;
         n++;
         if (n >= 8) {
             break;
