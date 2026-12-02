@@ -133,6 +133,11 @@ for round in $(seq 1 "$TRIES"); do
   if [ -f tools/rewrite_rules.py ]; then
     python3 -I tools/rewrite_rules.py check --strict || { echo "land: fix the section numbering above and rerun"; exit 1; }
   fi
+  # a unit named differently in splits.txt/configure.py than in src/ is not
+  # built at all while main.dol stays OK (tools/check_units.py)
+  if [ -f tools/check_units.py ]; then
+    python3 -I tools/check_units.py || { echo "land: rename the unit(s) above in splits.txt and configure.py (or the file) and rerun"; exit 1; }
+  fi
   build || exit 1
   echo "land: main.dol OK on $(git rev-parse --short HEAD) (rebased on $(git rev-parse --short origin/main))"
   git log --oneline origin/main..HEAD

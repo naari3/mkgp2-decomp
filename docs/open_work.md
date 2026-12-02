@@ -1523,11 +1523,22 @@ piece of the port's C++ ABI bridge) and from typed members.
     CardCreditFlow; a dropped weak copy generated last in a later header
     section would explain both (DbgMenu drops one: ~ResCtrl,
     dtor_80082960, generated mid-unit today).
+  - sprite/SprMgr_global.cpp replaces sprite/fn_801A1714.c + fn_801A175C.c:
+    one global object whose class has a ResCtrl member; the initializer and
+    the implicit destructor are the compiler's. The weak ~ResCtrl copy it
+    emits is renamed to dtor_80082960 and dropped by the link.
+  - Initializers that need a TU merge first (not started):
+    RaceDigitPositions is the end of the clRecDisp TU (clRecDisp.cpp,
+    RaceDigitListErase/Insert/Init, RaceFloatListInsert are std::list
+    members of that TU, then the __sinit that fills lbl_804EE8F0 /
+    lbl_804EE9E0 from their own earlier elements: `{ x0, t[0] + 11.0f,
+    ... }` initializers). resultscene_init is the result scene TU's
+    initializer: 98 `{ "text", ..., strlen("text") }` records whose strings
+    sit in resultscene.cpp's pool.
   - Still hand-written `.ctors` entries (candidates for the same
     restoration; most build tables, not single constants): DNBressInit
     (docs/wip/classes/clDNBress_sinit.patch), RaceDigitPositions,
-    Sci2Card_BuildRetryReceiptLine,
-    sprite/fn_801A1714, CoinReward_lookup, resultscene_init, SpriteHandle,
+    Sci2Card_BuildRetryReceiptLine, CoinReward_lookup, resultscene_init, SpriteHandle,
     clCSResultChallenge, FaceEffect, clGame, clFlowCard, ThinkBoxCreate,
     STLContainer.
   - Probes that did not land:
@@ -1564,6 +1575,9 @@ piece of the port's C++ ABI bridge) and from typed members.
   - A unit whose name differs between src/ and configure.py/splits.txt is
     not built at all and main.dol stays OK: the only sign is the function
     count (7604 / 7612). Check the count line after every unit rename.
+    Happened twice on 12-02 (EnemyItemTable, AIItemSlot: the rename of a
+    function that shared the unit's name also rewrote the unit name).
+    `python3 tools/check_units.py` finds it; land.sh runs it now.
 
 ### Who is on what (2026-12-01 15:12Z)
 

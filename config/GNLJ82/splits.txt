@@ -7392,16 +7392,12 @@ game/sprite/SpriteSystem_ReleaseResources.c:
 game/SpriteSystem_EnsureInit.c:
 	.text       start:0x801A16F0 end:0x801A1714
 
-game/sprite/fn_801A1714.c:
-	extab       start:0x80012A50 end:0x80012A58
-	extabindex  start:0x80027620 end:0x8002762C
-	.text       start:0x801A1714 end:0x801A175C
+game/sprite/SprMgr_global.cpp:
+	extab       start:0x80012A50 end:0x80012A60
+	extabindex  start:0x80027620 end:0x80027638
+	.text       start:0x801A1714 end:0x801A1798
 	.ctors      start:0x802E8914 end:0x802E8918
-
-game/sprite/fn_801A175C.c:
-	extab       start:0x80012A58 end:0x80012A60
-	extabindex  start:0x8002762C end:0x80027638
-	.text       start:0x801A175C end:0x801A1798
+	.bss        start:0x80678970 end:0x80678A0C
 
 game/sprite/fn_801A1798.c:
 	extab       start:0x80012A60 end:0x80012BA8

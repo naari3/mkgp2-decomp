@@ -3286,6 +3286,16 @@
     "@2": "@etb_8000B0BC",
     "@3": "@eti_800236A8"
   },
+  "src/game/sprite/SprMgr_global.cpp": {
+    "__ct__7ResCtrlFv": "ResCtrl_Init",
+    "__dt__7ResCtrlFv": "dtor_80082960",
+    "__dt__6SprMgrFv": "fn_801A175C",
+    "@3": "lbl_80678970",
+    "@10": "@etb_80012A50",
+    "@11": "@eti_80027620",
+    "@16": "@etb_80012A58",
+    "@17": "@eti_8002762C"
+  },
   "src/game/StrPcb_RegisterAtExitCleanup.cpp": {
     "__dt__10StrPcbTickFv": "dtor_8002F978",
     "@1": "StrPcb_RegisterAtExitCleanup_bss_80598530",
