@@ -1,12 +1,12 @@
 // Ownership-dependent item aliases. Tables remain owned by the original data TU.
 struct Items { unsigned char pad[0xB4]; unsigned char slots[60]; unsigned char aliases[104]; };
 struct AliasRow { int source; int ownedIndex; int result; };
-struct PlayerView { unsigned char pad[0x1B8]; signed char character; };
+#include "game/types/PlayerData.h"
 extern "C" {
 extern int Items_rodata_803159B8[60];
 extern AliasRow Items_rodata_80315AA8[104];
 extern int *Items_data_803FED28[6];
-extern PlayerView g_playerData;
+extern PlayerData g_playerData;
 int ItemAlias_DestToSource(int, unsigned char*);
 }
 static inline int OwnedAlias(Items* self, const AliasRow* row, int item) {
@@ -20,7 +20,7 @@ static inline int Resolve(Items* self, int slot) {
     int i;
     if (item >= 0x115 && item <= 0x11A) {
         item -= 0x115;
-        item = Items_data_803FED28[item][g_playerData.character];
+        item = Items_data_803FED28[item][g_playerData.variant];
     }
     row = Items_rodata_80315AA8;
     for (i = 0; i < 104; ++i) {
@@ -36,7 +36,7 @@ extern "C" int Items_ResolveOwnedAlias(Items* self, int slot) {
     int i;
     if (item >= 0x115 && item <= 0x11A) {
         item -= 0x115;
-        item = Items_data_803FED28[item][g_playerData.character];
+        item = Items_data_803FED28[item][g_playerData.variant];
     }
     for (i = 0; i < 104; ++i) {
         int alias = OwnedAlias(self, &Items_rodata_80315AA8[i], item);

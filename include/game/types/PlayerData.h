@@ -40,7 +40,7 @@ struct PlayerData {
     /* 0x1B0 */ unsigned char byte1B0;
     /* 0x1B1 */ unsigned char byte1B1;
     /* 0x1B4 */ int coinMilage;
-    /* 0x1B8 */ unsigned char variant;
+    /* 0x1B8 */ signed char variant;
     /* 0x1B9 */ unsigned char kartVariant;
     /* 0x1BA */ unsigned char cupRank[3][8];
     /* 0x1D4 */ unsigned int word1D4;
