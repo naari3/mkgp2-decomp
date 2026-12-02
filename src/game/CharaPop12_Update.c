@@ -2,6 +2,8 @@
  * character "pop" model (sprite 0x9A) flying off: the other joints are
  * hidden, the part keeps its offset from the model origin and is flung
  * outward with a spin for 55 frames. */
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/DrawEffectAccess.h"
 
 extern const float lbl_806D5028; /* 1.0 */
@@ -26,7 +28,7 @@ extern void SpriteSlot_TickAnim(void *slot);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int on);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int flag, int hide);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
-extern void SpriteSlot_Container_Free(unsigned char *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 #else
@@ -38,60 +40,61 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
 extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
 
-void CharaPop12_Update(unsigned char *self)
+void CharaPop12_Update(ItemObject *self)
 {
-    switch (S8(0xC8)) {
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    switch (self->state) {
     case 0: {
         int i;
 
-        SpriteSlot_InitNonLoop(SLOT(self), 0x9A);
-        F(0xC4) = lbl_806D5028;
-        SpriteSlot_SetTransform(SLOT(self), *V(0xA0), *V(0xAC), F(0xC4));
-        SpriteSlot_TickAnim(SLOT(self));
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(SLOT(self), 1);
+        SpriteSlot_InitNonLoop(&self->sprite, 0x9A);
+        self->scale = lbl_806D5028;
+        SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+        SpriteSlot_TickAnim(&self->sprite);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         for (i = 0; i < 14; i++) {
-            if (I(0x10) != i) {
-                SpriteSlot_SetJointVisibilityByName(SLOT(self), CharaPop12_Update_data_8041A17C[i], 0x10, 1);
+            if (self->variant != i) {
+                SpriteSlot_SetJointVisibilityByName(&self->sprite, CharaPop12_Update_data_8041A17C[i], 0x10, 1);
             }
         }
-        JointByName_GetWorldPosition(V(0xA0), SLOT(self), CharaPop12_Update_data_8041A17C[I(0x10)]);
-        F(0xB8) = lbl_806D5044 * F(0xA0);
-        F(0xBC) = lbl_806D5038 * F(0xA4);
-        F(0xC0) = lbl_806D5044;
-        if (F(0xBC) < 0.0f) {
-            F(0xBC) = 0.0f;
+        JointByName_GetWorldPosition(&self->position, &self->sprite, CharaPop12_Update_data_8041A17C[self->variant]);
+        self->velocity.x = lbl_806D5044 * self->position.x;
+        self->velocity.y = lbl_806D5038 * self->position.y;
+        self->velocity.z = lbl_806D5044;
+        if (self->velocity.y < 0.0f) {
+            self->velocity.y = 0.0f;
         }
-        F(0x12C) = lbl_806D5068 * F(0xA4);
-        F(0x130) = lbl_806D506C * F(0xA0);
-        F(0x134) = 0.0f;
-        Vec3_Scale(V(0x120), V(0xA0), lbl_806D5070);
-        U32(0xF0) = 55;
-        S8(0xC8)++;
+        (w->vel.x) = lbl_806D5068 * self->position.y;
+        (w->vel.y) = lbl_806D506C * self->position.x;
+        (w->vel.z) = 0.0f;
+        Vec3_Scale((&w->anchor), &self->position, lbl_806D5070);
+        (w->timers[0]) = 55;
+        self->state++;
     }
     case 1:
         break;
     }
 
-    if (U32(0xF0) == 0) {
+    if ((w->timers[0]) == 0) {
         SpriteSlot_Container_Free(self);
         return;
     }
-    F(0xBC) += lbl_806D5074;
-    Vec3_Add_DestFirst(V(0xA0), V(0xA0), V(0xB8));
-    F(0xAC) = BuildOrientationFromYaw(F(0xAC) + F(0x12C));
-    F(0xB0) = BuildOrientationFromYaw(F(0xB0) + F(0x130));
-    F(0xB4) = BuildOrientationFromYaw(F(0xB4) + F(0x134));
+    self->velocity.y += lbl_806D5074;
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    self->rotation.x = BuildOrientationFromYaw(self->rotation.x + (w->vel.x));
+    self->rotation.y = BuildOrientationFromYaw(self->rotation.y + (w->vel.y));
+    self->rotation.z = BuildOrientationFromYaw(self->rotation.z + (w->vel.z));
     {
         float m[4][4];
         Matrix4_Identity(m);
-        Mtx44_Translate(m, m, *V(0x120));
-        Matrix4_PreMultiplyRotX(m, m, F(0xAC));
-        Matrix4_PreMultiplyRotY(m, m, F(0xB0));
-        Mtx44_Translate(m, m, *V(0xA0));
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, m);
+        Mtx44_Translate(m, m, *(&w->anchor));
+        Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
+        Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
+        Mtx44_Translate(m, m, self->position);
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }
-    if (U32(0xF0) != 0) U32(0xF0)--;
-    if (U32(0xF4) != 0) U32(0xF4)--;
-    if (U32(0xF8) != 0) U32(0xF8)--;
-    if (U32(0xFC) != 0) U32(0xFC)--;
+    if ((w->timers[0]) != 0) (w->timers[0])--;
+    if ((w->timers[1]) != 0) (w->timers[1])--;
+    if ((w->timers[2]) != 0) (w->timers[2])--;
+    if ((w->timers[3]) != 0) (w->timers[3])--;
 }

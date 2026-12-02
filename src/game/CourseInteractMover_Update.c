@@ -1,12 +1,14 @@
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/types/Vec.h"
 
 extern const float lbl_806D5078; /* pi/12 */
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Vec3_Subtract_DestFirst(float *dst, const float *a, const float *b);
 extern void Vec3_Add_DestFirst(float *dst, const float *a, const float *b);
-extern int Item_OrbitAnchorKart(unsigned char *self, float *offset, unsigned int timer, float a, float b);
-extern void SpriteSlot_Container_Free(void *self);
+extern int Item_OrbitAnchorKart(ItemObject *self, float *offset, unsigned int timer, float a, float b);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
@@ -16,31 +18,32 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-void CourseInteractMover_Update(unsigned char *self)
+void CourseInteractMover_Update(ItemObject *self)
 {
-    Vec3 pos;
-    Vec3 rot;
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    Vec pos;
+    Vec rot;
 
-    switch ((signed char)self[0xC8]) {
+    switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(self + 0x14, 0x96);
-        Vec3_Subtract_DestFirst((float *)(self + 0x120), (float *)(self + 0xA0),
-                                (float *)(*(unsigned char **)(self + 0x9C) + 0xA0));
-        self[0xC8]++;
+        SpriteSlot_InitNonLoop(&self->sprite, 0x96);
+        Vec3_Subtract_DestFirst(&w->anchor.x, &self->position.x,
+                                (float *)(&self->hitBy->position));
+        self->state++;
         break;
     case 1:
         break;
     }
-    if (Item_OrbitAnchorKart(self, (float *)(self + 0x120), *(unsigned int *)(self + 0xF0), lbl_806D5078, lbl_806D5078)) {
+    if (Item_OrbitAnchorKart(self, &w->anchor.x, w->timers[0], lbl_806D5078, lbl_806D5078)) {
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst((float *)(self + 0xA0), (float *)(self + 0xA0), (float *)(self + 0xB8));
-    rot = *(Vec3 *)(self + 0xAC);
-    pos = *(Vec3 *)(self + 0xA0);
-    SpriteSlot_SetTransform(self + 0x14, (float *)&pos, (float *)&rot, *(float *)(self + 0xC4));
-    ItemObject_TickTimer((unsigned int *)(self + 0xF0));
-    ItemObject_TickTimer((unsigned int *)(self + 0xF4));
-    ItemObject_TickTimer((unsigned int *)(self + 0xF8));
-    ItemObject_TickTimer((unsigned int *)(self + 0xFC));
+    Vec3_Add_DestFirst(&self->position.x, &self->position.x, &self->velocity.x);
+    rot = self->rotation;
+    pos = self->position;
+    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }

@@ -3,6 +3,7 @@
  * horn SE loops; once the timer runs out they leave the screen and the
  * effect frees itself. Picks the character voice lines on its first frame. */
 
+#include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
 #include "game/types/Vec2.h"
 #include "game/types/Int4.h"
@@ -52,7 +53,7 @@ extern Camera lbl_805DF3D0;
 
 extern void CarrotItemEffect_AddDraw(void *self);
 extern void SpriteSlot_InitNonLoop(void *slot, int res);
-extern void SpriteSlot_Container_Free(void *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 extern unsigned char GetVBlankFlag(void);
 extern unsigned char VBlankValue_Get(void);
 extern unsigned char *PcbSlot_GetByIndex(int idx);
@@ -107,17 +108,17 @@ static inline void Carrot_InitVoice(Carrots *c)
     }
 }
 
-void KartPair3ArmUpdate(unsigned char *self)
+void KartPair3ArmUpdate(ItemObject *self)
 {
-    Carrots *c = (Carrots *)(self + 0xEC);
+    Carrots *c = (Carrots *)self->work;
     int i;
 
-    switch ((signed char)self[0xC8]) {
+    switch (self->state) {
     case 0: {
-        SpriteSlot_InitNonLoop(self + 0x14, 0x8D);
-        self[0x14] = 1;
-        *(void **)(self + 0x78) = CarrotItemEffect_AddDraw;
-        *(void **)(self + 0x7C) = self;
+        SpriteSlot_InitNonLoop(&self->sprite, 0x8D);
+        self->sprite.flags = 1;
+        self->draw = CarrotItemEffect_AddDraw;
+        self->drawArg = self;
         Carrot_InitVoice(c);
         c->timer = 600;
         c->skipDelay = 3;
@@ -130,7 +131,7 @@ void KartPair3ArmUpdate(unsigned char *self)
             c->gone[i] = 0;
         }
         c->se = -1;
-        self[0xC8]++;
+        self->state++;
     }
     case 1:
         break;
