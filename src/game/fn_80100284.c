@@ -36,7 +36,7 @@ void fn_80100284(ItemObject *self, ItemWorkCommon *sub)
     Vec apVel;
     int landed;
     int hit;
-    void *g;
+    ItemObject *g;
 
     switch (self->step) {
     case 0:
@@ -53,9 +53,9 @@ void fn_80100284(ItemObject *self, ItemWorkCommon *sub)
             self->subStep++;
         case 1:
             Item_RenderFlyingFromKart(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
-            g = sub->child;
+            g = (ItemObject *)sub->child;
             if (g != 0) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, (unsigned char)self->sprite.anim, *(float *)((unsigned char *)g + 0x20));
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, (unsigned char)self->sprite.anim, g->sprite.frame);
             }
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;

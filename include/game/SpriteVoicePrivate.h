@@ -77,7 +77,9 @@ typedef struct SpriteVoiceRaceEntry {
     unsigned char pad35[3];
     int id;
     int character;
-    unsigned char pad40[0x10];
+    unsigned char pad40[0x4];
+    struct VoiceProgressKart *kart;  /* 0x44 */
+    unsigned char pad48[0x8];
     int distance;
     unsigned char pad54[0xC];
     unsigned int f60;

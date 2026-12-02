@@ -8,7 +8,7 @@ typedef struct VoiceProgressKart {
     void *progress;
 } VoiceProgressKart;
 static inline VoiceProgressKart *VoiceGoal_Kart(SpriteVoiceRaceEntry *entry) {
-    return *(VoiceProgressKart **)((char *)entry + 0x44);
+    return entry->kart;
 }
 static inline SpriteVoiceRaceEntry *VoiceGoal_Find(int player) {
     int i;

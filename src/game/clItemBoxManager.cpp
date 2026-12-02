@@ -576,9 +576,16 @@ return new clItemBox_p2(entry_p2->x_p2, entry_p2->y_p2, entry_p2->z_p2);
 #pragma cats off
 #pragma warn_notinlined off
 #pragma cplusplus off
-typedef struct SpawnTableEntry_p1 SpawnTableEntry_p1;
+/* One spawn table row, as ItemBoxSpawnEntry above: flags bit 0 = no height,
+ * bit 1 = end of table. */
+typedef struct SpawnTableEntry_p1 {
+float x_p1;
+float y_p1;
+float z_p1;
+unsigned int flags_p1;
+} SpawnTableEntry_p1;
 unsigned int IsSpawnTableTerminator(SpawnTableEntry_p1 *entry_p1) {
-return (*(unsigned int *)((char *)entry_p1 + 0xc) >> 1) & 1;
+return (entry_p1->flags_p1 >> 1) & 1;
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
