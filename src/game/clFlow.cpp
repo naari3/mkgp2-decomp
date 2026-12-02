@@ -19,8 +19,8 @@ C_REGION_END
 #pragma cplusplus on
 #include "game/types/Sprite.h"
 extern "C" {
-void *lbl_80679280[3];
-void *lbl_8067928C[4];
+Sprite *lbl_80679280[3];
+Sprite *lbl_8067928C[4];
 unsigned short *lbl_8067929C[5];
 }
 #pragma cplusplus reset
@@ -232,20 +232,11 @@ void *operator new(size_t size_p17);
 void operator delete(void *p_p17) throw();
 void *operator new[](size_t size_p17);
 void operator delete[](void *p_p17) throw();
-struct VObject_p17 {
-virtual ~VObject_p17();
-};
-struct InputState_p17 {
-char pad00_p17[4];
-unsigned char enabled_p17;
-char pad05_p17[0xF];
-int dir_p17;
-int held_p17;
-int edge_p17;
-};
-extern "C"InputState_p17 *g_pInputState_p17;
-static inline InputState_p17 *GetInput_p17() {
-return g_pInputState_p17 == 0 ? (InputState_p17 *)0 : g_pInputState_p17;
+#include "game/types/VObject.h"
+#include "game/types/InputState.h"
+extern "C"InputState *g_pInputState;
+static inline InputState *GetInput_p17() {
+return g_pInputState == 0 ? (InputState *)0 : g_pInputState;
 }
 template <class T_p17> struct VHolder_p17 {
 T_p17 *p_p17;
@@ -436,7 +427,9 @@ struct CourseFrameTask_p17 { char data_p17[0x1D8]; CourseFrameTask_p17(); };
 struct CourseEntryTask_p17 { char data_p17[0x14]; CourseEntryTask_p17(); };
 
 extern "C"{
-extern "C" { extern void *lbl_80679280[3]; extern void *lbl_8067928C[4]; extern unsigned short *lbl_8067929C[5]; }
+extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; extern unsigned short *lbl_8067929C[5]; }
+/* fakematch: the same-type casts keep fn_801B9928's register order (plain
+ * lbl_80679280[i] swaps r4/r5 in the sprite setup). */
 #define lbl_80679280_p17 ((Sprite **)lbl_80679280)
 #define lbl_8067928C_p17 ((Sprite **)lbl_8067928C)
 #define lbl_8067929C_p17 ((short **)lbl_8067929C)
@@ -474,11 +467,11 @@ void *vt_p17; unsigned char enabled_p17, flag5_p17, flag6_p17; int fields_p17[8]
 };
 extern "C"{ extern void *lbl_803FDF28_p17[], *lbl_803FDF40_p17[]; void *Alloc_p17(unsigned long); }
 inline void CourseEnsureInput() {
-if (((g_pInputState_p17) == 0 ? 0 : (g_pInputState_p17)) == 0) {
+if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
 CourseInputImpl_p17 *p_p17 = (CourseInputImpl_p17 *)Alloc_p17(0x28);
 if (p_p17) {
 p_p17->vt_p17 = lbl_803FDF28_p17;
-g_pInputState_p17 = (InputState_p17 *)p_p17;
+g_pInputState = (InputState *)p_p17;
 p_p17->vt_p17 = lbl_803FDF40_p17;
 p_p17->enabled_p17=0; p_p17->flag5_p17=1; p_p17->flag6_p17=1;
 p_p17->fields_p17[0]=0; p_p17->fields_p17[1]=0; p_p17->fields_p17[2]=0; p_p17->fields_p17[3]=0;
@@ -490,8 +483,8 @@ StrPcb_ResetCommands_Neutral_p17(StrPcb_GetInstance_p17(), 1);
 }
 clFlow::clFlow() {
 fn_8002CFB8_p17(0,0,0,0);
-delete (VObject_p17 *)g_pInputState_p17;
-g_pInputState_p17=0;
+delete (VObject *)g_pInputState;
+g_pInputState=0;
 fn_801DAE54_p17(); fn_80121210_p17(); clRom_PurgeAll_p17(); ProcessSystemTick_p17(0);
 PcbSlot_ResetScratchAreas_p17(); CommBroadcast_ClearTable_p17(); SyncSlot_Reset_p17();
 PreloadResource_p17(0x186E); PreloadResource_p17(0x186F); PreloadResource_p17(0x1870); PreloadResource_p17(0x1871);
@@ -560,10 +553,6 @@ C_REGION_END
 #pragma use_lmw_stmw on
 C_REGION_END
 #pragma cplusplus on
-class InputState_p16 {
-public:
-virtual ~InputState_p16();
-};
 struct GameModeBase {
 void *vt;
 GameModeBase();
@@ -581,9 +570,9 @@ extern Sprite *lbl_806D1800;
 extern Sprite *lbl_806D180C;
 extern Sprite *lbl_806D1840;
 extern Sprite *lbl_806D1844;
-extern Sprite *lbl_80679280_p16[3];
-extern Sprite *lbl_8067928C_p16[4];
-extern InputState_p16 *g_pInputState_p16;
+extern Sprite *lbl_80679280[3];
+extern Sprite *lbl_8067928C[4];
+extern "C" InputState *g_pInputState;
 void fn_80120A08(int id);
 unsigned char fn_8019083C(int arg);
 void fn_801909A4(int arg);
@@ -627,15 +616,15 @@ delete lbl_806D1844;
 lbl_806D1840 = 0;
 lbl_806D1844 = 0;
 for (int i = 0; i < 3; i++) {
-delete lbl_80679280_p16[i];
-lbl_80679280_p16[i] = 0;
+delete lbl_80679280[i];
+lbl_80679280[i] = 0;
 }
 for (int j = 0; j < 4; j++) {
-delete lbl_8067928C_p16[j];
-lbl_8067928C_p16[j] = 0;
+delete lbl_8067928C[j];
+lbl_8067928C[j] = 0;
 }
-delete g_pInputState_p16;
-g_pInputState_p16 = 0;
+delete (VObject *)g_pInputState;
+g_pInputState = 0;
 fn_801DAE54();
 fn_80121210();
 clRom_PurgeAll();
@@ -655,20 +644,9 @@ void *operator new(size_t size_p15);
 void operator delete(void *p_p15) throw();
 void *operator new[](size_t size_p15);
 void operator delete[](void *p_p15) throw();
-struct VObject_p15 {
-virtual ~VObject_p15();
-};
-struct InputState_p15 {
-char pad00_p15[4];
-unsigned char enabled_p15;
-char pad05_p15[0xF];
-int dir_p15;
-int held_p15;
-int edge_p15;
-};
-extern "C"InputState_p15 *g_pInputState_p15;
-static inline InputState_p15 *GetInput_p15() {
-return g_pInputState_p15 == 0 ? (InputState_p15 *)0 : g_pInputState_p15;
+extern "C"InputState *g_pInputState;
+static inline InputState *GetInput_p15() {
+return g_pInputState == 0 ? (InputState *)0 : g_pInputState;
 }
 template <class T_p15> struct VHolder_p15 {
 T_p15 *p_p15;
@@ -889,7 +867,7 @@ MenuChildView_p15 *child_p15;
 extern "C"{
 extern Sprite *lbl_806D17F8_p15, *lbl_806D17FC_p15, *lbl_806D1800_p15, *lbl_806D180C_p15;
 extern Sprite *lbl_806D1820_p15, *lbl_806D1840_p15, *lbl_806D1844_p15;
-extern Sprite *lbl_80679280_p15[3], *lbl_8067928C_p15[4];
+extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
 extern unsigned char lbl_806D184F_p15, lbl_806D1850_p15;
 extern signed char lbl_806D1858_p15, lbl_806D181C_p15, lbl_806D181D_p15, lbl_806D184D_p15;
 extern float lbl_806D1854_p15, lbl_806D1848_p15;
@@ -919,7 +897,7 @@ struct MenuGpPleaseScene_p15 : MenuChildView_p15 { char state_p15[0x1c - 4]; Men
 struct MenuTaPleaseScene_p15 : MenuChildView_p15 { char state_p15[0x3c - 4]; MenuTaPleaseScene_p15(); };
 struct Menuranking_displayScene_p15 : MenuChildView_p15 { char state_p15[0x3c - 4]; Menuranking_displayScene_p15(); };
 extern "C"{
-void CGameCoin_ProcessInput_p15(InputState_p15 *);
+void CGameCoin_ProcessInput_p15(InputState *);
 void fn_801A1280_p15(); void fn_8020F290_p15(); void *fn_801DAEC0_p15(); void fn_801DABFC_p15(void *);
 void GXDrawDone_p15(); void fn_80121210_p15(); void clRom_PurgeAll_p15();
 void Sprite_SetupAnim_p15(Sprite *, int, int, int);
@@ -1158,20 +1136,9 @@ void *operator new(size_t size_p14);
 void operator delete(void *p_p14) throw();
 void *operator new[](size_t size_p14);
 void operator delete[](void *p_p14) throw();
-struct VObject_p14 {
-virtual ~VObject_p14();
-};
-struct InputState_p14 {
-char pad00_p14[4];
-unsigned char enabled_p14;
-char pad05_p14[0xF];
-int dir_p14;
-int held_p14;
-int edge_p14;
-};
-extern "C"InputState_p14 *g_pInputState_p14;
-static inline InputState_p14 *GetInput_p14() {
-return g_pInputState_p14 == 0 ? (InputState_p14 *)0 : g_pInputState_p14;
+extern "C"InputState *g_pInputState;
+static inline InputState *GetInput_p14() {
+return g_pInputState == 0 ? (InputState *)0 : g_pInputState;
 }
 template <class T_p14> struct VHolder_p14 {
 T_p14 *p_p14;
@@ -1392,7 +1359,7 @@ MenuChildView_p14 *child_p14;
 extern "C"{
 extern Sprite *lbl_806D17F8_p14, *lbl_806D17FC_p14, *lbl_806D1800_p14, *lbl_806D180C_p14;
 extern Sprite *lbl_806D1820_p14, *lbl_806D1840_p14, *lbl_806D1844_p14;
-extern Sprite *lbl_80679280_p14[3], *lbl_8067928C_p14[4];
+extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
 extern unsigned char lbl_806D184F_p14, lbl_806D1850_p14;
 extern signed char lbl_806D1858_p14, lbl_806D181C_p14, lbl_806D181D_p14, lbl_806D184D_p14;
 extern float lbl_806D1854_p14, lbl_806D1848_p14;
@@ -1424,8 +1391,8 @@ fn_801A1174_p14(0x1B13, 6, 0, 0, 0);
 fn_801A1128_p14(320.0f, 366.0f + lbl_806D1854_p14);
 fn_801A0DF0_p14();
 }
-if (lbl_806D181D_p14 != -1 && lbl_8067928C_p14[lbl_806D181D_p14]) fn_801A0004_p14(lbl_8067928C_p14[lbl_806D181D_p14]);
-if (lbl_806D181C_p14 != -1 && lbl_80679280_p14[lbl_806D181C_p14]) fn_801A0004_p14(lbl_80679280_p14[lbl_806D181C_p14]);
+if (lbl_806D181D_p14 != -1 && lbl_8067928C[lbl_806D181D_p14]) fn_801A0004_p14(lbl_8067928C[lbl_806D181D_p14]);
+if (lbl_806D181C_p14 != -1 && lbl_80679280[lbl_806D181C_p14]) fn_801A0004_p14(lbl_80679280[lbl_806D181C_p14]);
 if (lbl_806D1820_p14) fn_801A0004_p14(lbl_806D1820_p14);
 if (lbl_806D1848_p14 > lbl_806D9890_p14) {
 if (lbl_806D1840_p14) { lbl_806D1840_p14->alpha = lbl_806D1848_p14; fn_801A0004_p14(lbl_806D1840_p14); }
