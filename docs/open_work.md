@@ -191,6 +191,16 @@ strings). Tried without result, so start elsewhere or with a new idea:
 - Item_OrbitAnchorKart.c (lane 2, 2026-12-02): the target's empty branch is
   `bge else; b end`. An empty block, `;`, `if (off) {}`, `len = len;` and an
   inverted `>=` test drop the `b` (-4); `target = target;` is 8 words off.
+  (clFlowRound: `opt_common_subs off` for the whole TU breaks Init, Update
+  and Dtor, so it is not a TU-wide setting.)
+- NokoNokoChallenge.c CalcResultText (lane 2, 2026-12-02): plain
+  `extern int g_cupId` reuses the first load (-4), also with the
+  parameter-modifying CupIndex for the first test; volatile plus CupIndex is
+  3 words off.
+- PodiumPose.c PoseChar ctor (lane 2, 2026-12-02): `this->pos = *pos;
+  this->rot = *rot;` (or per-component copies) interleaves loads and stores,
+  13 words; `Vec3 p = *pos, r = *rot;` copies first goes through the stack,
+  +0x30. The target loads all six floats before the first store.
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
