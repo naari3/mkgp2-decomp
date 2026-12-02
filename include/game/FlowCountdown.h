@@ -97,7 +97,7 @@ struct Countdown : FlowTask {
     float y;
     VHolder<FlowFaderI> fade;
     int timer;
-    int field28;
+    int pad_28;
     Countdown(int layer_, int id);
     ~Countdown();
     virtual void _key3();

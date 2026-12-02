@@ -209,9 +209,9 @@ struct FlowScene : FlowTask {
 
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int pad_4, mode, textMode;
     unsigned char flag, pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
     bool flipY;

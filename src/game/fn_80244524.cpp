@@ -18,7 +18,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     float y=this->y;
     c.Show(x,y,lbl_806DBE90);
     c.SetScale(scale);
-    c.field28=this->size.p->Value();
+    c.rotation=this->size.p->Value();
     c.tail[0]=1; c.tail[1]=1; c.tail[2]=1;
     unsigned int color=(unsigned char)this->alpha.p->Value();
     c.SetColor((color<<24)|(color<<16)|(color<<8)|255);

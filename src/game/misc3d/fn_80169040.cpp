@@ -7,7 +7,7 @@ void fn_80169040(void *dst, int id, float x, float y, float sx, float sy, float 
     r.resId = id;
     r.Show(x, y, 1.0f);
     r.SetScaleXY(sx, sy);
-    r.field28 = rotation;
+    r.rotation = rotation;
     r.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
     if (flags & 1) { r.tail[0] = 1; r.tail[1] = 4; r.tail[2] = 1; }
     if (flags & 2) r.mode = 3;

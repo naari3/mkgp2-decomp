@@ -58,9 +58,9 @@ extern "C" void fn_801F8A34(void *, TextManager *manager, int layer) {
             ctrl.resId = resource;
             ctrl.SetColor(text->color);
             ctrl.SetScaleXY(text->scaleX, text->scaleY);
-            ctrl.field28 = text->angle;
-            ctrl.fieldc = text->mode;
-            if (!(text->mode > -1 && text->mode < 2)) ctrl.fieldc = 0;
+            ctrl.rotation = text->angle;
+            ctrl.textMode = text->mode;
+            if (!(text->mode > -1 && text->mode < 2)) ctrl.textMode = 0;
             if (text->mode == 1) {
                 ctrl.Show(px, py, text->z);
             } else {

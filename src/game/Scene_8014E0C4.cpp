@@ -65,7 +65,7 @@ struct ResCtrl {
     int pad_c;
     unsigned char flag;
     char pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     char pad44[0x14];
     ResCtrl();
