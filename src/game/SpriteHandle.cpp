@@ -253,7 +253,6 @@ void fn_80121E10(ResCtrl *r);
 ResCtrl *ResCtrl_Init(ResCtrl *r);
 void *fn_80121F54(void *self, short flag);
 LList *fn_80121FB4(LList *l, short flag);
-ProfTimer *dtor_80122068(ProfTimer *t, short flag);
 struct LIter;
 struct LListImp;
 void fn_8012215C(LIter *ret, LListImp *l, LIter *it);
@@ -263,89 +262,15 @@ LList *fn_8012223C(LList *l, short flag);
 LListImp *fn_801222F0(LListImp *l);
 void fn_80122320(LListImp *l);
 void fn_80122338(void);
+ProfTimer *dtor_80122068(ProfTimer *t, short flag);
 
 #pragma section R ".extab_user"
-
-
-
-
-
-
-
-
-
-
-
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; unsigned int f21; unsigned int f22; void *f23; unsigned int f24; void *f25; } extab_SpriteHandle_CreateEx = { 0x488A0000, 0x00000048, 0x001C0060, 0x00000138, 0x00150060, 0x00000210, 0x00000058, 0x0000021C, 0x00150060, 0x0000030C, 0x00000058, 0x00000318, 0x00150060, 0x000003E8, 0x00190058, 0x00000458, 0x00150060, 0x00000528, 0x01600058, 0x00000CCC, 0x00150060, 0x00000000, 0x02000010, (void *)&__dt__11ScopedTimerFv, 0x82000018, (void *)&dtor_80122068 };
 
-
-
-__declspec(section ".extab_user") static const unsigned char extab_fn_80120A08[8] = {
-    0x28, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-__declspec(section ".extab_user") static const unsigned char extab_PreloadResource[8] = {
-    0x28, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_fn_80121210 = { 0x180A0000, 0x0000005C, 0x00060010, 0x00000000, 0x82000008, (void *)&__dt__11ScopedTimerFv };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #pragma section R ".extabindex_user"
-
-
-
-
-
-
-
-
-
-
-
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_SpriteHandle_CreateEx = {
     (void *)&SpriteHandle_CreateEx, 0x00000DB4, (void *)&extab_SpriteHandle_CreateEx
 };
-
-
-
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80120A08 = {
-    (void *)&fn_80120A08, 0x00000378, (void *)extab_fn_80120A08
-};
-
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_PreloadResource = {
-    (void *)&PreloadResource, 0x000003A0, (void *)extab_PreloadResource
-};
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }
 
@@ -364,6 +289,22 @@ public:
 private:
     unsigned int m_startTick;
     volatile int m_slot;
+};
+
+class AccumTimer {
+public:
+    inline AccumTimer(int slot) {
+        m_slot = slot;
+        m_startTick = OSGetTick();
+    }
+    inline ~AccumTimer() {
+        lbl_80657208[m_slot] += (float)(((OSGetTick() - m_startTick) * 8) /
+            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
+    }
+
+private:
+    volatile int m_slot;
+    unsigned int m_startTick;
 };
 
 inline void SpriteList_Release(SpriteList *l, SpriteNode *n) {
@@ -432,6 +373,10 @@ static inline SpriteHandle *GetHandle(int h) {
 
 
 #pragma auto_inline off
+#define SH_LIST_PART 0
+#include "src/game/SpriteHandle_lists.inc"
+#undef SH_LIST_PART
+
 extern "C" void fn_8011EB1C(void) {
     int i;
     fn_8011EC18(lbl_806D14F0);
@@ -811,22 +756,6 @@ extern "C" unsigned char fn_8011FAFC(int a, int b) {
     return SpriteHandle_CreateEx((ResCtrl *)a, b, 0) != 0;
 }
 
-class AccumTimer {
-public:
-    inline AccumTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~AccumTimer() {
-        lbl_80657208[m_slot] += (float)(((OSGetTick() - m_startTick) * 8) /
-            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
-    }
-
-private:
-    volatile int m_slot;
-    unsigned int m_startTick;
-};
-
 inline SpriteNode *SpriteList_Alloc(SpriteList *l) {
     if (l->capacity <= l->count) {
         return 0;
@@ -862,7 +791,12 @@ static inline int MakeHandleId(int type, int idx) {
     return type * 500 + idx + 1;
 }
 
-/* exceptions off: the extab entry above (actions for the two timers) stays manual. */
+/* exceptions off: the extab entry above (actions for the two timers) stays
+ * manual. With exceptions on this compiles to the same code, but the action
+ * then names the weak ~AccumTimer, and SpriteHandlePool.c's weak copy (linked
+ * first) wins over this unit's; the target keeps this unit's dtor_80122068
+ * (rank 0 in extab, so a non-inline definition the original compiler still
+ * inlined here; GC/2.5-3.0a5 all call it instead, 12-02). */
 #pragma exceptions off
 #pragma use_lmw_stmw on
 extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
@@ -1080,8 +1014,8 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     h->dirty = 0;
     return MakeHandleId(b, index);
 }
-#pragma use_lmw_stmw reset
 #pragma exceptions reset
+#pragma use_lmw_stmw reset
 
 extern "C" void fn_801208E0(int id, float *x, float *y) {
     if (!IsValidResourceId(id)) {
@@ -1120,9 +1054,8 @@ extern "C" void fn_8012094C(void) {
  * identity) and fn_8011DC20 (the slot release, strong copy in ResourceSlot.c)
  * are inlines that hit the depth limit in the inner levels, so their weak
  * out-of-line copies are emitted here and folded by the linker.
- * PreloadResource (0x80120D80) is the same pattern.
- * exceptions off: both keep their manual extab entries above, whose address
- * references are also what make MWCC emit the weak functions at all.
+ * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
+ * functions that -inline auto expands into themselves.
  */
 #pragma exceptions off
 #pragma use_lmw_stmw on
@@ -1137,7 +1070,8 @@ extern "C" inline void fn_8011DC20(ResEntry *r) {
     r->id = 0; r->prev = -1; r->palette = 0; r->fC = 0;
     r->data0 = 0; r->data1 = 0; r->data2 = 0;
 }
-extern "C" inline int fn_80120A08(int id) {
+#pragma exceptions reset
+extern "C" int fn_80120A08(int id) {
     int a = Stub_NoOp_80121c34(id);
     int n = ResourceTable_GetChainNextId(a);
     if (n != -1) {
@@ -1157,7 +1091,7 @@ extern "C" inline int fn_80120A08(int id) {
     return 0;
 }
 
-extern "C" inline unsigned char PreloadResource(int id) {
+extern "C" unsigned char PreloadResource(int id) {
     int a = Stub_NoOp_80121c34(id);
     if (!IsValidResourceId(a)) {
         return 0;
@@ -1186,7 +1120,6 @@ extern "C" inline unsigned char PreloadResource(int id) {
     return 0;
 }
 #pragma use_lmw_stmw reset
-#pragma exceptions reset
 
 extern "C" void SpriteHandlePool_GC(void) {
     SpriteNode *n = lbl_806D1500->head;
@@ -1308,6 +1241,10 @@ static inline void SortPair(float &a, float &b) {
     }
 }
 
+#define SH_LIST_PART 1
+#include "src/game/SpriteHandle_lists.inc"
+#undef SH_LIST_PART
+
 extern "C" unsigned char fn_80121C38(ResCtrl *r) {
     int id;
     float sx;
@@ -1380,6 +1317,14 @@ extern "C" ResCtrl *ResCtrl_Init(ResCtrl *r) {
     return r;
 }
 
+#include "game/types/LIter.h"
+
+#define SH_LIST_PART 2
+#include "src/game/SpriteHandle_lists.inc"
+#undef SH_LIST_PART
+
+#include "src/game/SpriteHandle_sinit.inc"
+
 extern "C" void *fn_80121F54(void *self, short flag) {
     if (self != 0) {
         __destroy_arr(self, (void *)fn_80121FB4, 0xC, 0x10);
@@ -1400,84 +1345,8 @@ extern "C" LList *fn_80121FB4(LList *l, short flag) {
     return l;
 }
 
-extern "C" ProfTimer *dtor_80122068(ProfTimer *t, short flag) {
-    if (t != 0) {
-        lbl_80657208[t->slot] += (float)(((OSGetTick() - t->start) * 8) /
-            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
-        if (flag > 0) {
-            MemoryManager_TimedFree(t);
-        }
-    }
-    return t;
-}
-
-extern "C" void *dtor_80122120(void *self, short flag) {
-    if (self != 0) {
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-#include "game/types/LIter.h"
-
-extern "C" void fn_8012215C(LIter *ret, LListImp *l, LIter *it) {
-    LNode *p = it->n;
-    LNode *next = p->next;
-    LNode *prev = p->prev;
-    it->n = next;
-    prev->next = next;
-    p->next->prev = p->prev;
-    MemoryManager_TimedFree(p);
-    LNode *r = it->n;
-    int c = l->count;
-    l->count = --c;
-    ret->n = r;
-}
-
-extern "C" LListImp *fn_801221D4(LListImp *l) {
-    DoublyLinkedList_Init(l);
-    return l;
-}
-
-extern "C" void fn_80122204(void) {
-    __destroy_arr(SpriteHandle_bss_80657234, (void *)fn_8012223C, 0xC, 8);
-}
-
-extern "C" LList *fn_8012223C(LList *l, short flag) {
-    if (l != 0) {
-        l->~LList();
-        if (flag > 0) {
-            MemoryManager_TimedFree(l);
-        }
-    }
-    return l;
-}
-
-extern "C" LListImp *fn_801222F0(LListImp *l) {
-    fn_80122320(l);
-    return l;
-}
-
-extern "C" void fn_80122320(LListImp *l) {
-    LNode *e;
-    l->count = 0;
-    e = &l->end;
-    e->next = e;
-    e->prev = e;
-}
-
-/* __sinit for this unit's static lists: LList[8] (SpriteHandle_bss_80657234), the 16-list
- * holder (lbl_806572A0) and the 600 resource slots (SpriteHandle_bss_806573E8), with their
- * destructor-chain records. Written out by hand like the other generated
- * helpers here (fn_80122204, fn_80121F54). */
-extern "C" void fn_80122338(void) {
-    __construct_array(SpriteHandle_bss_80657234, (void *)fn_801222F0, (void *)fn_8012223C, 0xC, 8);
-    __register_global_object(0, (void *)fn_80122204, SpriteHandle_bss_80657228);
-    __construct_array(lbl_806572A0, (void *)fn_801221D4, (void *)fn_80121FB4, 0xC, 0x10);
-    __register_global_object(lbl_806572A0, (void *)fn_80121F54, lbl_80657294);
-    __construct_array(SpriteHandle_bss_806573E8, (void *)fn_8011DF70, 0, 0x1C, 0x258);
-}
+#define SH_LIST_PART 3
+#include "src/game/SpriteHandle_lists.inc"
+#undef SH_LIST_PART
 
 __declspec(section ".ctors") static void *const fn_80122338_ctor_ref = (void *)fn_80122338;

@@ -851,11 +851,19 @@ Tried without result this round:
     CarObjectManager sweep/dtor; ~(dtor_80052200)+Bitset_Init; the StlList
     helpers; the fourteen holder destructors. Too big to split blind; also
     holds the text_order entry.
-  - SpriteHandle (12-02, n3): the late runs are the hand-written array
-    destructors, list helpers and __sinit (fn_80122338) of the unit's
-    static LList arrays and resource slots; they need the real global
-    objects (and ProfTimer as a class with a non-inline destructor in a
-    header parsed first) before the order can come out by itself.
+  - SpriteHandle (12-02, n3): now -sym on with the list/timer helpers in
+    src/game/SpriteHandle_lists.inc (included at four generation slots;
+    one file, one section) and the __sinit in SpriteHandle_sinit.inc;
+    .text order comes out by itself, fn_80120A08/PreloadResource lost
+    their manual extab. The extab_order entry stays for one reason:
+    dtor_80122068 is ~AccumTimer (rank 0, strong, out of line), yet
+    CreateEx inlines it. With an inline dtor and exceptions on CreateEx
+    matches natively, but the extab action then names the weak
+    __dt__10AccumTimerFv and SpriteHandlePool.c's weak copy (linked first;
+    -sym on there does not change that) wins. With a non-inline dtor every
+    GC compiler (2.5..3.0a5) calls it instead of inlining under exceptions
+    on (inlined with exceptions off). So CreateEx keeps exceptions off and
+    its manual extab, which goes first in the object.
   - CardTaskManager_RenderOverlay (12-02, n3): the .text splits into five
     rising runs whose first generation ranks also rise: manager + Welcome,
     WaitInput, PrintJob + CardPrinterChecker, CameraChecker, the two
