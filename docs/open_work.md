@@ -208,6 +208,14 @@ strings). Tried without result, so start elsewhere or with a new idea:
   are the same and only the velocity registers differ (13 words); a
   non-const position, `Vec3f *vel = &ember->vel`, a scale local and
   `sx = v * sx` forms all give the same 13.
+  RIRival::RIRival (RivalRun.c) hold/speed volatile reads: plain copies with
+  the named `lbl_806D738C` zero (not `0.0f`, that gives an anonymous
+  constant) in every order of the hold copy, the cooldown copy, the speed
+  local and the test: best 5 words off (the scheduler always loads the speed
+  before the hold word; the target loads the hold word first).
+  fn_8019ADF4 (kartmove, GC/2.7) ApplyHorizontalForce: plain `Vec3 *`
+  (const and non-const normal) forms are 0x38 shorter; its volatile root
+  slots are load-bearing.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
