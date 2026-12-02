@@ -376,6 +376,17 @@ strings). Tried without result, so start elsewhere or with a new idea:
   direct constant loads: unchanged (or 180 lines for full literal floats).
   So one fix would serve all three; it probably needs the _p5/_p9 parts
   merged back into one source region first.
+  CardSaveData_Parser, regfix diag (12-02): the `2` of `progress` must be
+  a vreg created right after the `visited` load (before its `neg`), i.e. a
+  backend temp. Every named or inline-local form is numbered below the
+  loads; `?:` / if-return / switch forms go branchless or change the
+  branch shape. `aw ? 2 : aw` (aw = *award) keeps the branch and moves the
+  loads to r4, but the result lands in r0 and 0 comes as `mr` (34 lines).
+  Struct-field and array-element `progress`, `-= 2`, `*= 0`, `&= 0`: 18.
+  ItemWnd::ShowItem: without opt_lifetimes only 4 lines remain (`mr r5,r4`
+  for labelColor becomes `li r5,-256`); without opt_propagation 23. Both
+  colours written as mask-inserts from 0xFFFFFF00 (one or two locals,
+  either order, `~0xFF`): 59.
   Landed later (lane 3, 12-02): DrawCredits (shifted x in its own local
   `tx`), fn_80209AC4 (g_ccClass read once into a local), clWCYukinko::Update
   (`return tbl[o->idx++]` in the Next* inlines; the @N labels shift, so the
