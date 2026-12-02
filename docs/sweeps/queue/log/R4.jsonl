@@ -1,7 +1,7 @@
 {"t": "2026-11-08T05:10:15.752814Z", "who": "R4", "op": "release", "id": "Q008", "note": ""}
 {"t": "2026-11-08T05:10:21.477484Z", "who": "R4", "op": "park", "id": "Q008", "note": "base/record swap; R4 tried 4 iterator forms, decl swap, base in loop, base+i, inline on global, for-init"}
 {"t": "2026-11-08T05:10:21.534330Z", "who": "R4", "op": "add", "id": "Na4d605", "text": "CardData_InitDefaults | game/CardData_InitDefaults | 99.92 | epilogue only (target lwz r0 before r31/r30 restores); R4: all cc, k1 pragmas, C++ mode, no-exc, return: no change"}
-{"t": "2026-11-08T05:10:21.582609Z", "who": "R4", "op": "add", "id": "N52fbe0", "text": "fn_8016FE44 | game/Scene_8016FE44 | 99.95 | stack only: target keeps 4 distinct 8-byte slots for the two alpha conversions (frame 0x60 vs 0x50); R4 tried inline/temps/order/pragma k2/cc"}
+{"t": "2026-11-08T05:10:21.582609Z", "who": "R4", "op": "add", "id": "N52fbe0", "text": "Draw__11clKPThunderFv | game/Scene_8016FE44 | 99.95 | stack only: target keeps 4 distinct 8-byte slots for the two alpha conversions (frame 0x60 vs 0x50); R4 tried inline/temps/order/pragma k2/cc"}
 {"t": "2026-11-08T05:10:21.631407Z", "who": "R4", "op": "add", "id": "N99951f", "text": "__ct__11clEzNamCam2Fii (NamCamScene ctor) | game/NamCamFlow | 99.84 | text+1 SetPosition: target loads y before x with ptr in r4; alias gives regs but x-first, direct/method/temps give r3/r4 swap (R4)"}
 {"t": "2026-11-08T05:18:43.731682Z", "who": "R4", "op": "park", "id": "Q060", "note": "2 iterator temp stack slots swapped per branch (target interleaves last/result per call); R4: list.Add, by-value/ref inline, copy-in inline, shared inline for both branches, cperm 8 min (stuck at 3)"}
 {"t": "2026-11-08T05:18:57.273870Z", "who": "R4", "op": "take", "id": "Q062"}

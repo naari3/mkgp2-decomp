@@ -860,7 +860,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
 }
 namespace course_draw {
 extern "C" {
-void fn_801CF188(ItemSelectView *self)
+void Draw__12clFlowCourseFv(ItemSelectView *self)
 {
     LinkBanner *b;
     int i;

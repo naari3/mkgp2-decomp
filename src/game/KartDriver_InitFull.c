@@ -4325,14 +4325,14 @@ float Object_GetField8(void *);
 float Vec3_Magnitude(const Vec3f *);
 void Object_SetField8_10_14(void *, float, float, float);
 void AnimState_UpdateEquipped(RenderItemState *);
-void fn_80231D50(void *);
+void Draw__10clFAllDispFv(void *);
 float (*Object_GetJObjLocalMatrix_p27(void *))[4];
 void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
 void Vec3_Normalize(Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void fn_80245704(void *);
-void fn_8024F618(void *);
+void Update__9clRubDispFv(void *);
 void fn_80250984(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
 extern const char lbl_806D2548_p27[8], lbl_806D2550_p27[5], KartDriver_InitFull_rodata_802EADBC_p27[];
@@ -4637,7 +4637,7 @@ Object_DriveAnimMatrix(obj->effect);
 }
 AnimState_UpdateEquipped(obj);
 if (obj->countdown != 0) --obj->countdown;
-if (obj->helper35C) fn_80231D50(obj->helper35C);
+if (obj->helper35C) Draw__10clFAllDispFv(obj->helper35C);
 if (obj->overlay) {
 if (obj->overlay->active == 1) {
 float (*matrix)[4];
@@ -4663,7 +4663,7 @@ overlay->y = (float)((int)(lbl_806D2638 * (float)__fabs(dot)) + 180);
 }
 fn_80245704(obj->overlay);
 }
-if (obj->field374 != -1) fn_8024F618(obj->field378);
+if (obj->field374 != -1) Update__9clRubDispFv(obj->field378);
 if (obj->field380) fn_80250984(obj->field380);
 return 1;
 }

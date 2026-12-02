@@ -30,7 +30,7 @@ void *fn_8020E3D0(int layer, int id);
 void fn_80251288(void);
 void fn_8025189C(void);
 void fn_802156C4(void);
-void fn_8020E388(void);
+void Unload__12clTimeupDispFv(void);
 }
 
 extern "C" void fn_80253BE4(HudManager *self) {
@@ -59,7 +59,7 @@ extern "C" void fn_80253D00(HudManager *self) {
             fn_80251288();
             fn_8025189C();
             fn_802156C4();
-            fn_8020E388();
+            Unload__12clTimeupDispFv();
         }
         if (g_gameMode == 1) {
             FlowSceneList *list = self->list.p;

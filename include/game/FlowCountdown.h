@@ -173,8 +173,8 @@ struct BannerPartB {
 
 extern "C" {
 extern CountdownResStep lbl_803C00DC[14];
-void fn_80200A48(BannerPartA *part);
-void fn_80200654(BannerPartB *part);
+void Draw__18clMnPedalFontRightFv(BannerPartA *part);
+void Draw__17clMnPedalFontLeftFv(BannerPartB *part);
 
 }
 

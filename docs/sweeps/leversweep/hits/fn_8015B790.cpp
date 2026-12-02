@@ -74,7 +74,7 @@ static const char viewerFormat[] = "COURCE %03d";
 #pragma fp_contract off
 #pragma push
 #pragma fp_contract on
-extern "C" void fn_8015B790() {
+extern "C" void Update__18clCSSceneCourceAdjFv() {
     if (InputMgr_GetPlayer(GetInputManager(),0)->right() > lbl_806D85E8) {
         if (lbl_806D159C < 0) lbl_806D159C = 0;
         else if (++lbl_806D159C > 20) lbl_806D159C = 18;

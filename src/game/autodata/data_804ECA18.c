@@ -5,9 +5,9 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_8020BD68();
-extern void fn_8020BDC4();
-extern void fn_8020C21C();
+extern void Draw__18clMnSystem01SingleFv();
+extern void Update__18clMnSystem01SingleFv();
+extern void Destroy__18clMnSystem01SingleFv();
 extern void __dt__18clMnSystem01SingleFv();
 extern void fn_8020C650();
 extern void fn_8020C69C();

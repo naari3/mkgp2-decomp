@@ -22,7 +22,7 @@
 
 | fn | TU | % | base lines | best lines | objdiff % | lever | variant |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `fn_8018E538` | game/objview/fn_8018E538 | 99.42 | 24 | 4 | 99.42 -> 96.42 | block-local-counter | i: later loops block-local |
+| `Draw__16clRBShootingStarFv` | game/objview/fn_8018E538 | 99.42 | 24 | 4 | 99.42 -> 96.42 | block-local-counter | i: later loops block-local |
 | `fn_8028CB64` | triforce/amnet_nm3 | 96.55 | 18 | 9 | 96.55 -> 93.92 | dead-def-split | dead sem |
 | `acBind` | triforce/acsocket_nm5 | 97.65 | 13 | 11 | 97.65 -> 96.12 | inline-to-named-locals | [ClearBindBuffer] GetSocketBuffer@52 locals front |
 | `AI_CalcLapSpeedBonus` | game/AI_CalcLapSpeedBonus | 99.88 | 14 | 12 | 99.88 -> 99.89 | single-expr | single expr: ccOffset -> (g_ccClass * 128) |
@@ -44,7 +44,7 @@
 | `KartController_Update` | game/KartController_Update | 97.61 | 225 | 224 | 97.44 -> 96.57 | mul-fuse | [UpdateTerrainColors] mul inline: stmt@619 |
 | `ExplosionTumble_Init` | game/ExplosionTumble_Init | 95.71 | 270 | 227 | 95.43 -> 94.18 | inline-to-named-locals+mul-fuse | NormalizeCopy@401 subst front & [QuaternionMatrix] mul inline: q->x*q->x@197 |
 | `QuadFrame_FromCornerPtrs` | game/QuadFrame_FromCornerPtrs | 93.97 | 267 | 255 | 93.97 -> 87.75 | mul-fuse | [mid] mul inline: h*p->x@42 |
-| `fn_80234840` | game/FlowCardCheck_nm2 | 95.97 | 426 | 398 | 95.97 -> 93.87 | local-array-init | kCharaY -> local array at top |
+| `Select__17clFlowCCCharaItemFi` | game/FlowCardCheck_nm2 | 95.97 | 426 | 398 | 95.97 -> 93.87 | local-array-init | kCharaY -> local array at top |
 | `KartMovement_CollisionUpdate` | game/kartmove/KartMovement_CollisionUpdate | 96.96 | 714 | 697 | 96.95 -> 96.44 | chain-assign-split+mul-fuse | all chains split, source order & mul inline: stmt@2606 except @2657 |
 | `fn_8022BFA8` | game/EnemyFaceDraw | 88.04 | 996 | 976 | 86.82 -> 86.88 | inline-to-named-locals | FillFaceUV@3989 subst front |
 | `fn_8018B31C` | game/bitread/fn_8018B31C | 94.41 | 1440 | 1432 | 94.34 -> 94.36 | inline-to-named-locals | WriteBits@2100 subst front |

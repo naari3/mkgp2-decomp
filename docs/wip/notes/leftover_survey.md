@@ -38,7 +38,7 @@ G2 の 17 個は名前つきで、TaMode_Init/FrameUpdate、WarpDashMgr_Init と
 
 ### ゲーム側 482 個（G1 201 / G3 172 / G2 96 / 他 13、約 425KB）
 - 521/549 個が「extab を手で出力する asm TU」（`__declspec(section ".extab_user")`）に入っている。中身は例外テーブル付きの C++ 関数で、C で書くと extab が合わないので、asm と手書き extab で枠だけ合わせ、そこから 1 関数ずつ C に昇格させる方式だった。昇格が途中で止まったのがこの 482 個。
-- 226 ファイル（313 関数）はファイル全体が asm。ほとんどが巨大関数 1 個の入れ物で、手が付いていない。最大級: CGameCoin_Update 8.5KB、ShadowBillboard_Tick 7.7KB、Scene fn_801558CC 5.9KB、SuikaBall_Update 5.7KB、VSMode_FrameUpdate 5.0KB、CreditMgr_DrawCoinCreditBanner、clFlowChara_Update、clFlowRound_Update、PowItem_TickActive、VSMode_Init。
+- 226 ファイル（313 関数）はファイル全体が asm。ほとんどが巨大関数 1 個の入れ物で、手が付いていない。最大級: CGameCoin_Update 8.5KB、ShadowBillboard_Tick 7.7KB、Scene Update__16clCSPartsExplainFv 5.9KB、SuikaBall_Update 5.7KB、VSMode_FrameUpdate 5.0KB、CreditMgr_DrawCoinCreditBanner、clFlowChara_Update、clFlowRound_Update、PowItem_TickActive、VSMode_Init。
 - 54 ファイル（236 関数）は C と asm が混ざっている。昇格途中の TU で、auto_ONKARTHIT_block.c 39、Scene_8014E0C4.cpp 26、RaceHud_80147470.cpp 25、SpriteHandle.cpp 18、CGameCoin_8012BF5C.cpp 16、auto_800A8F4C_block.c 12 など。
 - 意図的に残した理由がわかっているもの:
   - **extab の順序が逆（reversed extab）で TU を分けられない**: dtk が分割を拒否するので 1 TU にまとめるしかない。auto_ONKARTHIT_block（KartItem_OnKartHit 系）、HeapStats、ItemEffectBus、RivalRun など。

@@ -330,7 +330,7 @@ original, something in the last block was deleted or inserted by regalloc.
 recompiles with the trace build's what-if knob `MWCC_TRACE_RESCHED=<block>`
 and reports blocks whose post-RA re-scheduling gives the target. On
 2026-11-09, of 183 near misses at 90-99.99%, three match with the last block or all blocks re-scheduled:
-fn_801D7610 and CardData_InitDefaults (last block / epilogue) and fn_80245E6C
+fn_801D7610 and CardData_InitDefaults (last block / epilogue) and Update__8clNoDispFv
 (block B31). The source fix is then to make regalloc change that block, e.g.
 with a copy that coalesces or ends up in the same register.
 

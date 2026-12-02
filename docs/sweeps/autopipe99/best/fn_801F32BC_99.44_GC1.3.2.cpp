@@ -3,7 +3,7 @@
 #include "game/NamCamFlow_private.h"
 #include "game/NamCamFlow_layout_private.h"
 
-extern "C" void fn_801F2B70(NamCamFlow *self) {
+extern "C" void Draw__11clEzNamCam2Fv(NamCamFlow *self) {
     if (!self->finished) {
         fn_8011F994(0);
         if (self->camera == 1) fn_801F43F8(self->capture->image.p);
@@ -40,7 +40,7 @@ extern "C" void fn_801F3198(NamCamFlow *self) {
 
 #pragma auto_inline reset
 
-extern "C" void fn_801F38DC(VObject *p) { delete p; }
+extern "C" void Destroy__11clEzNamCam2Fv(VObject *p) { delete p; }
 
 static inline void NamCamAddCountdown(FlowSceneList *list, int id, int number) {
     fn_801F4DF0(list, new NamCamCountdown(id, number), 0);
@@ -137,9 +137,9 @@ extern "C" NamCamFlow *fn_801F3914(int player, int mode) {
     return (NamCamFlow *)new NamCamScene(player, mode);
 }
 
-extern "C" void fn_801F418C() {}
+extern "C" void Draw__15clEzNamCamCountFv() {}
 
-extern "C" void fn_801F4190(NamCamCountdown *self) {
+extern "C" void Update__15clEzNamCamCountFv(NamCamCountdown *self) {
     ResCtrl rc;
     rc.resId = self->resource + 0x68C;
     rc.Show(self->x, self->y, lbl_806DA590);
@@ -298,7 +298,7 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
         }
 }
 
-extern "C" void fn_801F2BC8(NamCamFlow *self) {
+extern "C" void Update__11clEzNamCam2Fv(NamCamFlow *self) {
     if (self->finished) return;
     NamCamPlayerInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
     NamCamSyncState *sync;

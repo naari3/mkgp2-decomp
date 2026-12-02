@@ -2019,73 +2019,73 @@ struct RaceScene {
 
 void *fn_8014E0C4(int a);
 asm void __ct__14clCSPartsSalesFi(void *self, int a);
-void fn_8014E618(AttractPanel *self);
-asm void fn_8014E804(void);
-void fn_8014F164(CreditPanel *self);
+void Draw__16clCSSceneAttractFv(AttractPanel *self);
+asm void Update__16clCSSceneAttractFv(void);
+void Update__14clCSPartsTitleFv(CreditPanel *self);
 DemoPanel *__dt__16clCSSceneAttractFv(DemoPanel *self, short flag);
 void __ct__16clCSSceneAttractFv(void *self);
-void fn_8014F5A8(VObj *p);
+void Release__16clCSSceneAttractFv(VObj *p);
 void fn_8014F5E0(void);
 void *fn_8014F6A4(void);
-unsigned char fn_8014F6E0(StateObj *o);
+unsigned char IsDone__16clCSPartsNamcam2Fv(StateObj *o);
 CamPanel *__dt__16clCSPartsNamcam2Fv(CamPanel *self, short flag);
-void fn_8014F81C(VObj *p);
-void fn_8014F854(FadeHolder *self);
-void fn_8014F8FC(NamCamPanel *self);
+void Release__16clCSPartsNamcam2Fv(VObj *p);
+void Draw__16clCSPartsNamcam2Fv(FadeHolder *self);
+void Update__16clCSPartsNamcam2Fv(NamCamPanel *self);
 void __ct__16clCSPartsNamcam2Fv(void);
-unsigned char fn_8014FE08(unsigned char *o);
+unsigned char IsDone__14clCSPartsRogo2Fv(unsigned char *o);
 Base *__dt__14clCSPartsRogo2Fv(Base *self, short flag);
-void fn_8014FEC4(VObj *p);
-void fn_8014FEFC(TextPanelB *self);
-void fn_80150004(TextPanel *self);
+void Release__14clCSPartsRogo2Fv(VObj *p);
+void Draw__14clCSPartsRogo2Fv(TextPanelB *self);
+void Update__14clCSPartsRogo2Fv(TextPanel *self);
 asm void __ct__14clCSPartsRogo2Fii(void);
 asm void fn_801502AC(void);
 asm void fn_8015061C(void);
-unsigned char fn_80150924(unsigned char *o);
+unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o);
 RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
-void fn_80150BE4(VObj *p);
-void fn_80150C1C(RaceScene *self);
-asm void fn_80151234(void);
+void Release__15clCSPartsSales2Fv(VObj *p);
+void Draw__15clCSPartsSales2Fv(RaceScene *self);
+asm void Update__15clCSPartsSales2Fv(void);
 asm void __ct__15clCSPartsSales2FUci(void);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
-void fn_80152930(VObj *p);
+void Release__14clCSPartsTitleFv(VObj *p);
 Base *__dt__14clCSPartsTitleFv(Base *self, short flag);
-unsigned char fn_801529EC(StateObj *o);
-void fn_80152A00(CreditPanel *self);
-void fn_80152B2C(VObj *p);
+unsigned char IsDone__14clCSPartsTitleFv(StateObj *o);
+void Draw__14clCSPartsTitleFv(CreditPanel *self);
+void Release__16clCSPartsRankingFv(VObj *p);
 Base *__dt__16clCSPartsRankingFv(Base *self, short flag);
-void fn_80152C00(struct TaPanel *self);
-unsigned char fn_80153504(StateObj *o);
-void fn_80153518(QuadFade *self);
-void fn_80153594(VObj *p);
+void Update__16clCSPartsRankingFv(struct TaPanel *self);
+unsigned char IsDone__16clCSPartsRankingFv(StateObj *o);
+void Draw__16clCSPartsRankingFv(QuadFade *self);
+void Release__14clCSPartsNamcoFv(VObj *p);
 PalObj *__dt__14clCSPartsNamcoFv(PalObj *self, short flag);
-void fn_80153668(FadeTimer *o);
-unsigned char fn_80153758(StateObj *o);
-void fn_8015376C(TexFadePanel *self);
-void fn_80153A3C(VObj *p);
+void Update__14clCSPartsNamcoFv(FadeTimer *o);
+unsigned char IsDone__14clCSPartsNamcoFv(StateObj *o);
+void Draw__14clCSPartsNamcoFv(TexFadePanel *self);
+void Release__17clCSPartsNintendoFv(VObj *p);
 PalObj *__dt__17clCSPartsNintendoFv(PalObj *self, short flag);
-void fn_80153AFC(FadeTimer *o);
-unsigned char fn_80153BEC(StateObj *o);
-void fn_80153C00(TexFadePanel *self);
-void fn_80153ED0(VObj *p);
+void Update__17clCSPartsNintendoFv(FadeTimer *o);
+unsigned char IsDone__17clCSPartsNintendoFv(StateObj *o);
+void Draw__17clCSPartsNintendoFv(TexFadePanel *self);
+void Release__14clCSPartsSalesFv(VObj *p);
 CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag);
 asm void fn_801540E0(void *o, int flag);
-asm void fn_80154304(void);
+asm void Update__14clCSPartsSalesFv(void);
 void fn_80154FB0(struct SprScene *self, unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
-unsigned char fn_80155398(StateObj *o);
-void fn_801553AC(CourseScene *self);
+unsigned char IsDone__14clCSPartsSalesFv(StateObj *o);
+void Draw__14clCSPartsSalesFv(CourseScene *self);
 Base *__dt__13clCSPartsKartFv(Base *self, short flag);
-int fn_8015571C(char *o, float *a, float *b, float *c);
-void fn_8015573C(VObj *p);
+int Respond__13clCSPartsKartFPfPfPf(char *o, float *a, float *b, float *c);
+void Release__16clCSPartsExplainFv(VObj *p);
 CoursePanel *__dt__16clCSPartsExplainFv(CoursePanel *self, short flag);
-asm void fn_801558CC(void);
-unsigned char fn_80156FC0(StateObj *o);
-void fn_80156FD4(CoursePanel *self);
-void fn_80157240(VObj *p);
+asm void Update__16clCSPartsExplainFv(void);
+unsigned char IsDone__16clCSPartsExplainFv(StateObj *o);
+void Draw__16clCSPartsExplainFv(CoursePanel *self);
+void Release__15clCSPartsNamcamFv(VObj *p);
 CamPanel *__dt__15clCSPartsNamcamFv(CamPanel *self, short flag);
-void fn_80157378(NamCamPanel *self);
-unsigned char fn_801576D8(StateObj *o);
-void fn_801576EC(FadeHolder2 *self);
+void Update__15clCSPartsNamcamFv(NamCamPanel *self);
+unsigned char IsDone__15clCSPartsNamcamFv(StateObj *o);
+void Draw__15clCSPartsNamcamFv(FadeHolder2 *self);
 void fn_801577C4(void);
 int fn_801577C8(void);
 void fn_801577D0(void);
@@ -2181,7 +2181,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_8014E804 = {
-    (void *)&fn_8014E804, 0x00000960, (void *)&extab_fn_8014E804
+    (void *)&Update__16clCSSceneAttractFv, 0x00000960, (void *)&extab_fn_8014E804
 };
 
 
@@ -2215,7 +2215,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80151234 = {
-    (void *)&fn_80151234, 0x00000CD4, (void *)&extab_fn_80151234
+    (void *)&Update__15clCSPartsSales2Fv, 0x00000CD4, (void *)&extab_fn_80151234
 };
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80151F08 = {
@@ -2245,7 +2245,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 };
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80154304 = {
-    (void *)&fn_80154304, 0x00000CAC, (void *)&extab_fn_80154304
+    (void *)&Update__14clCSPartsSalesFv, 0x00000CAC, (void *)&extab_fn_80154304
 };
 
 
@@ -2255,7 +2255,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801558CC = {
-    (void *)&fn_801558CC, 0x000016F4, (void *)extab_fn_801558CC
+    (void *)&Update__16clCSPartsExplainFv, 0x000016F4, (void *)extab_fn_801558CC
 };
 
 
@@ -2628,7 +2628,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     blr
 }
 
-extern "C" void fn_8014E618(AttractPanel *self) {
+extern "C" void Draw__16clCSSceneAttractFv(AttractPanel *self) {
     if (!self->done) {
         if (self->obj != 0) {
             self->obj->v14();
@@ -2661,7 +2661,7 @@ extern "C" void fn_8014E618(AttractPanel *self) {
     }
 }
 
-extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
+extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x960 */
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
@@ -3317,7 +3317,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     blr
 }
 
-extern "C" void fn_8014F164(CreditPanel *self) {
+extern "C" void Update__14clCSPartsTitleFv(CreditPanel *self) {
     float fade;
     int prev;
     int start;
@@ -3463,7 +3463,7 @@ StatusScene::StatusScene() {
     PreloadResource(0x1554);
 }
 
-extern "C" void fn_8014F5A8(VObj *p) {
+extern "C" void Release__16clCSSceneAttractFv(VObj *p) {
     delete p;
 }
 
@@ -3481,7 +3481,7 @@ extern "C" void *fn_8014F6A4(void) {
     return new Panel44;
 }
 
-extern "C" unsigned char fn_8014F6E0(StateObj *o) {
+extern "C" unsigned char IsDone__16clCSPartsNamcam2Fv(StateObj *o) {
     return o->state == 9;
 }
 
@@ -3526,11 +3526,11 @@ extern "C" CamPanel *__dt__16clCSPartsNamcam2Fv(CamPanel *self, short flag) {
     return self;
 }
 
-extern "C" void fn_8014F81C(VObj *p) {
+extern "C" void Release__16clCSPartsNamcam2Fv(VObj *p) {
     delete p;
 }
 
-extern "C" void fn_8014F854(FadeHolder *self) {
+extern "C" void Draw__16clCSPartsNamcam2Fv(FadeHolder *self) {
     fn_8011F994(0);
     if (self->fade != 0) {
         FlashFadeOverlay_Draw(self->fade, 99.0f, 3.0f, 539.0f, 285.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
@@ -3540,7 +3540,7 @@ extern "C" void fn_8014F854(FadeHolder *self) {
     fn_8011F994(6);
 }
 
-extern "C" void fn_8014F8FC(NamCamPanel *self) {
+extern "C" void Update__16clCSPartsNamcam2Fv(NamCamPanel *self) {
     float fade;
     NamCamObj *cam;
     char info[0xC];
@@ -3720,7 +3720,7 @@ NamCamPanelC::NamCamPanelC() {
     }
 }
 
-extern "C" unsigned char fn_8014FE08(unsigned char *o) {
+extern "C" unsigned char IsDone__14clCSPartsRogo2Fv(unsigned char *o) {
     return o[4];
 }
 
@@ -3745,11 +3745,11 @@ extern "C" Base *__dt__14clCSPartsRogo2Fv(Base *self, short flag) {
     return self;
 }
 
-extern "C" void fn_8014FEC4(VObj *p) {
+extern "C" void Release__14clCSPartsRogo2Fv(VObj *p) {
     delete p;
 }
 
-extern "C" void fn_8014FEFC(TextPanelB *self) {
+extern "C" void Draw__14clCSPartsRogo2Fv(TextPanelB *self) {
     float a;
     if (self->sprite != 0) {
         fn_801A0004(self->sprite);
@@ -3774,7 +3774,7 @@ extern "C" void fn_8014FEFC(TextPanelB *self) {
     fn_8011F994(0);
 }
 
-extern "C" void fn_80150004(TextPanel *self) {
+extern "C" void Update__14clCSPartsRogo2Fv(TextPanel *self) {
     fn_801A1280();
     if (self->sprite != 0) {
         if (!Sprite_AdvanceAnim(self->sprite, 0.0165f)) {
@@ -4386,7 +4386,7 @@ extern "C" asm void fn_8015061C(void) { /* 0x8015061C size:0x308 */
     blr
 }
 
-extern "C" unsigned char fn_80150924(unsigned char *o) {
+extern "C" unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o) {
     return o[0x10];
 }
 
@@ -4476,7 +4476,7 @@ extern "C" RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag) {
     return self;
 }
 
-extern "C" void fn_80150BE4(VObj *p) {
+extern "C" void Release__15clCSPartsSales2Fv(VObj *p) {
     delete p;
 }
 
@@ -4498,7 +4498,7 @@ static inline void RaceDrawLogo(float alpha) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_80150C1C(RaceScene *self) {
+extern "C" void Draw__15clCSPartsSales2Fv(RaceScene *self) {
     int i;
     if (self->objs[self->mode] != 0) {
         SetCourseScene3D(self->objs[self->mode]);
@@ -4618,7 +4618,7 @@ extern "C" void fn_80150C1C(RaceScene *self) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" asm void fn_80151234(void) { /* 0x80151234 size:0xCD4 */
+extern "C" asm void Update__15clCSPartsSales2Fv(void) { /* 0x80151234 size:0xCD4 */
     nofralloc
     stwu r1, -0xc0(r1)
     mflr r0
@@ -6092,7 +6092,7 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
-extern "C" void fn_80152930(VObj *p) {
+extern "C" void Release__14clCSPartsTitleFv(VObj *p) {
     delete p;
 }
 
@@ -6113,11 +6113,11 @@ extern "C" Base *__dt__14clCSPartsTitleFv(Base *self, short flag) {
     return self;
 }
 
-extern "C" unsigned char fn_801529EC(StateObj *o) {
+extern "C" unsigned char IsDone__14clCSPartsTitleFv(StateObj *o) {
     return o->state8 == 9;
 }
 
-extern "C" void fn_80152A00(CreditPanel *self) {
+extern "C" void Draw__14clCSPartsTitleFv(CreditPanel *self) {
     if (self->on) {
         if (self->sprite != 0) {
             fn_801A0004(self->sprite);
@@ -6143,7 +6143,7 @@ extern "C" void fn_80152A00(CreditPanel *self) {
     }
 }
 
-extern "C" void fn_80152B2C(VObj *p) {
+extern "C" void Release__16clCSPartsRankingFv(VObj *p) {
     delete p;
 }
 
@@ -6195,7 +6195,7 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_80152C00(TaPanel *self) {
+extern "C" void Update__16clCSPartsRankingFv(TaPanel *self) {
     float fade;
     float t;
     int i;
@@ -6335,11 +6335,11 @@ extern "C" void fn_80152C00(TaPanel *self) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" unsigned char fn_80153504(StateObj *o) {
+extern "C" unsigned char IsDone__16clCSPartsRankingFv(StateObj *o) {
     return o->state == 9;
 }
 
-extern "C" void fn_80153518(QuadFade *self) {
+extern "C" void Draw__16clCSPartsRankingFv(QuadFade *self) {
     if (self->on) {
         fn_8011F994(0);
         if (self->alpha > 0.0f) {
@@ -6348,7 +6348,7 @@ extern "C" void fn_80153518(QuadFade *self) {
     }
 }
 
-extern "C" void fn_80153594(VObj *p) {
+extern "C" void Release__14clCSPartsNamcoFv(VObj *p) {
     delete p;
 }
 
@@ -6371,7 +6371,7 @@ extern "C" PalObj *__dt__14clCSPartsNamcoFv(PalObj *self, short flag) {
     return self;
 }
 
-extern "C" void fn_80153668(FadeTimer *o) {
+extern "C" void Update__14clCSPartsNamcoFv(FadeTimer *o) {
     if (o->state != 9) {
         if (o->t < 30.0f) {
             o->alpha = 255.0f * Saturate_Double(o->t / 30.0f, 0.0f, 1.0f);
@@ -6387,11 +6387,11 @@ extern "C" void fn_80153668(FadeTimer *o) {
     }
 }
 
-extern "C" unsigned char fn_80153758(StateObj *o) {
+extern "C" unsigned char IsDone__14clCSPartsNamcoFv(StateObj *o) {
     return o->state == 9;
 }
 
-extern "C" void fn_8015376C(TexFadePanel *self) {
+extern "C" void Draw__14clCSPartsNamcoFv(TexFadePanel *self) {
     CamVecs *cam = (CamVecs *)((char *)Scene_8014E0C4_rodata_80363D30 + 0x30F8);
     float proj[4][4];
     float view[3][4];
@@ -6446,7 +6446,7 @@ extern "C" void fn_8015376C(TexFadePanel *self) {
     fn_801F6804(self->tlut);
 }
 
-extern "C" void fn_80153A3C(VObj *p) {
+extern "C" void Release__17clCSPartsNintendoFv(VObj *p) {
     delete p;
 }
 
@@ -6468,7 +6468,7 @@ extern "C" PalObj *__dt__17clCSPartsNintendoFv(PalObj *self, short flag) {
     return self;
 }
 
-extern "C" void fn_80153AFC(FadeTimer *o) {
+extern "C" void Update__17clCSPartsNintendoFv(FadeTimer *o) {
     if (o->state != 9) {
         if (o->t < 30.0f) {
             o->alpha = 255.0f * Saturate_Double(o->t / 30.0f, 0.0f, 1.0f);
@@ -6484,11 +6484,11 @@ extern "C" void fn_80153AFC(FadeTimer *o) {
     }
 }
 
-extern "C" unsigned char fn_80153BEC(StateObj *o) {
+extern "C" unsigned char IsDone__17clCSPartsNintendoFv(StateObj *o) {
     return o->state == 9;
 }
 
-extern "C" void fn_80153C00(TexFadePanel *self) {
+extern "C" void Draw__17clCSPartsNintendoFv(TexFadePanel *self) {
     CamVecs *cam = (CamVecs *)((char *)Scene_8014E0C4_rodata_80363D30 + 0x30D4);
     float proj[4][4];
     float view[3][4];
@@ -6543,7 +6543,7 @@ extern "C" void fn_80153C00(TexFadePanel *self) {
     fn_801F6790(self->tlut);
 }
 
-extern "C" void fn_80153ED0(VObj *p) {
+extern "C" void Release__14clCSPartsSalesFv(VObj *p) {
     delete p;
 }
 
@@ -6749,7 +6749,7 @@ extern "C" asm void fn_801540E0(void *o, int flag) { /* 0x801540E0 size:0x224 */
     blr
 }
 
-extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
+extern "C" asm void Update__14clCSPartsSalesFv(void) { /* 0x80154304 size:0xCAC */
     nofralloc
     stwu r1, -0x80(r1)
     mflr r0
@@ -7787,12 +7787,12 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
 #pragma use_lmw_stmw reset
 #pragma defer_codegen off
 
-extern "C" unsigned char fn_80155398(StateObj *o) {
+extern "C" unsigned char IsDone__14clCSPartsSalesFv(StateObj *o) {
     return o->state8 == 9;
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_801553AC(CourseScene *self) {
+extern "C" void Draw__14clCSPartsSalesFv(CourseScene *self) {
     if (self->active && self->cam->Begin()) {
         int j;
         LObjList_ApplyForCObj(self->lobjs);
@@ -7846,14 +7846,14 @@ extern "C" Base *__dt__13clCSPartsKartFv(Base *self, short flag) {
     return self;
 }
 
-extern "C" int fn_8015571C(char *o, float *a, float *b, float *c) {
+extern "C" int Respond__13clCSPartsKartFPfPfPf(char *o, float *a, float *b, float *c) {
     *a = *(float *)(o + 0x1C);
     *b = *(float *)(o + 0x2C);
     *c = *(float *)(o + 0x3C);
     return 1;
 }
 
-extern "C" void fn_8015573C(VObj *p) {
+extern "C" void Release__16clCSPartsExplainFv(VObj *p) {
     delete p;
 }
 
@@ -7891,7 +7891,7 @@ extern "C" CoursePanel *__dt__16clCSPartsExplainFv(CoursePanel *self, short flag
     return self;
 }
 
-extern "C" asm void fn_801558CC(void) { /* 0x801558CC size:0x16F4 */
+extern "C" asm void Update__16clCSPartsExplainFv(void) { /* 0x801558CC size:0x16F4 */
     nofralloc
     stwu r1, -0xb0(r1)
     mflr r0
@@ -9418,12 +9418,12 @@ extern "C" asm void fn_801558CC(void) { /* 0x801558CC size:0x16F4 */
     blr
 }
 
-extern "C" unsigned char fn_80156FC0(StateObj *o) {
+extern "C" unsigned char IsDone__16clCSPartsExplainFv(StateObj *o) {
     return o->state == 9;
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_80156FD4(CoursePanel *self) {
+extern "C" void Draw__16clCSPartsExplainFv(CoursePanel *self) {
     if (self->active && self->cam != 0) {
     if (self->cam->Begin()) {
         int j;
@@ -9465,7 +9465,7 @@ extern "C" void fn_80156FD4(CoursePanel *self) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" void fn_80157240(VObj *p) {
+extern "C" void Release__15clCSPartsNamcamFv(VObj *p) {
     delete p;
 }
 
@@ -9504,7 +9504,7 @@ extern "C" CamPanel *__dt__15clCSPartsNamcamFv(CamPanel *self, short flag) {
     return self;
 }
 
-extern "C" void fn_80157378(NamCamPanel *self) {
+extern "C" void Update__15clCSPartsNamcamFv(NamCamPanel *self) {
     float x;
     float y1;
     float y2;
@@ -9583,11 +9583,11 @@ extern "C" void fn_80157378(NamCamPanel *self) {
     }
 }
 
-extern "C" unsigned char fn_801576D8(StateObj *o) {
+extern "C" unsigned char IsDone__15clCSPartsNamcamFv(StateObj *o) {
     return o->state == 9;
 }
 
-extern "C" void fn_801576EC(FadeHolder2 *self) {
+extern "C" void Draw__15clCSPartsNamcamFv(FadeHolder2 *self) {
     fn_8011F994(0);
     if (self->fade != 0) {
         FlashFadeOverlay_Draw(self->fade, 145.0f, 20.0f, 465.0f, 260.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);

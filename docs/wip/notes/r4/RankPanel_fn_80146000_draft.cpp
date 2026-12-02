@@ -184,8 +184,8 @@ extern unsigned int lbl_803F5710[];
 extern unsigned int lbl_8048EF68[];
 extern void dtor_80038DD4();
 extern void dtor_80038E30(struct ExcString *s, int flag);
-void fn_80144430(RankPanel *self);
-asm void fn_80144500(void);
+void Draw__18clCSPartsTARankingFv(RankPanel *self);
+asm void Update__18clCSPartsTARankingFv(void);
 void fn_801449D4(RankPanel *self);
 void fn_80144ADC(RankPanel *self);
 RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag);
@@ -222,7 +222,7 @@ __declspec(section ".extab_user") static const unsigned char extab_fn_80144500[8
 #pragma section R ".extabindex_user"
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80144500 = {
-    (void *)&fn_80144500, 0x000004D4, (void *)extab_fn_80144500
+    (void *)&Update__18clCSPartsTARankingFv, 0x000004D4, (void *)extab_fn_80144500
 };
 
 
@@ -349,7 +349,7 @@ static inline void SetEntry(PanelEntry *e, float y)
 
 
 
-extern "C" void fn_80144430(RankPanel *self)
+extern "C" void Draw__18clCSPartsTARankingFv(RankPanel *self)
 {
     if (self->state != 0 && self->visible) {
         for (PanelItem **it = self->vec.data; it != self->vec.data + self->vec.size; it++) {
@@ -361,7 +361,7 @@ extern "C" void fn_80144430(RankPanel *self)
     }
 }
 
-extern "C" asm void fn_80144500(void) { /* 0x80144500 size:0x4D4 */
+extern "C" asm void Update__18clCSPartsTARankingFv(void) { /* 0x80144500 size:0x4D4 */
     nofralloc
     stwu r1, -0x80(r1)
     mflr r0

@@ -31,7 +31,7 @@ Current claims kept: ClRomTable_PurgeAll.c (#2559), SpriteGroupCreate.cpp (#2552
 - 0x80204218 game/anon_80203EA0_nm2  fn_80204218 (98.4%)
 - 0x8020A6CC game/anon_80209FA4_nm2  fn_8020A6CC (92.9%)
 - 0x8020A788 game/anon_80209FA4_nm3  fn_8020A788 (93.8%)
-- 0x8020F080 game/anon_8020E3D0_nm1  fn_8020F080 (96.6%)
+- 0x8020F080 game/anon_8020E3D0_nm1  Draw__14clCTaskManagerFv (96.6%)
 
 ## R5 — Match late game code and OS asm (cmsg_0196XbURMw7aF5GZao3Y3ayr49BkbE54yfKZXvB2L9Bf7U)
 - 0x80225124 game/anon_80224ECC_nm1  __dt__16clCSSceneGetRaceFv (89.5%)

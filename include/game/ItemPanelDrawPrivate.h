@@ -36,15 +36,15 @@ extern const float lbl_806DBE90,lbl_806D6DE4,lbl_806D6DE8,lbl_806DBEB0,lbl_806DB
 void fn_80121E10(ResCtrl *);
 void fn_8011FAFC(ResCtrl *, int);
 void fn_80244128(ItemPanel *,float,float,float);
-void fn_80230ED8(PanelMark *,unsigned char);
-void fn_80244524(PanelItem *,unsigned char);
+void Update__12clFaceEffectFUc(PanelMark *,unsigned char);
+void Draw__9clMrrItemFUc(PanelItem *,unsigned char);
 int ItemUseStats_GetItemIdIfFlag15(void *);
 int KartMovement_GetCurrentItemId(ItemPanelKart *);
 }
 inline void DrawPanelMark(ItemPanel *self,unsigned char enabled,float x,float y,float scale) {
     self->mark->SetPos(x,y);
     self->mark->scale=scale;
-    fn_80230ED8(self->mark,enabled);
+    Update__12clFaceEffectFUc(self->mark,enabled);
 }
 inline unsigned char PanelSuppressed(ItemPanelKart *k) {
     if ((k->flags->bits & 0x8000000000ULL)==0) return 0;

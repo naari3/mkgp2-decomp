@@ -2,7 +2,7 @@
 
 Source: Codex worker c6_nt4_ai_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c6_nt4_ai: nine new singleton NonMatching splits preserve full DOL SHA-1. AI_PerKartUpdate (99.797295) and fn_801E9CBC (99.72727) have exact text lengths/EH but item-pointer/result register coalescing differs. AI_SystemDtor (98.21568) differs only in 0/-1 constant registers in the reset loop; direct-body and nested-helper probes did not resolve it. AI_UpdateItemUseLogic -proc 750 reproduces scalar-only FPR save and exact 0x30480000 extab; GC/2.6 generated identical tested output to GC/1.3.2. No manual EH, new asm, forced sections, embedded opcode data, or padding objects were introduced.
+c6_nt4_ai: nine new singleton NonMatching splits preserve full DOL SHA-1. AI_PerKartUpdate (99.797295) and UpdateKart__20clEnemyThinkBoxVSsvrFi (99.72727) have exact text lengths/EH but item-pointer/result register coalescing differs. AI_SystemDtor (98.21568) differs only in 0/-1 constant registers in the reset loop; direct-body and nested-helper probes did not resolve it. AI_UpdateItemUseLogic -proc 750 reproduces scalar-only FPR save and exact 0x30480000 extab; GC/2.6 generated identical tested output to GC/1.3.2. No manual EH, new asm, forced sections, embedded opcode data, or padding objects were introduced.
 
 ## c13_u8_20261106
 Source: Codex worker c13_u8_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -27,7 +27,7 @@ c16_u8: AI_CalcLapSpeedBonus 801DD480 recompiled baseline88.96797 (assignment re
 ## c17_u121_20261107
 Source: Codex worker c17_u121_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c17_u121: fn_801E96BC outer indexed spelling for(i=0;i<8;++i){record=&base[i];...} removes prior r0 base materialization plus extra mr, improves 98.81443->99.84536, exact 388-byte text and extab8/index12 100%. Only initial base/walker copy direction differs (target addi r28;mr r29,r28 vs source addi r29;mr r28,r29), all later instructions exact. Full outer inline traversal regresses 82.06186/412B and rematerializes inner base; indexed PairAt helper invariant. Best indexed source kept NonMatching; singleton cannot split, native gain0. Final fallback DOL SHA-1 OK.
+c17_u121: Update__20clEnemyThinkBoxVScliFv outer indexed spelling for(i=0;i<8;++i){record=&base[i];...} removes prior r0 base materialization plus extra mr, improves 98.81443->99.84536, exact 388-byte text and extab8/index12 100%. Only initial base/walker copy direction differs (target addi r28;mr r29,r28 vs source addi r29;mr r28,r29), all later instructions exact. Full outer inline traversal regresses 82.06186/412B and rematerializes inner base; indexed PairAt helper invariant. Best indexed source kept NonMatching; singleton cannot split, native gain0. Final fallback DOL SHA-1 OK.
 
 ## c18_u124_20261107
 Source: Codex worker c18_u124_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -42,7 +42,7 @@ c18_u221: AI_CalcLapSpeedBonus 801DD480 fresh90.03203->94.35587. Own the complet
 ## c19_u207_20261107
 Source: Codex worker c19_u207_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c19_u207 fn_801E9CBC improves99.72727->99.86364 by wrapping only indexed item load in static inline int ItemAt(const int *items,unsigned int index). Selected load becomes target r4 and following copy becomes target mr r27,r4; remaining three rows use list base r27 instead of r28. Exact440B/EH8/index12 preserved. Unsigned random-cursor signature invariant; whole Tick helper regresses99.63636; float literals10/1000 and indexed sentinel count invariant at99.86364; reference-return accessor regresses99.72727. Retain value accessor only. Singleton offers no B split, no A rescue needed/applicable; remainsNM, full coordinator fallback DOL SHA1exact, native gain0.
+c19_u207 UpdateKart__20clEnemyThinkBoxVSsvrFi improves99.72727->99.86364 by wrapping only indexed item load in static inline int ItemAt(const int *items,unsigned int index). Selected load becomes target r4 and following copy becomes target mr r27,r4; remaining three rows use list base r27 instead of r28. Exact440B/EH8/index12 preserved. Unsigned random-cursor signature invariant; whole Tick helper regresses99.63636; float literals10/1000 and indexed sentinel count invariant at99.86364; reference-return accessor regresses99.72727. Retain value accessor only. Singleton offers no B split, no A rescue needed/applicable; remainsNM, full coordinator fallback DOL SHA1exact, native gain0.
 
 ## c21_u151_20261108
 Source: Codex worker c21_u151_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

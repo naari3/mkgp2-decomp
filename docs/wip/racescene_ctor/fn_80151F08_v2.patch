@@ -49,13 +49,13 @@ index aaf185c..02555c1 100644
  extern char *Scene_8014E0C4_data_8048F178[];
  extern void C_MTXLookAt(float m[3][4], const struct Vec3f *eye, const struct Vec3f *up, const struct Vec3f *target);
 @@ -1102,7 +1102,7 @@ RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
- void fn_80150BE4(VObj *p);
- void fn_80150C1C(RaceScene *self);
- void fn_80151234(RaceScene *self);
+ void Release__15clCSPartsSales2Fv(VObj *p);
+ void Draw__15clCSPartsSales2Fv(RaceScene *self);
+ void Update__15clCSPartsSales2Fv(RaceScene *self);
 -asm void __ct__15clCSPartsSales2FUci(void);
 +extern "C" void __ct__15clCSPartsSales2FUci();
  void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
- void fn_80152930(VObj *p);
+ void Release__14clCSPartsTitleFv(VObj *p);
  Base *__dt__14clCSPartsTitleFv(Base *self, short flag);
 @@ -1184,7 +1184,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
  
@@ -75,7 +75,7 @@ index aaf185c..02555c1 100644
  
  
  
-@@ -4004,531 +4000,196 @@ extern "C" void fn_80151234(RaceScene *self) {
+@@ -4004,531 +4000,196 @@ extern "C" void Update__15clCSPartsSales2Fv(RaceScene *self) {
  }
  #pragma use_lmw_stmw reset
  

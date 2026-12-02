@@ -5,16 +5,16 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_801702E0();
+extern void Update__11clKPThunderFv();
 extern void __dt__11clKPThunderFv();
-extern void fn_801706C8();
-extern void fn_801707FC();
+extern void Draw__8clKPTrapFv();
+extern void Update__8clKPTrapFv();
 extern void __dt__8clKPTrapFv();
-extern void fn_80170EE0();
-extern void fn_80171190();
+extern void Draw__12clLavaSplashFv();
+extern void Update__12clLavaSplashFv();
 extern void __dt__12clLavaSplashFv();
-extern void fn_80171754();
-extern void fn_80171940();
+extern void Draw__11clLensFlareFv();
+extern void Update__11clLensFlareFv();
 extern void __dt__11clLensFlareFv();
 extern char lbl_8036DD5C[];
 extern char lbl_8036DD6C[];

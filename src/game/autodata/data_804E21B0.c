@@ -7,10 +7,10 @@
 #include "game/types/PathCond.h"
 #include "game/types/KartCond.h"
 
-extern void fn_801E08A0();
-extern void fn_801E091C();
-extern void fn_801E0924();
-extern void fn_801E092C();
+extern void Update__14clEnemyHitJumpFv();
+extern void IsDone__14clEnemyHitJumpFv();
+extern void IsBlocking__14clEnemyHitJumpFv();
+extern void Start__14clEnemyHitJumpFi();
 extern void __dt__14clEnemyHitJumpFv();
 extern char __RTTI__26clEnemyHitPostureInterface[];
 extern char __RTTI__14clEnemyHitJump[];

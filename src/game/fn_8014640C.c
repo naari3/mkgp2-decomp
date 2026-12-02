@@ -115,8 +115,8 @@ int vsprintf(char *buf, const char *fmt, va_list ap);
 int fn_80146410(LapSel *self);
 void fn_80146574(LapSel *self);
 class LapPanel;
-void fn_8014660C(LapPanel *self);
-void fn_80146960(LapPanel *self);
+void Draw__17clCSPartsYNWindowFv(LapPanel *self);
+void Update__17clCSPartsYNWindowFv(LapPanel *self);
 void fn_80147200(XfPanel *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...);
 void fn_801473DC(XfPanel *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
 

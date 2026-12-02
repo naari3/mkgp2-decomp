@@ -55,7 +55,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 99.82 | game/KartFxExhaustRay | `EffectVfx10_KartTrail_Tick` | 285/285 | 10 | register-only |  |
 | 99.82 | game/ItemEffectImpact_TryArmInit | `ItemEffectImpact_TryArmInit` | 411/411 | 12 | operand-order (1) |  |
 | 99.81 | game/TaMode_FrameUpdate | `TaMode_Init` | 592/592 | 19 | operand-order (1) |  |
-| 99.79 | game/NamCamFlow | `fn_801F2BC8` | 372/372 | 15 | order:const (1) |  |
+| 99.79 | game/NamCamFlow | `Update__11clEzNamCam2Fv` | 372/372 | 15 | order:const (1) |  |
 | 99.79 | game/fn_801BAA88 | `fn_801BE170` | 554/554 | 23 | register-only |  |
 | 99.76 | game/kartmove/carobject | `KartMovement_Init` | 493/493 | 23 | register-only |  |
 | 99.75 | game/NamCamFlow | `fn_801F43F8` | 261/261 | 12 | register-only |  |
@@ -72,7 +72,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 99.39 | game/PhysicsState_KartCollisionCheck | `PhysicsState_KartCollisionCheck` | 344/344 | 1 | loop:shape (1), address:materialise (1), imm (1) | loop:shape: target bx1 / ours - |
 | 99.36 | game/BootDispatcher | `BootDispatcher` | 1594/1594 | 51 | saved-regs (1), address:pool (1), select:muldiv (1), load:target-reloads (1), copy:ours-extra (2), load:const-vs-copy (1), select:compare (1), order:const (1), stack:offset (1) | saved-regs: target saves 11 GPR / 3 FPR, ours 12 / 3 |
 | 99.31 | game/CoinJumpFx | `CoinJumpFx_UpdateParticleGrid` | 267/267 | 34 | register-only |  |
-| 99.29 | game/FlowCardCheck_nm2 | `fn_80236CDC` | 387/386 | 22 | imm (2), length:other (2) | imm: target `lwz r6,44(r4)` / ours `lwz r5,56(r30)` |
+| 99.29 | game/FlowCardCheck_nm2 | `Update__12clFlowCCDateFv` | 387/386 | 22 | imm (2), length:other (2) | imm: target `lwz r6,44(r4)` / ours `lwz r5,56(r30)` |
 | 99.25 | triforce/amnet_setup_nm | `fn_8028D8CC` | 1143/1143 | 4 | order:store (2), order:other (1) |  |
 | 99.15 | game/PhysicsState_WallCollisionCheck | `PhysicsState_WallCollisionCheck` | 428/428 | 26 | address:materialise (2), order:load (1), stack:offset (1) | address:materialise: target has addix1 |
 | 99.08 | game/CardSaveData_Parser | `CardSaveData_Parser` | 466/466 | 39 | order:const (2) |  |
@@ -81,11 +81,11 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 99.05 | game/objview/fn_8018F8A8 | `fn_8018F8A8` | 211/211 | 0 | order:other (1) | order:other: registers are identical too: the scheduler alone differs (post-RA re-scheduling, 69: `python3 tools/mwsched.py resched UNIT FN`) |
 | 99.01 | thp/THPDec | `fn_80299D58` | 395/395 | 65 | imm (5) | imm: target `vaddeuqm v10,v1,v13,v27` / ours `vaddeuqm v10,v1,v13,v31` |
 | 98.97 | triforce/amsrv_nm1 | `fn_80291134` | 58/58 | 8 | register-only |  |
-| 98.92 | game/HudFlow20Update | `fn_80245E6C` | 185/185 | 0 | order:args (1) | order:args: before `bl fn_8020A6CC` |
+| 98.92 | game/HudFlow20Update | `Update__8clNoDispFv` | 185/185 | 0 | order:args (1) | order:args: before `bl fn_8020A6CC` |
 | 98.91 | game/Terrain_GetGroundHeight | `Terrain_GetGroundHeightWithPenetration` | 294/294 | 0 | order:const (1), order:load (1) | order:load: registers are identical too: only the schedule differs; global `g_collisionData` involved |
 | 98.90 | game/ExplosionTumble_Init | `ExplosionTumble_Init` | 434/434 | 5 | order:store (2), order:load (2) | order:store: target loads BEFORE the store (no alias assumed in the target) |
 | 98.79 | game/anon_8021F088_nm_80221C94_nm1_nm1 | `fn_80222968` | 470/470 | 9 | load:const-vs-copy (2), order:store (2) | load:const-vs-copy: target `mr r5,r4` / ours `li r5,-256` |
-| 98.71 | game/Scene_801661FC | `fn_801661FC` | 587/587 | 152 | register-only |  |
+| 98.71 | game/Scene_801661FC | `Update__20clCSPartsGetItemTestFv` | 587/587 | 152 | register-only |  |
 | 98.66 | game/dlistutil/fn_80184928 | `fn_80184928` | 383/383 | 73 | order:expr (1), stack:offset (3) |  |
 | 98.64 | game/KartPhysics_ApplyCollisionForce | `KartPhysics_ApplyCollisionForce` | 224/224 | 21 | load:target-reloads (1), load:ours-reloads (1), order:load (2) | load:target-reloads: target lfsx1 / ours stfsx1 (no identical earlier load found: may be a different value) |
 | 98.61 | game/EnemyFace | `fn_8022ACE4` | 283/283 | 27 | order:copyrun (1), order:load (1) | order:copyrun: 2 loads / 1 stores |
@@ -127,7 +127,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 95.65 | game/SpriteGroupCreate | `SpriteGroup_CreateOrInit` | 92/92 | 0 | order:store (1) | order:store: target loads BEFORE the store (no alias assumed in the target) |
 | 95.49 | game/DNStartDino | `fn_80229998` | 149/146 | 20 | loop:shape (2), copy:ours-extra (1), order:blocks (1), order:loopstep (1) | loop:shape: target bx1 / ours - |
 | 95.44 | game/SetCourseParams | `SetCourseParams` | 248/248 | 17 | order:store (1) | order:store: target stores first, ours loads first |
-| 95.35 | game/FlowCardCheck_nm2 | `fn_80234840` | 423/424 | 151 | loop:shape (1), address:pool (2), select:muldiv (1), address:materialise (1), order:expr (1), imm (1) | loop:shape: target bgex1 / ours bx1 bltx1 lix1 |
+| 95.35 | game/FlowCardCheck_nm2 | `Select__17clFlowCCCharaItemFi` | 423/424 | 151 | loop:shape (1), address:pool (2), select:muldiv (1), address:materialise (1), order:expr (1), imm (1) | loop:shape: target bgex1 / ours bx1 bltx1 lix1 |
 | 95.23 | triforce/random_nm1 | `fn_802867B8` | 43/43 | 1 | order:store (1) |  |
 | 94.68 | game/JvsInputPoll | `JvsInput_PollAndUpdate` | 173/173 | 40 | extend (2), load:ours-reloads (1), address:materialise (1), order:store (1), length:other (2) | extend: target - / ours not rlwinm |
 | 94.65 | game/anon_802253EC_nm1 | `__ct__19clCSSceneNextRaceBTFv` | 194/194 | 15 | address:pool (1), load:target-reloads (1), load:ours-reloads (1), select:other (1), length:other (2) | address:pool: target has 1 `lis` here, ours 0: ours reuses a base, the target builds the address again |
@@ -142,4 +142,4 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 89.29 | game/PCBCommBroadcast | `PCBComm_BuildBroadcastSlot` | 263/264 | 38 | address:sda (1), extend (8), load:target-reloads (1), load:ours-reloads (1), address:materialise (1), order:load (1), reloc:symbol (1), imm (2), length:other (6) | address:sda: target none / ours R_PPC_EMB_SDA21 |
 | 86.64 | game/ShadowAreaMgr | `ShadowAreaMgr_QueryPoint` | 84/81 | 15 | address:materialise (3), order:store (2), imm (5) | address:materialise: target has addix1 |
 | 84.14 | game/Sci2Card_BuildRetryReceiptLine | `card_force_backup_now` | 226/234 | 68 | saved-regs (1), address:pool (1), load:target-reloads (3), load:ours-reloads (1), address:materialise (1), imm (15), stack:offset (1), select:other (2), length:other (8) | saved-regs: target saves 22 GPR / 0 FPR, ours 21 / 0 |
-| 79.84 | game/fn_801DEF94 | `fn_801E1870` | 249/249 | 6 | load:target-reloads (12), length:other (2) | load:target-reloads: target lwzx1 stwx1 / ours - (no identical earlier load found: may be a different value) |
+| 79.84 | game/fn_801DEF94 | `Update__17clEnemyHitFuttobiFv` | 249/249 | 6 | load:target-reloads (12), length:other (2) | load:target-reloads: target lwzx1 stwx1 / ours - (no identical earlier load found: may be a different value) |

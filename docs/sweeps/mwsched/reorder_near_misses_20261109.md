@@ -18,7 +18,7 @@ the scheduler's reason. How to act on a reason (docs/mwcc_internals.md):
 | `__ct__9clDNBressFv` | game/DNBress_nm3 | 99.17 | 2 | debugger failed |
 | `Effect_DustBurst4_Update` | game/EffectDustBurst4 | 98.43 | 2 | not ready, order, critical |
 | `EffectItemChainIndicator_Tick` | game/EffectItemChainIndicator_Tick | 99.70 | 2 | rank |
-| `fn_80245E6C` | game/HudFlow20Update | 98.92 | 2 | uncovering |
+| `Update__8clNoDispFv` | game/HudFlow20Update | 98.92 | 2 | uncovering |
 | `SpriteGroup_CreateOrInit` | game/SpriteGroupCreate | 95.65 | 2 | not ready x2, memory |
 | `Terrain_WallEdgeTest` | game/Terrain_WallEdgeTest | 99.42 | 2 | - |
 | `CalcEarnedCoins` | game/anon_80216568 | 98.53 | 2 | - |
@@ -66,7 +66,7 @@ ours: mr      r31,r28  before  addi    r30,r1,156   (lines 0, 0)
    -> cycle 0: both ready, #1 wins on rank: #1 {'critical': True, 'uncovering': 0, 'height': 1, 'rank': 0} vs #2 {'critical': True, 'uncovering': 0, 'height': 1, 'rank': 2}
 ```
 
-### fn_80245E6C (game/HudFlow20Update)
+### Update__8clNoDispFv (game/HudFlow20Update)
 ```
 ours: lwz     r30,28(r31)  before  addi    r3,r3,0   (lines 56, 55)
    -> cycle 1: both ready, #6 wins on uncovering: #6 {'critical': False, 'uncovering': 1, 'height': 3, 'rank': 3} vs #3 {'critical': False, 'uncovering': 0, 'height': 6, 'rank': 2}
@@ -204,7 +204,7 @@ the same code as our real build for this function.
 | `__ct__9clDNBressFv` | differs | - |  |
 | `Effect_DustBurst4_Update` | same | post-RA:not-ready:latency, post-RA:order, post-RA:critical |  |
 | `EffectItemChainIndicator_Tick` | same | pre-RA:rank |  |
-| `fn_80245E6C` | same | pre-RA:uncovering | resched: MATCH if B31 re-scheduled post-RA |
+| `Update__8clNoDispFv` | same | pre-RA:uncovering | resched: MATCH if B31 re-scheduled post-RA |
 | `SpriteGroup_CreateOrInit` | same | pre-RA:not-ready:latency, pre-RA:not-ready:preds, pre-RA:dependence:memory |  |
 | `Terrain_WallEdgeTest` | same | - | register diff, not a pure reorder |
 | `CalcEarnedCoins` | same | - | register diff, not a pure reorder |
@@ -236,4 +236,4 @@ the same code as our real build for this function.
 
 Post-RA reasons (blocks scheduled again after regalloc) are new: the first run only read pre-RA
 blocks. Across all 183 near misses at 90-99.99% (report.json), re-scheduling the last block or every block after regalloc turns exactly three into matches:
-fn_801D7610, CardData_InitDefaults, fn_80245E6C (docs/gave_up.md rows updated).
+fn_801D7610, CardData_InitDefaults, Update__8clNoDispFv (docs/gave_up.md rows updated).

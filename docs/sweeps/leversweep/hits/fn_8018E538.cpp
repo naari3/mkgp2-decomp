@@ -1,5 +1,5 @@
 #include "game/objview/emitter_private.h"
-extern "C" void fn_8018E538(ViewEmitter *o) {
+extern "C" void Draw__16clRBShootingStarFv(ViewEmitter *o) {
     ViewMatrixParticle *p;
     ViewBillboardParticle *q;
     int i;

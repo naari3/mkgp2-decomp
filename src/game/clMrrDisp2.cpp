@@ -20,7 +20,7 @@ void DebugPrintf(const char *, ...);
 double sin(double);
 double cos(double);
 double atan2(double, double);
-void fn_80230ED4(void *, unsigned char);
+void Dummy__12clFaceEffectFv(void *, unsigned char);
 }
 
 /* Rival faces above the course bar ("clMrrDisp2::calcCenter error."). */
@@ -68,7 +68,7 @@ static inline void DrawPanelItem(ItemPanel *self,float x,float y,float scale) {
         else {
             self->item->SetPos(x,y);
             self->item->scale=scale;
-            fn_80244524(self->item,visible);
+            Draw__9clMrrItemFUc(self->item,visible);
         }
     }
 }
@@ -452,7 +452,7 @@ void clMrrDisp2::Draw() {
         if (face) {
             void *display = face->other;
             unsigned char enabled = face->active;
-            if (display) fn_80230ED4(display, enabled);
+            if (display) Dummy__12clFaceEffectFv(display, enabled);
         }
     }
 }

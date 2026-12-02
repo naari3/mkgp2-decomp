@@ -39,7 +39,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | unrated | codex:other | `KartFx_FlashOrbitTick` | c80e7e87 | 175/175 | 5 | reg_only |  |
 | unrated | codex:other | `acReadResponse` | 8544fc12 | 98/98 | 23 | reg_only |  |
 | unrated | codex:other | `fn_8016D2D0` | f77e48f6 | 307/307 | 3 | repro |  |
-| unrated | codex:other | `fn_80187084` | fd33dad6 | 187/187 | 15 | reg_only |  |
+| unrated | codex:other | `Update__11clMRAirShipFv` | fd33dad6 | 187/187 | 15 | reg_only |  |
 | unrated | codex:other | `fn_801D3118` | 88ce6cad | 143/143 | 0 | repro |  |
 | unrated | codex:other | `fn_801FC364` | aaa29b32 | 172/172 | 0 | order:store (1) | order:store: target loads BEFORE the store (no alias assumed in the target) |
 | unrated | codex:other | `fn_802055F4` | 484e8743 | 106/106 | 22 | repro |  |
@@ -49,7 +49,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | unrated | codex:other | `fn_8028BAD0` | 4e83eb39 | 312/312 | 26 | reg_only |  |
 | unrated | codex:other | `upvec2roll` | 59485ee9 | 124/125 | 0 | loop:shape (1) | loop:shape: target bnex1 / ours bx1 beqx1 |
 | unrated | try-scope-inside-if | `fn_801C1964` | 11f056f3 | 81/81 | 0 | order:blocks (1) | order:blocks: the run contains branches |
-| register lever, other classes shown | codex:declaration-order | `fn_80246484` | a33ca3a2 | 321/321 | 55 | imm (1) | imm: target `lwz r27,4(r27)` / ours `lwz r28,60(r31)` |
+| register lever, other classes shown | codex:declaration-order | `Update__9clRecDispFv` | a33ca3a2 | 321/321 | 55 | imm (1) | imm: target `lwz r27,4(r27)` / ours `lwz r28,60(r31)` |
 | register lever, other classes shown | codex:inline-helper | `fn_801FB778` | 51bf09aa | 359/359 | 1 | order:blocks (1) | order:blocks: the run contains branches |
 | register lever, other classes shown | codex:inline-helper | `fn_802086AC` | d55a1da8 | 480/476 | 59 | length:other (2) | length:other: target cmpwix1 lwzx1 / ours - |
 | register lever, other classes shown | codex:literal-vs-extern-constant | `ClStream_UpdateAll` | 5be85896 | 427/428 | 0 | address:materialise (3) | address:materialise: ours has addix1 |
@@ -57,13 +57,13 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register lever, other classes shown | codex:literal-vs-extern-constant | `ItemObject_Tick_Kind28_BananaTrioSpawner` | 63337f83 | 181/180 | 9 | loop:shape (1) | loop:shape: target bx1 / ours - |
 | register lever, other classes shown | codex:literal-vs-extern-constant | `fn_801D9B70` | 22b824dc | 262/264 | 21 | extend (2) | extend: target rlwimi / ours clrlwi or |
 | register lever, other classes shown | codex:types | `fn_801A9D58` | 28da83ed | 1155/1157 | 4 | saved-regs (1), order:args (3) | saved-regs: target saves 6 GPR / 0 FPR, ours 6 / 0; one side calls _savegpr, the other uses stmw/stw |
-| register lever, other classes shown | counters-last-loop-not-inline | `fn_80233310` | 51781f62 | 231/231 | 20 | order:load (1) |  |
+| register lever, other classes shown | counters-last-loop-not-inline | `Update__14clFlowCCBattleFv` | 51781f62 | 231/231 | 20 | order:load (1) |  |
 | register lever, other classes shown | inline-boundary | `ClSound_InitSoundSystem` | 0b362350 | 483/483 | 13 | operand-order (3) |  |
 | register lever, other classes shown | inline-matched-sibling | `fn_801F8728` | e65ad939 | 137/137 | 2 | order:load (1) |  |
 | register lever, other classes shown | loop-unroll-budget | `fn_8028AAC0` | afe7ea51 | 87/87 | 0 | select:compare (1) | select:compare: target `ble` / ours `beq` |
 | register lever, other classes shown | loop-unroll-budget | `fn_80293070` | 833c85a8 | 107/108 | 61 | address:materialise (2), order:store (3) | address:materialise: target has lix1 |
 | register lever, other classes shown | named-local-among-inline-temps | `fn_8019C6B4` | 9f253c6a | 350/350 | 7 | order:store (1) |  |
-| register lever, other classes shown | saved-reg-first-handout-order | `fn_8021C778` | 8853f176 | 808/808 | 35 | order:loopstep (1), operand-order (1) | order:loopstep: registers are identical too: only the schedule differs |
+| register lever, other classes shown | saved-reg-first-handout-order | `Update__19clCSSceneAccoladeTAFv` | 8853f176 | 808/808 | 35 | order:loopstep (1), operand-order (1) | order:loopstep: registers are identical too: only the schedule differs |
 | hit | anchor-addi-object-boundary | `Sci2Card_BuildRetryReceiptLine` | 90b91fb3 | 386/394 | 68 | loop:shape (1), select:indexed (9), select:muldiv (1), load:ours-reloads (8), copy:target-extra (1), copy:ours-extra (9), address:materialise (11), order:expr (1), imm (1) | loop:shape: target - / ours bx1 lix1 |
 | hit | anchor-addi-object-boundary | `VoiceEvent_PushRace` | 73d857b2 | 1520/1520 | 279 | address:materialise (2) | address:materialise: target has addx1 |
 | hit | anchor-addi-object-boundary | `fn_801A4F38` | a15cdd3a | 930/921 | 97 | address:materialise (13), imm (9) | address:materialise: target has addix1 / ours has lix1 |
@@ -77,7 +77,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:declaration-order | `fn_801807E0` | 10f7f8cf | 213/215 | 3 | address:materialise (2) | address:materialise: ours has lix1 |
 | hit | codex:declaration-order | `fn_801F7F50` | 8258c4ef | 177/177 | 2 | order:load (1) |  |
 | hit | codex:declaration-order | `__ct__12clMnBackTaskFi` | 4a39829f | 169/169 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs; global `g_ccClass` involved |
-| hit | codex:declaration-order | `fn_8021FC4C` | 854e9a5e | 651/651 | 40 | select:indexed (2), address:materialise (2) | select:indexed: target uses lfsx |
+| hit | codex:declaration-order | `StateLines__19clCSSceneCoinMilageFv` | 854e9a5e | 651/651 | 40 | select:indexed (2), address:materialise (2) | select:indexed: target uses lfsx |
 | hit | codex:expression-form | `GabyouItem_FlightAndLockOnTick` | 6e750f17 | 931/932 | 4 | loop:shape (2), select:signedness (2), copy:target-extra (1), address:materialise (1), imm (1) | loop:shape: target beqx1 / ours - |
 | hit | codex:expression-form | `fn_801D4FF4` | 2130431f | 148/149 | 4 | copy:ours-extra (1) |  |
 | hit | codex:inline-helper | `CardDataCheck_UI` | 0ee9be05 | 478/480 | 8 | saved-regs (1) | saved-regs: target saves 5 GPR / 0 FPR, ours 5 / 0; one side calls _savegpr, the other uses stmw/stw |
@@ -94,7 +94,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:inline-helper | `fn_801F6C2C` | e4054d04 | 75/75 | 2 | operand-order (2) |  |
 | hit | codex:inline-helper | `fn_8020579C` | 484e8743 | 230/230 | 1 | operand-order (1) |  |
 | hit | codex:inline-helper | `fn_802064D8` | 354e45b4 | 237/235 | 21 | load:target-reloads (1), order:store (2), order:load (2) | load:target-reloads: 2 reload(s); `lfs f7,64(r29)` was already loaded 8 insns earlier (2 stores, 0 calls in between; memory) |
-| hit | codex:inline-helper | `fn_80226B20` | c0588a33 | 243/243 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r30,r29` / ours `li r30,0` |
+| hit | codex:inline-helper | `Update__9clDNBressFv` | c0588a33 | 243/243 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r30,r29` / ours `li r30,0` |
 | hit | codex:inline-helper | `fn_8023B318` | 7fc26664 | 307/307 | 11 | saved-regs (1), load:target-reloads (1), copy:ours-extra (2), length:other (1) | saved-regs: target saves 4 GPR / 0 FPR, ours 3 / 0 |
 | hit | codex:inline-helper | `fn_80287EE4` | 3ec6135e | 62/63 | 2 | address:pool (1), copy:target-extra (1) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
 | hit | codex:inline-helper | `fn_8028B180` | 3b57ea13 | 148/149 | 17 | copy:ours-extra (1) |  |
@@ -111,12 +111,12 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:local-lifetimes | `card_unpack_legacy_dispatch` | fb43691e | 143/144 | 7 | copy:ours-extra (1) |  |
 | hit | codex:local-lifetimes | `__ct__10clMnSystemFv` | d8d47578 | 107/108 | 0 | address:materialise (1) | address:materialise: ours has lix1 |
 | hit | codex:loop | `fn_8015BCC4` | 8db7c72f | 82/81 | 0 | loop:shape (1) | loop:shape: target bx1 bnex1 / ours beqx1 |
-| hit | codex:loop | `fn_801CDF10` | e9bb50f9 | 183/183 | 4 | order:store (1) |  |
+| hit | codex:loop | `Update__14clFlowTaPleaseFv` | e9bb50f9 | 183/183 | 4 | order:store (1) |  |
 | hit | codex:loop | `fn_801DABFC` | fea84a21 | 150/150 | 0 | select:signedness (2) | select:signedness: target `cmplwi` / ours `cmpwi` |
 | hit | codex:loop | `fn_801FDDA4` | bc0de938 | 95/94 | 0 | loop:shape (3), imm (1) | loop:shape: target bgex1 / ours bx1 beqx1 bltx1 cmpwix1 |
 | hit | codex:types | `DrawEffect_Cb_RalySmokeVariant_Tick` | c6d5adb8 | 207/207 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs; global `DrawEffect_Cb_RalySmokeVariant_Tick_rodata_8032A7E0` involved |
 | hit | codex:types | `VfxSlotMgr_Update` | 563dd718 | 124/124 | 0 | order:store (1), stack:offset (2) |  |
-| hit | codex:types | `fn_8016A854` | da7cd059 | 154/154 | 20 | order:regswap (1) | order:regswap: r30 <-> r31 (or the instructions are swapped) |
+| hit | codex:types | `Update__11clDKOstrichFv` | da7cd059 | 154/154 | 20 | order:regswap (1) | order:regswap: r30 <-> r31 (or the instructions are swapped) |
 | hit | codex:types | `fn_8017EFFC` | 055c08da | 123/123 | 0 | order:epilogue (1) |  |
 | hit | codex:types | `fn_80183CC4` | b8029062 | 428/428 | 8 | extend (1), load:target-reloads (1), load:ours-reloads (1), address:materialise (4), order:blocks (1), order:store (1) | extend: target beq rlwinm. / ours rlwinm |
 | hit | codex:types | `fn_801903D0` | 8884fae7 | 162/163 | 1 | copy:ours-extra (1), address:materialise (1) | address:materialise: target `addi r4,r31,0` / ours `mr r4,r31` |
@@ -128,10 +128,10 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | data-ownership | `PCBComm_SendToAllPeers` | f78e5554 | 147/146 | 34 | address:materialise (6), order:args (1) | address:materialise: ours has addix1 |
 | hit | data-ownership | `fn_8015A6E4` | 71b5ffd4 | 470/470 | 0 | address:materialise (5) | address:materialise: target has lix1 / ours has addix1 |
 | hit | decl-order-value-locals-before-case-pointer | `TransitionEffect_RenderPass` | d8c1c467 | 1039/1039 | 30 | stack:offset (42) |  |
-| hit | hoisted-fpr-pair-named-decl-order | `fn_801E9E74` | 683d7049 | 290/290 | 35 | order:regswap (1) | order:regswap: r4 <-> r5 (or the instructions are swapped) |
-| hit | inline-mul-blocks-fmadd | `fn_8015B790` | ab8e4fbb | 286/287 | 8 | select:fused (1), order:args (1), operand-order (1) | select:fused: target fuses, ours does not |
+| hit | hoisted-fpr-pair-named-decl-order | `Update__20clEnemyThinkBoxVSsvrFv` | 683d7049 | 290/290 | 35 | order:regswap (1) | order:regswap: r4 <-> r5 (or the instructions are swapped) |
+| hit | inline-mul-blocks-fmadd | `Update__18clCSSceneCourceAdjFv` | ab8e4fbb | 286/287 | 8 | select:fused (1), order:args (1), operand-order (1) | select:fused: target fuses, ours does not |
 | hit | inplace-div-no-propagation | `SwitchTest_Page` | bb1c347d | 333/335 | 6 | saved-regs (1), order:other (1) | saved-regs: target saves 5 GPR / 0 FPR, ours 5 / 0; one side calls _savegpr, the other uses stmw/stw |
-| hit | li-cse-inline-locals | `fn_80203224` | bc6d07b0 | 243/243 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `li r27,0` / ours `mr r27,r29` |
+| hit | li-cse-inline-locals | `Update__9clMnPopupFv` | bc6d07b0 | 243/243 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `li r27,0` / ours `mr r27,r29` |
 | hit | loop-in-inline-iv-init-copy | `fn_8021C070` | 8408bc39 | 316/316 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r28,r29` / ours `li r28,0` |
 | hit | loop-index-shape | `DbgScene_PreloadResourceTree` | 52cfc51a | 203/199 | 63 | saved-regs (1), select:indexed (4), address:materialise (5), stack:offset (1) | saved-regs: target saves 16 GPR / 0 FPR, ours 12 / 0 |
 | hit | merge-pool-owner | `clFlowCourse_Init` | 5d5f466b | 463/465 | 9 | address:pool (3), address:materialise (3), operand-order (1) | address:pool: target has 1 `lis` here, ours 0: ours reuses a base, the target builds the address again |
@@ -143,24 +143,24 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | ref-local-across-loop | `KartController_Update` | 496deb4e | 1179/1179 | 192 | load:ours-reloads (1), address:materialise (6), order:load (3), operand-order (4), stack:offset (2), select:other (1), length:other (3) | load:ours-reloads: target - / ours lfsx1 (no identical earlier load found: may be a different value) |
 | hit | restrict-input-ptrs | `fn_8019EB9C` | fa1d62e0 | 31/31 | 15 | order:load (1) |  |
 | hit | return-copy-reschedules-last-block | `fn_801D7610` | d7617fc3 | 196/196 | 0 | order:epilogue (1) |  |
-| hit | second-operand-named-local-no-propagation | `fn_80219538` | 298b2043 | 197/197 | 1 | operand-order (1) |  |
+| hit | second-operand-named-local-no-propagation | `UpdateMarkers__9clCrsDispFv` | 298b2043 | 197/197 | 1 | operand-order (1) |  |
 | hit | split-data-object | `fn_8018B31C` | cdc8e2ec | 1618/1613 | 871 | select:indexed (4), select:muldiv (3), extend (2), load:target-reloads (1), load:ours-reloads (1), address:materialise (8), order:const (1), order:store (1), order:load (1), order:expr (5), imm (12), length:other (6) | select:indexed: ours uses lbzx |
 | hit | three-term-sum-grouping-rotation | `CalcEarnedCoins` | 3bf2c6aa | 232/232 | 2 | order:expr (1) | order:expr: registers are identical too: only the schedule differs |
 | register-only (right) | base-as-split-lifetime-range | `ClRomTable_PurgeAll` | 075986b3 | 50/50 | 2 | reg_only |  |
 | register-only (right) | base-as-split-lifetime-range | `RankingMgr_UpdatePositions` | 3b4230c0 | 86/86 | 6 | reg_only |  |
-| register-only (right) | base-as-split-lifetime-range | `fn_801E96BC` | a42242c8 | 97/97 | 2 | reg_only |  |
+| register-only (right) | base-as-split-lifetime-range | `Update__20clEnemyThinkBoxVScliFv` | a42242c8 | 97/97 | 2 | reg_only |  |
 | register-only (right) | codex:declaration-order | `DisplayContext_Flush` | 12e68d9b | 180/180 | 5 | reg_only |  |
-| register-only (right) | codex:expression-form | `fn_801972E0` | 106d0e73 | 617/617 | 4 | reg_only |  |
-| register-only (right) | codex:expression-form | `fn_8021B68C` | 2bdf2844 | 168/168 | 35 | reg_only |  |
+| register-only (right) | codex:expression-form | `Update__8clWCSnowFv` | 106d0e73 | 617/617 | 4 | reg_only |  |
+| register-only (right) | codex:expression-form | `Update__21clCSPartsContPlayerBTFv` | 2bdf2844 | 168/168 | 35 | reg_only |  |
 | register-only (right) | codex:inline-helper | `DriveBehavior_HandleWpType` | fc669dcf | 171/171 | 5 | reg_only |  |
 | register-only (right) | codex:inline-helper | `GabyouItem_ReturnToHandTick` | faa5b902 | 193/193 | 2 | reg_only |  |
 | register-only (right) | codex:inline-helper | `GameModeBase_Dtor` | 4ad04c9b | 57/57 | 5 | reg_only |  |
 | register-only (right) | codex:inline-helper | `ItemCollision_Check` | 23b5409f | 260/260 | 9 | reg_only |  |
 | register-only (right) | codex:inline-helper | `Terrain_GetTractionFactor` | 73eae11a | 29/29 | 10 | reg_only |  |
-| register-only (right) | codex:inline-helper | `fn_80162D90` | b460fd81 | 171/171 | 6 | reg_only |  |
+| register-only (right) | codex:inline-helper | `Poll__19clCSPartsYNWindowNRFv` | b460fd81 | 171/171 | 6 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_8016FA50` | 2a9667a6 | 113/113 | 26 | repro |  |
 | register-only (right) | codex:inline-helper | `fn_8017CE1C` | f0eee4e5 | 529/529 | 2 | reg_only |  |
-| register-only (right) | codex:inline-helper | `fn_8018A418` | bc52d53d | 149/149 | 6 | reg_only |  |
+| register-only (right) | codex:inline-helper | `Update__12clPacnflowerFv` | bc52d53d | 149/149 | 6 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_80190D24` | 5ea11949 | 419/419 | 18 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_801AF850` | 5ebf4a73 | 744/744 | 15 | reg_only |  |
 | register-only (right) | codex:inline-helper | `fn_801E68B4` | 2102b089 | 150/150 | 14 | reg_only |  |
@@ -171,12 +171,12 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:literal-vs-extern-constant | `Item_ComputeBiasedTargetPos` | 01cbf4b9 | 83/83 | 20 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `KartFx_Slot5C_TripleStreakTick` | 68edb7ca | 251/251 | 7 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `fn_80167A24` | 465f5bae | 143/143 | 9 | reg_only |  |
-| register-only (right) | codex:literal-vs-extern-constant | `fn_80197130` | 8b38cd7c | 108/108 | 4 | repro |  |
-| register-only (right) | codex:literal-vs-extern-constant | `fn_801B739C` | e22223a0 | 129/129 | 9 | reg_only |  |
+| register-only (right) | codex:literal-vs-extern-constant | `Draw__8clWCSnowFv` | 8b38cd7c | 108/108 | 4 | repro |  |
+| register-only (right) | codex:literal-vs-extern-constant | `Update__10clLiveTestFv` | e22223a0 | 129/129 | 9 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `fn_802124FC` | d0ef33f3 | 254/254 | 8 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `fn_8021A1C4` | 5d8cb49b | 60/60 | 13 | reg_only |  |
-| register-only (right) | codex:literal-vs-extern-constant | `fn_80227318` | 79144624 | 94/94 | 15 | reg_only |  |
-| register-only (right) | codex:literal-vs-extern-constant | `fn_8022760C` | ecfa0ed6 | 101/101 | 14 | reg_only |  |
+| register-only (right) | codex:literal-vs-extern-constant | `SpawnFire1__9clDNBressFv` | 79144624 | 94/94 | 15 | reg_only |  |
+| register-only (right) | codex:literal-vs-extern-constant | `SpawnFire2__9clDNBressFv` | ecfa0ed6 | 101/101 | 14 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `fn_8023CDA8` | 5599c7c2 | 67/67 | 13 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `fn_8023CEB4` | 5599c7c2 | 69/69 | 17 | reg_only |  |
 | register-only (right) | codex:local-lifetimes | `DebugOverlay_Dispatch` | 4a374555 | 463/463 | 19 | reg_only |  |
@@ -193,12 +193,12 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:local-lifetimes | `dtor_801CDC68` | 744056e3 | 30/30 | 2 | repro |  |
 | register-only (right) | codex:local-lifetimes | `fn_8015AFCC` | 192e1cee | 435/435 | 5 | repro |  |
 | register-only (right) | codex:local-lifetimes | `fn_80173FA4` | 39062fac | 59/59 | 5 | reg_only |  |
-| register-only (right) | codex:local-lifetimes | `fn_801869F8` | f089a13c | 419/419 | 9 | reg_only |  |
+| register-only (right) | codex:local-lifetimes | `Draw__11clMRAirShipFv` | f089a13c | 419/419 | 9 | reg_only |  |
 | register-only (right) | codex:local-lifetimes | `__ct__11clWCYukinkoFv` | 7f37c8a0 | 190/190 | 16 | repro |  |
 | register-only (right) | codex:local-lifetimes | `__ct__18clMnSystem01SingleFv` | 9edc94fe | 177/177 | 7 | repro |  |
 | register-only (right) | codex:local-lifetimes | `fn_802170F0` | 8c1a9897 | 19/19 | 8 | reg_only |  |
-| register-only (right) | codex:local-lifetimes | `fn_80229398` | 5b52c4d0 | 203/203 | 8 | repro |  |
-| register-only (right) | codex:local-lifetimes | `fn_80242E80` | 43e91654 | 125/125 | 12 | reg_only |  |
+| register-only (right) | codex:local-lifetimes | `Update__15clDNStartCameraFv` | 5b52c4d0 | 203/203 | 8 | repro |  |
+| register-only (right) | codex:local-lifetimes | `Update__10clMrrDisp2Fv` | 43e91654 | 125/125 | 12 | reg_only |  |
 | register-only (right) | codex:types | `Camera_Create` | 4c3ace93 | 110/110 | 3 | repro |  |
 | register-only (right) | codex:types | `Effect_KartOrbitSpark_Update` | 4e10fffb | 137/137 | 5 | reg_only |  |
 | register-only (right) | codex:types | `RaceScene_Init` | 988f4d42 | 725/725 | 2 | repro |  |
@@ -206,7 +206,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:types | `dtor_8005F7F0` | 3832c94e | 30/30 | 2 | repro |  |
 | register-only (right) | codex:types | `fn_8016C94C` | 9f025c5c | 126/126 | 2 | reg_only |  |
 | register-only (right) | codex:types | `fn_80184F24` | 96bd5d83 | 451/451 | 52 | reg_only |  |
-| register-only (right) | codex:types | `fn_801F52A8` | f7657d3f | 495/495 | 37 | reg_only |  |
+| register-only (right) | codex:types | `Update__14clEzTopForTextFv` | f7657d3f | 495/495 | 37 | reg_only |  |
 | register-only (right) | codex:types | `fn_80204F68` | 359f90e4 | 146/146 | 4 | repro |  |
 | register-only (right) | codex:types | `fn_8024A2F0` | fe646cad | 479/479 | 31 | repro |  |
 | register-only (right) | cse-const-into-local | `fn_801F8404` | e65ad939 | 153/153 | 8 | reg_only |  |
@@ -223,25 +223,25 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | inline-locals-forward-decl | `fn_80179F60` | dc7e0799 | 371/371 | 39 | reg_only |  |
 | register-only (right) | inline-matched-sibling | `AssocTree_FreeAll` | eb9631d | 242/242 | 47 | reg_only |  |
 | register-only (right) | inline-matched-sibling | `DoublyLinkedList_RemoveByKey` | b27f188 | 51/51 | 17 | reg_only |  |
-| register-only (right) | inline-matched-sibling | `fn_8024D3D4` | d857cd3 | 228/228 | 6 | repro |  |
-| register-only (right) | inline-result-via-ref-out-param | `fn_8018E6FC` | 7cfe9674 | 392/392 | 21 | reg_only |  |
+| register-only (right) | inline-matched-sibling | `Update__16clRsContinueTaskFv` | d857cd3 | 228/228 | 6 | repro |  |
+| register-only (right) | inline-result-via-ref-out-param | `Update__16clRBShootingStarFv` | 7cfe9674 | 392/392 | 21 | reg_only |  |
 | register-only (right) | inline-this-via-reused-named-local | `__ct__6clFlowFv` | 454d0e85 | 451/451 | 21 | repro |  |
 | register-only (right) | later-loops-block-local-counter | `TitleCheck_NewClearedRecord_Race` | b879fcb5 | 287/287 | 6 | reg_only |  |
 | register-only (right) | long-index-hoisted-copy | `DetermineTitle` | dae93cc1 | 190/190 | 8 | reg_only |  |
 | register-only (right) | loop-index-shape | `ItemGridState_Init` | 320f20ce | 152/152 | 8 | repro |  |
-| register-only (right) | loop-index-shape | `fn_80221104` | 3ad640a3 | 146/146 | 25 | reg_only |  |
+| register-only (right) | loop-index-shape | `Draw__19clCSSceneCoinMilageFv` | 3ad640a3 | 146/146 | 25 | reg_only |  |
 | register-only (right) | low-numbered-neighbours-sweep1 | `fn_8023AC14` | 8f0fdc03 | 357/357 | 4 | reg_only |  |
 | register-only (right) | lowest-free-used-saved-reg-decl-position | `AI_CalcTargetSpeed_PairTracking` | bdc14104 | 142/142 | 8 | reg_only |  |
 | register-only (right) | lowest-free-used-saved-reg-decl-position | `AI_CalcVSTargetSpeed` | 4fb40604 | 122/122 | 5 | reg_only |  |
 | register-only (right) | named-offset-integer-add | `ItemObject_Tick_Kind29_LightAttachment` | 72a7a0be | 226/226 | 8 | reg_only |  |
-| register-only (right) | nested-inline-level | `fn_8018DAD0` | 481aa1ed | 317/317 | 3 | reg_only |  |
-| register-only (right) | nonvoid-no-return-r3-live | `fn_80234F70` | b61e1de2 | 161/161 | 3 | repro |  |
+| register-only (right) | nested-inline-level | `Update__10clRBBubbleFv` | 481aa1ed | 317/317 | 3 | reg_only |  |
+| register-only (right) | nonvoid-no-return-r3-live | `Update__17clFlowCCCharaItemFv` | b61e1de2 | 161/161 | 3 | repro |  |
 | register-only (right) | one-named-local-per-def | `fn_801F1244` | c4054d58 | 114/114 | 28 | reg_only |  |
 | register-only (right) | one-named-local-per-def | `fn_801F140C` | c4054d58 | 114/114 | 27 | reg_only |  |
 | register-only (right) | one-named-local-per-def | `fn_801F1EE0` | c4054d58 | 65/65 | 5 | reg_only |  |
 | register-only (right) | one-named-local-per-def | `fn_801F2400` | c4054d58 | 58/58 | 5 | reg_only |  |
 | register-only (right) | outer-inline-param-above-nested-inline-locals | `AI_CalcLapSpeedBonus` | 4700b7aa | 281/281 | 6 | reg_only |  |
-| register-only (right) | pointer-as-cse-temp-before-split-counter | `fn_8018E538` | 24b56b66 | 113/113 | 12 | repro |  |
+| register-only (right) | pointer-as-cse-temp-before-split-counter | `Draw__16clRBShootingStarFv` | 24b56b66 | 113/113 | 12 | repro |  |
 | register-only (right) | pragma-opt-off | `SpecialFaceMesh_Dtor` | 9e7c73bc | 56/56 | 4 | repro |  |
 | register-only (right) | pragma-opt-off | `TripleBladeRing_SetWorldYaw` | a34ac4b0 | 112/112 | 15 | reg_only |  |
 | register-only (right) | real-loop-plus-expression-base | `EffectVfx29_30_Item4SubFlame_Tick` | 3111c589 | 216/216 | 22 | reg_only |  |
@@ -255,7 +255,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | not reproducible | backend-hoisted-address-named-inline-local | `SoundDriver_GetOrCreate` | 7961b3ed | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
 | not reproducible | callee-proto-float-before-int | `__ct__13clCSKartModelFiUc` | 55a9a461 | 547/547 | 0 | same |  |
 | not reproducible | callee-proto-float-before-int | `__ct__13clCSKartModelFiUc` | 075c8d47 | / |  | no_source | commit not in this clone |
-| not reproducible | callee-proto-float-before-int | `fn_8014ADB4` | ee80ae43 | 217/217 | 0 | same |  |
+| not reproducible | callee-proto-float-before-int | `Draw__17clCSSceneAccoladeFv` | ee80ae43 | 217/217 | 0 | same |  |
 | not reproducible | callee-proto-float-before-int | `fn_80158CE4` | 05b35bf3 | 286/286 | 0 | same |  |
 | not reproducible | callee-proto-float-before-int | `fn_8015915C` | 05b35bf3 | 350/350 | 0 | same |  |
 | not reproducible | codex:literal-vs-extern-constant | `__ct__11clEnemyFaceFPvi` | e00946db | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
@@ -266,8 +266,8 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | not reproducible | cse-temp-reverse-discovery | `RivalRun_RivalTactics` | 6bf75170 | 427/427 | 0 | same |  |
 | not reproducible | data-ownership | `CarObjectManager_RunKartKartCollisionSweep` | c7e7f098 | 219/219 | 0 | same |  |
 | not reproducible | data-ownership | `TaMode_Dtor` | 722589b | / |  | no_source | commit not in this clone |
-| not reproducible | data-ownership | `fn_80226670` | 317cee33 | 76/76 | 0 | same |  |
-| not reproducible | deferred-vtable-key-function-order | `fn_8022D9E4` | 2ce236c2 | 482/482 | 0 | same |  |
+| not reproducible | data-ownership | `Update__19clCSSceneNextRaceGPFv` | 317cee33 | 76/76 | 0 | same |  |
+| not reproducible | deferred-vtable-key-function-order | `UpdBanana__17clEFacePolyEffectFv` | 2ce236c2 | 482/482 | 0 | same |  |
 | not reproducible | extab-entry-size-diff | `DbgScene03_TplTest_UpdateCamera` | 7fdf07e0 | 624/624 | 0 | same |  |
 | not reproducible | float-literal-and-local-roles | `CarObject_Init` | c9a9d8dd | 495/495 | 0 | same |  |
 | not reproducible | float-literal-and-local-roles | `ItemEffect_Projectile` | ed5747a1 | 146/146 | 0 | same |  |
@@ -281,7 +281,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | not reproducible | li-cse-inline-locals | `RivalRun_UpdatePathFollower` | 8365d7cd | 147/147 | 0 | same |  |
 | not reproducible | list-begin-direct-next | `clItemBoxManager_Dtor` | 26ffb037 | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
 | not reproducible | loop-in-inline-param | `fn_8013DA00` | 4def1f96 | 50/50 | 0 | same |  |
-| not reproducible | loop-in-inline-param | `fn_80149E44` | 7bda81b | 659/659 | 0 | same |  |
+| not reproducible | loop-in-inline-param | `Update__12clCSResultTAFv` | 7bda81b | 659/659 | 0 | same |  |
 | not reproducible | merge-pool-owner | `fn_801F7604` | 9207fff2 | 284/284 | 0 | same |  |
 | not reproducible | new-expression-vs-alloc-ctor | `clFlowRound_Update` | 3f6d3c78 | 964/964 | 0 | same |  |
 | not reproducible | repeated-copies-are-unrolled-loop | `fn_8017BCF8` | 12361380 | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |

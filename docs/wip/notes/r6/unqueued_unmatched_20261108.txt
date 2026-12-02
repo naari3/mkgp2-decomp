@@ -1,24 +1,24 @@
 # Unmatched functions (report.json @ main 710d1d7) not named in queue.md or docs/gave_up.md
 # pct addr name unit size
-99.92 0x80231d50 fn_80231D50 game/FAllDisp 516
+99.92 0x80231d50 Draw__10clFAllDispFv game/FAllDisp 516
 99.75 0x801f43f8 fn_801F43F8 game/NamCamFlow 1044
 99.53 0x8019397c ClSound_InitSoundSystem game/clsound/ClSound_InitSoundSystem 1932
 99.36 0x801ecb88 PhysicsState_KartCollisionCheck game/PhysicsState_KartCollisionCheck 1376
 98.95 0x80185630 fn_80185630 game/dlistutil/fn_80185630 2488
 98.91 0x8018f8a8 fn_8018F8A8 game/objview/fn_8018F8A8 844
-98.89 0x8018e6fc fn_8018E6FC game/objview/fn_8018E6FC 1568
+98.89 0x8018e6fc Update__16clRBShootingStarFv game/objview/fn_8018E6FC 1568
 98.85 0x801e93ac AI_CalcVSTargetSpeed game/AI_CalcVSTargetSpeed 488
 98.85 0x801daf38 TextRenderer_DrawEntry game/TextRenderer_DrawEntry 832
 98.79 0x80222968 fn_80222968 game/anon_8021F088_nm_80221C94_nm1_nm1 1880
 98.78 0x80227b98 __ct__9clDNBressFv game/DNBress_nm3 1036
 98.75 0x80240378 fn_80240378 game/JointTracks 672
 98.71 0x800b3ed4 TripleBladeRing_SetWorldYaw game/TripleBladeRing_SetWorldYaw 448
-98.71 0x801661fc fn_801661FC game/Scene_801661FC 2348
+98.71 0x801661fc Update__20clCSPartsGetItemTestFv game/Scene_801661FC 2348
 98.67 0x801ad534 VoiceEvent_PushRace game/sprite/VoiceEvent_PushRace 6080
 98.64 0x801aecf4 fn_801AECF4 game/sprite/fn_801AECF4 2908
 98.64 0x801893bc fn_801893BC game/nokonoko/fn_801893BC 1100
 98.63 0x80164614 fn_80164614 game/Scene_80164614 2616
-98.62 0x801e9e74 fn_801E9E74 game/fn_801E9E74 1160
+98.62 0x801e9e74 Update__20clEnemyThinkBoxVSsvrFv game/fn_801E9E74 1160
 98.53 0x80216568 CalcEarnedCoins game/anon_80216568 928
 98.47 0x801913b0 fn_801913B0 game/clsound/fn_801913B0 556
 98.43 0x800c48d8 Effect_DustBurst4_Update game/EffectDustBurst4 856
@@ -26,7 +26,7 @@
 98.40 0x8017a68c fn_8017A68C game/mapobject/fn_8017A68C 1012
 98.33 0x801edfec KartPhysics_ApplyCollisionForce game/KartPhysics_ApplyCollisionForce 896
 98.28 0x801f1ac8 fn_801F1AC8 game/Menu801F0CC0 256
-98.22 0x80236cdc fn_80236CDC game/FlowCardCheck_nm1 1548
+98.22 0x80236cdc Update__12clFlowCCDateFv game/FlowCardCheck_nm1 1548
 98.22 0x801ebaf4 AI_SystemDtor game/AI_SystemDtor 408
 98.19 0x80184928 fn_80184928 game/dlistutil/fn_80184928 1532
 98.18 0x801ac208 fn_801AC208 game/sprite/fn_801AC208 2576
@@ -38,7 +38,7 @@
 97.93 0x8023d2b8 fn_8023D2B8 game/ItemAliasSpriteDraw 416
 97.88 0x801681e8 fn_801681E8 game/misc3d/fn_801681E8 540
 97.86 0x801a6538 fn_801A6538 game/sprite/fn_801A6538 6100
-97.77 0x80221104 fn_80221104 game/anon_8021F088_nm_80220A54_nm1 584
+97.77 0x80221104 Draw__19clCSSceneCoinMilageFv game/anon_8021F088_nm_80220A54_nm1 584
 97.76 0x8008fa2c CardSaveData_Parser game/CardSaveData_Parser 1864
 97.76 0x801f140c fn_801F140C game/Menu801F0CC0 456
 97.75 0x801826f8 fn_801826F8 game/mobjclass/fn_801826F8 604
@@ -96,7 +96,7 @@
 93.44 0x8006ad0c CardCreate_Page game/CardCreate_Page 1568
 93.30 0x801f1c58 fn_801F1C58 game/Menu801F0CC0 648
 92.98 0x80283154 fn_80283154 triforce/jvsio 3304
-92.88 0x80235fa4 fn_80235FA4 game/FlowCardCheck_nm1 1100
+92.88 0x80235fa4 Update__12clFlowCCItemFv game/FlowCardCheck_nm1 1100
 92.74 0x8007cabc PtrVec_Reserve game/SpecialFaceMesh_Raycast 408
 92.73 0x801f6178 __dt__7clEzTopFv game/MenuModeLane 556
 92.49 0x80086170 PCBComm_Process game/PCBCommLifecycle 1184
@@ -125,7 +125,7 @@
 84.16 0x80098e50 card_force_backup_now game/CardForceBackup 904
 81.98 0x80293070 fn_80293070 triforce/acsocket_nm8 428
 81.74 0x80199bbc KartMovement_RotateByYaw game/kartmove/KartMovement_RotateByYaw 2276
-79.67 0x801e1870 fn_801E1870 game/fn_801DEF94 996
+79.67 0x801e1870 Update__17clEnemyHitFuttobiFv game/fn_801DEF94 996
 68.35 0x800a67a8 RankLog_InitStartRace game/RankLog 1056
 63.36 0x801ed0e8 PhysicsState_WallCollisionCheck game/PhysicsState_WallCollisionCheck 1712
 0.00 0x800976c0 card_read_state_machine auto_card_read_state_mach_text 3168

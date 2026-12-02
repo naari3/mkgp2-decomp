@@ -28,7 +28,7 @@ index 1bcf5b9..cde4e0b 100644
 --- a/tools/extab_user_renames.json
 +++ b/tools/extab_user_renames.json
 @@ -4932,7 +4932,8 @@
-     "Destroy__16clCSSceneJoinMsgFv": "fn_80226828",
+     "Destroy__16clCSSceneJoinMsgFv": "Destroy__19clCSSceneNextRaceGPFv",
      "__vt__16clCSSceneJoinMsg": "__vt__19clCSSceneNextRaceGP",
      "__vt__9SceneBase": "__vt__16clSceneInterface",
 -    "__ct__9FlowPanelFv": "fn_801DA06C"

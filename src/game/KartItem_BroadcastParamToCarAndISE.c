@@ -3,7 +3,7 @@
 extern void *GetPlayerCarObject(void *item);
 extern KartDriver *CarObject_GetRenderObj(void *car);
 extern void fn_80250AE8(void *target, int param, void *item);
-extern void fn_8024F650(void *ise, int param);
+extern void Show__9clRubDispFi(void *ise, int param);
 
 typedef struct KartItemBroadcast {
     unsigned char pad_0[0x2D0];
@@ -27,7 +27,7 @@ void KartItem_BroadcastParamToCarAndISE(KartItemBroadcast *item, int param)
     }
     if (item->hasIse && item->ise != 0) {
         if (item->param == -1) {
-            fn_8024F650(item->ise, param);
+            Show__9clRubDispFi(item->ise, param);
         }
         item->param = param;
     }

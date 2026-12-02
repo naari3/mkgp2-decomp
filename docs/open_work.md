@@ -1,6 +1,6 @@
 # Open work, cut for parallel agents
 
-After matching KartMovement_CollisionUpdate and fn_801E1870 on 2026-12-01, the build reports 7612 of 7612 functions matched.
+After matching KartMovement_CollisionUpdate and Update__17clEnemyHitFuttobiFv on 2026-12-01, the build reports 7612 of 7612 functions matched.
 Sections A and B were regenerated that day; section C still carries the
 2026-11-12 numbers. Regenerate before relying on them:
 `build/GNLJ82/report.json` after a build,
@@ -183,7 +183,7 @@ the cast-on-a-global-array rule (135) tried on the cast / pointer-arithmetic
 marks. Removed: FindBonusCommon in AI_CalcLapSpeedBonus (135: the one
 FindBonus inline with the table cast in the argument). Without result:
 - "Scaled index first" element addresses (bitread fn_8018B31C 99.98%,
-  Scene_8015B70C fn_8015B790 99.90%, amnet TracePacket, RankLog
+  Scene_8015B70C Update__18clCSSceneCourceAdjFv 99.90%, amnet TracePacket, RankLog
   get_title_name_global): see the end of 135; the same-type cast does
   nothing (RankLog drops to 96.99%).
 - Stated natural form only: util/bitpack bitpack_init `self->schema[i]`
@@ -205,7 +205,7 @@ Fifth round (2026-12-02): root cause of the "scaled index first" family read
 from the compiler source, see regalloc_patterns 137. Removed: RankLog
 get_title_name_global (it is get_title_name expanded in place, with a
 NameStr-style inline for the title string). Still marked, with the reason
-known: fn_8018B31C, Scene_8015B70C fn_8015B790, amnet_nm3 TracePacket. A
+known: fn_8018B31C, Scene_8015B70C Update__18clCSSceneCourceAdjFv, amnet_nm3 TracePacket. A
 natural source has to make the table address a separate virtual register from
 the row pointer; an assignment `p = &table[i]` never does. amnet_nm3: direct stores match except the memcpy destination (137, last
 paragraph). Scene_8015B70C: inline helpers taking the index or the entry tried,

@@ -1081,14 +1081,14 @@
   "obj": "game/objview/fn_8018E538",
   "fns": [
    [
-    "fn_8018E538",
+    "Draw__16clRBShootingStarFv",
     99.42478
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8018E538": 12
+   "Draw__16clRBShootingStarFv": 12
   },
   "hits": [],
   "improved": []
@@ -2038,7 +2038,7 @@
     87.5
    ],
    [
-    "fn_801E1870",
+    "Update__17clEnemyHitFuttobiFv",
     79.6747
    ],
    [
@@ -2083,7 +2083,7 @@
   "base": {
    "fn_801DF318": 10,
    "fn_801DF358": 10,
-   "fn_801E1870": 294,
+   "Update__17clEnemyHitFuttobiFv": 294,
    "fn_801E2C40": 365,
    "fn_801E2DF0": 161,
    "fn_801E2FD4": 363,
@@ -2105,7 +2105,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2126,7 +2126,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2147,7 +2147,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2168,7 +2168,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2189,7 +2189,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2210,7 +2210,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2231,7 +2231,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2252,7 +2252,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -3222,7 +3222,7 @@
   "obj": "game/NamCamFlow",
   "fns": [
    [
-    "fn_801F2BC8",
+    "Update__11clEzNamCam2Fv",
     82.68817
    ],
    [
@@ -3245,7 +3245,7 @@
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801F2BC8": 471,
+   "Update__11clEzNamCam2Fv": 471,
    "fn_801F32BC": 94,
    "fn_801F36D0": 241,
    "__ct__11clEzNamCam2Fii": 327,
@@ -3386,14 +3386,14 @@
   "obj": "game/anon_80218F40_nm1_tail",
   "fns": [
    [
-    "fn_80219538",
+    "UpdateMarkers__9clCrsDispFv",
     85.30965
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80219538": 196
+   "UpdateMarkers__9clCrsDispFv": 196
   },
   "hits": [],
   "improved": [
@@ -3404,7 +3404,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3414,7 +3414,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3424,7 +3424,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3434,7 +3434,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3444,7 +3444,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3454,7 +3454,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3464,7 +3464,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    }
   ]
@@ -3497,7 +3497,7 @@
     93.275314
    ],
    [
-    "fn_8021C778",
+    "Update__19clCSSceneAccoladeTAFv",
     96.75
    ],
    [
@@ -3505,7 +3505,7 @@
     95.694176
    ],
    [
-    "fn_8021DAB8",
+    "DrawResult__19clCSSceneAccoladeTAFf",
     82.17204
    ],
    [
@@ -3521,9 +3521,9 @@
   "version": "2.6",
   "base": {
    "fn_8021C070": 136,
-   "fn_8021C778": 234,
+   "Update__19clCSSceneAccoladeTAFv": 234,
    "fn_8021D780": 47,
-   "fn_8021DAB8": 453,
+   "DrawResult__19clCSSceneAccoladeTAFf": 453,
    "fn_8021E0FC": 37,
    "fn_8021E714": 36
   },
@@ -3671,7 +3671,7 @@
     98.40741
    ],
    [
-    "fn_8022D9E4",
+    "UpdBanana__17clEFacePolyEffectFv",
     99.81328
    ]
   ],
@@ -3679,7 +3679,7 @@
   "version": "2.6",
   "base": {
    "__dt__11clEFacePolyFv": 35,
-   "fn_8022D9E4": 18
+   "UpdBanana__17clEFacePolyEffectFv": 18
   },
   "hits": [],
   "improved": []
@@ -3883,7 +3883,7 @@
   "obj": "game/FlowCardCheck_nm1",
   "fns": [
    [
-    "fn_80233310",
+    "Update__14clFlowCCBattleFv",
     98.25541
    ],
    [
@@ -3891,11 +3891,11 @@
     99.384384
    ],
    [
-    "fn_80234840",
+    "Select__17clFlowCCCharaItemFi",
     87.71867
    ],
    [
-    "fn_80234F70",
+    "Update__17clFlowCCCharaItemFv",
     98.42857
    ],
    [
@@ -3907,11 +3907,11 @@
     96.502846
    ],
    [
-    "fn_80235CD4",
+    "Select__12clFlowCCItemFi",
     97.27273
    ],
    [
-    "fn_80235FA4",
+    "Update__12clFlowCCItemFv",
     92.112724
    ],
    [
@@ -3919,7 +3919,7 @@
     96.273384
    ],
    [
-    "fn_80236CDC",
+    "Update__12clFlowCCDateFv",
     98.21706
    ],
    [
@@ -3930,16 +3930,16 @@
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80233310": 181,
+   "Update__14clFlowCCBattleFv": 181,
    "__ct__10clFlowCCGPFi": 44,
-   "fn_80234840": 409,
-   "fn_80234F70": 21,
+   "Select__17clFlowCCCharaItemFi": 409,
+   "Update__17clFlowCCCharaItemFv": 21,
    "fn_802351F4": 54,
    "__ct__17clFlowCCCharaItemFi": 218,
-   "fn_80235CD4": 47,
-   "fn_80235FA4": 134,
+   "Select__12clFlowCCItemFi": 47,
+   "Update__12clFlowCCItemFv": 134,
    "__ct__12clFlowCCItemFv": 105,
-   "fn_80236CDC": 90,
+   "Update__12clFlowCCDateFv": 90,
    "__ct__12clFlowCCDateFv": 20
   },
   "hits": [],
@@ -3987,14 +3987,14 @@
   "obj": "game/fn_80242E80",
   "fns": [
    [
-    "fn_80242E80",
+    "Update__10clMrrDisp2Fv",
     99.4
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80242E80": 12
+   "Update__10clMrrDisp2Fv": 12
   },
   "hits": [],
   "improved": []

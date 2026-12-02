@@ -31,7 +31,7 @@ extern "C" void fn_8023B318(KartChoiceOwner *self) {
     if (changed) self->selected = choice;
     if (choice == -2) {
         self->state = 4;
-        fn_8023066C(self->other);
+        Hide__12clFaceEffectFv(self->other);
     }
     switch (self->state) {
     case 0:
@@ -42,7 +42,7 @@ extern "C" void fn_8023B318(KartChoiceOwner *self) {
             self->vx = lbl_806DB978 * (lbl_806DB970[0] - self->x);
             self->vy = lbl_806DB978 * (lbl_806DB970[1] - self->y);
             self->state = 1;
-            fn_802306B0(self->other, self->selected);
+            SetMode__12clFaceEffectFi(self->other, self->selected);
         }
         break;
     case 1:
@@ -54,12 +54,12 @@ extern "C" void fn_8023B318(KartChoiceOwner *self) {
             self->x = lbl_806DB970[0];
             self->y = lbl_806DB970[1];
             self->state = 2;
-            fn_802306A0(self->other, self->selected);
+            Force__12clFaceEffectFi(self->other, self->selected);
         }
         break;
     case 2:
-        if (changed) fn_80230684(self->other, self->selected);
-        if (fn_80230644(self->other) == 1) {
+        if (changed) Request__12clFaceEffectFi(self->other, self->selected);
+        if (IsIdle__12clFaceEffectFv(self->other) == 1) {
             self->vx = lbl_806DB978 * (lbl_803DC318[self->choice][0] - self->x);
             self->vy = lbl_806DB978 * (lbl_803DC318[self->choice][1] - self->y);
             self->state = 3;
@@ -79,7 +79,7 @@ extern "C" void fn_8023B318(KartChoiceOwner *self) {
                 self->x = lbl_803DC318[self->choice][0];
                 self->y = lbl_803DC318[self->choice][1];
                 self->state = 4;
-                fn_80230678(self->other);
+                FadeOut__12clFaceEffectFv(self->other);
             }
         }
         break;

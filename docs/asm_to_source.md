@@ -92,7 +92,7 @@ and [reports/rewrite_coverage.md](reports/rewrite_coverage.md):
   plus every run in the autopipe / shapesweep / regfix result logs (570 runs,
   11-08..11-09) go to `hits_backfill.jsonl`. Automated application of the
   broad rules to the leftovers has a low yield: 2 matches (shapesweep
-  `hoist`: CardRegister_Session_Tick, fn_80231D50) and 39 partial
+  `hoist`: CardRegister_Session_Tick, Draw__10clFAllDispFv) and 39 partial
   improvements from about 1950 rule applications, against 193 landings that
   people/Codex made by picking one specific lever. The rules that are
   only ever recorded as landed (100 %) have no failed attempts on record,

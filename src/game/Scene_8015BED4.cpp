@@ -17,7 +17,7 @@ extern "C" {
 
 #pragma exceptions on
 
-void fn_8015BED4(Owner *self) {
+void Draw__15clCSSceneEndingFv(Owner *self) {
     if (!self->disabled && self->child) {
         self->child->Draw();
     }

@@ -106,7 +106,7 @@ void clFRnkDisp::Update() {
         other->x = x;
         other->y = y;
         this->other->scale = lbl_806DB990;
-        fn_80230ED8(this->other, 1);
+        Update__12clFaceEffectFUc(this->other, 1);
     }
     this->scale.p->Step();
     if (this->scale.p->Done()) {
@@ -120,7 +120,7 @@ void clFRnkDisp::Update() {
 
 void clFRnkDisp::Draw() {
     if (this->phase < 5) {
-        if (this->other) fn_80230ED4(this->other, 1);
+        if (this->other) Dummy__12clFaceEffectFv(this->other, 1);
     }
 }
 

@@ -50,12 +50,12 @@ static const char *rankingJapanese[13] = {
 #include "game/RankingDisplayDispatch_private.h"
 extern const char ranking_display_data_806CFE78[], __RTTI__14clFlowBtPlease[];
 void *__dt__14clFlowBtPleaseFv(void *, short);
-int fn_801D1890(void *);
-void fn_801D1800(void *);
+int Update__14clFlowBtPleaseFv(void *);
+void Draw__14clFlowBtPleaseFv(void *);
 #pragma force_active on
 static RankingBaseRecord rankingBase = {ranking_display_data_806CFE78, 0, 0};
 static RankingDispatch rankingDispatch = {
-    __RTTI__14clFlowBtPlease, 0, __dt__14clFlowBtPleaseFv, fn_801D1890, fn_801D1800
+    __RTTI__14clFlowBtPlease, 0, __dt__14clFlowBtPleaseFv, Update__14clFlowBtPleaseFv, Draw__14clFlowBtPleaseFv
 };
 #pragma force_active reset
 

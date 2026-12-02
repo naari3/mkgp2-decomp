@@ -126,11 +126,11 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
  CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag);
  struct ObjListSetFull;
  ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
--asm void fn_80154304(void);
-+void fn_80154304(CourseScene *self);
+-asm void Update__14clCSPartsSalesFv(void);
++void Update__14clCSPartsSalesFv(CourseScene *self);
  void fn_80154FB0(struct SprScene *self, unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
- unsigned char fn_80155398(StateObj *o);
- void fn_801553AC(CourseScene *self);
+ unsigned char IsDone__14clCSPartsSalesFv(StateObj *o);
+ void Draw__14clCSPartsSalesFv(CourseScene *self);
 @@ -1191,7 +1227,6 @@
  
  
@@ -144,7 +144,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
  
  
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80154304 = {
--    (void *)&fn_80154304, 0x00000CAC, (void *)&extab_fn_80154304
+-    (void *)&Update__14clCSPartsSalesFv, 0x00000CAC, (void *)&extab_fn_80154304
 -};
  
  
@@ -153,7 +153,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
      return o;
  }
  
--extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
+-extern "C" asm void Update__14clCSPartsSalesFv(void) { /* 0x80154304 size:0xCAC */
 -    nofralloc
 -    stwu r1, -0x80(r1)
 -    mflr r0
@@ -1110,7 +1110,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +}
 +
 +#pragma use_lmw_stmw on
-+extern "C" void fn_80154304(CourseScene *self) {
++extern "C" void Update__14clCSPartsSalesFv(CourseScene *self) {
 +    void *jobj;
 +    int i;
 +    SprNodeBase *e;

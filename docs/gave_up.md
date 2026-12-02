@@ -95,10 +95,10 @@ it marks a TU rodata start.
 
 ## R2 wind-down 2026-11-08 11:45
 
-- **fn_801661FC** (game/Scene_801661FC, 100%): the matching source keeps the owned read-only data and passes all three name lookups directly to the label renderer. See the resolved row above.
+- **Update__20clCSPartsGetItemTestFv** (game/Scene_801661FC, 100%): the matching source keeps the owned read-only data and passes all three name lookups directly to the label renderer. See the resolved row above.
 - Parked with notes in the queue (cperm/declsweep/pragmasweep gave 0):
   fn_801BAA88 leftovers (Nb80425), fn_80222968 (N139eab),
-  VoiceEvent_PushRace (N6e2d04), fn_801E9E74 (N5f265a).
+  VoiceEvent_PushRace (N6e2d04), Update__20clEnemyThinkBoxVSsvrFv (N5f265a).
 
 ## Control-flow / branch shape
 
@@ -230,7 +230,7 @@ getter / setter shapes; `batch` mode). Hits per pass:
 
 | pass | targets | fns | hits |
 | --- | --- | --- | --- |
-| 1 | >= 99%, all moves | 77 | 2 landed: fn_80231D50 (float literal into a local), CardRegister_Session_Tick (`flag = x != 1` local, TU Matching) |
+| 1 | >= 99%, all moves | 77 | 2 landed: Draw__10clFAllDispFv (float literal into a local), CardRegister_Session_Tick (`flag = x != 1` local, TU Matching) |
 | 2 | 97-100%, opcode-identical (register-only) diffs, mwccdbg ranking | 116 | 0 |
 | 3 | 97-100%, the 34 with opcode diffs, all moves | 34 | 0 |
 
@@ -240,7 +240,7 @@ docs/sweeps/shapesweep/):
 - `Sci2Card_BuildItemGetReceiptLine` 98.80 -> 99.47: wrap `fn_801D5DE8(player) - count` (SOLVED 11-09 394b90b by tools/regfix.py: no inline + solved decl order)
   in a two-level inline. 7 rows are left: `ordinary` (target r25) and `remaining` (target r23) are swapped.
   Decl order (2000 orders) and statement order make no difference. File: Sci2Card_BuildItemGetReceiptLine_99.47.c
-- `fn_8021DAB8` 100 -> 8 diff lines: `Id(isJapanese())` on both calls plus a layered helper on `3.0f * x14`. File: fn_8021DAB8_8lines.cpp
+- `DrawResult__19clCSSceneAccoladeTAFf` 100 -> 8 diff lines: `Id(isJapanese())` on both calls plus a layered helper on `3.0f * x14`. File: fn_8021DAB8_8lines.cpp
 - `AI_CalcRivalAvoidance` 122 -> 74, `KartPhysics_ApplyCollisionForce` 70 -> 50,
   `PhysicsState_WallCollisionCheck` 118 -> 90, `fn_801826F8` 190 -> 115 (shape helpers; these read as fakematches as they stand).
 - `fn_8019EB9C`: 12 -> 9 lines with opt_propagation off and 30 -> 20 without a pragma. A setter with
@@ -254,7 +254,7 @@ diffs, the inline-argument-order moves alone did not reach 100 in this pass.
 - `fn_80148A44` (HudResSet ctor): landed 2026-12-01 at 100% (14e773c), see docs/regalloc_patterns.md section 120.
 
 ### DbgMenu TU real extent (structure lead, 11-09)
-`game/DbgMenu.cpp` is Matching since the extab fix (all `new` sites written as `new T(...)`, `ResCtrl` with an out-of-line ctor and an empty inline dtor, declared extab order). It still does not own its vtables: the target data 0x8041C990..0x8041CBA8 is one run of RTTI vtables (`{RTTI ptr, 0, Update, Render, Dtor}` plus 0xC base lists pointing at 0x806CF344 = MenuSceneBase RTTI), from the DbgMenu class (SpriteViewerScene_vtable_8041C99C, virtuals DbgMenu_HandleInput / DbgMenu_TickSubScene / DbgMenu_Dtor) to the scene 01 class (__vt__15clHidaka_test00). So the original TU runs from DbgMenu_Dtor (0x800CE4C4, now `game/DbgMenu_Dtor.c`) to fn_800D2BE4 and was built with `-RTTI on`; every hand-written `XXX_Dtor(self, flag)` / `self->vt = lbl_...` in the file is a real virtual destructor. Converting the classes one by one (see `src/game/EnmyFaceEffect.cpp` for the RTTI/vtable renames) would let the TU own .data and .sdata 0x806CF33C.. and drop the two `active:` renames that keep DbgMenu_TickSubScene / DbgMenu_HandleInput alive.
+`game/DbgMenu.cpp` is Matching since the extab fix (all `new` sites written as `new T(...)`, `ResCtrl` with an out-of-line ctor and an empty inline dtor, declared extab order). It still does not own its vtables: the target data 0x8041C990..0x8041CBA8 is one run of RTTI vtables (`{RTTI ptr, 0, Update, Render, Dtor}` plus 0xC base lists pointing at 0x806CF344 = MenuSceneBase RTTI), from the DbgMenu class (SpriteViewerScene_vtable_8041C99C, virtuals DbgMenu_HandleInput / DbgMenu_TickSubScene / DbgMenu_Dtor) to the scene 01 class (__vt__15clHidaka_test00). So the original TU runs from DbgMenu_Dtor (0x800CE4C4, now `game/DbgMenu_Dtor.c`) to Update__13clHidaka_baseFv and was built with `-RTTI on`; every hand-written `XXX_Dtor(self, flag)` / `self->vt = lbl_...` in the file is a real virtual destructor. Converting the classes one by one (see `src/game/EnmyFaceEffect.cpp` for the RTTI/vtable renames) would let the TU own .data and .sdata 0x806CF33C.. and drop the two `active:` renames that keep DbgMenu_TickSubScene / DbgMenu_HandleInput alive.
 
 ### CoinChallenge TU (merged 11-09)
 `game/CoinChallenge.cpp` = Draw, Update, dtor, ctor of `clCGameYI : clCGame : clJobRunner` (.text 0x802143E4..0x802151C8), GC/2.6 `-inline deferred -RTTI on -rostr`, Matching; it owns the course tables, vtable, RTTI and names. Left: the float pool 0x806DAE20..0x806DAE58 is this TU's too, but the target order is 0.8, 1.0, 0.1 while Update loads 0.8, 0.1, 1.0 (inline helper, named local, dead use and compare-polarity variants all keep 0.1 first), so .sdata2 past the "clCGame" name stays with the shared pool. `CoinChallenge_rodata_803C3DD8` (icon positions) is also read by ScoreDisplay_Init in anon_802151C8.cpp: the TU may continue past 0x802151C8.

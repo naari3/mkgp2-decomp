@@ -980,7 +980,7 @@ extern char ResultPart_vtable_80490A58[];
 extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
 
-void fn_8015CB24(VObj *p) {
+void Destroy__15clCSSceneEndingFv(VObj *p) {
     delete p;
 }
 
@@ -1025,7 +1025,7 @@ unsigned char fn_8015E84C(Obj8015E804 *o) {
 }
 
 
-void fn_80160364(VObj *p) {
+void Finish__17clCSPartsGetTitleFv(VObj *p) {
     delete p;
 }
 
@@ -1099,7 +1099,7 @@ typedef struct {
     float alpha;
 } ResultScreen;
 
-void fn_8015F0FC(ResultScreen *s) {
+void Draw__17clCSPartsGetTitleFv(ResultScreen *s) {
     int i;
     if (s->state == 99) return;
     for (i = 0; i < 3; i++) {

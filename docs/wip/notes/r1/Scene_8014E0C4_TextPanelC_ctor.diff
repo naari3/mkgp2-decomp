@@ -21,14 +21,14 @@ index 21c0389..d9a3988 100644
  extern unsigned int g_kartStartSlot;
  extern unsigned int lbl_806D7F68;
 @@ -1079,7 +1079,7 @@ Base *__dt__14clCSPartsRogo2Fv(Base *self, short flag);
- void fn_8014FEC4(VObj *p);
- void fn_8014FEFC(TextPanelB *self);
- void fn_80150004(TextPanel *self);
+ void Release__14clCSPartsRogo2Fv(VObj *p);
+ void Draw__14clCSPartsRogo2Fv(TextPanelB *self);
+ void Update__14clCSPartsRogo2Fv(TextPanel *self);
 -asm void __ct__14clCSPartsRogo2Fii(void);
 +extern "C" void __ct__10TextPanelCFii(void);
  asm void fn_801502AC(void);
  asm void fn_8015061C(void);
- unsigned char fn_80150924(unsigned char *o);
+ unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o);
 @@ -1159,7 +1159,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
  
  
@@ -47,7 +47,7 @@ index 21c0389..d9a3988 100644
  __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801502AC = {
      (void *)&fn_801502AC, 0x00000370, (void *)&extab_fn_801502AC
  };
-@@ -2271,7 +2267,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
+@@ -2271,7 +2267,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x960 */
      beq fn_8014E804_L_8014F054
      li r4, 0x0
      li r5, 0x0
@@ -56,7 +56,7 @@ index 21c0389..d9a3988 100644
      fn_8014E804_L_8014F054:
      stw r29, 0x8(r31)
      b fn_8014E804_L_8014F07C
-@@ -2282,7 +2278,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
+@@ -2282,7 +2278,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x960 */
      beq fn_8014E804_L_8014F078
      li r4, 0x0
      li r5, 0x1
@@ -65,7 +65,7 @@ index 21c0389..d9a3988 100644
      fn_8014E804_L_8014F078:
      stw r29, 0x8(r31)
      fn_8014E804_L_8014F07C:
-@@ -2295,7 +2291,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
+@@ -2295,7 +2291,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x960 */
      beq fn_8014E804_L_8014F0A4
      li r4, 0x1
      li r5, 0x0
@@ -74,7 +74,7 @@ index 21c0389..d9a3988 100644
      fn_8014E804_L_8014F0A4:
      stw r29, 0x8(r31)
      b fn_8014E804_L_8014F114
-@@ -2305,7 +2301,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
+@@ -2305,7 +2301,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x960 */
      beq fn_8014E804_L_8014F0C8
      li r4, 0x2
      li r5, 0x2
@@ -83,7 +83,7 @@ index 21c0389..d9a3988 100644
      fn_8014E804_L_8014F0C8:
      stw r29, 0x8(r31)
      b fn_8014E804_L_8014F114
-@@ -2315,7 +2311,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
+@@ -2315,7 +2311,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x960 */
      beq fn_8014E804_L_8014F0EC
      li r4, 0x3
      li r5, 0x1
@@ -92,7 +92,7 @@ index 21c0389..d9a3988 100644
      fn_8014E804_L_8014F0EC:
      stw r29, 0x8(r31)
      b fn_8014E804_L_8014F114
-@@ -2839,128 +2835,68 @@ extern "C" void fn_80150004(TextPanel *self) {
+@@ -2839,128 +2835,68 @@ extern "C" void Update__14clCSPartsRogo2Fv(TextPanel *self) {
      }
  }
  

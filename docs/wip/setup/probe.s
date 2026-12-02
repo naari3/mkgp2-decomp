@@ -149,7 +149,7 @@
 .endfn fn_8013D660
 
 # .text:0x1BC | size: 0x98
-.fn fn_8013D66C, global
+.fn Draw__9clCSModelFv, global
 /* 000001BC 000001FC  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 000001C0 00000200  7C 08 02 A6 */	mflr r0
 /* 000001C4 00000204  90 01 00 14 */	stw r0, 0x14(r1)
@@ -189,7 +189,7 @@
 /* 00000248 00000288  7C 08 03 A6 */	mtlr r0
 /* 0000024C 0000028C  38 21 00 10 */	addi r1, r1, 0x10
 /* 00000250 00000290  4E 80 00 20 */	blr
-.endfn fn_8013D66C
+.endfn Draw__9clCSModelFv
 
 # .text:0x254 | size: 0x34
 .fn fn_8013D704, global
@@ -591,9 +591,9 @@
 .endfn dtor_8013DCBC
 
 # .text:0x774 | size: 0x4
-.fn fn_8013DD04, global
+.fn Draw__18clCSModelInterfaceFv, global
 /* 00000774 000007B4  4E 80 00 20 */	blr
-.endfn fn_8013DD04
+.endfn Draw__18clCSModelInterfaceFv
 
 # .text:0x778 | size: 0x30
 .fn fn_8013DD08, weak
@@ -1129,7 +1129,7 @@
 
 # extabindex:0x48 | size: 0xC
 .obj "@69", local
-	.4byte fn_8013D66C
+	.4byte Draw__9clCSModelFv
 	.4byte 0x00000098
 	.4byte "@68"
 .endobj "@69"

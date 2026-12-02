@@ -184,11 +184,11 @@ static inline void ResetEffects(clEnemyThink *self, int category) {
 }
 
 extern "C" {
-extern unsigned char fn_801E9290(int);
+extern unsigned char IsIdle__15clEnemyItemDeguFv(int);
 extern int ItemHolder_GetItemType(void *holder);
 extern void SoundObj_PlaySE(void *sound, int seId);
 extern int KartItem_CancelIfNotForced(void *item);
-extern void fn_801E9094(void *holder);
+extern void Cancel__15clEnemyItemDeguFv(void *holder);
 
 }
 struct AICollisionStatus {
@@ -901,7 +901,7 @@ int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
         fn_801EC7F0(self->run.p, 1);
         return 1;
     case 2:
-        fn_801E9094(self->item.p);
+        Cancel__15clEnemyItemDeguFv(self->item.p);
         break;
     }
     fn_801DF010(self->steering.p, item, incoming);
@@ -943,7 +943,7 @@ int clEnemyThink::Collide(AICollisionDriver *other) {
 /* 0x801E6670, 0x801E65B8 */
 int clEnemyThink::CancelItem() {
     int result = KartItem_CancelIfNotForced(driver.p);
-    fn_801E9094(item.p);
+    Cancel__15clEnemyItemDeguFv(item.p);
     return result;
 }
 
@@ -968,7 +968,7 @@ unsigned int clEnemyThink::GrantItem(int itemId, unsigned char force) {
 /* 0x801E6594 */
 extern "C" {
 unsigned char fn_801E6594(clEnemyThink *self) {
-    return fn_801E9290((int)self->item.p);
+    return IsIdle__15clEnemyItemDeguFv((int)self->item.p);
 }
 }
 

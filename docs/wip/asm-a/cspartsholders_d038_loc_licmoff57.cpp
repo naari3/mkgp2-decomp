@@ -91,7 +91,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 }
 
 
-extern "C" void fn_8014CE74(VObj *p) {
+extern "C" void Destroy__17clCSSceneAccoladeFv(VObj *p) {
     delete p;
 }
 

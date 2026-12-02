@@ -105,7 +105,7 @@ int Object_DriveAnimMatrix(CharaNormal*);
 int Object_SetAnimBinding(CharaNormal*, CharaMatrix*, CharaJoint*);
 void fn_8021A660(CharaModel*, float, float, float);
 void fn_8021A71C(CharaModel*, float, float, float);
-void fn_8021A9E8(CharaModel*);
+void Update__16clCSOrgKartModelFv(CharaModel*);
 void __assert(const char*, int, const char*);
 void HSD_JObjSetupMatrixSub(CharaJoint*);
 }
@@ -349,7 +349,7 @@ extern "C" int clFlowChara_Update(CharaView* self)
     } else if (self->models[self->selection] && self->joint) {
         CharaMatrix* matrix = CharaJointMatrix(self->joint);
         self->models[self->selection]->matrix = matrix;
-        fn_8021A9E8(self->models[self->selection]);
+        Update__16clCSOrgKartModelFv(self->models[self->selection]);
     }
     return -1;
 }

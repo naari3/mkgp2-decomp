@@ -24,14 +24,14 @@ index 8777e0e..0936168 100644
  extern void Scene3D_Init();
  extern void SceneModel_Init();
  void clNormal3D_Exec(void *o);
-@@ -1078,7 +1078,7 @@ void fn_8014FEC4(VObj *p);
- void fn_8014FEFC(TextPanelB *self);
- void fn_80150004(TextPanel *self);
+@@ -1078,7 +1078,7 @@ void Release__14clCSPartsRogo2Fv(VObj *p);
+ void Draw__14clCSPartsRogo2Fv(TextPanelB *self);
+ void Update__14clCSPartsRogo2Fv(TextPanel *self);
  asm void __ct__14clCSPartsRogo2Fii(void);
 -asm void fn_801502AC(void);
 +void fn_801502AC(RaceScene *self, int part);
  asm void fn_8015061C(void);
- unsigned char fn_80150924(unsigned char *o);
+ unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o);
  RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
 @@ -2955,245 +2955,160 @@ extern "C" asm void __ct__14clCSPartsRogo2Fii(void) { /* 0x801500F4 size:0x1B8 */
      blr

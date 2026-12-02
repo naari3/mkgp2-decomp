@@ -7,7 +7,7 @@ Source: Codex worker cxc_r_u5_scene166_20261105 (gpt-6.1-sol/medium) + coordinat
 ## c3_n3_scene16_20261105
 Source: Codex worker c3_n3_scene16_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 5568 B.
 
-2026-11-05 c3_n3_scene16: fn_801661FC 98.71% with icon8 as if/else; the only residual is a 3-way callee-saved rotation (target strings=r31, p=r30, this=r29). Alias, free-function and direct-global variants do not move it; it likely needs a TU-owned rodata pool base.
+2026-11-05 c3_n3_scene16: Update__20clCSPartsGetItemTestFv 98.71% with icon8 as if/else; the only residual is a 3-way callee-saved rotation (target strings=r31, p=r30, this=r29). Alias, free-function and direct-global variants do not move it; it likely needs a TU-owned rodata pool base.
 
 ## c23_u41_20261109
 Source: Codex worker c23_u41_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

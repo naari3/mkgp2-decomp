@@ -92,7 +92,7 @@ RumbleUpdate 80169A14 / shutdown 80169C44: fn_801DAEC0()->inline_member_setter(r
 ## c7_s27_20261105
 Source: Codex worker c7_s27_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1484 B.
 
-fn_8019618C: external named zero in the facing compare let CW retain it in f2 through an inlined free-slot scan, deleting the target later zero load (99.690025%, -4 B). Using literal 0.0f only for the facing compare leaves the assignment using the named external. Standard postprocess_sdata2 maps the compiler literal to lbl_806D9570; all text/EH becomes exact. Coordinator full link and DOL SHA-1 passed, with both lbl_806D9570 symbols SHN_UNDEF and no retained extra constant.
+Update__11clWCBlossomFv: external named zero in the facing compare let CW retain it in f2 through an inlined free-slot scan, deleting the target later zero load (99.690025%, -4 B). Using literal 0.0f only for the facing compare leaves the assignment using the named external. Standard postprocess_sdata2 maps the compiler literal to lbl_806D9570; all text/EH becomes exact. Coordinator full link and DOL SHA-1 passed, with both lbl_806D9570 symbols SHN_UNDEF and no retained extra constant.
 
 ## c7_s6_20261105
 Source: Codex worker c7_s6_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 1596 B.
@@ -327,7 +327,7 @@ c18_u198 HandleWpType801DE848 improves99.5614->99.82456 by first=1.1f*wave+0.1f;
 ## c18_u208_20261107
 Source: Codex worker c18_u208_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 596 B.
 
-c18_u208: fn_8018A418 (596B) reaches100% from99.79866 with static inline float AdvanceFrameTime(Frame *frame,float step){step=frame->time+step;frame->time=step;return step;} called in both timer branches with1.0f. Pointer-owned load/store plus step-parameter reuse preserves field-loadf2/incrementf1 order and emits sumf1, fixing six result/compare/store operands. Prior c12/c16 by-value increment helper and direct expression initialization reversed loads and regressed; this pointer-mutating helper is structurally distinct. Text596/extab8/index12 all100, existing TU Matching; source edge and original-address linked ELF ranges exact; coordinator full DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. No shared pool/split/header/EH metadata changes.
+c18_u208: Update__12clPacnflowerFv (596B) reaches100% from99.79866 with static inline float AdvanceFrameTime(Frame *frame,float step){step=frame->time+step;frame->time=step;return step;} called in both timer branches with1.0f. Pointer-owned load/store plus step-parameter reuse preserves field-loadf2/incrementf1 order and emits sumf1, fixing six result/compare/store operands. Prior c12/c16 by-value increment helper and direct expression initialization reversed loads and regressed; this pointer-mutating helper is structurally distinct. Text596/extab8/index12 all100, existing TU Matching; source edge and original-address linked ELF ranges exact; coordinator full DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. No shared pool/split/header/EH metadata changes.
 
 ## c18_u233_20261107
 Source: Codex worker c18_u233_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

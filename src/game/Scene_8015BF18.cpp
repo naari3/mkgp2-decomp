@@ -34,7 +34,7 @@ inline ResultIntro::ResultIntro(int i) {
     fade.mode=2; fade.SetSize(lbl_806D867C,lbl_806D8680);
     fade.Show(lbl_806D866C,lbl_806D8670,lbl_806D8674); fade.SetColor(0xff);
 }
-extern "C" void fn_8015BF18(ResultSequence *self) {
+extern "C" void Update__15clCSSceneEndingFv(ResultSequence *self) {
     if(self->done) return;
     if(!self->part) {
         if(!IsCardValid()) {

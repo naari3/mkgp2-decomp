@@ -1054,7 +1054,7 @@ index 5f6e567..0856e65 100644
 -        if (self->timer >= 5) { self->timer = 0; self->state = 1; }
 +namespace course_draw {
 +extern "C" {
-+void fn_801CF188(ItemSelectView *self)
++void Draw__12clFlowCourseFv(ItemSelectView *self)
 +{
 +    LinkBanner *b;
 +    int i;
@@ -2107,7 +2107,7 @@ index c858541..0000000
 -extern void fn_801A0004(Sprite *s);
 -extern void fn_8011FAFC(void *ctrl, int layer);
 -
--void fn_801CF188(ItemSelectView *self)
+-void Draw__12clFlowCourseFv(ItemSelectView *self)
 -{
 -    LinkBanner *b;
 -    int i;
@@ -2182,7 +2182,7 @@ index 95d2beb..da7bb7c 100644
 +    "__ct__12clFlowCourseFv": "clFlowCourse_Init",
 +    "__dt__12clFlowCourseFv": "clFlowCourse_Dtor",
 +    "Update__12clFlowCourseFv": "clFlowCourse_Update",
-+    "Draw__12clFlowCourseFv": "fn_801CF188",
++    "Draw__12clFlowCourseFv": "Draw__12clFlowCourseFv",
 +    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
 +    "__dt__13clFlowProcessFv": "__dt__13clFlowProcessFv",
      "__ct__12CourseSpriteFiii": "Sprite_InitWithAnim",

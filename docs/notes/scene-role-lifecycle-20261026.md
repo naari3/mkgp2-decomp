@@ -1,16 +1,16 @@
 # Scene role lifecycle — native matching (2026-10-26)
 
-## Update: fn_8024D02C, 220 bytes
+## Update: Update__14clRsContinue00Fv, 220 bytes
 
 First native structural approach matches text220/EH8/index12 completely. Existing FlowSceneList from FlowScene.h supplies signed entries.count at+4 and actual virtual Update at slot0xC. Narrow owner/result views describe only target-observed fields; no live Ghidra type lookup performed. External RTTI descriptor arrays of8 bytes reproduce SDA21 addresses. The established nullable RankLog getter preserves redundant target null branches without permutation search. Actual source link and full DOL SHA-1 must be independently verified on main; no ASM or manual EH used.
 
-## Native lifetime trio: fn_8024D108..8024D244, 316 bytes
+## Native lifetime trio: Destroy__14clRsContinue00Fv..8024D244, 316 bytes
 
 All3 match the first structural approach: canonical VObject virtual deletion56B; true new-expression60B with target-observed0x14 allocation and external constructor symbol bridge; actual owner destructor200B using an inline polymorphic base and canonical VHolder<FlowSceneList> member at+8. The member's throw() specification naturally emits the40B SPECIFICATION/ACTIVECATCHBLOCK unexpected island; the owner itself has no throw() specification. Base/owner vptr identities bridge to __vt__16clSceneInterface/lbl_804EEFA4. Compiler-generated EH sizes8/24/40 and12B indices all100. Empty extab_padding activates existing symbol-rename machinery, not manual EH metadata. Shared FlowScene.h unchanged; no live type query, ASM or manual payload.
 
-## Render: fn_8024CFE8, 68 bytes
+## Render: Draw__14clRsContinue00Fv, 68 bytes
 
-Render fn_8024CFE8 (68B) also matches first native approach. FlowSceneList::Draw supplies slot0x10 r12/r12 dispatch; byte finished+4 guards child+8, then HSD_StateInvalidate(~0U). Automatic EH8/index12 match completely. Canonical shared header unchanged, target-observed owner view only, no live type query, ASM or manual EH.
+Render Draw__14clRsContinue00Fv (68B) also matches first native approach. FlowSceneList::Draw supplies slot0x10 r12/r12 dispatch; byte finished+4 guards child+8, then HSD_StateInvalidate(~0U). Automatic EH8/index12 match completely. Canonical shared header unchanged, target-observed owner view only, no live type query, ASM or manual EH.
 
 ## Synchronization boundary
 

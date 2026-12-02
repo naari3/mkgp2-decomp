@@ -19,7 +19,7 @@
 {"t": "2026-11-08T06:59:35.697307Z", "who": "R5", "op": "take", "id": "Q172"}
 {"t": "2026-11-08T07:19:12.261454Z", "who": "R5", "op": "done", "id": "Q172", "note": "0098b46"}
 {"t": "2026-11-08T07:19:38.258972Z", "who": "R5", "op": "add", "id": "N2fe404", "text": "__ct__11clDKOstrichFv (Jungle16A ctor) | game/mapeffect/Jungle16ACtor | 99.79 | vtable/pool HA regs r6/r3 vs r3/r5; R5 11-08: pool pointer forms, implicit/inline/out-of-line base ctor: no (see gave_up)"}
-{"t": "2026-11-08T07:19:38.332283Z", "who": "R5", "op": "add", "id": "N541c09", "text": "fn_80219538 (MinimapHud::UpdateMarkers) | game/anon_80218F40_nm1_tail | 97.61 | GPR colouring across the marker loop (see gave_up); not retried by R5"}
+{"t": "2026-11-08T07:19:38.332283Z", "who": "R5", "op": "add", "id": "N541c09", "text": "UpdateMarkers__9clCrsDispFv (MinimapHud::UpdateMarkers) | game/anon_80218F40_nm1_tail | 97.61 | GPR colouring across the marker loop (see gave_up); not retried by R5"}
 {"t": "2026-11-08T07:19:43.963432Z", "who": "R5", "op": "take", "id": "Q183"}
 {"t": "2026-11-08T07:20:16.496575Z", "who": "R5", "op": "release", "id": "Q183", "note": ""}
 {"t": "2026-11-08T07:20:43.892262Z", "who": "R5", "op": "take", "id": "N541c09"}
@@ -28,7 +28,7 @@
 {"t": "2026-11-08T08:28:35.955484Z", "who": "R5", "op": "take", "id": "N4222f8"}
 {"t": "2026-11-08T08:28:51.220624Z", "who": "R5", "op": "park", "id": "N4222f8", "note": "R5 08:40: v2 patch 6 lines; remaining diff = .data section anchor Scene_8014E0C4_data_8048F178 loaded at entry -> needs TU to own .data 0x8048F178.. as statics (see wip/racescene_ctor/README.md)"}
 {"t": "2026-11-08T09:29:45.181029Z", "who": "R5", "op": "done", "id": "N4222f8", "note": "bebabda", "force": true}
-{"t": "2026-11-08T09:29:45.270578Z", "who": "R5", "op": "add", "id": "N50d29b", "text": "fn_80154304 (CourseScene update) | game/Scene_8014E0C4 | asm"}
+{"t": "2026-11-08T09:29:45.270578Z", "who": "R5", "op": "add", "id": "N50d29b", "text": "Update__14clCSPartsSalesFv (CourseScene update) | game/Scene_8014E0C4 | asm"}
 {"t": "2026-11-08T09:30:08.377968Z", "who": "R5", "op": "take", "id": "N1f1846"}
 {"t": "2026-11-08T09:30:44.309782Z", "who": "R5", "op": "release", "id": "N1f1846", "note": "onmoko claim #2898; too big for the remaining takeover window"}
 {"t": "2026-11-08T09:31:37.687078Z", "who": "R5", "op": "take", "id": "N7c9abf"}

@@ -13,14 +13,14 @@ extern const float lbl_806DC1D8;
 extern char HudManagerLife_data_806D0A38[8];
 extern char s_clCDispInterface[8];
 void *fn_80271340(void *p, int offset, void *from, void *to, int rethrow);
-void fn_802524A0(void *gauge, float v);
+void SetValue__9clTimDispFf(void *gauge, float v);
 void fn_8020ED30(FlowSceneList *list);
 void fn_80121210(void);
 }
 
 void HudManager::SetSpeed(float v) {
     if (parts[6]) {
-        fn_802524A0(fn_80271340(parts[6], 0, HudManagerLife_data_806D0A38, s_clCDispInterface, 0), v);
+        SetValue__9clTimDispFf(fn_80271340(parts[6], 0, HudManagerLife_data_806D0A38, s_clCDispInterface, 0), v);
     }
     timeLeft = v;
     if (timeLeft <= lbl_806DC1C8 && timeLeft > lbl_806DC1CC && warnSecond < 0) {

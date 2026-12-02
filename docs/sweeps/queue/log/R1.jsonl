@@ -30,7 +30,7 @@
 {"t": "2026-11-08T10:37:42.075524Z", "who": "R1", "op": "park", "id": "N551ab9", "note": "R1 11-08 10:40: landed f83c2f9 (assign-in-args). Left: param/round coloring swap + kart*4 r27 vs r24 in VSInitialSpeed; decl sweep + cperm 136k iters no gain"}
 {"t": "2026-11-08T11:00:22.485488Z", "who": "R1", "op": "take", "id": "N50d29b"}
 {"t": "2026-11-08T11:00:37.775693Z", "who": "R1", "op": "park", "id": "N50d29b", "note": "R1 11-08 11:00: 184->30 lines, wip/scene_fn_80154304/fn_80154304_r1_on_f83c2f9.patch + README (VObjPair::Tick inline member fixed most). Left: ev-table addi vs lfs f31 order, purge loop regs"}
-{"t": "2026-11-08T11:00:42.292276Z", "who": "R1", "op": "add", "id": "Na1469c", "text": "fn_8014E804 (attract flow update) | game/Scene_8014E0C4 | asm | C++ draft 1 reg swap (case 7 AttractScene r30 vs NamCam r29)"}
+{"t": "2026-11-08T11:00:42.292276Z", "who": "R1", "op": "add", "id": "Na1469c", "text": "Update__16clCSSceneAttractFv (attract flow update) | game/Scene_8014E0C4 | asm | C++ draft 1 reg swap (case 7 AttractScene r30 vs NamCam r29)"}
 {"t": "2026-11-08T11:00:46.663765Z", "who": "R1", "op": "take", "id": "Na1469c"}
 {"t": "2026-11-08T11:01:02.161129Z", "who": "R1", "op": "park", "id": "Na1469c", "note": "R1 11-08 11:00: wip/scene_8014E804_wip_r1_on_9770d56.patch (R4 patch rebased; splits .data end 0x8048FE08). case-7 local/cast variants + cperm 10k iters: no gain"}
 {"t": "2026-11-08T11:01:11.725056Z", "who": "R1", "op": "take", "id": "N864b5e"}

@@ -1,13 +1,13 @@
-Q001|fn_8024D3D4 (ContinueSceneTick) | game/ContinueSceneTick | 99.87 | credits/alternate r29/r28 swapped; R5 2026-11-08 tried pragmasweep --set all (best 12 lines, = base), 48 decl orders, types, short cperm: nothing
+Q001|Update__16clRsContinueTaskFv (ContinueSceneTick) | game/ContinueSceneTick | 99.87 | credits/alternate r29/r28 swapped; R5 2026-11-08 tried pragmasweep --set all (best 12 lines, = base), 48 decl orders, types, short cperm: nothing
 Q002|__THPHuffDecode | thp/THPDec | 99.71 | Register allocation / scheduling only
 Q003|fn_8029B54C | thp/THPDec | 99.97 | one reg: vs computed into r23 then clrlwi to r26 (target subf straight into r26); vs/hs decl position sweeps + swapped calc did not fix (R4)
 Q004|ClRomTable_PurgeAll | game/ClRomTable_PurgeAll | 99.70 | Register allocation / scheduling only
 Q005|fn_801F1EE0, fn_801F2400 (fn_801F230C done 2ed893f) | game/Menu801F0CC0 |  | Register allocation / scheduling only
-Q006|fn_8018E538 | game/objview/fn_8018E538 | 99.42 | Register allocation / scheduling only
+Q006|Draw__16clRBShootingStarFv | game/objview/fn_8018E538 | 99.42 | Register allocation / scheduling only
 Q007|CardData_InitDefaults | game/CardData_InitDefaults | 99.92 | epilogue
-Q008|fn_801E96BC | game/fn_801E96BC | 99.85 | Register allocation / scheduling only
+Q008|Update__20clEnemyThinkBoxVScliFv | game/fn_801E96BC | 99.85 | Register allocation / scheduling only
 Q009|SpecialFaceMesh_Dtor | game/SpecialFaceMesh_Dtor | 99.46 | Register allocation / scheduling only
-Q010|AI_PerKartUpdate, fn_801E9CBC | game/AI_PerKartUpdate, game/fn_801E9CBC |  | Register allocation / scheduling only
+Q010|AI_PerKartUpdate, UpdateKart__20clEnemyThinkBoxVSsvrFi | game/AI_PerKartUpdate, game/fn_801E9CBC |  | Register allocation / scheduling only
 Q011|SwitchTest_Page | game/SwitchTest_Page | 99.91 | Register allocation / scheduling only
 Q012|fn_801DABFC | game/fn_801DABFC | 99.20 | Register allocation / scheduling only
 Q013|EffectItemChainIndicator_Tick | game/EffectItemChainIndicator_Tick | 99.70 | Register allocation / scheduling only
@@ -18,7 +18,7 @@ Q017|RivalRun_RivalInit | game/RivalRun.c | asm | Register allocation / scheduli
 Q018|RivalRun_UpdatePathFollower | game/RivalRun.c | asm | Register allocation / scheduling only
 Q019|RivalRun_CalcPathDistance | game/RivalRun.c | asm | Register allocation / scheduling only
 Q020|fn_801F6588 | game/OverlayViewSetup | 99.46 | Register allocation / scheduling only
-Q021|fn_80162D90 | game/Scene_80162D90 | 99.82 | Register allocation / scheduling only (asm-A: TitleTracker local t gets r31, target r30; decl/inline variants no gain)
+Q021|Poll__19clCSPartsYNWindowNRFv | game/Scene_80162D90 | 99.82 | Register allocation / scheduling only (asm-A: TitleTracker local t gets r31, target r30; decl/inline variants no gain)
 Q022|fn_8017CE1C | game/mapobject/fn_8017CE1C | 99.98 | Register allocation / scheduling only
 Q023|fn_8017EFFC | game/miyazakiconsole/fn_8017EFFC | 97.79 | Register allocation / scheduling only
 Q024|fn_8017BCF8 | game/mapobject/fn_8017BCF8 | 99.28 | Register allocation / scheduling only (asm-A: target keeps 0.0f in f0 across LoadSegment copies; pragmasweep k2 none)
@@ -33,16 +33,16 @@ Q032|KartShellRibbonDraw | game/KartShellRibbonDraw | 99.91 | Register allocatio
 Q033|fn_8023A148 | game/fn_8023A148 | 99.44 | Register allocation / scheduling only
 Q034|fn_8023AC14 | game/ItemSelectChoiceUpdate | 97.91 | Register allocation / scheduling only
 Q035|fn_801D2F0C | game/anon_801D2F0C | 99.91 | Register allocation / scheduling only
-Q036|fn_80242E80 | game/fn_80242E80 | 99.40 | Register allocation / scheduling only
-Q037|fn_80228394 | game/DNFlash_nm2 | 94.60 | Register allocation / scheduling only
+Q036|Update__10clMrrDisp2Fv | game/fn_80242E80 | 99.40 | Register allocation / scheduling only
+Q037|Spawn__9clDNFlashFv | game/DNFlash_nm2 | 94.60 | Register allocation / scheduling only
 Q038|SpriteGroup_CreateOrInit | game/SpriteGroupCreate | 95.65 | Register allocation / scheduling only
-Q039|fn_80245E6C | game/HudFlow20Update | 98.92 | Register allocation / scheduling only
-Q040|fn_80246988 | game/RaceDigitLap | 99.90 | Register allocation / scheduling only
+Q039|Update__8clNoDispFv | game/HudFlow20Update | 98.92 | Register allocation / scheduling only
+Q040|SetLapTime__9clRecDispFif | game/RaceDigitLap | 99.90 | Register allocation / scheduling only
 Q041|fn_80243C70 | game/ItemPanelDraw | 99.97 | Register allocation / scheduling only
 Q042|__dt__9clCrsDispFv (MinimapHud dtor) | game/anon_80218F40_nm2 | 99.08 | Register allocation / scheduling only
-Q043|fn_8021B68C (TeamIconRow::Update) | game/anon_8021B568_nm1 | 98.84 | Register allocation / scheduling only
+Q043|Update__21clCSPartsContPlayerBTFv (TeamIconRow::Update) | game/anon_8021B568_nm1 | 98.84 | Register allocation / scheduling only
 Q044|PCBCheck_ProcessLinks | game/PCBCheckProcess | 99.90 | Register allocation / scheduling only
-Q045|fn_80219538 (MinimapHud::UpdateMarkers) | game/anon_80218F40_nm1_tail | 85.31 | Register allocation / scheduling only
+Q045|UpdateMarkers__9clCrsDispFv (MinimapHud::UpdateMarkers) | game/anon_80218F40_nm1_tail | 85.31 | Register allocation / scheduling only
 Q046|acInetAddr (also acConnect/acBind/acModifyMyIPaddr) | triforce/acsocket_nm3 (nm2/nm4/nm5) | 95.82 | Register allocation / scheduling only
 Q047|acBind | triforce/acsocket_nm5 | 96.76 | Register allocation / scheduling only
 Q048|acAccept | triforce/acsocket_nm5 | 89.5 | Register allocation / scheduling only
@@ -57,7 +57,7 @@ Q056|fn_8015E608 (R2 04:55: pragmasweep --objdiff no gain) | game/resultscene/re
 Q057|fn_8015DEBC (R2 04:55: pragmasweep --objdiff no gain) | game/resultscene/resultscene | 99.62 | Register allocation / scheduling only
 Q058|result_screen_update (R2 04:55: only `in` r29 vs `new ItemMsgWnd` r30; decl perms, ItemMsg_Get forms, pragmasweep all fail) | game/resultscene/resultscene | 99.93 | Register allocation / scheduling only
 Q059|fn_8019EB9C | game/kartmove/carobject | 85.29 | Register allocation / scheduling only
-Q060|fn_801D1890 | game/fn_801D1890 | 99.99 | onmokoworks Codex near misses (>= 99%)
+Q060|Update__14clFlowBtPleaseFv | game/fn_801D1890 | 99.99 | onmokoworks Codex near misses (>= 99%)
 Q061|RenderObj_ItemStateMachine | game/RenderObj_ItemStateMachine | 99.97 | onmokoworks Codex near misses (>= 99%)
 Q062|fn_801046C4 | game/fn_801046C4 | 99.96 | onmokoworks Codex near misses (>= 99%)
 Q063|fn_8020579C | game/anon_802052E0_nm1 | 99.96 | onmokoworks Codex near misses (>= 99%)
@@ -65,7 +65,7 @@ Q064|LakituStart_UpdateCountdown | game/LakituStart_UpdateCountdown | 99.95 | on
 Q065|CharaSelect_SetupCharacterDisplay | game/CharaSelect_SetupCharacterDisplay | 99.94 | onmokoworks Codex near misses (>= 99%)
 Q066|clFlowClass_Update | game/clFlowClass_Update | 99.94 | onmokoworks Codex near misses (>= 99%)
 Q067|fn_801D7610 | game/fn_801D7610 | 99.94 | onmokoworks Codex near misses (>= 99%)
-Q068|fn_8018DAD0 | game/objview/fn_8018DAD0 | 99.94 | onmokoworks Codex near misses (>= 99%)
+Q068|Update__10clRBBubbleFv | game/objview/fn_8018DAD0 | 99.94 | onmokoworks Codex near misses (>= 99%)
 Q069|VfxSlotMgr_Update | game/VfxSlotMgr | 99.94 | onmokoworks Codex near misses (>= 99%)
 Q070|fn_8016D2D0 | game/ItemBoxConstruct | 99.93 | onmokoworks Codex near misses (>= 99%)
 Q071|fn_801F7604 | game/fn_801F7604 | 99.93 | onmokoworks Codex near misses (>= 99%)
@@ -74,7 +74,7 @@ Q073|PlayerData_Construct | game/PlayerData_Construct | 99.92 | onmokoworks Code
 Q074|fn_8015A6E4 | game/OptionMenuDraw | 99.91 | onmokoworks Codex near misses (>= 99%)
 Q075|fn_801EE36C | game/fn_801EE36C | 99.91 | onmokoworks Codex near misses (>= 99%)
 Q076|MenuScene_Dispatch | game/MenuScene_Dispatch | 99.91 | onmokoworks Codex near misses (>= 99%)
-Q077|fn_801869F8 | game/objview/fn_801869F8 | 99.89 | onmokoworks Codex near misses (>= 99%)
+Q077|Draw__11clMRAirShipFv | game/objview/fn_801869F8 | 99.89 | onmokoworks Codex near misses (>= 99%)
 Q078|ItemObject_Tick_Kind2d_ChainShellPair | game/ItemObject_Tick_Kind2d_ChainShellPair | 99.89 | onmokoworks Codex near misses (>= 99%)
 Q079|AI_CalcGPTargetSpeed | game/AI_CalcGPTargetSpeed | 99.89 | onmokoworks Codex near misses (>= 99%)
 Q080|fn_801C0568 | game/fn_801BAA88 | 99.86 | onmokoworks Codex near misses (>= 99%)
@@ -88,7 +88,7 @@ Q087|KartFx_Slot5C_TripleStreakTick | game/KartFxBoost | 99.82 | onmokoworks Cod
 Q088|HSD_TExpMakeDag | sysdolphin/baselib/texpdag_nm1 | 99.82 | onmokoworks Codex near misses (>= 99%)
 Q089|PathManager_UpdateAll | game/PathManager_UpdateAll | 99.81 | onmokoworks Codex near misses (>= 99%)
 Q090|HSD_LObjSetupSpecularInit | sysdolphin/baselib/lobj_init_nm | 99.81 | onmokoworks Codex near misses (>= 99%)
-Q091|fn_8022D9E4 | game/EnmyFaceEffect_nm1 | 99.81 | onmokoworks Codex near misses (>= 99%)
+Q091|UpdBanana__17clEFacePolyEffectFv | game/EnmyFaceEffect_nm1 | 99.81 | onmokoworks Codex near misses (>= 99%)
 Q092|NameCheck_CardName | game/NameCheck_CardName | 99.81 | onmokoworks Codex near misses (>= 99%)
 Q093|__ct__11clMRAirShipFv | game/objview/fn_80187410 | 99.81 | onmokoworks Codex near misses (>= 99%)
 Q094|clNormal3D_SetScale | game/Normal3DScale | 99.80 | onmokoworks Codex near misses (>= 99%)
@@ -96,19 +96,19 @@ Q095|CourseEnvironment_UpdateAndCullZones | game/CourseEnvironment | 99.80 | onm
 Q096|CardRegister_Session_Tick | game/CardRegister_Session_Tick | 99.80 | onmokoworks Codex near misses (>= 99%)
 Q097|__ct__11clDKOstrichFv | game/mapeffect/Jungle16ACtor | 99.79 | onmokoworks Codex near misses (>= 99%)
 Q098|TransitionEffect_DrawCarRouletteOverlay | game/TransitionEffect | 99.78 | onmokoworks Codex near misses (>= 99%)
-Q099|fn_8018F1E0 | game/objview/fn_8018F1E0 | 99.77 | onmokoworks Codex near misses (>= 99%)
+Q099|Update__8clRippleFv | game/objview/fn_8018F1E0 | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q100|fn_80190D24 | game/clsound/fn_80190D24 | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q101|fn_80271340 | Runtime.PPCEABI.H/MWRTTI | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q102|TransitionEffect_RenderPass | game/TransitionEffect | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q103|clItemBoxManager_Update_Inner | game/clItemBoxManager_nm1 | 99.74 | onmokoworks Codex near misses (>= 99%)
-Q104|fn_801980C8 | game/objview/fn_801980C8 | 99.73 | onmokoworks Codex near misses (>= 99%)
+Q104|Update__11clWCYukinkoFv | game/objview/fn_801980C8 | 99.73 | onmokoworks Codex near misses (>= 99%)
 Q105|RaceAnnouncer_TickAndEnqueue | game/sprite/RaceAnnouncer_TickAndEnqueue | 99.70 | onmokoworks Codex near misses (>= 99%)
 Q106|fn_8028C644 | triforce/amnet_nm3 | 99.70 | onmokoworks Codex near misses (>= 99%)
 Q107|fn_801BC2EC | game/fn_801BAA88 | 99.66 | onmokoworks Codex near misses (>= 99%)
 Q108|fn_801A7D0C | game/sprite/fn_801A7D0C | 99.63 | onmokoworks Codex near misses (>= 99%)
 Q109|clFlowCourse_Update | game/clFlowCourse_Update | 99.62 | onmokoworks Codex near misses (>= 99%)
-Q110|fn_8021C778 | game/anon_8021BC44 | 99.60 | onmokoworks Codex near misses (>= 99%)
-Q111|fn_80203224 | game/anon_8020314C_nm1 | 99.56 | onmokoworks Codex near misses (>= 99%)
+Q110|Update__19clCSSceneAccoladeTAFv | game/anon_8021BC44 | 99.60 | onmokoworks Codex near misses (>= 99%)
+Q111|Update__9clMnPopupFv | game/anon_8020314C_nm1 | 99.56 | onmokoworks Codex near misses (>= 99%)
 Q112|ItemObject_Tick_Kind29_LightAttachment | game/ItemObject_Tick_Kind29_LightAttachment | 99.56 | onmokoworks Codex near misses (>= 99%)
 Q113|__ct__11clWCYukinkoFv | game/objview/fn_801987C4 | 99.55 | onmokoworks Codex near misses (>= 99%)
 Q114|FlashFadeOverlay_Draw | game/FlashFadeOverlay_Draw | 99.55 | onmokoworks Codex near misses (>= 99%)
@@ -160,7 +160,7 @@ Q159|fn_8015E928 | game/resultscene/resultscene | 61.37 | Control-flow / branch 
 Q160|KartMovement_Init | game/kartmove/carobject | 66.69 | Control-flow / branch shape
 Q161|fn_801F27B4 (.ctors sinit) | game/fn_801F27B4 | 79.95 | Control-flow / branch shape
 Q162|fn_8019ADF4 | game/kartmove/fn_8019ADF4 | 87.53 | Control-flow / branch shape
-Q163|fn_8020F080 (TaskListImpl::Draw) | game/anon_8020E3D0_nm1 | 96.61 | Control-flow / branch shape
+Q163|Draw__14clCTaskManagerFv (TaskListImpl::Draw) | game/anon_8020E3D0_nm1 | 96.61 | Control-flow / branch shape
 Q164|QuadFrame_FromCornerPtrs | game/QuadFrame_FromCornerPtrs | 52.02 | Control-flow / branch shape
 Q165|JumpDistanceMode_Update | game/JumpDistanceMode_Update |  | Still inline asm (the report counts these as 100%)
 Q166|JumpDistanceMode_CopyKartMovement | game/JumpDistanceMode_CopyKartMovement |  | Still inline asm (the report counts these as 100%)
@@ -176,7 +176,7 @@ Q175|fn_801540E0 (ObjListSet deleting dtor) | game/Scene_8014E0C4 |  | Still inl
 Q176|__ct__14clCSPartsRogo2Fii (SprTexPanel ctor, dtor is __dt__14clCSPartsRogo2Fv) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
 Q177|fn_8015061C (RaceScene part load/release switch) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
 Q178|RivalRun_RivalInit (RIRival ctor) | game/RivalRun |  | Still inline asm (the report counts these as 100%)
-Q179|fn_8014ADB4 (RankBoard draw) | game/CSSceneGetTitle_8014ADB4 | ~93 | Still inline asm (the report counts these as 100%)
+Q179|Draw__17clCSSceneAccoladeFv (RankBoard draw) | game/CSSceneGetTitle_8014ADB4 | ~93 | Still inline asm (the report counts these as 100%)
 Q180|__ct__17clCSSceneAccoladeFv (clCSSceneGetTitle ctor) | game/CSSceneGetTitle_8014ADB4 |  | Still inline asm (the report counts these as 100%)
 Q181|NokoNokoChallenge_CalcResultText | game/NokoNokoChallenge |  | Still inline asm (the report counts these as 100%)
 Q182|KartItem_Tick, KartItem_OnKartHit, KartItem_ApplyImpact*, KartItem_PerFrameStep | game/auto_ONKARTHIT_block |  | Still inline asm (the report counts these as 100%)
@@ -188,16 +188,16 @@ Q187|ShadowBillboard_Tick (play camera update, 0x1E14) | game/ShadowBillboard | 
 Q188|clItemBoxResponder_SpawnDebris (real name DebrisResponder::DebrisResponder(DebrisVec, DebrisVec), renamed like game/DebrisArray.cpp) | game/clItemBoxResponder_SpawnDebris |  | Still inline asm (the report counts these as 100%)
 Q189|fn_80146000 (vector::at with throw out_of_range) | game/RankPanel_80144430 |  | Still inline asm (the report counts these as 100%)
 Q190|fn_80158CE4 (option menu, time-attack records page draw) | game/SceneList_80157EA8 |  | Still inline asm (the report counts these as 100%)
-Q191|fn_8015B790 | game/Scene_8015B790 |  | Pragma hints from a per-function `opt_*` sweep (2026-11-07)
+Q191|Update__18clCSSceneCourceAdjFv | game/Scene_8015B790 |  | Pragma hints from a per-function `opt_*` sweep (2026-11-07)
 Q192|TaMode_Init | game/TaMode_Init |  | Pragma hints from a per-function `opt_*` sweep (2026-11-07)
 Q193|fn_80292AD8 | triforce/acsocket_nm6.c (GC/3.0a5) | 93.42 | Parked 2026-11-07 22:10 (mid-range thread)
 Q194|fn_801F27B4 | game/fn_801F27B4.cpp | 79.95 | Parked 2026-11-07 22:10 (mid-range thread)
-Q195|fn_80141454 (LogoAnim update) | game/LogoAnim | asm (C draft is 3 lines off). The draft is the whole function in C++ with float literals, removing the manual extab entry and its two renames. Everything matches except one FPR: in the `t < 105` block the target puts `sx` in f28 (a f30, sy f29, f31 unused), the draft puts it in f31. The other two-call block matched once `y` was assigned inside the call argument (`..., y = 300.0f - 4.0f * a, ...`) and the block locals were declared `sy, a, y, sx`. | Parked 2026-11-07 22:10 (mid-range thread)
+Q195|Update__13clCSPartsGoalFv (LogoAnim update) | game/LogoAnim | asm (C draft is 3 lines off). The draft is the whole function in C++ with float literals, removing the manual extab entry and its two renames. Everything matches except one FPR: in the `t < 105` block the target puts `sx` in f28 (a f30, sy f29, f31 unused), the draft puts it in f31. The other two-call block matched once `y` was assigned inside the call argument (`..., y = 300.0f - 4.0f * a, ...`) and the block locals were declared `sy, a, y, sx`. | Parked 2026-11-07 22:10 (mid-range thread)
 Q196|ItemEffectBus_ApplyItemEventClear | game/ItemEffectBus | asm (C draft is 1 instruction off). The draft is a 0x121-case switch (case bodies in address order; the five `bits = const` groups, then one `ClearMaskI(bus, X)` inline per Commit case, then `default: return;`) with the ClearByTable8 tail as a static inline. It needs the TU's .data split to start at 0x803FF4E0 so it owns jumptable_803FF4E0, plus a `@N` -> jumptable_803FF4E0 rename. Writing the masks as `ClearMaskI(bus, bit)` (`bus->mask & ~mask`) is what keeps case 0x5A's `and` with -1 unfolded. Left: cases 0x1A/0x23 store `driver->0x2B1 = 0` from `li r4, 0`; ours uses r0. | Parked 2026-11-07 22:10 (mid-range thread)
 Q197|DrawEffect_ItemHitBurst_Spawn | game/DrawEffect_ItemHitBurst_Spawn |  | Parked 2026-11-07 22:10 (mid-range thread)
 Q198|fn_801C9288 (round tile state/sprite setup) | game/fn_801C9288 |  | Parked 2026-11-07 22:10 (mid-range thread)
 Q199|ranking_display (RankingFlow::RankingFlow(), really class clFlowBtPlease) | game/ranking_display |  | Parked 2026-11-07 22:10 (mid-range thread)
-Q200|fn_8016FE44 | game/Scene_8016FE44 | 99.95 | conversion temp slots not shared in target (frame 0x10 bigger)
+Q200|Draw__11clKPThunderFv | game/Scene_8016FE44 | 99.95 | conversion temp slots not shared in target (frame 0x10 bigger)
 Q201|CoinJumpFx_UpdateParticleGrid | game/CoinJumpFx | 98.99 | child/loop-var register numbering
 Q202|AnimState_Init | game/AnimState_Step | 98.87 | zero constant shares k's register in target (r5)
 Q203|Sci2Card_Tick | game/Sci2Card_Tick | 98.94 | extra mr copies of inline params (SendBuffer->SendRaw); pragmasweep all: no gain
@@ -212,5 +212,5 @@ Q211|ShadowAreaMgr_QueryPoint | game/ShadowAreaMgr | 81.52 | Released stale clai
 Q212|DbgScene_PreloadResourceTree | game/DbgMenu | 88.19 | Released stale claim #2564 (R2, 2026-11-08)
 Q213|PCBComm_SendToAllPeers | game/PCBCommSendPeers | 92.40 | Released stale claim #2480 (mid-range, 2026-11-08)
 Q214|Menu801F0CC0 other loop fns (fn_801F0ECC..fn_801F21C8, 90-97%; try the static-inline-loop trick from 2ed893f) | game/Menu801F0CC0 | 90-97 | regalloc
-Q215|fn_8016FE44 | game/Scene_8016FE44 | 99.95 | stack only: target keeps 4 distinct 8-byte slots for the two alpha int<->float conversions (frame 0x60), ours reuses (0x50); inline/temps/pragma k2/cc sweeps tried (R4)
+Q215|Draw__11clKPThunderFv | game/Scene_8016FE44 | 99.95 | stack only: target keeps 4 distinct 8-byte slots for the two alpha int<->float conversions (frame 0x60), ours reuses (0x50); inline/temps/pragma k2/cc sweeps tried (R4)
 Q216|__ct__11clEzNamCam2Fii (NamCamScene ctor) | game/NamCamFlow | 99.84 | text+1 SetPosition: target loads y (lfs f2) before x with ptr in r4; alias gives regs but x-first, direct/method gives r3/

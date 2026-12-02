@@ -48,7 +48,7 @@ fn_801E4AF4, fn_801E5454).
 
 Matched with the real headers after long hand sweeps had failed:
 
-- `it = list.erase(it)` loops (fn_80204218, fn_8020F080, about 300 hand-written
+- `it = list.erase(it)` loops (fn_80204218, Draw__14clCTaskManagerFv, about 300 hand-written
   forms tried): the list<void const*> iterator is converted back to the
   list<T*> iterator, which is where the extra stack copies come from.
 - `std::vector<KeyGroup> groups(5)` + `for (int i = 0; i < groups.size(); i++)

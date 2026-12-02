@@ -335,8 +335,8 @@ extern float lbl_80495A94[];
 
 
 
-void fn_80133CA8(ShotOwner *self);
-void fn_80133E64(ShotOwner *self);
+void Draw__13clCGameMRCoinFv(ShotOwner *self);
+void Update__13clCGameMRCoinFv(ShotOwner *self);
 ModelPair *fn_80134164(ModelPair *self, short flag);
 
 #pragma section R ".extab_user"

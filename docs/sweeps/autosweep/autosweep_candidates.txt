@@ -36,8 +36,8 @@
 34 11 src/game/Normal3DScale.c game/Normal3DScale clNormal3D_SetScale -
 35 11 src/triforce/amcoin_nm2.c triforce/amcoin_nm2 fn_8028A3EC -
 36 12 src/game/CardRegister_Session_Tick.c game/CardRegister_Session_Tick CardRegister_Session_Tick -
-37 12 src/game/fn_80242E80.cpp game/fn_80242E80 fn_80242E80 -
-38 12 src/game/objview/clRBShootingStar.cpp game/objview/fn_8018E538 fn_8018E538 -
+37 12 src/game/fn_80242E80.cpp game/fn_80242E80 Update__10clMrrDisp2Fv -
+38 12 src/game/objview/clRBShootingStar.cpp game/objview/fn_8018E538 Draw__16clRBShootingStarFv -
 39 13 src/game/fn_801BAA88.cpp game/fn_801BAA88 fn_801C0568 2.5
 40 13 src/sysdolphin/baselib/lobj_init_nm.c sysdolphin/baselib/lobj_init_nm HSD_LObjSetupSpecularInit -
 41 13 src/sysdolphin/baselib/lobj_load_nm.c sysdolphin/baselib/lobj_load_nm LObjInfoInit -
@@ -52,13 +52,13 @@
 50 17 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F19C8 2.0
 51 17 src/game/clFlowClass_Update.cpp game/clFlowClass_Update clFlowClass_Update -
 52 17 src/sysdolphin/baselib/mobj_info_nm.c sysdolphin/baselib/mobj_info_nm MObjInfoInit -
-53 18 src/game/EnmyFaceEffect_nm1.cpp game/EnmyFaceEffect_nm1 fn_8022D9E4 -
+53 18 src/game/EnmyFaceEffect_nm1.cpp game/EnmyFaceEffect_nm1 UpdBanana__17clEFacePolyEffectFv -
 54 18 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F1AC8 2.0
 55 18 src/triforce/amnet_nm3.c triforce/amnet_nm3 fn_8028CB64 -
 56 19 src/game/objview/fn_8018CFC4.cpp game/objview/fn_8018CFC4 __ct__9clPCFruitFv -
 57 20 src/game/FlowCardCheck_nm1.cpp game/FlowCardCheck_nm1 __ct__12clFlowCCDateFv -
 58 20 src/triforce/jvsio.c triforce/jvsio fn_802854B0 -
-59 21 src/game/FlowCardCheck_nm1.cpp game/FlowCardCheck_nm1 fn_80234F70 -
+59 21 src/game/FlowCardCheck_nm1.cpp game/FlowCardCheck_nm1 Update__17clFlowCCCharaItemFv -
 60 22 src/game/anon_80202BCC_nm2.cpp game/anon_80202BCC_nm2 fn_80202E78 -
 61 22 src/game/fn_801D676C.c game/fn_801D676C fn_801D676C -
 62 22 src/sysdolphin/baselib/texpdag_nm1.c sysdolphin/baselib/texpdag_nm1 CalcDistance -

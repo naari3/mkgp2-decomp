@@ -423,8 +423,8 @@ extern const float lbl_806D7E00;
 extern unsigned int lbl_806D7E04;
 extern unsigned int lbl_806D7E08;
 extern unsigned int lbl_806D7E0C;
-void fn_80141E70(void *self, float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...);
-void fn_80142010(void *self, int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a);
+void Print__18clCSPartsMsgWindowFffffffffPCce(void *self, float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...);
+void Put__18clCSPartsMsgWindowFiiffffffff(void *self, int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a);
 extern unsigned int lbl_806D7E10;
 extern unsigned int lbl_806D7E14;
 extern unsigned int lbl_806D7E18;
@@ -433,7 +433,7 @@ extern char RaceHud_80147470_rodata_803628A8[];
 extern void HSD_StateInvalidate(int n);
 extern void fn_8011FAB8(void);
 extern void fn_8013D940(int i);
-extern void fn_8014095C(void *p);
+extern void Stop__16clCSPartsConquerFv(void *p);
 extern void fn_80167F24(int layer, const unsigned short *s, float x, float y, ...);
 void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
 extern void fn_801A0004(void *spr);
@@ -451,7 +451,7 @@ void ClSound_PlayBgmStream(int slot, int id);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
 void clStream_setVolume(int slot, int vol);
-unsigned char fn_80140ECC(void *p);
+unsigned char IsDone__16clCSPartsConquerFv(void *p);
 unsigned char fn_8014219C(void *p);
 void fn_801699D8(int a, int b);
 unsigned char fn_8019083C(int slot);
@@ -572,30 +572,30 @@ void fn_801478B0(StepHolder *self);
 asm void fn_80147900(struct HudResSet *o);
 asm void fn_80147AF4(void);
 asm void fn_80147CE8(void);
-void fn_80147EE8(StepHolder *self);
-void fn_8014816C(StepHolder *self);
+void Draw__19clCSResultChallengeFv(StepHolder *self);
+void Update__19clCSResultChallengeFv(StepHolder *self);
 struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
 asm void fn_80148A44(void);
 void *dtor_8014917C(void *self, short flag);
-void fn_801491DC(VObj *p);
+void Delete__19clCSResultChallengeFv(VObj *p);
 void *fn_80149214(void *t);
 struct HudResHolder *dtor_80149244(struct HudResHolder *self, short flag) throw();
 struct PtrHolder *dtor_80149320(struct PtrHolder *self, short flag) throw();
 void fn_801493B0(CountList *self);
-void fn_80149420(CdHolder *self);
-void fn_801494A4(struct CountListFull *self);
+void Draw__12clCSResultGPFv(CdHolder *self);
+void Update__12clCSResultGPFv(struct CountListFull *self);
 struct CountListFull *__dt__12clCSResultGPFv(struct CountListFull *self, short flag);
 void fn_80149CD8(void);
-void fn_80149D58(VObj *p);
-void fn_80149D90(CdHolder2 *self);
-asm void fn_80149E44(void);
+void Delete__12clCSResultGPFv(VObj *p);
+void Draw__12clCSResultTAFv(CdHolder2 *self);
+asm void Update__12clCSResultTAFv(void);
 HudPanel *__dt__20clCSPartsAppearGhostFv(HudPanel *self, short flag);
 struct StrPanel *__dt__12clCSResultTAFv(struct StrPanel *self, short flag);
 void fn_8014AC48(void *self);
-void fn_8014AD7C(VObj *p);
-asm void fn_8014ADB4(void);
-void fn_8014BBE4(struct ResultPanel *self, float alpha);
-void fn_8014BF80(struct ResultPanel *self, float alpha);
+void Delete__12clCSResultTAFv(VObj *p);
+asm void Draw__17clCSSceneAccoladeFv(void);
+void DrawPrize__17clCSSceneAccoladeFf(struct ResultPanel *self, float alpha);
+void DrawItem__17clCSSceneAccoladeFf(struct ResultPanel *self, float alpha);
 struct ResultPanel *__dt__17clCSSceneAccoladeFv(struct ResultPanel *self, short flag);
 
 #pragma section R ".extab_user"
@@ -612,7 +612,7 @@ __declspec(section ".extab_user") static const unsigned char extab_fn_8014ADB4[8
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_8014ADB4 = {
-    (void *)&fn_8014ADB4, 0x00000364, (void *)extab_fn_8014ADB4
+    (void *)&Draw__17clCSSceneAccoladeFv, 0x00000364, (void *)extab_fn_8014ADB4
 };
 
 
@@ -1059,7 +1059,7 @@ struct RankBoard {
     void *f64;              /* 0x64 */
 };
 
-extern "C" asm void fn_8014ADB4(void) { /* 0x8014ADB4 size:0x364 */
+extern "C" asm void Draw__17clCSSceneAccoladeFv(void) { /* 0x8014ADB4 size:0x364 */
     nofralloc
     stwu r1, -0x50(r1)
     mflr r0
@@ -1247,7 +1247,7 @@ extern "C" asm void fn_8014ADB4(void) { /* 0x8014ADB4 size:0x364 */
     lwz r3, 0x50(r29)
     cmplwi r3, 0x0
     beq fn_8014ADB4_L_8014B078
-    bl fn_8014095C
+    bl Stop__16clCSPartsConquerFv
     fn_8014ADB4_L_8014B078:
     lwz r0, 0x24(r29)
     cmpwi r0, 0x5
@@ -1296,7 +1296,7 @@ extern "C" asm void fn_8014ADB4(void) { /* 0x8014ADB4 size:0x364 */
     blr
 }
 
-extern "C" void fn_8014B118(ResultPanel *self) {
+extern "C" void Update__17clCSSceneAccoladeFv(ResultPanel *self) {
     unsigned char hit;
     if (self->done != 0) {
         return;
@@ -1368,9 +1368,9 @@ extern "C" void fn_8014B118(ResultPanel *self) {
         self->fC->v14();
         self->fC->v18();
         if (self->f34 != 0) {
-            fn_8014BF80(self, self->t / lbl_806D7E40);
+            DrawItem__17clCSSceneAccoladeFf(self, self->t / lbl_806D7E40);
         } else {
-            fn_8014BBE4(self, self->t / lbl_806D7E40);
+            DrawPrize__17clCSSceneAccoladeFf(self, self->t / lbl_806D7E40);
         }
         if (self->t >= lbl_806D7E40) {
             self->t = lbl_806D7E30;
@@ -1381,9 +1381,9 @@ extern "C" void fn_8014B118(ResultPanel *self) {
         self->fC->v14();
         self->fC->v18();
         if (self->f34 != 0) {
-            fn_8014BF80(self, lbl_806D7E2C);
+            DrawItem__17clCSSceneAccoladeFf(self, lbl_806D7E2C);
         } else {
-            fn_8014BBE4(self, lbl_806D7E2C);
+            DrawPrize__17clCSSceneAccoladeFf(self, lbl_806D7E2C);
         }
         if (self->t >= lbl_806D7E48 || hit) {
             self->state = 7;
@@ -1394,9 +1394,9 @@ extern "C" void fn_8014B118(ResultPanel *self) {
         self->fC->v14();
         self->fC->v18();
         if (self->f34 != 0) {
-            fn_8014BF80(self, lbl_806D7E2C - self->t / lbl_806D7E40);
+            DrawItem__17clCSSceneAccoladeFf(self, lbl_806D7E2C - self->t / lbl_806D7E40);
         } else {
-            fn_8014BBE4(self, lbl_806D7E2C - self->t / lbl_806D7E40);
+            DrawPrize__17clCSSceneAccoladeFf(self, lbl_806D7E2C - self->t / lbl_806D7E40);
         }
         if (self->t >= lbl_806D7E40) {
             self->t = lbl_806D7E30;
@@ -1464,7 +1464,7 @@ extern "C" void fn_8014B118(ResultPanel *self) {
             self->f50->v14();
             self->f50->v18();
         }
-        if (self->f50 != 0 && fn_80140ECC(self->f50)) {
+        if (self->f50 != 0 && IsDone__16clCSPartsConquerFv(self->f50)) {
             self->state = 13;
             self->t = lbl_806D7E30;
         }
@@ -1558,7 +1558,7 @@ struct TextManager {
     float scale;            /* 0x22C */
 };
 
-extern "C" void fn_8014BBE4(ResultPanel *self, float alpha) {
+extern "C" void DrawPrize__17clCSSceneAccoladeFf(ResultPanel *self, float alpha) {
     int item = self->item;
     float *col = fn_8013BEC8(Item_GetDescriptorField8(item));
     TextManager tm;
@@ -1618,7 +1618,7 @@ extern "C" void fn_8014BBE4(ResultPanel *self, float alpha) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_8014BF80(ResultPanel *self, float alpha) {
+extern "C" void DrawItem__17clCSSceneAccoladeFf(ResultPanel *self, float alpha) {
     int item = self->item;
     int a = Item_GetDescriptorField8(item);
     int b = Item_GetDescriptorFieldC(item);

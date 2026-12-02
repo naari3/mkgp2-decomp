@@ -117,15 +117,15 @@ index e5ca16b..fbaa649 100644
      CourseFx *obj1A8;
      void *obj1AC;
      unsigned char on1B0;
-@@ -1117,7 +1153,7 @@ void fn_80153ED0(VObj *p);
+@@ -1117,7 +1153,7 @@ void Release__14clCSPartsSalesFv(VObj *p);
  CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag);
  struct ObjListSetFull;
  ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
--asm void fn_80154304(void);
-+void fn_80154304(CourseScene *self);
+-asm void Update__14clCSPartsSalesFv(void);
++void Update__14clCSPartsSalesFv(CourseScene *self);
  void fn_80154FB0(struct SprScene *self, unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
- unsigned char fn_80155398(StateObj *o);
- void fn_801553AC(CourseScene *self);
+ unsigned char IsDone__14clCSPartsSalesFv(StateObj *o);
+ void Draw__14clCSPartsSalesFv(CourseScene *self);
 @@ -1192,7 +1228,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
  
  
@@ -139,7 +139,7 @@ index e5ca16b..fbaa649 100644
  
  
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80154304 = {
--    (void *)&fn_80154304, 0x00000CAC, (void *)&extab_fn_80154304
+-    (void *)&Update__14clCSPartsSalesFv, 0x00000CAC, (void *)&extab_fn_80154304
 -};
  
  
@@ -161,7 +161,7 @@ index e5ca16b..fbaa649 100644
      return o;
  }
  
--extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
+-extern "C" asm void Update__14clCSPartsSalesFv(void) { /* 0x80154304 size:0xCAC */
 -    nofralloc
 -    stwu r1, -0x80(r1)
 -    mflr r0
@@ -1117,7 +1117,7 @@ index e5ca16b..fbaa649 100644
  }
  
 +#pragma use_lmw_stmw on
-+extern "C" void fn_80154304(CourseScene *self) {
++extern "C" void Update__14clCSPartsSalesFv(CourseScene *self) {
 +    void *jobj;
 +    int i;
 +

@@ -88,7 +88,7 @@ extern const char lbl_8036CF44[] = " CreateMapEffect : clDKOstrich\n";
 
 /* Draw and Update save their registers with stmw; the ctor and dtor do not. */
 #pragma use_lmw_stmw on
-extern "C" void fn_8016A654(Jungle16A *self) {
+extern "C" void Draw__11clDKOstrichFv(Jungle16A *self) {
     Vec3f view;
     for (int i=0; i<2; ++i) {
         if (self->motions[i].state != 2 && fn_80137718(&self->motions[i].pos, &view, lbl_806D8A40)) {
@@ -101,7 +101,7 @@ extern "C" void fn_8016A654(Jungle16A *self) {
     }
 }
 
-extern "C" void fn_8016A854(Jungle16A *self) {
+extern "C" void Update__11clDKOstrichFv(Jungle16A *self) {
     const Desc16A *d;
     int i;
     unsigned char hit;

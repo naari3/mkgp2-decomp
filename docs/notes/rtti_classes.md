@@ -1068,15 +1068,15 @@ clCSSceneTest and its five pages clCSPartsTest, clCSPartsRankTest,
 clCSPartsGetItemTest, clCSPartsTitleTest, clCSPartsSpriteTest (all
 `clYTaskInterface, clCTaskInterface`) are one TU, 0x8016504C..0x80167310,
 now twelve units (`misc3d/fn_8016504C.cpp` .. `Scene_801670FC.cpp`). The
-proof: `fn_80166BE8` (clCSPartsTitleTest::Update) addresses its strings from
+proof: `Update__18clCSPartsTitleTestFv` (clCSPartsTitleTest::Update) addresses its strings from
 0x80369D78, the shared 255-float table that starts `Scene_801661FC.cpp`'s
 `.rodata`, i.e. the first static of the unit. The unit owns `.rodata`
 0x80369D78..0x8036A390, `.data` 0x80490E10..0x80490FB8 and `.sdata`
 0x806CF990..0x806CF9D8 (the last two pieces are in autodata).
 
 What makes it hard: `.data` is scene base list + vtable, the two jump tables
-of `fn_8016504C` and the constructor, three page tables, the two jump tables
-of `fn_801661FC`, then the last two page tables; `.rodata` likewise has each
+of `Draw__13clCSSceneTestFv` and the constructor, three page tables, the two jump tables
+of `Update__20clCSPartsGetItemTestFv`, then the last two page tables; `.rodata` likewise has each
 class name just before the strings of that class's functions. Vtables and
 names therefore come out one class at a time in code order, which neither
 `-inline deferred` (all first) nor normal mode with `auto`/`noauto` (all at
@@ -1113,7 +1113,7 @@ are written entirely inside their class bodies.
 **Landed** as `src/game/clCSSceneTest.cpp` (GC/1.3.2, `-Cpp_exceptions on
 -use_lmw_stmw on -RTTI on -rostr -inline deferred,auto`), replacing the twelve
 units and four autodata pieces; `Sound_8016730C.cpp` became
-`Sound_80167310.cpp` (its first function, the empty `fn_8016730C`, is
+`Sound_80167310.cpp` (its first function, the empty `Draw__19clCSPartsSpriteTestFv`, is
 clCSPartsSpriteTest::Draw). What it took:
 
 - Scene members out of line in reverse address order; the five page classes
@@ -1137,7 +1137,7 @@ clCSPartsSpriteTest::Draw). What it took:
 ### clCSPartsPedal, clCSPartsHandle, clCSPartsPageChange (2026-12-01)
 
 `src/game/clCSPartsPedal.cpp` replaces `SpriteEffects.c` (C with hand-set
-vptrs) and three autodata pieces. `fn_8013EC58` at the end of the old unit
+vptrs) and three autodata pieces. `Draw__18clCSPartsChallengeFv` at the end of the old unit
 is clCSPartsChallenge's Draw: the RTTI shows clCSPartsChallenge has its own
 clCSPartsInerface record and name, so it is another unit (ResultFx.c,
 GC/2.6); it sits in `clCSPartsChallenge_Draw.cpp` until that unit is done.
@@ -1290,7 +1290,7 @@ three autodata pieces) are one unit again, `game/clCSSceneNextRace.cpp`
   clCSPartsYNWindow` (both had hand-written vtables, `CreditChild162` and
   friends). Its only out-of-line member is the destructor (the key
   function); `Poll` (was the `Tick` at 0x80162D90) and `SetLabels` (was
-  `fn_8016303C`) are inline virtuals defined in the class. They are
+  `SetLabels__19clCSPartsYNWindowNRFv`) are inline virtuals defined in the class. They are
   emitted at the class action at end of file, which is why they sat after
   every other function of the unit and looked like two more units.
 - `Scene_8016303C` had been matched under GC/2.7 alone, but it matches under
@@ -1693,7 +1693,7 @@ to clFlowGpPlease's TU).
 - The five C units matched under GC/2.6 too, so one compiler fits.
 - Flags `-use_lmw_stmw on -RTTI on -rostr -inline deferred,noauto`. With
   `deferred,auto` CommitSlotAnim is inlined three times into Decide
-  (fn_801CB818). Without `-use_lmw_stmw on` four functions grow by 8.
+  (Decide__14clFlowRouletteFv). Without `-use_lmw_stmw on` four functions grow by 8.
 - `dtor_801CCA30` is the weak `~FlowChildOwner` (an owning pointer member
   whose dtor deletes a FlowChild); deferred mode emits it right after the
   ctor, which needs it for the exception cleanup, so it lands last as in the
@@ -1701,7 +1701,7 @@ to clFlowGpPlease's TU).
 - One layout for five views: RandomState is the reel (`active`, `selected`,
   `last`, `counter`, table, unlocked ids), the labels are TexMgr (`color` at
   0x20), the sprite groups are a `SpriteAnimHandle` whose out-of-line dtor is
-  SpriteAnimHandle_Destroy. fn_801CB818 and CommitSlotAnim became the
+  SpriteAnimHandle_Destroy. Decide__14clFlowRouletteFv and CommitSlotAnim became the
   members `Decide()` and `CommitSlotAnim(int, int)`.
 - Update keeps the old fakematch-style cursor walk
   (`(clFlowRoulette *)((char *)cursor + 4)`) over `random[0]` / `groups[0]`.
@@ -1798,7 +1798,7 @@ The list template code (`RaceDigitList*.cpp`) and the static initializer
   register and the dtor grows by 4.
 - The ctor keeps its `#pragma optimization_level 3` (else two loads swap).
 - Slots after the dtor: `Update`, `Draw` (`if (state == 6) return;`),
-  `Start(int)`; fn_80246988 became `SetLapTime(int, float)`.
+  `Start(int)`; SetLapTime__9clRecDispFif became `SetLapTime(int, float)`.
 - extab_order.json needs the weak `~clCDispInterface` (__dt__16clCDispInterfaceFv) in its
   lists, or reorder_extab does not match the function set and leaves the
   compiler order.
@@ -1852,7 +1852,7 @@ clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
 course birds) and the keyless base `clMapEffectParts` (four inline
 virtuals; every map effect unit makes a weak copy of its table, this unit's
 is the one linked, and other units' derived tables point at its
-`fn_8016A26C` / `fn_8016A2BC`). It now owns its `.rodata` 8036C8B0..990,
+`fn_8016A26C` / `Draw__16clMapEffectPartsFv`). It now owns its `.rodata` 8036C8B0..990,
 `.data` 80490FE0..91020 and `.sdata` 806CF9D8..9F0 (three autodata files
 gone).
 
@@ -2072,7 +2072,7 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   string literals ("GRID ...", "clEnemyThink : entry error."), then the weak
   class's name. A probe reproduces exactly that with `-inline deferred` and
   the definitions in reverse address order, the key function
-  (`Respond` = fn_801E5A84, declared before the destructor) last in the file:
+  (`Respond` = Respond__12clEnemyThinkFPfPfPf, declared before the destructor) last in the file:
   the keyed class's data come out at the key function's parse, before any
   generated code; normal mode puts them at the end instead.
 - **The overriders of the clHitReaction methods are appended to the primary
@@ -2280,7 +2280,7 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
 `clFlowBtPlease : clFlowProcess` (cup banner and player plates before the race) and
 `nsFlowBtPlease::clPlayerPlate : nsMenuUtil::clMenuNode` (one player's
 plate with the driver model). The four hand views (RankingFlow,
-RankingFlowView, RankingOwner, the fn_801D1800 owner; RankingSpriteOwnerCtor
+RankingFlowView, RankingOwner, the Draw__14clFlowBtPleaseFv owner; RankingSpriteOwnerCtor
 and RankingSpriteOwnerView) and the private headers RankingFlow_private.h,
 RankingDisplayBase_private.h, RankingDisplayDispatch_private.h and
 RankingCtorTables_801D286C.h are gone.
@@ -2382,9 +2382,9 @@ sdata2_806D5658.c; the tail is the new `sdata2_806D6E40.c`).
   ZoneList merged into one TU because of the `.data` order (table, then the
   factory jump table, then the zone tables). It does not: the units stay
   separate and the link order gives that `.data` order by itself.
-- Update/Draw are still the plain functions fn_801232D8/DC in GC/2.7
+- Update/Draw are still the plain functions Update__7clCGameFv/DC in GC/2.7
   `ZoneList.c`; the vtable reaches them through renames
-  (`Update__7clCGameFv` -> fn_801232D8, `Draw__7clCGameFv` -> fn_801232DC).
+  (`Update__7clCGameFv` -> Update__7clCGameFv, `Draw__7clCGameFv` -> Draw__7clCGameFv).
   Making them real members means reversing ZoneList.c, not needed for the
   table.
 - Byte-identical on the first build; no fakematch.
@@ -2452,7 +2452,7 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
 - Classes: `clEzNamCam2 : clNamcamMenuInterface : clSceneInterface` (the old
   NamCamScene / NamCamBase / NamCamRoot), `clEzNamCamCount :
   clMnTaskInterface` (the "3, 2, 1" digits, old NamCamCountdown; `Finish` is
-  the inline `delete this`, fn_801F4E78), `clYTaskManager<clMnTaskInterface>`
+  the inline `delete this`, Finish__15clEzNamCamCountFv), `clYTaskManager<clMnTaskInterface>`
   (new shared header `game/types/clYTaskManager.h`: ~ inline, Update/Draw
   pure, KillAll/Find/Add = fn_801F4D3C/4DC0/4DF0 defined out of the class in
   this unit) and `clMnTaskManager` (declared here only: Update/Draw declared

@@ -140,7 +140,7 @@ written out (acReadResponse, PowItem).
 - Order of vector component stores: up vector stored y, z, x (fn_8019C15C
   b853d71e); pose read z, y, x (ee8b2935).
 - One `return` of a value assigned on every branch (fn_8020A788 0050d41c).
-- Assign inside the cast (`(u8)(f = ...)`, fn_80220A54 2bca5fd5, fakematch).
+- Assign inside the cast (`(u8)(f = ...)`, Layout__13clGetCoinLineFf 2bca5fd5, fakematch).
 - Shift each step result before masking (random_nm1 5ab64ecc).
 - In-place `x *= a` (SpeedCurve 4b96aa3c).
 - Pass the running value as a parameter of the inline (BackupWriteRecord sum
@@ -194,7 +194,7 @@ load from the same struct. Rewrite that load to go through the value.
 
 Every matched function with `li rN, -0x100; ... rlwimi rN, rA, 0, 24, 31` and
 rN != r0 is in a GC/2.x TU, written as `0xFFFFFF00 | (unsigned char)alpha`
-(fn_801CB818, misc3d fn_80169334, KartAlertPanel, ResultFx). A GC/1.3.2 TU
+(Decide__14clFlowRouletteFv, misc3d fn_80169334, KartAlertPanel, ResultFx). A GC/1.3.2 TU
 that fakes the rlwimi with `__rlwimi(0xFFFFFF00, a, 0, 24, 31)` gets the
 right instructions but colors the constant r0.
 - fn_801BDEB4 ae58acb: TU fn_801BAA88 -> GC/2.6 (all its matched functions
@@ -310,7 +310,7 @@ a `bl`, and only for the value that `mr rN, r3` copies out. Several
 variables died at that call (their saved registers are free), and the
 result took a different one of them than the target.
 
-AI_PerKartUpdate and fn_801E9CBC (same `ItemList` inline): the inline loads
+AI_PerKartUpdate and UpdateKart__20clEnemyThinkBoxVSsvrFi (same `ItemList` inline): the inline loads
 cup/round/mode into r31/r30/r29, calls `AI_GetItemList`, and the target puts
 the result in r30 (round's register). Ours used r29 with
 
@@ -401,9 +401,9 @@ counter instead: the create call has to be inside the inline, after which the
 inline locals are numbered in the right order by themselves.
 Rule: `shared-local-into-inline` in tools/patterns/rules.jsonl.
 
-## 20. Part of the function is an already-matched function's body: inline it (fn_8024D3D4, 11-09)
+## 20. Part of the function is an already-matched function's body: inline it (Update__16clRsContinueTaskFv, 11-09)
 
-ContinueSceneTick fn_8024D3D4 (99.87, `credits`/`alternate` in r28/r29
+ContinueSceneTick Update__16clRsContinueTaskFv (99.87, `credits`/`alternate` in r28/r29
 swapped) ends with exactly the code of `CoinCounter::Draw`
 (ContinueScene_nm1, already 100 %). regfix diag said "'credits' is a named
 local, numbered below every temp: turn it into a temp (inline helper ...)".
@@ -458,7 +458,7 @@ Statement order of two uses of one expression decides which of them owns
 the CSE temp; try it when a named local is "propagated away". Rule:
 `stmt-order` (evidence added).
 
-## 24. A local must be coloured just before a later inline's temps: read it through a nested inline (fn_8018DAD0, 11-09)
+## 24. A local must be coloured just before a later inline's temps: read it through a nested inline (Update__10clRBBubbleFv, 11-09)
 
 Inline locals and parameters become frontend temps (`@N`) when the inline is
 expanded, and MWCC expands inlines level by level: every inline called
@@ -467,7 +467,7 @@ those bodies call, and so on. Lower `@` = higher vreg number = coloured
 earlier. So the nesting depth of an inline decides where its temps land in
 the colouring order, independently of where it sits in the source.
 
-fn_8018DAD0 (99.94): the final loop (inline `UpdateParticles`, level 1) has a
+Update__10clRBBubbleFv (99.94): the final loop (inline `UpdateParticles`, level 1) has a
 byte-offset IV temp (`mr r26, r28` in the target, r30 in ours). regfix diag:
 "'joint' is a named local, numbered below every temp: turn it into a temp",
 and the edits that fixed it all put `joint` just above the IV, i.e. after
@@ -981,7 +981,7 @@ fn_80179F60 99.15 -> 100 (15 FPR vregs, three inlined copies at once).
   NameCheck_CardName. Tried 120 decl orders, temps, cmp swap, pragmasweep and
   20 minutes of cperm.
 - Table base vs loop walker, copy direction reversed (11-08 diagnosis):
-  ClRomTable_PurgeAll, fn_801E96BC, PCBCheck_ProcessLinks. The final registers
+  ClRomTable_PurgeAll, Update__20clEnemyThinkBoxVScliFv, PCBCheck_ProcessLinks. The final registers
   per role are the same; the target materialises the base (`addi rB, sym@l`)
   and copies it into the walker (`mr rW, rB`), ours materialises the walker
   and copies it into the base. A minimal test (`base = tbl; for (i) { rec =
@@ -1009,12 +1009,12 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `PlayerData_Construct` | game/PlayerData_Construct.c | 99.92 | Resolved: mileage counter r21 instead of target r19 at 801D7568/7570/75F0/75F4. | 3. Directed declaration order: declare maximum before mileage in that dedicated block; 100%, counter becomes r19 and maximum r18. All other instructions and owned sections remain exact. | 22a15504 |
 | `DrawEffect_KartWheel_TripleChildUpdate` | game/DrawEffect_KartWheel_TripleChildUpdate.c | 99.91 | Resolved two FPR operand rows at 0x800C2C88/8C: offset*inverse result f2 rather than target f1 and downstream operand difference. | H2 (same helper approach, accumulator refinement): Reuse helper offset for both intermediate products: offset*=inverseLength; offset=childScale*offset; return factor*offset. 100.0%, 900 B; both EH sections 100%. | 0d0eff15 |
 | `KartShellRibbonDraw` | game/KartShellRibbonDraw.c | 99.91 | Resolved: hoisted half constant f30 / half-width f31 swap plus prelude dims/inverse64 f1/f0 scratch homes (seven initial operand rows). | {"attempt": 6, "family": "inline helper boundary and parameter reuse", "hypothesis": "Inline Ribbon_ScaledHalfWidth(half,width), accumulate the first product into width, and return the second product.", "percent":... | aedc2922 |
-| `fn_801869F8` | game/objview/clMRAirShip.cpp | 99.89 | Resolved nine operand differences at +0x4EC/+0x4F0/+0x510/+0x52C/+0x534/+0x53C/+0x598/+0x59C/+0x630: final path pointer source r27 versus target r26. | H4 separate function-scope const Path186 *renderPath for final pass, keeping existing p for first two loops: 100.0%, exact 1676-byte text and 8/12-byte EH/index. Retained. | f089a13c |
+| `Draw__11clMRAirShipFv` | game/objview/clMRAirShip.cpp | 99.89 | Resolved nine operand differences at +0x4EC/+0x4F0/+0x510/+0x52C/+0x534/+0x53C/+0x598/+0x59C/+0x630: final path pointer source r27 versus target r26. | H4 separate function-scope const Path186 *renderPath for final pass, keeping existing p for first two loops: 100.0%, exact 1676-byte text and 8/12-byte EH/index. Retained. | f089a13c |
 | `DebugOverlay_DumpPcbState` | game/PcbDebugOverlay.c | 99.85 | Resolved four listener-register operand differences: source r27 versus target r25 at offsets 0x24, 0x28, 0x30, 0x40. | Extract primary portCycle/closeCount loads into static inline const-pointer accessors: 100%; listener reuses target r25 and all other instructions remain exact. | b91c40bf |
 | `MObjMakeTExp` | sysdolphin/baselib/mobj_nm1.c | 99.84 | Resolved: lighting alpha_vtx flag used r28 versus target r24, while diffuse-stage exp_2 used r24 versus target r28; 20 operand-only differences at offsets... | Extract alpha_src & RENDER_ALPHA_VTX into static inline u32 MObjAlphaVtx(u32): creates a distinct inline result web and resolves the r24/r28 swap; 100.0%, exact 2508 bytes. | 7a5fd3e0 |
 | `__ct__18clMnSystem01SingleFv` | game/anon_8020BD68_nm1.cpp | 99.77 | Resolved seven cup-selection instructions using r29 instead of target r30. Expanding Factory exposes a final id/chara register swap; declaring id before... | Expand Factory into a constructor-local scope: 99.85876%, cup fixed and final id/chara homes swapped; directed declaration-order refinement (id, mode, chara) reaches 100.0% (retained). | 9edc94fe |
 | `JObjUpdateFunc` | sysdolphin/baselib/jobj_tail.c | 99.76 | Resolved: type r28 versus target r27, path joint r27 versus target r28, callback walkers r27/r31 versus target r28; then unowned switch table relocation. | Inline path-point helper scopes the referenced joint pointer independently: 99.94098 -> 99.97471%; all register/instruction differences disappear. Owning the emitted jump table then yields100% text/data. | 5624a366 |
-| `fn_80229398` | game/DNStartCamera_nm1.cpp | 99.75 | Resolved: eight first-loop register operands; target walker/index r27/r30 versus previous source r30/r31. All 203 instructions now exact. | Per-element UpdateFlash(self,i) helper, keeping six-iteration loop in Update: 100.0%; changes inline variable lifetime boundary without moving induction loop, restores both loops and all EH exactly. Retained. | 5b52c4d0 |
+| `Update__15clDNStartCameraFv` | game/DNStartCamera_nm1.cpp | 99.75 | Resolved: eight first-loop register operands; target walker/index r27/r30 versus previous source r30/r31. All 203 instructions now exact. | Per-element UpdateFlash(self,i) helper, keeping six-iteration loop in Update: 100.0%; changes inline variable lifetime boundary without moving induction loop, restores both loops and all EH exactly. Retained. | 5b52c4d0 |
 | `KartFx_BurnoutChargeTick` | game/KartFxBurnout.cpp | 99.75 | Resolved: owner/charging r29/r30; camera/character r28/r29; child cursor/count r28/r29/r30; camera-distance f0/f1 and character-scale multiply operand order. | Model-guided declaration lifetime/rank: owner before charging ->99.86224. Explicit function-scope camera/cursor/count declarations first probe ->99.82653, revealing flag sharing and cursor/count rank. Final order... | aabe6516 |
 | `Effect_SparkPlain_Update` | game/EffectSparkPlain.cpp | 99.69 | Resolved: target lifetime f4 and pulse f2 versus source lifetime f2 and pulse f4/f3 at 800C5968..800C5980, five instruction rows. | Single compound lifetime * pulse expression with /2.0f half operations after float-rounded sin result: 100%; target lifetime f4, pulse f2, and arithmetic operand order restored. Retained. | a0bee72b |
 | `dtor_801CDC68` | game/PanelCda40.cpp | 99.67 | Sentinel address addi/store used r7 instead of target r0 at 0x801CDC90/0x801CDC98; resolved. | H2: begin() reads head.next directly instead of incrementing end() temporary, shortening sentinel lifetime/CSE web: 100%; retained. | 744056e3 |
@@ -1022,7 +1022,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `__ct__11clWCYukinkoFv` | game/objview/fn_801987C4.cpp | 99.55 | Resolved all16 GPR operand differences: source resource r28/positions+counter r27 become target resource r27/positions+counter r28. | 2. Declaration/coalescing: declare the reused int i before resource and positions, so the counter/placement coalesced web gets r28 and resource gets r27: 100% text760/EH88/index12/rodata464; retained... | 7f37c8a0 |
 | `fn_80173FA4` | game/ZoneVisibilityUpdate.cpp | 99.49 | Resolved: mask and compiler-generated array byte offset had r28/r29 swapped across five instructions. | Inline Zone::GetMask() const accessor produces a distinct inline-return web: 100% text with exact owned EH/index. | 39062fac |
 | `ServiceMode_UpdateScheduleGate` | game/ServiceMode_UpdateScheduleGate.c | 99.44 | Resolved pure volatile GPR three-cycle: baseline weekday r9 vs target r11, hour-base r10 vs r9, minute-base r11 vs r10; nine operand differences at... | 3. Variable reuse family: cache time->wday in one int day, use it for current-day lookup, then day -= 1 and wrap -1 to 6 for previous-day lookup; 100% text320/extab8/extabindex12; retained. | ba36dd17 |
-| `fn_80242E80` | game/fn_80242E80.cpp | 99.40 | Resolved: initial 12 GPR-only rows (item index/round r30/r31 versus target r31/r30; marker index/cursor r28/r30 versus target r29/r28). Final no instruction... | H3 pointer lifetime/declaration: in H2 declare int *p before mode/cup/round/i, assign p inside the loop: 100%, 500 B; all nine residual rows resolved, extab8/index12 remain exact. Retained. | 43e91654 |
+| `Update__10clMrrDisp2Fv` | game/fn_80242E80.cpp | 99.40 | Resolved: initial 12 GPR-only rows (item index/round r30/r31 versus target r31/r30; marker index/cursor r28/r30 versus target r29/r28). Final no instruction... | H3 pointer lifetime/declaration: in H2 declare int *p before mode/cup/round/i, assign p inside the loop: 100%, 500 B; all nine residual rows resolved, extab8/index12 remain exact. Retained. | 43e91654 |
 | `__ct__10clMnSystemFv` | game/anon_8020C974_nm2.cpp | 99.07 | Resolved extra li r3,1 in state=3 branch (baseline function 432B versus target 428B). | A static inline selection helper isolates the default mode local and permits reuse of the earlier constant 1: 100.0%, 428B. | d8d47578 |
 | `card_unpack_legacy_dispatch` | game/CardUnpackLegacy.cpp | 99.06 | Resolved: checksum version and usage values had r26/r27 homes reversed; second used-bits result moved through r0, adding 4 bytes. | Direct DebugPrintf argument expressions restore right-to-left call evaluation and compiler temporary lifetimes; 100.0% text, extab, extabindex. | fb43691e |
 | `DrawEffect_TickAndCull` | game/DrawEffect_TickAndCull.c | 98.78 | Resolved: target cursor=r30, counter=r31; baseline cursor=r31, counter=r30. No control-flow, timer-tail or instruction-count mismatch in baseline. | Whole pool loop plus view/count locals in static inline TickDrawEffectPool(), ScopedTimer retained in caller: 100%; exact 344-byte text and owned EH after new symbol bridges. | 441bcd34 |
@@ -1040,8 +1040,8 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `__ct__12clMnBackTaskFi` | game/anon_8020007C_nm1.cpp | 99.29 | Resolved: g_ccClass and model-name lwz instruction order; readonly pointer-element qualification was missing. | {"hypothesis": "H6: declare the .rodata table as const char *const rather than const char *", "percent": 100.0, "result": "Restores g_ccClass load before the name-pointer load without moving the member store; retained."} | 4a39829f |
 | `card_unpack_v1` | game/CardUnpackV1.c | 98.99 | Resolved. Initially 0x800902F8..0x8009031C used r4/r0 for boolean normalization and merged scratch-zero initialization with index r24, omitting li r0,0 (608... | H3 declaration order: on H2 declare u16* cursor before name-loop int i. 100% text612/extab8/index12. Retained. build/w/attempt_3.c and attempt_3.json. | e5223334 |
 | `fn_801807E0` | game/miyazakiconsole/fn_801807E0.cpp | 98.97 | None. Baseline had two extra li r0,0 instructions before buffer-clear stores; each target store uses the initialized column counter instead. | H2: Extract both row/column loops plus line draw into shared inline DrawBorderFrame. Initial text 99.248825%, now only plain row/column local swaps. Declare col before row per allocator model: text/extab/extabindex... | 10f7f8cf |
-| `fn_80246484` | game/RaceDigitUpdate.cpp | 98.89 | None. All text instructions and owned data/EH/relocations exact. | H6 reference render helper: ShowHudSprites(DigitHud&, int) inlines loop, recovering all GPR homes. Initial 99.9377% with four FP x/y swap rows. Within this helper, declare x before y while computing y first, then x:... | a33ca3a2 |
-| `fn_8021FC4C` | game/anon_8021F088_nm_8021FC4C.cpp | 98.89 | Resolved: total-line table index bias folded into displacement at +0x594/+0x8D4; final unrolled loop counter/line pointer r6/r7 swap at +0x934..+0x9F0. | Declare clGetCoinLine *l before int i outside final loop: restores line pointer r6 and counter r7, 99.7619 -> 100%. | 854e9a5e |
+| `Update__9clRecDispFv` | game/RaceDigitUpdate.cpp | 98.89 | None. All text instructions and owned data/EH/relocations exact. | H6 reference render helper: ShowHudSprites(DigitHud&, int) inlines loop, recovering all GPR homes. Initial 99.9377% with four FP x/y swap rows. Within this helper, declare x before y while computing y first, then x:... | a33ca3a2 |
+| `StateLines__19clCSSceneCoinMilageFv` | game/anon_8021F088_nm_8021FC4C.cpp | 98.89 | Resolved: total-line table index bias folded into displacement at +0x594/+0x8D4; final unrolled loop counter/line pointer r6/r7 swap at +0x934..+0x9F0. | Declare clGetCoinLine *l before int i outside final loop: restores line pointer r6 and counter r7, 99.7619 -> 100%. | 854e9a5e |
 
 ### Literal vs extern constant (24)
 
@@ -1050,16 +1050,16 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `GabyouItem_Update` | game/GabyouItemUpdate.cpp | 99.88 | Initial: eight operand rows at +0x314/+0x31C/+0x320/+0x32C and +0x3E0/+0x3E8/+0x3EC/+0x3F8, velocity.y f1 versus target f2 and turn f2 versus target f1.... | 3. Float constant representation: use literal -0.1f for gravity and literal 0.087266445f for turn argument. Exact 100% text/data/EH/index, unchanged 1308B. Retained. | 262a1b67 |
 | `ItemObject_CheckKartCollision` | game/ItemObject_CheckKartCollision.c | 99.83 | Initial: fmuls multiplicand operands reversed at 0x800D798C and 0x800D7990 (f4,f1 / f4,f0 instead of f1,f4 / f0,f4). Final: none. | Use literal scaled radii (10.0f * scale) * k and (40.0f * scale) * k: 100%; standard sdata2 postprocess maps literals to existing target labels. | 0db1f33a |
 | `KartFx_Slot5C_TripleStreakTick` | game/KartFxBoost.cpp | 99.82 | Resolved. Start: seven FPR identity rows in fade at 800B9DF4/9DF8/9DFC/9E00/9E08/9E0C/9E14; target current f2, decrement/result f1, minimum f0, reload f1.... | H4 separate genuine float faded = current - decrement temporary on H2, then effect->opacity = faded. 100%, 1004 B, extab/extabindex100. Correct non-accumulator result coalescing with literal minimum; retained. | 68edb7ca |
-| `fn_80197130` | game/objview/clWCSnow.cpp | 99.77 | Baseline has only four mismatching instructions: height f31 vs target f30, width f30 vs target f31, at function offsets 0x64, 0x70, 0xDC, 0xEC. Final... | Replace external float objects with exact float literals (0.5f, 0.01745329238474369f, 0.0f, 0.1f) so compiler creates native literal expression webs; 99.76852 -> 100.0. | 8b38cd7c |
+| `Draw__8clWCSnowFv` | game/objview/clWCSnow.cpp | 99.77 | Baseline has only four mismatching instructions: height f31 vs target f30, width f30 vs target f31, at function offsets 0x64, 0x70, 0xDC, 0xEC. Final... | Replace external float objects with exact float literals (0.5f, 0.01745329238474369f, 0.0f, 0.1f) so compiler creates native literal expression webs; 99.76852 -> 100.0. | 8b38cd7c |
 | `fn_802124FC` | game/anon_802124FC.cpp | 99.76 | Resolved final spin-update volatile FP register cycle: target current f2 / increment f1 / limit f0, source f1/f0/f2. | Use plain 1.0f and 360.0f literals only in final spin update: 100.0%; no other function changes. | d0ef33f3 |
 | `KartFx_DriftSparkParticleTick` | game/KartFxDriftSparkParticle.cpp | 99.74 | Resolved 10 FP rows: initializer zero first loaded into f3 instead of f1 (800BBD50/58/5C); bounds position f0 and upper bound f2 instead of position f2 and... | External constant loads have different compiler value-numbering provenance from literal constants. Use 0.0f/-0.1f velocity arguments and -1.1f/1.1f bounds; ordinary postprocess_sdata2 restores canonical references:... | d6ad24eb |
 | `fn_80167A24` | game/misc3d/fn_80167A24.cpp | 99.62 | Initially nine instructions with f10/f11/f12 constant/product register cycle; final residual none. | Use ordinary float literals instead of external named constant loads, changing compiler constant representation before register coloring: 99.61539 -> 100.0. | 465f5bae |
-| `fn_801B739C` | game/fn_801B739C.cpp | 99.50 | Resolved nine FP register operand mismatches at 0x801B74D0..0x801B74F4 in length decrement / lower-bound clamp. Baseline difference: delta f1 vs f2, scale... | H2: Express numeric lower bound as 0.0f literal; compiler constant web differs from external symbol load, producing target f0 minimum/f1 length/f2 delta/f3 scale; 100%. Existing postprocess_sdata2 maps literal to... | e22223a0 |
+| `Update__10clLiveTestFv` | game/fn_801B739C.cpp | 99.50 | Resolved nine FP register operand mismatches at 0x801B74D0..0x801B74F4 in length decrement / lower-bound clamp. Baseline difference: delta f1 vs f2, scale... | H2: Express numeric lower bound as 0.0f literal; compiler constant web differs from external symbol load, producing target f0 minimum/f1 length/f2 delta/f3 scale; 100%. Existing postprocess_sdata2 maps literal to... | e22223a0 |
 | `fn_801C6744` | game/FigureSlot_Tick.cpp | 99.42 | None. All 1224 text bytes and owned 40-byte EH / 12-byte index exact. | 3: Use target-verified ordinary 12.0f literal for scalar helper divisor: 100.0%; fixes bias/divisor/start FPR homes. Existing postprocess_sdata2 maps literals to target labels. | 8d6ecb4f |
 | `ClStream_UpdateAll` | game/clstream/ClStream_UpdateAll.c | 99.41 | Explicit external message-base pointer introduced extra addi before stmw and mr instead of addi at first DebugPrintf. +4 text offset also prevented shared... | Native string literals with readonly_strings and owned .rodata: exact 1708B instructions; split string symbols resolve remaining R_PPC_NONE identity differences; 100.0%. | 5be85896 |
-| `fn_8022760C` | game/DNBress_spawn2_nm.cpp | 99.21 | Resolved f6..f10 cycle: scale f9 vs target f10, alpha/random f6 vs f7, speed coefficient f7 vs f8, grow coefficient f10 vs f6, position scratch f8 vs f9 (14... | Replace external scalar constants with exact float literals; compiler constant webs recover target FPR allocation. 99.207924 -> 100.0; extab/index unchanged at 100%. | ecfa0ed6 |
+| `SpawnFire2__9clDNBressFv` | game/DNBress_spawn2_nm.cpp | 99.21 | Resolved f6..f10 cycle: scale f9 vs target f10, alpha/random f6 vs f7, speed coefficient f7 vs f8, grow coefficient f10 vs f6, position scratch f8 vs f9 (14... | Replace external scalar constants with exact float literals; compiler constant webs recover target FPR allocation. 99.207924 -> 100.0; extab/index unchanged at 100%. | ecfa0ed6 |
 | `ItemObject_Tick_Kind28_BananaTrioSpawner` | game/ItemObject_Tick_Kind28_BananaTrioSpawner.c | 99.14 | Resolved: missing switch branch at target 0x800E0B74 and f0/f1 exchange in blend-factor calculation 0x800E0C80..0x800E0CA8. | Use native 1.0f literal for blend upper clamp rather than external constant: correct constant provenance restores short-lived FP register homes, 100% all owned sections. | 63337f83 |
-| `fn_80227318` | game/DNBress_spawn1_nm.cpp | 99.10 | Resolved FP home cycle: grow constant f8 vs target f4; scale f6 vs f7, alpha/random f4 vs f5, speed multiplier f5 vs f6, position scratch f7 vs f8 (15... | Use plain numeric float literals instead of named external constants, allowing compiler constant webs and postprocess_sdata2 mapping: 100.0%. | 79144624 |
+| `SpawnFire1__9clDNBressFv` | game/DNBress_spawn1_nm.cpp | 99.10 | Resolved FP home cycle: grow constant f8 vs target f4; scale f6 vs f7, alpha/random f4 vs f5, speed multiplier f5 vs f6, position scratch f7 vs f8 (15... | Use plain numeric float literals instead of named external constants, allowing compiler constant webs and postprocess_sdata2 mapping: 100.0%. | 79144624 |
 | `setupTopHalfCamera` | sysdolphin/baselib/cobj_nm1.c | 99.08 | None. Initial residual was an extra fmr f0,f2 in first scissor bottom clamp and f0 versus f2 phi destination, causing 616 B instead of 612 B and shifted... | H4: Read viewport.ymax directly in comparison and true arm of ternary instead of preloading bottom: 100.0%, 612 B; removes extra move, all constant relocations bind through existing postprocess. Retained. | d9840645 |
 | `Effect_Cluster16_Update` | game/EffectCluster16.cpp | 99.05 | Resolved: FP register allocation across growth/limit/scale/alpha and missing unreachable branch at 0x800C63DC in alpha switch. | 3. Spell full variant domain in alpha switch, leading with case 2: break; case 3: break; followed by cases 0/1 multipliers; 100%. Reproduces unreachable branch and restores literal externalization at correct offsets. | 241aa816 |
 | `KartPair3ArmUpdate` | game/KartPair3ArmUpdate.c | 98.79 | Resolved: lower-bound constants were kept in f2, eliminating two target reloads (-8 bytes); line-table/yaw aggregate stack slots differed; character and... | 3. Express reflection as c->yaw[i] *= -1.0f: 100%; fixes both constant/yaw FP load-register pairs. | b9c1e40d |
@@ -1086,11 +1086,11 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `fn_801D2F0C` | game/anon_801D2F0C.cpp | 99.83 | Resolved: target +0x150 lfs f3,z then +0x154 lfs f2,y; baseline had y then z. Also resolved baseline constants accidentally renamed to EH symbols. | Inline scalar RankingPlacementY/RankingPlacementZ getters inside PSMTXTrans arguments preserve canonical float field types and right-to-left argument evaluation: 100.0%; retained. Unlike prior reversed-argument... | 88ce6cad |
 | `ItemCollision_Check` | game/ItemCollision_Check.cpp | 99.83 | Resolved: owner team ID target r29 versus source r27; RankLog pointer target r27 versus source r29, across nine instruction rows. No control-flow or EH... | H1: read owner team through static inline ItemCollision_GetTeam to reproduce getter inline boundary/web formation; text/extab/extabindex all 100%. | 23b5409f |
 | `DriveBehavior_HandleWpType` | game/DriveBehavior_HandleWpType.c | 99.82 | Resolved five post-sin FPR rows at 801DEA44/48/4C/50/54: complement f0 -> target f4, first result f3 -> f0, second result f0 -> f1 and matching stores. No... | H1: Extract phase-to-wave conversion into static inline float DriveWave(float phase), returning sin(pi_float * phase), while preserving the existing caller accumulator sequence. This puts float rounding at the helper... | fc669dcf |
-| `fn_80162D90` | game/Scene_80162D90.cpp | 99.82 | Resolved all six final tracker-pointer operands (+0x248/+0x254/+0x25C/+0x260/+0x268/+0x270), source r31 versus target r30. No remaining object differences. | H2 early inline boundary: static inline unsigned char HasNoCredits(const CreditPanel162*) returns panel->credits <= 0; use its result for cached noCredits. 100%, 684 B text / 8 B EH / 12 B index; retained. | b460fd81 |
-| `fn_8018A418` | game/bbox/fn_8018A418.c | 99.80 | Resolved six FP result operands: baseline timer sums/compare/store used f2, target f1 at 8018A494/498/49C and 8018A4BC/4C0/4C4. | H1: static inline AdvanceFrameTime(Frame *frame, float step) reads frame->time, assigns step = frame->time + step, stores step and returns it; both caller paths pass 1.0f. Result 100.0%, preserving old-time f2 and... | bc52d53d |
+| `Poll__19clCSPartsYNWindowNRFv` | game/Scene_80162D90.cpp | 99.82 | Resolved all six final tracker-pointer operands (+0x248/+0x254/+0x25C/+0x260/+0x268/+0x270), source r31 versus target r30. No remaining object differences. | H2 early inline boundary: static inline unsigned char HasNoCredits(const CreditPanel162*) returns panel->credits <= 0; use its result for cached noCredits. 100%, 684 B text / 8 B EH / 12 B index; retained. | b460fd81 |
+| `Update__12clPacnflowerFv` | game/bbox/fn_8018A418.c | 99.80 | Resolved six FP result operands: baseline timer sums/compare/store used f2, target f1 at 8018A494/498/49C and 8018A4BC/4C0/4C4. | H1: static inline AdvanceFrameTime(Frame *frame, float step) reads frame->time, assigns step = frame->time + step, stores step and returns it; both caller paths pass 1.0f. Result 100.0%, preserving old-time f2 and... | bc52d53d |
 | `fn_80190D24` | game/clsound/fn_80190D24.c | 99.77 | None. All target instructions and owned EH match. | 1. After verifying queue fields against the storage owner, mirror the existing matched sibling queue idiom: base q, current cursor e, explicit predecessor k=i-1, aggregate tmp=*e, decrement i before fieldwise q[k]... | 5ea11949 |
 | `fn_8021713C` | game/anon_80216568_row_layout.cpp | 99.77 | Resolved: width f0/spacing f1 versus target width f1/spacing f0, and final fadds operand order. | Advance(sprite,gap) inline helper with named delta = gap - width and return delta + spacing: 100%. | f20cfdfc |
-| `fn_80226B20` | game/DNBress_nm1.cpp | 99.75 | Resolved: target 80226B94 mr r30,r29 vs original li r30,0; every other instruction already exact. | Move unchanged kart search loop into static inline FindActiveKart returning KartRender*: restores shared zero initialization, 100.0%. | c0588a33 |
+| `Update__9clDNBressFv` | game/DNBress_nm1.cpp | 99.75 | Resolved: target 80226B94 mr r30,r29 vs original li r30,0; every other instruction already exact. | Move unchanged kart search loop into static inline FindActiveKart returning KartRender*: restores shared zero initialization, 100.0%. | c0588a33 |
 | `fn_801FBE14` | game/fn_801FBE14.cpp | 99.74 | Resolved input/creditOnly r30/r31 swap (12 instructions); no remaining residual. | Small unsigned-char-returning IsCreditOnly inline helper: target register identities restored, 100% text/extab/extabindex. | fc86b78f |
 | `Sci2Card_BuildScoreReceiptLine` | game/Sci2Card_BuildScoreReceiptLine.c | 99.73 | Resolved: title inline helper emitted an extra branch; wins-label/cursor r24/r26 swap; final helper-parameter wins r24 versus target r25. | H3: isolate number conversion in static inline helper: 99.97345% with int wins argument; read wins as a helper-local instead to restore target local web: 100%. | b0571482 |
 | `fn_801F6C2C` | game/fn_801F6C2C.cpp | 99.73 | Initial: fmuls multiplicands reversed at 0x801F6CB4 and 0x801F6CBC; final: none. | Extract multiplication of the near-edge coordinate and reciprocal size to a static inline float helper, called for left/top only: 100.0%, both operand orders fixed with no other instruction changes. | e4054d04 |
@@ -1128,13 +1128,13 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `dtor_8005F7F0` | game/clItemBoxManager_ListDtors.cpp | 99.67 | None in the produced Matching TU. | Direct sentinel/next construction in the real three-level C++ destructor hierarchy: 100%; isolated private layout avoids affecting the manager destructor. | 3832c94e |
 | `fn_8024A2F0` | game/CardSetupFlowResult.cpp | 99.67 | Resolved: aggregate-copy destination base r18 vs target r17; unlockIdx temporary r17 vs target r18, 31 formatted instruction differences with identical... | Model +0x18C unlock index as a four-byte nested value object in a TU-private snapshot: 100%, including after giving the value object a named type and adding size checks. | fe646cad |
 | `fn_801A9D58` | game/sprite/fn_801A9D58.c | 99.66 | Resolved: 12 differing instruction rows at offsets 0x9E0..0x9F0, 0xC50..0xC60, 0xD1C..0xD20: kart scratch homes and prematurely hoisted global ranking-path... | H2 correct actual data types: callee src/game/Race_CompareKartProgress.c consumes integer participant indices, not pointers. TU-private MidRaceKart participantIndex at +0x2AC and int call arguments yield 100%, 4620... | 28da83ed |
-| `fn_801F52A8` | game/fn_801F52A8.cpp | 99.63 | Resolved: cases 13-15 player/direction, down/held and loop-bound constants had r27/r28/r29 partition differences. | Use bool rather than unsigned int for all three relational direction results; exact 100.0% text, data, extab and extabindex. | f7657d3f |
+| `Update__14clEzTopForTextFv` | game/fn_801F52A8.cpp | 99.63 | Resolved: cases 13-15 player/direction, down/held and loop-bound constants had r27/r28/r29 partition differences. | Use bool rather than unsigned int for all three relational direction results; exact 100.0% text, data, extab and extabindex. | f7657d3f |
 | `fn_80184F24` | game/dlistutil/fn_80184F24.c | 99.38 | Resolved all 52 differing instruction rows. Start: target jobj/out/capacity/offset = r23/r24/r25/r22 versus source r22/r23/r24/r25; final exact. | H1 (semantics / induction ownership): replace manually maintained byte offset and casted base+offset with quad = &out[count] in both primitive branches. MWCC strength-reduces the array index into the target 60-byte... | 96bd5d83 |
 | `DrawEffect_Cb_RalySmokeVariant_Tick` | game/DrawEffect_Cb_RalySmokeVariant_Tick.c | 99.03 | Resolved: entry addi r3,r4,joint-table@l was after lwzu r26,direction-table@l(r5); both native local aggregate initializers reproduce original scheduler order. | H6 native local direction AND joint aggregate initializers: 99.80676% before section ownership, all instruction opcodes/registers/order exact with only table relocations unpaired. Function-local const joint-name... | c6d5adb8 |
 | `fn_801903D0` | game/objtable/fn_801903D0.cpp | 98.98 | Resolved external-byte-block base: source addi r3,r3,lo + mr r31,r3 and first-site mr r4,r31 versus target addi r31,r3,lo and addi r4,r31,0; extra... | Reconstruct eleven real file-static typed geometry arrays and refer to each directly, allowing compiler-managed rodata pooling: text648 and EH184/index12 exact instructions; 99.59876% before pool symbols/ranges were... | 8884fae7 |
 | `fn_801F7198` | game/fn_801F7198.cpp | 98.93 | Resolved: byte-valued bounds predicate ==1 emitted srwi / extra cmplwi r0,1 / bne; >0 emits exact srwi. / beq and removes 4 bytes. No residual. | {"idea": "Numeric predicate consumption: retain unsigned-char comparison result but test >0 instead of ==1.", "percent": 100.0, "source_size": 428, "result": "Exact unsigned compare materialization, srwi./beq, saved... | 7adf129d |
 | `fn_801E4544` | game/fn_801E4544.cpp | 98.91 | Closed: after Alloc, source stored s->data before loading last.ring; target loads last.ring then stores s->data. Separate rescue needed for emitted 55-byte... | Mechanism A: -rostr, ownership of original exception type-name range and add-only bridges resolve remaining relocations and data placement: 100% text/EH/index/rodata. | 9e3b6b51 |
-| `fn_8016A854` | game/mapeffect/Jungle16AUpdate.cpp | 98.57 | Resolved: descriptor r31 / generated motion stride r30 were swapped against target r30 / r31 (22 differing instruction rows). | H5: Compute Motion16A pointer before assigning indexed descriptor pointer in original loop; 100%. Reverses induction-web creation order and gives target descriptor r30 / stride r31 without any other instruction... | da7cd059 |
+| `Update__11clDKOstrichFv` | game/mapeffect/Jungle16AUpdate.cpp | 98.57 | Resolved: descriptor r31 / generated motion stride r30 were swapped against target r30 / r31 (22 differing instruction rows). | H5: Compute Motion16A pointer before assigning indexed descriptor pointer in original loop; 100%. Reverses induction-web creation order and gives target descriptor r30 / stride r31 without any other instruction... | da7cd059 |
 | `fn_801F8A34` | game/fn_801F8A34.cpp | 98.16 | Resolved: loop-condition glyph load was CSE-reused in body, deleting target +0x12C lhz and hoisting cmplwi / changing FP scheduling; source 800 B vs target... | Byte-pointer sentinel load with existing typed body glyph access separates address-expression provenance without a second iterator: 100%, 804 B. Replacing raw 0x24 with canonical offsetof(TextDraw801F, glyphs)... | 5034e3f5 |
 | `fn_80183CC4` | game/dlistutil/fn_80183CC4.c | 97.69 | None. Initial residuals: zero constant hoisted outside vertex loop (f3 vs f1), missing billboard-mode early exit and reversed component stores,... | H3: TU-local ExtendBounds with numeric 0.0f instead of extern const zero restores in-loop lfs and FPR operands: 100%, source1712B, extab/index100. | b8029062 |
 | `fn_8020B234` | game/anon_8020AF08_nm1.cpp | 97.54 | None. Constructor and all owned sections exact. | H2 section-base ownership: three separate file-static typed command arrays referenced directly, without aggregate/cached pointer. 99.85876 before ownership; 99.943504 after base bridge; 100 after annotating the three... | 2bd015cc |
@@ -1143,17 +1143,17 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 
 | Function | TU | from % | Residual | Fix | commit |
 | --- | --- | --- | --- | --- | --- |
-| `fn_801972E0` | game/objview/fn_801972E0.c | 99.95 | Resolved: initial four final-loop operands swapped count r30/stride r28 versus target count r28/stride r30 at +0x7D4,+0x964,+0x968,+0x96C. Final object has... | H2 refinement: initialize j before offset while preserving offset-first increment expression. 100.0%; li r28,0; mr r30,r28 and all loop operands exact. Retained. Unlike earlier c18 declaration probe, this reverses... | 106d0e73 |
+| `Update__8clWCSnowFv` | game/objview/fn_801972E0.c | 99.95 | Resolved: initial four final-loop operands swapped count r30/stride r28 versus target count r28/stride r30 at +0x7D4,+0x964,+0x968,+0x96C. Final object has... | H2 refinement: initialize j before offset while preserving offset-first increment expression. 100.0%; li r28,0; mr r30,r28 and all loop operands exact. Retained. Unlike earlier c18 declaration probe, this reverses... | 106d0e73 |
 | `GabyouItem_FlightAndLockOnTick` | game/GabyouItemFlight.cpp | 99.22 | Resolved: flight-phase switch decision tree, lock-byte signed comparisons, particle counter zero coalescing, pitch-result f0/f31 staging; later alias... | H6 call expression: anonymous (short)ItemAlias_HitRemapLookup(item->alias) notification argument, as in matched Gabyou Active, resolves alias r27/r28, 100% text3724/EH8/index12. | 6e750f17 |
 | `fn_801D4FF4` | game/fn_801D4FF4.cpp | 99.19 | Resolved diagnostic argument temporaries: remaining-bit value used r26 instead of r25; used-bit value used r25 instead of r26 with extra mr via r0. | Direct nested DebugPrintf arguments restore compiler expression-temporary allocation and right-to-left call evaluation: 100% text/extab/extabindex. | 2130431f |
-| `fn_8021B68C` | game/anon_8021B568_nm1.cpp | 98.84 | Resolved. Start: first-loop cursor target r30/source r31, classification-result/icon target r31/source r30, and role comparison target cmpw r0,r27/source... | H2 value materialization: mirror canonical SlotTeam as TU-local QuerySlotTeam and read promoted sync-table byte into int syncRole before comparing it with cached local role. This resolves cmpw operands: 100.0%, 672... | 2bdf2844 |
+| `Update__21clCSPartsContPlayerBTFv` | game/anon_8021B568_nm1.cpp | 98.84 | Resolved. Start: first-loop cursor target r30/source r31, classification-result/icon target r31/source r30, and role comparison target cmpw r0,r27/source... | H2 value materialization: mirror canonical SlotTeam as TU-local QuerySlotTeam and read promoted sync-table byte into int syncRole before comparing it with cached local role. This resolves cmpw operands: 100.0%, 672... | 2bdf2844 |
 
 ### Loop / control-flow shape (4)
 
 | Function | TU | from % | Residual | Fix | commit |
 | --- | --- | --- | --- | --- | --- |
 | `fn_801DABFC` | game/fn_801DABFC.c | 99.20 | Resolved: two cmpwi r0,0 versus target cmplwi r0,0 at 0x801DADAC and 0x801DADC4. Final 150 instructions all match. | H3 explicit control-flow joins: retain bool fields and replace switch mask selection with if(!out) goto off; on /= mask; goto done; off: off /= mask; done:. 100%, 600 B; all register homes and compare opcodes exact.... | fea84a21 |
-| `fn_801CDF10` | game/fn_801CDF10.cpp | 98.74 | Resolved: tail +0x298..+0x2AC character r4/base r3/gate r0 versus target character r0/base r4/gate r3; li r3,-1 previously preceded gate store. | H2 (evaluation/source order): assign g_rendererGateFlag=1 before GetPlayerCharacter()->SetCharacter(g_characterId), consistent with neighboring race-entry sources. MWCC schedules the independent character store... | e9bb50f9 |
+| `Update__14clFlowTaPleaseFv` | game/fn_801CDF10.cpp | 98.74 | Resolved: tail +0x298..+0x2AC character r4/base r3/gate r0 versus target character r0/base r4/gate r3; li r3,-1 previously preceded gate store. | H2 (evaluation/source order): assign g_rendererGateFlag=1 before GetPlayerCharacter()->SetCharacter(g_characterId), consistent with neighboring race-entry sources. MWCC schedules the independent character store... | e9bb50f9 |
 | `fn_8015BCC4` | game/Scene_8015BCC4.cpp | 98.66 | Resolved: target second viewer null test is bne to setup followed by unconditional exit branch; baseline emitted one beq and was 324 bytes instead of 328. | Move camera setup verbatim into fn_8015BCC4 with function-level early return if either viewer is null: 100%, 328 bytes; target bne/b restored. | 8db7c72f |
 | `fn_801FDDA4` | game/anon_801FD924_nm1.cpp | 97.34 | Resolved: baseline hand-written branch tree reordered the second dispatch and omitted 4 bytes (376 versus target 380). Target pivots at code 5, then... | A3: enumerate known protocol result 6 with case 2/default, as neighboring fn_801FE030 does; 100%, 380 B. Restores target switch pivot and all owned sections. | bc0de938 |
 
@@ -1168,7 +1168,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `DrawEffect_Cb_KartWheel_DualSpawn` | game/DrawEffect_Cb_KartWheel_DualSpawn.c | 99.83 | Resolved eight child-cursor/phase-cursor r30/r31 operand differences. Originally target child r31/phase r30 versus source child r30/phase r31; now every... | H4 private WheelPairState with children[2], driver, angle/speed and timers[4]; replace raw CP cursor with d->children[i]: 100% text/extab/extabindex; retained and promoted. | 273e3b46 |
 | `fn_8028BAD0` | triforce/amjvs_nm7.c | 99.55 | Initially pure GPR coloring: NEXT_STATE zero r4/r5 vs target r0 and increment result r0 vs target r3/r4; case9 mulli/base/zero r0/r4/r5 vs target r4/r5/r0.... | H3: move Mgr.state++ before InitTimer=0 in NEXT_STATE and move case9 flags store before InitTimer=0: 100.0% all owned sections. | 4e83eb39 |
 | `Effect_FourSpark_Res65_68_Update` | game/EffectFourSpark.cpp | 99.52 | Resolved: 25 FP identity rows in resource65/67 phase arithmetic, resource65 threshold, and resource67 growth envelope. Control flow, GPRs and stack were... | Direct (phase-start)/duration initializers and direct (0.6f*(1.0f+2.0f*t))*scale envelope avoid assigning intermediates to named persistent webs: 99.65565 -> 100.0, all sections exact. | 52ee4f4c |
-| `fn_80187084` | game/objview/fn_80187084.c | 99.36 | Resolved: 15 argument-mismatch instructions in three wrapped point lookups. Target wrapped index r3/count r0; original draft index r0/count r3 or r4. No... | H3: pass Path186 pointer, count and index independently, defer path->points load inside CyclicPoint until after wrapping; target index r3/count r0 and load order restored; 100.0%. Retained. | fd33dad6 |
+| `Update__11clMRAirShipFv` | game/objview/fn_80187084.c | 99.36 | Resolved: 15 argument-mismatch instructions in three wrapped point lookups. Target wrapped index r3/count r0; original draft index r0/count r3 or r4. No... | H3: pass Path186 pointer, count and index independently, defer path->points load inside CyclicPoint until after wrapping; target index r3/count r0 and load order restored; 100.0%. Retained. | fd33dad6 |
 | `fn_802055F4` | game/anon_802052E0_nm1.cpp | 98.96 | none | Use scale-first ButtonX for second sprite only, retaining offset-first first sprite and both Y products: 100%; exact 424-byte text and owned EH. | 484e8743 |
 | `fn_8023D710` | game/ItemUnlockGridResolve.c | 98.95 | Initial outer row base r31 / inner element cursor r30 were exchanged against target r30 / r31. Final residual: none. | Remove manual inner element cursor and use lbl_803E56B0[row][column], allowing compiler strength reduction to generate both induction pointers: 100% text/extab/extabindex. | 3a3f1b0b |
 | `Items_ResolveOwnedAlias` | game/Items.cpp | 98.89 | Resolved: redundant mr r5,r4 between alias-table base and induction walker, making source 384 B vs target 380 B. | Use &Items_rodata_80315AA8[i] rather than a separately initialized/incremented row pointer; compiler strength reduction forms target walker directly: 100.0%. Removing the now-unused row declaration preserves 100%. | 1b170b0c |
@@ -1216,9 +1216,9 @@ by value) puts `b` below the by-value parameter copy; the target has them the ot
 which is `RenderRange(l.begin(), l.end())` with the temporary as the argument.
 Rule name in hits.jsonl: `loop-in-inline-param`.
 
-## 48. Big update function with several loops: which locals must be inline temps, and a table loop driven by the function-level counter (fn_80154304, 11-09)
+## 48. Big update function with several loops: which locals must be inline temps, and a table loop driven by the function-level counter (Update__14clCSPartsSalesFv, 11-09)
 
-`fn_80154304` (CourseScene update, 3244 bytes, `src/game/Scene_8014E0C4.cpp`)
+`Update__14clCSPartsSalesFv` (CourseScene update, 3244 bytes, `src/game/Scene_8014E0C4.cpp`)
 went 98.8 % -> 100 % with four source-shape levers. None needed a pragma.
 
 1. **A loop whose walkers must be coloured AFTER the other saved registers
@@ -1317,7 +1317,7 @@ destructible local, delete its manual extab/extabindex entries (the compiler emi
 keeping both grows main.dol by 0x14).
 Rule name in hits.jsonl: `inline-own-local-direct-load`.
 
-## 51. Saved registers of two disjoint blocks: declare every block temp at function scope under its own name, in colouring order (fn_80141454 LogoAnim, 11-09)
+## 51. Saved registers of two disjoint blocks: declare every block temp at function scope under its own name, in colouring order (Update__13clCSPartsGoalFv LogoAnim, 11-09)
 
 Target, two unrelated `else if` blocks that each keep floats across calls:
 
@@ -1348,7 +1348,7 @@ first; a later block fills from the lowest register up (f28 first = declared fir
 `python3 tools/regfix.py diag` prints one line ("f31 -> want f28") and finds no edit, because
 the fix is a renumbering across two groups; print `Graph.colour()` order with keys to see it.
 
-Also in this TU: the C body must stay after the empty `fn_80141450` (text order), the float
+Also in this TU: the C body must stay after the empty `Draw__13clCSPartsGoalFv` (text order), the float
 literals need the `.sdata2` range in splits.txt (0x806D7900..0x806D7998, the ctor's 0.0f
 included), and the manual extab entry and its two extab_user_renames go away.
 Rule name in hits.jsonl: `fn-scope-distinct-temps-order`.
@@ -1475,7 +1475,7 @@ IsReflectLane(GetSecondary(self)); }` creates the getter's return temp after the
 temp: the lane is coloured first and gets r5. A getter at the call site without the wrapper, a
 getter inside the loop inline, an id getter and an in-body flag did not work.
 
-## 57. `addi rBase,..; mr rWalker,rBase` versus `addi rWalker,..; mr rBase,rWalker`: the base must be a split-off lifetime range (fn_801E96BC, 11-09)
+## 57. `addi rBase,..; mr rWalker,rBase` versus `addi rWalker,..; mr rBase,rWalker`: the base must be a split-off lifetime range (Update__20clEnemyThinkBoxVScliFv, 11-09)
 
 Diff: only the direction of the copy between a table base (`base = table;`,
 kept for an inner loop) and the strength-reduced walker of `&base[i]`.
@@ -1653,7 +1653,7 @@ height = FlameCurve_Evaluate(EffectVfx29_30_Item4SubFlame_Tick_data_8041A224 + i
 Lesson: when a row in gave_up lists "loop tried" and "expression tried"
 separately, try the combination before giving up.
 
-## 63. Two loop-long FPRs swapped (hoisted stack float vs hoisted constant), then volatile pairs in an unrolled classify loop (fn_801E9E74, 11-09)
+## 63. Two loop-long FPRs swapped (hoisted stack float vs hoisted constant), then volatile pairs in an unrolled classify loop (Update__20clEnemyThinkBoxVSsvrFv, 11-09)
 
 Three separate swaps, each with its own cause in the trace:
 
@@ -1676,7 +1676,7 @@ Three separate swaps, each with its own cause in the trace:
    (`record = &base[i]; ClassifyRecord(record, ...)`) creates its walker
    first. Swapping the inline's parameter order has no effect.
 
-## 64. One-line `fmuls fD,fA,fB` operand swap where swapping the source operands also swaps the registers (fn_80219538, 11-09)
+## 64. One-line `fmuls fD,fA,fB` operand swap where swapping the source operands also swaps the registers (UpdateMarkers__9clCrsDispFv, 11-09)
 
 Diff: target `lfs f2,K; ...; lfs f3,0x10(r22); fmuls f31,f2,f3`, ours
 `fmuls f31,f3,f2`. Writing `K * mi->rot` instead of `mi->rot * K` flips the
@@ -1959,7 +1959,7 @@ table = lbl; for (i = 0, e = table; ...) { path = e->path; ... }` under
 (walker init becomes `slwi; add` because `i = 0` is not propagated), so the
 walker has to be explicit.
 
-## 73. Pointer local vs shared loop counter in the SECOND loop: make the pointer a CSE temp (fn_8018E538, 11-10)
+## 73. Pointer local vs shared loop counter in the SECOND loop: make the pointer a CSE temp (Draw__16clRBShootingStarFv, 11-10)
 
 Two loops share `int i`; in the second loop the target has the element
 pointer in r30 and `i` in r29, ours the reverse. Trace: the second range of
@@ -2206,7 +2206,7 @@ Also in this function: the two table scans must be written as loops in the
 function body (as inlines they share the `li` and take other registers), and
 the result flag is `unsigned char` (int gives `clrlwi` instead of `mr`).
 
-## 81. A pointer returned by a search inline is coloured after every other inline local: return it through a reference out-parameter (fn_8018E6FC, 99.07 -> 100, 11-10)
+## 81. A pointer returned by a search inline is coloured after every other inline local: return it through a reference out-parameter (Update__16clRBShootingStarFv, 99.07 -> 100, 11-10)
 
 Target `q` (free particle slot) r7, `p` r8, `point` r9; ours `point` r7, `p` r8,
 `q` r9 whatever the declaration order. mwtrace: `q = freeParticle(o)` makes the
@@ -2237,7 +2237,7 @@ static inline void freeParticle(ViewEmitter *o, ViewBillboardParticle *&out) {
 Sign: a value assigned from an inline's return sits one or two volatile
 registers too high and no declaration order moves it.
 
-## 82. Sum passed as a float argument is scheduled after the other argument loads: load the operand into a local, then add in place (fn_8014ADB4, asm -> C, 96.9 -> 100, 11-10)
+## 82. Sum passed as a float argument is scheduled after the other argument loads: load the operand into a local, then add in place (Draw__17clCSSceneAccoladeFv, asm -> C, 96.9 -> 100, 11-10)
 
 Target computes `dy + pos.y` (`lfs f0; ...; fadds f2,f31,f0`) before the
 `lfs f1` / `fmr f4` of the neighbouring arguments, and keeps `dy` in f31.
@@ -2890,7 +2890,7 @@ loops from strength-reducing. Step their byte offsets by the element size:
 MWCC folds the initial offset into each base, whereas a named pointer cursor
 introduces an extra register move. All four unrolled copies then match.
 
-## 101. Saved registers swapped in one switch case, and the source reaches the TU's pool through a hand-made `char *base`: name the real objects (fn_8014E804, 99.775 parked -> 100, 11-12)
+## 101. Saved registers swapped in one switch case, and the source reaches the TU's pool through a hand-made `char *base`: name the real objects (Update__16clCSSceneAttractFv, 99.775 parked -> 100, 11-12)
 
 StatusScene update, 600 instructions, everything equal except case 7
 (`new AttractScene`): scene temp r29 and NamCam temp r30, target the other way
@@ -3067,7 +3067,7 @@ still leaves two instructions out of order.
 
 ### HudFlow20Update position lookup (GC/1.3.2, 98.92% to 100%)
 
-In `fn_80245E6C` the target finishes the table address with `addi` before
+In `Update__8clNoDispFv` the target finishes the table address with `addi` before
 loading the Y fader. With direct indexing the first schedule puts the fader
 load first. Clearing the high bit of the X-row index generates an extra
 `rlwinm` at that schedule. The trace shows the instruction before register
@@ -3221,7 +3221,7 @@ the address addition. The address helper adds the base to the swapped offset
 in that order; reversing them changes the operand fields in the one remaining
 ADD. A loop for the five subsequent words unrolls to the original sequence.
 
-### Named call results can change the register for an unrelated long-lived pointer (fn_801661FC)
+### Named call results can change the register for an unrelated long-lived pointer (Update__20clCSPartsGetItemTestFv)
 
 The GC/2.6 allocator keeps a coalesced virtual register as a permanent
 neighbour. In the item parameter screen, each of the three labels had its
@@ -3235,7 +3235,7 @@ the threshold. All 587 instructions match with all three written alike.
 
 ### NamCam register allocation and deferred emission (GC/2.6)
 
-For the capture upload in fn_801F2BC8, use distinct source and destination-phase
+For the capture upload in Update__11clEzNamCam2Fv, use distinct source and destination-phase
 buffer and pixel pointers. They span different pairs of calls. The allocator
 model gives the declaration order image, upload pixels, capture, source buffer,
 source pixels, upload buffer, input. Evaluate X then Y into locals for the
@@ -3510,14 +3510,14 @@ row supplies the expected two FMADDS multiplicands for X and Y. A single
 indexed left-point query retains its early address in r3. All 1,179
 instructions and the full linked DOL match.
 
-## 111. A struct copy whose word moves interleave with the float copy before it (fn_801E1870, 79.84 -> 100, GC/2.6, 12-01)
+## 111. A struct copy whose word moves interleave with the float copy before it (Update__17clEnemyHitFuttobiFv, 79.84 -> 100, GC/2.6, 12-01)
 
 `m.Mul(self->rot); self->rot = m;` is one block: 16 `lfs`/`stfs` pairs (the
 inline's copy back into `m`), 16 `lwz`/`stw` pairs (the struct copy) and the
 argument of the next call. The target alternates the two chains from the first
 word on; ours issued the whole float chain first. Same opcodes, 64 lines off.
 
-`python3 tools/mwsched.py resched game/fn_801DEF94 fn_801E1870` said it at
+`python3 tools/mwsched.py resched game/fn_801DEF94 Update__17clEnemyHitFuttobiFv` said it at
 once: with that block scheduled again after register allocation the copy is
 the target's. The pre-RA pass prefers the float pairs (each `lfs` uncovers its
 `stfs`; a `lwz` uncovers nothing while the previous `stw` through the same
@@ -3543,7 +3543,7 @@ coalesces, the block loses an instruction and is scheduled again. `f *= pi`
 on the saved register itself does not do it (no copy, 61 lines). The second
 `Scaled` and `SetTrans` fix the f0/f1 pair after the call (the product gets f1,
 the zero f0). The same pair removes the `float y = s; y *= 5.0f;` fakematch in
-fn_801E08A0.
+Update__14clEnemyHitJumpFv.
 
 First step for any "same opcodes, two independent chains in a different
 interleaving" diff: run `mwsched.py resched` before reading pick keys.
@@ -4251,7 +4251,7 @@ So the natural call is the ONE inline with the table converted in the argument: 
 
 **Sign to look for:** one expansion of an inline differs from its siblings only in `addi idx, off; l*x base, idx` against `add; l* off(r)`; a scalar-array view of a struct table. Try the sibling inline with a cast argument.
 
-**Not the same thing:** the "scaled index first" element addresses (`mulli rI; add rP, rB, rI` with the table address in a register of its own: bitread fn_8018B31C, Scene_8015B70C fn_8015B790, amnet TracePacket, RankLog get_title_name_global). The same-type cast changes nothing there, nor do eleven table-walk spellings of fn_8018B31C (pointer, index loop, row local, base local, base inline, row inline). In all of them the landed form keeps the scaled index in a variable with two definitions, so the add reads two ready registers; a natural source that gives the index two definitions has not been found.
+**Not the same thing:** the "scaled index first" element addresses (`mulli rI; add rP, rB, rI` with the table address in a register of its own: bitread fn_8018B31C, Scene_8015B70C Update__18clCSSceneCourceAdjFv, amnet TracePacket, RankLog get_title_name_global). The same-type cast changes nothing there, nor do eleven table-walk spellings of fn_8018B31C (pointer, index loop, row local, base local, base inline, row inline). In all of them the landed form keeps the scaled index in a variable with two definitions, so the add reads two ready registers; a natural source that gives the index two definitions has not been found.
 
 ## 136. A self-recursive function hand-expanded into inline levels, because one level kept a `vmtx != NULL` test: write the test as `if (vmtx)` (HSD_JObjDispAll, GC/1.3.2, one fakematch removed)
 
@@ -4312,7 +4312,7 @@ Tell-tale for the same situation elsewhere: two functions with identical
 
 Still open (the row pointer is assigned, so form (a) does not apply, and no
 natural pointer-typed source reaches (b) or (c)): bitread fn_8018B31C,
-Scene_8015B70C fn_8015B790 (needs the index load created before the table
+Scene_8015B70C Update__18clCSSceneCourceAdjFv (needs the index load created before the table
 register; every direct or inline form creates it after), amnet_nm3 TracePacket.
 
 amnet_nm3 TracePacket (tried after the above): the direct stores

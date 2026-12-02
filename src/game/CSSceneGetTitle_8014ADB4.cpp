@@ -306,8 +306,8 @@ extern const float lbl_806D7E00;
 extern unsigned int lbl_806D7E04;
 extern unsigned int lbl_806D7E08;
 extern unsigned int lbl_806D7E0C;
-void fn_80141E70(void *self, float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...);
-void fn_80142010(void *self, int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a);
+void Print__18clCSPartsMsgWindowFffffffffPCce(void *self, float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...);
+void Put__18clCSPartsMsgWindowFiiffffffff(void *self, int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a);
 extern unsigned int lbl_806D7E10;
 extern unsigned int lbl_806D7E14;
 extern unsigned int lbl_806D7E18;
@@ -316,7 +316,7 @@ extern char RaceHud_80147470_rodata_803628A8[];
 extern void HSD_StateInvalidate(int n);
 extern void fn_8011FAB8(void);
 extern void fn_8013D940(int i);
-extern void fn_8014095C(void *p);
+extern void Stop__16clCSPartsConquerFv(void *p);
 extern void fn_80167F24(int layer, const unsigned short *s, float x, float y, ...);
 #ifdef __MWERKS__
 void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
@@ -341,7 +341,7 @@ void ClSound_PlayBgmStream(int slot, int id);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
 void clStream_setVolume(int slot, int vol);
-unsigned char fn_80140ECC(void *p);
+unsigned char IsDone__16clCSPartsConquerFv(void *p);
 unsigned char fn_8014219C(void *p);
 void fn_801699D8(int a, int b);
 unsigned char fn_8019083C(int slot);
@@ -467,30 +467,30 @@ void fn_801478B0(StepHolder *self);
 void fn_80147900(struct HudResSet *o);
 void fn_80147AF4(void);
 void fn_80147CE8(void);
-void fn_80147EE8(StepHolder *self);
-void fn_8014816C(StepHolder *self);
+void Draw__19clCSResultChallengeFv(StepHolder *self);
+void Update__19clCSResultChallengeFv(StepHolder *self);
 struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
 void fn_80148A44(void);
 void *dtor_8014917C(void *self, short flag);
-void fn_801491DC(VObj *p);
+void Delete__19clCSResultChallengeFv(VObj *p);
 void *fn_80149214(void *t);
 struct HudResHolder *dtor_80149244(struct HudResHolder *self, short flag) throw();
 struct PtrHolder *dtor_80149320(struct PtrHolder *self, short flag) throw();
 void fn_801493B0(CountList *self);
-void fn_80149420(CdHolder *self);
-void fn_801494A4(struct CountListFull *self);
+void Draw__12clCSResultGPFv(CdHolder *self);
+void Update__12clCSResultGPFv(struct CountListFull *self);
 struct CountListFull *__dt__12clCSResultGPFv(struct CountListFull *self, short flag);
 void fn_80149CD8(void);
-void fn_80149D58(VObj *p);
-void fn_80149D90(CdHolder2 *self);
-void fn_80149E44(void);
+void Delete__12clCSResultGPFv(VObj *p);
+void Draw__12clCSResultTAFv(CdHolder2 *self);
+void Update__12clCSResultTAFv(void);
 HudPanel *__dt__20clCSPartsAppearGhostFv(HudPanel *self, short flag);
 struct StrPanel *__dt__12clCSResultTAFv(struct StrPanel *self, short flag);
 void fn_8014AC48(void *self);
-void fn_8014AD7C(VObj *p);
-extern "C" void fn_8014ADB4(struct RankBoard *self);
-void fn_8014BBE4(struct ResultPanel *self, float alpha);
-void fn_8014BF80(struct ResultPanel *self, float alpha);
+void Delete__12clCSResultTAFv(VObj *p);
+extern "C" void Draw__17clCSSceneAccoladeFv(struct RankBoard *self);
+void DrawPrize__17clCSSceneAccoladeFf(struct ResultPanel *self, float alpha);
+void DrawItem__17clCSSceneAccoladeFf(struct ResultPanel *self, float alpha);
 struct ResultPanel *__dt__17clCSSceneAccoladeFv(struct ResultPanel *self, short flag);
 
 }
@@ -1684,7 +1684,7 @@ void clCSSceneAccolade::Update() {
             self->f50->v14();
             self->f50->v18();
         }
-        if (self->f50 != 0 && fn_80140ECC(self->f50)) {
+        if (self->f50 != 0 && IsDone__16clCSPartsConquerFv(self->f50)) {
             self->state = 13;
             self->t = lbl_806D7E30;
         }
@@ -1835,7 +1835,7 @@ void clCSSceneAccolade::Draw()
         self->f8->v1C();
         fn_8014017C(self->f14);
         if (self->state >= 11 && self->state <= 13 && self->f50 != 0) {
-            fn_8014095C(self->f50);
+            Stop__16clCSPartsConquerFv(self->f50);
         }
         if (self->state >= 5 && self->state <= 7) {
             fn_8011FAB8();

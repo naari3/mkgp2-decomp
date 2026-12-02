@@ -12,7 +12,7 @@ void DoublyLinkedList_Init(void *list);
 void *memset(void *destination, int value, unsigned long size);
 void fn_801477BC(void);
 void fn_80149CD8(void);
-void fn_8020E3AC(void);
+void Preload__12clTimeupDispFv(void);
 void fn_80215708(void);
 void fn_80215DB0(void);
 void fn_80217E9C(void);
@@ -76,7 +76,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
         fn_802512AC();
         fn_802518C8();
         fn_80215708();
-        fn_8020E3AC();
+        Preload__12clTimeupDispFv();
         fn_8022B9B0();
         fn_80252D6C();
         fn_80243958();

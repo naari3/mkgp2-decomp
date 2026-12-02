@@ -20,14 +20,14 @@ index e25e68e..adda9ef 100644
  extern void Scene3D_Init();
  extern void SceneModel_Init();
  void clNormal3D_Exec(void *o);
-@@ -1088,7 +1088,7 @@ void fn_8014FEC4(VObj *p);
- void fn_8014FEFC(TextPanelB *self);
- void fn_80150004(TextPanel *self);
+@@ -1088,7 +1088,7 @@ void Release__14clCSPartsRogo2Fv(VObj *p);
+ void Draw__14clCSPartsRogo2Fv(TextPanelB *self);
+ void Update__14clCSPartsRogo2Fv(TextPanel *self);
  asm void __ct__14clCSPartsRogo2Fii(void);
 -asm void fn_801502AC(void);
 +void fn_801502AC(RaceScene *self, int part);
  asm void fn_8015061C(void);
- unsigned char fn_80150924(unsigned char *o);
+ unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o);
  RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
 @@ -1567,7 +1567,6 @@ extern void TornadoEffect_Ctor();
  extern void __construct_array();
@@ -428,7 +428,7 @@ index e25e68e..adda9ef 100644
  extern "C" asm void fn_8015061C(void) { /* 0x8015061C size:0x308 */
      nofralloc
      stwu r1, -0x20(r1)
-@@ -4678,14 +4585,6 @@ extern "C" void fn_80150C1C(RaceScene *self) {
+@@ -4678,14 +4585,6 @@ extern "C" void Draw__15clCSPartsSales2Fv(RaceScene *self) {
  }
  #pragma use_lmw_stmw reset
  
@@ -468,7 +468,7 @@ index e25e68e..adda9ef 100644
 -}
  
  #pragma use_lmw_stmw on
- extern "C" void fn_80151234(RaceScene *self) {
+ extern "C" void Update__15clCSPartsSales2Fv(RaceScene *self) {
 diff --git a/src/game/Scene_8014E0C4_rodata.inc b/src/game/Scene_8014E0C4_rodata.inc
 index 9c633bf..cc34636 100644
 --- a/src/game/Scene_8014E0C4_rodata.inc

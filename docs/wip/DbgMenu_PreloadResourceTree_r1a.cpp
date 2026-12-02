@@ -1062,7 +1062,7 @@ extern "C" SceneHdr *TestMenuPageD_Dtor(SceneHdr *self, short flag)
     return self;
 }
 
-extern "C" void fn_800CF754(void)
+extern "C" void Draw__15clHidaka_test10Fv(void)
 {
 }
 

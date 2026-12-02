@@ -17,14 +17,14 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
  extern void SceneModel_Init();
  void clNormal3D_Exec(void *o);
 @@ -1086,7 +1086,7 @@
- void fn_8014FEFC(TextPanelB *self);
- void fn_80150004(TextPanel *self);
+ void Draw__14clCSPartsRogo2Fv(TextPanelB *self);
+ void Update__14clCSPartsRogo2Fv(TextPanel *self);
  asm void __ct__14clCSPartsRogo2Fii(void);
 -asm void fn_801502AC(void);
 +void fn_801502AC(RaceScene *self, int part);
- unsigned char fn_80150924(unsigned char *o);
+ unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o);
  RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
- void fn_80150BE4(VObj *p);
+ void Release__15clCSPartsSales2Fv(VObj *p);
 @@ -1165,7 +1165,6 @@
  
  

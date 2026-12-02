@@ -24,8 +24,8 @@
 | `fn_8028CB64` | triforce/amnet_nm3 | 96.55 | 18 | 9 | 96.55 -> 93.92 | dead-def-split | dead sem |
 | `acBind` | triforce/acsocket_nm5 | 97.65 | 13 | 11 | 97.65 -> 96.12 | inline-to-named-locals | [ClearBindBuffer] GetSocketBuffer@52 locals front |
 | `AI_CalcLapSpeedBonus` | game/AI_CalcLapSpeedBonus | 99.88 | 14 | 12 | 99.88 -> 99.89 | single-expr | single expr: ccOffset -> (g_ccClass * 128) |
-| `fn_8015B790` | game/Scene_8015B790 | 98.79 | 29 | 12 | 98.78 -> 98.48 | mul-fuse | fp_contract on |
-| `fn_8018E538` | game/objview/fn_8018E538 | 99.42 | 24 | 22 | 99.42 -> 97.74 | dead-def-split | dead q |
+| `Update__18clCSSceneCourceAdjFv` | game/Scene_8015B790 | 98.79 | 29 | 12 | 98.78 -> 98.48 | mul-fuse | fp_contract on |
+| `Draw__16clRBShootingStarFv` | game/objview/fn_8018E538 | 99.42 | 24 | 22 | 99.42 -> 97.74 | dead-def-split | dead q |
 | `__ct__19clCSSceneNextRaceBTFv` | game/anon_802253EC_nm1 | 94.65 | 40 | 38 | 94.57 -> 93.93 | single-expr | single expr: nextJoin -> (lbl_806D1A78 + 1) |
 | `fn_80229998` | game/DNStartDino | 91.34 | 47 | 43 | 90.02 -> 89.88 | single-expr | single expr: sz -> (DNStartDino_tail_data_804EE0E0.z) |
 | `KartPhysics_ApplyCollisionForce` | game/KartPhysics_ApplyCollisionForce | 98.64 | 54 | 46 | 98.35 -> 97.61 | inline-to-named-locals | apply_push@1498 subst front order timer,scale_,dz_,dy_,dx_ |
@@ -35,12 +35,12 @@
 | `fn_801E435C` | game/fn_801DEF94 | 99.48 | 70 | 68 | 99.48 -> 99.34 | single-expr | [ResizeEnd] single expr: ptr -> (it.ptr) |
 | `fn_8019F5BC` | game/sprite/fn_8019F5BC | 97.67 | 86 | 78 | 97.67 -> 97.74 | inline-to-named-locals | SpriteAnim_ScaleTranslate@1455 subst front |
 | `Card_VerifyChecksum` | game/CardSaveData_Parser | 96.38 | 84 | 82 | 96.38 -> 96.49 | index-for-walk | expected -> lbl_806D34A4[j] |
-| `fn_8021DAB8` | game/anon_8021BC44_nm1 | 98.88 | 100 | 86 | 98.32 -> 98.32 | arg-order-prototype | fn_801695E0 order [3, 4, 5, 0, 1, 2] |
+| `DrawResult__19clCSSceneAccoladeTAFf` | game/anon_8021BC44_nm1 | 98.88 | 100 | 86 | 98.32 -> 98.32 | arg-order-prototype | fn_801695E0 order [3, 4, 5, 0, 1, 2] |
 | `fn_801D92D0` | game/fn_801D92D0 | 90.39 | 112 | 108 | 90.39 -> 89.83 | single-expr | single expr: mode -> (entry->mode) |
 | `ranking_display` | game/ranking_display | 96.10 | 130 | 128 | 96.09 -> 96.09 | inline-to-named-locals | SetTrack@1198 subst front |
 | `HSD_LObjSetupInit` | sysdolphin/baselib/lobj_nm1 | 98.28 | 134 | 133 | 98.14 -> 97.94 | single-expr | [setup_spot_lightobj] single expr: spot_func -> (lobj->u.spot.spot_func) |
 | `CalcEarnedCoins` | game/anon_80216568 | 98.53 | 146 | 144 | 98.53 -> 97.18 | nonconst-zero-arm | zero@1808 +prop off |
-| `fn_801E9E74` | game/fn_801E9E74 | 98.70 | 161 | 159 | 98.7 -> 92.66 | index-for-walk | record -> record[i] |
+| `Update__20clEnemyThinkBoxVSsvrFv` | game/fn_801E9E74 | 98.70 | 161 | 159 | 98.7 -> 92.66 | index-for-walk | record -> record[i] |
 | `fn_8019C6B4` | game/kartmove/fn_8019C6B4 | 97.49 | 181 | 171 | 97.45 -> 97.45 | mul-fuse | mul inline: stmt@85 except @102 |
 | `VoiceSystem_Init` | game/VoiceSystem_Init | 90.41 | 191 | 179 | 89.8 -> 90.11 | single-expr | single expr: duration -> ((float)(lbl_80598A60.duration ) |
 | `SpecialFace_RaycastSegment` | game/SpecialFaceMesh_Raycast | 96.16 | 243 | 207 | 96.08 -> 93.0 | mul-fuse | fuse: all single-use product locals |
@@ -50,7 +50,7 @@
 | `KartMovement_RotateByYaw` | game/kartmove/KartMovement_RotateByYaw | 96.12 | 286 | 284 | 96.12 -> 96.16 | inline-to-named-locals | TransformVector@110 subst front |
 | `Race_PerFrameTickAndAudio` | game/RacePerFrame | 96.41 | 376 | 330 | 95.55 -> 95.67 | index-for-walk | other -> other[j] |
 | `ExplosionTumble_Init` | game/ExplosionTumble_Init | 94.86 | 407 | 381 | 94.86 -> 95.15 | inline-to-named-locals | NormalizeCopy@487 subst front |
-| `fn_80234840` | game/FlowCardCheck_nm2 | 95.73 | 427 | 399 | 95.73 -> 93.64 | local-array-init | kCharaY -> local array at top |
+| `Select__17clFlowCCCharaItemFi` | game/FlowCardCheck_nm2 | 95.73 | 427 | 399 | 95.73 -> 93.64 | local-array-init | kCharaY -> local array at top |
 | `KartMovement_CollisionUpdate` | game/kartmove/KartMovement_CollisionUpdate | 96.96 | 714 | 705 | 96.95 -> 96.43 | mul-fuse | mul inline: stmt@2606 except @2657 |
 | `NameCheck_ScanBannedWords` | game/NameCheck_CardName | 99.81 | 140 | 771 | 97.35 -> 97.44 | index-for-walk | sets -> sCharacterSets[group] |
 | `TransitionEffect_RenderPass` | game/TransitionEffect | 99.77 | 824 | 818 | 99.75 -> 99.14 | inline-to-named-locals | ScreenFlatQuad@4391 locals front order a_,b_,g_,r_ |

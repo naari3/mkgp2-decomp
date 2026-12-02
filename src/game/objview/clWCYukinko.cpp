@@ -81,7 +81,7 @@ extern "C" const Obj987Position lbl_8037DB98[4] = {
     {{3530.0f, 190.0f, -3650.0f}, -9.805992126464844f},
     {{3750.0f, 63.0f, -2830.179931640625f}, 0.9075711965560913f},
 };
-// Shared origin used by the nearest-particle calculation in fn_801980C8.
+// Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
 extern "C" const Vec3f lbl_8037DBD8 = {0.0f, 0.0f, 0.0f};
 
 

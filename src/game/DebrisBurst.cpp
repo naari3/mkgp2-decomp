@@ -57,7 +57,7 @@ void __assert(char *, int, char *);
 void Object_RenderJObjTree(void *, int);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-void fn_801712E4(SoundEmitter *, float, float, float, float);
+void Spawn__12clLavaSplashFffff(SoundEmitter *, float, float, float, float);
 void HSD_JObjSetFlags(HSD_JObj *, int);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
@@ -151,7 +151,7 @@ void fn_8016DA78(DebrisBurst *self) {
                     PSVECAdd(&pos, &self->groups[g].items[i].vel, &pos);
                     HSD_JObjSetTranslate(self->groups[g].items[i].jobj, &pos);
                     if (pos.y < -110.0f) {
-                        fn_801712E4(self->sound, pos.x, pos.y, pos.z, 2.5f);
+                        Spawn__12clLavaSplashFffff(self->sound, pos.x, pos.y, pos.z, 2.5f);
                         HSD_JObjSetFlags(self->groups[g].items[i].jobj, 0x10);
                         self->groups[g].items[i].alive = 0;
                     }

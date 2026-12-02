@@ -156,7 +156,7 @@ extern "C" void fn_8013D660(PreviewModel *p, float x, float y) {
     p->y = y;
 }
 
-extern "C" void fn_8013D66C(PreviewModel *p) {
+extern "C" void Draw__9clCSModelFv(PreviewModel *p) {
     if (p->model && fn_8013BC98() && fn_8013C3B8()) {
         fn_8013BB1C(fn_8013BC98(), p->x, p->y);
         if (fn_8013BC38(fn_8013BC98())) {
@@ -379,5 +379,5 @@ extern "C" PreviewBase *dtor_8013DCBC(PreviewBase *self, short flag) {
 }
 #pragma exceptions reset
 
-extern "C" void fn_8013DD04(void) {
+extern "C" void Draw__18clCSModelInterfaceFv(void) {
 }

@@ -31,9 +31,9 @@
 | `fn_8022ACE4` | game/EnemyFace | 98.61 | 60 | 56 | 98.49 -> 98.48 | inline-to-named-locals | TirePosition@1788 locals front order z,y,x |
 | `Object_DriveAnimAndSkin` | game/Object_DriveAnimAndSkin | 99.56 | 66 | 58 | 99.5 -> 99.13 | inline-to-named-locals | RequestDrive@262 locals front |
 | `clNormal3D_Exec` | game/clNormal3D_Exec | 99.20 | 130 | 94 | 99.14 -> 99.32 | inline-to-named-locals | AnimateExec@1146 deep front node,i,cursor | site  |
-| `fn_8021C778` | game/anon_8021BC44_nm1 | 99.71 | 108 | 104 | 99.7 -> 99.68 | inline-to-named-locals | StripNameSpaces@2823 deep front i,buf_ | site  |
+| `Update__19clCSSceneAccoladeTAFv` | game/anon_8021BC44_nm1 | 99.71 | 108 | 104 | 99.7 -> 99.68 | inline-to-named-locals | StripNameSpaces@2823 deep front i,buf_ | site  |
 | `ranking_display` | game/ranking_display | 96.10 | 130 | 128 | 96.09 -> 96.09 | inline-to-named-locals | SetTrack@1198 subst front |
-| `fn_80234840` | game/FlowCardCheck_nm2 | 95.97 | 426 | 417 | 95.97 -> 95.79 | inline-to-named-locals | SetCharaGroupForPlayer@2701 subst front |
+| `Select__17clFlowCCCharaItemFi` | game/FlowCardCheck_nm2 | 95.97 | 426 | 417 | 95.97 -> 95.79 | inline-to-named-locals | SetCharaGroupForPlayer@2701 subst front |
 | `fn_8022BFA8` | game/EnmyFaceEffect | 89.26 | 964 | 944 | 88.11 -> 88.16 | inline-to-named-locals | FillFaceUV@3877 subst front |
 | `fn_8018B31C` | game/bitread/fn_8018B31C | 94.41 | 1440 | 1432 | 94.34 -> 94.36 | inline-to-named-locals | WriteBits@2100 subst front |
 

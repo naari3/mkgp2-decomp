@@ -4,23 +4,23 @@
 {"obj": "game/ItemSelectChoiceUpdate", "fn": "fn_8023AC14", "pct": 99.94398, "size": 1428, "start": 10, "best": 10, "moves": [], "secs": 6, "t": "2026-11-09T05:19:09Z"}
 {"obj": "triforce/amjvs_nm3", "fn": "fn_8028AAC0", "pct": 99.94253, "size": 348, "start": 2, "best": 2, "moves": [], "secs": 0, "t": "2026-11-09T05:19:09Z"}
 {"obj": "game/anon_80203EA0_nm2", "fn": "fn_80204218", "pct": 99.9403, "size": 268, "start": 8, "best": 8, "moves": [], "secs": 1, "t": "2026-11-09T05:19:11Z"}
-{"obj": "game/anon_8020E3D0_nm1", "fn": "fn_8020F080", "pct": 99.9403, "size": 268, "start": 8, "best": 8, "moves": [], "secs": 0, "t": "2026-11-09T05:19:11Z"}
+{"obj": "game/anon_8020E3D0_nm1", "fn": "Draw__14clCTaskManagerFv", "pct": 99.9403, "size": 268, "start": 8, "best": 8, "moves": [], "secs": 0, "t": "2026-11-09T05:19:11Z"}
 {"obj": "game/fn_801D7610", "fn": "fn_801D7610", "pct": 99.938774, "size": 784, "start": 2, "best": 2, "moves": [], "secs": 1, "t": "2026-11-09T05:19:13Z"}
-{"obj": "game/objview/fn_8018DAD0", "fn": "fn_8018DAD0", "pct": 99.936905, "size": 1268, "start": 6, "best": 6, "moves": [], "secs": 12, "t": "2026-11-09T05:19:26Z"}
-{"obj": "game/FAllDisp", "fn": "fn_80231D50", "pct": 99.92248, "size": 516, "start": 4, "best": 0, "moves": ["hoist-back -19.2f"], "secs": 1, "t": "2026-11-09T05:19:27Z"}
+{"obj": "game/objview/fn_8018DAD0", "fn": "Update__10clRBBubbleFv", "pct": 99.936905, "size": 1268, "start": 6, "best": 6, "moves": [], "secs": 12, "t": "2026-11-09T05:19:26Z"}
+{"obj": "game/FAllDisp", "fn": "Draw__10clFAllDispFv", "pct": 99.92248, "size": 516, "start": 4, "best": 0, "moves": ["hoist-back -19.2f"], "secs": 1, "t": "2026-11-09T05:19:27Z"}
 {"obj": "game/miyazakiconsole/fn_8017F538", "fn": "fn_8017F538", "pct": 99.9187, "size": 1476, "start": 10, "best": 10, "moves": [], "secs": 6, "t": "2026-11-09T05:19:33Z"}
 {"obj": "game/CardData_InitDefaults", "fn": "CardData_InitDefaults", "pct": 99.917435, "size": 872, "start": 2, "best": 2, "moves": [], "secs": 1, "t": "2026-11-09T05:19:35Z"}
 {"obj": "game/fn_801EE36C", "fn": "fn_801EE36C", "pct": 99.9135, "size": 1156, "start": 12, "best": 12, "moves": [], "secs": 16, "t": "2026-11-09T05:19:51Z"}
 {"obj": "game/SwitchTest_Page", "fn": "SwitchTest_Page", "pct": 99.90991, "size": 1332, "start": 12, "best": 12, "moves": [], "secs": 5, "t": "2026-11-09T05:19:57Z"}
-{"obj": "game/FlowCardCheck_nm2", "fn": "fn_80234F70", "pct": 99.90683, "size": 644, "start": 6, "best": 6, "moves": [], "secs": 22, "t": "2026-11-09T05:20:20Z"}
+{"obj": "game/FlowCardCheck_nm2", "fn": "Update__17clFlowCCCharaItemFv", "pct": 99.90683, "size": 644, "start": 6, "best": 6, "moves": [], "secs": 22, "t": "2026-11-09T05:20:20Z"}
 {"obj": "game/dtor_801F8214", "fn": "fn_801F8728", "pct": 99.89781, "size": 548, "start": 12, "best": 12, "moves": [], "secs": 14, "t": "2026-11-09T05:20:34Z"}
 {"obj": "game/RankLog", "fn": "TitleCheck_NewClearedRecord_Race", "pct": 99.87805, "size": 1148, "start": 28, "best": 28, "moves": [], "secs": 10, "t": "2026-11-09T05:20:45Z"}
 {"obj": "triforce/jvsio", "fn": "fn_802854B0", "pct": 99.87755, "size": 392, "start": 4, "best": 4, "moves": [], "secs": 8, "t": "2026-11-09T05:20:53Z"}
-{"obj": "game/ContinueSceneTick", "fn": "fn_8024D3D4", "pct": 99.86842, "size": 912, "start": 12, "best": 12, "moves": [], "secs": 11, "t": "2026-11-09T05:21:05Z"}
+{"obj": "game/ContinueSceneTick", "fn": "Update__16clRsContinueTaskFv", "pct": 99.86842, "size": 912, "start": 12, "best": 12, "moves": [], "secs": 11, "t": "2026-11-09T05:21:05Z"}
 {"obj": "game/fn_801BAA88", "fn": "fn_801C0568", "pct": 99.85526, "size": 608, "start": 4, "best": 4, "moves": [], "secs": 12, "t": "2026-11-09T05:21:18Z"}
-{"obj": "game/anon_80218F40_nm1_tail", "fn": "fn_80219538", "pct": 99.84772, "size": 788, "start": 10, "best": 2, "moves": ["hoist-front IsBattleCup()", "id self->team"], "secs": 32, "t": "2026-11-09T05:21:50Z"}
+{"obj": "game/anon_80218F40_nm1_tail", "fn": "UpdateMarkers__9clCrsDispFv", "pct": 99.84772, "size": 788, "start": 10, "best": 2, "moves": ["hoist-front IsBattleCup()", "id self->team"], "secs": 32, "t": "2026-11-09T05:21:50Z"}
 {"obj": "game/mapobject/fn_8017DF00", "fn": "fn_8017DF00", "pct": 99.84694, "size": 1960, "start": 34, "best": 34, "moves": [], "secs": 22, "t": "2026-11-09T05:22:13Z"}
-{"obj": "game/fn_801E96BC", "fn": "fn_801E96BC", "pct": 99.84536, "size": 388, "start": 4, "best": 4, "moves": [], "secs": 1, "t": "2026-11-09T05:22:14Z"}
+{"obj": "game/fn_801E96BC", "fn": "Update__20clEnemyThinkBoxVScliFv", "pct": 99.84536, "size": 388, "start": 4, "best": 4, "moves": [], "secs": 1, "t": "2026-11-09T05:22:14Z"}
 {"obj": "game/NamCamFlow", "fn": "__ct__11clEzNamCam2Fii", "pct": 99.841156, "size": 1108, "start": 4, "best": 4, "moves": [], "secs": 5, "t": "2026-11-09T05:22:19Z"}
 {"obj": "game/KartFxExhaustRay", "fn": "EffectVfx10_KartTrail_Tick", "pct": 99.82456, "size": 1140, "start": 20, "best": 20, "moves": [], "secs": 3, "t": "2026-11-09T05:22:23Z"}
 {"obj": "game/TransitionEffect", "fn": "TransitionEffect_DrawCarRouletteOverlay", "pct": 99.82222, "size": 900, "start": 14, "best": 14, "moves": [], "secs": 3, "t": "2026-11-09T05:22:26Z"}
@@ -32,7 +32,7 @@
 {"obj": "game/fn_8023A148", "fn": "fn_8023A148", "pct": 99.792175, "size": 1636, "start": 34, "best": 34, "moves": [], "secs": 7, "t": "2026-11-09T05:23:02Z"}
 {"obj": "game/fn_801B9928", "fn": "__ct__6clFlowFv", "pct": 99.76718, "size": 1804, "start": 42, "best": 42, "moves": [], "secs": 1, "t": "2026-11-09T05:23:03Z"}
 {"obj": "game/RankLog", "fn": "DetermineTitle", "pct": 99.76316, "size": 760, "start": 16, "best": 16, "moves": [], "secs": 3, "t": "2026-11-09T05:23:07Z"}
-{"obj": "game/anon_8020314C_nm1", "fn": "fn_80203224", "pct": 99.75309, "size": 972, "start": 2, "best": 2, "moves": [], "secs": 9, "t": "2026-11-09T05:23:17Z"}
+{"obj": "game/anon_8020314C_nm1", "fn": "Update__9clMnPopupFv", "pct": 99.75309, "size": 972, "start": 2, "best": 2, "moves": [], "secs": 9, "t": "2026-11-09T05:23:17Z"}
 {"obj": "game/NamCamFlow", "fn": "fn_801F43F8", "pct": 99.75096, "size": 1044, "start": 24, "best": 24, "moves": [], "secs": 23, "t": "2026-11-09T05:23:41Z"}
 {"obj": "game/ItemObject_Tick_Kind29_LightAttachment", "fn": "ItemObject_Tick_Kind29_LightAttachment", "pct": 99.73451, "size": 904, "start": 14, "best": 14, "moves": [], "secs": 0, "t": "2026-11-09T05:23:42Z"}
 {"obj": "game/anon_8020314C_nm2", "fn": "fn_80203C24", "pct": 99.73283, "size": 524, "start": 14, "best": 14, "moves": [], "secs": 2, "t": "2026-11-09T05:23:44Z"}
@@ -40,7 +40,7 @@
 {"obj": "game/ClRomTable_PurgeAll", "fn": "ClRomTable_PurgeAll", "pct": 99.7, "size": 200, "start": 4, "best": 4, "moves": [], "secs": 0, "t": "2026-11-09T05:23:45Z"}
 {"obj": "game/CourseData_LoadPathTable", "fn": "CourseData_LoadPathTable", "pct": 99.69879, "size": 664, "start": 24, "best": 24, "moves": [], "secs": 0, "t": "2026-11-09T05:23:45Z"}
 {"obj": "triforce/amnet_nm3", "fn": "fn_8028C644", "pct": 99.69512, "size": 1312, "start": 32, "best": 32, "moves": [], "secs": 6, "t": "2026-11-09T05:23:52Z"}
-{"obj": "game/NamCamFlow", "fn": "fn_801F2BC8", "pct": 99.69086, "size": 1488, "start": 42, "best": 42, "moves": [], "secs": 7, "t": "2026-11-09T05:23:59Z"}
+{"obj": "game/NamCamFlow", "fn": "Update__11clEzNamCam2Fv", "pct": 99.69086, "size": 1488, "start": 42, "best": 42, "moves": [], "secs": 7, "t": "2026-11-09T05:23:59Z"}
 {"obj": "triforce/amcoin_nm1", "fn": "fn_802895E4", "pct": 99.64883, "size": 1196, "start": 42, "best": 42, "moves": [], "secs": 7, "t": "2026-11-09T05:24:07Z"}
 {"obj": "game/FlashFadeOverlay_Draw", "fn": "FlashFadeOverlay_Draw", "pct": 99.64552, "size": 1072, "start": 24, "best": 24, "moves": [], "secs": 7, "t": "2026-11-09T05:24:15Z"}
 {"obj": "game/clFlowCourse", "fn": "clFlowCourse_Dtor", "pct": 99.62209, "size": 688, "start": 16, "best": 16, "moves": [], "secs": 2, "t": "2026-11-09T05:24:18Z"}
@@ -58,7 +58,7 @@
 {"obj": "game/SpecialFaceMesh_Dtor", "fn": "SpecialFaceMesh_Dtor", "pct": 99.46429, "size": 224, "start": 10, "best": 10, "moves": [], "secs": 0, "t": "2026-11-09T05:25:15Z"}
 {"obj": "game/OverlayViewSetup", "fn": "fn_801F6588", "pct": 99.46154, "size": 520, "start": 24, "best": 24, "moves": [], "secs": 5, "t": "2026-11-09T05:25:21Z"}
 {"obj": "game/Sci2Card_Tick", "fn": "Sci2Card_Tick", "pct": 99.45914, "size": 1664, "start": 10, "best": 10, "moves": [], "secs": 1, "t": "2026-11-09T05:25:23Z"}
-{"obj": "game/objview/fn_8018E538", "fn": "fn_8018E538", "pct": 99.42478, "size": 452, "start": 24, "best": 24, "moves": [], "secs": 7, "t": "2026-11-09T05:25:30Z"}
+{"obj": "game/objview/fn_8018E538", "fn": "Draw__16clRBShootingStarFv", "pct": 99.42478, "size": 452, "start": 24, "best": 24, "moves": [], "secs": 7, "t": "2026-11-09T05:25:30Z"}
 {"obj": "game/clItemBoxManager_nm1", "fn": "SoundDriver_GetOrCreate", "pct": 99.416664, "size": 240, "start": 12, "best": 12, "moves": [], "secs": 0, "t": "2026-11-09T05:25:31Z"}
 {"obj": "game/AI_DecideAndUseItem_PairTracking", "fn": "AI_DecideAndUseItem_PairTracking", "pct": 99.413795, "size": 580, "start": 34, "best": 34, "moves": [], "secs": 1, "t": "2026-11-09T05:25:33Z"}
 {"obj": "game/PhysicsState_KartCollisionCheck", "fn": "PhysicsState_KartCollisionCheck", "pct": 99.38663, "size": 1376, "start": 6, "best": 6, "moves": [], "secs": 14, "t": "2026-11-09T05:25:47Z"}
@@ -73,5 +73,5 @@
 {"obj": "game/objview/fn_8018F8A8", "fn": "fn_8018F8A8", "pct": 99.05213, "size": 844, "start": 2, "best": 2, "moves": [], "secs": 8, "t": "2026-11-09T05:26:33Z"}
 {"obj": "game/EffectVfx29_30_Item4SubFlame_Tick", "fn": "EffectVfx29_30_Item4SubFlame_Tick", "pct": 99.05093, "size": 864, "start": 29, "best": 29, "moves": [], "secs": 1, "t": "2026-11-09T05:26:34Z"}
 {"obj": "game/AssocTree_FreeAll", "fn": "AssocTree_FreeAll", "pct": 99.02892, "size": 968, "start": 430, "best": 430, "moves": [], "secs": 0, "t": "2026-11-09T05:26:34Z"}
-{"obj": "game/objview/fn_8018E6FC", "fn": "fn_8018E6FC", "pct": 99.01786, "size": 1568, "start": 184, "best": 184, "moves": [], "secs": 4, "t": "2026-11-09T05:26:38Z"}
+{"obj": "game/objview/fn_8018E6FC", "fn": "Update__16clRBShootingStarFv", "pct": 99.01786, "size": 1568, "start": 184, "best": 184, "moves": [], "secs": 4, "t": "2026-11-09T05:26:38Z"}
 {"obj": "thp/THPDec", "fn": "fn_80299D58", "pct": 99.01266, "size": 1580, "start": 142, "best": 142, "moves": [], "secs": 9, "t": "2026-11-09T05:26:48Z"}

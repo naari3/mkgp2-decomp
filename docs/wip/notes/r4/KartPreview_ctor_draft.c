@@ -205,7 +205,7 @@ static inline void *HSD_JObjGetMtxPtr(HSD_JObj *jobj)
     return jobj->anim;
 }
 
-void fn_8013C7BC(KartPreview *p) {
+void Draw__13clCSKartModelFv(KartPreview *p) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }

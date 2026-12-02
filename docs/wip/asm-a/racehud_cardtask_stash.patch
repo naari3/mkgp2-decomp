@@ -341,8 +341,8 @@ index 288922d..635bed2 100644
 +void fn_80147900(struct HudResSet *o);
 +void fn_80147AF4(struct HudResSet *o);
 +void fn_80147CE8(struct HudResSet *o);
- void fn_80147EE8(StepHolder *self);
- void fn_8014816C(StepHolder *self);
+ void Draw__19clCSResultChallengeFv(StepHolder *self);
+ void Update__19clCSResultChallengeFv(StepHolder *self);
  struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
 @@ -597,17 +597,8 @@ asm void __ct__17clCSSceneAccoladeFv(void);
  

@@ -6,7 +6,7 @@ typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"
 extern "C" {
 extern const float lbl_80495A94[];
-void fn_801712E4(void *, float, float, float, float);
+void Spawn__12clLavaSplashFffff(void *, float, float, float, float);
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
@@ -113,11 +113,11 @@ void clKPBubble::Update() {
             }
         } else {
             if (0.0f == it->t && sound) {
-                fn_801712E4(sound, it->points[1].x, it->points[1].y, it->points[1].z, 5.0f);
+                Spawn__12clLavaSplashFffff(sound, it->points[1].x, it->points[1].y, it->points[1].z, 5.0f);
             }
             if (it->t >= 1.0f) {
                 if (sound) {
-                    fn_801712E4(sound, it->points[2].x, it->points[2].y, it->points[2].z, 5.0f);
+                    Spawn__12clLavaSplashFffff(sound, it->points[2].x, it->points[2].y, it->points[2].z, 5.0f);
                 }
                 it->delay = 60;
             }

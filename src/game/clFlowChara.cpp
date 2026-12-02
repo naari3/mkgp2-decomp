@@ -270,7 +270,7 @@ struct SceneModel {
 
 
 /* ------------------------------------------------------------------ */
-/* fn_801C3AA4 (0x801C3AA4): character selection draw pass. */
+/* Draw__11clFlowCharaFv (0x801C3AA4): character selection draw pass. */
 struct CharaDrawable { virtual void unused(); virtual unsigned char Draw(); virtual void Finish(); };
 
 struct CharaDrawView {
@@ -433,7 +433,7 @@ int Object_DriveAnimMatrix(CharaNormal*);
 int Object_SetAnimBinding(CharaNormal*, CharaMatrix*, CharaJoint*);
 void fn_8021A660(CharaModel*, float, float, float);
 void fn_8021A71C(CharaModel*, float, float, float);
-void fn_8021A9E8(CharaModel*);
+void Update__16clCSOrgKartModelFv(CharaModel*);
 void __assert(const char*, int, const char*);
 void HSD_JObjSetupMatrixSub(CharaJoint*);
 }
@@ -904,7 +904,7 @@ int clFlowChara::Update()
         } else if (self->models[self->selection] && self->joint) {
             CharaMatrix* matrix = CharaJointMatrix(self->joint);
             self->models[self->selection]->matrix = matrix;
-            fn_8021A9E8(self->models[self->selection]);
+            Update__16clCSOrgKartModelFv(self->models[self->selection]);
         }
     }
     return -1;

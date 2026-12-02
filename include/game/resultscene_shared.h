@@ -553,7 +553,7 @@ extern char ResultPart_vtable_80490A58[];
 extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
 
-void fn_8015CB24(VObj *p) ;
+void Destroy__15clCSSceneEndingFv(VObj *p) ;
 
 typedef struct {
     char pad0[0x10];
