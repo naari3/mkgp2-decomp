@@ -1,19 +1,39 @@
-/* Relocate the pointer pairs in the collision file's 16-byte table entries. */
-unsigned int CollisionFile_FixupPointers(unsigned int file_base) {
-    int offset;
-    int second_offset;
-    unsigned int *table;
-    unsigned int first;
+#include "game/types/size_t.h"
 
-    *(unsigned int *)(file_base + 0x28) += file_base;
-    offset = 0;
-    while (table = *(unsigned int **)(file_base + 0x28),
-           (first = *(unsigned int *)((char *)table + offset)) != 0) {
-        *(unsigned int *)((char *)table + offset) = first + file_base;
-        second_offset = offset + 8;
-        offset += 0x10;
-        table = *(unsigned int **)(file_base + 0x28);
-        *(unsigned int *)((char *)table + second_offset) += file_base;
+/* On disk, TerrainGrid::cells and TerrainCell::tris/walls occupy one word
+ * each. The counts following the two cell addresses stay unchanged. */
+typedef struct CollisionFileCell {
+    unsigned int triangleAddress;
+    int triangleCount;
+    unsigned int wallAddress;
+    int wallCount;
+} CollisionFileCell;
+
+typedef struct CollisionFileHeader {
+    unsigned char gridParameters[0x28];
+    unsigned int cellsAddress;
+} CollisionFileHeader;
+
+static inline CollisionFileCell *GetFileCells(CollisionFileHeader *file) {
+    if (sizeof(void *) == sizeof(unsigned int)) {
+        return (CollisionFileCell *)(size_t)file->cellsAddress;
     }
-    return file_base;
+    /* Recover the table offset before adding the full host pointer. */
+    return (CollisionFileCell *)((unsigned char *)file +
+                                (file->cellsAddress - (unsigned int)(size_t)file));
+}
+
+void *CollisionFile_FixupPointers(void *data) {
+    CollisionFileHeader *file = (CollisionFileHeader *)data;
+    unsigned int base = (unsigned int)(size_t)data;
+    unsigned int i;
+    unsigned int triangles, walls;
+
+    file->cellsAddress += base;
+    for (i = 0; (triangles = GetFileCells(file)[i].triangleAddress) != 0; ++i) {
+        GetFileCells(file)[i].triangleAddress = triangles + base;
+        walls = GetFileCells(file)[i].wallAddress;
+        GetFileCells(file)[i].wallAddress = walls + base;
+    }
+    return data;
 }
