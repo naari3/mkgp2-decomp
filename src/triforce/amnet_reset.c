@@ -77,5 +77,4 @@ s32 fn_8028EAA8(u8 id) {
     }
     return 0;
 }
-#pragma pop
 

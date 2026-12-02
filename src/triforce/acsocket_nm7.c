@@ -12,7 +12,6 @@ u8 acsocket_nm7_bss_806A12A0[0x200] ATTRIBUTE_ALIGN(32);
 AcState acsocket_nm7_bss_806A14A0;
 #ifdef __MWERKS__
 }
-#pragma cplusplus off
 #endif
 
 static inline u8* ReceiveBuffer(u8* dst, u32 off, s32 mis, u32* al) {

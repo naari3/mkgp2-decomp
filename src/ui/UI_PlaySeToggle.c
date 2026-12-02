@@ -8,4 +8,3 @@ void UI_PlaySeToggle(int flag) {
         SoundMgr_Play(0x4F);
     }
 }
-#pragma exceptions reset

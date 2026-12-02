@@ -12,7 +12,6 @@ typedef struct FogEye { ClSoundVec pos; float w; } FogEye;
 static FogEye lbl_80495F38 = {{0.0f, 0.0f, 0.0f}, 0.0f};
 
 /* ==== game/clsound/fn_801913B0.c (0x801913B0) ==== */
-#pragma exceptions on
 int fn_801913B0(int index, const ClSoundVec* position) {
     unsigned int sound_id;
     const ClSoundDef* definition;
@@ -44,11 +43,9 @@ int fn_801913B0(int index, const ClSoundVec* position) {
     return 1;
 }
 
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_801915DC.c (0x801915DC) ==== */
 #define lbl_80379554 lbl_80379554_p1
-#pragma exceptions off
 typedef struct Entry {
     unsigned char pad[0x10];
     unsigned char val;
@@ -59,11 +56,9 @@ extern Entry lbl_80379554[];
 unsigned char fn_801915DC(int i) {
     return lbl_80379554[i].val;
 }
-#pragma exceptions reset
 #undef lbl_80379554
 
 /* ==== game/clsound/fn_801915F4.c (0x801915F4) ==== */
-#pragma exceptions off
 /* The slot of a playing sound id, or -1 (stopped or stopping slots skipped). */
 static inline int FindSlot(unsigned int id) {
     int i;
@@ -92,10 +87,8 @@ int ClSound_SetPitch(unsigned int id, unsigned short vol) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_801916FC.c (0x801916FC) ==== */
-#pragma exceptions off
 extern unsigned char ClSound_Initialized;
 
 int ClSound_SetSurround(unsigned int id, unsigned char vol) {
@@ -113,10 +106,8 @@ int ClSound_SetSurround(unsigned int id, unsigned char vol) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_80191804.c (0x80191804) ==== */
-#pragma exceptions off
 extern unsigned char ClSound_Initialized;
 
 int ClSound_SetPan(unsigned int id, unsigned char vol) {
@@ -134,10 +125,8 @@ int ClSound_SetPan(unsigned int id, unsigned char vol) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_8019190C.c (0x8019190C) ==== */
-#pragma exceptions off
 extern unsigned char ClSound_Initialized;
 
 int ClSound_SetVolume(unsigned int id, unsigned char vol) {
@@ -155,10 +144,8 @@ int ClSound_SetVolume(unsigned int id, unsigned char vol) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_80191A14.c (0x80191A14) ==== */
-#pragma exceptions on
 extern unsigned char ClSound_Initialized;
 extern float Saturate_Double(float v, float lo, float hi);
 extern const float lbl_806D9508;
@@ -184,14 +171,12 @@ int ClSound_SetVolumeScale(unsigned int id, float f) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_80191B5C.c (0x80191B5C) ==== */
 #define Vec3_Subtract Vec3_Subtract_p7
 #define lbl_80495F38 (*(Vec3 *)&lbl_80495F38)
 #define fn_801913B0 fn_801913B0_ext1
 extern int fn_801913B0(int slot, void *pos);
-#pragma exceptions on
 #pragma use_lmw_stmw on
 typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
@@ -235,8 +220,6 @@ int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
     }
     return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
 #undef Vec3_Subtract
 #undef lbl_80495F38
 #undef fn_801913B0
@@ -245,7 +228,6 @@ int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
 #define Vec3 Vec3_p8
 #define fn_801913B0 fn_801913B0_ext2
 extern int fn_801913B0(int slot, void *pos);
-#pragma exceptions on
 typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
 
@@ -264,7 +246,6 @@ int ClSound_SetPos(unsigned int id, Vec3 *pos) {
     }
     return 1;
 }
-#pragma exceptions reset
 #undef Vec3
 #undef fn_801913B0
 
@@ -272,7 +253,6 @@ int ClSound_SetPos(unsigned int id, Vec3 *pos) {
 #define Vec3 Vec3_p9
 #define fn_801913B0 fn_801913B0_ext3
 extern int fn_801913B0(int slot, void *pos);
-#pragma exceptions on
 typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
 extern const Vec3 lbl_8037CEC4;
@@ -294,12 +274,10 @@ int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     }
     return 1;
 }
-#pragma exceptions reset
 #undef Vec3
 #undef fn_801913B0
 
 /* ==== game/clsound/fn_80191F1C.c (0x80191F1C) ==== */
-#pragma exceptions off
 extern unsigned char ClSound_Initialized;
 
 int fn_80191F1C(unsigned int id) {
@@ -313,10 +291,8 @@ int fn_80191F1C(unsigned int id) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_80192010.c (0x80192010) ==== */
-#pragma exceptions off
 
 int ClSound_IsActive(unsigned int id) {
     if (FindSlot(id) >= 0) {
@@ -324,10 +300,8 @@ int ClSound_IsActive(unsigned int id) {
     }
     return 0;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_801920D4.c (0x801920D4) ==== */
-#pragma exceptions on
 typedef struct SoundQueueEntry {
     unsigned int id;
     int state;
@@ -377,10 +351,8 @@ int fn_801920D4(void) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_80192208.c (0x80192208) ==== */
-#pragma exceptions on
 
 int fn_80192208(unsigned int group) {
     int i;
@@ -394,10 +366,8 @@ int fn_80192208(unsigned int group) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_80192348.c (0x80192348) ==== */
-#pragma exceptions on
 
 /* Same queue removal as SoundQueue_Stop; this copy declares the cursor
    before the loop, which changes register allocation in its callers. */
@@ -441,10 +411,8 @@ int ClSound_Stop(unsigned int id) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_80192514.c (0x80192514) ==== */
-#pragma exceptions on
 
 extern unsigned char ClampU8(int a, int b, int c);
 
@@ -462,11 +430,9 @@ int fn_80192514(unsigned int group, int a) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_80192688.c (0x80192688) ==== */
 #define ClampU8 fn_80194158_p16
-#pragma exceptions on
 
 extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
@@ -484,11 +450,9 @@ int fn_80192688(unsigned int id, unsigned char v) {
     }
     return 1;
 }
-#pragma exceptions reset
 #undef ClampU8
 
 /* ==== game/SoundMgr_Play.c (0x80192884) ==== */
-#pragma exceptions on
 
 extern SoundQueueEntry g_soundQueue[37];
 
@@ -664,10 +628,8 @@ int SoundMgr_Play(unsigned int id) {
 #undef SP_DEFS
 #undef SP_QUEUE
 #undef SP_SLOTS
-#pragma exceptions reset
 
 /* ==== game/clsound/fn_80192F04.c (0x80192F04) ==== */
-#pragma exceptions on
 /* 0x80192F04..0x801933D0: listener-relative volume/pan, the per-voice attribute
  * refresh, the weather variant picker and the fog/listener basis update. The
  * unit owns the listener vectors (.data 0x80495F20..0x80495F48). */
@@ -712,7 +674,6 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned c
 
 extern unsigned char lbl_806D16C0;
 
-#pragma exceptions off
 void fn_80193134(unsigned char v) {
     int i;
     if (lbl_806D16C0 == v) {
@@ -725,14 +686,12 @@ void fn_80193134(unsigned char v) {
         }
     }
 }
-#pragma exceptions reset
 
 /* WeatherSystem_PickVariant: forced id -1 consults the card flag and the
  * player data, 0..4 pick clear/cloudy/overcast/rain/thunder. */
 extern unsigned char Sci2Card_GetByteFlag1224(void);
 extern PlayerData g_playerData;
 
-#pragma exceptions on
 unsigned char WeatherSystem_PickVariant(int forcedId) {
     if (forcedId < 0) {
         if ((Sci2Card_GetByteFlag1224() & 0xFF) == 0) {
@@ -754,13 +713,10 @@ unsigned char WeatherSystem_PickVariant(int forcedId) {
         return 0x5F;
     }
 }
-#pragma exceptions reset
 
-#pragma exceptions off
 int fn_801932F8(void) {
     return 90;
 }
-#pragma exceptions reset
 
 extern void *GetCourseScene3D(void);
 extern float *CObj_GetViewMatrix_Cached(void *cobj);
@@ -780,5 +736,4 @@ void Fog_UpdateFromCourseScene3D(void) {
         lbl_80495F38.pos.z += 50.0f * lbl_80495F2C.z;
     }
 }
-#pragma exceptions reset
 

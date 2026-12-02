@@ -96,8 +96,6 @@ int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int 
     }
     return 1;
 }
-#pragma exceptions reset
-#pragma use_lmw_stmw reset
 
 /* --- C function: bitpack_get_used_bytes @ 0x80088BA8 (leaf accessor) --- */
 unsigned int bitpack_get_used_bytes(int self) {
@@ -113,7 +111,6 @@ unsigned int bitpack_get_used_bits(int self) {
 #define BITPACK_ENTRY_AT(self, ofs) ((BitpackEntry *)((char *)(self)->schema + (ofs)))
 
 /* fakematch (byte-offset walk): natural form is the self->schema[i] loop. */
-#pragma exceptions on
 Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned char *dest, unsigned char clear) {
     int ofs;
     int bits;
@@ -137,4 +134,3 @@ Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned c
     }
     return self;
 }
-#pragma exceptions reset

@@ -43,5 +43,4 @@ s32 acModifyMyIPaddr(const char* ip, s32 mask) {
     OSSignalSemaphore(sem);
     return k->result;
 }
-#pragma pop
 

@@ -42,4 +42,3 @@ static inline s32 ReadCoins(s32 node, s16** out, u8* chans) {
 s32 AmJvs_GetCoinsNoLock(s32 node, s16** out, u8* chans) {
     return ReadCoins(node, out, chans);
 }
-#pragma pop
