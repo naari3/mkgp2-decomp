@@ -16,7 +16,7 @@ extern "C" void NamCam_End();
 struct NamCamByteHolder {
     unsigned char *p;
     NamCamByteHolder(unsigned char *q) : p(q) {}
-    ~NamCamByteHolder();
+    ~NamCamByteHolder() { if (p) delete p; }
 };
 struct NamCamImage {
     unsigned char ready;
@@ -41,12 +41,12 @@ struct NamCamCapture {
     struct ImageOwner {
         NamCamImage *p;
         ImageOwner(NamCamImage *q) : p(q) {}
-        ~ImageOwner();
+        ~ImageOwner() { delete p; }
     } image;
     struct BufferOwner {
         NamCamBuffers *p;
         BufferOwner(NamCamBuffers *q) : p(q) {}
-        ~BufferOwner();
+        ~BufferOwner() { delete p; }
     } buffers;
     unsigned char ready;
     char pad09[3];
@@ -57,7 +57,7 @@ struct NamCamCapture {
 struct NamCamCaptureHolder {
     NamCamCapture *p;
     NamCamCaptureHolder(NamCamCapture *q) : p(q) {}
-    ~NamCamCaptureHolder() throw();
+    ~NamCamCaptureHolder() throw() { delete p; }
 };
 
 #include "game/NamCamCounters.h"
@@ -82,34 +82,12 @@ struct NamCamFlow {
 struct NamCamScaleHolder {
     clFloatCounter *p;
     NamCamScaleHolder(clFloatCounter *q) : p(q) {}
-    ~NamCamScaleHolder() throw();
+    ~NamCamScaleHolder() throw() { delete p; }
 };
 
-/* The countdown digit task ("3", "2", "1"). */
-class clEzNamCamCount : public clMnTaskInterface {
-public:
-    VHolder<clIntCounter> fade;
-    NamCamScaleHolder scale;
-    int timer;
-    float x, y;
-    int resource;
-    int layer;
-    clEzNamCamCount(int id, int res) : clMnTaskInterface(id), fade(new clIntCounter),
-        scale(new clFloatCounter(lbl_806DA59C)), timer(0),
-        x(lbl_806DA59C), y(lbl_806DA59C), resource(res), layer(7) {
-        if (res < 0 || res > 5) resource = 0;
-        PreloadResource(resource + 0x68C);
-        fade.p->Set(0, 255, 15);
-        scale.p->Set(lbl_806DA5C4, lbl_806DA5C8, 15);
-    }
-    virtual ~clEzNamCamCount();
-    virtual void Finish() { delete this; }
-    virtual void Update();
-    virtual void Draw();
-};
-
+#include "game/NamCamCountTask.h"
 /* The scene list the camera scene owns (keyed in the popup unit; its
- * destructor's weak copy fn_801F4BA0 is this unit's). */
+ * destructor fn_801F4BA0 is defined here, in NamCamFlow_mntask.inc). */
 class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
 public:
     clMnTaskManager() {}
@@ -119,9 +97,9 @@ public:
 };
 
 struct NamCamListHolder {
-    clYTaskManager<clMnTaskInterface> *p;
-    NamCamListHolder(clYTaskManager<clMnTaskInterface> *q) : p(q) {}
-    ~NamCamListHolder() throw();
+    clMnTaskManager *p;
+    NamCamListHolder(clMnTaskManager *q) : p(q) {}
+    ~NamCamListHolder() throw() { delete p; }
 };
 
 /* The camera scenes' base: capture, fade and the countdown timer. */

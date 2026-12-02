@@ -81,40 +81,6 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
     }
 }
 
-NamCamImage::NamCamImage() : ready(0),
-    display((unsigned char *)new NamCamTexture), scratch(new unsigned char) {}
-
-NamCamBuffers::NamCamBuffers() : size(0x4B000), pixels(0) {
-    pixels = FUN_8003b120(size);
-}
-
-NamCamCapture::NamCamCapture() : image(new NamCamImage), buffers(new NamCamBuffers),
-    ready(0), pixels(FUN_8003b120(0x4B000)) { NamCam_Init(); }
-
-clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamCapture),
-    player(whichPlayer), fade(new clIntCounter), color(0) {
-    if (!GetVBlankFlag()) timer = lbl_806DA850;
-    else if (VBlankValue_Get() == 1) timer = lbl_806DA850;
-    else timer = lbl_806DA84C;
-    fade.p->Set(255, 0, 22);
-}
-
-clMnTaskManager::~clMnTaskManager() {
-    KillAll();
-}
-
-NamCamListHolder::~NamCamListHolder() throw() { delete p; }
-
-NamCamScaleHolder::~NamCamScaleHolder() throw() { delete p; }
-
-NamCamByteHolder::~NamCamByteHolder() { if (p) delete p; }
-
-NamCamCapture::ImageOwner::~ImageOwner() { delete p; }
-
-NamCamCapture::BufferOwner::~BufferOwner() { delete p; }
-
-NamCamCaptureHolder::~NamCamCaptureHolder() throw() { delete p; }
-
 extern "C" void fn_801F43F8(NamCamImage *self) {
     if (!self->ready) return;
     float width = lbl_80598A60.width;
@@ -246,6 +212,11 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
         TexMgr_SetTexture(text + 2, lbl_806DA9EC[1]);
     }
 }
+
+/* 0x801F4BA0, in a file of its own: under -sym on its .text section is
+ * created when it is generated, after the holders' header and before
+ * clYTaskManager.h's. */
+#include "src/game/NamCamFlow_mntask.inc"
 
 clEzNamCam2::~clEzNamCam2() {
     list.p->KillAll();
@@ -521,4 +492,22 @@ void clEzNamCam2::Draw() {
         if (self->camera == 1) fn_801F43F8(self->capture->image.p);
         fn_8011FAB8();
     }
+}
+
+NamCamImage::NamCamImage() : ready(0),
+    display((unsigned char *)new NamCamTexture), scratch(new unsigned char) {}
+
+NamCamBuffers::NamCamBuffers() : size(0x4B000), pixels(0) {
+    pixels = FUN_8003b120(size);
+}
+
+NamCamCapture::NamCamCapture() : image(new NamCamImage), buffers(new NamCamBuffers),
+    ready(0), pixels(FUN_8003b120(0x4B000)) { NamCam_Init(); }
+
+clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamCapture),
+    player(whichPlayer), fade(new clIntCounter), color(0) {
+    if (!GetVBlankFlag()) timer = lbl_806DA850;
+    else if (VBlankValue_Get() == 1) timer = lbl_806DA850;
+    else timer = lbl_806DA84C;
+    fade.p->Set(255, 0, 22);
 }

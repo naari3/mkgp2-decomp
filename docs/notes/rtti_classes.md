@@ -2486,6 +2486,16 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
   (only NamCamFlow.cpp defines it). The header's section is created by the
   weak ~clYTaskManager, then the inline `Finish` creates
   NamCamFlow_private.h's: the target's order.
+- (extab_order removed too, 2026-12-02.) The target's extab order follows
+  from: the six holder destructors inline in their classes (four are
+  generated first, by the flushes of the clNamcamMenuInterface /
+  NamCamCapture / NamCamBuffers / NamCamImage constructors, now defined at
+  the end of the file; ScaleHolder's and ListHolder's at their users);
+  clEzNamCamCount in game/NamCamCountTask.h; ~clMnTaskManager (strong, at
+  0x801F4BA0) in src/game/NamCamFlow_mntask.inc, included between the
+  clEzNamCam2 constructor and destructor; and NamCamListHolder owning a
+  `clMnTaskManager *` (with the base pointer, ~clYTaskManager was generated
+  right after ~clEzNamCam2 instead of after the constructor).
 
 ### clCarObject, clCollPlayer, teSingleton<clCollPlayer> (auto_ONKARTHIT_block.c, GC/2.6, 2026-12-01, lane 1)
 
