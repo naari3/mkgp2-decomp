@@ -93,46 +93,46 @@ RaceResult *RoundResult_GetInstance(void);
 RankSlot *RankSlot_GetByIndex(int i);
 int isJapanese(void);
 
-int fn_80216908(int i) {
+int CoinTicket_GetAnimId(int i) {
     return lbl_803C449C[i];
 }
 
-const char *fn_8021691C(int i) {
+const char *CoinTicket_GetText(int i) {
     return lbl_804EDB40[i][isJapanese()];
 }
 
-int fn_80216960(int i) {
+int CoinMilestone_GetChara(int i) {
     return lbl_803C4440[i];
 }
 
-int fn_80216974(int i) {
+int CoinMilestone_GetTicket(int i) {
     return lbl_803C4474[i];
 }
 
-int fn_80216988(int mileage) {
+int CoinMilestone_FindIndex(int mileage) {
     int i;
     for (i = 0; i < 93; i++) {
-        if (mileage < lbl_80679748[i].threshold) {
+        if (mileage < g_coinMilestones[i].threshold) {
             return i;
         }
     }
     return -1;
 }
 
-CoinMilestone *fn_802169F4(int i) {
+CoinMilestone *CoinMilestone_Get(int i) {
     if (i < 0) {
         return 0;
     }
     if (i >= 93) {
         return 0;
     }
-    return &lbl_80679748[i];
+    return &g_coinMilestones[i];
 }
 
 /* The milestone table (type 0..4, param = index within the type). Its
  * entries are constructed, so the compiler fills it from the unit's static
  * initializer. */
-CoinMilestone lbl_80679748[93] = {
+CoinMilestone g_coinMilestones[93] = {
     CoinMilestone(30, 3, 0),
     CoinMilestone(70, 0, 0),
     CoinMilestone(110, 1, 0),

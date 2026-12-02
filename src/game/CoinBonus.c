@@ -76,13 +76,13 @@ static inline CoinMilestone *GetMilestone(int i) {
     if (i >= 93) {
         return 0;
     }
-    return &lbl_80679748[i];
+    return &g_coinMilestones[i];
 }
 
 static inline int FindMilestone(int mileage) {
     int i;
     for (i = 0; i < 93; i++) {
-        if (mileage < lbl_80679748[i].threshold) {
+        if (mileage < g_coinMilestones[i].threshold) {
             return i;
         }
     }

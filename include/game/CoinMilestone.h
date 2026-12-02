@@ -1,7 +1,7 @@
 #ifndef GAME_COINMILESTONE_H
 #define GAME_COINMILESTONE_H
 
-/* Coin mileage milestone (93 entries at lbl_80679748). */
+/* Coin mileage milestone (93 entries at g_coinMilestones). */
 typedef struct CoinMilestone {
     int threshold;
     int type;
@@ -11,6 +11,6 @@ typedef struct CoinMilestone {
 #endif
 } CoinMilestone;
 
-extern CoinMilestone lbl_80679748[93];
+extern CoinMilestone g_coinMilestones[93];
 
 #endif

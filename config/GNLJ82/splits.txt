@@ -8836,7 +8836,7 @@ game/CoinReward.cpp:
 game/autodata/rodata_803C4B4C.c:
 	.rodata     start:0x803C4B4C end:0x803C4BA8
 
-game/CoinReward_lookup.cpp:
+game/CoinMilestoneTable.cpp:
 	extab       start:0x8001A52C end:0x8001A53C
 	extabindex  start:0x8002A098 end:0x8002A0B0
 	.text       start:0x80216908 end:0x802170F0

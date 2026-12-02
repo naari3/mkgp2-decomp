@@ -32,8 +32,8 @@ extern void CardReward_RollRandomItem(void);
 extern void CardReward_Pick(int, int);
 extern int CardReward_GetItem(void);
 extern void PlayerData_GrantItem(void *, int, unsigned char);
-extern int fn_80216988(int);
-extern CoinMilestone *fn_802169F4(int);
+extern int CoinMilestone_FindIndex(int);
+extern CoinMilestone *CoinMilestone_Get(int);
 extern int CardReward_PickForCategory(int);
 extern int CardReward_GetPicked(void);
 extern void DebugPrintf(const char *, ...);
@@ -109,7 +109,7 @@ void PlayerData_Construct(PlayerData *self, int character, int count, int b, int
             int mileage;
             maximum = -1;
             for (mileage = 0; mileage < coins; mileage++) {
-                int index = fn_80216988(mileage);
+                int index = CoinMilestone_FindIndex(mileage);
                 if (index < 0) {
                     DebugPrintf(pool->mileageError, 0x219);
                     return;
@@ -117,7 +117,7 @@ void PlayerData_Construct(PlayerData *self, int character, int count, int b, int
                 if (maximum < index) {
                     CoinMilestone *entry;
                     maximum = index;
-                    entry = fn_802169F4(index);
+                    entry = CoinMilestone_Get(index);
                     if (entry != 0 && entry->type == 1) {
                         GrantMilageItem(character, pool);
                     }

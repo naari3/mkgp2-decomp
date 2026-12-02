@@ -15228,7 +15228,7 @@
     "@8": "@etb_800092B8",
     "@9": "@eti_80021DA0"
   },
-  "src/game/CoinReward_lookup.cpp": {
+  "src/game/CoinMilestoneTable.cpp": {
     "@48": "@etb_8001A52C",
     "@49": "@eti_8002A098"
   }

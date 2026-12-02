@@ -336,12 +336,12 @@ int GetWinBonus(void);
 int GetBaseCoins(void);
 int CoinMilestone_PopUnlocked(void);
 void CheckEarnedCoinMilestones(PlayerData *pd);
-short fn_80216908(int a);
-const char *fn_8021691C(int id);
-int fn_80216960(int id);
-int fn_80216974(int id);
-int fn_80216988(int coins);
-MilageItem *fn_802169F4(int index);
+short CoinTicket_GetAnimId(int a);
+const char *CoinTicket_GetText(int id);
+int CoinMilestone_GetChara(int id);
+int CoinMilestone_GetTicket(int id);
+int CoinMilestone_FindIndex(int coins);
+MilageItem *CoinMilestone_Get(int index);
 void FlashFx_Hide(void *fx);
 void ObjGroup_SetAlpha(ItemModel *m, float a);
 void ObjGroup_SetColor(ItemModel *m, float r, float g, float b, float a);
@@ -1146,7 +1146,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     FadeObj *fill = new FilterNode;
     fill->tracks[0].Set(lbl_806DB194, lbl_806DB190, lbl_806DB198);
     nodes.push_back(fill);
-    itemIndex = fn_80216988(x3d0);
+    itemIndex = CoinMilestone_FindIndex(x3d0);
     wnd = new ItemWnd;
     next = new NextWnd;
     TextSprite tmp;
@@ -1421,10 +1421,10 @@ void ItemWnd::ShowTicket() {
         }
         spr[1] = new Sprite(0x1B3, 1, 0);
         spr[1]->SetPos(lbl_806DB1E8, lbl_806DB1A4);
-        spr[1]->SetAnimParam(0xC3F, (short)fn_80216908(fn_80216974(entry->id)));
+        spr[1]->SetAnimParam(0xC3F, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->id)));
         spr[1]->layer = 5;
         spr[1]->alpha = lbl_806DB190;
-        SetTicketText(this, fn_8021691C(entry->id));
+        SetTicketText(this, CoinTicket_GetText(entry->id));
         TexMgr_ApplyAlign(&texts[0]);
         TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x60, -1));
         TexMgr_ApplyAlign(&texts[1]);
@@ -1483,7 +1483,7 @@ void ItemWnd::ShowOther() {
             spr[1] = 0;
         }
         ResCtrl_Clear(&label);
-        const char *name = Chara_GetName(fn_80216960(entry->id), -1);
+        const char *name = Chara_GetName(CoinMilestone_GetChara(entry->id), -1);
         if (entry->type == 3) {
             TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x61, -1), name);
             TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x62, -1));
@@ -2261,7 +2261,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
             TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 2));
             TexMgr_Apply(&tmp);
         } else if (e->type == 3 || e->type == 4) {
-            int k = fn_80216960(entry->id);
+            int k = CoinMilestone_GetChara(entry->id);
             if (item) {
                 delete item;
                 item = 0;
@@ -2278,8 +2278,8 @@ void ItemWnd::Setup(int n, MilageItem *e) {
 void clCSSceneCoinMilage::StateItems() {
     if (wnd->state == 0) {
         unsigned char end = 0;
-        if (itemIndex != fn_80216988(milage)) {
-            MilageItem *e = fn_802169F4(itemIndex);
+        if (itemIndex != CoinMilestone_FindIndex(milage)) {
+            MilageItem *e = CoinMilestone_Get(itemIndex);
             if (e != 0) {
                 wnd->Setup(e->coins, e);
                 itemIndex++;
@@ -2295,7 +2295,7 @@ void clCSSceneCoinMilage::StateItems() {
         if (end == 1) {
             timer = 0;
             wait = 0;
-            if (fn_802169F4(fn_80216988(milage)) == 0) {
+            if (CoinMilestone_Get(CoinMilestone_FindIndex(milage)) == 0) {
                 int s = 7;
                 if (g_gameMode == 2) {
                     s = 6;
@@ -2342,12 +2342,12 @@ void NextWnd::Start(int n) {
 }
 void clCSSceneCoinMilage::StateNext() {
     if (timer == 1) {
-        int i = fn_80216988(milage);
+        int i = CoinMilestone_FindIndex(milage);
         if (i >= 0) {
             unsigned char found = 0;
             MilageItem *e;
             for (;;) {
-                e = fn_802169F4(i);
+                e = CoinMilestone_Get(i);
                 if (e == 0) {
                     break;
                 }
