@@ -2778,8 +2778,15 @@ return 1;
 #pragma use_lmw_stmw on
 
 typedef struct NetStats {
-char pad_0x000[0x37C];
-int link[8][8];
+    unsigned char pad00[0x2A0];
+    unsigned int received; /* 0x2A0 */
+    unsigned int dropped; /* 0x2A4 */
+    unsigned int corrupted; /* 0x2A8 */
+    unsigned char pad2AC[0x18];
+    unsigned int errors; /* 0x2C4 */
+    int counters[6]; /* 0x2C8 */
+    unsigned char pad2E0[0x9C];
+    int link[8][8]; /* 0x37C */
 } NetStats;
 typedef struct ServiceMenuRec {
 void *vtbl;
@@ -3105,15 +3112,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct NetStats_p7 {
-unsigned char pad_0[0x2A0];
-unsigned int received;
-unsigned int dropped;
-unsigned int corrupted;
-unsigned char pad_2AC[0x18];
-unsigned int errors;
-int counters[6];
-};
 extern "C"{
 
 
@@ -3128,7 +3126,7 @@ int NetDiag_PacketPage(TestPage *, int, int);
 extern "C"int Stats_Display_UI(TestPage *self, int phase)
 {
 InputPlayer *pl;
-NetStats_p7 *st;
+NetStats *st;
 unsigned int total;
 float ratio;
 int row;
@@ -3153,7 +3151,7 @@ self->next = 0;
 }
 }
 if (phase == 2) {
-st = (NetStats_p7 *)self->data;
+st = (NetStats *)self->data;
 total = st->received + st->dropped + st->corrupted;
 ratio = (float)st->errors / (float)total;
 if (total == 0) {
@@ -3168,12 +3166,12 @@ TestPage_DrawItems(self, (*(MenuItem (*)[])&Stats_Display_UI_data_803FD17C), sel
 row = 5;
 }
 DrawText(self->text, 0x1A4, 0x48, 7, 1.0f, lbl_806D2D80, total);
-DrawText(self->text, 0x1C0, row * 24, 7, 1.0f, lbl_806D2D88, ((NetStats_p7 *)self->data)->counters[0]);
-DrawText(self->text, 0x1C0, (row + 1) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats_p7 *)self->data)->counters[1]);
-DrawText(self->text, 0x1C0, (row + 2) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats_p7 *)self->data)->counters[2]);
-DrawText(self->text, 0x1C0, (row + 4) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats_p7 *)self->data)->counters[3]);
-DrawText(self->text, 0x1C0, (row + 5) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats_p7 *)self->data)->counters[4]);
-DrawText(self->text, 0x1C0, (row + 6) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats_p7 *)self->data)->counters[5]);
+DrawText(self->text, 0x1C0, row * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[0]);
+DrawText(self->text, 0x1C0, (row + 1) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[1]);
+DrawText(self->text, 0x1C0, (row + 2) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[2]);
+DrawText(self->text, 0x1C0, (row + 4) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[3]);
+DrawText(self->text, 0x1C0, (row + 5) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[4]);
+DrawText(self->text, 0x1C0, (row + 6) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[5]);
 }
 return 1;
 }
