@@ -6,7 +6,7 @@ extern int g_cardPrintErrorCode;
 extern unsigned char g_cardCmdResult;
 extern int g_cardCmdStep;
 extern unsigned char g_cardCmdBusy;
-extern int CardPrintJob_bss_806D1240;
+extern int g_printFontPage;
 
 static inline void CardPrintJob_ResetCommand(void)
 {
@@ -27,6 +27,6 @@ unsigned char CardPrintJob_KickFontTransfer(void)
     lbl_806CF0E8 = 3;
     CardPrintJob_ResetCommand();
     g_cardCmdStep = 0;
-    CardPrintJob_bss_806D1240 = 0;
+    g_printFontPage = 0;
     return 1;
 }

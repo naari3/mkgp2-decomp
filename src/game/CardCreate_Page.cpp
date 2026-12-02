@@ -5984,14 +5984,14 @@ void *buf;
 };
 extern "C"void FlashFadeOverlay_Draw_p26(CameraImage *img, float x0, float y0, float x1, float y1, float dx, float dy);
 extern "C"{
-extern CameraImage *CameraTest_Page_bss_806D1104;
+extern CameraImage *g_cameraTestImage;
 }
 static inline void DestroyImage(void)
 {
-CameraImage *p = CameraTest_Page_bss_806D1104;
+CameraImage *p = g_cameraTestImage;
 if (p != 0) {
 delete p;
-CameraTest_Page_bss_806D1104 = 0;
+g_cameraTestImage = 0;
 }
 }
 
@@ -6011,10 +6011,10 @@ if (phase == 1) {
 if (!StrPcb_IsInErrorState(StrPcb_GetInstance())) {
 return 1;
 }
-img = CameraTest_Page_bss_806D1104;
+img = g_cameraTestImage;
 if (img == 0) {
 img = new CameraImage;
-CameraTest_Page_bss_806D1104 = img;
+g_cameraTestImage = img;
 img->Start();
 } else if (self->sub == 0) {
 if (GetVBlankFlag() && img->active) {
@@ -6165,8 +6165,8 @@ DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2640);
 DrawText(self->text, 0x2A, 0x168, colY, 1.0f, pool + 0x2514, ((CameraAdjust *)self->data)->adjustY );
 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68);
 }
-if (CameraTest_Page_bss_806D1104 != 0) {
-FlashFadeOverlay_Draw_p26(CameraTest_Page_bss_806D1104, 98.0f, 2.0f, 542.0f, 286.0f,
+if (g_cameraTestImage != 0) {
+FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
 (float)((CameraAdjust *)self->data)->adjustY , (float)((CameraAdjust *)self->data)->adjustX );
 SprSlot_ClearAll();
 Sprite_AdvanceAnim(CardCreate_Page_bss_806D1100, 0.0165f);

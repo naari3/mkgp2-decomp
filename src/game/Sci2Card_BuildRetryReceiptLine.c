@@ -307,7 +307,7 @@ extern void Sci2Card_SendCmdRegister(void *, char *, unsigned char, unsigned cha
 extern const char *Sci2Card_BuildRetryReceiptLine_data_803FFDF0[];
 extern const char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2];
 extern unsigned char lbl_806D1225;
-extern char Sci2Card_BuildRetryReceiptLine_bss_806D1230[7];
+extern char g_receiptNumberText[7];
 extern const char lbl_806D35BC[2], lbl_806D35C0[4], lbl_806D35C4[3];
 extern const char lbl_806D35C8[7], lbl_806D35D0[4], lbl_806D35D4[3];
 extern const char lbl_806D35D8[4], lbl_806D35DC[5];
@@ -322,14 +322,14 @@ static inline char *Retry_WinDigits(void)
 char number[4];
 char *cursor;
 int i;
-memset(Sci2Card_BuildRetryReceiptLine_bss_806D1230, 0, 7);
+memset(g_receiptNumberText, 0, 7);
 sprintf(number, lbl_806D35D0, 999);
 
 for (i = 0; i < 3; ++i) {
-if (number[i] != ' ') strcat(Sci2Card_BuildRetryReceiptLine_bss_806D1230, Sci2Card_BuildRetryReceiptLine_data_803FFDF0[number[i] - '0']);
-else strcat(Sci2Card_BuildRetryReceiptLine_bss_806D1230, lbl_806D35D4);
+if (number[i] != ' ') strcat(g_receiptNumberText, Sci2Card_BuildRetryReceiptLine_data_803FFDF0[number[i] - '0']);
+else strcat(g_receiptNumberText, lbl_806D35D4);
 }
-return Sci2Card_BuildRetryReceiptLine_bss_806D1230;
+return g_receiptNumberText;
 }
 static inline const char *Retry_Text(int i) { return Sci2Card_GetReceiptStringEntry_p0(i); }
 int Sci2Card_BuildRetryReceiptLine(int line)
@@ -498,14 +498,14 @@ char number[4];
 char *numberCursor;
 int i;
 int wins = g_playerData.wins;
-memset(Sci2Card_BuildRetryReceiptLine_bss_806D1230, 0, 7);
+memset(g_receiptNumberText, 0, 7);
 sprintf(number, lbl_806D35D0, wins > 999 ? 999 : wins);
 numberCursor = number;
 for (i = 0; i < 3; i++, numberCursor++) {
-if (*numberCursor != ' ') strcat(Sci2Card_BuildRetryReceiptLine_bss_806D1230, Sci2Card_BuildRetryReceiptLine_data_803FFDF0[*numberCursor - '0']);
-else strcat(Sci2Card_BuildRetryReceiptLine_bss_806D1230, lbl_806D35D4);
+if (*numberCursor != ' ') strcat(g_receiptNumberText, Sci2Card_BuildRetryReceiptLine_data_803FFDF0[*numberCursor - '0']);
+else strcat(g_receiptNumberText, lbl_806D35D4);
 }
-return Sci2Card_BuildRetryReceiptLine_bss_806D1230;
+return g_receiptNumberText;
 }
 int Sci2Card_BuildScoreReceiptLine(int line)
 {
@@ -772,7 +772,7 @@ extern int g_cardRwSubState;
 extern int g_cardCmdStep;
 extern unsigned char g_cardEjected;
 extern unsigned char lbl_806CF0D4;
-extern unsigned char Sci2Card_BuildRetryReceiptLine_bss_805AC55C[];
+extern unsigned char g_cardTrackBuf[];
 unsigned char Sci2Card_WriteTrackData_PollState(void)
 {
 void *card;
@@ -785,7 +785,7 @@ return 1;
 }
 card = Sci2Card_Singleton_Get();
 if (g_cardCmdResult == 0) {
-g_cardCmdResult = card_send_track_data(card, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 0x45, 0);
+g_cardCmdResult = card_send_track_data(card, g_cardTrackBuf, 0x45, 0);
 return 0;
 }
 if (Sci2Card_IsIdleOrExhausted(card) == 1) {
@@ -810,8 +810,8 @@ if (!ServiceLatch_CheckTriggered()) {
 g_cardPrintErrorCode = 1;
 return 1;
 }
-card_pack(&g_playerData, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 1);
-g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 0x45, 0);
+card_pack(&g_playerData, g_cardTrackBuf, 1);
+g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), g_cardTrackBuf, 0x45, 0);
 return 1;
 }
 static inline unsigned char Eject_IsPending(void)
@@ -966,8 +966,8 @@ static inline void CardSM_WriteStart(void)
         g_cardPrintErrorCode = 1;
         return;
     }
-    card_pack(&g_playerData, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 1);
-    g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 0x45, 0);
+    card_pack(&g_playerData, g_cardTrackBuf, 1);
+    g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), g_cardTrackBuf, 0x45, 0);
 }
 
 static inline unsigned char CardSM_WritePoll(void)
@@ -983,7 +983,7 @@ static inline unsigned char CardSM_WritePoll(void)
     }
     card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
-        g_cardCmdResult = card_send_track_data(card, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 0x45, 0);
+        g_cardCmdResult = card_send_track_data(card, g_cardTrackBuf, 0x45, 0);
         return 0;
     }
     if (Sci2Card_IsIdleOrExhausted(card) == 1) {
@@ -1376,9 +1376,9 @@ unsigned char card_read_state_machine(void)
         }
         if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
             lbl_806D1224 = 1;
-            memset(Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 0, 0x45);
-            Sci2Card_GetResponsePayload(card, Sci2Card_BuildRetryReceiptLine_bss_805AC55C);
-            if (PlayerData_LoadFromCard(&g_playerData_p23, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 1) == 1) {
+            memset(g_cardTrackBuf, 0, 0x45);
+            Sci2Card_GetResponsePayload(card, g_cardTrackBuf);
+            if (PlayerData_LoadFromCard(&g_playerData_p23, g_cardTrackBuf, 1) == 1) {
                 /* fakematch (hand): the copy is written base by base, and the 16
                  * record words go through `rs` in two halves. `rs` has two uses, so
                  * its address is made in a statement of its own; those three raw
@@ -2113,12 +2113,12 @@ unsigned char lbl_806D1229;
 unsigned char g_cardCmdBusy;
 unsigned char g_cardReceiptRetry;
 Stopwatch g_cardSaveStartTick;
-unsigned char Sci2Card_BuildRetryReceiptLine_bss_805AC55C[0x48];
-char Sci2Card_BuildRetryReceiptLine_bss_806D1230[7];
+unsigned char g_cardTrackBuf[0x48];
+char g_receiptNumberText[7];
 unsigned char Sci2Card_BuildRetryReceiptLine_bss_806D1237;
 unsigned char Sci2Card_BuildRetryReceiptLine_bss_806D1238;
 int lbl_806D123C;
-int CardPrintJob_bss_806D1240;
+int g_printFontPage;
 char lbl_805AC5A4_p19[64];
 Stopwatch g_cardFontTransferStartTick;
 /* 0x805AC5F0: 16 bytes of .bss that nothing in the image reads or writes

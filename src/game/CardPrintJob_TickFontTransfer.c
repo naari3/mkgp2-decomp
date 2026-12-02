@@ -6,7 +6,7 @@ extern unsigned char Sci2Card_SendCmdPrint(void *card, int page, void *payload);
 extern unsigned int OSGetTick(void);
 
 extern int g_cardCmdStep;
-extern int CardPrintJob_bss_806D1240;
+extern int g_printFontPage;
 extern unsigned int g_cardFontTransferStartTick;
 
 /* 0x8009450C: send the receipt font to the printer one page at a time. */
@@ -23,7 +23,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
         return 1;
     }
     card = Sci2Card_Singleton_Get();
-    payload = CardPrintJob_GetFontPagePayload(CardPrintJob_bss_806D1240);
+    payload = CardPrintJob_GetFontPagePayload(g_printFontPage);
     switch (g_cardCmdStep) {
     case 0:
         Sci2Card_SendCmdRetry(card, 0);
@@ -47,7 +47,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
             return 1;
         }
         g_cardFontTransferStartTick = OSGetTick();
-        Sci2Card_SendCmdPrint(card, CardPrintJob_bss_806D1240 + 1, payload);
+        Sci2Card_SendCmdPrint(card, g_printFontPage + 1, payload);
         g_cardCmdStep++;
         break;
     case 3:
@@ -57,7 +57,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
                 return 1;
             }
             if (Sci2Card_IsStatus3Zero(card) == 1) {
-                CardPrintJob_bss_806D1240++;
+                g_printFontPage++;
             }
             g_cardCmdStep = 2;
         }
