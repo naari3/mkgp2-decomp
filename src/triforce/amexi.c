@@ -253,7 +253,7 @@ void AmExi_WaitIdle(s32 chan) {
     }
 }
 
-BOOL fn_8028772C(s32 chan, u32 dev, u16* data) {
+BOOL AmExi_ReadIrqStatus(s32 chan, u32 dev, u16* data) {
     BOOL err = FALSE;
     u32 cmd = AddCheck(0x82000000);
     u8 status;
@@ -283,7 +283,7 @@ BOOL fn_8028772C(s32 chan, u32 dev, u16* data) {
     return !err;
 }
 
-BOOL fn_802878B4(s32 chan, u32 dev, u16 data) {
+BOOL AmExi_AckIrq(s32 chan, u32 dev, u16 data) {
     BOOL err = FALSE;
     u32 cmd = AddCheck(0x83000000 | (data << 8));
     u8 status;
@@ -310,7 +310,7 @@ BOOL fn_802878B4(s32 chan, u32 dev, u16 data) {
     return !err;
 }
 
-BOOL fn_802879FC(s32 chan, u32 dev, u16 data) {
+BOOL AmExi_WriteIrqMask(s32 chan, u32 dev, u16 data) {
     BOOL err = FALSE;
     u32 cmd = AddCheck(0x87000000 | (data << 8));
     u8 status;
@@ -337,7 +337,7 @@ BOOL fn_802879FC(s32 chan, u32 dev, u16 data) {
     return !err;
 }
 
-BOOL fn_80287B44(s32 chan, u32 dev, u16* data) {
+BOOL AmExi_ReadIrqMask(s32 chan, u32 dev, u16* data) {
     BOOL err = FALSE;
     u32 cmd = AddCheck(0x86000000);
     u8 status;
@@ -367,7 +367,7 @@ BOOL fn_80287B44(s32 chan, u32 dev, u16* data) {
     return !err;
 }
 
-BOOL fn_80287CCC(s32 chan, u32 dev, u16 data) {
+BOOL AmExi_WriteControl(s32 chan, u32 dev, u16 data) {
     BOOL err = FALSE;
     u32 cmd = AddCheck(0xFF000000 | (data << 8));
     u8 status;

@@ -98,7 +98,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_8017EC90` | game/miyazakiconsole/fn_8017EC90 | 96.18 | GC/1.3.2: 14 | 14 | GC/1.3.2 | onmokoworks |
 | `Update__9clMnPopupFv` | game/anon_8020314C_nm1 | 99.56 | GC/2.6: 14 | 14 | GC/2.6 | onmokoworks |
 | `clItemBoxManager_Dtor` | game/clItemBoxManager | 99.37 | GC/1.3.2: 14 | 14 | GC/1.3.2 | onmokoworks |
-| `fn_80292D18` | triforce/acsocket_nm7 | 96.27 | GC/1.3.2: 15 | 15 | GC/1.3.2 | onmokoworks |
+| `AcSock_ReadRxChunk` | triforce/acsocket_nm7 | 96.27 | GC/1.3.2: 15 | 15 | GC/1.3.2 | onmokoworks |
 | `VfxSlotMgr_Update` | game/VfxSlotMgr | 99.94 | GC/1.3.2: 16 | 16 | GC/1.3.2 | onmokoworks |
 | `NameCheck_CardName` | game/NameCheck_CardName | 99.81 | GC/1.3.2: 16 | 16 | GC/1.3.2 | onmokoworks |
 | `Update__8clRippleFv` | game/objview/fn_8018F1E0 | 99.77 | GC/1.3.2: 16 | 16 | GC/1.3.2 | onmokoworks |
@@ -115,7 +115,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `HSD_TExpMakeDag` | sysdolphin/baselib/texpdag_nm1 | 99.82 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
 | `ServiceMode_UpdateScheduleGate` | game/ServiceMode_UpdateScheduleGate | 99.44 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
 | `RankingMgr_UpdatePositions` | game/RankingMgr_UpdatePositions | 99.30 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
-| `fn_8028CB64` | triforce/amnet_nm3 | 96.55 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
+| `Net_WaitIrq` | triforce/amnet_nm3 | 96.55 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
 | `fn_8017F1E8` | game/miyazakiconsole/fn_8017F1E8 | 94.12 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
 | `fn_801F1C58` | game/Menu801F0CC0 | 92.13 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
 | `fn_801BDEB4` | game/fn_801BAA88 | 99.71 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
@@ -182,7 +182,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `__THPDecodeBlock` | thp/THPDec | 92.13 | GC/1.2.5: 78 | 43 | GC/1.2.5n + opt_common_subs off, opt_lifetimes off + decl order | onmokoworks |
 | `Effect_CompoundRing_PlaceChildren` | game/EffectCompoundRing | 99.33 | GC/1.3.2: 44 | 44 | GC/1.3.2 | onmokoworks |
 | `AI_CalcVSTargetSpeed` | game/AI_CalcVSTargetSpeed | 98.85 | GC/1.3.2: 48 | 44 | GC/1.3.2 + opt_propagation off | onmokoworks |
-| `fn_80292AD8` | triforce/acsocket_nm6 | 93.42 | GC/3.0a5: 27 | 44 | GC/1.3 |  |
+| `AcSock_WriteTxChunk` | triforce/acsocket_nm6 | 93.42 | GC/3.0a5: 27 | 44 | GC/1.3 |  |
 | `UpdBanana__17clEFacePolyEffectFv` | game/EnmyFaceEffect_nm1 | 99.81 | GC/2.6: 44 | 44 | GC/2.6 | onmokoworks |
 | `fn_801BEDF0` | game/fn_801BAA88 | 99.11 | GC/1.3.2: 44 | 44 | GC/1.3.2 | onmokoworks |
 | `fn_802055F4` | game/anon_802052E0_nm1 | 98.96 | GC/2.6: 44 | 44 | GC/2.6 | onmokoworks |

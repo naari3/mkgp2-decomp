@@ -22,7 +22,7 @@ extern unsigned int lbl_806DCF14;
 extern const char lbl_806D31A8[7];
 extern int acPollResponse(int socket);
 extern int acReadResponse(int socket);
-extern int fn_80292BFC(const void *source, void *destination, int length);
+extern int AcSock_ReadRxBuf(const void *source, void *destination, int length);
 extern int acSelect(int count, void *readSet, void *writeSet, void *exceptSet,
                     RecvTimeout *timeout);
 extern int acRecv(int socket, void *destination, int length, int flags);
@@ -38,7 +38,7 @@ int TCPConn_PollRecvComplete(TCPConnRecvView *self)
     while (acPollResponse(self->socket) != 1) {}
     received = acReadResponse(self->socket);
     if (received > 0) {
-        fn_80292BFC(self->receiveBuffer, self->buffer + self->writePosition, received);
+        AcSock_ReadRxBuf(self->receiveBuffer, self->buffer + self->writePosition, received);
     }
     if (received == 0) {
         self->state = 0;

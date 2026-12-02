@@ -2628,7 +2628,7 @@ With both calls wrapped, all 1,834 instructions match.
 
 ### One signed mask can change a saved register in the AM interrupt receiver
 
-In `fn_8028CB64` the first test of the 16-bit status word uses a signed
+In `Net_WaitIrq` the first test of the 16-bit status word uses a signed
 view before masking bit 4. The GC/2.6 pre-allocation dump contains an
 `extsh` temporary. The final bit test discards the high bits, so the
 output has no sign-extension instruction. The extra interference raises

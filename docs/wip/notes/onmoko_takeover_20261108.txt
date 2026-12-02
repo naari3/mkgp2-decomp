@@ -27,8 +27,8 @@ mid (09:00Z) acConnect same +0-copy wall as acBind (also tried GC 1.2.5n/2.0p1/2
 mid (09:03Z) working: SpriteGroup_CreateOrInit (SpriteGroupCreate)
 2026-11-08T08:57:52Z autopipe4 triforce/ambackup_nm2 BackupReadRecord 91.0->97.4 (not matched) 4a65614
 mid (09:08Z) SpriteGroup_CreateOrInit no gain (lwz *resource vs stw sprite=0 scheduling; int/int*/restrict ctor variants)
-mid (08:59Z) working: fn_80292D18 (triforce/acsocket_nm7)
-mid (09:00Z) fn_80292D18 no gain; working: fn_801FCBCC/fn_801FCD9C (anon_801FC1E0_nm1)
+mid (08:59Z) working: AcSock_ReadRxChunk (triforce/acsocket_nm7)
+mid (09:00Z) AcSock_ReadRxChunk no gain; working: fn_801FCBCC/fn_801FCD9C (anon_801FC1E0_nm1)
 2026-11-08T09:01Z R6 f25ea3e game/anon_8020314C_nm2.cpp fn_80203C24: 98.85% -> 99.73% (push/pop opt_common_subs off around the fn; still not 100%: r5/r6 swap between &lbl_806D0250 and OpenMsgPopup's bool)
 asm-A (09:05Z) improved (not matched) 11c25db6: Terrain_WallEdgeTest 98.09->99.42 (loop index 1+k+index); left: prologue seg-copy volatile regs (cperm 7min none)
 asm-A (09:11Z) improved (not matched) 4b68bf21: PCBCheck_RecvLinkData 97.57->98.30 (local sample via slot layout); left: +0x2c not folded in target (addi r27 base+0x204 then +0x2c)
@@ -54,8 +54,8 @@ R1 (09:21Z) LANDED 42b56e7 (push 2a9e3bd): AI_CalcGPTargetSpeed (game/AI_CalcGPT
 mid (09:22Z) LANDED: BaseReq_GetBoardInfo (triforce/jvsio, onmoko #2832) via PUT((v>>n) & 0xFF)
 mid (09:23Z) working: JvsReq_End (triforce/jvsio)
 mid (09:23Z) JvsReq_End: only addi order of &cmd.len/&tx.len left (6 lines), left for R6 sweep (>=95); now DoublyLinkedList_PushBefore
-mid (09:23Z) PushBefore: n/p reg swap + stw r1 EH placement, decl order no effect; now fn_80292AD8 (acsocket_nm6)
-mid (09:24Z) fn_80292AD8 same reassoc wall as nm7; working fn_8028CB64 (triforce/amnet_nm3)
+mid (09:23Z) PushBefore: n/p reg swap + stw r1 EH placement, decl order no effect; now AcSock_WriteTxChunk (acsocket_nm6)
+mid (09:24Z) AcSock_WriteTxChunk same reassoc wall as nm7; working Net_WaitIrq (triforce/amnet_nm3)
 R1 (09:24Z) no gain: UpdateKart__20clEnemyThinkBoxVSsvrFi/AI_PerKartUpdate (ItemList regs), fn_801A7D0C (8 lines best via local entry ptr; target keeps separate addi +64), Setup__Q29nsG2DLoad6clTileFv (needs TU to own lbl_803BEDC0 pool)
 R1 (09:25Z) __ct__11clMRAirShipFv CyclicPoint mulli reg (16 lines) no gain. R1 stops takeover; total landed 2 (CollisionFile_Load, AI_CalcGPTargetSpeed)
 R1 (09:26Z) PhysicsState_KartCollisionCheck: immune-flag 'bne;b;li 1' shape, 14 variants no gain

@@ -55,7 +55,7 @@ void AmJvs_Update(void);
 unsigned char AmJvs_GetNodeCount(void);
 MediaRequest *AmCoin_PopEvent(void);
 int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
-void fn_8029425C(void);
+void AmSys_SaveCoinBackup(void);
 int fn_80293BCC(void);
 void fn_80293DD4(void);
 int acLibUpdateMedia(void);
@@ -71,7 +71,7 @@ extern MediaRequestSlot acLib_tail_bss_80679ED4;
 extern int acLib_tail_bss_806D1AD0;
 extern int acLib_tail_bss_806D1AD4;
 extern void *acLib_tail_data_806D0A90;
-int fn_80294810(int a, int b, int c);
+int AmSys_Init(int a, int b, int c);
 int AmJvs_InitStep(void);
 void AmCoin_SetChuteModes(int a, int b);
 }

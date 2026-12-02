@@ -1632,14 +1632,6 @@ struct NameEntry {
     bool IsDone() { return state == 5 ? true : false; }
 };
 
-/* 0x44 card printer job (ctor fn_80232F9C). */
-struct PrintJob {
-    virtual ~PrintJob();
-    virtual int Update();
-    virtual void Draw();
-    char pad04[0x40];
-    PrintJob();
-};
 
 struct SpritePair {
     OwnedSprite a;
@@ -1662,6 +1654,9 @@ struct SpritePair {
 };
 
 #include "game/types/clFlowProcess.h"
+class clFlowCCInterface;
+class clIndicator;
+#include "game/types/clFlowCardCheck.h"
 
 struct clFlowCard : clFlowProcess {
     int next;
@@ -1669,7 +1664,7 @@ struct clFlowCard : clFlowProcess {
     CardRead *read;
     CoinWait *coin;
     NameEntry *name;
-    PrintJob *print;
+    clFlowCardCheck *print;
     int state;
     CardBuy *buy;
     CardEntry *entry;
@@ -3618,7 +3613,7 @@ int clFlowCard::Update() {
                 buy = new CardBuy(0);
                 state = 4;
             } else if (Sci2Card_GetByteFlag1224() == 1) {
-                print = new PrintJob();
+                print = new clFlowCardCheck();
                 state = 3;
                 sprites->show = 0;
             } else {
@@ -3634,7 +3629,7 @@ int clFlowCard::Update() {
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_GetByteFlag1224() == 1) {
-                print = new PrintJob();
+                print = new clFlowCardCheck();
                 state = 3;
                 sprites->show = 0;
             } else {
@@ -3655,7 +3650,7 @@ int clFlowCard::Update() {
                 buy = new CardBuy(1);
                 state = 4;
             } else if (Sci2Card_GetByteFlag1224() == 1) {
-                print = new PrintJob();
+                print = new clFlowCardCheck();
                 state = 3;
                 sprites->show = 0;
             } else {
@@ -3686,7 +3681,7 @@ int clFlowCard::Update() {
             clRom_PurgeAll();
             state = 3;
             sprites->show = 0;
-            print = new PrintJob();
+            print = new clFlowCardCheck();
         }
     } else if (state == 3) {
         if (print->Update() != -1) {

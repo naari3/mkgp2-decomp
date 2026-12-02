@@ -24,7 +24,7 @@ static inline u8* ReceiveBuffer(u8* dst, u32 off, s32 mis, u32* al) {
     return p;
 }
 
-s32 fn_80292D18(u32 off, u8* dst, s32 len, s32 tx, s32 rx) {
+s32 AcSock_ReadRxChunk(u32 off, u8* dst, s32 len, s32 tx, s32 rx) {
     s32 mis;
     u8* p;
     u32 al;

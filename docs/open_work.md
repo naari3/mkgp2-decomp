@@ -140,7 +140,7 @@ build each unless noted:
   per-field indexing) all give `add base, idx`.
 - Stated natural form only: RankLog get_title_name_global 98.75%,
   SpriteAnim_DrawFrames without the pragma 97.97%, clMrrDisp2 `AddOffset` 99.76%,
-  amnet_nm3 fn_8028CB64 96.18%, acsocket_nm6 fn_80292AD8 99.93%.
+  amnet_nm3 Net_WaitIrq 96.18%, acsocket_nm6 AcSock_WriteTxChunk 99.93%.
 - RivalRun_CalcPathDistance (GC/2.6): ONE helper for both searches with
   `dist = K;` in front gives 99.94%; all that is left is `lfs f27; fmr
   f31,f27` against the target's `lfs f31; fmr f27,f31`. Trace: the constant
@@ -168,7 +168,7 @@ multi-dimensional arrays). Tried without result:
 - clFlowCard NameEntry::MoveKeys: `vert`, `c`, `r`, `wrap` are only used
   inside it, but as its own locals (six declaration orders) the best is
   99.39% (wrap, r, c, vert, btn, dx); 720 orders were not swept.
-- amnet_nm3 fn_8028CB64: the status as a bit-field struct (u16 and u8
+- amnet_nm3 Net_WaitIrq: the status as a bit-field struct (u16 and u8
   units) 92.8%, as `s16` 95.3%.
 - auto_ONKARTHIT_block.c again: `CmuVecCross` replaced by `PfsVecCross`
   with non-const parameters, with `up` (and `colY`) held through pointer

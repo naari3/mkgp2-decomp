@@ -123,7 +123,7 @@
 85.83 0x80255154 fn_80255154 game/acLib 904
 85.49 0x8022bfa8 FaceDrawModel_Draw game/EnemyFaceDraw 3644
 84.16 0x80098e50 card_force_backup_now game/CardForceBackup 904
-81.98 0x80293070 fn_80293070 triforce/acsocket_nm8 428
+81.98 0x80293070 AcSock_Init triforce/acsocket_nm8 428
 81.74 0x80199bbc KartMovement_RotateByYaw game/kartmove/KartMovement_RotateByYaw 2276
 79.67 0x801e1870 Update__17clEnemyHitFuttobiFv game/fn_801DEF94 996
 68.35 0x800a67a8 RankLog_InitStartRace game/RankLog 1056

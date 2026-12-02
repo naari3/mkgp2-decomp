@@ -4345,7 +4345,7 @@
     99.69512
    ],
    [
-    "fn_8028CB64",
+    "Net_WaitIrq",
     96.54929
    ],
    [
@@ -4358,7 +4358,7 @@
   "base": {
    "fn_8028C1B8": 134,
    "fn_8028C644": 16,
-   "fn_8028CB64": 18,
+   "Net_WaitIrq": 18,
    "NetChan_Alloc": 55
   },
   "hits": [],
@@ -4434,14 +4434,14 @@
   "obj": "triforce/acsocket_nm6",
   "fns": [
    [
-    "fn_80292AD8",
+    "AcSock_WriteTxChunk",
     89.38356
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80292AD8": 48
+   "AcSock_WriteTxChunk": 48
   },
   "hits": [],
   "improved": []
@@ -4452,7 +4452,7 @@
   "obj": "triforce/acsocket_nm7",
   "fns": [
    [
-    "fn_80292D18",
+    "AcSock_ReadRxChunk",
     96.268654
    ],
    [
@@ -4460,16 +4460,16 @@
     98.82653
    ],
    [
-    "fn_80293070",
+    "AcSock_Init",
     74.09346
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80292D18": 16,
+   "AcSock_ReadRxChunk": 16,
    "acReadResponse": 336,
-   "fn_80293070": 487
+   "AcSock_Init": 487
   },
   "hits": [],
   "improved": []

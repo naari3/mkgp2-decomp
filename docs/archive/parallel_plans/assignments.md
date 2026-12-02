@@ -56,7 +56,7 @@ Current claims kept: game/CoinSystem_Init.c (#2560)
 - 0x80292380 triforce/acsocket_nm4  acConnect (96.3%)
 - 0x802925CC triforce/acsocket_nm5  acBind (96.8%) (shard 2's permuter got it from 43 to 4; reseed from its best output)
 - 0x80292720 triforce/acsocket_nm5  acAccept (89.5%)
-- 0x80292AD8 triforce/acsocket_nm6  fn_80292AD8 (93.4%)
+- 0x80292AD8 triforce/acsocket_nm6  AcSock_WriteTxChunk (93.4%)
 
 ## Functions that open up later (onmokoworks releases a claim, or a new NonMatching TU appears)
 The address decides the owner. Run `python3 tools/helpers/autosweep.py list` to see what is free. Whoever opens the unit-claim issue first owns the TU.

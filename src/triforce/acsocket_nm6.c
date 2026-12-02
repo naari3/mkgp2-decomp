@@ -13,7 +13,7 @@ static inline void* TransmitBuffer(void* src, s32 misaligned) {
     return buffer;
 }
 
-s32 fn_80292AD8(u8* src, u32 off, s32 len, s32 tx, s32 rx) {
+s32 AcSock_WriteTxChunk(u8* src, u32 off, s32 len, s32 tx, s32 rx) {
     s32 misaligned;
     u32 deviceAddress;
     u32 transferSize;
