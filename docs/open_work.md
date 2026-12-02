@@ -1074,10 +1074,11 @@ Tried without result this round:
   initialization order, `int`/`u8` sum, a `p` copy of raw, `raw[i]`,
   `&= 0xFF` as its own statement: 82 to 97. With either pragma alone:
   52/74 and other lengths.
-- sprite/fn_801A1798 fn_801B4548 (`idu_p47` union): a plain `int id`, an
-  `(unsigned int)` cast at the eight call sites, or the existing
-  ItemVoiceCharacterForEntry helper: 505 lines and 5 instructions short
-  every time (the id is CSEd).
+- sprite/fn_801A1798 fn_801B4548: resolved with a shared RaceEntry and
+  int32_t id (long under MWCC). The conversion to the voice helper's int
+  parameter preserves the separate loads. The neighboring fn_801B1D5C takes
+  one int targetId before the two participant voice branches, sharing its load.
+  Both functions and the entire linked DOL match.
 - CSSceneGetTitle fn_8014D344 (holder cursor): `h->parts[i]` 42 lines (the
   cursor takes r31 instead of r28), all 120 declaration orders of
   scale/pos/rot/k/i 22 to 56, the tables indexed by `i` 40, a
