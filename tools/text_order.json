@@ -1,4 +1,19 @@
 {
+  "src/game/STLContainer.cpp": [
+    "ClStrPcb_Dtor",
+    "ClStrPcb_Mid_Dtor",
+    "STLContainer_GlobalInit_854",
+    "STLContainer_HeaderInit",
+    "STLContainer_Dtor",
+    "STLContainer_DisposeRecursive",
+    "STLContainer_GetAllocatorSlot",
+    "Stub_NoOp_38dd0",
+    "dtor_80038DD4",
+    "fn_80038E1C",
+    "fn_80038E28",
+    "dtor_80038E30",
+    "SharedPtr_Init"
+  ],
   "src/game/clTimeupDisp.cpp": [
     "fn_8020E2D8",
     "fn_8020E308",

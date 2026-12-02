@@ -2231,20 +2231,28 @@
   ],
   "src/game/STLContainer.cpp": {
     "extab": [
+      "ClStrPcb_Dtor",
+      "ClStrPcb_Mid_Dtor",
       "dtor_80038DD4",
       "dtor_80038E30",
       "SharedPtr_Init",
       "STLContainer_GlobalInit_854",
       "STLContainer_Dtor",
-      "STLContainer_DisposeRecursive"
+      "STLContainer_DisposeRecursive",
+      "RefCountedStringUser__FPCc",
+      "__dt__13MessageHolderFv"
     ],
     "extabindex": [
+      "ClStrPcb_Dtor",
+      "ClStrPcb_Mid_Dtor",
       "STLContainer_GlobalInit_854",
       "STLContainer_Dtor",
       "STLContainer_DisposeRecursive",
       "dtor_80038DD4",
       "dtor_80038E30",
-      "SharedPtr_Init"
+      "SharedPtr_Init",
+      "RefCountedStringUser__FPCc",
+      "__dt__13MessageHolderFv"
     ]
   },
   "src/game/clDrawManager.cpp": {

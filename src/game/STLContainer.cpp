@@ -1,6 +1,44 @@
 #include "game/types/size_t.h"
 #include "game/STLContainerPrivate.h"
 
+/*
+ * The MSL <stdexcept> classes this TU emits (vtables 803F56D0..803F5720,
+ * records 806CED60..806CED78, names 802E9898..802E98DC). Every member is
+ * inline, as in MSL: they are generated here because RefCountedStringUser
+ * below constructs a length_error.
+ */
+struct RefCountedCString {          /* MSL _RefCountedPtr<char, _Array_delete<char> > */
+    void *value;
+    unsigned int *count;
+    RefCountedCString(void *);
+    ~RefCountedCString();
+};
+struct MessageHolder {               /* member wrapper with an inline destructor */
+    RefCountedCString ptr;
+    MessageHolder(const char *s) : ptr((void *)s) {}
+    ~MessageHolder() {}
+};
+namespace std {
+class exception {
+public:
+    exception() {}
+    virtual ~exception() {}
+    virtual const char *what() const { return "exception"; }
+};
+class logic_error : public exception {
+public:
+    logic_error(const char *s) : str(s) {}
+    virtual const char *what() const { return (const char *)str.ptr.value; }
+private:
+    MessageHolder str;
+};
+class length_error : public logic_error {
+public:
+    length_error(const char *s) : logic_error(s) {}
+};
+}
+
+
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
@@ -12,7 +50,18 @@ void Stub_NoOp_38f80(void *, void *);
 void Allocator_Deallocate(void *, void *, int);
 void *STLContainer_GetAllocatorSlot(STLTree *);
 void *Stub_NoOp_38dd0(STLTree *);
-extern const char lbl_802E98D0[];
+}
+
+/*
+ * Assumed, not in the target: the original TU's first function built a
+ * std::length_error (the dtors of length_error and logic_error come first in
+ * .text, the class data in the order such a user gives). The linker
+ * dead-stripped it; this stands in for it so the compiler emits the classes.
+ */
+void RefCountedStringUser(const char *s)
+{
+    std::length_error *p = new std::length_error(s);
+    delete p;
 }
 
 extern "C" void STLContainer_HeaderInit(STLTree *, const STLPolicy *, const STLCompare *);
@@ -88,17 +137,14 @@ void STLTree::dispose(STLNode *node)
 }
 extern "C" void *STLContainer_GetAllocatorSlot(STLTree *tree) { return &tree->root; }
 extern "C" void *Stub_NoOp_38dd0(STLTree *tree) { return tree; }
-PcbBase::~PcbBase() {}
-extern "C" const char *fn_80038E1C() { return lbl_802E98D0; }
-extern "C" unsigned int *fn_80038E28(SharedPtr *self) { return self->count; }
-SharedPtr::~SharedPtr()
+RefCountedCString::~RefCountedCString()
 {
     if (count && --*count == 0) {
         MemoryManager_Free(value);
         operator delete(count);
     }
 }
-SharedPtr::SharedPtr(void *p) : value(p), count(0)
+RefCountedCString::RefCountedCString(void *p) : value(p), count(0)
 {
     try {
         if (value) count = new unsigned int(1);

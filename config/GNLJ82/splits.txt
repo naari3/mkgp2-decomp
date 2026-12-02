@@ -194,13 +194,10 @@ game/CObj_GlobalProjPushFrame.c:
 	.sdata      start:0x806CED50 end:0x806CED58
 
 game/autodata/sdata_806CED58.c:
-	.sdata      start:0x806CED58 end:0x806CED78
-
-game/autodata/data_803F56D0.c:
-	.data       start:0x803F56D0 end:0x803F5720
+	.sdata      start:0x806CED58 end:0x806CED60
 
 game/autodata/rodata_802E9780.c:
-	.rodata     start:0x802E9780 end:0x802E98DC
+	.rodata     start:0x802E9780 end:0x802E9898
 
 game/LinkedNode_GetField10_OrFallback.c:
 	.text       start:0x80030D24 end:0x80030D48
@@ -478,17 +475,15 @@ game/StrPcb_RegisterAtExitCleanup.c:
 	.text       start:0x800387D8 end:0x80038824
 	.ctors      start:0x802E88E8 end:0x802E88EC
 
-game/ClStrPcb.cpp:
-	extab       start:0x80005D7C end:0x80005D8C
-	extabindex  start:0x8001F9DC end:0x8001F9F4
-	.text       start:0x80038824 end:0x80038934
-
 game/STLContainer.cpp:
-	extab       start:0x80005D8C end:0x80005DE0
-	extabindex  start:0x8001F9F4 end:0x8001FA3C
-	.text       start:0x80038934 end:0x80038F54
+	extab       start:0x80005D7C end:0x80005DE0
+	extabindex  start:0x8001F9DC end:0x8001FA3C
+	.text       start:0x80038824 end:0x80038F54
 	.ctors      start:0x802E88EC end:0x802E88F0
+	.rodata     start:0x802E9898 end:0x802E98DC
+	.data       start:0x803F56D0 end:0x803F5720
 	.bss        start:0x80598548 end:0x80598568
+	.sdata      start:0x806CED60 end:0x806CED78
 
 game/NoOpStubs_38f54.c:
 	.text       start:0x80038F54 end:0x80038F5C

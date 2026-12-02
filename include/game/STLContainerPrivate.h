@@ -13,14 +13,4 @@ struct STLTree {
     ~STLTree();
     void dispose(STLNode *);
 };
-struct PcbBase {
-    virtual void key();
-    virtual ~PcbBase();
-};
-struct SharedPtr {
-    void *value;
-    unsigned int *count;
-    SharedPtr(void *);
-    ~SharedPtr();
-};
 #endif

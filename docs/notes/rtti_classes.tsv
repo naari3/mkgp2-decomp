@@ -2,9 +2,9 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x803F5658	clJobRunner		ObjectBase_vtable_803F5658	game/ObjectBase.cpp	0,0,dtor_8002CDF4	0
 0x803F56A4	clMenu	clJobRunner	SeqMenuScene_data_803F56A4	game/SeqMenuScene.c	SeqMenuScene_HandleInput,SeqMenuScene_DrawDebugList,SeqMenuScene_Dtor	0
 0x803F56B8	clCamera		Scene3D_data_803F56B8	game/CObj_GlobalProjPushFrame.c	Object_DtorTree_56b8,CObj_RenderPass_Execute,CObj_GlobalProjPushFrame	0
-0x803F56F0	std::length_error	std::exception,std::logic_error	lbl_803F56F0	game/autodata/data_803F56D0.c	ClStrPcb_Dtor,fn_80038E28	0
-0x803F5700	std::logic_error	std::exception	lbl_803F5700	game/autodata/data_803F56D0.c	ClStrPcb_Mid_Dtor,fn_80038E28	0
-0x803F5710	std::exception		lbl_803F5710	game/autodata/data_803F56D0.c	dtor_80038DD4,fn_80038E1C	0
+0x803F56F0	std::length_error	std::exception,std::logic_error	lbl_803F56F0	game/STLContainer.cpp	ClStrPcb_Dtor,fn_80038E28	0
+0x803F5700	std::logic_error	std::exception	lbl_803F5700	game/STLContainer.cpp	ClStrPcb_Mid_Dtor,fn_80038E28	0
+0x803F5710	std::exception		lbl_803F5710	game/STLContainer.cpp	dtor_80038DD4,fn_80038E1C	0
 0x803F5754	clInputJAMMA	clInputInterface	g_InputObjectVtable	game/clInputJAMMA.cpp	InputObj_Ctor,InputObj_Update_Stub,InputObj_GetSteering,InputObj_GetDefaultFloat,InputObj_GetAccelerator,InputObj_GetBrake,InputObj_IsPressed,InputObj_IsHeld,InputObj_GetPressedMasked,InputObj_GetHeldMasked,InputObj_ReadRawInput	0
 0x803F5788	clInputInterface		JvsInput_data_803F5788	game/JvsInputStubs.c	JvsInput_DtorAndFree,InputObj_Update_Stub,fn_80039AB4,InputObj_GetDefaultFloat,fn_80039AA4,fn_80039A9C,fn_80039A94,fn_80039A8C,fn_80039A84,fn_80039A7C,fn_80039A78	0
 0x803F57CC	clCab	clJobRunner	clCab_vtable_803F57CC	game/VolumeCalibration.cpp	VolumeCalibration_Tick,VolumeCalibration_DrawOverlay,VolumeCalibration_Dtor	0

@@ -2621,6 +2621,28 @@ order and no `extab_order`/`text_order` entry is needed.
   C++ TU with `-Cpp_exceptions on` does not give: the block is probably
   several original TUs. Settle its TU boundaries first.
 
+### std::exception / logic_error / length_error (landed 2026-12-02, lane 1)
+
+`game/ClStrPcb.cpp` is merged into `game/STLContainer.cpp` (GC/2.0,
+`-RTTI on -rostr`), which now owns the class data: `.rodata`
+802E9898..802E98DC (names + "exception"), `.data` 803F56D0..803F5720 (two
+base lists, three tables), `.sdata` 806CED60..806CED78 (records). The
+autodata `data_803F56D0.c` is gone.
+
+- The classes are written as in MSL with every member inline; logic_error
+  holds its string in `MessageHolder` (inline dtor) around the out-of-line
+  `RefCountedCString` (`_RefCountedPtr`, dtor dtor_80038E30, ctor
+  SharedPtr_Init). With that shape ~length_error and ~logic_error are the
+  old ClStrPcb_Dtor / ClStrPcb_Mid_Dtor byte for byte.
+- First use of the reconstructed dead-stripped user rule (matching_rules §0,
+  naari3 2026-12-02): `RefCountedStringUser(const char *s)` does
+  `delete new std::length_error(s)`. It gives the target data and name
+  order with no reorder; the linker strips it (and the weak
+  ~MessageHolder only it needs).
+- FAKEMATCH (text order only): `tools/text_order.json` puts ~exception and
+  the two what() before the `_RefCountedPtr` functions, as in the target
+  (we emit them last); `tools/extab_order.json` lists the entries.
+
 ### Probes for the last blocked classes (lane 1, 2026-12-01 late)
 
 - **nsG2DLoad**: the 12 units are one TU for sure: the helpers
