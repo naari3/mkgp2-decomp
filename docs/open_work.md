@@ -844,6 +844,13 @@ Tried without result this round:
     the __sinit alone), JointTracks, HudFlow, anon_801FEBD8. Does not fit:
     carobject, clFlowCard (only fn_801BCD38 is out of place), Scene_8014E0C4
     (dtor_801577D4 before fn_80157820's run), resultscene, clItemBoxManager.
+  - auto_ONKARTHIT_block.c (12-02, n3): fits the -sym on model with six
+    files: the KartItem/CarObject main run; the ItemEffect dispatchers and
+    ItemEffectDesc_OnApply_* (from CarObject_HandleItemEffect, generated
+    first); ItemEffect_TryStartByCategory..Projectile with the
+    CarObjectManager sweep/dtor; ~(dtor_80052200)+Bitset_Init; the StlList
+    helpers; the fourteen holder destructors. Too big to split blind; also
+    holds the text_order entry.
   - SpriteHandle (12-02, n3): the late runs are the hand-written array
     destructors, list helpers and __sinit (fn_80122338) of the unit's
     static LList arrays and resource slots; they need the real global
