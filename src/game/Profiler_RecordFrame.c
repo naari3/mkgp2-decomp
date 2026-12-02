@@ -1,12 +1,8 @@
-extern float g_metricsTable[0x31];
+#include "game/ProfilerMetrics.h"
 
 void Profiler_RecordFrame(int slot, float value) {
-    unsigned char oob;
-    if (slot < 0 || slot >= 0x30) {
-        oob = 1;
-    } else {
-        oob = 0;
+    if (MetricSlot_IsOutOfRange(slot) == 1) {
+        return;
     }
-    if (oob == 1) return;
-    g_metricsTable[slot] += value;
+    g_metricsTable[slot].value += value;
 }
