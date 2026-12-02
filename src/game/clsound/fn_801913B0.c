@@ -46,7 +46,6 @@ int fn_801913B0(int index, const ClSoundVec* position) {
 #pragma exceptions reset
 
 /* ==== game/clsound/fn_801915DC.c (0x801915DC) ==== */
-#define Entry Entry_p1
 #define lbl_80379554 lbl_80379554_p1
 #pragma exceptions off
 typedef struct Entry {
@@ -60,26 +59,11 @@ unsigned char fn_801915DC(int i) {
     return lbl_80379554[i].val;
 }
 #pragma exceptions reset
-#undef Entry
 #undef lbl_80379554
 
 /* ==== game/clsound/fn_801915F4.c (0x801915F4) ==== */
-#define ClSound_Initialized ClSound_Initialized_p2
-#define FindSlot FindSlot_p2
-#define SndSlot SndSlot_p2
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p2
 #pragma exceptions off
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x14 - 0x8];
-    unsigned short vol;
-    unsigned char pad16[0x1c - 0x16];
-} SndSlot;
-
-extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
+/* The slot of a playing sound id, or -1 (stopped or stopping slots skipped). */
 static inline int FindSlot(unsigned int id) {
     int i;
     for (i = 0; i < 32; i++) {
@@ -89,6 +73,8 @@ static inline int FindSlot(unsigned int id) {
     }
     return -1;
 }
+
+extern unsigned char ClSound_Initialized;
 
 int fn_801915F4(unsigned int id, unsigned short vol) {
     int i;
@@ -97,8 +83,8 @@ int fn_801915F4(unsigned int id, unsigned short vol) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != ClSound_InitSoundSystem_bss_80678378[i].vol) {
-            ClSound_InitSoundSystem_bss_80678378[i].vol = vol;
+        if (vol != ClSound_InitSoundSystem_bss_80678378[i].pitch) {
+            ClSound_InitSoundSystem_bss_80678378[i].pitch = vol;
             ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x80;
         }
         return 1;
@@ -106,37 +92,10 @@ int fn_801915F4(unsigned int id, unsigned short vol) {
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef SndSlot
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_801916FC.c (0x801916FC) ==== */
-#define ClSound_Initialized ClSound_Initialized_p3
-#define FindSlot FindSlot_p3
-#define SndSlot SndSlot_p3
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p3
 #pragma exceptions off
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x13 - 0x8];
-    unsigned char vol;
-    unsigned char padx[0x1c - 0x14];
-} SndSlot;
-
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 int fn_801916FC(unsigned int id, unsigned char vol) {
     int i;
@@ -145,8 +104,8 @@ int fn_801916FC(unsigned int id, unsigned char vol) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != ClSound_InitSoundSystem_bss_80678378[i].vol) {
-            ClSound_InitSoundSystem_bss_80678378[i].vol = vol;
+        if (vol != ClSound_InitSoundSystem_bss_80678378[i].surround) {
+            ClSound_InitSoundSystem_bss_80678378[i].surround = vol;
             ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x40;
         }
         return 1;
@@ -154,37 +113,10 @@ int fn_801916FC(unsigned int id, unsigned char vol) {
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef SndSlot
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_80191804.c (0x80191804) ==== */
-#define ClSound_Initialized ClSound_Initialized_p4
-#define FindSlot FindSlot_p4
-#define SndSlot SndSlot_p4
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p4
 #pragma exceptions off
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x12 - 0x8];
-    unsigned char vol;
-    unsigned char padx[0x1c - 0x13];
-} SndSlot;
-
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 int fn_80191804(unsigned int id, unsigned char vol) {
     int i;
@@ -193,8 +125,8 @@ int fn_80191804(unsigned int id, unsigned char vol) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != ClSound_InitSoundSystem_bss_80678378[i].vol) {
-            ClSound_InitSoundSystem_bss_80678378[i].vol = vol;
+        if (vol != ClSound_InitSoundSystem_bss_80678378[i].pan) {
+            ClSound_InitSoundSystem_bss_80678378[i].pan = vol;
             ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x20;
         }
         return 1;
@@ -202,37 +134,10 @@ int fn_80191804(unsigned int id, unsigned char vol) {
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef SndSlot
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_8019190C.c (0x8019190C) ==== */
-#define ClSound_Initialized ClSound_Initialized_p5
-#define FindSlot FindSlot_p5
-#define SndSlot SndSlot_p5
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p5
 #pragma exceptions off
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x11 - 0x8];
-    unsigned char vol;
-    unsigned char padx[0x1c - 0x12];
-} SndSlot;
-
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 int fn_8019190C(unsigned int id, unsigned char vol) {
     int i;
@@ -241,8 +146,8 @@ int fn_8019190C(unsigned int id, unsigned char vol) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != ClSound_InitSoundSystem_bss_80678378[i].vol) {
-            ClSound_InitSoundSystem_bss_80678378[i].vol = vol;
+        if (vol != ClSound_InitSoundSystem_bss_80678378[i].volume) {
+            ClSound_InitSoundSystem_bss_80678378[i].volume = vol;
             ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x10;
         }
         return 1;
@@ -250,50 +155,18 @@ int fn_8019190C(unsigned int id, unsigned char vol) {
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef SndSlot
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_80191A14.c (0x80191A14) ==== */
-#define ClSound_Initialized ClSound_Initialized_p6
-#define FindSlot FindSlot_p6
-#define Saturate_Double Saturate_Double_p6
-#define SetVol SetVol_p6
-#define SndSlot SndSlot_p6
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p6
-#define lbl_806D9508 lbl_806D9508_p6
-#define lbl_806D950C lbl_806D950C_p6
-#define lbl_806D9510 lbl_806D9510_p6
 #pragma exceptions on
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x10 - 0x8];
-    unsigned char vol;
-    unsigned char padx[0x1c - 0x11];
-} SndSlot;
-
 extern unsigned char ClSound_Initialized;
 extern float Saturate_Double(float v, float lo, float hi);
 extern const float lbl_806D9508;
 extern const float lbl_806D950C;
 extern const float lbl_806D9510;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 static inline void SetVol(int i, unsigned char vol) {
-    if (vol != ClSound_InitSoundSystem_bss_80678378[i].vol) {
-        ClSound_InitSoundSystem_bss_80678378[i].vol = vol;
+    if (vol != ClSound_InitSoundSystem_bss_80678378[i].scale) {
+        ClSound_InitSoundSystem_bss_80678378[i].scale = vol;
         ClSound_InitSoundSystem_bss_80678378[i].flags |= 0x10;
     }
 }
@@ -311,54 +184,20 @@ int fn_80191A14(unsigned int id, float f) {
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef Saturate_Double
-#undef SetVol
-#undef SndSlot
-#undef ClSound_InitSoundSystem_bss_80678378
-#undef lbl_806D9508
-#undef lbl_806D950C
-#undef lbl_806D9510
 
 /* ==== game/clsound/fn_80191B5C.c (0x80191B5C) ==== */
-#define ClSound_Initialized ClSound_Initialized_p7
-#define FindSlot FindSlot_p7
-#define PSVECSquareMag PSVECSquareMag_p7
-#define SndSlot SndSlot_p7
-#define Vec3 Vec3_p7
 #define Vec3_Subtract Vec3_Subtract_p7
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p7
 #define lbl_80495F38 (*(Vec3 *)&lbl_80495F38)
 #define fn_801913B0 fn_801913B0_ext1
 extern int fn_801913B0(int slot, void *pos);
 #pragma exceptions on
 #pragma use_lmw_stmw on
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x14 - 0x8];
-    unsigned short vol;
-    unsigned char pad16[0x1c - 0x16];
-} SndSlot;
-
 typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
 
 extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 extern float PSVECSquareMag(Vec3 *v);
 
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 int fn_80191B5C(unsigned int id, Vec3 *pts, int n) {
     int slot;
@@ -397,47 +236,18 @@ int fn_80191B5C(unsigned int id, Vec3 *pts, int n) {
 }
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef PSVECSquareMag
-#undef SndSlot
-#undef Vec3
 #undef Vec3_Subtract
-#undef ClSound_InitSoundSystem_bss_80678378
 #undef lbl_80495F38
 #undef fn_801913B0
 
 /* ==== game/clsound/fn_80191CF4.c (0x80191CF4) ==== */
-#define ClSound_Initialized ClSound_Initialized_p8
-#define FindSlot FindSlot_p8
-#define SndSlot SndSlot_p8
 #define Vec3 Vec3_p8
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p8
 #define fn_801913B0 fn_801913B0_ext2
 extern int fn_801913B0(int slot, void *pos);
 #pragma exceptions on
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x14 - 0x8];
-    unsigned short vol;
-    unsigned char pad16[0x1c - 0x16];
-} SndSlot;
-
 typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
 
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 int fn_80191CF4(unsigned int id, Vec3 *pos) {
     int i;
@@ -454,46 +264,18 @@ int fn_80191CF4(unsigned int id, Vec3 *pos) {
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef SndSlot
 #undef Vec3
-#undef ClSound_InitSoundSystem_bss_80678378
 #undef fn_801913B0
 
 /* ==== game/clsound/fn_80191DF8.c (0x80191DF8) ==== */
-#define ClSound_Initialized ClSound_Initialized_p9
-#define FindSlot FindSlot_p9
-#define SndSlot SndSlot_p9
 #define Vec3 Vec3_p9
-#define lbl_8037CEC4 lbl_8037CEC4_p9
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p9
 #define fn_801913B0 fn_801913B0_ext3
 extern int fn_801913B0(int slot, void *pos);
 #pragma exceptions on
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x14 - 0x8];
-    unsigned short vol;
-    unsigned char pad16[0x1c - 0x16];
-} SndSlot;
-
 typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
 extern const Vec3 lbl_8037CEC4;
 
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 int fn_80191DF8(unsigned int id, float x, float y, float z) {
     int i;
@@ -512,40 +294,12 @@ int fn_80191DF8(unsigned int id, float x, float y, float z) {
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef SndSlot
 #undef Vec3
-#undef lbl_8037CEC4
-#undef ClSound_InitSoundSystem_bss_80678378
 #undef fn_801913B0
 
 /* ==== game/clsound/fn_80191F1C.c (0x80191F1C) ==== */
-#define ClSound_Initialized ClSound_Initialized_p10
-#define FindSlot FindSlot_p10
-#define SndSlot SndSlot_p10
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p10
 #pragma exceptions off
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x11];
-    unsigned char busy;
-    unsigned char pad1a[2];
-} SndSlot;
-
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 int fn_80191F1C(unsigned int id) {
     int i;
@@ -553,39 +307,15 @@ int fn_80191F1C(unsigned int id) {
         return 0;
     }
     i = FindSlot(id);
-    if (i >= 0 && ClSound_InitSoundSystem_bss_80678378[i].busy) {
+    if (i >= 0 && ClSound_InitSoundSystem_bss_80678378[i].delay) {
         return 0;
     }
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef SndSlot
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_80192010.c (0x80192010) ==== */
-#define FindSlot FindSlot_p11
-#define SndSlot SndSlot_p11
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p11
 #pragma exceptions off
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad[0x14];
-} SndSlot;
-
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 int fn_80192010(unsigned int id) {
     if (FindSlot(id) >= 0) {
@@ -594,17 +324,9 @@ int fn_80192010(unsigned int id) {
     return 0;
 }
 #pragma exceptions reset
-#undef FindSlot
-#undef SndSlot
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_801920D4.c (0x801920D4) ==== */
-#define ClSound_Initialized ClSound_Initialized_p12
-#define SndQueue SndQueue_p12
-#define SndQueue_Stop SndQueue_Stop_p12
-#define SndSlot SndSlot_p12
 #define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p12
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p12
 #pragma exceptions on
 typedef struct SndQueue {
     unsigned int id;
@@ -612,20 +334,7 @@ typedef struct SndQueue {
     int timer;
 } SndQueue;
 
-typedef struct SndSlot {
-    union {
-        unsigned int flags;
-        struct {
-            BITFIELDS4(unsigned int pad:29, unsigned int stopping:1, unsigned int paused:1, unsigned int loop:1)
-        } b;
-    } u;
-    unsigned int id;
-    unsigned char group;
-    unsigned char pad9[0x1c - 9];
-} SndSlot;
-
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
 extern SndQueue ClSound_InitSoundSystem_bss_80677F40[37];
 
 static inline void SndQueue_Stop(unsigned int id) {
@@ -660,27 +369,18 @@ int fn_801920D4(void) {
     int i;
     if (!ClSound_Initialized) return 1;
     for (i = 0; i < 32; i++) {
-        SndSlot *s = &ClSound_InitSoundSystem_bss_80678378[i];
-        if (s->id != 0xFFFFFFFF && !(s->u.flags & 6)) {
+        ClSoundVoice *s = &ClSound_InitSoundSystem_bss_80678378[i];
+        if (s->id != 0xFFFFFFFF && !(s->flags & 6)) {
             SndQueue_Stop(s->id);
-            s->u.flags = (s->u.flags & ~6) | 4;
+            s->flags = (s->flags & ~6) | 4;
         }
     }
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef SndQueue
-#undef SndQueue_Stop
-#undef SndSlot
 #undef ClSound_InitSoundSystem_bss_80677F40
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_80192208.c (0x80192208) ==== */
-#define ClSound_Initialized ClSound_Initialized_p13
-#define SndSlot SndSlot_p13
-#define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p13
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p13
 #pragma exceptions on
 typedef struct SoundQueueEntry {
     unsigned int id;
@@ -688,20 +388,7 @@ typedef struct SoundQueueEntry {
     int timer;
 } SoundQueueEntry;
 
-typedef struct SndSlot {
-    union {
-        unsigned int flags;
-        struct {
-            BITFIELDS4(unsigned int pad:29, unsigned int stopping:1, unsigned int paused:1, unsigned int loop:1)
-        } b;
-    } u;
-    unsigned int id;
-    unsigned char group;
-    unsigned char pad9[0x1c - 9];
-} SndSlot;
-
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
 extern SoundQueueEntry ClSound_InitSoundSystem_bss_80677F40[37];
 
 static inline void SoundQueue_Stop(unsigned int id) {
@@ -736,36 +423,19 @@ int fn_80192208(unsigned int group) {
     int i;
     if (!ClSound_Initialized) return 1;
     for (i = 0; i < 32; i++) {
-        SndSlot *s = &ClSound_InitSoundSystem_bss_80678378[i];
-        if (s->id != 0xFFFFFFFF && group == s->group && !(s->u.flags & 6)) {
+        ClSoundVoice *s = &ClSound_InitSoundSystem_bss_80678378[i];
+        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
             SoundQueue_Stop(s->id);
-            s->u.flags = (s->u.flags & ~6) | 4;
+            s->flags = (s->flags & ~6) | 4;
         }
     }
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef SndSlot
-#undef ClSound_InitSoundSystem_bss_80677F40
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_80192348.c (0x80192348) ==== */
-#define ClSound_Initialized ClSound_Initialized_p14
-#define FindSlot FindSlot_p14
-#define ReleaseVoice ReleaseVoice_p14
-#define SndSlot SndSlot_p14
-#define Voice Voice_p14
 #define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p14
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p14
 #pragma exceptions on
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char group;
-    unsigned char pad9[0x1c - 0x9];
-} SndSlot;
-
 typedef struct Voice {
     unsigned int handle;
     int state;
@@ -773,7 +443,6 @@ typedef struct Voice {
 } Voice;
 
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
 extern Voice ClSound_InitSoundSystem_bss_80677F40[37];
 
 
@@ -805,16 +474,6 @@ static inline void ReleaseVoice(unsigned int h) {
     }
 }
 
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
-
 int fn_80192348(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
@@ -828,22 +487,12 @@ int fn_80192348(unsigned int id) {
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef ReleaseVoice
-#undef SndSlot
-#undef Voice
 #undef ClSound_InitSoundSystem_bss_80677F40
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_80192514.c (0x80192514) ==== */
-#define ClSound_Initialized ClSound_Initialized_p15
 #define SndQueue SndQueue_p15
 #define SndQueue_Stop SndQueue_Stop_p15
-#define SndSlot SndSlot_p15
-#define fn_80194158 fn_80194158_p15
 #define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p15
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p15
 #pragma exceptions on
 typedef struct SndQueue {
     unsigned int id;
@@ -851,20 +500,7 @@ typedef struct SndQueue {
     int timer;
 } SndQueue;
 
-typedef struct SndSlot {
-    union {
-        unsigned int flags;
-        struct {
-            BITFIELDS4(unsigned int pad:29, unsigned int stopping:1, unsigned int paused:1, unsigned int loop:1)
-        } b;
-    } u;
-    unsigned int id;
-    unsigned char group;
-    unsigned char pad9[0x1c - 9];
-} SndSlot;
-
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
 extern SndQueue ClSound_InitSoundSystem_bss_80677F40[37];
 
 static inline void SndQueue_Stop(unsigned int id) {
@@ -903,39 +539,23 @@ int fn_80192514(unsigned int group, int a) {
     if (!ClSound_Initialized) return 1;
     v = fn_80194158(a, 1, 7) << 11;
     for (i = 0; i < 32; i++) {
-        SndSlot *s = &ClSound_InitSoundSystem_bss_80678378[i];
-        if (s->id != 0xFFFFFFFF && group == s->group && !(s->u.flags & 6)) {
+        ClSoundVoice *s = &ClSound_InitSoundSystem_bss_80678378[i];
+        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
             SndQueue_Stop(s->id);
-            s->u.flags = v | ((s->u.flags & ~6) | 2);
+            s->flags = v | ((s->flags & ~6) | 2);
         }
     }
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
 #undef SndQueue
 #undef SndQueue_Stop
-#undef SndSlot
-#undef fn_80194158
 #undef ClSound_InitSoundSystem_bss_80677F40
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/clsound/fn_80192688.c (0x80192688) ==== */
-#define ClSound_Initialized ClSound_Initialized_p16
-#define FindSlot FindSlot_p16
-#define SndPrio SndPrio_p16
-#define SndSlot SndSlot_p16
-#define TouchPrio TouchPrio_p16
 #define fn_80194158 fn_80194158_p16
 #define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p16
-#define ClSound_InitSoundSystem_bss_80678378 lbl_80678378_p16
 #pragma exceptions on
-typedef struct SndSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char pad8[0x1c - 0x8];
-} SndSlot;
-
 typedef struct SndPrio {
     unsigned int id;
     int state;
@@ -943,19 +563,8 @@ typedef struct SndPrio {
 } SndPrio;
 
 extern unsigned char ClSound_Initialized;
-extern SndSlot ClSound_InitSoundSystem_bss_80678378[32];
 extern SndPrio ClSound_InitSoundSystem_bss_80677F40[37];
 extern unsigned char fn_80194158(unsigned char v, unsigned char lo, unsigned char hi);
-
-static inline int FindSlot(unsigned int id) {
-    int i;
-    for (i = 0; i < 32; i++) {
-        if (id == ClSound_InitSoundSystem_bss_80678378[i].id && !(ClSound_InitSoundSystem_bss_80678378[i].flags & 6)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 static inline void TouchPrio(unsigned int id) {
     SndPrio *e;
@@ -1000,14 +609,8 @@ int fn_80192688(unsigned int id, unsigned char v) {
     return 1;
 }
 #pragma exceptions reset
-#undef ClSound_Initialized
-#undef FindSlot
-#undef SndPrio
-#undef SndSlot
-#undef TouchPrio
 #undef fn_80194158
 #undef ClSound_InitSoundSystem_bss_80677F40
-#undef ClSound_InitSoundSystem_bss_80678378
 
 /* ==== game/SoundMgr_Play.c (0x80192884) ==== */
 #pragma exceptions on
@@ -1189,12 +792,6 @@ int SoundMgr_Play(unsigned int id) {
 #pragma exceptions reset
 
 /* ==== game/clsound/fn_80192F04.c (0x80192F04) ==== */
-#define CObj_GetViewMatrix_Cached CObj_GetViewMatrix_Cached_p18
-#define CObj_LoadProjMatrix CObj_LoadProjMatrix_p18
-#define GetCourseScene3D GetCourseScene3D_p18
-#define Sci2Card_GetByteFlag1224 Sci2Card_GetByteFlag1224_p18
-#define g_playerData g_playerData_p18
-#define lbl_806D16C0 lbl_806D16C0_p18
 #pragma exceptions on
 /* 0x80192F04..0x801933D0: listener-relative volume/pan, the per-voice attribute
  * refresh, the weather variant picker and the fog/listener basis update. The
@@ -1309,10 +906,4 @@ void Fog_UpdateFromCourseScene3D(void) {
     }
 }
 #pragma exceptions reset
-#undef CObj_GetViewMatrix_Cached
-#undef CObj_LoadProjMatrix
-#undef GetCourseScene3D
-#undef Sci2Card_GetByteFlag1224
-#undef g_playerData
-#undef lbl_806D16C0
 
