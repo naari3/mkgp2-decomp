@@ -9,11 +9,11 @@
  * Built with -inline deferred, the functions are generated in reverse source
  * order, which is why the source runs Init, Destroy, FrameUpdate, Show. That
  * gives the data order (clCounterInterface's table first) and ~clFloatCounter
- * inlining ~clCounterInterface's body as in the target, but the generated
- * .text order is Show, FrameUpdate, ~ResCtrl, Destroy, ~clFloatCounter, Init,
- * ~clCounterInterface. FAKEMATCH: tools/text_order.json moves
- * ~clFloatCounter after Init (tools/reorder_text.py, docs/matching_rules.md
- * §0 2026-12-01); the bytes of every function are the compiler's.
+ * inlining ~clCounterInterface's body as in the target. The two counters are
+ * in their headers (game/types/clFloatCounter.h, clCounterInterface.h) and
+ * the unit is built with -sym on, so their destructors' .text follows this
+ * file's in that order (generation: Show, FrameUpdate, Destroy,
+ * ~clFloatCounter, Init, ~clCounterInterface).
  */
 #include "game/types/LineTable.h"
 
@@ -30,24 +30,7 @@ extern void MemoryManager_TimedFree(void *p);
 extern void *Alloc(unsigned long size);
 }
 
-class clCounterInterface {
-public:
-    virtual ~clCounterInterface() {}
-    short from;
-    short to;
-    clCounterInterface() : from(0), to(0) {}
-};
-
-extern "C" const float lbl_806D4E90; /* 0.0 */
-
-class clFloatCounter : public clCounterInterface {
-public:
-    float t;
-    float value;
-    float speed;
-    clFloatCounter() : t(lbl_806D4E90), value(lbl_806D4E90), speed(lbl_806D4E90) {}
-    virtual ~clFloatCounter() {}
-};
+#include "game/types/clFloatCounter.h"
 
 /* Sprite draw request (ResCtrl_Init / dtor_80082960). */
 struct ResCtrl {

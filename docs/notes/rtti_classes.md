@@ -2031,9 +2031,11 @@ The target needs (a) the clCounterInterface table before clFloatCounter's,
 destructors, positions, orders, normal and deferred). The source takes
 (a) and (c): inline destructors, the functions in reverse order (Init,
 Destroy, FrameUpdate, Show) under `-inline deferred`, which generates
-~clFloatCounter right after Destroy. **FAKEMATCH**: `tools/text_order.json`
-moves it after Init (`tools/reorder_text.py`, matching_rules §0
-2026-12-01). The `(x == 1) + 1` results in Show are written
+~clFloatCounter right after Destroy. Solved 2026-12-02 without the text
+order entry: the two classes live in `game/types/clFloatCounter.h` and
+`game/types/clCounterInterface.h` and the unit is built with `-sym on`, so
+each destructor's .text goes to its header's section after the unit's own
+(b holds with the generation order unchanged). The `(x == 1) + 1` results in Show are written
 `(x == 1 ? 1 : 0) + 1`: a C++ `bool` is masked with `rlwinm ..,24,31`, the
 target uses `srwi` (an int).
 

@@ -552,9 +552,8 @@ Tried without result this round:
 - clFlowRound fn_801C9288 `-C` reload: the literal `10.0f` / `-10.0f`,
   `offset = -offset`, a file-scope `static const float`: all change the
   other three arms (`lfs f0; fmr f31,f0`).
-- HitMessageOverlay ~clFloatCounter after Init: out-of-class `inline`
-  destructors (before or after the users), an implicit destructor, delete
-  through the base pointer (moves ~clCounterInterface instead).
+- HitMessageOverlay ~clFloatCounter after Init: solved 2026-12-02 (the
+  counters in headers, -sym on; docs/notes/rtti_classes.md).
 - CourseMarker Unk14 first: an assumed user calling `p->Unk14()` after the
   constructor (the constructor's EH cleanup emits ~clMapEffectParts first),
   out-of-class inline definitions in target order.

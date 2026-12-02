@@ -3,16 +3,9 @@
 
 extern "C" void MemoryManager_TimedFree(void *p);
 
-/* The counter base of the flow scenes (FlowFader of game/FlowScene.h); as in
- * game/HitMessageOverlay.cpp its destructor is inline, so this unit makes a
- * weak copy of its table, which mwld drops (zeros at 0x804E5290). */
-class clCounterInterface {
-public:
-    virtual ~clCounterInterface() {}
-    short from;
-    short to;
-    clCounterInterface() : from(0), to(0) {}
-};
+/* The counter base (inline destructor): this unit makes a weak copy of its
+ * table, which mwld drops (zeros at 0x804E5290). */
+#include "game/types/clCounterInterface.h"
 
 /* Integer counter (FlowFaderI of game/FlowScene.h); its destructor is the
  * key function, so this unit emits its table. FAKEMATCH: the base list,
