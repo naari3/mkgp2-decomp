@@ -23,9 +23,10 @@ void TornadoEffect_SetFieldAc(void *e, float v) {
     TE_F(e, 0xAC) = v;
 }
 
-/* 0x800578DC size:0x84: copies a 4x4 matrix to e+0x1C. __restrict on both
- * pointers gives the target's load-ahead (f1/f0 pipelined) schedule. */
-void TornadoEffect_SetMatrix1c(float *__restrict e, const float *__restrict m) {
+/* 0x800578DC size:0x84: copies a 4x4 matrix to e+0x1C. The pointer-to-const
+ * source gets its own alias set (GC/2.6), so each load runs one ahead of the
+ * previous store. */
+void TornadoEffect_SetMatrix1c(float *e, const float *m) {
     e[7] = m[0];
     e[8] = m[1];
     e[9] = m[2];

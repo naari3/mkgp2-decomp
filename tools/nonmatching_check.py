@@ -22,6 +22,7 @@ usage:
   tools/nonmatching_check.py game/RivalRun   # one unit (configure.py path, with or without ext)
   tools/nonmatching_check.py --list          # units and guarded functions
   tools/nonmatching_check.py UNIT --diff FN  # instruction diff of one function
+  NM_MWVER=2.6 tools/nonmatching_check.py UNIT  # same, with another GC compiler version
 exit status 1 if any unit fails to compile.
 """
 import argparse
@@ -134,6 +135,10 @@ def compile_cmd(src):
     args = [a for a in args if a != "-MMD"]
     i = args.index("-o")
     args[i + 1] = outdir
+    # NM_MWVER=2.6 tries another compiler version without touching configure.py
+    # (a unit's mw_version can be wrong: docs/regalloc_patterns.md section 130)
+    if os.environ.get("NM_MWVER"):
+        args = [re.sub(r"(build/compilers/GC/)[^/]+(/mwcceppc\.exe)", r"\g<1>" + os.environ["NM_MWVER"] + r"\2", a) for a in args]
     c = args.index("-c")
     args[c:c] = ["-DNON_MATCHING"]
     # one error is not enough when writing a long function

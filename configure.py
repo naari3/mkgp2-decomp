@@ -927,7 +927,7 @@ config.libs = [
             Object(Matching, "game/TripleBladeRing_SetWorldYaw.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TripleBladeRing_Update.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Vec3_ScaleXZ.c"),
-            Object(Matching, "game/TornadoEffect.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-i src/game"]),
+            Object(Matching, "game/TornadoEffect.c", mw_version="GC/2.6", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-i src/game"]),
             Object(Matching, "game/ItemStateGuard_IsActive.c"),
             Object(Matching, "game/CarBodyDamage.cpp", mw_version="GC/2.0", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/TwoSubDtor_Pending_80064f58.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
