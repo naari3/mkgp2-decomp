@@ -79,36 +79,36 @@ static MenuRect801F menuLevelIcon[6] = {
 };
 /* MWCC emits the default ptmf records and the .ctors initializer. */
 static MenuMethod801F liveA[14] = {
-    PMF_OF(&clEzMenu::fn_801F2400),
-    PMF_OF(&clEzMenu::fn_801F2370),
-    PMF_OF(&clEzMenu::fn_801F21C8),
-    PMF_OF(&clEzMenu::fn_801F20A0),
-    PMF_OF(&clEzMenu::fn_801F1EE0),
-    PMF_OF(&clEzMenu::fn_801F1C58),
-    PMF_OF(&clEzMenu::fn_801F1AC8),
-    PMF_OF(&clEzMenu::fn_801F19C8),
-    PMF_OF(&clEzMenu::fn_801F1664),
-    PMF_OF(&clEzMenu::fn_801F140C),
-    PMF_OF(&clEzMenu::fn_801F1244),
-    PMF_OF(&clEzMenu::fn_801F0ECC),
-    PMF_OF(&clEzMenu::fn_801F0D04),
-    PMF_OF(&clEzMenu::fn_801F0CC0)
+    PMF_OF(&clEzMenu::TickTitleFadeIn),
+    PMF_OF(&clEzMenu::TickTitleWait),
+    PMF_OF(&clEzMenu::TickTitleToSelect),
+    PMF_OF(&clEzMenu::TickSelectToTitle),
+    PMF_OF(&clEzMenu::TickSelectFadeIn),
+    PMF_OF(&clEzMenu::TickSelect),
+    PMF_OF(&clEzMenu::TickSelectToOption),
+    PMF_OF(&clEzMenu::TickOptionToSelect),
+    PMF_OF(&clEzMenu::TickOption),
+    PMF_OF(&clEzMenu::TickOptionToLevel),
+    PMF_OF(&clEzMenu::TickLevelToOption),
+    PMF_OF(&clEzMenu::TickLevel),
+    PMF_OF(&clEzMenu::TickLevelFadeOut),
+    PMF_OF(&clEzMenu::TickFinish)
 };
 static MenuMethod801F liveB[14] = {
-    PMF_OF(&clEzMenu::fn_801F230C),
-    PMF_OF(&clEzMenu::fn_801F230C),
-    PMF_OF(&clEzMenu::fn_801F1FE4),
-    PMF_OF(&clEzMenu::fn_801F1FE4),
-    PMF_OF(&clEzMenu::fn_801F1BC8),
-    PMF_OF(&clEzMenu::fn_801F1BC8),
-    PMF_OF(&clEzMenu::fn_801F190C),
-    PMF_OF(&clEzMenu::fn_801F190C),
-    PMF_OF(&clEzMenu::fn_801F15D4),
-    PMF_OF(&clEzMenu::fn_801F115C),
-    PMF_OF(&clEzMenu::fn_801F115C),
-    PMF_OF(&clEzMenu::fn_801F0E3C),
-    PMF_OF(&clEzMenu::fn_801F0E3C),
-    PMF_OF(&clEzMenu::fn_801F0CBC)
+    PMF_OF(&clEzMenu::DrawTitle),
+    PMF_OF(&clEzMenu::DrawTitle),
+    PMF_OF(&clEzMenu::DrawTitleAndSelect),
+    PMF_OF(&clEzMenu::DrawTitleAndSelect),
+    PMF_OF(&clEzMenu::DrawSelect),
+    PMF_OF(&clEzMenu::DrawSelect),
+    PMF_OF(&clEzMenu::DrawSelectAndOption),
+    PMF_OF(&clEzMenu::DrawSelectAndOption),
+    PMF_OF(&clEzMenu::DrawOption),
+    PMF_OF(&clEzMenu::DrawOptionAndLevel),
+    PMF_OF(&clEzMenu::DrawOptionAndLevel),
+    PMF_OF(&clEzMenu::DrawLevel),
+    PMF_OF(&clEzMenu::DrawLevel),
+    PMF_OF(&clEzMenu::DrawNone)
 };
 #ifndef __MWERKS__
 /* The build gives the two static PMF tables their shared legacy names. */
@@ -127,7 +127,7 @@ static inline unsigned int WithAlpha(unsigned int color, unsigned char alpha) {
 }
 
 /* Loops in a static inline: only an inlined loop gets the target's
- * `mr rOff, rI` strength-reduction init (see fn_801F230C). */
+ * `mr rOff, rI` strength-reduction init (see DrawTitle). */
 static inline void SetColorRange(clEzMenu *self, int from, int to, unsigned int c) {
     for (int i = from; i < to; i++) fn_801F6E98(&self->sprites[i], c);
 }
@@ -176,9 +176,9 @@ static inline void SetOption(clEzMenu *self) {
     }
 }
 
-void clEzMenu::fn_801F0CBC() {}
+void clEzMenu::DrawNone() {}
 
-void clEzMenu::fn_801F0CC0() {
+void clEzMenu::TickFinish() {
     clEzMenu *self = this;
     if (!self->done) { clCGameDemoWC_StubBlr_800adda0(self); clCGameDemoWC_StubBlr_800adda4(); }
     self->done = 1;
@@ -186,7 +186,7 @@ void clEzMenu::fn_801F0CC0() {
 
 /* The target indexes sprites[i] without strength reduction in this function. */
 #pragma opt_strength_reduction off
-void clEzMenu::fn_801F0D04() {
+void clEzMenu::TickLevelFadeOut() {
     clEzMenu *self = this;
     unsigned int v = fn_8020A788(self->fade.p);
     unsigned int c = MenuRGBA(v, v, v, 255);
@@ -201,7 +201,7 @@ void clEzMenu::fn_801F0D04() {
 }
 #pragma opt_strength_reduction reset
 
-void clEzMenu::fn_801F0E3C() {
+void clEzMenu::DrawLevel() {
     clEzMenu *self = this;
     int offset;
     int i;
@@ -209,7 +209,7 @@ void clEzMenu::fn_801F0E3C() {
     DrawRange(self, 32, 35, lbl_806DA550);
 }
 
-void clEzMenu::fn_801F0ECC() {
+void clEzMenu::TickLevel() {
     clEzMenu *self = this;
     int offset;
     int i;
@@ -236,7 +236,7 @@ void clEzMenu::fn_801F0ECC() {
     }
 }
 
-void clEzMenu::fn_801F115C() {
+void clEzMenu::DrawOptionAndLevel() {
     clEzMenu *self = this;
     int offset;
     int i;
@@ -246,7 +246,7 @@ void clEzMenu::fn_801F115C() {
     DrawRange(self, 32, 35, lbl_806DA550);
 }
 
-void clEzMenu::fn_801F1244() {
+void clEzMenu::TickLevelToOption() {
     clEzMenu *self = this;
     unsigned int c;
     unsigned int c2;
@@ -286,7 +286,7 @@ void clEzMenu::fn_801F1244() {
     }
 }
 
-void clEzMenu::fn_801F140C() {
+void clEzMenu::TickOptionToLevel() {
     clEzMenu *self = this;
     unsigned int c;
     unsigned int c2;
@@ -326,7 +326,7 @@ void clEzMenu::fn_801F140C() {
     }
 }
 
-void clEzMenu::fn_801F15D4() {
+void clEzMenu::DrawOption() {
     clEzMenu *self = this;
     int offset;
     int i;
@@ -334,7 +334,7 @@ void clEzMenu::fn_801F15D4() {
     DrawRange(self, 19, 26, lbl_806DA550);
 }
 
-void clEzMenu::fn_801F1664() {
+void clEzMenu::TickOption() {
     clEzMenu *self = this;
     int i;
     int offset;
@@ -355,7 +355,7 @@ void clEzMenu::fn_801F1664() {
     }
 }
 
-void clEzMenu::fn_801F190C() {
+void clEzMenu::DrawSelectAndOption() {
     clEzMenu *self = this;
     int offset;
     int i;
@@ -364,7 +364,7 @@ void clEzMenu::fn_801F190C() {
     DrawRange(self, 12, 19, lbl_806DA550);
 }
 
-void clEzMenu::fn_801F19C8() {
+void clEzMenu::TickOptionToSelect() {
     clEzMenu *self = this;
     unsigned char v = fn_8020A788(self->fade.p);
     unsigned int c = WithAlpha(0xFFFFFF00, v);
@@ -377,7 +377,7 @@ void clEzMenu::fn_801F19C8() {
     }
 }
 
-void clEzMenu::fn_801F1AC8() {
+void clEzMenu::TickSelectToOption() {
     clEzMenu *self = this;
     unsigned char v = fn_8020A788(self->fade.p);
     unsigned int c = WithAlpha(0xFFFFFF00, (unsigned char)(255 - v));
@@ -390,7 +390,7 @@ void clEzMenu::fn_801F1AC8() {
     }
 }
 
-void clEzMenu::fn_801F1BC8() {
+void clEzMenu::DrawSelect() {
     clEzMenu *self = this;
     int offset;
     int i;
@@ -398,7 +398,7 @@ void clEzMenu::fn_801F1BC8() {
     DrawRange(self, 12, 19, lbl_806DA550);
 }
 
-void clEzMenu::fn_801F1C58() {
+void clEzMenu::TickSelect() {
     clEzMenu *self = this;
     int offset;
     int i;
@@ -419,7 +419,7 @@ void clEzMenu::fn_801F1C58() {
     }
 }
 
-void clEzMenu::fn_801F1EE0() {
+void clEzMenu::TickSelectFadeIn() {
     clEzMenu *self = this;
     unsigned int c;
     int offset;
@@ -441,7 +441,7 @@ void clEzMenu::fn_801F1EE0() {
     }
 }
 
-void clEzMenu::fn_801F1FE4() {
+void clEzMenu::DrawTitleAndSelect() {
     clEzMenu *self = this;
     int offset;
     int i;
@@ -450,7 +450,7 @@ void clEzMenu::fn_801F1FE4() {
     DrawRange(self, 0, 6, lbl_806DA550);
 }
 
-void clEzMenu::fn_801F20A0() {
+void clEzMenu::TickSelectToTitle() {
     clEzMenu *self = this;
     unsigned char v = fn_8020A788(self->fade.p);
     unsigned int c = WithAlpha(0xFFFFFF00, (unsigned char)(255 - v));
@@ -464,7 +464,7 @@ void clEzMenu::fn_801F20A0() {
     }
 }
 
-void clEzMenu::fn_801F21C8() {
+void clEzMenu::TickTitleToSelect() {
     clEzMenu *self = this;
     unsigned char v = fn_8020A788(self->fade.p);
     unsigned int c = WithAlpha(0xFFFFFF00, v);
@@ -490,12 +490,12 @@ static inline void DrawFirstSprites(clEzMenu *self) {
     for (int i = 0; i < 6; i++) fn_801F7B74(self->context, &self->sprites[i], lbl_806DA550);
 }
 
-void clEzMenu::fn_801F230C() {
+void clEzMenu::DrawTitle() {
     clEzMenu *self = this;
     DrawFirstSprites(self);
 }
 
-void clEzMenu::fn_801F2370() {
+void clEzMenu::TickTitleWait() {
     clEzMenu *self = this;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x400)) {
         fn_8020A7CC(self->fade.p, 255, 0, 22);
@@ -504,7 +504,7 @@ void clEzMenu::fn_801F2370() {
     }
 }
 
-void clEzMenu::fn_801F2400() {
+void clEzMenu::TickTitleFadeIn() {
     clEzMenu *self = this;
     unsigned int c;
     int offset;
