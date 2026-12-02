@@ -866,8 +866,14 @@ Tried without result this round:
     destructor fn_80161F28) in one file, the two ResultBuf destructors in a
     second; the CoinPopupDetail functions would have to be generated out of
     line after their first user (PGT::Draw / Update) although they are
-    called directly. Probably virtual or member functions of a restored
-    CoinPopupDetail; not tried.
+    called directly. Tried (12-02): the CoinPopupDetail functions and
+    Finish `inline` in one included file, the ResultBuf destructors inline
+    in a second, -sym on: the whole extab order comes out except that
+    fn_8016039C (into clCSPartsGetTitle::Draw) and ~CoinPopupDetail (into
+    ~clCSPartsGetTitle) get inlined, even when defined after their users.
+    `#pragma inline_max_size(N)` keeps both out of line for N up to ~350
+    but then RSDetail_SetPos (and below 300 RSDetail_Layout) is called out
+    of line too. Open: what kept just those two out of line.
   - StrPcb_Lifetime_nm1: ~StrPcbBuffer inline in the shared header puts a
     weak copy in StrPcb_Lifetime.cpp first (needs the TUs merged).
   - FlowCardCheck: ~clFlowCCInterface in the class body is generated last;
