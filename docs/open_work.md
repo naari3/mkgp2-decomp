@@ -246,6 +246,9 @@ Tried without result this round:
 - resultscene_shared.h RSDetail_Layout volatile reads: the plain call with
   `*fn_80146000(&d->bufs, 0)`, with RSDetail_GetLabel inline, or through a
   `label` temporary: all fail.
+- acsocket_staging.h member pointer: `&req->address[n]` (cast inline or a
+  local `req`), `address + n`, the offsetof sum (as u32 or through `u8 *`):
+  all fail.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
