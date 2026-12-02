@@ -79,12 +79,12 @@ struct CardChoicePanel {
 };
 struct clMnCardT01 : clMnCardT0Interface {
     int kind;
-    unsigned char field2C; char pad2D[3];
-    int field30;
+    unsigned char creditOnly; char pad2D[3];
+    int retries;
     TextManager *texts;
     int coins;
-    unsigned char field3C; char pad3D[3];
-    int field40;
+    unsigned char creditOnlyShown; char pad3D[3];
+    int lightTimer;
     CoinCounter *counter;
     CardChoicePanel *detail;
     CoinWindowHolder window;

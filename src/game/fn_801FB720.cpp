@@ -71,8 +71,8 @@ static inline unsigned char IsCreditOnly() {
 }
 
 clMnCardT01::clMnCardT01(int arg)
-    : clMnCardT0Interface(arg), kind(2), field2C(0), field30(0), coins(CreditMgr_GetCoinCount(0, -1)),
-      field3C(0), field40(0), counter(0), window(new CoinWindow),
+    : clMnCardT0Interface(arg), kind(2), creditOnly(0), retries(0), coins(CreditMgr_GetCoinCount(0, -1)),
+      creditOnlyShown(0), lightTimer(0), counter(0), window(new CoinWindow),
       prompt(new CoinPrompt(0x74, 0x4A, 0x1874, 0x1875, 4)) {
     InputState *in;
     int jp;
@@ -154,9 +154,9 @@ void clMnCardT01::Select() {
     if (self->coins != coins) self->timer = lbl_803BFF54[1] + 1;
     self->coins = coins;
     creditOnly = IsCreditOnly();
-    if (creditOnly && self->field2C != creditOnly && !self->field3C && self->cursor > 0) {
+    if (creditOnly && self->creditOnly != creditOnly && !self->creditOnlyShown && self->cursor > 0) {
         fn_8020A7CC(self->fader.p, 0, 15, 15);
-        self->field3C = 1; self->state = 3; self->kind = 2;
+        self->creditOnlyShown = 1; self->state = 3; self->kind = 2;
     }
     if (input->held == 1) {
         if (self->cursor == 0) {
@@ -165,8 +165,8 @@ void clMnCardT01::Select() {
             } else {
                 fn_8024E1DC(self->counter); self->state = 5;
                 if (!creditOnly && !ready) {
-                    if (self->field30 < 1) {
-                        self->field30++; self->timer = lbl_803BFF54[1] + 1;
+                    if (self->retries < 1) {
+                        self->retries++; self->timer = lbl_803BFF54[1] + 1;
                     }
                     fn_801618CC(self->detail, 0, 0);
                 }
@@ -185,7 +185,7 @@ void clMnCardT01::Select() {
             self->state = 4; self->kind = 7; fn_80161888(self->detail);
         } else { fn_801FE348(); self->state = 7; fn_80161888(self->detail); }
     }
-    self->field2C = creditOnly;
+    self->creditOnly = creditOnly;
     return;
 purchase:
     fn_8020AAD4(ItemDisplay_GetOrCreate());
@@ -212,9 +212,9 @@ void clMnCardT01::FadeIn() {
 void clMnCardT01::Update() {
     clMnCardT01 *self = this;
     InputState *input = SINGLETON_INSTANCE(g_pInputState);
-    if (input->held == 1) self->field40 = 10;
-    if (self->field40 > 0) {
-        self->field40--; BuyMode *m = fn_801DAEC0(); m->light = 4;
+    if (input->held == 1) self->lightTimer = 10;
+    if (self->lightTimer > 0) {
+        self->lightTimer--; BuyMode *m = fn_801DAEC0(); m->light = 4;
     } else { BuyMode *m = fn_801DAEC0(); m->light = 1; }
     switch (self->state) {
     case -1: break;
@@ -234,7 +234,7 @@ void clMnCardT01::Update() {
             if (CreditMgr_GetPlayState(0) == 3) credit = 1;
             else if (CreditMgr_GetCreditCount(2) == 0) credit = 1;
             else credit = 0;
-            self->field2C = credit;
+            self->creditOnly = credit;
             self->state = 2;
         }
         break;

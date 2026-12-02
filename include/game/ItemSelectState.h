@@ -18,7 +18,7 @@ struct ItemSelectState {
     u32 sprites[5];
     u32 itemSprites[66];
     TextManager *auxBuffer;
-    int field148,field14c,resultCode,phase;
+    int fadeAlpha,slotIndex,resultCode,phase;
     unsigned char doneFlag,shownFlag,pad15a[2];
     struct Slot { int row, col, item; } slots[3];
     ItemSelectState();

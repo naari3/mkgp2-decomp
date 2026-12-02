@@ -9,13 +9,13 @@ struct clMnCardT02 : clMnCardT0Interface {
     void Save();
     void Eject();
     void Select();
-    int kind, arg2C, field30, coins;
-    unsigned char field38;
+    int kind, arg2C, waitTimer, coins;
+    unsigned char firstTry;
     char pad39[3];
     int slot;
     unsigned char unavailableShown, creditUnavailable;
     char pad42[2];
-    int field44;
+    int lightTimer;
     clMnCardT02(int arg, int base);
 };
 #endif

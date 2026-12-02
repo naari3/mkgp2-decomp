@@ -244,10 +244,10 @@ static inline int RecordRefill(ItemSelectState *self, void *playerData,
                               const RefillChoice *choice, int &row, int &item) {
     int column = choice->column;
     row = choice->row;
-    self->slots[self->field14c].row = column;
-    self->slots[self->field14c].col = row;
-    self->slots[self->field14c].item = RefillItem(column, row);
-    int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, self->slots[self->field14c].item);
+    self->slots[self->slotIndex].row = column;
+    self->slots[self->slotIndex].col = row;
+    self->slots[self->slotIndex].item = RefillItem(column, row);
+    int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, self->slots[self->slotIndex].item);
     item = Item_GetDescriptorField0(unlocked, 0);
     return column;
 }
@@ -856,7 +856,7 @@ extern "C" void fn_80239D6C(ItemGridState *self) {
 
 ItemSelectState::ItemSelectState() {
 
- iconArray=0;auxBuffer=0;field148=0;field14c=0;resultCode=0;phase=0;doneFlag=0;shownFlag=0;
+ iconArray=0;auxBuffer=0;fadeAlpha=0;slotIndex=0;resultCode=0;phase=0;doneFlag=0;shownFlag=0;
  for(int i=0;i<9;i++)groups[i]=0;
  for(int i=0;i<66;i++)itemSprites[i]=-1;
  for(int i=0;i<5;i++)sprites[i]=-1;
@@ -981,18 +981,18 @@ extern "C" void fn_80238D9C(ItemSelectState *self) {
         break;
     }
     case 3:
-        self->field148 = lbl_806DB91C * (self->resultCode / lbl_806DB920);
+        self->fadeAlpha = lbl_806DB91C * (self->resultCode / lbl_806DB920);
         if (self->resultCode >= 5) self->phase = 2;
-        SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->field148);
+        SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->fadeAlpha);
         break;
     case 4:
-        self->field148 = lbl_806DB91C * (lbl_806DB8CC - self->resultCode / lbl_806DB920);
+        self->fadeAlpha = lbl_806DB91C * (lbl_806DB8CC - self->resultCode / lbl_806DB920);
         if (self->resultCode >= 5) {
-            self->field148 = 0;
+            self->fadeAlpha = 0;
             self->phase = 5;
             SpriteHandle_SetActiveFlag(self->sprites[4], 0);
         }
-        SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->field148);
+        SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->fadeAlpha);
         break;
     case 5: {
         if (input->held == 1) {
@@ -1002,27 +1002,27 @@ extern "C" void fn_80238D9C(ItemSelectState *self) {
                 row = choice->row;
                 struct SlotsView { char padding[0x15c]; int slots[3][3]; };
                 SlotsView *view = (SlotsView *)self;
-                view->slots[self->field14c][0] = i;
-                view->slots[self->field14c][1] = row;
-                view->slots[self->field14c][2] = GridItem(ItemSelectState_rodata_803DC180, i, row);
-                SelectChoice((RefillChoice *)self->iconArray, self->field14c, choiceResources);
+                view->slots[self->slotIndex][0] = i;
+                view->slots[self->slotIndex][1] = row;
+                view->slots[self->slotIndex][2] = GridItem(ItemSelectState_rodata_803DC180, i, row);
+                SelectChoice((RefillChoice *)self->iconArray, self->slotIndex, choiceResources);
                 int item = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
-                    view->slots[self->field14c][2]), 0);
-                SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->field14c + 3], 0x13b9, item);
-                RefillSprite *sprite = GroupSprite(self->groups[self->field14c + 3]);
+                    view->slots[self->slotIndex][2]), 0);
+                SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
+                RefillSprite *sprite = GroupSprite(self->groups[self->slotIndex + 3]);
                 sprite->x = choiceX[i];
                 sprite->y = choiceY[row];
                 SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + i], 0);
                 int resource = 0x1424;
-                if (self->field14c == 1) resource = 0x1423;
-                if (self->field14c == 2) resource = 0x1425;
+                if (self->slotIndex == 1) resource = 0x1423;
+                if (self->slotIndex == 2) resource = 0x1425;
                 SpriteAnimParamBlock_SetAnimParamCached(self->groups[6], resource, item);
-                ++self->field14c;
-                if (self->field14c > 2) fn_801FE300();
+                ++self->slotIndex;
+                if (self->slotIndex > 2) fn_801FE300();
                 fn_801FE324();
             }
         }
-        if (self->field14c > 2) {
+        if (self->slotIndex > 2) {
             self->phase = 6;
             self->resultCode = 0;
         }
@@ -1111,22 +1111,22 @@ extern "C" void fn_80238980(ItemSelectState *self) {
 
 extern "C" void fn_802386E0(ItemSelectState *self) {
     void *playerData = g_playerData;
-    while (self->field14c < 3) {
-        int slot = self->field14c;
+    while (self->slotIndex < 3) {
+        int slot = self->slotIndex;
         RefillChoice *pending = GetRefillChoice(self);
         CompletePending(pending, slot);
         const RefillChoice *choice = reinterpret_cast<const RefillChoice *>(self->iconArray);
         int row, item;
         int column = RecordRefill(self, playerData, choice, row, item);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->field14c + 3], 0x13b9, item);
-        SetRefillPosition(((RefillGroup *)self->groups[self->field14c + 3])->sprite,
+        SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
+        SetRefillPosition(((RefillGroup *)self->groups[self->slotIndex + 3])->sprite,
             choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + column], 0);
         int oldResource = 0x1424;
-        if (self->field14c == 1) oldResource = 0x1423;
-        if (self->field14c == 2) oldResource = 0x1425;
+        if (self->slotIndex == 1) oldResource = 0x1423;
+        if (self->slotIndex == 2) oldResource = 0x1425;
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[6], oldResource, item);
-        ++self->field14c;
+        ++self->slotIndex;
     }
 }
 

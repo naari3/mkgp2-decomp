@@ -64,13 +64,13 @@ static inline unsigned char CardCreditUnavailable(clMnCardT02 *self) {
 clMnCardT02::clMnCardT02(int arg, int base) : clMnCardT0Interface(base) {
     kind = 5;
     arg2C = arg;
-    field30 = 0;
+    waitTimer = 0;
     coins = CreditMgr_GetCoinCount(0, -1);
-    field38 = 1;
+    firstTry = 1;
     slot = 3;
     unavailableShown = 0;
     creditUnavailable = 0;
-    field44 = 0;
+    lightTimer = 0;
     state = 0;
     subState = 0;
     timer = 0x4B1;
@@ -107,8 +107,8 @@ void clMnCardT02::Select() {
                 this->state = 9;
                 this->subState = 4;
             } else {
-                if (this->field38) {
-                    this->field38 = 0;
+                if (this->firstTry) {
+                    this->firstTry = 0;
                     this->timer = 1201;
                 }
                 if (!promptActive) fn_80207B28(1);
@@ -249,9 +249,9 @@ void clMnCardT02::Update() {
     CardInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int state = this->state;
     if (state != 1 && state != 8) {
-        if (input->Pressed(lbl_806DA860)) this->field44 = 10;
-        if (this->field44 > 0) {
-            --this->field44;
+        if (input->Pressed(lbl_806DA860)) this->lightTimer = 10;
+        if (this->lightTimer > 0) {
+            --this->lightTimer;
             { CardMode *mode = fn_801DAEC0(); mode->light = 4; }
         } else {
             { CardMode *mode = fn_801DAEC0(); mode->light = 1; }
@@ -288,7 +288,7 @@ void clMnCardT02::Update() {
             if (Sci2Card_GetReceiptTestFlag()) {
                 fn_80203F5C(10);
                 fn_8020A7CC(this->fader.p, 0, lbl_806D19C8[0], (short)lbl_806D19C8[0]);
-                this->field30 = 180;
+                this->waitTimer = 180;
                 this->state = 2;
             } else {
                 fn_80203EA0();
@@ -300,7 +300,7 @@ void clMnCardT02::Update() {
         if (input->Pressed(lbl_806DA860)) { CardMode *mode = fn_801DAEC0(); mode->light = 0; }
         else { CardMode *mode = fn_801DAEC0(); mode->light = 1; }
         this->fader.p->Step();
-        if (this->field30 != 0) --this->field30;
+        if (this->waitTimer != 0) --this->waitTimer;
         else if (this->fader.p->b >= this->fader.p->a || input->Pressed(lbl_806DA860)) {
             fn_80203EA0();
             PlayerData_ResetForFlow();

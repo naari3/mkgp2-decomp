@@ -104,14 +104,14 @@ struct clYTaskInterface {
     virtual void Update() = 0;
     virtual void Draw() = 0;
     int id;
-    int field08;
+    int wait;
     int done;
-    clYTaskInterface() { id = 0; field08 = 0; done = 0; }
+    clYTaskInterface() { id = 0; wait = 0; done = 0; }
 
     /* Counts the start delay down; true once the task is idle. */
     bool Tick() {
-        if (field08 > 0) {
-            field08--;
+        if (wait > 0) {
+            wait--;
             return 0;
         }
         if (done == 1) {
@@ -120,7 +120,7 @@ struct clYTaskInterface {
         return done <= 0;
     }
     bool IsIdle() {
-        if (field08 > 0) {
+        if (wait > 0) {
             return 0;
         }
         return done <= 0;
