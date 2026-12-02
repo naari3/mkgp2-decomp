@@ -1312,10 +1312,32 @@ piece of the port's C++ ABI bridge) and from typed members.
   CardSaveData_Parser tags), used by CardData_InitDefaults, the two legacy
   parsers, the dispatch, fn_801D4118 and Items. The parser's row loops keep
   byte pointers (typed loops change the strength reduction). The card part
-  of lbl_80598A60 is `CardBackupSnapshot`. Still open: the rest of
-  lbl_80598A60 has about 30 per-TU views (BackupData in BackupShadowCopy.h
-  is the packed copy view; settings bytes 0x20..0x31 have several names);
-  a single type needs care with the packed publish copies.
+  of lbl_80598A60 is part of `BackupData`.
+- Backup record (12-02, lane 2): lbl_80598A60 is one `BackupData`
+  (include/game/types/BackupData.h, 0x6A20: settings bytes 0x20..0x31,
+  calibration, schedule, PlayerData at 0x90, stats at 0x274, hi-score
+  tables at 0x4E0/0x31E0); about 50 TUs read members. The packed publish
+  copy is `BackupWords` (BackupShadowCopy.h). An anonymous struct member
+  in a C++ TU takes an @N number and shifts the names after it, so member
+  types are named (BackupScheduleSlot). Still on their own views:
+  resultscene/resultscene_nm1 (typed access changes sdata2/rodata),
+  anon_80204474 -> clMnYesNoWindow (its YesNoPool symbol), Scene_8014E0C4
+  -> clCSSceneAttract (int view), Sci2Card_WaitCleaningComplete,
+  CardCreate_Page (own GameSettings/ClockSettings views), FrameUpdate,
+  GameBoot, PlayStats_Session/CopyStatsBlock, OperationClock,
+  PcbListenerLifetime, card.c (blk064), CardSave_Tick_CaptureAndStart
+  (fakematch).
+- Lane 2 names (12-02): `SetScreenBrightness` was the selection countdown
+  (seconds, -1/60 per frame, tick SE below 6, digits drawn by
+  FlowTimer_UpdateDigits): now `FlowTimer_Set`, fields `timeLeft`. Card
+  flow state handlers are `<Step>_Update/Draw/Tick<State>/Finish`
+  (CardRead, CoinWait, CardBuy, CardEntry); the two-choice panel is
+  `ChoicePanel_*` (class CoinPopupDetail in resultscene_nm1, ChoicePanel in
+  clFlowCard: one class, several views, still to merge); yes/no is
+  `clMnYesNoManager_*` + `YesNo_*`; popups `MsgPopup_*`. Address-named
+  card/menu units were renamed after their RTTI class (see git log). When
+  renaming a unit, configure.py's DATA_ALIGN4*_TUS lists name it without
+  the extension.
 
 ### Who is on what (2026-12-01 15:12Z)
 
