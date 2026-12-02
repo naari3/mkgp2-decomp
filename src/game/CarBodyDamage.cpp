@@ -12,9 +12,10 @@
  * units, each old unit in its own namespace; the Init bodies still read the
  * object through their old C views (cast of `this`).
  *
- * FAKEMATCH: tools/text_order.json moves the four C7Owner destructors
- * behind the Tick functions, tools/data_order.json lays out the class data
- * in the target order (both docs/matching_rules.md §0). */
+ * -sym on: the four weak C7Owner destructors are the .text of
+ * game/C7ItemOwnersPrivate.h, so they land behind the Tick functions.
+ * FAKEMATCH: tools/data_order.json lays out the class data in the target
+ * order (docs/matching_rules.md §0). */
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
 #include "game/MathInline.h"
@@ -249,9 +250,10 @@ inline void nsCarBodyDamage::clDamageAction::SetKartPos(float x, float y, float 
 }
 
 /* 0x80055F10..0x80056150: the weak C7Owner<T> destructors of the damage,
- * slip, fly and tornado owners come here, behind the Tick functions
- * (tools/text_order.json); the compiler generates them after the
- * C7ItemOwners constructor, which is where their extab entries are. */
+ * slip, fly and tornado owners come here, behind the Tick functions: the
+ * compiler generates them after the C7ItemOwners constructor (where their
+ * extab entries are), and -sym on puts their text in the header's .text
+ * section, after this file's. */
 
 /* 0x80055C08 */
 bool nsCarBodyDamage::clDamage::Tick() {

@@ -741,6 +741,22 @@ Tried without result this round:
     class data order changes (the key function moves from ~clTimeupTime to
     Finish, one function earlier). It needs ~clTimeupTime out of line (the
     key function) yet in a header section after clCTaskManager.h's.
+  - STLContainer (12-02, text_order): under -sym on the main file's .text
+    is always the first section, whatever is generated first. With
+    <exception>+<stdexcept> in one header, the logic_error message holder
+    in its own header (its weak dtor is generated early and would create
+    the <stdexcept> section first) and the _RefCountedPtr members in a third
+    header included after RefCountedStringUser, extab and .text match except
+    that the two what()s come out logic_error's first (the end-of-unit
+    vtable flush order). Naming exception::what earlier (devirtualised call
+    `(new std::exception)->what()`) fixes .text but allocates the
+    "exception" literal before the RTTI names (.rodata differs);
+    `#pragma dont_inline` leaks into every later inline function. Changing
+    which vtable the stand-in references first, throw vs new/delete, and
+    out-of-class what() definitions do not change the flush order. Open.
+  - Without -sym on, an inline defined after its last user did not move the
+    FadeTrack constructor in csSceneCoinMilage (deferred); the header +
+    -sym on route did (landed 12-02, as did clFlowGpPlease).
   - clGame (12-02): KartDriverArray_StaticCtor is a real __sinit (a global
     `struct KartDriverArray { char data[0x5E00]; KartDriverArray();
     ~KartDriverArray(); }` with -sym on; renames __sinit_clGame_c,
