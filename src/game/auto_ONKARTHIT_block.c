@@ -1951,11 +1951,12 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
         if (self->hitState109 == 1) {
             return 1;
         }
-        /* fakematch (hand): the volatile read makes the owner's bus pointer
-         * and flags load twice, as in the target; the victim's flags load
-         * once (vf). natural: unknown, four plain tests share both loads. */
+        /* fakematch (hand): the volatile read in the second owner test makes
+         * the owner's bus pointer and flags load twice, as in the target (the
+         * first test can be plain); the victim's flags load once (vf).
+         * natural: unknown, four plain tests share both loads. */
         drv2 = self->ownerDriver;
-        b28 = Flags_Test((*(OnHitBusView * volatile *)&drv2->itemBus)->flags, 0x20000000ULL);
+        b28 = Flags_Test(drv2->itemBus->flags, 0x20000000ULL);
         vf = victim->itemBus->flags;
         b27 = Flags_Test(vf, 0x20000000ULL);
         b26 = Flags_Test((*(OnHitBusView * volatile *)&drv2->itemBus)->flags, 0x10000000ULL);

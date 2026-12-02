@@ -1513,15 +1513,16 @@ extern "C" int fn_80203E4C(void) {
     return 0;
 }
 
-/* fakematch: a volatile read keeps the early `li -1; blr` exit apart (the
- * old unit used `#pragma peephole off`, which -inline deferred does not
- * honour per function). natural: if (!list) return -1; return
- * lbl_806D0250.cur; */
+/* fakematch: reading the field through `*(int *)&` keeps the early
+ * `li -1; blr` exit apart (it used to be a volatile read; the old unit used
+ * `#pragma peephole off`, which -inline deferred does not honour per
+ * function). `(int)` and a pointer local do not. natural: if (!list)
+ * return -1; return lbl_806D0250.cur; */
 extern "C" int fn_80203E30(void) {
     if (lbl_806D19E8 == 0) {
         return -1;
     }
-    return *(volatile int *)&lbl_806D0250.cur;
+    return *(int *)&lbl_806D0250.cur;
 }
 
 /* fakematch (permuter): keeping the pending queue pointer and the open flag

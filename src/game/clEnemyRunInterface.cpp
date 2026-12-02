@@ -1059,14 +1059,15 @@ static inline void apply_push(CollisionForceState *self, Vec &push) {
     float dz;
     float scale;
     int timer;
-    /* fakematch: the volatile snapshot keeps the push copy in memory and its
-     * component registers through damping (plain copies are folded and the
-     * function comes out 0x30 shorter). natural: Vec push = self->push. */
+    /* fakematch: the volatile source read keeps the push copy in memory and
+     * its component registers through damping (plain reads are folded and
+     * the function comes out 0x30 shorter; writing through `push` instead of
+     * the `snapshot` alias fails too). natural: Vec push = self->push. */
     const volatile PhysicsPlainVec &source = self->push;
     float rawZ = source.z;
     float rawY = source.y;
     float rawX = self->push.x;
-    volatile Vec &snapshot = push;
+    Vec &snapshot = push;
     snapshot.y = rawY;
     snapshot.x = rawX;
     snapshot.z = rawZ;

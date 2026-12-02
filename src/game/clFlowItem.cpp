@@ -190,9 +190,10 @@ inline ItemGridState::~ItemGridState() {
 static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
 static inline RefillSprite *GroupSprite(void *group) { return ((RefillGroup *)group)->sprite; }
 static inline int RefillItem(int column, int row) {
-    /* fakematch (hand): a fresh character read here keeps the selection stores in order.
+    /* fakematch (hand): the no-op (int) cast gives a fresh character read here,
+     * which keeps the selection stores in order (it used to be a volatile read).
      * natural: read g_characterId directly. */
-    int character = static_cast<const volatile int &>(g_characterId);
+    int character = (int)g_characterId;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
     if (column >= 10) return fn_8023D844(character, row);

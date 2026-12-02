@@ -401,10 +401,12 @@ extern "C" LoaderInit163 *fn_80164614(LoaderInit163 *s, int index, int record) {
     s->inputIndex = 0;
     ProcessSystemTick(0);
     RaceSlot_ResetAll();
-    /* fakematch: the volatile reads reproduce the target reloading demoEntries[index].character
-     * three times (natural code: plain demoEntries[index].character). */
-    RaceSlot_InitSlot(VSMode_SeedRandomItemSequence(0, ((volatile const DemoEntry163 *)demoEntries)[index].character, 5), 0, ((volatile const DemoEntry163 *)demoEntries)[index].character, 1, 0);
-    g_characterId = ((volatile const DemoEntry163 *)demoEntries)[index].character;
+    /* fakematch: the volatile read in the slot argument reproduces the target
+     * reloading demoEntries[index].character; the other two reads go through
+     * the same no-op pointer cast (plain `demoEntries[index]` fails too).
+     * natural code: plain demoEntries[index].character. */
+    RaceSlot_InitSlot(VSMode_SeedRandomItemSequence(0, ((const DemoEntry163 *)demoEntries)[index].character, 5), 0, ((volatile const DemoEntry163 *)demoEntries)[index].character, 1, 0);
+    g_characterId = ((const DemoEntry163 *)demoEntries)[index].character;
     HSD_FObjForceLinearInterp(1);
     lbl_806CF110 = 1;
     SetLocalPcbRole(0);
