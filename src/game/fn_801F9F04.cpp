@@ -65,7 +65,7 @@ struct clMnCard : clSceneInterface {
         FlowTask *task = fn_801F4DC0(seq.p, 0);
         if (task) {
             int n = step;
-            *(int *)((char *)dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)task) + 0x1C) = n;
+            dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)task)->result = n;
         }
     }
 };
@@ -226,7 +226,7 @@ void clMnCard::Update() {
     if (done == 0) {
         FlowTask *p = fn_801F4DC0(seq.p, 0);
         if (p != 0) {
-            step = *(int *)((char *)dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)p) + 0x1C);
+            step = dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)p)->result;
         }
         if (seq.p->entries.count <= 0) done = 1;
         seq.p->Update();
