@@ -247,7 +247,7 @@ int Time_GetClockDigit(int digit, float time);
 void PreloadResource(int res);
 const char *get_title_name(void *mgr, int a, int b, int chara, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
-float fn_801D8D3C(int cup, int longRound);
+float Course_GetRecordCursorX(int cup, int longRound);
 void SpriteAnim_SetFlag(Sprite *s, int a);
 }
 extern "C" {
@@ -388,7 +388,7 @@ extern "C" void fn_80144C1C(RankPanel *self)
     self->vec.push_back(item);
 
     self->cursor->sprite->mode = 6;
-    float cursorX = fn_801D8D3C(g_cupId, g_longRoundFlag);
+    float cursorX = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
     self->cursor->sprite->fC = cursorX;
     self->cursor->sprite->f10 = lbl_806D7B20;
     SetRumbleOutput(0, 1);

@@ -59,7 +59,7 @@ int Time_GetClockDigit(int,float);
 void fn_801A0550(AnimSprite *);
 void fn_8023CD3C(C8Prompt *,float,float);
 void fn_8023CCF8(C8Prompt *,float,float);
-float fn_801D8D3C(int,int);
+float Course_GetRecordCursorX(int,int);
 void InitRumbleController(int);
 }
 inline C8Input *C8GetInput() { return SINGLETON_INSTANCE(g_pInputState); }

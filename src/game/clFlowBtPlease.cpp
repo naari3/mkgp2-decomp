@@ -44,8 +44,8 @@ void LObjList_Destroy(void *, int);
 void CObj_LoadIntoGX(void *, const float *);
 void CObj_ApplyViewport(void *, const float *);
 void SetupBgSprites(unsigned char);
-short fn_801D8DB4(int, int, int);
-short fn_801D8DA0(int);
+short Course_GetPreviewAnimId(int, int, int);
+short Cup_GetPanelSpriteId(int);
 int Sprite_SetAnimParam(RankingSprite *, short key, const short value);
 const char *fn_8013C100(int, int, int);
 void TexMgr_SetTextureW(void *, const char *, ...);
@@ -643,8 +643,8 @@ clFlowBtPlease::clFlowBtPlease() {
     state = -1;
     RankingSprite *sprite = new RankingSprite(0x14F, 1, 0);
     bool longRound = RankingIsLongRound();
-    Sprite_SetAnimParam(sprite, 0xA9C, fn_801D8DB4(g_cupId, longRound, 0));
-    Sprite_SetAnimParam(sprite, 0xA9D, fn_801D8DB4(g_cupId, longRound, 1));
+    Sprite_SetAnimParam(sprite, 0xA9C, Course_GetPreviewAnimId(g_cupId, longRound, 0));
+    Sprite_SetAnimParam(sprite, 0xA9D, Course_GetPreviewAnimId(g_cupId, longRound, 1));
     sprite->x = lbl_806D9FC8;
     sprite->y = lbl_806D9FCC;
     sprite->layer = 0;
@@ -658,7 +658,7 @@ clFlowBtPlease::clFlowBtPlease() {
         SetTrack(&entry->tracks[0], lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FD4);
         RankingAdd(&list, entry);
     }
-    entry = new nsMenuUtil::clSpriteNode(fn_801D8DA0(g_cupId), lbl_806D9FD8);
+    entry = new nsMenuUtil::clSpriteNode(Cup_GetPanelSpriteId(g_cupId), lbl_806D9FD8);
     SetTrack(&entry->tracks[0], lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FD4);
     RankingAdd(&list, entry);
     entry = new nsMenuUtil::clSpriteNode(0x17AE, lbl_806D9FDC);

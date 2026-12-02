@@ -5,7 +5,7 @@ class clItemInfoNode : public nsMenuUtil::clMenuNode {
 public:
     clItemInfoNode(int id, int x) : nsMenuUtil::clMenuNode(0, 20), holder(new GpTextPayload(0)) {
         FKDrawView_SetPos(holder.p, (float)x, lbl_806D9E40);
-        fn_801D898C(holder.p, id, 1);
+        ItemInfoPanel_SetItem(holder.p, id, 1);
     }
     virtual ~clItemInfoNode() {}
     virtual void Draw();

@@ -404,8 +404,8 @@ void Sprite_AdvanceAnim(Sprite *s, float step);
 void Sprite_SetupAnim(Sprite *s, int a, int b, int c);
 void NameEntry_Draw(NameEntry *n);
 void NameEntry_Update(NameEntry *n);
-short fn_801D8DB4(int cup, int round, int idx);
-float fn_801D8D3C(int cup, int lng);
+short Course_GetPreviewAnimId(int cup, int round, int idx);
+float Course_GetRecordCursorX(int cup, int lng);
 void TexMgr_ApplyAlign(TextSprite *t);
 void TexMgr_SetAlign(TextSprite *t, int mode);
 void TexMgr_SetTextureW(TextSprite *t, const unsigned short *s, ...);
@@ -449,7 +449,7 @@ void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
 }
 
 static inline void SetCourseAnim(Sprite *s, int key, int idx) {
-    s->SetAnimParam(key, fn_801D8DB4(g_cupId, g_roundIndex, idx));
+    s->SetAnimParam(key, Course_GetPreviewAnimId(g_cupId, g_roundIndex, idx));
 }
 
 static inline int IsReverse() {

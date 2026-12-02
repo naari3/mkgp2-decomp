@@ -21,7 +21,7 @@ extern void Sprite_SetAnimParam(void *sprite, short id, short value);
 extern int Item_GetLocalizedName(int item);
 extern const char *Item_GetLocalizedAsset(int id, int variant);
 
-void fn_801D898C(ItemInfoPanel *self, int item, unsigned char loadText)
+void ItemInfoPanel_SetItem(ItemInfoPanel *self, int item, unsigned char loadText)
 {
     short v;
     int a;

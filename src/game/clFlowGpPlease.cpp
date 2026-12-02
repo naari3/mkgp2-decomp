@@ -29,18 +29,18 @@ extern const float lbl_806D9E60, lbl_806D9E64, lbl_806D9E68;
 extern const float lbl_806D9E78, lbl_806D9E7C, lbl_806D9E80;
 void SetSyncTarget(int);
 void SetupBgSprites(int);
-int fn_801D8DB4(int, int, int);
+int Course_GetPreviewAnimId(int, int, int);
 void Sprite_SetAnimParam(CourseSprite *, int, int);
 void Sprite_AdvanceAnim(CourseSprite *, float);
 void Sprite_Destroy(void *, int);
 void fn_801A0550(CourseSprite *);
 void SpriteAnim_Draw(void *);
-int fn_801D8D8C(int);
-int fn_801D8DA0(int);
+int Round_GetLabelAnimId(int);
+int Cup_GetPanelSpriteId(int);
 void fn_80209C88();
 void fn_80209AC4(int, int);
 void FKDrawView_SetPos(void *, float, float);
-void fn_801D898C(void *, int, int);
+void ItemInfoPanel_SetItem(void *, int, int);
 void FKDrawView_SetLayerAndSprite(void *, int);
 void FKDrawView_SetLayer(void *, int);
 void FKDrawView_SetAlpha(void *, float);
@@ -88,8 +88,8 @@ clFlowGpPlease::clFlowGpPlease() {
     input->enabled = 1; input->held = 0; input->edge = 0;
     CourseSprite *sprite = new CourseSprite(0x14f, 0, 0);
     sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E34;
-    Sprite_SetAnimParam(sprite, 0xa9c, fn_801D8DB4(g_cupId, g_roundIndex, 0));
-    Sprite_SetAnimParam(sprite, 0xa9d, fn_801D8DB4(g_cupId, g_roundIndex, 1));
+    Sprite_SetAnimParam(sprite, 0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
+    Sprite_SetAnimParam(sprite, 0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
     fn_801A0550(sprite);
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
@@ -108,7 +108,7 @@ clFlowGpPlease::clFlowGpPlease() {
     }
     sprite = new CourseSprite(0x195, 1, 0);
     sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E44;
-    Sprite_SetAnimParam(sprite, 0x1732, fn_801D8D8C(g_roundIndex));
+    Sprite_SetAnimParam(sprite, 0x1732, Round_GetLabelAnimId(g_roundIndex));
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     sprite = new CourseSprite(0x194, 1, 0);
@@ -120,7 +120,7 @@ clFlowGpPlease::clFlowGpPlease() {
     panel->tween[1].Set(lbl_806D9E20, lbl_806D9E4C, lbl_806D9E54, lbl_806D9E20, lbl_806D9E20);
     panel->Fade();
     list.push_back(panel);
-    panel = new nsMenuUtil::clSpriteNode(fn_801D8DA0(g_cupId), lbl_806D9E30, lbl_806D9E58);
+    panel = new nsMenuUtil::clSpriteNode(Cup_GetPanelSpriteId(g_cupId), lbl_806D9E30, lbl_806D9E58);
     panel->Fade();
     list.push_back(panel);
     if (g_roundIndex >= 4) {

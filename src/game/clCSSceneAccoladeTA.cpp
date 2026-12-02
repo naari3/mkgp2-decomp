@@ -776,7 +776,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     fn_801A0550(course.p);
     course.p->alpha = lbl_806DB07C;
     blink.p->spr->layer = 5;
-    blink.p->spr->x = fn_801D8D3C(g_cupId, g_longRoundFlag);
+    blink.p->spr->x = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
     blink.p->spr->y = lbl_806DB0A4;
     SetInput(1);
 }

@@ -7,25 +7,25 @@ const short GetCourseShortIdByCupAndMirror_rodata_8039EC64[8][2] = { 5864, 5863,
 const float lbl_8039EC84[17] = { 450.0f, 420.0f, 376.0f, 460.0f, 430.0f, 386.0f, 430.0f, 460.0f, 490.0f, 418.0f, 500.0f, 516.0f, 410.0f, 415.0f, 460.0f, 510.0f, 0.0f };
 #pragma force_active reset
 
-float fn_801D8D3C(int cup, int mirror) {
-    return lbl_8039EC84[(cup - 1) * 2 + mirror];
+float Course_GetRecordCursorX(int cup, int longRound) {
+    return lbl_8039EC84[(cup - 1) * 2 + longRound];
 }
 
 int GetCourseShortIdByCupAndMirror(int cup, int round) {
     return GetCourseShortIdByCupAndMirror_rodata_8039EC64[cup - 1][round % 2];
 }
 
-int fn_801D8D8C(int i) {
+int Round_GetLabelAnimId(int i) {
     return lbl_8039EC54[i];
 }
 
-int fn_801D8DA0(int i) {
+int Cup_GetPanelSpriteId(int i) {
     return lbl_8039EC30[i];
 }
 
-int fn_801D8DB4(int a, int b, int mirror) {
-    if (mirror == 0) {
-        return lbl_8039EA10[a][b][0];
+int Course_GetPreviewAnimId(int cup, int round, int second) {
+    if (second == 0) {
+        return lbl_8039EA10[cup][round][0];
     }
-    return lbl_8039EA10[a][b][1];
+    return lbl_8039EA10[cup][round][1];
 }

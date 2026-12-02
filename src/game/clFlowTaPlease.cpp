@@ -281,7 +281,7 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new C8Prompt(0x74,-1,0x1872,-1,5)), bo
     fn_8023CCF8(prompt.p,lbl_806D9EC8,lbl_806D9ECC);
     if(g_reverseRoundFlag==1) {
         box.p->sprite->layer=5;
-        float x=fn_801D8D3C(g_cupId,g_longRoundFlag);
+        float x=Course_GetRecordCursorX(g_cupId,g_longRoundFlag);
         box.p->sprite->x=x;
         box.p->sprite->y=lbl_806D9ED0;
         C8SpriteBox *p=box.p;
