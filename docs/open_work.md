@@ -745,10 +745,23 @@ Tried without result this round:
     of weak copies that the link drops (a kept copy in an earlier unit, e.g.
     ~ScopedTimer, ~Vec3f) end up last by themselves, so they need no order
     entry. Still open: clGame (the base text must precede
-    KartDriverArray_StaticCtor, which -sym on puts after it; probably a real
-    __sinit), RankLog (inline constructor in GetOrCreate),
+    KartDriverArray_StaticCtor, which -sym on puts after it), RankLog (inline constructor in GetOrCreate),
     clItemBoxManager. (clPlaneHitManager, clDrawManager and
     TransitionEffect solved 12-02, docs/notes/rtti_classes.md.)
+  - clGame (12-02): KartDriverArray_StaticCtor is a real __sinit (a global
+    `struct KartDriverArray { char data[0x5E00]; KartDriverArray();
+    ~KartDriverArray(); }` with -sym on; renames __sinit_clGame_c,
+    __ct__/__dt__15KartDriverArrayFv, `ms_instance__20teSingleton<6clGame>`
+    -> lbl_806D12DC). Everything matches except that the teSingleton base
+    destructor must be generated last (after EnsureSingleton; the __sinit
+    then follows it). Ours flushes it after the constructor whenever its
+    inline definition is seen before ~clGame. Defined (inline, out of the
+    class) anywhere after ~clGame it is generated last and the text order
+    is right, but ~clGame then calls it instead of inlining it (8 bytes
+    short); `#pragma auto_inline on` around ~clGame does not inline a base
+    destructor; an explicit specialization behaves like the in-class
+    definition. Open: how the original had it inlined into ~clGame yet
+    generated at the end.
   - EffectSpeedAction_SpeedScale_Dtor (12-02): the target order (holder
     destructors interleaved with the two Reset methods after the
     constructor) comes out exactly with the holder destructors inline in
