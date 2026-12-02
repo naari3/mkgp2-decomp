@@ -40,11 +40,11 @@ struct ModelBank {
     }
 };
 
-extern "C" ModelBank *lbl_806D19B4;
+extern "C" ModelBank *g_modelBank;
 
-extern "C" void fn_801F9AAC(void) {
-    if (lbl_806D19B4) {
-        delete lbl_806D19B4;
-        lbl_806D19B4 = 0;
+extern "C" void ModelBank_Destroy(void) {
+    if (g_modelBank) {
+        delete g_modelBank;
+        g_modelBank = 0;
     }
 }

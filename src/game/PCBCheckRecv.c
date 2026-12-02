@@ -1771,9 +1771,9 @@ extern float DVDLoad_GetLastReadSec(void);
 extern float DVDLoad_GetMaxReadSec(void);
 extern void TexMgr_Init(FKTex *tex);
 extern void TexMgr_SetTexture(FKTex *tex, const char *name, ...);
-extern void fn_801F93EC(FKTex *tex, float x, float y);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *list, FKTex *tex, int flags);
+extern void TexMgr_SetPos(FKTex *tex, float x, float y);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *list, FKTex *tex, int flags);
 extern int isJapanese(void);
 extern void SpriteHandle_DrawSingleLayer(int arg);
 
@@ -1852,9 +1852,9 @@ C_REGION_END
 /* ==== PcbDebugOverlay_link.cpp  declarations ==== */
 #define TexMgr_SetTexture TexMgr_SetTexture_p22
 #define SpriteHandle_DrawSingleLayer SpriteHandle_DrawSingleLayer
-#define fn_801F8A34 fn_801F8A34_p22
-#define fn_801F8E58 fn_801F8E58
-#define fn_801F93EC fn_801F93EC_p22
+#define TextRenderer_Draw fn_801F8A34_p22
+#define TextRenderer_GetInstance TextRenderer_GetInstance
+#define TexMgr_SetPos fn_801F93EC_p22
 #define isJapanese isJapanese
 #define lbl_806D1191 lbl_806D1191
 #define lbl_806D3180 lbl_806D3180
@@ -1886,18 +1886,18 @@ extern const float lbl_806D3190;
 extern const float lbl_806D3194;
 
 extern void TexMgr_SetTexture(FKTex *tex, const char *name, ...);
-extern void fn_801F93EC(FKTex *tex, float x, float y);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *list, FKTex *tex, int flags);
+extern void TexMgr_SetPos(FKTex *tex, float x, float y);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *list, FKTex *tex, int flags);
 extern int isJapanese(void);
 extern void SpriteHandle_DrawSingleLayer(int arg);
 
 }
 #undef TexMgr_SetTexture
 #undef SpriteHandle_DrawSingleLayer
-#undef fn_801F8A34
-#undef fn_801F8E58
-#undef fn_801F93EC
+#undef TextRenderer_Draw
+#undef TextRenderer_GetInstance
+#undef TexMgr_SetPos
 #undef isJapanese
 #undef lbl_806D1191
 #undef lbl_806D3180
@@ -1910,9 +1910,9 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 /* ==== PcbDebugOverlay_link.cpp ==== */
 #define TexMgr_SetTexture TexMgr_SetTexture_p22
 #define SpriteHandle_DrawSingleLayer SpriteHandle_DrawSingleLayer
-#define fn_801F8A34 fn_801F8A34_p22
-#define fn_801F8E58 fn_801F8E58
-#define fn_801F93EC fn_801F93EC_p22
+#define TextRenderer_Draw fn_801F8A34_p22
+#define TextRenderer_GetInstance TextRenderer_GetInstance
+#define TexMgr_SetPos fn_801F93EC_p22
 #define isJapanese isJapanese
 #define lbl_806D1191 lbl_806D1191
 #define lbl_806D3180 lbl_806D3180
@@ -1932,30 +1932,30 @@ extern "C" int DrawLinkErrorOverlay(void)
     FKTex tex;
     tex.mode = 1;
     tex.color = -1;
-    fn_801F93EC(&tex, lbl_806D3180, lbl_806D3184);
+    TexMgr_SetPos(&tex, lbl_806D3180, lbl_806D3184);
     if (isJapanese() == 0) {
         TexMgr_SetTexture(&tex, lbl_80312338);
     } else {
         TexMgr_SetTexture(&tex, lbl_80312350);
-        fn_801F93EC(&tex, lbl_806D3188, lbl_806D3184);
+        TexMgr_SetPos(&tex, lbl_806D3188, lbl_806D3184);
     }
-    fn_801F8A34(fn_801F8E58(), &tex, 0);
-    fn_801F93EC(&tex, lbl_806D318C, lbl_806D3190);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
+    TexMgr_SetPos(&tex, lbl_806D318C, lbl_806D3190);
     if (isJapanese() == 0) {
         TexMgr_SetTexture(&tex, lbl_8031236C);
     } else {
         TexMgr_SetTexture(&tex, lbl_80312388);
-        fn_801F93EC(&tex, lbl_806D3194, lbl_806D3190);
+        TexMgr_SetPos(&tex, lbl_806D3194, lbl_806D3190);
     }
-    fn_801F8A34(fn_801F8E58(), &tex, 0);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
     SpriteHandle_DrawSingleLayer(0);
     return 1;
 }
 #undef TexMgr_SetTexture
 #undef SpriteHandle_DrawSingleLayer
-#undef fn_801F8A34
-#undef fn_801F8E58
-#undef fn_801F93EC
+#undef TextRenderer_Draw
+#undef TextRenderer_GetInstance
+#undef TexMgr_SetPos
 #undef isJapanese
 #undef lbl_806D1191
 #undef lbl_806D3180

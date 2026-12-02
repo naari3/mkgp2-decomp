@@ -43,7 +43,7 @@ member is also called `cmd`.
   `data_804EE3A8_data_806D06E4` / `_806D06EC` (RTTI records that an autodata
   table points at).
 - **String-literal pools read by name**: `lbl_803BD228` (fn_801E4544.cpp `@129`,
-  read by three units), `lbl_803BF440` (fn_801F9B64.cpp's whole .rodata, read
+  read by three units), `lbl_803BF440` (ModelBank_GetInstance.cpp's whole .rodata, read
   by fn_801F9DA4.cpp as one `CourseRodata` struct), `sdata_806CEFE0_data_8040F0A4`
   (TaMode_FrameUpdate.cpp `@279`, pointed at by an autodata table). Giving the
   literal a name in the owner changes MWCC's pooling, so these stay until the

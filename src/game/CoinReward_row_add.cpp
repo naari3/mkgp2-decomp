@@ -10,9 +10,9 @@
 
 extern "C" {
 void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
-void fn_801F93D0(TextSprite *t, float sx, float sy);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *list, TextSprite *t, int layer);
+void TexMgr_SetScale(TextSprite *t, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *list, TextSprite *t, int layer);
 extern const float lbl_806DAEC0;
 extern const float lbl_806DAEC4;
 extern const float lbl_806DAEC8;
@@ -25,10 +25,10 @@ static inline void SetText(TextSprite *t, const char *s) {
     TexMgr_SetTexture((TextManager *)t, s);
 }
 static inline void SetPos(TextSprite *t, float x, float y) {
-    fn_801F93EC((TextManager *)t, x, y);
+    TexMgr_SetPos((TextManager *)t, x, y);
 }
 static inline void SetAlign(TextSprite *t, int mode) {
-    fn_801F8FCC((TextManager *)t, mode);
+    TexMgr_SetAlign((TextManager *)t, mode);
 }
 
 template <class T> struct PtrVecData {
@@ -68,7 +68,7 @@ extern "C" void fn_80217298(TextRow *row, const char *text, unsigned char r, uns
     SetText(t, text);
     t->color = PackColor(r, g, b, row->alpha);
     SetPos(t, row->x, row->y);
-    fn_801F93D0(t, row->sx, row->sy);
+    TexMgr_SetScale(t, row->sx, row->sy);
     t->visible = row->visible;
     SetAlign(t, row->align);
     t->spacing = spacing;

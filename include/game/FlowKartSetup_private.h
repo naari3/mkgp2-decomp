@@ -18,7 +18,7 @@ extern "C" {
 extern const float lbl_806DA1B0,lbl_806DA1BC,lbl_806DA1C0;
 void *memcpy(void *,const void *,unsigned long);
 void Sprite_SetupAnim(FKPanelSprite *,int,int,int);
-void fn_801F93D0(TextManager *,float,float);
+void TexMgr_SetScale(TextManager *,float,float);
 void ResCtrl_Clear(ResCtrl *);
 void fn_8019FF6C(FKPanelSprite *,int);
 void fn_801FE1D4();

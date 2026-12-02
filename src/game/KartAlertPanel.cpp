@@ -61,8 +61,8 @@ void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 void fn_8020A734(FlowFader *fader, int frames, float from, float to);
 float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void fn_801F9014(TextManager *tm, const unsigned short *text, ...);
 void DebugPrintf(const char *fmt, ...);
 }
@@ -227,7 +227,7 @@ void clRubStar::Update() {
         }
         text->tm()->color = 0xFFFFFF00 | (alpha & 0xFF);
         if (vis == 1) {
-            fn_801F8A34(fn_801F8E58(), text->tm(), 4);
+            TextRenderer_Draw(TextRenderer_GetInstance(), text->tm(), 4);
         }
     }
 }
@@ -295,5 +295,5 @@ clRubStar::clRubStar()
     sprites[1]->SetActive(0);
     text = new TextBox;
     TexMgr_SetTexture(text->tm(), lbl_806DC0F4);
-    fn_801F93EC(text->tm(), lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[2].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[2].y);
+    TexMgr_SetPos(text->tm(), lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[2].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[2].y);
 }

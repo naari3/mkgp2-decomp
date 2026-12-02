@@ -26,8 +26,8 @@ extern int g_localPcbRole;
 FlowMgrInfo *clMnSetting_GetInstance(void);
 void clMnLabelManager_Draw(void);
 void fn_8011FAB8(void);
-void fn_801F9AAC(void);
-void fn_801F9B64(void);
+void ModelBank_Destroy(void);
+void ModelBank_GetInstance(void);
 void fn_801F9CA8(void);
 void fn_801F9DA4(void);
 unsigned char PcbSyncTable_MyFlagIsSet(void);
@@ -36,7 +36,7 @@ clSceneInterface *fn_8020C254(void);
 }
 
 clMnSystem01::clMnSystem01() : task(0) {
-    fn_801F9B64();
+    ModelBank_GetInstance();
     fn_801F9DA4();
     if (g_localPcbRole > 1 || PcbSyncTable_MyFlagIsSet() > 1) {
         mode = 2;
@@ -54,7 +54,7 @@ clMnSystem01::clMnSystem01() : task(0) {
 
 clMnSystem01::~clMnSystem01() {
     fn_801F9CA8();
-    fn_801F9AAC();
+    ModelBank_Destroy();
 }
 
 extern "C" clMnSystem01 *fn_8020C7F4(void) {

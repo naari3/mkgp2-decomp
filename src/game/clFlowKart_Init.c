@@ -154,7 +154,7 @@ unsigned char FlowTimer_Set(float);
 unsigned char FlowGuide_Open(int);
 const char* GetTextureByIdAndLang(unsigned int, int);
 void TexMgr_SetTexture(FKTex*, const char*, ...);
-void fn_801F93EC(FKTex*, float, float);
+void TexMgr_SetPos(FKTex*, float, float);
 int isJapanese();
 int GetCoinMilage(PlayerData *);
 unsigned char InitRumbleController(unsigned char);
@@ -170,7 +170,7 @@ void fn_8011FAB8(); void fn_801A1280();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
 void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
 void fn_801A1174(int,int,int,int,int); void fn_801A1128(float,float); void fn_801A0DF0();
-void* fn_801F8E58(); void fn_801F8A34(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void fn_801A0004(void*);
+void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void fn_801A0004(void*);
 void RumbleUpdate(); void fn_801699D8(unsigned int,unsigned char);
 void PlaySelectChangeSE(); int FlowGuide_Close(); int fn_801B8398(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
@@ -251,7 +251,7 @@ clFlowKart::clFlowKart() {
     FlowGuide_Open(0x1ae2);
     texture = new FKTex;
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(lbl_8039E96C, g_characterId) + 0x95, -1));
-    fn_801F93EC(texture, lbl_806DA17C, lbl_806DA14C);
+    TexMgr_SetPos(texture, lbl_806DA17C, lbl_806DA14C);
     texture->scale = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
     resource.id = 0x1d5c;
     resource.width = lbl_806DA188;
@@ -420,7 +420,7 @@ void clFlowKart::Draw() {
         fn_801A1174(clFlowKart_Init_data_8049BBA8[g_characterId], 4, 0, 0, 0);
         fn_801A1128(lbl_806DA150, lbl_806DA154);
         fn_801A0DF0();
-        fn_801F8A34(fn_801F8E58(), texture, 5);
+        TextRenderer_Draw(TextRenderer_GetInstance(), texture, 5);
         if (selection == 1) {
             SpriteHandle_DrawOnce(&resource, 5);
         }

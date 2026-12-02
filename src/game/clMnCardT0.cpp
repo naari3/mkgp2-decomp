@@ -4,7 +4,7 @@
 
 extern "C" {
 extern int lbl_806D19B8, lbl_806D0108, lbl_806D00C8;
-void SetSyncTarget(int); void *fn_801F8E58();
+void SetSyncTarget(int); void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); void PreloadResource(int);
 char *fn_80271340(void *, int, void *, void *, int);
 void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void fn_801F8E54();
@@ -59,7 +59,7 @@ struct clMnCard : clSceneInterface {
     int step;
     clMnCard() : seq(new SceneListImpl), step(0) {
         SetSyncTarget(9); lbl_806D19B8 = 0;
-        fn_801F8E58(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
+        TextRenderer_GetInstance(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
         FlowSceneList *list = seq.p;
         fn_801F4DF0(list, (FlowTask *)new clMnCardT0, 0);
         FlowTask *task = fn_801F4DC0(seq.p, 0);

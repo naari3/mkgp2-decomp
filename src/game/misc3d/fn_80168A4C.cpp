@@ -23,10 +23,10 @@ typedef struct Buf256 {
 extern "C" {
 extern int vsprintf(char *, const char *, va_list);
 extern void TexMgr_SetTexture(TextManager *tex, const char *str, ...);
-extern void fn_801F93EC(TextManager *tex, float x, float y);
-extern void fn_801F93D0(TextManager *tex, float x, float y);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *ctx, TextManager *tex, void *dst);
+extern void TexMgr_SetPos(TextManager *tex, float x, float y);
+extern void TexMgr_SetScale(TextManager *tex, float x, float y);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *ctx, TextManager *tex, void *dst);
 extern const float lbl_806D8A0C;
 extern const char lbl_8036A990[0x100];
 }
@@ -41,7 +41,7 @@ extern "C" void fn_80168A4C(void *dst, const char *fmt, float x, float y, ...) {
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
     tex.x18 = 1;
-    fn_801F93EC(&tex, x, y);
-    fn_801F93D0(&tex, lbl_806D8A0C, lbl_806D8A0C);
-    fn_801F8A34(fn_801F8E58(), &tex, dst);
+    TexMgr_SetPos(&tex, x, y);
+    TexMgr_SetScale(&tex, lbl_806D8A0C, lbl_806D8A0C);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }

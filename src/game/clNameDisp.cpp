@@ -26,10 +26,10 @@ extern PlayerData g_playerData;
 extern int g_characterId;
 void fn_801F8E54();
 void MemoryManager_TimedFree(void *);
-int fn_801F8E58();
+int TextRenderer_GetInstance();
 void fn_801F9014(TextManager *, const char *, ...);
-void fn_801F93D0(TextManager *, float, float);
-void fn_801F8A34(int, TextManager *, int);
+void TexMgr_SetScale(TextManager *, float, float);
+void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
 void ReleaseResource(int);
 void fn_8011F744(void *, float, float);
@@ -273,7 +273,7 @@ clNameDisp::clNameDisp(int layer_)
     : layer(layer_), state(-1), index(1), slide(new FlowFaderF(lbl_806DBF18)),
       fade(new FlowFaderF(lbl_806DBF18)) {
     text = new TextManager;
-    context = fn_801F8E58();
+    context = TextRenderer_GetInstance();
     slide.p->Set(lbl_806DBF24, lbl_806DBF18, 7);
     fade.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
     if (Sci2Card_GetByteFlag1224() == 1) {
@@ -287,13 +287,13 @@ clNameDisp::clNameDisp(int layer_)
         index = 0;
     if (g_gameMode == 2) {
         index += 2;
-        fn_801F8FCC(text, 0);
+        TexMgr_SetAlign(text, 0);
     } else {
-        fn_801F8FCC(text, 1);
+        TexMgr_SetAlign(text, 1);
     }
     text->visible = 0;
-    fn_801F93D0(text, lbl_806DBF1C, lbl_806DBF1C);
-    fn_801F8E90(text);
+    TexMgr_SetScale(text, lbl_806DBF1C, lbl_806DBF1C);
+    TexMgr_ApplyAlign(text);
     TexMgr_Apply(text);
 }
 
@@ -348,11 +348,11 @@ void clNameDisp::Update() {
         }
     }
     float value = slide.p->Value();
-    fn_801F93EC(text, HudSelectionUpdate_rodata_803EF75C[index].x - value,
+    TexMgr_SetPos(text, HudSelectionUpdate_rodata_803EF75C[index].x - value,
                 HudSelectionUpdate_rodata_803EF75C[index].y);
     float alpha = fade.p->Value();
-    fn_801F93D0(text, alpha, alpha);
-    fn_801F8A34(context, text, layer);
+    TexMgr_SetScale(text, alpha, alpha);
+    TextRenderer_Draw(context, text, layer);
     fade.p->Step();
     if (fade.p->Done()) {
         float v = fade.p->Value();

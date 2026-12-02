@@ -3,7 +3,7 @@
 void clCSSceneNextRaceBT::Draw() {
     waiter->Draw();
     FlowPanel_Draw(panel);
-    fn_801F8A34(fn_801F8E58(), text->tm(), 1);
+    TextRenderer_Draw(TextRenderer_GetInstance(), text->tm(), 1);
     prompt->Draw();
     list->Draw();
     if (popup) {
@@ -145,7 +145,7 @@ void clCSSceneNextRaceBT::Update() {
         if (scroll <= -scrollMin) {
             scroll = scrollMin;
         }
-        fn_801F93EC(text->tm(), scroll, lbl_806DB374);
+        TexMgr_SetPos(text->tm(), scroll, lbl_806DB374);
         waiter->Update();
         fn_801D9B70(panel, 0);
         box->Cull();

@@ -27,10 +27,10 @@ extern "C" {
 extern int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
 extern void fn_801F9014(TextManager *tex, const unsigned short *str, ...);
 extern void TexMgr_SetTexture(TextManager *tex, const char *str, ...);
-extern void fn_801F93EC(TextManager *tex, float x, float y);
-extern void fn_801F93D0(TextManager *tex, float x, float y);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *ctx, TextManager *tex, void *dst);
+extern void TexMgr_SetPos(TextManager *tex, float x, float y);
+extern void TexMgr_SetScale(TextManager *tex, float x, float y);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *ctx, TextManager *tex, void *dst);
 extern const float lbl_806D8A0C;
 extern const float lbl_806D8A10;
 extern const unsigned short lbl_8036AF90[0x100];
@@ -46,7 +46,7 @@ extern "C" void fn_801680A0(void *dst, const unsigned short *fmt, float x, float
     va_end(args);
     fn_801F9014(&tex, buf.c);
     tex.x18 = 0;
-    fn_801F93EC(&tex, x, y);
-    fn_801F93D0(&tex, lbl_806D8A0C, lbl_806D8A0C);
-    fn_801F8A34(fn_801F8E58(), &tex, dst);
+    TexMgr_SetPos(&tex, x, y);
+    TexMgr_SetScale(&tex, lbl_806D8A0C, lbl_806D8A0C);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }

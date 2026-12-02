@@ -497,10 +497,10 @@ extern unsigned int lbl_806D80F4;
 extern unsigned int lbl_806D80F8;
 void __destroy_new_array(void *p, void *dtor);
 void fn_8011FAB8(void);
-void fn_801F8A34(void *a, void *b, int c);
-void *fn_801F8E58(void);
-void fn_801F93D0(void *t, float sx, float sy);
-void fn_801F93EC(void *t, float x, float y);
+void TextRenderer_Draw(void *a, void *b, int c);
+void *TextRenderer_GetInstance(void);
+void TexMgr_SetScale(void *t, float sx, float sy);
+void TexMgr_SetPos(void *t, float x, float y);
 extern unsigned int lbl_806D80FC;
 extern unsigned int lbl_806D8100;
 extern unsigned int lbl_806D8104;
@@ -3597,12 +3597,12 @@ inline void clCSPartsSales::Update() {
             fn_80169468(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
             break;
         }
-        fn_801F93EC(this->arr, 280.0f, 16.0f);
-        fn_801F93D0(this->arr, 1.0f, 1.0f);
-        fn_801F8A34(fn_801F8E58(), this->arr, 0);
-        fn_801F93EC((char *)this->arr + 0x230, 280.0f, 32.0f);
-        fn_801F93D0((char *)this->arr + 0x230, 1.0f, 1.0f);
-        fn_801F8A34(fn_801F8E58(), (char *)this->arr + 0x230, 0);
+        TexMgr_SetPos(this->arr, 280.0f, 16.0f);
+        TexMgr_SetScale(this->arr, 1.0f, 1.0f);
+        TextRenderer_Draw(TextRenderer_GetInstance(), this->arr, 0);
+        TexMgr_SetPos((char *)this->arr + 0x230, 280.0f, 32.0f);
+        TexMgr_SetScale((char *)this->arr + 0x230, 1.0f, 1.0f);
+        TextRenderer_Draw(TextRenderer_GetInstance(), (char *)this->arr + 0x230, 0);
     }
     {
         VfxVec eye;
@@ -4989,17 +4989,17 @@ void clCSPartsRogo2::Draw() {
     if (0.0f < (a = self->alpha)) {
         unsigned int col;
         void *r;
-        fn_801F93EC(&self->text->top, 153.0f, 416.0f);
-        fn_801F93D0(&self->text->top, 1.0f, 1.0f);
+        TexMgr_SetPos(&self->text->top, 153.0f, 416.0f);
+        TexMgr_SetScale(&self->text->top, 1.0f, 1.0f);
         col = 0xFFFFFF00 | ((int)(255.0f * a) & 0xFF);
         self->text->top.color = col;
-        r = fn_801F8E58();
-        fn_801F8A34(r, &self->text->top, 0);
-        fn_801F93EC(&self->text->bottom, 153.0f, 442.0f);
-        fn_801F93D0(&self->text->bottom, 1.0f, 1.0f);
+        r = TextRenderer_GetInstance();
+        TextRenderer_Draw(r, &self->text->top, 0);
+        TexMgr_SetPos(&self->text->bottom, 153.0f, 442.0f);
+        TexMgr_SetScale(&self->text->bottom, 1.0f, 1.0f);
         self->text->bottom.color = col;
-        r = fn_801F8E58();
-        fn_801F8A34(r, &self->text->bottom, 0);
+        r = TextRenderer_GetInstance();
+        TextRenderer_Draw(r, &self->text->bottom, 0);
     }
     SpriteHandle_DrawSingleLayer(0);
 }

@@ -49,9 +49,9 @@ struct TextManager {
 extern "C" {
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-void fn_801F93EC(TextManager *tm, float x, float y);
-void fn_801F8FCC(TextManager *tm, int mode);
-void fn_801F8E90(TextManager *tm);
+void TexMgr_SetPos(TextManager *tm, float x, float y);
+void TexMgr_SetAlign(TextManager *tm, int mode);
+void TexMgr_ApplyAlign(TextManager *tm);
 void CreditMgr_SetActiveSlot(int slot);
 int CreditMgr_GetCoinCount(int slot, int mode);
 }

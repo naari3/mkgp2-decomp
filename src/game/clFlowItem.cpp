@@ -121,8 +121,8 @@ unsigned char fn_8019FF8C(RefillSprite *, int, void *);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
 int isJapanese();
 void TexMgr_SetTexture(TextManager *, const char *, ...);
-void fn_801F93EC(TextManager *, float, float);
-void fn_801F8E90(TextManager *);
+void TexMgr_SetPos(TextManager *, float, float);
+void TexMgr_ApplyAlign(TextManager *);
 void fn_801FE300();
 void fn_801FE324();
 void fn_801FE348();
@@ -417,8 +417,8 @@ static inline int ChoiceItemRC(int row, int column) {
 extern "C" {
 extern int g_gameMode;
 extern void fn_801A0004(void *obj);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *ctx, void *item, int mode);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *ctx, void *item, int mode);
 extern void *ItemDisplay_GetOrCreate(void);
 extern void fn_8020AC34(void *);
 extern void ItemDisplay_Update(void *disp);
@@ -482,10 +482,10 @@ static inline void IconPack_Draw(IconPack *icons) {
                 fn_801A0004(GroupSprite(icons->handles[i]));
             }
         }
-        void *ctx = fn_801F8E58();
+        void *ctx = TextRenderer_GetInstance();
         for (int k = 0; k < 4; k++) {
             if (icons->values[k]) {
-                fn_801F8A34(ctx, icons->values[k], 6);
+                TextRenderer_Draw(ctx, icons->values[k], 6);
             }
         }
     }
@@ -503,11 +503,11 @@ static inline void ItemGrid_Draw(ItemGridState *grid) {
             }
         }
     }
-    ctx = fn_801F8E58();
+    ctx = TextRenderer_GetInstance();
     for (j = 0; j < 3; j++) {
         for (int k = 0; k < 4; k++) {
             if (grid->texts[j][k]) {
-                fn_801F8A34(ctx, grid->texts[j][k], 6);
+                TextRenderer_Draw(ctx, grid->texts[j][k], 6);
             }
         }
     }
@@ -521,7 +521,7 @@ static inline void ItemSelect_Draw(ItemSelectState *sel) {
             fn_801A0004(GroupSprite(sel->groups[i]));
         }
     }
-    fn_801F8A34(fn_801F8E58(), sel->auxBuffer, 5);
+    TextRenderer_Draw(TextRenderer_GetInstance(), sel->auxBuffer, 5);
     IconPack_Draw(sel->iconArray);
 }
 
@@ -578,16 +578,16 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
                 // after ChoiceAdvanceRow's `resource` and resource keeps r28.
                 RefillGroup *group;
                 fn_8019FF8C(self->groups[0]->sprite, 0x1ecd, &pos);
-                fn_801F93EC(self->text[0], pos.x, pos.y);
+                TexMgr_SetPos(self->text[0], pos.x, pos.y);
                 group = self->groups[0];
                 fn_8019FF8C(group->sprite, 0x1ecf, &pos);
-                fn_801F93EC(self->text[1], pos.x, pos.y);
+                TexMgr_SetPos(self->text[1], pos.x, pos.y);
                 group = self->groups[0];
                 fn_8019FF8C(group->sprite, 0x1ed1, &pos);
-                fn_801F93EC(self->text[2], pos.x, pos.y);
+                TexMgr_SetPos(self->text[2], pos.x, pos.y);
                 group = self->groups[0];
                 fn_8019FF8C(group->sprite, 0x1ed3, &pos);
-                fn_801F93EC(self->text[3], pos.x, pos.y);
+                TexMgr_SetPos(self->text[3], pos.x, pos.y);
                 int row = self->row;
                 int column = self->column;
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItemRC(row, column));
@@ -830,13 +830,13 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         field = Item_GetDescriptorField8(item);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x17a4, field < 0 ? -1 : field + 0x17a3);
         fn_8019FF8C(self->groups[group]->sprite, 0x1ecd, &pos);
-        fn_801F93EC(self->texts[i][0], pos.x, pos.y);
+        TexMgr_SetPos(self->texts[i][0], pos.x, pos.y);
         fn_8019FF8C(self->groups[group]->sprite, 0x1ecf, &pos);
-        fn_801F93EC(self->texts[i][1], pos.x, pos.y);
+        TexMgr_SetPos(self->texts[i][1], pos.x, pos.y);
         fn_8019FF8C(self->groups[group]->sprite, 0x1ed1, &pos);
-        fn_801F93EC(self->texts[i][2], pos.x, pos.y);
+        TexMgr_SetPos(self->texts[i][2], pos.x, pos.y);
         fn_8019FF8C(self->groups[group]->sprite, 0x1ed3, &pos);
-        fn_801F93EC(self->texts[i][3], pos.x, pos.y);
+        TexMgr_SetPos(self->texts[i][3], pos.x, pos.y);
         TexMgr_SetTexture(self->texts[i][0], fn_8023DAA8(item));
         TexMgr_SetTexture(self->texts[i][1], Item_GetLocalizedAsset(item, 0));
         TexMgr_SetTexture(self->texts[i][2], Item_GetLocalizedAsset(item, 1));
@@ -873,7 +873,7 @@ ItemSelectState::ItemSelectState() {
  if(!isJapanese())TexMgr_SetTexture(auxBuffer,"\x83\x41\x83\x43\x83\x65\x83\x80\x82\xf0\x82\x52\x82\xc2\x91\x49\x82\xf1\x82\xc5\x89\xba\x82\xb3\x82\xa2");
  else {*(float *)(auxBuffer->data+0x22c)=lbl_806DB928;TexMgr_SetTexture(auxBuffer,"3 items will be selected");}
  *(int *)(auxBuffer->data+0x18)=1;
- fn_801F93EC(auxBuffer,lbl_806DB92C,lbl_806DB930);fn_801F8E90(auxBuffer);
+ TexMgr_SetPos(auxBuffer,lbl_806DB92C,lbl_806DB930);TexMgr_ApplyAlign(auxBuffer);
  *(unsigned int *)(auxBuffer->data+0x20)=0xffffff00;
  unsigned int *table; float *ys; PlayerData *player; int row; int col;
  table=(unsigned int *)ItemSelectState_rodata_803DC180;
@@ -1078,7 +1078,7 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
         cursor->text[0] = new TextManager;
         TexMgr_SetTexture(cursor->text[0], lbl_806DB8F8);
         *(float *)(cursor->text[0]->data + 0x22c) = lbl_806DB8A0;
-        fn_801F8E90(cursor->text[0]);
+        TexMgr_ApplyAlign(cursor->text[0]);
     }
     choice->phase = 0;
     choice->active = 1;

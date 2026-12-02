@@ -918,30 +918,30 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    lwz r3, 0x1bc(r29)
 -    lfs f1, lbl_806D8288(r2)
 -    lfs f2, lbl_806D80D0(r2)
--    bl fn_801F93EC
+-    bl TexMgr_SetPos
 -    lfs f1, lbl_806D8068(r2)
 -    lwz r3, 0x1bc(r29)
 -    fmr f2, f1
--    bl fn_801F93D0
--    bl fn_801F8E58
+-    bl TexMgr_SetScale
+-    bl TextRenderer_GetInstance
 -    lwz r4, 0x1bc(r29)
 -    li r5, 0x0
--    bl fn_801F8A34
+-    bl TextRenderer_Draw
 -    lwz r3, 0x1bc(r29)
 -    lfs f1, lbl_806D8288(r2)
 -    lfs f2, lbl_806D828C(r2)
 -    addi r3, r3, 0x230
--    bl fn_801F93EC
+-    bl TexMgr_SetPos
 -    lfs f1, lbl_806D8068(r2)
 -    lwz r3, 0x1bc(r29)
 -    fmr f2, f1
 -    addi r3, r3, 0x230
--    bl fn_801F93D0
--    bl fn_801F8E58
+-    bl TexMgr_SetScale
+-    bl TextRenderer_GetInstance
 -    lwz r4, 0x1bc(r29)
 -    li r5, 0x0
 -    addi r4, r4, 0x230
--    bl fn_801F8A34
+-    bl TextRenderer_Draw
 -    fn_80154304_L_80154E64:
 -    lwz r3, 0x18(r29)
 -    addi r4, r1, 0x3c
@@ -1295,12 +1295,12 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +            fn_80169468(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        }
-+        fn_801F93EC(self->arr, 280.0f, 16.0f);
-+        fn_801F93D0(self->arr, 1.0f, 1.0f);
-+        fn_801F8A34(fn_801F8E58(), self->arr, 0);
-+        fn_801F93EC((char *)self->arr + 0x230, 280.0f, 32.0f);
-+        fn_801F93D0((char *)self->arr + 0x230, 1.0f, 1.0f);
-+        fn_801F8A34(fn_801F8E58(), (char *)self->arr + 0x230, 0);
++        TexMgr_SetPos(self->arr, 280.0f, 16.0f);
++        TexMgr_SetScale(self->arr, 1.0f, 1.0f);
++        TextRenderer_Draw(TextRenderer_GetInstance(), self->arr, 0);
++        TexMgr_SetPos((char *)self->arr + 0x230, 280.0f, 32.0f);
++        TexMgr_SetScale((char *)self->arr + 0x230, 1.0f, 1.0f);
++        TextRenderer_Draw(TextRenderer_GetInstance(), (char *)self->arr + 0x230, 0);
 +    }
 +    {
 +        VfxVec eye;

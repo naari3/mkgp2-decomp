@@ -3256,7 +3256,7 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960"
   },
-  "src/game/fn_801F9AAC.cpp": {
+  "src/game/ModelBank_Destroy.cpp": {
     "__dt__8GXObjectFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -7866,7 +7866,7 @@
     "__dt__13CreditBase162Fv": "__dt__17clCSPartsYNWindowFv",
     "__vt__14CreditChild162": "__vt__19clCSPartsYNWindowNR"
   },
-  "src/game/fn_801F8A34.cpp": {
+  "src/game/TextRenderer_Draw.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "@85": "@etb_80017688",
@@ -7888,7 +7888,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/fn_801F9B64.cpp": {
+  "src/game/ModelBank_GetInstance.cpp": {
     "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -11503,8 +11503,8 @@
     "GetDisplayContext_p9": "GetDisplayContext",
     "lbl_806D3160_p15": "lbl_806D3160",
     "TexMgr_SetTexture_p22": "TexMgr_SetTexture",
-    "fn_801F93EC_p22": "fn_801F93EC",
-    "fn_801F8A34_p22": "fn_801F8A34",
+    "fn_801F93EC_p22": "TexMgr_SetPos",
+    "fn_801F8A34_p22": "TextRenderer_Draw",
     "lbl_806CEFC8_p23": "PCBCheckRecv_data_806CEFC8",
     "lbl_806D11AC_p23": "PCBComm_Init_bss_806D11AC",
     "lbl_806D11A0_p23": "g_ringWriteIdx",

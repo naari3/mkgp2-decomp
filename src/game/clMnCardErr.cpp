@@ -19,8 +19,8 @@ extern const float lbl_806DA838;
 extern const float lbl_806DA83C;
 extern PlayerData g_playerData;
 void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int mode);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int mode);
 void card_eject_init(void);
 void PlayerData_Reset(PlayerData *data, int mode);
 }
@@ -35,11 +35,11 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
         TexMgr_SetTexture(&texts[0], "\214W\210\365\202\360\214\304\202\361\202\305\202\255\202\276\202\263\202\242");
     } else {
         x = lbl_806DA834;
-        fn_801F8FCC(&texts[0], 1);
+        TexMgr_SetAlign(&texts[0], 1);
         TexMgr_SetTexture(&texts[0], "Please call an attendant");
-        fn_801F8E90(&texts[0]);
+        TexMgr_ApplyAlign(&texts[0]);
     }
-    fn_801F93EC(&texts[0], x, lbl_806DA830);
+    TexMgr_SetPos(&texts[0], x, lbl_806DA830);
     texts[1].visible = 1;
     if (g_cardErrorAction == 5) {
         if (isJapanese() == 0) {
@@ -47,22 +47,22 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
             TexMgr_SetTexture(&texts[1], "\203J\201[\203h\202\252\202\240\202\350\202\334\202\271\202\361");
         } else {
             x = lbl_806DA834;
-            fn_801F8FCC(&texts[1], 1);
+            TexMgr_SetAlign(&texts[1], 1);
             TexMgr_SetTexture(&texts[1], "CARD EMPTY");
-            fn_801F8E90(&texts[1]);
+            TexMgr_ApplyAlign(&texts[1]);
         }
-        fn_801F93EC(&texts[1], x, lbl_806DA83C);
+        TexMgr_SetPos(&texts[1], x, lbl_806DA83C);
     } else {
         if (isJapanese() == 0) {
             x = lbl_806DA830;
             TexMgr_SetTexture(&texts[1], "\203G\203\211\201[\203R\201[\203h\201FE%02d", g_cardErrorCode);
         } else {
             x = lbl_806DA834;
-            fn_801F8FCC(&texts[1], 1);
+            TexMgr_SetAlign(&texts[1], 1);
             TexMgr_SetTexture(&texts[1], "ERROR CODE\201FE%02d", g_cardErrorCode);
-            fn_801F8E90(&texts[1]);
+            TexMgr_ApplyAlign(&texts[1]);
         }
-        fn_801F93EC(&texts[1], x, lbl_806DA83C);
+        TexMgr_SetPos(&texts[1], x, lbl_806DA83C);
     }
 }
 
@@ -75,8 +75,8 @@ void clMnCardErr::Finish() {
 }
 
 void clMnCardErr::Update() {
-    fn_801F8A34(fn_801F8E58(), &texts[0], 7);
-    fn_801F8A34(fn_801F8E58(), &texts[1], 7);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &texts[0], 7);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &texts[1], 7);
 }
 
 void clMnCardErr::Draw() {

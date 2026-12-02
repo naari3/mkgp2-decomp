@@ -4,8 +4,8 @@
 extern "C" {
 void fn_801A0004(void *);
 void fn_8023CD54(void *);
-void *fn_801F8E58();
-void fn_801F8A34(void *, void *, int);
+void *TextRenderer_GetInstance();
+void TextRenderer_Draw(void *, void *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void fn_80169C44();
 void PcbSlot_ResetScratchAreas();
@@ -355,13 +355,13 @@ int clFlowTaPlease::Update() {
     float pos[12]; // Complete 0x30-byte sprite node record.
     RumbleUpdate();
     fn_8019FF8C(self->sprite, *self->params[0], pos);
-    fn_801F93EC(self->text, pos[0], pos[1]);
+    TexMgr_SetPos(self->text, pos[0], pos[1]);
     fn_8019FF8C(self->sprite, *self->params[1], pos);
-    fn_801F93EC(self->texts[0], pos[0], pos[1]);
+    TexMgr_SetPos(self->texts[0], pos[0], pos[1]);
     fn_8019FF8C(self->sprite, *self->params[2], pos);
-    fn_801F93EC(self->texts[1], pos[0], pos[1]);
+    TexMgr_SetPos(self->texts[1], pos[0], pos[1]);
     fn_8019FF8C(self->sprite, *self->params[3], pos);
-    fn_801F93EC(self->texts[2], pos[0], pos[1]);
+    TexMgr_SetPos(self->texts[2], pos[0], pos[1]);
     Sprite_AdvanceAnim(self->sprite, lbl_806D9EB0);
     fn_8023CDA8(self->prompt.p);
     C8SpriteBox *badge = self->box.p;
@@ -398,10 +398,10 @@ void clFlowTaPlease::Draw()
     if (self->box.p->enabled) {
         fn_801A0004(self->box.p->sprite);
     }
-    mgr = fn_801F8E58();
-    fn_801F8A34(mgr, self->text, 5);
+    mgr = TextRenderer_GetInstance();
+    TextRenderer_Draw(mgr, self->text, 5);
     for (i = 0; i < 3; i++) {
-        fn_801F8A34(mgr, self->texts[i], 5);
+        TextRenderer_Draw(mgr, self->texts[i], 5);
     }
     if (self->flag == 1) {
         ResCtrl ctrl;

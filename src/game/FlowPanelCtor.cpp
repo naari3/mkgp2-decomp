@@ -34,7 +34,7 @@ FlowPanel::FlowPanel() {
         TexMgr_SetTexture(texts[i]->tm(), lbl_806DA1AC);
         texts[i]->tm()->scale = scale;
         texts[i]->tm()->visible = 1;
-        fn_801F93D0(texts[i]->tm(), spacing, spacing);
+        TexMgr_SetScale(texts[i]->tm(), spacing, spacing);
     }
     nextLayout = -1;
     queued = 0;

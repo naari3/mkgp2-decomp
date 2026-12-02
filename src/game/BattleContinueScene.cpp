@@ -205,10 +205,10 @@ inline void CoinPopupDetail::SetRect(float x0, float y0, float x1, float y1) {
     rect[3] = y1;
     SetXY((Sprite *)*fn_80146000(list04, 0), rect[0], rect[1]);
     SetXY((Sprite *)*fn_80146000(list04, 1), rect[2], rect[3]);
-    fn_801F93EC((TextManager *)*fn_80146000(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
-    fn_801F93EC((TextManager *)*fn_80146000(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
-    fn_801F93EC((TextManager *)*fn_80146000(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
-    fn_801F93EC((TextManager *)*fn_80146000(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
+    TexMgr_SetPos((TextManager *)*fn_80146000(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
+    TexMgr_SetPos((TextManager *)*fn_80146000(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
+    TexMgr_SetPos((TextManager *)*fn_80146000(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
+    TexMgr_SetPos((TextManager *)*fn_80146000(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
     SetXY(center, 0.5f * (rect[2] - rect[0]) + rect[0], 0.5f * (rect[3] - rect[1]) + rect[1]);
 }
 

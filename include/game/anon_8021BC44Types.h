@@ -413,12 +413,12 @@ void fn_801BDB60(NameEntry *n);
 void fn_801BE170(NameEntry *n);
 short fn_801D8DB4(int cup, int round, int idx);
 float fn_801D8D3C(int cup, int lng);
-void fn_801F8E90(TextSprite *t);
-void fn_801F8FCC(TextSprite *t, int mode);
+void TexMgr_ApplyAlign(TextSprite *t);
+void TexMgr_SetAlign(TextSprite *t, int mode);
 void fn_801F9014(TextSprite *t, const unsigned short *s, ...);
 void TexMgr_SetTexture(TextSprite *t, const char *s, ...);
 void TexMgr_Apply(TextSprite *t);
-void fn_801F93EC(void *t, float x, float y);
+void TexMgr_SetPos(void *t, float x, float y);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Start(ItemDisplay *d, int id);
 void fn_8020AAD4(ItemDisplay *d);
@@ -490,10 +490,10 @@ inline void CoinPopupDetail::SetRect(float x0, float y0, float x1, float y1) {
     rect[3] = y1;
     SetXY((Sprite *)*fn_80146000(list04, 0), rect[0], rect[1]);
     SetXY((Sprite *)*fn_80146000(list04, 1), rect[2], rect[3]);
-    fn_801F93EC(*fn_80146000(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
-    fn_801F93EC(*fn_80146000(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
-    fn_801F93EC(*fn_80146000(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
-    fn_801F93EC(*fn_80146000(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
+    TexMgr_SetPos(*fn_80146000(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
+    TexMgr_SetPos(*fn_80146000(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
+    TexMgr_SetPos(*fn_80146000(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
+    TexMgr_SetPos(*fn_80146000(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
     SetXY(center, 0.5f * (rect[2] - rect[0]) + rect[0], 0.5f * (rect[3] - rect[1]) + rect[1]);
 }
 
@@ -688,9 +688,9 @@ struct FadeText : FadeObj {
         tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
         tracks[4].Set(x, x, lbl_806DB07C);
         text.visible = 1;
-        fn_801F8FCC(&text, 1);
+        TexMgr_SetAlign(&text, 1);
         fn_801F9014(&text, s);
-        fn_801F8E90(&text);
+        TexMgr_ApplyAlign(&text);
         r = 0xFF;
         g = 0xFF;
         b = 0xFF;
@@ -701,9 +701,9 @@ struct FadeText : FadeObj {
         tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
         tracks[4].Set(x, x, lbl_806DB07C);
         text.visible = 1;
-        fn_801F8FCC(&text, 1);
+        TexMgr_SetAlign(&text, 1);
         TexMgr_SetTexture(&text, s);
-        fn_801F8E90(&text);
+        TexMgr_ApplyAlign(&text);
         r = 0xFF;
         g = 0xFF;
         b = 0xFF;
@@ -713,7 +713,7 @@ struct FadeText : FadeObj {
     virtual void _keyT();
     void SetSpacing(float sp) {
         text.spacing = sp;
-        fn_801F8E90(&text);
+        TexMgr_ApplyAlign(&text);
     }
 };
 

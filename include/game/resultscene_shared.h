@@ -618,9 +618,9 @@ void fn_8015E48C(Obj8015E48C *o) ;
 
 extern void fn_8023CD54(void *p);
 extern void fn_8019FF8C(void *obj, int id, float *out);
-extern void fn_801F93EC(void *t, float x, float y);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *a, void *b, int c);
+extern void TexMgr_SetPos(void *t, float x, float y);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *a, void *b, int c);
 extern void ChoicePanel_Draw(CoinPopupDetail *p);
 extern void fn_801678FC(int mode, float r, float g, float b, float a);
 
@@ -861,8 +861,8 @@ extern const float lbl_806D87C8;
 extern const float lbl_806D87C4;
 extern const float lbl_806D8848;
 extern const float lbl_806D87F4;
-extern void fn_801F93D0(void *t, float sx, float sy);
-extern void fn_801F93C8(void *t, float angle);
+extern void TexMgr_SetScale(void *t, float sx, float sy);
+extern void TexMgr_SetAngle(void *t, float angle);
 
 void ChoicePanel_PlaceTexts(CoinPopupDetail *o) ;
 }
@@ -871,7 +871,7 @@ void ChoicePanel_PlaceTexts(CoinPopupDetail *o) ;
 extern "C" {
 extern int CreditMgr_GetCreditCount(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
-extern void fn_801F8E90(void *text);
+extern void TexMgr_ApplyAlign(void *text);
 extern void fn_8019FF6C(void *sprite, int enabled);
 extern InputState *g_pInputState;
 
@@ -927,7 +927,7 @@ void fn_8015E1E8(ResultPartBUpdate *o) ;
 extern "C" {
 extern const float lbl_806D8818, lbl_806D881C, lbl_806D8850, lbl_806D8854;
 extern const float lbl_806D8804, lbl_806D87FC, lbl_806D8800;
-extern void fn_801F8FCC(void *text, int mode);
+extern void TexMgr_SetAlign(void *text, int mode);
 }
 
 
@@ -988,11 +988,11 @@ static inline void RSDetail_Layout(CoinPopupDetail *d) {
         float dx = (const volatile float &)d->offs[0][0];
         float y = (const volatile float &)d->ay;
         float dy = (const volatile float &)d->offs[0][1];
-        fn_801F93EC(label, x + dx, y + dy);
+        TexMgr_SetPos(label, x + dx, y + dy);
     }
-    fn_801F93EC(*fn_80146000(&d->bufs, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
-    fn_801F93EC(*fn_80146000(&d->bufs, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
-    fn_801F93EC(*fn_80146000(&d->bufs, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
+    TexMgr_SetPos(*fn_80146000(&d->bufs, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
+    TexMgr_SetPos(*fn_80146000(&d->bufs, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
+    TexMgr_SetPos(*fn_80146000(&d->bufs, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
     {
         float k = lbl_806D8820;
         PopupSprite_SetPos((PopupSprite *)d->h60.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);

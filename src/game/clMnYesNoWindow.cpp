@@ -110,9 +110,9 @@ extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
 float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 void fn_80270C78(void *arr, void *dtor);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
@@ -144,9 +144,9 @@ extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
 float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 void fn_80270C78(void *arr, void *dtor);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
@@ -236,9 +236,9 @@ extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
 float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 void fn_80270C78(void *arr, void *dtor);
 extern const float lbl_806DAB58;
 extern const float lbl_806DAB5C;
@@ -264,9 +264,9 @@ extern const float lbl_803C26AC[3];
 
 extern "C" {
 float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 extern unsigned char lbl_80598A60[];
@@ -338,9 +338,9 @@ static inline void DrawBackground(clMnSelYes *button) {
 
 extern "C" {
 float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 extern unsigned char lbl_80598A60[];
@@ -379,9 +379,9 @@ extern const float lbl_803C2694[3];
 
 extern "C" {
 float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 extern unsigned char lbl_80598A60[];
@@ -423,9 +423,9 @@ extern const float lbl_803C2694[3];
 
 extern "C" {
 float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 extern unsigned char lbl_80598A60[];
@@ -466,9 +466,9 @@ extern const float lbl_803C2694[3];
 
 extern "C" {
 float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 extern unsigned char lbl_80598A60[];
@@ -880,9 +880,9 @@ void clMnSelYes::DrawCredits() {
     for (int i = 0; i < 2; i++) {
         float dy = (float)(i * 0x1C);
         texts[i].color = col;
-        fn_801F93EC(&texts[i], scaleX * tx + (x + slideX), scaleY * (dy + oy) + (y + slideY));
-        fn_801F93D0(&texts[i], scaleX, scaleY);
-        fn_801F8A34(fn_801F8E58(), &texts[i], lay);
+        TexMgr_SetPos(&texts[i], scaleX * tx + (x + slideX), scaleY * (dy + oy) + (y + slideY));
+        TexMgr_SetScale(&texts[i], scaleX, scaleY);
+        TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], lay);
     }
 }
 
@@ -974,9 +974,9 @@ void clMnSelNo::DrawLabel() {
         oy = lbl_803C26AC[2] + oy;
         for (int i = 0; i < 2; i++) {
             texts[i].color = col;
-            fn_801F93EC(&texts[i], scaleX * tx + (x + slideX), scaleY * TextRow((float)(i * 0x1C), oy) + (y + slideY));
-            fn_801F93D0(&texts[i], scaleX, scaleY);
-            fn_801F8A34(fn_801F8E58(), &texts[i], lay);
+            TexMgr_SetPos(&texts[i], scaleX * tx + (x + slideX), scaleY * TextRow((float)(i * 0x1C), oy) + (y + slideY));
+            TexMgr_SetScale(&texts[i], scaleX, scaleY);
+            TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], lay);
         }
     }
 }

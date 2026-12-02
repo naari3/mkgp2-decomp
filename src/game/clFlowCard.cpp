@@ -229,13 +229,13 @@ void fn_8011FAB8(void);
 void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void fn_801A0004(Sprite *s);
 unsigned char Sprite_AdvanceAnim(Sprite *s, float step);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *mgr, void *t, int layer);
-void fn_801F8E90(void *t);
-void fn_801F8FCC(void *t, int mode);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *mgr, void *t, int layer);
+void TexMgr_ApplyAlign(void *t);
+void TexMgr_SetAlign(void *t, int mode);
 void fn_801F9014(void *t, const char *s, ...);
-void fn_801F93D0(void *t, float sx, float sy);
-void fn_801F93EC(void *t, float x, float y);
+void TexMgr_SetScale(void *t, float sx, float sy);
+void TexMgr_SetPos(void *t, float x, float y);
 void TexMgr_SetTexture(void *t, const char *s, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 
@@ -412,9 +412,9 @@ struct clStringNode : clMenuNode {
         tracks[3].Set(x, x, lbl_806D9A34);
         tracks[4].Set(y, y, lbl_806D9A34);
         text.visible = 1;
-        fn_801F8FCC(&text, 1);
+        TexMgr_SetAlign(&text, 1);
         fn_801F9014(&text, s);
-        fn_801F8E90(&text);
+        TexMgr_ApplyAlign(&text);
         r = 0xFF;
         g = 0xFF;
         b = 0xFF;
@@ -423,7 +423,7 @@ struct clStringNode : clMenuNode {
     }
     void SetSpacing(int spacing) {
         text.spacing = spacing;
-        fn_801F8E90(&text);
+        TexMgr_ApplyAlign(&text);
     }
     ~clStringNode();
     void Draw();
@@ -443,23 +443,23 @@ typedef nsMenuUtil::clStringNode TextNode;
         rc.SetColor(0xFF);                                              \
         SpriteHandle_DrawOnce(&rc, 6);                                            \
         TextSprite t;                                                   \
-        fn_801F8FCC(&t, 1);                                             \
+        TexMgr_SetAlign(&t, 1);                                             \
         t.visible = 1;                                                  \
         t.spacing = lbl_806D9A38;                                       \
         t.color = 0xFFFFFFFF;                                           \
-        fn_801F93EC(&t, lbl_806D9A2C, lbl_806D9A30);                    \
+        TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A30);                    \
         TexMgr_SetTexture(&t, GetTextureByIdAndLang(0x99, -1));         \
-        fn_801F8E90(&t);                                                \
-        fn_801F8A34(fn_801F8E58(), &t, 7);                              \
-        fn_801F93EC(&t, lbl_806D9A2C, lbl_806D9A3C);                    \
+        TexMgr_ApplyAlign(&t);                                                \
+        TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
+        TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A3C);                    \
         TexMgr_SetTexture(&t, TEX);                                     \
-        fn_801F8E90(&t);                                                \
-        fn_801F8A34(fn_801F8E58(), &t, 7);                              \
+        TexMgr_ApplyAlign(&t);                                                \
+        TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
         if (COND) {                                                     \
-            fn_801F93EC(&t, lbl_806D9A2C, lbl_806D9A40);                \
+            TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A40);                \
             TexMgr_SetTexture(&t, lbl_806D9A44, CODE);                         \
-            fn_801F8E90(&t);                                            \
-            fn_801F8A34(fn_801F8E58(), &t, 7);                          \
+            TexMgr_ApplyAlign(&t);                                            \
+            TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                          \
         }                                                               \
     }
 
@@ -3257,7 +3257,7 @@ extern "C" void CardBuy_Draw(CardBuy *self) {
 nsMenuUtil::clStringNode::~clStringNode() {}
 
 void nsMenuUtil::clStringNode::Draw() {
-    fn_801F93EC(&text, tracks[3].value, tracks[4].value);
+    TexMgr_SetPos(&text, tracks[3].value, tracks[4].value);
     if (tracks[0].active == 1) {
         text.color = PackColor(r, g, b, (int)(lbl_806D9A68 * tracks[0].value));
     }
@@ -3269,8 +3269,8 @@ void nsMenuUtil::clStringNode::Draw() {
     if (tracks[2].active == 1) {
         sy = tracks[2].value;
     }
-    fn_801F93D0(&text, sx * scale, sy * scale);
-    fn_801F8A34(fn_801F8E58(), &text, layer);
+    TexMgr_SetScale(&text, sx * scale, sy * scale);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &text, layer);
 }
 
 CardEntry::CardEntry(unsigned char items)
@@ -3288,10 +3288,10 @@ CardEntry::CardEntry(unsigned char items)
     p->SetButton(0, p->ax, ay);
     by = p->by; bx = p->bx;
     p->SetButton(1, bx, by);
-    fn_801F93EC(p->labels.at(0), p->ax + p->labelOfs[0][0], p->ay + p->labelOfs[0][1]);
-    fn_801F93EC(p->labels.at(1), p->ax + p->labelOfs[1][0], p->ay + p->labelOfs[1][1]);
-    fn_801F93EC(p->labels.at(2), p->bx + p->labelOfs[2][0], p->by + p->labelOfs[2][1]);
-    fn_801F93EC(p->labels.at(3), p->bx + p->labelOfs[3][0], p->by + p->labelOfs[3][1]);
+    TexMgr_SetPos(p->labels.at(0), p->ax + p->labelOfs[0][0], p->ay + p->labelOfs[0][1]);
+    TexMgr_SetPos(p->labels.at(1), p->ax + p->labelOfs[1][0], p->ay + p->labelOfs[1][1]);
+    TexMgr_SetPos(p->labels.at(2), p->bx + p->labelOfs[2][0], p->by + p->labelOfs[2][1]);
+    TexMgr_SetPos(p->labels.at(3), p->bx + p->labelOfs[3][0], p->by + p->labelOfs[3][1]);
     float cx = p->ax + 0.5f * (p->bx - p->ax);
     float cy = p->ay + 0.5f * (p->by - p->ay);
     Sprite *c = p->cursor;

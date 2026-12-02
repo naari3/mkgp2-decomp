@@ -48,7 +48,7 @@ void fn_8013A6F8(void);
 void fn_80138D48(void);
 const char *GetCollisionFilename(void);
 void Collision_SetGlobalData(void *data, int arg);
-void fn_801F98E8(DemoCollision *c, int del);
+void HeapBuffer_Destroy(DemoCollision *c, int del);
 void CoinSystem_Init(CoinSet *coins, int arg);
 }
 
@@ -171,7 +171,7 @@ clCGameDemoYI::~clCGameDemoYI() {
     SetPlayerCarObject(0);
     SetCourseScene3D(0);
     delete scene;
-    fn_801F98E8(collision, 1);
+    HeapBuffer_Destroy(collision, 1);
     Object_DtorWithGXSync(normal, 1);
     VisualEffectHolder_Dtor(tornado, 1);
     KartDriver_Dtor(driver, 1);

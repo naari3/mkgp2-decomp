@@ -19,9 +19,9 @@ struct FKPositionPanel {
 };
 extern "C" {
 extern const FKPosition lbl_8039FC60[];
-void fn_801F93EC(TextManager *, float, float);
+void TexMgr_SetPos(TextManager *, float, float);
 }
-static inline void FKPlaceText(TextManager *t, FKPosition p) { fn_801F93EC(t,p.x,p.y); }
+static inline void FKPlaceText(TextManager *t, FKPosition p) { TexMgr_SetPos(t,p.x,p.y); }
 static inline FKPosition FKOffset(float x,float y,const FKPosition &b) { FKPosition r; r.x=x+b.x; r.y=y+b.y; return r; }
 
 /* fakematch (permuter): copy the Y word before the X word in MWCC's
@@ -50,7 +50,7 @@ static inline FKTextPosition FKTextOffset(float x, float y, const FKPosition &of
 }
 
 static inline void FKPlaceText(TextManager *text, FKTextPosition position) {
-    fn_801F93EC(text, position.x, position.y);
+    TexMgr_SetPos(text, position.x, position.y);
 }
 
 #endif

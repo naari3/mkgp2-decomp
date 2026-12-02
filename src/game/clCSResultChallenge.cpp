@@ -104,8 +104,8 @@ void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
 void fn_8014017C(void *p);
-void fn_801F8A34(void *ctx, void *tm, int layer);
-void *fn_801F8E58(void);
+void TextRenderer_Draw(void *ctx, void *tm, int layer);
+void *TextRenderer_GetInstance(void);
 extern const float lbl_806D7C74;
 extern const float lbl_806D7C78;
 extern const float lbl_806D7C7C;
@@ -149,8 +149,8 @@ extern const float lbl_806D7C98;
 extern void __dt__16clCTaskInterfaceFv();
 extern "C" void DebugPrintf(const char *, ...);
 extern void __construct_array();
-void fn_801F8E90(void *);
-void fn_801F93EC(void *, float, float);
+void TexMgr_ApplyAlign(void *);
+void TexMgr_SetPos(void *, float, float);
 int isJapanese(void);
 extern unsigned long strlen(const char *);
 extern const float lbl_806D7C9C;
@@ -331,7 +331,7 @@ extern void fn_8013C26C();
 extern void fn_801685A4();
 void fn_80168798(void *obj, const char *s, float x, float y, float a, ...);
 void fn_801695E0(void *obj, int id, int flag, float x, float y, float a);
-extern void fn_801F93D0();
+extern void TexMgr_SetScale();
 const char *fn_8023DAA8(int item);
 extern const float lbl_806D7E58;
 extern unsigned int lbl_806D7E5C;
@@ -966,10 +966,10 @@ inline void ResTrio_Draw(ResTrio *t, int layer) {
 
 inline void HudResSet_Draw(HudResSet *res) {
     int i;
-    void *ctx = fn_801F8E58();
+    void *ctx = TextRenderer_GetInstance();
     ResTrio_Draw(&res->tail, res->layer);
     for (i = 0; i < 3; i++) {
-        fn_801F8A34(ctx, &res->texts[i], res->layer);
+        TextRenderer_Draw(ctx, &res->texts[i], res->layer);
     }
     for (i = 0; i < 11; i++) {
         SpriteHandle_DrawOnce(&res->res[i], res->layer);
@@ -1177,7 +1177,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         res[i].SetColors(0xFFFFFF00);
     }
     TexMgr_SetTexture((TextManager *)&texts[0], GetTextureByIdAndLang(0x8A, -1));
-    fn_801F93EC(&texts[0], lbl_806D7CBC, lbl_806D7CAC);
+    TexMgr_SetPos(&texts[0], lbl_806D7CBC, lbl_806D7CAC);
     if (idx == 1 || idx == 6) {
         flagC = 0;
         TexMgr_SetTexture((TextManager *)&texts[1], (const char *)lbl_806D7CC0);
@@ -1188,7 +1188,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         res[8].resId = 0x1ECD;
         res[9].resId = 0x1ECD;
         res[10].resId = 0x1ECD;
-        fn_801F93EC(&texts[0], lbl_806D7CBC, lbl_806D7C90);
+        TexMgr_SetPos(&texts[0], lbl_806D7CBC, lbl_806D7C90);
         res[1].Show(lbl_806D7CB0, lbl_806D7CC4, lbl_806D7C38);
         res[3].Show(lbl_806D7CB0, lbl_806D7CC4, lbl_806D7C38);
         res[2].Show(lbl_806D7CB8, lbl_806D7CC4, lbl_806D7C38);
@@ -1207,7 +1207,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         m = n;
         if (!isJapanese()) m = n * 2;
         x0 = lbl_806D7C7C - lbl_806D7CCC * (w * (float)(len1 + m + len2 + 1));
-        fn_801F93EC(&texts[1], x0, lbl_806D7CD0);
+        TexMgr_SetPos(&texts[1], x0, lbl_806D7CD0);
         x = (float)(len1 + 1) * w + x0;
         switch (n) {
         case 3:
@@ -1223,7 +1223,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
             res[10].Show(x, lbl_806D7CD0, lbl_806D7C38);
             x += (float)m * w / (float)n;
         }
-        fn_801F93EC(&texts[2], x, lbl_806D7CD0);
+        TexMgr_SetPos(&texts[2], x, lbl_806D7CD0);
         TexMgr_SetTexture((TextManager *)&texts[1], GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
         TexMgr_SetTexture((TextManager *)&texts[2], GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
     }
@@ -1233,7 +1233,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     for (i = 0; i < 3; i++) {
         texts[i].color = 0xFFFFFF00;
         texts[i].x18 = 1;
-        fn_801F8E90(&texts[i]);
+        TexMgr_ApplyAlign(&texts[i]);
     }
 }
 #pragma use_lmw_stmw reset

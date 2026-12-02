@@ -43,9 +43,9 @@ void fn_8020A734(FlowFader *fader, int frames, float from, float to);
 void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
 float fn_8020A6CC(FlowFader *fader);
 int fn_8020A788(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 void DebugPrintf(const char *fmt, ...);
 void PreloadResource(int id);
 void ReleaseResource(int id);
@@ -1275,8 +1275,8 @@ static inline void LayoutPopupTexts(clMnPopup *popup, float s, int &line) {
     float base = -40.0f;
     for (line = 0; line < 4; cursor.Next(), ++line) {
         float yy = s * (base + (float)cursor.dy);
-        fn_801F93EC(cursor.Get(popup->texts), popup->x + ox, popup->y + yy);
-        fn_801F93D0(cursor.Get(popup->texts), ts, ts);
+        TexMgr_SetPos(cursor.Get(popup->texts), popup->x + ox, popup->y + yy);
+        TexMgr_SetScale(cursor.Get(popup->texts), ts, ts);
     }
 }
 
@@ -1711,7 +1711,7 @@ void clMnPopup::Draw() {
                 SpriteHandle_DrawOnce(&ctrls[3], layer);
             }
             for (i = 0; i < 4; i++) {
-                fn_801F8A34(fn_801F8E58(), &texts[i], layer);
+                TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], layer);
             }
         }
     }

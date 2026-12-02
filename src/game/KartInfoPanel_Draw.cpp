@@ -6,11 +6,11 @@ static inline void FKDrawText(FKDrawView *self,FKDrawPart *part,unsigned char r,
     const char *s=part->text;
     TextManager t;
     TexMgr_SetTexture(&t,s);
-    fn_801F93EC(&t,x,y);
+    TexMgr_SetPos(&t,x,y);
     unsigned char a=(int)(lbl_806DA190*self->alpha);
     t.scale=lbl_806DA194;
     t.color=FKColor(r,g,b,a);
-    fn_801F8A34(fn_801F8E58(),&t,self->layer);
+    TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
 static inline void FKDrawWhiteText(FKDrawView *self,FKDrawPart *part) {
     float y=self->y+part->y;
@@ -18,11 +18,11 @@ static inline void FKDrawWhiteText(FKDrawView *self,FKDrawPart *part) {
     const char *s=part->text;
     TextManager t;
     TexMgr_SetTexture(&t,s);
-    fn_801F93EC(&t,x,y);
+    TexMgr_SetPos(&t,x,y);
     int a=(int)(lbl_806DA190*self->alpha);
     t.scale=lbl_806DA194;
     t.color=__rlwimi(0xFFFFFF00U,a,0,24,31);
-    fn_801F8A34(fn_801F8E58(),&t,self->layer);
+    TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
 extern "C" void KartInfoPanel_Draw(FKDrawView *self) {
     fn_801A0004(self->sprite);

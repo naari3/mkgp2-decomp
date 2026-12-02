@@ -36,7 +36,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     text = new TextSprite;
     text->visible = 1;
     TexMgr_SetTexture((TextManager *)text, GetTextureByIdAndLang(0x74, -1));
-    fn_801F93EC(text->tm(), scroll, lbl_806DB374);
+    TexMgr_SetPos(text->tm(), scroll, lbl_806DB374);
     prompt = new SceneObj(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
     fn_8023CD3C(prompt, lbl_806DB38C, lbl_806DB390);
     fn_8023CCF8(prompt, lbl_806DB394, lbl_806DB398);
@@ -44,11 +44,11 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     fn_8023CCCC(prompt, lbl_806DB3A0, lbl_806DB398);
     fn_8023CEB4(prompt);
     fn_8023CFD4(prompt);
-    fn_801F8FCC(text->tm(), 2);
-    fn_801F8E90(text->tm());
+    TexMgr_SetAlign(text->tm(), 2);
+    TexMgr_ApplyAlign(text->tm());
     scrollMin = -text->width;
-    fn_801F8FCC(text->tm(), 0);
-    fn_801F8E90(text->tm());
+    TexMgr_SetAlign(text->tm(), 0);
+    TexMgr_ApplyAlign(text->tm());
     SetSyncTarget(0x31);
     SetLocalPcbRole(5);
     PlayStats_IncSinglePlayJoin();

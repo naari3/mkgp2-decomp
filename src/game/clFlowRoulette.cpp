@@ -82,8 +82,8 @@ void ItemDisplay_Destroy();
 unsigned char PreloadResource(int);
 void TexMgr_SetTexture(TexMgr *, const char *, ...);
 void TexMgr_Apply(TexMgr *);
-void fn_801F8E90(TexMgr *);
-void fn_801F93EC(TexMgr *, float, float);
+void TexMgr_ApplyAlign(TexMgr *);
+void TexMgr_SetPos(TexMgr *, float, float);
 void SpriteGroup_CreateOrInit(SpriteAnimHandle **, const int *, int, float, float);
 void SpriteAnimParamBlock_Reload(SpriteAnimHandle *, int);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *, int, int);
@@ -102,8 +102,8 @@ void fn_8019FF6C(Sprite *, int);
 unsigned char fn_8019FF8C(Sprite *, int, SpriteNodeInfo *);
 void fn_801A0004(Sprite *);
 void fn_801A0550(Sprite *);
-void fn_801F8A34(void *, void *, int);
-void *fn_801F8E58(void);
+void TextRenderer_Draw(void *, void *, int);
+void *TextRenderer_GetInstance(void);
 void fn_8020AC34(void *);
 int fn_8023D844(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
@@ -281,7 +281,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
         SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ED3, 0x1ECD);
         for (int j = 0; j < 4; ++j) {
             textures[i][j]->color = 0xFFFFFF00;
-            fn_801F8E90(textures[i][j]);
+            TexMgr_ApplyAlign(textures[i][j]);
         }
     }
     ResCtrl local;
@@ -470,9 +470,9 @@ void clFlowRoulette::Draw() {
     for (k = 0; k < 5; k++) {
         if (this->groups[k]) fn_801A0004(this->groups[k]->sprite);
     }
-    ctx = fn_801F8E58();
+    ctx = TextRenderer_GetInstance();
     for (i = 0; i < 3; i++) {
-        for (j = 0; j < 4; j++) fn_801F8A34(ctx, this->textures[i][j], 5);
+        for (j = 0; j < 4; j++) TextRenderer_Draw(ctx, this->textures[i][j], 5);
     }
     fn_8023CD54(this->child.payload);
     fn_8020AC34(ItemDisplay_GetOrCreate());
@@ -582,13 +582,13 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     Sprite_SetAnimTime(sprite, fn_8019FEBC(sprite));
 
     fn_8019FF8C(this->groups[slot]->sprite, 0x1ECD, &pos);
-    fn_801F93EC(this->textures[slot][0], pos.x, pos.y);
+    TexMgr_SetPos(this->textures[slot][0], pos.x, pos.y);
     fn_8019FF8C(this->groups[slot]->sprite, 0x1ECF, &pos);
-    fn_801F93EC(this->textures[slot][1], pos.x, pos.y);
+    TexMgr_SetPos(this->textures[slot][1], pos.x, pos.y);
     fn_8019FF8C(this->groups[slot]->sprite, 0x1ED1, &pos);
-    fn_801F93EC(this->textures[slot][2], pos.x, pos.y);
+    TexMgr_SetPos(this->textures[slot][2], pos.x, pos.y);
     fn_8019FF8C(this->groups[slot]->sprite, 0x1ED3, &pos);
-    fn_801F93EC(this->textures[slot][3], pos.x, pos.y);
+    TexMgr_SetPos(this->textures[slot][3], pos.x, pos.y);
 
     Sprite_SetAnimTime(this->groups[slot]->sprite, savedTime);
     SpriteAnimParamBlock_SetAnimParamCached(this->groups[slot], 0x1ECF, 0x1ECD);

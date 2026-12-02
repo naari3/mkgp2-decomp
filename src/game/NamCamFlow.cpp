@@ -174,7 +174,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     else if (VBlankValue_Get() == 1) camera = 0;
     else camera = 1;
     SetSyncTarget(19);
-    fn_801F8E58();
+    TextRenderer_GetInstance();
     PreloadResource(0x50B);
     PreloadResource(0x50C);
     PreloadResource(0x68C);
@@ -189,26 +189,26 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     }
     text = new NamCamText[3];
     text->visible = 1;
-    fn_801F93EC(text, lbl_806DA570[0], lbl_806DA570[1]);
+    TexMgr_SetPos(text, lbl_806DA570[0], lbl_806DA570[1]);
     if (Sci2Card_GetByteFlag1224()) fn_801F9014(text, &g_playerData);
     else TexMgr_SetTexture(text, lbl_806DA5AC);
     text[1].color = 0xFFFFFFBF;
-    fn_801F93D0(text + 1, lbl_806DA5B0, lbl_806DA5B0);
+    TexMgr_SetScale(text + 1, lbl_806DA5B0, lbl_806DA5B0);
     text[2].color = 0xFFFFFFBF;
-    fn_801F93D0(text + 2, lbl_806DA5B0, lbl_806DA5B0);
+    TexMgr_SetScale(text + 2, lbl_806DA5B0, lbl_806DA5B0);
     /* fakematch (scheduling): the first label loads Y before X in both layouts.
      * natural: pass both coordinates from the position table directly. */
     if (!isJapanese()) {
         float y = (const volatile float &)kNamCamEnglish[1];
-        fn_801F93EC(text + 1, kNamCamEnglish[0], y);
+        TexMgr_SetPos(text + 1, kNamCamEnglish[0], y);
         TexMgr_SetTexture(text + 1, lbl_806DA94C[0]);
-        fn_801F93EC(text + 2, kNamCamEnglish[2], kNamCamEnglish[3]);
+        TexMgr_SetPos(text + 2, kNamCamEnglish[2], kNamCamEnglish[3]);
         TexMgr_SetTexture(text + 2, lbl_806DA94C[1]);
     } else {
         float y = (const volatile float &)kNamCamJapanese[1];
-        fn_801F93EC(text + 1, kNamCamJapanese[0], y);
+        TexMgr_SetPos(text + 1, kNamCamJapanese[0], y);
         TexMgr_SetTexture(text + 1, lbl_806DA9EC[0]);
-        fn_801F93EC(text + 2, kNamCamJapanese[2], kNamCamJapanese[3]);
+        TexMgr_SetPos(text + 2, kNamCamJapanese[2], kNamCamJapanese[3]);
         TexMgr_SetTexture(text + 2, lbl_806DA9EC[1]);
     }
 }
@@ -272,7 +272,7 @@ extern "C" void NamCam_DrawLabels(NamCamFlow *self) {
     else rc.resId = kNamCamModes[self->player][1];
     rc.Show(lbl_806DA578[0], lbl_806DA578[1], lbl_806DA590);
     SpriteHandle_DrawOnce(&rc, 1);
-    fn_801F8A34(fn_801F8E58(), self->text, 1);
+    TextRenderer_Draw(TextRenderer_GetInstance(), self->text, 1);
 }
 
 extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
@@ -376,8 +376,8 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
         rc.Show(lbl_806DA588, lbl_806DA594, lbl_806DA590);
         SpriteHandle_DrawOnce(&rc, 1);
     } else if (self->timer <= lbl_806DA854) {
-        fn_801F8A34(fn_801F8E58(), self->text + 1, 1);
-        fn_801F8A34(fn_801F8E58(), self->text + 2, 1);
+        TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 1, 1);
+        TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 2, 1);
     }
 }
 #pragma auto_inline reset

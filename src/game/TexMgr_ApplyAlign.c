@@ -13,7 +13,7 @@ extern int isJapanese(void);
 extern const float lbl_806DA758;
 extern const float lbl_806DA768;
 
-void fn_801F8E90(TextLabel *label) {
+void TexMgr_ApplyAlign(TextLabel *label) {
     float width = 0.0f;
     float spacing = label->spacing;
     float narrow;

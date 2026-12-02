@@ -54,7 +54,7 @@ void fn_801951CC(unsigned char);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
 void *FUN_8003b120(unsigned int);
-void fn_801F8E58();
+void TextRenderer_GetInstance();
 void StrPcb_BeginEffect(void *, int);
 void StrPcb_DrainInputBuffer(void *);
 void SpriteHandle_InitSystem();
@@ -450,7 +450,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         lbl_806D0FC8=(char *)FUN_8003b120(BootDispatcher_bss_806D0FD4);
         memset(lbl_806D0FC8,0,BootDispatcher_bss_806D0FD4);
     }
-    fn_801F8E58();
+    TextRenderer_GetInstance();
     int effect=lbl_80598A60.cabinet-1;
     StrPcb_BeginEffect(StrPcb_GetInstance(),effect);
     StrPcb_DrainInputBuffer(StrPcb_GetInstance());

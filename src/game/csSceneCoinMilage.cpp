@@ -312,12 +312,12 @@ void fn_801A1280(void);
 void Sprite_AdvanceAnim(Sprite *s, float step);
 void Sprite_SetupAnim(Sprite *s, int a, int b, int c);
 void Sprite_SetAnimTime(Sprite *s, float t);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *mgr, void *t, int layer);
-void fn_801F8E90(void *t);
-void fn_801F8FCC(void *t, int mode);
-void fn_801F93D0(void *t, float sx, float sy);
-void fn_801F93EC(void *t, float x, float y);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *mgr, void *t, int layer);
+void TexMgr_ApplyAlign(void *t);
+void TexMgr_SetAlign(void *t, int mode);
+void TexMgr_SetScale(void *t, float sx, float sy);
+void TexMgr_SetPos(void *t, float x, float y);
 void TexMgr_SetTexture(void *t, const char *s, ...);
 void TexMgr_Apply(void *t);
 const char *GetTextureByIdAndLang(int id, int lang);
@@ -614,10 +614,10 @@ struct clCoinPerfect : FadeObj {
         r[2].scaleY = lbl_806DB20C;
         TexMgr_SetTexture(&text, lbl_806DB210, GetTextureByIdAndLang(0x72, -1));
         text.visible = 1;
-        fn_801F93D0(&text, lbl_806DB214, lbl_806DB214);
-        fn_801F93EC(&text, lbl_806DB218, lbl_806DB200);
-        fn_801F8FCC(&text, 2);
-        fn_801F8E90(&text);
+        TexMgr_SetScale(&text, lbl_806DB214, lbl_806DB214);
+        TexMgr_SetPos(&text, lbl_806DB218, lbl_806DB200);
+        TexMgr_SetAlign(&text, 2);
+        TexMgr_ApplyAlign(&text);
         SoundMgr_Play(0x1B);
     }
     void Update();
@@ -704,9 +704,9 @@ struct ItemWnd {
                 fn_801A0004(spr[i]);
             }
         }
-        void *mgr = fn_801F8E58();
+        void *mgr = TextRenderer_GetInstance();
         for (i = 0; i < 7; i++) {
-            fn_801F8A34(mgr, &texts[i], 5);
+            TextRenderer_Draw(mgr, &texts[i], 5);
         }
         for (i = 0; i < 4; i++) {
             SpriteHandle_DrawOnce(&digits[i], 5);
@@ -862,7 +862,7 @@ void clGetCoinSum::Draw() {
         if (isJapanese() == 0) {
             SpriteHandle_DrawOnce(&r[0], 1);
         } else {
-            fn_801F8A34(fn_801F8E58(), &text, 1);
+            TextRenderer_Draw(TextRenderer_GetInstance(), &text, 1);
         }
         SpriteHandle_DrawOnce(&r[1], 1);
         for (int i = 0; i < 5; i++) {
@@ -929,7 +929,7 @@ void clGetCoinSum::Update() {
         if (isJapanese() == 0) {
             r[0].Show(x - lbl_806DB304, y - lbl_806DB308, lbl_806DB194);
         } else {
-            fn_801F93EC(&text, x - lbl_806DB30C, y - lbl_806DB308);
+            TexMgr_SetPos(&text, x - lbl_806DB30C, y - lbl_806DB308);
         }
         r[1].Show(lbl_806DB310 + x, lbl_806DB314 + y, lbl_806DB194);
         Layout();
@@ -941,7 +941,7 @@ void clGetCoinSum::Update() {
     }
 clGetCoinSum::~clGetCoinSum() {}
 void clCoinPerfect::Draw() {
-        fn_801F8A34(fn_801F8E58(), &text, 1);
+        TextRenderer_Draw(TextRenderer_GetInstance(), &text, 1);
         for (int i = 0; i < 3; i++) {
             SpriteHandle_DrawOnce(&r[i], 1);
         }
@@ -995,9 +995,9 @@ void clGetCoinLine::Draw() {
                 SpriteHandle_DrawOnce(&glow[i], 1);
             }
         }
-        void *mgr = fn_801F8E58();
-        fn_801F93EC(&text, x - lbl_806DB2EC, y - lbl_806DB2F0);
-        fn_801F8A34(mgr, &text, 1);
+        void *mgr = TextRenderer_GetInstance();
+        TexMgr_SetPos(&text, x - lbl_806DB2EC, y - lbl_806DB2F0);
+        TextRenderer_Draw(mgr, &text, 1);
     }
 void clGetCoinLine::Update() {
         rot += 3.0f;
@@ -1033,16 +1033,16 @@ ItemWnd::ItemWnd()
     for (int i = 0; i < 3; i++) {
         texts[i].spacing = lbl_806DB2A8;
         texts[i].visible = 1;
-        fn_801F8FCC(&texts[i], 1);
+        TexMgr_SetAlign(&texts[i], 1);
     }
     if (isJapanese() == 0) {
-        fn_801F93EC(&texts[0], lbl_806DB1E8, lbl_806DB2C8);
-        fn_801F93EC(&texts[1], lbl_806DB1E8, lbl_806DB2CC);
-        fn_801F93EC(&texts[2], lbl_806DB1E8, lbl_806DB2D0);
+        TexMgr_SetPos(&texts[0], lbl_806DB1E8, lbl_806DB2C8);
+        TexMgr_SetPos(&texts[1], lbl_806DB1E8, lbl_806DB2CC);
+        TexMgr_SetPos(&texts[2], lbl_806DB1E8, lbl_806DB2D0);
     } else {
-        fn_801F93EC(&texts[0], lbl_806DB2D4, lbl_806DB2C8);
-        fn_801F93EC(&texts[1], lbl_806DB2D4, lbl_806DB2CC);
-        fn_801F93EC(&texts[2], lbl_806DB2D4, lbl_806DB2D0);
+        TexMgr_SetPos(&texts[0], lbl_806DB2D4, lbl_806DB2C8);
+        TexMgr_SetPos(&texts[1], lbl_806DB2D4, lbl_806DB2CC);
+        TexMgr_SetPos(&texts[2], lbl_806DB2D4, lbl_806DB2D0);
     }
     texts[3].spacing = lbl_806DB2D8;
     texts[4].spacing = lbl_806DB2D8;
@@ -1290,13 +1290,13 @@ void ItemWnd::ShowItem() {
         float pos[12];
         char buf[0x40]; // fn_8019FF8C writes a 0x30-byte sprite node record.
         fn_8019FF8C(spr[1], 0x1ECD, pos);
-        fn_801F93EC(&texts[3], pos[0], pos[1]);
+        TexMgr_SetPos(&texts[3], pos[0], pos[1]);
         fn_8019FF8C(spr[1], 0x1ECF, pos);
-        fn_801F93EC(&texts[4], pos[0], pos[1]);
+        TexMgr_SetPos(&texts[4], pos[0], pos[1]);
         fn_8019FF8C(spr[1], 0x1ED1, pos);
-        fn_801F93EC(&texts[5], pos[0], pos[1]);
+        TexMgr_SetPos(&texts[5], pos[0], pos[1]);
         fn_8019FF8C(spr[1], 0x1ED3, pos);
-        fn_801F93EC(&texts[6], pos[0], pos[1]);
+        TexMgr_SetPos(&texts[6], pos[0], pos[1]);
         TexMgr_SetTexture(&texts[3], fn_8023DAA8(itemId));
         TexMgr_SetTexture(&texts[4], fn_8023D938(itemId, 0));
         TexMgr_SetTexture(&texts[5], fn_8023D938(itemId, 1));
@@ -1327,7 +1327,7 @@ void ItemWnd::ShowItem() {
         } else {
             TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x5D, -1), buf);
         }
-        fn_801F8E90(&texts[1]);
+        TexMgr_ApplyAlign(&texts[1]);
         spr[1]->SetAnimParam(0x1ECF, 0x1ECD);
         spr[1]->SetAnimParam(0x1ED1, 0x1ECD);
         spr[1]->SetAnimParam(0x1ED3, 0x1ECD);
@@ -1425,9 +1425,9 @@ void ItemWnd::ShowTicket() {
         spr[1]->layer = 5;
         spr[1]->alpha = lbl_806DB190;
         SetTicketText(this, fn_8021691C(entry->id));
-        fn_801F8E90(&texts[0]);
+        TexMgr_ApplyAlign(&texts[0]);
         TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x60, -1));
-        fn_801F8E90(&texts[1]);
+        TexMgr_ApplyAlign(&texts[1]);
         sub++;
         timer = 0;
         break;
@@ -1504,8 +1504,8 @@ void ItemWnd::ShowOther() {
         if (item != 0) {
             fn_8021A4B8(item, lbl_806DB194, lbl_806DB194, lbl_806DB194, lbl_806DB190);
         }
-        fn_801F8E90(&texts[0]);
-        fn_801F8E90(&texts[1]);
+        TexMgr_ApplyAlign(&texts[0]);
+        TexMgr_ApplyAlign(&texts[1]);
         label.SetColor(0xFFFFFF00);
         label.Show(lbl_806DB1E8, lbl_806DB290, lbl_806DB194);
         labelLayer = 6;
@@ -1596,9 +1596,9 @@ void ItemWnd::ShowKart() {
         label.Show(lbl_806DB1E8, lbl_806DB290, lbl_806DB194);
         labelLayer = 5;
         TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x65, -1));
-        fn_801F8E90(&texts[0]);
+        TexMgr_ApplyAlign(&texts[0]);
         TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x66, -1));
-        fn_801F8E90(&texts[1]);
+        TexMgr_ApplyAlign(&texts[1]);
         sub++;
         timer = 0;
         break;
@@ -2009,7 +2009,7 @@ clGetCoinLine::clGetCoinLine(const char *label, int n, float y, Model *m)
     spr->layer = 1;
     TexMgr_SetTexture(&text, label);
     text.visible = 1;
-    fn_801F93EC(&text, lbl_806DB240, lbl_806DB244 + y);
+    TexMgr_SetPos(&text, lbl_806DB240, lbl_806DB244 + y);
     text.spacing = lbl_806DB248;
     Layout(y);
 }
@@ -2166,7 +2166,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
     TexMgr_SetTexture(&text, "Total MARIO  COIN");
     text.visible = 1;
     text.spacing = lbl_806DB1F4;
-    fn_801F93D0(&text, lbl_806DB1F0, lbl_806DB1F0);
+    TexMgr_SetScale(&text, lbl_806DB1F0, lbl_806DB1F0);
     glow[0].resId = 0x1ECD;
     glow[1].resId = 0x1ECD;
     glow[2].resId = 0x1ECD;

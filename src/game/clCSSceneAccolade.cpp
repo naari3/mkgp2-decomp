@@ -111,8 +111,8 @@ void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
 void fn_8014017C(void *p);
-void fn_801F8A34(void *ctx, void *tm, int layer);
-void *fn_801F8E58(void);
+void TextRenderer_Draw(void *ctx, void *tm, int layer);
+void *TextRenderer_GetInstance(void);
 extern const float lbl_806D7C74;
 extern const float lbl_806D7C78;
 extern const float lbl_806D7C7C;
@@ -156,8 +156,8 @@ extern const float lbl_806D7C98;
 extern void __dt__16clCTaskInterfaceFv();
 extern void DebugPrintf();
 extern void __construct_array();
-extern void fn_801F8E90();
-void fn_801F93EC(void *tm, float x, float y);
+extern void TexMgr_ApplyAlign();
+void TexMgr_SetPos(void *tm, float x, float y);
 int isJapanese(void);
 extern unsigned long strlen(const char *);
 extern unsigned int lbl_806D7C9C;
@@ -369,7 +369,7 @@ extern void fn_801695E0(void *, int, float, float, float, int);
 static inline void fn_801695E0_Reordered(void *obj, int id, int flag, float x, float y, float a) { fn_801695E0(obj, id, x, y, a, flag); }
 #define fn_801695E0 fn_801695E0_Reordered
 #endif
-void fn_801F93D0(void *tm, float x, float y);
+void TexMgr_SetScale(void *tm, float x, float y);
 const char *fn_8023DAA8(int item);
 extern const float lbl_806D7E58;
 extern unsigned int lbl_806D7E5C;
@@ -1465,7 +1465,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     HudRankSlot *slot;
     unsigned short *name;
 
-    ctx = fn_801F8E58();
+    ctx = TextRenderer_GetInstance();
     fn_80169334(0, 0x14E5, 0, lbl_806D7E58, FK(lbl_806D7E5C), FK(lbl_806D7E60), lbl_806D7E2C, alpha);
     fn_801695E0(0, 0x14E3, 0, FK(lbl_806D7E64), FK(lbl_806D7E68), alpha);
     fn_801695E0(0, 0x14E4, 0, FK(lbl_806D7E6C), FK(lbl_806D7E68), alpha);
@@ -1491,10 +1491,10 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             tm.color = __rlwimi(-0x100, (unsigned char)(int)(ka * alpha), 0, 24, 31);
         }
         tm.visible = 1;
-        fn_801F93EC(&tm, FK(lbl_806D7E64), FK(lbl_806D7E78));
-        fn_801F93D0(&tm, FK(lbl_806D7E80), FK(lbl_806D7E80));
+        TexMgr_SetPos(&tm, FK(lbl_806D7E64), FK(lbl_806D7E78));
+        TexMgr_SetScale(&tm, FK(lbl_806D7E80), FK(lbl_806D7E80));
         tm.scale = FK(lbl_806D7E84);
-        fn_801F8A34(ctx, &tm, 0);
+        TextRenderer_Draw(ctx, &tm, 0);
     }
     fn_80169334(0, 0x14E9, 0, lbl_806D7E58, FK(lbl_806D7E88), FK(lbl_806D7E60), lbl_806D7E2C, alpha);
     slot = RankSlot_GetByIndex(0);
@@ -1507,9 +1507,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)clCSSceneAccolade_data_8048F0FC)[0], name, ((const char **)clCSSceneAccolade_data_8048F0FC)[1]);
         }
         tm.visible = 1;
-        fn_801F93EC(&tm, FK(lbl_806D7E94), FK(lbl_806D7E98));
+        TexMgr_SetPos(&tm, FK(lbl_806D7E94), FK(lbl_806D7E98));
         tm.color = __rlwimi(-0x100, (unsigned char)(int)(FK(lbl_806D7E7C) * alpha), 0, 24, 31);
-        fn_801F8A34(ctx, &tm, 0);
+        TextRenderer_Draw(ctx, &tm, 0);
     } else {
         fn_80168798(0, GetTextureByIdAndLang(0x4E, -1), FK(lbl_806D7E94), FK(lbl_806D7E98), alpha, fn_8013C26C(slot->kart, -1));
     }

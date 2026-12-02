@@ -14,15 +14,15 @@ void *PcbSlot_GetByIndex(int slot);
 void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 void TexMgr_SetTexture(void *tex, const char *name, ...);
 void fn_801F9014(void *tex, const unsigned short *name, ...);
-void fn_801F8FCC(void *tex, int on);
+void TexMgr_SetAlign(void *tex, int on);
 void fn_801F8FF0(void *tex, int on);
-void fn_801F8E90(void *tex);
+void TexMgr_ApplyAlign(void *tex);
 void TexMgr_Apply(void *tex);
-void *fn_801F8E58(void);
+void *TextRenderer_GetInstance(void);
 void fn_801F8E54(void);
-void fn_801F93DC(void *tex, float x, float y, float z);
-void fn_801F93D0(void *tex, float sx, float sy);
-void fn_801F8A34(void *list, void *tex, int prio);
+void TexMgr_SetPosZ(void *tex, float x, float y, float z);
+void TexMgr_SetScale(void *tex, float sx, float sy);
+void TextRenderer_Draw(void *list, void *tex, int prio);
 extern int g_gameMode;
 extern int g_localPcbRole;
 }
@@ -101,7 +101,7 @@ clEName3D::clEName3D(KartRender *k, int p) {
     prio = p;
     big = 0;
     tex = new TexMgr();
-    list = fn_801F8E58();
+    list = TextRenderer_GetInstance();
     int chara = k->chara;
     const char *name;
     if (isJapanese() == 0) {
@@ -125,13 +125,13 @@ clEName3D::clEName3D(KartRender *k, int p) {
         big = 1;
     }
     if (big == 1) {
-        fn_801F8FCC(tex, 0);
+        TexMgr_SetAlign(tex, 0);
     } else {
-        fn_801F8FCC(tex, 1);
+        TexMgr_SetAlign(tex, 1);
     }
-    fn_801F8FCC(tex, 1);
+    TexMgr_SetAlign(tex, 1);
     fn_801F8FF0(tex, 1);
-    fn_801F8E90(tex);
+    TexMgr_ApplyAlign(tex);
     TexMgr_Apply(tex);
 }
 
@@ -159,8 +159,8 @@ void clEName3D::Draw() {
     if (hidden != 1 && !(scale < 0.5f)) {
         float px = s * kOffsetX[big * 2] + pos.x;
         s *= 0.875f;
-        fn_801F93DC(tex, px, pos.y, pos.z);
-        fn_801F93D0(tex, s, s);
-        fn_801F8A34(list, tex, prio);
+        TexMgr_SetPosZ(tex, px, pos.y, pos.z);
+        TexMgr_SetScale(tex, s, s);
+        TextRenderer_Draw(list, tex, prio);
     }
 }

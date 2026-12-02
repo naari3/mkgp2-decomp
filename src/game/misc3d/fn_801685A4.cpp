@@ -23,10 +23,10 @@ typedef struct Buf256 {
 extern "C" {
 extern int vsprintf(char *, const char *, va_list);
 extern void TexMgr_SetTexture(TextManager *tex, const char *str, ...);
-extern void fn_801F93EC(TextManager *tex, float x, float y);
-extern void fn_801F93D0(TextManager *tex, float x, float y);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *ctx, TextManager *tex, void *dst);
+extern void TexMgr_SetPos(TextManager *tex, float x, float y);
+extern void TexMgr_SetScale(TextManager *tex, float x, float y);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *ctx, TextManager *tex, void *dst);
 extern const float lbl_806D8A0C;
 extern const float lbl_806D8A10;
 extern const char lbl_8036AC90[0x100];
@@ -46,8 +46,8 @@ extern "C" void fn_801685A4(void *dst, const char *fmt, float x, float y, float 
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
     tex.x18 = 1;
-    fn_801F93EC(&tex, x, y);
-    fn_801F93D0(&tex, lbl_806D8A0C, lbl_806D8A0C);
+    TexMgr_SetPos(&tex, x, y);
+    TexMgr_SetScale(&tex, lbl_806D8A0C, lbl_806D8A0C);
     tex.color = PackColor(lbl_806D8A10 * red, lbl_806D8A10 * green, lbl_806D8A10 * blue, lbl_806D8A10 * alpha);
-    fn_801F8A34(fn_801F8E58(), &tex, dst);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }

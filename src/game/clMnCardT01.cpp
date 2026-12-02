@@ -16,7 +16,7 @@ unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_Che
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void FlowPanel_Close(void *); int MsgPopup_GetCurrent();
 void fn_8023CFC8(void *); void fn_80232284(ItemMsgWnd *, float);
-void *fn_801F8E58(); void fn_801F8A34(void *, void *, int);
+void *TextRenderer_GetInstance(); void TextRenderer_Draw(void *, void *, int);
 void ChoicePanel_Update(void *, int, int); void fn_8024E094(void *);
 void fn_801D9B70(void *, unsigned char); void fn_8023CDA8(CoinPrompt *);
 }
@@ -28,10 +28,10 @@ static inline void PanelPosition(CardChoicePanel *p, float px, float py, float p
     p->x = px; p->y = py; p->x2 = px2; p->y2 = py2;
     SetPanelTextPosition(fn_80146000(p->pad + 4, 0)->p, p->x, p->y);
     SetPanelTextPosition(fn_80146000(p->pad + 4, 1)->p, p->x2, p->y2);
-    fn_801F93EC(fn_80146000(p->group50, 0)->p, p->x + p->offset[0], p->y + p->offset[1]);
-    fn_801F93EC(fn_80146000(p->group50, 1)->p, p->x + p->offset[2], p->y + p->offset[3]);
-    fn_801F93EC(fn_80146000(p->group50, 2)->p, p->x2 + p->offset[4], p->y2 + p->offset[5]);
-    fn_801F93EC(fn_80146000(p->group50, 3)->p, p->x2 + p->offset[6], p->y2 + p->offset[7]);
+    TexMgr_SetPos(fn_80146000(p->group50, 0)->p, p->x + p->offset[0], p->y + p->offset[1]);
+    TexMgr_SetPos(fn_80146000(p->group50, 1)->p, p->x + p->offset[2], p->y + p->offset[3]);
+    TexMgr_SetPos(fn_80146000(p->group50, 2)->p, p->x2 + p->offset[4], p->y2 + p->offset[5]);
+    TexMgr_SetPos(fn_80146000(p->group50, 3)->p, p->x2 + p->offset[6], p->y2 + p->offset[7]);
     SetPanelTextPosition(p->center,
         p->x + 0.5f * (p->x2 - p->x),
         p->y + 0.5f * (p->y2 - p->y));
@@ -90,9 +90,9 @@ clMnCardT01::clMnCardT01(int arg)
     texts[0].visible = 1;
     texts[1].visible = 1;
     texts[2].visible = 1;
-    fn_801F93EC(&texts[0], lbl_806DA820, lbl_806DA824);
-    fn_801F93EC(&texts[1], lbl_806DA820, lbl_806DA820);
-    fn_801F93EC(&texts[2], lbl_806DA820, lbl_806DA828);
+    TexMgr_SetPos(&texts[0], lbl_806DA820, lbl_806DA824);
+    TexMgr_SetPos(&texts[1], lbl_806DA820, lbl_806DA820);
+    TexMgr_SetPos(&texts[2], lbl_806DA820, lbl_806DA828);
     jp = isJapanese() != 0;
     TexMgr_SetTexture(&texts[0], lbl_804EBF58[jp][0]);
     TexMgr_SetTexture(&texts[1], lbl_804EBF58[jp][1]);
@@ -278,9 +278,9 @@ void clMnCardT01::Update() {
     case 8: self->finishState = 1; self->state = -1; break;
     }
     if (self->state >= 1 && self->state < 6) {
-        fn_801F8A34(fn_801F8E58(), self->texts, 4);
-        fn_801F8A34(fn_801F8E58(), (char *)self->texts + 0x230, 4);
-        fn_801F8A34(fn_801F8E58(), (char *)self->texts + 0x460, 4);
+        TextRenderer_Draw(TextRenderer_GetInstance(), self->texts, 4);
+        TextRenderer_Draw(TextRenderer_GetInstance(), (char *)self->texts + 0x230, 4);
+        TextRenderer_Draw(TextRenderer_GetInstance(), (char *)self->texts + 0x460, 4);
     }
     if (self->detail) {
         if (self->state == 5) ChoicePanel_Update(self->detail, 0, 0);

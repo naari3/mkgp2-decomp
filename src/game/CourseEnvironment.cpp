@@ -309,7 +309,7 @@ void fn_8017ACF4(void *, int);
 void fn_8017A614(void *, int);
 void fn_802406A4(void *, int);
 void Object_DtorWithGXSync(void *, int);
-void fn_801F98E8(void *, int);
+void HeapBuffer_Destroy(void *, int);
 void ProcessSystemTick(int);
 void TransparentDraw_RemoveByOwner(void *);
 void clRom_DtorForce(void *, int);
@@ -769,7 +769,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         }
         if (self->secondaryModel) Object_DtorWithGXSync(self->secondaryModel, 1);
         self->secondaryModel = 0;
-        fn_801F98E8(self->collision, 1); self->collision = 0;
+        HeapBuffer_Destroy(self->collision, 1); self->collision = 0;
         ProcessSystemTick(0);
         if (self->objects) {
             for (int k = 0; self->objects[k].filename; ++k) {

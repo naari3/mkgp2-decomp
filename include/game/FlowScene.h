@@ -68,10 +68,10 @@ struct FlowTask : FlowRoot {
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
 struct TextManager {
-    float x, y;          /* fn_801F93EC */
+    float x, y;          /* TexMgr_SetPos */
     float cursorX;
-    float scaleX, scaleY;  /* fn_801F93D0 */
-    float angle;         /* fn_801F93C8 */
+    float scaleX, scaleY;  /* TexMgr_SetScale */
+    float angle;         /* TexMgr_SetAngle */
     int visible;
     char pad01C[4];
     unsigned int color;
@@ -84,9 +84,9 @@ struct TextManager {
 extern "C" {
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-void fn_801F93EC(TextManager *tm, float x, float y);
-void fn_801F8FCC(TextManager *tm, int mode);
-void fn_801F8E90(TextManager *tm);
+void TexMgr_SetPos(TextManager *tm, float x, float y);
+void TexMgr_SetAlign(TextManager *tm, int mode);
+void TexMgr_ApplyAlign(TextManager *tm);
 void CreditMgr_SetActiveSlot(int slot);
 int CreditMgr_GetCoinCount(int slot, int mode);
 }

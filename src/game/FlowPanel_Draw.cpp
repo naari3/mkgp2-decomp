@@ -5,8 +5,8 @@
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *rc, int layer);
 void fn_801A0004(void *label);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *mgr, void *text, int layer);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *mgr, void *text, int layer);
 }
 
 extern "C" void FlowPanel_Draw(FlowPanel *self) {
@@ -42,9 +42,9 @@ extern "C" void FlowPanel_Draw(FlowPanel *self) {
         }
     }
     {
-        void *mgr = fn_801F8E58();
+        void *mgr = TextRenderer_GetInstance();
         for (i = 0; i < 3; i++) {
-            fn_801F8A34(mgr, self->texts[i], self->layer);
+            TextRenderer_Draw(mgr, self->texts[i], self->layer);
         }
     }
 }

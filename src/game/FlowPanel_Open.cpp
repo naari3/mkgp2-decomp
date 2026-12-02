@@ -27,7 +27,7 @@ extern "C" unsigned char FlowPanel_Open(FKSetupPanel *self, const FKPanelEntry *
     TexMgr_SetTexture(self->texts[0],entry->text[0]);
     TexMgr_SetTexture(self->texts[1],entry->text[1]);
     TexMgr_SetTexture(self->texts[2],entry->text[2]);
-    for(i=0;i<3;++i) fn_801F8FCC(self->texts[i],entry->mode);
+    for(i=0;i<3;++i) TexMgr_SetAlign(self->texts[i],entry->mode);
     if (entry->mode==1) {
         FKPlaceText(self->texts[0],
                     FKTextOffset(lbl_8039FC60[0].x, lbl_8039FC60[0].y, lbl_8039FC60[1]));
@@ -44,8 +44,8 @@ extern "C" unsigned char FlowPanel_Open(FKSetupPanel *self, const FKPanelEntry *
     float scale;
     if (isJapanese() == 0) scale=lbl_806DA1B0; else scale=lbl_806DA1BC;
     for(i=0;i<3;++i) {
-        fn_801F93D0(self->texts[i],scale,scale);
-        fn_801F8E90(self->texts[i]);
+        TexMgr_SetScale(self->texts[i],scale,scale);
+        TexMgr_ApplyAlign(self->texts[i]);
         self->texts[i]->color=0xFFFFFF00;
     }
     ResCtrl_Clear(self->icons[1]);

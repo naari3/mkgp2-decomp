@@ -65,8 +65,8 @@ extern void GXBegin(int prim, int fmt, int n);
 extern void *FUN_8003b120(unsigned long size);
 extern void MemoryManager_Free(void *p);
 extern void fn_801A0004(void *p);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *p, void *tm, int n);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *p, void *tm, int n);
 extern void MemoryManager_TimedFree(void *p);
 }
 
@@ -127,10 +127,10 @@ extern const char *fn_8013BFF8(int cup, int line, int lang);
 extern unsigned char IsCardValid(void);
 extern int MiniGame_GetTimerValue(void);
 extern const float *MiniGame_GetCourseData(void);
-extern void fn_801F93EC(void *tm, float x, float y);
-extern void fn_801F8FCC(void *tm, int on);
-extern void fn_801F93D0(void *tm, float sx, float sy);
-extern void fn_801F8E90(void *tm);
+extern void TexMgr_SetPos(void *tm, float x, float y);
+extern void TexMgr_SetAlign(void *tm, int on);
+extern void TexMgr_SetScale(void *tm, float sx, float sy);
+extern void TexMgr_ApplyAlign(void *tm);
 extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
@@ -255,7 +255,7 @@ void clCSPartsConquer::Animate() {
             fn_801A0004(*(void **)anims[i]);
         }
     }
-    fn_801F8A34(fn_801F8E58(), &tm, 4);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 4);
 }
 
 void clCSPartsConquer::Update() {
@@ -443,11 +443,11 @@ clCSPartsConquer::clCSPartsConquer() {
         }
     }
     tm.mode = 1;
-    fn_801F8FCC(&tm, 1);
+    TexMgr_SetAlign(&tm, 1);
     tm.fade = -3.0f;
     tm.color = 0xE0E02000;
-    fn_801F93EC(&tm, 320.0f, 326.0f);
+    TexMgr_SetPos(&tm, 320.0f, 326.0f);
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x5C, -1), fn_8013C198(g_cupId, -1));
-    fn_801F8E90(&tm);
+    TexMgr_ApplyAlign(&tm);
     bgmStarted = 0;
 }

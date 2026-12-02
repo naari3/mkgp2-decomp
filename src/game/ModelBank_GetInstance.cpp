@@ -106,8 +106,8 @@ struct ModelBank {
         for (int i = 0; i < 13; i++) pairs[i] = new ModelPair(i);
     }
 };
-extern "C" ModelBank *lbl_806D19B4;
-extern "C" ModelBank *fn_801F9B64() {
-    if (!lbl_806D19B4) lbl_806D19B4 = new ModelBank;
-    return lbl_806D19B4;
+extern "C" ModelBank *g_modelBank;
+extern "C" ModelBank *ModelBank_GetInstance() {
+    if (!g_modelBank) g_modelBank = new ModelBank;
+    return g_modelBank;
 }

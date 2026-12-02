@@ -7,7 +7,7 @@ typedef struct HeapBuffer {
     void *data;
 } HeapBuffer;
 
-HeapBuffer *fn_801F98E8(HeapBuffer *self, short flag) {
+HeapBuffer *HeapBuffer_Destroy(HeapBuffer *self, short flag) {
     if (self != 0) {
         if (self->data != 0) {
             OSFreeToHeap(lbl_806CF010, self->data);

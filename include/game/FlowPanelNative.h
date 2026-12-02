@@ -23,6 +23,6 @@ struct FlowPanel {
 };
 extern "C" {
 extern const char lbl_806DA1AC[1];
-void fn_801F93D0(TextManager *, float, float);
+void TexMgr_SetScale(TextManager *, float, float);
 }
 #endif

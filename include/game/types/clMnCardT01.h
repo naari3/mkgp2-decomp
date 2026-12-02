@@ -36,7 +36,7 @@ extern const float lbl_806DA810;
 extern const float lbl_806DA7E4;
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-void fn_801F93EC(TextManager *tm, float x, float y);
+void TexMgr_SetPos(TextManager *tm, float x, float y);
 void fn_80232284(ItemMsgWnd *wnd, float t);
 void fn_80161F28(CardChoicePanel *p, int flag);
 void fn_8024E244(CoinCounter *p, int flag);

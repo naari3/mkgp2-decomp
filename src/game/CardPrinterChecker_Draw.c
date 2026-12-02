@@ -69,9 +69,9 @@ extern int vsprintf(char *, const char *, va_list);
 extern unsigned long strlen(const char *s);
 int isJapanese(void);
 void TexMgr_SetTexture(void *self, const char *text, ...);
-void fn_801F93EC(void *self, float x, float y);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *mgr, void *self, int flag);
+void TexMgr_SetPos(void *self, float x, float y);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *mgr, void *self, int flag);
 void *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_IsStatusOkNonTerm(void *card);
 unsigned char Sci2Card_IsRetryExhausted(void *card);
@@ -90,14 +90,14 @@ extern "C" void TexMgr_DrawText_Format_Variant3(int mode, const char *fmt, float
 
     tm.mode = mode;
     tm.texId = -1;
-    fn_801F93EC(&tm, x, y);
+    TexMgr_SetPos(&tm, x, y);
     enabled = OSDisableInterrupts();
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
     TexMgr_SetTexture(&tm, buf);
-    fn_801F8A34(fn_801F8E58(), &tm, 0);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 0);
 }
 
 extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
@@ -150,12 +150,12 @@ extern "C" void TexMgr_DrawText_Format_Variant4(int mode, const char *fmt, float
 
     tm.mode = mode;
     tm.texId = -1;
-    fn_801F93EC(&tm, x, y);
+    TexMgr_SetPos(&tm, x, y);
     enabled = OSDisableInterrupts();
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
     TexMgr_SetTexture(&tm, buf);
-    fn_801F8A34(fn_801F8E58(), &tm, 0);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 0);
 }

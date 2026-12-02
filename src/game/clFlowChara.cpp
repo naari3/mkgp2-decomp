@@ -94,7 +94,7 @@ void Sprite_Destroy(void*, int);
 void Sprite_SetAnimParam(void*, int, int);
 void *GetTextureByIdAndLang(int, int);
 void TexMgr_SetTexture(void*, void*, ...);
-void fn_801F93EC(DisplayTexture*, float, float);
+void TexMgr_SetPos(DisplayTexture*, float, float);
 int isJapanese();
 }
 /* Declaration order below is load-bearing: it decides the register colouring of the three stat loops. */
@@ -290,7 +290,7 @@ void fn_801A0004(void*);
 void fn_8011FAB8(); void fn_801A1280();
 void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
 void Object_RenderJObjTree(void*,int);
-void* fn_801F8E58(); void fn_801F8A34(void*,int,int); void SpriteHandle_DrawOnce(void*,int);
+void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,int,int); void SpriteHandle_DrawOnce(void*,int);
 }
 
 /* ------------------------------------------------------------------ */
@@ -935,7 +935,7 @@ void clFlowChara::Draw() {
     if(self->state == 1 || self->state == 2 || self->state == 3) {
         fn_801A1174(0x16ad,5,0,0,0);
         fn_801A1128(lbl_806D9BA8,lbl_806D9BAC); fn_801A0DF0();
-        fn_801F8A34(fn_801F8E58(),self->extra,6);
+        TextRenderer_Draw(TextRenderer_GetInstance(),self->extra,6);
         if(self->variants[self->cursor] == 2) SpriteHandle_DrawOnce((char*)self+0x17c,5);
     }
 }
@@ -1085,7 +1085,7 @@ extern "C" void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int charac
     stat3 = stat + 2;
     while (k < 5 - *stat3) { Sprite_SetAnimParam(self->stats[2], (short)*anims, -1); ++anims; ++k; }
     TexMgr_SetTexture(self->texture, GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
-    fn_801F93EC(self->texture, FLOAT_ARROW_RIGHT_OFFSET, lbl_806D9B74);
+    TexMgr_SetPos(self->texture, FLOAT_ARROW_RIGHT_OFFSET, lbl_806D9B74);
     float width = isJapanese() == 0 ? lbl_806D9B78 : lbl_806D9B7C;
     self->texture->width = width;
 }

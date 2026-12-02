@@ -9,7 +9,7 @@ extern "C" {
 extern FKDrawEntry lbl_8039E9F8[];
 extern const float lbl_806DA190,lbl_806DA194;
 void fn_801A0004(void *);
-void *fn_801F8E58();
-void fn_801F8A34(void *,TextManager *,int);
+void *TextRenderer_GetInstance();
+void TextRenderer_Draw(void *,TextManager *,int);
 }
 #endif

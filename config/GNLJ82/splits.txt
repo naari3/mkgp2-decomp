@@ -8258,7 +8258,7 @@ game/autodata/data_804E5590.c:
 game/autodata/rodata_803BF0A0.c:
 	.rodata     start:0x803BF0A0 end:0x803BF440
 
-game/fn_801F8A34.cpp:
+game/TextRenderer_Draw.cpp:
 	extab       start:0x80017688 end:0x800176A0
 	extabindex  start:0x8002906C end:0x80029078
 	.text       start:0x801F8A34 end:0x801F8D58
@@ -8276,17 +8276,17 @@ game/CardCharLookup.c:
 game/CardCharLookup_tail.c:
 	.text       start:0x801F8E54 end:0x801F8E58
 
-game/fn_801F8E58.c:
+game/TextRenderer_GetInstance.c:
 	extab       start:0x800176A0 end:0x800176A8
 	extabindex  start:0x80029078 end:0x80029084
 	.text       start:0x801F8E58 end:0x801F8E90
 
-game/fn_801F8E90.c:
+game/TexMgr_ApplyAlign.c:
 	extab       start:0x800176A8 end:0x800176B0
 	extabindex  start:0x80029084 end:0x80029090
 	.text       start:0x801F8E90 end:0x801F8FCC
 
-game/fn_801F8FCC.c:
+game/TexMgr_SetAlign.c:
 	.text       start:0x801F8FCC end:0x801F9014
 
 game/fn_801F9014.cpp:
@@ -8299,7 +8299,7 @@ game/TexMgr_SetTexture.cpp:
 	extabindex  start:0x8002909C end:0x800290A8
 	.text       start:0x801F91EC end:0x801F93C8
 
-game/fn_801F93C8.c:
+game/TexMgr_SetAngle.c:
 	.text       start:0x801F93C8 end:0x801F93F8
 
 game/TexMgr_Init.c:
@@ -8333,7 +8333,7 @@ game/fn_801F9888.c:
 game/fn_801F98CC.c:
 	.text       start:0x801F98CC end:0x801F98E8
 
-game/fn_801F98E8.c:
+game/HeapBuffer_Destroy.c:
 	extab       start:0x800176E8 end:0x800176F0
 	extabindex  start:0x800290E4 end:0x800290F0
 	.text       start:0x801F98E8 end:0x801F9954
@@ -8343,12 +8343,12 @@ game/CollisionFile_Load.cpp:
 	extabindex  start:0x800290F0 end:0x800290FC
 	.text       start:0x801F9954 end:0x801F9AAC
 
-game/fn_801F9AAC.cpp:
+game/ModelBank_Destroy.cpp:
 	extab       start:0x800176F8 end:0x80017700
 	extabindex  start:0x800290FC end:0x80029108
 	.text       start:0x801F9AAC end:0x801F9B64
 
-game/fn_801F9B64.cpp:
+game/ModelBank_GetInstance.cpp:
 	extab       start:0x80017700 end:0x80017738
 	extabindex  start:0x80029108 end:0x80029114
 	.text       start:0x801F9B64 end:0x801F9CA8

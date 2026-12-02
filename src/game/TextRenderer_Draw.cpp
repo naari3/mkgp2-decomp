@@ -1,6 +1,6 @@
 #include "game/TextDraw801F.h"
 
-extern "C" void fn_801F8A34(void *, TextManager *manager, int layer) {
+extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     struct {
         const TextDraw801F *text;
         int layer;

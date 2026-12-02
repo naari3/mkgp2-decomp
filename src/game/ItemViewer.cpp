@@ -55,8 +55,8 @@ void DebugPrintf(const char *fmt, ...);
 void SpriteHandle_DrawOnce(ResCtrl *rc, int a);
 void SpriteHandle_DrawSingleLayer(int mode);
 void fn_8011FAB8(void);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *ctx, InfoText *text, int a);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *ctx, InfoText *text, int a);
 }
 
 /* Leading zero object of the unit's .rodata; nothing in the unit reads it. */
@@ -233,45 +233,45 @@ void clItemViewer::Draw() {
         model->Render();
     }
     if (showInfo == 1) {
-        void *ctx = fn_801F8E58();
+        void *ctx = TextRenderer_GetInstance();
         InfoText text;
         text.color = 0xFFFFFFFF;
-        fn_801F93EC(text.tm(), 20.0f, 20.0f * field + 50.0f);
+        TexMgr_SetPos(text.tm(), 20.0f, 20.0f * field + 50.0f);
         TexMgr_SetTexture(text.tm(), lbl_806DC218);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 50.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 50.0f);
         TexMgr_SetTexture(text.tm(), "Pos   x=%3.1f", pos[0]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 70.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 70.0f);
         TexMgr_SetTexture(text.tm(), "Pos   y=%3.1f", pos[1]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 90.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 90.0f);
         TexMgr_SetTexture(text.tm(), "Pos   z=%3.1f", pos[2]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 110.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 110.0f);
         TexMgr_SetTexture(text.tm(), "Rot   x=%3.1f", rot[0]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 130.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 130.0f);
         TexMgr_SetTexture(text.tm(), "Rot   y=%3.1f", rot[1]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 150.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 150.0f);
         TexMgr_SetTexture(text.tm(), "Rot   z=%3.1f", rot[2]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 170.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 170.0f);
         TexMgr_SetTexture(text.tm(), "Scale  =%2.2f", scale);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 190.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 190.0f);
         TexMgr_SetTexture(text.tm(), "Color r=%1.2f", color[0]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 210.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 210.0f);
         TexMgr_SetTexture(text.tm(), "Color g=%1.2f", color[1]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 230.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 230.0f);
         TexMgr_SetTexture(text.tm(), "Color b=%1.2f", color[2]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 250.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 250.0f);
         TexMgr_SetTexture(text.tm(), "Next Item");
-        fn_801F8A34(ctx, &text, 7);
+        TextRenderer_Draw(ctx, &text, 7);
     }
     fn_8011FAB8();
 }
