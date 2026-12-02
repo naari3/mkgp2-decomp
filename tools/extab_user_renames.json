@@ -18016,5 +18016,11 @@
     "Vec3_HorizontalMagnitude_p28": "Vec3_HorizontalMagnitude",
     "Vec3_ScaleXZ_p28": "Vec3_ScaleXZ",
     "d_p28": "d"
+  },
+  "src/game/GetEnemyParam.c": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@10": "@etb_800159D0",
+    "@11": "@eti_80028490"
   }
 }
