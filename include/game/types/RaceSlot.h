@@ -16,7 +16,7 @@ struct RaceSlot {
     /* 0x090 */ int targetId;
     /* 0x094 */ int sourceId;
     /* 0x098 */ int hitCount;
-    /* 0x09C */ void *target;
+    /* 0x09C */ RaceSlot *target;
     /* 0x0A0 */ float distance;
     /* 0x0A4 */ unsigned char pad_0A4[0x10];
     /* 0x0B4 */ unsigned char *driver;

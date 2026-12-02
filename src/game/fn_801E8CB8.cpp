@@ -33,15 +33,15 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
     kart = (KartDriver *)o; x8=a; xC=b; x10=c;
     targetId=-1; pendingItem=0; state=0; grantedItem=0; cooldown=0;
     for (int i=0; i<0x80; i++) {
-        char *p=(char *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(),i);
-        if (p != 0 && *(unsigned int *)(p+0xB4)==o) { selfId=i; break; }
+        RaceSlot *p=RaceContextSlot_GetIfAlive(GetRaceContextPtr(),i);
+        if (p != 0 && (unsigned int)p->driver==o) { selfId=i; break; }
     }
 }
 extern "C" void fn_801E93A0() { lbl_806D1918=0; }
 
 void clEnemyItemDegu::Tick() {
-    char *obj;
-    char *link;
+    RaceSlot *obj;
+    RaceSlot *link;
     int kart;
 
     if (IsRaceStarted()) {
@@ -52,18 +52,18 @@ void clEnemyItemDegu::Tick() {
             if (KartMovement_CanReceiveItem(kart, 0)) {
                 state = 0;
                 grantedItem = pendingItem;
-                obj = (char *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
-                if (*(char **)(obj + 0x9C) != 0) {
-                    *(int *)(*(char **)(obj + 0x9C) + 0x94) = 0;
-                    link = *(char **)(obj + 0x9C);
-                    if (*(int *)(link + 0x98) > 0) {
-                        (*(int *)(link + 0x98))--;
+                obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
+                if (obj->target != 0) {
+                    obj->target->sourceId = 0;
+                    link = obj->target;
+                    if (link->hitCount > 0) {
+                        link->hitCount--;
                     }
                 }
-                *(int *)(obj + 0x90) = -1;
-                *(float *)(obj + 0xA0) = lbl_806DA3D8;
-                *(char **)(obj + 0x9C) = 0;
-                *(int *)(obj + 0xB8) = 0;
+                obj->targetId = -1;
+                obj->distance = lbl_806DA3D8;
+                obj->target = 0;
+                obj->targetDriver = 0;
                 targetId = -1;
                 pendingItem = 0;
             }
@@ -77,9 +77,9 @@ unsigned char clEnemyItemDegu::IsIdle() { return state==0; }
 
 void clEnemyItemDegu::SetItem(int item, int arg) {
     if (g_gameMode == 2 && g_isCommHost == 0) {
-        char *obj = (char *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
+        RaceSlot *obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
         pendingItem = item;
-        *(int *)(obj + 0x90) = 0;
+        obj->targetId = 0;
         if (KartMovement_EquipItem((int)kart, item)) {
             state = 1;
             lbl_806D1918++;
@@ -87,7 +87,7 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
             cooldown = ItemHolder_SetItem_data_804E4B10[lbl_806D1918] * 60 + 120;
             cooldown = 60;
         }
-        *(int *)(obj + 0x90) = -1;
+        obj->targetId = -1;
         return;
     }
     if (state == 0) {
@@ -99,8 +99,8 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
 }
 
 inline void clEnemyItemDegu::Equip(int item) {
-    char *obj = (char *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
-    *(int *)(obj + 0x90) = 0;
+    RaceSlot *obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
+    obj->targetId = 0;
     if (KartMovement_EquipItem((int)kart, item)) {
         state = 1;
         lbl_806D1918++;
@@ -108,7 +108,7 @@ inline void clEnemyItemDegu::Equip(int item) {
         cooldown = ItemHolder_SetItem_data_804E4B10[lbl_806D1918] * 60 + 120;
         cooldown = 60;
     }
-    *(int *)(obj + 0x90) = -1;
+    obj->targetId = -1;
 }
 
 void clEnemyItemDegu::Cancel() { if (state==1) { KartItem_CancelIfNotForced((int)kart); KartItem_CancelAndQueueDefault((int)kart); state=0; } }
@@ -170,13 +170,13 @@ void clEnemyItemDegu::Update()
 
 void clEnemyItemDegu::SetTarget(unsigned int id) {
     int i;
-    char *obj;
+    RaceSlot *obj;
 
     if (state == 1) {
         targetId = -1;
         for (i = 0; i < 0x80; i++) {
-            obj = (char *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
-            if (obj != 0 && *(unsigned int *)(obj + 0xB4) == id) {
+            obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+            if (obj != 0 && (unsigned int)obj->driver == id) {
                 targetId = i;
                 return;
             }
