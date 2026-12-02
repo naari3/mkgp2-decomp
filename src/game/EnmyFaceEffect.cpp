@@ -342,10 +342,9 @@ public:
 };
 
 static inline void ReleaseFacePalettes() {
-    int i;
     if (sLoaded) {
         sLoaded = 0;
-        for (i = 0; i < 12; i++) {
+        for (int i = 0; i < 12; i++) {
             if (sPalettes[i]) {
                 TEXReleasePalette(&sPalettes[i]);
                 sPalettes[i] = 0;
@@ -355,7 +354,7 @@ static inline void ReleaseFacePalettes() {
                 sBuffers[i] = 0;
             }
         }
-        for (i = 0; i < 10; i++) {
+        for (int i = 0; i < 10; i++) {
             if (sPalSlots[i].free) {
                 if (sPalSlots[i].pal) {
                     TEXReleasePalette(&sPalSlots[i].pal);
@@ -1027,8 +1026,6 @@ clEFacePoly::clEFacePoly(KartRender *o, int a, int b, int c) {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
 clEFacePoly::~clEFacePoly() {
     int i;
     for (i = 0; i < 2; i++) {
@@ -1063,7 +1060,6 @@ clEFacePoly::~clEFacePoly() {
     }
     ReleaseFacePalettes();
 }
-#pragma pop
 
 void clEFacePoly::Update() {
     if (owner) {
