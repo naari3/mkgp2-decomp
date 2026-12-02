@@ -1,4 +1,5 @@
 #include "game/types/text_word.h"
+#include "game/types/PlayerData.h"
 #include "game/types/sjis_word.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -219,7 +220,7 @@ extern const float lbl_806D9A14[2];
 extern const float lbl_806D9A1C[2];
 extern const char lbl_806D9A44[4];
 extern char SetCourseParams_bss_805D275C[];
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 
 void DebugPrintf(const char *fmt, ...);
 int isJapanese(void);
@@ -2140,7 +2141,7 @@ extern "C" void fn_801C1268(CardRead *self) {
             case 1:
             case 2:
             case 4:
-                if ((signed char)g_playerData[0x1D9] != 2) {
+                if ((signed char)g_playerData.cardState != 2) {
                     self->readOk = 1;
                 }
                 fn_801618CC(self->panel.p, 0, 0);
@@ -2151,7 +2152,7 @@ extern "C" void fn_801C1268(CardRead *self) {
                 self->Eject(0x11);
                 break;
             case 5:
-                if ((signed char)g_playerData[0x1D9] != 2) {
+                if ((signed char)g_playerData.cardState != 2) {
                     self->readOk = 1;
                 }
                 fn_801C0D94(self);
@@ -2464,8 +2465,8 @@ extern "C" void fn_801C0568(CoinWait *self) {
             self->state = 2;
             self->bright = lbl_806D9AB0;
             SetScreenBrightness(lbl_806D9AB0);
-            if (fn_801D6F30(g_playerData, 0x33, 0) == 1 || fn_801D6F30(g_playerData, 0x3A, 0) == 1 ||
-                fn_801D6F30(g_playerData, 0x3F, 0) == 1) {
+            if (fn_801D6F30(&g_playerData, 0x33, 0) == 1 || fn_801D6F30(&g_playerData, 0x3A, 0) == 1 ||
+                fn_801D6F30(&g_playerData, 0x3F, 0) == 1) {
                 clFlowKart_SetupTextLayout(self->msg.p, 1);
             } else {
                 clFlowKart_SetupTextLayout(self->msg.p, 0);
@@ -2834,7 +2835,7 @@ void NameEntry::Commit() {
             buf[i] = 0;
         }
     }
-    CopyCardWide((unsigned short *)g_playerData, buf, 5);
+    CopyCardWide((unsigned short *)&g_playerData, buf, 5);
     state = 4;
     fn_801B87D8();
     fn_801B7C1C();
@@ -3405,7 +3406,7 @@ extern "C" void fn_801BC018(CardEntry *self) {
         self->msg->shown = 1;
         self->ok = 1;
         if (self->withItems == 0) {
-            g_playerData[0x1D9] = 2;
+            g_playerData.cardState = 2;
         }
     }
 }

@@ -3,6 +3,7 @@
  * The original source was one C++ TU; functions use CSE'd pool bases into the
  * .data/.rodata of this TU, so they have to live together. */
 #include "game/singleton.h"
+#include "game/types/PlayerData.h"
 
 #include "game/CharaDisplayPrivate.h"
 /* Character selection constant pool, 8039AA40..8039B1F4. */
@@ -193,7 +194,7 @@ extern const float FLOAT_BRIGHTNESS_DARK;
 extern char *g_pInputState;
 extern int g_characterId;
 extern int g_gameMode;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern void *GetInputManager(void);
 extern void InputMgr_GetPlayer(void *mgr, int idx);
 extern void SetRumbleMode(int a, int b, int c);
@@ -559,7 +560,7 @@ clFlowChara::clFlowChara() {
     texMgr = new TexMgr;
     for (i = 0; i < 0xd; i++) {
         int f = GetFrameIdxFromVisualIdx(this, i);
-        if (f == (signed char)g_playerData[0x1b8]) {
+        if (f == (signed char)g_playerData.variant) {
             selection = i;
             break;
         }
@@ -582,7 +583,7 @@ clFlowChara::clFlowChara() {
         spr->y = y;
         rightArrow->layer = 5;
     }
-    mileage = GetCoinMilage(g_playerData);
+    mileage = GetCoinMilage(&g_playerData);
     for (int k = 0; k < 0xd; k++) {
         normals[k] = 0;
         alternateNormals[k] = 0;
@@ -949,7 +950,7 @@ void clFlowChara::Draw() {
 #pragma exceptions on
 extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
     char *input;
-    unsigned char *pd;
+    PlayerData *pd;
     unsigned char flag;
 
     if (self->next != -1) {
@@ -962,7 +963,7 @@ extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
     }
     if (*(int *)(input + 0x18) == 1 || self->timer < FLOAT_SPRITE_INIT_TIME) {
         SetRumbleMode(0, 1, 1);
-        pd = g_playerData;
+        pd = &g_playerData;
         g_characterId = GetFrameIdxFromVisualIdx(self, self->visualIdx);
         if (self->locked[self->cursor] >= 1) {
             SetKartVariant(2);
@@ -971,10 +972,10 @@ extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
             SetKartVariant(0);
             flag = 0;
             if (g_gameMode != 2) {
-                if (pd[0x19F] == 0) {
+                if (pd->b19F == 0) {
                     flag = 1;
                 }
-                if (pd[0x19D] == 1) {
+                if (pd->b19D == 1) {
                     flag = 1;
                 }
             } else {

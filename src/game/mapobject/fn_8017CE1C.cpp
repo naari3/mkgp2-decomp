@@ -4,6 +4,7 @@
  * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
  */
 #include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
 #include "game/mapobject/mapobject17b_debug_private.h"
 #include "dolphin/dvd.h"
 
@@ -225,7 +226,7 @@ extern unsigned short lbl_806CFB7A;
 extern float lbl_806D1624;
 extern const float lbl_806D91B0;
 extern int g_characterId;
-extern char g_playerData[];
+extern PlayerData g_playerData;
 int sprintf(char *, const char *, ...);
 char *strstr(const char *,const char *);
 Menu *fn_80180670(const char *,unsigned char);
@@ -400,7 +401,7 @@ extern "C++" int fn_8017F538(unsigned int msg,void *,int cursor,int,unsigned int
             fn_801804CC(m,lbl_806D9174);
             fn_801804CC(m,s+0x780);
             fn_801804CC(m,s+0x78c);
-            fn_801D7610(g_playerData,1);
+            fn_801D7610(&g_playerData,1);
             break;
         }
         }
@@ -1365,7 +1366,7 @@ extern "C++" {
 extern VObject *lbl_806D15FC;
 extern unsigned char lbl_806CFBA1;
 extern int g_characterId;
-extern char g_playerData[0x1DC];
+extern PlayerData g_playerData;
 extern int lbl_806D1644, lbl_806D1648;
 extern int g_cupId, g_longRoundFlag, g_courseVariantIdx;
 extern const char lbl_80376220[];
@@ -1599,7 +1600,7 @@ extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int s
                 SetScene(fn_8014CEAC());
                 return 0;
             case 1:
-                g_playerData[0x1B8] = character;
+                g_playerData.variant = character;
                 SetScene(fn_8015B6D0()); return 0;
             case 2: SetScene(fn_8014F6A4()); return 0;
             case 3: {

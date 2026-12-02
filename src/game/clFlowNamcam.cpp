@@ -23,6 +23,7 @@
  *     the namcam pointer in r30 as in the target.
  */
 #include "game/singleton.h"
+#include "game/types/PlayerData.h"
 #include "game/types/InputState.h"
 #include "game/types/clFlowProcess.h"
 
@@ -76,7 +77,7 @@ void fn_801B7B04(int);
 void fn_80120A08(int id);
 void fn_80121210(void);
 
-extern u8 g_playerData[];
+extern PlayerData g_playerData;
 extern u8 lbl_80598A60[];
 extern u8 g_namCamFlag;
 extern u8 g_confirmFlag;
@@ -261,8 +262,8 @@ clFlowNamcam::clFlowNamcam() {
     SetSyncTarget(0x13); PreloadResource(0x18dd);
     for(int i=0;i<11;i++) available[i]=0;
     available[0]=1;
-    if(GetCoinMilage(g_playerData)<mileageEntries[0].miles) available[rand()%10+1]=1;
-    else for(int i=1;i<11;i++) if(GetCoinMilage(g_playerData)>=mileageEntries[i-1].miles) available[i]=1;
+    if(GetCoinMilage(&g_playerData)<mileageEntries[0].miles) available[rand()%10+1]=1;
+    else for(int i=1;i<11;i++) if(GetCoinMilage(&g_playerData)>=mileageEntries[i-1].miles) available[i]=1;
     if(!IsCardValid()) for(int i=1;i<11;i++) available[i]=1;
     for(int i=0;i<11;i++) {
         if(i==0) {
@@ -299,7 +300,7 @@ clFlowNamcam::clFlowNamcam() {
     if(GetInput()) { InputState* input=GetInput(); input->enabled=1; input->held=0; input->edge=0; }
     SetupBgSprites(0); g_confirmFlag=0;
     unsigned char allow=1;
-    if(g_gameMode != 2 && !g_playerData[0x19d]) allow=0;
+    if(g_gameMode != 2 && !g_playerData.b19D) allow=0;
     if(!allow || !GetVBlankFlag() || VBlankValue_Get() == 1) {
         if(g_gameMode == 0) next=0x15;
         else if(g_gameMode == 1) next=0x17;

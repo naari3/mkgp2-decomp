@@ -15,6 +15,7 @@
  * (docs/notes/rtti_classes.md, "the test-mode scene").
  */
 #include "game/TestMenuPage.h"
+#include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 
 void *operator new(size_t);
@@ -29,7 +30,7 @@ void fn_8013DB9C(void);
 void *FUN_8003b120(unsigned long);
 void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
-extern char g_playerData[];
+extern PlayerData g_playerData;
 extern int g_characterId, g_ccClass, g_cupId;
 extern void *lbl_806D10A0;
 void TaRecord_InsertResult(void *, int, int, int, int, float);
@@ -290,9 +291,9 @@ public:
             }
         }
         if (!preview) {
-            g_playerData[0x1b8] = character;
-            g_playerData[0x19b] = title;
-            g_playerData[0x19c] = variant;
+            g_playerData.variant = character;
+            g_playerData.b19B = title;
+            g_playerData.b19C = variant;
             preview = fn_80252D90(text);
             if (!preview) return;
         }
@@ -592,17 +593,17 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
         panel = new clCSPartsTitle(0, 0);
         break;
     case 1:
-        TaRecord_InsertResult(g_playerData, 0, 0, 0, g_characterId, lbl_806D8918);
+        TaRecord_InsertResult(&g_playerData, 0, 0, 0, g_characterId, lbl_806D8918);
         panel = new clCSPartsRanking(0, 0);
         break;
     case 2:
         if (!value) panel = new clCSPartsKart(0, 0, 1, 0);
         else {
-            int count = fn_801D5C88(g_playerData, g_ccClass) == 1 ? 10 : 5;
+            int count = fn_801D5C88(&g_playerData, g_ccClass) == 1 ? 10 : 5;
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 8; j++) {
-                    if ((unsigned int)j < value) g_playerData[0x1ba + i * 8 + j] = count;
-                    else g_playerData[0x1ba + i * 8 + j] = 1;
+                    if ((unsigned int)j < value) g_playerData.cupRank[i][j] = count;
+                    else g_playerData.cupRank[i][j] = 1;
                 }
             }
         }

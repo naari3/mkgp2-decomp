@@ -21,6 +21,7 @@
  */
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
+#include "game/types/PlayerData.h"
 #include "game/types/clJobRunner.h"
 #include "game/TestMenuPage.h"
 #include "game/ItemClassTable.h"
@@ -89,7 +90,7 @@ extern unsigned char lbl_806D1290;
 extern unsigned char lbl_806D1264[3];
 extern int lbl_806CF110;
 extern volatile int lbl_806D12C0;
-extern char g_playerData[0x2000];
+extern PlayerData g_playerData;
 extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 extern const char lbl_806DA68C[3];
 void fn_8023E808(MenuWidget *, int);
@@ -202,7 +203,7 @@ clEzTop::~clEzTop() {
     if (selection == 0) { lbl_806D12C0 = 0; lbl_806D12C0 = 1; fn_801DC870(1); }
     else if (selection == 1) { lbl_806D12C0 = 0; fn_801DC870(0); }
     else { lbl_806D12C0 = 0; lbl_806D12C0 = 1; fn_801DC870(2); }
-    g_playerData[0x1b8] = character;
+    g_playerData.variant = character;
     fn_80121210(); clRom_PurgeAll();
 }
 

@@ -8,6 +8,7 @@
  * through their part's view type.
  */
 #include "game/types/c_region.h"
+#include "game/types/PlayerData.h"
 C_REGION_BEGIN
 /* 18 TUs merged by tools/merge_tus.py, .text 0x801b7ef8..0x801ba034.
  * Each section is the preprocessed original TU with its names suffixed _pN
@@ -206,7 +207,7 @@ extern int lbl_806CF110;
 extern volatile int lbl_806D12C0;
 extern int lbl_804E53B0[3];
 extern char lbl_806D005C[8], lbl_806D0054[8];
-extern char g_playerData[0x2000];
+extern PlayerData g_playerData;
 extern void *lbl_804E5444[], *lbl_804E549C[], *lbl_803FE0C8[], *lbl_804E54D8[];
 extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void fn_8023E808(MenuWidget *, int);
@@ -341,7 +342,7 @@ CourseEnsureInput(); g_gameMode=0;
 child=new CourseClassTask;
 } else if (lbl_806D17F2) {
 CourseEnsureInput();
-if (fn_801D5A68(g_playerData)) child=new CourseCupTask;
+if (fn_801D5A68(&g_playerData)) child=new CourseCupTask;
 else child=new CourseRoundTask;
 } else {
 CourseEnsureInput(); child=new CourseFrameTask;

@@ -9,6 +9,7 @@
  * for the weak tables the original emitted after clPlayerPlate's table.
  */
 #include "game/types/PcbSlot.h"
+#include "game/types/PlayerData.h"
 #include "game/RankingSpriteOwner_private.h"
 #include "game/types/clFlowProcess.h"
 #include "game/types/pcb_link.h"
@@ -25,7 +26,7 @@ extern const char lbl_806D9FEC[4];
 extern const char lbl_806D9FF8[4];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_characterId;
 extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
-extern char g_playerData[0x2000];
+extern PlayerData g_playerData;
 extern void *lbl_806D10A0;
 extern const char lbl_806D9F70[], lbl_806D9F78[], lbl_806D9F80[], lbl_806D9F88[];
 extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
@@ -739,7 +740,7 @@ int clFlowBtPlease::Update() {
                 g_lakituStartAnimDone = 0;
                 lbl_806D1290 = 0;
                 g_rendererGateFlag = 1;
-                g_playerData[0x1B8] = g_characterId;
+                g_playerData.variant = g_characterId;
                 self->state = 0x2A;
             }
         }
@@ -762,7 +763,7 @@ int clFlowBtPlease::Update() {
                 g_lakituStartAnimDone = 0;
                 lbl_806D1290 = 0;
                 g_rendererGateFlag = 1;
-                g_playerData[0x1B8] = g_characterId;
+                g_playerData.variant = g_characterId;
                 self->state = 0x2A;
             }
         }

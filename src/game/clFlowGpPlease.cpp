@@ -11,6 +11,7 @@
  *   the RTTI names in the target's order (clMenuNode before clItemInfoNode).
  */
 #include <list>
+#include "game/types/PlayerData.h"
 #include "game/clFlowCourse.h"
 #include "game/FlowCardCheckScene.h"
 #include "game/singleton.h"
@@ -19,7 +20,7 @@ extern "C" {
 extern int g_cupId, g_roundIndex, g_characterId, lbl_806CF110;
 extern unsigned char lbl_806D1264[3];
 extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
-extern char g_playerData[];
+extern PlayerData g_playerData;
 extern const float lbl_806D9E20, lbl_806D9E24, lbl_806D9E28, lbl_806D9E2C;
 extern const float lbl_806D9E30, lbl_806D9E34, lbl_806D9E38, lbl_806D9E3C;
 extern const float lbl_806D9E40, lbl_806D9E44, lbl_806D9E48, lbl_806D9E4C;
@@ -219,7 +220,7 @@ int clFlowGpPlease::Poll() {
         RaceSlot_SetItemSlotByte(slot, 1, lbl_806D1264[1]);
         RaceSlot_SetItemSlotByte(slot, 2, lbl_806D1264[2]);
         g_rendererGateFlag = 1;
-        g_playerData[0x1B8] = g_characterId;
+        g_playerData.variant = g_characterId;
         next = 42;
         InputState *input = GetInput(); input->enabled = 0; input->held = 0; input->edge = 0;
     }

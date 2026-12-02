@@ -3,6 +3,8 @@
  * Both are C with -Cpp_exceptions on, so CW emits their extab entries.
  */
 
+#include "game/types/PlayerData.h"
+
 extern int g_characterId;
 /* fakematch (permuter): natural code is `extern int g_cupId;`. The target
  * reloads g_cupId for the call after testing the cup index; only volatile
@@ -10,7 +12,7 @@ extern int g_characterId;
 extern volatile int g_cupId;
 extern int g_roundIndex;
 extern int g_ccClass;
-extern char g_playerData[0x1DC];
+extern PlayerData g_playerData;
 extern void *lbl_806D10A0[2];
 
 extern unsigned char IsCardValid(void);
@@ -24,6 +26,7 @@ extern void Empty_NokoNokoHook(int, int, int);
 extern unsigned char *fn_8024F588(void);
 
 #include "game/singleton.h"
+#include "game/types/PlayerData.h"
 /* --- owned .rodata 0x80355840..0x803558A8 (tools/own_data.py) --- */
 #pragma force_active on
 const int NokoNokoChallenge_SaveResult_rodata_80355840[13][2] = { 234, 219, 255, 249, 268, 270, 297, 293, 318, 303, 340, 338, 361, 345, 382, 367, 403, 397, 424, 420, 445, 441, 467, 452, 488, 473 };
@@ -82,10 +85,10 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
     int afterFinal = g_roundIndex > 3;
     if (goal) {
         if (CupIndex2(g_cupId) >= 0) {
-            if (RoundCupIsCompleted(g_playerData, g_ccClass, g_cupId, afterFinal) == 1) {
+            if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, afterFinal) == 1) {
                 result = 1;
             }
-            fn_801D6558(g_playerData, g_cupId, afterFinal, 1);
+            fn_801D6558(&g_playerData, g_cupId, afterFinal, 1);
         }
         PlayStats_OnMissionResult_Stub();
         CheckCard(g_roundIndex > 3, g_ccClass, CupIndex(g_cupId));
@@ -93,7 +96,7 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
             Empty_NokoNokoHook((int)hook, 0, text);
         }
     } else {
-        fn_801D6558(g_playerData, g_cupId, afterFinal, 0);
+        fn_801D6558(&g_playerData, g_cupId, afterFinal, 0);
         if (hook != 0) {
             Empty_NokoNokoHook((int)hook, -1, text);
         }

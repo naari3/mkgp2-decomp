@@ -1,4 +1,5 @@
 #include "game/types/pcb_link.h"
+#include "game/types/PlayerData.h"
 #include "game/types/reg_args.h"
 #include "game/types/bitfields.h"
 #include "game/types/c_region.h"
@@ -1106,7 +1107,7 @@ typedef struct SnapshotSlot {
 
 extern int g_localPcbRole, g_myPcbId;
 extern unsigned char g_isCommHost;
-extern unsigned char g_playerData[0x1DC];
+extern PlayerData g_playerData;
 
 /* The caller supplies an extra mode argument; the observed callee ignores it. */
 extern void* card_pack(void* source, void* destination, int mode);
@@ -1114,7 +1115,7 @@ extern void* card_pack(void* source, void* destination, int mode);
 int PCBComm_PackAndTriggerCardSnapshot(void)
 {
     if (g_localPcbRole == 0) return 0;
-    card_pack(g_playerData, PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44[g_myPcbId - 1], 1);
+    card_pack(&g_playerData, PCBComm_PackAndTriggerCardSnapshot_bss_805A8A44[g_myPcbId - 1], 1);
     if (g_isCommHost == 0) {
         SnapshotSlot* slot = PCBCheckRecv_bss_805A6154;
         int local = g_myPcbId - 1;

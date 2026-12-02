@@ -1,11 +1,12 @@
 #include "game/types/clRsCardT1.h"
+#include "game/types/PlayerData.h"
 #include "game/types/clRsContinue.h"
 struct ContinueSettings { char pad[12]; float value; };
 extern "C" {
 extern ContinueSettings *lbl_806D1A60;
 extern const float lbl_806DBFC8, lbl_806DBFCC, lbl_806DBFD0, lbl_806DBFD4, lbl_806DBFD8, lbl_806DBFDC;
 extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2;
-extern unsigned char g_playerData[0x1DC];
+extern PlayerData g_playerData;
 void PreloadResource(int);
 void card_force_backup_now();
 void fn_8020F3F0();
@@ -46,7 +47,7 @@ inline clRsContinueBT::clRsContinueBT() {
 }
 inline clRsContinueTA::clRsContinueTA() { fader.p->Set(255, 0, 15); route = 5; Start(route); }
 inline clRsContinueGP::clRsContinueGP() {
-    fn_801D6DF0(g_playerData);
+    fn_801D6DF0(&g_playerData);
     if (lbl_806D17F2 && lbl_806D17F0)
         route = 4;
     else

@@ -15,13 +15,14 @@
  * the 12 zero bytes at 0x804EE88C: mwld drops it and zero-fills its space.
  * No data or text reorder is needed. */
 #include "game/RaceDigitGapPrivate.h"
+#include "game/types/PlayerData.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/HudPosition.h"
 #include "game/types/HudSelectionPosition.h"
 
 extern "C" {
 extern const float lbl_806DBF18, lbl_806DBF1C, lbl_806DBF20, lbl_806DBF24;
-extern char g_playerData[0x1dc];
+extern PlayerData g_playerData;
 extern int g_characterId;
 void fn_801F8E54();
 void MemoryManager_TimedFree(void *);
@@ -276,7 +277,7 @@ clNameDisp::clNameDisp(int layer_)
     slide.p->Set(lbl_806DBF24, lbl_806DBF18, 7);
     fade.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
     if (Sci2Card_GetByteFlag1224() == 1) {
-        fn_801F9014(text, g_playerData);
+        fn_801F9014(text, (const char *)&g_playerData);
     } else {
         int character = g_characterId;
         const char *s = isJapanese() == 0 ? internationalLabels[character] : japaneseLabels[character];
