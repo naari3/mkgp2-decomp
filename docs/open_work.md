@@ -842,6 +842,18 @@ Tried without result this round:
     order needs six sections whose creation order (by first generated
     function) is not their .text order, so one of the rules is incomplete
     here (deferred or not).
+  - tools/extab_runs.py SRC (12-02, n3) splits the target .text into runs
+    rising in generation rank and says whether the runs fit the -sym on
+    model (sections after the main file's in order of first generation).
+    Fits: SpriteHandle (main; ~ProfTimer first plus the LList helpers;
+    the __sinit alone), JointTracks, HudFlow, anon_801FEBD8. Does not fit:
+    carobject, clFlowCard (only fn_801BCD38 is out of place), Scene_8014E0C4
+    (dtor_801577D4 before fn_80157820's run), resultscene, clItemBoxManager.
+  - SpriteHandle (12-02, n3): the late runs are the hand-written array
+    destructors, list helpers and __sinit (fn_80122338) of the unit's
+    static LList arrays and resource slots; they need the real global
+    objects (and ProfTimer as a class with a non-inline destructor in a
+    header parsed first) before the order can come out by itself.
   - CardTaskManager_RenderOverlay (12-02, n3): the .text splits into five
     rising runs whose first generation ranks also rise: manager + Welcome,
     WaitInput, PrintJob + CardPrinterChecker, CameraChecker, the two
