@@ -87,7 +87,7 @@ HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
 void *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-void fn_80182954(HSD_JObj *jobj, int on);
+void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
 void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
 void Object_RenderJObjTree(clNormal3D *m, int flags);
 void Object_SetJObjPositionX(clNormal3D *m, float v);
@@ -2222,7 +2222,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
     }
     fire = new clNormal3D("koopa_fire.dat", 1);
     if (fire) {
-        fn_80182954(Archive_GetRootJObj(fire), 1);
+        JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(fire), 1);
         HSD_JObjSetFlags(Archive_GetRootJObj(fire), 0x200);
     }
     for (int i = 0; i < 20; i++) {
@@ -2520,7 +2520,7 @@ Hinoko::Hinoko() {
         joints[0] = ResolveJointByName(model, "_hinoko_o_joint");
         joints[1] = ResolveJointByName(model, "_hinoko_r_joint");
         joints[2] = ResolveJointByName(model, "_hinoko_y_joint");
-        fn_80182954(Archive_GetRootJObj(model), 1);
+        JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(model), 1);
         HSD_JObjSetFlags(joints[0], 0x200);
         HSD_JObjSetFlags(joints[1], 0x200);
         HSD_JObjSetFlags(joints[2], 0x200);

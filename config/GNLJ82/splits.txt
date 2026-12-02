@@ -6438,7 +6438,7 @@ game/mobjclass/MObjDefaultClass_Override.c:
 game/mobjclass/fn_80182644.c:
 	.text       start:0x80182644 end:0x80182684
 
-game/mobjclass/fn_80182684.cpp:
+game/mobjclass/MObjBuffer.cpp:
 	extab       start:0x80011B70 end:0x80011B90
 	extabindex  start:0x80026BB8 end:0x80026BE8
 	.text       start:0x80182684 end:0x80182A5C

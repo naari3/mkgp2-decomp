@@ -56,7 +56,7 @@ void MemoryManager_TimedFree(void *);
 extern float lbl_80495994[64];
 extern float lbl_80495A94[48];
 void *Archive_GetRootJObj(void *);
-void fn_80182954(void *, int);
+void JObjTree_SetMObjBufferPreset(void *, int);
 void *ResolveJointByName(void *, const char *);
 }
 
@@ -196,7 +196,7 @@ ScreenParticleLayer::ScreenParticleLayer() {
     int i;
 
     model = new clNormal3D(sHinokoModel, 1);
-    fn_80182954(Archive_GetRootJObj(model), 1);
+    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(model), 1);
     roots[0] = ResolveJointByName(model, sHinokoJointO);
     roots[1] = ResolveJointByName(model, sHinokoJointR);
     roots[2] = ResolveJointByName(model, sHinokoJointY);

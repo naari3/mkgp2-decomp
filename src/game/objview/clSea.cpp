@@ -53,7 +53,7 @@ void DCFlushRange(void *p, unsigned int n);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-void fn_80182954(HSD_JObj *jobj, int flag);
+void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int flag);
 void DebugPrintf(const char *fmt, ...);
 extern int g_cupId;
 extern int g_courseVariantIdx;
@@ -211,7 +211,7 @@ clSea::clSea() {
     }
     if (name == 0 || joint == 0) return;
     model = new clNormal3D(name, 0);
-    fn_80182954(Archive_GetRootJObj(model), 1);
+    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(model), 1);
     wave = new WaveTex(ResolveJointByName(model, joint));
     wave->speedU = 1.0f;
     wave->speedV = 1.2f;

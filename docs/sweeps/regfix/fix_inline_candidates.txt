@@ -24,7 +24,7 @@ game/Normal3DScale clNormal3D_SetScale
 game/resultscene/resultscene fn_8015DEBC 
 game/mapobject/fn_8017BCF8 __ct__8clModelMFP10clNormal3DP8ModelDef 
 game/mapobject/fn_8017DF00 fn_8017DF00 
-game/mobjclass/fn_801826F8 fn_801826F8 
+game/mobjclass/fn_801826F8 JObjTree_SetMObjBuffers 
 game/dlistutil/fn_80184928 fn_80184928 
 game/objview/fn_8018E538 Draw__16clRBShootingStarFv 
 game/kartmove/fn_8019A9BC fn_8019A9BC 

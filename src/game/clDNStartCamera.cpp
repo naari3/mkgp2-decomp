@@ -58,7 +58,7 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     hidden = 0;
     cam = new clNormal3D("DNA_cameraman_a.dat", 0);
     flash = new clNormal3D("ef_camflash.dat", 1);
-    fn_80182954(Archive_GetRootJObj(flash), 1);
+    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(flash), 1);
     HSD_JObjSetFlags(Archive_GetRootJObj(flash), 0x200);
     clNormal3D_SetScale(cam, lbl_806DB4F4, 0, lbl_806DB4F8, lbl_806DB4F4, lbl_806DB4F4);
     if (at) {

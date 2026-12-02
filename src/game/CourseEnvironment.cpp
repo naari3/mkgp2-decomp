@@ -331,7 +331,7 @@ void clNormal3D_SetFlags(void *, unsigned int, HSD_JObj *);
 void Collision_SetGlobalData(void *, int);
 void FUN_8007c56c(void *, int);
 void Collision_RegisterSpecialFaces();
-void *fn_801752C0(void *, void *);
+void *clMapEffect_CreateForCup(void *, void *);
 void fn_801385CC(HSD_JObj *);
 void *Archive_GetRootJObj(void *);
 unsigned long long OSGetTime();
@@ -695,7 +695,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     self->effects = new CEEffects(self->models[0]);
     if (self->effects) *(void **)self->effects = self->animationManager;
     ProcessSystemTick(0);
-    self->subsystem = (CourseSubsystem *)fn_801752C0(self->models[0], self->animationManager);
+    self->subsystem = (CourseSubsystem *)clMapEffect_CreateForCup(self->models[0], self->animationManager);
     ProcessSystemTick(0);
     self->objectManager = new CEObjectManager(self->models[0]);
     if (self->models[0]) {

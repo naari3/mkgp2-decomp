@@ -274,7 +274,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `Update__20clEnemyThinkBoxVSsvrFv` | game/fn_801E9E74 | 98.41 | GC/1.3.2: 193 | 159 | GC/1.3.2 + opt_common_subs off, opt_strength_reduction off | onmokoworks |
 | `fn_80184928` | game/dlistutil/fn_80184928 | 98.19 | GC/1.3.2: 234 | 160 | GC/1.3.2 + opt_lifetimes off + decl order | onmokoworks |
 | `CardSavedata_LoadShadow_TriggerUnused` | game/CardSavedata_LoadShadow_TriggerUnused | 98.36 | GC/1.3.2: 162 | 162 | GC/1.3.2 | onmokoworks |
-| `fn_801826F8` | game/mobjclass/fn_801826F8 | 97.75 | GC/1.3.2: 212 | 162 | GC/1.3.2 + peephole off | onmokoworks |
+| `JObjTree_SetMObjBuffers` | game/mobjclass/fn_801826F8 | 97.75 | GC/1.3.2: 212 | 162 | GC/1.3.2 + peephole off | onmokoworks |
 | `UpdateMarkers__9clCrsDispFv` | game/anon_80218F40_nm1_tail | 85.31 | GC/2.6: 166 | 166 | GC/2.6 | naari3 |
 | `fn_801F32BC` | game/NamCamFlow | 97.38 | GC/1.3.2: 172 | 172 | GC/1.3.2 | onmokoworks |
 | `Select__17clFlowCCCharaItemFi` | game/FlowCardCheck_nm1 | 92.99 | GC/2.6: 180 | 180 | GC/2.6 | onmokoworks |

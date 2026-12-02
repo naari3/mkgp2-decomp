@@ -296,7 +296,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [ ] N6c03df Draw__19clCSSceneCoinMilageFv | game/anon_8021F088_nm_80220A54_nm1 | 97.77 | unqueued near miss (R6 report sweep 11-08)
 - [parked shapesweep3: shapesweep: 100 -> 96 lines (id rule->slot)] Ne43cc0 CardSaveData_Parser | game/CardSaveData_Parser | 97.76 | unqueued near miss (R6 report sweep 11-08)
 - [parked shapesweep: shapesweep: 66 -> 66 lines ()] Nda3599 fn_801F140C | game/Menu801F0CC0 | 97.76 | unqueued near miss (R6 report sweep 11-08)
-- [parked shapesweep: shapesweep: 190 -> 115 lines (sym-id root && src x7)] N069e9c fn_801826F8 | game/mobjclass/fn_801826F8 | 97.75 | unqueued near miss (R6 report sweep 11-08)
+- [parked shapesweep: shapesweep: 190 -> 115 lines (sym-id root && src x7)] N069e9c JObjTree_SetMObjBuffers | game/mobjclass/fn_801826F8 | 97.75 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N17ab94 Draw2D_TextF0RGBA | game/misc3d/fn_80168B90 | 97.71 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N364142 Draw2D_TextF1RGBA | game/misc3d/fn_801685A4 | 97.71 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe99: autopipe: pragma/decl best 190 (base 190, GC/1.3.2 -), perm best None] Nc9b01d EffectVfx29_30_Item4SubFlame_Tick | game/EffectVfx29_30_Item4SubFlame_Tick | 97.69 | unqueued near miss (R6 report sweep 11-08)

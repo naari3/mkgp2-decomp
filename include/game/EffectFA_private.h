@@ -36,7 +36,7 @@ extern const float lbl_806D8C28, lbl_806D8C30, lbl_806D8C74;
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 void MObjDefaultClass_Override();
 void MObjDefaultClass_Restore();
-void fn_801826F8(HSD_JObj *, void *);
+void JObjTree_SetMObjBuffers(HSD_JObj *, void *);
 }
 
 

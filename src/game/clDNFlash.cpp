@@ -141,7 +141,7 @@ clDNFlash::clDNFlash() {
     burst = 0;
     DebugPrintf(" CreateMapEffect : clDNFlash\n");
     fx = new clNormal3D("ef_camflash.dat", 1);
-    fn_80182954(Archive_GetRootJObj(fx), 1);
+    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(fx), 1);
     HSD_JObjSetFlags(Archive_GetRootJObj(fx), 0x200);
     for (int i = 0; i < 20; i++) {
         parts[i].active = 0;

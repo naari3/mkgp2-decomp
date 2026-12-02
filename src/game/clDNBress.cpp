@@ -163,7 +163,7 @@ float LUT_Sine(float a);
 void DebugPrintf(const char *fmt, ...);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void JObj_Hide(clNormal3D *m, HSD_JObj *jobj, int flags);
-void fn_80182954(HSD_JObj *jobj, int on);
+void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
 }
 
 static inline HSD_JObj *GetJObj(clNormal3D *m) {
@@ -334,7 +334,7 @@ clDNBress::clDNBress() {
     fx = new clNormal3D("ef_dino_bress.dat", 1);
     if (fx) {
         JObj_Hide(fx, Archive_GetRootJObj(fx), 4);
-        fn_80182954(Archive_GetRootJObj(fx), 1);
+        JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(fx), 1);
         HSD_JObjSetFlags(Archive_GetRootJObj(fx), 0x200);
     }
     for (int i = 0; i < 20; i++) {

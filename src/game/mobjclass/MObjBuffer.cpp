@@ -1,5 +1,5 @@
-/* JObj material-buffer setters: fn_801826F8 walks a JObj tree recursively,
- * fn_80182990 sets every DObj's MObj buffer with fn_80182684. The calls are
+/* JObj material-buffer setters: JObjTree_SetMObjBuffers walks a JObj tree recursively,
+ * JObj_SetMObjBuffers sets every DObj's MObj buffer with MObj_SetBuffer. The calls are
  * auto-inlined into each other (the old split TUs had them hand-expanded):
  * -inline deferred lets a function inline callees defined after it and emits
  * the functions in reverse source order (target: 80182684, 801826F8,
@@ -21,9 +21,9 @@ inline HSD_DObj *DObjGetNext(HSD_DObj *dobj) {
 inline HSD_MObj *DObjGetMObj(HSD_DObj *dobj) {
     return dobj ? dobj->mobj : 0;
 }
-extern "C" void fn_80182684(HSD_MObj *mobj, void *src);
-extern "C" void fn_801826F8(HSD_JObj *jobj, void *src);
-extern "C" void fn_80182990(HSD_JObj *jobj, void *src);
+extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src);
+extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src);
+extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src);
 static inline void *GetSrc(int mode) {
     switch (mode) {
     case 1:
@@ -32,29 +32,29 @@ static inline void *GetSrc(int mode) {
         return 0;
     }
 }
-extern "C" void fn_80182990(HSD_JObj *jobj, void *src) {
+extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src) {
     HSD_DObj *dobj;
     if (jobj != 0 && src != 0) {
         for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = DObjGetNext(dobj)) {
-            fn_80182684(DObjGetMObj(dobj), src);
+            MObj_SetBuffer(DObjGetMObj(dobj), src);
         }
     }
 }
-extern "C" void fn_80182954(HSD_JObj *jobj, int mode) {
-    fn_801826F8(jobj, GetSrc(mode));
+extern "C" void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int mode) {
+    JObjTree_SetMObjBuffers(jobj, GetSrc(mode));
 }
-extern "C" void fn_801826F8(HSD_JObj *jobj, void *src) {
+extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
     HSD_JObj *child;
     if (jobj != 0 && src != 0) {
-        fn_80182990(jobj, src);
+        JObj_SetMObjBuffers(jobj, src);
         if (!(jobj->flags & 0x1000)) {
             for (child = jobj->child; child != 0; child = child->next) {
-                fn_801826F8(child, src);
+                JObjTree_SetMObjBuffers(child, src);
             }
         }
     }
 }
-extern "C" void fn_80182684(HSD_MObj *mobj, void *src) {
+extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
     if (mobj != 0 && src != 0) {
         if (mobj->buf == 0) {
             mobj->buf = hsdAllocMemPiece(0xc);

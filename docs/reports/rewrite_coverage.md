@@ -177,7 +177,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | HSD_LObjSetupInit (sysdolphin/baselib/lobj_nm1) | 98.28 | saved/reg+other/global | - | `ref-local-across-loop`*, `real-definition-type`, `pragma-opt-off` |
 | fn_801A4F38 (game/sprite/fn_801A4F38) | 98.13 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_8019A9BC (game/kartmove/fn_8019A9BC) | 98.11 | fpr/reg_only/float_arith | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_801826F8 (game/mobjclass/fn_801826F8) | 98.01 | saved/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
+| JObjTree_SetMObjBuffers (game/mobjclass/fn_801826F8) | 98.01 | saved/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | JvsTx_OnTransferDone (triforce/jvsio) | 98.01 | volatile/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | Update__7YIStateFv (game/mapeffect/mapeffect_nm1) | 97.99 | mixed/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | CardSaveData_Parser (game/CardSaveData_Parser) | 97.98 | saved+volatile/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |

@@ -96,7 +96,7 @@
 {"obj": "sysdolphin/baselib/texp_nm1", "fn": "HSD_TExpSetReg", "pct": 98.36677, "size": 1276, "start_tu": null, "start": 47, "best": 47, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:49:28Z"}
 {"obj": "game/FlowCardCheck_nm2", "fn": "Update__14clFlowCCBattleFv", "pct": 98.25541, "size": 924, "start_tu": null, "start": 126, "best": 111, "moves": ["id y > 0"], "secs": 87, "t": "2026-11-09T06:51:11Z"}
 {"obj": "game/PhysicsState_WallCollisionCheck", "fn": "PhysicsState_WallCollisionCheck", "pct": 98.11449, "size": 1712, "start_tu": null, "start": 109, "best": 109, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:51:27Z"}
-{"obj": "game/mobjclass/fn_801826F8", "fn": "fn_801826F8", "pct": 98.013245, "size": 604, "start_tu": null, "start": 190, "best": 115, "moves": ["sym-id root && src x7"], "secs": 49, "t": "2026-11-09T06:52:32Z"}
+{"obj": "game/mobjclass/fn_801826F8", "fn": "JObjTree_SetMObjBuffers", "pct": 98.013245, "size": 604, "start_tu": null, "start": 190, "best": 115, "moves": ["sym-id root && src x7"], "secs": 49, "t": "2026-11-09T06:52:32Z"}
 {"obj": "triforce/jvsio", "fn": "JvsTx_OnTransferDone", "pct": 98.00781, "size": 512, "start_tu": null, "start": 76, "best": 76, "moves": [], "secs": 16, "t": "2026-11-09T06:53:04Z"}
 {"obj": "game/kartmove/fn_8019A9BC", "fn": "fn_8019A9BC", "pct": 98.0, "size": 1080, "start_tu": null, "start": 110, "best": 110, "moves": [], "secs": 36, "t": "2026-11-09T06:53:57Z"}
 {"obj": "game/mapeffect/mapeffect_nm1", "fn": "Update__7YIStateFv", "pct": 97.98922, "size": 1484, "start_tu": null, "error": "definition not found", "secs": 0, "t": "2026-11-09T06:54:13Z"}

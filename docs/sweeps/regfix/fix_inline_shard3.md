@@ -11,7 +11,7 @@ Move counts are from /tmp/regfix/FN.log.jsonl (diagnosed variants only, 12-24 pe
 | PCBCheck_ProcessLinks | 4 -> 4 | 0,1,20,1 | declmove base->0 | known dead end (base/walker copy) |
 | TitleCheck_NewClearedRecord_Race | 28 -> 28 | 0,1,20,1 | declmove mode->0 | |
 | clNormal3D_SetScale | 22 -> 22 | 0,4,20,1 | propoff | |
-| fn_801826F8 | 190 -> 190 | 0,8,20,1 | - | variants all broke opcodes (129 opc diffs) |
+| JObjTree_SetMObjBuffers | 190 -> 190 | 0,8,20,1 | - | variants all broke opcodes (129 opc diffs) |
 | __ct__6clFlowFv | 42 -> 42 | 0,7,20,0 | - | variants all broke opcodes (101 opc diffs) |
 | Update__11clEzNamCam2Fv | 42 -> 42 | 0,5,20,1 | hoist-front | |
 | fn_80203C24 | 14 -> 14 | 0,2,1,0 | - | graph edit unknown |

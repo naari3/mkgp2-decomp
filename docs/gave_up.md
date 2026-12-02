@@ -242,7 +242,7 @@ docs/sweeps/shapesweep/):
   Decl order (2000 orders) and statement order make no difference. File: Sci2Card_BuildItemGetReceiptLine_99.47.c
 - `DrawResult__19clCSSceneAccoladeTAFf` 100 -> 8 diff lines: `Id(isJapanese())` on both calls plus a layered helper on `3.0f * x14`. File: fn_8021DAB8_8lines.cpp
 - `AI_CalcRivalAvoidance` 122 -> 74, `KartPhysics_ApplyCollisionForce` 70 -> 50,
-  `PhysicsState_WallCollisionCheck` 118 -> 90, `fn_801826F8` 190 -> 115 (shape helpers; these read as fakematches as they stand).
+  `PhysicsState_WallCollisionCheck` 118 -> 90, `JObjTree_SetMObjBuffers` 190 -> 115 (shape helpers; these read as fakematches as they stand).
 - `fn_8019EB9C`: 12 -> 9 lines with opt_propagation off and 30 -> 20 without a pragma. A setter with
   permuted args, a getter and a helper that returns through a local changed nothing.
 

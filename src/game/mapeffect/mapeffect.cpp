@@ -1460,7 +1460,7 @@ inline void clMapEffectDKC::Update() {
 
 
 
-extern "C" clMapEffect *fn_801752C0(JObj *root, int arg) {
+extern "C" clMapEffect *clMapEffect_CreateForCup(JObj *root, int arg) {
     if (!root) {
         return 0;
     }

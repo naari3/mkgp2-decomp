@@ -245,7 +245,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | pragma-opt-off | `SpecialFaceMesh_Dtor` | 9e7c73bc | 56/56 | 4 | repro |  |
 | register-only (right) | pragma-opt-off | `TripleBladeRing_SetWorldYaw` | a34ac4b0 | 112/112 | 15 | reg_only |  |
 | register-only (right) | real-loop-plus-expression-base | `EffectVfx29_30_Item4SubFlame_Tick` | 3111c589 | 216/216 | 22 | reg_only |  |
-| register-only (right) | recursive-auto-inline | `fn_801826F8` | d9220c1e | 151/151 | 56 | repro |  |
+| register-only (right) | recursive-auto-inline | `JObjTree_SetMObjBuffers` | d9220c1e | 151/151 | 56 | repro |  |
 | register-only (right) | recursive-auto-inline | `BBox_Cull` | f5d26b69 | 275/275 | 59 | reg_only |  |
 | register-only (right) | rolled-loop-blocks-cse | `fn_8023A148` | be6dc44c | 409/409 | 16 | reg_only |  |
 | register-only (right) | stmt-order | `PtrVec_InsertFill` | 99318d8 | 286/286 | 25 | repro |  |
