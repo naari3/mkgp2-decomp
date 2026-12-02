@@ -221,9 +221,19 @@ static EmblemRes sEmblems[10] = {
 };
 
 static RankKey sRankKeys[26] = {
-    {1, 0}, {4, 0}, {1, 10}, {4, 0}, {1, 30}, {4, 0}, {1, 40}, {4, 0}, {1, 60}, {4, 0},
-    {1, 70}, {4, 0}, {1, 62}, {4, 0}, {1, 73}, {4, 0}, {0, 0}, {3, 0}, {0, 20}, {3, 0},
-    {0, 46}, {3, 0}, {0, 66}, {3, 0}, {0, 92}, {3, 0},
+    {1, 0}, {4, sRankKeys[2].value},
+    {1, 10}, {4, sRankKeys[4].value},
+    {1, 30}, {4, sRankKeys[6].value},
+    {1, 40}, {4, sRankKeys[8].value},
+    {1, 60}, {4, sRankKeys[10].value},
+    {1, 70}, {4, sRankKeys[12].value},
+    {1, 62}, {4, sRankKeys[14].value},
+    {1, 73}, {4, sRankKeys[16].value},
+    {0, 0}, {3, sRankKeys[18].value},
+    {0, 20}, {3, sRankKeys[20].value},
+    {0, 46}, {3, sRankKeys[22].value},
+    {0, 66}, {3, sRankKeys[24].value},
+    {0, 92}, {3, sRankKeys[26].value},
 };
 
 #ifdef __MWERKS__ /* two float literals of this unit (lbl_806DB6E0), named after compiling */
@@ -390,25 +400,6 @@ static inline unsigned char IsEmblemId(int id) {
         r = 0;
     }
     return r;
-}
-
-/* Deferred compilation emits these definitions in reverse order. */
-void FaceEffect_Dummy() {}
-
-void FaceEffect_ShiftRankKeys() {
-    sRankKeys[1].value = sRankKeys[2].value;
-    sRankKeys[3].value = sRankKeys[4].value;
-    sRankKeys[5].value = sRankKeys[6].value;
-    sRankKeys[7].value = sRankKeys[8].value;
-    sRankKeys[9].value = sRankKeys[10].value;
-    sRankKeys[11].value = sRankKeys[12].value;
-    sRankKeys[13].value = sRankKeys[14].value;
-    sRankKeys[15].value = sRankKeys[16].value;
-    sRankKeys[17].value = sRankKeys[18].value;
-    sRankKeys[19].value = sRankKeys[20].value;
-    sRankKeys[21].value = sRankKeys[22].value;
-    sRankKeys[23].value = sRankKeys[24].value;
-    sRankKeys[25].value = sRankKeys[26].value;
 }
 
 int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlot) {
@@ -851,4 +842,3 @@ bool clFaceEffect::IsIdle() {
     return r;
 }
 
-__declspec(section ".ctors") static void (*const sFaceEffectInit)() = FaceEffect_ShiftRankKeys;

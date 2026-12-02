@@ -1527,6 +1527,14 @@ piece of the port's C++ ABI bridge) and from typed members.
     one global object whose class has a ResCtrl member; the initializer and
     the implicit destructor are the compiler's. The weak ~ResCtrl copy it
     emits is renamed to dtor_80082960 and dropped by the link.
+  - FaceEffect: the rank key table initialises every second value from
+    the next entry (`{4, sRankKeys[2].value}`), so the compiler writes the
+    same __sinit the hand-written FaceEffect_ShiftRankKeys was; the last
+    one reads `sRankKeys[26]`, one past the end (the original's bug: it
+    is the class table's first word). The empty function after it
+    (FaceEffect_Dummy, called with the kart's clFAllDisp) is
+    clFAllDisp::Update, the first function of FAllDisp.cpp: a unit's
+    __sinit ends its text, so a function after it belongs to the next unit.
   - Initializers that need a TU merge first (not started):
     RaceDigitPositions is the end of the clRecDisp TU (clRecDisp.cpp,
     RaceDigitListErase/Insert/Init, RaceFloatListInsert are std::list
@@ -1539,7 +1547,7 @@ piece of the port's C++ ABI bridge) and from typed members.
     restoration; most build tables, not single constants): DNBressInit
     (docs/wip/classes/clDNBress_sinit.patch), RaceDigitPositions,
     Sci2Card_BuildRetryReceiptLine, CoinReward_lookup, resultscene_init, SpriteHandle,
-    clCSResultChallenge, FaceEffect, clGame, clFlowCard, ThinkBoxCreate,
+    clCSResultChallenge, clGame, clFlowCard, ThinkBoxCreate,
     STLContainer.
   - Probes that did not land:
     - clFlowCard `bool press = (unsigned char)(in->held == 1)` (two

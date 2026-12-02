@@ -1,6 +1,6 @@
 #include "game/types/text_word.h"
 /*
- * 0x80231D50..0x802321D4: clFAllDisp, the pulsing "ALL" banner (resource
+ * 0x80231D4C..0x802321D4: clFAllDisp, the pulsing "ALL" banner (resource
  * 0xC6F) that slides in above the face icons.
  * Owns .rodata 0x803DB630..0x803DB6E0: the leading block holds the RTTI names
  * of weak classes whose copies the linker dropped.
@@ -30,8 +30,12 @@ public:
     VHolder<FlowFaderF> scale;
 
     clFAllDisp();
+    void Update();
     void Draw();
 };
+
+/* Called once per frame from the kart driver; empty. */
+void clFAllDisp::Update() {}
 
 void clFAllDisp::Draw() {
     if (g_finalLapCoinJumpEnabled == 1) {

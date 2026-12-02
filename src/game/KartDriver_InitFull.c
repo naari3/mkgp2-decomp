@@ -4033,7 +4033,7 @@ extern void Object_RenderJObjTree(void *obj, int flags);
 extern void KartTireFX_ApplyAndRender(void *fx);
 extern void Object_BindMatrixSource_p25(void *obj, void *source, int mode);
 extern void Object_DriveAnimMatrix(void *obj);
-extern void FaceEffect_Dummy(void *obj);
+extern void Update__10clFAllDispFv(void *obj);
 extern void fn_80245700(void *obj);
 static inline unsigned char KartDriver_IsHidden(KartDriver_p25 *self)
 {
@@ -4103,7 +4103,7 @@ if (self->extraEnabled != 0 && self->extra != 0) {
 Object_RenderJObjTree(self->extra, 7);
 }
 if (self->helper35C != 0) {
-FaceEffect_Dummy(self->helper35C);
+Update__10clFAllDispFv(self->helper35C);
 }
 if (self->helper360 != 0) {
 fn_80245700(self->helper360);
