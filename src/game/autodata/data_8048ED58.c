@@ -24,7 +24,7 @@ extern void Draw__18clCSPartsMsgWindowFv();
 extern void Update__18clCSPartsMsgWindowFv();
 extern void __dt__18clCSPartsMsgWindowFv();
 extern void fn_801421B0();
-extern void fn_801422B0();
+extern void Update__17clCSPartsPlatformFv();
 extern void __dt__17clCSPartsPlatformFv();
 extern void fn_80143880();
 extern char lbl_803608D0[];
