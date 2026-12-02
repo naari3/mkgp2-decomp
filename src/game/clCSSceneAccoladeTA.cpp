@@ -568,7 +568,7 @@ void clCSSceneAccoladeTA::Update() {
         } else {
             state = 22;
         }
-        FlashFx_Show(lbl_806D1A60);
+        FlashFx_Show(g_flashFx);
         break;
     case 15:
         fade = lbl_806DB07C - timer / lbl_806DB0D0;
@@ -612,7 +612,7 @@ void clCSSceneAccoladeTA::Update() {
             }
             timer = lbl_806DB074;
             fade = lbl_806DB07C;
-            FlashFx_Show(lbl_806D1A60);
+            FlashFx_Show(g_flashFx);
         }
         break;
     case 19:
@@ -656,7 +656,7 @@ void clCSSceneAccoladeTA::Update() {
         break;
     case 22:
         SetRumbleOutput(0, 0);
-        FlashFx_Hide(lbl_806D1A60);
+        FlashFx_Hide(g_flashFx);
         state = 23;
         break;
     }

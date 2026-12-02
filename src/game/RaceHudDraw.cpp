@@ -18,12 +18,12 @@ clResultInterface::clResultInterface() : state(-1),child(0) {
 clResultInterface::~clResultInterface() {
     if(lbl_806D1A88) { fn_80232550(lbl_806D1A88,1); lbl_806D1A88=0; }
     fn_8011F86C(); PcbLink_GetInstance()->SetOther(0);
-    PcbLink_Destroy(); fn_8021A2B4(); ItemDisplay_Destroy();
+    PcbLink_Destroy(); FlashFx_Destroy(); ItemDisplay_Destroy();
 }
 void clResultInterface::Update() {
     if(GetInput()) { InputState *in=g_pInputState; CGameCoin_ProcessInput(SINGLETON_INSTANCE(in)); }
     if(!this->done) {
-        FlashFx_Update(lbl_806D1A60);
+        FlashFx_Update(g_flashFx);
         ItemDisplay_Update(ItemDisplay_GetOrCreate());
         if(!this->child) {
             if(this->state == -1) this->done=1;
@@ -43,7 +43,7 @@ void clResultInterface::Update() {
 }
 void clResultInterface::Draw() {
     if (!this->done) {
-        FlashFx_Draw(lbl_806D1A60);
+        FlashFx_Draw(g_flashFx);
         if (this->child && !((SceneBase *)this->child)->done) ((SceneBase *)this->child)->Draw();
         fn_8020AC34(ItemDisplay_GetOrCreate());
         ItemMsgWnd *msg=lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);

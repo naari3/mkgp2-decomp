@@ -1,8 +1,8 @@
 #include "game/FlashFx_rescue.h"
 
 extern "C" FlashFx *FlashFx_GetInstance(void) {
-    if (lbl_806D1A60 == 0) {
-        lbl_806D1A60 = new FlashFx;
+    if (g_flashFx == 0) {
+        g_flashFx = new FlashFx;
     }
-    return lbl_806D1A60;
+    return g_flashFx;
 }

@@ -67,7 +67,7 @@ void clRaceCountNum::Finish() {
     delete this;
 }
 
-extern "C" void fn_80215708(void) {
+extern "C" void clRaceCountNum_Load(void) {
     PreloadResource(0xB1E);
     PreloadResource(0xB1F);
     PreloadResource(0xB20);
@@ -75,7 +75,7 @@ extern "C" void fn_80215708(void) {
     PreloadResource(0xB22);
 }
 
-extern "C" void fn_802156C4(void) {
+extern "C" void clRaceCountNum_Unload(void) {
     ReleaseResource(0xB1E);
     ReleaseResource(0xB1F);
     ReleaseResource(0xB20);

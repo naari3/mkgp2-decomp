@@ -183,7 +183,7 @@ extern int g_gameMode;
 extern int g_cupId;
 extern int g_characterId;
 extern PlayerData g_playerData;
-extern void *lbl_806D1A60;
+extern void *g_flashFx;
 extern const float lbl_806DB190;
 extern const float lbl_806DB194;
 extern const float lbl_806DB198;
@@ -1180,7 +1180,7 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     delete model;
     SetInput(0);
     ItemDisplay_Destroy();
-    FlashFx_Hide(lbl_806D1A60);
+    FlashFx_Hide(g_flashFx);
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
 }
@@ -1821,7 +1821,7 @@ void clCSSceneCoinMilage::Update() {
             state = 8;
             done = 1;
             ItemDisplay_Stop(ItemDisplay_GetOrCreate());
-            FlashFx_Hide(lbl_806D1A60);
+            FlashFx_Hide(g_flashFx);
         }
         break;
     case 8:

@@ -11,9 +11,9 @@ extern "C" {
 void DoublyLinkedList_Init(void *list);
 void *memset(void *destination, int value, unsigned long size);
 void clCSResultChallenge_Load(void);
-void fn_80149CD8(void);
+void clCSResultGP_Load(void);
 void Preload__12clTimeupDispFv(void);
-void fn_80215708(void);
+void clRaceCountNum_Load(void);
 void clCoinDisp_Load(void);
 void fn_80217E9C(void);
 void fn_8021819C(void);
@@ -75,7 +75,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
     } else {
         clStartNum_Load();
         clStartGo_Load();
-        fn_80215708();
+        clRaceCountNum_Load();
         Preload__12clTimeupDispFv();
         fn_8022B9B0();
         clTitleDisp2_Load();
@@ -83,7 +83,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
         clCoinDisp_Load();
     }
     if (g_gameMode == 2) {
-        fn_80149CD8();
+        clCSResultGP_Load();
     }
 }
 #pragma cplusplus off

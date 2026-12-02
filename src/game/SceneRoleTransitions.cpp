@@ -3,7 +3,7 @@
 #include "game/types/clRsContinue.h"
 struct ContinueSettings { char pad[12]; float value; };
 extern "C" {
-extern ContinueSettings *lbl_806D1A60;
+extern ContinueSettings *g_flashFx;
 extern const float lbl_806DBFC8, lbl_806DBFCC, lbl_806DBFD0, lbl_806DBFD4, lbl_806DBFD8, lbl_806DBFDC;
 extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2;
 extern PlayerData g_playerData;
@@ -35,7 +35,7 @@ inline clRsContinue::clRsContinue()
     PreloadResource(0x72F);
     PreloadResource(0x734);
     PreloadResource(0x730);
-    if ((lbl_806DBFC8 == lbl_806D1A60->value) == 1)
+    if ((lbl_806DBFC8 == g_flashFx->value) == 1)
         fader.p->Set(255, 0, 15);
     card_force_backup_now();
     CardSession_AbortForService();
@@ -68,8 +68,8 @@ void clRsContinue::Update() {
     list.p->Update();
     if (!child) {
         if (route == 10) {
-            FlashFx_FadeOut(lbl_806D1A60);
-            if (lbl_806DBFC8 == lbl_806D1A60->value && fader.p->Value() == 255) {
+            FlashFx_FadeOut(g_flashFx);
+            if (lbl_806DBFC8 == g_flashFx->value && fader.p->Value() == 255) {
                 fn_802043B8(list.p, 0);
                 done = 1;
             }

@@ -140,7 +140,7 @@ void Sprite_SetAnimParam(void *spr, int a, int b);
 void fn_801A0550(void *spr);
 void fn_801B8540(int);
 void fn_801B85DC(int, int, int);
-int fn_801C9288(clFlowRound *self, int i, int flag);
+int RoundTiles_SetState(clFlowRound *self, int i, int flag);
 extern int g_ccClass;
 extern int g_cupId;
 extern InputState *g_pInputState;
@@ -258,7 +258,7 @@ static inline InputState *input_state(void) {
 }
 
 
-/* fn_801C9288: sets one round tile's state and (re)creates its sprite. It reads the TU's
+/* RoundTiles_SetState: sets one round tile's state and (re)creates its sprite. It reads the TU's
  * .data tables through the section anchor, so it lives here, ahead of Draw. */
 namespace tile {
 struct Spr {
@@ -279,7 +279,7 @@ extern const float lbl_806D9D40;
  * (`lfs f31,C; ... lfs f0,C; fneg f31,f0`); natural code has no pragma and CSEs the load. */
 #pragma push
 #pragma opt_common_subs off
-int fn_801C9288(::clFlowRound *self_, int index, int state) {
+int RoundTiles_SetState(::clFlowRound *self_, int index, int state) {
     tile::Owner *self = (tile::Owner *)self_;
     tile::Slot *slot = &self->slots[index];
     if (state == 1) { if (slot->state != 0) return 0; }
@@ -799,7 +799,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             self->alpha158 = t;
         }
         if (self->x24 == 30) {
-            fn_801C9288((::clFlowRound *)self, self->round, 4);
+            RoundTiles_SetState((::clFlowRound *)self, self->round, 4);
             FlowTimer_Set(self->x90);
             lbl_806D184C = 1;
             lbl_806D184D = 0;
@@ -827,8 +827,8 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             }
         }
         if (prev != self->round) {
-            fn_801C9288((::clFlowRound *)self, prev, 2);
-            fn_801C9288((::clFlowRound *)self, self->round, 4);
+            RoundTiles_SetState((::clFlowRound *)self, prev, 2);
+            RoundTiles_SetState((::clFlowRound *)self, self->round, 4);
             PlaceArrows(self);
             SetTitle(self, self->round);
             PlaySelectChangeSE();
@@ -887,9 +887,9 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
         if (next != -1) {
             for (int i = 0; i < 4; i++) {
                 if (i == self->round) {
-                    fn_801C9288((::clFlowRound *)self, i, 5);
+                    RoundTiles_SetState((::clFlowRound *)self, i, 5);
                 } else {
-                    fn_801C9288((::clFlowRound *)self, i, 3);
+                    RoundTiles_SetState((::clFlowRound *)self, i, 3);
                 }
             }
             Sprite_Destroy(self->spr28, 1);
@@ -929,7 +929,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
         if (self->x24 == 45) {
             Sprite_SetupAnim(self->sprF0, 0xC7, 1, 0);
             Sprite_SetAnimParam(self->sprF0, 0x1AD4, 0x1AE4);
-            fn_801C9288((::clFlowRound *)self, self->round, 6);
+            RoundTiles_SetState((::clFlowRound *)self, self->round, 6);
             fn_801B8434();
             if (self->spr88 != 0 && self->x80 == 1) {
                 self->x80 = 2;
@@ -1136,7 +1136,7 @@ clFlowRound::clFlowRound() {
         } else {
             self->slots[i].state = 2;
         }
-        fn_801C9288((::clFlowRound *)self, i, 1);
+        RoundTiles_SetState((::clFlowRound *)self, i, 1);
     }
     self->round = 0;
     self->x7C = -1;

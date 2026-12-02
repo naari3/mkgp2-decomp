@@ -1,7 +1,7 @@
 #ifndef GAME_FLASHFX_RESCUE_H
 #define GAME_FLASHFX_RESCUE_H
 /*
- * 0x80219FF4..0x8021A430: fading two-sprite flash (singleton lbl_806D1A60).
+ * 0x80219FF4..0x8021A430: fading two-sprite flash (singleton g_flashFx).
  */
 
 #include "game/CreditHud.h"
@@ -45,7 +45,7 @@ struct FlashFx {
     void Update();
 };
 
-extern "C" FlashFx *lbl_806D1A60;
+extern "C" FlashFx *g_flashFx;
 
 
 #endif

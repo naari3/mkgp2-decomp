@@ -24,9 +24,9 @@ void FlashFx::Update() {
 }
 
 
-extern "C" void fn_8021A2B4(void) {
-    if (lbl_806D1A60 != 0) {
-        delete lbl_806D1A60;
-        lbl_806D1A60 = 0;
+extern "C" void FlashFx_Destroy(void) {
+    if (g_flashFx != 0) {
+        delete g_flashFx;
+        g_flashFx = 0;
     }
 }

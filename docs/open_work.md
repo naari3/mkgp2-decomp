@@ -215,7 +215,7 @@ Third round (lane 2, 2026-12-02): look at the shared macro or inline first.
 Removed: amnet BSWAP32/BSWAP16 hand expansions (the header macros now mask
 each byte before shifting, which every amnet unit matches with), acsocket
 CheckTransmitRange (CheckRange takes an `int` length), clFlowRound
-`y - -dy` (an entry pointer, as fn_801C9288 already does). Tried without
+`y - -dy` (an entry pointer, as RoundTiles_SetState already does). Tried without
 result: bitpack_init (natural loop: only the hidden offset register
 differs), PowItem `(long)(j = 0)`, CardData_InitDefaults trailing test,
 fn_80105CC4 kind++/--, fn_80184928 ShiftWindow, anon_801FC1E0_nm1 const
@@ -323,7 +323,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   clRecDisp ctor (optimization_level 3): one lfs/li swap in the last
   SetDigitPanelPosition; SetPos, struct assignment, field stores and a
   FlowFaderF local do not change it. CoinWait_TickChoice (clFlowCard): dir types and
-  order do not move the dir load. fn_801C9288 (clFlowRound): else / ternary
+  order do not move the dir load. RoundTiles_SetState (clFlowRound): else / ternary
   / `-offset` forms of the negated offset all CSE the constant.
   FrameUpdate: plain member copies of FrameBackup are far off (141+ words).
   Block-split sweep (lane 3): with the pragma removed, a folded branch
@@ -524,7 +524,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `volatile` and `*(T *)&x` / `(T &)x` within 30 lines of a marker in the top
   28 files of the restoration list was tried without it, one at a time.
   Kept: see commit 2e32b2a78. Nothing else builds OK without its trick.
-- clFlowRound.c fn_801C9288 (lane 2, 2026-12-02): without
+- clFlowRound.c RoundTiles_SetState (lane 2, 2026-12-02): without
   `opt_common_subs off` the four cases share one load of lbl_806D9D38
   hoisted above the switch (`fmr f31,f0`), 74 words; `-offset`,
   `0.0f - k`, `k * -1.0f`, a non-const extern all fail. The constant lives
@@ -578,7 +578,7 @@ Tried without result this round:
   (non-static) table, non-const table (moves it to .data, worse), plain
   `(DemoEntry163 *)` cast. The target reloads a `.rodata` table after each
   call, so MWCC did not know it was const there.
-- clFlowRound fn_801C9288 `-C` reload: the literal `10.0f` / `-10.0f`,
+- clFlowRound RoundTiles_SetState `-C` reload: the literal `10.0f` / `-10.0f`,
   `offset = -offset`, a file-scope `static const float`: all change the
   other three arms (`lfs f0; fmr f31,f0`).
 - HitMessageOverlay ~clFloatCounter after Init: solved 2026-12-02 (the

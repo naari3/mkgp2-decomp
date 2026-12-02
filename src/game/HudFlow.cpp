@@ -22,16 +22,16 @@ void clResultType00::Enter(unsigned int state) {
             self->child=clCSSceneAccolade_Create(); break;
         case 1:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            FlashFx_Show(lbl_806D1A60); self->child=clCSSceneGetTitle_Create(); break;
+            FlashFx_Show(g_flashFx); self->child=clCSSceneGetTitle_Create(); break;
         case 2:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            FlashFx_Show(lbl_806D1A60); self->child=clCSSceneCoinMilage_Create(); break;
+            FlashFx_Show(g_flashFx); self->child=clCSSceneCoinMilage_Create(); break;
         case 3:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             self->child=clCSSceneGetRace_Create(); break;
         case 4:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            FlashFx_Restart(lbl_806D1A60); self->child=clRsContinueGP_Create(); break;
+            FlashFx_Restart(g_flashFx); self->child=clRsContinueGP_Create(); break;
         case 5: self->child=clCSSceneEnding_Create(RoundResult_GetInstance()->index); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
@@ -49,16 +49,16 @@ void clResultType00::Leave(unsigned int state) {
         case 2:
             self->state=4;
             if (RoundResult_GetInstance()->mode == 1 && g_roundIndex != 3 && g_roundIndex != 7 && g_cupId < 9) {
-                FlashFx_FadeOut(lbl_806D1A60); self->state=3;
+                FlashFx_FadeOut(g_flashFx); self->state=3;
             }
             if ((unsigned char)(RoundResult_GetInstance()->index >= 0) == 1) {
                 if (clStream_IsPlaying(1)) clStream_stop(1);
                 self->state=5;
             }
-            FlashFx_Hide(lbl_806D1A60); break;
-        case 3: self->state=4; FlashFx_Show(lbl_806D1A60); break;
+            FlashFx_Hide(g_flashFx); break;
+        case 3: self->state=4; FlashFx_Show(g_flashFx); break;
         case 4:
-            FlashFx_FadeOut(lbl_806D1A60); ItemDisplay_Stop(ItemDisplay_GetOrCreate());
+            FlashFx_FadeOut(g_flashFx); ItemDisplay_Stop(ItemDisplay_GetOrCreate());
             if (!lbl_806D17F0) self->state=6; else self->state=-1; break;
         case 5:
             ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); self->state=4; break;

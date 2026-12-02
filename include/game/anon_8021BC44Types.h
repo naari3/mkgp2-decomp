@@ -352,7 +352,7 @@ extern char lbl_806DB138[8];
 extern TaEntry lbl_80679C88;
 extern PlayerData g_playerData;
 extern ItemMsgWnd *lbl_806D1A88;
-extern void *lbl_806D1A60;
+extern void *g_flashFx;
 extern float g_totalRaceTime;
 extern int g_reverseRoundFlag;
 extern int g_longRoundFlag;

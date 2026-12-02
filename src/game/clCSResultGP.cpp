@@ -223,7 +223,7 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     on = 0;
 }
 
-extern "C" void fn_80149CD8(void) {
+extern "C" void clCSResultGP_Load(void) {
     if (g_gameMode == 2) {
         int i;
         for (i = 0; i < 8; i++) {
@@ -237,7 +237,7 @@ extern "C" void fn_80149CD8(void) {
             }
         }
     }
-    fn_8014196C();
+    clCSPartsGoal_Load();
     fn_80143DB0();
 }
 

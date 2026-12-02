@@ -965,7 +965,7 @@ extern void fn_8023CD24(CoinPrompt *, float, float);
 extern void fn_8023CCCC(CoinPrompt *, float, float);
 extern void SceneObj_Update(CoinPrompt *);
 extern void FlashFx_Hide(void *);
-extern void *lbl_806D1A60;
+extern void *g_flashFx;
 extern const float lbl_806D87F8, lbl_806D8808, lbl_806D8810, lbl_806D8814;
 extern const float lbl_806D8820, lbl_806D8824, lbl_806D882C;
 
@@ -1081,7 +1081,7 @@ static inline void RYPair_Spawn(RYPair *p) {
     }
 }
 
-void fn_8015D9F0(RYPair *p) ;
+void RYPair_Update(RYPair *p) ;
 }
 
 extern "C" {
@@ -1111,7 +1111,7 @@ static inline void fn_80169468_Reordered(int mode, int resource, int flags, floa
 #define fn_80169468 fn_80169468_Reordered
 #endif
 
-void fn_8015D4F8(void *unused, float x, float y, int color, const char *text) ;
+void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
 }
 
 struct ResultFlake;

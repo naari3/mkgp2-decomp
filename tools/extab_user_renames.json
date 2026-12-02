@@ -10038,7 +10038,7 @@
     "@139": "@etb_80014234",
     "@140": "@eti_80027DF4"
   },
-  "src/game/fn_801C9288.cpp": {
+  "src/game/RoundTiles_SetState.cpp": {
     "__ct__10TileSpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"

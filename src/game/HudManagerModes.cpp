@@ -29,7 +29,7 @@ void TaskList_Add(FlowSceneList *list, void *task, int mode);
 void *clTimeupDisp_Create(int layer, int id);
 void clStartNum_Unload(void);
 void clStartGo_Unload(void);
-void fn_802156C4(void);
+void clRaceCountNum_Unload(void);
 void Unload__12clTimeupDispFv(void);
 }
 
@@ -58,7 +58,7 @@ extern "C" void fn_80253D00(HudManager *self) {
         if (g_gameMode != 2) {
             clStartNum_Unload();
             clStartGo_Unload();
-            fn_802156C4();
+            clRaceCountNum_Unload();
             Unload__12clTimeupDispFv();
         }
         if (g_gameMode == 1) {

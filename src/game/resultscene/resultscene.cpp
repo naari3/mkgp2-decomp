@@ -359,7 +359,7 @@ void clStaffrollTask::v10() {
 }
 
 extern "C" {
-void fn_8015D9F0(RYPair *p) {
+void RYPair_Update(RYPair *p) {
     if (!p->stopped) {
         if (++p->timer >= p->interval) {
             RYPair_Spawn(p);
@@ -394,7 +394,7 @@ void fn_8015D9F0(RYPair *p) {
 }
 
 extern "C" {
-void fn_8015D4F8(void *unused, float x, float y, int color, const char *text) {
+void EndingText_Draw(void *unused, float x, float y, int color, const char *text) {
     if (!text) return;
     unsigned long length = strlen(text);
     float alpha = lbl_806D8674;
@@ -460,7 +460,7 @@ void clStaffrollTask::v0C() {
     if (lbl_806D86F4 == timer) reinterpret_cast<ResultKartSet *>(karts)->on2 = 1;
     KartSet_Update(reinterpret_cast<ResultKartSet *>(karts));
     if (lbl_806D8710 == timer) reinterpret_cast<RYPair *>(pair)->stopped = 1;
-    fn_8015D9F0(reinterpret_cast<RYPair *>(pair));
+    RYPair_Update(reinterpret_cast<RYPair *>(pair));
     {
         float base = lbl_806D8718 * (timer - lbl_806D871C) + lbl_806D8714;
         for (i = 0;; i++) {
@@ -470,7 +470,7 @@ void clStaffrollTask::v0C() {
             y = lbl_80490080[i].y - base;
             if (y > lbl_806D8720 && y < lbl_806D8724) {
                 float x = lbl_80490080[i].big == 1 ? lbl_806D8728 : lbl_806D872C;
-                fn_8015D4F8(this, x, y, lbl_80490080[i].color, text);
+                EndingText_Draw(this, x, y, lbl_80490080[i].color, text);
             }
         }
     }

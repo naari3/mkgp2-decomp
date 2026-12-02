@@ -33,7 +33,7 @@ namespace course_rows {
 #include "game/C8CourseRowsPrivate.h"
 }
 #ifndef __MWERKS__ /* defined at the end of the file; declared here for the views in course_update */
-namespace course_rows { extern "C" { int fn_801CEB78(CourseRows *self, int index, int state); int fn_801CE918(CourseRows *self, int index); } }
+namespace course_rows { extern "C" { int CourseRows_SetState(CourseRows *self, int index, int state); int CourseRows_Advance(CourseRows *self, int index); } }
 #endif
 
 /* === .data 0x8049B1E0 === */
@@ -247,11 +247,11 @@ extern signed char lbl_806D184C, lbl_806D184D;
 extern PlayerData g_playerData;
 void RumbleUpdate();
 #ifdef __MWERKS__
-void fn_801CEB78(CourseFlow *, int, int);
-void fn_801CE918(CourseFlow *, int);
+void CourseRows_SetState(CourseFlow *, int, int);
+void CourseRows_Advance(CourseFlow *, int);
 #else /* this namespace declares them with other types: views of the same functions */
-static inline void fn_801CEB78(CourseFlow *a0, int a1, int a2) { ((void (*)(CourseFlow *, int, int))&course_rows::fn_801CEB78)(a0, a1, a2); }
-static inline void fn_801CE918(CourseFlow *a0, int a1) { ((void (*)(CourseFlow *, int))&course_rows::fn_801CE918)(a0, a1); }
+static inline void CourseRows_SetState(CourseFlow *a0, int a1, int a2) { ((void (*)(CourseFlow *, int, int))&course_rows::CourseRows_SetState)(a0, a1, a2); }
+static inline void CourseRows_Advance(CourseFlow *a0, int a1) { ((void (*)(CourseFlow *, int))&course_rows::CourseRows_Advance)(a0, a1); }
 #endif
 #ifdef __MWERKS__
 void Sprite_SetAnimParam(CourseSprite *, int, short);
@@ -461,7 +461,7 @@ static inline int FadeOutAlpha(int timer) {
 }
 /* With -inline deferred CW generates the functions at the end of the TU in
  * reverse source order, so they are defined here from last to first. */
-extern "C" int fn_801D161C(int i) { return FlowCourseCup(i); }
+extern "C" int FlowCourse_GetCup(int i) { return FlowCourseCup(i); }
 
 /* Fakematch: leave duplicate sprite arguments to backend load elimination. */
 #pragma push
@@ -625,14 +625,14 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     self->timer++;
     switch (self->state) {
     case 0:
-        if (self->timer == 1) fn_801CEB78(self, 0, 1);
-        if (self->timer == 6) fn_801CEB78(self, 1, 1);
-        if (self->timer == 10) fn_801CEB78(self, 2, 1);
-        if (self->timer == 14) fn_801CEB78(self, 3, 1);
-        if (self->timer == 18) fn_801CEB78(self, 4, 1);
-        if (self->timer == 22) fn_801CEB78(self, 5, 1);
-        if (self->timer == 26) fn_801CEB78(self, 6, 1);
-        if (self->timer == 30) fn_801CEB78(self, 7, 1);
+        if (self->timer == 1) CourseRows_SetState(self, 0, 1);
+        if (self->timer == 6) CourseRows_SetState(self, 1, 1);
+        if (self->timer == 10) CourseRows_SetState(self, 2, 1);
+        if (self->timer == 14) CourseRows_SetState(self, 3, 1);
+        if (self->timer == 18) CourseRows_SetState(self, 4, 1);
+        if (self->timer == 22) CourseRows_SetState(self, 5, 1);
+        if (self->timer == 26) CourseRows_SetState(self, 6, 1);
+        if (self->timer == 30) CourseRows_SetState(self, 7, 1);
         if (self->timer == 25) {
             self->fieldC4 = new CourseSprite(0x84, 0, (3.2e+02f), (386.0f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
@@ -647,9 +647,9 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             FlowTimer_Set(self->timeLeft);
             lbl_806D184C = 1; lbl_806D184D = 0;
             UpdateArrows(self, courseArrows);
-            fn_801CEB78(self, 0, 2);
-            for (int i = 1; i < 8; i++) fn_801CEB78(self, i, 6);
-            for (int i = 8; i < 16; i++) fn_801CEB78(self, i, 5);
+            CourseRows_SetState(self, 0, 2);
+            for (int i = 1; i < 8; i++) CourseRows_SetState(self, i, 6);
+            for (int i = 8; i < 16; i++) CourseRows_SetState(self, i, 5);
             self->fieldBC = new CourseSprite(0x25, 1, (585.0f), (2.8e+02f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             self->fieldC0 = new CourseSprite(0x28, 1, (704.0f), (2.8e+02f),
@@ -672,8 +672,8 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             if (self->firstHalfOnly && self->selection > 7) self->selection = 7;
         }
         if (previous != self->selection) {
-            fn_801CEB78(self, previous, 6);
-            fn_801CEB78(self, self->selection, 2);
+            CourseRows_SetState(self, previous, 6);
+            CourseRows_SetState(self, self->selection, 2);
             UpdatePreview(self, self->selection);
             UpdateArrows(self, courseArrows);
             if (previous == 7 && self->selection == 8) {
@@ -725,7 +725,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         default: break;
         }
         if (next != -1 || self->field04) {
-            fn_801CEB78(self, self->selection, 3);
+            CourseRows_SetState(self, self->selection, 3);
             delete self->fieldBC; delete self->fieldC0;
             self->fieldBC = 0; self->fieldC0 = 0; self->timer = 0;
             if (g_gameMode == 2) {
@@ -735,7 +735,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             } else {
                 self->state = 4;
                 for (int i = 0; i < 18; i++)
-                    if (i != self->selection) fn_801CEB78(self, i, 7);
+                    if (i != self->selection) CourseRows_SetState(self, i, 7);
             }
         }
         break;
@@ -764,8 +764,8 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     case 3:
         if (self->timer < 5) break;
         if (self->timer == 5) {
-            for (int i = 0; i < 18; i++) if (i != self->selected) fn_801CEB78(self, i, 7);
-            fn_801CEB78(self, self->selected, 3);
+            for (int i = 0; i < 18; i++) if (i != self->selected) CourseRows_SetState(self, i, 7);
+            CourseRows_SetState(self, self->selected, 3);
         }
         if (self->timer <= 10) {
             float a = (CourseOne) - (float)(self->timer - 5) / (5.0f);
@@ -788,7 +788,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         }
         if (self->timer == 30) self->field15C = 1;
         if (self->timer == 120) {
-            fn_801CEB78(self, self->selected, 4);
+            CourseRows_SetState(self, self->selected, 4);
             SetupExitSprites(self);
             self->field06 = 1; self->timer = 0; self->state = 5;
         }
@@ -799,7 +799,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             self->leftFrame->alpha = a; self->rightFrame->alpha = a;
         }
         if (self->timer > 42) {
-            fn_801CEB78(self, self->selection, 4); SetupExitSprites(self);
+            CourseRows_SetState(self, self->selection, 4); SetupExitSprites(self);
             self->field06 = 1; self->advance = 1; self->timer = 0;
         }
         break;
@@ -892,7 +892,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     }
     if (self->prevArrow) Sprite_AdvanceAnim(self->prevArrow, (CourseAnimStep));
     if (self->nextArrow) Sprite_AdvanceAnim(self->nextArrow, (CourseAnimStep));
-    for (int i = 0; i < 18; i++) fn_801CE918(self, i);
+    for (int i = 0; i < 18; i++) CourseRows_Advance(self, i);
     if (self->field15C == 1 && self->slots[self->selected].sprite) {
         SetSpritePosition(self->slots[self->selected].sprite, (3.2e+02f), (218.0f));
     }
@@ -972,7 +972,7 @@ void Draw__12clFlowCourseFv(ItemSelectView *self)
 }
 }
 namespace course_rows {
-extern "C" int fn_801CEB78(CourseRows *self, int index, int state) {
+extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
     CourseRow *row = &self->rows[index];
     if (state != 5) {
         if (state == 1) { if (row->state != 0) return 0; }
@@ -1078,7 +1078,7 @@ extern "C" int fn_801CEB78(CourseRows *self, int index, int state) {
     return 1;
 }
 
-extern "C" int fn_801CE918(CourseRows *self, int index) {
+extern "C" int CourseRows_Advance(CourseRows *self, int index) {
     CourseRow *row = &self->rows[index];
     if (!row->sprite) return 0;
     if (Sprite_AdvanceAnim(row->sprite,(CourseAnimStep)) == 1) return 1;
@@ -1125,7 +1125,7 @@ extern "C" int fn_801CE918(CourseRows *self, int index) {
 }
 namespace course_sel {
 extern "C" {
-void fn_801CE800(CourseSel *sel, int index) {
+void CourseSel_SetCourse(CourseSel *sel, int index) {
     int cup = index / 2;
     int cupId;
 

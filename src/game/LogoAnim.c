@@ -60,7 +60,7 @@ extern void MemoryManager_TimedFree(void *p);
 
 #include "game/types/clCSPartsGoal.h"
 
-extern "C" void fn_8014196C(void) {
+extern "C" void clCSPartsGoal_Load(void) {
     PreloadResource(0x139F);
 }
 
