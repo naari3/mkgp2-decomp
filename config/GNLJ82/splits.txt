@@ -4404,9 +4404,6 @@ game/GabyouItemUpdate.cpp:
 game/autodata/rodata_8032F994.c:
 	.rodata     start:0x8032F994 end:0x8032FA74
 
-game/autodata/rodata_8032FA78.c:
-	.rodata     start:0x8032FA78 end:0x80330394
-
 game/KartImpactRingItem_Update.c:
 	extab       start:0x8000B69C end:0x8000B6A4
 	extabindex  start:0x80023F00 end:0x80023F0C
@@ -4456,7 +4453,11 @@ game/TornadoFlight.c:
 	extab       start:0x8000B71C end:0x8000B73C
 	extabindex  start:0x80023FC0 end:0x80023FF0
 	.text       start:0x800F8FD8 end:0x800FA3D8
+	.rodata     start:0x8032FA78 end:0x8032FF0D
 	.data       start:0x804217F8 end:0x80421818
+
+game/autodata/rodata_8032FA78.c:
+	.rodata     start:0x8032FF10 end:0x80330392
 
 game/GabyouItemReturn.cpp:
 	extab       start:0x8000B73C end:0x8000B744

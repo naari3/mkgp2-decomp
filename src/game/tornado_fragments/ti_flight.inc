@@ -14,8 +14,6 @@ extern void Vec3_Scale(void *dst, void *src, float k);
 extern double sin(double);
 
 extern void fn_800D748C(void);
-extern const char lbl_8032FE74[];
-extern const unsigned int Tornado_FlightTick_rodata_8032FE8C[];
 
 /* Thrown tornado. Three funnel sprites follow its flight, spin and fade. */
 #pragma exceptions on
@@ -85,11 +83,11 @@ void Tornado_FlightTick(ItemObject *self)
                     SpriteSlot_SetTranslateDxDy(&sub->children[i]->sprite, 0.08888889f, 0.0f);
                 }
                 if (i == 0) {
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, lbl_8032FE74, 0x10, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, Tornado_FlightTick_rodata_8032FE8C, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint2, 0x10, 1);
                 } else {
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, lbl_8032FE74, 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, Tornado_FlightTick_rodata_8032FE8C, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint2, 0x10, 0);
                 }
             }
         }

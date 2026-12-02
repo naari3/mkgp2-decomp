@@ -22,18 +22,6 @@ extern const float lbl_806D62B0;
 extern const float lbl_806D62B4;
 extern const float lbl_806D62B8;
 
-/* The original addresses these three joint names from the start of the
- * rodata pool. The host object contains the names in its own array. */
-#ifdef __MWERKS__
-extern const unsigned int TornadoItem_HoldTick_rodata_8032FA78[];
-typedef unsigned long TornadoNamePool;
-#define TORNADO_NAME_BASE ((unsigned long)TornadoItem_HoldTick_rodata_8032FA78)
-#define TORNADO_JOINT_NAME(base, index) ((const char *)((base) + 0x42c + (index) * 0x24))
-#else
-typedef const char *TornadoNamePool;
-#define TORNADO_NAME_BASE ((const char *)Tornado_FlightTick_rodata_8032FE8C)
-#define TORNADO_JOINT_NAME(base, index) ((base) + 0x18 + (index) * 0x24)
-#endif
 
 #pragma exceptions on
 #pragma use_lmw_stmw on
@@ -41,7 +29,6 @@ void TornadoItem_HoldTick(ItemObject *self)
 {
     float handMtx[16];
     float m[16];
-    TornadoNamePool names = TORNADO_NAME_BASE;
     TornadoFlightWork *sub = TORNADO_WORK(self);
     int i;
     ItemObject *shot;
@@ -56,20 +43,20 @@ void TornadoItem_HoldTick(ItemObject *self)
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->children[i]->sprite, 1);
                 switch (i) {
                 case 0:
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, TORNADO_JOINT_NAME(names, 0), 0x10, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, TORNADO_JOINT_NAME(names, 1), 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, TORNADO_JOINT_NAME(names, 2), 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoHeldJoint1, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoHeldJoint2, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoHeldJoint3, 0x10, 1);
                     break;
                 case 1:
                     /* the target really addresses slot 0 here and slot 1 in case 2 */
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, TORNADO_JOINT_NAME(names, 0), 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, TORNADO_JOINT_NAME(names, 1), 0x10, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, TORNADO_JOINT_NAME(names, 2), 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, tornadoHeldJoint1, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, tornadoHeldJoint2, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, tornadoHeldJoint3, 0x10, 1);
                     break;
                 case 2:
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, TORNADO_JOINT_NAME(names, 0), 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, TORNADO_JOINT_NAME(names, 1), 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, TORNADO_JOINT_NAME(names, 2), 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, tornadoHeldJoint1, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, tornadoHeldJoint2, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, tornadoHeldJoint3, 0x10, 0);
                     break;
                 }
                 TORNADO_WORK(sub->children[i])->common.u14.angle = lbl_806D6264;
@@ -142,6 +129,3 @@ void TornadoItem_HoldTick(ItemObject *self)
 }
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
-
-#undef TORNADO_JOINT_NAME
-#undef TORNADO_NAME_BASE
