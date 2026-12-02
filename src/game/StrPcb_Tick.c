@@ -127,7 +127,7 @@ void StrPcb_StateTick(StrPcbCmd *pcb)
     }
 }
 
-u8 StrPcb_ParseResponse(StrPcbCmd *pcb, u8 *__restrict resp)
+u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
 {
     char badCMsg[0x100];
     char errorMsg[0x100];

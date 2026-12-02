@@ -47,7 +47,7 @@ static inline void ApplyHorizontalForce(KartForceState *k, Vec3 *velocity, const
 } while (0)
 
 #pragma exceptions on
-void fn_8019ADF4(KartForceState *k, Vec3 *__restrict input) {
+void fn_8019ADF4(KartForceState *k, const Vec3 *input) {
     Vec3 v;
     Vec3 n;
     float len;
