@@ -119,8 +119,46 @@ Tried there without result: the `v_vb` copy in KartItem_PerFrameStep (plain
 members, and a textbook inline copy in both local orders: x and z swap f4/f6
 every time) and `CmuVecCross` in CarObject_MainUpdate (the generic
 `PfsVecCross` loses the two `frsp` of the forwarded `up` constants; they need
-a float -> double -> float step whose natural source is unknown). Not tried
-yet: the other three in that unit and the 30 in other units.
+a float -> double -> float step whose natural source is unknown).
+
+Second round, same day (32 comments left). Removed: the mode snapshots in
+KartItem_PerFrameStep (131 addendum), Terrain_WallEdgeTest (132: plain struct
+assignment, index unnamed) and ShadowAreaMgr (the stated natural loop simply
+matches now; **retest the "natural:" line of old marks first, the unit's
+compiler or headers may have changed since**). Tried without result, one
+build each unless noted:
+- KartItem_Tick `VF()`: a pointer-held slot is forwarded (one `lfs` short).
+- CarObject_HandleItemEffect: one cancel body for all three sites, 64
+  combinations of wrapper depth: 99.41% at best.
+- NamCamFlow fn_801F32BC and ItemAliasSprite::Draw: same instructions, the
+  receiver lands in the lowest saved register instead of r31. The receiver
+  has to be coloured first: in the landed forms it is either a temporary
+  that cannot be merged with `this` (loop cursor) or has one more neighbour
+  (the coalesced-away volatile copy still counts in the degree). Plain
+  `this`, a body inline called from the member, an inline with a local copy
+  (folded), an inline taking the timer: all leave it last.
+- PowItem_TickActive: the target stores `j`'s zero register to `sub->child`
+  (`li r26,0; stw r26`) and the hit branch sets r26 to 0 again; `j = 0;
+  sub->child = 0;` in either order and `sub->child = (PowItem *)j` give
+  `li r0,0` for the store.
+- clDNStartDino SetEmberPosition: a non-volatile reference (99.40%) and a
+  struct-local scale vector (99.46%) put the product in the velocity's
+  register instead of the scale's.
+- CarBodyDamage ItemEffectImpact_TryArmInit (GC/2.0): `C7Vec axis = up;`
+  (copy, assignment, through a pointer local, ArmSet, member-wise in both
+  orders, copy inlines) with three spellings of the cross product: 99.72%
+  every time (x and z of the copy swap f5/f7); 2.5 to 2.7 are far worse.
+- amnet_nm3 TracePacket and Scene_8015B70C (`add idx, base` operand order):
+  twelve spellings of the element address (index, pointer sums in both
+  orders, casts, member array, pointer to array, base local, reference,
+  per-field indexing) all give `add base, idx`.
+- Stated natural form only: RankLog get_title_name_global 98.75%,
+  fn_8019FA30 without the pragma 97.97%, clMrrDisp2 `AddOffset` 99.76%,
+  amnet_nm3 fn_8028CB64 96.18%, acsocket_nm6 fn_80292AD8 99.93%.
+Not tried yet: RivalRun (2), AI_CalcLapSpeedBonus, clFlowCard, clFlowBtPlease,
+THPDec, KartPreview, CSSceneGetTitle fn_80169334 prototype,
+CardSave_Tick_CaptureAndStart, Sci2Card_BuildRetryReceiptLine (2),
+clEnemyRunInterface (3, claimed by another thread).
 
 Paused 2026-12-01 22:54Z (naari3: class restoration first; restart after it).
 Also checked since the paragraph above, all still needed: the two other
