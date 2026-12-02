@@ -560,7 +560,7 @@ extern const char *BiribiriLand_Init_data_8048E430[7] = {
 
 C_REGION_END
 #pragma cplusplus on
-/* fakematch (name placement): never called. dynamic_cast builds the type
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): never called. dynamic_cast builds the type
  * records while it is parsed, so the class names land here in .rodata, in
  * front of the Lakitu archive name, as in the target
  * (docs/notes/rtti_classes.md, clCGameDK precedent). */

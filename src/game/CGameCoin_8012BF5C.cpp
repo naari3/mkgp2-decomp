@@ -888,7 +888,8 @@ float CGameCoin_8012BF5C_data_806CF58C = 1.0f;
 float CGameCoin_8012BF5C_data_806CF590 = 0.8f;
 float CGameCoin_8012BF5C_data_806CF594 = 0.7f;
 float CGameCoin_8012BF5C_data_806CF598 = 1.0f;
-/* Fakematch: an uncalled diagnostic puts the RTTI names "clCGameKP",
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
+ * type check puts the RTTI names "clCGameKP",
  * "clCGame" (.sdata2) and "clJobRunner" here in the pool, after the default
  * course table; mwld strips the function. */
 clCGameKP *clCGameKP::CheckType(clJobRunner *p) { return dynamic_cast<clCGameKP *>(p); }
@@ -933,7 +934,8 @@ extern "C" const unsigned int lbl_80356D60[0x9C] = {
     TEXT_WORD('o', 'i', 'n', 't'), 0x00000000, TEXT_WORD('c', 'l', 'M', 'e'), TEXT_WORD('n', 'u', 'I', 'n'), TEXT_WORD('p', 'u', 't', 0), TEXT_WORD('t', 'e', 'S', 'i'),
     TEXT_WORD('n', 'g', 'l', 'e'), TEXT_WORD('t', 'o', 'n', '<'), TEXT_WORD('c', 'l', 'M', 'e'), TEXT_WORD('n', 'u', 'I', 'n'), TEXT_WORD('p', 'u', 't', '>'), 0x00000000,
 };
-/* Fakematch: as above for "clCGameCoinBase", after the file names. The
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): as above
+ * for "clCGameCoinBase", after the file names. The
  * names "clCGameKPCoin", "clACamera" and "clCamera" that end the pool come
  * from the tables the compiler writes at the end of the unit. */
 clCGameCoinBase *clCGameKP::CheckCoinType(clJobRunner *p) { return dynamic_cast<clCGameCoinBase *>(p); }

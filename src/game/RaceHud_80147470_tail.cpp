@@ -695,7 +695,8 @@ extern const TexIdPair RaceHud_80147470_rodata_80362790[8] = {
 static const short sRecordDigitTex[10] = {
     0x23E7, 0x23E9, 0x23EB, 0x23ED, 0x23EF, 0x23F1, 0x23F3, 0x23F5, 0x23F7, 0x23F9,
 };
-/* Fakematch: uncalled diagnostic reproduces the original RTTI-name pool order. */
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): uncalled
+ * type check reproduces the original RTTI-name pool order. */
 clCSResultChallenge *clCSResultChallenge::CheckType(clYTaskInterface *p) {
     return dynamic_cast<clCSResultChallenge *>(p);
 }

@@ -322,7 +322,8 @@ static const IconPos s_iconPos[8] = {
     { 520.0f, 421.25f }, { 450.0f, 419.25f }, { 485.0f, 421.25f }, { 515.0f, 419.25f },
     { 545.0f, 419.25f }, { 565.0f, 426.25f }, { 580.0f, 433.25f }, { 598.0f, 433.25f },
 };
-/* Fakematch: an uncalled diagnostic retains the original RTTI-name pool order. */
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
+ * type check retains the original RTTI-name pool order. */
 extern "C" void DebugPrintf(const char *, ...);
 clCGameDK *clCGameDK::CheckType(clJobRunner *p) { return dynamic_cast<clCGameDK *>(p); }
 static const char NkCoinStartFormat[] = "Start to DKCoin.  %s - %d\n";
@@ -713,7 +714,8 @@ struct CoinShot {
 #include "game/types/clCGameCoinBase.h"
 
 
-/* Fakematch: parse-time RTTI diagnostic preserves the original name pool. */
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time
+ * RTTI type check preserves the original name pool. */
 clCGameCoinBase *clCGameCoinBase::CheckType(clJobRunner *p) { return dynamic_cast<clCGameCoinBase *>(p); }
 inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trailFile) {
     xC = 0;

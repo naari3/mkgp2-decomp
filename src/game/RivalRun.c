@@ -686,7 +686,8 @@ float RivalRun_RivalAIUpdate_data_806CF620 = 1.0f;
 #pragma force_active reset
 C_REGION_END
 #pragma cplusplus on
-/* Fakematch: an uncalled diagnostic puts the RTTI names "clCGameRB",
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
+ * type check puts the RTTI names "clCGameRB",
  * "clCGame" (.sdata2) and "clJobRunner" here in the pool, ahead of the
  * Lakitu file name; mwld strips the function. */
 clCGameRB *clCGameRB::CheckType(clJobRunner *p) { return dynamic_cast<clCGameRB *>(p); }
