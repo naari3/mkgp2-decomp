@@ -8556,10 +8556,10 @@ game/anon_80208E30_exact2.cpp:
 	extabindex  start:0x80029A74 end:0x80029A8C
 	.text       start:0x80209180 end:0x80209330
 
-game/anon_80209330.cpp:
+game/CardReward.cpp:
 	.text       start:0x80209330 end:0x80209338
 
-game/anon_80209330_nm1.cpp:
+game/CardReward_nm1.cpp:
 	extab       start:0x8001938C end:0x80019394
 	extabindex  start:0x80029A8C end:0x80029A98
 	.text       start:0x80209338 end:0x80209684
@@ -8569,12 +8569,12 @@ game/CardRewardSnapshot.cpp:
 	extabindex  start:0x80029A98 end:0x80029AB0
 	.text       start:0x80209684 end:0x80209AC4
 
-game/anon_80209330_nm2.cpp:
+game/CardReward_nm2.cpp:
 	extab       start:0x800193A4 end:0x800193AC
 	extabindex  start:0x80029AB0 end:0x80029ABC
 	.text       start:0x80209AC4 end:0x80209C88
 
-game/anon_80209330_nm2_tail.cpp:
+game/CardReward_nm2_tail.cpp:
 	extab       start:0x800193AC end:0x800193B4
 	extabindex  start:0x80029ABC end:0x80029AC8
 	.text       start:0x80209C88 end:0x80209FA4
@@ -8606,12 +8606,12 @@ game/ItemDisplay_Stop.c:
 	extabindex  start:0x80029B4C end:0x80029B58
 	.text       start:0x8020AA98 end:0x8020AAD4
 
-game/anon_8020AAD4.cpp:
+game/ItemDisplay.cpp:
 	extab       start:0x80019468 end:0x80019470
 	extabindex  start:0x80029B58 end:0x80029B64
 	.text       start:0x8020AAD4 end:0x8020AB44
 
-game/anon_8020AAD4_m1.cpp:
+game/ItemDisplay_m1.cpp:
 	extab       start:0x80019470 end:0x800194A8
 	extabindex  start:0x80029B64 end:0x80029B88
 	.text       start:0x8020AB44 end:0x8020AE50
@@ -8626,12 +8626,12 @@ game/ItemDisplay_GetOrCreate.c:
 	extabindex  start:0x80029B94 end:0x80029BA0
 	.text       start:0x8020AEA8 end:0x8020AF08
 
-game/anon_8020AF08.cpp:
+game/ItemShowcase.cpp:
 	extab       start:0x800194B8 end:0x800194D0
 	extabindex  start:0x80029BA0 end:0x80029BC4
 	.text       start:0x8020AF08 end:0x8020B234
 
-game/anon_8020AF08_nm1.cpp:
+game/ItemShowcase_nm1.cpp:
 	extab       start:0x800194D0 end:0x80019538
 	extabindex  start:0x80029BC4 end:0x80029BD0
 	.text       start:0x8020B234 end:0x8020B4F8
@@ -8813,7 +8813,7 @@ game/clCoinDisp.cpp:
 game/autodata/sdata_806D0438.c:
 	.sdata      start:0x806D0438 end:0x806D0450
 
-game/anon_802161C4.c:
+game/CoinBonus.c:
 	extab       start:0x8001A514 end:0x8001A524
 	extabindex  start:0x8002A074 end:0x8002A08C
 	.text       start:0x802161C4 end:0x80216540
@@ -8900,22 +8900,22 @@ game/clCrsDisp.cpp:
 game/autodata/rodata_803C4E50.c:
 	.rodata     start:0x803C4E50 end:0x803C4E60
 
-game/anon_80219FF4.cpp:
+game/FlashFx.cpp:
 	extab       start:0x8001AA90 end:0x8001AAA8
 	extabindex  start:0x8002A224 end:0x8002A248
 	.text       start:0x80219FF4 end:0x8021A1C4
 
-game/anon_80219FF4_nm1.cpp:
+game/FlashFx_nm1.cpp:
 	extab       start:0x8001AAA8 end:0x8001AAEC
 	extabindex  start:0x8002A248 end:0x8002A260
 	.text       start:0x8021A1C4 end:0x8021A354
 
-game/anon_80219FF4_m1.cpp:
+game/FlashFx_m1.cpp:
 	extab       start:0x8001AAEC end:0x8001AB40
 	extabindex  start:0x8002A260 end:0x8002A26C
 	.text       start:0x8021A354 end:0x8021A430
 
-game/anon_8021A430.c:
+game/ObjGroup.c:
 	extab       start:0x8001AB40 end:0x8001AB68
 	extabindex  start:0x8002A26C end:0x8002A2A8
 	.text       start:0x8021A430 end:0x8021A7BC

@@ -62,7 +62,7 @@ int GetEarnedCoins(void) {
     return g_earnedCoins;
 }
 
-int fn_8021620C(void) {
+int CoinMilestone_PopUnlocked(void) {
     if (lbl_806D1A48 >= 56) {
         return -1;
     }
@@ -131,6 +131,6 @@ void CheckCoinMilestones(void *playerData, int add) {
     lbl_80679BA4[count] = -1;
 }
 
-void fn_8021651C(void *playerData) {
+void CheckEarnedCoinMilestones(void *playerData) {
     CheckCoinMilestones(playerData, g_earnedCoins);
 }

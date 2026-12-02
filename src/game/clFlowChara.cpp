@@ -424,8 +424,8 @@ int clNormal3D_Exec(CharaNormal*);
 float Object_GetField8(CharaNormal*);
 int Object_DriveAnimMatrix(CharaNormal*);
 int Object_SetAnimBinding(CharaNormal*, CharaMatrix*, CharaJoint*);
-void fn_8021A660(CharaModel*, float, float, float);
-void fn_8021A71C(CharaModel*, float, float, float);
+void ObjGroup_SetScale(CharaModel*, float, float, float);
+void ObjGroup_SetPos(CharaModel*, float, float, float);
 void Update__16clCSOrgKartModelFv(CharaModel*);
 void __assert(const char*, int, const char*);
 void HSD_JObjSetupMatrixSub(CharaJoint*);
@@ -708,8 +708,8 @@ int clFlowChara::Update()
             for (int i = 0; i < 13; ++i) {
                 if (self->variants[GetFrameIdxFromVisualIdx(self, i)] >= 1) {
                     self->models[i] = new CharaModel(GetFrameIdxFromVisualIdx(self, i), 2, 0, 0);
-                    fn_8021A660(self->models[i], lbl_806D9BB0, lbl_806D9BB0, lbl_806D9BB0);
-                    fn_8021A71C(self->models[i], lbl_806D9B7C, FLOAT_BRIGHTNESS_DARK, lbl_806D9BB4);
+                    ObjGroup_SetScale(self->models[i], lbl_806D9BB0, lbl_806D9BB0, lbl_806D9BB0);
+                    ObjGroup_SetPos(self->models[i], lbl_806D9B7C, FLOAT_BRIGHTNESS_DARK, lbl_806D9BB4);
                 } else {
                     self->alternateNormals[i] = new CharaNormal(demoModels[i], 0);
                 }

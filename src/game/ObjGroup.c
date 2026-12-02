@@ -21,7 +21,7 @@ void Object_SetJObjRotationZ(void *obj, float v);
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 void Object_SetJObjPositionXYZ(void *obj, float x, float y, float z);
 
-void fn_8021A430(ObjGroup *g, float a) {
+void ObjGroup_SetAlpha(ObjGroup *g, float a) {
     if (g->main != 0) {
         Object_SetColorAlphaOnly(g->main, 0, a);
         Object_SetColorAlphaOnly(g->shadow, 0, a);
@@ -34,7 +34,7 @@ void fn_8021A430(ObjGroup *g, float a) {
     }
 }
 
-void fn_8021A4B8(ObjGroup *g, float r, float gr, float b, float a) {
+void ObjGroup_SetColor(ObjGroup *g, float r, float gr, float b, float a) {
     if (g->main != 0) {
         Object_SetColorRGBA(g->main, 0, r, gr, b, a);
         Object_SetColorRGBA(g->shadow, 0, r, gr, b, a);
@@ -47,7 +47,7 @@ void fn_8021A4B8(ObjGroup *g, float r, float gr, float b, float a) {
     }
 }
 
-void fn_8021A578(ObjGroup *g, float x, float y, float z) {
+void ObjGroup_SetRotation(ObjGroup *g, float x, float y, float z) {
     if (g->main != 0) {
         Object_SetJObjRotationX(g->main, x);
         Object_SetJObjRotationY(g->main, y);
@@ -66,7 +66,7 @@ void fn_8021A578(ObjGroup *g, float x, float y, float z) {
     }
 }
 
-void fn_8021A660(ObjGroup *g, float x, float y, float z) {
+void ObjGroup_SetScale(ObjGroup *g, float x, float y, float z) {
     if (g->main != 0) {
         Object_SetJObjScaleXYZ(g->main, x, y, z);
         Object_SetJObjScaleXYZ(g->shadow, x, y, z);
@@ -80,7 +80,7 @@ void fn_8021A660(ObjGroup *g, float x, float y, float z) {
     }
 }
 
-void fn_8021A71C(ObjGroup *g, float x, float y, float z) {
+void ObjGroup_SetPos(ObjGroup *g, float x, float y, float z) {
     if (g->main != 0) {
         Object_SetJObjPositionXYZ(g->main, x, y, z);
         Object_SetJObjPositionXYZ(g->shadow, x, y, z);

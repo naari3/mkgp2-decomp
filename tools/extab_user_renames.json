@@ -4224,7 +4224,7 @@
     "@137": "@etb_80019374",
     "@138": "@eti_80029A68"
   },
-  "src/game/anon_80209330.cpp": {
+  "src/game/CardReward.cpp": {
     "@259": "lbl_803C2820",
     "@260": "lbl_803C2830",
     "__nwa__FUl": "FUN_8003b120",
@@ -4232,12 +4232,12 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/anon_8020AAD4.cpp": {
+  "src/game/ItemDisplay.cpp": {
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/anon_8020AF08.cpp": {
+  "src/game/ItemShowcase.cpp": {
     "@110": "lbl_806DAC34",
     "@111": "lbl_806DAC38",
     "@112": "lbl_806DAC3C",
@@ -5496,7 +5496,7 @@
     "@701": "@etb_8001A9CC",
     "@702": "@eti_8002A218"
   },
-  "src/game/anon_80219FF4.cpp": {
+  "src/game/FlashFx.cpp": {
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -8367,12 +8367,12 @@
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
   },
-  "src/game/anon_8020AAD4_m1.cpp": {
+  "src/game/ItemDisplay_m1.cpp": {
     "__ct__6SpriteFiii": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/anon_8020AF08_nm1.cpp": {
+  "src/game/ItemShowcase_nm1.cpp": {
     "...rodata.0": "global:lbl_803C2E50",
     "sparkleB": "lbl_803C2FDC",
     "sparkleC": "lbl_803C3320",
@@ -8520,7 +8520,7 @@
     "@251": "@etb_8001BCF0",
     "@252": "@eti_8002A7D0"
   },
-  "src/game/anon_80219FF4_nm1.cpp": {
+  "src/game/FlashFx_nm1.cpp": {
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -8535,7 +8535,7 @@
     "__dt__10AnimSpriteFv": "Sprite_Destroy",
     "__dt__20OwnPtr<10AnimSprite>Fv": "dtor_8015E8AC"
   },
-  "src/game/anon_80219FF4_m1.cpp": {
+  "src/game/FlashFx_m1.cpp": {
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -10572,7 +10572,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/anon_80209330_nm1.cpp": {
+  "src/game/CardReward_nm1.cpp": {
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -10614,7 +10614,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/anon_80209330_nm2.cpp": {
+  "src/game/CardReward_nm2.cpp": {
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -11375,7 +11375,7 @@
     "@1125": "@etb_8001C46C",
     "@1126": "@eti_8002AC08"
   },
-  "src/game/anon_80209330_nm2_tail.cpp": {
+  "src/game/CardReward_nm2_tail.cpp": {
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",

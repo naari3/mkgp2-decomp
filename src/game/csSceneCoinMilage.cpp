@@ -334,8 +334,8 @@ int GetBattleBonus(void);
 int GetPositionBonus(void);
 int GetWinBonus(void);
 int GetBaseCoins(void);
-int fn_8021620C(void);
-void fn_8021651C(PlayerData *pd);
+int CoinMilestone_PopUnlocked(void);
+void CheckEarnedCoinMilestones(PlayerData *pd);
 short fn_80216908(int a);
 const char *fn_8021691C(int id);
 int fn_80216960(int id);
@@ -343,10 +343,10 @@ int fn_80216974(int id);
 int fn_80216988(int coins);
 MilageItem *fn_802169F4(int index);
 void fn_8021A0B0(void *fx);
-void fn_8021A430(ItemModel *m, float a);
-void fn_8021A4B8(ItemModel *m, float r, float g, float b, float a);
-void fn_8021A578(ItemModel *m, float x, float y, float z);
-void fn_8021A660(ItemModel *m, float x, float y, float z);
+void ObjGroup_SetAlpha(ItemModel *m, float a);
+void ObjGroup_SetColor(ItemModel *m, float r, float g, float b, float a);
+void ObjGroup_SetRotation(ItemModel *m, float x, float y, float z);
+void ObjGroup_SetScale(ItemModel *m, float x, float y, float z);
 void fn_8021A7BC(ItemModel *m, float x, float y);
 int fn_8023D710(int id);
 const char *fn_8023D938(int id, int idx);
@@ -1084,7 +1084,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     } else if (g_gameMode != 1) {
         CalcEarnedCoins();
     }
-    fn_8021651C(&g_playerData);
+    CheckEarnedCoinMilestones(&g_playerData);
     AddCoinMilage(&g_playerData, GetEarnedCoins());
     SetInput(1);
     ItemDisplay_GetOrCreate();
@@ -1502,7 +1502,7 @@ void ItemWnd::ShowOther() {
             spr[1]->alpha = lbl_806DB194;
         }
         if (item != 0) {
-            fn_8021A4B8(item, lbl_806DB194, lbl_806DB194, lbl_806DB194, lbl_806DB190);
+            ObjGroup_SetColor(item, lbl_806DB194, lbl_806DB194, lbl_806DB194, lbl_806DB190);
         }
         TexMgr_ApplyAlign(&texts[0]);
         TexMgr_ApplyAlign(&texts[1]);
@@ -1517,7 +1517,7 @@ void ItemWnd::ShowOther() {
         float f = timer / lbl_806DB294;
         spr[2]->alpha = f;
         if (item != 0) {
-            fn_8021A430(item, f);
+            ObjGroup_SetAlpha(item, f);
         }
         SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(lbl_806DB24C * f)));
         if (timer >= 15) {
@@ -1525,7 +1525,7 @@ void ItemWnd::ShowOther() {
             timer = 0;
             sub++;
             if (item != 0) {
-                fn_8021A430(item, lbl_806DB194);
+                ObjGroup_SetAlpha(item, lbl_806DB194);
             }
         }
         break;
@@ -1537,7 +1537,7 @@ void ItemWnd::ShowOther() {
             s = s - lbl_806DB20C * f;
         }
         if (item != 0) {
-            fn_8021A4B8(item, s, s, s, 1.0f);
+            ObjGroup_SetColor(item, s, s, s, 1.0f);
         }
         label.SetColor(PackColor(0xFF, 0xFF, 0xFF, (int)(lbl_806DB24C * f)));
         if (timer >= 15) {
@@ -1561,9 +1561,9 @@ void ItemWnd::ShowOther() {
         SetTextAlpha(c);
         if (item != 0) {
             if (entry->type == 4) {
-                fn_8021A4B8(item, lbl_806DB204, lbl_806DB204, lbl_806DB204, f);
+                ObjGroup_SetColor(item, lbl_806DB204, lbl_806DB204, lbl_806DB204, f);
             } else {
-                fn_8021A4B8(item, lbl_806DB194, lbl_806DB194, lbl_806DB194, f);
+                ObjGroup_SetColor(item, lbl_806DB194, lbl_806DB194, lbl_806DB194, f);
             }
         }
         if (timer >= 10) {
@@ -2232,7 +2232,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
         timer = 0;
         sub = 0;
         if (e->type == 1) {
-            itemId = fn_8021620C();
+            itemId = CoinMilestone_PopUnlocked();
             if (itemId <= 0) {
                 DebugPrintf("Get Item Scene Error!!, %s - %d\n", "csSceneCoinMilage.cpp", 950);
                 state = 0;
@@ -2268,10 +2268,10 @@ void ItemWnd::Setup(int n, MilageItem *e) {
             }
             item = new ItemModel(k, 2, 0, 1);
             fn_8021A7BC(item, kItemPoses[k].x, kItemPoses[k].y);
-            fn_8021A578(item, lbl_806DB1D8 * kItemPoses[k].rot[0], lbl_806DB1D8 * kItemPoses[k].rot[1],
+            ObjGroup_SetRotation(item, lbl_806DB1D8 * kItemPoses[k].rot[0], lbl_806DB1D8 * kItemPoses[k].rot[1],
                         lbl_806DB1D8 * kItemPoses[k].rot[2]);
-            fn_8021A660(item, kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);
-            fn_8021A430(item, lbl_806DB190);
+            ObjGroup_SetScale(item, kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);
+            ObjGroup_SetAlpha(item, lbl_806DB190);
         }
     }
 }
