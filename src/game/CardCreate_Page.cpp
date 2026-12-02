@@ -9478,7 +9478,7 @@ int UI_PageDispatcher(TestPage *, int);
 extern void DisplayContext_Flush(void *ctx);
 extern void OperationClock_Commit(void);
 extern void Sprite_Destroy(void *sprite, int flag);
-extern void fn_801A0B70(int);
+extern void SpriteSystem_End(int);
 extern void SpriteSystem_EnsureInit(void);
 extern void ReleaseResource(int resId);
 extern void DisplayContext_Dtor(void *ctx, int flag);
@@ -9495,7 +9495,7 @@ extern void PreloadResource(int resId);
 extern void Backup_PublishShadowCopy_Inline(void);
 extern void *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_NeutralDefault(void *self);
-extern void fn_801A0BB4(void);
+extern void SpriteSystem_Begin(void);
 
 extern char lbl_80598A60[0x2A];
 extern void *CardCreate_Page_bss_806D1100;
@@ -9573,7 +9573,7 @@ clTestMode::~clTestMode() {
 void *ctx;
 Sprite_Destroy(CardCreate_Page_bss_806D1100, 1);
 CardCreate_Page_bss_806D1100 = 0;
-fn_801A0B70(0);
+SpriteSystem_End(0);
 SpriteSystem_EnsureInit();
 OperationClock_Commit();
 if (this->openedByExtra == 0) {
@@ -9630,7 +9630,7 @@ g_pInputState = 0;
 StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
 }
 SpriteSystem_EnsureInit();
-fn_801A0BB4();
+SpriteSystem_Begin();
 spr = new Sprite(0x1AE, 1, lbl_806D2E24, lbl_806D2E9C);
 CardCreate_Page_bss_806D1100 = spr;
 }

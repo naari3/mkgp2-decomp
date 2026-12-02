@@ -76,7 +76,7 @@ extern void clCSModel_SetRotationY(void *h, float rot);
 extern void clCSModel_SetScale(void *h, float sx, float sy, float sz);
 extern void clCSModel_SetScreenPos(void *h, float x, float y);
 extern void fn_80192688(int id, int on);
-extern unsigned char fn_8019FE78(void *spr);
+extern unsigned char SpriteAnim_IsPlaying(void *spr);
 extern void SpriteAnim_Sample(void *spr, short id, struct SpritePos *out);
 extern void dtor_80082960();
 
@@ -307,7 +307,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 3:
-        if (!fn_8019FE78(*(void **)anims[2])) {
+        if (!SpriteAnim_IsPlaying(*(void **)anims[2])) {
             SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[f24][f3C], s_cupParam[f24][f38]);
             t = 0.0f;
             state = 4;

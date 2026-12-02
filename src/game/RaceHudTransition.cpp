@@ -2,7 +2,7 @@
 #include "game/types/clResult.h"
 struct HudModeInput { virtual void Destroy(int); };
 extern "C" {
-void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void fn_801A0B70(int); void CardSession_Step();
+void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void SpriteSystem_End(int); void CardSession_Step();
 extern HudModeInput *g_pInputState;
 extern void *lbl_806D1A88;
 void fn_801F9888(); void JobRunner_Destroy(); void PreviewModel_FreeLists();
@@ -35,7 +35,7 @@ int clResult::Update() {
         SpriteHandle_ResetAll();
         ResEntry_ReleaseAll();
         clRom_PurgeAll();
-        fn_801A0B70(1);
+        SpriteSystem_End(1);
         fn_801F8E54();
         if (RoundResult_GetInstance()->flag) {
             g_cupId+=8;

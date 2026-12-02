@@ -2,7 +2,7 @@
 
 #include "game/types/SpriteAnim.h"
 
-short *fn_801A0310(SpriteAnim *s, short key) {
+short *SpriteAnim_FindParam(SpriteAnim *s, short key) {
     int i;
     SpriteAnimData *d = s->data;
     if (d == 0) {

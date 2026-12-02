@@ -267,7 +267,7 @@ differing orders (constructors and member functions). Four, all fixed:
 | `Camera_Create` | (int, int, lobj, float, float) | `Camera` (types/Camera.h, CoinChallenge.cpp), `RaceCamera` (types/RaceCamera.h, Scene_8014E0C4.cpp), `BLCamera`, `RCCamera`, `RICamera`, `VSCamera`, `Camera163` |
 | `CarObject_Init` | 8 integers, then x, y, yaw | `CarObject` (RaceScene_Init.cpp, TaModeInitPrivate.h), `Car163` |
 | `TornadoEffect_Ctor` | 4 integers, then 3 floats | `Owned80052B50` (auto_ONKARTHIT_block.c) |
-| `fn_801A08B8` | (int id, unsigned char flag, float x, float y) | `FKSprite` (clFlowKart_Init.c) |
+| `SpriteAnim_Create` | (int id, unsigned char flag, float x, float y) | `FKSprite` (clFlowKart_Init.c) |
 
 Floats keep their relative order and integers theirs, which is exactly what
 the registers do.

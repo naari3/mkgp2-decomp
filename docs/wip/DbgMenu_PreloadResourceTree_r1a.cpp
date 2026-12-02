@@ -177,7 +177,7 @@ extern void Sprite_InitWithAnim(void *p, int id, int a, int b);
 extern void Sprite_AdvanceAnim(Sprite *s, float t);
 extern void SpriteAnim_Draw(Sprite *s);
 extern void Sprite_Destroy(Sprite *s, int flag);
-extern void fn_8019FEF4(Sprite *s);
+extern void SpriteAnim_SeekEnd(Sprite *s);
 extern void SprSlot_ClearAll(void);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetTimerModeEnabled(int on);
@@ -832,7 +832,7 @@ public:
         SpritePair *p = (SpritePair *)this;
         p->s[0] = (Sprite *)new MenuAnimSprite(0x138, 1, 0);
         p->s[0]->w4 = 0;
-        fn_8019FEF4(p->s[0]);
+        SpriteAnim_SeekEnd(p->s[0]);
     }
 };
 

@@ -54,7 +54,7 @@ void SetupBgSprites(int);
 int Item_GetLocalizedName(int);
 int Item_GetLocalizedAsset(int,int);
 void TexMgr_SetTexture(C8Text *, int, ...);
-short *fn_801A0310(AnimSprite *,int);
+short *SpriteAnim_FindParam(AnimSprite *,int);
 void Sprite_SetAnimParam(AnimSprite *,short,short);
 float TaRecord_GetTime_Current(int);
 int Time_GetClockDigit(int,float);

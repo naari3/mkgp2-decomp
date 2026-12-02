@@ -4,7 +4,7 @@ typedef struct SprFile {
     unsigned int params;
 } SprFile;
 
-extern void fn_801A0BE0(SprFile *f, unsigned int frames);
+extern void SprFile_RelocateNodes(SprFile *f, unsigned int frames);
 
 int SprFile_Relocate(SprFile *f, unsigned int params) {
     if (f == 0) {
@@ -16,6 +16,6 @@ int SprFile_Relocate(SprFile *f, unsigned int params) {
     } else {
         f->params += (unsigned int)f;
     }
-    fn_801A0BE0(f, f->frames);
+    SprFile_RelocateNodes(f, f->frames);
     return 1;
 }

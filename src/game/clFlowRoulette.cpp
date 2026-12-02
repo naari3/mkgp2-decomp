@@ -96,8 +96,8 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(int);
 unsigned char Sprite_AdvanceAnim(Sprite *, float);
 void Sprite_SetAnimTime(Sprite *, float);
-float fn_8019FEBC(Sprite *);
-float fn_8019FED8(Sprite *);
+float SpriteAnim_GetLength(Sprite *);
+float SpriteAnim_GetTime(Sprite *);
 void SpriteAnim_SetFlag(Sprite *, int);
 unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
 void SpriteAnim_Draw(Sprite *);
@@ -577,9 +577,9 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     }
     this->textures[slot][0]->color = 0xE0202000;
 
-    savedTime = fn_8019FED8(this->groups[slot]->sprite);
+    savedTime = SpriteAnim_GetTime(this->groups[slot]->sprite);
     sprite = this->groups[slot]->sprite;
-    Sprite_SetAnimTime(sprite, fn_8019FEBC(sprite));
+    Sprite_SetAnimTime(sprite, SpriteAnim_GetLength(sprite));
 
     SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECD, &pos);
     TexMgr_SetPos(this->textures[slot][0], pos.x, pos.y);

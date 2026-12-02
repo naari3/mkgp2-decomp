@@ -304,10 +304,10 @@ void PreviewModel_InitLists(void);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
 void fn_80192688(int id, int a);
-unsigned char fn_8019FE78(Sprite *s);
+unsigned char SpriteAnim_IsPlaying(Sprite *s);
 void SpriteAnim_Sample(Sprite *s, int key, float *out);
 void SpriteAnim_Draw(Sprite *s);
-void fn_801A0500(Sprite *s);
+void SpriteAnim_Release(Sprite *s);
 void SprSlot_ClearAll(void);
 void Sprite_AdvanceAnim(Sprite *s, float step);
 void Sprite_SetupAnim(Sprite *s, int a, int b, int c);
@@ -1741,8 +1741,8 @@ void NextWnd::Update() {
         break;
     }
     case 2:
-        if (fn_8019FE78(spr[0]) == 0) {
-            fn_801A0500(spr[0]);
+        if (SpriteAnim_IsPlaying(spr[0]) == 0) {
+            SpriteAnim_Release(spr[0]);
             state = 3;
             timer = 0;
             Sprite_SetAnimTime(spr[1], lbl_806DB190);
@@ -1754,7 +1754,7 @@ void NextWnd::Update() {
         Count();
         break;
     case 4:
-        if (fn_8019FE78(spr[0]) == 0) {
+        if (SpriteAnim_IsPlaying(spr[0]) == 0) {
             timer = 0;
             state = 5;
             spr[0]->alpha = lbl_806DB190;

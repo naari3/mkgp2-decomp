@@ -10,6 +10,6 @@ extern "C" void fn_8023F1C8(SpriteAnimHandle *self) {
                 cursor->params[0] = cursor->keys[0];
             }
         }
-        fn_801A0500(self->sprite);
+        SpriteAnim_Release(self->sprite);
     }
 }

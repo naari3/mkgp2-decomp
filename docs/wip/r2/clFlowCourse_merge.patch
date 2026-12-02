@@ -665,8 +665,8 @@ index 5f6e567..0856e65 100644
 +    FlowSetSpritePosition(right, (9.6e+02f), (213.0f));
 +    map = new CourseSprite(0x17F, 1, (92.0f), (383.0f),
 +        (0.6f), (0.6f), (0.0f), (0.0f));
-     mapIdA = fn_801A0310(map, 0x1777);
-     mapIdB = fn_801A0310(map, 0x1780);
+     mapIdA = SpriteAnim_FindParam(map, 0x1777);
+     mapIdB = SpriteAnim_FindParam(map, 0x1780);
 -    int sel = selection;
 -    int cup = sel / 2;
 -    short (*mapIds)[2] = data->mapIds;

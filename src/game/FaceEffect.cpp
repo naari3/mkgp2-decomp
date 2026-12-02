@@ -127,7 +127,7 @@ struct Sprite {
 };
 
 extern "C" {
-unsigned char fn_8019FE78(Sprite *s);
+unsigned char SpriteAnim_IsPlaying(Sprite *s);
 void SpriteAnim_Draw(Sprite *s);
 void Sprite_SetAnimTime(Sprite *s, float t);
 unsigned char Sprite_AdvanceAnim(Sprite *s, float dt);
@@ -270,7 +270,7 @@ public:
 
     void UpdateSprites(unsigned char draw, float px, float py) {
         ItemEffectBus *st = kart->status;
-        if (!fn_8019FE78(sprL)) {
+        if (!SpriteAnim_IsPlaying(sprL)) {
             animOn = 0;
         }
         unsigned long long b = st->mask;

@@ -138,7 +138,7 @@ void ChoicePanel_TickConfirm(CoinPopupDetail *o) {
             TexMgr_SetTexture(*PtrVec_At(&o->bufs, 0), lbl_806D884C);
             TexMgr_SetTexture(*PtrVec_At(&o->bufs, 1), lbl_806D884C);
         }
-        fn_801A0500(o->h60.s);
+        SpriteAnim_Release(o->h60.s);
         ChoicePanel_RefreshLayout(o);
         o->state = 4;
     }
@@ -150,7 +150,7 @@ void ChoicePanel_TickHide(CoinPopupDetail *o) {
     int cnt = 0;
     void **it;
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
-        if (!fn_801A024C(*it)) cnt++;
+        if (!SpriteAnim_IsPlaying2(*it)) cnt++;
     }
     if (cnt == 2) {
         if (o->mode == 0) {
@@ -319,7 +319,7 @@ void ChoicePanel_Update(void *self, int step, bool confirm) {
             o->x44++;
         }
         int cnt = Popup_CountIdle(o);
-        if (cnt == 2 && fn_801A024C(o->h60.s) != 1) {
+        if (cnt == 2 && SpriteAnim_IsPlaying2(o->h60.s) != 1) {
             Sprite_SetupAnim(o->h60.s, 0x9c, 1, 0);
             SpriteAnim_SetFlag(o->h60.s, 1);
             o->state = 1;

@@ -2,10 +2,12 @@
 
 #include "game/types/SpriteAnim.h"
 
-int fn_8019FEF4(SpriteAnim *s) {
+int SpriteAnim_IsPlaying(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }
-    s->time = s->data->length;
+    if (s->flag == 0 && s->time >= s->data->length) {
+        return 0;
+    }
     return 1;
 }

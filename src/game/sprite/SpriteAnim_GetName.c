@@ -4,7 +4,7 @@
 
 extern const char lbl_80381098[];
 
-const char *fn_8019FE58(SpriteAnim *s) {
+const char *SpriteAnim_GetName(SpriteAnim *s) {
     if (s->data == 0) {
         return lbl_80381098;
     }

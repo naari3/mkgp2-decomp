@@ -38,8 +38,8 @@ struct KartInfoLabel {
 extern "C" {
 extern KartInfoEntry lbl_8039E9F8[];
 extern const float lbl_806DA198, lbl_806DA19C;
-float fn_8019FED8(Sprite *);
-float fn_8019FEBC(Sprite *);
+float SpriteAnim_GetTime(Sprite *);
+float SpriteAnim_GetLength(Sprite *);
 void Sprite_SetAnimTime(Sprite *, float);
 unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
 void Sprite_SetAnimParam(Sprite *, int, int);
@@ -80,9 +80,9 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(lbl_8039E9F8[k]
     sprite->SetPos(x, y);
     sprite->SetAlpha(lbl_806DA198);
     alpha = lbl_806DA198;
-    t = fn_8019FED8(sprite.p);
+    t = SpriteAnim_GetTime(sprite.p);
     spr = sprite.p;
-    Sprite_SetAnimTime(spr, fn_8019FEBC(spr));
+    Sprite_SetAnimTime(spr, SpriteAnim_GetLength(spr));
     wmemset(name.buf, 0, 0x21);
     if (HasText(lbl_8039E9F8[kind].name) == 1) {
         if (SpriteAnim_Sample(sprite.p, lbl_8039E9F8[kind].name, &pos) == 1) {

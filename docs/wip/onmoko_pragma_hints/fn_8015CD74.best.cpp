@@ -1202,7 +1202,7 @@ extern PopupInfo *resultscene_nm1_data_806CF908[2];
 extern const PopupAnim resultscene_nm1_rodata_80368D80[];
 extern int isJapanese(void);
 extern void **fn_80146000(void *v, int i);
-extern unsigned char fn_801A024C(void *s);
+extern unsigned char SpriteAnim_IsPlaying2(void *s);
 extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
 extern void fn_80161128(CoinPopupDetail *o);
 
@@ -1214,7 +1214,7 @@ void fn_80161444(CoinPopupDetail *o) {
     int cnt = 0;
     void **it;
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
-        if (!fn_801A024C(*it)) cnt++;
+        if (!SpriteAnim_IsPlaying2(*it)) cnt++;
     }
     if (cnt == 2) {
         if (o->mode == 0) {
@@ -1250,7 +1250,7 @@ void fn_80161720(CoinPopupDetail *o) {
 }
 
 extern void fn_801FE348(void);
-extern void fn_801A0500(void *s);
+extern void SpriteAnim_Release(void *s);
 extern void TexMgr_SetTexture(void *tm, const char *fmt, ...);
 extern const char lbl_806D884C[4];
 
@@ -1266,7 +1266,7 @@ void fn_801615A4(CoinPopupDetail *o) {
             TexMgr_SetTexture(*fn_80146000(&o->bufs, 0), lbl_806D884C);
             TexMgr_SetTexture(*fn_80146000(&o->bufs, 1), lbl_806D884C);
         }
-        fn_801A0500(o->h60.s);
+        SpriteAnim_Release(o->h60.s);
         fn_80161128(o);
         o->state = 4;
     }
@@ -1647,7 +1647,7 @@ static inline int Popup_CountIdle(CoinPopupDetail *o) {
     int cnt = 0;
     void **it;
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
-        if (!fn_801A024C(*it)) cnt++;
+        if (!SpriteAnim_IsPlaying2(*it)) cnt++;
     }
     return cnt;
 }
@@ -1660,7 +1660,7 @@ void fn_80160588(void *self, int step, bool confirm) {
             o->x44++;
         }
         int cnt = Popup_CountIdle(o);
-        if (cnt == 2 && fn_801A024C(o->h60.s) != 1) {
+        if (cnt == 2 && SpriteAnim_IsPlaying2(o->h60.s) != 1) {
             Sprite_SetupAnim(o->h60.s, 0x9c, 1, 0);
             SpriteAnim_SetFlag(o->h60.s, 1);
             o->state = 1;
@@ -1733,7 +1733,7 @@ void fn_80160588(void *self, int step, bool confirm) {
 extern "C" {
 extern unsigned char SoundMgr_Play(int id);
 extern void Sprite_SetAnimTime(void *s, float time);
-extern unsigned char fn_8019FE78(void *s);
+extern unsigned char SpriteAnim_IsPlaying(void *s);
 extern void fn_80140344(void *p);
 extern const float lbl_806D8678;
 extern const float lbl_806D8784;
@@ -1779,7 +1779,7 @@ void fn_8015E1E8(ResultPartBUpdate *o) {
         break;
     }
     case 3:
-        if (!fn_8019FE78(o->sprite)) {
+        if (!SpriteAnim_IsPlaying(o->sprite)) {
             o->timer = lbl_806D8678;
             o->stage = 4;
         }

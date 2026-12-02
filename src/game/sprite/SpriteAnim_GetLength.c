@@ -4,7 +4,7 @@
 
 extern const float lbl_806D97D8;
 
-float fn_8019FEBC(SpriteAnim *s) {
+float SpriteAnim_GetLength(SpriteAnim *s) {
     if (s->data == 0) {
         return lbl_806D97D8;
     }

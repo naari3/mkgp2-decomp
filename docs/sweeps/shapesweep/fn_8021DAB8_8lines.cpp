@@ -414,7 +414,7 @@ void RecordBanner::Update() {
         if (back->id >= 0) {
             SpriteHandle_SetCornerAlpha(back->id, a);
         }
-        if (!fn_8019FE78(flash.p)) {
+        if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
             if (glow->id >= 0) {
                 SpriteHandle_SetActiveFlag(glow->id, 1);
@@ -460,7 +460,7 @@ void RecordBanner::Update() {
         if (back->id >= 0) {
             SpriteHandle_SetCornerAlpha(back->id, a);
         }
-        if (!fn_8019FE78(flash.p)) {
+        if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
             timer = 0;
             done = 1;

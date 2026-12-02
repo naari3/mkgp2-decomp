@@ -4,7 +4,7 @@
 
 extern void SpriteAnimData_Free(SpriteAnimData *d);
 
-int fn_801A0500(SpriteAnim *s) {
+int SpriteAnim_Release(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }

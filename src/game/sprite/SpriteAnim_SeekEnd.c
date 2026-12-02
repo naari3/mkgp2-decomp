@@ -2,9 +2,10 @@
 
 #include "game/types/SpriteAnim.h"
 
-unsigned char fn_8019FF50(SpriteAnim *s) {
+int SpriteAnim_SeekEnd(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }
-    return s->flag;
+    s->time = s->data->length;
+    return 1;
 }

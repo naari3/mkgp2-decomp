@@ -25,7 +25,7 @@ extern "C" {
 void *GetInputManager();
 BrowserInput *InputMgr_GetPlayer(void *, int);
 void OverlayText(int, int, int, const char *, ...);
-unsigned char fn_8019FF50(BrowserSprite *);
+unsigned char SpriteAnim_IsLooping(BrowserSprite *);
 void SpriteAnim_Draw(BrowserSprite *);
 void SpriteHandle_DrawAllLayersThunk1();
 }

@@ -397,7 +397,7 @@ void fn_8018B248(void);
 const char *fn_8018B300(void);
 void fn_8018B31C(PlayerData *pd, int chara, int kart, int cc, int cup, int lng, int rev, int coins, int a, int b, int c, int d, float time);
 void fn_8018CC64(void);
-unsigned char fn_8019FE78(Sprite *s);
+unsigned char SpriteAnim_IsPlaying(Sprite *s);
 void SpriteAnim_Draw(Sprite *s);
 void fn_801A0550(Sprite *s);
 void Sprite_AdvanceAnim(Sprite *s, float step);

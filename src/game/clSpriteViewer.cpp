@@ -9,8 +9,8 @@ extern "C" {
 void fn_8002CFB8(int, int, int, int);
 void SpriteAnim_SetFlag(BrowserSprite *, int);
 void Sprite_Destroy(BrowserSprite *, int);
-int fn_801A0500(BrowserSprite *);
-int fn_801A0584(BrowserSprite *, int, int, short *);
+int SpriteAnim_Release(BrowserSprite *);
+int SpriteAnim_Load(BrowserSprite *, int, int, short *);
 void SprSlot_ClearAll();
 void Sprite_AdvanceAnim(BrowserSprite *, float);
 const char *ResourceTable_GetFilePathPtr(int entry);
@@ -50,14 +50,14 @@ struct clSpriteViewer : clJobRunner {
         SpriteAnim_SetFlag(sprite, 1);
     }
     void Reload() {
-        fn_801A0500(sprite);
+        SpriteAnim_Release(sprite);
         lbl_806CFEA8[0] = resource;
-        fn_801A0584(sprite, 0x1EB, 1, lbl_806CFEA8);
+        SpriteAnim_Load(sprite, 0x1EB, 1, lbl_806CFEA8);
     }
     void Reload(int value) {
-        fn_801A0500(sprite);
+        SpriteAnim_Release(sprite);
         lbl_806CFEA8[0] = value;
-        fn_801A0584(sprite, 0x1EB, 1, lbl_806CFEA8);
+        SpriteAnim_Load(sprite, 0x1EB, 1, lbl_806CFEA8);
     }
 };
 

@@ -3,8 +3,8 @@ extern "C" {
 extern const float lbl_806DA1C0, lbl_806DA1C4, lbl_806DA1C8;
 extern const float lbl_806DA1E0, lbl_806DA1E4, lbl_806DA1E8, lbl_806DA1EC;
 extern const float lbl_806DA1F0, lbl_806DA1F4;
-unsigned char fn_8019FE78(PanelSprite *);
-void fn_801A0500(PanelSprite *);
+unsigned char SpriteAnim_IsPlaying(PanelSprite *);
+void SpriteAnim_Release(PanelSprite *);
 void Sprite_SetupAnim(PanelSprite *, int, int, int);
 void Sprite_SetAnimTime(PanelSprite *, float);
 unsigned char Sprite_AdvanceAnim(PanelSprite *, float);
@@ -28,7 +28,7 @@ static inline void ClosePanel(FlowPanel *self) {
         ResCtrl_Clear(self->icons[1]);
         ResCtrl_Clear(self->icons[0]);
         ResCtrl_Clear(self->icons[2]);
-        if (self->labelB) fn_801A0500(self->labelB);
+        if (self->labelB) SpriteAnim_Release(self->labelB);
         fn_801FE1D0();
     }
 }
@@ -47,10 +47,10 @@ extern "C" void fn_801D9B70(FlowPanel *self, unsigned char pressed) {
             self->texts[1]->tm()->color = c;
             self->texts[2]->tm()->color = c;
         }
-        if (!fn_8019FE78(self->labelA)) {
+        if (!SpriteAnim_IsPlaying(self->labelA)) {
             self->state = 2;
             self->timer = 0;
-            fn_801A0500(self->labelA);
+            SpriteAnim_Release(self->labelA);
             self->icons[0]->resId = 0x1E86;
             self->texts[0]->tm()->color = -1;
             self->texts[1]->tm()->color = -1;
@@ -72,10 +72,10 @@ extern "C" void fn_801D9B70(FlowPanel *self, unsigned char pressed) {
             self->texts[1]->tm()->color = c;
             self->texts[2]->tm()->color = c;
         }
-        if (!fn_8019FE78(self->labelA) || self->timer >= 20) {
+        if (!SpriteAnim_IsPlaying(self->labelA) || self->timer >= 20) {
             self->state = 0;
             self->timer = 0;
-            fn_801A0500(self->labelA);
+            SpriteAnim_Release(self->labelA);
             if (self->queued == 1) {
                 FlowPanel_Open(self, &self->pendingResource0);
                 self->layout = self->nextLayout;

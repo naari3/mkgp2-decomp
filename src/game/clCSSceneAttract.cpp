@@ -424,7 +424,7 @@ void TitleTracker_OnAttract_Stub(struct TitleDB *db);
 unsigned char VBlankValue_Get(void);
 void fn_8002CFB8(int a, int b, int c, int d);
 void SetRumbleOutput(int a, int b);
-void fn_8019FEF4(void *spr);
+void SpriteAnim_SeekEnd(void *spr);
 void FlowCoinDisplay_Show(int a);
 extern void NamCamTexture_ctor(void *p);
 extern unsigned int g_cupId;
@@ -2068,7 +2068,7 @@ public:
         }
         if (sprite != 0) {
             sprite->mode = 1;
-            fn_8019FEF4(sprite);
+            SpriteAnim_SeekEnd(sprite);
         }
         Update();
     }

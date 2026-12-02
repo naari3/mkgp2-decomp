@@ -94,7 +94,7 @@ void fn_801B7CAC();
 int clFlowChara_HandleConfirm(CharaView*);
 int clNormal3D_SetScale(CharaNormal*, CharaNormal*, float, float, float, float);
 CharaSprite* Sprite_Destroy(CharaSprite*, short);
-int fn_801A024C(CharaSprite*);
+int SpriteAnim_IsPlaying2(CharaSprite*);
 int fn_801B87D8();
 int fn_801B8540(int);
 int fn_801B8398(int);
@@ -268,7 +268,7 @@ extern "C" int clFlowChara_Update(CharaView* self)
         if (self->complete) self->pending = 1;
         break;
     case 4:
-        if ((unsigned char)fn_801A024C(self->sprites[self->selection]) == 0) {
+        if ((unsigned char)SpriteAnim_IsPlaying2(self->sprites[self->selection]) == 0) {
             fn_801C37E8(self, self->selection, 0x1D, -1, FLOAT_FULL_ALPHA);
             fn_801B87D8(); self->frame = 0; self->pending = 1;
         }

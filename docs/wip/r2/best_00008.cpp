@@ -354,7 +354,7 @@ unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);
 void PreloadResource(int);
 void SetSyncTarget(int);
-short *fn_801A0310(CourseSprite *, int);
+short *SpriteAnim_FindParam(CourseSprite *, int);
 void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);
 int fn_801B8918(int);
@@ -501,8 +501,8 @@ CourseFlow::CourseFlow() {
     FlowSetSpritePosition(right, (9.6e+02f), (213.0f));
     map = new CourseSprite(0x17F, 1, (92.0f), (383.0f),
         (0.6f), (0.6f), (0.0f), (0.0f));
-    mapIdA = fn_801A0310(map, 0x1777);
-    mapIdB = fn_801A0310(map, 0x1780);
+    mapIdA = SpriteAnim_FindParam(map, 0x1777);
+    mapIdB = SpriteAnim_FindParam(map, 0x1780);
     sel = selection;
     cup = sel / 2;
     mapIds = course_data::clFlowCourse_data_8049B388;

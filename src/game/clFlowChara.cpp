@@ -416,7 +416,7 @@ int SpriteAnim_SetFlag(CharaSprite*, unsigned char);
 void SetRumbleOutput(unsigned int, unsigned char);
 int fn_801B84B4(int);
 void PlaySelectChangeSE();
-int fn_801A024C(CharaSprite*);
+int SpriteAnim_IsPlaying2(CharaSprite*);
 int FlowGuide_Close();
 int fn_801B8540(int);
 int fn_801B8398(int);
@@ -818,7 +818,7 @@ int clFlowChara::Update()
         if (self->complete) self->pending = 1;
         break;
     case 4:
-        if ((unsigned char)fn_801A024C(self->sprites[self->selection]) == 0) {
+        if ((unsigned char)SpriteAnim_IsPlaying2(self->sprites[self->selection]) == 0) {
             fn_801C37E8((FrameSet*)self, self->selection, 0x1D, -1, FLOAT_FULL_ALPHA);
             FlowGuide_Close(); self->frame = 0; self->pending = 1;
         }

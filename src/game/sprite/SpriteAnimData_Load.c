@@ -34,7 +34,7 @@ static inline void PreloadParams(SpriteAnimData *d) {
     }
 }
 
-SpriteAnimData *fn_801A1494(const char *name, unsigned char preload, unsigned int params) {
+SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, unsigned int params) {
     SpriteAnimData *d;
     if (lbl_806D16EC == 0) {
         int i;

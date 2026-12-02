@@ -25,7 +25,7 @@ void NetJoinPopup::Update() {
         if (timer <= 10) {
             boxes[2]->SetAlpha((int)(lbl_806DB3B0 * (timer / lbl_806DB3B4)));
         }
-        if (!fn_8019FE78(spr)) {
+        if (!SpriteAnim_IsPlaying(spr)) {
             boxes[0]->SetActive(1);
             boxes[1]->SetActive(1);
             spr->alpha = lbl_806DB35C;
@@ -54,7 +54,7 @@ void NetJoinPopup::Update() {
         if (timer <= 10) {
             boxes[2]->SetAlpha((int)(lbl_806DB3B0 * (lbl_806DB37C - timer / lbl_806DB3B4)));
         }
-        if (timer >= 10 && !fn_8019FE78(spr)) {
+        if (timer >= 10 && !SpriteAnim_IsPlaying(spr)) {
             state = 4;
             timer = 0;
         }

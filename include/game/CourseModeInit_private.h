@@ -37,7 +37,7 @@ void fn_8002CFB8(int,int,int,int);
 void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 void PreloadResource(int); void FlowTimer_Set(float);
-short *fn_801A0310(CourseSprite *, short);
+short *SpriteAnim_FindParam(CourseSprite *, short);
 void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_ResetCommands_Neutral(void *, int);
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
 unsigned char PlayerData_IsCurrentCupStageCleared(void *);

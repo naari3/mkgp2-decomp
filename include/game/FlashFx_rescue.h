@@ -16,7 +16,7 @@ extern const float lbl_806DAF70;
 extern int g_gameMode;
 void Sprite_SetupAnim(AnimSprite *s, int res, int a, int b);
 void SpriteAnim_SetFlag(AnimSprite *s, int loop);
-unsigned char fn_8019FE78(AnimSprite *s);
+unsigned char SpriteAnim_IsPlaying(AnimSprite *s);
 void SpriteAnim_Draw(AnimSprite *s);
 void Sprite_AdvanceAnim(AnimSprite *s, float step);
 }

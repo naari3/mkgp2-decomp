@@ -301,7 +301,7 @@ void clAccoladeTask::v0C() {
         break;
     }
     case 3:
-        if (!fn_8019FE78(o->sprite)) {
+        if (!SpriteAnim_IsPlaying(o->sprite)) {
             o->timer = lbl_806D8678;
             o->stage = 4;
         }

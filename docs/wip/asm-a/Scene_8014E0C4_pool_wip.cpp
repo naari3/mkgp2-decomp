@@ -418,7 +418,7 @@ void fn_8002CFB8(int a, int b, int c, int d);
 extern void fn_8014D848();
 extern void fn_80163614();
 void fn_801699D8(int a, int b);
-extern void fn_8019FEF4();
+extern void SpriteAnim_SeekEnd();
 void fn_801B7CD0(int a);
 extern void fn_801F6804(void *p);
 extern unsigned int g_cupId;
@@ -3025,7 +3025,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     li r0, 0x1
     stw r0, 0x4(r3)
     lwz r3, 0x24(r30)
-    bl fn_8019FEF4
+    bl SpriteAnim_SeekEnd
     fn_8014E804_L_8014ED44:
     mr r3, r30
     lwz r12, 0x0(r30)
@@ -3101,7 +3101,7 @@ extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x96
     li r0, 0x1
     stw r0, 0x4(r3)
     lwz r3, 0x24(r30)
-    bl fn_8019FEF4
+    bl SpriteAnim_SeekEnd
     fn_8014E804_L_8014EE5C:
     mr r3, r30
     lwz r12, 0x0(r30)

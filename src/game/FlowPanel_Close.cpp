@@ -21,7 +21,7 @@ void Sprite_SetupAnim(Sprite *sprite, int anim, int loop, int flags);
 void Sprite_SetAnimTime(Sprite *sprite, float time);
 void TexMgr_SetTexture(TexMgr *tex, const char *fmt, ...);
 void ResCtrl_Clear(void *icon);
-void fn_801A0500(void *label);
+void SpriteAnim_Release(void *label);
 void fn_801FE1D0(void);
 extern const char lbl_806DA1AC[4];
 }
@@ -51,7 +51,7 @@ extern "C" void FlowPanel_Close(FlowPanel *self) {
     ResCtrl_Clear(self->icons[0]);
     ResCtrl_Clear(self->icons[2]);
     if (self->labelB != 0) {
-        fn_801A0500(self->labelB);
+        SpriteAnim_Release(self->labelB);
     }
     fn_801FE1D0();
 }

@@ -160,7 +160,7 @@ void fn_80161F28(CoinPopupDetail *p, int flag);
 void ChoicePanel_Draw(CoinPopupDetail *p);
 void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
 void SpriteAnim_Draw(Sprite *spr);
-unsigned char fn_8019FE78(Sprite *spr);
+unsigned char SpriteAnim_IsPlaying(Sprite *spr);
 void Sprite_SetupAnim(Sprite *spr, int anim, int loop, int arg);
 unsigned char Sprite_AdvanceAnim(Sprite *spr, float dt);
 void ResCtrl_Clear(ResCtrl *rc);

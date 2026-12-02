@@ -7222,25 +7222,25 @@ game/sprite/SpriteAnim_DrawFrames.c:
 	extabindex  start:0x800274F4 end:0x80027500
 	.text       start:0x8019FA30 end:0x8019FE58
 
-game/sprite/fn_8019FE58.c:
+game/sprite/SpriteAnim_GetName.c:
 	.text       start:0x8019FE58 end:0x8019FE78
 
-game/sprite/fn_8019FE78.c:
+game/sprite/SpriteAnim_IsPlaying.c:
 	.text       start:0x8019FE78 end:0x8019FEBC
 
-game/sprite/fn_8019FEBC.c:
+game/sprite/SpriteAnim_GetLength.c:
 	.text       start:0x8019FEBC end:0x8019FED8
 
-game/sprite/fn_8019FED8.c:
+game/sprite/SpriteAnim_GetTime.c:
 	.text       start:0x8019FED8 end:0x8019FEF4
 
-game/sprite/fn_8019FEF4.c:
+game/sprite/SpriteAnim_SeekEnd.c:
 	.text       start:0x8019FEF4 end:0x8019FF18
 
 game/sprite/Sprite_SetAnimTime.c:
 	.text       start:0x8019FF18 end:0x8019FF50
 
-game/sprite/fn_8019FF50.c:
+game/sprite/SpriteAnim_IsLooping.c:
 	.text       start:0x8019FF50 end:0x8019FF6C
 
 game/sprite/SpriteAnim_SetFlag.c:
@@ -7256,13 +7256,13 @@ game/sprite/SpriteAnim_Draw.c:
 	extabindex  start:0x8002750C end:0x80027518
 	.text       start:0x801A0004 end:0x801A024C
 
-game/sprite/fn_801A024C.c:
+game/sprite/SpriteAnim_IsPlaying2.c:
 	.text       start:0x801A024C end:0x801A0290
 
 game/sprite/Sprite_AdvanceAnim.c:
 	.text       start:0x801A0290 end:0x801A0310
 
-game/sprite/fn_801A0310.c:
+game/sprite/SpriteAnim_FindParam.c:
 	.text       start:0x801A0310 end:0x801A0374
 
 game/sprite/Sprite_SetAnimParam.c:
@@ -7273,7 +7273,7 @@ game/sprite/Sprite_SetupAnim.c:
 	extabindex  start:0x80027518 end:0x80027524
 	.text       start:0x801A03DC end:0x801A0500
 
-game/sprite/fn_801A0500.c:
+game/sprite/SpriteAnim_Release.c:
 	extab       start:0x800129A8 end:0x800129B0
 	extabindex  start:0x80027524 end:0x80027530
 	.text       start:0x801A0500 end:0x801A0550
@@ -7283,7 +7283,7 @@ game/sprite/fn_801A0550.c:
 	extabindex  start:0x80027530 end:0x8002753C
 	.text       start:0x801A0550 end:0x801A0584
 
-game/sprite/fn_801A0584.c:
+game/sprite/SpriteAnim_Load.c:
 	extab       start:0x800129B8 end:0x800129C0
 	extabindex  start:0x8002753C end:0x80027548
 	.text       start:0x801A0584 end:0x801A0684
@@ -7298,7 +7298,7 @@ game/sprite/Sprite_CreateWithParams.c:
 	extabindex  start:0x80027554 end:0x80027560
 	.text       start:0x801A06F8 end:0x801A08B8
 
-game/sprite/fn_801A08B8.c:
+game/sprite/SpriteAnim_Create.c:
 	extab       start:0x800129D0 end:0x800129D8
 	extabindex  start:0x80027560 end:0x8002756C
 	.text       start:0x801A08B8 end:0x801A0A30
@@ -7308,13 +7308,13 @@ game/sprite/Sprite_InitWithAnim.c:
 	extabindex  start:0x8002756C end:0x80027578
 	.text       start:0x801A0A30 end:0x801A0B70
 
-game/sprite/fn_801A0B70.c:
+game/sprite/SpriteSystem_End.c:
 	.text       start:0x801A0B70 end:0x801A0BB4
 
-game/sprite/fn_801A0BB4.c:
+game/sprite/SpriteSystem_Begin.c:
 	.text       start:0x801A0BB4 end:0x801A0BE0
 
-game/sprite/fn_801A0BE0.c:
+game/sprite/SprFile_RelocateNodes.c:
 	extab       start:0x800129E0 end:0x800129E8
 	extabindex  start:0x80027578 end:0x80027584
 	.text       start:0x801A0BE0 end:0x801A0D90
@@ -7374,7 +7374,7 @@ game/sprite/fn_801A13BC.c:
 	extabindex  start:0x800275FC end:0x80027608
 	.text       start:0x801A13BC end:0x801A1494
 
-game/sprite/fn_801A1494.c:
+game/sprite/SpriteAnimData_Load.c:
 	extab       start:0x80012A40 end:0x80012A48
 	extabindex  start:0x80027608 end:0x80027614
 	.text       start:0x801A1494 end:0x801A1678

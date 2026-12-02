@@ -98,7 +98,7 @@ int clFlashViewer::Update() {
     }
     if (repeat > 0) repeat--;
     if (in->pressed(0x800)) {
-        if (fn_8019FF50(sprite)) SpriteAnim_SetFlag(sprite, 0);
+        if (SpriteAnim_IsLooping(sprite)) SpriteAnim_SetFlag(sprite, 0);
         else SpriteAnim_SetFlag(sprite, 1);
     }
     SprSlot_ClearAll();
@@ -113,10 +113,10 @@ extern const float lbl_806DA030, lbl_806DA034, lbl_806DA038, lbl_806DA03C;
 void *GetInputManager();
 BrowserInput *InputMgr_GetPlayer(void *, int);
 void OverlayText(int, int, int, const char *, ...);
-int fn_8019FE58(BrowserSprite *);
-float fn_8019FEBC(BrowserSprite *);
-float fn_8019FED8(BrowserSprite *);
-unsigned char fn_8019FF50(BrowserSprite *);
+int SpriteAnim_GetName(BrowserSprite *);
+float SpriteAnim_GetLength(BrowserSprite *);
+float SpriteAnim_GetTime(BrowserSprite *);
+unsigned char SpriteAnim_IsLooping(BrowserSprite *);
 void SpriteAnim_Draw(BrowserSprite *);
 void SpriteHandle_DrawAllLayersThunk1();
 }
@@ -126,9 +126,9 @@ void clFlashViewer::Draw() {
     states[1] = lbl_806DA02C;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->left() <= lbl_806DA030) {
         OverlayText(2, 0, 0, "[FLASH TEST MODE]");
-        OverlayText(2, 0, 1, " NAME-%03d : %s", animation, fn_8019FE58(sprite));
-        OverlayText(2, 0, 2, " FRAME    : %f (MAX %f)", fn_8019FED8(sprite), fn_8019FEBC(sprite));
-        OverlayText(2, 0, 3, " LOOP     : %s", states[fn_8019FF50(sprite)]);
+        OverlayText(2, 0, 1, " NAME-%03d : %s", animation, SpriteAnim_GetName(sprite));
+        OverlayText(2, 0, 2, " FRAME    : %f (MAX %f)", SpriteAnim_GetTime(sprite), SpriteAnim_GetLength(sprite));
+        OverlayText(2, 0, 3, " LOOP     : %s", states[SpriteAnim_IsLooping(sprite)]);
         sprite->SetPos(lbl_806DA034, lbl_806DA038);
     } else {
         sprite->SetPos(lbl_806DA03C, lbl_806DA03C);

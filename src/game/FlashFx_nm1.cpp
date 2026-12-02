@@ -1,7 +1,7 @@
 #include "game/FlashFx_rescue.h"
 
 void FlashFx::Update() {
-    if (state == 0 && !fn_8019FE78(ring.p)) {
+    if (state == 0 && !SpriteAnim_IsPlaying(ring.p)) {
         Sprite_SetupAnim(ring.p, 0x4C, 1, 0);
         SpriteAnim_SetFlag(ring.p, 1);
         state = 1;

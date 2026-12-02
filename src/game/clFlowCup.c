@@ -216,7 +216,7 @@ extern void PreloadResource(int);
 extern void SetSyncTarget(int);
 extern void SetupBgSprites(int);
 extern void SpriteSystem_EnsureInit(void);
-extern int fn_801A0310(CupSpr *spr, int id);
+extern int SpriteAnim_FindParam(CupSpr *spr, int id);
 extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int n);
 
 extern const float lbl_806D9C78;
@@ -533,8 +533,8 @@ clFlowCup::clFlowCup() {
     pairSel[2] = -1;
     pairSel[3] = -1;
     sprite1C = new CupSpr(0x1DE, 1, lbl_806D9CF4, lbl_806D9C78, 1.0f, 1.0f, 0.0f, 0.0f);
-    handle100 = fn_801A0310(sprite1C, 0x175B);
-    handle104 = fn_801A0310(sprite1C, 0x1EA3);
+    handle100 = SpriteAnim_FindParam(sprite1C, 0x175B);
+    handle104 = SpriteAnim_FindParam(sprite1C, 0x1EA3);
     fn_801C64DC(this, round);
     for (int k = 0; k < 9; k++) {
         icons[k] = new CupSpr(0x180, 1, 0);

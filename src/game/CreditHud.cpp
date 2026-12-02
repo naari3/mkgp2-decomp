@@ -9,7 +9,7 @@ extern int lbl_806D1A58;
 extern const float lbl_806DAF34;
 extern const float lbl_806DAF38;
 void ReleaseResource(int res);
-short *fn_801A0310(AnimSprite *s, int id);
+short *SpriteAnim_FindParam(AnimSprite *s, int id);
 }
 
 CreditHud::~CreditHud() {
@@ -19,11 +19,11 @@ CreditHud::~CreditHud() {
 CreditHud::CreditHud(int mode) : sprite(new AnimSprite(0x17E, 1, 0)) {
     sprite.p->layer = 7;
     sprite.p->SetPos(lbl_806DAF34, lbl_806DAF38);
-    coin10 = fn_801A0310(sprite.p, 0x1D63);
-    coin1 = fn_801A0310(sprite.p, 0x1D64);
-    per10 = fn_801A0310(sprite.p, 0x1D65);
-    per1 = fn_801A0310(sprite.p, 0x1D66);
-    slash = fn_801A0310(sprite.p, 0x1D62);
+    coin10 = SpriteAnim_FindParam(sprite.p, 0x1D63);
+    coin1 = SpriteAnim_FindParam(sprite.p, 0x1D64);
+    per10 = SpriteAnim_FindParam(sprite.p, 0x1D65);
+    per1 = SpriteAnim_FindParam(sprite.p, 0x1D66);
+    slash = SpriteAnim_FindParam(sprite.p, 0x1D62);
     int m = mode;
     if (m <= -1 || m >= 4) {
         m = 0;

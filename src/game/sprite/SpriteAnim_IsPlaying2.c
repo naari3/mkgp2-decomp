@@ -2,7 +2,7 @@
 
 #include "game/types/SpriteAnim.h"
 
-int fn_801A024C(SpriteAnim *s) {
+int SpriteAnim_IsPlaying2(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }

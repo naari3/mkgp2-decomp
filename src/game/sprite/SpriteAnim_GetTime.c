@@ -4,7 +4,7 @@
 
 extern const float lbl_806D97D8;
 
-float fn_8019FED8(SpriteAnim *s) {
+float SpriteAnim_GetTime(SpriteAnim *s) {
     if (s->data == 0) {
         return lbl_806D97D8;
     }

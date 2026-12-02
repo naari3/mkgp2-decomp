@@ -28,7 +28,7 @@ __ct__12GameModeBaseFv    -> GameMode_BaseInit       (暗黙の base ctor call)
 __dt__12GameModeBaseFv    -> __dt__11clJobRunnerFv           (DESTROYBASE の dtor 参照)
 __vt__11ServiceMenu       -> CardCreate_Page_data_803FDE64            (__vt__9clCGameKP store)
 __ct__14DisplayContextFv  -> DisplayContext_Init     (new DisplayContext)
-__ct__6SpriteFiiff        -> fn_801A08B8             (new Sprite(...))
+__ct__6SpriteFiiff        -> SpriteAnim_Create             (new Sprite(...))
 __nw__FUl                 -> Alloc                   (operator new)
 __dl__FPv                 -> MemoryManager_TimedFree (operator delete)
 ```

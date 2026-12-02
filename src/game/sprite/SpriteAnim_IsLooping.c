@@ -2,12 +2,9 @@
 
 #include "game/types/SpriteAnim.h"
 
-int fn_8019FE78(SpriteAnim *s) {
+unsigned char SpriteAnim_IsLooping(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }
-    if (s->flag == 0 && s->time >= s->data->length) {
-        return 0;
-    }
-    return 1;
+    return s->flag;
 }

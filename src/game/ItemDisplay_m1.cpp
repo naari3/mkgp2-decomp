@@ -11,9 +11,9 @@ extern "C" {
 void Sprite_SetupAnim(Sprite *sprite, int anim, int loop, int arg);
 void Sprite_SetAnimParam(Sprite *sprite, int id, short value);
 void Sprite_AdvanceAnim(Sprite *sprite, float dt);
-unsigned char fn_8019FE78(Sprite *sprite);
+unsigned char SpriteAnim_IsPlaying(Sprite *sprite);
 void SpriteAnim_Draw(Sprite *sprite);
-int fn_801A0500(Sprite *sprite);
+int SpriteAnim_Release(Sprite *sprite);
 void fn_801A0550(Sprite *sprite);
 extern const float lbl_806DABF8;
 extern const float lbl_806DABFC;
@@ -64,7 +64,7 @@ extern "C" void ItemDisplay_Update(ItemDisplay *self) {
     case 0:
         break;
     case 1:
-        if (!fn_8019FE78(self->sprite)) {
+        if (!SpriteAnim_IsPlaying(self->sprite)) {
             Sprite_SetupAnim(self->sprite, 0x1DD, 1, 0);
             Sprite_SetAnimParam(self->sprite, 0x1AD4, self->currentItemId);
             self->state = 2;
@@ -76,13 +76,13 @@ extern "C" void ItemDisplay_Update(ItemDisplay *self) {
         }
         break;
     case 3:
-        if (!fn_8019FE78(self->sprite)) {
+        if (!SpriteAnim_IsPlaying(self->sprite)) {
             self->state = 0;
             int item = self->pendingItemId;
             if (item >= 0) {
                 ItemDisplay_Start(self, item);
             } else {
-                fn_801A0500(self->sprite);
+                SpriteAnim_Release(self->sprite);
             }
         }
         break;

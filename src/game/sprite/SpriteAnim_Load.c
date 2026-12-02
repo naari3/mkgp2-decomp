@@ -9,7 +9,7 @@ extern BackupData lbl_80598A60;
 extern Remap lbl_806CFD00[1];
 extern const char *lbl_80496428[];
 extern const float lbl_806D97D8;
-extern SpriteAnimData *fn_801A1494(const char *name, void *a, void *b);
+extern SpriteAnimData *SpriteAnimData_Load(const char *name, void *a, void *b);
 
 static inline int Remap_(int id) {
     int i;
@@ -24,7 +24,7 @@ static inline int Remap_(int id) {
     return id;
 }
 
-int fn_801A0584(SpriteAnim *s, int id, void *a, void *b) {
+int SpriteAnim_Load(SpriteAnim *s, int id, void *a, void *b) {
     if (s->data != 0) {
         return 0;
     }
@@ -36,7 +36,7 @@ int fn_801A0584(SpriteAnim *s, int id, void *a, void *b) {
     if (s->name == 0) {
         return 0;
     }
-    s->data = fn_801A1494(s->name, a, b);
+    s->data = SpriteAnimData_Load(s->name, a, b);
     if (s->data == 0) {
         return 0;
     }
