@@ -48,19 +48,9 @@ extern void Tornado_HomingChildTick();
 /* --- forward decls --- */
 void Tornado_LockOnHomingTick(char *self, char *sub);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_Tornado_LockOnHomingTick[8] = {
-    0x18, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_Tornado_LockOnHomingTick = {
-    (void *)&Tornado_LockOnHomingTick, 0x000004D0, (void *)extab_Tornado_LockOnHomingTick
-};
 
 /* --- asm function bodies (.text order = fn address order) --- */
+#pragma exceptions on
 void Tornado_LockOnHomingTick(char *self, char *sub)
 {
     TIVec3 pos;
@@ -194,4 +184,4 @@ void Tornado_LockOnHomingTick(char *self, char *sub)
         break;
     }
 }
-
+#pragma exceptions reset

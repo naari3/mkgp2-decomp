@@ -748,6 +748,10 @@ Tried without result this round:
     KartDriverArray_StaticCtor, which -sym on puts after it), RankLog (inline constructor in GetOrCreate),
     clItemBoxManager. (clPlaneHitManager, clDrawManager and
     TransitionEffect solved 12-02, docs/notes/rtti_classes.md.)
+  - TornadoItem (12-02): TickActive, HomingChild and LockOn now take their
+    extab from `#pragma exceptions on` (manual entries removed); the only
+    reason for the order entry left is the asm Tornado_FlightTick, whose
+    hand-written entry is merged after the compiler's.
   - clGame (12-02): KartDriverArray_StaticCtor is a real __sinit (a global
     `struct KartDriverArray { char data[0x5E00]; KartDriverArray();
     ~KartDriverArray(); }` with -sym on; renames __sinit_clGame_c,

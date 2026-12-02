@@ -79,19 +79,9 @@ extern const float lbl_806D6258;
 /* --- forward decls --- */
 void TornadoItem_TickActive(char *self, char *sub);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_TornadoItem_TickActive[8] = {
-    0x20, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_TornadoItem_TickActive = {
-    (void *)&TornadoItem_TickActive, 0x00000BA0, (void *)extab_TornadoItem_TickActive
-};
 
 /* --- asm function bodies (.text order = fn address order) --- */
+#pragma exceptions on
 void TornadoItem_TickActive(char *self, char *sub)
 {
     TIVec3 probes[2];
@@ -392,4 +382,4 @@ void TornadoItem_TickActive(char *self, char *sub)
         break;
     }
 }
-
+#pragma exceptions reset

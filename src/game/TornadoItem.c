@@ -1,8 +1,9 @@
 /*
- * Tornado item-state unit: exact target asm_fn bodies and extab data.
- *
- * These singleton reversed-extab groups share the Tornado item-state range.
- * Keep both the include order and the manual extab metadata in target order.
+ * Tornado item-state unit. Every function gets its extab from
+ * `#pragma exceptions on` except the asm Tornado_FlightTick, whose entry is
+ * emitted by hand (.extab_user). The merged user entries land after the
+ * compiler's, so the extab_order.json entry puts Flight back before
+ * TornadoItem_HoldTick; with Flight in C the entry can go.
  */
 
 typedef struct TIVec3 {

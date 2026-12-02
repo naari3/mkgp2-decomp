@@ -2158,21 +2158,19 @@
     "@865": "@eti_80020894"
   },
   "src/game/TornadoItem.c": {
-    "extab_TornadoItem_TickActive": "@etb_8000B70C",
-    "extab_TornadoLaunch_Tick": "@etb_8000B714",
-    "extab_Tornado_HomingChildTick": "@etb_8000B71C",
-    "extab_Tornado_LockOnHomingTick": "@etb_8000B724",
+    "@125": "@etb_8000B70C",
+    "@126": "@eti_80023FA8",
+    "@288": "jumptable_804217D8",
+    "@289": "@etb_8000B714",
+    "@290": "@eti_80023FB4",
+    "@314": "@etb_8000B71C",
+    "@315": "@eti_80023FC0",
+    "@370": "@etb_8000B724",
+    "@371": "@eti_80023FCC",
     "extab_Tornado_FlightTick": "@etb_8000B72C",
-    "@486": "@etb_8000B734",
-    "extabindex_TornadoItem_TickActive": "@eti_80023FA8",
-    "extabindex_TornadoLaunch_Tick": "@eti_80023FB4",
-    "extabindex_Tornado_HomingChildTick": "@eti_80023FC0",
-    "extabindex_Tornado_LockOnHomingTick": "@eti_80023FCC",
     "extabindex_Tornado_FlightTick": "@eti_80023FD8",
-    "@487": "@eti_80023FE4",
-    "@286": "jumptable_804217D8",
-    "@287": "@etb_8000B714",
-    "@288": "@eti_80023FB4"
+    "@492": "@etb_8000B734",
+    "@493": "@eti_80023FE4"
   },
   "src/game/StarItem.c": {
     "extab_StarItem_BoundToVictimTick": "@etb_8000B794",

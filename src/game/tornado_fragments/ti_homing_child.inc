@@ -16,17 +16,6 @@ extern const float lbl_806D6260;
 /* --- forward decls --- */
 void Tornado_HomingChildTick(char *self);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_Tornado_HomingChildTick[8] = {
-    0x10, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_Tornado_HomingChildTick = {
-    (void *)&Tornado_HomingChildTick, 0x00000170, (void *)extab_Tornado_HomingChildTick
-};
 
 /* --- asm function bodies (.text order = fn address order) --- */
 static inline void TI_SetVec3(float *v, float x, float y, float z)
@@ -36,6 +25,7 @@ static inline void TI_SetVec3(float *v, float x, float y, float z)
     v[2] = z;
 }
 
+#pragma exceptions on
 void Tornado_HomingChildTick(char *self)
 {
     TIVec3 kartPos;
@@ -73,4 +63,4 @@ void Tornado_HomingChildTick(char *self)
         SpriteSlot_Container_Free(self);
     }
 }
-
+#pragma exceptions reset
