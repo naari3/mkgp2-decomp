@@ -10,9 +10,8 @@
  * so the definitions are in reverse address order. Its .rodata starts with the
  * dinosaur and start gate animation data (clDNBress_anim.inc); the constructor
  * reaches its file names and strings off that section's base. The squared
- * radii, turn rates and the breath box sizes are filled in by the static
- * initializer at 0x80227FA4, still a separate unit (DNBressInit.c): written
- * as dynamic initializers here, its schedule differs (see the notes).
+ * radii, turn rates and the breath box sizes are dynamically initialized
+ * (the static initializer at 0x80227FA4 is the compiler's).
  */
 
 #include "game/types/size_t.h"
@@ -227,6 +226,15 @@ static void *const lbl_803D0220[8] = {
 };
 
 extern "C" {
+/* fakematch (hand): the breath box sizes are read two points past each list
+ * (probably meant `end[t] - start[t]`: the second row runs into the rectangle
+ * and the next table). MWCC cannot move a read outside an object's known
+ * bounds across the initializer's stores, and the original does move them:
+ * it did not know the lists' sizes here. These block-scope declarations hide
+ * the bounds; how the original was written is unknown. */
+inline const Vec3f *BreathStart() { extern const Vec3f lbl_803D02A0[]; return lbl_803D02A0; }
+inline const Vec3f *BreathEnd() { extern const float DNBressInit_rodata_803D02B8[]; return (const Vec3f *)DNBressInit_rodata_803D02B8; }
+
 extern const int lbl_803D0240[4][2] = {
     { 130, 60 },
     { 150, 160 },
@@ -255,29 +263,34 @@ extern const float DNBressInit_rodata_803D02B8[10] = {
 float DNBressInit_data_806D0540 = 1e+03f;
 float DNBressInit_data_806D0544 = 1e+03f;
 float lbl_806D0548[2] = {
-    0.0f, 0.0f
+    DNBressInit_data_806D0540 * DNBressInit_data_806D0540,
+    DNBressInit_data_806D0544 * DNBressInit_data_806D0544
 };
 float DNBressInit_data_806D0550 = 8e+02f;
 float DNBressInit_data_806D0554 = 1.3e+03f;
 float DNBressInit_data_806D0558[2] = {
-    0.0f, 0.0f
+    DNBressInit_data_806D0550 * DNBressInit_data_806D0550,
+    DNBressInit_data_806D0554 * DNBressInit_data_806D0554
 };
 float DNBressInit_data_806D0560 = 45.0f;
 float DNBressInit_data_806D0564 = 6e+01f;
 float DNBressInit_data_806D0568[2] = {
-    0.0f, 0.0f
+    -(0.017453288659453392f * DNBressInit_data_806D0560),
+    -(0.017453288659453392f * DNBressInit_data_806D0564)
 };
 float DNBressInit_data_806D0570 = 15.0f;
 float DNBressInit_data_806D0574 = 135.0f;
 float DNBressInit_data_806D0578[2] = {
-    0.0f, 0.0f
+    -(0.017453288659453392f * DNBressInit_data_806D0570),
+    -(0.017453288659453392f * DNBressInit_data_806D0574)
 };
 float DNBress_breath_data_806D0580 = 0.0f;
 float DNBress_breath_data_806D0584 = 0.0f;
 float DNBress_breath_data_806D0588 = -1.0f;
 
 float DNBress_nm3_data_804EDF80[2][3] = {
-    { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }
+    { BreathEnd()[2].x - BreathStart()[2].x, BreathEnd()[2].y - BreathStart()[2].y, BreathEnd()[2].z - BreathStart()[2].z },
+    { BreathEnd()[3].x - BreathStart()[3].x, BreathEnd()[3].y - BreathStart()[3].y, BreathEnd()[3].z - BreathStart()[3].z }
 };
 }
 #pragma force_active reset

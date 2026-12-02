@@ -1546,9 +1546,21 @@ piece of the port's C++ ABI bridge) and from typed members.
     ... }` initializers). resultscene_init is the result scene TU's
     initializer: 98 `{ "text", ..., strlen("text") }` records whose strings
     sit in resultscene.cpp's pool.
+  - DNBressInit.c is gone (2026-12-02): clDNBress.cpp's dynamic initializers
+    give the same code once the two point lists' bounds are hidden (reads
+    two points past each list; regalloc_patterns.md 138, one marked
+    fakematch for the block-scope declarations).
+  - clFlowCard's keyboard tables (fn_801C1C14): `KeyTable t[4] = { {
+    lbl_806D99EC, ... } }` plus four pointer definitions give the same 0x6C
+    bytes as `__sinit_clFlowCard_cpp`, but the compiler puts it after the
+    six destructors (KeyBoard, KeyboardGroups, OwnX<ChoicePanel>,
+    Own<MsgWindow/CreditView/SpritePair>) and the original has it in front
+    of them. No inline option, no implicit/in-class/extab-only destructor
+    form moved a function behind the initializer in a test file (it is
+    always last): those six are generated after it in the original for a
+    reason not found. Not landed.
   - Still hand-written `.ctors` entries (candidates for the same
-    restoration; most build tables, not single constants): DNBressInit
-    (docs/wip/classes/clDNBress_sinit.patch), RaceDigitPositions,
+    restoration; most build tables, not single constants): RaceDigitPositions,
     Sci2Card_BuildRetryReceiptLine, resultscene_init, SpriteHandle,
     clCSResultChallenge, clGame, clFlowCard, ThinkBoxCreate,
     STLContainer.

@@ -738,17 +738,24 @@ shape as clDNFlash (`-inline deferred,noauto`, reverse address order, no
   constants come first, then a copy in the initializer); the original has no
   table: the constructor assigns `spawn = &clDNBress::SpawnFire1;` and MWCC
   emits the four constants in `.data`, off the same base as the __vt__9clCGameKP.
-- **The static initializer stays a separate unit (`DNBressInit.c`).** As
-  dynamic initializers in the TU (`float sq[2] = { r[0] * r[0], ... }`,
-  `diff = B[6] - A[2].x`, ...) the code is the same but the schedule is
-  not: the original loads and computes everything first and keeps five
-  values in f27..f31; ours stores as it goes (0x10C bytes, original 0x154).
-  The diff entries read past both point lists (the second row into the name
-  string), which is probably why. Moving the hand-written initializer into
-  the TU gives the short schedule too; as its own unit with `extern`
-  declarations it matches. The dynamic-initializer attempt (needs the
-  `extern` definitions and a deletion of `DNBressInit.c` and its split):
-  `docs/wip/classes/clDNBress_sinit.patch`.
+- **The static initializer is the TU's own (2026-12-02; `DNBressInit.c` is
+  gone).** The squared radii, the turn rates and the breath box sizes are
+  dynamic initializers (`float sq[2] = { r0 * r0, r1 * r1 };`, ...) and the
+  compiler emits `__sinit_clDNBress_cpp` at the end of the TU. The first
+  attempt came out 0x10C bytes against the original's 0x154, storing as it
+  went where the original loads everything first (five values in f27..f31).
+  Cause: the box sizes read two points past each point list
+  (`end[2 + t] - start[2 + t]`, surely meant `end[t] - start[t]`), and MWCC
+  does not move a load that lies outside its object's KNOWN bounds across a
+  store. With the sizes unknown (a bare `extern const Vec3f list[];`) it
+  hoists them all, which is what the original shows; a size of 12 floats
+  does the same, but the lists are 0x18 apart, so they cannot both be that
+  big. In one TU the definition completes the type whatever the declaration
+  said (static member `[]`, `extern [] ` before or after, casts and pointer
+  arithmetic were all tried), except for a block-scope `extern` inside an
+  inline function: that is what the source uses now, marked as a fakematch
+  (`BreathStart()` / `BreathEnd()`), because how the original hid the
+  bounds is unknown. docs/regalloc_patterns.md section 138.
 
 ### clDNStartCamera (GC/2.6, 2026-12-01)
 

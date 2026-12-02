@@ -4328,3 +4328,33 @@ spellings of the destination (`&t[i].data[0]`, `(u8 *)&t[i] + 0x10`, a row
 pointer used only for memcpy ...) all give the same code. fn_8028C644 99.53%,
 fn_8028C1B8 98.30% with that form, so the fakematch stays.
 
+## 138. "All loads first, then all stores" against "store as it goes": a load outside its object's known bounds is not moved across a store (clDNBress static initializer, one hand-written unit removed)
+
+**Seen as**: a run of `out[i] = f(in[i])` statements (here a static
+initializer) where the target loads every input before the first store and
+runs out of volatile FPRs (f27..f31 saved), and ours interleaves loads and
+stores and is shorter (0x10C against 0x154). Or the reverse.
+
+**Cause**: MWCC's scheduler moves a load above earlier stores only when it
+can tell that the two do not overlap. For a named object that means the
+access lies inside the object's declared size. `A[2].x` on `const Vec3f
+A[2]` (an out-of-range read, a bug in the original) stays behind every
+store; the same read on `extern const Vec3f A[];` (size unknown) or on an
+object declared large enough is hoisted. The enclosing object counts:
+`k.A[2]` inside a struct that is large enough is hoisted too (but then both
+lists share one base register).
+
+**What decides it** (GC/2.6, `-O4,p`, tried on the initializer):
+
+| declaration seen by the code generator | result |
+|---|---|
+| `extern const float A[12];` in another unit | hoisted (0x154) |
+| `extern const Vec3f A[];` with no definition in the TU | hoisted |
+| definition in the TU, any spelling (`[2]`, `[]`, static member `[]`, `extern []` before or after the use, a cast to `[4]` or to `float *`, `(A + 2)->x`, an inline taking `&A[2]`) | not hoisted (0xFC/0x10C) |
+| block-scope `extern const Vec3f A[];` inside an inline function, the definition later in the TU | hoisted |
+
+**Use**: when a hand-written function in a unit of its own matches and the
+same statements inside the TU do not, look for reads past the end of a
+table before blaming flags. The block-scope declaration is a fakematch
+unless the original source is known to have had one.
+
