@@ -131,6 +131,36 @@ strings). Tried without result, so start elsewhere or with a new idea:
 - clMiyoshiCardCreate goto, clMnPopup fn_80203E30: ternary, if/else, switch
   and result-variable forms all let the peephole merge the two exits.
 
+Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
+board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
+`opt_propagation` (50b3c4835). Two causes worth checking first elsewhere:
+- **A pragma that only exists because the data is extern.** When the unit
+  defines the objects it reads (carve the autodata range into the unit),
+  MWCC addresses them from the section base and keeps the `addi` the target
+  has; with an `extern` it folds the offset into the load.
+- **Weak inline order.** An unqualified virtual call `p->~X()` (or
+  `delete p`) emits X's weak destructor right after the caller; a qualified
+  `p->X::~X()` is inlined and the destructor comes from the table at the
+  end of the file. Put an assumed dead user under `#pragma exceptions off`
+  when the target has no extab entry for it.
+Tried without result this round:
+- Scene_801636B4 `demoEntries[index].character` reloads: `extern const`
+  (non-static) table, non-const table (moves it to .data, worse), plain
+  `(DemoEntry163 *)` cast. The target reloads a `.rodata` table after each
+  call, so MWCC did not know it was const there.
+- clFlowRound fn_801C9288 `-C` reload: the literal `10.0f` / `-10.0f`,
+  `offset = -offset`, a file-scope `static const float`: all change the
+  other three arms (`lfs f0; fmr f31,f0`).
+- HitMessageOverlay ~clFloatCounter after Init: out-of-class `inline`
+  destructors (before or after the users), an implicit destructor, delete
+  through the base pointer (moves ~clCounterInterface instead).
+- CourseMarker Unk14 first: an assumed user calling `p->Unk14()` after the
+  constructor (the constructor's EH cleanup emits ~clMapEffectParts first),
+  out-of-class inline definitions in target order.
+- STLContainer (std::exception) text order vs data order: lane 3's MSL
+  layout gives the text order and loses the data order, the landed one the
+  other way round; neither form gives both.
+
 The PC port benefits most from the first row (each real class removes a
 piece of the port's C++ ABI bridge) and from typed members.
 
