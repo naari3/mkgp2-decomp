@@ -7,7 +7,7 @@ public:
     virtual ~clEzTopInterface() {}
     int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
     int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, gate;
-    void *input;
+    int jumpMode;
     int selection;
 };
 

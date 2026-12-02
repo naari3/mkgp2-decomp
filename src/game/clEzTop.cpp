@@ -24,6 +24,7 @@
 #include "game/types/clJobRunner.h"
 #include "game/TestMenuPage.h"
 #include "game/ItemClassTable.h"
+#include "game/InputJumpMode.h"
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
@@ -93,7 +94,6 @@ extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_8
 extern const char lbl_806DA68C[3];
 void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();
-void InputCmd_SetGlobalConfig(void *); void *InputCmd_GetGlobalConfig();
 void fn_801F6494(); int fn_801DC868();
 clSceneInterface *fn_8020CEAC();
 void *fn_801F98CC(); void fn_80209FE8();
@@ -279,7 +279,7 @@ clEzTopForText::~clEzTopForText() {
     fn_80209FA4();
     fn_801F9888();
     g_ccClass = cc;
-    InputCmd_SetGlobalConfig(input);
+    InputCmd_SetGlobalConfig(jumpMode);
 }
 
 clEzTopForText::clEzTopForText() {
@@ -289,7 +289,7 @@ clEzTopForText::clEzTopForText() {
     widgets[0]->SetPosition(lbl_806DA690, lbl_806DA694);
     widgets[1]->SetPosition(lbl_806DA698, lbl_806DA694);
     widgets[2]->SetPosition(lbl_806DA69C, lbl_806DA694);
-    input = InputCmd_GetGlobalConfig();
+    jumpMode = InputCmd_GetGlobalConfig();
 }
 
 void clEzTopForText::Destroy() {
@@ -402,8 +402,8 @@ void clEzTopForText::Update() {
         break;
     case 11:
         if (pressed == 1) {
-            self->input = (void *)((int)self->input + 1);
-            self->input = (void *)WrapInRange((int)self->input, 0, 2);
+            self->jumpMode++;
+            self->jumpMode = WrapInRange(self->jumpMode, JUMP_INPUT_ACCEL_AND_BRAKE, JUMP_INPUT_DOUBLE_ACCEL);
         }
         break;
     case 13: {
@@ -523,7 +523,7 @@ void clEzTopForText::Draw() {
     OverlayText(2, 3, 8, "time count  : %02d : %s", self->gate, DebugOverlay_RaceConfig_data_806D006C[self->gate]);
     OverlayText(2, 3, 9, "round       : %02d : Round %02d", self->roundIndex, self->roundIndex + 1);
     OverlayText(2, 3, 10, "class       : %02d : %s", self->cc, lbl_804E53C8[self->cc]);
-    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", self->input, lbl_803BEB7C[(int)self->input]);
+    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", self->jumpMode, lbl_803BEB7C[self->jumpMode]);
     OverlayText(2, 3, 12, "EnemyLevel  : %02d : %s\n", self->selection, lbl_804E5424[self->selection]);
     OverlayText(2, 3, 13, "Item-0      :%03d : %s : %s", self->items[0],
                 lbl_804E53E4[GetItemDataEntry_Bounded(self->items[0])->category],
