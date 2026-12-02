@@ -6246,14 +6246,9 @@ short fn_801B0CE4(int course, int kart, short variant) {
 #pragma use_lmw_stmw off
 typedef long long OSTime;
 extern OSTime OSGetTime(void);
-typedef struct VoiceQueueEntry_p24 {
-short id;
-short arg;
-unsigned char played;
-} VoiceQueueEntry_p24;
 extern int g_voiceQueueHead;
 extern int g_voiceQueueTail;
-extern VoiceQueueEntry_p24 g_voiceQueue_p24[];
+extern VoiceQueueEntry g_voiceQueue[];
 
 extern OSTime g_voiceStreamStartTime;
 extern OSTime g_voiceStreamLastPollTime;
@@ -6262,7 +6257,7 @@ float total = 0.0f;
 int i;
 if (g_voiceQueueHead != 0) {
 for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
-total += g_voicePlayCountTable[g_voiceQueue_p24[i].id].length;
+total += g_voicePlayCountTable[g_voiceQueue[i].id].length;
 }
 total -= (float)((g_voiceStreamLastPollTime - g_voiceStreamStartTime) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f;
 if (total < 0.0f) {
@@ -6277,16 +6272,15 @@ return total;
 /* ==== game/fn_801B0F20.c (0x801b0f20) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
-typedef struct VoiceQueueEntry_p25 { short id; short arg; unsigned char played; } VoiceQueueEntry_p25;
 extern int g_voiceQueueHead;
 extern unsigned char g_voiceQueueMuted;
-extern VoiceQueueEntry_p25 g_voiceQueue_p25[];
+extern VoiceQueueEntry g_voiceQueue[];
 int fn_801B0F20(short id, short arg) {
 if (g_voiceQueueHead >= 0x40) return 0;
 if (g_voiceQueueMuted && arg != -2) return 0;
-g_voiceQueue_p25[g_voiceQueueHead].id = id;
-g_voiceQueue_p25[g_voiceQueueHead].arg = arg;
-g_voiceQueue_p25[g_voiceQueueHead].played = 0;
+g_voiceQueue[g_voiceQueueHead].id = id;
+g_voiceQueue[g_voiceQueueHead].priority = arg;
+g_voiceQueue[g_voiceQueueHead].flag = 0;
 g_voiceQueueHead++;
 return 1;
 }
@@ -6408,15 +6402,10 @@ void fn_801B129C(void) {
 #pragma use_lmw_stmw off
 typedef long long OSTime;
 extern OSTime OSGetTime(void);
-typedef struct VoiceQueueEntry_p29 {
-short id;
-short arg;
-unsigned char played;
-} VoiceQueueEntry_p29;
 extern unsigned char g_voiceSystemInitDone;
 extern unsigned char g_voiceQueueMuted;
 extern unsigned char g_goalFanfareSubState;
-extern VoiceQueueEntry_p29 g_voiceQueue_p29[64];
+extern VoiceQueueEntry g_voiceQueue[64];
 extern int g_voiceQueueHead;
 extern int g_voiceQueueTail;
 extern OSTime g_voiceLastTime;
@@ -6428,9 +6417,9 @@ return 0;
 if (g_voiceQueueMuted && arg != -2) {
 return 0;
 }
-g_voiceQueue_p29[g_voiceQueueHead].id = id;
-g_voiceQueue_p29[g_voiceQueueHead].arg = arg;
-g_voiceQueue_p29[g_voiceQueueHead].played = 0;
+g_voiceQueue[g_voiceQueueHead].id = id;
+g_voiceQueue[g_voiceQueueHead].priority = arg;
+g_voiceQueue[g_voiceQueueHead].flag = 0;
 g_voiceQueueHead++;
 return 1;
 }
@@ -6442,9 +6431,9 @@ if (!g_voiceQueueMuted) {
 g_voiceQueueMuted = 1;
 g_goalFanfareSubState = 1;
 for (i = 0; i < 64; i++) {
-g_voiceQueue_p29[i].id = 0;
-g_voiceQueue_p29[i].arg = -1;
-g_voiceQueue_p29[i].played = 0;
+g_voiceQueue[i].id = 0;
+g_voiceQueue[i].priority = -1;
+g_voiceQueue[i].flag = 0;
 }
 g_voiceQueueHead = 0;
 g_voiceQueueTail = 0;
@@ -7313,13 +7302,8 @@ return id;
 #pragma use_lmw_stmw off
 typedef long long OSTime;
 extern OSTime OSGetTime(void);
-typedef struct VoiceQueueEntry_p42 {
-short id;
-short arg;
-unsigned char played;
-} VoiceQueueEntry_p42;
 extern unsigned char g_voiceSystemInitDone;
-extern VoiceQueueEntry_p42 g_voiceQueue_p42[64];
+extern VoiceQueueEntry g_voiceQueue[64];
 extern int g_voiceQueueHead;
 extern int g_voiceQueueTail;
 extern OSTime g_voiceLastTime;
@@ -7330,9 +7314,9 @@ if (!g_voiceSystemInitDone) {
 return 0;
 }
 for (i = 0; i < 64; i++) {
-g_voiceQueue_p42[i].id = 0;
-g_voiceQueue_p42[i].arg = -1;
-g_voiceQueue_p42[i].played = 0;
+g_voiceQueue[i].id = 0;
+g_voiceQueue[i].priority = -1;
+g_voiceQueue[i].flag = 0;
 }
 g_voiceQueueHead = 0;
 g_voiceQueueTail = 0;
@@ -8076,12 +8060,7 @@ return 1;
 #pragma use_lmw_stmw on
 typedef long long OSTime_p50;
 extern OSTime_p50 OSGetTime_p50(void);
-typedef struct VoiceQueueEntry_p50 {
-short id_p50;
-short priority_p50;
-unsigned char flag_p50;
-} VoiceQueueEntry_p50;
-extern VoiceQueueEntry_p50 g_voiceQueue_p50[64];
+extern VoiceQueueEntry g_voiceQueue[64];
 extern int g_voiceQueueHead_p50;
 extern int g_voiceQueueTail_p50;
 extern OSTime_p50 g_voiceLastTime_p50;
@@ -8163,22 +8142,22 @@ return voice_p50;
 static inline unsigned char RaceVoice_Queued_p50(short priority_p50) {
 int i_p50;
 for (i_p50 = g_voiceQueueTail_p50; i_p50 < g_voiceQueueHead_p50; i_p50++) {
-if (g_voiceQueue_p50[i_p50].priority_p50 == priority_p50) {
+if (g_voiceQueue[i_p50].priority == priority_p50) {
 return 1;
 }
 }
 return 0;
 }
 static inline unsigned char RaceVoice_CanQueue_p50(short priority_p50) {
-VoiceQueueEntry_p50 *last_p50;
+VoiceQueueEntry *last_p50;
 if (priority_p50 > 0 && g_voiceQueueHead_p50 != 0) {
-last_p50 = &g_voiceQueue_p50[g_voiceQueueHead_p50 - 1];
-if (last_p50->flag_p50) {
-if (last_p50->priority_p50 != priority_p50) {
+last_p50 = &g_voiceQueue[g_voiceQueueHead_p50 - 1];
+if (last_p50->flag) {
+if (last_p50->priority != priority_p50) {
 return 0;
 }
 } else {
-if (last_p50->priority_p50 < priority_p50) {
+if (last_p50->priority < priority_p50) {
 return 0;
 }
 }
@@ -8224,7 +8203,7 @@ void *rival_p50;
 unsigned char f64_p50, pad65_p50[3];
 } TickEntry_p50;
 typedef struct TickBlock_p50 {
-VoiceQueueEntry_p50 queue_p50[64];
+VoiceQueueEntry queue_p50[64];
 int pendingId_p50, pendingArg_p50;
 unsigned char pendingFlag_p50;
 unsigned char pad189_p50[7];
@@ -8290,7 +8269,7 @@ return 0;
 }
 static inline short TickPeek_p50(void) {
 if (g_voiceQueueTail_p50 >= g_voiceQueueHead_p50) return -1;
-return ((VoiceQueueEntry_p50 *)g_voiceQueue)[g_voiceQueueTail_p50].id_p50;
+return ((VoiceQueueEntry *)g_voiceQueue)[g_voiceQueueTail_p50].id;
 }
 static inline void TickPop_p50(void) {
 if (g_voiceQueueTail_p50 < g_voiceQueueHead_p50) g_voiceQueueTail_p50++;
@@ -8498,17 +8477,12 @@ return 1;
 #pragma use_lmw_stmw off
 typedef long long OSTime;
 extern OSTime OSGetTime(void);
-typedef struct VoiceQueueEntry_p51 {
-short id;
-short arg;
-unsigned char played;
-} VoiceQueueEntry_p51;
 extern unsigned char g_voiceSystemInitDone;
 extern int g_currentVoiceStreamHandle;
 extern int g_countdownVoiceId;
 extern OSTime g_voiceStreamStartTime;
 extern OSTime g_voiceStreamLastPollTime;
-extern VoiceQueueEntry_p51 g_voiceQueue_p51[64];
+extern VoiceQueueEntry g_voiceQueue[64];
 extern int g_voiceQueueHead;
 extern int g_voiceQueueTail;
 extern OSTime g_voiceLastTime;
@@ -8526,9 +8500,9 @@ g_currentVoiceStreamHandle = -1;
 g_voiceStreamStartTime = 0;
 g_voiceStreamLastPollTime = 0;
 for (i = 0; i < 64; i++) {
-g_voiceQueue_p51[i].id = 0;
-g_voiceQueue_p51[i].arg = -1;
-g_voiceQueue_p51[i].played = 0;
+g_voiceQueue[i].id = 0;
+g_voiceQueue[i].priority = -1;
+g_voiceQueue[i].flag = 0;
 }
 g_voiceQueueHead = 0;
 g_voiceQueueTail = 0;
