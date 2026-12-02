@@ -1,3 +1,5 @@
+#include "game/types/ItemObject.h"
+#include "game/types/LauncherItemWork.h"
 #include "game/types/AnimEntry.h"
 /* --- owned .data 0x80421DC8..0x80421F20 (tools/own_data.py) --- */
 #pragma force_active on
@@ -34,13 +36,13 @@ AnimEntry lbl_80421EE8[7] = {
 #pragma force_active reset
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void fn_800D748C(void);
-extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
+extern void fn_800D748C(ItemObject *self);
+extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void *AnimStatePool_Alloc(void *pool);
 extern void AnimStatePool_Free(void *p);
 extern void SpriteSlot_Container_Free(void *self);
-extern void fn_80115118(unsigned char *self, unsigned char *ctx);
-extern void fn_80114990(unsigned char *self, unsigned char *ctx);
+extern void fn_80115118(ItemObject *self, LauncherItemWork *sub);
+extern void fn_80114990(ItemObject *self, LauncherItemWork *sub);
 extern int lbl_806CF400;
 extern int lbl_806CF420;
 
@@ -51,27 +53,27 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-void fn_801152B0(unsigned char *self)
+void fn_801152B0(ItemObject *self)
 {
-    unsigned char *sub = self + 0xEC;
+    LauncherItemWork *sub = (LauncherItemWork *)self->work;
 
-    switch ((signed char)self[0xC8]) {
+    switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(self + 0x14, (unsigned char)lbl_806CF400);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-        self[0x14] = 4;
-        *(unsigned char **)(sub + 0x5C) = ItemObject_AllocFromPool(fn_800D748C);
-        if (*(unsigned char **)(sub + 0x5C)) {
-            SpriteSlot_InitNonLoop(*(unsigned char **)(sub + 0x5C) + 0x14, (unsigned char)lbl_806CF420);
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(*(unsigned char **)(sub + 0x5C) + 0x14, 1);
+        SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)lbl_806CF400);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.flags = 4;
+        sub->child = ItemObject_AllocFromPool(fn_800D748C);
+        if (sub->child) {
+            SpriteSlot_InitNonLoop(&sub->child->sprite, (unsigned char)lbl_806CF420);
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->child->sprite, 1);
         }
-        *(void **)(sub + 0x6C) = AnimStatePool_Alloc(lbl_80421E34);
-        *(void **)(sub + 0x70) = AnimStatePool_Alloc(lbl_80421EE8);
-        self[0xC8] = 1;
-        self[0xC9] = 0;
-        self[0xCA] = 0;
+        sub->animA = AnimStatePool_Alloc(lbl_80421E34);
+        sub->animB = AnimStatePool_Alloc(lbl_80421EE8);
+        self->state = 1;
+        self->step = 0;
+        self->subStep = 0;
     case 1:
-        switch ((signed char)self[0xC9]) {
+        switch (self->step) {
         case 0:
             fn_80115118(self, sub);
             break;
@@ -83,20 +85,20 @@ void fn_801152B0(unsigned char *self)
     case 2:
         break;
     case 3:
-        if (*(void **)(sub + 0x6C)) {
-            AnimStatePool_Free(*(void **)(sub + 0x6C));
+        if (sub->animA) {
+            AnimStatePool_Free(sub->animA);
         }
-        if (*(void **)(sub + 0x70)) {
-            AnimStatePool_Free(*(void **)(sub + 0x70));
+        if (sub->animB) {
+            AnimStatePool_Free(sub->animB);
         }
-        if (*(void **)(sub + 0x5C)) {
-            SpriteSlot_Container_Free(*(void **)(sub + 0x5C));
+        if (sub->child) {
+            SpriteSlot_Container_Free(sub->child);
         }
         SpriteSlot_Container_Free(self);
         return;
     }
-    ItemObject_TickTimer((unsigned int *)(sub + 0x4));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x8));
-    ItemObject_TickTimer((unsigned int *)(sub + 0xC));
-    ItemObject_TickTimer((unsigned int *)(sub + 0x10));
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }

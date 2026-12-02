@@ -1,4 +1,6 @@
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
+#include "game/types/ItemObject.h"
+#include "game/types/LauncherItemWork.h"
 #include "game/types/Vec.h"
 
 extern void AnimState_SetGlobalScale(void *anim, float s);
@@ -20,7 +22,7 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void 
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
+extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 extern void JointByName_GetWorldPosition(void *out, void *slot, char *name);
 extern void KartBurstShard_SpawnSet(unsigned char *fx);
 extern int KartCharacterParam_GetIdentityIndex(void *kart);
@@ -68,43 +70,40 @@ extern char lbl_80332498[];
 extern char lbl_803324AC[];
 extern Vec lbl_80421F20[];
 
-#define F(o) (*(float *)(self + (o)))
-#define SF(o) (*(float *)(sub + (o)))
 #define SU(o) (*(unsigned int *)(sub + (o)))
-#define SP(o) (*(void **)(sub + (o)))
 #define KART_FLAGS(k) (*(unsigned long long *)(*(unsigned char **)((unsigned char *)(k) + 0x304) + 0x10))
 
 /* Places an effect's matrix so that its origin sits on the named joint of self. */
-static inline void PlaceAtJoint(unsigned char *fx, unsigned char *self, char *name)
+static inline void PlaceAtJoint(unsigned char *fx, ItemObject *self, char *name)
 {
     float m[4][4];
     Vec jp;
     Vec tr;
 
-    JointByName_GetWorldPosition(&jp, self + 0x14, name);
-    Mtx_TransposeToMtx44(m, self + 0x48);
+    JointByName_GetWorldPosition(&jp, &self->sprite, name);
+    Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_GetTranslation_ColMajor(&tr, m);
     Matrix4_PreMultiplyTranslation(m, m, -tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z);
     DbgScene_CopyMatrix3x4Transpose(fx + 0x48, m);
 }
 
 /* Steps the two joint-scale animations and applies them to the item's joints. */
-static inline void ScaleJointsByAnim(unsigned char *self, void *a, void *b)
+static inline void ScaleJointsByAnim(ItemObject *self, void *a, void *b)
 {
     AnimState_SetGlobalScale(a, 0.0f);
     AnimState_SetGlobalScale(b, 0.0f);
-    AnimState_SetEnabledTimers(a, F(0x20));
-    AnimState_SetEnabledTimers(b, F(0x20));
+    AnimState_SetEnabledTimers(a, self->sprite.frame);
+    AnimState_SetEnabledTimers(b, self->sprite.frame);
     AnimState_Step(a);
     AnimState_Step(b);
-    SpriteSlot_SetJointScaleByName(self + 0x14, lbl_803324AC, AnimState_GetTotalScaleX(a),
+    SpriteSlot_SetJointScaleByName(&self->sprite, lbl_803324AC, AnimState_GetTotalScaleX(a),
                                    AnimState_GetTotalScaleY(a), AnimState_GetTotalScaleZ(a));
-    SpriteSlot_SetJointScaleByName(self + 0x14, lbl_80332498, AnimState_GetTotalScaleX(b),
+    SpriteSlot_SetJointScaleByName(&self->sprite, lbl_80332498, AnimState_GetTotalScaleX(b),
                                    AnimState_GetTotalScaleY(b), AnimState_GetTotalScaleZ(b));
 }
 
 #pragma exceptions on
-void fn_80114990(unsigned char *self, unsigned char *sub)
+void fn_80114990(ItemObject *self, LauncherItemWork *sub)
 {
     float joint[4][4];
     float m[4][4];
@@ -112,151 +111,151 @@ void fn_80114990(unsigned char *self, unsigned char *sub)
     float r[4][4];
     Vec pos;
     float yaw;
-    unsigned char *it;
+    ItemObject *it;  /* also holds the burst effect below */
 
-    switch ((signed char)self[0xCA]) {
+    switch (self->subStep) {
     case 0:
-        SU(0x4) = 600;
-        SF(0x14) = 0.0f;
-        sub[0] = 0;
-        SF(0x18) = 0.0f;
-        SF(0x1C) = 0.0f;
-        sub[1] = 0;
-        SU(0xC) = 60;
-        self[0xCA]++;
+        sub->timers[0] = 600;
+        sub->swing = 0.0f;
+        sub->swingRight = 0;
+        sub->mount = 0.0f;
+        sub->unk_01C = 0.0f;
+        sub->fire = 0;
+        sub->timers[2] = 60;
+        self->subStep++;
     case 1:
-        SF(0x18) += 0.1f;
-        if (1.0f < SF(0x18)) {
-            SF(0x18) = 1.0f;
-            self[0xCA]++;
+        sub->mount += 0.1f;
+        if (1.0f < sub->mount) {
+            sub->mount = 1.0f;
+            self->subStep++;
         }
         break;
     case 2:
-        SU(0x8) = 10;
-        SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 0, 0.0f);
-        self[0xCA]++;
+        sub->timers[1] = 10;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+        self->subStep++;
     case 3:
-        if (sub[0]) {
-            SF(0x14) += lbl_806CF410;
-            if (lbl_806CF414 < SF(0x14)) {
-                SF(0x14) = lbl_806CF414;
-                sub[0] = 0;
+        if (sub->swingRight) {
+            sub->swing += lbl_806CF410;
+            if (lbl_806CF414 < sub->swing) {
+                sub->swing = lbl_806CF414;
+                sub->swingRight = 0;
             }
         } else {
-            SF(0x14) -= lbl_806CF410;
-            if (SF(0x14) < -lbl_806CF414) {
-                SF(0x14) = -lbl_806CF414;
-                sub[0] = 1;
+            sub->swing -= lbl_806CF410;
+            if (sub->swing < -lbl_806CF414) {
+                sub->swing = -lbl_806CF414;
+                sub->swingRight = 1;
             }
         }
-        if (SU(0x8) == 0) {
-            yaw = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(SP(0x98)));
-            yaw = BuildOrientationFromYaw(yaw + SF(0x14));
-            Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(SP(0x98)));
-            SP(0x9C) = FindNearestDriverWithinConeAndRadius(pos, SP(0x98), 1, yaw, lbl_806CF41C, lbl_806CF418);
-            if (SP(0x9C) != 0 && (KART_FLAGS(SP(0x9C)) & 0x0080000000000000ULL) != 0) {
-                SP(0x9C) = 0;
+        if (sub->timers[1] == 0) {
+            yaw = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+            yaw = BuildOrientationFromYaw(yaw + sub->swing);
+            Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(sub->driver));
+            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, lbl_806CF41C, lbl_806CF418);
+            if (sub->target != 0 && (KART_FLAGS(sub->target) & 0x0080000000000000ULL) != 0) {
+                sub->target = 0;
             }
-            sub[1] = 1;
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 1, 0.0f);
-            self[0xCA]++;
-        } else if (SU(0x4) == 0) {
-            self[0xCA] = 5;
+            sub->fire = 1;
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+            self->subStep++;
+        } else if (sub->timers[0] == 0) {
+            self->subStep = 5;
         }
         break;
     case 4:
-        if ((int)self[0x1E] == 1) {
-            self[0xCA] = 2;
+        if (self->sprite.state == 1) {
+            self->subStep = 2;
         }
         break;
     case 5:
-        F(0x2C) -= 0.1f;
-        if (F(0x2C) < 0.0f) {
-            self[0x28] = 0;
-            self[0xC8] = 3;
-            self[0xC9] = 0;
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(SP(0x98))) {
-        self[0x28] = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+        self->sprite.animated = 0;
     } else {
-        self[0x28] = 1;
+        self->sprite.animated = 1;
     }
-    if (SU(0xC) == 0 && (KART_FLAGS(SP(0x98)) & 0x0000040000000000ULL) == 0) {
-        SU(0x4) = 0;
+    if (sub->timers[2] == 0 && (KART_FLAGS(sub->driver) & 0x0000040000000000ULL) == 0) {
+        sub->timers[0] = 0;
     }
 
-    Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(SP(0x98), 15));
+    Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(sub->driver, 15));
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(m, m, 1.570796f);
-    Mtx44_Translate(m, m, lbl_80421F20[KartCharacterParam_GetIdentityIndex(SP(0x98))]);
+    Mtx44_Translate(m, m, lbl_80421F20[KartCharacterParam_GetIdentityIndex(sub->driver)]);
     Matrix4_Multiply(m, m, joint);
-    if ((int)self[0xCA] == 1) {
-        if (SP(0x5C) != 0) {
-            Mtx_TransposeToMtx44(prev, (unsigned char *)SP(0x5C) + 0x48);
+    if (self->subStep == 1) {
+        if (sub->child != 0) {
+            Mtx_TransposeToMtx44(prev, sub->child->sprite.matrix);
         } else {
-            Mtx_TransposeToMtx44(prev, self + 0x48);
+            Mtx_TransposeToMtx44(prev, self->sprite.matrix);
         }
-        Mtx44_Lerp(m, m, prev, SF(0x18));
+        Mtx44_Lerp(m, m, prev, sub->mount);
     }
-    if (SP(0x5C) != 0) {
-        DbgScene_CopyMatrix3x4Transpose((unsigned char *)SP(0x5C) + 0x48, m);
-        it = (unsigned char *)SP(0x5C);
-        Mtx44_GetTranslation_RowMajor(it + 0xA0, it + 0x48);
-        ((unsigned char *)SP(0x5C))[0x28] = self[0x28];
-        *(float *)((unsigned char *)SP(0x5C) + 0x2C) = F(0x2C);
+    if (sub->child != 0) {
+        DbgScene_CopyMatrix3x4Transpose(sub->child->sprite.matrix, m);
+        it = sub->child;
+        Mtx44_GetTranslation_RowMajor(&it->position, it->sprite.matrix);
+        sub->child->sprite.animated = self->sprite.animated;
+        sub->child->sprite.alpha = self->sprite.alpha;
     }
 
-    F(0xC4) = fn_800D4174(m);
-    GetSpawnPosition(self + 0xA0, 0.0f, 1.0f, 0.0f);
-    Mtx44_TransformVec3(self + 0xA0, m, *(Vec *)(self + 0xA0));
-    F(0xAC) = Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetKartRootMtx(SP(0x98)));
-    F(0xB0) = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(SP(0x98)));
+    self->scale = fn_800D4174(m);
+    GetSpawnPosition(&self->position, 0.0f, 1.0f, 0.0f);
+    Mtx44_TransformVec3(&self->position, m, self->position);
+    self->rotation.x = Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+    self->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
     Matrix4_Identity(r);
     Matrix4_PreMultiplyTranslation(r, r, 0.0f, -1.0f, 0.0f);
     Matrix4_PreMultiplyRotY(r, r, 1.570796f);
-    Matrix4_PreMultiplyRotY(r, r, SF(0x14));
-    Mtx44_Scale_Uniform(r, r, F(0xC4));
-    Matrix4_PreMultiplyRotX(r, r, F(0xAC));
-    Matrix4_PreMultiplyRotY(r, r, F(0xB0));
-    Mtx44_Translate(r, r, *(Vec *)(self + 0xA0));
-    DbgScene_CopyMatrix3x4Transpose(self + 0x48, r);
+    Matrix4_PreMultiplyRotY(r, r, sub->swing);
+    Mtx44_Scale_Uniform(r, r, self->scale);
+    Matrix4_PreMultiplyRotX(r, r, self->rotation.x);
+    Matrix4_PreMultiplyRotY(r, r, self->rotation.y);
+    Mtx44_Translate(r, r, self->position);
+    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, r);
 
-    if ((int)self[0x1D] == 1 && SU(0x6C) != 0 && SU(0x70) != 0) {
-        void *a = SP(0x6C);
-        void *b = SP(0x70);
+    if (self->sprite.anim == 1 && *(unsigned int *)&sub->animA != 0 && *(unsigned int *)&sub->animB != 0) {
+        void *a = sub->animA;
+        void *b = sub->animB;
 
         ScaleJointsByAnim(self, a, b);
     }
 
     {
-        int visible = *(signed char *)(self + 0x28);
-        self[0x28] = 1;
-        SpriteSlot_TickAnim(self + 0x14);
-        self[0x28] = visible;
+        int visible = self->sprite.animated;
+        self->sprite.animated = 1;
+        SpriteSlot_TickAnim(&self->sprite);
+        self->sprite.animated = visible;
     }
 
-    if (sub[1]) {
+    if (sub->fire) {
         it = ItemObject_SpawnWithAlias(0x9E, 0xFF);
         if (it != 0) {
-            JointByName_GetWorldPosition(it + 0xA0, self + 0x14, lbl_80332498);
-            *(float *)(it + 0xB0) = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(SP(0x98)));
-            *(float *)(it + 0xB0) = BuildOrientationFromYaw(*(float *)(it + 0xB0) + SF(0x14));
-            *(void **)(it + 0x180) = SP(0x94);
-            *(void **)(it + 0x184) = SP(0x98);
-            *(void **)(it + 0x168) = SP(0x9C);
+            JointByName_GetWorldPosition(&it->position, &self->sprite, lbl_80332498);
+            it->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+            it->rotation.y = BuildOrientationFromYaw(it->rotation.y + sub->swing);
+            *(void **)(it->work + 0x94) = sub->owner;
+            *(void **)(it->work + 0x98) = sub->driver;
+            *(void **)(it->work + 0x7C) = sub->target;
         }
-        if (*(signed char *)(self + 0x28)) {
-            it = DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
-            PlaceAtJoint(it, self, lbl_80332498);
-            *(void **)(it + 0x11C) = SP(0x98);
-            KartBurstShard_SpawnSet(it);
+        if (self->sprite.animated) {
+            it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
+            PlaceAtJoint((unsigned char *)it, self, lbl_80332498);
+            *(void **)((unsigned char *)it + 0x11C) = sub->driver;
+            KartBurstShard_SpawnSet((unsigned char *)it);
         }
-        SoundMgr_PlaySE_Positional(0xD0, *(Vec *)(self + 0xA0), 0);
-        sub[1] = 0;
+        SoundMgr_PlaySE_Positional(0xD0, self->position, 0);
+        sub->fire = 0;
     }
 }
 #pragma exceptions reset
