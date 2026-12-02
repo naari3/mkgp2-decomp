@@ -27,9 +27,9 @@ typedef struct ItemBoxStep {
     unsigned char pad18[4];
     float field1C;
     unsigned char pad20[4];
-    int field24;
+    int state;
     float field28;
-    float field2C;
+    float timer;
     float field30;
 } ItemBoxStep;
 
@@ -47,16 +47,16 @@ void fn_8005E788(ItemBoxStep *box) {
 }
 
 int fn_8005E794(ItemBoxStep *box) {
-    box->field2C += (1.0f / 180.0f);
-    if (box->field2C < 1.0f) {
-        box->field2C = 1.0f;
+    box->timer += (1.0f / 180.0f);
+    if (box->timer < 1.0f) {
+        box->timer = 1.0f;
         return 3;
     }
     box->field14 = lbl_806D29A8;
     box->field28 = lbl_806D29A8;
-    box->field2C = lbl_806D29A8;
+    box->timer = lbl_806D29A8;
     box->field30 = lbl_806D29A8;
-    box->field24 = 0;
+    box->state = 0;
     return 0;
 }
 

@@ -30,15 +30,15 @@ struct CoinColumn { float first; unsigned char rest[12]; };
 struct CoinRow {
     int mode;
     float x, y, z;
-    int field10, field14, field18;
-    float field1c;
+    int owner, count, state;
+    float timer;
     unsigned char opaque20[0x14];
-    float field34;
+    float scale;
     unsigned char opaque38[0x34];
     int field6c;
     CoinColumn columns[5];
 };
-struct CoinProgress { unsigned char opaque[0x18]; int field18, field1c; };
+struct CoinProgress { unsigned char opaque[0x18]; int coins, coinGoal; };
 extern "C" {
 extern CoinNormal *lbl_806D1528, *lbl_806D152C, *lbl_806D1530;
 extern CoinRow *lbl_806D1534;
@@ -85,12 +85,12 @@ static inline void CoinFill(CoinSpawn *table, int mode)
             ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->y = cursor->y;
             ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->z = cursor->z;
             ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->mode = mode;
-            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->field18 = 0;
-            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->field10 = 0;
+            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->state = 0;
+            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->owner = 0;
             ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->field6c = 0;
-            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->field14 = -1;
-            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->field1c = lbl_806D73E8;
-            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->field34 = lbl_806D73E8;
+            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->count = -1;
+            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->timer = lbl_806D73E8;
+            ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->scale = lbl_806D73E8;
             if ((cursor->flags & 1) && Terrain_GetGroundHeight(
                 &((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->x, &height, 0, 0)) {
                 ((CoinRow *)((unsigned char *)lbl_806D1534 + offset))->y = height;
@@ -139,10 +139,10 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     CoinSystem_bss_806D153C = 0; CoinSystem_bss_806D1540 = 0; CoinSystem_bss_806D1544 = 0;
     {
         CoinProgress *progress = fn_8024F588();
-        progress->field1c = 0;
-        progress->field18 = 0;
+        progress->coinGoal = 0;
+        progress->coins = 0;
         int count = lbl_806D1538;
-        fn_8024F588()->field1c = count;
+        fn_8024F588()->coinGoal = count;
     }
     return 1;
 fail:

@@ -14,43 +14,43 @@ extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o);
 extern "C" const char lbl_802EE510[] = "ef_speed.cpp";
 
 static inline unsigned char Ramp(SpeedInitOwner *o) {
-    if (o->field14 == 0) {
+    if (o->running == 0) {
         return 0;
     }
-    o->field0c += o->field10;
-    if (o->field10 > 0) {
-        if (o->field08 < o->field0c) {
-            o->field14 = 0;
-            o->field0c = o->field08;
+    o->frame += o->step;
+    if (o->step > 0) {
+        if (o->endFrame < o->frame) {
+            o->running = 0;
+            o->frame = o->endFrame;
         }
     } else {
-        if (o->field08 > o->field0c) {
-            o->field14 = 0;
-            o->field0c = o->field08;
+        if (o->endFrame > o->frame) {
+            o->running = 0;
+            o->frame = o->endFrame;
         }
     }
-    return o->field14;
+    return o->running;
 }
 
 
 static inline bool Start(SpeedInitOwner *o, int mode, SpeedInitAction *const *holder, float sec) {
-    if (o->field18 != 0) {
+    if (o->mode != 0) {
         return false;
     }
-    o->field18 = mode;
-    if (o->field10 > 0) {
-        if (o->field08 >= o->field04) goto init;
+    o->mode = mode;
+    if (o->step > 0) {
+        if (o->endFrame >= o->startFrame) goto init;
         goto skip;
     } else {
-        if (o->field08 > o->field04) goto skip;
+        if (o->endFrame > o->startFrame) goto skip;
     }
 init:
     {
-        o->field04 = 0;
-        o->field0c = o->field04;
-        o->field08 = (int)(60.0f * (60.0f * sec));
-        o->field10 = 1;
-        o->field14 = 1;
+        o->startFrame = 0;
+        o->frame = o->startFrame;
+        o->endFrame = (int)(60.0f * (60.0f * sec));
+        o->step = 1;
+        o->running = 1;
     }
 skip:
     o->active = 0;
@@ -106,7 +106,7 @@ extern "C" bool InterpolationStep(SpeedInitOwner *o, float sec, float value) {
 
 /* 0x8006533C */
 extern "C" bool EffectSpeed_TickTimer(SpeedInitOwner *o) {
-    if (o->field18 == 0) {
+    if (o->mode == 0) {
         return false;
     }
     if (!Ramp(o) || !o->active->Process()) {
@@ -120,7 +120,7 @@ extern "C" bool EffectSpeed_TickTimer(SpeedInitOwner *o) {
 extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o) {
     if (o->active) o->active->Reset();
     o->active = 0;
-    o->field18 = 0;
+    o->mode = 0;
     void *render = CarObject_GetRenderObj(o->kart);
     ItemEffectBus_ClearMask(((KartDriver *)render)->itemBus, 0ULL);
 }
@@ -146,12 +146,12 @@ void nsEffectSpeed::clActionMueScale::Reset() {
 
 
 SpeedInitOwner::SpeedInitOwner(void *p)
- : kart(p), field04(0), field08(0), field10(0), field14(0), field18(0), active(0),
+ : kart(p), startFrame(0), endFrame(0), step(0), running(0), mode(0), active(0),
    scale(new(lbl_802EE510,0x95) SpeedInitScale(this)),
    mue(new(lbl_802EE510,0x96) SpeedInitMue(this)) {
     if (active) active->Reset();
     active=0;
-    field18=0;
+    mode=0;
     void *render=CarObject_GetRenderObj(kart);
     ItemEffectBus_ClearMask(((KartDriver *)render)->itemBus, 0ULL);
 }
