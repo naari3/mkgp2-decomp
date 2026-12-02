@@ -28,7 +28,7 @@ struct CoinCounter {
 
 #include "game/types/Sprite.h"
 
-struct CoinPopupDetail {
+struct ChoicePanel {
     int pad00;
     char list04[0xC];
     int state;
@@ -40,7 +40,7 @@ struct CoinPopupDetail {
     Sprite *center;
     char pad64[8];
     float offs[8];
-    CoinPopupDetail(int a, int b, int c);
+    ChoicePanel(int a, int b, int c);
     void SetRect(float x0, float y0, float x1, float y1);
     unsigned char Closed() { return state == 6; }
 };
@@ -119,11 +119,11 @@ void SpritePairOwner_FadeIn(CoinPrompt *p);
 void SpritePairOwner_FadeOut(CoinPrompt *p);
 void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void fn_802321D4(ItemMsgWnd *wnd);
-void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
-void ChoicePanel_Close(CoinPopupDetail *p);
-void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
-void ChoicePanel_Draw(CoinPopupDetail *p);
-void ChoicePanel_Update(CoinPopupDetail *p, int dir, int b);
+void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
+void ChoicePanel_Close(ChoicePanel *p);
+void ChoicePanel_dtor(ChoicePanel *p, int flag);
+void ChoicePanel_Draw(ChoicePanel *p);
+void ChoicePanel_Update(ChoicePanel *p, int dir, int b);
 void **PtrVec_At(void *list, int index);
 void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
@@ -198,7 +198,7 @@ static inline void SetXY(Sprite *s, float x, float y) {
     s->y = y;
 }
 
-inline void CoinPopupDetail::SetRect(float x0, float y0, float x1, float y1) {
+inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     rect[0] = x0;
     rect[1] = y0;
     rect[2] = x1;
@@ -227,7 +227,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
     unsigned char confirmed;
     SyncWaiter *waiter;
     CoinCounter *counter;
-    CoinPopupDetail *detail;
+    ChoicePanel *detail;
     CoinPromptHolder prompt;
     VHolder<Panel> panel;
     clRsContinueTaskBT(int id);
@@ -251,7 +251,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     state = 0;
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     autoQuit = 1;
-    detail = new CoinPopupDetail(0, 0, 8);
+    detail = new ChoicePanel(0, 0, 8);
     detail->SetRect(lbl_806DC06C, lbl_806DC070, lbl_806DC074, lbl_806DC070);
     TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;

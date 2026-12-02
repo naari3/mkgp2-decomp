@@ -1,7 +1,7 @@
 #include "game/types/clRsContinueTask.h"
 extern "C" {
 void SpritePairOwner_Draw(CoinPrompt *);
-void ChoicePanel_Draw(CoinPopupDetail *);
+void ChoicePanel_Draw(ChoicePanel *);
 }
 void clRsContinueTask::Draw() {
     list.p->Draw();
