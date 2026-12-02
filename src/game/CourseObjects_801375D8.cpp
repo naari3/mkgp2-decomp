@@ -58,10 +58,10 @@ double tan(double);
 extern unsigned int lbl_806D73E4;
 float Vec3_Magnitude(const Vec3f *v);
 void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
-unsigned char fn_801375D8(const Vec3f *p, float r);
-unsigned char fn_80137718(const Vec3f *p, Vec3f *out, float r);
-unsigned char fn_801379F0(const Vec3f *p, float r);
-void fn_80137C8C(float (*m)[4], float *frustum);
+unsigned char Cull_SphereInFrustum(const Vec3f *p, float r);
+unsigned char Cull_SphereVisibleEx(const Vec3f *p, Vec3f *out, float r);
+unsigned char Cull_SphereVisible(const Vec3f *p, float r);
+void Cull_BeginFrame(float (*m)[4], float *frustum);
 unsigned char fn_80137E50(OccluderShape *s);
 void fn_80138578(void);
 void fn_801385CC(JObj *jobj);
@@ -147,12 +147,12 @@ static inline unsigned char SphereInViewFrustumGlobal(const Vec3f *p, float r)
     return 1;
 }
 
-extern "C" unsigned char fn_801375D8(const Vec3f *p, float r)
+extern "C" unsigned char Cull_SphereInFrustum(const Vec3f *p, float r)
 {
     return SphereInViewFrustumGlobal(p, r);
 }
 
-extern "C" unsigned char fn_80137718(const Vec3f *p, Vec3f *out, float r)
+extern "C" unsigned char Cull_SphereVisibleEx(const Vec3f *p, Vec3f *out, float r)
 {
     if (out == 0) {
         out = &CourseObjects_801375D8_bss_80677CB8;
@@ -168,7 +168,7 @@ extern "C" unsigned char fn_80137718(const Vec3f *p, Vec3f *out, float r)
     return 1;
 }
 
-extern "C" unsigned char fn_801379F0(const Vec3f *p, float r)
+extern "C" unsigned char Cull_SphereVisible(const Vec3f *p, float r)
 {
     if (!SphereInViewFrustumGlobal(p, r)) {
         return 0;
@@ -181,7 +181,7 @@ extern "C" unsigned char fn_801379F0(const Vec3f *p, float r)
     return 1;
 }
 
-extern "C" void fn_80137C8C(float (*m)[4], float *frustum)
+extern "C" void Cull_BeginFrame(float (*m)[4], float *frustum)
 {
     Occluder *o;
     Occluder *tail;

@@ -31,7 +31,7 @@
 {"t": "2026-11-08T05:48:00.998386Z", "who": "R6", "op": "add", "id": "Nfd786e", "text": "Update__20clCSPartsGetItemTestFv | game/Scene_801661FC | 98.71 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.055171Z", "who": "R6", "op": "add", "id": "N6e2d04", "text": "VoiceEvent_PushRace | game/sprite/VoiceEvent_PushRace | 98.67 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.108900Z", "who": "R6", "op": "add", "id": "Nd36a56", "text": "fn_801AECF4 | game/sprite/fn_801AECF4 | 98.64 | unqueued near miss (R6 report sweep 11-08)"}
-{"t": "2026-11-08T05:48:01.159385Z", "who": "R6", "op": "add", "id": "N25bac6", "text": "fn_801893BC | game/nokonoko/fn_801893BC | 98.64 | unqueued near miss (R6 report sweep 11-08)"}
+{"t": "2026-11-08T05:48:01.159385Z", "who": "R6", "op": "add", "id": "N25bac6", "text": "BBox_Cull | game/nokonoko/fn_801893BC | 98.64 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.211257Z", "who": "R6", "op": "add", "id": "N665c65", "text": "fn_80164614 | game/Scene_80164614 | 98.63 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.264998Z", "who": "R6", "op": "add", "id": "N5f265a", "text": "Update__20clEnemyThinkBoxVSsvrFv | game/fn_801E9E74 | 98.62 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.318964Z", "who": "R6", "op": "add", "id": "N4ba121", "text": "CalcEarnedCoins | game/anon_80216568 | 98.53 | unqueued near miss (R6 report sweep 11-08)"}

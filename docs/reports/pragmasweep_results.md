@@ -290,7 +290,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_80238D9C` | game/ItemSelectUpdate | 90.56 | GC/1.3.2: 264 | 213 | GC/2.0 + opt_common_subs off, opt_strength_reduction off | onmokoworks |
 | `DrawResult__19clCSSceneAccoladeTAFf` | game/anon_8021BC44 | 83.37 | GC/2.6: 332 | 220 | GC/2.6 + opt_common_subs off | onmokoworks |
 | `Update__12clFlowCCItemFv` | game/FlowCardCheck_nm1 | 92.88 | GC/2.6: 233 | 232 | GC/1.3 | onmokoworks |
-| `fn_801893BC` | game/nokonoko/fn_801893BC | 98.64 | GC/1.3.2: 364 | 235 | GC/1.2.5n | onmokoworks |
+| `BBox_Cull` | game/nokonoko/fn_801893BC | 98.64 | GC/1.3.2: 364 | 235 | GC/1.2.5n | onmokoworks |
 | `fn_802895E4` | triforce/amcoin_nm1 | 96.77 | GC/1.3.2: 240 | 240 | GC/1.3.2 | onmokoworks |
 | `fn_8019A9BC` | game/kartmove/fn_8019A9BC | 94.16 | GC/1.3.2: 360 | 240 | GC/1.3.2 + opt_dead_assignments off, opt_strength_reduction off | onmokoworks |
 | `card_force_backup_now` | game/CardForceBackup | 84.16 | GC/1.3.2: 246 | 241 | GC/1.2.5n + opt_propagation off | naari3 |

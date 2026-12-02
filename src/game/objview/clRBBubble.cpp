@@ -66,7 +66,7 @@ void TObjTranslate(HSD_TObj *tobj, float u, float v);
 HSD_CObj *HSD_CObjGetCurrent(void);
 Mtx *HSD_CObjGetInvViewingMtxPtr(HSD_CObj *cobj);
 void PSMTXCopy(const Mtx src, Mtx dst);
-unsigned char fn_801379F0(Vec3 *pos, float radius);
+unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void Object_SetColorAlphaOnly(clNormal3D *model, float alpha, int idx);
@@ -280,7 +280,7 @@ void clRBBubble::Draw() {
         GXChannel ch(Archive_GetRootJObj(o->models[i]), HSD_JObjGetDObj(Archive_GetRootJObj(o->models[i])), 0x40000000, 1);
         for (j = 0; j < 60; j++) {
             p = &o->parts[j];
-            if (p->type == i && fn_801379F0(&p->pos, lbl_806D93F4)) {
+            if (p->type == i && Cull_SphereVisible(&p->pos, lbl_806D93F4)) {
                 PSMTXScale(sc, p->scale, p->scale, p->scale);
                 PSMTXConcat(sc, inv, m);
                 m[0][3] = p->offset * inv[0][0] + p->pos.x;

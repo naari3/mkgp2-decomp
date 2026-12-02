@@ -36,7 +36,7 @@ extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
 extern void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
 extern void Object_SetColorRGBA(struct clNormal3D *obj, int mode, float r, float g, float b, float a);
 extern void SpriteSlot_RegisterDraw(SpriteSlot *slot);
-extern unsigned char fn_801375D8(Vec *pos, float radius);
+extern unsigned char Cull_SphereInFrustum(Vec *pos, float radius);
 
 extern const float lbl_806D5AB0; /* -pi/2 */
 
@@ -95,7 +95,7 @@ void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
         if (slot->sprite.flags & 1) {
             slot->visible = 1;
         } else {
-            slot->visible = fn_801375D8(&slot->center, slot->radius);
+            slot->visible = Cull_SphereInFrustum(&slot->center, slot->radius);
         }
         if (slot->visible) {
             if (slot->draw) {

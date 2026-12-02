@@ -23,11 +23,11 @@ extern "C" {
 void DebugPrintf(const char *fmt, ...);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-void fn_801847DC(HSD_JObj *jobj, Vec3 *min, Vec3 *max);
+void JObjTree_GetBounds(HSD_JObj *jobj, Vec3 *min, Vec3 *max);
 void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 float Vec3_Magnitude(Vec3 *v);
 void HSD_JObjClearFlags(HSD_JObj *jobj, unsigned int flags);
-unsigned char fn_801379F0(Vec3 *pos, float radius);
+unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void fn_80182B50(HSD_JObj *jobj, float u, float v);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *a, int b, int c);
 unsigned char IsRaceStarted(void);
@@ -82,7 +82,7 @@ struct Item {
             max.x = 0.0f;
             max.y = 0.0f;
             max.z = 0.0f;
-            fn_801847DC(jobj, &min, &max);
+            JObjTree_GetBounds(jobj, &min, &max);
             pos.x = 0.5f * (min.x + max.x);
             pos.y = 0.5f * (min.y + max.y);
             pos.z = 0.5f * (min.z + max.z);
@@ -102,7 +102,7 @@ struct Item {
         }
     }
     void Draw() {
-        if (jobj != 0 && fn_801379F0(&pos, radius)) {
+        if (jobj != 0 && Cull_SphereVisible(&pos, radius)) {
             fn_80182B50(jobj, params->scrollU, params->scrollV);
             HSD_JObjDispAll(jobj, 0, 7, 0);
         }

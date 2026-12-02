@@ -118,7 +118,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:types | `VfxSlotMgr_Update` | 563dd718 | 124/124 | 0 | order:store (1), stack:offset (2) |  |
 | hit | codex:types | `Update__11clDKOstrichFv` | da7cd059 | 154/154 | 20 | order:regswap (1) | order:regswap: r30 <-> r31 (or the instructions are swapped) |
 | hit | codex:types | `fn_8017EFFC` | 055c08da | 123/123 | 0 | order:epilogue (1) |  |
-| hit | codex:types | `fn_80183CC4` | b8029062 | 428/428 | 8 | extend (1), load:target-reloads (1), load:ours-reloads (1), address:materialise (4), order:blocks (1), order:store (1) | extend: target beq rlwinm. / ours rlwinm |
+| hit | codex:types | `DObj_GetBoundingSphere` | b8029062 | 428/428 | 8 | extend (1), load:target-reloads (1), load:ours-reloads (1), address:materialise (4), order:blocks (1), order:store (1) | extend: target beq rlwinm. / ours rlwinm |
 | hit | codex:types | `fn_801903D0` | 8884fae7 | 162/163 | 1 | copy:ours-extra (1), address:materialise (1) | address:materialise: target `addi r4,r31,0` / ours `mr r4,r31` |
 | hit | codex:types | `fn_801E4544` | 9e3b6b51 | 184/184 | 0 | order:store (1) | order:store: target loads BEFORE the store (no alias assumed in the target) |
 | hit | codex:types | `fn_801F7198` | 7adf129d | 107/108 | 0 | select:compare (1) | select:compare: record form vs explicit compare: target beq srwi. / ours bne cmplwi srwi |
@@ -246,7 +246,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | pragma-opt-off | `TripleBladeRing_SetWorldYaw` | a34ac4b0 | 112/112 | 15 | reg_only |  |
 | register-only (right) | real-loop-plus-expression-base | `EffectVfx29_30_Item4SubFlame_Tick` | 3111c589 | 216/216 | 22 | reg_only |  |
 | register-only (right) | recursive-auto-inline | `fn_801826F8` | d9220c1e | 151/151 | 56 | repro |  |
-| register-only (right) | recursive-auto-inline | `fn_801893BC` | f5d26b69 | 275/275 | 59 | reg_only |  |
+| register-only (right) | recursive-auto-inline | `BBox_Cull` | f5d26b69 | 275/275 | 59 | reg_only |  |
 | register-only (right) | rolled-loop-blocks-cse | `fn_8023A148` | be6dc44c | 409/409 | 16 | reg_only |  |
 | register-only (right) | stmt-order | `PtrVec_InsertFill` | 99318d8 | 286/286 | 25 | repro |  |
 | register-only (right) | temp-to-local | `AI_CalcVSTargetSpeed` | 963b6e1f | 122/122 | 7 | reg_only |  |

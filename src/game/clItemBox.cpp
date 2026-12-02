@@ -208,7 +208,7 @@ extern const float lbl_806D2A04;
 extern const float lbl_806D2A08;
 extern const float lbl_806D2A0C;
 extern void clItemBoxResponder_DrawDebris(DebrisBurst *self);
-extern unsigned char fn_80137718(const Vec3f *pos, Vec3f *out, float radius);
+extern unsigned char Cull_SphereVisibleEx(const Vec3f *pos, Vec3f *out, float radius);
 extern void Object_SetColorAlphaOnly(void *object, float alpha, int joint);
 extern void Object_SetJObjPositionXYZ(void *object, float x, float y, float z);
 extern void Object_SetJObjRotationY(void *object, float y);
@@ -242,7 +242,7 @@ void clItemBox::Draw()
     if (debris->active == 1) {
         return;
     }
-    if (!fn_80137718(&position, &view, lbl_806D2A04) || view.z < lbl_806D2A08) {
+    if (!Cull_SphereVisibleEx(&position, &view, lbl_806D2A04) || view.z < lbl_806D2A08) {
         return;
     }
     clItemBox_DrawModel(this);

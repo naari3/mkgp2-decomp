@@ -4,7 +4,7 @@ extern Vec3 lbl_80495D48[8];
 extern const float lbl_806D9358;
 extern int lbl_806D1690;
 extern void *Alloc(unsigned int);
-extern void fn_80189808(BBox *, int);
+extern void BBox_EnsureChild(BBox *, int);
 static inline ShadowEntry *NewEntry(FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
     ShadowEntry *l = (ShadowEntry *)Alloc(sizeof(ShadowEntry));
     if (l) {
@@ -35,14 +35,14 @@ static inline int FindOctant(BBox *box, Vec3 *pos, float radius) {
     return -1;
 }
 #pragma auto_inline off
-void fn_801899B8(BBox *box, FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
+void BBox_Insert(BBox *box, FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
     int oct = FindOctant(box, pos, radius);
     if (oct >= 0) {
         BBox *c;
-        fn_80189808(box, oct);
+        BBox_EnsureChild(box, oct);
         for (c = box->child; c; c = c->next) {
             if ((c->oct & 0xf) == oct) {
-                fn_801899B8(c, jobj, dobj, pos, radius);
+                BBox_Insert(c, jobj, dobj, pos, radius);
                 return;
             }
         }

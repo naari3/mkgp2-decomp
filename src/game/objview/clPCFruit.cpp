@@ -7,7 +7,7 @@ extern "C" {
 extern char lbl_806D93A8[7], lbl_806D93B0[5];
 extern const float lbl_806D93B8, lbl_806D93BC;
 void __assert(const char *, int, const char *);
-unsigned char fn_801379F0(Vec3 *, float);
+unsigned char Cull_SphereVisible(Vec3 *, float);
 void Object_RenderJObjEx(void *, HSD_JObj *, int);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void Object_DtorWithGXSync(void *, int);
@@ -100,7 +100,7 @@ void clPCFruit::Draw() {
     }
     for (jobj = JObjGetChild(joint); jobj != 0; jobj = JObjGetNext(jobj)) {
         JObjGetTranslation(jobj, &v);
-        if (fn_801379F0(&v, lbl_806D93B8)) {
+        if (Cull_SphereVisible(&v, lbl_806D93B8)) {
             Object_RenderJObjEx(model, jobj, 7);
         }
     }

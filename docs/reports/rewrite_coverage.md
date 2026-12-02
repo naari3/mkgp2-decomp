@@ -160,7 +160,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | EffectVfx29_30_Item4SubFlame_Tick (game/EffectVfx29_30_Item4SubFlame_Tick) | 98.68 | mixed/reg_only/load | create_before ? | `lifetime-block-reuse`*, `ref-local-across-loop`*, `inline-boundary` |
 | fn_80184928 (game/dlistutil/fn_80184928) | 98.66 | mixed/reg+other/other | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | KartPhysics_ApplyCollisionForce (game/KartPhysics_ApplyCollisionForce) | 98.64 | mixed/reg+other/float_arith | no edit | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
-| fn_801893BC (game/nokonoko/fn_801893BC) | 98.64 | saved/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
+| BBox_Cull (game/nokonoko/fn_801893BC) | 98.64 | saved/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | Update__12clFlowCCDateFv (game/FlowCardCheck_nm2) | 98.64 | volatile/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_8022ACE4 (game/EnemyFace) | 98.61 | mixed/reg+other/induction | no edit | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | CalcEarnedCoins (game/anon_80216568) | 98.53 | volatile/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |

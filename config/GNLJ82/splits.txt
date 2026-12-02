@@ -6478,17 +6478,17 @@ game/dlistutil/fn_80183A5C.c:
 	extabindex  start:0x80026C48 end:0x80026C54
 	.text       start:0x80183A5C end:0x80183CC4
 
-game/dlistutil/fn_80183CC4.c:
+game/dlistutil/DObj_GetBoundingSphere.c:
 	extab       start:0x80011BD8 end:0x80011BE0
 	extabindex  start:0x80026C54 end:0x80026C60
 	.text       start:0x80183CC4 end:0x80184374
 
-game/dlistutil/fn_80184374.c:
+game/dlistutil/DObj_ExtendBounds.c:
 	extab       start:0x80011BE0 end:0x80011BE8
 	extabindex  start:0x80026C60 end:0x80026C6C
 	.text       start:0x80184374 end:0x801847DC
 
-game/dlistutil/fn_801847DC.c:
+game/dlistutil/JObjTree_GetBounds.c:
 	extab       start:0x80011BE8 end:0x80011BF0
 	extabindex  start:0x80026C6C end:0x80026C78
 	.text       start:0x801847DC end:0x80184928
@@ -6625,7 +6625,7 @@ game/nokonoko/fn_801891C4.c:
 	extabindex  start:0x80026DD4 end:0x80026DEC
 	.text       start:0x801891C4 end:0x80189808
 
-game/bbox/fn_80189808.cpp:
+game/bbox/BBox_EnsureChild.cpp:
 	extab       start:0x80011DBC end:0x80011DD4
 	extabindex  start:0x80026DEC end:0x80026DF8
 	.text       start:0x80189808 end:0x80189950
@@ -6635,17 +6635,17 @@ game/nokonoko/fn_80189950.c:
 	extabindex  start:0x80026DF8 end:0x80026E04
 	.text       start:0x80189950 end:0x801899B8
 
-game/bbox/fn_801899B8.c:
+game/bbox/BBox_Insert.c:
 	extab       start:0x80011DDC end:0x80011DE4
 	extabindex  start:0x80026E04 end:0x80026E10
 	.text       start:0x801899B8 end:0x80189C10
 
-game/bbox/fn_80189C10.c:
+game/bbox/BBox_Clear.c:
 	extab       start:0x80011DE4 end:0x80011DEC
 	extabindex  start:0x80026E10 end:0x80026E1C
 	.text       start:0x80189C10 end:0x80189FD8
 
-game/bbox/fn_80189FD8.c:
+game/bbox/BBox_SetBounds.c:
 	extab       start:0x80011DEC end:0x80011DF4
 	extabindex  start:0x80026E1C end:0x80026E28
 	.text       start:0x80189FD8 end:0x8018A0A8

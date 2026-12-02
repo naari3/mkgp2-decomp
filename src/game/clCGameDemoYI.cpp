@@ -41,7 +41,7 @@ extern char lbl_806DAD5C[5];
 int sprintf(char *s, const char *format, ...);
 LineBuffer *CObj_GetLineBufferPtr(DemoSceneBase *scene);
 void *CObj_GetViewMatrix_Cached(DemoSceneBase *scene);
-void fn_80137C8C(void *view, LineBuffer *buf);
+void Cull_BeginFrame(void *view, LineBuffer *buf);
 void fn_80139810(void);
 void CoinSystem_TimedUpdate(void);
 void CoinSystem_Shutdown(void);
@@ -253,7 +253,7 @@ void clCGameDemoYI::Draw() {
         buf.rect[1] += 20.0f;
         buf.rect[2] += 20.0f;
         buf.rect[3] += 20.0f;
-        fn_80137C8C(CObj_GetViewMatrix_Cached(scene), &buf);
+        Cull_BeginFrame(CObj_GetViewMatrix_Cached(scene), &buf);
         SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         KartDriver_RenderTimed(driver, 0, 1);

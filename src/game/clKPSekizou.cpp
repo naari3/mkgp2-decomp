@@ -12,7 +12,7 @@ extern int g_reverseRoundFlag;
 void DebugPrintf(const char *, ...);
 int SoundMgr_Stop(int);
 void Object_GetJObjPositionVec(void *, Vec3f *);
-unsigned char fn_801379F0(Vec3f *, float);
+unsigned char Cull_SphereVisible(Vec3f *, float);
 void Object_RenderJObjTree(void *, int);
 void __assert(char *, int, char *);
 void Object_SetJObjPositionX(clNormal3D *, float);
@@ -88,7 +88,7 @@ void clKPSekizou::Draw() {
     Vec3f pos;
     if (model) {
         Object_GetJObjPositionVec(model, &pos);
-        if (fn_801379F0(&pos, 450.0f)) {
+        if (Cull_SphereVisible(&pos, 450.0f)) {
             Object_RenderJObjTree(model, 7);
         }
     }

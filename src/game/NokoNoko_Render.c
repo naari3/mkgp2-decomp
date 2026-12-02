@@ -9,7 +9,7 @@ extern void *lbl_80677EC8[];
 extern const float lbl_806D9318;
 extern const float lbl_806D931C;
 extern const float lbl_806D9320;
-extern unsigned char fn_801379F0(Vec *pos, float r);
+extern unsigned char Cull_SphereVisible(Vec *pos, float r);
 extern void Object_SetField8_AndDirty(void *obj, float v);
 extern void clNormal3D_Exec(void *obj);
 extern void *Archive_GetRootJObj(void *obj);
@@ -30,7 +30,7 @@ void NokoNoko_Render(void) {
         if (n->model == -1) {
             continue;
         }
-        if (!fn_801379F0(&n->pos, lbl_806D9318)) {
+        if (!Cull_SphereVisible(&n->pos, lbl_806D9318)) {
             continue;
         }
         Object_SetField8_AndDirty(lbl_80677EC8[n->model], n->frame);

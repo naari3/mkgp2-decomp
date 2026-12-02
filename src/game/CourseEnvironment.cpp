@@ -279,7 +279,7 @@ extern const char lbl_806D2684[7], lbl_806D268C[5];
 extern const float lbl_806D2680, lbl_806D2694, lbl_806D269C, lbl_806D26A8;
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int lbl_806CF128;
-void fn_801746A8(void *);
+void Caster_Cull(void *);
 void fn_8017A52C(void *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
@@ -377,7 +377,7 @@ void Subsystem36c_DispatchPass2_Timed(CourseEnvironmentView *self) {
 void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
     int i;
     for (i = 0; i < 8; ++i) {
-        if (self->renderers[i]) fn_801746A8(self->renderers[i]);
+        if (self->renderers[i]) Caster_Cull(self->renderers[i]);
     }
     if (self->objectManager) fn_8017A52C(self->objectManager);
     if (self->joint48) HSD_JObjSetFlags(self->joint48, 0x10);

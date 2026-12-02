@@ -56,7 +56,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | clNormal3D_SetScale | 99.8 | 11 | multi | after_call | load | r27->r30 r28->r31 r30->r27 r31->r28 | game/Normal3DScale.c |
 | AI_CalcTargetSpeed_PairTracking | 99.72 | 8 | multi | body | address_calc | r26->r24 r27->r26 | game/AI_CalcTargetSpeed_PairTracking.c |
 | AI_DecideAndUseItem_PairTracking | 99.41 | 17 | multi | body | param | r26->r28 r27->r29 r28->r26 r29->r27 | game/AI_DecideAndUseItem_PairTracking.cpp [claimed] |
-| fn_801893BC | 98.64 | 59 | multi | loop | load | r26->r28 r27->r29 r28->r31 | game/nokonoko/fn_801893BC.c |
+| BBox_Cull | 98.64 | 59 | multi | loop | load | r26->r28 r27->r29 r28->r31 | game/nokonoko/fn_801893BC.c |
 | fn_801826F8 | 98.01 | 56 | multi | loop | other | r27->r29 r28->r30 r29->r27 r30->r31 r31->r28 | game/mobjclass/fn_801826F8.c [claimed] |
 | fn_8023D2B8 | 97.93 | 42 | multi | body | param | r30->r31 r31->r29 | game/ItemAliasSpriteDraw.cpp |
 | PCBCheck_ProcessLinks | 99.96 | 2 | swap | body | global | r27->r28 r28->r27 | game/PCBCheckProcess.c |

@@ -3,7 +3,7 @@
 #include "game/types/BBox.h"
 
 extern int lbl_806D1694;
-extern void fn_80189FD8(BBox *box, Vec3 *min, Vec3 *max);
+extern void BBox_SetBounds(BBox *box, Vec3 *min, Vec3 *max);
 
 BBox *__ct__4BBoxFP4Vec3P4Vec3P4BBoxi(BBox *box, Vec3 *min, Vec3 *max, int a, int b) {
     lbl_806D1694++;
@@ -18,6 +18,6 @@ BBox *__ct__4BBoxFP4Vec3P4Vec3P4BBoxi(BBox *box, Vec3 *min, Vec3 *max, int a, in
     box->x30 = 0;
     box->x34 = 0;
     box->x38 = 0;
-    fn_80189FD8(box, min, max);
+    BBox_SetBounds(box, min, max);
     return box;
 }

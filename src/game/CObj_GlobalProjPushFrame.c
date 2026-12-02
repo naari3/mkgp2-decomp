@@ -76,13 +76,13 @@ extern "C" {
 void HSD_CObjEndCurrent(void *);
 void HSD_LObjSetupInit(HSDObj *);
 float *HSD_CObjGetViewingMtxPtr(HSDObj *);
-void fn_80137C8C(const float *, const void *);
+void Cull_BeginFrame(const float *, const void *);
 int HSD_CObjSetCurrent(HSDObj *);
 }
 void clCamera::Render() { HSD_CObjEndCurrent(this); }
 void clCamera::DebugFlush() {
     HSD_LObjSetupInit(cobj);
-    fn_80137C8C(HSD_CObjGetViewingMtxPtr(cobj), projection);
+    Cull_BeginFrame(HSD_CObjGetViewingMtxPtr(cobj), projection);
 }
 int clCamera::Ready() {
     if (archive == 0) return 0;

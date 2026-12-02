@@ -19,7 +19,7 @@ static inline unsigned char ReadBoundsPosition(unsigned char *p, BoundsVec *out)
     }
     return 0;
 }
-int fn_80184374(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
+int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
     const char *messages=lbl_80376F60;
     BoundsVec v;
     HSD_PObj *pobj;

@@ -91,7 +91,7 @@ void clKPThunder::Update() {
 extern "C" {
 extern char lbl_806D8C98[7], lbl_806D8CA0[5];
 void __assert(char *, int, char *);
-unsigned char fn_801379F0(float *, float);
+unsigned char Cull_SphereVisible(float *, float);
 void HSD_JObjSetFlags(RenderJoint *, unsigned int);
 void HSD_JObjClearFlags(RenderJoint *, unsigned int);
 void SetJObjDObjsFlag(RenderJoint *, unsigned int);
@@ -159,7 +159,7 @@ void clKPThunder::Draw() {
             Check(j, 0x3E4);
             float pos[3];
             pos[0]=j->x; pos[1]=j->y; pos[2]=j->z;
-            if (fn_801379F0(pos, 2200.0f)) {
+            if (Cull_SphereVisible(pos, 2200.0f)) {
                 for (int k=0; k<4; k++) HSD_JObjSetFlags(this->joints[k], 0x10);
                 int alphaA, alphaB;
                 RenderJoint *a, *b;

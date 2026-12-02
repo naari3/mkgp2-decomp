@@ -19,7 +19,7 @@ void GXChannel_PushTransform(GXChannel *, Mtx);
 void Object_GetJObjPositionVec(clNormal3D *, Vec3f *);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
-unsigned char fn_801379F0(Vec3f *, float);
+unsigned char Cull_SphereVisible(Vec3f *, float);
 double tan(double);
 }
 #endif

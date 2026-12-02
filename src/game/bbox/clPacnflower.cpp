@@ -225,7 +225,7 @@ void clPacnflower::Update() {
 }
 
 extern "C" {
-extern unsigned char fn_801379F0(Vec *p, float radius);
+extern unsigned char Cull_SphereVisible(Vec *p, float radius);
 extern void Object_SetField8_AndDirty(void *model, float v);
 extern void clNormal3D_Exec(void *model);
 extern void Object_SetJObjPositionVec(void *model, Vec *p);
@@ -245,7 +245,7 @@ void clPacnflower::Draw() {
         p.y = src->y;
         p.z = src->z;
         p.y = p.y + yoff;
-        if (fn_801379F0(&p, radius)) {
+        if (Cull_SphereVisible(&p, radius)) {
             Object_SetField8_AndDirty(model, frames[i].time);
             clNormal3D_Exec(model);
             Object_SetJObjPositionVec(model, &pos[i]);

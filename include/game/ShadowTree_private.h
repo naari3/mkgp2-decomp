@@ -20,7 +20,7 @@ extern HSD_JObj *HSD_JObjAlloc(void);
 extern void HSD_JObjUnref(HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern HSD_DObj *fn_801752A8(HSD_DObj *);
-extern void fn_80174D94(HSD_JObj *, unsigned char);
+extern void ShadowTree_Free(HSD_JObj *, unsigned char);
 extern void fn_80175048(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
 extern char lbl_806D8E28[8], lbl_806D8E30[8];
 extern void __assert(char *, int, char *);

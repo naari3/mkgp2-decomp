@@ -23,7 +23,7 @@ void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
 void HSD_JObjDispAll(HSD_JObj *, int, int, int);
 void PSVECAdd(const Vec3f *, const Vec3f *, Vec3f *);
-unsigned char fn_80137718(Vec3f *pos, Vec3f *view, float radius);
+unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 }
 
 static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *translate) {
@@ -50,7 +50,7 @@ extern "C" void fn_8017AB28(AnimObj *self) {
     }
     HSD_JObjGetTranslation(jobj, &pos);
     PSVECAdd(&pos, &self->offset, &pos);
-    if (fn_80137718(&pos, &view, self->def->radius)) {
+    if (Cull_SphereVisibleEx(&pos, &view, self->def->radius)) {
         if ((self->def->flags & 1) && view.z > self->def->radius * lbl_806D15F0) {
             HSD_JObjReqAnimAll(self->jobj, self->frame);
             HSD_JObjAnimAll(self->jobj);

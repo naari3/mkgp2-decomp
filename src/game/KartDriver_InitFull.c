@@ -4027,7 +4027,7 @@ extern void *GetCourseScene3D(void);
 extern void CObj_LoadProjMatrix(void *scene, Vec *out);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
-extern unsigned char fn_801375D8(Vec *pos, float radius);
+extern unsigned char Cull_SphereInFrustum(Vec *pos, float radius);
 extern unsigned char IsRaceStarted(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void KartTireFX_ApplyAndRender(void *fx);
@@ -4062,7 +4062,7 @@ dist = PSVECSquareDistance(&pos, &camPos);
 if (dist >= 2560000.0f) {
 return 1;
 }
-if (!fn_801375D8(&pos, 11.0f)) {
+if (!Cull_SphereInFrustum(&pos, 11.0f)) {
 return 1;
 }
 if (!IsRaceStarted()) {

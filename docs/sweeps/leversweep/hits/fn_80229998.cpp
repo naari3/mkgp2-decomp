@@ -135,7 +135,7 @@ void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, Vec3f *pos);
-unsigned char fn_801379F0(Vec3f *pos, float radius);
+unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 int SoundMgr_SetPos(int id, Vec3f *pos);
 int SoundMgr_Stop(int id);
 }

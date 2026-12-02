@@ -59,7 +59,7 @@ static inline void DeleteOuter(BBox *box) {
     }
 }
 #pragma auto_inline off
-void fn_80189C10(BBox *box) {
+void BBox_Clear(BBox *box) {
     if (box->next) {
         DeleteOuter(box->next);
         box->next = 0;

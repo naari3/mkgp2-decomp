@@ -7,7 +7,7 @@
 extern "C" {
 extern int g_courseVariantIdx;
 float LUT_Sin12Bit(float);
-unsigned char fn_801379F0(Vec3f *, float);
+unsigned char Cull_SphereVisible(Vec3f *, float);
 void *FUN_8003b120(unsigned long);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
@@ -183,7 +183,7 @@ void clMRAirShip::Draw() {
         probe.x = p->position.x;
         probe.y = 150.0f + p->position.y;
         probe.z = p->position.z;
-        if (fn_801379F0(&probe, 400.0f)) {
+        if (Cull_SphereVisible(&probe, 400.0f)) {
             SwingAirShipPathState(p, swing, turn);
             joint = p->joint[2];
             if (joint) HSD_JObjSetRotationZ(joint, rotation);

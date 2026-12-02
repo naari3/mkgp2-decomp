@@ -190,7 +190,7 @@ struct Effect {
 
 extern "C" {
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-extern unsigned char fn_801379F0(Vec3f *pos, float radius);
+extern unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 extern void PSMTXScale(Mtx m, float x, float y, float z);
 extern void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 extern void GXChannel_PushTransform(GXChannel *ch, Mtx m);
@@ -207,7 +207,7 @@ void clWCBlossom::Draw() {
     Mtx m;
 
     for (e = (Effect *)o->particles; e < (Effect *)o->particles + 70; e++) {
-        if (lbl_806D9560 != e->active && fn_801379F0(&e->pos, lbl_806D9564)) {
+        if (lbl_806D9560 != e->active && Cull_SphereVisible(&e->pos, lbl_806D9564)) {
             PSMTXScale(m, lbl_806D9568, lbl_806D9568, lbl_806D9568);
             PSMTXRotRad(tmp, 'Z', e->rz);
             PSMTXConcat(m, tmp, m);

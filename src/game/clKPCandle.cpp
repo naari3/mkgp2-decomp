@@ -25,7 +25,7 @@ extern "C" {
 extern char lbl_806D8B48[7];
 extern char lbl_806D8B50[5];
 void __assert(char *, int, char *);
-unsigned char fn_801379F0(Vec3f *, float);
+unsigned char Cull_SphereVisible(Vec3f *, float);
 void Object_SetJObjPositionVec(void *, Vec3f *);
 void Object_RenderJObjTree(void *, int);
 void clNormal3D_Exec(void *);
@@ -85,7 +85,7 @@ void clKPCandle::Draw() {
     for (jobj = chain; jobj != 0; jobj = jobj->next) {
         HSD_JObjGetTranslation(jobj, &pos);
         pos.y += 8.0f;
-        if (fn_801379F0(&pos, 10.0f)) {
+        if (Cull_SphereVisible(&pos, 10.0f)) {
             Object_SetJObjPositionVec(model, &pos);
             Object_RenderJObjTree(model, 7);
         }

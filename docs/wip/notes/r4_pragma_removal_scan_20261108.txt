@@ -23,7 +23,7 @@ game/Menu801F0CC0.cpp 48 '#pragma opt_strength_reduction off' new100 [] lost100 
 game/Menu801F0CC0.cpp 61 '#pragma opt_strength_reduction reset' new100 [] lost100 ['fn_801F0E3C', 'fn_801F115C', 'fn_801F15D4', 'fn_801F190C', 'fn_801F1BC8', 'fn_801F1FE4', 'fn_801F230C'] gained [] lost 15
 game/NamCamFlow.cpp 15 '#pragma auto_inline off' new100 [] lost100 [] gained [] lost 1
 game/NamCamFlow.cpp 41 '#pragma auto_inline reset' new100 [] lost100 ['__dt__21clNamcamMenuInterfaceFv', 'dtor_801F480C', 'dtor_801F498C', '__dt__11clEzNamCam2Fv', '__dt__15clMnTaskManagerFv'] gained [] lost 7
-game/nokonoko/fn_801893BC.c 123 '#pragma auto_inline off' new100 [] lost100 [] gained [('fn_801893BC', 98.63636, 98.96364)] lost 0
+game/nokonoko/fn_801893BC.c 123 '#pragma auto_inline off' new100 [] lost100 [] gained [('BBox_Cull', 98.63636, 98.96364)] lost 0
 game/clsound/ClSound_InitSoundSystem.c 95 '#pragma opt_common_subs off' new100 [] lost100 [] gained [] lost 1
 game/kartmove/KartMovement_PhysicsStep.cpp 47 '#pragma fp_contract reset' new100 [] lost100 [] gained [] lost 1
 game/resultscene/resultscene.cpp 2802 '#pragma opt_common_subs off' new100 [] lost100 [] gained [] lost 1

@@ -29,9 +29,9 @@ struct ShadowSet;
 extern "C" {
 unsigned int HSD_JObjGetFlags(JObj *);
 DObj *HSD_JObjGetDObj(JObj *);
-unsigned char fn_80183CC4(JObj *, DObj *, Vec3f *, float *);
-void fn_801899B8(ShadowSet *, JObj *, DObj *, Vec3f *, float);
-void fn_801893BC(ShadowSet *);
+unsigned char DObj_GetBoundingSphere(JObj *, DObj *, Vec3f *, float *);
+void BBox_Insert(ShadowSet *, JObj *, DObj *, Vec3f *, float);
+void BBox_Cull(ShadowSet *);
 void HSD_JObjClearFlags(JObj *, unsigned int);
 JObj *HSD_JObjAlloc(void);
 void fn_80175048(JObj *, JObj *, JObj *, unsigned char);
@@ -110,10 +110,10 @@ struct Caster {
 extern "C" {
 extern const Vec3f ShadowCaster_rodata_80370858;
 extern const Vec3f ShadowCaster_rodata_80370864;
-void fn_80189C10(ShadowSet *);
-unsigned char fn_801847DC(JObj *, Vec3f *, Vec3f *);
-void fn_80189FD8(ShadowSet *, Vec3f *, Vec3f *);
-void fn_80174D94(JObj *, unsigned char);
+void BBox_Clear(ShadowSet *);
+unsigned char JObjTree_GetBounds(JObj *, Vec3f *, Vec3f *);
+void BBox_SetBounds(ShadowSet *, Vec3f *, Vec3f *);
+void ShadowTree_Free(JObj *, unsigned char);
 void HSD_JObjUnref(JObj *);
 }
 
@@ -121,11 +121,11 @@ void HSD_JObjUnref(JObj *);
 
 extern "C" {
 
-void fn_801746A8(Caster *self) {
-    fn_801893BC(&self->sub);
+void Caster_Cull(Caster *self) {
+    BBox_Cull(&self->sub);
 }
 
-void fn_801746CC(Caster *self) {
+void Caster_InsertDObjs(Caster *self) {
     if (self->root) {
         DObj *dobj;
         JObj *jobj = self->root;
@@ -139,8 +139,8 @@ void fn_801746CC(Caster *self) {
                         Vec3f pos;
                         float r;
 
-                        if (fn_80183CC4(jobj, dobj, &pos, &r)) {
-                            fn_801899B8(&self->sub, jobj, dobj, &pos, r);
+                        if (DObj_GetBoundingSphere(jobj, dobj, &pos, &r)) {
+                            BBox_Insert(&self->sub, jobj, dobj, &pos, r);
                         }
                     }
                 }
@@ -168,7 +168,7 @@ void fn_801746CC(Caster *self) {
     }
 }
 
-void fn_80174850(Caster *self) {
+void Caster_FreeProxies(Caster *self) {
     Proxy *prev = 0;
     Proxy *p = self->proxies;
 
@@ -188,7 +188,7 @@ void fn_80174850(Caster *self) {
     self->proxies = 0;
 }
 
-void fn_801748DC(Caster *self) {
+void Caster_CollectProxies(Caster *self) {
     if (self->root) {
         JObj *jobj = self->root;
         int depth = 0;
@@ -233,30 +233,30 @@ void fn_801748DC(Caster *self) {
     }
 }
 
-void fn_80174B14(Caster *self) {
-    fn_80189C10(&self->sub);
-    fn_80174850(self);
+void Caster_Clear(Caster *self) {
+    BBox_Clear(&self->sub);
+    Caster_FreeProxies(self);
     self->root = 0;
 }
 
-int fn_80174B54(Caster *self, JObj *root, unsigned char proxy) {
-    fn_80174B14(self);
+int Caster_Setup(Caster *self, JObj *root, unsigned char proxy) {
+    Caster_Clear(self);
     if (!root) {
         return 0;
     }
     self->root = root;
     if (proxy) {
-        fn_801748DC(self);
+        Caster_CollectProxies(self);
     }
     {
         Vec3f min = ShadowCaster_rodata_80370858;
         Vec3f max = ShadowCaster_rodata_80370864;
 
-        if (fn_801847DC(self->root, &min, &max)) {
-            fn_80189FD8(&self->sub, &min, &max);
+        if (JObjTree_GetBounds(self->root, &min, &max)) {
+            BBox_SetBounds(&self->sub, &min, &max);
         }
     }
-    fn_801746CC(self);
+    Caster_InsertDObjs(self);
     return 1;
 }
 
@@ -265,18 +265,18 @@ int fn_80174B54(Caster *self, JObj *root, unsigned char proxy) {
 #pragma exceptions on
 
 Caster::~Caster() {
-    fn_80174B14(this);
+    Caster_Clear(this);
 }
 
 Caster::Caster(JObj *root, unsigned char proxy) {
     this->root = 0;
     proxies = 0;
-    fn_80174B54(this, root, proxy);
+    Caster_Setup(this, root, proxy);
 }
 
 Proxy::~Proxy() {
     if (orig) {
-        fn_80174D94(jobj->child, 1);
+        ShadowTree_Free(jobj->child, 1);
         HSD_JObjUnref(jobj->child);
         lbl_806D15E8--;
         jobj->child = orig;

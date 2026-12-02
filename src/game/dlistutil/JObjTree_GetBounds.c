@@ -8,12 +8,12 @@ typedef struct DObj {
 } DObj;
 extern unsigned int HSD_JObjGetFlags(JObj *);
 extern DObj *HSD_JObjGetDObj(JObj *);
-extern int fn_80184374(JObj *, DObj *, void *, void *);
+extern int DObj_ExtendBounds(JObj *, DObj *, void *, void *);
 static inline JObj *GetChild(JObj *p) { return p == 0 ? 0 : p->child; }
 static inline JObj *GetNext(JObj *p) { return p == 0 ? 0 : p->next; }
 static inline JObj *GetParent(JObj *p) { return p == 0 ? 0 : p->parent; }
 static inline DObj *DNext(DObj *p) { return p ? p->next : 0; }
-int fn_801847DC(JObj *root, void *min, void *max) {
+int JObjTree_GetBounds(JObj *root, void *min, void *max) {
     JObj *jobj;
     DObj *dobj;
     int depth;
@@ -24,7 +24,7 @@ int fn_801847DC(JObj *root, void *min, void *max) {
     while (jobj) {
         if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
             for (dobj=HSD_JObjGetDObj(jobj); dobj; dobj=DNext(dobj))
-                fn_80184374(jobj,dobj,min,max);
+                DObj_ExtendBounds(jobj,dobj,min,max);
             if (!(HSD_JObjGetFlags(jobj) & 0x1000)) {
                 next=GetChild(jobj);
                 if (next) { ++depth; goto advance; }

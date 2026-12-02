@@ -34,7 +34,7 @@ struct clNormal3D {
 };
 
 extern "C" {
-extern unsigned char fn_801379F0(Vec3f *, float);
+extern unsigned char Cull_SphereVisible(Vec3f *, float);
 extern void Object_SetField8_AndDirty(clNormal3D *, float);
 extern void clNormal3D_Exec(clNormal3D *);
 extern void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
@@ -147,7 +147,7 @@ void clDKBirdB::Draw() {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (markers[i].state == 1 && fn_801379F0(&markers[i].pos, 30.0f)) {
+        if (markers[i].state == 1 && Cull_SphereVisible(&markers[i].pos, 30.0f)) {
             Object_SetField8_AndDirty(model, markers[i].frame);
             clNormal3D_Exec(model);
             Object_SetJObjPositionVec(model, &markers[i].pos);

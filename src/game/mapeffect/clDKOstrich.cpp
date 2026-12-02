@@ -38,7 +38,7 @@ void __assert(char *file, int line, char *expr);
 void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-unsigned char fn_80137718(Vec3f *pos, Vec3f *view, float radius);
+unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
@@ -207,7 +207,7 @@ void clDKOstrich::Update() {
 void clDKOstrich::Draw() {
     Vec3f view;
     for (int i=0; i<2; ++i) {
-        if (birds[i].state != 2 && fn_80137718(&birds[i].pos, &view, 30.0f)) {
+        if (birds[i].state != 2 && Cull_SphereVisibleEx(&birds[i].pos, &view, 30.0f)) {
             HSD_JObjReqAnimAll(birds[i].joint, birds[i].frame);
             HSD_JObjAnimAll(birds[i].joint);
             JObjSetTranslate(birds[i].joint, &birds[i].pos);

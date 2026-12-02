@@ -3,13 +3,13 @@
 #include "game/types/BBox.h"
 
 extern const float lbl_806D9360;
-extern void fn_80189C10(BBox *box);
+extern void BBox_Clear(BBox *box);
 extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 extern float Vec3_Magnitude(Vec3 *v);
 
-void fn_80189FD8(BBox *box, Vec3 *min, Vec3 *max) {
+void BBox_SetBounds(BBox *box, Vec3 *min, Vec3 *max) {
     Vec3 d;
-    fn_80189C10(box);
+    BBox_Clear(box);
     box->min.x = min->x;
     box->min.y = min->y;
     box->min.z = min->z;

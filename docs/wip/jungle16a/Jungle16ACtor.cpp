@@ -91,7 +91,7 @@ extern const char lbl_8036CF44[] = " CreateMapEffect : clDKOstrich\n";
 extern "C" void Draw__11clDKOstrichFv(Jungle16A *self) {
     Vec3f view;
     for (int i=0; i<2; ++i) {
-        if (self->motions[i].state != 2 && fn_80137718(&self->motions[i].pos, &view, lbl_806D8A40)) {
+        if (self->motions[i].state != 2 && Cull_SphereVisibleEx(&self->motions[i].pos, &view, lbl_806D8A40)) {
             HSD_JObjReqAnimAll(self->motions[i].joint, self->motions[i].frame);
             HSD_JObjAnimAll(self->motions[i].joint);
             Translate16A(self->motions[i].joint, &self->motions[i].pos);

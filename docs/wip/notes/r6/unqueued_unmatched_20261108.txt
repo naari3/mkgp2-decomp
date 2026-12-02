@@ -16,7 +16,7 @@
 98.71 0x801661fc Update__20clCSPartsGetItemTestFv game/Scene_801661FC 2348
 98.67 0x801ad534 VoiceEvent_PushRace game/sprite/VoiceEvent_PushRace 6080
 98.64 0x801aecf4 fn_801AECF4 game/sprite/fn_801AECF4 2908
-98.64 0x801893bc fn_801893BC game/nokonoko/fn_801893BC 1100
+98.64 0x801893bc BBox_Cull game/nokonoko/fn_801893BC 1100
 98.63 0x80164614 fn_80164614 game/Scene_80164614 2616
 98.62 0x801e9e74 Update__20clEnemyThinkBoxVSsvrFv game/fn_801E9E74 1160
 98.53 0x80216568 CalcEarnedCoins game/anon_80216568 928

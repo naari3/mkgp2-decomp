@@ -56,7 +56,7 @@ double cos(double);
 double sin(double);
 unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int id, float ms);
-unsigned char fn_80137718(const Vec3f *p, Vec3f *out, float r);
+unsigned char Cull_SphereVisibleEx(const Vec3f *p, Vec3f *out, float r);
 void CourseObjects_Activate(void);
 void fn_80138D48(void);
 void fn_80138DB8(void);
@@ -200,7 +200,7 @@ extern "C" void fn_80138DB8(void)
         if (o->f34 <= lbl_806D73E8) {
             continue;
         }
-        if (!fn_80137718(&o->p, &v, 24.0f)) {
+        if (!Cull_SphereVisibleEx(&o->p, &v, 24.0f)) {
             continue;
         }
         if (v.z > -2000.0f) {

@@ -492,9 +492,9 @@ r23/r22. Passing the row by value emits the same registers but loads the
 row before the column. All 168 instructions match when the inline reads
 the column before assigning the row reference.
 
-## 25. Hand-expanded recursion: write the real recursive functions, set the inline depth (fn_801893BC, 11-09)
+## 25. Hand-expanded recursion: write the real recursive functions, set the inline depth (BBox_Cull, 11-09)
 
-fn_801891C4 (Hide), fn_80189394 (HideList) and fn_801893BC (Visible) were three
+BBox_HideAll (Hide), BBox_HideEntries (HideList) and BBox_Cull (Visible) were three
 TUs: Hide written as seven hand-nested loops ending in calls to HideList and to
 itself, Visible as Visible1..3 + Hide0..6 inlines (98.64, saved-register swaps
 that no decl order fixed). They are one TU of three short natural functions
@@ -1136,7 +1136,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `fn_801E4544` | game/fn_801E4544.cpp | 98.91 | Closed: after Alloc, source stored s->data before loading last.ring; target loads last.ring then stores s->data. Separate rescue needed for emitted 55-byte... | Mechanism A: -rostr, ownership of original exception type-name range and add-only bridges resolve remaining relocations and data placement: 100% text/EH/index/rodata. | 9e3b6b51 |
 | `Update__11clDKOstrichFv` | game/mapeffect/Jungle16AUpdate.cpp | 98.57 | Resolved: descriptor r31 / generated motion stride r30 were swapped against target r30 / r31 (22 differing instruction rows). | H5: Compute Motion16A pointer before assigning indexed descriptor pointer in original loop; 100%. Reverses induction-web creation order and gives target descriptor r30 / stride r31 without any other instruction... | da7cd059 |
 | `fn_801F8A34` | game/fn_801F8A34.cpp | 98.16 | Resolved: loop-condition glyph load was CSE-reused in body, deleting target +0x12C lhz and hoisting cmplwi / changing FP scheduling; source 800 B vs target... | Byte-pointer sentinel load with existing typed body glyph access separates address-expression provenance without a second iterator: 100%, 804 B. Replacing raw 0x24 with canonical offsetof(TextDraw801F, glyphs)... | 5034e3f5 |
-| `fn_80183CC4` | game/dlistutil/fn_80183CC4.c | 97.69 | None. Initial residuals: zero constant hoisted outside vertex loop (f3 vs f1), missing billboard-mode early exit and reversed component stores,... | H3: TU-local ExtendBounds with numeric 0.0f instead of extern const zero restores in-loop lfs and FPR operands: 100%, source1712B, extab/index100. | b8029062 |
+| `DObj_GetBoundingSphere` | game/dlistutil/DObj_GetBoundingSphere.c | 97.69 | None. Initial residuals: zero constant hoisted outside vertex loop (f3 vs f1), missing billboard-mode early exit and reversed component stores,... | H3: TU-local ExtendBounds with numeric 0.0f instead of extern const zero restores in-loop lfs and FPR operands: 100%, source1712B, extab/index100. | b8029062 |
 | `fn_8020B234` | game/anon_8020AF08_nm1.cpp | 97.54 | None. Constructor and all owned sections exact. | H2 section-base ownership: three separate file-static typed command arrays referenced directly, without aggregate/cached pointer. 99.85876 before ownership; 99.943504 after base bridge; 100 after annotating the three... | 2bd015cc |
 
 ### Expression form / operand order (4)

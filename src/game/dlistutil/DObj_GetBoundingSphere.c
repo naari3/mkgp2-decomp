@@ -33,7 +33,7 @@ static inline void ExtendBounds(BoundsVec *lo, BoundsVec *hi, BoundsVec *v) {
         if (v->z>hi->z) hi->z=v->z;
     }
 }
-int fn_80183CC4(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius) {
+int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius) {
     const char *messages=lbl_80376F60;
     BoundsVec v=*(const BoundsVec *)(messages+0x0c);
     BoundsVec lo=*(const BoundsVec *)(messages+0x18);

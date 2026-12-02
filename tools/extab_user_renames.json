@@ -1473,7 +1473,7 @@
   "src/game/kartmove/KartMovement_OrientFromCorners.cpp": {
     "__dt__3VecFv": "dtor_80036E40"
   },
-  "src/game/bbox/fn_80189808.cpp": {
+  "src/game/bbox/BBox_EnsureChild.cpp": {
     "__nw__FUl": "Alloc"
   },
   "src/game/miyazakiconsole/DbgMenu_Push.cpp": {

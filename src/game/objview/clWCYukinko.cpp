@@ -48,8 +48,8 @@ void GXChannel_PushTransform(GXChannel *, Mtx);
 void Object_GetJObjPositionVec(clNormal3D *, Vec3f *);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
-unsigned char fn_801379F0(Vec3f *, float);
-unsigned char fn_80137718(Vec3f *, Vec3f *, float);
+unsigned char Cull_SphereVisible(Vec3f *, float);
+unsigned char Cull_SphereVisibleEx(Vec3f *, Vec3f *, float);
 void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
@@ -276,7 +276,7 @@ static inline void DrawParticles(Owner *o, Mtx *view, int& i) {
         Mtx m;
         for (i = 0; i < 60; i++) {
             p = &o->particles[i];
-            if (lbl_806D9654 != p->alpha && fn_801379F0(&p->pos, lbl_806D9658)) {
+            if (lbl_806D9654 != p->alpha && Cull_SphereVisible(&p->pos, lbl_806D9658)) {
                 PSMTXScale(m, p->scale, p->scale, p->scale);
                 PSMTXConcat(m, *view, m);
                 m[0][3] = p->pos.x;
@@ -301,7 +301,7 @@ void clWCYukinko::Draw() {
             items = o->items;
             Object_GetJObjPositionVec(items[i].model, &pos);
             pos.y += lbl_806D9648;
-            if (fn_80137718(&pos, &projected, lbl_806D964C)) {
+            if (Cull_SphereVisibleEx(&pos, &projected, lbl_806D964C)) {
                 if (projected.z > lbl_806D9650) {
                     clNormal3D_Exec(items[i].model);
                 }

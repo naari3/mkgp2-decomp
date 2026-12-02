@@ -10,7 +10,7 @@ void DebugPrintf(const char *, ...);
 void *FUN_8003b120(unsigned long);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
-unsigned char fn_801379F0(Vec3 *, float);
+unsigned char Cull_SphereVisible(Vec3 *, float);
 void Object_SetJObjPositionVec(void *, Vec3 *);
 void Object_SetJObjRotationX(void *, float);
 void Object_SetJObjRotationY(void *, float);
@@ -101,7 +101,7 @@ void clMRPukupuku::Draw() {
     }
     for (i = 0; i < 3; i++) {
         p = &slots[i];
-        if (p->timer == 0 && fn_801379F0(&p->pos, lbl_806D92F0)) {
+        if (p->timer == 0 && Cull_SphereVisible(&p->pos, lbl_806D92F0)) {
             Object_SetJObjPositionVec(model, &p->pos);
             Object_SetJObjRotationX(model, p->bob);
             Object_SetJObjRotationY(model, p->yaw);

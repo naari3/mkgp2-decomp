@@ -18,7 +18,7 @@ void clModelM::Draw() {
     }
     p = pos;
     PSVECAdd(&p, &offset, &p);
-    if (fn_80137718(&p, &view, def->height)) {
+    if (Cull_SphereVisibleEx(&p, &view, def->height)) {
         if ((def->flags & 1) && view.z > def->height * lbl_806D15F0) {
             HSD_JObjReqAnimAll(jobj, frame);
             HSD_JObjAnimAll(jobj);

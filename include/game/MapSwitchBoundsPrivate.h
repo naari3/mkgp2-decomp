@@ -9,7 +9,7 @@ extern int g_cupId, g_longRoundFlag;
 HSD_JObj *ResolveJointByName(void *, const char *);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
-unsigned char fn_801847DC(HSD_JObj *, SwitchVec *, SwitchVec *);
+unsigned char JObjTree_GetBounds(HSD_JObj *, SwitchVec *, SwitchVec *);
 float Vec3_Magnitude(SwitchVec *);
 }
 void *operator new(size_t);
@@ -28,7 +28,7 @@ struct SwitchNode {
         SwitchVec hi={0.0f,0.0f,0.0f};
         HSD_JObjClearFlags(shown,0x10);
         HSD_JObjClearFlags(hidden,0x10);
-        if (!fn_801847DC(b,&lo,&hi)) return;
+        if (!JObjTree_GetBounds(b,&lo,&hi)) return;
         center.x=lbl_806D8E9C*(hi.x+lo.x);
         center.y=lbl_806D8E9C*(hi.y+lo.y);
         center.z=lbl_806D8E9C*(hi.z+lo.z);

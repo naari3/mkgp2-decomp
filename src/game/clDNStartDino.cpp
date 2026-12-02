@@ -102,7 +102,7 @@ void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, Vec3f *pos);
-unsigned char fn_801379F0(Vec3f *pos, float radius);
+unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 int SoundMgr_SetPos(int id, Vec3f *pos);
 int SoundMgr_Stop(int id);
 }
@@ -2168,7 +2168,7 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
 static inline void DrawHinoko(Hinoko *h) {
     int c;
     int i;
-    if (h->model && h->joints[0] && h->joints[1] && h->joints[2] && fn_801379F0(h->pos, lbl_806DB540)) {
+    if (h->model && h->joints[0] && h->joints[1] && h->joints[2] && Cull_SphereVisible(h->pos, lbl_806DB540)) {
         for (c = 0; c < 3; c++) {
             Mtx em;
             GXChannel ch(h->joints[c], HSD_JObjGetDObj(h->joints[c]), 0x40000000, 1);

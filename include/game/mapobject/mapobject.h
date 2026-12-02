@@ -52,7 +52,7 @@ void HSD_JObjAnimAll(HSD_JObj *);
 void HSD_JObjDispAll(HSD_JObj *, int, int, int);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void PSVECAdd(const Vec3f *, const Vec3f *, Vec3f *);
-unsigned char fn_80137718(Vec3f *pos, Vec3f *view, float radius);
+unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 }
 
 static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *translate) {

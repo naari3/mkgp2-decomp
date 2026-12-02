@@ -7,12 +7,12 @@ Both assigned auto blobs contain one function and only an 8-byte extab with no a
 ## c13_u19_20261106
 Source: Codex worker c13_u19_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-fn_80183CC4: changing indexed pointer expression d->array+index*(d->stride/4) into v=d->array; v+=index*(d->stride/4) inside a TU-local copy of ReadPosition resolves the vertex-reader load scheduling and GPR homes. Text 96.99299 -> 97.693924, size 1712 and extab8/index12 stay exact. Explicit billboard guard+field stores fixes those rows but adds 4 bytes because other residuals remain; do not keep separately under unchanged-EH rule. Remaining zero-load loop hoist and matrix-address CSE. Whole display-scan inline extraction regresses to 53.03% with extra emitted function/EH; zero/matrix accessors do not prevent CSE.
+DObj_GetBoundingSphere: changing indexed pointer expression d->array+index*(d->stride/4) into v=d->array; v+=index*(d->stride/4) inside a TU-local copy of ReadPosition resolves the vertex-reader load scheduling and GPR homes. Text 96.99299 -> 97.693924, size 1712 and extab8/index12 stay exact. Explicit billboard guard+field stores fixes those rows but adds 4 bytes because other residuals remain; do not keep separately under unchanged-EH rule. Remaining zero-load loop hoist and matrix-address CSE. Whole display-scan inline extraction regresses to 53.03% with extra emitted function/EH; zero/matrix accessors do not prevent CSE.
 
 ## c13_u28_20261106
 Source: Codex worker c13_u28_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1128 B.
 
-fn_80184374: local reader v=d->array; v+=index*(d->stride/4) fixes load timing and scratch GPRs. Replacing Transform(j,&v) with SetupMatrix(j); PSMTXMultVec(&j->_pad_1c[0x28],&v,&v) uses the canonical partial JObj member at matrix offset 0x44 and prevents arithmetic loop hoisting: extra r29 matrix home disappears, frame 0x50->0x40 and EH becomes exact. Remaining plain-local count/cursor/end cycle resolves by declaring n before p/end. Final text1128/extab8/index12 all 100%, source-linked DOL SHA-1 OK. Vertex-run helper extraction emitted out of line and regressed; reverted.
+DObj_ExtendBounds: local reader v=d->array; v+=index*(d->stride/4) fixes load timing and scratch GPRs. Replacing Transform(j,&v) with SetupMatrix(j); PSMTXMultVec(&j->_pad_1c[0x28],&v,&v) uses the canonical partial JObj member at matrix offset 0x44 and prevents arithmetic loop hoisting: extra r29 matrix home disappears, frame 0x50->0x40 and EH becomes exact. Remaining plain-local count/cursor/end cycle resolves by declaring n before p/end. Final text1128/extab8/index12 all 100%, source-linked DOL SHA-1 OK. Vertex-run helper extraction emitted out of line and regressed; reverted.
 
 ## c13_u42_20261106
 Source: Codex worker c13_u42_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -27,7 +27,7 @@ c13_u50: fn_80184F24 TU-local matrix getter returning (MtxPtr)&jobj->_pad_1c[0x2
 ## c16_u56_20261106
 Source: Codex worker c16_u56_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 332 B.
 
-fn_801847DC 0x801847DC (332B): existing traversal body/register allocation was exact; 80.24097% residual came entirely from nullable JObj getter branch layout. Both if (!p) return 0; return field and if (p) return field; return 0 emit load-first blocks. return p == 0 ? 0 : p->field preserves null-first blocks, matching GetChild/GetNext/GetParent including nested parent/next reuse. DNext remains p ? p->next : 0 because its target is load-first. Text332/extab8/index12 all100; sole TU flipped Matching; source-linked full DOL SHA-1 verified.
+JObjTree_GetBounds 0x801847DC (332B): existing traversal body/register allocation was exact; 80.24097% residual came entirely from nullable JObj getter branch layout. Both if (!p) return 0; return field and if (p) return field; return 0 emit load-first blocks. return p == 0 ? 0 : p->field preserves null-first blocks, matching GetChild/GetNext/GetParent including nested parent/next reuse. DNext remains p ? p->next : 0 because its target is load-first. Text332/extab8/index12 all100; sole TU flipped Matching; source-linked full DOL SHA-1 verified.
 
 ## c18_u30_20261107
 Source: Codex worker c18_u30_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -47,7 +47,7 @@ c18_u47 fn_80184928: TU-local DListGetPosition equivalent using src=desc->array;
 ## c18_u67_20261107
 Source: Codex worker c18_u67_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1712 B.
 
-c18_u67 fn_80183CC4: canonical member address &j->_pad_1c[0x28] after each SetupMatrix eliminates cross-call matrix CSE (97.693924 ->99.03505). Guard nonzero billboard mask before switch and explicit ordered component stores restore target guard and 1712B size (99.299065). TU-local ExtendBounds using 0.0f comparisons instead of extern const lbl_806D927C prevents loop-hoisted zero/FPR web, reaches text1712/extab8/index12 all100. Existing sdata2 postprocess maps literal back to UND lbl_806D927C. Matching flag only; no split/header/pool/bridge changes. Source-linked full DOL SHA-1 exact, +1 native /1712B.
+c18_u67 DObj_GetBoundingSphere: canonical member address &j->_pad_1c[0x28] after each SetupMatrix eliminates cross-call matrix CSE (97.693924 ->99.03505). Guard nonzero billboard mask before switch and explicit ordered component stores restore target guard and 1712B size (99.299065). TU-local ExtendBounds using 0.0f comparisons instead of extern const lbl_806D927C prevents loop-hoisted zero/FPR web, reaches text1712/extab8/index12 all100. Existing sdata2 postprocess maps literal back to UND lbl_806D927C. Matching flag only; no split/header/pool/bridge changes. Source-linked full DOL SHA-1 exact, +1 native /1712B.
 
 ## c18_u94_20261107
 Source: Codex worker c18_u94_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1780 B.

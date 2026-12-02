@@ -20,7 +20,7 @@ struct BBox {
 extern "C" {
 extern Vec3 lbl_80495D48[8];
 
-void fn_80189808(BBox *box, int oct) {
+void BBox_EnsureChild(BBox *box, int oct) {
     BBox *c;
     BBox *nb;
     Vec3 lo;
