@@ -19,17 +19,17 @@ extern float lbl_80495994[];
 extern float lbl_80495A94[];
 extern void *OrthoCam_GetView(void);
 extern void *PreviewLight_Get(void);
-extern unsigned char fn_8013BC38(void *rt);
+extern unsigned char CamView_Begin(void *rt);
 extern void PreviewLight_Apply(void *rt);
-extern void fn_8013BBFC(void *rt);
+extern void CamView_SetupLights(void *rt);
 extern void PreviewLight_Deactivate(void *rt);
-extern void fn_8013BB9C(void *rt);
+extern void CamView_End(void *rt);
 extern void OrthoCam_Release(void);
 extern void PreviewLight_Release(void);
 extern int OrthoCam_Acquire(void);
 extern int PreviewLight_Acquire(void);
-extern float fn_8013BA90(void *rt);
-extern float fn_8013BAE8(void *rt);
+extern float CamView_GetFov(void *rt);
+extern float CamView_GetAspect(void *rt);
 extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInitDirect(int a, int b);
 extern void *HSD_CObjGetCurrent(void);
@@ -132,11 +132,11 @@ void ConfettiField::Draw() {
     if (PreviewLight_Get() == 0) {
         return;
     }
-    if (!fn_8013BC38(OrthoCam_GetView())) {
+    if (!CamView_Begin(OrthoCam_GetView())) {
         return;
     }
     PreviewLight_Apply(PreviewLight_Get());
-    fn_8013BBFC(OrthoCam_GetView());
+    CamView_SetupLights(OrthoCam_GetView());
     HSD_StateSetCullMode(0);
     HSD_StateInitDirect(0, 0x40000002);
     HSD_CObjGetViewingMtx(HSD_CObjGetCurrent(), view);
@@ -158,7 +158,7 @@ void ConfettiField::Draw() {
         }
     }
     PreviewLight_Deactivate(PreviewLight_Get());
-    fn_8013BB9C(OrthoCam_GetView());
+    CamView_End(OrthoCam_GetView());
 }
 
 void ConfettiField::Update() {
@@ -186,8 +186,8 @@ void ConfettiField::Update() {
         return;
     }
     rt = OrthoCam_GetView();
-    aspect = fn_8013BAE8(rt);
-    t = tan(lbl_806D786C * fn_8013BA90(rt));
+    aspect = CamView_GetAspect(rt);
+    t = tan(lbl_806D786C * CamView_GetFov(rt));
     if (timer != 0) {
         timer--;
     }

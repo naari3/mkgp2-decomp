@@ -1938,7 +1938,7 @@ c21_u138 TryArmInit: C7Vec v=self->pos; Normalize(&v) replaces default construct
 ## c21_p19_20261108
 Source: Codex worker c21_p19_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c21_p19: __ct__8clKPTrapFv stack-frame residual was a semantic type-size error: GrowFace was opaque 0x48 but fn_80184F24 emits DListQuadInfo (four Vec vertices, flags, two floats = 0x3C), and fn_801234F8 advances input by 0x3C. Reusing canonical DListQuadInfo fixes frame 0xB0 -> target0xA0 and all six frame operands. Include extractor declarations with C linkage and add own GrowAnim(DListQuadInfo*, int) bridge. Text99.05778 ->99.08444; only offset initializer mr r30,r29 vs li r30,0 remains. Owned EH/rodata100. Singleton NM, no safe B cut. Coordinator full build target SHA-1 OK; zero native gain.
+c21_p19: __ct__8clKPTrapFv stack-frame residual was a semantic type-size error: GrowFace was opaque 0x48 but fn_80184F24 emits DListQuadInfo (four Vec vertices, flags, two floats = 0x3C), and ZoneList_Build advances input by 0x3C. Reusing canonical DListQuadInfo fixes frame 0xB0 -> target0xA0 and all six frame operands. Include extractor declarations with C linkage and add own GrowAnim(DListQuadInfo*, int) bridge. Text99.05778 ->99.08444; only offset initializer mr r30,r29 vs li r30,0 remains. Owned EH/rodata100. Singleton NM, no safe B cut. Coordinator full build target SHA-1 OK; zero native gain.
 
 ## c21_p6_20261108
 Source: Codex worker c21_p6_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

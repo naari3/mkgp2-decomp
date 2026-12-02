@@ -102,9 +102,9 @@ unsigned char clAreaData::Contains(Vec3 *pos) {
     return 0;
 }
 
-extern "C" void fn_801235A0(clAreaData *z, clAreaData *add);
+extern "C" void clAreaData_Append(clAreaData *z, clAreaData *add);
 
-extern "C" void fn_801234F8(ZoneList *l, const ZoneSrc *src, int count) {
+extern "C" void ZoneList_Build(ZoneList *l, const ZoneSrc *src, int count) {
     int i;
     for (i = 0; i < count; i++) {
         clAreaData *z;
@@ -116,14 +116,14 @@ extern "C" void fn_801234F8(ZoneList *l, const ZoneSrc *src, int count) {
         if (l->head == 0) {
             l->head = z;
         } else {
-            fn_801235A0(l->head, z);
+            clAreaData_Append(l->head, z);
         }
     }
 }
 
-extern "C" void fn_801235A0(clAreaData *z, clAreaData *add) {
+extern "C" void clAreaData_Append(clAreaData *z, clAreaData *add) {
     if (z->next) {
-        fn_801235A0(z->next, add);
+        clAreaData_Append(z->next, add);
     } else {
         z->next = add;
     }
@@ -225,7 +225,7 @@ ZoneList::~ZoneList() {
 
 ZoneList::ZoneList(const ZoneSrc *src, int count) {
     head = 0;
-    fn_801234F8(this, src, count);
+    ZoneList_Build(this, src, count);
 }
 
 clAreaDataExact::~clAreaDataExact() {

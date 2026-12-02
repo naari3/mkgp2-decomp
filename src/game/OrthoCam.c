@@ -71,21 +71,21 @@ extern void HSD_CObjSetCurrent(void *cobj);
 extern void *Alloc(unsigned int size);
 extern void MemoryManager_TimedFree(void *p);
 
-float fn_8013BA90(CamView *v) {
+float CamView_GetFov(CamView *v) {
     if (v->cobj == 0) {
         return lbl_806D74A0;
     }
     return lbl_806D74A4 * (float)atan(v->c / HSD_CObjGetNear(v->cobj));
 }
 
-float fn_8013BAE8(CamView *v) {
+float CamView_GetAspect(CamView *v) {
     if (v->cobj == 0) {
         return lbl_806D74A0;
     }
     return (v->a - v->b) / (v->d - v->c);
 }
 
-void fn_8013BB1C(CamView *v, float x, float y) {
+void CamView_ShiftFrustum(CamView *v, float x, float y) {
     float dx;
     float dy;
     if (v->cobj) {
@@ -95,7 +95,7 @@ void fn_8013BB1C(CamView *v, float x, float y) {
     }
 }
 
-void fn_8013BB9C(CamView *v) {
+void CamView_End(CamView *v) {
     if (v->active) {
         HSD_CObjEndCurrent();
         if (v->cobj) {
@@ -105,13 +105,13 @@ void fn_8013BB9C(CamView *v) {
     }
 }
 
-void fn_8013BBFC(CamView *v) {
+void CamView_SetupLights(CamView *v) {
     if (v->cobj && v->active) {
         HSD_LObjSetupInit(v->cobj);
     }
 }
 
-int fn_8013BC38(CamView *v) {
+int CamView_Begin(CamView *v) {
     void *cobj = v->cobj;
     if (cobj == 0) {
         return 0;

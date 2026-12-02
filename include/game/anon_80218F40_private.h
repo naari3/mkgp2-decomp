@@ -51,7 +51,7 @@ extern int g_cupId;
 extern int g_longRoundFlag;
 void PreloadResource(int res);
 void ReleaseResource(int res);
-void fn_801208E0(int res, float *w, float *h);
+void SpriteHandle_GetResourceSize(int res, float *w, float *h);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
@@ -120,7 +120,7 @@ struct MinimapHud : MapBase {
         y = lbl_803C4BF8[m][1];
         scale = lbl_806DAF44;
         float w, h;
-        fn_801208E0(resId, &w, &h);
+        SpriteHandle_GetResourceSize(resId, &w, &h);
     }
 };
 

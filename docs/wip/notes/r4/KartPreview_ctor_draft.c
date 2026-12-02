@@ -78,10 +78,10 @@ extern void Object_SetJObjRotationY(void *obj, float r);
 extern void Object_SetJObjRotationX(void *obj, float r);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 extern void *OrthoCam_GetView(void);
-extern void fn_8013BB1C(void *cam, float x, float y);
-extern unsigned char fn_8013BC38(void *cam);
-extern void fn_8013BBFC(void *cam);
-extern void fn_8013BB9C(void *cam);
+extern void CamView_ShiftFrustum(void *cam, float x, float y);
+extern unsigned char CamView_Begin(void *cam);
+extern void CamView_SetupLights(void *cam);
+extern void CamView_End(void *cam);
 extern void OrthoCam_Release(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void __assert(char *file, int line, char *expr);
@@ -215,12 +215,12 @@ void Draw__13clCSKartModelFv(KartPreview *p) {
     if (PreviewLight_Get() == 0) {
         return;
     }
-    fn_8013BB1C(OrthoCam_GetView(), p->view_x, p->view_y);
-    if (!fn_8013BC38(OrthoCam_GetView())) {
+    CamView_ShiftFrustum(OrthoCam_GetView(), p->view_x, p->view_y);
+    if (!CamView_Begin(OrthoCam_GetView())) {
         return;
     }
     PreviewLight_Apply(PreviewLight_Get());
-    fn_8013BBFC(OrthoCam_GetView());
+    CamView_SetupLights(OrthoCam_GetView());
     Object_RenderJObjTree(p->kart, 7);
     Object_RenderJObjTree(p->obj8, 7);
     Object_RenderJObjTree(p->driver, 7);
@@ -229,7 +229,7 @@ void Draw__13clCSKartModelFv(KartPreview *p) {
         Object_DriveAnimMatrix(p->obj24);
         Object_RenderJObjTree(p->obj24, 7);
     }
-    fn_8013BB9C(OrthoCam_GetView());
+    CamView_End(OrthoCam_GetView());
     PreviewLight_Deactivate(PreviewLight_Get());
 }
 

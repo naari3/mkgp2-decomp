@@ -15,7 +15,7 @@
     "SpriteHandle_CreateDefault",
     "SpriteHandle_DrawOnce",
     "SpriteHandle_CreateEx",
-    "fn_801208E0",
+    "SpriteHandle_GetResourceSize",
     "ResEntry_ReleaseAll",
     "ReleaseResource",
     "PreloadResource",
@@ -35,7 +35,7 @@
     "fn_8012223C",
     "fn_801222F0",
     "__dt__11ScopedTimerFv",
-    "fn_8011DC20",
+    "ResEntry_Release",
     "__dt__10AccumTimerFv"
   ],
   "src/game/clCSSceneAttract.cpp": ["__ct__16clCSSceneAttractFiPv", "clCSPartsExplain_Create", "__ct__16clCSPartsExplainFv", "SceneCache_AcquireNormal", "SceneCache_Acquire", "SceneCache_AcquireModel", "SceneCache_AcquireACamera", "LayerList_dtor", "CardBrowseList_ctor", "dtor_80157850", "dtor_801578C8", "__dt__Q216clCSSceneAttract15clTaskInterfaceFv", "clCSPartsSales_Create", "__ct__14clCSPartsSalesFi", "Draw__16clCSSceneAttractFv", "Update__16clCSSceneAttractFv", "Update__14clCSPartsTitleFv", "__dt__16clCSSceneAttractFv", "__ct__16clCSSceneAttractFv", "Release__16clCSSceneAttractFv", "clCSSceneAttract_DebugPrint", "clCSSceneAttract_Create", "__dt__16clCSPartsNamcam2Fv", "Release__16clCSPartsNamcam2Fv", "Draw__16clCSPartsNamcam2Fv", "Update__16clCSPartsNamcam2Fv", "__ct__16clCSPartsNamcam2Fv", "__dt__14clCSPartsRogo2Fv", "Release__14clCSPartsRogo2Fv", "Draw__14clCSPartsRogo2Fv", "Update__14clCSPartsRogo2Fv", "__ct__14clCSPartsRogo2Fii", "RaceScene_LoadModeModel", "RaceScene_ReleasePart", "__dt__15clCSPartsSales2Fv", "Release__15clCSPartsSales2Fv", "Draw__15clCSPartsSales2Fv", "Update__15clCSPartsSales2Fv", "__ct__15clCSPartsSales2FUci", "DrawColoredQuad", "Release__14clCSPartsTitleFv", "__dt__14clCSPartsTitleFv", "Draw__14clCSPartsTitleFv", "Release__16clCSPartsRankingFv", "__dt__16clCSPartsRankingFv", "Update__16clCSPartsRankingFv", "Draw__16clCSPartsRankingFv", "Release__14clCSPartsNamcoFv", "__dt__14clCSPartsNamcoFv", "Update__14clCSPartsNamcoFv", "Draw__14clCSPartsNamcoFv", "Release__17clCSPartsNintendoFv", "__dt__17clCSPartsNintendoFv", "Update__17clCSPartsNintendoFv", "Draw__17clCSPartsNintendoFv", "Release__14clCSPartsSalesFv", "__dt__14clCSPartsSalesFv", "ObjListSetFull_Destroy", "Update__14clCSPartsSalesFv", "fn_80154FB0", "dtor_8015535C", "Draw__14clCSPartsSalesFv", "__dt__13clCSPartsKartFv", "Release__16clCSPartsExplainFv", "__dt__16clCSPartsExplainFv", "Update__16clCSPartsExplainFv", "Draw__16clCSPartsExplainFv", "Release__15clCSPartsNamcamFv", "__dt__15clCSPartsNamcamFv", "Update__15clCSPartsNamcamFv", "Draw__15clCSPartsNamcamFv", "dtor_80082960", "__dt__16clSceneInterfaceFv", "SmallObj_Dtor_VtableA", "dtor_80080330", "SmallObj_Dtor_VtableB", "clACamera_Dtor_WC"],

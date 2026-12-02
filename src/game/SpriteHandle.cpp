@@ -203,7 +203,7 @@ extern void __dt__11ScopedTimerFv();
 void MemoryManager_Free(void *p);
 void TEXReleasePalette(void **pal);
 extern int SpriteHandle_bss_8065B588[600];
-void fn_8011DC20(ResEntry *e);
+void ResEntry_Release(ResEntry *e);
 unsigned char ResourceSlot_Load(ResEntry *e, int id);
 extern void Alloc();
 extern void FUN_8003b120();
@@ -1017,7 +1017,7 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
 #pragma exceptions reset
 #pragma use_lmw_stmw reset
 
-extern "C" void fn_801208E0(int id, float *x, float *y) {
+extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
     if (!IsValidResourceId(id)) {
         float v = g_glyphClipMinXY;
         *y = v;
@@ -1051,7 +1051,7 @@ extern "C" void ResEntry_ReleaseAll(void) {
 /*
  * ReleaseResource is a self-recursive inline: MWCC expands it into itself three
  * levels deep and only calls itself at the fourth. Stub_NoOp_80121c34 (an
- * identity) and fn_8011DC20 (the slot release, strong copy in ResourceSlot.c)
+ * identity) and ResEntry_Release (the slot release, strong copy in ResourceSlot.c)
  * are inlines that hit the depth limit in the inner levels, so their weak
  * out-of-line copies are emitted here and folded by the linker.
  * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
@@ -1060,7 +1060,7 @@ extern "C" void ResEntry_ReleaseAll(void) {
 #pragma exceptions off
 #pragma use_lmw_stmw on
 extern "C" inline int Stub_NoOp_80121c34(int x) { return x; }
-extern "C" inline void fn_8011DC20(ResEntry *r) {
+extern "C" inline void ResEntry_Release(ResEntry *r) {
     if (r->palette != 0 && Stub_NoOp_80121c34(r->id) < 0x2B00) {
         TEXReleasePalette(&r->palette);
     }
@@ -1083,7 +1083,7 @@ extern "C" int ReleaseResource(int id) {
         if (key == e->prev) {
             SpriteHandle_bss_8065B588[i]--;
             if (SpriteHandle_bss_8065B588[i] == 0) {
-                fn_8011DC20(&SpriteHandle_bss_806573E8[i]);
+                ResEntry_Release(&SpriteHandle_bss_806573E8[i]);
             }
             return 1;
         }
