@@ -17,72 +17,7 @@ extern unsigned char lbl_806D7B0C[1];
 extern "C" void MemoryManager_TimedFree(void *p);
 extern "C" void Sprite_Destroy(void *s, int flag);
 
-struct SpriteObj {
-    char pad0[4];
-    int mode;
-    char pad8[4];
-    float fC, f10, f14, f18, f1C, f20;
-};
-struct Tween {
-    unsigned char on;
-    char pad1[3];
-    float from, to, speed, t, value;
-    Tween();
-    float Get() { return value; }
-    void Start(float a, float b, float s) {
-        from = a;
-        to = b;
-        speed = s;
-        t = 0.0f;
-        value = a;
-        on = 1;
-    }
-    void Update() {
-        if (on == 1) {
-            value = from * (1.0f - t) + to * t;
-            t += speed;
-            if (t > 1.0f) {
-                t = 1.0f;
-            }
-        }
-    }
-};
-namespace nsMenuUtil {
-class clMenuNode {
-public:
-    clMenuNode(SpriteObj *s, int d) : sprite(s), delay(d) {
-        active = 0;
-        flag85 = 0;
-        for (int i = 0; i < 5; i++)
-            tw[i].on = 0;
-    }
-    virtual ~clMenuNode();
-    virtual void Update();
-    virtual void Draw();
-    SpriteObj *sprite;
-    int delay;
-    Tween tw[5];
-    unsigned char active;
-    unsigned char flag85;
-    unsigned char pad86[2]; /* tail padding, named so a derived class cannot use it */
-};
-
-/* one resource label */
-class clSpriteNode : public clMenuNode {
-public:
-    clSpriteNode(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)
-        : clMenuNode(0, delay), resId(id), layer(layer_), flip(flip_) {
-        tw[3].Start(x, x, 1.0f);
-        tw[4].Start(y, y, 1.0f);
-    }
-    virtual ~clSpriteNode();
-    virtual void Draw();
-    short resId;
-    char pad8A[2];
-    int layer;
-    unsigned char flip;
-};
-}
+#include "game/types/nsMenuUtil.h"
 typedef nsMenuUtil::clMenuNode PanelItem;
 typedef nsMenuUtil::clSpriteNode PanelIcon;
 struct PanelEntry {
@@ -91,29 +26,7 @@ struct PanelEntry {
     char padD[3];
     float f10, f14, f18, f1c, f20;
 };
-/* The row list and the cursor holder stand in for std::vector<clMenuNode *>
- * and std::auto_ptr<Cursor>: as class templates their out-of-line copies
- * (0x80145F04, 0x80145F9C, at() 0x80146000) come after every ordinary
- * function of the TU. */
-template <class T> struct PtrVector;
-extern "C" void PtrVec_InsertFill(PtrVector<struct nsMenuUtil::clMenuNode *> *v, nsMenuUtil::clMenuNode **pos, int n, nsMenuUtil::clMenuNode *const *val);
-template <class T> struct PtrVecStorage {
-    int cap;
-    int size;
-    T *data;
-    ~PtrVecStorage() { if (data) MemoryManager_TimedFree(data); }
-};
-template <class T> struct PtrVecBase : PtrVecStorage<T> {
-    ~PtrVecBase() {}
-};
-template <class T> struct PtrVector : PtrVecBase<T> {
-    PtrVector() { this->cap = 0; this->size = 0; this->data = 0; }
-    ~PtrVector();
-    T *begin() { return this->data; }
-    T *end() { return this->data + this->size; }
-    void push_back(const T &x) { PtrVec_InsertFill(this, end(), 1, &x); }
-    T &at(unsigned long id);
-};
+#include "game/types/MenuNodeVector.h"
 typedef PtrVector<PanelItem *> EntryVec;
 struct Sprite;
 struct Cursor {
@@ -124,12 +37,6 @@ struct Cursor {
     unsigned char state;
     char pad6[2];
     int timer;
-};
-template <class T> struct ScopedPtr {
-    T *p;
-    ScopedPtr(T *c) : p(c) {}
-    T *operator->() { return p; }
-    ~ScopedPtr() throw();
 };
 typedef ScopedPtr<Cursor> CursorPtr;
 struct clCSPartsTARanking;
@@ -343,119 +250,15 @@ void *memcpy(void *dst, const void *src, unsigned long n);
 float fn_801D8D3C(int cup, int longRound);
 void fn_8019FF6C(Sprite *s, int a);
 }
-struct ResCtrl {
-    int resId;
-    int pad_4;
-    int mode;
-    int pad_c;
-    unsigned char flag;
-    char pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
-    unsigned int colors[4];
-    bool flipX;
-    bool flipY;
-    char pad46[2];
-    int tail[4];
-    ResCtrl();
-    ~ResCtrl() {}
-    void Show(float px, float py, float pz) {
-        flag = 1;
-        x = px;
-        y = py;
-        z = pz;
-    }
-    void SetColor(unsigned int c) {
-        colors[0] = c;
-        colors[1] = c;
-        colors[2] = c;
-        colors[3] = c;
-    }
-};
 extern "C" {
 unsigned long strlen(const char *s);
 char *strcpy(char *d, const char *s);
 }
 
-struct ExcStrRef {
-    char *ptr;
-    unsigned long *refs;
-    ExcStrRef(void *p) { SharedPtr_Init(this, p); }
-    ~ExcStrRef();
-};
-struct ExcStr {
-    ExcStrRef value;
-    ExcStr(const char *s) : value(FUN_8003b120(strlen(s) + 1)) {
-        strcpy(value.ptr, s);
-    }
-};
-namespace std {
-struct exception {
-    exception() {}
-    virtual ~exception() {}
-    virtual const char *what() const;
-};
-struct logic_error : exception {
-    ExcStr msg;
-    logic_error(const char *s) : msg(s) {}
-    virtual const char *what() const;
-};
-struct out_of_range : logic_error {
-    out_of_range(const char *s) : logic_error(s) {}
-};
-
-}
 using namespace std;
-
-template <class T> ScopedPtr<T>::~ScopedPtr() throw() { delete p; }
-template <class T> PtrVector<T>::~PtrVector() {}
-/* fakematch: explicit instantiation. The target inlines both destructors
- * into ~clCSPartsTARanking yet keeps their out-of-line copies after every
- * ordinary function (0x80145F04, 0x80145F9C); in-class inline definitions
- * put the copies right after the first constructor instead.
- * Natural: probably in-class inline members (std::auto_ptr / std::vector),
- * with a placement rule not found yet (docs/notes/msl_cpp.md, "Open"). */
-template struct PtrVector<PanelItem *>;
-template struct ScopedPtr<Cursor>;
-template <class T> T &PtrVector<T>::at(unsigned long id) {
-    if (id >= this->size) {
-        throw out_of_range("vector::at index out of range");
-    }
-    return this->data[id];
-}
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
-
-extern "C++" void nsMenuUtil::clSpriteNode::Draw()
-{
-    ResCtrl rc;
-    rc.resId = resId;
-    rc.Show(tw[3].Get(), tw[4].Get(), 1.0f);
-    if (tw[0].on == 1) {
-        rc.SetColor(0xFFFFFF00 | ((int)(255.0f * tw[0].Get()) & 0xFF));
-    }
-    float sx = 1.0f;
-    float sy = 1.0f;
-    if (tw[1].on == 1) {
-        sx = tw[1].Get();
-    }
-    if (tw[2].on == 1) {
-        sy = tw[2].Get();
-    }
-    rc.scaleX = sx;
-    rc.scaleY = sy;
-    if (flip) {
-        rc.tail[0] = 1;
-        rc.tail[1] = 4;
-        rc.tail[2] = 1;
-    }
-    fn_8011FAFC(&rc, layer);
-}
-
-
-extern "C++" nsMenuUtil::clMenuNode::~clMenuNode() {
-    Sprite_Destroy(sprite, 1);
-}
 
 extern "C++" void nsMenuUtil::clMenuNode::Update() {}
 
