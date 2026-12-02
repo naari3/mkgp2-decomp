@@ -1546,7 +1546,7 @@ config.libs = [
             Object(Matching, "game/anon_801FD320_m2.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
             Object(Matching, "game/anon_801FE3BC.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr", "-sym on"], mw_version="GC/2.6"),
             Object(Matching, "game/clFloatCntSchedule.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr", "-sym on"], mw_version="GC/2.6"),
-            Object(Matching, "game/anon_801FEBD8.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-use_lmw_stmw on", "-inline deferred,auto", "-rostr"], mw_version="GC/2.6"),
+            Object(Matching, "game/anon_801FEBD8.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-use_lmw_stmw on", "-inline deferred,auto", "-rostr", "-sym on"], mw_version="GC/2.6"),
             Object(Matching, "game/anon_80202148.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             MslObject(Matching, "game/clMnPopup.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr", *cflags_msl_cpp], mw_version="GC/2.6"),
             Object(Matching, "game/anon_80203EA0_m2.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline noauto", "-rostr"], mw_version="GC/2.6"),

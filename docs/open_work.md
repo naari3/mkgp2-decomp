@@ -814,10 +814,9 @@ Tried without result this round:
     NamCamFlow's ~clMnTaskManager).
   - clItemBoxManager: the merged `_p5` text is not in a shape to try the
     header rules yet (two weak copies of the list dtors, ~teSingleton last).
-  - anon_801FEBD8: with the plain VHolder template every holder dtor is in
-    place except VHolder<CcScene>/<CcLObjList>, which the target generates
-    after ~clMnHandleFont (before clMnBackTask::Draw); ours after the
-    clMnBackTask ctor, the only out-of-line user.
+  - anon_801FEBD8: solved 12-02 (n3): plain VHolder template for every
+    holder but CcScene/CcLObjList, whose destructors are defined in an
+    included file between clMnBackTask::Draw and ~clMnHandleFont; -sym on.
   - RaceHud_80147470_tail: solved 12-02 (n3) with -sym on and two included
     files: `Delete` (non-inline, generated first) with an inline HText
     constructor (flushed after the HudResSet constructor), and the inline

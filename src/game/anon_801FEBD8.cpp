@@ -127,26 +127,6 @@ inline void VHolder<CcScene>::Reset(CcScene *q) throw() {
     }
 }
 
-/* MWCC deferred code generation emits definitions in reverse source order. */
-VHolder<CcScene>::~VHolder() throw() {
-    delete p;
-}
-
-VHolder<CcLObjList>::~VHolder() throw() {
-    delete p;
-}
-
-VHolder<clMnHandleFont>::~VHolder() throw() {
-    delete p;
-}
-
-VHolder<clMnPedalFontRight>::~VHolder() throw() {
-    delete p;
-}
-
-VHolder<clMnPedalFontLeft>::~VHolder() throw() {
-    delete p;
-}
 
 clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new FlowFaderF(lbl_806DA880)) {
     const char *name = lbl_803C0064[0];
@@ -211,6 +191,8 @@ void clMnBackTask::Draw() {
         self->scene.p->Finish();
     }
 }
+
+#include "src/game/anon_801FEBD8_holders.inc"
 
 clMnHandleFont::~clMnHandleFont() {
 }

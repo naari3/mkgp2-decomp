@@ -30,26 +30,8 @@ struct clMnPedalFontLeft;
 struct clMnPedalFontRight;
 struct clMnHandleFont;
 
-template <> struct VHolder<clMnPedalFontLeft> {
-    clMnPedalFontLeft *p;
-    VHolder() : p(0) {}
-    VHolder(clMnPedalFontLeft *q) : p(q) {}
-    ~VHolder() throw();
-};
 
-template <> struct VHolder<clMnPedalFontRight> {
-    clMnPedalFontRight *p;
-    VHolder() : p(0) {}
-    VHolder(clMnPedalFontRight *q) : p(q) {}
-    ~VHolder() throw();
-};
 
-template <> struct VHolder<clMnHandleFont> {
-    clMnHandleFont *p;
-    VHolder() : p(0) {}
-    VHolder(clMnHandleFont *q) : p(q) {}
-    ~VHolder() throw();
-};
 
 
 extern "C" {
