@@ -1,10 +1,12 @@
-int PcbConn_RecycleIfOver(int *conn)
+#include "game/types/PcbConnView.h"
+
+int PcbConn_RecycleIfOver(PcbConnView *conn)
 {
-    if (conn[3] != 10) {
+    if (conn->state != 10) {
         return 0;
     }
 
-    conn[3] = 2;
-    conn[14] = 0;
+    conn->state = 2;
+    conn->closeCount = 0;
     return 1;
 }

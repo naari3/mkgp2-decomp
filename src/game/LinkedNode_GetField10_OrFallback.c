@@ -5,7 +5,7 @@
 HSD_JObj *LinkedNode_GetField10_OrFallback(Normal3DView *self, HSD_JObj *target)
 {
     if (target == 0) {
-        target = self->root;
+        target = self->jobj;
     }
     if (target == 0) {
         return 0;

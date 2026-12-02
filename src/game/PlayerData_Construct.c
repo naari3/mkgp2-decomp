@@ -56,7 +56,7 @@ void PlayerData_Construct(PlayerDataReset *self, int character, int count, int b
     int value, int coins, unsigned char allItems) {
     const ConstructPool *pool = &lbl_8039C718;
     strcpy((char *)self->name, PlayerData_Construct_data_8049B608[character][isJapanese()]);
-    *(unsigned short *)((unsigned char *)self + 0xE) = value;
+    self->wins = value;
     self->coinMilage = coins;
     self->field1B0 = special;
     if (freePlay == 1) self->speed = 0;

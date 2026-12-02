@@ -1,4 +1,6 @@
-void Object_SetByte48(void *object, unsigned char value)
+#include "game/types/ObjectJObjView.h"
+
+void Object_SetByte48(ObjectJObjView *object, unsigned char value)
 {
-    *(unsigned char *)((char *)object + 0x48) = value;
+    object->flag48 = value;
 }

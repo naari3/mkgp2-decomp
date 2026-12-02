@@ -5,7 +5,8 @@
 typedef struct PlayerDataReset {
     unsigned short name[6];
     unsigned char mode, character;
-    unsigned char prefix0E[0xA8-0x0E];
+    unsigned short wins;
+    unsigned char prefix10[0xA8-0x10];
     unsigned char unlockFlags[0x79];
     unsigned char remapFlags[0x69];
     unsigned char align18A[2];
