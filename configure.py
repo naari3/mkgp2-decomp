@@ -2902,6 +2902,20 @@ def _inject_sdata2_postprocess(config: ProjectConfig) -> None:
     build_ninja.write_text("".join(lines), encoding="utf-8")
 
 
+def _no_source_edge_yet(text: str, tu: str) -> bool:
+    """True when build.ninja has no compile edge for `tu` at all.
+
+    That is the first configure after a unit was added or renamed: the objects
+    dtk split writes (and with them the unit list) are still the old ones.
+    Ninja then runs SPLIT and regenerates build.ninja, and that second
+    configure sees the edge. Asserting here instead made every CI run fail
+    after a unit in one of the lists below was renamed (2026-12-02), because
+    CI starts from a cached build directory.
+    """
+    name = tu.rsplit("/", 1)[-1]
+    return f"/{name}.o: " not in text and f"\\{name}.o: " not in text
+
+
 def _inject_jvs_metrics_ctor_bridge() -> None:
     """Use symbol-only ctor bridging for this EH-free three-member TU.
 
@@ -2927,7 +2941,9 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
         target = f"build build\\GNLJ82\\src\\game\\{tu.replace('/', chr(92))}.o: mwcc_sjis_extab"
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/game/{tu}.o: mwcc_sjis_extab"
-        assert target in text
+        if _no_source_edge_yet(text, tu):
+            continue
+        assert target in text, target
         text = text.replace(target, target.replace("mwcc_sjis_extab", "mwcc_sjis_ctor_bridge"), 1)
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
@@ -2935,7 +2951,9 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
         target = f"build build\\GNLJ82\\src\\{tu.replace('/', chr(92))}.o: mwcc_sjis "
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/{tu}.o: mwcc_sjis "
-        assert target in text
+        if _no_source_edge_yet(text, tu):
+            continue
+        assert target in text, target
         text = text.replace(target, target.replace("mwcc_sjis ", "mwcc_sjis_ctor_bridge "), 1)
     text = text[:start] + rule + "\n" + text[start:]
     build_ninja.write_text(text, encoding="utf-8")
