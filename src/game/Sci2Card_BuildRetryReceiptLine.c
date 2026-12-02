@@ -1945,9 +1945,9 @@ extern const char *lbl_803FFDF0_p19[10];
 
 
 extern char lbl_805AC5A4_p19[64];
-extern int fn_801D5E80(PlayerData *);
-extern int fn_801D5DE8(PlayerData *);
-extern unsigned char fn_801D5F40(PlayerData *);
+extern int PlayerData_CountItems(PlayerData *);
+extern int PlayerData_GetItemTotal(PlayerData *);
+extern unsigned char PlayerData_HasExtraItem(PlayerData *);
 extern int ItemAlias_DestToSource(int, unsigned char *);
 
 
@@ -1982,15 +1982,15 @@ const char *hundreds;
 const char *tens;
 const char *ones;
 player = &g_playerData;
-count = fn_801D5E80(player);
-if (count >= fn_801D5DE8(&g_playerData)) {
+count = PlayerData_CountItems(player);
+if (count >= PlayerData_GetItemTotal(&g_playerData)) {
 if (isJapanese() == 0) return (char *)receiptEnglish[6];
 else return (char *)receiptJapanese[6];
 }
-extra = fn_801D5F40(player);
+extra = PlayerData_HasExtraItem(player);
 ordinary = 0;
 special = 0;
-remaining = fn_801D5DE8(player) - count;
+remaining = PlayerData_GetItemTotal(player) - count;
 if (player->lastGetItem != 0x7F) {
 int itemClass = Receipt_ItemClass(g_playerData.lastGetItem);
 if (itemClass >= 0 && itemClass <= 1) ordinary = 1;

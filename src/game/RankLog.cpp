@@ -100,7 +100,7 @@ extern const float lbl_806D4DD4;
 
 extern PlayerData g_playerData;
 extern PlayerData RankLog_bss_805D2F40;
-extern void fn_801D5DD0(PlayerData *p);
+extern void PlayerData_IncPlayCount(PlayerData *p);
 extern RankEntry *RaceResult_GetRankEntry(int i);
 extern void DebugPrintf(const char *fmt, ...);
 void DetermineTitle(unsigned char arg);
@@ -888,7 +888,7 @@ void TitleStats_CaptureRoundContext(void *self, int v, float f)
 
 void PlayerData_RefreshDerivedStats(void)
 {
-    fn_801D5DD0(&g_playerData);
+    PlayerData_IncPlayCount(&g_playerData);
 }
 
 void RankLog_OnRoundComplete(void)

@@ -62,7 +62,7 @@ void ChoicePanel_Close(void *); void fn_80232284(ItemMsgWnd *, float);
 void fn_801FE27C(int); void fn_801FE390(); void fn_801FE348();
 void *ItemDisplay_GetOrCreate(); void fn_8020AAD4(void *);
 void fn_8023CFC8(void *); void card_save_trigger(int);
-void fn_801D919C(void *); unsigned char fn_801D5F40(void *);
+void fn_801D919C(void *); unsigned char PlayerData_HasExtraItem(void *);
 void clFlowKart_SetupTextLayout(void *, int);
 }
 static inline unsigned char IsCreditOnly() {
@@ -195,7 +195,7 @@ purchase:
     self->state = 6; self->subState = 1;
     card_save_trigger(0);
     if (*(int *)self->window.p) fn_801D919C(self->window.p);
-    if (fn_801D5F40(&g_playerData) == 1) clFlowKart_SetupTextLayout(self->window.p, 1);
+    if (PlayerData_HasExtraItem(&g_playerData) == 1) clFlowKart_SetupTextLayout(self->window.p, 1);
     else clFlowKart_SetupTextLayout(self->window.p, 0);
 }
 

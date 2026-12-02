@@ -9,7 +9,7 @@ extern "C" {
 extern void *__vt__8clResult[];
 extern unsigned char lbl_806D17F1,lbl_806D17F2;
 void fn_801F98CC(); void fn_8020F220();
-void fn_801D5DB4(PlayerData *,int); void SetKartVariantOnPlayer(PlayerData *,int);
+void PlayerData_SetVariant(PlayerData *,int); void SetKartVariantOnPlayer(PlayerData *,int);
 }
 struct HudMode : GameModeBase {
     int mode; void *scene; HudModeDisplay *display;
@@ -17,7 +17,7 @@ struct HudMode : GameModeBase {
         vt=__vt__8clResult; mode=0; scene=0;
         display=new HudModeDisplay(0);
         fn_801F98CC(); fn_8020F220();
-        fn_801D5DB4(&g_playerData,g_characterId);
+        PlayerData_SetVariant(&g_playerData,g_characterId);
         SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
         fn_8024F43C(fn_8024F588());
         lbl_806D17F0=0; lbl_806D17F2=0; lbl_806D17F1=0;
