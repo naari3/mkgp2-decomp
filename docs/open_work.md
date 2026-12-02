@@ -1135,6 +1135,20 @@ Tried without result this round:
 The PC port benefits most from the first row (each real class removes a
 piece of the port's C++ ABI bridge) and from typed members.
 
+- PlayerData (12-02, lane 2): g_playerData is `PlayerData` everywhere
+  (include/game/types/PlayerData.h). Layout rules learnt from the whole
+  record copies (CardRW_DataRepair_Page, card_force_backup_now,
+  card_save_trigger, RankLog_InitStartRace, the shadow load): at most 42
+  top-level members (a C++ copy of a struct with more becomes an
+  out-of-line `__as`), padding left unnamed, the name is one 12-byte array,
+  and 0x14..0x28 are plain members (a sub-struct changes the copy). The
+  header must be read as C++ in mixed TUs (`#pragma cplusplus on` around
+  the include), or the copy is a block copy. Still separate: the hand
+  fakematches in CardSave_Tick_CaptureAndStart and card_read_state_machine
+  (g_playerData_p23; the natural copy gives a different block split),
+  anon_8021BC44Types (TaEntry at 0x14 copied as one struct) and the
+  PlayerProgress pointer steps in fn_801D670C/676C.
+
 ### Who is on what (2026-12-01 15:12Z)
 
 The unit-claim issues stay the only lock; this table only says where a
