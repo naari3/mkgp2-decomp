@@ -7549,7 +7549,7 @@ extern int g_voiceQueueHead;
 extern int g_voiceQueueTail;
 extern OSTime g_voiceLastTime;
 extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
-typedef struct RaceVoiceEntry_p47 {
+typedef struct RaceVoiceEntry {
 unsigned char present;
 unsigned char silent;
 unsigned char pad02[2];
@@ -7576,15 +7576,15 @@ unsigned char overtaken;
 unsigned char pad55[0xB];
 RaceVoiceRival *rival;
 unsigned char f64, pad65[3];
-} RaceVoiceEntry_p47;
-extern RaceVoiceEntry_p47 g_raceEntryArray_p47[8];
+} RaceVoiceEntry;
+extern RaceVoiceEntry g_raceEntryArray_p47[8];
 extern int g_gameMode;
 
 extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_taMinLapPlayerIndex;
 extern unsigned int g_voiceTickCounter;
-extern unsigned char fn_801A1BD0_p47(float *line, RaceVoiceEntry_p47 *entry);
+extern unsigned char fn_801A1BD0_p47(float *line, RaceVoiceEntry *entry);
 extern unsigned char KartItem_GetByte_f4(void *item);
 extern unsigned char KartItem_GetBoostArmedAndTimer(void *item, float *timer);
 static inline short RaceVoice_Character_p47(RaceVoiceData *data, int character, int id) {
@@ -7624,7 +7624,7 @@ return 0;
 }
 return 1;
 }
-static inline RaceVoiceEntry_p47 *RaceVoice_FindByRank_p47(int rank) {
+static inline RaceVoiceEntry *RaceVoice_FindByRank_p47(int rank) {
 int i;
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray_p47[i].id != -1 && g_raceEntryArray_p47[i].player == rank) {
@@ -7663,7 +7663,7 @@ extern float fn_801A1828_p47(void *, void *);
 extern int lbl_806D1778;
 extern unsigned int g_bgmStateTimeHi_p47, g_bgmStateTimeLo;
 extern float lbl_806D1788;
-static inline void *ItemVoice_Kart(RaceVoiceEntry_p47 *entry) {
+static inline void *ItemVoice_Kart(RaceVoiceEntry *entry) {
 return *(void **)entry->pad44;
 }
 static inline short ItemVoice_BaseItem(short item) {
@@ -7717,18 +7717,18 @@ return -1;
 static inline float ItemVoiceLength801B(VoiceItemData *data, short voice) {
 return lbl_806D9838 + (g_voicePlayCountTable[0x1C5].length + g_voicePlayCountTable[voice].length);
 }
-static inline short ItemVoiceCharacterForEntry(RaceVoiceData *data, const RaceVoiceEntry_p47 *entry) {
+static inline short ItemVoiceCharacterForEntry(RaceVoiceData *data, const RaceVoiceEntry *entry) {
 return RaceVoice_Character_p47(data, entry->character, entry->id);
 }
-static inline RaceVoiceEntry_p47 *MarkItemEntry(int kart, int item) {
-RaceVoiceEntry_p47 *active;
+static inline RaceVoiceEntry *MarkItemEntry(int kart, int item) {
+RaceVoiceEntry *active;
 (active = &g_raceEntryArray_p47[kart])->present = 1;
 active->kind = item;
 return active;
 }
 static inline void FindNearestVoiceKart801B(int *chosen) {
 int i;
-RaceVoiceEntry_p47 *e;
+RaceVoiceEntry *e;
 float distance;
 float best;
 best = 10000.0f;
@@ -7747,7 +7747,7 @@ best = distance;
 #pragma use_lmw_stmw on
 int fn_801B4548(int kart, int item) {
 VoiceItemData *data = (VoiceItemData *)&(*(RaceVoiceData *)&lbl_80496C38);
-RaceVoiceEntry_p47 *active;
+RaceVoiceEntry *active;
 VoiceItemMap *maps;
 int nearest;
 int category;
