@@ -5084,8 +5084,6 @@ extern unsigned char lbl_80598A60[];
 }
 
 
-#pragma inline_depth(12)
-#pragma inline_max_size(1000)
 /* fakematch (permuter): retain the slot and rank temporaries when the default
  * course reset is inlined. natural: call the course reset with cup 1. */
 #pragma opt_dead_assignments off

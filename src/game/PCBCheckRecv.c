@@ -216,7 +216,6 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
 }
 
 #pragma push
-#pragma optimize_for_size on
 /* Only fields observed by SendToAllPeers. */
 typedef struct SendPeerSlot {
     BITFIELDS3(unsigned char unusedHead:1, unsigned char role:3, unsigned char unusedLow:4)

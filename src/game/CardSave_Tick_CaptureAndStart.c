@@ -1,7 +1,6 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* Card save tick: captures g_playerData into the backup shadow and starts the save. */
-#pragma inline_max_size(1000)
 C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on

@@ -2,11 +2,9 @@
 #include "libc/stddef.h"
 #include "game/kartmove/collision_private.h"
 
-#pragma fp_contract off
 static inline float LengthSquared(const CollisionVec& v) {
     return v.z*v.z + (v.x*v.x + v.y*v.y);
 }
-#pragma fp_contract on
 static inline void Normalize(CollisionVec& v) {
     float len = LengthSquared(v);
     len = MathInline_sqrtf(len);
@@ -95,14 +93,12 @@ struct CollisionMatrix {
         for (int i = 0; i < 16; ++i) kart->matrix[i] = out[i];
     }
 };
-#pragma fp_contract off
 static inline float PlainDot(const CollisionVec& a, const CollisionVec& b) {
     float x = a.x*b.x;
     float y = a.y*b.y;
     float z = a.z*b.z;
     return z + (x + y);
 }
-#pragma fp_contract on
 static inline void RemoveNormal(Vec3& v, const Vec3& n) {
     float dot = v.z*n.z + (v.x*n.x + v.y*n.y);
     v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;

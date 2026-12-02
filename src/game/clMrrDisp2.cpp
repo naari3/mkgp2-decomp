@@ -223,7 +223,6 @@ extern "C" void fn_802437AC(clMrrDisp2 *self, RivalPath *path) {
 }
 
 #pragma push
-#pragma fp_contract off
 static inline void SetPosition(clMrrFace *p, float x, float y) { p->x = x; p->y = y; }
 
 static inline float AddOffset(float value, float offset) {

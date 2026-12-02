@@ -2503,7 +2503,6 @@ int difference_p0 = AI_GetLapDifference_p0(ctrl_p0);
 return AI_CalcLapSpeedBonus_p0(kart_p0, g_totalLaps_p0 - lap_p0, difference_p0, rank_p0);
 }
 
-#pragma opt_propagation off
 
 extern int fn_801DC69C_p0(int);
 extern int fn_801DC6CC_p0(int);

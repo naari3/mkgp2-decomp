@@ -2841,7 +2841,6 @@ void NameEntry::Commit() {
 }
 
 #pragma push
-#pragma inline_max_size(100000)
 void NameEntry::Update() {
     int vert;
     int c;

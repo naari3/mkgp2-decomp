@@ -2043,7 +2043,6 @@ return lbl_806CF0D0_p13;
 /* ==== game/CardForceBackup.c (0x80098e50) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-#pragma inline_max_size(1000)
 
 
 C_REGION_END

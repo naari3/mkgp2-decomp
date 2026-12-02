@@ -457,7 +457,6 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     RenderObj_ItemStateMachine_Timed(self->driver.p, 0, 0.0f, 0.0f);
 }
 
-#pragma inline_max_size(10000)
 
 /* ---- definitions, highest address first (-inline deferred) ---- */
 nsFlowBtPlease::clPlayerPlate::~clPlayerPlate() {}

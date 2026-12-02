@@ -269,12 +269,10 @@ static inline int CharacterOrder(int id) {
     if (id == 4) return 12;
     return 0;
 }
-#pragma fp_contract off
 static inline float SlideX(int offset, float x) {
     float slide = lbl_806DB8D4 * (offset * lbl_806DB918);
     return slide + x;
 }
-#pragma fp_contract reset
 static inline RefillSingleton *GetRefillSingleton() {
     return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new RefillSingleton);
 }

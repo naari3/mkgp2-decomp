@@ -4,7 +4,6 @@ extern "C" int lbl_804EC568[32];
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 int fn_80209AC4(int a, int b) {
     if (!CardOK()) {
         return 0;

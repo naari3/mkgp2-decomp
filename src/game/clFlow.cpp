@@ -148,7 +148,6 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 #pragma use_lmw_stmw on
 C_REGION_END
 #pragma cplusplus on
-#pragma optimize_for_size on
 void *operator new(size_t);
 void operator delete(void *) throw();
 struct SceneBase_p17 {
@@ -553,7 +552,6 @@ fn_801B7CD0_p17(0);
 CourseSetFlag(fn_801DAEC0_p17());
 CourseSetFlag(fn_801DAEC0_p17()+0x12);
 }
-#pragma optimize_for_size reset
 #pragma cplusplus reset
 C_REGION_BEGIN
 #pragma use_lmw_stmw reset

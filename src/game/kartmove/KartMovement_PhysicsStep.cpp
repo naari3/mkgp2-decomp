@@ -46,14 +46,12 @@ static inline void Scale(Vec3 &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 static inline void Add(Vec3 &v, const Vec3 &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
 static inline void Sub(Vec3 &v, const Vec3 &b) { v.x -= b.x; v.y -= b.y; v.z -= b.z; }
 static inline void Copy(Vec3 &v, const Vec3 &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
-#pragma fp_contract off
 static inline float Dot(const Vec3 &a, const Vec3 &b) {
     float x = a.x*b.x;
     float y = a.y*b.y;
     float z = a.z*b.z;
     return z + (x+y);
 }
-#pragma fp_contract reset
 static inline float Abs(float v) { return __fabs(v); }
 static inline void Clear(Vec3 &v) { v.x = lbl_806D96D0; v.y = lbl_806D96D0; v.z = lbl_806D96D0; }
 
@@ -73,13 +71,11 @@ static inline void ProjectAdd(Vec3 &v, const Vec3 &b) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] += (&b.x)[i];
 }
 
-#pragma fp_contract off
 static inline float ProjectionDot(float zProduct, const Vec3 &delta, const Vec3 &normal) {
     float xProduct = delta.x * normal.x;
     float yProduct = delta.y * normal.y;
     return zProduct + (xProduct + yProduct);
 }
-#pragma fp_contract reset
 
 static inline void ProjectOntoGround(InitVec &delta, MovementInit *k,
                                      float x, float y, float z, float normalY, float normalZ) {

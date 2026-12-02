@@ -142,7 +142,6 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     }
     field2c = 0.7f; field30 = 0;
 }
-#pragma ppc_unroll_instructions_limit on
 
 struct SpeedCurveTbl {
     CurveKey *keys;

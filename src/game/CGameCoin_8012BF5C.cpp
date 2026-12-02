@@ -1110,7 +1110,6 @@ static inline void Shell_AttachToJoint(CoinShell *self) {
 }
 
 #pragma push
-#pragma inline_max_size(10000)
 #pragma inline_max_total_size(100000)
 /* Coin game update and its inline helpers. */
 struct CoinCourseParams {
