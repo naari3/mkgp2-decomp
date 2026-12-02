@@ -16,10 +16,10 @@ extern BackupData g_backupData;
 
 
 extern unsigned char g_cardCmdBusy, g_cardCmdResult, lbl_806D1225, lbl_806D1248;
-extern unsigned char lbl_806D1228, g_cardEjected, lbl_806CF0D4;
+extern unsigned char g_abortReceiptPending, g_cardEjected, lbl_806CF0D4;
 extern unsigned int g_cardSaveStartTick;
 extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
-extern int lbl_806D124C, g_cardCmdSubStep, lbl_806CF0E8;
+extern int lbl_806D124C, g_cardCmdSubStep, g_receiptErrorSource;
 unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
 unsigned char card_rw_state_machine(void);
@@ -58,7 +58,7 @@ unsigned char card_save_trigger(unsigned char mode)
     if (mode == 1) {
         CaptureSnapshot();
         g_playerData.update = 1;
-        if (lbl_806D1228 != 1) {
+        if (g_abortReceiptPending != 1) {
             g_cardSaveStartTick = OSGetTick();
             g_cardPrintErrorCode = 0;
             g_cardCmdBusy = 1;
@@ -90,7 +90,7 @@ unsigned char card_save_trigger(unsigned char mode)
         PlayerData_GrantSpecialItems(&g_playerData, a, b, c, 0);
         CaptureSnapshot();
     }
-    lbl_806CF0E8 = 3;
+    g_receiptErrorSource = 3;
     return 1;
 }
 }

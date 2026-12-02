@@ -8329,8 +8329,8 @@ extern double cos(double), sin(double);
 struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
 struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
 extern struct FlashVectors lbl_8030E598_p27;
-extern signed char FlashFadeOverlay_Draw_bss_806D0F8C;
-extern float FlashFadeOverlay_Draw_bss_806D0F88;
+extern signed char g_flashUpAngleInit;
+extern float g_flashUpAngle;
 
 #pragma exceptions on
 
@@ -8351,13 +8351,13 @@ GXSetProjection(projection, (GXProjectionType)1);
 GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
 GXSetScissor(0, 0, 640, 480);
 eye = vectors->eye;
-if (!FlashFadeOverlay_Draw_bss_806D0F8C) {
-FlashFadeOverlay_Draw_bss_806D0F88 = 90.0f;
-FlashFadeOverlay_Draw_bss_806D0F8C = 1;
+if (!g_flashUpAngleInit) {
+g_flashUpAngle = 90.0f;
+g_flashUpAngleInit = 1;
 }
 up = vectors->up;
-up.x = (float)cos((float)(0.017453292519943295 * FlashFadeOverlay_Draw_bss_806D0F88));
-up.y = -(float)sin((float)(0.017453292519943295 * FlashFadeOverlay_Draw_bss_806D0F88));
+up.x = (float)cos((float)(0.017453292519943295 * g_flashUpAngle));
+up.y = -(float)sin((float)(0.017453292519943295 * g_flashUpAngle));
 target = vectors->target;
 C_MTXLookAt(view, &eye, &up, &target);
 GXLoadPosMtxImm(view, 0);

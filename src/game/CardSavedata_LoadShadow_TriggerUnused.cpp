@@ -1,7 +1,7 @@
 #pragma inline_max_size(10000)
 #include "game/CardLoadShadowMatchPrivate.h"
 extern "C" {
-extern unsigned char lbl_806D1228, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;
+extern unsigned char g_abortReceiptPending, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;
 extern unsigned int g_cardSaveStartTick;
 extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
 unsigned int OSGetTick(void);
@@ -13,7 +13,7 @@ unsigned char CardSavedata_LoadShadow_TriggerUnused(void)
     /* Restore the saved fields, including both unlock flag arrays. */
     PlayerData *source = &g_backupData.player;
     g_playerData = *source;
-    if (lbl_806D1228 != 1) {
+    if (g_abortReceiptPending != 1) {
         g_cardSaveStartTick = OSGetTick();
         g_cardPrintErrorCode = 0;
         g_cardCmdBusy = 1;

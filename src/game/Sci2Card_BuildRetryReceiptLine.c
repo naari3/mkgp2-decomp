@@ -148,16 +148,16 @@ extern int Sci2Card_BuildRetryReceiptLine(int line);
 unsigned char Sci2Card_PrintReceipt_PollState(void);
 unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry);
 extern int g_cardPrintErrorCode;
-extern int lbl_806CF0DC;
-extern int lbl_806CF0E0;
+extern int g_registerReceiptStep;
+extern int g_abortReceiptStep;
 extern int g_cardCmdRetriesLeft;
-extern int lbl_806CF0E8;
+extern int g_receiptErrorSource;
 extern int lbl_806CF0EC;
 extern int g_cardUnpackStatus;
 extern int lbl_806D1218;
 extern unsigned char lbl_806D121C;
-extern unsigned char lbl_806D1228;
-extern unsigned char lbl_806D1229;
+extern unsigned char g_abortReceiptPending;
+extern unsigned char g_registerReceiptPending;
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
 extern int lbl_806D123C;
@@ -857,7 +857,7 @@ if (g_cardPrintErrorCode != 0 && g_cardPrintErrorCode != 1) {
 g_cardCmdStep--;
 return 0;
 }
-lbl_806CF0E8 = 3;
+g_receiptErrorSource = 3;
 g_cardCmdSubStep = 5;
 g_cardRwSubState = 2;
 return 1;
@@ -1044,7 +1044,7 @@ unsigned char card_rw_state_machine_short(void)
         g_cardCmdStep++;
         /* fall through */
     case 2:
-        CardSM_ReceiptStart(lbl_806CF0E8, lbl_806CF0D4 != 1, 0);
+        CardSM_ReceiptStart(g_receiptErrorSource, lbl_806CF0D4 != 1, 0);
         g_cardCmdStep++;
         /* fall through */
     case 3:
@@ -1062,7 +1062,7 @@ unsigned char card_rw_state_machine_short(void)
             }
         }
 
-        lbl_806CF0E8 = 3;
+        g_receiptErrorSource = 3;
         g_cardCmdSubStep = 5;
         g_cardCmdStep++;
         return 1;
@@ -1099,7 +1099,7 @@ unsigned char card_rw_state_machine(void)
         g_cardCmdStep++;
         /* fall through */
     case 2:
-        CardSM_ReceiptStart(lbl_806CF0E8, lbl_806CF0D4 != 1, 0);
+        CardSM_ReceiptStart(g_receiptErrorSource, lbl_806CF0D4 != 1, 0);
         g_cardCmdStep++;
         /* fall through */
     case 3:
@@ -1144,7 +1144,7 @@ unsigned char card_rw_state_machine(void)
                 g_cardCmdStep--;
                 return 0;
             }
-            lbl_806CF0E8 = 3;
+            g_receiptErrorSource = 3;
             g_cardCmdSubStep = 5;
             g_cardRwSubState = 2;
             return 1;
@@ -1184,7 +1184,7 @@ C_REGION_BEGIN
 extern struct Stopwatch g_cardSaveStartTick;
 unsigned char card_rw_kick_state_machine(void)
 {
-if (lbl_806D1228 == 1) {
+if (g_abortReceiptPending == 1) {
 return 0;
 }
 g_cardSaveStartTick.m_start = OSGetTick();
@@ -1209,7 +1209,7 @@ return 1;
 }
 if (card_read_state_machine() == 1) {
 if (g_cardPrintErrorCode == 1 && g_cardUnpackStatus != 5) {
-lbl_806CF0DC = 0;
+g_registerReceiptStep = 0;
 }
 return 1;
 }
@@ -1227,7 +1227,7 @@ g_cardPrintErrorCode = 1;
 void *card = Sci2Card_Singleton_Get();
 g_cardCmdResult = Sci2Card_SendCmdOptions(card, 1, 0);
 }
-lbl_806CF0DC = -1;
+g_registerReceiptStep = -1;
 return 1;
 }
 #pragma use_lmw_stmw reset
@@ -2108,8 +2108,8 @@ C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
 extern "C" {
-unsigned char lbl_806D1228;
-unsigned char lbl_806D1229;
+unsigned char g_abortReceiptPending;
+unsigned char g_registerReceiptPending;
 unsigned char g_cardCmdBusy;
 unsigned char g_cardReceiptRetry;
 Stopwatch g_cardSaveStartTick;

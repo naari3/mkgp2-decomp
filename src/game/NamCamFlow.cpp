@@ -24,8 +24,8 @@ static unsigned int NamCamFlow_droppedWeakTables[9] = {0};
 short g_namCamTexCoords[16] = {0};
 short g_namCamQuadPos[8] = {0};
 #pragma explicit_zero_data reset
-short NamCamFlow_data_806D0010 = 305;
-short NamCamFlow_data_806D0012 = 140;
+short g_namCamPhotoPosX = 305;
+short g_namCamPhotoPosY = 140;
 float g_namCamFrameScale = 1.0f;
 
 struct NamCamTexture {
@@ -129,8 +129,8 @@ extern "C" void NamCamImage_Draw(NamCamImage *self) {
     short halfWidth;
     halfWidth = (short)(lbl_806DA594 * g_namCamFrameScale);
     halfHeight = (short)(lbl_806DA5F8 * g_namCamFrameScale);
-    short x = NamCamFlow_data_806D0010;
-    y = NamCamFlow_data_806D0012;
+    short x = g_namCamPhotoPosX;
+    y = g_namCamPhotoPosY;
     xLeft = x - halfWidth;
     NamCamPosition(xLeft, y - halfHeight); NamCamTexCoord(0);
     NamCamPosition(halfWidth + x, y - halfHeight); NamCamTexCoord(1);
@@ -348,8 +348,8 @@ void clEzNamCamDebug::Draw() {
         {160.0f, 400.0f}, {170.0f, 420.0f}, {200.0f, 400.0f}, {207.5f, 420.0f},
     };
     OverlayText((int)kPos[0][0], (int)kPos[0][1], 0, "PHOTO SCALE = %7.3f\201\223", g_namCamFrameScale);
-    OverlayText((int)kPos[1][0], (int)kPos[1][1], 0, "PHOTO POS X = %d", NamCamFlow_data_806D0010);
-    OverlayText((int)kPos[2][0], (int)kPos[2][1], 0, "PHOTO POS Y = %d", NamCamFlow_data_806D0012);
+    OverlayText((int)kPos[1][0], (int)kPos[1][1], 0, "PHOTO POS X = %d", g_namCamPhotoPosX);
+    OverlayText((int)kPos[2][0], (int)kPos[2][1], 0, "PHOTO POS Y = %d", g_namCamPhotoPosY);
     OverlayText((int)kPos[3][0], (int)kPos[3][1], 0, "FRAME SCALE = %7.3f\201\223", g_namCamFrameScale);
 }
 

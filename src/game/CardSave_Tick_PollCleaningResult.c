@@ -74,9 +74,9 @@ int CardSave_Tick_PollCleaningResult(void)
         lbl_806D1248 = 1;
         g_cardPrintErrorCode = 0;
         if (ServiceLatch_CheckTriggered()) {
-            lbl_806D1229 = 1;
+            g_registerReceiptPending = 1;
         }
-        lbl_806CF0DC = 0;
+        g_registerReceiptStep = 0;
     }
     return 0;
 }

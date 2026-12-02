@@ -95,12 +95,12 @@ unsigned int g_cardCmdSubStep = 0x5;
 unsigned char lbl_806CF0D4 = 0x1;
 /* decl: int / unsigned int */
 unsigned int g_cardRwSubState = 0x1;
-int lbl_806CF0DC = -1;
-int lbl_806CF0E0 = -1;
+int g_registerReceiptStep = -1;
+int g_abortReceiptStep = -1;
 /* decl: int / unsigned int */
 int g_cardCmdRetriesLeft = 2;
 /* decl: int / unsigned int */
-int lbl_806CF0E8 = 3;
+int g_receiptErrorSource = 3;
 int g_cardReceiptMode = 3;
 char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2] = {
     (char *)&lbl_806D3584,

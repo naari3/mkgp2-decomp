@@ -86,7 +86,7 @@ typedef char CheckPackedSize[sizeof(struct CardPackedWords) == 0x18 ? 1 : -1];
 extern struct CardPlayerSnapshot g_playerData;
 extern struct CardBackupSnapshot g_backupData;
 
-extern unsigned char lbl_806D1228, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;
+extern unsigned char g_abortReceiptPending, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;
 extern unsigned int g_cardSaveStartTick;
 extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
 extern int lbl_806D124C, g_cardCmdSubStep;
@@ -108,7 +108,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
         switch (g_cardPrintErrorCode) {
         case 0:
         case 7:
-            if (lbl_806D1228 != 1) {
+            if (g_abortReceiptPending != 1) {
                 g_cardSaveStartTick = OSGetTick();
                 g_cardPrintErrorCode = 0;
                 g_cardCmdBusy = 1;

@@ -25,8 +25,8 @@ typedef struct CoinConfig {
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern int CreditMgr_bss_806D1180; /* active slot */
-extern int CreditMgr_bss_806D1184; /* last queried slot */
+extern int g_creditActiveSlot; /* active slot */
+extern int g_creditQueriedSlot; /* last queried slot */
 extern unsigned char g_noCreditAtTitle;
 extern unsigned char lbl_806D117D; /* polling disabled */
 
@@ -294,8 +294,8 @@ C_REGION_BEGIN
 int CreditMgr_ResetState(void) {
     g_noCreditAtTitle = 0;
     lbl_806D117D = 0;
-    CreditMgr_bss_806D1180 = 0;
-    CreditMgr_bss_806D1184 = 0;
+    g_creditActiveSlot = 0;
+    g_creditQueriedSlot = 0;
     CreditMgr_PollInsertAndPlay(1);
     return 1;
 }
@@ -331,7 +331,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     }
     if (event == 1) {
         coins = CreditMgr_GetCoinCount(1);
-        per = CreditMgr_GetCoinsPerCredit(CreditMgr_bss_806D1184);
+        per = CreditMgr_GetCoinsPerCredit(g_creditQueriedSlot);
         if (per == -1) {
             event = 2;
         } else if (coins % per == 0) {
@@ -384,11 +384,11 @@ int CreditMgr_PollAcceptor(void) {
 }
 
 int CreditMgr_SetActiveSlot(int slot) {
-    if (slot == CreditMgr_bss_806D1180) {
+    if (slot == g_creditActiveSlot) {
         return 0;
     }
-    CreditMgr_bss_806D1180 = slot;
-    CreditMgr_bss_806D1184 = slot;
+    g_creditActiveSlot = slot;
+    g_creditQueriedSlot = slot;
     return 1;
 }
 
@@ -416,9 +416,9 @@ int CreditMgr_GetCreditCount(int slot) {
     }
     fn_80289B7C(&cfg);
     if (slot == -1) {
-        slot = CreditMgr_bss_806D1180;
+        slot = g_creditActiveSlot;
     }
-    CreditMgr_bss_806D1184 = slot;
+    g_creditQueriedSlot = slot;
     if ((unsigned int)st.credits >= cfg.perSlot[slot]) {
         return 0;
     }
@@ -465,9 +465,9 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     }
     fn_80289B7C(&cfg);
     if (slot == -1) {
-        slot = CreditMgr_bss_806D1180;
+        slot = g_creditActiveSlot;
     }
-    CreditMgr_bss_806D1184 = slot;
+    g_creditQueriedSlot = slot;
     if (cfg.mode > 1) {
         n = cfg.perSlot[slot];
     } else {

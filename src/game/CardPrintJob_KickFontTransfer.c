@@ -1,7 +1,7 @@
 extern unsigned char ServiceLatch_CheckTriggered(void);
 
 extern int g_cardCmdRetriesLeft;
-extern int lbl_806CF0E8;
+extern int g_receiptErrorSource;
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardCmdResult;
 extern int g_cardCmdStep;
@@ -24,7 +24,7 @@ unsigned char CardPrintJob_KickFontTransfer(void)
         g_cardPrintErrorCode = 1;
         return 1;
     }
-    lbl_806CF0E8 = 3;
+    g_receiptErrorSource = 3;
     CardPrintJob_ResetCommand();
     g_cardCmdStep = 0;
     g_printFontPage = 0;
