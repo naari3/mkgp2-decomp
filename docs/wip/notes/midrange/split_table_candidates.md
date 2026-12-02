@@ -8,7 +8,7 @@ target uses (see TIPS.md, "`addi rX, rBase, 0x0` from one big const table").
 
 | % | function | base label (section, size) | TU |
 | --- | --- | --- | --- |
-| 99.93 | fn_801F7604 | lbl_803BEDC0 (rodata, 0x20) | game/fn_801F7604 |
+| 99.93 | G2DSprite_Draw | lbl_803BEDC0 (rodata, 0x20) | game/fn_801F7604 |
 | 97.44 | Setup__Q29nsG2DLoad6clTileFv | lbl_803BEDC0 (rodata, 0x20) | game/fn_801F894C |
 | 98.47 | fn_801913B0 | lbl_80495F20 (data, 0x18) | game/clsound/fn_801913B0 |
 | 98.22 | clFlowCourse_Init | clFlowCourse_data_8049B1E0 (data, 0x168) | game/clFlowCourse |

@@ -2818,12 +2818,12 @@ autodata `data_803F56D0.c` is gone.
 ### Probes for the last blocked classes (lane 1, 2026-12-01 late)
 
 - **nsG2DLoad**: the 12 units are one TU for sure: the helpers
-  (fn_801F6C2C, 6D58, 7198, 7344) and fn_801F7604.cpp share the `.sdata2`
+  (TextureSprite_SetRect, 6D58, 7198, 7344) and fn_801F7604.cpp share the `.sdata2`
   constants 806DA710/714/718, which two TUs would each have their own copy
   of. The two behaviours: GC/1.3.2 never moves a load through a pointer
   parameter above the callee-save `stw rN,x(r1)` stores (treats them as
   possible aliases); 2.x does. The helpers match 1.3.2, NodeDesc::operator=
-  (LBuf_ctor) needs 2.x. Under GC/2.6 fn_801F6C2C is 10 to 12 lines off
+  (LBuf_ctor) needs 2.x. Under GC/2.6 TextureSprite_SetRect is 10 to 12 lines off
   (one `lfs` of `rect->width` scheduled early into another register); all 72
   orders of its four loads, the two stores and the two constants were tried,
   best 10. Still blocked.
@@ -2833,14 +2833,14 @@ autodata `data_803F56D0.c` is gone.
   the char arrays word by word instead of the target's two `memcpy` calls,
   so the target's operator= is user-written. Taking the source by value
   (`operator=(NodeDesc)`) changes nothing under 1.3.2 and breaks 2.6. In the
-  other direction, `const volatile TextureRect801F *rect` in fn_801F6C2C
+  other direction, `const volatile TextureRect801F *rect` in TextureSprite_SetRect
   under GC/2.6 stops the early `lfs` of rect fields only partly (6 words off
   instead of 8): the target loads the three `.sdata2` constants before the
   rect fields, 2.6 the other way round. Still blocked on the compiler.
 - **nsG2DLoad, why it is one TU and why no weak-copy escape (lane 3,
   2026-12-02)**: the extabindex rows 0x80028F1C..0x8002906C are in address
   order with no gap; the `.sdata2` pool 806DA710..73C is first-use ordered
-  in address order (1.0/0.5/0.0 first used by fn_801F6C2C, -0.5 at 734 first
+  in address order (1.0/0.5/0.0 first used by TextureSprite_SetRect, -0.5 at 734 first
   by Draw__Q29nsG2DLoad8clSpriteFv), and fn_801F7E98/7F50/8404/8728 (after operator= at
   0x801F7DAC) use 710/714/718 too, so nothing after the helpers can be a
   separate TU with its own pool. NodeDesc::operator= has exactly one caller,
@@ -2849,7 +2849,7 @@ autodata `data_803F56D0.c` is gone.
   weak copy that mwld could have kept from another TU (a kept weak copy sits
   in its own TU's text). Sweep with the same sources over every compiler in
   build/compilers/GC (1.1 .. 3.0a5.2) and Wii/1.0..1.7: operator= matches
-  only on 2.0, 2.0p1, 2.5, 2.6, 2.7; fn_801F6C2C only on 1.3, 1.3.2, 1.3.2r.
+  only on 2.0, 2.0p1, 2.5, 2.6, 2.7; TextureSprite_SetRect only on 1.3, 1.3.2, 1.3.2r.
   Under 1.3.x operator= is not scheduled at all (each load is followed by
   its store; `this` and `o` may alias and 1.3.x ignores `__restrict`
   locals as well as params); under 2.x the helper's rect loads move above
@@ -2880,7 +2880,7 @@ autodata `data_803F56D0.c` is gone.
   So operator= is 2.x code, and the fix has to come from the helpers' side
   (lane 3), or from a compiler build we do not have.
 - **nsG2DLoad, helpers under GC/2.6 (lane 3, 2026-12-02)**: for
-  fn_801F6C2C the target keeps every rect load behind the preceding stack
+  TextureSprite_SetRect the target keeps every rect load behind the preceding stack
   store (the 1.3.x alias model). Tried under 2.6: a by-value rect (8 words
   off), `volatile` with all 24 read orders before/after the reciprocals
   (best 5 off), a union u16-to-float conversion, `-O4,s`,
@@ -3062,7 +3062,7 @@ Looked at and not done:
 | nsMenuUtil::clStringNode (TextNode) | `clFlowCard_Update.cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | **All landed 2026-12-01** (CarBodyDamage.cpp; clCarObject/clCollPlayer by lane 1, see their section). |
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | (done) | Landed by lane 2 on 2026-12-01: see "clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp". |
-| clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (LBuf_ctor) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
+| clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (TextureSprite_SetRect, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (LBuf_ctor) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clGame + teSingleton<clGame> | `clGame.c` | Done 2026-12-01 (lane 1), see its section. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.cpp` | Done 2026-12-01 (lane 1), see its section. |

@@ -130,12 +130,12 @@ static inline float DebrisBurst_Rand(DebrisBurst *self) {
 
 extern "C" {
 
-void fn_8016DA30(DebrisBurst *self) {
+void DebrisBurst_Draw(DebrisBurst *self) {
     Object_RenderJObjTree(self->model, 7);
     self->sound->Draw();
 }
 
-void fn_8016DA78(DebrisBurst *self) {
+void DebrisBurst_Update(DebrisBurst *self) {
     unsigned int g;
     int i;
     Vec3f pos;
@@ -162,7 +162,7 @@ void fn_8016DA78(DebrisBurst *self) {
     self->sound->Update();
 }
 
-int fn_8016DC90(DebrisBurst *self, Vec3f *at, float radius) {
+int DebrisBurst_TriggerNear(DebrisBurst *self, Vec3f *at, float radius) {
     unsigned int g;
     int i;
     float range;
@@ -193,7 +193,7 @@ int fn_8016DC90(DebrisBurst *self, Vec3f *at, float radius) {
     return -1;
 }
 
-int fn_8016DEF4(DebrisBurst *self) {
+int DebrisBurst_CountActive(DebrisBurst *self) {
     int n = 0;
     unsigned int g;
 
@@ -205,7 +205,7 @@ int fn_8016DEF4(DebrisBurst *self) {
     return n;
 }
 
-int fn_8016DF50(DebrisBurst *self) {
+int DebrisBurst_AllActive(DebrisBurst *self) {
     unsigned int g;
 
     for (g = 0; g < 4; g++) {

@@ -88,7 +88,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked audit: audit: UpdateParticles loop offset r30 vs r26; inline decl orders, caller 24 decl orders, body inlined into caller (shared/new i,p), pointer loop, pragmasweep --set all: none] Q068 Update__10clRBBubbleFv | game/objview/fn_8018DAD0 | 99.94 | onmokoworks Codex near misses (>= 99%)
 - [done migrated: already 100% in report (R5 check 05:35)] Q069 VfxSlotMgr_Update | game/VfxSlotMgr | 99.94 | onmokoworks Codex near misses (>= 99%)
 - [done migrated: already 100% in report (R5 check 05:35)] Q070 fn_8016D2D0 | game/ItemBoxConstruct | 99.93 | onmokoworks Codex near misses (>= 99%)
-- [parked mid: offset local r28 vs r29 (target); offset/table/switch/ref variants: no gain] Q071 fn_801F7604 | game/fn_801F7604 | 99.93 | onmokoworks Codex near misses (>= 99%)
+- [parked mid: offset local r28 vs r29 (target); offset/table/switch/ref variants: no gain] Q071 G2DSprite_Draw | game/fn_801F7604 | 99.93 | onmokoworks Codex near misses (>= 99%)
 - [done R2: b853d71] Q072 fn_8019C15C | game/kartmove/fn_8019C15C | 99.93 | onmokoworks Codex near misses (>= 99%)
 - [done migrated: already 100% in report (R5 check 05:35)] Q073 PlayerData_Construct | game/PlayerData_Construct | 99.92 | onmokoworks Codex near misses (>= 99%)
 - [parked autopipe2: autopipe: pragma/decl best 12 (base 12, GC/1.3.2 -), perm best 7] Q074 fn_8015A6E4 | game/OptionMenuDraw | 99.91 | onmokoworks Codex near misses (>= 99%)
@@ -393,7 +393,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe2: autopipe: pragma/decl best 6 (base 6, GC/1.3.2 -), perm best 2] N46e452 fn_801C64DC | game/clFlowFigure_Unlocks | 99.94 | autopipe
 - [parked autopipe3: autopipe: pragma/decl best 43 (base 43, GC/1.3.2 -), perm best 5] N430d48 fn_801EE36C | game/fn_801EE36C | 99.91 | autopipe
 - [parked autopipe4: autopipe: pragma/decl best 4 (base 4, GC/1.3.2 -), perm best 2] N86efed PCBCheck_ProcessLinks | game/PCBCheckProcess | 99.96 | autopipe
-- [parked autopipe2: autopipe: pragma/decl best 25 (base 25, GC/2.6 -), perm best 4] Nfa594f fn_801F7604 | game/fn_801F7604 | 99.93 | autopipe
+- [parked autopipe2: autopipe: pragma/decl best 25 (base 25, GC/2.6 -), perm best 4] Nfa594f G2DSprite_Draw | game/fn_801F7604 | 99.93 | autopipe
 - [parked autopipe: autopipe: pragma/decl best 45 (base 45, GC/1.3.2 -), perm best 4] N2af564 AI_CalcGPTargetSpeed | game/AI_CalcGPTargetSpeed | 99.89 | autopipe
 - [parked autopipe4: autopipe: pragma/decl best 5 (base 5, GC/1.3.2 -), perm best 5] N11ba09 LakituStart_UpdateCountdown | game/LakituStart_UpdateCountdown | 99.95 | autopipe
 - [done R5: R5: fixed by TU merge in N7c9abf] N46d96a HudFlow24Ctor flip | game/HudFlow24Ctor | 100 (NonMatching) | R5 06:25: flipcheck candidate but Matching link fails: TU emits its static labels/typeinfo/vtable (HudSelectionUpdate_data_804EE7C8/830/83C) which collide with auto_07_804EE760_data; owning .data 0x804EE7C8..0x804EE854 in splits gives a cyclic link order (HudSelectionUpdate -> HudSelectionCreate -> HudSelectionDestroy -> HudFlow24Ctor); extern-ing them drops __ct__10clNameDispFi to 93.95 (pooled base). Needs a TU-boundary fix with the HudSelection* TUs

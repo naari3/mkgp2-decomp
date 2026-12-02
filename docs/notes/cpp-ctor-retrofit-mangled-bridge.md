@@ -718,7 +718,7 @@ RaceDigitLap 80246988: numeric clamp literals plus independent local value remov
 ## c12_u34_20261106
 Source: Codex worker c12_u34_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c12_u34: fn_801F7198 improved 98.58878 to 98.92523 by retaining a TU-local copy of SelectSpriteTexture801F with height captured before width. This fixes f8/f9 and conversion scratch SP+08/SP+10 ordering without shared-header edits. Bounds-check cast-to-unsigned-char ==1 still emits srwi/cmplwi/bne rather than target srwi./beq, leaving source432 vs target428B. Direct predicate, branch-return int helper, and removing cast all collapse to cmplw and 412B (92.65-93.27%). Three hypotheses exhausted; singleton remains NonMatching. Full fallback-linked DOL SHA-1 OK.
+c12_u34: G2DSprite_SelectTexture improved 98.58878 to 98.92523 by retaining a TU-local copy of SelectSpriteTexture801F with height captured before width. This fixes f8/f9 and conversion scratch SP+08/SP+10 ordering without shared-header edits. Bounds-check cast-to-unsigned-char ==1 still emits srwi/cmplwi/bne rather than target srwi./beq, leaving source432 vs target428B. Direct predicate, branch-return int helper, and removing cast all collapse to cmplw and 412B (92.65-93.27%). Three hypotheses exhausted; singleton remains NonMatching. Full fallback-linked DOL SHA-1 OK.
 
 ## c12_u36_20261106
 Source: Codex worker c12_u36_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 544 B.
@@ -793,7 +793,7 @@ c13_u38: Draw__9clMrrItemFUc rendering uses separate block-local size variables 
 ## c13_u43_20261106
 Source: Codex worker c13_u43_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c13_u43: fn_801F7344 fresh95.44886 ->99.03409 using a TU-local zero-texture helper: height-before-width fixes FP f8/f9 and conversion scratch slots; count then local index=0 fixes r29/r30. Bounds remains cmplwi/bne vs target cntlzw/extrwi./beq (source700 vs target704B). Inline unsigned-char empty-bank predicate invariant. Local conversion cookie @84 remains vs target lbl_806DA720. Three hypotheses exhausted; singleton stays NonMatching. Full fallback-linked DOL SHA-1 OK; native gain0.
+c13_u43: G2DSprite_Init fresh95.44886 ->99.03409 using a TU-local zero-texture helper: height-before-width fixes FP f8/f9 and conversion scratch slots; count then local index=0 fixes r29/r30. Bounds remains cmplwi/bne vs target cntlzw/extrwi./beq (source700 vs target704B). Inline unsigned-char empty-bank predicate invariant. Local conversion cookie @84 remains vs target lbl_806DA720. Three hypotheses exhausted; singleton stays NonMatching. Full fallback-linked DOL SHA-1 OK; native gain0.
 
 ## c14_u11_20261106
 Source: Codex worker c14_u11_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1163,7 +1163,7 @@ c17_u87 MsgPopup::Tick 80203224: fresh 99.06584 -> 99.415634 with TU-local inlin
 ## c17_u92_20261107
 Source: Codex worker c17_u92_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c17_u92: fn_801F7344 fresh99.03409 ->99.34659 by explicitly comparing the unsigned-char empty-bank predicate with 1. This exposes cntlzw/extrwi but retains cmplwi r0,1 and bne, rather than target recording extrwi. and beq. Text708 vs target704; conversion-cookie @84 unresolved at shifted offset. Inverted nonempty predicate ==0 and inline assertion helper taking unsigned char both produce baseline700B/99.03409. Extab100/index91.66667 unchanged. Three hypotheses exhausted, one-function TU prevents split rescue; remains honest NonMatching with zero native gain. No full build requested; direct exact-command object compile succeeds.
+c17_u92: G2DSprite_Init fresh99.03409 ->99.34659 by explicitly comparing the unsigned-char empty-bank predicate with 1. This exposes cntlzw/extrwi but retains cmplwi r0,1 and bne, rather than target recording extrwi. and beq. Text708 vs target704; conversion-cookie @84 unresolved at shifted offset. Inverted nonempty predicate ==0 and inline assertion helper taking unsigned char both produce baseline700B/99.03409. Extab100/index91.66667 unchanged. Three hypotheses exhausted, one-function TU prevents split rescue; remains honest NonMatching with zero native gain. No full build requested; direct exact-command object compile succeeds.
 
 ## c17_u93_20261107
 Source: Codex worker c17_u93_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1288,7 +1288,7 @@ c18_u90: ItemBoxConstruct8016D2D0/1228B improves96.87296->99.93485. Direct(root=
 ## c18_u62_20261107
 Source: Codex worker c18_u62_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c18_u62 fn_801F7604: own .rodata 803BEDC0..803BF020 and define separate native GX descriptor/format arrays, not an aggregate accessed through a formats pointer. This removes the extra pool-base mr and restores constant-offset address arithmetic, text1140->1136 B, fresh97.693665->99.753525 default /99.92958 without inferred pool relocations. All608 rodata bytes and primary56B extab/12B index plus relocations exact. Remaining real differences are offset r28 vs targetr29 at801F79DC/79F0/7A08/7A20. Direct format block and function-scope offset are invariant; ternary adds24B; whole-body inline helper does not inline. Keep honest NM; singleton prevents B; full fallback-linked DOL SHA1 exact, native gain0.
+c18_u62 G2DSprite_Draw: own .rodata 803BEDC0..803BF020 and define separate native GX descriptor/format arrays, not an aggregate accessed through a formats pointer. This removes the extra pool-base mr and restores constant-offset address arithmetic, text1140->1136 B, fresh97.693665->99.753525 default /99.92958 without inferred pool relocations. All608 rodata bytes and primary56B extab/12B index plus relocations exact. Remaining real differences are offset r28 vs targetr29 at801F79DC/79F0/7A08/7A20. Direct format block and function-scope offset are invariant; ternary adds24B; whole-body inline helper does not inline. Keep honest NM; singleton prevents B; full fallback-linked DOL SHA1 exact, native gain0.
 
 ## c18_u61_20261107
 Source: Codex worker c18_u61_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1433,7 +1433,7 @@ c18_u199: anon_8020007C_nm1 __ct__12clMnBackTaskFi reaches100% by correcting lbl
 ## c18_u226_20261107
 Source: Codex worker c18_u226_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 428 B.
 
-c18_u226: fn_801F7198 resolves98.92523/432B to100%/428B by changing (unsigned char)(index >= count) ==1 to >0. This preserves the arithmetic unsigned comparison and folds its final srwi into srwi./beq, removing only the extra cmplwi. All later instructions already exact. C-mode unsigned-char producer truth-test regresses93.27103/412B; explicit unsigned local initialized1 and conditionally cleared gives branch-materialization93.64486/428B. Both reverted. Final text428/extab8/index12 all100, Matching flag promoted; no split/pool/EH bridge/alignment changes. Full source-linked DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65 exact; actual ELF text/EH/index ranges equal original DOL. +1native function/428B.
+c18_u226: G2DSprite_SelectTexture resolves98.92523/432B to100%/428B by changing (unsigned char)(index >= count) ==1 to >0. This preserves the arithmetic unsigned comparison and folds its final srwi into srwi./beq, removing only the extra cmplwi. All later instructions already exact. C-mode unsigned-char producer truth-test regresses93.27103/412B; explicit unsigned local initialized1 and conditionally cleared gives branch-materialization93.64486/428B. Both reverted. Final text428/extab8/index12 all100, Matching flag promoted; no split/pool/EH bridge/alignment changes. Full source-linked DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65 exact; actual ELF text/EH/index ranges equal original DOL. +1native function/428B.
 
 ## c18_u223_20261107
 Source: Codex worker c18_u223_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 440 B.

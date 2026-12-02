@@ -6,7 +6,7 @@ Read-only diagnosis by naari3's thread B of the 21 TUs that docs/reports/claim_a
 
 These are already `Object(Matching, ...)` in configure.py on main, so nothing blocks a flip. The issues can just be closed:
 
-#491 FileLoader_Open, #2184 GabyouItemFlight, #2199 objview/fn_801972E0, #2321 fn_801F7344, #2209 KartShellRibbonDraw, #2218 dlistutil/fn_80184F24, #2265 anon_8021F088_nm_80220A54, #2232 anon_802124FC_nm1, #2235 anon_80207E3C_nm1, #2236 fn_801FB778, #2253 ItemBoxConstruct, #2258 PlayerData_Construct, #2277 anon_802052E0_nm1, #2283 RaceDigitUpdate, #2289 KartChoiceSelect, #2293 anon_80205DCC, #2314 objview/fn_801987C4.
+#491 FileLoader_Open, #2184 GabyouItemFlight, #2199 objview/fn_801972E0, #2321 G2DSprite_Init, #2209 KartShellRibbonDraw, #2218 dlistutil/fn_80184F24, #2265 anon_8021F088_nm_80220A54, #2232 anon_802124FC_nm1, #2235 anon_80207E3C_nm1, #2236 fn_801FB778, #2253 ItemBoxConstruct, #2258 PlayerData_Construct, #2277 anon_802052E0_nm1, #2283 RaceDigitUpdate, #2289 KartChoiceSelect, #2293 anon_80205DCC, #2314 objview/fn_801987C4.
 
 ## Still NonMatching (4): blocker and verified fix
 

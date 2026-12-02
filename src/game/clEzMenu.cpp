@@ -151,7 +151,7 @@ static inline void SetAlpha2(clEzMenu *self, int from, int to, int nextFrom, int
 }
 
 static inline void DrawRange(clEzMenu *self, int from, int to, float z) {
-    for (int i = from; i < to; i++) fn_801F7B74(self->context, &self->sprites[i], z);
+    for (int i = from; i < to; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], z);
 }
 static inline void SetColor2(clEzMenu *self, int a, int b, int x, int y, unsigned int c) {
     SetColorRange(self, a, b, c);
@@ -166,13 +166,13 @@ static inline void SetOption(clEzMenu *self) {
         SpriteParams_SetScale(&self->sprites[21], lbl_806DA56C, lbl_806DA56C);
         SpriteTex_SetRect(&self->sprites[23], &menuOptionTabA[0], 0, 0);
         SpriteTex_SetRect(&self->sprites[24], &menuOptionTabB[0], 0, 0);
-        fn_801F6C2C(&self->sprites[25], (MenuRect801F *)menuOptionArt + 9, 1, 0);
+        TextureSprite_SetRect(&self->sprites[25], (MenuRect801F *)menuOptionArt + 9, 1, 0);
     } else {
         SpriteParams_SetScale(&self->sprites[20], lbl_806DA56C, lbl_806DA56C);
         SpriteParams_SetScale(&self->sprites[21], lbl_806DA568, lbl_806DA568);
         SpriteTex_SetRect(&self->sprites[23], &menuOptionTabA[1], 0, 0);
         SpriteTex_SetRect(&self->sprites[24], &menuOptionTabB[1], 0, 0);
-        fn_801F6C2C(&self->sprites[25], (MenuRect801F *)menuOptionArt + 9, 0, 0);
+        TextureSprite_SetRect(&self->sprites[25], (MenuRect801F *)menuOptionArt + 9, 0, 0);
     }
 }
 
@@ -222,7 +222,7 @@ void clEzMenu::TickLevel() {
     else if (v > lbl_806DA560 && v <= lbl_806DA564) self->level = 4;
     else if (v > lbl_806DA564 && v <= lbl_806DA568) self->level = 5;
     SpriteTex_SetRect(&self->sprites[32], &menuLevelLabel[self->level], 0, 0);
-    fn_801F7040(&self->sprites[33], &menuLevelGauge[self->level], lbl_806DA568);
+    ScrollState_SetPos(&self->sprites[33], &menuLevelGauge[self->level], lbl_806DA568);
     SpriteTex_SetRect(&self->sprites[34], &menuLevelIcon[self->level], 0, 0);
     if (input->Pressed(2) == 1) {
         TweenI_Set(self->fade.p, 0, 255, 22);
@@ -482,12 +482,12 @@ void clEzMenu::TickTitleToSelect() {
 }
 
 static inline void DrawSprites6(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) fn_801F7B74(self->context, &self->sprites[i], lbl_806DA550);
+    for (int i = 0; i < 6; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], lbl_806DA550);
 }
 /* The loop sits in an inline helper: only an inlined loop gets the target's
  * `mr rOff, rI` strength-reduction init (see docs/archive/per_fn_matching_strategy.md). */
 static inline void DrawFirstSprites(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) fn_801F7B74(self->context, &self->sprites[i], lbl_806DA550);
+    for (int i = 0; i < 6; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], lbl_806DA550);
 }
 
 void clEzMenu::DrawTitle() {

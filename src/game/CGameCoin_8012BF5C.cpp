@@ -52,7 +52,7 @@ extern void clDrawMan_Buckets_Reset(CoinVObj *);
 extern void clDrawMan_EndFrame_NoOp(CoinVObj *);
 extern void fn_8012A61C(void *);
 extern void SceneFog_Apply(void);
-extern void fn_8016DA30(void *);
+extern void DebrisBurst_Draw(void *);
 extern void fn_8016EACC(void *);
 extern void fn_8017218C(void *);
 extern float CGameCoin_8012BF5C_data_806CF58C;
@@ -142,10 +142,10 @@ extern void fn_8016B32C(void *);
 extern unsigned char SoundMgr_IsActive(int);
 extern void SoundMgr_Stop(int);
 extern void fn_8016C554(int);
-extern void fn_8016DA78(void *);
-extern int fn_8016DC90(void *, struct CoinVec *, float);
-extern int fn_8016DEF4(void *);
-extern unsigned char fn_8016DF50(void *);
+extern void DebrisBurst_Update(void *);
+extern int DebrisBurst_TriggerNear(void *, struct CoinVec *, float);
+extern int DebrisBurst_CountActive(void *);
+extern unsigned char DebrisBurst_AllActive(void *);
 extern void fn_8016EC80(void *);
 extern void fn_801734B0(void *, struct CoinVec *);
 extern void fn_80173500(void *);
@@ -713,7 +713,7 @@ extern "C" void fn_8012BF5C(CGameCoin *self) { /* 0x8012BF5C size:0x370 */
         KartItem_FlushPendingRender_v2(self->effects);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->env);
-        fn_8016DA30(self->m70);
+        DebrisBurst_Draw(self->m70);
         Subsystem36c_DispatchPass2_Timed(self->env);
         self->particles->Draw();
         CoinShellSet_Draw(self->shellSet);
@@ -1416,7 +1416,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 shellPos.x = shell.active->mtx[0][3];
                 shellPos.y = shell.active->mtx[1][3];
                 shellPos.z = shell.active->mtx[2][3];
-                hit = fn_8016DC90(self->m70, &shellPos, 5.0f);
+                hit = DebrisBurst_TriggerNear(self->m70, &shellPos, 5.0f);
                 if (hit >= 0) {
                     ss = (CoinShell *)self->shellSet;
                     if (ss->state == 4) {
@@ -1433,7 +1433,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     }
                     SoundObj_PlaySE(self->audio, 0xB);
                     fn_8012BAC4(self->m48);
-                    if (fn_8016DEF4(self->m70) < 4) {
+                    if (DebrisBurst_CountActive(self->m70) < 4) {
                         DebugPrintf(s_hitNo, hit);
                         shell.particleKind = CoinHitIsNear(hit);
                         CoinParticleManager_Spawn((CoinParticleManager *)self->particles, shell.particleKind, shellPos, 30.0f);
@@ -1587,7 +1587,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     LakituStart_UpdateCountdown(self->lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(self->env);
     self->particles->Begin(); /* __vt__9clCGameKP slot 0xC: the particle manager's update */
-    fn_8016DA78(self->m70);
+    DebrisBurst_Update(self->m70);
     fn_8016EC80(self->m74);
     fn_80182B50(self->update.spinA, 0.0f, 0.002f);
     fn_80182B50(self->update.spinB, 0.0f, -0.002f);
@@ -1604,7 +1604,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     CoinJObj_SetRotationY(self->update.wheelB, self->update.wheelAngleB);
 
     if (IsRaceStarted() && self->demoMode == 0) {
-        if (fn_8016DF50(self->m70)) {
+        if (DebrisBurst_AllActive(self->m70)) {
             self->demoMode = 1;
             self->defeated = 1;
             SetRumbleOutput(0, 0);
@@ -1629,7 +1629,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     if (self->demoMode != 0) {
         if (self->update.demoFrame == 0) {
             coins = 0;
-            n = fn_8016DEF4(self->m70);
+            n = DebrisBurst_CountActive(self->m70);
             divisor = NokoNokoChallenge_GetCoinDivisor();
             if (divisor != 0) {
                 if (n > 0 && n <= 4) {
@@ -1644,7 +1644,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
-                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), fn_8016DEF4(self->m70));
+                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), DebrisBurst_CountActive(self->m70));
                 SetCourseScene3D(self->defeatDemo->scene);
                 g_raceEnded = 1;
                 g_lakituStartAnimDone = 0;
@@ -1654,7 +1654,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     SoundMgr_Stop(0x37);
                 }
                 fn_8012BDA4(self->m48);
-                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), fn_8016DEF4(self->m70));
+                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), DebrisBurst_CountActive(self->m70));
                 Object_SetByte10_Return1(self->scene, 1);
                 fn_8016C554(0);
                 g_lakituStartAnimDone = 0;

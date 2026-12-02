@@ -3,7 +3,7 @@
 {"t": "2026-11-08T06:11:46.779814Z", "who": "autopipe2", "op": "add", "id": "N46e452", "text": "fn_801C64DC | game/clFlowFigure_Unlocks | 99.94 | autopipe"}
 {"t": "2026-11-08T06:11:46.780653Z", "who": "autopipe2", "op": "take", "id": "N46e452"}
 {"t": "2026-11-08T06:18:06.974516Z", "who": "autopipe2", "op": "park", "id": "N46e452", "note": "autopipe: pragma/decl best 6 (base 6, GC/1.3.2 -), perm best 2"}
-{"t": "2026-11-08T06:19:58.004990Z", "who": "autopipe2", "op": "add", "id": "Nfa594f", "text": "fn_801F7604 | game/fn_801F7604 | 99.93 | autopipe"}
+{"t": "2026-11-08T06:19:58.004990Z", "who": "autopipe2", "op": "add", "id": "Nfa594f", "text": "G2DSprite_Draw | game/fn_801F7604 | 99.93 | autopipe"}
 {"t": "2026-11-08T06:19:58.005745Z", "who": "autopipe2", "op": "take", "id": "Nfa594f"}
 {"t": "2026-11-08T06:23:54.044538Z", "who": "autopipe2", "op": "release", "id": "Nfa594f", "note": ""}
 {"t": "2026-11-08T06:24:02.601071Z", "who": "autopipe2", "op": "take", "id": "Nfa594f"}

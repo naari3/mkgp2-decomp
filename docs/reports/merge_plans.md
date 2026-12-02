@@ -70,7 +70,7 @@ config/GNLJ82/splits.txt on main 8984e0a.
 
 Already known before this pass:
 
-* Setup__Q29nsG2DLoad8clSpriteFv / Setup__Q29nsG2DLoad6clTileFv / fn_801F7604 share table `lbl_803BEDC0`. Merge
+* Setup__Q29nsG2DLoad8clSpriteFv / Setup__Q29nsG2DLoad6clTileFv / G2DSprite_Draw share table `lbl_803BEDC0`. Merge
   0x801F7604..0x801F89F0 (claims #2434, #2320, #2376, #2395).
 * fn_801ECA14 uses the pool `lbl_803BD920`.
 

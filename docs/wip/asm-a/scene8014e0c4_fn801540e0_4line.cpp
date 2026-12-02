@@ -758,10 +758,10 @@ void SpriteTex_SetRect(void *d, void *name, int a, int b);
 void SpriteParams_SetPos(void *d, int a, int b);
 void SpriteParams_SetRGBA(void *d, int r, int g, int b, int a);
 void SpriteParams_SetScale(void *d, float sx, float sy);
-void fn_801F6EEC(void *d, float rot);
-void fn_801F70F0(void *d, float x, float y, float z);
-void fn_801F7198(void *res, void *d, int a);
-void fn_801F7344(void *res, void *d);
+void Spinner_SetAngle(void *d, float rot);
+void ScrollState_SetXY(void *d, float x, float y, float z);
+void G2DSprite_SelectTexture(void *res, void *d, int a);
+void G2DSprite_Init(void *res, void *d);
 extern void fn_801F7D50();
 void fn_801F7E98(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
@@ -963,7 +963,7 @@ struct SetSubList {
 
 extern "C" void GX_EndDraw(int a);
 extern "C" void GX_BeginDraw(void);
-extern "C" void fn_801F7B74(void *obj, void *data, float a);
+extern "C" void G2DSprite_DrawAtZ(void *obj, void *data, float a);
 
 struct ObjListSet {
     char pad0[0x18];
@@ -975,7 +975,7 @@ struct ObjListSet {
             GX_EndDraw(0);
             e = sub[layer].end();
             for (n = sub[layer].begin(); n != e; n = n->next) {
-                fn_801F7B74(n->obj, n->data, -1.0f);
+                G2DSprite_DrawAtZ(n->obj, n->data, -1.0f);
             }
             GX_BeginDraw();
             sub[layer].clear();
@@ -6751,12 +6751,12 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
         return;
     }
     SprInst inst(res);
-    fn_801F7344(res, &inst.d);
-    fn_801F7198(inst.res, &inst.d, 0);
+    G2DSprite_Init(res, &inst.d);
+    G2DSprite_SelectTexture(inst.res, &inst.d, 0);
     SpriteTex_SetRect(&inst.d, e->name, 0, 0);
-    fn_801F70F0(&inst.d, x, y, 1.0f);
+    ScrollState_SetXY(&inst.d, x, y, 1.0f);
     SpriteParams_SetScale(&inst.d, sx, sy);
-    fn_801F6EEC(&inst.d, rot);
+    Spinner_SetAngle(&inst.d, rot);
     SpriteParams_SetRGBA(&inst.d, (int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
     if (flags & 1) {
         SpriteParams_SetPos(&inst.d, 4, 1);

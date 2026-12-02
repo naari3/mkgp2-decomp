@@ -91,7 +91,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:inline-helper | `Sci2Card_BuildScoreReceiptLine` | b0571482 | 565/568 | 6 | saved-regs (1), loop:shape (1) | saved-regs: target saves 8 GPR / 0 FPR, ours 8 / 0; one side calls _savegpr, the other uses stmw/stw |
 | hit | codex:inline-helper | `__ct__9clKPCharaFv` | d328db64 | 159/159 | 11 | copy:target-extra (1), address:materialise (3), order:const (1) | address:materialise: ours has addix1 |
 | hit | codex:inline-helper | `Update__Q214nsFlowBtPlease13clPlayerPlateFv` | 88ce6cad | 131/131 | 0 | order:args (1) | order:args: before `bl PSMTXTrans` |
-| hit | codex:inline-helper | `fn_801F6C2C` | e4054d04 | 75/75 | 2 | operand-order (2) |  |
+| hit | codex:inline-helper | `TextureSprite_SetRect` | e4054d04 | 75/75 | 2 | operand-order (2) |  |
 | hit | codex:inline-helper | `fn_8020579C` | 484e8743 | 230/230 | 1 | operand-order (1) |  |
 | hit | codex:inline-helper | `fn_802064D8` | 354e45b4 | 237/235 | 21 | load:target-reloads (1), order:store (2), order:load (2) | load:target-reloads: 2 reload(s); `lfs f7,64(r29)` was already loaded 8 insns earlier (2 stores, 0 calls in between; memory) |
 | hit | codex:inline-helper | `Update__9clDNBressFv` | c0588a33 | 243/243 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r30,r29` / ours `li r30,0` |
@@ -121,7 +121,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:types | `DObj_GetBoundingSphere` | b8029062 | 428/428 | 8 | extend (1), load:target-reloads (1), load:ours-reloads (1), address:materialise (4), order:blocks (1), order:store (1) | extend: target beq rlwinm. / ours rlwinm |
 | hit | codex:types | `fn_801903D0` | 8884fae7 | 162/163 | 1 | copy:ours-extra (1), address:materialise (1) | address:materialise: target `addi r4,r31,0` / ours `mr r4,r31` |
 | hit | codex:types | `fn_801E4544` | 9e3b6b51 | 184/184 | 0 | order:store (1) | order:store: target loads BEFORE the store (no alias assumed in the target) |
-| hit | codex:types | `fn_801F7198` | 7adf129d | 107/108 | 0 | select:compare (1) | select:compare: record form vs explicit compare: target beq srwi. / ours bne cmplwi srwi |
+| hit | codex:types | `G2DSprite_SelectTexture` | 7adf129d | 107/108 | 0 | select:compare (1) | select:compare: record form vs explicit compare: target beq srwi. / ours bne cmplwi srwi |
 | hit | codex:types | `fn_801F8A34` | 5034e3f5 | 201/200 | 1 | loop:shape (1), load:target-reloads (1), select:other (1), length:other (1) | loop:shape: target - / ours cmplwix1 |
 | hit | codex:types | `fn_8020B234` | 2bd015cc | 177/178 | 3 | address:materialise (3), order:const (1) | address:materialise: ours has addix1 |
 | hit | const-pointee-hoist | `fn_8024AD8C` | 70669ea0 | 197/197 | 0 | order:store (1) | order:store: target stores first, ours loads first |
@@ -282,7 +282,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | not reproducible | list-begin-direct-next | `clItemBoxManager_Dtor` | 26ffb037 | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
 | not reproducible | loop-in-inline-param | `fn_8013DA00` | 4def1f96 | 50/50 | 0 | same |  |
 | not reproducible | loop-in-inline-param | `Update__12clCSResultTAFv` | 7bda81b | 659/659 | 0 | same |  |
-| not reproducible | merge-pool-owner | `fn_801F7604` | 9207fff2 | 284/284 | 0 | same |  |
+| not reproducible | merge-pool-owner | `G2DSprite_Draw` | 9207fff2 | 284/284 | 0 | same |  |
 | not reproducible | new-expression-vs-alloc-ctor | `clFlowRound_Update` | 3f6d3c78 | 964/964 | 0 | same |  |
 | not reproducible | repeated-copies-are-unrolled-loop | `__ct__8clModelMFP10clNormal3DP8ModelDef` | 12361380 | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
 | not reproducible | shared-local-into-inline | `fn_8017F538` | 4dc831b | / |  | no_fn | function not in today's report.json (renamed since) |
