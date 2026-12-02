@@ -28,48 +28,48 @@ void fn_8028250C(void) {
     tx.result = 0x80;
     tx.unk115 = 0x80;
     tx.unk116 = 0x80;
-    tx.unk117[2] = 0;
-    tx.unk117[1] = 0;
-    tx.unk117[0] = 0;
-    tx.unk11A[15] = 0;
-    tx.unk11A[14] = 0;
-    tx.unk11A[13] = 0;
-    tx.unk11A[12] = 0;
-    tx.unk11A[11] = 0;
-    tx.unk11A[10] = 0;
-    tx.unk11A[9] = 0;
-    tx.unk11A[8] = 0;
-    tx.unk11A[7] = 0;
-    tx.unk11A[6] = 0;
-    tx.unk11A[5] = 0;
-    tx.unk11A[4] = 0;
-    tx.unk11A[3] = 0;
-    tx.unk11A[2] = 0;
-    tx.unk11A[1] = 0;
-    tx.unk11A[0] = 0;
+    tx.siStatus[2] = 0;
+    tx.siStatus[1] = 0;
+    tx.siStatus[0] = 0;
+    tx.serial[15] = 0;
+    tx.serial[14] = 0;
+    tx.serial[13] = 0;
+    tx.serial[12] = 0;
+    tx.serial[11] = 0;
+    tx.serial[10] = 0;
+    tx.serial[9] = 0;
+    tx.serial[8] = 0;
+    tx.serial[7] = 0;
+    tx.serial[6] = 0;
+    tx.serial[5] = 0;
+    tx.serial[4] = 0;
+    tx.serial[3] = 0;
+    tx.serial[2] = 0;
+    tx.serial[1] = 0;
+    tx.serial[0] = 0;
     tx.unk12A = 0xFF;
     tx.unk12B = 1;
-    tx.unk135 = 0;
-    tx.unk134 = 0;
-    tx.unk137 = 0;
-    tx.unk136 = 0;
+    tx.jvsVerLo = 0;
+    tx.jvsVerHi = 0;
+    tx.jvsCmdVerLo = 0;
+    tx.jvsCmdVerHi = 0;
     tx.unk138 = 0;
-    tx.unk13C[15] = 0;
-    tx.unk13C[14] = 0;
-    tx.unk13C[13] = 0;
-    tx.unk13C[12] = 0;
-    tx.unk13C[11] = 0;
-    tx.unk13C[10] = 0;
-    tx.unk13C[9] = 0;
-    tx.unk13C[8] = 0;
-    tx.unk13C[7] = 0;
-    tx.unk13C[6] = 0;
-    tx.unk13C[5] = 0;
-    tx.unk13C[4] = 0;
-    tx.unk13C[3] = 0;
-    tx.unk13C[2] = 0;
-    tx.unk13C[1] = 0;
-    tx.unk13C[0] = 0;
+    tx.boardInfo[15] = 0;
+    tx.boardInfo[14] = 0;
+    tx.boardInfo[13] = 0;
+    tx.boardInfo[12] = 0;
+    tx.boardInfo[11] = 0;
+    tx.boardInfo[10] = 0;
+    tx.boardInfo[9] = 0;
+    tx.boardInfo[8] = 0;
+    tx.boardInfo[7] = 0;
+    tx.boardInfo[6] = 0;
+    tx.boardInfo[5] = 0;
+    tx.boardInfo[4] = 0;
+    tx.boardInfo[3] = 0;
+    tx.boardInfo[2] = 0;
+    tx.boardInfo[1] = 0;
+    tx.boardInfo[0] = 0;
     R[1].state = 0x80;
     R[0].state = 0x80;
     for (i = 0; i < 16; i++) {
@@ -80,13 +80,13 @@ void fn_8028250C(void) {
     tx.buf[0] = 0;
     do {
         tries++;
-        ok = SITransfer(0, tx.buf, 1, tx.unk117, 3, JvsTx_OnTransferDone, 0x13880);
+        ok = SITransfer(0, tx.buf, 1, tx.siStatus, 3, JvsTx_OnTransferDone, 0x13880);
         while (SIIsChanBusy(0)) {
         }
     } while ((!ok || tx.result != 0) && tries != 0);
     do {
         tries++;
-        ok = SITransfer(0, tx.buf, 1, tx.unk117, 3, JvsTx_OnTransferDone, 0x13880);
+        ok = SITransfer(0, tx.buf, 1, tx.siStatus, 3, JvsTx_OnTransferDone, 0x13880);
         while (SIIsChanBusy(0)) {
         }
     } while ((!ok || tx.result != 0) && tries != 0);
@@ -384,7 +384,7 @@ void JvsRx_DecodeReplies(void) {
         case 0x10:
             tx.unk12A = tx.packet[i][2]; tx.unk12B = tx.packet[i][3]; break;
         case 0x11:
-            for (idByte = 0; idByte < 16; idByte++) tx.unk11A[idByte] = tx.packet[i][idByte + 2];
+            for (idByte = 0; idByte < 16; idByte++) tx.serial[idByte] = tx.packet[i][idByte + 2];
             break;
         case 0x14:
             tx.analog[0] = (tx.packet[i][2] << 8) | tx.packet[i][3];
@@ -392,13 +392,13 @@ void JvsRx_DecodeReplies(void) {
             tx.analog[2] = (tx.packet[i][6] << 8) | tx.packet[i][7];
             tx.analog[3] = (tx.packet[i][8] << 8) | tx.packet[i][9]; break;
         case 0x15:
-            tx.unk134 = tx.packet[i][2]; tx.unk135 = tx.packet[i][3]; break;
+            tx.jvsVerHi = tx.packet[i][2]; tx.jvsVerLo = tx.packet[i][3]; break;
         case 0x16:
-            tx.unk136 = tx.packet[i][2]; tx.unk137 = tx.packet[i][3]; break;
+            tx.jvsCmdVerHi = tx.packet[i][2]; tx.jvsCmdVerLo = tx.packet[i][3]; break;
         case 0x1F:
             tx.unk138 = (tx.packet[i][2] << 24) | (tx.packet[i][3] << 16) |
                         (tx.packet[i][4] << 8) | tx.packet[i][5];
-            for (j = 0; j < 16; j++) tx.unk13C[j] = tx.packet[i][j + 6];
+            for (j = 0; j < 16; j++) tx.boardInfo[j] = tx.packet[i][j + 6];
             break;
         case 0x23:
             R[0].unkD = tx.packet[i][2]; R[0].unkE = tx.packet[i][3]; R[0].unkF = tx.packet[i][4]; break;
@@ -458,7 +458,7 @@ void JvsRx_DecodeReplies(void) {
                     else count += cmd.req[bank][node].rlen[replyIndex];
                 }
                 if (node == 0) {
-                    if (cmd.req[bank][node].cmd[0] == 0xF1 && cmd.req[bank][node].reply[0][0] == 1) cmd.nodeCount = cmd.unk108;
+                    if (cmd.req[bank][node].cmd[0] == 0xF1 && cmd.req[bank][node].reply[0][0] == 1) cmd.nodeCount = cmd.pendingAddress;
                     break;
                 }
                 for (commandIndex = 0; commandIndex < cmd.req[bank][node].n; commandIndex++) {
@@ -513,7 +513,7 @@ void JvsRx_DecodeReplies(void) {
                             }
                             break;
                         default:
-                            if (cmd.unk104 != 0 && ((u8 (*)(u8, u8))cmd.unk104)(node, commandIndex)) status[node] = 7;
+                            if (cmd.vendorCmdHandler != 0 && ((u8 (*)(u8, u8))cmd.vendorCmdHandler)(node, commandIndex)) status[node] = 7;
                             break;
                         }
                     } else {
@@ -846,7 +846,7 @@ BOOL JvsReq_IoIdent(void) {
 BOOL JvsReq_SetAddress(u8 a) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
         REQ(0xF1, 1);
-        cmd.unk108 = a;
+        cmd.pendingAddress = a;
         CPUT(a);
         return TRUE;
     }
@@ -920,7 +920,7 @@ void fn_802856A4(u32 v) {
     int j;
     cmd.qwr = 0;
     cmd.qrd = 0;
-    cmd.unk104 = v;
+    cmd.vendorCmdHandler = v;
     for (i = 0; i < 16; i++) {
         cmd.node[i].ident = 0;
         cmd.node[i].cmdRev = 0;
