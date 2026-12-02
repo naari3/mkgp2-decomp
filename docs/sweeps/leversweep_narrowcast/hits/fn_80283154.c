@@ -12,7 +12,7 @@ static JvsTx tx;
 static void JvsTx_OnTransferDone(s32 chan, u32 err, OSContext* ctx);
 void JvsRx_DecodeReplies(void);
 
-void fn_8028250C(void) {
+void JvsIo_Init(void) {
     int i;
     BOOL ok;
     u8 tries;
@@ -123,7 +123,7 @@ void JvsRing_Init(u8 ch, u8* buf, u16 size) {
     R[ch].state = 0;
 }
 
-BOOL fn_80282818(u8 ch, u8* data, u8 len) {
+BOOL BaseReq_UartWrite(u8 ch, u8* data, u8 len) {
     if (tx.len < 0x7E - len) {
         PUT(((ch & 1) + 1) | 0x30);
         PUT(len);
@@ -136,7 +136,7 @@ BOOL fn_80282818(u8 ch, u8* data, u8 len) {
     return FALSE;
 }
 
-BOOL fn_802828B0(u8 ch, u8 v) {
+BOOL BaseReq_UartStatus(u8 ch, u8 v) {
     if (tx.len < 0x7E) {
         PUT((ch & 1) + 0x23);
         PUT(1);
@@ -146,7 +146,7 @@ BOOL fn_802828B0(u8 ch, u8 v) {
     return FALSE;
 }
 
-BOOL fn_80282928(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f) {
+BOOL BaseReq_UartConfig1(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f) {
     if (tx.len < 0x78) {
         PUT(0x22);
         PUT(6);
@@ -161,7 +161,7 @@ BOOL fn_80282928(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f) {
     return FALSE;
 }
 
-BOOL fn_80282A24(u8 a, u8 b, u8 c) {
+BOOL BaseReq_UartConfig0(u8 a, u8 b, u8 c) {
     if (tx.len < 0x7B) {
         PUT(0x21);
         PUT(2);
@@ -173,7 +173,7 @@ BOOL fn_80282A24(u8 a, u8 b, u8 c) {
     return FALSE;
 }
 
-BOOL fn_80282AC8(u8 a, u8 b) {
+BOOL BaseReq_SetOutputReg(u8 a, u8 b) {
     if (tx.len < 0x7C) {
         PUT(0x60);
         PUT(2);
@@ -184,7 +184,7 @@ BOOL fn_80282AC8(u8 a, u8 b) {
     return FALSE;
 }
 
-BOOL fn_80282B54(void) {
+BOOL BaseReq_GetCmdVersion(void) {
     if (tx.len < 0x7E) {
         PUT(0x16);
         PUT(0);
@@ -193,7 +193,7 @@ BOOL fn_80282B54(void) {
     return FALSE;
 }
 
-BOOL fn_80282BB0(void) {
+BOOL BaseReq_GetFirmVersion(void) {
     if (tx.len < 0x7E) {
         PUT(0x15);
         PUT(0);
@@ -202,7 +202,7 @@ BOOL fn_80282BB0(void) {
     return FALSE;
 }
 
-BOOL fn_80282C0C(void) {
+BOOL BaseReq_GetAnalog(void) {
     if (tx.len < 0x7E) {
         PUT(0x14);
         PUT(0);
@@ -221,7 +221,7 @@ BOOL fn_80282C68(u8 v) {
     return FALSE;
 }
 
-BOOL fn_80282CDC(u32 v) {
+BOOL BaseReq_GetBoardInfo(u32 v) {
     if (tx.len < 0x7A) {
         PUT(0x1F);
         PUT(0);
@@ -234,7 +234,7 @@ BOOL fn_80282CDC(u32 v) {
     return FALSE;
 }
 
-BOOL fn_80282DA8(void) {
+BOOL BaseReq_GetSerial(void) {
     if (tx.len < 0x7E) {
         PUT(0x11);
         PUT(0);
@@ -243,7 +243,7 @@ BOOL fn_80282DA8(void) {
     return FALSE;
 }
 
-BOOL fn_80282E04(void) {
+BOOL BaseReq_GetStatus(void) {
     if (tx.len < 0x7E) {
         PUT(0x10);
         PUT(0);

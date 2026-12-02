@@ -67,7 +67,7 @@
 65 24 src/game/fn_80243464.cpp game/fn_80243464 fn_80243464 -
 66 26 src/game/TransitionEffect.cpp game/TransitionEffect TransitionEffect_GetOrCreate -
 67 26 src/game/fn_801D670C.c game/fn_801D670C fn_801D670C -
-68 26 src/triforce/jvsio.c triforce/jvsio fn_80282CDC -
+68 26 src/triforce/jvsio.c triforce/jvsio BaseReq_GetBoardInfo -
 69 29 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F21C8 2.0
 70 29 src/triforce/amjvs_nm3.c triforce/amjvs_nm3 AmJvs_GetCoin -
 71 30 src/game/CollisionFile_Load.c game/CollisionFile_Load CollisionFile_Load 1.3

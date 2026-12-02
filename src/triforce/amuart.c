@@ -8,10 +8,10 @@
 extern u8 JvsRing_GetByte(u8 ch);
 extern u16 JvsRing_Count(u8 ch);
 extern void JvsRing_Init(u8 ch, u8* buf, u16 size);
-extern BOOL fn_80282818(u8 ch, u8* data, u8 len);
-extern BOOL fn_802828B0(u8 ch, u8 v);
-extern BOOL fn_80282928(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f);
-extern BOOL fn_80282A24(u8 a, u8 b, u8 c);
+extern BOOL BaseReq_UartWrite(u8 ch, u8* data, u8 len);
+extern BOOL BaseReq_UartStatus(u8 ch, u8 v);
+extern BOOL BaseReq_UartConfig1(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f);
+extern BOOL BaseReq_UartConfig0(u8 a, u8 b, u8 c);
 extern JvsPort* Jvs_GetRings(void);
 extern u8* Jvs_GetTxResultPtr(void);
 
@@ -155,14 +155,14 @@ s32 fn_8029345C(s32 ch, u8* data, u32 len) {
             }
             OSSignalSemaphore(sem);
         }
-        if (!fn_802828B0(ch, ret == 1)) {
+        if (!BaseReq_UartStatus(ch, ret == 1)) {
             ret = 1;
         }
         if (ret != 0) {
             return ret;
         }
     }
-    if (!fn_80282818(ch, data, len)) {
+    if (!BaseReq_UartWrite(ch, data, len)) {
         ret = 1;
     }
     return ret;
@@ -182,10 +182,10 @@ s32 fn_80293580(void) {
         if (c->cfgPending != 0) {
             c->cfgPending = 0;
             if (ch == 0) {
-                if (!fn_80282A24(((u8*)&c->cfg)[0], ((u8*)&c->cfg)[1], ((u8*)&c->cfg)[2])) {
+                if (!BaseReq_UartConfig0(((u8*)&c->cfg)[0], ((u8*)&c->cfg)[1], ((u8*)&c->cfg)[2])) {
                     err |= 1;
                 }
-            } else if (!fn_80282928(((u8*)&c->cfg)[0], ((u8*)&c->cfg)[1], ((u8*)&c->cfg)[2],
+            } else if (!BaseReq_UartConfig1(((u8*)&c->cfg)[0], ((u8*)&c->cfg)[1], ((u8*)&c->cfg)[2],
                                     ((u8*)&c->cfg)[3], ((u8*)&c->cfg)[4], ((u8*)&c->cfg)[5])) {
                 err |= 2;
             }

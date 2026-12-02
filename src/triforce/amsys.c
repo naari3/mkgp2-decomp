@@ -109,7 +109,7 @@ extern void fn_8028A16C(void* a, void* b, void* c);
 extern void fn_8028A3EC(void* p, u32 cfg);
 extern void fn_8028AFF4(void* p);
 extern void fn_8028BFB0(void);
-extern s32 fn_8028BFD4(void);
+extern s32 AmJvs_Init(void);
 extern void fn_8028C158(u8 ch);
 extern void fn_8028C5E4(u8 ch);
 extern s32 fn_8028CB64(u8* ch);
@@ -600,7 +600,7 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
     info = &amsys_bss_806A469C.info;
     Net_SetCallback(1, info);
     fn_80294448();
-    if (fn_8028BFD4() != 0) {
+    if (AmJvs_Init() != 0) {
         return 4;
     }
     fn_8028AFF4(&bk->netCfg);

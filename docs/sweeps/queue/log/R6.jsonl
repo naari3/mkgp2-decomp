@@ -124,7 +124,7 @@
 {"t": "2026-11-08T05:48:06.619264Z", "who": "R6", "op": "add", "id": "Ndf399e", "text": "Sci2Card_BuildItemGetReceiptLine | game/Sci2Card_BuildItemGetReceiptLine | 91.11 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:06.680688Z", "who": "R6", "op": "add", "id": "N913e46", "text": "BackupReadRecord | triforce/ambackup_nm2 | 90.98 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:06.736019Z", "who": "R6", "op": "add", "id": "N3a25ee", "text": "fn_80238D9C | game/ItemSelectUpdate | 90.69 | unqueued near miss (R6 report sweep 11-08)"}
-{"t": "2026-11-08T05:48:06.790740Z", "who": "R6", "op": "add", "id": "N5d36a5", "text": "fn_80282CDC | triforce/jvsio | 90.69 | unqueued near miss (R6 report sweep 11-08)"}
+{"t": "2026-11-08T05:48:06.790740Z", "who": "R6", "op": "add", "id": "N5d36a5", "text": "BaseReq_GetBoardInfo | triforce/jvsio | 90.69 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:06.845459Z", "who": "R6", "op": "add", "id": "N397ff3", "text": "fn_80172948 | game/HomingMarkerUpdate | 90.68 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:06.899342Z", "who": "R6", "op": "add", "id": "N47843c", "text": "fn_801D92D0 | game/fn_801D92D0 | 90.39 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:06.965117Z", "who": "R6", "op": "add", "id": "N0b50cb", "text": "fn_801D8E28 | game/fn_801D8E28 | 90.10 | unqueued near miss (R6 report sweep 11-08)"}

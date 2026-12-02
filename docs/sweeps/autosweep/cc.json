@@ -4082,7 +4082,7 @@
   "obj": "triforce/jvsio",
   "fns": [
    [
-    "fn_80282CDC",
+    "BaseReq_GetBoardInfo",
     90.68627
    ],
    [
@@ -4101,7 +4101,7 @@
   "claimed": false,
   "version": "1.2.5n",
   "base": {
-   "fn_80282CDC": 26,
+   "BaseReq_GetBoardInfo": 26,
    "JvsTx_OnTransferDone": 419,
    "JvsRx_DecodeReplies": 1126,
    "fn_802854B0": 20

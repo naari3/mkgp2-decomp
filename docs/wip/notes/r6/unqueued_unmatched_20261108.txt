@@ -110,7 +110,7 @@
 91.11 0x800992c0 Sci2Card_BuildItemGetReceiptLine game/Sci2Card_BuildItemGetReceiptLine 1316
 90.98 0x80288710 BackupReadRecord triforce/ambackup_nm2 668
 90.69 0x80238d9c fn_80238D9C game/ItemSelectUpdate 1856
-90.69 0x80282cdc fn_80282CDC triforce/jvsio 204
+90.69 0x80282cdc BaseReq_GetBoardInfo triforce/jvsio 204
 90.68 0x80172948 fn_80172948 game/HomingMarkerUpdate 2920
 90.39 0x801d92d0 fn_801D92D0 game/fn_801D92D0 1472
 90.10 0x801d8e28 fn_801D8E28 game/fn_801D8E28 856

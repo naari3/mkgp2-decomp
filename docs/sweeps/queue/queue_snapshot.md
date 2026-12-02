@@ -364,7 +364,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked shapesweep: shapesweep: 224 -> 14 lines (hoist-front fn_801D5DE8(player) - count | declswap #7)] Ndf399e Sci2Card_BuildItemGetReceiptLine | game/Sci2Card_BuildItemGetReceiptLine | 91.11 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe4: autopipe4 11-08: 97.40 (4a65614: size + 0xC + align - 1, buffer after words). Left: BackupReadBytes arg scheduling (target extrwi mode before lbl@l/e->addr; mode/len locals, buffer var worse) + Checksum vs hdr->sum cmplw operand order (shared inline in ambackup_private.h; swapping != sides no effect).] N913e46 BackupReadRecord | triforce/ambackup_nm2 | 90.98 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N3a25ee fn_80238D9C | game/ItemSelectUpdate | 90.69 | unqueued near miss (R6 report sweep 11-08)
-- [parked R6: R6: 4 lines: target materialises the PUT(0) zero early as li r8,0 and reuses r8 for v&0xFF; casts, byte locals, zero var, early return all fail. JvsTx_OnTransferDone in same TU is GPR colouring only.] N5d36a5 fn_80282CDC | triforce/jvsio | 90.69 | unqueued near miss (R6 report sweep 11-08)
+- [parked R6: R6: 4 lines: target materialises the PUT(0) zero early as li r8,0 and reuses r8 for v&0xFF; casts, byte locals, zero var, early return all fail. JvsTx_OnTransferDone in same TU is GPR colouring only.] N5d36a5 BaseReq_GetBoardInfo | triforce/jvsio | 90.69 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N397ff3 fn_80172948 | game/HomingMarkerUpdate | 90.68 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N47843c fn_801D92D0 | game/fn_801D92D0 | 90.39 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N0b50cb fn_801D8E28 | game/fn_801D8E28 | 90.10 | unqueued near miss (R6 report sweep 11-08)

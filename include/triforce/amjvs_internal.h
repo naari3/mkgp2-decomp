@@ -97,15 +97,15 @@ typedef struct JvsMgr {
     /* 0x26EC */ u8 pad26EC[0x1C];
 } JvsMgr;
 
-extern void fn_8028250C(void);
-extern BOOL fn_80282AC8(u8 a, u8 b);
-extern BOOL fn_80282B54(void);
-extern BOOL fn_80282BB0(void);
-extern BOOL fn_80282C0C(void);
+extern void JvsIo_Init(void);
+extern BOOL BaseReq_SetOutputReg(u8 a, u8 b);
+extern BOOL BaseReq_GetCmdVersion(void);
+extern BOOL BaseReq_GetFirmVersion(void);
+extern BOOL BaseReq_GetAnalog(void);
 extern BOOL fn_80282C68(u8 v);
-extern BOOL fn_80282CDC(u32 v);
-extern BOOL fn_80282DA8(void);
-extern BOOL fn_80282E04(void);
+extern BOOL BaseReq_GetBoardInfo(u32 v);
+extern BOOL BaseReq_GetSerial(void);
+extern BOOL BaseReq_GetStatus(void);
 extern void JvsTx_Send(void);
 extern BOOL JvsTx_Finish(void);
 extern void JvsTx_Begin(void);
@@ -184,6 +184,6 @@ s32 fn_8028B48C(s32 node);
 s32 fn_8028B9A4(void);
 s32 fn_8028BAD0(void);
 s32 fn_8028BFB0(void);
-s32 fn_8028BFD4(void);
+s32 AmJvs_Init(void);
 
 #endif

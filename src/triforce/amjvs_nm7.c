@@ -31,7 +31,7 @@ s32 fn_8028BAD0(void) {
     case 1:
         InitTimer++;
         JvsTx_Begin();
-        fn_80282E04();
+        BaseReq_GetStatus();
         fn_80285638(0);
         JvsReq_Reset();
         fn_802854B0();
@@ -44,7 +44,7 @@ s32 fn_8028BAD0(void) {
     case 2:
         InitTimer++;
         JvsTx_Begin();
-        fn_80282E04();
+        BaseReq_GetStatus();
         JvsTx_Finish();
         JvsTx_Send();
         if (InitTimer >= 60) {
@@ -55,7 +55,7 @@ s32 fn_8028BAD0(void) {
         InitTimer++;
         if (!(res[0x17] & 1)) {
             JvsTx_Begin();
-            fn_80282E04();
+            BaseReq_GetStatus();
             JvsTx_Finish();
             JvsTx_Send();
             break;
@@ -85,7 +85,7 @@ s32 fn_8028BAD0(void) {
     case 5:
         InitTimer++;
         JvsTx_Begin();
-        fn_80282E04();
+        BaseReq_GetStatus();
         JvsTx_Finish();
         JvsTx_Send();
         if (InitTimer >= 3) {
@@ -171,7 +171,7 @@ s32 fn_8028BAD0(void) {
     case 10:
         InitTimer++;
         JvsTx_Begin();
-        fn_80282E04();
+        BaseReq_GetStatus();
         JvsTx_Finish();
         JvsTx_Send();
         if (InitTimer >= 2) {
