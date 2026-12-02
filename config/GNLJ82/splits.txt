@@ -3662,7 +3662,7 @@ game/DbgMenu.cpp:
 game/autodata/sdata_806CF3C0.c:
 	.sdata      start:0x806CF3C0 end:0x806CF460
 
-game/autodata/data_8041CBA8.c:
+game/ItemClassTable.c:
 	.data       start:0x8041CBA8 end:0x8041E8B0
 
 game/autodata/rodata_8032D098.c:
