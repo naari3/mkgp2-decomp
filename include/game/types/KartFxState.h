@@ -68,8 +68,8 @@ struct KartFxState {
     /* 0x0BE */ unsigned char driftSide;
     /* 0x0BF */ unsigned char pad_0BF[0x1];
     /* 0x0C0 */ float driftGrowth;
-    /* 0x0C4 */ DrawEffect *exhaust;
-    /* 0x0C8 */ float exhaustGrowth;
+    /* 0x0C4 */ DrawEffect *chargeTrail;  /* EffectVfx10_KartTrail_Tick while charged */
+    /* 0x0C8 */ float exhaustGrowth;  /* KartFx_BoostExhaustRayTick strength */
     /* 0x0CC */ unsigned char pad_0CC[0x34];
 };
 

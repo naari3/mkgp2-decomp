@@ -64,6 +64,6 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
     ReleaseTrailGroup((KartFxState *)((unsigned char *)fx + 4));
     RELEASE(flamePair, 1);
     RELEASE(starAura, 1);
-    RELEASE(exhaust, 1);
+    RELEASE(chargeTrail, 1);
     DrawEffect_Free(self);
 }
