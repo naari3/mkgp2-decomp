@@ -3233,7 +3233,7 @@
   "src/game/InputCmdLifetime.cpp": {
     "__dt__16InputCmdLifetimeFv": "InputCmd_Dtor",
     "__ct__16InputCmdLifetimeFi": "InputCmd_Init",
-    "__ct__19InputCmdOwnedSampleFv": "fn_8005B10C",
+    "__ct__18InputCmdSampleViewFv": "fn_8005B10C",
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free"
   },

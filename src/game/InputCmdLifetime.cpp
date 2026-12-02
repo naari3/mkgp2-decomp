@@ -1,29 +1,16 @@
-/* Observed layout only; the sample constructor belongs to another TU. */
+#include "game/InputCmd.h"
 #include "game/types/size_t.h"
 void *operator new[](size_t);
 void operator delete[](void *);
 void operator delete(void *);
-extern "C" void *InputCmd_data_806CEE50;
+#ifndef __MWERKS__
+InputCmdSampleView::InputCmdSampleView()
+{
+    fn_8005B10C(this);
+}
+#endif
 
-struct InputCmdOwnedSample {
-    float x, y, z;
-    int code;
-    unsigned char live;
-    unsigned char pad11[3];
-    InputCmdOwnedSample();
-};
-
-struct InputCmdLifetime {
-    unsigned char pad00[0x10];
-    unsigned char mode;
-    unsigned char pad11[3];
-    void *config;
-    int capacity;
-    InputCmdOwnedSample *samples;
-    int readIndex, writeIndex;
-    unsigned char detected;
-    unsigned char pad29[3];
-    int cooldown;
+struct InputCmdLifetime : InputCmdView {
     ~InputCmdLifetime();
     InputCmdLifetime(int);
 };
@@ -36,9 +23,9 @@ InputCmdLifetime::~InputCmdLifetime()
 InputCmdLifetime::InputCmdLifetime(int count)
 {
     mode = 0;
-    config = InputCmd_data_806CEE50;
+    config = InputCmd_data_806CEE50[0];
     capacity = count;
-    samples = new InputCmdOwnedSample[capacity];
+    samples = new InputCmdSampleView[capacity];
     readIndex = 0;
     writeIndex = 0;
     detected = 0;

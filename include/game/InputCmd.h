@@ -5,11 +5,19 @@
 
 /* Observed accesses only, not a complete runtime class reconstruction. */
 typedef struct InputCmdSampleView {
+#ifdef __cplusplus
+    InputCmdSampleView();
+#endif
     float x, y, z;
     int code;
     unsigned char live;
     unsigned char pad11[3];
 } InputCmdSampleView;
+
+#ifdef __cplusplus
+extern "C"
+#endif
+InputCmdSampleView *fn_8005B10C(InputCmdSampleView *self);
 
 typedef struct InputCmdView {
     unsigned char pad00[0x10];
