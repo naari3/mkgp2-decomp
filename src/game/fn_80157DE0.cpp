@@ -16,7 +16,7 @@
 
 #include "game/types/DrawScene.h"
 
-#include "game/types/InputView.h"
+#include "game/types/InputState.h"
 
 #include "game/types/MenuTarget.h"
 
@@ -84,7 +84,7 @@ extern unsigned int lbl_806D83B8;
 extern unsigned int lbl_806D83BC;
 extern unsigned int lbl_806D83C0;
 void fn_801FE36C(void);
-extern struct InputView *g_pInputState;
+extern struct InputState *g_pInputState;
 extern const float lbl_806D83C4;
 extern const float lbl_806D83C8;
 extern void GetTextureByIdAndLang();
@@ -212,7 +212,7 @@ void CardBrowse_DrawItemData(void);
 
 }
 
-static inline InputView *input_state(void)
+static inline InputState *input_state(void)
 {
     if (g_pInputState == 0) {
         return 0;

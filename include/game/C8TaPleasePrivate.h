@@ -27,7 +27,7 @@ struct C8Text {
     char pad[0x20]; unsigned int color; char tail[0x20C];
     C8Text();
 };
-struct C8Input { char pad[4]; unsigned char enabled; char pad5[0x13]; int held,edge; };
+#include "game/types/InputState.h"
 struct C8TaPlease : C8FlowBase {
     int state,selection;
     AnimSprite *sprite;
@@ -44,7 +44,7 @@ extern "C" {
 extern void *C8TaPlease_vtable_8049B1CC[];
 struct C8TaTables { char pad[0x3FC]; int labels[8][2][2]; int symbols[8][2]; int rounds[8][2]; };
 extern const C8TaTables clFlowTaPlease_Init_rodata_8039B470;
-extern C8Input *g_pInputState;
+extern InputState *g_pInputState;
 extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 extern const float lbl_806D9EB8,lbl_806D9EA8,lbl_806D9EBC;
 extern const float lbl_806D9EC0,lbl_806D9EC4,lbl_806D9EC8,lbl_806D9ECC,lbl_806D9ED0;
@@ -64,7 +64,7 @@ void fn_8023CCF8(C8Prompt *,float,float);
 float fn_801D8D3C(int,int);
 void InitRumbleController(int);
 }
-inline C8Input *C8GetInput() { return SINGLETON_INSTANCE(g_pInputState); }
+inline InputState *C8GetInput() { return SINGLETON_INSTANCE(g_pInputState); }
 inline C8ParamSprite::C8ParamSprite(int resource,int mode) {
     float pos=lbl_806D9EB8;
     float scale=lbl_806D9EA8;

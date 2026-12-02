@@ -47,7 +47,7 @@ struct ResCtrl {
     ResCtrl(); ~ResCtrl() {}
 };
 #include "game/types/PlayerData.h"
-struct ItemSelectInput { char pad00[4]; unsigned char active, pad05[0xf]; int dir, held, submode; };
+#include "game/types/InputState.h"
 struct RefillSingleton { int state; char opaque[0x58]; RefillSingleton(); };
 
 extern "C" {
@@ -89,7 +89,7 @@ extern PlayerData g_playerData;
  * RefillItem a fresh read that keeps the selection stores in order. */
 extern long g_characterId;
 extern unsigned char lbl_806D1264[3];
-extern ItemSelectInput *g_pInputState;
+extern InputState *g_pInputState;
 extern RefillSingleton *lbl_806D1A88;
 void RefillChoice_MoveCursor(RefillChoice *, int);
 void RefillChoice_Update(RefillChoice *);
@@ -463,7 +463,7 @@ static inline void ItemMsg_Destroy(void) {
     }
 }
 
-static inline ItemSelectInput *GetInput(void) {
+static inline InputState *GetInput(void) {
     /* inverted-cond spelling: false arm (li 0) lays out first, matching the
      * target's bne-to-value branch shape */
     return SINGLETON_INSTANCE(g_pInputState);
@@ -560,7 +560,7 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
         }
         self->phase = 0;
     } else {
-        ItemSelectInput *input = SINGLETON_INSTANCE(g_pInputState);
+        InputState *input = SINGLETON_INSTANCE(g_pInputState);
         horizontal = input->dir;
         if (input->held == 3) {
             vertical = ChoiceAdvanceRow(self);
@@ -700,7 +700,7 @@ ItemGridState::ItemGridState() {
 }
 
 extern "C" void ItemGrid_Update(ItemGridState *self) {
-    ItemSelectInput *input = SINGLETON_INSTANCE(g_pInputState);
+    InputState *input = SINGLETON_INSTANCE(g_pInputState);
     switch (self->phase) {
     case 0: break;
     case 1:
@@ -942,7 +942,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
     int m;
     int q;
     if (self->doneFlag == 1) return;
-    ItemSelectInput *input = SINGLETON_INSTANCE(g_pInputState);
+    InputState *input = SINGLETON_INSTANCE(g_pInputState);
     PlayerData *playerData = &g_playerData;
     switch (self->phase) {
     case 0: break;
@@ -1146,10 +1146,10 @@ clFlowItem::clFlowItem() {
     this->itemGrid = new ItemGridState;
     SetSyncTarget(0x22);
     if (GetInput() != 0) {
-        ItemSelectInput *in = GetInput();
-        in->active = 1;
+        InputState *in = GetInput();
+        in->enabled = 1;
         in->held = 0;
-        in->submode = 0;
+        in->edge = 0;
     }
     InitBGM();
     SetupBgSprites(1);

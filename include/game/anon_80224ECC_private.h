@@ -37,10 +37,7 @@ struct ResCtrl {
 void *operator new(size_t size);
 void operator delete(void *p) throw();
 
-struct InputState {
-    char pad00[0x18];
-    int held;
-};
+#include "game/types/InputState.h"
 
 struct Sprite {
     char pad00[0x20];

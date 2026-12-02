@@ -8,13 +8,7 @@
  */
 
 #include "game/types/size_t.h"
-struct InputState {
-    unsigned char pad_00[4];
-    unsigned char active;
-    unsigned char pad_05[0x13];
-    int value18;
-    int value1C;
-};
+#include "game/types/InputState.h"
 
 struct ResCtrl {
     int resId;
@@ -563,14 +557,6 @@ void clFlowRound_Draw(RoundView *self) {
 /* clFlowRound_Update (0x801C9EAC). The vtable reaches it by rename; it works on
  * its own field view of the object. */
 namespace upd {
-struct InputState {
-    unsigned char pad_00[4];
-    unsigned char active;
-    unsigned char pad_05[0xF];
-    int delta;
-    int value18;
-    int value1C;
-};
 
 struct ResCtrl {
     void Show(float px, float py, float pz) {
@@ -832,7 +818,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
     case 1:
         prev = self->round;
         if (input_state() != 0) {
-            { InputState *st = input_state(); self->round += st->delta; }
+            { InputState *st = input_state(); self->round += st->dir; }
             if (self->round > self->unlocked - 1) {
                 self->round = self->unlocked - 1;
             }
@@ -862,13 +848,13 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
         case -1:
             self->x90 -= lbl_806D9D44;
             InputMgr_GetPlayer(GetInputManager(), 0);
-            if (input_state()->value18 == 1 || self->x90 < lbl_806D9D38) {
+            if (input_state()->held == 1 || self->x90 < lbl_806D9D38) {
                 if (input_state() != 0) {
                     InputState *state = input_state();
 
-                    state->active = 0;
-                    state->value18 = 0;
-                    state->value1C = 0;
+                    state->enabled = 0;
+                    state->held = 0;
+                    state->edge = 0;
                 }
                 SetRumbleMode(0, 1, 1);
                 {
@@ -1219,9 +1205,9 @@ clFlowRound::clFlowRound() {
     if (input_state() != 0) {
         InputState *state = input_state();
 
-        state->active = 1;
-        state->value18 = 0;
-        state->value1C = 0;
+        state->enabled = 1;
+        state->held = 0;
+        state->edge = 0;
     }
     FlowTimer_Set(lbl_806D9D48);
     fn_801B85DC(0x1B, self->mode, 0);
@@ -1251,9 +1237,9 @@ clFlowRound::~clFlowRound() {
     if (input_state() != 0) {
         InputState *state = input_state();
 
-        state->active = 0;
-        state->value18 = 0;
-        state->value1C = 0;
+        state->enabled = 0;
+        state->held = 0;
+        state->edge = 0;
     }
     FlowTimer_Set(lbl_806D9D48);
     fn_80120A08(clFlowRound_Draw_data_8049AFA0[clFlowRound_Draw_data_8049AF8C[g_cupId]]);

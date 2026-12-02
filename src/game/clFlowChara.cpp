@@ -222,14 +222,7 @@ extern void InitRumbleController(int);
 }
 
 
-struct InputState {
-    char _pad0[4];
-    unsigned char enabled;
-    char _pad5[0x14 - 0x5];
-    int pad_14;
-    int held;
-    int edge;
-};
+#include "game/types/InputState.h"
 
 static inline InputState *GetInput(void) {
     return SINGLETON_INSTANCE((InputState *)g_pInputState);

@@ -14,7 +14,7 @@
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clFlowProcess.h"
-#include "game/types/InputView.h"
+#include "game/types/InputState.h"
 #include "game/types/SpriteNodeInfo.h"
 
 void *operator new(size_t);
@@ -64,7 +64,7 @@ extern "C" {
 extern int g_characterId;
 extern int g_gameMode;
 extern PlayerData g_playerData;
-extern InputView *g_pInputState;
+extern InputState *g_pInputState;
 extern unsigned char lbl_806D1264[4];
 extern const float lbl_806D9DB0, lbl_806D9DB4, lbl_806D9DB8, lbl_806D9DBC, lbl_806D9DC0, lbl_806D9DC4;
 extern const float lbl_806D9DD0, lbl_806D9DD4, lbl_806D9DD8, lbl_806D9DDC, lbl_806D9DE0, lbl_806D9DE4;
@@ -226,7 +226,7 @@ public:
     void CommitSlotAnim(int slot, int item);
 };
 
-static inline InputView *input_state()
+static inline InputState *input_state()
 {
     if (g_pInputState == 0) return 0;
     return g_pInputState;
@@ -252,7 +252,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
         textures[i][3]->fade = lbl_806D9DF8;
     }
     if (input_state()) {
-        InputView* input = input_state();
+        InputState* input = input_state();
         input->enabled = 1;
         input->held = 0;
         input->edge = 0;
@@ -360,7 +360,7 @@ clFlowRoulette::~clFlowRoulette()
         }
     }
     if (input_state()) {
-        InputView* input = input_state();
+        InputState* input = input_state();
         input->enabled = 0;
         input->held = 0;
         input->edge = 0;
@@ -484,7 +484,7 @@ int clFlowRoulette::Decide() {
     clFlowRoulette *self = this;
     if(self->result!=-1) return self->result;
     if(self->intro<=15) return -1;
-    InputView *input=input_state();
+    InputState *input=input_state();
     unsigned char automatic=0;
     if(self->timeLeft<=lbl_806D9DB0 && self->stage<2) automatic=1;
     if(input->held==1 || automatic) {

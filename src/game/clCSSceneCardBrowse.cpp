@@ -32,10 +32,7 @@ extern unsigned char lbl_806D84D8[4];
 
 #include "game/types/DrawObj.h"
 
-struct InputView {
-    char pad[0x14];
-    int dir;
-};
+#include "game/types/InputState.h"
 
 struct MenuTarget {
     char pad0[0xc];
@@ -119,7 +116,7 @@ extern const float lbl_806D83B8;
 extern const float lbl_806D83BC;
 extern const float lbl_806D83C0;
 void fn_801FE36C(void);
-extern struct InputView *g_pInputState;
+extern struct InputState *g_pInputState;
 extern const float lbl_806D83C4;
 extern const float lbl_806D83C8;
 const char *GetTextureByIdAndLang(int id, int lang);
@@ -375,7 +372,7 @@ void clCSSceneCardBrowse::PrintPartsInterfaceName() {
     DebugPrintf("clCSPartsInerface");
 }
 
-static inline InputView *input_state(void)
+static inline InputState *input_state(void)
 {
     if (g_pInputState == 0) {
         return 0;

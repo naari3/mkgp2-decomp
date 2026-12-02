@@ -42,14 +42,7 @@ struct InputPlayer {
     virtual unsigned int Held(int mask);
 };
 
-struct InputState {
-    char pad00[4];
-    unsigned char enabled;
-    char pad05[0xF];
-    int pageInput;
-    int cardState;
-    int i1C;
-};
+#include "game/types/InputState.h"
 
 struct ResCtrl {
     int resId;

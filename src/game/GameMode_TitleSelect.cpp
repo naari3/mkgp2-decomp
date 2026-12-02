@@ -12,14 +12,7 @@ struct VObj {
     unsigned char done;
 };
 
-typedef struct InputView {
-    void **vt;
-    unsigned char enabled;
-    unsigned char flag5;
-    unsigned char flag6;
-    unsigned char pad7;
-    int fields[8];
-} InputView;
+#include "game/types/InputState.h"
 
 #include "game/types/clJobRunner.h"
 #include "game/types/size_t.h"
@@ -36,33 +29,33 @@ extern char lbl_80328DC8[];
 extern char lbl_80328DB8[];
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
-extern InputView *g_pInputState;
+extern InputState *g_pInputState;
 extern int g_characterId;
 }
 
-static inline InputView *input_state(void)
+static inline InputState *input_state(void)
 {
     return SINGLETON_INSTANCE(g_pInputState);
 }
 
 static inline void CreateInputState(void)
 {
-    InputView *p = (InputView *)Alloc(0x28);
+    InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->vt = lbl_803FDF28;
+        p->vtable = lbl_803FDF28;
         g_pInputState = p;
-        p->vt = lbl_803FDF40;
+        p->vtable = lbl_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;
-        p->fields[0] = 0;
-        p->fields[1] = 0;
-        p->fields[2] = 0;
-        p->fields[3] = 0;
-        p->fields[4] = 0;
-        p->fields[5] = 0;
-        p->fields[6] = 0;
-        p->fields[7] = 0;
+        p->words08[0] = 0;
+        p->words08[1] = 0;
+        p->words08[2] = 0;
+        p->dir = 0;
+        p->held = 0;
+        p->edge = 0;
+        p->words20[0] = 0;
+        p->words20[1] = 0;
     }
 }
 

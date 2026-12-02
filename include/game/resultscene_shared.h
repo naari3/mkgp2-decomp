@@ -873,13 +873,13 @@ extern int CreditMgr_GetCreditCount(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
 extern void fn_801F8E90(void *text);
 extern void fn_8019FF6C(void *sprite, int enabled);
-extern PopupInputState *g_pInputState;
+extern InputState *g_pInputState;
 
-static inline PopupInputState *PopupInput_Get() {
+static inline InputState *PopupInput_Get() {
     return SINGLETON_INSTANCE(g_pInputState);
 }
 
-static inline PopupInputState *PopupInput_Peek() {
+static inline InputState *PopupInput_Peek() {
     return SINGLETON_INSTANCE(g_pInputState);
 }
 
@@ -969,8 +969,8 @@ extern void *lbl_806D1A60;
 extern const float lbl_806D87F8, lbl_806D8808, lbl_806D8810, lbl_806D8814;
 extern const float lbl_806D8820, lbl_806D8824, lbl_806D882C;
 
-static inline bool RSInput_Pressed(PopupInputState *in) {
-    return in->x18 == 1;
+static inline bool RSInput_Pressed(InputState *in) {
+    return in->held == 1;
 }
 
 static inline void *RSDetail_GetLabel(CoinPopupDetail *d, int index) {

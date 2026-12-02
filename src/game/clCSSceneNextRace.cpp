@@ -56,10 +56,10 @@ static const float sHeaderFloats[255] = {
 
 #pragma force_active reset
 
-struct InputState162 { char pad0[0x14]; int state; };
+#include "game/types/InputState.h"
 
 extern "C" {
-extern InputState162 *g_pInputState;
+extern InputState *g_pInputState;
 extern void *lbl_806D10A0;
 extern unsigned char lbl_806D17F0;
 unsigned char CreditMgr_TryConfirmPlay(int);
@@ -79,7 +79,7 @@ void fn_801473DC(void *, int, int, int, float, float, float, float, float, float
 void fn_80147200(void *, int, const char *, float, float, float, float, float, float, float, float, ...);
 }
 
-static inline InputState162 *InputState() { return SINGLETON_INSTANCE(g_pInputState); }
+static inline InputState *GetInputState() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline void *TitleTracker() { return SINGLETON_INSTANCE(lbl_806D10A0); }
 
 #define LABEL(p, slot, text, y) fn_80147200(p, slot, text, lbl_806D88D4, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
@@ -129,7 +129,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     unsigned char noCredits = HasNoCredits(s);
     int state = 0;
     unsigned char pressed = 0;
-    if (InputState()) state = InputState()->state;
+    if (GetInputState()) state = GetInputState()->dir;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x100) ||
         InputMgr_GetPlayer(GetInputManager(), 0)->Pressed(0x2000)) pressed = 1;
     if (!fn_80147530(s)) {

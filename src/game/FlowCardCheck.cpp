@@ -299,7 +299,7 @@ inline void clFlowCCItem::PositionSelection() {
 }
 
 static inline void ProcessItemInput(clFlowCCItem *page) {
-    int delta = input_state()->pageInput;
+    int delta = input_state()->dir;
     page->Select(delta);
     if (delta != 0) fn_801FE36C();
 }
@@ -479,7 +479,7 @@ int clFlowCCDate::Update() {
         }
         if (changed) fn_801FE390();
         if (pl->v5() <= lbl_806DB854) leverLatched = 0;
-        int delta = input_state()->pageInput;
+        int delta = input_state()->dir;
         unsigned char pageChanged = 0;
         if (delta < 0 && dateMode == 0) {
             dateMode = 1;
@@ -887,7 +887,7 @@ int clFlowCCCharaItem::Update() {
         if (first == 1) { first = 0; cursorSlot = -1; Select(1); }
         InputState *in = SINGLETON_INSTANCE(g_pInputState);
         int old = cursorGroup;
-        Select(in->pageInput);
+        Select(in->dir);
         if (old != cursorGroup) fn_801FE36C();
     } else {
         for (int i = 0; i < 11; i++) {
@@ -1366,8 +1366,8 @@ clFlowCardCheck::clFlowCardCheck()
     if (input_state()) {
         InputState *in = input_state();
         in->enabled = 1;
-        in->cardState = 0;
-        in->i1C = 0;
+        in->held = 0;
+        in->edge = 0;
     }
     InitBGM();
     SetupBgSprites(1);
@@ -1438,7 +1438,7 @@ int clFlowCardCheck::Update() {
         }
         break;
     case 2:
-        if (in->cardState == 3) {
+        if (in->held == 3) {
             SetRumbleMode(1, 1, 1);
             fn_801FE390();
             if (prevPage < 0) {

@@ -163,7 +163,7 @@ extern unsigned char fn_80253C40(void *);
 extern void fn_80253C74(void *, int, int, int);
 extern void fn_80253FD8(void *, float);
 extern unsigned char g_lakituStartAnimDone;
-extern struct CoinInputView *g_pInputState;
+extern struct InputState *g_pInputState;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 extern void *g_weatherSystem;
@@ -2122,14 +2122,8 @@ static inline void DefeatDemo_Delete(DefeatDemo *demo) {
 }
 
 
-struct CoinInputView {
-    void **vt;
-    unsigned char enabled;
-    unsigned char flag5;
-    unsigned char flag6;
-    int fields[8];
-};
-static inline CoinInputView *input_state(void)
+#include "game/types/InputState.h"
+static inline InputState *input_state(void)
 {
     if (g_pInputState == 0) {
         return 0;
@@ -2138,22 +2132,22 @@ static inline CoinInputView *input_state(void)
 }
 static inline void CreateInputState(void)
 {
-    CoinInputView *p = (CoinInputView *)Alloc(0x28);
+    InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->vt = lbl_803FDF28;
+        p->vtable = lbl_803FDF28;
         g_pInputState = p;
-        p->vt = lbl_803FDF40;
+        p->vtable = lbl_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;
-        p->fields[0] = 0;
-        p->fields[1] = 0;
-        p->fields[2] = 0;
-        p->fields[3] = 0;
-        p->fields[4] = 0;
-        p->fields[5] = 0;
-        p->fields[6] = 0;
-        p->fields[7] = 0;
+        p->words08[0] = 0;
+        p->words08[1] = 0;
+        p->words08[2] = 0;
+        p->dir = 0;
+        p->held = 0;
+        p->edge = 0;
+        p->words20[0] = 0;
+        p->words20[1] = 0;
     }
 }
 
@@ -2333,10 +2327,10 @@ clCGameKP::clCGameKP() {
     StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
     StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
     {
-        CoinInputView *in = input_state();
+        InputState *in = input_state();
         in->enabled = 1;
-        in->fields[4] = 0;
-        in->fields[5] = 0;
+        in->held = 0;
+        in->edge = 0;
     }
 }
 

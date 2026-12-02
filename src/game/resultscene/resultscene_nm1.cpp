@@ -250,10 +250,10 @@ void ChoicePanel_UpdateCredits(CoinPopupDetail *o) {
                 fn_8019FF6C(*fn_80146000(&o->sprites, 0), 1);
             }
             if (PopupInput_Peek()) {
-                PopupInputState *input = PopupInput_Get();
-                input->active = 1;
-                input->x18 = 0;
-                input->x1c = 0;
+                InputState *input = PopupInput_Get();
+                input->enabled = 1;
+                input->held = 0;
+                input->edge = 0;
             }
             o->changed = 1;
             ChoicePanel_RefreshLayout(o);
@@ -324,10 +324,10 @@ void ChoicePanel_Update(void *self, int step, bool confirm) {
             fn_8019FF6C(o->h60.s, 1);
             o->state = 1;
             if (PopupInput_Peek()) {
-                PopupInputState *input = PopupInput_Get();
-                input->active = 1;
-                input->x18 = 0;
-                input->x1c = 0;
+                InputState *input = PopupInput_Get();
+                input->enabled = 1;
+                input->held = 0;
+                input->edge = 0;
             }
             o->extra = 1;
             o->pad14 = -1;
@@ -337,10 +337,10 @@ void ChoicePanel_Update(void *self, int step, bool confirm) {
         if (confirm == 1 && !o->changed) {
             o->state = 2;
             if (PopupInput_Peek()) {
-                PopupInputState *input = PopupInput_Get();
-                input->active = 0;
-                input->x18 = 0;
-                input->x1c = 0;
+                InputState *input = PopupInput_Get();
+                input->enabled = 0;
+                input->held = 0;
+                input->edge = 0;
             }
         } else {
             int old = o->mode;
@@ -575,7 +575,7 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
 
 void clCSPartsGetTitle::Update() {
     clCSPartsGetTitle *s = this;
-    PopupInputState *in = PopupInput_Get();
+    InputState *in = PopupInput_Get();
     bool pressed = RSInput_Pressed(in);
     int i;
     if (pressed == 1) SetRumbleMode(0, 1, 1);
@@ -703,7 +703,7 @@ void clCSPartsGetTitle::Update() {
     }
     if (s->prompt) fn_8023CDA8(s->prompt);
     if (s->detail) {
-        if (s->state == 6) ChoicePanel_Update(s->detail, in->x14, RSInput_Pressed(in));
+        if (s->state == 6) ChoicePanel_Update(s->detail, in->dir, RSInput_Pressed(in));
         else ChoicePanel_Update(s->detail, 0, 0);
     }
     SpriteHandle_RecomputeCull(s->sprite);

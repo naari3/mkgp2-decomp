@@ -92,10 +92,7 @@ const int lbl_8039E9A0[3] = {
 static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
 
 #include "game/types/clFlowProcess.h"
-struct FKInput {
-    unsigned char opaque0[4], enabled, opaque5[0xF];
-    int delta, first, second;
-};
+#include "game/types/InputState.h"
 struct FKSprite {
     unsigned char data[0x30];
     FKSprite ARGS_ORDER((int id, float x, float y, int flag), (int id, int flag, float x, float y));
@@ -138,7 +135,7 @@ public:
 };
 extern "C" {
 extern unsigned int g_characterId;
-extern FKInput* g_pInputState;
+extern InputState* g_pInputState;
 extern PlayerData g_playerData;
 extern int g_gameMode;
 extern signed char lbl_806D184C, lbl_806D184D;
@@ -180,10 +177,10 @@ void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 int Sprite_AdvanceAnim(FKSprite*,float);
 void fn_80169C44(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void fn_80120A08(int);
 }
-static inline FKInput* input() { return SINGLETON_INSTANCE(g_pInputState); }
+static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline int indexed_value(const int* table, unsigned int index) { return table[index]; }
 static inline void copy_position(FKVec* destination, const FKVec* source) { *destination = *source; }
-static inline void ApplyFlowInput(clFlowKart* self, FKInput* state) { self->selection += state->delta; }
+static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->selection += state->dir; }
 struct FKParams { int v[5]; };
 
 extern "C" {
@@ -245,10 +242,10 @@ clFlowKart::clFlowKart() {
     if (drivers[0]) RenderObj_ItemStateMachine_Timed(drivers[0], 0, lbl_806DA13C, lbl_806DA13C);
     if (drivers[1]) RenderObj_ItemStateMachine_Timed(drivers[1], 0, lbl_806DA13C, lbl_806DA13C);
     if (input()) {
-        FKInput* controller = input();
+        InputState* controller = input();
         controller->enabled = 1;
-        controller->first = 0;
-        controller->second = 0;
+        controller->held = 0;
+        controller->edge = 0;
     }
     FlowTimer_Set(lbl_806DA144);
     FlowGuide_Open(0x1ae2);
@@ -276,11 +273,11 @@ clFlowKart::clFlowKart() {
 clFlowKart::~clFlowKart() {
     fn_80169C44();
     if (input() != 0) {
-        FKInput *state = input();
+        InputState *state = input();
 
         state->enabled = 0;
-        state->first = 0;
-        state->second = 0;
+        state->held = 0;
+        state->edge = 0;
     }
     FlowTimer_Set(lbl_806DA144);
     Sprite_Destroy(sprites[0], 1);

@@ -20,7 +20,7 @@ public:
     int ticks; float startX,startY;
 };
 
-struct FlowInput { unsigned char pad0[4]; unsigned char enabled; unsigned char pad5[15]; int delta, held, edge; };
+#include "game/types/InputState.h"
 struct clFlowClass_Update_rodata_8039A5A0_Pool { float f_000[255]; int i_3FC[27]; };
 /* The update reads the shared animation pool through a mutable byte view.
  * Keep that view separate from its native constant definition. */
@@ -47,7 +47,7 @@ extern "C" const ClassAnims lbl_8039AA14[1] = {
 
 extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
-extern FlowInput *g_pInputState;
+extern InputState *g_pInputState;
 extern signed char lbl_806D184C,lbl_806D184D;
 extern const float lbl_806D9AF4,lbl_806D9AF8,lbl_806D9AFC;
 extern const float lbl_806D9B08,lbl_806D9B0C,lbl_806D9B10,lbl_806D9B14,lbl_806D9B18,lbl_806D9B1C,lbl_806D9B20;
@@ -75,7 +75,7 @@ unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
 void EndScreenFade(int);
 }
-static inline FlowInput *input() { return SINGLETON_INSTANCE(g_pInputState); }
+static inline InputState *input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline float interpolate(float start, float end, int frame, float duration) {
     float step = (end-start)/duration;
     return step * frame + start;
@@ -83,7 +83,7 @@ static inline float interpolate(float start, float end, int frame, float duratio
 static inline int selection(const clFlowClass *self) { return self->selection; }
 static inline void SetPos(ClassSprite *s, float x, float y) { s->x=x; s->y=y; }
 extern "C" {
-extern FlowInput *g_pInputState;
+extern InputState *g_pInputState;
 extern int g_gameMode;
 extern const float lbl_806D9AF4;
 extern const float lbl_806D9AF8;
@@ -150,7 +150,7 @@ clFlowClass::clFlowClass() {
         SetPos(extra, lbl_806D9AFC, lbl_806D9B04);
     }
     if (input()) {
-        FlowInput *in = input();
+        InputState *in = input();
         in->enabled = 1;
         in->held = 0;
         in->edge = 0;
@@ -188,7 +188,7 @@ clFlowClass::~clFlowClass() {
     clFlowClass *self = this;
         EndScreenFade(1);
         if (input()) {
-            FlowInput *in = input();
+            InputState *in = input();
             in->enabled = 0;
             in->held = 0;
             in->edge = 0;
@@ -279,8 +279,8 @@ int clFlowClass::Update() {
         }
         if (input()) {
             int old = self->selection;
-            FlowInput *in = input();
-            self->selection += in->delta;
+            InputState *in = input();
+            self->selection += in->dir;
             if (self->mode) {
                 if (self->selection>2) self->selection=2;
                 if (self->selection<1) self->selection=1;

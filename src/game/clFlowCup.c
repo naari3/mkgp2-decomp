@@ -10,14 +10,7 @@ extern unsigned char lbl_806D12E4[1];
  *
  * Keep fragment order equal to target extab/extabindex and .text order.
  */
-struct InputState {
-    unsigned char pad_00[4];
-    unsigned char active;
-    unsigned char pad_05[0xF];
-    int value14;
-    int value18;
-    int value1C;
-};
+#include "game/types/InputState.h"
 
 struct CupSpr {
     unsigned char pad_00[0xC];
@@ -562,9 +555,9 @@ clFlowCup::clFlowCup() {
     }
     if (input_state() != 0) {
         InputState *s = input_state();
-        s->active = 1;
-        s->value18 = 0;
-        s->value1C = 0;
+        s->enabled = 1;
+        s->held = 0;
+        s->edge = 0;
     }
     InitBGM();
     FlowTimer_Set(lbl_806D9CA4);
@@ -591,9 +584,9 @@ clFlowCup::~clFlowCup() {
     if (input_state() != 0) {
         InputState *state = input_state();
 
-        state->active = 0;
-        state->value18 = 0;
-        state->value1C = 0;
+        state->enabled = 0;
+        state->held = 0;
+        state->edge = 0;
     }
     FlowTimer_Set(lbl_806D9CA4);
     fn_80120A08(clFlowCup_data_8049ADE4[0].id1);
@@ -697,7 +690,7 @@ int clFlowCup::Update() {
         int st;
 
         if (input_state() != 0) {
-            { InputState *st = input_state(); self->round += st->value14; }
+            { InputState *st = input_state(); self->round += st->dir; }
             if (self->round > 6) {
                 if (self->mode == 0 && self->unlock154 == 0) {
                     self->round = 6;
@@ -744,14 +737,14 @@ int clFlowCup::Update() {
         case -1:
             self->timeLeft -= lbl_806D9CA0;
             InputMgr_GetPlayer(GetInputManager(), 0);
-            if (input_state()->value18 == 1 || self->timeLeft < lbl_806D9C80) {
+            if (input_state()->held == 1 || self->timeLeft < lbl_806D9C80) {
                 SetRumbleMode(0, 1, 1);
                 if (input_state() != 0) {
                     InputState *state = input_state();
 
-                    state->active = 0;
-                    state->value18 = 0;
-                    state->value1C = 0;
+                    state->enabled = 0;
+                    state->held = 0;
+                    state->edge = 0;
                 }
                 if (self->round == 0) {
                     SetCourseParams(7, 0, 0, 0);

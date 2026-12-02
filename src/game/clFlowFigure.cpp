@@ -9,7 +9,7 @@ struct SpriteObj {
     SpriteObj(int anim, int loop, float x, float y, float sx, float sy, float a, float b);
 };
 
-#include "game/types/InputView.h"
+#include "game/types/InputState.h"
 
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
@@ -33,7 +33,7 @@ struct clFlowFigure : clFlowProcess {
 };
 
 extern "C" {
-extern InputView *g_pInputState;
+extern InputState *g_pInputState;
 extern int lbl_8049BBE8[];
 extern const float lbl_806DA200;
 extern const float lbl_806DA210;
@@ -92,7 +92,7 @@ extern void fn_80169C44(void);
 
 }
 
-static inline InputView *input_state() { return SINGLETON_INSTANCE(g_pInputState); }
+static inline InputState *input_state() { return SINGLETON_INSTANCE(g_pInputState); }
 
 clFlowFigure::clFlowFigure() {
     SetSyncTarget(6);
@@ -115,7 +115,7 @@ clFlowFigure::clFlowFigure() {
     fn_801699D8(1, 1);
     Sprite_SetAnimParam(sprites[1], 0x1B18, lbl_8049BBE8[peerCount]);
     if (input_state()) {
-        InputView *input = input_state();
+        InputState *input = input_state();
         input->enabled = 1;
         input->held = 0;
         input->edge = 0;
@@ -124,7 +124,7 @@ clFlowFigure::clFlowFigure() {
 
 clFlowFigure::~clFlowFigure() {
         if (input_state()) {
-            InputView *input = input_state();
+            InputState *input = input_state();
             input->enabled = 0;
             input->held = 0;
             input->edge = 0;
