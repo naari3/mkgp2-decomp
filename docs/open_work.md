@@ -587,6 +587,10 @@ Tried without result this round:
   initialization order, `int`/`u8` sum, a `p` copy of raw, `raw[i]`,
   `&= 0xFF` as its own statement: 82 to 97. With either pragma alone:
   52/74 and other lengths.
+- sprite/fn_801A1798 fn_801B4548 (`idu_p47` union): a plain `int id`, an
+  `(unsigned int)` cast at the eight call sites, or the existing
+  ItemVoiceCharacterForEntry helper: 505 lines and 5 instructions short
+  every time (the id is CSEd).
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
