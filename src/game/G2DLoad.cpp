@@ -199,7 +199,7 @@ static inline void DrawColor801F(unsigned int color) {
 struct DrawQuad7F50 {
     float x0, y0, x1, y1, x2, y2, x3, y3;
     DrawQuad7F50(DrawDesc801F *d) {
-        float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy;
+        float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy, centerX, centerY;
         double width = __fabs(d->width * d->scaleX);
         double height = __fabs(d->height * d->scaleY);
         w = width;
@@ -216,10 +216,12 @@ struct DrawQuad7F50 {
         }
         dy = h * cosPart;
         wx = w * cosPart;
-        left = d->x - dx;
-        top = d->y - dy;
-        right = d->x + dx;
-        bottom = d->y + dy;
+        centerX = d->x;
+        centerY = d->y;
+        left = centerX - dx;
+        top = centerY - dy;
+        right = centerX + dx;
+        bottom = centerY + dy;
         x0 = wx + left;
         y0 = top - sinPart;
         x1 = wx + right;
@@ -293,8 +295,6 @@ void clTile::Setup() {
 #pragma exceptions reset
 
 /* clTile::Draw @ 0x801F8728 */
-#pragma push
-#pragma opt_common_subs off
 void clTile::Draw() {
     DrawQuad7F50 quad(desc);
     GXBegin(128, 0, 4);
@@ -318,7 +318,6 @@ void clTile::Draw() {
         DrawColor801F(desc->colors[3]);
     }
 }
-#pragma pop
 
 /* clLightSpr::Setup @ 0x801F8668 */
 #pragma exceptions on
@@ -399,8 +398,6 @@ void clSprite::Setup() {
 }
 
 /* clSprite::Draw @ 0x801F7F50 (~DrawQuad7F50 follows at 0x801F8214) */
-#pragma push
-#pragma opt_common_subs off
 void clSprite::Draw() {
     DrawQuad7F50 quad(desc);
     GXBegin(128, 0, 4);
@@ -432,7 +429,6 @@ void clSprite::Draw() {
         DrawUV801F(desc->u1, desc->v0);
     }
 }
-#pragma pop
 
 /* Default constructor for a draw-node description (0x801F7E98). */
 struct NodeDescInit {
