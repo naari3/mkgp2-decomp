@@ -2212,52 +2212,61 @@ C_REGION_END
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 C_REGION_BEGIN
-typedef struct TestPage_p0 {
-unsigned char pad_0[0x10];
-unsigned int page;
-unsigned char pad_14[0x20];
-int variant;
-} TestPage_p0;
-extern void BackupMemoryInitialize_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CabinetSetting_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CameraTest_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardCreate_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardDataCheck_UI_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardDataTransfer_UI_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_CleaningTest_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_DataRepair_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_DispenseTest_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_HardwareInit_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_PrintTest_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_ReadWriteTest_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_Renew_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_Reprint_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_TestTopMenu_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void ClockSetting_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void GameSetting_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void GameSetting_Page_VariantA_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void GameSetting_Page_VariantB_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void GameTestTopMenu_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void HandleInitialize_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void LampTestIndiv_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void LampTest_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void MonitorTest_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void NetDiag_CounterPage_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void NetDiag_PacketPage_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void NetDiag_PacketRatioPage_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void NetDiag_QualityPage_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void OperationTime_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void SpeakerTest_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void Stats_Display_UI_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void Stats_PacketStats_UI_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void SwitchTest_Page_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
-extern void SystemInfo_UI_p0(TestPage_p0 *self_p0, int phase_p0, int arg_p0);
+typedef struct TestPage {
+    unsigned char pad00[0x8];
+    int blink; /* 0x08 */
+    unsigned char pad0C[0x4];
+    int next; /* 0x10 */
+    unsigned char pad14[0x4];
+    int cursor; /* 0x18 */
+    int sub; /* 0x1C */
+    int timer; /* 0x20 */
+    unsigned char pad24[0x10];
+    int variant; /* 0x34 */
+    unsigned char pad38[0x238];
+    void *text; /* 0x270 */
+    void *data; /* 0x274 */
+} TestPage;
+extern void BackupMemoryInitialize_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CabinetSetting_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CameraTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardCreate_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardDataCheck_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardDataTransfer_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardRW_CleaningTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardRW_DataRepair_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardRW_DispenseTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardRW_HardwareInit_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardRW_PrintTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardRW_ReadWriteTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardRW_Renew_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardRW_Reprint_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void CardRW_TestTopMenu_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void ClockSetting_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void GameSetting_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void GameSetting_Page_VariantA_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void GameSetting_Page_VariantB_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void GameTestTopMenu_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void HandleInitialize_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void LampTestIndiv_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void LampTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void MonitorTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void NetDiag_CounterPage_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void NetDiag_PacketPage_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void NetDiag_PacketRatioPage_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void NetDiag_QualityPage_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void OperationTime_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void SpeakerTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void Stats_Display_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void Stats_PacketStats_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void SwitchTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void SystemInfo_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
 
 #pragma exceptions on
 
-int UI_PageDispatcher(TestPage_p0 *self_p0, int phase_p0)
+int UI_PageDispatcher(TestPage *self_p0, int phase_p0)
 {
-switch (self_p0->page) {
+switch (((unsigned int)self_p0->next)) {
 case 0:
 GameTestTopMenu_Page_p0(self_p0, phase_p0, -1);
 return 1;
@@ -2391,27 +2400,13 @@ int x;
 int y;
 const char *text;
 };
-struct TestPage_p1 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p1 *self, MenuItem *it, int sel)
+static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -2454,7 +2449,7 @@ void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td);
 
 #pragma exceptions on
 
-extern "C"int SystemInfo_UI(TestPage_p1 *self, int phase)
+extern "C"int SystemInfo_UI(TestPage *self, int phase)
 {
 char *pool = lbl_8030E598;
 DayNames days;
@@ -2500,36 +2495,11 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-struct TestPage_p2 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems(TestPage_p2 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 extern "C"{
 
@@ -2542,7 +2512,7 @@ void Backup_PublishShadowCopy_Inline(void);
 
 #pragma exceptions on
 
-extern "C"int BackupMemoryInitialize_Page(TestPage_p2 *self, int phase)
+extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase)
 {
 char *pool = lbl_8030E598;
 InputPlayer *pl;
@@ -2691,20 +2661,6 @@ return 1;
 #pragma cplusplus off
 #pragma cplusplus on
 
-struct TestPage {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
@@ -2924,47 +2880,22 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct TestPage_p5 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p5 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 extern "C"{
 
 extern const char lbl_80310478[], lbl_8031049C[], lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int NetDiag_CounterPage_p5(TestPage_p5 *, int, int);
+int NetDiag_CounterPage_p5(TestPage *, int, int);
 }
 
 #pragma exceptions on
 
-extern "C"int Stats_PacketStats_UI(TestPage_p5 *self, int phase, int unused)
+extern "C"int Stats_PacketStats_UI(TestPage *self, int phase, int unused)
 {
 char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
 if (phase == 0) self->cursor = 0;
@@ -3063,48 +2994,23 @@ return 1;
 
 #pragma use_lmw_stmw on
 
-struct TestPage_p6 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p6 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 extern "C"{
 
 extern const char lbl_80310478[], lbl_8031049C[], lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int Stats_PacketStats_UI_p6(TestPage_p6 *self, int phase, int arg);
-static inline unsigned int PacketTotal(TestPage_p6 *self)
+int Stats_PacketStats_UI_p6(TestPage *self, int phase, int arg);
+static inline unsigned int PacketTotal(TestPage *self)
 {
 unsigned int *stats = (unsigned int *)self->data;
 return stats[0x2AC/4] + stats[0x2B0/4] + stats[0x2B4/4];
 }
-int NetDiag_PacketPage(TestPage_p6 *self, int phase, int arg)
+int NetDiag_PacketPage(TestPage *self, int phase, int arg)
 {
 char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
 if (phase == 0) self->cursor = 0;
@@ -3198,36 +3104,11 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct TestPage_p7 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems(TestPage_p7 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 struct NetStats_p7 {
 unsigned char pad_0[0x2A0];
@@ -3244,12 +3125,12 @@ extern "C"{
 extern const char lbl_80310478[];
 extern const char lbl_806D2D80[5];
 extern const char lbl_806D2D88[5];
-void NetDiag_PacketPage_p7(TestPage_p7 *self, int phase, int arg);
+void NetDiag_PacketPage_p7(TestPage *self, int phase, int arg);
 }
 
 #pragma exceptions on
 
-extern "C"int Stats_Display_UI(TestPage_p7 *self, int phase)
+extern "C"int Stats_Display_UI(TestPage *self, int phase)
 {
 InputPlayer *pl;
 NetStats_p7 *st;
@@ -3316,43 +3197,18 @@ return 1;
 
 #pragma exceptions on
 
-struct TestPage_p8 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p8 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 extern "C"{
 
 extern const char lbl_80310478[], lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int Stats_Display_UI_p8(TestPage_p8 *self, int phase, int arg);
-int NetDiag_PacketRatioPage(TestPage_p8 *self, int phase, int arg)
+int Stats_Display_UI_p8(TestPage *self, int phase, int arg);
+int NetDiag_PacketRatioPage(TestPage *self, int phase, int arg)
 {
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
@@ -3419,36 +3275,11 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-struct TestPage_p9 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems(TestPage_p9 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 struct OperationStats {
 unsigned char pad_0[0x278];
@@ -3462,16 +3293,16 @@ extern const char OperationTime_Page_rodata_803104C4[];
 extern const char lbl_806D2D80[5];
 unsigned int OperationClock_GetLifetimeSeconds(void);
 void OperationClock_Commit(void);
-void NetDiag_PacketRatioPage_p9(TestPage_p9 *self, int phase, int arg);
+void NetDiag_PacketRatioPage_p9(TestPage *self, int phase, int arg);
 }
-static inline void OperationTime_DrawHMS(TestPage_p9 *self, int y, unsigned int secs)
+static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
 DrawText(self->text, 0x1A4, y, 7, 1.0f, OperationTime_Page_rodata_803104C4, secs / 3600, (secs / 60) % 60, secs % 60);
 }
 
 #pragma exceptions on
 
-extern "C"int OperationTime_Page(TestPage_p9 *self, int phase)
+extern "C"int OperationTime_Page(TestPage *self, int phase)
 {
 InputPlayer *pl;
 OperationStats *st;
@@ -3736,36 +3567,11 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-struct TestPage_p11 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems(TestPage_p11 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 struct CabinetSettings {
 unsigned char pad_0[0x50];
@@ -3782,7 +3588,7 @@ void Backup_PublishShadowCopy_Inline(void);
 
 #pragma exceptions on
 
-extern "C"int CabinetSetting_Page(TestPage_p11 *self, int phase)
+extern "C"int CabinetSetting_Page(TestPage *self, int phase)
 {
 InputPlayer *pl;
 CabinetSettings *cs;
@@ -4959,7 +4765,7 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p17 *self, MenuItem *it, int sel)
+static inline void TestPage_DrawItems_v2(TestPage_p17 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -5249,7 +5055,7 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p18 *self, MenuItem *it, int sel)
+static inline void TestPage_DrawItems_v3(TestPage_p18 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -6212,36 +6018,11 @@ return 1;
 #pragma cplusplus off
 #pragma cplusplus on
 
-struct TestPage_p23 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-unsigned char pad_20[0x14];
-int variant;
-unsigned char pad_38[0x238];
-void *text;
-void *data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems(TestPage_p23 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 typedef unsigned char (*CardRWStepFn)(void);
 struct CardRWStep {
@@ -6361,7 +6142,7 @@ DrawText(self->text, 84, 264, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80
 if (self->blink <= 30)
 DrawText(self->text, 154, 216, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80310A0C);
 } else {
-TestPage_DrawItems((TestPage_p23 *)self, (*(MenuItem (*)[])&CardRW_TestTopMenu_Page_data_803FC8B8), self->cursor + 1);
+TestPage_DrawItems((TestPage *)self, (*(MenuItem (*)[])&CardRW_TestTopMenu_Page_data_803FC8B8), self->cursor + 1);
 }
 }
 return 1;
@@ -6375,37 +6156,11 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct TestPage_p24 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-int timer;  /* 0x20 */
-unsigned char pad_24[0x10];
-int variant;
-unsigned char pad_38[0x238];
-void * text;
-void * data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems(TestPage_p24 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 extern "C"{
 
@@ -6432,7 +6187,7 @@ void ClSound_PlayBgmStream(int id, int arg);
 
 #pragma exceptions on
 
-extern "C"int SpeakerTest_Page(TestPage_p24 *self, int phase)
+extern "C"int SpeakerTest_Page(TestPage *self, int phase)
 {
 char *pool = lbl_8030E598;
 int streams[2] = { 5, 0 };
@@ -6612,7 +6367,7 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems(TestPage_p25 *self, MenuItem *it, int sel)
+static inline void TestPage_DrawItems_v4(TestPage_p25 *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -6678,7 +6433,7 @@ self->lampTester ->Update();
 }
 if (phase == 2) {
 if (self->sub == -1) {
-TestPage_DrawItems(self, (*(MenuItem (*)[])&LampTest_Page_data_803FC7B0), self->cursor + 1);
+TestPage_DrawItems_v4(self, (*(MenuItem (*)[])&LampTest_Page_data_803FC7B0), self->cursor + 1);
 } else if (self->lampTester != 0) {
 self->lampTester ->Draw();
 }
@@ -6703,37 +6458,11 @@ unsigned char pad_0[0x48];
 int adjustX;
 int adjustY;
 };
-struct TestPage_p26 {
-unsigned char pad_0[8];
-int blink;
-unsigned char pad_C[4];
-int next;
-unsigned char pad_14[4];
-int cursor;
-int sub;
-int timer;  /* 0x20 */
-unsigned char pad_24[0x10];
-int variant;
-unsigned char pad_38[0x238];
-void * text;
-CameraAdjust * data;
-};
 extern "C"{
 extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems(TestPage_p26 *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 extern "C"{
 
@@ -6754,7 +6483,7 @@ void NamCam_LoadImage(void *handle, void *buf, void *out);
 void *StrPcb_GetInstance(void);
 unsigned char StrPcb_IsInErrorState(void *pcb);
 void Backup_PublishShadowCopy_Inline(void);
-int MonitorTest_Page_p26(TestPage_p26 *self, int phase, int arg);
+int MonitorTest_Page_p26(TestPage *self, int phase, int arg);
 void fn_801A1280(void);
 void Sprite_AdvanceAnim(void *sprite, float dt);
 void fn_801A0004(void *sprite);
@@ -6815,7 +6544,7 @@ CameraTest_Page_bss_806D1104 = 0;
 
 #pragma exceptions on
 
-extern "C"int CameraTest_Page(TestPage_p26 *self, int phase)
+extern "C"int CameraTest_Page(TestPage *self, int phase)
 {
 char *pool = lbl_8030E598;
 CameraImage *img;
@@ -6886,22 +6615,22 @@ self->timer = -1;
 if (pl->Pressed(0x800)) {
 if (self->cursor == 0) {
 if (self->timer == 0) {
-if (--self->data->adjustX < -12) {
-self->data->adjustX = -12;
+if (--((CameraAdjust *)self->data)->adjustX < -12) {
+((CameraAdjust *)self->data)->adjustX = -12;
 }
 } else {
-if (++self->data->adjustX > 12) {
-self->data->adjustX = 12;
+if (++((CameraAdjust *)self->data)->adjustX > 12) {
+((CameraAdjust *)self->data)->adjustX = 12;
 }
 }
 } else {
 if (self->timer == 0) {
-if (--self->data->adjustY < -16) {
-self->data->adjustY = -16;
+if (--((CameraAdjust *)self->data)->adjustY < -16) {
+((CameraAdjust *)self->data)->adjustY = -16;
 }
 } else {
-if (++self->data->adjustY > 16) {
-self->data->adjustY = 16;
+if (++((CameraAdjust *)self->data)->adjustY > 16) {
+((CameraAdjust *)self->data)->adjustY = 16;
 }
 }
 }
@@ -6923,10 +6652,10 @@ TestPage_DrawItems(self, (*(MenuItem (*)[])&CameraTest_Page_data_803FC768), -1);
 DrawText(self->text, 0x118, 0x108, 7, 1.0f, lbl_806D2D64, modes[self->sub]);
 colX = 2;
 colY = 2;
-if (self->data->adjustX != 12) {
+if (((CameraAdjust *)self->data)->adjustX != 12) {
 colX = 4;
 }
-if (self->data->adjustY != -16) {
+if (((CameraAdjust *)self->data)->adjustY != -16) {
 colY = 4;
 }
 if (self->timer == -1) {
@@ -6936,14 +6665,14 @@ DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x24E0);
 DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x24E0);
 }
 DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x24EC);
-DrawText(self->text, 0x2A, 0x150, colX, 1.0f, pool + 0x2514, -self->data->adjustX );
+DrawText(self->text, 0x2A, 0x150, colX, 1.0f, pool + 0x2514, -((CameraAdjust *)self->data)->adjustX );
 if (self->cursor != 1) {
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x253C);
 } else if (self->blink <= 0x1E) {
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x253C);
 }
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2548);
-DrawText(self->text, 0x2A, 0x168, colY, 1.0f, pool + 0x2514, self->data->adjustY );
+DrawText(self->text, 0x2A, 0x168, colY, 1.0f, pool + 0x2514, ((CameraAdjust *)self->data)->adjustY );
 if (self->cursor != 2) {
 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68);
 } else if (self->blink <= 0x1E) {
@@ -6965,7 +6694,7 @@ DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x25C8);
 DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x25C8);
 }
 }
-DrawText(self->text, 0x2A, 0x150, colX, 1.0f, pool + 0x2514, -self->data->adjustX );
+DrawText(self->text, 0x2A, 0x150, colX, 1.0f, pool + 0x2514, -((CameraAdjust *)self->data)->adjustX );
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x25E4);
 if (self->cursor != 1) {
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x260C);
@@ -6981,12 +6710,12 @@ DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2640);
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2640);
 }
 }
-DrawText(self->text, 0x2A, 0x168, colY, 1.0f, pool + 0x2514, self->data->adjustY );
+DrawText(self->text, 0x2A, 0x168, colY, 1.0f, pool + 0x2514, ((CameraAdjust *)self->data)->adjustY );
 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68);
 }
 if (CameraTest_Page_bss_806D1104 != 0) {
 FlashFadeOverlay_Draw_p26(CameraTest_Page_bss_806D1104, 98.0f, 2.0f, 542.0f, 286.0f,
-(float)self->data->adjustY , (float)self->data->adjustX );
+(float)((CameraAdjust *)self->data)->adjustY , (float)((CameraAdjust *)self->data)->adjustX );
 fn_801A1280();
 Sprite_AdvanceAnim(CardCreate_Page_bss_806D1100, 0.0165f);
 fn_801A0004(CardCreate_Page_bss_806D1100);
@@ -9344,17 +9073,6 @@ extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
-        if (i != sel || self->blink <= 0x1E) {
-            if (self->text != 0) {
-                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-            }
-        }
-    }
 }
 struct HandleCalib {
     unsigned char pad_0[0x34];
