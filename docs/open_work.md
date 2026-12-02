@@ -605,6 +605,15 @@ Tried without result this round:
 - clNormal3D_Exec: a natural form with plain helpers is 54 lines off (only
   register numbers); it and what was tried are in
   `docs/notes/clNormal3D_Exec-natural.md`.
+- clsound SoundMgr_Play (queue cursor kept in the caller): with
+  StopExistingVoice on its own local cursor and
+  `SoundQueue_Push(SoundQueueEntry *queue, unsigned int id)` called as
+  `SoundQueue_Push(SP_QUEUE, SP_SLOTS[i].id)`, the rest is one colouring
+  difference: the queue address takes r7 instead of r3, so every volatile
+  register in the Find/RemoveAt part shifts by one (74 to 80 lines). Push
+  through `const unsigned int *`, a local queue in Push or in the caller,
+  Find's three declaration orders, Find walking `q`, `q[i]`, an `itemId`
+  local: 74 to 187.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
