@@ -2697,6 +2697,29 @@ autodata `data_803F56D0.c` is gone.
   under GC/2.6 stops the early `lfs` of rect fields only partly (6 words off
   instead of 8): the target loads the three `.sdata2` constants before the
   rect fields, 2.6 the other way round. Still blocked on the compiler.
+- **nsG2DLoad, why it is one TU and why no weak-copy escape (lane 3,
+  2026-12-02)**: the extabindex rows 0x80028F1C..0x8002906C are in address
+  order with no gap; the `.sdata2` pool 806DA710..73C is first-use ordered
+  in address order (1.0/0.5/0.0 first used by fn_801F6C2C, -0.5 at 734 first
+  by fn_801F7F50), and fn_801F7E98/7F50/8404/8728 (after operator= at
+  0x801F7DAC) use 710/714/718 too, so nothing after the helpers can be a
+  separate TU with its own pool. NodeDesc::operator= has exactly one caller,
+  fn_80157DE0 (another TU, GC/2.6, earlier in link order, which calls it out
+  of line), so 0x801F7DAC is a plain out-of-line member of this TU, not a
+  weak copy that mwld could have kept from another TU (a kept weak copy sits
+  in its own TU's text). Sweep with the same sources over every compiler in
+  build/compilers/GC (1.1 .. 3.0a5.2) and Wii/1.0..1.7: operator= matches
+  only on 2.0, 2.0p1, 2.5, 2.6, 2.7; fn_801F6C2C only on 1.3, 1.3.2, 1.3.2r.
+  Under 1.3.x operator= is not scheduled at all (each load is followed by
+  its store; `this` and `o` may alias and 1.3.x ignores `__restrict`
+  locals as well as params); under 2.x the helper's rect loads move above
+  the callee-save stores. -proc 750/604/603e/7400, -O3/-O2, `-opt schedule`,
+  `-opt nopeephole`, a by-value parameter, an implicit operator= and
+  `volatile` do not bridge it. With the WIP file (docs/wip/classes/G2DLoad.cpp)
+  under 1.3.2 every function except operator= (and the WIP's
+  clLightSpr::Draw, off under every compiler) matches. Left: a compiler
+  build we do not have (between 1.3.2r and 2.0), or operator= written as an
+  `asm` function in the original.
 - **std::exception / logic_error / length_error**: `ClStrPcb.cpp` matches
   under GC/2.0 as well, so the merged TU (0x80038824..0x80038F54) can be
   GC/2.0. With the classes written as in MSL (`exception` with an
