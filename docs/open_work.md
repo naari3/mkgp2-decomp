@@ -343,6 +343,31 @@ strings). Tried without result, so start elsewhere or with a new idea:
   null-checked mi read adds code). ItemWnd::ShowItem's opt_lifetimes half
   is the `labelColor = textColor = 0xFFFFFF00` copy (li + mr); split
   declarations, casts and long types do not keep the mr.
+  clFlowCourse `selected % 2 + (reverse ? 4 : zero)` (dtor and
+  clFlowCourse_Update, opt_propagation): with literal arms MWCC goes
+  branchless (neg/or/srawi/and). `int base = 4; if (!reverse) base = 0;
+  g_roundIndex = r + base;` (r = `% 2` in a local) gives the target's
+  branch shape and leaves Update 8 lines off (base r5 / `%` r3 where the
+  target has r3 / r4); declaration order, `base + r`, `r += base`, `-=`,
+  `if/else` do not swap them. `int rev = reverse; ... (rev ? 4 : rev)`
+  gets the colours right (ternary temp r3, `%` r4) but loads 0 with
+  `mr r3,r5` instead of `li r3,0`; switch / if-return inlines go
+  branchless or worse. Same shape as CardSaveData_Parser's `progress`
+  (docs/regalloc_patterns.md 100): the default constant must be coloured
+  before the neighbouring loads, and only opt_propagation off does that so
+  far. The dtor also keeps 67 lines of loop and delete ordering that the
+  pragma changes.
+  CardSaveData_Parser without its opt_propagation: the same 18 lines as
+  section 100 (`progress` vs the loads); a `?:`, an if-return inline or a
+  separate inline returning the constant all go branchless (177).
+  BootDispatcher without its opt_propagation (341 lines, mostly shifted
+  branch targets): three spots. (1) `int mode = 1` is stored to
+  `error.code[2]` / `error.enabled` and passed as an argument; the target
+  keeps one `li r4,1`, ours adds `li r0,1` (`code[2] = mode = 1` is closest,
+  18). (2) `calibration = &lbl_80598A60` is propagated to every use; the
+  target keeps it in r21 next to `config` in r22 (`calibration = config`
+  merges both into one register). (3) `g_vblankValue = BootOptionDisabled()`
+  gets an extra `rlwinm` u8 mask. optimization_level 1..3 is far worse.
   Landed later (lane 3, 12-02): DrawCredits (shifted x in its own local
   `tx`), fn_80209AC4 (g_ccClass read once into a local), clWCYukinko::Update
   (`return tbl[o->idx++]` in the Next* inlines; the @N labels shift, so the
