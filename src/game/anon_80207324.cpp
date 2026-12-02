@@ -64,8 +64,8 @@ void fn_80207760(bool show) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         clMnSelYes *l = CastYesNoButtonL(fn_801F4DC0(task->list.p, 0));
         clMnSelNo *r = CastYesNoButtonR(fn_801F4DC0(task->list.p, 1));
-        l->field6D = show;
-        r->field70 = show;
+        l->showText = show;
+        r->showText = show;
     }
 }
 
@@ -137,10 +137,10 @@ int fn_80207B28(unsigned char v) {
     clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
-        task->field20 = v;
+        task->promptActive = v;
         clMnSelYes *l = CastYesNoButtonL(fn_801F4DC0(task->list.p, 0));
         if (l) {
-            if (l->field6C != v) {
+            if (l->promptActive != v) {
                 if (v) {
                     fn_8020A7CC(l->fader70.p, 0, 0xFF, 0x14);
                     fn_8020A734(l->fader74.p, 0xF, lbl_806DAB34, lbl_806DAB38);
@@ -151,7 +151,7 @@ int fn_80207B28(unsigned char v) {
                     fn_8020A734(l->fader78.p, 1, lbl_806DAB40, lbl_806DAB40);
                 }
             }
-            l->field6C = v;
+            l->promptActive = v;
         }
         return 1;
     }
@@ -164,7 +164,7 @@ unsigned char fn_80207C64(void) {
     }
     clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
     if (t) {
-        return CastYesNoTask(t)->field20;
+        return CastYesNoTask(t)->promptActive;
     }
     return 0;
 }

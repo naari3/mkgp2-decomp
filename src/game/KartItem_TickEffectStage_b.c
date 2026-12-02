@@ -19,8 +19,8 @@ typedef struct ItemKart {
     unsigned char flag205;
     unsigned char pad206[0x290 - 0x206];
     int counter290;
-    float field294;
-    unsigned char field298;
+    float stageLength;
+    unsigned char stageArmed;
     unsigned char pad299[0x29C - 0x299];
     void *accessory;
     float timer2A0;
@@ -38,8 +38,8 @@ typedef struct ItemKart {
     void *iseSlots[20]; /* 0x2DC */
     void *effectState;
     unsigned char pad330[0x35C - 0x330];
-    ItemKartFlag *field35C;
-    ItemKartFlag *field360;
+    ItemKartFlag *helper35C;
+    ItemKartFlag *helper360;
 } ItemKart;
 
 void ISESlot_Deactivate(void *slot);
@@ -65,11 +65,11 @@ static inline void ClearCurrentItem(ItemKart *kart)
     kart->showAccessory = 0;
     fn_80173B68(kart->accessory, 0);
     fn_80173BE8(kart->accessory);
-    if (kart->field35C != 0) {
-        kart->field35C->active = 0;
+    if (kart->helper35C != 0) {
+        kart->helper35C->active = 0;
     }
-    if (kart->field360 != 0) {
-        kart->field360->active = 0;
+    if (kart->helper360 != 0) {
+        kart->helper360->active = 0;
     }
     fn_80173BE8(kart->accessory);
 }
@@ -92,19 +92,19 @@ int KartItem_TickEffectStage_b(ItemKart *kart)
     if (kart->timer2A0 <= 0.0f) {
         float scale = 0.0f;
 
-        if (kart->field294 < 0.0f) {
+        if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
                 scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->field8;
             }
         } else {
-            scale = kart->field294;
+            scale = kart->stageLength;
         }
         kart->stunTime = lbl_806D255C * scale + kart->dt;
         ISESlot_StopEffect(kart->iseSlots[kart->currentISESlot], 0, 1);
     }
     kart->timer2A0 = kart->timer2A0 + kart->dt;
-    if (kart->timer2A0 >= lbl_806D259C && kart->field298 == 1) {
-        kart->field298 = 0;
+    if (kart->timer2A0 >= lbl_806D259C && kart->stageArmed == 1) {
+        kart->stageArmed = 0;
         if (kart->currentItemId == 4 || kart->currentItemId == 5) {
             float *mtx;
             Vec3f pos;
@@ -126,7 +126,7 @@ int KartItem_TickEffectStage_b(ItemKart *kart)
         }
     }
     if (kart->timer2A0 >= lbl_806D2598 && kart->counter290 != 0) {
-        kart->field298 = 1;
+        kart->stageArmed = 1;
         kart->timer2A0 = 0.0f;
     }
     return 1;

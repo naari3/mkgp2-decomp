@@ -160,11 +160,11 @@ extern const float lbl_803C26AC[3];
 }
 
 static inline float ButtonX(const clMnYesNoInterface *button, float offset) {
-    return button->scaleX * offset + (button->x + button->field34);
+    return button->scaleX * offset + (button->x + button->slideX);
 }
 
 static inline float ButtonY(const clMnYesNoInterface *button, float offset) {
-    return button->scaleY * offset + (button->y + button->field38);
+    return button->scaleY * offset + (button->y + button->slideY);
 }
 
 static inline void PlaceButton(clMnYesNoInterface *button, ResCtrl &c, unsigned int col, float ox, float oy) {
@@ -182,11 +182,11 @@ static inline void PlaceButton(clMnYesNoInterface *button, ResCtrl &c, unsigned 
     fn_8011FAFC(&c, lay)
 
 static inline float SpriteX(const clMnYesNoInterface *button, float offset) {
-    return offset * button->scaleX + (button->x + button->field34);
+    return offset * button->scaleX + (button->x + button->slideX);
 }
 
 static inline float SpriteY(const clMnYesNoInterface *button, float offset) {
-    return offset * button->scaleY + (button->y + button->field38);
+    return offset * button->scaleY + (button->y + button->slideY);
 }
 
 static inline void PlaceButtonSprite(clMnYesNoInterface *button, ResCtrl &c, unsigned int col, float ox, float oy) {
@@ -295,15 +295,15 @@ extern const float lbl_803C2694[3];
 }
 
 static inline float LocalX(const clMnYesNoInterface *button, float offset) {
-    return offset * button->scaleX + (button->x + button->field34);
+    return offset * button->scaleX + (button->x + button->slideX);
 }
 
 static inline float LocalY(const clMnYesNoInterface *button, float offset) {
-    return offset * button->scaleY + (button->y + button->field38);
+    return offset * button->scaleY + (button->y + button->slideY);
 }
 
 static inline float SlidingX(const clMnYesNoInterface *button, float offset, float slide) {
-    return button->scaleX * (offset + slide) + (button->x + button->field34);
+    return button->scaleX * (offset + slide) + (button->x + button->slideX);
 }
 
 static inline void DrawBackground(clMnSelYes *button) {
@@ -618,18 +618,18 @@ static inline void CloseButton(clMnYesNoInterface *b) {
 
 clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new FlowFaderF(lbl_806DAB10)), x(lbl_806DAB10),
-      y(lbl_806DABA4), field34(lbl_806DAB10), field38(lbl_806DAB10), scale(lbl_806DAB20), scaleX(lbl_806DAB20),
+      y(lbl_806DABA4), slideX(lbl_806DAB10), slideY(lbl_806DAB10), scale(lbl_806DAB20), scaleX(lbl_806DAB20),
       scaleY(lbl_806DAB20), alpha(0xFF), selected(0), appear(new FlowFaderF(lbl_806DAB10)),
       offX(new FlowFaderF(lbl_806DAB10)), offY(new FlowFaderF(lbl_806DAB10)), alphaF(new FlowFaderI),
       pulse(new FlowFaderF(lbl_806DAB10)), zoomX(new FlowFaderF(lbl_806DAB10)), zoomY(new FlowFaderF(lbl_806DAB10)) {
     PreloadResource(0x72F);
     PreloadResource(0x72E);
     if (flag) {
-        field18 = fn_80202E4C(kind_);
+        buttonRes = fn_80202E4C(kind_);
         text0 = fn_80202D70(kind_, 0);
         text1 = fn_80202D70(kind_, 1);
     } else {
-        field18 = fn_80202E20(kind_);
+        buttonRes = fn_80202E20(kind_);
         text0 = fn_80202CC0(kind_, 0);
         text1 = fn_80202CC0(kind_, 1);
     }
@@ -655,8 +655,8 @@ clMnYesNoInterface::~clMnYesNoInterface() {}
 
 void clMnYesNoInterface::Animate() {
     bool sel = selected;
-    field34 = fn_8020A6CC(offX.p);
-    field38 = fn_8020A6CC(offY.p);
+    slideX = fn_8020A6CC(offX.p);
+    slideY = fn_8020A6CC(offY.p);
     FlowFaderF *ap = appear.p;
     float p = fn_8020A6CC(pulse.p);
     float a = fn_8020A6CC(ap);
@@ -764,15 +764,15 @@ void clMnSelYes::DrawLabel() {
     if (kind == 1) {
         oy = lbl_806DAB8C;
     }
-    if (field6C && state <= 1) {
+    if (promptActive && state <= 1) {
         fn_80121E10(&c);
         c.resId = 0x730;
         c.SetColor((col & ~0xFF) | fn_8020A788(fader70.p));
         float sy = scaleY * fn_8020A6CC(fader78.p);
         float sx = scaleX * fn_8020A6CC(fader74.p);
         c.SetScaleXY(sx, sy);
-        float px = scaleX * (lbl_803C2688[0] + f) + (x + field34);
-        float py = scaleY * (lbl_803C2694[0] + oy) + (y + field38);
+        float px = scaleX * (lbl_803C2688[0] + f) + (x + slideX);
+        float py = scaleY * (lbl_803C2694[0] + oy) + (y + slideY);
         c.Show(px, py, lbl_806DAB20);
         fn_8011FAFC(&c, lay);
     }
@@ -780,8 +780,8 @@ void clMnSelYes::DrawLabel() {
         int res = 0x729;
         float px;
         float py;
-        px = scaleX * (lbl_803C2688[1] + f) + (x + field34);
-        py = scaleY * (lbl_803C2694[1] + oy) + (y + field38);
+        px = scaleX * (lbl_803C2688[1] + f) + (x + slideX);
+        py = scaleY * (lbl_803C2694[1] + oy) + (y + slideY);
         if (kind == 0) {
             res = 0x74C;
             px += lbl_806DAB68 * scaleX;
@@ -793,12 +793,12 @@ void clMnSelYes::DrawLabel() {
     } else {
         float py;
         float px;
-        px = scaleX * (lbl_803C2688[1] + f) + (x + field34);
-        py = scaleY * (lbl_803C2694[1] + oy) + (y + field38);
+        px = scaleX * (lbl_803C2688[1] + f) + (x + slideX);
+        py = scaleY * (lbl_803C2694[1] + oy) + (y + slideY);
         PutAbs(c, 0x729, col, px, py, lay);
     }
     fn_80121E10(&c);
-    c.resId = field18;
+    c.resId = buttonRes;
     c.SetColor(col);
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(this, lbl_803C2688[2] + f);
@@ -849,10 +849,10 @@ void clMnSelYes::DrawCredits() {
         }
     }
     if (credits <= 0) {
-        field80 = 1;
+        noCredits = 1;
     }
     if (show) {
-        if (!field80) {
+        if (!noCredits) {
             if (!isJapanese()) {
                 if (lbl_80598A60[0x27] == 0) {
                     if (CreditMgr_GetCoinCount(0, -1) == 0) {
@@ -880,7 +880,7 @@ void clMnSelYes::DrawCredits() {
     for (int i = 0; i < 2; i++) {
         float dy = (float)(i * 0x1C);
         texts[i].color = col;
-        fn_801F93EC(&texts[i], scaleX * tx + (x + field34), scaleY * (dy + oy) + (y + field38));
+        fn_801F93EC(&texts[i], scaleX * tx + (x + slideX), scaleY * (dy + oy) + (y + slideY));
         fn_801F93D0(&texts[i], scaleX, scaleY);
         fn_801F8A34(fn_801F8E58(), &texts[i], lay);
     }
@@ -889,11 +889,11 @@ void clMnSelYes::DrawCredits() {
 void clMnSelYes::Update() {
     DrawBackground(this);
     DrawLabel();
-    if (field6D) {
+    if (showText) {
         DrawCredits();
     }
     Animate();
-    if (field6C) {
+    if (promptActive) {
         fader70.p->Step();
         fader74.p->Step();
         fader78.p->Step();
@@ -951,8 +951,8 @@ void clMnSelNo::DrawLabel() {
     if (!isJapanese()) {
         int res = 0x72A;
         float py;
-        float px = scaleX * (lbl_803C26A0[0] + f) + (x + field34);
-        py = scaleY * (lbl_803C26AC[0] + oy) + (y + field38);
+        float px = scaleX * (lbl_803C26A0[0] + f) + (x + slideX);
+        py = scaleY * (lbl_803C26AC[0] + oy) + (y + slideY);
         if (kind == 0) {
             res = 0x74D;
             px += lbl_806DAB64 * scaleX;
@@ -964,17 +964,17 @@ void clMnSelNo::DrawLabel() {
     } else {
         float py;
         float px;
-        px = scaleX * (lbl_803C26A0[0] + f) + (x + field34);
-        py = scaleY * (lbl_803C26AC[0] + oy) + (y + field38);
+        px = scaleX * (lbl_803C26A0[0] + f) + (x + slideX);
+        py = scaleY * (lbl_803C26AC[0] + oy) + (y + slideY);
         PutAbs(c, 0x72A, col, px, py, lay);
     }
-    PUT_BUTTON(c, field18, col, lbl_803C26A0[1] + f, lbl_803C26AC[1] + oy, lay);
-    if (field70) {
+    PUT_BUTTON(c, buttonRes, col, lbl_803C26A0[1] + f, lbl_803C26AC[1] + oy, lay);
+    if (showText) {
         tx = lbl_803C26A0[2] + f;
         oy = lbl_803C26AC[2] + oy;
         for (int i = 0; i < 2; i++) {
             texts[i].color = col;
-            fn_801F93EC(&texts[i], scaleX * tx + (x + field34), scaleY * TextRow((float)(i * 0x1C), oy) + (y + field38));
+            fn_801F93EC(&texts[i], scaleX * tx + (x + slideX), scaleY * TextRow((float)(i * 0x1C), oy) + (y + slideY));
             fn_801F93D0(&texts[i], scaleX, scaleY);
             fn_801F8A34(fn_801F8E58(), &texts[i], lay);
         }
@@ -1064,7 +1064,7 @@ void clMnCdAllow::Draw() {
 }
 
 clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, int id)
-    : clMnTaskInterface(id), list(new SceneListImpl), layer(layer_), kind(kind_), choice(defYes ? 0 : 1), field20(0) {
+    : clMnTaskInterface(id), list(new SceneListImpl), layer(layer_), kind(kind_), choice(defYes ? 0 : 1), promptActive(0) {
     {
         FlowSceneList *l = list.p;
         fn_801F4DF0(l, new clMnSelYes(kind_, layer_), 0);

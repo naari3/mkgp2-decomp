@@ -49,15 +49,15 @@ void fn_80121E10(ResCtrl *ctrl);
 struct clMnYesNoInterface : clMnTaskInterface {
     int layer;
     int kind;
-    int field18;
+    int buttonRes;
     const char *text0;
     const char *text1;
     int state;
     VHolder<FlowFaderF> fade;
     float x;
     float y;
-    float field34;
-    float field38;
+    float slideX;
+    float slideY;
     float scale;
     float scaleX;
     float scaleY;
@@ -86,7 +86,7 @@ struct clMnYesNoInterface : clMnTaskInterface {
     void Place(ResCtrl &c, unsigned int col, float ox, float oy) {
         c.SetColor(col);
         c.SetScaleXY(scaleX, scaleY);
-        c.Show(ox * scaleX + (x + field34), oy * scaleY + (y + field38), lbl_806DAB20);
+        c.Show(ox * scaleX + (x + slideX), oy * scaleY + (y + slideY), lbl_806DAB20);
     }
     /* Draws resource res at the absolute position (px, py). */
     void PutAbs(ResCtrl &c, int res, unsigned int col, float px, float py, int lay) {
@@ -145,14 +145,14 @@ struct clMnYesNoInterface : clMnTaskInterface {
     } while (0)
 
 struct clMnSelYes : clMnYesNoInterface {
-    unsigned char field6C;
-    unsigned char field6D;
+    unsigned char promptActive;
+    unsigned char showText;
     VHolder<FlowFaderI> fader70;
     VHolder<FlowFaderF> fader74;
     VHolder<FlowFaderF> fader78;
     TextManager *texts;
-    bool field80;
-    clMnSelYes(int kind_, int layer_) : clMnYesNoInterface(kind_, 1, layer_, 0), field6C(0), field6D(1),
+    bool noCredits;
+    clMnSelYes(int kind_, int layer_) : clMnYesNoInterface(kind_, 1, layer_, 0), promptActive(0), showText(1),
         fader70(new FlowFaderI), fader74(new FlowFaderF(lbl_806DAB10)), fader78(new FlowFaderF(lbl_806DAB10)) {
         PreloadResource(0x729);
         PreloadResource(0x730);
@@ -164,7 +164,7 @@ struct clMnSelYes : clMnYesNoInterface {
         TexMgr_SetTexture(&texts[0], text0);
         texts[1].visible = 1;
         TexMgr_SetTexture(&texts[1], text1);
-        field80 = 0;
+        noCredits = 0;
     }
     ~clMnSelYes();
     virtual void Finish();
@@ -176,8 +176,8 @@ struct clMnSelYes : clMnYesNoInterface {
 
 struct clMnSelNo : clMnYesNoInterface {
     TextManager *texts;
-    bool field70;
-    clMnSelNo(int kind_, int layer_) : clMnYesNoInterface(kind_, 0, layer_, 1), field70(1) {
+    bool showText;
+    clMnSelNo(int kind_, int layer_) : clMnYesNoInterface(kind_, 0, layer_, 1), showText(1) {
         PreloadResource(0x72A);
         texts = new TextManager[2];
         texts[0].visible = 1;
@@ -238,7 +238,7 @@ struct clMnYesNoWindow : clMnTaskInterface {
     int layer;
     int kind;
     int choice;
-    unsigned char field20;
+    unsigned char promptActive;
     clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, int id);
     ~clMnYesNoWindow();
     virtual void Finish();
