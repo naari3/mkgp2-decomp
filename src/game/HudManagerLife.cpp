@@ -14,7 +14,7 @@ extern char HudManagerLife_data_806D0A38[8];
 extern char s_clCDispInterface[8];
 void *fn_80271340(void *p, int offset, void *from, void *to, int rethrow);
 void SetValue__9clTimDispFf(void *gauge, float v);
-void fn_8020ED30(FlowSceneList *list);
+void TaskListBase_KillAll(FlowSceneList *list);
 void SpriteHandle_ResetAll(void);
 }
 
@@ -42,7 +42,7 @@ void HudManager::SetSpeed(float v) {
 
 HudManager::~HudManager() {
     if (list.p->entries.count > 0) {
-        fn_8020ED30(list.p);
+        TaskListBase_KillAll(list.p);
     }
     for (int i = 22; i >= 0; i--) {
         if (parts[i]) {

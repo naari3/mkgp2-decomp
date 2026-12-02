@@ -1431,7 +1431,9 @@ piece of the port's C++ ABI bridge) and from typed members.
   fail. Later names: PlayerData_* (cup rank, streak, items, card load),
   CardErr_Check* (g_cardErrorCode / g_cardErrorAction), clCSModel_* /
   PreviewModel_*, clEzMenu Tick*/Draw* state methods, *_Create/_Load/_Unload
-  for task classes.
+  for task classes. `tools/name_from_extab.py [LO-HI ...]` lists fn_ symbols
+  that the extab rename json already ties to one real Class::Method (lane 2
+  applied it to its ranges on 12-02; about 130 remain elsewhere).
 
 ### Who is on what (2026-12-01 15:12Z)
 

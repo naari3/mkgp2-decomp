@@ -2644,7 +2644,7 @@ builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
   `~clYTaskManager() { KillAll(); tasks.clear(); }`), so the key function is
   Update and the strong __vt__9clCGameKP lands here. Their weak copies (and the two
   `__list_deleter::erase`) are renamed to the clTimeupDisp TU's
-  __dt__14clCTaskManagerFv / fn_8020EC70 / fn_8012215C / DoublyLinkedList_EraseRange and
+  __dt__14clCTaskManagerFv / TaskListBase_dtor / fn_8012215C / DoublyLinkedList_EraseRange and
   mwld drops them, as it drops the weak clYTaskManager table (renamed to
   lbl_804ECAC0). Both destructors compile byte-identical to the target here.
 - Sort matched only with `ta`, `tb` declared first and `tb = *b` assigned
