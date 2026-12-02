@@ -1730,7 +1730,7 @@ config.libs = [
             Object(Matching, "game/csAnim.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/csAnim_Reset.c"),
             Object(Matching, "game/KartPreview.c", extab_padding=b"\x00\x00", extra_cflags=["-RTTI on", "-rostr", "-inline deferred,auto"]),
-            Object(Matching, "game/PreviewModel.c", extab_padding=b"\x00\x00", extra_cflags=["-RTTI on", "-rostr"]),
+            Object(Matching, "game/PreviewModel.c", extab_padding=b"\x00\x00", extra_cflags=["-sym on", "-inline deferred", "-RTTI on", "-rostr"]),
             Object(Matching, "game/clCSPartsPedal.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto", "-sym on"]),
             Object(Matching, "game/RenderTargetSingleton.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/CourseTables.c", extab_padding=b"\x00\x00"),

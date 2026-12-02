@@ -1,10 +1,13 @@
 /* clCSModel and the eight preview layers (0x8013D4B0..0x8013DD38).
- * Nondeferred generation: the base table precedes the derived base list.
- * Single-declaration C++ linkage specifications keep the member definitions
- * on the same no-cleanup parser path as the C entry points. The ordinary
- * fn_8013DBF8 definition flushes the pending base destructor after its code.
- * PreviewList's inline constructor is defined last so its address-only copy
- * follows the base Draw method. See the RTTI working notes for the rule.
+ * -inline deferred: the definitions are in reverse address order. The key
+ * function clCSModelInterface::Draw is defined in
+ * game/clCSModelInterface_impl.h, included last, so the class's inline
+ * destructor is generated first; PreviewList's constructor is in
+ * game/PreviewListCtor.h, included before ~PreviewList so it is generated
+ * right after it. Under -sym on the three headers' .text follows the file's
+ * (destructor, Draw, constructor). Single-declaration C++ linkage
+ * specifications keep the member definitions on the same no-cleanup parser
+ * path as the C entry points.
  */
 #include "game/types/size_t.h"
 #pragma cplusplus on
@@ -162,89 +165,58 @@ static inline void RenderAll(PreviewLists *p) {
         }
     }
 }
-extern "C" void fn_8013D4B0(clCSModel *p, float a) {
-    Object_SetColorRGBA(p->model, 0, p->r, p->g, p->b, a);
-    p->a = a;
+int fn_8013DBF8(void) {
+    if (!PreviewModel_bss_806D1560) {
+        PreviewModel_bss_806D1560 = new PreviewLists;
+    }
+    if (!PreviewModel_bss_806D1560) {
+        return 0;
+    }
+    return 1;
 }
 
-extern "C" void fn_8013D50C(clCSModel *p, float r, float g, float b, float a) {
-    Object_SetColorRGBA(p->model, 0, r, g, b, a);
-    p->r = r;
-    p->g = g;
-    p->b = b;
-    p->a = a;
-}
-
-extern "C" void fn_8013D570(clCSModel *p, float ry) {
-    if (p->model) {
-        Object_SetJObjRotationY(p->model, ry);
+extern "C" void fn_8013DB9C(void) {
+    if (PreviewModel_bss_806D1560) {
+        delete PreviewModel_bss_806D1560;
+        PreviewModel_bss_806D1560 = 0;
     }
 }
 
-extern "C" void fn_8013D59C(clCSModel *p, float rx, float ry, float rz) {
-    if (p->model) {
-        Object_SetJObjRotationZ(p->model, rz);
-        Object_SetJObjRotationX(p->model, rx);
-        Object_SetJObjRotationY(p->model, ry);
+extern "C" void fn_8013DB2C(void) {
+    PreviewLists *p = PreviewModel_bss_806D1560;
+    if (p) {
+        p->clearAll();
     }
 }
 
-extern "C" void fn_8013D608(clCSModel *p, float x, float y, float z) {
-    if (p->model) {
-        Object_SetJObjScaleXYZ(p->model, x, y, z);
-    }
-}
-
-extern "C" void fn_8013D634(clCSModel *p, float x, float y, float z) {
-    if (p->model) {
-        Object_SetJObjPositionXYZ(p->model, x, y, z);
-    }
-}
-
-extern "C" void fn_8013D660(clCSModel *p, float x, float y) {
-    p->x = x;
-    p->y = y;
-}
-
-void clCSModel::Draw() {
-    clCSModel *p = this;
-    if (p->model && fn_8013BC98() && fn_8013C3B8()) {
-        fn_8013BB1C(fn_8013BC98(), p->x, p->y);
-        if (fn_8013BC38(fn_8013BC98())) {
-            fn_8013C34C(fn_8013C3B8());
-            fn_8013BBFC(fn_8013BC98());
-            Object_RenderJObjTree(p->model, 7);
-            fn_8013BB9C(fn_8013BC98());
-            fn_8013C334(fn_8013C3B8());
+extern "C" void fn_8013DAC8(clCSModel *m, int layer) {
+    if (PreviewModel_bss_806D1560) {
+        clCSModel *v = m;
+        if (v && layer >= 0 && layer < 8) {
+            PreviewModel_bss_806D1560->lists[layer].push_back(v);
         }
     }
 }
 
-extern "C" int fn_8013D704(clCSModel *p) {
-    int ret;
-    if (p->model == 0) {
-        ret = 0;
-    } else {
-        ret = clNormal3D_Exec(p->model);
-    }
-    return ret;
+extern "C" void fn_8013DA00(void) {
+    if (PreviewModel_bss_806D1560) RenderAll(PreviewModel_bss_806D1560);
 }
 
-extern "C" int fn_8013D738(clCSModel *p, float sx, float sy) {
-    if (p->model == 0) {
-        return 0;
-    } else {
-        return clNormal3D_SetScale(p->model, 0, sx, sy, 0.0f, 0.0f);
+extern "C" void fn_8013D940(int layer) {
+    if (PreviewModel_bss_806D1560 && layer >= 0 && layer < 8) {
+        PreviewList &l = PreviewModel_bss_806D1560->lists[layer];
+        if (!l.empty()) {
+            ListNodeBase *e = &l.end_;
+            CIter b = ListBase::iterator(e->next);
+            RenderRange(b, ListBase::iterator(e));
+            EraseFrom(l, e);
+        }
     }
 }
 
-clCSModel::~clCSModel() {
-    if (model) {
-        delete model;
-    }
-    fn_8013BCA0();
-    fn_8013C3C0();
-}
+#include "game/PreviewListCtor.h"
+
+extern "C++" PreviewList::~PreviewList() {}
 
 extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
     fn_8013BD7C();
@@ -261,57 +233,88 @@ extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
     }
 }
 
-extern "C++" PreviewList::~PreviewList() {}
-
-extern "C" void fn_8013D940(int layer) {
-    if (PreviewModel_bss_806D1560 && layer >= 0 && layer < 8) {
-        PreviewList &l = PreviewModel_bss_806D1560->lists[layer];
-        if (!l.empty()) {
-            ListNodeBase *e = &l.end_;
-            CIter b = ListBase::iterator(e->next);
-            RenderRange(b, ListBase::iterator(e));
-            EraseFrom(l, e);
-        }
+clCSModel::~clCSModel() {
+    if (model) {
+        delete model;
     }
+    fn_8013BCA0();
+    fn_8013C3C0();
 }
 
-extern "C" void fn_8013DA00(void) {
-    if (PreviewModel_bss_806D1560) RenderAll(PreviewModel_bss_806D1560);
-}
-
-extern "C" void fn_8013DAC8(clCSModel *m, int layer) {
-    if (PreviewModel_bss_806D1560) {
-        clCSModel *v = m;
-        if (v && layer >= 0 && layer < 8) {
-            PreviewModel_bss_806D1560->lists[layer].push_back(v);
-        }
-    }
-}
-
-extern "C" void fn_8013DB2C(void) {
-    PreviewLists *p = PreviewModel_bss_806D1560;
-    if (p) {
-        p->clearAll();
-    }
-}
-
-extern "C" void fn_8013DB9C(void) {
-    if (PreviewModel_bss_806D1560) {
-        delete PreviewModel_bss_806D1560;
-        PreviewModel_bss_806D1560 = 0;
-    }
-}
-
-int fn_8013DBF8(void) {
-    if (!PreviewModel_bss_806D1560) {
-        PreviewModel_bss_806D1560 = new PreviewLists;
-    }
-    if (!PreviewModel_bss_806D1560) {
+extern "C" int fn_8013D738(clCSModel *p, float sx, float sy) {
+    if (p->model == 0) {
         return 0;
+    } else {
+        return clNormal3D_SetScale(p->model, 0, sx, sy, 0.0f, 0.0f);
     }
-    return 1;
 }
 
-void clCSModelInterface::Draw() {}
+extern "C" int fn_8013D704(clCSModel *p) {
+    int ret;
+    if (p->model == 0) {
+        ret = 0;
+    } else {
+        ret = clNormal3D_Exec(p->model);
+    }
+    return ret;
+}
 
-inline PreviewList::PreviewList() {}
+void clCSModel::Draw() {
+    clCSModel *p = this;
+    if (p->model && fn_8013BC98() && fn_8013C3B8()) {
+        fn_8013BB1C(fn_8013BC98(), p->x, p->y);
+        if (fn_8013BC38(fn_8013BC98())) {
+            fn_8013C34C(fn_8013C3B8());
+            fn_8013BBFC(fn_8013BC98());
+            Object_RenderJObjTree(p->model, 7);
+            fn_8013BB9C(fn_8013BC98());
+            fn_8013C334(fn_8013C3B8());
+        }
+    }
+}
+
+extern "C" void fn_8013D660(clCSModel *p, float x, float y) {
+    p->x = x;
+    p->y = y;
+}
+
+extern "C" void fn_8013D634(clCSModel *p, float x, float y, float z) {
+    if (p->model) {
+        Object_SetJObjPositionXYZ(p->model, x, y, z);
+    }
+}
+
+extern "C" void fn_8013D608(clCSModel *p, float x, float y, float z) {
+    if (p->model) {
+        Object_SetJObjScaleXYZ(p->model, x, y, z);
+    }
+}
+
+extern "C" void fn_8013D59C(clCSModel *p, float rx, float ry, float rz) {
+    if (p->model) {
+        Object_SetJObjRotationZ(p->model, rz);
+        Object_SetJObjRotationX(p->model, rx);
+        Object_SetJObjRotationY(p->model, ry);
+    }
+}
+
+extern "C" void fn_8013D570(clCSModel *p, float ry) {
+    if (p->model) {
+        Object_SetJObjRotationY(p->model, ry);
+    }
+}
+
+extern "C" void fn_8013D50C(clCSModel *p, float r, float g, float b, float a) {
+    Object_SetColorRGBA(p->model, 0, r, g, b, a);
+    p->r = r;
+    p->g = g;
+    p->b = b;
+    p->a = a;
+}
+
+extern "C" void fn_8013D4B0(clCSModel *p, float a) {
+    Object_SetColorRGBA(p->model, 0, p->r, p->g, p->b, a);
+    p->a = a;
+}
+
+#include "game/clCSModelInterface_impl.h"
