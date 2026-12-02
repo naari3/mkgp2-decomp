@@ -10,7 +10,7 @@ extern const float lbl_806D2960;
 extern const float lbl_806D2964;
 extern const float lbl_806D2970[2];
 
-static inline int ScanMode0(InputCmdView *self)
+static inline int ScanAccelAndBrake(InputCmdView *self)
 {
     int phase = 0;
     int budget = 15;
@@ -39,7 +39,7 @@ static inline int ScanMode0(InputCmdView *self)
     return 0;
 }
 
-static inline int ScanMode1(InputCmdView *self)
+static inline int ScanAccelAddBrake(InputCmdView *self)
 {
     int phase = 0;
     int budget = 15;
@@ -70,7 +70,7 @@ static inline int ScanMode1(InputCmdView *self)
     return 0;
 }
 
-static inline int ScanMode2(InputCmdView *self)
+static inline int ScanDoubleAccel(InputCmdView *self)
 {
     int phase = 0;
     int budget = 15;
@@ -109,14 +109,13 @@ static inline int ScanMode2(InputCmdView *self)
 int InputCmd_DetectGesturePattern(InputCmdView *self)
 {
     int result;
-    /* This call site treats the opaque +0x14 storage as a signed enum. */
-    switch ((int)self->config) {
-    case 0: result = ScanMode0(self); break;
-    case 1: result = ScanMode1(self); break;
-    case 2: result = ScanMode2(self); break;
+    switch (self->config) {
+    case JUMP_INPUT_ACCEL_AND_BRAKE: result = ScanAccelAndBrake(self); break;
+    case JUMP_INPUT_ACCEL_ADD_BRAKE: result = ScanAccelAddBrake(self); break;
+    case JUMP_INPUT_DOUBLE_ACCEL: result = ScanDoubleAccel(self); break;
     default:
         DebugPrintf(lbl_802EDD78, lbl_806D2968, 0x8E);
-        result = ScanMode0(self);
+        result = ScanAccelAndBrake(self);
         break;
     }
     return result;
