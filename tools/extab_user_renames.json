@@ -2605,6 +2605,7 @@
     "@6": "@eti_80020D38"
   },
   "src/game/clItemBoxResponder_SpawnDebris.c": {
+    "__ct__15DebrisResponderF9DebrisVec9DebrisVec": "clItemBoxResponder_SpawnDebris",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__11BoxParticleFv": "fn_8005E788",
