@@ -152,7 +152,7 @@ struct clActionVibrate : clAction {
     ESCtor *owner;
     ESCounter counter;
     float amp;
-    int field20;
+    int frames;
     clActionVibrate(ESCtor*p):owner(p) {counter.start=0;counter.end=0;counter.step=0;counter.active=0;}
 };
 
@@ -174,8 +174,8 @@ struct ESOwn5 {clActionShake *p; ESOwn5(ESCtor*s):p(new clActionShake(s)){} ~ESO
 struct ESOwn6 {clActionInputViscosity *p; ESOwn6(ESCtor*s):p(new clActionInputViscosity(s)){} ~ESOwn6() throw();};
 struct ESOwn7 {clActionScale *p; ESOwn7(ESCtor*s):p(new clActionScale(s)){} ~ESOwn7() throw();};
 struct ESCtor {
-ESKart *owner; unsigned char mode; char pad5[3]; int field8,fieldC,field10,field14;
-unsigned char active; char pad19[3]; int field1C,field20;
+ESKart *owner; unsigned char mode; char pad5[3]; int start,end,cur,step;
+unsigned char active; char pad19[3]; int inputMode,input;
 ESOwn1 scale;ESOwn2 shake;ESOwn3 split;ESOwn4 viscosity;ESOwn5 vibrate;ESOwn6 lock;ESOwn7 range;
 clActionDelay *delay; float out44,out48;
 ESCtor(void*,unsigned char); float Speed(){return owner->speed;}
@@ -192,8 +192,8 @@ struct ESListener {
 
 struct ESDtor {
     void *owner; unsigned char mode; char pad5[3];
-    int field8, fieldC, field10, field14;
-    unsigned char active; char pad19[3]; int field1C; ESListener *listener;
+    int start, end, cur, step;
+    unsigned char active; char pad19[3]; int inputMode; ESListener *input;
     ESOwn<clActionLock> scale; ESOwn<clActionVibrate> shake; ESOwn<clActionViscosity> split; ESOwn<clActionSplit> viscosity;
     ESOwn<clActionShake> vibrate; ESOwn<clActionInputViscosity> lock; ESOwn<clActionScale> range; ESOwn<clActionDelay> delay;
     float value;
@@ -287,7 +287,7 @@ struct EffectInputScale {
     virtual void v0();
     virtual void reset();
     unsigned char pad4[4];
-    float field8;
+    float scale;
 };
 struct EffectSteeringScale {
     void *owner; unsigned char pad4[4]; int start; int end; int current; int step;
@@ -298,25 +298,26 @@ struct EffectInputShake {
     virtual void v0();
     virtual void reset();
     unsigned char pad4[4];
-    float field8;
-    int fieldC;
-    int field10;
-    int field14;
-    int field18;
-    int field1C;
-    unsigned char field20;
-    unsigned char pad21[7];
-    float field28;
+    float amp;
+    int period;
+    int start;    /* the half-period counter (ESCounter in clActionShake) */
+    int end;
+    int cur;
+    int step;
+    unsigned char active;
+    unsigned char pad21[3];
+    float accum;
+    float out;
 };
 struct EffectInputViscosity {
     virtual void v0();
     virtual void reset();
     unsigned char pad4[4];
-    float field8;
-    float fieldC;
-    float field10;
-    float field14;
-    float field18;
+    float value;  /* clActionViscosity */
+    float hi;
+    float lo;
+    float vel;
+    float out;
 };
 struct EffectInputVibrate {
     virtual void v0();
@@ -328,8 +329,8 @@ struct EffectInputVibrate {
     int step;
     unsigned char active;
     unsigned char pad19[3];
-    float field1C;
-    int field20;
+    float amp;
+    int frames;
 };
 extern "C" int EffectSteering_InitForDelay(EffectSteeringScale *self, int sample_count, float duration);
 extern "C" int EffectSteering_InitForScale(EffectSteeringScale *self, float duration, float value);
@@ -426,7 +427,7 @@ no_reset:
     ok = 1;
 selected:
     if (!ok) return 0;
-    self->inputs[6]->field8 = value;
+    self->inputs[6]->scale = value;
     return 1;
 }
 
@@ -468,22 +469,22 @@ selected:
     if (!ok) return 0;
     shake = (EffectInputShake *)self->inputs[4];
     shake->reset();
-    shake->field8 = value;
-    shake->field28 = final_value;
-    shake->fieldC = (int)(lbl_806D2980 * (lbl_806D2978 * cycle));
-    half = shake->fieldC / 2;
-    if (shake->field1C > 0) {
-        if (shake->field14 >= shake->field10) goto shake_reset;
+    shake->amp = value;
+    shake->out = final_value;
+    shake->period = (int)(lbl_806D2980 * (lbl_806D2978 * cycle));
+    half = shake->period / 2;
+    if (shake->step > 0) {
+        if (shake->end >= shake->start) goto shake_reset;
         goto done;
     } else {
-        if (shake->field14 > shake->field10) goto done;
+        if (shake->end > shake->start) goto done;
     }
 shake_reset:
-    shake->field10 = 0;
-    shake->field18 = shake->field10;
-    shake->field14 = half;
-    shake->field1C = 1;
-    shake->field20 = 1;
+    shake->start = 0;
+    shake->cur = shake->start;
+    shake->end = half;
+    shake->step = 1;
+    shake->active = 1;
 done:
     return 1;
 }
@@ -492,10 +493,10 @@ done:
 typedef struct ActionShakeResetState {
     void *vtable;
     EffectSteeringResetState *owner;
-    float field8;
-    int fieldC;
+    float amp;
+    int period;
     unsigned char pad10[0x14];
-    float field24;
+    float accum;
 } ActionShakeResetState;
 
 
@@ -592,7 +593,7 @@ void clActionSplit::Reset() { /* 0x8005BAB0 size:0x50 */
 
 
 extern "C" void EffectSteering_InputViscosity_SetFieldC(EffectSteeringScale *self, float value) {
-    ((EffectInputViscosity *)self->inputs[5])->fieldC = value;
+    ((clActionInputViscosity *)self->inputs[5])->target = value;
 }
 
 extern "C" int EffectSteering_InitForViscosity(EffectSteeringScale *self, float duration,
@@ -635,11 +636,11 @@ no_reset_viscosity:
 selected_viscosity:
     if (!ok) return 0;
     input = (EffectInputViscosity *)self->inputs[2];
-    input->field8 = value8;
-    input->fieldC = valueC;
-    input->field10 = value10;
-    input->field14 = value14;
-    input->field18 = value18;
+    input->value = value8;
+    input->hi = valueC;
+    input->lo = value10;
+    input->vel = value14;
+    input->out = value18;
     return 1;
 }
 
@@ -681,11 +682,11 @@ selected_uniform:
     if (!ok) return 0;
     input = (EffectInputViscosity *)self->inputs[2];
     zero = *(float *)&lbl_806D297C;
-    input->field8 = uniform_value;
-    input->fieldC = uniform_value;
-    input->field10 = uniform_value;
-    input->field14 = zero;
-    input->field18 = value18;
+    input->value = uniform_value;
+    input->hi = uniform_value;
+    input->lo = uniform_value;
+    input->vel = zero;
+    input->out = value18;
     return 1;
 }
 
@@ -724,7 +725,7 @@ selected_vibrate_sub:
     if (!ok) return 0;
     input = (EffectInputVibrate *)self->inputs[1];
     input->reset();
-    input->field1C = value;
+    input->amp = value;
     if (input->step > 0) {
         if (input->end >= input->start) goto reset_input_vibrate;
         goto done_vibrate_sub;
@@ -789,9 +790,9 @@ selected_vibrate:
     if (!ok) return 0;
     input = (EffectInputVibrate *)self->inputs[1];
     input->reset();
-    input->field1C = value;
-    input->field20 = (int)(lbl_806D2978 * input_duration);
-    input_end = input->field20;
+    input->amp = value;
+    input->frames = (int)(lbl_806D2978 * input_duration);
+    input_end = input->frames;
     if (input->step > 0) {
         if (input->end >= input->start) goto reset_input_vibrate;
         goto done_input_vibrate;
@@ -842,7 +843,7 @@ selected_lock:
     if (!ok) return 0;
     input = self->inputs[0];
     input->reset();
-    input->field8 = value;
+    ((clActionLock *)input)->offset = value;
     return 1;
 }
 
@@ -854,8 +855,8 @@ void clActionLock::Reset() {
 
 ESDtor::~ESDtor()
 {
-    if (field1C != 0) {
-        listener->Release();
+    if (inputMode != 0) {
+        input->Release();
     }
 }
 
@@ -868,8 +869,8 @@ clActionInputViscosity::~clActionInputViscosity() {}
 clActionScale::~clActionScale() {}
 clActionDelay::~clActionDelay() {}
 ESCtor::ESCtor(void *p, unsigned char m)
-    : owner((ESKart*)p), mode(m), field8(0), fieldC(0), field14(0), active(0),
-      field1C(0), field20(0), scale(this), shake(this), split(this),
+    : owner((ESKart*)p), mode(m), start(0), end(0), step(0), active(0),
+      inputMode(0), input(0), scale(this), shake(this), split(this),
       viscosity(this), vibrate(this), lock(this), range(this)
 {
     delay = new clActionDelay(this, 13);
