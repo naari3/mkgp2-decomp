@@ -230,6 +230,9 @@ Tried without result this round:
 - ItemAliasSpriteDraw one-element range: `DrawPrimarySprite(this)` or via a
   `self = this` copy is 92 lines; the inline returning its argument, 92; an
   inline member `DrawPrimary()` (called on `this` or `self`), 92 to 102.
+- CardData_InitDefaults `if (i == sizeof(data->name)) return;`: without it
+  2 lines (LR load after the r30/r31 restores); explicit `return;`, the
+  one-line loop: 2; name loop moved last: 18; returning `data`: 113.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
