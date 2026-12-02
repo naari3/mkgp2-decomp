@@ -967,7 +967,7 @@ Tried without result this round:
     deferred generates a keyless class's members in declaration order.
     Making SprScene::Draw inline puts 0x80154FB0/dtor_8015535C right but
     the weak copies shrink the DOL by 0x760 (duplicates in other units).
-    Still wrong: fn_801540E0 (ObjListSetFull deleting dtor) must follow the
+    Still wrong: ObjListSetFull_Destroy (ObjListSetFull deleting dtor) must follow the
     clCSPartsSales dtor (inline -> inlined, dont_inline ignored, a real
     ~ObjListSetFull -> inlined); clCSPartsKart dtor 0x8015571C comes
     before Respond 0x801556A0; the clTaskInterface members come out

@@ -365,9 +365,9 @@ void clNormal3D_SetScale(void *o, int a, float x, float y, float z, float w);
 void fn_80121210(void);
 extern void __ct__9clCSModelFPvUc();
 extern void fn_80140874();
-void *fn_8014DD5C(void *spr, int phase);
-void *fn_8014E004(void *spr, int phase);
-void *fn_8014E028(void *spr, int phase);
+void *SceneCache_AcquireNormal(void *spr, int phase);
+void *SceneCache_AcquireModel(void *spr, int phase);
+void *SceneCache_AcquireACamera(void *spr, int phase);
 extern void fn_80157B20();
 extern void fn_80157D18();
 extern unsigned char fn_80169E10(void);
@@ -1140,13 +1140,13 @@ struct RaceScene {
     int scriptCount;
 };
 
-void *fn_8014E0C4(int a);
+void *clCSPartsSales_Create(int a);
 void fn_8014F5E0(void);
 void *fn_8014F6A4(void);
-extern "C" void fn_801502AC(RaceScene *self, int mode);
+extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 struct ObjListSetFull;
-ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
+ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 void fn_80154FB0(struct SprScene *self, unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
 void *fn_80157820(void *l);
 ListHead *dtor_80157850(ListHead *self, short flag);
@@ -1383,7 +1383,7 @@ void SetSyncTarget(int);
 unsigned char VBlankValue_Get(void);
 void clRom_PurgeAll(void);
 void fn_80121210(void);
-void *fn_8014E0C4(int);
+void *clCSPartsSales_Create(int);
 void *fn_80163614(void *);
 void fn_801933D0(int);
 int isJapanese(void);
@@ -1411,7 +1411,7 @@ extern void fn_80173DB4();
 extern void fn_801F7D50();
 extern unsigned int g_kartStartSlot;
 extern const float lbl_806D8068;
-void *fn_8014D848(void);
+void *clCSPartsExplain_Create(void);
 
 }
 
@@ -1720,11 +1720,11 @@ public:
 
 
 struct SceneCacheList;
-extern "C" void *fn_8014DD80(SceneCacheList *list, unsigned int id, unsigned int type);
+extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
 
-/* ---- formerly fn_8014DD5C.c ---- */
+/* ---- formerly SceneCache_AcquireNormal.c ---- */
 
-/* ---- formerly fn_8014DD80.cpp ---- */
+/* ---- formerly SceneCache_Acquire.cpp ---- */
 /*
  * 0x8014DD80..0x8014E004: scene cache lookup / create.
  *
@@ -1835,7 +1835,7 @@ struct SceneCacheList {
 };
 
 
-/* ---- formerly fn_8014E004.c / fn_8014E028.c ---- */
+/* ---- formerly SceneCache_AcquireModel.c / SceneCache_AcquireACamera.c ---- */
 
 
 /* ---- formerly fn_8014E04C.cpp ---- */
@@ -2735,19 +2735,19 @@ static inline void CourseDraw(clCSPartsExplain *self, unsigned int id, unsigned 
 
 
 
-extern "C" void *fn_8014D848(void);
-extern "C" void *fn_8014DD5C(void *p0, int p1);
-extern "C" void *fn_8014DD80(SceneCacheList *list, unsigned int id, unsigned int type);
-extern "C" void *fn_8014E004(void *p0, int p1);
-extern "C" void *fn_8014E028(void *p0, int p1);
+extern "C" void *clCSPartsExplain_Create(void);
+extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
+extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
+extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
+extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
 extern "C" List *fn_8014E04C(List *self, short flag);
-extern "C" void *fn_8014E0C4(int a);
+extern "C" void *clCSPartsSales_Create(int a);
 extern "C" void fn_8014F5E0(void);
 extern "C" void *fn_8014F6A4(void);
-extern "C" void fn_801502AC(RaceScene *self, int mode);
-extern "C" void fn_8015061C(RaceScene *self, int part, int arg);
+extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
+extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
-extern "C" ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
+extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 extern "C" void *fn_80157820(void *l);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
@@ -2756,19 +2756,19 @@ extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" void *fn_80157820(void *l);
-extern "C" ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
+extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
-extern "C" void fn_8015061C(RaceScene *self, int part, int arg);
-extern "C" void fn_801502AC(RaceScene *self, int mode);
+extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg);
+extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
 extern "C" void *fn_8014F6A4(void);
 extern "C" void fn_8014F5E0(void);
-extern "C" void *fn_8014E0C4(int a);
+extern "C" void *clCSPartsSales_Create(int a);
 extern "C" List *fn_8014E04C(List *self, short flag);
-extern "C" void *fn_8014E028(void *p0, int p1);
-extern "C" void *fn_8014E004(void *p0, int p1);
-extern "C" void *fn_8014DD80(SceneCacheList *list, unsigned int id, unsigned int type);
-extern "C" void *fn_8014DD5C(void *p0, int p1);
-extern "C" void *fn_8014D848(void);
+extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
+extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
+extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
+extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
+extern "C" void *clCSPartsExplain_Create(void);
 #pragma auto_inline on
 #pragma auto_inline on
 inline SprInst::~SprInst() {}
@@ -2780,18 +2780,18 @@ inline void clCSSceneAttract::clTaskInterface::Release() {}
 
 
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
-extern "C" void fn_8015061C(RaceScene *self, int part, int arg);
-extern "C" void fn_801502AC(RaceScene *self, int mode);
+extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg);
+extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
 extern "C" void *fn_8014F6A4(void);
 extern "C" void fn_8014F5E0(void);
-extern "C" void *fn_8014E0C4(int a);
+extern "C" void *clCSPartsSales_Create(int a);
 extern "C" List *fn_8014E04C(List *self, short flag);
-extern "C" void *fn_8014E028(void *p0, int p1);
-extern "C" void *fn_8014E004(void *p0, int p1);
-extern "C" void *fn_8014DD80(SceneCacheList *list, unsigned int id, unsigned int type);
-extern "C" void *fn_8014DD5C(void *p0, int p1);
-extern "C" void *fn_8014D848(void);
-extern "C" ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
+extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
+extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
+extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
+extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
+extern "C" void *clCSPartsExplain_Create(void);
+extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 extern "C" void *fn_80157820(void *l);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
@@ -3053,9 +3053,9 @@ inline void clCSPartsExplain::Update() {
             this->phaseT = 299.0f;
         }
     }
-    this->cam = (SceneCam *)fn_8014E028(this->obj4C, this->phase);
-    this->lobjs = fn_8014E004(this->obj4C, this->phase);
-    this->obj20 = fn_8014DD5C(this->obj4C, this->phase);
+    this->cam = (SceneCam *)SceneCache_AcquireACamera(this->obj4C, this->phase);
+    this->lobjs = SceneCache_AcquireModel(this->obj4C, this->phase);
+    this->obj20 = SceneCache_AcquireNormal(this->obj4C, this->phase);
 
     if (this->cam != 0) {
         CamAnim_SetFrame((CourseCamAnim *)this->cam, this->phaseT);
@@ -3305,7 +3305,7 @@ inline clCSPartsExplain::~clCSPartsExplain() {
     if (this->obj14 != 0) {
         Object_DtorWithGXSync(this->obj14, 1);
     }
-    fn_801540E0((ObjListSetFull *)this->obj4C, 1);
+    ObjListSetFull_Destroy((ObjListSetFull *)this->obj4C, 1);
     delete lbl_806D10D0;
     lbl_806D10D0 = 0;
     fn_8013A6F8();
@@ -3466,9 +3466,9 @@ inline void clCSPartsSales::Update() {
             this->keyT = 0.0f;
         }
     }
-    this->cam = (SceneCam *)fn_8014E028(this->list, lbl_80366E88[this->keyIdx].id);
-    this->lobjs = fn_8014E004(this->list, lbl_80366E88[this->keyIdx].id);
-    this->obj20 = fn_8014DD5C(this->list, lbl_80366E88[this->keyIdx].id);
+    this->cam = (SceneCam *)SceneCache_AcquireACamera(this->list, lbl_80366E88[this->keyIdx].id);
+    this->lobjs = SceneCache_AcquireModel(this->list, lbl_80366E88[this->keyIdx].id);
+    this->obj20 = SceneCache_AcquireNormal(this->list, lbl_80366E88[this->keyIdx].id);
     if (this->cam != 0) {
         CamAnim_SetFrame((CourseCamAnim *)this->cam, this->keyT);
         CamAnim_Tick((CourseCamAnim *)this->cam);
@@ -3629,7 +3629,7 @@ inline void clCSPartsSales::Update() {
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
-extern "C" ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag) {
+extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag) {
     if (o != 0) {
         int i;
         ObjListSetFull *c;
@@ -3715,7 +3715,7 @@ inline clCSPartsSales::~clCSPartsSales() {
     if (this->pair != 0) {
         delete this->pair;
     }
-    fn_801540E0((ObjListSetFull *)this->list, 1);
+    ObjListSetFull_Destroy((ObjListSetFull *)this->list, 1);
     delete[] (BdText *)this->arr;
     this->arr = 0;
     delete lbl_806D10AC;
@@ -4310,7 +4310,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         lists[i] = 0;
         models[i] = 0;
     }
-    ((void (*)(clCSPartsSales2 *, int))fn_801502AC)(this, this->mode);
+    ((void (*)(clCSPartsSales2 *, int))RaceScene_LoadModeModel)(this, this->mode);
     enum { ToonSmoke = 149, ToonSmokeS = 150 };
     FileLoader_Open(lbl_8041BC00[ToonSmoke].archive);
     FileLoader_Open(lbl_8041BC00[ToonSmokeS].archive);
@@ -4319,7 +4319,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         int type = e->type;
         if (type == 4 || (unsigned int)(type - 5) <= 2 || type == 8) {
             if (e->start < this->mode) {
-                ((void (*)(clCSPartsSales2 *, int, int))fn_8015061C)(this, type, e->arg);
+                ((void (*)(clCSPartsSales2 *, int, int))RaceScene_ReleasePart)(this, type, e->arg);
             }
         }
     }
@@ -4390,7 +4390,7 @@ void clCSPartsSales2::Update() {
     {
         int next = this->mode + 1;
         if (next < 21 && Scene_8014E0C4_rodata_80366EF0[this->mode].time - 15 <= this->timer) {
-            ((void (*)(RaceScene *, int))fn_801502AC)((RaceScene *)this, next);
+            ((void (*)(RaceScene *, int))RaceScene_LoadModeModel)((RaceScene *)this, next);
         }
     }
     if (Scene_8014E0C4_rodata_80366EF0[this->mode].id != -1) {
@@ -4492,7 +4492,7 @@ void clCSPartsSales2::Update() {
         case 6:
         case 7:
         case 8:
-            ((void (*)(RaceScene *, int, int))fn_8015061C)((RaceScene *)this, this->script[this->scriptIdx].type, this->script[this->scriptIdx].arg);
+            ((void (*)(RaceScene *, int, int))RaceScene_ReleasePart)((RaceScene *)this, this->script[this->scriptIdx].type, this->script[this->scriptIdx].arg);
             break;
         }
         this->scriptIdx++;
@@ -4803,7 +4803,7 @@ unsigned char clCSPartsSales2::IsDone() {
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
-extern "C" void fn_8015061C(RaceScene *self, int part, int arg) {
+extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
     int i;
 
     switch (part) {
@@ -4872,7 +4872,7 @@ extern "C" void fn_8015061C(RaceScene *self, int part, int arg) {
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
-extern "C" void fn_801502AC(RaceScene *self, int mode) {
+extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
     const char *path;
 
     if (Scene_8014E0C4_rodata_80366EF0[mode].id == -1) {
@@ -5405,13 +5405,13 @@ void clCSSceneAttract::Update() {
             break;
         case 2:
             if (f18) {
-                scene = (clTaskInterface *)fn_8014E0C4(0);
+                scene = (clTaskInterface *)clCSPartsSales_Create(0);
             } else {
-                scene = (clTaskInterface *)fn_8014E0C4(1);
+                scene = (clTaskInterface *)clCSPartsSales_Create(1);
             }
             break;
         case 3:
-            scene = (clTaskInterface *)fn_8014D848();
+            scene = (clTaskInterface *)clCSPartsExplain_Create();
             break;
         case 4:
             if (table[index].arg == 1 && course != 0 && course != 3) {
@@ -5611,9 +5611,9 @@ clCSPartsSales::clCSPartsSales(int a)
     SetResourceLoadingFlag(1);
     for (j = 0; j < 10; j++) {
         void *o;
-        fn_8014E028(list, lbl_80366E88[j].id);
-        fn_8014E004(list, lbl_80366E88[j].id);
-        if ((o = fn_8014DD5C(list, lbl_80366E88[j].id)) != 0) {
+        SceneCache_AcquireACamera(list, lbl_80366E88[j].id);
+        SceneCache_AcquireModel(list, lbl_80366E88[j].id);
+        if ((o = SceneCache_AcquireNormal(list, lbl_80366E88[j].id)) != 0) {
             clNormal3D_SetScale(o, 0, 0.0f, 1.0f, 0.0f, 0.0f);
         }
     }
@@ -5625,7 +5625,7 @@ clCSPartsSales::clCSPartsSales(int a)
 }
 #pragma use_lmw_stmw off
 #pragma auto_inline off
-extern "C" void *fn_8014E0C4(int a) {
+extern "C" void *clCSPartsSales_Create(int a) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
@@ -5651,17 +5651,17 @@ extern "C" List *fn_8014E04C(List *self, short flag)
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-extern "C" void *fn_8014E028(void *p0, int p1) {
-    return fn_8014DD80((SceneCacheList *)p0, p1, 2);
+extern "C" void *SceneCache_AcquireACamera(void *p0, int p1) {
+    return SceneCache_Acquire((SceneCacheList *)p0, p1, 2);
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-extern "C" void *fn_8014E004(void *p0, int p1) {
-    return fn_8014DD80((SceneCacheList *)p0, p1, 3);
+extern "C" void *SceneCache_AcquireModel(void *p0, int p1) {
+    return SceneCache_Acquire((SceneCacheList *)p0, p1, 3);
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-extern "C" void *fn_8014DD80(SceneCacheList *list, unsigned int id, unsigned int type)
+extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type)
 {
     SceneCacheEntry entry;
     SceneCacheLink *node;
@@ -5715,15 +5715,15 @@ extern "C" void *fn_8014DD80(SceneCacheList *list, unsigned int id, unsigned int
         return 0;
     }
 
-    /* list->end() inline here would defer this function past fn_8014E028 */
+    /* list->end() inline here would defer this function past SceneCache_AcquireACamera */
     SceneCacheIter pos(&list->anchor);
     list->insert(pos, entry);
     return entry.obj;
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-extern "C" void *fn_8014DD5C(void *p0, int p1) {
-    return fn_8014DD80((SceneCacheList *)p0, p1, 0);
+extern "C" void *SceneCache_AcquireNormal(void *p0, int p1) {
+    return SceneCache_Acquire((SceneCacheList *)p0, p1, 0);
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
@@ -5760,21 +5760,21 @@ clCSPartsExplain::clCSPartsExplain()
     obj48 = new DemoCam(objs[0]->robj);
     obj4C = new SprSceneC;
     SetResourceLoadingFlag(1);
-    fn_8014E028(obj4C, 10);
-    fn_8014E028(obj4C, 11);
-    fn_8014E028(obj4C, 12);
-    fn_8014E004(obj4C, 10);
-    fn_8014E004(obj4C, 11);
-    fn_8014E004(obj4C, 12);
+    SceneCache_AcquireACamera(obj4C, 10);
+    SceneCache_AcquireACamera(obj4C, 11);
+    SceneCache_AcquireACamera(obj4C, 12);
+    SceneCache_AcquireModel(obj4C, 10);
+    SceneCache_AcquireModel(obj4C, 11);
+    SceneCache_AcquireModel(obj4C, 12);
     {
         void *o;
-        if ((o = fn_8014DD5C(obj4C, 10)) != 0) {
+        if ((o = SceneCache_AcquireNormal(obj4C, 10)) != 0) {
             clNormal3D_SetScale(o, 0, lbl_806D8064, lbl_806D8068, lbl_806D8064, lbl_806D8064);
         }
-        if ((o = fn_8014DD5C(obj4C, 11)) != 0) {
+        if ((o = SceneCache_AcquireNormal(obj4C, 11)) != 0) {
             clNormal3D_SetScale(o, 0, lbl_806D8064, lbl_806D8068, lbl_806D8064, lbl_806D8064);
         }
-        if ((o = fn_8014DD5C(obj4C, 12)) != 0) {
+        if ((o = SceneCache_AcquireNormal(obj4C, 12)) != 0) {
             clNormal3D_SetScale(o, 0, lbl_806D8064, lbl_806D8068, lbl_806D8064, lbl_806D8064);
         }
     }
@@ -5792,7 +5792,7 @@ clCSPartsExplain::clCSPartsExplain()
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-extern "C" void *fn_8014D848(void)
+extern "C" void *clCSPartsExplain_Create(void)
 {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
@@ -5830,7 +5830,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     fn_801933D0(1);
     switch (mode) {
     case 0:
-        scene = (clTaskInterface *)fn_8014E0C4(1);
+        scene = (clTaskInterface *)clCSPartsSales_Create(1);
         break;
     case 1:
         Frame_PostDrawOverlay();
@@ -5854,7 +5854,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
         scene = (clTaskInterface *)fn_80163614(arg);
         break;
     case 6:
-        scene = (clTaskInterface *)fn_8014D848();
+        scene = (clTaskInterface *)clCSPartsExplain_Create();
         break;
     }
 }

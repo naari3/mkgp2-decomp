@@ -20,8 +20,8 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
  void Draw__14clCSPartsRogo2Fv(TextPanelB *self);
  void Update__14clCSPartsRogo2Fv(TextPanel *self);
  asm void __ct__14clCSPartsRogo2Fii(void);
--asm void fn_801502AC(void);
-+void fn_801502AC(RaceScene *self, int part);
+-asm void RaceScene_LoadModeModel(void);
++void RaceScene_LoadModeModel(RaceScene *self, int part);
  unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o);
  RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
  void Release__15clCSPartsSales2Fv(VObj *p);
@@ -72,7 +72,7 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
      (void *)&__ct__14clCSPartsRogo2Fii, 0x000001B8, (void *)&extab_fn_801500F4
 -};
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801502AC = {
--    (void *)&fn_801502AC, 0x00000370, (void *)&extab_fn_801502AC
+-    (void *)&RaceScene_LoadModeModel, 0x00000370, (void *)&extab_fn_801502AC
  };
  
  
@@ -80,7 +80,7 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
      blr
  }
  
--extern "C" asm void fn_801502AC(void) { /* 0x801502AC size:0x370 */
+-extern "C" asm void RaceScene_LoadModeModel(void) { /* 0x801502AC size:0x370 */
 -    nofralloc
 -    stwu r1, -0x30(r1)
 -    mflr r0
@@ -319,7 +319,7 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
 -    blr
 -}
 +#pragma use_lmw_stmw on
-+extern "C" void fn_801502AC(RaceScene *self, int part) {
++extern "C" void RaceScene_LoadModeModel(RaceScene *self, int part) {
 +    const CourseModeInfo *info = &Scene_8014E0C4_rodata_80366EF0[part];
 +    const char *name;
 +    SceneCacheAnimScene *cam;

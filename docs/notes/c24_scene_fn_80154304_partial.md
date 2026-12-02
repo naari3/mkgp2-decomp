@@ -125,7 +125,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 @@ -1117,7 +1153,7 @@
  CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag);
  struct ObjListSetFull;
- ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
+ ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 -asm void Update__14clCSPartsSalesFv(void);
 +void Update__14clCSPartsSalesFv(CourseScene *self);
  void fn_80154FB0(struct SprScene *self, unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
@@ -220,19 +220,19 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    lwz r3, 0x1b8(r29)
 -    slwi r0, r0, 3
 -    lwzx r4, r25, r0
--    bl fn_8014E028
+-    bl SceneCache_AcquireACamera
 -    stw r3, 0x18(r29)
 -    lwz r0, 0x2c(r29)
 -    lwz r3, 0x1b8(r29)
 -    slwi r0, r0, 3
 -    lwzx r4, r25, r0
--    bl fn_8014E004
+-    bl SceneCache_AcquireModel
 -    stw r3, 0x1c(r29)
 -    lwz r0, 0x2c(r29)
 -    lwz r3, 0x1b8(r29)
 -    slwi r0, r0, 3
 -    lwzx r4, r25, r0
--    bl fn_8014DD5C
+-    bl SceneCache_AcquireNormal
 -    stw r3, 0x20(r29)
 -    lwz r3, 0x18(r29)
 -    cmplwi r3, 0x0
@@ -1140,9 +1140,9 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +            self->keyT = 0.0f;
 +        }
 +    }
-+    self->cam = (SceneCam *)fn_8014E028(self->list, lbl_80366E88[self->keyIdx].id);
-+    self->lobjs = fn_8014E004(self->list, lbl_80366E88[self->keyIdx].id);
-+    self->obj20 = fn_8014DD5C(self->list, lbl_80366E88[self->keyIdx].id);
++    self->cam = (SceneCam *)SceneCache_AcquireACamera(self->list, lbl_80366E88[self->keyIdx].id);
++    self->lobjs = SceneCache_AcquireModel(self->list, lbl_80366E88[self->keyIdx].id);
++    self->obj20 = SceneCache_AcquireNormal(self->list, lbl_80366E88[self->keyIdx].id);
 +    if (self->cam != 0) {
 +        CamAnim_SetFrame((CourseCamAnim *)self->cam, self->keyT);
 +        CamAnim_Tick((CourseCamAnim *)self->cam);
