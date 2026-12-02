@@ -2617,6 +2617,24 @@ order and no `extab_order`/`text_order` entry is needed.
   wrong data order. Draft: `docs/wip/classes/std_exception_STLContainer.cpp`
   (claim #6709 closed for now).
 
+- **clNoDisp (+ clNameDisp)**: all seven units (HudSelectionStep.c ..
+  AdvanceCardCtor.cpp) compile byte-identically under GC/1.3.2 and GC/2.6,
+  so the merged TU has no compiler conflict. Reading of `lbl_804EE88C`
+  (0x3C, after the two jump tables): the 12 zero bytes are a dropped weak
+  3-word table (most likely clCDispInterface's, inline here, keyed in
+  anon_8021550C; the original mwld zero-fills dropped copies), then a
+  0x30 table {record 806D0850 "clCounterInterface", 0, ten zero slots}.
+  A link test (`docs/wip/linker/`) shows our mwld keeps the first copy of a
+  weak table whatever its size and REMOVES the others; a dropped copy in the
+  target would be all zero, RTTI word included. So the 0x30 table was a
+  kept copy, yet HitMessageOverlay's 3-word `__vt__18clCounterInterface`
+  (0x80419DC8, earlier in link order) is also kept: the 0x30 one cannot
+  have had the same symbol name. Candidates: a class with internal linkage
+  (local class or anonymous namespace; its RTTI name is still the plain
+  "clCounterInterface") whose inline ctor some function here used. In our
+  tree it would need a rename to a unique name (`lbl_804EE898`) so the link
+  keeps it, and the 12 zero bytes a force_active zero array.
+
 ### Tried and left: clTestMode (2026-12-01)
 
 - **clCSPartsPedal / Handle / PageChange**: done later the same day, see
