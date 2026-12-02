@@ -2,10 +2,7 @@
 C_REGION_BEGIN
 /* BananaTriple_Tick_HeldAndHoming_32to36 (0x800E8CAC): banana variants
  * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
- * lying on the ground (state 2). Raw offsets as in fn_801025C0.c.
- * w = self + 0xec: [0] render, [1] landed-on-ground flag, [2] direct hit,
- * [3] variant, +4 life/registry id, +8 settle timer, +0xc track timer,
- * +0x18 ground height, +0x4c chained item, +0x98 driver, +0x9c target.
+ * lying on the ground (state 2). w is the item's work area (BananaWork).
  * Compiled as C++: the hit call's last parameter is a bool, and the int
  * ternary argument is normalised (neg/or/srwi) at the call. */
 C_REGION_END
@@ -13,102 +10,104 @@ C_REGION_END
 
 extern "C" {
 
-#include "game/types/Vec3.h"
+#include "game/types/ItemObject.h"
+#include "game/types/BananaWork.h"
+#include "game/types/Vec.h"
 
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern float BuildOrientationFromYaw(float yaw);
 #ifdef __MWERKS__
-extern void DrawEffect_ItemHitBurst_Spawn(Vec3 pos, Vec3 vel, int kind);
+extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_ItemHitBurst_Spawn(Vec3 *, Vec3 *, int);
-static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec3 pos, Vec3 vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
+extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, int);
+static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern short ItemAlias_HitRemapLookup(int id);
-extern int ItemCollision_Check(char *self);
-extern void ItemHitRegistry_AddEntry(char *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(char *self, int id, int flag);
+extern int ItemCollision_Check(ItemObject *self);
+extern void ItemHitRegistry_AddEntry(ItemObject *self);
+extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec3 pos, float *groundY, int mode);
+extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *groundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern signed char ItemObject_GetGroundTypeAt(Vec3 *, float *, int);
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec3 pos, float *groundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, groundY, mode); }
+extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *groundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, groundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-extern void ItemObject_DecrementCategoryBudget(char *self);
-extern void ItemTracker_AcquireLock(char *self);
-extern void *ItemTracker_GetTargetKart(char *self);
-extern void ItemTracker_ReleaseLock(char *self);
-extern void ItemTracker_SetTrackPhase(char *self, int phase);
-extern void Item_AccelClampVelocity(char *self, float accel, float maxv);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+extern void ItemTracker_AcquireLock(ItemObject *self);
+extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
+extern void ItemTracker_ReleaseLock(ItemObject *self);
+extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
+extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 #ifdef __MWERKS__
-extern int Item_AdvanceFallingDrop(char *self, float gravity, int *landed, float *groundY);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_AdvanceFallingDrop(char *, int *, float *, float);
-static inline int Item_AdvanceFallingDrop_Reordered(char *self, float gravity, int *landed, float *groundY) { return Item_AdvanceFallingDrop(self, landed, groundY, gravity); }
+extern int Item_AdvanceFallingDrop(ItemObject *, int *, float *, float);
+static inline int Item_AdvanceFallingDrop_Reordered(ItemObject *self, float gravity, int *landed, float *groundY) { return Item_AdvanceFallingDrop(self, landed, groundY, gravity); }
 #define Item_AdvanceFallingDrop Item_AdvanceFallingDrop_Reordered
 #endif
-extern int Item_AdvanceProjectileSimple(char *self, void *groundY, float a, float b);
+extern int Item_AdvanceProjectileSimple(ItemObject *self, void *groundY, float a, float b);
 #ifdef __MWERKS__
-extern void Item_BendVelocityByGroundProbe(void *vel, Vec3 pos, float yaw, float speed, float pitch);
+extern void Item_BendVelocityByGroundProbe(void *vel, Vec pos, float yaw, float speed, float pitch);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BendVelocityByGroundProbe(void *, Vec3 *, float, float, float);
-static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec3 pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
+extern void Item_BendVelocityByGroundProbe(void *, Vec *, float, float, float);
+static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(char *self, Vec3 n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(char *, Vec3 *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(char *self, Vec3 n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_CheckWallCollision(char *self, Vec3 *n, int flag);
+extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec3 pos, Vec3 v);
+extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(void *, void *, Vec3 *, Vec3 *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec3 pos, Vec3 v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
+static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
-extern void Item_DecayVelocityScalar(char *self, float k);
-extern void Item_HomingScanAndSteer(char *self, void *yaw, int flag);
-extern void Item_InitLaunchFromKart(char *self, void *pos, float x, float y);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
+extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
 #ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec3 pos, float yaw, float a, float b);
+extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec3 *, float, float, float);
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec3 pos, float yaw, float a, float b) { return Item_ProbeForwardGroundPitch(&pos, yaw, a, b); }
+extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
+static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeForwardGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
 #ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec3 pos, float yaw, float a, float b);
+extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec3 *, float, float, float);
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec3 pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
+extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
+static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-extern void Item_RenderCharacterScaledFromJoint12(char *self, Vec3 a, Vec3 b, int flag, float s);
-extern void Item_SpawnGroundExplosionAndFX(char *self);
+extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec a, Vec b, int flag, float s);
+extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 #ifdef __MWERKS__
-extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec3 src, void *kart);
+extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec src, void *kart);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void KartDriver_TransformWorldToLocalY0(void *, Vec3 *, void *);
-static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec3 src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
+extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, void *);
+static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
-extern void SpriteSlot_Container_Free(char *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int visible);
 extern void SpriteSlot_SetScale(void *slot, float scale);
@@ -140,152 +139,145 @@ extern const float lbl_806D5DD0;
 extern const float lbl_806D5DD4;
 extern const float lbl_806D5DD8;
 
-#define F(o) (*(float *)(self + (o)))
-#define I(o) (*(int *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define U8(o) ((int)*(unsigned char *)(self + (o)))
-#define WF(o) (*(float *)(w + (o)))
-#define WU(o) (*(unsigned int *)(w + (o)))
-#define WP(o) (*(void **)(w + (o)))
 
-static inline void BananaTriple_SetIdleAnim(char *self)
+static inline void BananaTriple_SetIdleAnim(ItemObject *self)
 {
-    if (U8(0x1d) != 4) {
-        SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 4, lbl_806D5D90);
-        SpriteSlot_SetScale(self + 0x14, lbl_806D5DAC);
+    if (self->sprite.anim != 4) {
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, lbl_806D5D90);
+        SpriteSlot_SetScale(&self->sprite, lbl_806D5DAC);
     }
 }
 
 #pragma exceptions on
 #pragma use_lmw_stmw on
-void BananaTriple_Tick_HeldAndHoming_32to36(char *self, char *w)
+void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
 {
     unsigned char *base = BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0;
-    Vec3 n;
+    Vec n;
     int landed;
     float groundY;
     float pitch;
     float roll;
     int result;
-    char *chained;
+    ItemObject *chained;
 
-    switch (S8(0xc9)) {
+    switch (self->step) {
     case 0:
-        if (I(8) == 0x35 || I(8) == 0x36 || I(0x10) != 0) {
-            if (I(8) == 0x35 || I(8) == 0x36) {
+        if (self->kind == 0x35 || self->kind == 0x36 || self->variant != 0) {
+            if (self->kind == 0x35 || self->kind == 0x36) {
                 Item_SpawnGroundExplosionAndFX(self);
             } else {
-                Item_BendVelocityByGroundProbe(self + 0xb8, *(Vec3 *)(self + 0xa0), F(0xb0), lbl_806D5DAC,
+                Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, lbl_806D5DAC,
                                                lbl_806D5D90);
-                KartDriver_TransformWorldToLocalY0(self + 0xa0, *(Vec3 *)(self + 0xa0), WP(0x98));
+                KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
             }
-            F(0xc4) = lbl_806D5D94;
-            F(0x2c) = lbl_806D5DAC;
-            self[0x28] = 0;
-            self[0xc9] = 2;
-            self[0xca] = 0;
+            self->scale = lbl_806D5D94;
+            self->sprite.alpha = lbl_806D5DAC;
+            self->sprite.animated = 0;
+            self->step = 2;
+            self->subStep = 0;
             break;
         }
-        self[0xc9]++;
-        self[0xca] = 0;
+        self->step++;
+        self->subStep = 0;
         /* fallthrough */
     case 1:
-        switch (S8(0xca)) {
+        switch (self->subStep) {
         case 0:
-            w[0] = 0;
-            if (I(8) != 0x34) {
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 5, lbl_806D5D90);
-                SpriteSlot_SetScale(self + 0x14, lbl_806D5D90);
+            w->applyTransform = 0;
+            if (self->kind != 0x34) {
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 5, lbl_806D5D90);
+                SpriteSlot_SetScale(&self->sprite, lbl_806D5D90);
             } else {
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 0, lbl_806D5D90);
-                SpriteSlot_SetScale(self + 0x14, lbl_806D5D90);
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, lbl_806D5D90);
+                SpriteSlot_SetScale(&self->sprite, lbl_806D5D90);
             }
-            self[0x28] = 1;
-            F(0x2c) = lbl_806D5D90;
-            self[0xca]++;
+            self->sprite.animated = 1;
+            self->sprite.alpha = lbl_806D5D90;
+            self->subStep++;
             /* fallthrough */
         case 1:
-            if (I(8) != 0x34) {
-                Item_RenderCharacterScaledFromJoint12(self, *(Vec3 *)(base + 0x3fc), *(Vec3 *)(base + 0x408), 1,
+            if (self->kind != 0x34) {
+                Item_RenderCharacterScaledFromJoint12(self, *(Vec *)(base + 0x3fc), *(Vec *)(base + 0x408), 1,
                                                       lbl_806D5DB8);
             } else {
-                Item_RenderCharacterScaledFromJoint12(self, *(Vec3 *)(base + 0x414), *(Vec3 *)(base + 0x420), 1,
+                Item_RenderCharacterScaledFromJoint12(self, *(Vec *)(base + 0x414), *(Vec *)(base + 0x420), 1,
                                                       lbl_806D5DBC);
             }
-            if (FinalLapCoinJump_CheckActiveForObject(WP(0x98))) {
-                self[0x28] = 0;
+            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+                self->sprite.animated = 0;
             } else {
-                self[0x28] = 1;
+                self->sprite.animated = 1;
             }
-            switch (*(signed char *)(w + 0xa0)) {
+            switch (w->launch) {
             case 1:
-                self[0x28] = 1;
-                w[0xa0] = 0;
-                w[0] = 1;
+                self->sprite.animated = 1;
+                w->launch = 0;
+                w->applyTransform = 1;
                 Item_InitLaunchFromKart(self, 0, lbl_806D5DAC, lbl_806D5D90);
-                self[0xc9]++;
-                self[0xca] = 0;
+                self->step++;
+                self->subStep = 0;
                 break;
             case 2:
-                w[0xa0] = 0;
-                self[0x28] = 0;
-                self[0xc8] = 3;
-                self[0xc9] = 0;
+                w->launch = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
                 break;
             }
             break;
         }
         break;
     case 2:
-        switch (S8(0xca)) {
+        switch (self->subStep) {
         case 0:
-            self[0x28] = 1;
+            self->sprite.animated = 1;
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self[0x8d] = 1;
-            self[0x3c] = 1;
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, BananaTriple_data_804211B0[*(unsigned char *)(w + 3)], 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, BananaTriple_data_804211B0[*(unsigned char *)(w + 3)] + 0x40, 0x10,
+            self->hitState = 1;
+            self->sprite.castShadow = 1;
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, BananaTriple_data_804211B0[w->variant], 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, BananaTriple_data_804211B0[w->variant] + 0x40, 0x10,
                                                 1);
-            ItemObject_GetGroundTypeAt(*(Vec3 *)(self + 0xa0), (float *)(w + 0x18), 0);
-            WF(0x18) = F(0xa4) - WF(0x18);
-            WU(0xc) = 0;
-            if (I(8) == 0x35 || I(8) == 0x36) {
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 1, lbl_806D5D90);
-                SpriteSlot_SetScale(self + 0x14, lbl_806D5DAC);
-                WU(4) = 300;
-                WU(8) = 60;
-                self[0xca] = 1;
+            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+            w->u18.groundY = self->position.y - w->u18.groundY;
+            w->timers[2] = 0;
+            if (self->kind == 0x35 || self->kind == 0x36) {
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D5D90);
+                SpriteSlot_SetScale(&self->sprite, lbl_806D5DAC);
+                w->timers[0] = 300;
+                w->timers[1] = 60;
+                self->subStep = 1;
             } else {
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 4, lbl_806D5D90);
-                SpriteSlot_SetScale(self + 0x14, lbl_806D5DAC);
-                WU(4) = 0;
-                WU(8) = 0;
-                self[0xca] = 2;
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, lbl_806D5D90);
+                SpriteSlot_SetScale(&self->sprite, lbl_806D5DAC);
+                w->timers[0] = 0;
+                w->timers[1] = 0;
+                self->subStep = 2;
             }
             break;
         case 1:
-            Item_HomingScanAndSteer(self, self + 0xb0, 0);
+            Item_HomingScanAndSteer(self, &self->rotation.y, 0);
             Item_AccelClampVelocity(self, g_ccClass == 0 ? lbl_806D5DC0 : lbl_806D5DC4,
                                     g_ccClass == 0 ? lbl_806D5DAC : lbl_806D5DA4);
-            if (WU(4) == 0) {
-                self[0xca]++;
+            if (w->timers[0] == 0) {
+                self->subStep++;
             }
             break;
         case 2:
-            F(0xbc) = F(0xbc) + lbl_806D5DB4;
-            if (I(8) == 0x32 || I(8) == 0x33 || I(8) == 0x34) {
-                Item_HomingScanAndSteer(self, self + 0xb0, 1);
+            self->velocity.y = self->velocity.y + lbl_806D5DB4;
+            if (self->kind == 0x32 || self->kind == 0x33 || self->kind == 0x34) {
+                Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             }
             break;
         case 3:
-            F(0xbc) = F(0xbc) + lbl_806D5DB4;
+            self->velocity.y = self->velocity.y + lbl_806D5DB4;
             break;
         }
-        if (WU(8) == 0) {
+        if (w->timers[1] == 0) {
             BananaTriple_SetIdleAnim(self);
         }
-        if (I(8) != 0x34) {
+        if (self->kind != 0x34) {
             Item_DecayVelocityScalar(self, lbl_806D5D94);
         } else {
             Item_DecayVelocityScalar(self, lbl_806D5D98);
@@ -293,143 +285,143 @@ void BananaTriple_Tick_HeldAndHoming_32to36(char *self, char *w)
         result = ItemCollision_Check(self);
         switch (result) {
         case 1:
-            fn_801B1D5C(WP(0x98), ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(I(8)),
-                        S8(0xca) == 3 ? 1 : 0);
+            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
+                        self->subStep == 3 ? 1 : 0);
             /* fallthrough */
         case 2:
             if (result == 2) {
-                fn_801B1660(WP(0x98), ItemTracker_GetTargetKart(self));
+                fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
             }
             /* fallthrough */
         case 3:
             if (result == 3) {
-                fn_801B158C(WP(0x98), ItemTracker_GetTargetKart(self));
+                fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
             }
-            fn_801B14B8(WP(0x98), ItemTracker_GetTargetKart(self));
-            if (U8(0xca) != 3 && result == 3) {
-                *(int *)(w + 0x7c) = 0;
-                Item_ComputeYawRelativeApproach(self + 0xb8, ItemTracker_GetTargetKart(self),
-                                                *(Vec3 *)(self + 0xa0), *(Vec3 *)(self + 0xb8));
-                F(0xb0) = Vec3_ToYaw(self + 0xb8);
+            fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
+            if (self->subStep != 3 && result == 3) {
+                w->approach = 0;
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                                self->position, self->velocity);
+                self->rotation.y = Vec3_ToYaw(&self->velocity);
                 ItemTracker_SetTrackPhase(self, 0);
-                WU(0xc) = 5;
+                w->timers[2] = 5;
                 break;
             }
-            WP(0x9c) = ItemTracker_GetTargetKart(self);
+            w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self[0x8d] = 0;
+            self->hitState = 0;
             BananaTriple_SetIdleAnim(self);
-            if (U8(0xca) == 1) {
-                w[1] = 1;
+            if (self->subStep == 1) {
+                w->landed = 1;
             } else {
-                w[1] = 0;
+                w->landed = 0;
             }
             if (result == 1) {
-                w[2] = 1;
+                w->directHit = 1;
             } else {
-                w[2] = 0;
+                w->directHit = 0;
             }
-            self[0xc8] = 2;
-            self[0xc9] = 0;
-            self[0xcb] = 0;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 0;
             return;
         case 4:
-            fn_801B14B8(WP(0x98), ItemTracker_GetTargetKart(self));
-            WP(0x9c) = ItemTracker_GetTargetKart(self);
+            fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
+            w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self[0x8d] = 0;
+            self->hitState = 0;
             BananaTriple_SetIdleAnim(self);
-            self[0xc8] = 2;
-            self[0xc9] = 0;
-            self[0xcb] = 3;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 3;
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (WU(0xc) == 0) {
+        if (w->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if (U8(0x8d) == 2) {
+        if ((int)self->hitState == 2) {
             ItemTracker_ReleaseLock(self);
-            self[0x8d] = 0;
+            self->hitState = 0;
             BananaTriple_SetIdleAnim(self);
-            if (U8(0x8e) == 1) {
-                Vec3_Add_DestFirst(self + 0xb8, self + 0xb8, self + 0x90);
-                F(0xbc) = lbl_806D5DA4;
-                F(0xb8) = F(0xb8) * lbl_806D5DC8;
-                F(0xc0) = F(0xc0) * lbl_806D5DC8;
-                self[0xc8] = 2;
-                self[0xc9] = 0;
-                self[0xcb] = 4;
+            if ((int)self->hitSource == 1) {
+                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                self->velocity.y = lbl_806D5DA4;
+                self->velocity.x = self->velocity.x * lbl_806D5DC8;
+                self->velocity.z = self->velocity.z * lbl_806D5DC8;
+                self->state = 2;
+                self->step = 0;
+                self->mode = 4;
                 return;
             }
-            self[0xc8] = 2;
-            self[0xc9] = 0;
-            self[0xcb] = 6;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 6;
             return;
         }
-        if (U8(0xca) != 3 && Item_CheckWallCollision(self, &n, 0)) {
-            if (I(8) != 0x34) {
+        if (self->subStep != 3 && Item_CheckWallCollision(self, &n, 0)) {
+            if (self->kind != 0x34) {
                 Item_BounceOffWall(self, n, 0, 2, lbl_806D5DC8, lbl_806D5D90);
             } else {
                 Item_BounceOffWall(self, n, 0, 3, lbl_806D5DC8, lbl_806D5D90);
             }
             BananaTriple_SetIdleAnim(self);
-            if (U8(0xca) == 1) {
-                WU(4) = 0;
+            if (self->subStep == 1) {
+                w->timers[0] = 0;
             }
         }
-        if (S8(0xca) == 0 || S8(0xca) == 1) {
-            result = Item_AdvanceProjectileSimple(self, w + 0x18, lbl_806D5DCC, lbl_806D5DCC);
-            if (I(8) == 0x35 || I(8) == 0x36) {
-                F(0xac) = BuildOrientationFromYaw(lbl_806D5DD0 + Vec3_ToPitch(self + 0xb8));
+        if (self->subStep == 0 || self->subStep == 1) {
+            result = Item_AdvanceProjectileSimple(self, &w->u18.groundY, lbl_806D5DCC, lbl_806D5DCC);
+            if (self->kind == 0x35 || self->kind == 0x36) {
+                self->rotation.x = BuildOrientationFromYaw(lbl_806D5DD0 + Vec3_ToPitch(&self->velocity));
             } else {
-                F(0xac) = Vec3_ToPitch(self + 0xb8);
+                self->rotation.x = Vec3_ToPitch(&self->velocity);
             }
         } else {
-            if (I(8) != 0x34) {
+            if (self->kind != 0x34) {
                 result = Item_AdvanceFallingDrop(self, lbl_806D5DD4, &landed, &groundY);
             } else {
                 result = Item_AdvanceFallingDrop(self, lbl_806D5DD4, &landed, &groundY);
             }
             if (landed != 0) {
-                if (U8(0xca) == 2) {
-                    if (I(8) != 0x34) {
-                        DrawEffect_ItemHitBurst_Spawn(*(Vec3 *)(self + 0xa0), *(Vec3 *)(self + 0xb8), 2);
+                if (self->subStep == 2) {
+                    if (self->kind != 0x34) {
+                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     } else {
-                        DrawEffect_ItemHitBurst_Spawn(*(Vec3 *)(self + 0xa0), *(Vec3 *)(self + 0xb8), 3);
+                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                     }
-                    WU(4) = 900;
-                    self[0xca] = 3;
+                    w->timers[0] = 900;
+                    self->subStep = 3;
                     ItemHitRegistry_AddEntry(self);
                 }
                 BananaTriple_SetIdleAnim(self);
-                GetSpawnPosition(self + 0xb8, lbl_806D5D90, lbl_806D5D90, lbl_806D5D90);
+                GetSpawnPosition(&self->velocity, lbl_806D5D90, lbl_806D5D90, lbl_806D5D90);
             }
-            pitch = Item_ProbeForwardGroundPitch(*(Vec3 *)(self + 0xa0), F(0xb0), lbl_806D5DD8, F(0xa4) - groundY);
-            F(0xac) = AngleStepTowards_Shortest(F(0xac), pitch, lbl_806D5DA0);
-            roll = Item_ProbeLateralGroundPitch(*(Vec3 *)(self + 0xa0), F(0xb0), lbl_806D5DD8, F(0xa4) - groundY);
-            F(0xb4) = AngleStepTowards_Shortest(F(0xb4), roll, lbl_806D5DA0);
+            pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, lbl_806D5DD8, self->position.y - groundY);
+            self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, pitch, lbl_806D5DA0);
+            roll = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, lbl_806D5DD8, self->position.y - groundY);
+            self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, roll, lbl_806D5DA0);
         }
         if (result == 0) {
             ItemTracker_ReleaseLock(self);
-            self[0x8d] = 0;
+            self->hitState = 0;
             BananaTriple_SetIdleAnim(self);
-            self[0xc8] = 2;
-            self[0xc9] = 0;
-            self[0xcb] = 9;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 9;
             return;
         }
-        if (U8(0xca) == 3 && ItemHitRegistry_RemoveEntry(self, WU(4), 0)) {
+        if (self->subStep == 3 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
-            self[0x8d] = 0;
-            chained = *(char **)(w + 0x4c);
+            self->hitState = 0;
+            chained = w->chained;
             if (chained != 0) {
-                chained[0xc9] = 1;
+                chained->step = 1;
             }
-            *(char **)(w + 0x4c) = 0;
-            if (I(8) != 0x35 && I(8) != 0x36) {
+            w->chained = 0;
+            if (self->kind != 0x35 && self->kind != 0x36) {
                 ItemObject_DecrementCategoryBudget(self);
             }
             SpriteSlot_Container_Free(self);

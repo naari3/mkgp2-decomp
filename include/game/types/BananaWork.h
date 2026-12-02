@@ -1,0 +1,33 @@
+#ifndef GAME_TYPES_BANANAWORK_H
+#define GAME_TYPES_BANANAWORK_H
+
+#include "game/types/KartDriver.h"
+#include "game/types/Vec.h"
+
+struct ItemObject;
+
+/* Work area (ItemObject::work) of the banana kinds 0x32..0x36
+ * (BananaTriple_Dispatch_32to36 and its state ticks). */
+typedef struct BananaWork BananaWork;
+struct BananaWork {
+    /* 0x000 */ unsigned char applyTransform;  /* push position/rotation to the sprite */
+    /* 0x001 */ unsigned char landed;          /* lying on the ground */
+    /* 0x002 */ unsigned char directHit;
+    /* 0x003 */ unsigned char variant;         /* kind - 0x32 */
+    /* 0x004 */ unsigned int timers[4];        /* [0] life / hit registry id, [1] settle, [2] tracking */
+    /* 0x014 */ float height;
+    /* 0x018 */ union {
+        float groundY;
+        float lift;
+    } u18;
+    /* 0x01C */ unsigned char pad_01C[0x30];
+    /* 0x04C */ struct ItemObject *chained;  /* item spawned with this one (kind 0x33: spark effect) */
+    /* 0x050 */ unsigned char pad_050[0x2C];
+    /* 0x07C */ int approach;
+    /* 0x080 */ unsigned char pad_080[0x18];
+    /* 0x098 */ KartDriver *driver;
+    /* 0x09C */ KartDriver *target;
+    /* 0x0A0 */ signed char launch;
+};
+
+#endif /* GAME_TYPES_BANANAWORK_H */
