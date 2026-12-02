@@ -2687,6 +2687,16 @@ autodata `data_803F56D0.c` is gone.
   (one `lfs` of `rect->width` scheduled early into another register); all 72
   orders of its four loads, the two stores and the two constants were tried,
   best 10. Still blocked.
+- **nsG2DLoad, more probes (lane 3, 2026-12-02)**: the compiler-generated
+  NodeDesc::operator= is no way out: MWCC expands implicit copy assignment
+  inline even under `#pragma dont_inline`, and with `-inline off` it copies
+  the char arrays word by word instead of the target's two `memcpy` calls,
+  so the target's operator= is user-written. Taking the source by value
+  (`operator=(NodeDesc)`) changes nothing under 1.3.2 and breaks 2.6. In the
+  other direction, `const volatile TextureRect801F *rect` in fn_801F6C2C
+  under GC/2.6 stops the early `lfs` of rect fields only partly (6 words off
+  instead of 8): the target loads the three `.sdata2` constants before the
+  rect fields, 2.6 the other way round. Still blocked on the compiler.
 - **std::exception / logic_error / length_error**: `ClStrPcb.cpp` matches
   under GC/2.0 as well, so the merged TU (0x80038824..0x80038F54) can be
   GC/2.0. With the classes written as in MSL (`exception` with an
