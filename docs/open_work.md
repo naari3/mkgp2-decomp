@@ -155,8 +155,22 @@ build each unless noted:
 - Stated natural form only: RankLog get_title_name_global 98.75%,
   fn_8019FA30 without the pragma 97.97%, clMrrDisp2 `AddOffset` 99.76%,
   amnet_nm3 fn_8028CB64 96.18%, acsocket_nm6 fn_80292AD8 99.93%.
-Not tried yet: RivalRun (2), AI_CalcLapSpeedBonus, clFlowCard, clFlowBtPlease,
-THPDec, KartPreview, CSSceneGetTitle fn_80169334 prototype,
+- RivalRun_CalcPathDistance (GC/2.6): ONE helper for both searches with
+  `dist = K;` in front gives 99.94%; all that is left is `lfs f27; fmr
+  f31,f27` against the target's `lfs f31; fmr f27,f31`. Trace: the constant
+  is a CSE temporary that merges with the inline's `bestDist` (temporary)
+  and not with `dist` (named). The target loads into `dist` and copies from
+  it, i.e. the first search starts from the value of `dist` (the landed
+  `init = (dist = K)`); `dist` as argument, at its declaration, or after
+  the searches do not give that.
+- RivalRun_RivalTactics: `RivalRun_SetLane(self->follower, 1)` gives the
+  target's reload of `4(f)` with no cast (plain `f` shares the first load),
+  but then the first lane load is no longer a temporary of its own
+  (`lwz r4` straight into `lane`, target `lwz r3; mr r5,r3`): 99.40%. A
+  named `cur = f->lane` is propagated away.
+Not tried yet: AI_CalcLapSpeedBonus, clFlowCard, clFlowBtPlease,
+THPDec (an invented name for a `register` temporary of the SDK routine; the
+THP source would settle it), KartPreview, CSSceneGetTitle fn_80169334 prototype,
 CardSave_Tick_CaptureAndStart, Sci2Card_BuildRetryReceiptLine (2),
 clEnemyRunInterface (3, claimed by another thread).
 
