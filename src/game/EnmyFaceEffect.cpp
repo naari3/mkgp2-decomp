@@ -15,6 +15,7 @@
 
 #include "game/types/size_t.h"
 #include "libc/stddef.h"
+#include "game/types/Scene3DView.h"
 void *operator new(size_t size);
 void operator delete(void *p) throw();
 
@@ -1330,7 +1331,7 @@ extern "C" void fn_8022BFA8(FaceDrawModel *self) {
     GXSetTevOrder(0,0,0,4); GXSetTevOp(0,0);
     GXSetNumTexGens(1); GXSetTexCoordGen2(0,1,4,0x3c,0,0x7d);
     GXSetCurrentMtx(0);
-    HSD_CObjGetViewingMtx(*(void **)((char *)GetCourseScene3D()+4),view);
+    HSD_CObjGetViewingMtx(((Scene3DView *)GetCourseScene3D())->camera,view);
     GXLoadPosMtxImm(view,0);
     PSMTXScale(scale,self->scale*lbl_806D6DE4,self->scale*lbl_806D6DE8,self->scale);
     PSMTXTrans(translation,self->x,self->y,self->z);

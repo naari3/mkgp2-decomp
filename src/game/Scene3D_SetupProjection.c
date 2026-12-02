@@ -1,13 +1,6 @@
-typedef struct Scene3D {
-    unsigned char pad_0000[4];
-    void *camera;
-    unsigned char pad_0008[0x20];
-    void *active;
-    unsigned char pad_002C[0x3008];
-    unsigned char projection[0x48];
-    float nearZ;
-    float farZ;
-} Scene3D;
+#include "game/types/Scene3DView.h"
+
+typedef Scene3DView Scene3D;
 
 extern char lbl_802E96D0[];
 extern char lbl_802E96FC[];

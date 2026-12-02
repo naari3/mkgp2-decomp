@@ -1,5 +1,5 @@
-typedef struct LakituStart LakituStart;
+#include "game/types/LakituStartView.h"
 
-void LakituStart_SetCountdownHoldFrames(LakituStart *self, int frames) {
-    *(int *)((char *)self + 0x54) = frames;
+void LakituStart_SetCountdownHoldFrames(LakituStartView *self, int frames) {
+    self->holdFrames = frames;
 }

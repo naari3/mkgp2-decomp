@@ -24,13 +24,15 @@
  * size 0xC) entries, mirroring the dtor_80064CD4 recipe.
  */
 
+#include "game/types/LakituStartView.h"
+
 extern void Object_DtorWithGXSync(void *member, int flag);
 extern void MemoryManager_TimedFree(void *p);
 
 #pragma exceptions on
-void *LakituStart_Dtor(void *this, short flag) {
+void *LakituStart_Dtor(LakituStartView *this, short flag) {
     if (this != 0) {
-        void *member = *(void **)((char *)this + 0x44);
+        void *member = this->model;
         if (member != 0) {
             Object_DtorWithGXSync(member, 1);
         }

@@ -1,6 +1,7 @@
 /* Deferred generation keeps the definitions in reverse target order.
  * RTTI name strings stay in the original renderer pool via extern bridges. */
 #include "game/types/clEnemyFace.h"
+#include "game/types/Scene3DView.h"
 extern "C" const float lbl_806DB5B4;
 static inline unsigned char FaceHidden(KartRender *k) {
     return (k->flags->bits & 0x8000000000ULL) == 0 ? 0 : 1;
@@ -18,7 +19,7 @@ static inline void FacePosition(clEFaceModel *model, clEFace3D *face) {
 }
 
 static inline void FaceDepthRange(void *scene) {
-    void *cobj = *(void **)((char *)scene + 4);
+    void *cobj = ((Scene3DView *)scene)->camera;
     HSD_CObjGetNear(cobj);
     HSD_CObjGetFar(cobj);
 }

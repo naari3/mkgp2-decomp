@@ -1,3 +1,5 @@
-void *Archive_GetCurrent(void *self) {
-    return *(void **)((char *)self + 0x10);
+#include "game/types/FileLoader.h"
+
+void *Archive_GetCurrent(FileLoader *self) {
+    return self->data;
 }
