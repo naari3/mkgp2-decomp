@@ -2384,7 +2384,7 @@ __declspec(section ".ctors") static void (*const resultMessageInit)(void) = fn_8
 extern "C" {
 extern const float resultscene_rodata_80368704[][4];
 extern const float lbl_806D8758, lbl_806D875C, lbl_806D8760;
-extern void fn_80169468(int mode, int resource, int flags, float x, float y,
+extern void Draw2D_SpriteRGBA(int mode, int resource, int flags, float x, float y,
                         float r, float g, float b, float alpha);
 
 void fn_8015D4F8(void *unused, int color, const char *text, float x, float y) {
@@ -2400,31 +2400,31 @@ void fn_8015D4F8(void *unused, int color, const char *text, float x, float y) {
     for (unsigned int i = 0; i < length; ++i, ++text) {
         if (!*text) return;
         if (*text == 'i') {
-            fn_80169468(1, 0x1dc5, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc5, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text >= 'A' && *text <= 'Z') {
-            fn_80169468(1, *text + 0x1d60, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, *text + 0x1d60, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text >= 'a' && *text <= 'z') {
-            fn_80169468(1, *text + 0x1d40, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, *text + 0x1d40, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '.') {
-            fn_80169468(1, 0x1dbb, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbb, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '<') {
-            fn_80169468(1, 0x1dbc, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbc, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '>') {
-            fn_80169468(1, 0x1dbd, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbd, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '(') {
-            fn_80169468(1, 0x1dbe, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbe, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == ')') {
-            fn_80169468(1, 0x1dbf, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbf, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '2') {
-            fn_80169468(1, 0x1dc0, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc0, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '?') {
-            fn_80169468(1, 0x1dc1, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc1, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '+') {
-            fn_80169468(1, 0x1dc2, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc2, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '-') {
-            fn_80169468(1, 0x1dc3, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc3, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '&') {
-            fn_80169468(1, 0x1dc4, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc4, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         }
     }
 }
@@ -2687,8 +2687,8 @@ extern void KartDriver_TriggerSlotC3Action(ResultDriver *d, float t);
 extern void KartDriver_TickAction_79234(ResultDriver *d, float t);
 extern void RenderObj_ItemStateMachine_Timed(ResultDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
-extern void fn_801695E0(int obj, int id, int flag, float x, float y, float a);
-extern void fn_80169334(int obj, int id, int flag, float x, float y, float z, float a, float b);
+extern void Draw2D_SpriteAlpha(int obj, int id, int flag, float x, float y, float a);
+extern void Draw2D_SpriteScaledAlpha(int obj, int id, int flag, float x, float y, float z, float a, float b);
 extern void clStream_fade(int a, int b);
 extern const float lbl_806D86DC, lbl_806D86E0, lbl_806D86E4, lbl_806D86F4, lbl_806D86F8, lbl_806D86FC;
 extern const float lbl_806D8700, lbl_806D8704, lbl_806D8708, lbl_806D870C, lbl_806D8710, lbl_806D8714;
@@ -2847,13 +2847,13 @@ void fn_8015CD74(ResultPartYU *o) {
             o->fade = lbl_806D8678;
         }
         if (o->mode != 0) {
-            fn_801695E0(5, 0xfc1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
-            fn_801695E0(5, 0xfc2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
-            fn_801695E0(5, 0x2afc, 0, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, 0xfc1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, 0xfc2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, 0x2afc, 0, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674);
         } else {
-            fn_801695E0(5, 0x17a1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
-            fn_801695E0(5, 0x17a2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
-            fn_80169334(5, 0x2afc, 0, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f);
+            Draw2D_SpriteAlpha(5, 0x17a1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, 0x17a2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
+            Draw2D_SpriteScaledAlpha(5, 0x2afc, 0, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f);
         }
     }
     if ((InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x100)) &&

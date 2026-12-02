@@ -35,7 +35,7 @@ void SpriteHandle_DrawAllLayersThunk2(void);
 void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);
-void fn_80169334(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
+void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 void clCSModel_SetAlpha(ShowModel *m, float alpha);
 void clCSModel_SetColor(ShowModel *m, float r, float g, float b, float alpha);
 void clCSModel_SetRotation(ShowModel *m, float x, float y, float z);

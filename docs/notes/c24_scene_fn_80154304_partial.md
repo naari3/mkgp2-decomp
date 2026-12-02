@@ -21,9 +21,9 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
  void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
 -extern void ConfettiField_Update();
--extern void fn_80169468();
+-extern void Draw2D_SpriteRGBA();
 +void ConfettiField_Update(void *o);
-+void fn_80169468(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
++void Draw2D_SpriteRGBA(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
  extern unsigned int lbl_806D80D0;
  extern unsigned int lbl_806D8248;
  extern unsigned int lbl_806D824C;
@@ -849,7 +849,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x55
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -859,7 +859,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x56
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    b fn_80154304_L_80154DF8
 -    fn_80154304_L_80154D2C:
 -    lfs f3, lbl_806D8068(r2)
@@ -871,7 +871,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x3a9
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -881,7 +881,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x3aa
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    b fn_80154304_L_80154DF8
 -    fn_80154304_L_80154D80:
 -    lfs f3, lbl_806D8068(r2)
@@ -893,7 +893,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x9c6
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -903,7 +903,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x9c8
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -913,7 +913,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x582
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    fn_80154304_L_80154DF8:
 -    lwz r3, 0x1bc(r29)
 -    lfs f1, lbl_806D8288(r2)
@@ -1282,17 +1282,17 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +        float a = Saturate_Double((self->t - 1715.0f) / 5.0f, 0.0f, 1.0f);
 +        switch (self->variant) {
 +        case 1:
-+            fn_80169468(0, 0x55, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x56, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x55, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x56, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        case 2:
-+            fn_80169468(0, 0x3A9, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x3AA, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x3A9, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x3AA, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        default:
-+            fn_80169468(0, 0x9C6, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x9C8, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x9C6, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x9C8, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        }
 +        TexMgr_SetPos(self->arr, 280.0f, 16.0f);

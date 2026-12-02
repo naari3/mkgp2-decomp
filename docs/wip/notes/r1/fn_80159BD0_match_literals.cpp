@@ -53,14 +53,14 @@ extern "C" void fn_80159BD0(OptionMenu *self, int layer, float x, float y, float
     float rowY2;
 
     if (isJapanese() == 1) {
-        fn_80168D84(layer, optionText614, 35.0f + x, rowY = 112.0f + y, alpha, self->count, 0x3c);
-        fn_80168798(layer, F4D8, 388.0f + x, rowY, alpha);
-        fn_80168D84(layer, F3E4, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF0Alpha(layer, optionText614, 35.0f + x, rowY = 112.0f + y, alpha, self->count, 0x3c);
+        Draw2D_TextF1Alpha(layer, F4D8, 388.0f + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, F3E4, 436.0f + x, 114.0f + y, alpha);
     } else {
-        fn_80168798(layer, optionText638, 35.0f + x, rowY = 112.0f + y, alpha, self->count);
-        fn_80168D84(layer, optionText64C, (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, 0x3c);
-        fn_80168798(layer, F4D8, 366.0f + x, rowY, alpha);
-        fn_80168D84(layer, F3F0, 436.0f + x, rowY2, alpha);
+        Draw2D_TextF1Alpha(layer, optionText638, 35.0f + x, rowY = 112.0f + y, alpha, self->count);
+        Draw2D_TextF0Alpha(layer, optionText64C, (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, 0x3c);
+        Draw2D_TextF1Alpha(layer, F4D8, 366.0f + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, F3F0, 436.0f + x, rowY2, alpha);
     }
     int idx;
     int j;
@@ -72,28 +72,28 @@ extern "C" void fn_80159BD0(OptionMenu *self, int layer, float x, float y, float
         for (j = 0; j < 12; j++) {
             idx = i * 12 + j;
             float cx = x + (46.0f * j + 65.0f);
-            fn_801695E0(layer, 0x7cf, 0, cx, cy, alpha);
+            Draw2D_SpriteAlpha(layer, 0x7cf, 0, cx, cy, alpha);
             int id = PlayerData_GetUnlockedItemIdByIndex_U8(idx);
             special = Item_IsSpecial(id);
             if (i == page) {
                 if (self->value != idx) {
                     if (self->target->unlocked[idx]) {
-                        fn_80169334(layer, Item_GetDescriptorField0(id, 0), 0, cx, cy, 0.75f, 0.75f, alpha);
+                        Draw2D_SpriteScaledAlpha(layer, Item_GetDescriptorField0(id, 0), 0, cx, cy, 0.75f, 0.75f, alpha);
                         if (special) {
-                            fn_80169334(layer, 0x7c5, 0, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha);
+                            Draw2D_SpriteScaledAlpha(layer, 0x7c5, 0, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha);
                         }
                     } else {
-                        fn_80169334(layer, Item_GetDescriptorField0(0, 0), 0, cx, cy, 0.75f, 0.75f, alpha);
+                        Draw2D_SpriteScaledAlpha(layer, Item_GetDescriptorField0(0, 0), 0, cx, cy, 0.75f, 0.75f, alpha);
                     }
                 }
             } else {
                 if (self->target->unlocked[idx]) {
-                    fn_8016918C(layer, Item_GetDescriptorField0(id, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                    Draw2D_SpriteScaledRGBA(layer, Item_GetDescriptorField0(id, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                     if (special) {
-                        fn_8016918C(layer, 0x7c5, 0, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                        Draw2D_SpriteScaledRGBA(layer, 0x7c5, 0, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                     }
                 } else {
-                    fn_8016918C(layer, Item_GetDescriptorField0(0, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                    Draw2D_SpriteScaledRGBA(layer, Item_GetDescriptorField0(0, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                 }
             }
         }
@@ -106,9 +106,9 @@ extern "C" void fn_80159BD0(OptionMenu *self, int layer, float x, float y, float
                     float rx = 46.0f * j + 65.0f;
                     float ry = 34.0f * i + 155.0f;
                     if (i == page) {
-                        fn_8016918C(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, alpha);
+                        Draw2D_SpriteScaledRGBA(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, alpha);
                     } else {
-                        fn_8016918C(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                        Draw2D_SpriteScaledRGBA(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                     }
                 }
             }
@@ -117,7 +117,7 @@ extern "C" void fn_80159BD0(OptionMenu *self, int layer, float x, float y, float
     float py;
     float px = 317.0f + x;
     py = 368.0f + y;
-    fn_801695E0(layer, 0x641, 0, px, py, alpha);
+    Draw2D_SpriteAlpha(layer, 0x641, 0, px, py, alpha);
     if (self->value >= 0) {
         float selX;
         float selY;
@@ -169,30 +169,30 @@ extern "C" void fn_80159BD0(OptionMenu *self, int layer, float x, float y, float
         }
         cx2 = x + selX;
         cy2 = y + selY;
-        fn_80169334(layer, 0x7cf, 0, cx2, cy2, sx, sy, alpha);
+        Draw2D_SpriteScaledAlpha(layer, 0x7cf, 0, cx2, cy2, sx, sy, alpha);
         if (self->target->unlocked[self->value]) {
-            fn_80169334(layer, Item_GetDescriptorField0(id, 0), 0, cx2, cy2, sx, sy, alpha);
+            Draw2D_SpriteScaledAlpha(layer, Item_GetDescriptorField0(id, 0), 0, cx2, cy2, sx, sy, alpha);
             if (special) {
-                fn_80169334(layer, 0x7c5, 0, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha);
+                Draw2D_SpriteScaledAlpha(layer, 0x7c5, 0, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha);
             }
             if (self->equipped == id) {
-                fn_80169334(layer, 0x7d3, 0, cx2, cy2, sx, sy, alpha);
+                Draw2D_SpriteScaledAlpha(layer, 0x7d3, 0, cx2, cy2, sx, sy, alpha);
             }
-            fn_801695E0(layer, spr, 0, px - 104.0f, 1.0f + py, alpha);
-            fn_801695E0(layer, Item_GetDescriptorField0(id, 0), 0, px - 40.0f, 8.0f + py, alpha);
+            Draw2D_SpriteAlpha(layer, spr, 0, px - 104.0f, 1.0f + py, alpha);
+            Draw2D_SpriteAlpha(layer, Item_GetDescriptorField0(id, 0), 0, px - 40.0f, 8.0f + py, alpha);
             if (special) {
-                fn_801695E0(layer, 0x7c5, 0, px - 20.0f, py - 6.0f, alpha);
+                Draw2D_SpriteAlpha(layer, 0x7c5, 0, px - 20.0f, py - 6.0f, alpha);
             }
             if (col) {
-                fn_80168B90(layer, fn_8023DAA8(id), px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha);
+                Draw2D_TextF0RGBA(layer, fn_8023DAA8(id), px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha);
             } else {
-                fn_80168D84(layer, fn_8023DAA8(id), px - 192.0f, py - 29.0f, alpha);
+                Draw2D_TextF0Alpha(layer, fn_8023DAA8(id), px - 192.0f, py - 29.0f, alpha);
             }
-            fn_80168D84(layer, fn_8023D938(id, 0), tx = 12.0f + px, py - 25.0f, alpha);
-            fn_80168D84(layer, fn_8023D938(id, 1), tx, py - 3.0f, alpha);
-            fn_80168D84(layer, fn_8023D938(id, 2), tx, 19.0f + py, alpha);
+            Draw2D_TextF0Alpha(layer, fn_8023D938(id, 0), tx = 12.0f + px, py - 25.0f, alpha);
+            Draw2D_TextF0Alpha(layer, fn_8023D938(id, 1), tx, py - 3.0f, alpha);
+            Draw2D_TextF0Alpha(layer, fn_8023D938(id, 2), tx, 19.0f + py, alpha);
         } else {
-            fn_80169334(layer, Item_GetDescriptorField0(0, 0), 0, cx2, cy2, sx, sy, alpha);
+            Draw2D_SpriteScaledAlpha(layer, Item_GetDescriptorField0(0, 0), 0, cx2, cy2, sx, sy, alpha);
         }
     }
 }

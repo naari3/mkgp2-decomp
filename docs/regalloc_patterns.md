@@ -194,7 +194,7 @@ load from the same struct. Rewrite that load to go through the value.
 
 Every matched function with `li rN, -0x100; ... rlwimi rN, rA, 0, 24, 31` and
 rN != r0 is in a GC/2.x TU, written as `0xFFFFFF00 | (unsigned char)alpha`
-(Decide__14clFlowRouletteFv, misc3d fn_80169334, KartAlertPanel, ResultFx). A GC/1.3.2 TU
+(Decide__14clFlowRouletteFv, misc3d Draw2D_SpriteScaledAlpha, KartAlertPanel, ResultFx). A GC/1.3.2 TU
 that fakes the rlwimi with `__rlwimi(0xFFFFFF00, a, 0, 24, 31)` gets the
 right instructions but colors the constant r0.
 - fn_801BDEB4 ae58acb: TU fn_801BAA88 -> GC/2.6 (all its matched functions
@@ -1053,7 +1053,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `Draw__8clWCSnowFv` | game/objview/clWCSnow.cpp | 99.77 | Baseline has only four mismatching instructions: height f31 vs target f30, width f30 vs target f31, at function offsets 0x64, 0x70, 0xDC, 0xEC. Final... | Replace external float objects with exact float literals (0.5f, 0.01745329238474369f, 0.0f, 0.1f) so compiler creates native literal expression webs; 99.76852 -> 100.0. | 8b38cd7c |
 | `fn_802124FC` | game/anon_802124FC.cpp | 99.76 | Resolved final spin-update volatile FP register cycle: target current f2 / increment f1 / limit f0, source f1/f0/f2. | Use plain 1.0f and 360.0f literals only in final spin update: 100.0%; no other function changes. | d0ef33f3 |
 | `KartFx_DriftSparkParticleTick` | game/KartFxDriftSparkParticle.cpp | 99.74 | Resolved 10 FP rows: initializer zero first loaded into f3 instead of f1 (800BBD50/58/5C); bounds position f0 and upper bound f2 instead of position f2 and... | External constant loads have different compiler value-numbering provenance from literal constants. Use 0.0f/-0.1f velocity arguments and -1.1f/1.1f bounds; ordinary postprocess_sdata2 restores canonical references:... | d6ad24eb |
-| `fn_80167A24` | game/misc3d/fn_80167A24.cpp | 99.62 | Initially nine instructions with f10/f11/f12 constant/product register cycle; final residual none. | Use ordinary float literals instead of external named constant loads, changing compiler constant representation before register coloring: 99.61539 -> 100.0. | 465f5bae |
+| `Draw2D_TimeRGBA` | game/misc3d/Draw2D_TimeRGBA.cpp | 99.62 | Initially nine instructions with f10/f11/f12 constant/product register cycle; final residual none. | Use ordinary float literals instead of external named constant loads, changing compiler constant representation before register coloring: 99.61539 -> 100.0. | 465f5bae |
 | `Update__10clLiveTestFv` | game/fn_801B739C.cpp | 99.50 | Resolved nine FP register operand mismatches at 0x801B74D0..0x801B74F4 in length decrement / lower-bound clamp. Baseline difference: delta f1 vs f2, scale... | H2: Express numeric lower bound as 0.0f literal; compiler constant web differs from external symbol load, producing target f0 minimum/f1 length/f2 delta/f3 scale; 100%. Existing postprocess_sdata2 maps literal to... | e22223a0 |
 | `fn_801C6744` | game/FigureSlot_Tick.cpp | 99.42 | None. All 1224 text bytes and owned 40-byte EH / 12-byte index exact. | 3: Use target-verified ordinary 12.0f literal for scalar helper divisor: 100.0%; fixes bias/divisor/start FPR homes. Existing postprocess_sdata2 maps literals to target labels. | 8d6ecb4f |
 | `ClStream_UpdateAll` | game/clstream/ClStream_UpdateAll.c | 99.41 | Explicit external message-base pointer introduced extra addi before stmw and mr instead of addi at first DebugPrintf. +4 text offset also prevented shared... | Native string literals with readonly_strings and owned .rodata: exact 1708B instructions; split string symbols resolve remaining R_PPC_NONE identity differences; 100.0%. | 5be85896 |
@@ -2008,9 +2008,9 @@ call that. In C++ with C linkage this can be done without changing the other
 callers:
 
 ```cpp
-namespace alt { extern "C" void fn_801695E0(int, float, float, float, int, int); }
+namespace alt { extern "C" void Draw2D_SpriteAlpha(int, float, float, float, int, int); }
 ...
-alt::fn_801695E0(layer, x, y, alpha, 0x7e4 + self->course[i] * 2 + self->mode[i], 0);
+alt::Draw2D_SpriteAlpha(layer, x, y, alpha, 0x7e4 + self->course[i] * 2 + self->mode[i], 0);
 ```
 
 A cast function pointer does NOT work (it becomes an indirect `bctrl` call).

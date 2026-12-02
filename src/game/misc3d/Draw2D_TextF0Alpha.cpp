@@ -32,7 +32,7 @@ extern const float lbl_806D8A10;
 extern const char lbl_8036A590[0x100];
 }
 
-extern "C" void fn_80168D84(void *dst, const char *fmt, float x, float y, float alpha, ...) {
+extern "C" void Draw2D_TextF0Alpha(void *dst, const char *fmt, float x, float y, float alpha, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036A590;
@@ -41,7 +41,7 @@ extern "C" void fn_80168D84(void *dst, const char *fmt, float x, float y, float 
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
-    tex.x18 = 0;
+    tex.font = 0;
     TexMgr_SetPos(&tex, x, y);
     TexMgr_SetScale(&tex, lbl_806D8A0C, lbl_806D8A0C);
     tex.color = __rlwimi(-0x100, (unsigned char)(int)(lbl_806D8A10 * alpha), 0, 24, 31);

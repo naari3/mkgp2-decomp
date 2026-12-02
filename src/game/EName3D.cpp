@@ -13,7 +13,7 @@ int isJapanese(void);
 void *PcbSlot_GetByIndex(int slot);
 void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 void TexMgr_SetTexture(void *tex, const char *name, ...);
-void fn_801F9014(void *tex, const unsigned short *name, ...);
+void TexMgr_SetTextureW(void *tex, const unsigned short *name, ...);
 void TexMgr_SetAlign(void *tex, int on);
 void fn_801F8FF0(void *tex, int on);
 void TexMgr_ApplyAlign(void *tex);
@@ -119,7 +119,7 @@ clEName3D::clEName3D(KartRender *k, int p) {
     if (wname[0] == 0xFFFF) {
         TexMgr_SetTexture(tex, name);
     } else {
-        fn_801F9014(tex, wname);
+        TexMgr_SetTextureW(tex, wname);
     }
     if (g_gameMode == 2) {
         big = 1;

@@ -47,12 +47,12 @@ extern const float lbl_806D7B5C;
 void fn_801674AC(void *p);
 extern void fn_801675A4(void *p);
 #ifdef __MWERKS__
-void fn_8016918C(int ctx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
+void Draw2D_SpriteScaledRGBA(int ctx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_8016918C(int, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(int ctx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3) { fn_8016918C(ctx, a, x, y, sx, sy, c0, c1, c2, c3, b); }
-#define fn_8016918C fn_8016918C_Reordered
+extern void Draw2D_SpriteScaledRGBA(int, int, float, float, float, float, float, float, float, float, int);
+static inline void fn_8016918C_Reordered(int ctx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3) { Draw2D_SpriteScaledRGBA(ctx, a, x, y, sx, sy, c0, c1, c2, c3, b); }
+#define Draw2D_SpriteScaledRGBA fn_8016918C_Reordered
 #endif
 extern void clMnTimeSprTask_SetTimer(struct Countdown *c, int timer);
 extern unsigned int lbl_806D7B60;
@@ -110,7 +110,7 @@ extern unsigned int lbl_806D7C08;
 extern const float lbl_80362620[2][2];
 extern const float LapSelect_80146410_rodata_80362630[2][4];
 extern const float lbl_8048EFB8[2][2];
-void fn_801681E8(int ctx, const char *fmt, ...);
+void Draw2D_TextF1ScaledRGBA(int ctx, const char *fmt, ...);
 int vsprintf(char *buf, const char *fmt, va_list ap);
 int fn_80146410(LapSel *self);
 void fn_80146574(LapSel *self);
@@ -266,7 +266,7 @@ void clCSPartsYNWindow::Draw()
     }
     for (int i = 0; i < 2; i++) {
         XfSlot *s = &self->slots[i];
-        fn_8016918C(self->obj, 0x8cc, 0, s->ox, s->oy, s->scx, s->scy, s->m0, s->m1, s->m2, s->m3);
+        Draw2D_SpriteScaledRGBA(self->obj, 0x8cc, 0, s->ox, s->oy, s->scx, s->scy, s->m0, s->m1, s->m2, s->m3);
         float t = s->t;
         if (t >= 0.0f) {
             float sx, sy;
@@ -299,13 +299,13 @@ void clCSPartsYNWindow::Draw()
             } else {
                 alpha = 0.06666667f * (50.0f - t);
             }
-            fn_8016918C(self->obj, 0x730, 1, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx, s->scy * sy, s->m0, s->m1, s->m2, s->m3 * alpha);
+            Draw2D_SpriteScaledRGBA(self->obj, 0x730, 1, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx, s->scy * sy, s->m0, s->m1, s->m2, s->m3 * alpha);
         }
     }
     self->DrawExtra();
-    fn_8016918C(self->obj, 0x8ca, 0, self->slots[0].ox - 12.0f * self->slots[0].scx, self->slots[0].oy - 88.0f * self->slots[0].scy,
+    Draw2D_SpriteScaledRGBA(self->obj, 0x8ca, 0, self->slots[0].ox - 12.0f * self->slots[0].scx, self->slots[0].oy - 88.0f * self->slots[0].scy,
                 self->slots[0].scx, self->slots[0].scy, self->slots[0].m0, self->slots[0].m1, self->slots[0].m2, self->slots[0].m3);
-    fn_8016918C(self->obj, 0x8cb, 0, self->slots[1].ox - 12.0f * self->slots[1].scx, self->slots[1].oy - 88.0f * self->slots[1].scy,
+    Draw2D_SpriteScaledRGBA(self->obj, 0x8cb, 0, self->slots[1].ox - 12.0f * self->slots[1].scx, self->slots[1].oy - 88.0f * self->slots[1].scy,
                 self->slots[1].scx, self->slots[1].scy, self->slots[1].m0, self->slots[1].m1, self->slots[1].m2, self->slots[1].m3);
     if (self->cd && Countdown_Done(self->cd)) {
         clMnTimeSprTask_SetTimer(self->cd, self->timer);
@@ -549,7 +549,7 @@ extern "C" void fn_80147200(XfPanel *self, int idx, const char *fmt, float x, fl
     va_start(ap, c3);
     vsprintf(buf, fmt, ap);
     va_end(ap);
-    fn_801681E8(self->ctx, buf, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3);
+    Draw2D_TextF1ScaledRGBA(self->ctx, buf, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3);
 }
 
 extern "C" void fn_801473DC(XfPanel *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3)
@@ -557,7 +557,7 @@ extern "C" void fn_801473DC(XfPanel *self, int idx, int a, int b, float x, float
     if (idx < 0 || idx >= 2) {
         return;
     }
-    fn_8016918C(self->ctx, a, b, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3);
+    Draw2D_SpriteScaledRGBA(self->ctx, a, b, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3);
 }
 
 

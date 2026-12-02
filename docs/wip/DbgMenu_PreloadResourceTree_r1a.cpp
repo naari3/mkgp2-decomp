@@ -198,7 +198,7 @@ extern void fn_8013D4B0(DbgModel *p, float t);
 extern void fn_8013DAC8(DbgModel *p, int a);
 extern void fn_8013D940(int a);
 extern int Item_GetDescriptorField0(int item, int a);
-extern void fn_801695E0(int a, int id, int b, float x, float y, float z);
+extern void Draw2D_SpriteAlpha(int a, int id, int b, float x, float y, float z);
 extern void fn_8020B234(void *p, int a);
 extern void fn_8020AF08(void *p, int flag);
 extern void fn_8020AFD4(void *p);
@@ -985,13 +985,13 @@ extern "C" unsigned char TestMenuItemDesc_Update(SceneItem *self)
         return 1;
     }
     if (self->flags & 1) {
-        fn_801695E0(0, 0x14E2, 0, 113.0f, 374.0f, 1.0f);
+        Draw2D_SpriteAlpha(0, 0x14E2, 0, 113.0f, 374.0f, 1.0f);
         fn_8013D4B0(self->model, 1.0f);
         fn_8013DAC8(self->model, 7);
     }
     if (self->flags & 2) {
-        fn_801695E0(0, 0x14E2, 0, 413.0f, 374.0f, 1.0f);
-        fn_801695E0(0, Item_GetDescriptorField0(self->item, 0), 0, 413.0f, 374.0f, 1.0f);
+        Draw2D_SpriteAlpha(0, 0x14E2, 0, 413.0f, 374.0f, 1.0f);
+        Draw2D_SpriteAlpha(0, Item_GetDescriptorField0(self->item, 0), 0, 413.0f, 374.0f, 1.0f);
     }
     return 0;
 }

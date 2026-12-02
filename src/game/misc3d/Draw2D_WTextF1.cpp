@@ -25,7 +25,7 @@ struct GXColor {
 
 extern "C" {
 extern int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
-extern void fn_801F9014(TextManager *tex, const unsigned short *str, ...);
+extern void TexMgr_SetTextureW(TextManager *tex, const unsigned short *str, ...);
 extern void TexMgr_SetTexture(TextManager *tex, const char *str, ...);
 extern void TexMgr_SetPos(TextManager *tex, float x, float y);
 extern void TexMgr_SetScale(TextManager *tex, float x, float y);
@@ -33,21 +33,20 @@ extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *ctx, TextManager *tex, void *dst);
 extern const float lbl_806D8A0C;
 extern const float lbl_806D8A10;
-extern const unsigned short lbl_8036B390[0x100];
+extern const unsigned short lbl_8036BB90[0x100];
 }
 
-extern "C" void fn_80167F24(void *dst, const unsigned short *fmt, float x, float y, float alpha, ...) {
+extern "C" void Draw2D_WTextF1(void *dst, const unsigned short *fmt, float x, float y, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = *(const Buf256 *)lbl_8036B390;
+    Buf256 buf = *(const Buf256 *)lbl_8036BB90;
 
-    va_start(args, alpha);
+    va_start(args, y);
     vswprintf(buf.c, 0x100, fmt, args);
     va_end(args);
-    fn_801F9014(&tex, buf.c);
-    tex.x18 = 0;
+    TexMgr_SetTextureW(&tex, buf.c);
+    tex.font = 1;
     TexMgr_SetPos(&tex, x, y);
     TexMgr_SetScale(&tex, lbl_806D8A0C, lbl_806D8A0C);
-    tex.color = __rlwimi(-0x100, (unsigned char)(int)(lbl_806D8A10 * alpha), 0, 24, 31);
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }

@@ -210,12 +210,12 @@ extern void PreviewModel_Queue(DbgModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
 extern int Item_GetDescriptorField0(int item, int a);
 #ifdef __MWERKS__
-extern void fn_801695E0(int a, int id, int b, float x, float y, float z);
+extern void Draw2D_SpriteAlpha(int a, int id, int b, float x, float y, float z);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801695E0(int, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(int a, int id, int b, float x, float y, float z) { fn_801695E0(a, id, x, y, z, b); }
-#define fn_801695E0 fn_801695E0_Reordered
+extern void Draw2D_SpriteAlpha(int, int, float, float, float, int);
+static inline void fn_801695E0_Reordered(int a, int id, int b, float x, float y, float z) { Draw2D_SpriteAlpha(a, id, x, y, z, b); }
+#define Draw2D_SpriteAlpha fn_801695E0_Reordered
 #endif
 extern void fn_8020B234(void *p, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
@@ -2013,13 +2013,13 @@ unsigned char clHidaka_test12::Update()
         return 1;
     }
     if (self->flags & 1) {
-        fn_801695E0(0, 0x14E2, 0, 113.0f, 374.0f, 1.0f);
+        Draw2D_SpriteAlpha(0, 0x14E2, 0, 113.0f, 374.0f, 1.0f);
         clCSModel_SetAlpha(self->model, 1.0f);
         PreviewModel_Queue(self->model, 7);
     }
     if (self->flags & 2) {
-        fn_801695E0(0, 0x14E2, 0, 413.0f, 374.0f, 1.0f);
-        fn_801695E0(0, Item_GetDescriptorField0(self->item, 0), 0, 413.0f, 374.0f, 1.0f);
+        Draw2D_SpriteAlpha(0, 0x14E2, 0, 413.0f, 374.0f, 1.0f);
+        Draw2D_SpriteAlpha(0, Item_GetDescriptorField0(self->item, 0), 0, 413.0f, 374.0f, 1.0f);
     }
     return 0;
 }

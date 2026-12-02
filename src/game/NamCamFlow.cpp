@@ -190,7 +190,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     text = new NamCamText[3];
     text->visible = 1;
     TexMgr_SetPos(text, lbl_806DA570[0], lbl_806DA570[1]);
-    if (Sci2Card_GetByteFlag1224()) fn_801F9014(text, &g_playerData);
+    if (Sci2Card_GetByteFlag1224()) TexMgr_SetTextureW(text, &g_playerData);
     else TexMgr_SetTexture(text, lbl_806DA5AC);
     text[1].color = 0xFFFFFFBF;
     TexMgr_SetScale(text + 1, lbl_806DA5B0, lbl_806DA5B0);

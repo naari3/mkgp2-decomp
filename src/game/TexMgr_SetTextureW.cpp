@@ -50,7 +50,7 @@ static inline void DecodeText(TextDraw801F *self, char *cursor) {
     }
 }
 
-extern "C" void fn_801F9014(TextManager *self, const unsigned short *format, ...) {
+extern "C" void TexMgr_SetTextureW(TextManager *self, const unsigned short *format, ...) {
     unsigned short narrowFormat[0x200];
     char buffer[0x200];
     va_list args;

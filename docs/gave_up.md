@@ -216,7 +216,7 @@ own_data batches (same thread): batch 1+2 tried the 39 largest candidates that w
 
 | Unit(s) | Blocker |
 |---|---|
-| misc3d fn_80167DDC / fn_80167F24 / fn_801680A0 / fn_80168B90, EffectFA_Update, test-menu pages (NetDiag_*, Stats_Display_UI, GameTestTopMenu_Page, MonitorTest_Page, ...) | link-order cycle with a neighbour that already owns data (merge needed) |
+| misc3d Draw2D_WTextF1 / Draw2D_WTextF0Alpha / Draw2D_WTextF0 / Draw2D_TextF0RGBA, EffectFA_Update, test-menu pages (NetDiag_*, Stats_Display_UI, GameTestTopMenu_Page, MonitorTest_Page, ...) | link-order cycle with a neighbour that already owns data (merge needed) |
 | TornadoItem.c | `const` tables compile into .data (C TU with inline-asm fragments) |
 | Profiler_DrawBar.c | .rodata ends at 0x802E9C4A: gap_ symbol out of section bounds |
 | ItemEffectBus, RaceHud_80147470, CardTaskChecks, CardRW_TestTopMenu_Page, AI_GetItemList, RaceScene_Init, Scene_80164614, Scene_8014E0C4, NetDiag_PacketRatioPage | TU already has that section; the new run is adjacent or split: extend the range by hand, objects in address order |

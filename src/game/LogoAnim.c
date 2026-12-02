@@ -23,36 +23,36 @@ C_REGION_END
 extern "C" {
 extern char __vt__13clCSPartsGoal[];
 #ifdef __MWERKS__
-extern void fn_8016918C(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
+extern void Draw2D_SpriteScaledRGBA(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_8016918C(void *, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a) { fn_8016918C(obj, id, x, y, sx, sy, r, g, b, a, flag); }
-#define fn_8016918C fn_8016918C_Reordered
+extern void Draw2D_SpriteScaledRGBA(void *, int, float, float, float, float, float, float, float, float, int);
+static inline void fn_8016918C_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a) { Draw2D_SpriteScaledRGBA(obj, id, x, y, sx, sy, r, g, b, a, flag); }
+#define Draw2D_SpriteScaledRGBA fn_8016918C_Reordered
 #endif
 #ifdef __MWERKS__
-extern void fn_80169468(void *obj, int id, int flag, float x, float y, float sx, float sy, float sz, float a);
+extern void Draw2D_SpriteRGBA(void *obj, int id, int flag, float x, float y, float sx, float sy, float sz, float a);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169468(void *, int, float, float, float, float, float, float, int);
-static inline void fn_80169468_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float sz, float a) { fn_80169468(obj, id, x, y, sx, sy, sz, a, flag); }
-#define fn_80169468 fn_80169468_Reordered
+extern void Draw2D_SpriteRGBA(void *, int, float, float, float, float, float, float, int);
+static inline void fn_80169468_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float sz, float a) { Draw2D_SpriteRGBA(obj, id, x, y, sx, sy, sz, a, flag); }
+#define Draw2D_SpriteRGBA fn_80169468_Reordered
 #endif
 #ifdef __MWERKS__
-extern void fn_801697C0(void *obj, int id, int flag, float x, float y, float sx, float sy);
+extern void Draw2D_SpriteScaled(void *obj, int id, int flag, float x, float y, float sx, float sy);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801697C0(void *, int, float, float, float, float, int);
-static inline void fn_801697C0_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy) { fn_801697C0(obj, id, x, y, sx, sy, flag); }
-#define fn_801697C0 fn_801697C0_Reordered
+extern void Draw2D_SpriteScaled(void *, int, float, float, float, float, int);
+static inline void fn_801697C0_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy) { Draw2D_SpriteScaled(obj, id, x, y, sx, sy, flag); }
+#define Draw2D_SpriteScaled fn_801697C0_Reordered
 #endif
 #ifdef __MWERKS__
-extern void fn_801698B4(void *obj, int id, int flag, float x, float y);
+extern void Draw2D_Sprite(void *obj, int id, int flag, float x, float y);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801698B4(void *, int, float, float, int);
-static inline void fn_801698B4_Reordered(void *obj, int id, int flag, float x, float y) { fn_801698B4(obj, id, x, y, flag); }
-#define fn_801698B4 fn_801698B4_Reordered
+extern void Draw2D_Sprite(void *, int, float, float, int);
+static inline void fn_801698B4_Reordered(void *obj, int id, int flag, float x, float y) { Draw2D_Sprite(obj, id, x, y, flag); }
+#define Draw2D_Sprite fn_801698B4_Reordered
 #endif
 extern void PreloadResource(int resId);
 extern void MemoryManager_TimedFree(void *p);
@@ -88,45 +88,45 @@ extern "C++" void clCSPartsGoal::Update() {
         if (t < 15.0f) {
             a = (t - 6.0f) / 9.0f;
             s = 0.7f * a + 0.3f;
-            fn_8016918C(self->obj, 0x139F, 2, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, a);
+            Draw2D_SpriteScaledRGBA(self->obj, 0x139F, 2, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, a);
         } else if (t < 18.0f) {
             s = 0.08f * ((t - 15.0f) / 3.0f) + 1.0f;
-            fn_8016918C(self->obj, 0x139F, 2, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_SpriteScaledRGBA(self->obj, 0x139F, 2, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f);
         } else if (t < 21.0f) {
             s = 1.08f - 0.08f * ((t - 18.0f) / 3.0f);
-            fn_8016918C(self->obj, 0x139F, 2, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_SpriteScaledRGBA(self->obj, 0x139F, 2, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f);
         } else if (t < 35.0f) {
-            fn_801698B4(self->obj, 0x139F, 0, 320.0f, 300.0f);
-            fn_80169468(self->obj, 0x139F, 2, 320.0f, 300.0f, 1.0f, 1.0f, 1.0f, 1.0f - (t - 21.0f) / 14.0f);
+            Draw2D_Sprite(self->obj, 0x139F, 0, 320.0f, 300.0f);
+            Draw2D_SpriteRGBA(self->obj, 0x139F, 2, 320.0f, 300.0f, 1.0f, 1.0f, 1.0f, 1.0f - (t - 21.0f) / 14.0f);
         } else if (t < 100.0f) {
-            fn_801698B4(self->obj, 0x139F, 0, 320.0f, 300.0f);
+            Draw2D_Sprite(self->obj, 0x139F, 0, 320.0f, 300.0f);
         } else if (t < 105.0f) {
             outT = (t - 100.0f) / 5.0f;
             outSx = 1.0f - 0.05f * outT;
             outSy = 0.15f * outT + 1.0f;
-            fn_801697C0(self->obj, 0x139F, 0, 320.0f, 300.0f, outSx, outSy);
-            fn_8016918C(self->obj, 0x139F, 2, 320.0f, 300.0f, outSx, outSy, 1.0f, 1.0f, 1.0f, outT);
+            Draw2D_SpriteScaled(self->obj, 0x139F, 0, 320.0f, 300.0f, outSx, outSy);
+            Draw2D_SpriteScaledRGBA(self->obj, 0x139F, 2, 320.0f, 300.0f, outSx, outSy, 1.0f, 1.0f, 1.0f, outT);
         }
     }
     t = self->t;
     if (t < 12.0f) {
         a = t / 12.0f;
         s = 0.8f * a + 0.3f;
-        fn_8016918C(self->obj, 0x139F, 1, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, a);
+        Draw2D_SpriteScaledRGBA(self->obj, 0x139F, 1, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, a);
     } else if (t < 18.0f) {
         a = (t - 12.0f) / 6.0f;
         s = 0.15f * a + 1.1f;
-        fn_8016918C(self->obj, 0x139F, 1, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f - 0.5f * a);
+        Draw2D_SpriteScaledRGBA(self->obj, 0x139F, 1, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 1.0f - 0.5f * a);
     } else if (t < 23.0f) {
         a = (t - 18.0f) / 5.0f;
         s = 0.25f * a + 1.25f;
-        fn_8016918C(self->obj, 0x139F, 1, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 0.5f - 0.5f * a);
+        Draw2D_SpriteScaledRGBA(self->obj, 0x139F, 1, 320.0f, 300.0f, s, s, 1.0f, 1.0f, 1.0f, 0.5f - 0.5f * a);
     } else if (t >= 105.0f) {
         splitT = (t - 105.0f) / 10.0f;
         splitSx = 0.85f * splitT + 0.95f;
         splitSy = 1.15f - 0.75f * splitT;
-        fn_8016918C(self->obj, 0x139F, 1, 320.0f - 106.0f * splitT, splitY = 300.0f - 4.0f * splitT, splitSx, splitSy, 1.0f, 1.0f, 1.0f, splitT);
-        fn_8016918C(self->obj, 0x139F, 1, 114.0f * splitT + 320.0f, splitY, splitSx, splitSy, 1.0f, 1.0f, 1.0f, splitT);
+        Draw2D_SpriteScaledRGBA(self->obj, 0x139F, 1, 320.0f - 106.0f * splitT, splitY = 300.0f - 4.0f * splitT, splitSx, splitSy, 1.0f, 1.0f, 1.0f, splitT);
+        Draw2D_SpriteScaledRGBA(self->obj, 0x139F, 1, 114.0f * splitT + 320.0f, splitY, splitSx, splitSy, 1.0f, 1.0f, 1.0f, splitT);
     }
     self->t += 1.0f;
     if (self->t > 115.0f) {

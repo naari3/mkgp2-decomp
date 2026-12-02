@@ -43,7 +43,7 @@ TimeAttackResult::TimeAttackResult()
     }
     int res;
     for (int i = 0; i < 9; i++) {
-        res = fn_80167744(8 - i, time) + 0x1531;
+        res = Time_GetDigit(8 - i, time) + 0x1531;
         digits[i] = new clCSPartsResultTimeNum(res);
         digits[i]->obj = 1;
         digits[i]->m0C();
@@ -531,9 +531,9 @@ static inline float MulL_f(float a, float b) { return Mul_f(a, b); }
 void TimeAttackResult::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(MulL_f(3.0f, x14));
-    fn_80169334(1, 0x152F, 0, 320.0f, 154.0f, 1.25f, 1.0f, alpha);
-    fn_801695E0(1, s_courseRes[g_cupId - 1][g_longRoundFlag], 0, lbl_806DB158, lbl_806DB0A4, alpha);
-    fn_801695E0(1, 0x1530, 0, 173.0f, 132.0f, alpha);
+    Draw2D_SpriteScaledAlpha(1, 0x152F, 0, 320.0f, 154.0f, 1.25f, 1.0f, alpha);
+    Draw2D_SpriteAlpha(1, s_courseRes[g_cupId - 1][g_longRoundFlag], 0, lbl_806DB158, lbl_806DB0A4, alpha);
+    Draw2D_SpriteAlpha(1, 0x1530, 0, 173.0f, 132.0f, alpha);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
             digits[i]->m0C();
@@ -543,60 +543,60 @@ void TimeAttackResult::DrawResult(float alpha) {
         digits[i]->Update();
         digits[i]->Draw();
     }
-    fn_80169334(1, 0x1540, 1, 320.0f, 102.0f, 1.25f, 1.0f, alpha);
-    fn_80169334(1, 0x1540, 1, 320.0f, 207.0f, 1.25f, 1.0f, alpha);
+    Draw2D_SpriteScaledAlpha(1, 0x1540, 1, 320.0f, 102.0f, 1.25f, 1.0f, alpha);
+    Draw2D_SpriteScaledAlpha(1, 0x1540, 1, 320.0f, 207.0f, 1.25f, 1.0f, alpha);
     const float *lx = &lbl_806DB064[Id_i(isJapanese())];
     const float *vx = &lbl_806DB06C[Id_i(isJapanese())];
     if (rank >= 0) {
         if (rank < 10) {
-            fn_801685A4(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, pulse, pulse,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, pulse, pulse,
                         alpha);
-            fn_801685A4(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, pulse, pulse,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, pulse, pulse,
                         alpha, rank + 1);
         } else {
-            fn_801685A4(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, 1.0f, 1.0f,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, 1.0f, 1.0f,
                         alpha);
-            fn_801685A4(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, 1.0f, 1.0f,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, 1.0f, 1.0f,
                         alpha, rank + 1);
         }
     }
     if (time < best || best < 0.0f) {
-        fn_801685A4(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, pulse, pulse,
+        Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, pulse, pulse,
                     alpha);
-        fn_80167A24(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
+        Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
     } else {
-        fn_801685A4(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, 1.0f, 1.0f,
+        Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, 1.0f, 1.0f,
                     alpha);
-        fn_80167A24(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
+        Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
     if (g_ccClass != 0) {
         Saturate_Double((x10 - 125.0f) / 25.0f, 0.0f, 1.0f);
         if (rank == 0) {
             if (isJapanese() == 1) {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
                             pulse, alpha);
             } else {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
                             pulse, alpha);
             }
-            fn_80167A24(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha,
+            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha,
                         TaRecord_GetTime_Current(0));
         } else {
             if (isJapanese() == 1) {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
                             1.0f, alpha);
             } else {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
                             1.0f, alpha);
             }
-            fn_80167A24(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
+            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
                         TaRecord_GetTime_Current(0));
         }
     }
     if (rank == 0) {
-        fn_801695E0(1, 0x153D, 0, 298.0f, 363.0f, alpha);
-        fn_801695E0(1, 0x153E, 0, 504.0f, 363.0f, alpha);
-        fn_801695E0(1, 0x153F, 0, 320.0f, 362.0f, alpha);
+        Draw2D_SpriteAlpha(1, 0x153D, 0, 298.0f, 363.0f, alpha);
+        Draw2D_SpriteAlpha(1, 0x153E, 0, 504.0f, 363.0f, alpha);
+        Draw2D_SpriteAlpha(1, 0x153F, 0, 320.0f, 362.0f, alpha);
     }
 }
 

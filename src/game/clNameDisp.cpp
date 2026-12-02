@@ -27,7 +27,7 @@ extern int g_characterId;
 void fn_801F8E54();
 void MemoryManager_TimedFree(void *);
 int TextRenderer_GetInstance();
-void fn_801F9014(TextManager *, const char *, ...);
+void TexMgr_SetTextureW(TextManager *, const char *, ...);
 void TexMgr_SetScale(TextManager *, float, float);
 void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
@@ -277,7 +277,7 @@ clNameDisp::clNameDisp(int layer_)
     slide.p->Set(lbl_806DBF24, lbl_806DBF18, 7);
     fade.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
     if (Sci2Card_GetByteFlag1224() == 1) {
-        fn_801F9014(text, (const char *)&g_playerData);
+        TexMgr_SetTextureW(text, (const char *)&g_playerData);
     } else {
         int character = g_characterId;
         const char *s = isJapanese() == 0 ? internationalLabels[character] : japaneseLabels[character];

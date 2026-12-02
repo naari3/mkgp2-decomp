@@ -170,7 +170,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:literal-vs-extern-constant | `GabyouItem_Update` | 262a1b67 | 327/327 | 8 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `Item_ComputeBiasedTargetPos` | 01cbf4b9 | 83/83 | 20 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `KartFx_Slot5C_TripleStreakTick` | 68edb7ca | 251/251 | 7 | reg_only |  |
-| register-only (right) | codex:literal-vs-extern-constant | `fn_80167A24` | 465f5bae | 143/143 | 9 | reg_only |  |
+| register-only (right) | codex:literal-vs-extern-constant | `Draw2D_TimeRGBA` | 465f5bae | 143/143 | 9 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `Draw__8clWCSnowFv` | 8b38cd7c | 108/108 | 4 | repro |  |
 | register-only (right) | codex:literal-vs-extern-constant | `Update__10clLiveTestFv` | e22223a0 | 129/129 | 9 | reg_only |  |
 | register-only (right) | codex:literal-vs-extern-constant | `fn_802124FC` | d0ef33f3 | 254/254 | 8 | reg_only |  |

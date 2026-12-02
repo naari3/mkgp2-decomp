@@ -68,7 +68,7 @@ short fn_801D8DB4(int, int, int);
 short fn_801D8DA0(int);
 void Sprite_SetAnimParam(CourseSprite *, int, short);
 const char *fn_8013C100(int, int, int);
-void fn_801F9014(void *, const char *, ...);
+void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();
 unsigned char FaceEffect_IsSlotActive(int);
 const char *get_title_name(void *, int, int, int, int);
@@ -132,7 +132,7 @@ struct RankingText : RankingAnim {
         tracks[4].active = 1;
         text.visible = 1;
         fn_801F8FCC(&text, 1);
-        fn_801F9014(&text, str);
+        TexMgr_SetTextureW(&text, str);
         fn_801F8E90(&text);
         red = 255; green = 255; blue = 255;
         scale = lbl_806D9FAC;

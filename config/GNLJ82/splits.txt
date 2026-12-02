@@ -5738,7 +5738,7 @@ game/Sound_801674AC.cpp:
 	extabindex  start:0x80025E74 end:0x80025E98
 	.text       start:0x801674AC end:0x80167744
 
-game/misc3d/fn_80167744.c:
+game/misc3d/Time_GetDigit.c:
 	extab       start:0x8000FFA0 end:0x8000FFA8
 	extabindex  start:0x80025E98 end:0x80025EA4
 	.text       start:0x80167744 end:0x801678FC
@@ -5749,113 +5749,113 @@ game/misc3d/fn_801678FC.cpp:
 	extabindex  start:0x80025EA4 end:0x80025EB0
 	.text       start:0x801678FC end:0x80167A24
 
-game/misc3d/fn_80167A24.cpp:
+game/misc3d/Draw2D_TimeRGBA.cpp:
 	extab       start:0x8000FFC0 end:0x8000FFC8
 	extabindex  start:0x80025EB0 end:0x80025EBC
 	.text       start:0x80167A24 end:0x80167C60
 
-game/misc3d/fn_80167C60.cpp:
+game/misc3d/Draw2D_WTextF1Alpha.cpp:
 	extab       start:0x8000FFC8 end:0x8000FFE0
 	extabindex  start:0x80025EBC end:0x80025EC8
 	.text       start:0x80167C60 end:0x80167DDC
 	.rodata     start:0x8036BF90 end:0x8036C8B0
 
-game/misc3d/fn_80167DDC.cpp:
+game/misc3d/Draw2D_WTextF1.cpp:
 	extab       start:0x8000FFE0 end:0x8000FFF8
 	extabindex  start:0x80025EC8 end:0x80025ED4
 	.text       start:0x80167DDC end:0x80167F24
 
-game/misc3d/fn_80167F24.cpp:
+game/misc3d/Draw2D_WTextF0Alpha.cpp:
 	extab       start:0x8000FFF8 end:0x80010010
 	extabindex  start:0x80025ED4 end:0x80025EE0
 	.text       start:0x80167F24 end:0x801680A0
 
-game/misc3d/fn_801680A0.cpp:
+game/misc3d/Draw2D_WTextF0.cpp:
 	extab       start:0x80010010 end:0x80010028
 	extabindex  start:0x80025EE0 end:0x80025EEC
 	.text       start:0x801680A0 end:0x801681E8
 
-game/misc3d/fn_801681E8.cpp:
+game/misc3d/Draw2D_TextF1ScaledRGBA.cpp:
 	extab       start:0x80010028 end:0x80010040
 	extabindex  start:0x80025EEC end:0x80025EF8
 	.text       start:0x801681E8 end:0x80168404
 
-game/misc3d/fn_80168404.cpp:
+game/misc3d/Draw2D_TextF1ScaledAlpha.cpp:
 	extab       start:0x80010040 end:0x80010058
 	extabindex  start:0x80025EF8 end:0x80025F04
 	.text       start:0x80168404 end:0x801685A4
 
-game/misc3d/fn_801685A4.cpp:
+game/misc3d/Draw2D_TextF1RGBA.cpp:
 	extab       start:0x80010058 end:0x80010070
 	extabindex  start:0x80025F04 end:0x80025F10
 	.text       start:0x801685A4 end:0x80168798
 
-game/misc3d/fn_80168798.cpp:
+game/misc3d/Draw2D_TextF1Alpha.cpp:
 	extab       start:0x80010070 end:0x80010088
 	extabindex  start:0x80025F10 end:0x80025F1C
 	.text       start:0x80168798 end:0x80168910
 
-game/misc3d/fn_80168910.cpp:
+game/misc3d/Draw2D_TextF1Scaled.cpp:
 	extab       start:0x80010088 end:0x800100A0
 	extabindex  start:0x80025F1C end:0x80025F28
 	.text       start:0x80168910 end:0x80168A4C
 
-game/misc3d/fn_80168A4C.cpp:
+game/misc3d/Draw2D_TextF1.cpp:
 	extab       start:0x800100A0 end:0x800100B8
 	extabindex  start:0x80025F28 end:0x80025F34
 	.text       start:0x80168A4C end:0x80168B90
 
-game/misc3d/fn_80168B90.cpp:
+game/misc3d/Draw2D_TextF0RGBA.cpp:
 	extab       start:0x800100B8 end:0x800100D0
 	extabindex  start:0x80025F34 end:0x80025F40
 	.text       start:0x80168B90 end:0x80168D84
 
-game/misc3d/fn_80168D84.cpp:
+game/misc3d/Draw2D_TextF0Alpha.cpp:
 	extab       start:0x800100D0 end:0x800100E8
 	extabindex  start:0x80025F40 end:0x80025F4C
 	.text       start:0x80168D84 end:0x80168EFC
 
-game/misc3d/fn_80168EFC.cpp:
+game/misc3d/Draw2D_TextF0.cpp:
 	extab       start:0x800100E8 end:0x80010100
 	extabindex  start:0x80025F4C end:0x80025F58
 	.text       start:0x80168EFC end:0x80169040
 
-game/misc3d/fn_80169040.cpp:
+game/misc3d/Draw2D_SpriteScaledRotAlpha.cpp:
 	extab       start:0x80010100 end:0x80010118
 	extabindex  start:0x80025F58 end:0x80025F64
 	.text       start:0x80169040 end:0x8016918C
 
-game/misc3d/fn_8016918C.cpp:
+game/misc3d/Draw2D_SpriteScaledRGBA.cpp:
 	extab       start:0x80010118 end:0x80010130
 	extabindex  start:0x80025F64 end:0x80025F70
 	.text       start:0x8016918C end:0x80169334
 
-game/misc3d/fn_80169334.cpp:
+game/misc3d/Draw2D_SpriteScaledAlpha.cpp:
 	extab       start:0x80010130 end:0x80010148
 	extabindex  start:0x80025F70 end:0x80025F7C
 	.text       start:0x80169334 end:0x80169468
 
-game/misc3d/fn_80169468.cpp:
+game/misc3d/Draw2D_SpriteRGBA.cpp:
 	extab       start:0x80010148 end:0x80010160
 	extabindex  start:0x80025F7C end:0x80025F88
 	.text       start:0x80169468 end:0x801695E0
 
-game/misc3d/fn_801695E0.cpp:
+game/misc3d/Draw2D_SpriteAlpha.cpp:
 	extab       start:0x80010160 end:0x80010178
 	extabindex  start:0x80025F88 end:0x80025F94
 	.text       start:0x801695E0 end:0x801696E4
 
-game/misc3d/fn_801696E4.cpp:
+game/misc3d/Draw2D_SpriteRotated.cpp:
 	extab       start:0x80010178 end:0x80010190
 	extabindex  start:0x80025F94 end:0x80025FA0
 	.text       start:0x801696E4 end:0x801697C0
 
-game/misc3d/fn_801697C0.cpp:
+game/misc3d/Draw2D_SpriteScaled.cpp:
 	extab       start:0x80010190 end:0x800101A8
 	extabindex  start:0x80025FA0 end:0x80025FAC
 	.text       start:0x801697C0 end:0x801698B4
 
-game/misc3d/fn_801698B4.cpp:
+game/misc3d/Draw2D_Sprite.cpp:
 	extab       start:0x800101A8 end:0x800101C0
 	extabindex  start:0x80025FAC end:0x80025FB8
 	.text       start:0x801698B4 end:0x80169978
@@ -8289,7 +8289,7 @@ game/TexMgr_ApplyAlign.c:
 game/TexMgr_SetAlign.c:
 	.text       start:0x801F8FCC end:0x801F9014
 
-game/fn_801F9014.cpp:
+game/TexMgr_SetTextureW.cpp:
 	extab       start:0x800176B0 end:0x800176B8
 	extabindex  start:0x80029090 end:0x8002909C
 	.text       start:0x801F9014 end:0x801F91EC

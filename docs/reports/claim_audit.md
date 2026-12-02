@@ -166,7 +166,7 @@ None.
 | #2176 | game/PathManager_UpdateAll.c | 0.2 | 2026-11-07 1bf709c | 0.2 | 99.81 | 1 / 1 |
 | #2394 | game/clsound/fn_80192F04.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.74 | 1 / 1 |
 | #2395 | game/fn_801F8728.cpp | 0.2 | 2026-11-07 2d68302 | 0.2 | 98.32 | 1 / 1 |
-| #2396 | game/misc3d/fn_801681E8.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.88 | 1 / 1 |
+| #2396 | game/misc3d/Draw2D_TextF1ScaledRGBA.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.88 | 1 / 1 |
 | #2397 | game/DNFlash_nm2.cpp | 0.2 | 2026-11-07 fa4437d | 0.2 | 94.60 | 1 / 1 |
 | #2398 | game/anon_8021F088_nm_8021F508.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 92.57 | 1 / 1 |
 | #2399 | game/CardSetupFlowInitial.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 95.88 | 1 / 1 |
@@ -178,8 +178,8 @@ None.
 | #2404 | game/AI_UpdateItemUseLogic.cpp | 0.2 | 2026-11-07 8907290 | 0.2 | 97.63 | 1 / 1 |
 | #2405 | game/Sci2Card_BuildRetryReceiptLine.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 87.84 | 1 / 1 |
 | #2406 | game/mapeffect/Jungle16ACtor.cpp | 0.2 | 2026-11-07 01b96e6 | 0.2 | 99.79 | 1 / 1 |
-| #2407 | game/misc3d/fn_801685A4.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.71 | 1 / 1 |
-| #2408 | game/misc3d/fn_80168B90.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.71 | 1 / 1 |
+| #2407 | game/misc3d/Draw2D_TextF1RGBA.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.71 | 1 / 1 |
+| #2408 | game/misc3d/Draw2D_TextF0RGBA.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.71 | 1 / 1 |
 | #2409 | game/miyazakiconsole/fn_8017EFFC.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.79 | 1 / 1 |
 | #2410 | game/AI_CalcVSTargetSpeed.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 98.85 | 1 / 1 |
 | #2412 | game/RaceFlow_ResetState_FullColdInit.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 89.97 | 1 / 1 |

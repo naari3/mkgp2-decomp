@@ -20,17 +20,17 @@ extern "C" void fn_8015A6E4(OptionMenu *self_, int layer, float x, float y, floa
     int count, i;
     const char *title;
     if (isJapanese() == 1) {
-        fn_80168798(layer, (const char *)lbl_806D8574, F3D4+x, F3D0+y, alpha);
-        fn_80168D84(layer, (const char *)lbl_806D83E4, F3DC+x, F3E0+y, alpha);
+        Draw2D_TextF1Alpha(layer, (const char *)lbl_806D8574, F3D4+x, F3D0+y, alpha);
+        Draw2D_TextF0Alpha(layer, (const char *)lbl_806D83E4, F3DC+x, F3E0+y, alpha);
     } else {
-        fn_80168798(layer, optionText658, F3CC+x, rowOrigin.y=F3D0+y, alpha);
-        fn_80168798(layer, (const char *)lbl_806D8574, F3EC+x, rowOrigin.y, alpha);
-        fn_80168D84(layer, (const char *)lbl_806D83F0, F3DC+x, F3E0+y, alpha);
+        Draw2D_TextF1Alpha(layer, optionText658, F3CC+x, rowOrigin.y=F3D0+y, alpha);
+        Draw2D_TextF1Alpha(layer, (const char *)lbl_806D8574, F3EC+x, rowOrigin.y, alpha);
+        Draw2D_TextF0Alpha(layer, (const char *)lbl_806D83F0, F3DC+x, F3E0+y, alpha);
     }
     const char *texture = GetTextureByIdAndLang(0x46,-1);
-    fn_80168D84(layer, texture, F3B4+x, tp.y=F578+y, alpha);
+    Draw2D_TextF0Alpha(layer, texture, F3B4+x, tp.y=F578+y, alpha);
     texture = fn_8013C26C(self->texture,-1);
-    fn_80168798(layer, texture, F4E8+x, nameY=F454+y, alpha);
+    Draw2D_TextF1Alpha(layer, texture, F4E8+x, nameY=F454+y, alpha);
     fn_8013C7B0(self->preview,F57C+x,F580+y);
     fn_8013C5FC(self->preview,F584);
     fn_8013C674(self->preview,F588);
@@ -40,29 +40,29 @@ extern "C" void fn_8015A6E4(OptionMenu *self_, int layer, float x, float y, floa
     fn_8013DAC8(self->preview,layer);
     texture=GetTextureByIdAndLang(0x44,-1);
     imageX=F590+x;
-    fn_80168D84(layer,texture,imageX,tp.y,alpha);
+    Draw2D_TextF0Alpha(layer,texture,imageX,tp.y,alpha);
     nameX=F3D4+x;
-    fn_80167C60(layer,self->target,nameX,F594+y,alpha);
-    fn_80168D84(layer,GetTextureByIdAndLang(0x45,-1),imageX,F598+y,alpha);
+    Draw2D_WTextF1Alpha(layer,self->target,nameX,F594+y,alpha);
+    Draw2D_TextF0Alpha(layer,GetTextureByIdAndLang(0x45,-1),imageX,F598+y,alpha);
     RankLog *global=GetRankLog();
     title=(const char *)lbl_806D859C;
     if (global) title=get_title_name_global(global);
     if (isJapanese()==1)
-        fn_80168404(layer,title,nameX,nameY,F3B0,F3B0,alpha);
+        Draw2D_TextF1ScaledAlpha(layer,title,nameX,nameY,F3B0,F3B0,alpha);
     else
-        fn_80168404(layer,title,nameX,nameY,F5A0,F3B0,alpha);
-    fn_80168D84(layer,GetTextureByIdAndLang(0x48,-1),imageX,F5A4+y,alpha);
+        Draw2D_TextF1ScaledAlpha(layer,title,nameX,nameY,F5A0,F3B0,alpha);
+    Draw2D_TextF0Alpha(layer,GetTextureByIdAndLang(0x48,-1),imageX,F5A4+y,alpha);
     count=self->target->count-1;
     count=count & (((unsigned int)count >> 31)-1);
-    fn_80168798(layer,GetTextureByIdAndLang(0x49,-1),nameX,F5A8+y,alpha,count);
+    Draw2D_TextF1Alpha(layer,GetTextureByIdAndLang(0x49,-1),nameX,F5A8+y,alpha,count);
     rowOrigin.x=F5AC+x;
-    fn_801695E0(layer,0x643,0,rowOrigin.x,F5B0+y,alpha);
+    Draw2D_SpriteAlpha(layer,0x643,0,rowOrigin.x,F5B0+y,alpha);
     if (self->toggle) {
-        fn_801695E0(layer,0x67D,0,F5B4+x,rowY=F5B8+y,alpha);
-        fn_801695E0(layer,0x67C,0,F5BC+x,rowY,alpha);
+        Draw2D_SpriteAlpha(layer,0x67D,0,F5B4+x,rowY=F5B8+y,alpha);
+        Draw2D_SpriteAlpha(layer,0x67C,0,F5BC+x,rowY,alpha);
     } else {
-        fn_801695E0(layer,0x67B,0,F5B4+x,rowY=F5B8+y,alpha);
-        fn_801695E0(layer,0x67E,0,F5BC+x,rowY,alpha);
+        Draw2D_SpriteAlpha(layer,0x67B,0,F5B4+x,rowY=F5B8+y,alpha);
+        Draw2D_SpriteAlpha(layer,0x67E,0,F5BC+x,rowY,alpha);
     }
     OptionDrawPanel *panel=self->panel38;
     if(layer>=0 && layer<8)panel->layer=layer;
@@ -70,20 +70,20 @@ extern "C" void fn_8015A6E4(OptionMenu *self_, int layer, float x, float y, floa
     self->panel38->alpha=alpha;
     self->panel38->Draw();
     rowY=F504+y;
-    fn_801695E0(layer,0x642,0,rowOrigin.x,rowY,alpha);
+    Draw2D_SpriteAlpha(layer,0x642,0,rowOrigin.x,rowY,alpha);
     rowOrigin.y=F410+rowY;
     positions=optionPositions;
     for(i=0;i<5;i++,positions++) {
         if(self->selection==i)
-            fn_801695E0(layer,0x676+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
+            Draw2D_SpriteAlpha(layer,0x676+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
         else
-            fn_801695E0(layer,0x671+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
+            Draw2D_SpriteAlpha(layer,0x671+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
     }
     if(self->fade50<F398) {
         texture=GetTextureByIdAndLang(0x4B,-1);
-        fn_80168B90(layer,texture,F5C8+x,rowY,F3B0,0.0f,0.0f,alpha);
+        Draw2D_TextF0RGBA(layer,texture,F5C8+x,rowY,F3B0,0.0f,0.0f,alpha);
     } else if(isJapanese()==0)
-        fn_80168D84(layer,optionText664,F5C8+x,rowY,alpha);
+        Draw2D_TextF0Alpha(layer,optionText664,F5C8+x,rowY,alpha);
     panel=self->panel3C;
     if(layer>=0 && layer<8)panel->layer=layer;
     panel=self->panel3C;panel->x=F5CC+x;panel->y=F3D4+y;
@@ -98,7 +98,7 @@ extern "C" void fn_8015A6E4(OptionMenu *self_, int layer, float x, float y, floa
             pulseScale=F3B0+(t-F428)/F428;
             pulseAlpha=F3B0-(t-F428)/F428;
         }
-        fn_80169334(layer,0x67F,0,rowOrigin.x+optionPositions[self->selection],rowOrigin.y,pulseScale,pulseScale,pulseAlpha*alpha);
+        Draw2D_SpriteScaledAlpha(layer,0x67F,0,rowOrigin.x+optionPositions[self->selection],rowOrigin.y,pulseScale,pulseScale,pulseAlpha*alpha);
         t=self->fade54;
         if(t>F418) {
             if(t<F3B8) {
@@ -109,7 +109,7 @@ extern "C" void fn_8015A6E4(OptionMenu *self_, int layer, float x, float y, floa
                 pulseScale=F3B0+(t-F3B8)/F428;
                 pulseAlpha=F3B0-(t-F3B8)/F428;
             }
-            fn_80169334(layer,0x67F,0,rowOrigin.x+optionPositions[self->selection],rowOrigin.y,pulseScale,pulseScale,pulseAlpha*alpha);
+            Draw2D_SpriteScaledAlpha(layer,0x67F,0,rowOrigin.x+optionPositions[self->selection],rowOrigin.y,pulseScale,pulseScale,pulseAlpha*alpha);
         }
     }
 }

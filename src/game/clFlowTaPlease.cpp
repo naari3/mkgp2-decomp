@@ -267,12 +267,12 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new C8Prompt(0x74,-1,0x1872,-1,5)), bo
     short *digit3=fn_801A0310(sprite,0x1A9D);
     short *digit4=fn_801A0310(sprite,0x1A9E);
     short *digit5=fn_801A0310(sprite,0x1A9F);
-    C8SetDigit(sprite,fn_80167744(0,time),digit0);
-    C8SetDigit(sprite,fn_80167744(1,time),digit1);
-    C8SetDigit(sprite,fn_80167744(2,time),digit2);
-    C8SetDigit(sprite,fn_80167744(4,time),digit3);
-    C8SetDigit(sprite,fn_80167744(5,time),digit4);
-    C8SetDigit(sprite,fn_80167744(7,time),digit5);
+    C8SetDigit(sprite,Time_GetDigit(0,time),digit0);
+    C8SetDigit(sprite,Time_GetDigit(1,time),digit1);
+    C8SetDigit(sprite,Time_GetDigit(2,time),digit2);
+    C8SetDigit(sprite,Time_GetDigit(4,time),digit3);
+    C8SetDigit(sprite,Time_GetDigit(5,time),digit4);
+    C8SetDigit(sprite,Time_GetDigit(7,time),digit5);
     Sprite_SetAnimParam(sprite,0x13B9,0x13DE);
     Sprite_SetAnimParam(sprite,0x1E1D,0x1E20);
     Sprite_SetAnimParam(sprite,0x17A4,0x17A6);

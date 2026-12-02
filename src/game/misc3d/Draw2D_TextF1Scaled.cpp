@@ -1,4 +1,3 @@
-#include "game/types/bitfields.h"
 #ifdef __MWERKS__
 typedef struct __va_list_struct {
     char gpr;
@@ -15,38 +14,33 @@ typedef __va_list va_list;
 #include <stdarg.h>
 #endif
 
-struct GXColor {
-    BITFIELDS4(unsigned int r:8, unsigned int g:8, unsigned int b:8, unsigned int a:8)
-};
-
-#include "game/types/Buf256.h"
+typedef struct Buf256 {
+    char c[0x100];
+} Buf256;
 
 #include "game/types/TextManager.h"
 
 extern "C" {
-extern int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
-extern void fn_801F9014(TextManager *tex, const unsigned short *str, ...);
+extern int vsprintf(char *, const char *, va_list);
 extern void TexMgr_SetTexture(TextManager *tex, const char *str, ...);
 extern void TexMgr_SetPos(TextManager *tex, float x, float y);
 extern void TexMgr_SetScale(TextManager *tex, float x, float y);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *ctx, TextManager *tex, void *dst);
-extern const float lbl_806D8A0C;
-extern const float lbl_806D8A10;
-extern const unsigned short lbl_8036AF90[0x100];
+extern const char lbl_8036AA90[0x100];
 }
 
-extern "C" void fn_801680A0(void *dst, const unsigned short *fmt, float x, float y, ...) {
+extern "C" void Draw2D_TextF1Scaled(void *dst, const char *fmt, float x, float y, float sx, float sy, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = *(const Buf256 *)lbl_8036AF90;
+    Buf256 buf = *(const Buf256 *)lbl_8036AA90;
 
-    va_start(args, y);
-    vswprintf(buf.c, 0x100, fmt, args);
+    va_start(args, sy);
+    vsprintf(buf.c, fmt, args);
     va_end(args);
-    fn_801F9014(&tex, buf.c);
-    tex.x18 = 0;
+    TexMgr_SetTexture(&tex, buf.c);
+    tex.font = 1;
     TexMgr_SetPos(&tex, x, y);
-    TexMgr_SetScale(&tex, lbl_806D8A0C, lbl_806D8A0C);
+    TexMgr_SetScale(&tex, sx, sy);
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }

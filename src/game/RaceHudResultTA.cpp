@@ -130,7 +130,7 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
     LUT_Sin12Bit(3.0f * self->f1C);
     if (self->f18 > 10.0f) {
         t = Saturate_Double((self->f18 - 10.0f) / 25.0f, 0.0f, 1.0f);
-        fn_80169468(self->layer, 0x9A4, 0, 173.0f - 320.0f * (1.0f - t), 112.0f, 1.0f, 1.0f, 1.0f, a);
+        Draw2D_SpriteRGBA(self->layer, 0x9A4, 0, 173.0f - 320.0f * (1.0f - t), 112.0f, 1.0f, 1.0f, 1.0f, a);
     }
     for (i = 0; i < 9; i++) {
         if (!(self->f18 < 10.0f + 2.0f * (float)i)) {
@@ -209,7 +209,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
         f70[i] = 0;
     }
     for (i = 0; i < 9; i++) {
-        char *res = fn_80167744(8 - i, time) + 0x998;
+        char *res = Time_GetDigit(8 - i, time) + 0x998;
         digits[i] = new StrDigit(res);
         digits[i]->SetKind(ly);
         digits[i]->Start();
@@ -318,7 +318,7 @@ void clCSResultTA::Update() {
         } else if (t < 30.0f) {
             x += -20.0f + 21.0f * (t - 25.0f) / 5.0f;
         }
-        fn_801698B4(self->layer, 0x8AE, 0, x, 60.0f);
+        Draw2D_Sprite(self->layer, 0x8AE, 0, x, 60.0f);
         self->f6C = 0;
         e = TaRecord_GetEntry_Current(self->rank);
         wcscpy(e, self->f70);
@@ -350,7 +350,7 @@ void clCSResultTA::Update() {
         } else {
             x = -356.0f;
         }
-        fn_801698B4(self->layer, 0x8AE, 0, x, 60.0f);
+        Draw2D_Sprite(self->layer, 0x8AE, 0, x, 60.0f);
         if (self->f14 > 20.0f) {
             self->f20 = 5;
             self->f14 = 0.0f;

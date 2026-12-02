@@ -762,7 +762,7 @@ TaEntry *TaRecord_GetEntry_Current(int row);
 int fn_8013BFCC(int chara);
 int fn_801F96D0(unsigned short part);
 int fn_801F9628(unsigned short ch);
-int fn_80167744(int digit, float time);
+int Time_GetDigit(int digit, float time);
 void PreloadResource(int res);
 const char *get_title_name(void *mgr, int a, int b, int chara, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
@@ -826,7 +826,7 @@ extern "C" void fn_80144C1C(RankPanel *self)
         for (; n < 0x16; n++)
             self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[7 + n], y, 0x1ecd, 7));
         for (int d = 0; d < 9; d++) {
-            int digit = fn_80167744(d, time);
+            int digit = Time_GetDigit(d, time);
             self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[0x1d + d], y, 0x1ce8 + digit, 7));
         }
         y += lbl_806D7B18;

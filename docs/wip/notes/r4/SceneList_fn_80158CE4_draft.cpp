@@ -163,7 +163,7 @@ int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
 void fn_8015A6E4(OptionMenu *self, int layer, float x, float y, float alpha);
 void fn_801678FC(int layer, float r, float g, float b, float a);
-void fn_801698B4(int layer, int id, int flag, float x, float y);
+void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
 unsigned char clStream_IsPlaying(int ch);
 int fn_801932F8(void);
 void fn_801FE27C(int t);
@@ -188,11 +188,11 @@ extern struct InputView *g_pInputState;
 extern const float lbl_806D83C4;
 extern const float lbl_806D83C8;
 const char *GetTextureByIdAndLang(int id, int lang);
-int fn_80167744(int digit, float v);
-void fn_80168798(int layer, const void *s, float x, float y, float a, ...);
-void fn_80168D84(int layer, const void *s, float x, float y, float a, ...);
-void fn_80169334(int layer, int id, int f, float x, float y, float sx, float sy, float a);
-void fn_801695E0(int layer, int id, int f, float x, float y, float a);
+int Time_GetDigit(int digit, float v);
+void Draw2D_TextF1Alpha(int layer, const void *s, float x, float y, float a, ...);
+void Draw2D_TextF0Alpha(int layer, const void *s, float x, float y, float a, ...);
+void Draw2D_SpriteScaledAlpha(int layer, int id, int f, float x, float y, float sx, float sy, float a);
+void Draw2D_SpriteAlpha(int layer, int id, int f, float x, float y, float a);
 int isJapanese(void);
 extern const float lbl_806D83CC;
 extern const float lbl_806D83D0;
@@ -220,7 +220,7 @@ extern const float lbl_806D843C;
 extern unsigned int lbl_806D8448;
 extern unsigned int lbl_80367E24[];
 extern unsigned int lbl_80367E38[];
-void fn_80168404(int layer, const void *s, float x, float y, float sx, float sy, float a, ...);
+void Draw2D_TextF1ScaledAlpha(int layer, const void *s, float x, float y, float sx, float sy, float a, ...);
 extern const float lbl_806D8454;
 extern const float lbl_806D8458;
 extern const float lbl_806D845C;
@@ -249,8 +249,8 @@ extern void Item_GetDescriptorField8();
 extern void Item_GetDescriptorFieldC();
 extern void PlayerData_GetUnlockedItemIdByIndex_U8();
 extern void fn_8013BEC8();
-extern void fn_80168B90();
-extern void fn_8016918C();
+extern void Draw2D_TextF0RGBA();
+extern void Draw2D_SpriteScaledRGBA();
 extern void fn_8023D938();
 extern void fn_8023DAA8();
 extern const float lbl_806D84DC;
@@ -498,8 +498,8 @@ extern "C" void fn_80157FB4(OptionMenu *self)
             }
         }
     }
-    fn_801698B4(0, 0x640, 0, lbl_806D83A0, lbl_806D83A4);
-    fn_801698B4(0, 0x63f, 0, lbl_806D83A8, lbl_806D83AC);
+    Draw2D_Sprite(0, 0x640, 0, lbl_806D83A0, lbl_806D83A4);
+    Draw2D_Sprite(0, 0x63f, 0, lbl_806D83A8, lbl_806D83AC);
     self->bg->v10();
     self->frame->v10();
     self->w34->Update();
@@ -526,7 +526,7 @@ extern "C" void fn_80157FB4(OptionMenu *self)
         self->timer += lbl_806D83B0;
         t = self->timer / lbl_806D83B8;
         DrawPage(self, self->nextPage, 1, lbl_806D8394, lbl_806D8394, t);
-        fn_801698B4(1, 0x63f, 0, lbl_806D83A8 - lbl_806D83BC * t, lbl_806D83AC);
+        Draw2D_Sprite(1, 0x63f, 0, lbl_806D83A8 - lbl_806D83BC * t, lbl_806D83AC);
         DrawPage(self, self->page, 2, lbl_806D83C0 * t, lbl_806D8394, lbl_806D83B0);
         if (self->timer >= lbl_806D83B8) {
             self->page = self->nextPage;
@@ -626,7 +626,7 @@ extern "C" void fn_801589BC(OptionMenu *self, int mode) {
 
 static inline void DrawSpriteScaled(int layer, int id, float x, float y, float scale, float alpha)
 {
-    fn_80169334(layer, id, 0, x, y, scale, scale, alpha);
+    Draw2D_SpriteScaledAlpha(layer, id, 0, x, y, scale, scale, alpha);
 }
 
 #pragma push
@@ -642,14 +642,14 @@ extern "C" void fn_80158CE4(OptionMenu *self, int layer, float x, float y, float
 
     if (isJapanese() == 1) {
         float rowY;
-        fn_80168D84(layer, lbl_80367E24, lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
-        fn_80168798(layer, lbl_806D83D8, lbl_806D83D4 + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83E4, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_80367E24, lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D83D8, lbl_806D83D4 + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83E4, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
     } else {
         float rowY;
-        fn_80168798(layer, lbl_80367E38, lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
-        fn_80168798(layer, lbl_806D83D8, lbl_806D83EC + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83F0, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_80367E38, lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D83D8, lbl_806D83EC + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83F0, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
     }
     bx = lbl_806D83F8 + x;
     by = lbl_806D83FC + y;
@@ -657,32 +657,32 @@ extern "C" void fn_80158CE4(OptionMenu *self, int layer, float x, float y, float
         px = lbl_806D8398 + (lbl_806D8400 * (float)i + bx);
         DrawSpriteScaled(layer, 0x7db, px, by, lbl_806D8404, alpha);
         if (self->time[i] > lbl_806D8394) {
-            fn_801695E0(layer, 0x7dc, 0, px - lbl_806D8408, by - lbl_806D840C, alpha);
-            fn_801695E0(layer, i + 0x7dd, 0, lbl_806D8410 + px, by - lbl_806D840C, alpha);
+            Draw2D_SpriteAlpha(layer, 0x7dc, 0, px - lbl_806D8408, by - lbl_806D840C, alpha);
+            Draw2D_SpriteAlpha(layer, i + 0x7dd, 0, lbl_806D8410 + px, by - lbl_806D840C, alpha);
             DrawSpriteScaled(layer, self->course[i] + 0x76c, px - lbl_806D83B0, by - lbl_806D83B8, lbl_806D8414, alpha);
             if (self->kind[i] == 2) {
                 DrawSpriteScaled(layer, 0x7b0, lbl_806D83B4 + px, by - lbl_806D8418, lbl_806D841C, alpha);
             }
-            fn_801695E0(layer, (self->course[i] << 1) + self->mode[i] + 0x7e4, 0, px - lbl_806D83B0,
+            Draw2D_SpriteAlpha(layer, (self->course[i] << 1) + self->mode[i] + 0x7e4, 0, px - lbl_806D83B0,
                         lbl_806D83B8 + by, alpha);
             if (self->isNew[i] != 0) {
                 if (isJapanese() == 1) {
-                    fn_80168D84(layer, GetTextureByIdAndLang(0x39, -1), px - lbl_806D8420, lbl_806D8424 + by,
+                    Draw2D_TextF0Alpha(layer, GetTextureByIdAndLang(0x39, -1), px - lbl_806D8420, lbl_806D8424 + by,
                                 alpha);
                 } else {
-                    fn_80168D84(layer, GetTextureByIdAndLang(0x39, -1), px - lbl_806D8428, lbl_806D8424 + by,
+                    Draw2D_TextF0Alpha(layer, GetTextureByIdAndLang(0x39, -1), px - lbl_806D8428, lbl_806D8424 + by,
                                 alpha);
                 }
             }
             dy = lbl_806D842C + by;
             px -= lbl_806D8424;
             for (j = 0; j < 8; j++) {
-                fn_801695E0(layer, fn_80167744(7 - j, self->time[i]) + 0x1ecd, 0, lbl_806D8428 * (float)j + px, dy,
+                Draw2D_SpriteAlpha(layer, Time_GetDigit(7 - j, self->time[i]) + 0x1ecd, 0, lbl_806D8428 * (float)j + px, dy,
                             alpha);
             }
         } else {
-            fn_80168D84(layer, lbl_806D8438, px - lbl_806D8430, by - lbl_806D8434, alpha);
-            fn_80168D84(layer, lbl_806D8440, px - lbl_806D843C, lbl_806D8428 + by, alpha);
+            Draw2D_TextF0Alpha(layer, lbl_806D8438, px - lbl_806D8430, by - lbl_806D8434, alpha);
+            Draw2D_TextF0Alpha(layer, lbl_806D8440, px - lbl_806D843C, lbl_806D8428 + by, alpha);
         }
     }
 }
@@ -729,7 +729,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f1, f29
     fmr f2, f24
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     lfs f0, lbl_806D83D4(r2)
     fmr f2, f24
     fmr f3, f31
@@ -737,7 +737,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f29
     la r4, lbl_806D8450(r2)  /* lbl_806D8450 */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f1, lbl_806D83DC(r2)
     fmr f3, f31
     lfs f0, lbl_806D83E0(r2)
@@ -746,7 +746,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     la r4, lbl_806D83E4(r2)  /* lbl_806D83E4 */
     fadds f2, f0, f30
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     b fn_8015915C_L_801592B0
     fn_8015915C_L_80159244:
     lfs f0, lbl_806D83D0(r2)
@@ -758,7 +758,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f1, f29
     fmr f2, f24
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f0, lbl_806D83EC(r2)
     fmr f2, f24
     fmr f3, f31
@@ -766,7 +766,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f29
     la r4, lbl_806D8450(r2)  /* lbl_806D8450 */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f1, lbl_806D83DC(r2)
     fmr f3, f31
     lfs f0, lbl_806D83E0(r2)
@@ -775,7 +775,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     la r4, lbl_806D83F0(r2)  /* lbl_806D83F0 */
     fadds f2, f0, f30
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     fn_8015915C_L_801592B0:
     lfs f1, lbl_806D8454(r2)
     li r30, 0x0
@@ -800,7 +800,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     li r5, 0x0
     fsubs f0, f0, f26
     fmadds f1, f27, f0, f28
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     addi r30, r30, 0x1
     cmpwi r30, 0x3
     blt fn_8015915C_L_801592D0
@@ -825,7 +825,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     li r5, 0x0
     fsubs f0, f0, f26
     fmadds f1, f27, f0, f28
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     addi r30, r30, 0x1
     cmpwi r30, 0x3
     blt fn_8015915C_L_80159330
@@ -841,7 +841,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f1, f29
     fmr f2, f24
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f0, lbl_806D8470(r2)
     fmr f2, f24
     fmr f3, f31
@@ -849,7 +849,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f29
     la r4, lbl_806D8474(r2)  /* lbl_806D8474 */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     b fn_8015915C_L_80159418
     fn_8015915C_L_801593D0:
     lfs f0, lbl_806D8464(r2)
@@ -861,7 +861,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f1, f29
     fmr f2, f24
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f0, lbl_806D8470(r2)
     fmr f2, f24
     fmr f3, f31
@@ -869,7 +869,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f29
     la r4, lbl_806D8480(r2)  /* lbl_806D8480 */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     fn_8015915C_L_80159418:
     lfs f1, lbl_806D83CC(r2)
     lis r3, 0x6666
@@ -959,7 +959,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fmr f3, f31
     mr r3, r27
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     addi r28, r28, 0x1
     cmpwi r28, 0x64
     blt fn_8015915C_L_80159444
@@ -980,7 +980,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     addi r4, r29, 0x5a0
     add r5, r5, r0
     creqv 6, 6, 6
-    bl fn_80168404
+    bl Draw2D_TextF1ScaledAlpha
     lfs f0, lbl_806D8490(r2)
     fmr f2, f24
     fmr f5, f31
@@ -991,7 +991,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     mr r3, r27
     addi r4, r29, 0x5b8
     creqv 6, 6, 6
-    bl fn_80168404
+    bl Draw2D_TextF1ScaledAlpha
     b fn_8015915C_L_80159680
     fn_8015915C_L_801595E8:
     lfs f0, lbl_806D848C(r2)
@@ -1003,7 +1003,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f1, f29
     fmr f2, f24
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f0, lbl_806D8494(r2)
     fmr f2, f24
     fmr f3, f31
@@ -1014,7 +1014,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     add r5, r4, r0
     la r4, lbl_806D8498(r2)  /* lbl_806D8498 */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f0, lbl_806D8490(r2)
     fmr f2, f24
     fmr f3, f31
@@ -1022,7 +1022,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f29
     addi r4, r29, 0x5dc
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f0, lbl_806D84A0(r2)
     fmr f2, f24
     fmr f3, f31
@@ -1031,7 +1031,7 @@ extern "C" asm void fn_8015915C(OptionMenu *self, int layer, float x, float y, f
     mr r3, r27
     la r4, lbl_806D84A4(r2)  /* lbl_806D84A4 */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     fn_8015915C_L_80159680:
     psq_l f31, 0xa8(r1), 0, 0
     lfd f31, 0xa0(r1)
@@ -1101,7 +1101,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f1, f23
     fmr f2, f24
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     lfs f0, lbl_806D83D4(r2)
     fmr f2, f24
     fmr f3, f26
@@ -1109,7 +1109,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f23
     la r4, lbl_806D84AC(r2)  /* lbl_806D84AC */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f1, lbl_806D83DC(r2)
     fmr f3, f26
     lfs f0, lbl_806D83E0(r2)
@@ -1118,7 +1118,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     la r4, lbl_806D83E4(r2)  /* lbl_806D83E4 */
     fadds f2, f0, f22
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     b fn_801596D4_L_80159838
     fn_801596D4_L_801597CC:
     lfs f0, lbl_806D83D0(r2)
@@ -1130,7 +1130,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f1, f23
     fmr f2, f24
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f0, lbl_806D83EC(r2)
     fmr f2, f24
     fmr f3, f26
@@ -1138,7 +1138,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f23
     la r4, lbl_806D84AC(r2)  /* lbl_806D84AC */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f1, lbl_806D83DC(r2)
     fmr f3, f26
     lfs f0, lbl_806D83E0(r2)
@@ -1147,7 +1147,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     la r4, lbl_806D83F0(r2)  /* lbl_806D83F0 */
     fadds f2, f0, f22
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     fn_801596D4_L_80159838:
     lfs f1, lbl_806D84B0(r2)
     addi r27, r30, 0x4b8
@@ -1180,7 +1180,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     li r4, 0x665
     fmr f3, f26
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     lfs f0, lbl_806D84B8(r2)
     fmr f2, f27
     fmr f3, f26
@@ -1188,7 +1188,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f29
     li r4, 0x666
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     b fn_801596D4_L_8015992C
     fn_801596D4_L_801598D8:
     cmpwi r23, 0x5
@@ -1204,7 +1204,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     li r4, 0x667
     fmr f3, f26
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     lfs f0, lbl_806D84B8(r2)
     fmr f2, f27
     fmr f3, f26
@@ -1212,7 +1212,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f29
     li r4, 0x668
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     fn_801596D4_L_8015992C:
     cmpwi r23, 0x5
     bne fn_801596D4_L_80159964
@@ -1226,7 +1226,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     li r4, 0x66f
     fsubs f2, f27, f0
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     b fn_801596D4_L_801599BC
     fn_801596D4_L_80159964:
     lfs f1, lbl_806D84BC(r2)
@@ -1237,7 +1237,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     addi r4, r23, 0x669
     fsubs f2, f27, f0
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     lwz r0, 0x6c(r20)
     clrlwi r0, r0, 31
     cmpwi r0, 0x1
@@ -1250,7 +1250,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     li r4, 0x670
     fadds f2, f0, f27
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     fn_801596D4_L_801599BC:
     fadds f23, f24, f27
     addi r29, r30, 0x4b8
@@ -1269,7 +1269,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f29, f0
     addi r4, r22, 0x65a
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     b fn_801596D4_L_80159A9C
     fn_801596D4_L_80159A04:
     cmpwi r22, 0x1
@@ -1288,7 +1288,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f29, f0
     addi r4, r22, 0x65f
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     b fn_801596D4_L_80159A68
     fn_801596D4_L_80159A48:
     lfs f0, 0x0(r29)
@@ -1298,7 +1298,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f29, f0
     addi r4, r22, 0x65a
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     fn_801596D4_L_80159A68:
     li r0, 0x1
     lbzx r3, r20, r25
@@ -1312,7 +1312,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f29, f0
     li r4, 0x664
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     fn_801596D4_L_80159A9C:
     addi r22, r22, 0x1
     addi r28, r28, 0x4
@@ -1333,7 +1333,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f29, f0
     li r4, 0x663
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     lbzx r0, r20, r25
     rlwinm. r0, r0, 0, 27, 27
     beq fn_801596D4_L_80159B60
@@ -1344,7 +1344,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f29, f0
     li r4, 0x664
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     b fn_801596D4_L_80159B60
     fn_801596D4_L_80159B1C:
     lfs f0, 0x10(r27)
@@ -1354,7 +1354,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f29, f0
     li r4, 0x65e
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     b fn_801596D4_L_80159B60
     fn_801596D4_L_80159B40:
     lfs f0, lbl_806D84D4(r2)
@@ -1364,7 +1364,7 @@ extern "C" asm void fn_801596D4(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f29
     li r4, 0x680
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     fn_801596D4_L_80159B60:
     addi r23, r23, 0x1
     cmpwi r23, 0x6
@@ -1445,7 +1445,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r6, 0x3c
     fmr f2, f27
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     lfs f0, lbl_806D83D4(r2)
     fmr f2, f27
     fmr f3, f26
@@ -1453,7 +1453,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f24
     la r4, lbl_806D84D8(r2)  /* lbl_806D84D8 */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f1, lbl_806D83DC(r2)
     fmr f3, f26
     lfs f0, lbl_806D83E0(r2)
@@ -1462,7 +1462,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     la r4, lbl_806D83E4(r2)  /* lbl_806D83E4 */
     fadds f2, f0, f25
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     b fn_80159BD0_L_80159D78
     fn_80159BD0_L_80159CD8:
     lfs f0, lbl_806D83D0(r2)
@@ -1475,7 +1475,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     addi r4, r23, 0x638
     fmr f2, f27
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f1, lbl_806D84DC(r2)
     fmr f3, f26
     lfs f0, lbl_806D83E0(r2)
@@ -1488,7 +1488,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fsubs f1, f2, f1
     fmr f2, f28
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     lfs f0, lbl_806D83EC(r2)
     fmr f2, f27
     fmr f3, f26
@@ -1496,7 +1496,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f24
     la r4, lbl_806D84D8(r2)  /* lbl_806D84D8 */
     creqv 6, 6, 6
-    bl fn_80168798
+    bl Draw2D_TextF1Alpha
     lfs f0, lbl_806D83DC(r2)
     fmr f2, f28
     fmr f3, f26
@@ -1504,7 +1504,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fadds f1, f0, f24
     la r4, lbl_806D83F0(r2)  /* lbl_806D83F0 */
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     fn_80159BD0_L_80159D78:
     lis r3, 0x2aab
     lwz r0, 0x64(r30)
@@ -1545,7 +1545,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fmadds f0, f29, f0, f27
     fadds f22, f24, f0
     fmr f1, f22
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     mr r3, r27
     bl PlayerData_GetUnlockedItemIdByIndex_U8
     clrlwi r3, r3, 24
@@ -1575,7 +1575,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r5, 0x0
     fmr f4, f3
     fmr f5, f26
-    bl fn_80169334
+    bl Draw2D_SpriteScaledAlpha
     cmplwi r29, 0x0
     beq fn_80159BD0_L_80159FC0
     lfs f1, lbl_806D83B8(r2)
@@ -1588,7 +1588,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fmr f4, f3
     li r4, 0x7c5
     li r5, 0x0
-    bl fn_80169334
+    bl Draw2D_SpriteScaledAlpha
     b fn_80159BD0_L_80159FC0
     fn_80159BD0_L_80159EC0:
     li r3, 0x0
@@ -1602,7 +1602,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r5, 0x0
     fmr f4, f3
     fmr f5, f26
-    bl fn_80169334
+    bl Draw2D_SpriteScaledAlpha
     b fn_80159BD0_L_80159FC0
     fn_80159BD0_L_80159EF4:
     lwz r4, 0x20(r30)
@@ -1623,7 +1623,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fmr f6, f5
     fmr f7, f5
     fmr f8, f26
-    bl fn_8016918C
+    bl Draw2D_SpriteScaledRGBA
     cmplwi r29, 0x0
     beq fn_80159BD0_L_80159FC0
     lfs f5, lbl_806D8414(r2)
@@ -1639,7 +1639,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r5, 0x0
     fadds f1, f1, f22
     fsubs f2, f23, f0
-    bl fn_8016918C
+    bl Draw2D_SpriteScaledRGBA
     b fn_80159BD0_L_80159FC0
     fn_80159BD0_L_80159F84:
     li r3, 0x0
@@ -1656,7 +1656,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fmr f6, f5
     fmr f7, f5
     fmr f8, f26
-    bl fn_8016918C
+    bl Draw2D_SpriteScaledRGBA
     fn_80159BD0_L_80159FC0:
     addi r25, r25, 0x1
     addi r27, r27, 0x1
@@ -1719,7 +1719,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r4, 0x7d3
     fadds f2, f25, f30
     li r5, 0x0
-    bl fn_8016918C
+    bl Draw2D_SpriteScaledRGBA
     b fn_80159BD0_L_8015A0E4
     fn_80159BD0_L_8015A0B4:
     lfs f5, lbl_806D8414(r2)
@@ -1733,7 +1733,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r4, 0x7d3
     fadds f2, f25, f30
     li r5, 0x0
-    bl fn_8016918C
+    bl Draw2D_SpriteScaledRGBA
     fn_80159BD0_L_8015A0E4:
     addi r28, r28, 0x1
     addi r25, r25, 0x1
@@ -1753,7 +1753,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r5, 0x0
     fmr f1, f30
     fmr f2, f31
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     lwz r3, 0x64(r30)
     cmpwi r3, 0x0
     blt fn_80159BD0_L_8015A678
@@ -1948,7 +1948,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fmr f2, f22
     fmr f4, f21
     fmr f5, f26
-    bl fn_80169334
+    bl Draw2D_SpriteScaledAlpha
     lwz r3, 0x20(r30)
     lwz r0, 0x64(r30)
     add r3, r3, r0
@@ -1966,7 +1966,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r5, 0x0
     fmr f4, f21
     fmr f5, f26
-    bl fn_80169334
+    bl Draw2D_SpriteScaledAlpha
     cmplwi r29, 0x0
     beq fn_80159BD0_L_8015A494
     lfs f1, lbl_806D855C(r2)
@@ -1979,7 +1979,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fnmsubs f2, f0, f21, f22
     li r4, 0x7c5
     li r5, 0x0
-    bl fn_80169334
+    bl Draw2D_SpriteScaledAlpha
     fn_80159BD0_L_8015A494:
     lwz r0, 0x68(r30)
     cmpw r0, r23
@@ -1992,7 +1992,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r5, 0x0
     fmr f4, f21
     fmr f5, f26
-    bl fn_80169334
+    bl Draw2D_SpriteScaledAlpha
     fn_80159BD0_L_8015A4C4:
     lfs f1, lbl_806D8560(r2)
     fmr f3, f26
@@ -2002,7 +2002,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     mr r4, r25
     fadds f2, f0, f31
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     mr r3, r23
     li r4, 0x0
     bl Item_GetDescriptorField0
@@ -2014,7 +2014,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     mr r3, r31
     fadds f2, f0, f31
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     cmplwi r29, 0x0
     beq fn_80159BD0_L_8015A544
     lfs f1, lbl_806D855C(r2)
@@ -2025,7 +2025,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r4, 0x7c5
     fsubs f2, f31, f0
     li r5, 0x0
-    bl fn_801695E0
+    bl Draw2D_SpriteAlpha
     fn_80159BD0_L_8015A544:
     cmplwi r24, 0x0
     beq fn_80159BD0_L_8015A58C
@@ -2043,7 +2043,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     lfs f4, 0x4(r24)
     lfs f5, 0x8(r24)
     creqv 6, 6, 6
-    bl fn_80168B90
+    bl Draw2D_TextF0RGBA
     b fn_80159BD0_L_8015A5B8
     fn_80159BD0_L_8015A58C:
     mr r3, r23
@@ -2056,7 +2056,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     mr r3, r31
     fsubs f2, f31, f0
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     fn_80159BD0_L_8015A5B8:
     mr r3, r23
     li r4, 0x0
@@ -2070,7 +2070,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fsubs f2, f31, f0
     fmr f1, f22
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     mr r3, r23
     li r4, 0x1
     bl fn_8023D938
@@ -2081,7 +2081,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fmr f3, f26
     fsubs f2, f31, f0
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     mr r3, r23
     li r4, 0x2
     bl fn_8023D938
@@ -2092,7 +2092,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     fmr f3, f26
     fadds f2, f0, f31
     creqv 6, 6, 6
-    bl fn_80168D84
+    bl Draw2D_TextF0Alpha
     b fn_80159BD0_L_8015A678
     fn_80159BD0_L_8015A648:
     li r3, 0x0
@@ -2106,7 +2106,7 @@ extern "C" asm void fn_80159BD0(OptionMenu *self, int layer, float x, float y, f
     li r5, 0x0
     fmr f4, f21
     fmr f5, f26
-    bl fn_80169334
+    bl Draw2D_SpriteScaledAlpha
     fn_80159BD0_L_8015A678:
     psq_l f31, 0xe8(r1), 0, 0
     lfd f31, 0xe0(r1)

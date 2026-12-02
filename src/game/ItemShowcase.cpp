@@ -42,7 +42,7 @@ void SpriteHandle_DrawAllLayersThunk2(void);
 void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);
-void fn_80169334(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
+void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 void clCSModel_SetAlpha(ShowModel *m, float alpha);
 void clCSModel_SetColor(ShowModel *m, float r, float g, float b, float alpha);
 void clCSModel_SetRotation(ShowModel *m, float x, float y, float z);
@@ -141,7 +141,7 @@ int ItemShowcase::Update() {
         }
     }
     if (loaded) {
-        fn_80169334(0, lbl_806DAC18, lbl_806DAC1C, lbl_806DAC20, lbl_806DAC20, glow, 0xBFF, 0);
+        Draw2D_SpriteScaledAlpha(0, lbl_806DAC18, lbl_806DAC1C, lbl_806DAC20, lbl_806DAC20, glow, 0xBFF, 0);
     }
     if (model != 0) {
         clCSModel_SetAlpha(model, alpha);

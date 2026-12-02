@@ -149,7 +149,7 @@ void ResCtrl_Clear(ResCtrl *ctrl);
 void SpriteAnimParamBlock_Reload(Sprite **group, int id);
 void fn_8023CEB4(clIndicator *ind);
 void fn_8023CFD4(clIndicator *ind);
-void fn_801F9014(TextMgr *text, const void *data, ...);
+void TexMgr_SetTextureW(TextMgr *text, const void *data, ...);
 void TexMgr_SetScale(TextMgr *text, float sx, float sy);
 int GetCoinMilage(void *pd);
 const char *get_title_name_global(void *mgr);

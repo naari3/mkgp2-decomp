@@ -25,7 +25,7 @@ extern const float lbl_806D8A0C;
 extern void SpriteHandle_DrawOnce(ResCtrl *r, void *dst);
 }
 
-extern "C" void fn_801696E4(void *dst, int id, float x, float y, float w, unsigned int flags) {
+extern "C" void Draw2D_SpriteRotated(void *dst, int id, float x, float y, float w, unsigned int flags) {
     if (id < 0) {
         return;
     }

@@ -35,7 +35,7 @@
 | `fn_801E435C` | game/fn_801DEF94 | 99.48 | 70 | 68 | 99.48 -> 99.34 | single-expr | [ResizeEnd] single expr: ptr -> (it.ptr) |
 | `fn_8019F5BC` | game/sprite/fn_8019F5BC | 97.67 | 86 | 78 | 97.67 -> 97.74 | inline-to-named-locals | SpriteAnim_ScaleTranslate@1455 subst front |
 | `Card_VerifyChecksum` | game/CardSaveData_Parser | 96.38 | 84 | 82 | 96.38 -> 96.49 | index-for-walk | expected -> lbl_806D34A4[j] |
-| `DrawResult__19clCSSceneAccoladeTAFf` | game/anon_8021BC44_nm1 | 98.88 | 100 | 86 | 98.32 -> 98.32 | arg-order-prototype | fn_801695E0 order [3, 4, 5, 0, 1, 2] |
+| `DrawResult__19clCSSceneAccoladeTAFf` | game/anon_8021BC44_nm1 | 98.88 | 100 | 86 | 98.32 -> 98.32 | arg-order-prototype | Draw2D_SpriteAlpha order [3, 4, 5, 0, 1, 2] |
 | `fn_801D92D0` | game/fn_801D92D0 | 90.39 | 112 | 108 | 90.39 -> 89.83 | single-expr | single expr: mode -> (entry->mode) |
 | `ranking_display` | game/ranking_display | 96.10 | 130 | 128 | 96.09 -> 96.09 | inline-to-named-locals | SetTrack@1198 subst front |
 | `HSD_LObjSetupInit` | sysdolphin/baselib/lobj_nm1 | 98.28 | 134 | 133 | 98.14 -> 97.94 | single-expr | [setup_spot_lightobj] single expr: spot_func -> (lobj->u.spot.spot_func) |

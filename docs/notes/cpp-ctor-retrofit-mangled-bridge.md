@@ -1953,7 +1953,7 @@ c21_p20: BootDispatcher pool experiment owns .rodata802E8F48..802E9650 with exac
 ## c21_p26_20261108
 Source: Codex worker c21_p26_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c21_p26 Scene_8015B790: pool ownership already complete (rodata836B100%); no missing functions. Baseline98.79371 is 1148B, not target1144B: existing fp_contract off breaks target font-position fmadds into fmuls+fadds, causing extabindex91.66667. Removing it restores size/EH and exact font math but score98.496506; only icon index/base r4/r0 and lwz/fneg/f6 scheduling remain. Named index/negative-angle locals and a pool+index inline drawing helper both instruction-invariant. Retained baseline with canonical fn_80169040 pointer/unsigned-flags declaration only; no native gain or split rescue.
+c21_p26 Scene_8015B790: pool ownership already complete (rodata836B100%); no missing functions. Baseline98.79371 is 1148B, not target1144B: existing fp_contract off breaks target font-position fmadds into fmuls+fadds, causing extabindex91.66667. Removing it restores size/EH and exact font math but score98.496506; only icon index/base r4/r0 and lwz/fneg/f6 scheduling remain. Named index/negative-angle locals and a pool+index inline drawing helper both instruction-invariant. Retained baseline with canonical Draw2D_SpriteScaledRotAlpha pointer/unsigned-flags declaration only; no native gain or split rescue.
 
 ## c21_p41_20261108
 Source: Codex worker c21_p41_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

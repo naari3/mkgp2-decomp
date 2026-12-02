@@ -89,12 +89,12 @@ void clStream_setVolume(int ch, int vol);
 void CardBrowse_DrawBasicData(OptionMenu *self, int layer, float x, float y, float alpha);
 void fn_801678FC(int layer, float r, float g, float b, float a);
 #ifdef __MWERKS__
-void fn_801698B4(int layer, int id, int flag, float x, float y);
+void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801698B4(int, int, float, float, int);
-static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { fn_801698B4(layer, id, x, y, flag); }
-#define fn_801698B4 fn_801698B4_Reordered
+extern void Draw2D_Sprite(int, int, float, float, int);
+static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { Draw2D_Sprite(layer, id, x, y, flag); }
+#define Draw2D_Sprite fn_801698B4_Reordered
 #endif
 unsigned char clStream_IsPlaying(int ch);
 int fn_801932F8(void);
@@ -120,17 +120,17 @@ extern struct InputState *g_pInputState;
 extern const float lbl_806D83C4;
 extern const float lbl_806D83C8;
 const char *GetTextureByIdAndLang(int id, int lang);
-int fn_80167744(int digit, float v);
-void fn_80168798(int layer, const void *s, float x, float y, float a, ...);
-void fn_80168D84(int layer, const void *s, float x, float y, float a, ...);
-void fn_80169334(int layer, float x, float y, float sx, float sy, float a, int id, int f);
+int Time_GetDigit(int digit, float v);
+void Draw2D_TextF1Alpha(int layer, const void *s, float x, float y, float a, ...);
+void Draw2D_TextF0Alpha(int layer, const void *s, float x, float y, float a, ...);
+void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float a, int id, int f);
 #ifdef __MWERKS__
-void fn_801695E0(int layer, int id, int f, float x, float y, float a);
+void Draw2D_SpriteAlpha(int layer, int id, int f, float x, float y, float a);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801695E0(int, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(int layer, int id, int f, float x, float y, float a) { fn_801695E0(layer, id, x, y, a, f); }
-#define fn_801695E0 fn_801695E0_Reordered
+extern void Draw2D_SpriteAlpha(int, int, float, float, float, int);
+static inline void fn_801695E0_Reordered(int layer, int id, int f, float x, float y, float a) { Draw2D_SpriteAlpha(layer, id, x, y, a, f); }
+#define Draw2D_SpriteAlpha fn_801695E0_Reordered
 #endif
 int isJapanese(void);
 extern const float lbl_806D83CC;
@@ -157,7 +157,7 @@ extern const float lbl_806D8430;
 extern const float lbl_806D8434;
 extern const float lbl_806D843C;
 extern unsigned int lbl_806D8448;
-void fn_80168404(int layer, const void *s, float x, float y, float sx, float sy, float a, ...);
+void Draw2D_TextF1ScaledAlpha(int layer, const void *s, float x, float y, float sx, float sy, float a, ...);
 extern const float lbl_806D8454;
 extern const float lbl_806D8458;
 extern const float lbl_806D845C;
@@ -186,14 +186,14 @@ extern int Item_GetDescriptorFieldC(int);
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
 extern ItemColor *fn_8013BEC8(int);
-void fn_80168B90(int layer, const void *s, float x, float y, float r, float g, float b, float a, ...);
+void Draw2D_TextF0RGBA(int layer, const void *s, float x, float y, float r, float g, float b, float a, ...);
 #ifdef __MWERKS__
-void fn_8016918C(int layer, int id, int f, float x, float y, float sx, float sy, float r, float g, float b, float a);
+void Draw2D_SpriteScaledRGBA(int layer, int id, int f, float x, float y, float sx, float sy, float r, float g, float b, float a);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_8016918C(int, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(int layer, int id, int f, float x, float y, float sx, float sy, float r, float g, float b, float a) { fn_8016918C(layer, id, x, y, sx, sy, r, g, b, a, f); }
-#define fn_8016918C fn_8016918C_Reordered
+extern void Draw2D_SpriteScaledRGBA(int, int, float, float, float, float, float, float, float, float, int);
+static inline void fn_8016918C_Reordered(int layer, int id, int f, float x, float y, float sx, float sy, float r, float g, float b, float a) { Draw2D_SpriteScaledRGBA(layer, id, x, y, sx, sy, r, g, b, a, f); }
+#define Draw2D_SpriteScaledRGBA fn_8016918C_Reordered
 #endif
 extern const char *Item_GetLocalizedVariantText(int, int);
 extern const char *Item_GetLocalizedName(int);
@@ -261,7 +261,7 @@ void fn_8013C6EC(void *,float,float,float);
 void fn_8013C7B0(void *,float,float);
 void fn_8013C91C(void *);
 void PreviewModel_Queue(void *,int);
-void fn_80167C60(int,const void *,float,float,float,...);
+void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);
 struct RankLog;
 const char *get_title_name_global(RankLog *log);
 extern unsigned int lbl_806D10A0;
@@ -399,26 +399,26 @@ static inline void DrawPage(OptionMenu *self, int page, int layer, float x, floa
     }
 }
 
-/* Same C symbol as fn_801695E0(layer, id, x, y, alpha, flag), declared with the
+/* Same C symbol as Draw2D_SpriteAlpha(layer, id, x, y, alpha, flag), declared with the
  * floats before the id. GPR and FPR arguments are numbered separately, so the
  * registers are identical; only the evaluation order changes (the target
  * evaluates x/y/alpha before the id). The real prototype is probably
  * float-first. See docs/regalloc_patterns.md section 74. */
 #ifdef __MWERKS__ /* same registers as the declaration above, another argument order in the source */
-namespace alt { extern "C" void fn_801695E0(int, float, float, float, int, int); }
+namespace alt { extern "C" void Draw2D_SpriteAlpha(int, float, float, float, int, int); }
 #else
-namespace alt { static inline void fn_801695E0(int layer, float x, float y, float a, int id, int f) { ::fn_801695E0(layer, id, f, x, y, a); } }
+namespace alt { static inline void Draw2D_SpriteAlpha(int layer, float x, float y, float a, int id, int f) { ::Draw2D_SpriteAlpha(layer, id, f, x, y, a); } }
 #endif
 static inline void DrawSpriteScaled(int layer, int id, float x, float y, float scale, float alpha)
 {
-    fn_80169334(layer, x, y, scale, scale, alpha, id, 0);
+    Draw2D_SpriteScaledAlpha(layer, x, y, scale, scale, alpha, id, 0);
 }
 
 static inline void DrawDigits(int layer, signed char *digits, float x, float y, float alpha)
 {
     int i;
     for (i = 0; i < 3; i++) {
-        alt::fn_801695E0(layer, 64.0f * i + x, y, alpha, digits[i] + 0x3F7, 0);
+        alt::Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + 0x3F7, 0);
     }
 }
 
@@ -652,17 +652,17 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     int count, i;
     const char *title;
     if (isJapanese() == 1) {
-        fn_80168798(layer, (const char *)lbl_806D8574, 388.0f+x, 112.0f+y, alpha);
-        fn_80168D84(layer, (const char *)lbl_806D83E4, 436.0f+x, 114.0f+y, alpha);
+        Draw2D_TextF1Alpha(layer, (const char *)lbl_806D8574, 388.0f+x, 112.0f+y, alpha);
+        Draw2D_TextF0Alpha(layer, (const char *)lbl_806D83E4, 436.0f+x, 114.0f+y, alpha);
     } else {
-        fn_80168798(layer, "\212\356\226{\203f\201[\203^", 35.0f+x, rowOrigin.y=112.0f+y, alpha);
-        fn_80168798(layer, (const char *)lbl_806D8574, 366.0f+x, rowOrigin.y, alpha);
-        fn_80168D84(layer, (const char *)lbl_806D83F0, 436.0f+x, 114.0f+y, alpha);
+        Draw2D_TextF1Alpha(layer, "\212\356\226{\203f\201[\203^", 35.0f+x, rowOrigin.y=112.0f+y, alpha);
+        Draw2D_TextF1Alpha(layer, (const char *)lbl_806D8574, 366.0f+x, rowOrigin.y, alpha);
+        Draw2D_TextF0Alpha(layer, (const char *)lbl_806D83F0, 436.0f+x, 114.0f+y, alpha);
     }
     const char *texture = GetTextureByIdAndLang(0x46,-1);
-    fn_80168D84(layer, texture, 30.0f+x, tp.y=156.0f+y, alpha);
+    Draw2D_TextF0Alpha(layer, texture, 30.0f+x, tp.y=156.0f+y, alpha);
     texture = fn_8013C26C(self->texture,-1);
-    fn_80168798(layer, texture, 34.0f+x, nameY=184.0f+y, alpha);
+    Draw2D_TextF1Alpha(layer, texture, 34.0f+x, nameY=184.0f+y, alpha);
     fn_8013C7B0(self->preview,140.0f+x,370.0f+y);
     fn_8013C5FC(self->preview,-0.13962634f);
     fn_8013C674(self->preview,0.17453292f);
@@ -672,29 +672,29 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     PreviewModel_Queue(self->preview,layer);
     texture=GetTextureByIdAndLang(0x44,-1);
     imageX=268.0f+x;
-    fn_80168D84(layer,texture,imageX,tp.y,alpha);
+    Draw2D_TextF0Alpha(layer,texture,imageX,tp.y,alpha);
     nameX=388.0f+x;
-    fn_80167C60(layer,self->target,nameX,152.0f+y,alpha);
-    fn_80168D84(layer,GetTextureByIdAndLang(0x45,-1),imageX,188.0f+y,alpha);
+    Draw2D_WTextF1Alpha(layer,self->target,nameX,152.0f+y,alpha);
+    Draw2D_TextF0Alpha(layer,GetTextureByIdAndLang(0x45,-1),imageX,188.0f+y,alpha);
     RankLog *global=GetRankLog();
     title=(const char *)lbl_806D859C;
     if (global) title=get_title_name_global(global);
     if (isJapanese()==1)
-        fn_80168404(layer,title,nameX,nameY,1.0f,1.0f,alpha);
+        Draw2D_TextF1ScaledAlpha(layer,title,nameX,nameY,1.0f,1.0f,alpha);
     else
-        fn_80168404(layer,title,nameX,nameY,0.9f,1.0f,alpha);
-    fn_80168D84(layer,GetTextureByIdAndLang(0x48,-1),imageX,220.0f+y,alpha);
+        Draw2D_TextF1ScaledAlpha(layer,title,nameX,nameY,0.9f,1.0f,alpha);
+    Draw2D_TextF0Alpha(layer,GetTextureByIdAndLang(0x48,-1),imageX,220.0f+y,alpha);
     count=self->target->count-1;
     count=count & (((unsigned int)count >> 31)-1);
-    fn_80168798(layer,GetTextureByIdAndLang(0x49,-1),nameX,216.0f+y,alpha,count);
+    Draw2D_TextF1Alpha(layer,GetTextureByIdAndLang(0x49,-1),nameX,216.0f+y,alpha,count);
     rowOrigin.x=435.0f+x;
-    fn_801695E0(layer,0x643,0,rowOrigin.x,256.0f+y,alpha);
+    Draw2D_SpriteAlpha(layer,0x643,0,rowOrigin.x,256.0f+y,alpha);
     if (self->toggle) {
-        fn_801695E0(layer,0x67D,0,301.0f+x,rowY=308.0f+y,alpha);
-        fn_801695E0(layer,0x67C,0,444.0f+x,rowY,alpha);
+        Draw2D_SpriteAlpha(layer,0x67D,0,301.0f+x,rowY=308.0f+y,alpha);
+        Draw2D_SpriteAlpha(layer,0x67C,0,444.0f+x,rowY,alpha);
     } else {
-        fn_801695E0(layer,0x67B,0,301.0f+x,rowY=308.0f+y,alpha);
-        fn_801695E0(layer,0x67E,0,444.0f+x,rowY,alpha);
+        Draw2D_SpriteAlpha(layer,0x67B,0,301.0f+x,rowY=308.0f+y,alpha);
+        Draw2D_SpriteAlpha(layer,0x67E,0,444.0f+x,rowY,alpha);
     }
     OptionDrawPanel *panel=self->panel38;
     if(layer>=0 && layer<8)panel->layer=layer;
@@ -702,20 +702,20 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     self->panel38->alpha=alpha;
     self->panel38->Draw();
     rowY=356.0f+y;
-    fn_801695E0(layer,0x642,0,rowOrigin.x,rowY,alpha);
+    Draw2D_SpriteAlpha(layer,0x642,0,rowOrigin.x,rowY,alpha);
     rowOrigin.y=33.0f+rowY;
     positions=optionPositions;
     for(i=0;i<5;i++,positions++) {
         if(self->selection==i)
-            fn_801695E0(layer,0x676+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
+            Draw2D_SpriteAlpha(layer,0x676+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
         else
-            fn_801695E0(layer,0x671+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
+            Draw2D_SpriteAlpha(layer,0x671+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
     }
     if(self->fade50<60.0f) {
         texture=GetTextureByIdAndLang(0x4B,-1);
-        fn_80168B90(layer,texture,428.0f+x,rowY,1.0f,0.0f,0.0f,alpha);
+        Draw2D_TextF0RGBA(layer,texture,428.0f+x,rowY,1.0f,0.0f,0.0f,alpha);
     } else if(isJapanese()==0)
-        fn_80168D84(layer,"\211\271\227\312\202\360\225\317\215X\202\305\202\253\202\334\202\267\201B",428.0f+x,rowY,alpha);
+        Draw2D_TextF0Alpha(layer,"\211\271\227\312\202\360\225\317\215X\202\305\202\253\202\334\202\267\201B",428.0f+x,rowY,alpha);
     panel=self->panel3C;
     if(layer>=0 && layer<8)panel->layer=layer;
     panel=self->panel3C;panel->x=526.0f+x;panel->y=388.0f+y;
@@ -730,7 +730,7 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
             pulseScale=1.0f+(t-10.0f)/10.0f;
             pulseAlpha=1.0f-(t-10.0f)/10.0f;
         }
-        fn_80169334(layer, rowOrigin.x+optionPositions[self->selection], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
+        Draw2D_SpriteScaledAlpha(layer, rowOrigin.x+optionPositions[self->selection], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
         t=self->fade54;
         if(t>5.0f) {
             if(t<15.0f) {
@@ -741,7 +741,7 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
                 pulseScale=1.0f+(t-15.0f)/10.0f;
                 pulseAlpha=1.0f-(t-15.0f)/10.0f;
             }
-            fn_80169334(layer, rowOrigin.x+optionPositions[self->selection], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
+            Draw2D_SpriteScaledAlpha(layer, rowOrigin.x+optionPositions[self->selection], rowOrigin.y, pulseScale, pulseScale, pulseAlpha*alpha, 0x67F, 0);
         }
     }
 }
@@ -752,14 +752,14 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
     float rowY2;
 
     if (isJapanese() == 1) {
-        fn_80168D84(layer, "Number of item(s) received %02d/%d", 35.0f + x, rowY = 112.0f + y, alpha, self->count, 0x3c);
-        fn_80168798(layer, lbl_806D84D8, 388.0f + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83E4, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF0Alpha(layer, "Number of item(s) received %02d/%d", 35.0f + x, rowY = 112.0f + y, alpha, self->count, 0x3c);
+        Draw2D_TextF1Alpha(layer, lbl_806D84D8, 388.0f + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83E4, 436.0f + x, 114.0f + y, alpha);
     } else {
-        fn_80168798(layer, "\203A\203C\203e\203\200\212l\223\276\220\224%02d", 35.0f + x, rowY = 112.0f + y, alpha, self->count);
-        fn_80168D84(layer, "\201^%d\214\302\222\206", (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, 0x3c);
-        fn_80168798(layer, lbl_806D84D8, 366.0f + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83F0, 436.0f + x, rowY2, alpha);
+        Draw2D_TextF1Alpha(layer, "\203A\203C\203e\203\200\212l\223\276\220\224%02d", 35.0f + x, rowY = 112.0f + y, alpha, self->count);
+        Draw2D_TextF0Alpha(layer, "\201^%d\214\302\222\206", (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, 0x3c);
+        Draw2D_TextF1Alpha(layer, lbl_806D84D8, 366.0f + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83F0, 436.0f + x, rowY2, alpha);
     }
     int idx;
     int j;
@@ -771,28 +771,28 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
         for (j = 0; j < 12; j++) {
             idx = i * 12 + j;
             float cx = x + (46.0f * j + 65.0f);
-            fn_801695E0(layer, 0x7cf, 0, cx, cy, alpha);
+            Draw2D_SpriteAlpha(layer, 0x7cf, 0, cx, cy, alpha);
             int id = PlayerData_GetUnlockedItemIdByIndex_U8(idx);
             special = Item_IsSpecial(id);
             if (i == page) {
                 if (self->value != idx) {
                     if (self->target->unlocked[idx]) {
-                        fn_80169334(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetDescriptorField0(id, 0), 0);
+                        Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetDescriptorField0(id, 0), 0);
                         if (special) {
-                            fn_80169334(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha, 0x7c5, 0);
+                            Draw2D_SpriteScaledAlpha(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha, 0x7c5, 0);
                         }
                     } else {
-                        fn_80169334(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetDescriptorField0(0, 0), 0);
+                        Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetDescriptorField0(0, 0), 0);
                     }
                 }
             } else {
                 if (self->target->unlocked[idx]) {
-                    fn_8016918C(layer, Item_GetDescriptorField0(id, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                    Draw2D_SpriteScaledRGBA(layer, Item_GetDescriptorField0(id, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                     if (special) {
-                        fn_8016918C(layer, 0x7c5, 0, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                        Draw2D_SpriteScaledRGBA(layer, 0x7c5, 0, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                     }
                 } else {
-                    fn_8016918C(layer, Item_GetDescriptorField0(0, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                    Draw2D_SpriteScaledRGBA(layer, Item_GetDescriptorField0(0, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                 }
             }
         }
@@ -805,9 +805,9 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
                     float rx = 46.0f * j + 65.0f;
                     float ry = 34.0f * i + 155.0f;
                     if (i == page) {
-                        fn_8016918C(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, alpha);
+                        Draw2D_SpriteScaledRGBA(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, alpha);
                     } else {
-                        fn_8016918C(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                        Draw2D_SpriteScaledRGBA(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                     }
                 }
             }
@@ -816,7 +816,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
     float py;
     float px = 317.0f + x;
     py = 368.0f + y;
-    fn_801695E0(layer, 0x641, 0, px, py, alpha);
+    Draw2D_SpriteAlpha(layer, 0x641, 0, px, py, alpha);
     if (self->value >= 0) {
         float selX;
         float selY;
@@ -868,30 +868,30 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
         }
         cx2 = x + selX;
         cy2 = y + selY;
-        fn_80169334(layer, cx2, cy2, sx, sy, alpha, 0x7cf, 0);
+        Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7cf, 0);
         if (self->target->unlocked[self->value]) {
-            fn_80169334(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(id, 0), 0);
+            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(id, 0), 0);
             if (special) {
-                fn_80169334(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, 0x7c5, 0);
+                Draw2D_SpriteScaledAlpha(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, 0x7c5, 0);
             }
             if (self->equipped == id) {
-                fn_80169334(layer, cx2, cy2, sx, sy, alpha, 0x7d3, 0);
+                Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7d3, 0);
             }
-            fn_801695E0(layer, spr, 0, px - 104.0f, 1.0f + py, alpha);
-            fn_801695E0(layer, Item_GetDescriptorField0(id, 0), 0, px - 40.0f, 8.0f + py, alpha);
+            Draw2D_SpriteAlpha(layer, spr, 0, px - 104.0f, 1.0f + py, alpha);
+            Draw2D_SpriteAlpha(layer, Item_GetDescriptorField0(id, 0), 0, px - 40.0f, 8.0f + py, alpha);
             if (special) {
-                fn_801695E0(layer, 0x7c5, 0, px - 20.0f, py - 6.0f, alpha);
+                Draw2D_SpriteAlpha(layer, 0x7c5, 0, px - 20.0f, py - 6.0f, alpha);
             }
             if (col) {
-                fn_80168B90(layer, Item_GetLocalizedName(id), px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha);
+                Draw2D_TextF0RGBA(layer, Item_GetLocalizedName(id), px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha);
             } else {
-                fn_80168D84(layer, Item_GetLocalizedName(id), px - 192.0f, py - 29.0f, alpha);
+                Draw2D_TextF0Alpha(layer, Item_GetLocalizedName(id), px - 192.0f, py - 29.0f, alpha);
             }
-            fn_80168D84(layer, Item_GetLocalizedVariantText(id, 0), tx = 12.0f + px, py - 25.0f, alpha);
-            fn_80168D84(layer, Item_GetLocalizedVariantText(id, 1), tx, py - 3.0f, alpha);
-            fn_80168D84(layer, Item_GetLocalizedVariantText(id, 2), tx, 19.0f + py, alpha);
+            Draw2D_TextF0Alpha(layer, Item_GetLocalizedVariantText(id, 0), tx = 12.0f + px, py - 25.0f, alpha);
+            Draw2D_TextF0Alpha(layer, Item_GetLocalizedVariantText(id, 1), tx, py - 3.0f, alpha);
+            Draw2D_TextF0Alpha(layer, Item_GetLocalizedVariantText(id, 2), tx, 19.0f + py, alpha);
         } else {
-            fn_80169334(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(0, 0), 0);
+            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(0, 0), 0);
         }
     }
 }
@@ -901,13 +901,13 @@ extern "C" void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float 
     float rowY;
 
     if (isJapanese() == 1) {
-        fn_80168D84(layer, "Grand Prix mode", lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
-        fn_80168798(layer, lbl_806D84AC, lbl_806D83D4 + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83E4, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
+        Draw2D_TextF0Alpha(layer, "Grand Prix mode", lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D84AC, lbl_806D83D4 + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83E4, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
     } else {
-        fn_80168798(layer, "\203O\203\211\203\223\203v\203\212\203\202\201[\203h\201@\203f\201[\203^", lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
-        fn_80168798(layer, lbl_806D84AC, lbl_806D83EC + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83F0, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
+        Draw2D_TextF1Alpha(layer, "\203O\203\211\203\223\203v\203\212\203\202\201[\203h\201@\203f\201[\203^", lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D84AC, lbl_806D83EC + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83F0, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
     }
     float colX = lbl_806D84B0 + x;
     float baseY = lbl_806D84B4 + y;
@@ -915,50 +915,50 @@ extern "C" void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float 
     for (int i = 0; i < 6; i++) {
         float lineY = lbl_806D842C * i + baseY;
         if ((self->flags[i] & 0x1F) == 0x1F) {
-            fn_801695E0(layer, 0x665, 0, colX, lineY, alpha);
-            fn_801695E0(layer, 0x666, 0, lbl_806D84B8 + colX, lineY, alpha);
+            Draw2D_SpriteAlpha(layer, 0x665, 0, colX, lineY, alpha);
+            Draw2D_SpriteAlpha(layer, 0x666, 0, lbl_806D84B8 + colX, lineY, alpha);
         } else {
             if (i < 5 && (self->flags[i] & 0xF) != 0xF) {
                 allSet = 0;
             }
-            fn_801695E0(layer, 0x667, 0, colX, lineY, alpha);
-            fn_801695E0(layer, 0x668, 0, lbl_806D84B8 + colX, lineY, alpha);
+            Draw2D_SpriteAlpha(layer, 0x667, 0, colX, lineY, alpha);
+            Draw2D_SpriteAlpha(layer, 0x668, 0, lbl_806D84B8 + colX, lineY, alpha);
         }
         if (i == 5 && !allSet) {
-            fn_801695E0(layer, 0x66F, 0, colX - lbl_806D84BC, lineY - lbl_806D84C0, alpha);
+            Draw2D_SpriteAlpha(layer, 0x66F, 0, colX - lbl_806D84BC, lineY - lbl_806D84C0, alpha);
         } else {
-            fn_801695E0(layer, i + 0x669, 0, colX - lbl_806D84BC, lineY - lbl_806D84C0, alpha);
+            Draw2D_SpriteAlpha(layer, i + 0x669, 0, colX - lbl_806D84BC, lineY - lbl_806D84C0, alpha);
             if ((self->rule & 1) == 1) {
-                fn_801695E0(layer, 0x670, 0, colX - lbl_806D84C4, lbl_806D84C8 + lineY, alpha);
+                Draw2D_SpriteAlpha(layer, 0x670, 0, colX - lbl_806D84C4, lbl_806D84C8 + lineY, alpha);
             }
         }
         float iconY = lbl_806D84CC + lineY;
         float markY = lbl_806D84D0 + lineY;
         for (int j = 0; j < 4; j++) {
             if (i == 5 && !allSet) {
-                fn_801695E0(layer, j + 0x65A, 0, colX + optionIconX[j], iconY, alpha);
+                Draw2D_SpriteAlpha(layer, j + 0x65A, 0, colX + optionIconX[j], iconY, alpha);
             } else {
                 if (j < 1 || (self->flags[i] & (1 << (j - 1)))) {
-                    fn_801695E0(layer, j + 0x65F, 0, colX + optionIconX[j], iconY, alpha);
+                    Draw2D_SpriteAlpha(layer, j + 0x65F, 0, colX + optionIconX[j], iconY, alpha);
                 } else {
-                    fn_801695E0(layer, j + 0x65A, 0, colX + optionIconX[j], iconY, alpha);
+                    Draw2D_SpriteAlpha(layer, j + 0x65A, 0, colX + optionIconX[j], iconY, alpha);
                 }
                 if (self->flags[i] & (1 << j)) {
-                    fn_801695E0(layer, 0x664, 0, colX + optionMarkX[j], markY, alpha);
+                    Draw2D_SpriteAlpha(layer, 0x664, 0, colX + optionMarkX[j], markY, alpha);
                 }
             }
         }
         if (self->rule < 2) {
             if ((self->flags[i] & 0xF) == 0xF) {
-                fn_801695E0(layer, 0x663, 0, colX + optionIconX[4], iconY, alpha);
+                Draw2D_SpriteAlpha(layer, 0x663, 0, colX + optionIconX[4], iconY, alpha);
                 if (self->flags[i] & 0x10) {
-                    fn_801695E0(layer, 0x664, 0, colX + optionMarkX[4], markY, alpha);
+                    Draw2D_SpriteAlpha(layer, 0x664, 0, colX + optionMarkX[4], markY, alpha);
                 }
             } else {
-                fn_801695E0(layer, 0x65E, 0, colX + optionIconX[4], iconY, alpha);
+                Draw2D_SpriteAlpha(layer, 0x65E, 0, colX + optionIconX[4], iconY, alpha);
             }
         } else {
-            fn_801695E0(layer, 0x680, 0, lbl_806D84D4 + colX, lineY, alpha);
+            Draw2D_SpriteAlpha(layer, 0x680, 0, lbl_806D84D4 + colX, lineY, alpha);
         }
     }
 }
@@ -973,26 +973,26 @@ extern "C" void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, 
 
     if (isJapanese() == 1) {
         float rowY;
-        fn_80168D84(layer, "Versus race result", 35.0f + x, rowY = 112.0f + y, alpha);
-        fn_80168798(layer, lbl_806D8450, 388.0f + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83E4, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF0Alpha(layer, "Versus race result", 35.0f + x, rowY = 112.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D8450, 388.0f + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83E4, 436.0f + x, 114.0f + y, alpha);
     } else {
         float rowY;
-        fn_80168798(layer, "\221\316\220\355\220\254\220\321\201@\203f\201[\203^", 35.0f + x, rowY = 112.0f + y, alpha);
-        fn_80168798(layer, lbl_806D8450, 366.0f + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83F0, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, "\221\316\220\355\220\254\220\321\201@\203f\201[\203^", 35.0f + x, rowY = 112.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D8450, 366.0f + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83F0, 436.0f + x, 114.0f + y, alpha);
     }
     rowY = 184.0f + y;
     DrawDigits(layer, self->digitsA, 100.0f + x, rowY, alpha);
     DrawDigits(layer, self->digitsB, 388.0f + x, rowY, alpha);
     if (isJapanese() == 1) {
         float rowY;
-        fn_80168798(layer, lbl_806D8468, 272.0f + x, rowY = 204.0f + y, alpha);
-        fn_80168798(layer, lbl_806D8474, 560.0f + x, rowY, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D8468, 272.0f + x, rowY = 204.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D8474, 560.0f + x, rowY, alpha);
     } else {
         float rowY;
-        fn_80168798(layer, lbl_806D847C, 272.0f + x, rowY = 204.0f + y, alpha);
-        fn_80168798(layer, lbl_806D8480, 560.0f + x, rowY, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D847C, 272.0f + x, rowY = 204.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D8480, 560.0f + x, rowY, alpha);
     }
     colX = 35.0f + x;
     gridY = 232.0f + y;
@@ -1026,19 +1026,19 @@ extern "C" void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, 
                 }
             }
         }
-        fn_801695E0(layer, id, 0, px, py, alpha);
+        Draw2D_SpriteAlpha(layer, id, 0, px, py, alpha);
     }
     if (isJapanese() == 1) {
         float rowY;
-        fn_80168404(layer, "Versus Race count %03d", 56.0f + x, rowY = 392.0f + y, 0.7f, 1.0f, alpha,
+        Draw2D_TextF1ScaledAlpha(layer, "Versus Race count %03d", 56.0f + x, rowY = 392.0f + y, 0.7f, 1.0f, alpha,
                     self->wins + self->losses);
-        fn_80168404(layer, "Number of Wins %03d", 368.0f + x, rowY, 0.7f, 1.0f, alpha, self->wins);
+        Draw2D_TextF1ScaledAlpha(layer, "Number of Wins %03d", 368.0f + x, rowY, 0.7f, 1.0f, alpha, self->wins);
     } else {
         float rowY;
-        fn_80168798(layer, "\221\316\220\355\203\214\201[\203X\220\224", 56.0f + x, rowY = 392.0f + y, alpha);
-        fn_80168798(layer, lbl_806D8498, 248.0f + x, rowY, alpha, self->wins + self->losses);
-        fn_80168798(layer, "\227D\217\237\211\361\220\224", 368.0f + x, rowY, alpha);
-        fn_80168798(layer, lbl_806D84A4, 512.0f + x, rowY, alpha, self->wins);
+        Draw2D_TextF1Alpha(layer, "\221\316\220\355\203\214\201[\203X\220\224", 56.0f + x, rowY = 392.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D8498, 248.0f + x, rowY, alpha, self->wins + self->losses);
+        Draw2D_TextF1Alpha(layer, "\227D\217\237\211\361\220\224", 368.0f + x, rowY, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D84A4, 512.0f + x, rowY, alpha, self->wins);
     }
 }
 
@@ -1055,14 +1055,14 @@ extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float
 
     if (isJapanese() == 1) {
         float rowY;
-        fn_80168D84(layer, "Time attack record", 35.0f + x, rowY = 112.0f + y, alpha);
-        fn_80168798(layer, lbl_806D83D8, 388.0f + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83E4, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF0Alpha(layer, "Time attack record", 35.0f + x, rowY = 112.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D83D8, 388.0f + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83E4, 436.0f + x, 114.0f + y, alpha);
     } else {
         float rowY;
-        fn_80168798(layer, "\203^\203C\203\200\203A\203^\203b\203N\201@\203f\201[\203^", 35.0f + x, rowY = 112.0f + y, alpha);
-        fn_80168798(layer, lbl_806D83D8, 366.0f + x, rowY, alpha);
-        fn_80168D84(layer, lbl_806D83F0, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, "\203^\203C\203\200\203A\203^\203b\203N\201@\203f\201[\203^", 35.0f + x, rowY = 112.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D83D8, 366.0f + x, rowY, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83F0, 436.0f + x, 114.0f + y, alpha);
     }
     bx = 80.0f + x;
     by = 238.0f + y;
@@ -1070,32 +1070,32 @@ extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float
         px = 60.0f + (120.0f * (float)i + bx);
         DrawSpriteScaled(layer, 0x7db, px, by, 0.85f, alpha);
         if (self->time[i] > 0.0f) {
-            fn_801695E0(layer, 0x7dc, 0, px - 14.0f, by - 52.0f, alpha);
-            fn_801695E0(layer, i + 0x7dd, 0, 33.0f + px, by - 52.0f, alpha);
+            Draw2D_SpriteAlpha(layer, 0x7dc, 0, px - 14.0f, by - 52.0f, alpha);
+            Draw2D_SpriteAlpha(layer, i + 0x7dd, 0, 33.0f + px, by - 52.0f, alpha);
             DrawSpriteScaled(layer, self->course[i] + 0x76c, px - 1.0f, by - 15.0f, 0.5f, alpha);
             if (self->kind[i] == 2) {
                 DrawSpriteScaled(layer, 0x7b0, 30.0f + px, by - 5.0f, 0.4f, alpha);
             }
-            alt::fn_801695E0(layer, px - 1.0f,
+            alt::Draw2D_SpriteAlpha(layer, px - 1.0f,
                         15.0f + by, alpha, 0x7e4 + self->course[i] * 2 + self->mode[i], 0);
             if (self->isNew[i] != 0) {
                 if (isJapanese() == 1) {
-                    fn_80168D84(layer, GetTextureByIdAndLang(0x39, -1), px - 28.0f, 32.0f + by,
+                    Draw2D_TextF0Alpha(layer, GetTextureByIdAndLang(0x39, -1), px - 28.0f, 32.0f + by,
                                 alpha);
                 } else {
-                    fn_80168D84(layer, GetTextureByIdAndLang(0x39, -1), px - 10.0f, 32.0f + by,
+                    Draw2D_TextF0Alpha(layer, GetTextureByIdAndLang(0x39, -1), px - 10.0f, 32.0f + by,
                                 alpha);
                 }
             }
             dy = 48.0f + by;
             px -= 32.0f;
             for (j = 0; j < 8; j++) {
-                fn_801695E0(layer, fn_80167744(7 - j, self->time[i]) + 0x1ecd, 0, 10.0f * (float)j + px, dy,
+                Draw2D_SpriteAlpha(layer, Time_GetDigit(7 - j, self->time[i]) + 0x1ecd, 0, 10.0f * (float)j + px, dy,
                             alpha);
             }
         } else {
-            fn_80168D84(layer, lbl_806D8438, px - 6.0f, by - 8.0f, alpha);
-            fn_80168D84(layer, lbl_806D8440, px - 18.0f, 10.0f + by, alpha);
+            Draw2D_TextF0Alpha(layer, lbl_806D8438, px - 6.0f, by - 8.0f, alpha);
+            Draw2D_TextF0Alpha(layer, lbl_806D8440, px - 18.0f, 10.0f + by, alpha);
         }
     }
 }
@@ -1245,8 +1245,8 @@ void clCSSceneCardBrowse::Update()
             }
         }
     }
-    fn_801698B4(0, 0x640, 0, lbl_806D83A0, lbl_806D83A4);
-    fn_801698B4(0, 0x63f, 0, lbl_806D83A8, lbl_806D83AC);
+    Draw2D_Sprite(0, 0x640, 0, lbl_806D83A0, lbl_806D83A4);
+    Draw2D_Sprite(0, 0x63f, 0, lbl_806D83A8, lbl_806D83AC);
     ((DrawObj *)panel)->v10();
     ((DrawObj *)panel2)->v10();
     ((Widget *)badge)->Update();
@@ -1273,7 +1273,7 @@ void clCSSceneCardBrowse::Update()
         timer += lbl_806D83B0;
         t = timer / lbl_806D83B8;
         DrawPage((OptionMenu *)this, nextPage, 1, lbl_806D8394, lbl_806D8394, t);
-        fn_801698B4(1, 0x63f, 0, lbl_806D83A8 - lbl_806D83BC * t, lbl_806D83AC);
+        Draw2D_Sprite(1, 0x63f, 0, lbl_806D83A8 - lbl_806D83BC * t, lbl_806D83AC);
         DrawPage((OptionMenu *)this, mode, 2, lbl_806D83C0 * t, lbl_806D8394, lbl_806D83B0);
         if (timer >= lbl_806D83B8) {
             mode = nextPage;

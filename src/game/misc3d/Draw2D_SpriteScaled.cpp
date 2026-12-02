@@ -10,7 +10,11 @@ struct ResCtrl {
     float x;
     float y;
     float z;
-    unsigned char pad20[0x48 - 0x20];
+    unsigned char pad20[0x8];
+    float w;
+    float w2;
+    float w3;
+    unsigned char pad34[0x48 - 0x34];
     int a;
     int b;
     int c;
@@ -21,7 +25,7 @@ extern const float lbl_806D8A0C;
 extern void SpriteHandle_DrawOnce(ResCtrl *r, void *dst);
 }
 
-extern "C" void fn_801698B4(void *dst, int id, float x, float y, unsigned int flags) {
+extern "C" void Draw2D_SpriteScaled(void *dst, int id, float x, float y, float w2, float w3, unsigned int flags) {
     if (id < 0) {
         return;
     }
@@ -31,6 +35,8 @@ extern "C" void fn_801698B4(void *dst, int id, float x, float y, unsigned int fl
     r.x = x;
     r.y = y;
     r.z = lbl_806D8A0C;
+    r.w2 = w2;
+    r.w3 = w3;
     if (flags & 1) {
         r.a = 1;
         r.b = 4;

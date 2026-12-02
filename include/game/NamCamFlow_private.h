@@ -186,7 +186,7 @@ unsigned char GetVBlankFlag();
 unsigned char VBlankValue_Get();
 void SetSyncTarget(int);
 unsigned char Sci2Card_GetByteFlag1224();
-void fn_801F9014(TextManager *, const void *, ...);
+void TexMgr_SetTextureW(TextManager *, const void *, ...);
 void TexMgr_SetScale(TextManager *, float, float);
 extern PlayerData g_playerData;
 extern const char lbl_806DA5AC[1];

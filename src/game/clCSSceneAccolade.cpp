@@ -185,10 +185,10 @@ void fn_8013C91C(void *m);
 void fn_8013CA04(void *m);
 void fn_8013CA70(void *m);
 void __ct__13clCSKartModelFiUc(void *m, int kart, int flag);
-void fn_801680A0(int layer, const unsigned short *s, float x, float y, ...);
-void fn_80169468(int layer, int id, int flag, float x, float y, float r, float g, float b, float a);
-void fn_801697C0(int layer, int id, int flag, float x, float y, float sx, float sy);
-void fn_801698B4(int layer, int id, int flag, float x, float y);
+void Draw2D_WTextF0(int layer, const unsigned short *s, float x, float y, ...);
+void Draw2D_SpriteRGBA(int layer, int id, int flag, float x, float y, float r, float g, float b, float a);
+void Draw2D_SpriteScaled(int layer, int id, int flag, float x, float y, float sx, float sy);
+void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
 float fn_80186960(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
@@ -294,7 +294,7 @@ extern unsigned int __vt__12clCSResultTA[];
 int TaRecord_GetLastInsertedRank(void);
 extern void __ct__20clCSPartsResultStageFv();
 extern void __ct__22clCSPartsResultTimeNumFi();
-char *fn_80167744(int n, float t);
+char *Time_GetDigit(int n, float t);
 unsigned char fn_80169DF0(void);
 void fn_8023CCF8(struct StrBox *p, float x, float y);
 void fn_8023CD3C(struct StrBox *p, float x, float y);
@@ -317,8 +317,8 @@ extern void HSD_StateInvalidate(int n);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void PreviewModel_RenderLayer(int i);
 extern void Stop__16clCSPartsConquerFv(void *p);
-extern void fn_80167F24(int layer, const unsigned short *s, float x, float y, ...);
-void fn_80169334(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
+extern void Draw2D_WTextF0Alpha(int layer, const unsigned short *s, float x, float y, ...);
+void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int chr, int kart);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int chr, int kart, int special);
@@ -352,15 +352,15 @@ int Item_GetDescriptorField0(int item, int a);
 int Item_GetDescriptorField8(int item);
 float *fn_8013BEC8(int a);
 const char *fn_8013C26C(int id, int lang);
-void fn_801685A4(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
-void fn_80168798(void *obj, const char *s, float x, float y, float a, ...);
+void Draw2D_TextF1RGBA(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
+void Draw2D_TextF1Alpha(void *obj, const char *s, float x, float y, float a, ...);
 #ifdef __MWERKS__
-void fn_801695E0(void *obj, int id, int flag, float x, float y, float a);
+void Draw2D_SpriteAlpha(void *obj, int id, int flag, float x, float y, float a);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801695E0(void *, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(void *obj, int id, int flag, float x, float y, float a) { fn_801695E0(obj, id, x, y, a, flag); }
-#define fn_801695E0 fn_801695E0_Reordered
+extern void Draw2D_SpriteAlpha(void *, int, float, float, float, int);
+static inline void fn_801695E0_Reordered(void *obj, int id, int flag, float x, float y, float a) { Draw2D_SpriteAlpha(obj, id, x, y, a, flag); }
+#define Draw2D_SpriteAlpha fn_801695E0_Reordered
 #endif
 void TexMgr_SetScale(void *tm, float x, float y);
 const char *Item_GetLocalizedName(int item);
@@ -383,8 +383,8 @@ extern unsigned int clCSSceneAccolade_data_8048F0FC[];
 int Item_GetDescriptorFieldC(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
-void fn_80168B90(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
-void fn_80168D84(void *obj, const char *s, float x, float y, float a, ...);
+void Draw2D_TextF0RGBA(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
+void Draw2D_TextF0Alpha(void *obj, const char *s, float x, float y, float a, ...);
 const char *Item_GetLocalizedVariantText(int item, int line);
 extern unsigned int lbl_806D7E9C;
 extern unsigned int lbl_806D7EA0;
@@ -790,7 +790,7 @@ struct RankBoard {
 };
 
 #pragma use_lmw_stmw on
-#define SPR(obj, id, flag, x, y, sx, sy, a) fn_80169334(obj, x, y, sx, sy, a, id, flag)
+#define SPR(obj, id, flag, x, y, sx, sy, a) Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, a, id, flag)
 
 #pragma use_lmw_stmw reset
 
@@ -1409,24 +1409,24 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     }
     idB = b >= 0 ? b + 0x1E1D : -1;
     float *col = fn_8013BEC8(a);
-    fn_80169334(0, lbl_806D7E58, 373.0f, 1.25f, lbl_806D7E2C, alpha, 0x14E5, 0);
-    fn_801695E0(0, 0x14E7, 0, 204.0f, 394.0f, alpha);
-    fn_80169334(0, 420.0f, 394.0f, 10.6f, lbl_806D7E2C, alpha, 0x14E8, 0);
-    fn_801695E0(0, 0x14E2, 0, 113.0f, 374.0f, alpha);
-    fn_80169334(0, 305.0f, 399.0f, lbl_806D7E2C, lbl_806D7E2C, alpha, 0x14EA, 0);
-    fn_801695E0(0, idA, 0, 305.0f, 398.0f, alpha);
-    fn_801695E0(0, idB, 0, 305.0f, 398.0f, alpha);
-    fn_801695E0(0, Item_GetDescriptorField0(item, 0), 0, 365.0f, 402.0f, alpha);
-    fn_801695E0(0, 0x14E6, 0, 418.0f, 316.0f, alpha);
-    fn_80168798(0, GetTextureByIdAndLang(0x4D, -1), 228.0f, 316.0f, alpha);
+    Draw2D_SpriteScaledAlpha(0, lbl_806D7E58, 373.0f, 1.25f, lbl_806D7E2C, alpha, 0x14E5, 0);
+    Draw2D_SpriteAlpha(0, 0x14E7, 0, 204.0f, 394.0f, alpha);
+    Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, lbl_806D7E2C, alpha, 0x14E8, 0);
+    Draw2D_SpriteAlpha(0, 0x14E2, 0, 113.0f, 374.0f, alpha);
+    Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, lbl_806D7E2C, lbl_806D7E2C, alpha, 0x14EA, 0);
+    Draw2D_SpriteAlpha(0, idA, 0, 305.0f, 398.0f, alpha);
+    Draw2D_SpriteAlpha(0, idB, 0, 305.0f, 398.0f, alpha);
+    Draw2D_SpriteAlpha(0, Item_GetDescriptorField0(item, 0), 0, 365.0f, 402.0f, alpha);
+    Draw2D_SpriteAlpha(0, 0x14E6, 0, 418.0f, 316.0f, alpha);
+    Draw2D_TextF1Alpha(0, GetTextureByIdAndLang(0x4D, -1), 228.0f, 316.0f, alpha);
     if (col != 0) {
-        fn_80168B90(0, Item_GetLocalizedName(item), 224.0f, 362.0f, col[0], col[1], col[2], col[3] * alpha);
+        Draw2D_TextF0RGBA(0, Item_GetLocalizedName(item), 224.0f, 362.0f, col[0], col[1], col[2], col[3] * alpha);
     } else {
-        fn_80168D84(0, Item_GetLocalizedName(item), 224.0f, 362.0f, alpha);
+        Draw2D_TextF0Alpha(0, Item_GetLocalizedName(item), 224.0f, 362.0f, alpha);
     }
-    fn_80168D84(0, Item_GetLocalizedVariantText(item, 0), 424.0f, 378.0f, alpha);
-    fn_80168D84(0, Item_GetLocalizedVariantText(item, 1), 424.0f, 398.0f, alpha);
-    fn_80168D84(0, Item_GetLocalizedVariantText(item, 2), 424.0f, 418.0f, alpha);
+    Draw2D_TextF0Alpha(0, Item_GetLocalizedVariantText(item, 0), 424.0f, 378.0f, alpha);
+    Draw2D_TextF0Alpha(0, Item_GetLocalizedVariantText(item, 1), 424.0f, 398.0f, alpha);
+    Draw2D_TextF0Alpha(0, Item_GetLocalizedVariantText(item, 2), 424.0f, 418.0f, alpha);
     if (self->f68 != 0) {
         self->f68->SetColor(alpha);
         self->f68->Apply();
@@ -1450,15 +1450,15 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     unsigned short *name;
 
     ctx = TextRenderer_GetInstance();
-    fn_80169334(0, lbl_806D7E58, FK(lbl_806D7E5C), FK(lbl_806D7E60), lbl_806D7E2C, alpha, 0x14E5, 0);
-    fn_801695E0(0, 0x14E3, 0, FK(lbl_806D7E64), FK(lbl_806D7E68), alpha);
-    fn_801695E0(0, 0x14E4, 0, FK(lbl_806D7E6C), FK(lbl_806D7E68), alpha);
-    fn_801695E0(0, Item_GetDescriptorField0(item, 0), 0, FK(lbl_806D7E70), FK(lbl_806D7E74), alpha);
+    Draw2D_SpriteScaledAlpha(0, lbl_806D7E58, FK(lbl_806D7E5C), FK(lbl_806D7E60), lbl_806D7E2C, alpha, 0x14E5, 0);
+    Draw2D_SpriteAlpha(0, 0x14E3, 0, FK(lbl_806D7E64), FK(lbl_806D7E68), alpha);
+    Draw2D_SpriteAlpha(0, 0x14E4, 0, FK(lbl_806D7E6C), FK(lbl_806D7E68), alpha);
+    Draw2D_SpriteAlpha(0, Item_GetDescriptorField0(item, 0), 0, FK(lbl_806D7E70), FK(lbl_806D7E74), alpha);
     if (!isJapanese()) {
         if (col != 0) {
-            fn_801685A4(0, Item_GetLocalizedName(item), FK(lbl_806D7E64), FK(lbl_806D7E78), col[0], col[1], col[2], col[3] * alpha);
+            Draw2D_TextF1RGBA(0, Item_GetLocalizedName(item), FK(lbl_806D7E64), FK(lbl_806D7E78), col[0], col[1], col[2], col[3] * alpha);
         } else {
-            fn_80168798(0, Item_GetLocalizedName(item), FK(lbl_806D7E64), FK(lbl_806D7E78), alpha);
+            Draw2D_TextF1Alpha(0, Item_GetLocalizedName(item), FK(lbl_806D7E64), FK(lbl_806D7E78), alpha);
         }
     } else {
         TexMgr_SetTexture(&tm, Item_GetLocalizedName(item));
@@ -1480,7 +1480,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.scale = FK(lbl_806D7E84);
         TextRenderer_Draw(ctx, &tm, 0);
     }
-    fn_80169334(0, lbl_806D7E58, FK(lbl_806D7E88), FK(lbl_806D7E60), lbl_806D7E2C, alpha, 0x14E9, 0);
+    Draw2D_SpriteScaledAlpha(0, lbl_806D7E58, FK(lbl_806D7E88), FK(lbl_806D7E60), lbl_806D7E2C, alpha, 0x14E9, 0);
     slot = RankSlot_GetByIndex(0);
     name = slot->name;
     if (name[0] != 0) {
@@ -1495,7 +1495,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.color = __rlwimi(-0x100, (unsigned char)(int)(FK(lbl_806D7E7C) * alpha), 0, 24, 31);
         TextRenderer_Draw(ctx, &tm, 0);
     } else {
-        fn_80168798(0, GetTextureByIdAndLang(0x4E, -1), FK(lbl_806D7E94), FK(lbl_806D7E98), alpha, fn_8013C26C(slot->kart, -1));
+        Draw2D_TextF1Alpha(0, GetTextureByIdAndLang(0x4E, -1), FK(lbl_806D7E94), FK(lbl_806D7E98), alpha, fn_8013C26C(slot->kart, -1));
     }
     self->f64->alpha = alpha;
 }
@@ -1807,10 +1807,10 @@ void clCSSceneAccolade::Draw()
                     SPR(0, i + 0x14DC, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - *(float *)&lbl_806D7E3C, lbl_806D7E2C, lbl_806D7E2C, self->f60);
                 }
                 q = &sRankNamePos[kart][i];
-                fn_80167F24(0, slot->name, q->x, q->y, self->f60);
+                Draw2D_WTextF0Alpha(0, slot->name, q->x, q->y, self->f60);
             } else {
                 const RankVec2 *q = &sRankNameOnlyPos[kart][i];
-                fn_80167F24(0, slot->name, q->x, q->y, self->f60);
+                Draw2D_WTextF0Alpha(0, slot->name, q->x, q->y, self->f60);
             }
         }
     }

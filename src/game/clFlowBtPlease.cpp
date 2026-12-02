@@ -48,7 +48,7 @@ short fn_801D8DB4(int, int, int);
 short fn_801D8DA0(int);
 int Sprite_SetAnimParam(RankingSprite *, short key, const short value);
 const char *fn_8013C100(int, int, int);
-void fn_801F9014(void *, const char *, ...);
+void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();
 unsigned char FaceEffect_IsSlotActive(int);
 const char *get_title_name(void *, int, int, int, int);
@@ -121,7 +121,7 @@ public:
         tracks[4].active = 1;
         text.visible = 1;
         TexMgr_SetAlign(&text, 1);
-        fn_801F9014(&text, str);
+        TexMgr_SetTextureW(&text, str);
         TexMgr_ApplyAlign(&text);
         red = 255; green = 255; blue = 255;
         scale = lbl_806D9FAC;
@@ -540,7 +540,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     SpriteAnim_SetFlag(mark.p, 1);
     mark.p->layer = 7;
     front.p->SetPos(lbl_806D9FA8, lbl_806D9FA8);
-    fn_801F9014(&text0, name);
+    TexMgr_SetTextureW(&text0, name);
     RankingNodeInfo pos;
     SpriteAnim_Sample(front.p, 0x1ECD, &pos);
     labelPos[0][0] = pos.x;
@@ -551,7 +551,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     Sprite_SetAnimParam(front.p, 0x1ED1, 0x1ECD);
     Sprite_SetAnimParam(front.p, 0x1ED3, 0x1ECD);
     Sprite_SetAnimParam(front.p, 0x1ED5, 0x1ECD);
-    fn_801F9014(&text2, detail);
+    TexMgr_SetTextureW(&text2, detail);
     *(float *)(text2.data + 0x22C) = lbl_806D9FF4;
     SpriteAnim_Sample(front.p, 0x1ED7, &pos);
     labelPos[1][0] = pos.x;

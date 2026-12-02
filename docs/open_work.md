@@ -164,7 +164,7 @@ multi-dimensional arrays). Tried without result:
   the repo match with the real order (their `anim` is 0), so the prototype
   cannot simply be turned round. A `static inline` wrapper in this C unit
   makes mwld abort ("Missing symbol table entry"). CSSceneGetTitle's
-  fn_80169334 is the same case and was not tried again.
+  Draw2D_SpriteScaledAlpha is the same case and was not tried again.
 - clFlowCard NameEntry::MoveKeys: `vert`, `c`, `r`, `wrap` are only used
   inside it, but as its own locals (six declaration orders) the best is
   99.39% (wrap, r, c, vert, btn, dx); 720 orders were not swept.
@@ -1321,7 +1321,7 @@ Tried without result this round:
     (rule repeated-element-statements-are-a-short-loop). A struct for the
     three arrays is wrong: the ctor's single base register is MWCC's data
     pooling, the dtor addresses the arrays separately.
-  - LANDED: `fn_80169334(obj, x, y, sx, sy, alpha, id, flags)` is the one
+  - LANDED: `Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, alpha, id, flags)` is the one
     order every caller and the definition match with (13 files). Evidence
     came from two callers pulling in opposite directions: PushPrompt Draw
     loads obj before the floats, clCSSceneAccolade's rank block loads id

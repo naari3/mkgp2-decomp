@@ -398,7 +398,7 @@ extern void ServiceMode_UpdateScheduleGate(void);
 extern unsigned char ServiceValue_Get(void);
 extern void __cvt_fp2unsigned();
 void SpriteHandle_DrawSingleLayer(int layer);
-extern void fn_80169334(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
+extern void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 extern unsigned int lbl_806D8084;
 extern unsigned int lbl_806D8088;
 extern unsigned int lbl_806D808C;
@@ -465,12 +465,12 @@ extern void ResCtrl_Init();
 void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
 extern void ResCtrl_Clear(struct ResCtrl *c);
 #ifdef __MWERKS__
-extern void fn_801698B4(int layer, int id, int flag, float x, float y);
+extern void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801698B4(int, int, float, float, int);
-static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { fn_801698B4(layer, id, x, y, flag); }
-#define fn_801698B4 fn_801698B4_Reordered
+extern void Draw2D_Sprite(int, int, float, float, int);
+static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { Draw2D_Sprite(layer, id, x, y, flag); }
+#define Draw2D_Sprite fn_801698B4_Reordered
 #endif
 void SpriteAnim_Draw(void *p);
 void SprSlot_ClearAll(void);
@@ -545,12 +545,12 @@ void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
 void PreviewModel_RenderLayer(int layer);
 #ifdef __MWERKS__
-void fn_801695E0(int layer, int id, int c, float x, float y, float s);
+void Draw2D_SpriteAlpha(int layer, int id, int c, float x, float y, float s);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801695E0(int, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(int layer, int id, int c, float x, float y, float s) { fn_801695E0(layer, id, x, y, s, c); }
-#define fn_801695E0 fn_801695E0_Reordered
+extern void Draw2D_SpriteAlpha(int, int, float, float, float, int);
+static inline void fn_801695E0_Reordered(int layer, int id, int c, float x, float y, float s) { Draw2D_SpriteAlpha(layer, id, x, y, s, c); }
+#define Draw2D_SpriteAlpha fn_801695E0_Reordered
 #endif
 void fn_802BD6AC(float u, float v);
 void fn_802BD6C0(void);
@@ -671,10 +671,10 @@ extern unsigned int lbl_806D8188;
 struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d);
 float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
 int fn_8013BFCC(int chr);
-int fn_80167744(int n, float t);
-void fn_80167DDC(void *dst, const unsigned short *fmt, float x, float y, ...);
-void fn_80168910(void *dst, const char *fmt, float x, float y, float sx, float sy, ...);
-void fn_80168A4C(void *dst, const char *fmt, float x, float y, ...);
+int Time_GetDigit(int n, float t);
+void Draw2D_WTextF1(void *dst, const unsigned short *fmt, float x, float y, ...);
+void Draw2D_TextF1Scaled(void *dst, const char *fmt, float x, float y, float sx, float sy, ...);
+void Draw2D_TextF1(void *dst, const char *fmt, float x, float y, ...);
 const char *get_title_name(void *db, int title, int variant, int chr, int a);
 extern unsigned int lbl_806D818C;
 extern unsigned int lbl_806D8190;
@@ -738,12 +738,12 @@ void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
 void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
 void ConfettiField_Update(void *o);
 #ifdef __MWERKS__
-void fn_80169468(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
+void Draw2D_SpriteRGBA(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169468(int, int, float, float, float, float, float, float, int);
-static inline void fn_80169468_Reordered(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b) { fn_80169468(layer, id, x, y, sx, sy, a, b, flags); }
-#define fn_80169468 fn_80169468_Reordered
+extern void Draw2D_SpriteRGBA(int, int, float, float, float, float, float, float, int);
+static inline void fn_80169468_Reordered(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b) { Draw2D_SpriteRGBA(layer, id, x, y, sx, sy, a, b, flags); }
+#define Draw2D_SpriteRGBA fn_80169468_Reordered
 #endif
 extern unsigned int lbl_806D80D0;
 extern unsigned int lbl_806D8248;
@@ -845,20 +845,20 @@ void clItemBoxManager_Draw(VObj *m);
 void fn_80139810(void);
 void fn_801737CC(void *p);
 #ifdef __MWERKS__
-extern void fn_801696E4(int layer, int id, int flag, float x, float y, float rot);
+extern void Draw2D_SpriteRotated(int layer, int id, int flag, float x, float y, float rot);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801696E4(int, int, float, float, float, int);
-static inline void fn_801696E4_Reordered(int layer, int id, int flag, float x, float y, float rot) { fn_801696E4(layer, id, x, y, rot, flag); }
-#define fn_801696E4 fn_801696E4_Reordered
+extern void Draw2D_SpriteRotated(int, int, float, float, float, int);
+static inline void fn_801696E4_Reordered(int layer, int id, int flag, float x, float y, float rot) { Draw2D_SpriteRotated(layer, id, x, y, rot, flag); }
+#define Draw2D_SpriteRotated fn_801696E4_Reordered
 #endif
 #ifdef __MWERKS__
-extern void fn_801697C0(int layer, int id, int flag, float x, float y, float sx, float sy);
+extern void Draw2D_SpriteScaled(int layer, int id, int flag, float x, float y, float sx, float sy);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801697C0(int, int, float, float, float, float, int);
-static inline void fn_801697C0_Reordered(int layer, int id, int flag, float x, float y, float sx, float sy) { fn_801697C0(layer, id, x, y, sx, sy, flag); }
-#define fn_801697C0 fn_801697C0_Reordered
+extern void Draw2D_SpriteScaled(int, int, float, float, float, float, int);
+static inline void fn_801697C0_Reordered(int layer, int id, int flag, float x, float y, float sx, float sy) { Draw2D_SpriteScaled(layer, id, x, y, sx, sy, flag); }
+#define Draw2D_SpriteScaled fn_801697C0_Reordered
 #endif
 extern unsigned int lbl_806D8350;
 extern unsigned int lbl_806D8354;
@@ -2486,9 +2486,9 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
         const char *name = get_title_name(db, e->title, e->variant, e->chr, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
-                fn_80168910(0, name, x, y, 0.9f, 1.0f);
+                Draw2D_TextF1Scaled(0, name, x, y, 0.9f, 1.0f);
             } else {
-                fn_80168910(0, name, x, y, 0.8f, 1.0f);
+                Draw2D_TextF1Scaled(0, name, x, y, 0.8f, 1.0f);
             }
         }
     }
@@ -2878,19 +2878,19 @@ inline void clCSPartsNamcam::Update() {
     y1 = 758.0f - 879.0f * u;
     y2 = 876.0f - 1120.0f * u;
     if (self->mode == 1) {
-        fn_801698B4(0, 0x72, 0, 320.0f, 240.0f);
-        fn_801698B4(0, 0x71, 1, x, 95.0f);
-        fn_801698B4(0, 0x71, 1, y1, 288.0f);
-        fn_801696E4(0, 0x70, 0, y2, 411.0f, -1.570796f);
+        Draw2D_Sprite(0, 0x72, 0, 320.0f, 240.0f);
+        Draw2D_Sprite(0, 0x71, 1, x, 95.0f);
+        Draw2D_Sprite(0, 0x71, 1, y1, 288.0f);
+        Draw2D_SpriteRotated(0, 0x70, 0, y2, 411.0f, -1.570796f);
     } else {
-        fn_801698B4(0, 0x9, 0, 320.0f, 240.0f);
-        fn_801698B4(0, 0x8, 1, x, 95.0f);
-        fn_801698B4(0, 0x8, 1, y1, 288.0f);
-        fn_801696E4(0, 0x7, 0, y2, 411.0f, -1.570796f);
+        Draw2D_Sprite(0, 0x9, 0, 320.0f, 240.0f);
+        Draw2D_Sprite(0, 0x8, 1, x, 95.0f);
+        Draw2D_Sprite(0, 0x8, 1, y1, 288.0f);
+        Draw2D_SpriteRotated(0, 0x7, 0, y2, 411.0f, -1.570796f);
     }
-    fn_801697C0(1, 0x55C, 0, 320.0f, 144.0f, 0.75f, 0.75f);
+    Draw2D_SpriteScaled(1, 0x55C, 0, 320.0f, 144.0f, 0.75f, 0.75f);
     if (self->logo) {
-        fn_801698B4(1, 0x50D, 0, 320.0f, 160.0f);
+        Draw2D_Sprite(1, 0x50D, 0, 320.0f, 160.0f);
     }
     cam = self->cam;
     if (cam != 0 && GetVBlankFlag() && cam->active) {
@@ -3577,17 +3577,17 @@ inline void clCSPartsSales::Update() {
         float a = Saturate_Double((this->t - 1715.0f) / 5.0f, 0.0f, 1.0f);
         switch (this->variant) {
         case 1:
-            fn_80169468(0, 0x55, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-            fn_80169468(0, 0x56, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
+            Draw2D_SpriteRGBA(0, 0x55, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
+            Draw2D_SpriteRGBA(0, 0x56, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
             break;
         case 2:
-            fn_80169468(0, 0x3A9, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-            fn_80169468(0, 0x3AA, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
+            Draw2D_SpriteRGBA(0, 0x3A9, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
+            Draw2D_SpriteRGBA(0, 0x3AA, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
             break;
         default:
-            fn_80169468(0, 0x9C6, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-            fn_80169468(0, 0x9C8, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-            fn_80169468(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
+            Draw2D_SpriteRGBA(0, 0x9C6, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
+            Draw2D_SpriteRGBA(0, 0x9C8, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
+            Draw2D_SpriteRGBA(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
             break;
         }
         TexMgr_SetPos(this->arr, 280.0f, 16.0f);
@@ -4013,66 +4013,66 @@ inline void clCSPartsRanking::Update() {
         idR = 0x1D62;
         break;
     }
-    fn_801698B4(0, idL, 0, 256.0f, 240.0f);
-    fn_801698B4(0, idR, 0, 576.0f, 240.0f);
-    fn_801698B4(0, 0x865, 0, 320.0f, 45.0f);
-    fn_801698B4(0, course + 0x76C, 0, 110.0f + x0, 60.0f);
+    Draw2D_Sprite(0, idL, 0, 256.0f, 240.0f);
+    Draw2D_Sprite(0, idR, 0, 576.0f, 240.0f);
+    Draw2D_Sprite(0, 0x865, 0, 320.0f, 45.0f);
+    Draw2D_Sprite(0, course + 0x76C, 0, 110.0f + x0, 60.0f);
     if (isJapanese() == 1) {
-        fn_80168A4C(0, (const char *)clCSSceneAttract_rodata_803677B0, 318.0f + x1, 43.0f);
+        Draw2D_TextF1(0, (const char *)clCSSceneAttract_rodata_803677B0, 318.0f + x1, 43.0f);
     } else {
-        fn_80168A4C(0, (const char *)clCSSceneAttract_rodata_803677C8, 318.0f + x1, 43.0f);
+        Draw2D_TextF1(0, (const char *)clCSSceneAttract_rodata_803677C8, 318.0f + x1, 43.0f);
     }
-    fn_801698B4(0, 0x76A, 0, 320.0f + x0, 137.0f);
-    fn_801698B4(0, course * 2 + 0x750, 0, 144.0f + x0, 127.0f);
-    fn_801698B4(0, 0x769, 0, x0 + sx, 127.0f);
-    fn_801698B4(0, 0x75C, 0, 101.0f + x1, 157.0f);
-    fn_801698B4(0, 0x75D, 0, 101.0f + x1, 214.0f);
-    fn_801698B4(0, 0x76A, 0, 320.0f + x0, 317.0f);
-    fn_801698B4(0, course * 2 + 0x751, 0, 144.0f + x0, 307.0f);
-    fn_801698B4(0, 0x769, 0, x0 + sx, 307.0f);
-    fn_801698B4(0, 0x75C, 0, 101.0f + x1, 337.0f);
-    fn_801698B4(0, 0x75D, 0, 101.0f + x1, 394.0f);
+    Draw2D_Sprite(0, 0x76A, 0, 320.0f + x0, 137.0f);
+    Draw2D_Sprite(0, course * 2 + 0x750, 0, 144.0f + x0, 127.0f);
+    Draw2D_Sprite(0, 0x769, 0, x0 + sx, 127.0f);
+    Draw2D_Sprite(0, 0x75C, 0, 101.0f + x1, 157.0f);
+    Draw2D_Sprite(0, 0x75D, 0, 101.0f + x1, 214.0f);
+    Draw2D_Sprite(0, 0x76A, 0, 320.0f + x0, 317.0f);
+    Draw2D_Sprite(0, course * 2 + 0x751, 0, 144.0f + x0, 307.0f);
+    Draw2D_Sprite(0, 0x769, 0, x0 + sx, 307.0f);
+    Draw2D_Sprite(0, 0x75C, 0, 101.0f + x1, 337.0f);
+    Draw2D_Sprite(0, 0x75D, 0, 101.0f + x1, 394.0f);
 
     time = TaRecord_GetTime_Indexed(0, 1, self->course, 0, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, self->course, 0, 0);
-    fn_80167DDC(0, e->name, 68.0f + x1, 180.0f);
-    fn_801698B4(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 177.0f);
+    Draw2D_WTextF1(0, e->name, 68.0f + x1, 180.0f);
+    Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 177.0f);
     for (i = 0; i < 8; i++) {
-        fn_801698B4(0, fn_80167744(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 180.0f);
+        Draw2D_Sprite(0, Time_GetDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 180.0f);
     }
     if (db != 0) {
         name = get_title_name(db, e->title, e->variant, e->chr, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
-                fn_80168910(0, name, 422.0f + x1, 184.0f, 0.9f, 1.0f);
+                Draw2D_TextF1Scaled(0, name, 422.0f + x1, 184.0f, 0.9f, 1.0f);
             } else {
-                fn_80168910(0, name, 422.0f + x1, 184.0f, 0.8f, 1.0f);
+                Draw2D_TextF1Scaled(0, name, 422.0f + x1, 184.0f, 0.8f, 1.0f);
             }
         }
     }
 
-    fn_80167DDC(0, e->name, 68.0f + x1, 236.0f);
-    fn_801698B4(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 233.0f);
+    Draw2D_WTextF1(0, e->name, 68.0f + x1, 236.0f);
+    Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 233.0f);
     for (i = 0; i < 8; i++) {
-        fn_801698B4(0, fn_80167744(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 236.0f);
+        Draw2D_Sprite(0, Time_GetDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 236.0f);
     }
     TaDrawTitle(db, e, 422.0f + x1, 240.0f);
 
     time = TaRecord_GetTime_Indexed(0, 1, self->course, 1, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, self->course, 1, 0);
-    fn_80167DDC(0, e->name, 68.0f + x1, 360.0f);
-    fn_801698B4(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 357.0f);
+    Draw2D_WTextF1(0, e->name, 68.0f + x1, 360.0f);
+    Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 357.0f);
     for (i = 0; i < 8; i++) {
-        fn_801698B4(0, fn_80167744(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 360.0f);
+        Draw2D_Sprite(0, Time_GetDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 360.0f);
     }
     TaDrawTitle(db, e, 422.0f + x1, 364.0f);
 
     time = TaRecord_GetTime_Indexed(0, 1, self->course, 1, 1);
     e = TaRecord_GetEntry_Indexed(0, 1, self->course, 1, 1);
-    fn_80167DDC(0, e->name, 68.0f + x1, 416.0f);
-    fn_801698B4(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 412.0f);
+    Draw2D_WTextF1(0, e->name, 68.0f + x1, 416.0f);
+    Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 412.0f);
     for (i = 0; i < 8; i++) {
-        fn_801698B4(0, fn_80167744(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 416.0f);
+        Draw2D_Sprite(0, Time_GetDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 416.0f);
     }
     TaDrawTitle(db, e, 422.0f + x1, 420.0f);
 
@@ -4125,7 +4125,7 @@ inline void clCSPartsTitle::Draw() {
             c.Show(0.5f * w + 98.0f, 0.5f * h + 309.0f, 1.0f);
             SpriteHandle_DrawOnce(&c, 6);
         }
-        fn_801695E0(6, 0x2AFD, 0, 49.0f, 445.5f, 1.0f);
+        Draw2D_SpriteAlpha(6, 0x2AFD, 0, 49.0f, 445.5f, 1.0f);
         SpriteHandle_DrawAllLayersThunk2();
         SprSlot_ClearAll();
         SpriteHandle_DrawSingleLayer(0);
@@ -4719,7 +4719,7 @@ void clCSPartsSales2::Draw() {
         if (a >= 1.0f) {
             a = 1.0f;
         }
-        fn_801695E0(6, 0x2AFD, 0, 49.0f, 445.5f, a);
+        Draw2D_SpriteAlpha(6, 0x2AFD, 0, 49.0f, 445.5f, a);
     }
     SpriteHandle_DrawSingleLayer(0);
     SpriteHandle_DrawSingleLayer(4);
@@ -5062,11 +5062,11 @@ void clCSPartsNamcam2::Update() {
     if (self->state == 9) {
         return;
     }
-    fn_801698B4(0, 0x1499, 0, 320.0f, 240.0f);
-    fn_801698B4(5, 0x149B, 0, 97.0f, 284.0f);
-    fn_801698B4(5, 0x149C, 0, 544.0f, 284.0f);
+    Draw2D_Sprite(0, 0x1499, 0, 320.0f, 240.0f);
+    Draw2D_Sprite(5, 0x149B, 0, 97.0f, 284.0f);
+    Draw2D_Sprite(5, 0x149C, 0, 544.0f, 284.0f);
     if (self->logo) {
-        fn_801698B4(6, 0x50D, 0, 320.0f, 160.0f);
+        Draw2D_Sprite(6, 0x50D, 0, 320.0f, 160.0f);
     }
     SprSlot_ClearAll();
     if (self->sprA != 0) {
@@ -5503,11 +5503,11 @@ void clCSSceneAttract::Draw() {
         ServiceMode_UpdateScheduleGate();
         if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
             if (!ServiceEnable_Get() || ServiceValue_Get()) {
-                fn_80169334(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1553, 0);
+                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1553, 0);
             } else if (Sci2Card_GetReceiptTestFlag()) {
-                fn_80169334(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1554, 0);
+                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1554, 0);
             } else {
-                fn_80169334(0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f, 0x1554, 0);
+                Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f, 0x1554, 0);
             }
         }
         SpriteHandle_DrawSingleLayer(0);

@@ -42,18 +42,18 @@ void PreviewModel_RenderAll(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(void *, int, unsigned char, int, int);
-void fn_80168A4C(void *, const char *, float, float, ...);
+void Draw2D_TextF1(void *, const char *, float, float, ...);
 char *fn_8013C26C(int, int);
 void ReleaseResource(int);
 #ifdef __MWERKS__
-void fn_801698B4(void *, float, float, int, unsigned int);
+void Draw2D_Sprite(void *, float, float, int, unsigned int);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801698B4(void *, int, float, float, unsigned int);
-static inline void fn_801698B4_Reordered(void *a0, float a1, float a2, int a3, unsigned int a4) { fn_801698B4(a0, a3, a1, a2, a4); }
-#define fn_801698B4 fn_801698B4_Reordered
+extern void Draw2D_Sprite(void *, int, float, float, unsigned int);
+static inline void fn_801698B4_Reordered(void *a0, float a1, float a2, int a3, unsigned int a4) { Draw2D_Sprite(a0, a3, a1, a2, a4); }
+#define Draw2D_Sprite fn_801698B4_Reordered
 #endif
-void fn_80168EFC(void *, const char *, float, float, ...);
+void Draw2D_TextF0(void *, const char *, float, float, ...);
 void GXDrawDone();
 void PreviewModel_ClearLists();
 void *ItemRes_LookupByKey_Thunk(int);
@@ -64,11 +64,11 @@ int fn_8013BF70(int, int);
 int Item_GetDescriptorField0(int, int);
 char *Item_GetLocalizedName(int);
 char *Item_GetLocalizedVariantText(int, int);
-void fn_8016918C(void *, int, float, float, float, float, float, float, float, float, int);
-void fn_80169468(void *, int, float, float, float, float, float, float, int);
-void fn_801685A4(void *, const char *, float, float, float, float, float, float, ...);
-void fn_801681E8(void *, const char *, float, float, float, float, ...);
-void fn_80168B90(void *, const char *, float, float, float, float, float, float, ...);
+void Draw2D_SpriteScaledRGBA(void *, int, float, float, float, float, float, float, float, float, int);
+void Draw2D_SpriteRGBA(void *, int, float, float, float, float, float, float, int);
+void Draw2D_TextF1RGBA(void *, const char *, float, float, float, float, float, float, ...);
+void Draw2D_TextF1ScaledRGBA(void *, const char *, float, float, float, float, ...);
+void Draw2D_TextF0RGBA(void *, const char *, float, float, float, float, float, float, ...);
 extern const float lbl_806D8918;
 }
 struct ParamModel;
@@ -212,8 +212,8 @@ public:
         if (soundId <= -1) soundId = 0x2aff;
         if (soundId >= 0x2b00) soundId = 0;
         if (old != soundId) ReleaseResource(old);
-        fn_801698B4(text, 320.0f, 240.0f, soundId, 0);
-        fn_80168EFC(text, "\203X\203v\203\211\203C\203gID %04d", 20.0f, 20.0f, soundId);
+        Draw2D_Sprite(text, 320.0f, 240.0f, soundId, 0);
+        Draw2D_TextF0(text, "\203X\203v\203\211\203C\203gID %04d", 20.0f, 20.0f, soundId);
     }
     virtual void Draw() {}
 };
@@ -274,15 +274,15 @@ public:
                 break;
             }
         }
-        fn_80168A4C(text, "\201\204", 20.0f, 24.0f * cursor + 140.0f);
-        fn_80168A4C(text, "\202b\202g\202`\202q\202` \201F %s", 40.0f, 140.0f, fn_8013C26C(character, -1));
-        fn_80168A4C(text, "\202s\202h\202s\202k\202d \201F %d", 40.0f, 164.0f, title);
-        fn_80168A4C(text, "\202o\202`\202q\202`\202l \201F %d", 40.0f, 188.0f, variant);
+        Draw2D_TextF1(text, "\201\204", 20.0f, 24.0f * cursor + 140.0f);
+        Draw2D_TextF1(text, "\202b\202g\202`\202q\202` \201F %s", 40.0f, 140.0f, fn_8013C26C(character, -1));
+        Draw2D_TextF1(text, "\202s\202h\202s\202k\202d \201F %d", 40.0f, 164.0f, title);
+        Draw2D_TextF1(text, "\202o\202`\202q\202`\202l \201F %d", 40.0f, 188.0f, variant);
         void *db;
         if ((db = lbl_806D10A0) == 0) db = 0;
         if (db) {
             char *name = get_title_name(db, title, variant, character, 0);
-            fn_80168A4C(text, "\217\314\215\206\201u %s \201v", 40.0f, 236.0f, name);
+            Draw2D_TextF1(text, "\217\314\215\206\201u %s \201v", 40.0f, 236.0f, name);
         }
         if (changed) {
             if (preview) {
@@ -420,37 +420,37 @@ public:
             clCSModel_SetRotation(model, 0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
             float scale = 0.02f * p->v[6];
             clCSModel_SetScale(model, scale, scale, scale);
-            fn_80168A4C(text, ">", 70.0f, 24.0f * (cursor + 1) + 50.0f);
-            fn_80168A4C(text, "\203A\203C\203e\203\200\202m\202n %03d", 100.0f, 50.0f, item);
-            fn_80168A4C(text, "\202s\202w\201F%f", 100.0f, 74.0f, p->v[0]);
-            fn_80168A4C(text, "\202s\202x\201F%f", 100.0f, 98.0f, p->v[1]);
-            fn_80168A4C(text, "\202s\202y\201F%f", 100.0f, 122.0f, p->v[2]);
-            fn_80168A4C(text, "\202q\202w\201F%f", 100.0f, 146.0f, p->v[3]);
-            fn_80168A4C(text, "\202q\202x\201F%f", 100.0f, 170.0f, p->v[4]);
-            fn_80168A4C(text, "\202q\202y\201F%f", 100.0f, 194.0f, p->v[5]);
-            fn_80168A4C(text, "\202r\201@\201F%f", 100.0f, 218.0f, p->v[6]);
+            Draw2D_TextF1(text, ">", 70.0f, 24.0f * (cursor + 1) + 50.0f);
+            Draw2D_TextF1(text, "\203A\203C\203e\203\200\202m\202n %03d", 100.0f, 50.0f, item);
+            Draw2D_TextF1(text, "\202s\202w\201F%f", 100.0f, 74.0f, p->v[0]);
+            Draw2D_TextF1(text, "\202s\202x\201F%f", 100.0f, 98.0f, p->v[1]);
+            Draw2D_TextF1(text, "\202s\202y\201F%f", 100.0f, 122.0f, p->v[2]);
+            Draw2D_TextF1(text, "\202q\202w\201F%f", 100.0f, 146.0f, p->v[3]);
+            Draw2D_TextF1(text, "\202q\202x\201F%f", 100.0f, 170.0f, p->v[4]);
+            Draw2D_TextF1(text, "\202q\202y\201F%f", 100.0f, 194.0f, p->v[5]);
+            Draw2D_TextF1(text, "\202r\201@\201F%f", 100.0f, 218.0f, p->v[6]);
             tier = Item_GetDescriptorField8(item);
             fieldC = Item_GetDescriptorFieldC(item);
             if (tier < 0) icon8 = -1;
             else icon8 = tier + 0x503;
             iconC = fieldC < 0 ? -1 : fieldC + 0x4f3;
             params = fn_8013BEC8(tier);
-            fn_8016918C(text, 0x8c7, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            fn_80169468(text, 0x8c9, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            Draw2D_SpriteScaledRGBA(text, 0x8c7, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            Draw2D_SpriteRGBA(text, 0x8c9, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
             int icon = fn_8013BF70(g_cupId, 0);
-            fn_80169468((char *)text + 1, icon, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            fn_80169468(text, icon8, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            fn_80169468(text, iconC, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            Draw2D_SpriteRGBA((char *)text + 1, icon, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            Draw2D_SpriteRGBA(text, icon8, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            Draw2D_SpriteRGBA(text, iconC, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
             icon = Item_GetDescriptorField0(item, 0);
-            fn_80169468(text, icon, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            fn_801685A4(text, "\220V\202\265\202\242\203A\203C\203e\203\200\202\360\212l\223\276\202\265\202\334\202\265\202\275\201I\201I", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_SpriteRGBA(text, icon, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            Draw2D_TextF1RGBA(text, "\220V\202\265\202\242\203A\203C\203e\203\200\202\360\212l\223\276\202\265\202\334\202\265\202\275\201I\201I", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             if (params) {
                 char *name = Item_GetLocalizedName(item);
-                fn_801681E8(text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);
+                Draw2D_TextF1ScaledRGBA(text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);
             }
-            fn_80168B90(text, Item_GetLocalizedVariantText(item, 0), 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            fn_80168B90(text, Item_GetLocalizedVariantText(item, 1), 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            fn_80168B90(text, Item_GetLocalizedVariantText(item, 2), 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_TextF0RGBA(text, Item_GetLocalizedVariantText(item, 0), 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_TextF0RGBA(text, Item_GetLocalizedVariantText(item, 1), 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_TextF0RGBA(text, Item_GetLocalizedVariantText(item, 2), 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             clCSModel_SetAlpha(model, 1.0f);
             PreviewModel_Queue(model, 0);
         }
@@ -519,7 +519,7 @@ public:
             db = 0;
         }
         if (db) {
-            fn_80168A4C(text, get_title_name(db, titleId, variant, 0, 0), 20.0f, 20.0f);
+            Draw2D_TextF1(text, get_title_name(db, titleId, variant, 0, 0), 20.0f, 20.0f);
         }
     }
     virtual void Draw() {}

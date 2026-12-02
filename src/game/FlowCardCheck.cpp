@@ -416,7 +416,7 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     text[9]->visible = 0; text[10]->visible = 0; text[11]->visible = 0;
     TexMgr_SetTexture(text[0], lbl_806DB87C);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x76, -1));
-    fn_801F9014(text[2], pd);
+    TexMgr_SetTextureW(text[2], pd);
     TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x77, -1), pd->playsLeft);
     TexMgr_SetTexture(text[4], GetTextureByIdAndLang(0x78, -1), GetCoinMilage(pd));
     TexMgr_SetTexture(text[5], get_title_name_global(SINGLETON_INSTANCE(lbl_806D10A0)));

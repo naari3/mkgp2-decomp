@@ -233,7 +233,7 @@ void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *t, int layer);
 void TexMgr_ApplyAlign(void *t);
 void TexMgr_SetAlign(void *t, int mode);
-void fn_801F9014(void *t, const char *s, ...);
+void TexMgr_SetTextureW(void *t, const char *s, ...);
 void TexMgr_SetScale(void *t, float sx, float sy);
 void TexMgr_SetPos(void *t, float x, float y);
 void TexMgr_SetTexture(void *t, const char *s, ...);
@@ -413,7 +413,7 @@ struct clStringNode : clMenuNode {
         tracks[4].Set(y, y, lbl_806D9A34);
         text.visible = 1;
         TexMgr_SetAlign(&text, 1);
-        fn_801F9014(&text, s);
+        TexMgr_SetTextureW(&text, s);
         TexMgr_ApplyAlign(&text);
         r = 0xFF;
         g = 0xFF;

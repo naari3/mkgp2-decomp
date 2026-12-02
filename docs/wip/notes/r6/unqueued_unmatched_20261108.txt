@@ -36,14 +36,14 @@
 98.09 0x80036710 Terrain_WallEdgeTest game/Terrain_WallEdgeTest 632
 97.94 0x801ed798 fn_801ED798 game/fn_801ED798 2132
 97.93 0x8023d2b8 fn_8023D2B8 game/ItemAliasSpriteDraw 416
-97.88 0x801681e8 fn_801681E8 game/misc3d/fn_801681E8 540
+97.88 0x801681e8 Draw2D_TextF1ScaledRGBA game/misc3d/fn_801681E8 540
 97.86 0x801a6538 fn_801A6538 game/sprite/fn_801A6538 6100
 97.77 0x80221104 Draw__19clCSSceneCoinMilageFv game/anon_8021F088_nm_80220A54_nm1 584
 97.76 0x8008fa2c CardSaveData_Parser game/CardSaveData_Parser 1864
 97.76 0x801f140c fn_801F140C game/Menu801F0CC0 456
 97.75 0x801826f8 fn_801826F8 game/mobjclass/fn_801826F8 604
-97.71 0x80168b90 fn_80168B90 game/misc3d/fn_80168B90 500
-97.71 0x801685a4 fn_801685A4 game/misc3d/fn_801685A4 500
+97.71 0x80168b90 Draw2D_TextF0RGBA game/misc3d/fn_80168B90 500
+97.71 0x801685a4 Draw2D_TextF1RGBA game/misc3d/fn_801685A4 500
 97.69 0x800bf174 EffectVfx29_30_Item4SubFlame_Tick game/EffectVfx29_30_Item4SubFlame_Tick 864
 97.69 0x80035700 Terrain_GetGroundHeight game/Terrain_GetGroundHeight 996
 97.69 0x80179f60 Update__7YIStateFv game/mapeffect/mapeffect_nm1 1484

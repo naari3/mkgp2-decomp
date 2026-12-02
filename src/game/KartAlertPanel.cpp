@@ -63,7 +63,7 @@ void Tween_Set(FlowFader *fader, int frames, float from, float to);
 float Tween_GetValue(FlowFader *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void fn_801F9014(TextManager *tm, const unsigned short *text, ...);
+void TexMgr_SetTextureW(TextManager *tm, const unsigned short *text, ...);
 void DebugPrintf(const char *fmt, ...);
 }
 
@@ -194,7 +194,7 @@ void clRubStar::Refresh() {
             sprites[1]->SetResource(0x1ECD);
         }
         if (*(unsigned short *)&name != 0xFFFF) {
-            fn_801F9014(text->tm(), (unsigned short *)&name);
+            TexMgr_SetTextureW(text->tm(), (unsigned short *)&name);
         } else {
             TexMgr_SetTexture(text->tm(), tex);
         }

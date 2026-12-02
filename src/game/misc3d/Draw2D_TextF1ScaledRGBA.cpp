@@ -29,25 +29,25 @@ extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *ctx, TextManager *tex, void *dst);
 extern const float lbl_806D8A0C;
 extern const float lbl_806D8A10;
-extern const char lbl_8036A690[0x100];
+extern const char lbl_8036AE90[0x100];
 }
 
 static inline unsigned int PackColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
 }
 
-extern "C" void fn_80168B90(void *dst, const char *fmt, float x, float y, float red, float green, float blue, float alpha, ...) {
+extern "C" void Draw2D_TextF1ScaledRGBA(void *dst, const char *fmt, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = *(const Buf256 *)lbl_8036A690;
+    Buf256 buf = *(const Buf256 *)lbl_8036AE90;
 
     va_start(args, alpha);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
-    tex.x18 = 0;
+    tex.font = 1;
     TexMgr_SetPos(&tex, x, y);
-    TexMgr_SetScale(&tex, lbl_806D8A0C, lbl_806D8A0C);
+    TexMgr_SetScale(&tex, sx, sy);
     tex.color = PackColor(lbl_806D8A10 * red, lbl_806D8A10 * green, lbl_806D8A10 * blue, lbl_806D8A10 * alpha);
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }

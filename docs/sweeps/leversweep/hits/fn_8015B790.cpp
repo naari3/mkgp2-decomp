@@ -8,8 +8,8 @@ extern CameraOwner *lbl_806D1588;
 extern void *lbl_806D158C;
 extern ViewerVec lbl_80677CD8;
 void fn_8015BCC4(const char *, float);
-void fn_80168EFC(int, float, float, const char *, ...);
-void fn_80169040(void *, int, float,float,float,float,float,float,unsigned int);
+void Draw2D_TextF0(int, float, float, const char *, ...);
+void Draw2D_SpriteScaledRotAlpha(void *, int, float,float,float,float,float,float,unsigned int);
 void Object_SetJObjPositionX(void *, float);
 void Object_SetJObjField40(void *, float);
 void HSD_CObjSetEyePosition(void *, const ViewerVec *);
@@ -116,11 +116,11 @@ extern "C" void Update__18clCSSceneCourceAdjFv() {
         case 2: lbl_80677CD8.y += step; break;
         }
     }
-    fn_80168EFC(1, lbl_806D85FC, lbl_806D8604 * (lbl_806D1598 + 1) + lbl_806D8600, lbl_806D8608);
-    fn_80168EFC(1, lbl_806D85FC, lbl_806D8600, viewerFormat, lbl_806D1594);
-    fn_80168EFC(1, lbl_806D860C, lbl_806D8610, lbl_806D8614);
-    fn_80168EFC(1, lbl_806D860C, lbl_806D8618, lbl_806D861C);
-    fn_80168EFC(1, lbl_806D860C, lbl_806D8620, lbl_806D8624);
+    Draw2D_TextF0(1, lbl_806D85FC, lbl_806D8604 * (lbl_806D1598 + 1) + lbl_806D8600, lbl_806D8608);
+    Draw2D_TextF0(1, lbl_806D85FC, lbl_806D8600, viewerFormat, lbl_806D1594);
+    Draw2D_TextF0(1, lbl_806D860C, lbl_806D8610, lbl_806D8614);
+    Draw2D_TextF0(1, lbl_806D860C, lbl_806D8618, lbl_806D861C);
+    Draw2D_TextF0(1, lbl_806D860C, lbl_806D8620, lbl_806D8624);
     if (!lbl_806D1588 || !lbl_806D158C) return;
     {
         Object_SetJObjPositionX(lbl_806D158C, lbl_806D15A4);
@@ -128,7 +128,7 @@ extern "C" void Update__18clCSSceneCourceAdjFv() {
         const ModelEntry *models = Scene_8015BE44_rodata_80368074;
         const ModelEntry *entry = &models[lbl_806D1594];
         float size = lbl_806D8628 * entry->iconScale;
-        fn_80169040(0, entry->icon, lbl_806D862C, lbl_806D8630, size,size, lbl_806D8634 * -entry->iconY, lbl_806D8638,0);
+        Draw2D_SpriteScaledRotAlpha(0, entry->icon, lbl_806D862C, lbl_806D8630, size,size, lbl_806D8634 * -entry->iconY, lbl_806D8638,0);
         void *camera = lbl_806D1588->camera;
         if (camera) HSD_CObjSetEyePosition(camera, &lbl_80677CD8);
     }

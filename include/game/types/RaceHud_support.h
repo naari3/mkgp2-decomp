@@ -180,30 +180,30 @@ void fn_8013C91C(void *m);
 void fn_8013CA04(void *m);
 void fn_8013CA70(void *m);
 void __ct__13clCSKartModelFiUc(void *m, int kart, int flag);
-void fn_801680A0(int layer, const unsigned short *s, float x, float y, ...);
+void Draw2D_WTextF0(int layer, const unsigned short *s, float x, float y, ...);
 #ifdef __MWERKS__
-void fn_80169468(int layer, int id, int flag, float x, float y, float r, float g, float b, float a);
+void Draw2D_SpriteRGBA(int layer, int id, int flag, float x, float y, float r, float g, float b, float a);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169468(int, int, float, float, float, float, float, float, int);
-static inline void fn_80169468_Reordered(int layer, int id, int flag, float x, float y, float r, float g, float b, float a) { fn_80169468(layer, id, x, y, r, g, b, a, flag); }
-#define fn_80169468 fn_80169468_Reordered
+extern void Draw2D_SpriteRGBA(int, int, float, float, float, float, float, float, int);
+static inline void fn_80169468_Reordered(int layer, int id, int flag, float x, float y, float r, float g, float b, float a) { Draw2D_SpriteRGBA(layer, id, x, y, r, g, b, a, flag); }
+#define Draw2D_SpriteRGBA fn_80169468_Reordered
 #endif
 #ifdef __MWERKS__
-void fn_801697C0(int layer, int id, int flag, float x, float y, float sx, float sy);
+void Draw2D_SpriteScaled(int layer, int id, int flag, float x, float y, float sx, float sy);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801697C0(int, int, float, float, float, float, int);
-static inline void fn_801697C0_Reordered(int layer, int id, int flag, float x, float y, float sx, float sy) { fn_801697C0(layer, id, x, y, sx, sy, flag); }
-#define fn_801697C0 fn_801697C0_Reordered
+extern void Draw2D_SpriteScaled(int, int, float, float, float, float, int);
+static inline void fn_801697C0_Reordered(int layer, int id, int flag, float x, float y, float sx, float sy) { Draw2D_SpriteScaled(layer, id, x, y, sx, sy, flag); }
+#define Draw2D_SpriteScaled fn_801697C0_Reordered
 #endif
 #ifdef __MWERKS__
-void fn_801698B4(int layer, int id, int flag, float x, float y);
+void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801698B4(int, int, float, float, int);
-static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { fn_801698B4(layer, id, x, y, flag); }
-#define fn_801698B4 fn_801698B4_Reordered
+extern void Draw2D_Sprite(int, int, float, float, int);
+static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { Draw2D_Sprite(layer, id, x, y, flag); }
+#define Draw2D_Sprite fn_801698B4_Reordered
 #endif
 float fn_80186960(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
@@ -272,7 +272,7 @@ extern unsigned int __vt__12clCSResultTA[];
 int TaRecord_GetLastInsertedRank(void);
 extern void __ct__20clCSPartsResultStageFv();
 extern void __ct__22clCSPartsResultTimeNumFi();
-char *fn_80167744(int n, float t);
+char *Time_GetDigit(int n, float t);
 unsigned char fn_80169DF0(void);
 void fn_8023CCF8(struct StrBox *p, float x, float y);
 void fn_8023CD3C(struct StrBox *p, float x, float y);
@@ -295,8 +295,8 @@ extern void HSD_StateInvalidate();
 extern void SpriteHandle_DrawAllLayersThunk2();
 extern void PreviewModel_RenderLayer();
 extern void Stop__16clCSPartsConquerFv();
-extern void fn_80167F24();
-void fn_80169334(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
+extern void Draw2D_WTextF0Alpha();
+void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void SpriteAnim_Draw();
 extern void FaceEffect_GetSlotRes();
 extern void FaceEffect_GetRes();
@@ -330,9 +330,9 @@ int Item_GetDescriptorField0(int item, int a);
 int Item_GetDescriptorField8(int item);
 float *fn_8013BEC8(int a);
 extern void fn_8013C26C();
-extern void fn_801685A4();
-void fn_80168798(void *obj, const char *s, float x, float y, float a, ...);
-void fn_801695E0(void *obj, int id, int flag, float x, float y, float a);
+extern void Draw2D_TextF1RGBA();
+void Draw2D_TextF1Alpha(void *obj, const char *s, float x, float y, float a, ...);
+void Draw2D_SpriteAlpha(void *obj, int id, int flag, float x, float y, float a);
 extern void TexMgr_SetScale();
 const char *Item_GetLocalizedName(int item);
 extern const float lbl_806D7E58;
@@ -354,8 +354,8 @@ extern unsigned int clCSSceneAccolade_data_8048F0FC[];
 int Item_GetDescriptorFieldC(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
-void fn_80168B90(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
-void fn_80168D84(void *obj, const char *s, float x, float y, float a, ...);
+void Draw2D_TextF0RGBA(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
+void Draw2D_TextF0Alpha(void *obj, const char *s, float x, float y, float a, ...);
 const char *Item_GetLocalizedVariantText(int item, int line);
 extern unsigned int lbl_806D7E9C;
 extern unsigned int lbl_806D7EA0;
