@@ -9,15 +9,14 @@
  * pools follow, clEzTopForText's class action comes before the code (its
  * table is before Update's jump table), the keyless clEzTopInterface table is
  * made while the code is generated, and clEzTop's action is last.
- * clEzTopInterface's constructor is defined after ~clEzTopForText so that it
- * is generated first: it takes clSceneInterface's table address before
- * clEzTopInterface's, which puts clEzTopInterface's table first in .data and
- * the weak clSceneInterface table (dropped by mwld, zeros in the DOL) after
- * it, as in the target.
- *
- * FAKEMATCH: the generated .text order differs (the constructor, and the
- * weak ~clEzTopInterface that the target has last); tools/text_order.json
- * puts the functions in target order (tools/reorder_text.py).
+ * clEzTopForText's constructor is an ordinary out-of-line definition placed
+ * between Destroy and ~clEzTopForText: it is generated right after Destroy,
+ * its cleanup names ~clEzTopInterface (in game/clEzTopInterface.h), which is
+ * generated next and takes clEzTopInterface's table before clSceneInterface's
+ * (the weak one that mwld drops, zeros in the DOL), as in the target. The
+ * constructor itself is inlined into clEzTop's constructor and dead-stripped
+ * at link. Under -sym on ~clEzTopInterface's .text goes to the header's
+ * section after the file's.
  * docs/notes/rtti_classes.md, "clEzTop".
  */
 #define CLSCENEINTERFACE_WEAK_TABLE
@@ -148,27 +147,11 @@ extern const char lbl_806DA67C[];
 extern const char lbl_806DA680[];
 }
 
-class clEzTopInterface : public clSceneInterface {
-public:
-    clEzTopInterface();
-    virtual ~clEzTopInterface() {}
-    int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
-    int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, gate;
-    void *input;
-    int selection;
-};
+#include "game/clEzTopInterface.h"
 
 class clEzTopForText : public clEzTopInterface {
 public:
-    clEzTopForText() {
-        state2 = 0;
-        fn_801F98CC(); fn_80209FE8(); state = 0;
-        widgets[0] = new MenuWidget(0); widgets[1] = new MenuWidget(0); widgets[2] = new MenuWidget(0);
-        widgets[0]->SetPosition(lbl_806DA690, lbl_806DA694);
-        widgets[1]->SetPosition(lbl_806DA698, lbl_806DA694);
-        widgets[2]->SetPosition(lbl_806DA69C, lbl_806DA694);
-        input = InputCmd_GetGlobalConfig();
-    }
+    clEzTopForText();
     virtual ~clEzTopForText();
     virtual void Destroy();
     virtual void Update();
@@ -287,6 +270,14 @@ clEzTop::clEzTop() {
     }
 }
 
+clEzTopInterface::clEzTopInterface() {
+    cup = g_cupId; course = 0; variant = 0; round = 0; startAnim = 1; randomItem = 0;
+    role = g_localPcbRole; timer = 1; itemCount = 5; modeFlag = 1;
+    character = g_characterId; mode = g_gameMode; roundIndex = g_roundIndex;
+    cc = g_ccClass; gate = g_rendererGateFlag; kart = g_kartVariant; selection = 1;
+    if (kart < 0) kart = 0;
+}
+
 clEzTopForText::~clEzTopForText() {
     fn_8023E808(widgets[2], 1);
     fn_8023E808(widgets[1], 1);
@@ -297,12 +288,14 @@ clEzTopForText::~clEzTopForText() {
     InputCmd_SetGlobalConfig(input);
 }
 
-clEzTopInterface::clEzTopInterface() {
-    cup = g_cupId; course = 0; variant = 0; round = 0; startAnim = 1; randomItem = 0;
-    role = g_localPcbRole; timer = 1; itemCount = 5; modeFlag = 1;
-    character = g_characterId; mode = g_gameMode; roundIndex = g_roundIndex;
-    cc = g_ccClass; gate = g_rendererGateFlag; kart = g_kartVariant; selection = 1;
-    if (kart < 0) kart = 0;
+clEzTopForText::clEzTopForText() {
+    state2 = 0;
+    fn_801F98CC(); fn_80209FE8(); state = 0;
+    widgets[0] = new MenuWidget(0); widgets[1] = new MenuWidget(0); widgets[2] = new MenuWidget(0);
+    widgets[0]->SetPosition(lbl_806DA690, lbl_806DA694);
+    widgets[1]->SetPosition(lbl_806DA698, lbl_806DA694);
+    widgets[2]->SetPosition(lbl_806DA69C, lbl_806DA694);
+    input = InputCmd_GetGlobalConfig();
 }
 
 void clEzTopForText::Destroy() {

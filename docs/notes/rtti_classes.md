@@ -1796,10 +1796,18 @@ clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
   clEzTopInterface constructor the clSceneInterface table comes first. The
   constructor is therefore defined after ~clEzTopForText (generated before
   it), which gives the target `.data`.
-- **FAKEMATCH**: `.text` then has the constructor before ~clEzTopForText and
-  the weak ~clEzTopInterface right after clEzTop's constructor; the target
-  has ~clEzTopInterface last, after the creator. `tools/text_order.json`
-  puts every function in target order (`tools/reorder_text.py`).
+- **Solved 2026-12-02** (no order tables): clEzTopForText's constructor is
+  an out-of-line definition between Destroy and ~clEzTopForText. Generated
+  right after Destroy, its cleanup names ~clEzTopInterface, which is
+  generated next (the target extab: Destroy, ~clEzTopInterface,
+  ~clEzTopForText) and takes clEzTopInterface's table before
+  clSceneInterface's, so the clEzTopInterface constructor can now be defined
+  before ~clEzTopForText (target .text). The constructor is inlined into
+  clEzTop's (deferred allows a later definition) and dead-stripped by mwld.
+  clEzTopInterface is in `game/clEzTopInterface.h` and `-sym on` puts
+  ~clEzTopInterface's .text after the file's. A dead-stripped out-of-line
+  copy that is generated first is a general way to get an inline generated
+  early (see also NamCamFlow in docs/open_work.md).
 
 ### clDKBirdB / clMapEffectParts (lane 2, landed 2026-12-01)
 

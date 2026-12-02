@@ -891,10 +891,6 @@ Tried without result this round:
     or without the dynamic_cast probe, and the base dtor is still generated
     last (target: first). Inline virtuals of a class are generated at the
     end in every version 1.2.5n..3.0a5.2.
-  - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
-    the target .text; the target generates ~clEzTopInterface right after
-    Destroy (ours after the clEzTop ctor, whose cleanup names it) and the
-    weak ~clSceneInterface last.
   - clCSSceneAccoladeTA: the target generates each CoinContinue member
     right after its first caller (out of line, in a header's .text). Inline
     members give that place for Update and the ctor, but Draw, the dtor and
