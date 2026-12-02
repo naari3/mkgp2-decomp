@@ -1061,18 +1061,17 @@ static inline void apply_push(CollisionForceState *self, Vec &push) {
     float dz;
     float scale;
     int timer;
-    /* fakematch: the volatile source read keeps the push copy in memory and
-     * its component registers through damping (plain reads are folded and
-     * the function comes out 0x30 shorter; writing through `push` instead of
-     * the `snapshot` alias fails too). natural: Vec push = self->push. */
-    const volatile PhysicsPlainVec &source = self->push;
-    float rawZ = source.z;
-    float rawY = source.y;
+    /* fakematch: the copy goes through a pointer local, which keeps its
+     * stores (regalloc_patterns 131; this used to be a volatile read), but
+     * the components are still read z, y, x and stored y, x, z by hand (x, y,
+     * z order fails). natural: Vec push = self->push. */
+    Vec *snapshot = &push;
+    float rawZ = self->push.z;
+    float rawY = self->push.y;
     float rawX = self->push.x;
-    Vec &snapshot = push;
-    snapshot.y = rawY;
-    snapshot.x = rawX;
-    snapshot.z = rawZ;
+    snapshot->y = rawY;
+    snapshot->x = rawX;
+    snapshot->z = rawZ;
 
     if (self->airborne == 0) {
         /* Original damping is one ULP below 0.6f. */
