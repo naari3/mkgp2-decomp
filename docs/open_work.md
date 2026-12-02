@@ -328,6 +328,21 @@ strings). Tried without result, so start elsewhere or with a new idea:
   order do not move the dir load. fn_801C9288 (clFlowRound): else / ternary
   / `-offset` forms of the negated offset all CSE the constant.
   FrameUpdate: plain member copies of FrameBackup are far off (141+ words).
+  Block-split sweep (lane 3): with the pragma removed, a folded branch
+  (`if (!nz((void *)1)) sink = 0;`, nz an inline `p != 0`) was put before
+  or around each statement. It matched JumpTimer and TransitionEffect
+  (both landed with a null-checking pointer helper, rule
+  block-split-null-check) and three more, still without a natural source:
+  fn_801C0568 (clFlowCard, split right before fn_80160588; a second
+  GetInput(), SINGLETON_INSTANCE on the panel do not do it),
+  fn_80203C24 (clMnPopup, split right before `if (st->pending != -1)`;
+  st via SINGLETON_INSTANCE, moving st above the TaskFind check, a
+  ServicePending(t, &lbl_806D0250) inline do not), clCrsDisp::UpdateMarkers
+  (anon_80218F40, split in WorldToMap between `rot = mi->rot` and
+  `ang = K * rot`; `rot * K` leaves only the fmuls operand order, a
+  null-checked mi read adds code). ItemWnd::ShowItem's opt_lifetimes half
+  is the `labelColor = textColor = 0xFFFFFF00` copy (li + mr); split
+  declarations, casts and long types do not keep the mr.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
