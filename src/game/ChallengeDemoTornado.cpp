@@ -4,6 +4,7 @@
  */
 #pragma cplusplus on
 #include "game/DemoKartScene.h"
+#include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
 
 extern "C" {
@@ -167,7 +168,7 @@ int clCGameDemoPC::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
-    ItemEffectBus_SnapshotAndFullReset(*(void **)((char *)driver + 0x304));
+    ItemEffectBus_SnapshotAndFullReset(((KartDriver *)driver)->itemBus);
     RenderObj_ItemStateMachine_Timed(driver, 0, angle, 0.06981111f * dist);
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
     if (150.0f == time) {
@@ -177,7 +178,7 @@ int clCGameDemoPC::Update() {
     if (190.0f == time) {
         TornadoEffect_ClearFlagC0AndSetC4(tornado, 1.0f);
     }
-    ItemEffectBus_TickTornadoCooldown(*(void **)((char *)driver + 0x304));
+    ItemEffectBus_TickTornadoCooldown(((KartDriver *)driver)->itemBus);
     Vec eye;
     Vec target;
     CObj_LoadProjMatrix(scene, &eye);

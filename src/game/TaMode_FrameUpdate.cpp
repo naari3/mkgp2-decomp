@@ -11,10 +11,11 @@
 #define TaMode clGameTimeAttack
 #endif
 #include "game/TaModeInitPrivate.h"
+#include "game/types/KartDriver.h"
 
 static inline int CcClass_Get() { return g_ccClass; }
 static inline int KartVariant_Get() { return g_kartVariant; }
-static inline void Render_SetReady(void *p) { *(int *)((char *)p + 0x238) = 1; }
+static inline void Render_SetReady(void *p) { ((KartDriver *)p)->visible_238 = 1; }
 
 static inline int RegisterGhost(float *matrix, void *render) {
     return PathManager_RegisterCarObject(TaMode_FrameUpdate_bss_806D13A4, matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);
@@ -467,7 +468,7 @@ TaMode::TaMode() {
         TaMode_FrameUpdate_bss_806D138C = ghost.size;
         if (g_taGhostCar) {
             KartMovement_EquipItem(CarObject_GetRenderObj(g_taGhostCar), 0x17);
-            ItemEffectBus_OrMask(*(void **)((char *)CarObject_GetRenderObj(g_taGhostCar) + 0x304), 0x8000000000ULL);
+            ItemEffectBus_OrMask(((KartDriver *)CarObject_GetRenderObj(g_taGhostCar))->itemBus, 0x8000000000ULL);
         }
     } else { g_taGhostCar = 0; TaMode_FrameUpdate_bss_806D1390 = 0; }
     ProcessSystemTick("OK ghost!!");

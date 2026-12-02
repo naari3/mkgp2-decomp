@@ -1,4 +1,5 @@
 #include "game/types/nsEffectSpeed.h"
+#include "game/types/KartDriver.h"
 
 extern "C" {
 void KartMovement_SetMueScale(void *kart, float scale);
@@ -121,7 +122,7 @@ extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o) {
     o->active = 0;
     o->field18 = 0;
     void *render = CarObject_GetRenderObj(o->kart);
-    ItemEffectBus_ClearMask(*(void **)((char *)render + 0x304), 0ULL);
+    ItemEffectBus_ClearMask(((KartDriver *)render)->itemBus, 0ULL);
 }
 
 
@@ -152,7 +153,7 @@ SpeedInitOwner::SpeedInitOwner(void *p)
     active=0;
     field18=0;
     void *render=CarObject_GetRenderObj(kart);
-    ItemEffectBus_ClearMask(*(void **)((char *)render+0x304), 0ULL);
+    ItemEffectBus_ClearMask(((KartDriver *)render)->itemBus, 0ULL);
 }
 
 nsEffectSpeed::clActionMueScale::~clActionMueScale() {}
