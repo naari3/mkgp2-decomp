@@ -359,6 +359,14 @@ strings). Tried without result, so start elsewhere or with a new idea:
   Collide: the target reloads drv->status for the store; getter/setter
   inlines and reference params all CSE it. BootDispatcher: propagation
   changes 340 words; the `mode` constant alone does not.
+  clEzMenu::fn_801F0D04 joins the strength-reduction family (offset IV vs
+  the colour local `c`, r29/r30); SetColorRange/SetColor2 inlines and an
+  explicit byte-offset first loop (12 words) do not finish it.
+  CourseScene_Load: the target computes `!= 0` twice for the reverse flag
+  (IsReverseRound, then the bool argument); 15 inline bodies, 5 prototypes
+  and 7 argument forms all fold it to one compare. fn_80158CE4 (SceneList,
+  opt_loop_invariants): with invariants on, every float constant of the
+  loop is hoisted into a saved FPR (frame 224 -> 272); not tried further.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
