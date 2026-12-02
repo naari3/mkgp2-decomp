@@ -872,6 +872,20 @@ Tried without result this round:
     and dtor_801577D4 early; -sym on alone changes nothing. Needs the
     clCSSceneAttract task classes laid out as classes (vtable-first
     generation) before the order can come out by itself. Not landed.
+    Second try (12-02, lane 2, claim #7637), with -sym on: declaring each
+    page class's virtuals as Release, ~X, Update, IsDone, Draw (any order
+    keeps the vtable) fixes all the swapped pairs with no data change;
+    deferred generates a keyless class's members in declaration order.
+    Making SprScene::Draw inline puts 0x80154FB0/dtor_8015535C right but
+    the weak copies shrink the DOL by 0x760 (duplicates in other units).
+    Still wrong: fn_801540E0 (ObjListSetFull deleting dtor) must follow the
+    clCSPartsSales dtor (inline -> inlined, dont_inline ignored, a real
+    ~ObjListSetFull -> inlined); clCSPartsKart dtor 0x8015571C comes
+    before Respond 0x801556A0; the clTaskInterface members come out
+    dtor first (target Draw, IsDone, Update, dtor, Release), probably
+    because EH actions in fn_8014D540 need the dtor early. Likely needs the
+    std::list-like classes (dtor_801578C8/80157850, fn_80157820, erase in
+    SceneList_80157EA8.cpp) and ObjListSetFull as real classes. Reverted.
   - STLContainer (12-02, lane 2): -sym on with the MSL classes in an
     included file and the _RefCountedPtr members included again after
     RefCountedStringUser (so they are called, not inlined, and come out as
