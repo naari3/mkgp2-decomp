@@ -75,13 +75,13 @@ inline MovementSettings::MovementSettings(int a, int b, bool special) {
     speedTable = a;
     field28 = b;
     field0c = 0.0f;
-    field14 = 0.0f;
+    throttle = 0.0f;
     field10 = 0.0f;
     speedClass = 0;
     field18 = 0.0f;
     field1c = 1.0f;
     field20 = 1;
-    field21 = 0;
+    reverse = 0;
 }
 
 /* fakematch: expand four columns and two rows of the inlined product on GC/2.6. */
@@ -114,8 +114,8 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     v17c.Set(0.0f, 0.0f, 0.0f);
     v188.Set(0.0f, 0.0f, 0.0f);
     v194.Set(0.0f, 0.0f, 0.0f);
-    field1cc = 0.0f; field1d0 = yaw;
-    field1d8 = 0.0f; damping = 0.0f; currentSpeed = 0.0f; field1e4 = 0.0f; field1e8 = 0.0f;
+    yawDelta = 0.0f; prevYaw = yaw;
+    response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; field1e4 = 0.0f; field1e8 = 0.0f;
     v1ec.Set(0.0f, 0.0f, 0.0f);
     v1f8.Set(0.0f, 0.0f, 0.0f);
     MatrixIdentity(&matrix204);

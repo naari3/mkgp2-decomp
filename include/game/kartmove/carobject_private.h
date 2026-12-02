@@ -42,8 +42,8 @@ struct MovementInit {
     void *owner;
     unsigned char *config;
     int speedClass;
-    float field0c, field10, field14, field18, field1c;
-    unsigned char field20, field21;
+    float field0c, field10, throttle, field18, field1c;
+    unsigned char field20, reverse;
     bool field22;
     unsigned char field23;
     int speedTable, field28;
@@ -55,8 +55,8 @@ struct MovementInit {
     InitVec v158, v164, v170, v17c, v188, v194, v1a0;
     CarTrivial v1ac;
     float field1b8, field1bc, field1c0, pad1c4, yaw;
-    float field1cc, field1d0, pad1d4;
-    float field1d8, damping, currentSpeed, field1e4, field1e8;
+    float yawDelta, prevYaw, pad1d4;
+    float response, damping, currentSpeed, field1e4, field1e8;
     InitVec v1ec, v1f8;
     Matrix44 matrix204;
     unsigned char hit, frontHit, rearHit, pad247;

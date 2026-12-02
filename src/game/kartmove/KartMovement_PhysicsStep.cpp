@@ -151,7 +151,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         float blend = lbl_806D9704 * (1.0f + Dot(velocity, forward));
         Scale(k->v17c, blend * Param(k, 0x50) + (1.0f-blend)*Param(k, 0x54));
     }
-    k->field1d0 = k->yaw;
+    k->prevYaw = k->yaw;
     Matrix44 matrix;
     for (int i = 0; i < 16; ++i) ((float *)&matrix)[i] = ((float *)&k->orientation)[i];
     fn_8019EC18(&matrix, (float)(lbl_806D96F0 * (lbl_806D9760 * k->pad1c4)));
@@ -159,15 +159,15 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     k->v158.x = lbl_806D96D0; k->v158.y = lbl_806D96D0;
     k->v158.z = lbl_806D96D4;
     fn_8019EB9C(&matrix, &k->v158, &k->v158);
-    k->field14 = lbl_806D96D0;
+    k->throttle = lbl_806D96D0;
     if (brake > lbl_806D96D0) {
         grip = lbl_806D96D4 - brake;
         if (throttle <= lbl_806D96D0) grip *= lbl_806D9704;
     }
-    if (throttle > 0.0f) k->field14 = throttle;
+    if (throttle > 0.0f) k->throttle = throttle;
     Copy(k->v170, k->v158);
     if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
-        float speed = k->field2d8 * (k->field21 == 0 ? k->field10 : -k->field10);
+        float speed = k->field2d8 * (k->reverse == 0 ? k->field10 : -k->field10);
         Scale(k->v170, speed);
         float resistance = lbl_806D9764 * (lbl_806D96D4-grip);
         float normal = k->v1a0.z*k->v170.z + (k->v1a0.x*k->v170.x + k->v1a0.y*k->v170.y);
@@ -186,7 +186,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     force = fn_8019EA08(&k->v164);
     float previousSpeed = fn_8019EA08(&k->v188);
     float drag = Param(k, 0x18);
-    float response = k->field1d8;
+    float response = k->response;
     previousSpeed = drag * previousSpeed;
     force += response * previousSpeed;
     float targetSpeed = fn_8019EA08(&k->v170);
@@ -218,12 +218,12 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
             float correction = alignment*Param(k, 0x80);
             targetResponse = Saturate_Double(targetResponse + correction, MinimumResponse(k), lbl_806D96D4);
         }
-        if (k->field1d8 > targetResponse) {
-            k->field1d8 -= Param(k, 0x34);
-            if (k->field1d8 < targetResponse) k->field1d8 = targetResponse;
+        if (k->response > targetResponse) {
+            k->response -= Param(k, 0x34);
+            if (k->response < targetResponse) k->response = targetResponse;
         } else {
-            k->field1d8 += Param(k, 0x30);
-            if (k->field1d8 > targetResponse) k->field1d8 = targetResponse;
+            k->response += Param(k, 0x30);
+            if (k->response > targetResponse) k->response = targetResponse;
         }
         if (k->damping > targetDamping) {
             k->damping -= Param(k, 0x38);
@@ -232,7 +232,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
             k->damping += Param(k, 0x38);
             if (k->damping > targetDamping) k->damping = targetDamping;
         }
-        Scale(k->v164, k->field1d8);
+        Scale(k->v164, k->response);
         Add(k->v17c, k->v164);
     }
     if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
@@ -259,8 +259,8 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     brake = Saturate_Double(k->spdScale * LUT_Cosine(lbl_806D974C*(k->currentSpeed/lbl_806D9770)+lbl_806D976C)+lbl_806D96D4, lbl_806D9768, lbl_806D96D4);
     if (k->field2fc == 1 || k->field2fd == 1) brake *= lbl_806D9774*Param(k, 0x18);
     else {
-        Saturate_Double(lbl_806D9768+k->field1d8, lbl_806D96D0, lbl_806D96D4);
-        float response = k->field1d8;
+        Saturate_Double(lbl_806D9768+k->response, lbl_806D96D0, lbl_806D96D4);
+        float response = k->response;
         float drag = Param(k, 0x18);
         brake *= lbl_806D9778 * (lbl_806D96D4 - response) + lbl_806D977C * (drag * response);
     }
@@ -273,9 +273,9 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
             float delta = (float)(lbl_806D96F8*(float)asin(speed/(brake/LUT_Cosine((float)(lbl_806D96F0*angle)))));
             if (k->airborne == 1 || k->v2a4.y > lbl_806D96D0) delta = lbl_806D96D0;
             if (k->v2a4.y > lbl_806D96D0) delta += Abs(lbl_806D9784*yawTurn);
-            k->field1d0 = k->yaw;
-            if (k->pad1c4 > lbl_806D96D0) { k->yaw += delta; k->field1cc = delta; }
-            else { k->yaw -= delta; k->field1cc = -delta; }
+            k->prevYaw = k->yaw;
+            if (k->pad1c4 > lbl_806D96D0) { k->yaw += delta; k->yawDelta = delta; }
+            else { k->yaw -= delta; k->yawDelta = -delta; }
         }
     }
     if (k->v2a4.y > lbl_806D96D0) {
@@ -361,7 +361,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         float invX = lbl_806D96D4/Param(k, 0x88);
         float invY = lbl_806D96D4/Param(k, 0x8c);
         k->field1e4 += sign*(lbl_806D9780*(invX*fn_8019EA08(&k->v17c)));
-        float rotation = k->field2d8*(invY*(k->field21 == 0 ? k->field10 : -k->field10));
+        float rotation = k->field2d8*(invY*(k->reverse == 0 ? k->field10 : -k->field10));
         float minimum = invY*fn_8019EA08(&k->v17c);
         if (Abs(rotation) < Abs(minimum)) rotation = minimum;
         if (active == 1) k->field1e8 += lbl_806D9780*rotation;
