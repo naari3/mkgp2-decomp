@@ -5,6 +5,7 @@
 /* ==== pool (tools/data2c.py) ==== */
 struct TestPage;
 struct CardCreateState;
+struct ReadWritePage;
 typedef unsigned char (*CardRWStepFn)(void);
 #pragma cplusplus off
 #include "game/types/c_region.h"
@@ -2244,40 +2245,40 @@ typedef struct TestPage {
     int error; /* 0x284 */
     int status; /* 0x288 */
 } TestPage;
-extern void BackupMemoryInitialize_Page_p0(TestPage *self, int phase, int arg);
-extern void CabinetSetting_Page_p0(TestPage *self, int phase, int arg);
-extern void CameraTest_Page_p0(TestPage *self, int phase, int arg);
-extern void CardCreate_Page_p0(TestPage *self, int phase, int arg);
-extern void CardDataCheck_UI_p0(TestPage *self, int phase, int arg);
-extern void CardDataTransfer_UI_p0(TestPage *self, int phase, int arg);
-extern void CardRW_CleaningTest_Page_p0(TestPage *self, int phase, int arg);
-extern void CardRW_DataRepair_Page_p0(TestPage *self, int phase, int arg);
-extern void CardRW_DispenseTest_Page_p0(TestPage *self, int phase, int arg);
-extern void CardRW_HardwareInit_Page_p0(TestPage *self, int phase, int arg);
-extern void CardRW_PrintTest_Page_p0(TestPage *self, int phase, int arg);
-extern void CardRW_ReadWriteTest_Page_p0(TestPage *self, int phase, int arg);
-extern void CardRW_Renew_Page_p0(TestPage *self, int phase, int arg);
-extern void CardRW_Reprint_Page_p0(TestPage *self, int phase, int arg);
+int BackupMemoryInitialize_Page(TestPage *, int, int);
+int CabinetSetting_Page(TestPage *, int, int);
+int CameraTest_Page(TestPage *, int, int);
+int CardCreate_Page(TestPage *, int, int);
+int CardDataCheck_UI(TestPage *, int, int);
+int CardDataTransfer_UI(TestPage *, int, int);
+int CardRW_CleaningTest_Page(TestPage *, int, int);
+int CardRW_DataRepair_Page(TestPage *, int, int);
+int CardRW_DispenseTest_Page(TestPage *, int, int);
+int CardRW_HardwareInit_Page(TestPage *, int, int);
+int CardRW_PrintTest_Page(TestPage *, int, int);
+int CardRW_ReadWriteTest_Page(struct ReadWritePage *, int, int);
+int CardRW_Renew_Page(TestPage *, int, int);
+int CardRW_Reprint_Page(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-extern void ClockSetting_Page_p0(TestPage *self, int phase, int arg);
-extern void GameSetting_Page_p0(TestPage *self, int phase, int arg);
-extern void GameSetting_Page_VariantA_p0(TestPage *self, int phase, int arg);
-extern void GameSetting_Page_VariantB_p0(TestPage *self, int phase, int arg);
-extern void GameTestTopMenu_Page_p0(TestPage *self, int phase, int arg);
-extern void HandleInitialize_Page_p0(TestPage *self, int phase, int arg);
-extern void LampTestIndiv_Page_p0(TestPage *self, int phase, int arg);
-extern void LampTest_Page_p0(TestPage *self, int phase, int arg);
+int ClockSetting_Page(TestPage *, int, int);
+int GameSetting_Page(TestPage *, int, int);
+int GameSetting_Page_VariantA(TestPage *, int, int);
+int GameSetting_Page_VariantB(TestPage *, int, int);
+int GameTestTopMenu_Page(TestPage *, int, int);
+int HandleInitialize_Page(TestPage *, int, int);
+int LampTestIndiv_Page(TestPage *, int, int);
+int LampTest_Page(TestPage *, int, int);
 int MonitorTest_Page(TestPage *, int, int);
-extern void NetDiag_CounterPage_p0(TestPage *self, int phase, int arg);
+int NetDiag_CounterPage(TestPage *, int, int);
 int NetDiag_PacketPage(TestPage *, int, int);
 int NetDiag_PacketRatioPage(TestPage *, int, int);
 int NetDiag_QualityPage(TestPage *, int, int);
-extern void OperationTime_Page_p0(TestPage *self, int phase, int arg);
-extern void SpeakerTest_Page_p0(TestPage *self, int phase, int arg);
-extern void Stats_Display_UI_p0(TestPage *self, int phase, int arg);
-extern void Stats_PacketStats_UI_p0(TestPage *self, int phase, int arg);
-extern void SwitchTest_Page_p0(TestPage *self, int phase, int arg);
-extern void SystemInfo_UI_p0(TestPage *self, int phase, int arg);
+int OperationTime_Page(TestPage *, int, int);
+int SpeakerTest_Page(TestPage *, int, int);
+int Stats_Display_UI(TestPage *, int, int);
+int Stats_PacketStats_UI(TestPage *, int, int);
+int SwitchTest_Page(TestPage *, int, int);
+int SystemInfo_UI(TestPage *, int, int);
 
 #pragma exceptions on
 
@@ -2285,106 +2286,106 @@ int UI_PageDispatcher(TestPage *self, int phase)
 {
 switch (((unsigned int)self->next)) {
 case 0:
-GameTestTopMenu_Page_p0(self, phase, -1);
+GameTestTopMenu_Page(self, phase, -1);
 return 1;
 case 1:
 if (self->variant == 0) {
-GameSetting_Page_p0(self, phase, -1);
+GameSetting_Page(self, phase, -1);
 } else if (self->variant == 1) {
-GameSetting_Page_VariantB_p0(self, phase, -1);
+GameSetting_Page_VariantB(self, phase, -1);
 } else {
-GameSetting_Page_VariantA_p0(self, phase, -1);
+GameSetting_Page_VariantA(self, phase, -1);
 }
 return 1;
 case 2:
 MonitorTest_Page((TestPage *)self, phase, -1);
 return 1;
 case 11:
-HandleInitialize_Page_p0(self, phase, -1);
+HandleInitialize_Page(self, phase, -1);
 return 1;
 case 12:
-SwitchTest_Page_p0(self, phase, -1);
+SwitchTest_Page(self, phase, -1);
 return 1;
 case 13:
-LampTestIndiv_Page_p0(self, phase, -1);
+LampTestIndiv_Page(self, phase, -1);
 return 1;
 case 14:
-CameraTest_Page_p0(self, phase, -1);
+CameraTest_Page(self, phase, -1);
 return 1;
 case 3:
-LampTest_Page_p0(self, phase, -1);
+LampTest_Page(self, phase, -1);
 return 1;
 case 4:
-SpeakerTest_Page_p0(self, phase, -1);
+SpeakerTest_Page(self, phase, -1);
 return 1;
 case 5:
 CardRW_TestTopMenu_Page((struct TestPage *)self, phase, -1);
 return 1;
 case 15:
-CardRW_CleaningTest_Page_p0(self, phase, -1);
+CardRW_CleaningTest_Page(self, phase, -1);
 return 1;
 case 16:
-CardRW_ReadWriteTest_Page_p0(self, phase, -1);
+CardRW_ReadWriteTest_Page((struct ReadWritePage *)self, phase, -1);
 return 1;
 case 17:
-CardRW_DispenseTest_Page_p0(self, phase, -1);
+CardRW_DispenseTest_Page(self, phase, -1);
 return 1;
 case 18:
-CardRW_PrintTest_Page_p0(self, phase, -1);
+CardRW_PrintTest_Page(self, phase, -1);
 return 1;
 case 19:
-CardDataCheck_UI_p0(self, phase, -1);
+CardDataCheck_UI(self, phase, -1);
 return 1;
 case 20:
-CardDataTransfer_UI_p0(self, phase, -1);
+CardDataTransfer_UI(self, phase, -1);
 return 1;
 case 21:
-CardRW_DataRepair_Page_p0(self, phase, -1);
+CardRW_DataRepair_Page(self, phase, -1);
 return 1;
 case 22:
-CardRW_Reprint_Page_p0(self, phase, -1);
+CardRW_Reprint_Page(self, phase, -1);
 return 1;
 case 23:
-CardRW_HardwareInit_Page_p0(self, phase, -1);
+CardRW_HardwareInit_Page(self, phase, -1);
 return 1;
 case 24:
-CardRW_Renew_Page_p0(self, phase, -1);
+CardRW_Renew_Page(self, phase, -1);
 return 1;
 case 25:
-CardCreate_Page_p0(self, phase, -1);
+CardCreate_Page(self, phase, -1);
 return 1;
 case 6:
-CabinetSetting_Page_p0(self, phase, -1);
+CabinetSetting_Page(self, phase, -1);
 return 1;
 case 7:
-ClockSetting_Page_p0(self, phase, -1);
+ClockSetting_Page(self, phase, -1);
 return 1;
 case 8:
-OperationTime_Page_p0(self, phase, -1);
+OperationTime_Page(self, phase, -1);
 return 1;
 case 26:
 NetDiag_PacketRatioPage((TestPage *)self, phase, -1);
 return 1;
 case 27:
-Stats_Display_UI_p0(self, phase, -1);
+Stats_Display_UI(self, phase, -1);
 return 1;
 case 28:
 NetDiag_PacketPage((TestPage *)self, phase, -1);
 return 1;
 case 29:
-Stats_PacketStats_UI_p0(self, phase, -1);
+Stats_PacketStats_UI(self, phase, -1);
 return 1;
 case 30:
-NetDiag_CounterPage_p0(self, phase, -1);
+NetDiag_CounterPage(self, phase, -1);
 return 1;
 case 31:
 NetDiag_QualityPage((TestPage *)self, phase, -1);
 return 1;
 case 9:
-BackupMemoryInitialize_Page_p0(self, phase, -1);
+BackupMemoryInitialize_Page(self, phase, -1);
 return 1;
 case 10:
-SystemInfo_UI_p0(self, phase, -1);
+SystemInfo_UI(self, phase, -1);
 return 1;
 case 32:
 return 1;
@@ -2466,7 +2467,7 @@ void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td);
 
 #pragma exceptions on
 
-extern "C"int SystemInfo_UI(TestPage *self, int phase)
+extern "C"int SystemInfo_UI(TestPage *self, int phase, int arg)
 {
 char *pool = lbl_8030E598;
 DayNames days;
@@ -2529,7 +2530,7 @@ void Backup_PublishShadowCopy_Inline(void);
 
 #pragma exceptions on
 
-extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase)
+extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg)
 {
 char *pool = lbl_8030E598;
 InputPlayer *pl;
@@ -2688,7 +2689,7 @@ extern "C"{
 
 extern const char lbl_80310448[], lbl_80310478[];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int OperationTime_Page_p3(TestPage *self, int phase, int arg);
+int OperationTime_Page(TestPage *, int, int);
 int NetDiag_QualityPage(TestPage *self, int phase, int arg)
 {
 char *tables = (*(char (*)[])&CardCreate_Page_data_803FBF80);
@@ -2702,7 +2703,7 @@ if (++self->cursor > 1) self->cursor = 0;
 if (input->Pressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 8;
-OperationTime_Page_p3(self, 0, -1);
+OperationTime_Page(self, 0, -1);
 } else self->next = 0;
 }
 }
@@ -2811,7 +2812,7 @@ DrawText(self->text, items[i].x * 14, items[i].y * 24, 7, lbl_806D2D44, items[i]
 }
 }
 }
-int NetDiag_CounterPage(TestPage *self, int mode)
+int NetDiag_CounterPage(TestPage *self, int mode, int arg)
 {
 NetStats *s;
 if (mode == 0) {
@@ -2879,7 +2880,7 @@ extern "C"{
 
 extern const char lbl_80310478[], lbl_8031049C[], lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int NetDiag_CounterPage_p5(TestPage *, int, int);
+int NetDiag_CounterPage(TestPage *, int, int);
 }
 
 #pragma exceptions on
@@ -2897,7 +2898,7 @@ if (++self->cursor > 1) self->cursor = 0;
 if (input->Pressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 30;
-NetDiag_CounterPage_p5(self, 0, -1);
+NetDiag_CounterPage(self, 0, -1);
 } else self->next = 0;
 }
 }
@@ -2993,7 +2994,7 @@ extern "C"{
 
 extern const char lbl_80310478[], lbl_8031049C[], lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int Stats_PacketStats_UI(TestPage *self, int phase, int arg);
+int Stats_PacketStats_UI(TestPage *, int, int);
 static inline unsigned int PacketTotal(TestPage *self)
 {
 unsigned int *stats = (unsigned int *)self->data;
@@ -3110,7 +3111,7 @@ int NetDiag_PacketPage(TestPage *, int, int);
 
 #pragma exceptions on
 
-extern "C"int Stats_Display_UI(TestPage *self, int phase)
+extern "C"int Stats_Display_UI(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
 NetStats *st;
@@ -3187,7 +3188,7 @@ extern "C"{
 
 extern const char lbl_80310478[], lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int Stats_Display_UI_p8(TestPage *self, int phase, int arg);
+int Stats_Display_UI(TestPage *, int, int);
 int NetDiag_PacketRatioPage(TestPage *self, int phase, int arg)
 {
 if (phase == 0) self->cursor = 0;
@@ -3200,7 +3201,7 @@ if (++self->cursor > 1) self->cursor = 0;
 if (input->Pressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 27;
-Stats_Display_UI_p8(self, 0, -1);
+Stats_Display_UI(self, 0, -1);
 } else self->next = 0;
 }
 }
@@ -3282,7 +3283,7 @@ DrawText(self->text, 0x1A4, y, 7, 1.0f, OperationTime_Page_rodata_803104C4, secs
 
 #pragma exceptions on
 
-extern "C"int OperationTime_Page(TestPage *self, int phase)
+extern "C"int OperationTime_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
 OperationStats *st;
@@ -3380,7 +3381,7 @@ return &((ClockSettings *)self->data)->day[self->cursor];
 
 #pragma exceptions on
 
-extern "C"int ClockSetting_Page(TestPage *self, int phase)
+extern "C"int ClockSetting_Page(TestPage *self, int phase, int arg)
 {
 char *pool = lbl_8030E598;
 DayNames days;
@@ -3513,7 +3514,7 @@ void Backup_PublishShadowCopy_Inline(void);
 
 #pragma exceptions on
 
-extern "C"int CabinetSetting_Page(TestPage *self, int phase)
+extern "C"int CabinetSetting_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
 CabinetSettings *cs;
@@ -3628,7 +3629,7 @@ int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 
 #pragma exceptions on
 
-extern "C"int CardCreate_Page(TestPage *self, int phase)
+extern "C"int CardCreate_Page(TestPage *self, int phase, int arg)
 {
 
 char *pool = lbl_8030E598;
@@ -4656,7 +4657,7 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 
 #pragma exceptions on
 
-extern "C"int CardDataTransfer_UI(TestPage *self, int phase)
+extern "C"int CardDataTransfer_UI(TestPage *self, int phase, int arg)
 {
 char *pool = lbl_8030E598;
 InputPlayer *pl;
@@ -4908,7 +4909,7 @@ DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
 
 #pragma exceptions on
 
-extern "C"int CardDataCheck_UI(TestPage *self, int phase)
+extern "C"int CardDataCheck_UI(TestPage *self, int phase, int arg)
 {
 char *pool = lbl_8030E598;
 InputPlayer *pl;
@@ -5772,7 +5773,7 @@ void ClSound_PlayBgmStream(int id, int arg);
 
 #pragma exceptions on
 
-extern "C"int SpeakerTest_Page(TestPage *self, int phase)
+extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg)
 {
 char *pool = lbl_8030E598;
 int streams[2] = { 5, 0 };
@@ -5954,7 +5955,7 @@ void SpriteHandlePool_GC(void);
 
 #pragma exceptions on
 
-extern "C"int LampTest_Page(TestPage *self, int phase)
+extern "C"int LampTest_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
 if (phase == 0) {
@@ -6103,7 +6104,7 @@ CameraTest_Page_bss_806D1104 = 0;
 
 #pragma exceptions on
 
-extern "C"int CameraTest_Page(TestPage *self, int phase)
+extern "C"int CameraTest_Page(TestPage *self, int phase, int arg)
 {
 char *pool = lbl_8030E598;
 CameraImage *img;
@@ -8533,7 +8534,7 @@ int MonitorTest_Page(TestPage *, int, int);
 
 #pragma exceptions on
 
-extern "C"int LampTestIndiv_Page(TestPage *self, int phase)
+extern "C"int LampTestIndiv_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
 if (phase == 0) {
@@ -8650,7 +8651,7 @@ static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
 #pragma push
 #pragma opt_propagation off
 
-extern "C" int SwitchTest_Page(TestPage *self, int phase)
+extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
 {
     InputPlayer *pl;
     unsigned short coin = g_jvsOperatorBits[12];
@@ -8773,12 +8774,12 @@ void JvsInput_SetSteeringCalibration(int raw);
 void JvsInput_SetAccelCalibration(int raw);
 void JvsInput_SetBrakeCalibration(int raw);
 void Backup_PublishShadowCopy_Inline(void);
-void SwitchTest_Page_p30(TestPage *self, int phase, int arg);
+int SwitchTest_Page(TestPage *, int, int);
 }
 
 #pragma exceptions on
 
-extern "C"int HandleInitialize_Page(TestPage *self, int phase)
+extern "C"int HandleInitialize_Page(TestPage *self, int phase, int arg)
 {
 char *pool = lbl_8030E598;
 int steer;
@@ -8817,7 +8818,7 @@ JvsInput_SetBrakeCalibration(self->brake);
 StrPcb_SetPositionTarget(StrPcb_GetInstance(), ((HandleCalib *)self->data)->pos);
 Backup_PublishShadowCopy_Inline();
 self->next = 0xC;
-SwitchTest_Page_p30(self, 0, -1);
+SwitchTest_Page(self, 0, -1);
 }
 }
 if (phase == 2) {
@@ -8999,7 +9000,7 @@ return ((0U - value) | value) >> 31;
 
 #pragma use_lmw_stmw on
 
-int GameSetting_Page_VariantA(TestPage *self, int phase)
+int GameSetting_Page_VariantA(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
 GameSettings *cs;
@@ -9131,7 +9132,7 @@ return 1;
 
 #pragma use_lmw_stmw on
 
-int GameSetting_Page_VariantB(TestPage *self, int phase)
+int GameSetting_Page_VariantB(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
 GameSettings *cs;
@@ -9310,7 +9311,7 @@ return 1;
 
 #pragma use_lmw_stmw on
 
-int GameSetting_Page(TestPage *self, int phase)
+int GameSetting_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
 GameSettings *cs;
@@ -9498,7 +9499,7 @@ DrawText(self->text, items[i].x * 14, items[i].y * 24,
 }
 }
 }
-int GameTestTopMenu_Page(TestPage *self, int mode)
+int GameTestTopMenu_Page(TestPage *self, int mode, int arg)
 {
 InputPlayer *player;
 int selected;
