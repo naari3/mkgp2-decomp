@@ -368,6 +368,14 @@ strings). Tried without result, so start elsewhere or with a new idea:
   target keeps it in r21 next to `config` in r22 (`calibration = config`
   merges both into one register). (3) `g_vblankValue = BootOptionDisabled()`
   gets an extra `rlwinm` u8 mask. optimization_level 1..3 is far worse.
+  clGame.c's three opt_dead_assignments (clGame ctor, _p9
+  RaceFlow_ResetState_FullColdInit, _p5 SetCourseParams): each one alone
+  is the same 75-line diff, the lap/rank reset's integer 0 and `enabled`
+  (1) swap r5/r6 (target 0 = r5, 1 = r6). Literal 1 everywhere, `enabled`
+  at function scope, a named `int none = 0`, natural loops from i = 0 with
+  direct constant loads: unchanged (or 180 lines for full literal floats).
+  So one fix would serve all three; it probably needs the _p5/_p9 parts
+  merged back into one source region first.
   Landed later (lane 3, 12-02): DrawCredits (shifted x in its own local
   `tx`), fn_80209AC4 (g_ccClass read once into a local), clWCYukinko::Update
   (`return tbl[o->idx++]` in the Next* inlines; the @N labels shift, so the
