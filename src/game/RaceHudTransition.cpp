@@ -37,7 +37,7 @@ int clResult::Update() {
         clRom_PurgeAll();
         fn_801A0B70(1);
         fn_801F8E54();
-        if (fn_8024F588()->flag) {
+        if (RoundResult_GetInstance()->flag) {
             g_cupId+=8;
             return 4;
         }

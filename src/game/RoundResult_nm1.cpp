@@ -62,7 +62,7 @@ struct RoundResult {
 
 extern "C" RoundResult *g_roundResult;
 
-extern "C" RoundResult *fn_8024F588(void) {
+extern "C" RoundResult *RoundResult_GetInstance(void) {
     if (g_roundResult == 0) {
         g_roundResult = new RoundResult;
     }

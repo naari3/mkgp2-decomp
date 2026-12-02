@@ -45,7 +45,7 @@ static inline void fn_801698B4_Reordered(int a0, int a1, int a2, float a3, float
 void fn_80168798(int, const char *, float, float, float, ...);
 void fn_80168D84(int, int, float, float, float, ...);
 void fn_80168B90(int, int, float, float, float, float, float, float, ...);
-void fn_801699D8(int, int);
+void SetRumbleOutput(int, int);
 void RumbleUpdate();
 }
 

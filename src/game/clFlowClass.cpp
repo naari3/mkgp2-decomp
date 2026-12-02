@@ -59,7 +59,7 @@ void Sprite_SetupAnim(ClassSprite*,int,int,int);
 void SpriteAnim_SetFlag(ClassSprite*,int);
 void Sprite_Destroy(ClassSprite*,short);
 void FlowTimer_Set(float);
-void fn_801699D8(int,int);
+void SetRumbleOutput(int,int);
 void *GetInputManager();
 ClassPlayer *InputMgr_GetPlayer(void*,int);
 void SetRumbleMode(int,int,int);
@@ -179,7 +179,7 @@ extern void FlowTimer_Set(float level);
 extern unsigned char *SyncSlot_GetRecv(void);
 
 extern void ReleaseResource(int id);
-extern void fn_80169C44(void);
+extern void DestroyRumbleController(void);
 extern void SpriteSystem_ReleaseResources(void);
 extern void EndScreenFade(int arg);
 
@@ -194,7 +194,7 @@ clFlowClass::~clFlowClass() {
             in->edge = 0;
         }
         FlowTimer_Set(lbl_806D9AF8);
-        fn_80169C44();
+        DestroyRumbleController();
         ReleaseResource(0x166F);
         ReleaseResource(0x1AE0);
         ReleaseResource(0x1ADF);
@@ -250,7 +250,7 @@ int clFlowClass::Update() {
             FlowTimer_Set(self->timeLeft);
             self->left = new ClassSprite(0x9C,(unsigned char)1,lbl_806D9B34,lbl_806D9B38);
             self->right = new ClassSprite(0x9C,(unsigned char)1,lbl_806D9B3C,lbl_806D9B38);
-            fn_801699D8(0,1); if (g_gameMode != 2) fn_801699D8(1,1);
+            SetRumbleOutput(0,1); if (g_gameMode != 2) SetRumbleOutput(1,1);
             self->advance=1;
         }
         break;
@@ -339,7 +339,7 @@ int clFlowClass::Update() {
         ClassAnims anims = *(const ClassAnims*)(data+0x420);
         Sprite_SetupAnim(self->sprites[self->selection],anims.ids[self->selection],1,0);
         Sprite_AdvanceAnim(self->sprites[self->selection],lbl_806D9B2C);
-        FlowGuide_Close(); fn_801699D8(0,0); fn_801699D8(1,0); self->advance=1;
+        FlowGuide_Close(); SetRumbleOutput(0,0); SetRumbleOutput(1,0); self->advance=1;
         break;
     }
     case 4:

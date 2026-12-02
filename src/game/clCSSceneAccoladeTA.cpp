@@ -415,7 +415,7 @@ void clCSSceneAccoladeTA::Update() {
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
             state = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
             if (g_reverseRoundFlag == 1) {
                 blink.p->Open();
             }
@@ -586,7 +586,7 @@ void clCSSceneAccoladeTA::Update() {
         break;
     case 16:
         if (timer <= lbl_806DB07C) {
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
         title->Update();
         if (timer >= lbl_806DB0E0) {
@@ -599,7 +599,7 @@ void clCSSceneAccoladeTA::Update() {
         if (title->done == 1) {
             state = 18;
             timer = lbl_806DB074;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 18:
@@ -655,7 +655,7 @@ void clCSSceneAccoladeTA::Update() {
         }
         break;
     case 22:
-        fn_801699D8(0, 0);
+        SetRumbleOutput(0, 0);
         fn_8021A0B0(lbl_806D1A60);
         state = 23;
         break;
@@ -731,7 +731,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
       course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
     rank = TaRecord_GetLastInsertedRank();
     noRecord = fn_80169DF0();
-    showBanner = fn_8024F588()->flag;
+    showBanner = RoundResult_GetInstance()->flag;
     time = g_totalRaceTime;
     name.c[0] = 0;
     name.c[1] = 0;
@@ -764,7 +764,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     record->obj = 1;
     record->m0C();
     title = dynamic_cast<clCSSceneGetTitle *>(fn_80160238());
-    showBanner = fn_8024F588()->flag;
+    showBanner = RoundResult_GetInstance()->flag;
     fn_8023CEB4(prompt.p);
     fn_8023CD3C(prompt.p, lbl_806DB08C, lbl_806DB090);
     fn_8023CCF8(prompt.p, lbl_806DB094, lbl_806DB098);

@@ -1,7 +1,7 @@
 /*
  * InitRumbleController @ 0x80169D60 (size 0x90).
  *
- * Lazy-init for the global rumble controller state buffer (`lbl_806D15B0`,
+ * Lazy-init for the global rumble controller state buffer (`g_rumble`,
  * .sbss). On first call, allocates a 0x20 byte buffer via Alloc(), stores
  * the device id in useJvs and clears both channels (the unrolled channel
  * loop gives the target's mixed byte/word store order). Returns 1 if the
@@ -24,14 +24,14 @@ typedef struct RumbleState {
     int timer[2];
 } RumbleState;
 
-extern RumbleState *lbl_806D15B0;
+extern RumbleState *g_rumble;
 extern void *Alloc(int size);
 
 #pragma exceptions on
 int InitRumbleController(int deviceId) {
     RumbleState *p;
     int i;
-    if (lbl_806D15B0 == 0) {
+    if (g_rumble == 0) {
         p = (RumbleState *)Alloc(sizeof(RumbleState));
         if (p != 0) {
             p->useJvs = deviceId;
@@ -43,9 +43,9 @@ int InitRumbleController(int deviceId) {
                 p->timer[i] = 0;
             }
         }
-        lbl_806D15B0 = p;
+        g_rumble = p;
     }
-    if (lbl_806D15B0 != 0) return 1;
+    if (g_rumble != 0) return 1;
     return 0;
 }
 #pragma exceptions reset

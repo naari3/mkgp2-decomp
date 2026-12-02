@@ -203,7 +203,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     f30 = lbl_806D7E00;
     rank = TaRecord_GetLastInsertedRank();
     f28 = fn_80169DF0();
-    f29 = fn_8024F588()[1];
+    f29 = RoundResult_GetInstance()[1];
     f60 = 0;
     for (i = 0; i < 6; i++) {
         f70[i] = 0;

@@ -224,7 +224,7 @@ extern const float lbl_806DAEB4;
 extern const float lbl_806DAEB8;
 
 int GetCoinMilage(void *playerData);
-RaceResult *fn_8024F588(void);
+RaceResult *RoundResult_GetInstance(void);
 RankSlot *RankSlot_GetByIndex(int i);
 int isJapanese(void);
 
@@ -264,10 +264,10 @@ int CalcEarnedCoins(void) {
     extraBattleBonus = -1;
     g_coinMilageBeforeRace = GetCoinMilage(&g_playerData);
     cc = g_ccClass;
-    baseCoins = fn_8024F588()->coins;
+    baseCoins = RoundResult_GetInstance()->coins;
     winBonus = 0;
     {
-        RaceResult *r = fn_8024F588();
+        RaceResult *r = RoundResult_GetInstance();
         if (r->coins >= r->coinGoal) {
             winBonus = kWinBonus[cc];
         }
@@ -310,7 +310,7 @@ int CalcEarnedCoins(void) {
             k = 3;
         }
         battleBonus = kTimeBonusB[k];
-        if (!fn_8024F588()->retired) {
+        if (!RoundResult_GetInstance()->retired) {
             if (IsCourseCleared(CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)) == 1) {
                 extraBattleBonus = RankSlot_GetByIndex(0)->active ? kPerfectBonus[cc] : 0;
             }

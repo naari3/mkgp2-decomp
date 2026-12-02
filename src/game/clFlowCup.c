@@ -118,7 +118,7 @@ extern CupName clFlowCup_data_8049ADE4[];
 extern const float lbl_806D9CA4;
 extern InputState *g_pInputState;
 extern int g_roundIndex;
-void fn_80169C44(void);
+void DestroyRumbleController(void);
 void FlowTimer_Set(float);
 void Sprite_Destroy(void *, int);
 void MemoryManager_TimedFree(void *);
@@ -255,7 +255,7 @@ extern void Sprite_CreateWithParams(void *spr, int id, int loop, float x, float 
 extern void Sprite_InitWithAnim(void *spr, int id, int loop, int c);
 extern void Sprite_SetAnimParam(CupSpr *spr, int a, int b);
 extern void Sprite_SetupAnim(CupSpr *spr, int id, int loop, int c);
-extern void fn_801699D8(int a, int b);
+extern void SetRumbleOutput(int a, int b);
 extern void SpriteAnim_SetFlag(CupSpr *spr, int v);
 extern void fn_801A0550(CupSpr *spr);
 extern void PlayDecideSE(void);
@@ -579,7 +579,7 @@ clFlowCup::~clFlowCup() {
     int i;
     int j;
 
-    fn_80169C44();
+    DestroyRumbleController();
     g_roundIndex = GetRound(self);
     if (input_state() != 0) {
         InputState *state = input_state();
@@ -679,7 +679,7 @@ int clFlowCup::Update() {
             lbl_806D184C = 1;
             lbl_806D184D = 0;
             self->advance = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         if (self->timer >= 18 && self->timer <= 30) {
             SetPairAlpha(self, ((float)self->timer - lbl_806D9CCC) / lbl_806D9C90);
@@ -812,7 +812,7 @@ int clFlowCup::Update() {
             self->showC0 = 0;
             self->timer = 0;
             self->advance = 1;
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
         break;
     case 3:

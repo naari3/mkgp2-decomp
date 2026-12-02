@@ -314,9 +314,9 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     } while (number > 0);
     --self->timer;
     /* fakematch (regalloc): the counted reload gives self one more interference edge.
-     * natural: fn_801FE1FC(self->timer); */
+     * natural: UiSE_TimeVoice(self->timer); */
     int timer = (const volatile int &)self->timer;
-    fn_801FE1FC(timer);
+    UiSE_TimeVoice(timer);
     bool finish = false;
     if (self->capture->ready && self->timer <= lbl_806DA854 && input->Pressed(0x2000))
         finish = true;

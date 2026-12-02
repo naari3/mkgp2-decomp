@@ -21,7 +21,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
     PcbLink_GetInstance();
     DispFlags *d = PcbLink_GetInstance();
     d->f00 = 1;
-    cfg = fn_8024F588(clMnSetting_GetInstance());
+    cfg = RoundResult_GetInstance(clMnSetting_GetInstance());
     if (cfg->f0E == 0) {
         lbl_806D1A30 = 0;
         lbl_806D12B0 = 0;

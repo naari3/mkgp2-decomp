@@ -15,7 +15,7 @@ clResultType00::~clResultType00() {}
 void clResultType00::Enter(unsigned int state) {
     clResultType00 *self=this;
     if (!self->child) {
-        RoundResult_UpdateShowResult(fn_8024F588());
+        RoundResult_UpdateShowResult(RoundResult_GetInstance());
         switch (state) {
         case 0:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
@@ -32,7 +32,7 @@ void clResultType00::Enter(unsigned int state) {
         case 4:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             fn_80219FF4(lbl_806D1A60); self->child=clRsContinueGP_Create(); break;
-        case 5: self->child=fn_8015CB5C(fn_8024F588()->index); break;
+        case 5: self->child=fn_8015CB5C(RoundResult_GetInstance()->index); break;
         case 6:
             if (clStream_IsPlaying(1)) clStream_stop(1);
             RoundResult_Destroy(); self->child=(HudChild *)new HudSmall; break;
@@ -44,14 +44,14 @@ void clResultType00::Leave(unsigned int state) {
     clResultType00 *self=this;
     if (self->child) {
         switch (state) {
-        case 0: if (fn_8024F588()->flag) self->state=-1; else self->state=2; break;
+        case 0: if (RoundResult_GetInstance()->flag) self->state=-1; else self->state=2; break;
         case 1: self->state=2; break;
         case 2:
             self->state=4;
-            if (fn_8024F588()->mode == 1 && g_roundIndex != 3 && g_roundIndex != 7 && g_cupId < 9) {
+            if (RoundResult_GetInstance()->mode == 1 && g_roundIndex != 3 && g_roundIndex != 7 && g_cupId < 9) {
                 fn_8021A0D0(lbl_806D1A60); self->state=3;
             }
-            if ((unsigned char)(fn_8024F588()->index >= 0) == 1) {
+            if ((unsigned char)(RoundResult_GetInstance()->index >= 0) == 1) {
                 if (clStream_IsPlaying(1)) clStream_stop(1);
                 self->state=5;
             }

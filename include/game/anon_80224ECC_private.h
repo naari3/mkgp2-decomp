@@ -68,8 +68,8 @@ extern const float lbl_806DB344;
 extern const float lbl_806DB348;
 extern const float lbl_806DB34C;
 extern const float lbl_806DB350;
-RoundInfo *fn_8024F588(void);
-void fn_80169C44(void);
+RoundInfo *RoundResult_GetInstance(void);
+void DestroyRumbleController(void);
 void CreditMgr_SetActiveSlot(int slot);
 int InitRumbleController(int deviceId);
 #include "game/types/SpriteResourceId.h"

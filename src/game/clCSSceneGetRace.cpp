@@ -64,7 +64,7 @@ void clCSSceneGetRace::Update() {
 }
 
 clCSSceneGetRace::~clCSSceneGetRace() {
-    fn_80169C44();
+    DestroyRumbleController();
     SpriteHandle_Destroy(fade);
     if (obj) {
         delete obj;
@@ -83,10 +83,10 @@ clCSSceneGetRace::clCSSceneGetRace() {
     spr[0] = 0;
     obj = new SceneObj(-1, -1, -1, -1, 5);
     bool show = false;
-    if (g_gameMode == 0 && fn_8024F588()->flag == 1 && g_roundIndex != 3 && g_roundIndex != 7) {
+    if (g_gameMode == 0 && RoundResult_GetInstance()->flag == 1 && g_roundIndex != 3 && g_roundIndex != 7) {
         show = true;
     }
-    if (fn_8024F588()->x10 >= 0) {
+    if (RoundResult_GetInstance()->x10 >= 0) {
         done = 1;
         state = 4;
     }

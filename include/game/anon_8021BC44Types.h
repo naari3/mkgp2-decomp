@@ -384,7 +384,7 @@ void fn_80167A24(int a, int b, float x, float y, float s, float sx, float sy, fl
 void fn_801685A4(int a, void *tex, float x, float y, float s, float sx, float sy, float alpha, ...);
 void fn_80169334(int a, float x, float y, float z, float s, float alpha, int res, int c);
 void fn_801695E0(int a, int res, int c, float x, float y, float alpha);
-void fn_801699D8(int a, int b);
+void SetRumbleOutput(int a, int b);
 unsigned char fn_80169DF0(void);
 float fn_8018A8D4(void);
 int fn_8018AD70(void);
@@ -431,7 +431,7 @@ void fn_8023CDA8(CoinPrompt *p);
 void fn_8023CEB4(CoinPrompt *p);
 void fn_8023CFC8(CoinPrompt *p);
 void fn_8023CFD4(CoinPrompt *p);
-ModeInfo *fn_8024F588(void);
+ModeInfo *RoundResult_GetInstance(void);
 void *GetTextureByIdAndLang(int id, int lang);
 const char *GetTextureByIdAndLang_s(int id, int lang);
 int GetEarnedCoins(void);
@@ -504,8 +504,8 @@ inline NameEntry::~NameEntry() {
         delete lbl_806D1A88;
         lbl_806D1A88 = 0;
     }
-    fn_801699D8(0, 0);
-    fn_801699D8(1, 0);
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
 }
 
 inline SpriteBox::SpriteBox(ResCtrl *rc, int layer) {

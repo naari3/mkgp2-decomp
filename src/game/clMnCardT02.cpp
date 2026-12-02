@@ -43,11 +43,11 @@ void YesNo_SetChoice(int);
 int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
 unsigned char CreditMgr_TryConfirmPlay(int);
-void fn_801FE348();
-void fn_801FE390();
+void UiSE_Decide2();
+void UiSE_SelectChange();
 void clMnSetting_Destroy();
 void clMnSetting_GetInstance();
-void fn_801FE27C(int);
+void UiSE_CountdownTick(int);
 void PlayerData_ResetForFlow();
 void YesNo_SetPromptActive(int);
 unsigned char Sci2Card_GetReceiptTestFlag();
@@ -103,7 +103,7 @@ void clMnCardT02::Select() {
     }
     if (input->Pressed(lbl_806DA860)) {
         if (this->cursor == 0) {
-            fn_801FE348();
+            UiSE_Decide2();
             if (CreditMgr_TryConfirmPlay(this->slot)) {
                 this->state = 9;
                 this->subState = 4;
@@ -115,7 +115,7 @@ void clMnCardT02::Select() {
                 if (!promptActive) YesNo_SetPromptActive(1);
             }
         } else {
-            fn_801FE348();
+            UiSE_Decide2();
             PlayerData_ResetForFlow();
             clMnSetting_Destroy();
             clMnSetting_GetInstance();
@@ -125,8 +125,8 @@ void clMnCardT02::Select() {
         }
     }
     if (this->timer > 0) --this->timer;
-    fn_801FE27C(this->timer);
-    if (previous != this->cursor) fn_801FE390();
+    UiSE_CountdownTick(this->timer);
+    if (previous != this->cursor) UiSE_SelectChange();
     if (this->timer <= 0) {
         PlayerData_ResetForFlow();
         clMnSetting_Destroy();
@@ -137,7 +137,7 @@ void clMnCardT02::Select() {
             this->kind = 8;
             this->subState = 0;
         } else {
-            fn_801FE348();
+            UiSE_Decide2();
             this->state = 8;
             this->subState = 0;
         }
@@ -343,7 +343,7 @@ void clMnCardT02::Update() {
         this->fader.p->Step();
         if (this->fader.p->b >= this->fader.p->a) {
             this->cursor = 0;
-            fn_801FE348();
+            UiSE_Decide2();
             this->state = this->kind;
         }
         break;
@@ -352,7 +352,7 @@ void clMnCardT02::Update() {
         this->fader.p->Step();
         if (this->fader.p->b >= this->fader.p->a) {
             this->cursor = 1;
-            fn_801FE348();
+            UiSE_Decide2();
             this->state = this->kind;
         }
         break;

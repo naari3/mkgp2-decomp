@@ -246,13 +246,13 @@ struct clCSSceneNextRace : clSceneInterface {
 };
 extern "C" {
 void SpriteHandle_DrawSingleLayer(int); void HSD_StateInvalidate(int);
-void SpriteHandle_ResetAll(); void fn_80169C44();
+void SpriteHandle_ResetAll(); void DestroyRumbleController();
 }
 extern "C" {
 extern const float lbl_806D8894;
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
-int *fn_8024F588(void);
+int *RoundResult_GetInstance(void);
 void *fn_801F98CC(void);
 int fn_801F9868(void *p, int a, int b);
 int fn_801F9844(void *p, int a, int b);
@@ -270,8 +270,8 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     timer = lbl_806D8894;
     service = 1;
     if (!ServiceEnable_Get() || ServiceValue_Get() == 1) service = 0;
-    a = fn_8024F588()[1];
-    b = fn_8024F588()[2];
+    a = RoundResult_GetInstance()[1];
+    b = RoundResult_GetInstance()[2];
     c = -1;
     d = -1;
     item = 0;
@@ -297,7 +297,7 @@ clCSPartsYNWindowNR::~clCSPartsYNWindowNR() {
 clCSSceneNextRace::~clCSSceneNextRace() {
     SpriteHandle_ResetAll();
     if (panel) delete panel;
-    fn_80169C44();
+    DestroyRumbleController();
 }
 static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
     fn_801695E0(0, fn_8013BEF4(s->a, s->c, s->d), 0, 104.0f, 113.0f, alpha);
@@ -340,7 +340,7 @@ void clCSSceneNextRace::Update() {
             s->phase = 2;
             s->timer = 0.0f;
             if (!s->panel) {
-                fn_801699D8(0, 1);
+                SetRumbleOutput(0, 1);
                 s->panel = new clCSPartsYNWindowNR;
             }
         }

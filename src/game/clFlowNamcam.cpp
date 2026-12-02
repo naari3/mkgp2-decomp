@@ -71,8 +71,8 @@ void *FUN_8003b120(int);
 void MemoryManager_Free(void *p);
 void SetupBgSprites(int);
 void InitRumbleController(int);
-void fn_801699D8(int, int);
-void fn_80169C44(void);
+void SetRumbleOutput(int, int);
+void DestroyRumbleController(void);
 void EndScreenFade(int);
 void ReleaseResource(int id);
 void SpriteHandle_ResetAll(void);
@@ -309,7 +309,7 @@ clFlowNamcam::clFlowNamcam() {
     } else {
         skip=0;
         prompt=new Sprite(0xcd,0,FLOAT_ANIM_RESET,FLOAT_ANIM_RESET);
-        ticks=0; PlaySoundDSP(0x272); InitRumbleController(1); fn_801699D8(0,1);
+        ticks=0; PlaySoundDSP(0x272); InitRumbleController(1); SetRumbleOutput(0,1);
     }
     EndScreenFade(0);
 }
@@ -327,8 +327,8 @@ clFlowNamcam::~clFlowNamcam() {
         input->held = 0;
         input->edge = 0;
     }
-    fn_801699D8(0, 0);
-    fn_80169C44();
+    SetRumbleOutput(0, 0);
+    DestroyRumbleController();
     delete prompt;
     delete slots[0];
     delete slots[1];

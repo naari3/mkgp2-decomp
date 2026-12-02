@@ -85,8 +85,8 @@ unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 void card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);
-void fn_801699D8(int a, int b);
-void fn_80169C44(void);
+void SetRumbleOutput(int a, int b);
+void DestroyRumbleController(void);
 void SpriteAnim_Draw(Sprite *sprite);
 unsigned char Sprite_AdvanceAnim(Sprite *sprite, float dt);
 void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
@@ -259,9 +259,9 @@ int clFlowEntryBT::Update() {
 }
 
 clFlowEntryBT::~clFlowEntryBT() {
-    fn_801699D8(0, 0);
-    fn_801699D8(1, 0);
-    fn_80169C44();
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
+    DestroyRumbleController();
     if (GetInput()) {
         InputState *in = GetInput();
         in->enabled = 0;
@@ -305,8 +305,8 @@ clFlowEntryBT::clFlowEntryBT() {
     }
     SetupBgSprites(1);
     InitRumbleController(1);
-    fn_801699D8(0, 1);
-    fn_801699D8(1, 1);
+    SetRumbleOutput(0, 1);
+    SetRumbleOutput(1, 1);
     if (cleaning) {
         card_send_cleaning_cmd_init();
     } else {

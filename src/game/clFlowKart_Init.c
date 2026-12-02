@@ -171,11 +171,11 @@ void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
 void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
 void SprSlot_Create(int,int,int,int,int); void SprSlot_SetPos(float,float); void SprSlot_Commit();
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void SpriteAnim_Draw(void*);
-void RumbleUpdate(); void fn_801699D8(unsigned int,unsigned char);
+void RumbleUpdate(); void SetRumbleOutput(unsigned int,unsigned char);
 void PlaySelectChangeSE(); int FlowGuide_Close(); int fn_801B8398(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 int Sprite_AdvanceAnim(FKSprite*,float);
-void fn_80169C44(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
+void DestroyRumbleController(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
 }
 static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline int indexed_value(const int* table, unsigned int index) { return table[index]; }
@@ -271,7 +271,7 @@ clFlowKart::clFlowKart() {
 }
 
 clFlowKart::~clFlowKart() {
-    fn_80169C44();
+    DestroyRumbleController();
     if (input() != 0) {
         InputState *state = input();
 
@@ -316,7 +316,7 @@ int clFlowKart::Update() {
             FlowTimer_Set(timeLeft);
         }
         if (frame > 30) {
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
             lbl_806D184C = 1;
             lbl_806D184D = 0;
             pending = 1;
@@ -369,7 +369,7 @@ int clFlowKart::Update() {
             sprites[4] = 0;
             sprites[5] = 0;
             pending = 1;
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
         break;
     case 3:

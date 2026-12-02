@@ -423,7 +423,7 @@ void TEXLoadPalette_Retry(void **out, char *name);
 void TitleTracker_OnAttract_Stub(struct TitleDB *db);
 unsigned char VBlankValue_Get(void);
 void fn_8002CFB8(int a, int b, int c, int d);
-void fn_801699D8(int a, int b);
+void SetRumbleOutput(int a, int b);
 void fn_8019FEF4(void *spr);
 void FlowCoinDisplay_Show(int a);
 extern void fn_801F6804(void *p);
@@ -439,7 +439,7 @@ extern unsigned int lbl_806D80A0;
 void CreditMgr_SetActiveSlot(int slot);
 void clRom_PurgeAll(void);
 void ReleaseResource(int id);
-void fn_80169C44(void);
+void DestroyRumbleController(void);
 void fn_801933D0(int a);
 extern struct StatusInfo *clCSSceneAttract_bss_806D1580;
 void InitRumbleController(int on);
@@ -5250,7 +5250,7 @@ clCSSceneAttract::clCSSceneAttract() {
         g_pInputState = 0;
     }
     InitRumbleController(1);
-    fn_801699D8(0, rumble);
+    SetRumbleOutput(0, rumble);
     if ((int)g_currentSceneState != 5) {
         SetSyncTarget(4);
     }
@@ -5280,8 +5280,8 @@ clCSSceneAttract::~clCSSceneAttract() {
     clCSSceneAttract_bss_806D1580 = 0;
     fn_801933D0(0);
     fn_8002CFB8(0, 0, 0, 0xFF);
-    fn_801699D8(0, 0);
-    fn_80169C44();
+    SetRumbleOutput(0, 0);
+    DestroyRumbleController();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -5489,7 +5489,7 @@ void clCSSceneAttract::Update() {
         scene->Update();
         FlowCoinDisplay_Show(0);
     }
-    fn_801699D8(0, rumble);
+    SetRumbleOutput(0, rumble);
     RumbleUpdate();
 }
 #pragma use_lmw_stmw off

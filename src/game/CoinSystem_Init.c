@@ -57,7 +57,7 @@ void *Archive_GetRootJObj(CoinNormal *);
 void HSD_JObjSetFlags(void *, unsigned int);
 void RankLog_UpdateTechnicalFlag(void *, int);
 unsigned char Terrain_GetGroundHeight(float *, float *, float *, unsigned int *);
-CoinProgress *fn_8024F588(void);
+CoinProgress *RoundResult_GetInstance(void);
 }
 static inline void CoinCleanup()
 {
@@ -138,11 +138,11 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     CoinFill(table, mode);
     CoinSystem_bss_806D153C = 0; CoinSystem_bss_806D1540 = 0; CoinSystem_bss_806D1544 = 0;
     {
-        CoinProgress *progress = fn_8024F588();
+        CoinProgress *progress = RoundResult_GetInstance();
         progress->coinGoal = 0;
         progress->coins = 0;
         int count = lbl_806D1538;
-        fn_8024F588()->coinGoal = count;
+        RoundResult_GetInstance()->coinGoal = count;
     }
     return 1;
 fail:

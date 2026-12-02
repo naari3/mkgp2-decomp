@@ -15,7 +15,7 @@ struct RumbleDisplay {
     void SetSecond(unsigned int on) { out[1] = on; }
 };
 extern "C" {
-extern RumbleUpdateState *lbl_806D15B0;
+extern RumbleUpdateState *g_rumble;
 RumbleDisplay *PcbLink_GetInstance();
 void StatusOutput_Update(RumbleDisplay *);
 void *StrPcb_GetInstance();

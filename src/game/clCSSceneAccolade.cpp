@@ -64,10 +64,10 @@ inline bool Countdown_Tick(Countdown *c) {
 /* TOP-END */
 
 extern "C" {
-void fn_801FE390(struct LapCtrl *c);
+void UiSE_SelectChange(struct LapCtrl *c);
 extern const float lbl_806D7B58;
 extern const float lbl_806D7B5C;
-void fn_801FE27C(int n);
+void UiSE_CountdownTick(int n);
 void MemoryManager_TimedFree(void *p);
 void fn_801676AC(void *p, int flag);
 extern unsigned int __vt__17clCSPartsInerface[];
@@ -300,7 +300,7 @@ void fn_8023CCF8(struct StrBox *p, float x, float y);
 void fn_8023CD3C(struct StrBox *p, float x, float y);
 void fn_8023CEB4(struct StrBox *p);
 extern void fn_8023D080();
-unsigned char *fn_8024F588(void);
+unsigned char *RoundResult_GetInstance(void);
 extern float g_totalRaceTime;
 extern const float lbl_806D7E00;
 extern unsigned int lbl_806D7E04;
@@ -336,7 +336,7 @@ unsigned char Sprite_AdvanceAnim(void *s, float step);
 void clStream_setVolume(int slot, int vol);
 unsigned char IsDone__16clCSPartsConquerFv(void *p);
 unsigned char fn_8014219C(void *p);
-void fn_801699D8(int a, int b);
+void SetRumbleOutput(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
 unsigned char fn_80192010(int id);
 void fn_80192688(int id, int a);
@@ -410,7 +410,7 @@ extern void clRom_PurgeAll();
 extern void ResEntry_ReleaseAll();
 extern void SpriteHandle_ResetAll();
 extern void PreviewModel_FreeLists();
-extern void fn_80169C44();
+extern void DestroyRumbleController();
 extern unsigned int __vt__16clSceneInterface[];
 extern unsigned int __vt__17clCSSceneAccolade[];
 void CalcEarnedCoins(void);
@@ -1261,7 +1261,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     f40 = 1;
                     f48 = cup + 8;
                 }
-                if (done == 1 && *fn_8024F588() == 1) {
+                if (done == 1 && *RoundResult_GetInstance() == 1) {
                     f4C = 1;
                 }
             } else {
@@ -1288,14 +1288,14 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         CalcEarnedCoins();
     }
     if (sync == 1) {
-        ((GtFlowInfo *)fn_8024F588())->SetNext(g_cupId, g_roundIndex + 1);
+        ((GtFlowInfo *)RoundResult_GetInstance())->SetNext(g_cupId, g_roundIndex + 1);
         lbl_806D17F0 = 1;
         lbl_806D17F2 = 1;
         fn_801DC870(2);
     }
     if (f40) {
         f44 = (VObj14F *)new GtCoinPanel;
-        GtFlowInfo *info = (GtFlowInfo *)fn_8024F588();
+        GtFlowInfo *info = (GtFlowInfo *)RoundResult_GetInstance();
         info->fC = 1;
     }
     if (item != 0 && f34 == 1) {
@@ -1387,7 +1387,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         if (self->f54 != 0) {
             self->f54->vC();
         }
-        fn_80169C44();
+        DestroyRumbleController();
         SpriteHandle_ResetAll();
         ResEntry_ReleaseAll();
         clRom_PurgeAll();
@@ -1526,7 +1526,7 @@ void clCSSceneAccolade::Update() {
             self->state = 1;
             self->t = lbl_806D7E30;
             self->fC->vC();
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 1:
@@ -1727,7 +1727,7 @@ void clCSSceneAccolade::Update() {
             self->state = 18;
             self->done = 1;
             self->t = lbl_806D7E30;
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
         break;
     }

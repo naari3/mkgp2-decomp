@@ -50,7 +50,7 @@ void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteAnim_Draw(void *s);
 extern unsigned char IsCardValid(void);
 extern void Sprite_AdvanceAnim(SpriteObj *s, float dt);
-extern void fn_801699D8(int a, int b);
+extern void SetRumbleOutput(int a, int b);
 extern int g_reverseRoundFlag;
 extern const float lbl_806D7AE0;
 extern const float lbl_806D7AE4;
@@ -391,7 +391,7 @@ extern "C" void fn_80144C1C(RankPanel *self)
     float cursorX = fn_801D8D3C(g_cupId, g_longRoundFlag);
     self->cursor->sprite->fC = cursorX;
     self->cursor->sprite->f10 = lbl_806D7B20;
-    fn_801699D8(0, 1);
+    SetRumbleOutput(0, 1);
 }
 
 extern "C++" clCSPartsTARanking::~clCSPartsTARanking() {
@@ -451,7 +451,7 @@ extern "C++" void clCSPartsTARanking::Update() {
             }
             break;
         case 3:
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
             for (int i = 0; i < 10; i++) {
                 if ((int)self->f1c == i * 2) {
                     int off = i * 0x26;

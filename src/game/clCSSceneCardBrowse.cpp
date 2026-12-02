@@ -98,9 +98,9 @@ static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, f
 #endif
 unsigned char clStream_IsPlaying(int ch);
 int fn_801932F8(void);
-void fn_801FE27C(int t);
-void fn_801FE348(void);
-void fn_801FE390(void);
+void UiSE_CountdownTick(int t);
+void UiSE_Decide2(void);
+void UiSE_SelectChange(void);
 void clMnTimeSprTask_SetTimer(void *obj, int t);
 extern const float lbl_806D8390;
 extern const float lbl_806D8394;
@@ -115,7 +115,7 @@ extern const float lbl_806D83B4;
 extern const float lbl_806D83B8;
 extern const float lbl_806D83BC;
 extern const float lbl_806D83C0;
-void fn_801FE36C(void);
+void UiSE_CursorMove(void);
 extern struct InputState *g_pInputState;
 extern const float lbl_806D83C4;
 extern const float lbl_806D83C8;
@@ -505,8 +505,8 @@ extern void PreviewModel_FreeLists(void);
 extern unsigned char clStream_IsPlaying(int);
 extern int fn_801932F8(void);
 extern void clStream_setVolume(int, int);
-extern void fn_801699D8(int, int);
-extern void fn_80169C44(void);
+extern void SetRumbleOutput(int, int);
+extern void DestroyRumbleController(void);
 
 #pragma exceptions on
 
@@ -526,7 +526,7 @@ extern const float lbl_806D85D0,lbl_806D85D4,lbl_806D85D8,lbl_806D85DC,lbl_806D8
 void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 void *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(void *,float,float);
 SelectPanel *clMnPedalSprTask_Create(int,int,int);
-void InitRumbleController(int); void fn_801699D8(int,int); void SetRumbleMode(int,int,int);
+void InitRumbleController(int); void SetRumbleOutput(int,int); void SetRumbleMode(int,int,int);
 void PreloadResource(int); int Item_GetDescriptorField0(int,int); int Item_GetDescriptorFieldC(int);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int fn_801932F8();
@@ -572,7 +572,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         arrayA[i] = 0; arrayB[i] = 0; arrayC[i] = 0; arrayD[i] = 0;
     }
     InitRumbleController(1);
-    fn_801699D8(0,1); fn_801699D8(1,1); SetRumbleMode(1,2,-1);
+    SetRumbleOutput(0,1); SetRumbleOutput(1,1); SetRumbleMode(1,2,-1);
     PreloadResource(0x63f); PreloadResource(0x640); PreloadResource(0x642);
     for(i=0;i<5;++i) { PreloadResource(i+0x676); PreloadResource(i+0x671); }
     PreloadResource(0x67f); PreloadResource(0x7cf);
@@ -639,8 +639,8 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     if (driver) {
         delete (VObj *)driver;
     }
-    fn_801699D8(1, 0);
-    fn_80169C44();
+    SetRumbleOutput(1, 0);
+    DestroyRumbleController();
 }
 
 extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, float y, float alpha) {
@@ -1108,7 +1108,7 @@ extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
             int dir = input_state()->dir;
             if (dir == 1) {
                 if (self->sel < 4) {
-                    fn_801FE36C();
+                    UiSE_CursorMove();
                     self->sel++;
                     self->target->sel = self->sel;
                     self->fade50 = lbl_806D8394;
@@ -1118,7 +1118,7 @@ extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
                 }
             } else if (dir == -1) {
                 if (self->sel != 0) {
-                    fn_801FE36C();
+                    UiSE_CursorMove();
                     self->sel--;
                     self->target->sel = self->sel;
                     self->fade50 = lbl_806D8394;
@@ -1129,7 +1129,7 @@ extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
             }
         }
         if (self->toggleEnabled) {
-            fn_801FE36C();
+            UiSE_CursorMove();
             self->toggle = !self->toggle;
             self->target->flag = self->toggle;
         }
@@ -1141,12 +1141,12 @@ extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
         if (input_state()) {
             int dir = input_state()->dir;
             if (dir == 1) {
-                fn_801FE36C();
+                UiSE_CursorMove();
                 self->value++;
                 if (self->value >= 60) self->value = 0;
                 self->blink2 = lbl_806D8394;
             } else if (dir == -1) {
-                fn_801FE36C();
+                UiSE_CursorMove();
                 self->value--;
                 if (self->value < 0) self->value = 59;
                 self->blink2 = lbl_806D8394;
@@ -1177,7 +1177,7 @@ void clCSSceneCardBrowse::Update()
     if (done != 0) {
         return;
     }
-    fn_801FE27C(resource);
+    UiSE_CountdownTick(resource);
     clMnTimeSprTask_SetTimer(panel, resource);
     if (resource != 0) {
         resource--;
@@ -1196,11 +1196,11 @@ void clCSSceneCardBrowse::Update()
     if (state == 1) {
         if (resource == 0 || player0()->Pressed(0x100) || player0()->Pressed(0x2000)) {
             SetRumbleMode(0, 4, 10);
-            fn_801FE348();
+            UiSE_Decide2();
             SetSyncTarget(14);
             state = 8;
         } else if (player0()->Pressed(0x400)) {
-            fn_801FE390();
+            UiSE_SelectChange();
             nextPage = mode + 1;
             if (nextPage >= 5) {
                 nextPage = 0;

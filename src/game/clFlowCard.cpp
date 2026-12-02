@@ -260,7 +260,7 @@ void ItemDisplay_Update(void *d);
 void ItemDisplay_Start(void *d, int id);
 
 void SetRumbleMode(int a, int b, int c);
-void fn_801699D8(int a, int b);
+void SetRumbleOutput(int a, int b);
 void FlowGuide_Close(void);
 void FlowGuide_Open(int id);
 void PlayerData_Reset(void *p, int a);
@@ -726,7 +726,7 @@ void SpriteAnim_SetFlag(Sprite *s, int a);
 void RumbleUpdate(void);
 void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
-void fn_80169C44(void);
+void DestroyRumbleController(void);
 void CardRegister_KickoffArm(void);
 void SetSyncTarget(int t);
 void InitBGM(void);
@@ -1628,8 +1628,8 @@ struct NameEntry {
             delete lbl_806D1A88;
             lbl_806D1A88 = 0;
         }
-        fn_801699D8(0, 0);
-        fn_801699D8(1, 0);
+        SetRumbleOutput(0, 0);
+        SetRumbleOutput(1, 0);
     }
     bool IsDone() { return state == 5 ? true : false; }
 };
@@ -2316,7 +2316,7 @@ extern "C" void CardRead_Finish(CardRead *self) {
     if (lbl_806D12AD == 0) {
         FlowGuide_Close();
     }
-    fn_801699D8(0, 0);
+    SetRumbleOutput(0, 0);
 }
 
 extern "C" void CardRead_TickRetryOut(CardRead *self) {
@@ -2331,7 +2331,7 @@ extern "C" void CardRead_Update(CardRead *self) {
         card_cleaning_state_machine();
         if (self->panel->state == 1) {
             self->state = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 1:
@@ -2408,7 +2408,7 @@ CoinWait::CoinWait()
         msg->shown = 0;
         FlowGuide_Open(0x1AD5);
     }
-    fn_801699D8(0, 1);
+    SetRumbleOutput(0, 1);
 }
 
 extern "C" void CoinWait_ShowReceiptTest(CoinWait *self) {
@@ -2521,7 +2521,7 @@ extern "C" void CoinWait_Finish(CoinWait *self) {
     self->timeLeft = lbl_806D9AB0;
     FlowGuide_Close();
     FlowTimer_Set(lbl_806D9AB0);
-    fn_801699D8(0, 0);
+    SetRumbleOutput(0, 0);
 }
 
 extern "C" void CoinWait_TickFinish(CoinWait *self) {
@@ -2854,8 +2854,8 @@ void NameEntry::Update() {
         SetInput(1);
         state = 1;
         keys[row][col]->Select();
-        fn_801699D8(0, 1);
-        fn_801699D8(1, 1);
+        SetRumbleOutput(0, 1);
+        SetRumbleOutput(1, 1);
     } else if (state == 1) {
         MoveKeys(vert, c, r, wrap);
     } else if (state == 3) {
@@ -3042,7 +3042,7 @@ extern "C" void CardBuy_TickChoice(CardBuy *self) {
     self->coins = coins;
     if (self->panel->Choice() == 1 || self->timeLeft <= 0.0f) {
         ChoicePanel_Choose(self->panel.p, 1, 1);
-        fn_801699D8(0, 0);
+        SetRumbleOutput(0, 0);
         self->msg->shown = 0;
         if (self->rewrite == 1) {
             self->state = 3;
@@ -3066,7 +3066,7 @@ extern "C" void CardBuy_TickChoice(CardBuy *self) {
             card_save_trigger(1);
             clFlowKart_SetupTextLayout(self->msg.p, 10);
             self->msg->shown = 0;
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
     }
 }
@@ -3184,7 +3184,7 @@ extern "C" void CardBuy_Update(CardBuy *self) {
     case 0:
         if (self->panel->IsOpen() == 1) {
             self->state = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 1:
@@ -3370,7 +3370,7 @@ extern "C" void CardEntry_TickPanelOpen(CardEntry *self) {
             self->ok = 0;
         } else {
             self->state = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
     }
 }
@@ -3430,7 +3430,7 @@ extern "C" void CardEntry_Finish(CardEntry *self) {
         FadeObj *n = *it;
         n->tracks[0].Set(lbl_806D9A34, lbl_806D9A74, lbl_806D9AC0);
     }
-    fn_801699D8(0, 0);
+    SetRumbleOutput(0, 0);
 }
 
 static inline bool CardEntry_EjectDone(CardEntry *self) {
@@ -3586,7 +3586,7 @@ clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
 }
 
 clFlowCard::~clFlowCard() {
-    fn_80169C44();
+    DestroyRumbleController();
     delete read;
     delete coin;
     delete name;

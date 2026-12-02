@@ -40,8 +40,8 @@ class LapPanel;
 extern "C" {
 void **GetInputManager(void);
 class InputPlayer *InputMgr_GetPlayer(void **mgr, int idx);
-void fn_801FE27C(int n);
-void fn_801FE390(void);
+void UiSE_CountdownTick(int n);
+void UiSE_SelectChange(void);
 extern const float lbl_806D7B58;
 extern const float lbl_806D7B5C;
 void fn_801674AC(void *p);
@@ -84,7 +84,7 @@ extern void fn_80167310(void *p);
 extern void fn_8016733C(void *p);
 extern void fn_801673A8(void *p);
 extern void fn_801673D4(void *p);
-extern void fn_801FE348(void);
+extern void UiSE_Decide2(void);
 extern void clMnTimeSprTask_SetPos(struct Countdown *c, float x, float y);
 extern struct Countdown *clMnTimeSprTask_Create(int a, int b);
 extern unsigned int lbl_806D7BBC;
@@ -135,7 +135,7 @@ inline bool Countdown_Tick(Countdown *c) {
 inline bool TickTimer(LapSel *self) {
     if (self->timer > 0) {
         self->timer--;
-        fn_801FE27C(self->timer);
+        UiSE_CountdownTick(self->timer);
         return 1;
     }
     return 0;
@@ -147,7 +147,7 @@ inline void Select(LapSel *self, int idx) {
         }
         self->cur = idx;
         self->f1C = lbl_806D7B58;
-        fn_801FE390();
+        UiSE_SelectChange();
     }
 }
 
@@ -418,7 +418,7 @@ void clCSPartsYNWindow::Update()
             self->f1C = 0.0f;
             fn_801673A8(self->text);
             fn_80167310(self->text);
-            fn_801FE348();
+            UiSE_Decide2();
         }
         break;
     case 3: {
@@ -600,7 +600,7 @@ extern "C" void fn_801474FC(LapCtrl *self, int idx) {
 extern "C" int fn_80147530(char *self) {
     if (*(int *)(self + 0x74) > 0) {
         *(int *)(self + 0x74) = *(int *)(self + 0x74) - 1;
-        fn_801FE27C(*(int *)(self + 0x74));
+        UiSE_CountdownTick(*(int *)(self + 0x74));
         return 1;
     }
     return 0;

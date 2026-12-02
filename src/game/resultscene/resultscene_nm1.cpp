@@ -128,7 +128,7 @@ void ChoicePanel_StartConfirm(CoinPopupDetail *o) {
 extern "C" {
 void ChoicePanel_TickConfirm(CoinPopupDetail *o) {
     if (o->active) {
-        fn_801FE348();
+        UiSE_Decide2();
         if (o->mode == 0) {
             Sprite_SetupAnim(*fn_80146000(&o->sprites, 1), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim18, 1, 0);
             TexMgr_SetTexture(*fn_80146000(&o->bufs, 2), lbl_806D884C);
@@ -345,7 +345,7 @@ void ChoicePanel_Update(void *self, int step, bool confirm) {
         } else {
             int old = o->mode;
             o->mode = Clamp_Int(old + step, 0, 1);
-            if (old != o->mode) fn_801FE390();
+            if (old != o->mode) UiSE_SelectChange();
         }
     } else if (o->state == 2) {
         ChoicePanel_StartConfirm(o);
@@ -563,8 +563,8 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
         }
     }
     SpriteHandle_Destroy(sprite);
-    fn_801699D8(0, 0);
-    fn_80169C44();
+    SetRumbleOutput(0, 0);
+    DestroyRumbleController();
     ReleaseResource(0x971);
     ReleaseResource(0x972);
     ReleaseResource(0x1ad9);
@@ -598,7 +598,7 @@ void clCSPartsGetTitle::Update() {
         }
         break;
     case 1:
-        fn_801699D8(0, 1);
+        SetRumbleOutput(0, 1);
         s->state = 2;
         s->timer = lbl_806D87C8;
         break;

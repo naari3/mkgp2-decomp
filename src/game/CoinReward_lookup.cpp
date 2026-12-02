@@ -89,7 +89,7 @@ extern const float lbl_806DAEB4;
 extern const float lbl_806DAEB8;
 
 int GetCoinMilage(void *playerData);
-RaceResult *fn_8024F588(void);
+RaceResult *RoundResult_GetInstance(void);
 RankSlot *RankSlot_GetByIndex(int i);
 int isJapanese(void);
 

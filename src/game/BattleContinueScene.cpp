@@ -128,8 +128,8 @@ void **fn_80146000(void *list, int index);
 void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void fn_8020AAD4(ItemDisplay *d);
-void fn_801FE27C(int t);
-void fn_801FE348(void);
+void UiSE_CountdownTick(int t);
+void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);
 void DebugPrintf(const char *fmt, ...);
@@ -331,7 +331,7 @@ void clRsContinueTaskBT::Select() {
     coins = CreditMgr_GetCoinCount(0, -1);
     noCred = IsNoCredit();
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
-    fn_801FE27C((int)timeLeft);
+    UiSE_CountdownTick((int)timeLeft);
     fn_80232284(ItemMsg_Get(), timeLeft);
     if (timeLeft > lbl_806DC05C && noCred && noCredit != noCred && !started && cursor > 0) {
         TweenI_Set(fader.p, 0, 0xF, 0xF);
@@ -455,7 +455,7 @@ void clRsContinueTaskBT::Update() {
             SetPcbScratchFlag_806d11a4();
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
-        fn_801FE27C((int)timeLeft);
+        UiSE_CountdownTick((int)timeLeft);
         fn_80232284(ItemMsg_Get(), timeLeft);
         if (CountFlagged__21clCSPartsContPlayerBTFv(waiter) == 0 && waiting == 0) {
             waiting = 1;
@@ -472,7 +472,7 @@ void clRsContinueTaskBT::Update() {
                         p->timer = 0;
                     }
                     lbl_806D17F0 = 1;
-                    fn_801FE348();
+                    UiSE_Decide2();
                     lbl_806D17F1 = g_localPcbRole != 0;
                     state = 8;
                     waitStart = OSGetTime();

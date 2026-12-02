@@ -78,8 +78,8 @@ void PlaySoundDSP(int id);
 void FlowTimer_Set(float v);
 void PreloadResource(int id);
 void ReleaseResource(int id);
-void fn_801699D8(int a, int b);
-void fn_80169C44(void);
+void SetRumbleOutput(int a, int b);
+void DestroyRumbleController(void);
 void SpriteAnim_Draw(Sprite *sprite);
 void SprSlot_Create(int id, int a, int b, int c, int d);
 void SprSlot_SetPos(float x, float y);
@@ -246,9 +246,9 @@ clFlowFigureBT::~clFlowFigureBT() {
         in->held = 0;
         in->edge = 0;
     }
-    fn_801699D8(0, 0);
-    fn_801699D8(1, 0);
-    fn_80169C44();
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
+    DestroyRumbleController();
     ReleaseResource(0x1B4C);
     ReleaseResource(0x1E86);
     Sprite_SetAnimParam(sprites[1], lbl_804ECA18[peerCount], 0x1B18);
@@ -277,8 +277,8 @@ clFlowFigureBT::clFlowFigureBT() {
     coins = CreditMgr_GetCoinCount(0, -1);
     wait = 2;
     InitRumbleController(1);
-    fn_801699D8(0, 1);
-    fn_801699D8(1, 1);
+    SetRumbleOutput(0, 1);
+    SetRumbleOutput(1, 1);
     Sprite_SetAnimParam(sprites[1], 0x1B18, lbl_804ECA18[peerCount]);
     if (GetInput()) {
         InputState *in = GetInput();

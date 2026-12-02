@@ -121,7 +121,7 @@ void clCSSceneNextRaceBT::Update() {
     case 3:
         if (panel->state == 0 && (float)OSTicksToMilliseconds(OSGetTime() - t0) / lbl_806DB364 >= lbl_806DB36C) {
             lbl_806D17F0 = 1;
-            fn_801FE348();
+            UiSE_Decide2();
             if (joined == 1) {
                 SetSyncTarget(0xD);
                 SetLocalPcbRole(0);
@@ -157,7 +157,7 @@ void clCSSceneNextRaceBT::Update() {
     if (state >= 3) {
         t = lbl_806DB378;
     } else {
-        fn_801FE27C((int)t);
+        UiSE_CountdownTick((int)t);
     }
     fn_80232284(ItemMsg_Get(), t);
     time += lbl_806DB37C;

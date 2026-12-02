@@ -143,7 +143,7 @@ void clCSModel_SetScreenScale(void *obj, float a, float b);
 void clCSModel_SetScale(void *obj, float x, float y, float z);
 void clCSModel_SetPos(void *obj, float x, float y, float z);
 void InitRumbleController(int arg);
-void fn_801699D8(int a, int b);
+void SetRumbleOutput(int a, int b);
 }
 
 #include "game/types/KartDriver.h"
@@ -364,8 +364,8 @@ extern void *g_raceCamera;
 extern VObj *lbl_806D10D0;
 extern VObj *lbl_806D109C;
 extern VObj *lbl_806D10AC;
-void fn_801699D8(int a, int b);
-void fn_80169C44(void);
+void SetRumbleOutput(int a, int b);
+void DestroyRumbleController(void);
 void fn_8016C634(VObj *w, int del);
 void SetActiveCamera(int a, void *cam);
 void SetPlayerCarObject(void *car);
@@ -488,14 +488,14 @@ clCGameDN::clCGameDN() {
     }
     SetResourceLoadingFlag(1);
     InitRumbleController(0);
-    fn_801699D8(0, 1);
-    fn_801699D8(1, 1);
+    SetRumbleOutput(0, 1);
+    SetRumbleOutput(1, 1);
 }
 
 clCGameDN::~clCGameDN() {
-    fn_801699D8(0, 0);
-    fn_801699D8(1, 0);
-    fn_80169C44();
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
+    DestroyRumbleController();
     if (g_weatherSystem != 0) {
         delete g_weatherSystem;
         g_weatherSystem = 0;

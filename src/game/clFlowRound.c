@@ -182,7 +182,7 @@ extern const float lbl_806D9D64;
 void MemoryManager_TimedFree(void *);
 void Sprite_Destroy(void *, int);
 void ReleaseResource(int);
-void fn_80169C44(void);
+void DestroyRumbleController(void);
 void SpriteSystem_ReleaseResources(void);
 void clFlowRound_Draw(RoundView *self);
 
@@ -657,7 +657,7 @@ void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 void Sprite_Destroy(void *spr, int flag);
 void Sprite_SetupAnim(void *spr, int id, int a, int b);
-void fn_801699D8(int a, int b);
+void SetRumbleOutput(int a, int b);
 void SpriteAnim_SetFlag(void *spr, int flag);
 void PlayDecideSE(void);
 void PlaySelectChangeSE(void);
@@ -806,7 +806,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             PlaceArrows(self);
             self->x8C = 1;
             self->x20 = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
             if (self->mode == 1 && self->round <= 1) {
                 flag = self->flag168;
                 if (flag != 0) {
@@ -943,7 +943,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             if (flag != 0) {
                 HideFlag(flag);
             }
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
         break;
     case 3:
@@ -1233,7 +1233,7 @@ clFlowRound::~clFlowRound() {
     SprFlag *owned;
     int i;
 
-    fn_80169C44();
+    DestroyRumbleController();
     if (input_state() != 0) {
         InputState *state = input_state();
 

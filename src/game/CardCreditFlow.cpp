@@ -32,7 +32,7 @@ void clMnCardRenew::Select() {
     }
     if(in->held==1) {
         if(this->cursor==0) {
-            fn_801FE348();
+            UiSE_Decide2();
             if(CreditMgr_GetCreditCount(this->slot)<=0) {
                 this->state=10; this->subState=4; this->timer=-1; fn_8023CFC8(this->mark);
             } else {
@@ -40,7 +40,7 @@ void clMnCardRenew::Select() {
                 if(this->first) { this->first=0; this->timer=1201; }
             }
         } else {
-            fn_801FE348(); clMnSetting_Destroy(); CardCreditFlow_bss_806D1A90=0;
+            UiSE_Decide2(); clMnSetting_Destroy(); CardCreditFlow_bss_806D1A90=0;
             if((int)g_playerData.cardState==2) { PlayerData_ResetForFlow(); this->state=this->mode==1 ? 9 : 11; }
             else this->state=11;
             this->subState=0; this->timer=-1; fn_8023CFC8(this->mark);
@@ -49,13 +49,13 @@ void clMnCardRenew::Select() {
     if(this->timer>0) --this->timer;
     CreditMessage *message=lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new CreditMessage);
     fn_80232284(message,(float)this->timer/lbl_806DBE54);
-    fn_801FE27C(this->timer);
-    if(oldCursor!=this->cursor) fn_801FE390();
+    UiSE_CountdownTick(this->timer);
+    if(oldCursor!=this->cursor) UiSE_SelectChange();
     if(this->timer<=0 && this->state==5) {
         PlayerData_ResetForFlow(); clMnSetting_Destroy();
         if(this->cursor==0) { this->fader.p->Set(0,15,15); this->state=7; this->subState=0; }
         else {
-            fn_801FE348();
+            UiSE_Decide2();
             if((int)g_playerData.cardState==2) { this->state=this->mode==1 ? 9 : 11; this->subState=0; }
             else this->state=11;
         }
@@ -69,12 +69,12 @@ void clMnCardRenew::Select() {
 
 void clMnCardRenew::SelectNo() {
     ChoicePanel_Choose(this->choice,0,0); this->fader.p->Step();
-    if(this->fader.p->Done()) { this->cursor=0; fn_801FE348(); this->state=this->resumeState; }
+    if(this->fader.p->Done()) { this->cursor=0; UiSE_Decide2(); this->state=this->resumeState; }
 }
 
 void clMnCardRenew::SelectYes() {
     ChoicePanel_Choose(this->choice,1,0); this->fader.p->Step();
-    if(this->fader.p->Done()) { this->cursor=1; fn_801FE348(); this->state=this->resumeState; }
+    if(this->fader.p->Done()) { this->cursor=1; UiSE_Decide2(); this->state=this->resumeState; }
 }
 
 void clMnCardRenew::Eject() {

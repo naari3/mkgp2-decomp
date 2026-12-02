@@ -55,7 +55,7 @@ static inline void CarObject_ApplyDriftBoost_Reordered(CarObject * a0, int a1, f
 #define CarObject_ApplyDriftBoost CarObject_ApplyDriftBoost_Reordered
 #endif
 void fn_8023E1E4(void *p, int a, int b);
-void fn_801699D8(int a, int b);
+void SetRumbleOutput(int a, int b);
 void KartItem_UpdateShadowBillboardAndViewport(CarObject *car, void *view, int a);
 float KartMovement_GetVelocityMagnitude(void *ro);
 float *KartMovement_GetVelocityPtr(void *ro);
@@ -135,8 +135,8 @@ extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
             if (Input_IsItemButtonPressed(pad->GetButton(0xE3FF)) && RenderObj_UseItem(CarObject_GetRenderObj(self->car), 0, 0)) {
                 CarObject_ApplyDriftBoost(self->car, 5, lbl_806DADB0);
                 fn_8023E1E4(self->x1C, -1, 0);
-                fn_801699D8(0, 0);
-                fn_801699D8(1, 0);
+                SetRumbleOutput(0, 0);
+                SetRumbleOutput(1, 0);
             }
         }
         CarObject_FrameUpdate(self->car, buttons);

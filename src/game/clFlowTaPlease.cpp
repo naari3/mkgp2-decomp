@@ -7,7 +7,7 @@ void fn_8023CD54(void *);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
-void fn_80169C44();
+void DestroyRumbleController();
 void PcbSlot_ResetScratchAreas();
 void CommBroadcast_ClearTable();
 }
@@ -293,7 +293,7 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new C8Prompt(0x74,-1,0x1872,-1,5)), bo
 clFlowTaPlease::~clFlowTaPlease() {
     int i;
 
-    fn_80169C44();
+    DestroyRumbleController();
     PcbSlot_ResetScratchAreas();
     CommBroadcast_ClearTable();
     delete sprite;
@@ -316,7 +316,7 @@ void RumbleUpdate();
 void SpriteAnim_Sample(void *, int, float *);
 void Sprite_AdvanceAnim(void *, float);
 void fn_8023CDA8(void *);
-void fn_801699D8(int, int);
+void SetRumbleOutput(int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();
@@ -342,11 +342,11 @@ static inline void EnterRace(int seed) {
 static inline void UpdateFade(clFlowTaPlease *self) {
     bool pressed = SINGLETON_INSTANCE(g_pInputState)->held == 1;
     self->state++;
-    if (self->state == 100) fn_801699D8(0, 1);
+    if (self->state == 100) SetRumbleOutput(0, 1);
     if ((self->state >= 240 || (pressed && self->state >= 120)) && !self->flag) {
         self->flag = 1;
         self->state = 0;
-        fn_801699D8(0, 0);
+        SetRumbleOutput(0, 0);
     }
 }
 }

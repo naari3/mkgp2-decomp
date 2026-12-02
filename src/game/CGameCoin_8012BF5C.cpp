@@ -144,7 +144,7 @@ extern void fn_8012BAC4(void *);
 extern void fn_8012BB58(void *);
 extern void fn_8012BD2C(void *);
 extern void fn_8012BDA4(void *);
-extern void fn_801699D8(int, int);
+extern void SetRumbleOutput(int, int);
 extern void fn_8016B32C(void *);
 extern unsigned char fn_8016C360(int);
 extern void fn_8016C394(int);
@@ -275,7 +275,7 @@ extern void __dt__7clCGameFv(void *, int);
 extern void fn_80123B48(void *, int);
 extern void fn_80124C84(void *, int);
 extern void fn_8012B394(void *, int);
-extern void fn_80169C44(void);
+extern void DestroyRumbleController(void);
 extern void fn_8016C634(void *, int);
 extern void fn_8016DFAC(void *, int);
 extern void fn_8016EFA8(void *, int);
@@ -1401,8 +1401,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (fn_8012BA38(self->m48)) {
                     CoinShell_Arm((CoinShell *)self->shellSet, s_laneTargets + self->update.laneTarget * 3);
                     self->update.shellWait = self->update.course->shellWait;
-                    fn_801699D8(0, 1);
-                    fn_801699D8(1, 1);
+                    SetRumbleOutput(0, 1);
+                    SetRumbleOutput(1, 1);
                 }
                 break;
             case 3:
@@ -1410,8 +1410,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     if (CoinShell_IsReady(shell.active)
                         && Input_IsItemButtonPressed(pad->Buttons(0xE3FF))
                         && fn_8012B9AC(self->m48)) {
-                        fn_801699D8(0, 0);
-                        fn_801699D8(1, 0);
+                        SetRumbleOutput(0, 0);
+                        SetRumbleOutput(1, 0);
                         SetRumbleMode(0, 4, 0x1E);
                         SoundMgr_PlaySE(0x68);
                         CoinShell_Launch((CoinShell *)self->shellSet);
@@ -1524,8 +1524,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         if (hitFlame) {
             ss = (CoinShell *)self->shellSet;
             if (ss->state == 3 && self->update.course->loseShellOnHit) {
-                fn_801699D8(0, 0);
-                fn_801699D8(1, 0);
+                SetRumbleOutput(0, 0);
+                SetRumbleOutput(1, 0);
                 ss = (CoinShell *)self->shellSet;
                 if (ss->state == 3) {
                     ss->state = 6;
@@ -1614,15 +1614,15 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         if (fn_8016DF50(self->m70)) {
             self->demoMode = 1;
             self->defeated = 1;
-            fn_801699D8(0, 0);
-            fn_801699D8(1, 0);
+            SetRumbleOutput(0, 0);
+            SetRumbleOutput(1, 0);
         } else if (g_raceTimeRemaining >= 0.0f) {
             g_raceTimeRemaining -= 0.016666668f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 self->demoMode = 1;
-                fn_801699D8(0, 0);
-                fn_801699D8(1, 0);
+                SetRumbleOutput(0, 0);
+                SetRumbleOutput(1, 0);
             }
         }
     }
@@ -2597,7 +2597,7 @@ clCGameKPCoin::~clCGameKPCoin() { /* 0x80130FDC size:0x80 */
 #define self ((CGameCoin *)this)
 clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete self->particles;
-    fn_80169C44();
+    DestroyRumbleController();
     if (g_weatherSystem != 0) {
         fn_8016C634(g_weatherSystem, 1);
         g_weatherSystem = 0;

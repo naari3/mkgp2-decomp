@@ -54,7 +54,7 @@ extern const float lbl_806D9960, lbl_806D9964, lbl_806D9970, lbl_806D9974, lbl_8
 int CountPeersWithRole(int); void InitRumbleController(int);
 unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
 void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
-void card_send_cleaning_cmd_init(); void fn_801699D8(int,int); void fn_80169C44();
+void card_send_cleaning_cmd_init(); void SetRumbleOutput(int,int); void DestroyRumbleController();
 void Sprite_Destroy(void *, int);
 void SpriteAnim_Draw(void *); void ChoicePanel_Draw(void *);
 }
@@ -88,8 +88,8 @@ clFlowEntry::clFlowEntry() {
     }
     SetupBgSprites(1);
     InitRumbleController(1);
-    fn_801699D8(0, 1);
-    fn_801699D8(1, 1);
+    SetRumbleOutput(0, 1);
+    SetRumbleOutput(1, 1);
     if (clean) {
         card_send_cleaning_cmd_init();
     } else {
@@ -98,9 +98,9 @@ clFlowEntry::clFlowEntry() {
 }
 
 clFlowEntry::~clFlowEntry() {
-    fn_801699D8(0, 0);
-    fn_801699D8(1, 0);
-    fn_80169C44();
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
+    DestroyRumbleController();
     if (input_state()) {
         InputState *input = input_state();
         input->enabled = 0; input->held = 0; input->edge = 0;

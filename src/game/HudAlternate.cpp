@@ -13,7 +13,7 @@ clResultType02::clResultType02() {
 clResultType02::~clResultType02() {}
 void clResultType02::Enter(unsigned int state) {
     if (!this->child) {
-        RoundResult_UpdateShowResult(fn_8024F588());
+        RoundResult_UpdateShowResult(RoundResult_GetInstance());
         switch (state) {
         case 0:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }

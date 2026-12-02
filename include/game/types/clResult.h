@@ -24,7 +24,7 @@ struct clResult : clJobRunner {
         fn_801F98CC(); CardSession_Reset();
         PlayerData_SetVariant(&g_playerData,g_characterId);
         SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
-        RoundResult_UpdateShowResult(fn_8024F588());
+        RoundResult_UpdateShowResult(RoundResult_GetInstance());
         lbl_806D17F0=0; lbl_806D17F2=0; lbl_806D17F1=0;
         if(g_gameMode==0) mode=0; else if(g_gameMode==1) mode=1; else mode=2;
         int selected=mode;

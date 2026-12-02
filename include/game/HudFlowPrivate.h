@@ -19,7 +19,7 @@ extern void *__vt__14clResultType00[];
 extern int g_cupId, g_roundIndex;
 extern unsigned char g_raceEnded, lbl_806D17F0;
 extern void *lbl_806D1A60;
-HudConfig *fn_8024F588();
+HudConfig *RoundResult_GetInstance();
 void RoundResult_UpdateShowResult(HudConfig *);
 void RoundResult_Destroy();
 unsigned char clStream_IsPlaying(int);

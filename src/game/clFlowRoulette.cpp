@@ -125,8 +125,8 @@ void RumbleUpdate(void);
 void UI_PlaySeDecide(void);
 void UI_PlaySeClSound4D();
 void UI_PlaySeToggle(int);
-void fn_801699D8(int, int);
-void fn_80169C44();
+void SetRumbleOutput(int, int);
+void DestroyRumbleController();
 unsigned char FlowTimer_Set(float);
 void FlowTimer_UpdateDigits(void);
 void SpriteHandle_ResetAll();
@@ -347,7 +347,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
 /* clFlowRoulette::~clFlowRoulette @ 0x801CC104 */
 clFlowRoulette::~clFlowRoulette()
 {
-    fn_80169C44();
+    DestroyRumbleController();
     FlowTimer_Set(lbl_806D9DF8);
     ItemDisplay_Stop(ItemDisplay_GetOrCreate());
     ItemDisplay_Destroy();
@@ -416,7 +416,7 @@ int clFlowRoulette::Update() {
             }
             SpriteHandle_SetCornerAlpha(self->sprite[0], 255);
             self->timeLeft = lbl_806D9DEC;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
     }
     for (i = 0, cursor = self; i < 3; ++i, cursor = (clFlowRoulette *)((char *)cursor + 4)) {
@@ -525,7 +525,7 @@ int clFlowRoulette::Decide() {
             SpriteAnimParamBlock_Reload(self->groups[3],0x45);
             SpriteHandle_SetCornerAlpha(self->sprite[0],0);
         } else if(self->countdown==0) {
-            fn_801699D8(0,0);
+            SetRumbleOutput(0,0);
             if(g_gameMode==0) self->result=37;
             else self->result=39;
         }

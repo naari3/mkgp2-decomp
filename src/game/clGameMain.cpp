@@ -40,7 +40,7 @@ extern int g_gameMode;
 extern int lbl_806D134C;
 extern int lbl_806D1350;
 extern void RoundResult_Destroy(void);
-extern void fn_8024F588(void);
+extern void RoundResult_GetInstance(void);
 extern void *fn_80124DF8(void);
 extern void RankLog_InitStartRace(GMPlayerRecord *rec);
 extern void PlayerData_RefreshDerivedStats(GMPlayerRecord *rec);
@@ -160,7 +160,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
     GMPlayerRecord *rec;
 
     RoundResult_Destroy();
-    fn_8024F588();
+    RoundResult_GetInstance();
     switch (g_cupId) {
     case 9:
     case 10:

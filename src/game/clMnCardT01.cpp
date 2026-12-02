@@ -59,7 +59,7 @@ int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
 void fn_8024E1DC(void *); void ChoicePanel_Choose(void *, int, int);
 void ChoicePanel_Close(void *); void fn_80232284(ItemMsgWnd *, float);
-void fn_801FE27C(int); void fn_801FE390(); void fn_801FE348();
+void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
 void *ItemDisplay_GetOrCreate(); void fn_8020AAD4(void *);
 void fn_8023CFC8(void *); void card_save_trigger(int);
 void FlowPanel_Close(void *); unsigned char PlayerData_HasExtraItem(void *);
@@ -178,20 +178,20 @@ void clMnCardT01::Select() {
     }
     if (self->timer > 0) self->timer--;
     fn_80232284(ItemMsg_Get(), self->timer / lbl_806DA81C);
-    fn_801FE27C(self->timer);
-    if (old != self->cursor) fn_801FE390();
+    UiSE_CountdownTick(self->timer);
+    if (old != self->cursor) UiSE_SelectChange();
     if (self->timer <= 0) {
         if (self->cursor == 0) {
             TweenI_Set(self->fader.p, 0, 15, 15);
             self->state = 4; self->kind = 7; ChoicePanel_Close(self->detail);
-        } else { fn_801FE348(); self->state = 7; ChoicePanel_Close(self->detail); }
+        } else { UiSE_Decide2(); self->state = 7; ChoicePanel_Close(self->detail); }
     }
     self->creditOnly = creditOnly;
     return;
 purchase:
     fn_8020AAD4(ItemDisplay_GetOrCreate());
     fn_80232284(ItemMsg_Get(), lbl_806DA800);
-    fn_8023CFC8(self->prompt.p); ChoicePanel_Close(self->detail); fn_801FE348();
+    fn_8023CFC8(self->prompt.p); ChoicePanel_Close(self->detail); UiSE_Decide2();
     self->state = 6; self->subState = 1;
     card_save_trigger(0);
     if (*(int *)self->window.p) FlowPanel_Close(self->window.p);

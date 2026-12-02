@@ -57,10 +57,10 @@ inline bool Countdown_Tick(Countdown *c) {
 /* TOP-END */
 
 extern "C" {
-void fn_801FE390(struct LapCtrl *c);
+void UiSE_SelectChange(struct LapCtrl *c);
 extern const float lbl_806D7B58;
 extern const float lbl_806D7B5C;
-void fn_801FE27C(int n);
+void UiSE_CountdownTick(int n);
 void MemoryManager_TimedFree(void *p);
 void fn_801676AC(void *p, int flag);
 extern unsigned int __vt__17clCSPartsInerface[];
@@ -276,7 +276,7 @@ void fn_8023CCF8(struct StrBox *p, float x, float y);
 void fn_8023CD3C(struct StrBox *p, float x, float y);
 void fn_8023CEB4(struct StrBox *p);
 extern void fn_8023D080();
-unsigned char *fn_8024F588(void);
+unsigned char *RoundResult_GetInstance(void);
 extern float g_totalRaceTime;
 extern const float lbl_806D7E00;
 extern unsigned int lbl_806D7E04;
@@ -312,7 +312,7 @@ unsigned char Sprite_AdvanceAnim(void *s, float step);
 void clStream_setVolume(int slot, int vol);
 unsigned char IsDone__16clCSPartsConquerFv(void *p);
 unsigned char fn_8014219C(void *p);
-void fn_801699D8(int a, int b);
+void SetRumbleOutput(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
 unsigned char fn_80192010(int id);
 void fn_80192688(int id, int a);
@@ -379,7 +379,7 @@ extern void clRom_PurgeAll();
 extern void ResEntry_ReleaseAll();
 extern void SpriteHandle_ResetAll();
 extern void PreviewModel_FreeLists();
-extern void fn_80169C44();
+extern void DestroyRumbleController();
 extern unsigned int __vt__16clSceneInterface[];
 extern unsigned int __vt__17clCSSceneAccolade[];
 extern void CalcEarnedCoins();

@@ -123,11 +123,11 @@ int isJapanese();
 void TexMgr_SetTexture(TextManager *, const char *, ...);
 void TexMgr_SetPos(TextManager *, float, float);
 void TexMgr_ApplyAlign(TextManager *);
-void fn_801FE300();
-void fn_801FE324();
-void fn_801FE348();
-void fn_801FE36C();
-void fn_801FE390();
+void UiSE_Decide();
+void UiSE_KeyPress();
+void UiSE_Decide2();
+void UiSE_CursorMove();
+void UiSE_SelectChange();
 void fn_80232284(RefillSingleton *, float);
 void fn_8023F1C8(void *);
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
@@ -427,8 +427,8 @@ extern void ItemDisplay_Destroy(void);
 extern void fn_802321F8(RefillSingleton *wnd);
 extern void fn_80232550(RefillSingleton *wnd, int flag);
 extern void SpriteHandle_ResetAll(void);
-extern void fn_80169C44(void);
-extern void fn_801699D8(int a, int b);
+extern void DestroyRumbleController(void);
+extern void SetRumbleOutput(int a, int b);
 extern void SetRumbleMode(int a, int b, int c);
 extern void RumbleUpdate(void);
 extern void InitRumbleController(int mode);
@@ -565,7 +565,7 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
         if (input->held == 3) {
             vertical = ChoiceAdvanceRow(self);
         }
-        if (horizontal + vertical) fn_801FE36C();
+        if (horizontal + vertical) UiSE_CursorMove();
     }
     RefillChoice_MoveCursor(self, horizontal);
     if (self->done == 1) {
@@ -733,7 +733,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             self->selected += direction;
             if (self->selected < 0) self->selected = 0;
             if (self->selected > 1) self->selected = 1;
-            if (previous != self->selected) fn_801FE390();
+            if (previous != self->selected) UiSE_SelectChange();
             int other = (~self->selected) & 1;
             SpriteAnimParamBlock_Reload(self->groups[self->selected + 1], 0x1a8);
             SpriteAnimParamBlock_Reload(self->groups[other + 1], 0x1a7);
@@ -757,7 +757,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             SetTextAlpha(self, textAlpha);
         }
         if (input->held == 1 || self->automatic == 1) {
-            fn_801FE348();
+            UiSE_Decide2();
             SpriteAnimParamBlock_Reload(self->groups[self->selected + 1], 0x59);
             if (self->selected == 1) PresentationParams(self);
             self->timer = 0;
@@ -1018,8 +1018,8 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
                 if (self->slotIndex == 2) resource = 0x1425;
                 SpriteAnimParamBlock_SetAnimParamCached(self->groups[6], resource, item);
                 ++self->slotIndex;
-                if (self->slotIndex > 2) fn_801FE300();
-                fn_801FE324();
+                if (self->slotIndex > 2) UiSE_Decide();
+                UiSE_KeyPress();
             }
         }
         if (self->slotIndex > 2) {
@@ -1217,7 +1217,7 @@ clFlowItem::clFlowItem() {
 clFlowItem::~clFlowItem() {
     int i;
 
-    fn_80169C44();
+    DestroyRumbleController();
     GetRefillSingleton()->state = 4;
     ItemMsg_Destroy();
     ItemDisplay_Destroy();
@@ -1287,14 +1287,14 @@ int clFlowItem::Update() {
                 this->subState = 3;
                 ItemSelect_InitSprites(this->itemSelection);
                 this->fadeAlpha = lbl_806DB89C;
-                fn_801699D8(1, 1);
+                SetRumbleOutput(1, 1);
             } else {
                 this->subState = 2;
                 ItemGrid_InitSprites(this->itemGrid);
                 ItemSel_Ready(this->itemSelection);
                 this->fadeAlpha = lbl_806DB898;
             }
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 2:
@@ -1308,7 +1308,7 @@ int clFlowItem::Update() {
                 this->subState = 3;
                 ItemSelect_InitSprites(this->itemSelection);
                 this->fadeAlpha = lbl_806DB89C;
-                fn_801699D8(1, 1);
+                SetRumbleOutput(1, 1);
             } else {
                 this->subState = 4;
                 this->frameCounter = 0;
@@ -1334,8 +1334,8 @@ int clFlowItem::Update() {
         }
         break;
     case 4:
-        fn_801699D8(0, 0);
-        fn_801699D8(1, 0);
+        SetRumbleOutput(0, 0);
+        SetRumbleOutput(1, 0);
         this->fadeAlpha = lbl_806DB8A0;
         fn_80232284(GetRefillSingleton(), lbl_806DB8A0);
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],

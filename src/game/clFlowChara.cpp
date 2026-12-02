@@ -413,7 +413,7 @@ void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 int Sprite_AdvanceAnim(CharaSprite*, float);
 int SpriteAnim_SetFlag(CharaSprite*, unsigned char);
-void fn_801699D8(unsigned int, unsigned char);
+void SetRumbleOutput(unsigned int, unsigned char);
 int fn_801B84B4(int);
 void PlaySelectChangeSE();
 int fn_801A024C(CharaSprite*);
@@ -475,7 +475,7 @@ struct DtorView {
 };
 
 extern "C" {
-extern void fn_80169C44(void);
+extern void DestroyRumbleController(void);
 extern void Object_DtorWithGXSync(void *o, int del);
 extern void clRom_PurgeAll(void);
 extern void ReleaseResource(int id);
@@ -639,7 +639,7 @@ clFlowChara::~clFlowChara() {
         *(int *)(in + 0x1C) = 0;
     }
     FlowTimer_Set(FLOAT_BRIGHTNESS_DARK);
-    fn_80169C44();
+    DestroyRumbleController();
     Sprite_Destroy(self->x48[0], 1);
     Sprite_Destroy(self->x48[1], 1);
     Sprite_Destroy(self->x48[2], 1);
@@ -782,7 +782,7 @@ int clFlowChara::Update()
                 SpriteAnim_SetFlag(self->sprites[i], 1);
             }
             FlowTimer_Set(self->timeLeft); self->pending = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 2:
@@ -834,7 +834,7 @@ int clFlowChara::Update()
             Sprite_Destroy(self->header, 1); self->header = 0;
             Sprite_Destroy(self->stats[0], 1); Sprite_Destroy(self->stats[1], 1); Sprite_Destroy(self->stats[2], 1);
             self->stats[0] = 0; self->stats[1] = 0; self->stats[2] = 0;
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
         if (self->frame == 14) {
             if (self->selection != 6) fn_801C37E8((FrameSet*)self, 6, 0x169, 1, FLOAT_ARROW_SCALE);

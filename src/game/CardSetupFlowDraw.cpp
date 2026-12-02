@@ -48,7 +48,7 @@ struct PrintMessage { ~PrintMessage(); };
 extern "C" {
 extern PrintMessage *lbl_806D1A88;
 extern const int lbl_806D1AB0;
-void fn_801699D8(int, int);
+void SetRumbleOutput(int, int);
 }
 static inline void SetInput(unsigned char enabled) {
     InputState *in = GetInput();
@@ -66,8 +66,8 @@ inline SetupName::~SetupName() {
         delete lbl_806D1A88;
         lbl_806D1A88 = 0;
     }
-    fn_801699D8(0, 0);
-    fn_801699D8(1, 0);
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
 }
 struct clRsCard : clSceneInterface {
     VHolder<FlowSceneList> list;

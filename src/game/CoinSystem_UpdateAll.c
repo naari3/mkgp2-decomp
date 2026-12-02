@@ -67,7 +67,7 @@ extern Vec *KartMovement_GetVelocityPtr(CoinKart *kart);
 extern float KartMovement_GetVelocityMagnitude(CoinKart *kart);
 extern float LUT_Sin12Bit(float deg);
 extern float fn_80186960(float deg);
-extern CoinStats *fn_8024F588(void);
+extern CoinStats *RoundResult_GetInstance(void);
 extern void fn_801B377C(void);
 extern unsigned char fn_8016C360(int se);
 extern void fn_8016C394(int se);
@@ -203,7 +203,7 @@ void CoinSystem_UpdateAll(void)
                 if (c->mode == 2) {
                     g_coinsCollectedBySlot[c->owner->slot]++;
                     if (c->owner->human == 1 && !g_raceEnded) {
-                        fn_8024F588()->coinsGot++;
+                        RoundResult_GetInstance()->coinsGot++;
                     }
                 }
                 c->count = c->owner->coins;

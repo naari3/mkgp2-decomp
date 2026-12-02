@@ -301,7 +301,7 @@ inline void clFlowCCItem::PositionSelection() {
 static inline void ProcessItemInput(clFlowCCItem *page) {
     int delta = input_state()->dir;
     page->Select(delta);
-    if (delta != 0) fn_801FE36C();
+    if (delta != 0) UiSE_CursorMove();
 }
 
 static inline void SetCharaGroupFrame(Sprite **group, const int &which, int index) {
@@ -477,7 +477,7 @@ int clFlowCCDate::Update() {
                 SpriteAnimParamBlock_Reload(grp[3], 0x164);
             }
         }
-        if (changed) fn_801FE390();
+        if (changed) UiSE_SelectChange();
         if (pl->v5() <= lbl_806DB854) leverLatched = 0;
         int delta = input_state()->dir;
         unsigned char pageChanged = 0;
@@ -496,7 +496,7 @@ int clFlowCCDate::Update() {
             SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15D2, 0x1ECD);
             SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x1ECD, 0x15D2);
         }
-        if (pageChanged) { fn_801FE390(); flashTimer = 120; }
+        if (pageChanged) { UiSE_SelectChange(); flashTimer = 120; }
     } else {
         for (int i = 0; i < 6; i++) {
             Sprite **group = grp[i];
@@ -888,7 +888,7 @@ int clFlowCCCharaItem::Update() {
         InputState *in = SINGLETON_INSTANCE(g_pInputState);
         int old = cursorGroup;
         Select(in->dir);
-        if (old != cursorGroup) fn_801FE36C();
+        if (old != cursorGroup) UiSE_CursorMove();
     } else {
         for (int i = 0; i < 11; i++) {
             Sprite **group = grp[i];
@@ -1431,8 +1431,8 @@ int clFlowCardCheck::Update() {
         pages[0] = new clFlowCCDate();
         pages[page]->Open(18);
         state = 2;
-        fn_801699D8(0, 1);
-        fn_801699D8(1, 1);
+        SetRumbleOutput(0, 1);
+        SetRumbleOutput(1, 1);
         if (InputMgr_GetPlayer(GetInputManager(), 0)->Stick() >= lbl_806DB7A0) {
             stickLatch = 1;
         }
@@ -1440,7 +1440,7 @@ int clFlowCardCheck::Update() {
     case 2:
         if (in->held == 3) {
             SetRumbleMode(1, 1, 1);
-            fn_801FE390();
+            UiSE_SelectChange();
             if (prevPage < 0) {
                 prevPage = page;
                 pages[page]->Close(18);
@@ -1498,10 +1498,10 @@ int clFlowCardCheck::Update() {
             if (InputMgr_GetPlayer(mgr, 0)->Held(0x2000) ||
                 (InputMgr_GetPlayer(mgr, 0)->Stick() >= lbl_806DB7A0 && stickLatch == 0) || timeLeft <= 0.0f) {
                 timeLeft = -1.0f;
-                fn_801FE348();
+                UiSE_Decide2();
                 state = 3;
-                fn_801699D8(0, 0);
-                fn_801699D8(1, 0);
+                SetRumbleOutput(0, 0);
+                SetRumbleOutput(1, 0);
             }
         }
         break;

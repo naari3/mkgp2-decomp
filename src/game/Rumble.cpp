@@ -1,6 +1,6 @@
 /*
  * 0x80169978..0x80169A14: rumble controller mode set / reset. The state
- * buffer lives in lbl_806D15B0 and is allocated by InitRumbleController.
+ * buffer lives in g_rumble and is allocated by InitRumbleController.
  */
 
 struct RumbleState {
@@ -14,12 +14,12 @@ struct RumbleState {
 };
 
 extern "C" {
-extern RumbleState *lbl_806D15B0;
+extern RumbleState *g_rumble;
 
 #pragma exceptions on
 
 void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
-    RumbleState *r = lbl_806D15B0;
+    RumbleState *r = g_rumble;
     if (r == 0) {
         return;
     }
@@ -39,8 +39,8 @@ void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
     }
 }
 
-void fn_801699D8(unsigned int ch, bool on) {
-    RumbleState *r = lbl_806D15B0;
+void SetRumbleOutput(unsigned int ch, bool on) {
+    RumbleState *r = g_rumble;
     if (r == 0) {
         return;
     }

@@ -80,7 +80,7 @@ void clRsContinueTask::Select() {
         timer--;
     }
     fn_80232284(ItemMsg_Get(), (float)timer / lbl_806DC024);
-    fn_801FE27C(timer);
+    UiSE_CountdownTick(timer);
     if (noCred && noCredit != noCred && !started && cursor > 0) {
         TweenI_Set(fader.p, 0, 0xF, 0xF);
         started = 1;
@@ -138,7 +138,7 @@ confirmed:
     ChoicePanel_Close(detail);
     lbl_806D17F0 = 1;
     {
-        RoundResult *res = fn_8024F588();
+        RoundResult *res = RoundResult_GetInstance();
         if (g_gameMode == 0) {
             int cup;
             bool clear;

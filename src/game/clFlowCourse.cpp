@@ -284,7 +284,7 @@ void ResCtrl_Clear(ResCtrl *);
 static inline void ResCtrl_Clear(ResCtrl * a0) { ((void (*)(ResCtrl *))&course_sel::ResCtrl_Clear)(a0); }
 #endif
 short GetCourseShortIdByCupAndMirror(int, int);
-void fn_801699D8(int, int);
+void SetRumbleOutput(int, int);
 void PlaySelectChangeSE();
 void PlayDecideSE();
 void *GetInputManager();
@@ -385,7 +385,7 @@ struct CourseResource { short id; char pad02[18]; };
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
 extern int lbl_806CF12C;
-void fn_80169C44();
+void DestroyRumbleController();
 void FlowTimer_Set(float);
 void SetReverseRoundFlag(int);
 void FlowGuide_Close();
@@ -539,7 +539,7 @@ CourseFlow::CourseFlow() {
 #pragma push
 #pragma opt_propagation off
 CourseFlow::~CourseFlow() {
-    fn_80169C44();
+    DestroyRumbleController();
     if (SINGLETON_INSTANCE(g_pInputState)) {
         InputState *input = SINGLETON_INSTANCE(g_pInputState);
         input->enabled = 0;
@@ -655,7 +655,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             self->fieldC0 = new CourseSprite(0x28, 1, (704.0f), (2.8e+02f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             self->advance = 1;
-            fn_801699D8(0, 1); fn_801699D8(1, 1);
+            SetRumbleOutput(0, 1); SetRumbleOutput(1, 1);
             if (self->firstHalfOnly) {
                 self->fieldBC->alpha = (CourseZero);
                 self->fieldC0->alpha = (CourseZero);
@@ -811,7 +811,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             HidePulse(self->pulse);
         }
         if (self->timer >= 30) {
-            fn_801699D8(0, 0); fn_801699D8(1, 0);
+            SetRumbleOutput(0, 0); SetRumbleOutput(1, 0);
             return self->nextFlow;
         }
         break;

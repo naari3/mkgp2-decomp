@@ -301,8 +301,8 @@ void clCSModel_SetScreenPos(Model *m, float x, float y);
 void clCSModel_SetScreenScale(Model *m, float a, float b);
 void PreviewModel_Queue(Model *m, int layer);
 void PreviewModel_InitLists(void);
-void fn_801699D8(int a, int b);
-void fn_80169C44(void);
+void SetRumbleOutput(int a, int b);
+void DestroyRumbleController(void);
 void fn_80192688(int id, int a);
 unsigned char fn_8019FE78(Sprite *s);
 void SpriteAnim_Sample(Sprite *s, int key, float *out);
@@ -1167,7 +1167,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         TexMgr_Apply(&tmp);
     }
     InitRumbleController(1);
-    fn_801699D8(0, 1);
+    SetRumbleOutput(0, 1);
     CardSession_AbortForService();
     CardSession_Start(0);
 }
@@ -1181,8 +1181,8 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     SetInput(0);
     ItemDisplay_Destroy();
     fn_8021A0B0(lbl_806D1A60);
-    fn_801699D8(0, 0);
-    fn_80169C44();
+    SetRumbleOutput(0, 0);
+    DestroyRumbleController();
 }
 extern "C" clCSSceneCoinMilage *clCSSceneCoinMilage_Create(void) {
     return new clCSSceneCoinMilage;

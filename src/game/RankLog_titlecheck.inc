@@ -501,7 +501,7 @@ unsigned char TitleCheck_AllRecordsCleared(void)
         sum += g_coinsCollectedBySlot[i];
     }
 
-    if (sum == fn_8024F588()->lapB - 1) {
+    if (sum == RoundResult_GetInstance()->lapB - 1) {
         SetTitle(0x5E, 0);
         return 1;
     }

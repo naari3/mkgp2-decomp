@@ -13216,7 +13216,7 @@
     "__ct__11LapHudGaugeFv": "__ct__20clCSPartsWindowArrowFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "YnSelectSound": "fn_801FE390",
+    "YnSelectSound": "UiSE_SelectChange",
     "@51": "@etb_8000DF14",
     "@52": "@eti_800252B0",
     "@67": "@etb_8000DF1C",

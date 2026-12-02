@@ -42,7 +42,7 @@ extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DB
 void ChoicePanel_Draw(CardChoice*); void FlowPanel_Draw(CardText*); void fn_8024E05C(CreditPrompt*); void fn_8023CD54(CreditMark*);
 void fn_801D9B70(CardText*,int); void FlowPanel_Close(CardText*); void clFlowKart_SetupTextLayout(CardText*,int);
 void ChoicePanel_Close(CardChoice*); void ChoicePanel_Choose(CardChoice*,int,int); void ChoicePanel_Update(CardChoice*,int,bool);
-void fn_801FE348(); void clMnSetting_Destroy(); void fn_801FE390(); void fn_801FE27C(int);
+void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
 void PlayerData_ResetForFlow(); void PlayerData_Reset(PlayerData *,int);
 CreditDisplay *PcbLink_GetInstance();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);

@@ -172,7 +172,7 @@ struct NamCamPlayerInput {
 };
 void *GetInputManager();
 NamCamPlayerInput *InputMgr_GetPlayer(void *, int);
-void fn_801FE1FC(int);
+void UiSE_TimeVoice(int);
 void fn_801FE1D8();
 void *fn_80271340(void *, int, const void *, const void *, int);
 extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;

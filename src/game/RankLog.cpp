@@ -37,7 +37,7 @@ typedef struct KartResult {
 
 extern int g_gameMode;
 extern int GetDisplayBufferIndex(void);
-extern RoundInfo *fn_8024F588(void);
+extern RoundInfo *RoundResult_GetInstance(void);
 
 extern int RankLog_bss_806D13EC;
 extern int RankLog_bss_806D13F0;
@@ -1012,7 +1012,7 @@ void TitleTracker_ResetPerRound(void *self, int slot, int newRound)
 {
     if (IsLocalSlot(slot) == 1) {
         if (newRound == 1 && RankLog_bss_806D13EC > 0) {
-            if (fn_8024F588()->lapB == fn_8024F588()->lapA) {
+            if (RoundResult_GetInstance()->lapB == RoundResult_GetInstance()->lapA) {
                 g_technicalTitleGrade = 0;
             }
         }

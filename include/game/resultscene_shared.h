@@ -444,8 +444,8 @@ extern ItemMsgWnd *lbl_806D1A88;
 extern void fn_80232284(ItemMsgWnd *wnd, float t);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);
-extern void fn_801699D8(int a, int b);
-extern void fn_80169C44(void);
+extern void SetRumbleOutput(int a, int b);
+extern void DestroyRumbleController(void);
 extern void ReleaseResource(int id);
 }
 
@@ -670,7 +670,7 @@ void ChoicePanel_TickHide(CoinPopupDetail *o) ;
 
 void ChoicePanel_StartConfirm(CoinPopupDetail *o) ;
 
-extern void fn_801FE348(void);
+extern void UiSE_Decide2(void);
 extern void fn_801A0500(void *s);
 extern void TexMgr_SetTexture(void *tm, const char *fmt, ...);
 extern const char lbl_806D884C[4];
@@ -894,7 +894,7 @@ extern const float lbl_806D87F0;
 extern const float lbl_806D8838;
 extern const float lbl_806D8830;
 extern int Clamp_Int(int v, int lo, int hi);
-extern void fn_801FE390(void);
+extern void UiSE_SelectChange(void);
 
 static inline int Popup_CountIdle(CoinPopupDetail *o) {
     int cnt = 0;
