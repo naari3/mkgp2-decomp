@@ -423,6 +423,16 @@ strings). Tried without result, so start elsewhere or with a new idea:
   first in fadds). ItemHandheldRender's dummy test and
   Item_OrbitAnchorKart's `gainOfs` are gone; Item_OrbitAnchorKart's
   empty-branch dummy (`if (off && off && off) {}`) remains, see below.
+  The merge's part suffixes are down to 10 names (643 at the merge):
+  `tools/strip_part_suffixes.py` strips them by compiling (a change is kept
+  only when every function, the data and the symbols stay the same), defines
+  identical struct types once, gives callees one prototype (void pointers
+  where only the pointee type differed) and drops repeated extern lines.
+  It works on any merge_tus.py unit (KartDriver_InitFull.c,
+  sprite/fn_801A1798.c, Sci2Card_BuildRetryReceiptLine.c, ...). What stays
+  in Item.c: the ItemObject/KartDriver views the parts define differently,
+  their accessors, and Mtx44_Translate, which two parts take a Vec by value
+  and one by pointer.
   Landed later (lane 3, 12-02): DrawCredits (shifted x in its own local
   `tx`), fn_80209AC4 (g_ccClass read once into a local), clWCYukinko::Update
   (`return tbl[o->idx++]` in the Next* inlines; the @N labels shift, so the
