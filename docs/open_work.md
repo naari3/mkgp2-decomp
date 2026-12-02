@@ -893,46 +893,19 @@ Tried without result this round:
     GC compiler (2.5..3.0a5) calls it instead of inlining under exceptions
     on (inlined with exceptions off). So CreateEx keeps exceptions off and
     its manual extab, which goes first in the object.
-  - CardTaskManager_RenderOverlay (12-02, n3): the .text splits into five
-    rising runs whose first generation ranks also rise: manager + Welcome,
-    WaitInput, PrintJob + CardPrinterChecker, CameraChecker, the two
-    TexMgr_DrawText_Format. So: one file per task class with inline
-    members, flushed from card_task_manager_create (all four _New/Alloc
-    come right after it). Needs the nsWakeup task classes restored first.
-    More (12-02, lane 2): the classes are already in nsWakeup.h. Today's
-    natural order (no extab_order entry) is per class in source order:
-    manager, Welcome (New, steps, virtuals), WaitInput, PrintJob/Printer,
-    Camera, TexMgr. Target: the four _New/Alloc in table order right after
-    create; then the PMF state functions Camera, Printer, Welcome (the
-    reverse of their CardStep tables' .data order, 803FE5C0 Welcome <
-    803FE6BC..770 Printer < 803FE77C..7DC Camera); TexMgr; then each class's
-    virtuals (dtor, Ready/Init/Tick/Draw) in reverse class order (Camera,
-    Printer, WaitInput, Welcome+base dtor). That fits: _New and states as
-    inline functions generated when the data that references them is
-    compiled, virtuals inline in the class bodies flushed at the end. The
-    data that drives it (g_cardTaskFactories and the CardStep tables) is
-    split off in game/autodata/data_803FE480.c (.data 803FE480..803FE808,
-    right before this unit's vtables), so the first step is folding that
-    split back into this unit (check that every object in it belongs here;
-    it also references lbl_80313648.. rodata of the next unit).
-    Those CardStep tables are {0, -1, fn} pointer-to-member constants
-    (groups of 12 are four of them), i.e. the compiler's anonymous PMF
-    constants for `step = &clCameraChecker::Entry`-style assignments, and
-    g_cardTaskFactories (803FE7E8) is the unit's factory table. So the
-    restoration is: the state functions become members of their checker
-    class (mangled names, renames to the current labels), the transitions
-    plain PMF assignments, the factory table defined in the unit; the
-    autodata split then disappears.
-    The code also reads those constants through the 803FE480 base
-    (CardCallback(table, 0x320) lands inside the Camera group at 803FE794),
-    which is the section-anchor access the compiler uses for its own data:
-    another sign the tables are the unit's PMF constants and local static
-    PMF arrays (the 12-word groups are 4-entry arrays). Plan: (1) members +
-    `step = &clX::State` forms and the arrays as local statics, json
-    renames for the mangled names and the @N constants; (2) the factory
-    table and the two CardTextLine tables defined in the unit, data split
-    removed from splits.txt/configure.py; (3) then try the inline layout
-    above for the extab order.
+  - CardTaskManager_RenderOverlay: DONE (12-02, lane 2). The data split
+    data_803FE480.c is folded back, the extab_order entry and the
+    PrintClassNames fakematch are gone. Layout that gives it: one header per
+    task class under include/game/nsWakeup/, states inline in the class body
+    in .text order, virtuals declared in the body in .text order and defined
+    `inline` after it, `_New` inline and pulled in by the factory table;
+    clInterface's virtuals `inline` in the .cpp (a non-inline one makes it
+    the key function and its RTTI name string comes out first);
+    `-inline deferred,auto -sym on`. Rules seen on the way: in-body inline
+    members' PMF constants are created in reverse body order, out-of-class
+    ones at their definition; an inline helper's constant is shared by every
+    caller; inline virtuals defined out of class flush in their in-body
+    declaration order.
   - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
     clCSPartsGetTitle::Finish (inline, generated first through the vtable)
     and the CoinPopupDetail functions (fn_8016039C..fn_80161914, its

@@ -6,6 +6,7 @@
  *   PMF_TYPE(Name, Class, Ret, Args);      typedef Ret (Class::*Name) Args;
  *   PMF_CALL(obj, pmf)(args)               ((obj)->*(pmf))(args), obj a pointer
  *   PMF_OF(&Class::Method)                 the constant
+ *   PMF_OF_AS(Type, &Derived::Method)      the constant as a PMF_TYPE of a base class
  *   PMF_IS_SET(pmf)                        (pmf) as a condition: not null
  *
  * Under MWCC these are exactly the plain C++ forms. MWCC's pointer to member
@@ -28,6 +29,7 @@
 #define PMF_TYPE(Name, Class, Ret, Args) typedef Ret (Class::*Name) Args
 #define PMF_CALL(obj, pmf) ((obj)->*(pmf))
 #define PMF_OF(method) (method)
+#define PMF_OF_AS(Type, method) ((Type)(method))
 #define PMF_IS_SET(pmf) (pmf)
 
 #else
@@ -128,6 +130,14 @@ template <class F> inline PortPmf<F> port_pmf_of(F method) {
 #define PMF_TYPE(Name, Class, Ret, Args) typedef PortPmf< Ret (Class::*) Args > Name
 #define PMF_CALL(obj, pmf) (port_pmf_bind((void *)(obj), (pmf)))
 #define PMF_OF(method) (port_pmf_of(method))
+/* Same record, retyped to a base class's PMF_TYPE (the C++ conversion
+ * keeps thisDelta for single inheritance). */
+template <class T, class F> inline T port_pmf_as(F method) {
+    T pmf;
+    pmf.raw = port_pmf_of(method).raw;
+    return pmf;
+}
+#define PMF_OF_AS(Type, method) (port_pmf_as<Type>(method))
 /* MWCC's test (__ptmf_test): null is all three words zero. */
 #define PMF_IS_SET(pmf) ((pmf).raw.thisDelta != 0 || (pmf).raw.vtableOffset != 0 || (pmf).raw.u.func != 0)
 
