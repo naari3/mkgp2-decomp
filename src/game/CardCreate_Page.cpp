@@ -7162,6 +7162,13 @@ int x_p26;
 int y_p26;
 const char *text_p26;
 };
+/* The camera test's adjustment record: horizontal -12..12 (drawn negated)
+ * and vertical -16..16. */
+struct CameraAdjust_p26 {
+unsigned char pad_0_p26[0x48];
+int adjustX_p26;
+int adjustY_p26;
+};
 struct TestPage_p26 {
 unsigned char pad_0_p26[8];
 int blink_p26;
@@ -7175,7 +7182,7 @@ unsigned char pad_24_p26[0x10];
 int variant_p26;
 unsigned char pad_38_p26[0x238];
 void * text_p26;
-void * data_p26;
+CameraAdjust_p26 * data_p26;
 };
 extern "C"{
 extern char lbl_8030E598_p26[];
@@ -7345,22 +7352,22 @@ self_p26->timer_p26 = -1;
 if (pl_p26->Pressed_p26(0x800)) {
 if (self_p26->cursor_p26 == 0) {
 if (self_p26->timer_p26 == 0) {
-if (--(*(int *)((char *)(self_p26)->data_p26 + 0x48)) < -12) {
-(*(int *)((char *)(self_p26)->data_p26 + 0x48)) = -12;
+if (--self_p26->data_p26->adjustX_p26 < -12) {
+self_p26->data_p26->adjustX_p26 = -12;
 }
 } else {
-if (++(*(int *)((char *)(self_p26)->data_p26 + 0x48)) > 12) {
-(*(int *)((char *)(self_p26)->data_p26 + 0x48)) = 12;
+if (++self_p26->data_p26->adjustX_p26 > 12) {
+self_p26->data_p26->adjustX_p26 = 12;
 }
 }
 } else {
 if (self_p26->timer_p26 == 0) {
-if (--(*(int *)((char *)(self_p26)->data_p26 + 0x4C)) < -16) {
-(*(int *)((char *)(self_p26)->data_p26 + 0x4C)) = -16;
+if (--self_p26->data_p26->adjustY_p26 < -16) {
+self_p26->data_p26->adjustY_p26 = -16;
 }
 } else {
-if (++(*(int *)((char *)(self_p26)->data_p26 + 0x4C)) > 16) {
-(*(int *)((char *)(self_p26)->data_p26 + 0x4C)) = 16;
+if (++self_p26->data_p26->adjustY_p26 > 16) {
+self_p26->data_p26->adjustY_p26 = 16;
 }
 }
 }
@@ -7382,10 +7389,10 @@ TestPage_DrawItems_p26(self_p26, (*(MenuItem_p26 (*)[])&CameraTest_Page_data_803
 DrawText_p26(self_p26->text_p26, 0x118, 0x108, 7, 1.0f, lbl_806D2D64_p26, modes_p26[self_p26->sub_p26]);
 colX_p26 = 2;
 colY_p26 = 2;
-if ((*(int *)((char *)(self_p26)->data_p26 + 0x48)) != 12) {
+if (self_p26->data_p26->adjustX_p26 != 12) {
 colX_p26 = 4;
 }
-if ((*(int *)((char *)(self_p26)->data_p26 + 0x4C)) != -16) {
+if (self_p26->data_p26->adjustY_p26 != -16) {
 colY_p26 = 4;
 }
 if (self_p26->timer_p26 == -1) {
@@ -7395,14 +7402,14 @@ DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x24E0);
 DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x24E0);
 }
 DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x24EC);
-DrawText_p26(self_p26->text_p26, 0x2A, 0x150, colX_p26, 1.0f, pool_p26 + 0x2514, -(*(int *)((char *)(self_p26)->data_p26 + 0x48)) );
+DrawText_p26(self_p26->text_p26, 0x2A, 0x150, colX_p26, 1.0f, pool_p26 + 0x2514, -self_p26->data_p26->adjustX_p26 );
 if (self_p26->cursor_p26 != 1) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x253C);
 } else if (self_p26->blink_p26 <= 0x1E) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x253C);
 }
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x2548);
-DrawText_p26(self_p26->text_p26, 0x2A, 0x168, colY_p26, 1.0f, pool_p26 + 0x2514, (*(int *)((char *)(self_p26)->data_p26 + 0x4C)) );
+DrawText_p26(self_p26->text_p26, 0x2A, 0x168, colY_p26, 1.0f, pool_p26 + 0x2514, self_p26->data_p26->adjustY_p26 );
 if (self_p26->cursor_p26 != 2) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68_p26);
 } else if (self_p26->blink_p26 <= 0x1E) {
@@ -7424,7 +7431,7 @@ DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x25C8);
 DrawText_p26(self_p26->text_p26, 0x2A, 0x150, 7, 1.0f, pool_p26 + 0x25C8);
 }
 }
-DrawText_p26(self_p26->text_p26, 0x2A, 0x150, colX_p26, 1.0f, pool_p26 + 0x2514, -(*(int *)((char *)(self_p26)->data_p26 + 0x48)) );
+DrawText_p26(self_p26->text_p26, 0x2A, 0x150, colX_p26, 1.0f, pool_p26 + 0x2514, -self_p26->data_p26->adjustX_p26 );
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x25E4);
 if (self_p26->cursor_p26 != 1) {
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x260C);
@@ -7440,12 +7447,12 @@ DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x2640);
 DrawText_p26(self_p26->text_p26, 0x2A, 0x168, 7, 1.0f, pool_p26 + 0x2640);
 }
 }
-DrawText_p26(self_p26->text_p26, 0x2A, 0x168, colY_p26, 1.0f, pool_p26 + 0x2514, (*(int *)((char *)(self_p26)->data_p26 + 0x4C)) );
+DrawText_p26(self_p26->text_p26, 0x2A, 0x168, colY_p26, 1.0f, pool_p26 + 0x2514, self_p26->data_p26->adjustY_p26 );
 DrawText_p26(self_p26->text_p26, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68_p26);
 }
 if (lbl_806D1104_p26 != 0) {
 FlashFadeOverlay_Draw_p26(lbl_806D1104_p26, 98.0f, 2.0f, 542.0f, 286.0f,
-(float)(*(int *)((char *)(self_p26)->data_p26 + 0x4C)) , (float)(*(int *)((char *)(self_p26)->data_p26 + 0x48)) );
+(float)self_p26->data_p26->adjustY_p26 , (float)self_p26->data_p26->adjustX_p26 );
 fn_801A1280_p26();
 Sprite_AdvanceAnim_p26(lbl_806D1100_p26, 0.0165f);
 fn_801A0004_p26(lbl_806D1100_p26);
