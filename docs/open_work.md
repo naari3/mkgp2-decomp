@@ -872,6 +872,14 @@ Tried without result this round:
     and dtor_801577D4 early; -sym on alone changes nothing. Needs the
     clCSSceneAttract task classes laid out as classes (vtable-first
     generation) before the order can come out by itself. Not landed.
+  - STLContainer (12-02, lane 2): -sym on with the MSL classes in an
+    included file and the _RefCountedPtr members included again after
+    RefCountedStringUser (so they are called, not inlined, and come out as
+    SharedPtr_Init/dtor_80038E30) gives the target extab and .text except
+    one pair: logic_error::what is generated before exception::what.
+    Defining both what() out of line at the end fixes .text but makes
+    what() the key function, so the vtables, RTTI records and name strings
+    move; inline out-of-class definitions change nothing. text_order stays.
   - SpriteHandle (12-02, n3): now -sym on with the list/timer helpers in
     src/game/SpriteHandle_lists.inc (included at four generation slots;
     one file, one section) and the __sinit in SpriteHandle_sinit.inc;
