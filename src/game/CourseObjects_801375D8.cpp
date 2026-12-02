@@ -62,11 +62,11 @@ unsigned char Cull_SphereInFrustum(const Vec3f *p, float r);
 unsigned char Cull_SphereVisibleEx(const Vec3f *p, Vec3f *out, float r);
 unsigned char Cull_SphereVisible(const Vec3f *p, float r);
 void Cull_BeginFrame(float (*m)[4], float *frustum);
-unsigned char fn_80137E50(OccluderShape *s);
-void fn_80138578(void);
-void fn_801385CC(JObj *jobj);
-void fn_8013879C(float *frustum, float fovy, float aspect, float zfar, float znear);
-Occluder *fn_80138A50(Occluder *o, const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d);
+unsigned char Occluder_ProjectToView(OccluderShape *s);
+void Occluder_FreeAll(void);
+void Occluder_CollectFromJObj(JObj *jobj);
+void Frustum_Build(float *frustum, float fovy, float aspect, float zfar, float znear);
+Occluder *Occluder_Init(Occluder *o, const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d);
 
 }
 
@@ -191,7 +191,7 @@ extern "C" void Cull_BeginFrame(float (*m)[4], float *frustum)
     tail = 0;
     for (o = CourseObjects_801375D8_bss_806D1520; o != 0; o = o->next) {
         Vec3f v;
-        if (SphereInViewFrustum(&o->center, &v, o->radius) && fn_80137E50(&o->shape)) {
+        if (SphereInViewFrustum(&o->center, &v, o->radius) && Occluder_ProjectToView(&o->shape)) {
             if (tail == 0) {
                 CourseObjects_801375D8_bss_806D1524 = o;
                 tail = o;
@@ -224,7 +224,7 @@ static inline void MakePlane(float *plane, const Vec3f *a, const Vec3f *b, const
     plane[3] = -(n.x * a->x + n.y * a->y + n.z * a->z);
 }
 
-extern "C" unsigned char fn_80137E50(OccluderShape *s)
+extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
 {
     Vec3f v0;
     Vec3f v1;
@@ -267,7 +267,7 @@ extern "C" unsigned char fn_80137E50(OccluderShape *s)
     return 1;
 }
 
-extern "C" void fn_80138578(void)
+extern "C" void Occluder_FreeAll(void)
 {
     Occluder *p = CourseObjects_801375D8_bss_806D1520;
     while (p) {
@@ -286,7 +286,7 @@ void operator delete(void *p);
 
 inline Occluder::Occluder(const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d)
 {
-    fn_80138A50(this, a, b, c, d);
+    Occluder_Init(this, a, b, c, d);
 }
 
 static inline PObj *DObjPObj(DObj *d)
@@ -319,7 +319,7 @@ static inline JObj *JObjParent(JObj *j)
     return j == 0 ? 0 : j->parent;
 }
 
-extern "C" void fn_801385CC(JObj *root)
+extern "C" void Occluder_CollectFromJObj(JObj *root)
 {
     Vec3f v[4];
 
@@ -368,7 +368,7 @@ extern "C" void fn_801385CC(JObj *root)
     }
 }
 
-extern "C" void fn_8013879C(float *frustum, float fovy, float aspect, float zfar, float znear)
+extern "C" void Frustum_Build(float *frustum, float fovy, float aspect, float zfar, float znear)
 {
     Vec3f origin;
     Vec3f b;
@@ -453,7 +453,7 @@ static inline void OccVecSet(Vec3f *dst, const Vec3f *src)
 
 /* Occluder from four corner points: stores the quad and a bounding sphere
  * (center of the AABB, radius to its max corner). */
-extern "C" Occluder *fn_80138A50(Occluder *o, const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d)
+extern "C" Occluder *Occluder_Init(Occluder *o, const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d)
 {
     OccVec mx;
     OccVec mn;

@@ -72,7 +72,7 @@ void Subsystem36c_DispatchPass4_Timed(void *p);
 void NoopRenderHook_Pending_80064d28(void);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
-void fn_80139810(void);
+void CoinRows_DrawTimed(void);
 void clItemBoxManager_Draw(void *mgr);
 void clDrawMan_EndFrame_NoOp(void *mgr);
 void clDrawMan_Buckets_Dispatch(void *mgr);
@@ -143,7 +143,7 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
             NoopRenderHook_Pending_80064d28();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            fn_80139810();
+            CoinRows_DrawTimed();
             clItemBoxManager_Draw(ItemBoxMgr());
             clDrawMan_EndFrame_NoOp(DrawMan());
             clDrawMan_Buckets_Dispatch(DrawMan());

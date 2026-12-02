@@ -73,7 +73,7 @@ void *GetKartSlotKartVariant(int slot);
 void KartItem_TriggerStateAction(void *kart);
 void KartItem_IsAtStartSlot(void *kart);
 void KartItem_RenderPipelinedWithEffects(void *car, int flag);
-void fn_80139810(void);
+void CoinRows_DrawTimed(void);
 void clItemBoxManager_Draw(void *mgr);
 void clDrawMan_EndFrame_NoOp(void *mgr);
 void clDrawMan_Buckets_Dispatch(void *mgr);
@@ -150,7 +150,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
                 }
             }
             KartItem_RenderPipelinedWithEffects(g_carObjects[lbl_806CF140], 0);
-            fn_80139810();
+            CoinRows_DrawTimed();
             clItemBoxManager_Draw(ItemBoxMgr());
             clDrawMan_EndFrame_NoOp(DrawMan());
             clDrawMan_Buckets_Dispatch(DrawMan());

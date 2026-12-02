@@ -46,7 +46,7 @@ void *GetKartSlotKartVariant(int);
 void KartItem_TriggerStateAction(void *);
 void KartItem_IsAtStartSlot(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
-void fn_80139810();
+void CoinRows_DrawTimed();
 void clItemBoxManager_Draw(void *);
 void TransitionEffect_RenderPass(void *, int);
 void ItemSelect_DrawUIHelperIfActive(void *);

@@ -820,7 +820,7 @@ extern unsigned int lbl_806D8344;
 extern unsigned int lbl_806D8348;
 extern unsigned int lbl_806D834C;
 void clItemBoxManager_Draw(VObj *m);
-void fn_80139810(void);
+void CoinRows_DrawTimed(void);
 void fn_801737CC(void *p);
 extern void Draw2D_SpriteRotated(int layer, float x, float y, float rot, int id, int flag);
 extern void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
@@ -2959,7 +2959,7 @@ inline void clCSPartsExplain::Draw() {
             clItemBoxManager_Draw(SINGLETON_INSTANCE(lbl_806D10D0));
         }
         if (this->t >= 600.0f) {
-            fn_80139810();
+            CoinRows_DrawTimed();
         }
         if (this->t >= 300.0f && this->t < 600.0f) {
             fn_801737CC(this->obj48);

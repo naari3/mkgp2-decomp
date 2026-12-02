@@ -95,7 +95,7 @@ void SceneFog_Apply();
 void KartItem_RenderPipelinedWithEffects(void*, int);
 void Object_RenderJObjIfWithinRange(void*);
 void CourseEnvironment_RenderObjects_Timed(void*);
-void fn_80139810();
+void CoinRows_DrawTimed();
 void clItemBoxManager_Draw(void*);
 void Subsystem36c_DispatchPass2_Timed(void*);
 void ItemObjectManager_Render();
@@ -499,7 +499,7 @@ void clCGameYI::Draw() {
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(env);
-            fn_80139810();
+            CoinRows_DrawTimed();
             clItemBoxManager_Draw(PresentOrNull(lbl_806D10D0));
             Subsystem36c_DispatchPass2_Timed(env);
             ItemObjectManager_Render();

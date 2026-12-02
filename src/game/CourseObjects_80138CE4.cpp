@@ -58,9 +58,9 @@ unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int id, float ms);
 unsigned char Cull_SphereVisibleEx(const Vec3f *p, Vec3f *out, float r);
 void CourseObjects_Activate(void);
-void fn_80138D48(void);
-void fn_80138DB8(void);
-void fn_80139810(void);
+void CoinRows_CollectAll(void);
+void CoinRows_Draw(void);
+void CoinRows_DrawTimed(void);
 }
 
 class ScopedTimer {
@@ -168,7 +168,7 @@ extern "C" void CourseObjects_Activate(void)
     }
 }
 
-extern "C" void fn_80138D48(void)
+extern "C" void CoinRows_CollectAll(void)
 {
     for (CourseObj *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == 0 || o->state == 1) {
@@ -183,7 +183,7 @@ extern "C" void fn_80138D48(void)
     }
 }
 
-extern "C" void fn_80138DB8(void)
+extern "C" void CoinRows_Draw(void)
 {
     CourseObj *o;
     int i;
@@ -275,8 +275,8 @@ extern "C" void fn_80138DB8(void)
     }
 }
 
-extern "C" void fn_80139810(void)
+extern "C" void CoinRows_DrawTimed(void)
 {
     ScopedTimer t(0x25);
-    fn_80138DB8();
+    CoinRows_Draw();
 }

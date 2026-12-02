@@ -42,10 +42,10 @@ int sprintf(char *s, const char *format, ...);
 LineBuffer *CObj_GetLineBufferPtr(DemoSceneBase *scene);
 void *CObj_GetViewMatrix_Cached(DemoSceneBase *scene);
 void Cull_BeginFrame(void *view, LineBuffer *buf);
-void fn_80139810(void);
+void CoinRows_DrawTimed(void);
 void CoinSystem_TimedUpdate(void);
 void CoinSystem_Shutdown(void);
-void fn_80138D48(void);
+void CoinRows_CollectAll(void);
 const char *GetCollisionFilename(void);
 void Collision_SetGlobalData(void *data, int arg);
 void HeapBuffer_Destroy(DemoCollision *c, int del);
@@ -159,7 +159,7 @@ clCGameDemoYI::clCGameDemoYI() {
     }
     coins.mode = 2;
     CoinSystem_Init(&coins, 1);
-    fn_80138D48();
+    CoinRows_CollectAll();
 }
 
 clCGameDemoYI::~clCGameDemoYI() {
@@ -257,7 +257,7 @@ void clCGameDemoYI::Draw() {
         SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         KartDriver_RenderTimed(driver, 0, 1);
-        fn_80139810();
+        CoinRows_DrawTimed();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
         clDrawMan_EndFrame_NoOp(GetDrawMan());

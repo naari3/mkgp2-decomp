@@ -302,7 +302,7 @@ void fn_8017AC54(void *);
 unsigned char fn_8023FF90(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
-void fn_80138578();
+void Occluder_FreeAll();
 void __dt__6CasterFv(void *, int);
 void __dt__14ZoneVisibilityFv(void *, int);
 void fn_8017ACF4(void *, int);
@@ -332,7 +332,7 @@ void Collision_SetGlobalData(void *, int);
 void FUN_8007c56c(void *, int);
 void Collision_RegisterSpecialFaces();
 void *clMapEffect_CreateForCup(void *, void *);
-void fn_801385CC(HSD_JObj *);
+void Occluder_CollectFromJObj(HSD_JObj *);
 void *Archive_GetRootJObj(void *);
 unsigned long long OSGetTime();
 void DebugPrintf(const char *, ...);
@@ -699,7 +699,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     ProcessSystemTick(0);
     self->objectManager = new CEObjectManager(self->models[0]);
     if (self->models[0]) {
-        if (!g_longRoundFlag) fn_801385CC(shortJoint); else fn_801385CC(longJoint);
+        if (!g_longRoundFlag) Occluder_CollectFromJObj(shortJoint); else Occluder_CollectFromJObj(longJoint);
         JObj_Hide(self->models[0], shortJoint, 0x10);
         JObj_Hide(self->models[0], longJoint, 0x10);
     }
@@ -744,7 +744,7 @@ void CourseEnvironment_ZeroInit(CourseEnvironmentView *self) {
 
 CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short flag) {
     if (self) {
-        fn_80138578();
+        Occluder_FreeAll();
         for (int i = 0; i < 8; ++i) {
             if (self->renderers[i]) __dt__6CasterFv(self->renderers[i], 1);
             self->renderers[i] = 0;

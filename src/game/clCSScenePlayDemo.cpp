@@ -207,7 +207,7 @@ extern "C" void DemoRace_Draw(LoaderDraw *s) {
                 }
             }
             KartItem_RenderPipelinedWithEffects(g_carObjects[0], 0);
-            fn_80139810();
+            CoinRows_DrawTimed();
             clItemBoxManager_Draw(BoxManager());
             clDrawMan_EndFrame_NoOp(GetDrawMan());
             clDrawMan_Buckets_Dispatch(GetDrawMan());
