@@ -1179,7 +1179,7 @@ Tried without result this round:
 - clFlowItem: the {row, col, item} triples are now
   `ItemSelectState::slots[3]` (0bcd568af, mark removed). RefillItem's
   `(int)g_characterId` stays: the plain read, or RefillItem through
-  GridItem, is 116 lines in fn_802386E0.
+  GridItem, is 116 lines in ItemSelect_FillRemainingSlots.
 - CardSaveData_Parser Card_VerifyChecksum: the natural single loop
   `for (i = 0; i < 0x45; ++i) sum += *raw++;` with the two unroll pragmas
   removed has the target's shape (frontend 16x block, scalar tail) and

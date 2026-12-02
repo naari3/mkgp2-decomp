@@ -132,7 +132,7 @@ DebugOverlay_Dispatch 8002BE18: case 9 accumulator residual f30 vs f28 (99.61123
 ## c10_u23_20261106
 Source: Codex worker c10_u23_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c10_u23: fn_8023A148 improved 98.08068 -> 99.1687 by replacing return-value ternary clamp helpers with direct in-place conditional assignments. Restored exact text1636/extab8/index12 sizes; EH/index100%. Reference-parameter in-place helpers emit same output as direct conditionals. Targeted explicit declarations for bounds/title-color/conversion locals did not change remaining scratch register allocations. Singleton kept NonMatching; full fallback DOL SHA-1 OK.
+c10_u23: ItemGrid_Update improved 98.08068 -> 99.1687 by replacing return-value ternary clamp helpers with direct in-place conditional assignments. Restored exact text1636/extab8/index12 sizes; EH/index100%. Reference-parameter in-place helpers emit same output as direct conditionals. Targeted explicit declarations for bounds/title-color/conversion locals did not change remaining scratch register allocations. Singleton kept NonMatching; full fallback DOL SHA-1 OK.
 
 ## c10_u25_20261106
 Source: Codex worker c10_u25_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -252,7 +252,7 @@ c17_u13 fn_8019A9BC: sequential accumulator shared across matrix inner iteration
 ## c17_u50_20261107
 Source: Codex worker c17_u50_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c17_u50 fn_8023A148: fresh 99.1687 -> 99.43765 with literal 0/1/255/0.1 constants; keep external 0.125 lbl_806DB918 to preserve fade FP homes. Approved SINGLETON_INSTANCE replaces both handwritten getter selects byte-neutrally. Native mask/add color form shrinks text12B (98.42298); flattening SetTextAlpha preserves size but changes fade alpha r5->r4 (99.376526). Retain helper and __rlwimi. All remaining 41 differences are GPR scratch identities in packed colors and fade conversion; text1636/EH8/index12 sizes unchanged, EH/index100. No safe rescue cut; remains NM. Coordinator fallback DOL SHA-1 exact.
+c17_u50 ItemGrid_Update: fresh 99.1687 -> 99.43765 with literal 0/1/255/0.1 constants; keep external 0.125 lbl_806DB918 to preserve fade FP homes. Approved SINGLETON_INSTANCE replaces both handwritten getter selects byte-neutrally. Native mask/add color form shrinks text12B (98.42298); flattening SetTextAlpha preserves size but changes fade alpha r5->r4 (99.376526). Retain helper and __rlwimi. All remaining 41 differences are GPR scratch identities in packed colors and fade conversion; text1636/EH8/index12 sizes unchanged, EH/index100. No safe rescue cut; remains NM. Coordinator fallback DOL SHA-1 exact.
 
 ## c17_u52_20261107
 Source: Codex worker c17_u52_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -362,7 +362,7 @@ c19_u41 OptionMenuDraw 8015A6E4 improves99.38298->99.914894 with same1880B and e
 ## c19_u53_20261107
 Source: Codex worker c19_u53_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 1412 B.
 
-c19_u53 fn_8023A148: explicit title=(unsigned char)alpha; title|=0xe0202000 fixes the entire phase-3 packed-color web (99.43765->99.66993). Compute fade alpha before loading existing text alpha to recover target integer-conversion scratch homes (->99.792175). Retain both source edits; 1636B text/EH8/index12 sizes exact and EH100. Remaining16rows are phase-2 title r4/white r0 versus target r0/r4. Native byte-union grows12B; unsigned-char helper parameter regresses99.30318; title helper and white-before-title declaration invariant. Six probes exhausted; singleton staysNM, full fallback DOL SHA1OK, no native gain.
+c19_u53 ItemGrid_Update: explicit title=(unsigned char)alpha; title|=0xe0202000 fixes the entire phase-3 packed-color web (99.43765->99.66993). Compute fade alpha before loading existing text alpha to recover target integer-conversion scratch homes (->99.792175). Retain both source edits; 1636B text/EH8/index12 sizes exact and EH100. Remaining16rows are phase-2 title r4/white r0 versus target r0/r4. Native byte-union grows12B; unsigned-char helper parameter regresses99.30318; title helper and white-before-title declaration invariant. Six probes exhausted; singleton staysNM, full fallback DOL SHA1OK, no native gain.
 
 ## c19_u59_20261107
 Source: Codex worker c19_u59_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

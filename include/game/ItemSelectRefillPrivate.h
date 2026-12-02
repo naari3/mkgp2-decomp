@@ -22,7 +22,7 @@ extern "C" {
 extern const RefillLayout ItemSelectState_rodata_803DC0C0;
 extern PlayerData g_playerData;
 extern int g_characterId;
-void fn_8023AA0C(RefillChoice *, int);
+void RefillChoice_MoveCursor(RefillChoice *, int);
 int fn_8023D844(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
 int Item_GetDescriptorField0(int, void *);
