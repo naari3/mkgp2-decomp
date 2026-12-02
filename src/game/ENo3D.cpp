@@ -22,7 +22,7 @@ extern const float lbl_806DB6D0; /* 1.0 */
 
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int pad_4, mode, textMode;
     unsigned char flag, pad11[3];
     float x, y, z, width, height, field28, scaleX, scaleY;
     unsigned int colors[4];
@@ -107,7 +107,7 @@ void clENo3D::Draw() {
                 float py = pos.y;
                 s *= lbl_806DB6C4;
                 ResCtrl r;
-                r.fieldc = 1;
+                r.textMode = 1;
                 r.resId = resId;
                 r.Show(px, py, pos.z);
                 r.SetScale(s);

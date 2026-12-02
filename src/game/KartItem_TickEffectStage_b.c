@@ -94,7 +94,7 @@ int KartItem_TickEffectStage_b(ItemKart *kart)
 
         if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->field8;
+                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
             }
         } else {
             scale = kart->stageLength;

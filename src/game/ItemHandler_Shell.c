@@ -59,7 +59,7 @@ int ItemHandler_Shell(ItemKart *kart)
 
         if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                int rank = ItemEffectMgr_GetPickedSlot(kart->effectState)->field8;
+                int rank = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
 
                 if (rank == 1) {
                     rank = 2;

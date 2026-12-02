@@ -49,7 +49,7 @@ struct HeldContext {
     unsigned char pad40[0xC];
     HeldEffect *effect;
     unsigned char pad50[0x2C];
-    unsigned int field7C;
+    unsigned int homing;
     unsigned char pad80[0x18];
     HeldKart *owner, *target;
     signed char command;
@@ -227,7 +227,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
             return;
         case 3: {
             fn_801B158C(context->owner, ItemTracker_GetTargetKart(item));
-            context->field7C = 0;
+            context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             item->rotation.y = Vec3_ToYaw(&item->velocity);
             ItemTracker_SetTrackPhase(item, 0);

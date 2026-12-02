@@ -4,7 +4,7 @@
 typedef struct ItemLinkWork {
     unsigned char bytes[4];     /* 0xEC */
     unsigned char pad04[0x78];
-    int field168;               /* 0x168 */
+    int homing;               /* 0x168 */
     unsigned char pad80[0x14];
     int pair180[2];             /* 0x180 */
 } ItemLinkWork;
@@ -31,7 +31,7 @@ void ItemObject_SetByteAt0xEC(ItemObject *item, int index, unsigned char value) 
 
 void ItemObject_SetField168(ItemObject *item, int value) {
     if (item != 0) {
-        ((ItemLinkWork *)item->work)->field168 = value;
+        ((ItemLinkWork *)item->work)->homing = value;
     }
 }
 

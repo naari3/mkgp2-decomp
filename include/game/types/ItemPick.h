@@ -8,8 +8,8 @@ struct ItemKart;
 typedef struct ItemPick ItemPick;
 struct ItemPick {
     /* 0x000 */ struct ItemKart *kart;
-    /* 0x004 */ unsigned char pad_004[0x4];
-    /* 0x008 */ int field8;
+    /* 0x004 */ float scale;
+    /* 0x008 */ int index;
 };
 
 #endif /* GAME_TYPES_ITEMPICK_H */

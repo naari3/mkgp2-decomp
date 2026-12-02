@@ -16,7 +16,7 @@ struct FlightContext {
     unsigned char pad00[4]; unsigned int timer,effectTimer,trackTimer;
     unsigned char pad10[4]; float ground;
     unsigned char pad18[0x44]; void *sprite;
-    unsigned char pad60[0x1C]; unsigned int field7C;
+    unsigned char pad60[0x1C]; unsigned int homing;
     unsigned char pad80[0x18]; void *kart,*target; signed char command;
 };
 struct FlightEffect {
@@ -228,7 +228,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
             item->velocity.y=lbl_806D6300; item->velocity.x*=lbl_806D6328; item->velocity.z*=lbl_806D6328;
             SET_REASON(1); return;
         case 3:
-            fn_801B158C(context->kart,ItemTracker_GetTargetKart(item)); context->field7C=0;
+            fn_801B158C(context->kart,ItemTracker_GetTargetKart(item)); context->homing=0;
             Item_ComputeYawRelativeApproach(&item->velocity,ItemTracker_GetTargetKart(item),item->position,item->velocity);
             item->yaw=Vec3_ToYaw(&item->velocity); ItemTracker_SetTrackPhase(item,0); context->trackTimer=5; break;
         case 4:

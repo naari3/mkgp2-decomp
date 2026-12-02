@@ -162,7 +162,7 @@ typedef struct PowWork {
     unsigned char pad50[0x5C - 0x50];
     struct PowItem *child;
     unsigned char pad60[0x7C - 0x60];
-    int field7C;
+    int homing;
     unsigned char pad80[0x90 - 0x80];
     unsigned char active;
     unsigned char pad91[3];
@@ -392,7 +392,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
                 fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (self->step != 4 && hit == 3) {
-                sub->field7C = 0;
+                sub->homing = 0;
                 velA = self->velocity;
                 posA = self->pos;
                 Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self), &posA, &velA);

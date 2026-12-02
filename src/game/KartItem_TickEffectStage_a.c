@@ -53,7 +53,7 @@ int KartItem_TickEffectStage_a(ItemKart *kart)
 
         if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->field8;
+                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
                 ISESlot_TickIfActiveNotBattle6(kart->iseSlots[kart->currentISESlot],
                                                ItemEffectMgr_GetPickedSlot(kart->effectState)->kart, kart);
             }
