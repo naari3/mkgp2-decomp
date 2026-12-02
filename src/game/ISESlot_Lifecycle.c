@@ -48,7 +48,8 @@ typedef struct ISESlot {
 } ISESlot; /* size 0x24 */
 
 extern void *GetRaceContextPtr(void);
-extern void *RaceContextSlot_GetIfAlive(void *ctx, int idx);
+#include "game/types/RaceContextSlot.h"
+extern RaceContextSlot *RaceContextSlot_GetIfAlive(void *ctx, int idx);
 extern void ItemObject_SetByte18c(void *item, int val);
 extern void MemoryManager_TimedFree(void *);
 
@@ -80,8 +81,8 @@ int ISESlot_Init(ISESlot *self, int a, int mode, int b, int type) {
     self->boundItem = 0;
     self->active = 0;
     if (mode == 6) {
-        void *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), b);
-        int index = *(int *)((char *)slot + 0x90);
+        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), b);
+        int index = slot->index90;
         if (index < 0) {
             return 0;
         }

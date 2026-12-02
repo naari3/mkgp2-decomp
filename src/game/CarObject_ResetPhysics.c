@@ -1,7 +1,9 @@
-extern void fn_801999D0(int, int);
+#include "game/types/CarObjectView.h"
+
+extern void fn_801999D0(void *, int);
 
 #pragma exceptions on
-void CarObject_ResetPhysics(int self, int v) {
-    fn_801999D0(*(int *)((char *)self + 0x28), v);
+void CarObject_ResetPhysics(CarObjectView *self, int v) {
+    fn_801999D0(self->movement, v);
 }
 #pragma exceptions reset

@@ -1,5 +1,6 @@
 #include "game/Scene_80164614Private.h"
 #include "game/types/KartDriver.h"
+#include "game/types/CarObjectView.h"
 namespace DeleteView {
 #include "game/types/clCSPlayDemoDeleteView.h"
 extern "C" LoaderDelete162 *fn_801638B4(LoaderDelete162 *, short);
@@ -485,7 +486,7 @@ extern "C" LoaderInit163 *fn_80164614(LoaderInit163 *s, int index, int record) {
     variant[0x2d0] = 1;
     void *select = new Select163(s->slot, 0);
     g_itemSelects[0] = select;
-    *(void **)((char *)g_carObjects[0] + 0x104) = select;
+    ((CarObjectView *)g_carObjects[0])->itemSelect = select;
     ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->itemSelect = g_itemSelects[0];
     if (lbl_806CF110 == 1) {
         ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[0], 1);

@@ -1,14 +1,17 @@
+/* The item info panel (FKDrawView in game/FlowKartDraw_private.h). */
 typedef struct Obj801D895C {
-    char pad0[0x4];
-    char *child;
-    char pad8[0x4];
+    int index;
+    char *child;              /* 0x04: sprite */
+    int layer;
     float x;
     float y;
+    char pad14[0x15C - 0x14];
+    float alpha;              /* 0x15C */
 } Obj801D895C;
 
 void fn_801D895C(Obj801D895C *self, float v) {
     *(float *)(self->child + 0x20) = v;
-    *(float *)((char *)self + 0x15C) = v;
+    self->alpha = v;
 }
 
 static inline void SetChildPos(char *child, float x, float y) {

@@ -38,7 +38,9 @@ typedef struct State {
     float wobble;  /* swing phase, MukadeItem */
     unsigned char pad24[0x34 - 0x24];
     Vec3 delta;
-    unsigned char pad40[0x98 - 0x40];
+    unsigned char pad40[0x7C - 0x40];
+    int counter;  /* 0x7C: cleared when the Onchi Speaker is deflected */
+    unsigned char pad80[0x98 - 0x80];
     void *owner;
     void *target;
     signed char action;

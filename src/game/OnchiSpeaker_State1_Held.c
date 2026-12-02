@@ -56,8 +56,7 @@ static inline void DeflectSpeaker(Item *item, State *state)
 {
     Vec3 vel, pos;
     fn_801B158C(state->owner, ItemTracker_GetTargetKart(item));
-    /* Per-state counter outside the common State view. */
-    *(int *)((char *)state + 0x7c) = 0;
+    state->counter = 0;
     vel = item->velocity;
     pos = item->pos;
     Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), &pos, &vel);

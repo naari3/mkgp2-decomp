@@ -1,9 +1,11 @@
-typedef unsigned char u8;
+#include "game/types/ItemObject.h"
 
-void ItemObject_SetByte18c(void *item, int value)
+/* work + 0xA0 (0x18C) is the kind's hold / free flag: pendingFree in
+ * ItemObject_Tick_AwaitInitThenFree, armed in BombItem_Tick. */
+void ItemObject_SetByte18c(ItemObject *item, int value)
 {
     if (item == 0) {
         return;
     }
-    *(u8 *)((char *)item + 0x18C) = value;
+    item->work[0x18C - 0xEC] = value;
 }
