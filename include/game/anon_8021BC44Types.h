@@ -123,7 +123,7 @@ struct TextManager {
     ~TextManager();
 };
 
-/* Row of text sprites (ctor fn_802174A8, dtor dtor_80217404). */
+/* Row of text sprites (ctor TextRow_ctor, dtor dtor_80217404). */
 struct TextRow {
     PtrVec<TextSprite *> sprites;
     int layer;
@@ -402,8 +402,8 @@ void SpriteAnim_Draw(Sprite *s);
 void fn_801A0550(Sprite *s);
 void Sprite_AdvanceAnim(Sprite *s, float step);
 void Sprite_SetupAnim(Sprite *s, int a, int b, int c);
-void fn_801BDB60(NameEntry *n);
-void fn_801BE170(NameEntry *n);
+void NameEntry_Draw(NameEntry *n);
+void NameEntry_Update(NameEntry *n);
 short fn_801D8DB4(int cup, int round, int idx);
 float fn_801D8D3C(int cup, int lng);
 void TexMgr_ApplyAlign(TextSprite *t);
@@ -419,8 +419,8 @@ void fn_802170F0(TextRow *row, int alpha);
 void fn_8021713C(TextRow *row);
 void fn_80217298(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
 void fn_80217390(TextRow *row);
-void fn_8021A0B0(void *fx);
-void fn_8021A0DC(void *fx);
+void FlashFx_Hide(void *fx);
+void FlashFx_Show(void *fx);
 void clTimerDisp_SetTime(ItemMsgWnd *w, float t);
 void fn_8023CCCC(CoinPrompt *p, float a, float b);
 void fn_8023CCF8(CoinPrompt *p, float a, float b);

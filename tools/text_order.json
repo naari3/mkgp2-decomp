@@ -40,7 +40,7 @@
 "SceneCache_Acquire",
 "SceneCache_AcquireModel",
 "SceneCache_AcquireACamera",
-"fn_8014E04C",
+"LayerList_dtor",
 "clCSPartsSales_Create",
 "__ct__14clCSPartsSalesFi",
 "Draw__16clCSSceneAttractFv",

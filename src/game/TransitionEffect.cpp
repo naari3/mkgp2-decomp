@@ -30,7 +30,7 @@ void *Alloc(unsigned long);
 void clNormal3D_Construct(void *, const char *, int);
 void Object_JObjUpdate_870(void *, int);
 void Object_SetByte48(void *, int);
-void fn_801F6804(void *);
+void NamCamTexture_ctor(void *);
 extern void *__vt__14clScreenEffect[];
 }
 void *operator new(size_t);
@@ -456,7 +456,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     ScopedTimer timer(0x2C);
     if (self->mode != pass) return;
     if (self->mode != 3) {
-        fn_801F6804(self->rest + 3);
+        NamCamTexture_ctor(self->rest + 3);
         fn_801F6588(0);
     }
     switch (pass) {

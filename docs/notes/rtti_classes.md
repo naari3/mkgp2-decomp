@@ -1124,7 +1124,7 @@ clCSPartsSpriteTest::Draw). What it took:
 - Their weak vtables and inline members come out as extra copies; they are
   renamed to the existing symbols (`__vt__16clSceneInterface`, `__vt__16clYTaskInterface`,
   `__vt__16clCTaskInterface`, `__vt__17clCSPartsInerface`, `__dt__16clSceneInterfaceFv`, `__dt__16clCTaskInterfaceFv`,
-  `__dt__16clYTaskInterfaceFv`, `__dt__17clCSPartsInerfaceFv`, `fn_8013EB44`..) and mwld drops them.
+  `__dt__16clYTaskInterfaceFv`, `__dt__17clCSPartsInerfaceFv`, `clCSPartsInerface_Start`..) and mwld drops them.
   That only works while the object keeps its `.comment` section: MWLD reads
   the weak flag from there, not from the ELF binding. The `DATA_ALIGN4_TUS`
   rule (`postprocess_data_alignment.py`) removes `.comment`, and then every
@@ -2184,10 +2184,10 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 
 ### clFlowCard: Draw merged into clFlowCard.cpp, whole data in the TU (lane 2, landed 2026-12-01)
 
-`src/game/clFlowCard.cpp` (was `fn_801BAA88.cpp`, GC/2.6 deferred + MSL
+`src/game/clFlowCard.cpp` (was `clFlowCard_Update.cpp`, GC/2.6 deferred + MSL
 `vector`, now `-RTTI on -rostr`) holds `clFlowCard : clFlowProcess` and
 `nsMenuUtil::clStringNode` (was `TextNode`; `FadeObj`/`ResNode` are
-`nsMenuUtil::clMenuNode`/`clSpriteNode`, typedefs kept). `fn_801BA9A0.cpp`
+`nsMenuUtil::clMenuNode`/`clSpriteNode`, typedefs kept). `clFlowCard_Draw.cpp`
 (Draw, GC/1.3.2) is merged as `clFlowCard::Draw`, last in the file (lowest
 address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
 800131A4.., `.rodata` 80399870..8039A5A0, `.data` 8049A890..8049AA00 and
@@ -2291,7 +2291,7 @@ RankingCtorTables_801D286C.h are gone.
   clFlowProcess, clFlowBtPlease, clMenuNode, clPlayerPlate) and `.rodata`
   (tables, then "clFlowBtPlease", "clFlowProcess", "cone.dat", the plate
   name and "nsMenuUtil::clMenuNode") in target order with no reorder.
-- fn_801D3354 is the out-of-line constructor of the tween (`RankingTween`),
+- RankingTween_ctor is the out-of-line constructor of the tween (`RankingTween`),
   defined between the plate's Draw and its destructor; an inline one comes
   out after its first user instead.
 - clMenuNode is keyed in RankPanel (inline dtor, out-of-line Update/Draw),
@@ -2440,7 +2440,7 @@ Fakematches / tooling:
   `"#align4": "extab:syms"` (tools/postprocess_extab_user.py passes `syms`
   to postprocess_data_align4_keep_comment.py) pins the extab symbols to 4.
 - The .sdata2 floats stay externs into `autodata/sdata2_806DAE20.c`.
-- clang check: needs the MSL headers (same as fn_801BAA88.cpp).
+- clang check: needs the MSL headers (same as clFlowCard_Update.cpp).
 
 ### clEzNamCam2 family in NamCamFlow.cpp (GC/1.3.2, 2026-12-01, lane 1)
 
@@ -2823,7 +2823,7 @@ autodata `data_803F56D0.c` is gone.
   of. The two behaviours: GC/1.3.2 never moves a load through a pointer
   parameter above the callee-save `stw rN,x(r1)` stores (treats them as
   possible aliases); 2.x does. The helpers match 1.3.2, NodeDesc::operator=
-  (fn_801F7DAC) needs 2.x. Under GC/2.6 fn_801F6C2C is 10 to 12 lines off
+  (LBuf_ctor) needs 2.x. Under GC/2.6 fn_801F6C2C is 10 to 12 lines off
   (one `lfs` of `rect->width` scheduled early into another register); all 72
   orders of its four loads, the two stores and the two constants were tried,
   best 10. Still blocked.
@@ -3058,11 +3058,11 @@ Looked at and not done:
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | (was `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp`) | **Landed 2026-12-01 by lane 3**: clFloatCntScheduler in clYokome.cpp, the rest in clFloatCntSchedule.cpp (see both sections). |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
-| clFlowCard | `fn_801BA9A0.cpp`, `fn_801BAA88.cpp` | **Landed 2026-12-01 by lane 2**, see "clFlowCard: Draw merged into clFlowCard.cpp". |
-| nsMenuUtil::clStringNode (TextNode) | `fn_801BAA88.cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
+| clFlowCard | `clFlowCard_Draw.cpp`, `clFlowCard_Update.cpp` | **Landed 2026-12-01 by lane 2**, see "clFlowCard: Draw merged into clFlowCard.cpp". |
+| nsMenuUtil::clStringNode (TextNode) | `clFlowCard_Update.cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | **All landed 2026-12-01** (CarBodyDamage.cpp; clCarObject/clCollPlayer by lane 1, see their section). |
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | (done) | Landed by lane 2 on 2026-12-01: see "clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp". |
-| clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (fn_801F7DAC) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
+| clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (LBuf_ctor) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clGame + teSingleton<clGame> | `clGame.c` | Done 2026-12-01 (lane 1), see its section. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.cpp` | Done 2026-12-01 (lane 1), see its section. |

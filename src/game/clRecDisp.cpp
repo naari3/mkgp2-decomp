@@ -320,7 +320,7 @@ void clRecDisp::Update() {
         if(total<0.0f) total=0.0f;
         if(total>599.999f) total=599.999f;
         main.p->number=total;
-        fn_80247258(main.p);
+        DigitPanel_Update(main.p);
     }
     node=LapBegin(&list);
     for(int i=0;i<5;i++,LapNext(node)) {
@@ -329,7 +329,7 @@ void clRecDisp::Update() {
             if(value<0.0f) value=0.0f;
             if(value>599.999f) value=599.999f;
             others[i].p->number=value;
-            fn_80247258(others[i].p);
+            DigitPanel_Update(others[i].p);
         }
     }
 }

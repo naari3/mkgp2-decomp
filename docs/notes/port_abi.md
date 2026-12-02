@@ -549,7 +549,7 @@ the two bytes:
 - RankPanel_80144430.cpp: the title label loop (`memcpy(&ch, c, 2)` before).
 
 Not changed, read natively on purpose: fn_801F9014.cpp (card name, already
-unsigned short codes), the name entry in fn_801BAA88.cpp and the card pack /
+unsigned short codes), the name entry in clFlowCard_Update.cpp and the card pack /
 unpack code (16-bit codes), and the display-list readers in
 src/game/dlistutil (`*(unsigned short *)(p + 1)`: big-endian asset data, not
 text).
@@ -782,7 +782,7 @@ that fills the object through a flat view wrote the wrong place.
 
 The padding is now a member of the base (`unsigned char pad86[2];` and the
 like; nothing changes for MWCC): `PanelItem` (RankPanel_80144430.cpp),
-`FadeObj` (fn_801BAA88.cpp, anon_8021F088_private.h, anon_8021BC44Types.h),
+`FadeObj` (clFlowCard_Update.cpp, anon_8021F088_private.h, anon_8021BC44Types.h),
 `clGetCoinLine`, `clFlowCCInterface` (both headers), `SceneRoot163`, `JobTask`
 (types/JobTask.h) and the `SceneBase` copies that end in `done`.
 

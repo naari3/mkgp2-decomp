@@ -77,12 +77,12 @@ void clItemBoxManager_Draw(void *mgr);
 void clDrawMan_EndFrame_NoOp(void *mgr);
 void clDrawMan_Buckets_Dispatch(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
-void fn_80253448(void *hud, unsigned int layers);
+void HudManager_DrawMasked(void *hud, unsigned int layers);
 void fn_8023E2F8(void *p);
 void *GetKartSlotKartVariant(int slot);
 void KartItem_TriggerStateAction(void *kart);
 void KartItem_IsAtStartSlot(void *kart);
-void fn_802535D4(void *hud);
+void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 }
 
@@ -149,11 +149,11 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
             clDrawMan_Buckets_Dispatch(DrawMan());
             Subsystem36c_DispatchPass4_Timed(self->environment);
             TransitionEffect_RenderPass(Transition(), 5);
-            fn_80253448(self->hud, lbl_806DC190 | lbl_806DC188 | lbl_806DC18C | lbl_806DC184 | lbl_806DC198 | lbl_806DC19C);
+            HudManager_DrawMasked(self->hud, lbl_806DC190 | lbl_806DC188 | lbl_806DC18C | lbl_806DC184 | lbl_806DC198 | lbl_806DC19C);
             if (g_taSound != 0) {
                 fn_8023E2F8(g_taSound);
             }
-            fn_80253448(self->hud, lbl_806DC180 | lbl_806DC17C | lbl_806DC1A0 | lbl_806DC1A4 | lbl_806DC1AC |
+            HudManager_DrawMasked(self->hud, lbl_806DC180 | lbl_806DC17C | lbl_806DC1A0 | lbl_806DC1A4 | lbl_806DC1AC |
                                        lbl_806DC194 | lbl_806DC1B0 | lbl_806DC1B4 | lbl_806DC1B8);
             for (i = 0; i < 8; i++) {
                 void *kart = GetKartSlotKartVariant(i);
@@ -167,7 +167,7 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
             TransitionEffect_RenderPass(Transition(), 6);
             self->camera->End();
         }
-        fn_802535D4(self->hud);
+        HudManager_DrawAll(self->hud);
         HSD_StateInvalidate(0x7F);
     }
 }

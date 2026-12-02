@@ -396,7 +396,7 @@ void clCpopSuccess::Update() {
 void clCpopSuccess::Draw() {
 }
 
-extern "C" TextRow *fn_802174A8(TextRow *row) {
+extern "C" TextRow *TextRow_ctor(TextRow *row) {
     row->sprites.cap = 0;
     row->sprites.count = 0;
     row->sprites.data = 0;

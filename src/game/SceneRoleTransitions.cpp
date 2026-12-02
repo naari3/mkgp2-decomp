@@ -24,7 +24,7 @@ void SetLocalPcbRole(int);
 void SetSyncTarget(int);
 void PlayerData_RefreshAllCupsComplete(void *);
 void HSD_StateInvalidate(unsigned int);
-void fn_8021A0D0(ContinueSettings *);
+void FlashFx_FadeOut(ContinueSettings *);
 void fn_802043B8(FlowSceneList *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 }
@@ -68,7 +68,7 @@ void clRsContinue::Update() {
     list.p->Update();
     if (!child) {
         if (route == 10) {
-            fn_8021A0D0(lbl_806D1A60);
+            FlashFx_FadeOut(lbl_806D1A60);
             if (lbl_806DBFC8 == lbl_806D1A60->value && fader.p->Value() == 255) {
                 fn_802043B8(list.p, 0);
                 done = 1;

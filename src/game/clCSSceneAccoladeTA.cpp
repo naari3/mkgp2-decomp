@@ -501,7 +501,7 @@ void clCSSceneAccoladeTA::Update() {
         state = 8;
         break;
     case 8:
-        fn_801BE170(entry);
+        NameEntry_Update(entry);
         if (entry->Done() == 1) {
             unsigned short buf[5];
             wcsncpy(buf, entry->name, 5);
@@ -568,7 +568,7 @@ void clCSSceneAccoladeTA::Update() {
         } else {
             state = 22;
         }
-        fn_8021A0DC(lbl_806D1A60);
+        FlashFx_Show(lbl_806D1A60);
         break;
     case 15:
         fade = lbl_806DB07C - timer / lbl_806DB0D0;
@@ -612,7 +612,7 @@ void clCSSceneAccoladeTA::Update() {
             }
             timer = lbl_806DB074;
             fade = lbl_806DB07C;
-            fn_8021A0DC(lbl_806D1A60);
+            FlashFx_Show(lbl_806D1A60);
         }
         break;
     case 19:
@@ -656,7 +656,7 @@ void clCSSceneAccoladeTA::Update() {
         break;
     case 22:
         SetRumbleOutput(0, 0);
-        fn_8021A0B0(lbl_806D1A60);
+        FlashFx_Hide(lbl_806D1A60);
         state = 23;
         break;
     }
@@ -713,7 +713,7 @@ void clCSSceneAccoladeTA::Draw() {
             coin->Draw();
         }
         if (entry != 0) {
-            fn_801BDB60(entry);
+            NameEntry_Draw(entry);
         }
         if (state >= 10 && state <= 12) {
             record->Draw();

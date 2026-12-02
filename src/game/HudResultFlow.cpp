@@ -24,15 +24,15 @@ void clResultType01::Enter(unsigned int state) {
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             this->child=fn_8021E0C0(); break;
         case 1:
-            fn_8021A0DC(lbl_806D1A60);
+            FlashFx_Show(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             this->child=fn_80160238(); break;
         case 2:
-            fn_8021A0DC(lbl_806D1A60);
+            FlashFx_Show(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             this->child=clCSSceneCoinMilage_Create(); break;
         case 4:
-            fn_80219FF4(lbl_806D1A60);
+            FlashFx_Restart(lbl_806D1A60);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             this->child=clRsContinueTA_Create(); break;
         case 6:
@@ -46,11 +46,11 @@ void clResultType01::Leave(unsigned int state) {
     if (this->child) {
         switch (state) {
         case 0: this->state=2; break;
-        case 1: this->state=2; fn_8021A0B0(lbl_806D1A60); break;
-        case 2: this->state=4; fn_8021A0B0(lbl_806D1A60); break;
+        case 1: this->state=2; FlashFx_Hide(lbl_806D1A60); break;
+        case 2: this->state=4; FlashFx_Hide(lbl_806D1A60); break;
         case 4:
             if (!lbl_806D17F0) this->state=6; else this->state=-1;
-            fn_8021A0D0(lbl_806D1A60); break;
+            FlashFx_FadeOut(lbl_806D1A60); break;
         case 6: this->state=-1; break;
         }
         if (this->state == -1 && clStream_IsPlaying(1)) clStream_stop(1);

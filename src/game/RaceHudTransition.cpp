@@ -20,7 +20,7 @@ clResult::~clResult() {
         fn_8021A2B4(); RoundResult_Destroy(); PreviewLight_Release(); fn_801F8E54();
         if(g_pInputState) g_pInputState->Destroy(1);
         g_pInputState=0;
-        fn_8018B248(); fn_80218D98((MenuDisplay *)display,1);
+        fn_8018B248(); CreditHud_dtor((MenuDisplay *)display,1);
         if(lbl_806D17F0==1) PlayStats_TickActiveSessionSeconds();
 }
 int clResult::Update() {
@@ -46,7 +46,7 @@ int clResult::Update() {
     }
     scene->Update();
     CardSession_Step();
-    fn_80218B80((MenuDisplay *)display);
+    CreditHud_Update((MenuDisplay *)display);
     return -2;
 }
 void clResult::Draw() {

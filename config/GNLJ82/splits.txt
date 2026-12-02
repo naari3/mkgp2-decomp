@@ -7794,17 +7794,17 @@ game/clFlowFigure.cpp:
 	.data       start:0x8049BBE8 end:0x8049BC1C
 	.sdata      start:0x806CFED8 end:0x806CFEE8
 
-game/fn_801DAA84.c:
+game/LampTester_Draw.c:
 	extab       start:0x8001566C end:0x80015674
 	extabindex  start:0x80028244 end:0x80028250
 	.text       start:0x801DAA84 end:0x801DAAA4
 
-game/fn_801DAAA4.cpp:
+game/LampTester_Update.cpp:
 	extab       start:0x80015674 end:0x8001568C
 	extabindex  start:0x80028250 end:0x8002825C
 	.text       start:0x801DAAA4 end:0x801DAB18
 
-game/fn_801DAB18.c:
+game/LampTester_Select.c:
 	.text       start:0x801DAB18 end:0x801DAB20
 
 game/clAdjustment.cpp:
@@ -8217,7 +8217,7 @@ game/fn_801F6790.c:
 	extabindex  start:0x80028EE0 end:0x80028EEC
 	.text       start:0x801F6790 end:0x801F6804
 
-game/fn_801F6804.c:
+game/NamCamTexture_ctor.c:
 	extab       start:0x80017504 end:0x8001750C
 	extabindex  start:0x80028EEC end:0x80028EF8
 	.text       start:0x801F6804 end:0x801F6860

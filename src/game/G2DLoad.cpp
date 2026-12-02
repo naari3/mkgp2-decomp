@@ -59,7 +59,7 @@ void GXSetAlphaCompare(int, int, int, int, int);
 void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);
 void fn_801F6790(void *);
-void fn_801F6804(void *);
+void NamCamTexture_ctor(void *);
 void fn_801F6588(unsigned int);
 void HSD_StateInvalidate(unsigned int);
 }
@@ -167,7 +167,7 @@ using namespace nsG2DLoad;
 struct G2DGXState {
     unsigned char saved;
     char body[0x4B];
-    G2DGXState() { fn_801F6804(this); }
+    G2DGXState() { NamCamTexture_ctor(this); }
     ~G2DGXState();
 };
 G2DGXState lbl_806796FC;
@@ -580,7 +580,7 @@ void GX_EndDraw(unsigned int mode) {
     } else {
         GXSetZMode(0, 7, 1);
     }
-    fn_801F6804(&lbl_806796FC);
+    NamCamTexture_ctor(&lbl_806796FC);
     fn_801F6588(mode);
     GXSetAlphaCompare(4, 0, 1, 4, 0);
     GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);

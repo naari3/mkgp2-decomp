@@ -99,7 +99,7 @@ void fn_801449D4(RankPanel *self);
 void fn_80144ADC(RankPanel *self);
 RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag);
 void fn_80144C1C(RankPanel *self);
-void fn_801458A4(Pair *p);
+void Tween_ctor(Pair *p);
 
 
 
@@ -298,7 +298,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), f1c(0.0f), s
     delete s;
 }
 
-extern "C" void fn_801458A4(Pair *p)
+extern "C" void Tween_ctor(Pair *p)
 {
     p->a = lbl_806D7AE4;
     p->b = lbl_806D7AE4;

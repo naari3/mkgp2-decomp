@@ -6,9 +6,9 @@
 #include "game/autodata.h"
 
 extern void __dt__16clCTaskInterfaceFv();
-extern void fn_8013EB44();
+extern void clCSPartsInerface_Start();
 extern void fn_8013EB48();
-extern void fn_8013EB4C();
+extern void clCSPartsInerface_Draw();
 extern void fn_8013EB9C();
 extern void Animate__16clCSPartsConquerFv();
 extern void Update__16clCSPartsConquerFv();

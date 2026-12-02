@@ -62,7 +62,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             }
             break;
         case 3:
-            fn_801FE554(clMnSetting_GetInstance(), pd);
+            clMnCardInfo_CopyName(clMnSetting_GetInstance(), pd);
             state = 5;
             card_force_backup_now();
             break;

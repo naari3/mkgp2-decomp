@@ -251,7 +251,7 @@ void clAccoladeTask::v10() {
     int i;
     if (o->on) {
         o->inner->v1C();
-        fn_8014017C(o->p1c);
+        ConfettiField_Draw(o->p1c);
         SpriteHandle_DrawOnce(o->res28, 0);
         SpriteHandle_DrawOnce(o->res80, 7);
         if (o->stage >= 3) SpriteAnim_Draw(o->p24);
@@ -327,7 +327,7 @@ void clAccoladeTask::v0C() {
     }
     o->timer += lbl_806D8674;
     o->inner->v14();
-    fn_80140344(o->p1c);
+    ConfettiField_Update(o->p1c);
     if (o->stage >= 3) Sprite_AdvanceAnim(o->sprite, lbl_806D878C);
     if (!o->on) o->on = 1;
 }
@@ -339,7 +339,7 @@ int clAccoladeTask::v14() {
 
 clAccoladeTask::~clAccoladeTask() {
     Sprite_Destroy(sprite, 1);
-    fn_80140810(p1c, 1);
+    ConfettiField_dtor(p1c, 1);
     delete inner;
     SpriteHandle_ResetAll();
 }

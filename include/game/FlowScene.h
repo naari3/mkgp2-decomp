@@ -186,7 +186,7 @@ struct FlowFaderI : FlowFader {
     int y;
     int z;
 #ifdef GAME_FLOWFADERI_CTOR_OUT_OF_LINE
-    FlowFaderI();                        /* fn_80218B28 */
+    FlowFaderI();                        /* FlowFaderI_ctor */
 #else
     FlowFaderI() : x(0), y(0), z(0) {}
 #endif

@@ -238,7 +238,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   member-order and operator+ variants of the text position all copy X first.
 - Scene_801636B4 demo table reloads: a non-const cast, a function-local
   table, a late definition and a `mutable` member all keep the single load.
-- fn_801BAA88 `press`: `unsigned char press` with an `unsigned char`
+- clFlowCard_Update `press`: `unsigned char press` with an `unsigned char`
   parameter matches CoinWait_TickChoice alone, but CardRead_TickCleaning then loses its
   `extrwi r0; mr r29,r0` copy, and the prototype is shared.
 - clMiyoshiCardCreate goto, clMnPopup MsgPopup_GetCurrent: ternary, if/else, switch

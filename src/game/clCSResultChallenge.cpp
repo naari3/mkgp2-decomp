@@ -103,7 +103,7 @@ void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
-void fn_8014017C(void *p);
+void ConfettiField_Draw(void *p);
 void TextRenderer_Draw(void *ctx, void *tm, int layer);
 void *TextRenderer_GetInstance(void);
 extern const float lbl_806D7C74;
@@ -116,7 +116,7 @@ extern const float lbl_806D7C8C;
 extern unsigned int dtor_80082960[];
 float Cosf_LUT_Wrap(float a);
 float Sinf_LUT_Wrap(float a);
-void fn_80140344(void *p);
+void ConfettiField_Update(void *p);
 int rand(void);
 extern unsigned int lbl_806D7C18;
 extern unsigned int lbl_806D7C28;
@@ -134,7 +134,7 @@ extern unsigned int lbl_806D7C94;
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 extern void __unexpected();
 void ReleaseResource(int id);
-void fn_80140810(void *p, int flag);
+void ConfettiField_dtor(void *p, int flag);
 extern void fn_801F8E54();
 extern unsigned int __vt__16clYTaskInterface[];
 extern unsigned int __vt__16clCTaskInterface[];
@@ -455,7 +455,7 @@ void __ct__17clCSSceneAccoladeFv(void);
 
 
 /* The record panel's sprite set, as real classes: the constructor
- * (fn_80148A44) builds the member arrays itself and its exception table
+ * (HudResSet_ctor) builds the member arrays itself and its exception table
  * names their destructors. The shared headers game/types/ResTrio.h and
  * HudResSet.h still describe the same objects as raw byte arrays for the
  * units that have not been converted. */
@@ -1003,7 +1003,7 @@ void clCSResultChallenge::Draw() {
         this->counter->v14();
     }
     if (IsCardValid() == 1 && this->active == 1) {
-        fn_8014017C(this->f90);
+        ConfettiField_Draw(this->f90);
     }
     HudResSet_Draw(this->step.p);
     clCSModel_SetScreenPos(((VObjC *)this->m24.p), this->cx, this->cy);
@@ -1099,7 +1099,7 @@ void clCSResultChallenge::Update() {
         }
     }
     if (this->active == 1) {
-        fn_80140344(this->f90);
+        ConfettiField_Update(this->f90);
     }
     this->t += lbl_806D7C38;
 }
@@ -1268,7 +1268,7 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
 #pragma use_lmw_stmw reset
 
 clCSResultChallenge::~clCSResultChallenge() {
-    fn_80140810(f90, 1);
+    ConfettiField_dtor(f90, 1);
     ((VObjC *)counter)->vC();
     fn_801F8E54();
     ReleaseResource(0x16D8);

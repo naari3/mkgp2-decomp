@@ -1,5 +1,5 @@
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 
-void fn_801DAA84(void) {
+void LampTester_Draw(void) {
     SpriteHandle_DrawAllLayersThunk2();
 }

@@ -35,7 +35,7 @@ static inline bool IsSceneActive(FlowController *self) {
     return MnTaskManager_Find(self->owner, 100) != 0;
 }
 
-extern "C" void fn_801FD830(FlowController *self) {
+extern "C" void FlowSceneHost_UpdateScenes(FlowController *self) {
     bool active = IsSceneActive(self);
     if (!active) {
         if (g_cardErrorAction == 7) {

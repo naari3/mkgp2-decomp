@@ -3,6 +3,6 @@ typedef struct Obj {
     int f_8;
 } Obj;
 
-void fn_801DAB18(Obj *obj, int value) {
+void LampTester_Select(Obj *obj, int value) {
     obj->f_8 = value;
 }

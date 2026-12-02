@@ -7,7 +7,7 @@ M2C_UNK GXGetProjectionv(void *);
 M2C_UNK GXGetViewportv(void *);
 M2C_UNK GXGetScissor(void *, void *, void *, void *);
 
-void fn_801F6804(s8 *arg0) {
+void NamCamTexture_ctor(s8 *arg0) {
     *arg0 = 1;
     GXGetCullMode(arg0 + 4);
     GXGetProjectionv(arg0 + 8);

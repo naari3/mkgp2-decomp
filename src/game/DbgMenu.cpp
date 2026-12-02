@@ -218,9 +218,9 @@ static inline void fn_801695E0_Reordered(int a, int id, int b, float x, float y,
 #define fn_801695E0 fn_801695E0_Reordered
 #endif
 extern void fn_8020B234(void *p, int a);
-extern void fn_8020AF08(void *p, int flag);
-extern void fn_8020AFD4(void *p);
-extern unsigned char fn_8020B07C(void *p);
+extern void ItemShowcase_dtor(void *p, int flag);
+extern void ItemShowcase_Draw(void *p);
+extern unsigned char ItemShowcase_Update(void *p);
 extern SceneHdr *DbgScene05_TplTest2_Reset(SceneHdr *p);
 
 extern DbgMenuEntry DbgMenu_HandleInput_data_8041C920[];
@@ -2055,8 +2055,8 @@ unsigned char clHidaka_test13::Update()
     if (Pad0()->IsHeld(1) == 1) {
         return 1;
     }
-    if (obj != 0 && fn_8020B07C(obj)) {
-        fn_8020AF08(obj, 1);
+    if (obj != 0 && ItemShowcase_Update(obj)) {
+        ItemShowcase_dtor(obj, 1);
         obj = 0;
     }
     return 0;
@@ -2065,14 +2065,14 @@ unsigned char clHidaka_test13::Update()
 void clHidaka_test13::Draw()
 {
     if (obj != 0) {
-        fn_8020AFD4(obj);
+        ItemShowcase_Draw(obj);
     }
 }
 
 clHidaka_test13::~clHidaka_test13()
 {
     if (obj != 0) {
-        fn_8020AF08(obj, 1);
+        ItemShowcase_dtor(obj, 1);
         obj = 0;
     }
 }

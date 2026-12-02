@@ -27,7 +27,7 @@ void clStream_stop(int);
 void ClSound_PlayBgmStream(int,int);
 int fn_801932F8();
 void clStream_setVolume(int,int);
-void fn_8021A0D0(void *); void fn_8021A0DC(void *); void fn_8021A0B0(void *); void fn_80219FF4(void *);
+void FlashFx_FadeOut(void *); void FlashFx_Show(void *); void FlashFx_Hide(void *); void FlashFx_Restart(void *);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Stop(void *);
 HudChild *clCSSceneAccolade_Create(); HudChild *fn_80160238(); HudChild *clCSSceneCoinMilage_Create(); HudChild *fn_802253B0(); HudChild *clRsContinueGP_Create(); HudChild *fn_8015CB5C(int);
 void fn_801DC870(int); unsigned char has_title_changed();

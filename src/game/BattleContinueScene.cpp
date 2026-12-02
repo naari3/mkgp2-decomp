@@ -133,10 +133,10 @@ void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);
 void DebugPrintf(const char *fmt, ...);
-void fn_8024E244(CoinCounter *p, int flag);
-void fn_8024E094(CoinCounter *p);
-void fn_8024E05C(CoinCounter *p);
-void fn_8024E1DC(CoinCounter *p);
+void CoinCounter_dtor(CoinCounter *p, int flag);
+void CoinCounter_Draw(CoinCounter *p);
+void CoinCounter_Update(CoinCounter *p);
+void CoinCounter_Show(CoinCounter *p);
 PcbMode *PcbLink_GetInstance(void);
 void fn_801D1684(Panel *p);
 void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
@@ -277,7 +277,7 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
         waiter = 0;
     }
     if (counter) {
-        fn_8024E244(counter, 1);
+        CoinCounter_dtor(counter, 1);
         counter = 0;
     }
 }
@@ -348,7 +348,7 @@ void clRsContinueTaskBT::Select() {
                 }
             } else if (!noCred) {
                 lbl_806D17F0 = 0;
-                fn_8024E1DC(counter);
+                CoinCounter_Show(counter);
                 state = 6;
                 if (!active) {
                     ChoicePanel_Choose(detail, 0, 0);
@@ -494,7 +494,7 @@ void clRsContinueTaskBT::Update() {
         Confirm();
         break;
     case 6:
-        fn_8024E094(counter);
+        CoinCounter_Draw(counter);
         if (counter->done == 1) {
             state = 2;
         }
@@ -533,7 +533,7 @@ void clRsContinueTaskBT::Update() {
             ChoicePanel_Update(detail, in->dir, 0);
         }
     }
-    fn_8024E094(counter);
+    CoinCounter_Draw(counter);
     fn_801D1684(panel.p);
 }
 
@@ -546,7 +546,7 @@ void clRsContinueTaskBT::Draw() {
         ChoicePanel_Draw(detail);
     }
     if (counter) {
-        fn_8024E05C(counter);
+        CoinCounter_Update(counter);
     }
     {
         Panel *p = panel.p;

@@ -72,8 +72,8 @@ int MsgPopup_GetCurrent(void);
 int CardErr_CheckRead(int code);
 int CardErr_CheckEject(int code);
 CardInfo *clMnSetting_GetInstance(void);
-void fn_801FE588(CardInfo *info);
-void fn_801FE584(CardInfo *info);
+void clMnCardInfo_IncCardCheckCount(CardInfo *info);
+void clMnCardInfo_Reset(CardInfo *info);
 void DebugPrintf(const char *fmt, ...);
 void PlayerData_ResetForFlow(void);
 void MsgPopup_Open(int id);
@@ -196,8 +196,8 @@ void clMnCardT00::PrintCard() {
         sel = -1;
         switch (CardErr_CheckRead(Sci2Card_GetPrintErrorCode())) {
         case 0:
-            fn_801FE588(clMnSetting_GetInstance());
-            fn_801FE584(clMnSetting_GetInstance());
+            clMnCardInfo_IncCardCheckCount(clMnSetting_GetInstance());
+            clMnCardInfo_Reset(clMnSetting_GetInstance());
             this->result = 6;
             DebugPrintf("card read ok *************\n");
             break;
@@ -227,13 +227,13 @@ void clMnCardT00::PrintCard() {
         if (sel == -1) {
             break;
         }
-        fn_801FE588(clMnSetting_GetInstance());
+        clMnCardInfo_IncCardCheckCount(clMnSetting_GetInstance());
         voice = voices[sel * 2];
         if (clMnSetting_GetInstance()->printCount >= 3) {
             voice = voices[sel * 2 + 1];
         }
         PlayerData_ResetForFlow();
-        fn_801FE584(clMnSetting_GetInstance());
+        clMnCardInfo_Reset(clMnSetting_GetInstance());
         MsgPopup_Open(voice);
         TweenI_Set(this->fader, 0, 0x78, 0x78);
         this->result = 2;

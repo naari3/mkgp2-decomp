@@ -108,7 +108,7 @@ extern "C" void NamCamImage_Draw(NamCamImage *self) {
     NamCamFlow_data_804E52C0[2] = u1; NamCamFlow_data_804E52C0[3] = v0;
     NamCamFlow_data_804E52C0[4] = u1; NamCamFlow_data_804E52C0[5] = v1;
     NamCamFlow_data_804E52C0[6] = u0; NamCamFlow_data_804E52C0[7] = v1;
-    fn_801F6804(self->display.p);
+    NamCamTexture_ctor(self->display.p);
     fn_801F6588(0);
     GXSetZCompLoc(0);
     GXSetZMode(0, 7, 1);

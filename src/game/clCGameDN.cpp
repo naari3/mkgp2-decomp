@@ -831,7 +831,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 #endif
 unsigned char IsRaceStarted();
 
-void fn_80253FD8(void *, float);
+void HudManager_SetSpeed(void *, float);
 float CarObject_CalcSpeedRatio(void *);
 void fn_80253EBC(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
@@ -999,7 +999,7 @@ int clCGameDN::Update() {
         }
     }
     fn_802124FC((LandingGrid *)((JDCoins *)grid));
-    fn_80253FD8(hud, g_raceTimeRemaining);
+    HudManager_SetSpeed(hud, g_raceTimeRemaining);
     fn_80253EBC(hud, lbl_806DADA4 * CarObject_CalcSpeedRatio(car));
     fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(car));
     HUD_FrameUpdate(hud);
@@ -1081,8 +1081,8 @@ void clItemBoxManager_Draw(VObj *m);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void TransitionEffect_RenderPass(VObj *t, int pass);
-void fn_80253448(void *p, unsigned int color);
-void fn_802535D4(void *p);
+void HudManager_DrawMasked(void *p, unsigned int color);
+void HudManager_DrawAll(void *p);
 unsigned char IsCardValid(void);
 void HSD_StateInvalidate(int state);
 }
@@ -1137,7 +1137,7 @@ void clCGameDN::Draw() {
             Subsystem36c_DispatchPass4_Timed(env);
             TransitionEffect_RenderPass(GetTransition(), 2);
             TransitionEffect_RenderPass(GetTransition(), 4);
-            fn_80253448(hud, lbl_806DC1B0 | lbl_806DC190);
+            HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
             scene->Render();
         }
         int i;
@@ -1152,8 +1152,8 @@ void clCGameDN::Draw() {
                 }
             }
         }
-        fn_80253448(hud, lbl_806DC1B8);
-        fn_802535D4(hud);
+        HudManager_DrawMasked(hud, lbl_806DC1B8);
+        HudManager_DrawAll(hud);
         TransitionEffect_RenderPass(GetTransition(), 1);
         HSD_StateInvalidate(0x7F);
     }

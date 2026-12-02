@@ -719,8 +719,8 @@ extern void clDrawMan_Buckets_Reset(void *);
 extern void clDrawMan_EndFrame_NoOp(void *);
 extern void clItemBoxManager_Draw(void *);
 extern void SceneFog_Apply();
-extern void fn_80253448(void *, unsigned int);
-extern void fn_802535D4(void *);
+extern void HudManager_DrawMasked(void *, unsigned int);
+extern void HudManager_DrawAll(void *);
 extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -756,7 +756,7 @@ void clCGameRB::Draw() {
             KartItem_RenderPipelinedWithEffects(self->rival->car, 0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(lbl_806D10D0));
-            fn_80253448(self->hud, lbl_806DC190);
+            HudManager_DrawMasked(self->hud, lbl_806DC190);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
@@ -764,11 +764,11 @@ void clCGameRB::Draw() {
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 6);
-            fn_80253448(self->hud, lbl_806DC1B0 | lbl_806DC190);
+            HudManager_DrawMasked(self->hud, lbl_806DC1B0 | lbl_806DC190);
             self->scene->EndDraw();
         }
-        fn_80253448(self->hud, lbl_806DC1B8);
-        fn_802535D4(self->hud);
+        HudManager_DrawMasked(self->hud, lbl_806DC1B8);
+        HudManager_DrawAll(self->hud);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
         HSD_StateInvalidate(0x7F);
     }
@@ -837,7 +837,7 @@ extern void fn_8016C554(int);
 extern void SprSlot_ClearAll();
 extern unsigned char fn_80253C40(void *hud);
 extern void fn_80253C74(void *, int, int, int);
-extern void fn_80253FD8(void *hud, float v);
+extern void HudManager_SetSpeed(void *hud, float v);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_lakituStartAnimDone;
@@ -947,7 +947,7 @@ int clCGameRB::Update()
         }
     }
     SprSlot_ClearAll();
-    fn_80253FD8(self->hud, *(float *)&g_raceTimeRemaining);
+    HudManager_SetSpeed(self->hud, *(float *)&g_raceTimeRemaining);
     HUD_FrameUpdate(self->hud);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
     if (self->finished) {

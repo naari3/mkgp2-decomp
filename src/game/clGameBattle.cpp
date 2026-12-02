@@ -613,7 +613,7 @@ extern RefObject162 *VSMode_FrameUpdate_bss_806D12F8;
 
 void VoiceSystem_Shutdown();
 void fn_8016C634(void *, int);
-void fn_8020AF08(void *, int);
+void ItemShowcase_dtor(void *, int);
 void fn_80254134(void *, int);
 
 void Tachometer_Destroy();
@@ -636,7 +636,7 @@ clGameBattle::~clGameBattle() {
         }
         SetActiveCamera(0, 0);
         if (self->field34) {
-            fn_8020AF08(self->field34, 1);
+            ItemShowcase_dtor(self->field34, 1);
             self->field34 = 0;
         }
         ProcessSystemTick((int)"OK Prize free!");
@@ -821,8 +821,8 @@ unsigned char *SyncSlot_GetHostSend(void);
 void Race_PerFrameTickAndAudio(void);
 unsigned char Live_IsConnectReady(void);
 void LakituStart_SetCountdownHoldFrames(void *lakitu, int frames);
-unsigned char fn_8020B07C(void *overlay);
-void fn_8020AF08(void *overlay, int flag);
+unsigned char ItemShowcase_Update(void *overlay);
+void ItemShowcase_dtor(void *overlay, int flag);
 void race_result_handler(void *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(void *path);
 int CountPeersWithRole(int role);
@@ -889,12 +889,12 @@ void fn_801B12A0(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
-void fn_80253FD8(void *hud, float time);
+void HudManager_SetSpeed(void *hud, float time);
 float CarObject_CalcSpeedRatio(void *car);
 void fn_80253EBC(void *hud, float v);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
 void fn_80253EC0(void *hud, float v);
-void fn_80253EC4(void *hud, float v);
+void HudManager_SetLapScale(void *hud, float v);
 void fn_80253F2C(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
 void fn_80253E18(void *hud, int v);
@@ -1066,8 +1066,8 @@ int clGameBattle::Update()
         }
         VSMode_FrameUpdate_bss_806D1319 = 0;
     }
-    if (finalObject != 0 && fn_8020B07C(finalObject)) {
-        fn_8020AF08(finalObject, 1);
+    if (finalObject != 0 && ItemShowcase_Update(finalObject)) {
+        ItemShowcase_dtor(finalObject, 1);
         finalObject = 0;
     }
 
@@ -1391,10 +1391,10 @@ int clGameBattle::Update()
     Tachometer_RenderDigits();
     HitMessageOverlay_FrameUpdate();
     HUD_SetCurrentLap(hud, g_currentLap);
-    fn_80253FD8(hud, g_raceTimeRemaining);
+    HudManager_SetSpeed(hud, g_raceTimeRemaining);
     fn_80253EBC(hud, 100.0f * CarObject_CalcSpeedRatio(GetPlayerCarObject()));
     fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(GetPlayerCarObject()));
-    fn_80253EC4(hud, g_currentLapTime);
+    HudManager_SetLapScale(hud, g_currentLapTime);
     fn_80253F2C(hud, g_bestLapTime);
     HUD_SetRacePosition(hud, g_finalRacePosition);
     fn_80253E18(hud, g_playerRenderObj->coins);

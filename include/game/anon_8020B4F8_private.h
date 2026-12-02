@@ -44,7 +44,7 @@ void fn_802043B8(FlowSceneList *list, int id);
 int TweenI_GetValue(FlowFaderI *t);
 void TweenI_Set(FlowFaderI *t, int from, int to, short dur);
 FlowMgrInfo *clMnSetting_GetInstance(void);
-void fn_801FE554(FlowMgrInfo *mgr, PlayerData *pd);
+void clMnCardInfo_CopyName(FlowMgrInfo *mgr, PlayerData *pd);
 SceneBase *clMnCard_Create(void);
 SceneBase *clEzNamCam2_Create(int chara, int arg);
 void SpriteHandle_DrawAllLayersThunk2(void);

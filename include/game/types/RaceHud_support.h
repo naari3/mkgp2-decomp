@@ -105,7 +105,7 @@ void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
-void fn_8014017C(void *p);
+void ConfettiField_Draw(void *p);
 void TextRenderer_Draw(void *ctx, void *tm, int layer);
 void *TextRenderer_GetInstance(void);
 extern const float lbl_806D7C74;
@@ -118,7 +118,7 @@ extern const float lbl_806D7C8C;
 extern unsigned int dtor_80082960[];
 float Cosf_LUT_Wrap(float a);
 float Sinf_LUT_Wrap(float a);
-void fn_80140344(void *p);
+void ConfettiField_Update(void *p);
 int rand(void);
 extern unsigned int lbl_806D7C18;
 extern unsigned int lbl_806D7C28;
@@ -136,7 +136,7 @@ extern unsigned int lbl_806D7C94;
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 extern void __unexpected();
 void ReleaseResource(int id);
-void fn_80140810(void *p, int flag);
+void ConfettiField_dtor(void *p, int flag);
 extern void fn_801F8E54();
 extern unsigned int __vt__16clYTaskInterface[];
 extern unsigned int __vt__16clCTaskInterface[];
@@ -441,9 +441,9 @@ void Draw__19clCSResultChallengeFv(StepHolder *self);
 void Update__19clCSResultChallengeFv(StepHolder *self);
 struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
 #ifdef NON_MATCHING
-extern "C" HudResSet *fn_80148A44(HudResSet *set, int coins, int param, int ly);
+extern "C" HudResSet *HudResSet_ctor(HudResSet *set, int coins, int param, int ly);
 #else
-void fn_80148A44(void);
+void HudResSet_ctor(void);
 #endif
 void *dtor_8014917C(void *self, short flag);
 void Delete__19clCSResultChallengeFv(VObj *p);

@@ -20,9 +20,9 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
 +void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
  void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
--extern void fn_80140344();
+-extern void ConfettiField_Update();
 -extern void fn_80169468();
-+void fn_80140344(void *o);
++void ConfettiField_Update(void *o);
 +void fn_80169468(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
  extern unsigned int lbl_806D80D0;
  extern unsigned int lbl_806D8248;
@@ -622,7 +622,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    cmplwi r0, 0x0
 -    beq fn_80154304_L_801549B8
 -    lwz r3, 0x1ac(r29)
--    bl fn_80140344
+-    bl ConfettiField_Update
 -    fn_80154304_L_801549B8:
 -    lfs f1, 0xc(r29)
 -    lfs f0, lbl_806D8268(r2)
@@ -1265,7 +1265,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +        self->on1B0 = 0;
 +    }
 +    if (self->on1B0) {
-+        fn_80140344(self->obj1AC);
++        ConfettiField_Update(self->obj1AC);
 +    }
 +    if (self->t >= 1710.0f) {
 +        if (self->pair == 0) {

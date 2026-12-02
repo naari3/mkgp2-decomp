@@ -143,7 +143,7 @@ Rescue of anon_801FEBD8 / anon_80202148 / anon_80207324: correct VHolder<FlowFad
 ## c2_b5_80207324_20261105
 Source: Codex worker c2_b5_80207324_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 33 fn / 8244 B.
 
-Resume 1: an owned weak inline constructor can match objdiff 100% yet link at its caller emission position. fn_80202148 was emitted after __ct__9clMnLabelFiii, shifting the first five functions -0x38 with unchanged section sizes. An opt-in header declaration and genuine out-of-line ctor definition first in the assigned TU preserves exact text and restores source order. Add owned symbol placement checks; object matching percentages do not prove placement. Coordinator rebuild pending.
+Resume 1: an owned weak inline constructor can match objdiff 100% yet link at its caller emission position. FlowFaderF_ctor was emitted after __ct__9clMnLabelFiii, shifting the first five functions -0x38 with unchanged section sizes. An opt-in header declaration and genuine out-of-line ctor definition first in the assigned TU preserves exact text and restores source order. Add owned symbol placement checks; object matching percentages do not prove placement. Coordinator rebuild pending.
 
 ## c2_i3_80216568_20261105
 Source: Codex worker c2_i3_80216568_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 30 fn / 8312 B.
@@ -203,7 +203,7 @@ TU rescue: anon_802253EC uses canonical RTTI names clCSSceneNextRaceBT / clScene
 ## c2_i5_802253ec_20261105
 Source: Codex worker c2_i5_802253ec_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 25 fn / 7356 B.
 
-Rescue verification must check physical .text function order as well as symbol-level objdiff. ContinueScene individual text symbols were 100%, yet emitted in original source-definition order; main.elf placed fn_8024E05C at 8024D764. Explicit EH ordering cannot correct .text layout, and the linker sorts EH index by actual function address. Move strong definitions into target-address order, preserve inline helpers, and verify cumulative native offsets after weak-copy discard.
+Rescue verification must check physical .text function order as well as symbol-level objdiff. ContinueScene individual text symbols were 100%, yet emitted in original source-definition order; main.elf placed CoinCounter_Update at 8024D764. Explicit EH ordering cannot correct .text layout, and the linker sorts EH index by actual function address. Move strong definitions into target-address order, preserve inline helpers, and verify cumulative native offsets after weak-copy discard.
 
 ## c2_i11_dn_20261105
 Source: Codex worker c2_i11_dn_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 31 fn / 11788 B.
@@ -263,7 +263,7 @@ EnemyFace 8022BEB4 text/EH is exact but emitted clEFace3D __vt__9clCGameKP under
 ## c3_u7_8021bc44_20261105
 Source: Codex worker c3_u7_8021bc44_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-anon_8021BC44: NameEntry begins with KeyBoard (0x28), containing KeyVec<KeyGroup> at +4 through KeyVecMid/KeyVecBase. Replacing fake NameEntryHead/NameEntryBase inheritance with this canonical member layout restores six destructor guards: fn_8021BC44 100% text, Update 96.737625%. dtk rejects split at 8021C560 due reversed EH group; no native gain.
+anon_8021BC44: NameEntry begins with KeyBoard (0x28), containing KeyVec<KeyGroup> at +4 through KeyVecMid/KeyVecBase. Replacing fake NameEntryHead/NameEntryBase inheritance with this canonical member layout restores six destructor guards: clCSSceneAccoladeTA_dtor 100% text, Update 96.737625%. dtk rejects split at 8021C560 due reversed EH group; no native gain.
 
 ## c3_u12_8020007c_20261105
 Source: Codex worker c3_u12_8020007c_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 476 B.
@@ -303,7 +303,7 @@ c3_n8: Minimap Update 80218F5C cached resId web reaches target r30 only when its
 ## c3_u1_801baa88_20261105
 Source: Codex worker c3_u1_801baa88_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c3_u1 partial: fn_801BAA88.cpp is missing fn_801C1C14 in baseline. Native pointer assignments from external sdata2 constants into the shared keyboard table and sbss pointers emit exact 108-byte text; __declspec(section ".ctors") static function pointer gives exact 4-byte ctor entry. KeyBoard::Navigate 801BF09C matches exactly when vertical movement is expressed as explicit if (dx != 0) vert=0; else vert=btn==3 ? 1 : 0; replacing only with bool equality leaves extrwi instead of srwi. Same source form improves NameEntry::Update. TextNode::SetSpacing(int) inline member retaining this through spacing conversion/refresh removes three redundant loads (12 bytes), taking CardEntry ctor to exact size 2436 and 99.36781%; table-index and FP web residuals remain. Read all 64 target extabindex entries: no legal internal split among 66 boundaries; first conflict BAA88 etb132C4 vs BB6D4 etb131AC, last C1B78 etb13D94 vs C1EB4 etb13C90. No native gain or flag flip.
+c3_u1 partial: clFlowCard_Update.cpp is missing fn_801C1C14 in baseline. Native pointer assignments from external sdata2 constants into the shared keyboard table and sbss pointers emit exact 108-byte text; __declspec(section ".ctors") static function pointer gives exact 4-byte ctor entry. KeyBoard::Navigate 801BF09C matches exactly when vertical movement is expressed as explicit if (dx != 0) vert=0; else vert=btn==3 ? 1 : 0; replacing only with bool equality leaves extrwi instead of srwi. Same source form improves NameEntry::Update. TextNode::SetSpacing(int) inline member retaining this through spacing conversion/refresh removes three redundant loads (12 bytes), taking CardEntry ctor to exact size 2436 and 99.36781%; table-index and FP web residuals remain. Read all 64 target extabindex entries: no legal internal split among 66 boundaries; first conflict BAA88 etb132C4 vs BB6D4 etb131AC, last C1B78 etb13D94 vs C1EB4 etb13C90. No native gain or flag flip.
 
 ## c3_a1_astra_20261105
 Source: Codex worker c3_a1_astra_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -368,7 +368,7 @@ Coin mileage rescue: first-declared undefined derived virtual key suppresses clC
 ## c5_s17_fn801f8668_20261105
 Source: Codex worker c5_s17_fn801f8668_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 1108 B.
 
-fn_801FA310 becomes exact by declaring case-4 count then pointer at function scope before CardInput; fixes r29/r30 coloring without changing case-5 locals. All text/EH/jump-table sections 100%; full SHA-1 OK.
+clMnCardT0_Update becomes exact by declaring case-4 count then pointer at function scope before CardInput; fixes r29/r30 coloring without changing case-5 locals. All text/EH/jump-table sections 100%; full SHA-1 OK.
 
 ## c5_s14_anon80218b80_20261105
 Source: Codex worker c5_s14_anon80218b80_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 752 B.
@@ -498,7 +498,7 @@ c8_s38: clFlowEntry_Update 801BA380 matches native 804B text + 24B DELETEPOINTER
 ## c8_s42_20261105
 Source: Codex worker c8_s42_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 2180 B.
 
-c8_s42: Poll__14clFlowGpPleaseFv real new SelectClosing plus declared SelectTween array ctor bridged to fn_801CDA7C gives exact DELETEPOINTER EH. Put vt/sprite/delay in member initializer list before array construction. Call an inline Fade method before passing &p to list insertion: its this parameter preserves the cached pointer and original SP+10 p slot; open-coded field writes caused repeated stack pointer reloads. Update__14clFlowGpPleaseFv needs outer end local plus inline TickSelectEntries(node,end) for exact self/end/entry/node GPR partition. Decide__14clFlowRouletteFv compares float constant against (float)--countdown to match conversion before member store. All three GC/2.6 text/EH/index exact and source-linked full DOL SHA-1 OK.
+c8_s42: Poll__14clFlowGpPleaseFv real new SelectClosing plus declared SelectTween array ctor bridged to GpTween_ctor gives exact DELETEPOINTER EH. Put vt/sprite/delay in member initializer list before array construction. Call an inline Fade method before passing &p to list insertion: its this parameter preserves the cached pointer and original SP+10 p slot; open-coded field writes caused repeated stack pointer reloads. Update__14clFlowGpPleaseFv needs outer end local plus inline TickSelectEntries(node,end) for exact self/end/entry/node GPR partition. Decide__14clFlowRouletteFv compares float constant against (float)--countdown to match conversion before member store. All three GC/2.6 text/EH/index exact and source-linked full DOL SHA-1 OK.
 
 ## c8_s44_20261105
 Source: Codex worker c8_s44_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 2160 B.
@@ -598,7 +598,7 @@ RaceHud 80249054/80249130/80249274 native text/EH exact. Update input processing
 ## c8_s71_20261105
 Source: Codex worker c8_s71_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 472 B.
 
-fn_80247CFC float-list insert: inline RAII allocation guard + real placement new of float produces the target stack anchor (stw r1) and unreachable cleanup call without manual EH. Guard must die before the loop decrement. The guard first field is a pointer to the allocator/sentinel member (&list->last), not the list pointer or a node pointer: this distinction preserves the otherwise missing mr r0,r30. GC/2.6 with -use_lmw_stmw on matches the 176-byte primary function. Extra weak guard destructor EH discards cleanly at full link.
+DigitListMid_Init float-list insert: inline RAII allocation guard + real placement new of float produces the target stack anchor (stw r1) and unreachable cleanup call without manual EH. Guard must die before the loop decrement. The guard first field is a pointer to the allocator/sentinel member (&list->last), not the list pointer or a node pointer: this distinction preserves the otherwise missing mr r0,r30. GC/2.6 with -use_lmw_stmw on matches the 176-byte primary function. Extra weak guard destructor EH discards cleanly at full link.
 
 ## c9_L1_20261106
 Source: Codex worker c9_L1_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -898,7 +898,7 @@ c15_u64: ItemEffectImpact_TryArmInit target cross product is normalized projecte
 ## c15_u66_20261106
 Source: Codex worker c15_u66_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c15_u66 CardSetupFlowInitial fn_8024AD8C singleton: explicit int duration=lbl_806D1AB0 before state=2 in first service and receipt paths improves fresh93.29949 to95.878174, preserving788B and EH. Target li2/lwz/stw/li0 vs source lwz/li2/li0/stw remains in both blocks; inline BeginFade state helper and explicit short frames snapshot emit identical output. Primary EH raw176/index12 bytes exact, extra four weak dtor EH entries; anonymous @96/@97 bridges still absent. Remains NonMatching; fallback full DOL SHA1OK; zero native gain.
+c15_u66 CardSetupFlowInitial clRsCard_Initial singleton: explicit int duration=lbl_806D1AB0 before state=2 in first service and receipt paths improves fresh93.29949 to95.878174, preserving788B and EH. Target li2/lwz/stw/li0 vs source lwz/li2/li0/stw remains in both blocks; inline BeginFade state helper and explicit short frames snapshot emit identical output. Primary EH raw176/index12 bytes exact, extra four weak dtor EH entries; anonymous @96/@97 bridges still absent. Remains NonMatching; fallback full DOL SHA1OK; zero native gain.
 
 ## c16_u3_20261106
 Source: Codex worker c16_u3_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1278,7 +1278,7 @@ c18_u50: Update__14clFlowBtPleaseFv improves 97.993805 -> 99.990715; extab 95 ->
 ## c18_u108_20261107
 Source: Codex worker c18_u108_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c18_u108 fn_801FB778 retry improves96.139275->99.387184. Full SetPanelTextPosition/offset call expressions repair FP scheduling; addressing first group as p->pad+4 instead of raw (char*)p+4 prevents group-base CSE, removes4B and fixes allocation/EH r29/r30. Literal0.5f fixes center scratch homes. Inline StepSaveFade(self,input) fixes case6 input/fader r5/r4. Exact1436B and owned EH44/index12/data40 all100. Remaining final input read usesr3 instead ofr4 and delays kart load until after null check. Decl-before-input, direct Step, direct tail singleton argument and SetKartInput helper are invariant negatives. Single function remainsNM; full fallback DOL SHA1 OK, native gain0. No pool/range/bridge/flag edits.
+c18_u108 clMnCardT01_Update retry improves96.139275->99.387184. Full SetPanelTextPosition/offset call expressions repair FP scheduling; addressing first group as p->pad+4 instead of raw (char*)p+4 prevents group-base CSE, removes4B and fixes allocation/EH r29/r30. Literal0.5f fixes center scratch homes. Inline StepSaveFade(self,input) fixes case6 input/fader r5/r4. Exact1436B and owned EH44/index12/data40 all100. Remaining final input read usesr3 instead ofr4 and delays kart load until after null check. Decl-before-input, direct Step, direct tail singleton argument and SetKartInput helper are invariant negatives. Single function remainsNM; full fallback DOL SHA1 OK, native gain0. No pool/range/bridge/flag edits.
 
 ## c18_u90_20261107
 Source: Codex worker c18_u90_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1503,7 +1503,7 @@ c19_u58: fn_802128F4 resolves99.86264->100 with inline const KartRender::GetSpee
 ## c19_u62_20261107
 Source: Codex worker c19_u62_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1436 B.
 
-c19_u62 fn_801FB778 unlocks99.387184->100%. Actual fn801D9B70 second arg is unsigned char; correcting declaration alone is invariant. Receiver-only static inline UpdateKart(void *kart), with singleton lookup and dir!=0 normalization INSIDE helper, moves receiver load before null branch and gives singletonr4/kartr3 exactly. Prior two-argument helper/direct-expression negatives do not imply receiver-only boundary is closed. Text1436/EH44/index12/data40 all100. Existing alignment/EH settings reused, only Matching flag promoted. Source-linked ELF symbol and all owned ranges exact; full DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. +1native fn1436B.
+c19_u62 clMnCardT01_Update unlocks99.387184->100%. Actual fn801D9B70 second arg is unsigned char; correcting declaration alone is invariant. Receiver-only static inline UpdateKart(void *kart), with singleton lookup and dir!=0 normalization INSIDE helper, moves receiver load before null branch and gives singletonr4/kartr3 exactly. Prior two-argument helper/direct-expression negatives do not imply receiver-only boundary is closed. Text1436/EH44/index12/data40 all100. Existing alignment/EH settings reused, only Matching flag promoted. Source-linked ELF symbol and all owned ranges exact; full DOL SHA1ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. +1native fn1436B.
 
 ## c19_u72_20261107
 Source: Codex worker c19_u72_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1673,7 +1673,7 @@ c19_u213 PhysicsState_WallCollisionCheck 801ED0E8 fresh56.565422 ->63.242992 usi
 ## c19_u221_20261107
 Source: Codex worker c19_u221_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c19_u221 retry CardSetupFlowInitial fn_8024AD8C: restrict ownership of self plus state-before-duration snapshot makes both opening fade blocks exact, improving 95.878174 to97.96954 at same788B. Remaining target global-path li0,5/li3,1/stw lbl_806D19B8/lwz list versus source li0,5/li3,1/lwz list/stw lbl. Restricted inline BeginFade with unrestricted main regresses93.29949; unrestricted inline PrepareCardScene under restricted main stays97.96954. Best minimal source retained NonMatching. Owned raw EH176/index12 unchanged/exact; existing extra weak entries and anonymous EH symbols left unchanged. Single-function TU cannot use mechanism B. Full coordinator build DOL SHA1OK, fallback linked, zero native gain.
+c19_u221 retry CardSetupFlowInitial clRsCard_Initial: restrict ownership of self plus state-before-duration snapshot makes both opening fade blocks exact, improving 95.878174 to97.96954 at same788B. Remaining target global-path li0,5/li3,1/stw lbl_806D19B8/lwz list versus source li0,5/li3,1/lwz list/stw lbl. Restricted inline BeginFade with unrestricted main regresses93.29949; unrestricted inline PrepareCardScene under restricted main stays97.96954. Best minimal source retained NonMatching. Owned raw EH176/index12 unchanged/exact; existing extra weak entries and anonymous EH symbols left unchanged. Single-function TU cannot use mechanism B. Full coordinator build DOL SHA1OK, fallback linked, zero native gain.
 
 ## c19_u219_20261107
 Source: Codex worker c19_u219_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

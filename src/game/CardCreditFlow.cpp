@@ -10,7 +10,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
 }
 
 clMnCardRenew::~clMnCardRenew() {
-    CreditMgr_SetActiveSlot(0); CreditHud_SetActiveSlot(0); fn_8024E244(prompt,1);
+    CreditMgr_SetActiveSlot(0); CreditHud_SetActiveSlot(0); CoinCounter_dtor(prompt,1);
     if(text) FlowPanel_Destroy(text,1);
     if(choice) fn_80161F28(choice,1);
     if(mark) fn_8023CFE0(mark,1);
@@ -36,7 +36,7 @@ void clMnCardRenew::Select() {
             if(CreditMgr_GetCreditCount(this->slot)<=0) {
                 this->state=10; this->subState=4; this->timer=-1; fn_8023CFC8(this->mark);
             } else {
-                fn_8024E1DC(this->prompt); this->state=8;
+                CoinCounter_Show(this->prompt); this->state=8;
                 if(this->first) { this->first=0; this->timer=1201; }
             }
         } else {
@@ -210,7 +210,7 @@ void clMnCardRenew::Update() {
         break;
     }
     }
-    this->list.p->Update(); fn_8024E094(this->prompt);
+    this->list.p->Update(); CoinCounter_Draw(this->prompt);
     if(this->text) { fn_801D9B70(this->text,(oldState!=10 ? (unsigned char)pressed : 0) != 0); }
     if(this->choice) {
         if(this->state==5) ChoicePanel_Update(this->choice,in->dir,pressed);
@@ -223,7 +223,7 @@ void clMnCardRenew::Draw() {
     this->list.p->Draw();
     if(this->choice) ChoicePanel_Draw(this->choice);
     if(this->text) FlowPanel_Draw(this->text);
-    fn_8024E05C(this->prompt);
+    CoinCounter_Update(this->prompt);
     fn_8023CD54(this->mark);
 }
 

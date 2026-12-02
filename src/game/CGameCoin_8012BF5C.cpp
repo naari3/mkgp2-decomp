@@ -67,8 +67,8 @@ extern const float lbl_806D7150;
 extern unsigned int lbl_806D7154;
 extern unsigned int lbl_806D7158;
 extern void HSD_StateInvalidate(int);
-extern void fn_80253448(void *, unsigned int);
-extern void fn_802535D4(void *);
+extern void HudManager_DrawMasked(void *, unsigned int);
+extern void HudManager_DrawAll(void *);
 extern const unsigned int lbl_806DC1B8;
 extern void CObj_ApplyScissor(void *, void *);
 extern void CObj_ApplyViewport(void *, void *);
@@ -161,7 +161,7 @@ extern void fn_80182B50(void *, float, float);
 extern void fn_80192688(int, int);
 extern unsigned char fn_80253C40(void *);
 extern void fn_80253C74(void *, int, int, int);
-extern void fn_80253FD8(void *, float);
+extern void HudManager_SetSpeed(void *, float);
 extern unsigned char g_lakituStartAnimDone;
 extern struct InputState *g_pInputState;
 extern unsigned char g_raceEnded;
@@ -782,8 +782,8 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             self->scene->Render();
         }
     }
-    fn_80253448(self->hud, lbl_806DC1B8);
-    fn_802535D4(self->hud);
+    HudManager_DrawMasked(self->hud, lbl_806DC1B8);
+    HudManager_DrawAll(self->hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
     HSD_StateInvalidate(0x7F);
 }
@@ -1626,7 +1626,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
         }
     }
-    fn_80253FD8(self->hud, g_raceTimeRemaining);
+    HudManager_SetSpeed(self->hud, g_raceTimeRemaining);
     HUD_FrameUpdate(self->hud);
     {
         CoinVObj *transition = lbl_806D109C;

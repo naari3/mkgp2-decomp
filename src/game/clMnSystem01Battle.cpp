@@ -71,7 +71,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             }
             break;
         case 3:
-            fn_801FE554(clMnSetting_GetInstance(), pd);
+            clMnCardInfo_CopyName(clMnSetting_GetInstance(), pd);
             state = 4;
             break;
         case 4:

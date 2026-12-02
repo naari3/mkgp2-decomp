@@ -110,7 +110,7 @@ void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
-void fn_8014017C(void *p);
+void ConfettiField_Draw(void *p);
 void TextRenderer_Draw(void *ctx, void *tm, int layer);
 void *TextRenderer_GetInstance(void);
 extern const float lbl_806D7C74;
@@ -123,7 +123,7 @@ extern const float lbl_806D7C8C;
 extern unsigned int dtor_80082960[];
 float Cosf_LUT_Wrap(float a);
 float Sinf_LUT_Wrap(float a);
-void fn_80140344(void *p);
+void ConfettiField_Update(void *p);
 int rand(void);
 extern unsigned int lbl_806D7C18;
 extern unsigned int lbl_806D7C28;
@@ -141,7 +141,7 @@ extern unsigned int lbl_806D7C94;
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 extern void __unexpected();
 void ReleaseResource(int id);
-void fn_80140810(void *p, int flag);
+void ConfettiField_dtor(void *p, int flag);
 extern void fn_801F8E54();
 extern unsigned int __vt__16clYTaskInterface[];
 extern unsigned int __vt__16clCTaskInterface[];
@@ -463,7 +463,7 @@ void fn_80147CE8(void);
 void Draw__19clCSResultChallengeFv(StepHolder *self);
 void Update__19clCSResultChallengeFv(StepHolder *self);
 struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
-void fn_80148A44(void);
+void HudResSet_ctor(void);
 void *dtor_8014917C(void *self, short flag);
 void Delete__19clCSResultChallengeFv(VObj *p);
 void *fn_80149214(void *t);
@@ -1367,7 +1367,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         delete self->f8;
         delete self->fC;
         delete self->f10;
-        fn_80140810(self->f14, 1);
+        ConfettiField_dtor(self->f14, 1);
         fn_8023CFE0(self->f18, 1);
         if (self->f68 != 0) {
             delete self->f68;
@@ -1732,7 +1732,7 @@ void clCSSceneAccolade::Update() {
         break;
     }
     self->f8->v14();
-    fn_80140344(self->f14);
+    ConfettiField_Update(self->f14);
     if (self->f64 != 0) {
         Sprite_AdvanceAnim(self->f64, 0.0165f);
     }
@@ -1817,7 +1817,7 @@ void clCSSceneAccolade::Draw()
     fn_801678FC(0, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->f5C);
     if (self->f20 == 1) {
         self->f8->v1C();
-        fn_8014017C(self->f14);
+        ConfettiField_Draw(self->f14);
         if (self->state >= 11 && self->state <= 13 && self->f50 != 0) {
             Stop__16clCSPartsConquerFv(self->f50);
         }

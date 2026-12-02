@@ -139,7 +139,7 @@ as a reference and for local experiments only.
 
 ### Card flow keyboard storage and linker attributes
 
-In `game/fn_801BAA88.cpp`, the keyboard owns five key groups. Under GC/2.6,
+In `game/clFlowCard_Update.cpp`, the keyboard owns five key groups. Under GC/2.6,
 using the MSL vector storage as the base gives its destructor one allocation
 check. Deriving from the public vector adds another null check. Defining the
 wrapper destructor out of class after the four panel owners, with
@@ -156,6 +156,6 @@ external ownership changes. Without it the linked DOL grows by 32 bytes.
 
 Any near miss around an error string from MSL, or with hand-written
 `Ring` / `Vector` / `SharedPtr` / `length_error` helpers: fn_80204218
-(iterator temps), fn_801BF644 / fn_801BE170 (`vector::at`), WarpZoneVector,
+(iterator temps), fn_801BF644 / NameEntry_Update (`vector::at`), WarpZoneVector,
 the list code in clItemBoxManager.  Compile the real header with the element
 size of the target and compare (see the mangled-name mapping above).

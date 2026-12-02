@@ -342,7 +342,7 @@ int fn_80216960(int id);
 int fn_80216974(int id);
 int fn_80216988(int coins);
 MilageItem *fn_802169F4(int index);
-void fn_8021A0B0(void *fx);
+void FlashFx_Hide(void *fx);
 void ObjGroup_SetAlpha(ItemModel *m, float a);
 void ObjGroup_SetColor(ItemModel *m, float r, float g, float b, float a);
 void ObjGroup_SetRotation(ItemModel *m, float x, float y, float z);
@@ -1180,7 +1180,7 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     delete model;
     SetInput(0);
     ItemDisplay_Destroy();
-    fn_8021A0B0(lbl_806D1A60);
+    FlashFx_Hide(lbl_806D1A60);
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
 }
@@ -1821,7 +1821,7 @@ void clCSSceneCoinMilage::Update() {
             state = 8;
             done = 1;
             ItemDisplay_Stop(ItemDisplay_GetOrCreate());
-            fn_8021A0B0(lbl_806D1A60);
+            FlashFx_Hide(lbl_806D1A60);
         }
         break;
     case 8:

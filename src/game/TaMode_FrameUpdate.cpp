@@ -330,7 +330,7 @@ void SetActiveCamera(void *cam, int flag);
 #else /* this namespace declares SetActiveCamera with other types: a view of the same object */
 static inline void SetActiveCamera(void * a0, int a1) { ((void (*)(void *, int))&::SetActiveCamera)(a0, a1); }
 #endif
-void fn_8020AF08(void *p, int flag);
+void ItemShowcase_dtor(void *p, int flag);
 void ProcessSystemTick(const char *msg);
 void AI_SystemDtor(void *p, int flag);
 void fn_80208FE4(void *p, int flag);
@@ -801,10 +801,10 @@ int TaMode::FrameUpdate()
     }
     Tachometer_RenderDigits();
     HUD_SetCurrentLap(self->hud, tafu::g_currentLap);
-    fn_80253FD8(self->hud, tafu::g_raceTimeRemaining);
+    HudManager_SetSpeed(self->hud, tafu::g_raceTimeRemaining);
     fn_80253EBC(self->hud, 100.0f * CarObject_CalcSpeedRatio(tafu::g_carObjects[0]));
     fn_80253EC0(self->hud, KartItem_GetCurrentSpeedWithBonus(tafu::g_carObjects[0]));
-    fn_80253EC4(self->hud, tafu::g_currentLapTime);
+    HudManager_SetLapScale(self->hud, tafu::g_currentLapTime);
     fn_80253F2C(self->hud, tafu::g_bestLapTime);
     HUD_SetRacePosition(self->hud, tafu::g_finalRacePosition);
     fn_80253E18(self->hud, CarObject_GetRenderObj(tafu::g_carObjects[0])->coins);

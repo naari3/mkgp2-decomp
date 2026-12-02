@@ -27,7 +27,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
         lbl_806D12B0 = 0;
         state = 0;
     } else {
-        fn_801FE584(clMnSetting_GetInstance());
+        clMnCardInfo_Reset(clMnSetting_GetInstance());
         if (clMnSetting_GetInstance()->mode == 0) {
             g_ccClass = 2;
         }
@@ -129,7 +129,7 @@ void clMnSystem::StartTask(int st) {
             }
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
-            fn_801FE584(clMnSetting_GetInstance());
+            clMnCardInfo_Reset(clMnSetting_GetInstance());
             task = clCSSceneAttract_Create();
             break;
         case 1:

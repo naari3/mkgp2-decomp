@@ -17,7 +17,7 @@ int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditM
 void FlowPanel_Close(void *); int MsgPopup_GetCurrent();
 void fn_8023CFC8(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
 void *TextRenderer_GetInstance(); void TextRenderer_Draw(void *, void *, int);
-void ChoicePanel_Update(void *, int, int); void fn_8024E094(void *);
+void ChoicePanel_Update(void *, int, int); void CoinCounter_Draw(void *);
 void fn_801D9B70(void *, unsigned char); void SceneObj_Update(CoinPrompt *);
 }
 static inline void SetPanelTextPosition(TextManager *tm, float x, float y) {
@@ -57,7 +57,7 @@ extern const float lbl_806DA81C, lbl_806DA800;
 extern PlayerData g_playerData;
 int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
-void fn_8024E1DC(void *); void ChoicePanel_Choose(void *, int, int);
+void CoinCounter_Show(void *); void ChoicePanel_Choose(void *, int, int);
 void ChoicePanel_Close(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
 void *ItemDisplay_GetOrCreate(); void fn_8020AAD4(void *);
@@ -120,7 +120,7 @@ clMnCardT01::~clMnCardT01() {
     if (detail) {
         fn_80161F28(detail, 1);
     }
-    fn_8024E244(counter, 1);
+    CoinCounter_dtor(counter, 1);
     delete[] texts;
     CreditMgr_SetActiveSlot(0);
     CreditHud_SetActiveSlot(0);
@@ -164,7 +164,7 @@ void clMnCardT01::Select() {
             if (creditOnly) {
                 if (CreditMgr_GetCreditCount(2) <= 0) goto purchase;
             } else {
-                fn_8024E1DC(self->counter); self->state = 5;
+                CoinCounter_Show(self->counter); self->state = 5;
                 if (!creditOnly && !ready) {
                     if (self->retries < 1) {
                         self->retries++; self->timer = lbl_803BFF54[1] + 1;
@@ -286,15 +286,15 @@ void clMnCardT01::Update() {
         if (self->state == 5) ChoicePanel_Update(self->detail, 0, 0);
         else ChoicePanel_Update(self->detail, SINGLETON_INSTANCE(g_pInputState)->dir, 0);
     }
-    fn_8024E094(self->counter);
+    CoinCounter_Draw(self->counter);
     UpdateKart(self->window.p);
     SceneObj_Update(self->prompt.p);
 }
 
-extern "C" { void ChoicePanel_Draw(void *); void fn_8024E05C(void *); void FlowPanel_Draw(void *); void fn_8023CD54(void *); }
+extern "C" { void ChoicePanel_Draw(void *); void CoinCounter_Update(void *); void FlowPanel_Draw(void *); void fn_8023CD54(void *); }
 void clMnCardT01::Draw() {
     if (detail) ChoicePanel_Draw(detail);
-    if (counter) fn_8024E05C(counter);
+    if (counter) CoinCounter_Update(counter);
     FlowPanel_Draw(window.p);
     fn_8023CD54(prompt.p);
 }

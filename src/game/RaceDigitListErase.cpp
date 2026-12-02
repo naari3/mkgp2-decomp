@@ -7,7 +7,7 @@ static inline void UnlinkRange(RaceDigitNode *head, RaceDigitNode *last) {
     tail->next->prev = head->prev;
 }
 
-extern "C" RaceDigitIterator fn_80247B8C(RaceDigitList *self,
+extern "C" RaceDigitIterator DigitListBase_Erase(RaceDigitList *self,
         RaceDigitIterator first, RaceDigitIterator last) {
     if (first == last) return last;
     UnlinkRange(first.node, last.node);

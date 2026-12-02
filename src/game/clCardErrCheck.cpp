@@ -28,7 +28,7 @@ int Sci2Card_GetUnpackStatusCode(void);
 int Sci2Card_GetPrintErrorCode(void);
 }
 
-extern "C" bool fn_801FD924(FlowController *self) {
+extern "C" bool FlowSceneHost_HasEjectTask(FlowController *self) {
     return MnTaskManager_Find(self->owner, 100) != 0;
 }
 

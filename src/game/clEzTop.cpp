@@ -98,8 +98,8 @@ void fn_80209FA4(); void fn_801F9888();
 void fn_801F6494(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 void *fn_801F98CC(); void fn_80209FE8();
-void CreditHud_Draw(MenuDisplay *); void fn_80218B80(MenuDisplay *);
-void fn_80218D98(MenuDisplay *, int);
+void CreditHud_Draw(MenuDisplay *); void CreditHud_Update(MenuDisplay *);
+void CreditHud_dtor(MenuDisplay *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 int GetDisplayBufferIndex();
@@ -179,7 +179,7 @@ extern "C" clEzTop *fn_801F63A4() {
 }
 
 clEzTop::~clEzTop() {
-    fn_80218D98(display, 1);
+    CreditHud_dtor(display, 1);
     SetTimerModeEnabled(timer);
     SetCourseParams(cup, course, variant, round);
     int slot = VSMode_SeedRandomItemSequence(0, character, itemCount);
@@ -227,7 +227,7 @@ int clEzTop::Update() {
         scene->Destroy();
         scene = 0;
     }
-    fn_80218B80(display);
+    CreditHud_Update(display);
     return -2;
 }
 

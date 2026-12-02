@@ -178,7 +178,7 @@ extern int clStream_stop(int id);
 extern "C" {
 extern int g_cupId;
 extern void DebugPrintf(const char *fmt, ...);
-extern void fn_8014017C(void *p);
+extern void ConfettiField_Draw(void *p);
 extern void SpriteHandle_DrawSingleLayer(int i);
 }
 
@@ -255,7 +255,7 @@ struct ResultInner : ResultInnerBase {
 
 extern "C" {
 extern void Sprite_Destroy(void *s, int flag);
-extern void fn_80140810(void *p, int flag);
+extern void ConfettiField_dtor(void *p, int flag);
 extern void SpriteHandle_ResetAll(void);
 }
 
@@ -913,7 +913,7 @@ extern "C" {
 extern unsigned char SoundMgr_Play(int id);
 extern void Sprite_SetAnimTime(void *s, float time);
 extern unsigned char fn_8019FE78(void *s);
-extern void fn_80140344(void *p);
+extern void ConfettiField_Update(void *p);
 extern const float lbl_806D8678;
 extern const float lbl_806D8784;
 extern const float lbl_806D86F0;
@@ -964,7 +964,7 @@ extern void SpriteHandle_SetCornerAlpha(void *, int);
 extern void fn_8023CD24(CoinPrompt *, float, float);
 extern void fn_8023CCCC(CoinPrompt *, float, float);
 extern void SceneObj_Update(CoinPrompt *);
-extern void fn_8021A0B0(void *);
+extern void FlashFx_Hide(void *);
 extern void *lbl_806D1A60;
 extern const float lbl_806D87F8, lbl_806D8808, lbl_806D8810, lbl_806D8814;
 extern const float lbl_806D8820, lbl_806D8824, lbl_806D882C;

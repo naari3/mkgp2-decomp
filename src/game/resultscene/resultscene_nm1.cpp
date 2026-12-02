@@ -626,7 +626,7 @@ void clCSPartsGetTitle::Update() {
         s->alpha = s->timer / lbl_806D8808;
         if (s->timer >= lbl_806D8808) {
             s->state = 4;
-            fn_8021A0B0(lbl_806D1A60);
+            FlashFx_Hide(lbl_806D1A60);
         }
         break;
     case 4:
@@ -691,7 +691,7 @@ void clCSPartsGetTitle::Update() {
             SpriteHandle_SetActiveFlag(s->sprite, 0);
             s->state = 99;
             s->timer = lbl_806D87C8;
-            fn_8021A0B0(lbl_806D1A60);
+            FlashFx_Hide(lbl_806D1A60);
             RSSub_DeletePrompt(s);
             s->scale = lbl_806D8828;
         }

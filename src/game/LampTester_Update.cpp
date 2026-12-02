@@ -8,7 +8,7 @@ extern const float lbl_806DA254;
 extern const float lbl_806DA258;
 }
 
-extern "C" void fn_801DAAA4(char *self) {
+extern "C" void LampTester_Update(char *self) {
     ResCtrl rc;
 
     rc.resId = lbl_8039FCD0[*(int *)(self + 0x8)];

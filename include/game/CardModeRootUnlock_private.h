@@ -67,7 +67,7 @@ extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 void *Alloc(unsigned long size);
 FlowMgrInfo *clMnSetting_GetInstance(void);
-void fn_801FE584(FlowMgrInfo *mgr);
+void clMnCardInfo_Reset(FlowMgrInfo *mgr);
 CardConfig *RoundResult_GetInstance(FlowMgrInfo *mgr);
 DispFlags *PcbLink_GetInstance(void);
 void StatusOutput_Update(void *);

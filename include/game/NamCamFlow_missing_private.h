@@ -57,7 +57,7 @@ extern const float NamCamFlow_rodata_803BE3C4[4][2], NamCamFlow_rodata_803BE3E4[
 extern short NamCamFlow_data_804E52E0[8], NamCamFlow_data_804E52C0[16];
 extern short NamCamFlow_data_806D0010, NamCamFlow_data_806D0012;
 extern float NamCamFlow_data_806D0014;
-void fn_801F6804(void *);
+void NamCamTexture_ctor(void *);
 void fn_801F6588(int);
 void fn_801F6790(void *);
 void NamCam_TickCountdown(NamCamFlow *);

@@ -101,8 +101,8 @@ void PlayStats_AccumulatePlayTime(int);
 void *ItemDisplay_GetOrCreate();
 void ItemDisplay_Start(void *, int);
 void fn_8020AAD4(void *);
-void fn_801BDB60(SetupName *);
-void fn_801BE170(SetupName *);
+void NameEntry_Draw(SetupName *);
+void NameEntry_Update(SetupName *);
 void FlowPanel_Draw(PrintKart *);
 void HSD_StateInvalidate(int);
 void CardSession_AbortForService();
@@ -146,7 +146,7 @@ inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new SceneListImpl),
 
 void clRsCard::Draw() {
     if (!this->done) {
-        if (this->state == 4) fn_801BDB60(this->name);
+        if (this->state == 4) NameEntry_Draw(this->name);
         this->list.p->Draw();
         FlowPanel_Draw(this->kart.p);
         HSD_StateInvalidate(-1);
@@ -203,7 +203,7 @@ void clRsCard::Update() {
 
 extern "C" {
 void CardEntry_Update(SetupReceipt *);
-void fn_801BB940(SetupReceipt *, int);
+void CardEntry_dtor(SetupReceipt *, int);
 int Sci2Card_GetUnpackStatusCode();
 unsigned char Sci2Card_GetReceiptTestFlag();
 }
@@ -225,7 +225,7 @@ void clRsCard::Receipt() {
                 this->state = 6;
             }
         } else this->state = 13;
-        fn_801BB940(this->receipt, 1);
+        CardEntry_dtor(this->receipt, 1);
         this->receipt = 0;
     }
 }
@@ -264,7 +264,7 @@ void clRsCard::Result() {
 }
 
 void clRsCard::Name() {
-    fn_801BE170(this->name);
+    NameEntry_Update(this->name);
     if (this->name->Done() == 1) {
         FlowSceneList *list = this->list.p;
         MnTaskManager_Add(list, (FlowTask *)new clRsCardT1, 0);

@@ -32,8 +32,8 @@ void clDrawMan_Buckets_Dispatch(void *dm);
 void clDrawMan_Buckets_Reset(void *dm);
 void clDrawMan_EndFrame_NoOp(void *dm);
 void SceneFog_Apply(void);
-void fn_80253448(void *hud, unsigned int mask);
-void fn_802535D4(void *hud);
+void HudManager_DrawMasked(void *hud, unsigned int mask);
+void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 
 float BiribiriLand_Render_data_806CF5F0 = -20.0f;
@@ -202,8 +202,8 @@ void clCGamePC::Draw()
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
         ((struct BiribiriScene *)self->scene)->Draw();
     }
-    fn_80253448(self->hud, lbl_806DC1B8);
-    fn_802535D4(self->hud);
+    HudManager_DrawMasked(self->hud, lbl_806DC1B8);
+    HudManager_DrawAll(self->hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
     HSD_StateInvalidate(0x7f);
 }
@@ -306,7 +306,7 @@ unsigned char fn_80253C40(void *hud);
 void fn_80253C74(void *hud, int success, int text, int time);
 void fn_80253EBC(void *hud, float v);
 void fn_80253EC0(void *hud, float v);
-void fn_80253FD8(void *hud, float v);
+void HudManager_SetSpeed(void *hud, float v);
 void *memset(void *p, int c, unsigned long n);
 
 extern unsigned int g_weatherSystem;
@@ -427,7 +427,7 @@ int clCGamePC::Update()
             KartMovement_ResetOnTimeout(CarObject_GetRenderObj(self->car));
         }
     }
-    fn_80253FD8(self->hud, g_raceTimeRemaining);
+    HudManager_SetSpeed(self->hud, g_raceTimeRemaining);
     fn_80253EBC(self->hud, lbl_806D7344 * CarObject_CalcSpeedRatio(self->car));
     fn_80253EC0(self->hud, KartItem_GetCurrentSpeedWithBonus(self->car));
     HUD_FrameUpdate(self->hud);

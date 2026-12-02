@@ -170,7 +170,7 @@ struct MsgWindow {
     ~MsgWindow();
 };
 
-/* 0x10-byte credit counter (ctor fn_8024E2A4, dtor fn_8024E244). */
+/* 0x10-byte credit counter (ctor fn_8024E2A4, dtor CoinCounter_dtor). */
 struct CreditView {
     int x0;
     int x4;
@@ -248,9 +248,9 @@ void clFlowKart_SetupTextLayout(MsgWindow *w, int kind);
 void FlowPanel_Close(MsgWindow *w);
 void FlowPanel_Draw(MsgWindow *w);
 void fn_801D9B70(MsgWindow *w, bool held);
-void fn_8024E05C(CreditView *v);
-void fn_8024E094(CreditView *v);
-void fn_8024E1DC(CreditView *v);
+void CoinCounter_Update(CreditView *v);
+void CoinCounter_Draw(CreditView *v);
+void CoinCounter_Show(CreditView *v);
 void fn_802321F8(Fader *f);
 void clTimerDisp_SetTime(Fader *f, float b);
 void *ItemDisplay_GetOrCreate(void);
@@ -1404,7 +1404,7 @@ extern "C" const int lbl_80399E6C[4][3] = {
     { 0, 1, 2 }
 };
 /* decl: KeyGroup */
-/* KeyGroup of fn_801BAA88.cpp */
+/* KeyGroup of clFlowCard_Update.cpp */
 extern "C" const KeyGroup lbl_80399E9C[5] = {
     { { { 92, 388, 0x1909 }, { 92, 388, 0x190A } }, { 92, 388 }, 0x190D, { 0, 1, 2, 100 } },
     { { { 188, 388, 0x1909 }, { 188, 388, 0x190A } }, { 188, 388 }, 0x190F, { 3, 4, 100, 100 } },
@@ -1704,7 +1704,7 @@ extern const float lbl_806D9AA0;
 extern const float lbl_806D9AA4;
 extern const float lbl_806D9AA8;
 extern const float lbl_806D9AAC;
-void fn_801BEDF0(NameEntry *self);
+void NameEntry_BuildKeys(NameEntry *self);
 }
 
 
@@ -2454,7 +2454,7 @@ extern "C" void CoinWait_TickChoice(CoinWait *self) {
         CoinWait_Finish(self);
     } else if (self->panel->Choice() == 0) {
         if (CreditMgr_GetCreditCount(2) > 0) {
-            fn_8024E1DC(self->credit.p);
+            CoinCounter_Show(self->credit.p);
             self->state = 6;
             self->panel->state = 1;
             if (GetInput()) {
@@ -2565,7 +2565,7 @@ extern "C" void CoinWait_Update(CoinWait *self) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
     fn_801D9B70(self->msg.p, 0);
-    fn_8024E094(self->credit.p);
+    CoinCounter_Draw(self->credit.p);
 }
 
 CoinWait::~CoinWait() {
@@ -2580,7 +2580,7 @@ extern "C" void CoinWait_Draw(CoinWait *self) {
             ChoicePanel_Draw(self->panel.p);
         }
         FlowPanel_Draw(self->msg.p);
-        fn_8024E05C(self->credit.p);
+        CoinCounter_Update(self->credit.p);
     }
 }
 
@@ -3055,7 +3055,7 @@ extern "C" void CardBuy_TickChoice(CardBuy *self) {
         }
     } else if (self->panel->Choice() == 0) {
         if (CreditMgr_GetCreditCount(3) > 0) {
-            fn_8024E1DC(self->credit.p);
+            CoinCounter_Show(self->credit.p);
             self->panel->state = 1;
             if (GetInput()) {
                 SetInput(1);
@@ -3231,7 +3231,7 @@ extern "C" void CardBuy_Update(CardBuy *self) {
         if (self->state != 1) {
             ChoicePanel_Update(self->panel.p, 0, 0);
         }
-        fn_8024E094(self->credit.p);
+        CoinCounter_Draw(self->credit.p);
     }
     FlowTimer_Set(self->timeLeft);
 }
@@ -3250,7 +3250,7 @@ extern "C" void CardBuy_Draw(CardBuy *self) {
             ChoicePanel_Draw(self->panel.p);
         }
         FlowPanel_Draw(self->msg.p);
-        fn_8024E05C(self->credit.p);
+        CoinCounter_Update(self->credit.p);
     }
 }
 
@@ -3502,7 +3502,7 @@ extern "C" void CardEntry_Update(CardEntry *self) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
     fn_801D9B70(self->msg.p, GetInput()->held == 1);
-    fn_8024E094(self->credit.p);
+    CoinCounter_Draw(self->credit.p);
     if (self->withItems == 0) {
         FlowTimer_Set(self->timeLeft);
     } else {
@@ -3538,7 +3538,7 @@ extern "C" void CardEntry_Draw(CardEntry *self) {
     } else {
         ChoicePanel_Draw(self->panel.p);
         FlowPanel_Draw(self->msg.p);
-        fn_8024E05C(self->credit.p);
+        CoinCounter_Update(self->credit.p);
         for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
             (*it)->Render();
         }

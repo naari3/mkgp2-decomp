@@ -426,7 +426,7 @@ void fn_8002CFB8(int a, int b, int c, int d);
 void SetRumbleOutput(int a, int b);
 void fn_8019FEF4(void *spr);
 void FlowCoinDisplay_Show(int a);
-extern void fn_801F6804(void *p);
+extern void NamCamTexture_ctor(void *p);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
 extern struct TitleDB *lbl_806D10A0;
@@ -727,7 +727,7 @@ extern unsigned int lbl_806D823C;
 extern unsigned int lbl_806D8240;
 extern unsigned int lbl_806D8244;
 extern void fn_801F6790(void *p);
-void fn_80140810(void *p, int flag);
+void ConfettiField_dtor(void *p, int flag);
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
 void fn_80157940(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
 void fn_80157B38(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
@@ -736,7 +736,7 @@ void ItemEffectBus_ApplyItemEventSet(void *bus, int item, int a);
 void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
 void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
 void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
-void fn_80140344(void *o);
+void ConfettiField_Update(void *o);
 #ifdef __MWERKS__
 void fn_80169468(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
 #else
@@ -782,7 +782,7 @@ void fn_801F7E98(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
-void fn_8014017C(void *p);
+void ConfettiField_Draw(void *p);
 void __dt__18clItemBoxResponderFv(void *p, int flag);
 void fn_8013A6F8(void);
 void fn_80173CC4(void *o, int flag);
@@ -1356,7 +1356,7 @@ extern const int lbl_806D7F50[2];
 #include "game/types/ListNode.h"
 #include "game/types/ListIter.h"
 #include "game/types/List.h"
-extern "C" List *fn_8014E04C(List *self, short flag);
+extern "C" List *LayerList_dtor(List *self, short flag);
 
 /* TOP-END */
 
@@ -1831,7 +1831,7 @@ struct SceneCacheList {
 /* ---- formerly SceneCache_AcquireModel.c / SceneCache_AcquireACamera.c ---- */
 
 
-/* ---- formerly fn_8014E04C.cpp ---- */
+/* ---- formerly LayerList_dtor.cpp ---- */
 /*
  * 0x8014E04C..0x8014E0C4: list holder dtor.
  */
@@ -1841,7 +1841,7 @@ struct SceneCacheList {
 
 extern "C" {
 void MemoryManager_TimedFree(void *p);
-List *fn_8014E04C(List *self, short flag);
+List *LayerList_dtor(List *self, short flag);
 
 }
 
@@ -1997,7 +1997,7 @@ struct StatusEntry {
 
 
 struct NamCamTexture {
-    NamCamTexture() { fn_801F6804(this); }
+    NamCamTexture() { NamCamTexture_ctor(this); }
     ~NamCamTexture() {}
     char pad[0x4C];
 };
@@ -2733,7 +2733,7 @@ extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
 extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
 extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
-extern "C" List *fn_8014E04C(List *self, short flag);
+extern "C" List *LayerList_dtor(List *self, short flag);
 extern "C" void *clCSPartsSales_Create(int a);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSSceneAttract_Create(void);
@@ -2756,7 +2756,7 @@ extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
 extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSPartsSales_Create(int a);
-extern "C" List *fn_8014E04C(List *self, short flag);
+extern "C" List *LayerList_dtor(List *self, short flag);
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
 extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
 extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
@@ -2778,7 +2778,7 @@ extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
 extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSPartsSales_Create(int a);
-extern "C" List *fn_8014E04C(List *self, short flag);
+extern "C" List *LayerList_dtor(List *self, short flag);
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
 extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
 extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
@@ -3358,7 +3358,7 @@ inline void clCSPartsSales::Draw() {
         this->cam->End();
     }
     if (this->on1B0) {
-        fn_8014017C(this->obj1AC);
+        ConfettiField_Draw(this->obj1AC);
     }
     SpriteHandle_DrawSingleLayer(0);
     this->list->FlushAll();
@@ -3560,7 +3560,7 @@ inline void clCSPartsSales::Update() {
         this->on1B0 = 0;
     }
     if (this->on1B0) {
-        fn_80140344(this->obj1AC);
+        ConfettiField_Update(this->obj1AC);
     }
     if (this->t >= 1710.0f) {
         if (this->pair == 0) {
@@ -3672,7 +3672,7 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
                 fn_801579F0(&r, &o->objs, &p);
             }
         }
-        __destroy_arr(o->sub, (void *)fn_8014E04C, 0xc, 2);
+        __destroy_arr(o->sub, (void *)LayerList_dtor, 0xc, 2);
         ModelsDtor3(&o->models);
         ObjsDtor3(&o->objs);
         if (flag > 0) {
@@ -3703,7 +3703,7 @@ inline clCSPartsSales::~clCSPartsSales() {
         delete this->obj1A8;
     }
     if (this->obj1AC != 0) {
-        fn_80140810(this->obj1AC, 1);
+        ConfettiField_dtor(this->obj1AC, 1);
     }
     if (this->pair != 0) {
         delete this->pair;
@@ -3750,7 +3750,7 @@ inline void clCSPartsNintendo::Draw() {
     float proj[4][4];
     float view[3][4];
 
-    fn_801F6804(self->tlut);
+    NamCamTexture_ctor(self->tlut);
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
     GXSetZMode(0, 7, 1);
     GXSetZCompLoc(0);
@@ -3845,7 +3845,7 @@ inline void clCSPartsNamco::Draw() {
     float proj[4][4];
     float view[3][4];
 
-    fn_801F6804(self->tlut);
+    NamCamTexture_ctor(self->tlut);
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
     GXSetZMode(0, 7, 1);
     GXSetZCompLoc(0);
@@ -3892,7 +3892,7 @@ inline void clCSPartsNamco::Draw() {
         GXPosition2f32(left, bottom);
         GXTexCoord2f32(u0, u1);
     }
-    fn_801F6804(self->tlut);
+    NamCamTexture_ctor(self->tlut);
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
@@ -5625,7 +5625,7 @@ extern "C" void *clCSPartsSales_Create(int a) {
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
-extern "C" List *fn_8014E04C(List *self, short flag)
+extern "C" List *LayerList_dtor(List *self, short flag)
 {
     if (self) {
         if (self) {

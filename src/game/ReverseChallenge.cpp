@@ -123,8 +123,8 @@ void clDrawMan_EndFrame_NoOp(void *);
 void clDrawMan_Buckets_Dispatch(void *);
 void Subsystem36c_DispatchPass4_Timed(void *);
 void TransitionEffect_RenderPass(void *, int);
-void fn_80253448(void *, unsigned int);
-void fn_802535D4(void *);
+void HudManager_DrawMasked(void *, unsigned int);
+void HudManager_DrawAll(void *);
 void HSD_StateInvalidate(int);
 }
 
@@ -227,7 +227,7 @@ extern unsigned char fn_80253C40(void *hud);
 extern void fn_80253C74(void *hud, int won, int text, int time);
 extern void fn_80253EBC(void *hud, float v);
 extern void fn_80253EC0(void *hud, float v);
-extern void fn_80253FD8(void *hud, float v);
+extern void HudManager_SetSpeed(void *hud, float v);
 extern void *memset(void *p, int c, unsigned long n);
 
 extern unsigned int g_lakituStartAnimDone;
@@ -636,7 +636,7 @@ int clCGameWC::Update()
             }
         }
     }
-    fn_80253FD8(hud, RC_TIME);
+    HudManager_SetSpeed(hud, RC_TIME);
     fn_80253EBC(hud, RCF(lbl_806D4F68) * CarObject_CalcSpeedRatio(((RCCar *)car)));
     fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(((RCCar *)car)));
     HUD_FrameUpdate(hud);
@@ -693,18 +693,18 @@ void clCGameWC::Draw()
             Subsystem36c_DispatchPass2_Timed(environment);
             ItemObjectManager_Render();
             BananaField_Render(banana);
-            fn_80253448(hud, lbl_806DC190);
+            HudManager_DrawMasked(hud, lbl_806DC190);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(*(void **)&lbl_806D10AC));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(*(void **)&lbl_806D10AC));
             Subsystem36c_DispatchPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 4);
-            fn_80253448(hud, lbl_806DC1B0 | lbl_806DC190);
+            HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
             ((RevScene *)scene)->RenderTail();
         }
-        fn_80253448(hud, lbl_806DC1B8);
-        fn_802535D4(hud);
+        HudManager_DrawMasked(hud, lbl_806DC1B8);
+        HudManager_DrawAll(hud);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&lbl_806D109C), 1);
         HSD_StateInvalidate(0x7f);
     }

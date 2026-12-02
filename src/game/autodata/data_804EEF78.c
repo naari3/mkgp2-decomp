@@ -6,14 +6,14 @@
 #include "game/autodata.h"
 
 extern void __dt__12clRsContinueFv();
-extern void fn_80249E0C();
-extern void fn_80249E78();
-extern void fn_8024B0A0();
-extern void fn_8024B114();
-extern void fn_8024B544();
-extern void fn_8024B568();
+extern void clRsCard_Draw();
+extern void clRsCard_Update();
+extern void clRsCard_Destroy();
+extern void clRsCard_dtor();
+extern void clRsCardT1_Draw();
+extern void clRsCardT1_Update();
 extern void fn_8024BCDC();
-extern void fn_8024BE64();
+extern void clRsCardT1_Finish();
 extern void Finish__14clRsContinueBTFi();
 extern void Start__14clRsContinueBTFi();
 extern void Destroy__14clRsContinueBTFv();

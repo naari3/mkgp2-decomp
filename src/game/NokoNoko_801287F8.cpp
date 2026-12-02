@@ -176,8 +176,8 @@ void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
 void SpriteHandle_DrawSingleLayer(int arg);
 void SceneFog_Apply(void);
-void fn_80253448(void *hud, unsigned int mask);
-void fn_802535D4(void *hud);
+void HudManager_DrawMasked(void *hud, unsigned int mask);
+void HudManager_DrawAll(void *hud);
 extern VObj *lbl_806D109C;
 extern VObj *lbl_806D10AC;
 extern VObj *lbl_806D10D0;
@@ -463,7 +463,7 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Update(&a0, &a1); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void fn_80253FD8(void *, float);
+void HudManager_SetSpeed(void *, float);
 float CarObject_CalcSpeedRatio(void *);
 void fn_80253EBC(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
@@ -1108,7 +1108,7 @@ int clCGameDK::Update()
             }
         }
     }
-    fn_80253FD8(hud, g_raceTimeRemaining);
+    HudManager_SetSpeed(hud, g_raceTimeRemaining);
     fn_80253EBC(hud, lbl_806D70A4 * CarObject_CalcSpeedRatio(car));
     fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(car));
     HUD_FrameUpdate(hud);
@@ -1180,12 +1180,12 @@ void clCGameDK::Draw()
         Subsystem36c_DispatchPass4_Timed(self->env);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
-        fn_80253448(self->hud, lbl_806DC1B0 | lbl_806DC190);
+        HudManager_DrawMasked(self->hud, lbl_806DC1B0 | lbl_806DC190);
         SpriteHandle_DrawSingleLayer(1);
         self->scene->Draw();
     }
-    fn_80253448(self->hud, lbl_806DC1B8);
-    fn_802535D4(self->hud);
+    HudManager_DrawMasked(self->hud, lbl_806DC1B8);
+    HudManager_DrawAll(self->hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
     HSD_StateInvalidate(0x7f);
 }

@@ -21,7 +21,7 @@ extern int lbl_806D19C4;
 /* fakematch: natural decl is `extern int lbl_806D19C8[2];` (written by
  * anon_801FD320.cpp). The const view lets the scheduler hoist the fade
  * duration load above the `subState = N` store, as in the target
- * (fn_801FCBCC, fn_801FCD9C). */
+ * (clMnCardT02_Save, clMnCardT02_Eject). */
 extern const int lbl_806D19C8[2];
 extern PlayerData g_playerData;
 extern int g_currentSceneState;

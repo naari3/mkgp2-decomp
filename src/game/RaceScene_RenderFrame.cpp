@@ -79,9 +79,9 @@ void clDrawMan_EndFrame_NoOp(void *mgr);
 void clDrawMan_Buckets_Dispatch(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
 unsigned char IsRaceStarted(void);
-void fn_80253448(void *hud, unsigned int layers);
+void HudManager_DrawMasked(void *hud, unsigned int layers);
 void ItemSelect_DrawUIHelperIfActive(void *sel);
-void fn_8020AFD4(void *p);
+void ItemShowcase_Draw(void *p);
 void HSD_StateInvalidate(int mask);
 }
 
@@ -158,24 +158,24 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
             if (IsRaceStarted() == 1) {
-                fn_80253448(self->hud, lbl_806DC178);
+                HudManager_DrawMasked(self->hud, lbl_806DC178);
             }
-            fn_80253448(self->hud, lbl_806DC190 | lbl_806DC188 | lbl_806DC18C | lbl_806DC184 | lbl_806DC198 | lbl_806DC19C);
+            HudManager_DrawMasked(self->hud, lbl_806DC190 | lbl_806DC188 | lbl_806DC18C | lbl_806DC184 | lbl_806DC198 | lbl_806DC19C);
             if (g_currentLap < g_totalLaps + 1) {
                 ItemSelect_DrawUIHelperIfActive(g_itemSelects[lbl_806CF140]);
             }
-            fn_80253448(self->hud, lbl_806DC180 | lbl_806DC17C | lbl_806DC1A0 | lbl_806DC1A4 | lbl_806DC1AC |
+            HudManager_DrawMasked(self->hud, lbl_806DC180 | lbl_806DC17C | lbl_806DC1A0 | lbl_806DC1A4 | lbl_806DC1AC |
                                        lbl_806DC194 | lbl_806DC1B0 | lbl_806DC1B4);
-            fn_80253448(self->hud, lbl_806DC1A8);
+            HudManager_DrawMasked(self->hud, lbl_806DC1A8);
             TransitionEffect_RenderPass(Transition(), 2);
             TransitionEffect_RenderPass(Transition(), 4);
             TransitionEffect_RenderPass(Transition(), 6);
             self->camera->End();
         }
-        fn_80253448(self->hud, lbl_806DC1B8);
+        HudManager_DrawMasked(self->hud, lbl_806DC1B8);
         TransitionEffect_RenderPass(Transition(), 1);
         if (self->overlay != 0) {
-            fn_8020AFD4(self->overlay);
+            ItemShowcase_Draw(self->overlay);
         }
         HSD_StateInvalidate(0x7F);
     }

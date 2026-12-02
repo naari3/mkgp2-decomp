@@ -5,9 +5,9 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_801F9F04();
-extern void fn_801F9F54();
-extern void fn_801F9FEC();
+extern void clMnCard_Draw();
+extern void clMnCard_Update();
+extern void clMnCard_Destroy();
 extern void __dt__8clMnCardFv();
 extern char lbl_806D00C0[];
 extern char lbl_806D00C8[];

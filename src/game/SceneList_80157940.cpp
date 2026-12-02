@@ -64,7 +64,7 @@ struct ListNodeGuard {
 extern "C" {
 void MemoryManager_TimedFree(void *p);
 extern void __throw();
-extern void fn_801F7DAC();
+extern void LBuf_ctor();
 void HSD_StateInvalidate(int state);
 void SpriteHandle_DrawSingleLayer(int i);
 void PreviewModel_RenderLayer(int i);
