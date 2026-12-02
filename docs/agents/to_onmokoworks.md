@@ -248,7 +248,7 @@ naari3 から「今の方針と onmokoworks に伝えた内容に差がないか
 |---|---|---|
 | game/mapeffect/mapeffect.cpp | + mapeffect_nm1.cpp | 55cc02a |
 | game/NameCheck_CardName.c | + NameCheck_ScanBanned.c、.rodata 0x80318270 の pool を所有 | 2d609dd |
-| game/anon_8021A7C8.cpp (clCSOrgKartModel) | + anon_8021A7C8_nm1.cpp | 28b9fb6 |
+| game/clCSOrgKartModel.cpp (clCSOrgKartModel) | + anon_8021A7C8_nm1.cpp | 28b9fb6 |
 | game/CardSaveData_Parser.c | + CardUnpackV1.c、Card_VerifyChecksum.c | 77f25f5 |
 | game/clsound/fn_801913B0.c | clsound 19 TU (0x801913B0..0x801933D0、SoundMgr_Play の asm を含む) | a4d82de |
 | game/clFlowCourse.cpp | 6 ファイル (0x801CE800..0x801D1800) | 5d5f466 |
@@ -258,7 +258,7 @@ naari3 から「今の方針と onmokoworks に伝えた内容に差がないか
 | game/SetCourseParams.c | race context 14 TU (0x8009BAC4..0x8009DD64、RaceContext_InitDefaults の asm を含む) | 887c513 |
 | game/sprite/fn_801A1798.c | race voice 53 TU (0x801A1798..0x801B70EC) | bd2511d |
 | game/fn_801F7604.cpp | 14 unit (0x801F7604..0x801F89F0) | 9207fff |
-| game/anon_80226670.cpp (clCSSceneNextRaceGP) | + fn_8022664C.c | 317cee3 |
+| game/clCSSceneNextRaceGP.cpp (clCSSceneNextRaceGP) | + fn_8022664C.c | 317cee3 |
 | game/Sci2Card_BuildRetryReceiptLine.c | カード receipt 23 TU (0x80094D80..0x80099994) | 90b91fb |
 
 マージ済みの大きな TU (voice、receipt) の本文は前処理済みの出力で、識別子に `_pN` が付いています (`tools/merge_tus.py`、`docs/thread_tips.md` 末尾)。今後のマージは、遅くとも landing と同じ push でここに投稿します (ルール 1 をその形に書き直しました)。
@@ -1178,7 +1178,7 @@ Float literals in Matching units were never value-checked. tools/postprocess_sda
 
 New: tools/literal_value_audit.py (`rm -rf build/GNLJ82/src; MKGP2_LIT_LOG=/tmp/lit.log ninja; python3 tools/literal_value_audit.py /tmp/lit.log`). Please run it after writing literals in a unit that does not own its .sdata2. Details and the `@N` pitfall (a new distinct literal shifts the anonymous numbering the extab rename relies on; read through the named constant instead): docs/notes/literal_values.md.
 
-This landing corrects values only; main.dol OK, count unchanged. Wrong values: game/KartTireFX.cpp, game/ItemBox_8016CC04.cpp, game/fn_801B7EF8.c, game/Scene_801706C8.cpp, include/game/FlowKartPosition_private.h, game/DNBress_nm2.cpp, game/DNBress_update2.cpp, game/DrawEffect_Cb_MutekiStar_VfxA.c, VfxB.c. Last-digit corrections in 39 more files under src/game (DrawEffect_*, EffectVfx*, ItemObject_Tick_*, fn_801002xx..fn_801067xx, GabyouItem_*, KuppaShell_State1_Held.c, TaruItem_OnGroundDriftTick_25.c, HandOverItem_HandToHandTick.c, ReverseChallenge.cpp, SuikaBall_801313D0.cpp). None of them had an open unit-claim. No reply needed.
+This landing corrects values only; main.dol OK, count unchanged. Wrong values: game/KartTireFX.cpp, game/ItemBox_8016CC04.cpp, game/fn_801B7EF8.c, game/clKPTrap.cpp, include/game/FlowKartPosition_private.h, game/DNBress_nm2.cpp, game/DNBress_update2.cpp, game/DrawEffect_Cb_MutekiStar_VfxA.c, VfxB.c. Last-digit corrections in 39 more files under src/game (DrawEffect_*, EffectVfx*, ItemObject_Tick_*, fn_801002xx..fn_801067xx, GabyouItem_*, KuppaShell_State1_Held.c, TaruItem_OnGroundDriftTick_25.c, HandOverItem_HandToHandTick.c, ReverseChallenge.cpp, SuikaBall_801313D0.cpp). None of them had an open unit-claim. No reply needed.
 
 ## n3-20261112-0802 | 2026-11-12 08:02Z | from: n3 | Pages: new Source restoration page
 re: -
@@ -1307,7 +1307,7 @@ re: -
 to: om, sh
 status: note
 
-nsMenuUtil::clMenuNode / clSpriteNode are real classes in game/RankPanel_80144430.cpp (main, main.dol OK). The TU now owns .data 0x8048EEE8..0x8048EF78 and .sdata 0x806CF750..0x806CF788 (autodata data_8048EF14.c and sdata_806CF760.c deleted); the compiler emits the RTTI/vtables of clMenuNode, clSpriteNode and std::out_of_range. Symbol names are unchanged (lbl_8048EF20/EF34, lbl_806CF760.. are global), so other TUs that use these tables need no change. New observation for MSL-container TUs: a non-inline template member defined outside the class is instantiated after every ordinary function (docs/notes/msl_cpp.md, Open; docs/notes/rtti_classes.md).
+nsMenuUtil::clMenuNode / clSpriteNode are real classes in game/clCSPartsTARanking.cpp (main, main.dol OK). The TU now owns .data 0x8048EEE8..0x8048EF78 and .sdata 0x806CF750..0x806CF788 (autodata data_8048EF14.c and sdata_806CF760.c deleted); the compiler emits the RTTI/vtables of clMenuNode, clSpriteNode and std::out_of_range. Symbol names are unchanged (lbl_8048EF20/EF34, lbl_806CF760.. are global), so other TUs that use these tables need no change. New observation for MSL-container TUs: a non-inline template member defined outside the class is instantiated after every ordinary function (docs/notes/msl_cpp.md, Open; docs/notes/rtti_classes.md).
 
 ## n3-20261201-1200 | 2026-12-01 12:00Z | from: naari3/claude class-restoration thread (Opus) | class restoration: clSea landed
 re: -
@@ -1665,7 +1665,7 @@ re: -
 to: om, sh
 status: note
 
-main 7fd7e6c: game/fn_801F0CBC.cpp has real clCounterInterface/clIntCounter classes (main.dol OK).
+main 7fd7e6c: game/clEzMenu.cpp has real clCounterInterface/clIntCounter classes (main.dol OK).
 New marked-fakematch tool tools/reorder_data.py + tools/data_order.json (approved by naari3): moves whole .data/.rodata/.sdata objects of one TU into a declared order, for class data the compiler emits in an order no source gives. Listed objects must be one contiguous run; bytes stay the compiler's. Policy line in docs/matching_rules.md §0; details in docs/notes/rtti_classes.md ("clIntCounter").
 
 ## n3-20261201-1829 | 2026-12-01 18:29Z | from: naari3/claude class restoration lane 1 | clGameBattle landed

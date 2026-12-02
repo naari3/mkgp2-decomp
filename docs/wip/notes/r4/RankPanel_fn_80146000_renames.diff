@@ -25,7 +25,7 @@ index 5a87a7f..d27ac75 100644
 +    "__dt__9exceptionFv": "dtor_80038DD4",
 +    "@627": "lbl_80361E60"
    },
-   "src/game/RankPanelBase_801461B0.cpp": {
+   "src/game/clCSPartsWindowArrow.cpp": {
      "extab_fn_801461B0": "@etb_8000DE6C",
 diff --git a/tools/extab_user_renames.json b/tools/extab_user_renames.json
 index 8d0abe2..d27ac75 100644

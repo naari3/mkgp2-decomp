@@ -70,7 +70,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801F2400 | 99.48 | 5 | swap | after_call | const | r29->r30 r30->r29 | game/Menu801F0CC0.cpp |
 | SpecialFaceMesh_Dtor | 99.46 | 5 | swap | body | global | r30->r31 r31->r30 | game/SpecialFaceMesh_Dtor.cpp |
 | SoundDriver_GetOrCreate | 99.42 | 6 | swap | after_call | param | r30->r31 r31->r30 | game/clItemBoxManager_nm1.cpp |
-| fn_8018E538 | 99.42 | 12 | swap | after_call | const | r29->r30 r30->r29 | game/objview/fn_8018E538.cpp |
+| fn_8018E538 | 99.42 | 12 | swap | after_call | const | r29->r30 r30->r29 | game/objview/clRBShootingStar.cpp |
 | clItemBoxManager_Dtor | 99.37 | 7 | swap | body | address_calc | r28->r29 r29->r28 | game/clItemBoxManager.cpp |
 | fn_801F1AC8 | 99.22 | 8 | swap | body | const | r29->r30 r30->r29 | game/Menu801F0CC0.cpp |
 | fn_801F19C8 | 99.14 | 9 | swap | body | const | r29->r30 r30->r29 | game/Menu801F0CC0.cpp |
@@ -175,7 +175,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 |---|---|---|---|---|---|---|---|
 | fn_801D1890 | 99.99 | 3 | none | body | - |  | game/fn_801D1890.cpp |
 | fn_8017A68C | 99.98 | 1 | none | body | - |  | game/mapobject/fn_8017A68C.cpp |
-| fn_8016FE44 | 99.95 | 16 | none | body | - |  | game/Scene_8016FE44.cpp |
+| fn_8016FE44 | 99.95 | 16 | none | body | - |  | game/clKPThunder.cpp |
 | fn_80203224 | 99.75 | 4 remat | none | body | const |  | game/anon_8020314C_nm1.cpp |
 | EffectItemChainIndicator_Tick | 99.7 | 2 | none | body | address_calc |  | game/EffectItemChainIndicator_Tick.c |
 | fn_8015CD74 | 99.58 | 2 | none | loop | load |  | game/resultscene/resultscene.cpp |

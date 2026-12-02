@@ -299,7 +299,7 @@ Added working-note paragraph on vtable symbol sizes including inter-unit alignme
 ## r2_c11_20261111
 Source: Codex worker r2_c11_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clMRAirShip converted in game/objview/fn_801869F8.cpp: four source units merged, deferred reverse definitions, canonical clMapEffectParts base, compiler RTTI and vtable 80495BBC, SHA-1 unchanged. A Vec3f snapshot uses copy initialization before declaring its delta local to preserve the original integer copy and stack layout; assigning the same POD later in C++ instead emitted scalar FP loads/stores. Assertion helpers use literals so strings pool after compiler RTTI names. No new general compiler rule was traced.
+clMRAirShip converted in game/objview/clMRAirShip.cpp: four source units merged, deferred reverse definitions, canonical clMapEffectParts base, compiler RTTI and vtable 80495BBC, SHA-1 unchanged. A Vec3f snapshot uses copy initialization before declaring its delta local to preserve the original integer copy and stack layout; assigning the same POD later in C++ instead emitted scalar FP loads/stores. Assertion helpers use literals so strings pool after compiler RTTI names. No new general compiler rule was traced.
 
 ## r2_c17_20261111
 Source: Codex worker r2_c17_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -842,7 +842,7 @@ at 0xB0..0xC0; the old Draw/Update view had them shifted as `CupSlot` at
 
 ### nsMenuUtil::clMenuNode and clSpriteNode (GC/2.6, 2026-12-01)
 
-`game/RankPanel_80144430.cpp` (clCSPartsTARanking) now declares the row
+`game/clCSPartsTARanking.cpp` (clCSPartsTARanking) now declares the row
 classes `nsMenuUtil::clMenuNode` (sprite, delay, five tweens) and
 `clSpriteNode : clMenuNode` (resource id, layer, flip) and lets the compiler
 emit every table: the RTTI of clMenuNode, clSpriteNode, std::exception,
@@ -1613,7 +1613,7 @@ should explain other unreferenced class names at the end of a pool.
 
 ### clCGameDemoYI (GC/2.6, 2026-12-01)
 
-`src/game/anon_80210078.cpp` (was `CoinDemoScene : DemoBase` with a dummy
+`src/game/clCGameDemoYI.cpp` (was `CoinDemoScene : DemoBase` with a dummy
 key). Same recipe as clCGameDemoDN in the unit before it: base
 `clCGameDemo` from `game/types/clCGameDemoMR.h`, flags
 `-RTTI on -rostr -inline deferred,auto`, members in reverse address order.

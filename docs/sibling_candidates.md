@@ -13,7 +13,7 @@ AssocTree_FreeAll [game/AssocTree_FreeAll]  contains  STLContainer_DisposeRecurs
 RaceFlow_ResetState_FullColdInit [game/RaceFlow_ResetState_FullColdInit]  contains  ItemUse_ResetAllKartUseSlots (88 insns, src/game/RaceSys_8009BAC4.c:85)
 GabyouItem_Tick_HeldAndHoming_2Eto31 [game/GabyouItemHeld]  contains  fn_8010CC40 (396 insns, src/game/fn_8010CC40.c:40)
 fn_801893BC [game/nokonoko/fn_801893BC]  contains  fn_801891C4 (116 insns, src/game/nokonoko/fn_801891C4.c:6)
-fn_8018E538 [game/objview/fn_8018E538]  contains  fn_80197F24 (105 insns, src/game/objview/fn_80197F24.cpp:42)
+fn_8018E538 [game/objview/fn_8018E538]  contains  fn_80197F24 (105 insns, src/game/objview/clWCYukinko.cpp:42)
 KartMovement_CollisionUpdate [game/kartmove/KartMovement_CollisionUpdate]  contains  fn_8019A8A4 (70 insns, src/game/kartmove/fn_8019A8A4.c:40)
 KartMovement_Init [game/kartmove/carobject]  contains  fn_801E0C10 (235 insns, src/game/fn_801DEF94.cpp:471)
 KartMovement_Init [game/kartmove/carobject]  contains  fn_8019EC18 (222 insns, src/game/kartmove/carobject.cpp:193)

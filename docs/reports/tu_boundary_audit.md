@@ -233,11 +233,11 @@ Every TU between the first and last user of a shared private object was one TU. 
   - smallest merge for `fn_8017BCF8 [reg] 99.28%`: 9 TUs `game/mapobject/fn_8017ACBC.c` .. `game/mapobject/fn_8017BF90.cpp` (8 Matching)
 
 ### M27. 13 TUs 8017CE1C..8017FF10 (score 24.0)
-- **note: 12 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/mapobject/fn_8017CE1C.cpp, game/mapobject/fn_8017D660.cpp, game/coursescene/fn_8017E6A8.cpp, game/coursescene/fn_8017E750.cpp, game/coursescene/fn_8017E824.cpp, game/miyazakiconsole/fn_8017EB58.c**
-- TUs: `game/mapobject/fn_8017CE1C.cpp` (Matching), `game/mapobject/fn_8017D660.cpp` (Matching), `game/mapobject/fn_8017DF00.cpp` (NonMatching), `game/coursescene/fn_8017E6A8.cpp` (Matching), `game/coursescene/fn_8017E750.cpp` (Matching), `game/coursescene/fn_8017E824.cpp` (Matching), `game/miyazakiconsole/fn_8017EB58.c` (Matching), `game/miyazakiconsole/fn_8017EC90.cpp` (Matching), `game/miyazakiconsole/fn_8017F538.cpp` (Matching), `game/miyazakiconsole/fn_8017FAFC.cpp` (Matching), `game/miyazakiconsole/fn_8017FB5C.cpp` (Matching), `game/miyazakiconsole/fn_8017FCAC.cpp` (Matching), `game/miyazakiconsole/fn_8017FD68.cpp` (Matching)
+- **note: 12 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/mapobject/clMiyazaki.cpp, game/mapobject/fn_8017D660.cpp, game/coursescene/fn_8017E6A8.cpp, game/coursescene/fn_8017E750.cpp, game/coursescene/fn_8017E824.cpp, game/miyazakiconsole/fn_8017EB58.c**
+- TUs: `game/mapobject/clMiyazaki.cpp` (Matching), `game/mapobject/fn_8017D660.cpp` (Matching), `game/mapobject/fn_8017DF00.cpp` (NonMatching), `game/coursescene/fn_8017E6A8.cpp` (Matching), `game/coursescene/fn_8017E750.cpp` (Matching), `game/coursescene/fn_8017E824.cpp` (Matching), `game/miyazakiconsole/fn_8017EB58.c` (Matching), `game/miyazakiconsole/fn_8017EC90.cpp` (Matching), `game/miyazakiconsole/fn_8017F538.cpp` (Matching), `game/miyazakiconsole/fn_8017FAFC.cpp` (Matching), `game/miyazakiconsole/fn_8017FB5C.cpp` (Matching), `game/miyazakiconsole/fn_8017FCAC.cpp` (Matching), `game/miyazakiconsole/fn_8017FD68.cpp` (Matching)
 - evidence: 8 shared objects {".sdata2": 5, ".rodata": 3}, e.g. `lbl_80376220`, `lbl_80376B78`, `lbl_80376B88`, `lbl_806D9080`, `lbl_806D917C`, `lbl_806D9180`
 - not yet matching: 1: fn_8017DF00 [reg] 99.85%; touching the shared data: 1
-  - smallest merge for `fn_8017DF00 [reg] 99.85%`: 13 TUs `game/mapobject/fn_8017CE1C.cpp` .. `game/miyazakiconsole/fn_8017FD68.cpp` (12 Matching)
+  - smallest merge for `fn_8017DF00 [reg] 99.85%`: 13 TUs `game/mapobject/clMiyazaki.cpp` .. `game/miyazakiconsole/fn_8017FD68.cpp` (12 Matching)
 
 ### M28. 30 TUs 80181790..801868EC (score 24.0)
 - **note: 29 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/debugdraw/fn_80181790.c, game/debugdraw/fn_80181998.c, game/debugdraw/fn_80181B7C.c, game/debugdraw/fn_80181D28.c, game/curveutil/fn_80181EA4.c, game/curveutil/fn_80181F18.c**
@@ -260,10 +260,10 @@ Every TU between the first and last user of a shared private object was one TU. 
 
 ### M31. 4 TUs 8018E538..8018F088 (score 20.0)
 - **note: 2 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/objview/fn_8018ED1C.c, game/objview/fn_8018EDE0.cpp**
-- TUs: `game/objview/fn_8018E538.cpp` (NonMatching), `game/objview/fn_8018E6FC.cpp` (NonMatching), `game/objview/fn_8018ED1C.c` (Matching), `game/objview/fn_8018EDE0.cpp` (Matching)
+- TUs: `game/objview/clRBShootingStar.cpp` (NonMatching), `game/objview/fn_8018E6FC.cpp` (NonMatching), `game/objview/fn_8018ED1C.c` (Matching), `game/objview/fn_8018EDE0.cpp` (Matching)
 - evidence: 4 shared objects {".sdata2": 4}, e.g. `lbl_806D9440`, `lbl_806D9448`, `lbl_806D944C`, `lbl_806D9460`
 - not yet matching: 2: fn_8018E538 [reg] 99.42%, fn_8018E6FC [other] 99.07%; touching the shared data: 2
-  - smallest merge for `fn_8018E538 [reg] 99.42%`: 4 TUs `game/objview/fn_8018E538.cpp` .. `game/objview/fn_8018EDE0.cpp` (2 Matching)
+  - smallest merge for `fn_8018E538 [reg] 99.42%`: 4 TUs `game/objview/clRBShootingStar.cpp` .. `game/objview/fn_8018EDE0.cpp` (2 Matching)
 
 ### M32. 16 TUs 802044A4..80207E3C (score 20.0)
 - TUs: `game/anon_80204474_nm1.cpp` (Matching), `game/anon_80204474_part2.cpp` (Matching), `game/anon_80204474_nm2.cpp` (Matching), `game/anon_80204474_part3.cpp` (Matching), `game/anon_80204474_nm3.cpp` (Matching), `game/anon_80204474_part4.cpp` (Matching), `game/anon_80204474_nm4.cpp` (Matching), `game/anon_802052E0.cpp` (Matching), `game/anon_802052E0_nm1.cpp` (Matching), `game/anon_802052E0_tail.cpp` (Matching), `game/anon_80205DCC.cpp` (Matching), `game/anon_80205DCC_nm2.cpp` (Matching), `game/anon_80205DCC_m2.cpp` (Matching), `game/anon_80205DCC_m1.cpp` (Matching) ...
@@ -394,11 +394,11 @@ Every TU between the first and last user of a shared private object was one TU. 
 - not yet matching: none (already matched code); touching the shared data: 0
 
 ### M53. 4 TUs 801706C8..80170EE0 (score 12.0)
-- **note: 3 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/Scene_801706C8.cpp, game/Scene_801707FC.cpp, game/Scene_801709FC.cpp**
-- TUs: `game/Scene_801706C8.cpp` (Matching), `game/Scene_801707FC.cpp` (Matching), `game/Scene_801709FC.cpp` (Matching), `game/Scene_80170B5C.cpp` (NonMatching)
+- **note: 3 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/clKPTrap.cpp, game/Scene_801707FC.cpp, game/Scene_801709FC.cpp**
+- TUs: `game/clKPTrap.cpp` (Matching), `game/Scene_801707FC.cpp` (Matching), `game/Scene_801709FC.cpp` (Matching), `game/Scene_80170B5C.cpp` (NonMatching)
 - evidence: 4 shared objects {".sdata2": 3, ".rodata": 1}, e.g. `lbl_8036E674`, `lbl_806D8CD8`, `lbl_806D8CE0`, `lbl_806D8D08`
 - not yet matching: 1: fn_80170B5C [other] 99.08%; touching the shared data: 1
-  - smallest merge for `fn_80170B5C [other] 99.08%`: 4 TUs `game/Scene_801706C8.cpp` .. `game/Scene_80170B5C.cpp` (3 Matching)
+  - smallest merge for `fn_80170B5C [other] 99.08%`: 4 TUs `game/clKPTrap.cpp` .. `game/Scene_80170B5C.cpp` (3 Matching)
 
 ### M54. 6 TUs 801CCAAC..801CDDC4 (score 12.0)
 - **note: 5 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/fn_801CCAAC.cpp, game/fn_801CCD14.cpp, game/fn_801CCDA4.cpp, game/fn_801CCF2C.cpp, game/PanelCda40.cpp**
@@ -683,7 +683,7 @@ Unowned (auto_) data that only this TU's code uses. Add the range to the TU in s
 | O91 | `game/HomingMarkerUpdate.cpp` | NonMatching | .sdata2 | 806D8E10..806D8E14 | 1 | fn_80172948 [sched] 95.86% |  |
 | O92 | `game/mapeffect/mapeffect.cpp` | NonMatching | .sdata2 | 806D8E38..806D8E98 | 22 | fn_80179F60 [other] 99.15% |  |
 | O93 | `game/mapobject/fn_8017DF00.cpp` | NonMatching | .sdata2 | 806D9188..806D91AC | 7 | fn_8017DF00 [reg] 99.85% |  |
-| O94 | `game/objview/fn_8018E538.cpp` | NonMatching | .sdata2 | 806D9444..806D9448 | 1 | fn_8018E538 [reg] 99.42% |  |
+| O94 | `game/objview/clRBShootingStar.cpp` | NonMatching | .sdata2 | 806D9444..806D9448 | 1 | fn_8018E538 [reg] 99.42% |  |
 | O95 | `game/objview/fn_8018E6FC.cpp` | NonMatching | .sdata2 | 806D9450..806D945D | 2 | fn_8018E6FC [other] 99.07% |  |
 | O96 | `game/objview/fn_8018E6FC.cpp` | NonMatching | .sdata2 | 806D9464..806D9488 | 8 | fn_8018E6FC [other] 99.07% |  |
 | O97 | `game/objview/fn_8018F8A8.c` | NonMatching | .sdata2 | 806D9488..806D9490 | 2 | fn_8018F8A8 [sched] 99.05% |  |

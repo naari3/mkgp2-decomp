@@ -326,7 +326,7 @@ rlwimi $c, *, 0, 24, 31
 
 Refs: docs/regalloc_patterns.md#11
 
-`fn_80145E14` (60 insns, src/game/RankPanel_80144430.cpp:708)
+`fn_80145E14` (60 insns, src/game/clCSPartsTARanking.cpp:708)
 
 ```
   lfs f1, lbl_806D7B4C@sda21(r0)

@@ -86,7 +86,7 @@ struct RankingLights {
 };
 
 namespace nsMenuUtil {
-/* Defined in game/RankPanel_80144430.cpp (key function Update). */
+/* Defined in game/clCSPartsTARanking.cpp (key function Update). */
 class clMenuNode {
 public:
     clMenuNode(RankingSprite *p, int frames) : sprite(p), delay(frames), active(0), mode(0) {

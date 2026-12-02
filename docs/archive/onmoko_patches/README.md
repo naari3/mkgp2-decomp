@@ -86,7 +86,7 @@ From docs/reports/flip_hints.md. Verified on a throwaway branch off main: all fo
 | --- | --- | --- | --- | --- |
 | DNLensflare.patch | game/DNLensflare.cpp | #492 | unrenamed weak `__dt__16clMapEffectPartsFv` grows the DOL by 0x60 | rename it to dtor_8016A270, then flip |
 | anon_80214B3C.patch | game/anon_80214B3C.cpp | #495 | the TU emits vtable __vt__9clCGameYI (multiply-defined) | `virtual void _key();` key stub in CoinChallengeMode, then flip |
-| anon_80226670.patch | game/anon_80226670.cpp | #493 | emits vtable __vt__19clCSSceneNextRaceGP + unrenamed weak `__dt__9SceneBaseFv` | key stub + rename to dtor_8007D0D4, then flip |
+| anon_80226670.patch | game/clCSSceneNextRaceGP.cpp | #493 | emits vtable __vt__19clCSSceneNextRaceGP + unrenamed weak `__dt__9SceneBaseFv` | key stub + rename to dtor_8007D0D4, then flip |
 | STLContainer.patch | game/STLContainer.cpp | #2281 | CW puts __sinit last, the target has it first (text shifted 0x4C) | hand-written static init first + `.ctors` entry (fakematch), then flip |
 
 ## Pool / TU-merge patches (thread B, 2026-11-07)

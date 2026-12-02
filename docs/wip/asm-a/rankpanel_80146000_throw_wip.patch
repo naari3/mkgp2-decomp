@@ -1,7 +1,7 @@
-diff --git a/src/game/RankPanel_80144430.cpp b/src/game/RankPanel_80144430.cpp
+diff --git a/src/game/clCSPartsTARanking.cpp b/src/game/clCSPartsTARanking.cpp
 index 5179d40..507edf8 100644
---- a/src/game/RankPanel_80144430.cpp
-+++ b/src/game/RankPanel_80144430.cpp
+--- a/src/game/clCSPartsTARanking.cpp
++++ b/src/game/clCSPartsTARanking.cpp
 @@ -177,13 +177,13 @@ extern void ResCtrl_Init();
  void fn_8011FAFC(struct ResCtrl *ctrl, int layer);
  extern const float lbl_806D7B4C;
@@ -166,5 +166,5 @@ index 43fadb5..5cce833 100644
 +    "__dt__11AtExcStrRefFv": "dtor_80038E30",
 +    "__dt__11AtExceptionFv": "dtor_80038DD4"
    },
-   "src/game/RankPanelBase_801461B0.cpp": {
+   "src/game/clCSPartsWindowArrow.cpp": {
      "extab_fn_801461B0": "@etb_8000DE6C",

@@ -16,7 +16,7 @@ static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned c
 }
 
 namespace nsMenuUtil {
-/* Defined in game/RankPanel_80144430.cpp (key function Update). */
+/* Defined in game/clCSPartsTARanking.cpp (key function Update). */
 class clMenuNode {
 public:
     clMenuNode(CourseSprite *s, int d) : sprite(s), delay(d) {
@@ -39,7 +39,7 @@ public:
     unsigned char pad86[2]; /* spelled out: other ABIs would put a derived member here */
 };
 
-/* Defined in game/RankPanel_80144430.cpp. */
+/* Defined in game/clCSPartsTARanking.cpp. */
 class clSpriteNode : public clMenuNode {
 public:
     clSpriteNode(int id, float x, float size) : clMenuNode(0, 20) {

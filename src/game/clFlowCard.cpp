@@ -327,7 +327,7 @@ struct FadeTrack {
 };
 
 namespace nsMenuUtil {
-/* Keyed in game/RankPanel_80144430.cpp (Update). */
+/* Keyed in game/clCSPartsTARanking.cpp (Update). */
 struct clMenuNode {
     virtual ~clMenuNode() { delete sprite; }
     virtual void Update();

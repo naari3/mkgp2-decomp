@@ -6,15 +6,15 @@ index 7f0fe6a..c728ff5 100644
              Object(Matching, "game/anon_80218F40_exact3.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
              Object(NonMatching, "game/anon_8021B568_nm1.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
              Object(Matching, "game/anon_8021B568_exact2.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
--            Object(NonMatching, "game/anon_80226670.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
-+            Object(Matching, "game/anon_80226670.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
+-            Object(NonMatching, "game/clCSSceneNextRaceGP.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
++            Object(Matching, "game/clCSSceneNextRaceGP.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
              Object(Matching, "game/DNBress.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
              Object(Matching, "game/DNBress_nm1.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
              Object(Matching, "game/DNBress_tick.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], mw_version="GC/2.6"),
-diff --git a/src/game/anon_80226670.cpp b/src/game/anon_80226670.cpp
+diff --git a/src/game/clCSSceneNextRaceGP.cpp b/src/game/clCSSceneNextRaceGP.cpp
 index b0a9276..f1c621c 100644
---- a/src/game/anon_80226670.cpp
-+++ b/src/game/anon_80226670.cpp
+--- a/src/game/clCSSceneNextRaceGP.cpp
++++ b/src/game/clCSSceneNextRaceGP.cpp
 @@ -59,6 +59,7 @@ struct clCSSceneJoinMsg : SceneBase {
      int state;
      float time;

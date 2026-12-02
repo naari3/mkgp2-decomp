@@ -1377,7 +1377,7 @@
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "dtor_800869D0"
   },
-  "src/game/objview/fn_80196028.cpp": {
+  "src/game/objview/clWCBlossom.cpp": {
     "kEmitters": "global:lbl_8037D888",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "__dt__9GXChannelFv": "dtor_8007D9C4",
@@ -5276,7 +5276,7 @@
     "extab_fn_8011E31C": "@etb_8000BB14",
     "extabindex_fn_8011E31C": "@eti_800245B4"
   },
-  "src/game/anon_8020BD68.cpp": {
+  "src/game/clMnSystem01Single.cpp": {
     "__dt__20VHolder<10FlowFaderI>Fv": "dtor_801F2724",
     "__dt__20VHolder<10FlowFaderF>Fv": "dtor_801F4A80",
     "__dt__24VHolder<13FlowSceneList>Fv": "dtor_801F4B10",
@@ -5624,7 +5624,7 @@
     "@425": "@etb_80019DE8",
     "@426": "@eti_80029EF4"
   },
-  "src/game/anon_80210078.cpp": {
+  "src/game/clCGameDemoYI.cpp": {
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -5885,7 +5885,7 @@
     "__dt__10AnimSpriteFv": "Sprite_Destroy",
     "__dt__20OwnPtr<10AnimSprite>Fv": "dtor_8015E8AC"
   },
-  "src/game/anon_80218F40.cpp": {
+  "src/game/clCrsDisp.cpp": {
     "__dt__20VHolder<10FlowFaderI>Fv": "dtor_801F2724",
     "__dt__20VHolder<10FlowFaderF>Fv": "dtor_801F4A80",
     "__dt__24VHolder<13FlowSceneList>Fv": "dtor_801F4B10",
@@ -5960,7 +5960,7 @@
     "__dt__10AnimSpriteFv": "Sprite_Destroy",
     "__dt__20OwnPtr<10AnimSprite>Fv": "dtor_8015E8AC"
   },
-  "src/game/anon_8021A7C8.cpp": {
+  "src/game/clCSOrgKartModel.cpp": {
     "__nwa__FUl": "FUN_8003b120",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -6087,7 +6087,7 @@
     "@1521": "@etb_8001AF48",
     "@1522": "@eti_8002A3A4"
   },
-  "src/game/anon_8021ED88.cpp": {
+  "src/game/clCSSceneChangeSingle.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__vt__9FlowFader": "FlowFader_vtable_80419DC8",
@@ -6323,7 +6323,7 @@
     "@247": "lbl_804EDF30",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D0520"
   },
-  "src/game/anon_80226670.cpp": {
+  "src/game/clCSSceneNextRaceGP.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__vt__9FlowFader": "FlowFader_vtable_80419DC8",
@@ -7158,7 +7158,7 @@
     "@600": "@etb_8001BAD0",
     "@601": "@eti_8002A704"
   },
-  "src/game/RankPanel_80144430.cpp": {
+  "src/game/clCSPartsTARanking.cpp": {
     "__ct__18clCSPartsTARankingFv": "fn_801458B4",
     "__ct__18clCSPartsTARankingFiii": "fn_80145AF4",
     "Draw__18clCSPartsTARankingFv": "fn_80144430",
@@ -7241,7 +7241,7 @@
     "@882": "@etb_8000DE54",
     "@883": "@eti_80025274"
   },
-  "src/game/RankPanelBase_801461B0.cpp": {
+  "src/game/clCSPartsWindowArrow.cpp": {
     "extab_fn_801461B0": "@etb_8000DE6C",
     "extabindex_fn_801461B0": "@eti_80025298",
     "extab_fn_80146260": "@etb_8000DE74",
@@ -10141,7 +10141,7 @@
     "TireSprite_Draw__FP10TireSprite": "fn_8022ACE4",
     "TireSprite_Queue__FP10TireSprite": "fn_8022B150"
   },
-  "src/game/objview/fn_80197130.cpp": {
+  "src/game/objview/clWCSnow.cpp": {
     "@221": "global:lbl_8037DB08",
     "@223": "global:lbl_8037DB14",
     "@222": "global:data_80495F98_data_80496370",
@@ -10169,7 +10169,7 @@
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "__dt__9GXChannelFv": "dtor_8007D9C4"
   },
-  "src/game/objview/fn_80197F24.cpp": {
+  "src/game/objview/clWCYukinko.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "__dt__9GXChannelFv": "dtor_8007D9C4",
     "__ct__11clWCYukinkoFv": "fn_801987C4",
@@ -10874,7 +10874,7 @@
     "lbl_806D1920_p18": "lbl_806D1920",
     "s_fn_801EC3DC_ctor_p18": "s_fn_801EC3DC_ctor"
   },
-  "src/game/objview/fn_8018E538.cpp": {
+  "src/game/objview/clRBShootingStar.cpp": {
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "__dt__9GXChannelFv": "dtor_8007D9C4",
     "__nw__FUl": "Alloc",
@@ -11006,7 +11006,7 @@
     "@766": "@eti_800200CC",
     "@765": "@etb_80006838"
   },
-  "src/game/Scene_8016FE44.cpp": {
+  "src/game/clKPThunder.cpp": {
     "__ct__11clKPThunderFP11RenderJoint": "fn_80170544",
     "Update__11clKPThunderFv": "fn_801702E0",
     "Draw__11clKPThunderFv": "fn_8016FE44",
@@ -12016,7 +12016,7 @@
     "@1062": "@etb_80013F14",
     "@1063": "@eti_80027D94"
   },
-  "src/game/anon_80224ECC.cpp": {
+  "src/game/clCSSceneGetRace.cpp": {
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nw__FUl": "Alloc",
@@ -13232,7 +13232,7 @@
     "@24": "@etb_800082D8",
     "@25": "@eti_800211F4"
   },
-  "src/game/Sound_8016A2C0.cpp": {
+  "src/game/clDKFallSound.cpp": {
     "__ct__13clDKFallSoundFP12KiriJoint16A": "fn_8016A3D4",
     "Update__13clDKFallSoundFv": "fn_8016A2C0",
     "__RTTI__16clMapEffectParts": "data_80490FE0_data_806CF9F0",
@@ -13253,7 +13253,7 @@
     "@207": "@etb_80010244",
     "@208": "@eti_8002603C"
   },
-  "src/game/Scene_8016FC14.cpp": {
+  "src/game/clKPSekizou.cpp": {
     "__ct__11clKPSekizouFP8HSD_JObj": "fn_8016FD0C",
     "Update__11clKPSekizouFv": "fn_8016FC70",
     "Draw__11clKPSekizouFv": "fn_8016FC14",
@@ -13278,7 +13278,7 @@
     "@87": "@etb_800106B8",
     "@88": "@eti_800263B4"
   },
-  "src/game/Scene_801706C8.cpp": {
+  "src/game/clKPTrap.cpp": {
     "@189": "@etb_8001075C",
     "@190": "@eti_800263F0",
     "@247": "@etb_80010764",
@@ -13304,7 +13304,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/objview/fn_801869F8.cpp": {
+  "src/game/objview/clMRAirShip.cpp": {
     "lbl_80377030": "global:lbl_80377030",
     "lbl_803770C0": "global:lbl_803770C0",
     "lbl_8037712C": "global:lbl_8037712C",
@@ -13355,7 +13355,7 @@
     "@397": "@etb_80011C50",
     "@398": "@eti_80026D08"
   },
-  "src/game/bbox/fn_8018A32C.cpp": {
+  "src/game/bbox/clPacnflower.cpp": {
     "@105": "@etb_80011E04",
     "@106": "@eti_80026E40",
     "@172": "@etb_80011E0C",
@@ -13381,7 +13381,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/objview/fn_8018CD68.cpp": {
+  "src/game/objview/clPCFruit.cpp": {
     "@93": "@etb_80011E90",
     "@94": "@eti_80026ED0",
     "@116": "@etb_80011E98",
@@ -13409,7 +13409,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/objview/fn_8018D068.cpp": {
+  "src/game/objview/clPCGrass.cpp": {
     "__ct__9clPCGrassFv": "fn_8018D3E0",
     "Update__9clPCGrassFv": "fn_8018D0F4",
     "Draw__9clPCGrassFv": "fn_8018D068",
@@ -13438,7 +13438,7 @@
     "@244": "@etb_80011EF4",
     "@245": "@eti_80026F24"
   },
-  "src/game/Scene_8016D79C.cpp": {
+  "src/game/clKPCandle.cpp": {
     "@53": "@etb_80010530",
     "@54": "@eti_8002627C",
     "@58": "@etb_80010538",
@@ -13465,7 +13465,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/objview/fn_8018791C.cpp": {
+  "src/game/objview/clMRPukupuku.cpp": {
     "@59": "lbl_803773D4",
     "@60": "data_80491988_data_80495C00",
     "@61": "lbl_803773E4",
@@ -13848,7 +13848,7 @@
     "@554": "global:sdata_806CF750_data_8048F0B4",
     "taRankCurve": "RaceHud_80147470_rodata_803628A8"
   },
-  "src/game/objview/fn_80187754.cpp": {
+  "src/game/objview/clMRLightHouse.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
@@ -13952,7 +13952,7 @@
     "__dynamic_cast": "fn_80271340",
     "#align4": ".rodata"
   },
-  "src/game/fn_801B70EC.cpp": {
+  "src/game/clLiveTest.cpp": {
     "__ct__11clJobRunnerFv": "GameMode_BaseInit",
     "__dt__11clJobRunnerFv": "dtor_8002CDF4",
     "__ct__14DisplayContextFv": "DisplayContext_Init",
@@ -13976,7 +13976,7 @@
     "@130": "@etb_80012BC0",
     "@131": "@eti_80027848"
   },
-  "src/game/fn_801D3480.cpp": {
+  "src/game/clFlashViewer.cpp": {
     "@86": "@etb_80015204",
     "@139": "@etb_8001520C",
     "@143": "@etb_80015214",
@@ -14048,7 +14048,7 @@
     "SetTotalLaps__9clLapDispFi": "LapDisp_SetTotalLaps",
     "SetCurrentLap__9clLapDispFi": "LapDisp_SetCurrentLap"
   },
-  "src/game/fn_801B785C.cpp": {
+  "src/game/clFlowTitle.cpp": {
     "__ct__11clFlowTitleFv": "clFlowEntry_Init",
     "Update__11clFlowTitleFv": "fn_801B7894",
     "Draw__11clFlowTitleFv": "fn_801B785C",
@@ -14096,7 +14096,7 @@
     "@367": "@eti_8002B460",
     "__RTTI__16clCDispInterface": "data_804EEC98_data_806D08E0"
   },
-  "src/game/fn_801BA318.cpp": {
+  "src/game/clFlowEntry.cpp": {
     "__ct__11clFlowEntryFv": "clFlowTitle_Init",
     "Update__11clFlowEntryFv": "clFlowEntry_Update",
     "Draw__11clFlowEntryFv": "fn_801BA318",
@@ -14121,7 +14121,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/fn_801C2238.cpp": {
+  "src/game/clFlowClass.cpp": {
     "@275": "clFlowClass",
     "@277": "lbl_8039AA2C",
     "@276": "lbl_8049AA00",
@@ -14137,7 +14137,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/fn_801DA46C.cpp": {
+  "src/game/clFlowFigure.cpp": {
     "@60": "clFlowFigure",
     "@62": "lbl_8039FCC0",
     "@61": "lbl_8049BBFC",
@@ -14534,7 +14534,7 @@
     "@186": "extern:lbl_806D4FA0",
     "@187": "extern:lbl_806D4FA4"
   },
-  "src/game/Scene_8015B70C.cpp": {
+  "src/game/clCSSceneCourceAdj.cpp": {
     "@134": "@etb_8000F284",
     "@135": "@eti_800259AC",
     "@213": "@etb_8000F28C",
@@ -14766,13 +14766,13 @@
     "0x23EF23F1": "0x23EF23F1",
     "sRecordDigitTex": "sRecordDigitTex"
   },
-  "src/game/fn_801DAB20.cpp": {
+  "src/game/clAdjustment.cpp": {
     "__ct__12clAdjustmentFi": "fn_801DAB7C",
     "__dl__FPv": "MemoryManager_TimedFree",
     "resourceIds": "lbl_8039FCD0",
     "@21": "lbl_8039FCE0"
   },
-  "src/game/fn_801F0CBC.cpp": {
+  "src/game/clEzMenu.cpp": {
     "#preserve_comment": "1",
     "__sinit_fn_801F0CBC_cpp": "global:fn_801F27B4",
     "Draw__8clEzMenuFv": "fn_801F24E8",
@@ -14914,7 +14914,7 @@
     "__dt__12clIntCounterFv": "fn_801F26C8",
     "__dt__18clCounterInterfaceFv": "TweenInterp_VtableTrim"
   },
-  "src/game/fn_80245780.cpp": {
+  "src/game/clMslDisp.cpp": {
     "@15": "lbl_803EF658",
     "__ct__9clMslDispFv": "fn_802457E0",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -14970,7 +14970,7 @@
     "@425": "@etb_8000FA80",
     "@426": "@eti_80025C70"
   },
-  "src/game/Scene_801634C4.cpp": {
+  "src/game/clCSPartsPlayDemo.cpp": {
     "__vt__Q216clCSSceneAttract15clTaskInterface": "lbl_8048FF80",
     "__dt__Q216clCSSceneAttract15clTaskInterfaceFv": "dtor_801577D4",
     "__ct__12CourseLoaderFPvi": "fn_80164614",
@@ -14993,7 +14993,7 @@
     "@87": "@eti_80025CAC",
     "__RTTI__Q216clCSSceneAttract15clTaskInterface": "data_80490ACC_data_806CF970"
   },
-  "src/game/Scene_801636B4.cpp": {
+  "src/game/clCSScenePlayDemo.cpp": {
     "@76": "lbl_80369D4C",
     "@460": "lbl_80369D60",
     "@461": "sdata_806CF750_data_80490DEC",
@@ -15072,7 +15072,7 @@
     "@238": "@etb_80016AB0",
     "@239": "@eti_800289A0"
   },
-  "src/game/mapobject/fn_8017CE1C.cpp": {
+  "src/game/mapobject/clMiyazaki.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc",
     "Append__10clPathNodeFP10clPathNode": "fn_8017E750",

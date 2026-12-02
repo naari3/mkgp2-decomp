@@ -1077,7 +1077,7 @@
  },
  {
   "unit": "main/game/objview/fn_8018E538",
-  "src": "src/game/objview/fn_8018E538.cpp",
+  "src": "src/game/objview/clRBShootingStar.cpp",
   "obj": "game/objview/fn_8018E538",
   "fns": [
    [
