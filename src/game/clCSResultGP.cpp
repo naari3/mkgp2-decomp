@@ -54,9 +54,9 @@ extern "C" void fn_801493B0(CountList *self) {
 }
 
 void clCSResultGP::Draw() {
-    if (((Countdown *)f1C) != 0) {
-        if (Countdown_Tick(((Countdown *)f1C))) {
-            ((VObjC *)((Countdown *)f1C))->v14();
+    if (((Countdown *)countText) != 0) {
+        if (Countdown_Tick(((Countdown *)countText))) {
+            ((VObjC *)((Countdown *)countText))->v14();
         }
     }
 }
@@ -64,9 +64,9 @@ void clCSResultGP::Draw() {
 #pragma use_lmw_stmw on
 void clCSResultGP::Update() {
     int i;
-    if (this->f1C != 0 && this->f1C->count >= 2) {
-        this->f1C->vC();
-        this->f1C = 0;
+    if (this->countText != 0 && this->countText->count >= 2) {
+        this->countText->vC();
+        this->countText = 0;
     }
     if (this->on) {
         for (i = 0; i < 6; i++) {
@@ -187,10 +187,10 @@ void clCSResultGP::Update() {
             }
         }
     }
-    this->f24->v14();
-    this->f24->v18();
-    if (this->f1C != 0 && this->f1C->Idle()) {
-        this->f1C->Start();
+    this->gauge->v14();
+    this->gauge->v18();
+    if (this->countText != 0 && this->countText->Idle()) {
+        this->countText->Start();
     }
     this->t += 1.0f;
 }
@@ -198,8 +198,8 @@ void clCSResultGP::Update() {
 
 clCSResultGP::~clCSResultGP() {
     int i;
-    if (f1C != 0) f1C->vC();
-    delete f24;
+    if (countText != 0) countText->vC();
+    delete gauge;
     for (i = 0; i < 6; i++) {
         if (e[i].obj != 0) delete e[i].obj;
     }
@@ -209,10 +209,10 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
     t = lbl_806D7CE8;
-    f1C = (RecordCounter *)new CountText(ly, 0);
-    f24 = (VObj14 *)new CountGauge;
-    ((CountGauge *)f24)->SetKind(ly);
-    ((CountGauge *)f24)->Start();
+    countText = (RecordCounter *)new CountText(ly, 0);
+    gauge = (VObj14 *)new CountGauge;
+    ((CountGauge *)gauge)->SetKind(ly);
+    ((CountGauge *)gauge)->Start();
     f28 = 0;
     for (i = 0; i < 6; i++) {
         e[i].count = 0;

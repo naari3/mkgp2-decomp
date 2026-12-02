@@ -9,9 +9,9 @@ public:
     int layer;
     float t;
     unsigned char on;
-    RecordCounter *f1C;
+    RecordCounter *countText;
     int f20;
-    VObj14 *f24;
+    VObj14 *gauge;
     int f28;
     clCSResultGPEntry e[6];
     int highlight;
