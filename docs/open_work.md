@@ -381,6 +381,10 @@ Tried without result this round:
   were not needed (removed, c2f10c37c); the other 14 are.
 - fn_801D4DC0 checksum unroll pragmas: the plain `*raw++` loop is 86 lines
   off under 1.3.2 and 2.0 to 2.7 (152 under 1.2.5n); `raw[i]`: 97.
+- acsocket_nm2/3/4 `opt_lifetimes off`: without it, together with any of
+  the five natural staging-header forms, main.dol differs.
+- amcoin_nm2 `*(u8 *)&tmp.coinSetting`: `[tmp.coinSetting]`, `+`, `src[3]`,
+  `(int)` / `(u32)` casts: all differ.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
