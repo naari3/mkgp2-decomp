@@ -1403,7 +1403,11 @@ static inline void RivalRun_CopyVec(RRVec3 *dst, RRVec3 *src) {
     dst->z = src->z;
 }
 
-static inline void RivalRun_SetLane(RRPathFollower *f, int lane) {
+/* The follower comes in untyped: the conversion makes a copy of the pointer,
+ * so a caller that has already read f->lane reads it again here (as the
+ * target does in RivalRun_RivalTactics). */
+static inline void RivalRun_SetLane(void *follower, int lane) {
+    RRPathFollower *f = follower;
     if (lane >= 0 && lane < 3 && f->lane != lane) {
         f->lane = lane;
         f->needsSearch = 1;
@@ -1484,12 +1488,7 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         lane = f->lane;
         if (dist > lbl_806D73AC || dist < lbl_806D73B8) {
             if (self->laneCooldown == 0) {
-                /* fakematch (hand): RivalRun_SetLane(f, 1);
-                 * The natural form shares the lane load above with this test
-                 * (cmpwi r3,1); the target reloads 4(f) here, and the lane
-                 * load temp must stay a frontend CSE temp numbered above f
-                 * (regalloc_patterns §59). */
-                if (*(int *)((char *)f + 4) != 1) { f->lane = 1; f->needsSearch = 1; }
+                RivalRun_SetLane(f, 1);
                 self->laneCooldown = 120;
             }
         } else if (dist > lbl_806D738C) {

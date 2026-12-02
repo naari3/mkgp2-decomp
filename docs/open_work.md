@@ -1268,6 +1268,16 @@ Tried without result this round:
   velocity loads are expression temporaries coloured before `sz`. All 864
   declaration orders of half / s / p / v (every order inside s and v) were
   compiled out of tree: best 18 lines, the order of v never matters.
+  RivalRun_RivalTactics lane reload (LANDED, marker removed):
+  `RivalRun_SetLane` takes the follower as `void *` and converts it. The
+  converted pointer is a copy, so the inline's `f->lane` is not merged with
+  the caller's earlier read and the target's second `lwz` appears with
+  the plain call `RivalRun_SetLane(f, 1)`. Rule
+  `reload-is-inline-with-converted-pointer`; first thing to try on every
+  marker that uses a volatile read or a byte-offset access only to get a
+  repeated load. Side effect to expect: the unit's `@N` names shift
+  (tools/extab_user_renames.json), main.dol fails with identical sections
+  until they are renumbered.
   fn_80105CC4 `kind++; kind--`: only the order of `extsb r29` (kind) and
   `clrlwi r28` (sub) in the loop preheader differs without it. A
   `signed char` parameter is wrong (the target subtracts 3 from the raw
