@@ -191,15 +191,6 @@ struct AttractPanel {
     int blink;
 };
 
-struct TexFadePanel {
-    void *vt;
-    int state;
-    float t;
-    unsigned char alpha;
-    char padD[7];
-    char texObj[0x20];
-    char tlut[0x10];
-};
 
 
 
@@ -245,12 +236,6 @@ struct DemoPanel {
     VObjC *f8;
 };
 
-struct FadeTimer {
-    void *vt;
-    int state;
-    float t;
-    unsigned char alpha;
-};
 
 
 
@@ -280,11 +265,6 @@ struct Base {
     void *vt;
 };
 
-struct PalObj {
-    void *vt;
-    char pad4[0xC];
-    void *pal;
-};
 
 struct StateObj {
     void *vt;
@@ -1934,25 +1914,26 @@ public:
     virtual void Draw();
     virtual unsigned char IsDone();
     clCSPartsNintendo() {
-        f4 = 0;
-        f8 = 0.0f;
+        state = 0;
+        t = 0.0f;
         palette = 0;
         if (isJapanese() == 1) {
             TEXLoadPalette_Retry(&palette, (char *)lbl_803675D4);
         } else {
             TEXLoadPalette_Retry(&palette, (char *)lbl_803675EC);
         }
-        TEXBindPaletteEntry_RGB(palette, rgb, 0);
+        TEXBindPaletteEntry_RGB(palette, texObj, 0);
         if ((int)g_currentSceneState != 5) {
             SetSyncTarget(4);
         }
         fn_8002CFB8(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    int f4;
-    float f8;
-    int fC;
+    int state;
+    float t;
+    unsigned char alpha;
+    char padD[3];
     void *palette;
-    char rgb[0x20];
+    char texObj[0x20];
     NamCamTexture tex;
 };
 
@@ -1964,21 +1945,22 @@ public:
     virtual void Draw();
     virtual unsigned char IsDone();
     clCSPartsNamco() {
-        f4 = 0;
-        f8 = 0.0f;
+        state = 0;
+        t = 0.0f;
         palette = 0;
         if (isJapanese() == 1) {
             TEXLoadPalette_Retry(&palette, (char *)lbl_80367604);
         } else {
             TEXLoadPalette_Retry(&palette, (char *)lbl_80367618);
         }
-        TEXBindPaletteEntry_RGB(palette, rgb, 0);
+        TEXBindPaletteEntry_RGB(palette, texObj, 0);
     }
-    int f4;
-    float f8;
-    int fC;
+    int state;
+    float t;
+    unsigned char alpha;
+    char padD[3];
     void *palette;
-    char rgb[0x20];
+    char texObj[0x20];
     NamCamTexture tex;
 };
 
@@ -3670,11 +3652,10 @@ static inline void DropMenuInput(int drop) {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline void clCSPartsNintendo::Draw() {
-    TexFadePanel *self = (TexFadePanel *)this;
     float proj[4][4];
     float view[3][4];
 
-    NamCamTexture_ctor(self->tlut);
+    NamCamTexture_ctor(&tex);
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
     GXSetZMode(0, 7, 1);
     GXSetZCompLoc(0);
@@ -3696,9 +3677,9 @@ inline void clCSPartsNintendo::Draw() {
     GXSetTevOp(0, 1);
     GXSetTevOrder(0, 0, 0, 4);
     GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-    GXColorB color = {0xFF, 0xFF, 0xFF, self->alpha};
+    GXColorB color = {0xFF, 0xFF, 0xFF, alpha};
     GXSetChanMatColor(4, color);
-    GXLoadTexObj(self->texObj, 0);
+    GXLoadTexObj(texObj, 0);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
     GXSetVtxAttrFmt(0, 9, 0, 4, 0);
@@ -3721,38 +3702,35 @@ inline void clCSPartsNintendo::Draw() {
         GXPosition2f32(left, bottom);
         GXTexCoord2f32(u0, u1);
     }
-    GXSavedState_Restore(self->tlut);
+    GXSavedState_Restore(&tex);
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline unsigned char clCSPartsNintendo::IsDone() {
-    StateObj *o = (StateObj *)this;
-    return o->state == 9;
+    return state == 9;
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline void clCSPartsNintendo::Update() {
-    FadeTimer *o = (FadeTimer *)this;
-    if (o->state != 9) {
-        if (o->t < 30.0f) {
-            o->alpha = 255.0f * Saturate_Double(o->t / 30.0f, 0.0f, 1.0f);
-        } else if (o->t >= 90.0f) {
-            o->alpha = 255.0f * (1.0f - Saturate_Double((o->t - 90.0f) / 28.0f, 0.0f, 1.0f));
+    if (state != 9) {
+        if (t < 30.0f) {
+            alpha = 255.0f * Saturate_Double(t / 30.0f, 0.0f, 1.0f);
+        } else if (t >= 90.0f) {
+            alpha = 255.0f * (1.0f - Saturate_Double((t - 90.0f) / 28.0f, 0.0f, 1.0f));
         } else {
-            o->alpha = 0xFF;
+            alpha = 0xFF;
         }
-        o->t += 1.0f;
-        if (o->t >= 120.0f) {
-            o->state = 9;
+        t += 1.0f;
+        if (t >= 120.0f) {
+            state = 9;
         }
     }
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline clCSPartsNintendo::~clCSPartsNintendo() {
-    PalObj *self = (PalObj *)this;
-    if (self->pal != 0) {
-        TEXReleasePalette(&self->pal);
+    if (palette != 0) {
+        TEXReleasePalette(&palette);
     }
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
@@ -3765,11 +3743,10 @@ inline void clCSPartsNintendo::Release() {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline void clCSPartsNamco::Draw() {
-    TexFadePanel *self = (TexFadePanel *)this;
     float proj[4][4];
     float view[3][4];
 
-    NamCamTexture_ctor(self->tlut);
+    NamCamTexture_ctor(&tex);
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
     GXSetZMode(0, 7, 1);
     GXSetZCompLoc(0);
@@ -3791,9 +3768,9 @@ inline void clCSPartsNamco::Draw() {
     GXSetTevOp(0, 1);
     GXSetTevOrder(0, 0, 0, 4);
     GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-    GXColorB color = {0xFF, 0xFF, 0xFF, self->alpha};
+    GXColorB color = {0xFF, 0xFF, 0xFF, alpha};
     GXSetChanMatColor(4, color);
-    GXLoadTexObj(self->texObj, 0);
+    GXLoadTexObj(texObj, 0);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
     GXSetVtxAttrFmt(0, 9, 0, 4, 0);
@@ -3816,38 +3793,35 @@ inline void clCSPartsNamco::Draw() {
         GXPosition2f32(left, bottom);
         GXTexCoord2f32(u0, u1);
     }
-    NamCamTexture_ctor(self->tlut);
+    NamCamTexture_ctor(&tex);
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline unsigned char clCSPartsNamco::IsDone() {
-    StateObj *o = (StateObj *)this;
-    return o->state == 9;
+    return state == 9;
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline void clCSPartsNamco::Update() {
-    FadeTimer *o = (FadeTimer *)this;
-    if (o->state != 9) {
-        if (o->t < 30.0f) {
-            o->alpha = 255.0f * Saturate_Double(o->t / 30.0f, 0.0f, 1.0f);
-        } else if (o->t >= 90.0f) {
-            o->alpha = 255.0f * (1.0f - Saturate_Double((o->t - 90.0f) / 28.0f, 0.0f, 1.0f));
+    if (state != 9) {
+        if (t < 30.0f) {
+            alpha = 255.0f * Saturate_Double(t / 30.0f, 0.0f, 1.0f);
+        } else if (t >= 90.0f) {
+            alpha = 255.0f * (1.0f - Saturate_Double((t - 90.0f) / 28.0f, 0.0f, 1.0f));
         } else {
-            o->alpha = 0xFF;
+            alpha = 0xFF;
         }
-        o->t += 1.0f;
-        if (o->t >= 120.0f) {
-            o->state = 9;
+        t += 1.0f;
+        if (t >= 120.0f) {
+            state = 9;
         }
     }
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline clCSPartsNamco::~clCSPartsNamco() {
-    PalObj *self = (PalObj *)this;
-    if (self->pal != 0) {
-        TEXReleasePalette(&self->pal);
+    if (palette != 0) {
+        TEXReleasePalette(&palette);
     }
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
