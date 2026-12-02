@@ -614,6 +614,11 @@ Tried without result this round:
   through `const unsigned int *`, a local queue in Push or in the caller,
   Find's three declaration orders, Find walking `q`, `q[i]`, an `itemId`
   local: 74 to 187.
+- anon_80224ECC one-trip loop again, with 136 in mind: `DeleteSprite(spr)`,
+  `if (spr != 0)`, `if (spr) delete spr; spr = 0;`, an unconditional
+  `delete`: fn_80225124 46 to 48 lines, 2 instructions short (the 0 is not
+  hoisted into r31). A `Sprite *spr[1]` array was considered and dropped:
+  fn_8023F5B4's third argument is an enable flag, not a count.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
