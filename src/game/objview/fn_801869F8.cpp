@@ -78,8 +78,6 @@ static inline void CopyPoint(Vec3f *dst, const Vec3f *src) {
     dst->z = src->z;
 }
 clMRAirShip::clMRAirShip() {
-    const Path186Def *def;
-    int offset;
     int i;
     DebugPrintf(lbl_80377280);
     object = 0;
@@ -95,18 +93,18 @@ clMRAirShip::clMRAirShip() {
     }
     if (!name) return;
     object = new clNormal3D(name, 0);
-    paths = (AirShipPathState *)FUN_8003b120(0xa8);
-    def = lbl_803771DC;
-    for (i = 0, offset = 0; i < 2; i++, offset += sizeof(AirShipPathState), def++) {
-        (*(AirShipPathState *)((char *)paths + offset)).joint[0] = ResolveJointByName(object, def->joint[0]);
-        (*(AirShipPathState *)((char *)paths + offset)).joint[1] = ResolveJointByName(object, def->joint[1]);
-        (*(AirShipPathState *)((char *)paths + offset)).joint[2] = ResolveJointByName(object, def->joint[2]);
-        (*(AirShipPathState *)((char *)paths + offset)).joint[3] = ResolveJointByName(object, def->joint[3]);
-        (*(AirShipPathState *)((char *)paths + offset)).points = def->points;
-        (*(AirShipPathState *)((char *)paths + offset)).count = def->count;
-        (*(AirShipPathState *)((char *)paths + offset)).index = 0;
-        (*(AirShipPathState *)((char *)paths + offset)).time = 0.0f;
-        AirShipPathState *p = &(*(AirShipPathState *)((char *)paths + offset));
+    paths = (AirShipPathState *)FUN_8003b120(2 * sizeof(*paths));
+    for (i = 0; i < 2; i++) {
+        const Path186Def *def = &lbl_803771DC[i];
+        paths[i].joint[0] = ResolveJointByName(object, def->joint[0]);
+        paths[i].joint[1] = ResolveJointByName(object, def->joint[1]);
+        paths[i].joint[2] = ResolveJointByName(object, def->joint[2]);
+        paths[i].joint[3] = ResolveJointByName(object, def->joint[3]);
+        paths[i].points = def->points;
+        paths[i].count = def->count;
+        paths[i].index = 0;
+        paths[i].time = 0.0f;
+        AirShipPathState *p = &paths[i];
         for (int control = 0; control < 3; control++) {
             Vec3f *v = CyclicPoint(p, p->count, p->index + control);
             CopyPoint(&p->control[control], v);
@@ -117,8 +115,8 @@ clMRAirShip::clMRAirShip() {
         p->control[2].x = 0.5f * (p->control[1].x+p->control[2].x);
         p->control[2].y = 0.5f * (p->control[1].y+p->control[2].y);
         p->control[2].z = 0.5f * (p->control[1].z+p->control[2].z);
-        CopyPoint(&(*(AirShipPathState *)((char *)paths + offset)).position, &(*(AirShipPathState *)((char *)paths + offset)).control[0]);
-        (*(AirShipPathState *)((char *)paths + offset)).yaw = 0.0f;
+        CopyPoint(&paths[i].position, &paths[i].control[0]);
+        paths[i].yaw = 0.0f;
     }
 }
 
