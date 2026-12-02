@@ -468,6 +468,7 @@
     "@eti_8001FBBC": "@eti_8001FBBC"
   },
   "src/game/clItemBox_StepFn_Bobbing.c": {
+    "Bobbing__9clItemBoxFv": "clItemBox_StepFn_Bobbing",
     "extab_clItemBox_StepFn_Bobbing": "@etb_80007B9C",
     "extabindex_clItemBox_StepFn_Bobbing": "@eti_80020BE8"
   },
