@@ -4780,7 +4780,8 @@ RaceContextSlot SetCourseParams_bss_805AC6CC[128];
 RankEntry SetCourseParams_bss_805B24CC[2][5];          /* best five per round length */
 volatile LatestResult RaceResult_StoreLatest_bss_805B256C;
 unsigned char SetCourseParams_bss_805B2580[0x20000]; /* four 0x8000 banks */
-unsigned char g_playerData[0x1DC];
+#include "game/types/PlayerData.h"
+PlayerData g_playerData;
 unsigned char SetCourseParams_bss_805D275C[0x1DC];
 unsigned char RaceSlot_ResetAll_bss_805D2938[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot SetCourseParams_bss_805D2948[8];
@@ -4933,8 +4934,8 @@ clGame::clGame() {
     g_humanPlayerCount = -1;
     g_consecutiveWinsTier = 0;
     lbl_806CF12C = -1;
-    memset(g_playerData, 0, 0x1DC);
-    fn_801D7610(g_playerData, 1);
+    memset(&g_playerData, 0, 0x1DC);
+    fn_801D7610(&g_playerData, 1);
     fn_8018CC64();
     TitleTracker_GetOrCreateSingleton();
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
@@ -5072,8 +5073,8 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 #pragma opt_dead_assignments off
 void RaceFlow_ResetState_FullColdInit(void)
 {
-    memset(g_playerData, 0, 0x1DC);
-    fn_801D7610(g_playerData, 1);
+    memset(&g_playerData, 0, 0x1DC);
+    fn_801D7610(&g_playerData, 1);
     ResetCourseRanks(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
     fn_8018CC64();
 
@@ -5108,8 +5109,8 @@ extern void fn_801D7610(void *playerData, int flag);
 
 void PlayerData_ResetForFlow(void)
 {
-    memset(g_playerData, 0, 0x1DC);
-    fn_801D7610(g_playerData, 1);
+    memset(&g_playerData, 0, 0x1DC);
+    fn_801D7610(&g_playerData, 1);
 }
 
 #pragma cplusplus off
@@ -5119,7 +5120,7 @@ extern int PlayerData_ResolveUnlockedIdByIndex(void *playerData, int index);
 
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
 {
-    return PlayerData_ResolveUnlockedIdByIndex(g_playerData, index);
+    return PlayerData_ResolveUnlockedIdByIndex(&g_playerData, index);
 }
 
 #pragma cplusplus off
@@ -5129,7 +5130,7 @@ extern void fn_801D5F74(void *playerData, int id, int value);
 
 void PlayerData_ApplyItemUnlockById(int id)
 {
-    fn_801D5F74(g_playerData, id, 1);
+    fn_801D5F74(&g_playerData, id, 1);
 }
 
 #pragma cplusplus off
