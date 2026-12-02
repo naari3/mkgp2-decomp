@@ -8,8 +8,10 @@ extern unsigned char lbl_806D27DC[8];
 #include "game/singleton.h"
 /*
  * dtk reversed-extab group `auto_KartItem_OnKartHit_text` bundle (1 TU, indivisible).
- * Held as asm_fn with manually emitted extab/extabindex via __declspec(section ".extab_user"/".extabindex_user"). tools/postprocess_extab_user.py renames sections + symbols to the
- * extab/extabindex + @etb_/@eti_ form dtk expects.
+ * Functions with a plain extab entry get it from `#pragma exceptions on`;
+ * the eleven whose entries carry cleanup actions (dtor_80036E40 etc.) are
+ * still emitted by hand via .extab_user/.extabindex_user, and
+ * tools/extab_order.json interleaves the two sets.
  *
  * Phase 3a/3b probe: all fns held as asm_fn initially, promote 1 fn at a
  * time via sub-agent dispatch (asm_fn -> matched).
@@ -1506,81 +1508,20 @@ extern void dtor_80038E30();
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
 #pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_CarObject_HandleItemEffect[8] = {
-    0x50, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_OnKartHit = { 0x380A0000, 0x000001E0, 0x00030010, 0x00000000, 0x82000008, (void *)&dtor_80036E40 };
-__declspec(section ".extab_user") static const unsigned char extab_ItemEffect_SelectAndDispatch_Wrap[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_ItemEffect_GenericHandler[8] = {
-    0x28, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_ItemEffect_OnHit[8] = {
-    0x50, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_ItemEffect_Dispatch[8] = {
-    0x28, 0x8A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_ItemEffect_TryStartByCategory_Wrap[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_ItemEffect_TryStartByCategory = { 0x280A0000, 0x000001FC, 0x00000018, 0x000002B8, 0x00000020, 0x00000000, 0x82000014, (void *)&dtor_80036E40, 0x82000008, (void *)&dtor_80036E40 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_ItemEffect_Explosion = { 0x180A0000, 0x0000011C, 0x001A0020, 0x000001B0, 0x00000018, 0x00000000, 0x0200000C, (void *)&dtor_80036E40, 0x02000018, (void *)&dtor_80036E40, 0x82000024, (void *)&dtor_80036E40 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_ItemEffect_Trap = { 0x10CA0000, 0x000001E0, 0x00000010, 0x00000000, 0x82000014, (void *)&dtor_80036E40 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; } extab_ItemEffect_Projectile = { 0x100A0000, 0x00000214, 0x00000010, 0x00000000, 0x0200001C, (void *)&dtor_80036E40, 0x82000028, (void *)&dtor_80036E40 };
-/* extab_CarObject_HandleObstacleHit: auto-emitted */
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_PlaySE_0x09[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_ApplyImpactReflectAndDampVelocity[8] = {
-    0x20, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_TryDropCoinsAndPlaySE[8] = {
-    0x10, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_TryCancelIfDropAllowed[8] = {
-    0x10, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_ApplyImpactImpulseAndRumble = { 0x108A0000, 0x00000148, 0x00180010, 0x00000000, 0x8200002C, (void *)&dtor_80036E40 };
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_RenderPipelinedWithEffects[8] = {
-    0x08, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&dtor_80036E40 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_KartItem_PerFrameStep = { 0x184A0000, 0x00000320, 0x00A30018, 0x00000878, 0x00A20020, 0x00000000, 0x82000048, (void *)&dtor_80036E40, 0x8200003C, (void *)&dtor_80036E40 };
-__declspec(section ".extab_user") static const unsigned char extab_CarObject_UpdateCoinSpeedBonus[8] = {
-    0x10, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-/* extab_CarObject_ProcessWarpAndDash: auto-emitted */
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_CarObject_MainUpdate = { 0x314A0000, 0x00000504, 0x00D50010, 0x00000000, 0x0200000C, (void *)&dtor_800524CC, 0x0200001C, (void *)&dtor_80036E40, 0x02000028, (void *)&dtor_80036E40, 0x82000034, (void *)&dtor_80036E40 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; void *f15; unsigned int f16; void *f17; } extab_CarObjectManager_RunKartKartCollisionSweep = { 0x480A0000, 0x00000080, 0x00170040, 0x000000F4, 0x00340038, 0x000001DC, 0x00490030, 0x0000030C, 0x00040038, 0x00000338, 0x00000040, 0x00000000, 0x020000F0, (void *)&dtor_80209180, 0x02000148, (void *)&dtor_80209180, 0x82000084, (void *)&dtor_80052200 };
-__declspec(section ".extab_user") static const unsigned char extab_dtor_80052200[8] = {
-    0x10, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_TickActiveEffectsTwoLane[8] = {
-    0x48, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-/* extab_KartItem_TickStatusEffectsByFlag: auto-emitted */
-__declspec(section ".extab_user") static const unsigned char extab_dtor_800524CC[8] = {
-    0x08, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_CarObject_FrameUpdate = { 0x104A0000, 0x00000040, 0x00170010, 0x00000000, 0x82000008, (void *)&__dt__11ScopedTimerFv };
-__declspec(section ".extab_user") static const unsigned char extab_CarObject_ApplyInput_AI[8] = {
-    0x10, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_CarObject_ApplyInput[8] = {
-    0x10, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
 /* extab_dtor_8005278C: auto-emitted (real C++ dtor, see body) */
-__declspec(section ".extab_user") static const unsigned char extab_dtor_80052808[8] = {
-    0x10, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_dtor_8005285C[8] = {
-    0x10, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
 /* extab_dtor_800528B0: auto-emitted (real C++ dtor, see body) */
 /* extab_dtor_8005292C: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_800529A8: auto-emitted */
 /* extab_dtor_80052A58: auto-emitted (real C++ dtor, see body) */
 /* extab_dtor_80052AD4: auto-emitted (real C++ dtor, see body) */
 /* extab_dtor_80052B50: auto-emitted (real C++ dtor, see body) */
@@ -1588,98 +1529,14 @@ __declspec(section ".extab_user") static const unsigned char extab_dtor_8005285C
 /* extab_dtor_80052C48: auto-emitted (real C++ dtor, see body) */
 /* extab_dtor_80052CC4: auto-emitted (real C++ dtor, see body) */
 /* extab_dtor_80052D40: auto-emitted (real C++ dtor, see body) */
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_UpdateShadowBillboardAndViewport[8] = {
-    0x20, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_AdvanceAnim3c[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_GetCurrentSpeedWithBonus[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_ResetStrPcbToIdle[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_SetStrPcbIntensityFromSpeed[8] = {
-    0x00, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_SetStrPcbCmd2fFromFloat[8] = {
-    0x00, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_SetStrPcbCmd2eFromFloat[8] = {
-    0x00, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_SetStrPcbCmd2dFromFloat[8] = {
-    0x00, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_CancelActiveEffect[8] = {
-    0x40, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_CarObject_ApplyDriftBoost[8] = {
-    0x10, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_GetCarVelocityVec3[8] = {
-    0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_StopCarObjectSE[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_TryArmBoostOnLanding[8] = {
-    0x10, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_CarObject_SetPosition[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_ForwardToCarMovement_8019a4e0[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_ForwardToCarMovement_8019a6a4[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_KartItem_OnFallOffOrDeath[8] = {
-    0x40, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_ItemEffectDesc_OnApply_BoostLandingSE[8] = {
-    0x10, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_ItemEffectDesc_OnApply_FreezeKartOrSlowdown[8] = {
-    0x20, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_ItemEffectDesc_OnApply_MushroomBoost[8] = {
-    0x08, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-/* extab_KartMovement_UpdateBoostVisualBlend: auto-emitted */
-__declspec(section ".extab_user") static const unsigned char extab_StlList_RemoveByValueField[8] = {
-    0x28, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_StlList_EraseRange[8] = {
-    0x20, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-/* extab_StlList_InsertBefore: auto-emitted */
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 #pragma section R ".extabindex_user"
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_OnKartHit = {
     (void *)&KartItem_OnKartHit, 0x00000680, (void *)&extab_KartItem_OnKartHit
 };
-/* extabindex_CarObject_HandleObstacleHit: auto-emitted */
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_PlaySE_0x09 = {
-    (void *)&KartItem_PlaySE_0x09, 0x00000028, (void *)extab_KartItem_PlaySE_0x09
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_ApplyImpactReflectAndDampVelocity = {
-    (void *)&KartItem_ApplyImpactReflectAndDampVelocity, 0x00000254, (void *)extab_KartItem_ApplyImpactReflectAndDampVelocity
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_TryDropCoinsAndPlaySE = {
-    (void *)&KartItem_TryDropCoinsAndPlaySE, 0x0000009C, (void *)extab_KartItem_TryDropCoinsAndPlaySE
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_TryCancelIfDropAllowed = {
-    (void *)&KartItem_TryCancelIfDropAllowed, 0x0000006C, (void *)extab_KartItem_TryCancelIfDropAllowed
-};
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_ApplyImpactImpulseAndRumble = {
     (void *)&KartItem_ApplyImpactImpulseAndRumble, 0x00000520, (void *)&extab_KartItem_ApplyImpactImpulseAndRumble
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_RenderPipelinedWithEffects = {
-    (void *)&KartItem_RenderPipelinedWithEffects, 0x000000F0, (void *)extab_KartItem_RenderPipelinedWithEffects
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_Tick = {
     (void *)&KartItem_Tick, 0x00000874, (void *)&extab_KartItem_Tick
@@ -1687,103 +1544,11 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_PerFrameStep = {
     (void *)&KartItem_PerFrameStep, 0x00000C44, (void *)&extab_KartItem_PerFrameStep
 };
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_UpdateCoinSpeedBonus = {
-    (void *)&CarObject_UpdateCoinSpeedBonus, 0x00000244, (void *)extab_CarObject_UpdateCoinSpeedBonus
-};
-/* extabindex_CarObject_ProcessWarpAndDash: auto-emitted */
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_MainUpdate = {
     (void *)&CarObject_MainUpdate, 0x00000AC8, (void *)&extab_CarObject_MainUpdate
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_FrameUpdate = {
     (void *)&CarObject_FrameUpdate, 0x00000114, (void *)&extab_CarObject_FrameUpdate
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_ApplyInput_AI = {
-    (void *)&CarObject_ApplyInput_AI, 0x00000174, (void *)extab_CarObject_ApplyInput_AI
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_ApplyInput = {
-    (void *)&CarObject_ApplyInput, 0x0000015C, (void *)extab_CarObject_ApplyInput
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_UpdateShadowBillboardAndViewport = {
-    (void *)&KartItem_UpdateShadowBillboardAndViewport, 0x00000204, (void *)extab_KartItem_UpdateShadowBillboardAndViewport
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_AdvanceAnim3c = {
-    (void *)&KartItem_AdvanceAnim3c, 0x00000024, (void *)extab_KartItem_AdvanceAnim3c
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_GetCurrentSpeedWithBonus = {
-    (void *)&KartItem_GetCurrentSpeedWithBonus, 0x00000028, (void *)extab_KartItem_GetCurrentSpeedWithBonus
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_ResetStrPcbToIdle = {
-    (void *)&KartItem_ResetStrPcbToIdle, 0x00000058, (void *)extab_KartItem_ResetStrPcbToIdle
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_SetStrPcbIntensityFromSpeed = {
-    (void *)&KartItem_SetStrPcbIntensityFromSpeed, 0x0000006C, (void *)extab_KartItem_SetStrPcbIntensityFromSpeed
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_SetStrPcbCmd2fFromFloat = {
-    (void *)&KartItem_SetStrPcbCmd2fFromFloat, 0x00000058, (void *)extab_KartItem_SetStrPcbCmd2fFromFloat
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_SetStrPcbCmd2eFromFloat = {
-    (void *)&KartItem_SetStrPcbCmd2eFromFloat, 0x00000058, (void *)extab_KartItem_SetStrPcbCmd2eFromFloat
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_SetStrPcbCmd2dFromFloat = {
-    (void *)&KartItem_SetStrPcbCmd2dFromFloat, 0x00000058, (void *)extab_KartItem_SetStrPcbCmd2dFromFloat
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_CancelActiveEffect = {
-    (void *)&KartItem_CancelActiveEffect, 0x00000110, (void *)extab_KartItem_CancelActiveEffect
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_ApplyDriftBoost = {
-    (void *)&CarObject_ApplyDriftBoost, 0x000000A4, (void *)extab_CarObject_ApplyDriftBoost
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_GetCarVelocityVec3 = {
-    (void *)&KartItem_GetCarVelocityVec3, 0x00000034, (void *)extab_KartItem_GetCarVelocityVec3
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_StopCarObjectSE = {
-    (void *)&KartItem_StopCarObjectSE, 0x00000024, (void *)extab_KartItem_StopCarObjectSE
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_TryArmBoostOnLanding = {
-    (void *)&KartItem_TryArmBoostOnLanding, 0x000000A4, (void *)extab_KartItem_TryArmBoostOnLanding
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_SetPosition = {
-    (void *)&CarObject_SetPosition, 0x00000028, (void *)extab_CarObject_SetPosition
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_ForwardToCarMovement_8019a4e0 = {
-    (void *)&KartItem_ForwardToCarMovement_8019a4e0, 0x00000024, (void *)extab_KartItem_ForwardToCarMovement_8019a4e0
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_ForwardToCarMovement_8019a6a4 = {
-    (void *)&KartItem_ForwardToCarMovement_8019a6a4, 0x00000024, (void *)extab_KartItem_ForwardToCarMovement_8019a6a4
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_OnFallOffOrDeath = {
-    (void *)&KartItem_OnFallOffOrDeath, 0x000001A8, (void *)extab_KartItem_OnFallOffOrDeath
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_HandleItemEffect = {
-    (void *)&CarObject_HandleItemEffect, 0x000007B8, (void *)extab_CarObject_HandleItemEffect
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_SelectAndDispatch_Wrap = {
-    (void *)&ItemEffect_SelectAndDispatch_Wrap, 0x00000020, (void *)extab_ItemEffect_SelectAndDispatch_Wrap
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_GenericHandler = {
-    (void *)&ItemEffect_GenericHandler, 0x00000140, (void *)extab_ItemEffect_GenericHandler
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_OnHit = {
-    (void *)&ItemEffect_OnHit, 0x00000120, (void *)extab_ItemEffect_OnHit
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Dispatch = {
-    (void *)&ItemEffect_Dispatch, 0x0000053C, (void *)extab_ItemEffect_Dispatch
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_TickActiveEffectsTwoLane = {
-    (void *)&KartItem_TickActiveEffectsTwoLane, 0x000003A4, (void *)extab_KartItem_TickActiveEffectsTwoLane
-};
-/* extabindex_KartItem_TickStatusEffectsByFlag: auto-emitted */
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffectDesc_OnApply_BoostLandingSE = {
-    (void *)&ItemEffectDesc_OnApply_BoostLandingSE, 0x00000084, (void *)extab_ItemEffectDesc_OnApply_BoostLandingSE
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffectDesc_OnApply_FreezeKartOrSlowdown = {
-    (void *)&ItemEffectDesc_OnApply_FreezeKartOrSlowdown, 0x000000D8, (void *)extab_ItemEffectDesc_OnApply_FreezeKartOrSlowdown
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffectDesc_OnApply_MushroomBoost = {
-    (void *)&ItemEffectDesc_OnApply_MushroomBoost, 0x00000088, (void *)extab_ItemEffectDesc_OnApply_MushroomBoost
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_TryStartByCategory_Wrap = {
-    (void *)&ItemEffect_TryStartByCategory_Wrap, 0x00000020, (void *)extab_ItemEffect_TryStartByCategory_Wrap
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_TryStartByCategory = {
     (void *)&ItemEffect_TryStartByCategory, 0x00000344, (void *)&extab_ItemEffect_TryStartByCategory
@@ -1800,37 +1565,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObjectManager_RunKartKartCollisionSweep = {
     (void *)&CarObjectManager_RunKartKartCollisionSweep, 0x0000036C, (void *)&extab_CarObjectManager_RunKartKartCollisionSweep
 };
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_dtor_80052200 = {
-    (void *)&dtor_80052200, 0x0000005C, (void *)extab_dtor_80052200
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_dtor_800524CC = {
-    (void *)&dtor_800524CC, 0x0000003C, (void *)extab_dtor_800524CC
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_StlList_RemoveByValueField = {
-    (void *)&StlList_RemoveByValueField, 0x000000CC, (void *)extab_StlList_RemoveByValueField
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_StlList_EraseRange = {
-    (void *)&StlList_EraseRange, 0x000000B0, (void *)extab_StlList_EraseRange
-};
-/* extabindex_StlList_InsertBefore: auto-emitted */
-/* extabindex_dtor_8005278C: auto-emitted */
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_dtor_80052808 = {
-    (void *)&dtor_80052808, 0x00000054, (void *)extab_dtor_80052808
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_dtor_8005285C = {
-    (void *)&dtor_8005285C, 0x00000054, (void *)extab_dtor_8005285C
-};
-/* extabindex_dtor_800528B0: auto-emitted */
-/* extabindex_dtor_8005292C: auto-emitted */
-/* extabindex_dtor_800529A8: auto-emitted */
-/* extabindex_dtor_80052A58: auto-emitted */
-/* extabindex_dtor_80052AD4: auto-emitted */
-/* extabindex_dtor_80052B50: auto-emitted */
-/* extabindex_dtor_80052BCC: auto-emitted */
-/* extabindex_dtor_80052C48: auto-emitted */
-/* extabindex_dtor_80052CC4: auto-emitted */
-/* extabindex_dtor_80052D40: auto-emitted */
-/* extabindex_KartMovement_UpdateBoostVisualBlend: auto-emitted */
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
 #pragma cplusplus on
@@ -2669,7 +2403,7 @@ int CarObject_HandleObstacleHit(KartItemOpsView *self, ObstacleHitEvent *evt) { 
     }
 }
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_PlaySE_0x09(KartItemHitSEView *self) { /* 0x8004B118 size:0x28 */
     SoundObj_PlaySE(self->soundCtrl, 0x9);
 }
@@ -2693,7 +2427,7 @@ static inline unsigned char KartItem_IsReflectItem(KartItemOpsView *self) {
     return KartItem_IsReflectLane(KartItem_GetSecondary(self));
 }
 
-#pragma exceptions off
+#pragma exceptions on
 int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox, float *oy, float *oz) { /* 0x8004B140 size:0x254 */
     KartMovementSpeedView *mv;
     void *stats;
@@ -2751,7 +2485,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 unsigned char KartItem_TryDropCoinsAndPlaySE(KartItemDropView *self, int count, unsigned char force) { /* 0x8004B394 size:0x9C */
     if (count <= 0) {
         return 0;
@@ -2771,7 +2505,7 @@ unsigned char KartItem_TryDropCoinsAndPlaySE(KartItemDropView *self, int count, 
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 int KartItem_TryCancelIfDropAllowed(KartItemDropView *self) { /* 0x8004B430 size:0x6C */
     int ret = KartItem_CancelIfNotForced(self->ownerDriver);
     if (ret != -1 && self->itemSelect) {
@@ -2896,7 +2630,7 @@ void KartItem_ApplyImpactImpulseAndRumble(KartItemOpsView *self, int mode, float
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_RenderPipelinedWithEffects(KartItemRenderView *self) { /* 0x8004B9BC size:0xF0 */
     if (self->renderGateFF == 0 || self->renderGate20 == 0 ||
         ShadowBillboard_IsRenderReady(self->billboard) == 1) {
@@ -3599,7 +3333,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
 #pragma cplusplus off
 C_REGION_BEGIN
 
-#pragma exceptions off
+#pragma exceptions on
 void CarObject_UpdateCoinSpeedBonus(KartItemOpsView *self) { /* 0x8004CF64 size:0x244 */
     ItemBusFlagsView *bus;
     float outA;
@@ -4192,7 +3926,7 @@ void CarObject_FrameUpdate(CarObjFrameView *self, void *arg) { /* 0x8004DECC siz
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void CarObject_ApplyInput_AI(CarObjInputAIView *self, unsigned char active, float in1, float in2, float in3, float in4) { /* 0x8004DFE0 size:0x174 */
     self->inputE8 = in1;
     self->spd0 = in1;
@@ -4228,7 +3962,7 @@ void CarObject_ApplyInput_AI(CarObjInputAIView *self, unsigned char active, floa
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void CarObject_ApplyInput(CarObjInputAIView *self, unsigned char active, float in1, float in2, float in3) { /* 0x8004E154 size:0x15C */
     self->inputE8 = in1;
     self->spd0 = in1;
@@ -4534,7 +4268,7 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovementSpeedView *mv) {
     return keySpeed;
 }
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_UpdateShadowBillboardAndViewport(KartItemOpsView *self, int arg2, int arg3) { /* 0x8004EDD4 size:0x204 */
     KartMovementSpeedView *mv;
     ItemBusFlagsView *bus;
@@ -4573,7 +4307,7 @@ void KartItem_UpdateShadowBillboardAndViewport(KartItemOpsView *self, int arg2, 
 /* Built with GC/2.6 (configure.py): with a const-qualified self its scheduler
  * hoists the field load above the LR save, as in the target. 1.3.2 never
  * does, and the rest of this TU compiles identically under both. */
-#pragma exceptions off
+#pragma exceptions on
 unsigned int KartItem_AdvanceAnim3c(const KartItemOpsView *self) { /* 0x8004EFD8 size:0x24 */
     return KartEffectFadeTransit_GetActiveValue(self->boostObj);
 }
@@ -4626,7 +4360,7 @@ float KartItem_GetMaxSpeedWithBonus(KartItemOpsView *self) { /* 0x8004F040 size:
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 float KartItem_GetCurrentSpeedWithBonus(const KartItemOpsView *self) { /* 0x8004F0F8 size:0x28 */
     return KartMovement_CalcSpeedWithCoinBonus(self->movement, 0);
 }
@@ -4681,7 +4415,7 @@ unsigned char KartItem_GetCarObjectState_2bc(CarObjGetterView *self) { /* 0x8004
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_ResetStrPcbToIdle(KartItemOpsView *self) { /* 0x8004F174 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetCmdByte2d(StrPcb_GetInstance(), 0x28);
@@ -4692,7 +4426,7 @@ void KartItem_ResetStrPcbToIdle(KartItemOpsView *self) { /* 0x8004F174 size:0x58
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_SetStrPcbIntensityFromSpeed(KartItemOpsView *self, float speed) { /* 0x8004F1CC size:0x6C */
     if (self->strPcbGate20) {
         float s = Saturate_Double(speed, lbl_806D26E4, lbl_806D26FC);
@@ -4704,7 +4438,7 @@ void KartItem_SetStrPcbIntensityFromSpeed(KartItemOpsView *self, float speed) { 
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_SetStrPcbCmd2fFromFloat(KartItemOpsView *self, float value) { /* 0x8004F238 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetCmdByte2f(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
@@ -4712,7 +4446,7 @@ void KartItem_SetStrPcbCmd2fFromFloat(KartItemOpsView *self, float value) { /* 0
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_SetStrPcbCmd2eFromFloat(KartItemOpsView *self, float value) { /* 0x8004F290 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetCmdByte2e(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
@@ -4720,7 +4454,7 @@ void KartItem_SetStrPcbCmd2eFromFloat(KartItemOpsView *self, float value) { /* 0
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_SetStrPcbCmd2dFromFloat(KartItemOpsView *self, float value) { /* 0x8004F2E8 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetCmdByte2d(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
@@ -4728,7 +4462,7 @@ void KartItem_SetStrPcbCmd2dFromFloat(KartItemOpsView *self, float value) { /* 0
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 int KartItem_CancelActiveEffect(KartItemOpsView *self) { /* 0x8004F340 size:0x110 */
     unsigned int i;
     KartItemOpsView *owner;
@@ -4775,7 +4509,7 @@ int KartItem_CancelActiveEffect(KartItemOpsView *self) { /* 0x8004F340 size:0x11
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 unsigned char CarObject_ApplyDriftBoost(KartItemOpsView *self, float amount, int id) { /* 0x8004F450 size:0xA4 */
     if (ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
         return 0;
@@ -4803,7 +4537,7 @@ void KartMovement_SetSpeedScale(KartItemOpsView *self, float v) { /* 0x8004F500 
 
 /* Volatile z read pins the target z,y,x load order; volatile spill retains
  * the original dead stack stores. */
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_GetCarVelocityVec3(KartItemOpsView *self, Vec3 *out) { /* 0x8004F50C size:0x34 */
     volatile Vec3 spill;
     KartMovementSpeedView *mv = self->movement;
@@ -4832,13 +4566,13 @@ void KartItem_SetCarVelocityVec3(KartItemOpsView *self, Vec3 *v) { /* 0x8004F540
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_StopCarObjectSE(KartItemOpsView *self, float y) { /* 0x8004F560 size:0x24 */
     TornadoEffect_SetColorY(self->effectObj, y);
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 unsigned char KartItem_TryArmBoostOnLanding(KartItemOpsView *self, unsigned char spin) { /* 0x8004F584 size:0xA4 */
     void *tracker;
     if (!fn_8019A8A4(self->movement, lbl_806D26FC)) {
@@ -4872,25 +4606,25 @@ void KartItem_SetCarObjectField1c8Float(KartItemOpsView *self, float v) { /* 0x8
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void CarObject_SetPosition(KartItemOpsView *self, void *pos) { /* 0x8004F640 size:0x28 */
     KartMovement_SetPosition(self->movement, pos, 0);
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_ForwardToCarMovement_8019a4e0(const KartItemOpsView *self, float *mtx) { /* 0x8004F668 size:0x24 */
     fn_8019A4E0(self->movement, mtx);
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_ForwardToCarMovement_8019a6a4(const KartItemOpsView *self, float *m) { /* 0x8004F68C size:0x24 */
     fn_8019A6A4(self->movement, m);
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_OnFallOffOrDeath(KartItemOpsView *self) { /* 0x8004F6B0 size:0x1A8 */
     unsigned int i;
     KartItemOpsView *owner;
@@ -5124,7 +4858,7 @@ static inline void HIE_Clear(ItemSecondaryLane *self) {
     }
 }
 
-#pragma exceptions off
+#pragma exceptions on
 int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F858 size:0x7B8 */
     unsigned char found;
     unsigned int i;
@@ -5240,7 +4974,7 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
 #pragma exceptions reset
 
 #pragma auto_inline off
-#pragma exceptions off
+#pragma exceptions on
 int ItemEffect_SelectAndDispatch_Wrap(ItemEffectTable *self, int itemId, void *itemObj, int arg4) { /* 0x80050010 size:0x20 */
     return ItemEffect_SelectAndDispatch(self, itemId, itemObj, arg4);
 }
@@ -5312,7 +5046,7 @@ extern "C" int ItemEffect_SelectAndDispatch(ItemEffectTable *self, int itemId, v
 #pragma cplusplus off
 C_REGION_BEGIN
 
-#pragma exceptions off
+#pragma exceptions on
 int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, int arg4) { /* 0x800501B0 size:0x140 */
     unsigned int n;
     ItemEffectDesc *desc;
@@ -5345,7 +5079,7 @@ int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, 
 #pragma exceptions reset
 
 /* GC/2.6 (TU setting) hoists the desc->laneIdx load into the prologue. */
-#pragma exceptions off
+#pragma exceptions on
 int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4) { /* 0x800502F0 size:0x120 */
     KartItemOpsView *owner;
     void *effectState;
@@ -5382,7 +5116,7 @@ int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int item
 #pragma exceptions reset
 
 
-#pragma exceptions off
+#pragma exceptions on
 void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4, float intensity) { /* 0x80050410 size:0x53C */
     ItemEffectLaneRun *lane = (ItemEffectLaneRun *)lane_;
 
@@ -5582,7 +5316,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, KartItemOpsView *owner, unsigned
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C size:0x3A4 */
     KartItemOpsView *own2;
     KartItemOpsView *own;
@@ -5828,7 +5562,7 @@ void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 siz
     }
 }
 
-#pragma exceptions off
+#pragma exceptions on
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, KartItemOpsView *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
         if (fn_8019A8A4(owner->movement, lbl_806D26FC) != 0) {
@@ -5847,7 +5581,7 @@ int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, KartItemOp
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, KartItemOpsView *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
     if (isPrimary == 0) {
         return desc->itemId;
@@ -5874,7 +5608,7 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, Kart
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, KartItemOpsView *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x8005125C size:0x88 */
     if (isPrimary == 0) {
         return desc->itemId;
@@ -5890,7 +5624,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, KartItemOps
 }
 #pragma exceptions reset
 
-#pragma exceptions off
+#pragma exceptions on
 int ItemEffect_TryStartByCategory_Wrap(ItemStateBlock *self, int itemId, void *arg) { /* 0x800512E4 size:0x20 */
     return ItemEffect_TryStartByCategory(self, itemId, arg);
 }
@@ -6440,6 +6174,7 @@ C_REGION_BEGIN
 
 #pragma exceptions off
 /* Bitset deleting dtor: free word buffer, then free self when flag > 0 */
+#pragma exceptions on
 Bitset *dtor_80052200(Bitset *self, short flag) { /* 0x80052200 size:0x5C */
     if (self) {
         if (self->data) {
@@ -6451,6 +6186,7 @@ Bitset *dtor_80052200(Bitset *self, short flag) { /* 0x80052200 size:0x5C */
     }
     return self;
 }
+#pragma exceptions reset
 #pragma exceptions reset
 
 #pragma exceptions off
@@ -6564,6 +6300,7 @@ static inline StlEraseIter StlList_EraseInl(StlList *l, StlEraseIter first, StlE
 }
 /* std::list::remove(value): erase every run of nodes whose obj equals key.val.
  * The key is passed by value, as its caller in KartItem_Dtor passes it. */
+#pragma exceptions on
 extern "C" void StlList_RemoveByValueField(StlList *l, StlListValRef key) { /* 0x80052508 size:0xCC */
     StlEraseIter last((StlListNode *)&l->head);
     StlEraseIter first(last.node->next);
@@ -6586,9 +6323,10 @@ extern "C" void StlList_RemoveByValueField(StlList *l, StlListValRef key) { /* 0
     }
 }
 #pragma exceptions reset
+#pragma exceptions reset
 #pragma cplusplus off
 C_REGION_BEGIN
-#pragma exceptions off
+#pragma exceptions on
 void *dtor_800524CC(void *self, short flag) { /* 0x800524CC size:0x3C */
     if (self) {
         if (flag > 0) {
@@ -6606,6 +6344,7 @@ C_REGION_END
 /* std::list::erase(first, last): unlink the whole range, then free node by node.
  * The iterators are by-value class params (hidden pointers), which lets the
  * first->node load schedule into the prologue as in the target. */
+#pragma exceptions on
 extern "C" StlEraseIter StlList_EraseRange(StlList *l, StlEraseIter first, StlEraseIter last) { /* 0x800525D4 size:0xB0 */
     if (first.node == last.node) {
         return last;
@@ -6621,6 +6360,7 @@ extern "C" StlEraseIter StlList_EraseRange(StlList *l, StlEraseIter first, StlEr
     }
     return last;
 }
+#pragma exceptions reset
 #pragma exceptions reset
 #pragma cplusplus off
 C_REGION_BEGIN
@@ -6697,6 +6437,7 @@ C_REGION_BEGIN
 
 #pragma exceptions off
 /* owned-pointer holder deleting dtor: free the payload at +0x0 unconditionally */
+#pragma exceptions on
 void *dtor_80052808(void *self, short flag) { /* 0x80052808 size:0x54 */
     if (self) {
         MemoryManager_TimedFree(*(void **)self);
@@ -6707,9 +6448,11 @@ void *dtor_80052808(void *self, short flag) { /* 0x80052808 size:0x54 */
     return self;
 }
 #pragma exceptions reset
+#pragma exceptions reset
 
 #pragma exceptions off
 /* same shape as dtor_80052808 (sibling owned-pointer holder dtor) */
+#pragma exceptions on
 void *dtor_8005285C(void *self, short flag) { /* 0x8005285C size:0x54 */
     if (self) {
         MemoryManager_TimedFree(*(void **)self);
@@ -6719,6 +6462,7 @@ void *dtor_8005285C(void *self, short flag) { /* 0x8005285C size:0x54 */
     }
     return self;
 }
+#pragma exceptions reset
 #pragma exceptions reset
 
 C_REGION_END
