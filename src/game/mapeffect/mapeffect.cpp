@@ -54,7 +54,7 @@ unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, struct Vec3f *pos);
 void fn_80193134(unsigned char on);
-void fn_80182E18(JObj *joint, float u, float v);
+void JObjTranslateDObjs(JObj *joint, float u, float v);
 float LUT_Sin12Bit(float);
 void HSD_JObjSetMtxDirtySub(JObj *);
 extern const float lbl_80495994[];
@@ -1345,7 +1345,7 @@ inline void clMoveTex::Update() {
 
     for (i = 0; i < count; i++) {
         if (joints[i]) {
-            fn_80182E18(joints[i], table[i].u, table[i].v);
+            JObjTranslateDObjs(joints[i], table[i].u, table[i].v);
         }
     }
 }

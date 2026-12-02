@@ -40,7 +40,7 @@ unsigned char fn_80183538(MorphHandle *h, int attr, void *out, int count);
 unsigned char fn_80182ED0(MorphHandle *h, int attr);
 void fn_801831F8(MorphHandle *h, int attr, void *indices, int count);
 float LUT_Sin12Bit(float a);
-void fn_80182578(void *material, int alpha);
+void SetMObjFlag(void *material, int alpha);
 void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
@@ -227,7 +227,7 @@ static inline void MorphSides(MorphNode *n, float angles[2]) {
         blend=Clamp(blend);
         alpha=Clamp(alpha);
         material=n->obj[side] ? n->obj[side]->material : 0;
-        if (material) fn_80182578(material,(int)(255.0f*alpha));
+        if (material) SetMObjFlag(material,(int)(255.0f*alpha));
         MorphBlend(n,side,blend);
     }
 }

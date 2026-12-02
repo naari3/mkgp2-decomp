@@ -50,14 +50,14 @@ int Sprite_SetAnimParam(RankingSprite *, short key, const short value);
 const char *fn_8013C100(int, int, int);
 void fn_801F9014(void *, const char *, ...);
 unsigned char IsCardValid();
-unsigned char fn_802315F8(int);
+unsigned char FaceEffect_IsSlotActive(int);
 const char *get_title_name(void *, int, int, int, int);
 unsigned char *PcbSlot_GetByIndex(int);
 void fn_8019FF6C(RankingSprite *, int);
 unsigned char fn_8019FF8C(RankingSprite *, int, void *);
 int GetDisplayBufferIndex();
-short fn_80231A20(int);
-int fn_80231B94(int);
+short FaceEffect_GetEmblemId(int);
+int FaceEffect_GetEmblemRes(int);
 void RenderObj_ItemStateMachine_Timed(RankingDriver *, int, float, float);
 void *fn_801F8E58();
 void fn_801F8A34(void *, void *, int);
@@ -583,18 +583,18 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
         labelA = rankingLabels[character];
     } else {
         Sprite_SetAnimParam(front.p, 0xC32, 0x1ECD);
-        labelA = fn_80231A20(label - 1);
+        labelA = FaceEffect_GetEmblemId(label - 1);
         labelVariant = 1;
     }
     if (label >= 0) {
         resource = screen + 0x2B00;
         Sprite_SetAnimParam(front.p, 0xC24, 0x1ECD);
-        labelB = fn_80231B94(screen);
+        labelB = FaceEffect_GetEmblemRes(screen);
     } else {
         alternate = 1;
         resource = rankingResources[character];
         RankingSprite *sprite = front.p;
-        short anim = fn_80231B94(screen);
+        short anim = FaceEffect_GetEmblemRes(screen);
         Sprite_SetAnimParam(sprite, 0xC24, anim);
         labelB = -1;
     }
@@ -692,7 +692,7 @@ clFlowBtPlease::clFlowBtPlease() {
                 ((PcbSlot *)slot)->character, ((unsigned int)((PcbSlot *)slot)->variant >= 2 ? 1 : 0) != 0,
                 ((PcbSlot *)slot)->plateArg8,
                 name, number, title,
-                !fn_802315F8(i) ? -1 : ((PcbSlot *)slot)->label,
+                !FaceEffect_IsSlotActive(i) ? -1 : ((PcbSlot *)slot)->label,
                 world, lights);
             players[i] = plate;
             RankingAdd(&list, plate);

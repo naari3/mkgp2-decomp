@@ -216,8 +216,8 @@ const float *KartDriver_GetKartRootMtx(KartRender *k);
 void PreloadResource(int id);
 PathEntry *PathManager_GetEntrySubStruct(void *path, int idx);
 int GetDisplayBufferIndex(KartRender *k);
-unsigned char fn_80231644(int *b, int *a, int *c, int slot, int course);
-int fn_80231BD4(int kind, int course, int z);
+unsigned char FaceEffect_GetSlotRes(int *b, int *a, int *c, int slot, int course);
+int FaceEffect_GetNameRes(int kind, int course, int z);
 }
 
 extern const unsigned int EnemyFace_rodata_803DA278[258];

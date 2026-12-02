@@ -94,7 +94,7 @@ void __assert(char *, int, char *);
 unsigned char fn_801379F0(float *, float);
 void HSD_JObjSetFlags(RenderJoint *, unsigned int);
 void HSD_JObjClearFlags(RenderJoint *, unsigned int);
-void fn_801824D8(RenderJoint *, unsigned int);
+void SetJObjDObjsFlag(RenderJoint *, unsigned int);
 void Object_SetJObjPositionX(clNormal3D *, float);
 void Object_SetJObjPositionY(clNormal3D *, float);
 void Object_SetJObjField40(clNormal3D *, float);
@@ -180,11 +180,11 @@ void clKPThunder::Draw() {
                 alphaA=(int)(255.0f - 255.0f * Clamp01((float)(spark->timer-5)/60.0f));
                 alphaB=(int)(255.0f - 255.0f * Clamp01((float)(spark->timer-10)/60.0f));
                 if ((unsigned char)alphaA) {
-                    fn_801824D8(a, alphaA);
+                    SetJObjDObjsFlag(a, alphaA);
                     HSD_JObjClearFlags(a, 0x10);
                 }
                 if ((unsigned char)alphaB && spark->timer>5) {
-                    fn_801824D8(b, alphaB);
+                    SetJObjDObjsFlag(b, alphaB);
                     HSD_JObjClearFlags(b, 0x10);
                 }
                 if (j) ApplyTransform(this,j);

@@ -58,9 +58,9 @@ int *AI_GetItemList(void *, int, int, int, int);
 extern "C" {
 RivalPathEntry *PathManager_GetEntrySubStruct(RivalPath *, int);
 int GetDisplayBufferIndex();
-unsigned char fn_802317E0(int *, int *, int *, int, int, unsigned char);
-unsigned char fn_80231644(int *, int *, int *, int, int);
-int fn_80231BD4(int, int, int);
+unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
+unsigned char FaceEffect_GetSlotRes(int *, int *, int *, int, int);
+int FaceEffect_GetNameRes(int, int, int);
 unsigned char fn_80231B74(int);
 extern const float lbl_806DBE94;
 }
@@ -71,12 +71,12 @@ inline clMrrFace::clMrrFace(RivalRender *render_, int layer_) :
     other = (VObject *)new RivalOther(render_, layer_);
     variant = render_->slot;
     if (g_gameMode == 0) {
-        if (!fn_802317E0(&alias, &resource, &texture, variant, render_->character, 0)) {
-            resource = fn_80231BD4(6, render_->character, 0);
+        if (!FaceEffect_GetRes(&alias, &resource, &texture, variant, render_->character, 0)) {
+            resource = FaceEffect_GetNameRes(6, render_->character, 0);
         }
     } else if (g_gameMode == 2) {
-        if (!fn_80231644(&alias, &resource, &texture, variant, render_->character)) {
-            resource = fn_80231BD4(6, render_->character, 0);
+        if (!FaceEffect_GetSlotRes(&alias, &resource, &texture, variant, render_->character)) {
+            resource = FaceEffect_GetNameRes(6, render_->character, 0);
         }
     }
     flip = fn_80231B74(resource);

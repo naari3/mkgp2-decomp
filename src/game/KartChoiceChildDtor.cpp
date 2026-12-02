@@ -23,12 +23,12 @@ clFaceRank::clFaceRank(ChoiceRender *render_, int layer_)
       variant(render_->variant), texture(0xc24), alias(-1), scale(lbl_806DB984) {
     unsigned char special = 0;
     if (g_gameMode == 2) special = 1;
-    if (fn_802317E0(&alias, &resource, &texture, render_->variant, render_->character, special) == 1) {
+    if (FaceEffect_GetRes(&alias, &resource, &texture, render_->variant, render_->character, special) == 1) {
         if (!special) texture = 0xc24;
         value = fn_80231B74(resource);
     } else {
-        resource = fn_80231BD4(6, render_->character, 0);
-        texture = fn_80231B94(render_->variant);
+        resource = FaceEffect_GetNameRes(6, render_->character, 0);
+        texture = FaceEffect_GetEmblemRes(render_->variant);
         if (!special) texture = 0xc24;
     }
     PreloadResource(resource);

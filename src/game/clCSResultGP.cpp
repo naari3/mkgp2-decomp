@@ -166,7 +166,7 @@ void clCSResultGP::Update() {
                     if (slot->icon >= 0) {
                         float ix = 10.0f + x;
                         fn_801697C0(this->layer + 1, slot->icon + 0x2B00, 0, ix, 370.0f, 0.75f * lbl_806D6DE4, 0.75f * lbl_806D6DE8);
-                        fn_801697C0(this->layer + 1, fn_80231BD4(slot->chr, slot->kart, 0), 0, ix, 370.0f, 0.75f, 0.75f);
+                        fn_801697C0(this->layer + 1, FaceEffect_GetNameRes(slot->chr, slot->kart, 0), 0, ix, 370.0f, 0.75f, 0.75f);
                     }
                     fn_801680A0(this->layer + 1, slot->name, -30.0f + x, 408.0f);
                     nx = -20.0f + x;
@@ -232,7 +232,7 @@ extern "C" void fn_80149CD8(void) {
                 int kind = k->kind;
                 int sub = k->sub;
                 if (kind >= 0 && kind <= 3) {
-                    PreloadResource(fn_80231BD4(kind, sub, 0));
+                    PreloadResource(FaceEffect_GetNameRes(kind, sub, 0));
                 }
             }
         }

@@ -206,7 +206,7 @@ static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, f
 #define fn_801698B4 fn_801698B4_Reordered
 #endif
 float fn_80186960(float a);
-int fn_80231BD4(int a, int b, int c);
+int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;
 extern unsigned int lbl_806D7CD8;
@@ -298,8 +298,8 @@ extern void Stop__16clCSPartsConquerFv();
 extern void fn_80167F24();
 void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
 extern void fn_801A0004();
-extern void fn_80231644();
-extern void fn_802317E0();
+extern void FaceEffect_GetSlotRes();
+extern void FaceEffect_GetRes();
 extern void fn_80231B74();
 extern const float lbl_806D7E28;
 extern const float lbl_806D7E2C;

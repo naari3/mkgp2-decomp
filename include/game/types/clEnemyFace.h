@@ -100,8 +100,8 @@ struct clEFaceModel {
 
 extern "C" {
 extern int g_gameMode;
-unsigned char fn_80231644(int *, int *, int *, int, int);
-int fn_80231BD4(int, int, int);
+unsigned char FaceEffect_GetSlotRes(int *, int *, int *, int, int);
+int FaceEffect_GetNameRes(int, int, int);
 }
 
 struct clEFace3D {
@@ -119,8 +119,8 @@ struct clEFace3D {
         c = -1;
         a = -1;
         b = -1;
-        if (g_gameMode == 2 && !fn_80231644(&b, &a, &c, slot, k->course)) {
-            a = fn_80231BD4(6, k->course, 0);
+        if (g_gameMode == 2 && !FaceEffect_GetSlotRes(&b, &a, &c, slot, k->course)) {
+            a = FaceEffect_GetNameRes(6, k->course, 0);
         }
         model = new clEFaceModel(k, a, b, c);
     }
@@ -213,8 +213,8 @@ const float *KartDriver_GetKartRootMtx(KartRender *k);
 void PreloadResource(int id);
 PathEntry *PathManager_GetEntrySubStruct(void *path, int idx);
 int GetDisplayBufferIndex(KartRender *k);
-unsigned char fn_80231644(int *b, int *a, int *c, int slot, int course);
-int fn_80231BD4(int kind, int course, int z);
+unsigned char FaceEffect_GetSlotRes(int *b, int *a, int *c, int slot, int course);
+int FaceEffect_GetNameRes(int kind, int course, int z);
 }
 
 

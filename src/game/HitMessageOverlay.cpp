@@ -129,10 +129,10 @@ extern const float lbl_806D4EDC;
 extern const float lbl_806D4EE0; /* 0.2 */
 
 extern int SoundMgr_PlaySE(int se);
-extern int fn_80231BD4(int set, int character, int alt);
-extern int fn_80231B94(int set);
+extern int FaceEffect_GetNameRes(int set, int character, int alt);
+extern int FaceEffect_GetEmblemRes(int set);
 extern unsigned char fn_80231B74(int line);
-extern unsigned char fn_80231644(int *outVoice, int *outLine, int *outExtra, int set, int character);
+extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
 #include "game/types/tween_set_order.h"
 void fn_8020A734(clFloatCounter *t, int frames, float from, float to);
 float fn_8020A6CC(clFloatCounter *t);
@@ -317,12 +317,12 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
     set = src->lineSet;
     if (g_gameMode == 0) {
         if (set != 6 && g_namCamFlag == 1) {
-            line = fn_80231BD4(set, src->character, 1);
+            line = FaceEffect_GetNameRes(set, src->character, 1);
             HitMessageOverlay_data_806CF278 = voices.lines[set];
-            HitMessageOverlay_bss_806D1494 = fn_80231B94(set);
+            HitMessageOverlay_bss_806D1494 = FaceEffect_GetEmblemRes(set);
             HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1 ? 1 : 0) + 1;
         } else {
-            line = fn_80231BD4(6, src->character, 1);
+            line = FaceEffect_GetNameRes(6, src->character, 1);
             HitMessageOverlay_data_806CF278 = -1;
             HitMessageOverlay_bss_806D1494 = -1;
             HitMessageOverlay_bss_806D1498 = 0;
@@ -330,15 +330,15 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
     }
     if (g_gameMode == 2) {
         if (set != 6) {
-            if (fn_80231644(&HitMessageOverlay_data_806CF278, &line, &HitMessageOverlay_bss_806D1494, set, src->character) == 0) {
-                line = fn_80231BD4(6, src->character, 0);
-                HitMessageOverlay_bss_806D1494 = fn_80231B94(src->lineSet);
+            if (FaceEffect_GetSlotRes(&HitMessageOverlay_data_806CF278, &line, &HitMessageOverlay_bss_806D1494, set, src->character) == 0) {
+                line = FaceEffect_GetNameRes(6, src->character, 0);
+                HitMessageOverlay_bss_806D1494 = FaceEffect_GetEmblemRes(src->lineSet);
                 HitMessageOverlay_bss_806D1498 = 0;
             } else {
                 HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1 ? 1 : 0) + 1;
             }
         } else {
-            line = fn_80231BD4(6, src->character, 1);
+            line = FaceEffect_GetNameRes(6, src->character, 1);
             HitMessageOverlay_data_806CF278 = -1;
             HitMessageOverlay_bss_806D1494 = -1;
             HitMessageOverlay_bss_806D1498 = 0;

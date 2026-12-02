@@ -70,7 +70,7 @@ void Sprite_SetAnimParam(CourseSprite *, int, short);
 const char *fn_8013C100(int, int, int);
 void fn_801F9014(void *, const char *, ...);
 unsigned char IsCardValid();
-unsigned char fn_802315F8(int);
+unsigned char FaceEffect_IsSlotActive(int);
 const char *get_title_name(void *, int, int, int, int);
 unsigned char *PcbSlot_GetByIndex(int);
 }
@@ -159,7 +159,7 @@ struct RankingFlow : RankingDisplayBase {
 };
 inline RankingPanel::RankingPanel(RankingFlow *owner, int i, unsigned char *slot, const char *name,
                                   int number, const char *title) {
-    int label = !fn_802315F8(i) ? -1 : ((*(unsigned short *)(slot + 6) >> 5) & 15);
+    int label = !FaceEffect_IsSlotActive(i) ? -1 : ((*(unsigned short *)(slot + 6) >> 5) & 15);
     unsigned int flag = (slot[6] >> 1) & 3;
     int variant = flag >= 2;
     int position = owner->count;

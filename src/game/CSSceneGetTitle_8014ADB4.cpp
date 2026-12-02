@@ -190,7 +190,7 @@ void fn_80169468(int layer, int id, int flag, float x, float y, float r, float g
 void fn_801697C0(int layer, int id, int flag, float x, float y, float sx, float sy);
 void fn_801698B4(int layer, int id, int flag, float x, float y);
 float fn_80186960(float a);
-int fn_80231BD4(int a, int b, int c);
+int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;
 extern unsigned int lbl_806D7CD8;
@@ -327,8 +327,8 @@ static inline void fn_80169334_Reordered(void *obj, int id, int flag, float x, f
 #define fn_80169334 fn_80169334_Reordered
 #endif
 extern void fn_801A0004(void *spr);
-extern unsigned char fn_80231644(int *a, int *b, int *c, int chr, int kart);
-extern unsigned char fn_802317E0(int *a, int *b, int *c, int chr, int kart, int special);
+extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int chr, int kart);
+extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int chr, int kart, int special);
 extern unsigned char fn_80231B74(int id);
 extern const float lbl_806D7E28;
 extern const float lbl_806D7E2C;
@@ -1799,9 +1799,9 @@ void clCSSceneAccolade::Draw()
             portrait = 0x2B00;
             voice = 0x1ECD;
             if (g_gameMode == 0) {
-                ok = fn_802317E0(&portrait, &voice, &extra, slot->chr, slot->kart, 0);
+                ok = FaceEffect_GetRes(&portrait, &voice, &extra, slot->chr, slot->kart, 0);
             } else {
-                ok = fn_80231644(&portrait, &voice, &extra, slot->chr, slot->kart);
+                ok = FaceEffect_GetSlotRes(&portrait, &voice, &extra, slot->chr, slot->kart);
             }
             if (ok == 1) {
                 const RankVec2 *q;

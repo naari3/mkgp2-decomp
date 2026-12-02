@@ -58,7 +58,7 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 extern unsigned char GetVBlankFlag(void);
 extern unsigned char VBlankValue_Get(void);
 extern unsigned char *PcbSlot_GetByIndex(int idx);
-extern int fn_80231BD4(int character, int set, int alt);
+extern int FaceEffect_GetNameRes(int character, int set, int alt);
 extern void PreloadResource(int id);
 extern void fn_80120A08(int id);
 extern int SoundMgr_CountActiveSEInstances(int se);
@@ -90,15 +90,15 @@ static inline void Carrot_InitVoice(Carrots *c)
     if (g_gameMode == 0) {
         if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.camera && g_namCamFlag &&
             character != 6) {
-            c->voice = fn_80231BD4(character, kart->lineSet, 0);
+            c->voice = FaceEffect_GetNameRes(character, kart->lineSet, 0);
             c->line = lines.v[character];
         }
     } else if (g_gameMode == 2 && character != 6 && ((PcbSlot_GetByIndex(character)[3] >> 5) & 1)) {
-        c->voice = fn_80231BD4(character, kart->lineSet, 1);
+        c->voice = FaceEffect_GetNameRes(character, kart->lineSet, 1);
         c->line = lines.v[character];
     }
     if (c->voice == -1 && c->line == -1) {
-        c->voice = fn_80231BD4(6, kart->lineSet, 0);
+        c->voice = FaceEffect_GetNameRes(6, kart->lineSet, 0);
         c->line = -1;
     }
     if (c->voice != -1) {

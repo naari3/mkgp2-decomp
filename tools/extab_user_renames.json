@@ -1564,20 +1564,20 @@
     "__dt__4MenuFv": "fn_801805B4"
   },
   "src/game/mobjclass/fn_80182204.cpp": {
-    "DObjGetNext__FP8HSD_DObj": "fn_801869C8",
-    "DObjGetMObj__FP8HSD_DObj": "fn_801869E0",
-    "SetMObjFlag__FP8HSD_MObjUc": "fn_80182578",
-    "SetJObjDObjsFlag__FP8HSD_JObjUc": "fn_801824D8"
+    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
+    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj",
+    "SetMObjFlag__FP8HSD_MObjUc": "SetMObjFlag",
+    "SetJObjDObjsFlag__FP8HSD_JObjUc": "SetJObjDObjsFlag"
   },
   "src/game/mobjclass/fn_80182684.cpp": {
-    "DObjGetNext__FP8HSD_DObj": "fn_801869C8",
-    "DObjGetMObj__FP8HSD_DObj": "fn_801869E0"
+    "DObjGetNext__FP8HSD_DObj": "DObjGetNext",
+    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj"
   },
   "src/game/mobjclass/fn_80182B50.cpp": {
-    "DObjGetMObj__FP8HSD_DObj": "fn_801869E0",
-    "TObjTranslate__FP8HSD_TObjff": "fn_80182A5C",
-    "DObjsTranslate__FP8HSD_DObjff": "fn_80182AA4",
-    "JObjTranslateDObjs__FP8HSD_JObjff": "fn_80182E18"
+    "DObjGetMObj__FP8HSD_DObj": "DObjGetMObj",
+    "TObjTranslate__FP8HSD_TObjff": "TObjTranslate",
+    "DObjsTranslate__FP8HSD_DObjff": "DObjsTranslate",
+    "JObjTranslateDObjs__FP8HSD_JObjff": "JObjTranslateDObjs"
   },
   "src/game/auto_ONKARTHIT_block.c": {
     "@2576": "jumptable_803F7640",
@@ -7305,16 +7305,16 @@
   "src/game/FaceEffect.cpp": {
     "@177": "jumptable_804EE374",
     "__ct__12clFaceEffectFP10KartRenderi": "fn_8023147C",
-    "FaceEffect_IsSlotActive__Fi": "fn_802315F8",
-    "FaceEffect_GetSlotRes__FPiPiPiii": "fn_80231644",
-    "FaceEffect_GetRes__FPiPiPiiiUc": "fn_802317E0",
-    "FaceEffect_GetEmblemId__Fi": "fn_80231A20",
+    "FaceEffect_IsSlotActive__Fi": "FaceEffect_IsSlotActive",
+    "FaceEffect_GetSlotRes__FPiPiPiii": "FaceEffect_GetSlotRes",
+    "FaceEffect_GetRes__FPiPiPiiiUc": "FaceEffect_GetRes",
+    "FaceEffect_GetEmblemId__Fi": "FaceEffect_GetEmblemId",
     "FaceEffect_EmblemIndex__Fi": "fn_80231A50",
     "FaceEffect_IsEmblemId__Fi": "fn_80231B74",
-    "FaceEffect_GetEmblemRes__Fi": "fn_80231B94",
-    "FaceEffect_GetNameRes__FiiUc": "fn_80231BD4",
-    "FaceEffect_ShiftRankKeys__Fv": "fn_80231CC0",
-    "FaceEffect_Dummy__Fv": "fn_80231D4C",
+    "FaceEffect_GetEmblemRes__Fi": "FaceEffect_GetEmblemRes",
+    "FaceEffect_GetNameRes__FiiUc": "FaceEffect_GetNameRes",
+    "FaceEffect_ShiftRankKeys__Fv": "FaceEffect_ShiftRankKeys",
+    "FaceEffect_Dummy__Fv": "FaceEffect_Dummy",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nwa__FUl": "FUN_8003b120",

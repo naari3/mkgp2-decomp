@@ -85,7 +85,7 @@ HSD_DObj *HSD_JObjGetDObj(void *);
 void fn_801825FC(void);
 void fn_801825C8(void);
 void fn_80182644(void *, unsigned int);
-void fn_80182578(void *, int);
+void SetMObjFlag(void *, int);
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
@@ -317,7 +317,7 @@ void clLensFlare::Draw() {
                         HSD_DObjSetFlags(dobjs[j], 1);
                     }
                 }
-                fn_80182578(HSD_DObjGetMObj(dobjs[i]), frame);
+                SetMObjFlag(HSD_DObjGetMObj(dobjs[i]), frame);
                 if (i < 2) {
                     t = 0.0f;
                 } else {

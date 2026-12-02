@@ -307,7 +307,7 @@ void fn_80169468(int layer, int id, int flag, float x, float y, float r, float g
 void fn_801697C0(int layer, int id, int flag, float x, float y, float sx, float sy);
 void fn_801698B4(int layer, int id, int flag, float x, float y);
 float fn_80186960(float a);
-int fn_80231BD4(int a, int b, int c);
+int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
 extern const float lbl_806D6DE8;
 extern unsigned int lbl_806D7CD8;
@@ -437,8 +437,8 @@ extern void Stop__16clCSPartsConquerFv(void *p);
 extern void fn_80167F24(int layer, const unsigned short *s, float x, float y, ...);
 void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
 extern void fn_801A0004(void *spr);
-extern unsigned char fn_80231644(int *a, int *b, int *c, int chr, int kart);
-extern unsigned char fn_802317E0(int *a, int *b, int *c, int chr, int kart, int special);
+extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int chr, int kart);
+extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int chr, int kart, int special);
 extern unsigned char fn_80231B74(int id);
 extern const float lbl_806D7E28;
 extern const float lbl_806D7E2C;
@@ -1116,7 +1116,7 @@ extern "C" asm void Draw__17clCSSceneAccoladeFv(void) { /* 0x8014ADB4 size:0x364
     addi r4, r1, 0xc
     addi r5, r1, 0x8
     li r8, 0x0
-    bl fn_802317E0
+    bl FaceEffect_GetRes
     b fn_8014ADB4_L_8014AEA8
     fn_8014ADB4_L_8014AE90:
     lwz r6, 0x10(r28)
@@ -1124,7 +1124,7 @@ extern "C" asm void Draw__17clCSSceneAccoladeFv(void) { /* 0x8014ADB4 size:0x364
     lwz r7, 0x14(r28)
     addi r4, r1, 0xc
     addi r5, r1, 0x8
-    bl fn_80231644
+    bl FaceEffect_GetSlotRes
     fn_8014ADB4_L_8014AEA8:
     clrlwi r0, r3, 24
     cmplwi r0, 0x1

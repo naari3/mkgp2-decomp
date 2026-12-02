@@ -46,7 +46,7 @@ unsigned char fn_80183538(VtxHandle *h, int attr, void *out, int count);
 unsigned char fn_80182ED0(VtxHandle *h, int attr);
 void fn_801831F8(VtxHandle *h, int attr, void *indices, int count);
 void *HSD_MObjGetTObj(void *mobj);
-void fn_80182A5C(void *tobj, float u, float v);
+void TObjTranslate(void *tobj, float u, float v);
 float fn_80186960(float a);
 float LUT_Sin12Bit(float a);
 void DCFlushRange(void *p, unsigned int n);
@@ -236,7 +236,7 @@ void clSea::Update() {
         if (w->phaseU >= 360.0f) w->phaseU -= 360.0f;
         w->phaseV += w->speedV;
         if (w->phaseV >= 360.0f) w->phaseV -= 360.0f;
-        fn_80182A5C(HSD_MObjGetTObj(w->node ? w->node->mobj : 0), w->scaleU, w->scaleV);
+        TObjTranslate(HSD_MObjGetTObj(w->node ? w->node->mobj : 0), w->scaleU, w->scaleV);
         w->UpdateUV();
         DCFlushRange(w->output, w->count * 8);
     }

@@ -62,7 +62,7 @@ void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 void Object_RenderJObjTree(clNormal3D *, int);
 void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
-void fn_80182A5C(HSD_TObj *tobj, float u, float v);
+void TObjTranslate(HSD_TObj *tobj, float u, float v);
 HSD_CObj *HSD_CObjGetCurrent(void);
 Mtx *HSD_CObjGetInvViewingMtxPtr(HSD_CObj *cobj);
 void PSMTXCopy(const Mtx src, Mtx dst);

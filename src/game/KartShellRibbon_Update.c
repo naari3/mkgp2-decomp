@@ -17,7 +17,7 @@ extern unsigned char g_namCamFlag;
 extern unsigned char GetVBlankFlag(void);
 extern unsigned char VBlankValue_Get(void);
 extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
-extern int fn_80231BD4(int slot, int character, int alt);
+extern int FaceEffect_GetNameRes(int slot, int character, int alt);
 extern void PreloadResource(int id);
 extern void fn_80120A08(int id);
 extern void KartShellRibbon_DrawCb(unsigned char *self);
@@ -36,17 +36,17 @@ void KartShellRibbon_Update(DrawEffect *self)
         if (g_gameMode == 0) {
             if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.camera != 0 &&
                 g_namCamFlag != 0 && slot != 6) {
-                self->handle[0].id = fn_80231BD4(slot, driver->chara, 0);
+                self->handle[0].id = FaceEffect_GetNameRes(slot, driver->chara, 0);
                 self->handle[1].id = tex.id[slot];
             }
         } else if (g_gameMode == 2) {
             if (slot != 6 && ((PcbSlot_GetByIndex(slot)[3] >> 5) & 1)) {
-                self->handle[0].id = fn_80231BD4(slot, driver->chara, 1);
+                self->handle[0].id = FaceEffect_GetNameRes(slot, driver->chara, 1);
                 self->handle[1].id = tex.id[slot];
             }
         }
         if (self->handle[0].id == -1 && self->handle[1].id == -1) {
-            self->handle[0].id = fn_80231BD4(6, driver->chara, 0);
+            self->handle[0].id = FaceEffect_GetNameRes(6, driver->chara, 0);
             self->handle[1].id = -1;
         }
         if (self->handle[0].id != -1) {

@@ -19,7 +19,7 @@ static inline void TObjTranslate(TObjView *tobj, float x, float y) {
     }
 }
 
-void fn_80182AA4(DObjView *dobj, float x, float y) {
+void DObjsTranslate(DObjView *dobj, float x, float y) {
     for (; dobj != 0; dobj = dobj->next) {
         TObjTranslate(HSD_MObjGetTObj(DObjGetMObj(dobj)), x, y);
     }
