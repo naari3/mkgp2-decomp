@@ -1680,7 +1680,7 @@ config.libs = [
             Object(Matching, "game/JObj_Visibility.c"),
             Object(Matching, "game/CourseBgm_Free.c"),
             Object(Matching, "game/CourseBgm_Load.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/EffectSpeedAction_SpeedScale_Dtor.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr"], extab_padding=b""),
+            Object(Matching, "game/EffectSpeedAction_SpeedScale_Dtor.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr", "-sym on"], extab_padding=b""),
             Object(Matching, "game/clNormal3D_Construct.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/cLNormal3DWrap_Mgr_GetPeakActiveCount.c"),
             Object(Matching, "game/cLNormal3DWrap.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline noauto,deferred", "-sym on"]),

@@ -59,12 +59,6 @@ skip:
 }
 
 
-/* 0x80065748 */
-SpeedScaleHolder::~SpeedScaleHolder() throw() { delete p; }
-
-/* 0x800656B8 */
-SpeedMueHolder::~SpeedMueHolder() throw() { delete p; }
-
 
 /* 0x80065688 */
 bool nsEffectSpeed::clActionSpeedScale::Process() {
@@ -136,6 +130,8 @@ void nsEffectSpeed::clActionSpeedScale::Reset() {
     value = 0.0f;
 }
 
+
+#include "src/game/EffectSpeedAction_holders.inc"
 
 /* 0x8006520C */
 void nsEffectSpeed::clActionMueScale::Reset() {

@@ -776,15 +776,11 @@ Tried without result this round:
     destructor: like the Hud* thunks, it follows the last generated
     function, so the original's last generated function was a leaf or
     dropped one from the base destructor's file. Open.
-  - EffectSpeedAction_SpeedScale_Dtor (12-02): the target order (holder
-    destructors interleaved with the two Reset methods after the
-    constructor) comes out exactly with the holder destructors inline in
-    nsEffectSpeed.h, both Reset methods `inline` where they are, and -sym on:
-    the constructor's pending inlines are flushed after it in reverse order
-    of reference. But an inline Reset moves clActionMueScale's key function:
-    with Process first the class names come out clAction, MueScale,
-    SpeedScale (target MueScale, clAction, SpeedScale); with the destructor
-    first the names are right but MueScale::Reset is generated first.
+  - EffectSpeedAction_SpeedScale_Dtor: solved 12-02 (n3) without moving a
+    key function: the Reset methods stay ordinary; an included file between
+    them holds the inline mue holder destructor (flushed after the
+    SpeedInitOwner constructor) and the ordinary scale holder destructor
+    (generated between the Resets); -sym on.
   - teSingleton units (RankLog): the target generates the
     base dtor right after ~T, ours after the export whose inlined
     constructor's cleanup names it. clDrawManager and TransitionEffect were
