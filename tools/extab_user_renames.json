@@ -8237,8 +8237,7 @@
     "fn_80231B74__Fi": "fn_80231B74",
     "fn_80231A50__Fi": "fn_80231A50",
     "__RTTI__11clEFacePoly": "clEFacePoly_RTTI_806D0620",
-    "__RTTI__17clEFacePolyEffect": "clEFacePolyEffect_RTTI_806D0628",
-    "#align4": ".rodata"
+    "__RTTI__17clEFacePolyEffect": "clEFacePolyEffect_RTTI_806D0628"
   },
   "src/game/EName3D.cpp": {
     "__nw__FUl": "Alloc",

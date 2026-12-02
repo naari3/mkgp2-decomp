@@ -9,11 +9,6 @@ extern const char lbl_803DA6E0[0xC] = "clEnemyFace";
 extern const char lbl_803DA6EC[0x11] = "clCDispInterface";
 extern const char lbl_803DA700[0xA] = "clEFace3D";
 
-/* fakematch (layout): retain the zero word before the next pool at 0x803DA710.
- * natural: the linker's eight-byte alignment of the next .rodata section. */
-#ifdef __MWERKS__
-__declspec(section ".rodata") extern const unsigned int gap_06_803DA70C_rodata = 0;
-#endif
 
 
 static inline void LoadTireSpriteResources() {

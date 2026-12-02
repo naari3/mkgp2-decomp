@@ -8,8 +8,9 @@
  * emitted with its class's destructor, which puts __vt__11clEFacePoly before
  * the switch tables and __vt__17clEFacePolyEffect after them, as in the
  * target. The real TU probably starts earlier (EnemyFaceDraw at 0x8022BFA8
- * reads the pool 0x803DA710 that ends where this .rodata starts, which is
- * why .rodata is pinned to 4-byte alignment in extab_user_renames.json).
+ * reads the pool 0x803DA710 that ends where this .rodata starts). The
+ * .rodata keeps MWCC's 8-byte alignment; the linker's padding before it is
+ * the zero word at 0x803DA70C after EnemyFace.cpp's names.
  */
 
 #include "game/types/size_t.h"
