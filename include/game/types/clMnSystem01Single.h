@@ -96,7 +96,7 @@ struct clMnSystem01Single : clSceneInterface {
     VHolder<FlowFaderI> fade;
     SceneBase *task;
     int state;
-    int unk18;
+    int pad_18;
     clMnSystem01Single();
     ~clMnSystem01Single();
     virtual void Destroy();

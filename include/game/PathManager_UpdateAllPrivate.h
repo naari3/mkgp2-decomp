@@ -16,7 +16,7 @@ typedef struct UpdateKart {
     unsigned char suppressResult;
 } UpdateKart;
 typedef struct UpdateEntry {
-    int changed, node, field8;
+    int changed, node, pad_8;
     float *px, *py, *pz;
     float lapTimes[10];
     float bestLap;
@@ -25,13 +25,13 @@ typedef struct UpdateEntry {
     float totalTime;
     int lap;
     float distance;
-    int rank, field5C, field60;
+    int rank, field5C, pad_60;
     char pad64[0x70-0x64];
     int maxNode, field74, field78, pathVariant;
     float previous[3];
     void *item;
     UpdateKart *kart;
-    int field94;
+    int pad_94;
 } UpdateEntry;
 typedef struct UpdateManager {
     char cursor[0x10];

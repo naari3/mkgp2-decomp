@@ -5,10 +5,10 @@
 typedef struct PickupSlot { int uses; int itemId; } PickupSlot;
 typedef struct PickupState {
     PickupSlot slots[10];
-    int field50;
+    int pad_50;
     int slot, lastSlot, result;
     unsigned char spinning, active, pad62[2];
-    int timer, field68, state, queuedItem, field74;
+    int timer, pad_68, state, queuedItem, pad_74;
     void *hud;
     unsigned char playSE, pad7d[3];
     int cooldown;

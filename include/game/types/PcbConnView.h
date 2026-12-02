@@ -12,7 +12,7 @@ typedef struct PcbConnView {
     int portCycle;               /* 0x34 */
     int closeCount;              /* 0x38 */
     unsigned char cycleEnabled;  /* 0x3C */
-    unsigned char field3D;       /* 0x3D */
+    unsigned char headerActive;  /* 0x3D */
     unsigned char active;        /* 0x3E */
     unsigned char pad3F;
     void *buffer;                /* 0x40 */

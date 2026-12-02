@@ -2,9 +2,9 @@
 #define GAME_TYPES_SPRITE_H
 
 struct Sprite {
-    int field00;
+    int pad_00;
     int style;
-    int field08;
+    int pad_08;
     float x;
     float y;
     char pad14[0x30 - 0x14];

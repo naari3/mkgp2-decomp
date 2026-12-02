@@ -22,7 +22,7 @@ struct clEzMenu : clSceneInterface {
     void *context;
     MenuSprite801F *sprites;
     VHolder<FlowFaderI> fade;
-    int field14;
+    int pad_14;
     int selection;
     int option;
     int level;

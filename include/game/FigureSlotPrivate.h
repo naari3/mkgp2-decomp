@@ -5,7 +5,7 @@
 void* operator new(size_t);
 void operator delete(void*) throw();
 struct FigureSprite {
-    int field0, layer, field8;
+    int field0, layer, pad_8;
     float x,y,sx,sy,rotation,alpha;
     char tail[12];
     void SetScale(float scale) { sx=scale; sy=scale; }

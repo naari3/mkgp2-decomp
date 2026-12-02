@@ -7,7 +7,7 @@ typedef struct CancelKart {
     unsigned char pad000[0x174];
     unsigned char showAccessory;
     unsigned char pad175[3];
-    int field178;
+    int pad_178;
     unsigned char pad17C[0x205 - 0x17C];
     unsigned char flag205;
     unsigned char pad206[0x29C - 0x206];

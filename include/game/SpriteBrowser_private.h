@@ -18,7 +18,7 @@ struct SpriteBrowser {
     void *vtable;
     int animation;
     int repeat;
-    int fieldC;
+    int pad_C;
     BrowserSprite *sprite;
 };
 extern "C" {

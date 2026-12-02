@@ -13,7 +13,7 @@ struct ChoiceRender {
     ChoiceStatus *status;
 };
 struct ChoiceOther : VObject {
-    int field04, field08;
+    int field04, pad_08;
     float x, y, scale;
     char pad18[0x48];
     ChoiceOther(ChoiceRender *, int);

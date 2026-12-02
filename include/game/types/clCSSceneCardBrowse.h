@@ -4,7 +4,7 @@
 #include "game/types/clSceneInterface.h"
 struct SelectPanel { char prefix[0x1c]; float x,y; void SetPos(float a,float b) { x=a; y=b; } };
 struct SelectBadge {
-    int mode; int field4; float x,y; char tail[0x10];
+    int mode; int pad_4; float x,y; char tail[0x10];
     SelectBadge();
     void SetPos(float a,float b) { x=a; y=b; }
 };

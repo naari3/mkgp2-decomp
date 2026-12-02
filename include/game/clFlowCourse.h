@@ -5,7 +5,7 @@
 struct CourseSprite {
     void *vt;
     int layer;
-    int field08;
+    int pad_08;
     float x, y;
     float scaleX, scaleY, rotation, alpha;
     char pad24[0xC];

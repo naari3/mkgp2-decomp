@@ -5,7 +5,7 @@
 struct TextDraw801F {
     float x,y,cursorX,scaleX,scaleY,angle;
     int font;
-    int field1C;
+    int pad_1C;
     unsigned int color;
     unsigned short glyphs[256];
     float z;

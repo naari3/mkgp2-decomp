@@ -4,7 +4,7 @@ struct HudDeleteView { virtual ~HudDeleteView(); };
 struct HudChild { virtual void Destroy(); virtual void Stop(); };
 struct HudRoot {
     HudRoot(); ~HudRoot();
-    void *vptr; int field4; void *hostVptr; int fieldC;
+    void *vptr; int pad_4; void *hostVptr; int pad_C;
     int state; HudChild *child;
 };
 struct HudFlow : HudRoot { HudFlow(); };

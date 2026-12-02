@@ -8,7 +8,7 @@ struct MovementSettings {
     float field0c, field10, field14, field18, field1c;
     unsigned char field20, field21;
     bool field22;
-    unsigned char field23;
+    unsigned char pad_23;
     int field24, field28;
     MovementSettings(int, int, bool);
 };

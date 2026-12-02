@@ -44,7 +44,7 @@ struct HudManager {
     HudPart *parts[23];
     int lap;
     float timeLeft;
-    float field74;
+    float pad_74;
     float lapScale;
     int style;
     HudPart *CreatePart(int idx, unsigned char force);

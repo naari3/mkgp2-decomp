@@ -11,8 +11,8 @@ struct TitleNameHud : HudPart {
     int count;
     int state;
     int title;
-    int field78;
-    int field7C;
+    int pad_78;
+    int pad_7C;
     VHolder<FlowFaderF> slide;
     VHolder<FlowFaderF> scale;
     char name[0x200];

@@ -4,7 +4,7 @@
 struct FlowEntry {
     FlowObject *(*create)();
     const char *name;
-    int field8;
+    int pad_8;
 };
 struct FlowDispatcher {
     FlowEntry *entries;

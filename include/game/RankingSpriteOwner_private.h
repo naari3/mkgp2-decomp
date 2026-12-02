@@ -4,7 +4,7 @@
 #include "dolphin/mtx.h"
 
 struct RankingSprite {
-    int field0, layer, field8;
+    int field0, layer, pad_8;
     float x, y, sx, sy;
     char pad1C[4];
     float alpha;

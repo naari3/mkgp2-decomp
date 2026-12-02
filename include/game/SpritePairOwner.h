@@ -3,7 +3,7 @@
 #include "game/FlowScene.h"
 /* Shared Sprite ABI already used by the flow scenes; observed fields only. */
 struct Sprite {
-    int field0, layer, field8;
+    int field0, layer, pad_8;
     float x, y;
     char pad14[0x20 - 0x14];
     float alpha;

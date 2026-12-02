@@ -3,7 +3,7 @@
 
 /* Private ABI views for resultscene.cpp constructor-owned objects. */
 struct ResultPopupSprite {
-    int field0, layer, field8;
+    int field0, layer, pad_8;
     float x, y, sx, sy, angle, alpha;
     char pad24[0x30 - 0x24];
     ResultPopupSprite(int resource, int mode, int flags);
@@ -11,7 +11,7 @@ struct ResultPopupSprite {
 struct ResultPopupText {
     float x, y, cursorX, scaleX, scaleY, angle;
     int font;
-    int field1c;
+    int pad_1c;
     unsigned int color;
     unsigned short glyphs[256];
     float z;
