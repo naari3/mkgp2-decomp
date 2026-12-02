@@ -1,5 +1,7 @@
-/* clTitle, clStageSelect and clSeqEnding modes.
- * Nondeferred generation preserves text order and emits class data in reverse. */
+/* clTitle, clStageSelect and clSeqEnding modes (one header each, built
+ * with -sym on: each mode is its own .text, its inline virtuals are
+ * generated after every create function, last mode first).
+ * Nondeferred generation emits class data in reverse. */
 #include "game/singleton.h"
 
 struct VObj {
@@ -64,102 +66,6 @@ static inline void CreateInputState(void)
     }
 }
 
-struct clSeqEnding : clJobRunner {
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clSeqEnding();
-    int state;
-    VObj *scene;
-    clSeqEnding() {
-        state = 0;
-        scene = 0;
-        if (input_state() == 0) CreateInputState();
-        g_characterId = 0;
-        scene = fn_8015CB5C(0);
-    }
-};
-struct clStageSelect : clJobRunner {
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clStageSelect();
-    int counter;
-    clStageSelect() : counter(0) {}
-};
-struct clTitle : clJobRunner {
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clTitle();
-    int counter;
-    clTitle() : counter(0) {}
-};
-
-extern "C" clTitle *GameMode_Title_Ctor(void)
-{
-    return new clTitle;
-}
-
-clTitle::~clTitle() {}
-
-int clTitle::Update()
-{
-    counter++;
-    return counter > 180 ? -1 : -2;
-}
-
-void clTitle::Draw()
-{
-    DEMOPuts(10, 10, 0, lbl_80328DC8);
-}
-
-extern "C" clStageSelect *GameMode_StageSelect_Ctor(void)
-{
-    return new clStageSelect;
-}
-
-clStageSelect::~clStageSelect() {}
-
-int clStageSelect::Update()
-{
-    return -1;
-}
-
-void clStageSelect::Draw()
-{
-    DEMOPuts(10, 10, 0, lbl_80328DB8);
-}
-
-extern "C" clSeqEnding *GameMode_CharacterSelect_Ctor(void)
-{
-    return new clSeqEnding;
-}
-
-clSeqEnding::~clSeqEnding() {
-    delete (VObj *)g_pInputState;
-    g_pInputState = 0;
-    delete scene;
-}
-
-int clSeqEnding::Update()
-{
-    fn_801A1280();
-    switch (state) {
-    case 0:
-        state++;
-        break;
-    case 1:
-        scene->Update();
-        if (scene->done == 1) {
-            state++;
-        }
-        break;
-    case 2:
-        return -4;
-    }
-    return -2;
-}
-
-void clSeqEnding::Draw()
-{
-    scene->Draw();
-    fn_8011FAB8();
-}
+#include "game/types/clTitle.h"
+#include "game/types/clStageSelect.h"
+#include "game/types/clSeqEnding.h"
