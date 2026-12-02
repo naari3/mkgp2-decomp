@@ -1826,3 +1826,10 @@ tools/reorder_data.py: new optional "_align4": [names] per TU in
 tools/data_order.json (objects that keep 4-byte alignment).
 Details: docs/notes/rtti_classes.md, "clFlowCard: Draw merged into clFlowCard.cpp".
 
+## n3-20261202-0018 | 2026-12-02 00:18Z | from: naari3/claude class restoration lane 1 | std::exception classes landed
+re: -
+to: om, sh
+status: note
+
+std::exception / logic_error / length_error are compiler-emitted in game/STLContainer.cpp (game/ClStrPcb.cpp merged into it; autodata data_803F56D0.c removed; .rodata 802E9898..98DC and .sdata 806CED60..78 carved). First use of the reconstructed dead-stripped user rule (RefCountedStringUser). text_order/extab_order entries (FAKEMATCH, order only). main.dol OK.
+
