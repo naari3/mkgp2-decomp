@@ -1,3 +1,5 @@
+#include "game/types/ItemObject.h"
+#include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
 
 typedef struct BurstIdx {
@@ -18,14 +20,14 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled
 extern void DrawEffect_KartWheel_TripleChildSpawn(unsigned char *self);
 extern void Effect_ExplosionPiece_Update(unsigned char *e);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
-extern void fn_80103144(unsigned char *self, unsigned char *w);
-extern void Item_PrepareHitRebound(unsigned char *self, void *a, void *b, void *c);
+extern void fn_80103144(ItemObject *self, ThrownItemWork *w);
+extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 #ifdef __MWERKS__
-extern void Vec3_AddNormalizedXZ(unsigned char *self, void *a, Vec b);
+extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_AddNormalizedXZ(unsigned char *, void *, Vec *);
-static inline void Vec3_AddNormalizedXZ_ByValue(unsigned char *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
+extern void Vec3_AddNormalizedXZ(ItemObject *, void *, Vec *);
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #endif
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
@@ -39,10 +41,10 @@ extern void Vec3_Scale(void *dst, void *src, float s);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
-extern int Item_AdvanceTetherToJoint13(unsigned char *self, float *tether, float scale, float a, float b);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern int Item_OrbitAnchorKart(unsigned char *self, void *offset, unsigned int timer, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 #ifdef __MWERKS__
 extern char ItemObject_GetGroundTypeAt(Vec pos, float *y, void *n);
 #else
@@ -51,7 +53,7 @@ extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
 static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-extern void ItemObject_DecrementCategoryBudget(unsigned char *self);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
 extern void Matrix4_Identity(float m[4][4]);
 extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
@@ -92,15 +94,9 @@ static inline void DrawEffect_ApplyScaleAndIntensity_ByValue(void *e, Vec pos, f
 extern unsigned char lbl_80330D10[];
 extern ScaleKey lbl_804218E0[3];
 
-#define F(o) (*(float *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define KIND (*(int *)(self + 0x8))
-#define WF(o) (*(float *)(w + (o)))
-#define WU(o) (*(unsigned int *)(w + (o)))
-#define WP(o) (*(void **)(w + (o)))
 #define WB(o) (*(unsigned char **)(w + (o)))
 
-static inline void Item8010376C_Burst(unsigned char *self, unsigned char *w, unsigned char *base)
+static inline void Item8010376C_Burst(ItemObject *self, ThrownItemWork *w, unsigned char *base)
 {
     BurstIdx idx;
     BurstPos pos;
@@ -108,20 +104,20 @@ static inline void Item8010376C_Burst(unsigned char *self, unsigned char *w, uns
     int i;
     unsigned char k;
 
-    self[0x28] = 0;
+    self->sprite.animated = 0;
     idx = *(BurstIdx *)(base + 0x408);
     pos = *(BurstPos *)(base + 0x41C);
     for (i = 0; i < 6; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
-            Vec3_Copy(e + 0x8C, self + 0xA0);
+            Vec3_Copy(e + 0x8C, &self->position);
             GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e[0x190] = 1;
             e[0x191] = 2;
-            *(void **)(e + 0x11C) = WP(0x9C);
-            switch (KIND) {
+            *(void **)(e + 0x11C) = w->target;
+            switch (self->kind) {
             case 0x5B:
                 k = idx.v[0][i];
                 break;
@@ -141,27 +137,27 @@ static inline void Item8010376C_Burst(unsigned char *self, unsigned char *w, uns
             e[0x193] = 1;
         }
     }
-    SoundMgr_PlaySE_Positional(0x87, *(Vec *)(self + 0xA0), 0);
-    self[0xC8] = 3;
-    self[0xC9] = 0;
+    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+    self->state = 3;
+    self->step = 0;
 }
 
-static inline void Item8010376C_Rebound(unsigned char *self, unsigned char *w, unsigned char *base)
+static inline void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w, unsigned char *base)
 {
     Vec p;
 
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        Item_PrepareHitRebound(self, w + 0x40, w + 0x34, w + 0x4);
-        self[0xC9]++;
+        Item_PrepareHitRebound(self, &w->offset, &w->anchor, &w->timers[0]);
+        self->step++;
     case 1:
-        Vec3_AddNormalizedXZ(self, w + 0x40, *(Vec *)(w + 0x34));
-        if (WU(0x4) == 0) {
-            if (w[1]) {
-                ItemHit_Dispatch(self, 0, self + 0xA0, WP(0x9C));
+        Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
+        if (w->timers[0] == 0) {
+            if (w->bounces) {
+                ItemHit_Dispatch(self, 0, &self->position, w->target);
             }
-            if (w[1]) {
-                self[0xC9]++;
+            if (w->bounces) {
+                self->step++;
             } else {
                 Item8010376C_Burst(self, w, base);
                 return;
@@ -169,60 +165,60 @@ static inline void Item8010376C_Rebound(unsigned char *self, unsigned char *w, u
         }
         break;
     case 2:
-        Vec3_Scale(w + 0x40, w + 0x40, 0.9f);
-        F(0x2C) -= 0.05f;
-        if (F(0x2C) < 0.0f) {
-            self[0x28] = 0;
-            self[0xC8] = 3;
-            self[0xC9] = 0;
+        Vec3_Scale(&w->offset, &w->offset, 0.9f);
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(WP(0x9C)));
-    Vec3_Add_DestFirst(self + 0xA0, &p, w + 0x40);
+    Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(w->target));
+    Vec3_Add_DestFirst(&self->position, &p, &w->offset);
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-static inline void Item8010376C_Explode(unsigned char *self, unsigned char *w, unsigned char *base)
+static inline void Item8010376C_Explode(ItemObject *self, ThrownItemWork *w, unsigned char *base)
 {
     Item8010376C_Burst(self, w, base);
 }
 
-static inline void Item8010376C_GroundFade(unsigned char *self, unsigned char *w)
+static inline void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
 {
     float gy;
 
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        ItemObject_GetGroundTypeAt(*(Vec *)(self + 0xA0), (float *)(w + 0x18), 0);
-        if (*(char *)(self + 0xCB) != 5) {
-            WU(0x4) = 10;
+        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+        if (self->mode != 5) {
+            w->timers[0] = 10;
         } else {
-            WU(0x4) = 0;
+            w->timers[0] = 0;
         }
-        if (*(char *)(self + 0xCB) == 5) {
-            F(0xBC) = 0.0f;
+        if (self->mode == 5) {
+            self->velocity.y = 0.0f;
         }
-        self[0xC9]++;
+        self->step++;
     case 1:
         break;
     }
-    if (WU(0x4) == 0) {
-        F(0x2C) -= 0.05f;
-        if (F(0x2C) < 0.0f) {
-            F(0x2C) = 0.0f;
-            self[0xC8] = 3;
-            self[0xC9] = 0;
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.alpha = 0.0f;
+            self->state = 3;
+            self->step = 0;
             return;
         }
     }
-    if (*(char *)(self + 0xCB) != 5) {
-        F(0xBC) += -0.1f;
+    if (self->mode != 5) {
+        self->velocity.y += -0.1f;
     }
-    if (ItemObject_GetGroundTypeAt(*(Vec *)(self + 0xA0), &gy, 0)) {
-        F(0xA4) = F(0xA4) + (gy - WF(0x18));
-        WF(0x18) = gy;
+    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+        self->position.y = self->position.y + (gy - w->u18.groundY);
+        w->u18.groundY = gy;
     }
     Item_DecayVelocityScalar(self, 2.0f);
 }
@@ -234,10 +230,10 @@ static inline void Timer_Tick(unsigned int *t)
     }
 }
 
-void fn_8010376C(unsigned char *self)
+void fn_8010376C(ItemObject *self)
 {
     unsigned char *base = lbl_80330D10;
-    unsigned char *w = self + 0xEC;
+    ThrownItemWork *w = (ThrownItemWork *)self->work;
     float m[4][4];
     float mA[4][4];
     float mB[4][4];
@@ -248,75 +244,75 @@ void fn_8010376C(unsigned char *self)
     int j;
     int k;
 
-    switch (S8(0xC8)) {
+    switch (self->state) {
     case 0:
-        switch (KIND) {
+        switch (self->kind) {
         case 0x5B:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x5A);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x5A);
             break;
         case 0x5C:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x5B);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x5B);
             break;
         case 0x5D:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x5C);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x5C);
             break;
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-        w[0] = 1;
-        self[0x14] = 4;
-        self[0x8C] = 2;
-        self[0x8D] = 0;
-        WF(0x14) = 0.0f;
-        WP(0x4C) = DrawEffect_SpawnDirect(DrawEffect_KartWheel_TripleChildSpawn);
-        if (WP(0x4C) != 0) {
-            *(int *)(WB(0x4C) + 0x10) = KIND;
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        w->applyTransform = 1;
+        self->sprite.flags = 4;
+        self->hitPriority = 2;
+        self->hitState = 0;
+        w->frame = 0.0f;
+        w->fx = DrawEffect_SpawnDirect(DrawEffect_KartWheel_TripleChildSpawn);
+        if (w->fx != 0) {
+            *(int *)(w->fx + 0x10) = self->kind;
         }
-        self[0xC8] = 1;
-        self[0xC9] = 0;
+        self->state = 1;
+        self->step = 0;
     case 1:
         fn_80103144(self, w);
         break;
     case 2:
-        switch (S8(0xCB)) {
+        switch (self->mode) {
         case 0:
             Item8010376C_Rebound(self, w, base);
             break;
         case 3:
-            switch (S8(0xC9)) {
+            switch (self->step) {
             case 0:
-                GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
-                self[0x3C] = 0;
-                WF(0x18) = 0.0f;
-                WF(0x1C) = F(0xC4);
-                self[0xC9]++;
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                self->sprite.castShadow = 0;
+                w->u18.groundY = 0.0f;
+                w->tetherScale = self->scale;
+                self->step++;
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, (float *)(w + 0x18), WF(0x1C), 0.087266445f, 0.087266445f)) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+            if (Item_AdvanceTetherToJoint13(self, &w->u18.groundY, w->tetherScale, 0.087266445f, 0.087266445f)) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
             }
             break;
         case 4:
             Item8010376C_Explode(self, w, base);
             break;
         case 6:
-            switch (S8(0xC9)) {
+            switch (self->step) {
             case 0:
-                GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
-                self[0x3C] = 0;
-                Vec3_Subtract_DestFirst(w + 0x34, self + 0xA0, *(unsigned char **)(self + 0x9C) + 0xA0);
-                WU(0x4) = 30;
-                self[0xC9]++;
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                self->sprite.castShadow = 0;
+                Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+                w->timers[0] = 30;
+                self->step++;
             case 1:
                 break;
             }
             Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, w + 0x34, WU(0x4), 0.26179934f, 0.26179934f)) {
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+            if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
             }
             break;
         case 7:
@@ -331,84 +327,84 @@ void fn_8010376C(unsigned char *self)
         }
         break;
     case 3:
-        if (WP(0x4C) != 0) {
-            WB(0x4C)[0xC9] = 1;
+        if (w->fx != 0) {
+            w->fx[0xC9] = 1;
         }
-        WP(0x4C) = 0;
-        if (WP(0x50) != 0) {
-            WB(0x50)[0xC9] = 1;
+        w->fx = 0;
+        if (w->fx2 != 0) {
+            w->fx2[0xC9] = 1;
         }
-        WP(0x50) = 0;
+        w->fx2 = 0;
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(self + 0xA0, self + 0xA0, self + 0xB8);
-    if (w[0]) {
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    if (w->applyTransform) {
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, F(0xC4));
-        Matrix4_PreMultiplyRotZ(m, m, F(0xB4));
-        Matrix4_PreMultiplyRotX(m, m, F(0xAC));
-        Matrix4_PreMultiplyRotY(m, m, F(0xB0));
-        Mtx44_Translate(m, m, *(Vec *)(self + 0xA0));
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, m);
+        Mtx44_Scale_Uniform(m, m, self->scale);
+        Matrix4_PreMultiplyRotZ(m, m, self->rotation.z);
+        Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
+        Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
+        Mtx44_Translate(m, m, self->position);
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }
-    if (KIND == 0x5C) {
-        if (*(char *)(self + 0x1D) != 1) {
-            WF(0x14) += 2.0f;
-            if (140.0f <= WF(0x14)) {
-                WF(0x14) -= 140.0f;
+    if (self->kind == 0x5C) {
+        if (self->sprite.anim != 1) {
+            w->frame += 2.0f;
+            if (140.0f <= w->frame) {
+                w->frame -= 140.0f;
             }
         } else {
-            WF(0x14) = 0.0f;
+            w->frame = 0.0f;
         }
         scale = *(Vec *)(base + 0x3FC);
         for (j = 0; j < 3; j++) {
             key = &lbl_804218E0[j];
             out = &(&scale.x)[j];
             for (k = 0; k < 11; k++) {
-                if (key->t[k] <= WF(0x14) && WF(0x14) <= key->t[k + 1]) {
-                    *out = (WF(0x14) - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) + key->v[k];
+                if (key->t[k] <= w->frame && w->frame <= key->t[k + 1]) {
+                    *out = (w->frame - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) + key->v[k];
                     *out *= 0.7f;
                 }
             }
         }
-        Mtx_TransposeToMtx44(mA, self + 0x48);
+        Mtx_TransposeToMtx44(mA, self->sprite.matrix);
         Matrix4_Identity(mB);
         Mtx44_Scale_PerAxis(mB, mB, scale.x, scale.y, scale.z);
         Matrix4_Multiply(mA, mB, mA);
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, mA);
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mA);
     }
-    SpriteSlot_TickAnim(self + 0x14);
-    switch (KIND) {
+    SpriteSlot_TickAnim(&self->sprite);
+    switch (self->kind) {
     case 0x5B:
-        JointByName_GetWorldPosition(&jp, self + 0x14, (char *)(base + 0x464));
+        JointByName_GetWorldPosition(&jp, &self->sprite, (char *)(base + 0x464));
         break;
     case 0x5C:
-        JointByName_GetWorldPosition(&jp, self + 0x14, (char *)(base + 0x484));
+        JointByName_GetWorldPosition(&jp, &self->sprite, (char *)(base + 0x484));
         break;
     case 0x5D:
-        JointByName_GetWorldPosition(&jp, self + 0x14, (char *)(base + 0x49C));
+        JointByName_GetWorldPosition(&jp, &self->sprite, (char *)(base + 0x49C));
         break;
     }
-    if (WP(0x4C) != 0) {
-        if (KIND == 0x5C) {
-            *(float *)(WB(0x4C) + 0x150) = WF(0x14) / 140.0f;
+    if (w->fx != 0) {
+        if (self->kind == 0x5C) {
+            *(float *)(w->fx + 0x150) = w->frame / 140.0f;
         } else {
-            *(float *)(WB(0x4C) + 0x150) += 0.007142857f;
-            if (1.0f < *(float *)(WB(0x4C) + 0x150)) {
-                *(float *)(WB(0x4C) + 0x150) -= 1.0f;
+            *(float *)(w->fx + 0x150) += 0.007142857f;
+            if (1.0f < *(float *)(w->fx + 0x150)) {
+                *(float *)(w->fx + 0x150) -= 1.0f;
             }
         }
-        if (*(signed char *)(self + 0x28)) {
-            DrawEffect_KartWheel_TripleChildUpdate(WP(0x4C), jp, F(0xC4), F(0x2C));
+        if (self->sprite.animated) {
+            DrawEffect_KartWheel_TripleChildUpdate(w->fx, jp, self->scale, self->sprite.alpha);
         } else {
-            DrawEffect_KartWheel_TripleChildUpdate(WP(0x4C), jp, F(0xC4), 0.0f);
+            DrawEffect_KartWheel_TripleChildUpdate(w->fx, jp, self->scale, 0.0f);
         }
     }
-    DrawEffect_ApplyScaleAndIntensity(WP(0x50), jp, F(0xC4), F(0x2C));
-    Timer_Tick((unsigned int *)(w + 0x4));
-    Timer_Tick((unsigned int *)(w + 0x8));
-    Timer_Tick((unsigned int *)(w + 0xC));
-    Timer_Tick((unsigned int *)(w + 0x10));
+    DrawEffect_ApplyScaleAndIntensity(w->fx2, jp, self->scale, self->sprite.alpha);
+    Timer_Tick(&w->timers[0]);
+    Timer_Tick(&w->timers[1]);
+    Timer_Tick(&w->timers[2]);
+    Timer_Tick(&w->timers[3]);
 }
