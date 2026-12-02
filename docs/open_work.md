@@ -186,8 +186,9 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `opt_common_subs off` the four cases share one load of lbl_806D9D38
   hoisted above the switch (`fmr f31,f0`), 74 words; `-offset`,
   `0.0f - k`, `k * -1.0f`, a non-const extern all fail. The constant lives
-  in the shared autodata unit sdata2_806D9560.c; owning the unit's literal
-  pool might be the real fix (not tried).
+  in the shared autodata unit sdata2_806D9560.c. Owning it does not help:
+  in a small test a defined `const float K = 30.0f` (static or not) is
+  folded (`-K` becomes a second literal), only an extern gives `fneg`.
 - Item_OrbitAnchorKart.c (lane 2, 2026-12-02): the target's empty branch is
   `bge else; b end`. An empty block, `;`, `if (off) {}`, `len = len;` and an
   inverted `>=` test drop the `b` (-4); `target = target;` is 8 words off.
@@ -200,7 +201,9 @@ strings). Tried without result, so start elsewhere or with a new idea:
 - PodiumPose.c PoseChar ctor (lane 2, 2026-12-02): `this->pos = *pos;
   this->rot = *rot;` (or per-component copies) interleaves loads and stores,
   13 words; `Vec3 p = *pos, r = *rot;` copies first goes through the stack,
-  +0x30. The target loads all six floats before the first store.
+  +0x30; an inline `PoseSet(&pos, x, y, z)` per vector or one inline taking
+  all six floats is 13-14 words off. The target loads all six floats
+  before the first store.
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
