@@ -2,6 +2,8 @@
  * kart for two turns, spiralling outward and then back in, with a bob
  * that dips lower on the last turn. It spawns an orbit spark at the start,
  * then fades out. */
+#include "game/types/ItemObject.h"
+#include "game/types/HandheldItemWork.h"
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
@@ -21,14 +23,8 @@ extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_KartOrbitSpark_Update(unsigned char *self);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
-#define F(o) (*(float *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define SF(o) (*(float *)(sub + (o)))
-#define SU32(o) (*(unsigned int *)(sub + (o)))
-#define SP(o) (*(unsigned char **)(sub + (o)))
-#define SV(o) ((Vec *)(sub + (o)))
 
-void ItemObject_Tick_Kind27_TimedDrop(unsigned char *self, unsigned char *sub)
+void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
 {
     float root[4][4];
     Vec v;
@@ -36,76 +32,76 @@ void ItemObject_Tick_Kind27_TimedDrop(unsigned char *self, unsigned char *sub)
     float h;
     unsigned char *e;
 
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 1, 0.0f);
-        SpriteSlot_SetScale(self + 0x14, 1.0f);
-        SF(0x14) = 0.0f;
-        SU32(0x4) = 0;
-        S8(0xC9)++;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        sub->u14.angle = 0.0f;
+        sub->timers[0] = 0;
+        self->step++;
     case 1:
-        if (6.283184f < SF(0x14)) {
-            SF(0x14) -= 6.283184f;
-            S8(0xC9)++;
+        if (6.283184f < sub->u14.angle) {
+            sub->u14.angle -= 6.283184f;
+            self->step++;
         }
         break;
     case 2:
-        if (6.283184f < SF(0x14)) {
-            S8(0xC9)++;
+        if (6.283184f < sub->u14.angle) {
+            self->step++;
         }
         break;
     case 3:
-        F(0x2C) -= 0.1f;
-        if (F(0x2C) < 0.0f) {
-            self[0x28] = 0;
-            S8(0xC8) = 3;
-            S8(0xC9) = 0;
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
         break;
     }
 
-    SF(0x38) += 0.15f;
-    h = Vec3_HorizontalMagnitude(SV(0x34));
-    Vec3_ScaleXZ(SV(0x34), SV(0x34), 1.0f / h);
+    sub->offset.y += 0.15f;
+    h = Vec3_HorizontalMagnitude(&sub->offset);
+    Vec3_ScaleXZ(&sub->offset, &sub->offset, 1.0f / h);
     {
         Vec *p;
-        if ((int)self[0xC9] == 1) {
+        if (self->step == 1) {
             h += 0.15f;
         } else {
             h -= 0.1f;
         }
-        p = SV(0x34);
+        p = &sub->offset;
         Vec3_ScaleXZ(p, p, h);
     }
-    Vec2_RotateY(SV(0x34), SV(0x34), 0.17453289f);
-    SF(0x14) += 0.17453289f;
-    if (SP(0x98) != 0) {
-        Vec3_Copy(&v, SV(0x34));
-        if ((int)self[0xC9] != 3) {
-            v.y = -10.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(SF(0x14))) / 3.141592f) + v.y;
+    Vec2_RotateY(&sub->offset, &sub->offset, 0.17453289f);
+    sub->u14.angle += 0.17453289f;
+    if (sub->driver != 0) {
+        Vec3_Copy(&v, &sub->offset);
+        if (self->step != 3) {
+            v.y = -10.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(sub->u14.angle)) / 3.141592f) + v.y;
         } else {
-            v.y = 5.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(SF(0x14))) / 3.141592f) + v.y;
+            v.y = 5.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(sub->u14.angle)) / 3.141592f) + v.y;
         }
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(SP(0x98)));
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
         local = v;
-        Mtx44_TransformVec3((Vec *)(self + 0xA0), root, &local);
+        Mtx44_TransformVec3(&self->position, root, &local);
     }
-    if (SP(0x98) != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(SP(0x98)));
-        F(0xB0) = AngleStepTowards_Shortest(F(0xB0), BuildOrientationFromYaw(1.570796f + (SF(0x14) + Mtx44_GetYawOfPosZ(root))), 1.570796f);
+    if (sub->driver != 0) {
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, BuildOrientationFromYaw(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
     }
-    if (SU32(0x4) == 0) {
+    if (sub->timers[0] == 0) {
         e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (e != 0) {
-            Vec3_Copy((Vec *)(e + 0x8C), (Vec *)(self + 0xA0));
-            *(void **)(e + 0x11C) = SP(0x98);
+            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
+            *(void **)(e + 0x11C) = sub->driver;
         }
-        SU32(0x4) = 2;
+        sub->timers[0] = 2;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(SP(0x98))) {
-        self[0x28] = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+        self->sprite.animated = 0;
     } else {
-        self[0x28] = 1;
+        self->sprite.animated = 1;
     }
 }

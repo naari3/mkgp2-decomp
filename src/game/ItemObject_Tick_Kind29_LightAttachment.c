@@ -3,6 +3,8 @@
  * trigger flag switches to its second animation for 180 frames with a
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
+#include "game/types/ItemObject.h"
+#include "game/types/HandheldItemWork.h"
 #include "game/types/Vec.h"
 
 #include "game/types/ScaleCurve.h"
@@ -11,7 +13,7 @@ extern Vec ItemObject_Tick_Kind29_LightAttachment_rodata_8032E534;
 extern ScaleCurve ItemObject_Tick_Kind29_LightAttachment_data_80420ED8;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern void Item_PropagateHitToAllDrivers(unsigned char *self, void *driver);
+extern void Item_PropagateHitToAllDrivers(ItemObject *self, void *driver);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_TwoChild_Res35_36_Init(unsigned char *self);
 extern void Vec3_Lerp(void *dst, Vec *a, Vec *b, float t);
@@ -23,11 +25,6 @@ extern void SpriteSlot_SetRotationQuatFromVec(void *slot, Vec *rot);
 extern void SpriteSlot_SetScaleXYZ(void *slot, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
-#define F(o) (*(float *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define SF(o) (*(float *)(sub + (o)))
-#define SU32(o) (*(unsigned int *)(sub + (o)))
-#define SP(o) (*(unsigned char **)(sub + (o)))
 
 /* Keep both terms when this general interpolation is inlined at a zero target. */
 static inline float LerpScalar(float a, float b, float t)
@@ -42,7 +39,7 @@ static inline void Vec_SetUniform(Vec *out, float value)
     out->z = value;
 }
 
-void ItemObject_Tick_Kind29_LightAttachment(unsigned char *self, unsigned char *sub)
+void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub)
 {
     float root[4][4];
     Vec scale;
@@ -58,66 +55,66 @@ void ItemObject_Tick_Kind29_LightAttachment(unsigned char *self, unsigned char *
     int i;
     int off;
 
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        SF(0x14) = 0.0f;
-        SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 1, 0.0f);
-        SpriteSlot_SetScale(self + 0x14, 2.0f);
-        sub[0] = 0;
-        Item_PropagateHitToAllDrivers(self, SP(0x98));
-        S8(0xC9)++;
+        sub->u14.angle = 0.0f;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 2.0f);
+        sub->applyTransform = 0;
+        Item_PropagateHitToAllDrivers(self, sub->driver);
+        self->step++;
     case 1:
-        if ((int)self[0x1E] == 1) {
-            SU32(0x4) = 180;
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 2, 0.0f);
-            SpriteSlot_SetScale(self + 0x14, 1.0f);
-            sub[0] = 1;
-            SP(0x4C) = DrawEffect_SpawnDirect(Effect_TwoChild_Res35_36_Init);
-            S8(0xC9)++;
+        if (self->sprite.state == 1) {
+            sub->timers[0] = 180;
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            sub->applyTransform = 1;
+            sub->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res35_36_Init);
+            self->step++;
         }
         break;
     case 2:
-        if (SU32(0x4) == 0) {
-            S8(0xC9)++;
+        if (sub->timers[0] == 0) {
+            self->step++;
         }
         break;
     case 3:
-        F(0x2C) -= 0.1f;
-        if (F(0x2C) < 0.0f) {
-            if (SP(0x4C) != 0) {
-                *(signed char *)(SP(0x4C) + 0xC9) = 1;
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            if (sub->fx != 0) {
+                *(signed char *)(sub->fx + 0xC9) = 1;
             }
-            SP(0x4C) = 0;
-            self[0x28] = 0;
-            S8(0xC8) = 3;
-            S8(0xC9) = 0;
+            sub->fx = 0;
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
             return;
         }
         break;
     }
 
-    SF(0x14) = 0.05f;
-    if (1.0f < SF(0x14)) {
-        SF(0x14) = 1.0f;
+    sub->u14.angle = 0.05f;
+    if (1.0f < sub->u14.angle) {
+        sub->u14.angle = 1.0f;
     }
-    b = *(Vec *)(sub + 0x34);
+    b = sub->offset;
     a = ItemObject_Tick_Kind29_LightAttachment_rodata_8032E534;
-    Vec3_Lerp(sub + 0x34, &a, &b, SF(0x14));
-    t = SF(0x14);
-    F(0xAC) = LerpScalar(0.0f, F(0xAC), t);
-    if (SP(0x98) != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(SP(0x98)));
-        local = *(Vec *)(sub + 0x34);
-        Mtx44_TransformVec3((Vec *)(self + 0xA0), root, &local);
+    Vec3_Lerp(&sub->offset, &a, &b, sub->u14.angle);
+    t = sub->u14.angle;
+    self->rotation.x = LerpScalar(0.0f, self->rotation.x, t);
+    if (sub->driver != 0) {
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        local = sub->offset;
+        Mtx44_TransformVec3(&self->position, root, &local);
     }
-    if (sub[0] == 0) {
-        pos = *(Vec *)(self + 0xA0);
-        SpriteSlot_SetPositionFromVec(self + 0x14, &pos);
-        rot = *(Vec *)(self + 0xAC);
-        SpriteSlot_SetRotationQuatFromVec(self + 0x14, &rot);
-        t = 80.0f + F(0x20);
+    if (sub->applyTransform == 0) {
+        pos = self->position;
+        SpriteSlot_SetPositionFromVec(&self->sprite, &pos);
+        rot = self->rotation;
+        SpriteSlot_SetRotationQuatFromVec(&self->sprite, &rot);
+        t = 80.0f + self->sprite.frame;
         sp = &scale;
-        Vec_SetUniform(sp, F(0xC4));
+        Vec_SetUniform(sp, self->scale);
         c = &ItemObject_Tick_Kind29_LightAttachment_data_80420ED8;
         off = 0;
         for (i = 0; i < 4; i++, off += 4) {
@@ -130,11 +127,11 @@ void ItemObject_Tick_Kind29_LightAttachment(unsigned char *self, unsigned char *
                 sp->z = sp->z * (f * (segment->z[1] - segment->z[0]) + segment->z[0]);
             }
         }
-        SpriteSlot_SetScaleXYZ(self + 0x14, sp->x, sp->y, sp->z);
+        SpriteSlot_SetScaleXYZ(&self->sprite, sp->x, sp->y, sp->z);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(SP(0x98))) {
-        self[0x28] = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+        self->sprite.animated = 0;
     } else {
-        self[0x28] = 1;
+        self->sprite.animated = 1;
     }
 }
