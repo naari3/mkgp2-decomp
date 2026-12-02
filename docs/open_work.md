@@ -1220,6 +1220,36 @@ Tried without result this round:
   `delete`: __dt__16clCSSceneGetRaceFv 46 to 48 lines, 2 instructions short (the 0 is not
   hoisted into r31). A `Sprite *spr[1]` array was considered and dropped:
   fn_8023F5B4's third argument is an enable flag, not a count.
+  RESOLVED 12-02 (cb6231e52): the member IS `Sprite *spr[1]` and the
+  destructor is `for (int i = 0; i < 1; i++) DeleteSprite(spr[i]);`, 100 %
+  with no marker (rule `one-trip-loop-is-one-element-array`). The count does
+  not have to appear anywhere else; clFlowRoulette's `(&sprite)[i]` loop is
+  the same thing and can become an array the same way.
+- Sixth round (n3 thread B, 12-02), not landed:
+  fn_801D8E28 / fn_801D92D0 `FKTextPosition` (Y word copied before X). What
+  the target shows: the temporary (0x58) and the by-value copy (0xb0) are
+  both 8-byte objects (StackFrame.c `assign_locals_to_memory` places locals
+  by size class, so 4-byte objects would sit in another region), the copy is
+  two separate 4-byte load/store pairs, y first (`move_block` on 8 bytes
+  always gives lwz, lwz, stw, stw), and `offset.y` is loaded before
+  `offset.x`. The load order alone comes from float arguments of an inline
+  (`Place(t, x + b.x, y + b.y)`: arguments are evaluated right to left).
+  Tried, none gives the two word copies: two 4-byte struct parameters
+  (right order, but 4-byte slots and unscheduled), a member-wise user copy
+  constructor over 4-byte struct members (IRO forwards the floats, frame
+  0xa0), an empty base with a user copy constructor (the implicit copy is
+  still one 8-byte block), a user `operator=`, a `long long` copy (loads
+  both words first), a union with a 64-bit member. Still needed: a natural
+  construct that leaves two opaque 4-byte copies inside 8-byte objects.
+  fn_801D4DC0 / Card_VerifyChecksum 16-byte checksum groups: a plain
+  `for (i = 0; i < 0x45; i++) sum += *raw++;` (also indexed, while, do,
+  counting down, count in a local, in an inline parameter, as sizeof) is
+  unrolled by IRO with a factor that depends on `opt_unroll_count` but is
+  never 16 for 69 iterations (count 11..16 gives 6 x 11 + 3, 17..22 gives
+  4 x 17 + 1, 8 gives 8 x 8 + 5). The target's 4 x 16 + 5 with the
+  remainder count computed at run time (`subfic r0, r4, 69`) therefore does
+  not come from a constant 69-trip loop under any unroll setting; the
+  written 16-step loop plus remainder may be close to the original.
 - `long` for `int` (lane 3's lever) on the two natural forms above: all 63
   combinations of the six int locals in clNormal3D_Exec (and
   `Normal3D::count` as long) stay at 54; all 255 combinations of the eight
