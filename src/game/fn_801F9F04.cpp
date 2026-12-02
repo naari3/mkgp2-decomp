@@ -5,11 +5,11 @@
 extern "C" {
 extern int lbl_806D19B8, lbl_806D0108, lbl_806D00C8;
 void SetSyncTarget(int); void *fn_801F8E58();
-void fn_80207DA8(int); void clMnPopupManager_Load(int); void PreloadResource(int);
+void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); void PreloadResource(int);
 char *fn_80271340(void *, int, void *, void *, int);
-void clMnPopupManager_Free(); void fn_80207D38(); void fn_801F8E54();
-void fn_8011FAB8(); void clMnPopupManager_Draw(); void fn_80207810();
-void HSD_StateInvalidate(int); void clMnPopupManager_Update(); void fn_80207848();
+void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void fn_801F8E54();
+void fn_8011FAB8(); void clMnPopupManager_Draw(); void clMnYesNoManager_Draw();
+void HSD_StateInvalidate(int); void clMnPopupManager_Update(); void clMnYesNoManager_Update();
 }
 struct clMnCardT0 : clMnTaskInterface {
     VHolder<FlowSceneList> seq;
@@ -59,7 +59,7 @@ struct clMnCard : clSceneInterface {
     int step;
     clMnCard() : seq(new SceneListImpl), step(0) {
         SetSyncTarget(9); lbl_806D19B8 = 0;
-        fn_801F8E58(); fn_80207DA8(6); clMnPopupManager_Load(7);
+        fn_801F8E58(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
         FlowSceneList *list = seq.p;
         fn_801F4DF0(list, (FlowTask *)new clMnCardT0, 0);
         FlowTask *task = fn_801F4DC0(seq.p, 0);
@@ -218,7 +218,7 @@ void clMnCardT0::Draw() { seq.p->Draw(); }
 
 clMnCard::~clMnCard() {
     fn_801F4D3C(seq.p);
-    clMnPopupManager_Free(); fn_80207D38(); fn_801F8E54();
+    clMnPopupManager_Free(); clMnYesNoManager_Free(); fn_801F8E54();
 }
 extern "C" clMnCard *fn_801FA024() { return new clMnCard; }
 void clMnCard::Destroy() { delete this; }
@@ -230,12 +230,12 @@ void clMnCard::Update() {
         }
         if (seq.p->entries.count <= 0) done = 1;
         seq.p->Update();
-        fn_80207848(); clMnPopupManager_Update();
+        clMnYesNoManager_Update(); clMnPopupManager_Update();
     }
 }
 void clMnCard::Draw() {
     if (done == 0) {
         seq.p->Draw();
-        fn_80207810(); clMnPopupManager_Draw(); fn_8011FAB8(); HSD_StateInvalidate(-1);
+        clMnYesNoManager_Draw(); clMnPopupManager_Draw(); fn_8011FAB8(); HSD_StateInvalidate(-1);
     }
 }

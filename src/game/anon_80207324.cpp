@@ -32,7 +32,7 @@ int YesNo_GetButtonRes(int msg);
 int YesNo_GetButtonResAlt(int msg);
 const char *YesNo_GetText(int msg, int line);
 const char *YesNo_GetTextAlt(int msg, int line);
-clMnYesNoWindow *fn_80204778(int kind, unsigned char defYes, int layer, int id);
+clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
 extern const float lbl_806DAB3C;
@@ -43,22 +43,22 @@ extern const char lbl_803C2780[];
 extern FlowSceneList *lbl_806D19F8;
 extern int lbl_806D19FC;
 
-void fn_80207760(bool show);
-void fn_80207810(void);
-void fn_80207848(void);
-int fn_80207880(void);
-int fn_802078B4(void);
-int fn_802078F8(void);
-int fn_80207AD8(int kind, unsigned char defYes);
-int fn_80207B28(unsigned char v);
-unsigned char fn_80207C64(void);
-int fn_80207CC4(int choice);
-void fn_80207D38(void);
-void fn_80207DA8(int layer);
+void YesNo_ShowButtonText(bool show);
+void clMnYesNoManager_Draw(void);
+void clMnYesNoManager_Update(void);
+int YesNo_IsOpen(void);
+int YesNo_Finish(void);
+int YesNo_Close(void);
+int YesNo_Open(int kind, unsigned char defYes);
+int YesNo_SetPromptActive(unsigned char v);
+unsigned char YesNo_GetPromptActive(void);
+int YesNo_SetChoice(int choice);
+void clMnYesNoManager_Free(void);
+void clMnYesNoManager_Load(int layer);
 }
 
 
-void fn_80207760(bool show) {
+void YesNo_ShowButtonText(bool show) {
     clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
@@ -69,23 +69,23 @@ void fn_80207760(bool show) {
     }
 }
 
-void fn_80207810(void) {
+void clMnYesNoManager_Draw(void) {
     if (lbl_806D19F8) {
         lbl_806D19F8->Draw();
     }
 }
 
-void fn_80207848(void) {
+void clMnYesNoManager_Update(void) {
     if (lbl_806D19F8) {
         lbl_806D19F8->Update();
     }
 }
 
-int fn_80207880(void) {
+int YesNo_IsOpen(void) {
     return fn_801F4DC0(lbl_806D19F8, 0) != 0;
 }
 
-int fn_802078B4(void) {
+int YesNo_Finish(void) {
     clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
     if (t) {
         t->finishState = 1;
@@ -108,7 +108,7 @@ static inline void CloseButton(clMnYesNoInterface *b) {
     }
 }
 
-int fn_802078F8(void) {
+int YesNo_Close(void) {
     clMnTaskInterface *t = fn_801F4DC0(lbl_806D19F8, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
@@ -122,15 +122,15 @@ int fn_802078F8(void) {
     return 0;
 }
 
-int fn_80207AD8(int kind, unsigned char defYes) {
+int YesNo_Open(int kind, unsigned char defYes) {
     if (lbl_806D19F8 == 0) {
         return 0;
     }
-    fn_801F4DF0(lbl_806D19F8, fn_80204778(kind, defYes, lbl_806D19FC, 0), 0);
+    fn_801F4DF0(lbl_806D19F8, clMnYesNoWindow_Create(kind, defYes, lbl_806D19FC, 0), 0);
     return 1;
 }
 
-int fn_80207B28(unsigned char v) {
+int YesNo_SetPromptActive(unsigned char v) {
     if (lbl_806D19F8 == 0) {
         return 0;
     }
@@ -158,7 +158,7 @@ int fn_80207B28(unsigned char v) {
     return 0;
 }
 
-unsigned char fn_80207C64(void) {
+unsigned char YesNo_GetPromptActive(void) {
     if (lbl_806D19F8 == 0) {
         return 0;
     }
@@ -169,7 +169,7 @@ unsigned char fn_80207C64(void) {
     return 0;
 }
 
-int fn_80207CC4(int choice) {
+int YesNo_SetChoice(int choice) {
     if (lbl_806D19F8 == 0) {
         return 0;
     }
@@ -181,7 +181,7 @@ int fn_80207CC4(int choice) {
     return 0;
 }
 
-void fn_80207D38(void) {
+void clMnYesNoManager_Free(void) {
     if (lbl_806D19F8) {
         delete lbl_806D19F8;
         lbl_806D19F8 = 0;
@@ -192,7 +192,7 @@ void fn_80207D38(void) {
     DebugPrintf(lbl_803C2764);
 }
 
-void fn_80207DA8(int layer) {
+void clMnYesNoManager_Load(int layer) {
     DebugPrintf(lbl_803C2780);
     if (lbl_806D19F8 == 0) {
         lbl_806D19F8 = new SceneListImpl;

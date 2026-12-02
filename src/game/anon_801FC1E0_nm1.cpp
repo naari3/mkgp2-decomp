@@ -32,14 +32,14 @@ int Sci2Card_GetPrintErrorCode();
 int fn_801FDA78(int);
 int fn_801FDCA8(int);
 void MsgPopup_Finish();
-void fn_802078B4();
+void YesNo_Finish();
 int CardRW_GetSubState();
 void card_eject_init();
 unsigned char card_eject_state_machine();
 void fn_801D7610(void *, int);
-unsigned char fn_80207C64();
+unsigned char YesNo_GetPromptActive();
 int fn_801FE858(CardInput *);
-void fn_80207CC4(int);
+void YesNo_SetChoice(int);
 int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
 unsigned char CreditMgr_TryConfirmPlay(int);
@@ -49,11 +49,11 @@ void fn_801FE3BC();
 void fn_801FE404();
 void fn_801FE27C(int);
 void PlayerData_ResetForFlow();
-void fn_80207B28(int);
+void YesNo_SetPromptActive(int);
 unsigned char Sci2Card_GetReceiptTestFlag();
-void fn_80207AD8(int, int);
-void fn_802078F8();
-unsigned char fn_80207880();
+void YesNo_Open(int, int);
+void YesNo_Close();
+unsigned char YesNo_IsOpen();
 }
 
 static inline unsigned char CardCreditUnavailable(clMnCardT02 *self) {
@@ -84,13 +84,13 @@ clMnCardT02::~clMnCardT02() {
 
 void clMnCardT02::Select() {
     CardInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    unsigned char promptActive = fn_80207C64();
+    unsigned char promptActive = YesNo_GetPromptActive();
     int previous = this->cursor;
     this->cursor += fn_801FE858(input);
     int selected = this->cursor;
     if (selected < 0) this->cursor = 0;
     if (selected > 1) this->cursor = 1;
-    fn_80207CC4(this->cursor);
+    YesNo_SetChoice(this->cursor);
     int coins = CreditMgr_GetCoinCount(0, -1);
     if (this->coins != coins) this->timer = 1201;
     this->coins = coins;
@@ -112,7 +112,7 @@ void clMnCardT02::Select() {
                     this->firstTry = 0;
                     this->timer = 1201;
                 }
-                if (!promptActive) fn_80207B28(1);
+                if (!promptActive) YesNo_SetPromptActive(1);
             }
         } else {
             fn_801FE348();
@@ -168,7 +168,7 @@ void clMnCardT02::Eject() {
                 break;
             case 6: case 7:
                 MsgPopup_Finish();
-                fn_802078B4();
+                YesNo_Finish();
                 this->state = -1;
                 break;
             }
@@ -212,7 +212,7 @@ void clMnCardT02::Save() {
                 break;
             case 6: case 7:
                 MsgPopup_Finish();
-                fn_802078B4();
+                YesNo_Finish();
                 this->state = -1;
                 break;
             }
@@ -315,11 +315,11 @@ void clMnCardT02::Update() {
     case 3:
         if (MsgPopup_GetCurrent() == -1) {
             if (g_currentSceneState < 44) {
-                if (this->slot == 3) fn_80207AD8(10, 1);
-                else fn_80207AD8(12, 1);
+                if (this->slot == 3) YesNo_Open(10, 1);
+                else YesNo_Open(12, 1);
             } else {
-                if (this->slot == 3) fn_80207AD8(2, 1);
-                else fn_80207AD8(11, 1);
+                if (this->slot == 3) YesNo_Open(2, 1);
+                else YesNo_Open(11, 1);
             }
             fn_8020A7CC(this->fader.p, 0, 30, 30);
             this->state = 4;
@@ -339,7 +339,7 @@ void clMnCardT02::Update() {
         Select();
         break;
     case 6:
-        fn_80207CC4(0);
+        YesNo_SetChoice(0);
         this->fader.p->Step();
         if (this->fader.p->b >= this->fader.p->a) {
             this->cursor = 0;
@@ -348,7 +348,7 @@ void clMnCardT02::Update() {
         }
         break;
     case 7:
-        fn_80207CC4(1);
+        YesNo_SetChoice(1);
         this->fader.p->Step();
         if (this->fader.p->b >= this->fader.p->a) {
             this->cursor = 1;
@@ -364,11 +364,11 @@ void clMnCardT02::Update() {
         Save();
         break;
     case 10:
-        fn_802078F8();
+        YesNo_Close();
         this->state = 11;
         break;
     case 11:
-        if (list.p->entries.count <= 0 && !fn_80207880()) {
+        if (list.p->entries.count <= 0 && !YesNo_IsOpen()) {
             this->finishState = 1;
             this->state = -1;
         }
