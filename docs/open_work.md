@@ -591,6 +591,11 @@ Tried without result this round:
   `(unsigned int)` cast at the eight call sites, or the existing
   ItemVoiceCharacterForEntry helper: 505 lines and 5 instructions short
   every time (the id is CSEd).
+- CSSceneGetTitle fn_8014D344 (holder cursor): `h->parts[i]` 42 lines (the
+  cursor takes r31 instead of r28), all 120 declaration orders of
+  scale/pos/rot/k/i 22 to 56, the tables indexed by `i` 40, a
+  `Part3D **c = h->parts` stepped pointer 16 (right registers, offset 0
+  instead of 4), a `part` local 44.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
