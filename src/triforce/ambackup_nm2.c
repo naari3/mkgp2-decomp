@@ -85,3 +85,4 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     }
     return !ok[0];
 }
+#pragma pop

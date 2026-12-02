@@ -1061,6 +1061,7 @@ extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float
         }
     }
 }
+#pragma pop
 
 extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
     switch (mode) {

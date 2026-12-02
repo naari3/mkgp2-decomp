@@ -62,3 +62,4 @@ void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float ya
         }
     }
 }
+#pragma opt_common_subs reset

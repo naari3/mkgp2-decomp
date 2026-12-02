@@ -107,6 +107,7 @@ template <class T> struct OwnX {
     ~OwnX() throw();
     T *operator->() const throw() { return p; }
 };
+#pragma pop
 
 template <class T> OwnX<T>::~OwnX() throw() {
     delete p;
@@ -2903,6 +2904,7 @@ void NameEntry::Update() {
         (*it)->Tick();
     }
 }
+#pragma pop
 
 void NameEntry::DrawKeys() {
     NameKey *k;

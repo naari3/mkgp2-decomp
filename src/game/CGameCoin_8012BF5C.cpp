@@ -1125,6 +1125,7 @@ struct CoinCourseParams {
     unsigned char pad4[0xC];
     unsigned char loseShellOnHit; /* 0x10 */
 };
+#pragma pop
 
 /* same __vt__9clCGameKP as CoinInputPlayer, with the slot at 0x28 typed */
 struct CoinUpdatePad {

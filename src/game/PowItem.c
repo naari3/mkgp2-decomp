@@ -603,6 +603,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
         break;
     }
 }
+#pragma pop
 
 
 void PowItem_Update(PowItem *pow)
