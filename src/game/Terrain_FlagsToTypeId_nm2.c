@@ -35,14 +35,14 @@ static inline float Terrain_SlipForFlags(unsigned int flags, int cup)
     return v;
 }
 
-/* Matches with common-subexpression elimination off for this function: the
- * cup id is read once into a local and shared with the slip helper. */
-#pragma opt_common_subs off
+/* The cup id is read once into a long (s32) local and shared with the slip
+ * helper; the int -> long conversion keeps it in its own register, so no
+ * opt_common_subs pragma is needed. */
 float Terrain_GetSlipFactor(unsigned int flags)
 {
     unsigned int hi = flags;
     unsigned int f = flags & 0xFF0FFFFF;
-    int cup = g_cupId;
+    long cup = g_cupId;
     if (cup == 2 && (f & 0x80)) {
         f &= ~0x80;
         f |= 0x40;
@@ -51,4 +51,3 @@ float Terrain_GetSlipFactor(unsigned int flags)
     f |= hi & 0xF00000;
     return Terrain_SlipForFlags(f, cup);
 }
-#pragma opt_common_subs reset
