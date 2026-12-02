@@ -40,7 +40,6 @@ signed char GetDisplayBufferIndex();
 void *GetDisplayContext(int);
 void *memset(void *, int, unsigned long);
 }
-void clGameOver::Destroy() { delete this; }
 
 clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     SetSyncTarget(0x34);

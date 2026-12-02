@@ -174,33 +174,34 @@ def post_process(in_path: Path, out_path: Path, target_path: Path) -> bool:
     data = bytearray(in_path.read_bytes())
     en, e_shstrndx, shdrs = read_elf_meta(data)
 
-    text_idx = None
-    relatext_idx = None
     symtab_idx = None
     sdata2_idx = None
+    names = [read_section_name(data, shdrs, e_shstrndx, sh) for sh in shdrs]
     for i, sh in enumerate(shdrs):
-        n = read_section_name(data, shdrs, e_shstrndx, sh)
-        if n == ".text":
-            text_idx = i
-        elif n == ".rela.text":
-            relatext_idx = i
-        elif sh[1] == SHT_SYMTAB:
+        n = names[i]
+        if sh[1] == SHT_SYMTAB:
             symtab_idx = i
         elif n == ".sdata2":
             sdata2_idx = i
+    # A -sym on build has one .text per source file (header functions go to
+    # their file's own section); walk every .text with its .rela.text. Raw
+    # offsets only line up with the target for the first one, so the others
+    # match by function-relative position alone.
+    text_pairs = [
+        (sh[7], i) for i, sh in enumerate(shdrs)
+        if sh[1] == SHT_RELA and names[i] == ".rela.text" and names[sh[7]] == ".text"
+    ]
 
-    if symtab_idx is None or relatext_idx is None:
+    if symtab_idx is None or not text_pairs:
         if in_path != out_path:
             out_path.write_bytes(data)
         return False
 
-    rela_sh = shdrs[relatext_idx]
     symtab_sh = shdrs[symtab_idx]
     strtab_sh = shdrs[symtab_sh[6]]
     strtab_base = strtab_sh[4]
     strtab_size = strtab_sh[5]
     sym_entsize = symtab_sh[9] or 16
-    our_funcs = text_functions(bytes(data), en, shdrs, symtab_idx, text_idx)
 
     # Walk our text relocs; find anonymous local sdata2 targets, map to target name
     targets: List[Tuple[int, str, str]] = []  # (sym_idx, old_name, new_name)
@@ -209,9 +210,13 @@ def post_process(in_path: Path, out_path: Path, target_path: Path) -> bool:
     retarget: List[Tuple[int, str]] = []  # (rela entry file offset, new name)
     exports: List[Tuple[int, str, str]] = []  # owned literals to export by name
     exported_names: set[str] = set()  # one definition per exported name
-    n_rela = rela_sh[5] // 12
-    for i in range(n_rela):
-        off = rela_sh[4] + i * 12
+    relocs = []
+    for pair_no, (text_idx, relatext_idx) in enumerate(text_pairs):
+        rela_sh = shdrs[relatext_idx]
+        our_funcs = text_functions(bytes(data), en, shdrs, symtab_idx, text_idx)
+        for i in range(rela_sh[5] // 12):
+            relocs.append((rela_sh[4] + i * 12, our_funcs, pair_no == 0))
+    for off, our_funcs, primary in relocs:
         r_off, r_info, _r_add = struct.unpack_from(en + "III", data, off)
         r_sym = r_info >> 8
         r_type = r_info & 0xFF
@@ -229,7 +234,7 @@ def post_process(in_path: Path, out_path: Path, target_path: Path) -> bool:
         name = read_str(data, strtab_base, strtab_size, st_name)
         if not ANON_RE.match(name):
             continue
-        expected = target_relocs.get(r_off)
+        expected = target_relocs.get(r_off) if primary else None
         rel = func_relative(our_funcs, r_off)
         if rel is not None and rel in target_relocs:
             # prefer the function-relative match when both exist
@@ -243,7 +248,7 @@ def post_process(in_path: Path, out_path: Path, target_path: Path) -> bool:
             with open(LIT_LOG, "a") as _f:
                 _f.write(f"{in_path}\t{rel[0] if rel else ''}\t{rel[1] if rel else r_off}\t{expected}\t{_sz}\t{_b.hex()}\n")
         if expected is None:
-            own = owned_relocs.get(r_off)
+            own = owned_relocs.get(r_off) if primary else None
             if rel is not None and rel in owned_relocs:
                 own = owned_relocs[rel]
             if (own is not None and r_sym not in seen_sym_idxs

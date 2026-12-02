@@ -4,7 +4,7 @@
 struct Sprite;
 struct clGameOver : clSceneInterface {
     virtual ~clGameOver();
-    virtual void Destroy();
+    virtual void Destroy() { delete this; }
     virtual void Update();
     virtual void Draw();
     int state;
