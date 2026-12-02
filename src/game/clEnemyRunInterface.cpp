@@ -77,14 +77,14 @@ public:
     float speed,smoothYaw,targetYaw,smoothPitch,targetPitch,yaw,roll,matrixYaw;
     unsigned char enabled;
     char reserved89[3];
-    float angularVelocity,speedScale,acceleration,field98;
-    unsigned char field9C,avoiding;
+    float angularVelocity,yawBias,turnStep,slipStrength;
+    unsigned char avoidanceEnabled,avoiding;
     char reserved9E[2];
     int cooldown;
     unsigned char grounded,fieldA5;
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
-    int fieldC0,fieldC4,fieldC8;
+    int collisionTimer,fieldC4,fieldC8;
     PhysicsCollisionVec push,collision;
     EnemyRunMatrix world;
     void *collidedObject;        /* 0x124: set by PhysicsState_SetCollidedObject */
@@ -92,20 +92,20 @@ public:
     PhysicsCollisionVec vector12C;
     unsigned char wallHit;       /* 0x138 */
     char reserved139[3];
-    float scale,field140,field144;
-    int field148,field14C,field150;
+    float scale,lateralPosition,lateralWander;
+    int wanderTimer,avoidanceMode,avoidanceTimer;
     float field154;
     int field158;
-    float field15C;
-    int field160,field164;
+    float avoidanceOffset;
+    int selectedPath,previousSelectedPath;
     float field168;
     unsigned char airborne;
     char reserved16D[3];
-    PhysicsPlainVec field170,velocity;
+    PhysicsPlainVec targetPosition,velocity;
     unsigned char warped;
     char reserved189[3];
-    int field18C,field190;
-    float field194;
+    int currentPath,previousPath;
+    float pathBlend;
 };
 
 class clEnemyRunType1 : public clEnemyRunInterface {
@@ -157,13 +157,13 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     fieldC4=0;
     fieldC8=0;
     scale=1.0f;
-    field98=0.0f;
-    speedScale=0.0f;
-    acceleration=0.0f;
+    slipStrength=0.0f;
+    yawBias=0.0f;
+    turnStep=0.0f;
     avoiding=0;
-    field9C=0;
+    avoidanceEnabled=0;
     fieldA5=0;
-    fieldC0=0;
+    collisionTimer=0;
     grounded=1;
     collision.set(0.0f,0.0f,0.0f);
     push.set(0.0f,0.0f,0.0f);
@@ -200,24 +200,24 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     rotation*=world;
     world=rotation;
     cooldown=400;
-    field144=0.0f;
-    field140=0.0f;
-    field148=0;
-    field14C=-1;
-    field150=0;
+    lateralWander=0.0f;
+    lateralPosition=0.0f;
+    wanderTimer=0;
+    avoidanceMode=-1;
+    avoidanceTimer=0;
     field154=0.0f;
     field158=0;
-    field15C=0.0f;
-    field160=-1;
-    field164=-1;
+    avoidanceOffset=0.0f;
+    selectedPath=-1;
+    previousSelectedPath=-1;
     field168=0.0f;
     airborne=0;
-    field18C=-1;
-    field190=-1;
-    field194=0.0f;
-    field170.z=0.0f;
-    field170.y=0.0f;
-    field170.x=0.0f;
+    currentPath=-1;
+    previousPath=-1;
+    pathBlend=0.0f;
+    targetPosition.z=0.0f;
+    targetPosition.y=0.0f;
+    targetPosition.x=0.0f;
     velocity.z=0.0f;
     velocity.y=0.0f;
     velocity.x=0.0f;
@@ -1831,8 +1831,8 @@ void PhysicsState_SetSpeedImmediate(clEnemyRunInterface *self, float a, float b)
     self->smoothPitch = b;
     self->targetPitch = b;
 }
-void PhysicsState_SetField90(clEnemyRunInterface *self, float v) { self->speedScale = v; }
-void PhysicsState_SetField94(clEnemyRunInterface *self, float v) { self->acceleration = v; }
+void PhysicsState_SetField90(clEnemyRunInterface *self, float v) { self->yawBias = v; }
+void PhysicsState_SetField94(clEnemyRunInterface *self, float v) { self->turnStep = v; }
 void PhysicsState_SetGrounded(clEnemyRunInterface *self, unsigned char v) { self->grounded = v; }
 void PhysicsState_SetPosition(clEnemyRunInterface *self, float *pos) {
     PhysicsCollisionVec *p = &self->position;
@@ -1847,7 +1847,7 @@ void fn_801EC830(clEnemyRunInterface *self, float v) {
 void fn_801EC828(clEnemyRunInterface *self, float v) { self->yaw = v; }
 void fn_801EC820(clEnemyRunInterface *self, float v) { self->matrixYaw = v; }
 void PhysicsState_SetCollidedObject(clEnemyRunInterface *self, void *obj) { self->collidedObject = obj; }
-void fn_801EC810(clEnemyRunInterface *self, unsigned char v) { self->field9C = v; }
+void fn_801EC810(clEnemyRunInterface *self, unsigned char v) { self->avoidanceEnabled = v; }
 void fn_801EC7F0(clEnemyRunInterface *self, unsigned char flag) {
     if (flag) {
         self->fieldC4 = 2;
@@ -1865,7 +1865,7 @@ void fn_801EC7B4(clEnemyRunInterface *self, const float *v) {
 void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
 int fn_801EC784(clEnemyRunInterface *self) {
     int result = 0;
-    if (self->fieldA5 != 0 || self->fieldC0 > 0) {
+    if (self->fieldA5 != 0 || self->collisionTimer > 0) {
         result = 1;
     }
     return result;

@@ -3,7 +3,7 @@ typedef struct ItemInfoPanel {
     char pad000[4];
     void *sprite;
     char pad008[0x14 - 0x8];
-    int field14;
+    int itemName;
     char pad018[0x64 - 0x18];
     struct {
         const char *asset;
@@ -45,7 +45,7 @@ void fn_801D898C(ItemInfoPanel *self, int item, unsigned char loadText)
         self->anim158 = a;
     }
     if (loadText) {
-        self->field14 = fn_8023DAA8(item);
+        self->itemName = fn_8023DAA8(item);
         for (i = 0; i < 3; i++) {
             self->texts[i].asset = Item_GetLocalizedAsset(item, i);
         }

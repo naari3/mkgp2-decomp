@@ -15,7 +15,7 @@ public:
     int state, mode;
     float offset, scale;
     VHolder<FlowFaderF> slide;
-    int field30;
+    int lastLap;
     DigitList list;
     DigitOwner main, others[5];
     clRecDisp(int, int);
@@ -163,7 +163,7 @@ void DigitPanel::Update() {
 #pragma push
 #pragma optimization_level 3
 clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_),
-    offset(220.0f),scale(1.0f),slide(new FlowFaderF(0.0f)),field30(0),main(0) {
+    offset(220.0f),scale(1.0f),slide(new FlowFaderF(0.0f)),lastLap(0),main(0) {
     PreloadResource(0xB53); PreloadResource(0xBD3);
     if(g_gameMode==1) { PreloadResource(0xBE5); PreloadResource(0xBF1); }
     {
@@ -225,10 +225,10 @@ void clRecDisp::SetLapTime(int lap,float input) {
     if(lap>=g_totalLaps) return;
     if(value<0.0f) value=0.0f;
     if(value>599.999f) value=599.999f;
-    if(field30==lap) {
+    if(lastLap==lap) {
         ((LapNode *)list.first)->value=value;
     } else {
-        field30=lap;
+        lastLap=lap;
         where=(LapNode *)list.first;
         fn_80247C3C(&result,&list,&where,&value);
         if(lap<5 && !others[lap].p) {
