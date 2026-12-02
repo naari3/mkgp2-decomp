@@ -148,14 +148,6 @@ struct CoursePanel {
 
 #include "game/types/NamCamObj.h"
 
-struct CamPanel {
-    void *vt;
-    char pad4[0xC];
-    NamCamObj *cam;
-    char pad14[0xC];
-    void *sprA;
-    void *sprB;
-};
 
 struct VfxVec;
 struct GXColorB {
@@ -209,32 +201,7 @@ struct TexFadePanel {
     char tlut[0x10];
 };
 
-struct ScrollSprite {
-    char pad0[0xC];
-    float x;
-    float y;
-    char pad14[8];
-    float z;
-    inline void SetPos(float px, float py) {
-        x = px;
-        y = py;
-    }
-};
 
-struct NamCamPanel {
-    void *vt;
-    int state;
-    float t;
-    float scroll;
-    NamCamObj *cam;
-    float alpha;
-    int mode;
-    unsigned char logo;
-    char pad1D[3];
-    struct ScrollSprite *sprA;
-    struct ScrollSprite *sprB;
-    float width;
-};
 
 union ColWord {
     unsigned int w;
@@ -285,11 +252,6 @@ struct FadeTimer {
     unsigned char alpha;
 };
 
-struct FadeHolder2 {
-    char pad0[0x10];
-    void *fade;
-    float alpha;
-};
 
 
 struct StatusInfo {
@@ -304,10 +266,6 @@ struct LNode;
 
 #include "game/types/ListHead.h"
 
-struct FadeHolder {
-    char pad0[0x10];
-    void *fade;
-};
 
 struct QuadFade {
     char pad0[0xC];
@@ -1429,10 +1387,10 @@ typedef clCSSceneAttract::clTaskInterface LoaderBase;
 
 struct NamCam {
     unsigned char active;
-    unsigned char paused;
+    unsigned char loaded;
     void *buf;
 
-    NamCam() : active(0), paused(0), buf(0) { buf = FUN_8003b120(0x4B000); }
+    NamCam() : active(0), loaded(0), buf(0) { buf = FUN_8003b120(0x4B000); }
     void Stop() {
         if (GetVBlankFlag() && active) {
             active = 0;
@@ -1445,7 +1403,7 @@ struct NamCam {
                 Stop();
             }
             active = 1;
-            paused = 0;
+            loaded = 0;
             NamCam_Init();
         }
     }
@@ -1458,18 +1416,18 @@ struct clCSPartsNamcam : LoaderBase {
     virtual void Draw();
     virtual unsigned char IsDone();
     int state;
-    float f08;
-    float f0C;
+    float t;
+    float scroll;
     NamCam *cam;
-    float f14;
+    float alpha;
     int japanese;
     unsigned char noCam;
 
     clCSPartsNamcam() {
         state = 0;
-        f08 = 0.0f;
-        f0C = 0.0f;
-        f14 = 0.0f;
+        t = 0.0f;
+        scroll = 0.0f;
+        alpha = 0.0f;
         japanese = isJapanese();
         noCam = 0;
         cam = 0;
@@ -1941,7 +1899,9 @@ public:
     char pad8[4];
     float x;
     float y;
-    char pad14[0x1C];
+    char pad14[8];
+    float z;
+    char pad20[0x10];
     SceneSprite(int id, int a, int b);
     void SetPos(float px, float py) {
         x = px;
@@ -2801,10 +2761,10 @@ extern "C" void *CardBrowseList_ctor(void *l) {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline void clCSPartsNamcam::Draw() {
-    FadeHolder2 *self = (FadeHolder2 *)this;
+    clCSPartsNamcam *self = this;
     SpriteHandle_DrawSingleLayer(0);
-    if (self->fade != 0) {
-        FlashFadeOverlay_Draw(self->fade, 145.0f, 20.0f, 465.0f, 260.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
+    if (self->cam != 0) {
+        FlashFadeOverlay_Draw(self->cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
     }
     SpriteHandle_DrawSingleLayer(1);
     if (self->alpha > 0.0f) {
@@ -2814,19 +2774,19 @@ inline void clCSPartsNamcam::Draw() {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline unsigned char clCSPartsNamcam::IsDone() {
-    StateObj *o = (StateObj *)this;
+    clCSPartsNamcam *o = this;
     return o->state == 9;
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline void clCSPartsNamcam::Update() {
-    NamCamPanel *self = (NamCamPanel *)this;
+    clCSPartsNamcam *self = this;
     float x;
     float y1;
     float y2;
     float u;
     float fade;
-    NamCamObj *cam;
+    NamCam *cam;
     unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
     void *handle;
 
@@ -2841,7 +2801,7 @@ inline void clCSPartsNamcam::Update() {
     u = self->scroll / 299.0f;
     y1 = 758.0f - 879.0f * u;
     y2 = 876.0f - 1120.0f * u;
-    if (self->mode == 1) {
+    if (self->japanese == 1) {
         Draw2D_Sprite(0, 320.0f, 240.0f, 0x72, 0);
         Draw2D_Sprite(0, x, 95.0f, 0x71, 1);
         Draw2D_Sprite(0, y1, 288.0f, 0x71, 1);
@@ -2853,7 +2813,7 @@ inline void clCSPartsNamcam::Update() {
         Draw2D_SpriteRotated(0, y2, 411.0f, -1.570796f, 0x7, 0);
     }
     Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, 0x55C, 0);
-    if (self->logo) {
+    if (self->noCam) {
         Draw2D_Sprite(1, 320.0f, 160.0f, 0x50D, 0);
     }
     cam = self->cam;
@@ -2901,8 +2861,8 @@ inline void clCSPartsNamcam::Update() {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline clCSPartsNamcam::~clCSPartsNamcam() {
-    CamPanel *self = (CamPanel *)this;
-    NamCamObj *cam;
+    clCSPartsNamcam *self = this;
+    NamCam *cam;
     if (self->cam != 0) {
         cam = self->cam;
         if (GetVBlankFlag() && cam->active) {
@@ -5017,9 +4977,9 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 void clCSPartsNamcam2::Update() {
-    NamCamPanel *self = (NamCamPanel *)this;
+    clCSPartsNamcam2 *self = this;
     float fade;
-    NamCamObj *cam;
+    NamCamC *cam;
     char info[0xC];
     void *handle;
 
@@ -5103,10 +5063,10 @@ void clCSPartsNamcam2::Update() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 void clCSPartsNamcam2::Draw() {
-    FadeHolder *self = (FadeHolder *)this;
+    clCSPartsNamcam2 *self = this;
     SpriteHandle_DrawSingleLayer(0);
-    if (self->fade != 0) {
-        FlashFadeOverlay_Draw(self->fade, 99.0f, 3.0f, 539.0f, 285.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
+    if (self->cam != 0) {
+        FlashFadeOverlay_Draw(self->cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
     }
     SpriteHandle_DrawSingleLayer(4);
     SpriteHandle_DrawSingleLayer(5);
@@ -5120,8 +5080,8 @@ void clCSPartsNamcam2::Release() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 clCSPartsNamcam2::~clCSPartsNamcam2() {
-    CamPanel *self = (CamPanel *)this;
-    NamCamObj *cam;
+    clCSPartsNamcam2 *self = this;
+    NamCamC *cam;
     if (self->cam != 0) {
         cam = self->cam;
         if (GetVBlankFlag() && cam->active) {
