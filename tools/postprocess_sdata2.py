@@ -127,6 +127,11 @@ def find_text_reloc_names(target_path: Path, owned: Optional[Dict] = None) -> Di
     strtab_size = strtab_sh[5]
     sym_entsize = symtab_sh[9] or 16
     funcs = text_functions(data, en, shdrs, symtab_idx, text_idx)
+    # Mark the target's functions: a reloc inside one of them is matched by
+    # its function-relative position only (raw offsets drift as soon as our
+    # .text carries a function the link discards).
+    for _v, _s, fname in funcs:
+        result[("#func", fname)] = ""  # type: ignore[index]
 
     # ELF32_Rela: offset(4), info(4), addend(4) = 12 bytes
     n_rela = rela_sh[5] // 12
@@ -236,7 +241,10 @@ def post_process(in_path: Path, out_path: Path, target_path: Path) -> bool:
             continue
         expected = target_relocs.get(r_off) if primary else None
         rel = func_relative(our_funcs, r_off)
-        if rel is not None and rel in target_relocs:
+        if rel is not None and ("#func", rel[0]) in target_relocs:
+            # the target has this function: match by position in it only
+            expected = target_relocs.get(rel)  # type: ignore[arg-type]
+        elif rel is not None and rel in target_relocs:
             # prefer the function-relative match when both exist
             expected = target_relocs[rel]  # type: ignore[index]
         if LIT_LOG and expected is not None:
@@ -249,7 +257,9 @@ def post_process(in_path: Path, out_path: Path, target_path: Path) -> bool:
                 _f.write(f"{in_path}\t{rel[0] if rel else ''}\t{rel[1] if rel else r_off}\t{expected}\t{_sz}\t{_b.hex()}\n")
         if expected is None:
             own = owned_relocs.get(r_off) if primary else None
-            if rel is not None and rel in owned_relocs:
+            if rel is not None and ("#func", rel[0]) in target_relocs:
+                own = owned_relocs.get(rel)  # type: ignore[arg-type]
+            elif rel is not None and rel in owned_relocs:
                 own = owned_relocs[rel]
             if (own is not None and r_sym not in seen_sym_idxs
                     and own not in exported_names):

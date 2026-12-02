@@ -758,9 +758,10 @@ Tried without result this round:
     with Process first the class names come out clAction, MueScale,
     SpeedScale (target MueScale, clAction, SpeedScale); with the destructor
     first the names are right but MueScale::Reset is generated first.
-  - teSingleton units (RankLog, TransitionEffect): the target generates the
+  - teSingleton units (RankLog): the target generates the
     base dtor right after ~T, ours after the export whose inlined
-    constructor's cleanup names it. clDrawManager was solved (12-02) with
+    constructor's cleanup names it. clDrawManager and TransitionEffect were
+    solved (12-02) with
     an ordinary out-of-line constructor placed so that it is generated right
     before the place (inlined into GetOrCreate, dead-stripped at link; its
     cleanup flushes the inline base dtor): docs/notes/rtti_classes.md. The

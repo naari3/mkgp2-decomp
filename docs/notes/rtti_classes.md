@@ -170,6 +170,15 @@ written. Went straight through with the rules above:
   it is inlined into GetOrCreate and dead-stripped. Its extab entry is
   dropped at link but takes the first two padding slots, so extab_padding
   repeats `C6 02` four times.
+- Same in TransitionEffect.cpp ("clScreenEffect", solved 2026-12-02): the
+  member holder templates in `game/TransitionEffectMembers.h`, the
+  constructor out of line between Tick and the destructor; its cleanup
+  flushes every member destructor and the base one in destruction order
+  right after ~clScreenEffect. The Fade/Iris/Shake/Flash/Quad parts have an
+  empty inline destructor (that is what gives `delete p` the null test the
+  target has). The dead constructor shifted raw .text offsets, which made
+  tools/postprocess_sdata2.py rename a literal by raw offset; it now matches
+  relocs in a function the target has by function-relative position only.
 
 ### Fifth: clTPLLoad / clTPLexp (parked, then landed 2026-12-01)
 
