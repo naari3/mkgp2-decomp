@@ -1152,17 +1152,6 @@ typedef struct RRPathRoute {
 } RRPathRoute;
 void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_RivalRun_UpdatePathFollower[8] = {
-    0x39, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_RivalRun_UpdatePathFollower = {
-    (void *)&RivalRun_UpdatePathFollower, 0x0000024C, (void *)extab_RivalRun_UpdatePathFollower
-};
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /*
@@ -1311,6 +1300,7 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
     }
 }
 
+#pragma exceptions on
 void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
     RRVec3 *pts = RR_Routes(pf->lane)[pf->route].pts;
     int count = RR_Routes(pf->lane)[pf->route].count;
@@ -1322,6 +1312,7 @@ void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
     }
     RR_Follow(pf, pts, count - 1, pos, &rel);
 }
+#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_RivalTactic_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1380,17 +1371,6 @@ extern unsigned int lbl_80495994[];
 /* --- forward decls --- */
 void RivalRun_RivalTactics(RRRivalAI *self);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_RivalRun_RivalTactics[8] = {
-    0x10, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_RivalRun_RivalTactics = {
-    (void *)&RivalRun_RivalTactics, 0x000006AC, (void *)extab_RivalRun_RivalTactics
-};
 
 /* --- asm function bodies (.text order = fn address order) --- */
 typedef struct RRRivalInfo {
@@ -1435,6 +1415,7 @@ static inline float RivalRun_RandF(void) {
     return ((float *)lbl_80495994)[RR_MILLISECONDS() % 64];
 }
 
+#pragma exceptions on
 void RivalRun_RivalTactics(RRRivalAI *self) {
     RRVec3 other;
     RRVec3 me;
@@ -1601,6 +1582,7 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(lbl_806D73C4 * RivalRun_RandF());
     }
 }
+#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_CalcPathDis_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1629,19 +1611,9 @@ extern const float lbl_806D738C;
 /* --- forward decls --- */
 float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_RivalRun_CalcPathDistance[8] = {
-    0x41, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_RivalRun_CalcPathDistance = {
-    (void *)&RivalRun_CalcPathDistance, 0x000003B4, (void *)extab_RivalRun_CalcPathDistance
-};
 
 /* --- asm function bodies (.text order = fn address order) --- */
+#pragma exceptions on
 float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     RRVec3 *pts = RR_Routes(pf->lane)[pf->route].pts;
     int count = RR_Routes(pf->lane)[pf->route].count;
@@ -1703,6 +1675,7 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     dist -= Vec3_Dot(&rel, &dir);
     return dist;
 }
+#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_Destroy_text === */
 /* Copy into the TU between forward decls and function bodies; */

@@ -138,17 +138,6 @@
   "src/game/HudResultFlow.cpp": ["fn_80248CAC", "fn_80248904", "fn_80248A08", "fn_80248BA8", "fn_80248C10"],
   "src/game/HudAlternate.cpp": ["fn_80249014", "fn_80248CEC", "fn_80248DE8", "fn_80248F48", "fn_80248FB0"],
   "src/game/auto_800A8F4C_block.c#warpvec": ["dtor_800A9CC8", "dtor_800A9D2C", "WarpZone_FindContainingOBB", "WarpZone_CalcExitPosition", "WarpZone_FindContaining", "WarpDashMgr_Cleanup", "WarpDashMgr_GetOrCreate", "Free_IfOwnedShort", "DashZone_ProcessAutoRun", "WarpAutoRun_GetParam", "WarpZone_CheckEntry", "WarpZone_CalcEdgeVectors", "__dt__7WarpVecFv"],
-  "src/game/RivalRun.c": [
-    "RivalRun_Draw",
-    "RivalRun_Update",
-    "RivalRun_RivalAIUpdate",
-    "RivalRun_UpdatePathFollower",
-    "RivalRun_RivalTactics",
-    "RivalRun_CalcPathDistance",
-    "RivalRun_Destroy",
-    "RivalRun_Init",
-    "RivalRun_RivalInit"
-  ],
   "src/game/clFlowCourse.cpp": ["fn_801CE800", "fn_801CE918", "fn_801CEB78", "fn_801CF188", "clFlowCourse_Update", "fn_801D1684", "clFlowCourse_Dtor", "clFlowCourse_Init", "dtor_80082960"],
   "src/game/TransitionEffect.cpp": [
     "TransitionEffect_Dtor",
