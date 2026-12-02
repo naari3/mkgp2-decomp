@@ -261,6 +261,7 @@ void TransparentDraw_ResetEntry(TDrawEntry *self) {
     self->variant = 0;
 }
 
+#pragma exceptions on
 int TransparentDraw_SortAndDispatch(void) {
     TDrawObj *chain;
     int i;
@@ -364,6 +365,7 @@ int TransparentDraw_SortAndDispatch(void) {
     HSD_LObjAddCurrent(lbl_806D10F8);
     return 1;
 }
+#pragma exceptions reset
 
 int TransparentDraw_RemoveByOwner(int owner) {
     int i;
@@ -384,25 +386,4 @@ int TransparentDraw_RemoveByOwner(int owner) {
     return 1;
 }
 
-/* --- manual extab/extabindex emit (approach B) ---
- * SortAndDispatch is C compiled with exceptions off (auto emit
- * suppressed). InitEntry and the DestroyEntry destructor keep CW auto emit
- * (approach A) and their extab/extabindex sort first in link order, so the
- * final section order matches the target: InitEntry(0x800080B0),
- * DestroyEntry(0x800080B8), SortAndDispatch(0x800080C0) / extabindex
- * 0x80020F84 / 0x80020F90 / 0x80020F9C. Renames via
- * tools/extab_user_renames.json + tools/postprocess_extab_user.py
- * (extab_padding=b"  " routes the postprocess).
- */
-#pragma section R ".extab_user"
-
-__declspec(section ".extab_user") static const unsigned char extab_TransparentDraw_SortAndDispatch[8] = {
-    0x20, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-#pragma section R ".extabindex_user"
-
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_TransparentDraw_SortAndDispatch = {
-    (void *)&TransparentDraw_SortAndDispatch, 0x0000033C, (void *)extab_TransparentDraw_SortAndDispatch
-};
 C_REGION_END

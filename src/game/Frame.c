@@ -14,14 +14,12 @@
  * pre/post-frame hook dispatch is a real virtual call (both vtable loads
  * through r12), which the CW 1.3.2 C front end never emits.
  *
- * Exceptions stay off (cflags default); all extab/extabindex entries are
- * manual .extab_user emits (auto_ONKARTHIT_block.c approach-B pattern),
- * because Frame_PostDraw_BackupBuffer needs the inline-expanded ScopedTimer
- * DESTROYLOCAL extab which CW only auto-emits from real scoped C++ objects.
- * The ScopedTimer (slot 0x15) dtor tail uses the Phase 2d one-expression
- * recipe (docs/notes/cw132-scopedtimer-phase2d-research.md): the ticks->us
- * conversion must stay nested in the Profiler_RecordFrame argument (an
- * `unsigned int us` temp flips the scheduler to lwz-before-subi).
+ * Built with -Cpp_exceptions on: every function gets its extab from the
+ * compiler. Frame_PostDraw_BackupBuffer's cleanup entry comes from a real
+ * ScopedTimer local (slot 0x15) whose inline destructor runs at each of the
+ * three exits; the entry names the out-of-line copy (the weak one emitted
+ * here is dropped at link). With `#pragma exceptions on` instead of the
+ * flag, Frame_PostDrawOverlay (the Color4 struct copy) gets no entry.
  */
 
 struct FrameHook {
@@ -80,10 +78,10 @@ extern void *StrPcb_GetInstance(void);
 extern void StrPcb_OutputTick(void *pcb);
 extern void fn_80193624(void);
 extern void FrameUpdate(void);
+extern void fn_8018F14C(void);
 extern void CreditMgr_PollInsertAndPlay(int arg);
 extern void OverlayText(int, int, int, const char *, ...);
 extern void GXDrawDone(void);
-extern void fn_8018F14C(void);
 extern void HSD_VICopyXFBAsync(int arg);
 extern void HSD_VIDrawDoneXFBAll(void);
 extern void VIWaitForRetrace(void);
@@ -97,7 +95,6 @@ extern void GXSetTexCopyDst(int w, int h, int fmt, int a);
 extern void GXCopyTex(unsigned char *buf, int arg);
 extern void Profiler_RecordFrame(int slot, float ms);
 extern void HSD_StartRender(int arg);
-extern void __dt__11ScopedTimerFv(void);
 
 extern u8 lbl_806D0F8E;
 extern u8 g_serviceEnable;
@@ -115,44 +112,6 @@ extern const char lbl_802E9568[]; /* overlay fmt A */
 extern const char lbl_802E9578[]; /* overlay fmt B */
 extern const float lbl_806D2294;  /* ticks->ms divisor */
 
-/* --- manual extab emit (.extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_Frame_UpdatePerFrameState[8] = {
-    0x08, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_Frame_PostDrawOverlay[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const struct {
-    u32 f0; u32 f1; u32 f2; u32 f3; u32 f4; u32 f5; u32 f6; u32 f7; u32 f8; void *f9;
-} extab_Frame_PostDraw_BackupBuffer = {
-    0x000A0000, 0x00000070, 0x00000020, 0x000000E4, 0x00080020,
-    0x00000174, 0x00090020, 0x00000000, 0x82000008,
-    (void *)&__dt__11ScopedTimerFv
-};
-__declspec(section ".extab_user") static const unsigned char extab_Frame_Begin[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- manual extabindex emit (.extabindex_user -> extabindex via objcopy) --- */
-void Frame_UpdatePerFrameState(void);
-void Frame_PostDrawOverlay(void);
-void Frame_PostDraw_BackupBuffer(void);
-void Frame_Begin(void);
-
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; u32 fn_size; void *extab; } extabindex_Frame_UpdatePerFrameState = {
-    (void *)&Frame_UpdatePerFrameState, 0x0000019C, (void *)extab_Frame_UpdatePerFrameState
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; u32 fn_size; void *extab; } extabindex_Frame_PostDrawOverlay = {
-    (void *)&Frame_PostDrawOverlay, 0x000000C4, (void *)extab_Frame_PostDrawOverlay
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; u32 fn_size; void *extab; } extabindex_Frame_PostDraw_BackupBuffer = {
-    (void *)&Frame_PostDraw_BackupBuffer, 0x00000200, (void *)&extab_Frame_PostDraw_BackupBuffer
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; u32 fn_size; void *extab; } extabindex_Frame_Begin = {
-    (void *)&Frame_Begin, 0x00000040, (void *)extab_Frame_Begin
-};
 
 /* --- function bodies (.text order = fn address order) --- */
 
@@ -212,11 +171,22 @@ void Frame_PostDrawOverlay(void) { /* 0x8002D978 size:0xC4 */
     GXInvalidateTexAll();
 }
 
+/* The profiler scope timer (slot 0x15): its inline destructor runs at each
+ * exit and the cleanup entry names the out-of-line copy. */
+class ScopedTimer {
+public:
+    ScopedTimer(int id) { slot = id; start = OSGetTick(); }
+    ~ScopedTimer() {
+        Profiler_RecordFrame(slot,
+            (float)(((OSGetTick() - start) * 8) /
+                ((*(u32 *)0x800000F8 / 4) / 125000)) / lbl_806D2294);
+    }
+private:
+    u32 start;
+    int slot;
+};
+
 void Frame_PostDraw_BackupBuffer(void) { /* 0x8002DA3C size:0x200 */
-    struct {
-        u32 start;       /* sp+0x8 */
-        volatile u32 id; /* sp+0xC */
-    } tm;
     FrameHook *hook;
 
     fn_802D47E8();
@@ -226,31 +196,17 @@ void Frame_PostDraw_BackupBuffer(void) { /* 0x8002DA3C size:0x200 */
         hook->vf0c();
     }
     if (lbl_806CED30 == 1) {
-        tm.id = 0x15;
-        tm.start = OSGetTick();
+        ScopedTimer tm(0x15);
         if (((u32)g_backupBufferTexture & 0x1F) != 0) {
             DebugPrintf(lbl_802E950C);
-            Profiler_RecordFrame(
-                tm.id,
-                (float)(((OSGetTick() - tm.start) * 8) /
-                        ((*(u32 *)0x800000F8 / 4) / 125000)) /
-                    lbl_806D2294);
+            return;
         } else if (GXGetTexBufferSize(0x280, 0x1E0, 4, 0, 0) > 0x96000) {
             DebugPrintf(lbl_802E9538);
-            Profiler_RecordFrame(
-                tm.id,
-                (float)(((OSGetTick() - tm.start) * 8) /
-                        ((*(u32 *)0x800000F8 / 4) / 125000)) /
-                    lbl_806D2294);
+            return;
         } else {
             GXSetTexCopySrc(0, 0, 0x280, 0x1E0);
             GXSetTexCopyDst(0x280, 0x1E0, 4, 0);
             GXCopyTex(g_backupBufferTexture, 0);
-            Profiler_RecordFrame(
-                tm.id,
-                (float)(((OSGetTick() - tm.start) * 8) /
-                        ((*(u32 *)0x800000F8 / 4) / 125000)) /
-                    lbl_806D2294);
         }
     }
 }
