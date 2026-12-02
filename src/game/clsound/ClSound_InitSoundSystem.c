@@ -30,27 +30,12 @@ extern void fn_80195214(unsigned char);
 extern void fn_801951FC(unsigned char);
 extern void fn_801951B4(unsigned char);
 
-/* Keep the DVD operation bounds together with the instrumented read. */
-static inline int ReadSoundFile(DVDFileInfo *file, void *data, unsigned int size,
-                               unsigned int start, unsigned int length) {
-    unsigned int end;
-    int result;
-    end = length - 1;
-    end = end + start;
-    DVDLoad_WaitIfSamePage(start);
-    result = DVDReadPrio(file, data, size, 0, 2);
-    DVDLoad_RecordOpStart(end);
-    return result;
-}
-
 static inline void LoadSoundFile(const char *strings, unsigned int offset, void **output) {
     DVDFileInfo file;
     unsigned int size;
     int result;
     void *data = 0;
-    DVDFileInfo *file_;
     unsigned int end;
-    int result_;
     if (!DVDOpen(strings + offset, &file)) {
         DebugPrintf(strings + 0x3fbc, strings + offset);
     } else if (file.length == 0) {
@@ -62,16 +47,10 @@ static inline void LoadSoundFile(const char *strings, unsigned int offset, void 
             DebugPrintf(strings + 0x3ff8);
         } else {
             memset(data, 0xe0, size);
-            /* fakematch (leversweep inline-to-named-locals): natural code is
-             * result = ReadSoundFile(&file, data, size, file.startAddr, file.length);
-             * the helper's locals must be named locals of this function, and
-             * the end address is start + length - 1 in one expression. */
-            file_ = &file;
             end = file.startAddr + file.length - 1;
             DVDLoad_WaitIfSamePage(file.startAddr);
-            result_ = DVDReadPrio(file_, data, size, 0, 2);
+            result = DVDReadPrio(&file, data, size, 0, 2);
             DVDLoad_RecordOpStart(end);
-            result = result_;
             if (result <= 0) {
                 DebugPrintf(strings + 0x401c, strings + offset);
                 OSFreeToHeap(lbl_806CF010, data);
