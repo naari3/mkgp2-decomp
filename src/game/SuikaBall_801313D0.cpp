@@ -308,7 +308,7 @@ extern const float lbl_806D730C;
 extern const float lbl_806D7310;
 extern const float lbl_806D7314;
 void CarObject_SetPosition(void *car, Vec3 *pos);
-void clNormal3D_SetScale(void *obj, int arg, float a, float b, float c, float d);
+void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
 void *FUN_8003b120(unsigned long size);
 void *ResolveJointByName(void *obj, const char *name);
 void SceneRender_CmdB_8aa20(void *cam, void *jobj);
@@ -1040,9 +1040,9 @@ clCGameMR::clCGameMR() {
     for (unsigned int i = 0; i < 3; i++) {
         JointSet *s = (JointSet *)&slots[i];
         s->a = new clNormal3D(s_jointSets[i].model, 0);
-        clNormal3D_SetScale(s->a, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetScale(s->a, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         s->b = new clNormal3D(s_jointSets[i].setModel, 0);
-        clNormal3D_SetScale(s->b, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetScale(s->b, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         s->count = s_jointSets[i].count;
         s->ja = (void **)FUN_8003b120(s->count * 4);
         s->jb = (void **)FUN_8003b120(s->count * 4);

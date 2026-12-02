@@ -18,7 +18,7 @@ MapEffectFA::MapEffectFA() {
     const char *data = EffectFA_Ctor_rodata_8036D960;
     if (lbl_806D15D8 == 0) {
         lbl_806D15D0 = new clNormal3D(data + 0x71c, 1);
-        clNormal3D_SetScale(lbl_806D15D0, 0, lbl_806D8C28, lbl_806D8C30, lbl_806D8C28, lbl_806D8C28);
+        clNormal3D_SetScale(lbl_806D15D0, lbl_806D8C28, 0, lbl_806D8C30, lbl_806D8C28, lbl_806D8C28);
         lbl_806D15D4 = ResolveJointByName(lbl_806D15D0, data + 0x72c);
         fn_801825FC();
         InitModels();

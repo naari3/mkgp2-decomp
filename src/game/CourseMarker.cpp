@@ -50,7 +50,7 @@ extern void Object_DtorWithGXSync(clNormal3D *, int);
 extern void MemoryManager_Free(void *);
 extern void MemoryManager_TimedFree(void *);
 extern void DebugPrintf(const char *, ...);
-extern void clNormal3D_SetScale(clNormal3D *, int, float, float, float, float);
+extern void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 extern void *FUN_8003b120(int);
 }
 
@@ -84,7 +84,7 @@ void clMapEffectParts::Unk14() {}
 clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
     model = new clNormal3D((void *)sModelName, 0);
-    clNormal3D_SetScale(model, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     markers = (Marker *)FUN_8003b120(sizeof(Marker) * 3);
     markers[0].state = 0;
     markers[1].state = 0;

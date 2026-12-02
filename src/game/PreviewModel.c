@@ -29,7 +29,7 @@ extern void Object_SetJObjScaleXYZ(Normal3D *obj, float x, float y, float z);
 extern void Object_SetJObjPositionXYZ(Normal3D *obj, float x, float y, float z);
 extern void Object_RenderJObjTree(Normal3D *obj, int flags);
 extern int clNormal3D_Exec(Normal3D *obj);
-extern int clNormal3D_SetScale(Normal3D *obj, int, float, float, float, float);
+extern int clNormal3D_SetScale(Normal3D *obj, float, int, float, float, float);
 extern void clNormal3D_SetFlags(Normal3D *obj, unsigned int set, unsigned int clear);
 extern void *fn_8013BC98(void);
 extern void fn_8013BB1C(void *cam, float x, float y);
@@ -245,7 +245,7 @@ extern "C" int clCSModel_SetScreenScale(clCSModel *p, float sx, float sy) {
     if (p->model == 0) {
         return 0;
     } else {
-        return clNormal3D_SetScale(p->model, 0, sx, sy, 0.0f, 0.0f);
+        return clNormal3D_SetScale(p->model, sx, 0, sy, 0.0f, 0.0f);
     }
 }
 

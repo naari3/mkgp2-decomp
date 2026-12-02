@@ -46,7 +46,7 @@ extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_SetAnimBinding(void *obj, void *anim, int);
 extern void Object_DriveAnimMatrix(void *obj);
-extern void clNormal3D_SetScale(void *obj, void *anim, float frame, float a, float b, float c);
+extern void clNormal3D_SetScale(void *obj, float frame, void *anim, float a, float b, float c);
 extern void *Archive_GetRootJObj(void *obj);
 extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, int, float t);
 extern void clNormal3D_Exec(void *obj);

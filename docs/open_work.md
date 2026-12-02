@@ -1305,6 +1305,37 @@ Tried without result this round:
   remainder count computed at run time (`subfic r0, r4, 69`) therefore does
   not come from a constant 69-trip loop under any unroll setting; the
   written 16-step loop plus remainder may be close to the original.
+- Seventh round (n3 thread B, 12-02):
+  - LANDED: `clNormal3D_SetScale(self, float frame, source, x, y, z)` is now
+    the one prototype in all 56 files (definition in Normal3DScale.c). The
+    four calls that pass a real source object (KartPreview, clCSOrgKartModel)
+    only match with the frame first (regalloc_patterns 74); every other
+    caller passes 0 and compiles the same either way, so the int-first form
+    was never evidence. The `#ifdef __MWERKS__` shims are gone. Lesson: a C
+    linkage prototype's int/float interleaving is free until one caller
+    passes a non-constant int; check ALL callers before calling a float-first
+    declaration a fakematch.
+  - KartMovement_CollisionUpdate normal copy (loads z, y, x; stores y, x, z;
+    z in f2). A setter inline `Set(v, x, y, z) { v.y = y; v.x = x; v.z = z; }`
+    matches only when z alone is passed through a getter inline (z becomes a
+    temp created before the other loads); all-getter forms are 2 lines off
+    (y loaded before z), all-direct forms 8 to 12. Not landed: the mixed
+    getter is no more natural than the volatile read. The same shape is in
+    clEnemyRunInterface apply_push and auto_ONKARTHIT_block 4538, so one
+    shared vector inline is behind all three.
+  - Terrain_GetGroundHeightWithPenetration prologue (sentinel, pos[0],
+    store, pos[2], grid): twelve plain orders (locals, literals for the
+    constants, float temporaries before the int conversions, the grid global
+    read directly, a by-reference start inline) all give the same 84 lines;
+    the scheduler puts pos[0] before the sentinel and the grid before pos[2]
+    whatever the statement order is.
+  - NamCamFlow: the ctor's label position (Y before X; table address in r4,
+    text in r3) stays at 24 lines with wrapper inlines taking NamCamText *,
+    TextManager *, void *, a reference, an index or the table pointer
+    (marked form: 8 lines of symbol noise). NamCam_TickCountdown's timer
+    reload: natural and five inline decrement/show forms all 108.
+  - clPlaneHitManager SpecialFaceMesh_Raycast: natural fill and bounds forms
+    59 to 89 lines.
 - `long` for `int` (lane 3's lever) on the two natural forms above: all 63
   combinations of the six int locals in clNormal3D_Exec (and
   `Normal3D::count` as long) stay at 54; all 255 combinations of the eight

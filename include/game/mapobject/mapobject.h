@@ -32,7 +32,7 @@ public:
 
 extern "C" {
 extern const char lbl_80376138[];
-void clNormal3D_SetScale(clNormal3D *, int, float, float, float, float);
+void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 void DebugPrintf(const char *fmt, ...);

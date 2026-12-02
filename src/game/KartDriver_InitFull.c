@@ -4955,7 +4955,7 @@ void JObj_Show(Normal3D*,void*,unsigned int);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 void SceneRender_CmdB_8aa20(void*,void*);
 void KartTireFX_SetVisibleAll4Wheels(TireFX*,int);
-int clNormal3D_SetScale(Normal3D*,Normal3D*,float,float,float,float);
+int clNormal3D_SetScale(Normal3D*,float,Normal3D*,float,float,float);
 }
 #define shadowNear ((const char **)mario_shadow_dat)
 #define shadowFar ((const char **)lbl_803F59D4)
@@ -5072,7 +5072,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     if (self->chara==3) {
         self->extraEnabled=ResolveJointByName(self->driver,sPeachPonytailJoint);
         self->extra=new Normal3D((void *)sPeachPonytailModel,0);
-        clNormal3D_SetScale(self->extra,0,lbl_806D2540,lbl_806D2570,lbl_806D2540,lbl_806D2574);
+        clNormal3D_SetScale(self->extra,lbl_806D2540,0,lbl_806D2570,lbl_806D2540,lbl_806D2574);
     } else { self->extraEnabled=0; self->extra=0; }
     if (self->joint158) JObj_Hide(self->driver,self->joint158,0x10);
     if (self->joint15C) JObj_Show(self->driver,self->joint15C,0x10);

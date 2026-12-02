@@ -93,7 +93,7 @@ void Object_RenderJObjTree(clNormal3D *m, int flags);
 void Object_SetJObjPositionX(clNormal3D *m, float v);
 void Object_SetJObjPositionY(clNormal3D *m, float v);
 void Object_SetJObjField40(clNormal3D *m, float v);
-void clNormal3D_SetScale(clNormal3D *m, int anim, float t, float a, float b, float c);
+void clNormal3D_SetScale(clNormal3D *m, float t, int anim, float a, float b, float c);
 void clNormal3D_Exec(clNormal3D *m);
 void Object_DriveAnimMatrix(clNormal3D *m);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
@@ -2215,7 +2215,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
         Object_SetJObjPositionY(gate, JObjGetTranslationY(at));
         Object_SetJObjField40(gate, JObjGetTranslationZ(at));
     }
-    clNormal3D_SetScale(gate, 0, lbl_806DB524, lbl_806DB534, lbl_806DB524, lbl_806DB524);
+    clNormal3D_SetScale(gate, lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
     if (gate) {
         fireL = ResolveJointByName(gate, "DNA_FIRE_L_joint");
         fireR = ResolveJointByName(gate, "DNA_FIRE_R_joint");

@@ -178,7 +178,7 @@ void ItemObjectManager_Render(void);
 void ItemObjectManager_Reset(void);
 void CourseObjectManager_Init(void);
 void ProcessSystemTick(int arg);
-unsigned char clNormal3D_SetScale(DemoNormal *n, void *a, float x, float y, float z, float w);
+unsigned char clNormal3D_SetScale(DemoNormal *n, float x, void *a, float y, float z, float w);
 void clNormal3D_Exec(DemoNormal *n);
 void Object_SetField8_AndDirty(DemoNormal *n, float t);
 void Object_RenderJObjTree(DemoNormal *n, int mask);

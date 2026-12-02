@@ -85,7 +85,7 @@ void Object_RenderJObjTree(clNormal3D *m, int flags);
 void Object_SetJObjPositionX(clNormal3D *m, float v);
 void Object_SetJObjPositionY(clNormal3D *m, float v);
 void Object_SetJObjField40(clNormal3D *m, float v);
-void clNormal3D_SetScale(clNormal3D *m, int anim, float t, float a, float b, float c);
+void clNormal3D_SetScale(clNormal3D *m, float t, int anim, float a, float b, float c);
 void clNormal3D_Exec(clNormal3D *m);
 void Object_DriveAnimMatrix(clNormal3D *m);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);

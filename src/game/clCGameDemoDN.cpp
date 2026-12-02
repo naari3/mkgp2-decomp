@@ -131,7 +131,7 @@ clCGameDemoDN::clCGameDemoDN() {
     scene = new DemoScene(lbl_806D0398, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(lbl_806D0398, 0);
-    clNormal3D_SetScale(normal, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, g_characterId, 0, 0.0f, 0.0f, 0.0f);
@@ -144,7 +144,7 @@ clCGameDemoDN::clCGameDemoDN() {
     DemoNormal *m = 0;
     for (int i = 0; i < 3; i++) {
         m = new DemoNormal(lbl_804ECB58[i], 0);
-        clNormal3D_SetScale(m, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetScale(m, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         models.push_back(m);
     }
     g_raceCamera = 0;

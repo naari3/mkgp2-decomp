@@ -146,7 +146,7 @@ void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 float PSVECSquareMag(Vec3f *v);
 void Object_SetColorRGBA(clNormal3D *m, int idx, float r, float g, float b, float a);
 void Object_DriveAnimMatrix(clNormal3D *m);
-void clNormal3D_SetScale(clNormal3D *m, int idx, float x, float y, float z, float w);
+void clNormal3D_SetScale(clNormal3D *m, float x, int idx, float y, float z, float w);
 KartDriver *GetKartSlotKartVariant(int slot);
 void *GetPlayerCarObject(void);
 KartDriver *CarObject_GetRenderObj(void *car);
@@ -318,7 +318,7 @@ clDNBress::clDNBress() {
         MapAnim_LoadGroup(anim, lbl_803D01CC, 0, model, (const char **)lbl_803D01DC);
     }
     if (model) {
-        clNormal3D_SetScale(model, 0, lbl_806DB400, lbl_806DB404, lbl_806DB400, lbl_806DB400);
+        clNormal3D_SetScale(model, lbl_806DB400, 0, lbl_806DB404, lbl_806DB400, lbl_806DB400);
     }
     if (model) {
         if (type == 0) {
@@ -658,7 +658,7 @@ void clDNBress::Update() {
         if (timer == 0) {
             timer = 0;
             x4c = 0;
-            clNormal3D_SetScale(model, 0, lbl_806DB400, lbl_806DB404, lbl_806DB400, lbl_806DB400);
+            clNormal3D_SetScale(model, lbl_806DB400, 0, lbl_806DB404, lbl_806DB400, lbl_806DB400);
             fn_8023FE74(anim, 0, 0);
         } else if (timer == lbl_806DB3E8[type]) {
             HSD_JObj *jobj = joint;

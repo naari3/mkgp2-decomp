@@ -361,7 +361,7 @@ void TornadoEffect_SetFlagC0(void *e);
 extern void __construct_array();
 extern void __construct_new_array();
 extern void clNormal3D_Construct();
-void clNormal3D_SetScale(void *o, int a, float x, float y, float z, float w);
+void clNormal3D_SetScale(void *o, float x, int a, float y, float z, float w);
 void SpriteHandle_ResetAll(void);
 extern void __ct__9clCSModelFPvUc();
 extern void fn_80140874();
@@ -1404,7 +1404,7 @@ void SoundDriver_GetOrCreate(const void *tbl);
 extern void __construct_array();
 extern void clItemBoxResponder_Ctor();
 extern void clNormal3D_Construct();
-void clNormal3D_SetScale(void *o, int a, float x, float y, float z, float w);
+void clNormal3D_SetScale(void *o, float x, int a, float y, float z, float w);
 extern void fn_80157B20();
 extern void fn_80157D18();
 extern void fn_80173DB4();
@@ -4886,7 +4886,7 @@ extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
     if (self->models[mode] == 0) {
         self->models[mode] = new SceneCacheNormal(path, 0);
         if (self->models[mode] != 0) {
-            clNormal3D_SetScale(self->models[mode], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+            clNormal3D_SetScale(self->models[mode], 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
         if (self->models[mode] != 0) {
             clNormal3D_Exec(self->models[mode]);
@@ -5614,7 +5614,7 @@ clCSPartsSales::clCSPartsSales(int a)
         SceneCache_AcquireACamera(list, lbl_80366E88[j].id);
         SceneCache_AcquireModel(list, lbl_80366E88[j].id);
         if ((o = SceneCache_AcquireNormal(list, lbl_80366E88[j].id)) != 0) {
-            clNormal3D_SetScale(o, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+            clNormal3D_SetScale(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
     PreloadEffectResources(1);
@@ -5769,13 +5769,13 @@ clCSPartsExplain::clCSPartsExplain()
     {
         void *o;
         if ((o = SceneCache_AcquireNormal(obj4C, 10)) != 0) {
-            clNormal3D_SetScale(o, 0, lbl_806D8064, lbl_806D8068, lbl_806D8064, lbl_806D8064);
+            clNormal3D_SetScale(o, lbl_806D8064, 0, lbl_806D8068, lbl_806D8064, lbl_806D8064);
         }
         if ((o = SceneCache_AcquireNormal(obj4C, 11)) != 0) {
-            clNormal3D_SetScale(o, 0, lbl_806D8064, lbl_806D8068, lbl_806D8064, lbl_806D8064);
+            clNormal3D_SetScale(o, lbl_806D8064, 0, lbl_806D8068, lbl_806D8064, lbl_806D8064);
         }
         if ((o = SceneCache_AcquireNormal(obj4C, 12)) != 0) {
-            clNormal3D_SetScale(o, 0, lbl_806D8064, lbl_806D8068, lbl_806D8064, lbl_806D8064);
+            clNormal3D_SetScale(o, lbl_806D8064, 0, lbl_806D8068, lbl_806D8064, lbl_806D8064);
         }
     }
     PreloadEffectResources(2);

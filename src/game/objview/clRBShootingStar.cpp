@@ -48,7 +48,7 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     for (j = child(joint); j; j = next(j)) count++;
     if (count == 0) return;
     model = new clNormal3D(lbl_806CFC40, 0);
-    clNormal3D_SetScale(model, 0, lbl_806D9440, lbl_806D9460, lbl_806D9440, lbl_806D9440);
+    clNormal3D_SetScale(model, lbl_806D9440, 0, lbl_806D9460, lbl_806D9440, lbl_806D9440);
     billboard = new clNormal3D(lbl_806CFC44, 1);
     matrices = (ViewMatrixParticle *)FUN_8003b120(count * sizeof(ViewMatrixParticle));
     int i;

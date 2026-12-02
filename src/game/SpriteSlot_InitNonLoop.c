@@ -27,7 +27,7 @@ extern const float lbl_806D5960;
 extern const float lbl_806D5964;
 int Object_SetField14_IfValid(clNormal3D*, float);
 void GetSpawnPosition(Vec*, float, float, float);
-int clNormal3D_SetScale(clNormal3D*, clNormal3D*, float, float, float, float);
+int clNormal3D_SetScale(clNormal3D*, float, clNormal3D*, float, float, float);
 
 static inline float SpriteSlot_GetFrame(NonLoopSpriteSlot *slot)
 {
@@ -54,7 +54,7 @@ void SpriteSlot_InitNonLoop(NonLoopSpriteSlot* self, unsigned char modelIndex)
         self->completed = 0;
         self->frameOffset = frame - g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
         float scaleFrame = SpriteSlot_GetFrame(self);
-        clNormal3D_SetScale(self->object, 0, scaleFrame,
+        clNormal3D_SetScale(self->object, scaleFrame, 0,
             lbl_806D5964, lbl_806D5960, lbl_806D5960);
         Object_SetField14_IfValid(self->object, lbl_806D5960);
     }

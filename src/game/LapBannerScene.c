@@ -39,7 +39,7 @@ extern char LapBannerScene_UpdateAndDriveAnim_rodata_803127B8[0x58]; /* quaterni
 
 extern void __assert(char *, int, char *);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-extern void clNormal3D_SetScale(void *, int, float, float, float, float);
+extern void clNormal3D_SetScale(void *, float, int, float, float, float);
 extern void Jyugemu_ReverseFlag_SetEnable(unsigned char);
 extern void Object_RenderJObjTree(void *, int);
 extern void *KartDriver_GetKartRootMtx(void *);
@@ -137,7 +137,7 @@ void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
 
     self->active = 1;
     self->timer = zero;
-    clNormal3D_SetScale(self->obj, 0, zero, step, zero, limit);
+    clNormal3D_SetScale(self->obj, zero, 0, step, zero, limit);
     Jyugemu_ReverseFlag_SetEnable(0);
 }
 

@@ -90,7 +90,7 @@ JObj *Archive_GetRootJObj(clNormal3D *obj);
 void ObjectTree_BlendOrCopy_Timed(clNormal3D *obj, JObj *src, JObj *dst, int flags, float t);
 JObj *ResolveJointByName(clNormal3D *obj, const char *name);
 void KartTireFX_SetVisibleAll4Wheels(KartTireFX *fx, int visible);
-void clNormal3D_SetScale(clNormal3D *obj, int anim, float t, float a, float b, float c);
+void clNormal3D_SetScale(clNormal3D *obj, float t, int anim, float a, float b, float c);
 void HSD_JObjSetupMatrixSub(JObj *jobj);
 }
 
@@ -170,7 +170,7 @@ extern "C" ChallengeScene *fn_8012B48C(ChallengeScene *s, int id, void *anim) {
     if (s->id == 3) {
         s->extraJoint = ResolveJointByName(s->body, lbl_80356708);
         s->extra = new clNormal3D(lbl_80356724, 0);
-        clNormal3D_SetScale(s->extra, 0, lbl_806D70E0, lbl_806D70EC, lbl_806D70E0, lbl_806D70F0);
+        clNormal3D_SetScale(s->extra, lbl_806D70E0, 0, lbl_806D70EC, lbl_806D70E0, lbl_806D70F0);
     }
     s->engineY = JObjGetWorldY(s->engine);
     s->bodyY = JObjGetWorldY(s->cartBody);

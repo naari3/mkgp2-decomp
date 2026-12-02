@@ -324,7 +324,7 @@ const char *GetCollisionBinFilename();
 const char *GetCollisionFilename();
 CourseObject *GetCourseObjectTable();
 void *SceneDrawList_RegisterArchive(void *, int);
-void clNormal3D_SetScale(void *, int, float, float, float, float);
+void clNormal3D_SetScale(void *, float, int, float, float, float);
 int strcmp(const char *, const char *);
 void fn_80240618(void *, const char *, int, void *);
 void clNormal3D_SetFlags(void *, unsigned int, HSD_JObj *);
@@ -539,7 +539,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
             self->objects[i].model = new CEModel(self->objects[i].filename, 0);
             self->objects[i].joint = (HSD_JObj *)ResolveJointByName(self->models[0], self->objects[i].jointName);
             if (self->objects[i].model && g_gameMode != 2)
-                clNormal3D_SetScale(self->objects[i].model, 0, lbl_806D2680, lbl_806D2694, lbl_806D2680, lbl_806D2680);
+                clNormal3D_SetScale(self->objects[i].model, lbl_806D2680, 0, lbl_806D2694, lbl_806D2680, lbl_806D2680);
         }
     }
     ProcessSystemTick(0);
@@ -597,7 +597,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                         slot->joint = (HSD_JObj *)ResolveJointByName(self->models[0], slot->jointName);
                         slot->references = 0;
                         if (slot->model)
-                            clNormal3D_SetScale(slot->model, 0, lbl_806D2680, lbl_806D2694, lbl_806D2680, lbl_806D2680);
+                            clNormal3D_SetScale(slot->model, lbl_806D2680, 0, lbl_806D2694, lbl_806D2680, lbl_806D2680);
                     } else {
                         slot->filename = 0;
                         slot->jointName = o->jointName;

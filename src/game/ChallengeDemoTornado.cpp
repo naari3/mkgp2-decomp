@@ -79,7 +79,7 @@ clCGameDemoPC::clCGameDemoPC() {
     scene = new DemoScene(ChallengeDemoTornado_data_806CF500, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(ChallengeDemoTornado_data_806CF500, 0);
-    clNormal3D_SetScale(normal, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, g_characterId, 1, 0.0f, 0.0f, 0.0f);
@@ -88,7 +88,7 @@ clCGameDemoPC::clCGameDemoPC() {
     joint = ResolveJointByName(normal, ChallengeDemoTornado_data_806CF504);
     ProcessSystemTick(0);
     obj = new DemoNormal("PL_challenge_obj.dat", 0);
-    clNormal3D_SetScale(obj, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     clNormal3D_SetFlags(obj, 0x40000000, 0);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;

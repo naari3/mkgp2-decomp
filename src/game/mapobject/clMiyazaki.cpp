@@ -803,7 +803,7 @@ void GXDrawDone(void);
 void SetCourseScene3D(Scene3D *scene);
 void TransparentDraw_RemoveByOwner(int owner);
 void clNormal3D_SetFlags(clNormal3D *obj, unsigned int flags, int arg);
-void clNormal3D_SetScale(clNormal3D *, int, float, float, float, float);
+void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 int SceneDrawList_RegisterArchive(void *archive, int layer);
 void HSD_CObjSetEyePosition(HSD_CObj *cobj, Vec3f *pos);
 void HSD_CObjSetInterest(HSD_CObj *cobj, Vec3f *pos);
@@ -864,7 +864,7 @@ extern "C++" void fn_8017E824(const char *name) {
     if (lbl_806D1618 == 0 || lbl_806D1620 == 0) {
         return;
     }
-    clNormal3D_SetScale(lbl_806D1620, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(lbl_806D1620, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     SetCourseScene3D(lbl_806D1618);
     lbl_806CFB7C = SceneDrawList_RegisterArchive(lbl_806D1620->archive, 4);
     if (lbl_806D1614 == 1) {

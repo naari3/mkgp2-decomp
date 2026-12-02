@@ -54,7 +54,7 @@ void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 void fn_8016C394(int);
-void clNormal3D_SetScale(clNormal3D *, int, float, float, float, float);
+void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 extern void CObj_LoadProjMatrix(void *, Vec3f *);
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
@@ -137,7 +137,7 @@ clWCYukinko::clWCYukinko() {
     items = (Entry *)FUN_8003b120(count * sizeof(Entry));
     for (i = 0; i < count; i++) {
         items[i].model = new clNormal3D(resource, 0);
-        clNormal3D_SetScale(items[i].model, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetScale(items[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         Object_SetJObjPositionVec(items[i].model, &positions[i].pos);
         Object_SetJObjRotationY(items[i].model, positions[i].yaw);
         items[i].scrollJoint = ResolveJointByName(items[i].model, lbl_8037DD04);

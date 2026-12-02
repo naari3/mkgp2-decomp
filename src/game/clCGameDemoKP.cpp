@@ -254,7 +254,7 @@ clCGameDemoKP::clCGameDemoKP() {
     scene = new DemoScene(lbl_806CF4B8, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(lbl_806CF4B8, 0);
-    clNormal3D_SetScale(normal, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, g_characterId, 0, 0.0f, 0.0f, 0.0f);
@@ -266,12 +266,12 @@ clCGameDemoKP::clCGameDemoKP() {
         extra = new DemoNormal("boss_koopa.dat", 0);
         joint = ResolveJointByName(extra, "challenge_koopa_effect_set_joint");
     }
-    clNormal3D_SetScale(extra, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(extra, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     fn_801825FC();
     effect = new DemoNormal("ef_cm5_02_opening.dat", 0);
     fn_801825C8();
-    clNormal3D_SetScale(effect, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     effectJoints[0] = ResolveJointByName(effect, "_circle_wind2_joint");
     effectJoints[1] = ResolveJointByName(effect, "_circle_wind4_joint");
     effectJoints[2] = ResolveJointByName(effect, "_wind_sphere_joint");

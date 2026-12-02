@@ -56,7 +56,7 @@ clCGameDemoWC::clCGameDemoWC()
     scene = new clACamera(clCGameDemoWC_Ctor_data_806CF2C8, lbl_806D4FA8, lbl_806D4F94);
     scene->Start(lbl_806D4F94, lbl_806D4F98);
     normal = new DemoNormal(clCGameDemoWC_Ctor_data_806CF2C8, 0);
-    clNormal3D_SetScale(normal, 0, lbl_806D4F94, lbl_806D4F98, lbl_806D4F94, lbl_806D4F94);
+    clNormal3D_SetScale(normal, lbl_806D4F94, 0, lbl_806D4F98, lbl_806D4F94, lbl_806D4F94);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, g_characterId, 0, lbl_806D4F94, lbl_806D4F94, lbl_806D4F94);

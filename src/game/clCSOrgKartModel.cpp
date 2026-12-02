@@ -58,17 +58,7 @@ void Object_RenderJObjTree(clNormal3D *n, int mask);
 void Object_SetAnimBinding(clNormal3D *n, void *anim, int a);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void clNormal3D_Exec(clNormal3D *n);
-/* The frame comes before the anim pointer: same registers (r4/f1) as
- * (n, anim, t, ...), but the arguments are evaluated in this order, which
- * decides the schedule of the anim load (regalloc_patterns, arg-order). */
-#ifdef __MWERKS__
 void clNormal3D_SetScale(clNormal3D *n, float t, void *anim, float a, float b, float c);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void clNormal3D_SetScale(clNormal3D *, void *, float, float, float, float);
-static inline void clNormal3D_SetScale_Reordered(clNormal3D *n, float t, void *anim, float a, float b, float c) { clNormal3D_SetScale(n, anim, t, a, b, c); }
-#define clNormal3D_SetScale clNormal3D_SetScale_Reordered
-#endif
 void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int a);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *n);
 #ifdef __MWERKS__

@@ -129,7 +129,7 @@ clCGameDemoYI::clCGameDemoYI() {
     scene = new DemoScene(lbl_806D03B8, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(lbl_806D03B8, 0);
-    clNormal3D_SetScale(normal, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     collision = new DemoCollision(GetCollisionFilename());
     Collision_SetGlobalData(collision->data, 0);

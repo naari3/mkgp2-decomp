@@ -29,7 +29,7 @@ void Object_SetJObjPositionVec(void *, const Vec3f *);
 void Object_SetJObjRotationY(void *, float);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
 void Object_RenderJObjTree(void *, int);
-void clNormal3D_SetScale(clNormal3D *, int, float, float, float, float);
+void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 void DebugPrintf(const char *, ...);
 KartDriver *GetKartSlotKartVariant(int slot);
 Mtx *KartDriver_GetKartRootMtx(KartDriver *k);
@@ -182,7 +182,7 @@ clKPChara::clKPChara() {
     DebugPrintf(" CreateMapEffect : clKPChara\n");
     for (int i = 0; i < 3; i++) {
         models[i] = new clNormal3D(sKinds[i].resource, 0);
-        clNormal3D_SetScale(models[i], 0, 0.0f, lbl_806D8BAC, 0.0f, 0.0f);
+        clNormal3D_SetScale(models[i], 0.0f, 0, lbl_806D8BAC, 0.0f, 0.0f);
     }
     nodes = 0;
     const CoursePropData **items = SelectCourseProps();

@@ -13791,7 +13791,7 @@
     "SetCourseScene3D__5view5FPQ25view57Scene3D": "SetCourseScene3D",
     "TransparentDraw_RemoveByOwner__5view5Fi": "TransparentDraw_RemoveByOwner",
     "clNormal3D_SetFlags__5view5FPQ25view510clNormal3DUii": "clNormal3D_SetFlags",
-    "clNormal3D_SetScale__5view5FPQ25view510clNormal3Diffff": "clNormal3D_SetScale",
+    "clNormal3D_SetScale__5view5FPQ25view510clNormal3Dfifff": "clNormal3D_SetScale",
     "SceneDrawList_RegisterArchive__5view5FPvi": "SceneDrawList_RegisterArchive",
     "HSD_CObjSetEyePosition__5view5FPQ25view58HSD_CObjP5Vec3f": "HSD_CObjSetEyePosition",
     "HSD_CObjSetInterest__5view5FPQ25view58HSD_CObjP5Vec3f": "HSD_CObjSetInterest",

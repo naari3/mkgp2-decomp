@@ -88,7 +88,7 @@ clCGameDemoRB::clCGameDemoRB() {
     scene = new DemoScene(ChallengeDemoUra_data_806CF520, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(ChallengeDemoUra_data_806CF520, 0);
-    clNormal3D_SetScale(normal, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new DemoTornado(0, driver, g_characterId, 1, 0.0f, 0.0f, 0.0f);
@@ -101,7 +101,7 @@ clCGameDemoRB::clCGameDemoRB() {
     } else {
         obj = new DemoNormal(ChallengeDemoUra_data_806CF52C, 0);
     }
-    clNormal3D_SetScale(obj, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);

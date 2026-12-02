@@ -735,7 +735,7 @@ void HUD_RegisterOverlay(void *hud, int id, int arg);
 void SetCourseScene3D(void *scene);
 void PreloadEffectResources(int id);
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-void clNormal3D_SetScale(void *obj, int arg, float a, float b, float c, float d);
+void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
 extern int g_characterId;
 extern int lbl_806D12BC;
 extern const char *BiribiriLand_Init_data_8048E430[];
@@ -773,7 +773,7 @@ struct BLObstacles {
                 Object_SetJObjScaleXYZ(model[i], 12.5f, 12.5f, 12.5f);
             }
         }
-        clNormal3D_SetScale(model[6], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetScale(model[6], 0.0f, 0, 1.0f, 0.0f, 0.0f);
         for (j = 0; j < 9; j++) {
             Vec d;
             obstacles[j].a.x = BiribiriLand_rodata_80357F6C[j].a.x;

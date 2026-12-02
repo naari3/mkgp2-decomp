@@ -8,7 +8,7 @@ struct clNormal3D;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int clNormal3D_SetScale(struct clNormal3D *, struct clNormal3D *, float, float, float, float);
+int clNormal3D_SetScale(struct clNormal3D *, float, struct clNormal3D *, float, float, float);
 int Object_SetField14_IfValid(struct clNormal3D *, float);
 #ifdef __cplusplus
 }
@@ -39,7 +39,7 @@ static inline void SpriteSlot_SetAnimFrame(SpriteSlot *slot, signed char anim, f
     }
     slot->state = 0;
     slot->frame = t - g_itemDescriptorTable[slot->cls].anims[slot->anim].start;
-    clNormal3D_SetScale((struct clNormal3D *)slot->object, 0, SpriteSlot_GetFrame(slot), 1.0f, 0.0f,
+    clNormal3D_SetScale((struct clNormal3D *)slot->object, SpriteSlot_GetFrame(slot), 0, 1.0f, 0.0f,
                         0.0f);
     Object_SetField14_IfValid((struct clNormal3D *)slot->object, 0.0f);
 }

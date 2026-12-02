@@ -21,7 +21,7 @@ struct clNormal3D {
 };
 
 extern "C" {
-extern void clNormal3D_SetScale(clNormal3D *n, int mode, float a, float b,
+extern void clNormal3D_SetScale(clNormal3D *n, float a, int mode, float b,
                                 float c, float d);
 extern unsigned int lbl_80311DD8[];
 extern float Jyugemu_Flag_Ctor_data_806CEFB8;           /* .sdata  */
@@ -50,7 +50,7 @@ JyugemuFlag::JyugemuFlag(int mode_) {
     if (n == 0) {
         return;
     }
-    clNormal3D_SetScale(n, 0, lbl_806D3074, Jyugemu_Flag_Ctor_data_806CEFB8,
+    clNormal3D_SetScale(n, lbl_806D3074, 0, Jyugemu_Flag_Ctor_data_806CEFB8,
                         lbl_806D3074, Jyugemu_Flag_Ctor_data_806CEFBC);
     this->mode = mode_;
     this->counter = 0;

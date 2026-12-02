@@ -33,7 +33,7 @@ void DebugPrintf(const char *, ...);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, int);
-void clNormal3D_SetScale(clNormal3D *, int, float, float, float, float);
+void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 }
 
@@ -56,7 +56,7 @@ clKPCandle::clKPCandle(MarkerSource *src) {
     }
     HSD_JObjClearFlagsAll(Archive_GetRootJObj(model), 0xE00);
     HSD_JObjSetFlagsAll(Archive_GetRootJObj(model), 0x400);
-    clNormal3D_SetScale(model, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjScaleXYZ(model, 1.5f, 1.5f, 1.5f);
     chain = src == 0 ? 0 : src->chain;
 }

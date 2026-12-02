@@ -28,7 +28,7 @@ extern char lbl_806D325C[7];
 extern char lbl_806D3264[5];
 extern unsigned char FinalLapBanner_Init_rodata_803123B0[];
 int isJapanese(void);
-void clNormal3D_SetScale(void *, int, float, float, float, float);
+void clNormal3D_SetScale(void *, float, int, float, float, float);
 HSD_JObj *Archive_GetRootJObj(void *);
 void __assert(char *, int, char *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
@@ -85,7 +85,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
     if (obj == 0) {
         return;
     }
-    clNormal3D_SetScale(obj, 0, lbl_806D3250, lbl_806D3254, lbl_806D3250, lbl_806D3258);
+    clNormal3D_SetScale(obj, lbl_806D3250, 0, lbl_806D3254, lbl_806D3250, lbl_806D3258);
     pos = *(Vec3 *)(data + 0x3FC);
     set_translate(Archive_GetRootJObj(obj), &pos);
     driver = drv;

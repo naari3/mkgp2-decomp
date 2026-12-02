@@ -88,7 +88,7 @@ extern signed char g_charaStatTable[3][13][3];
 extern const float FLOAT_FULL_ALPHA, FLOAT_SPRITE_INIT_TIME;
 extern const float lbl_806D9B60, lbl_806D9B64, lbl_806D9B68, lbl_806D9B6C;
 extern const float FLOAT_ARROW_RIGHT_OFFSET, lbl_806D9B74, lbl_806D9B78, lbl_806D9B7C;
-void clNormal3D_SetScale(void*, int, float, float, float, float);
+void clNormal3D_SetScale(void*, float, int, float, float, float);
 void *ResolveJointByName(void*, const char*);
 void Sprite_Destroy(void*, int);
 void Sprite_SetAnimParam(void*, int, int);
@@ -808,7 +808,7 @@ int clFlowChara::Update()
         if (clFlowChara_HandleConfirm((ConfirmView*)self) != -1) {
             fn_801C37E8((FrameSet*)self, self->selection, 0x1F, -1, FLOAT_FULL_ALPHA);
             const float* range = displayScale;
-            clNormal3D_SetScale(self->normals[self->selection], 0, range[2], FLOAT_FULL_ALPHA, range[2], range[3]);
+            clNormal3D_SetScale(self->normals[self->selection], range[2], 0, FLOAT_FULL_ALPHA, range[2], range[3]);
             lbl_806D184C = -1;
             Sprite_Destroy(self->leftArrow, 1); Sprite_Destroy(self->rightArrow, 1);
             self->leftArrow = 0; self->rightArrow = 0; self->pending = 1;
@@ -885,7 +885,7 @@ int clFlowChara::Update()
             if (self->state >= 3 && Object_GetField8(self->normals[self->selection]) >= (displayScale)[3]) {
                 self->complete = 1;
                 float end = (displayScale)[3] - FLOAT_FULL_ALPHA;
-                clNormal3D_SetScale(self->normals[self->selection], 0, end, FLOAT_FULL_ALPHA, end, end);
+                clNormal3D_SetScale(self->normals[self->selection], end, 0, FLOAT_FULL_ALPHA, end, end);
             }
             Object_DriveAnimMatrix(self->normals[self->selection]);
         }
@@ -1059,11 +1059,11 @@ extern "C" void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int charac
     if (character <= -1 || character >= 13) self->character = 0;
     else self->character = character;
     const float *scale = displayScale;
-    clNormal3D_SetScale(self->normals[self->selection], 0, scale[0], FLOAT_FULL_ALPHA, scale[0], scale[1]);
+    clNormal3D_SetScale(self->normals[self->selection], scale[0], 0, FLOAT_FULL_ALPHA, scale[0], scale[1]);
     if (self->alternateNormals[self->selection]) {
         float fullAlpha = FLOAT_FULL_ALPHA;
         float initialTime = FLOAT_SPRITE_INIT_TIME;
-        clNormal3D_SetScale(self->alternateNormals[self->selection], 0, fullAlpha, fullAlpha, initialTime, initialTime);
+        clNormal3D_SetScale(self->alternateNormals[self->selection], fullAlpha, 0, fullAlpha, initialTime, initialTime);
     }
     self->joint = ResolveJointByName(self->normals[self->selection], "demo_chara_kart_null_joint");
     Sprite_Destroy(self->stats[0], 1);

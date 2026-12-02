@@ -7,7 +7,7 @@ clModelGroup::clModelGroup(const ModelEntry *entry) {
     models = 0;
     obj = 0;
     obj = new clNormal3D(entry->desc, 0);
-    clNormal3D_SetScale(obj, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     for (int i = 0; ; i++) {
         ModelDef *d = &entry->defs[i];
         if (d->type == -1) break;

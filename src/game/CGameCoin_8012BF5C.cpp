@@ -335,7 +335,7 @@ extern void *lbl_803FDF40[];
 extern unsigned int __vt__7clCGame[];
 extern void HSD_CObjAddAnim(void *, void *);
 extern struct CoinJObj *ResolveJointByName(void *, const char *);
-extern void clNormal3D_SetScale(void *, int, float, float, float, float);
+extern void clNormal3D_SetScale(void *, float, int, float, float, float);
 extern unsigned int __vt__9clACamera[];
 extern unsigned long OSGetTick(void);
 extern void Object_SetJObjPositionXYZ(void *, float, float, float);
@@ -2359,9 +2359,9 @@ DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
         hand = new clNormal3D(pool + 0x664, 0);
     }
     effect = new clNormal3D(pool + 0x678, 0);
-    clNormal3D_SetScale(body, 0, 0.0f, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetScale(hand, 0, 0.0f, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetScale(effect, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(body, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     scene = new clACamera(pool + 0x630);
     ((clACamera *)scene)->Start();
     spinA = ResolveJointByName(body, pool + 0x688);
@@ -2411,13 +2411,13 @@ BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
         fireball->jobj = ResolveJointByName(anims[1], pool + 0x850);
         fireball->angle = BossKoopa_Init_data_806CF570;
     }
-    clNormal3D_SetScale(anims[0], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[0], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[1], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(anims[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[1], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[2], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(anims[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[2], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[3], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(anims[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[3], 0.0f, 15.0f, 40.0f);
 }
 
