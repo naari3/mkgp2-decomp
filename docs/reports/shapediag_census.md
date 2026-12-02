@@ -42,7 +42,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 
 | % | unit | fn | insns t/o | reg lines | classes (places) | first note |
 |---|---|---|---|---|---|---|
-| 99.97 | game/FlowCardCheck_nm2 | `fn_802353EC` | 527/527 | 3 | register-only |  |
+| 99.97 | game/FlowCardCheck_nm2 | `__ct__17clFlowCCCharaItemFi` | 527/527 | 3 | register-only |  |
 | 99.95 | game/PCBCheckRecv | `PCBComm_Process` | 296/296 | 0 | order:const (1) |  |
 | 99.93 | game/sprite/fn_801A1798 | `fn_801B4548` | 1414/1414 | 16 | register-only |  |
 | 99.93 | game/resultscene/resultscene_nm1 | `result_screen_update` | 620/620 | 9 | register-only |  |
@@ -51,7 +51,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 99.88 | triforce/jvsio | `fn_802854B0` | 98/98 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs |
 | 99.87 | game/NameCheck_CardName | `NameCheck_ScanBannedWords` | 1834/1834 | 46 | register-only |  |
 | 99.85 | game/fn_80243074 | `fn_80243074` | 252/252 | 5 | order:load (1) |  |
-| 99.84 | game/NamCamFlow | `fn_801F3BD8` | 277/277 | 0 | order:args (2) | order:args: before `bl fn_801F93EC` |
+| 99.84 | game/NamCamFlow | `__ct__11clEzNamCam2Fii` | 277/277 | 0 | order:args (2) | order:args: before `bl fn_801F93EC` |
 | 99.82 | game/KartFxExhaustRay | `EffectVfx10_KartTrail_Tick` | 285/285 | 10 | register-only |  |
 | 99.82 | game/ItemEffectImpact_TryArmInit | `ItemEffectImpact_TryArmInit` | 411/411 | 12 | operand-order (1) |  |
 | 99.81 | game/TaMode_FrameUpdate | `TaMode_Init` | 592/592 | 19 | operand-order (1) |  |
@@ -130,7 +130,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 95.35 | game/FlowCardCheck_nm2 | `fn_80234840` | 423/424 | 151 | loop:shape (1), address:pool (2), select:muldiv (1), address:materialise (1), order:expr (1), imm (1) | loop:shape: target bgex1 / ours bx1 bltx1 lix1 |
 | 95.23 | triforce/random_nm1 | `fn_802867B8` | 43/43 | 1 | order:store (1) |  |
 | 94.68 | game/JvsInputPoll | `JvsInput_PollAndUpdate` | 173/173 | 40 | extend (2), load:ours-reloads (1), address:materialise (1), order:store (1), length:other (2) | extend: target - / ours not rlwinm |
-| 94.65 | game/anon_802253EC_nm1 | `fn_80225C2C` | 194/194 | 15 | address:pool (1), load:target-reloads (1), load:ours-reloads (1), select:other (1), length:other (2) | address:pool: target has 1 `lis` here, ours 0: ours reuses a base, the target builds the address again |
+| 94.65 | game/anon_802253EC_nm1 | `__ct__19clCSSceneNextRaceBTFv` | 194/194 | 15 | address:pool (1), load:target-reloads (1), load:ours-reloads (1), select:other (1), length:other (2) | address:pool: target has 1 `lis` here, ours 0: ours reuses a base, the target builds the address again |
 | 94.41 | game/bitread/fn_8018B31C | `fn_8018B31C` | 1618/1618 | 671 | select:indexed (4), select:muldiv (2), order:const (1), order:load (1), order:expr (3), length:other (6) | select:indexed: ours uses lbzx |
 | 94.25 | game/SpecialFaceMesh_Raycast | `SpecialFaceMesh_Raycast` | 99/96 | 24 | load:target-reloads (1), order:load (1), imm (1), length:other (4) | load:target-reloads: target lfsx2 / ours - (no identical earlier load found: may be a different value) |
 | 93.97 | game/QuadFrame_FromCornerPtrs | `QuadFrame_FromCornerPtrs` | 274/271 | 86 | select:fused (1), load:target-reloads (2), load:ours-reloads (2), order:store (2), order:load (2), stack:offset (3), length:other (5) | select:fused: ours fuses, the target does not |

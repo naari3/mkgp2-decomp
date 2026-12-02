@@ -30,7 +30,7 @@
 {"fn": "fn_801F6588", "unit": "game/OverlayViewSetup", "pct": 99.46154, "levers": [], "axes": ["h0", "h1", "h2"], "base": 24, "best": 24, "best_pick": "(all first)", "want_true": 0, "confirm": 99.42, "status": "same", "secs": 3}
 {"fn": "fn_8020A788", "unit": "game/anon_80209FA4_nm3", "pct": 93.82353, "levers": ["dead-def-split"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
 {"fn": "fn_8021C778", "unit": "game/anon_8021BC44_nm1", "pct": 99.60272, "levers": [], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
-{"fn": "fn_80225C2C", "unit": "game/anon_802253EC_nm1", "pct": 94.64948, "levers": ["arg-order-prototype"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
+{"fn": "__ct__19clCSSceneNextRaceBTFv", "unit": "game/anon_802253EC_nm1", "pct": 94.64948, "levers": ["arg-order-prototype"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
 {"fn": "fn_80234840", "unit": "game/FlowCardCheck_nm2", "pct": 95.73286, "levers": ["inline-wrapper-named-locals", "inline-boundary"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
 {"fn": "fn_802386E0", "unit": "game/ItemSelectState", "pct": 97.458336, "levers": ["inline-wrapper-named-locals", "restrict-input-ptrs", "inline-boundary"], "axes": ["h0", "c0"], "base": 116, "best": 116, "best_pick": "(all first)", "want_true": 0, "confirm": 97.4, "status": "same", "secs": 15}
 {"fn": "fn_80243074", "unit": "game/fn_80243074", "pct": 99.27778, "levers": ["inline-wrapper-named-locals", "restrict-input-ptrs"], "axes": ["h0", "h1", "h2", "h3", "h4", "h5"], "base": 66, "best": 66, "best_pick": "(all first)", "want_true": 0, "confirm": 99.06, "status": "same", "secs": 46}

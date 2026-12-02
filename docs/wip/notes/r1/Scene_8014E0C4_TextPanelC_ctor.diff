@@ -24,7 +24,7 @@ index 21c0389..d9a3988 100644
  void fn_8014FEC4(VObj *p);
  void fn_8014FEFC(TextPanelB *self);
  void fn_80150004(TextPanel *self);
--asm void fn_801500F4(void);
+-asm void __ct__14clCSPartsRogo2Fii(void);
 +extern "C" void __ct__10TextPanelCFii(void);
  asm void fn_801502AC(void);
  asm void fn_8015061C(void);
@@ -42,7 +42,7 @@ index 21c0389..d9a3988 100644
  
  
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801500F4 = {
--    (void *)&fn_801500F4, 0x000001B8, (void *)&extab_fn_801500F4
+-    (void *)&__ct__14clCSPartsRogo2Fii, 0x000001B8, (void *)&extab_fn_801500F4
 -};
  __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801502AC = {
      (void *)&fn_801502AC, 0x00000370, (void *)&extab_fn_801502AC
@@ -51,7 +51,7 @@ index 21c0389..d9a3988 100644
      beq fn_8014E804_L_8014F054
      li r4, 0x0
      li r5, 0x0
--    bl fn_801500F4
+-    bl __ct__14clCSPartsRogo2Fii
 +    bl __ct__10TextPanelCFii
      fn_8014E804_L_8014F054:
      stw r29, 0x8(r31)
@@ -60,7 +60,7 @@ index 21c0389..d9a3988 100644
      beq fn_8014E804_L_8014F078
      li r4, 0x0
      li r5, 0x1
--    bl fn_801500F4
+-    bl __ct__14clCSPartsRogo2Fii
 +    bl __ct__10TextPanelCFii
      fn_8014E804_L_8014F078:
      stw r29, 0x8(r31)
@@ -69,7 +69,7 @@ index 21c0389..d9a3988 100644
      beq fn_8014E804_L_8014F0A4
      li r4, 0x1
      li r5, 0x0
--    bl fn_801500F4
+-    bl __ct__14clCSPartsRogo2Fii
 +    bl __ct__10TextPanelCFii
      fn_8014E804_L_8014F0A4:
      stw r29, 0x8(r31)
@@ -78,7 +78,7 @@ index 21c0389..d9a3988 100644
      beq fn_8014E804_L_8014F0C8
      li r4, 0x2
      li r5, 0x2
--    bl fn_801500F4
+-    bl __ct__14clCSPartsRogo2Fii
 +    bl __ct__10TextPanelCFii
      fn_8014E804_L_8014F0C8:
      stw r29, 0x8(r31)
@@ -87,7 +87,7 @@ index 21c0389..d9a3988 100644
      beq fn_8014E804_L_8014F0EC
      li r4, 0x3
      li r5, 0x1
--    bl fn_801500F4
+-    bl __ct__14clCSPartsRogo2Fii
 +    bl __ct__10TextPanelCFii
      fn_8014E804_L_8014F0EC:
      stw r29, 0x8(r31)
@@ -96,7 +96,7 @@ index 21c0389..d9a3988 100644
      }
  }
  
--extern "C" asm void fn_801500F4(void) { /* 0x801500F4 size:0x1B8 */
+-extern "C" asm void __ct__14clCSPartsRogo2Fii(void) { /* 0x801500F4 size:0x1B8 */
 -    nofralloc
 -    stwu r1, -0x30(r1)
 -    mflr r0
@@ -299,7 +299,7 @@ index 72f5a3d..f362f3a 100644
      "extabindex_dtor_80157850": "@eti_80025898",
      "extab_dtor_801578C8": "@etb_8000E8E4",
      "extabindex_dtor_801578C8": "@eti_800258A4",
-+    "__ct__10TextPanelCFii": "fn_801500F4",
++    "__ct__10TextPanelCFii": "__ct__14clCSPartsRogo2Fii",
 +    "__ct__11TextManagerFv": "fn_80149214",
 +    "__dt__11TextManagerFv": "dtor_800869D0",
 +    "__nwa__FUl": "FUN_8003b120",

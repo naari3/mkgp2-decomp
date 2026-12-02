@@ -3234,7 +3234,7 @@
     70.53435
    ],
    [
-    "fn_801F3BD8",
+    "__ct__11clEzNamCam2Fii",
     86.16968
    ],
    [
@@ -3248,7 +3248,7 @@
    "fn_801F2BC8": 471,
    "fn_801F32BC": 94,
    "fn_801F36D0": 241,
-   "fn_801F3BD8": 327,
+   "__ct__11clEzNamCam2Fii": 327,
    "fn_801F43F8": 330
   },
   "hits": [],
@@ -3554,14 +3554,14 @@
   "obj": "game/anon_802253EC_nm1",
   "fns": [
    [
-    "fn_80225C2C",
+    "__ct__19clCSSceneNextRaceBTFv",
     94.49484
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80225C2C": 104
+   "__ct__19clCSSceneNextRaceBTFv": 104
   },
   "hits": [],
   "improved": []
@@ -3887,7 +3887,7 @@
     98.25541
    ],
    [
-    "fn_80234300",
+    "__ct__10clFlowCCGPFi",
     99.384384
    ],
    [
@@ -3903,7 +3903,7 @@
     96.78571
    ],
    [
-    "fn_802353EC",
+    "__ct__17clFlowCCCharaItemFi",
     96.502846
    ],
    [
@@ -3915,7 +3915,7 @@
     92.112724
    ],
    [
-    "fn_80236554",
+    "__ct__12clFlowCCItemFv",
     96.273384
    ],
    [
@@ -3923,7 +3923,7 @@
     98.21706
    ],
    [
-    "fn_80237434",
+    "__ct__12clFlowCCDateFv",
     98.933716
    ]
   ],
@@ -3931,16 +3931,16 @@
   "version": "2.6",
   "base": {
    "fn_80233310": 181,
-   "fn_80234300": 44,
+   "__ct__10clFlowCCGPFi": 44,
    "fn_80234840": 409,
    "fn_80234F70": 21,
    "fn_802351F4": 54,
-   "fn_802353EC": 218,
+   "__ct__17clFlowCCCharaItemFi": 218,
    "fn_80235CD4": 47,
    "fn_80235FA4": 134,
-   "fn_80236554": 105,
+   "__ct__12clFlowCCItemFv": 105,
    "fn_80236CDC": 90,
-   "fn_80237434": 20
+   "__ct__12clFlowCCDateFv": 20
   },
   "hits": [],
   "improved": []
@@ -4064,14 +4064,14 @@
   "obj": "game/HudFlow24Ctor",
   "fns": [
    [
-    "fn_80245C1C",
+    "__ct__10clNameDispFi",
     93.914894
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80245C1C": 86
+   "__ct__10clNameDispFi": 86
   },
   "hits": [],
   "improved": []

@@ -38,7 +38,7 @@ index 21c0389..ac061e3 100644
  void ClRomTable_PurgeAll(void);
 @@ -1081,7 +1081,6 @@ void fn_8014FEFC(TextPanelB *self);
  void fn_80150004(TextPanel *self);
- asm void fn_801500F4(void);
+ asm void __ct__14clCSPartsRogo2Fii(void);
  asm void fn_801502AC(void);
 -asm void fn_8015061C(void);
  unsigned char fn_80150924(unsigned char *o);

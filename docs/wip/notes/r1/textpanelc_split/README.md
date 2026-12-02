@@ -1,4 +1,4 @@
-# TextPanelC ctor (fn_801500F4, Q176): where the template and strings land
+# TextPanelC ctor (__ct__14clCSPartsRogo2Fii, Q176): where the template and strings land
 
 The target has the ctor template `{316,314,218,217}` at 0x80367368. Its
 two format strings ("MAIN  BD ID %s", "MEDIA BD ID %s") sit at

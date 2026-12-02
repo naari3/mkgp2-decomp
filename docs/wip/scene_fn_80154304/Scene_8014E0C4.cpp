@@ -1102,12 +1102,12 @@ struct RaceScene {
 };
 
 void *fn_8014E0C4(int a);
-asm void fn_8014E118(void *self, int a);
+asm void __ct__14clCSPartsSalesFi(void *self, int a);
 void fn_8014E618(AttractPanel *self);
 asm void fn_8014E804(void);
 void fn_8014F164(CreditPanel *self);
 DemoPanel *fn_8014F2DC(DemoPanel *self, short flag);
-void fn_8014F3D8(void *self);
+void __ct__16clCSSceneAttractFv(void *self);
 void fn_8014F5A8(VObj *p);
 void fn_8014F5E0(void);
 void *fn_8014F6A4(void);
@@ -1116,13 +1116,13 @@ CamPanel *fn_8014F6F4(CamPanel *self, short flag);
 void fn_8014F81C(VObj *p);
 void fn_8014F854(FadeHolder *self);
 void fn_8014F8FC(NamCamPanel *self);
-void fn_8014FC40(void);
+void __ct__16clCSPartsNamcam2Fv(void);
 unsigned char fn_8014FE08(unsigned char *o);
 Base *fn_8014FE10(Base *self, short flag);
 void fn_8014FEC4(VObj *p);
 void fn_8014FEFC(TextPanelB *self);
 void fn_80150004(TextPanel *self);
-asm void fn_801500F4(void);
+asm void __ct__14clCSPartsRogo2Fii(void);
 asm void fn_801502AC(void);
 asm void fn_8015061C(void);
 unsigned char fn_80150924(unsigned char *o);
@@ -1130,7 +1130,7 @@ RaceScene *fn_8015092C(RaceScene *self, short flag);
 void fn_80150BE4(VObj *p);
 void fn_80150C1C(RaceScene *self);
 void fn_80151234(RaceScene *self);
-extern "C" void fn_80151F08();
+extern "C" void __ct__15clCSPartsSales2FUci();
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 void fn_80152930(VObj *p);
 Base *fn_80152968(Base *self, short flag);
@@ -1252,7 +1252,7 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 #pragma section R ".extabindex_user"
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_8014E118 = {
-    (void *)&fn_8014E118, 0x00000500, (void *)&extab_fn_8014E118
+    (void *)&__ct__14clCSPartsSalesFi, 0x00000500, (void *)&extab_fn_8014E118
 };
 
 
@@ -1277,7 +1277,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801500F4 = {
-    (void *)&fn_801500F4, 0x000001B8, (void *)&extab_fn_801500F4
+    (void *)&__ct__14clCSPartsRogo2Fii, 0x000001B8, (void *)&extab_fn_801500F4
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801502AC = {
     (void *)&fn_801502AC, 0x00000370, (void *)&extab_fn_801502AC
@@ -1331,12 +1331,12 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 }
 
 struct DemoScene1C0 {
-    inline DemoScene1C0(int a) { fn_8014E118(this, a); }
+    inline DemoScene1C0(int a) { __ct__14clCSPartsSalesFi(this, a); }
     char pad[0x1C0];
 };
 
 struct Panel44 {
-    inline Panel44() { fn_8014F3D8(this); }
+    inline Panel44() { __ct__16clCSSceneAttractFv(this); }
     char pad[0x44];
 };
 
@@ -1573,9 +1573,9 @@ unsigned char VBlankValue_Get(void);
 void clRom_PurgeAll(void);
 void fn_80121210(void);
 void *fn_8014E0C4(int);
-extern void fn_8014FC40();
-extern void fn_801500F4();
-extern void fn_80151F08();
+extern void __ct__16clCSPartsNamcam2Fv();
+extern void __ct__14clCSPartsRogo2Fii();
+extern void __ct__15clCSPartsSales2FUci();
 void *fn_80163614(void *);
 void fn_801933D0(int);
 int isJapanese(void);
@@ -1608,7 +1608,7 @@ extern const float lbl_806D8068;
 extern unsigned int DemoKart_vtable_8048FF20[];
 extern unsigned int DemoScene_vtable_8048FF3C[];
 void *fn_8014D848(void);
-asm void fn_8014D88C(void *p);
+asm void __ct__16clCSPartsExplainFv(void *p);
 
 #pragma section R ".extab_user"
 
@@ -1619,7 +1619,7 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_8014D88C = {
-    (void *)&fn_8014D88C, 0x000004D0, (void *)&extab_fn_8014D88C
+    (void *)&__ct__16clCSPartsExplainFv, 0x000004D0, (void *)&extab_fn_8014D88C
 };
 
 }
@@ -1787,7 +1787,7 @@ SceneFactory::SceneFactory(int mode, void *arg)
 }
 
 struct Scene50 {
-    inline Scene50() { fn_8014D88C(this); }
+    inline Scene50() { __ct__16clCSPartsExplainFv(this); }
     char pad[0x50];
 };
 
@@ -1798,7 +1798,7 @@ extern "C" void *fn_8014D848(void)
     return new Scene50;
 }
 
-extern "C" asm void fn_8014D88C(void *p) { /* 0x8014D88C size:0x4D0 */
+extern "C" asm void __ct__16clCSPartsExplainFv(void *p) { /* 0x8014D88C size:0x4D0 */
     nofralloc
     stwu r1, -0x50(r1)
     mflr r0
@@ -2377,7 +2377,7 @@ extern "C" void *fn_8014E0C4(int a) {
     return new DemoScene1C0(a);
 }
 
-extern "C" asm void fn_8014E118(void *self, int a) { /* 0x8014E118 size:0x500 */
+extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 size:0x500 */
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
@@ -3295,7 +3295,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014EFE0
     li r4, 0x0
     li r5, -0x1
-    bl fn_80151F08
+    bl __ct__15clCSPartsSales2FUci
     fn_8014E804_L_8014EFE0:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -3308,7 +3308,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F00C
     li r4, 0x1
     li r5, -0x1
-    bl fn_80151F08
+    bl __ct__15clCSPartsSales2FUci
     fn_8014E804_L_8014F00C:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -3327,7 +3327,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F054
     li r4, 0x0
     li r5, 0x0
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F054:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F07C
@@ -3338,7 +3338,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F078
     li r4, 0x0
     li r5, 0x1
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F078:
     stw r29, 0x8(r31)
     fn_8014E804_L_8014F07C:
@@ -3351,7 +3351,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F0A4
     li r4, 0x1
     li r5, 0x0
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F0A4:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -3361,7 +3361,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F0C8
     li r4, 0x2
     li r5, 0x2
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F0C8:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -3371,7 +3371,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F0EC
     li r4, 0x3
     li r5, 0x1
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F0EC:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -3381,7 +3381,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     bl Alloc
     mr. r29, r3
     beq fn_8014E804_L_8014F110
-    bl fn_8014FC40
+    bl __ct__16clCSPartsNamcam2Fv
     fn_8014E804_L_8014F110:
     stw r29, 0x8(r31)
     fn_8014E804_L_8014F114:
@@ -3895,7 +3895,7 @@ extern "C" void fn_80150004(TextPanel *self) {
     }
 }
 
-extern "C" asm void fn_801500F4(void) { /* 0x801500F4 size:0x1B8 */
+extern "C" asm void __ct__14clCSPartsRogo2Fii(void) { /* 0x801500F4 size:0x1B8 */
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0

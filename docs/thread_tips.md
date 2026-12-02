@@ -436,7 +436,7 @@ If the target has `li r3,1; b end; b next` (an unreachable branch) and the data 
 - Float literal vs extern const: `1.0f` as a call arg (two identical args) or a `15.0f` clamp changed load order and fadds operand order even though both resolve to the same sdata2 label. Try both spellings per site.
 - Inline wrapper `TaskIter Remove(TaskIter it) { return it = entries.erase(it); }` reproduces a result -> param slot -> caller copy chain (fn_8020F080 wip3).
 
-### Weak inline copy placement via `#pragma defer_codegen on` (from R5, RaceDigits fn_80246DE4)
+### Weak inline copy placement via `#pragma defer_codegen on` (from R5, RaceDigits __ct__9clRecDispFii)
 Put `#pragma defer_codegen on` right before the last functions (e.g. `inline Base::~Base(){...}` then `Derived::~Derived(){}`).
 The inline defined after its user still inlines, and its out-of-line weak copy is emitted after the users, at the end of the file.
 Don't enable it for the whole file, because that reverses emission order.

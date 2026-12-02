@@ -1,4 +1,4 @@
-// TU-private constructor view; layouts follow fn_8022BBC8 and its EH actions.
+// TU-private constructor view; layouts follow __ct__11clEnemyFaceFPvi and its EH actions.
 // Kept separate from EnemyFace_private.h to preserve other TUs.
 
 #include "game/types/size_t.h"

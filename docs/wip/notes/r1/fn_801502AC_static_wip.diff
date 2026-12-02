@@ -27,13 +27,13 @@ index 45b6f07..53fa5b1 100644
 @@ -1085,7 +1085,7 @@ void fn_8014FEC4(VObj *p);
  void fn_8014FEFC(TextPanelB *self);
  void fn_80150004(TextPanel *self);
- asm void fn_801500F4(void);
+ asm void __ct__14clCSPartsRogo2Fii(void);
 -asm void fn_801502AC(void);
 +void fn_801502AC(RaceScene *self, int part);
  asm void fn_8015061C(void);
  unsigned char fn_80150924(unsigned char *o);
  RaceScene *fn_8015092C(RaceScene *self, short flag);
-@@ -2964,244 +2964,152 @@ extern "C" asm void fn_801500F4(void) { /* 0x801500F4 size:0x1B8 */
+@@ -2964,244 +2964,152 @@ extern "C" asm void __ct__14clCSPartsRogo2Fii(void) { /* 0x801500F4 size:0x1B8 */
      blr
  }
  

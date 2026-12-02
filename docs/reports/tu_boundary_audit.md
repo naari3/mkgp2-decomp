@@ -250,7 +250,7 @@ Every TU between the first and last user of a shared private object was one TU. 
 - **note: 1 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/FlowCardCheck_nm1.cpp**
 - TUs: `game/FlowCardCheck_nm1.cpp` (Matching), `game/FlowCardCheck_nm2.cpp` (NonMatching)
 - evidence: 3 shared objects {".sdata2": 3}, e.g. `lbl_806DB7A0`, `lbl_806DB7A4`, `lbl_806DB7A8`
-- not yet matching: 5: fn_80233310 [other] 98.32%, fn_80234840 [reloc] 95.73%, fn_80234F70 [other] 99.91%, fn_802353EC [other] 99.80%, fn_80236CDC [other] 98.64%; touching the shared data: 3
+- not yet matching: 5: fn_80233310 [other] 98.32%, fn_80234840 [reloc] 95.73%, fn_80234F70 [other] 99.91%, __ct__17clFlowCCCharaItemFi [other] 99.80%, fn_80236CDC [other] 98.64%; touching the shared data: 3
   - smallest merge for `fn_80233310 [other] 98.32%`: 2 TUs `game/FlowCardCheck_nm1.cpp` .. `game/FlowCardCheck_nm2.cpp` (1 Matching)
 
 ### M30. 5 TUs 80100F64..80103144 (score 20.0)
@@ -425,8 +425,8 @@ Every TU between the first and last user of a shared private object was one TU. 
 - **note: 2 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/anon_802253EC.cpp, game/anon_802253EC_tail.cpp**
 - TUs: `game/anon_802253EC.cpp` (Matching), `game/anon_802253EC_nm1.cpp` (NonMatching), `game/anon_802253EC_tail.cpp` (Matching)
 - evidence: 4 shared objects {".sdata2": 4}, e.g. `lbl_806DB35C`, `lbl_806DB374`, `lbl_806DB37C`, `lbl_806DB380`
-- not yet matching: 1: fn_80225C2C [sched] 94.65%; touching the shared data: 1
-  - smallest merge for `fn_80225C2C [sched] 94.65%`: 3 TUs `game/anon_802253EC.cpp` .. `game/anon_802253EC_tail.cpp` (2 Matching)
+- not yet matching: 1: __ct__19clCSSceneNextRaceBTFv [sched] 94.65%; touching the shared data: 1
+  - smallest merge for `__ct__19clCSSceneNextRaceBTFv [sched] 94.65%`: 3 TUs `game/anon_802253EC.cpp` .. `game/anon_802253EC_tail.cpp` (2 Matching)
 
 ### M58. 4 TUs 8022ACE4..8022B39C (score 12.0)
 - **note: 3 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/EnemyFace_queue.cpp, game/EnemyFace_exact1.cpp, game/EnemyFace_nm1.cpp**
@@ -590,7 +590,7 @@ Unowned (auto_) data that only this TU's code uses. Add the range to the TU in s
 
 | # | TU | status | section | range | objs | users not matching | warn |
 |---|---|---|---|---|---|---|---|
-| O1 | `game/FlowCardCheck_nm2.cpp` | NonMatching | .sdata2 | 806DB7B0..806DB888 | 51 | fn_80233310 [other] 98.32%, fn_80234840 [reloc] 95.73%, fn_80234F70 [other] 99.91%, fn_802353EC [other] 99.80% |  |
+| O1 | `game/FlowCardCheck_nm2.cpp` | NonMatching | .sdata2 | 806DB7B0..806DB888 | 51 | fn_80233310 [other] 98.32%, fn_80234840 [reloc] 95.73%, fn_80234F70 [other] 99.91%, __ct__17clFlowCCCharaItemFi [other] 99.80% |  |
 | O2 | `game/ExplosionTumble_Init.cpp` | NonMatching | .sdata2 | 806D2818..806D281C | 1 | ExplosionTumble_Init [reloc] 94.86% |  |
 | O3 | `game/kartmove/KartMovement_PhysicsStep.cpp` | NonMatching | .sdata2 | 806D9750..806D9794 | 17 | KartMovement_PhysicsStep [reloc] 97.85% |  |
 | O4 | `game/kartmove/KartMovement_PhysicsStep.cpp` | NonMatching | .sdata2 | 806D9798..806D97B8 | 5 | KartMovement_PhysicsStep [reloc] 97.85% |  |
@@ -598,19 +598,19 @@ Unowned (auto_) data that only this TU's code uses. Add the range to the TU in s
 | O6 | `game/AI_UpdatePerFrameState.cpp` | NonMatching | .sdata2 | 806DA414..806DA418 | 1 | AI_UpdatePerFrameState [reloc] 98.28% |  |
 | O7 | `game/AI_CalcRivalAvoidance.cpp` | NonMatching | .sdata2 | 806DA4D8..806DA4FC | 9 | AI_CalcRivalAvoidance [reloc] 97.26% |  |
 | O8 | `game/AI_CalcRivalAvoidance.cpp` | NonMatching | .sbss | 806D194C..806D1960 | 4 | AI_CalcRivalAvoidance [reloc] 97.26% |  |
-| O9 | `game/FlowCardCheck_nm2.cpp` | NonMatching | .sdata2 | 806DB780..806DB79E | 4 | fn_80233310 [other] 98.32%, fn_80234F70 [other] 99.91%, fn_802353EC [other] 99.80%, fn_80236CDC [other] 98.64% |  |
+| O9 | `game/FlowCardCheck_nm2.cpp` | NonMatching | .sdata2 | 806DB780..806DB79E | 4 | fn_80233310 [other] 98.32%, fn_80234F70 [other] 99.91%, __ct__17clFlowCCCharaItemFi [other] 99.80%, fn_80236CDC [other] 98.64% |  |
 | O10 | `game/RankLog.c` | NonMatching | .rodata | 80324B98..80326B24 | 46 | get_title_name [other] 96.50%, get_title_name_global [other] 96.21%, DetermineTitle [reg] 99.76%, TitleCheck_NewClearedRecord_Race [reg] 99.88% |  |
-| O11 | `game/NamCamFlow.cpp` | NonMatching | .sdata2 | 806DA570..806DA600 | 32 | fn_801F2BC8 [reg] 99.69%, fn_801F32BC [sched] 99.07%, fn_801F3BD8 [other] 99.84%, fn_801F43F8 [reg] 99.75% |  |
-| O12 | `game/NamCamFlow.cpp` | NonMatching | .sdata2 | 806DA84C..806DA85C | 4 | fn_801F2BC8 [reg] 99.69%, fn_801F32BC [sched] 99.07%, fn_801F3BD8 [other] 99.84% |  |
+| O11 | `game/NamCamFlow.cpp` | NonMatching | .sdata2 | 806DA570..806DA600 | 32 | fn_801F2BC8 [reg] 99.69%, fn_801F32BC [sched] 99.07%, __ct__11clEzNamCam2Fii [other] 99.84%, fn_801F43F8 [reg] 99.75% |  |
+| O12 | `game/NamCamFlow.cpp` | NonMatching | .sdata2 | 806DA84C..806DA85C | 4 | fn_801F2BC8 [reg] 99.69%, fn_801F32BC [sched] 99.07%, __ct__11clEzNamCam2Fii [other] 99.84% |  |
 | O13 | `game/NamCamFlow.cpp` | NonMatching | .data | 804E52C0..804E533C | 5 | fn_801F2BC8 [reg] 99.69%, fn_801F32BC [sched] 99.07%, fn_801F43F8 [reg] 99.75% |  |
-| O14 | `game/NamCamFlow.cpp` | NonMatching | .sdata | 806D0010..806D0040 | 6 | fn_801F32BC [sched] 99.07%, fn_801F3BD8 [other] 99.84%, fn_801F43F8 [reg] 99.75% |  |
+| O14 | `game/NamCamFlow.cpp` | NonMatching | .sdata | 806D0010..806D0040 | 6 | fn_801F32BC [sched] 99.07%, __ct__11clEzNamCam2Fii [other] 99.84%, fn_801F43F8 [reg] 99.75% |  |
 | O15 | `game/RankLog.c` | NonMatching | .bss | 805D2F40..805D3320 | 2 | get_title_name [other] 96.50%, get_title_name_global [other] 96.21%, TitleCheck_NewClearedRecord_Race [reg] 99.88% |  |
 | O16 | `game/fn_801BAA88.cpp` | NonMatching | .sdata2 | 806D99B4..806D9AF0 | 67 | fn_801BE170 [other] 99.68%, fn_801BF644 [sched] 99.69%, fn_801C0568 [sched] 99.86% |  |
 | O17 | `game/anon_8021BC44_nm1.cpp` | NonMatching | .sdata2 | 806DB078..806DB188 | 65 | fn_8021C070 [other] 96.27%, fn_8021C778 [other] 99.60%, fn_8021DAB8 [other] 98.88% |  |
 | O18 | `game/RankLog.c` | NonMatching | .sdata2 | 806D4910..806D4A48 | 40 | get_title_name [other] 96.50%, get_title_name_global [other] 96.21% |  |
 | O19 | `game/RankLog.c` | NonMatching | .sdata2 | 806D4DD0..806D4DE7 | 4 | get_title_name [other] 96.50%, get_title_name_global [other] 96.21% |  |
 | O20 | `game/RankLog.c` | NonMatching | .data | 80411B18..80411DA8 | 1 | get_title_name [other] 96.50%, get_title_name_global [other] 96.21% |  |
-| O21 | `game/NamCamFlow.cpp` | NonMatching | .data | 804E5364..804E53B0 | 3 | fn_801F32BC [sched] 99.07%, fn_801F3BD8 [other] 99.84% |  |
+| O21 | `game/NamCamFlow.cpp` | NonMatching | .data | 804E5364..804E53B0 | 3 | fn_801F32BC [sched] 99.07%, __ct__11clEzNamCam2Fii [other] 99.84% |  |
 | O22 | `game/RankLog.c` | NonMatching | .sdata | 806CF1E8..806CF1F4 | 3 | get_title_name [other] 96.50%, get_title_name_global [other] 96.21% |  |
 | O23 | `game/RankLog.c` | NonMatching | .sbss | 806D13D0..806D13F0 | 8 | DetermineTitle [reg] 99.76%, TitleCheck_NewClearedRecord_Race [reg] 99.88% |  |
 | O24 | `game/fn_801BAA88.cpp` | NonMatching | .rodata | 80399870..8039A2E8 | 31 | fn_801BE170 [other] 99.68%, fn_801BF644 [sched] 99.69% |  |
@@ -628,9 +628,9 @@ Unowned (auto_) data that only this TU's code uses. Add the range to the TU in s
 | O36 | `game/fn_801DEF94.cpp` | NonMatching | .rodata | 803BD208..803BD227 | 1 | fn_801E2FD4 [other] 71.24% |  |
 | O37 | `game/fn_801DEF94.cpp` | NonMatching | .sdata2 | 806DA2F8..806DA358 | 24 | fn_801E1870 [sched] 79.84% |  |
 | O38 | `game/NamCamFlow.cpp` | NonMatching | .rodata | 803BE56C..803BE5D4 | 2 | fn_801F32BC [sched] 99.07% |  |
-| O39 | `game/NamCamFlow.cpp` | NonMatching | .sdata2 | 806DA94C..806DA9F4 | 2 | fn_801F3BD8 [other] 99.84% |  |
+| O39 | `game/NamCamFlow.cpp` | NonMatching | .sdata2 | 806DA94C..806DA9F4 | 2 | __ct__11clEzNamCam2Fii [other] 99.84% |  |
 | O40 | `game/RankLog.c` | NonMatching | .sdata | 806CF220..806CF228 | 2 | DetermineTitle [reg] 99.76% |  |
-| O41 | `game/NamCamFlow.cpp` | NonMatching | .sdata | 806D0048..806D0050 | 1 | fn_801F3BD8 [other] 99.84% |  |
+| O41 | `game/NamCamFlow.cpp` | NonMatching | .sdata | 806D0048..806D0050 | 1 | __ct__11clEzNamCam2Fii [other] 99.84% |  |
 | O42 | `game/NamCamFlow.cpp` | NonMatching | .sbss | 806D1960..806D1965 | 2 | fn_801F2BC8 [reg] 99.69% |  |
 | O43 | `game/anon_8021BC44_nm1.cpp` | NonMatching | .sdata2 | 806DB064..806DB074 | 2 | fn_8021DAB8 [other] 98.88% |  |
 | O44 | `game/anon_8021BC44_nm1.cpp` | NonMatching | .data | 804EDD80..804EDD8C | 1 | fn_8021C070 [other] 96.27% |  |

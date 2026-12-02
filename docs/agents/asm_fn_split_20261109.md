@@ -223,7 +223,7 @@ still nothing to convert.
 | 8014BBE4 | 924 | game/RaceHud_80147470.cpp | fn_8014BBE4 |
 | 8014C53C | 2360 | game/RaceHud_80147470.cpp | fn_8014C53C |
 | 8014E804 | 2400 | game/Scene_8014E0C4.cpp | fn_8014E804 |
-| 801500F4 | 440 | game/Scene_8014E0C4.cpp | fn_801500F4 |
+| 801500F4 | 440 | game/Scene_8014E0C4.cpp | __ct__14clCSPartsRogo2Fii |
 | 801502AC | 880 | game/Scene_8014E0C4.cpp | fn_801502AC |
 | 80154304 | 3244 | game/Scene_8014E0C4.cpp | fn_80154304 |
 | 80157DE0 | 200 | game/SceneList_80157EA8.cpp | fn_80157DE0 |
@@ -253,7 +253,7 @@ The table above is the list as of 13:15Z. Since then (`tools/scan_asm_fns.py`):
 | clFlowRound_Update | game/clFlowRound.c | C, 100 % (3f6d3c7) | n3 |
 | fn_801502AC | game/Scene_8014E0C4.cpp | C, 100 % (cf30eee) | n3 |
 | fn_80154304 | game/Scene_8014E0C4.cpp | C, 100 % (regalloc_patterns §48) | n3 |
-| fn_801500F4 | game/Scene_8014E0C4.cpp | C, 100 % since 163c054f (`TextPanelC::TextPanelC`; the init template is placed by an inline function defined among the pool statics in Scene_8014E0C4_rodata.inc). The list still showed it because of a stale `asm void fn_801500F4(void);` declaration, now removed | om |
+| __ct__14clCSPartsRogo2Fii | game/Scene_8014E0C4.cpp | C, 100 % since 163c054f (`TextPanelC::TextPanelC`; the init template is placed by an inline function defined among the pool statics in Scene_8014E0C4_rodata.inc). The list still showed it because of a stale `asm void __ct__14clCSPartsRogo2Fii(void);` declaration, now removed | om |
 | RaceContext_InitDefaults | game/RaceContext_InitDefaults.c | still asm; the file is now part of game/SetCourseParams.c (887c513, 14-TU merge) | n3 merge |
 | SoundMgr_Play | game/SoundMgr_Play.c | still asm; the file is now part of game/clsound/fn_801913B0.c (a4d82de, 19-TU merge) | n3 merge |
 | WarpZone_CheckEntry | game/auto_800A8F4C_block.c | C, 100 % (regalloc_patterns §50) | n3 |

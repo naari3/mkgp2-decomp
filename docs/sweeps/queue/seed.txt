@@ -51,7 +51,7 @@ Q050|all 28 fns (cLNormal3DWrap) | game/cLNormal3DWrap | 100 (TU NonMatching) | 
 Q051|all 7 fns (WarpZoneVector_Reserve) | game/WarpZoneVector_Reserve | 100 (TU NonMatching) | Register allocation / scheduling only
 Q052|CollisionFile_Load | game/CollisionFile_Load | 97.6 | Register allocation / scheduling only
 Q053|fn_8024AD8C | game/CardSetupFlowInitial | 95.88 | Register allocation / scheduling only
-Q054|fn_8022BBC8 | game/EnemyFace_nm3 | 98.72 | Register allocation / scheduling only
+Q054|__ct__11clEnemyFaceFPvi | game/EnemyFace_nm3 | 98.72 | Register allocation / scheduling only
 Q055|clFlowCourse merge (WIP docs/wip/r2/clFlowCourse_merge.patch: Init 100, .sdata2 owned; Dtor/Update/fn_801D1684 one coloring swap left) clFlowCourse_Dtor | game/clFlowCourse | 99.62 | Register allocation / scheduling only
 Q056|fn_8015E608 (R2 04:55: pragmasweep --objdiff no gain) | game/resultscene/resultscene | 99.21 | Register allocation / scheduling only
 Q057|fn_8015DEBC (R2 04:55: pragmasweep --objdiff no gain) | game/resultscene/resultscene | 99.62 | Register allocation / scheduling only
@@ -173,7 +173,7 @@ Q172|CarrotItemEffect_Render | game/CarrotItemEffect_Render |  | Still inline as
 Q173|CardTaskManager_RenderOverlay | game/CardTaskManager_RenderOverlay |  | Still inline asm (the report counts these as 100%)
 Q174|RivalRun_UpdatePathFollower | game/RivalRun |  | Still inline asm (the report counts these as 100%)
 Q175|fn_801540E0 (ObjListSet deleting dtor) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
-Q176|fn_801500F4 (SprTexPanel ctor, dtor is fn_8014FE10) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
+Q176|__ct__14clCSPartsRogo2Fii (SprTexPanel ctor, dtor is fn_8014FE10) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
 Q177|fn_8015061C (RaceScene part load/release switch) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
 Q178|RivalRun_RivalInit (RIRival ctor) | game/RivalRun |  | Still inline asm (the report counts these as 100%)
 Q179|fn_8014ADB4 (RankBoard draw) | game/CSSceneGetTitle_8014ADB4 | ~93 | Still inline asm (the report counts these as 100%)
@@ -213,4 +213,4 @@ Q212|DbgScene_PreloadResourceTree | game/DbgMenu | 88.19 | Released stale claim 
 Q213|PCBComm_SendToAllPeers | game/PCBCommSendPeers | 92.40 | Released stale claim #2480 (mid-range, 2026-11-08)
 Q214|Menu801F0CC0 other loop fns (fn_801F0ECC..fn_801F21C8, 90-97%; try the static-inline-loop trick from 2ed893f) | game/Menu801F0CC0 | 90-97 | regalloc
 Q215|fn_8016FE44 | game/Scene_8016FE44 | 99.95 | stack only: target keeps 4 distinct 8-byte slots for the two alpha int<->float conversions (frame 0x60), ours reuses (0x50); inline/temps/pragma k2/cc sweeps tried (R4)
-Q216|fn_801F3BD8 (NamCamScene ctor) | game/NamCamFlow | 99.84 | text+1 SetPosition: target loads y (lfs f2) before x with ptr in r4; alias gives regs but x-first, direct/method gives r3/
+Q216|__ct__11clEzNamCam2Fii (NamCamScene ctor) | game/NamCamFlow | 99.84 | text+1 SetPosition: target loads y (lfs f2) before x with ptr in r4; alias gives regs but x-first, direct/method gives r3/

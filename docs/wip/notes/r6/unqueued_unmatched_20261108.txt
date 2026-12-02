@@ -65,7 +65,7 @@
 96.50 0x801fcbcc fn_801FCBCC game/anon_801FC1E0_nm1 464
 96.43 0x8019cd30 KartMovement_PhysicsStep game/kartmove/KartMovement_PhysicsStep 5240
 96.34 0x801fcd9c fn_801FCD9C game/anon_801FC1E0_nm1 444
-96.27 0x80236554 fn_80236554 game/FlowCardCheck_nm1 1668
+96.27 0x80236554 __ct__12clFlowCCItemFv game/FlowCardCheck_nm1 1668
 96.25 0x801d286c fn_801D286C game/anon_801D286C 1696
 96.15 0x8028aac0 fn_8028AAC0 triforce/amjvs_nm3 348
 96.13 0x801ee7f0 AI_CalcRivalAvoidance game/AI_CalcRivalAvoidance 1256
@@ -84,7 +84,7 @@
 95.23 0x8005fe04 DoublyLinkedList_EraseRange game/clItemBoxManager_nm1 176
 94.82 0x802386e0 fn_802386E0 game/ItemSelectRefill 672
 94.76 0x800abae8 CourseData_LoadPathTable game/CourseData_LoadPathTable 664
-94.65 0x80225c2c fn_80225C2C game/anon_802253EC_nm1 776
+94.65 0x80225c2c __ct__19clCSSceneNextRaceBTFv game/anon_802253EC_nm1 776
 94.53 0x801dd480 AI_CalcLapSpeedBonus game/AI_CalcLapSpeedBonus 1124
 94.40 0x801a0004 fn_801A0004 game/sprite/fn_801A0004 584
 94.38 0x80209338 fn_80209338 game/anon_80209330_nm1 844

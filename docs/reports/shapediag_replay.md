@@ -195,7 +195,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:local-lifetimes | `fn_80173FA4` | 39062fac | 59/59 | 5 | reg_only |  |
 | register-only (right) | codex:local-lifetimes | `fn_801869F8` | f089a13c | 419/419 | 9 | reg_only |  |
 | register-only (right) | codex:local-lifetimes | `fn_801987C4` | 7f37c8a0 | 190/190 | 16 | repro |  |
-| register-only (right) | codex:local-lifetimes | `fn_8020C38C` | 9edc94fe | 177/177 | 7 | repro |  |
+| register-only (right) | codex:local-lifetimes | `__ct__18clMnSystem01SingleFv` | 9edc94fe | 177/177 | 7 | repro |  |
 | register-only (right) | codex:local-lifetimes | `fn_802170F0` | 8c1a9897 | 19/19 | 8 | reg_only |  |
 | register-only (right) | codex:local-lifetimes | `fn_80229398` | 5b52c4d0 | 203/203 | 8 | repro |  |
 | register-only (right) | codex:local-lifetimes | `fn_80242E80` | 43e91654 | 125/125 | 12 | reg_only |  |
@@ -258,7 +258,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | not reproducible | callee-proto-float-before-int | `fn_8014ADB4` | ee80ae43 | 217/217 | 0 | same |  |
 | not reproducible | callee-proto-float-before-int | `fn_80158CE4` | 05b35bf3 | 286/286 | 0 | same |  |
 | not reproducible | callee-proto-float-before-int | `fn_8015915C` | 05b35bf3 | 350/350 | 0 | same |  |
-| not reproducible | codex:literal-vs-extern-constant | `fn_8022BBC8` | e00946db | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
+| not reproducible | codex:literal-vs-extern-constant | `__ct__11clEnemyFaceFPvi` | e00946db | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
 | not reproducible | codex:local-lifetimes | `fn_80221FC4 / ItemWnd::ShowOther` | ff34c519 | / |  | no_fn | function not in today's report.json (renamed since) |
 | not reproducible | const-creation-order-assign-in-expr | `RivalRun_CalcPathDistance` | 3fa87da6 | 237/237 | 0 | same |  |
 | not reproducible | const-creation-order-assign-in-expr | `fn_80147AF4` | 72f59e72 | 125/125 | 0 | same |  |
