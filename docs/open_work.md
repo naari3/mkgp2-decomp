@@ -1585,9 +1585,28 @@ piece of the port's C++ ABI bridge) and from typed members.
     tables, so autodata/data_8048EFB8.c and autodata/rodata_80362620.c are
     gone too. A leaf initializer has no extab entry: the 8 bytes at
     0x8000DFAC are clCSResultChallenge::Delete's.
+  - Sci2Card_BuildRetryReceiptLine.c (the card flow TU): its hand-written
+    Sci2Card_RegisterReceiptBuffersCleanup is `__sinit_..._c` now. The two
+    registered objects are stopwatches (class Stopwatch, destructor
+    0x8002F978): g_cardSaveStartTick and g_cardFontTransferStartTick, and
+    the unit owns its zero data (.bss 0x805AC550..0x805AC600, .sbss
+    0x806D1228..0x806D1248) so that the compiler's two registration blocks
+    land around the receipt buffers. What it took, for the next one:
+    (1) the two functions after the initializer (receipt strings, font
+    pages) are the next TU, now game/Sci2Card_ReceiptTables.c;
+    (2) `#pragma exceptions reset` at the end of a merged part turns
+    exceptions OFF for the initializer generated at end of file, which then
+    has no extab entry: leave them on; (3) an inline `~Stopwatch() {}` makes
+    this unit emit a second weak copy whose extab entry survives the link:
+    the class is only declared with `~Stopwatch();` here; (4) a compiled
+    .sbss is 8-aligned, so the unit's range has to start on an 8-byte
+    boundary (four byte flags in front of the first stopwatch came along);
+    (5) 16 bytes at 0x805AC5F0 are read by nothing: a force_active filler.
+    card_save_trigger.c, CardSave_Tick_CaptureAndStart.c and the
+    CardPrintJob units use the same globals: probably the same TU.
   - Still hand-written `.ctors` entries (candidates for the same
     restoration; most build tables, not single constants): RaceDigitPositions,
-    Sci2Card_BuildRetryReceiptLine, resultscene_init, SpriteHandle,
+    resultscene_init, SpriteHandle (needs its two list classes first),
     clGame, clFlowCard, ThinkBoxCreate,
     STLContainer.
   - Probes that did not land:

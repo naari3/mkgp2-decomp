@@ -1167,13 +1167,27 @@ extern unsigned char card_rw_state_machine(void);
 extern unsigned char card_read_state_machine(void);
 extern unsigned char Sci2Card_SendCmdOptions(void *card, unsigned char read,
 unsigned char option);
-extern unsigned int g_cardSaveStartTick;
+/* The tick stamp class of the card code (its destructor is the shared empty
+ * one at 0x8002F978): two of this unit's globals are stopwatches, so the
+ * unit has a static initializer that registers them for destruction. */
+C_REGION_END
+#pragma cplusplus on
+class Stopwatch {
+public:
+    Stopwatch() {}
+    ~Stopwatch(); /* inline and empty (StrPcbLifetimePrivate.h); only declared here so that this unit emits no second copy with its own exception table entry */
+    void Start() { m_start = OSGetTick(); }
+    unsigned int m_start;
+};
+#pragma cplusplus reset
+C_REGION_BEGIN
+extern struct Stopwatch g_cardSaveStartTick;
 unsigned char card_rw_kick_state_machine(void)
 {
 if (lbl_806D1228 == 1) {
 return 0;
 }
-g_cardSaveStartTick = OSGetTick();
+g_cardSaveStartTick.m_start = OSGetTick();
 lbl_806D1210 = 0;
 lbl_806D122A = 1;
 g_cardCmdResult = 0;
@@ -2089,22 +2103,32 @@ ranks[r - 1] = 1;
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
 
-/* ==== game/Sci2Card_RegisterReceiptBuffersCleanup.c (0x8009990c) ==== */
+/* ==== the unit's zero-initialized globals (.bss 0x805AC550, .sbss 0x806D122C) ==== */
+C_REGION_END
+#pragma cplusplus on
 #pragma exceptions on
-#pragma use_lmw_stmw off
-extern void __register_global_object(void *object, void *dtor, void *block);
-extern void dtor_8002F978(void *self, int flag);
-extern int lbl_806D122C_p21;
-extern int lbl_806D1244_p21;
-extern unsigned char lbl_805AC550_p21[];
-extern unsigned char lbl_805AC5E4_p21[];
-void Sci2Card_RegisterReceiptBuffersCleanup(void)
-{
-__register_global_object(&lbl_806D122C_p21, (void *)dtor_8002F978, lbl_805AC550_p21);
-__register_global_object(&lbl_806D1244_p21, (void *)dtor_8002F978, lbl_805AC5E4_p21);
+extern "C" {
+unsigned char lbl_806D1228;
+unsigned char lbl_806D1229;
+unsigned char lbl_806D122A;
+unsigned char lbl_806D122B;
+Stopwatch g_cardSaveStartTick;
+unsigned char Sci2Card_BuildRetryReceiptLine_bss_805AC55C[0x48];
+char Sci2Card_BuildRetryReceiptLine_bss_806D1230[7];
+unsigned char Sci2Card_BuildRetryReceiptLine_bss_806D1237;
+unsigned char Sci2Card_BuildRetryReceiptLine_bss_806D1238;
+int lbl_806D123C;
+int CardPrintJob_bss_806D1240;
+char lbl_805AC5A4_p19[64];
+Stopwatch g_cardFontTransferStartTick;
+/* 0x805AC5F0: 16 bytes of .bss that nothing in the image reads or writes
+ * (the next unit's .bss is only 8-aligned, so it is not padding). */
+#pragma force_active on
+unsigned char Sci2Card_bss_805AC5F0[0x10];
+#pragma force_active reset
 }
-__declspec(section ".ctors") static void (*const s_Sci2Card_RegisterReceiptBuffersCleanup_ctor)(void) = Sci2Card_RegisterReceiptBuffersCleanup;
-#pragma use_lmw_stmw reset
-#pragma exceptions reset
-
+/* (exceptions stay on to the end of the file: the static initializer is
+ * generated there and has an exception table entry in the original) */
+#pragma cplusplus reset
+C_REGION_BEGIN
 C_REGION_END
