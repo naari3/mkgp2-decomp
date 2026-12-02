@@ -11,9 +11,18 @@ typedef struct ItemClassRow {
         signed char category;  /* -1 for the final item class */
         signed char flag1;
     };
-    unsigned char b6;
-    unsigned char b7;
-    signed char b8;
+    union {
+        unsigned char b6;
+        signed char canThrowBackward;
+    };
+    union {
+        unsigned char b7;
+        signed char throwType;
+    };
+    union {
+        signed char b8;
+        signed char equipEffect;
+    };
     unsigned char pad9[3];
     const char *name;
     unsigned char effect;
