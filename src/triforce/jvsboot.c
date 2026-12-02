@@ -1,16 +1,16 @@
 /* Triforce JVS I/O bring-up run once after the HSD/zlib libraries. */
 #include <dolphin.h>
 
-void fn_80282F3C(void);
+void JvsTx_Begin(void);
 void fn_80285638(u8 node);
 BOOL fn_80285048(u8* str);
 BOOL fn_80284480(u8 len, u8* data, u8 rlen);
 BOOL fn_802854B0(void);
-BOOL fn_80282EB8(void);
-void fn_80282E60(void);
+BOOL JvsTx_Finish(void);
+void JvsTx_Send(void);
 
 void fn_802E5380(void) {
-    fn_80282F3C();
+    JvsTx_Begin();
     fn_80285638(1);
     fn_80285048((u8*)"namco ltd.;GC-AM BASE PCB;Ver1.00;JPN,TRIFORCE");
     {
@@ -18,7 +18,7 @@ void fn_802E5380(void) {
         fn_80284480(6, cmd, 2);
     }
     fn_802854B0();
-    fn_80282EB8();
-    fn_80282E60();
+    JvsTx_Finish();
+    JvsTx_Send();
     VIWaitForRetrace();
 }

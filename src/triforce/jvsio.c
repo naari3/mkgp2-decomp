@@ -16,8 +16,8 @@ SHARED_BSS JvsTx tx;
 #define CPUT(b) (cmd.buf[cmd.len++] = (b))
 #define REQ(c, r) (cmd.curReq->rlen[cmd.curReq->n] = (r), CPUT(c), cmd.curReq->cmd[cmd.curReq->n++] = (c))
 
-static void fn_80282F54(s32 chan, u32 err, OSContext* ctx);
-void fn_80283154(void);
+static void JvsTx_OnTransferDone(s32 chan, u32 err, OSContext* ctx);
+void JvsRx_DecodeReplies(void);
 
 void fn_8028250C(void) {
     int i;
@@ -80,19 +80,19 @@ void fn_8028250C(void) {
     tx.buf[0] = 0;
     do {
         tries++;
-        ok = SITransfer(0, tx.buf, 1, tx.unk117, 3, fn_80282F54, 0x13880);
+        ok = SITransfer(0, tx.buf, 1, tx.unk117, 3, JvsTx_OnTransferDone, 0x13880);
         while (SIIsChanBusy(0)) {
         }
     } while ((!ok || tx.result != 0) && tries != 0);
     do {
         tries++;
-        ok = SITransfer(0, tx.buf, 1, tx.unk117, 3, fn_80282F54, 0x13880);
+        ok = SITransfer(0, tx.buf, 1, tx.unk117, 3, JvsTx_OnTransferDone, 0x13880);
         while (SIIsChanBusy(0)) {
         }
     } while ((!ok || tx.result != 0) && tries != 0);
 }
 
-u8 fn_80282708(int ch) {
+u8 JvsRing_GetByte(int ch) {
     u8 c;
     if (R[ch & 0xFF].rd != R[ch & 0xFF].wr) {
         c = R[ch & 0xFF].buf[R[ch & 0xFF].rd++];
@@ -104,7 +104,7 @@ u8 fn_80282708(int ch) {
     return 0;
 }
 
-u16 fn_80282768(u8 ch) {
+u16 JvsRing_Count(u8 ch) {
     if (R[ch].state == 0) {
         if (R[ch].rd <= R[ch].wr) {
             return R[ch].wr - R[ch].rd;
@@ -119,7 +119,7 @@ u16 fn_80282768(u8 ch) {
     return 0xFFFF;
 }
 
-void fn_802827E0(u8 ch, u8* buf, u16 size) {
+void JvsRing_Init(u8 ch, u8* buf, u16 size) {
     R[ch].wr = 0;
     R[ch].rd = 0;
     R[ch].size = size;
@@ -259,13 +259,13 @@ BOOL fn_80282E04(void) {
     return FALSE;
 }
 
-void fn_80282E60(void) {
+void JvsTx_Send(void) {
     while (SIIsChanBusy(0)) {
     }
-    SITransfer(0, tx.buf, 0x80, tx.rx, 0x80, fn_80282F54, 0x1388);
+    SITransfer(0, tx.buf, 0x80, tx.rx, 0x80, JvsTx_OnTransferDone, 0x1388);
 }
 
-BOOL fn_80282EB8(void) {
+BOOL JvsTx_Finish(void) {
     int i;
     if (tx.len < 0x80) {
         for (i = 0x7F; i >= tx.len; i--) {
@@ -281,7 +281,7 @@ BOOL fn_80282EB8(void) {
     return FALSE;
 }
 
-void fn_80282F3C(void) {
+void JvsTx_Begin(void) {
     tx.buf[0] = 0x70;
     tx.len = 2;
 }
@@ -307,7 +307,7 @@ static inline void jvsFailReplies(u8 res, int *nodeIndex, int *commandIndex) {
 }
 
 
-static void fn_80282F54(s32 chan, u32 err, OSContext* ctx) {
+static void JvsTx_OnTransferDone(s32 chan, u32 err, OSContext* ctx) {
     int checksumIndex;
     int nodeIndex;
     int commandIndex;
@@ -330,7 +330,7 @@ static void fn_80282F54(s32 chan, u32 err, OSContext* ctx) {
                     tx.result = 4;
                 } else if (tx.rx[1] != 0) {
                     tx.result = 0;
-                    fn_80283154();
+                    JvsRx_DecodeReplies();
                 } else {
                     tx.result = 0x40;
                 }
@@ -356,7 +356,7 @@ static inline void jvsQueueReplyError(u8 node, u8 commandCode, u8 error, u8 deta
 }
 
 /* Decode the SI response and dispatch each JVS reply. */
-void fn_80283154(void) {
+void JvsRx_DecodeReplies(void) {
     JvsPacket* packet;
     u8* lengthPtr;
     u8* statusPtr;

@@ -13,9 +13,9 @@ static inline void StoreSwappedWord(u32* dest, u32 value) {
 }
 
 s32 fn_80291134(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
     u32* p;
     int i;
 

@@ -508,7 +508,7 @@ without those flags ninja tries to download tools and fails.
   text on both sides, `R_PPC_NONE` relocation, left addend != 0.
   Found 2026-11-08 in: fn_8017EFFC (16 of 18 diff lines), fn_801F7604 (10/14),
   __ct__11clEzNamCam2Fii (8/12), TaMode_FrameUpdate (6/21), fn_8023AC14 (4/22),
-  Race_PerFrameTickAndAudio, fn_801F36D0, fn_80209C88, fn_80283154.
+  Race_PerFrameTickAndAudio, fn_801F36D0, fn_80209C88, JvsRx_DecodeReplies.
 - **Jump tables** need the TU to own the table (`.data start:end:` in
   `splits.txt`). If the owned range starts at 4 mod 8, add the TU to
   `DATA_ALIGN4_TUS` (`.sdata2` equivalent: `SDATA2_ALIGN4_TUS`).

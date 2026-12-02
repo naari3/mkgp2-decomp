@@ -109,7 +109,7 @@ s32 acSelect(s32 nfds, void* rd, void* wr, void* ex, void* tv) {
         rdResult = rdOff;
         if (rd != NULL || wr != NULL || ex != NULL) {
             base = k->bufAddr + State.bufOff;
-            fn_8028D5E8(base, Buf, State.bufSize);
+            Net_DevRead(base, Buf, State.bufSize);
             if (rd != NULL) {
                 memcpy(rd, Buf + rdResult - base, 0x20);
             }

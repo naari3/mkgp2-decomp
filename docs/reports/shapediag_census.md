@@ -98,7 +98,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 98.28 | game/AI_UpdatePerFrameState | `AI_UpdatePerFrameState` | 592/593 | 103 | address:pool (1), load:const-vs-copy (1), address:materialise (2), order:loopstep (2), reloc:symbol (2) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
 | 98.09 | game/RankLog | `get_title_name_global` | 136/134 | 11 | copy:target-extra (2) | copy:target-extra: right after a conditional branch: section 76 shape |
 | 97.93 | game/ItemAliasSpriteDraw | `fn_8023D2B8` | 104/104 | 42 | register-only |  |
-| 97.93 | triforce/jvsio | `fn_80283154` | 826/826 | 141 | address:materialise (4), order:load (1), imm (2) | address:materialise: ours has addix3 |
+| 97.93 | triforce/jvsio | `JvsRx_DecodeReplies` | 826/826 | 141 | address:materialise (4), order:load (1), imm (2) | address:materialise: ours has addix3 |
 | 97.88 | triforce/acsocket_nm2 | `acModifyMyIPaddr` | 78/77 | 1 | address:materialise (2) | address:materialise: target has addix1 / ours has lix1 |
 | 97.85 | game/kartmove/KartMovement_PhysicsStep | `KartMovement_PhysicsStep` | 1310/1309 | 84 | load:target-reloads (2), operand-order (2), stack:offset (1), length:other (9) | load:target-reloads: 1 reload(s); `lfs f0,0(0)` was already loaded 11 insns earlier (1 stores, 0 calls in between; memory) |
 | 97.85 | triforce/acsocket_nm4 | `acConnect` | 93/92 | 6 | address:materialise (2) | address:materialise: target has addix1 / ours has lix1 |

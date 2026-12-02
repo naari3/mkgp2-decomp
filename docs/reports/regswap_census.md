@@ -146,7 +146,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | RaceAnnouncer_TickAndEnqueue | 99.7 | 60 | cycle | body | load | r4->r7 r5->r4 r6->r5 r7->r6 | game/sprite/RaceAnnouncer_TickAndEnqueue.c |
 | clFlowCourse_Dtor | 99.62 | 8 | cycle | after_call | load | r3->r5 r4->r3 r5->r4 | game/clFlowCourse.cpp |
 | fn_80291134 | 98.97 | 8 | cycle | after_call | load | r4->r5 r5->r6 r6->r4 | triforce/amsrv_nm1.c |
-| fn_80282F54 | 98.01 | 38 | multi | body | const | r3->r4 r4->r6 r5->r7 r6->r8 r7->r9 r8->r3 | triforce/jvsio.c |
+| JvsTx_OnTransferDone | 98.01 | 38 | multi | body | const | r3->r4 r4->r6 r5->r7 r6->r8 r7->r9 r8->r3 | triforce/jvsio.c |
 | NameCheck_CardName | 99.81 | 8 | swap | body | other | r4->r5 r5->r4 | game/NameCheck_CardName.c |
 | Update__8clRippleFv | 99.77 | 8 | swap | loop | address_calc | r4->r5 r5->r4 | game/objview/fn_8018F1E0.c |
 | __ct__6clFlowFv | 99.77 | 21 | swap | after_call | address_calc | r4->r5 r5->r4 | game/fn_801B9928.cpp [claimed] |

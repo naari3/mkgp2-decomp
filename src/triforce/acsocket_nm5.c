@@ -36,7 +36,7 @@ s32 acBind(s32 s, const void* addr, s32 len) {
     off = k->bufAddr + off;
     memset(buf, 0, 0x40);
     memcpy(buf, addr, len);
-    fn_8028D530(Buf, k->bufAddr + State.bufOff, 0x40);
+    Net_DevWrite(Buf, k->bufAddr + State.bufOff, 0x40);
     k->cmd = 2;
     k->result = fn_80290644(s, State.devBase + off, len);
     OSWaitSemaphore(sem);
@@ -87,7 +87,7 @@ static inline s32 Accept(s32 s, void* addr, u32* len, u32* lenOut, u32* addrOut)
         *(u32*)Buf = BSWAP32(v);
         *addrOut = AcceptAddressOffset(base, State.bufOff);
         memset(Buf + 4, 0, 0x40);
-        fn_8028D530(Buf, k->bufAddr + State.bufOff, 0x60);
+        Net_DevWrite(Buf, k->bufAddr + State.bufOff, 0x60);
     }
     k->addrOff = *addrOut;
     k->addr = addr;

@@ -45,7 +45,7 @@ s32 fn_80292D18(u32 off, u8* dst, s32 len, s32 tx, s32 rx) {
         if ((mis && size > 0x4000) || CheckRange(off, len, State.rxSize)) {
             return -1;
         }
-        fn_8028D5E8(dev, p, size);
+        Net_DevRead(dev, p, size);
         if (mis) {
             memcpy(dst, p + (off & 0x1F), len);
         }

@@ -75,7 +75,7 @@
 {"t": "2026-11-08T05:48:03.545559Z", "who": "R6", "op": "add", "id": "N4a65b7", "text": "fn_801B4548 | game/fn_801B4548 | 96.82 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:03.599893Z", "who": "R6", "op": "add", "id": "Nff0a9c", "text": "__dt__17clFlowCCCharaItemFv | game/FlowCardCheck_nm1 | 96.79 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:03.655419Z", "who": "R6", "op": "add", "id": "N5dd53c", "text": "fn_801F1244 | game/Menu801F0CC0 | 96.54 | unqueued near miss (R6 report sweep 11-08)"}
-{"t": "2026-11-08T05:48:03.705964Z", "who": "R6", "op": "add", "id": "N78c72f", "text": "fn_80282F54 | triforce/jvsio | 96.52 | unqueued near miss (R6 report sweep 11-08)"}
+{"t": "2026-11-08T05:48:03.705964Z", "who": "R6", "op": "add", "id": "N78c72f", "text": "JvsTx_OnTransferDone | triforce/jvsio | 96.52 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:03.764652Z", "who": "R6", "op": "add", "id": "Nf48db0", "text": "PtrVec_InsertFill | game/SpecialFaceMesh_Raycast | 96.52 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:03.816639Z", "who": "R6", "op": "add", "id": "Ncae6c9", "text": "fn_801FCBCC | game/anon_801FC1E0_nm1 | 96.50 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:03.868015Z", "who": "R6", "op": "add", "id": "N67f960", "text": "KartMovement_PhysicsStep | game/kartmove/KartMovement_PhysicsStep | 96.43 | unqueued near miss (R6 report sweep 11-08)"}
@@ -109,7 +109,7 @@
 {"t": "2026-11-08T05:48:05.688446Z", "who": "R6", "op": "add", "id": "N50f3d1", "text": "DoublyLinkedList_PushBefore | game/clItemBoxManager_nm1 | 93.67 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:05.766882Z", "who": "R6", "op": "add", "id": "Nd733d5", "text": "CardCreate_Page | game/CardCreate_Page | 93.44 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:05.838182Z", "who": "R6", "op": "add", "id": "N5f65a1", "text": "fn_801F1C58 | game/Menu801F0CC0 | 93.30 | unqueued near miss (R6 report sweep 11-08)"}
-{"t": "2026-11-08T05:48:05.897322Z", "who": "R6", "op": "add", "id": "N53b9e9", "text": "fn_80283154 | triforce/jvsio | 92.98 | unqueued near miss (R6 report sweep 11-08)"}
+{"t": "2026-11-08T05:48:05.897322Z", "who": "R6", "op": "add", "id": "N53b9e9", "text": "JvsRx_DecodeReplies | triforce/jvsio | 92.98 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:05.958459Z", "who": "R6", "op": "add", "id": "Na9d65b", "text": "Update__12clFlowCCItemFv | game/FlowCardCheck_nm1 | 92.88 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:06.020160Z", "who": "R6", "op": "add", "id": "N534750", "text": "PtrVec_Reserve | game/SpecialFaceMesh_Raycast | 92.74 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:06.075255Z", "who": "R6", "op": "add", "id": "N827526", "text": "__dt__7clEzTopFv | game/MenuModeLane | 92.73 | unqueued near miss (R6 report sweep 11-08)"}
@@ -149,7 +149,7 @@
 {"t": "2026-11-08T05:50:13.033222Z", "who": "R6", "op": "take", "id": "Nc4de76"}
 {"t": "2026-11-08T05:52:09.442150Z", "who": "R6", "op": "park", "id": "Nc4de76", "note": "R6: target has no out-of-line ~PhysicsCollisionVec (use a trivial local vec type: fixes fn order, 442->430 insns); target corner loop reloads original.m[] from the stack each iteration (2 saved FPRs) while ours hoists them (10 FPRs), and *this=rotation is a word copy. pragmasweep best 778->564 metric, no match."}
 {"t": "2026-11-08T05:53:14.869958Z", "who": "R6", "op": "take", "id": "N5d36a5"}
-{"t": "2026-11-08T05:53:30.130664Z", "who": "R6", "op": "park", "id": "N5d36a5", "note": "R6: 4 lines: target materialises the PUT(0) zero early as li r8,0 and reuses r8 for v&0xFF; casts, byte locals, zero var, early return all fail. fn_80282F54 in same TU is GPR colouring only."}
+{"t": "2026-11-08T05:53:30.130664Z", "who": "R6", "op": "park", "id": "N5d36a5", "note": "R6: 4 lines: target materialises the PUT(0) zero early as li r8,0 and reuses r8 for v&0xFF; casts, byte locals, zero var, early return all fail. JvsTx_OnTransferDone in same TU is GPR colouring only."}
 {"t": "2026-11-08T05:55:56.469112Z", "who": "R6", "op": "take", "id": "Na81f70"}
 {"t": "2026-11-08T05:56:11.713700Z", "who": "R6", "op": "park", "id": "Na81f70", "note": "R6: 3-line schedule only: target li r0,<state>; lwz lbl_806D19C8; stw subState; li r4,0 (ours lwz first, li r4 before stw). Tried state-store/duration orders, short temps, direct globals, pragmasweep (all versions 4)."}
 {"t": "2026-11-08T05:56:11.838237Z", "who": "R6", "op": "take", "id": "Ncae6c9"}

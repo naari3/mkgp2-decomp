@@ -25,7 +25,7 @@
 | fn | TU | % | base lines | best lines | objdiff % | lever | variant |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `fn_8028C1B8` | triforce/amnet_nm3 | 98.37 | 164 | 162 | 98.37 -> 97.85 | narrow-cast-toggle | [SendPacket] add (int) cast to narrow assignment 0 (id) |
-| `fn_80283154` | triforce/jvsio | 97.93 | 366 | 364 | 97.93 -> 97.45 | narrow-cast-toggle | add (int) cast to narrow assignment 0 (c) |
+| `JvsRx_DecodeReplies` | triforce/jvsio | 97.93 | 366 | 364 | 97.93 -> 97.45 | narrow-cast-toggle | add (int) cast to narrow assignment 0 (c) |
 
 ## Levers not automated here
 

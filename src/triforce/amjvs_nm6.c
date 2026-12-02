@@ -8,7 +8,7 @@ static inline u8 HandlerRlen(s32 cmd) {
 }
 
 s32 fn_8028B48C(s32 node) {
-    JvsNode* nodes = fn_802857B8();
+    JvsNode* nodes = Jvs_GetNodes();
     JvsMgrNode* m;
     OSSemaphore* sem;
     BOOL ok = TRUE;

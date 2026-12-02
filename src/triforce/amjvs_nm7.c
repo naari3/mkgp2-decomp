@@ -11,9 +11,9 @@ u32 amjvs_nm7_bss_806D1E38;
 static const char lbl_803F2768[] = "namco ltd.;GC-AM BASE PCB;Ver1.00;JPN,TRIFORCE";
 
 s32 fn_8028BAD0(void) {
-    u8* res = fn_802857A8();
-    u8* count = fn_80285778();
-    JvsNode* nodes = fn_802857B8();
+    u8* res = Jvs_GetTxResultPtr();
+    u8* count = Jvs_GetNodeCountPtr();
+    JvsNode* nodes = Jvs_GetNodes();
     OSSemaphore* sem;
     JvsFeatures* n;
     u32 bits;
@@ -30,23 +30,23 @@ s32 fn_8028BAD0(void) {
         break;
     case 1:
         InitTimer++;
-        fn_80282F3C();
+        JvsTx_Begin();
         fn_80282E04();
         fn_80285638(0);
         fn_80285418();
         fn_802854B0();
-        fn_80282EB8();
-        fn_80282E60();
+        JvsTx_Finish();
+        JvsTx_Send();
         if (InitTimer >= 2) {
             NEXT_STATE();
         }
         break;
     case 2:
         InitTimer++;
-        fn_80282F3C();
+        JvsTx_Begin();
         fn_80282E04();
-        fn_80282EB8();
-        fn_80282E60();
+        JvsTx_Finish();
+        JvsTx_Send();
         if (InitTimer >= 60) {
             NEXT_STATE();
         }
@@ -54,10 +54,10 @@ s32 fn_8028BAD0(void) {
     case 3:
         InitTimer++;
         if (!(res[0x17] & 1)) {
-            fn_80282F3C();
+            JvsTx_Begin();
             fn_80282E04();
-            fn_80282EB8();
-            fn_80282E60();
+            JvsTx_Finish();
+            JvsTx_Send();
             break;
         }
         Mgr.state++;
@@ -68,12 +68,12 @@ s32 fn_8028BAD0(void) {
             InitNode = 1;
         }
         if (InitNode < 16 && (res[0x17] & 1) && *count == InitNode - 1) {
-            fn_80282F3C();
+            JvsTx_Begin();
             fn_80285638(0);
             fn_80285384(InitNode);
             fn_802854B0();
-            fn_80282EB8();
-            fn_80282E60();
+            JvsTx_Finish();
+            JvsTx_Send();
             InitTimer = 0;
             Mgr.state++;
             break;
@@ -84,10 +84,10 @@ s32 fn_8028BAD0(void) {
         break;
     case 5:
         InitTimer++;
-        fn_80282F3C();
+        JvsTx_Begin();
         fn_80282E04();
-        fn_80282EB8();
-        fn_80282E60();
+        JvsTx_Finish();
+        JvsTx_Send();
         if (InitTimer >= 3) {
             Mgr.state = 4;
             InitTimer = 0;
@@ -99,12 +99,12 @@ s32 fn_8028BAD0(void) {
             InitNode = 1;
         }
         if (InitNode <= *count && InitNode < 16) {
-            fn_80282F3C();
+            JvsTx_Begin();
             fn_80285638(InitNode);
             fn_80285308();
             fn_802854B0();
-            fn_80282EB8();
-            fn_80282E60();
+            JvsTx_Finish();
+            JvsTx_Send();
             InitTimer = 0;
             Mgr.state++;
             break;
@@ -114,25 +114,25 @@ s32 fn_8028BAD0(void) {
         InitNode = 0;
         break;
     case 7:
-        fn_80282F3C();
+        JvsTx_Begin();
         fn_80285638(InitNode);
         fn_8028528C();
         fn_80285210();
         fn_80285194();
         fn_80285118();
         fn_802854B0();
-        fn_80282EB8();
-        fn_80282E60();
+        JvsTx_Finish();
+        JvsTx_Send();
         InitTimer = 0;
         Mgr.state++;
         break;
     case 8:
-        fn_80282F3C();
+        JvsTx_Begin();
         fn_80285638(InitNode);
         fn_80285048(lbl_803F2768);
         fn_802854B0();
-        fn_80282EB8();
-        fn_80282E60();
+        JvsTx_Finish();
+        JvsTx_Send();
         InitTimer = 0;
         Mgr.state++;
         break;
@@ -170,10 +170,10 @@ s32 fn_8028BAD0(void) {
         break;
     case 10:
         InitTimer++;
-        fn_80282F3C();
+        JvsTx_Begin();
         fn_80282E04();
-        fn_80282EB8();
-        fn_80282E60();
+        JvsTx_Finish();
+        JvsTx_Send();
         if (InitTimer >= 2) {
             NEXT_STATE();
             OSSignalSemaphore(sem);

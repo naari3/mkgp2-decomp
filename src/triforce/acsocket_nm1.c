@@ -33,6 +33,6 @@ void fn_80291C7C(AcSock* k, void* rd, u32* rdOff, void* wr, u32* wrOff, void* ex
         *tvOff = 0;
     }
     if (n > 0) {
-        fn_8028D530(Buf, k->bufAddr + State.bufOff, (n + 0x1F) & ~0x1F);
+        Net_DevWrite(Buf, k->bufAddr + State.bufOff, (n + 0x1F) & ~0x1F);
     }
 }

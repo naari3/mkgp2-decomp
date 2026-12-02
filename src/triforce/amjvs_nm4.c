@@ -6,8 +6,8 @@ static inline s32 ReadSwitch(s32 node, u8 player, u8 byte) {
     JvsNode* nodes;
     u8* p;
     u8 bytes;
-    count = fn_80285778();
-    nodes = fn_802857B8();
+    count = Jvs_GetNodeCountPtr();
+    nodes = Jvs_GetNodes();
     if (node < 1 || node > *count) {
         ret = 0x80000000;
     } else {

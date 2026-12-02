@@ -60,7 +60,7 @@
 96.82 0x801b4548 fn_801B4548 game/fn_801B4548 5656
 96.79 0x802351f4 __dt__17clFlowCCCharaItemFv game/FlowCardCheck_nm1 504
 96.54 0x801f1244 fn_801F1244 game/Menu801F0CC0 456
-96.52 0x80282f54 fn_80282F54 triforce/jvsio 512
+96.52 0x80282f54 JvsTx_OnTransferDone triforce/jvsio 512
 96.52 0x8007c644 PtrVec_InsertFill game/SpecialFaceMesh_Raycast 1144
 96.50 0x801fcbcc fn_801FCBCC game/anon_801FC1E0_nm1 464
 96.43 0x8019cd30 KartMovement_PhysicsStep game/kartmove/KartMovement_PhysicsStep 5240
@@ -95,7 +95,7 @@
 93.54 0x802554dc fn_802554DC game/acLib 324
 93.44 0x8006ad0c CardCreate_Page game/CardCreate_Page 1568
 93.30 0x801f1c58 fn_801F1C58 game/Menu801F0CC0 648
-92.98 0x80283154 fn_80283154 triforce/jvsio 3304
+92.98 0x80283154 JvsRx_DecodeReplies triforce/jvsio 3304
 92.88 0x80235fa4 Update__12clFlowCCItemFv game/FlowCardCheck_nm1 1100
 92.74 0x8007cabc PtrVec_Reserve game/SpecialFaceMesh_Raycast 408
 92.73 0x801f6178 __dt__7clEzTopFv game/MenuModeLane 556

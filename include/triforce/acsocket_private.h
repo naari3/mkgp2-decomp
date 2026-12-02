@@ -38,8 +38,8 @@ typedef struct AcState {
     /* 0x3C */ AcSock sock[64];
 } AcState;
 
-extern void fn_8028D530(void* buf, u32 addr, u32 len);
-extern void fn_8028D5E8(u32 addr, void* buf, u32 len);
+extern void Net_DevWrite(void* buf, u32 addr, u32 len);
+extern void Net_DevRead(u32 addr, void* buf, u32 len);
 extern s32 fn_8028F590(s32 a0, s32 a1, s32 a2);
 extern s32 fn_8028F69C(u8 id);
 extern s32 fn_8028F7EC(s32 a0, s32 a1, s32 a2, s32 a3);

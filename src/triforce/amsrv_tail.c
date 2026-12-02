@@ -1,9 +1,9 @@
 #include <triforce/amsrv_private.h>
 
 s32 fn_80291314(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
 
     u32 idx = BSWAP32(req->result);
 
@@ -15,9 +15,9 @@ s32 fn_80291314(u8 ch) {
 }
 
 s32 fn_802913CC(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
 
     base[7] = BSWAP32(req->result);
     REPLY(rsp, req);
@@ -26,9 +26,9 @@ s32 fn_802913CC(u8 ch) {
 }
 
 s32 fn_8029145C(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
     u32 addr = base[1] + BSWAP32(req->result);
 
     if (addr & 3) {
@@ -43,9 +43,9 @@ s32 fn_8029145C(u8 ch) {
 }
 
 s32 fn_80291524(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
     u32 addr = base[1] + BSWAP32(req->result);
 
     if (addr & 3) {
@@ -61,9 +61,9 @@ s32 fn_80291524(u8 ch) {
 }
 
 s32 fn_802915F4(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
 
     base[1] = BSWAP32(req->result);
     rsp->result = BSWAP32(base[0]);
@@ -73,26 +73,26 @@ s32 fn_802915F4(u8 ch) {
 }
 
 s32 fn_80291690(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
 
     *(u16*)((u8*)base + 0x18) = BSWAP16(req->flags);
     return 1;
 }
 
 s32 fn_802916E4(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
 
     *(u16*)((u8*)base + 0x18) = BSWAP16(req->flags);
     return 1;
 }
 
 s32 fn_80291738(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
 
     rsp->id = req->id;
     rsp->sub = req->sub;

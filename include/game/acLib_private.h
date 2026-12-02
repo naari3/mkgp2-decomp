@@ -35,7 +35,7 @@ struct MediaRequestSlot {
 
 extern "C" {
 extern const char lbl_803F13E4[];
-ResetState *fn_8028D6B0(void);
+ResetState *Net_GetResetState(void);
 int sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
 void *memset(void *dst, int c, unsigned long n);

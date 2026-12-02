@@ -178,7 +178,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801A4F38 (game/sprite/fn_801A4F38) | 98.13 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_8019A9BC (game/kartmove/fn_8019A9BC) | 98.11 | fpr/reg_only/float_arith | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801826F8 (game/mobjclass/fn_801826F8) | 98.01 | saved/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_80282F54 (triforce/jvsio) | 98.01 | volatile/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
+| JvsTx_OnTransferDone (triforce/jvsio) | 98.01 | volatile/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | fn_80179F60 (game/mapeffect/mapeffect_nm1) | 97.99 | mixed/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | CardSaveData_Parser (game/CardSaveData_Parser) | 97.98 | saved+volatile/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | fn_8024AD8C (game/CardSetupFlowInitial) | 97.97 | -/no_reg/const | no edit | `literal-vs-extern`, `compiler-version`, `counter-init-by-caller` |
@@ -199,7 +199,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | NameCheck_ScanBannedWords (game/NameCheck_ScanBanned) | 96.84 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_801E435C (game/fn_801DEF94) | 96.84 | r0/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | acBind (triforce/acsocket_nm5) | 96.76 | saved/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
-| fn_80283154 (triforce/jvsio) | 96.75 | volatile/reg+other/load | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
+| JvsRx_DecodeReplies (triforce/jvsio) | 96.75 | volatile/reg+other/load | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | KartController_Update (game/KartController_Update) | 96.74 | mixed/reg+other/param | - | `ref-local-across-loop`*, `real-definition-type`, `pragma-opt-off` |
 | PCBComm_Init (game/PCBCommLifecycle) | 96.55 | r0/reg+other/address_calc | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | fn_8028CB64 (triforce/amnet_nm3) | 96.55 | saved/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |

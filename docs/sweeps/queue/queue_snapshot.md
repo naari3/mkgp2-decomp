@@ -315,7 +315,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [ ] N4a65b7 fn_801B4548 | game/fn_801B4548 | 96.82 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Nff0a9c __dt__17clFlowCCCharaItemFv | game/FlowCardCheck_nm1 | 96.79 | unqueued near miss (R6 report sweep 11-08)
 - [parked shapesweep: shapesweep: 68 -> 68 lines ()] N5dd53c fn_801F1244 | game/Menu801F0CC0 | 96.54 | unqueued near miss (R6 report sweep 11-08)
-- [parked autopipe4: autopipe4 11-08: now 98.01; diff = inline jvsFailReplies loop vars (target i r8 j r9, ours r3/r4 with temps in r5-r9). swap i/j decl, int res, tx.result direct, split c decl: no gain (inline is shared with another fn).] N78c72f fn_80282F54 | triforce/jvsio | 96.52 | unqueued near miss (R6 report sweep 11-08)
+- [parked autopipe4: autopipe4 11-08: now 98.01; diff = inline jvsFailReplies loop vars (target i r8 j r9, ours r3/r4 with temps in r5-r9). swap i/j decl, int res, tx.result direct, split c decl: no gain (inline is shared with another fn).] N78c72f JvsTx_OnTransferDone | triforce/jvsio | 96.52 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe99: autopipe: pragma/decl best 45 (base 45, GC/2.6 -), perm best None] Nf48db0 PtrVec_InsertFill | game/SpecialFaceMesh_Raycast | 96.52 | unqueued near miss (R6 report sweep 11-08)
 - [parked R6: R6: 3-line schedule only: target li r0,<state>; lwz lbl_806D19C8; stw subState; li r4,0 (ours lwz first, li r4 before stw). Tried state-store/duration orders, short temps, direct globals, pragmasweep (all versions 4).] Ncae6c9 fn_801FCBCC | game/anon_801FC1E0_nm1 | 96.50 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N67f960 KartMovement_PhysicsStep | game/kartmove/KartMovement_PhysicsStep | 96.43 | unqueued near miss (R6 report sweep 11-08)
@@ -349,7 +349,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked mid: mid: 95.0 after 79b9674 (pos.node uses). Left: target saves SP for the try (stw r1,0x24) inside the placement-new null-check body; ours before beq. try/if/slot variants, GC 1.3-2.7, pragmasweep: no gain. Siblings SoundDriver_GetOrCreate (entry/end reg swap) and RemoveByKey (i/j reg swap) also unmoved by decl/loop forms + pragmasweep] N50f3d1 DoublyLinkedList_PushBefore | game/clItemBoxManager_nm1 | 93.67 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Nd733d5 CardCreate_Page | game/CardCreate_Page | 93.44 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N5f65a1 fn_801F1C58 | game/Menu801F0CC0 | 93.30 | unqueued near miss (R6 report sweep 11-08)
-- [parked autopipe4: autopipe4 11-08: big Codex-style body; moving payload= after the 0x40 check +0.2 only (not landed). Target computes packetLength/packetStatus addis lazily but loads lbz 1(r3)/3(r3) directly and reuses the switch operand for command; pointer-var placement/direct-field variants, !(a||b) for the status=3 test: no gain. Needs a cleaner rewrite of the default case.] N53b9e9 fn_80283154 | triforce/jvsio | 92.98 | unqueued near miss (R6 report sweep 11-08)
+- [parked autopipe4: autopipe4 11-08: big Codex-style body; moving payload= after the 0x40 check +0.2 only (not landed). Target computes packetLength/packetStatus addis lazily but loads lbz 1(r3)/3(r3) directly and reuses the switch operand for command; pointer-var placement/direct-field variants, !(a||b) for the status=3 test: no gain. Needs a cleaner rewrite of the default case.] N53b9e9 JvsRx_DecodeReplies | triforce/jvsio | 92.98 | unqueued near miss (R6 report sweep 11-08)
 - [ ] Na9d65b Update__12clFlowCCItemFv | game/FlowCardCheck_nm1 | 92.88 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N534750 PtrVec_Reserve | game/SpecialFaceMesh_Raycast | 92.74 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N827526 __dt__7clEzTopFv | game/MenuModeLane | 92.73 | unqueued near miss (R6 report sweep 11-08)
@@ -364,7 +364,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked shapesweep: shapesweep: 224 -> 14 lines (hoist-front fn_801D5DE8(player) - count | declswap #7)] Ndf399e Sci2Card_BuildItemGetReceiptLine | game/Sci2Card_BuildItemGetReceiptLine | 91.11 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe4: autopipe4 11-08: 97.40 (4a65614: size + 0xC + align - 1, buffer after words). Left: fn_8028812C arg scheduling (target extrwi mode before lbl@l/e->addr; mode/len locals, buffer var worse) + Checksum vs hdr->sum cmplw operand order (shared inline in ambackup_private.h; swapping != sides no effect).] N913e46 BackupReadRecord | triforce/ambackup_nm2 | 90.98 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N3a25ee fn_80238D9C | game/ItemSelectUpdate | 90.69 | unqueued near miss (R6 report sweep 11-08)
-- [parked R6: R6: 4 lines: target materialises the PUT(0) zero early as li r8,0 and reuses r8 for v&0xFF; casts, byte locals, zero var, early return all fail. fn_80282F54 in same TU is GPR colouring only.] N5d36a5 fn_80282CDC | triforce/jvsio | 90.69 | unqueued near miss (R6 report sweep 11-08)
+- [parked R6: R6: 4 lines: target materialises the PUT(0) zero early as li r8,0 and reuses r8 for v&0xFF; casts, byte locals, zero var, early return all fail. JvsTx_OnTransferDone in same TU is GPR colouring only.] N5d36a5 fn_80282CDC | triforce/jvsio | 90.69 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N397ff3 fn_80172948 | game/HomingMarkerUpdate | 90.68 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N47843c fn_801D92D0 | game/fn_801D92D0 | 90.39 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N0b50cb fn_801D8E28 | game/fn_801D8E28 | 90.10 | unqueued near miss (R6 report sweep 11-08)
@@ -661,7 +661,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe99: autopipe: pragma/decl best 51 (base 51, GC/1.3.2 -), perm best None] N1a5bac fn_8028A3EC | triforce/amcoin_nm2 | 99.49 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 52 (base 52, GC/2.6 -), perm best None] Nfe8c66 fn_801F2400 | game/fn_801F27B4 | 99.48 | autopipe
 - [parked shapesweep3: shapesweep: 118 -> 90 lines (hoist-back zz + (xx + yy))] Nb4032c PhysicsState_WallCollisionCheck | game/PhysicsState_WallCollisionCheck | 98.11 | autopipe
-- [parked shapesweep: shapesweep: 76 -> 76 lines ()] Ndca529 fn_80282F54 | triforce/jvsio | 98.01 | autopipe
+- [parked shapesweep: shapesweep: 76 -> 76 lines ()] Ndca529 JvsTx_OnTransferDone | triforce/jvsio | 98.01 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 53 (base 53, GC/1.3.2 -), perm best None] N1cbe79 ItemGridState_Init | game/ItemGridState_Init | 99.47 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 54 (base 54, GC/1.3.2 -), perm best None] N8037fb SpecialFaceMesh_Dtor | game/SpecialFaceMesh_Dtor | 99.46 | autopipe
 - [parked autopipe99: autopipe: pragma/decl best 58 (base 58, GC/1.3.2 -), perm best None] N69dfc8 fn_801F6588 | game/OverlayViewSetup | 99.46 | autopipe

@@ -2,9 +2,9 @@
 
 #pragma opt_common_subs off
 s32 fn_80291134(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
     u32 addr = base[1] + BSWAP32(req->result);
     u32* p = (u32*)(addr & ~3);
 
@@ -31,9 +31,9 @@ s32 fn_80291134(u8 ch) {
  * flag word still goes through one byte-reversed store. */
 #pragma opt_common_subs off
 s32 fn_8029121C(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
     u32 addr = base[1] + BSWAP32(req->result);
     u32* p = (u32*)(addr & ~3);
 

@@ -38,7 +38,7 @@ s32 fn_80292AD8(u8* src, u32 off, s32 len, s32 tx, s32 rx) {
         if (misaligned) {
             memcpy(buffer + (off & 0x1F), src, len);
         }
-        fn_8028D530(buffer, deviceAddress, transferSize);
+        Net_DevWrite(buffer, deviceAddress, transferSize);
     } else {
         return -1;
     }

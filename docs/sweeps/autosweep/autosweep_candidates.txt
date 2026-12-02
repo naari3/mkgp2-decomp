@@ -19,7 +19,7 @@
 17 7 src/game/KartShellRibbonDraw.c game/KartShellRibbonDraw KartShellRibbonDraw -
 18 7 src/game/anon_802124FC_nm1.cpp game/anon_802124FC_nm1 fn_802128F4 -
 19 7 src/game/clItemBoxManager.cpp game/clItemBoxManager clItemBoxManager_Dtor -
-20 7 src/triforce/amnet_nm1.c triforce/amnet_nm1 fn_8028D750 -
+20 7 src/triforce/amnet_nm1.c triforce/amnet_nm1 Net_FindDeviceOfKind -
 21 8 src/sysdolphin/baselib/texpdag_nm1.c sysdolphin/baselib/texpdag_nm1 HSD_TExpMakeDag -
 22 9 src/game/RankingMgr_UpdatePositions.cpp game/RankingMgr_UpdatePositions RankingMgr_UpdatePositions -
 23 9 src/game/ServiceMode_UpdateScheduleGate.c game/ServiceMode_UpdateScheduleGate ServiceMode_UpdateScheduleGate -

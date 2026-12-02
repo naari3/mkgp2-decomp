@@ -2,7 +2,7 @@
 #include "game/acLib_private.h"
 
 extern "C" int acLibUpdateMedia(void) {
-    ResetState *rs = fn_8028D6B0();
+    ResetState *rs = Net_GetResetState();
     int reset = 0;
     unsigned int error;
     switch (rs->kind) {

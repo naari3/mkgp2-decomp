@@ -4086,11 +4086,11 @@
     90.68627
    ],
    [
-    "fn_80282F54",
+    "JvsTx_OnTransferDone",
     96.09375
    ],
    [
-    "fn_80283154",
+    "JvsRx_DecodeReplies",
     89.6138
    ],
    [
@@ -4102,8 +4102,8 @@
   "version": "1.2.5n",
   "base": {
    "fn_80282CDC": 26,
-   "fn_80282F54": 419,
-   "fn_80283154": 1126,
+   "JvsTx_OnTransferDone": 419,
+   "JvsRx_DecodeReplies": 1126,
    "fn_802854B0": 20
   },
   "hits": [],
@@ -4349,7 +4349,7 @@
     96.54929
    ],
    [
-    "fn_8028D234",
+    "NetChan_Alloc",
     96.34259
    ]
   ],
@@ -4359,7 +4359,7 @@
    "fn_8028C1B8": 134,
    "fn_8028C644": 16,
    "fn_8028CB64": 18,
-   "fn_8028D234": 55
+   "NetChan_Alloc": 55
   },
   "hits": [],
   "improved": []
@@ -4416,14 +4416,14 @@
   "obj": "triforce/amnet_nm1",
   "fns": [
    [
-    "fn_8028D750",
+    "Net_FindDeviceOfKind",
     99.07895
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8028D750": 7
+   "Net_FindDeviceOfKind": 7
   },
   "hits": [],
   "improved": []

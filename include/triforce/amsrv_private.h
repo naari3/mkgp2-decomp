@@ -39,10 +39,10 @@ typedef struct NetLinkB {
     /* 0x30 */ u8 pad30[0x10];
 } NetLinkB;
 
-extern NetPacket* fn_8028CE34(u8 ch);
-extern NetPacket* fn_8028CF1C(u8 ch);
+extern NetPacket* NetChan_TxPacketByIndex(u8 ch);
+extern NetPacket* NetChan_RxPacketByIndex(u8 ch);
 extern s32 fn_8028D3E4(u8 ch);
-extern u32* fn_8028D6B0(void);
+extern u32* Net_GetResetState(void);
 extern s32 fn_8028F45C(void);
 
 #define BSWAP16(v) ((((v) << 8) & 0xFF00) | (((v) >> 8) & 0xFF))

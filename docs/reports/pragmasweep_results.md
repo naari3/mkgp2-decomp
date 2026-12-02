@@ -171,7 +171,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_80229998` | game/DNStartDino | 90.44 | GC/2.6: 41 | 38 | GC/2.6 + peephole off | onmokoworks |
 | `fn_801681E8` | game/misc3d/fn_801681E8 | 97.88 | GC/1.3.2: 39 | 39 | GC/1.3.2 | onmokoworks |
 | `fn_80168B90` | game/misc3d/fn_80168B90 | 97.71 | GC/1.3.2: 39 | 39 | GC/1.3.2 | onmokoworks |
-| `fn_80282F54` | triforce/jvsio | 96.52 | GC/1.2.5n: 102 | 39 | GC/1.2.5n + peephole off + decl order | onmokoworks |
+| `JvsTx_OnTransferDone` | triforce/jvsio | 96.52 | GC/1.2.5n: 102 | 39 | GC/1.2.5n + peephole off + decl order | onmokoworks |
 | `__ct__19clCSSceneNextRaceBTFv` | game/anon_802253EC_nm1 | 94.49 | GC/2.6: 52 | 40 | GC/2.6 + opt_common_subs off | onmokoworks |
 | `acBind` | triforce/acsocket_nm5 | 96.76 | GC/1.3.2: 41 | 41 | GC/1.3.2 |  |
 | `clFlowCourse_Init` | game/clFlowCourse | 98.22 | GC/1.3.2: 56 | 41 | GC/1.3.2 + opt_common_subs off | onmokoworks |

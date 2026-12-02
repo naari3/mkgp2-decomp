@@ -282,8 +282,8 @@ static inline NetHandler GetHandler(u16 cmd) {
 
 s32 fn_8028C1B8(u8 ch);
 s32 fn_8028C644(u8 kind);
-u8 fn_8028D15C(NetPacket* pkt);
-s32 fn_8028D750(s32 mask, u8 kind, u8* out);
+u8 NetChan_PostIncoming(NetPacket* pkt);
+s32 Net_FindDeviceOfKind(s32 mask, u8 kind, u8* out);
 
 static inline s32 LockedSend(u8 ch) {
     OSSemaphore* sem = &amnet_nm3_bss_80699140.sem;

@@ -1,13 +1,13 @@
 #include <triforce/amjvs_internal.h>
 
 s32 fn_8028B9A4(void) {
-    u8* count = fn_80285778();
+    u8* count = Jvs_GetNodeCountPtr();
     OSSemaphore* sem;
     JvsMgr* mgr;
     s32 i;
     s32 ret;
 
-    fn_80282F3C();
+    JvsTx_Begin();
     fn_80282E04();
     for (i = 1; i <= *count; i++) {
         fn_8028B48C(i);
@@ -31,9 +31,9 @@ s32 fn_8028B9A4(void) {
     }
     OSSignalSemaphore(sem);
     ret = fn_80293580();
-    fn_80282EB8();
-    fn_802857D4();
-    fn_80282E60();
+    JvsTx_Finish();
+    Jvs_GetTxState();
+    JvsTx_Send();
     fn_8028B180(FALSE);
     return ret == 0 ? 0 : ret;
 }

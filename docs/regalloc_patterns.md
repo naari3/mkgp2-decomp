@@ -675,7 +675,7 @@ Defining the array after its users preserves the code generated for the
 external declaration. Defining it immediately after the workspace moves
 address calculations in the three instrumented handlers.
 
-## 34. One counter reused by many loops in a big switch: give each loop its own variable (jvsio fn_80283154, 11-09)
+## 34. One counter reused by many loops in a big switch: give each loop its own variable (jvsio JvsRx_DecodeReplies, 11-09)
 
 MWCC does not split a named local into separate webs: `int j` used by ten
 independent loops across a large packet switch is one vreg (mwccdbg: `li r49,0`
@@ -683,7 +683,7 @@ coloured first, "target varies {r6, r7, r5}"), so it holds one register for the
 whole function and pushes everything else around. The target gives the loops
 different registers, i.e. separate variables in the original. A greedy search
 over which loops get their own counter (declared together after the shared
-ones, order kept) took fn_80283154 from 730 to 412 diff lines (97.03 ->
+ones, order kept) took JvsRx_DecodeReplies from 730 to 412 diff lines (97.03 ->
 97.93); splitting the other five loops made it worse.
 
 **Check:** mwccdbg shows one loop counter coloured first with "target varies":
@@ -3092,7 +3092,7 @@ compiler flags and the existing wrappers for `cos` and `sin`.
 
 ### Triforce JVS reply decoder and transmit buffer (GC/1.2.5n)
 
-In `fn_80283154`, the packet header length serves two purposes. Read the
+In `JvsRx_DecodeReplies`, the packet header length serves two purposes. Read the
 byte once for the initial checks and keep its address for the unescape
 loop. The status byte address is first evaluated in the condition and
 reused for the checksum. The unescape, checksum and reply-boundary loops

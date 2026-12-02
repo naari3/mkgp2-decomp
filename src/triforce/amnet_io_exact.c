@@ -12,7 +12,7 @@ s32 fn_8028D3E4(u8 ch) {
     return ret;
 }
 
-s32 fn_8028D460(u8 id) {
+s32 NetChan_Send(u8 id) {
     NetChan* c;
     s32 i;
     s32 n;
@@ -32,23 +32,23 @@ s32 fn_8028D460(u8 id) {
     return 1;
 }
 
-void fn_8028D530(void* buf, u32 addr, u32 len) {
+void Net_DevWrite(void* buf, u32 addr, u32 len) {
     DevWrite(buf, addr, len);
 }
 
-void fn_8028D5E8(u32 addr, void* buf, u32 len) {
+void Net_DevRead(u32 addr, void* buf, u32 len) {
     DevRead(addr, buf, len);
 }
 
-u32 fn_8028D6A0(void) {
+u32 Net_GetTimeout(void) {
     return amnet_nm3_bss_80699140.unkC8;
 }
 
-u32* fn_8028D6B0(void) {
+u32* Net_GetResetState(void) {
     return &amnet_nm3_bss_80699140.param;
 }
 
-s32 fn_8028D6C0(u32 idx, void* cb) {
+s32 Net_SetCallback(u32 idx, void* cb) {
     if (idx > 3) {
         return 1;
     }
@@ -56,7 +56,7 @@ s32 fn_8028D6C0(u32 idx, void* cb) {
     return 0;
 }
 
-NetSendHook fn_8028D6EC(NetSendHook hook) {
+NetSendHook Net_SetSendHook(NetSendHook hook) {
     NetSendHook old = amnet_nm3_bss_80699140.sendHook;
     amnet_nm3_bss_80699140.sendHook = hook;
     return old;
@@ -68,7 +68,7 @@ void* fn_8028D704(void* hook) {
     return old;
 }
 
-s32 fn_8028D71C(s32 idx, u32 base) {
+s32 Net_SetBase(s32 idx, u32 base) {
     if (idx < 0 || idx > 1) {
         return 1;
     }
@@ -81,7 +81,7 @@ s32 fn_8028D71C(s32 idx, u32 base) {
 /* Wanted flag bits: bit 0 always, the sign bit selects reverse search. */
 #define NET_WANT(m) (((m) | 1) & 0x7FFFFFFF)
 
-s32 fn_8028D750(s32 mask, u8 kind, u8* out) {
+s32 Net_FindDeviceOfKind(s32 mask, u8 kind, u8* out) {
     s32 rev = mask & 0x80000000;
     NetDev* dev;
     u32 i;
@@ -104,7 +104,7 @@ s32 fn_8028D750(s32 mask, u8 kind, u8* out) {
 
 /* ---- amnet_probe.c ---- */
 
-s32 fn_8028D7E8(s32 mask, u8* out) {
+s32 Net_FindDevice(s32 mask, u8* out) {
     u32 want = (mask | 1) & 0x7FFFFFFF;
     s32 rev = mask & 0x80000000;
     NetDev* dev;

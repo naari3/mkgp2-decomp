@@ -35,7 +35,7 @@ s32 acConnect(s32 s, const void* addr, s32 len) {
     off = k->bufAddr + off;
     memset(buf, 0, 0x40);
     memcpy(buf, addr, len);
-    fn_8028D530(Buf, k->bufAddr + State.bufOff, 0x40);
+    Net_DevWrite(Buf, k->bufAddr + State.bufOff, 0x40);
     k->cmd = 4;
     k->id = fn_80290400(8, s, State.devBase + off, len);
     if (k->id == 0) {

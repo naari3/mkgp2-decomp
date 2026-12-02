@@ -289,7 +289,7 @@
 {"t": "2026-11-09T06:51:27.439702Z", "who": "shapesweep", "op": "release", "id": "Nb4032c", "note": ""}
 {"t": "2026-11-09T06:51:27.578375Z", "who": "shapesweep", "op": "take", "id": "N069e9c"}
 {"t": "2026-11-09T06:52:32.906347Z", "who": "shapesweep", "op": "park", "id": "N069e9c", "note": "shapesweep: 190 -> 115 lines (sym-id root && src x7)"}
-{"t": "2026-11-09T06:52:33.087319Z", "who": "shapesweep", "op": "add", "id": "Ndca529", "text": "fn_80282F54 | triforce/jvsio | 98.01 | autopipe"}
+{"t": "2026-11-09T06:52:33.087319Z", "who": "shapesweep", "op": "add", "id": "Ndca529", "text": "JvsTx_OnTransferDone | triforce/jvsio | 98.01 | autopipe"}
 {"t": "2026-11-09T06:52:33.088022Z", "who": "shapesweep", "op": "take", "id": "Ndca529"}
 {"t": "2026-11-09T06:53:05.091599Z", "who": "shapesweep", "op": "park", "id": "Ndca529", "note": "shapesweep: 76 -> 76 lines ()"}
 {"t": "2026-11-09T06:53:05.259073Z", "who": "shapesweep", "op": "take", "id": "N38020f"}

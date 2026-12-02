@@ -8,8 +8,8 @@ s32 fn_8028AC1C(s32 node, u32 ch) {
     u8* p;
 
     OSWaitSemaphore(sem);
-    count = fn_80285778();
-    nodes = fn_802857B8();
+    count = Jvs_GetNodeCountPtr();
+    nodes = Jvs_GetNodes();
     if (node < 1 || node > *count) {
         ret = 0x80000000;
     } else {

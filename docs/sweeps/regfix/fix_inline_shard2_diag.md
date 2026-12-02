@@ -16,7 +16,7 @@
 | fn_801EE36C | ok | FPR 2 | 4 / 11698: temp @140 (line 76 `lfs previous.x`, reused line 80) created after the line-79 literal temps | lifetime-block-reuse |
 | Draw__Q29nsG2DLoad10clLightSprFv | - | - | diag sees 0 target insns with the autopipe99 best start TU (tool issue) | - |
 | fn_8023AC14 | MISMATCH | GPR 1 | 8 (unreliable): `self` numbered after early temps + r27 busy over `li 0x1422` | - |
-| fn_80282F54 | ok | GPR 15 | 0 / 43879 | - |
+| JvsTx_OnTransferDone | ok | GPR 15 | 0 / 43879 | - |
 | fn_80291134 | MISMATCH | GPR 3 | 1 (unreliable): swap r38/r54 + r0 busy | - |
 
 Diagnosed but untranslated (fix found no source rewrite): CoinJumpFx, Effect_DustBurst4 FPR,
