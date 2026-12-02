@@ -64,8 +64,9 @@ public:
 };
 typedef clHidaka DbgMenu;
 
+#include "game/types/TEXPalette.h"
 typedef struct PaletteSet {
-    void *pal;
+    TEXPalette *pal;
     int count;
     unsigned char *rgb;
     unsigned char *ci;
@@ -683,7 +684,7 @@ inline void PaletteSet::NextColor(void)
     TEXLoadPalette_Retry(&set, name);                                                         \
     if (set.pal != 0) {                                                                       \
         int i, rgbOffset, ciOffset;                                                           \
-        set.count = *(int *)((unsigned char *)set.pal + 4);                                   \
+        set.count = set.pal->numDescriptors;                                                  \
         set.rgb = (unsigned char *)FUN_8003b120(set.count << 5);                              \
         set.ci = (unsigned char *)FUN_8003b120(set.count * 0xC);                              \
         for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count;                               \
