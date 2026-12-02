@@ -1,12 +1,12 @@
 #include "game/PlayerDataProgressPrivate.h"
 extern int lbl_806D09C8;
-void fn_801D6558(PlayerDataRecord *self, int cup, int mode, unsigned char update) {
+void fn_801D6558(PlayerData *self, int cup, int mode, unsigned char update) {
     int pending = lbl_806D09C8;
     unsigned char *flags = fn_8024F588();
     *(int *)(flags + 0x10) = pending;
     lbl_806D09C8 = -1;
     if (update) {
-        PlayerDataRecord old = *self;
+        PlayerData old = *self;
         int normalized = cup;
         int cc = g_ccClass;
         if (cup >= 9 && cup <= 16) normalized = cup - 8;

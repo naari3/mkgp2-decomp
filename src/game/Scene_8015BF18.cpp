@@ -1,11 +1,11 @@
 #include "game/Scene_8015BF18_private.h"
 #include "game/resultscene_private.h"
 extern "C" {
-extern PlayerDataRecord g_playerData;
+extern PlayerData g_playerData;
 extern int g_characterId; /* g_ccClass: PlayerDataProgressPrivate.h */
 extern const float lbl_806D866C,lbl_806D8670,lbl_806D8674,lbl_806D8678,lbl_806D867C,lbl_806D8680;
 extern int Scene_8015BF18_rodata_80368C84[];
-unsigned char IsCardValid(); unsigned char fn_801D5C88(PlayerDataRecord *,int);
+unsigned char IsCardValid(); unsigned char fn_801D5C88(PlayerData *,int);
 void SoundMgr_Play(int); void fn_80121210(); void fn_801426A0(void *,int,int);
 void GXDrawDone();
 void Sprite_CreateWithParams(void *,int,int,float,float,float,float,float,float);

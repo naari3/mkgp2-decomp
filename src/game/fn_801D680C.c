@@ -1,6 +1,6 @@
 #include "game/PlayerDataResetPrivate.h"
 extern int lbl_806D09C8;
-extern PlayerDataRecord g_playerData;
+extern PlayerData g_playerData;
 extern unsigned char lbl_806D12E4[3];
 extern unsigned char lbl_80598A60[];
 extern void PlayStats_IncAllCupsCleared3rdMilestone(void);
@@ -23,7 +23,7 @@ static inline int CompletionStage(void) {
     if (count == 8) stage = 2;
     return stage;
 }
-static inline unsigned char RankReached(PlayerDataRecord *p, int cc, int cup) {
+static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     int rank;
     if (cc < 0 || cc > 2) return 0;
     if (cup < 1 || cup >= 17) return 0;
@@ -32,7 +32,7 @@ static inline unsigned char RankReached(PlayerDataRecord *p, int cc, int cup) {
     if (rank >= 4) return 1;
     return 0;
 }
-static inline unsigned char AllCupsComplete(PlayerDataRecord *self, int cc) {
+static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     unsigned char all = 1;
     int cup;
     for (cup = 1; cup <= 8; cup++) {
@@ -40,10 +40,10 @@ static inline unsigned char AllCupsComplete(PlayerDataRecord *self, int cc) {
     }
     return all;
 }
-void fn_801D680C(PlayerDataRecord *self, int cup, int round, unsigned char update) {
+void fn_801D680C(PlayerData *self, int cup, int round, unsigned char update) {
     lbl_806D09C8 = -1;
     if (update) {
-        PlayerDataRecord old = *self;
+        PlayerData old = *self;
         int award = -1;
         int cc = g_ccClass;
         if (round <= 3) {

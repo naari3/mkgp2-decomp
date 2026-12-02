@@ -6075,7 +6075,9 @@
     "__ct__11TaskEntriesFv": "DoublyLinkedList_Init",
     "__vt__12TaskListBase": "lbl_804ECAC0",
     "__vt__12TaskListImpl": "lbl_804ECB44",
-    "Add__12TaskListBaseFP9PopupTaski": "fn_8020EDB4"
+    "Add__12TaskListBaseFP9PopupTaski": "fn_8020EDB4",
+    "@127": "@etb_8001A524",
+    "@128": "@eti_8002A08C"
   },
   "src/game/anon_80218B80.cpp": {
     "__nwa__FUl": "FUN_8003b120",
@@ -10950,8 +10952,8 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__dt__12SpriteHolderFv": "dtor_8015E8AC",
-    "@164": "@etb_8000F2F8",
-    "@165": "@eti_80025A00"
+    "@166": "@etb_8000F2F8",
+    "@167": "@eti_80025A00"
   },
   "src/game/mapeffect/EffectFA_Ctor.cpp": {
     "__ct__11MapEffectFAFv": "fn_8016FA50",

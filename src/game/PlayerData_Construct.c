@@ -26,7 +26,7 @@ extern int isJapanese(void);
 extern char *strcpy(char *, const char *);
 extern int rand(void);
 extern const char *PlayerData_Construct_data_8049B608[][2];
-extern PlayerDataRecord g_playerData;
+extern PlayerData g_playerData;
 extern int g_roundIndex;
 extern void fn_80209C88(void);
 extern void fn_80209AC4(int, int);

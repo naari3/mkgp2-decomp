@@ -19,7 +19,7 @@ struct clCSSceneCardBrowse : clSceneInterface {
     unsigned char active; char pad9[3];
     int state; float timer; int mode; int nextPage;
     unsigned char flag1c,flag1d; char pad1e[2];
-    PlayerDataRecord *player;
+    PlayerData *player;
     SelectDriver *driver; int resource;
     void *panel; SelectPanel *panel2;
     SelectBadge *badge; SelectPrompt *prompt; SelectItem *item,*extraItem;

@@ -530,7 +530,7 @@ extern "C" {
 /* ---- formerly game/Scene_8015AFCC.cpp ---- */
 
 extern "C" {
-extern PlayerDataRecord g_playerData;
+extern PlayerData g_playerData;
 extern const float lbl_806D8394,lbl_806D8398,lbl_806D839C;
 extern const float lbl_806D85D0,lbl_806D85D4,lbl_806D85D8,lbl_806D85DC,lbl_806D85E0;
 void fn_80121210(); void fn_8013DBF8();
@@ -563,14 +563,14 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     item = new SelectItem(0);
     character = (signed char)player->variant;
     card = ((unsigned char *)player)[0x19d];
-    track = player->prefix[0xc];
+    track = player->byte00C;
     if (character >= 13) character = 0;
     if (character < 0) character = 0;
     driver = new SelectDriver(character,1);
     extraItem = new SelectItem(1);
-    kind = player->prefix[0xd];
-    valueA = *(unsigned short *)&player->prefix[0xe];
-    valueB = *(unsigned short *)&player->prefix[0x10];
+    kind = player->item;
+    valueA = player->wins;
+    valueB = player->losses;
     hundredsA = (int)valueA / 100;
     tensA = ((int)valueA - hundredsA*100)/10;
     onesA = (int)valueA - (unsigned char)hundredsA*100 - (unsigned char)tensA*10;

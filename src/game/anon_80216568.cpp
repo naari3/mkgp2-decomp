@@ -193,10 +193,7 @@ typedef struct RankSlot {
     unsigned char active;
 } RankSlot;
 
-typedef struct PlayerData {
-    char pad00[0x48];
-    unsigned char cleared[32];
-} PlayerData;
+#include "game/types/PlayerData.h"
 
 extern "C" {
 
@@ -249,7 +246,7 @@ static inline int CourseClearIndex(int course, int reverse, int isLong) {
 }
 
 static inline unsigned char IsCourseCleared(int index) {
-    return g_playerData.cleared[index];
+    return g_playerData.completed[1][index];
 }
 
 int CalcEarnedCoins(void) {

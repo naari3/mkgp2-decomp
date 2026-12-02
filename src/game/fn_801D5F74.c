@@ -218,7 +218,7 @@ SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
     {47, 59, 48, -1, -1},
 };
 extern void PlayStats_OnAllItemsUnlocked_Stub(void);
-static inline int ExcludePairs(PlayerDataRecord *p, int n) {
+static inline int ExcludePairs(PlayerData *p, int n) {
     if (p->unlockFlags[0x3D] == 1 && p->unlockFlags[0x3E] == 1) n--;
     if (p->unlockFlags[0x3F] == 1 && p->unlockFlags[0x40] == 1) n--;
     if (p->unlockFlags[0x41] == 1 && p->unlockFlags[0x42] == 1) n--;
@@ -226,16 +226,16 @@ static inline int ExcludePairs(PlayerDataRecord *p, int n) {
     if (p->unlockFlags[0x64] == 1 && p->unlockFlags[0x65] == 1) n--;
     return n;
 }
-static inline int CountUnlocked(PlayerDataRecord *p) {
+static inline int CountUnlocked(PlayerData *p) {
     int n = 0, i;
     for (i = 0; i < 0x79; i++) if (p->unlockFlags[i] == 1) n++;
     return ExcludePairs(p, n);
 }
-static inline int CheckRemap(PlayerDataRecord *p, const UnlockRemap *r, int id) {
+static inline int CheckRemap(PlayerData *p, const UnlockRemap *r, int id) {
     if (r->baseId == id && p->extraFlags[r->flagIdx] == 1) return r->resultId;
     return -1;
 }
-static inline int Resolve(PlayerDataRecord *p, int idx) {
+static inline int Resolve(PlayerData *p, int idx) {
     const UnlockRemap *remap;
     int id, i, r;
     if (idx < 0 || (unsigned int)idx >= 0x79) return 0;
@@ -247,7 +247,7 @@ static inline int Resolve(PlayerDataRecord *p, int idx) {
     }
     return id;
 }
-void fn_801D5F74(PlayerDataRecord *p, int id, unsigned char select) {
+void fn_801D5F74(PlayerData *p, int id, unsigned char select) {
     int before = CountUnlocked(p);
     int flagIdx;
     int i;
@@ -263,11 +263,11 @@ void fn_801D5F74(PlayerDataRecord *p, int id, unsigned char select) {
     if (select == 1) {
         int after;
         for (i = 0; i < 0x79; i++) {
-            if (id == Resolve(p, i)) { p->prefix[0xD] = i; break; }
+            if (id == Resolve(p, i)) { p->item = i; break; }
         }
         after = CountUnlocked(p);
         if (before != after && after == ExcludePairs(p, 0x79)) {
-            p->pad124[0x1A8-0x124] = 1;
+            p->byte1A8 = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
     }

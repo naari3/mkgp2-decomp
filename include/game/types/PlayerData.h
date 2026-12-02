@@ -20,11 +20,10 @@ struct PlayerData {
     /* 0x01C */ int ccClass;
     /* 0x020 */ int character;
     /* 0x024 */ int kart;
-    /* 0x028 */ unsigned int w028[8];
-    /* 0x048 */ unsigned char cleared[32];
-    /* 0x068 */ unsigned int w068[16];
+    /* 0x028 */ unsigned char completed[2][32]; /* [cc - 1][index] */
+    /* 0x068 */ unsigned char visited[2][32];
     /* 0x0A8 */ unsigned char unlockFlags[0x79];
-    /* 0x121 */ unsigned char unk_121[0x69];
+    /* 0x121 */ unsigned char extraFlags[0x69];
     /* 0x18C */ int selected[3];
     /* 0x198 */ signed char cardVersion; /* 50 once the card has been written */
     /* 0x199 */ unsigned char b199;
