@@ -5,6 +5,7 @@
 /* ==== pool (tools/data2c.py) ==== */
 struct TestPage;
 struct CardCreateState;
+#include "game/types/PlayerData.h"
 struct ReadWritePage;
 typedef unsigned char (*CardRWStepFn)(void);
 #pragma cplusplus off
@@ -3614,7 +3615,7 @@ extern const char *CardCreate_Page_data_806CEF38[2];
 extern const char *CardCreate_Page_data_806CEF40[2];
 extern const char lbl_806D2D68[5];
 extern const char lbl_806D2DB0[2];
-extern unsigned char g_playerData_p12[];
+extern PlayerData g_playerData;
 void *Alloc(unsigned long size);
 void MemoryManager_TimedFree(void *p);
 int WrapInRange(int v, int lo, int hi);
@@ -3711,7 +3712,7 @@ coins = 0;
 } else {
 coins = st->coins * 100 - 1;
 }
-PlayerData_Construct(g_playerData_p12, st->character, st->cc[0], st->cc[1], st->cc[2],
+PlayerData_Construct(&g_playerData, st->character, st->cc[0], st->cc[1], st->cc[2],
 st->flag[0], st->flag[1], st->flag[2], lbl_803FBFD8[st->rank],
 coins, st->extra);
 card_save_trigger(0);
@@ -3796,12 +3797,8 @@ struct RenewCount {
 unsigned char remaining;
 unsigned char used;
 };
-struct RenewPlayerData {
-unsigned char pad0[0x198];
-RenewCount renew;
-};
 extern "C"{
-extern RenewPlayerData g_playerData;
+extern PlayerData g_playerData;
 
 
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
@@ -3907,7 +3904,7 @@ self->step = 0;
 self->failed = 0;
 }
 if (self->step == 4) {
-RenewCount *count = &g_playerData.renew;
+RenewCount *count = (RenewCount *)&g_playerData.b198;
 count->remaining = 50;
 count->used = 0;
 }
@@ -4522,7 +4519,7 @@ void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, 
 extern "C"{
 
 
-extern unsigned char g_playerData_p17[];
+extern PlayerData g_playerData;
 void PlayerData_ResetForFlow(void);
 void *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_IsRetryExhausted(void *card);
@@ -4668,16 +4665,16 @@ self->step = 0;
 self->failed = 0;
 }
 if (self->step == 4) {
-if (g_playerData_p17[0x199] != 0) {
+if (g_playerData.b199 != 0) {
 self->step = 0x10;
 self->error = 5;
 self->failed = 1;
 } else {
-g_playerData_p17[0x199] = 1;
+g_playerData.b199 = 1;
 }
 }
 if (self->step == 8) {
-g_playerData_p17[0x199] = 0;
+g_playerData.b199 = 0;
 }
 self->step ++;
 self->tick = CardDataTransfer_UI_data_803FDC98[self->step ].fn;
@@ -4797,7 +4794,7 @@ return (CardCheckData *)((char *)self->data + 0x64);
 extern "C"{
 
 
-extern unsigned char g_playerData_p18[];
+extern PlayerData g_playerData;
 void fn_801D7610(void *, int);
 void Backup_PublishShadowCopy_Inline(void);
 void *Sci2Card_Singleton_Get(void);
@@ -4905,7 +4902,7 @@ self->step = 1;
 self->blink = 0;
 self->tick = CardDataCheck_UI_data_803FDC58[self->step ].fn;
 self->error = 1;
-fn_801D7610(g_playerData_p18, 1);
+fn_801D7610(&g_playerData, 1);
 st = 1;
 card = Sci2Card_Singleton_Get();
 if (Sci2Card_IsRetryExhausted(card) == 1) {
@@ -4989,9 +4986,9 @@ DrawText(self->text, 0x54, 0xF0, 7, 1.0f, pool + 0x2064);
 break;
 case 5:
 case 6:
-if (g_playerData_p18[0x1A0]) {
+if (g_playerData.b1A0) {
 DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22BC);
-} else if (g_playerData_p18[0x199]) {
+} else if (g_playerData.b199) {
 DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22D8);
 } else {
 DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22F8);
