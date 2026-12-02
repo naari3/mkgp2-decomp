@@ -7,7 +7,7 @@ B75C group constructor matches native 1224B +108B EH+12B index directly using ex
 ## c3_n6_mapobj_20261105
 Source: Codex worker c3_n6_mapobj_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-CE1C: int mode = selection == 1 ? 1 : 0 with fn_80163804(int,int) removes selection callee-save, restores boolean conversion before reset calls and jump-table/data equality; residual mode r31 instead of r30 (2 instructions). Plain int assignment from comparison or bool both sink conversion and retain selection. DF00: declare right before left, and print-path point before node before i: 99.84694%; residual edited node r28 versus r29. Lifting node declaration and inline parameter helper do not change it.
+CE1C: int mode = selection == 1 ? 1 : 0 with clCSScenePlayDemo_Create(int,int) removes selection callee-save, restores boolean conversion before reset calls and jump-table/data equality; residual mode r31 instead of r30 (2 instructions). Plain int assignment from comparison or bool both sink conversion and retain selection. DF00: declare right before left, and print-path point before node before i: 99.84694%; residual edited node r28 versus r29. Lifting node declaration and inline parameter helper do not change it.
 
 ## c20_u25_20261108
 Source: Codex worker c20_u25_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 2116 B.

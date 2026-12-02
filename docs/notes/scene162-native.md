@@ -4,8 +4,8 @@ Source: Codex worker cxc_u1_scene162_20261105 (gpt-6.1-sol/medium) + coordinator
 
 ## Native (source-linked), 3 fn / 2760 B
 - SetLabels__19clCSPartsYNWindowNRFv (1160 B, game/Scene_8016303C.cpp): needs `mw_version="GC/2.7"` + `restrict` self + literal `1.0f`; its early interleaved loads/prologue distinguish it from nearby GC/1.3.2 matches.
-- fn_801638B4 (948 B): int-return unref helper — `unsigned char permanent = (refs == (unsigned short)-1); if (permanent) return permanent; return refs-- == 0;`.
-- fn_80163C68 (652 B): canonical DemoKartScene.h plus a private int-alpha declaration for fn_80181790.
+- DemoRace_Destroy (948 B): int-return unref helper — `unsigned char permanent = (refs == (unsigned short)-1); if (permanent) return permanent; return refs-- == 0;`.
+- DemoRace_Draw (652 B): canonical DemoKartScene.h plus a private int-alpha declaration for fn_80181790.
 
 ## Honest NonMatching drafts
 - Poll__19clCSPartsYNWindowNRFv 99.82 %: credit-tick predicate must be `credits <= 0` (not `== 0`); six remaining r30/r31 operands did not move with a real member conversion.

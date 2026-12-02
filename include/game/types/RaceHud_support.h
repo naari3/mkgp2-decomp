@@ -4,7 +4,7 @@
 #include "game/types/PlayerData.h"
 /* sdata symbols referenced from asm */
 extern unsigned char lbl_806CF810[8];
-extern unsigned char CSSceneGetTitle_8014ADB4_data_806CF818[8];
+extern unsigned char clCSSceneAccolade_data_806CF818[8];
 extern unsigned char lbl_806D7CC0[4];
 extern unsigned char lbl_806D7E8C[7];
 /*
@@ -239,7 +239,7 @@ extern unsigned int lbl_806D7D44;
 extern unsigned int lbl_806D7D48;
 extern const float lbl_806D7D4C;
 extern const float lbl_806D7D50;
-extern const float RaceHud_80147470_rodata_80362858[6];
+extern const float clCSResultChallenge_rodata_80362858[6];
 extern unsigned int __vt__12clCSResultGP[];
 extern void __ct__13clCSPartsGoalFPvi();
 extern void __ct__19clCSPartsResultRankFv();
@@ -290,7 +290,7 @@ extern unsigned int lbl_806D7E10;
 extern unsigned int lbl_806D7E14;
 extern unsigned int lbl_806D7E18;
 extern unsigned int lbl_806D7E1C;
-extern char RaceHud_80147470_rodata_803628A8[];
+extern char clCSResultChallenge_rodata_803628A8[];
 extern void HSD_StateInvalidate();
 extern void fn_8011FAB8();
 extern void PreviewModel_RenderLayer();
@@ -307,7 +307,7 @@ extern const float lbl_806D7E30;
 extern unsigned int lbl_806D7E34;
 extern unsigned int lbl_806D7E38;
 extern unsigned int lbl_806D7E3C;
-extern unsigned int CSSceneGetTitle_8014ADB4_rodata_80362D90[];
+extern unsigned int clCSSceneAccolade_rodata_80362D90[];
 void ClSound_PlayBgmStream(int slot, int id);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
@@ -350,7 +350,7 @@ extern unsigned int lbl_806D7E84;
 extern unsigned int lbl_806D7E88;
 extern unsigned int lbl_806D7E94;
 extern unsigned int lbl_806D7E98;
-extern unsigned int CSSceneGetTitle_8014ADB4_data_8048F0FC[];
+extern unsigned int clCSSceneAccolade_data_8048F0FC[];
 int Item_GetDescriptorFieldC(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
@@ -428,7 +428,7 @@ int fn_80147530(char *self);
 void fn_80147574(char *self, int v);
 HudPanel *__dt__17clCSPartsYNWindowFv(HudPanel *self, short flag);
 void fn_80147778(void);
-void fn_801477BC(void);
+void clCSResultChallenge_Load(void);
 void fn_801478B0(StepHolder *self);
 #ifdef NON_MATCHING
 extern "C" void fn_80147900(HudResSet *set);

@@ -1380,7 +1380,7 @@ VObject *fn_80160238();
 VObject *fn_80162C3C();
 VObject *fn_8015BE44();
 VObject *fn_8015CB5C(int);
-VObject *fn_80163804(int,int);
+VObject *clCSScenePlayDemo_Create(int,int);
 VObject *fn_80165C04(int,int);
 void clMnLabelManager_Load(int);
 void clMnLabel_Add(int);
@@ -1501,7 +1501,7 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
             mode = selection == 1 ? 1 : 0;
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
-            SetScene(fn_80163804(lbl_806D1648, mode));
+            SetScene(clCSScenePlayDemo_Create(lbl_806D1648, mode));
             break;
         }
         }

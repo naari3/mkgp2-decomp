@@ -408,7 +408,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `&t[0]`, a local pointer, a `[1][5]` table passed as `t[0]`: 2 lines.
   PodiumPose ctor: struct copies or member copies (const or not) are 10
   lines; reading all six floats into locals first is 12.
-  Scene_801636B4 fn_80164614: plain `demoEntries[index].character` (also
+  Scene_801636B4 DemoRace_Init: plain `demoEntries[index].character` (also
   non-static or extern "C" table) keeps the value across the call (16
   lines); a `const DemoEntry163 *e` / reference gives 5 lines: the value is
   kept in r27 where the target reloads `lwzx` three times off a saved base.
@@ -1278,7 +1278,7 @@ Tried without result this round:
   repeated load. Side effect to expect: the unit's `@N` names shift
   (tools/extab_user_renames.json), main.dol fails with identical sections
   until they are renumbered.
-  clCSScenePlayDemo fn_80164614 volatile character read (LANDED, marker
+  clCSScenePlayDemo DemoRace_Init volatile character read (LANDED, marker
   removed): the sequence is a local (`int sequence = VSMode_Seed...(0,
   demoEntries[index].character, 5); RaceSlot_InitSlot(sequence, 0,
   demoEntries[index].character, 1, 0);`). Nested, the right-to-left

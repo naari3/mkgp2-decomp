@@ -3,10 +3,10 @@
 #include "game/types/CarObjectView.h"
 namespace DeleteView {
 #include "game/types/clCSPlayDemoDeleteView.h"
-extern "C" LoaderDelete162 *fn_801638B4(LoaderDelete162 *, short);
+extern "C" LoaderDelete162 *DemoRace_Destroy(LoaderDelete162 *, short);
 }
-extern "C" int fn_80163EF4(LoaderTick163 *);
-extern "C" void fn_80163C68(LoaderDraw *);
+extern "C" int DemoRace_Tick(LoaderTick163 *);
+extern "C" void DemoRace_Draw(LoaderDraw *);
 #include "game/types/arg_order.h"
 
 // Course demo speed curves, followed by the replay configuration pool.
@@ -85,28 +85,28 @@ static inline void CapTime(float limit, float &value) { if (value > limit) value
 void clCSScenePlayDemo::PrintClassName() { DebugPrintf("clSceneInterface"); }
 
 void clCSScenePlayDemo::Draw() {
-    if (!done && loader) fn_80163C68((LoaderDraw *)loader);
+    if (!done && loader) DemoRace_Draw((LoaderDraw *)loader);
 }
 
 void clCSScenePlayDemo::Update() {
     if (!done && loader) {
-        if ((unsigned char)fn_80163EF4((LoaderTick163 *)loader) == 1) done = 1;
+        if ((unsigned char)DemoRace_Tick((LoaderTick163 *)loader) == 1) done = 1;
     }
 }
 
 clCSScenePlayDemo::~clCSScenePlayDemo() {
     SetCourseScene3D(0);
-    if (loader) DeleteView::fn_801638B4((DeleteView::LoaderDelete162 *)loader, 1);
+    if (loader) DeleteView::DemoRace_Destroy((DeleteView::LoaderDelete162 *)loader, 1);
 }
 
 void clCSScenePlayDemo::Destroy() { delete this; }
 
-extern "C" clCSScenePlayDemo *fn_80163804(void *desc, void *arg) {
+extern "C" clCSScenePlayDemo *clCSScenePlayDemo_Create(void *desc, void *arg) {
     return new clCSScenePlayDemo(desc, arg);
 }
 
 namespace DeleteView {
-extern "C" LoaderDelete162 *fn_801638B4(LoaderDelete162 *s, short flag) {
+extern "C" LoaderDelete162 *DemoRace_Destroy(LoaderDelete162 *s, short flag) {
     if (s) {
         if (s->trace == 1 && s->traceTime <= lbl_806D88F0) {
             DebugPrintf(lbl_80369C94);
@@ -181,7 +181,7 @@ extern "C" LoaderDelete162 *fn_801638B4(LoaderDelete162 *s, short flag) {
 }
 }
 
-extern "C" void fn_80163C68(LoaderDraw *s) {
+extern "C" void DemoRace_Draw(LoaderDraw *s) {
     if (s->done != 1 && s->ready) {
         if (s->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(GetDrawMan());
@@ -230,7 +230,7 @@ extern "C" void fn_80163C68(LoaderDraw *s) {
     }
 }
 
-extern "C" int fn_80163EF4(LoaderTick163 *s) {
+extern "C" int DemoRace_Tick(LoaderTick163 *s) {
     if (s->done || s->time <= 0.0f) {
         s->done = 1;
         return 1;
@@ -348,7 +348,7 @@ extern "C" int fn_80163EF4(LoaderTick163 *s) {
     return 0;
 }
 
-extern "C" LoaderInit163 *fn_80164614(LoaderInit163 *s, int index, int record) {
+extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record) {
     fn_80121210();
     DrawManager_GetOrCreate();
     fn_801E93A0();

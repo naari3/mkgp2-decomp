@@ -6299,7 +6299,7 @@
     "__dt__11clMenuInputFv": "SmallObj_Dtor_VtableA",
     "__dt__26teSingleton<11clMenuInput>Fv": "SmallObj_Dtor_VtableB",
     "__dt__9clACameraFv": "clACamera_Dtor_WC",
-    "__RTTI__16clSceneInterface": "Scene_8014E0C4_data_806CF830",
+    "__RTTI__16clSceneInterface": "clCSSceneAttract_data_806CF830",
     "__RTTI__Q216clCSSceneAttract15clTaskInterface": "data_8048FE08_data_806CF840",
     "__RTTI__26teSingleton<11clMenuInput>": "data_8048FE08_data_806CF868",
     "__RTTI__8clCamera": "data_8048FE08_data_806CF878",
@@ -11052,9 +11052,9 @@
     "__dt__12TripleHolderFv": "fn_8014D2B0",
     "__ct__11PreviewPartFPvUc": "__ct__9clCSModelFPvUc",
     "__RTTI__16clSceneInterface": "extern:lbl_806CF810",
-    "__RTTI__17clCSSceneGetTitle": "extern:CSSceneGetTitle_8014ADB4_data_806CF818",
+    "__RTTI__17clCSSceneGetTitle": "extern:clCSSceneAccolade_data_806CF818",
     "__dynamic_cast": "fn_80271340",
-    "...rodata.0": "CSSceneGetTitle_8014ADB4_rodata_80362D90",
+    "...rodata.0": "clCSSceneAccolade_rodata_80362D90",
     "@77": "global:lbl_80363C90",
     "@79": "global:lbl_80363CA4",
     "@78": "extern:sdata_806CF750_data_8048F0F0",
@@ -12543,7 +12543,7 @@
     "@252": "global:sdata_806CF750_data_8048F07C",
     "@555": "global:sdata_806CF750_data_8048F0A8",
     "@554": "global:sdata_806CF750_data_8048F0B4",
-    "taRankCurve": "RaceHud_80147470_rodata_803628A8"
+    "taRankCurve": "clCSResultChallenge_rodata_803628A8"
   },
   "src/game/objview/clMRLightHouse.cpp": {
     "__nw__FUl": "Alloc",
@@ -13561,7 +13561,7 @@
     "@426": "@eti_80025C70"
   },
   "src/game/clCSPartsPlayDemo.cpp": {
-    "__ct__12CourseLoaderFPvi": "fn_80164614",
+    "__ct__12CourseLoaderFPvi": "DemoRace_Init",
     "@41": "extern:lbl_80369C5C",
     "@43": "extern:lbl_80369C70",
     "@42": "sdata_806CF750_data_80490DA0",
@@ -13614,7 +13614,7 @@
     "__ct__12Collision163Fv": "fn_802090A8",
     "__ct__5AI163FPvPvi": "AI_SystemInit",
     "__ct__9Select163Fii": "ItemSelect_Init",
-    "__ct__17CourseLoaderSceneFPvPv": "fn_80164614",
+    "__ct__17CourseLoaderSceneFPvPv": "DemoRace_Init",
     "__RTTI__16clSceneInterface": "data_80490DEC_data_806CF980"
   },
   "src/game/clEnemyItemDegu.cpp": {
@@ -13728,7 +13728,7 @@
     "fn_8015CB5C__5view0Fi": "fn_8015CB5C",
     "OperationClock_Commit__5view0Fv": "OperationClock_Commit",
     "RaceFlow_ResetState_FullColdInit__5view0Fv": "RaceFlow_ResetState_FullColdInit",
-    "fn_80163804__5view0Fii": "fn_80163804",
+    "clCSScenePlayDemo_Create__5view0Fii": "clCSScenePlayDemo_Create",
     "SetReverseRoundFlag__5view0Fi": "SetReverseRoundFlag",
     "fn_80165C04__5view0Fii": "fn_80165C04",
     "fn_8017CE1C__5view0Fiiiii": "fn_8017CE1C",

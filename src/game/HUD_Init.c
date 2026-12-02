@@ -10,7 +10,7 @@ void operator delete(void *);
 extern "C" {
 void DoublyLinkedList_Init(void *list);
 void *memset(void *destination, int value, unsigned long size);
-void fn_801477BC(void);
+void clCSResultChallenge_Load(void);
 void fn_80149CD8(void);
 void Preload__12clTimeupDispFv(void);
 void fn_80215708(void);
@@ -71,7 +71,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
         clStartGo_Load();
         fn_80217E9C();
         fn_8021819C();
-        fn_801477BC();
+        clCSResultChallenge_Load();
     } else {
         clStartNum_Load();
         clStartGo_Load();

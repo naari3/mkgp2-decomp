@@ -3,13 +3,13 @@
 /*
  * 0x8014ADB4..0x8014CE74: clCSSceneGetTitle (rank board / prize panel) result-screen
  * controller. Split out of RaceHud_80147470.cpp because this TU owns the pooled
- * .rodata 0x80362D90..0x80363D30 (anchor CSSceneGetTitle_8014ADB4_rodata_80362D90).
+ * .rodata 0x80362D90..0x80363D30 (anchor clCSSceneAccolade_rodata_80362D90).
  */
 
 /* sdata symbols referenced from asm */
 #include "game/types/size_t.h"
 extern unsigned char lbl_806CF810[8];
-extern unsigned char CSSceneGetTitle_8014ADB4_data_806CF818[8];
+extern unsigned char clCSSceneAccolade_data_806CF818[8];
 extern unsigned char lbl_806D7CC0[4];
 extern unsigned char lbl_806D7E8C[7];
 /*
@@ -224,7 +224,7 @@ extern unsigned int lbl_806D7D44;
 extern unsigned int lbl_806D7D48;
 extern const float lbl_806D7D4C;
 extern const float lbl_806D7D50;
-extern const float RaceHud_80147470_rodata_80362858[6];
+extern const float clCSResultChallenge_rodata_80362858[6];
 extern unsigned int __vt__12clCSResultGP[];
 extern void __ct__13clCSPartsGoalFPvi();
 extern void __ct__19clCSPartsResultRankFv();
@@ -312,7 +312,7 @@ extern unsigned int lbl_806D7E10;
 extern unsigned int lbl_806D7E14;
 extern unsigned int lbl_806D7E18;
 extern unsigned int lbl_806D7E1C;
-extern char RaceHud_80147470_rodata_803628A8[];
+extern char clCSResultChallenge_rodata_803628A8[];
 extern void HSD_StateInvalidate(int n);
 extern void fn_8011FAB8(void);
 extern void PreviewModel_RenderLayer(int i);
@@ -336,7 +336,7 @@ extern const float lbl_806D7E30;
 extern unsigned int lbl_806D7E34;
 extern unsigned int lbl_806D7E38;
 extern unsigned int lbl_806D7E3C;
-extern const unsigned int CSSceneGetTitle_8014ADB4_rodata_80362D90[];
+extern const unsigned int clCSSceneAccolade_rodata_80362D90[];
 void ClSound_PlayBgmStream(int slot, int id);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
@@ -386,7 +386,7 @@ extern unsigned int lbl_806D7E84;
 extern unsigned int lbl_806D7E88;
 extern unsigned int lbl_806D7E94;
 extern unsigned int lbl_806D7E98;
-extern unsigned int CSSceneGetTitle_8014ADB4_data_8048F0FC[];
+extern unsigned int clCSSceneAccolade_data_8048F0FC[];
 int Item_GetDescriptorFieldC(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
@@ -462,7 +462,7 @@ int fn_80147530(char *self);
 void fn_80147574(char *self, int v);
 HudPanel *__dt__17clCSPartsYNWindowFv(HudPanel *self, short flag);
 void fn_80147778(void);
-void fn_801477BC(void);
+void clCSResultChallenge_Load(void);
 void fn_801478B0(StepHolder *self);
 void fn_80147900(struct HudResSet *o);
 void fn_80147AF4(void);
@@ -620,7 +620,7 @@ struct RankVec2 {
     float x, y;
 };
 
-extern "C" const unsigned int CSSceneGetTitle_8014ADB4_rodata_80362D90[300] = {
+extern "C" const unsigned int clCSSceneAccolade_rodata_80362D90[300] = {
     0x00000060, 0x000000FF, 0x00000000, 0x000000C8, 0x00000040, 0x00000000, 0x00000000, 0x00000060,
     0x000000FF, 0x00000000, 0x00000060, 0x000000FF, 0x00000000, 0x00000060, 0x000000FF, 0x00000000,
     0x00000060, 0x000000FF, 0x00000000, 0x00000060, 0x000000FF, 0x00000000, 0x00000060, 0x000000FF,
@@ -1079,9 +1079,9 @@ extern "C" void fn_8014D4B8(RunnerOwner *o) {
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s) {
-    float *scale = (float *)((char *)CSSceneGetTitle_8014ADB4_rodata_80362D90 + 0xEB8);
-    PartVec *pos = (PartVec *)((char *)CSSceneGetTitle_8014ADB4_rodata_80362D90 + 0xE70);
-    PartVec *rot = (PartVec *)((char *)CSSceneGetTitle_8014ADB4_rodata_80362D90 + 0xE94);
+    float *scale = (float *)((char *)clCSSceneAccolade_rodata_80362D90 + 0xEB8);
+    PartVec *pos = (PartVec *)((char *)clCSSceneAccolade_rodata_80362D90 + 0xE70);
+    PartVec *rot = (PartVec *)((char *)clCSSceneAccolade_rodata_80362D90 + 0xE94);
     TripleHolder *c = h;
     float k;
     int i;
@@ -1502,9 +1502,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     if (name[0] != 0) {
         TexMgr_Init(&tm);
         if (!isJapanese()) {
-            TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)CSSceneGetTitle_8014ADB4_data_8048F0FC)[2], name, ((const char **)CSSceneGetTitle_8014ADB4_data_8048F0FC)[3]);
+            TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)clCSSceneAccolade_data_8048F0FC)[2], name, ((const char **)clCSSceneAccolade_data_8048F0FC)[3]);
         } else {
-            TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)CSSceneGetTitle_8014ADB4_data_8048F0FC)[0], name, ((const char **)CSSceneGetTitle_8014ADB4_data_8048F0FC)[1]);
+            TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)clCSSceneAccolade_data_8048F0FC)[0], name, ((const char **)clCSSceneAccolade_data_8048F0FC)[1]);
         }
         tm.visible = 1;
         fn_801F93EC(&tm, FK(lbl_806D7E94), FK(lbl_806D7E98));

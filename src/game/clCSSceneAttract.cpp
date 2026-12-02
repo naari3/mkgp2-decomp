@@ -448,7 +448,7 @@ void clRom_PurgeAll(void);
 void ReleaseResource(int id);
 void fn_80169C44(void);
 void fn_801933D0(int a);
-extern struct StatusInfo *Scene_8014E0C4_bss_806D1580;
+extern struct StatusInfo *clCSSceneAttract_bss_806D1580;
 void InitRumbleController(int on);
 unsigned char PreloadResource(int id);
 void SetLocalPcbRole(int role);
@@ -458,7 +458,7 @@ extern unsigned char lbl_806D12E2;
 extern int lbl_80598A60[];
 extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
-extern const char *Scene_8014E0C4_data_8048FD50[];
+extern const char *clCSSceneAttract_data_8048FD50[];
 void Sprite_Destroy(void *s, int flag);
 void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
 extern unsigned int lbl_806D80A8;
@@ -1164,7 +1164,7 @@ struct TextPanelIds {
 #include "src/game/clCSSceneAttract_rodata.inc"
 
 /* .sdata 0x806CF828: the two joints clCSPartsExplain hides. */
-extern "C" const char *Scene_8014E0C4_data_806CF828[2] = {
+extern "C" const char *clCSSceneAttract_data_806CF828[2] = {
     lbl_80364BA8, sdata_806CF750_rodata_80364BC4,
 };
 
@@ -1180,11 +1180,11 @@ extern const char lbl_806D8058[];
 
 #pragma push
 #pragma force_active on
-static const char *Scene_8014E0C4_data_8048F178[12] = {
+static const char *clCSSceneAttract_data_8048F178[12] = {
     lbl_803643DC, lbl_803643F0, lbl_80364404, lbl_80364418, lbl_8036442C, lbl_80364440, lbl_80364454, lbl_80364468, lbl_8036447C, lbl_80364490, lbl_803644A8, lbl_803644BC,
 };
 
-static const char *Scene_8014E0C4_data_8048F1A8[6] = {
+static const char *clCSSceneAttract_data_8048F1A8[6] = {
     lbl_80364B28, lbl_80364B3C, lbl_80364B50, lbl_80364B64, lbl_80364B78, lbl_80364B90,
 };
 
@@ -1345,7 +1345,7 @@ static RaceScriptEntry lbl_8048F9B8[46] = {
     {0x14, 0x78, 0, 0x2F, 0},
 };
 
-extern const char *Scene_8014E0C4_data_8048FD50[15] = {
+extern const char *clCSSceneAttract_data_8048FD50[15] = {
     lbl_80367438, lbl_806D8020, lbl_806D8028, lbl_806D8030, lbl_806D8038, lbl_806D8040, lbl_806D8048, lbl_806D8050, lbl_80367444, lbl_80367454, lbl_80367464, lbl_80367470, lbl_8036747C, lbl_806D8058, 0,
 };
 
@@ -1607,7 +1607,7 @@ static inline void *SprCache_Get(SprList *cache, unsigned int key) {
         SprCacheVal v;
         v.key = key;
         v.ref = 1;
-        v.res = new SprRes((char *)Scene_8014E0C4_data_8048F178[key]);
+        v.res = new SprRes((char *)clCSSceneAttract_data_8048F178[key]);
         SprCache_Insert(cache, &v);
         return v.res;
     }
@@ -1681,7 +1681,7 @@ public:
 
     void Preload(unsigned int i) {
         if (i < 80) {
-            SprCache_Get(&cache, Scene_8014E0C4_rodata_803644D0[i].key);
+            SprCache_Get(&cache, clCSSceneAttract_rodata_803644D0[i].key);
         }
     }
 };
@@ -1999,7 +1999,7 @@ struct StatusEntry {
     int pad;
 };
 
-#define STATUS_TABLE ((const StatusEntry *)Scene_8014E0C4_rodata_80367488)
+#define STATUS_TABLE ((const StatusEntry *)clCSSceneAttract_rodata_80367488)
 
 
 
@@ -2656,7 +2656,7 @@ static inline void SprScene_Sweep(clCSPartsSales *self, SprNodeBase *&e) {
 static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     int i;
     for (i = 0; i < 6; i++) {
-        self->jobjs[i] = ResolveJointByName(self->obj20, ((char **)Scene_8014E0C4_data_8048F1A8)[i]);
+        self->jobjs[i] = ResolveJointByName(self->obj20, ((char **)clCSSceneAttract_data_8048F1A8)[i]);
         if (self->jobjs[i] != 0) {
             PSMTXCopy(JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
             if (self->hidden[i]) {
@@ -3069,7 +3069,7 @@ inline void clCSPartsExplain::Update() {
 
     for (i = 0; i < 2; i++) {
         ItemEffectBus_SnapshotAndFullReset(((KartDriver *)this->objs[i]->robj)->itemBus);
-        this->jobjs[i] = ResolveJointByName(this->obj20, (char *)Scene_8014E0C4_data_806CF828[i]);
+        this->jobjs[i] = ResolveJointByName(this->obj20, (char *)clCSSceneAttract_data_806CF828[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
             JObjSetupMatrix(jobj);
@@ -3396,8 +3396,8 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
     if (id >= 80) {
         return;
     }
-    hw = sx * (0.5f * Scene_8014E0C4_rodata_803644D0[id].w);
-    hh = sy * (0.5f * Scene_8014E0C4_rodata_803644D0[id].h);
+    hw = sx * (0.5f * clCSSceneAttract_rodata_803644D0[id].w);
+    hh = sy * (0.5f * clCSSceneAttract_rodata_803644D0[id].h);
     if (rot != 0.0f) {
         float s = LookupSin(rot);
         float c = LookupCos(rot);
@@ -3415,7 +3415,7 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
     if (x - hw > 640.0f || x + hw < 0.0f || y - hh > 480.0f || x + hw < 0.0f) {
         return;
     }
-    e = (SprEntry *)&Scene_8014E0C4_rodata_803644D0[id];
+    e = (SprEntry *)&clCSSceneAttract_rodata_803644D0[id];
     res = SprCache_Get(&cache, e->key);
     if (res == 0) {
         return;
@@ -4025,9 +4025,9 @@ inline void clCSPartsRanking::Update() {
     fn_801698B4(0, 0x865, 0, 320.0f, 45.0f);
     fn_801698B4(0, course + 0x76C, 0, 110.0f + x0, 60.0f);
     if (isJapanese() == 1) {
-        fn_80168A4C(0, (const char *)Scene_8014E0C4_rodata_803677B0, 318.0f + x1, 43.0f);
+        fn_80168A4C(0, (const char *)clCSSceneAttract_rodata_803677B0, 318.0f + x1, 43.0f);
     } else {
-        fn_80168A4C(0, (const char *)Scene_8014E0C4_rodata_803677C8, 318.0f + x1, 43.0f);
+        fn_80168A4C(0, (const char *)clCSSceneAttract_rodata_803677C8, 318.0f + x1, 43.0f);
     }
     fn_801698B4(0, 0x76A, 0, 320.0f + x0, 137.0f);
     fn_801698B4(0, course * 2 + 0x750, 0, 144.0f + x0, 127.0f);
@@ -4289,12 +4289,12 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         PSMTXIdentity(mtx[i]);
         uv[i].u = lbl_806D8064;
         uv[i].v = lbl_806D8064;
-        if (Scene_8014E0C4_rodata_80367200[i].enabled) {
+        if (clCSSceneAttract_rodata_80367200[i].enabled) {
             drivers[i] = new RaceDriver;
             if (drivers[i] != 0) {
-                KartDriver_Init(drivers[i], 0, Scene_8014E0C4_rodata_80367200[i].character, mtx[i], i, 0, 0);
+                KartDriver_Init(drivers[i], 0, clCSSceneAttract_rodata_80367200[i].character, mtx[i], i, 0, 0);
             }
-            effects[i] = new RaceTornado(0, drivers[i], Scene_8014E0C4_rodata_80367200[i].character, 1, lbl_806D8064, lbl_806D8064, lbl_806D8064);
+            effects[i] = new RaceTornado(0, drivers[i], clCSSceneAttract_rodata_80367200[i].character, 1, lbl_806D8064, lbl_806D8064, lbl_806D8064);
             TireEffect_ResetSpin(effects[i], lbl_806D8064, lbl_806D8068);
             if (i == 0) {
                 g_playerRenderObj = (unsigned int)drivers[i];
@@ -4336,7 +4336,7 @@ void clCSPartsSales2::Update() {
     if (!this->done) {
         this->timer++;
     }
-    if (Scene_8014E0C4_rodata_80366EF0[this->mode].time <= this->timer) {
+    if (clCSSceneAttract_rodata_80366EF0[this->mode].time <= this->timer) {
         if (this->started == 0) {
             int next = this->mode + 1;
             if (next < 21) {
@@ -4384,16 +4384,16 @@ void clCSPartsSales2::Update() {
         }
     }
     {
-        int k = Scene_8014E0C4_rodata_80366EF0[this->mode].f10 * 3;
+        int k = clCSSceneAttract_rodata_80366EF0[this->mode].f10 * 3;
         fn_8002CFB8(lbl_806D7F70[k], lbl_806D7F70[k + 1], lbl_806D7F70[k + 2], 0);
     }
     {
         int next = this->mode + 1;
-        if (next < 21 && Scene_8014E0C4_rodata_80366EF0[this->mode].time - 15 <= this->timer) {
+        if (next < 21 && clCSSceneAttract_rodata_80366EF0[this->mode].time - 15 <= this->timer) {
             ((void (*)(RaceScene *, int))RaceScene_LoadModeModel)((RaceScene *)this, next);
         }
     }
-    if (Scene_8014E0C4_rodata_80366EF0[this->mode].id != -1) {
+    if (clCSSceneAttract_rodata_80366EF0[this->mode].id != -1) {
         if (this->objs[this->mode] != 0) {
             CamAnim_SetFrame((CourseCamAnim *)this->objs[this->mode], (float)this->timer);
             CamAnim_Tick((CourseCamAnim *)this->objs[this->mode]);
@@ -4513,7 +4513,7 @@ void clCSPartsSales2::Update() {
             if (this->drivers[i] != 0) {
                 void *jobj = 0;
                 if (this->models[this->mode] != 0) {
-                    jobj = ResolveJointByName(this->models[this->mode], (char *)Scene_8014E0C4_rodata_80367200[i].joint);
+                    jobj = ResolveJointByName(this->models[this->mode], (char *)clCSSceneAttract_rodata_80367200[i].joint);
                 }
                 if (jobj != 0) {
                     float yaw0;
@@ -4529,7 +4529,7 @@ void clCSPartsSales2::Update() {
                     dist = fn_800D3184(&from, &to);
                     RenderObj_ItemStateMachine_Timed(this->drivers[i], 0, BuildOrientationFromYaw(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
                     col = 0;
-                    if (this->timer < Scene_8014E0C4_rodata_80366EF0[this->mode].fC) {
+                    if (this->timer < clCSSceneAttract_rodata_80366EF0[this->mode].fC) {
                         col = 0x20;
                     }
                     TornadoEffect_SetScalePairB0BC(this->effects[i], 0.0f, 1.0f);
@@ -4623,11 +4623,11 @@ void clCSPartsSales2::Draw() {
             unsigned char wave;
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
             LObjList_ApplyForCObj(this->lists[this->mode]);
-            if (Scene_8014E0C4_rodata_80366EF0[this->mode].transparent) {
+            if (clCSSceneAttract_rodata_80366EF0[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
             }
             CObj_DebugVizPathFlush(this->objs[this->mode]);
-            if (this->env != 0 && Scene_8014E0C4_rodata_80366EF0[this->mode].env) {
+            if (this->env != 0 && clCSSceneAttract_rodata_80366EF0[this->mode].env) {
                 CourseEnvironment_RenderObjects_Timed(this->env);
                 Subsystem36c_DispatchPass2_Timed(this->env);
             }
@@ -4823,7 +4823,7 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
         }
         break;
     case 5: {
-        const RaceKartDescR *k = Scene_8014E0C4_rodata_80367200;
+        const RaceKartDescR *k = clCSSceneAttract_rodata_80367200;
         for (i = 0; i < 11; i++) {
             if (arg == (int)k[i].character) {
                 self->drivers[i] = new KartDrv;
@@ -4875,10 +4875,10 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
 extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
     const char *path;
 
-    if (Scene_8014E0C4_rodata_80366EF0[mode].id == -1) {
+    if (clCSSceneAttract_rodata_80366EF0[mode].id == -1) {
         return;
     }
-    path = ((const char *const *)&Scene_8014E0C4_rodata_80364368)[Scene_8014E0C4_rodata_80366EF0[mode].id];
+    path = ((const char *const *)&clCSSceneAttract_rodata_80364368)[clCSSceneAttract_rodata_80366EF0[mode].id];
     LoadCam_(self, mode, path);
     if (self->lists[mode] == 0) {
         self->lists[mode] = new SceneCacheModel(path, 1);
@@ -4891,7 +4891,7 @@ extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
         if (self->models[mode] != 0) {
             clNormal3D_Exec(self->models[mode]);
         }
-        if (Scene_8014E0C4_rodata_80366EF0[mode].id == 0x15) {
+        if (clCSSceneAttract_rodata_80366EF0[mode].id == 0x15) {
             ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)lbl_80367668), 0x10);
             ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)lbl_8036767C), 0x10);
             ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)lbl_80367690), 0x10);
@@ -5207,11 +5207,11 @@ extern "C" void *fn_8014F6A4(void) {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 extern "C" void fn_8014F5E0(void) {
-    if (Scene_8014E0C4_bss_806D1580 != 0) {
-        OverlayText(1, 1, 2, lbl_80367628, Scene_8014E0C4_bss_806D1580->f14);
-        OverlayText(1, 1, 3, lbl_80367638, Scene_8014E0C4_bss_806D1580->fC);
-        OverlayText(1, 1, 4, lbl_80367648, Scene_8014E0C4_bss_806D1580->f10);
-        OverlayText(1, 1, 5, lbl_80367658, Scene_8014E0C4_data_8048FD50[Scene_8014E0C4_bss_806D1580->f10]);
+    if (clCSSceneAttract_bss_806D1580 != 0) {
+        OverlayText(1, 1, 2, lbl_80367628, clCSSceneAttract_bss_806D1580->f14);
+        OverlayText(1, 1, 3, lbl_80367638, clCSSceneAttract_bss_806D1580->fC);
+        OverlayText(1, 1, 4, lbl_80367648, clCSSceneAttract_bss_806D1580->f10);
+        OverlayText(1, 1, 5, lbl_80367658, clCSSceneAttract_data_8048FD50[clCSSceneAttract_bss_806D1580->f10]);
     }
 }
 #pragma use_lmw_stmw off
@@ -5266,7 +5266,7 @@ clCSSceneAttract::clCSSceneAttract() {
     SetResourceLoadingFlag(0);
     lbl_806D117C = CreditMgr_GetCreditCount(0) <= 0;
     CreditMgr_SetActiveSlot(0);
-    Scene_8014E0C4_bss_806D1580 = (StatusInfo *)this;
+    clCSSceneAttract_bss_806D1580 = (StatusInfo *)this;
     fn_801933D0(1);
     FlowCoinDisplay_Show(0);
     PreloadResource(0x1553);
@@ -5284,7 +5284,7 @@ clCSSceneAttract::~clCSSceneAttract() {
     }
     FlowCoinDisplay_Show(0);
     CreditMgr_SetActiveSlot(0);
-    Scene_8014E0C4_bss_806D1580 = 0;
+    clCSSceneAttract_bss_806D1580 = 0;
     fn_801933D0(0);
     fn_8002CFB8(0, 0, 0, 0xFF);
     fn_801699D8(0, 0);
@@ -5518,7 +5518,7 @@ void clCSSceneAttract::Draw() {
             }
         }
         fn_8011F994(0);
-        if (Scene_8014E0C4_rodata_80367488[index].on) {
+        if (clCSSceneAttract_rodata_80367488[index].on) {
             float s = LUT_Sin12Bit(Saturate_Double(1.5f * f28, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
             CreditMgr_DrawCoinCreditBanner(0, 0xFFFFFF00 | ((unsigned int)(255.0f * s) & 0xFF), n);
@@ -5685,19 +5685,19 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
     entry.refCount = 1;
     switch (type) {
     case 0:
-        entry.obj = new SceneCacheNormal(((const char *const *)&Scene_8014E0C4_rodata_80364368)[id], 0);
+        entry.obj = new SceneCacheNormal(((const char *const *)&clCSSceneAttract_rodata_80364368)[id], 0);
         if (entry.obj == 0) {
             return 0;
         }
         break;
     case 1:
-        entry.obj = new clCamera(((const char *const *)&Scene_8014E0C4_rodata_80364368)[id]);
+        entry.obj = new clCamera(((const char *const *)&clCSSceneAttract_rodata_80364368)[id]);
         if (entry.obj == 0) {
             return 0;
         }
         break;
     case 2: {
-        clACamera *scene = new clACamera(((const char *const *)&Scene_8014E0C4_rodata_80364368)[id]);
+        clACamera *scene = new clACamera(((const char *const *)&clCSSceneAttract_rodata_80364368)[id]);
         entry.obj = scene;
         if (scene == 0) {
             return 0;
@@ -5706,7 +5706,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
         break;
     }
     case 3:
-        entry.obj = new SceneCacheModel(((const char *const *)&Scene_8014E0C4_rodata_80364368)[id], 1);
+        entry.obj = new SceneCacheModel(((const char *const *)&clCSSceneAttract_rodata_80364368)[id], 1);
         if (entry.obj == 0) {
             return 0;
         }
@@ -5802,7 +5802,7 @@ extern "C" void *clCSPartsExplain_Create(void)
 #pragma auto_inline off
 clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
 {
-    Scene_8014E0C4_bss_806D1580 = (StatusInfo *)this;
+    clCSSceneAttract_bss_806D1580 = (StatusInfo *)this;
     f14 = 0;
     scene = 0;
     index = 0;

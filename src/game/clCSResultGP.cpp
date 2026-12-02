@@ -41,7 +41,7 @@ struct clCSResultGPEntry {
 #include "game/types/clCSResultGP.h"
 
 
-extern const float RaceHud_80147470_rodata_80362858[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
+extern const float clCSResultChallenge_rodata_80362858[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
 extern "C" void fn_801493B0(CountList *self) {
     if (self->on) {
         int i;
@@ -126,8 +126,8 @@ void clCSResultGP::Update() {
                     y = 350.0f + LUT_Sin12Bit(45.0f * this->e[i].t);
                     sy = lbl_806D7CE8;
                     sx = -1.570796f;
-                    if (x < off + RaceHud_80147470_rodata_80362858[i]) {
-                        x = off + RaceHud_80147470_rodata_80362858[i];
+                    if (x < off + clCSResultChallenge_rodata_80362858[i]) {
+                        x = off + clCSResultChallenge_rodata_80362858[i];
                         this->e[i].count++;
                         this->e[i].t = lbl_806D7CE8;
                     }
@@ -135,7 +135,7 @@ void clCSResultGP::Update() {
                 case 3: {
                     float s;
                     this->e[i].t += 1.0f;
-                    x = off + RaceHud_80147470_rodata_80362858[i];
+                    x = off + clCSResultChallenge_rodata_80362858[i];
                     y = 350.0f;
                     sy = 0.1f * (0.17453292f * this->e[i].t);
                     sx = 1.4311696f * (this->e[i].t / 10.0f) + -1.570796f;
@@ -160,7 +160,7 @@ void clCSResultGP::Update() {
                     float nx;
                     this->e[i].t += 1.0f;
                     y = 350.0f;
-                    x = off + RaceHud_80147470_rodata_80362858[i];
+                    x = off + clCSResultChallenge_rodata_80362858[i];
                     sy = 0.17453292f;
                     sx = -0.13962634f;
                     if (slot->icon >= 0) {

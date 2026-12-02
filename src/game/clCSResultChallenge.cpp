@@ -1,7 +1,7 @@
 
 /* sdata symbols referenced from asm */
 extern unsigned char lbl_806CF810[8];
-extern unsigned char CSSceneGetTitle_8014ADB4_data_806CF818[8];
+extern unsigned char clCSSceneAccolade_data_806CF818[8];
 extern unsigned char lbl_806D7CC0[4];
 extern unsigned char lbl_806D7E8C[7];
 /*
@@ -237,7 +237,7 @@ extern unsigned int lbl_806D7D44;
 extern unsigned int lbl_806D7D48;
 extern const float lbl_806D7D4C;
 extern const float lbl_806D7D50;
-extern const float RaceHud_80147470_rodata_80362858[6];
+extern const float clCSResultChallenge_rodata_80362858[6];
 extern unsigned int __vt__12clCSResultGP[];
 extern void __ct__13clCSPartsGoalFPvi();
 extern void __ct__19clCSPartsResultRankFv();
@@ -288,7 +288,7 @@ extern unsigned int lbl_806D7E10;
 extern unsigned int lbl_806D7E14;
 extern unsigned int lbl_806D7E18;
 extern unsigned int lbl_806D7E1C;
-extern char RaceHud_80147470_rodata_803628A8[];
+extern char clCSResultChallenge_rodata_803628A8[];
 extern void HSD_StateInvalidate();
 extern void fn_8011FAB8();
 extern void PreviewModel_RenderLayer();
@@ -305,7 +305,7 @@ extern const float lbl_806D7E30;
 extern unsigned int lbl_806D7E34;
 extern unsigned int lbl_806D7E38;
 extern unsigned int lbl_806D7E3C;
-extern unsigned int CSSceneGetTitle_8014ADB4_rodata_80362D90[];
+extern unsigned int clCSSceneAccolade_rodata_80362D90[];
 void ClSound_PlayBgmStream(int slot, int id);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
@@ -348,7 +348,7 @@ extern unsigned int lbl_806D7E84;
 extern unsigned int lbl_806D7E88;
 extern unsigned int lbl_806D7E94;
 extern unsigned int lbl_806D7E98;
-extern unsigned int CSSceneGetTitle_8014ADB4_data_8048F0FC[];
+extern unsigned int clCSSceneAccolade_data_8048F0FC[];
 int Item_GetDescriptorFieldC(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
@@ -426,7 +426,7 @@ int fn_80147530(char *self);
 void fn_80147574(char *self, int v);
 HudPanel *__dt__17clCSPartsYNWindowFv(HudPanel *self, short flag);
 void fn_80147778(void);
-void fn_801477BC(void);
+void clCSResultChallenge_Load(void);
 void fn_801478B0(StepHolder *self);
 extern "C" void fn_80147900(HudResSet *set);
 void fn_80147AF4(struct HudResSet *o);
@@ -686,9 +686,9 @@ struct TexIdPair {
 };
 
 /* .rodata 0x80362778..0x80362858 (record HUD). */
-extern const float RaceHud_80147470_rodata_80362778[3] = {0.0f, 0.0f, 0.0f};
+extern const float clCSResultChallenge_rodata_80362778[3] = {0.0f, 0.0f, 0.0f};
 static const float sRecordModelPos[3] = {0.0f, 0.0f, -5.0f};
-extern const TexIdPair RaceHud_80147470_rodata_80362790[8] = {
+extern const TexIdPair clCSResultChallenge_rodata_80362790[8] = {
     {0, 0}, {0x8D, 0x92}, {0x8E, 0x93}, {0x8E, 0x93},
     {0x8F, 0x94}, {0, 0}, {0x8B, 0x90}, {0x8C, 0x91},
 };
@@ -704,7 +704,7 @@ static const char sRecordCoinModel[] = "mario_coin.dat";
 static const char sRecordKiraModel[] = "k_kira13.dat";
 static const char sRecordParamFmt[] = "Param : %d, Coin : %d\n";
 
-extern "C" void fn_801477BC(void) {
+extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(0x16D8);
     PreloadResource(0x14BA);
     PreloadResource(0x16D1);
@@ -715,9 +715,9 @@ extern "C" void fn_801477BC(void) {
     TexMgr_Apply(&tm);
     int idx = g_cupId - 8;
     if (idx != 9 && idx != 6) {
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(RaceHud_80147470_rodata_80362790[idx - 1].a, -1));
+        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
         TexMgr_Apply(&tm);
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(RaceHud_80147470_rodata_80362790[idx - 1].b, -1));
+        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
         TexMgr_Apply(&tm);
     }
 }
@@ -1199,8 +1199,8 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         int len1, len2, n, m, total;
         float x0, x;
         flagC = 1;
-        len1 = strlen(GetTextureByIdAndLang(RaceHud_80147470_rodata_80362790[idx - 1].a, -1));
-        len2 = strlen(GetTextureByIdAndLang(RaceHud_80147470_rodata_80362790[idx - 1].b, -1));
+        len1 = strlen(GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
+        len2 = strlen(GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
         n = 1;
         if (param / 10 > 0) n = 2;
         if (param / 100 > 0) n = 3;
@@ -1224,8 +1224,8 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
             x += (float)m * w / (float)n;
         }
         fn_801F93EC(&texts[2], x, lbl_806D7CD0);
-        TexMgr_SetTexture((TextManager *)&texts[1], GetTextureByIdAndLang(RaceHud_80147470_rodata_80362790[idx - 1].a, -1));
-        TexMgr_SetTexture((TextManager *)&texts[2], GetTextureByIdAndLang(RaceHud_80147470_rodata_80362790[idx - 1].b, -1));
+        TexMgr_SetTexture((TextManager *)&texts[1], GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].a, -1));
+        TexMgr_SetTexture((TextManager *)&texts[2], GetTextureByIdAndLang(clCSResultChallenge_rodata_80362790[idx - 1].b, -1));
     }
     if (isJapanese() == 1) {
         texts[0].y = lbl_806D7CD4;

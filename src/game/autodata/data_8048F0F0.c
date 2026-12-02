@@ -92,7 +92,7 @@ void *sdata_806CF750_data_8048F0F0[3] = {
     0
 };
 /* decl: unsigned int */
-void *CSSceneGetTitle_8014ADB4_data_8048F0FC[4] = {
+void *clCSSceneAccolade_data_8048F0FC[4] = {
     (void *)&lbl_806D7E20,
     (void *)&lbl_80363CB8,
     (void *)&data_8048EEE8_rodata_80363CC8,
