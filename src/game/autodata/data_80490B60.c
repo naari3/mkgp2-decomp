@@ -5,10 +5,10 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_801600CC();
-extern void fn_80160110();
+extern void clCSSceneGetTitle_Draw();
+extern void clCSSceneGetTitle_Update();
 extern void __dt__17clCSSceneGetTitleFv();
-extern void fn_80160200();
+extern void clCSSceneGetTitle_Destroy();
 extern void Draw__17clCSSceneNextRaceFv();
 extern void Update__17clCSSceneNextRaceFv();
 extern void __dt__17clCSSceneNextRaceFv();
