@@ -23,19 +23,19 @@ extern int Sci2Card_BuildRetryReceiptLine(int line);
 unsigned char Sci2Card_PrintReceipt_PollState(void);
 unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry);
 
-extern int lbl_806D1210;
+extern int g_cardPrintErrorCode;
 extern int lbl_806CF0DC;
 extern int lbl_806CF0E0;
 extern int lbl_806CF0E4;
 extern int lbl_806CF0E8;
 extern int g_cardReceiptMode;
-extern int lbl_806D1214;
+extern int g_cardUnpackStatus;
 extern int g_cardReceiptLine;
 extern unsigned char g_cardCmdResult;
 extern unsigned char lbl_806D1228;
 extern unsigned char lbl_806D1229;
-extern unsigned char lbl_806D122A;
-extern unsigned char lbl_806D122B;
+extern unsigned char g_cardCmdBusy;
+extern unsigned char g_cardReceiptRetry;
 extern int lbl_806D123C;
 extern PlayerData g_playerData;
 
@@ -47,34 +47,34 @@ static inline void Sci2Card_SetFailCode(void)
     unsigned char status2;
     unsigned char status3;
 
-    lbl_806D1210 = 0;
+    g_cardPrintErrorCode = 0;
     if (Sci2Card_IsStatus3Five(card) == 1) {
-        lbl_806D1210 = 2;
+        g_cardPrintErrorCode = 2;
     }
     if (Sci2Card_IsRetryExhausted(card) == 1) {
-        lbl_806D1210 = 101;
+        g_cardPrintErrorCode = 101;
     }
     if (Sci2Card_IsStatus2Two(card) == 1) {
-        lbl_806D1210 = 102;
+        g_cardPrintErrorCode = 102;
     }
     if (Sci2Card_IsStatus2One(card) == 1) {
-        lbl_806D1210 = 103;
+        g_cardPrintErrorCode = 103;
     }
     if (Sci2Card_IsStatus2Three(card) == 1) {
-        lbl_806D1210 = 104;
+        g_cardPrintErrorCode = 104;
     }
     if (Sci2Card_IsStatus2Five(card) == 1) {
-        lbl_806D1210 = 105;
+        g_cardPrintErrorCode = 105;
     }
     if (Sci2Card_IsStatus2A(card) == 1) {
-        lbl_806D1210 = 106;
+        g_cardPrintErrorCode = 106;
     }
-    if (lbl_806D1210 == 0) {
+    if (g_cardPrintErrorCode == 0) {
         Sci2Card_GetResponseStatus(card, &status1, &status2, &status3);
         if (status3 == 50) {
-            lbl_806D1210 = 100;
+            g_cardPrintErrorCode = 100;
         } else {
-            lbl_806D1210 = 1;
+            g_cardPrintErrorCode = 1;
         }
     }
 }
@@ -97,7 +97,7 @@ static inline void Receipt_BuildLine(int line)
 {
     int next;
 
-    if (lbl_806D122B == 0) {
+    if (g_cardReceiptRetry == 0) {
         next = Sci2Card_BuildScoreReceiptLine(line);
     } else {
         next = Sci2Card_BuildRetryReceiptLine(line);
@@ -110,9 +110,9 @@ static inline unsigned char Receipt_Advance(void)
     int line = g_cardReceiptLine;
 
     if (Receipt_IsDone(line) == 1) {
-        lbl_806D122A = 0;
-        lbl_806D1210 = 1;
-        lbl_806D122B = 0;
+        g_cardCmdBusy = 0;
+        g_cardPrintErrorCode = 1;
+        g_cardReceiptRetry = 0;
         return 1;
     }
     Receipt_BuildLine(line);
@@ -121,17 +121,17 @@ static inline unsigned char Receipt_Advance(void)
 
 static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, unsigned char retry)
 {
-    lbl_806D122B = retry;
+    g_cardReceiptRetry = retry;
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D122A = 1;
+        g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         lbl_806CF0E4 = 5;
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
     g_cardReceiptMode = mode;
-    lbl_806D1210 = 0;
-    lbl_806D122A = 1;
+    g_cardPrintErrorCode = 0;
+    g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     lbl_806CF0E4 = 5;
     g_cardReceiptLine = 0;
@@ -160,10 +160,10 @@ static inline unsigned char Receipt_PollState(void)
     unsigned char status3;
 
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
-    if (lbl_806D1210 != 0) {
+    if (g_cardPrintErrorCode != 0) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -175,9 +175,9 @@ static inline unsigned char Receipt_PollState(void)
         }
         if (Sci2Card_IsStatus3Zero(card) == 1) {
             if (Receipt_Advance() == 1) {
-                lbl_806D122A = 0;
-                lbl_806D1210 = 1;
-                lbl_806D122B = 0;
+                g_cardCmdBusy = 0;
+                g_cardPrintErrorCode = 1;
+                g_cardReceiptRetry = 0;
                 return 1;
             }
         }

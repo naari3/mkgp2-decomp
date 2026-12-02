@@ -16,10 +16,10 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     void *payload;
 
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
-    if (lbl_806D1210 != 0) {
+    if (g_cardPrintErrorCode != 0) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -41,9 +41,9 @@ unsigned char CardPrintJob_TickFontTransfer(void)
         return 1;
     case 2:
         if (payload == 0) {
-            lbl_806D122A = 0;
-            lbl_806D1210 = 1;
-            lbl_806D122B = 0;
+            g_cardCmdBusy = 0;
+            g_cardPrintErrorCode = 1;
+            g_cardReceiptRetry = 0;
             return 1;
         }
         g_cardFontTransferStartTick = OSGetTick();

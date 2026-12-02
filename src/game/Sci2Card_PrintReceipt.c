@@ -9,10 +9,10 @@ unsigned char Sci2Card_PrintReceipt_PollState(void)
     unsigned char status1;
 
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
-    if (lbl_806D1210 != 0) {
+    if (g_cardPrintErrorCode != 0) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -24,9 +24,9 @@ unsigned char Sci2Card_PrintReceipt_PollState(void)
         }
         if (Sci2Card_IsStatus3Zero(card) == 1) {
             if (Receipt_Advance() == 1) {
-                lbl_806D122A = 0;
-                lbl_806D1210 = 1;
-                lbl_806D122B = 0;
+                g_cardCmdBusy = 0;
+                g_cardPrintErrorCode = 1;
+                g_cardReceiptRetry = 0;
                 return 1;
             }
         }
@@ -37,17 +37,17 @@ unsigned char Sci2Card_PrintReceipt_PollState(void)
 /* 0x80094BCC: start a receipt print job of the given mode. */
 unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry)
 {
-    lbl_806D122B = retry;
+    g_cardReceiptRetry = retry;
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D122A = 1;
+        g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         lbl_806CF0E4 = 5;
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
     g_cardReceiptMode = mode;
-    lbl_806D1210 = 0;
-    lbl_806D122A = 1;
+    g_cardPrintErrorCode = 0;
+    g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     lbl_806CF0E4 = 5;
     g_cardReceiptLine = 0;

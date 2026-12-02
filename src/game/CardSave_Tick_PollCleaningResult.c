@@ -27,11 +27,11 @@ int CardSave_Tick_PollCleaningResult(void)
     unsigned char status1;
 
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
     card = Sci2Card_Singleton_Get();
-    if (lbl_806D1210 != 0) {
+    if (g_cardPrintErrorCode != 0) {
         return 1;
     }
     if (g_cardCmdResult == 0) {
@@ -45,7 +45,7 @@ int CardSave_Tick_PollCleaningResult(void)
     if (!Sci2Card_IsStatusOkNonTerm(card)) {
         if (lbl_806D1248 == 0) {
             Sci2Card_SetFailCode();
-            if (lbl_806D1210 == 2) {
+            if (g_cardPrintErrorCode == 2) {
                 Cleaning_MarkFailed();
             }
         } else {
@@ -53,26 +53,26 @@ int CardSave_Tick_PollCleaningResult(void)
                 Cleaning_MarkFailed();
             }
             Sci2Card_ResetRetryCount(card);
-            lbl_806D122A = 0;
-            lbl_806D1210 = 1;
-            lbl_806D122B = 0;
+            g_cardCmdBusy = 0;
+            g_cardPrintErrorCode = 1;
+            g_cardReceiptRetry = 0;
         }
         lbl_806CF0D0 = 5;
         return 1;
     }
     if (Sci2Card_IsStatus3Zero(card) == 1) {
-        lbl_806D122A = 0;
-        lbl_806D1210 = 1;
-        lbl_806D122B = 0;
+        g_cardCmdBusy = 0;
+        g_cardPrintErrorCode = 1;
+        g_cardReceiptRetry = 0;
         if (lbl_806D1248 == 1) {
             return 1;
         }
         lbl_806D1224 = 1;
-        lbl_806D1214 = lbl_806D1225 == 1 ? 4 : 1;
+        g_cardUnpackStatus = lbl_806D1225 == 1 ? 4 : 1;
         lbl_806D1225 = 0;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
         lbl_806D1248 = 1;
-        lbl_806D1210 = 0;
+        g_cardPrintErrorCode = 0;
         if (ServiceLatch_CheckTriggered()) {
             lbl_806D1229 = 1;
         }

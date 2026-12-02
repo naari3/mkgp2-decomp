@@ -11,12 +11,12 @@ void Sci2Card_PollAndAdvanceState(void)
             Receipt_StartFlow(1, 0, 0);
         } else if (lbl_806CF0E0 > 1) {
             if (Receipt_PollState() == 1) {
-                if (lbl_806D1210 == 1) {
+                if (g_cardPrintErrorCode == 1) {
                     lbl_806CF0E8 = 2;
                 }
                 lbl_806CF0E0 = -1;
                 lbl_806D1228 = 0;
-                if (lbl_806D1214 != 5 && g_playerData.cardState == 2) {
+                if (g_cardUnpackStatus != 5 && g_playerData.cardState == 2) {
                     lbl_806CF0DC = 0;
                     lbl_806D1229 = 1;
                 }

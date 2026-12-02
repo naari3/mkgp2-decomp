@@ -15,10 +15,10 @@ extern PlayerData g_playerData;
 extern BackupData g_backupData;
 
 
-extern unsigned char lbl_806D122A, g_cardCmdResult, lbl_806D1225, lbl_806D1248;
-extern unsigned char lbl_806D1228, lbl_806D1227, lbl_806CF0D4;
+extern unsigned char g_cardCmdBusy, g_cardCmdResult, lbl_806D1225, lbl_806D1248;
+extern unsigned char lbl_806D1228, g_cardEjected, lbl_806CF0D4;
 extern unsigned int g_cardSaveStartTick;
-extern int lbl_806D1210, lbl_806CF0E4, lbl_806D1220, g_cardRwSubState;
+extern int g_cardPrintErrorCode, lbl_806CF0E4, lbl_806D1220, g_cardRwSubState;
 extern int lbl_806D124C, lbl_806CF0D0, lbl_806CF0E8;
 unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
@@ -44,12 +44,12 @@ unsigned char card_save_trigger(unsigned char mode)
 {
     void *card;
 
-    lbl_806D1210 = 0;
-    lbl_806D122A = 1;
+    g_cardPrintErrorCode = 0;
+    g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     lbl_806CF0E4 = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -60,14 +60,14 @@ unsigned char card_save_trigger(unsigned char mode)
         g_playerData.update = 1;
         if (lbl_806D1228 != 1) {
             g_cardSaveStartTick = OSGetTick();
-            lbl_806D1210 = 0;
-            lbl_806D122A = 1;
+            g_cardPrintErrorCode = 0;
+            g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
             lbl_806CF0E4 = 5;
             if (!ServiceLatch_CheckTriggered()) {
-                lbl_806D1210 = 1;
+                g_cardPrintErrorCode = 1;
             } else {
-                lbl_806D1227 = 0;
+                g_cardEjected = 0;
                 lbl_806D1220 = 0;
                 g_cardRwSubState = 0;
                 card_rw_state_machine();

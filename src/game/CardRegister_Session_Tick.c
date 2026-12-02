@@ -23,16 +23,16 @@ void CardRegister_Session_Tick(void)
         return;
     }
     if (++lbl_806CF0DC == 5) {
-        int saved = lbl_806D1214;
+        int saved = g_cardUnpackStatus;
         int flag;
 
         flag = lbl_806CF0D4 != 1;
         Receipt_StartFlow(0, flag, 0);
-        lbl_806D1214 = saved;
+        g_cardUnpackStatus = saved;
         CardRegister_Session_Tick_bss_806D1250 = 0;
     } else if (lbl_806CF0DC > 5) {
         if (Receipt_PollState() == 1) {
-            if (lbl_806D1210 == 1) {
+            if (g_cardPrintErrorCode == 1) {
                 lbl_806CF0E8 = 1;
             }
             lbl_806CF0DC = 0;

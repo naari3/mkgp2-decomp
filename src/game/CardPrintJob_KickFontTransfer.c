@@ -2,16 +2,16 @@ extern unsigned char ServiceLatch_CheckTriggered(void);
 
 extern int lbl_806CF0E4;
 extern int lbl_806CF0E8;
-extern int lbl_806D1210;
+extern int g_cardPrintErrorCode;
 extern unsigned char g_cardCmdResult;
 extern int lbl_806D1220;
-extern unsigned char lbl_806D122A;
+extern unsigned char g_cardCmdBusy;
 extern int CardPrintJob_bss_806D1240;
 
 static inline void CardPrintJob_ResetCommand(void)
 {
-    lbl_806D1210 = 0;
-    lbl_806D122A = 1;
+    g_cardPrintErrorCode = 0;
+    g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     lbl_806CF0E4 = 5;
 }
@@ -21,7 +21,7 @@ unsigned char CardPrintJob_KickFontTransfer(void)
 {
     if (!ServiceLatch_CheckTriggered()) {
         CardPrintJob_ResetCommand();
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
     lbl_806CF0E8 = 3;

@@ -86,9 +86,9 @@ typedef char CheckPackedSize[sizeof(struct CardPackedWords) == 0x18 ? 1 : -1];
 extern struct CardPlayerSnapshot g_playerData;
 extern struct CardBackupSnapshot g_backupData;
 
-extern unsigned char lbl_806D1228, lbl_806D122A, g_cardCmdResult, lbl_806D1227;
+extern unsigned char lbl_806D1228, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;
 extern unsigned int g_cardSaveStartTick;
-extern int lbl_806D1210, lbl_806CF0E4, lbl_806D1220, g_cardRwSubState;
+extern int g_cardPrintErrorCode, lbl_806CF0E4, lbl_806D1220, g_cardRwSubState;
 extern int lbl_806D124C, lbl_806CF0D0;
 unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
@@ -100,24 +100,24 @@ unsigned char Sci2Card_SendCmdCleaning(void *);
 unsigned char CardSave_Tick_CaptureAndStart(void)
 {
     if (!ServiceLatch_CheckTriggered()) {
-        lbl_806D1210 = 1;
+        g_cardPrintErrorCode = 1;
         return 1;
     }
     if (card_rw_state_machine() == 1) {
         unsigned char result = 0;
-        switch (lbl_806D1210) {
+        switch (g_cardPrintErrorCode) {
         case 0:
         case 7:
             if (lbl_806D1228 != 1) {
                 g_cardSaveStartTick = OSGetTick();
-                lbl_806D1210 = 0;
-                lbl_806D122A = 1;
+                g_cardPrintErrorCode = 0;
+                g_cardCmdBusy = 1;
                 g_cardCmdResult = 0;
                 lbl_806CF0E4 = 5;
                 if (!ServiceLatch_CheckTriggered()) {
-                    lbl_806D1210 = 1;
+                    g_cardPrintErrorCode = 1;
                 } else {
-                    lbl_806D1227 = 0;
+                    g_cardEjected = 0;
                     lbl_806D1220 = 0;
                     g_cardRwSubState = 0;
                     card_rw_state_machine();
@@ -155,8 +155,8 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
             }
             card_backup();
             lbl_806D124C = 1;
-            lbl_806D1210 = 0;
-            lbl_806D122A = 1;
+            g_cardPrintErrorCode = 0;
+            g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
             lbl_806CF0E4 = 5;
             g_cardCmdResult = Sci2Card_SendCmdCleaning(Sci2Card_Singleton_Get());
