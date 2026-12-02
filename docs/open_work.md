@@ -373,6 +373,17 @@ strings). Tried without result, so start elsewhere or with a new idea:
   (opt_propagation): the target branches for `reverse ? 4 : zero` (li 4;
   bne; li 0) and walks the 18 slots with `mr r29,r30`; ternary, if/else,
   `+= 4` and an `add` local all give the branchless form.
+  Sci2Card_Tick: only opt_common_subs matters for the last word: with CSE
+  on, &command.available (RecvByte's count) is kept in r31 across the
+  receive loop (`addi r31,r1,12; mr r4,r31`); pointer/reference params and
+  a for(;;)/break loop do not stop it. fn_80203C24 (clMnPopup): the target
+  materialises &lbl_806D0250 in r6 (`li r6,0; lwz r4,4(r6)`), which only
+  the unpropagated `st` gives. AI_SystemDtor (ThinkBoxCreate _p15): only
+  the -1/0 constant registers swap in ResetRecord; an `empty` local, index
+  loops and declaration forms do not move them. TripleBladeRing_SetWorldYaw:
+  CSE of lbl_806D5028 (phase add and `K - phases[i]`) swaps two FPR pairs;
+  `+=` and operand order do not change it. regfix fix (automatic search)
+  on fn_801D4DC0 and CourseScene_Load: no match.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
