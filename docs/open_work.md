@@ -602,6 +602,9 @@ Tried without result this round:
   shift-then-mask spelling (36); which spelling the original macro had is
   unknown, so the mark stays. ALIGN32 and every `(raw + 31)` rounding
   spelling: 2 lines (the `li r4,32` moves).
+- clNormal3D_Exec: a natural form with plain helpers is 54 lines off (only
+  register numbers); it and what was tried are in
+  `docs/notes/clNormal3D_Exec-natural.md`.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
