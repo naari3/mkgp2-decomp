@@ -5560,25 +5560,19 @@ game/clCSPartsWindowArrow.cpp:
 	.data       start:0x8048EF78 end:0x8048EFB8
 	.sdata      start:0x806CF788 end:0x806CF7A0
 
-game/autodata/data_8048EFB8.c:
-	.data       start:0x8048EFB8 end:0x8048EFC8
-
-game/autodata/rodata_80362620.c:
-	.rodata     start:0x80362620 end:0x80362650
-
 game/clCSPartsYNWindow.c:
 	extab       start:0x8000DF14 end:0x8000DFAC
 	extabindex  start:0x800252B0 end:0x80025328
-	.text       start:0x8014640C end:0x80147778
-	.rodata     start:0x80362650 end:0x80362778
-	.data       start:0x8048EFC8 end:0x8048F000
+	.text       start:0x8014640C end:0x801477BC
+	.ctors      start:0x802E890C end:0x802E8910
+	.rodata     start:0x80362620 end:0x80362778
+	.data       start:0x8048EFB8 end:0x8048F000
 	.sdata      start:0x806CF7A0 end:0x806CF7B0
 
 game/clCSResultChallenge.cpp:
 	extab       start:0x8000DFAC end:0x8000E208
 	extabindex  start:0x80025328 end:0x800253DC
-	.text       start:0x80147778 end:0x801493B0
-	.ctors      start:0x802E890C end:0x802E8910
+	.text       start:0x801477BC end:0x801493B0
 	.rodata     start:0x80362778 end:0x80362858
 	.data       start:0x8048F000 end:0x8048F038
 	.sdata      start:0x806CF7B0 end:0x806CF7C8

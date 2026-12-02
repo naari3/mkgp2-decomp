@@ -80,8 +80,6 @@ extern const float lbl_806D7BA4;
 extern void __dt__17clCSPartsInerfaceFv();
 extern unsigned int lbl_806D7C0C;
 extern unsigned int lbl_806D7C10;
-extern const float lbl_80362620[4];
-extern float lbl_8048EFB8[4];
 const char *GetTextureByIdAndLang(int id, int lang);
 void PreloadResource(int id);
 void TexMgr_Apply(struct TextManager *t);

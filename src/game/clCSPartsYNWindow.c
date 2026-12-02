@@ -93,9 +93,22 @@ extern unsigned int lbl_806D7BFC;
 extern unsigned int lbl_806D7C00;
 extern unsigned int lbl_806D7C04;
 extern unsigned int lbl_806D7C08;
-extern const float lbl_80362620[2][2];
-extern const float clCSPartsYNWindow_rodata_80362630[2][4];
-extern const float lbl_8048EFB8[2][2];
+/* The yes and no buttons: where they rest, their colours when picked and
+ * not, and how far each rests from the middle of the window (320, 262),
+ * which is where they fly in from. The last table is computed: the unit's
+ * static initializer fills it. */
+extern const float lbl_80362620[2][2] = {
+    { 178.0f, 306.0f },
+    { 478.0f, 306.0f }
+};
+extern const float clCSPartsYNWindow_rodata_80362630[2][4] = {
+    { 1.0f, 1.0f, 1.0f, 1.0f },
+    { 0.5f, 0.5f, 1.0f, 1.0f }
+};
+extern const float lbl_8048EFB8[2][2] = {
+    { 320.0f - lbl_80362620[0][0], 262.0f - lbl_80362620[0][1] },
+    { 320.0f - lbl_80362620[1][0], 262.0f - lbl_80362620[1][1] }
+};
 void Draw2D_TextF1ScaledRGBA(int ctx, const char *fmt, ...);
 int vsprintf(char *buf, const char *fmt, va_list ap);
 class clCSPartsYNWindow;

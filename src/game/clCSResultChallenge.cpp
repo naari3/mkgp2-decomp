@@ -73,8 +73,6 @@ extern const float lbl_806D7BA4;
 extern void __dt__17clCSPartsInerfaceFv();
 extern unsigned int lbl_806D7C0C;
 extern unsigned int lbl_806D7C10;
-extern const float lbl_80362620[4];
-extern float lbl_8048EFB8[4];
 const char *GetTextureByIdAndLang(int id, int lang);
 void PreloadResource(int id);
 void TexMgr_Apply(struct TextManager *t);
@@ -640,13 +638,6 @@ public:
 
 
 #include "src/game/clCSResultChallenge_text.inc"
-
-extern "C" void clCSResultChallenge_InitCenterOffsets(void) {
-    lbl_8048EFB8[0] = 320.0f - lbl_80362620[0];
-    lbl_8048EFB8[1] = 262.0f - lbl_80362620[1];
-    lbl_8048EFB8[2] = 320.0f - lbl_80362620[2];
-    lbl_8048EFB8[3] = 262.0f - lbl_80362620[3];
-}
 
 struct TextManager {
     TextManager();
@@ -1255,5 +1246,4 @@ clCSResultChallenge::~clCSResultChallenge() {
 
 #pragma defer_codegen off
 
-__declspec(section ".ctors") static void *const fn_80147778_ctor_ref = (void *)clCSResultChallenge_InitCenterOffsets;
 

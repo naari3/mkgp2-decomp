@@ -1559,10 +1559,36 @@ piece of the port's C++ ABI bridge) and from typed members.
     form moved a function behind the initializer in a test file (it is
     always last): those six are generated after it in the original for a
     reason not found. Not landed.
+  - ThinkBoxCreate (fn_801EC3DC, `lbl_806D1920 = fn_801DE7C4() * 60`): as
+    `int lbl_806D1920 = fn_801DE7C4() * 60;` the initializer is the same
+    0x28 bytes, and AISystemBox can be a real class in a header (its weak
+    destructor then gets the header's own .text under -sym on, which is
+    what the hand-written dtor_801EC388 in ThinkBoxStorageDtor.h imitates).
+    Not landed: the target is [main text .. ThinkBox_Create][dtor_801EC388]
+    [initializer], and its extab order (AI_SystemInit, dtor, ThinkBox_Create,
+    initializer) says the destructor was generated BEFORE ThinkBox_Create.
+    GC/1.3 to 2.7 put `__sinit` in the section of the last generated
+    function (1.2.5 and 3.0a3: always the main section), so with
+    ThinkBox_Create generated last it lands in the main text, in front of
+    the destructor. Making the header function the source-first one moves
+    the initializer behind it but then its extab entry is last too. Same
+    layout as CardCreditFlow, DbgMenu and clMnCardT02: in the original some
+    function of a header section was generated after the last normal
+    function and is not in the image (a copy the linker dropped), and
+    nothing in the image says which.
+  - clCSResultChallenge's fn_80147778 was the FIRST function of that unit:
+    a static initializer in front of a unit is the end of the unit before
+    it. It is clCSPartsYNWindow's (`__sinit_clCSPartsYNWindow_c`): the yes
+    and no buttons' rest positions (.rodata 0x80362620), their colours and
+    the computed offsets from the window centre (.data 0x8048EFB8,
+    `{ 320.0f - pos[0][0], 262.0f - pos[0][1] }, ...`) are that unit's
+    tables, so autodata/data_8048EFB8.c and autodata/rodata_80362620.c are
+    gone too. A leaf initializer has no extab entry: the 8 bytes at
+    0x8000DFAC are clCSResultChallenge::Delete's.
   - Still hand-written `.ctors` entries (candidates for the same
     restoration; most build tables, not single constants): RaceDigitPositions,
     Sci2Card_BuildRetryReceiptLine, resultscene_init, SpriteHandle,
-    clCSResultChallenge, clGame, clFlowCard, ThinkBoxCreate,
+    clGame, clFlowCard, ThinkBoxCreate,
     STLContainer.
   - Probes that did not land:
     - clFlowCard `bool press = (unsigned char)(in->held == 1)` (two
