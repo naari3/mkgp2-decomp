@@ -39,13 +39,13 @@ extern char __RTTI__14clEnemyHitJump[];
 /* layout as declared in src/game/AI_CalcDistanceSpeedBonus.c */
 #include "game/types/DistanceBonusEntry.h"
 
-/* layout as declared in src/game/fn_801DCC6C.c */
+/* layout as declared in src/game/GroupBonusRule_GetBonus.c */
 #include "game/types/Entry_804E3644.h"
 
 /* layout as declared in src/game/PathVariant_Select.c */
 #include "game/types/PathVariantEntry.h"
 
-/* layout as declared in src/game/fn_801DC9AC.c */
+/* layout as declared in src/game/PathRule_GetPath.c */
 #include "game/types/Entry_804E3C5C.h"
 
 /* layout as declared in src/game/AI_GetHitCooldown.c */

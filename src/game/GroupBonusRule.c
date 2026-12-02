@@ -3,21 +3,21 @@
 extern Entry_804E3644 lbl_804E3644[];
 extern const float FLOAT_defaultBonus;
 
-float fn_801DCC6C(int idx) {
+float GroupBonusRule_GetBonus(int idx) {
     if (idx < 0) {
         return FLOAT_defaultBonus;
     }
     return lbl_804E3644[idx].f10;
 }
 
-int fn_801DCC94(int idx) {
+int GroupBonusRule_GetMinCount(int idx) {
     if (idx < 0) {
         return 0;
     }
     return lbl_804E3644[idx].fC;
 }
 
-float fn_801DCCBC(int idx) {
+float GroupBonusRule_GetRadius(int idx) {
     if (idx < 0) {
         return FLOAT_defaultBonus;
     }

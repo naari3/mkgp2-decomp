@@ -1,10 +1,11 @@
-/* Per-course enemy tuning lookups (table indexed by cup, cc class and round). */
+/* clEnemyParam4Player (the name is in its _ct/_dt debug strings): per-course
+ * enemy tuning for GP, indexed by cup, cc class and round. */
 typedef struct CourseTuning {
     int pad_0;
-    float f4;
-    float f8;
-    float fC;
-    float f10;
+    float boostBonus;
+    float leadGap;
+    float brakePenalty;
+    float trailGap;
     float bonus;
     int count;
     float bonusAlt;
@@ -39,7 +40,7 @@ static inline CourseTuning *CourseTuning_Get(void) {
     return 0;
 }
 
-int fn_801DDD6C(void) {
+int clEnemyParam4Player_GetHitPenaltyFrames(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0;
@@ -50,7 +51,7 @@ int fn_801DDD6C(void) {
     return t->value;
 }
 
-float fn_801DDDF4(void) {
+float clEnemyParam4Player_GetHitPenalty(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return FLOAT_defaultBonus;
@@ -61,7 +62,7 @@ float fn_801DDDF4(void) {
     return t->bonusAlt;
 }
 
-int fn_801DDE7C(void) {
+int clEnemyParam4Player_GetBonkPenaltyFrames(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0;
@@ -72,7 +73,7 @@ int fn_801DDE7C(void) {
     return t->count;
 }
 
-float fn_801DDF04(void) {
+float clEnemyParam4Player_GetBonkPenalty(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return FLOAT_defaultBonus;
@@ -83,34 +84,34 @@ float fn_801DDF04(void) {
     return t->bonus;
 }
 
-float fn_801DDF8C(void) {
+float clEnemyParam4Player_GetTrailGap(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t != 0) {
-        return t->f10;
+        return t->trailGap;
     }
     return FLOAT_defaultBonus;
 }
 
-float fn_801DE000(void) {
+float clEnemyParam4Player_GetBrakePenalty(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t != 0) {
-        return t->fC;
+        return t->brakePenalty;
     }
     return FLOAT_defaultBonus;
 }
 
-float fn_801DE074(void) {
+float clEnemyParam4Player_GetLeadGap(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t != 0) {
-        return t->f8;
+        return t->leadGap;
     }
     return FLOAT_defaultBonus;
 }
 
-float fn_801DE0E8(void) {
+float clEnemyParam4Player_GetBoostBonus(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t != 0) {
-        return t->f4;
+        return t->boostBonus;
     }
     return FLOAT_defaultBonus;
 }

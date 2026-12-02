@@ -9850,7 +9850,7 @@
     "self_p11": "self",
     "PathFollower_EnsureGlobalAlloc_p13": "PathFollower_EnsureGlobalAlloc",
     "ThinkBoxBase_p16": "ThinkBoxBase",
-    "fn_801DE1B0_p16": "fn_801DE1B0",
+    "fn_801DE1B0_p16": "clEnemyParam4Player_Get",
     "KartController_GetRenderObj_p16": "KartController_GetRenderObj",
     "ThinkBox_Create_p16": "ThinkBox_Create",
     "size_t_p17": "size_t",

@@ -364,7 +364,7 @@ void fn_801DE7DC();
 void fn_801DB928();
 void fn_801DC630();
 void fn_801DC5C0();
-void fn_801DE15C();
+void clEnemyParam4Player_Release();
 void fn_801DE6E8();
 void EnemyItemTable_Release();
 void MemoryManager_TimedFree(void *);
@@ -409,7 +409,7 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
         fn_801DB928();
         fn_801DC630();
         fn_801DC5C0();
-        fn_801DE15C();
+        clEnemyParam4Player_Release();
         fn_801DE6E8();
         EnemyItemTable_Release();
         lbl_806D1928 = 0;
@@ -681,13 +681,13 @@ float *KartDriver_GetKartRootMtx(void *);
 int Waypoint_FindNearest(void *, int, float, float, float, float);
 int Path_GetTotalCount(void *);
 void *GetKartTuningGPSpeedParams_p11(void *, int, int, int);
-void *fn_801DE1B0();
-float fn_801DE074();
-float fn_801DDF8C();
-int fn_801DCCE4();
-float fn_801DCCBC( );
-int fn_801DCC94(int);
-float fn_801DCC6C(int);
+void *clEnemyParam4Player_Get();
+float clEnemyParam4Player_GetLeadGap();
+float clEnemyParam4Player_GetTrailGap();
+int GroupBonusRule_Find();
+float GroupBonusRule_GetRadius( );
+int GroupBonusRule_GetMinCount(int);
+float GroupBonusRule_GetBonus(int);
 }
 struct FramePairRecord {
 int kartId;
@@ -832,8 +832,8 @@ FrameFindRank(behindIndex, 1, behind, behindRecord);
 if (behind) {
 int playerProgress, rivalProgress;
 FrameRaceProgress(player, waypoint, behind, behindRecord, playerProgress, rivalProgress);
-fn_801DE1B0();
-if (fn_801DE074() <= lbl_806DA3E0 * (float)playerProgress -
+clEnemyParam4Player_Get();
+if (clEnemyParam4Player_GetLeadGap() <= lbl_806DA3E0 * (float)playerProgress -
 lbl_806DA3E0 * (float)rivalProgress) {
 self_p11->flag18 = 1;
 }
@@ -848,17 +848,17 @@ FrameFindRank(aheadIndex, 4, ahead, aheadRecord);
 if (ahead) {
 int playerProgress, rivalProgress;
 FrameRaceProgress(player, waypoint, ahead, aheadRecord, playerProgress, rivalProgress);
-fn_801DE1B0();
-if (fn_801DDF8C() <= lbl_806DA3E0 * (float)rivalProgress -
+clEnemyParam4Player_Get();
+if (clEnemyParam4Player_GetTrailGap() <= lbl_806DA3E0 * (float)rivalProgress -
 lbl_806DA3E0 * (float)playerProgress) {
 self_p11->flag19 = 1;
 }
 }
 }
-int mode=fn_801DCCE4();
+int mode=GroupBonusRule_Find();
 if (mode >= 0) {
 int count=0;
-float radius=fn_801DCCBC( );
+float radius=GroupBonusRule_GetRadius( );
 float radius2=radius*radius;
 int state[8];
 for (int i=0;i<8;++i) {
@@ -877,8 +877,8 @@ p->inSpeedRange=1;
 }
 }
 }
-if (count > fn_801DCC94(mode)) {
-float bonus=fn_801DCC6C(mode);
+if (count > GroupBonusRule_GetMinCount(mode)) {
+float bonus=GroupBonusRule_GetBonus(mode);
 for (int i=0;i<8;++i) {
 FramePairRecord *p=&FramePairs()[i];
 if (p && state[i]==2) p->speedBonus=bonus;
@@ -1311,14 +1311,14 @@ int hitTimer;
 float hitPenalty;
 } AIItemState;
 extern void *Read_U32[8];
-extern void *fn_801DE1B0(void);
+extern void *clEnemyParam4Player_Get(void);
 extern KartDriver *CarObject_GetRenderObj_p8(void *car);
-extern float fn_801DE0E8(void *param);
-extern float fn_801DE000(void *param);
-extern int fn_801DDE7C(void *param);
-extern float fn_801DDF04(void *param);
-extern int fn_801DDD6C(void *param);
-extern float fn_801DDDF4(void *param);
+extern float clEnemyParam4Player_GetBoostBonus(void *param);
+extern float clEnemyParam4Player_GetBrakePenalty(void *param);
+extern int clEnemyParam4Player_GetBonkPenaltyFrames(void *param);
+extern float clEnemyParam4Player_GetBonkPenalty(void *param);
+extern int clEnemyParam4Player_GetHitPenaltyFrames(void *param);
+extern float clEnemyParam4Player_GetHitPenalty(void *param);
 extern int AI_GetHitCooldown(int kart);
 static inline int KartStatus_HasFlag(ItemEffectBus *s, unsigned long long mask) {
 unsigned long long f = s->mask;
@@ -1331,18 +1331,18 @@ KartObj *kartObj;
 void *param;
 float bonus;
 kartObj = (KartObj *)Read_U32[kart];
-param = fn_801DE1B0();
+param = clEnemyParam4Player_Get();
 status = CarObject_GetRenderObj_p8(self->car)->itemBus;
 bonus = 0.0f;
 if (self->useBoost) {
-bonus += fn_801DE0E8(param);
+bonus += clEnemyParam4Player_GetBoostBonus(param);
 }
 if (self->useBrake) {
-bonus -= fn_801DE000(param);
+bonus -= clEnemyParam4Player_GetBrakePenalty(param);
 }
 if (status->bonkPending && self->boostTimer <= 0) {
-self->boostTimer = fn_801DDE7C(param);
-self->boostPenalty = fn_801DDF04(param);
+self->boostTimer = clEnemyParam4Player_GetBonkPenaltyFrames(param);
+self->boostPenalty = clEnemyParam4Player_GetBonkPenalty(param);
 }
 if (self->boostTimer > 0) {
 bonus -= self->boostPenalty;
@@ -1353,8 +1353,8 @@ self->boostPenalty = 0.0f;
 }
 }
 if (KartStatus_HasFlag(status, 0x10000) && self->hitTimer <= 0) {
-self->hitTimer = fn_801DDD6C(param);
-self->hitPenalty = fn_801DDDF4(param);
+self->hitTimer = clEnemyParam4Player_GetHitPenaltyFrames(param);
+self->hitPenalty = clEnemyParam4Player_GetHitPenalty(param);
 }
 if (KartStatus_HasFlag(status, 0x10000)) {
 int cooldown = AI_GetHitCooldown(kart);
@@ -1517,10 +1517,10 @@ extern const float lbl_806DA3E8, lbl_806DA3EC, lbl_806DA3F0, lbl_806DA3F4;
 extern void *g_pathSystem;
 extern int Waypoint_FindNearest(void *, int, float, float, float, float);
 extern float PSVECSquareDistance(const Vec3 *, const Vec3 *);
-extern int fn_801DCCE4(void);
-extern float fn_801DCCBC( );
-extern int fn_801DCC94(int);
-extern float fn_801DCC6C(int);
+extern int GroupBonusRule_Find(void);
+extern float GroupBonusRule_GetRadius( );
+extern int GroupBonusRule_GetMinCount(int);
+extern float GroupBonusRule_GetBonus(int);
 static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3 *player, float pz) {
 if (record && record->driver) {
 float *m = KartDriver_GetKartRootMtx(record->driver);
@@ -1582,7 +1582,7 @@ record->speedBonus = lbl_806DA3F4;
 *(unsigned char *)&record->inSpeedRange = 0;
 }
 }
-static inline float GetRangeSq( ) { float range = fn_801DCCBC( ); range *= range; return range; }
+static inline float GetRangeSq( ) { float range = GroupBonusRule_GetRadius( ); range *= range; return range; }
 }
 void clEnemyThinkBoxVSsvr::Update() {
 AISpeedOwner *self = (AISpeedOwner *)this;
@@ -1613,7 +1613,7 @@ record->speedBonus = zero;
 UpdateRecord(record, base, &position, pz);
 }
 {
-int setting = fn_801DCCE4();
+int setting = GroupBonusRule_Find();
 if (setting >= 0) {
 int states[8];
 int count = 0;
@@ -1622,8 +1622,8 @@ for (i = 0; i < 8; ++i) {
 record = &base[i];
 ClassifyRecord(record, range, &count, &states[i]);
 }
-if (count > fn_801DCC94(setting)) {
-float bonus = fn_801DCC6C(setting);
+if (count > GroupBonusRule_GetMinCount(setting)) {
+float bonus = GroupBonusRule_GetBonus(setting);
 for (i = 0; i < 8; ++base, ++i) {
 if (base && states[i] == 2) base->speedBonus = bonus;
 }

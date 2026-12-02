@@ -9,9 +9,9 @@ extern "C" {
 extern int g_gameMode, g_totalLaps;
 extern const int lbl_806D1898;
 extern FollowerInput lbl_806793D8[];
-int fn_801DC9FC(int, int);
-int fn_801DC9D4(int);
-int fn_801DC9AC(int);
+int PathRule_FindNext(int, int);
+int PathRule_GetKind(int);
+int PathRule_GetPath(int);
 }
 
 static inline void ResetFollower(PathFollower *self)
@@ -74,13 +74,13 @@ extern "C" void PathFollower_Update(PathFollower *self)
         }
         return;
     }
-    int candidate = fn_801DC9FC(self->selection, -1);
+    int candidate = PathRule_FindNext(self->selection, -1);
     while (candidate != -1) {
-        switch (fn_801DC9D4(candidate)) {
+        switch (PathRule_GetKind(candidate)) {
         case 0:
             if (input->steering > 0) {
                 self->mode = 0;
-                self->path = fn_801DC9AC(candidate);
+                self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
                 self->cooldown = lbl_806D1898;
                 return;
@@ -89,7 +89,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
         case 1:
             if (input->steering < 0) {
                 self->mode = 1;
-                self->path = fn_801DC9AC(candidate);
+                self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
                 self->cooldown = lbl_806D1898;
                 return;
@@ -98,7 +98,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
         case 2:
             if (g_totalLaps - self->driver->lap == 0) {
                 self->mode = 2;
-                self->path = fn_801DC9AC(candidate);
+                self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
                 self->cooldown = lbl_806D1898;
                 return;
@@ -107,7 +107,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
         case 3:
             if (g_totalLaps - 1 == g_totalLaps - self->driver->lap) {
                 self->mode = 3;
-                self->path = fn_801DC9AC(candidate);
+                self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
                 self->cooldown = lbl_806D1898;
                 return;
@@ -116,14 +116,14 @@ extern "C" void PathFollower_Update(PathFollower *self)
         case 4:
             if (g_totalLaps - self->driver->lap == 1) {
                 self->mode = 4;
-                self->path = fn_801DC9AC(candidate);
+                self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
                 self->cooldown = lbl_806D1898;
                 return;
             }
             break;
         }
-        candidate = fn_801DC9FC(self->selection, candidate);
+        candidate = PathRule_FindNext(self->selection, candidate);
     }
     if (self->selection != self->driver->path) {
         self->selection = self->driver->path;

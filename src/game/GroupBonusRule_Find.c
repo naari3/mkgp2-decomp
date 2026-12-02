@@ -28,7 +28,7 @@ static inline unsigned char PathCond_Matches(PathCond c) {
     return 1;
 }
 
-int fn_801DCCE4(void) {
+int GroupBonusRule_Find(void) {
     int i;
 
     for (i = 0; i < lbl_806CFF0C; i++) {

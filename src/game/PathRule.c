@@ -2,14 +2,14 @@
 
 extern Entry_804E3C5C lbl_804E3C5C[];
 
-int fn_801DC9AC(int idx) {
+int PathRule_GetPath(int idx) {
     if (idx < 0) {
         return 0;
     }
     return lbl_804E3C5C[idx].f10;
 }
 
-int fn_801DC9D4(int idx) {
+int PathRule_GetKind(int idx) {
     if (idx < 0) {
         return -1;
     }

@@ -1,4 +1,4 @@
-extern void *lbl_806D18B4;
+extern void *g_enemyParam4Player;
 extern char lbl_803BD08C[];
 extern void MemoryManager_TimedFree(void *);
 extern void DebugPrintf(const char *fmt, ...);
@@ -10,9 +10,9 @@ static inline void DeleteSingleton(void *p) {
     }
 }
 
-void fn_801DE15C(void) {
-    if (lbl_806D18B4 != 0) {
-        DeleteSingleton(lbl_806D18B4);
+void clEnemyParam4Player_Release(void) {
+    if (g_enemyParam4Player != 0) {
+        DeleteSingleton(g_enemyParam4Player);
     }
-    lbl_806D18B4 = 0;
+    g_enemyParam4Player = 0;
 }

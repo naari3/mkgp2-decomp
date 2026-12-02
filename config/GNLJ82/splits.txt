@@ -7982,7 +7982,7 @@ game/fn_801DC664.c:
 	extabindex  start:0x800283AC end:0x800283B8
 	.text       start:0x801DC664 end:0x801DC69C
 
-game/AIItemSlot_GetItemUse.c:
+game/AIItemSlot.c:
 	.text       start:0x801DC69C end:0x801DC740
 
 game/AIItemSlot_SetPosition.c:
@@ -7998,10 +7998,10 @@ game/AI_GetHitCooldown.c:
 	extabindex  start:0x800283C4 end:0x800283D0
 	.text       start:0x801DC888 end:0x801DC9AC
 
-game/fn_801DC9AC.c:
+game/PathRule.c:
 	.text       start:0x801DC9AC end:0x801DC9FC
 
-game/fn_801DC9FC.c:
+game/PathRule_FindNext.c:
 	extab       start:0x80015940 end:0x80015948
 	extabindex  start:0x800283D0 end:0x800283DC
 	.text       start:0x801DC9FC end:0x801DCB18
@@ -8011,10 +8011,10 @@ game/PathVariant_Select.c:
 	extabindex  start:0x800283DC end:0x800283E8
 	.text       start:0x801DCB18 end:0x801DCC6C
 
-game/fn_801DCC6C.c:
+game/GroupBonusRule.c:
 	.text       start:0x801DCC6C end:0x801DCCE4
 
-game/fn_801DCCE4.c:
+game/GroupBonusRule_Find.c:
 	extab       start:0x80015950 end:0x80015958
 	extabindex  start:0x800283E8 end:0x800283F4
 	.text       start:0x801DCCE4 end:0x801DCDCC
@@ -8074,15 +8074,15 @@ game/LateralOffset_GetMagnitude.c:
 	extabindex  start:0x80028454 end:0x80028460
 	.text       start:0x801DDC5C end:0x801DDD6C
 
-game/fn_801DDD6C.c:
+game/clEnemyParam4Player.c:
 	.text       start:0x801DDD6C end:0x801DE15C
 
-game/fn_801DE15C.c:
+game/clEnemyParam4Player_Release.c:
 	extab       start:0x800159A0 end:0x800159A8
 	extabindex  start:0x80028460 end:0x8002846C
 	.text       start:0x801DE15C end:0x801DE1B0
 
-game/fn_801DE1B0.cpp:
+game/clEnemyParam4Player_Get.cpp:
 	extab       start:0x800159A8 end:0x800159C0
 	extabindex  start:0x8002846C end:0x80028478
 	.text       start:0x801DE1B0 end:0x801DE208

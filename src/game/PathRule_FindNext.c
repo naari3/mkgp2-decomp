@@ -26,7 +26,7 @@ static inline unsigned char KartCond_MatchesRace(KartCond c) {
     return 1;
 }
 
-int fn_801DC9FC(int kart, int prev) {
+int PathRule_FindNext(int kart, int prev) {
     int i;
 
     if (lbl_806CFF14 <= prev + 1) {

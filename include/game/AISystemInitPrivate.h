@@ -11,7 +11,7 @@ extern AIKart *Read_U32[8];
 extern AIPairRecord lbl_806793D8[8];
 extern const float lbl_806DA3F4;
 void *GetEnemyParam();
-void fn_801DE1B0();
+void clEnemyParam4Player_Get();
 void PathFollower_EnsureGlobalAlloc();
 void fn_801DC664();
 void fn_801DB95C();
