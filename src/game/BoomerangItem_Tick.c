@@ -1,25 +1,55 @@
-/* --- owned .rodata 0x80330398..0x80330794 (tools/own_data.py) --- */
+/* The boomerang tick addresses its joints relative to this table. */
 #pragma force_active on
-/* was a byte array; cut into strings, floats and small integers by value and at the offsets this unit uses
- * (tools/autodata_bytes.py). x_ members are bytes that fit
- * none of these and are still in the console's byte order if they are wider than a byte. */
-typedef struct BoomerangItem_Tick_rodata_80330398_Pool {
-    float f_000[255];
-} BoomerangItem_Tick_rodata_80330398_Pool;
-const BoomerangItem_Tick_rodata_80330398_Pool BoomerangItem_Tick_rodata_80330398 = {
-    { 1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f }
+const float BoomerangItem_Tick_rodata_80330398[255] = {
+    1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
+    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
+    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
+    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
+    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
+    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
+    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
+    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
+    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f,
 };
+
+typedef struct PaceKey {
+    float t[4];
+    float v[4];
+} PaceKey;
+
+const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
+    { 0.0f, 25.0f, 40.0f, 60.0f },
+    { 1.0f, 0.8f, 1.2f, 1.0f }
+};
+
+static const char boomerangHatiJoint[] = "item_hati_joint";
+static const char boomerangFlowerJoint[] = "item_flower_joint";
+static const char boomerangTopJoint[] = "item_top_joint";
 #pragma force_active reset
 /* BoomerangItem_Tick (0x800FFBB8): per-frame tick of the boomerang item.
  * On spawn it allocates its partner object (kind 0x57) and splits the two
  * blade joints between them. State 1 is held/flying, state 2 fades it out
  * or tethers it back to the kart. Each frame the partner follows the
- * item's "boomerang" joint, scaled by the spin pace. */
+ * item's top joint, scaled by the spin pace. */
 #include "game/types/ItemObject.h"
-#include "game/types/BoomerangWork.h"
 #include "game/types/Vec.h"
-
-#include "game/types/BoomerangWork.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
@@ -69,16 +99,15 @@ static inline void Timer_Tick(unsigned int *t)
 
 void BoomerangItem_Tick(ItemObject *self)
 {
-    const char *base = (const char *)&BoomerangItem_Tick_rodata_80330398;
-    BoomerangWork *w = (BoomerangWork *)(self->work);
+    BoomerangWork *w = &self->boomerang;
     float m[4][4];
 
     switch (self->state) {
     case 0:
         w->spawned = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x55);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, base + 0x41C, 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, base + 0x42C, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, boomerangHatiJoint, 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, boomerangFlowerJoint, 0x10, 1);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->thrown = 1;
         self->sprite.flags = 4;
@@ -86,15 +115,15 @@ void BoomerangItem_Tick(ItemObject *self)
         self->hitState = 0;
         w->sub = ItemObject_AllocFromPool(fn_800D748C);
         if (w->sub != 0) {
-            w->sub->work[0xF0] = w->shellColor;
-            w->sub->work[0x90] = 1;
+            w->sub->boomerang.shellColor = w->shellColor;
+            w->sub->common.active = 1;
             w->sub->kind = 0x57;
             w->sub->parent = self;
             SpriteSlot_InitNonLoop(&w->sub->sprite, 0x56);
-            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, base + 0x41C, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, base + 0x42C, 0x10, 0);
-            *(void **)(w->sub->work + 0x94) = w->owner;
-            *(void **)(w->sub->work + 0x98) = w->driver;
+            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, boomerangHatiJoint, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, boomerangFlowerJoint, 0x10, 0);
+            w->sub->common.ownerSlot = w->owner.slot;
+            w->sub->common.driver = w->driver;
             w->sub->hitPriority = 4;
             w->sub->hitState = 0;
         }
@@ -238,7 +267,7 @@ void BoomerangItem_Tick(ItemObject *self)
     }
     SpriteSlot_TickAnim(&self->sprite);
     if (w->sub != 0) {
-        JointByName_GetWorldPosition(&w->sub->position, &self->sprite, base + 0x440);
+        JointByName_GetWorldPosition(&w->sub->position, &self->sprite, boomerangTopJoint);
         w->sub->scale = self->scale * w->pace;
         w->sub->sprite.alpha = self->sprite.alpha;
         w->sub->sprite.animated = self->sprite.animated;

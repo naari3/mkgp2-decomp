@@ -4535,10 +4535,10 @@ game/BoomerangItem_Tick.c:
 	extab       start:0x8000B7C4 end:0x8000B7CC
 	extabindex  start:0x800240BC end:0x800240C8
 	.text       start:0x800FFBB8 end:0x80100284
-	.rodata     start:0x80330398 end:0x80330794
+	.rodata     start:0x80330398 end:0x803307E7
 
 game/autodata/rodata_80330794.c:
-	.rodata     start:0x80330794 end:0x80331694
+	.rodata     start:0x803307E8 end:0x80331692
 
 game/autodata/rodata_80331698.c:
 	.rodata     start:0x80331698 end:0x80331BD8
