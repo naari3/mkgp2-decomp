@@ -930,10 +930,13 @@ Tried without result this round:
     all clMapAnim.h: ~clMapAnimBase (generated first), then the header-only
     clMapAnimHSD's ~ and Update (generated last), so the in-class
     ~clMapAnimBase is right and the original also emitted the inlined
-    AddAnimated out of line before it (stripped at link). Idea: have
-    tools/postprocess_extab_user.py drop the extab/extabindex entries of a
-    local function nothing references, so mwld never sees the stripped
-    entry first.
+    AddAnimated out of line before it (stripped at link). Tried (12-02):
+    reorder_extab moving the entries of unreferenced local functions
+    (AddAnimated, AddTracks) last still hits ELF_gen.c 819, because the
+    weak ~ChildVector copy (dropped too, kept elsewhere) stays in the
+    middle; the old entry had all three last. mwld 1.3.2 seems to need every
+    dropped entry after the kept ones, and which weak copies get dropped is
+    not visible in the object. Reverted.
   - StrPcb_Lifetime_nm1: SOLVED (12-02) with ~StrPcbBuffer defined in a
     header included after StrPcb_Shutdown and -sym on. Same for
     clFlowCourse (fn_801D1684). A function whose extab entry is earlier than
