@@ -7865,7 +7865,7 @@ game/DisplayContext_Init.c:
 	extabindex  start:0x800282C8 end:0x800282D4
 	.text       start:0x801DB710 end:0x801DB800
 
-game/EnemyItemTable_GetEffectKind.c:
+game/EnemyItemTable.c:
 	.text       start:0x801DB800 end:0x801DB8BC
 
 game/EnemyItemTable_Release.c:
@@ -8995,9 +8995,10 @@ game/clCSSceneNextRaceBT_tail.cpp:
 	extabindex  start:0x8002A638 end:0x8002A680
 	.text       start:0x80225F34 end:0x80226640
 
-game/fn_80226640.c:
+game/clCSSceneNextRaceBTTimer.cpp:
 	.text       start:0x80226640 end:0x8022664C
 	.ctors      start:0x802E8944 end:0x802E8948
+	.sbss       start:0x806D1A78 end:0x806D1A80
 
 game/clCSSceneNextRaceGP.cpp:
 	extab       start:0x8001BA2C end:0x8001BA88
@@ -9430,9 +9431,10 @@ game/CardCreditFlow.cpp:
 game/autodata/rodata_803EF418.c:
 	.rodata     start:0x803EF418 end:0x803EF5B0
 
-game/fn_80242DE0.c:
+game/clMnCardRenewFadeLength.cpp:
 	.text       start:0x80242DE0 end:0x80242DEC
 	.ctors      start:0x802E895C end:0x802E8960
+	.sbss       start:0x806D1A98 end:0x806D1AA0
 
 game/clMrrDisp2.cpp:
 	extab       start:0x8001D09C end:0x8001D230
@@ -9649,9 +9651,10 @@ game/ContinueScene_tail.cpp:
 	extabindex  start:0x8002B6DC end:0x8002B700
 	.text       start:0x8024E1DC end:0x8024E338
 
-game/fn_8024E338.c:
+game/ContinueSceneTimer.cpp:
 	.text       start:0x8024E338 end:0x8024E344
 	.ctors      start:0x802E8968 end:0x802E896C
+	.sbss       start:0x806D1AB8 end:0x806D1AC0
 
 game/BattleContinueScene.cpp:
 	extab       start:0x8001E78C end:0x8001E958
@@ -9667,9 +9670,10 @@ game/autodata/sdata_806D09C8.c:
 game/autodata/rodata_803F0A40.c:
 	.rodata     start:0x803F0A40 end:0x803F0AB0
 
-game/fn_8024F400.c:
+game/BattleContinueSceneTimer.cpp:
 	.text       start:0x8024F400 end:0x8024F40C
 	.ctors      start:0x802E896C end:0x802E8970
+	.sbss       start:0x806D1AC0 end:0x806D1AC8
 
 game/dtor_8024F40C.c:
 	extab       start:0x8001E958 end:0x8001E960
