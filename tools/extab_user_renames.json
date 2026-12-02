@@ -2579,8 +2579,10 @@
     "@12": "@eti_80020BA0"
   },
   "src/game/clItemBoxResponder_DebrisParticle_Dtor.c": {
-    "@9": "@etb_80007B54",
-    "@10": "@eti_80020BAC"
+    "__dt__11BoxParticleFv": "clItemBoxResponder_DebrisParticle_Dtor",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@7": "@etb_80007B54",
+    "@8": "@eti_80020BAC"
   },
   "src/game/clItemBoxResponder_Rebind.c": {
     "@27": "@etb_80007B5C",
