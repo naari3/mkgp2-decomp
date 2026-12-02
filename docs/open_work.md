@@ -511,6 +511,13 @@ Tried without result this round:
 - clItemBoxResponder_SpawnDebris pointer walk: `particles[i]` is 81 lines;
   a `BoxParticle *pp` stepped in the body or in the for header: 27 (one
   instruction longer).
+- regalloc_patterns 133/134 applied to this half: PCBCheckProcess's header
+  is now the bit-field view (landed, byte-identical) but the dead-def pragma
+  still stays (4 lines: base/slot registers swapped; `base + i`, the
+  global directly, a stepped `slot`: 4 or 5). fn_8018B31C already has the
+  [6][12][2] shape: `lbl_80377C20[schedule]` in every spelling (cast index,
+  `*(t + s)`, a row pointer) is 10 lines, the section base and the row
+  offset swap registers (`add r6,r3,r4`).
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
