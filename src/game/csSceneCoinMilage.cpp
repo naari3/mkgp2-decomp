@@ -123,7 +123,9 @@ struct TextSprite {
 struct TextManager {
     char pad000[0x18];
     int visible;
-    char pad01C[0x22C - 0x1C];
+    char pad01C[0x4];
+    unsigned int color;  /* RGBA */
+    char pad024[0x22C - 0x24];
     float spacing;
     TextManager();
     ~TextManager();
@@ -1352,10 +1354,10 @@ void ItemWnd::ShowItem() {
         spr[1]->SetAnimParam(0x1ECF, 0x1ECD);
         spr[1]->SetAnimParam(0x1ED1, 0x1ECD);
         spr[1]->SetAnimParam(0x1ED3, 0x1ECD);
-        *(unsigned int *)((char *)&texts[3] + 0x20) = 0xE0202000;
-        *(unsigned int *)((char *)&texts[4] + 0x20) = 0xFFFFFF00;
-        *(unsigned int *)((char *)&texts[5] + 0x20) = 0xFFFFFF00;
-        *(unsigned int *)((char *)&texts[6] + 0x20) = 0xFFFFFF00;
+        texts[3].color = 0xE0202000;
+        texts[4].color = 0xFFFFFF00;
+        texts[5].color = 0xFFFFFF00;
+        texts[6].color = 0xFFFFFF00;
         fn_80121E10(&label);
         label.resId = 0x1D5E;
         label.Show(lbl_806DB1CC, lbl_806DB290, lbl_806DB194);
@@ -1372,12 +1374,12 @@ void ItemWnd::ShowItem() {
         SetItemSprites(this, alpha);
         f = alpha;
         int a = (int)(lbl_806DB24C * f);
-        *(unsigned int *)((char *)&texts[3] + 0x20) = PackColor(0xE0, 0x20, 0x20, a);
+        texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
         labelColor |= a & 0xFF;
         textColor = (textColor & 0xFFFFFF00u) | (a & 0xFF);
-        *(unsigned int *)((char *)&texts[4] + 0x20) = textColor;
-        *(unsigned int *)((char *)&texts[5] + 0x20) = textColor;
-        *(unsigned int *)((char *)&texts[6] + 0x20) = textColor;
+        texts[4].color = textColor;
+        texts[5].color = textColor;
+        texts[6].color = textColor;
         SetItemLabels(this, labelColor);
         if (timer >= 15) {
             spr[2]->alpha = lbl_806DB194;
@@ -1401,12 +1403,12 @@ void ItemWnd::ShowItem() {
         SetItemSprites(this, alpha);
         f = alpha;
         int a = (int)(lbl_806DB24C * f);
-        *(unsigned int *)((char *)&texts[3] + 0x20) = PackColor(0xE0, 0x20, 0x20, a);
+        texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
         labelColor |= a & 0xFF;
         textColor = (textColor & 0xFFFFFF00u) | (a & 0xFF);
-        *(unsigned int *)((char *)&texts[4] + 0x20) = textColor;
-        *(unsigned int *)((char *)&texts[5] + 0x20) = textColor;
-        *(unsigned int *)((char *)&texts[6] + 0x20) = textColor;
+        texts[4].color = textColor;
+        texts[5].color = textColor;
+        texts[6].color = textColor;
         SetItemLabels(this, labelColor);
         if (timer >= 10) {
             label.resId = -1;
