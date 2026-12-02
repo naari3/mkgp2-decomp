@@ -28,7 +28,7 @@ unsigned char Sprite_AdvanceAnim(FigureSprite*,float);
 void Sprite_SetupAnim(FigureSprite*,int,int,int);
 void Sprite_SetAnimParam(FigureSprite*,int,short);
 void fn_801A0550(FigureSprite*);
-void fn_8019FF6C(FigureSprite*,int);
+void SpriteAnim_SetFlag(FigureSprite*,int);
 void Sprite_Destroy(FigureSprite*,int);
 }
 #endif

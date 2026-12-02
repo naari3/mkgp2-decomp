@@ -7243,10 +7243,10 @@ game/sprite/Sprite_SetAnimTime.c:
 game/sprite/fn_8019FF50.c:
 	.text       start:0x8019FF50 end:0x8019FF6C
 
-game/sprite/fn_8019FF6C.c:
+game/sprite/SpriteAnim_SetFlag.c:
 	.text       start:0x8019FF6C end:0x8019FF8C
 
-game/sprite/fn_8019FF8C.c:
+game/sprite/SpriteAnim_Sample.c:
 	extab       start:0x80012990 end:0x80012998
 	extabindex  start:0x80027500 end:0x8002750C
 	.text       start:0x8019FF8C end:0x801A0004
@@ -7319,52 +7319,52 @@ game/sprite/fn_801A0BE0.c:
 	extabindex  start:0x80027578 end:0x80027584
 	.text       start:0x801A0BE0 end:0x801A0D90
 
-game/sprite/fn_801A0D90.c:
+game/sprite/SprFile_Relocate.c:
 	extab       start:0x800129E8 end:0x800129F0
 	extabindex  start:0x80027584 end:0x80027590
 	.text       start:0x801A0D90 end:0x801A0DF0
 
-game/sprite/fn_801A0DF0.c:
+game/sprite/SprSlot_Commit.c:
 	extab       start:0x800129F0 end:0x800129F8
 	extabindex  start:0x80027590 end:0x8002759C
 	.text       start:0x801A0DF0 end:0x801A0E54
 
-game/sprite/fn_801A0E54.c:
+game/sprite/SprSlot_SetColorOffset.c:
 	extab       start:0x800129F8 end:0x80012A00
 	extabindex  start:0x8002759C end:0x800275A8
 	.text       start:0x801A0E54 end:0x801A0FD4
 
-game/sprite/fn_801A0FD4.c:
+game/sprite/SprSlot_SetColor.c:
 	extab       start:0x80012A00 end:0x80012A08
 	extabindex  start:0x800275A8 end:0x800275B4
 	.text       start:0x801A0FD4 end:0x801A109C
 
-game/sprite/fn_801A109C.c:
+game/sprite/SprSlot_SetUV.c:
 	extab       start:0x80012A08 end:0x80012A10
 	extabindex  start:0x800275B4 end:0x800275C0
 	.text       start:0x801A109C end:0x801A10DC
 
-game/sprite/fn_801A10DC.c:
+game/sprite/SprSlot_SetScale.c:
 	extab       start:0x80012A10 end:0x80012A18
 	extabindex  start:0x800275C0 end:0x800275CC
 	.text       start:0x801A10DC end:0x801A1128
 
-game/sprite/fn_801A1128.c:
+game/sprite/SprSlot_SetPos.c:
 	extab       start:0x80012A18 end:0x80012A20
 	extabindex  start:0x800275CC end:0x800275D8
 	.text       start:0x801A1128 end:0x801A1174
 
-game/sprite/fn_801A1174.c:
+game/sprite/SprSlot_Create.c:
 	extab       start:0x80012A20 end:0x80012A28
 	extabindex  start:0x800275D8 end:0x800275E4
 	.text       start:0x801A1174 end:0x801A1280
 
-game/sprite/fn_801A1280.c:
+game/sprite/SprSlot_ClearAll.c:
 	extab       start:0x80012A28 end:0x80012A30
 	extabindex  start:0x800275E4 end:0x800275F0
 	.text       start:0x801A1280 end:0x801A12F0
 
-game/sprite/fn_801A12F0.c:
+game/sprite/SpriteAnimData_Free.c:
 	extab       start:0x80012A30 end:0x80012A38
 	extabindex  start:0x800275F0 end:0x800275FC
 	.text       start:0x801A12F0 end:0x801A13BC
@@ -7379,7 +7379,7 @@ game/sprite/fn_801A1494.c:
 	extabindex  start:0x80027608 end:0x80027614
 	.text       start:0x801A1494 end:0x801A1678
 
-game/sprite/fn_801A1678.c:
+game/sprite/SpriteSystem_ReleaseResources.c:
 	extab       start:0x80012A48 end:0x80012A50
 	extabindex  start:0x80027614 end:0x80027620
 	.text       start:0x801A1678 end:0x801A16F0

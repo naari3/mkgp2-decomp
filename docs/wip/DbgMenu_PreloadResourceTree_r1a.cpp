@@ -178,7 +178,7 @@ extern void Sprite_AdvanceAnim(Sprite *s, float t);
 extern void fn_801A0004(Sprite *s);
 extern void Sprite_Destroy(Sprite *s, int flag);
 extern void fn_8019FEF4(Sprite *s);
-extern void fn_801A1280(void);
+extern void SprSlot_ClearAll(void);
 extern void fn_8011FAB8(void);
 extern void SetTimerModeEnabled(int on);
 extern void SetReverseRoundFlag(int on);
@@ -1042,7 +1042,7 @@ extern "C" unsigned char TestMenuScrollList_Update(SpritePair *self)
             SpriteHandle_DrawOnce(&r, 7);
         }
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     Sprite_AdvanceAnim(self->s[0], 0.0165f);
     fn_801A0004(self->s[0]);
     return 0;
@@ -1103,7 +1103,7 @@ extern "C" unsigned char TestMenuFourSprite_Update(SpritePair *self)
     if (Pad0()->IsHeld(0x400) == 1) {
         return 1;
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     for (i = 0; i < 4; i++) {
         if (self->s[i] != 0) {
             Sprite_AdvanceAnim(self->s[i], 0.0165f);

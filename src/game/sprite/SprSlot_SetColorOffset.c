@@ -3,10 +3,10 @@
 extern SpriteColorContext lbl_8067897C;
 extern int lbl_80678A0C[];
 extern int lbl_806D16E8;
-extern void fn_8011F610(int, unsigned char, unsigned char, unsigned char);
+extern void SpriteHandle_SetRGB(int, unsigned char, unsigned char, unsigned char);
 extern void SpriteHandle_SetCornerAlpha(int, int);
 
-void fn_801A0E54(int r, int g, int b, int a) {
+void SprSlot_SetColorOffset(int r, int g, int b, int a) {
     short red, green, blue, alpha;
     if (lbl_80678A0C[lbl_806D16E8] != -1) {
         lbl_8067897C.redOffset = r;
@@ -25,7 +25,7 @@ void fn_801A0E54(int r, int g, int b, int a) {
         alpha = (int)(255.0f * lbl_8067897C.alpha) + a;
         if (alpha > 255) alpha -= 255;
         if (alpha < 0) alpha = 0;
-        fn_8011F610(lbl_80678A0C[lbl_806D16E8], (unsigned char)red, (unsigned char)green, (unsigned char)blue);
+        SpriteHandle_SetRGB(lbl_80678A0C[lbl_806D16E8], (unsigned char)red, (unsigned char)green, (unsigned char)blue);
         SpriteHandle_SetCornerAlpha(lbl_80678A0C[lbl_806D16E8], (unsigned char)alpha);
     }
 }

@@ -1,10 +1,10 @@
 #include "game/SpriteAnimTraversal_private.h"
 
-extern void fn_801A1174(int, void *, short, short, short);
-extern void fn_801A109C(float *);
-extern void fn_801A0FD4(float, float, float, float);
-extern void fn_801A0E54(int, int, int, int);
-extern void fn_801A0DF0(void);
+extern void SprSlot_Create(int, void *, short, short, short);
+extern void SprSlot_SetUV(float *);
+extern void SprSlot_SetColor(float, float, float, float);
+extern void SprSlot_SetColorOffset(int, int, int, int);
+extern void SprSlot_Commit(void);
 
 static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw,
     float *composed, short rr, short gg, short bb, short aa,
@@ -13,11 +13,11 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
     int first = draw->resource;
     int j;
     for (j = 0; j < n; j++) {
-        fn_801A1174(s->data->resources[first + j], s->resourceContext, rr, gg, bb);
-        fn_801A109C(composed);
-        fn_801A0FD4(cr, cg, cb, newAlpha);
-        fn_801A0E54(rr, gg, bb, aa);
-        fn_801A0DF0();
+        SprSlot_Create(s->data->resources[first + j], s->resourceContext, rr, gg, bb);
+        SprSlot_SetUV(composed);
+        SprSlot_SetColor(cr, cg, cb, newAlpha);
+        SprSlot_SetColorOffset(rr, gg, bb, aa);
+        SprSlot_Commit();
     }
 }
 

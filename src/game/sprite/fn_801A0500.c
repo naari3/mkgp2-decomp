@@ -2,13 +2,13 @@
 
 #include "game/types/SpriteAnim.h"
 
-extern void fn_801A12F0(SpriteAnimData *d);
+extern void SpriteAnimData_Free(SpriteAnimData *d);
 
 int fn_801A0500(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }
-    fn_801A12F0(s->data);
+    SpriteAnimData_Free(s->data);
     s->data = 0;
     s->name = 0;
     return 1;

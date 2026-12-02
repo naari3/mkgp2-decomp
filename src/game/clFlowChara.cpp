@@ -283,11 +283,11 @@ extern "C" {
 
 extern const float lbl_806D9B98, lbl_806D9B9C, lbl_806D9BA0, FLOAT_TEX_POS_X;
 extern const float lbl_806D9BA8, lbl_806D9BAC;
-void fn_801A1174(int,int,int,int,int);
-void fn_801A1128(float,float);
-void fn_801A0DF0();
+void SprSlot_Create(int,int,int,int,int);
+void SprSlot_SetPos(float,float);
+void SprSlot_Commit();
 void fn_801A0004(void*);
-void fn_8011FAB8(); void fn_801A1280();
+void fn_8011FAB8(); void SprSlot_ClearAll();
 void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
 void Object_RenderJObjTree(void*,int);
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,int,int); void SpriteHandle_DrawOnce(void*,int);
@@ -412,7 +412,7 @@ void PSMTXTrans(CharaMatrix*, float, float, float);
 void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 int Sprite_AdvanceAnim(CharaSprite*, float);
-int fn_8019FF6C(CharaSprite*, unsigned char);
+int SpriteAnim_SetFlag(CharaSprite*, unsigned char);
 void fn_801699D8(unsigned int, unsigned char);
 int fn_801B84B4(int);
 void PlaySelectChangeSE();
@@ -479,7 +479,7 @@ extern void fn_80169C44(void);
 extern void Object_DtorWithGXSync(void *o, int del);
 extern void clRom_PurgeAll(void);
 extern void ReleaseResource(int id);
-extern void fn_801A1678(void);
+extern void SpriteSystem_ReleaseResources(void);
 extern void __dt__13clFlowProcessFv(void *self, int del);
 
 
@@ -673,7 +673,7 @@ clFlowChara::~clFlowChara() {
         }
     }
     Sprite_Destroy(self->x5C, 1);
-    fn_801A1678();
+    SpriteSystem_ReleaseResources();
 }
 #undef self
 #pragma exceptions reset
@@ -779,7 +779,7 @@ int clFlowChara::Update()
             for (int i = 0; i < 13; ++i) {
                 if (i == self->selection) fn_801C37E8((FrameSet*)self, i, 0x1E, 0, FLOAT_FULL_ALPHA);
                 else fn_801C37E8((FrameSet*)self, i, 0x168, 0, FLOAT_ARROW_SCALE);
-                fn_8019FF6C(self->sprites[i], 1);
+                SpriteAnim_SetFlag(self->sprites[i], 1);
             }
             FlowTimer_Set(self->timeLeft); self->pending = 1;
             fn_801699D8(0, 1);
@@ -909,15 +909,15 @@ void clFlowChara::Draw() {
     CharaDrawView* self = (CharaDrawView*)this;
     int i;
     if (self->state == 1 || self->state == 2 || self->state == 3) {
-        fn_801A1174(0x16ac,4,0,0,0);
-        fn_801A1128(lbl_806D9B98,lbl_806D9B9C); fn_801A0DF0();
-        fn_801A1174(FrameParam_ARRAY_8049aad0[self->selection].icon,5,0,0,0);
-        fn_801A1128(lbl_806D9BA0,FLOAT_TEX_POS_X); fn_801A0DF0();
+        SprSlot_Create(0x16ac,4,0,0,0);
+        SprSlot_SetPos(lbl_806D9B98,lbl_806D9B9C); SprSlot_Commit();
+        SprSlot_Create(FrameParam_ARRAY_8049aad0[self->selection].icon,5,0,0,0);
+        SprSlot_SetPos(lbl_806D9BA0,FLOAT_TEX_POS_X); SprSlot_Commit();
     }
     for (i=0;i<13;i++) if(i != self->selection && self->sprites[i]) fn_801A0004(self->sprites[i]);
     if (self->sprites[self->selection]) fn_801A0004(self->sprites[self->selection]);
     if(self->header) fn_801A0004(self->header);
-    fn_8011FAB8(); fn_801A1280();
+    fn_8011FAB8(); SprSlot_ClearAll();
     if(self->display) {
         if(self->left) fn_801A0004(self->left);
         if(self->right) fn_801A0004(self->right);
@@ -933,8 +933,8 @@ void clFlowChara::Draw() {
         }
     }
     if(self->state == 1 || self->state == 2 || self->state == 3) {
-        fn_801A1174(0x16ad,5,0,0,0);
-        fn_801A1128(lbl_806D9BA8,lbl_806D9BAC); fn_801A0DF0();
+        SprSlot_Create(0x16ad,5,0,0,0);
+        SprSlot_SetPos(lbl_806D9BA8,lbl_806D9BAC); SprSlot_Commit();
         TextRenderer_Draw(TextRenderer_GetInstance(),self->extra,6);
         if(self->variants[self->cursor] == 2) SpriteHandle_DrawOnce((char*)self+0x17c,5);
     }

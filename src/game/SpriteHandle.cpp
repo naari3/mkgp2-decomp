@@ -641,7 +641,7 @@ extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
     }
 }
 
-extern "C" void fn_8011F610(int h, unsigned char r, unsigned char g, unsigned char b) {
+extern "C" void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         s->color[0] = (s->color[0] & 0xFF) | (r << 24) | (g << 16) | (b << 8);
@@ -651,7 +651,7 @@ extern "C" void fn_8011F610(int h, unsigned char r, unsigned char g, unsigned ch
     }
 }
 
-extern "C" void fn_8011F6C8(int h, float *uv) {
+extern "C" void SpriteHandle_SetUV(int h, float *uv) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         s->hasUV = 1;
@@ -665,18 +665,18 @@ extern "C" void fn_8011F6C8(int h, float *uv) {
     }
 }
 
-extern "C" void fn_8011F744(int h, float x, float y) {
+extern "C" void SpriteHandle_SetScale(int h, float x, float y) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
-        if (s->posX != x || s->posY != y) {
-            s->posX = x;
-            s->posY = y;
+        if (s->scaleX != x || s->scaleY != y) {
+            s->scaleX = x;
+            s->scaleY = y;
             s->dirty = 1;
         }
     }
 }
 
-extern "C" void fn_8011F7AC(int h, float r) {
+extern "C" void SpriteHandle_SetRot(int h, float r) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->rot != r) {
@@ -686,12 +686,12 @@ extern "C" void fn_8011F7AC(int h, float r) {
     }
 }
 
-extern "C" void fn_8011F804(int h, float x, float y) {
+extern "C" void SpriteHandle_SetPos(int h, float x, float y) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
-        if (s->sizeX != x || s->sizeY != y) {
-            s->sizeX = x;
-            s->sizeY = y;
+        if (s->x != x || s->y != y) {
+            s->x = x;
+            s->y = y;
             s->dirty = 1;
         }
     }
@@ -852,8 +852,8 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     h->tevMode = a->f8;
     h->posMode = a->fC != 0;
     h->posMode_026 = a->f10;
-    h->sizeX = a->f14;
-    h->sizeY = a->f18;
+    h->x = a->f14;
+    h->y = a->f18;
     *(float *)h->z = a->f1C;
     h->rot = a->f28;
     if (h->tevMode == 2) {
@@ -862,8 +862,8 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     } else {
         ResourceTable_GetSizeXY(baseId, &h->texW, &h->texH);
     }
-    h->posX = a->f2C;
-    h->posY = a->f30;
+    h->scaleX = a->f2C;
+    h->scaleY = a->f30;
     h->color[0] = ((unsigned int *)a->slots)[0];
     h->color[1] = ((unsigned int *)a->slots)[1];
     h->color[2] = ((unsigned int *)a->slots)[2];
@@ -1180,14 +1180,14 @@ extern "C" void fn_801217E8(SpriteHandle *s) {
     ResourceTable_GetScaleXY(s->resId, &sx, &sy);
     signed char kind = ResourceTable_GetFlagsByte(s->resId);
     s->clipFlags = 0;
-    if (s->posX < g_glyphClipMinXY) {
+    if (s->scaleX < g_glyphClipMinXY) {
         s->clipFlags |= 1;
     }
-    if (s->posY < g_glyphClipMinXY) {
+    if (s->scaleY < g_glyphClipMinXY) {
         s->clipFlags |= 2;
     }
-    float w = sx * (s->texW * (float)__fabs(s->posX));
-    float h = sy * (s->texH * (float)__fabs(s->posY));
+    float w = sx * (s->texW * (float)__fabs(s->scaleX));
+    float h = sy * (s->texH * (float)__fabs(s->scaleY));
     float cs = LUT_Cosine(s->rot);
     float sn = LUT_Sine(s->rot);
     if (kind == 9) {
@@ -1196,11 +1196,11 @@ extern "C" void fn_801217E8(SpriteHandle *s) {
             s->corner[i][0] = sn * (w * c9[i][0]) - cs * (h * c9[i][1]);
             s->corner[i][1] = cs * (w * c9[i][0]) + sn * (h * c9[i][1]);
             if (s->posMode_026 == 1) {
-                s->corner[i][0] += s->sizeX;
-                s->corner[i][1] += s->sizeY;
+                s->corner[i][0] += s->x;
+                s->corner[i][1] += s->y;
             } else {
-                s->corner[i][0] += s->texW * lbl_806D6D88 + s->sizeX;
-                s->corner[i][1] += s->texH * lbl_806D6D88 + s->sizeY;
+                s->corner[i][0] += s->texW * lbl_806D6D88 + s->x;
+                s->corner[i][1] += s->texH * lbl_806D6D88 + s->y;
             }
         }
     } else if (s->hasUV) {
@@ -1226,8 +1226,8 @@ extern "C" void fn_801217E8(SpriteHandle *s) {
             yy += h * o[1];
             s->corner[i][0] = xx * sn - yy * cs;
             s->corner[i][1] = xx * cs + yy * sn;
-            s->corner[i][0] += s->sizeX;
-            s->corner[i][1] += s->sizeY;
+            s->corner[i][0] += s->x;
+            s->corner[i][1] += s->y;
         }
     }
 }

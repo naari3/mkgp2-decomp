@@ -12,6 +12,6 @@ extern "C" void fn_8023F5B4(Sprite **self, const SpriteResourceId *resource,
     if (!*self) {
         *self = new Sprite(resource->id, 1, 0);
         SetPosition(*self, x, y);
-        fn_8019FF6C(*self, enabled);
+        SpriteAnim_SetFlag(*self, enabled);
     }
 }

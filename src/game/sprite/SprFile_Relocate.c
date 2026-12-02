@@ -6,7 +6,7 @@ typedef struct SprFile {
 
 extern void fn_801A0BE0(SprFile *f, unsigned int frames);
 
-int fn_801A0D90(SprFile *f, unsigned int params) {
+int SprFile_Relocate(SprFile *f, unsigned int params) {
     if (f == 0) {
         return 0;
     }

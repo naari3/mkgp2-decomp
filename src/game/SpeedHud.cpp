@@ -32,9 +32,9 @@ void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteLayer_SetResource(int sprite, int id);
-void fn_8011F804(int sprite, float x, float y);
-void fn_8011F744(int sprite, float sx, float sy);
-void fn_8011F610(int sprite, unsigned char r, unsigned char g, unsigned char b);
+void SpriteHandle_SetPos(int sprite, float x, float y);
+void SpriteHandle_SetScale(int sprite, float sx, float sy);
+void SpriteHandle_SetRGB(int sprite, unsigned char r, unsigned char g, unsigned char b);
 #include "game/types/tween_set_order.h"
 void fn_8020A734(FlowFader *fader, int frames, float from, float to);
 void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
@@ -90,13 +90,13 @@ struct GaugeMark {
             SpriteHandle_SetCornerAlpha(sprite, fn_8020A788(fade.p) < 0 ? 0 : (unsigned char)fn_8020A788(fade.p));
             {
                 unsigned char c = 0x100 - ((fn_8020A788(fade.p) + 0x100) >> 1);
-                fn_8011F610(sprite, c, c, c);
+                SpriteHandle_SetRGB(sprite, c, c, c);
             }
             side = g_gameMode == 1 ? 1 : 0;
             px = x + SpeedHud_rodata_803F10C0[side][6].x;
             s = fn_8020A6CC(scale.p);
-            fn_8011F804(sprite, px, SpeedHud_rodata_803F10C0[side][6].y);
-            fn_8011F744(sprite, s, s);
+            SpriteHandle_SetPos(sprite, px, SpeedHud_rodata_803F10C0[side][6].y);
+            SpriteHandle_SetScale(sprite, s, s);
             SpriteHandle_SetActiveFlag(sprite, 1);
             SpriteHandle_RecomputeCull(sprite);
         }
@@ -268,8 +268,8 @@ void clTimDisp::Update() {
             }
             x = SpeedHud_rodata_803F10B0[side].x - off;
             SpriteLayer_SetResource(sprites[0], res);
-            fn_8011F804(sprites[0], x, SpeedHud_rodata_803F10B0[side].y);
-            fn_8011F744(sprites[0], is, is);
+            SpriteHandle_SetPos(sprites[0], x, SpeedHud_rodata_803F10B0[side].y);
+            SpriteHandle_SetScale(sprites[0], is, is);
             SpriteHandle_SetActiveFlag(sprites[0], 1);
             SpriteHandle_SetActiveFlag(sprites[3], 1);
         }
@@ -278,8 +278,8 @@ void clTimDisp::Update() {
                 int d = fn_8020A900((int)v, i);
                 x = SpeedHud_rodata_803F10C0[side][i].x - off;
                 SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
-                fn_8011F804(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i].y);
-                fn_8011F744(sprites[3 - i], ds, ds);
+                SpriteHandle_SetPos(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i].y);
+                SpriteHandle_SetScale(sprites[3 - i], ds, ds);
             }
             SpriteHandle_SetActiveFlag(sprites[1], 1);
             SpriteHandle_SetActiveFlag(sprites[2], 1);
@@ -298,8 +298,8 @@ void clTimDisp::Update() {
                 int d = fn_8020A900((int)v, i);
                 x = SpeedHud_rodata_803F10C0[side][i + 3].x - off;
                 SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
-                fn_8011F804(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i + 3].y);
-                fn_8011F744(sprites[3 - i], ds, ds);
+                SpriteHandle_SetPos(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i + 3].y);
+                SpriteHandle_SetScale(sprites[3 - i], ds, ds);
             }
             SpriteHandle_SetActiveFlag(sprites[1], 0);
             SpriteHandle_SetActiveFlag(sprites[2], 1);

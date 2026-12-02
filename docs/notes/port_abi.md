@@ -190,9 +190,9 @@ the same object under MWCC, so no macro was needed:
 Three were the caller's mistake, and the caller was corrected instead; their
 definitions stay `void`:
 
-- `fn_801A1128`, `fn_801A1174`: `fn_801DA46C.c` nested the three calls
-  (`fn_801A0DF0(fn_801A1128(fn_801A1174(...), x, y))`) although
-  `fn_801A1128` takes two floats and `fn_801A0DF0` takes nothing. Written as
+- `SprSlot_SetPos`, `SprSlot_Create`: `fn_801DA46C.c` nested the three calls
+  (`SprSlot_Commit(SprSlot_SetPos(SprSlot_Create(...), x, y))`) although
+  `SprSlot_SetPos` takes two floats and `SprSlot_Commit` takes nothing. Written as
   three statements it gives the same object.
 - `fn_801E93A0`: `Scene_80164614.cpp` passed its "result" to
   `ReplayRandCursor_Reset`, which ignores its parameter. Now

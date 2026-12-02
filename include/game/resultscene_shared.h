@@ -617,7 +617,7 @@ typedef struct {
 void fn_8015E48C(Obj8015E48C *o) ;
 
 extern void fn_8023CD54(void *p);
-extern void fn_8019FF8C(void *obj, int id, float *out);
+extern void SpriteAnim_Sample(void *obj, int id, float *out);
 extern void TexMgr_SetPos(void *t, float x, float y);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *a, void *b, int c);
@@ -872,7 +872,7 @@ extern "C" {
 extern int CreditMgr_GetCreditCount(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
 extern void TexMgr_ApplyAlign(void *text);
-extern void fn_8019FF6C(void *sprite, int enabled);
+extern void SpriteAnim_SetFlag(void *sprite, int enabled);
 extern InputState *g_pInputState;
 
 static inline InputState *PopupInput_Get() {
@@ -947,7 +947,7 @@ extern void SpriteGroup_CreateOrInit(void **, const char *, int, float, float);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 extern void *SpriteHandle_CreateDefault(ResCtrlR *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
-extern void fn_8011F804(void *, float, float);
+extern void SpriteHandle_SetPos(void *, float, float);
 extern void SpriteHandle_RecomputeCull(void *);
 extern void fn_8023CD3C(CoinPrompt *, float, float);
 extern void fn_8023CCF8(CoinPrompt *, float, float);

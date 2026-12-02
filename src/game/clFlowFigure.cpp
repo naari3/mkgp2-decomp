@@ -57,9 +57,9 @@ void fn_801699D8(int a, int b);
 
 extern "C" {
 extern void fn_801A0004(void *obj);
-extern void fn_801A1174(int id, int a, int b, int c, int d);
-extern void fn_801A1128(float x, float y);
-extern void fn_801A0DF0(void);
+extern void SprSlot_Create(int id, int a, int b, int c, int d);
+extern void SprSlot_SetPos(float x, float y);
+extern void SprSlot_Commit(void);
 
 extern const float lbl_806DA210;
 extern const float lbl_806DA214;
@@ -185,16 +185,16 @@ void clFlowFigure::Draw() {
     if (sprites[3] != 0) {
         fn_801A0004(sprites[3]);
     } else {
-        fn_801A1174(0x1E86, 4, 0, 0, 0);
-        fn_801A1128(lbl_806DA210, lbl_806DA214);
-        fn_801A0DF0();
-        fn_801A1174(0x1B4C, 4, 0, 0, 0);
-        fn_801A1128(lbl_806DA210, lbl_806DA218);
-        fn_801A0DF0();
+        SprSlot_Create(0x1E86, 4, 0, 0, 0);
+        SprSlot_SetPos(lbl_806DA210, lbl_806DA214);
+        SprSlot_Commit();
+        SprSlot_Create(0x1B4C, 4, 0, 0, 0);
+        SprSlot_SetPos(lbl_806DA210, lbl_806DA218);
+        SprSlot_Commit();
         if (sprites[4] != 0) {
-            fn_801A1174(0x1597, 4, 0, 0, 0);
-        fn_801A1128(lbl_806DA21C, lbl_806DA220);
-        fn_801A0DF0();
+            SprSlot_Create(0x1597, 4, 0, 0, 0);
+        SprSlot_SetPos(lbl_806DA21C, lbl_806DA220);
+        SprSlot_Commit();
             fn_801A0004(sprites[4]);
         }
     }

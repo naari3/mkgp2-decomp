@@ -166,10 +166,10 @@ void PlayDecideSE();
 unsigned char IsCardValid();
 void Sprite_Destroy(FKSprite*, int);
 void Sprite_SetAnimParam(FKSprite*, short, short);
-void fn_8011FAB8(); void fn_801A1280();
+void fn_8011FAB8(); void SprSlot_ClearAll();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
 void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
-void fn_801A1174(int,int,int,int,int); void fn_801A1128(float,float); void fn_801A0DF0();
+void SprSlot_Create(int,int,int,int,int); void SprSlot_SetPos(float,float); void SprSlot_Commit();
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void fn_801A0004(void*);
 void RumbleUpdate(); void fn_801699D8(unsigned int,unsigned char);
 void PlaySelectChangeSE(); int FlowGuide_Close(); int fn_801B8398(int);
@@ -400,7 +400,7 @@ int clFlowKart::Update() {
 
 void clFlowKart::Draw() {
     fn_8011FAB8();
-    fn_801A1280();
+    SprSlot_ClearAll();
     if (scene != 0) {
         SetCourseScene3D(scene);
         if ((unsigned char)scene->Begin()) {
@@ -414,12 +414,12 @@ void clFlowKart::Draw() {
         SetCourseScene3D(0);
     }
     if (state == 0 || state == 1 || state == 2) {
-        fn_801A1174(0x16ad, 4, 0, 0, 0);
-        fn_801A1128(lbl_806DA148, lbl_806DA14C);
-        fn_801A0DF0();
-        fn_801A1174(clFlowKart_Init_data_8049BBA8[g_characterId], 4, 0, 0, 0);
-        fn_801A1128(lbl_806DA150, lbl_806DA154);
-        fn_801A0DF0();
+        SprSlot_Create(0x16ad, 4, 0, 0, 0);
+        SprSlot_SetPos(lbl_806DA148, lbl_806DA14C);
+        SprSlot_Commit();
+        SprSlot_Create(clFlowKart_Init_data_8049BBA8[g_characterId], 4, 0, 0, 0);
+        SprSlot_SetPos(lbl_806DA150, lbl_806DA154);
+        SprSlot_Commit();
         TextRenderer_Draw(TextRenderer_GetInstance(), texture, 5);
         if (selection == 1) {
             SpriteHandle_DrawOnce(&resource, 5);

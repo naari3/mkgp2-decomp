@@ -837,7 +837,7 @@ void fn_80253EBC(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
 void fn_80253EC0(void *, float);
 void HUD_FrameUpdate(void *);
-void fn_8011F804(void *, float, float);
+void SpriteHandle_SetPos(void *, float, float);
 void SpriteLayer_SetResource(void *, int);
 void SpriteHandle_RecomputeCull(void *);
 void RumbleUpdate();
@@ -936,7 +936,7 @@ static inline void UpdateTimer(JDTimer *timer) {
         k = lbl_806DADF4;
         timer->slide += lbl_806DAD88;
         for (i = 0; i < 7; i++) {
-            fn_8011F804(timer->sprite[i], k * timer->slide + JumpDistanceMode_rodata_803C3CF0[i * 2], JumpDistanceMode_rodata_803C3CF0[i * 2 + 1]);
+            SpriteHandle_SetPos(timer->sprite[i], k * timer->slide + JumpDistanceMode_rodata_803C3CF0[i * 2], JumpDistanceMode_rodata_803C3CF0[i * 2 + 1]);
         }
     }
     {

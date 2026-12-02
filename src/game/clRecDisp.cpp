@@ -152,8 +152,8 @@ void DigitPanel::Update() {
             else resource=0xB5D;
         }
         float value=tweens[i].Value();
-        fn_8011F804(sprites[i],position.x+lbl_804EE8F0[style][i][0]-value,position.y+lbl_804EE8F0[style][i][1]);
-        fn_8011F744(sprites[i],size,size);
+        SpriteHandle_SetPos(sprites[i],position.x+lbl_804EE8F0[style][i][0]-value,position.y+lbl_804EE8F0[style][i][1]);
+        SpriteHandle_SetScale(sprites[i],size,size);
         SpriteLayer_SetResource(sprites[i],resource);
         SpriteHandle_SetActiveFlag(sprites[i],1);
         SpriteHandle_RecomputeCull(sprites[i]);
@@ -262,9 +262,9 @@ static inline void ShowHudSprites(clRecDisp &hud, int variant) {
         float y;
         y=RaceDigitUpdate_rodata_803EF7C0[variant][renderIndex].y;
         x=RaceDigitUpdate_rodata_803EF7C0[variant][renderIndex].x-hud.offset;
-        fn_8011F744(hud.sprites[renderIndex],hud.scale,hud.scale);
+        SpriteHandle_SetScale(hud.sprites[renderIndex],hud.scale,hud.scale);
         SpriteHandle_SetActiveFlag(hud.sprites[renderIndex],1);
-        fn_8011F804(hud.sprites[renderIndex],x,y);
+        SpriteHandle_SetPos(hud.sprites[renderIndex],x,y);
     }
 }
 void clRecDisp::Update() {

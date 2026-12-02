@@ -15,9 +15,9 @@ void SpriteHandle_SetActiveFlag(int,int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_SetCornerAlpha(int,unsigned char);
 void SpriteLayer_SetResource(int,int);
-void fn_8011F804(int,float,float);
-void fn_8011F744(int,float,float);
-void fn_8011F7AC(int,float);
+void SpriteHandle_SetPos(int,float,float);
+void SpriteHandle_SetScale(int,float,float);
+void SpriteHandle_SetRot(int,float);
 
 extern const float lbl_806DBF7C;
 void PreloadResource(int);
@@ -136,9 +136,9 @@ void clRnkDisp::Update() {
         float scaleValue=fn_8020A6CC(scale.p);
         for(int i=0;i<2;i++) {
             SpriteLayer_SetResource(sprites[i],resource);
-            fn_8011F804(sprites[i],x,y);
-            fn_8011F744(sprites[i],scaleValue,scaleValue);
-            fn_8011F7AC(sprites[i],rotationValue);
+            SpriteHandle_SetPos(sprites[i],x,y);
+            SpriteHandle_SetScale(sprites[i],scaleValue,scaleValue);
+            SpriteHandle_SetRot(sprites[i],rotationValue);
         }
     }
     for(int i=0;i<2;i++) { SpriteHandle_SetActiveFlag(sprites[i],active); SpriteHandle_RecomputeCull(sprites[i]); }

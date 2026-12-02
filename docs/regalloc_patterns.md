@@ -703,7 +703,7 @@ a saved register (r27) before an unrelated sweep-1 temp elsewhere in the
 function is coloured, so that temp takes r27 instead of r28.
 
 `fn_8023AC14`: the phase==40 `player` (g_playerData, live across four
-fn_8019FF8C/fn_801F93EC pairs) had degree 30 at its visit, so it took r27
+SpriteAnim_Sample/fn_801F93EC pairs) had degree 30 at its visit, so it took r27
 before ChoiceAdvanceRow's `resource` (`li r28,5154`). Two source changes in
 that block each add one low-numbered (named-local) neighbour that is pushed
 before it, so it goes in sweep 1 and resource keeps r28; the code is identical:

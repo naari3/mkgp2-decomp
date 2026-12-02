@@ -480,7 +480,7 @@ static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, f
 #define fn_801698B4 fn_801698B4_Reordered
 #endif
 void fn_801A0004(void *p);
-void fn_801A1280(void);
+void SprSlot_ClearAll(void);
 extern unsigned int lbl_806D80B8;
 extern unsigned int lbl_806D80C4;
 extern unsigned int lbl_806D80C8;
@@ -4134,7 +4134,7 @@ inline void clCSPartsTitle::Draw() {
         }
         fn_801695E0(6, 0x2AFD, 0, 49.0f, 445.5f, 1.0f);
         fn_8011FAB8();
-        fn_801A1280();
+        SprSlot_ClearAll();
         SpriteHandle_DrawSingleLayer(0);
         if (self->alpha > 0.0f) {
             DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
@@ -4564,7 +4564,7 @@ void clCSPartsSales2::Update() {
         }
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, target);
-        fn_801A1280();
+        SprSlot_ClearAll();
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !Sprite_AdvanceAnim(this->sprites[i], 0.0165f) && this->mode != 20) {
@@ -4948,7 +4948,7 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
 #pragma auto_inline on
 void clCSPartsRogo2::Update() {
     TextPanel *self = (TextPanel *)this;
-    fn_801A1280();
+    SprSlot_ClearAll();
     if (self->sprite != 0) {
         if (!Sprite_AdvanceAnim(self->sprite, 0.0165f)) {
             Sprite_Destroy(self->sprite, 1);
@@ -4985,7 +4985,7 @@ void clCSPartsRogo2::Draw() {
         fn_801A0004(self->sprite);
     }
     fn_8011FAB8();
-    fn_801A1280();
+    SprSlot_ClearAll();
     if (0.0f < (a = self->alpha)) {
         unsigned int col;
         void *r;
@@ -5075,7 +5075,7 @@ void clCSPartsNamcam2::Update() {
     if (self->logo) {
         fn_801698B4(6, 0x50D, 0, 320.0f, 160.0f);
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     if (self->sprA != 0) {
         Sprite_AdvanceAnim(self->sprA, 0.0165f);
     }

@@ -834,7 +834,7 @@ static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Up
 extern void clItemBoxManager_Update(void *);
 extern void fn_8016B32C(void *);
 extern void fn_8016C554(int);
-extern void fn_801A1280();
+extern void SprSlot_ClearAll();
 extern unsigned char fn_80253C40(void *hud);
 extern void fn_80253C74(void *, int, int, int);
 extern void fn_80253FD8(void *hud, float v);
@@ -946,7 +946,7 @@ int clCGameRB::Update()
             }
         }
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     fn_80253FD8(self->hud, *(float *)&g_raceTimeRemaining);
     HUD_FrameUpdate(self->hud);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));

@@ -313,7 +313,7 @@ clFlowTaPlease::~clFlowTaPlease() {
 
 extern "C" {
 void RumbleUpdate();
-void fn_8019FF8C(void *, int, float *);
+void SpriteAnim_Sample(void *, int, float *);
 void Sprite_AdvanceAnim(void *, float);
 void fn_8023CDA8(void *);
 void fn_801699D8(int, int);
@@ -354,13 +354,13 @@ int clFlowTaPlease::Update() {
     clFlowTaPlease *self = this;
     float pos[12]; // Complete 0x30-byte sprite node record.
     RumbleUpdate();
-    fn_8019FF8C(self->sprite, *self->params[0], pos);
+    SpriteAnim_Sample(self->sprite, *self->params[0], pos);
     TexMgr_SetPos(self->text, pos[0], pos[1]);
-    fn_8019FF8C(self->sprite, *self->params[1], pos);
+    SpriteAnim_Sample(self->sprite, *self->params[1], pos);
     TexMgr_SetPos(self->texts[0], pos[0], pos[1]);
-    fn_8019FF8C(self->sprite, *self->params[2], pos);
+    SpriteAnim_Sample(self->sprite, *self->params[2], pos);
     TexMgr_SetPos(self->texts[1], pos[0], pos[1]);
-    fn_8019FF8C(self->sprite, *self->params[3], pos);
+    SpriteAnim_Sample(self->sprite, *self->params[3], pos);
     TexMgr_SetPos(self->texts[2], pos[0], pos[1]);
     Sprite_AdvanceAnim(self->sprite, lbl_806D9EB0);
     fn_8023CDA8(self->prompt.p);

@@ -49,8 +49,8 @@ int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_RecomputeCull(int sprite);
-void fn_8011F804(int sprite, float x, float y);
-void fn_8011F744(int sprite, float sx, float sy);
+void SpriteHandle_SetPos(int sprite, float x, float y);
+void SpriteHandle_SetScale(int sprite, float sx, float sy);
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 void fn_8020A734(FlowFader *fader, int frames, float from, float to);

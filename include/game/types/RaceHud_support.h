@@ -402,7 +402,7 @@ extern void fn_801426A0();
 extern void __ct__17clCSPartsPlatformFUc();
 extern void fn_80160238();
 extern void clStream_stop();
-extern void fn_8019FF6C();
+extern void SpriteAnim_SetFlag();
 extern void PlayerData_GetCupRank();
 extern void PlayerData_AllCupsCleared3rd();
 extern void PlayerData_HasItem();

@@ -7,10 +7,10 @@ void fn_8023CCA0(SpritePairOwner *self, int on) {
     if (self->handles[1] >= 0) SpriteHandle_SetActiveFlag(self->handles[1], on);
 }
 void fn_8023CCCC(SpritePairOwner *self, float x, float y) {
-    if (self->handles[0] >= 0) fn_8011F804(self->handles[0], x, y);
+    if (self->handles[0] >= 0) SpriteHandle_SetPos(self->handles[0], x, y);
 }
 void fn_8023CCF8(SpritePairOwner *self, float x, float y) {
-    if (self->handles[1] >= 0) fn_8011F804(self->handles[1], x, y);
+    if (self->handles[1] >= 0) SpriteHandle_SetPos(self->handles[1], x, y);
 }
 void fn_8023CD24(SpritePairOwner *self, float x, float y) {
     Sprite *sprite=self->sprites[0];

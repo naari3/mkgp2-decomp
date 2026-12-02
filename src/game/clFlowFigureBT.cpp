@@ -81,9 +81,9 @@ void ReleaseResource(int id);
 void fn_801699D8(int a, int b);
 void fn_80169C44(void);
 void fn_801A0004(Sprite *sprite);
-void fn_801A1174(int id, int a, int b, int c, int d);
-void fn_801A1128(float x, float y);
-void fn_801A0DF0(void);
+void SprSlot_Create(int id, int a, int b, int c, int d);
+void SprSlot_SetPos(float x, float y);
+void SprSlot_Commit(void);
 unsigned char Sprite_AdvanceAnim(Sprite *sprite, float dt);
 void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
 void Sprite_SetAnimTime(Sprite *sprite, float t);
@@ -178,16 +178,16 @@ void clFlowFigureBT::Draw() {
     if (sprites[3] != 0) {
         fn_801A0004(sprites[3]);
     } else {
-        fn_801A1174(0x1E86, 4, 0, 0, 0);
-        fn_801A1128(lbl_806DAC68, lbl_806DAC6C);
-        fn_801A0DF0();
-        fn_801A1174(0x1B4C, 4, 0, 0, 0);
-        fn_801A1128(lbl_806DAC68, lbl_806DAC70);
-        fn_801A0DF0();
+        SprSlot_Create(0x1E86, 4, 0, 0, 0);
+        SprSlot_SetPos(lbl_806DAC68, lbl_806DAC6C);
+        SprSlot_Commit();
+        SprSlot_Create(0x1B4C, 4, 0, 0, 0);
+        SprSlot_SetPos(lbl_806DAC68, lbl_806DAC70);
+        SprSlot_Commit();
         if (sprites[4] != 0) {
-            fn_801A1174(0x1597, 4, 0, 0, 0);
-            fn_801A1128(lbl_806DAC74, lbl_806DAC78);
-            fn_801A0DF0();
+            SprSlot_Create(0x1597, 4, 0, 0, 0);
+            SprSlot_SetPos(lbl_806DAC74, lbl_806DAC78);
+            SprSlot_Commit();
             fn_801A0004(sprites[4]);
         }
     }

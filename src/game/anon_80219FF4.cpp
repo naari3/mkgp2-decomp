@@ -9,7 +9,7 @@ void FlashFx::Restart() {
         speed = lbl_806DAF68;
         state = 0;
         Sprite_SetupAnim(ring.p, 0x4B, 1, 0);
-        fn_8019FF6C(ring.p, 0);
+        SpriteAnim_SetFlag(ring.p, 0);
         Sprite_SetupAnim(body.p, lbl_803C4E50[g_gameMode], 1, 0);
     }
     alpha = lbl_806DAF64;
@@ -33,7 +33,7 @@ void FlashFx::Show() {
     speed = lbl_806DAF68;
     state = 0;
     Sprite_SetupAnim(ring.p, 0x4B, 1, 0);
-    fn_8019FF6C(ring.p, 0);
+    SpriteAnim_SetFlag(ring.p, 0);
     Sprite_SetupAnim(body.p, lbl_803C4E50[g_gameMode], 1, 0);
 }
 

@@ -5,7 +5,7 @@
 
 extern "C" {
 void fn_8002CFB8(int, int, int, int);
-void fn_8019FF6C(BrowserSprite *, int);
+void SpriteAnim_SetFlag(BrowserSprite *, int);
 void Sprite_Destroy(BrowserSprite *, int);
 extern const float lbl_806DA034, lbl_806DA038;
 }
@@ -24,7 +24,7 @@ struct clFlashViewer : clJobRunner {
         animation = 0;
         repeat = 0;
         sprite = (BrowserSprite *)new SpriteObj(0, 1, 0);
-        fn_8019FF6C(sprite, 1);
+        SpriteAnim_SetFlag(sprite, 1);
         sprite->SetPos(lbl_806DA034, lbl_806DA038);
     }
 };
@@ -41,8 +41,8 @@ extern "C" {
 extern const float lbl_806DA030, lbl_806DA03C, lbl_806DA040, lbl_806DA050;
 extern const double lbl_806DA048;
 void Sprite_SetupAnim(BrowserSprite *, int, int, int);
-void fn_8019FF6C(BrowserSprite *, int);
-void fn_801A1280();
+void SpriteAnim_SetFlag(BrowserSprite *, int);
+void SprSlot_ClearAll();
 void Sprite_AdvanceAnim(BrowserSprite *, float);
 }
 
@@ -93,15 +93,15 @@ int clFlashViewer::Update() {
     }
     if (changed) {
         Sprite_SetupAnim(sprite, animation, 1, 0);
-        fn_8019FF6C(sprite, 1);
+        SpriteAnim_SetFlag(sprite, 1);
         dt = lbl_806DA03C;
     }
     if (repeat > 0) repeat--;
     if (in->pressed(0x800)) {
-        if (fn_8019FF50(sprite)) fn_8019FF6C(sprite, 0);
-        else fn_8019FF6C(sprite, 1);
+        if (fn_8019FF50(sprite)) SpriteAnim_SetFlag(sprite, 0);
+        else SpriteAnim_SetFlag(sprite, 1);
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     Sprite_AdvanceAnim(sprite, dt);
     return -2;
 }

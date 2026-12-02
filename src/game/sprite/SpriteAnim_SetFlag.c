@@ -2,7 +2,7 @@
 
 #include "game/types/SpriteAnim.h"
 
-int fn_8019FF6C(SpriteAnim *s, unsigned char flag) {
+int SpriteAnim_SetFlag(SpriteAnim *s, unsigned char flag) {
     if (s->data == 0) {
         return 0;
     }

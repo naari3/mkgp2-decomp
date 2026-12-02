@@ -22,14 +22,14 @@ struct SpriteHandle {
     /* 0x025 */ char posMode;
     /* 0x026 */ unsigned char posMode_026;  /* also: posMode */
     /* 0x027 */ unsigned char pad_027[0x1];
-    /* 0x028 */ float sizeX;
-    /* 0x02C */ float sizeY;
+    /* 0x028 */ float x;      /* position (ResCtrl 0x14) */
+    /* 0x02C */ float y;
     /* 0x030 */ char z[4];
     /* 0x034 */ float rot;
     /* 0x038 */ float texW;
     /* 0x03C */ float texH;
-    /* 0x040 */ float posX;
-    /* 0x044 */ float posY;
+    /* 0x040 */ float scaleX;  /* ResCtrl 0x2C */
+    /* 0x044 */ float scaleY;
     /* 0x048 */ unsigned char clipFlags;  /* also: uvFlip */
     /* 0x049 */ unsigned char hasUV;
     /* 0x04A */ unsigned char pad_04A[0x2];

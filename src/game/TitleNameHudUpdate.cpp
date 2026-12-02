@@ -8,15 +8,15 @@ static inline void UpdateSprites(clTitleDisp2 *hud) {
         y = lbl_806DC140.y;
         x = lbl_806DC140.x - off;
         s = fn_8020A6CC(hud->scale.p);
-        fn_8011F744(hud->sprites[0], s, s);
-        fn_8011F804(hud->sprites[0], x, y);
+        SpriteHandle_SetScale(hud->sprites[0], s, s);
+        SpriteHandle_SetPos(hud->sprites[0], x, y);
         SpriteHandle_SetActiveFlag(hud->sprites[0], 1);
         {
             s *= lbl_806DC148[isJapanese()];
             for (int i = 1; i < hud->count; i++) {
                 x = hud->xs[i - 1] - off;
-                fn_8011F744(hud->sprites[i], s, s);
-                fn_8011F804(hud->sprites[i], x, lbl_806DC140.y);
+                SpriteHandle_SetScale(hud->sprites[i], s, s);
+                SpriteHandle_SetPos(hud->sprites[i], x, lbl_806DC140.y);
                 SpriteHandle_SetActiveFlag(hud->sprites[i], 1);
             }
         }

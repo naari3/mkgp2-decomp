@@ -18,8 +18,8 @@ struct ItemAliasSprite {
 struct ItemSpriteResource { int resource; int tail[3]; };
 extern "C" {
 void SpriteLayer_SetResource(int,int);
-void fn_8011F744(int,float,float);
-void fn_8011F610(int,int,int,int);
+void SpriteHandle_SetScale(int,float,float);
+void SpriteHandle_SetRGB(int,int,int,int);
 int ItemAlias_DestToSource(unsigned int,void *);
 extern unsigned int g_itemIdToIndexTable[0x148];
 extern ItemSpriteResource lbl_803DC530[];

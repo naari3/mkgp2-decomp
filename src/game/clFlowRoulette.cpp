@@ -98,8 +98,8 @@ unsigned char Sprite_AdvanceAnim(Sprite *, float);
 void Sprite_SetAnimTime(Sprite *, float);
 float fn_8019FEBC(Sprite *);
 float fn_8019FED8(Sprite *);
-void fn_8019FF6C(Sprite *, int);
-unsigned char fn_8019FF8C(Sprite *, int, SpriteNodeInfo *);
+void SpriteAnim_SetFlag(Sprite *, int);
+unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
 void fn_801A0004(Sprite *);
 void fn_801A0550(Sprite *);
 void TextRenderer_Draw(void *, void *, int);
@@ -409,7 +409,7 @@ int clFlowRoulette::Update() {
         }
         if (self->intro == 16) {
             SpriteAnimParamBlock_Reload(self->groups[3], 70);
-            fn_8019FF6C(self->groups[3]->sprite, 1);
+            SpriteAnim_SetFlag(self->groups[3]->sprite, 1);
             if (self->stage == 0) {
                 SpriteGroup_CreateOrInit(&self->groups[4], &clFlowItemSelect_Update_data_806CFE18, 1, lbl_806D9DE4, lbl_806D9DE8);
                 self->groups[4]->sprite->layer = 6;
@@ -494,7 +494,7 @@ int clFlowRoulette::Decide() {
             if(self->groups[4]) {
                 SpriteAnimParamBlock_Reload(self->groups[4],0x54);
                 self->groups[4]->sprite->layer=6;
-                fn_8019FF6C(self->groups[4]->sprite,0);
+                SpriteAnim_SetFlag(self->groups[4]->sprite,0);
             }
             self->stage=2;
         }
@@ -581,13 +581,13 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     sprite = this->groups[slot]->sprite;
     Sprite_SetAnimTime(sprite, fn_8019FEBC(sprite));
 
-    fn_8019FF8C(this->groups[slot]->sprite, 0x1ECD, &pos);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECD, &pos);
     TexMgr_SetPos(this->textures[slot][0], pos.x, pos.y);
-    fn_8019FF8C(this->groups[slot]->sprite, 0x1ECF, &pos);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECF, &pos);
     TexMgr_SetPos(this->textures[slot][1], pos.x, pos.y);
-    fn_8019FF8C(this->groups[slot]->sprite, 0x1ED1, &pos);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED1, &pos);
     TexMgr_SetPos(this->textures[slot][2], pos.x, pos.y);
-    fn_8019FF8C(this->groups[slot]->sprite, 0x1ED3, &pos);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED3, &pos);
     TexMgr_SetPos(this->textures[slot][3], pos.x, pos.y);
 
     Sprite_SetAnimTime(this->groups[slot]->sprite, savedTime);

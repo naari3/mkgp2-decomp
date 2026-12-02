@@ -32,8 +32,8 @@ void TexMgr_SetScale(TextManager *, float, float);
 void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
 void ReleaseResource(int);
-void fn_8011F744(void *, float, float);
-void fn_8011F804(void *, float, float);
+void SpriteHandle_SetScale(void *, float, float);
+void SpriteHandle_SetPos(void *, float, float);
 
 /* Short labels sit in .sdata2. */
 extern const char lbl_806DBEE0[], lbl_806DBEE8[], lbl_806DBEF0[], lbl_806DBEF8[];
@@ -249,8 +249,8 @@ void clNoDisp::Update() {
     float offset = HudFlow20Update_rodata_803EF74C[(unsigned)index & 0x7FFFFFFFu].x
                  - slide.p->Value();
     FlowFaderF *y = scale.p;
-    fn_8011F744(sprite, y->Value(), y->Value());
-    fn_8011F804(sprite, offset, HudFlow20Update_rodata_803EF74C[index].y);
+    SpriteHandle_SetScale(sprite, y->Value(), y->Value());
+    SpriteHandle_SetPos(sprite, offset, HudFlow20Update_rodata_803EF74C[index].y);
     SpriteHandle_SetActiveFlag(sprite, 1);
     SpriteHandle_RecomputeCull(sprite);
     scale.p->Step();

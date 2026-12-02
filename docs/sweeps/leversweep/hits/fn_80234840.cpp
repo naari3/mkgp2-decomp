@@ -353,7 +353,7 @@ void clFlowCCGP::Update() {
         }
         for (int i = 0; i < 2; i++) {
             const Vec2 &p = kGPHandlePos[i];
-            fn_8011F804(handles[i], p.x + slide, p.y);
+            SpriteHandle_SetPos(handles[i], p.x + slide, p.y);
         }
         if (fn_801D5C88(pd, cc) == 1) {
             fn_801F93EC(text[1], 79.0f + slide, 99.0f);
@@ -546,7 +546,7 @@ void clFlowCCDate::Draw() {
         }
     }
     fn_8011FAB8();
-    fn_801A1280();
+    SprSlot_ClearAll();
     void *list = fn_801F8E58();
     for (int i = 0; i < 12; i++) {
         fn_801F8A34(list, text[i], 4);
@@ -558,7 +558,7 @@ void clFlowCCDate::Draw() {
 
 #include "game/SpriteAnimTraversal_private.h"
 
-extern "C" unsigned char fn_8019FF8C(Sprite *s, int key, SpriteAnimSample *out);
+extern "C" unsigned char SpriteAnim_Sample(Sprite *s, int key, SpriteAnimSample *out);
 
 void clFlowCCItem::Draw() {
     for (int i = 0; i < 7; i++) {
@@ -638,7 +638,7 @@ inline void clFlowCCItem::PositionSelection() {
     { Sprite *sprite = *grp[4]; sprite->x = x; sprite->y = y; }
     { Sprite *sprite = *grp[5]; sprite->x = x; sprite->y = y; }
     { Sprite *sprite = *grp[6]; sprite->x = x; sprite->y = y; }
-    fn_8011F804(handle, lbl_806DB834, y);
+    SpriteHandle_SetPos(handle, lbl_806DB834, y);
 }
 
 void clFlowCCItem::Select(int delta) {
@@ -654,7 +654,7 @@ void clFlowCCItem::Select(int delta) {
         int item = PlayerData_ResolveUnlockedIdByIndex(pd, kCards[field20][field1C]);
         int res = (short)Item_GetDescriptorField0(item, 0);
         SpriteAnimParamBlock_SetAnimParamCached(grp[4], resId, res);
-        fn_8019FF6C(*grp[4], 1);
+        SpriteAnim_SetFlag(*grp[4], 1);
         PositionSelection();
         SpriteAnimParamBlock_SetAnimParamCached(grp[1], resId, res);
         TexMgr_SetTexture(text[4], fn_8023DAA8(item));
@@ -747,10 +747,10 @@ void clFlowCCItem::Update() {
             float y = kItemY[row];
             for (int col = 0; col < 12; col++) {
                 float x = kItemX[col];
-                fn_8011F804(handles[row * 12 + col], x + slide, y);
+                SpriteHandle_SetPos(handles[row * 12 + col], x + slide, y);
             }
         }
-        fn_8011F804(handle, lbl_806DB834 + slide, lbl_806DB838);
+        SpriteHandle_SetPos(handle, lbl_806DB834 + slide, lbl_806DB838);
         fn_8023CD24(indicator, lbl_806DB840 + slide, lbl_806DB844);
         fn_8023CCCC(indicator, lbl_806DB840 + slide, lbl_806DB848);
     }
@@ -950,25 +950,25 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), field20(0), fiel
     SpriteGroup_CreateOrInit(&grp[6], kCharaGrp9, 0, kCharaGrpPos[6].x, kCharaGrpPos[6].y);
     SpriteGroup_CreateOrInit(&grp[7], kCharaGrp10, 0, kCharaGrpPos[7].x, kCharaGrpPos[7].y);
     SpriteAnimSample out;
-    fn_8019FF8C(*grp[2], 0x13B9, &out);
+    SpriteAnim_Sample(*grp[2], 0x13B9, &out);
     slots[0][0] = out.x;
-    fn_8019FF8C(*grp[2], 0x13BA, &out);
+    SpriteAnim_Sample(*grp[2], 0x13BA, &out);
     slots[0][1] = out.x;
-    fn_8019FF8C(*grp[2], 0x13BB, &out);
+    SpriteAnim_Sample(*grp[2], 0x13BB, &out);
     slots[0][2] = out.x;
-    fn_8019FF8C(*grp[2], 0x13BC, &out);
+    SpriteAnim_Sample(*grp[2], 0x13BC, &out);
     slots[0][3] = out.x;
-    fn_8019FF8C(*grp[2], 0x13BD, &out);
+    SpriteAnim_Sample(*grp[2], 0x13BD, &out);
     slots[0][4] = out.x;
-    fn_8019FF8C(*grp[3], 0x13B9, &out);
+    SpriteAnim_Sample(*grp[3], 0x13B9, &out);
     slots[1][0] = out.x;
-    fn_8019FF8C(*grp[3], 0x13BA, &out);
+    SpriteAnim_Sample(*grp[3], 0x13BA, &out);
     slots[1][1] = out.x;
-    fn_8019FF8C(*grp[3], 0x13BB, &out);
+    SpriteAnim_Sample(*grp[3], 0x13BB, &out);
     slots[1][2] = out.x;
-    fn_8019FF8C(*grp[3], 0x13BC, &out);
+    SpriteAnim_Sample(*grp[3], 0x13BC, &out);
     slots[1][3] = out.x;
-    fn_8019FF8C(*grp[3], 0x13BD, &out);
+    SpriteAnim_Sample(*grp[3], 0x13BD, &out);
     slots[1][4] = out.x;
     for (int i = 0; i < 6; i++) {
         int group = i + 2;

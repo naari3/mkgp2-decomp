@@ -101,7 +101,7 @@ void Sprite_SetAnimParam(CourseSprite *, int, short);
 void Sprite_SetupAnim(CourseSprite *, int, int, int);
 unsigned char Sprite_AdvanceAnim(CourseSprite *, float);
 void fn_801A0550(CourseSprite *);
-void fn_8019FF6C(CourseSprite *, int);
+void SpriteAnim_SetFlag(CourseSprite *, int);
 void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);
 void fn_801699D8(int, int);
@@ -290,7 +290,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 Sprite_SetAnimParam(self->fieldC4, 0x1970, animIds[self->selection / 2]);
                 fn_801A0550(self->fieldC4);
                 SetSpritePosition(self->fieldC4, lbl_806D9EFC, lbl_806D9F00);
-                fn_8019FF6C(self->fieldC4, 1);
+                SpriteAnim_SetFlag(self->fieldC4, 1);
             }
             fn_801B7CAC(); lbl_806CF12C = self->selection;
         }
@@ -435,20 +435,20 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     }
     if (self->left) {
         if (!Sprite_AdvanceAnim(self->left, lbl_806D9EF0) && !self->field06) {
-            Sprite_SetupAnim(self->left, 0x16D, 1, 0); fn_8019FF6C(self->left, 1);
+            Sprite_SetupAnim(self->left, 0x16D, 1, 0); SpriteAnim_SetFlag(self->left, 1);
         }
         SetSpritePosition(self->left, lbl_806D9EFC + self->field14, lbl_806D9F2C);
     }
     if (self->right) {
         if (!Sprite_AdvanceAnim(self->right, lbl_806D9EF0) && !self->field06) {
-            Sprite_SetupAnim(self->right, 0x16F, 1, 0); fn_8019FF6C(self->right, 1);
+            Sprite_SetupAnim(self->right, 0x16F, 1, 0); SpriteAnim_SetFlag(self->right, 1);
         }
         SetSpritePosition(self->right, lbl_806D9F24 + self->field14, lbl_806D9F2C);
     }
     if (self->fieldC4 && !Sprite_AdvanceAnim(self->fieldC4, lbl_806D9EF0) && !self->field06) {
         Sprite_SetupAnim(self->fieldC4, 0x1BF, 0, 0);
         Sprite_SetAnimParam(self->fieldC4, 0x1970, 0x196F);
-        fn_801A0550(self->fieldC4); fn_8019FF6C(self->fieldC4, 1);
+        fn_801A0550(self->fieldC4); SpriteAnim_SetFlag(self->fieldC4, 1);
     }
     if (self->fieldBC) {
         Sprite_AdvanceAnim(self->fieldBC, lbl_806D9EF0);

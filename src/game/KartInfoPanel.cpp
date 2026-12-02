@@ -1,4 +1,4 @@
-/* Output of fn_8019FF8C; only the leading position is read here. */
+/* Output of SpriteAnim_Sample; only the leading position is read here. */
 #include "game/types/SpriteNodeInfo.h"
 class Sprite {
 public:
@@ -41,7 +41,7 @@ extern const float lbl_806DA198, lbl_806DA19C;
 float fn_8019FED8(Sprite *);
 float fn_8019FEBC(Sprite *);
 void Sprite_SetAnimTime(Sprite *, float);
-unsigned char fn_8019FF8C(Sprite *, int, SpriteNodeInfo *);
+unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
 void Sprite_SetAnimParam(Sprite *, int, int);
 wchar_t *wmemset(wchar_t *, wchar_t, unsigned long);
 }
@@ -85,7 +85,7 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(lbl_8039E9F8[k]
     Sprite_SetAnimTime(spr, fn_8019FEBC(spr));
     wmemset(name.buf, 0, 0x21);
     if (HasText(lbl_8039E9F8[kind].name) == 1) {
-        if (fn_8019FF8C(sprite.p, lbl_8039E9F8[kind].name, &pos) == 1) {
+        if (SpriteAnim_Sample(sprite.p, lbl_8039E9F8[kind].name, &pos) == 1) {
             name.x = pos.x;
             name.y = pos.y;
         }
@@ -93,7 +93,7 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(lbl_8039E9F8[k]
     for (i = 0; i < 3; i++) {
         wmemset(subs[i].buf, 0, 0x21);
         if (HasText(lbl_8039E9F8[kind].text[i]) == 1) {
-            if (fn_8019FF8C(sprite.p, lbl_8039E9F8[kind].text[i], &pos) == 1) {
+            if (SpriteAnim_Sample(sprite.p, lbl_8039E9F8[kind].text[i], &pos) == 1) {
                 subs[i].x = pos.x;
                 subs[i].y = pos.y;
             }

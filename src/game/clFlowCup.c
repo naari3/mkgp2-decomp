@@ -123,7 +123,7 @@ void FlowTimer_Set(float);
 void Sprite_Destroy(void *, int);
 void MemoryManager_TimedFree(void *);
 void ReleaseResource(int);
-void fn_801A1678(void);
+void SpriteSystem_ReleaseResources(void);
 void __dt__13clFlowProcessFv(void *, int);
 
 /* === extracted from auto_clFlowCup_Draw_text === */
@@ -133,13 +133,13 @@ void __dt__13clFlowProcessFv(void *, int);
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void fn_8019FF8C(void *spr, int id, SpriteInfo *out);
+extern void SpriteAnim_Sample(void *spr, int id, SpriteInfo *out);
 extern void fn_801A0004(void *spr);
-extern void fn_801A0DF0(void);
-extern void fn_801A0FD4(float r, float g, float b, float a);
-extern void fn_801A10DC(float sx, float sy);
-extern void fn_801A1128(float x, float y);
-extern void fn_801A1174(int id, int layer, int a, int b, int c);
+extern void SprSlot_Commit(void);
+extern void SprSlot_SetColor(float r, float g, float b, float a);
+extern void SprSlot_SetScale(float sx, float sy);
+extern void SprSlot_SetPos(float x, float y);
+extern void SprSlot_Create(int id, int layer, int a, int b, int c);
 extern int isJapanese(void);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -256,7 +256,7 @@ extern void Sprite_InitWithAnim(void *spr, int id, int loop, int c);
 extern void Sprite_SetAnimParam(CupSpr *spr, int a, int b);
 extern void Sprite_SetupAnim(CupSpr *spr, int id, int loop, int c);
 extern void fn_801699D8(int a, int b);
-extern void fn_8019FF6C(CupSpr *spr, int v);
+extern void SpriteAnim_SetFlag(CupSpr *spr, int v);
 extern void fn_801A0550(CupSpr *spr);
 extern void PlayDecideSE(void);
 extern void PlaySelectChangeSE(void);
@@ -325,7 +325,7 @@ static inline void PlayCupMusic(clFlowCup *self, int sel) {
         Sprite_SetupAnim(self->music, 0x183, 0, 0);
         Sprite_SetAnimParam(self->music, 0x1744, clFlowCup_Update_data_8049ADD0[self->musicSel]);
         fn_801A0550(self->music);
-        fn_8019FF6C(self->music, 1);
+        SpriteAnim_SetFlag(self->music, 1);
     }
 }
 
@@ -609,7 +609,7 @@ clFlowCup::~clFlowCup() {
         Sprite_Destroy(self->pairs[j].a, 1);
         Sprite_Destroy(self->pairs[j].b, 1);
     }
-    fn_801A1678();
+    SpriteSystem_ReleaseResources();
 }
 #undef self
 
@@ -671,8 +671,8 @@ int clFlowCup::Update() {
         if (self->timer == 60) {
             self->sprite108 = new CupSpr(0x9C, 1, 0);
             self->sprite10C = new CupSpr(0x9C, 1, 0);
-            fn_8019FF6C(self->sprite108, 1);
-            fn_8019FF6C(self->sprite10C, 1);
+            SpriteAnim_SetFlag(self->sprite108, 1);
+            SpriteAnim_SetFlag(self->sprite10C, 1);
             CupTile_StateChange(self, self->round, 4);
             UpdateSides(self);
             FlowTimer_Set(self->timeLeft);
@@ -952,33 +952,33 @@ void clFlowCup::Draw() {
         if (self->mode == 1) {
             SpriteInfo info;
 
-            fn_8019FF8C(self->slots[self->round].sprite, clFlowCup_data_8049AD58[self->round].id, &info);
-            fn_801A1174(0x15F4, 5, 0, 0, 0);
-            fn_801A1128(info.x - lbl_806D9CA8, lbl_806D9CAC + info.y);
-            fn_801A10DC(lbl_806D9CB0, lbl_806D9CB0);
-            fn_801A0FD4(info.r, info.g, info.b, info.a);
-            fn_801A0DF0();
+            SpriteAnim_Sample(self->slots[self->round].sprite, clFlowCup_data_8049AD58[self->round].id, &info);
+            SprSlot_Create(0x15F4, 5, 0, 0, 0);
+            SprSlot_SetPos(info.x - lbl_806D9CA8, lbl_806D9CAC + info.y);
+            SprSlot_SetScale(lbl_806D9CB0, lbl_806D9CB0);
+            SprSlot_SetColor(info.r, info.g, info.b, info.a);
+            SprSlot_Commit();
         }
     }
     if (self->state != 4 && self->round % 2 == 0) {
         DrawSide(self);
     }
-    fn_801A1174(clFlowCup_data_8049ADE4[self->round].id0, 4, 0, 0, 0);
-    fn_801A1128(lbl_806D9CB4, lbl_806D9CB8);
-    fn_801A0FD4(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->alpha114);
-    fn_801A0DF0();
-    fn_801A1174(clFlowCup_data_8049ADE4[self->round].id1, 4, 0, 0, 0);
+    SprSlot_Create(clFlowCup_data_8049ADE4[self->round].id0, 4, 0, 0, 0);
+    SprSlot_SetPos(lbl_806D9CB4, lbl_806D9CB8);
+    SprSlot_SetColor(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->alpha114);
+    SprSlot_Commit();
+    SprSlot_Create(clFlowCup_data_8049ADE4[self->round].id1, 4, 0, 0, 0);
     if (isJapanese() == 0) {
-        fn_801A1128(clFlowCup_data_8049ADE4[self->round].xEn, lbl_806D9CB8);
+        SprSlot_SetPos(clFlowCup_data_8049ADE4[self->round].xEn, lbl_806D9CB8);
     } else {
-        fn_801A1128(clFlowCup_data_8049ADE4[self->round].xJp, lbl_806D9CB8);
+        SprSlot_SetPos(clFlowCup_data_8049ADE4[self->round].xJp, lbl_806D9CB8);
     }
-    fn_801A0FD4(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->alpha114);
-    fn_801A0DF0();
-    fn_801A1174(0x174C, 4, 0, 0, 0);
-    fn_801A1128(lbl_806D9CBC, lbl_806D9CC0);
-    fn_801A0FD4(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->alpha114);
-    fn_801A0DF0();
+    SprSlot_SetColor(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->alpha114);
+    SprSlot_Commit();
+    SprSlot_Create(0x174C, 4, 0, 0, 0);
+    SprSlot_SetPos(lbl_806D9CBC, lbl_806D9CC0);
+    SprSlot_SetColor(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->alpha114);
+    SprSlot_Commit();
     for (j = 0; j < 4; j++) {
         if (self->pairSel[j] != -1) {
             fn_801A0004((&self->pairs[j].a)[self->pairSel[j]]);

@@ -305,10 +305,10 @@ void fn_801699D8(int a, int b);
 void fn_80169C44(void);
 void fn_80192688(int id, int a);
 unsigned char fn_8019FE78(Sprite *s);
-void fn_8019FF8C(Sprite *s, int key, float *out);
+void SpriteAnim_Sample(Sprite *s, int key, float *out);
 void fn_801A0004(Sprite *s);
 void fn_801A0500(Sprite *s);
-void fn_801A1280(void);
+void SprSlot_ClearAll(void);
 void Sprite_AdvanceAnim(Sprite *s, float step);
 void Sprite_SetupAnim(Sprite *s, int a, int b, int c);
 void Sprite_SetAnimTime(Sprite *s, float t);
@@ -1288,14 +1288,14 @@ void ItemWnd::ShowItem() {
         spr[1]->layer = 5;
         spr[1]->alpha = lbl_806DB190;
         float pos[12];
-        char buf[0x40]; // fn_8019FF8C writes a 0x30-byte sprite node record.
-        fn_8019FF8C(spr[1], 0x1ECD, pos);
+        char buf[0x40]; // SpriteAnim_Sample writes a 0x30-byte sprite node record.
+        SpriteAnim_Sample(spr[1], 0x1ECD, pos);
         TexMgr_SetPos(&texts[3], pos[0], pos[1]);
-        fn_8019FF8C(spr[1], 0x1ECF, pos);
+        SpriteAnim_Sample(spr[1], 0x1ECF, pos);
         TexMgr_SetPos(&texts[4], pos[0], pos[1]);
-        fn_8019FF8C(spr[1], 0x1ED1, pos);
+        SpriteAnim_Sample(spr[1], 0x1ED1, pos);
         TexMgr_SetPos(&texts[5], pos[0], pos[1]);
-        fn_8019FF8C(spr[1], 0x1ED3, pos);
+        SpriteAnim_Sample(spr[1], 0x1ED3, pos);
         TexMgr_SetPos(&texts[6], pos[0], pos[1]);
         TexMgr_SetTexture(&texts[3], fn_8023DAA8(itemId));
         TexMgr_SetTexture(&texts[4], fn_8023D938(itemId, 0));
@@ -1846,7 +1846,7 @@ void clCSSceneCoinMilage::Update() {
 void clCSSceneCoinMilage::Draw() {
     std::vector<FadeObj *>::iterator it;
     fn_8011FAB8();
-    fn_801A1280();
+    SprSlot_ClearAll();
     if (state == 4) {
         wnd->Draw();
     }

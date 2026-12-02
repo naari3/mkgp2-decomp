@@ -86,7 +86,7 @@ void PSMTXTrans(CharaMatrix*, float, float, float);
 void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 int Sprite_AdvanceAnim(CharaSprite*, float);
-int fn_8019FF6C(CharaSprite*, unsigned char);
+int SpriteAnim_SetFlag(CharaSprite*, unsigned char);
 int SetScreenBrightness(float);
 void fn_801699D8(unsigned int, unsigned char);
 int fn_801B84B4(int);
@@ -231,7 +231,7 @@ extern "C" int clFlowChara_Update(CharaView* self)
             for (int i = 0; i < 13; ++i) {
                 if (i == self->selection) fn_801C37E8(self, i, 0x1E, 0, FLOAT_FULL_ALPHA);
                 else fn_801C37E8(self, i, 0x168, 0, FLOAT_ARROW_SCALE);
-                fn_8019FF6C(self->sprites[i], 1);
+                SpriteAnim_SetFlag(self->sprites[i], 1);
             }
             SetScreenBrightness(self->brightness); self->pending = 1;
             fn_801699D8(0, 1);

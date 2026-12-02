@@ -32,7 +32,7 @@ static inline int IsSpecial(int id) {
     return 0;
 }
 
-void fn_801A1174(int id, void *dst, short a, short b, short c) {
+void SprSlot_Create(int id, void *dst, short a, short b, short c) {
     ResCtrl *rc;
     int i;
     if (lbl_806D16E8 < 199) {

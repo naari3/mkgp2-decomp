@@ -34,7 +34,7 @@ void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 void fn_80218B5C(CreditHud *);
 void SpriteHandle_DrawSingleLayer(int);
-void fn_801A1280();
+void SprSlot_ClearAll();
 void Game_Shutdown();
 }
 class FrameInput {
@@ -130,7 +130,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             hud->Update();
             fn_80218B5C(hud);
             for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);
-            fn_801A1280();
+            SprSlot_ClearAll();
             SpriteHandlePool_GC();
             Frame_PostDraw_BackupBuffer();
             if (lbl_806D1191) {

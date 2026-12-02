@@ -1,6 +1,6 @@
 #include "game/SpriteAnimTraversal_private.h"
 
-unsigned char fn_8019FF8C(SpriteAnim *s, int wanted, SpriteAnimSample *out) {
+unsigned char SpriteAnim_Sample(SpriteAnim *s, int wanted, SpriteAnimSample *out) {
     if (s->data == 0) {
         return 0;
     }

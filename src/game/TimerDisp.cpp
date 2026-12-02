@@ -27,7 +27,7 @@ struct Sprite {
 
 extern "C" {
 void fn_801A0004(Sprite *s);
-void fn_8019FF6C(Sprite *s, int on);
+void SpriteAnim_SetFlag(Sprite *s, int on);
 short *fn_801A0310(Sprite *s, int ch);
 void Sprite_SetAnimTime(Sprite *s, float t);
 void SoundMgr_Play(int id);
@@ -158,8 +158,8 @@ clTimerDisp::clTimerDisp() {
     digitSpr[0] = new Sprite(0xA2, 1, 0);
     digitSpr[1] = new Sprite(0xA1, 1, 0);
     digitSpr[2] = new Sprite(0xA0, 1, 0);
-    fn_8019FF6C(rings[1], 1);
-    fn_8019FF6C(rings[3], 1);
+    SpriteAnim_SetFlag(rings[1], 1);
+    SpriteAnim_SetFlag(rings[3], 1);
     rings[0]->SetPos(x, y);
     rings[1]->SetPos(x, y);
     rings[2]->SetPos(x, y);

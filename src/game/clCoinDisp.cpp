@@ -26,8 +26,8 @@ void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteLayer_SetResource(int sprite, int res);
-void fn_8011F804(int sprite, float x, float y);
-void fn_8011F744(int sprite, float sx, float sy);
+void SpriteHandle_SetPos(int sprite, float x, float y);
+void SpriteHandle_SetScale(int sprite, float sx, float sy);
 int fn_8020A900(int value, int digit);
 void Tachometer_SetDisplaySpeedRef(float v);
 void Tachometer_SetMaxSpeedRef(float v);
@@ -211,8 +211,8 @@ void clCoinDisp::Update() {
         const CountPos *p = &countPos[big][i];
         float x = p->x - off;
         float s = p->scale * zoom.p->Value();
-        fn_8011F804(sprites[i], x, p->y);
-        fn_8011F744(sprites[i], s, s);
+        SpriteHandle_SetPos(sprites[i], x, p->y);
+        SpriteHandle_SetScale(sprites[i], s, s);
         SpriteHandle_SetActiveFlag(sprites[i], 1);
         SpriteHandle_RecomputeCull(sprites[i]);
     }

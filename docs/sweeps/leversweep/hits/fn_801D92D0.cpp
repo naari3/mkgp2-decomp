@@ -50,7 +50,7 @@ extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, FKPanelEntry *entry) {
     if (entry->state==3) {
         if (self->labelB) Sprite_SetupAnim(self->labelB,0x19,1,0);
         else self->labelB=new FKPanelSprite(0x19,1,0);
-        fn_8019FF6C(self->labelB,1);
+        SpriteAnim_SetFlag(self->labelB,1);
         self->labelB->layer=6;
         self->labelB->SetPosition(lbl_8039FC60[0]+lbl_8039FC60[7]);
     }

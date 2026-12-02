@@ -45,11 +45,11 @@ void DrawNamCamImage(void *ctx, void *tex, int w, int h, int fmt, u16 left, u16 
 void GX_EndDraw(int);
 void SoundMgr_Play(int);
 void fn_8011FAB8(void);
-void fn_801A1280(void);
+void SprSlot_ClearAll(void);
 void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
-void fn_801A1174(int, int, int, int, int);
-void fn_801A1128(f32, f32);
-void fn_801A0DF0(void);
+void SprSlot_Create(int, int, int, int, int);
+void SprSlot_SetPos(f32, f32);
+void SprSlot_Commit(void);
 void RumbleUpdate(void);
 u8 IsSyncReached(void);
 void ResetIOPorts(void);
@@ -139,7 +139,7 @@ void Sprite_Destroy(Sprite *spr, int flag);
 void Sprite_SetAnimTime(Sprite *spr, f32 time);
 void Sprite_SetAnimParam(Sprite *spr, int, short);
 void fn_801A0550(Sprite *spr);
-void fn_8019FF6C(Sprite *spr, int);
+void SpriteAnim_SetFlag(Sprite *spr, int);
 void fn_801A0004(Sprite *spr);
 }
 
@@ -284,9 +284,9 @@ clFlowNamcam::clFlowNamcam() {
             Sprite_SetAnimParam(labels[i],0x1cb7,mileageEntries[i-1].title); fn_801A0550(labels[i]);
         }
         icons[i]->SetPos(FLOAT_TITLE_STEP_X*(float)i+FLOAT_TITLE_BASE_X,FLOAT_TITLE_POS_Y);
-        fn_8019FF6C(icons[i],1);
+        SpriteAnim_SetFlag(icons[i],1);
         labels[i]->SetPos(lbl_806D9C20,lbl_806D9C60);
-        fn_8019FF6C(labels[i],1);
+        SpriteAnim_SetFlag(labels[i],1);
     }
     background=new Sprite(0x1ad,0,lbl_806D9C20,lbl_806D9C38);
     title=new Sprite(0x5e,1,FLOAT_TITLE_BASE_X,FLOAT_TITLE_POS_Y);
@@ -459,7 +459,7 @@ void clFlowNamcam::Draw() {
 
     fn_801A0004(background);
     fn_8011FAB8();
-    fn_801A1280();
+    SprSlot_ClearAll();
     dw = lbl_80598A60.namCamOffsetX;
     dh = lbl_80598A60.namCamOffsetY;
     if (skip == 0) {
@@ -474,9 +474,9 @@ void clFlowNamcam::Draw() {
     fn_801A0004(title);
     fn_801A0004(labels[selection]);
     fn_801A0004(icons[selection]);
-    fn_801A1174(0x18dd, 5, 0, 0, 0);
-    fn_801A1128(lbl_806D9C20, lbl_806D9C24);
-    fn_801A0DF0();
+    SprSlot_Create(0x18dd, 5, 0, 0, 0);
+    SprSlot_SetPos(lbl_806D9C20, lbl_806D9C24);
+    SprSlot_Commit();
     if (ticks == 0 && complete == 0) {
         if (slots[slot] != 0) {
             fn_801A0004(slots[slot]);
@@ -500,9 +500,9 @@ void clFlowNamcam::Draw() {
         }
     }
     if (skip != 0) {
-        fn_801A1174(0x50d, 5, 0, 0, 0);
-        fn_801A1128(lbl_806D9C20, lbl_806D9C28);
-        fn_801A0DF0();
+        SprSlot_Create(0x50d, 5, 0, 0, 0);
+        SprSlot_SetPos(lbl_806D9C20, lbl_806D9C28);
+        SprSlot_Commit();
     }
 }
 

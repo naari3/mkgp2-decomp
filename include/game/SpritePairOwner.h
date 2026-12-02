@@ -14,13 +14,13 @@ struct SpritePairOwner {
 };
 extern "C" {
 void SpriteHandle_SetActiveFlag(int, int);
-void fn_8011F804(int, float, float);
+void SpriteHandle_SetPos(int, float, float);
 void fn_801A0004(Sprite *);
 unsigned char Sprite_AdvanceAnim(Sprite *, float);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(int);
-void fn_8019FF6C(Sprite *, int);
+void SpriteAnim_SetFlag(Sprite *, int);
 void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 extern const float lbl_806DB9D8, lbl_806DB9DC, lbl_806DB9E0, lbl_806DB9E4;

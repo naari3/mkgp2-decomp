@@ -155,7 +155,7 @@ void fn_80253EBC(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
 void fn_80253EC0(void *, float);
 void HUD_FrameUpdate(void *);
-void fn_8011F804(void *, float, float);
+void SpriteHandle_SetPos(void *, float, float);
 void SpriteHandle_RecomputeCull(void *);
 void TransitionEffect_Tick(void *);
 void SetCoinCount(int);
@@ -393,7 +393,7 @@ static inline void UpdateCoinIcons(CoinIcons *sprites) {
         cursor = sprites->icons;
         sprites->slide += 0.1f;
         for (int j = 0; j < 9; ++j, positions += 2, ++cursor)
-            fn_8011F804(*cursor, accelerator * sprites->slide + positions[0], positions[1]);
+            SpriteHandle_SetPos(*cursor, accelerator * sprites->slide + positions[0], positions[1]);
     }
     {
         for (i = 0; i < 9; ++i, sprites = (CoinIcons *)((char *)sprites + 4))

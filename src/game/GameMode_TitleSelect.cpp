@@ -23,7 +23,7 @@ extern "C" {
 extern void *Alloc(unsigned long size);
 extern void DEMOPuts(int x, int y, int color, const char *text);
 extern VObj *fn_8015CB5C(int arg);
-extern void fn_801A1280(void);
+extern void SprSlot_ClearAll(void);
 extern void fn_8011FAB8(void);
 extern char lbl_80328DC8[];
 extern char lbl_80328DB8[];

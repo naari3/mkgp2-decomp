@@ -2,7 +2,7 @@ extern int g_spriteSystemInited;
 extern short lbl_80678D2C[];
 extern void ReleaseResource(short id);
 
-int fn_801A1678(void) {
+int SpriteSystem_ReleaseResources(void) {
     int i;
     if (g_spriteSystemInited == -1) {
         return 0;

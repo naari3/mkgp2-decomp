@@ -114,10 +114,10 @@ void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(unsigned int);
 int Sprite_AdvanceAnim(RefillSprite *, float);
-void fn_8011F804(int, float, float);
+void SpriteHandle_SetPos(int, float, float);
 void ReleaseResource(int);
-void fn_8019FF6C(RefillSprite *, int);
-unsigned char fn_8019FF8C(RefillSprite *, int, void *);
+void SpriteAnim_SetFlag(RefillSprite *, int);
+unsigned char SpriteAnim_Sample(RefillSprite *, int, void *);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
 int isJapanese();
 void TexMgr_SetTexture(TextManager *, const char *, ...);
@@ -395,7 +395,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
         PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItem(self)), 0);
     if (!self->done) resource = 0x1422;
     SpriteAnimParamBlock_SetAnimParamCached(self->groups[1], self->resource, resource);
-    fn_8019FF6C(self->groups[1]->sprite, 1);
+    SpriteAnim_SetFlag(self->groups[1]->sprite, 1);
     self->resource = resource;
     return 1;
 }
@@ -553,7 +553,7 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
         if (++self->timer == 15) {
             horizontal = 1;
             SpriteAnimParamBlock_Reload(self->groups[1], 0x51);
-            fn_8019FF6C(self->groups[1]->sprite, 1);
+            SpriteAnim_SetFlag(self->groups[1]->sprite, 1);
             SpriteAnimParamBlock_SetAnimParamCached(self->groups[1], 0x17e4, self->count + 0x17e4);
             self->resource = 0x13b9;
             self->selected = 0;
@@ -577,16 +577,16 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
                 // before `player` in the first simplify sweep, so `player` is coloured
                 // after ChoiceAdvanceRow's `resource` and resource keeps r28.
                 RefillGroup *group;
-                fn_8019FF8C(self->groups[0]->sprite, 0x1ecd, &pos);
+                SpriteAnim_Sample(self->groups[0]->sprite, 0x1ecd, &pos);
                 TexMgr_SetPos(self->text[0], pos.x, pos.y);
                 group = self->groups[0];
-                fn_8019FF8C(group->sprite, 0x1ecf, &pos);
+                SpriteAnim_Sample(group->sprite, 0x1ecf, &pos);
                 TexMgr_SetPos(self->text[1], pos.x, pos.y);
                 group = self->groups[0];
-                fn_8019FF8C(group->sprite, 0x1ed1, &pos);
+                SpriteAnim_Sample(group->sprite, 0x1ed1, &pos);
                 TexMgr_SetPos(self->text[2], pos.x, pos.y);
                 group = self->groups[0];
-                fn_8019FF8C(group->sprite, 0x1ed3, &pos);
+                SpriteAnim_Sample(group->sprite, 0x1ed3, &pos);
                 TexMgr_SetPos(self->text[3], pos.x, pos.y);
                 int row = self->row;
                 int column = self->column;
@@ -658,7 +658,7 @@ extern "C" void RefillChoice_MoveCursor(RefillChoice *self, int step) {
             ChoiceItem(self)), 0);
         if (!self->done) resource = 0x1422;
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[1], self->resource, resource);
-        fn_8019FF6C(self->groups[1]->sprite, 1);
+        SpriteAnim_SetFlag(self->groups[1]->sprite, 1);
         self->resource = resource;
     }
 }
@@ -829,13 +829,13 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1e1d, field < 0 ? -1 : field + 0x1e1d);
         field = Item_GetDescriptorField8(item);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x17a4, field < 0 ? -1 : field + 0x17a3);
-        fn_8019FF8C(self->groups[group]->sprite, 0x1ecd, &pos);
+        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecd, &pos);
         TexMgr_SetPos(self->texts[i][0], pos.x, pos.y);
-        fn_8019FF8C(self->groups[group]->sprite, 0x1ecf, &pos);
+        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecf, &pos);
         TexMgr_SetPos(self->texts[i][1], pos.x, pos.y);
-        fn_8019FF8C(self->groups[group]->sprite, 0x1ed1, &pos);
+        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ed1, &pos);
         TexMgr_SetPos(self->texts[i][2], pos.x, pos.y);
-        fn_8019FF8C(self->groups[group]->sprite, 0x1ed3, &pos);
+        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ed3, &pos);
         TexMgr_SetPos(self->texts[i][3], pos.x, pos.y);
         TexMgr_SetTexture(self->texts[i][0], fn_8023DAA8(item));
         TexMgr_SetTexture(self->texts[i][1], Item_GetLocalizedAsset(item, 0));
@@ -962,7 +962,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
                     int offset = 8 - (self->resultCode - (row + i));
                     if (offset > 8) offset = 8;
                     if (offset < 0) offset = 0;
-                    fn_8011F804(self->itemSprites[row * 11 + i],
+                    SpriteHandle_SetPos(self->itemSprites[row * 11 + i],
                         SlideX(offset, xs[i]), y);
                 }
             }
@@ -1039,7 +1039,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
         GroupSprite(self->groups[8])->y = lbl_806DB89C * ((RefillChoice *)self->iconArray)->row + lbl_806DB8E8;
         GroupSprite(self->groups[7])->y = lbl_806DB89C * ((RefillChoice *)self->iconArray)->row + lbl_806DB8E8;
     }
-    fn_8011F804(self->sprites[3], lbl_806DB8DC, choiceY[((RefillChoice *)self->iconArray)->row]);
+    SpriteHandle_SetPos(self->sprites[3], lbl_806DB8DC, choiceY[((RefillChoice *)self->iconArray)->row]);
     /* the sprite-advance loops were written out here: separate counters
        declared last (k, m, q) give the target's saved-register order */
     for (k = 0; k < 9; ++k) {

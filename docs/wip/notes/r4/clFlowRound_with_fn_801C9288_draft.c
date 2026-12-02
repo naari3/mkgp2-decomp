@@ -175,11 +175,11 @@ extern char g_playerData[];
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 void SpriteHandle_DrawOnce(void *obj, int layer);
 void fn_801A0004(void *spr);
-void fn_801A0DF0(void);
-void fn_801A0FD4(float r, float g, float b, float a);
-void fn_801A10DC(float sx, float sy);
-void fn_801A1128(float x, float y);
-void fn_801A1174(int id, int layer, int a, int b, int c);
+void SprSlot_Commit(void);
+void SprSlot_SetColor(float r, float g, float b, float a);
+void SprSlot_SetScale(float sx, float sy);
+void SprSlot_SetPos(float x, float y);
+void SprSlot_Create(int id, int layer, int a, int b, int c);
 extern const float lbl_806D9D4C;
 extern const float lbl_806D9D50;
 extern const float lbl_806D9D54;
@@ -191,7 +191,7 @@ void MemoryManager_TimedFree(void *);
 void Sprite_Destroy(void *, int);
 void fn_80120A08(int);
 void fn_80169C44(void);
-void fn_801A1678(void);
+void SpriteSystem_ReleaseResources(void);
 void Alloc();
 void GetInputManager();
 void InputMgr_GetPlayer();
@@ -202,7 +202,7 @@ void SetRumbleMode();
 void Sprite_AdvanceAnim();
 void Sprite_SetupAnim(void *spr, int id, int a, int b);
 void fn_801699D8();
-void fn_8019FF6C(void *spr, int flag);
+void SpriteAnim_SetFlag(void *spr, int flag);
 void fn_801B7C64();
 void fn_801B7CAC();
 void fn_801B8434();
@@ -366,7 +366,7 @@ int fn_801C9288(RoundTileOwner *self, int index, int state) {
         fn_801A0550(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(0.7f);
-        fn_8019FF6C(slot->sprite, 1);
+        SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     }
     case 3: {
@@ -423,7 +423,7 @@ int fn_801C9288(RoundTileOwner *self, int index, int state) {
         fn_801A0550(slot->sprite);
         slot->sprite->Position(pos->x, pos->y + offset);
         slot->sprite->Scale(1.0f);
-        fn_8019FF6C(slot->sprite, 1);
+        SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     }
     case 5: {
@@ -525,21 +525,21 @@ void clFlowRound_Draw(RoundView *self) {
     SpriteHandle_DrawOnce(self->layerF4, 5);
 
     cup = clFlowRound_Draw_data_8049AF8C[g_cupId];
-    fn_801A1174(clFlowRound_data_806CFDF0[self->mirror], 5, 0, 0, 0);
-    fn_801A1128(lbl_806D9D4C, lbl_806D9D50);
-    fn_801A0FD4(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha158);
-    fn_801A0DF0();
+    SprSlot_Create(clFlowRound_data_806CFDF0[self->mirror], 5, 0, 0, 0);
+    SprSlot_SetPos(lbl_806D9D4C, lbl_806D9D50);
+    SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha158);
+    SprSlot_Commit();
 
-    fn_801A1174(clFlowRound_Draw_data_8049AFA0[cup], 5, 0, 0, 0);
-    fn_801A1128(lbl_806D9D54, lbl_806D9D58);
-    fn_801A0FD4(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha150);
-    fn_801A0DF0();
+    SprSlot_Create(clFlowRound_Draw_data_8049AFA0[cup], 5, 0, 0, 0);
+    SprSlot_SetPos(lbl_806D9D54, lbl_806D9D58);
+    SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha150);
+    SprSlot_Commit();
 
-    fn_801A1174(GetCourseShortIdByCupAndMirror(g_cupId, self->mirror), 5, 0, 0, 0);
-    fn_801A1128(lbl_806D9D5C, lbl_806D9D60);
-    fn_801A10DC(lbl_806D9D64, lbl_806D9D64);
-    fn_801A0FD4(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha154);
-    fn_801A0DF0();
+    SprSlot_Create(GetCourseShortIdByCupAndMirror(g_cupId, self->mirror), 5, 0, 0, 0);
+    SprSlot_SetPos(lbl_806D9D5C, lbl_806D9D60);
+    SprSlot_SetScale(lbl_806D9D64, lbl_806D9D64);
+    SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha154);
+    SprSlot_Commit();
 
     if (self->mirror % 2 == 0 && self->slots[self->mirror + 1].spr != 0) {
         DrawSprite(self->slots[self->mirror + 1].spr);
@@ -969,7 +969,7 @@ asm void clFlowRound_Update(void) { /* 0x801C9EAC size:0xF10 */
     bl fn_801A0550
     lwz r3, 0x88(r31)
     li r4, 0x1
-    bl fn_8019FF6C
+    bl SpriteAnim_SetFlag
     clFlowRound_Update_L_801CA424:
     bl fn_801B7CAC
     lwz r4, 0x168(r31)
@@ -1463,7 +1463,7 @@ asm void clFlowRound_Update(void) { /* 0x801C9EAC size:0xF10 */
     addi r0, r3, 0x1
     stw r0, 0x34(r29)
     lwz r3, 0x3c(r29)
-    bl fn_8019FF6C
+    bl SpriteAnim_SetFlag
     b clFlowRound_Update_L_801CACB0
     clFlowRound_Update_L_801CAB2C:
     lwz r3, g_cupId(r13)
@@ -1565,7 +1565,7 @@ asm void clFlowRound_Update(void) { /* 0x801C9EAC size:0xF10 */
     stfs f0, 0x14(r3)
     stfs f0, 0x18(r3)
     lwz r3, 0x3c(r29)
-    bl fn_8019FF6C
+    bl SpriteAnim_SetFlag
     b clFlowRound_Update_L_801CACB0
     clFlowRound_Update_L_801CAC98:
     lwz r3, 0x3c(r29)
@@ -1620,7 +1620,7 @@ asm void clFlowRound_Update(void) { /* 0x801C9EAC size:0xF10 */
     bl fn_801A0550
     lwz r3, 0x88(r31)
     li r4, 0x1
-    bl fn_8019FF6C
+    bl SpriteAnim_SetFlag
     clFlowRound_Update_L_801CAD68:
     lwz r0, 0x80(r31)
     cmpwi r0, 0x2
@@ -1839,5 +1839,5 @@ clFlowRound::~clFlowRound() {
     for (i = 0; i < 4; i++) {
         Sprite_Destroy(slots[i + 1].spr, 1);
     }
-    fn_801A1678();
+    SpriteSystem_ReleaseResources();
 }

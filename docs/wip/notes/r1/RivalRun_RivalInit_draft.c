@@ -212,7 +212,7 @@ extern void VfxSlotMgr_Update(RRVec3 a, RRVec3 b);
 extern void clItemBoxManager_Update();
 extern void fn_8016B32C();
 extern void fn_8016C554();
-extern void fn_801A1280();
+extern void SprSlot_ClearAll();
 extern unsigned char fn_80253C40(void *hud);
 extern void fn_80253C74();
 extern void fn_80253FD8(void *hud, float v);
@@ -322,7 +322,7 @@ extern "C" int RivalRun_Update(RivalRunState *self)
             }
         }
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     fn_80253FD8(self->hud, *(float *)&g_raceTimeRemaining);
     HUD_FrameUpdate(self->hud);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));

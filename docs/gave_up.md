@@ -189,7 +189,7 @@ the remaining candidates (~175 KB in Matching TUs). What blocked the rest:
 | TitleNameHud_nm1.cpp, zlib/crc32.c, misc3d fn_8016xxxx family, test-menu *_Page.cpp | various | link-order cycles vs neighbours (merge needed) |
 | OperationTime_Page.cpp, clsound/fn_80190A70.c, mobjclass/fn_8018219C.c, Backup_ClearHiScores, TwinSpriteOverlay, TaskBucketsCast, Frame, StrPcb_Tick | small | new section gets sh_addralign 8 at a 4-aligned address (main.dol shifts); needs the data split so the first object is 4-aligned-only (e.g. no double/8-aligned object first) |
 | main.c | .rodata 0x80328C08 | scene table must be `const void *const`, but a declaration elsewhere is non-const; fix the decl then re-apply |
-| game/sprite/fn_801A1174.c | .data 0x80496BD8 | owning makes the C fn use the section anchor (100 -> 99.1) |
+| game/sprite/SprSlot_Create.c | .data 0x80496BD8 | owning makes the C fn use the section anchor (100 -> 99.1) |
 | CourseTables.c, ShadowBillboard.c, fn_801DB800.c, StarItem.c, KartAlertPanel.cpp, EffectFA_* | struct-typed tables | data2c can't spell struct initializers; write them by hand (layout known in source) |
 | Sci2Card_ReceiptTables.c, anon_80209FA4.cpp, clFlowClass_Update.cpp, CardPrintConfig.cpp, BananaPositionData_Init.cpp, Scene_8016303C.cpp | | own_data's insertion point lands inside an `extern "C" {` block or after `@etb` externs; insert by hand |
 | fn_8010376C, BananaTriple_Tick_HeldAndHoming, FinalLapBanner_Init, fn_80105800, GabyouItem_BuildOrUpdateAttachTransform, fn_801109A0 | byte tables | code passes the table to a non-const `unsigned char *`/`char *` param; needs a cast at the call or a non-const decl (then it's .data, wrong) |

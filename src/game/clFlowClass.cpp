@@ -56,7 +56,7 @@ extern const float lbl_806D9B40,lbl_806D9B44,lbl_806D9B48,lbl_806D9B4C;
 void RumbleUpdate();
 unsigned char Sprite_AdvanceAnim(ClassSprite*,float);
 void Sprite_SetupAnim(ClassSprite*,int,int,int);
-void fn_8019FF6C(ClassSprite*,int);
+void SpriteAnim_SetFlag(ClassSprite*,int);
 void Sprite_Destroy(ClassSprite*,short);
 void FlowTimer_Set(float);
 void fn_801699D8(int,int);
@@ -180,7 +180,7 @@ extern unsigned char *SyncSlot_GetRecv(void);
 
 extern void ReleaseResource(int id);
 extern void fn_80169C44(void);
-extern void fn_801A1678(void);
+extern void SpriteSystem_ReleaseResources(void);
 extern void EndScreenFade(int arg);
 
 }
@@ -206,7 +206,7 @@ clFlowClass::~clFlowClass() {
         Sprite_Destroy(self->sprites[1], 1);
         Sprite_Destroy(self->sprites[0], 1);
         Sprite_Destroy(self->indicator, 1);
-        fn_801A1678();
+        SpriteSystem_ReleaseResources();
         if (g_gameMode == 2) {
             g_ccClass = (SyncSlot_GetRecv()[1] >> 1) & 3;
         }
@@ -238,12 +238,12 @@ int clFlowClass::Update() {
             ClassAnims anims = *(const ClassAnims*)(data+0x3FC);
             if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],lbl_806D9B2C)) {
                 Sprite_SetupAnim(self->sprites[i],anims.ids[i],1,0);
-                fn_8019FF6C(self->sprites[i],1);
+                SpriteAnim_SetFlag(self->sprites[i],1);
                 --self->count;
             }
         }
         if (self->extra && !Sprite_AdvanceAnim(self->extra,lbl_806D9B2C)) {
-            Sprite_SetupAnim(self->extra,0x46,1,0); fn_8019FF6C(self->extra,1); --self->count;
+            Sprite_SetupAnim(self->extra,0x46,1,0); SpriteAnim_SetFlag(self->extra,1); --self->count;
         }
         if (self->count==0 && self->elapsed > lbl_806D9B30) {
             lbl_806D184C=1; lbl_806D184D=0;
@@ -265,8 +265,8 @@ int clFlowClass::Update() {
                     self->sprites[2]->pos(lbl_806D9B44,lbl_806D9B14);
                     g_gameMode=1; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); self->mode=1;
                     if (self->selection==0) {
-                        Sprite_SetupAnim(self->sprites[0],0x14D,1,0); fn_8019FF6C(self->sprites[0],1);
-                        Sprite_SetupAnim(self->sprites[1],2,1,0); fn_8019FF6C(self->sprites[1],1);
+                        Sprite_SetupAnim(self->sprites[0],0x14D,1,0); SpriteAnim_SetFlag(self->sprites[0],1);
+                        Sprite_SetupAnim(self->sprites[1],2,1,0); SpriteAnim_SetFlag(self->sprites[1],1);
                         PlaySelectChangeSE(); self->selection=1;
                     }
                 }
@@ -292,8 +292,8 @@ int clFlowClass::Update() {
             if (old != self->selection) {
                 ClassAnims leave = *(const ClassAnims*)(data+0x408);
                 ClassAnims enter = *(const ClassAnims*)(data+0x414);
-                Sprite_SetupAnim(self->sprites[old],leave.ids[old],1,0); fn_8019FF6C(self->sprites[old],1);
-                Sprite_SetupAnim(self->sprites[self->selection],enter.ids[self->selection],1,0); fn_8019FF6C(self->sprites[self->selection],1);
+                Sprite_SetupAnim(self->sprites[old],leave.ids[old],1,0); SpriteAnim_SetFlag(self->sprites[old],1);
+                Sprite_SetupAnim(self->sprites[self->selection],enter.ids[self->selection],1,0); SpriteAnim_SetFlag(self->sprites[self->selection],1);
                 PlaySelectChangeSE();
             }
         }
@@ -349,7 +349,7 @@ int clFlowClass::Update() {
         for (int i=0;i<3;++i) {
             if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],lbl_806D9B2C)) {
                 ClassAnims anims = *(const ClassAnims*)(data+0x42C);
-                Sprite_SetupAnim(self->sprites[i],anims.ids[i],1,0); fn_8019FF6C(self->sprites[i],1);
+                Sprite_SetupAnim(self->sprites[i],anims.ids[i],1,0); SpriteAnim_SetFlag(self->sprites[i],1);
                 SetSyncTarget(12); self->fading=1; StartScreenFade(lbl_806D9AF4);
             }
         }
@@ -379,7 +379,7 @@ int clFlowClass::Update() {
             if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],lbl_806D9B2C)) {
                 if (i==self->selection) {
                     ClassAnims anims = *(const ClassAnims*)(data+0x450);
-                    Sprite_SetupAnim(self->sprites[i],anims.ids[i],1,0); fn_8019FF6C(self->sprites[i],1);
+                    Sprite_SetupAnim(self->sprites[i],anims.ids[i],1,0); SpriteAnim_SetFlag(self->sprites[i],1);
                 } else { Sprite_Destroy(self->sprites[i],1); self->sprites[i]=0; }
             }
         }
@@ -407,9 +407,9 @@ int clFlowClass::Update() {
 
 extern "C" {
 extern void fn_801A0004(ClassSprite *label);
-extern void fn_801A1174(int id, int a, int b, int c, int d);
-extern void fn_801A1128(float x, float y);
-extern void fn_801A0DF0(void);
+extern void SprSlot_Create(int id, int a, int b, int c, int d);
+extern void SprSlot_SetPos(float x, float y);
+extern void SprSlot_Commit(void);
 
 }
 void clFlowClass::Draw() {
@@ -418,9 +418,9 @@ void clFlowClass::Draw() {
         fn_801A0004(self->extra);
     }
     if (self->indicatorStarted != 0) {
-        fn_801A1174(0x166F, 5, 0, 0, 0);
-        fn_801A1128(320.0f, 378.0f);
-        fn_801A0DF0();
+        SprSlot_Create(0x166F, 5, 0, 0, 0);
+        SprSlot_SetPos(320.0f, 378.0f);
+        SprSlot_Commit();
         if (self->indicator != 0) {
             fn_801A0004(self->indicator);
         }

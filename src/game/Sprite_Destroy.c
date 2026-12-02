@@ -4,7 +4,7 @@
  * Sprite teardown helper with the C++ ABI delete-flag tail:
  *   1. NULL-check `self`. If non-NULL...
  *   2. If `self->resource_handle` (+0x28) is non-zero, call
- *      `fn_801A12F0()` (Sprite resource release / detach, 0-arg) and
+ *      `SpriteAnimData_Free()` (Sprite resource release / detach, 0-arg) and
  *      clear both `self->resource_handle` (+0x28) and the companion
  *      slot at +0x24. Order in the asm: store +0x28 first, then +0x24.
  *   3. Decrement the global live-sprite counter `lbl_806D16E4`
@@ -53,12 +53,12 @@ typedef struct SpriteView {
     float sx, sy;        /* 0x14 */
     char pad1C[0x24 - 0x1C];
     int resourceId;      /* 0x24: cleared with the handle */
-    void *resource;      /* 0x28: released through fn_801A12F0 */
+    void *resource;      /* 0x28: released through SpriteAnimData_Free */
     char pad2C[0x30 - 0x2C];
 } SpriteView;
 
 extern int lbl_806D16E4;            /* .sbss live-sprite counter */
-extern void fn_801A12F0(void *);    /* sprite resource release / detach, takes handle */
+extern void SpriteAnimData_Free(void *);    /* sprite resource release / detach, takes handle */
 extern void MemoryManager_TimedFree(void *);  /* MemoryManager_TimedFree */
 
 #pragma exceptions on
@@ -67,7 +67,7 @@ void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
     if (self != 0) {
         handle = self->resource;
         if (handle != 0) {
-            fn_801A12F0(handle);
+            SpriteAnimData_Free(handle);
             self->resource = 0;
             self->resourceId = 0;
         }

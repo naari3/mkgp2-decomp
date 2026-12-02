@@ -19,7 +19,7 @@ static inline void ReleaseParams(SpriteAnimData *d) {
     }
 }
 
-int fn_801A12F0(SpriteAnimData *d) {
+int SpriteAnimData_Free(SpriteAnimData *d) {
     if (d == 0) {
         return 0;
     }

@@ -469,11 +469,11 @@ extern signed char lbl_806D181C, lbl_806D181D;
 extern signed char lbl_806D184D;
 extern signed char lbl_806D1858;
 extern float lbl_806D1854, lbl_806D1848;
-void fn_801A1174(int, int, int, int, int);
-void fn_801A10DC(float, float);
-void fn_801A1128(float, float);
-void fn_801A0FD4(float, float, float, float);
-void fn_801A0DF0();
+void SprSlot_Create(int, int, int, int, int);
+void SprSlot_SetScale(float, float);
+void SprSlot_SetPos(float, float);
+void SprSlot_SetColor(float, float, float, float);
+void SprSlot_Commit();
 void fn_8011FA98();
 }
 struct MenuEntryScene : MenuChildView { char state[0x14 - 4]; MenuEntryScene(); };
@@ -496,7 +496,7 @@ struct MenuTaPleaseScene : MenuChildView { char state[0x3c - 4]; MenuTaPleaseSce
 struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menuranking_displayScene(); };
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
-void fn_801A1280(); void fn_8020F290(); void *PcbLink_GetInstance(); void StatusOutput_Update(void *);
+void SprSlot_ClearAll(); void fn_8020F290(); void *PcbLink_GetInstance(); void StatusOutput_Update(void *);
 void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void Sprite_SetAnimParam_p15(Sprite *, int, short);
@@ -520,7 +520,7 @@ int clFlow::Update() {
 MenuOwnerView *self = (MenuOwnerView *)this;
 if (self->finished) return 4;
 if (GetInput()) CGameCoin_ProcessInput(GetInput());
-fn_801A1280();
+SprSlot_ClearAll();
 fn_8020F290();
 StatusOutput_Update(PcbLink_GetInstance());
 int next = -1;
@@ -599,7 +599,7 @@ if (lbl_806D17FC) {
 if (lbl_806CFD60 == 0) {
 if (!Sprite_AdvanceAnim(lbl_806D17FC, lbl_806D9924)) {
 Sprite_SetupAnim(lbl_806D17FC, 0x4C, 1, 0);
-fn_8019FF6C(lbl_806D17FC, 1);
+SpriteAnim_SetFlag(lbl_806D17FC, 1);
 ++lbl_806CFD60;
 }
 } else if (lbl_806CFD60 == 1) Sprite_AdvanceAnim(lbl_806D17FC, lbl_806D9924);
@@ -614,7 +614,7 @@ fn_801A0550(lbl_806D1800);
 Sprite *sprite = lbl_806D1800;
 sprite->x = lbl_806D98F8;
 sprite->y = lbl_806D98FC;
-fn_8019FF6C(lbl_806D1800, 1);
+SpriteAnim_SetFlag(lbl_806D1800, 1);
 ++lbl_806D1808;
 }
 if (lbl_806D1808 == 2 && !active) {
@@ -634,7 +634,7 @@ if (lbl_806D1814 == 21) {
 if (lbl_806D1819) Sprite_SetupAnim(lbl_806D180C, 0x18E, 1, 0);
 else Sprite_SetupAnim(lbl_806D180C, 0x184, 1, 0);
 }
-fn_8019FF6C(lbl_806D180C, 1);
+SpriteAnim_SetFlag(lbl_806D180C, 1);
 ++lbl_806D1818;
 }
 if (lbl_806D1818 == 2) {
@@ -644,7 +644,7 @@ Sprite_SetupAnim(lbl_806D180C, 0x150, 1, 0);
 Sprite *sprite = lbl_806D180C;
 sprite->x = lbl_806D98E8;
 sprite->y = lbl_806D9928;
-fn_8019FF6C(lbl_806D180C, 1);
+SpriteAnim_SetFlag(lbl_806D180C, 1);
 }
 if (lbl_806D1814 == 21) {
 int frame = lbl_806D1810;
@@ -742,11 +742,11 @@ extern signed char lbl_806D181C, lbl_806D181D;
 extern signed char lbl_806D184D;
 extern signed char lbl_806D1858;
 extern float lbl_806D1854, lbl_806D1848;
-void fn_801A1174(int, int, int, int, int);
-void fn_801A10DC(float, float);
-void fn_801A1128(float, float);
-void fn_801A0FD4(float, float, float, float);
-void fn_801A0DF0();
+void SprSlot_Create(int, int, int, int, int);
+void SprSlot_SetScale(float, float);
+void SprSlot_SetPos(float, float);
+void SprSlot_SetColor(float, float, float, float);
+void SprSlot_Commit();
 void fn_8011FA98();
 }
 extern "C"const float lbl_806D9890;
@@ -758,17 +758,17 @@ if (lbl_806D1800) fn_801A0004(lbl_806D1800);
 if (lbl_806D180C) fn_801A0004(lbl_806D180C);
 if (self->child) self->child->Draw();
 if (lbl_806D184F || lbl_806D1850) {
-fn_801A1174(2, 6, 0, 0, 0);
-fn_801A10DC(640.0f, 480.0f);
-fn_801A1128(320.0f, 240.0f);
-fn_801A0FD4(255.0f, 255.0f, 255.0f, (float)(255 - lbl_806D1858 * 25));
-fn_801A0DF0();
-fn_801A1174(0x1B12, 6, 0, 0, 0);
-fn_801A1128(320.0f, 374.0f + lbl_806D1854);
-fn_801A0DF0();
-fn_801A1174(0x1B13, 6, 0, 0, 0);
-fn_801A1128(320.0f, 366.0f + lbl_806D1854);
-fn_801A0DF0();
+SprSlot_Create(2, 6, 0, 0, 0);
+SprSlot_SetScale(640.0f, 480.0f);
+SprSlot_SetPos(320.0f, 240.0f);
+SprSlot_SetColor(255.0f, 255.0f, 255.0f, (float)(255 - lbl_806D1858 * 25));
+SprSlot_Commit();
+SprSlot_Create(0x1B12, 6, 0, 0, 0);
+SprSlot_SetPos(320.0f, 374.0f + lbl_806D1854);
+SprSlot_Commit();
+SprSlot_Create(0x1B13, 6, 0, 0, 0);
+SprSlot_SetPos(320.0f, 366.0f + lbl_806D1854);
+SprSlot_Commit();
 }
 if (lbl_806D181D != -1 && lbl_8067928C[lbl_806D181D]) fn_801A0004(lbl_8067928C[lbl_806D181D]);
 if (lbl_806D181C != -1 && lbl_80679280[lbl_806D181C]) fn_801A0004(lbl_80679280[lbl_806D181C]);
@@ -776,16 +776,16 @@ if (lbl_806D1820) fn_801A0004(lbl_806D1820);
 if (lbl_806D1848 > lbl_806D9890) {
 if (lbl_806D1840) { lbl_806D1840->alpha = lbl_806D1848; fn_801A0004(lbl_806D1840); }
 if (lbl_806D1844) { lbl_806D1844->alpha = lbl_806D1848; fn_801A0004(lbl_806D1844); }
-if (lbl_806D184D == 0) fn_801A1174(0x1875, 5, 0, 0, 0);
-else fn_801A1174(0x1875, 5, 0, 0, 0);
-fn_801A1128(244.0f, 450.0f);
-fn_801A0FD4(1.0f, 1.0f, 1.0f, lbl_806D1848);
-fn_801A0DF0();
-if (lbl_806D184D == 0) fn_801A1174(0x1874, 5, 0, 0, 0);
-else fn_801A1174(0x1874, 5, 0, 0, 0);
-fn_801A1128(400.0f, 450.0f);
-fn_801A0FD4(1.0f, 1.0f, 1.0f, lbl_806D1848);
-fn_801A0DF0();
+if (lbl_806D184D == 0) SprSlot_Create(0x1875, 5, 0, 0, 0);
+else SprSlot_Create(0x1875, 5, 0, 0, 0);
+SprSlot_SetPos(244.0f, 450.0f);
+SprSlot_SetColor(1.0f, 1.0f, 1.0f, lbl_806D1848);
+SprSlot_Commit();
+if (lbl_806D184D == 0) SprSlot_Create(0x1874, 5, 0, 0, 0);
+else SprSlot_Create(0x1874, 5, 0, 0, 0);
+SprSlot_SetPos(400.0f, 450.0f);
+SprSlot_SetColor(1.0f, 1.0f, 1.0f, lbl_806D1848);
+SprSlot_Commit();
 }
 fn_8011FA98();
 }
@@ -930,7 +930,7 @@ extern unsigned char lbl_806D17F3;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p10(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
-void fn_8019FF6C(struct Sprite *, int);
+void SpriteAnim_SetFlag(struct Sprite *, int);
 void Sprite_Destroy(struct Sprite *, int);
 extern void *Alloc(unsigned long);
 extern const float lbl_806D98F8;
@@ -953,7 +953,7 @@ Sprite_SetupAnim(sprite, 0x1DD, 0, 0);
 Sprite_SetAnimParam_p10(lbl_806D1800, 0x1AD4, (short)value);
 fn_801A0550(lbl_806D1800);
 SpriteObj_SetPos_p10(lbl_806D1800, lbl_806D98F8, lbl_806D98FC);
-fn_8019FF6C(lbl_806D1800, 1);
+SpriteAnim_SetFlag(lbl_806D1800, 1);
 return 1;
 }
 #pragma cplusplus reset
@@ -972,7 +972,7 @@ extern unsigned char lbl_806D17F3;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p9(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
-void fn_8019FF6C(struct Sprite *, int);
+void SpriteAnim_SetFlag(struct Sprite *, int);
 void Sprite_Destroy(struct Sprite *, int);
 extern void *Alloc(unsigned long);
 extern const float lbl_806D98F8;
@@ -994,7 +994,7 @@ Sprite_SetupAnim(sprite, 0xC7, 0, 0);
 Sprite_SetAnimParam_p9(lbl_806D1800, 0x1AD4, (short)lbl_806D1804);
 fn_801A0550(lbl_806D1800);
 SpriteObj_SetPos_p9(lbl_806D1800, lbl_806D98F8, lbl_806D98FC);
-fn_8019FF6C(lbl_806D1800, 0);
+SpriteAnim_SetFlag(lbl_806D1800, 0);
 lbl_806D1808 = 2;
 return 1;
 }
@@ -1033,7 +1033,7 @@ extern signed char lbl_806D1818;
 extern unsigned char lbl_806D1819;
 extern short lbl_806D181A;
 void Sprite_SetAnimParam_p7(Sprite *sprite, short id, short value);
-void fn_8019FF6C(struct Sprite *, int);
+void SpriteAnim_SetFlag(struct Sprite *, int);
 int fn_801B85DC(int kind, unsigned char alt, short param);
 }
 int fn_801B85DC(int kind, unsigned char alt, short param)
@@ -1053,7 +1053,7 @@ lbl_806D180C = new Sprite(0x184, 1, 0);
 }
 lbl_806D180C->SetPos(320.0f, 210.0f);
 lbl_806D180C->SetScaleY(0.0f);
-fn_8019FF6C(lbl_806D180C, 1);
+SpriteAnim_SetFlag(lbl_806D180C, 1);
 lbl_806D1818 = 2;
 return 1;
 }
@@ -1123,7 +1123,7 @@ extern unsigned char lbl_806D1819;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p5(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
-void fn_8019FF6C(struct Sprite *, int);
+void SpriteAnim_SetFlag(struct Sprite *, int);
 int fn_801B84B4(int value) {
 void *sprite = lbl_806D180C;
 if (sprite == 0) {
@@ -1135,7 +1135,7 @@ return 0;
 Sprite_SetupAnim(sprite, 0x167, 0, 0);
 Sprite_SetAnimParam_p5(lbl_806D180C, 0x1D3E, value);
 fn_801A0550(lbl_806D180C);
-fn_8019FF6C(lbl_806D180C, 1);
+SpriteAnim_SetFlag(lbl_806D180C, 1);
 return 1;
 }
 #pragma cplusplus reset
@@ -1153,7 +1153,7 @@ extern unsigned char lbl_806D1819;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p4(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
-void fn_8019FF6C(struct Sprite *, int);
+void SpriteAnim_SetFlag(struct Sprite *, int);
 int fn_801B8434(void) {
 void *sprite = lbl_806D180C;
 if (sprite == 0) {
@@ -1185,7 +1185,7 @@ extern unsigned char lbl_806D1819;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p3(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
-void fn_8019FF6C(struct Sprite *, int);
+void SpriteAnim_SetFlag(struct Sprite *, int);
 int fn_801B8398(int value) {
 void *sprite = lbl_806D180C;
 if (sprite == 0) {
@@ -1394,7 +1394,7 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         lbl_806D1830 = fn_801A0310(lbl_806D1820, 0x1D65);
         lbl_806D1834 = fn_801A0310(lbl_806D1820, 0x1D66);
         SetPosition(lbl_806D1820, lbl_806D9888, lbl_806D988C);
-        fn_8019FF6C(lbl_806D1820, 1);
+        SpriteAnim_SetFlag(lbl_806D1820, 1);
         lbl_806D1820->layer = 7;
         if (cost != -1) {
             if (coinsTens != 0) {

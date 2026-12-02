@@ -5962,7 +5962,7 @@ void *StrPcb_GetInstance(void);
 unsigned char StrPcb_IsInErrorState(void *pcb);
 void Backup_PublishShadowCopy_Inline(void);
 int MonitorTest_Page(TestPage *self, int phase, int arg);
-void fn_801A1280(void);
+void SprSlot_ClearAll(void);
 void Sprite_AdvanceAnim(void *sprite, float dt);
 void fn_801A0004(void *sprite);
 void fn_8011FA98(void);
@@ -6194,7 +6194,7 @@ DrawText(self->text, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68);
 if (CameraTest_Page_bss_806D1104 != 0) {
 FlashFadeOverlay_Draw_p26(CameraTest_Page_bss_806D1104, 98.0f, 2.0f, 542.0f, 286.0f,
 (float)((CameraAdjust *)self->data)->adjustY , (float)((CameraAdjust *)self->data)->adjustX );
-fn_801A1280();
+SprSlot_ClearAll();
 Sprite_AdvanceAnim(CardCreate_Page_bss_806D1100, 0.0165f);
 fn_801A0004(CardCreate_Page_bss_806D1100);
 fn_8011FA98();

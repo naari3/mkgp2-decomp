@@ -434,7 +434,7 @@ void PreviewModel_InitLists(void);
 void fn_801426A0(void *self, int idx, int kart);
 void *fn_80160238(void);
 void clStream_stop(int slot);
-void fn_8019FF6C(void *sprite, int flag);
+void SpriteAnim_SetFlag(void *sprite, int flag);
 int PlayerData_GetCupRank(void *pd, int cc, int cup);
 void PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
@@ -1347,7 +1347,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             f64->SetPos(320.0f, 373.0f);
         }
         f64->alpha = 0.0f;
-        fn_8019FF6C(f64, 1);
+        SpriteAnim_SetFlag(f64, 1);
     }
     if (clStream_IsPlaying(1)) {
         clStream_stop(1);

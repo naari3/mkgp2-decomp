@@ -25,8 +25,8 @@ void SpriteHandle_SetActiveFlag(void *sprite, int active);
 void SpriteHandle_RecomputeCull(void *sprite);
 void SpriteHandle_SetCornerAlpha(void *sprite, unsigned char alpha);
 void SpriteLayer_SetResource(void *sprite, int id);
-void fn_8011F804(void *sprite, float x, float y);
-void fn_8011F744(void *sprite, float sx, float sy);
+void SpriteHandle_SetPos(void *sprite, float x, float y);
+void SpriteHandle_SetScale(void *sprite, float sx, float sy);
 int ItemAlias_DestToSource(int item, int *out);
 void ReleaseResource(int id);
 }
@@ -190,8 +190,8 @@ void clRubMark::Update() {
         alpha[0] = fn_8020A788(fade0.p);
         alpha[1] = fn_8020A788(fade1.p);
         for (i = 0; i <= 1; i++) {
-            fn_8011F804(sprites[i], px, py);
-            fn_8011F744(sprites[i], t, t);
+            SpriteHandle_SetPos(sprites[i], px, py);
+            SpriteHandle_SetScale(sprites[i], t, t);
             SpriteHandle_SetCornerAlpha(sprites[i], alpha[i]);
             SpriteHandle_SetActiveFlag(sprites[i], 1);
         }
@@ -200,8 +200,8 @@ void clRubMark::Update() {
             qx = t * ItemBanner_rodata_803F0A90[kind][0] + x;
             qy = t * ItemBanner_rodata_803F0A90[kind][1] + y;
             for (i = 2; i <= 3; i++) {
-                fn_8011F804(sprites[i], qx, qy);
-                fn_8011F744(sprites[i], t, t);
+                SpriteHandle_SetPos(sprites[i], qx, qy);
+                SpriteHandle_SetScale(sprites[i], t, t);
                 SpriteHandle_SetCornerAlpha(sprites[i], alpha[i - 2]);
             }
         }
@@ -253,8 +253,8 @@ void clRubBack::Update() {
         float px = x;
         float py = y;
         float s = fn_8020A6CC(scale.p);
-        fn_8011F804(sprite, px, py);
-        fn_8011F744(sprite, s, s);
+        SpriteHandle_SetPos(sprite, px, py);
+        SpriteHandle_SetScale(sprite, s, s);
         SpriteHandle_SetCornerAlpha(sprite, fn_8020A788(fade.p));
         scale.p->Step();
         fade.p->Step();

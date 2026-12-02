@@ -255,7 +255,7 @@ extern "C" {
 extern const float lbl_806D7B40;
 extern const float lbl_806D7B44;
 extern short RankPanel_80144430_rodata_80361D80[];
-void fn_8019FF8C(Sprite *s, int id, struct SpriteNodeInfo *out);
+void SpriteAnim_Sample(Sprite *s, int id, struct SpriteNodeInfo *out);
 int isJapanese(void);
 }
 struct SpriteNodeInfo {
@@ -319,7 +319,7 @@ struct clCSPartsResultRecord : clCSPartsInerface {
     void LoadColumns(Sprite *s) {
         for (int i = 0; i < 0x26; i++) {
             SpriteNodeInfo info;
-            fn_8019FF8C(s, RankPanel_80144430_rodata_80361D80[i], &info);
+            SpriteAnim_Sample(s, RankPanel_80144430_rodata_80361D80[i], &info);
             xs[i] = info.x;
         }
     }
@@ -767,7 +767,7 @@ void PreloadResource(int res);
 const char *get_title_name(void *mgr, int a, int b, int chara, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
 float fn_801D8D3C(int cup, int longRound);
-void fn_8019FF6C(Sprite *s, int a);
+void SpriteAnim_SetFlag(Sprite *s, int a);
 }
 
 extern "C" void fn_80144C1C(RankPanel *self)
@@ -844,7 +844,7 @@ extern "C" void fn_80144C1C(RankPanel *self)
     Sprite *sprite = new Sprite(0x74, 1, 0);
     sprite->x = lbl_806D7B30;
     sprite->y = lbl_806D7B34;
-    fn_8019FF6C(sprite, 1);
+    SpriteAnim_SetFlag(sprite, 1);
     item = new PanelItem((SpriteObj *)sprite, 0x2d);
     item->tw[0].Start(0.0f, 1.0f, lbl_806D7B08);
     self->vec.push_back(item);

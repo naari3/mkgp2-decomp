@@ -66,14 +66,14 @@ void MinimapHud::UpdateMarkers() {
             continue;
         } else {
             SpriteLayer_SetResource(sprites[slot], 0xBD1);
-            fn_8011F744(sprites[slot], lbl_806DAF48, lbl_806DAF48);
+            SpriteHandle_SetScale(sprites[slot], lbl_806DAF48, lbl_806DAF48);
             others[i] = 0;
         }
         float *m = KartDriver_GetKartRootMtx(e->kart);
         px = m[3];
         pz = m[11];
         WorldToMap(this, &px, &pz);
-        fn_8011F804(sprites[slot], px, pz);
+        SpriteHandle_SetPos(sprites[slot], px, pz);
         bool sameTeam = e->kart->team == myTeam;
         int vis = 0;
         if (cup7 || sameTeam) {
@@ -82,7 +82,7 @@ void MinimapHud::UpdateMarkers() {
         SpriteHandle_SetActiveFlag(sprites[slot], vis);
         if (pid == me) {
             SpriteHandle_SetCornerAlpha(sprites[1], blink.p->Value());
-            fn_8011F804(sprites[1], px, pz);
+            SpriteHandle_SetPos(sprites[1], px, pz);
             SpriteHandle_SetActiveFlag(sprites[1], 1);
         }
     }

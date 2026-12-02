@@ -29,7 +29,7 @@ unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetCharIdByte(int slot);
 void SpriteAnimParamBlock_SetKey(SpriteAnim *s, int key, int value);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnim *s, int key, int value);
-void fn_8019FF6C(AnimObj *o, int loop);
+void SpriteAnim_SetFlag(AnimObj *o, int loop);
 void fn_801A0004(AnimObj *o);
 void Sprite_AdvanceAnim(AnimObj *o, float step);
 void ReleaseResource(int res);
@@ -53,7 +53,7 @@ struct TeamIcon {
         }
         anim = new SpriteAnim(0xC9);
         SpriteAnimParamBlock_SetAnimParamCached(anim, 0x1567, s + 0x1567);
-        fn_8019FF6C(anim->obj, 1);
+        SpriteAnim_SetFlag(anim->obj, 1);
         if (isMe == 1) {
             SpriteAnimParamBlock_SetAnimParamCached(anim, 0x156D, s + 0x1571);
         } else {

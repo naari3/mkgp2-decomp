@@ -16,8 +16,8 @@ void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
-void fn_8011F804(int sprite, float x, float y);
-void fn_8011F744(int sprite, float sx, float sy);
+void SpriteHandle_SetPos(int sprite, float x, float y);
+void SpriteHandle_SetScale(int sprite, float sx, float sy);
 void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
 int fn_8020A788(FlowFader *fader);
 void PreloadResource(int id);
@@ -85,7 +85,7 @@ void clStartGo::Update() {
     case 0: {
         float s = (float)fn_8020A788(scale.p);
         s *= lbl_806DC110;
-        fn_8011F744(sprites[0], s, s);
+        SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetActiveFlag(sprites[0], 1);
         SpriteHandle_SetActiveFlag(sprites[1], 0);
         scale.p->Step();
@@ -111,7 +111,7 @@ void clStartGo::Update() {
         float s = (float)fn_8020A788(scale.p);
         s *= lbl_806DC110;
         SpriteHandle_SetCornerAlpha(sprites[0], fn_8020A788(fade2.p));
-        fn_8011F744(sprites[0], s, s);
+        SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetActiveFlag(sprites[0], 1);
         SpriteHandle_SetActiveFlag(sprites[1], 0);
         scale.p->Step();
@@ -165,8 +165,8 @@ void clStartNum::Update() {
         float d = (float)fn_8020A788(fade.p);
         SpriteHandle_SetCornerAlpha(sprites[0], 0x7F);
         SpriteHandle_SetCornerAlpha(sprites[1], 0x7F);
-        fn_8011F804(sprites[0], cx - d, cy);
-        fn_8011F804(sprites[1], cx + d, cy);
+        SpriteHandle_SetPos(sprites[0], cx - d, cy);
+        SpriteHandle_SetPos(sprites[1], cx + d, cy);
         SpriteHandle_SetActiveFlag(sprites[0], 1);
         SpriteHandle_SetActiveFlag(sprites[1], 1);
         fade.p->Step();
@@ -177,8 +177,8 @@ void clStartNum::Update() {
         break;
     }
     case 1:
-        fn_8011F804(sprites[0], cx, cy);
-        fn_8011F804(sprites[2], cx, cy);
+        SpriteHandle_SetPos(sprites[0], cx, cy);
+        SpriteHandle_SetPos(sprites[2], cx, cy);
         SpriteHandle_SetCornerAlpha(sprites[0], 0xFF);
         SpriteHandle_SetActiveFlag(sprites[0], 1);
         SpriteHandle_SetActiveFlag(sprites[1], 0);
@@ -197,7 +197,7 @@ void clStartNum::Update() {
         float s = (float)fn_8020A788(scale.p);
         s *= lbl_806DC100;
         SpriteHandle_SetCornerAlpha(sprites[0], fn_8020A788(fade.p));
-        fn_8011F744(sprites[0], s, s);
+        SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetActiveFlag(sprites[2], 0);
         fade.p->Step();
         scale.p->Step();

@@ -19,11 +19,11 @@ extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
 extern unsigned char lbl_806D184F, lbl_806D1850;
 extern signed char lbl_806D1858, lbl_806D181C, lbl_806D181D, lbl_806D184D;
 extern float lbl_806D1854, lbl_806D1848;
-void fn_801A1174(int, int, int, int, int);
-void fn_801A10DC(float, float);
-void fn_801A1128(float, float);
-void fn_801A0FD4(float, float, float, float);
-void fn_801A0DF0();
+void SprSlot_Create(int, int, int, int, int);
+void SprSlot_SetScale(float, float);
+void SprSlot_SetPos(float, float);
+void SprSlot_SetColor(float, float, float, float);
+void SprSlot_Commit();
 void fn_8011FA98();
 }
 #endif

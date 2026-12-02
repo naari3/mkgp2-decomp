@@ -7,11 +7,11 @@
 
 extern "C" {
 void fn_8002CFB8(int, int, int, int);
-void fn_8019FF6C(BrowserSprite *, int);
+void SpriteAnim_SetFlag(BrowserSprite *, int);
 void Sprite_Destroy(BrowserSprite *, int);
 int fn_801A0500(BrowserSprite *);
 int fn_801A0584(BrowserSprite *, int, int, short *);
-void fn_801A1280();
+void SprSlot_ClearAll();
 void Sprite_AdvanceAnim(BrowserSprite *, float);
 const char *ResourceTable_GetFilePathPtr(int entry);
 const char *fn_801228D4(int entry);
@@ -47,7 +47,7 @@ struct clSpriteViewer : clJobRunner {
         lbl_806CFEA8[0] = resource;
         sprite = (BrowserSprite *)new ViewerSprite(0x1EB, 1, lbl_806CFEA8);
         sprite->SetPos(lbl_806DA07C, lbl_806DA07C);
-        fn_8019FF6C(sprite, 1);
+        SpriteAnim_SetFlag(sprite, 1);
     }
     void Reload() {
         fn_801A0500(sprite);
@@ -119,7 +119,7 @@ int clSpriteViewer::Update() {
         sprite->SetPos(lbl_806DA074, lbl_806DA070);
     }
     if (repeat > 0) repeat--;
-    fn_801A1280();
+    SprSlot_ClearAll();
     Sprite_AdvanceAnim(sprite, lbl_806DA078);
     return -2;
 }

@@ -27,7 +27,7 @@ struct GMPlayerRecord;
 
 extern "C" {
 extern void CardRegister_Session_Tick(void);
-extern void fn_801A1280(void);
+extern void SprSlot_ClearAll(void);
 extern void RankLog_UpdatePerFrame(void *);
 extern void *lbl_806D10A0;
 extern int g_objCollChecker;
@@ -126,7 +126,7 @@ int clGameMain::Update() {
         return 0;
     }
     CardRegister_Session_Tick();
-    fn_801A1280();
+    SprSlot_ClearAll();
     ret = scene->Update();
     dat = GetRankLog();
     if (dat != 0) {

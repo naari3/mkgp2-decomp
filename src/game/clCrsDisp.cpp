@@ -266,18 +266,18 @@ void clCrsDisp::UpdateMarkers() {
             continue;
         } else {
             SpriteLayer_SetResource(sprites[slot], 0xBD1);
-            fn_8011F744(sprites[slot], lbl_806DAF48, lbl_806DAF48);
+            SpriteHandle_SetScale(sprites[slot], lbl_806DAF48, lbl_806DAF48);
             others[i] = 0;
         }
         float *m = KartDriver_GetKartRootMtx(e->kart);
         px = m[3];
         pz = m[11];
         WorldToMap(this, &px, &pz);
-        fn_8011F804(sprites[slot], px, pz);
+        SpriteHandle_SetPos(sprites[slot], px, pz);
         SetMarkerVisible(sprites[slot], marker.cup7, marker.localTeam == e->kart->team);
         if (marker.playerId == me) {
             SpriteHandle_SetCornerAlpha(sprites[1], blink.p->Value());
-            fn_8011F804(sprites[1], px, pz);
+            SpriteHandle_SetPos(sprites[1], px, pz);
             SpriteHandle_SetActiveFlag(sprites[1], 1);
         }
     }
@@ -386,8 +386,8 @@ void clCrsDisp::Update() {
         } else if (cup == 6) {
             Layout();
         }
-        fn_8011F804(sprites[0], x - slideX, y);
-        fn_8011F7AC(sprites[0], scale);
+        SpriteHandle_SetPos(sprites[0], x - slideX, y);
+        SpriteHandle_SetRot(sprites[0], scale);
         SpriteLayer_SetResource(sprites[0], res);
         SpriteHandle_SetActiveFlag(sprites[0], 1);
         UpdateMarkers();
@@ -411,7 +411,7 @@ void clCrsDisp::Update() {
     }
     float z = zoom.p->Value();
     for (int i = 0; i < 3; i++) {
-        fn_8011F744(sprites[i], z, z);
+        SpriteHandle_SetScale(sprites[i], z, z);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
     float k = lbl_806DAF50;
@@ -422,7 +422,7 @@ void clCrsDisp::Update() {
         } else {
             s = zoom.p->Value();
         }
-        fn_8011F744(sprites[i], s, s);
+        SpriteHandle_SetScale(sprites[i], s, s);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
 }

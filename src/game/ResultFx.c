@@ -123,7 +123,7 @@ extern void clMnPedalSprTask_Close(void *h);
 extern void fn_8023F1C8(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
-extern void fn_8011F744(int h, float sx, float sy);
+extern void SpriteHandle_SetScale(int h, float sx, float sy);
 extern void SpriteHandle_SetCornerAlpha(int h, int a);
 extern void SpriteHandle_SetActiveFlag(int h, int f);
 extern void clStream_fade(int a, int b);
@@ -348,14 +348,14 @@ void clCSPartsChallenge::Update() {
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
-            fn_8011F744(sprite, 1.1f, 1.1f);
+            SpriteHandle_SetScale(sprite, 1.1f, 1.1f);
             SpriteHandle_SetCornerAlpha(sprite, 0);
             SpriteHandle_SetActiveFlag(sprite, 1);
         }
         break;
     case 5:
         u = t / 15.0f;
-        fn_8011F744(sprite, 0.1f * (1.0f - u) + 1.0f, 0.1f * (1.0f - u) + 1.0f);
+        SpriteHandle_SetScale(sprite, 0.1f * (1.0f - u) + 1.0f, 0.1f * (1.0f - u) + 1.0f);
         SpriteHandle_SetCornerAlpha(sprite, (int)(255.0f * u));
         if ((t += 1.0f) > 15.0f) {
             state++;

@@ -13,8 +13,8 @@ void SpriteHandle_Destroy(int);
 #include "game/types/tween_set_order.h"
 void fn_8020A734(FlowFaderF *,int,float,float);
 float fn_8020A6CC(FlowFaderF *);
-void fn_8011F804(int,float,float);
-void fn_8011F744(int,float,float);
+void SpriteHandle_SetPos(int,float,float);
+void SpriteHandle_SetScale(int,float,float);
 }
 static const float LapDispUpdate_rodata_803E5CE8[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
 static const float LapDispUpdate_rodata_803E5D00[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
@@ -116,8 +116,8 @@ void clLapDisp::Update() {
         float offset=fn_8020A6CC(fade.p);
         float scale=fn_8020A6CC(this->scale.p);
         for(int i=0;i<3;i++) {
-            fn_8011F804(sprites[i],LapDispUpdate_rodata_803E5CE8[position][0]+LapDispUpdate_rodata_803E5D00[i][0]-offset,LapDispUpdate_rodata_803E5CE8[position][1]+LapDispUpdate_rodata_803E5D00[i][1]);
-            fn_8011F744(sprites[i],scale,scale);
+            SpriteHandle_SetPos(sprites[i],LapDispUpdate_rodata_803E5CE8[position][0]+LapDispUpdate_rodata_803E5D00[i][0]-offset,LapDispUpdate_rodata_803E5CE8[position][1]+LapDispUpdate_rodata_803E5D00[i][1]);
+            SpriteHandle_SetScale(sprites[i],scale,scale);
         }
     }
     for(int i=0;i<3;i++) { SpriteHandle_SetActiveFlag(sprites[i],1); SpriteHandle_RecomputeCull(sprites[i]); }

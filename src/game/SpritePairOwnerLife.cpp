@@ -13,12 +13,12 @@ SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontH
     handles[0]=-1; handles[1]=-1;
     if (back>=0) {
         sprites[1]=new Sprite(back,1,0);
-        fn_8019FF6C(sprites[1],1);
+        SpriteAnim_SetFlag(sprites[1],1);
         sprites[1]->layer=layer;
     }
     if (front>=0) {
         sprites[0]=new Sprite(front,1,0);
-        fn_8019FF6C(sprites[0],1);
+        SpriteAnim_SetFlag(sprites[0],1);
         sprites[0]->layer=layer;
     }
     ResCtrl rc;

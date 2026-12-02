@@ -541,7 +541,7 @@ void fn_801426A0(void *p, int i, int kart);
 extern void __ct__17clCSPartsPlatformFUc();
 void *fn_80160238(void);
 void clStream_stop(int slot);
-void fn_8019FF6C(void *spr, int a);
+void SpriteAnim_SetFlag(void *spr, int a);
 int fn_801D59A0(void *pd, int cc, int cup);
 void fn_801D5C88(void *pd, int cc);
 unsigned char fn_801D6F30(void *pd, int item, int a);
@@ -1941,7 +1941,7 @@ clCSSceneGetTitle::clCSSceneGetTitle() {
             sprite->SetPos(lbl_806D7E58, FK(lbl_806D7E5C));
         }
         sprite->alpha = lbl_806D7E30;
-        fn_8019FF6C(sprite, 1);
+        SpriteAnim_SetFlag(sprite, 1);
     }
     if (clStream_IsPlaying(1)) {
         clStream_stop(1);

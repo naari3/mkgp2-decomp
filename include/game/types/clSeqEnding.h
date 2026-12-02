@@ -14,7 +14,7 @@ struct clSeqEnding : clJobRunner {
     }
     virtual int Update()
     {
-        fn_801A1280();
+        SprSlot_ClearAll();
         switch (state) {
         case 0:
             state++;

@@ -33,7 +33,7 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
         fn_801A0550(slot->sprite);
         slot->sprite->Position(clFlowCup_data_8049AD58[index].x, lbl_806D9C80 + clFlowCup_data_8049AD58[index].y);
         slot->sprite->Scale(lbl_806D9C70);
-        fn_8019FF6C(slot->sprite, 1);
+        SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     case 3:
         if (!slot->sprite) slot->sprite = new TileSprite(49, 0, 0);
@@ -60,7 +60,7 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
         fn_801A0550(slot->sprite);
         slot->sprite->Position(clFlowCup_data_8049AD58[index].x, lbl_806D9C84 + clFlowCup_data_8049AD58[index].y);
         slot->sprite->Scale(lbl_806D9C88);
-        fn_8019FF6C(slot->sprite, 1);
+        SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     case 5:
         if (!slot->sprite) slot->sprite = new TileSprite(51, 0, 0);
@@ -75,7 +75,7 @@ extern "C" int CupTile_StateChange(CupTileOwner *self, int index, int state) {
         slot->sprite->Position(clFlowCup_data_8049AD58[index].x, lbl_806D9C84 + clFlowCup_data_8049AD58[index].y);
         slot->sprite->Scale(lbl_806D9C88);
         break;
-    case 6: fn_8019FF6C(slot->sprite, 0); break;
+    case 6: SpriteAnim_SetFlag(slot->sprite, 0); break;
     }
     return 1;
 }

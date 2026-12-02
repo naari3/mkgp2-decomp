@@ -8,7 +8,7 @@ void Sprite_SetAnimParam(AnimSprite *, short, short);
 void fn_801A0500(AnimSprite *);
 void Sprite_Destroy(AnimSprite *, int);
 void MemoryManager_TimedFree(void *);
-void fn_8019FF6C(AnimSprite *, int);
+void SpriteAnim_SetFlag(AnimSprite *, int);
 }
 struct SpriteAnimHandle {
     AnimSprite *sprite;

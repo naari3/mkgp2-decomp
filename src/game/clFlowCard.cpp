@@ -722,7 +722,7 @@ extern "C" {
 extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
-void fn_8019FF6C(Sprite *s, int a);
+void SpriteAnim_SetFlag(Sprite *s, int a);
 void RumbleUpdate(void);
 void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
@@ -1651,11 +1651,11 @@ struct SpritePair {
         Sprite *s = a.get();
         s->x = lbl_806D9ACC;
         s->y = lbl_806D9A48;
-        fn_8019FF6C(a.get(), 1);
+        SpriteAnim_SetFlag(a.get(), 1);
         s = b.get();
         s->x = lbl_806D9AD0;
         s->y = lbl_806D9A98;
-        fn_8019FF6C(b.get(), 1);
+        SpriteAnim_SetFlag(b.get(), 1);
     }
     void Advance() {
         Sprite_AdvanceAnim(a.get(), lbl_806D9A70);
@@ -2603,7 +2603,7 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
     ResNode *r;
     {
         s = new Sprite(0x3F, 1, 0);
-        fn_8019FF6C(s, 1);
+        SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A84;
         s->y = lbl_806D9A40;
         s->sx = lbl_806D9A88;
@@ -2614,7 +2614,7 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
     }
     {
         s = new Sprite(0x4A, 1, 0);
-        fn_8019FF6C(s, 1);
+        SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A90;
         s->y = lbl_806D9A48;
         o = new FadeObj(s, 30);
@@ -2623,7 +2623,7 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
     }
     {
         s = new Sprite(0x75, 1, 0);
-        fn_8019FF6C(s, 1);
+        SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A94;
         s->y = lbl_806D9A98;
         o = new FadeObj(s, 30);
@@ -2632,7 +2632,7 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
     }
     {
         s = new Sprite(0x74, 1, 0);
-        fn_8019FF6C(s, 1);
+        SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A9C;
         s->y = lbl_806D9A98;
         o = new FadeObj(s, 30);

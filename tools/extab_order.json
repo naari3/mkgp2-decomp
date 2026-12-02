@@ -7,7 +7,7 @@
     "SpriteHandle_Begin2D",
     "SpriteHandle_RecomputeCull",
     "SpriteLayer_SetResource",
-    "fn_8011F610",
+    "SpriteHandle_SetRGB",
     "SpriteHandle_DrawLayerMask",
     "SpriteHandle_DrawSingleLayer",
     "fn_8011FA98",

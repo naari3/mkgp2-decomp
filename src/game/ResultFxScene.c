@@ -77,7 +77,7 @@ extern void clCSModel_SetScale(void *h, float sx, float sy, float sz);
 extern void clCSModel_SetScreenPos(void *h, float x, float y);
 extern void fn_80192688(int id, int on);
 extern unsigned char fn_8019FE78(void *spr);
-extern void fn_8019FF8C(void *spr, short id, struct SpritePos *out);
+extern void SpriteAnim_Sample(void *spr, short id, struct SpritePos *out);
 extern void dtor_80082960();
 
 
@@ -144,7 +144,7 @@ extern void clMnPedalSprTask_Close(void *h);
 extern void fn_8023F1C8(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
-extern void fn_8011F744(int h, float sx, float sy);
+extern void SpriteHandle_SetScale(int h, float sx, float sy);
 extern void SpriteHandle_SetCornerAlpha(int h, int a);
 extern void SpriteHandle_SetActiveFlag(int h, int f);
 extern void clStream_fade(int a, int b);
@@ -294,7 +294,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 2:
-        fn_8019FF8C(*(void **)anims[1], s_cupParam[f24][f3C], &pos);
+        SpriteAnim_Sample(*(void **)anims[1], s_cupParam[f24][f3C], &pos);
         sc = (1.0f - t / 30.0f) * s_cupScale[f24];
         clCSModel_SetScreenPos(handle, Lerp(320.0f, pos.x, t, 30.0f), Lerp(300.0f, pos.y, t, 30.0f));
         clCSModel_SetScale(handle, sc, sc, sc);
@@ -435,7 +435,7 @@ clCSPartsConquer::clCSPartsConquer() {
     ((SpriteRef *)anims[4])->spr->t = 0.0f;
     {
         SpritePos pos;
-        fn_8019FF8C(*(void **)anims[1], s_cupParam[f24][f3C], &pos);
+        SpriteAnim_Sample(*(void **)anims[1], s_cupParam[f24][f3C], &pos);
     }
     for (i = 0; i < 8; i++) {
         if (flags[i] == 1) {

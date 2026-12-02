@@ -3,7 +3,7 @@
 void FlashFx::Update() {
     if (state == 0 && !fn_8019FE78(ring.p)) {
         Sprite_SetupAnim(ring.p, 0x4C, 1, 0);
-        fn_8019FF6C(ring.p, 1);
+        SpriteAnim_SetFlag(ring.p, 1);
         state = 1;
     }
     alpha += speed;
