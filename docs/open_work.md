@@ -367,6 +367,12 @@ strings). Tried without result, so start elsewhere or with a new idea:
   and 7 argument forms all fold it to one compare. fn_80158CE4 (SceneList,
   opt_loop_invariants): with invariants on, every float constant of the
   loop is hoisted into a saved FPR (frame 224 -> 272); not tried further.
+  Landed after that: clEFacePoly dtor (`for (int i ...)` per loop in
+  ReleaseFacePalettes), clTile/clSprite::Draw (centerX/centerY locals in
+  DrawQuad7F50, as its clLightSpr overload already had). CourseFlow dtor
+  (opt_propagation): the target branches for `reverse ? 4 : zero` (li 4;
+  bne; li 0) and walks the 18 slots with `mr r29,r30`; ternary, if/else,
+  `+= 4` and an `add` local all give the branchless form.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
