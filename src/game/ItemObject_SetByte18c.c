@@ -1,11 +1,11 @@
+#include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 
-/* work + 0xA0 (0x18C) is the kind's hold / free flag: pendingFree in
- * ItemObject_Tick_AwaitInitThenFree, armed in BombItem_Tick. */
+/* Item kinds interpret this launch state as armed or pending release. */
 void ItemObject_SetByte18c(ItemObject *item, int value)
 {
     if (item == 0) {
         return;
     }
-    item->work[0x18C - 0xEC] = value;
+    item->common.launch = value;
 }
