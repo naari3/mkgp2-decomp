@@ -72,6 +72,7 @@ CourseSelectEntry GetCourseSelectEntry_data_8049A5A8[16] = {
 #include "game/types/clFlowProcess.h"
 /* The menu flow: owns the current menu scene (child) and the countdown,
  * coin and fade sprites shared by the menu screens. */
+struct MenuChildView;
 class clFlow : public clJobRunner {
 public:
     clFlow();
@@ -79,7 +80,7 @@ public:
     virtual void Draw();
     virtual ~clFlow();
     unsigned char finished;
-    void *child;
+    MenuChildView *child;
 };
 #pragma cplusplus reset
 
@@ -229,11 +230,29 @@ void MemoryManager_TimedFree(void *);
 void __dt__11clJobRunnerFv(void *, int);
 }
 #include "game/FlowScene.h"
-struct CourseClassTask { char data[0x58]; CourseClassTask(); };
-struct CourseCupTask { char data[0x158]; CourseCupTask(); };
-struct CourseRoundTask { char data[0x16C]; CourseRoundTask(); };
-struct CourseFrameTask { char data[0x1D8]; CourseFrameTask(); };
-struct CourseEntryTask { char data[0x14]; CourseEntryTask(); };
+struct MenuChildView {
+virtual ~MenuChildView();
+virtual int Update();
+virtual void Draw();
+};
+struct MenuEntryScene : MenuChildView { char state[0x14 - 4]; MenuEntryScene(); };
+struct MenuTitleScene : MenuChildView { char state[0x20 - 4]; MenuTitleScene(); };
+struct MenuAttractScene : MenuChildView { char state[0x38 - 4]; MenuAttractScene(); };
+struct MenuUnknown8020E0E0Scene : MenuChildView { char state[0x28 - 4]; MenuUnknown8020E0E0Scene(); };
+struct MenuUnknown8020D850Scene : MenuChildView { char state[0x38 - 4]; MenuUnknown8020D850Scene(); };
+struct MenuCardScene : MenuChildView { char state[0x2c - 4]; MenuCardScene(); };
+struct MenuClassScene : MenuChildView { char state[0x58 - 4]; MenuClassScene(); };
+struct MenuFrameSelectionScene : MenuChildView { char state[0x1d8 - 4]; MenuFrameSelectionScene(); };
+struct MenuKartScene : MenuChildView { char state[0xdc - 4]; MenuKartScene(); };
+struct MenuFigureScene : MenuChildView { char state[0xb0 - 4]; MenuFigureScene(); };
+struct MenuCupScene : MenuChildView { char state[0x158 - 4]; MenuCupScene(); };
+struct MenuRoundScene : MenuChildView { char state[0x16c - 4]; MenuRoundScene(); };
+struct MenuCourseScene : MenuChildView { char state[0x160 - 4]; MenuCourseScene(); };
+struct MenuItemSelectScene : MenuChildView { char state[0xec - 4]; MenuItemSelectScene(); };
+struct MenuItemScene : MenuChildView { char state[0x34 - 4]; MenuItemScene(); };
+struct MenuGpPleaseScene : MenuChildView { char state[0x1c - 4]; MenuGpPleaseScene(); };
+struct MenuTaPleaseScene : MenuChildView { char state[0x3c - 4]; MenuTaPleaseScene(); };
+struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menuranking_displayScene(); };
 
 extern "C"{
 extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; extern short *lbl_8067929C[5]; }
@@ -326,18 +345,18 @@ if (lbl_806D17F0) {
 if (lbl_806D17F1) {
 CourseEnsureInput();
 if (CountPeersWithRole(-1)==1) { SetLocalPcbRole(0); g_gameMode=0; SetTimerModeEnabled(0); }
-child=new CourseClassTask;
+child=new MenuClassScene;
 } else if (g_gameMode==2) {
 CourseEnsureInput(); g_gameMode=0;
-child=new CourseClassTask;
+child=new MenuClassScene;
 } else if (lbl_806D17F2) {
 CourseEnsureInput();
-if (PlayerData_IsCurrentCupStageCleared(&g_playerData)) child=new CourseCupTask;
-else child=new CourseRoundTask;
+if (PlayerData_IsCurrentCupStageCleared(&g_playerData)) child=new MenuCupScene;
+else child=new MenuRoundScene;
 } else {
-CourseEnsureInput(); child=new CourseFrameTask;
+CourseEnsureInput(); child=new MenuFrameSelectionScene;
 }
-} else child=new CourseEntryTask;
+} else child=new MenuEntryScene;
 lbl_806D17F0=0; lbl_806D17F1=0; lbl_806D17F2=0;
 FlowCoinDisplay_Show(0);
 CourseSetFlag(PcbLink_GetInstance_p17());
@@ -439,17 +458,6 @@ C_REGION_END
 #pragma cplusplus on
 #include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
-struct MenuChildView {
-virtual ~MenuChildView();
-virtual int Update();
-virtual void Draw();
-};
-struct MenuOwnerView {
-void *__vt__9clCGameKP;
-unsigned char finished;
-unsigned char padding[3];
-MenuChildView *child;
-};
 extern "C"{
 extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *g_flowCaptionSprite;
 extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
@@ -466,24 +474,6 @@ void SprSlot_SetColor(float, float, float, float);
 void SprSlot_Commit();
 void SpriteHandle_DrawAllLayersThunk1();
 }
-struct MenuEntryScene : MenuChildView { char state[0x14 - 4]; MenuEntryScene(); };
-struct MenuTitleScene : MenuChildView { char state[0x20 - 4]; MenuTitleScene(); };
-struct MenuAttractScene : MenuChildView { char state[0x38 - 4]; MenuAttractScene(); };
-struct MenuUnknown8020E0E0Scene : MenuChildView { char state[0x28 - 4]; MenuUnknown8020E0E0Scene(); };
-struct MenuUnknown8020D850Scene : MenuChildView { char state[0x38 - 4]; MenuUnknown8020D850Scene(); };
-struct MenuCardScene : MenuChildView { char state[0x2c - 4]; MenuCardScene(); };
-struct MenuClassScene : MenuChildView { char state[0x58 - 4]; MenuClassScene(); };
-struct MenuFrameSelectionScene : MenuChildView { char state[0x1d8 - 4]; MenuFrameSelectionScene(); };
-struct MenuKartScene : MenuChildView { char state[0xdc - 4]; MenuKartScene(); };
-struct MenuFigureScene : MenuChildView { char state[0xb0 - 4]; MenuFigureScene(); };
-struct MenuCupScene : MenuChildView { char state[0x158 - 4]; MenuCupScene(); };
-struct MenuRoundScene : MenuChildView { char state[0x16c - 4]; MenuRoundScene(); };
-struct MenuCourseScene : MenuChildView { char state[0x160 - 4]; MenuCourseScene(); };
-struct MenuItemSelectScene : MenuChildView { char state[0xec - 4]; MenuItemSelectScene(); };
-struct MenuItemScene : MenuChildView { char state[0x34 - 4]; MenuItemScene(); };
-struct MenuGpPleaseScene : MenuChildView { char state[0x1c - 4]; MenuGpPleaseScene(); };
-struct MenuTaPleaseScene : MenuChildView { char state[0x3c - 4]; MenuTaPleaseScene(); };
-struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menuranking_displayScene(); };
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
 void SprSlot_ClearAll(); void CardSession_Step(); void *PcbLink_GetInstance(); void StatusOutput_Update(void *);
@@ -507,79 +497,78 @@ extern const double lbl_806D9938, lbl_806D9940;
 #pragma fp_contract off
 
 int clFlow::Update() {
-MenuOwnerView *self = (MenuOwnerView *)this;
-if (self->finished) return 4;
+if (finished) return 4;
 if (GetInput()) CGameCoin_ProcessInput(GetInput());
 SprSlot_ClearAll();
 CardSession_Step();
 StatusOutput_Update(PcbLink_GetInstance());
 int next = -1;
-if (self->child) next = self->child->Update();
+if (child) next = child->Update();
 if (next != -1) {
 GXDrawDone();
-delete self->child;
-self->child = 0;
+delete child;
+child = 0;
 SpriteHandle_ResetAll();
 clRom_PurgeAll();
 switch (next) {
 case 2:
-self->child = new MenuEntryScene;
+child = new MenuEntryScene;
 break;
 case 7:
-self->child = new MenuTitleScene;
+child = new MenuTitleScene;
 break;
 case 6:
-self->child = new MenuAttractScene;
+child = new MenuAttractScene;
 break;
 case 49:
-self->child = new MenuUnknown8020E0E0Scene;
+child = new MenuUnknown8020E0E0Scene;
 break;
 case 48:
-self->child = new MenuUnknown8020D850Scene;
+child = new MenuUnknown8020D850Scene;
 break;
 case 9:
-self->child = new MenuCardScene;
+child = new MenuCardScene;
 break;
 case 11:
-self->child = new MenuClassScene;
+child = new MenuClassScene;
 break;
 case 13:
-self->child = new MenuFrameSelectionScene;
+child = new MenuFrameSelectionScene;
 break;
 case 15:
-self->child = new MenuKartScene;
+child = new MenuKartScene;
 break;
 case 19:
-self->child = new MenuFigureScene;
+child = new MenuFigureScene;
 break;
 case 21:
-self->child = new MenuCupScene;
+child = new MenuCupScene;
 break;
 case 27:
-self->child = new MenuRoundScene;
+child = new MenuRoundScene;
 break;
 case 23:
-self->child = new MenuCourseScene;
+child = new MenuCourseScene;
 break;
 case 25:
-self->child = new MenuCourseScene;
+child = new MenuCourseScene;
 break;
 case 34:
-self->child = new MenuItemSelectScene;
+child = new MenuItemSelectScene;
 break;
 case 33:
-self->child = new MenuItemScene;
+child = new MenuItemScene;
 break;
 case 37:
-self->child = new MenuGpPleaseScene;
+child = new MenuGpPleaseScene;
 break;
 case 38:
-self->child = new MenuTaPleaseScene;
+child = new MenuTaPleaseScene;
 break;
 case 39:
-self->child = new Menuranking_displayScene;
+child = new Menuranking_displayScene;
 break;
-case 42: self->finished = 1; break;
+case 42: finished = 1; break;
 case 0: case 1: default: break;
 }
 }
@@ -741,12 +730,11 @@ void SpriteHandle_DrawAllLayersThunk1();
 }
 extern "C"const float lbl_806D9890;
 void clFlow::Draw() {
-MenuOwnerView *self = (MenuOwnerView *)this;
 if (lbl_806D17F8) SpriteAnim_Draw(lbl_806D17F8);
 if (lbl_806D17FC) SpriteAnim_Draw(lbl_806D17FC);
 if (lbl_806D1800) SpriteAnim_Draw(lbl_806D1800);
 if (g_flowCaptionSprite) SpriteAnim_Draw(g_flowCaptionSprite);
-if (self->child) self->child->Draw();
+if (child) child->Draw();
 if (lbl_806D184F || lbl_806D1850) {
 SprSlot_Create(2, 6, 0, 0, 0);
 SprSlot_SetScale(640.0f, 480.0f);
