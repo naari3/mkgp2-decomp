@@ -72,7 +72,7 @@ void TornadoItem_HoldTick(ItemObject *self)
                     SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, TORNADO_JOINT_NAME(names, 2), 0x10, 0);
                     break;
                 }
-                TORNADO_WORK(sub->children[i])->motion.angle = lbl_806D6264;
+                TORNADO_WORK(sub->children[i])->common.u14.angle = lbl_806D6264;
             }
         }
         self->sprite.alpha = lbl_806D6264;
@@ -82,23 +82,23 @@ void TornadoItem_HoldTick(ItemObject *self)
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(TI_PTR(sub, 0x98)) != 0) {
+    if (FinalLapCoinJump_CheckActiveForObject(sub->common.driver) != 0) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
     }
 
-    if (TI_S8(sub, 0xa0) != 0) {
-        if (TI_S8(sub, 0xa0) == 1) {
+    if (sub->common.launch != 0) {
+        if (sub->common.launch == 1) {
             shot = ItemObject_AllocFromPool(Tornado_FlightTick);
             if (shot != 0) {
-                TI_U8(shot->work, 0xf0) = TI_U8(sub, 0xf0);
-                TI_U32(shot->work, 0xf4) = TI_U32(sub, 0xf4);
-                Mtx44_GetTranslation_RowMajor(&shot->position.x, KartDriver_GetJointByIdx(TI_PTR(sub, 0x98), 12));
-                Vec3_Copy((float *)((char *)shot->work + 0xa4), (float *)((char *)sub + 0xa4));
-                TI_U32(shot->work, 0x94) = TI_U32(sub, 0x94);
-                TI_PTR(shot->work, 0x98) = TI_PTR(sub, 0x98);
-                Item_InitLaunchFromKart(shot, &sub->anchor, lbl_806D6260, lbl_806D6264);
+                shot->common.aliased = sub->common.aliased;
+                shot->common.aliasKind = sub->common.aliasKind;
+                Mtx44_GetTranslation_RowMajor(&shot->position.x, KartDriver_GetJointByIdx(sub->common.driver, 12));
+                Vec3_Copy(&shot->common.dir.x, &sub->common.dir.x);
+                shot->common.owner = sub->common.owner;
+                shot->common.driver = sub->common.driver;
+                Item_InitLaunchFromKart(shot, &sub->common.anchor, lbl_806D6260, lbl_806D6264);
             }
         }
         for (i = 0; i < 3; i++) {
@@ -110,7 +110,7 @@ void TornadoItem_HoldTick(ItemObject *self)
         return;
     }
 
-    Mtx44_GetTranslation_RowMajor(&sub->anchor.x, KartDriver_GetJointByIdx(TI_PTR(sub, 0x98), 12));
+    Mtx44_GetTranslation_RowMajor(&sub->common.anchor.x, KartDriver_GetJointByIdx(sub->common.driver, 12));
     GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806D6264, lbl_806D6264, lbl_806D62AC);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
@@ -120,17 +120,17 @@ void TornadoItem_HoldTick(ItemObject *self)
         }
         switch (i) {
         case 0:
-            TORNADO_WORK(sub->children[i])->motion.angle = BuildOrientationFromYaw(lbl_806D62B0 + TORNADO_WORK(sub->children[i])->motion.angle);
+            TORNADO_WORK(sub->children[i])->common.u14.angle = BuildOrientationFromYaw(lbl_806D62B0 + TORNADO_WORK(sub->children[i])->common.u14.angle);
             break;
         case 1:
-            TORNADO_WORK(sub->children[i])->motion.angle = BuildOrientationFromYaw(lbl_806D62B4 + TORNADO_WORK(sub->children[i])->motion.angle);
+            TORNADO_WORK(sub->children[i])->common.u14.angle = BuildOrientationFromYaw(lbl_806D62B4 + TORNADO_WORK(sub->children[i])->common.u14.angle);
             break;
         case 2:
-            TORNADO_WORK(sub->children[i])->motion.angle = BuildOrientationFromYaw(lbl_806D62B8 + TORNADO_WORK(sub->children[i])->motion.angle);
+            TORNADO_WORK(sub->children[i])->common.u14.angle = BuildOrientationFromYaw(lbl_806D62B8 + TORNADO_WORK(sub->children[i])->common.u14.angle);
             break;
         }
         Matrix4_Identity(m);
-        Matrix4_PreMultiplyRotY(m, m, TORNADO_WORK(sub->children[i])->motion.angle);
+        Matrix4_PreMultiplyRotY(m, m, TORNADO_WORK(sub->children[i])->common.u14.angle);
         Matrix4_Multiply(m, m, handMtx);
         DbgScene_CopyMatrix3x4Transpose(sub->children[i]->sprite.matrix, m);
         Mtx44_GetTranslation_ColMajor(&sub->children[i]->position, m);

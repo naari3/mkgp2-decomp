@@ -30,7 +30,7 @@ static inline void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.alpha = 0.0f;
-            sub->timers[0] = 0x78;
+            sub->common.timers[0] = 0x78;
             self->step = self->step + 1;
             break;
         }
@@ -44,7 +44,7 @@ static inline void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub
         sub->widthScale = sub->widthScale + sub->scaleStep;
         break;
     case 2:
-        if (sub->timers[0] == 0) {
+        if (sub->common.timers[0] == 0) {
             self->state = 3;
             self->step = 0;
         }
@@ -75,7 +75,7 @@ void Tornado_FlightTick(ItemObject *self)
         self->hitState = 0;
         sub->phase = 0.0f;
         sub->widthScale = 1.0f;
-        sub->soundChannel = -1;
+        sub->common.rollSeCh = -1;
 
         for (i = 0; i < 3; i++) {
             sub->children[i] = ItemObject_AllocFromPool(fn_800D748C);
@@ -97,7 +97,7 @@ void Tornado_FlightTick(ItemObject *self)
         self->step = 0;
         /* fall through */
     case 1:
-        Tornado_LockOnHomingTick(self, sub);
+        Tornado_LockOnHomingTick(self, &sub->common);
         break;
     case 2:
         switch (self->mode) {
@@ -105,19 +105,19 @@ void Tornado_FlightTick(ItemObject *self)
             switch (self->step) {
             case 0:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                sub->motion.tether = 0.0f;
+                sub->common.u14.tether = 0.0f;
                 sub->scaleStep = self->scale;
                 self->step = self->step + 1;
                 /* fall through */
             case 1:
-                if (Item_AdvanceTetherToJoint13(self, &sub->motion.tether, sub->scaleStep, 0.0f, 0.0f) != 0) {
+                if (Item_AdvanceTetherToJoint13(self, &sub->common.u14.tether, sub->scaleStep, 0.0f, 0.0f) != 0) {
                     self->sprite.alpha = 0.0f;
-                    sub->timers[0] = 0x78;
+                    sub->common.timers[0] = 0x78;
                     self->step = self->step + 1;
                 }
                 break;
             case 2:
-                if (sub->timers[0] == 0) {
+                if (sub->common.timers[0] == 0) {
                     self->state = 3;
                     self->step = 0;
                 }
@@ -144,24 +144,24 @@ void Tornado_FlightTick(ItemObject *self)
             SpriteSlot_Container_Free(sub->children[i]);
             sub->children[i] = 0;
         }
-        if (sub->soundChannel >= 0) {
-            SoundMgr_StopSE_OrSpecial(0x82, sub->soundChannel);
-            sub->soundChannel = -1;
+        if (sub->common.rollSeCh >= 0) {
+            SoundMgr_StopSE_OrSpecial(0x82, sub->common.rollSeCh);
+            sub->common.rollSeCh = -1;
         }
         SpriteSlot_Container_Free(self);
         return;
     }
 
     Vec3_Add_DestFirst(&self->position.x, &self->position.x, &self->velocity.x);
-    if (sub->soundChannel < 0) {
-        sub->soundChannel = SoundMgr_CountActiveSEInstances(0x82);
-        if (sub->soundChannel >= 0) {
+    if (sub->common.rollSeCh < 0) {
+        sub->common.rollSeCh = SoundMgr_CountActiveSEInstances(0x82);
+        if (sub->common.rollSeCh >= 0) {
             sePos = self->position;
-            SoundMgr_PlaySE_Positional(0x82, &sePos, sub->soundChannel);
+            SoundMgr_PlaySE_Positional(0x82, &sePos, sub->common.rollSeCh);
         }
     } else {
         sePos2 = self->position;
-        SoundMgr_PlaySE_WithChannel(0x82, &sePos2, sub->soundChannel);
+        SoundMgr_PlaySE_WithChannel(0x82, &sePos2, sub->common.rollSeCh);
     }
 
     sub->phase += 0.0055555557f;
@@ -212,17 +212,17 @@ void Tornado_FlightTick(ItemObject *self)
         }
     }
 
-    if (sub->timers[0] != 0) {
-        sub->timers[0] = sub->timers[0] - 1;
+    if (sub->common.timers[0] != 0) {
+        sub->common.timers[0] = sub->common.timers[0] - 1;
     }
-    if (sub->timers[1] != 0) {
-        sub->timers[1] = sub->timers[1] - 1;
+    if (sub->common.timers[1] != 0) {
+        sub->common.timers[1] = sub->common.timers[1] - 1;
     }
-    if (sub->timers[2] != 0) {
-        sub->timers[2] = sub->timers[2] - 1;
+    if (sub->common.timers[2] != 0) {
+        sub->common.timers[2] = sub->common.timers[2] - 1;
     }
-    if (sub->timers[3] != 0) {
-        sub->timers[3] = sub->timers[3] - 1;
+    if (sub->common.timers[3] != 0) {
+        sub->common.timers[3] = sub->common.timers[3] - 1;
     }
 }
 #pragma use_lmw_stmw reset

@@ -3,42 +3,26 @@
 #include "game/types/ItemObject.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
-#include "libc/stddef.h"
 
-/* ItemObject::work is word-aligned. The held tornado and the thrown
- * tornado each own three child sprites. */
-#pragma pack(push, 4)
-typedef struct TornadoFlightWork {
-    unsigned char finished;
-    unsigned char pad01[3];
-    unsigned int timers[4];
-    union {
-        float tether;
-        float angle;
-    } motion;
-    float scaleStep;
-    float phase;
-    float widthScale;
-    unsigned char pad24[12];
-    int soundChannel;
-    Vec anchor;
-    Vec previousTargetPosition;
-    unsigned char pad4C[16];
-    ItemObject *children[3];
+/* Held and thrown tornadoes keep three child sprites in the common
+ * child slot and the two slots that follow it. */
+typedef union TornadoFlightWork {
+    ItemWorkCommon common;
+    struct {
+        unsigned char finished;
+        unsigned char pad01[0x17];
+        float scaleStep;
+        float phase;
+        float widthScale;
+        unsigned char pad24[0x1c];
+        Vec previousTargetPosition;
+        unsigned char *fx;
+        unsigned char pad50[12];
+        ItemObject *children[3];
+    };
 } TornadoFlightWork;
-#pragma pack(pop)
 
-#define TORNADO_WORK(item) ((TornadoFlightWork *)(void *)(item)->work)
-
-static inline float *Tornado_Anchor(ItemObject *self)
-{
-    return (float *)&self->work[offsetof(TornadoFlightWork, anchor)];
-}
-
-static inline float *Tornado_PreviousTargetPosition(ItemObject *self)
-{
-    return (float *)&self->work[offsetof(TornadoFlightWork, previousTargetPosition)];
-}
+#define TORNADO_WORK(item) ((TornadoFlightWork *)(void *)&(item)->common)
 
 extern ItemObject *ItemObject_AllocFromPool();
 
