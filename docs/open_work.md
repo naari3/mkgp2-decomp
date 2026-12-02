@@ -169,6 +169,9 @@ Tried without result this round:
   writing the header copy inline, storing before the copy: 4 or worse.
 - Terrain_GetGroundHeightWithPenetration without the volatile reads: the
   plain orders (sentinel, x, store, z, grid) are 88+ lines off.
+- anon_801FC1E0_nm1 `const int lbl_806D19C8[2]`: with the plain `int`
+  view the load stays after the `subState = N` store (6 lines). `subState`
+  as an enum, the table as a defined or `static` object in the unit: same 6.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
