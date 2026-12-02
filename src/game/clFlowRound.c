@@ -1024,6 +1024,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 }
                 break;
             case 5: {
+                pos = &clFlowRound_data_8049AE70[j];
                 dy = lbl_806D9D24;
                 res = &s_roundRes[clFlowRound_Draw_data_8049AF8C[g_cupId]][j];
                 anim = s_roundAnim[self->slots[j].state];
@@ -1037,23 +1038,21 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 }
                 switch (self->slots[j].state) {
                 case 0:
-                    Sprite_SetAnimParam(self->slots[j].spr, 0x1951, clFlowRound_data_8049AE70[j].id0);
+                    Sprite_SetAnimParam(self->slots[j].spr, 0x1951, pos->id0);
                     Sprite_SetAnimParam(self->slots[j].spr, 0x19B0, res->b);
                     break;
                 case 1:
-                    Sprite_SetAnimParam(self->slots[j].spr, 0x194C, clFlowRound_data_8049AE70[j].id1);
+                    Sprite_SetAnimParam(self->slots[j].spr, 0x194C, pos->id1);
                     Sprite_SetAnimParam(self->slots[j].spr, 0x19B0, res->b);
                     break;
                 case 2:
-                    Sprite_SetAnimParam(self->slots[j].spr, 0x194C, clFlowRound_data_8049AE70[j].id1);
+                    Sprite_SetAnimParam(self->slots[j].spr, 0x194C, pos->id1);
                     Sprite_SetAnimParam(self->slots[j].spr, 0x19B0, res->b);
                     break;
                 }
                 Sprite_SetAnimParam(self->slots[j].spr, 0x1A1E, res->a);
                 fn_801A0550(self->slots[j].spr);
-                /* fakematch: natural code is `clFlowRound_data_8049AE70[j].y + dy`; `y - -dy`
-                 * keeps the operands in source order (fadds f2,f0,f31). */
-                SetPos(self->slots[j].spr, clFlowRound_data_8049AE70[j].x, clFlowRound_data_8049AE70[j].y - -dy);
+                SetPos(self->slots[j].spr, pos->x, pos->y + dy);
                 SetScale(self->slots[j].spr, lbl_806D9D28, lbl_806D9D28);
                 fn_8019FF6C(self->slots[j].spr, 1);
                 break;
