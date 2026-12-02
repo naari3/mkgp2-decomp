@@ -4,14 +4,14 @@
 
 extern PcbIpEntry g_pcbIpTable[4];
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern unsigned char lbl_806D1120;
 extern unsigned int fn_80292934(unsigned int ip);
 
 static inline int PcbIdToIp_ResolveId(int id)
 {
     if (id <= 0) {
-        id = lbl_80598A60.cabinet;
+        id = g_backupData.cabinet;
     }
     return id;
 }

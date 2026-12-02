@@ -7,7 +7,7 @@ struct OperationClockStatsView {
 extern "C" {
 extern unsigned char lbl_806D1120;
 extern OperationClockState g_operationClock;
-extern OperationClockStatsView lbl_80598A60;
+extern OperationClockStatsView g_backupData;
 void OperationClockState_CommitDelta(OperationClockState*);
 void OperationClockState_RefreshCurrent(OperationClockState*);
 void OperationClockState_Reset(OperationClockState*);
@@ -26,7 +26,7 @@ void OperationClock_Commit(void) {
 }
 
 unsigned int OperationClock_GetLifetimeSeconds(void) {
-    unsigned int seconds = lbl_80598A60.totalPlaySeconds;
+    unsigned int seconds = g_backupData.totalPlaySeconds;
     OperationClockState_RefreshCurrent(&g_operationClock);
     seconds += g_operationClock.currentSeconds;
     if (seconds > 99999999U) seconds = 99999999U;

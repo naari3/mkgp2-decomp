@@ -261,7 +261,7 @@ void SetLocalPcbRole(int role);
 extern bool lbl_806D117C;
 extern unsigned char lbl_806D12B0;
 extern unsigned char lbl_806D12E2;
-extern int lbl_80598A60[];
+extern int g_backupData[];
 extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
 extern const char *clCSSceneAttract_data_8048FD50[];
@@ -2570,7 +2570,7 @@ inline void clCSPartsNamcam::Draw() {
     clCSPartsNamcam *self = this;
     SpriteHandle_DrawSingleLayer(0);
     if (self->cam != 0) {
-        FlashFadeOverlay_Draw(self->cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
+        FlashFadeOverlay_Draw(self->cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
     }
     SpriteHandle_DrawSingleLayer(1);
     if (self->alpha > 0.0f) {
@@ -4188,7 +4188,7 @@ void clCSPartsSales2::Update() {
                 }
                 this->stream = ClStream_PlayMono(fn_801B3A50(this->script[this->scriptIdx].arg)->path, 0, 0);
                 if (this->stream != -1) {
-                    ClStream_SetVolume(this->stream, (((unsigned char *)lbl_80598A60)[0x31] & 0x7F) * 2);
+                    ClStream_SetVolume(this->stream, (((unsigned char *)g_backupData)[0x31] & 0x7F) * 2);
                 }
             }
             break;
@@ -4850,7 +4850,7 @@ void clCSPartsNamcam2::Draw() {
     clCSPartsNamcam2 *self = this;
     SpriteHandle_DrawSingleLayer(0);
     if (self->cam != 0) {
-        FlashFadeOverlay_Draw(self->cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
+        FlashFadeOverlay_Draw(self->cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
     }
     SpriteHandle_DrawSingleLayer(4);
     SpriteHandle_DrawSingleLayer(5);
@@ -4932,7 +4932,7 @@ clCSSceneAttract::clCSSceneAttract() {
     credits = CreditMgr_GetCreditCount(0);
     f34 = 0;
     f38 = 0;
-    if ((int)((unsigned char *)lbl_80598A60)[0x20] == 2) {
+    if ((int)((unsigned char *)g_backupData)[0x20] == 2) {
         rumble = 0;
     } else {
         rumble = 1;

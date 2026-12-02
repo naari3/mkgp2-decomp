@@ -8029,7 +8029,7 @@ RaceEntry entries[8];
 } VoiceInitBss;
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern PlayerData g_playerData;
 extern int g_goalFanfareVariant;
 extern unsigned char lbl_806D1774_p52;
@@ -8126,7 +8126,7 @@ VoiceSystem_Init_bss_806D178E = 0;
 lbl_806D17B4_p52 = 0;
 lbl_806D1750 = now;
 g_voiceTickCounter = (int)now;
-VoiceSystem_Init_bss_806D1790 = (float)(lbl_80598A60.soundOption * 2);
+VoiceSystem_Init_bss_806D1790 = (float)(g_backupData.soundOption * 2);
 g_voiceCupLongRoundTable = 0;
 if (cup == 2 && g_longRoundFlag == 1)
 g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)lbl_80499F84);

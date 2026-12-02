@@ -362,7 +362,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   branch targets): three spots. (1) `int mode = 1` is stored to
   `error.code[2]` / `error.enabled` and passed as an argument; the target
   keeps one `li r4,1`, ours adds `li r0,1` (`code[2] = mode = 1` is closest,
-  18). (2) `calibration = &lbl_80598A60` is propagated to every use; the
+  18). (2) `calibration = &g_backupData` is propagated to every use; the
   target keeps it in r21 next to `config` in r22 (`calibration = config`
   merges both into one register). (3) `g_vblankValue = BootOptionDisabled()`
   gets an extra `rlwinm` u8 mask. optimization_level 1..3 is far worse.
@@ -1434,8 +1434,8 @@ piece of the port's C++ ABI bridge) and from typed members.
   CardSaveData_Parser tags), used by CardData_InitDefaults, the two legacy
   parsers, the dispatch, PlayerData_FromLegacyCard and Items. The parser's row loops keep
   byte pointers (typed loops change the strength reduction). The card part
-  of lbl_80598A60 is part of `BackupData`.
-- Backup record (12-02, lane 2): lbl_80598A60 is one `BackupData`
+  of g_backupData is part of `BackupData`.
+- Backup record (12-02, lane 2): g_backupData is one `BackupData`
   (include/game/types/BackupData.h, 0x6A20: settings bytes 0x20..0x31,
   calibration, schedule, PlayerData at 0x90, stats at 0x274, hi-score
   tables at 0x4E0/0x31E0); about 50 TUs read members. The packed publish

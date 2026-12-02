@@ -691,7 +691,7 @@ typedef struct {
 } PopupText;
 
 extern void Sprite_SetAnimParam(void *spr, short from, short to);
-extern unsigned char lbl_80598A60[0x2a];
+extern unsigned char g_backupData[0x2a];
 extern void ChoicePanel_PlaceTexts(CoinPopupDetail *o);
 
 static inline void PopupSprite_SetPos(PopupSprite *s, float x, float y) {

@@ -15,7 +15,7 @@ extern void Backup_PublishShadowCopy_Inline();
 extern int lbl_806D1210;
 extern unsigned char lbl_806D122A;
 extern unsigned char lbl_806D122B;
-extern int lbl_80598A60[];
+extern int g_backupData[];
 
 /* Map the card's failure status to an error code (0 = not determined). */
 static inline void Sci2Card_SetFailCode(void)
@@ -68,8 +68,8 @@ unsigned char Sci2Card_WaitCleaningComplete(void)
     }
     if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
         lbl_806D1210 = 1;
-        lbl_80598A60[0x26C / 4] = 0;
-        Backup_PublishShadowCopy(lbl_80598A60);
+        g_backupData[0x26C / 4] = 0;
+        Backup_PublishShadowCopy(g_backupData);
         Backup_PublishShadowCopy_Inline();
         lbl_806D122A = 0;
         lbl_806D1210 = 1;

@@ -1,17 +1,17 @@
 #include "game/GameBootPrivate.h"
 
 static inline void ClearBootStats() {
-    memset(&lbl_80598A60.stats, 0, 0x26c);
+    memset(&g_backupData.stats, 0, 0x26c);
     PlayStats_Clear();
     OperationClockState_CommitDelta(&g_operationClock);
     OperationClockState_Reset(&g_operationClock);
     OperationClockState_StartTick(&g_operationClock);
 }
 static inline void SnapshotBootBackup() {
-    g_backupShadowCopy.head = lbl_80598A60.head;
-    g_backupShadowCopy.stats = lbl_80598A60.stats;
-    g_backupShadowCopy.large = lbl_80598A60.large;
-    g_backupShadowCopy.tail = lbl_80598A60.tail;
+    g_backupShadowCopy.head = g_backupData.head;
+    g_backupShadowCopy.stats = g_backupData.stats;
+    g_backupShadowCopy.large = g_backupData.large;
+    g_backupShadowCopy.tail = g_backupData.tail;
 }
 static inline void ConfigureBootIP(BootBackup *backup, const char *messages) {
     int cabinet = ((signed char *)backup)[0x21];
@@ -47,20 +47,20 @@ extern "C" void GameBoot_Init() {
     SnapshotBootBackup();
     memcpy(&GameBoot_Init_bss_805A5EB0, messages + 0x6bc, 8);
     GameBoot_Init_bss_805A5EB0.size = 0x6a20; GameBoot_Init_bss_805A5EB0.type = 0x11;
-    if (fn_80288574(0, &lbl_80598A60, &GameBoot_Init_bss_805A5EB0) != 0 || lbl_80598A60.head.tag != 15 || lbl_80598A60.head.a08 != 0) {
+    if (fn_80288574(0, &g_backupData, &GameBoot_Init_bss_805A5EB0) != 0 || g_backupData.head.tag != 15 || g_backupData.head.a08 != 0) {
         Backup_LoadFromMemoryOrInit();
         Backup_ClearHiScores();
         if (lbl_806D1120 && lbl_806D1128 == 0) ClearBootStats();
         if (lbl_806D1120 && lbl_806D1128 == 0) {
-            BackupWriteSlot1(0, &lbl_80598A60);
+            BackupWriteSlot1(0, &g_backupData);
             SnapshotBootBackup();
         }
         CreditMgr_ResetState(1);
         lbl_806D1124 = 4;
     } else CreditMgr_ResetState(0);
     SnapshotBootBackup();
-    if (lbl_806D1120) ConfigureBootIP(&lbl_80598A60, messages);
-    FinishBootBackup((char *)&lbl_80598A60);
+    if (lbl_806D1120) ConfigureBootIP(&g_backupData, messages);
+    FinishBootBackup((char *)&g_backupData);
     lbl_806D1118 = messages + 0x6c8;
     lbl_806D111C = messages + 0x6d4;
 }

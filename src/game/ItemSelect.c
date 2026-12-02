@@ -33,7 +33,7 @@ C_REGION_BEGIN
  *   +0x80     word_0x80 (init to 0; zeroed in Reset/Dtor on state==1)
  *
  * PCB-sync side effect (when self->mode == 1): if the corresponding
- * debounce-enable flag (lbl_80598A60+0x44 or +0x45) is 1, clear the
+ * debounce-enable flag (g_backupData+0x44 or +0x45) is 1, clear the
  * matching status bit (4 for slot44, 8 for slot45) on the StrPcb
  * singleton (StrPcb_GetInstance = StrPcb_GetInstance, StrPcb_ClearStatusBits =
  * StrPcb_ClearStatusBits).
@@ -61,7 +61,7 @@ typedef struct SlotEntry {
 
 extern int lbl_806CF110;
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 /* StrPcb-side helpers (renamed in Ghidra; not yet promoted in symbols.txt) */
 extern void *StrPcb_GetInstance(void);
@@ -112,11 +112,11 @@ void ItemSelect_Reset(unsigned char *self, unsigned char newValue) {
     if (self[0x7c] == 1) {
         *(int *)(self + 0x80) = 0;
         if (self[0x7c] == 1) {
-            if (lbl_80598A60.itemButton2000 == 1) {
+            if (g_backupData.itemButton2000 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 4);
             }
-            if (lbl_80598A60.itemButton400 == 1) {
+            if (g_backupData.itemButton400 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 8);
             }
@@ -132,11 +132,11 @@ void *ItemSelect_Dtor(unsigned char *self, short freeSelf) {
         *(int *)(self + 0x78) = 0;
         *(int *)(self + 0x80) = 0;
         if (self[0x7c] == 1) {
-            if (lbl_80598A60.itemButton2000 == 1) {
+            if (g_backupData.itemButton2000 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 4);
             }
-            if (lbl_80598A60.itemButton400 == 1) {
+            if (g_backupData.itemButton400 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 8);
             }
@@ -185,10 +185,10 @@ extern "C" void *ItemSelect_Init(void *selfArg, void *__vt__9clCGameKP, int mode
     self[0x7c] = mode;
     *(int *)(self + 0x80) = 0;
     if (self[0x7c] == 1) {
-        if (lbl_80598A60.itemButton2000 == 1) {
+        if (g_backupData.itemButton2000 == 1) {
             StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
         }
-        if (lbl_80598A60.itemButton400 == 1) {
+        if (g_backupData.itemButton400 == 1) {
             StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
         }
     }

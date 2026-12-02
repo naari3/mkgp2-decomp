@@ -9,7 +9,7 @@ struct PcbBackupView {
     int socket;
     unsigned char remaining[0x22];
 };
-extern PcbBackupView lbl_80598A60;
+extern PcbBackupView g_backupData;
 extern const char lbl_806D3240[6];
 int Backup_PublishShadowCopy_Inline(void);
 int acClosesocket(int socket);
@@ -61,7 +61,7 @@ inline void PcbListener::closeSocket()
 PcbListener::~PcbListener()
 {
     if (state == 5) {
-        lbl_80598A60.socket = socket;
+        g_backupData.socket = socket;
         Backup_PublishShadowCopy_Inline();
     }
     closeSocket();
@@ -81,12 +81,12 @@ PcbListener::PcbListener()
     addressFamily = 2;
     port = 5000 + portCycle;
     address = 0;
-    if (lbl_80598A60.socket != -1) {
-        socket = lbl_80598A60.socket;
+    if (g_backupData.socket != -1) {
+        socket = g_backupData.socket;
         state = 5;
         pending = 0;
         timeout = 0;
-        lbl_80598A60.socket = -1;
+        g_backupData.socket = -1;
         Backup_PublishShadowCopy_Inline();
     }
 }

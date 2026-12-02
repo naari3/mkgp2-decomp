@@ -269,7 +269,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -343,7 +343,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -384,7 +384,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -428,7 +428,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -471,7 +471,7 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char lbl_80598A60[];
+extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -854,7 +854,7 @@ void clMnSelYes::DrawCredits() {
     if (show) {
         if (!noCredits) {
             if (!isJapanese()) {
-                if (lbl_80598A60[0x27] == 0) {
+                if (g_backupData[0x27] == 0) {
                     if (CreditMgr_GetCoinCount(0, -1) == 0) {
                         TexMgr_SetTexture(&texts[0], pool + 0x148, credits);
                     } else {

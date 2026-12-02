@@ -880,7 +880,7 @@ C_REGION_END
 #pragma inline_max_size(10000)
 extern "C" {
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern void card_backup(void);
 
 extern int Backup_PublishShadowCopy_Inline(void);
@@ -1055,7 +1055,7 @@ unsigned char card_rw_state_machine_short(void)
             return 1;
         }
         {
-            BackupData *backup = &lbl_80598A60;
+            BackupData *backup = &g_backupData;
             CardSM_CountReceipt(backup);
             if (lbl_806D1225 == 1) {
                 CardSM_SaveWrittenPlayer(backup, &g_playerData);
@@ -1110,7 +1110,7 @@ unsigned char card_rw_state_machine(void)
             return 1;
         }
         {
-            BackupData *backup = &lbl_80598A60;
+            BackupData *backup = &g_backupData;
             CardSM_CountReceipt(backup);
             if (lbl_806D1225 == 1) {
                 CardSM_SaveWrittenPlayer(backup, &g_playerData);
@@ -1862,8 +1862,8 @@ C_REGION_END
 extern "C"{
 void card_force_backup_now(void)
 {
-    PlayerData *dst = &lbl_80598A60.player;
-    lbl_80598A60.captured = 1;
+    PlayerData *dst = &g_backupData.player;
+    g_backupData.captured = 1;
     *dst = g_playerData;
     card_backup();
 }

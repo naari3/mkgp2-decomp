@@ -84,7 +84,7 @@ struct CardBackupSnapshot {
 typedef char CheckSnapshotSize[sizeof(struct CardPlayerSnapshot) == 0x1DC ? 1 : -1];
 typedef char CheckPackedSize[sizeof(struct CardPackedWords) == 0x18 ? 1 : -1];
 extern struct CardPlayerSnapshot g_playerData;
-extern struct CardBackupSnapshot lbl_80598A60;
+extern struct CardBackupSnapshot g_backupData;
 
 extern unsigned char lbl_806D1228, lbl_806D122A, g_cardCmdResult, lbl_806D1227;
 extern unsigned int g_cardSaveStartTick;
@@ -132,8 +132,8 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                  * register of its own (`addi r31, r28, 0x90`), and the records go through four
                  * half pointers so that the code generator starts its third block exactly at
                  * the first record word (docs/regalloc_patterns.md 126).
-                 * natural: lbl_80598A60.captured = 1; lbl_80598A60.player = g_playerData; */
-                CardBackupSnapshot *bk = &lbl_80598A60;
+                 * natural: g_backupData.captured = 1; g_backupData.player = g_playerData; */
+                CardBackupSnapshot *bk = &g_backupData;
                 CardPlayerSnapshot *dst;
                 g_playerData.inventory.byte199 = 0;
                 g_playerData.inventory.byte198 = 50;

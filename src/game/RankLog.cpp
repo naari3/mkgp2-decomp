@@ -137,7 +137,7 @@ extern TitleCheckFn RankLog_BtTitleChecks[40];
 #include "game/types/OSCalendarTime.h"
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 /* Per cup, CC class and round length: score and two floating limits. */
 typedef struct TitleTarget {
     signed char score;
@@ -619,7 +619,7 @@ void DetermineTitle(unsigned char mode)
     TitleCheckFn pre = 0;
     int i;
 
-    if (lbl_80598A60.region == 2 || (lbl_80598A60.region == 1 && lbl_80598A60.cardRw == 0)) {
+    if (g_backupData.region == 2 || (g_backupData.region == 1 && g_backupData.cardRw == 0)) {
         g_stagingTitleId = 0;
         g_titleParam = 0;
         g_nameId = 0;

@@ -7,7 +7,7 @@ void Profiler_RecordFrame(int, float);
 extern const float lbl_806D2280;
 extern unsigned char lbl_806D1191;
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 void MetricsTable_ResetAll();
 void Sci2Card_PollAndAdvanceState();
 void Frame_Begin();
@@ -105,7 +105,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 ScopedTimer draw(2);
                 Profiler_ResetWriteIndex();
             }
-            if (lbl_80598A60.debugDisplay) {
+            if (g_backupData.debugDisplay) {
                 FrameInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
                 int change = 0;
                 if (input->Pressed(0x40) == 1) change = -1;

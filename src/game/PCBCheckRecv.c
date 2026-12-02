@@ -1987,7 +1987,7 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define g_pcbSyncPhasePerPcb g_pcbSyncPhasePerPcb_p23
 #define g_pcbSyncReady g_pcbSyncReady
 #define g_ringReadIdx g_ringReadIdx
-#define lbl_80598A60 lbl_80598A60
+#define g_backupData g_backupData
 #define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
 #define lbl_806D1191 lbl_806D1191
@@ -2065,7 +2065,7 @@ struct Storage {
 };
 extern "C" {
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern u8 g_pcbCommEnabled, lbl_806D1191, g_pcbSyncReady;
 extern u8 PCBCheckRecv_data_806CEFC8, lbl_806D1193, g_confirmFlag, PCBComm_Init_bss_806D11AC;
 extern u8 g_isCommHost;
@@ -2175,7 +2175,7 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #undef g_pcbSyncPhasePerPcb
 #undef g_pcbSyncReady
 #undef g_ringReadIdx
-#undef lbl_80598A60
+#undef g_backupData
 #undef PCBCheckRecv_data_806CEFC8
 #undef PCBCheckRecv_bss_806D1188
 #undef lbl_806D1191
@@ -2218,7 +2218,7 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define g_pcbSyncPhasePerPcb g_pcbSyncPhasePerPcb_p23
 #define g_pcbSyncReady g_pcbSyncReady
 #define g_ringReadIdx g_ringReadIdx
-#define lbl_80598A60 lbl_80598A60
+#define g_backupData g_backupData
 #define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
 #define lbl_806D1191 lbl_806D1191
@@ -2357,7 +2357,7 @@ extern "C" int PcbComm_Shutdown(void)
 extern "C" int PCBComm_Init(void)
 {
     if (g_pcbCommEnabled == 1) return 0;
-    int myId = (signed char)lbl_80598A60.cabinet;
+    int myId = (signed char)g_backupData.cabinet;
     g_pcbCommEnabled = 1;
     lbl_806D1191 = 0;
     g_pcbSyncReady = 0;
@@ -2434,7 +2434,7 @@ extern "C" int PCBComm_Init(void)
 #undef g_pcbSyncPhasePerPcb
 #undef g_pcbSyncReady
 #undef g_ringReadIdx
-#undef lbl_80598A60
+#undef g_backupData
 #undef PCBCheckRecv_data_806CEFC8
 #undef PCBCheckRecv_bss_806D1188
 #undef lbl_806D1191

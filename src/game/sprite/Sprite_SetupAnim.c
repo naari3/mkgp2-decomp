@@ -5,7 +5,7 @@
 #include "game/types/Remap.h"
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern Remap lbl_806CFD00[1];
 extern const char *lbl_80496428[];
 extern const float lbl_806D97D8;
@@ -14,7 +14,7 @@ extern void SpriteAnimData_Free(SpriteAnimData *d);
 
 static inline int Remap_(int id) {
     int i;
-    if (!lbl_80598A60.region) {
+    if (!g_backupData.region) {
         return id;
     }
     for (i = 0; lbl_806CFD00[i].from != -1; i++) {

@@ -33,7 +33,7 @@ static inline void NamCamTexCoord(unsigned char index) {
 
 extern "C" {
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 struct NamCamSyncState { char pad[8]; int state; };
 NamCamSyncState *PcbLink_GetInstance();
 unsigned char IsSyncReached();

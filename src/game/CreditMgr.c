@@ -24,7 +24,7 @@ typedef struct CoinConfig {
 } CoinConfig;
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern int CreditMgr_bss_806D1180; /* active slot */
 extern int CreditMgr_bss_806D1184; /* last queried slot */
 extern unsigned char lbl_806D117C;
@@ -202,7 +202,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
         int credits = CreditMgr_GetCreditCount(slot);
         int tens = credits / 10 + 0x1B54;
         int ones = credits % 10 + 0x1B54;
-        if (lbl_80598A60.coin == 0) {
+        if (g_backupData.coin == 0) {
             if (BannerCoinCount() == 0) {
                 if (sBlinkOn) {
                     DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);
@@ -314,7 +314,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     if (fn_80288CC8(0) == 0) {
         sound = 0;
     }
-    cfg = &lbl_80598A60;
+    cfg = &g_backupData;
     fn_80289A90(&cnt);
     while (cfg->coinsSeen != cnt.totalCoins) {
         PlayStats_IncCoinInserted();
@@ -405,13 +405,13 @@ int CreditMgr_GetCreditCount(int slot) {
     if (ok == 0) {
         return -1;
     }
-    if (slot == 2 && lbl_80598A60.freeVs2P == 1) {
+    if (slot == 2 && g_backupData.freeVs2P == 1) {
         return 0;
     }
-    if (slot == 3 && lbl_80598A60.freeVs3P == 1) {
+    if (slot == 3 && g_backupData.freeVs3P == 1) {
         return 0;
     }
-    if (slot == 4 && lbl_80598A60.freeVs4P == 1) {
+    if (slot == 4 && g_backupData.freeVs4P == 1) {
         return 0;
     }
     fn_80289B7C(&cfg);
@@ -454,13 +454,13 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     if (ok == 0) {
         return -1;
     }
-    if (slot == 2 && lbl_80598A60.freeVs2P == 1) {
+    if (slot == 2 && g_backupData.freeVs2P == 1) {
         return 0;
     }
-    if (slot == 3 && lbl_80598A60.freeVs3P == 1) {
+    if (slot == 3 && g_backupData.freeVs3P == 1) {
         return 0;
     }
-    if (slot == 4 && lbl_80598A60.freeVs4P == 1) {
+    if (slot == 4 && g_backupData.freeVs4P == 1) {
         return 0;
     }
     fn_80289B7C(&cfg);
@@ -517,17 +517,17 @@ int CreditMgr_TryConfirmPlay(int mode) {
         kind = 4;
     }
 
-    if (mode == 2 && lbl_80598A60.freeVs2P == 1) {
+    if (mode == 2 && g_backupData.freeVs2P == 1) {
         PlayStats_IncVs2PJoin();
         PlayStats_IncVs2PlusJoin();
         return 1;
     }
-    if (mode == 3 && lbl_80598A60.freeVs3P == 1) {
+    if (mode == 3 && g_backupData.freeVs3P == 1) {
         PlayStats_IncVs2PlusJoin();
         PlayStats_IncVs3PlusJoin();
         return 1;
     }
-    if (mode == 4 && lbl_80598A60.freeVs4P == 1) {
+    if (mode == 4 && g_backupData.freeVs4P == 1) {
         PlayStats_IncVs4PJoin();
         PlayStats_IncVs3PlusJoin();
         return 1;

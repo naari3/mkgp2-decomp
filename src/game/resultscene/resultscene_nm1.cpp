@@ -32,7 +32,7 @@ CoinPopupDetail::CoinPopupDetail(int initialMode, int enabled, int index)
         creditOn = 1;
         nextIdx = idxA;
         int idx = 3;
-        if (!lbl_80598A60[0x27]) idx = 2;
+        if (!g_backupData[0x27]) idx = 2;
         idxA = idx;
         switch (nextIdx) {
         case 4: creditMgr = 2; break;
@@ -185,7 +185,7 @@ void ChoicePanel_RefreshLayout(CoinPopupDetail *o) {
     Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1565, 0x1566);
     Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1cf5, 0x1cf6);
     Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 1), 0x1563, 0x1564);
-    if ((signed char)lbl_80598A60[0x20] == 2) {
+    if ((signed char)g_backupData[0x20] == 2) {
         Sprite_SetAnimParam(*PtrVec_At(&o->sprites, 0), 0x1cfb, 0x1d01);
     }
     if (o->mode == 0) {

@@ -3,7 +3,7 @@ extern int lbl_806D09C8;
 extern PlayerData g_playerData;
 extern unsigned char lbl_806D12E4[3];
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern void PlayStats_IncAllCupsCleared3rdMilestone(void);
 extern void PlayStats_IncAllCupsClearedFinalMilestone(void);
 
@@ -58,8 +58,8 @@ void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned 
             if (cc == 1) award = 2;
             else if (cc == 2) award = 4;
             else award = 0;
-            if ((signed char)lbl_80598A60.region == 2 ||
-                ((signed char)lbl_80598A60.region == 1 && lbl_80598A60.cardRw == 0)) {
+            if ((signed char)g_backupData.region == 2 ||
+                ((signed char)g_backupData.region == 1 && g_backupData.cardRw == 0)) {
                 if (round == 3) {
                     if (CompletionStage() == 1) PlayStats_IncAllCupsCleared3rdMilestone();
                 } else if (round == 7) {

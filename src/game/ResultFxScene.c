@@ -153,7 +153,7 @@ extern void SpriteHandle_RecomputeCull(int h);
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *, int);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
-extern struct { char pad[0x20]; signed char f20; } lbl_80598A60;
+extern struct { char pad[0x20]; signed char f20; } g_backupData;
 extern char ResultFx_data_806CF690[4];
 extern const char lbl_806D77C4[4];
 extern const char lbl_806D780C[7];

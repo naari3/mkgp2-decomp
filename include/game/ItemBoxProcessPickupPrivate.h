@@ -17,7 +17,7 @@ typedef struct PickupState {
 extern int g_gameMode, lbl_806CF110;
 extern unsigned char g_isCommHost;
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern int ItemBox_ProcessPickup_data_803F9D10[39];
 extern void *CarObject_GetRenderObj(void *);
 extern int KartMovement_GetCurrentItemId(void *);

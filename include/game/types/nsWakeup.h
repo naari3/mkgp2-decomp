@@ -54,7 +54,7 @@ extern CardTextLine CardTaskChecks_data_803FE480[][2];
 extern CardTextLine CardTaskWaitInput_DrawByButtons_data_803FE5FC[][2];
 extern const void *const CameraChecker_Draw_rodata_80312CC4[64];
 extern const void *const CardPrinterChecker_Draw_rodata_80312BA8[26];
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern const char Card_rodata_80312850[];
 extern const char  lbl_80312DEC[], lbl_80312DFC[], lbl_80312E1C[], CardTaskPrintJob_StepNoCardPrinter_rodata_80312E40[];
 extern const char CardPrinterChecker_State_WaitStatus_rodata_80312E9C[], lbl_80312EF4[], lbl_80312F04[], lbl_80312F14[], lbl_80312F5C[];

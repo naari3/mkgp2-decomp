@@ -19,7 +19,7 @@ extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 void OSReport(const char *msg, ...);
 
@@ -34,7 +34,7 @@ void DebugPrintf(const char *fmt, ...) {
     va_list args;
     int enabled;
 
-    if (lbl_80598A60.debugDisplay != 0) {
+    if (g_backupData.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(buf, fmt, args);

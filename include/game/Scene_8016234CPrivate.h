@@ -8,7 +8,7 @@ int CreditMgr_GetCreditCount(int);
 int CreditMgr_GetCoinsPerCredit(int);
 void CreditMgr_SetActiveSlot(int);
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 }
 struct ItemTransform162 { float x, y, z, scale; };
 extern "C" {

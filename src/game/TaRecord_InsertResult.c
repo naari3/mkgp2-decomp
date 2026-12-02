@@ -11,7 +11,7 @@ extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern int TaRecord_bss_806D112C; /* last inserted rank */
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 #pragma exceptions on
 int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsigned char e2, unsigned char kart, float time)
@@ -35,8 +35,8 @@ int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsig
     if (longRound < 0 || longRound >= 2) return -1;
     if (reverse < 0 || reverse >= 2) return -1;
 
-    names = lbl_80598A60.names[cls][cup][longRound][reverse];
-    times = lbl_80598A60.times[cls][cup][longRound][reverse];
+    names = g_backupData.names[cls][cup][longRound][reverse];
+    times = g_backupData.times[cls][cup][longRound][reverse];
     for (i = 0; i < 50; i++) {
         if (time < times[i]) {
             TaRecord_bss_806D112C = i;

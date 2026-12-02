@@ -49,7 +49,7 @@ void ChoicePanel_Update(EntryCard *, int, int); int clFlowEntry_Poll(clFlowEntry
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern const float lbl_806D9960, lbl_806D9964, lbl_806D9970, lbl_806D9974, lbl_806D9980;
 int CountPeersWithRole(int); void InitRumbleController(int);
 unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
@@ -77,7 +77,7 @@ clFlowEntry::clFlowEntry() {
     Sprite_SetAnimParam(sprite, 0x1B18, (short)lbl_8049A858[peers]);
     if (!ServiceEnable_Get() || ServiceValue_Get()) {
         clean = 0;
-    } else if (!lbl_80598A60.cardRwAvailable || !lbl_80598A60.cardRw) {
+    } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         clean = 0;
     }
     if (input_state()) {

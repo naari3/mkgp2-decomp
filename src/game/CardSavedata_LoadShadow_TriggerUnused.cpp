@@ -11,7 +11,7 @@ unsigned char card_rw_state_machine(void);
 unsigned char CardSavedata_LoadShadow_TriggerUnused(void)
 {
     /* Restore the saved fields, including both unlock flag arrays. */
-    PlayerData *source = &lbl_80598A60.player;
+    PlayerData *source = &g_backupData.player;
     g_playerData = *source;
     if (lbl_806D1228 != 1) {
         g_cardSaveStartTick = OSGetTick();

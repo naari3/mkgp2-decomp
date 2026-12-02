@@ -1,6 +1,6 @@
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 unsigned char Backup_IsCardRwAvailable(void) {
-    return lbl_80598A60.cardRwAvailable;
+    return g_backupData.cardRwAvailable;
 }

@@ -1855,7 +1855,7 @@ int Chara_GetIconId(int id) {
 }
 
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 extern unsigned char IsCardValid(void);
 
 #pragma exceptions on
@@ -1878,7 +1878,7 @@ void *Course_GetTexture(int course, int kind, int lang)
     } else {
         idx = course - 1;
     }
-    if (!lbl_80598A60.region) {
+    if (!g_backupData.region) {
         row = lbl_8035DBA0;
         return row[idx].tex[kind];
     }

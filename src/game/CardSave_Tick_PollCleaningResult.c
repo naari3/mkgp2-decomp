@@ -9,12 +9,12 @@ extern unsigned char lbl_806D1225;
 extern unsigned char g_cardReceiptTestFlag;
 extern unsigned char lbl_806D1248;
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 static inline void Cleaning_MarkFailed(void)
 {
     g_cardReceiptTestFlag = 1;
-    lbl_80598A60.b270 = 1;
+    g_backupData.b270 = 1;
     Backup_PublishShadowCopy_Inline();
 }
 

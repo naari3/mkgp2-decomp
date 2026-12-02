@@ -4861,7 +4861,7 @@ extern unsigned char lbl_806D117C, RaceContext_InitDefaults_bss_806D1259, lbl_80
 extern unsigned char lbl_806D12B0, lbl_806D12E1, lbl_806D12E2;
 extern unsigned char lbl_806D1264[3], lbl_806D12E4[3];
 #include "game/types/BackupData.h"
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 }
 
 
@@ -4876,7 +4876,7 @@ clGame::clGame() {
     ItemTable_PopulateAliasedSlots();
     if (RaceContext_InitDefaults_bss_806D1259 != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
-            signed char fill = (signed char)(lbl_80598A60.cabinet - 1);
+            signed char fill = (signed char)(g_backupData.cabinet - 1);
             memset(SetCourseParams_bss_805B2580 + bank * 0x8000, fill, 0x8000);
         }
         RaceContext_InitDefaults_bss_806D1259 = 1;
@@ -5489,7 +5489,7 @@ extern void *SetCourseParams_bss_806D1278;
 extern void *volatile SetCourseParams_bss_806D1280;
 extern const float lbl_806D4790;
 
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 
 extern void *DebugOverlay_GetLongRoundLabel_data_806CF100[2];
@@ -6006,7 +6006,7 @@ void SetRaceResultLatestPtr(void *p)
 
 int GetDisplayBufferIndex(void)
 {
-    return lbl_80598A60.cabinet - 1;
+    return g_backupData.cabinet - 1;
 }
 
 void *GetDisplayContext(int i)

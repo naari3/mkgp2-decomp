@@ -12,7 +12,7 @@ extern "C" {
 
 #include "game/types/BackupData.h"
 extern PlayerData g_playerData;
-extern BackupData lbl_80598A60;
+extern BackupData g_backupData;
 
 
 extern unsigned char lbl_806D122A, g_cardCmdResult, lbl_806D1225, lbl_806D1248;
@@ -32,8 +32,8 @@ void PlayerData_GrantSpecialItems(PlayerData *pd, unsigned char a, unsigned char
 
 static inline void CaptureSnapshot(void)
 {
-    PlayerData *dst = &lbl_80598A60.player;
-    lbl_80598A60.captured = 1;
+    PlayerData *dst = &g_backupData.player;
+    g_backupData.captured = 1;
     *dst = g_playerData;
     card_backup();
 }
