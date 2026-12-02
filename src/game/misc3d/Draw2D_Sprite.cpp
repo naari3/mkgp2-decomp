@@ -21,7 +21,7 @@ extern const float lbl_806D8A0C;
 extern void SpriteHandle_DrawOnce(ResCtrl *r, void *dst);
 }
 
-extern "C" void Draw2D_Sprite(void *dst, int id, float x, float y, unsigned int flags) {
+extern "C" void Draw2D_Sprite(void *dst, float x, float y, int id, unsigned int flags) {
     if (id < 0) {
         return;
     }

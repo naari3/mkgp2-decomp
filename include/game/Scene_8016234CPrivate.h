@@ -26,22 +26,8 @@ ItemTransform162 *fn_8013BEC8(int);
 int Item_GetDescriptorField0(int, int);
 int GetTextureByIdAndLang(int, int);
 int Item_GetLocalizedName(int);
-#ifdef __MWERKS__
-void Draw2D_SpriteAlpha(int, int, int, float, float, float);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteAlpha(int, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(int a0, int a1, int a2, float a3, float a4, float a5) { Draw2D_SpriteAlpha(a0, a1, a3, a4, a5, a2); }
-#define Draw2D_SpriteAlpha fn_801695E0_Reordered
-#endif
-#ifdef __MWERKS__
-void Draw2D_Sprite(int, int, int, float, float);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_Sprite(int, int, float, float, int);
-static inline void fn_801698B4_Reordered(int a0, int a1, int a2, float a3, float a4) { Draw2D_Sprite(a0, a1, a3, a4, a2); }
-#define Draw2D_Sprite fn_801698B4_Reordered
-#endif
+void Draw2D_SpriteAlpha(int, float, float, float, int, int);
+void Draw2D_Sprite(int, float, float, int, int);
 void Draw2D_TextF1Alpha(int, const char *, float, float, float, ...);
 void Draw2D_TextF0Alpha(int, int, float, float, float, ...);
 void Draw2D_TextF0RGBA(int, int, float, float, float, float, float, float, ...);

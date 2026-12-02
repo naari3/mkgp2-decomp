@@ -46,14 +46,7 @@ extern const float lbl_806D7B58;
 extern const float lbl_806D7B5C;
 void fn_801674AC(void *p);
 extern void fn_801675A4(void *p);
-#ifdef __MWERKS__
-void Draw2D_SpriteScaledRGBA(int ctx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteScaledRGBA(int, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(int ctx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3) { Draw2D_SpriteScaledRGBA(ctx, a, x, y, sx, sy, c0, c1, c2, c3, b); }
-#define Draw2D_SpriteScaledRGBA fn_8016918C_Reordered
-#endif
+void Draw2D_SpriteScaledRGBA(int ctx, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, int a, int b);
 extern void clMnTimeSprTask_SetTimer(struct Countdown *c, int timer);
 extern unsigned int lbl_806D7B60;
 extern unsigned int lbl_806D7B64;
@@ -266,7 +259,7 @@ void clCSPartsYNWindow::Draw()
     }
     for (int i = 0; i < 2; i++) {
         XfSlot *s = &self->slots[i];
-        Draw2D_SpriteScaledRGBA(self->obj, 0x8cc, 0, s->ox, s->oy, s->scx, s->scy, s->m0, s->m1, s->m2, s->m3);
+        Draw2D_SpriteScaledRGBA(self->obj, s->ox, s->oy, s->scx, s->scy, s->m0, s->m1, s->m2, s->m3, 0x8cc, 0);
         float t = s->t;
         if (t >= 0.0f) {
             float sx, sy;
@@ -299,14 +292,12 @@ void clCSPartsYNWindow::Draw()
             } else {
                 alpha = 0.06666667f * (50.0f - t);
             }
-            Draw2D_SpriteScaledRGBA(self->obj, 0x730, 1, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx, s->scy * sy, s->m0, s->m1, s->m2, s->m3 * alpha);
+            Draw2D_SpriteScaledRGBA(self->obj, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx, s->scy * sy, s->m0, s->m1, s->m2, s->m3 * alpha, 0x730, 1);
         }
     }
     self->DrawExtra();
-    Draw2D_SpriteScaledRGBA(self->obj, 0x8ca, 0, self->slots[0].ox - 12.0f * self->slots[0].scx, self->slots[0].oy - 88.0f * self->slots[0].scy,
-                self->slots[0].scx, self->slots[0].scy, self->slots[0].m0, self->slots[0].m1, self->slots[0].m2, self->slots[0].m3);
-    Draw2D_SpriteScaledRGBA(self->obj, 0x8cb, 0, self->slots[1].ox - 12.0f * self->slots[1].scx, self->slots[1].oy - 88.0f * self->slots[1].scy,
-                self->slots[1].scx, self->slots[1].scy, self->slots[1].m0, self->slots[1].m1, self->slots[1].m2, self->slots[1].m3);
+    Draw2D_SpriteScaledRGBA(self->obj, self->slots[0].ox - 12.0f * self->slots[0].scx, self->slots[0].oy - 88.0f * self->slots[0].scy, self->slots[0].scx, self->slots[0].scy, self->slots[0].m0, self->slots[0].m1, self->slots[0].m2, self->slots[0].m3, 0x8ca, 0);
+    Draw2D_SpriteScaledRGBA(self->obj, self->slots[1].ox - 12.0f * self->slots[1].scx, self->slots[1].oy - 88.0f * self->slots[1].scy, self->slots[1].scx, self->slots[1].scy, self->slots[1].m0, self->slots[1].m1, self->slots[1].m2, self->slots[1].m3, 0x8cb, 0);
     if (self->cd && Countdown_Done(self->cd)) {
         clMnTimeSprTask_SetTimer(self->cd, self->timer);
         ((VObjC *)self->cd)->v10();
@@ -557,7 +548,7 @@ extern "C" void fn_801473DC(XfPanel *self, int idx, int a, int b, float x, float
     if (idx < 0 || idx >= 2) {
         return;
     }
-    Draw2D_SpriteScaledRGBA(self->ctx, a, b, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3);
+    Draw2D_SpriteScaledRGBA(self->ctx, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].m0, c1 * self->slots[idx].m1, c2 * self->slots[idx].m2, c3 * self->slots[idx].m3, a, b);
 }
 
 

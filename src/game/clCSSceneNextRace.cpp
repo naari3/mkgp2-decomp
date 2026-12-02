@@ -300,7 +300,7 @@ clCSSceneNextRace::~clCSSceneNextRace() {
     DestroyRumbleController();
 }
 static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
-    Draw2D_SpriteAlpha(0, fn_8013BEF4(s->a, s->c, s->d), 0, 104.0f, 113.0f, alpha);
+    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, fn_8013BEF4(s->a, s->c, s->d), 0);
     const char *first = fn_8013C100(s->a, s->c, -1);
     const char *second = fn_8013C204(s->b, -1);
     Draw2D_TextF1Alpha(0, lbl_806D88A8, 185.0f, 93.0f, alpha, second, first);
@@ -309,8 +309,8 @@ static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
         int descriptor = Item_GetDescriptorField8(s->item);
         Item_GetDescriptorFieldC(s->item);
         ItemTransform162 *transform = fn_8013BEC8(descriptor);
-        Draw2D_SpriteAlpha(0, Item_GetDescriptorField0(s->item, 0), 0, 281.0f, 134.0f, alpha);
-        if (special) Draw2D_SpriteAlpha(0, 0x7c5, 0, 301.0f, 120.0f, alpha);
+        Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetDescriptorField0(s->item, 0), 0);
+        if (special) Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, 0x7c5, 0);
         Draw2D_TextF0Alpha(0, GetTextureByIdAndLang(0x4c, -1), 332.0f, 121.0f, alpha);
         if (transform) {
             Draw2D_TextF0RGBA(0, Item_GetLocalizedName(s->item), 332.0f, 141.0f, transform->x, transform->y, transform->z, transform->scale * alpha);
@@ -327,7 +327,7 @@ void clCSSceneNextRace::Update() {
     if (s->phase == 99) { s->done = 1; return; }
     switch (s->phase) {
     case 0:
-        Draw2D_Sprite(0, 0x8a9, 0, 640.0f * (1.0f - s->timer / 30.0f) + 284.0f, 46.0f);
+        Draw2D_Sprite(0, 640.0f * (1.0f - s->timer / 30.0f) + 284.0f, 46.0f, 0x8a9, 0);
         if (s->timer >= 30.0f) { s->phase = 1; s->timer = 0.0f; }
         break;
     case 1:
@@ -335,7 +335,7 @@ void clCSSceneNextRace::Update() {
             t = s->timer / 30.0f;
             DrawCredit162(s, t);
         }
-        Draw2D_Sprite(0, 0x8a9, 0, 284.0f, 46.0f);
+        Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
         if (s->timer >= 30.0f) {
             s->phase = 2;
             s->timer = 0.0f;
@@ -349,7 +349,7 @@ void clCSSceneNextRace::Update() {
         {
             DrawCredit162(s, lbl_806D8888);
         }
-        Draw2D_Sprite(0, 0x8a9, 0, 284.0f, 46.0f);
+        Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
         if (s->panel) {
             s->panel->Update();
             if (s->panel->active) { s->phase = 3; s->timer = 0.0f; }
@@ -358,7 +358,7 @@ void clCSSceneNextRace::Update() {
     case 3: {
         t = s->timer / 30.0f;
         DrawCredit162(s, 1.0f - t);
-        Draw2D_Sprite(0, 0x8a9, 0, 284.0f - 640.0f * t, 46.0f);
+        Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, 0x8a9, 0);
         if (s->timer >= 30.0f) { s->phase = 99; s->timer = 0.0f; }
         break;
     }

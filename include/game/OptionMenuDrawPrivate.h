@@ -16,7 +16,7 @@ void Draw2D_TextF0Alpha(int,const char *,float,float,float,...);
 void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);
 void Draw2D_TextF1ScaledAlpha(int,const char *,float,float,float,float,float,...);
 void Draw2D_TextF0RGBA(int,const char *,float,float,float,float,float,float,...);
-void Draw2D_SpriteAlpha(int,int,int,float,float,float);
+void Draw2D_SpriteAlpha(int, float, float, float, int, int);
 void Draw2D_SpriteScaledAlpha(int, float, float, float, float, float, int, int);
 void fn_8013C7B0(void *,float,float);
 void fn_8013C5FC(void *,float);

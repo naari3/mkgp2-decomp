@@ -186,9 +186,9 @@ void fn_8013CA04(void *m);
 void fn_8013CA70(void *m);
 void __ct__13clCSKartModelFiUc(void *m, int kart, int flag);
 void Draw2D_WTextF0(int layer, const unsigned short *s, float x, float y, ...);
-void Draw2D_SpriteRGBA(int layer, int id, int flag, float x, float y, float r, float g, float b, float a);
-void Draw2D_SpriteScaled(int layer, int id, int flag, float x, float y, float sx, float sy);
-void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
+void Draw2D_SpriteRGBA(int layer, float x, float y, float r, float g, float b, float a, int id, int flag);
+void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
+void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 float fn_80186960(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
@@ -354,14 +354,7 @@ float *fn_8013BEC8(int a);
 const char *fn_8013C26C(int id, int lang);
 void Draw2D_TextF1RGBA(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
 void Draw2D_TextF1Alpha(void *obj, const char *s, float x, float y, float a, ...);
-#ifdef __MWERKS__
-void Draw2D_SpriteAlpha(void *obj, int id, int flag, float x, float y, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteAlpha(void *, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(void *obj, int id, int flag, float x, float y, float a) { Draw2D_SpriteAlpha(obj, id, x, y, a, flag); }
-#define Draw2D_SpriteAlpha fn_801695E0_Reordered
-#endif
+void Draw2D_SpriteAlpha(void *obj, float x, float y, float a, int id, int flag);
 void TexMgr_SetScale(void *tm, float x, float y);
 const char *Item_GetLocalizedName(int item);
 extern const float lbl_806D7E58;
@@ -1410,14 +1403,14 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     idB = b >= 0 ? b + 0x1E1D : -1;
     float *col = fn_8013BEC8(a);
     Draw2D_SpriteScaledAlpha(0, lbl_806D7E58, 373.0f, 1.25f, lbl_806D7E2C, alpha, 0x14E5, 0);
-    Draw2D_SpriteAlpha(0, 0x14E7, 0, 204.0f, 394.0f, alpha);
+    Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, 0x14E7, 0);
     Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, lbl_806D7E2C, alpha, 0x14E8, 0);
-    Draw2D_SpriteAlpha(0, 0x14E2, 0, 113.0f, 374.0f, alpha);
+    Draw2D_SpriteAlpha(0, 113.0f, 374.0f, alpha, 0x14E2, 0);
     Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, lbl_806D7E2C, lbl_806D7E2C, alpha, 0x14EA, 0);
-    Draw2D_SpriteAlpha(0, idA, 0, 305.0f, 398.0f, alpha);
-    Draw2D_SpriteAlpha(0, idB, 0, 305.0f, 398.0f, alpha);
-    Draw2D_SpriteAlpha(0, Item_GetDescriptorField0(item, 0), 0, 365.0f, 402.0f, alpha);
-    Draw2D_SpriteAlpha(0, 0x14E6, 0, 418.0f, 316.0f, alpha);
+    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idA, 0);
+    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idB, 0);
+    Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetDescriptorField0(item, 0), 0);
+    Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, 0x14E6, 0);
     Draw2D_TextF1Alpha(0, GetTextureByIdAndLang(0x4D, -1), 228.0f, 316.0f, alpha);
     if (col != 0) {
         Draw2D_TextF0RGBA(0, Item_GetLocalizedName(item), 224.0f, 362.0f, col[0], col[1], col[2], col[3] * alpha);
@@ -1451,9 +1444,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
 
     ctx = TextRenderer_GetInstance();
     Draw2D_SpriteScaledAlpha(0, lbl_806D7E58, FK(lbl_806D7E5C), FK(lbl_806D7E60), lbl_806D7E2C, alpha, 0x14E5, 0);
-    Draw2D_SpriteAlpha(0, 0x14E3, 0, FK(lbl_806D7E64), FK(lbl_806D7E68), alpha);
-    Draw2D_SpriteAlpha(0, 0x14E4, 0, FK(lbl_806D7E6C), FK(lbl_806D7E68), alpha);
-    Draw2D_SpriteAlpha(0, Item_GetDescriptorField0(item, 0), 0, FK(lbl_806D7E70), FK(lbl_806D7E74), alpha);
+    Draw2D_SpriteAlpha(0, FK(lbl_806D7E64), FK(lbl_806D7E68), alpha, 0x14E3, 0);
+    Draw2D_SpriteAlpha(0, FK(lbl_806D7E6C), FK(lbl_806D7E68), alpha, 0x14E4, 0);
+    Draw2D_SpriteAlpha(0, FK(lbl_806D7E70), FK(lbl_806D7E74), alpha, Item_GetDescriptorField0(item, 0), 0);
     if (!isJapanese()) {
         if (col != 0) {
             Draw2D_TextF1RGBA(0, Item_GetLocalizedName(item), FK(lbl_806D7E64), FK(lbl_806D7E78), col[0], col[1], col[2], col[3] * alpha);

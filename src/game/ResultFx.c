@@ -85,22 +85,8 @@ struct ResCtrl {
 
 extern "C" {
 extern void fn_801678FC(int layer, float r, float g, float b, float a);
-#ifdef __MWERKS__
-extern void Draw2D_SpriteAlpha(int obj, int id, int flag, float x, float y, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteAlpha(int, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(int obj, int id, int flag, float x, float y, float a) { Draw2D_SpriteAlpha(obj, id, x, y, a, flag); }
-#define Draw2D_SpriteAlpha fn_801695E0_Reordered
-#endif
-#ifdef __MWERKS__
-extern void Draw2D_SpriteScaledRGBA(int obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteScaledRGBA(int, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(int obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a) { Draw2D_SpriteScaledRGBA(obj, id, x, y, sx, sy, r, g, b, a, flag); }
-#define Draw2D_SpriteScaledRGBA fn_8016918C_Reordered
-#endif
+extern void Draw2D_SpriteAlpha(int obj, float x, float y, float a, int id, int flag);
+extern void Draw2D_SpriteScaledRGBA(int obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void SpriteHandle_DrawOnce(void *res, int n);
 extern const char *Course_GetTexture(int cup, int line, int lang);
 extern unsigned char IsCardValid(void);
@@ -399,9 +385,8 @@ void clCSPartsChallenge::DrawTitle(float a) {
     char buf[0x80];
     int len;
 
-    Draw2D_SpriteScaledRGBA(obj, 0x14E5, 0, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f,
-                1.0f, 1.0f, a);
-    Draw2D_SpriteAlpha(obj, 0x1CDA, 0, 320.0f, 266.0f, a);
+    Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, a, 0x14E5, 0);
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, a, 0x1CDA, 0);
     k = 0.0f;
     if (t3 >= 90.0f) {
         t3 = 0.0f;
@@ -411,7 +396,7 @@ void clCSPartsChallenge::DrawTitle(float a) {
             k = 1.0f - (k - 1.0f);
         }
     }
-    Draw2D_SpriteAlpha(obj, 0x1CDA, 2, 320.0f, 266.0f, k);
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, k, 0x1CDA, 2);
     ctx = TextRenderer_GetInstance();
     TexMgr tm;
     TexMgr_SetAlign(&tm, 1);

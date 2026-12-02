@@ -22,7 +22,7 @@ public:
     virtual void Draw() {}
 protected:
     void DrawSprite(int id, float a) {
-        Draw2D_SpriteRGBA(obj, id, 0, x, y, 1.0f, 1.0f, 1.0f, a);
+        Draw2D_SpriteRGBA(obj, x, y, 1.0f, 1.0f, 1.0f, a, id, 0);
     }
 };
 

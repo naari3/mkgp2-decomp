@@ -1101,15 +1101,7 @@ void fn_8015E928(void) ;
 extern "C" {
 extern const float resultscene_rodata_80368704[][4];
 extern const float lbl_806D8758, lbl_806D875C, lbl_806D8760;
-#ifdef __MWERKS__
-extern void Draw2D_SpriteRGBA(int mode, int resource, int flags, float x, float y,
-                        float r, float g, float b, float alpha);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteRGBA(int, int, float, float, float, float, float, float, int);
-static inline void fn_80169468_Reordered(int mode, int resource, int flags, float x, float y, float r, float g, float b, float alpha) { Draw2D_SpriteRGBA(mode, resource, x, y, r, g, b, alpha, flags); }
-#define Draw2D_SpriteRGBA fn_80169468_Reordered
-#endif
+extern void Draw2D_SpriteRGBA(int mode, float x, float y, float r, float g, float b, float alpha, int resource, int flags);
 
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
 }
@@ -1319,14 +1311,7 @@ extern void KartDriver_TriggerSlotC3Action(ResultDriver *d, float t);
 extern void KartDriver_TickAction_79234(ResultDriver *d, float t);
 extern void RenderObj_ItemStateMachine_Timed(ResultDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
-#ifdef __MWERKS__
-extern void Draw2D_SpriteAlpha(int obj, int id, int flag, float x, float y, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteAlpha(int, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(int obj, int id, int flag, float x, float y, float a) { Draw2D_SpriteAlpha(obj, id, x, y, a, flag); }
-#define Draw2D_SpriteAlpha fn_801695E0_Reordered
-#endif
+extern void Draw2D_SpriteAlpha(int obj, float x, float y, float a, int id, int flag);
 extern void Draw2D_SpriteScaledAlpha(int obj, float x, float y, float z, float a, float b, int id, int flag);
 extern void clStream_fade(int a, int b);
 extern const float lbl_806D86DC, lbl_806D86E0, lbl_806D86E4, lbl_806D86F4, lbl_806D86F8, lbl_806D86FC;

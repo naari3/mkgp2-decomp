@@ -407,31 +407,31 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
     for (unsigned int i = 0; i < length; ++i, ++text) {
         if (!*text) return;
         if (*text == 'i') {
-            Draw2D_SpriteRGBA(1, 0x1dc5, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc5, 0);
         } else if (*text >= 'A' && *text <= 'Z') {
-            Draw2D_SpriteRGBA(1, *text + 0x1d60, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d60, 0);
         } else if (*text >= 'a' && *text <= 'z') {
-            Draw2D_SpriteRGBA(1, *text + 0x1d40, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d40, 0);
         } else if (*text == '.') {
-            Draw2D_SpriteRGBA(1, 0x1dbb, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbb, 0);
         } else if (*text == '<') {
-            Draw2D_SpriteRGBA(1, 0x1dbc, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbc, 0);
         } else if (*text == '>') {
-            Draw2D_SpriteRGBA(1, 0x1dbd, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbd, 0);
         } else if (*text == '(') {
-            Draw2D_SpriteRGBA(1, 0x1dbe, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbe, 0);
         } else if (*text == ')') {
-            Draw2D_SpriteRGBA(1, 0x1dbf, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbf, 0);
         } else if (*text == '2') {
-            Draw2D_SpriteRGBA(1, 0x1dc0, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc0, 0);
         } else if (*text == '?') {
-            Draw2D_SpriteRGBA(1, 0x1dc1, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc1, 0);
         } else if (*text == '+') {
-            Draw2D_SpriteRGBA(1, 0x1dc2, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc2, 0);
         } else if (*text == '-') {
-            Draw2D_SpriteRGBA(1, 0x1dc3, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc3, 0);
         } else if (*text == '&') {
-            Draw2D_SpriteRGBA(1, 0x1dc4, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc4, 0);
         }
     }
 }
@@ -486,12 +486,12 @@ void clStaffrollTask::v0C() {
             fade = lbl_806D8678;
         }
         if (mode != 0) {
-            Draw2D_SpriteAlpha(5, 0xfc1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
-            Draw2D_SpriteAlpha(5, 0xfc2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
-            Draw2D_SpriteAlpha(5, 0x2afc, 0, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D873C + a, lbl_806D8674, 0xfc1, 0);
+            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674, 0xfc2, 0);
+            Draw2D_SpriteAlpha(5, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674, 0x2afc, 0);
         } else {
-            Draw2D_SpriteAlpha(5, 0x17a1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
-            Draw2D_SpriteAlpha(5, 0x17a2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D873C + a, lbl_806D8674, 0x17a1, 0);
+            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674, 0x17a2, 0);
             Draw2D_SpriteScaledAlpha(5, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f, 0x2afc, 0);
         }
     }

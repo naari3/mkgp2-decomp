@@ -1327,14 +1327,21 @@ Tried without result this round:
     loads obj before the floats, clCSSceneAccolade's rank block loads id
     after them. Ints-first, floats-first and the old definition order each
     break one of them.
+  - LANDED: the whole Draw2D_Sprite* family (Sprite, SpriteAlpha,
+    SpriteRGBA, SpriteScaled, SpriteRotated, SpriteScaledRGBA,
+    SpriteScaledRotAlpha) takes (layer, floats..., id, flags); 29 files, 31
+    shims and the `alt::` float-first copy in clCSSceneCardBrowse are gone.
+    Done with `python3 -I tools/arg_order.py NAME pffii --write` per
+    function, then one build.
   - OPEN, same method (about 100 `*_Reordered` shims left, `grep -rn
     "_Reordered" src include`): each is a callee whose definition and
     callers disagree on the int/float interleaving. The registers are the
     same for every interleaving, so the definition matches with any of
-    them; the callers decide. Method: reorder the declaration and the calls
-    in every caller (/tmp-free recipe: split the arguments at depth-1
-    commas, permute, rebuild), look for the one order where all callers
-    match, then give the definition that order and delete the shims.
+    them; the callers decide. Method: `tools/arg_order.py NAME ORDER
+    --write` (rewrites every declaration, definition and call and deletes
+    the shims), build, and look for the one order where all callers match.
+    A caller that already carries a namespace-local or float-first copy of
+    the prototype shows the order to try first.
   - LANDED: clMnCardT02's fade length (lbl_806D19C8) is a constant with a
     dynamic initializer, defined in the new unit clMnCardFadeLength.cpp; the
     hand-written `fn_801FD320` and its `__declspec(section ".ctors")` entry

@@ -144,7 +144,7 @@ void clCSResultGP::Update() {
                     } else {
                         s = 0.5f * fn_80186960(45.0f * (this->e[i].t - 8.0f)) + 1.0f;
                     }
-                    Draw2D_SpriteScaled(this->layer + 1, i + 0x96B, 0, -20.0f + x, 380.0f, s, s);
+                    Draw2D_SpriteScaled(this->layer + 1, -20.0f + x, 380.0f, s, s, i + 0x96B, 0);
                     if (this->e[i].t >= 10.0f) {
                         this->e[i].count++;
                         this->e[i].t = lbl_806D7CE8;
@@ -165,14 +165,14 @@ void clCSResultGP::Update() {
                     sx = -0.13962634f;
                     if (slot->icon >= 0) {
                         float ix = 10.0f + x;
-                        Draw2D_SpriteScaled(this->layer + 1, slot->icon + 0x2B00, 0, ix, 370.0f, 0.75f * lbl_806D6DE4, 0.75f * lbl_806D6DE8);
-                        Draw2D_SpriteScaled(this->layer + 1, FaceEffect_GetNameRes(slot->chr, slot->kart, 0), 0, ix, 370.0f, 0.75f, 0.75f);
+                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f * lbl_806D6DE4, 0.75f * lbl_806D6DE8, slot->icon + 0x2B00, 0);
+                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f, 0.75f, FaceEffect_GetNameRes(slot->chr, slot->kart, 0), 0);
                     }
                     Draw2D_WTextF0(this->layer + 1, slot->name, -30.0f + x, 408.0f);
                     nx = -20.0f + x;
-                    Draw2D_Sprite(this->layer + 1, i + 0x96B, 0, nx, 380.0f);
+                    Draw2D_Sprite(this->layer + 1, nx, 380.0f, i + 0x96B, 0);
                     if (slot->active) {
-                        Draw2D_SpriteRGBA(this->layer + 1, i + 0x96B, 2, nx, 380.0f, 1.0f, 1.0f, 1.0f, 0.8f * LUT_Sin12Bit(lbl_806D7D4C * this->e[i].t));
+                        Draw2D_SpriteRGBA(this->layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f, 0.8f * LUT_Sin12Bit(lbl_806D7D4C * this->e[i].t), i + 0x96B, 2);
                     }
                     if (this->e[i].t >= lbl_806D7D50) {
                         this->e[i].t = lbl_806D7CE8;

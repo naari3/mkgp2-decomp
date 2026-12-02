@@ -120,8 +120,8 @@ static const int s_cupParam[8][3] = {
 
 extern "C" {
 extern void fn_801678FC(int layer, float r, float g, float b, float a);
-extern void Draw2D_SpriteAlpha(int obj, int id, int flag, float x, float y, float a);
-extern void Draw2D_SpriteScaledRGBA(int obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
+extern void Draw2D_SpriteAlpha(int obj, float x, float y, float a, int id, int flag);
+extern void Draw2D_SpriteScaledRGBA(int obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void SpriteHandle_DrawOnce(void *res, int n);
 extern const char *Course_GetTexture(int cup, int line, int lang);
 extern unsigned char IsCardValid(void);

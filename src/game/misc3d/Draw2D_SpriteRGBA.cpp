@@ -2,7 +2,7 @@
 extern "C" {
 extern const float lbl_806D8A0C, lbl_806D8A10;
 void SpriteHandle_DrawOnce(ResCtrl *, void *);
-void Draw2D_SpriteRGBA(void *dst, int id, float x, float y, float red, float green, float blue, float alpha, unsigned int flags) {
+void Draw2D_SpriteRGBA(void *dst, float x, float y, float red, float green, float blue, float alpha, int id, unsigned int flags) {
     if (id < 0) return;
     ResCtrl r;
     r.resId = id;

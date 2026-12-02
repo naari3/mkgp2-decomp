@@ -34,14 +34,7 @@ extern ViewerNormal3D *lbl_806D158C;
 extern ViewerVec lbl_80677CD8;
 void fn_8015BCC4(unsigned int, float);
 void Draw2D_TextF0(int, float, float, const char *, ...);
-#ifdef __MWERKS__
-void Draw2D_SpriteScaledRotAlpha(void *, float,float,float,float,float,float,int,unsigned int);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteScaledRotAlpha(void *, int, float, float, float, float, float, float, unsigned int);
-static inline void fn_80169040_Reordered(void *a0, float a1, float a2, float a3, float a4, float a5, float a6, int a7, unsigned int a8) { Draw2D_SpriteScaledRotAlpha(a0, a7, a1, a2, a3, a4, a5, a6, a8); }
-#define Draw2D_SpriteScaledRotAlpha fn_80169040_Reordered
-#endif
+void Draw2D_SpriteScaledRotAlpha(void *, float, float, float, float, float, float, int, unsigned int);
 void Object_SetJObjPositionX(void *, float);
 void Object_SetJObjField40(void *, float);
 void HSD_CObjSetEyePosition(void *, const ViewerVec *);
@@ -225,7 +218,7 @@ void clCSSceneCourceAdj::Update() {
         off += (int)Scene_8015BE44_rodata_80368074;
         const ModelEntry *entry = (const ModelEntry *)off;
         float size = lbl_806D8628 * entry->iconScale;
-        Draw2D_SpriteScaledRotAlpha(0, lbl_806D862C, lbl_806D8630, size,size, lbl_806D8634 * -entry->iconY, lbl_806D8638, entry->icon, 0);
+        Draw2D_SpriteScaledRotAlpha(0, lbl_806D862C, lbl_806D8630, size, size, lbl_806D8634 * -entry->iconY, lbl_806D8638, entry->icon, 0);
         void *camera = lbl_806D1588->camera;
         if (camera) HSD_CObjSetEyePosition(camera, &lbl_80677CD8);
     }

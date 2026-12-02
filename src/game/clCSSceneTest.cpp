@@ -45,14 +45,7 @@ char *get_title_name(void *, int, unsigned char, int, int);
 void Draw2D_TextF1(void *, const char *, float, float, ...);
 char *fn_8013C26C(int, int);
 void ReleaseResource(int);
-#ifdef __MWERKS__
 void Draw2D_Sprite(void *, float, float, int, unsigned int);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_Sprite(void *, int, float, float, unsigned int);
-static inline void fn_801698B4_Reordered(void *a0, float a1, float a2, int a3, unsigned int a4) { Draw2D_Sprite(a0, a3, a1, a2, a4); }
-#define Draw2D_Sprite fn_801698B4_Reordered
-#endif
 void Draw2D_TextF0(void *, const char *, float, float, ...);
 void GXDrawDone();
 void PreviewModel_ClearLists();
@@ -64,8 +57,8 @@ int fn_8013BF70(int, int);
 int Item_GetDescriptorField0(int, int);
 char *Item_GetLocalizedName(int);
 char *Item_GetLocalizedVariantText(int, int);
-void Draw2D_SpriteScaledRGBA(void *, int, float, float, float, float, float, float, float, float, int);
-void Draw2D_SpriteRGBA(void *, int, float, float, float, float, float, float, int);
+void Draw2D_SpriteScaledRGBA(void *, float, float, float, float, float, float, float, float, int, int);
+void Draw2D_SpriteRGBA(void *, float, float, float, float, float, float, int, int);
 void Draw2D_TextF1RGBA(void *, const char *, float, float, float, float, float, float, ...);
 void Draw2D_TextF1ScaledRGBA(void *, const char *, float, float, float, float, ...);
 void Draw2D_TextF0RGBA(void *, const char *, float, float, float, float, float, float, ...);
@@ -435,14 +428,14 @@ public:
             else icon8 = tier + 0x503;
             iconC = fieldC < 0 ? -1 : fieldC + 0x4f3;
             params = fn_8013BEC8(tier);
-            Draw2D_SpriteScaledRGBA(text, 0x8c7, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            Draw2D_SpriteRGBA(text, 0x8c9, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            Draw2D_SpriteScaledRGBA(text, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
+            Draw2D_SpriteRGBA(text, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);
             int icon = fn_8013BF70(g_cupId, 0);
-            Draw2D_SpriteRGBA((char *)text + 1, icon, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            Draw2D_SpriteRGBA(text, icon8, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            Draw2D_SpriteRGBA(text, iconC, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            Draw2D_SpriteRGBA((char *)text + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
+            Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon8, 0);
+            Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, iconC, 0);
             icon = Item_GetDescriptorField0(item, 0);
-            Draw2D_SpriteRGBA(text, icon, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            Draw2D_SpriteRGBA(text, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
             Draw2D_TextF1RGBA(text, "\220V\202\265\202\242\203A\203C\203e\203\200\202\360\212l\223\276\202\265\202\334\202\265\202\275\201I\201I", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             if (params) {
                 char *name = Item_GetLocalizedName(item);

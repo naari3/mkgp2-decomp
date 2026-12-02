@@ -36,14 +36,7 @@ extern const float lbl_806D79D8, lbl_806D79DC, lbl_806D79E0, lbl_806D79E4;
 extern const float lbl_806D79E8, lbl_806D79EC, lbl_806D79F0, lbl_806D79F4;
 extern const float lbl_806D79F8, lbl_806D79FC, lbl_806D7A00, lbl_806D7A04;
 extern const float lbl_806D7A08, lbl_806D7A0C, lbl_806D7A10;
-#ifdef __MWERKS__
-extern void Draw2D_SpriteScaledRGBA(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteScaledRGBA(void *, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a) { Draw2D_SpriteScaledRGBA((void *)obj, id, x, y, sx, sy, r, g, b, a, flag); }
-#define Draw2D_SpriteScaledRGBA fn_8016918C_Reordered
-#endif
+extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void Draw2D_TextF1ScaledRGBA(void *obj, const char *text, float x, float y, float sx, float sy, float r, float g, float b, float a, ...);
 extern int vsprintf(char *buf, const char *fmt, va_list args);
@@ -92,7 +85,7 @@ clCSPartsMsgWindow::~clCSPartsMsgWindow() {
 }
 
 void clCSPartsMsgWindow::Put(int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a) {
-    Draw2D_SpriteScaledRGBA((void *)obj, id, flag, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade);
+    Draw2D_SpriteScaledRGBA((void *)obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, id, flag);
 }
 
 void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...) {

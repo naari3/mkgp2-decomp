@@ -19,22 +19,8 @@
 #include "game/types/size_t.h"
 
 extern "C" {
-#ifdef __MWERKS__
-extern void Draw2D_SpriteRGBA(void *obj, int id, int flag, float x, float y, float sx, float sy, float sz, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteRGBA(void *, int, float, float, float, float, float, float, int);
-static inline void fn_80169468_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float sz, float a) { Draw2D_SpriteRGBA(obj, id, x, y, sx, sy, sz, a, flag); }
-#define Draw2D_SpriteRGBA fn_80169468_Reordered
-#endif
-#ifdef __MWERKS__
-extern void Draw2D_SpriteScaledRGBA(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteScaledRGBA(void *, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a) { Draw2D_SpriteScaledRGBA(obj, id, x, y, sx, sy, r, g, b, a, flag); }
-#define Draw2D_SpriteScaledRGBA fn_8016918C_Reordered
-#endif
+extern void Draw2D_SpriteRGBA(void *obj, float x, float y, float sx, float sy, float sz, float a, int id, int flag);
+extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 }
 
 void *operator new(size_t size);
@@ -118,7 +104,7 @@ void clCSPartsPageChange::Animate() {
         a = sx;
         dy = -4.0f;
     }
-    Draw2D_SpriteScaledRGBA(obj, 0x8A8, 0, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A8, 0);
 }
 
 clCSPartsHandle::clCSPartsHandle(int mode) {
@@ -233,7 +219,7 @@ void clCSPartsHandle::Animate() {
             dy = 0.0f;
         }
     }
-    Draw2D_SpriteScaledRGBA(obj, 0x8A2, 0, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
 }
 
 clCSPartsPedal::clCSPartsPedal() {
@@ -323,7 +309,7 @@ void clCSPartsPedal::Animate() {
         dx = -54.0f;
         dy = -2.0f;
     }
-    Draw2D_SpriteScaledRGBA(obj, 0x8A2, 0, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
 }
 
 clCSPartsPedal::~clCSPartsPedal() {}

@@ -88,14 +88,7 @@ int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
 void CardBrowse_DrawBasicData(OptionMenu *self, int layer, float x, float y, float alpha);
 void fn_801678FC(int layer, float r, float g, float b, float a);
-#ifdef __MWERKS__
-void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_Sprite(int, int, float, float, int);
-static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { Draw2D_Sprite(layer, id, x, y, flag); }
-#define Draw2D_Sprite fn_801698B4_Reordered
-#endif
+void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 unsigned char clStream_IsPlaying(int ch);
 int fn_801932F8(void);
 void UiSE_CountdownTick(int t);
@@ -124,14 +117,7 @@ int Time_GetClockDigit(int digit, float v);
 void Draw2D_TextF1Alpha(int layer, const void *s, float x, float y, float a, ...);
 void Draw2D_TextF0Alpha(int layer, const void *s, float x, float y, float a, ...);
 void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float a, int id, int f);
-#ifdef __MWERKS__
-void Draw2D_SpriteAlpha(int layer, int id, int f, float x, float y, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteAlpha(int, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(int layer, int id, int f, float x, float y, float a) { Draw2D_SpriteAlpha(layer, id, x, y, a, f); }
-#define Draw2D_SpriteAlpha fn_801695E0_Reordered
-#endif
+void Draw2D_SpriteAlpha(int layer, float x, float y, float a, int id, int f);
 int isJapanese(void);
 extern const float lbl_806D83CC;
 extern const float lbl_806D83D0;
@@ -187,14 +173,7 @@ extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
 extern ItemColor *fn_8013BEC8(int);
 void Draw2D_TextF0RGBA(int layer, const void *s, float x, float y, float r, float g, float b, float a, ...);
-#ifdef __MWERKS__
-void Draw2D_SpriteScaledRGBA(int layer, int id, int f, float x, float y, float sx, float sy, float r, float g, float b, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteScaledRGBA(int, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(int layer, int id, int f, float x, float y, float sx, float sy, float r, float g, float b, float a) { Draw2D_SpriteScaledRGBA(layer, id, x, y, sx, sy, r, g, b, a, f); }
-#define Draw2D_SpriteScaledRGBA fn_8016918C_Reordered
-#endif
+void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int f);
 extern const char *Item_GetLocalizedVariantText(int, int);
 extern const char *Item_GetLocalizedName(int);
 extern const float lbl_806D84DC;
@@ -399,16 +378,6 @@ static inline void DrawPage(OptionMenu *self, int page, int layer, float x, floa
     }
 }
 
-/* Same C symbol as Draw2D_SpriteAlpha(layer, id, x, y, alpha, flag), declared with the
- * floats before the id. GPR and FPR arguments are numbered separately, so the
- * registers are identical; only the evaluation order changes (the target
- * evaluates x/y/alpha before the id). The real prototype is probably
- * float-first. See docs/regalloc_patterns.md section 74. */
-#ifdef __MWERKS__ /* same registers as the declaration above, another argument order in the source */
-namespace alt { extern "C" void Draw2D_SpriteAlpha(int, float, float, float, int, int); }
-#else
-namespace alt { static inline void Draw2D_SpriteAlpha(int layer, float x, float y, float a, int id, int f) { ::Draw2D_SpriteAlpha(layer, id, f, x, y, a); } }
-#endif
 static inline void DrawSpriteScaled(int layer, int id, float x, float y, float scale, float alpha)
 {
     Draw2D_SpriteScaledAlpha(layer, x, y, scale, scale, alpha, id, 0);
@@ -418,7 +387,7 @@ static inline void DrawDigits(int layer, signed char *digits, float x, float y, 
 {
     int i;
     for (i = 0; i < 3; i++) {
-        alt::Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + 0x3F7, 0);
+        Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + 0x3F7, 0);
     }
 }
 
@@ -688,13 +657,13 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     count=count & (((unsigned int)count >> 31)-1);
     Draw2D_TextF1Alpha(layer,GetTextureByIdAndLang(0x49,-1),nameX,216.0f+y,alpha,count);
     rowOrigin.x=435.0f+x;
-    Draw2D_SpriteAlpha(layer,0x643,0,rowOrigin.x,256.0f+y,alpha);
+    Draw2D_SpriteAlpha(layer, rowOrigin.x, 256.0f+y, alpha, 0x643, 0);
     if (self->toggle) {
-        Draw2D_SpriteAlpha(layer,0x67D,0,301.0f+x,rowY=308.0f+y,alpha);
-        Draw2D_SpriteAlpha(layer,0x67C,0,444.0f+x,rowY,alpha);
+        Draw2D_SpriteAlpha(layer, 301.0f+x, rowY=308.0f+y, alpha, 0x67D, 0);
+        Draw2D_SpriteAlpha(layer, 444.0f+x, rowY, alpha, 0x67C, 0);
     } else {
-        Draw2D_SpriteAlpha(layer,0x67B,0,301.0f+x,rowY=308.0f+y,alpha);
-        Draw2D_SpriteAlpha(layer,0x67E,0,444.0f+x,rowY,alpha);
+        Draw2D_SpriteAlpha(layer, 301.0f+x, rowY=308.0f+y, alpha, 0x67B, 0);
+        Draw2D_SpriteAlpha(layer, 444.0f+x, rowY, alpha, 0x67E, 0);
     }
     OptionDrawPanel *panel=self->panel38;
     if(layer>=0 && layer<8)panel->layer=layer;
@@ -702,14 +671,14 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     self->panel38->alpha=alpha;
     self->panel38->Draw();
     rowY=356.0f+y;
-    Draw2D_SpriteAlpha(layer,0x642,0,rowOrigin.x,rowY,alpha);
+    Draw2D_SpriteAlpha(layer, rowOrigin.x, rowY, alpha, 0x642, 0);
     rowOrigin.y=33.0f+rowY;
     positions=optionPositions;
     for(i=0;i<5;i++,positions++) {
         if(self->selection==i)
-            Draw2D_SpriteAlpha(layer,0x676+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x+*positions, rowOrigin.y, alpha, 0x676+i, 0);
         else
-            Draw2D_SpriteAlpha(layer,0x671+i,0,rowOrigin.x+*positions,rowOrigin.y,alpha);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x+*positions, rowOrigin.y, alpha, 0x671+i, 0);
     }
     if(self->fade50<60.0f) {
         texture=GetTextureByIdAndLang(0x4B,-1);
@@ -771,7 +740,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
         for (j = 0; j < 12; j++) {
             idx = i * 12 + j;
             float cx = x + (46.0f * j + 65.0f);
-            Draw2D_SpriteAlpha(layer, 0x7cf, 0, cx, cy, alpha);
+            Draw2D_SpriteAlpha(layer, cx, cy, alpha, 0x7cf, 0);
             int id = PlayerData_GetUnlockedItemIdByIndex_U8(idx);
             special = Item_IsSpecial(id);
             if (i == page) {
@@ -787,12 +756,12 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
                 }
             } else {
                 if (self->target->unlocked[idx]) {
-                    Draw2D_SpriteScaledRGBA(layer, Item_GetDescriptorField0(id, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, Item_GetDescriptorField0(id, 0), 0);
                     if (special) {
-                        Draw2D_SpriteScaledRGBA(layer, 0x7c5, 0, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                        Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, 0x7c5, 0);
                     }
                 } else {
-                    Draw2D_SpriteScaledRGBA(layer, Item_GetDescriptorField0(0, 0), 0, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, Item_GetDescriptorField0(0, 0), 0);
                 }
             }
         }
@@ -805,9 +774,9 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
                     float rx = 46.0f * j + 65.0f;
                     float ry = 34.0f * i + 155.0f;
                     if (i == page) {
-                        Draw2D_SpriteScaledRGBA(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, alpha);
+                        Draw2D_SpriteScaledRGBA(layer, x + rx, y + ry, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, alpha, 0x7d3, 0);
                     } else {
-                        Draw2D_SpriteScaledRGBA(layer, 0x7d3, 0, x + rx, y + ry, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                        Draw2D_SpriteScaledRGBA(layer, x + rx, y + ry, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, 0x7d3, 0);
                     }
                 }
             }
@@ -816,7 +785,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
     float py;
     float px = 317.0f + x;
     py = 368.0f + y;
-    Draw2D_SpriteAlpha(layer, 0x641, 0, px, py, alpha);
+    Draw2D_SpriteAlpha(layer, px, py, alpha, 0x641, 0);
     if (self->value >= 0) {
         float selX;
         float selY;
@@ -877,10 +846,10 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
             if (self->equipped == id) {
                 Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7d3, 0);
             }
-            Draw2D_SpriteAlpha(layer, spr, 0, px - 104.0f, 1.0f + py, alpha);
-            Draw2D_SpriteAlpha(layer, Item_GetDescriptorField0(id, 0), 0, px - 40.0f, 8.0f + py, alpha);
+            Draw2D_SpriteAlpha(layer, px - 104.0f, 1.0f + py, alpha, spr, 0);
+            Draw2D_SpriteAlpha(layer, px - 40.0f, 8.0f + py, alpha, Item_GetDescriptorField0(id, 0), 0);
             if (special) {
-                Draw2D_SpriteAlpha(layer, 0x7c5, 0, px - 20.0f, py - 6.0f, alpha);
+                Draw2D_SpriteAlpha(layer, px - 20.0f, py - 6.0f, alpha, 0x7c5, 0);
             }
             if (col) {
                 Draw2D_TextF0RGBA(layer, Item_GetLocalizedName(id), px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha);
@@ -915,50 +884,50 @@ extern "C" void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float 
     for (int i = 0; i < 6; i++) {
         float lineY = lbl_806D842C * i + baseY;
         if ((self->flags[i] & 0x1F) == 0x1F) {
-            Draw2D_SpriteAlpha(layer, 0x665, 0, colX, lineY, alpha);
-            Draw2D_SpriteAlpha(layer, 0x666, 0, lbl_806D84B8 + colX, lineY, alpha);
+            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, 0x665, 0);
+            Draw2D_SpriteAlpha(layer, lbl_806D84B8 + colX, lineY, alpha, 0x666, 0);
         } else {
             if (i < 5 && (self->flags[i] & 0xF) != 0xF) {
                 allSet = 0;
             }
-            Draw2D_SpriteAlpha(layer, 0x667, 0, colX, lineY, alpha);
-            Draw2D_SpriteAlpha(layer, 0x668, 0, lbl_806D84B8 + colX, lineY, alpha);
+            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, 0x667, 0);
+            Draw2D_SpriteAlpha(layer, lbl_806D84B8 + colX, lineY, alpha, 0x668, 0);
         }
         if (i == 5 && !allSet) {
-            Draw2D_SpriteAlpha(layer, 0x66F, 0, colX - lbl_806D84BC, lineY - lbl_806D84C0, alpha);
+            Draw2D_SpriteAlpha(layer, colX - lbl_806D84BC, lineY - lbl_806D84C0, alpha, 0x66F, 0);
         } else {
-            Draw2D_SpriteAlpha(layer, i + 0x669, 0, colX - lbl_806D84BC, lineY - lbl_806D84C0, alpha);
+            Draw2D_SpriteAlpha(layer, colX - lbl_806D84BC, lineY - lbl_806D84C0, alpha, i + 0x669, 0);
             if ((self->rule & 1) == 1) {
-                Draw2D_SpriteAlpha(layer, 0x670, 0, colX - lbl_806D84C4, lbl_806D84C8 + lineY, alpha);
+                Draw2D_SpriteAlpha(layer, colX - lbl_806D84C4, lbl_806D84C8 + lineY, alpha, 0x670, 0);
             }
         }
         float iconY = lbl_806D84CC + lineY;
         float markY = lbl_806D84D0 + lineY;
         for (int j = 0; j < 4; j++) {
             if (i == 5 && !allSet) {
-                Draw2D_SpriteAlpha(layer, j + 0x65A, 0, colX + optionIconX[j], iconY, alpha);
+                Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + 0x65A, 0);
             } else {
                 if (j < 1 || (self->flags[i] & (1 << (j - 1)))) {
-                    Draw2D_SpriteAlpha(layer, j + 0x65F, 0, colX + optionIconX[j], iconY, alpha);
+                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + 0x65F, 0);
                 } else {
-                    Draw2D_SpriteAlpha(layer, j + 0x65A, 0, colX + optionIconX[j], iconY, alpha);
+                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + 0x65A, 0);
                 }
                 if (self->flags[i] & (1 << j)) {
-                    Draw2D_SpriteAlpha(layer, 0x664, 0, colX + optionMarkX[j], markY, alpha);
+                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[j], markY, alpha, 0x664, 0);
                 }
             }
         }
         if (self->rule < 2) {
             if ((self->flags[i] & 0xF) == 0xF) {
-                Draw2D_SpriteAlpha(layer, 0x663, 0, colX + optionIconX[4], iconY, alpha);
+                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, 0x663, 0);
                 if (self->flags[i] & 0x10) {
-                    Draw2D_SpriteAlpha(layer, 0x664, 0, colX + optionMarkX[4], markY, alpha);
+                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[4], markY, alpha, 0x664, 0);
                 }
             } else {
-                Draw2D_SpriteAlpha(layer, 0x65E, 0, colX + optionIconX[4], iconY, alpha);
+                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, 0x65E, 0);
             }
         } else {
-            Draw2D_SpriteAlpha(layer, 0x680, 0, lbl_806D84D4 + colX, lineY, alpha);
+            Draw2D_SpriteAlpha(layer, lbl_806D84D4 + colX, lineY, alpha, 0x680, 0);
         }
     }
 }
@@ -1026,7 +995,7 @@ extern "C" void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, 
                 }
             }
         }
-        Draw2D_SpriteAlpha(layer, id, 0, px, py, alpha);
+        Draw2D_SpriteAlpha(layer, px, py, alpha, id, 0);
     }
     if (isJapanese() == 1) {
         float rowY;
@@ -1070,14 +1039,13 @@ extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float
         px = 60.0f + (120.0f * (float)i + bx);
         DrawSpriteScaled(layer, 0x7db, px, by, 0.85f, alpha);
         if (self->time[i] > 0.0f) {
-            Draw2D_SpriteAlpha(layer, 0x7dc, 0, px - 14.0f, by - 52.0f, alpha);
-            Draw2D_SpriteAlpha(layer, i + 0x7dd, 0, 33.0f + px, by - 52.0f, alpha);
+            Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, 0x7dc, 0);
+            Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + 0x7dd, 0);
             DrawSpriteScaled(layer, self->course[i] + 0x76c, px - 1.0f, by - 15.0f, 0.5f, alpha);
             if (self->kind[i] == 2) {
                 DrawSpriteScaled(layer, 0x7b0, 30.0f + px, by - 5.0f, 0.4f, alpha);
             }
-            alt::Draw2D_SpriteAlpha(layer, px - 1.0f,
-                        15.0f + by, alpha, 0x7e4 + self->course[i] * 2 + self->mode[i], 0);
+            Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha, 0x7e4 + self->course[i] * 2 + self->mode[i], 0);
             if (self->isNew[i] != 0) {
                 if (isJapanese() == 1) {
                     Draw2D_TextF0Alpha(layer, GetTextureByIdAndLang(0x39, -1), px - 28.0f, 32.0f + by,
@@ -1090,8 +1058,7 @@ extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float
             dy = 48.0f + by;
             px -= 32.0f;
             for (j = 0; j < 8; j++) {
-                Draw2D_SpriteAlpha(layer, Time_GetClockDigit(7 - j, self->time[i]) + 0x1ecd, 0, 10.0f * (float)j + px, dy,
-                            alpha);
+                Draw2D_SpriteAlpha(layer, 10.0f * (float)j + px, dy, alpha, Time_GetClockDigit(7 - j, self->time[i]) + 0x1ecd, 0);
             }
         } else {
             Draw2D_TextF0Alpha(layer, lbl_806D8438, px - 6.0f, by - 8.0f, alpha);
@@ -1245,8 +1212,8 @@ void clCSSceneCardBrowse::Update()
             }
         }
     }
-    Draw2D_Sprite(0, 0x640, 0, lbl_806D83A0, lbl_806D83A4);
-    Draw2D_Sprite(0, 0x63f, 0, lbl_806D83A8, lbl_806D83AC);
+    Draw2D_Sprite(0, lbl_806D83A0, lbl_806D83A4, 0x640, 0);
+    Draw2D_Sprite(0, lbl_806D83A8, lbl_806D83AC, 0x63f, 0);
     ((DrawObj *)panel)->v10();
     ((DrawObj *)panel2)->v10();
     ((Widget *)badge)->Update();
@@ -1273,7 +1240,7 @@ void clCSSceneCardBrowse::Update()
         timer += lbl_806D83B0;
         t = timer / lbl_806D83B8;
         DrawPage((OptionMenu *)this, nextPage, 1, lbl_806D8394, lbl_806D8394, t);
-        Draw2D_Sprite(1, 0x63f, 0, lbl_806D83A8 - lbl_806D83BC * t, lbl_806D83AC);
+        Draw2D_Sprite(1, lbl_806D83A8 - lbl_806D83BC * t, lbl_806D83AC, 0x63f, 0);
         DrawPage((OptionMenu *)this, mode, 2, lbl_806D83C0 * t, lbl_806D8394, lbl_806D83B0);
         if (timer >= lbl_806D83B8) {
             mode = nextPage;

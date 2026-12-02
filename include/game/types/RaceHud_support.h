@@ -181,30 +181,9 @@ void fn_8013CA04(void *m);
 void fn_8013CA70(void *m);
 void __ct__13clCSKartModelFiUc(void *m, int kart, int flag);
 void Draw2D_WTextF0(int layer, const unsigned short *s, float x, float y, ...);
-#ifdef __MWERKS__
-void Draw2D_SpriteRGBA(int layer, int id, int flag, float x, float y, float r, float g, float b, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteRGBA(int, int, float, float, float, float, float, float, int);
-static inline void fn_80169468_Reordered(int layer, int id, int flag, float x, float y, float r, float g, float b, float a) { Draw2D_SpriteRGBA(layer, id, x, y, r, g, b, a, flag); }
-#define Draw2D_SpriteRGBA fn_80169468_Reordered
-#endif
-#ifdef __MWERKS__
-void Draw2D_SpriteScaled(int layer, int id, int flag, float x, float y, float sx, float sy);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_SpriteScaled(int, int, float, float, float, float, int);
-static inline void fn_801697C0_Reordered(int layer, int id, int flag, float x, float y, float sx, float sy) { Draw2D_SpriteScaled(layer, id, x, y, sx, sy, flag); }
-#define Draw2D_SpriteScaled fn_801697C0_Reordered
-#endif
-#ifdef __MWERKS__
-void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Draw2D_Sprite(int, int, float, float, int);
-static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { Draw2D_Sprite(layer, id, x, y, flag); }
-#define Draw2D_Sprite fn_801698B4_Reordered
-#endif
+void Draw2D_SpriteRGBA(int layer, float x, float y, float r, float g, float b, float a, int id, int flag);
+void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
+void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 float fn_80186960(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float lbl_806D6DE4;
@@ -332,7 +311,7 @@ float *fn_8013BEC8(int a);
 extern void fn_8013C26C();
 extern void Draw2D_TextF1RGBA();
 void Draw2D_TextF1Alpha(void *obj, const char *s, float x, float y, float a, ...);
-void Draw2D_SpriteAlpha(void *obj, int id, int flag, float x, float y, float a);
+void Draw2D_SpriteAlpha(void *obj, float x, float y, float a, int id, int flag);
 extern void TexMgr_SetScale();
 const char *Item_GetLocalizedName(int item);
 extern const float lbl_806D7E58;
