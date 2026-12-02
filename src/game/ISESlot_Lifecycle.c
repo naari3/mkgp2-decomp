@@ -34,16 +34,16 @@
  */
 
 typedef struct ISESlot {
-    float field_0x00;      /* +0x00 */
+    float timer;      /* +0x00 */
     unsigned char active;  /* +0x04 */
     unsigned char pending; /* +0x05 */
     unsigned char pad_0x06[2];
     int state;             /* +0x08 */
-    int field_0x0c;        /* +0x0C */
-    int field_0x10;        /* +0x10 */
+    int subState;        /* +0x0C */
+    int kartIdx;        /* +0x10 */
     int typeId;            /* +0x14 */
     void *boundItem;       /* +0x18 */
-    int field_0x1c;        /* +0x1C */
+    int pairParam;        /* +0x1C */
     void *ctxSlot;         /* +0x20 */
 } ISESlot; /* size 0x24 */
 
@@ -90,14 +90,14 @@ int ISESlot_Init(ISESlot *self, int a, int mode, int b, int type) {
     } else {
         self->ctxSlot = 0;
     }
-    self->field_0x1c = a;
-    self->field_0x10 = b;
+    self->pairParam = a;
+    self->kartIdx = b;
     self->typeId = type;
-    self->field_0x00 = 0.0f;
+    self->timer = 0.0f;
     self->pending = 0;
     self->state = 5;
     self->active = 1;
-    self->field_0x0c = 0;
+    self->subState = 0;
     return 1;
 }
 
@@ -121,8 +121,8 @@ void *ISESlot_Dtor(ISESlot *self, short freeFlag) {
 
 #pragma exceptions off
 void ISESlot_Construct(ISESlot *self) {
-    self->field_0x1c = 0;
-    self->field_0x10 = 0;
+    self->pairParam = 0;
+    self->kartIdx = 0;
     self->boundItem = 0;
     self->active = 0;
 }

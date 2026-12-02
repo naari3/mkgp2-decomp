@@ -48,22 +48,22 @@ int ISESlot_FrameUpdate(ISESlot *self) {
     if (self->active == 0) {
         return 0;
     }
-    switch (self->field_0x0c) {
+    switch (self->subState) {
     case 0:
         ItemSpawner_TimedRemapAndSpawn(self);
         break;
     case 1:
         if (self->pending != 0) {
-            self->field_0x00 = lbl_806D26C8;
+            self->timer = lbl_806D26C8;
             if (self->typeId == 0x12) {
                 if (self->item != 0) {
                     ItemObject_SetByte18c(self->item, 2);
                 }
                 self->item = ItemObject_SpawnWithAlias(0x45, 0xFF);
-                ItemObject_SetPair180(self->item, self->field_0x10, self->field_0x1c);
+                ItemObject_SetPair180(self->item, self->kartIdx, self->pairParam);
             } else {
                 ISE_ScaleColumnDirectionByMagnitude(
-                    RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->field_0x10),
+                    RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
                     self->ctxSlot, &vec, lbl_806D26CC);
                 if (self->state == 6) {
                     vec.x *= lbl_806D26D0;
@@ -75,7 +75,7 @@ int ISESlot_FrameUpdate(ISESlot *self) {
                 ItemObject_SetByte18c(self->item, 1);
                 self->item = 0;
                 self->active = 0;
-                self->field_0x0c += 1;
+                self->subState += 1;
             }
         }
         break;
