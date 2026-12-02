@@ -9,7 +9,7 @@ extern void fn_800AF4F8(unsigned char *self);
 
 typedef struct RingWork {
     unsigned char pad[0x10];
-    unsigned char *kids[2];
+    DrawEffect *kids[2];
 } RingWork;
 
 void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
@@ -23,13 +23,13 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
     switch (self->state) {
     case 0:
         for (i = 0; i < 2; i++) {
-            work->kids[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            work->kids[i] = (DrawEffect *)DrawEffect_SpawnDirect(fn_800AF4F8);
             if (work->kids[i] != 0) {
-                VfxSlot_BindResourceEx(SLOT(work->kids[i]), 0x8B, 0);
-                *(float *)(work->kids[i] + 0x2C) = alpha[i];
-                *(float *)(work->kids[i] + 0xB0) = scale[i];
-                VfxSlot_SetScaleUniform(SLOT(work->kids[i]),
-                                        *(float *)(work->kids[i] + 0xB0));
+                VfxSlot_BindResourceEx(&work->kids[i]->slot, 0x8B, 0);
+                work->kids[i]->slot.alpha = alpha[i];
+                work->kids[i]->scale = scale[i];
+                VfxSlot_SetScaleUniform(&work->kids[i]->slot,
+                                        work->kids[i]->scale);
             }
         }
         self->state++;
@@ -43,9 +43,9 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
             Vec p;
             Vec3_Subtract_DestFirst(&d, &self->pos, (Vec *)(lbl_805DF3D0 + 0x80));
             Vec3_Scale(&d, &d, dist[i] * (1.0f / Vec3_Magnitude_Wrapper(&d)));
-            Vec3_Add_DestFirst(V_(work->kids[i], 0x8C), &self->pos, &d);
-            p = *V_(work->kids[i], 0x8C);
-            VfxSlot_SetPositionFromVec(SLOT(work->kids[i]), &p);
+            Vec3_Add_DestFirst(&work->kids[i]->pos, &self->pos, &d);
+            p = work->kids[i]->pos;
+            VfxSlot_SetPositionFromVec(&work->kids[i]->slot, &p);
         }
     }
 }
