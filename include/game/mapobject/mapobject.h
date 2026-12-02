@@ -25,7 +25,9 @@ struct HSD_JObj {
 class clNormal3D {
 public:
     clNormal3D(const void *desc, int flags);
-    char pad[0x5C];
+    char pad[0x24];
+    void *archive;  /* 0x24: the loaded archive (Archive_GetCurrent) */
+    char pad28[0x34];
 };
 
 extern "C" {

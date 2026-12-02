@@ -1240,8 +1240,8 @@ extern "C++" int fn_8017D660(int event, int unused, unsigned int item, int unuse
             break;
         case 11: fn_801814C8(); break;
         case 3:
-            if (lbl_806D1620 && *(void **)((char *)lbl_806D1620 + 0x24)) {
-                void *archive = Archive_GetCurrent(*(void **)((char *)lbl_806D1620 + 0x24));
+            if (lbl_806D1620 && lbl_806D1620->archive) {
+                void *archive = Archive_GetCurrent(lbl_806D1620->archive);
                 void *menu = fn_80180670(base + 0x798, 0);
                 if (menu) {
                     lbl_806D162C = 1;
@@ -1269,8 +1269,8 @@ extern "C++" int fn_8017D660(int event, int unused, unsigned int item, int unuse
     case 1:
         switch (lbl_806D162C) {
         case 1:
-            if (lbl_806D1620 && *(void **)((char *)lbl_806D1620 + 0x24)) {
-                void *archive = Archive_GetCurrent(*(void **)((char *)lbl_806D1620 + 0x24));
+            if (lbl_806D1620 && lbl_806D1620->archive) {
+                void *archive = Archive_GetCurrent(lbl_806D1620->archive);
                 if (selection == 0) {
                     for (int i = 1; ; i++) {
                         const char *name = HSD_ArchiveGetPublicName(archive, i - 1);
