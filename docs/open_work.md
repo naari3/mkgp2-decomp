@@ -239,6 +239,13 @@ Tried without result this round:
   order but makes the vtable global and moves it in .data.
 - BattleContinueScene: the VHolder<Panel> explicit specialization was not
   needed (removed, 151505398).
+- amnet_priv.h TraceAdd integer accumulate: `&tbl[n & 7]`, `tbl + (n & 7)`,
+  `(n & 7)[tbl]`, the byte-pointer sum, the cast of the reversed integer sum:
+  all fail (header test: delete the users' .o files, the build has no header
+  dependencies).
+- resultscene_shared.h RSDetail_Layout volatile reads: the plain call with
+  `*fn_80146000(&d->bufs, 0)`, with RSDetail_GetLabel inline, or through a
+  `label` temporary: all fail.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
