@@ -2875,8 +2875,15 @@ says the file is `extlib.cpp`, so the seven units became
   `tools/reorder_data.py` got an `_align8` list for that (fakematch, like
   `_align4`).
 - Weak class data in non-deferred mode comes after the TU's own data, so
-  `.data` and `.rodata` also need `data_order.json` entries, and the
-  functions `text_order.json` (the weak dtor first).
+  `.data` and `.rodata` also need `data_order.json` entries (still
+  FAKEMATCH: globals, function-local statics and `-inline deferred` all put
+  the table after `GXChannel_PushChannelColors_data_803FE0E0`).
+- Text order is natural (text_order/extab_order entries removed later the
+  same day): the user calls the destructor virtually,
+  `p->~clSceneInterface()`, not qualified; then the weak destructor is
+  generated right after the user instead of at the end of the file. The
+  user is under `#pragma exceptions off`, else it gets an extab entry the
+  target lacks (+32 bytes in the link).
 
 ### clTestMode (landed 2026-12-01)
 

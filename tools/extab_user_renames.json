@@ -41,7 +41,7 @@
     "__dt__16clSceneInterfaceFv": "dtor_8007D0D4",
     "__vt__16clSceneInterface": "lbl_803FE0C8",
     "__RTTI__16clSceneInterface": "lbl_806CEF98",
-    "@302": "lbl_80311C50"
+    "@304": "lbl_80311C50"
   },
   "src/game/clYokome.cpp": {
     "__vt__8clYokome": "JobRunnerMode_vtable_804EC7F4",

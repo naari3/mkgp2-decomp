@@ -11,11 +11,16 @@
  * clSceneInterface table (0x803FE0C8, the copy mwld kept for the whole game),
  * its record and name, and its destructor first in .text, so something here
  * used the class. The linker dead-stripped that user; this stands in for it.
+ * The virtual (unqualified) destructor call makes the compiler emit the weak
+ * destructor right after it, as in the target; without exceptions so that
+ * it has no extab entry, which the target does not have either.
  */
+#pragma exceptions off
 void SceneInterfaceUser(clSceneInterface *p)
 {
-    p->clSceneInterface::~clSceneInterface();
+    p->~clSceneInterface();
 }
+#pragma exceptions reset
 
 extern "C" {
 

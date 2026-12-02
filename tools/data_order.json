@@ -7,7 +7,7 @@
   "src/game/extlib.cpp": {
     "_align8": ["id2"],
     ".data": ["lbl_803FE0C8", "GXChannel_PushChannelColors_data_803FE0E0"],
-    ".rodata": ["lbl_80311C50", "id2", "@181", "@182"]
+    ".rodata": ["lbl_80311C50", "id2", "@183", "@184"]
   },
   "src/game/clYokome.cpp": {
     ".rodata": ["lbl_803C2D90", "lbl_803C2D9C", "rodata_803C2DA8", "lbl_803C2DE8", "lbl_803C2E04", "lbl_803C2E20", "lbl_803C2E34"]

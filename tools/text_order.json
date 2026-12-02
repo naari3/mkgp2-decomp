@@ -1,13 +1,4 @@
 {
-  "src/game/extlib.cpp": [
-    "dtor_8007D0D4",
-    "GXChannel_PushTransform",
-    "GXChannel_PushChannelColors",
-    "GXChannel_Unbind",
-    "GXChannel_Bind",
-    "dtor_8007D9C4",
-    "GXChannel_Init"
-  ],
   "src/game/STLContainer.cpp": [
     "ClStrPcb_Dtor",
     "ClStrPcb_Mid_Dtor",
