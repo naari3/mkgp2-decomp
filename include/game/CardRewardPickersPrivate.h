@@ -6,10 +6,7 @@
  * player does not own yet, in a shuffled order.
  */
 
-extern "C" {
-#include "game/CardLoadShadowPrivate.h"
-}
-typedef CardPlayerSnapshot PlayerData;
+#include "game/types/PlayerData.h"
 
 struct ItemList {
     const int *items;

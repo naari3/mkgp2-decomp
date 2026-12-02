@@ -1,9 +1,6 @@
 #ifndef GAME_COMMON_REWARD_PICKER_PRIVATE_H
 #define GAME_COMMON_REWARD_PICKER_PRIVATE_H
-extern "C" {
-#include "game/CardLoadShadowPrivate.h"
-}
-typedef CardPlayerSnapshot PlayerData;
+#include "game/types/PlayerData.h"
 extern "C" {
 extern PlayerData g_playerData;
 extern int lbl_806D02E4;

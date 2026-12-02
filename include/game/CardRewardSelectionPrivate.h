@@ -4,10 +4,7 @@
 /* This TU defines the mutable reward tables in .data. The earlier picker
  * header declares const external views of those tables, so share the canonical
  * snapshot type here and mirror its small inline helpers. */
-extern "C" {
-#include "game/CardLoadShadowPrivate.h"
-}
-typedef CardPlayerSnapshot PlayerData;
+#include "game/types/PlayerData.h"
 
 extern "C" {
 extern PlayerData g_playerData;
