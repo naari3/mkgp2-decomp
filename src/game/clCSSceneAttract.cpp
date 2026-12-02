@@ -90,28 +90,6 @@ public:
 
 struct ObjListSet;
 
-struct CoursePanel {
-    void *vt;
-    int state;
-    float t;
-    float alpha;
-    int mode;
-    void *obj14;
-    SceneCam *cam;
-    void *lobjs;
-    void *obj20;
-    unsigned char active;
-    char pad25[3];
-    int phase;
-    float phaseT;
-    float blink;
-    VObjD *objs[2];
-    void *jobjs[2];
-    unsigned char hidden[2];
-    char pad46[2];
-    void *obj48;
-    ObjListSet *obj4C;
-};
 
 
 #include "game/types/NamCamObj.h"
@@ -124,23 +102,11 @@ struct GXColorB {
 
 #include "game/types/Vec3f.h"
 
-struct CamVecs {
-    Vec3f eye;
-    Vec3f up;
-    Vec3f target;
-};
 
 #include "game/types/WGPipe.h"
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
-class VObjE {
-public:
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-};
 
 struct AttractEntry {
     int f0;
@@ -148,42 +114,16 @@ struct AttractEntry {
     unsigned char on;
 };
 
-struct AttractPanel {
-    void *vt;
-    unsigned char done;
-    char pad5[3];
-    VObjE *obj;
-    int idx;
-    char pad10[0x18];
-    float t;
-    int blink;
-};
-
-
-
-
-union ColWord {
-    unsigned int w;
-    struct {
-        BITFIELDS2(unsigned int rgb:24, unsigned int a:8)
-    } f;
-};
 
 
 
 
 
-class VObjC {
-public:
-    virtual void v8();
-    virtual void vC();
-};
 
-struct DemoPanel {
-    void *vt;
-    int f4;
-    VObjC *f8;
-};
+
+
+
+
 
 
 
@@ -794,42 +734,7 @@ struct CourseItemEvent {
     unsigned char set;
 };
 
-struct CourseCamKey {
-    float time;
-    int phase;
-};
 
-struct CourseScene {
-    void *vt;
-    int variant;
-    int state;
-    float t;
-    float alpha;
-    void *obj14;
-    SceneCam *cam;
-    void *lobjs;
-    void *obj20;
-    CourseSprTrack *tracks;
-    unsigned char bgmOn;
-    unsigned char active;
-    char pad2A[2];
-    unsigned int keyIdx;
-    float keyT;
-    void *drivers[6];
-    void *effects[6];
-    float mtx[6][3][4];
-    void *jobjs[6];
-    unsigned char hidden[6];
-    char pad1A2[2];
-    int color;
-    CourseFx *obj1A8;
-    void *obj1AC;
-    unsigned char on1B0;
-    char pad1B1[3];
-    VObjPair *pair;
-    ObjListSet *list;
-    void *arr;
-};
 
 struct SetLLink {
     struct SetLNode *prev;
@@ -2099,10 +2004,6 @@ public:
     VObjModel(const char *name, int a);
 };
 
-struct RacePartKart {
-    int id;
-    int pad[2];
-};
 
 static inline int RaceRefDec(HsdObj *o) {
     int ret = o->ref == (unsigned short)-1;
@@ -2223,12 +2124,6 @@ static inline void CamAnim_Tick(CourseCamAnim *c) {
 }
 
 
-struct RaceKartDesc {
-    int character;
-    const void *joint;
-    unsigned char enabled;
-    char pad9[3];
-};
 
 class RaceInputManager {
 public:

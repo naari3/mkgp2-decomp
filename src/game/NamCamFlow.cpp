@@ -486,10 +486,9 @@ void clEzNamCam2::Update() {
 #undef self
 
 void clEzNamCam2::Draw() {
-    NamCamFlow *self = (NamCamFlow *)this;
-    if (!self->finished) {
+    if (!done) {
         SpriteHandle_DrawSingleLayer(0);
-        if (self->camera == 1) NamCamImage_Draw(self->capture->image.p);
+        if (camera == 1) NamCamImage_Draw(capture.p->image.p);
         SpriteHandle_DrawAllLayersThunk2();
     }
 }
