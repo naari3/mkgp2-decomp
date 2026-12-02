@@ -88,7 +88,8 @@ struct KartDriver {
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1 */
     /* 0x294 */ unsigned char pad_294[0x8];
     /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
-    /* 0x2A0 */ unsigned char pad_2A0[0x11];
+    /* 0x2A0 */ unsigned char pad_2A0[0x10];
+    /* 0x2B0 */ unsigned char a2B0;  /* 1: KartMovement_CanReceiveItem refuses every item */
     /* 0x2B1 */ unsigned char noItems;
     /* 0x2B2 */ unsigned char pad_2B2[0x6];
     /* 0x2B8 */ unsigned char goalReached;

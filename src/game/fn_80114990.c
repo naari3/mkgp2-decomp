@@ -2,6 +2,9 @@
 #include "game/types/ItemObject.h"
 #include "game/types/LauncherItemWork.h"
 #include "game/types/Vec.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/ItemEffectBusPrivate.h"
 
 extern void AnimState_SetGlobalScale(void *anim, float s);
 extern void AnimState_SetEnabledTimers(void *anim, float t);
@@ -70,8 +73,7 @@ extern char lbl_80332498[];
 extern char lbl_803324AC[];
 extern Vec lbl_80421F20[];
 
-#define SU(o) (*(unsigned int *)(sub + (o)))
-#define KART_FLAGS(k) (*(unsigned long long *)(*(unsigned char **)((unsigned char *)(k) + 0x304) + 0x10))
+#define KART_FLAGS(k) ((k)->itemBus->mask)
 
 /* Places an effect's matrix so that its origin sits on the named joint of self. */
 static inline void PlaceAtJoint(unsigned char *fx, ItemObject *self, char *name)
@@ -245,14 +247,14 @@ void fn_80114990(ItemObject *self, LauncherItemWork *sub)
             JointByName_GetWorldPosition(&it->position, &self->sprite, lbl_80332498);
             it->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
             it->rotation.y = BuildOrientationFromYaw(it->rotation.y + sub->swing);
-            *(void **)(it->work + 0x94) = sub->owner;
-            *(void **)(it->work + 0x98) = sub->driver;
-            *(void **)(it->work + 0x7C) = sub->target;
+            ((ItemWorkCommon *)it->work)->owner = sub->owner;
+            ((ItemWorkCommon *)it->work)->driver = sub->driver;
+            ((ItemWorkCommon *)it->work)->homing = sub->target;
         }
         if (self->sprite.animated) {
             it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
             PlaceAtJoint((unsigned char *)it, self, lbl_80332498);
-            *(void **)((unsigned char *)it + 0x11C) = sub->driver;
+            ((DrawEffect *)it)->driver = sub->driver;
             KartBurstShard_SpawnSet((unsigned char *)it);
         }
         SoundMgr_PlaySE_Positional(0xD0, self->position, 0);
