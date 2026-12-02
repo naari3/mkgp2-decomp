@@ -9834,200 +9834,199 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct InputPlayer_p29 {
-virtual void v0_p29();
-virtual void v1_p29();
-virtual float v2_p29();
-virtual void v3_p29();
-virtual float StickRight_p29();
-virtual float StickLeft_p29();
-virtual unsigned char Pressed_p29(int mask_p29);
-virtual unsigned char Held_p29(int mask_p29);
+struct InputPlayer {
+    virtual void v0();
+    virtual void v1();
+    virtual float v2();
+    virtual void v3();
+    virtual float StickRight();
+    virtual float StickLeft();
+    virtual unsigned char Pressed(int mask);
+    virtual unsigned char Held(int mask);
 };
-struct MenuItem_p29 {
-int x_p29;
-int y_p29;
-const char *text_p29;
+struct MenuItem {
+    int x;
+    int y;
+    const char *text;
 };
-struct TestPage_p29 {
-unsigned char pad_0_p29[8];
-int blink_p29;
-unsigned char pad_C_p29[4];
-int next_p29;
-unsigned char pad_14_p29[4];
-int cursor_p29;
-int sub_p29;
-unsigned char pad_20_p29[0x14];
-int variant_p29;
-unsigned char pad_38_p29[0x238];
-void *text_p29;
-void *data_p29;
+struct TestPage {
+    unsigned char pad_0[8];
+    int blink;
+    unsigned char pad_C[4];
+    int next;
+    unsigned char pad_14[4];
+    int cursor;
+    int sub;
+    unsigned char pad_20[0x14];
+    int variant;
+    unsigned char pad_38[0x238];
+    void *text;
+    void *data;
 };
-extern "C"{
-extern char lbl_8030E598_p29[];
-void *GetInputManager_p29(void);
-InputPlayer_p29 *InputMgr_GetPlayer_p29(void *, int);
-void DrawText_p29(void *ctx_p29, int x_p29, int y_p29, int color_p29, float scale_p29, const char *fmt_p29, ...);
+extern "C" {
+extern char lbl_8030E598[];
+void *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(void *, int);
+void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_p29(TestPage_p29 *self_p29, MenuItem_p29 *it_p29, int sel_p29)
+static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
-int i_p29;
-for (i_p29 = 0; it_p29[i_p29].text_p29 != 0; i_p29++) {
-if (i_p29 != sel_p29 || self_p29->blink_p29 <= 0x1E) {
-if (self_p29->text_p29 != 0) {
-DrawText_p29(self_p29->text_p29, it_p29[i_p29].x_p29 * 14, it_p29[i_p29].y_p29 * 24, 7, 1.0f, it_p29[i_p29].text_p29);
+    int i;
+    for (i = 0; it[i].text != 0; i++) {
+        if (i != sel || self->blink <= 0x1E) {
+            if (self->text != 0) {
+                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
+            }
+        }
+    }
 }
-}
-}
-}
-struct HandleCalib_p29 {
-unsigned char pad_0_p29[0x34];
-int steer_p29;
-int pos_p29;
-int brake_p29;
-int accel_p29;
+struct HandleCalib {
+    unsigned char pad_0[0x34];
+    int steer;
+    int pos;
+    int brake;
+    int accel;
 };
-struct SwitchTestPage_p29 {
-unsigned char pad_0_p29[0x10];
-int next_p29;
-unsigned char pad_14_p29[0x14];
-int coins_p29;
-unsigned char pad_2C_p29[0x10];
-int flash_p29;
-unsigned int lastCoin_p29;
-int steer_p29;
-int brake_p29;
-int accel_p29;
-unsigned char pad_50_p29[0x220];
-void *text_p29;
-HandleCalib_p29 *calib_p29;
+struct SwitchTestPage {
+    unsigned char pad_0[0x10];
+    int next;
+    unsigned char pad_14[0x14];
+    int coins;
+    unsigned char pad_2C[0x10];
+    int flash;
+    unsigned int lastCoin;
+    int steer;
+    int brake;
+    int accel;
+    unsigned char pad_50[0x220];
+    void *text;
+    HandleCalib *calib;
 };
-extern "C"{
-extern unsigned short g_jvsOperatorBits_p29[16];
+extern "C" {
+extern unsigned short g_jvsOperatorBits[16];
 
-extern const char lbl_80310BF4_p29[];
-extern const char lbl_806D2D94_p29[4];
-extern const char lbl_806D2DAC_p29[3];
-extern const char lbl_806D2DCC_p29[3];
-extern const char lbl_806D2E50_p29[4];
-extern const char lbl_806D2E54_p29[6];
-extern const char lbl_806D2E5C_p29[4];
-void MonitorTest_Page_p29(SwitchTestPage_p29 *self_p29, int phase_p29, int arg_p29);
+extern const char SwitchTest_Page_rodata_80310BF4[];
+extern const char lbl_806D2D94[4];
+extern const char lbl_806D2DAC[3];
+extern const char lbl_806D2DCC[3];
+extern const char lbl_806D2E50[4];
+extern const char lbl_806D2E54[6];
+extern const char lbl_806D2E5C[4];
+void MonitorTest_Page_p29(SwitchTestPage *self, int phase, int arg);
 }
-static inline void SwitchTest_DrawItems_p29(TestPage_p29 *self_p29, MenuItem_p29 *it_p29, int sel_p29)
+static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
-int i_p29;
-for (i_p29 = 0; it_p29->text_p29 != 0; it_p29++, i_p29++) {
-if (i_p29 != sel_p29 || self_p29->blink_p29 <= 0x1E) {
-if (self_p29->text_p29 != 0) {
-DrawText_p29(self_p29->text_p29, it_p29->x_p29 * 14, it_p29->y_p29 * 24, 7, 1.0f, it_p29->text_p29);
-}
-}
-}
+    int i;
+    for (i = 0; it->text != 0; it++, i++) {
+        if (i != sel || self->blink <= 0x1E) {
+            if (self->text != 0) {
+                DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
+            }
+        }
+    }
 }
 
 #pragma exceptions on
 
-
+/* fakematch (permuter): propagation off and the accelerator reading kept in
+ * `phase`. natural: a separate local with propagation on; that reorders the
+ * register use of the three pedal readings. */
 #pragma push
-
-
 #pragma opt_propagation off
 
-extern "C"int SwitchTest_Page(SwitchTestPage_p29 *self_p29, int phase_p29)
+extern "C" int SwitchTest_Page(SwitchTestPage *self, int phase)
 {
-InputPlayer_p29 *pl_p29;
-unsigned short coin_p29 = g_jvsOperatorBits_p29[12];
-int steer_p29;
-int brake_p29;
-int ac_p29;
-if (phase_p29 == 0) {
-self_p29->steer_p29 = self_p29->calib_p29->steer_p29;
-self_p29->accel_p29 = self_p29->calib_p29->accel_p29;
-self_p29->brake_p29 = self_p29->calib_p29->brake_p29;
-self_p29->lastCoin_p29 = coin_p29;
-self_p29->coins_p29 = 0;
-self_p29->flash_p29 = 0;
-}
-if (phase_p29 == 1) {
-pl_p29 = InputMgr_GetPlayer_p29(GetInputManager_p29(), 0);
-if (coin_p29 == self_p29->lastCoin_p29 + 1) {
-self_p29->lastCoin_p29 = coin_p29;
-self_p29->coins_p29 = (self_p29->coins_p29 + 1) % 1000;
-self_p29->flash_p29 = 16;
-}
-if (self_p29->flash_p29 > 0) {
-self_p29->flash_p29--;
-}
-if (pl_p29->Held_p29(0x1000) && pl_p29->Held_p29(0x800)) {
-self_p29->next_p29 = 2;
-MonitorTest_Page_p29(self_p29, 0, 1);
-}
-}
-if (phase_p29 == 2) {
-pl_p29 = InputMgr_GetPlayer_p29(GetInputManager_p29(), 0);
-steer_p29 = g_jvsOperatorBits_p29[4] - self_p29->steer_p29;
-phase_p29 = g_jvsOperatorBits_p29[5] - self_p29->accel_p29;
-brake_p29 = g_jvsOperatorBits_p29[6] - self_p29->brake_p29;
-if (phase_p29 < 0) {
-phase_p29 = 0;
-}
-if (brake_p29 < 0) {
-brake_p29 = 0;
-}
-steer_p29 = steer_p29 / 64;
-ac_p29 = phase_p29 / 64;
-brake_p29 = brake_p29 / 64;
-if (self_p29->text_p29 != 0) {
-DrawText_p29(self_p29->text_p29, 0x134, 0x48, 4, 1.0f, lbl_806D2E50_p29);
-if (self_p29->flash_p29 != 0) {
-DrawText_p29(self_p29->text_p29, 0x15E, 0x78, 4, 1.0f, lbl_806D2DCC_p29, self_p29->coins_p29);
-} else {
-DrawText_p29(self_p29->text_p29, 0x15E, 0x78, 7, 1.0f, lbl_806D2DCC_p29, self_p29->coins_p29);
-}
-if (pl_p29->Held_p29(0x800)) {
-DrawText_p29(self_p29->text_p29, 0x15E, 0x90, 4, 1.0f, lbl_806D2DAC_p29);
-} else {
-DrawText_p29(self_p29->text_p29, 0x15E, 0x90, 7, 1.0f, lbl_806D2D94_p29);
-}
-if (pl_p29->Held_p29(0x1000)) {
-DrawText_p29(self_p29->text_p29, 0x15E, 0xA8, 4, 1.0f, lbl_806D2DAC_p29);
-} else {
-DrawText_p29(self_p29->text_p29, 0x15E, 0xA8, 7, 1.0f, lbl_806D2D94_p29);
-}
-DrawText_p29(self_p29->text_p29, 0x15E, 0xC0, 7, 1.0f, lbl_806D2DCC_p29, steer_p29);
-if (steer_p29 >= 0x180) {
-DrawText_p29(self_p29->text_p29, 0x1B2, 0xC0, 2, 1.0f, lbl_80310BF4_p29);
-}
-if (steer_p29 <= -0x180) {
-DrawText_p29(self_p29->text_p29, 0x1B2, 0xC0, 2, 1.0f, lbl_806D2E54_p29);
-}
-DrawText_p29(self_p29->text_p29, 0x15E, 0xD8, 7, 1.0f, lbl_806D2DCC_p29, ac_p29);
-if (ac_p29 >= 0x140) {
-DrawText_p29(self_p29->text_p29, 0x1B2, 0xD8, 2, 1.0f, lbl_806D2E5C_p29);
-}
-DrawText_p29(self_p29->text_p29, 0x15E, 0xF0, 7, 1.0f, lbl_806D2DCC_p29, brake_p29);
-if (brake_p29 >= 0x140) {
-DrawText_p29(self_p29->text_p29, 0x1B2, 0xF0, 2, 1.0f, lbl_806D2E5C_p29);
-}
-if (pl_p29->Held_p29(0x2000)) {
-DrawText_p29(self_p29->text_p29, 0x15E, 0x108, 4, 1.0f, lbl_806D2DAC_p29);
-} else {
-DrawText_p29(self_p29->text_p29, 0x15E, 0x108, 7, 1.0f, lbl_806D2D94_p29);
-}
-if (pl_p29->Held_p29(0x400)) {
-DrawText_p29(self_p29->text_p29, 0x15E, 0x120, 4, 1.0f, lbl_806D2DAC_p29);
-} else {
-DrawText_p29(self_p29->text_p29, 0x15E, 0x120, 7, 1.0f, lbl_806D2D94_p29);
-}
-}
-SwitchTest_DrawItems_p29((TestPage_p29 *)self_p29, (*(MenuItem_p29 (*)[])&SwitchTest_Page_data_803FC654), -1);
-}
-return 1;
+    InputPlayer *pl;
+    unsigned short coin = g_jvsOperatorBits[12];
+    int steer;
+    int brake;
+    int ac;
+    if (phase == 0) {
+        self->steer = self->calib->steer;
+        self->accel = self->calib->accel;
+        self->brake = self->calib->brake;
+        self->lastCoin = coin;
+        self->coins = 0;
+        self->flash = 0;
+    }
+    if (phase == 1) {
+        pl = InputMgr_GetPlayer(GetInputManager(), 0);
+        if (coin == self->lastCoin + 1) {
+            self->lastCoin = coin;
+            self->coins = (self->coins + 1) % 1000;
+            self->flash = 16;
+        }
+        if (self->flash > 0) {
+            self->flash--;
+        }
+        if (pl->Held(0x1000) && pl->Held(0x800)) {
+            self->next = 2;
+            MonitorTest_Page_p29(self, 0, 1);
+        }
+    }
+    if (phase == 2) {
+        pl = InputMgr_GetPlayer(GetInputManager(), 0);
+        steer = g_jvsOperatorBits[4] - self->steer;
+        phase = g_jvsOperatorBits[5] - self->accel;
+        brake = g_jvsOperatorBits[6] - self->brake;
+        if (phase < 0) {
+            phase = 0;
+        }
+        if (brake < 0) {
+            brake = 0;
+        }
+        steer = steer / 64;
+        ac = phase / 64;
+        brake = brake / 64;
+        if (self->text != 0) {
+            DrawText(self->text, 0x134, 0x48, 4, 1.0f, lbl_806D2E50);
+            if (self->flash != 0) {
+                DrawText(self->text, 0x15E, 0x78, 4, 1.0f, lbl_806D2DCC, self->coins);
+            } else {
+                DrawText(self->text, 0x15E, 0x78, 7, 1.0f, lbl_806D2DCC, self->coins);
+            }
+            if (pl->Held(0x800)) {
+                DrawText(self->text, 0x15E, 0x90, 4, 1.0f, lbl_806D2DAC);
+            } else {
+                DrawText(self->text, 0x15E, 0x90, 7, 1.0f, lbl_806D2D94);
+            }
+            if (pl->Held(0x1000)) {
+                DrawText(self->text, 0x15E, 0xA8, 4, 1.0f, lbl_806D2DAC);
+            } else {
+                DrawText(self->text, 0x15E, 0xA8, 7, 1.0f, lbl_806D2D94);
+            }
+            DrawText(self->text, 0x15E, 0xC0, 7, 1.0f, lbl_806D2DCC, steer);
+            if (steer >= 0x180) {
+                DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, SwitchTest_Page_rodata_80310BF4);
+            }
+            if (steer <= -0x180) {
+                DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, lbl_806D2E54);
+            }
+            DrawText(self->text, 0x15E, 0xD8, 7, 1.0f, lbl_806D2DCC, ac);
+            if (ac >= 0x140) {
+                DrawText(self->text, 0x1B2, 0xD8, 2, 1.0f, lbl_806D2E5C);
+            }
+            DrawText(self->text, 0x15E, 0xF0, 7, 1.0f, lbl_806D2DCC, brake);
+            if (brake >= 0x140) {
+                DrawText(self->text, 0x1B2, 0xF0, 2, 1.0f, lbl_806D2E5C);
+            }
+            if (pl->Held(0x2000)) {
+                DrawText(self->text, 0x15E, 0x108, 4, 1.0f, lbl_806D2DAC);
+            } else {
+                DrawText(self->text, 0x15E, 0x108, 7, 1.0f, lbl_806D2D94);
+            }
+            if (pl->Held(0x400)) {
+                DrawText(self->text, 0x15E, 0x120, 4, 1.0f, lbl_806D2DAC);
+            } else {
+                DrawText(self->text, 0x15E, 0x120, 7, 1.0f, lbl_806D2D94);
+            }
+        }
+        SwitchTest_DrawItems((TestPage *)self, (*(MenuItem(*)[]) & SwitchTest_Page_data_803FC654), -1);
+    }
+    return 1;
 }
 
 #pragma pop
-
 
 #pragma exceptions reset
 #pragma cplusplus reset
