@@ -151,89 +151,89 @@ C_REGION_END
 #pragma cplusplus on
 void *operator new(size_t);
 void operator delete(void *) throw();
-struct SceneBase_p17 {
-virtual ~SceneBase_p17() {}
-virtual void Destroy_p17();
-virtual void Update_p17();
-virtual void Draw_p17();
-bool done_p17;
-SceneBase_p17() : done_p17(false) {}
+struct SceneBase {
+virtual ~SceneBase() {}
+virtual void Destroy();
+virtual void Update();
+virtual void Draw();
+bool done;
+SceneBase() : done(false) {}
 };
-struct MenuModeBase_p17 : SceneBase_p17 {
-virtual void _key_p17();
-int cup_p17, course_p17, variant_p17, round_p17, startAnim_p17, timer_p17, itemCount_p17, randomItem_p17;
-int role_p17, modeFlag_p17, items_p17[3], character_p17, kart_p17, mode_p17, roundIndex_p17, cc_p17, gate_p17;
-void *input_p17;
-int selection_p17;
-MenuModeBase_p17();
-~MenuModeBase_p17();
+struct MenuModeBase : SceneBase {
+virtual void _key();
+int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
+int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, gate;
+void *input;
+int selection;
+MenuModeBase();
+~MenuModeBase();
 };
-struct MenuWidget_p17 {
-char pad_p17[0x3c]; float x_p17, y_p17;
-MenuWidget_p17(int);
-void SetPosition_p17(float a_p17, float b_p17) { x_p17=a_p17; y_p17=b_p17; }
+struct MenuWidget {
+char pad[0x3c]; float x, y;
+MenuWidget(int);
+void SetPosition(float a, float b) { x=a; y=b; }
 };
-struct MenuScene_p17 : MenuModeBase_p17 {
-virtual void _key_p17();
-~MenuScene_p17();
-int state_p17, state2_p17;
-MenuWidget_p17 *widgets_p17[3];
-MenuScene_p17();
+struct MenuScene : MenuModeBase {
+virtual void _key();
+~MenuScene();
+int state, state2;
+MenuWidget *widgets[3];
+MenuScene();
 };
-struct GameModeBase_p17 {
-void *vt_p17;
-GameModeBase_p17();
-~GameModeBase_p17();
+struct GameModeBase {
+void *vt;
+GameModeBase();
+~GameModeBase();
 };
-struct MenuDisplay_p17 {
-char opaque_p17[0x1c];
-MenuDisplay_p17(int);
+struct MenuDisplay {
+char opaque[0x1c];
+MenuDisplay(int);
 };
-struct MenuMode_p17 : GameModeBase_p17 {
-MenuMode_p17();
-MenuModeBase_p17 *scene_p17;
-int cup_p17, course_p17, variant_p17, round_p17, startAnim_p17, timer_p17, itemCount_p17, randomItem_p17;
-int role_p17, modeFlag_p17, character_p17, kart_p17, menuId_p17, mode_p17, roundIndex_p17, gate_p17, selection_p17;
-MenuDisplay_p17 *display_p17;
+struct MenuMode : GameModeBase {
+MenuMode();
+MenuModeBase *scene;
+int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
+int role, modeFlag, character, kart, menuId, mode, roundIndex, gate, selection;
+MenuDisplay *display;
 };
 extern "C"{
-extern int g_cupId_p17, g_localPcbRole_p17, g_characterId_p17, g_gameMode_p17, g_roundIndex_p17;
-extern int g_ccClass_p17, g_kartVariant_p17, g_humanPlayerCount_p17;
-extern unsigned char g_rendererGateFlag_p17, g_lakituStartAnimDone_p17, g_namCamFlag_p17;
-extern unsigned char lbl_806D0050_p17, lbl_806D0051_p17, lbl_806D1290_p17;
-extern unsigned char lbl_806D1264_p17[3];
-extern int lbl_806CF110_p17;
-extern volatile int lbl_806D12C0_p17;
-extern int lbl_804E53B0_p17[3];
-extern char lbl_806D005C_p17[8], lbl_806D0054_p17[8];
-extern char g_playerData_p17[0x2000];
-extern void *lbl_804E5444_p17[], *lbl_804E549C_p17[], *lbl_803FE0C8_p17[], *lbl_804E54D8_p17[];
-extern const float lbl_806DA690_p17, lbl_806DA694_p17, lbl_806DA698_p17, lbl_806DA69C_p17;
-void fn_8023E808_p17(MenuWidget_p17 *, int);
-void fn_80209FA4_p17(); void fn_801F9888_p17();
-void InputCmd_SetGlobalConfig_p17(void *); void *InputCmd_GetGlobalConfig_p17();
-void fn_801F6494_p17(); int fn_801DC868_p17();
-SceneBase_p17 *fn_8020CEAC_p17();
-MenuModeBase_p17 *fn_80271340_p17(SceneBase_p17 *, int, char *, char *, int);
-void fn_801F98CC_p17(); void fn_80209FE8_p17();
-void fn_80218B5C_p17(MenuDisplay_p17 *); void fn_80218B80_p17(MenuDisplay_p17 *);
-void fn_80218D98_p17(MenuDisplay_p17 *, int);
-void SetTimerModeEnabled_p17(int); void SetCourseParams_p17(int,int,int,int);
-int VSMode_SeedRandomItemSequence_p17(int,int,int);
-int GetDisplayBufferIndex_p17();
-int RaceSlot_InitSlot_p17(int, int, int, int, int);
-int RaceSlot_SetItemSlotByte_p17(int, int, unsigned char);
-void SetKartVariant_p17(int); void fn_801DC870_p17(int);
-void fn_80121210_p17(); void clRom_PurgeAll_p17();
-void MemoryManager_TimedFree_p17(void *);
-void dtor_8002CDF4_p17(void *, int);
+extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
+extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
+extern unsigned char g_rendererGateFlag, g_lakituStartAnimDone, g_namCamFlag;
+extern unsigned char lbl_806D0050, lbl_806D0051, lbl_806D1290;
+extern unsigned char lbl_806D1264[3];
+extern int lbl_806CF110;
+extern volatile int lbl_806D12C0;
+extern int lbl_804E53B0[3];
+extern char lbl_806D005C[8], lbl_806D0054[8];
+extern char g_playerData[0x2000];
+extern void *lbl_804E5444[], *lbl_804E549C[], *lbl_803FE0C8[], *lbl_804E54D8[];
+extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
+void fn_8023E808(MenuWidget *, int);
+void fn_80209FA4(); void fn_801F9888();
+void InputCmd_SetGlobalConfig(void *); void *InputCmd_GetGlobalConfig();
+void fn_801F6494(); int fn_801DC868();
+SceneBase *fn_8020CEAC();
+MenuModeBase *fn_80271340(SceneBase *, int, char *, char *, int);
+void fn_801F98CC(); void fn_80209FE8();
+void fn_80218B5C(MenuDisplay *); void fn_80218B80(MenuDisplay *);
+void fn_80218D98(MenuDisplay *, int);
+void SetTimerModeEnabled(int); void SetCourseParams(int,int,int,int);
+int VSMode_SeedRandomItemSequence(int,int,int);
+int GetDisplayBufferIndex();
+int RaceSlot_InitSlot(int, int, int, int, int);
+int RaceSlot_SetItemSlotByte(int, int, unsigned char);
+void SetKartVariant(int); void fn_801DC870(int);
+void fn_80121210(); void clRom_PurgeAll();
+void MemoryManager_TimedFree(void *);
+void dtor_8002CDF4(void *, int);
 }
 #include "game/FlowScene.h"
-struct CourseClassTask_p17 { char data_p17[0x58]; CourseClassTask_p17(); };
-struct CourseCupTask_p17 { char data_p17[0x158]; CourseCupTask_p17(); };
-struct CourseRoundTask_p17 { char data_p17[0x16C]; CourseRoundTask_p17(); };
-struct CourseFrameTask_p17 { char data_p17[0x1D8]; CourseFrameTask_p17(); };
-struct CourseEntryTask_p17 { char data_p17[0x14]; CourseEntryTask_p17(); };
+struct CourseClassTask { char data[0x58]; CourseClassTask(); };
+struct CourseCupTask { char data[0x158]; CourseCupTask(); };
+struct CourseRoundTask { char data[0x16C]; CourseRoundTask(); };
+struct CourseFrameTask { char data[0x1D8]; CourseFrameTask(); };
+struct CourseEntryTask { char data[0x14]; CourseEntryTask(); };
 
 extern "C"{
 extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; extern unsigned short *lbl_8067929C[5]; }
@@ -241,112 +241,112 @@ extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; ext
  * lbl_80679280[i] swaps r4/r5 in the sprite setup). */
 #define lbl_80679280_p17 ((Sprite **)lbl_80679280)
 #define lbl_8067928C_p17 ((Sprite **)lbl_8067928C)
-#define lbl_8067929C_p17 ((short **)lbl_8067929C)
-extern void *lbl_8049A734_p17[];
-extern unsigned char lbl_806D17F0_p17, lbl_806D17F1_p17, lbl_806D17F2_p17, lbl_806D17F3_p17, lbl_806D17F4_p17;
-extern int lbl_806CFD60_p17, lbl_806D1804_p17, lbl_806D1808_p17, lbl_806D1810_p17;
-extern Sprite *lbl_806D17F8_p17, *lbl_806D17FC_p17, *lbl_806D1800_p17, *lbl_806D180C_p17;
-extern unsigned char lbl_806D1818_p17, lbl_806D1819_p17, lbl_806D184F_p17, lbl_806D1850_p17, lbl_806D1858_p17;
-extern Sprite *lbl_806D1820_p17;
-extern float lbl_806D1854_p17, lbl_806D1848_p17;
+#define lbl_8067929C ((short **)lbl_8067929C)
+extern void *lbl_8049A734[];
+extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, lbl_806D17F3, lbl_806D17F4;
+extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, lbl_806D1810;
+extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *lbl_806D180C;
+extern unsigned char lbl_806D1818_p17, lbl_806D1819, lbl_806D184F, lbl_806D1850, lbl_806D1858;
+extern Sprite *lbl_806D1820;
+extern float lbl_806D1854, lbl_806D1848;
 extern unsigned char lbl_806D184C_p17, lbl_806D184D_p17;
-extern Sprite *lbl_806D1840_p17, *lbl_806D1844_p17;
-extern const float lbl_806D9890_p17, lbl_806D98B8_p17, lbl_806D98E0_p17, lbl_806D9948_p17, lbl_806D994C_p17, lbl_806D9950_p17;
-extern const float lbl_806D9954_p17, lbl_806D9958_p17, lbl_806D995C_p17, lbl_806D991C_p17;
-void fn_8002CFB8_p17(int,int,int,int);
-void fn_801DAE54_p17(); void fn_80121210_p17(); void clRom_PurgeAll_p17();
-void ProcessSystemTick_p17(int); void PcbSlot_ResetScratchAreas_p17(); void CommBroadcast_ClearTable_p17(); void SyncSlot_Reset_p17();
-void PreloadResource_p17(int); int SetScreenBrightness(float);
+extern Sprite *lbl_806D1840, *lbl_806D1844;
+extern const float lbl_806D9890_p17, lbl_806D98B8_p17, lbl_806D98E0_p17, lbl_806D9948, lbl_806D994C, lbl_806D9950;
+extern const float lbl_806D9954, lbl_806D9958, lbl_806D995C, lbl_806D991C;
+void fn_8002CFB8(int,int,int,int);
+void fn_801DAE54(); void fn_80121210(); void clRom_PurgeAll();
+void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
+void PreloadResource(int); int SetScreenBrightness(float);
 short *fn_801A0310_p17(Sprite *, short);
-void *StrPcb_GetInstance_p17(); void StrPcb_ForceRun_Neutral_p17(void *); void StrPcb_ResetCommands_Neutral_p17(void *, int);
-int CountPeersWithRole_p17(int); void SetLocalPcbRole_p17(int); void SetTimerModeEnabled_p17(int);
-unsigned char fn_801D5A68_p17(void *);
-void fn_801B7CD0_p17(int);
+void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_ResetCommands_Neutral(void *, int);
+int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
+unsigned char fn_801D5A68(void *);
+void fn_801B7CD0(int);
 char *fn_801DAEC0_p17();
 }
-extern "C"void Sprite_CreateWithParams_p17(Sprite *, int, int, float, float, float, float, float, float);
-inline Sprite::Sprite(int a_p17, int b_p17, float x_p17, float y_p17) {
-float scale_p17 = lbl_806D98E0_p17;
-float zero_p17 = lbl_806D9890_p17;
-Sprite_CreateWithParams_p17(this, a_p17, b_p17, x_p17, y_p17, scale_p17, scale_p17, zero_p17, zero_p17);
+extern "C"void Sprite_CreateWithParams(Sprite *, int, int, float, float, float, float, float, float);
+inline Sprite::Sprite(int a, int b, float x, float y) {
+float scale = lbl_806D98E0_p17;
+float zero = lbl_806D9890_p17;
+Sprite_CreateWithParams(this, a, b, x, y, scale, scale, zero, zero);
 }
-inline void CourseSetFlag(char *flag_p17) { *flag_p17 = 1; }
-struct CourseInputImpl_p17 {
-void *vt_p17; unsigned char enabled_p17, flag5_p17, flag6_p17; int fields_p17[8];
+inline void CourseSetFlag(char *flag) { *flag = 1; }
+struct CourseInputImpl {
+void *vt; unsigned char enabled, flag5, flag6; int fields[8];
 };
-extern "C"{ extern void *lbl_803FDF28_p17[], *lbl_803FDF40_p17[]; void *Alloc_p17(unsigned long); }
+extern "C"{ extern void *lbl_803FDF28[], *lbl_803FDF40[]; void *Alloc_p17(unsigned long); }
 inline void CourseEnsureInput() {
 if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
-CourseInputImpl_p17 *p_p17 = (CourseInputImpl_p17 *)Alloc_p17(0x28);
-if (p_p17) {
-p_p17->vt_p17 = lbl_803FDF28_p17;
-g_pInputState = (InputState *)p_p17;
-p_p17->vt_p17 = lbl_803FDF40_p17;
-p_p17->enabled_p17=0; p_p17->flag5_p17=1; p_p17->flag6_p17=1;
-p_p17->fields_p17[0]=0; p_p17->fields_p17[1]=0; p_p17->fields_p17[2]=0; p_p17->fields_p17[3]=0;
-p_p17->fields_p17[4]=0; p_p17->fields_p17[5]=0; p_p17->fields_p17[6]=0; p_p17->fields_p17[7]=0;
+CourseInputImpl *p = (CourseInputImpl *)Alloc_p17(0x28);
+if (p) {
+p->vt = lbl_803FDF28;
+g_pInputState = (InputState *)p;
+p->vt = lbl_803FDF40;
+p->enabled=0; p->flag5=1; p->flag6=1;
+p->fields[0]=0; p->fields[1]=0; p->fields[2]=0; p->fields[3]=0;
+p->fields[4]=0; p->fields[5]=0; p->fields[6]=0; p->fields[7]=0;
 }
 }
-StrPcb_ForceRun_Neutral_p17(StrPcb_GetInstance_p17());
-StrPcb_ResetCommands_Neutral_p17(StrPcb_GetInstance_p17(), 1);
+StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
+StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
 }
 clFlow::clFlow() {
-fn_8002CFB8_p17(0,0,0,0);
+fn_8002CFB8(0,0,0,0);
 delete (VObject *)g_pInputState;
 g_pInputState=0;
-fn_801DAE54_p17(); fn_80121210_p17(); clRom_PurgeAll_p17(); ProcessSystemTick_p17(0);
-PcbSlot_ResetScratchAreas_p17(); CommBroadcast_ClearTable_p17(); SyncSlot_Reset_p17();
-PreloadResource_p17(0x186E); PreloadResource_p17(0x186F); PreloadResource_p17(0x1870); PreloadResource_p17(0x1871);
-PreloadResource_p17(0x1872); PreloadResource_p17(0x1873); PreloadResource_p17(0x1874); PreloadResource_p17(0x1875);
-ProcessSystemTick_p17(0);
-finished=0; lbl_806D17F3_p17=1; lbl_806D17F4_p17=0; lbl_806CFD60_p17=-1;
-lbl_806D17F8_p17=0; lbl_806D17FC_p17=0; lbl_806D1800_p17=0; lbl_806D1804_p17=0;
-lbl_806D1808_p17=0; lbl_806D180C_p17=0; lbl_806D1810_p17=0;
-lbl_806D1818_p17=0; lbl_806D1819_p17=0; lbl_806D1820_p17=0;
-lbl_806D184F_p17=0; lbl_806D1850_p17=0; lbl_806D1854_p17=lbl_806D9890_p17; lbl_806D1858_p17=0;
+fn_801DAE54(); fn_80121210(); clRom_PurgeAll(); ProcessSystemTick(0);
+PcbSlot_ResetScratchAreas(); CommBroadcast_ClearTable(); SyncSlot_Reset();
+PreloadResource(0x186E); PreloadResource(0x186F); PreloadResource(0x1870); PreloadResource(0x1871);
+PreloadResource(0x1872); PreloadResource(0x1873); PreloadResource(0x1874); PreloadResource(0x1875);
+ProcessSystemTick(0);
+finished=0; lbl_806D17F3=1; lbl_806D17F4=0; lbl_806CFD60=-1;
+lbl_806D17F8=0; lbl_806D17FC=0; lbl_806D1800=0; lbl_806D1804=0;
+lbl_806D1808=0; lbl_806D180C=0; lbl_806D1810=0;
+lbl_806D1818_p17=0; lbl_806D1819=0; lbl_806D1820=0;
+lbl_806D184F=0; lbl_806D1850=0; lbl_806D1854=lbl_806D9890_p17; lbl_806D1858=0;
 SetScreenBrightness(lbl_806D98B8_p17);
 lbl_80679280_p17[0]=new Sprite(0xA2,1,0);
 lbl_80679280_p17[1]=new Sprite(0xA1,1,0);
 lbl_80679280_p17[2]=new Sprite(0xA0,1,0);
-lbl_8067929C_p17[0]=fn_801A0310_p17(lbl_80679280_p17[0],0x1842);
-lbl_8067929C_p17[1]=fn_801A0310_p17(lbl_80679280_p17[0],0x1843);
-lbl_8067929C_p17[2]=fn_801A0310_p17(lbl_80679280_p17[1],0x1842);
-lbl_8067929C_p17[4]=fn_801A0310_p17(lbl_80679280_p17[2],0x184C);
+lbl_8067929C[0]=fn_801A0310_p17(lbl_80679280_p17[0],0x1842);
+lbl_8067929C[1]=fn_801A0310_p17(lbl_80679280_p17[0],0x1843);
+lbl_8067929C[2]=fn_801A0310_p17(lbl_80679280_p17[1],0x1842);
+lbl_8067929C[4]=fn_801A0310_p17(lbl_80679280_p17[2],0x184C);
 lbl_8067928C_p17[0]=new Sprite(0xA6,1,0);
 lbl_8067928C_p17[1]=new Sprite(0xA5,1,0);
 lbl_8067928C_p17[2]=new Sprite(0xA4,1,0);
 lbl_8067928C_p17[3]=new Sprite(0xA3,1,0);
 {Sprite *s;
-s=lbl_80679280_p17[0]; s->SetPos(lbl_806D9948_p17,lbl_806D994C_p17);
-s=lbl_80679280_p17[1]; s->SetPos(lbl_806D9948_p17,lbl_806D994C_p17);
-s=lbl_80679280_p17[2]; s->SetPos(lbl_806D9948_p17,lbl_806D994C_p17);
-s=lbl_8067928C_p17[0]; s->SetPos(lbl_806D9948_p17,lbl_806D9950_p17);
-s=lbl_8067928C_p17[1]; s->SetPos(lbl_806D9948_p17,lbl_806D9950_p17);
-s=lbl_8067928C_p17[2]; s->SetPos(lbl_806D9948_p17,lbl_806D9950_p17);
-s=lbl_8067928C_p17[3]; s->SetPos(lbl_806D9948_p17,lbl_806D9950_p17);
+s=lbl_80679280_p17[0]; s->SetPos(lbl_806D9948,lbl_806D994C);
+s=lbl_80679280_p17[1]; s->SetPos(lbl_806D9948,lbl_806D994C);
+s=lbl_80679280_p17[2]; s->SetPos(lbl_806D9948,lbl_806D994C);
+s=lbl_8067928C_p17[0]; s->SetPos(lbl_806D9948,lbl_806D9950);
+s=lbl_8067928C_p17[1]; s->SetPos(lbl_806D9948,lbl_806D9950);
+s=lbl_8067928C_p17[2]; s->SetPos(lbl_806D9948,lbl_806D9950);
+s=lbl_8067928C_p17[3]; s->SetPos(lbl_806D9948,lbl_806D9950);
 }
-lbl_806D1840_p17=new Sprite(0x74,1,lbl_806D9954_p17,lbl_806D9958_p17);
-lbl_806D1844_p17=new Sprite(0x4A,1,lbl_806D995C_p17,lbl_806D991C_p17);
-lbl_806D1848_p17=lbl_806D9890_p17; lbl_806D184C_p17=0; lbl_806D184D_p17=9;
-ProcessSystemTick_p17(0);
-if (lbl_806D17F0_p17) {
-if (lbl_806D17F1_p17) {
+lbl_806D1840=new Sprite(0x74,1,lbl_806D9954,lbl_806D9958);
+lbl_806D1844=new Sprite(0x4A,1,lbl_806D995C,lbl_806D991C);
+lbl_806D1848=lbl_806D9890_p17; lbl_806D184C_p17=0; lbl_806D184D_p17=9;
+ProcessSystemTick(0);
+if (lbl_806D17F0) {
+if (lbl_806D17F1) {
 CourseEnsureInput();
-if (CountPeersWithRole_p17(-1)==1) { SetLocalPcbRole_p17(0); g_gameMode_p17=0; SetTimerModeEnabled_p17(0); }
-child=new CourseClassTask_p17;
-} else if (g_gameMode_p17==2) {
-CourseEnsureInput(); g_gameMode_p17=0;
-child=new CourseClassTask_p17;
-} else if (lbl_806D17F2_p17) {
+if (CountPeersWithRole(-1)==1) { SetLocalPcbRole(0); g_gameMode=0; SetTimerModeEnabled(0); }
+child=new CourseClassTask;
+} else if (g_gameMode==2) {
+CourseEnsureInput(); g_gameMode=0;
+child=new CourseClassTask;
+} else if (lbl_806D17F2) {
 CourseEnsureInput();
-if (fn_801D5A68_p17(g_playerData_p17)) child=new CourseCupTask_p17;
-else child=new CourseRoundTask_p17;
+if (fn_801D5A68(g_playerData)) child=new CourseCupTask;
+else child=new CourseRoundTask;
 } else {
-CourseEnsureInput(); child=new CourseFrameTask_p17;
+CourseEnsureInput(); child=new CourseFrameTask;
 }
-} else child=new CourseEntryTask_p17;
-lbl_806D17F0_p17=0; lbl_806D17F1_p17=0; lbl_806D17F2_p17=0;
-fn_801B7CD0_p17(0);
+} else child=new CourseEntryTask;
+lbl_806D17F0=0; lbl_806D17F1=0; lbl_806D17F2=0;
+fn_801B7CD0(0);
 CourseSetFlag(fn_801DAEC0_p17());
 CourseSetFlag(fn_801DAEC0_p17()+0x12);
 }
@@ -362,11 +362,6 @@ C_REGION_END
 #pragma use_lmw_stmw on
 C_REGION_END
 #pragma cplusplus on
-struct GameModeBase {
-void *vt;
-GameModeBase();
-~GameModeBase();
-};
 extern "C"{
 extern void *lbl_8049A734[];
 extern unsigned char lbl_806D17F4;
@@ -451,293 +446,293 @@ C_REGION_END
 #pragma cplusplus on
 #include "game/FlowScene.h"
 struct SpritePairOwner_p15 {
-Sprite *sprites_p15[2];
-int handles_p15[2];
-int resources_p15[2];
-float alpha_p15, speed_p15;
-SpritePairOwner_p15(int back_p15, int front_p15, int backHandle_p15, int frontHandle_p15, int layer_p15);
+Sprite *sprites[2];
+int handles[2];
+int resources[2];
+float alpha, speed;
+SpritePairOwner_p15(int back, int front, int backHandle, int frontHandle, int layer);
 ~SpritePairOwner_p15();
-void Tick_p15();
-void Reset_p15();
+void Tick();
+void Reset();
 };
 extern "C"{
-void SpriteHandle_SetActiveFlag_p15(int, int);
-void fn_8011F804_p15(int, float, float);
+void SpriteHandle_SetActiveFlag(int, int);
+void fn_8011F804(int, float, float);
 void fn_801A0004(struct Sprite *);
 unsigned char Sprite_AdvanceAnim(struct Sprite *, float);
-void SpriteHandle_SetCornerAlpha_p15(int, int);
-void SpriteHandle_RecomputeCull_p15(int);
-void SpriteHandle_Destroy_p15(int);
+void SpriteHandle_SetCornerAlpha(int, int);
+void SpriteHandle_RecomputeCull(int);
+void SpriteHandle_Destroy(int);
 void fn_8019FF6C(struct Sprite *, int);
-void fn_80121E10_p15(ResCtrl *);
-int SpriteHandle_CreateDefault_p15(ResCtrl *, int);
-extern const float lbl_806DB9D8_p15, lbl_806DB9DC_p15, lbl_806DB9E0_p15, lbl_806DB9E4_p15;
+void fn_80121E10(ResCtrl *);
+int SpriteHandle_CreateDefault(ResCtrl *, int);
+extern const float lbl_806DB9D8, lbl_806DB9DC, lbl_806DB9E0, lbl_806DB9E4;
 }
-struct MenuChildView_p15 {
-virtual ~MenuChildView_p15();
-virtual int Update_p15();
-virtual void Draw_p15();
+struct MenuChildView {
+virtual ~MenuChildView();
+virtual int Update();
+virtual void Draw();
 };
-struct MenuOwnerView_p15 {
-void *vtable_p15;
-unsigned char finished_p15;
-unsigned char padding_p15[3];
-MenuChildView_p15 *child_p15;
+struct MenuOwnerView {
+void *vtable;
+unsigned char finished;
+unsigned char padding[3];
+MenuChildView *child;
 };
 extern "C"{
-extern Sprite *lbl_806D17F8_p15, *lbl_806D17FC_p15, *lbl_806D1800_p15, *lbl_806D180C_p15;
-extern Sprite *lbl_806D1820_p15, *lbl_806D1840_p15, *lbl_806D1844_p15;
+extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *lbl_806D180C;
+extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
 extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
-extern unsigned char lbl_806D184F_p15, lbl_806D1850_p15;
-extern signed char lbl_806D1858_p15, lbl_806D181C_p15, lbl_806D181D_p15, lbl_806D184D_p15;
-extern float lbl_806D1854_p15, lbl_806D1848_p15;
-void fn_801A1174_p15(int, int, int, int, int);
-void fn_801A10DC_p15(float, float);
-void fn_801A1128_p15(float, float);
-void fn_801A0FD4_p15(float, float, float, float);
-void fn_801A0DF0_p15();
-void fn_8011FA98_p15();
+extern unsigned char lbl_806D184F, lbl_806D1850;
+extern signed char lbl_806D1858_p15, lbl_806D181C, lbl_806D181D, lbl_806D184D;
+extern float lbl_806D1854, lbl_806D1848;
+void fn_801A1174(int, int, int, int, int);
+void fn_801A10DC(float, float);
+void fn_801A1128(float, float);
+void fn_801A0FD4(float, float, float, float);
+void fn_801A0DF0();
+void fn_8011FA98();
 }
-struct MenuEntryScene_p15 : MenuChildView_p15 { char state_p15[0x14 - 4]; MenuEntryScene_p15(); };
-struct MenuTitleScene_p15 : MenuChildView_p15 { char state_p15[0x20 - 4]; MenuTitleScene_p15(); };
-struct MenuAttractScene_p15 : MenuChildView_p15 { char state_p15[0x38 - 4]; MenuAttractScene_p15(); };
-struct MenuUnknown8020E0E0Scene_p15 : MenuChildView_p15 { char state_p15[0x28 - 4]; MenuUnknown8020E0E0Scene_p15(); };
-struct MenuUnknown8020D850Scene_p15 : MenuChildView_p15 { char state_p15[0x38 - 4]; MenuUnknown8020D850Scene_p15(); };
-struct MenuCardScene_p15 : MenuChildView_p15 { char state_p15[0x2c - 4]; MenuCardScene_p15(); };
-struct MenuClassScene_p15 : MenuChildView_p15 { char state_p15[0x58 - 4]; MenuClassScene_p15(); };
-struct MenuFrameSelectionScene_p15 : MenuChildView_p15 { char state_p15[0x1d8 - 4]; MenuFrameSelectionScene_p15(); };
-struct MenuKartScene_p15 : MenuChildView_p15 { char state_p15[0xdc - 4]; MenuKartScene_p15(); };
-struct MenuFigureScene_p15 : MenuChildView_p15 { char state_p15[0xb0 - 4]; MenuFigureScene_p15(); };
-struct MenuCupScene_p15 : MenuChildView_p15 { char state_p15[0x158 - 4]; MenuCupScene_p15(); };
-struct MenuRoundScene_p15 : MenuChildView_p15 { char state_p15[0x16c - 4]; MenuRoundScene_p15(); };
-struct MenuCourseScene_p15 : MenuChildView_p15 { char state_p15[0x160 - 4]; MenuCourseScene_p15(); };
-struct MenuItemSelectScene_p15 : MenuChildView_p15 { char state_p15[0xec - 4]; MenuItemSelectScene_p15(); };
-struct MenuItemScene_p15 : MenuChildView_p15 { char state_p15[0x34 - 4]; MenuItemScene_p15(); };
-struct MenuGpPleaseScene_p15 : MenuChildView_p15 { char state_p15[0x1c - 4]; MenuGpPleaseScene_p15(); };
-struct MenuTaPleaseScene_p15 : MenuChildView_p15 { char state_p15[0x3c - 4]; MenuTaPleaseScene_p15(); };
-struct Menuranking_displayScene_p15 : MenuChildView_p15 { char state_p15[0x3c - 4]; Menuranking_displayScene_p15(); };
+struct MenuEntryScene : MenuChildView { char state[0x14 - 4]; MenuEntryScene(); };
+struct MenuTitleScene : MenuChildView { char state[0x20 - 4]; MenuTitleScene(); };
+struct MenuAttractScene : MenuChildView { char state[0x38 - 4]; MenuAttractScene(); };
+struct MenuUnknown8020E0E0Scene : MenuChildView { char state[0x28 - 4]; MenuUnknown8020E0E0Scene(); };
+struct MenuUnknown8020D850Scene : MenuChildView { char state[0x38 - 4]; MenuUnknown8020D850Scene(); };
+struct MenuCardScene : MenuChildView { char state[0x2c - 4]; MenuCardScene(); };
+struct MenuClassScene : MenuChildView { char state[0x58 - 4]; MenuClassScene(); };
+struct MenuFrameSelectionScene : MenuChildView { char state[0x1d8 - 4]; MenuFrameSelectionScene(); };
+struct MenuKartScene : MenuChildView { char state[0xdc - 4]; MenuKartScene(); };
+struct MenuFigureScene : MenuChildView { char state[0xb0 - 4]; MenuFigureScene(); };
+struct MenuCupScene : MenuChildView { char state[0x158 - 4]; MenuCupScene(); };
+struct MenuRoundScene : MenuChildView { char state[0x16c - 4]; MenuRoundScene(); };
+struct MenuCourseScene : MenuChildView { char state[0x160 - 4]; MenuCourseScene(); };
+struct MenuItemSelectScene : MenuChildView { char state[0xec - 4]; MenuItemSelectScene(); };
+struct MenuItemScene : MenuChildView { char state[0x34 - 4]; MenuItemScene(); };
+struct MenuGpPleaseScene : MenuChildView { char state[0x1c - 4]; MenuGpPleaseScene(); };
+struct MenuTaPleaseScene : MenuChildView { char state[0x3c - 4]; MenuTaPleaseScene(); };
+struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menuranking_displayScene(); };
 extern "C"{
-void CGameCoin_ProcessInput_p15(InputState *);
-void fn_801A1280_p15(); void fn_8020F290_p15(); void *fn_801DAEC0_p15(); void fn_801DABFC_p15(void *);
-void GXDrawDone_p15(); void fn_80121210_p15(); void clRom_PurgeAll_p15();
+void CGameCoin_ProcessInput(InputState *);
+void fn_801A1280(); void fn_8020F290(); void *fn_801DAEC0(); void fn_801DABFC(void *);
+void GXDrawDone(); void fn_80121210(); void clRom_PurgeAll();
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void Sprite_SetAnimParam_p15(Sprite *, int, short);
 void fn_801A0550(struct Sprite *); void Sprite_Destroy(struct Sprite *, int);
-int fn_801B7EF8_p15();
-int CreditMgr_GetCoinsPerCredit_p15(int);
-extern int lbl_806CFD60_p15, lbl_806D1804_p15, lbl_806D1808_p15, lbl_806D1810_p15, lbl_806D1814_p15, lbl_806D1824_p15;
-extern signed char lbl_806D1818_p15, lbl_806D184C_p15;
-extern unsigned char lbl_806D1819_p15;
-extern short lbl_806D181A_p15;
-extern short *lbl_806D1828_p15, *lbl_806D182C_p15, *lbl_806D1830_p15, *lbl_806D1834_p15;
-extern const float lbl_806D9890_p15, lbl_806D98E0_p15, lbl_806D98E8_p15, lbl_806D98EC_p15, lbl_806D98F8_p15, lbl_806D98FC_p15;
-extern const float lbl_806D9924_p15, lbl_806D9928_p15, lbl_806D992C_p15, lbl_806D9930_p15, lbl_806D9934_p15;
-extern const double lbl_806D9938_p15, lbl_806D9940_p15;
+int fn_801B7EF8();
+int CreditMgr_GetCoinsPerCredit(int);
+extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, lbl_806D1810, lbl_806D1814, lbl_806D1824;
+extern signed char lbl_806D1818, lbl_806D184C;
+extern unsigned char lbl_806D1819;
+extern short lbl_806D181A;
+extern short *lbl_806D1828, *lbl_806D182C, *lbl_806D1830, *lbl_806D1834;
+extern const float lbl_806D9890_p15, lbl_806D98E0_p15, lbl_806D98E8, lbl_806D98EC, lbl_806D98F8, lbl_806D98FC;
+extern const float lbl_806D9924, lbl_806D9928, lbl_806D992C, lbl_806D9930, lbl_806D9934;
+extern const double lbl_806D9938, lbl_806D9940;
 }
 
 #pragma fp_contract off
 
 int clFlow::Update() {
-MenuOwnerView_p15 *self_p15 = (MenuOwnerView_p15 *)this;
-if (self_p15->finished_p15) return 4;
-if (GetInput()) CGameCoin_ProcessInput_p15(GetInput());
-fn_801A1280_p15();
-fn_8020F290_p15();
-fn_801DABFC_p15(fn_801DAEC0_p15());
-int next_p15 = -1;
-if (self_p15->child_p15) next_p15 = self_p15->child_p15->Update_p15();
-if (next_p15 != -1) {
-GXDrawDone_p15();
-delete self_p15->child_p15;
-self_p15->child_p15 = 0;
-fn_80121210_p15();
-clRom_PurgeAll_p15();
-switch (next_p15) {
+MenuOwnerView *self = (MenuOwnerView *)this;
+if (self->finished) return 4;
+if (GetInput()) CGameCoin_ProcessInput(GetInput());
+fn_801A1280();
+fn_8020F290();
+fn_801DABFC(fn_801DAEC0());
+int next = -1;
+if (self->child) next = self->child->Update();
+if (next != -1) {
+GXDrawDone();
+delete self->child;
+self->child = 0;
+fn_80121210();
+clRom_PurgeAll();
+switch (next) {
 case 2:
-self_p15->child_p15 = new MenuEntryScene_p15;
+self->child = new MenuEntryScene;
 break;
 case 7:
-self_p15->child_p15 = new MenuTitleScene_p15;
+self->child = new MenuTitleScene;
 break;
 case 6:
-self_p15->child_p15 = new MenuAttractScene_p15;
+self->child = new MenuAttractScene;
 break;
 case 49:
-self_p15->child_p15 = new MenuUnknown8020E0E0Scene_p15;
+self->child = new MenuUnknown8020E0E0Scene;
 break;
 case 48:
-self_p15->child_p15 = new MenuUnknown8020D850Scene_p15;
+self->child = new MenuUnknown8020D850Scene;
 break;
 case 9:
-self_p15->child_p15 = new MenuCardScene_p15;
+self->child = new MenuCardScene;
 break;
 case 11:
-self_p15->child_p15 = new MenuClassScene_p15;
+self->child = new MenuClassScene;
 break;
 case 13:
-self_p15->child_p15 = new MenuFrameSelectionScene_p15;
+self->child = new MenuFrameSelectionScene;
 break;
 case 15:
-self_p15->child_p15 = new MenuKartScene_p15;
+self->child = new MenuKartScene;
 break;
 case 19:
-self_p15->child_p15 = new MenuFigureScene_p15;
+self->child = new MenuFigureScene;
 break;
 case 21:
-self_p15->child_p15 = new MenuCupScene_p15;
+self->child = new MenuCupScene;
 break;
 case 27:
-self_p15->child_p15 = new MenuRoundScene_p15;
+self->child = new MenuRoundScene;
 break;
 case 23:
-self_p15->child_p15 = new MenuCourseScene_p15;
+self->child = new MenuCourseScene;
 break;
 case 25:
-self_p15->child_p15 = new MenuCourseScene_p15;
+self->child = new MenuCourseScene;
 break;
 case 34:
-self_p15->child_p15 = new MenuItemSelectScene_p15;
+self->child = new MenuItemSelectScene;
 break;
 case 33:
-self_p15->child_p15 = new MenuItemScene_p15;
+self->child = new MenuItemScene;
 break;
 case 37:
-self_p15->child_p15 = new MenuGpPleaseScene_p15;
+self->child = new MenuGpPleaseScene;
 break;
 case 38:
-self_p15->child_p15 = new MenuTaPleaseScene_p15;
+self->child = new MenuTaPleaseScene;
 break;
 case 39:
-self_p15->child_p15 = new Menuranking_displayScene_p15;
+self->child = new Menuranking_displayScene;
 break;
-case 42: self_p15->finished_p15 = 1; break;
+case 42: self->finished = 1; break;
 case 0: case 1: default: break;
 }
 }
-if (lbl_806CFD60_p15 != -1) {
-if (lbl_806D17F8_p15) Sprite_AdvanceAnim(lbl_806D17F8_p15, lbl_806D9924_p15);
-if (lbl_806D17FC_p15) {
-if (lbl_806CFD60_p15 == 0) {
-if (!Sprite_AdvanceAnim(lbl_806D17FC_p15, lbl_806D9924_p15)) {
-Sprite_SetupAnim(lbl_806D17FC_p15, 0x4C, 1, 0);
-fn_8019FF6C(lbl_806D17FC_p15, 1);
-++lbl_806CFD60_p15;
+if (lbl_806CFD60 != -1) {
+if (lbl_806D17F8) Sprite_AdvanceAnim(lbl_806D17F8, lbl_806D9924);
+if (lbl_806D17FC) {
+if (lbl_806CFD60 == 0) {
+if (!Sprite_AdvanceAnim(lbl_806D17FC, lbl_806D9924)) {
+Sprite_SetupAnim(lbl_806D17FC, 0x4C, 1, 0);
+fn_8019FF6C(lbl_806D17FC, 1);
+++lbl_806CFD60;
 }
-} else if (lbl_806CFD60_p15 == 1) Sprite_AdvanceAnim(lbl_806D17FC_p15, lbl_806D9924_p15);
-}
-}
-if (lbl_806D1800_p15) {
-unsigned char active_p15 = Sprite_AdvanceAnim(lbl_806D1800_p15, lbl_806D9924_p15);
-if (lbl_806D1808_p15 == 0 && !active_p15) {
-Sprite_SetupAnim(lbl_806D1800_p15, 0x1DD, 0, 0);
-Sprite_SetAnimParam_p15(lbl_806D1800_p15, 0x1AD4, (short)lbl_806D1804_p15);
-fn_801A0550(lbl_806D1800_p15);
-Sprite *sprite_p15 = lbl_806D1800_p15;
-sprite_p15->x = lbl_806D98F8_p15;
-sprite_p15->y = lbl_806D98FC_p15;
-fn_8019FF6C(lbl_806D1800_p15, 1);
-++lbl_806D1808_p15;
-}
-if (lbl_806D1808_p15 == 2 && !active_p15) {
-Sprite_Destroy(lbl_806D1800_p15, 1);
-lbl_806D1800_p15 = 0;
-lbl_806D1808_p15 = 0;
+} else if (lbl_806CFD60 == 1) Sprite_AdvanceAnim(lbl_806D17FC, lbl_806D9924);
 }
 }
-if (lbl_806D180C_p15) {
-unsigned char active_p15 = Sprite_AdvanceAnim(lbl_806D180C_p15, lbl_806D9924_p15);
-if (lbl_806D1818_p15 == 0 && !active_p15) {
-if (lbl_806D1814_p15 == 13) {
-Sprite_SetupAnim(lbl_806D180C_p15, 0x167, 1, 0);
-Sprite_SetAnimParam_p15(lbl_806D180C_p15, 0x1D3E, lbl_806D181A_p15);
+if (lbl_806D1800) {
+unsigned char active = Sprite_AdvanceAnim(lbl_806D1800, lbl_806D9924);
+if (lbl_806D1808 == 0 && !active) {
+Sprite_SetupAnim(lbl_806D1800, 0x1DD, 0, 0);
+Sprite_SetAnimParam_p15(lbl_806D1800, 0x1AD4, (short)lbl_806D1804);
+fn_801A0550(lbl_806D1800);
+Sprite *sprite = lbl_806D1800;
+sprite->x = lbl_806D98F8;
+sprite->y = lbl_806D98FC;
+fn_8019FF6C(lbl_806D1800, 1);
+++lbl_806D1808;
 }
-if (lbl_806D1814_p15 == 21) {
-if (lbl_806D1819_p15) Sprite_SetupAnim(lbl_806D180C_p15, 0x18E, 1, 0);
-else Sprite_SetupAnim(lbl_806D180C_p15, 0x184, 1, 0);
-}
-fn_8019FF6C(lbl_806D180C_p15, 1);
-++lbl_806D1818_p15;
-}
-if (lbl_806D1818_p15 == 2) {
-++lbl_806D1810_p15;
-if (lbl_806D1814_p15 == 13 && !active_p15) {
-Sprite_SetupAnim(lbl_806D180C_p15, 0x150, 1, 0);
-Sprite *sprite_p15 = lbl_806D180C_p15;
-sprite_p15->x = lbl_806D98E8_p15;
-sprite_p15->y = lbl_806D9928_p15;
-fn_8019FF6C(lbl_806D180C_p15, 1);
-}
-if (lbl_806D1814_p15 == 21) {
-int frame_p15 = lbl_806D1810_p15;
-float scale_p15;
-float y_p15;
-y_p15 = lbl_806D98EC_p15 + lbl_806D9930_p15 * (float)frame_p15;
-scale_p15 = lbl_806D992C_p15 * (float)frame_p15;
-lbl_806D180C_p15->y = y_p15;
-lbl_806D180C_p15->scaleY = lbl_806D98E0_p15 + scale_p15;
-if (lbl_806D1810_p15 >= 10) ++lbl_806D1818_p15;
-}
-if (lbl_806D1814_p15 == 27) {
-lbl_806D180C_p15->scaleY = lbl_806D9934_p15 * (float)lbl_806D1810_p15;
-if (lbl_806D1810_p15 >= 10) ++lbl_806D1818_p15;
+if (lbl_806D1808 == 2 && !active) {
+Sprite_Destroy(lbl_806D1800, 1);
+lbl_806D1800 = 0;
+lbl_806D1808 = 0;
 }
 }
-if (lbl_806D1818_p15 == 4 && !active_p15) {
-Sprite_Destroy(lbl_806D180C_p15, 1);
-lbl_806D180C_p15 = 0;
-lbl_806D1810_p15 = 0;
-lbl_806D1818_p15 = 0;
+if (lbl_806D180C) {
+unsigned char active = Sprite_AdvanceAnim(lbl_806D180C, lbl_806D9924);
+if (lbl_806D1818 == 0 && !active) {
+if (lbl_806D1814 == 13) {
+Sprite_SetupAnim(lbl_806D180C, 0x167, 1, 0);
+Sprite_SetAnimParam_p15(lbl_806D180C, 0x1D3E, lbl_806D181A);
+}
+if (lbl_806D1814 == 21) {
+if (lbl_806D1819) Sprite_SetupAnim(lbl_806D180C, 0x18E, 1, 0);
+else Sprite_SetupAnim(lbl_806D180C, 0x184, 1, 0);
+}
+fn_8019FF6C(lbl_806D180C, 1);
+++lbl_806D1818;
+}
+if (lbl_806D1818 == 2) {
+++lbl_806D1810;
+if (lbl_806D1814 == 13 && !active) {
+Sprite_SetupAnim(lbl_806D180C, 0x150, 1, 0);
+Sprite *sprite = lbl_806D180C;
+sprite->x = lbl_806D98E8;
+sprite->y = lbl_806D9928;
+fn_8019FF6C(lbl_806D180C, 1);
+}
+if (lbl_806D1814 == 21) {
+int frame = lbl_806D1810;
+float scale;
+float y;
+y = lbl_806D98EC + lbl_806D9930 * (float)frame;
+scale = lbl_806D992C * (float)frame;
+lbl_806D180C->y = y;
+lbl_806D180C->scaleY = lbl_806D98E0_p15 + scale;
+if (lbl_806D1810 >= 10) ++lbl_806D1818;
+}
+if (lbl_806D1814 == 27) {
+lbl_806D180C->scaleY = lbl_806D9934 * (float)lbl_806D1810;
+if (lbl_806D1810 >= 10) ++lbl_806D1818;
 }
 }
-fn_801B7EF8_p15();
-if (lbl_806D1820_p15) {
-int coins_p15 = CreditMgr_GetCoinCount(0, lbl_806D1824_p15);
-int cost_p15 = CreditMgr_GetCoinsPerCredit_p15(lbl_806D1824_p15);
-int coinTens_p15 = coins_p15 / 10;
-int coinUnits_p15 = coins_p15 % 10;
-int costTens_p15 = cost_p15 / 10;
-int costUnits_p15 = cost_p15 % 10;
-if (cost_p15 != -1) {
-if (coinTens_p15 != 0) {
-*lbl_806D1828_p15 = 0x1D63 + coinTens_p15;
-*lbl_806D182C_p15 = 0x1D63 + coinUnits_p15;
+if (lbl_806D1818 == 4 && !active) {
+Sprite_Destroy(lbl_806D180C, 1);
+lbl_806D180C = 0;
+lbl_806D1810 = 0;
+lbl_806D1818 = 0;
+}
+}
+fn_801B7EF8();
+if (lbl_806D1820) {
+int coins = CreditMgr_GetCoinCount(0, lbl_806D1824);
+int cost = CreditMgr_GetCoinsPerCredit(lbl_806D1824);
+int coinTens = coins / 10;
+int coinUnits = coins % 10;
+int costTens = cost / 10;
+int costUnits = cost % 10;
+if (cost != -1) {
+if (coinTens != 0) {
+*lbl_806D1828 = 0x1D63 + coinTens;
+*lbl_806D182C = 0x1D63 + coinUnits;
 } else {
-*lbl_806D1828_p15 = -1;
-*lbl_806D182C_p15 = 0x1D63 + coinUnits_p15;
+*lbl_806D1828 = -1;
+*lbl_806D182C = 0x1D63 + coinUnits;
 }
-if (costTens_p15 != 0) {
-*lbl_806D1830_p15 = 0x1D63 + costTens_p15;
-*lbl_806D1834_p15 = 0x1D63 + costUnits_p15;
+if (costTens != 0) {
+*lbl_806D1830 = 0x1D63 + costTens;
+*lbl_806D1834 = 0x1D63 + costUnits;
 } else {
-*lbl_806D1830_p15 = 0x1D63 + costUnits_p15;
-*lbl_806D1834_p15 = -1;
+*lbl_806D1830 = 0x1D63 + costUnits;
+*lbl_806D1834 = -1;
 }
 }
 }
-if (lbl_806D184C_p15 > 0) {
-lbl_806D1848_p15 += 0.125;
-if (lbl_806D1848_p15 >= 1.0f) {
-lbl_806D1848_p15 = 1.0f;
-lbl_806D184C_p15 = 0;
+if (lbl_806D184C > 0) {
+lbl_806D1848 += 0.125;
+if (lbl_806D1848 >= 1.0f) {
+lbl_806D1848 = 1.0f;
+lbl_806D184C = 0;
 }
 }
-if (lbl_806D184C_p15 < 0) {
-lbl_806D1848_p15 -= 0.08333333333333333;
-if (lbl_806D1848_p15 <= 0.0f) {
-lbl_806D1848_p15 = 0.0f;
-lbl_806D184C_p15 = 0;
+if (lbl_806D184C < 0) {
+lbl_806D1848 -= 0.08333333333333333;
+if (lbl_806D1848 <= 0.0f) {
+lbl_806D1848 = 0.0f;
+lbl_806D184C = 0;
 }
 }
-if (lbl_806D1848_p15 > lbl_806D9890_p15) {
-if (lbl_806D1840_p15) Sprite_AdvanceAnim(lbl_806D1840_p15, lbl_806D9924_p15);
-if (lbl_806D1844_p15) Sprite_AdvanceAnim(lbl_806D1844_p15, lbl_806D9924_p15);
+if (lbl_806D1848 > lbl_806D9890_p15) {
+if (lbl_806D1840) Sprite_AdvanceAnim(lbl_806D1840, lbl_806D9924);
+if (lbl_806D1844) Sprite_AdvanceAnim(lbl_806D1844, lbl_806D9924);
 }
-if (lbl_806D184F_p15) {
+if (lbl_806D184F) {
 if (lbl_806D1858_p15 < 5) ++lbl_806D1858_p15;
 }
-if (lbl_806D1850_p15) {
+if (lbl_806D1850) {
 if (lbl_806D1858_p15 > 0) --lbl_806D1858_p15;
-if (lbl_806D1858_p15 == 0) lbl_806D1850_p15 = 0;
+if (lbl_806D1858_p15 == 0) lbl_806D1850 = 0;
 }
 return -2;
 }
@@ -754,92 +749,81 @@ C_REGION_END
 #pragma cplusplus on
 #include "game/FlowScene.h"
 struct SpritePairOwner_p14 {
-Sprite *sprites_p14[2];
-int handles_p14[2];
-int resources_p14[2];
-float alpha_p14, speed_p14;
-SpritePairOwner_p14(int back_p14, int front_p14, int backHandle_p14, int frontHandle_p14, int layer_p14);
+Sprite *sprites[2];
+int handles[2];
+int resources[2];
+float alpha, speed;
+SpritePairOwner_p14(int back, int front, int backHandle, int frontHandle, int layer);
 ~SpritePairOwner_p14();
-void Tick_p14();
-void Reset_p14();
+void Tick();
+void Reset();
 };
 extern "C"{
-void SpriteHandle_SetActiveFlag_p14(int, int);
-void fn_8011F804_p14(int, float, float);
+void SpriteHandle_SetActiveFlag(int, int);
+void fn_8011F804(int, float, float);
 void fn_801A0004(struct Sprite *);
 unsigned char Sprite_AdvanceAnim(struct Sprite *, float);
-void SpriteHandle_SetCornerAlpha_p14(int, int);
-void SpriteHandle_RecomputeCull_p14(int);
-void SpriteHandle_Destroy_p14(int);
+void SpriteHandle_SetCornerAlpha(int, int);
+void SpriteHandle_RecomputeCull(int);
+void SpriteHandle_Destroy(int);
 void fn_8019FF6C(struct Sprite *, int);
-void fn_80121E10_p14(ResCtrl *);
-int SpriteHandle_CreateDefault_p14(ResCtrl *, int);
-extern const float lbl_806DB9D8_p14, lbl_806DB9DC_p14, lbl_806DB9E0_p14, lbl_806DB9E4_p14;
+void fn_80121E10(ResCtrl *);
+int SpriteHandle_CreateDefault(ResCtrl *, int);
+extern const float lbl_806DB9D8, lbl_806DB9DC, lbl_806DB9E0, lbl_806DB9E4;
 }
-struct MenuChildView_p14 {
-virtual ~MenuChildView_p14();
-virtual int Update_p14();
-virtual void Draw_p14();
-};
-struct MenuOwnerView_p14 {
-void *vtable_p14;
-unsigned char finished_p14;
-unsigned char padding_p14[3];
-MenuChildView_p14 *child_p14;
-};
 extern "C"{
-extern Sprite *lbl_806D17F8_p14, *lbl_806D17FC_p14, *lbl_806D1800_p14, *lbl_806D180C_p14;
-extern Sprite *lbl_806D1820_p14, *lbl_806D1840_p14, *lbl_806D1844_p14;
+extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *lbl_806D180C;
+extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
 extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
-extern unsigned char lbl_806D184F_p14, lbl_806D1850_p14;
-extern signed char lbl_806D1858_p14, lbl_806D181C_p14, lbl_806D181D_p14, lbl_806D184D_p14;
-extern float lbl_806D1854_p14, lbl_806D1848_p14;
-void fn_801A1174_p14(int, int, int, int, int);
-void fn_801A10DC_p14(float, float);
-void fn_801A1128_p14(float, float);
-void fn_801A0FD4_p14(float, float, float, float);
-void fn_801A0DF0_p14();
-void fn_8011FA98_p14();
+extern unsigned char lbl_806D184F, lbl_806D1850;
+extern signed char lbl_806D1858_p14, lbl_806D181C, lbl_806D181D, lbl_806D184D;
+extern float lbl_806D1854, lbl_806D1848;
+void fn_801A1174(int, int, int, int, int);
+void fn_801A10DC(float, float);
+void fn_801A1128(float, float);
+void fn_801A0FD4(float, float, float, float);
+void fn_801A0DF0();
+void fn_8011FA98();
 }
 extern "C"const float lbl_806D9890_p14;
 void clFlow::Draw() {
-MenuOwnerView_p14 *self_p14 = (MenuOwnerView_p14 *)this;
-if (lbl_806D17F8_p14) fn_801A0004(lbl_806D17F8_p14);
-if (lbl_806D17FC_p14) fn_801A0004(lbl_806D17FC_p14);
-if (lbl_806D1800_p14) fn_801A0004(lbl_806D1800_p14);
-if (lbl_806D180C_p14) fn_801A0004(lbl_806D180C_p14);
-if (self_p14->child_p14) self_p14->child_p14->Draw_p14();
-if (lbl_806D184F_p14 || lbl_806D1850_p14) {
-fn_801A1174_p14(2, 6, 0, 0, 0);
-fn_801A10DC_p14(640.0f, 480.0f);
-fn_801A1128_p14(320.0f, 240.0f);
-fn_801A0FD4_p14(255.0f, 255.0f, 255.0f, (float)(255 - lbl_806D1858_p14 * 25));
-fn_801A0DF0_p14();
-fn_801A1174_p14(0x1B12, 6, 0, 0, 0);
-fn_801A1128_p14(320.0f, 374.0f + lbl_806D1854_p14);
-fn_801A0DF0_p14();
-fn_801A1174_p14(0x1B13, 6, 0, 0, 0);
-fn_801A1128_p14(320.0f, 366.0f + lbl_806D1854_p14);
-fn_801A0DF0_p14();
+MenuOwnerView *self = (MenuOwnerView *)this;
+if (lbl_806D17F8) fn_801A0004(lbl_806D17F8);
+if (lbl_806D17FC) fn_801A0004(lbl_806D17FC);
+if (lbl_806D1800) fn_801A0004(lbl_806D1800);
+if (lbl_806D180C) fn_801A0004(lbl_806D180C);
+if (self->child) self->child->Draw();
+if (lbl_806D184F || lbl_806D1850) {
+fn_801A1174(2, 6, 0, 0, 0);
+fn_801A10DC(640.0f, 480.0f);
+fn_801A1128(320.0f, 240.0f);
+fn_801A0FD4(255.0f, 255.0f, 255.0f, (float)(255 - lbl_806D1858_p14 * 25));
+fn_801A0DF0();
+fn_801A1174(0x1B12, 6, 0, 0, 0);
+fn_801A1128(320.0f, 374.0f + lbl_806D1854);
+fn_801A0DF0();
+fn_801A1174(0x1B13, 6, 0, 0, 0);
+fn_801A1128(320.0f, 366.0f + lbl_806D1854);
+fn_801A0DF0();
 }
-if (lbl_806D181D_p14 != -1 && lbl_8067928C[lbl_806D181D_p14]) fn_801A0004(lbl_8067928C[lbl_806D181D_p14]);
-if (lbl_806D181C_p14 != -1 && lbl_80679280[lbl_806D181C_p14]) fn_801A0004(lbl_80679280[lbl_806D181C_p14]);
-if (lbl_806D1820_p14) fn_801A0004(lbl_806D1820_p14);
-if (lbl_806D1848_p14 > lbl_806D9890_p14) {
-if (lbl_806D1840_p14) { lbl_806D1840_p14->alpha = lbl_806D1848_p14; fn_801A0004(lbl_806D1840_p14); }
-if (lbl_806D1844_p14) { lbl_806D1844_p14->alpha = lbl_806D1848_p14; fn_801A0004(lbl_806D1844_p14); }
-if (lbl_806D184D_p14 == 0) fn_801A1174_p14(0x1875, 5, 0, 0, 0);
-else fn_801A1174_p14(0x1875, 5, 0, 0, 0);
-fn_801A1128_p14(244.0f, 450.0f);
-fn_801A0FD4_p14(1.0f, 1.0f, 1.0f, lbl_806D1848_p14);
-fn_801A0DF0_p14();
-if (lbl_806D184D_p14 == 0) fn_801A1174_p14(0x1874, 5, 0, 0, 0);
-else fn_801A1174_p14(0x1874, 5, 0, 0, 0);
-fn_801A1128_p14(400.0f, 450.0f);
-fn_801A0FD4_p14(1.0f, 1.0f, 1.0f, lbl_806D1848_p14);
-fn_801A0DF0_p14();
+if (lbl_806D181D != -1 && lbl_8067928C[lbl_806D181D]) fn_801A0004(lbl_8067928C[lbl_806D181D]);
+if (lbl_806D181C != -1 && lbl_80679280[lbl_806D181C]) fn_801A0004(lbl_80679280[lbl_806D181C]);
+if (lbl_806D1820) fn_801A0004(lbl_806D1820);
+if (lbl_806D1848 > lbl_806D9890_p14) {
+if (lbl_806D1840) { lbl_806D1840->alpha = lbl_806D1848; fn_801A0004(lbl_806D1840); }
+if (lbl_806D1844) { lbl_806D1844->alpha = lbl_806D1848; fn_801A0004(lbl_806D1844); }
+if (lbl_806D184D == 0) fn_801A1174(0x1875, 5, 0, 0, 0);
+else fn_801A1174(0x1875, 5, 0, 0, 0);
+fn_801A1128(244.0f, 450.0f);
+fn_801A0FD4(1.0f, 1.0f, 1.0f, lbl_806D1848);
+fn_801A0DF0();
+if (lbl_806D184D == 0) fn_801A1174(0x1874, 5, 0, 0, 0);
+else fn_801A1174(0x1874, 5, 0, 0, 0);
+fn_801A1128(400.0f, 450.0f);
+fn_801A0FD4(1.0f, 1.0f, 1.0f, lbl_806D1848);
+fn_801A0DF0();
 }
-fn_8011FA98_p14();
+fn_8011FA98();
 }
 #pragma cplusplus reset
 C_REGION_BEGIN
