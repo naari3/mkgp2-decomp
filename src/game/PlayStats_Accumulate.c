@@ -1,3 +1,4 @@
+#include "game/types/PlayerData.h"
 /*
  * Operator play statistics accumulated per race, 0x8008CB3C..0x8008D87C.
  */
@@ -35,7 +36,7 @@ typedef struct PlayStatsRace {
 
 extern PlayStatsRace PlayStats_bss_805AC2E0;
 extern unsigned char lbl_80598A60[];
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char PlayStats_data_806CF008; /* stats enabled */
 extern int PlayStats_data_806CF00C; /* finish rank */
 extern int PlayStats_bss_806D11EC;
@@ -67,7 +68,7 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
     int n;
     int i;
 
-    if ((int)lbl_80598A60[0x20] == 2 || g_playerData[0x19F] == 0) {
+    if ((int)lbl_80598A60[0x20] == 2 || g_playerData.b19F == 0) {
         PlayStats_data_806CF00C = 1;
         return;
     }

@@ -1,4 +1,5 @@
 #include "game/types/clMnCardT02.h"
+#include "game/types/PlayerData.h"
 struct CardInput {
     virtual void v0(); virtual void v1(); virtual float v2();
     virtual void v3(); virtual float v4(); virtual float v5();
@@ -22,7 +23,7 @@ extern int lbl_806D19C4;
  * duration load above the `subState = N` store, as in the target
  * (fn_801FCBCC, fn_801FCD9C). */
 extern const int lbl_806D19C8[2];
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern int g_currentSceneState;
 void fn_80203F5C(int);
 void card_save_trigger(int);
@@ -155,7 +156,7 @@ void clMnCardT02::Eject() {
             if (lbl_806D19C0 == 1) fn_80203F5C(20);
             else fn_80203F5C(1);
             card_eject_init();
-            fn_801D7610(g_playerData, 1);
+            fn_801D7610(&g_playerData, 1);
         }
         break;
     case 1:
@@ -260,7 +261,7 @@ void clMnCardT02::Update() {
     switch (state) {
     case 0:
         if (this->arg2C == 1) {
-            if (!g_playerData[0x1A0]) {
+            if (!g_playerData.b1A0) {
                 this->slot = 3;
                 fn_80203F5C(6);
             } else {
@@ -268,7 +269,7 @@ void clMnCardT02::Update() {
                 fn_80203F5C(27);
             }
         } else {
-            if (!g_playerData[0x1A0]) {
+            if (!g_playerData.b1A0) {
                 this->slot = 3;
                 fn_80203F5C(7);
             } else {

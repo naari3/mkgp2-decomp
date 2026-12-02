@@ -1,5 +1,6 @@
 /* --- owned .data 0x803FED70..0x803FF4E0 (tools/own_data.py) --- */
 #include "game/types/size_t.h"
+#include "game/types/PlayerData.h"
 extern "C" char lbl_803170FC[];
 extern "C" char lbl_80317108[];
 extern "C" char lbl_80317114[];
@@ -569,7 +570,7 @@ extern const char CardSaveData_Parser_rodata_80315378[0x3FC];
 #else
 extern const char lbl_803175A0[0xE0];
 #endif
-extern u8 g_playerData[0x1DC];
+extern PlayerData g_playerData;
 extern u8 lbl_806D12AF;
 }
 void *operator new(size_t);
@@ -613,7 +614,7 @@ extern "C" u8 card_unpack_legacy_dispatch(u8 *dest, const void *raw, u8 publish)
         if (bitpack_get_used_bytes(pack) <= 0x45)
             result = card_unpack_v1(dest, pack, publish);
         dest[0x16C] = 0;
-        if (publish == 1) g_playerData[0x1A0] = 1;
+        if (publish == 1) g_playerData.b1A0 = 1;
       } else if (version == 1) {
         pack = new CardBitpack(card_unpack_legacy_dispatch_data_803FF0E0, 0x40, copy, 0);
         if (bitpack_get_used_bytes(pack) <= 0x45)

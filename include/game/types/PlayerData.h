@@ -50,7 +50,7 @@ struct PlayerData {
     /* 0x121 */ unsigned char unk_121[0x69];
     /* 0x18A */ unsigned char pad_18A[0x2];
     /* 0x18C */ int selected[3];
-    /* 0x198 */ unsigned char b198;
+    /* 0x198 */ signed char b198;
     /* 0x199 */ unsigned char b199;
     /* 0x19A */ unsigned char b19A;
     /* 0x19B */ unsigned char b19B;

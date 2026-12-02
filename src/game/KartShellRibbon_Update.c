@@ -4,6 +4,7 @@
  * to slot 6, preloads both textures and installs the draw callback. On
  * finish it releases them. */
 #include "game/DrawEffectAccess.h"
+#include "game/types/PlayerData.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/KartDriver.h"
 
@@ -11,7 +12,7 @@ typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
 
 extern RibbonTexIds Kart_rodata_803292E0;
 extern int g_gameMode;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char g_namCamFlag;
 extern unsigned char GetVBlankFlag(void);
 extern unsigned char VBlankValue_Get(void);
@@ -33,7 +34,7 @@ void KartShellRibbon_Update(DrawEffect *self)
         tex = Kart_rodata_803292E0;
         slot = driver->slot;
         if (g_gameMode == 0) {
-            if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData[0x19D] != 0 &&
+            if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.b19D != 0 &&
                 g_namCamFlag != 0 && slot != 6) {
                 self->handle[0].id = fn_80231BD4(slot, driver->chara, 0);
                 self->handle[1].id = tex.id[slot];

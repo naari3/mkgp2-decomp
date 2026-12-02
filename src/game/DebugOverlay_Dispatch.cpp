@@ -1,4 +1,5 @@
 #include "game/FlowDispatcher_private.h"
+#include "game/types/PlayerData.h"
 extern "C" {
 float MetricsTable_Get(int);
 float Profiler_DrawBar(int, int, int);
@@ -9,7 +10,7 @@ void MemoryHeap_GetStats(void *, int *, int *, int *);
 extern void *lbl_806CF010;
 extern float lbl_806D2268, lbl_806D226C, lbl_806D2270;
 extern const char *lbl_806D2260;
-extern signed char g_playerData[];
+extern PlayerData g_playerData;
 void fn_801934F4();
 void DebugOverlay_DumpPcbState();
 void DebugOverlay_KartPhysicsForLocalPlayer();
@@ -136,7 +137,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     case 12: DebugOverlay_KartPhysicsForLocalPlayer(); break;
     case 13:
         OverlayText(1, 2, 2, lbl_806D2260);
-        OverlayText(1, 2, 3, text + 0x540, g_playerData[0x198]);
+        OverlayText(1, 2, 3, text + 0x540, g_playerData.b198);
         break;
     }
 }

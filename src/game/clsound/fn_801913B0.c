@@ -1,4 +1,5 @@
 #include "game/types/bitfields.h"
+#include "game/types/PlayerData.h"
 /* clsound voice/listener unit, .text 0x801913B0..0x801933D0, merged from the
  * over-split per-function files (fn_801913B0 needs the listener pool that
  * fn_80192F04 owns: .data 0x80495F20..0x80495F48). */
@@ -855,7 +856,7 @@ void fn_80193134(unsigned char v) {
 /* WeatherSystem_PickVariant: forced id -1 consults the card flag and the
  * player data, 0..4 pick clear/cloudy/overcast/rain/thunder. */
 extern unsigned char Sci2Card_GetByteFlag1224(void);
-extern unsigned char g_playerData[0x1DC];
+extern PlayerData g_playerData;
 
 #pragma exceptions on
 unsigned char WeatherSystem_PickVariant(int forcedId) {
@@ -863,7 +864,7 @@ unsigned char WeatherSystem_PickVariant(int forcedId) {
         if ((Sci2Card_GetByteFlag1224() & 0xFF) == 0) {
             return 0x5F;
         }
-        forcedId = g_playerData[0xC];
+        forcedId = g_playerData.byte00C;
     }
     switch (forcedId) {
     case 0:

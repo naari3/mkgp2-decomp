@@ -4,6 +4,7 @@
  * effect frees itself. Picks the character voice lines on its first frame. */
 
 #include "game/types/ItemObject.h"
+#include "game/types/PlayerData.h"
 #include "game/types/Vec.h"
 #include "game/types/Vec2.h"
 #include "game/types/Int4.h"
@@ -46,7 +47,7 @@ typedef struct Camera {
 
 extern int g_gameMode;
 extern unsigned char g_namCamFlag;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern Int4 Kart_rodata_803292E0;
 extern Vec KartPair3ArmUpdate_rodata_803293D0;
 extern Camera lbl_805DF3D0;
@@ -87,7 +88,7 @@ static inline void Carrot_InitVoice(Carrots *c)
     lines = Kart_rodata_803292E0;
     character = kart->character;
     if (g_gameMode == 0) {
-        if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData[0x19D] && g_namCamFlag &&
+        if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.b19D && g_namCamFlag &&
             character != 6) {
             c->voice = fn_80231BD4(character, kart->lineSet, 0);
             c->line = lines.v[character];

@@ -1,5 +1,6 @@
 #ifdef __MWERKS__
 #include "libc/stddef.h"
+#include "game/types/PlayerData.h"
 #else
 #include <stddef.h>
 #endif
@@ -243,7 +244,7 @@ extern "C" {
 extern short clFlowCourse_data_8049B388[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, lbl_806CF12C;
 extern signed char lbl_806D184C, lbl_806D184D;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 void RumbleUpdate();
 #ifdef __MWERKS__
 void fn_801CEB78(CourseFlow *, int, int);
@@ -742,7 +743,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     case 2:
         SetSyncTarget(0x1A);
         if (IsSyncReached()) {
-            if (g_playerData[0x19F]) self->nextFlow = 0x21;
+            if (g_playerData.b19F) self->nextFlow = 0x21;
             else self->nextFlow = 0x22;
             CourseBanner *banner = self->banner;
             if (banner->state == 0 || banner->state == 1) {
