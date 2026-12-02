@@ -1,25 +1,19 @@
+#include "game/ProfilerMetrics.h"
+
 extern "C" {
-extern float g_metricsTable[49];
-extern const float lbl_806D2478;
 extern const float lbl_806D247C;
 
 void MetricsTable_ResetAll(void) {
-    for (int i = 0; i < 48; i++) {
-        g_metricsTable[i] = lbl_806D2478;
+    for (int i = 0; i < METRIC_SLOT_COUNT; i++) {
+        g_metricsTable[i].value = lbl_806D2478;
     }
 }
 
 float MetricsTable_Get(int index) {
-    unsigned char invalid;
-    if (index < 0 || index >= 48) {
-        invalid = 1;
-    } else {
-        invalid = 0;
-    }
-    if (invalid == 1) {
+    if (MetricSlot_IsOutOfRange(index) == 1) {
         return lbl_806D2478;
     }
-    float value = g_metricsTable[index];
+    float value = g_metricsTable[index].value;
     float result = lbl_806D2478;
     if (value > result) {
         result = value / lbl_806D247C;
