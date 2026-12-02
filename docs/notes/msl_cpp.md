@@ -110,6 +110,13 @@ as a reference and for local experiments only.
   (bytes of every function untouched; relocations, symbol values and
   unrelocated cross-function branches remapped). It runs from
   `tools/postprocess_extab_user.py` before `reorder_extab.py`.
+  Superseded 2026-12-02: the order is natural under `-sym on`. That
+  option gives every source file its own .text section (the unit's own file
+  first, then each header in the order its first function is generated), so
+  the weak functions are generated in the extab order yet land in their
+  header's section: this file, `<deque>`, `game/SteerPtr.h` (SteerPtr moved
+  there), `<cdeque>`; `__sinit` follows the last generated function. The
+  text_order entry is gone.
   Other things this unit needed:
   - `SteerPtr` (a stand-in for MSL `auto_ptr`) with an in-class `throw()`
     destructor; an out-of-class one makes the manager destructor 0x2D0

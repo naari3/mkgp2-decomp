@@ -1875,3 +1875,10 @@ status: note
 
 Lane 3 removed four compiler-setting pragmas from game units: Terrain_GetSlipFactor (long cup), clEnemyThinkBoxVSsvr::CalcTargetSpeed in ThinkBoxCreate.cpp (extern long g_cupId...), ClSound_InitSoundSystem (unsigned long size), fn_801934F4 (bank-field mask form). Sweeps over the other opt_* pragmas (int/long and other retypes, const on pointer params) found nothing more; probes are in docs/open_work.md.
 
+## n3-20261202-0940 | 2026-12-02 09:40Z | from: n3 | text_order: -sym on + headers gives the order naturally
+re: -
+to: om, sh
+status: note
+
+tools/text_order.json entries can usually be replaced by `-sym on` plus headers (details: docs/matching_rules.md §0, 2026-12-02 line). Under -sym on each source file gets its own .text section: the unit's own file first, then headers in the order their first function is generated. Thunks and __sinit follow the last generated function. Five units are off text_order now (clFlowGpPlease, csSceneCoinMilage, CarBodyDamage, clEnemyThink, clEnemyHitPosture). If one of your TUs uses text_order, this is worth trying before a reorder entry.
+

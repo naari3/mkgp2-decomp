@@ -13,11 +13,10 @@
  * Until 2026-12-01 this was 15 units (DriveBehavior_HandleWpType.c ..
  * fn_801E5A18.cpp, docs/reports/tu_boundary_audit.md M8).
  *
- * fakematch (post-process): tools/reorder_text.py moves the out-of-line
- *   template and inline functions into the target's .text order
- *   (tools/text_order.json). The target's extab shows the original compiler
- *   generated them in our order, so no source arrangement gives the text order.
- * natural: this file as it is, compiled without the reorder.
+ * -sym on: the out-of-line template and inline functions are generated in
+ * the target's extab order, and each lands in the .text section of the file
+ * it is defined in (this file, <deque>, game/SteerPtr.h, <cdeque>), which
+ * gives the target's .text order with no reorder tool.
  */
 #include <deque>
 
@@ -210,22 +209,7 @@ public:
 
 ENEMY_HIT_POSTURE(clEnemyHitJump)
 
-/* Owning pointer of the manager (a stand-in for MSL auto_ptr). */
-template <class T>
-class SteerPtr {
-public:
-    T *p;
-
-    SteerPtr() throw() : p(0) {}
-    ~SteerPtr() throw() { delete p; }
-    T *get() const throw() { return p; }
-    void reset(T *q) throw() {
-        if (p != q) {
-            delete p;
-            p = q;
-        }
-    }
-};
+#include "game/SteerPtr.h"
 
 class SteerMgr {
 public:
