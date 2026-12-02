@@ -4,7 +4,7 @@ struct HudModeInput { virtual void Destroy(int); };
 extern "C" {
 void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void SpriteSystem_End(int); void CardSession_Step();
 extern HudModeInput *g_pInputState;
-extern void *lbl_806D1A88;
+extern void *g_flowCardFader;
 void CupRoundTable_Destroy(); void JobRunner_Destroy(); void PreviewModel_FreeLists();
 void clMnSetting_Destroy(); void clMnLabelManager_Free(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
 void ItemDisplay_Destroy(); void clTimerDisp_dtor(void *,int);
@@ -16,7 +16,7 @@ extern "C" clResult *clResult_Create() { return new clResult; }
 clResult::~clResult() {
     CupRoundTable_Destroy(); JobRunner_Destroy(); PreviewModel_FreeLists(); clMnSetting_Destroy();
         clMnLabelManager_Free(); clMnPopupManager_Free(); clMnYesNoManager_Free(); ItemDisplay_Destroy();
-        if(lbl_806D1A88) { clTimerDisp_dtor(lbl_806D1A88,1); lbl_806D1A88=0; }
+        if(g_flowCardFader) { clTimerDisp_dtor(g_flowCardFader,1); g_flowCardFader=0; }
         FlashFx_Destroy(); RoundResult_Destroy(); PreviewLight_Release(); fn_801F8E54();
         if(g_pInputState) g_pInputState->Destroy(1);
         g_pInputState=0;

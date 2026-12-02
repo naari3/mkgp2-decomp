@@ -47,7 +47,7 @@ void clMnCardRenew::Select() {
         }
     }
     if(this->timer>0) --this->timer;
-    CreditMessage *message=lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new CreditMessage);
+    CreditMessage *message=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new CreditMessage);
     clTimerDisp_SetTime(message,(float)this->timer/lbl_806DBE54);
     UiSE_CountdownTick(this->timer);
     if(oldCursor!=this->cursor) UiSE_SelectChange();
@@ -60,7 +60,7 @@ void clMnCardRenew::Select() {
             else this->state=11;
         }
         CardCreditFlow_bss_806D1A90=0;
-        CreditMessage *message=lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new CreditMessage);
+        CreditMessage *message=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new CreditMessage);
         clTimerDisp_SetTime(message,lbl_806DBE58);
         SpritePairOwner_FadeOut(this->mark);
     }

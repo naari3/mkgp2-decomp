@@ -35,7 +35,7 @@ extern "C" {
 extern PlayerData g_playerData;
 extern unsigned char CardCreditFlow_bss_806D1A90;
 extern int CardCreditFlow_bss_806D1A94; extern const int lbl_806D1A98;
-extern CreditMessage *lbl_806D1A88;
+extern CreditMessage *g_flowCardFader;
 extern char CardCreditFlow_rodata_803EEF00[];
 extern void *CardCreditFlow_vtable_804EE714[];
 extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DBE4C,lbl_806DBE50,lbl_806DBE54,lbl_806DBE58;

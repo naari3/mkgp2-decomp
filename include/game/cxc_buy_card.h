@@ -21,11 +21,11 @@ struct BuyCardStep : CardStep {
 extern "C" {
 extern const int lbl_803BFF54[];
 extern const float lbl_806DA81C, lbl_806DA800;
-extern RefillSingleton *lbl_806D1A88;
+extern RefillSingleton *g_flowCardFader;
 extern PlayerData g_playerData;
 void TweenI_Set(void *, int, int, int);
 }
 static inline RefillSingleton *BuyRefill() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new RefillSingleton);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new RefillSingleton);
 }
 #endif

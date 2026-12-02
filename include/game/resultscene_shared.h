@@ -440,7 +440,7 @@ struct CoinPopupDetail {
 
 
 extern "C" {
-extern ItemMsgWnd *lbl_806D1A88;
+extern ItemMsgWnd *g_flowCardFader;
 extern void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);
@@ -450,7 +450,7 @@ extern void ReleaseResource(int id);
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new ItemMsgWnd);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
 }
 
 /* clYTaskInterface, clCTaskInterface: their tables stay in the interface unit. */

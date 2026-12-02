@@ -351,7 +351,7 @@ extern char lbl_806DB088[4];
 extern char lbl_806DB138[8];
 extern TaEntry lbl_80679C88;
 extern PlayerData g_playerData;
-extern ItemMsgWnd *lbl_806D1A88;
+extern ItemMsgWnd *g_flowCardFader;
 extern void *g_flashFx;
 extern float g_totalRaceTime;
 extern int g_reverseRoundFlag;
@@ -468,7 +468,7 @@ static inline void SetInput(unsigned char en) {
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new ItemMsgWnd);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
 }
 
 static inline void SetXY(Sprite *s, float x, float y) {
@@ -500,9 +500,9 @@ inline NameEntry::~NameEntry() {
         }
     }
     SetInput(0);
-    if (lbl_806D1A88 != 0) {
-        delete lbl_806D1A88;
-        lbl_806D1A88 = 0;
+    if (g_flowCardFader != 0) {
+        delete g_flowCardFader;
+        g_flowCardFader = 0;
     }
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);

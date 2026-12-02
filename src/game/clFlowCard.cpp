@@ -189,7 +189,7 @@ struct Fader {
 
 extern "C" {
 extern InputState *g_pInputState;
-extern Fader *lbl_806D1A88;
+extern Fader *g_flowCardFader;
 extern const float lbl_806D9A24;
 extern const float lbl_806D9A28;
 extern const float lbl_806D9A2C;
@@ -296,7 +296,7 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
 }
 
 static inline Fader *GetFader() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new Fader);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new Fader);
 }
 
 struct FadeTrack {
@@ -789,7 +789,7 @@ struct KeyTable {
     const unsigned short *chars;
     const unsigned short *marks[2];
 };
-extern "C" KeyTable lbl_8049A8F8[4];
+extern "C" KeyTable g_kanaMarkTables[4];
 
 /* A group of keys that light up together (0x1C). */
 struct KeyGroup {
@@ -1624,9 +1624,9 @@ struct NameEntry {
             }
         }
         SetInput(0);
-        if (lbl_806D1A88 != 0) {
-            delete lbl_806D1A88;
-            lbl_806D1A88 = 0;
+        if (g_flowCardFader != 0) {
+            delete g_flowCardFader;
+            g_flowCardFader = 0;
         }
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
@@ -1736,8 +1736,8 @@ static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out)
     }
     for (int t = 0; t < 4; t++) {
         for (int i = 0; i < 60; i++) {
-            if (prev == SJIS_WORD(&lbl_8049A8F8[t].chars[i]) && SJIS_WORD(&lbl_8049A8F8[t].marks[type][i]) != 0x8140) {
-                *(unsigned short *)out = SJIS_WORD(&lbl_8049A8F8[t].marks[type][i]);
+            if (prev == SJIS_WORD(&g_kanaMarkTables[t].chars[i]) && SJIS_WORD(&g_kanaMarkTables[t].marks[type][i]) != 0x8140) {
+                *(unsigned short *)out = SJIS_WORD(&g_kanaMarkTables[t].marks[type][i]);
                 return 0;
             }
         }
@@ -1806,7 +1806,7 @@ extern const char lbl_806D99CC[];
 extern const char lbl_806D99D4[];
 extern const char lbl_806D99DC[];
 extern const char lbl_806D99E4[];
-const unsigned short *lbl_8049A890[13] = {
+const unsigned short *g_defaultCharaNamesEn[13] = {
     (const unsigned short *)lbl_806D99B4,
     (const unsigned short *)&lbl_80399D78,
     (const unsigned short *)lbl_806D99BC,
@@ -1821,7 +1821,7 @@ const unsigned short *lbl_8049A890[13] = {
     (const unsigned short *)&lbl_80399DCC,
     (const unsigned short *)&lbl_80399DD8,
 };
-const unsigned short *lbl_8049A8C4[13] = {
+const unsigned short *g_defaultCharaNamesJp[13] = {
     (const unsigned short *)&lbl_80399DE4,
     (const unsigned short *)&lbl_80399DF0,
     (const unsigned short *)&lbl_80399DFC,
@@ -1836,7 +1836,7 @@ const unsigned short *lbl_8049A8C4[13] = {
     (const unsigned short *)&lbl_80399E44,
     (const unsigned short *)&lbl_80399E50,
 };
-KeyTable lbl_8049A8F8[4] = { 0 };
+KeyTable g_kanaMarkTables[4] = { 0 };
 /* The game library copies 16-bit code units on every host. Keep its C symbol
  * separate from the host CRT's wchar_t overload in this C++ file. */
 #ifdef __MWERKS__
@@ -1982,23 +1982,23 @@ KeyBoard::~KeyBoard() {}
 #pragma pop
 
 
-extern "C" void fn_801C1C14() {
+extern "C" void KanaMarkTables_Init() {
     lbl_806D1860 = lbl_806D9A04;
     lbl_806D1864 = lbl_806D9A04;
     lbl_806D1868 = lbl_806D9A08;
     lbl_806D186C = lbl_806D9A08;
-    lbl_8049A8F8[0].chars = lbl_806D99EC;
-    lbl_8049A8F8[0].marks[0] = lbl_806D99F0;
-    lbl_8049A8F8[0].marks[1] = lbl_806D99F4;
-    lbl_8049A8F8[1].chars = lbl_806D99F8;
-    lbl_8049A8F8[1].marks[0] = lbl_806D99FC;
-    lbl_8049A8F8[1].marks[1] = lbl_806D9A00;
-    lbl_8049A8F8[2].chars = lbl_806D9A04;
-    lbl_8049A8F8[2].marks[0] = lbl_806D9A04;
-    lbl_8049A8F8[2].marks[1] = lbl_806D9A04;
-    lbl_8049A8F8[3].chars = lbl_806D9A08;
-    lbl_8049A8F8[3].marks[0] = lbl_806D9A08;
-    lbl_8049A8F8[3].marks[1] = lbl_806D9A08;
+    g_kanaMarkTables[0].chars = lbl_806D99EC;
+    g_kanaMarkTables[0].marks[0] = lbl_806D99F0;
+    g_kanaMarkTables[0].marks[1] = lbl_806D99F4;
+    g_kanaMarkTables[1].chars = lbl_806D99F8;
+    g_kanaMarkTables[1].marks[0] = lbl_806D99FC;
+    g_kanaMarkTables[1].marks[1] = lbl_806D9A00;
+    g_kanaMarkTables[2].chars = lbl_806D9A04;
+    g_kanaMarkTables[2].marks[0] = lbl_806D9A04;
+    g_kanaMarkTables[2].marks[1] = lbl_806D9A04;
+    g_kanaMarkTables[3].chars = lbl_806D9A08;
+    g_kanaMarkTables[3].marks[0] = lbl_806D9A08;
+    g_kanaMarkTables[3].marks[1] = lbl_806D9A08;
 }
 /* fakematch (hand): placing the existing KeyVecBase reverse-destruction loop
  * here emits clear after the storage destructor. The keyboard records use
@@ -2772,7 +2772,7 @@ void NameEntry::BuildKeys() {
         for (int g = 0; g < 3; g++) {
             short x = 0x3C + g * 0xBB;
             for (int k = 0; k < 5; k++) {
-                unsigned int code = SJIS_WORD(&lbl_8049A8F8[mode].chars[n]);
+                unsigned int code = SJIS_WORD(&g_kanaMarkTables[mode].chars[n]);
                 if (n != 59) {
                     if (code != 0x8140) {
                         keys[r][g * 5 + k] = new NameKey(x, sy, code);
@@ -2821,7 +2821,7 @@ void NameEntry::Commit() {
     if (n >= 5) {
         DebugPrintf("NameCheck %s\n", "name_entry.hpp");
         int chr = g_characterId;
-        CopyCardWide(buf, isJapanese() == 0 ? lbl_8049A890[chr] : lbl_8049A8C4[chr], 5);
+        CopyCardWide(buf, isJapanese() == 0 ? g_defaultCharaNamesEn[chr] : g_defaultCharaNamesJp[chr], 5);
         for (int i = 0; i < 5; i++) {
             name.Back();
         }
@@ -3724,7 +3724,7 @@ void clFlowCard::Draw() {
     }
 }
 
-__declspec(section ".ctors") static void (*const initKeyboardTables)() = fn_801C1C14;
+__declspec(section ".ctors") static void (*const initKeyboardTables)() = KanaMarkTables_Init;
 
 #pragma inline_max_size(100000)
 

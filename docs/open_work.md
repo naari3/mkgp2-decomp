@@ -1550,7 +1550,7 @@ piece of the port's C++ ABI bridge) and from typed members.
     give the same code once the two point lists' bounds are hidden (reads
     two points past each list; regalloc_patterns.md 138, one marked
     fakematch for the block-scope declarations).
-  - clFlowCard's keyboard tables (fn_801C1C14): `KeyTable t[4] = { {
+  - clFlowCard's keyboard tables (KanaMarkTables_Init): `KeyTable t[4] = { {
     lbl_806D99EC, ... } }` plus four pointer definitions give the same 0x6C
     bytes as `__sinit_clFlowCard_cpp`, but the compiler puts it after the
     six destructors (KeyBoard, KeyboardGroups, OwnX<ChoicePanel>,

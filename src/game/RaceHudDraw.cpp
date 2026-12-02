@@ -13,10 +13,10 @@ clResultInterface::clResultInterface() : state(-1),child(0) {
     PcbLink_GetInstance()->SetOther(1);
     FlashFx_GetInstance();
     ItemDisplay_GetOrCreate();
-    lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);
+    g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new ItemMsgWnd);
 }
 clResultInterface::~clResultInterface() {
-    if(lbl_806D1A88) { clTimerDisp_dtor(lbl_806D1A88,1); lbl_806D1A88=0; }
+    if(g_flowCardFader) { clTimerDisp_dtor(g_flowCardFader,1); g_flowCardFader=0; }
     fn_8011F86C(); PcbLink_GetInstance()->SetOther(0);
     PcbLink_Destroy(); FlashFx_Destroy(); ItemDisplay_Destroy();
 }
@@ -46,7 +46,7 @@ void clResultInterface::Draw() {
         FlashFx_Draw(g_flashFx);
         if (this->child && !((SceneBase *)this->child)->done) ((SceneBase *)this->child)->Draw();
         ItemDisplay_Draw(ItemDisplay_GetOrCreate());
-        ItemMsgWnd *msg=lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);
+        ItemMsgWnd *msg=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new ItemMsgWnd);
         clTimerDisp_Draw(msg);
         clMnCardT0Interface_DrawOwner(&static_cast<ResultListOwner &>(*this));
         for(int i=0;i<=7;++i) { SpriteHandle_DrawSingleLayer(i); PreviewModel_RenderLayer(i); }

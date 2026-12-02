@@ -46,7 +46,7 @@ struct SetupName {
 };
 struct PrintMessage { ~PrintMessage(); };
 extern "C" {
-extern PrintMessage *lbl_806D1A88;
+extern PrintMessage *g_flowCardFader;
 extern const int lbl_806D1AB0;
 void SetRumbleOutput(int, int);
 }
@@ -62,9 +62,9 @@ inline SetupName::~SetupName() {
         for (int j = 0; j < 15; j++) operator delete(bufs[i][j]);
     }
     SetInput(0);
-    if (lbl_806D1A88) {
-        delete lbl_806D1A88;
-        lbl_806D1A88 = 0;
+    if (g_flowCardFader) {
+        delete g_flowCardFader;
+        g_flowCardFader = 0;
     }
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);

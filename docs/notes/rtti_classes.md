@@ -2204,7 +2204,7 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
 
 - The explicit pool data (keyboard tables, Shift-JIS strings) is defined in
   the TU in address order; it comes out first, as in the target. The two
-  string-pointer tables and `KeyTable lbl_8049A8F8[4] = { 0 }` (an
+  string-pointer tables and `KeyTable g_kanaMarkTables[4] = { 0 }` (an
   initialized aggregate stays in `.data`; the sinit fills it) are defined
   too. The CardBuy debug strings are literals again: the compiler addresses
   them from the section base (`lbl_80399870 + 0xACC`) by itself.

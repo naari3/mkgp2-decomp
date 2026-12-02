@@ -90,7 +90,7 @@ extern PlayerData g_playerData;
 extern long g_characterId;
 extern unsigned char lbl_806D1264[3];
 extern InputState *g_pInputState;
-extern RefillSingleton *lbl_806D1A88;
+extern RefillSingleton *g_flowCardFader;
 void RefillChoice_MoveCursor(RefillChoice *, int);
 void RefillChoice_Update(RefillChoice *);
 int ItemUnlock_Get(int, int);
@@ -273,7 +273,7 @@ static inline float SlideX(int offset, float x) {
     return slide + x;
 }
 static inline RefillSingleton *GetRefillSingleton() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new RefillSingleton);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new RefillSingleton);
 }
 static inline void ApplyFade(ItemSelectState *self, float fade) {
     int alpha = 255.0f * fade;
@@ -457,9 +457,9 @@ public:
 }; /* size 0x34 */
 
 static inline void ItemMsg_Destroy(void) {
-    if (lbl_806D1A88 != 0) {
-        clTimerDisp_dtor(lbl_806D1A88, 1);
-        lbl_806D1A88 = 0;
+    if (g_flowCardFader != 0) {
+        clTimerDisp_dtor(g_flowCardFader, 1);
+        g_flowCardFader = 0;
     }
 }
 

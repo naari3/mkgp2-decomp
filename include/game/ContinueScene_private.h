@@ -56,7 +56,7 @@ struct ItemDisplay;
 struct RankLog;
 
 extern "C" {
-extern ItemMsgWnd *lbl_806D1A88;
+extern ItemMsgWnd *g_flowCardFader;
 extern const int lbl_806D1AB8;
 extern unsigned char lbl_806D17F0;
 extern unsigned char lbl_806D17F1;
@@ -115,7 +115,7 @@ unsigned char PlayerData_HasReachedRound(void *data, int cc, int cup, int mode);
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new ItemMsgWnd);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
 }
 
 static inline RankLog *GetRankLog() {

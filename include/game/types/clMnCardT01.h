@@ -20,7 +20,7 @@ struct CardChoicePanel;
 
 extern "C" {
 extern InputState *g_pInputState;
-extern ItemMsgWnd *lbl_806D1A88;
+extern ItemMsgWnd *g_flowCardFader;
 extern int lbl_803BFF40[];
 extern const char *lbl_804EBF58[][3];
 extern const float lbl_806DA800;
@@ -66,7 +66,7 @@ struct CoinPopupDetail {
 };
 
 static inline ItemMsgWnd *ItemMsg_Get() {
-    return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new ItemMsgWnd);
+    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new ItemMsgWnd);
 }
 
 

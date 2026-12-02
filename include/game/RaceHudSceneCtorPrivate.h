@@ -27,7 +27,7 @@ struct HudDisplayFlags { unsigned char active; char pad01[0x11]; unsigned char o
 HudDisplayFlags *PcbLink_GetInstance();
 void FlashFx_GetInstance();
 void *ItemDisplay_GetOrCreate();
-extern ItemMsgWnd *lbl_806D1A88;
+extern ItemMsgWnd *g_flowCardFader;
 }
 static inline void CreateHudInput() {
     InputImpl *p=(InputImpl *)Alloc(0x28);
