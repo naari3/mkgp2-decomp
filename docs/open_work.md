@@ -675,6 +675,19 @@ Tried without result this round:
     function generated after the last .cpp function does pull the thunk
     into that header's .text, so the target's last generated function was
     from a header (nothing with an extab).
+  - teSingleton, solved where the constructor is out of line (clLineManager,
+    ShadowAreaMgr, 12-02): include game/types/teSingleton.h (inline virtual
+    destructor, `static T *ms_instance` renamed to the unit's instance
+    symbol) and build with -sym on. The base destructor is then generated
+    right after the constructor (its cleanup names it) and its text goes to
+    the header's .text after the unit's own, as in the target. Extab entries
+    of weak copies that the link drops (a kept copy in an earlier unit, e.g.
+    ~ScopedTimer, ~Vec3f) end up last by themselves, so they need no order
+    entry. Still open: clGame (the base text must precede
+    KartDriverArray_StaticCtor, which -sym on puts after it; probably a real
+    __sinit), clPlaneHitManager (~FacePtrVec and the base destructor come
+    after BuildPlaneAndEdges in the target), clDrawManager, TransitionEffect
+    and RankLog (inline constructor in GetOrCreate), clItemBoxManager.
   - clDrawManager (and the other teSingleton units): with the template in
     a header (`static T *ms_instance`, inline dtor) the dtor comes right
     after DrawManager_GetOrCreate; the target has it one export earlier.
