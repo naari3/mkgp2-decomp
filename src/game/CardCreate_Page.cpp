@@ -2683,17 +2683,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_p3(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 extern "C"{
 
 extern const char lbl_80310448[], lbl_80310478[];
@@ -2753,9 +2742,9 @@ if (s[0x290/4] == 0) {
 b0 = b1 = b2 = b3 = b4 = b5 = b6 = b7 = b8 = b9 = b10 = b11 = b12 = lbl_806D2D70;
 }
 if (self->variant == 0)
-TestPage_DrawItems_p3(self, (MenuItem *)(tables + 0x191C), self->cursor + 12);
+TestPage_DrawItems(self, (MenuItem *)(tables + 0x191C), self->cursor + 12);
 else
-TestPage_DrawItems_p3(self, (MenuItem *)(tables + 0x19DC), self->cursor + 12);
+TestPage_DrawItems(self, (MenuItem *)(tables + 0x19DC), self->cursor + 12);
 DrawText(self->text, 98, 120, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * b0, lbl_806D2D74 * b1, lbl_806D2D74 * b2, lbl_806D2D74 * b3);
 DrawText(self->text, 98, 144, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * b4, lbl_806D2D74 * b5, lbl_806D2D74 * b6, lbl_806D2D74 * b7);
 DrawText(self->text, 98, 168, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * b8, lbl_806D2D74 * b9, lbl_806D2D74 * b10, lbl_806D2D74 * b11);
@@ -2765,7 +2754,7 @@ DrawText(self->text, 98, 264, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a4, 
 DrawText(self->text, 98, 288, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a8, lbl_806D2D74 * a9, lbl_806D2D74 * a10, lbl_806D2D74 * a11);
 DrawText(self->text, 98, 312, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * a12);
 } else {
-TestPage_DrawItems_p3(self, (MenuItem *)(tables + 0x1A9C), self->cursor + 6);
+TestPage_DrawItems(self, (MenuItem *)(tables + 0x1A9C), self->cursor + 6);
 DrawText(self->text, 98, 96, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a0, lbl_806D2D74 * a1, lbl_806D2D74 * a2, lbl_806D2D74 * a3);
 DrawText(self->text, 98, 120, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a4, lbl_806D2D74 * a5, lbl_806D2D74 * a6, lbl_806D2D74 * a7);
 DrawText(self->text, 98, 144, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a8, lbl_806D2D74 * a9, lbl_806D2D74 * a10, lbl_806D2D74 * a11);
@@ -3621,17 +3610,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_p12(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 struct CardCreateState {
 int phase;
 int cursor;
@@ -3838,17 +3816,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_p13(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 struct RenewCount {
 unsigned char remaining;
 unsigned char used;
@@ -4043,17 +4010,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_p14(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 extern "C"{
 
 extern char lbl_806D2DB4[5];
@@ -4201,17 +4157,6 @@ extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems_p15(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 extern "C"{
 
@@ -4382,17 +4327,6 @@ extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems_p16(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 extern "C"{
 
@@ -4647,17 +4581,6 @@ extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems_v2(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 extern "C"{
 
@@ -4916,17 +4839,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_v3(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 struct CardCheckSettings { unsigned int words[10]; };
 struct CardCheckRecords { unsigned int words[119]; };
 struct CardCheckData {
@@ -5177,17 +5089,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_p19(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 extern "C"{
 
 
@@ -5325,17 +5226,6 @@ extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems_p20(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 extern "C"{
 
@@ -5645,17 +5535,6 @@ extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems_p22(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 extern "C"{
 
@@ -6083,17 +5962,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_v4(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 class LampTester {
 public:
 LampTester(int mode);
@@ -6149,7 +6017,7 @@ if (self->lampTester != 0) {
 }
 if (phase == 2) {
 if (self->sub == -1) {
-TestPage_DrawItems_v4(self, (*(MenuItem (*)[])&LampTest_Page_data_803FC7B0), self->cursor + 1);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&LampTest_Page_data_803FC7B0), self->cursor + 1);
 } else if (self->lampTester != 0) {
 ((class LampTester *)self->lampTester)->Draw();
 }
@@ -8689,17 +8557,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_p28(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 extern "C"{
 
 extern const char lbl_806D2D94[4];
@@ -8758,7 +8615,7 @@ MonitorTest_Page((TestPage *)self, 0, 2);
 }
 }
 if (phase == 2) {
-TestPage_DrawItems_p28(self, (*(MenuItem (*)[])&LampTestIndiv_Page_data_803FC708), self->cursor + 2);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&LampTestIndiv_Page_data_803FC708), self->cursor + 2);
 if (self->text != 0) {
 if ((((unsigned char *)(self))[0x51]) == 1) {
 DrawText(self->text, 0x15E, 0x78, 4, 1.0f, lbl_806D2DAC);
@@ -8938,17 +8795,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_p30(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 extern "C"{
 extern unsigned short g_jvsOperatorBits[16];
 
@@ -9017,7 +8863,7 @@ DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, pool + 0x2668);
 }
 return 1;
 }
-TestPage_DrawItems_p30((TestPage *)self, (*(MenuItem (*)[])&HandleInitialize_Page_data_803FC5F4), -1);
+TestPage_DrawItems((TestPage *)self, (*(MenuItem (*)[])&HandleInitialize_Page_data_803FC5F4), -1);
 if (self->text != 0) {
 int ds = g_jvsOperatorBits[4] - self->steer;
 int da = g_jvsOperatorBits[5] - self->accel;
@@ -9055,17 +8901,6 @@ extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems_p31(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 extern "C"{
 
@@ -9116,7 +8951,7 @@ UI_PageDispatcher(self, 0);
 }
 }
 if (phase == 2) {
-TestPage_DrawItems_p31(self, (*(MenuItem (*)[])&MonitorTest_Page_data_803FC588), self->cursor + 1);
+TestPage_DrawItems(self, (*(MenuItem (*)[])&MonitorTest_Page_data_803FC588), self->cursor + 1);
 if (!MonitorTest_IsSettled()) {
 DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, lbl_80310C74, lbl_806D1114 / 60);
 } else if (self->cursor != 3) {
@@ -9144,17 +8979,6 @@ extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-static inline void TestPage_DrawItems_p32(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
 }
 struct GameSettings {
 unsigned char pad0[0x21];
@@ -9272,7 +9096,7 @@ self->next = 0;
 }
 if (phase == 2) {
 joined = PcbSync_CountJoinedPcbs();
-TestPage_DrawItems_p32(self, (*(struct MenuItem (*)[])&GameSetting_Page_VariantA_data_803FC444), self->cursor + 3);
+TestPage_DrawItems(self, (*(struct MenuItem (*)[])&GameSetting_Page_VariantA_data_803FC444), self->cursor + 3);
 if (self->text != 0) {
 DrawText(self->text, 0x16c, 0x30, 2, 1.0f, lbl_806D2DA4);
 if (joined <= 1) {
@@ -9419,7 +9243,7 @@ self->next = 0;
 }
 if (phase == 2) {
 joined = PcbSync_CountJoinedPcbs();
-TestPage_DrawItems_p32(self, (*(struct MenuItem (*)[])&GameSetting_Page_VariantB_data_803FC2D0), self->cursor + 3);
+TestPage_DrawItems(self, (*(struct MenuItem (*)[])&GameSetting_Page_VariantB_data_803FC2D0), self->cursor + 3);
 if (self->text != 0) {
 DrawText(self->text, 0x16c, 0x30, 2, 1.0f, lbl_806D2DA4);
 if (joined <= 1) {
@@ -9591,7 +9415,7 @@ self->next = 0;
 }
 if (phase == 2) {
 joined = PcbSync_CountJoinedPcbs();
-TestPage_DrawItems_p32(self, (*(struct MenuItem (*)[])&GameSetting_Page_data_803FC174), self->cursor + 3);
+TestPage_DrawItems(self, (*(struct MenuItem (*)[])&GameSetting_Page_data_803FC174), self->cursor + 3);
 if (self->text != 0) {
 DrawText(self->text, 0x16c, 0x30, 2, 1.0f, lbl_806D2DA4);
 if (joined <= 1) {
@@ -9686,17 +9510,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-static inline void TestPage_DrawItems_p33(TestPage *self, MenuItem *it, int sel)
-{
-int i;
-for (i = 0; it[i].text != 0; i++) {
-if (i != sel || self->blink <= 0x1E) {
-if (self->text != 0) {
-DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-}
-}
-}
-}
 typedef struct ServiceMenuRec_p33 {
 void *vtbl;
 int isJapanese;
@@ -9774,7 +9587,7 @@ selected = self->cursor;
 if (selected > 4) {
 selected -= 3;
 }
-TestPage_DrawItems_p33((TestPage *)self, (*(MenuItem (*)[])&GameTestTopMenu_Page_data_803FC0D8), selected + 2);
+TestPage_DrawItems((TestPage *)self, (*(MenuItem (*)[])&GameTestTopMenu_Page_data_803FC0D8), selected + 2);
 } else {
 DrawStandardItems(self, (*(MenuItem (*)[])&GameTestTopMenu_Page_data_803FC018));
 }
