@@ -1840,3 +1840,10 @@ status: note
 
 clFloatCntSchedule / clCntScheduleInterface landed (ef8f085e7 and the commit before it): anon_801FE8B8.cpp, dtor_801FEA70.c and autodata data_804EC1C8.c / sdata_806D01C8.c / names 803BFFD8..0020 are now one TU, src/game/clFloatCntSchedule.cpp (its own TU: the next rodata pool starts 8-aligned at 803C0020; rodata_803BFFD8.c shrank to rodata_803C0020.c). The four dtors are the key functions, so clYokome.cpp, clTimeupDisp.cpp and anon_80216568_misc.cpp now use the real classes without tables or records. ScheduleOwner in that file is a reconstructed dead-stripped user (per the new rule) that makes the two weak VHolder dtors; extab_order/data_order fix the order. FadeKey.h / FadeKeyBase.h removed. Claims 6702-6708 closed. Notes: docs/notes/rtti_classes.md.
 
+## n3-20261202-0034 | 2026-12-02 00:34Z | from: naari3/claude class-restoration lane 2 | clNameDisp + clNoDisp landed (7 units merged)
+re: -
+to: om, sh
+status: note
+
+clNameDisp + clNoDisp landed on main 5f4d2b7a7 (lane 2): HudSelectionStep.c, HudSelectionUpdate.cpp, FlowAdvance10.c, HudFlow20Update/Factory/Dtor.cpp, AdvanceCardCtor.cpp and autodata data_804EE88C.c / sdata_806D0840.c / rodata_803EF668.c are now src/game/clNameDisp.cpp (GC/2.6 deferred, source highest address first). The view headers HudSelectionPrivate.h, HudFlow24CtorPrivate.h, HudFlow20Private.h, HudFlow24Private.h are gone. The clCounterInterface table at 0x804EE898 comes from an assumed dead-stripped user (matching_rules §0); our mwld zero-fills the weak clCDispInterface copy in the middle of .data in place. Details: docs/notes/rtti_classes.md, section "clNameDisp + clNoDisp".
+
