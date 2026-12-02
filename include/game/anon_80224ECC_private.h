@@ -74,7 +74,7 @@ void CreditMgr_SetActiveSlot(int slot);
 int InitRumbleController(int deviceId);
 #include "game/types/SpriteResourceId.h"
 void fn_8023F5B4(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
-void fn_801A0004(Sprite *spr);
+void SpriteAnim_Draw(Sprite *spr);
 unsigned char Sprite_AdvanceAnim(Sprite *spr, float dt);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);

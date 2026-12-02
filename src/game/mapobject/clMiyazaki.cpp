@@ -192,7 +192,7 @@ public:
 extern "C++" {
 extern Obj *lbl_806D15FC;
 void clMnLabelManager_Draw(void);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void fn_80180B34(void);
 void fn_8018005C(void);
 void HSD_StateInvalidate(int);
@@ -207,7 +207,7 @@ void clMiyazaki::Draw() {
         view9::clMnLabelManager_Draw();
         view9::lbl_806D15FC->Draw();
     }
-    view9::fn_8011FAB8();
+    view9::SpriteHandle_DrawAllLayersThunk2();
     view9::fn_80180B34();
     if (view9::lbl_806D15FC == 0) {
         view9::fn_8018005C();

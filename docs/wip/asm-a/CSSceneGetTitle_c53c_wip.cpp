@@ -431,12 +431,12 @@ extern unsigned int lbl_806D7E18;
 extern unsigned int lbl_806D7E1C;
 extern char RaceHud_80147470_rodata_803628A8[];
 extern void HSD_StateInvalidate(int n);
-extern void fn_8011FAB8(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void fn_8013D940(int i);
 extern void Stop__16clCSPartsConquerFv(void *p);
 extern void fn_80167F24(int layer, const unsigned short *s, float x, float y, ...);
 void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
-extern void fn_801A0004(void *spr);
+extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int chr, int kart);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int chr, int kart, int special);
 extern unsigned char fn_80231B74(int id);
@@ -1254,7 +1254,7 @@ extern "C" asm void Draw__17clCSSceneAccoladeFv(void) { /* 0x8014ADB4 size:0x364
     blt fn_8014ADB4_L_8014B090
     cmpwi r0, 0x7
     bgt fn_8014ADB4_L_8014B090
-    bl fn_8011FAB8
+    bl SpriteHandle_DrawAllLayersThunk2
     fn_8014ADB4_L_8014B090:
     lwz r0, 0x24(r29)
     cmpwi r0, 0xe
@@ -1275,7 +1275,7 @@ extern "C" asm void Draw__17clCSSceneAccoladeFv(void) { /* 0x8014ADB4 size:0x364
     lwz r3, 0x64(r29)
     cmplwi r3, 0x0
     beq fn_8014ADB4_L_8014B0DC
-    bl fn_801A0004
+    bl SpriteAnim_Draw
     fn_8014ADB4_L_8014B0DC:
     li r24, 0x0
     fn_8014ADB4_L_8014B0E0:

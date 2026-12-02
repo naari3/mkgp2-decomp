@@ -1070,7 +1070,7 @@ void clDrawMan_EndFrame_NoOp(VObj *dm);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(Scene3D *scene);
-void fn_8016B0C4(void);
+void SceneFog_Apply(void);
 void KartItem_RenderPipelinedWithEffects(void *kart, int a);
 void Object_RenderJObjIfWithinRange(void *obj);
 void CourseEnvironment_RenderObjects_Timed(void *env);
@@ -1123,7 +1123,7 @@ void clCGameDN::Draw() {
             clDrawMan_SetMaxClipZ(GetDrawMan(), lbl_806DADD4);
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(env);

@@ -16,7 +16,7 @@ index aaf185c..02555c1 100644
  extern void PreloadEffectResources();
  extern void PreloadItemResources();
  void *ResolveJointByName(void *root, char *name);
-@@ -372,8 +372,8 @@ extern void fn_80293BBC();
+@@ -372,8 +372,8 @@ extern void AmSys_GetInfo();
  int isJapanese(void);
  extern unsigned int g_kartStartSlot;
  extern unsigned int lbl_806D7F68;

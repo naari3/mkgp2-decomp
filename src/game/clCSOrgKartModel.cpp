@@ -42,7 +42,7 @@ void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
-void *fn_8013BC98(void);
+void *OrthoCam_GetView(void);
 void *PreviewLight_Get(void);
 void fn_8013BB1C(void *cam, float a, float b);
 unsigned char fn_8013BC38(void *cam);
@@ -364,7 +364,7 @@ void clCSOrgKartModel::Update() {
 }
 
 void clCSOrgKartModel::Draw() {
-    if (fn_8013BC98() != 0 && PreviewLight_Get() != 0) {
+    if (OrthoCam_GetView() != 0 && PreviewLight_Get() != 0) {
         if (kartAnim != 0) {
             Object_RenderJObjTree(kart, 7);
             Object_RenderJObjTree(tires, 7);
@@ -373,17 +373,17 @@ void clCSOrgKartModel::Draw() {
             }
             DrawPony();
         } else {
-            fn_8013BB1C(fn_8013BC98(), camA, camB);
-            if (fn_8013BC38(fn_8013BC98())) {
+            fn_8013BB1C(OrthoCam_GetView(), camA, camB);
+            if (fn_8013BC38(OrthoCam_GetView())) {
                 PreviewLight_Apply(PreviewLight_Get());
-                fn_8013BBFC(fn_8013BC98());
+                fn_8013BBFC(OrthoCam_GetView());
                 Object_RenderJObjTree(kart, 7);
                 Object_RenderJObjTree(tires, 7);
                 if (driver != 0) {
                     Object_RenderJObjTree(driver, 7);
                 }
                 DrawPony();
-                fn_8013BB9C(fn_8013BC98());
+                fn_8013BB9C(OrthoCam_GetView());
                 PreviewLight_Deactivate(PreviewLight_Get());
             }
         }

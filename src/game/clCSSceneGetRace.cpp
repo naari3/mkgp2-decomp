@@ -7,7 +7,7 @@ static SpriteResourceId sBannerSprite = { 0x68 };
 
 void clCSSceneGetRace::Draw() {
     if (spr[0]) {
-        fn_801A0004(spr[0]);
+        SpriteAnim_Draw(spr[0]);
     }
     obj->Draw();
 }

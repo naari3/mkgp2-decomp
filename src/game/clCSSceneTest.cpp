@@ -39,7 +39,7 @@ void SetCourseParams(unsigned int, int, int, int);
 void SpriteHandle_DrawSingleLayer(int on);
 void fn_801493B0(void *d);
 void PreviewModel_RenderAll(void);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(void *, int, unsigned char, int, int);
 void fn_80168A4C(void *, const char *, float, float, ...);
@@ -697,6 +697,6 @@ void clCSSceneTest::Draw() {
         }
         break;
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
     HSD_StateInvalidate(-1);
 }

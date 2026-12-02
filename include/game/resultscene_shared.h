@@ -546,7 +546,7 @@ extern "C" {
 
 extern void MemoryManager_TimedFree(void *p);
 extern void SpriteHandle_DrawOnce(void *p, int n);
-extern void fn_801A0004(void *p);
+extern void SpriteAnim_Draw(void *p);
 extern void ChoicePanel_Update(void *self, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(CoinPopupDetail *self);
 extern char __vt__Q215clCSSceneEnding15clTaskInterface[];
@@ -782,7 +782,7 @@ extern const float lbl_806D8760, lbl_806D86B8, lbl_806D86B4;
 extern void clCSModel_SetAlpha(VObj *p, float a);
 extern void clCSModel_SetScale(VObj *p, float x, float y, float z);
 extern void clCSModel_SetRotation(VObj *p, float x, float y, float z);
-extern void fn_8011FAB8(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(RYScene *s);
 extern void LObjList_ApplyForCObj(void *l);
 extern void CObj_DebugVizPathFlush(RYScene *s);

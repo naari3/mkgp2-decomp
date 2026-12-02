@@ -54,7 +54,7 @@ const char *fn_8023DAA8(int item);
 void DebugPrintf(const char *fmt, ...);
 void SpriteHandle_DrawOnce(ResCtrl *rc, int a);
 void SpriteHandle_DrawSingleLayer(int mode);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *ctx, InfoText *text, int a);
 }
@@ -273,7 +273,7 @@ void clItemViewer::Draw() {
         TexMgr_SetTexture(text.tm(), "Next Item");
         TextRenderer_Draw(ctx, &text, 7);
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 void clItemViewer::LoadModel() {

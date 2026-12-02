@@ -31,7 +31,7 @@ extern const float lbl_806DAC34;
 extern const float lbl_806DAC38;
 extern const float lbl_806DAC3C;
 
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);

@@ -20,7 +20,7 @@ void GXDrawDone();
 void Object_DtorWithGXSync(void *, int);
 void CObj_DebugVizPathFlush(ViewerScene3D *);
 void Object_RenderJObjTree(void *, int);
-void fn_8011FAB8();
+void SpriteHandle_DrawAllLayersThunk2();
 void HSD_StateInvalidate(int);
 }
 #include "game/Scene_8015B790_private.h"
@@ -239,6 +239,6 @@ void clCSSceneCourceAdj::Draw() {
             lbl_806D1588->Draw();
         }
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
     HSD_StateInvalidate(-1);
 }

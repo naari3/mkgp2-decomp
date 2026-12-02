@@ -111,7 +111,7 @@ extern const unsigned int lbl_806DC1B8;
 void clDrawMan_Buckets_Reset(void *);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(void *);
-void fn_8016B0C4(void);
+void SceneFog_Apply(void);
 void KartItem_RenderPipelinedWithEffects(void *, int);
 void Object_RenderJObjIfWithinRange(void *);
 void CourseEnvironment_RenderObjects_Timed(void *);
@@ -686,7 +686,7 @@ void clCGameWC::Draw()
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(*(void **)&lbl_806D10AC));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(((RevScene *)scene));
-            fn_8016B0C4();
+            SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(environment);

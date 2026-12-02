@@ -973,7 +973,7 @@ extern "C" {
 
 extern void MemoryManager_TimedFree(void *p);
 extern void SpriteHandle_DrawOnce(void *p, int n);
-extern void fn_801A0004(void *p);
+extern void SpriteAnim_Draw(void *p);
 extern void fn_80160588(void *self, int n, bool confirm);
 extern void fn_80161720(CoinPopupDetail *self);
 extern char __vt__Q215clCSSceneEnding15clTaskInterface[];
@@ -1016,7 +1016,7 @@ typedef struct {
 void fn_8015E804(Obj8015E804 *o) {
     if (o->mode != 1) {
         SpriteHandle_DrawOnce(o->sub, 3);
-        fn_801A0004(o->p6c);
+        SpriteAnim_Draw(o->p6c);
     }
 }
 
@@ -1069,7 +1069,7 @@ void fn_8015E48C(Obj8015E48C *o) {
         fn_8014017C(o->p1c);
         SpriteHandle_DrawOnce(o->res28, 0);
         SpriteHandle_DrawOnce(o->res80, 7);
-        if (o->stage >= 3) fn_801A0004(o->p24);
+        if (o->stage >= 3) SpriteAnim_Draw(o->p24);
         for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
         o->on = 0;
@@ -1103,7 +1103,7 @@ void Draw__17clCSPartsGetTitleFv(ResultScreen *s) {
     int i;
     if (s->state == 99) return;
     for (i = 0; i < 3; i++) {
-        if (s->items[i]) fn_801A0004(s->items[i]->obj);
+        if (s->items[i]) SpriteAnim_Draw(s->items[i]->obj);
     }
     if (s->p54) fn_8023CD54(s->p54);
     if (s->items[0]) {
@@ -1149,7 +1149,7 @@ void fn_8016039C(CoinPopupDetail *o) {
         r.c2 = 0x80;
         r.c3 = 0x80;
         fn_8011FAFC_r(&r, 4);
-        fn_801A0004(o->h5c.s);
+        SpriteAnim_Draw(o->h5c.s);
         if (o->extra) {
             ResCtrl_Clear(&r);
             r.id = 0x1aea;
@@ -1158,7 +1158,7 @@ void fn_8016039C(CoinPopupDetail *o) {
             r.y = lbl_806D87E0;
             r.z = lbl_806D87DC;
             fn_8011FAFC_r(&r, 4);
-            fn_801A0004(o->h64.s);
+            SpriteAnim_Draw(o->h64.s);
             ResCtrl_Clear(&r);
             r.id = 0x1875;
             r.enable = 1;
@@ -1166,7 +1166,7 @@ void fn_8016039C(CoinPopupDetail *o) {
             r.y = lbl_806D87E8;
             r.z = lbl_806D87DC;
             fn_8011FAFC_r(&r, 4);
-            fn_801A0004(o->h68.s);
+            SpriteAnim_Draw(o->h68.s);
             ResCtrl_Clear(&r);
             r.id = 0x1874;
             r.enable = 1;
@@ -1176,13 +1176,13 @@ void fn_8016039C(CoinPopupDetail *o) {
             fn_8011FAFC_r(&r, 4);
         }
     }
-    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) fn_801A0004(*it);
+    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) SpriteAnim_Draw(*it);
     mgr = fn_801F8E58();
     {
         void **jt;
         for (jt = o->bufs.data; jt != o->bufs.data + o->bufs.b; ++jt) fn_801F8A34(mgr, *jt, 5);
     }
-    fn_801A0004(o->h60.s);
+    SpriteAnim_Draw(o->h60.s);
 }
 
 typedef struct {
@@ -1412,7 +1412,7 @@ extern const float lbl_806D8760, lbl_806D86B8, lbl_806D86B4;
 extern void fn_8013D4B0(VObj *p, float a);
 extern void fn_8013D608(VObj *p, float x, float y, float z);
 extern void fn_8013D59C(VObj *p, float x, float y, float z);
-extern void fn_8011FAB8(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(RYScene *s);
 extern void LObjList_ApplyForCObj(void *l);
 extern void CObj_DebugVizPathFlush(RYScene *s);
@@ -1477,7 +1477,7 @@ void fn_8015DEBC(ResultPartYD *o) {
         RYBuf_Draw(o->buf);
         SpriteHandle_DrawSingleLayer(0);
         RYPair_Draw(o->pair);
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
         RYKarts_Draw(o->karts);
         SpriteHandle_DrawOnce(o->res90, 7);
         HSD_StateInvalidate(-1);

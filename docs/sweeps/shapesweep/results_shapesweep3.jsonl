@@ -25,7 +25,7 @@
 {"obj": "game/CardSaveData_Parser", "fn": "CardSaveData_Parser", "pct": 97.96137, "size": 1864, "start_tu": null, "start": 100, "best": 96, "moves": ["id rule->slot"], "secs": 21, "t": "2026-11-09T07:19:43Z"}
 {"obj": "triforce/acsocket_nm2", "fn": "acModifyMyIPaddr", "pct": 97.88461, "size": 312, "start_tu": null, "start": 5, "best": 5, "moves": [], "secs": 11, "t": "2026-11-09T07:20:10Z"}
 {"obj": "game/Terrain_GetGroundHeight", "fn": "Terrain_GetGroundHeightWithPenetration", "pct": 97.44898, "size": 1176, "start_tu": null, "start": 4, "best": 4, "moves": [], "secs": 23, "t": "2026-11-09T07:20:49Z"}
-{"obj": "game/sprite/fn_8019FA30", "fn": "fn_8019FA30", "pct": 97.44361, "size": 1064, "start_tu": null, "start": 132, "best": 132, "moves": [], "secs": 20, "t": "2026-11-09T07:21:25Z"}
+{"obj": "game/sprite/fn_8019FA30", "fn": "SpriteAnim_DrawFrames", "pct": 97.44361, "size": 1064, "start_tu": null, "start": 132, "best": 132, "moves": [], "secs": 20, "t": "2026-11-09T07:21:25Z"}
 {"obj": "game/anon_80209330_nm1", "fn": "fn_80209338", "pct": 97.44076, "size": 844, "start_tu": null, "start": 0, "best": 0, "moves": [], "secs": 2, "t": "2026-11-09T07:21:42Z"}
 {"obj": "triforce/ambackup_nm2", "fn": "BackupReadRecord", "pct": 97.39521, "size": 668, "start_tu": null, "start": 16, "best": 16, "moves": [], "secs": 14, "t": "2026-11-09T07:22:12Z"}
 {"obj": "triforce/acsocket_nm3", "fn": "acInetAddr", "pct": 97.26028, "size": 292, "start_tu": null, "start": 13, "best": 13, "moves": [], "secs": 0, "t": "2026-11-09T07:22:28Z"}

@@ -152,7 +152,7 @@ extern void __assert(const char *file, int line, const char *cond);
 extern void clDrawMan_Buckets_Dispatch(void *dm);
 extern void clDrawMan_Buckets_Reset(void *dm);
 extern void clDrawMan_EndFrame_NoOp(void *dm);
-extern void fn_8016B0C4(void);
+extern void SceneFog_Apply(void);
 extern void fn_80253448(void *hud, unsigned int flags);
 extern void fn_802535D4(void *hud);
 extern Deletable *lbl_806D109C;
@@ -1305,7 +1305,7 @@ void clCGameMR::Draw()
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(self->m18);
-        fn_8016B0C4();
+        SceneFog_Apply();
         KartItem_RenderPipelinedWithEffects(self->car, 0);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->environment);

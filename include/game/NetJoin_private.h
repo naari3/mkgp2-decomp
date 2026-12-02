@@ -159,7 +159,7 @@ void RankLog_OnRoundComplete(RankLog *log);
 void fn_80161F28(CoinPopupDetail *p, int flag);
 void ChoicePanel_Draw(CoinPopupDetail *p);
 void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
-void fn_801A0004(Sprite *spr);
+void SpriteAnim_Draw(Sprite *spr);
 unsigned char fn_8019FE78(Sprite *spr);
 void Sprite_SetupAnim(Sprite *spr, int anim, int loop, int arg);
 unsigned char Sprite_AdvanceAnim(Sprite *spr, float dt);

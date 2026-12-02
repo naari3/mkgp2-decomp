@@ -138,7 +138,7 @@ public:
 
 extern "C" {
 void SpriteHandle_DrawSingleLayer(int);
-void fn_8011FAB8();
+void SpriteHandle_DrawAllLayersThunk2();
 void NamCamImage_Draw(NamCamImage *);
 void ResCtrl_Clear(ResCtrl *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);

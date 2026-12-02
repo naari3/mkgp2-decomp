@@ -225,7 +225,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | __ct__17clFlowCCCharaItemFi | 99.31 | 22 | multi | loop | const | r0->r4 r4->r0 r19->r25 r25->r19 | game/FlowCardCheck_nm1.cpp |
 | fn_80222968 | 98.79 | 15 remat | multi | body | global | f2->f0 f3->f2 f4->f3 r3->r0 | game/anon_8021F088_nm_80221C94_nm1_nm1.cpp |
 | PtrVec_InsertFill | 98.43 | 46 | multi | body | address_calc | r0->r3 r4->r5 r5->r4 | game/SpecialFaceMesh_Raycast.cpp |
-| fn_8019FA30 | 97.44 | 62 remat | multi | loop | &local | r0->r24 r3->r4 r4->r3 r5->r6 r10->r11 r11->r5 r12->r10 r15->r31 r16->r15 r17->r16 r18->r17 r19->r22 r22->r19 r26->r9 r27->r26 r28->r27 r29->r28 r31->r29 | game/sprite/fn_8019FA30.c |
+| SpriteAnim_DrawFrames | 97.44 | 62 remat | multi | loop | &local | r0->r24 r3->r4 r4->r3 r5->r6 r10->r11 r11->r5 r12->r10 r15->r31 r16->r15 r17->r16 r18->r17 r19->r22 r22->r19 r26->r9 r27->r26 r28->r27 r29->r28 r31->r29 | game/sprite/SpriteAnim_DrawFrames.c |
 | BackupReadRecord | 97.4 | 10 | multi | body | global | r0->r3 r3->r0 r4->r5 r5->r4 | triforce/ambackup_nm2.c |
 | Update__18clCSSceneCourceAdjFv | 98.5 | 8 | swap | after_call | load | r0->r4 r4->r0 | game/Scene_8015B790.cpp |
 

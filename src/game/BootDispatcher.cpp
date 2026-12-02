@@ -21,7 +21,7 @@ int fn_80255640(int, int, BootError *);
 unsigned int fn_8028B090();
 void *fn_80287EC4(int);
 void fn_80289D4C(int);
-BootState *fn_80293BBC();
+BootState *AmSys_GetInfo();
 int fn_80293BCC();
 void fn_802554DC();
 void SceneFlow_InitCleanupList();
@@ -273,7 +273,7 @@ struct BootShutdownObject { virtual void Destroy(int); };
 
 static inline void RefreshBootState() {
     fn_802554DC();
-    BootState *src=fn_80293BBC();
+    BootState *src=AmSys_GetInfo();
     BootTimer *timer=g_bootTimer;
     g_bootState=*src;
     timer->lastTick=OSGetTick();
@@ -386,7 +386,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     if (isService) mode=2;
     if (fn_80255640(serviceArg, mode, &error) == 0) {
         component=fn_80287EC4((~fn_8028B090()>>5)&1);
-        BootState *state=fn_80293BBC();
+        BootState *state=AmSys_GetInfo();
         fn_80289D4C(255);
         g_bootState=*state;
     }
@@ -496,7 +496,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     SpriteHandle_ResetAll();
     DebugPrintf(lbl_802E95DC,DVDGetFSTLocation());
     for (;;) {
-        BootState state=*fn_80293BBC();
+        BootState state=*AmSys_GetInfo();
         if (((unsigned char *)&state)[0x14] && ((unsigned char *)&state)[0x15]) break;
         BootWait wait;
         wait.Start();

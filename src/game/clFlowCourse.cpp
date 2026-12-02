@@ -156,7 +156,7 @@ typedef struct ItemSelectView {
 } ItemSelectView;
 
 extern int g_gameMode;
-extern void fn_801A0004(Sprite *s);
+extern void SpriteAnim_Draw(Sprite *s);
 extern void SpriteHandle_DrawOnce(void *ctrl, int layer);
 
 }
@@ -915,46 +915,46 @@ void Draw__12clFlowCourseFv(ItemSelectView *self)
     int j;
 
     if (self->bg != 0) {
-        fn_801A0004(self->bg);
+        SpriteAnim_Draw(self->bg);
     }
     if (self->frame != 0) {
-        fn_801A0004(self->frame);
+        SpriteAnim_Draw(self->frame);
     }
     if (self->arrowL != 0) {
-        fn_801A0004(self->arrowL);
+        SpriteAnim_Draw(self->arrowL);
     }
     if (self->title != 0) {
-        fn_801A0004(self->title);
+        SpriteAnim_Draw(self->title);
     }
     if (self->cursor != 0) {
-        fn_801A0004(self->cursor);
+        SpriteAnim_Draw(self->cursor);
     }
     if (self->arrowR != 0) {
-        fn_801A0004(self->arrowR);
+        SpriteAnim_Draw(self->arrowR);
     }
     if (self->help != 0) {
-        fn_801A0004(self->help);
+        SpriteAnim_Draw(self->help);
     }
     if (self->timer != 0) {
-        fn_801A0004(self->timer);
+        SpriteAnim_Draw(self->timer);
     }
     SpriteHandle_DrawOnce(self->fade, 5);
     if (self->badge != 0 && self->badge->visible) {
-        fn_801A0004(self->badge->sprite);
+        SpriteAnim_Draw(self->badge->sprite);
     }
     for (i = 0; i < 18; i++) {
         if (i != self->selected && self->items[i].sprite != 0) {
-            fn_801A0004(self->items[i].sprite);
+            SpriteAnim_Draw(self->items[i].sprite);
         }
     }
     if (self->items[self->selected].sprite != 0) {
-        fn_801A0004(self->items[self->selected].sprite);
+        SpriteAnim_Draw(self->items[self->selected].sprite);
     }
     if (self->extra0 != 0 && self->showExtra0) {
-        fn_801A0004(self->extra0);
+        SpriteAnim_Draw(self->extra0);
     }
     if (self->extra1 != 0 && self->showExtra1) {
-        fn_801A0004(self->extra1);
+        SpriteAnim_Draw(self->extra1);
     }
     if (g_gameMode == 2) {
         for (j = 0; j < 4; j++) {

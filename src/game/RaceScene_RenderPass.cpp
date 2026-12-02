@@ -401,7 +401,7 @@ extern unsigned int lbl_806DC1B8;
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
-void fn_8016B0C4(void);
+void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
 void Stub_NoOp_80030aec(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
@@ -431,7 +431,7 @@ void HSD_StateInvalidate(int mask);
 
 extern Deletable *g_courseData;
 
-void fn_801B6B94(void);
+void VoiceSystem_Shutdown(void);
 void fn_8016C634(void *p, int flag);
 void AI_SystemDtor(void *p, int flag);
 void fn_80208FE4(void *p, int flag);
@@ -779,7 +779,7 @@ clGameSingle::clGameSingle()
 clGameSingle::~clGameSingle()
 {
 
-        fn_801B6B94();
+        VoiceSystem_Shutdown();
         if (g_weatherSystem != 0) {
             fn_8016C634(g_weatherSystem, 1);
             g_weatherSystem = 0;
@@ -1097,7 +1097,7 @@ void clGameSingle::Draw()
         clDrawMan_Buckets_Reset(DrawMan());
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(((SceneCamera *)this->scene));
-        fn_8016B0C4();
+        SceneFog_Apply();
         if (g_cupId == 0) {
             IsTimerModeEnabled();
         }

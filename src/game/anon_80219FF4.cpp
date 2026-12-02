@@ -39,7 +39,7 @@ void FlashFx::Show() {
 
 void FlashFx::Draw() {
     if (alpha > lbl_806DAF60) {
-        fn_801A0004(body.p);
-        fn_801A0004(ring.p);
+        SpriteAnim_Draw(body.p);
+        SpriteAnim_Draw(ring.p);
     }
 }

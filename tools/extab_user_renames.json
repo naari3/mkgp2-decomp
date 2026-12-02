@@ -11567,7 +11567,7 @@
     "@2862": "@etb_8000961C",
     "@2863": "@eti_80022220"
   },
-  "src/game/sprite/fn_8019FA30.c": {
+  "src/game/sprite/SpriteAnim_DrawFrames.c": {
     "@146": "@etb_80012988",
     "@147": "@eti_800274F4"
   },
@@ -13894,7 +13894,7 @@
     "fn_8017F538__5view8FUiPviiUi": "fn_8017F538",
     "lbl_806D15FC__5view9": "lbl_806D15FC",
     "clMnLabelManager_Draw__5view9Fv": "clMnLabelManager_Draw",
-    "fn_8011FAB8__5view9Fv": "fn_8011FAB8",
+    "SpriteHandle_DrawAllLayersThunk2__5view9Fv": "SpriteHandle_DrawAllLayersThunk2",
     "fn_80180B34__5view9Fv": "fn_80180B34",
     "fn_8018005C__5view9Fv": "fn_8018005C",
     "HSD_StateInvalidate__5view9Fi": "HSD_StateInvalidate",

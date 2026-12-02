@@ -44,7 +44,7 @@ void *GetDisplayContext(int index);
 void DrawNamCamImage(void *ctx, void *tex, int w, int h, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
 void GX_EndDraw(int);
 void SoundMgr_Play(int);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void SprSlot_ClearAll(void);
 void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
 void SprSlot_Create(int, int, int, int, int);
@@ -140,7 +140,7 @@ void Sprite_SetAnimTime(Sprite *spr, f32 time);
 void Sprite_SetAnimParam(Sprite *spr, int, short);
 void fn_801A0550(Sprite *spr);
 void SpriteAnim_SetFlag(Sprite *spr, int);
-void fn_801A0004(Sprite *spr);
+void SpriteAnim_Draw(Sprite *spr);
 }
 
 /* NamCam capture buffer (0x4B000 bytes) and its live/ready flags. */
@@ -457,8 +457,8 @@ void clFlowNamcam::Draw() {
     f32 dw;
     f32 dh;
 
-    fn_801A0004(background);
-    fn_8011FAB8();
+    SpriteAnim_Draw(background);
+    SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     dw = lbl_80598A60.namCamOffsetX;
     dh = lbl_80598A60.namCamOffsetY;
@@ -468,35 +468,35 @@ void clFlowNamcam::Draw() {
     }
     for (i = 0; i < 0xb; i++) {
         if (i != selection) {
-            fn_801A0004(icons[i]);
+            SpriteAnim_Draw(icons[i]);
         }
     }
-    fn_801A0004(title);
-    fn_801A0004(labels[selection]);
-    fn_801A0004(icons[selection]);
+    SpriteAnim_Draw(title);
+    SpriteAnim_Draw(labels[selection]);
+    SpriteAnim_Draw(icons[selection]);
     SprSlot_Create(0x18dd, 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9C20, lbl_806D9C24);
     SprSlot_Commit();
     if (ticks == 0 && complete == 0) {
         if (slots[slot] != 0) {
-            fn_801A0004(slots[slot]);
+            SpriteAnim_Draw(slots[slot]);
         }
         if (frameA != 0) {
-            fn_801A0004(frameA);
+            SpriteAnim_Draw(frameA);
         }
         if (frameB != 0) {
-            fn_801A0004(frameB);
+            SpriteAnim_Draw(frameB);
         }
         if (cursorL != 0) {
-            fn_801A0004(cursorL);
+            SpriteAnim_Draw(cursorL);
         }
         if (cursorR != 0) {
-            fn_801A0004(cursorR);
+            SpriteAnim_Draw(cursorR);
         }
     }
     if (ticks != 0) {
         if (prompt != 0) {
-            fn_801A0004(prompt);
+            SpriteAnim_Draw(prompt);
         }
     }
     if (skip != 0) {

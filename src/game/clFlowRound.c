@@ -166,7 +166,7 @@ extern const float lbl_806D9DAC;
 extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 void SpriteHandle_DrawOnce(void *obj, int layer);
-void fn_801A0004(void *spr);
+void SpriteAnim_Draw(void *spr);
 void SprSlot_Commit(void);
 void SprSlot_SetColor(float r, float g, float b, float a);
 void SprSlot_SetScale(float sx, float sy);
@@ -490,7 +490,7 @@ int fn_801C9288(::clFlowRound *self_, int index, int state) {
 extern "C" {
 static inline void DrawSprite(void *spr) {
     if (spr != 0) {
-        fn_801A0004(spr);
+        SpriteAnim_Draw(spr);
     }
 }
 
@@ -499,16 +499,16 @@ void clFlowRound_Draw(RoundView *self) {
     int i;
 
     if (self->sprF0 != 0) {
-        fn_801A0004(self->sprF0);
+        SpriteAnim_Draw(self->sprF0);
     }
     if (self->slots[0].spr != 0) {
-        fn_801A0004(self->slots[0].spr);
+        SpriteAnim_Draw(self->slots[0].spr);
     }
     if (self->slots[4].sub != 0) {
-        fn_801A0004(self->slots[4].sub);
+        SpriteAnim_Draw(self->slots[4].sub);
     }
     if (self->sprEC != 0) {
-        fn_801A0004(self->sprEC);
+        SpriteAnim_Draw(self->sprEC);
     }
     SpriteHandle_DrawOnce(self->layer94, 5);
     SpriteHandle_DrawOnce(self->layerF4, 5);
@@ -542,13 +542,13 @@ void clFlowRound_Draw(RoundView *self) {
         DrawSprite(self->slots[self->mirror + 1].spr);
     }
     if (self->flag168 != 0 && self->flag168->visible != 0) {
-        fn_801A0004(self->flag168->spr);
+        SpriteAnim_Draw(self->flag168->spr);
     }
     if (self->spr15C != 0 && self->show164 == 1) {
-        fn_801A0004(self->spr15C);
+        SpriteAnim_Draw(self->spr15C);
     }
     if (self->spr160 != 0 && self->show165 == 1) {
-        fn_801A0004(self->spr160);
+        SpriteAnim_Draw(self->spr160);
     }
 }
 

@@ -38,7 +38,7 @@ extern const float lbl_806DAC34;
 extern const float lbl_806DAC38;
 extern const float lbl_806DAC3C;
 
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);
@@ -94,7 +94,7 @@ ItemShowcase::~ItemShowcase() {
 void ItemShowcase::Draw() {
     if (timer != 0) {
         if (loaded) {
-            fn_8011FAB8();
+            SpriteHandle_DrawAllLayersThunk2();
         }
         if (model != 0) {
             PreviewModel_RenderLayer(7);
@@ -111,7 +111,7 @@ void ItemShowcase::Draw() {
         if (anim != 0) {
             fn_8013AB74(anim, 4, -1);
         }
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
     }
 }
 

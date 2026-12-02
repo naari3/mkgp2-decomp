@@ -31,7 +31,7 @@ extern void Object_RenderJObjTree(Normal3D *obj, int flags);
 extern int clNormal3D_Exec(Normal3D *obj);
 extern int clNormal3D_SetScale(Normal3D *obj, float, int, float, float, float);
 extern void clNormal3D_SetFlags(Normal3D *obj, unsigned int set, unsigned int clear);
-extern void *fn_8013BC98(void);
+extern void *OrthoCam_GetView(void);
 extern void fn_8013BB1C(void *cam, float x, float y);
 extern unsigned char fn_8013BC38(void *cam);
 extern void fn_8013BBFC(void *cam);
@@ -261,13 +261,13 @@ extern "C" int clCSModel_Exec(clCSModel *p) {
 
 void clCSModel::Draw() {
     clCSModel *p = this;
-    if (p->model && fn_8013BC98() && PreviewLight_Get()) {
-        fn_8013BB1C(fn_8013BC98(), p->x, p->y);
-        if (fn_8013BC38(fn_8013BC98())) {
+    if (p->model && OrthoCam_GetView() && PreviewLight_Get()) {
+        fn_8013BB1C(OrthoCam_GetView(), p->x, p->y);
+        if (fn_8013BC38(OrthoCam_GetView())) {
             PreviewLight_Apply(PreviewLight_Get());
-            fn_8013BBFC(fn_8013BC98());
+            fn_8013BBFC(OrthoCam_GetView());
             Object_RenderJObjTree(p->model, 7);
-            fn_8013BB9C(fn_8013BC98());
+            fn_8013BB9C(OrthoCam_GetView());
             PreviewLight_Deactivate(PreviewLight_Get());
         }
     }

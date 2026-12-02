@@ -24,7 +24,7 @@ extern void *Alloc(unsigned long size);
 extern void DEMOPuts(int x, int y, int color, const char *text);
 extern VObj *fn_8015CB5C(int arg);
 extern void SprSlot_ClearAll(void);
-extern void fn_8011FAB8(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern char lbl_80328DC8[];
 extern char lbl_80328DB8[];
 extern void *lbl_803FDF28[];

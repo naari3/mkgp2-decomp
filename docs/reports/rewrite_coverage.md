@@ -169,7 +169,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801F1244 (game/fn_801F27B4) | 98.42 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | AI_CalcLapSpeedBonus (game/AI_CalcLapSpeedBonus) | 98.42 | saved+volatile/reg+sched/induction | - | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
 | clFlowCourse_Init (game/clFlowCourse) | 98.41 | r0/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
-| fn_8019FA30 (game/sprite/fn_8019FA30) | 98.38 | r0/reg+sched/&local | no edit | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
+| SpriteAnim_DrawFrames (game/sprite/fn_8019FA30) | 98.38 | r0/reg+sched/&local | no edit | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
 | fn_8028C1B8 (triforce/amnet_nm3) | 98.37 | saved+volatile/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | HSD_TExpSetReg (sysdolphin/baselib/texp_nm1) | 98.37 | saved/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | Update__14clFlowCCBattleFv (game/FlowCardCheck_nm2) | 98.32 | volatile/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
@@ -225,7 +225,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_802386E0 (game/ItemSelectRefill) | 95.05 | saved+volatile/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_8020A6CC (game/anon_80209FA4_nm2) | 95.00 | fpr/reg+other/load | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | PCBComm_ComputeSyncState (game/PCBCommCompute) | 94.76 | saved+volatile/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
-| fn_801A0004 (game/sprite/fn_801A0004) | 94.68 | fpr/reg+other/other | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
+| SpriteAnim_Draw (game/sprite/fn_801A0004) | 94.68 | fpr/reg+other/other | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | __ct__19clCSSceneNextRaceBTFv (game/anon_802253EC_nm1) | 94.65 | r0/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | JvsInput_PollAndUpdate (game/JvsInputPoll) | 94.56 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | KartMovement_RotateByYaw (game/kartmove/KartMovement_RotateByYaw) | 94.49 | mixed/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |

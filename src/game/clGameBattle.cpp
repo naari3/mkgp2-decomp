@@ -611,7 +611,7 @@ extern int g_currentSceneState, lbl_806D129C;
 extern void *VSMode_FrameUpdate_bss_806D12F4;
 extern RefObject162 *VSMode_FrameUpdate_bss_806D12F8;
 
-void fn_801B6B94();
+void VoiceSystem_Shutdown();
 void fn_8016C634(void *, int);
 void fn_8020AF08(void *, int);
 void fn_80254134(void *, int);
@@ -627,7 +627,7 @@ void HitMessageOverlay_Destroy();
 #pragma use_lmw_stmw on
 clGameBattle::~clGameBattle() {
     BtModeView *self = (BtModeView *)this;
-    fn_801B6B94();
+    VoiceSystem_Shutdown();
     lbl_806D129C = 0;
     if (g_currentSceneState != 0x2a) {
         if (g_weatherSystem) {

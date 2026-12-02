@@ -15,7 +15,7 @@ struct SpritePairOwner {
 extern "C" {
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetPos(int, float, float);
-void fn_801A0004(Sprite *);
+void SpriteAnim_Draw(Sprite *);
 unsigned char Sprite_AdvanceAnim(Sprite *, float);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);

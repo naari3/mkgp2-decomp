@@ -10,7 +10,7 @@ extern "C" clCSSceneNextRaceBT *fn_80225F6C(void) {
 
 void NetJoinPopup::Draw() {
     if (spr) {
-        fn_801A0004(spr);
+        SpriteAnim_Draw(spr);
     }
     if (popup) {
         ChoicePanel_Draw(popup);

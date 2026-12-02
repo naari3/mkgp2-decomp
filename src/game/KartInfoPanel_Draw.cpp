@@ -25,7 +25,7 @@ static inline void FKDrawWhiteText(FKDrawView *self,FKDrawPart *part) {
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
 extern "C" void KartInfoPanel_Draw(FKDrawView *self) {
-    fn_801A0004(self->sprite);
+    SpriteAnim_Draw(self->sprite);
     if ((unsigned char)(lbl_8039E9F8[self->index].primary >= 0) == 1)
         FKDrawText(self,&self->primary,0xE0,0x20,0x20);
     for (int i=0;i<3;++i) {

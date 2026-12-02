@@ -113,7 +113,7 @@ void clMnSystem::Draw() {
         task->Draw();
     }
     DrawScenes();
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 void clMnSystem::StartTask(int st) {

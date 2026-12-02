@@ -5,7 +5,7 @@ void clMnSystem01Single::Draw() {
     if (task != 0) {
         task->Draw();
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 void clMnSystem01Single::Update() {

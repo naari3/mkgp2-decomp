@@ -186,7 +186,7 @@ void clMessageTask::v10() {
     Obj8015E804 *o = reinterpret_cast<Obj8015E804 *>(this);
     if (o->mode != 1) {
         SpriteHandle_DrawOnce(o->sub, 3);
-        fn_801A0004(o->p6c);
+        SpriteAnim_Draw(o->p6c);
     }
 }
 
@@ -254,7 +254,7 @@ void clAccoladeTask::v10() {
         fn_8014017C(o->p1c);
         SpriteHandle_DrawOnce(o->res28, 0);
         SpriteHandle_DrawOnce(o->res80, 7);
-        if (o->stage >= 3) fn_801A0004(o->p24);
+        if (o->stage >= 3) SpriteAnim_Draw(o->p24);
         for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
         o->on = 0;
@@ -350,7 +350,7 @@ void clStaffrollTask::v10() {
         RYBuf_Draw(o->buf);
         SpriteHandle_DrawSingleLayer(0);
         RYPair_Draw(o->pair);
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
         RYKarts_Draw(o->karts);
         SpriteHandle_DrawOnce(o->res90, 7);
         HSD_StateInvalidate(-1);

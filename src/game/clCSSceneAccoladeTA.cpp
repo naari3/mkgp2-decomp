@@ -692,7 +692,7 @@ void clCSSceneAccoladeTA::Draw() {
         SpriteHandle_DrawOnce(&bg, 7);
     }
     if (done != 1) {
-        fn_801A0004(course.p);
+        SpriteAnim_Draw(course.p);
         {
             ResCtrl band;
             unsigned int c2 = PackColor(0x3C, 0x28, 0x0A, (int)(lbl_806DB0B4 * course.p->alpha));
@@ -720,7 +720,7 @@ void clCSSceneAccoladeTA::Draw() {
         }
         Blink *b = blink.p;
         if (b->active) {
-            fn_801A0004(b->spr);
+            SpriteAnim_Draw(b->spr);
         }
         HSD_StateInvalidate(-1);
     }

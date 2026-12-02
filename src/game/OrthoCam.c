@@ -124,7 +124,7 @@ int fn_8013BC38(CamView *v) {
     return 1;
 }
 
-CamView *fn_8013BC98(void) {
+CamView *OrthoCam_GetView(void) {
     return OrthoCam_bss_806D1554;
 }
 

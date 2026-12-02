@@ -134,7 +134,7 @@ void __dt__13clFlowProcessFv(void *, int);
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void SpriteAnim_Sample(void *spr, int id, SpriteInfo *out);
-extern void fn_801A0004(void *spr);
+extern void SpriteAnim_Draw(void *spr);
 extern void SprSlot_Commit(void);
 extern void SprSlot_SetColor(float r, float g, float b, float a);
 extern void SprSlot_SetScale(float sx, float sy);
@@ -165,16 +165,16 @@ extern CupMark clFlowCup_data_8049AD58[];
 /* --- asm function bodies (.text order = fn address order) --- */
 static inline void DrawSprite(void *spr) {
     if (spr != 0) {
-        fn_801A0004(spr);
+        SpriteAnim_Draw(spr);
     }
 }
 
 static inline void DrawSide(clFlowCup *self) {
     if (self->sprite108 != 0 && self->show110 != 0) {
-        fn_801A0004(self->sprite108);
+        SpriteAnim_Draw(self->sprite108);
     }
     if (self->sprite10C != 0 && self->show111 != 0) {
-        fn_801A0004(self->sprite10C);
+        SpriteAnim_Draw(self->sprite10C);
     }
 }
 
@@ -928,16 +928,16 @@ void clFlowCup::Draw() {
     int k;
 
     if (self->spriteF8 != 0) {
-        fn_801A0004(self->spriteF8);
+        SpriteAnim_Draw(self->spriteF8);
     }
     if (self->sprite18 != 0) {
-        fn_801A0004(self->sprite18);
+        SpriteAnim_Draw(self->sprite18);
     }
     if (self->music != 0) {
-        fn_801A0004(self->music);
+        SpriteAnim_Draw(self->music);
     }
     if (self->spriteFC != 0) {
-        fn_801A0004(self->spriteFC);
+        SpriteAnim_Draw(self->spriteFC);
     }
     for (i = 0; i < 9; i++) {
         if (i != self->round && self->slots[i].sprite != 0) {
@@ -948,7 +948,7 @@ void clFlowCup::Draw() {
         DrawSide(self);
     }
     if (self->slots[self->round].sprite != 0) {
-        fn_801A0004(self->slots[self->round].sprite);
+        SpriteAnim_Draw(self->slots[self->round].sprite);
         if (self->mode == 1) {
             SpriteInfo info;
 
@@ -981,18 +981,18 @@ void clFlowCup::Draw() {
     SprSlot_Commit();
     for (j = 0; j < 4; j++) {
         if (self->pairSel[j] != -1) {
-            fn_801A0004((&self->pairs[j].a)[self->pairSel[j]]);
+            SpriteAnim_Draw((&self->pairs[j].a)[self->pairSel[j]]);
         }
     }
     if (self->sprite1C != 0) {
-        fn_801A0004(self->sprite1C);
+        SpriteAnim_Draw(self->sprite1C);
     }
     if (self->state == 4) {
-        fn_801A0004(self->sprite14C);
-        fn_801A0004(self->sprite148);
-        fn_801A0004(self->sprite150);
+        SpriteAnim_Draw(self->sprite14C);
+        SpriteAnim_Draw(self->sprite148);
+        SpriteAnim_Draw(self->sprite150);
         for (k = 0; k < 9; k++) {
-            fn_801A0004(self->icons[k]);
+            SpriteAnim_Draw(self->icons[k]);
         }
     }
 }

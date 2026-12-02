@@ -286,8 +286,8 @@ extern const float lbl_806D9BA8, lbl_806D9BAC;
 void SprSlot_Create(int,int,int,int,int);
 void SprSlot_SetPos(float,float);
 void SprSlot_Commit();
-void fn_801A0004(void*);
-void fn_8011FAB8(); void SprSlot_ClearAll();
+void SpriteAnim_Draw(void*);
+void SpriteHandle_DrawAllLayersThunk2(); void SprSlot_ClearAll();
 void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
 void Object_RenderJObjTree(void*,int);
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,int,int); void SpriteHandle_DrawOnce(void*,int);
@@ -914,16 +914,16 @@ void clFlowChara::Draw() {
         SprSlot_Create(FrameParam_ARRAY_8049aad0[self->selection].icon,5,0,0,0);
         SprSlot_SetPos(lbl_806D9BA0,FLOAT_TEX_POS_X); SprSlot_Commit();
     }
-    for (i=0;i<13;i++) if(i != self->selection && self->sprites[i]) fn_801A0004(self->sprites[i]);
-    if (self->sprites[self->selection]) fn_801A0004(self->sprites[self->selection]);
-    if(self->header) fn_801A0004(self->header);
-    fn_8011FAB8(); SprSlot_ClearAll();
+    for (i=0;i<13;i++) if(i != self->selection && self->sprites[i]) SpriteAnim_Draw(self->sprites[i]);
+    if (self->sprites[self->selection]) SpriteAnim_Draw(self->sprites[self->selection]);
+    if(self->header) SpriteAnim_Draw(self->header);
+    SpriteHandle_DrawAllLayersThunk2(); SprSlot_ClearAll();
     if(self->display) {
-        if(self->left) fn_801A0004(self->left);
-        if(self->right) fn_801A0004(self->right);
-        if(self->stats[0]) fn_801A0004(self->stats[0]);
-        if(self->stats[1]) fn_801A0004(self->stats[1]);
-        if(self->stats[2]) fn_801A0004(self->stats[2]);
+        if(self->left) SpriteAnim_Draw(self->left);
+        if(self->right) SpriteAnim_Draw(self->right);
+        if(self->stats[0]) SpriteAnim_Draw(self->stats[0]);
+        if(self->stats[1]) SpriteAnim_Draw(self->stats[1]);
+        if(self->stats[2]) SpriteAnim_Draw(self->stats[2]);
         if(self->camera && self->camera->Draw()) {
             LObjList_ApplyForCObj(self->lights); CObj_DebugVizPathFlush(self->camera);
             if(self->alternate[self->selection]) Object_RenderJObjTree(self->alternate[self->selection],7);

@@ -34,7 +34,7 @@ void Sprite_SetAnimParam(CourseSprite *, int, int);
 void Sprite_AdvanceAnim(CourseSprite *, float);
 void Sprite_Destroy(void *, int);
 void fn_801A0550(CourseSprite *);
-void fn_801A0004(void *);
+void SpriteAnim_Draw(void *);
 int fn_801D8D8C(int);
 int fn_801D8DA0(int);
 void fn_80209C88();
@@ -46,7 +46,7 @@ void FKDrawView_SetLayer(void *, int);
 void FKDrawView_SetAlpha(void *, float);
 void KartInfoPanel_Draw(void *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 int VSMode_SeedRandomItemSequence(int, int, int);
 void FlowCoinDisplay_Show(int);
 void SetTimerModeEnabled(int);
@@ -183,11 +183,11 @@ static inline void DrawNodes(GpNodeList::iterator it, GpNodeList::iterator end) 
         nsMenuUtil::clMenuNode *e = *it;
         if (e->active) {
             if (e->sprite != 0) {
-                fn_801A0004(e->sprite);
+                SpriteAnim_Draw(e->sprite);
             }
             e->Draw();
             if (e->flag == 1) {
-                fn_8011FAB8();
+                SpriteHandle_DrawAllLayersThunk2();
             }
         }
     }

@@ -38,7 +38,7 @@ typedef struct FrameStatBlock {
     u32 w0, w4, w8, wC, w10;
 } FrameStatBlock;
 
-/* 0x60-byte I/O snapshot @ .bss:0x80594080, copied from fn_80293BBC's
+/* 0x60-byte I/O snapshot @ .bss:0x80594080, copied from AmSys_GetInfo's
  * result every frame. */
 typedef struct FrameIOSnapshot {
     u16 h0, h2, h4, h6;   /* 0x00 */
@@ -70,7 +70,7 @@ typedef struct FrameHookPair {
 extern void *Sci2Card_Singleton_Get(void);
 extern void Sci2Card_Tick(void *card);
 extern void fn_802554DC(void);
-extern FrameIOSnapshot *fn_80293BBC(void);
+extern FrameIOSnapshot *AmSys_GetInfo(void);
 extern u32 OSGetTick(void);
 extern void **GetInputManager(void);
 extern void InputObj_TickAndDispatch(void **mgr);
@@ -134,7 +134,7 @@ void Frame_UpdatePerFrameState(void) { /* 0x8002D7DC size:0x19C */
         }
     }
     fn_802554DC();
-    g_bootState = *fn_80293BBC();
+    g_bootState = *AmSys_GetInfo();
     tickDst = g_bootTimer;
     *tickDst = OSGetTick();
     {

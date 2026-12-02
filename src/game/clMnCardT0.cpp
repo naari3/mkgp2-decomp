@@ -8,7 +8,7 @@ void SetSyncTarget(int); void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); void PreloadResource(int);
 char *fn_80271340(void *, int, void *, void *, int);
 void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void fn_801F8E54();
-void fn_8011FAB8(); void clMnPopupManager_Draw(); void clMnYesNoManager_Draw();
+void SpriteHandle_DrawAllLayersThunk2(); void clMnPopupManager_Draw(); void clMnYesNoManager_Draw();
 void HSD_StateInvalidate(int); void clMnPopupManager_Update(); void clMnYesNoManager_Update();
 }
 struct clMnCardT0 : clMnTaskInterface {
@@ -236,6 +236,6 @@ void clMnCard::Update() {
 void clMnCard::Draw() {
     if (done == 0) {
         seq.p->Draw();
-        clMnYesNoManager_Draw(); clMnPopupManager_Draw(); fn_8011FAB8(); HSD_StateInvalidate(-1);
+        clMnYesNoManager_Draw(); clMnPopupManager_Draw(); SpriteHandle_DrawAllLayersThunk2(); HSD_StateInvalidate(-1);
     }
 }

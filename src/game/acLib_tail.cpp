@@ -22,7 +22,7 @@ C_REGION_END
 #pragma cplusplus reset
 
 extern "C" int fn_802554DC(void) {
-    if (fn_80293BF4()) {
+    if (AmSys_IsReady()) {
         fn_8028B9A4();
         if (acLib_tail_bss_80679E28.busy == 0) {
             int boards = fn_8028B0B4();

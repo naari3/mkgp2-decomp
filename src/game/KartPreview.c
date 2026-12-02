@@ -51,7 +51,7 @@ extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float
 extern void Object_SetJObjRotationY(void *obj, float r);
 extern void Object_SetJObjRotationX(void *obj, float r);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-extern void *fn_8013BC98(void);
+extern void *OrthoCam_GetView(void);
 extern void fn_8013BB1C(void *cam, float x, float y);
 extern unsigned char fn_8013BC38(void *cam);
 extern void fn_8013BBFC(void *cam);
@@ -526,18 +526,18 @@ void clCSKartModel::Draw() {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
-    if (fn_8013BC98() == 0) {
+    if (OrthoCam_GetView() == 0) {
         return;
     }
     if (PreviewLight_Get() == 0) {
         return;
     }
-    fn_8013BB1C(fn_8013BC98(), p->view_x, p->view_y);
-    if (!fn_8013BC38(fn_8013BC98())) {
+    fn_8013BB1C(OrthoCam_GetView(), p->view_x, p->view_y);
+    if (!fn_8013BC38(OrthoCam_GetView())) {
         return;
     }
     PreviewLight_Apply(PreviewLight_Get());
-    fn_8013BBFC(fn_8013BC98());
+    fn_8013BBFC(OrthoCam_GetView());
     Object_RenderJObjTree(p->kart, 7);
     Object_RenderJObjTree(p->obj8, 7);
     Object_RenderJObjTree(p->driver, 7);
@@ -546,7 +546,7 @@ void clCSKartModel::Draw() {
         Object_DriveAnimMatrix(p->obj24);
         Object_RenderJObjTree(p->obj24, 7);
     }
-    fn_8013BB9C(fn_8013BC98());
+    fn_8013BB9C(OrthoCam_GetView());
     PreviewLight_Deactivate(PreviewLight_Get());
 }
 

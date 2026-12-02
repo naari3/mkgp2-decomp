@@ -5928,7 +5928,7 @@ game/mapeffect/Cave16ACtor.cpp:
 game/autodata/sdata_806CFA28.c:
 	.sdata      start:0x806CFA28 end:0x806CFA30
 
-game/HsdRes_8016B0A0.c:
+game/SceneFog.c:
 	extab       start:0x80010364 end:0x8001038C
 	extabindex  start:0x800260A8 end:0x800260E4
 	.text       start:0x8016B0A0 end:0x8016B32C
@@ -7217,7 +7217,7 @@ game/sprite/fn_8019F5BC.c:
 	extabindex  start:0x800274E8 end:0x800274F4
 	.text       start:0x8019F5BC end:0x8019FA30
 
-game/sprite/fn_8019FA30.c:
+game/sprite/SpriteAnim_DrawFrames.c:
 	extab       start:0x80012988 end:0x80012990
 	extabindex  start:0x800274F4 end:0x80027500
 	.text       start:0x8019FA30 end:0x8019FE58
@@ -7251,7 +7251,7 @@ game/sprite/SpriteAnim_Sample.c:
 	extabindex  start:0x80027500 end:0x8002750C
 	.text       start:0x8019FF8C end:0x801A0004
 
-game/sprite/fn_801A0004.c:
+game/sprite/SpriteAnim_Draw.c:
 	extab       start:0x80012998 end:0x800129A0
 	extabindex  start:0x8002750C end:0x80027518
 	.text       start:0x801A0004 end:0x801A024C

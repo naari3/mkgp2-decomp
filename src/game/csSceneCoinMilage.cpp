@@ -288,7 +288,7 @@ int sprintf(char *buf, const char *fmt, ...);
 char *strcpy(char *dst, const char *src);
 void DebugPrintf(const char *fmt, ...);
 void SpriteHandle_DrawSingleLayer(int a);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void ResCtrl_Clear(ResCtrl *r);
 void fn_8013BEC8(int id);
@@ -306,7 +306,7 @@ void fn_80169C44(void);
 void fn_80192688(int id, int a);
 unsigned char fn_8019FE78(Sprite *s);
 void SpriteAnim_Sample(Sprite *s, int key, float *out);
-void fn_801A0004(Sprite *s);
+void SpriteAnim_Draw(Sprite *s);
 void fn_801A0500(Sprite *s);
 void SprSlot_ClearAll(void);
 void Sprite_AdvanceAnim(Sprite *s, float step);
@@ -522,11 +522,11 @@ struct clMenuNode {
     void Render() {
         if (shown) {
             if (sprite != 0) {
-                fn_801A0004(sprite);
+                SpriteAnim_Draw(sprite);
             }
             Draw();
             if (flush == 1) {
-                fn_8011FAB8();
+                SpriteHandle_DrawAllLayersThunk2();
             }
         }
     }
@@ -701,7 +701,7 @@ struct ItemWnd {
         int i;
         for (i = 0; i < 3; i++) {
             if (spr[i] != 0) {
-                fn_801A0004(spr[i]);
+                SpriteAnim_Draw(spr[i]);
             }
         }
         void *mgr = TextRenderer_GetInstance();
@@ -752,7 +752,7 @@ struct NextWnd {
             }
             for (i = 0; i < 2; i++) {
                 if (spr[i] != 0) {
-                    fn_801A0004(spr[i]);
+                    SpriteAnim_Draw(spr[i]);
                 }
             }
         }
@@ -858,7 +858,7 @@ static inline void SetItemSprites(ItemWnd *w, float alpha) {
 
 extern "C" clCSSceneCoinMilage *fn_80223500(void);
 void clGetCoinSum::Draw() {
-        fn_801A0004(spr.get());
+        SpriteAnim_Draw(spr.get());
         if (isJapanese() == 0) {
             SpriteHandle_DrawOnce(&r[0], 1);
         } else {
@@ -964,7 +964,7 @@ void clGetSumLine::Draw() {
         } else {
             bar->SetPos(x - lbl_806DB288, y - lbl_806DB2F8);
         }
-        fn_801A0004(bar.get());
+        SpriteAnim_Draw(bar.get());
         if (isJapanese() == 0) {
             label.Show(lbl_806DB2FC + x, y - lbl_806DB194, lbl_806DB194);
         } else {
@@ -977,7 +977,7 @@ void clGetCoinLine::Draw() {
         float x = tracks[3].value;
         float y = tracks[4].value;
         spr->SetPos(x, y);
-        fn_801A0004(spr.get());
+        SpriteAnim_Draw(spr.get());
         SpriteHandle_DrawSingleLayer(1);
         if (model != 0) {
             clCSModel_SetScreenPos(model, x - lbl_806DB2E0, lbl_806DB2E4 + y);
@@ -1845,7 +1845,7 @@ void clCSSceneCoinMilage::Update() {
 }
 void clCSSceneCoinMilage::Draw() {
     std::vector<FadeObj *>::iterator it;
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     if (state == 4) {
         wnd->Draw();

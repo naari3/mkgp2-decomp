@@ -21,7 +21,7 @@ static inline void ServiceFrame() {
     void *card=Sci2Card_Singleton_Get();
     if (card && CardReady()==1) Sci2Card_Tick(card);
     fn_802554DC();
-    ServiceMode *mode=fn_80293BBC();
+    ServiceMode *mode=AmSys_GetInfo();
     unsigned int *tick=g_bootTimer;
     g_bootState=*mode;
     *tick=OSGetTick();

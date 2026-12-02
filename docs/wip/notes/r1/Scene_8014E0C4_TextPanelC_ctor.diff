@@ -15,8 +15,8 @@ index 21c0389..d9a3988 100644
  extern unsigned char fn_80169E10(void);
  int fn_80169E20(void);
  extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
--extern void fn_80293BBC();
-+char *fn_80293BBC(void);
+-extern void AmSys_GetInfo();
++char *AmSys_GetInfo(void);
  int isJapanese(void);
  extern unsigned int g_kartStartSlot;
  extern unsigned int lbl_806D7F68;
@@ -173,7 +173,7 @@ index 21c0389..d9a3988 100644
 -    stw r0, 0x18(r3)
 -    lwz r3, 0xc(r29)
 -    stw r0, 0x248(r3)
--    bl fn_80293BBC
+-    bl AmSys_GetInfo
 -    mr r28, r3
 -    lwz r3, 0xc(r29)
 -    addi r4, r31, 0x3884
@@ -261,7 +261,7 @@ index 21c0389..d9a3988 100644
 +    text = new TextManager[2];
 +    text[0].visible = 0;
 +    text[1].visible = 0;
-+    info = fn_80293BBC();
++    info = AmSys_GetInfo();
 +    TexMgr_SetTexture(&text[0], pool + 0x3884, info + 0x18);
 +    TexMgr_SetTexture(&text[1], pool + 0x3894, info + 0x2C);
 +    state = st;

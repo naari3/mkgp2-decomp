@@ -24,7 +24,7 @@ static inline void SpriteAnim_Scale(float *matrix, float sx, float sy) {
     SpriteAnim_Concat(matrix, matrix, scale);
 }
 
-int fn_801A0004(SpriteAnim *s) {
+int SpriteAnim_Draw(SpriteAnim *s) {
     float matrix[6];
     float transform[6];
     float x;
@@ -39,6 +39,6 @@ int fn_801A0004(SpriteAnim *s) {
     SpriteAnim_Concat(matrix, matrix, transform);
     SpriteAnim_Rotate(matrix, s->rotation);
     SpriteAnim_Scale(matrix, s->scaleX, s->scaleY);
-    fn_8019FA30(s, s->data->frames, matrix, 0, 0, 0, 0, s->alpha);
+    SpriteAnim_DrawFrames(s, s->data->frames, matrix, 0, 0, 0, 0, s->alpha);
     return 1;
 }

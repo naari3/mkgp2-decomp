@@ -31,7 +31,7 @@ void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(void *dm);
 void clDrawMan_Buckets_Reset(void *dm);
 void clDrawMan_EndFrame_NoOp(void *dm);
-void fn_8016B0C4(void);
+void SceneFog_Apply(void);
 void fn_80253448(void *hud, unsigned int mask);
 void fn_802535D4(void *hud);
 void HSD_StateInvalidate(int mask);
@@ -187,7 +187,7 @@ void clCGamePC::Draw()
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(self->scene);
-        fn_8016B0C4();
+        SceneFog_Apply();
         KartItem_RenderPipelinedWithEffects(self->car, 0);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->environment);

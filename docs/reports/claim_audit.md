@@ -197,7 +197,7 @@ None.
 | #2426 | game/fn_801B7EF8.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 91.87 | 1 / 1 |
 | #2427 | game/DNStartDino.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 90.44 | 1 / 1 |
 | #2428 | game/AI_PerKartUpdate.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.80 | 1 / 1 |
-| #2429 | game/sprite/fn_801A0004.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 94.40 | 1 / 1 |
+| #2429 | game/sprite/SpriteAnim_Draw.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 94.40 | 1 / 1 |
 | #2185 | game/NameCheck_ScanBanned.c | 0.2 | 2026-11-07 77e6476 | 0.2 | 95.46 | 1 / 1 |
 | #2431 | game/AI_DecideAndUseItem_PairTracking.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 92.89 | 1 / 1 |
 | #2432 | game/clItemBoxManager.cpp | 0.2 | 2026-11-07 3832c94 | 0.2 | 99.37 | 1 / 1 |
@@ -282,7 +282,7 @@ None.
 | #2302 | game/fn_80243464.cpp | 0.2 | 2026-11-08 15d9313 | 0.0 | 99.45 | 1 / 1 |
 | #2303 | game/EffectCompoundRing.cpp | 0.2 | 2026-11-08 0747886 | 0.0 | 99.38 | 1 / 1 |
 | #2307 | game/CoinJumpFx.cpp | 0.2 | 2026-11-08 015f269 | 0.0 | 98.99 | 1 / 1 |
-| #2308 | game/sprite/fn_8019FA30.c | 0.2 | 2026-11-08 33e3390 | 0.0 | 97.44 | 1 / 1 |
+| #2308 | game/sprite/SpriteAnim_DrawFrames.c | 0.2 | 2026-11-08 33e3390 | 0.0 | 97.44 | 1 / 1 |
 | #2301 | game/kartmove/carobject.cpp | 0.2 | 2026-11-08 408ca94 | 0.0 | 94.23 | 2 / 13 |
 | #2300 | game/anon_801D286C.cpp | 0.2 | 2026-11-08 195b069 | 0.0 | 96.25 | 1 / 1 |
 | #2281 | game/STLContainer.cpp | 0.2 | 2026-11-08 617f74a | 0.0 | 100.00 | 0 / 11 |

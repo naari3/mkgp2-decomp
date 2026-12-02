@@ -24,6 +24,6 @@ void SprSlot_SetScale(float, float);
 void SprSlot_SetPos(float, float);
 void SprSlot_SetColor(float, float, float, float);
 void SprSlot_Commit();
-void fn_8011FA98();
+void SpriteHandle_DrawAllLayersThunk1();
 }
 #endif

@@ -35,7 +35,7 @@ extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
 extern void TexMgr_Apply(void *self);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int fn_8013C198(int id, int lang);
-extern void *fn_8013BC98(void);
+extern void *OrthoCam_GetView(void);
 extern void *PreviewLight_Get(void);
 extern unsigned char fn_8013BC38(void *rt);
 extern void PreviewLight_Apply(void *rt);
@@ -56,7 +56,7 @@ extern void GXLoadPosMtxImm(Mtx m, int id);
 extern void GXBegin(int prim, int fmt, int n);
 extern void *FUN_8003b120(unsigned long size);
 extern void MemoryManager_Free(void *p);
-extern void fn_801A0004(void *p);
+extern void SpriteAnim_Draw(void *p);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *p, void *tm, int n);
 extern void MemoryManager_TimedFree(void *p);
@@ -625,7 +625,7 @@ void clCSPartsChallenge::Draw() {
     int i;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            fn_801A0004(*(void **)anims[i]);
+            SpriteAnim_Draw(*(void **)anims[i]);
         }
     }
 }

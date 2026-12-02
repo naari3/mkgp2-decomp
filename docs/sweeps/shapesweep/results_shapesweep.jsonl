@@ -106,7 +106,7 @@
 {"obj": "game/ItemSelectRefill", "fn": "fn_802386E0", "pct": 97.67857, "size": 672, "start_tu": null, "start": 134, "best": 126, "moves": ["getter choice->column", "hoist-front 0", "declswap #4"], "secs": 71, "t": "2026-11-09T06:56:26Z"}
 {"obj": "game/clItemBoxManager_nm1", "fn": "DoublyLinkedList_RemoveByKey", "pct": 97.64706, "size": 204, "start_tu": null, "error": "definition not found", "secs": 0, "t": "2026-11-09T06:56:42Z"}
 {"obj": "game/Terrain_GetGroundHeight", "fn": "Terrain_GetGroundHeightWithPenetration", "pct": 97.44898, "size": 1176, "start_tu": null, "start": 107, "best": 107, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:56:58Z"}
-{"obj": "game/sprite/fn_8019FA30", "fn": "fn_8019FA30", "pct": 97.44361, "size": 1064, "start_tu": null, "start": 132, "best": 132, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:57:14Z"}
+{"obj": "game/sprite/fn_8019FA30", "fn": "SpriteAnim_DrawFrames", "pct": 97.44361, "size": 1064, "start_tu": null, "start": 132, "best": 132, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:57:14Z"}
 {"obj": "game/anon_80209330_nm1", "fn": "fn_80209338", "pct": 97.44076, "size": 844, "start_tu": null, "start": 16, "best": 16, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:57:29Z"}
 {"obj": "triforce/ambackup_nm2", "fn": "BackupReadRecord", "pct": 97.39521, "size": 668, "start_tu": null, "start": 16, "best": 16, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:57:45Z"}
 {"obj": "game/fn_801BAA88", "fn": "fn_801C1964", "pct": 97.395065, "size": 324, "start_tu": null, "error": "definition not found", "secs": 0, "t": "2026-11-09T06:58:01Z"}

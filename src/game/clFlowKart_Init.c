@@ -166,11 +166,11 @@ void PlayDecideSE();
 unsigned char IsCardValid();
 void Sprite_Destroy(FKSprite*, int);
 void Sprite_SetAnimParam(FKSprite*, short, short);
-void fn_8011FAB8(); void SprSlot_ClearAll();
+void SpriteHandle_DrawAllLayersThunk2(); void SprSlot_ClearAll();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
 void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
 void SprSlot_Create(int,int,int,int,int); void SprSlot_SetPos(float,float); void SprSlot_Commit();
-void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void fn_801A0004(void*);
+void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void SpriteAnim_Draw(void*);
 void RumbleUpdate(); void fn_801699D8(unsigned int,unsigned char);
 void PlaySelectChangeSE(); int FlowGuide_Close(); int fn_801B8398(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
@@ -399,7 +399,7 @@ int clFlowKart::Update() {
 }
 
 void clFlowKart::Draw() {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     if (scene != 0) {
         SetCourseScene3D(scene);
@@ -425,15 +425,15 @@ void clFlowKart::Draw() {
             SpriteHandle_DrawOnce(&resource, 5);
         }
     }
-    if (sprites[0] != 0) fn_801A0004(sprites[0]);
+    if (sprites[0] != 0) SpriteAnim_Draw(sprites[0]);
     if (selection == 0) {
-        if (sprites[2] != 0) fn_801A0004(sprites[2]);
+        if (sprites[2] != 0) SpriteAnim_Draw(sprites[2]);
     } else {
-        if (sprites[1] != 0) fn_801A0004(sprites[1]);
+        if (sprites[1] != 0) SpriteAnim_Draw(sprites[1]);
     }
-    if (sprites[3] != 0) fn_801A0004(sprites[3]);
-    if (sprites[4] != 0) fn_801A0004(sprites[4]);
-    if (sprites[5] != 0) fn_801A0004(sprites[5]);
+    if (sprites[3] != 0) SpriteAnim_Draw(sprites[3]);
+    if (sprites[4] != 0) SpriteAnim_Draw(sprites[4]);
+    if (sprites[5] != 0) SpriteAnim_Draw(sprites[5]);
 }
 
 int clFlowKart::HandleConfirm() {

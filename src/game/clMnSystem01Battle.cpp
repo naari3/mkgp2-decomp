@@ -138,5 +138,5 @@ void clMnSystem01Battle::Draw() {
     if (task != 0) {
         task->Draw();
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }

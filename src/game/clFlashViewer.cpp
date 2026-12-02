@@ -117,8 +117,8 @@ int fn_8019FE58(BrowserSprite *);
 float fn_8019FEBC(BrowserSprite *);
 float fn_8019FED8(BrowserSprite *);
 unsigned char fn_8019FF50(BrowserSprite *);
-void fn_801A0004(BrowserSprite *);
-void fn_8011FA98();
+void SpriteAnim_Draw(BrowserSprite *);
+void SpriteHandle_DrawAllLayersThunk1();
 }
 void clFlashViewer::Draw() {
     const char *states[2];
@@ -133,6 +133,6 @@ void clFlashViewer::Draw() {
     } else {
         sprite->SetPos(lbl_806DA03C, lbl_806DA03C);
     }
-    fn_801A0004(sprite);
-    fn_8011FA98();
+    SpriteAnim_Draw(sprite);
+    SpriteHandle_DrawAllLayersThunk1();
 }

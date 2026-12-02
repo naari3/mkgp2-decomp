@@ -254,7 +254,7 @@ void clCGameDemoYI::Draw() {
         buf.rect[2] += 20.0f;
         buf.rect[3] += 20.0f;
         fn_80137C8C(CObj_GetViewMatrix_Cached(scene), &buf);
-        fn_8016B0C4();
+        SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         KartDriver_RenderTimed(driver, 0, 1);
         fn_80139810();

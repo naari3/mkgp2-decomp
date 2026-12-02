@@ -7,7 +7,7 @@ extern "C" void Draw__11clEzNamCam2Fv(NamCamFlow *self) {
     if (!self->finished) {
         SpriteHandle_DrawSingleLayer(0);
         if (self->camera == 1) fn_801F43F8(self->capture->image.p);
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
     }
 }
 

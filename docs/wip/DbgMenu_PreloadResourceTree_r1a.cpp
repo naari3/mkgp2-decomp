@@ -175,11 +175,11 @@ extern void SpriteHandle_DrawOnce(ResCtrl *r, int type);
 extern void clNormal3D_Construct(void *p, char *name, int a);
 extern void Sprite_InitWithAnim(void *p, int id, int a, int b);
 extern void Sprite_AdvanceAnim(Sprite *s, float t);
-extern void fn_801A0004(Sprite *s);
+extern void SpriteAnim_Draw(Sprite *s);
 extern void Sprite_Destroy(Sprite *s, int flag);
 extern void fn_8019FEF4(Sprite *s);
 extern void SprSlot_ClearAll(void);
-extern void fn_8011FAB8(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetTimerModeEnabled(int on);
 extern void SetReverseRoundFlag(int on);
 extern void fn_80209AC4(int a, int b);
@@ -971,11 +971,11 @@ extern "C" SceneItem *TestMenuItemDesc_Dtor(SceneItem *self, short flag)
 extern "C" void TestMenuItemDesc_Render(SceneItem *self)
 {
     if (self->flags & 1) {
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
         fn_8013D940(7);
     }
     if (self->flags & 2) {
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
     }
 }
 
@@ -1012,7 +1012,7 @@ extern "C" SceneHdr *TestMenuScrollList_Dtor(SceneHdr *self, short flag)
 
 extern "C" void TestMenuScrollList_Render(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char TestMenuScrollList_Update(SpritePair *self)
@@ -1044,7 +1044,7 @@ extern "C" unsigned char TestMenuScrollList_Update(SpritePair *self)
     }
     SprSlot_ClearAll();
     Sprite_AdvanceAnim(self->s[0], 0.0165f);
-    fn_801A0004(self->s[0]);
+    SpriteAnim_Draw(self->s[0]);
     return 0;
 }
 
@@ -1093,7 +1093,7 @@ extern "C" SpritePair *TestMenuFourSprite_Dtor(SpritePair *self, short flag)
 
 extern "C" void TestMenuFourSprite_Render(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char TestMenuFourSprite_Update(SpritePair *self)
@@ -1107,7 +1107,7 @@ extern "C" unsigned char TestMenuFourSprite_Update(SpritePair *self)
     for (i = 0; i < 4; i++) {
         if (self->s[i] != 0) {
             Sprite_AdvanceAnim(self->s[i], 0.0165f);
-            fn_801A0004(self->s[i]);
+            SpriteAnim_Draw(self->s[i]);
         }
     }
     return 0;
@@ -1135,7 +1135,7 @@ extern "C" void TestMenuJointBrowser_Render(SceneJoint *self)
     if (self->view != 0) {
         fn_8014D4B8(self->view);
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char TestMenuJointBrowser_Update(SceneJoint *self)
@@ -1252,7 +1252,7 @@ extern "C" SceneHdr *TestMenuFwp_Dtor(SceneHdr *self, short flag)
 
 extern "C" void TestMenuFwp_Render(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char TestMenuFwp_Update(void)
@@ -1314,7 +1314,7 @@ extern "C" SceneHdr *DbgScene05_TplTest2_Dtor(SceneHdr *self, short flag)
 
 extern "C" void DbgScene05_TplTest2_SetupBlit(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 static inline void Particle_Reset(Particle *e, void *anim)
@@ -1480,7 +1480,7 @@ extern "C" void DbgScene04_AnmTest_Draw(void)
     r.colors[2] = -1;
     r.colors[3] = -1;
     SpriteHandle_DrawOnce((ResCtrl *)&r, 0);
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
     DbgScene_Setup2D();
     GXSetBlendMode(1, 4, 5, 0xF);
     GXSetNumTexGens(2);
@@ -2052,7 +2052,7 @@ extern "C" SceneHdr *DbgScene02_MapViewer_Dtor(SceneHdr *self, short flag)
 
 extern "C" void DbgScene02_MapViewer_SetupBlit(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char DbgScene02_MapViewer_InputCheck(void)
@@ -2097,7 +2097,7 @@ extern "C" SceneHdr *DbgScene01_SprMng2Test_Dtor(SceneHdr *self, short flag)
 
 extern "C" void DbgScene01_SprMng2Test_SetupBlit(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char DbgScene01_SprMng2Test_InputCheck(void)

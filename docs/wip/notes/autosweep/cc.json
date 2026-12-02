@@ -1277,18 +1277,18 @@
  },
  {
   "unit": "main/game/sprite/fn_801A0004",
-  "src": "src/game/sprite/fn_801A0004.c",
+  "src": "src/game/sprite/SpriteAnim_Draw.c",
   "obj": "game/sprite/fn_801A0004",
   "fns": [
    [
-    "fn_801A0004",
+    "SpriteAnim_Draw",
     94.404106
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801A0004": 120
+   "SpriteAnim_Draw": 120
   },
   "hits": [],
   "improved": []

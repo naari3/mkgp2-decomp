@@ -31,8 +31,8 @@ extern void *lbl_806D10A0;
 extern const char lbl_806D9F70[], lbl_806D9F78[], lbl_806D9F80[], lbl_806D9F88[];
 extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
 
-void fn_801A0004(RankingSprite *);
-void fn_8011FAB8(void);
+void SpriteAnim_Draw(RankingSprite *);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void SprSlot_ClearAll(void);
 void Sprite_AdvanceAnim(RankingSprite *, float);
 void SetSyncTarget(int);
@@ -459,8 +459,8 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
 
 inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     clPlayerPlate *self = this;
-    fn_801A0004(self->back.p);
-    fn_8011FAB8();
+    SpriteAnim_Draw(self->back.p);
+    SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     void *draw = TextRenderer_GetInstance();
     TextRenderer_Draw(draw, self->text0.tm(), 7);
@@ -498,8 +498,8 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
         ctrl.SetScale(0.6888889f);
         SpriteHandle_DrawOnce(&ctrl, 6);
     }
-    fn_801A0004(self->front.p);
-    if (self->hideMark != 1) fn_801A0004(self->mark.p);
+    SpriteAnim_Draw(self->front.p);
+    if (self->hideMark != 1) SpriteAnim_Draw(self->mark.p);
 }
 
 inline void nsFlowBtPlease::clPlayerPlate::Update() {
@@ -779,9 +779,9 @@ void clFlowBtPlease::Draw() {
     for (node = list.first; node != end; node = node->next) {
         e = node->entry;
         if (e->active) {
-            if (e->sprite != 0) fn_801A0004(e->sprite);
+            if (e->sprite != 0) SpriteAnim_Draw(e->sprite);
             e->Draw();
-            if (e->mode == 1) fn_8011FAB8();
+            if (e->mode == 1) SpriteHandle_DrawAllLayersThunk2();
         }
     }
 }

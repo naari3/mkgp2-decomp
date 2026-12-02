@@ -26,7 +26,7 @@ struct Sprite {
 };
 
 extern "C" {
-void fn_801A0004(Sprite *s);
+void SpriteAnim_Draw(Sprite *s);
 void SpriteAnim_SetFlag(Sprite *s, int on);
 short *fn_801A0310(Sprite *s, int ch);
 void Sprite_SetAnimTime(Sprite *s, float t);
@@ -62,9 +62,9 @@ void clTimerDisp::Reset() {
 void clTimerDisp::Draw() {
     if (sec >= 0) {
         rings[ring]->prio = prio;
-        fn_801A0004(rings[ring]);
+        SpriteAnim_Draw(rings[ring]);
         digitSpr[digitSet]->prio = prio;
-        fn_801A0004(digitSpr[digitSet]);
+        SpriteAnim_Draw(digitSpr[digitSet]);
     }
 }
 

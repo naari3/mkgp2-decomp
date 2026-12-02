@@ -490,7 +490,7 @@ void clEzNamCam2::Draw() {
     if (!self->finished) {
         SpriteHandle_DrawSingleLayer(0);
         if (self->camera == 1) NamCamImage_Draw(self->capture->image.p);
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
     }
 }
 

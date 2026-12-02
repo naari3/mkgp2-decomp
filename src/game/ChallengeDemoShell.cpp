@@ -207,7 +207,7 @@ void clCGameDemoDK::Draw() {
         clDrawMan_Buckets_Reset(GetDrawMan());
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(scene);
-        fn_8016B0C4();
+        SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         Object_RenderJObjTree(shells, 7);
         if (time >= 100.0f) {

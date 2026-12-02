@@ -187,7 +187,7 @@ extern "C" void DemoRace_Draw(LoaderDraw *s) {
             clDrawMan_Buckets_Reset(GetDrawMan());
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(s->scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             Stub_NoOp_80030aec(s->scene);
             Object_RenderJObjIfWithinRange(s->object);
             Jyugemu_Flag_Render(s->flag);

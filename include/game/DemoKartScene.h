@@ -213,7 +213,7 @@ void clDrawMan_Buckets_Dispatch(DrawMan *dm);
 void CObj_DebugVizPathFlush(DemoSceneBase *scene);
 void CObj_LoadProjMatrix(DemoSceneBase *scene, Vec *out);
 void CObj_ApplyScissor(DemoSceneBase *scene, Vec *out);
-void fn_8016B0C4(void);
+void SceneFog_Apply(void);
 #ifdef __MWERKS__
 void fn_80181790(DemoSceneBase *scene, int a, float f, int b, int c, unsigned char alpha, int d);
 #else

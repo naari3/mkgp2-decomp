@@ -46,7 +46,7 @@ index f4dae7c..81427dc 100644
 -            Object(NonMatching, "game/mapeffect/Jungle16ACtor.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
 +            Object(Matching, "game/mapeffect/Jungle16ACtor.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
              Object(Matching, "game/mapeffect/Cave16ACtor.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-             Object(Matching, "game/HsdRes_8016B0A0.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+             Object(Matching, "game/SceneFog.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
              Object(Matching, "game/mapeffect/WeatherSystem_Update.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
 diff --git a/src/game/mapeffect/mapfx16a_private.h b/src/game/mapeffect/mapfx16a_private.h
 index 90ad80f..6793a34 100644

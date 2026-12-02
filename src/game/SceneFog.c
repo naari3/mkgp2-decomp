@@ -1,6 +1,6 @@
 /*
- * 0x8016B0A0..0x8016B32C: holder for a refcounted HSD object kept in
- * HsdRes_8016B0A0_bss_806D15B8 (field setters, release, (re)create).
+ * 0x8016B0A0..0x8016B32C: the scene's HSD fog object, kept in g_sceneFog
+ * (apply/disable, start/end/type/colour setters, release, (re)create).
  */
 
 typedef struct HSDObjMethods {
@@ -13,13 +13,13 @@ typedef struct HSDObj {
     HSDObjMethods *methods;
     unsigned short ref_count;
     char pad06[2];
-    int mode;
+    int type;
     char pad0C[4];
-    float f10;
-    float f14;
+    float start;
+    float end;
 } HSDObj;
 
-extern HSDObj *HsdRes_8016B0A0_bss_806D15B8;
+extern HSDObj *g_sceneFog;
 extern void HSD_FogSet(HSDObj *);
 extern HSDObj *HSD_FogLoadDesc(void *);
 extern HSDObj *HSD_FogAlloc(void);
@@ -49,40 +49,40 @@ static inline void HSDObj_Release(HSDObj *o) {
 }
 
 static inline void Holder_Release(void) {
-    if (HsdRes_8016B0A0_bss_806D15B8) {
+    if (g_sceneFog) {
         HSD_FogSet(0);
-        HSDObj_Release(HsdRes_8016B0A0_bss_806D15B8);
+        HSDObj_Release(g_sceneFog);
     }
-    HsdRes_8016B0A0_bss_806D15B8 = 0;
+    g_sceneFog = 0;
 }
 
-static inline void Holder_SetF14(HSDObj *o, float v) {
+static inline void Fog_SetEnd(HSDObj *o, float v) {
     if (o) {
-        o->f14 = v;
-    }
-}
-
-static inline void Holder_SetF10(HSDObj *o, float v) {
-    if (o) {
-        o->f10 = v;
+        o->end = v;
     }
 }
 
-static inline void Holder_SetMode(HSDObj *o, int v) {
+static inline void Fog_SetStart(HSDObj *o, float v) {
     if (o) {
-        o->mode = v;
+        o->start = v;
+    }
+}
+
+static inline void Fog_SetType(HSDObj *o, int v) {
+    if (o) {
+        o->type = v;
     }
 }
 
 #pragma exceptions on
 
-void fn_8016B0A0(void) {
+void SceneFog_Disable(void) {
     HSD_FogSet(0);
 }
 
-void fn_8016B0C4(void) {
-    if (HsdRes_8016B0A0_bss_806D15B8) {
-        HSD_FogSet(HsdRes_8016B0A0_bss_806D15B8);
+void SceneFog_Apply(void) {
+    if (g_sceneFog) {
+        HSD_FogSet(g_sceneFog);
     }
 }
 
@@ -110,8 +110,8 @@ static inline void Holder_SetColor(HSDObj *o, RGBA8 c) {
     }
 }
 
-void fn_8016B0F0(unsigned char r, unsigned char g, unsigned char b) {
-    HSDObj *o = HsdRes_8016B0A0_bss_806D15B8;
+void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b) {
+    HSDObj *o = g_sceneFog;
     if (o) {
         RGBA8 c = lbl_806DCF40;
         c.r = r;
@@ -121,36 +121,36 @@ void fn_8016B0F0(unsigned char r, unsigned char g, unsigned char b) {
     }
 }
 
-void fn_8016B148(float v) {
-    if (HsdRes_8016B0A0_bss_806D15B8) {
-        Holder_SetF14(HsdRes_8016B0A0_bss_806D15B8, v);
+void SceneFog_SetEnd(float v) {
+    if (g_sceneFog) {
+        Fog_SetEnd(g_sceneFog, v);
     }
 }
 
-void fn_8016B160(float v) {
-    if (HsdRes_8016B0A0_bss_806D15B8) {
-        Holder_SetF10(HsdRes_8016B0A0_bss_806D15B8, v);
+void SceneFog_SetStart(float v) {
+    if (g_sceneFog) {
+        Fog_SetStart(g_sceneFog, v);
     }
 }
 
-void fn_8016B178(int v) {
-    if (HsdRes_8016B0A0_bss_806D15B8) {
-        Holder_SetMode(HsdRes_8016B0A0_bss_806D15B8, v);
+void SceneFog_SetType(int v) {
+    if (g_sceneFog) {
+        Fog_SetType(g_sceneFog, v);
     }
 }
 
-void fn_8016B190(void) {
+void SceneFog_Release(void) {
     Holder_Release();
 }
 
-void fn_8016B248(void *desc) {
-    if (HsdRes_8016B0A0_bss_806D15B8) {
+void SceneFog_Create(void *desc) {
+    if (g_sceneFog) {
         Holder_Release();
     }
     if (desc) {
-        HsdRes_8016B0A0_bss_806D15B8 = HSD_FogLoadDesc(desc);
+        g_sceneFog = HSD_FogLoadDesc(desc);
     } else {
-        HsdRes_8016B0A0_bss_806D15B8 = HSD_FogAlloc();
+        g_sceneFog = HSD_FogAlloc();
     }
 }
 

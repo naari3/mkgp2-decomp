@@ -10,7 +10,7 @@ extern "C" {
 extern DisplayContext *lbl_806D1880;
 void fn_8002CFB8(int, int, int, int);
 void VoiceSystem_Init();
-int fn_801B6B94();
+int VoiceSystem_Shutdown();
 }
 struct clLiveTest : clJobRunner {
     clLiveTest() {
@@ -41,7 +41,7 @@ clLiveTest::~clLiveTest() {
         delete lbl_806D1880;
         lbl_806D1880 = 0;
     }
-    fn_801B6B94();
+    VoiceSystem_Shutdown();
 }
 
 int clLiveTest::Update() {
@@ -71,7 +71,7 @@ int clLiveTest::Update() {
         selection++;
         fraction = lbl_806D986C;
     }
-    fn_801B11B8();
+    VoiceStream_Poll();
     if (input->Pressed(0x2000))
         fn_801B3980(fn_801B3A88(selection));
     if (input->Pressed(0x400))

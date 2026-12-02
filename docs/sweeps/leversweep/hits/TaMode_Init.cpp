@@ -277,7 +277,7 @@ extern Deletable *lbl_806D109C;
 extern Deletable *g_courseData;
 extern void *g_raceCamera;
 
-void fn_801B6B94(void);
+void VoiceSystem_Shutdown(void);
 void fn_8016C634(void *p, int flag);
 void SetActiveCamera(void *cam, int flag);
 void fn_8020AF08(void *p, int flag);

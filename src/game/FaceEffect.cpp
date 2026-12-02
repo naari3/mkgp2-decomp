@@ -128,7 +128,7 @@ struct Sprite {
 
 extern "C" {
 unsigned char fn_8019FE78(Sprite *s);
-void fn_801A0004(Sprite *s);
+void SpriteAnim_Draw(Sprite *s);
 void Sprite_SetAnimTime(Sprite *s, float t);
 unsigned char Sprite_AdvanceAnim(Sprite *s, float dt);
 }
@@ -641,8 +641,8 @@ void clFaceEffect::Update(unsigned char draw) {
     if (animOn == 1) {
         Sprite_AdvanceAnim(sprL, 0.0165f);
         Sprite_AdvanceAnim(sprR, 0.0165f);
-        fn_801A0004(sprL);
-        fn_801A0004(sprR);
+        SpriteAnim_Draw(sprL);
+        SpriteAnim_Draw(sprR);
     }
 }
 

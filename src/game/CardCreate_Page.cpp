@@ -5964,8 +5964,8 @@ void Backup_PublishShadowCopy_Inline(void);
 int MonitorTest_Page(TestPage *self, int phase, int arg);
 void SprSlot_ClearAll(void);
 void Sprite_AdvanceAnim(void *sprite, float dt);
-void fn_801A0004(void *sprite);
-void fn_8011FA98(void);
+void SpriteAnim_Draw(void *sprite);
+void SpriteHandle_DrawAllLayersThunk1(void);
 void SpriteHandlePool_GC(void);
 }
 class CameraImage {
@@ -6196,8 +6196,8 @@ FlashFadeOverlay_Draw_p26(CameraTest_Page_bss_806D1104, 98.0f, 2.0f, 542.0f, 286
 (float)((CameraAdjust *)self->data)->adjustY , (float)((CameraAdjust *)self->data)->adjustX );
 SprSlot_ClearAll();
 Sprite_AdvanceAnim(CardCreate_Page_bss_806D1100, 0.0165f);
-fn_801A0004(CardCreate_Page_bss_806D1100);
-fn_8011FA98();
+SpriteAnim_Draw(CardCreate_Page_bss_806D1100);
+SpriteHandle_DrawAllLayersThunk1();
 SpriteHandlePool_GC();
 }
 }

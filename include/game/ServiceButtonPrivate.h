@@ -48,7 +48,7 @@ void GXDrawDone(); void fn_8018F14C();
 void HSD_VICopyXFBAsync(int); void HSD_VIDrawDoneXFBAll();
 void VIWaitForRetrace(); void GXInvalidateTexAll();
 void Sci2Card_Tick(void *); void fn_802554DC();
-ServiceMode *fn_80293BBC(); unsigned int OSGetTick();
+ServiceMode *AmSys_GetInfo(); unsigned int OSGetTick();
 void InputObj_TickAndDispatch(void *); void *StrPcb_GetInstance();
 void StrPcb_OutputTick(void *); void ClSound_Update(); void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);

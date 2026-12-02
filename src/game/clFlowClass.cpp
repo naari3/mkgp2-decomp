@@ -406,7 +406,7 @@ int clFlowClass::Update() {
 
 
 extern "C" {
-extern void fn_801A0004(ClassSprite *label);
+extern void SpriteAnim_Draw(ClassSprite *label);
 extern void SprSlot_Create(int id, int a, int b, int c, int d);
 extern void SprSlot_SetPos(float x, float y);
 extern void SprSlot_Commit(void);
@@ -415,42 +415,42 @@ extern void SprSlot_Commit(void);
 void clFlowClass::Draw() {
     clFlowClass *self = this;
     if (self->extra != 0) {
-        fn_801A0004(self->extra);
+        SpriteAnim_Draw(self->extra);
     }
     if (self->indicatorStarted != 0) {
         SprSlot_Create(0x166F, 5, 0, 0, 0);
         SprSlot_SetPos(320.0f, 378.0f);
         SprSlot_Commit();
         if (self->indicator != 0) {
-            fn_801A0004(self->indicator);
+            SpriteAnim_Draw(self->indicator);
         }
     }
     if (self->mode) {
         if (self->selection != 1 && self->sprites[1] != 0) {
-            fn_801A0004(self->sprites[1]);
+            SpriteAnim_Draw(self->sprites[1]);
         }
         if (self->selection != 2 && self->sprites[2] != 0) {
-            fn_801A0004(self->sprites[2]);
+            SpriteAnim_Draw(self->sprites[2]);
         }
     } else {
         if (self->selection != 0 && self->sprites[0] != 0) {
-            fn_801A0004(self->sprites[0]);
+            SpriteAnim_Draw(self->sprites[0]);
         }
         if (self->selection != 1 && self->sprites[1] != 0) {
-            fn_801A0004(self->sprites[1]);
+            SpriteAnim_Draw(self->sprites[1]);
         }
         if (self->selection != 2 && self->sprites[2] != 0) {
-            fn_801A0004(self->sprites[2]);
+            SpriteAnim_Draw(self->sprites[2]);
         }
     }
     if (self->sprites[self->selection] != 0) {
-        fn_801A0004(self->sprites[self->selection]);
+        SpriteAnim_Draw(self->sprites[self->selection]);
     }
     if (self->left != 0) {
-        fn_801A0004(self->left);
+        SpriteAnim_Draw(self->left);
     }
     if (self->right != 0) {
-        fn_801A0004(self->right);
+        SpriteAnim_Draw(self->right);
     }
     if (self->extra != 0) {
         SetPos(self->extra, 320.0f, 374.0f);

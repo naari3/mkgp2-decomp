@@ -92,7 +92,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 98.51 | game/JointTracks | `MapAnim_LoadGroup` | 168/168 | 43 | register-only |  |
 | 98.49 | game/AI_CalcRivalAvoidance | `AI_CalcRivalAvoidance` | 314/314 | 35 | load:target-reloads (2), load:ours-reloads (2), address:materialise (3), reloc:symbol (1) | load:target-reloads: target lfsx1 / ours - (no identical earlier load found: may be a different value) |
 | 98.45 | game/EnmyFaceEffect | `fn_8022BFA8` | 911/911 | 213 | select:muldiv (1) | select:muldiv: target mr / ours mulli |
-| 98.44 | game/sprite/fn_8019FA30 | `fn_8019FA30` | 266/266 | 58 | address:materialise (1) | address:materialise: target `mr r5,r24` / ours `addi r10,r1,56` |
+| 98.44 | game/sprite/fn_8019FA30 | `SpriteAnim_DrawFrames` | 266/266 | 58 | address:materialise (1) | address:materialise: target `mr r5,r24` / ours `addi r10,r1,56` |
 | 98.43 | game/EffectDustBurst4 | `Effect_DustBurst4_Update` | 214/214 | 52 | order:regswap (1) | order:regswap: r27 <-> r30 (or the instructions are swapped) |
 | 98.38 | game/RankLog | `get_title_name` | 133/131 | 2 | copy:target-extra (2) | copy:target-extra: right after a conditional branch: section 76 shape |
 | 98.28 | game/AI_UpdatePerFrameState | `AI_UpdatePerFrameState` | 592/593 | 103 | address:pool (1), load:const-vs-copy (1), address:materialise (2), order:loopstep (2), reloc:symbol (2) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
@@ -111,7 +111,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 97.46 | triforce/ambackup_nm2 | `BackupReadRecord` | 167/167 | 3 | order:load (1) |  |
 | 97.44 | game/ItemSelectState | `fn_802386E0` | 168/168 | 56 | order:store (1) |  |
 | 97.26 | triforce/acsocket_nm3 | `acInetAddr` | 73/72 | 6 | address:materialise (2) | address:materialise: target has addix1 / ours has lix1 |
-| 96.99 | game/sprite/fn_801A0004 | `fn_801A0004` | 146/146 | 62 | register-only |  |
+| 96.99 | game/sprite/fn_801A0004 | `SpriteAnim_Draw` | 146/146 | 62 | register-only |  |
 | 96.96 | game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 960/962 | 206 | load:target-reloads (2), load:ours-reloads (3), address:materialise (4), order:copyrun (1), order:store (4), order:load (1), operand-order (3), imm (8), stack:offset (59), length:other (4) | load:target-reloads: 2 reload(s); `lfs f2,64(r1)` was already loaded 4 insns earlier (2 stores, 0 calls in between; stack slot); stack float loaded twice: se... |
 | 96.60 | triforce/acsocket_nm5 | `acAccept` | 111/110 | 0 | address:materialise (1), order:store (1) | address:materialise: target has addix1 |
 | 96.55 | triforce/amnet_nm3 | `fn_8028CB64` | 71/71 | 8 | order:store (1) |  |

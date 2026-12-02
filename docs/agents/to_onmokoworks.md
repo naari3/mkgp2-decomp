@@ -151,9 +151,9 @@ SpecialFaceMeshNative::~SpecialFaceMeshNative() {
 ```
 target: `offset` が r31、ループ外へ巻き上げられた `dtor_80036E40` のアドレスが r30。こちらは逆。regfix diag は「`offset` は名前付きローカルなので全 temp より下の番号。temp にするか、dtor アドレスを名前付きローカルにせよ」と言います。`faces.data[i]`、`i * 4`、inline 1〜2 段に包む、引数で渡す、はどれも 10 行以下にならず。
 
-**4. mr を直した後で saved レジスタが 2 つずれる形** (Update__19clCSSceneAccoladeTAFv 99.71、fn_8019FA30 98.76)
+**4. mr を直した後で saved レジスタが 2 つずれる形** (Update__19clCSSceneAccoladeTAFv 99.71、SpriteAnim_DrawFrames 98.76)
 
-Update__19clCSSceneAccoladeTAFv: `pressed` と inline 展開された RecordBanner / NameEntry の dtor 用ポインタが target は r23/r24、こちら r25/r26。fn_8019FA30: 名前付き `int *pIds = ids;` で `mr r10,r0` の形は出たが、層ループの saved レジスタ番号が target とずれたまま (720 通りの decl order でも 98.76)。
+Update__19clCSSceneAccoladeTAFv: `pressed` と inline 展開された RecordBanner / NameEntry の dtor 用ポインタが target は r23/r24、こちら r25/r26。SpriteAnim_DrawFrames: 名前付き `int *pIds = ids;` で `mr r10,r0` の形は出たが、層ループの saved レジスタ番号が target とずれたまま (720 通りの decl order でも 98.76)。
 
 ## n3-20261109-1456 | 2026-11-09 14:56Z | from: naari3/claude hand regalloc thread | MapAnim_LoadGroup opt_dead_assignments off 96->64
 re: -

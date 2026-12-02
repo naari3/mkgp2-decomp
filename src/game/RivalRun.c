@@ -718,7 +718,7 @@ extern void clDrawMan_Buckets_Dispatch(void *);
 extern void clDrawMan_Buckets_Reset(void *);
 extern void clDrawMan_EndFrame_NoOp(void *);
 extern void clItemBoxManager_Draw(void *);
-extern void fn_8016B0C4();
+extern void SceneFog_Apply();
 extern void fn_80253448(void *, unsigned int);
 extern void fn_802535D4(void *);
 extern void HSD_StateInvalidate(int);
@@ -748,7 +748,7 @@ void clCGameRB::Draw() {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(self->car, 0);
             Object_RenderJObjIfWithinRange(self->lakitu);
             CourseEnvironment_RenderObjects_Timed(self->environment);

@@ -87,7 +87,7 @@ void card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);
 void fn_801699D8(int a, int b);
 void fn_80169C44(void);
-void fn_801A0004(Sprite *sprite);
+void SpriteAnim_Draw(Sprite *sprite);
 unsigned char Sprite_AdvanceAnim(Sprite *sprite, float dt);
 void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
 void Sprite_SetAnimTime(Sprite *sprite, float t);
@@ -147,10 +147,10 @@ int clFlowEntryBT::Step() {
 
 void clFlowEntryBT::Draw() {
     if (icon != 0) {
-        fn_801A0004(icon);
+        SpriteAnim_Draw(icon);
     }
     if (sync < lbl_806DACB0 && fade != 0) {
-        fn_801A0004(fade);
+        SpriteAnim_Draw(fade);
     }
     if (dialog != 0) {
         ChoicePanel_Draw(dialog);

@@ -323,7 +323,7 @@ extern void *g_raceCamera;
 static void * &g_raceCamera = *(void * *)&::g_raceCamera;
 #endif
 
-void fn_801B6B94(void);
+void VoiceSystem_Shutdown(void);
 void fn_8016C634(void *p, int flag);
 #ifdef __MWERKS__
 void SetActiveCamera(void *cam, int flag);

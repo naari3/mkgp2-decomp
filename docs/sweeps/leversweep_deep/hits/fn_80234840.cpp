@@ -147,7 +147,7 @@ void clFlowCCBattle::SlideIn() {}
 void clFlowCCBattle::Draw() {
     for (int i = 0; i < 2; i++) {
         if (grp[i] != 0) {
-            fn_801A0004(*grp[i]);
+            SpriteAnim_Draw(*grp[i]);
         }
     }
     void *list = fn_801F8E58();
@@ -167,7 +167,7 @@ void clFlowCCBattle::Draw() {
             s->x = x + slide;
             s->y = y;
             Sprite_SetAnimTime(*grp[2], grid[idx]);
-            fn_801A0004(*grp[2]);
+            SpriteAnim_Draw(*grp[2]);
             x += 30.0f;
         }
         y += 32.0f;
@@ -316,7 +316,7 @@ void clFlowCCGP::SlideIn() {}
 void clFlowCCGP::Draw() {
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
-            fn_801A0004(*grp[i]);
+            SpriteAnim_Draw(*grp[i]);
         }
     }
     void *list = fn_801F8E58();
@@ -527,7 +527,7 @@ void clFlowCCDate::OnHidden() {
 void clFlowCCCharaItem::Draw() {
     for (int i = 0; i < 11; i++) {
         if (grp[i] != 0) {
-            fn_801A0004(*grp[i]);
+            SpriteAnim_Draw(*grp[i]);
         }
     }
     void *list = fn_801F8E58();
@@ -539,10 +539,10 @@ void clFlowCCCharaItem::Draw() {
 void clFlowCCDate::Draw() {
     for (int i = 0; i < 6; i++) {
         if (grp[i] != 0) {
-            fn_801A0004(*grp[i]);
+            SpriteAnim_Draw(*grp[i]);
         }
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     void *list = fn_801F8E58();
     for (int i = 0; i < 12; i++) {
@@ -559,7 +559,7 @@ extern "C" unsigned char SpriteAnim_Sample(Sprite *s, int key, SpriteAnimSample 
 
 void clFlowCCItem::Draw() {
     for (int i = 0; i < 7; i++) {
-        if (grp[i] != 0) fn_801A0004(*grp[i]);
+        if (grp[i] != 0) SpriteAnim_Draw(*grp[i]);
     }
     void *list = fn_801F8E58();
     for (int i = 0; i < 8; i++) fn_801F8A34(list, text[i], 4);

@@ -139,7 +139,7 @@ build each unless noted:
   orders, casts, member array, pointer to array, base local, reference,
   per-field indexing) all give `add base, idx`.
 - Stated natural form only: RankLog get_title_name_global 98.75%,
-  fn_8019FA30 without the pragma 97.97%, clMrrDisp2 `AddOffset` 99.76%,
+  SpriteAnim_DrawFrames without the pragma 97.97%, clMrrDisp2 `AddOffset` 99.76%,
   amnet_nm3 fn_8028CB64 96.18%, acsocket_nm6 fn_80292AD8 99.93%.
 - RivalRun_CalcPathDistance (GC/2.6): ONE helper for both searches with
   `dist = K;` in front gives 99.94%; all that is left is `lfs f27; fmr
@@ -681,7 +681,7 @@ Tried without result this round:
   `const FKPosition &` parameter, the member SetPosition: 46 lines (float
   register numbering).
 - Pragma sweep (deleting the pragma only): fn_8019C6B4 inline_max_size,
-  carobject unroll limit, fn_8019FA30 opt_loop_invariants,
+  carobject unroll limit, SpriteAnim_DrawFrames opt_loop_invariants,
   Terrain_WallEdgeTest opt_propagation, clFlowCourse opt_common_subs: all
   still needed.
 - tools/extab_order.json sweep (2026-12-02): 130 of the 200 entries were

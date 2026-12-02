@@ -1,5 +1,5 @@
-extern void fn_8011FAB8(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 
 void fn_801DAA84(void) {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }

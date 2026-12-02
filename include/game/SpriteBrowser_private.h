@@ -26,7 +26,7 @@ void *GetInputManager();
 BrowserInput *InputMgr_GetPlayer(void *, int);
 void OverlayText(int, int, int, const char *, ...);
 unsigned char fn_8019FF50(BrowserSprite *);
-void fn_801A0004(BrowserSprite *);
-void fn_8011FA98();
+void SpriteAnim_Draw(BrowserSprite *);
+void SpriteHandle_DrawAllLayersThunk1();
 }
 #endif

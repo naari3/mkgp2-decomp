@@ -2,7 +2,7 @@
 #include "game/types/PlayerData.h"
 #include "game/GpPleaseUpdate_private.h"
 extern "C" {
-void fn_801A0004(void *);
+void SpriteAnim_Draw(void *);
 void fn_8023CD54(void *);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
@@ -393,10 +393,10 @@ void clFlowTaPlease::Draw()
     void *mgr;
     int i;
 
-    fn_801A0004(self->sprite);
+    SpriteAnim_Draw(self->sprite);
     fn_8023CD54(self->prompt.p);
     if (self->box.p->enabled) {
-        fn_801A0004(self->box.p->sprite);
+        SpriteAnim_Draw(self->box.p->sprite);
     }
     mgr = TextRenderer_GetInstance();
     TextRenderer_Draw(mgr, self->text, 5);

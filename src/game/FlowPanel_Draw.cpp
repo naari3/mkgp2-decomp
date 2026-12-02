@@ -4,7 +4,7 @@
 
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *rc, int layer);
-void fn_801A0004(void *label);
+void SpriteAnim_Draw(void *label);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *text, int layer);
 }
@@ -30,10 +30,10 @@ extern "C" void FlowPanel_Draw(FlowPanel *self) {
         SpriteHandle_DrawOnce(&rc, self->layer);
     }
     if (self->labelA != 0) {
-        fn_801A0004(self->labelA);
+        SpriteAnim_Draw(self->labelA);
     }
     if (self->labelB != 0) {
-        fn_801A0004(self->labelB);
+        SpriteAnim_Draw(self->labelB);
     }
     for (i = 0; i < 3; i++) {
         ResCtrl *icon = self->icons[i];

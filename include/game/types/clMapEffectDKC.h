@@ -18,11 +18,11 @@ struct clMapEffectDKC : clMapEffect {
         volIdx = 0;
         panIdx = 0;
         done = 0;
-        fn_8016B248(0);
-        fn_8016B178(2);
-        fn_8016B160(0.0f);
-        fn_8016B148(10000.0f);
-        fn_8016B0F0(0xC0, 0xC0, 0xC0);
+        SceneFog_Create(0);
+        SceneFog_SetType(2);
+        SceneFog_SetStart(0.0f);
+        SceneFog_SetEnd(10000.0f);
+        SceneFog_SetColor(0xC0, 0xC0, 0xC0);
     }
 };
 

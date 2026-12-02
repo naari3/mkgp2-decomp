@@ -373,7 +373,7 @@ extern void fn_80157D18();
 extern unsigned char fn_80169E10(void);
 int fn_80169E20(void);
 extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
-char *fn_80293BBC(void);
+char *AmSys_GetInfo(void);
 int isJapanese(void);
 extern unsigned int g_kartStartSlot;
 extern const float lbl_806D7F68[2];
@@ -472,7 +472,7 @@ extern void fn_801698B4(int, int, float, float, int);
 static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { fn_801698B4(layer, id, x, y, flag); }
 #define fn_801698B4 fn_801698B4_Reordered
 #endif
-void fn_801A0004(void *p);
+void SpriteAnim_Draw(void *p);
 void SprSlot_ClearAll(void);
 extern unsigned int lbl_806D80B8;
 extern unsigned int lbl_806D80C4;
@@ -489,7 +489,7 @@ extern unsigned int lbl_806D80F0;
 extern unsigned int lbl_806D80F4;
 extern unsigned int lbl_806D80F8;
 void __destroy_new_array(void *p, void *dtor);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void TextRenderer_Draw(void *a, void *b, int c);
 void *TextRenderer_GetInstance(void);
 void TexMgr_SetScale(void *t, float sx, float sy);
@@ -4112,7 +4112,7 @@ inline void clCSPartsTitle::Draw() {
     CreditPanel *self = (CreditPanel *)this;
     if (self->on) {
         if (self->sprite != 0) {
-            fn_801A0004(self->sprite);
+            SpriteAnim_Draw(self->sprite);
         }
         if (self->f4 != 0) {
             ResCtrl c;
@@ -4126,7 +4126,7 @@ inline void clCSPartsTitle::Draw() {
             SpriteHandle_DrawOnce(&c, 6);
         }
         fn_801695E0(6, 0x2AFD, 0, 49.0f, 445.5f, 1.0f);
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
         SprSlot_ClearAll();
         SpriteHandle_DrawSingleLayer(0);
         if (self->alpha > 0.0f) {
@@ -4674,7 +4674,7 @@ void clCSPartsSales2::Draw() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0 && this->spriteOn[i] == 2) {
-            fn_801A0004(this->sprites[i]);
+            SpriteAnim_Draw(this->sprites[i]);
         }
     }
     if (isJapanese() == 1) {
@@ -4920,7 +4920,7 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     text = new TextManager[2];
     text[0].visible = 0;
     text[1].visible = 0;
-    info = fn_80293BBC();
+    info = AmSys_GetInfo();
     TexMgr_SetTexture(&text[0], (const char *)lbl_803675B4, info + 0x18);
     TexMgr_SetTexture(&text[1], (const char *)lbl_803675C4, info + 0x2C);
     state = st;
@@ -4975,9 +4975,9 @@ void clCSPartsRogo2::Draw() {
     TextPanelB *self = (TextPanelB *)this;
     float a;
     if (self->sprite != 0) {
-        fn_801A0004(self->sprite);
+        SpriteAnim_Draw(self->sprite);
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     if (0.0f < (a = self->alpha)) {
         unsigned int col;
@@ -5073,7 +5073,7 @@ void clCSPartsNamcam2::Update() {
         Sprite_AdvanceAnim(self->sprA, 0.0165f);
     }
     if (self->sprA != 0) {
-        fn_801A0004(self->sprA);
+        SpriteAnim_Draw(self->sprA);
     }
     if (self->sprB != 0) {
         self->scroll += 4.0f;
@@ -5087,7 +5087,7 @@ void clCSPartsNamcam2::Update() {
             self->sprB->z = ofs;
         }
         Sprite_AdvanceAnim(self->sprB, 0.0165f);
-        fn_801A0004(self->sprB);
+        SpriteAnim_Draw(self->sprB);
     }
     cam = self->cam;
     if (cam != 0 && GetVBlankFlag() && cam->active) {
@@ -5597,7 +5597,7 @@ clCSPartsSales::clCSPartsSales(int a)
     arr = new BdText[2];
     arr[0].f18 = 0;
     arr[1].f18 = 0;
-    font = fn_80293BBC();
+    font = AmSys_GetInfo();
     TexMgr_SetTexture(&arr[0], lbl_803675B4, font + 0x18);
     TexMgr_SetTexture(&arr[1], lbl_803675C4, font + 0x2C);
     list = (ObjListSet *)new SprSceneC;

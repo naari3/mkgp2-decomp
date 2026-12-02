@@ -33,7 +33,7 @@ struct clSeqEnding : clJobRunner {
     virtual void Draw()
     {
         scene->Draw();
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
     }
     int state;
     VObj *scene;

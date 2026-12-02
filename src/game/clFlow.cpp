@@ -464,7 +464,7 @@ void SprSlot_SetScale(float, float);
 void SprSlot_SetPos(float, float);
 void SprSlot_SetColor(float, float, float, float);
 void SprSlot_Commit();
-void fn_8011FA98();
+void SpriteHandle_DrawAllLayersThunk1();
 }
 struct MenuEntryScene : MenuChildView { char state[0x14 - 4]; MenuEntryScene(); };
 struct MenuTitleScene : MenuChildView { char state[0x20 - 4]; MenuTitleScene(); };
@@ -737,15 +737,15 @@ void SprSlot_SetScale(float, float);
 void SprSlot_SetPos(float, float);
 void SprSlot_SetColor(float, float, float, float);
 void SprSlot_Commit();
-void fn_8011FA98();
+void SpriteHandle_DrawAllLayersThunk1();
 }
 extern "C"const float lbl_806D9890;
 void clFlow::Draw() {
 MenuOwnerView *self = (MenuOwnerView *)this;
-if (lbl_806D17F8) fn_801A0004(lbl_806D17F8);
-if (lbl_806D17FC) fn_801A0004(lbl_806D17FC);
-if (lbl_806D1800) fn_801A0004(lbl_806D1800);
-if (lbl_806D180C) fn_801A0004(lbl_806D180C);
+if (lbl_806D17F8) SpriteAnim_Draw(lbl_806D17F8);
+if (lbl_806D17FC) SpriteAnim_Draw(lbl_806D17FC);
+if (lbl_806D1800) SpriteAnim_Draw(lbl_806D1800);
+if (lbl_806D180C) SpriteAnim_Draw(lbl_806D180C);
 if (self->child) self->child->Draw();
 if (lbl_806D184F || lbl_806D1850) {
 SprSlot_Create(2, 6, 0, 0, 0);
@@ -760,12 +760,12 @@ SprSlot_Create(0x1B13, 6, 0, 0, 0);
 SprSlot_SetPos(320.0f, 366.0f + lbl_806D1854);
 SprSlot_Commit();
 }
-if (lbl_806D181D != -1 && lbl_8067928C[lbl_806D181D]) fn_801A0004(lbl_8067928C[lbl_806D181D]);
-if (lbl_806D181C != -1 && lbl_80679280[lbl_806D181C]) fn_801A0004(lbl_80679280[lbl_806D181C]);
-if (lbl_806D1820) fn_801A0004(lbl_806D1820);
+if (lbl_806D181D != -1 && lbl_8067928C[lbl_806D181D]) SpriteAnim_Draw(lbl_8067928C[lbl_806D181D]);
+if (lbl_806D181C != -1 && lbl_80679280[lbl_806D181C]) SpriteAnim_Draw(lbl_80679280[lbl_806D181C]);
+if (lbl_806D1820) SpriteAnim_Draw(lbl_806D1820);
 if (lbl_806D1848 > lbl_806D9890) {
-if (lbl_806D1840) { lbl_806D1840->alpha = lbl_806D1848; fn_801A0004(lbl_806D1840); }
-if (lbl_806D1844) { lbl_806D1844->alpha = lbl_806D1848; fn_801A0004(lbl_806D1844); }
+if (lbl_806D1840) { lbl_806D1840->alpha = lbl_806D1848; SpriteAnim_Draw(lbl_806D1840); }
+if (lbl_806D1844) { lbl_806D1844->alpha = lbl_806D1848; SpriteAnim_Draw(lbl_806D1844); }
 if (lbl_806D184D == 0) SprSlot_Create(0x1875, 5, 0, 0, 0);
 else SprSlot_Create(0x1875, 5, 0, 0, 0);
 SprSlot_SetPos(244.0f, 450.0f);
@@ -777,7 +777,7 @@ SprSlot_SetPos(400.0f, 450.0f);
 SprSlot_SetColor(1.0f, 1.0f, 1.0f, lbl_806D1848);
 SprSlot_Commit();
 }
-fn_8011FA98();
+SpriteHandle_DrawAllLayersThunk1();
 }
 #pragma cplusplus reset
 C_REGION_BEGIN

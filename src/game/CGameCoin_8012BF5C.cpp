@@ -51,7 +51,7 @@ extern void clDrawMan_Buckets_Dispatch(CoinVObj *);
 extern void clDrawMan_Buckets_Reset(CoinVObj *);
 extern void clDrawMan_EndFrame_NoOp(CoinVObj *);
 extern void fn_8012A61C(void *);
-extern void fn_8016B0C4(void);
+extern void SceneFog_Apply(void);
 extern void fn_8016DA30(void *);
 extern void fn_8016EACC(void *);
 extern void fn_8017218C(void *);
@@ -714,7 +714,7 @@ extern "C" void fn_8012BF5C(CGameCoin *self) { /* 0x8012BF5C size:0x370 */
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(self->scene);
-        fn_8016B0C4();
+        SceneFog_Apply();
         KartItem_DispatchEffectRenderByState(self->effects);
         fn_8012A61C(self->m48);
         KartItem_FlushPendingRender_v2(self->effects);
@@ -751,7 +751,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->defeatDemo->scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             demo = self->defeatDemo;
             Object_RenderJObjTree(demo->body, 7);
             Object_RenderJObjTree(demo->hand, 7);
@@ -769,7 +769,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             fn_8012A61C(self->m48);
             Object_RenderJObjIfWithinRange(self->lakitu);
             CourseEnvironment_RenderObjects_Timed(self->env);

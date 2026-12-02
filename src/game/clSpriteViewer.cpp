@@ -135,6 +135,6 @@ void clSpriteViewer::Draw() {
             OverlayText(2, 0, 3, "NAME : %s", fn_801228D4(resource));
         }
     }
-    fn_801A0004(sprite);
-    fn_8011FA98();
+    SpriteAnim_Draw(sprite);
+    SpriteHandle_DrawAllLayersThunk1();
 }

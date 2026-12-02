@@ -565,7 +565,7 @@ extern void *g_taSound;
 extern Deletable *g_courseData;
 extern void *g_raceCamera;
 
-void fn_801B6B94(void);
+void VoiceSystem_Shutdown(void);
 void fn_8016C634(void *p, int flag);
 void SetActiveCamera(int index, struct RaceCamera *cam);
 void fn_8020AF08(void *p, int flag);

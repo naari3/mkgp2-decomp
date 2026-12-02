@@ -263,13 +263,13 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_802386E0` | game/ItemSelectRefill | 94.70 | GC/1.3.2: 136 | 136 | GC/1.3.2 | onmokoworks |
 | `fn_80255154` | game/acLib | 85.83 | GC/2.6: 153 | 139 | GC/2.6 + decl order | onmokoworks |
 | `CalcEarnedCoins` | game/anon_80216568 | 98.66 | GC/2.6: 142 | 142 | GC/2.6 | onmokoworks |
-| `fn_801A0004` | game/sprite/fn_801A0004 | 94.40 | GC/1.3.2: 142 | 142 | GC/1.3.2 | onmokoworks |
+| `SpriteAnim_Draw` | game/sprite/fn_801A0004 | 94.40 | GC/1.3.2: 142 | 142 | GC/1.3.2 | onmokoworks |
 | `fn_80299D58` | thp/THPDec | 99.01 | GC/1.2.5: 142 | 144 | GC/1.2.5n | onmokoworks |
 | `DbgScene_PreloadResourceTree` | game/DbgMenu | 81.60 | GC/1.3.2: 170 | 144 | GC/1.3.2 + opt_strength_reduction off, scheduling off | naari3 |
 | `Draw__11clKPThunderFv` | game/Scene_8016FE44 | 98.25 | GC/1.3.2: 144 | 144 | GC/1.3.2 | onmokoworks |
 | `CoinJumpFx_UpdateParticleGrid` | game/CoinJumpFx | 98.94 | GC/1.3.2: 146 | 146 | GC/1.3.2 | onmokoworks |
 | `Effect_DustBurst4_Update` | game/EffectDustBurst4 | 98.17 | GC/1.3.2: 158 | 148 | GC/1.3.2 + opt_lifetimes off | onmokoworks |
-| `fn_8019FA30` | game/sprite/fn_8019FA30 | 97.24 | GC/1.3.2: 152 | 148 | GC/1.3.2 + opt_lifetimes off | onmokoworks |
+| `SpriteAnim_DrawFrames` | game/sprite/fn_8019FA30 | 97.24 | GC/1.3.2: 152 | 148 | GC/1.3.2 + opt_lifetimes off | onmokoworks |
 | `fn_801E435C` | game/fn_801DEF94 | 91.68 | GC/2.6: 149 | 149 | GC/2.6 | onmokoworks |
 | `Update__20clEnemyThinkBoxVSsvrFv` | game/fn_801E9E74 | 98.41 | GC/1.3.2: 193 | 159 | GC/1.3.2 + opt_common_subs off, opt_strength_reduction off | onmokoworks |
 | `fn_80184928` | game/dlistutil/fn_80184928 | 98.19 | GC/1.3.2: 234 | 160 | GC/1.3.2 + opt_lifetimes off + decl order | onmokoworks |

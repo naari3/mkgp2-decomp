@@ -225,9 +225,9 @@ extern PlayerData g_playerData;
 void DebugPrintf(const char *fmt, ...);
 int isJapanese(void);
 void FlowTimer_Set(float b);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
-void fn_801A0004(Sprite *s);
+void SpriteAnim_Draw(Sprite *s);
 unsigned char Sprite_AdvanceAnim(Sprite *s, float step);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *t, int layer);
@@ -390,11 +390,11 @@ struct clMenuNode {
     void Render() {
         if (shown) {
             if (sprite != 0) {
-                fn_801A0004(sprite);
+                SpriteAnim_Draw(sprite);
             }
             Draw();
             if (flush == 1) {
-                fn_8011FAB8();
+                SpriteHandle_DrawAllLayersThunk2();
             }
         }
     }
@@ -2961,7 +2961,7 @@ void NameEntry::DrawKeys() {
 }
 
 void NameEntry::Draw() {
-    fn_801A0004(frame.get());
+    SpriteAnim_Draw(frame.get());
     DrawKeys();
     for (int i = 0; i < 5; i++) {
         ResCtrl rc;
@@ -3705,8 +3705,8 @@ int clFlowCard::Update() {
 void clFlowCard::Draw() {
     SpritePair *pair = sprites.p;
     if (pair->show) {
-        fn_801A0004(pair->a.get());
-        fn_801A0004(pair->b.get());
+        SpriteAnim_Draw(pair->a.get());
+        SpriteAnim_Draw(pair->b.get());
         KeyLabel_ShowList((const KeyLabel *)lbl_8039A2E8, 2, 5);
     }
     if (state == 0) {

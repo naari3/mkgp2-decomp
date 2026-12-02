@@ -314,12 +314,12 @@ extern unsigned int lbl_806D7E18;
 extern unsigned int lbl_806D7E1C;
 extern char clCSResultChallenge_rodata_803628A8[];
 extern void HSD_StateInvalidate(int n);
-extern void fn_8011FAB8(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void PreviewModel_RenderLayer(int i);
 extern void Stop__16clCSPartsConquerFv(void *p);
 extern void fn_80167F24(int layer, const unsigned short *s, float x, float y, ...);
 void fn_80169334(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
-extern void fn_801A0004(void *spr);
+extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int chr, int kart);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int chr, int kart, int special);
 extern unsigned char fn_80231B74(int id);
@@ -1822,14 +1822,14 @@ void clCSSceneAccolade::Draw()
             Stop__16clCSPartsConquerFv(self->f50);
         }
         if (self->state >= 5 && self->state <= 7) {
-            fn_8011FAB8();
+            SpriteHandle_DrawAllLayersThunk2();
         }
         if (self->state >= 14 && self->state <= 16) {
             self->f44->v18();
             self->f44->v1C();
         }
         if (self->f64 != 0) {
-            fn_801A0004(self->f64);
+            SpriteAnim_Draw(self->f64);
         }
         for (i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);

@@ -35,7 +35,7 @@ extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float
 extern void Object_SetJObjRotationY(void *obj, float r);
 extern void Object_SetJObjRotationX(void *obj, float r);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-extern void *fn_8013BC98(void);
+extern void *OrthoCam_GetView(void);
 extern void fn_8013BB1C(void *cam, float x, float y);
 extern unsigned char fn_8013BC38(void *cam);
 extern void fn_8013BBFC(void *cam);

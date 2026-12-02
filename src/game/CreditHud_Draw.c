@@ -3,8 +3,8 @@ typedef struct Obj {
     int f_4;
 } Obj;
 
-extern void fn_801A0004(int);
+extern void SpriteAnim_Draw(int);
 
 void CreditHud_Draw(void *p0) {
-    fn_801A0004(((Obj *)p0)->f_4);
+    SpriteAnim_Draw(((Obj *)p0)->f_4);
 }

@@ -35,7 +35,7 @@ static inline void SpriteAnim_InitLayers(int *ids, int *sorted) {
 #ifdef __MWERKS__
 #pragma opt_loop_invariants off
 #endif
-void fn_8019FA30(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix,
+void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix,
                    int r, int g, int b, int a, float alpha) {
     int sorted[120], ids[120];
     struct {
@@ -104,7 +104,7 @@ void fn_8019FA30(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix,
             SpriteAnim_DrawResources(s, &frames[resource], composed, rr, gg, bb, aa,
                                      f->red, f->green, f->blue, newAlpha);
         } else {
-            fn_8019FA30(s, frames[child].child, composed, rr, gg, bb, aa, newAlpha);
+            SpriteAnim_DrawFrames(s, frames[child].child, composed, rr, gg, bb, aa, newAlpha);
         }
     }
 }

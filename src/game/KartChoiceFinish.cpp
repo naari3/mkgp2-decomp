@@ -21,7 +21,7 @@ extern unsigned char lbl_806D12E2;
 extern void *lbl_806D10A0;
 void *GetInputManager();
 FinishInput *InputMgr_GetPlayer(void *, int);
-void fn_8011FAB8();
+void SpriteHandle_DrawAllLayersThunk2();
 unsigned char fn_8019FE78(Sprite *);
 FinishStatus *PcbLink_GetInstance();
 void SetKartVariant(int);
@@ -139,5 +139,5 @@ void clGameOver::Update() {
 }
 
 void clGameOver::Draw() {
-    if (done != 1) { fn_801A0004(sprite); fn_8011FAB8(); }
+    if (done != 1) { SpriteAnim_Draw(sprite); SpriteHandle_DrawAllLayersThunk2(); }
 }

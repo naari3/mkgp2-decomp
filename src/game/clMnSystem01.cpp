@@ -25,7 +25,7 @@ extern "C" {
 extern int g_localPcbRole;
 FlowMgrInfo *clMnSetting_GetInstance(void);
 void clMnLabelManager_Draw(void);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void ModelBank_Destroy(void);
 void ModelBank_GetInstance(void);
 void fn_801F9CA8(void);
@@ -93,5 +93,5 @@ void clMnSystem01::Draw() {
     if (task != 0) {
         task->Draw();
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }

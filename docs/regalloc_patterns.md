@@ -3080,7 +3080,7 @@ unchanged. The source marks the redundant mask as a fakematch.
 
 ### Sprite affine transforms (GC/1.3.2)
 
-In `fn_801A0004`, build translation, rotation and scale matrices with
+In `SpriteAnim_Draw`, build translation, rotation and scale matrices with
 ordinary `0.0f` and `1.0f` entries. Pass all three to the shared
 `SpriteAnim_Concat`. After the sine call the compiler loads zero into f5
 and reuses it across rotation and scale. Reading an external zero at
@@ -3405,7 +3405,7 @@ the effective statement order is ty, tz, tx.
 
 ## 107. A sorted sprite layer cursor and four signed color channels (GC/1.3.2)
 
-The first draft of `fn_8019FA30` had all 266 opcodes in order. The sorted
+The first draft of `SpriteAnim_DrawFrames` had all 266 opcodes in order. The sorted
 layer cursor was in r31, and 37 instruction words differed. The register
 trace showed that the cursor's initial address and its induction variable
 coalesced. Their combined spill cost was 43. Color components sign-extended

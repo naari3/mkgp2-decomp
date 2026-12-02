@@ -740,11 +740,11 @@ extern "C" void SpriteHandle_DrawSingleLayer(int type) {
     HSD_StateInvalidate(-1);
 }
 
-extern "C" void fn_8011FA98(void) {
+extern "C" void SpriteHandle_DrawAllLayersThunk1(void) {
     SpriteHandle_DrawAllLayers();
 }
 
-extern "C" void fn_8011FAB8(void) {
+extern "C" void SpriteHandle_DrawAllLayersThunk2(void) {
     SpriteHandle_DrawAllLayers();
 }
 

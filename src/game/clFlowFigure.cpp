@@ -56,7 +56,7 @@ void fn_801699D8(int a, int b);
 }
 
 extern "C" {
-extern void fn_801A0004(void *obj);
+extern void SpriteAnim_Draw(void *obj);
 extern void SprSlot_Create(int id, int a, int b, int c, int d);
 extern void SprSlot_SetPos(float x, float y);
 extern void SprSlot_Commit(void);
@@ -180,10 +180,10 @@ int clFlowFigure::Update() {
 
 void clFlowFigure::Draw() {
     if (sprites[0] != 0) {
-        fn_801A0004(sprites[0]);
+        SpriteAnim_Draw(sprites[0]);
     }
     if (sprites[3] != 0) {
-        fn_801A0004(sprites[3]);
+        SpriteAnim_Draw(sprites[3]);
     } else {
         SprSlot_Create(0x1E86, 4, 0, 0, 0);
         SprSlot_SetPos(lbl_806DA210, lbl_806DA214);
@@ -195,13 +195,13 @@ void clFlowFigure::Draw() {
             SprSlot_Create(0x1597, 4, 0, 0, 0);
         SprSlot_SetPos(lbl_806DA21C, lbl_806DA220);
         SprSlot_Commit();
-            fn_801A0004(sprites[4]);
+            SpriteAnim_Draw(sprites[4]);
         }
     }
     if (sprites[1] != 0) {
-        fn_801A0004(sprites[1]);
+        SpriteAnim_Draw(sprites[1]);
     }
     if (syncValue < lbl_806DA224 && sprites[2] != 0) {
-        fn_801A0004(sprites[2]);
+        SpriteAnim_Draw(sprites[2]);
     }
 }

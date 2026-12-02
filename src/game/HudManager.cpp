@@ -29,7 +29,7 @@ HudTask *FlowSceneList_Find(FlowSceneList *list, int id);
 void SpriteHandle_DrawLayerMask(int flags);
 void SpriteHandle_DrawSingleLayer(int mode);
 void fn_801493B0(HudTask *task);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 }
 
 HudPart *HudManager::CreatePart(int idx, unsigned char force) {
@@ -145,5 +145,5 @@ void HudManager::DrawAll() {
         }
     }
     list.p->Draw();
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }

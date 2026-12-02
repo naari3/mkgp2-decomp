@@ -100,7 +100,7 @@ float fn_8019FEBC(Sprite *);
 float fn_8019FED8(Sprite *);
 void SpriteAnim_SetFlag(Sprite *, int);
 unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
-void fn_801A0004(Sprite *);
+void SpriteAnim_Draw(Sprite *);
 void fn_801A0550(Sprite *);
 void TextRenderer_Draw(void *, void *, int);
 void *TextRenderer_GetInstance(void);
@@ -468,7 +468,7 @@ void clFlowRoulette::Draw() {
     int j;
 
     for (k = 0; k < 5; k++) {
-        if (this->groups[k]) fn_801A0004(this->groups[k]->sprite);
+        if (this->groups[k]) SpriteAnim_Draw(this->groups[k]->sprite);
     }
     ctx = TextRenderer_GetInstance();
     for (i = 0; i < 3; i++) {

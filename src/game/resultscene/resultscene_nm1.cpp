@@ -406,7 +406,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
         r.c2 = 0x80;
         r.c3 = 0x80;
         SpriteHandle_DrawOnce_r(&r, 4);
-        fn_801A0004(o->h5c.s);
+        SpriteAnim_Draw(o->h5c.s);
         if (o->extra) {
             ResCtrl_Clear(&r);
             r.id = 0x1aea;
@@ -415,7 +415,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
             r.y = lbl_806D87E0;
             r.z = lbl_806D87DC;
             SpriteHandle_DrawOnce_r(&r, 4);
-            fn_801A0004(o->h64.s);
+            SpriteAnim_Draw(o->h64.s);
             ResCtrl_Clear(&r);
             r.id = 0x1875;
             r.enable = 1;
@@ -423,7 +423,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
             r.y = lbl_806D87E8;
             r.z = lbl_806D87DC;
             SpriteHandle_DrawOnce_r(&r, 4);
-            fn_801A0004(o->h68.s);
+            SpriteAnim_Draw(o->h68.s);
             ResCtrl_Clear(&r);
             r.id = 0x1874;
             r.enable = 1;
@@ -433,13 +433,13 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
             SpriteHandle_DrawOnce_r(&r, 4);
         }
     }
-    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) fn_801A0004(*it);
+    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) SpriteAnim_Draw(*it);
     mgr = TextRenderer_GetInstance();
     {
         void **jt;
         for (jt = o->bufs.data; jt != o->bufs.data + o->bufs.b; ++jt) TextRenderer_Draw(mgr, *jt, 5);
     }
-    fn_801A0004(o->h60.s);
+    SpriteAnim_Draw(o->h60.s);
 }
 }
 
@@ -715,7 +715,7 @@ void clCSPartsGetTitle::Draw() {
     int i;
     if (state == 99) return;
     for (i = 0; i < 3; i++) {
-        if (anims[i]) fn_801A0004(*(void **)anims[i]);
+        if (anims[i]) SpriteAnim_Draw(*(void **)anims[i]);
     }
     if (prompt) fn_8023CD54(prompt);
     if (anims[0]) {

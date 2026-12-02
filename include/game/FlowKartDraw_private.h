@@ -8,7 +8,7 @@ struct FKDrawEntry { char pad00[10]; short primary; short secondary[3]; short pa
 extern "C" {
 extern FKDrawEntry lbl_8039E9F8[];
 extern const float lbl_806DA190,lbl_806DA194;
-void fn_801A0004(void *);
+void SpriteAnim_Draw(void *);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *,TextManager *,int);
 }

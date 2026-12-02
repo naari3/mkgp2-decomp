@@ -50,7 +50,7 @@
 97.65 0x8005fd38 DoublyLinkedList_RemoveByKey game/clItemBoxManager_nm1 204
 97.61 0x802895e4 fn_802895E4 triforce/amcoin_nm1 1196
 97.57 0x80083348 PCBCheck_RecvLinkData game/PCBCheckRecv 1016
-97.44 0x8019fa30 fn_8019FA30 game/sprite/fn_8019FA30 1064
+97.44 0x8019fa30 SpriteAnim_DrawFrames game/sprite/fn_8019FA30 1064
 97.43 0x801eadc8 AI_UpdatePerFrameState game/AI_UpdatePerFrameState 2368
 97.26 0x80209c88 fn_80209C88 game/anon_80209330_nm2 796
 97.24 0x8022ace4 fn_8022ACE4 game/EnemyFace 1132
@@ -86,7 +86,7 @@
 94.76 0x800abae8 CourseData_LoadPathTable game/CourseData_LoadPathTable 664
 94.65 0x80225c2c __ct__19clCSSceneNextRaceBTFv game/anon_802253EC_nm1 776
 94.53 0x801dd480 AI_CalcLapSpeedBonus game/AI_CalcLapSpeedBonus 1124
-94.40 0x801a0004 fn_801A0004 game/sprite/fn_801A0004 584
+94.40 0x801a0004 SpriteAnim_Draw game/sprite/fn_801A0004 584
 94.38 0x80209338 fn_80209338 game/anon_80209330_nm1 844
 94.16 0x8019a9bc fn_8019A9BC game/kartmove/fn_8019A9BC 1080
 93.90 0x80053ed0 ItemEffectImpact_TryArmInit game/ItemEffectImpact_TryArmInit 1644

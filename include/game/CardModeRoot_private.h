@@ -70,7 +70,7 @@ CardConfig *fn_8024F588(FlowMgrInfo *mgr);
 DispFlags *PcbLink_GetInstance(void);
 void StatusOutput_Update(void *);
 void PcbLink_Destroy(void);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void fn_8011F86C(void);
 void SpriteHandle_ResetAll(void);
 void CreditHud_Load(void);

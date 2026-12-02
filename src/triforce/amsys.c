@@ -160,7 +160,7 @@ static inline void InsertDash(char* s) {
     }
 }
 
-AmInfo* fn_80293BBC(void) {
+AmInfo* AmSys_GetInfo(void) {
     return &amsys_bss_806A469C.info;
 }
 
@@ -168,7 +168,7 @@ BOOL fn_80293BCC(void) {
     return amsys_bss_806A469C.state >= 4;
 }
 
-u32 fn_80293BF4(void) {
+u32 AmSys_IsReady(void) {
     return amsys_bss_806A469C.ready;
 }
 

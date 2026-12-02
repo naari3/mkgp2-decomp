@@ -59,7 +59,7 @@ void fn_801FE554(FlowMgrInfo *mgr, PlayerData *pd);
 SceneBase *fn_801FA024(void);
 SceneBase *clEzNamCam2_Create(int chara, int arg);
 SceneBase *fn_8015B6D0(void);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);

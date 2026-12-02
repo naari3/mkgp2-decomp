@@ -6648,7 +6648,7 @@ fn_801AF850_p22();
 extern int g_gameMode_p23;
 
 /* Per-course voice lookup, with per-kart overrides in comm mode. */
-short fn_801B0CE4(int course, int kart, short variant) {
+short Voice_LookupCharacterLine(int course, int kart, short variant) {
     short *base;
     short *perKart;
     short result = 0x43;
@@ -6695,7 +6695,7 @@ extern VoiceQueueEntry_p24 g_voiceQueue_p24[];
 
 extern OSTime_p24 g_voiceStreamStartTime_p24;
 extern OSTime_p24 g_voiceStreamLastPollTime_p24;
-float fn_801B0D80(void) {
+float VoiceQueue_GetRemainingSeconds(void) {
 float total_p24 = 0.0f;
 int i_p24;
 if (g_voiceQueueHead_p24 != 0) {
@@ -6719,7 +6719,7 @@ typedef struct VoiceQueueEntry_p25 { short id_p25; short arg_p25; unsigned char 
 extern int g_voiceQueueHead_p25;
 extern unsigned char g_voiceQueueMuted_p25;
 extern VoiceQueueEntry_p25 g_voiceQueue_p25[];
-int fn_801B0F20(short id_p25, short arg_p25) {
+int VoiceQueue_PushSimple(short id_p25, short arg_p25) {
 if (g_voiceQueueHead_p25 >= 0x40) return 0;
 if (g_voiceQueueMuted_p25 && arg_p25 != -2) return 0;
 g_voiceQueue_p25[g_voiceQueueHead_p25].id_p25 = id_p25;
@@ -6813,7 +6813,7 @@ extern OSTime_p27 g_voiceStreamLastPollTime_p27;
 
 extern unsigned char ClStream_IsActive_p27(int handle_p27);
 extern void ClStream_Stop_p27(int handle_p27);
-int fn_801B11B8(void) {
+int VoiceStream_Poll(void) {
 OSTime_p27 now_p27;
 if (g_currentVoiceStreamHandle_p27 == -1) {
 return 0;
@@ -9203,7 +9203,7 @@ extern int g_voiceQueueHead_p51;
 extern int g_voiceQueueTail_p51;
 extern OSTime_p51 g_voiceLastTime_p51;
 extern void ClStream_Stop_p51(int handle_p51);
-int fn_801B6B94(void) {
+int VoiceSystem_Shutdown(void) {
 int i_p51;
 if (!g_voiceSystemInitDone_p51) {
 return 0;

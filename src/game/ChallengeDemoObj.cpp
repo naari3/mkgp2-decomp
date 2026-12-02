@@ -154,7 +154,7 @@ void clCGameDemoMR::Draw() {
         clDrawMan_Buckets_Reset(GetDrawMan());
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(scene);
-        fn_8016B0C4();
+        SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         Object_RenderJObjTree(obj, 7);
         KartDriver_RenderTimed(driver, 0, 1);

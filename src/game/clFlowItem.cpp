@@ -416,7 +416,7 @@ static inline int ChoiceItemRC(int row, int column) {
 
 extern "C" {
 extern int g_gameMode;
-extern void fn_801A0004(void *obj);
+extern void SpriteAnim_Draw(void *obj);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *ctx, void *item, int mode);
 extern void *ItemDisplay_GetOrCreate(void);
@@ -479,7 +479,7 @@ static inline void IconPack_Draw(IconPack *icons) {
         int i;
         for (i = 0; i < 4; i++) {
             if (icons->handles[i]) {
-                fn_801A0004(GroupSprite(icons->handles[i]));
+                SpriteAnim_Draw(GroupSprite(icons->handles[i]));
             }
         }
         void *ctx = TextRenderer_GetInstance();
@@ -499,7 +499,7 @@ static inline void ItemGrid_Draw(ItemGridState *grid) {
     for (i = 0; i < 7; i++) {
         if (grid->groups[i]) {
             if (GroupSprite(grid->groups[i])->alpha > lbl_806DB888) {
-                fn_801A0004(GroupSprite(grid->groups[i]));
+                SpriteAnim_Draw(GroupSprite(grid->groups[i]));
             }
         }
     }
@@ -518,7 +518,7 @@ static inline void ItemSelect_Draw(ItemSelectState *sel) {
 
     for (i = 0; i < 9; i++) {
         if (sel->groups[i]) {
-            fn_801A0004(GroupSprite(sel->groups[i]));
+            SpriteAnim_Draw(GroupSprite(sel->groups[i]));
         }
     }
     TextRenderer_Draw(TextRenderer_GetInstance(), sel->auxBuffer, 5);
@@ -1383,7 +1383,7 @@ void clFlowItem::Draw() {
 
     for (i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {
-            fn_801A0004(GroupSprite(this->bgSpr[i]));
+            SpriteAnim_Draw(GroupSprite(this->bgSpr[i]));
         }
     }
     ItemSelect_Draw(this->itemSelection);

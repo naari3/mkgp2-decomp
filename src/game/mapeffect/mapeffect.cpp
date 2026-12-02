@@ -35,14 +35,14 @@ void __assert(const char *, int, const char *);
 void HSD_JObjSetupMatrixSub(JObj *);
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
 void DrawEffect_SetFlagsByte(DrawEffect *, unsigned char);
-void fn_8016B248(void *desc);
-void fn_8016B178(int mode);
-void fn_8016B160(float v);
-void fn_8016B148(float v);
-void fn_8016B0F0(unsigned char r, unsigned char g, unsigned char b);
-void fn_8016B190(void);
-void fn_8016B0A0(void);
-void fn_8016B0C4(void);
+void SceneFog_Create(void *desc);
+void SceneFog_SetType(int mode);
+void SceneFog_SetStart(float v);
+void SceneFog_SetEnd(float v);
+void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b);
+void SceneFog_Release(void);
+void SceneFog_Disable(void);
+void SceneFog_Apply(void);
 unsigned char SoundMgr_PlaySE(int id);
 unsigned char fn_8016C360(int id);
 unsigned char fn_8016C394(int id);
@@ -610,11 +610,11 @@ inline clMapEffectDN::clMapEffectDN(JObj *root, int arg) {
             parts->Add(0, 0, new clReverbCtrl(lbl_803719BC, 1));
         }
     }
-    fn_8016B248(0);
-    fn_8016B178(2);
-    fn_8016B160(1000.0f);
-    fn_8016B148(15000.0f);
-    fn_8016B0F0(0xB9, 0xFF, 0xFF);
+    SceneFog_Create(0);
+    SceneFog_SetType(2);
+    SceneFog_SetStart(1000.0f);
+    SceneFog_SetEnd(15000.0f);
+    SceneFog_SetColor(0xB9, 0xFF, 0xFF);
 }
 
 inline clMapEffectYI::clMapEffectYI(JObj *root, int arg) {
@@ -718,11 +718,11 @@ inline clMapEffectKP::clMapEffectKP(JObj *root, int arg) {
             DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j));
         }
     }
-    fn_8016B248(0);
-    fn_8016B178(0);
-    fn_8016B160(65535.0f);
-    fn_8016B148(65535.0f);
-    fn_8016B0F0(0xFF, 0x7F, 0);
+    SceneFog_Create(0);
+    SceneFog_SetType(0);
+    SceneFog_SetStart(65535.0f);
+    SceneFog_SetEnd(65535.0f);
+    SceneFog_SetColor(0xFF, 0x7F, 0);
     x0c = 0.0f;
 }
 
@@ -796,25 +796,25 @@ inline clMapEffectDK::clMapEffectDK(JObj *root, int arg) {
     }
     switch (g_courseVariantIdx) {
     case 0:
-        fn_8016B248(0);
-        fn_8016B178(2);
-        fn_8016B160(0.0f);
-        fn_8016B148(10000.0f);
-        fn_8016B0F0(0xC0, 0xC0, 0xC0);
+        SceneFog_Create(0);
+        SceneFog_SetType(2);
+        SceneFog_SetStart(0.0f);
+        SceneFog_SetEnd(10000.0f);
+        SceneFog_SetColor(0xC0, 0xC0, 0xC0);
         break;
     case 1:
-        fn_8016B248(0);
-        fn_8016B178(2);
-        fn_8016B160(0.0f);
-        fn_8016B148(3000.0f);
-        fn_8016B0F0(0xC0, 0xC0, 0xC0);
+        SceneFog_Create(0);
+        SceneFog_SetType(2);
+        SceneFog_SetStart(0.0f);
+        SceneFog_SetEnd(3000.0f);
+        SceneFog_SetColor(0xC0, 0xC0, 0xC0);
         break;
     case 2:
-        fn_8016B248(0);
-        fn_8016B178(2);
-        fn_8016B160(0.0f);
-        fn_8016B148(10000.0f);
-        fn_8016B0F0(0xC0, 0xC0, 0xC0);
+        SceneFog_Create(0);
+        SceneFog_SetType(2);
+        SceneFog_SetStart(0.0f);
+        SceneFog_SetEnd(10000.0f);
+        SceneFog_SetColor(0xC0, 0xC0, 0xC0);
         break;
     }
     JObj *j;
@@ -944,9 +944,9 @@ inline void PartsList::Draw(int mask) {
 inline void PartsNode::Draw(int mask) {
     if (done && (prio & mask)) {
         if (prio & 0x20) {
-            fn_8016B0A0();
+            SceneFog_Disable();
             parts->Draw();
-            fn_8016B0C4();
+            SceneFog_Apply();
         } else {
             parts->Draw();
         }
@@ -961,7 +961,7 @@ inline clMapEffectDK::~clMapEffectDK() {
     if (parts) {
         delete parts;
     }
-    fn_8016B190();
+    SceneFog_Release();
     if (fn_8016C360(0x2C)) {
         fn_8016C394(0x2C);
     }
@@ -1126,7 +1126,7 @@ inline clMapEffectKP::~clMapEffectKP() {
     if (zone) {
         delete zone;
     }
-    fn_8016B190();
+    SceneFog_Release();
     if (x18) {
         fn_8016C394(0x33);
     }
@@ -1181,12 +1181,12 @@ inline void clMapEffectKP::Update() {
         }
         x0c = x0c < 0.0f ? 0.0f : (x0c > 1.0f ? 1.0f : x0c);
         if (x0c > 0.0f) {
-            fn_8016B178(2);
+            SceneFog_SetType(2);
         } else {
-            fn_8016B178(0);
+            SceneFog_SetType(0);
         }
-        fn_8016B160(3000.0f - 2900.0f * x0c);
-        fn_8016B148(10000.0f - 3000.0f * x0c);
+        SceneFog_SetStart(3000.0f - 2900.0f * x0c);
+        SceneFog_SetEnd(10000.0f - 3000.0f * x0c);
         if (x0c > 0.0f) {
             int vol = (int)(127.0f * x0c);
 
@@ -1299,7 +1299,7 @@ inline void clReverbCtrl::Draw() {
 }
 
 inline clMapEffectDN::~clMapEffectDN() {
-    fn_8016B190();
+    SceneFog_Release();
     if (parts) {
         delete parts;
     }
@@ -1421,7 +1421,7 @@ inline void clMapEffectPCC::Draw(int mask) {
 }
 
 inline clMapEffectDKC::~clMapEffectDKC() {
-    fn_8016B190();
+    SceneFog_Release();
     if (done) {
         fn_8016C394(0x2C);
     }

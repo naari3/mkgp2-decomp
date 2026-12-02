@@ -364,7 +364,7 @@ extern int g_roundIndex;
 int isJapanese(void);
 void DebugPrintf(const char *fmt, ...);
 void HSD_StateInvalidate(int state);
-void fn_8011FAB8(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void ResCtrl_Clear(ResCtrl *r);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
@@ -398,7 +398,7 @@ const char *fn_8018B300(void);
 void fn_8018B31C(PlayerData *pd, int chara, int kart, int cc, int cup, int lng, int rev, int coins, int a, int b, int c, int d, float time);
 void fn_8018CC64(void);
 unsigned char fn_8019FE78(Sprite *s);
-void fn_801A0004(Sprite *s);
+void SpriteAnim_Draw(Sprite *s);
 void fn_801A0550(Sprite *s);
 void Sprite_AdvanceAnim(Sprite *s, float step);
 void Sprite_SetupAnim(Sprite *s, int a, int b, int c);
@@ -548,7 +548,7 @@ struct RecordBanner {
     void Update();
     void Draw() {
         if (state == 0 || state == 2) {
-            fn_801A0004(flash.p);
+            SpriteAnim_Draw(flash.p);
         }
         fn_80217390(&rows[0]);
         fn_80217390(&rows[1]);
@@ -660,11 +660,11 @@ struct FadeObj {
     void Render() {
         if (shown) {
             if (sprite != 0) {
-                fn_801A0004(sprite);
+                SpriteAnim_Draw(sprite);
             }
             Draw();
             if (flush == 1) {
-                fn_8011FAB8();
+                SpriteHandle_DrawAllLayersThunk2();
             }
         }
     }

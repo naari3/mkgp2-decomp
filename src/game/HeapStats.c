@@ -71,7 +71,7 @@ unsigned int OSGetTick(void);
 void MemoryManager_TimedFree(void *p);
 void DisplayContext_Dtor(void *p, int flag);
 void fn_802554DC(void);
-BootState *fn_80293BBC(void);
+BootState *AmSys_GetInfo(void);
 
 extern const float SAFE;
 extern void *lbl_806CF010;
@@ -107,7 +107,7 @@ extern "C" void BootStateStruct_RefreshIfDue(void)
     if (BootState_IsDue() == 1) {
         BootTimer *timer;
         fn_802554DC();
-        g_bootState = *fn_80293BBC();
+        g_bootState = *AmSys_GetInfo();
         timer = g_bootTimer;
         timer->lastTick = OSGetTick();
     }

@@ -30,7 +30,7 @@ int PcbSlot_GetCharIdByte(int slot);
 void SpriteAnimParamBlock_SetKey(SpriteAnim *s, int key, int value);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnim *s, int key, int value);
 void SpriteAnim_SetFlag(AnimObj *o, int loop);
-void fn_801A0004(AnimObj *o);
+void SpriteAnim_Draw(AnimObj *o);
 void Sprite_AdvanceAnim(AnimObj *o, float step);
 void ReleaseResource(int res);
 int GetDisplayBufferIndex(void);
@@ -111,7 +111,7 @@ void clCSPartsContPlayerBT::SetLayer(int layer) {
 
 void clCSPartsContPlayerBT::Draw() {
     for (int i = 0; i < 4; i++) {
-        fn_801A0004(icons[i]->anim->obj);
+        SpriteAnim_Draw(icons[i]->anim->obj);
     }
 }
 

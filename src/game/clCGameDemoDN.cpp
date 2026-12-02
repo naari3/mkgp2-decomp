@@ -250,7 +250,7 @@ void clCGameDemoDN::Draw() {
         clDrawMan_Buckets_Reset(GetDrawMan());
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(scene);
-        fn_8016B0C4();
+        SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         for (DemoNormal **m = models.begin(); m != models.end(); m++) {
             Object_RenderJObjTree(*m, 7);

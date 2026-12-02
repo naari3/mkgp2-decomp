@@ -56,7 +56,7 @@ unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
 void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
 void card_send_cleaning_cmd_init(); void fn_801699D8(int,int); void fn_80169C44();
 void Sprite_Destroy(void *, int);
-void fn_801A0004(void *); void ChoicePanel_Draw(void *);
+void SpriteAnim_Draw(void *); void ChoicePanel_Draw(void *);
 }
 extern "C" void Sprite_SetAnimParam(void *, int, int);
 static inline InputState *input_state() { return SINGLETON_INSTANCE(g_pInputState); }
@@ -178,7 +178,7 @@ int clFlowEntry::Update() {
     return -1;
 }
 void clFlowEntry::Draw() {
-    if (sprite) fn_801A0004(sprite);
-    if (timeLeft < 6.0f && fade) fn_801A0004(fade);
+    if (sprite) SpriteAnim_Draw(sprite);
+    if (timeLeft < 6.0f && fade) SpriteAnim_Draw(fade);
     if (card) ChoicePanel_Draw(card);
 }

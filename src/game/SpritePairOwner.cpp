@@ -21,6 +21,6 @@ void fn_8023CD3C(SpritePairOwner *self, float x, float y) {
     if (sprite) { sprite->x=x; sprite->y=y; }
 }
 void fn_8023CD54(SpritePairOwner *self) {
-    for (int i=0; i<2; ++i) if (self->sprites[i]) fn_801A0004(self->sprites[i]);
+    for (int i=0; i<2; ++i) if (self->sprites[i]) SpriteAnim_Draw(self->sprites[i]);
 }
 }

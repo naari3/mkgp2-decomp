@@ -131,8 +131,8 @@ struct VecHolder { int pad0; int pad4; void *data; };
 /* TOP-END */
 
 extern "C" {
-void fn_8011FAB8(void);
-void fn_801A0004(void *s);
+void SpriteHandle_DrawAllLayersThunk2(void);
+void SpriteAnim_Draw(void *s);
 extern unsigned char IsCardValid(void);
 extern void Sprite_AdvanceAnim(SpriteObj *s, float dt);
 extern void fn_801699D8(int a, int b);
@@ -329,11 +329,11 @@ static inline void DrawItem(PanelItem *p)
 {
     if (p->active) {
         if (p->sprite) {
-            fn_801A0004(p->sprite);
+            SpriteAnim_Draw(p->sprite);
         }
         p->Draw();
         if (p->flag85 == 1) {
-            fn_8011FAB8();
+            SpriteHandle_DrawAllLayersThunk2();
         }
     }
 }
@@ -356,7 +356,7 @@ extern "C" void Draw__18clCSPartsTARankingFv(RankPanel *self)
             DrawItem(*it);
         }
         if (self->cursor->on) {
-            fn_801A0004(self->cursor->sprite);
+            SpriteAnim_Draw(self->cursor->sprite);
         }
     }
 }

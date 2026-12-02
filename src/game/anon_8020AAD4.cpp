@@ -12,7 +12,7 @@ void Sprite_SetupAnim(Sprite *sprite, int anim, int loop, int arg);
 void Sprite_SetAnimParam(Sprite *sprite, int id, short value);
 void Sprite_AdvanceAnim(Sprite *sprite, float dt);
 unsigned char fn_8019FE78(Sprite *sprite);
-void fn_801A0004(Sprite *sprite);
+void SpriteAnim_Draw(Sprite *sprite);
 int fn_801A0500(Sprite *sprite);
 void fn_801A0550(Sprite *sprite);
 extern const float lbl_806DABF8;

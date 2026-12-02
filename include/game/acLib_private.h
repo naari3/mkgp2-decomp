@@ -50,7 +50,7 @@ void OSResetSystem(int reset, unsigned int code, int menu);
 int fn_8028AA40(unsigned char board, int *a, unsigned char *b);
 int fn_8028AD94(unsigned char board, unsigned char **data, unsigned char *players, unsigned char *bits);
 void fn_802895E4(int id, unsigned char b, int a, unsigned int pressed);
-int fn_80293BF4(void);
+int AmSys_IsReady(void);
 void fn_8028B9A4(void);
 unsigned char fn_8028B0B4(void);
 MediaRequest *fn_80288EAC(void);

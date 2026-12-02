@@ -54,7 +54,7 @@ extern unsigned int lbl_806DC1B8;
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
-void fn_8016B0C4(void);
+void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
 void Stub_NoOp_80030aec(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
@@ -119,7 +119,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             clDrawMan_Buckets_Reset(DrawMan());
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->camera);
-            fn_8016B0C4();
+            SceneFog_Apply();
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }

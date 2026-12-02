@@ -285,8 +285,8 @@ void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void Object_RenderJObjEx(void *, HSD_JObj *, int);
 void Object_RenderJObjTree(void *, int);
-void fn_8016B0A0();
-void fn_8016B0C4();
+void SceneFog_Disable();
+void SceneFog_Apply();
 HSD_JObj *LinkedNode_GetField10_OrFallback(void *, HSD_JObj *);
 void ObjectChain_RenderInZRange(CourseEnvironmentView *, int, HSD_JObj *, void *, float, float);
 void fn_8023FF18(void *, int);
@@ -392,10 +392,10 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
         }
     }
     if (self->joint48) {
-        fn_8016B0A0();
+        SceneFog_Disable();
         HSD_JObjClearFlags(self->joint48, 0x10);
         Object_RenderJObjEx(self->models[0], self->joint48, 7);
-        fn_8016B0C4();
+        SceneFog_Apply();
     }
     if (self->objects) {
         for (int j = 0; self->objects[j].filename; ++j) {

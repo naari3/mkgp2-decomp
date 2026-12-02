@@ -186,11 +186,11 @@ extern void SpriteHandle_DrawOnce(ResCtrl *r, int type);
 extern void clNormal3D_Construct(void *p, char *name, int a);
 extern void Sprite_InitWithAnim(void *p, int id, int a, int b);
 extern void Sprite_AdvanceAnim(Sprite *s, float t);
-extern void fn_801A0004(Sprite *s);
+extern void SpriteAnim_Draw(Sprite *s);
 extern void Sprite_Destroy(Sprite *s, int flag);
 extern void fn_8019FEF4(Sprite *s);
 extern void SprSlot_ClearAll(void);
-extern void fn_8011FAB8(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetTimerModeEnabled(int on);
 extern void SetReverseRoundFlag(int on);
 extern void fn_80209AC4(int a, int b);
@@ -1217,7 +1217,7 @@ unsigned char clHidaka_test00::Update()
 
 void clHidaka_test00::Draw()
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 clHidaka_test00::~clHidaka_test00()
@@ -1250,7 +1250,7 @@ unsigned char clHidaka_test01::Update()
 
 void clHidaka_test01::Draw()
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 clHidaka_test01::~clHidaka_test01()
@@ -1708,7 +1708,7 @@ void clHidaka_test03::Draw()
         r.colors[2] = -1;
         r.colors[3] = -1;
         SpriteHandle_DrawOnce(&r, 0);
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
     }
     DbgScene_Setup2D();
     GXSetBlendMode(1, 4, 5, 0xF);
@@ -1795,7 +1795,7 @@ unsigned char clHidaka_test04::Update()
 
 void clHidaka_test04::Draw()
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 clHidaka_test04::~clHidaka_test04()
@@ -1836,7 +1836,7 @@ unsigned char clHidaka_test06::Update()
 
 void clHidaka_test06::Draw()
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 clHidaka_test06::~clHidaka_test06()
@@ -1904,7 +1904,7 @@ void clHidaka_test08::Draw()
     if (self->view != 0) {
         fn_8014D4B8(self->view);
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 clHidaka_test08::~clHidaka_test08()
@@ -1927,7 +1927,7 @@ unsigned char clHidaka_test09::Update()
     for (i = 0; i < 4; i++) {
         if (self->s[i] != 0) {
             Sprite_AdvanceAnim(self->s[i], 0.0165f);
-            fn_801A0004(self->s[i]);
+            SpriteAnim_Draw(self->s[i]);
         }
     }
     return 0;
@@ -1935,7 +1935,7 @@ unsigned char clHidaka_test09::Update()
 
 void clHidaka_test09::Draw()
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 clHidaka_test09::~clHidaka_test09()
@@ -1992,13 +1992,13 @@ unsigned char clHidaka_test11::Update()
     }
     SprSlot_ClearAll();
     Sprite_AdvanceAnim(self->s[0], 0.0165f);
-    fn_801A0004(self->s[0]);
+    SpriteAnim_Draw(self->s[0]);
     return 0;
 }
 
 void clHidaka_test11::Draw()
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 clHidaka_test11::~clHidaka_test11()
@@ -2028,11 +2028,11 @@ void clHidaka_test12::Draw()
 {
     clHidaka_test12 *self = this;
     if (self->flags & 1) {
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
         PreviewModel_RenderLayer(7);
     }
     if (self->flags & 2) {
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
     }
 }
 
