@@ -2934,7 +2934,6 @@
     "__ct__10clFlowCardFv": "clFlowCard_Init",
     "__ct__10clFlowBaseFv": "InitializeFrameSelection",
     "__dt__10clFlowBaseFv": "__dt__13clFlowProcessFv",
-    "__ct__8PrintJobFv": "fn_80232F9C",
     "__ct__9NameEntryFi": "fn_801BF644",
     "__dt__8KeyBoardFv": "dtor_801C1C80",
     "BuildKeys__9NameEntryFv": "NameEntry_BuildKeys",
@@ -11098,11 +11097,7 @@
     "@1598": "@eti_80025C04"
   },
   "src/game/FlowCardCheck.cpp": {
-    "Draw__15clFlowCardCheckFv": "fn_80232884",
-    "Update__15clFlowCardCheckFv": "fn_80232924",
-    "__dt__15clFlowCardCheckFv": "fn_80232E64",
     "__vt__15clFlowCardCheck": "clFlowCardCheck_vtable_804EE3C0",
-    "__ct__15clFlowCardCheckFv": "fn_80232F9C",
     "Unk14__14clFlowCCBattleFv": "fn_802331A4",
     "Unk14__10clFlowCCGPFv": "fn_80233D18",
     "__dt__7ResCtrlFv": "dtor_80082960",
