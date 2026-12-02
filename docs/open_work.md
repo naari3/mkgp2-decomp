@@ -843,6 +843,17 @@ Tried without result this round:
     in one header. The target .text also puts ~clMnTaskManager (4BA0) and
     ~clYTaskManager (4C7C) with KillAll/Find/Add after the holders, and
     Finish (4E78) last.
+  - resultscene_nm1 (12-02), nearly: the target is the .cpp (clCSPartsGetTitle,
+    clCSSceneGetTitle, has_title_changed) plus two headers whose functions
+    are inline and flushed after their users. Moving lines 6..446 into two
+    headers (ResultBuf1/2 dtors inline; Finish, fn_8016039C..fn_80161914,
+    the CoinPopupDetail ctor and dtor inline, wrapped in push/dont_inline
+    on/pop) and -sym on gives the target extab and .text for everything
+    except fn_8016039C and ~CoinPopupDetail: our compiler inlines them into
+    clCSPartsGetTitle::Draw and ~clCSPartsGetTitle (the target calls them,
+    and generates them right after those callers). dont_inline around the
+    callers does not stop deferred inlining; `#pragma inline_max_size(N)`
+    stops it but also shrinks Update (0x740 instead of 0x9B0) for every N.
   - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
     the target .text; the target generates ~clEzTopInterface right after
     Destroy (ours after the clEzTop ctor, whose cleanup names it) and the
