@@ -2000,7 +2000,7 @@ config.libs = [
             Object(Matching, "game/fn_801D5F74.c"),
             Object(Matching, "game/GetCoinMilage.c"),
             Object(Matching, "game/fn_801F9628.c"),
-            Object(Matching, "game/ThinkBoxCreate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto"]),
+            Object(Matching, "game/ThinkBoxCreate.cpp", extab_padding=b"", extra_cflags=["-sym on", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto"]),
             Object(Matching, "game/fn_801F8D58.c"),
             Object(Matching, "game/CardCharLookup.c", mw_version="GC/2.6"),
             Object(Matching, "game/CardCharLookup_tail.c"),

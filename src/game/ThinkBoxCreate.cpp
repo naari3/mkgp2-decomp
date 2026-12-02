@@ -57,9 +57,7 @@ public:
 typedef int s32_p18;
 s32_p18 fn_801DE7C4_p18();
 extern s32_p18 lbl_806D1920_p18;
-void fn_801EC3DC(void) {
-lbl_806D1920_p18 = fn_801DE7C4_p18() * 0x3C;
-}
+#include "game/ThinkBoxSinit.h"
 __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor_p18)(void) = fn_801EC3DC;
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -128,13 +126,6 @@ break;
 inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { fn_801DC778_p17(); }
 inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { fn_801DC778_p17(); }
 struct ThinkBoxStorage_p17 { void *storage_p17; };
-extern "C"ThinkBoxStorage_p17 *dtor_801EC388(ThinkBoxStorage_p17 *self_p17, short deleting_p17) {
-if (self_p17) {
-MemoryManager_TimedFree_p17(self_p17->storage_p17);
-if (deleting_p17 > 0) MemoryManager_TimedFree_p17(self_p17);
-}
-return self_p17;
-}
 extern "C"clEnemyThinkBoxInterface *ThinkBox_Create() {
 if (g_gameMode_p17 == 0) return new clEnemyThinkBoxGrandPrix;
 if (g_isCommHost_p17) {
@@ -143,6 +134,7 @@ return new clEnemyThinkBoxGrandPrix;
 }
 return new clEnemyThinkBoxVScli;
 }
+#include "game/ThinkBoxStorageDtor.h"
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
