@@ -37,9 +37,9 @@ typedef struct GabyouTripleChildSub {
 
 typedef struct GabyouTripleChild {
     /* 0x00 */ char pad_00[0x08];
-    /* 0x08 */ unsigned int field_08;
+    /* 0x08 */ unsigned int kind;
     /* 0x0C */ char pad_0c[0x04];
-    /* 0x10 */ int field_10;
+    /* 0x10 */ int variant;
     /* 0x14 */ char slot_14[0x14];
     /* 0x28 */ unsigned char visible_28;
     /* 0x29 */ char pad_29[3];
@@ -327,7 +327,7 @@ void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub 
     hit = ItemCollision_Check(self);
     switch (hit) {
     case 1:
-        fn_801B1D5C(sub->f_98, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->field_08),
+        fn_801B1D5C(sub->f_98, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
                     !!(self->state_ca == 3 ? 1 : 0));
         /* fall through */
     case 2:
@@ -467,7 +467,7 @@ void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub 
         sub->effect_4c = 0;
         DrawEffect_Free(sub->effect_4c);
         sub->effect_4c = 0;
-        if (self->field_10 == 0) {
+        if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
         SpriteSlot_Container_Free(self);
@@ -488,7 +488,7 @@ void GabyouTripleChild_Update(GabyouTripleChild *self)
     switch (self->state_c8) {
     case 0:
         sub->flag_90 = 1;
-        self->field_08 = 0x46;
+        self->kind = 0x46;
         SpriteSlot_InitNonLoop(self->slot_14, 0x49);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(self->slot_14, 1);
         sub->flag_00 = 1;
@@ -559,7 +559,7 @@ void GabyouTripleChild_Update(GabyouTripleChild *self)
     case 3:
         DrawEffect_Free(sub->effect_4c);
         sub->effect_4c = 0;
-        if (self->field_10 == 0) {
+        if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
         SpriteSlot_Container_Free(self);

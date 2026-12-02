@@ -223,11 +223,11 @@ extern void InitRumbleController(int);
 
 struct InputState {
     char _pad0[4];
-    unsigned char field_0x04;
+    unsigned char enabled;
     char _pad5[0x14 - 0x5];
     int pad_14;
-    int field_0x18;
-    int field_0x1c;
+    int held;
+    int edge;
 };
 
 static inline InputState *GetInput(void) {
@@ -618,9 +618,9 @@ clFlowChara::clFlowChara() {
 
         if (in != 0) {
             in = GetInput();
-            in->field_0x04 = 1;
-            in->field_0x18 = 0;
-            in->field_0x1c = 0;
+            in->enabled = 1;
+            in->held = 0;
+            in->edge = 0;
         }
     }
     SetScreenBrightness(FLOAT_BRIGHTNESS_DARK);

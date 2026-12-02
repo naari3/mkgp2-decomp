@@ -11,7 +11,7 @@ typedef struct ItemObject {
     unsigned char pad1[3];
     int def;
     int kind;
-    int unkC;
+    int released;
     unsigned char pad10[0x1DC - 0x10];
     signed char aliased;
     unsigned char pad1DD[3];
@@ -93,7 +93,7 @@ static inline ItemObject *ItemObject_CreateAliased(int id, int arg)
     id = ItemAlias_FindSource(id, &found);
     obj = ItemObject_Create(g_itemClassTable[id].def);
     if (obj) {
-        obj->unkC = 0;
+        obj->released = 0;
         obj->kind = id;
         if (arg != 0 && arg != 0xFF) {
             obj->aliased = 1;

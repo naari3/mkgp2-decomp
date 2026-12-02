@@ -36,10 +36,10 @@ struct RoundResult {
     unsigned char showResult;
     unsigned char flagE;
     unsigned char flagF;
-    int field10;
+    int award;
     unsigned char done;
-    int field18;
-    int field1C;
+    int coins;
+    int coinGoal;
     RoundResult() {
         flag0 = 0;
         flag1 = 0;
@@ -50,10 +50,10 @@ struct RoundResult {
         showResult = 0;
         flagE = 0;
         flagF = 0;
-        field10 = -1;
+        award = -1;
         done = 0;
-        field18 = 0;
-        field1C = 0;
+        coins = 0;
+        coinGoal = 0;
         DebugPrintf(lbl_803F0A58);
     }
     ~RoundResult() { DebugPrintf(lbl_803F0A40); }
