@@ -2,6 +2,9 @@
  * (thumbtack) item on the kart's hand joint, scaled per character class, and
  * build its attach matrix. With no item it only builds the matrix into dst. */
 #include "game/types/Vec.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/types/KartDriver.h"
 
 extern unsigned char GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8[];
 
@@ -33,11 +36,9 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const unsigned char *name);
 
-#define F(o) (*(float *)(item + (o)))
-
-static inline float Gabyou_HandHeight(unsigned char *kart)
+static inline float Gabyou_HandHeight(KartDriver *kart)
 {
-    switch (*(unsigned int *)(kart + 0x1F8)) {
+    switch ((unsigned int)kart->chara) {
     case 0:
         return 0.5f;
     case 1:
@@ -68,9 +69,9 @@ static inline float Gabyou_HandHeight(unsigned char *kart)
     return 0.0f;
 }
 
-static inline float Gabyou_ClassScale(unsigned char *kart)
+static inline float Gabyou_ClassScale(KartDriver *kart)
 {
-    switch (*(unsigned int *)(kart + 0x1F8)) {
+    switch ((unsigned int)kart->chara) {
     case 0:
         return 1.0f;
     case 1:
@@ -101,7 +102,7 @@ static inline float Gabyou_ClassScale(unsigned char *kart)
     return 0.0f;
 }
 
-void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], unsigned char *item, unsigned char *kart)
+void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
 {
     unsigned char *base = GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8;
     float m[4][4];
@@ -140,10 +141,10 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], unsigned char *ite
         Matrix4_Copy(dst, m);
         return;
     }
-    F(0xC4) = scale;
-    pos.y += -1.5f * F(0xC4);
-    Vec3_Copy(item + 0xA0, &pos);
-    Vec3_Copy(item + 0xAC, &rot);
+    item->scale = scale;
+    pos.y += -1.5f * item->scale;
+    Vec3_Copy(&item->position, &pos);
+    Vec3_Copy(&item->rotation, &rot);
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(kart));
     Mtx44_GetTranslation_ColMajor(&rootPos, root);
     Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(kart, 0xC));
@@ -151,14 +152,14 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], unsigned char *ite
     Matrix4_PreMultiplyTranslation(mtx, mtx, -rootPos.x, -rootPos.y, -rootPos.z);
     Mtx44_Translate(mtx, mtx, handPos);
     Matrix4_Identity(sm);
-    Mtx44_Scale_Uniform(sm, sm, F(0xC4));
+    Mtx44_Scale_Uniform(sm, sm, item->scale);
     Matrix4_PreMultiplyTranslation(sm, sm, 0.0f, Gabyou_HandHeight(kart), 0.0f);
     Matrix4_Multiply(mtx, sm, mtx);
-    DbgScene_CopyMatrix3x4Transpose(item + 0x48, mtx);
+    DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, mtx);
     if (kart != 0) {
-        frame = *(float *)(kart + 0x1E0);
+        frame = kart->a1E0;
         a = 78.0f * (frame / 60.0f);
-        x = F(0x20);
+        x = item->sprite.frame;
         b = a;
         t = x;
         if (39.0f < a) {
@@ -169,19 +170,19 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], unsigned char *ite
         }
         if (FAbs_FloatAsDouble(10.0f - t) < 1.3000001f) {
             if (FAbs_FloatAsDouble(b - (1.3000001f + t)) < 1.3000001f) {
-                SpriteSlot_SetAnimFrameAndApplyScale(item + 0x14, item[0x1D], a);
-                SpriteSlot_SetScale(item + 0x14, 0.0f);
+                SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, (unsigned char)item->sprite.anim, a);
+                SpriteSlot_SetScale(&item->sprite, 0.0f);
             } else {
-                SpriteSlot_SetAnimFrameAndApplyScale(item + 0x14, item[0x1D], 10.0f);
-                SpriteSlot_SetScale(item + 0x14, 0.0f);
+                SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, (unsigned char)item->sprite.anim, 10.0f);
+                SpriteSlot_SetScale(&item->sprite, 0.0f);
             }
         } else {
-            SpriteSlot_SetScale(item + 0x14, 1.3000001f);
+            SpriteSlot_SetScale(&item->sprite, 1.3000001f);
         }
-        F(0x100) = frame;
+        ((ItemWorkCommon *)item->work)->u14.f = frame;
     }
-    item[0x28] = 1;
-    SpriteSlot_TickAnim(item + 0x14);
-    item[0x28] = 0;
-    JointByName_GetMatrix4x4Transposed(dst, item + 0x14, base + 0x678);
+    item->sprite.animated = 1;
+    SpriteSlot_TickAnim(&item->sprite);
+    item->sprite.animated = 0;
+    JointByName_GetMatrix4x4Transposed(dst, &item->sprite, base + 0x678);
 }

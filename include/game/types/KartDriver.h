@@ -63,7 +63,9 @@ struct KartDriver {
     /* 0x1B4 */ int gapToLeader;  /* progress behind the leading human (VS) */
     /* 0x1B8 */ int wallHitTimer;
     /* 0x1BC */ int humanRank;  /* place among the human karts (VS) */
-    /* 0x1C0 */ unsigned char pad_1C0[0x28];
+    /* 0x1C0 */ unsigned char pad_1C0[0x20];
+    /* 0x1E0 */ float a1E0;  /* GabyouItem takes it as the hand animation frame (60 per cycle) */
+    /* 0x1E4 */ unsigned char pad_1E4[0x4];
     /* 0x1E8 */ int visible;
     /* 0x1EC */ unsigned char pad_1EC[0x4];
     /* 0x1F0 */ long currentState;
