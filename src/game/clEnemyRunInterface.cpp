@@ -1041,16 +1041,13 @@ static inline float vector_length(const PhysicsPlainVec &v) {
     return value;
 }
 
-/* fakematch: ordered loads preserve the component registers through damping.
- * natural: subtract the push vector from the position component by component. */
 static inline void subtract_vector(PhysicsPlainVec &dest, const Vec &src) {
-    float x = static_cast<const volatile PhysicsPlainVec &>(dest).x;
-    dest.x = x - src.x;
+    dest.x -= src.x;
     dest.y -= src.y;
     dest.z -= src.z;
 }
 
-static inline void set_scaled(volatile Vec &dest, float ax, float ay, float az, float factor) {
+static inline void set_scaled(Vec &dest, float ax, float ay, float az, float factor) {
     dest.x = ax * factor;
     dest.y = ay * factor;
     dest.z = az * factor;
@@ -1062,6 +1059,9 @@ static inline void apply_push(CollisionForceState *self, Vec &push) {
     float dz;
     float scale;
     int timer;
+    /* fakematch: the volatile snapshot keeps the push copy in memory and its
+     * component registers through damping (plain copies are folded and the
+     * function comes out 0x30 shorter). natural: Vec push = self->push. */
     const volatile PhysicsPlainVec &source = self->push;
     float rawZ = source.z;
     float rawY = source.y;
