@@ -25,7 +25,7 @@ extern "C" {
 extern const SmokeVec Effect_SmokeRing3_Update_rodata_8032A730, Effect_SmokeRing3_Update_rodata_8032A73C;
 extern const float lbl_806D5478, lbl_806D5400, lbl_806D5498;
 extern const float lbl_806D5450, lbl_806D5480;
-void fn_800AF4F8(SmokeEffect*);
+void DrawEffect_NoopUpdate(SmokeEffect*);
 SmokeEffect* DrawEffect_SpawnDirect(void (*)(SmokeEffect*));
 void DrawEffect_Free(SmokeEffect*);
 void VfxSlot_BindResourceEx(void*, int, int);
@@ -52,7 +52,7 @@ void Effect_SmokeRing3_Update(SmokeEffect* effect) {
     switch (effect->state) {
     case 0:
         for (i = 0; i < 3; ++i) {
-            group->child[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            group->child[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->child[i]) {
                 VfxSlot_BindResourceEx(group->child[i]->slot, 0x11, 0);
                 group->child[i]->scale = lbl_806D5478;

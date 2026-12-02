@@ -19,7 +19,7 @@ struct TwoChildEffect {
 };
 extern "C" {
 TwoChildEffect *DrawEffect_SpawnDirect(void (*)(TwoChildEffect *));
-void fn_800AF4F8(TwoChildEffect *);
+void DrawEffect_NoopUpdate(TwoChildEffect *);
 void DrawEffect_Free(TwoChildEffect *);
 void VfxSlot_BindResourceEx(void *, int, int);
 void SoundMgr_StopSE_OrSpecial(int, int);
@@ -29,7 +29,7 @@ void Effect_TwoChild_Res8F_Update(TwoChildEffect *effect) {
     switch (effect->state) {
     case 0:
         for (int i = 0; i < 2; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
                 VfxSlot_BindResourceEx(group->children[i]->slot, 0x8F, 0);
                 group->children[i]->visible = 0;

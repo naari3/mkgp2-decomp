@@ -32,7 +32,7 @@ void VfxSlot_SetScaleUniform(void *,float);
 void VfxSlot_SetUVScroll(void *,float,float);
 void VfxSlot_BindResourceEx(void *,int,int);
 CoinJumpEffect *DrawEffect_SpawnDirect(void (*)(CoinJumpEffect *));
-void fn_800AF4F8(CoinJumpEffect *);
+void DrawEffect_NoopUpdate(CoinJumpEffect *);
 void DrawEffect_Free(CoinJumpEffect *);
 void CoinJumpFx_UpdateParticleGrid(CoinJumpEffect *effect,const CoinJumpVec *position,float scale,float alpha) {
     if(effect) {

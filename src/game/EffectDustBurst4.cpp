@@ -17,7 +17,7 @@ extern "C" {
 extern DustCurve Effect_DustBurst4_Update_data_8041A398[4];
 extern unsigned char lbl_805DF3D0[0x98];
 extern const float lbl_806D5400, lbl_806D540C, lbl_806D5424, lbl_806D549C, lbl_806D54A0;
-void fn_800AF4F8(void *);
+void DrawEffect_NoopUpdate(void *);
 DustEffect *DrawEffect_SpawnDirect(void (*)(void *));
 void DrawEffect_Free(DustEffect *);
 void VfxSlot_BindResourceEx(void *, int, int);
@@ -74,7 +74,7 @@ void Effect_DustBurst4_Update(DustEffect *self) {
     switch (self->state) {
     case 0: {
         for (i=0; i<4; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
                 switch (i) {
                 case 0: VfxSlot_BindResourceEx(group->children[i]->slot,0x69,0); break;

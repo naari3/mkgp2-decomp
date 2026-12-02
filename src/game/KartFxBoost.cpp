@@ -59,7 +59,7 @@ void VfxSlot_SetScaleUniform(void *, float);
 void VfxSlot_SetRotationZ(void *, float);
 void DrawEffect_Free(BoostEffect *);
 BoostEffect *DrawEffect_SpawnDirect(void (*)(BoostEffect *));
-void fn_800AF4F8(BoostEffect *);
+void DrawEffect_NoopUpdate(BoostEffect *);
 void *KartDriver_GetJointByIdx(BoostKart *, int);
 void *KartDriver_GetKartRootMtx(BoostKart *);
 float Mtx44_GetYawOfPosZ_Padded(void *);
@@ -104,7 +104,7 @@ void KartFx_Slot5C_TripleStreakTick(BoostEffect *effect) {
     switch (effect->state) {
     case 0: {
         for (int i = 0; i < 3; ++i) {
-            payload->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            payload->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (payload->children[i])
                 VfxSlot_BindResourceEx(payload->children[i]->slot, 0x11, 0);
         }

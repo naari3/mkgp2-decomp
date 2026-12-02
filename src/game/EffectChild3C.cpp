@@ -3,7 +3,7 @@
 extern "C" {
 extern const float lbl_806D5770;
 DrawEffect *DrawEffect_SpawnDirect(void (*)(DrawEffect *));
-void fn_800AF4F8(DrawEffect *);
+void DrawEffect_NoopUpdate(DrawEffect *);
 void DrawEffect_Free(DrawEffect *);
 void VfxSlot_BindResourceEx(void *, int, int);
 
@@ -15,7 +15,7 @@ void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
     case 0:
         for (i = 0, cursor = group; i < 2; ++i, cursor += sizeof(effect->children[0])) {
             DrawEffect **child = DrawEffectSpin_Children(cursor);
-            *child = DrawEffect_SpawnDirect(fn_800AF4F8);
+            *child = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (*child) {
                 if (i == 0)
                     VfxSlot_BindResourceEx(&(*child)->slot, 0x3C, 0);

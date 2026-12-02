@@ -17,7 +17,7 @@ struct Joint12Effect {
 extern "C" {
 extern const float lbl_806D555C, lbl_806D5570, lbl_806D55D8, lbl_806D5584;
 Joint12Effect *DrawEffect_SpawnDirect(void (*)(Joint12Effect *));
-void fn_800AF4F8(Joint12Effect *);
+void DrawEffect_NoopUpdate(Joint12Effect *);
 void DrawEffect_Free(Joint12Effect *);
 void VfxSlot_BindResourceEx(void *, int, int);
 void *KartDriver_GetKartRootMtx(void *);
@@ -75,7 +75,7 @@ extern "C" void Effect_KartJoint12_3Stage_Update(Joint12Effect *effect) {
  switch (effect->state) {
  case 0:
   for (i = 0; i < 3; ++i) {
-   group->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+   group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
    if (group->children[i]) {
     switch (i) {
     case 0: VfxSlot_BindResourceEx(group->children[i]->slot, 0x5C, 0); break;

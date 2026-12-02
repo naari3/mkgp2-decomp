@@ -27,7 +27,7 @@ struct ClusterEffect {
 };
 extern "C" {
 ClusterEffect *DrawEffect_SpawnDirect(void (*)(ClusterEffect *));
-void fn_800AF4F8(ClusterEffect *);
+void DrawEffect_NoopUpdate(ClusterEffect *);
 void DrawEffect_Free(ClusterEffect *);
 void VfxSlot_BindResourceEx(void *,int,int);
 void Vec3_Copy(ClusterVec *,const ClusterVec *);
@@ -54,7 +54,7 @@ void Effect_Cluster16_Update(ClusterEffect *effect) {
     switch(effect->state) {
     case 0:
         for(int spawn=0;spawn<16;++spawn) {
-            group->children[spawn]=DrawEffect_SpawnDirect(fn_800AF4F8);
+            group->children[spawn]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if(group->children[spawn]) {
                 switch(effect->variant) {
                 case 0: VfxSlot_BindResourceEx(group->children[spawn]->slot,0x8A,0); break;

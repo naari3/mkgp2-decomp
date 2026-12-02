@@ -19,7 +19,7 @@ extern "C" {
 void *KartDriver_GetKartRootMtx(void *);
 void Mtx44_GetTranslation_RowMajor(FourSparkVec *, const void *);
 FourSparkEffect *DrawEffect_SpawnDirect(void (*)(FourSparkEffect *));
-void fn_800AF4F8(FourSparkEffect *);
+void DrawEffect_NoopUpdate(FourSparkEffect *);
 void DrawEffect_Free(FourSparkEffect *);
 void VfxSlot_BindResourceEx(void *, int, int);
 void Vec3_Subtract_DestFirst(FourSparkVec *,const FourSparkVec *,const FourSparkVec *);
@@ -44,7 +44,7 @@ void Effect_FourSpark_Res65_68_Update(FourSparkEffect *effect) {
     switch(effect->state) {
     case 0:
         for(i=0;i<4;++i) {
-            group->children[i]=DrawEffect_SpawnDirect(fn_800AF4F8);
+            group->children[i]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if(group->children[i]) {
                 switch(i) {
                 case 0: VfxSlot_BindResourceEx(group->children[i]->slot,0x68,0); break;
