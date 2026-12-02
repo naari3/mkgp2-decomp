@@ -44,19 +44,32 @@
  * scheduler pulls the independent `extsh.` ahead.
  */
 
+/* The 0x30-byte sprite (game/types/Sprite.h) as this helper sees it. */
+typedef struct SpriteView {
+    int field00;
+    int style;
+    int field08;
+    float x, y;          /* 0x0C */
+    float sx, sy;        /* 0x14 */
+    char pad1C[0x24 - 0x1C];
+    int resourceId;      /* 0x24: cleared with the handle */
+    void *resource;      /* 0x28: released through fn_801A12F0 */
+    char pad2C[0x30 - 0x2C];
+} SpriteView;
+
 extern int lbl_806D16E4;            /* .sbss live-sprite counter */
 extern void fn_801A12F0(void *);    /* sprite resource release / detach, takes handle */
 extern void MemoryManager_TimedFree(void *);  /* MemoryManager_TimedFree */
 
 #pragma exceptions on
-void *Sprite_Destroy(void *self, short deleteFlag) {
+void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
     void *handle;
     if (self != 0) {
-        handle = *(void **)((char *)self + 0x28);
+        handle = self->resource;
         if (handle != 0) {
             fn_801A12F0(handle);
-            *(void **)((char *)self + 0x28) = 0;
-            *(int *)((char *)self + 0x24) = 0;
+            self->resource = 0;
+            self->resourceId = 0;
         }
         lbl_806D16E4 = lbl_806D16E4 - 1;
         if (deleteFlag > 0) {

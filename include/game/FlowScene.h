@@ -68,7 +68,10 @@ struct FlowTask : FlowRoot {
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
 struct TextManager {
-    char pad000[0x18];
+    float x, y;          /* fn_801F93EC */
+    float cursorX;
+    float scaleX, scaleY;  /* fn_801F93D0 */
+    float angle;         /* fn_801F93C8 */
     int visible;
     char pad01C[4];
     unsigned int color;

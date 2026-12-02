@@ -20,8 +20,8 @@ void fn_80160588(void *, int, int); void fn_8024E094(void *);
 void fn_801D9B70(void *, unsigned char); void fn_8023CDA8(CoinPrompt *);
 }
 static inline void SetPanelTextPosition(TextManager *tm, float x, float y) {
-    *(float *)((char *)tm + 0xC) = x;
-    *(float *)((char *)tm + 0x10) = y;
+    tm->scaleX = x;
+    tm->scaleY = y;
 }
 static inline void PanelPosition(CardChoicePanel *p, float px, float py, float px2, float py2) {
     p->x = px; p->y = py; p->x2 = px2; p->y2 = py2;
