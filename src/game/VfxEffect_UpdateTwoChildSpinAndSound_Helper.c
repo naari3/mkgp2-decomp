@@ -10,8 +10,7 @@ extern int SoundMgr_CountActiveSEInstances(int sound);
 extern void SoundMgr_PlaySE_Positional(int sound, const Vec *position, int channel);
 extern void SoundMgr_PlaySE_WithChannel(int sound, const Vec *position, int channel);
 
-#define CHILD (*(unsigned char **)(cursor + 0x10))
-#define CF(o) (*(float *)(CHILD + (o)))
+#define CHILD (*(DrawEffect **)(cursor + 0x10))
 #define ANGLE (*(float *)(state + 0x84))
 #define CHANNEL (*(signed char *)(state + 0xC4))
 
@@ -30,31 +29,31 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self,
         childScale = 0.2f * scale;
         for (i = 0, cursor = state; i < 2; i++, cursor += 4) {
             if (CHILD != 0) {
-                Vec3_Copy(V_(CHILD, 0x8C), position);
-                CF(0x8C) += Rand_RangeFloat(-0.5f, 0.5f);
-                CF(0x90) += Rand_RangeFloat(-0.5f, 0.5f);
-                CF(0x94) += Rand_RangeFloat(-0.5f, 0.5f);
+                Vec3_Copy(&CHILD->pos, position);
+                CHILD->pos.x += Rand_RangeFloat(-0.5f, 0.5f);
+                CHILD->pos.y += Rand_RangeFloat(-0.5f, 0.5f);
+                CHILD->pos.z += Rand_RangeFloat(-0.5f, 0.5f);
                 if (i != 0) {
-                    CF(0xA0) = ANGLE;
+                    CHILD->rot.z = ANGLE;
                 } else {
-                    CF(0xA0) = -ANGLE;
+                    CHILD->rot.z = -ANGLE;
                 }
-                CF(0xB0) = childScale;
+                CHILD->scale = childScale;
                 if (i != 0) {
                     float pulse = (float)sin(ANGLE);
-                    CF(0xB0) *= 0.2f * pulse + 1.0f;
+                    CHILD->scale *= 0.2f * pulse + 1.0f;
                 } else {
                     float pulse = (float)sin(BuildOrientationFromYaw(1.570796012878418f + ANGLE));
-                    CF(0xB0) *= 0.2f * pulse + 1.0f;
+                    CHILD->scale *= 0.2f * pulse + 1.0f;
                 }
-                CF(0x2C) = alpha;
+                CHILD->slot.alpha = alpha;
                 {
-                    Vec pos = *V_(CHILD, 0x8C);
-                    VfxSlot_SetPositionFromVec(SLOT(CHILD), &pos);
+                    Vec pos = CHILD->pos;
+                    VfxSlot_SetPositionFromVec(&CHILD->slot, &pos);
                 }
-                VfxSlot_SetRotationZ(SLOT(CHILD), CF(0xA0));
-                VfxSlot_SetScaleUniform(SLOT(CHILD), CF(0xB0));
-                *(unsigned char *)(CHILD + 0x28) = 1;
+                VfxSlot_SetRotationZ(&CHILD->slot, CHILD->rot.z);
+                VfxSlot_SetScaleUniform(&CHILD->slot, CHILD->scale);
+                CHILD->slot.visible = 1;
             }
         }
         if (CHANNEL < 0) {
