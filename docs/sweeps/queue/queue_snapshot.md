@@ -313,7 +313,7 @@ Wrap-up switch: create `/mnt/project-files/setup/GRIND_STOP`.
 - [parked autopipe99: autopipe: pragma/decl best 59 (base 59, GC/1.3.2 -), perm best None] Na85a7b AI_DecideAndUseItem_PairTracking | game/AI_DecideAndUseItem_PairTracking | 97.17 | unqueued near miss (R6 report sweep 11-08)
 - [parked mid: mid: frame 0xb0 vs 0xa0 comes from the break + stack Vec3 pos together (removing either -> 0xa0). Tried goto/return/nested-if/decl orders/types/scopes/Vec3 copy forms/class copy ops/GrowSub throw(): no fix] N469c0d __ct__8clKPTrapFv | game/Scene_80170B5C | 97.10 | unqueued near miss (R6 report sweep 11-08)
 - [ ] N4a65b7 fn_801B4548 | game/fn_801B4548 | 96.82 | unqueued near miss (R6 report sweep 11-08)
-- [ ] Nff0a9c fn_802351F4 | game/FlowCardCheck_nm1 | 96.79 | unqueued near miss (R6 report sweep 11-08)
+- [ ] Nff0a9c __dt__17clFlowCCCharaItemFv | game/FlowCardCheck_nm1 | 96.79 | unqueued near miss (R6 report sweep 11-08)
 - [parked shapesweep: shapesweep: 68 -> 68 lines ()] N5dd53c fn_801F1244 | game/Menu801F0CC0 | 96.54 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe4: autopipe4 11-08: now 98.01; diff = inline jvsFailReplies loop vars (target i r8 j r9, ours r3/r4 with temps in r5-r9). swap i/j decl, int res, tx.result direct, split c decl: no gain (inline is shared with another fn).] N78c72f fn_80282F54 | triforce/jvsio | 96.52 | unqueued near miss (R6 report sweep 11-08)
 - [parked autopipe99: autopipe: pragma/decl best 45 (base 45, GC/2.6 -), perm best None] Nf48db0 PtrVec_InsertFill | game/SpecialFaceMesh_Raycast | 96.52 | unqueued near miss (R6 report sweep 11-08)

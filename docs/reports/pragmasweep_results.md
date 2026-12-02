@@ -187,7 +187,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_801BEDF0` | game/fn_801BAA88 | 99.11 | GC/1.3.2: 44 | 44 | GC/1.3.2 | onmokoworks |
 | `fn_802055F4` | game/anon_802052E0_nm1 | 98.96 | GC/2.6: 44 | 44 | GC/2.6 | onmokoworks |
 | `__ct__11clWCBlossomFv` | game/objview/fn_801967F0 | 93.13 | GC/1.3.2: 44 | 44 | GC/1.3.2 | onmokoworks |
-| `fn_802351F4` | game/FlowCardCheck_nm1 | 96.79 | GC/2.6: 99 | 45 | GC/2.6 + opt_propagation off | onmokoworks |
+| `__dt__17clFlowCCCharaItemFv` | game/FlowCardCheck_nm1 | 96.79 | GC/2.6: 99 | 45 | GC/2.6 + opt_propagation off | onmokoworks |
 | `Update__11clEzNamCam2Fv` | game/NamCamFlow | 99.64 | GC/1.3.2: 46 | 46 | GC/1.3.2 | onmokoworks |
 | `Draw__Q29nsG2DLoad6clTileFv` | game/fn_801F8728 | 98.32 | GC/1.3.2: 60 | 46 | GC/1.3.2 + opt_common_subs off | onmokoworks |
 | `fn_801E5454` | game/fn_801E5454 | 98.97 | GC/2.7: 70 | 48 | GC/2.7 + opt_dead_assignments off | onmokoworks |

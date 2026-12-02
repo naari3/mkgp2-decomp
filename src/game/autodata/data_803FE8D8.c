@@ -48,7 +48,7 @@ extern void CardTaskWelcome_StepInputCheck();
 extern void CardTaskWelcome_StepStatus();
 extern void CardTaskWelcome_TickCounter();
 extern void CardTask_NamCamEndTrampoline();
-extern void dtor_8008A058();
+extern void __dt__Q28nsWakeup11clInterfaceFv();
 extern void fn_80089E6C();
 extern void fn_80089E70();
 extern void fn_80089F9C();

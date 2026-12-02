@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void dtor_80145DB0();
+extern void __dt__Q210nsMenuUtil10clMenuNodeFv();
 extern void __dt__17clCSPartsYNWindowFv();
 extern void what__Q23std11logic_errorCFv();
 extern void fn_8013EB44();

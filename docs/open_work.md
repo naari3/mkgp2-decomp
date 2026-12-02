@@ -885,7 +885,7 @@ Tried without result this round:
     model (sections after the main file's in order of first generation).
     Fits: SpriteHandle (main; ~ProfTimer first plus the LList helpers;
     the __sinit alone), JointTracks, HudFlow, anon_801FEBD8. Does not fit:
-    carobject, clFlowCard (only fn_801BCD38 is out of place), Scene_8014E0C4
+    carobject, clFlowCard (only __dt__Q210nsMenuUtil12clStringNodeFv is out of place), Scene_8014E0C4
     (__dt__Q216clCSSceneAttract15clTaskInterfaceFv before fn_80157820's run), resultscene, clItemBoxManager.
   - clFlowCard (12-02, lane 2): the target extab order is a depth-first
     walk from the four clFlowCard methods: Draw (0) is followed by the step

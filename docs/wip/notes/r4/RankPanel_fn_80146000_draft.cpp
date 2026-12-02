@@ -194,7 +194,7 @@ void fn_801458A4(Pair *p);
 SpriteHolder *__dt__Q210nsMenuUtil12clSpriteNodeFv(SpriteHolder *self, short flag);
 void Draw__Q210nsMenuUtil10clMenuNodeFv(void);
 void fn_80145DAC(void);
-SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag);
+SpriteHolder *__dt__Q210nsMenuUtil10clMenuNodeFv(SpriteHolder *self, short flag);
 void Draw__Q210nsMenuUtil12clSpriteNodeFv(struct PanelIcon *self);
 struct SpriteBoxPtr *dtor_80145F04(struct SpriteBoxPtr *self, short flag) throw();
 VecHolder *dtor_80145F9C(VecHolder *self, short flag);
@@ -915,7 +915,7 @@ extern "C" void Draw__Q210nsMenuUtil10clMenuNodeFv(void) {}
 
 extern "C" void fn_80145DAC(void) {}
 
-extern "C" SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag)
+extern "C" SpriteHolder *__dt__Q210nsMenuUtil10clMenuNodeFv(SpriteHolder *self, short flag)
 {
     if (self) {
         self->vt = __vt__Q210nsMenuUtil10clMenuNode;
