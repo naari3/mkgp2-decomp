@@ -3,7 +3,7 @@ asm-A (08:41Z) working: PCBCheck_ProcessLinks (game/PCBCheckProcess)
 R5 (08:50Z) working: misc3d Draw2D_TextF1ScaledRGBA/fn_80168B90/fn_801685A4 (color pack); result_screen_update no gain
 mid (08:58Z) dropped ClRomTable_PurgeAll (>=97% band belongs to others)
 mid (09:00Z) working: 90-97% band; fn_8020A6CC (anon_80209FA4_nm2)
-mid (09:12Z) fn_8020A6CC no gain (best 11 lines: value=from; value+=...). now triforce/random_nm1 fn_802867B8/fn_80286864
+mid (09:12Z) fn_8020A6CC no gain (best 11 lines: value=from; value+=...). now triforce/random_nm1 AmRand_Range/fn_80286864
 R1 (08:47Z) working: Update__14clFlowBtPleaseFv (game/fn_801D1890), then >=97% list in 0x80180000..0x80200000 top-down
 R5 LANDED d2ec3b9: Draw2D_TextF1ScaledRGBA, Draw2D_TextF1RGBA, Draw2D_TextF0RGBA (misc3d, PackColor u8 inline)
 R1 (08:49Z) Update__14clFlowBtPleaseFv: 6->4 lines (only ret-temp stack slots 8/16 swapped), no match; draft notes/r1/fn_801D1890_4lines.diff. next fn_801D7610

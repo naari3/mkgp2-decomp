@@ -94,12 +94,12 @@ extern void fn_80291134(u8 ch);
 extern void fn_8029121C(u8 ch);
 extern void fn_80291314(u8 ch);
 extern void fn_802913CC(u8 ch);
-extern void fn_8029145C(u8 ch);
-extern void fn_80291524(u8 ch);
-extern void fn_802915F4(u8 ch);
+extern void AmSrv_WriteMem32(u8 ch);
+extern void AmSrv_ReadMem32(u8 ch);
+extern void AmSrv_SetMemBase(u8 ch);
 extern void fn_80291690(u8 ch);
 extern void fn_802916E4(u8 ch);
-extern void fn_80291738(u8 ch);
+extern void AmSrv_Ack(u8 ch);
 extern void fn_80293070(u32* cfg);
 extern BOOL AmSys_ExiRelease(s32);
 extern BOOL AmSys_ExiAcquire(s32, s32);
@@ -277,7 +277,7 @@ static inline NetHandler GetHandler(u16 cmd) {
             break;
         }
     }
-    return fn_80291738;
+    return AmSrv_Ack;
 }
 
 s32 fn_8028C1B8(u8 ch);

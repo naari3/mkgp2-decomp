@@ -41,7 +41,7 @@ void OSReport(const char *fmt, ...);
 void *memset(void *dst, int c, unsigned long n);
 void DVDCmd67Sync(void *info, int hot);
 void AmSys_Shutdown(void);
-void fn_80286774(void);
+void DIKey_Restore(void);
 void GXAbortFrame(void);
 void VISetBlack(int black);
 void VIFlush(void);

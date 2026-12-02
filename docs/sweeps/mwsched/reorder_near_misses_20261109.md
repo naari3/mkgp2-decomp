@@ -43,7 +43,7 @@ the scheduler's reason. How to act on a reason (docs/mwcc_internals.md):
 | `AI_SystemDtor` | game/AI_SystemDtor | 99.53 | 8 | memory x4 |
 | `GabyouItem_Tick_HeldAndHoming_2Eto31` | game/GabyouItemHeld | 99.38 | 8 | - |
 | `fn_802386E0` | game/ItemSelectRefill | 95.05 | 8 | order, RAW x2 |
-| `fn_802867B8` | triforce/random_nm1 | 95.23 | 8 | - |
+| `AmRand_Range` | triforce/random_nm1 | 95.23 | 8 | - |
 | `SetCourseParams` | game/SetCourseParams | 95.44 | 10 | uncovering x9, critical, order |
 | `fn_8028D8CC` | triforce/amnet_setup_nm | 99.25 | 14 | - |
 | `fn_80172948` | game/HomingMarkerUpdate | 95.86 | 30 | - |
@@ -229,7 +229,7 @@ the same code as our real build for this function.
 | `AI_SystemDtor` | same | pre-RA:dependence:memory x4 |  |
 | `GabyouItem_Tick_HeldAndHoming_2Eto31` | differs | - |  |
 | `fn_802386E0` | same | pre-RA:order, pre-RA:dependence:RAW x2, post-RA:not-ready:latency, post-RA:unit-busy, post-RA:critical |  |
-| `fn_802867B8` | differs | - |  |
+| `AmRand_Range` | differs | - |  |
 | `SetCourseParams` | same | pre-RA:uncovering x9, pre-RA:critical, pre-RA:order |  |
 | `fn_8028D8CC` | same | post-RA:not-ready:latency x2, post-RA:not-ready:preds x5, post-RA:unit-busy, pre-RA:critical x2, pre-RA:rank, post-RA:dependence:WAR |  |
 | `fn_80172948` | same | post-RA:critical, post-RA:not-ready:latency x9, post-RA:not-ready:preds x5, post-RA:dependence:RAW, post-RA:height x4, post-RA:uncovering x3, post-RA:dependence:WAR |  |

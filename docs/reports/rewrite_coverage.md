@@ -221,7 +221,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | TaMode_Init (game/TaMode_Init) | 95.63 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | SetCourseParams (game/SetCourseParams) | 95.44 | r0/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | KartMovement_CollisionUpdate (game/kartmove/KartMovement_CollisionUpdate) | 95.42 | mixed/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_802867B8 (triforce/random_nm1) | 95.23 | r0/reg+sched/other | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| AmRand_Range (triforce/random_nm1) | 95.23 | r0/reg+sched/other | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_802386E0 (game/ItemSelectRefill) | 95.05 | saved+volatile/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_8020A6CC (game/anon_80209FA4_nm2) | 95.00 | fpr/reg+other/load | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | PCBComm_ComputeSyncState (game/PCBCommCompute) | 94.76 | saved+volatile/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
@@ -238,7 +238,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | DbgScene_PreloadResourceTree (game/DbgMenu) | 93.55 | saved+volatile/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | CardCreate_Page (game/CardCreate_Page) | 93.44 | volatile/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_80292AD8 (triforce/acsocket_nm6) | 93.42 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
-| fn_80286864 (triforce/random_nm1) | 92.98 | r0/reg+sched/address_calc | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| AmRand_Chance (triforce/random_nm1) | 92.98 | r0/reg+sched/address_calc | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | ExplosionTumble_Init (game/ExplosionTumble_Init) | 92.82 | mixed/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | __dt__7clEzTopFv (game/MenuModeLane) | 92.73 | volatile/reg+sched/const | - | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
 | PCBComm_Process (game/PCBCommLifecycle) | 92.70 | saved/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |

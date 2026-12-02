@@ -96,7 +96,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:inline-helper | `fn_802064D8` | 354e45b4 | 237/235 | 21 | load:target-reloads (1), order:store (2), order:load (2) | load:target-reloads: 2 reload(s); `lfs f7,64(r29)` was already loaded 8 insns earlier (2 stores, 0 calls in between; memory) |
 | hit | codex:inline-helper | `Update__9clDNBressFv` | c0588a33 | 243/243 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r30,r29` / ours `li r30,0` |
 | hit | codex:inline-helper | `fn_8023B318` | 7fc26664 | 307/307 | 11 | saved-regs (1), load:target-reloads (1), copy:ours-extra (2), length:other (1) | saved-regs: target saves 4 GPR / 0 FPR, ours 3 / 0 |
-| hit | codex:inline-helper | `fn_80287EE4` | 3ec6135e | 62/63 | 2 | address:pool (1), copy:target-extra (1) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
+| hit | codex:inline-helper | `AmBoot_Reboot` | 3ec6135e | 62/63 | 2 | address:pool (1), copy:target-extra (1) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
 | hit | codex:inline-helper | `AmJvs_UpdateErrorStats` | 3b57ea13 | 148/149 | 17 | copy:ours-extra (1) |  |
 | hit | codex:inline-helper | `roll2upvec` | 59485ee9 | 186/187 | 0 | loop:shape (1) | loop:shape: target bnex1 / ours bx1 beqx1 |
 | hit | codex:literal-vs-extern-constant | `ItemObject_CheckKartCollision` | 0db1f33a | 116/116 | 2 | operand-order (2) |  |

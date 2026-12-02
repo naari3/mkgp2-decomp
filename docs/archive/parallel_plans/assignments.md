@@ -35,8 +35,8 @@ Current claims kept: ClRomTable_PurgeAll.c (#2559), SpriteGroupCreate.cpp (#2552
 
 ## R5 — Match late game code and OS asm (cmsg_0196XbURMw7aF5GZao3Y3ayr49BkbE54yfKZXvB2L9Bf7U)
 - 0x80225124 game/anon_80224ECC_nm1  __dt__16clCSSceneGetRaceFv (89.5%)
-- 0x802867B8 triforce/random_nm1  fn_802867B8 (88.5%)
-- 0x80286864 triforce/random_nm1  fn_80286864 (84.8%)
+- 0x802867B8 triforce/random_nm1  AmRand_Range (88.5%)
+- 0x80286864 triforce/random_nm1  AmRand_Chance (84.8%)
 - 0x80288364 triforce/ambackup_nm1  BackupWriteRecord (94.6%) (the permuter got it from 64 to 31; GC/1.3 also helps)
 
 ## R6 — Match SDK and library leftovers (cmsg_0196XbURMw7aF5GZao3Y3ayrW5dHTQoCmDoWHA96A9RvdE)

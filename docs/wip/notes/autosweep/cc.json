@@ -4023,19 +4023,19 @@
   "obj": "triforce/random_nm1",
   "fns": [
    [
-    "fn_802867B8",
+    "AmRand_Range",
     88.48837
    ],
    [
-    "fn_80286864",
+    "AmRand_Chance",
     84.80769
    ]
   ],
   "claimed": false,
   "version": "1.2.5n",
   "base": {
-   "fn_802867B8": 41,
-   "fn_80286864": 84
+   "AmRand_Range": 41,
+   "AmRand_Chance": 84
   },
   "hits": [],
   "improved": []

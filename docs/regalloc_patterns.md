@@ -1110,7 +1110,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `Terrain_GetTractionFactor` | game/Terrain_FlagsToTypeId_nm1.c | 97.59 | None. | H2: move only factor selection into static inline Terrain_TractionForFlags after caller normalization: 100%, 116B. Restores andis. mask and all target homes. | 73eae11a |
 | `fn_802064D8` | game/anon_80205DCC_m2.cpp | 97.56 | Resolved: right-to-left Show argument evaluation, cached scale loads, and FP coordinate homes. | Scale-first multiply in axis helpers plus Japanese py-before-px declarations: 100.0. | 354e45b4 |
 | `__ct__9clKPCharaFv` | game/mapeffect/CoursePropCtor.cpp | 97.33 | Resolved: early redundant table addi/mr, pool/resource/model-offset register partition, and pointer-selection merge; owned EH PC spans now exact. | {"id": 2, "family": "inline helper return boundary", "hypothesis": "SelectCourseProps() returns the native array for the round flags; retain traversal local in constructor.", "percent": 99.559746, "size": 636,... | d328db64 |
-| `fn_80287EE4` | triforce/amboot.c | 97.26 | Duplicate lis 0x8120 in save-region fallback: address subtraction used r3, then end was loaded separately into r31; extra instruction and differing argument... | Extract a static inline save-region helper with a size parameter: 100%; compiler shares end in r31 and emits target argument schedule. | 3ec6135e |
+| `AmBoot_Reboot` | triforce/amboot.c | 97.26 | Duplicate lis 0x8120 in save-region fallback: address subtraction used r3, then end was loaded separately into r31; extra instruction and differing argument... | Extract a static inline save-region helper with a size parameter: 100%; compiler shares end in r31 and emits target argument schedule. | 3ec6135e |
 | `CardSnapshot_ResolveCommonItems` | game/CardRewardSnapshot.cpp | 97.15 | None. | Extract real inline CountOwners(snaps,item) helper: 100%; restores target owner-count scan register partition and instruction schedule. | 004deaaa |
 
 ### Types / signedness / const / struct shape (21)
@@ -3114,13 +3114,13 @@ Take bits 16–31 from each of the three successive LCG updates. Pack the
 low 15, 15 and 2 bits of these samples into one word. Moving the masks into
 the extraction expressions changes when the compiler issues the high-word
 `adde` in the range calculation. With extraction first, it follows the last
-`rlwimi` and all 43 instructions in `fn_802867B8` match.
+`rlwimi` and all 43 instructions in `AmRand_Range` match.
 
 For the probability test, the zero high words of the 64-bit factors and
 the false result can all use r31. In a separate inline helper returning
 `BOOL`, MWCC shares that zero. Leaving the result as a named local of the
 external function produces a second `li`. The inline form matches all 52
-instructions in `fn_80286864` with the existing build flags.
+instructions in `AmRand_Chance` with the existing build flags.
 
 ### Backup record read mode (GC/1.3.2, 97.46% to 100%)
 

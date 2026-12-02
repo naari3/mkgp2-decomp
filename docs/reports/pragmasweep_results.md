@@ -160,14 +160,14 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_8017DF00` | game/mapobject/fn_8017DF00 | 99.85 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `fn_8023A148` | game/fn_8023A148 | 99.79 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `fn_801F19C8` | game/Menu801F0CC0 | 95.31 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
-| `fn_802867B8` | triforce/random_nm1 | 88.49 | GC/1.2.5n: 34 | 34 | GC/1.2.5n | naari3 |
+| `AmRand_Range` | triforce/random_nm1 | 88.49 | GC/1.2.5n: 34 | 34 | GC/1.2.5n | naari3 |
 | `__ct__8clKPTrapFv` | game/Scene_80170B5C | 95.50 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `Draw2D_TextF1RGBA` | game/misc3d/fn_801685A4 | 97.71 | GC/1.3.2: 39 | 35 | GC/1.3.2 + opt_propagation off | onmokoworks |
 | `fn_8015E608` | game/resultscene/resultscene | 99.21 | GC/1.3.2: 36 | 36 | GC/1.3.2 | naari3 |
 | `fn_80190D24` | game/clsound/fn_80190D24 | 99.77 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
 | `Draw__Q29nsG2DLoad8clSpriteFv` | game/fn_801F7F50 | 99.12 | GC/2.6: 42 | 38 | GC/2.6 + opt_common_subs off | onmokoworks |
 | `fn_801F1AC8` | game/Menu801F0CC0 | 97.34 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
-| `fn_80286864` | triforce/random_nm1 | 84.81 | GC/1.2.5n: 38 | 38 | GC/1.2.5n | naari3 |
+| `AmRand_Chance` | triforce/random_nm1 | 84.81 | GC/1.2.5n: 38 | 38 | GC/1.2.5n | naari3 |
 | `Spawn__6HinokoFv` | game/DNStartDino | 90.44 | GC/2.6: 41 | 38 | GC/2.6 + peephole off | onmokoworks |
 | `Draw2D_TextF1ScaledRGBA` | game/misc3d/fn_801681E8 | 97.88 | GC/1.3.2: 39 | 39 | GC/1.3.2 | onmokoworks |
 | `Draw2D_TextF0RGBA` | game/misc3d/fn_80168B90 | 97.71 | GC/1.3.2: 39 | 39 | GC/1.3.2 | onmokoworks |
