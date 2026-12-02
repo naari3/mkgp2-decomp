@@ -11,9 +11,10 @@ struct FlowPanel {
     float x, y;
     unsigned char showBg, autoClose;
     char pad22[2];
-    int field24, field28;
-    const char *strings[3];
-    int field38, field3C, nextLayout;
+    /* 0x24..0x3F: the queued FKPanelEntry, opened when the current panel closes */
+    int pendingResource0, pendingResource1;
+    const char *strings[3];   /* pending entry text */
+    int pendingMode, pendingState, nextLayout;
     unsigned char queued;
     char pad45[3];
     PanelSprite *labelB, *labelA;

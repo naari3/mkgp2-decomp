@@ -50,14 +50,17 @@ struct CourseBase {
 #endif
 };
 
-struct CourseSlot { CourseSprite *sprite; int field4; };
+struct CourseSlot { CourseSprite *sprite; int state; };  /* same layout as CourseRow */
 struct CourseFlow : CourseBase {
-    unsigned char field04, advance, field06, pad07;
+    unsigned char decided, advance, exiting, pad07;  /* decided: leave to the default next flow */
     int selection, state, timer;
     float scrollX, timeLeft;
     int reverse, nextFlow;
     CourseSlot slots[18];
-    CourseSprite *left, *right, *fieldBC, *fieldC0, *fieldC4, *map;
+    CourseSprite *left, *right;
+    CourseSprite *pageHintA, *pageHintB;  /* hidden when only the first page (0..7) is selectable */
+    CourseSprite *cupName;                /* anim param = cup of the selection (selection / 2) */
+    CourseSprite *map;
     short *mapIdA, *mapIdB;
     ResCtrl preview;
     CourseSprite *leftFrame, *rightFrame;
@@ -67,7 +70,7 @@ struct CourseFlow : CourseBase {
     CourseIcon *icons[4];
     CourseBanner *banner;
     int selected;
-    unsigned char field15C, firstHalfOnly;  /* 50cc in game mode 2: only selections 0..7 */
+    unsigned char centerSelected, firstHalfOnly;  /* centerSelected: pin the chosen slot to the centre */  /* 50cc in game mode 2: only selections 0..7 */
 #ifdef CLFLOWCOURSE_REAL_VTABLE
     CourseFlow();
     virtual ~CourseFlow();

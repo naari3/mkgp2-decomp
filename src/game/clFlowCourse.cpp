@@ -370,9 +370,9 @@ static inline float PulseAlpha(CoursePulse *p) {
 static inline void SetupExitSprites(CourseFlow *self) {
     if (self->left) Sprite_SetupAnim(self->left, 0x23, 1, 0);
     if (self->right) Sprite_SetupAnim(self->right, 0x26, 1, 0);
-    if (self->fieldC4) {
-        Sprite_SetupAnim(self->fieldC4, 0x83, 1, 0);
-        Sprite_SetAnimParam(self->fieldC4, 0x1970, animIds[self->selection / 2]);
+    if (self->cupName) {
+        Sprite_SetupAnim(self->cupName, 0x83, 1, 0);
+        Sprite_SetAnimParam(self->cupName, 0x1970, animIds[self->selection / 2]);
     }
 }
 
@@ -487,13 +487,13 @@ CourseFlow::CourseFlow() {
     PreloadResource(0x18BA); PreloadResource(0x1EC5);
     PreloadResource(0x1EC9); PreloadResource(0x1B12); PreloadResource(0x1B14);
     if (g_gameMode == 1) SetSyncTarget(0x17); else SetSyncTarget(0x19);
-    for (int i = 0; i < 18; i++) { slots[i].sprite = 0; slots[i].field4 = 0; }
-    field04 = 0; selection = 0; reverse = 0; nextFlow = -1;
+    for (int i = 0; i < 18; i++) { slots[i].sprite = 0; slots[i].state = 0; }
+    decided = 0; selection = 0; reverse = 0; nextFlow = -1;
     state = 0; advance = 0; timer = 0; scrollX = (CourseZero);
     left = new CourseSprite(0x24, 1, 0);
     right = new CourseSprite(0x27, 1, 0);
-    fieldC4 = 0; field06 = 0; fieldBC = 0; fieldC0 = 0;
-    selected = 0; field15C = 0; firstHalfOnly = 0; timeLeft = (2e+01f);
+    cupName = 0; exiting = 0; pageHintA = 0; pageHintB = 0;
+    selected = 0; centerSelected = 0; firstHalfOnly = 0; timeLeft = (2e+01f);
     FlowSetSpritePosition(left, (3.2e+02f), (213.0f));
     FlowSetSpritePosition(right, (9.6e+02f), (213.0f));
     map = new CourseSprite(0x17F, 1, (92.0f), (383.0f),
@@ -568,9 +568,9 @@ CourseFlow::~CourseFlow() {
     delete rightFrame;
     delete left;
     delete right;
-    delete fieldC4;
-    delete fieldBC;
-    delete fieldC0;
+    delete cupName;
+    delete pageHintA;
+    delete pageHintB;
     for (int i = 0, offset = 0; i < 18; ++i, offset += sizeof(slots[0])) {
         delete reinterpret_cast<CourseSlot *>(
             reinterpret_cast<unsigned char *>(this) + offset + offsetof(CourseFlow, slots))->sprite;
@@ -634,9 +634,9 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         if (self->timer == 26) CourseRows_SetState(self, 6, 1);
         if (self->timer == 30) CourseRows_SetState(self, 7, 1);
         if (self->timer == 25) {
-            self->fieldC4 = new CourseSprite(0x84, 0, (3.2e+02f), (386.0f),
+            self->cupName = new CourseSprite(0x84, 0, (3.2e+02f), (386.0f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
-            Sprite_SetAnimParam(self->fieldC4, 0x1970, 0x196F);
+            Sprite_SetAnimParam(self->cupName, 0x1970, 0x196F);
         }
         if (self->timer >= 54) {
             float a = (float)(self->timer - 50) / (1e+01f);
@@ -650,15 +650,15 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             CourseRows_SetState(self, 0, 2);
             for (int i = 1; i < 8; i++) CourseRows_SetState(self, i, 6);
             for (int i = 8; i < 16; i++) CourseRows_SetState(self, i, 5);
-            self->fieldBC = new CourseSprite(0x25, 1, (585.0f), (2.8e+02f),
+            self->pageHintA = new CourseSprite(0x25, 1, (585.0f), (2.8e+02f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
-            self->fieldC0 = new CourseSprite(0x28, 1, (704.0f), (2.8e+02f),
+            self->pageHintB = new CourseSprite(0x28, 1, (704.0f), (2.8e+02f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             self->advance = 1;
             SetRumbleOutput(0, 1); SetRumbleOutput(1, 1);
             if (self->firstHalfOnly) {
-                self->fieldBC->alpha = (CourseZero);
-                self->fieldC0->alpha = (CourseZero);
+                self->pageHintA->alpha = (CourseZero);
+                self->pageHintB->alpha = (CourseZero);
             }
         }
         break;
@@ -684,13 +684,13 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 self->state = 99; self->timer = 0;
                 self->prevArrowShown = 0; self->nextArrowShown = 0;
             }
-            if (self->fieldC4) {
-                delete self->fieldC4;
-                self->fieldC4 = new CourseSprite(0x1BF, 0, 0);
-                Sprite_SetAnimParam(self->fieldC4, 0x1970, animIds[self->selection / 2]);
-                fn_801A0550(self->fieldC4);
-                SetSpritePosition(self->fieldC4, (3.2e+02f), (386.0f));
-                SpriteAnim_SetFlag(self->fieldC4, 1);
+            if (self->cupName) {
+                delete self->cupName;
+                self->cupName = new CourseSprite(0x1BF, 0, 0);
+                Sprite_SetAnimParam(self->cupName, 0x1970, animIds[self->selection / 2]);
+                fn_801A0550(self->cupName);
+                SetSpritePosition(self->cupName, (3.2e+02f), (386.0f));
+                SpriteAnim_SetFlag(self->cupName, 1);
             }
             PlaySelectChangeSE(); lbl_806CF12C = self->selection;
         }
@@ -713,7 +713,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 SetCourseParams(params->cup, params->round, params->variant, self->reverse);
                 int zero = 0;
                 g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);
-                if (g_gameMode == 1) self->nextFlow = 0x26; else self->field04 = 1;
+                if (g_gameMode == 1) self->nextFlow = 0x26; else self->decided = 1;
                 self->timeLeft = (CourseNegativeOne);
                 PlayDecideSE(); lbl_806D184C = -1;
                 self->prevArrowShown = 0; self->nextArrowShown = 0;
@@ -724,10 +724,10 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         }
         default: break;
         }
-        if (next != -1 || self->field04) {
+        if (next != -1 || self->decided) {
             CourseRows_SetState(self, self->selection, 3);
-            delete self->fieldBC; delete self->fieldC0;
-            self->fieldBC = 0; self->fieldC0 = 0; self->timer = 0;
+            delete self->pageHintA; delete self->pageHintB;
+            self->pageHintA = 0; self->pageHintB = 0; self->timer = 0;
             if (g_gameMode == 2) {
                 CourseBanner *banner = self->banner;
                 if (banner->state == 3) { banner->state = 0; banner->timer = 0; }
@@ -786,11 +786,11 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             }
             SetSpritePosition(self->slots[self->selected].sprite, x, y);
         }
-        if (self->timer == 30) self->field15C = 1;
+        if (self->timer == 30) self->centerSelected = 1;
         if (self->timer == 120) {
             CourseRows_SetState(self, self->selected, 4);
             SetupExitSprites(self);
-            self->field06 = 1; self->timer = 0; self->state = 5;
+            self->exiting = 1; self->timer = 0; self->state = 5;
         }
         break;
     case 4:
@@ -800,7 +800,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         }
         if (self->timer > 42) {
             CourseRows_SetState(self, self->selection, 4); SetupExitSprites(self);
-            self->field06 = 1; self->advance = 1; self->timer = 0;
+            self->exiting = 1; self->advance = 1; self->timer = 0;
         }
         break;
     case 5:
@@ -855,29 +855,29 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         break;
     }
     if (self->left) {
-        if (!Sprite_AdvanceAnim(self->left, (CourseAnimStep)) && !self->field06) {
+        if (!Sprite_AdvanceAnim(self->left, (CourseAnimStep)) && !self->exiting) {
             Sprite_SetupAnim(self->left, 0x16D, 1, 0); SpriteAnim_SetFlag(self->left, 1);
         }
         SetSpritePosition(self->left, (3.2e+02f) + self->scrollX, (213.0f));
     }
     if (self->right) {
-        if (!Sprite_AdvanceAnim(self->right, (CourseAnimStep)) && !self->field06) {
+        if (!Sprite_AdvanceAnim(self->right, (CourseAnimStep)) && !self->exiting) {
             Sprite_SetupAnim(self->right, 0x16F, 1, 0); SpriteAnim_SetFlag(self->right, 1);
         }
         SetSpritePosition(self->right, (9.6e+02f) + self->scrollX, (213.0f));
     }
-    if (self->fieldC4 && !Sprite_AdvanceAnim(self->fieldC4, (CourseAnimStep)) && !self->field06) {
-        Sprite_SetupAnim(self->fieldC4, 0x1BF, 0, 0);
-        Sprite_SetAnimParam(self->fieldC4, 0x1970, 0x196F);
-        fn_801A0550(self->fieldC4); SpriteAnim_SetFlag(self->fieldC4, 1);
+    if (self->cupName && !Sprite_AdvanceAnim(self->cupName, (CourseAnimStep)) && !self->exiting) {
+        Sprite_SetupAnim(self->cupName, 0x1BF, 0, 0);
+        Sprite_SetAnimParam(self->cupName, 0x1970, 0x196F);
+        fn_801A0550(self->cupName); SpriteAnim_SetFlag(self->cupName, 1);
     }
-    if (self->fieldBC) {
-        Sprite_AdvanceAnim(self->fieldBC, (CourseAnimStep));
-        self->fieldBC->x = (585.0f) + self->scrollX;
+    if (self->pageHintA) {
+        Sprite_AdvanceAnim(self->pageHintA, (CourseAnimStep));
+        self->pageHintA->x = (585.0f) + self->scrollX;
     }
-    if (self->fieldC0) {
-        Sprite_AdvanceAnim(self->fieldC0, (CourseAnimStep));
-        self->fieldC0->x = (704.0f) + self->scrollX;
+    if (self->pageHintB) {
+        Sprite_AdvanceAnim(self->pageHintB, (CourseAnimStep));
+        self->pageHintB->x = (704.0f) + self->scrollX;
     }
     if (self->leftFrame) Sprite_AdvanceAnim(self->leftFrame, (CourseAnimStep));
     if (self->rightFrame) Sprite_AdvanceAnim(self->rightFrame, (CourseAnimStep));
@@ -893,7 +893,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     if (self->prevArrow) Sprite_AdvanceAnim(self->prevArrow, (CourseAnimStep));
     if (self->nextArrow) Sprite_AdvanceAnim(self->nextArrow, (CourseAnimStep));
     for (int i = 0; i < 18; i++) CourseRows_Advance(self, i);
-    if (self->field15C == 1 && self->slots[self->selected].sprite) {
+    if (self->centerSelected == 1 && self->slots[self->selected].sprite) {
         SetSpritePosition(self->slots[self->selected].sprite, (3.2e+02f), (218.0f));
     }
     if (g_gameMode == 2) {

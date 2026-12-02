@@ -77,17 +77,17 @@ extern "C" void fn_801D9B70(FlowPanel *self, unsigned char pressed) {
             self->timer = 0;
             fn_801A0500(self->labelA);
             if (self->queued == 1) {
-                FlowPanel_Open(self, &self->field24);
+                FlowPanel_Open(self, &self->pendingResource0);
                 self->layout = self->nextLayout;
                 self->nextLayout = -1;
                 self->queued = 0;
-                self->field24 = 0;
-                self->field28 = 0;
+                self->pendingResource0 = 0;
+                self->pendingResource1 = 0;
                 self->strings[0] = lbl_806DA1AC;
                 self->strings[1] = lbl_806DA1AC;
                 self->strings[2] = lbl_806DA1AC;
-                self->field38 = 0;
-                self->field3C = -1;
+                self->pendingMode = 0;
+                self->pendingState = -1;
             }
         }
         break;
