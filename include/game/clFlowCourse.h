@@ -62,12 +62,12 @@ struct CourseFlow : CourseBase {
     ResCtrl preview;
     CourseSprite *field12C, *field130;
     CoursePulse *pulse;
-    CourseSprite *field138, *field13C;
-    unsigned char field140, field141, pad142[2];
+    CourseSprite *prevArrow, *nextArrow;
+    unsigned char prevArrowShown, nextArrowShown, pad142[2];
     CourseIcon *icons[4];
     CourseBanner *banner;
     int selected;
-    unsigned char field15C, field15D;
+    unsigned char field15C, firstHalfOnly;  /* 50cc in game mode 2: only selections 0..7 */
 #ifdef CLFLOWCOURSE_REAL_VTABLE
     CourseFlow();
     virtual ~CourseFlow();

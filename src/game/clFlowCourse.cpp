@@ -330,24 +330,24 @@ static inline void UpdatePreview(CourseFlow *self, int selection) {
     self->preview.Show((CoursePreviewX), (CoursePreviewY), (CourseOne));
 }
 static inline void UpdateArrows(CourseFlow *self, const ArrowLayout *arrows) {
-    self->field140 = 0;
-    if (self->field138) {
+    self->prevArrowShown = 0;
+    if (self->prevArrow) {
         float y;
         float x = arrows[self->selection].x;
         y = arrows[self->selection].y;
-        SetSpritePosition(self->field138, x, y);
-        self->field138->rotation = arrows[self->selection].angle;
-        if (self->selection != 0) self->field140 = 1;
+        SetSpritePosition(self->prevArrow, x, y);
+        self->prevArrow->rotation = arrows[self->selection].angle;
+        if (self->selection != 0) self->prevArrowShown = 1;
     }
-    self->field141 = 0;
-    if (self->field13C) {
+    self->nextArrowShown = 0;
+    if (self->nextArrow) {
         float y;
         float x = arrows[self->selection].x2;
         y = arrows[self->selection].y2;
-        SetSpritePosition(self->field13C, x, y);
-        self->field13C->rotation = arrows[self->selection].angle2;
-        if (self->selection != 15) self->field141 = 1;
-        if (self->field15D == 1 && self->selection == 7) self->field141 = 0;
+        SetSpritePosition(self->nextArrow, x, y);
+        self->nextArrow->rotation = arrows[self->selection].angle2;
+        if (self->selection != 15) self->nextArrowShown = 1;
+        if (self->firstHalfOnly == 1 && self->selection == 7) self->nextArrowShown = 0;
     }
 }
 static inline void ActivatePulse(CoursePulse *p) {
@@ -524,7 +524,7 @@ CourseFlow::CourseFlow() {
     left = new CourseSprite(0x24, 1, 0);
     right = new CourseSprite(0x27, 1, 0);
     fieldC4 = 0; field06 = 0; fieldBC = 0; fieldC0 = 0;
-    selected = 0; field15C = 0; field15D = 0; field18 = (2e+01f);
+    selected = 0; field15C = 0; firstHalfOnly = 0; field18 = (2e+01f);
     FlowSetSpritePosition(left, (3.2e+02f), (213.0f));
     FlowSetSpritePosition(right, (9.6e+02f), (213.0f));
     map = new CourseSprite(0x17F, 1, (92.0f), (383.0f),
@@ -547,14 +547,14 @@ CourseFlow::CourseFlow() {
     pulse = new CoursePulse;
     pulse->sprite->x = (418.0f);
     pulse->sprite->layer = 5;
-    field138 = new CourseSprite(0x9C, 1, (CourseZero), (CourseZero),
+    prevArrow = new CourseSprite(0x9C, 1, (CourseZero), (CourseZero),
         (0.7f), (0.7f), (CourseZero), (CourseOne));
-    field13C = new CourseSprite(0x9C, 1, (CourseZero), (CourseZero),
+    nextArrow = new CourseSprite(0x9C, 1, (CourseZero), (CourseZero),
         (0.7f), (0.7f), (CourseZero), (CourseOne));
-    field140 = 0; field141 = 0;
+    prevArrowShown = 0; nextArrowShown = 0;
     for (int i = 0; i < 4; i++) icons[i] = new CourseIcon(i);
     banner = new CourseBanner;
-    if (g_ccClass == 0 && g_gameMode == 2) field15D = 1;
+    if (g_ccClass == 0 && g_gameMode == 2) firstHalfOnly = 1;
     InputState *raw = g_pInputState;
     if (SINGLETON_INSTANCE(raw)) {
         /* The repeated singleton getter keeps its result in the loaded pointer. */
@@ -591,8 +591,8 @@ CourseFlow::~CourseFlow() {
             reinterpret_cast<unsigned char *>(this) + offset + offsetof(CourseFlow, icons));
     }
     delete banner;
-    delete field138;
-    delete field13C;
+    delete prevArrow;
+    delete nextArrow;
     delete pulse;
     delete map;
     delete field12C;
@@ -684,7 +684,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             self->advance = 1;
             fn_801699D8(0, 1); fn_801699D8(1, 1);
-            if (self->field15D) {
+            if (self->firstHalfOnly) {
                 self->fieldBC->alpha = (CourseZero);
                 self->fieldC0->alpha = (CourseZero);
             }
@@ -697,7 +697,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             self->selection += in->dir;
             if (self->selection > 15) self->selection = 15;
             if (self->selection < 0) self->selection = 0;
-            if (self->field15D && self->selection > 7) self->selection = 7;
+            if (self->firstHalfOnly && self->selection > 7) self->selection = 7;
         }
         if (previous != self->selection) {
             fn_801CEB78(self, previous, 6);
@@ -706,11 +706,11 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             UpdateArrows(self, courseArrows);
             if (previous == 7 && self->selection == 8) {
                 self->state = 98; self->timer = 0;
-                self->field140 = 0; self->field141 = 0;
+                self->prevArrowShown = 0; self->nextArrowShown = 0;
             }
             if (previous == 8 && self->selection == 7) {
                 self->state = 99; self->timer = 0;
-                self->field140 = 0; self->field141 = 0;
+                self->prevArrowShown = 0; self->nextArrowShown = 0;
             }
             if (self->fieldC4) {
                 delete self->fieldC4;
@@ -744,7 +744,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 if (g_gameMode == 1) self->field20 = 0x26; else self->field04 = 1;
                 self->field18 = (CourseNegativeOne);
                 fn_801B7C64(); lbl_806D184C = -1;
-                self->field140 = 0; self->field141 = 0;
+                self->prevArrowShown = 0; self->nextArrowShown = 0;
             }
             SetScreenBrightness(self->field18);
             next = self->field20;
@@ -918,8 +918,8 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         }
         Sprite_AdvanceAnim(p->sprite, (CourseAnimStep));
     }
-    if (self->field138) Sprite_AdvanceAnim(self->field138, (CourseAnimStep));
-    if (self->field13C) Sprite_AdvanceAnim(self->field13C, (CourseAnimStep));
+    if (self->prevArrow) Sprite_AdvanceAnim(self->prevArrow, (CourseAnimStep));
+    if (self->nextArrow) Sprite_AdvanceAnim(self->nextArrow, (CourseAnimStep));
     for (int i = 0; i < 18; i++) fn_801CE918(self, i);
     if (self->field15C == 1 && self->slots[self->selected].sprite) {
         SetSpritePosition(self->slots[self->selected].sprite, (3.2e+02f), (218.0f));
