@@ -1350,7 +1350,7 @@ Tried without result this round:
     MWCC's source): these are member functions and MWCC evaluates `this`
     after the arguments, so the class restoration of those callees should
     turn the calls back into `obj->Method(floats)`.
-  - OPEN, the three shim callees that did not unify:
+  - OPEN, the shim callees that did not unify:
     - GetSpawnPosition: four item units (EggItem, ShellItem, TaruItem,
       GabyouTripleChild/PowItem) need (x, y, z, out); with that order
       clEnemyRunInterface KartPhysics_GroundedMovement loses the `mr r4, r3`
@@ -1358,10 +1358,15 @@ Tried without result this round:
       the pointer first. Not tried: (x, out, y, z) style middles, or two
       different functions behind one symbol (an inline wrapper in the item
       base class).
-    - JObjTree_TranslateAndMul: the DEFINITION is 94.7 % with (i, i, f, f);
-      it needs (i, f, f, i) while two callers need (i, i, f, f).
-    - Item_OrbitAnchorKart: two shim orders (ffiii in two units, iiffi in
-      one), untested.
+    - JObjTree_TranslateAndMul: LANDED with the definition's order
+      (i, f, f, i); the two shimmed callers match with it too (their shim
+      was not needed).
+    - Item_OrbitAnchorKart (obj, vec, timer, k1, k2): ffiii, iiffi, iffii,
+      iifif and ifiif all break the same five callers that match with
+      iiiff (Teresa, ChainShellPair, StarItem_Tick, fn_80109AB8,
+      fn_80114400), while the three shimmed units need a float before the
+      timer. No single order; probably two functions (an inline wrapper)
+      behind this symbol.
     Method: `tools/arg_order.py NAME ORDER --write` (rewrites every
     declaration, definition and call and deletes the shims), then build. A
     caller that already carries a namespace-local or float-first copy of
