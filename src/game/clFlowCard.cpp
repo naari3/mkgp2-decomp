@@ -632,13 +632,7 @@ extern "C" void fn_801C03D0(CoinWait *self);
 
 extern "C" void fn_801C043C(CoinWait *self);
 
-/* fakematch (hand): opt_propagation off keeps `dir` a local, so its load is
- * emitted before the panel load (the scheduler keeps block order for the two
- * equal-key loads). natural: no pragma, fn_80160588(self->panel.p, in->dir, press). */
-#pragma push
-#pragma opt_propagation off
 extern "C" void fn_801C0568(CoinWait *self);
-#pragma pop
 
 extern "C" void fn_801C07C8(CoinWait *self);
 
@@ -1874,11 +1868,9 @@ extern "C" void fn_801FE2DC(void);
  * whose only locals are dx and btn, so that both are frontend temps numbered
  * above the `this` temp of the FadeObj::Tick loop at the end of Update (dx
  * declared last = created first). vert, c, r and wrap stay named locals of
- * Update and are passed by reference. inline_max_size lets the block expand.
+ * Update and are passed by reference.
  * natural: the block written out in Update with `int dx = GetInput()->dir;
  * int btn = GetInput()->held; int vert; ... int c = col; int r = row;`. */
-#pragma push
-#pragma inline_max_size(100000)
 inline void NameEntry::MoveKeys(int &vert, int &c, int &r, bool &wrap) {
     int btn;
     int dx;
@@ -1945,7 +1937,6 @@ inline void NameEntry::MoveKeys(int &vert, int &c, int &r, bool &wrap) {
     row = r;
 }
 
-#pragma pop
 
 /* Initialize the shared keyboard tables before the card flow starts. */
 extern "C" {
@@ -2438,6 +2429,9 @@ extern "C" void fn_801C07C8(CoinWait *self) {
     }
 }
 
+/* fakematch (hand): opt_propagation off keeps `dir` a local, so its load is
+ * emitted before the panel load (the scheduler keeps block order for the two
+ * equal-key loads). natural: no pragma, fn_80160588(self->panel.p, in->dir, press). */
 #pragma push
 #pragma opt_propagation off
 extern "C" void fn_801C0568(CoinWait *self) {
