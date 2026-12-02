@@ -311,7 +311,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   form folds; TripleBladeRing_SetWorldYaw (opt_common_subs) is an FPR swap
   of the sdata2 constants, compound ops / compare order / non-const
   externs do not fix it.
-  fn_801934F4: the pragma went with the bank-field form
+  ClSound_DrawDebugEvents: the pragma went with the bank-field form
   `id & ~0x78000000, (id & 0x78000000) >> 27` (9bf72f631).
   JumpTimer ctor: `int tens = input / 10; tens %= 10;` keeps the tens digit
   before the reset call (40 -> 10 differing words); left is the quotient

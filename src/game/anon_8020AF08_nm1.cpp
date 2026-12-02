@@ -56,7 +56,7 @@ void fn_8014CEE8(ShowShellB *s, float alpha);
 void fn_8014CF44(ShowShellB *s);
 void fn_8014CFA0(ShowShellB *s);
 void fn_8013AB74(ShowAnim *a, int layer, int frame);
-void fn_8013AE20(ShowAnim *a, float x, float y, float alpha);
+void clCSAnim_update(ShowAnim *a, float x, float y, float alpha);
 void fn_8013B300(ShowAnim *a, int frame);
 void fn_8013B4FC(ShowAnim *a, int frame);
 void fn_8013B7A8(ShowAnim *a, ShowAnim *next);

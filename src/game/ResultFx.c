@@ -114,7 +114,7 @@ extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
 extern unsigned char fn_80192010(int id);
-extern unsigned char fn_8019083C(int id);
+extern unsigned char clStream_IsPlaying(int id);
 extern void ClSound_PlayBgmStream(int a, int b);
 extern int fn_801932F8(void);
 extern void clStream_setVolume(int a, int v);
@@ -126,7 +126,7 @@ extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern void fn_8011F744(int h, float sx, float sy);
 extern void SpriteHandle_SetCornerAlpha(int h, int a);
 extern void SpriteHandle_SetActiveFlag(int h, int f);
-extern void fn_80190A70(int a, int b);
+extern void clStream_fade(int a, int b);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 extern void SpriteHandle_RecomputeCull(int h);
 extern void *GetInputManager(void);
@@ -293,7 +293,7 @@ void clCSPartsChallenge::Update() {
             pressed = 1;
         }
     }
-    if (!fn_80192010(0x1F) && !fn_8019083C(3) && state <= 6) {
+    if (!fn_80192010(0x1F) && !clStream_IsPlaying(3) && state <= 6) {
         ClSound_PlayBgmStream(3, 0);
         clStream_setVolume(3, fn_801932F8());
     }
@@ -371,7 +371,7 @@ void clCSPartsChallenge::Update() {
             handle->SetXY(lbl_806DA870, lbl_806DA874);
         }
         if ((t += 1.0f) > 600.0f || pressed) {
-            fn_80190A70(3, 5);
+            clStream_fade(3, 5);
             if (handle) {
                 fn_801FFFF4(handle);
             }

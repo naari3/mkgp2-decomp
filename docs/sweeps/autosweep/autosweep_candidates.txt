@@ -84,7 +84,7 @@
 82 36 src/game/anon_8021BC44.cpp game/anon_8021BC44 fn_8021E714 -
 83 37 src/game/anon_8021BC44.cpp game/anon_8021BC44 fn_8021E0FC -
 84 37 src/game/objview/fn_8018A70C.cpp game/objview/fn_8018A70C __ct__12clPacnflowerFv -
-85 38 src/game/clsound/fn_801934F4.c game/clsound/fn_801934F4 fn_801934F4 -
+85 38 src/game/clsound/ClSound_DrawDebugEvents.c game/clsound/fn_801934F4 ClSound_DrawDebugEvents -
 86 38 src/game/misc3d/fn_8018D64C.c game/misc3d/fn_8018D64C fn_8018D64C -
 87 39 src/game/SpecialFaceMesh_Raycast.cpp game/SpecialFaceMesh_Raycast PtrVec_Reserve -
 88 40 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F1C58 2.0

@@ -99,7 +99,7 @@ extern void fn_801698B4(int, int, float, float, int);
 static inline void fn_801698B4_Reordered(int layer, int id, int flag, float x, float y) { fn_801698B4(layer, id, x, y, flag); }
 #define fn_801698B4 fn_801698B4_Reordered
 #endif
-unsigned char fn_8019083C(int ch);
+unsigned char clStream_IsPlaying(int ch);
 int fn_801932F8(void);
 void fn_801FE27C(int t);
 void fn_801FE348(void);
@@ -512,7 +512,7 @@ extern char __vt__16clSceneInterface[];
 extern void MemoryManager_TimedFree(void *);
 extern void fn_80121210(void);
 extern void fn_8013DB9C(void);
-extern unsigned char fn_8019083C(int);
+extern unsigned char clStream_IsPlaying(int);
 extern int fn_801932F8(void);
 extern void clStream_setVolume(int, int);
 extern void fn_801699D8(int, int);
@@ -539,7 +539,7 @@ SelectPanel *fn_8020007C(int,int,int);
 void InitRumbleController(int); void fn_801699D8(int,int); void SetRumbleMode(int,int,int);
 void PreloadResource(int); int Item_GetDescriptorField0(int,int); int Item_GetDescriptorFieldC(int);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
-unsigned char fn_8019083C(int); int WeatherSystem_PickVariant(int); int fn_801932F8();
+unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int fn_801932F8();
 void clStream_setVolume(int,int);
 }
 #pragma exceptions on
@@ -608,14 +608,14 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     switch(mode) {
     case 0:
         f44 = lbl_806D8394; f50 = lbl_806D8398; f54 = lbl_806D839C;
-        { i = volume; if(fn_8019083C(1)) clStream_setVolume(1,WeatherSystem_PickVariant(i)); }
+        { i = volume; if(clStream_IsPlaying(1)) clStream_setVolume(1,WeatherSystem_PickVariant(i)); }
         break;
     case 1:
         i=0; f5c=lbl_806D8394; first=i; count=i;
         for(;i<60;++i) {
             if(player->unlockFlags[i]) { ++count; if(first<0) first=i; }
         }
-        if(fn_8019083C(1)) clStream_setVolume(1,fn_801932F8());
+        if(clStream_IsPlaying(1)) clStream_setVolume(1,fn_801932F8());
         break;
     case 3: index=-1; other=0; break;
     case 2: case 4: break;
@@ -625,7 +625,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
 clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     fn_80121210();
     fn_8013DB9C();
-    if (fn_8019083C(1)) {
+    if (clStream_IsPlaying(1)) {
         clStream_setVolume(1, fn_801932F8());
     }
     if (panel) {
@@ -1124,7 +1124,7 @@ extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
                     self->fade50 = lbl_806D8394;
                     self->fade54 = lbl_806D8394;
                     unsigned char v = self->sel;
-                    if (fn_8019083C(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
+                    if (clStream_IsPlaying(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
                 }
             } else if (dir == -1) {
                 if (self->sel != 0) {
@@ -1134,7 +1134,7 @@ extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
                     self->fade50 = lbl_806D8394;
                     self->fade54 = lbl_806D8394;
                     unsigned char v = self->sel;
-                    if (fn_8019083C(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
+                    if (clStream_IsPlaying(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
                 }
             }
         }
@@ -1223,7 +1223,7 @@ void clCSSceneCardBrowse::Update()
                 f50 = lbl_806D8398;
                 f54 = lbl_806D839C;
                 unsigned char v = volume;
-                if (fn_8019083C(1)) {
+                if (clStream_IsPlaying(1)) {
                     clStream_setVolume(1, WeatherSystem_PickVariant(v));
                 }
                 break;
@@ -1240,7 +1240,7 @@ void clCSSceneCardBrowse::Update()
                         }
                     }
                 }
-                if (fn_8019083C(1)) {
+                if (clStream_IsPlaying(1)) {
                     clStream_setVolume(1, fn_801932F8());
                 }
                 break;

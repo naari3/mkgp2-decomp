@@ -5,7 +5,7 @@ extern const char lbl_8037D058[];
 extern int sprintf(char *, const char *, ...);
 extern void DeadCounter_Set_ced48(int);
 extern void OverlayText(int, int, int, const char *, ...);
-void fn_801934F4(void) {
+void ClSound_DrawDebugEvents(void) {
     int i;
     int row;
     SoundEvent *event;

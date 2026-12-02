@@ -381,9 +381,9 @@ extern Sprite *lbl_80679280[3];
 extern Sprite *lbl_8067928C[4];
 extern "C" InputState *g_pInputState;
 void fn_80120A08(int id);
-unsigned char fn_8019083C(int arg);
-void fn_801909A4(int arg);
-void fn_801908F0(void);
+unsigned char clStream_IsPlaying(int arg);
+void clStream_stop(int arg);
+void clStream_StopAll(void);
 void FlowCoinDisplay_Show(int arg);
 void fn_801DAE54(void);
 void fn_80121210(void);
@@ -399,10 +399,10 @@ fn_80120A08(0x1873);
 fn_80120A08(0x1874);
 fn_80120A08(0x1875);
 if (lbl_806D17F4) {
-if (fn_8019083C(1)) {
-fn_801909A4(1);
+if (clStream_IsPlaying(1)) {
+clStream_stop(1);
 }
-fn_801908F0();
+clStream_StopAll();
 lbl_806D17F4 = 0;
 }
 FlowCoinDisplay_Show(-1);
@@ -1211,7 +1211,7 @@ return 1;
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 extern unsigned char lbl_806D17F4;
-extern void fn_801908F0(void);
+extern void clStream_StopAll(void);
 extern void ClSound_PlayBgmStream(int stream, int flag);
 extern unsigned char fn_801932F8(void);
 extern void clStream_setVolume(int stream, unsigned char vol);
@@ -1222,7 +1222,7 @@ int InitBGM(void) {
 if (lbl_806D17F4 != 0) {
 return 0;
 }
-fn_801908F0();
+clStream_StopAll();
 ClSound_PlayBgmStream(1, 0);
 clStream_setVolume(1, fn_801932F8());
 lbl_806D17F4 = 1;

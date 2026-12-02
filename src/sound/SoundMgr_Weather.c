@@ -18,8 +18,8 @@ typedef struct WeatherSystem {
 extern WeatherSystem *g_weatherSystem;
 extern void fn_8016BF20(WeatherSystem *, int, int);
 extern void fn_80192348(int);
-extern unsigned char fn_8019083C(int);
-extern void fn_801909A4(int);
+extern unsigned char clStream_IsPlaying(int);
+extern void clStream_stop(int);
 extern void fn_80192514(int, int);
 extern void MemoryManager_TimedFree(void *);
 
@@ -78,11 +78,11 @@ WeatherSystem *fn_8016C634(WeatherSystem *self, short flag) {
         fn_80192348(0x40000050);
         fn_80192348(0x40000051);
         if (self->streams) {
-            if (fn_8019083C(self->streams->a)) {
-                fn_801909A4(self->streams->a);
+            if (clStream_IsPlaying(self->streams->a)) {
+                clStream_stop(self->streams->a);
             }
-            if (fn_8019083C(self->streams->b)) {
-                fn_801909A4(self->streams->b);
+            if (clStream_IsPlaying(self->streams->b)) {
+                clStream_stop(self->streams->b);
             }
         }
         self->streams = 0;

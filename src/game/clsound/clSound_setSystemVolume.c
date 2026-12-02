@@ -2,7 +2,7 @@ extern unsigned char lbl_806CFCA0;
 extern const char lbl_8037D038[];
 extern void DebugPrintf(const char *fmt, ...);
 
-void fn_801934A0(unsigned char v) {
+void clSound_setSystemVolume(unsigned char v) {
     if (v > 0x80) {
         v = 0x80;
     }

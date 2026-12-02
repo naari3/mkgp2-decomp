@@ -63,7 +63,7 @@ PPCArch 23、OSCache 10、OSContext 10、TRK targimpl 7、HSD mtx 6、OS 5、mtx
 
 ### A. レジスタ割り当て（最多。体感で 6 割以上）
 命令列は同じで GPR/FPR の番号だけが違うもの。コンパイラ版とフラグの総当たり（GC 1.2.5n〜2.7 × -inline/-use_lmw_stmw/-O）では直らず、ソースの形（宣言順、inline ヘルパ化、リテラルか extern const か）でしか動かない。lit.py（float リテラル総当たり）で 17+4 個、decomp-permuter で 1 個（`kind++; kind--;` という fakematch）は拾えたが、残りは手詰まり。
-- 例: SoundMgr_Play（find ループの r6/r7）、clFlowRound_Update（self=r31 と TU 所有プール基底の優先順）、MWRTTI `__dynamic_cast`（2 か所の入れ替え）、THP fn_80299D58、Terrain_GetGroundHeight 系（98%）、ClSound キュー fn_80193624、Triforce acsocket/amnet/amsrv 全般、HSD texp TExp2TevDesc、G2 の ItemObject_SpawnWithAlias など 98〜99.9% 群。
+- 例: SoundMgr_Play（find ループの r6/r7）、clFlowRound_Update（self=r31 と TU 所有プール基底の優先順）、MWRTTI `__dynamic_cast`（2 か所の入れ替え）、THP fn_80299D58、Terrain_GetGroundHeight 系（98%）、ClSound キュー ClSound_Update、Triforce acsocket/amnet/amsrv 全般、HSD texp TExp2TevDesc、G2 の ItemObject_SpawnWithAlias など 98〜99.9% 群。
 - 未解決パターン: ゼロを書き込んだレジスタを後のループカウンタに流用（`li r31,0; stw r31..; ループ i=r31`）、オフセット付き誘導変数（`addi r0,r27,0x2c; stwx`）vs ポインタ誘導変数（clFlowRound_Init / clFlowCup_Init）。
 
 ### B. 命令スケジューリング / ロード・ストア順

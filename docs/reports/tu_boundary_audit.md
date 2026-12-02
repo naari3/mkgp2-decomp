@@ -518,8 +518,8 @@ The TU's private data forms separate clusters (foreign or unreferenced data, or 
 - .rodata: fns #10..#16 use 80367438..80367518, fns #45..#45 use 803677B0..803677E4 (gap 0x298)
 - not yet matching: none (already matched code); in the second part: 0
 
-### S14. `game/anon_80207324.cpp` at 0x80207D38 (`fn_80207D38`) (score 1.5)
-- status Matching, 13 functions; cut anywhere from `fn_80207D38` to `fn_80207D38`
+### S14. `game/anon_80207324.cpp` at 0x80207D38 (`clMnYesNoManager_Free`) (score 1.5)
+- status Matching, 13 functions; cut anywhere from `clMnYesNoManager_Free` to `clMnYesNoManager_Free`
 - .rodata: fns #1..#10 use 803C2650..803C2660, fns #11..#12 use 803C2764..803C27F4 (gap 0x104)
 - not yet matching: none (already matched code); in the second part: 0
 

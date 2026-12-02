@@ -3874,7 +3874,7 @@ it, each checked with `tools/mwtrace.py` (`COLOR` and `PCODE pre` lines).
    opcode rank, then the first in list order. Used to read why ours emits
    `yy+zz` first among the seven sums and the target last (see gave_up.md).
 
-## 119. Reading the evaluation order of a pack expression from the stack slots of its float -> int conversions, and the named locals behind a float schedule (fn_8013AE20, csAnim, asm -> C, 90.48 -> 100, GC/2.6, 12-01)
+## 119. Reading the evaluation order of a pack expression from the stack slots of its float -> int conversions, and the named locals behind a float schedule (clCSAnim_update, csAnim, asm -> C, 90.48 -> 100, GC/2.6, 12-01)
 
 `(u8)(int)(255 * r) << 24 | (u8)(int)(255 * g) << 16 | ...` gives one `fctiwz; stfd tmp; lwz` per component. Which 8-byte stack slot each conversion uses is decided by three compiler rules, and together they tell in which order the source evaluated the four conversions.
 
@@ -3882,7 +3882,7 @@ it, each checked with `tools/mwtrace.py` (`COLOR` and `PCODE pre` lines).
 2. **Operand order** (CExpr.c `optimizecomm`, called for every commutative int/float node at parse time): the operands are swapped when `left->cost > right->cost`. Cost (CExpr2.c `makediadicnode`): max of the two, plus 1 when equal; a monadic node inherits; a call is 4. With four equal-cost components `((R | G) | B) | A` becomes `B | (R | G)` and then, if `A` is no more expensive than that, `A | (B | (R | G))`. The backend (`binary_operator`) then evaluates left before right. The body of an inline is parsed once, so every expansion has the same order.
 3. **Propagation**: `int ir = (int)(255.0f * r);` with `r` a local is substituted into its single use, so separate statements change nothing. It stays a statement of its own when its right side reads memory (`k->r`) and a store that may alias (`n->x = ...`) sits between it and the use.
 
-fn_8013AE20 has two packs. The "type 4" block uses slots a, b, r, g = 8, 16, 24, 32: order a, b, r, g, the swapped tree of rule 2 (an inline `Pack2(r, g, b, a)` whose last argument is passed whole). The interpolation tail has `count` and `frame` (the `t` division) in 24 and 32, then r = 16, g = 8, b = 40, a = 48: order r, g, b, a. No single expression over four equal-cost operands gives that order, so the tail converts in four statements of its own before the stores:
+clCSAnim_update has two packs. The "type 4" block uses slots a, b, r, g = 8, 16, 24, 32: order a, b, r, g, the swapped tree of rule 2 (an inline `Pack2(r, g, b, a)` whose last argument is passed whole). The interpolation tail has `count` and `frame` (the `t` division) in 24 and 32, then r = 16, g = 8, b = 40, a = 48: order r, g, b, a. No single expression over four equal-cost operands gives that order, so the tail converts in four statements of its own before the stores:
 
     ir = (int)(255.0f * (k->r + t * (k2->r - k->r)));   /* likewise ig, ib */
     ia = (int)(alpha * (255.0f * (k->a + t * (k2->a - k->a))));

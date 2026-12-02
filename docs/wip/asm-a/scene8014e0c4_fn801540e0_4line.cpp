@@ -522,8 +522,8 @@ void SceneDrawList_Reset(void);
 void SetCourseScene3D(void *s);
 void VfxSlotMgr_Shutdown(void);
 void fn_8013DB9C(void);
-unsigned char fn_8019083C(int slot);
-void fn_801909A4(int slot);
+unsigned char clStream_IsPlaying(int slot);
+void clStream_stop(int slot);
 extern struct VObj *lbl_806D10AC;
 extern unsigned int __vt__15clCSPartsSales2[];
 void CObj_DebugVizPathFlush(void *c);
@@ -3449,8 +3449,8 @@ extern "C" RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag) {
             delete self->obj574;
         }
         fn_8013DB9C();
-        if (self->cardOn && self->cardSlot != -1 && fn_8019083C(self->cardSlot)) {
-            fn_801909A4(self->cardSlot);
+        if (self->cardOn && self->cardSlot != -1 && clStream_IsPlaying(self->cardSlot)) {
+            clStream_stop(self->cardSlot);
         }
         if (self->env != 0) {
             CourseEnvironment_Dtor(self->env, 1);
@@ -4070,11 +4070,11 @@ extern "C" asm void Update__15clCSPartsSales2Fv(void) { /* 0x80151234 size:0xCD4
     lwz r3, 0x14(r31)
     cmpwi r3, -0x1
     beq fn_80151234_L_80151854
-    bl fn_8019083C
+    bl clStream_IsPlaying
     clrlwi. r0, r3, 24
     beq fn_80151234_L_8015184C
     lwz r3, 0x14(r31)
-    bl fn_801909A4
+    bl clStream_stop
     fn_80151234_L_8015184C:
     li r0, -0x1
     stw r0, 0x14(r31)
@@ -5583,8 +5583,8 @@ extern "C" CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag) 
         int i;
         self->vt = __vt__14clCSPartsSales;
         SetCourseScene3D(0);
-        if (fn_8019083C(0)) {
-            fn_801909A4(0);
+        if (clStream_IsPlaying(0)) {
+            clStream_stop(0);
         }
         for (i = 0; i < 6; i++) {
             VisualEffectHolder_Dtor(self->effects[i], 1);

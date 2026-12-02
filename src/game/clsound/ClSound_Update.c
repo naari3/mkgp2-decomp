@@ -43,7 +43,7 @@ static inline void UpdateActiveStreams(void) {
     }
 }
 
-void fn_80193624(void) {
+void ClSound_Update(void) {
     if (ClSound_Initialized) {
         UpdateSoundEvents();
         fn_80190D24();

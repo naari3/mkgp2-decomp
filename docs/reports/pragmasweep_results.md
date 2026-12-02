@@ -51,7 +51,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_80204218` | game/anon_80203EA0_nm2 | 96.58 | GC/1.3: 4 | 4 | GC/1.3 | naari3 |
 | `setupTopHalfCamera` | sysdolphin/baselib/cobj_nm1 | 99.28 | GC/1.3.2: 5 | 5 | GC/1.3.2 | onmokoworks |
 | `acModifyMyIPaddr` | triforce/acsocket_nm2 | 95.26 | GC/1.3.2: 29 | 5 | GC/1.3.2 + opt_lifetimes off | naari3 |
-| `fn_801934F4` | game/clsound/fn_801934F4 | 90.86 | GC/1.3.2: 9 | 5 | GC/1.3.2 + opt_dead_assignments off, peephole off |  |
+| `ClSound_DrawDebugEvents` | game/clsound/fn_801934F4 | 90.86 | GC/1.3.2: 9 | 5 | GC/1.3.2 + opt_dead_assignments off, peephole off |  |
 | `Update__10clRBBubbleFv` | game/objview/fn_8018DAD0 | 99.94 | GC/1.3.2: 6 | 6 | GC/1.3.2 | onmokoworks |
 | `AI_PerKartUpdate` | game/AI_PerKartUpdate | 99.80 | GC/1.3.2: 6 | 6 | GC/1.3.2 | onmokoworks |
 | `fn_8017EFFC` | game/miyazakiconsole/fn_8017EFFC | 97.79 | GC/1.3.2: 6 | 6 | GC/1.3.2 | onmokoworks |

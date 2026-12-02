@@ -5677,14 +5677,14 @@ extern const char lbl_806D2DE0[8];
 extern const char lbl_806D2DE8[6];
 extern const char lbl_806D2DF0[5];
 void Backup_PublishShadowCopy_Inline(void);
-void fn_801934A0(unsigned char vol);
+void clSound_setSystemVolume(unsigned char vol);
 void fn_8019345C(unsigned char vol);
-void fn_80193404(unsigned char vol);
+void clSound_setAttractVolume(unsigned char vol);
 void fn_801951E4(unsigned char v);
 void fn_801951CC(unsigned char v);
 void fn_801933D0(int on);
 void fn_80192348(int id);
-void fn_801909A4(int id);
+void clStream_stop(int id);
 void SoundMgr_Play(int id);
 void ClSound_PlayBgmStream(int id, int arg);
 }
@@ -5741,9 +5741,9 @@ self->sub = 0;
 }
 if (pl->Pressed(0x1000)) {
 if (self->sub != 0) {
-fn_801934A0((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
+clSound_setSystemVolume((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
 fn_8019345C((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
-fn_80193404((((unsigned char *)(self)->data) [0x2D] << 7) / 15);
+clSound_setAttractVolume((((unsigned char *)(self)->data) [0x2D] << 7) / 15);
 fn_801951E4(((unsigned char *)(self)->data) [0x2E]);
 fn_801951CC(((unsigned char *)(self)->data) [0x30]);
 if (self->sub == 3) {
@@ -5772,7 +5772,7 @@ if (self->sub != 0) {
 if (self->sub == 1) {
 fn_80192348(0);
 } else {
-fn_801909A4(streams[self->sub - 2]);
+clStream_stop(streams[self->sub - 2]);
 }
 }
 fn_801933D0(0);
@@ -9487,7 +9487,7 @@ extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
 extern void PCBComm_Init(void);
 extern void fn_801920D4(void);
-extern void fn_801908F0(void);
+extern void clStream_StopAll(void);
 extern void fn_8002CFB8(int, int, int, int);
 extern int isJapanese(void);
 extern unsigned int fn_8028B090(void);
@@ -9593,7 +9593,7 @@ lbl_806D117D = 1;
 InitGlobalTimer();
 PCBComm_Init();
 fn_801920D4();
-fn_801908F0();
+clStream_StopAll();
 fn_8002CFB8(0, 0, 0, 0);
 this->isJapaneseFlag = isJapanese();
 if (lbl_806D1880 == 0) {

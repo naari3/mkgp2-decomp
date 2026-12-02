@@ -1873,7 +1873,7 @@ re: -
 to: om, sh
 status: note
 
-Lane 3 removed four compiler-setting pragmas from game units: Terrain_GetSlipFactor (long cup), clEnemyThinkBoxVSsvr::CalcTargetSpeed in ThinkBoxCreate.cpp (extern long g_cupId...), ClSound_InitSoundSystem (unsigned long size), fn_801934F4 (bank-field mask form). Sweeps over the other opt_* pragmas (int/long and other retypes, const on pointer params) found nothing more; probes are in docs/open_work.md.
+Lane 3 removed four compiler-setting pragmas from game units: Terrain_GetSlipFactor (long cup), clEnemyThinkBoxVSsvr::CalcTargetSpeed in ThinkBoxCreate.cpp (extern long g_cupId...), ClSound_InitSoundSystem (unsigned long size), ClSound_DrawDebugEvents (bank-field mask form). Sweeps over the other opt_* pragmas (int/long and other retypes, const on pointer params) found nothing more; probes are in docs/open_work.md.
 
 ## n3-20261202-0940 | 2026-12-02 09:40Z | from: n3 | text_order: -sym on + headers gives the order naturally
 re: -

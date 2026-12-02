@@ -59,7 +59,7 @@ struct clCSPartsInerface {
 extern "C" {
 extern void fn_8013B4FC(clCSModel *m, int n);
 extern void fn_8013B300(clCSModel *m, int n);
-extern void fn_8013AE20(clCSModel *m, float x, float y, float a);
+extern void clCSAnim_update(clCSModel *m, float x, float y, float a);
 extern void fn_8013AB74(clCSModel *m, int obj, int n);
 }
 #endif
@@ -79,7 +79,7 @@ struct clCSParts : clCSPartsInerface {
 #ifdef CSPARTS_MEMBERS
     virtual void m0C() { fn_8013B4FC(model, -1); }
     virtual void m10() { fn_8013B300(model, -1); }
-    virtual void Update() { fn_8013AE20(model, x, y, alpha); }
+    virtual void Update() { clCSAnim_update(model, x, y, alpha); }
     virtual void Draw() { fn_8013AB74(model, obj, -1); }
 #else
     virtual void m0C();

@@ -37,11 +37,11 @@ extern void fn_801915F4(int, int);
 extern void fn_80191CF4(int, const Vec16B *);
 extern void fn_80192348(int);
 extern void fn_8019190C(int, int);
-extern unsigned char fn_8019083C(int);
+extern unsigned char clStream_IsPlaying(int);
 extern void clStream_setVolume(int, unsigned char);
-extern void fn_801909A4(int);
+extern void clStream_stop(int);
 extern unsigned char ClSound_PlayBgmStream(int, int);
-extern void fn_80190A70(int, int);
+extern void clStream_fade(int, int);
 extern void fn_80192514(int, int);
 #define Playing(id) ((unsigned char)(g_weatherSystem == 0 ? 0 : fn_80192010(id)))
 static inline void Play(int id) {
@@ -170,19 +170,19 @@ void fn_8016B32C(Weather16B *w) {
             w->duck = kWeatherInitFloatB - Saturate_Double(w->fade24+(w->fade14+w->fade1c),kWeatherInitFloatA,kWeatherInitFloatB);
         }
         if (old != w->duck) {
-            if (fn_8019083C(w->bgm[0])) clStream_setVolume(w->bgm[0],(float)w->volume*w->duck);
-            if (fn_8019083C(w->bgm[1])) clStream_setVolume(w->bgm[1],(float)w->volume*w->duck);
+            if (clStream_IsPlaying(w->bgm[0])) clStream_setVolume(w->bgm[0],(float)w->volume*w->duck);
+            if (clStream_IsPlaying(w->bgm[1])) clStream_setVolume(w->bgm[1],(float)w->volume*w->duck);
         }
     }
     if (w->bgm && w->mode) {
         switch (w->mode) {
         case 1:
-            if (fn_8019083C(w->bgm[0])) fn_801909A4(w->bgm[0]);
-            if (fn_8019083C(w->bgm[1])) fn_801909A4(w->bgm[1]);
+            if (clStream_IsPlaying(w->bgm[0])) clStream_stop(w->bgm[0]);
+            if (clStream_IsPlaying(w->bgm[1])) clStream_stop(w->bgm[1]);
             w->mode=0; w->phase=0;
             break;
         case 2:
-            if (fn_8019083C(w->bgm[0])) fn_801909A4(w->bgm[0]);
+            if (clStream_IsPlaying(w->bgm[0])) clStream_stop(w->bgm[0]);
             if (w->kind) {
                 if (ClSound_PlayBgmStream(w->bgm[0],0)) {
                     clStream_setVolume(w->bgm[0],(float)w->volume*w->duck);
@@ -204,7 +204,7 @@ void fn_8016B32C(Weather16B *w) {
                 } else w->phase++;
                 break;
             case 1:
-                if (fn_8019083C(w->bgm[0])) fn_80190A70(w->bgm[0],1);
+                if (clStream_IsPlaying(w->bgm[0])) clStream_fade(w->bgm[0],1);
                 w->mode=0; w->phase=0;
                 break;
             }
@@ -218,8 +218,8 @@ void fn_8016B32C(Weather16B *w) {
                 fn_80192514(4,2); fn_80192514(5,2); fn_80192514(6,2); fn_80192514(7,2);
                 break;
             case 1:
-                if (fn_8019083C(w->bgm[0])) fn_80190A70(w->bgm[0],1);
-                if (fn_8019083C(w->bgm[1])) fn_80190A70(w->bgm[1],1);
+                if (clStream_IsPlaying(w->bgm[0])) clStream_fade(w->bgm[0],1);
+                if (clStream_IsPlaying(w->bgm[1])) clStream_fade(w->bgm[1],1);
                 w->mode=0; w->phase=0;
                 break;
             }

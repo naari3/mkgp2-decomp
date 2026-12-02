@@ -210,7 +210,7 @@ still nothing to convert.
 | 801367F4 | 948 | game/RivalRun.c | RivalRun_CalcPathDistance |
 | 8013732C | 604 | game/RivalRun.c | RivalRun_RivalInit |
 | 80139898 | 3228 | game/CoinSystem_UpdateAll.c | CoinSystem_UpdateAll |
-| 8013AE20 | 1248 | game/csAnim.c | fn_8013AE20 |
+| 8013AE20 | 1248 | game/csAnim.c | clCSAnim_update |
 | 8013CC24 | 2188 | game/KartPreview.c | __ct__13clCSKartModelFiUc |
 | 8013DA00 | 200 | game/PreviewModel.c | fn_8013DA00 |
 | 80141454 | 1124 | game/LogoAnim.c | Update__13clCSPartsGoalFv |

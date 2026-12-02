@@ -63,7 +63,7 @@ extern "C" int fn_802554DC(void) {
             fn_8029425C();
         }
         if (fn_80293BCC()) {
-            fn_80255000();
+            acLibUpdateMedia();
         }
         fn_80293DD4();
     }

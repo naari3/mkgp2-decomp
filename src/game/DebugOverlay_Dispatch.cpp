@@ -11,7 +11,7 @@ extern void *lbl_806CF010;
 extern float lbl_806D2268, lbl_806D226C, lbl_806D2270;
 extern const char *lbl_806D2260;
 extern PlayerData g_playerData;
-void fn_801934F4();
+void ClSound_DrawDebugEvents();
 void DebugOverlay_DumpPcbState();
 void DebugOverlay_KartPhysicsForLocalPlayer();
 }
@@ -132,7 +132,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         OverlayText(1, 2, 20, text + 0x534, accumulated);
         break;
     }
-    case 10: fn_801934F4(); break;
+    case 10: ClSound_DrawDebugEvents(); break;
     case 11: DebugOverlay_DumpPcbState(); break;
     case 12: DebugOverlay_KartPhysicsForLocalPlayer(); break;
     case 13:

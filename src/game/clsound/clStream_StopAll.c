@@ -7,7 +7,7 @@ extern void DebugPrintf(const char *fmt, ...);
 extern const char lbl_8037CF50[];
 extern unsigned char ClStream_Stop(unsigned int handle);
 
-int fn_801908F0(void) {
+int clStream_StopAll(void) {
     int i;
     if (!ClSound_Initialized) {
         return 1;

@@ -39,6 +39,6 @@ static inline void DrawSoundEvents(void) {
     DeadCounter_Set_ced48(7);
 }
 
-void fn_801934F4(void) {
+void ClSound_DrawDebugEvents(void) {
     if (ClSound_Initialized) DrawSoundEvents();
 }

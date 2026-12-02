@@ -3,7 +3,7 @@ extern const char lbl_8037D014[];
 extern void fn_801951FC(unsigned char v);
 extern void DebugPrintf(const char *fmt, ...);
 
-void fn_80193404(unsigned char v) {
+void clSound_setAttractVolume(unsigned char v) {
     if (v > 0x80) {
         v = 0x80;
     }

@@ -164,7 +164,7 @@ void clStream_setVolume(int ch, int vol);
 void fn_8015A6E4(OptionMenu *self, int layer, float x, float y, float alpha);
 void fn_801678FC(int layer, float r, float g, float b, float a);
 void fn_801698B4(int layer, int id, int flag, float x, float y);
-unsigned char fn_8019083C(int ch);
+unsigned char clStream_IsPlaying(int ch);
 int fn_801932F8(void);
 void fn_801FE27C(int t);
 void fn_801FE348(void);
@@ -466,7 +466,7 @@ extern "C" void fn_80157FB4(OptionMenu *self)
                 self->fade50 = lbl_806D8398;
                 self->fade54 = lbl_806D839C;
                 unsigned char v = self->sel;
-                if (fn_8019083C(1)) {
+                if (clStream_IsPlaying(1)) {
                     clStream_setVolume(1, WeatherSystem_PickVariant(v));
                 }
                 break;
@@ -483,7 +483,7 @@ extern "C" void fn_80157FB4(OptionMenu *self)
                         }
                     }
                 }
-                if (fn_8019083C(1)) {
+                if (clStream_IsPlaying(1)) {
                     clStream_setVolume(1, fn_801932F8());
                 }
                 break;
@@ -568,7 +568,7 @@ extern "C" void fn_801589BC(OptionMenu *self, int mode) {
                     self->fade50 = lbl_806D8394;
                     self->fade54 = lbl_806D8394;
                     unsigned char v = self->sel;
-                    if (fn_8019083C(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
+                    if (clStream_IsPlaying(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
                 }
             } else if (dir == -1) {
                 if (self->sel != 0) {
@@ -578,7 +578,7 @@ extern "C" void fn_801589BC(OptionMenu *self, int mode) {
                     self->fade50 = lbl_806D8394;
                     self->fade54 = lbl_806D8394;
                     unsigned char v = self->sel;
-                    if (fn_8019083C(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
+                    if (clStream_IsPlaying(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
                 }
             }
         }

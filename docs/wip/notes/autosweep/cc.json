@@ -1095,18 +1095,18 @@
  },
  {
   "unit": "main/game/clsound/fn_801934F4",
-  "src": "src/game/clsound/fn_801934F4.c",
+  "src": "src/game/clsound/ClSound_DrawDebugEvents.c",
   "obj": "game/clsound/fn_801934F4",
   "fns": [
    [
-    "fn_801934F4",
+    "ClSound_DrawDebugEvents",
     90.85526
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801934F4": 38
+   "ClSound_DrawDebugEvents": 38
   },
   "hits": [],
   "improved": []

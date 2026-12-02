@@ -7,7 +7,7 @@ extern void DebugPrintf(const char *fmt, ...);
 extern const char lbl_8037CF74[];
 extern unsigned char fn_80194CEC(unsigned int handle, unsigned int arg);
 
-int fn_80190A70(unsigned int id, unsigned int arg) {
+int clStream_fade(unsigned int id, unsigned int arg) {
     int i;
     if (!ClSound_Initialized) {
         return 1;

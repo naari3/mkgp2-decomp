@@ -344,7 +344,7 @@ void clStream_setVolume(int slot, int vol);
 unsigned char IsDone__16clCSPartsConquerFv(void *p);
 unsigned char fn_8014219C(void *p);
 void fn_801699D8(int a, int b);
-unsigned char fn_8019083C(int slot);
+unsigned char clStream_IsPlaying(int slot);
 unsigned char fn_80192010(int id);
 void fn_80192688(int id, int a);
 int fn_801932F8(void);
@@ -433,7 +433,7 @@ void fn_8013D59C(void *m, float x, float y, float z);
 void fn_8013DBF8(void);
 void fn_801426A0(void *self, int idx, int kart);
 void *fn_80160238(void);
-void fn_801909A4(int slot);
+void clStream_stop(int slot);
 void fn_8019FF6C(void *sprite, int flag);
 int fn_801D59A0(void *pd, int cc, int cup);
 void fn_801D5C88(PlayerData *pd, int cc);
@@ -1349,8 +1349,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         f64->alpha = 0.0f;
         fn_8019FF6C(f64, 1);
     }
-    if (fn_8019083C(1)) {
-        fn_801909A4(1);
+    if (clStream_IsPlaying(1)) {
+        clStream_stop(1);
     }
     if (f4C == 1) {
         f50 = (VObj14 *)new GtTitlePanel;
@@ -1753,7 +1753,7 @@ void clCSSceneAccolade::Update() {
         Sprite_AdvanceAnim(self->f64, 0.0165f);
     }
     if (self->state <= 10 && self->state >= 5 && self->f70 == 1 && self->f4C == 0 && self->f40 == 0 &&
-        !fn_80192010(0x1F) && !fn_8019083C(1)) {
+        !fn_80192010(0x1F) && !clStream_IsPlaying(1)) {
         ClSound_PlayBgmStream(1, 0);
         clStream_setVolume(1, fn_801932F8());
     }

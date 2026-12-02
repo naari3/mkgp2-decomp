@@ -4,7 +4,7 @@ extern unsigned char ClSound_Initialized;
 extern ClStreamSlot ClSound_ActiveStreams[4];
 extern void DebugPrintf(const char *fmt, ...);
 
-int fn_8019083C(unsigned int id) {
+int clStream_IsPlaying(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
         return 0;

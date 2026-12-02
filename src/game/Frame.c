@@ -76,7 +76,7 @@ extern void **GetInputManager(void);
 extern void InputObj_TickAndDispatch(void **mgr);
 extern void *StrPcb_GetInstance(void);
 extern void StrPcb_OutputTick(void *pcb);
-extern void fn_80193624(void);
+extern void ClSound_Update(void);
 extern void FrameUpdate(void);
 extern void fn_8018F14C(void);
 extern void CreditMgr_PollInsertAndPlay(int arg);
@@ -149,7 +149,7 @@ void Frame_UpdatePerFrameState(void) { /* 0x8002D7DC size:0x19C */
             StrPcb_OutputTick(pcb);
         }
     }
-    fn_80193624();
+    ClSound_Update();
     FrameUpdate();
     CreditMgr_PollInsertAndPlay(0);
 }

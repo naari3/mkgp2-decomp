@@ -58,7 +58,7 @@ int fn_8028A8B4(unsigned char port, unsigned char arg, unsigned short len);
 void fn_8029425C(void);
 int fn_80293BCC(void);
 void fn_80293DD4(void);
-int fn_80255000(void);
+int acLibUpdateMedia(void);
 int fn_80255154(int board, int id);
 }
 

@@ -18,23 +18,23 @@ void clResultType00::Enter(unsigned int state) {
         fn_8024F43C(fn_8024F588());
         switch (state) {
         case 0:
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             self->child=fn_8014CEAC(); break;
         case 1:
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             fn_8021A0DC(lbl_806D1A60); self->child=fn_80160238(); break;
         case 2:
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             fn_8021A0DC(lbl_806D1A60); self->child=fn_80223500(); break;
         case 3:
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             self->child=fn_802253B0(); break;
         case 4:
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             fn_80219FF4(lbl_806D1A60); self->child=fn_8024CA18(); break;
         case 5: self->child=fn_8015CB5C(fn_8024F588()->index); break;
         case 6:
-            if (fn_8019083C(1)) fn_801909A4(1);
+            if (clStream_IsPlaying(1)) clStream_stop(1);
             fn_8024F530(); self->child=(HudChild *)new HudSmall; break;
         default: self->child=0; break;
         }
@@ -52,7 +52,7 @@ void clResultType00::Leave(unsigned int state) {
                 fn_8021A0D0(lbl_806D1A60); self->state=3;
             }
             if ((unsigned char)(fn_8024F588()->index >= 0) == 1) {
-                if (fn_8019083C(1)) fn_801909A4(1);
+                if (clStream_IsPlaying(1)) clStream_stop(1);
                 self->state=5;
             }
             fn_8021A0B0(lbl_806D1A60); break;
@@ -64,7 +64,7 @@ void clResultType00::Leave(unsigned int state) {
             ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); self->state=4; break;
         case 6: self->state=-1; break;
         }
-        if (self->state == -1 && fn_8019083C(1)) fn_801909A4(1);
+        if (self->state == -1 && clStream_IsPlaying(1)) clStream_stop(1);
         if (self->child) { self->child->Stop(); self->child=0; }
     }
 }

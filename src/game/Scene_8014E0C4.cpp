@@ -529,8 +529,8 @@ void SceneDrawList_Reset(void);
 void SetCourseScene3D(void *s);
 void VfxSlotMgr_Shutdown(void);
 void fn_8013DB9C(void);
-unsigned char fn_8019083C(int slot);
-void fn_801909A4(int slot);
+unsigned char clStream_IsPlaying(int slot);
+void clStream_stop(int slot);
 extern struct VObj *lbl_806D10AC;
 void CObj_DebugVizPathFlush(void *c);
 void CourseEnvironment_RenderObjects_Timed(void *env);
@@ -3693,8 +3693,8 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
 inline clCSPartsSales::~clCSPartsSales() {
     int i;
     SetCourseScene3D(0);
-    if (fn_8019083C(0)) {
-        fn_801909A4(0);
+    if (clStream_IsPlaying(0)) {
+        clStream_stop(0);
     }
     for (i = 0; i < 6; i++) {
         VisualEffectHolder_Dtor(this->effects[i], 1);
@@ -4464,8 +4464,8 @@ void clCSPartsSales2::Update() {
         case 2:
             if (this->cardOn) {
                 if (this->cardSlot != -1) {
-                    if (fn_8019083C(this->cardSlot)) {
-                        fn_801909A4(this->cardSlot);
+                    if (clStream_IsPlaying(this->cardSlot)) {
+                        clStream_stop(this->cardSlot);
                     }
                     this->cardSlot = -1;
                 }
@@ -4746,8 +4746,8 @@ clCSPartsSales2::~clCSPartsSales2() {
         delete this->obj574;
     }
     fn_8013DB9C();
-    if (this->cardOn && this->cardSlot != -1 && fn_8019083C(this->cardSlot)) {
-        fn_801909A4(this->cardSlot);
+    if (this->cardOn && this->cardSlot != -1 && clStream_IsPlaying(this->cardSlot)) {
+        clStream_stop(this->cardSlot);
     }
     if (this->env != 0) {
         CourseEnvironment_Dtor(this->env, 1);

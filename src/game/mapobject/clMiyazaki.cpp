@@ -696,8 +696,8 @@ extern Node *lbl_806D165C;
 extern void *lbl_806D166C;
 extern char *lbl_806D1670;
 extern const char lbl_80376B88[];
-extern void fn_801909A4(int);
-extern void fn_801908F0(void);
+extern void clStream_stop(int);
+extern void clStream_StopAll(void);
 extern void ClSound_PlayBgmStream(int slot, int id);
 extern void clStream_setVolume(int slot, int vol);
 extern void fn_801814C8(void);
@@ -713,7 +713,7 @@ int fn_8017EB58(int msg, int a1, int arg, int a3, int sub) {
         switch (sub) {
         case 9:
             if (lbl_806CFB74 != 0xFFFFFFFF) {
-                fn_801909A4(lbl_806CFB74);
+                clStream_stop(lbl_806CFB74);
                 lbl_806CFB74 = -1;
             }
             ClSound_PlayBgmStream(arg, 0);
@@ -745,7 +745,7 @@ int fn_8017EB58(int msg, int a1, int arg, int a3, int sub) {
         fn_8017FF10(dst, buf + ofs, lbl_80376B88, ofs);
         return 0;
     case 2:
-        fn_801908F0();
+        clStream_StopAll();
         lbl_806CFB74 = -1;
         return 0;
     }

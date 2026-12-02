@@ -497,7 +497,7 @@ void clStaffrollTask::v0C() {
     }
     if ((InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x100)) &&
         fade < lbl_806D8678) {
-        if (fn_8019083C(2)) fn_80190A70(2, 1);
+        if (clStream_IsPlaying(2)) clStream_fade(2, 1);
         fade = lbl_806D8678;
     }
     float fd = fade;
@@ -541,7 +541,7 @@ void clCSSceneEnding::Destroy() {
 
 clCSSceneEnding::~clCSSceneEnding() {
     if (obj) delete obj;
-    if (fn_8019083C(2)) fn_801909A4(2);
+    if (clStream_IsPlaying(2)) clStream_stop(2);
 }
 
 clStaffrollTask::clStaffrollTask(int n) {

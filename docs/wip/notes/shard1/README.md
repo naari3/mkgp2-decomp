@@ -7,7 +7,7 @@ Permuter (autosweep, shard 1/4): round 1 (22 fns, score<=40, 5 min) and round 2
   around the fn (like its sibling fn_8029121C) + spelled-out reply block
   (`u32 fl; ... fl = BSWAP16(req->flags) | 0x8000; rsp->flags = BSWAP16(fl);`).
   Left: r4/r6 swap for req->result vs req->arg[0] loads. File: amsrv_nm1_fn_80291134_score8.c
-- fn_801934F4 (game/clsound): 38 -> 34 by moving `row = 0;` above the `if`.
+- ClSound_DrawDebugEvents (game/clsound): 38 -> 34 by moving `row = 0;` above the `if`.
   Target has `mr r30, r29` (i = row copy, not li) and computes `id` before
   `mr r4, r31`. File: fn_801934F4_score34.c
 - fn_8020A6CC (anon_80209FA4_nm2, Tween::Value): 16 -> 15 (`value = from; value += ...`).

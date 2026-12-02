@@ -4,7 +4,7 @@ extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void CardTaskManager_Dtor(void *self, int free_flag);
 extern void Sci2Card_Shutdown(void);
-extern void fn_80193838(void);
+extern void ClSound_Shutdown(void);
 extern void InputMgr_Shutdown(void);
 extern void StrPcb_Shutdown(void);
 extern void MemoryManager_TimedFree(void *ptr);
@@ -39,7 +39,7 @@ void Game_Shutdown(void)
     CardTaskManager_Dtor(g_cardTaskManager, 1);
     g_cardTaskManager = 0;
     Sci2Card_Shutdown();
-    fn_80193838();
+    ClSound_Shutdown();
     InputMgr_Shutdown();
     StrPcb_Shutdown();
 

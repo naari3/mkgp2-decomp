@@ -1,7 +1,7 @@
 /* acLib reset handling. */
 #include "game/acLib_private.h"
 
-extern "C" int fn_80255000(void) {
+extern "C" int acLibUpdateMedia(void) {
     ResetState *rs = fn_8028D6B0();
     int reset = 0;
     unsigned int error;

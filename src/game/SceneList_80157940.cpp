@@ -78,7 +78,7 @@ void clStream_setVolume(int ch, int vol);
 extern void CardBrowse_DrawBasicData();
 extern void fn_801678FC();
 extern void fn_801698B4();
-unsigned char fn_8019083C(int ch);
+unsigned char clStream_IsPlaying(int ch);
 extern void fn_801932F8();
 extern void fn_801FE27C();
 extern void fn_801FE348();

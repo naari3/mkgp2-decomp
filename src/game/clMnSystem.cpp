@@ -41,7 +41,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
             if (GetInput() == 0) {
                 CreateInputState();
             }
-            if (!fn_8019083C(1)) {
+            if (!clStream_IsPlaying(1)) {
                 ClSound_PlayBgmStream(1, 0);
                 clStream_setVolume(1, fn_801932F8());
             }
@@ -61,8 +61,8 @@ clMnSystem::~clMnSystem() {
     lbl_806D1264[2] = items[2];
     fn_8011F86C();
     clRom_DumpListOverlay();
-    if (fn_8019083C(1)) {
-        fn_801909A4(1);
+    if (clStream_IsPlaying(1)) {
+        clStream_stop(1);
     }
     fn_80121210();
     fn_801DAE54();

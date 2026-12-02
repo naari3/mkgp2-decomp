@@ -16,18 +16,18 @@ void clResultType02::Enter(unsigned int state) {
         fn_8024F43C(fn_8024F588());
         switch (state) {
         case 0:
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             this->child=fn_8014CEAC(); break;
         case 2:
             fn_8021A0DC(lbl_806D1A60);
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             this->child=fn_80223500(); break;
         case 4:
             fn_8021A0DC(lbl_806D1A60);
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
             this->child=fn_8024C0F4(); break;
         case 6:
-            if (fn_8019083C(1)) fn_801909A4(1);
+            if (clStream_IsPlaying(1)) clStream_stop(1);
             fn_8024F530(); this->child=(HudChild *)new HudSmall; break;
         default: this->child=0; break;
         }
@@ -41,7 +41,7 @@ void clResultType02::Leave(unsigned int state) {
         case 4:
             fn_8021A0D0(lbl_806D1A60);
             if (lbl_806D17F0) {
-                if (fn_8019083C(1)) fn_801909A4(1);
+                if (clStream_IsPlaying(1)) clStream_stop(1);
                 this->state=-1;
             } else this->state=6;
             fn_8021A0D0(lbl_806D1A60); break;

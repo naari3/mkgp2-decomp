@@ -171,8 +171,8 @@ extern void HSD_StateInvalidate(int state);
 
 
 extern "C" {
-extern unsigned char fn_8019083C(int id);
-extern int fn_801909A4(int id);
+extern unsigned char clStream_IsPlaying(int id);
+extern int clStream_stop(int id);
 }
 
 extern "C" {
@@ -1335,7 +1335,7 @@ extern void fn_80169334(int, int, float, float, float, float, float, int);
 static inline void fn_80169334_Reordered(int obj, int id, int flag, float x, float y, float z, float a, float b) { fn_80169334(obj, id, x, y, z, a, b, flag); }
 #define fn_80169334 fn_80169334_Reordered
 #endif
-extern void fn_80190A70(int a, int b);
+extern void clStream_fade(int a, int b);
 extern const float lbl_806D86DC, lbl_806D86E0, lbl_806D86E4, lbl_806D86F4, lbl_806D86F8, lbl_806D86FC;
 extern const float lbl_806D8700, lbl_806D8704, lbl_806D8708, lbl_806D870C, lbl_806D8710, lbl_806D8714;
 extern const float lbl_806D8718, lbl_806D871C, lbl_806D8720, lbl_806D8724, lbl_806D8728, lbl_806D872C;

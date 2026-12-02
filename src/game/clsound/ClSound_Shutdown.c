@@ -15,7 +15,7 @@ extern void ARReset(void);
 extern void AIReset(void);
 extern void OSFreeToHeap(int heap, void *ptr);
 
-void fn_80193838(void) {
+void ClSound_Shutdown(void) {
     int i;
     if (ClSound_Initialized) {
         fn_8019522C();

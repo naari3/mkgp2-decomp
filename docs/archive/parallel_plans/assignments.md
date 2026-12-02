@@ -19,7 +19,7 @@ Current claims kept: game/resultscene/resultscene.cpp (#2132), triforce/ambackup
 
 ## R4 — Match menu and game objects (cmsg_0196XbURMw7aF5GZao3Y3ayrXxumTfFMphEDKFqWFbancp)
 Current claims kept: game/OverlayViewSetup.c (#2558)
-- 0x801934F4 game/clsound/fn_801934F4  fn_801934F4 (90.9%)
+- 0x801934F4 game/clsound/fn_801934F4  ClSound_DrawDebugEvents (90.9%)
 - 0x8019ADF4 game/kartmove/fn_8019ADF4  fn_8019ADF4 (87.5%)
 - 0x801F27B4 game/fn_801F27B4  fn_801F27B4 (79.9%) (the autosweep cc sweep found GC/1.2.5n cuts the diff from 1922 to 1133)
 - 0x801F8250 game/fn_801F8250  Setup__Q29nsG2DLoad8clSpriteFv (96.3%)
