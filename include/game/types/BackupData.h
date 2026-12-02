@@ -55,7 +55,7 @@ typedef struct BackupData {
     unsigned char pad065[3];
     /* 0x068 */ int savedAt[10]; /* OSCalendarTime of the capture (card.c) */
     /* 0x090 */ PlayerData player;
-    /* 0x26C */ int receiptCount; /* nsWakeup's printer check reads it as its cleaning count */
+    /* 0x26C */ int printCount; /* cards written since the last cleaning, capped at 200; the boot printer check asks for cleaning at 100 */
     /* 0x270 */ unsigned char b270;
     unsigned char pad271[3];
     /* 0x274 */ unsigned char stats[0x26C]; /* PlayStats block (PlayStats_CopyStatsBlock) */

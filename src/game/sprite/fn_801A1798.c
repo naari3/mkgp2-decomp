@@ -8449,9 +8449,9 @@ VoiceQueueEntry queue[64];
 int speaker[4];
 RaceEntry entries[8];
 } VoiceInitBss;
-typedef struct VoiceInitSettings { unsigned char prefix[0x30]; unsigned char duration; } VoiceInitSettings;
 #include "game/types/PlayerData.h"
-extern VoiceInitSettings lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern PlayerData g_playerData;
 extern const float lbl_806D97F4;
 extern unsigned char lbl_806D1734[8];
@@ -8586,7 +8586,7 @@ VoiceSystem_Init_bss_806D178E = 0;
 lbl_806D17B4_p52 = 0;
 lbl_806D1750 = now;
 g_voiceTickCounter = (int)now;
-VoiceSystem_Init_bss_806D1790 = (float)(lbl_80598A60.duration * 2);
+VoiceSystem_Init_bss_806D1790 = (float)(lbl_80598A60.soundOption * 2);
 g_voiceCupLongRoundTable = 0;
 if (cup == 2 && g_longRoundFlag == 1)
 g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)lbl_80499F84);

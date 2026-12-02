@@ -1,16 +1,9 @@
 #include "game/types/OSCalendarTime.h"
 
-typedef struct ServiceSlot {
-    signed char hour;
-    signed char minute;
-} ServiceSlot;
 
-typedef struct ServiceSettings {
-    unsigned char pad[0x53];
-    ServiceSlot schedule[7];
-} ServiceSettings;
 
-extern ServiceSettings lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern unsigned char lbl_806CEF68;
 extern unsigned char lbl_806CEF69;
 extern unsigned char PcbSync_AlwaysZero_Stub(void);

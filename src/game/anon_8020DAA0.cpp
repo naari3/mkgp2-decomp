@@ -48,16 +48,12 @@ struct clFlowProcess {
     virtual void Draw();
 };
 
-struct ServiceInfo {
-    char pad00[0x23];
-    unsigned char f23;
-    unsigned char f24;
-};
 
 extern "C" {
 extern int g_localPcbRole;
 extern int g_gameMode;
-extern ServiceInfo lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern const int lbl_804ECA50[5];
 extern const float lbl_806DACA8;
 extern const float lbl_806DACAC;
@@ -298,7 +294,7 @@ clFlowEntryBT::clFlowEntryBT() {
     Sprite_SetAnimParam(icon, 0x1B18, lbl_804ECA50[peerCount]);
     if (!ServiceEnable_Get() || ServiceValue_Get()) {
         cleaning = 0;
-    } else if (!lbl_80598A60.f23 || !lbl_80598A60.f24) {
+    } else if (!lbl_80598A60.cardRwAvailable || !lbl_80598A60.cardRw) {
         cleaning = 0;
     }
     if (GetInput()) {

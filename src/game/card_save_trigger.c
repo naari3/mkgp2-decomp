@@ -10,9 +10,9 @@
 extern "C" {
 #include "game/types/PlayerData.h"
 
-#include "game/types/CardBackupSnapshot.h"
+#include "game/types/BackupData.h"
 extern PlayerData g_playerData;
-extern struct CardBackupSnapshot lbl_80598A60;
+extern BackupData lbl_80598A60;
 
 
 extern unsigned char lbl_806D122A, g_cardCmdResult, lbl_806D1225, lbl_806D1248;

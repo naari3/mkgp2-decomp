@@ -4,14 +4,14 @@ typedef unsigned short wchar;
 
 #include "game/types/HiScoreName.h"
 
-#include "game/types/BackupHiScores.h"
 
 extern int g_ccClass;
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern int TaRecord_bss_806D112C; /* last inserted rank */
-extern BackupHiScores lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 
 #pragma exceptions on
 int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsigned char e2, unsigned char kart, float time)

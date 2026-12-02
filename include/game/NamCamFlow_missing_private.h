@@ -32,8 +32,8 @@ static inline void NamCamTexCoord(unsigned char index) {
 }
 
 extern "C" {
-struct NamCamSettings { char pad[0x48]; int height, width; };
-extern NamCamSettings lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 struct NamCamSyncState { char pad[8]; int state; };
 NamCamSyncState *fn_801DAEC0();
 unsigned char IsSyncReached();

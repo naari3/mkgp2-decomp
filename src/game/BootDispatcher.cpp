@@ -111,7 +111,7 @@ void DisplayContext_Dtor(void *,int);
 extern void (*g_dvdLoadCallback)();
 
 extern BootState g_bootState;
-extern BootConfig lbl_80598A60;
+extern BackupData lbl_80598A60;
 extern BootHooks lbl_806CED28;
 extern unsigned char lbl_806D0FA1, g_serviceEnable, vblank_flag;
 extern unsigned char g_vblankValue, g_serviceValue, lbl_806D0F96, lbl_806D0F97;
@@ -417,23 +417,23 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     GameBoot_Init();
     PlayStats_LoadOrInitForBoot();
     RaceContext_EnsureSingleton();
-    if (lbl_80598A60.receiptTest==1) Sci2Card_FlagReceiptTestEnable();
-    BootConfig *config=&lbl_80598A60;
-    unsigned char enabled=config->card;
+    if (lbl_80598A60.b270==1) Sci2Card_FlagReceiptTestEnable();
+    BackupData *config=&lbl_80598A60;
+    unsigned char enabled=config->cardRwAvailable;
     g_serviceEnable=enabled;
     if (!enabled) g_serviceValue=1;
     vblank_flag=1;
-    int disabled=BootOptionDisabled(config->cardDisabled);
+    int disabled=BootOptionDisabled(config->cardRw);
     g_serviceValue=enabled ? disabled : 1;
-    g_vblankValue=BootOptionDisabled(config->otherDisabled);
+    g_vblankValue=BootOptionDisabled(config->camera);
     InputMgr_Init();
     StrPcb_EnsureInstance();
-    BootConfig *calibration = &lbl_80598A60;
-    JvsInput_SetSteeringCalibration(calibration->steering);
-    JvsInput_SetAccelCalibration(calibration->accel);
-    JvsInput_SetBrakeCalibration(calibration->brake);
-    StrPcb_SetPositionTarget(StrPcb_GetInstance(),(short)calibration->position);
-    StrPcb_SetIntensityMode(StrPcb_GetInstance(),config->intensity);
+    BackupData *calibration = &lbl_80598A60;
+    JvsInput_SetSteeringCalibration(calibration->steerCalib);
+    JvsInput_SetAccelCalibration(calibration->accelCalib);
+    JvsInput_SetBrakeCalibration(calibration->brakeCalib);
+    StrPcb_SetPositionTarget(StrPcb_GetInstance(),(short)calibration->posCalib);
+    StrPcb_SetIntensityMode(StrPcb_GetInstance(),config->steeringPower);
     ClSound_InitSoundSystem();
     fn_801934A0((unsigned char)((lbl_80598A60.volume<<7)/15));
     fn_8019345C((unsigned char)((lbl_80598A60.volume<<7)/15));
@@ -451,7 +451,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         memset(lbl_806D0FC8,0,BootDispatcher_bss_806D0FD4);
     }
     fn_801F8E58();
-    int effect=lbl_80598A60.effect-1;
+    int effect=lbl_80598A60.cabinet-1;
     StrPcb_BeginEffect(StrPcb_GetInstance(),effect);
     StrPcb_DrainInputBuffer(StrPcb_GetInstance());
     if (service==1) {
@@ -473,7 +473,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         int card=1, other=1;
         if (!g_serviceEnable || g_serviceValue==1) card=0;
         if (!vblank_flag || g_vblankValue==1) other=0;
-        g_cardTaskManager=new BootCardManager(lbl_80598A60.intensity!=0,card,other);
+        g_cardTaskManager=new BootCardManager(lbl_80598A60.steeringPower!=0,card,other);
         int state=CardTaskManager_Tick(g_cardTaskManager);
         while (state==2) {
             if (lbl_806CED28.begin) lbl_806CED28.begin->Tick();
@@ -518,7 +518,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         if (ServiceButton_Handler()==1) Shutdown();
     }
     BootNotice_CheckEnterCondition();
-    if (!lbl_80598A60.skipNotice) {
+    if (!lbl_80598A60.debugDisplay) {
         SetSyncTarget(55);
         BootNotice notice;
         while (!notice.Done()) {
