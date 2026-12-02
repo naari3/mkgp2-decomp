@@ -131,7 +131,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     field2bc = 0; field2bd = 0;
     field2c0 = 1; flagsL = 1; flagsR = 1;
     field2d4 = 35.0f; field2d8 = 1.0f; field2dc = 0;
-    field2e0 = 0.0f; field2f4 = 1.0f; field2f0 = 1.0f;
+    field2e0 = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
     field2fc = 0; field2fd = 0; field2fe = 0;
     field2e4 = 0.0f; field2e8 = 0.0f; field2ec = 0.0f;
     field2f8 = 1.0f; field300 = 1.0f;

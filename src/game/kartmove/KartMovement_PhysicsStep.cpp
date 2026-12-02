@@ -40,7 +40,7 @@ static inline float YawScale(float gain, float offset, float turnMagnitude) {
     return gain * (offset + turnMagnitude);
 }
 static inline float MinimumResponse(MovementInit *k) {
-    return *(float *)(k->config + 0x2c) * k->field2f0;
+    return *(float *)(k->config + 0x2c) * k->mueScale;
 }
 static inline void Scale(Vec3 &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 static inline void Add(Vec3 &v, const Vec3 &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
@@ -180,7 +180,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     } else Scale(k->v170, fn_8019EA08(&k->v17c));
     if (!active) Clear(k->v170);
     Copy(k->v164, k->v170);
-    Scale(k->v164, k->field2f4);
+    Scale(k->v164, k->spdScale);
     Sub(k->v164, k->v17c);
     if (airborne != 4 && k->v2a4.y <= lbl_806D96D0) fn_8019ADF4(k, &k->v164);
     force = fn_8019EA08(&k->v164);
@@ -256,7 +256,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
             Add(k->v17c, velocity);
         }
     }
-    brake = Saturate_Double(k->field2f4 * LUT_Cosine(lbl_806D974C*(k->currentSpeed/lbl_806D9770)+lbl_806D976C)+lbl_806D96D4, lbl_806D9768, lbl_806D96D4);
+    brake = Saturate_Double(k->spdScale * LUT_Cosine(lbl_806D974C*(k->currentSpeed/lbl_806D9770)+lbl_806D976C)+lbl_806D96D4, lbl_806D9768, lbl_806D96D4);
     if (k->field2fc == 1 || k->field2fd == 1) brake *= lbl_806D9774*Param(k, 0x18);
     else {
         Saturate_Double(lbl_806D9768+k->field1d8, lbl_806D96D0, lbl_806D96D4);

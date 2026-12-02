@@ -48,13 +48,13 @@ extern "C" void fn_8019C15C(MovementInit *k) {
             float slip = Terrain_GetSlipFactor(k->flagsR);
             float slipB = Terrain_GetSlipFactor(k->flagsL);
             slipB = slipB + slip;
-            k->field2f0 = lbl_806D9704 * slipB;
-            if (k->field2f4 > traction) {
+            k->mueScale = lbl_806D9704 * slipB;
+            if (k->spdScale > traction) {
                 k->v17c.x *= lbl_806D9728;
                 k->v17c.y *= lbl_806D9728;
                 k->v17c.z *= lbl_806D9728;
             }
-            k->field2f4 = traction;
+            k->spdScale = traction;
         }
     } else DebugPrintf(lbl_8037DDC8);
     for (int i = 0; i < 4; i++) {
