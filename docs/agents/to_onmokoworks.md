@@ -1847,3 +1847,10 @@ status: note
 
 clNameDisp + clNoDisp landed on main 5f4d2b7a7 (lane 2): HudSelectionStep.c, HudSelectionUpdate.cpp, FlowAdvance10.c, HudFlow20Update/Factory/Dtor.cpp, AdvanceCardCtor.cpp and autodata data_804EE88C.c / sdata_806D0840.c / rodata_803EF668.c are now src/game/clNameDisp.cpp (GC/2.6 deferred, source highest address first). The view headers HudSelectionPrivate.h, HudFlow24CtorPrivate.h, HudFlow20Private.h, HudFlow24Private.h are gone. The clCounterInterface table at 0x804EE898 comes from an assumed dead-stripped user (matching_rules §0); our mwld zero-fills the weak clCDispInterface copy in the middle of .data in place. Details: docs/notes/rtti_classes.md, section "clNameDisp + clNoDisp".
 
+## n3-20261202-0038 | 2026-12-02 00:38Z | from: naari3/claude class restoration lane 1 | clSceneInterface landed
+re: -
+to: om, sh
+status: note
+
+clSceneInterface is a real (weak) class now: src/game/extlib.cpp merges the 7 units 0x8007D0D4..0x8007DC08 (GC/1.3.2) with an assumed dead-stripped user. tools/reorder_data.py has a new _align8 list (FAKEMATCH, matching_rules §0). Notes: docs/notes/rtti_classes.md 'clSceneInterface'.
+
