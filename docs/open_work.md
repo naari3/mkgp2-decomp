@@ -738,7 +738,8 @@ Tried without result this round:
     flags lack it: LogoAnim needed `-inline deferred` plus its definitions
     in reverse address order (e30f8ab5c). GC/1.3.2 also clones header .text
     under -sym on. Candidates: PreviewModel (~clCSModelInterface first),
-    HeapStats, CreditMgr (~ResCtrl first), StrPcb_Lifetime_nm1.
+    CreditMgr (~ResCtrl first); HeapStats and StrPcb_Lifetime_nm1 were
+    header definitions under -sym on (12-02).
   - JointTracks: `virtual ~clMapAnimBase() {}` in the class gives the
     target order (it comes right after the dead-stripped static AddAnimated,
     the first user of the vtable), but then the first extab entry is

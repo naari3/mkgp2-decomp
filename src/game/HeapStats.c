@@ -85,6 +85,8 @@ extern const char lbl_802E8F48[];
 extern BootState g_bootState;
 }
 
+#include "game/HeapStatsDtors.h"
+
 static inline unsigned char BootState_IsDue(void)
 {
     BootTimer *timer = g_bootTimer;
@@ -138,24 +140,3 @@ extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
     DebugPrintf(DebugLog_LvIdMsg_rodata_802E9650, lv, id, msg);
 }
 
-extern "C" void *dtor_8002F910(void *self, short flag)
-{
-    if (self) {
-        if (lbl_806D1880 == 0) {
-            fn_801DB68C(lbl_806D1880, 1);
-            lbl_806D1880 = 0;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-extern "C" void *dtor_8002F978(void *self, short flag)
-{
-    if (self && flag > 0) {
-        MemoryManager_TimedFree(self);
-    }
-    return self;
-}
