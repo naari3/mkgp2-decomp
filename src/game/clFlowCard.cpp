@@ -123,7 +123,7 @@ template <> Own<MsgWindow>::~Own() throw();
 struct ChoicePanel;
 template <> OwnX<ChoicePanel>::~OwnX() throw();
 
-/* 0x8C-byte two-button yes/no panel (ctor fn_80161914, dtor ChoicePanel_dtor). */
+/* 0x8C-byte two-button yes/no panel (ctor ChoicePanel_ctor, dtor ChoicePanel_dtor). */
 struct ChoicePanel {
     int x0;
     std::vector<Sprite *> buttons;

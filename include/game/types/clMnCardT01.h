@@ -61,8 +61,8 @@ struct CoinWindowHolder {
 
 #include "game/types/CoinPromptHolder.h"
 
-struct CoinPopupDetail {
-    ~CoinPopupDetail();
+struct ChoicePanel {
+    ~ChoicePanel();
 };
 
 static inline ItemMsgWnd *ItemMsg_Get() {

@@ -587,7 +587,7 @@ tables in data-only units. What the data said, and what reproduced it:
   reverse address order. `noauto` because with `auto` three functions
   inline more than the target does. The old `#pragma defer_codegen on` at
   the end of the file was the visible trace of this.
-- The two buffer destructors are inlined into `~CoinPopupDetail` and still
+- The two buffer destructors are inlined into `~ChoicePanel` and still
   emitted after it, so they are ordinary definitions in front of it with
   `#pragma auto_inline on` around the two of them only (marked in the
   source). Declared inline they would be emitted after the constructor,

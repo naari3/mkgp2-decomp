@@ -199,7 +199,7 @@ clRsContinueTask::clRsContinueTask(int id)
       counter(0), detail(0), prompt(new CoinPrompt(0x74, 0x4A, 0x1874, 0x1875, 3)) {
     state = 0;
     timer = lbl_806D1AB8 + 1;
-    detail = new CoinPopupDetail(0, 0, 7);
+    detail = new ChoicePanel(0, 0, 7);
     TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);

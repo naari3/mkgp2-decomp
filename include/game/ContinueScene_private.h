@@ -21,13 +21,13 @@ struct CoinWindow {
 
 #include "game/types/CoinPrompt.h"
 
-struct CoinPopupDetail {
+struct ChoicePanel {
     int pad00[4];
     int state;
     int pad14;
     int mode;
     char pad1C[0x8C - 0x1C];
-    CoinPopupDetail(int a, int b, int c);
+    ChoicePanel(int a, int b, int c);
 };
 
 #include "game/types/ItemMsgWnd.h"
@@ -98,9 +98,9 @@ void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
 void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
 void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
 void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
-void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
-void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
-void ChoicePanel_Close(CoinPopupDetail *p);
+void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
+void ChoicePanel_dtor(ChoicePanel *p, int flag);
+void ChoicePanel_Close(ChoicePanel *p);
 void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(ItemDisplay *d);
@@ -152,7 +152,7 @@ struct ContinueScene : FlowScene {
     unsigned char noCredit;
     unsigned char started;
     CoinCounter *counter;
-    CoinPopupDetail *detail;
+    ChoicePanel *detail;
     CoinPromptHolder prompt;
     ContinueScene(int id);
     ~ContinueScene();

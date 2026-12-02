@@ -14,7 +14,7 @@ struct Sprite {
     Sprite(int anim, int loop, float x, float y, float sx, float sy, float a, float b);
 };
 
-/* Yes / no dialog (0x8C bytes, ctor fn_80161914). */
+/* Yes / no dialog (0x8C bytes, ctor ChoicePanel_ctor). */
 struct Dialog {
     char pad00[0x10];
     int phase;

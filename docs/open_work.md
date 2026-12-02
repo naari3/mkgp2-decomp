@@ -1011,14 +1011,14 @@ Tried without result this round:
     declaration order.
   - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
     clCSPartsGetTitle::Finish (inline, generated first through the __vt__9clCGameKP)
-    and the CoinPopupDetail functions (ChoicePanel_Draw..fn_80161914, its
+    and the ChoicePanel functions (ChoicePanel_Draw..ChoicePanel_ctor, its
     destructor ChoicePanel_dtor) in one file, the two ResultBuf destructors in a
-    second; the CoinPopupDetail functions would have to be generated out of
+    second; the ChoicePanel functions would have to be generated out of
     line after their first user (PGT::Draw / Update) although they are
-    called directly. Tried (12-02): the CoinPopupDetail functions and
+    called directly. Tried (12-02): the ChoicePanel functions and
     Finish `inline` in one included file, the ResultBuf destructors inline
     in a second, -sym on: the whole extab order comes out except that
-    ChoicePanel_Draw (into clCSPartsGetTitle::Draw) and ~CoinPopupDetail (into
+    ChoicePanel_Draw (into clCSPartsGetTitle::Draw) and ~ChoicePanel (into
     ~clCSPartsGetTitle) get inlined, even when defined after their users.
     `#pragma inline_max_size(N)` keeps both out of line for N up to ~350
     but then RSDetail_SetPos (and below 300 RSDetail_Layout) is called out
@@ -1126,10 +1126,10 @@ Tried without result this round:
   - resultscene_nm1 (12-02), nearly: the target is the .cpp (clCSPartsGetTitle,
     clCSSceneGetTitle, has_title_changed) plus two headers whose functions
     are inline and flushed after their users. Moving lines 6..446 into two
-    headers (ResultBuf1/2 dtors inline; Finish, ChoicePanel_Draw..fn_80161914,
-    the CoinPopupDetail ctor and dtor inline, wrapped in push/dont_inline
+    headers (ResultBuf1/2 dtors inline; Finish, ChoicePanel_Draw..ChoicePanel_ctor,
+    the ChoicePanel ctor and dtor inline, wrapped in push/dont_inline
     on/pop) and -sym on gives the target extab and .text for everything
-    except ChoicePanel_Draw and ~CoinPopupDetail: our compiler inlines them into
+    except ChoicePanel_Draw and ~ChoicePanel: our compiler inlines them into
     clCSPartsGetTitle::Draw and ~clCSPartsGetTitle (the target calls them,
     and generates them right after those callers). dont_inline around the
     callers does not stop deferred inlining; `#pragma inline_max_size(N)`
@@ -1454,7 +1454,7 @@ piece of the port's C++ ABI bridge) and from typed members.
   FlowTimer_UpdateDigits): now `FlowTimer_Set`, fields `timeLeft`. Card
   flow state handlers are `<Step>_Update/Draw/Tick<State>/Finish`
   (CardRead, CoinWait, CardBuy, CardEntry); the two-choice panel is
-  `ChoicePanel_*` (class CoinPopupDetail in resultscene_nm1, ChoicePanel in
+  `ChoicePanel_*` (class ChoicePanel in resultscene_nm1, ChoicePanel in
   clFlowCard: one class, several views, still to merge); yes/no is
   `clMnYesNoManager_*` + `YesNo_*`; popups `MsgPopup_*`. Address-named
   card/menu units were renamed after their RTTI class (see git log). When

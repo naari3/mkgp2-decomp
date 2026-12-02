@@ -16,7 +16,7 @@ struct clRsContinueTask : clMnCardT0Interface {
     unsigned char started;
     unsigned char align32[2];
     CoinCounter *counter;
-    CoinPopupDetail *detail;
+    ChoicePanel *detail;
     CoinPromptHolder prompt;
     clRsContinueTask(int id);
     void Select();

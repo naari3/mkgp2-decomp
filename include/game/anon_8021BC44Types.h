@@ -208,7 +208,7 @@ struct ItemMsgWnd {
     ~ItemMsgWnd();
 };
 
-struct CoinPopupDetail {
+struct ChoicePanel {
     int pad00;
     char list04[0xC];
     int state;
@@ -220,7 +220,7 @@ struct CoinPopupDetail {
     Sprite *center;
     char pad64[8];
     float offs[8];
-    CoinPopupDetail(int a, int b, int c);
+    ChoicePanel(int a, int b, int c);
     void SetRect(float x0, float y0, float x1, float y1);
     unsigned char IsOpen() { return state == 1; }
     int Choice() {
@@ -232,8 +232,8 @@ struct CoinPopupDetail {
 };
 
 struct DetailHolder {
-    CoinPopupDetail *p;
-    DetailHolder(CoinPopupDetail *q) : p(q) {}
+    ChoicePanel *p;
+    DetailHolder(ChoicePanel *q) : p(q) {}
     ~DetailHolder();
 };
 
@@ -375,10 +375,10 @@ void SpriteHandle_RecomputeCull(int sprite);
 void clCSPartsTARanking_Show(clCSPartsResultRecord *p);
 void **PtrVec_At(void *vec, int index);
 clSceneInterface *clCSSceneGetTitle_Create(void);
-void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
-void ChoicePanel_Draw(CoinPopupDetail *p);
-void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
-void ChoicePanel_Close(CoinPopupDetail *p);
+void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
+void ChoicePanel_Draw(ChoicePanel *p);
+void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
+void ChoicePanel_Close(ChoicePanel *p);
 int Time_GetClockDigit(int digit, float time);
 void Draw2D_TimeRGBA(int a, int b, float x, float y, float s, float sx, float sy, float alpha, float time);
 void Draw2D_TextF1RGBA(int a, void *tex, float x, float y, float s, float sx, float sy, float alpha, ...);
@@ -476,7 +476,7 @@ static inline void SetXY(Sprite *s, float x, float y) {
     s->y = y;
 }
 
-inline void CoinPopupDetail::SetRect(float x0, float y0, float x1, float y1) {
+inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     rect[0] = x0;
     rect[1] = y0;
     rect[2] = x1;
