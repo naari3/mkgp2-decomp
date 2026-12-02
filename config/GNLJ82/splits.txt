@@ -8127,6 +8127,7 @@ game/clEnemyThink.cpp:
 	.rodata     start:0x803BD320 end:0x803BD800
 	.data       start:0x804E4A28 end:0x804E4B10
 	.sdata      start:0x806CFF90 end:0x806CFFA8
+	.sbss       start:0x806D1910 end:0x806D1918
 
 game/fn_801E8CB8.cpp:
 	extab       start:0x80016A80 end:0x80016AB8

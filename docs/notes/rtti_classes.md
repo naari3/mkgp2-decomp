@@ -2084,11 +2084,15 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   of the TU: under deferred, inlining is decided at generation time, after a
   `#pragma pop` would have restored the default (UpdateTerrainColors then
   stays out of line).
-- FAKEMATCH (`tools/text_order.json`): the weak `~clEnemyItemInterface`
-  (fn_801E89A0) is generated right after `~clEnemyThink` (its inline
-  `AIOwn<clEnemyItemInterface>` member destructor is the first user); the
-  target has it after the constructor. Every other function, the data and the
-  extab come out in target order on their own.
+- (Text order solved 2026-12-02, no text_order entry.) With `-sym on` the
+  weak `~clEnemyItemInterface` is the .text of
+  game/types/clEnemyItemInterface.h and the AIOwn destructors that of
+  game/AIOwn.h, so both land after the constructor. fn_801E8C7C is the real
+  `__sinit_clEnemyThink_cpp` of two globals initialized from the float
+  constants (`float lbl_806D1910 = lbl_806DA3C0;`, .sbss 806D1910..1918 now
+  in this unit's split); being compiler-generated it and the `this -= 12`
+  thunks go to the section of the last generated function (AIOwn.h's), after
+  the AIOwn destructors, as in the target.
 - The accessors (fn_801E6B0C .. fn_801E6E4C), Respond, GrantItem,
   CancelItem, Collide, ApplyIncomingItem and AI_UpdateItemEffects use the
   class members (item timers 0x98..0xEC named after the old

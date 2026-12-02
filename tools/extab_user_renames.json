@@ -235,6 +235,7 @@
     "ApplyIncomingItem__12clEnemyThinkFP14AIIncomingItem": "fn_801E68B4",
     "__dt__12clEnemyThinkFv": "fn_801E81D8",
     "__ct__12clEnemyThinkFPviii": "AI_KartInit",
+    "__sinit_clEnemyThink_cpp": "fn_801E8C7C",
     "@12@__dt__12clEnemyThinkFv": "fn_801E8C90",
     "@12@GrantItem__12clEnemyThinkFiUc": "fn_801E8C98",
     "@12@CancelItem__12clEnemyThinkFv": "fn_801E8CA0",

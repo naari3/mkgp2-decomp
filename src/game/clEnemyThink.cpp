@@ -1,6 +1,6 @@
 /* clEnemyThink: the controller of one computer kart (0x801E5A84..0x801E8CB8).
  *
- * One TU (GC/2.6, -inline deferred). It used to be 37 units cut out of it
+ * One TU (GC/2.6, -inline deferred, -sym on). It used to be 37 units cut out of it
  * function by function. The compiler now emits the class's vtable (with the
  * clHitReaction part, the `this -= 12` thunks at the end of the TU, and the
  * overriders appended to the primary table, which KartController_Update calls
@@ -83,14 +83,7 @@ struct AIAux {
     AIAux(AIDriver *, AITornado *);
     ~AIAux();
 };
-template<class T> struct AIOwn {
-    T *p;
-    AIOwn() {}
-    ~AIOwn() throw() { delete p; }
-    void reset(T *q) throw() {
-        if (p != q) { delete p; p = q; }
-    }
-};
+#include "game/AIOwn.h"
 
 struct AIIncomingItem;
 struct AICollisionDriver;
@@ -378,10 +371,6 @@ AITuning *GetKartTuningEntry(void *, int, int, int);
 int IsTimerModeEnabled();
 }
 extern "C" {
-extern float lbl_806D1910;
-extern float lbl_806D1914;
-}
-extern "C" {
 unsigned int OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
 void KartController_Update(clEnemyThink *self);
@@ -403,20 +392,15 @@ private:
  * reverse of their source order; so they are written here from the end of
  * the TU (0x801E8C7C) back to its start (0x801E5A84). */
 
-/* 0x801E8C7C */
+/* 0x801E8C7C: __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
 extern "C" {
-void fn_801E8C7C(void) {
-    lbl_806D1910 = lbl_806DA3C0;
-    lbl_806D1914 = lbl_806DA3D0;
+float lbl_806D1910 = lbl_806DA3C0;
+float lbl_806D1914 = lbl_806DA3D0;
 }
-}
-__declspec(section ".ctors") static void (*const s_fn_801E8C7C_ctor)(void) = fn_801E8C7C;
 
-/* 0x801E83C8, 0x801E81D8.
- * FAKEMATCH: tools/text_order.json moves the weak ~clEnemyItemInterface
- * (fn_801E89A0) from after the destructor to after the constructor. Here the
- * destructor's inline AIOwn<clEnemyItemInterface>::~AIOwn is its first user;
- * in the original it was the constructor (rtti_classes.md, "clEnemyThink"). */
+/* 0x801E83C8, 0x801E81D8. Under -sym on the weak ~clEnemyItemInterface and
+ * the AIOwn destructors are their headers' .text, after this file's
+ * (rtti_classes.md, "clEnemyThink"). */
 clEnemyThink::clEnemyThink(void *owner, int id, int character, int arg)
     : clItemBoxResponder(&position), clHitReaction() {
     driver.p = 0; tornado.p = 0; audio.p = 0; extra.p = 0;

@@ -1909,7 +1909,7 @@ config.libs = [
             Object(Matching, "game/fn_801DE15C.c"),
             Object(Matching, "game/fn_801DE1B0.cpp", extab_padding=b""),
             Object(Matching, "game/fn_801DE6E8.c"),
-            Object(Matching, "game/clEnemyThink.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
+            Object(Matching, "game/clEnemyThink.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
             Object(Matching, "game/dtor_801DC460.cpp", extab_padding=b"\x00\x00"),
             Object(Matching, "game/fn_801F6804.c"),
             Object(Matching, "game/fn_801F8E58.c"),
