@@ -82,7 +82,7 @@ static inline u8* BufPtr(s32 n) {
 /* Out-of-range descriptors fall back to slot 0. */
 #define SOCK(s) (&State.sock[(s) & -((u32)(s) <= 63)])
 
-static inline s32 CheckRange(u32 off, u32 len, u32 size) {
+static inline s32 CheckRange(u32 off, int len, u32 size) {
     if (off >= size || off + len > size) {
         return -1;
     }
