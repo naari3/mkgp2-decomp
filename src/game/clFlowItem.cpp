@@ -85,7 +85,9 @@ static const int choiceResources[3] = {0x1424, 0x1423, 0x1425};
 
 extern "C" {
 extern unsigned char g_playerData[];
-extern int g_characterId;
+/* s32 (long) in the original: the conversion into the int local gives
+ * RefillItem a fresh read that keeps the selection stores in order. */
+extern long g_characterId;
 extern unsigned char lbl_806D1264[3];
 extern ItemSelectInput *g_pInputState;
 extern RefillSingleton *lbl_806D1A88;
@@ -190,10 +192,7 @@ inline ItemGridState::~ItemGridState() {
 static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
 static inline RefillSprite *GroupSprite(void *group) { return ((RefillGroup *)group)->sprite; }
 static inline int RefillItem(int column, int row) {
-    /* fakematch (hand): the no-op (int) cast gives a fresh character read here,
-     * which keeps the selection stores in order (it used to be a volatile read).
-     * natural: read g_characterId directly. */
-    int character = (int)g_characterId;
+    int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
     if (column >= 10) return fn_8023D844(character, row);

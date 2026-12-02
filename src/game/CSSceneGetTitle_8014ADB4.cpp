@@ -442,7 +442,9 @@ int fn_80209A84(void);
 unsigned char fn_8023F714(void);
 void *fn_80271340(void *a, int b, void *c, void *d, int e);
 unsigned char has_title_changed(void);
-extern int g_ccClass;
+/* s32 (long) in the original: the conversion into the int local loads it
+ * straight into its callee-saved register. */
+extern long g_ccClass;
 extern int g_roundIndex;
 extern unsigned char lbl_806D17F0;
 extern unsigned char lbl_806D17F2;
@@ -1244,9 +1246,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     slot = RankSlot_GetByIndex(0);
     kart = slot->chr;
     f34 = slot->active;
-    /* fakematch (permuter): natural code is `cc = g_ccClass;`; the no-op cast
-     * makes CW load straight into the callee-saved register. */
-    cc = (int)g_ccClass;
+    cc = g_ccClass;
     cup = g_cupId;
     round = g_roundIndex;
     fn_801D5C88(g_playerData, cc);
