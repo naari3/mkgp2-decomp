@@ -66,7 +66,7 @@ struct MovementInit {
     CarElem elems[4];
     float wheelValues[4];
     InitVec v298, v2a4, v2b0;
-    unsigned char field2bc, field2bd, field2be, pad2bf;
+    unsigned char field2bc, airborne, landed, pad2bf;
     int field2c0, flagsL, flagsR, pad2cc, pad2d0;
     float field2d4, field2d8;
     unsigned char field2dc, pad2dd[3];

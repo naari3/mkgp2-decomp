@@ -120,7 +120,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     v1f8.Set(0.0f, 0.0f, 0.0f);
     MatrixIdentity(&matrix204);
     field244 = 0; field245 = 0; field246 = 0; field248 = 0; field24c = 1.0f; field250 = 0.0f;
-    field1c0 = 0.0f; field2be = 0;
+    field1c0 = 0.0f; landed = 0;
     v1a0.Set(0.0f, 1.0f, 0.0f);
     flags[0] = 1; wheelValues[0] = lbl_804963F8[1];
     flags[1] = 1; wheelValues[1] = lbl_804963F8[1];
@@ -128,7 +128,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     flags[3] = 1; wheelValues[3] = lbl_804963F8[7];
     v298.Set(0.0f, 0.0f, 0.0f);
     v2a4.Set(0.0f, 0.0f, 0.0f);
-    field2bc = 0; field2bd = 0;
+    field2bc = 0; airborne = 0;
     field2c0 = 1; flagsL = 1; flagsR = 1;
     field2d4 = 35.0f; field2d8 = 1.0f; field2dc = 0;
     field2e0 = 0.0f; spdScale = 1.0f; mueScale = 1.0f;

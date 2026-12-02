@@ -40,7 +40,7 @@ extern "C" void fn_8019C15C(MovementInit *k) {
     if (Terrain_GetGroundHeightWithPenetration(&k->pos, &height, &normal, &terrain, lbl_806D973C) == 1) {
         k->flagsL = terrain;
         k->flagsR = terrain;
-        if (k->field2bd == 0) {
+        if (k->airborne == 0) {
             float traction = Terrain_GetTractionFactor(k->flagsR);
             float tractionB = Terrain_GetTractionFactor(k->flagsL);
             tractionB = tractionB + traction;

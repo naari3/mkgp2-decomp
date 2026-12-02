@@ -117,19 +117,19 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     float yawTurn;
     float turn;
     float grip = lbl_806D96D4;
-    int airborne = 0;
+    int wheelsOff = 0;
     Scale((Vec3 &)k->v1ac, k->field1bc);
     k->field2dc = 0;
     if (k->field248 > 0) --k->field248;
-    if (k->flags[0] == 0) airborne = 1;
-    if (k->flags[1] == 0) ++airborne;
-    if (k->flags[2] == 0) ++airborne;
-    if (k->flags[3] == 0) ++airborne;
-    if (airborne == 4) k->field2bd = 1;
+    if (k->flags[0] == 0) wheelsOff = 1;
+    if (k->flags[1] == 0) ++wheelsOff;
+    if (k->flags[2] == 0) ++wheelsOff;
+    if (k->flags[3] == 0) ++wheelsOff;
+    if (wheelsOff == 4) k->airborne = 1;
     else {
-        if (k->field2bd == 1) k->field2be = 1;
-        else k->field2be = 0;
-        k->field2bd = 0;
+        if (k->airborne == 1) k->landed = 1;
+        else k->landed = 0;
+        k->airborne = 0;
     }
     float quantized = (float)QuantizeSteering(steering) / 32.0f;
     float absolute = SteeringMagnitude(quantized);
@@ -143,7 +143,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     k->pad1c4 = yawTurn;
     if (k->field30 == 1) k->pad1c4 = -k->pad1c4;
     Scale(k->v1f8, lbl_806D975C);
-    if (airborne != 4 && k->v2a4.y <= lbl_806D96D0) {
+    if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
         InitVec velocity = k->v17c;
         fn_8019EA8C(&velocity);
         InitVec forward(k->orientation.m[2][0], k->orientation.m[2][1], k->orientation.m[2][2]);
@@ -166,7 +166,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     }
     if (throttle > 0.0f) k->field14 = throttle;
     Copy(k->v170, k->v158);
-    if (airborne != 4 && k->v2a4.y <= lbl_806D96D0) {
+    if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
         float speed = k->field2d8 * (k->field21 == 0 ? k->field10 : -k->field10);
         Scale(k->v170, speed);
         float resistance = lbl_806D9764 * (lbl_806D96D4-grip);
@@ -182,7 +182,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     Copy(k->v164, k->v170);
     Scale(k->v164, k->spdScale);
     Sub(k->v164, k->v17c);
-    if (airborne != 4 && k->v2a4.y <= lbl_806D96D0) fn_8019ADF4(k, &k->v164);
+    if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) fn_8019ADF4(k, &k->v164);
     force = fn_8019EA08(&k->v164);
     float previousSpeed = fn_8019EA08(&k->v188);
     float drag = Param(k, 0x18);
@@ -235,7 +235,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         Scale(k->v164, k->field1d8);
         Add(k->v17c, k->v164);
     }
-    if (airborne != 4 && k->v2a4.y <= lbl_806D96D0) {
+    if (wheelsOff != 4 && k->v2a4.y <= lbl_806D96D0) {
         float current = fn_8019EA08(&k->v17c);
         float desiredSpeed = fn_8019EA08(&k->v170);
         k->field2fe = 1;
@@ -271,7 +271,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         float speed = fn_8019EA08(&velocity);
         if (angle > lbl_806D96D0 && speed > lbl_806D96D0) {
             float delta = (float)(lbl_806D96F8*(float)asin(speed/(brake/LUT_Cosine((float)(lbl_806D96F0*angle)))));
-            if (k->field2bd == 1 || k->v2a4.y > lbl_806D96D0) delta = lbl_806D96D0;
+            if (k->airborne == 1 || k->v2a4.y > lbl_806D96D0) delta = lbl_806D96D0;
             if (k->v2a4.y > lbl_806D96D0) delta += Abs(lbl_806D9784*yawTurn);
             k->field1d0 = k->yaw;
             if (k->pad1c4 > lbl_806D96D0) { k->yaw += delta; k->field1cc = delta; }
@@ -283,10 +283,10 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         if (k->v2a4.y < lbl_806D96D0) k->v2a4.y = lbl_806D96D0;
         k->v194.y = lbl_806D96D0;
     } else {
-        if (airborne != 4) k->field2bc = 0;
+        if (wheelsOff != 4) k->field2bc = 0;
         if (k->field2bc == 1 && k->v298.y >= k->orientation.m[3][1]) k->field2bc = 0;
     }
-    if (airborne != 0 && k->v2a4.y <= lbl_806D96D0) {
+    if (wheelsOff != 0 && k->v2a4.y <= lbl_806D96D0) {
         k->v194.y += lbl_806D978C;
         float magnitude = Abs(k->v194.y);
         if (magnitude > k->field2d4) k->v194.y *= k->field2d4 / magnitude;
@@ -305,7 +305,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     }
     Copy(k->v188, k->v17c);
     Scale(k->v188, Param(k, 0x60));
-    if (k->field2bd == 0) {
+    if (k->airborne == 0) {
         InitVec velocity(k->v17c.x, k->v17c.y, k->v17c.z);
         velocity.y = lbl_806D96D0;
         fn_8019EA8C(&velocity);
