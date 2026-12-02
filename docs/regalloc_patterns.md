@@ -4358,3 +4358,36 @@ same statements inside the TU do not, look for reads past the end of a
 table before blaming flags. The block-scope declaration is a fakematch
 unless the original source is known to have had one.
 
+## 139. A `bl` to an earlier function that `-inline auto` would swallow: look at how the callee is written before reaching for `dont_inline` (TransitionEffect_DrawCarRouletteOverlay)
+
+TransitionEffect.cpp is built with `-inline deferred,auto`. RenderPass calls
+DrawCarRouletteOverlay, defined just before it, with a real `bl`; written
+with the unit's inline helpers the callee is inlined into RenderPass.
+`#pragma dont_inline on` around it matched, as a fakematch.
+
+What decides it is the callee's own body before its inlines are expanded:
+
+| body of the callee | inlined into RenderPass |
+|---|---|
+| calls to inline helpers only (also with an extra pointer local, a function static, the projection calls written out, unused locals) | yes |
+| loop in the body, `for (int i...)` over `table[i]` through a per-vertex inline, no float locals | yes |
+| loop in the body `for (v = table; v != table + 16; ++v)` | yes |
+| loop in the body with `float ox = 0.0f, oy = 0.0f;` locals | no |
+| the look-at block written out (`Vec eye = ...; Vec up = ...; Vec target = ...;`) | no |
+
+So float or struct locals of the callee itself keep it out of line (the
+exact limit was not found). Among the forms that stay out of line the code
+of the callee still has to match:
+
+- `TransitionTextureVertex *v = table;` before the loop and `++v` in it
+  leaves `mr r4,r3` (v and the loop pointer are two registers);
+  `v = &table[i]` declared inside the loop matches.
+- `+ 0.0f` written as a literal is folded away; the target adds a zero
+  register twice, so the offset is a variable.
+- the look-at block written out puts eye/up/target on the stack in reverse
+  order (eye highest); the target has eye lowest, as an inline gives. That
+  block stays in the ScreenRotatedCamera inline.
+
+**Check**: `objdump -dr` of the caller for the `R_PPC_REL24` to the callee.
+A per-function byte diff is not enough: a swallowed extern function is
+still emitted, identical, and the literal renames of the unit shift.

@@ -1680,6 +1680,32 @@ piece of the port's C++ ABI bridge) and from typed members.
     Happened twice on 12-02 (EnemyItemTable, AIItemSlot: the rename of a
     function that shared the unit's name also rewrote the unit name).
     `python3 tools/check_units.py` finds it; land.sh runs it now.
+- Ninth round (n3 thread B, 12-02), marked fakematches:
+  - TransitionEffect_DrawCarRouletteOverlay: `#pragma dont_inline on`
+    removed. The vertex loop is written in the function body with float
+    locals for the offset (`float ox = 0.0f, oy = 0.0f;` and
+    `v = &table[i]` inside the loop) instead of the ScreenRouletteTableQuad
+    inline; `-inline deferred,auto` then no longer puts the function into
+    RenderPass. Whether the caller swallowed it has to be read from the
+    object (`bl` present in RenderPass), not from a diff total: the @N
+    renames shift and hide it. regalloc_patterns.md section 139.
+  - ItemAliasSprite::Draw (ItemAliasSpriteDraw.cpp): about 35 natural forms
+    tried, none matches. Target has `this` r31, primary colour r30, show
+    r29. Every natural form gives `this` r29 (colour r31/show r30, or with
+    the colour declared in the alias block show r31/colour r30, 84 bytes
+    off). Tried: `this->` directly, a local `self = this` in every
+    declaration order, an inline returning self, the whole body as an
+    inline taking self, the primary draw written out with a shared or a
+    block colour, `show = alias != 0`, `on` declared first. The fake
+    one-element loop stays.
+  - FlowPanel_SetPos / FlowPanel_Open (FlowKartPosition_private.h): the
+    text setter's temporary is copied Y word first, then X. Tried for the
+    position type: a plain member-wise `y = o.y; x = o.x` copy constructor
+    (MWCC merges it into one block copy, 140/148 bytes off), a
+    two-argument constructor in three spellings, a base holding x with y
+    in the derived struct, two member objects with their own copy
+    constructors, a float[2], passing x and y apart. None matches; the
+    icon's Y load without the volatile cast is 46 bytes off. Left as is.
 
 ### Who is on what (2026-12-01 15:12Z)
 
