@@ -1,6 +1,13 @@
-void *AssocTree_GetHeaderField4(void *tree)
+typedef struct AssocTree {
+    unsigned int count;
+    void *header;
+    unsigned char compare;
+    void **leftmost;
+} AssocTree;
+
+void **AssocTree_GetHeaderField4(AssocTree *tree)
 {
-    return (char *)tree + 4;
+    return &tree->header;
 }
 
 void *Allocator_Identity_VoidVoid(void *self)
@@ -8,12 +15,12 @@ void *Allocator_Identity_VoidVoid(void *self)
     return self;
 }
 
-void AssocTree_Init(char *tree, const unsigned char *flags)
+void AssocTree_Init(AssocTree *tree, const unsigned char *flags)
 {
-    *(unsigned int *)(tree + 0) = 0;
-    *(unsigned int *)(tree + 4) = 0;
-    tree[8] = *flags;
-    *(void **)(tree + 12) = tree + 4;
+    tree->count = 0;
+    tree->header = 0;
+    tree->compare = *flags;
+    tree->leftmost = &tree->header;
 }
 
 void Allocator_DestroyKey_Noop(void)
