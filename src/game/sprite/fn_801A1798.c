@@ -5660,7 +5660,10 @@ return 1;
 typedef struct SpriteVoiceRaceEntry_p18 {
 unsigned char present_p18, pad1[3];
 int kind_p18, rank_p18, state_p18;
-unsigned char pad10_p18[0x20];
+void *driver_p18;  /* 0x10: the entry's KartDriver */
+unsigned char pad14_p18[0x14];
+int f28_p18;  /* 0x28: a player index the voice code matches */
+unsigned char pad2C_p18[0x4];
 unsigned char active_p18;
 unsigned char participant_p18;
 signed char f32_p18, player_p18;
@@ -5669,7 +5672,8 @@ unsigned char pad35_p18[3];
 int id_p18;
 int character_p18;
 void *item_p18;
-unsigned char pad44_p18[0xC];
+void *kart_p18;  /* 0x44: a KartDriver (progress at 0x2AC) */
+unsigned char pad48_p18[0x8];
 int distance_p18;
 unsigned char pad54_p18[0xC];
 unsigned int f60_p18;
@@ -5786,7 +5790,7 @@ lbl_806D17D0_p18 = now_p18;
 return 1;
 }
 for (i_p18 = 0; i_p18 < 8; i_p18++) {
-if (*(int *)((char *)&g_raceEntryArray_p18[i_p18] + 0x28) == g_currentRaceEventPlayer_p18) {
+if (g_raceEntryArray_p18[i_p18].f28_p18 == g_currentRaceEventPlayer_p18) {
 if (RaceEvent_QueueTime_p18(g_voicePlayCountTable) < 3.0f) {
 if ((float)((now_p18 - lbl_806D17D8_p18) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f >= lbl_806D9828_p18) {
 RaceEvent_Push_p18((RaceEvent_Select_p18((&g_raceEntryArray_p18[g_currentRaceEventPlayer_p18])->character_p18, (&g_raceEntryArray_p18[g_currentRaceEventPlayer_p18])->id_p18)), -1, 0, 1) ;
@@ -5800,8 +5804,8 @@ return 1;
 }
 for (i_p18 = 0; i_p18 < 8; i_p18++) {
 if (g_raceEntryArray_p18[i_p18].state_p18 == 5 &&
-*(unsigned int *)((char *)&g_raceEntryArray_p18[i_p18] + 0x10) ==
-*(unsigned int *)((char *)&g_raceEntryArray_p18[g_currentRaceEventPlayer_p18] + 0x44)) {
+(unsigned int)g_raceEntryArray_p18[i_p18].driver_p18 ==
+(unsigned int)g_raceEntryArray_p18[g_currentRaceEventPlayer_p18].kart_p18) {
 if (RaceEvent_QueueTime_p18(g_voicePlayCountTable) < 3.0f) {
 RaceEvent_Push_p18((RaceEvent_Select_p18((&g_raceEntryArray_p18[g_currentRaceEventPlayer_p18])->character_p18, (&g_raceEntryArray_p18[g_currentRaceEventPlayer_p18])->id_p18)), -1, 0, 1) ;
 RaceEvent_Push_p18((0x24E), -1, 0, 1) ;
