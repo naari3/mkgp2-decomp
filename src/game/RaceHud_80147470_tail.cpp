@@ -662,6 +662,8 @@ public:
 };
 
 
+#include "src/game/RaceHud_80147470_tail_text.inc"
+
 extern "C" void fn_80147778(void) {
     lbl_8048EFB8[0] = 320.0f - lbl_80362620[0];
     lbl_8048EFB8[1] = 262.0f - lbl_80362620[1];
@@ -1100,23 +1102,20 @@ void clCSResultChallenge::Update() {
     this->t += lbl_806D7C38;
 }
 
-/* The last seven functions of the unit are generated deferred: every
- * definition below is queued and the queue is emptied last in, first out, so
- * they are written in reverse address order. This is what puts the ResTrio
- * destructor (inline, needed out of line by the exception table of the
- * HudResSet constructor) directly after that constructor and the two holder
- * destructors last, while ~clCSResultChallenge still inlines them. The same
- * order is what -inline deferred gives for a whole unit
- * (docs/notes/rtti_classes.md); here only this part of the file is known to
- * need it. */
+/* The last functions of the unit are generated deferred: every definition
+ * below is queued and the queue is emptied last in, first out, so they are
+ * written in reverse address order. This puts the ResTrio destructor and the
+ * inline HText constructor (both needed out of line by the HudResSet
+ * constructor) directly after that constructor, and the inline HudResHolder
+ * destructor right after the clCSResultChallenge constructor. The same order
+ * is what -inline deferred gives for a whole unit (docs/notes/rtti_classes.md),
+ * but that mode would also move the class name strings behind the model
+ * names in .rodata. The unit is built with -sym on: the two included files
+ * get .text sections of their own after the main file's, in the order they
+ * are first generated into (RaceHud_80147470_tail_text.inc first, since
+ * Delete is the first function of the unit). */
 #pragma defer_codegen on
-PtrHolder::~PtrHolder() throw() { delete p; }
-
-HudResHolder::~HudResHolder() throw() { delete p; }
-
-HText::HText() { TexMgr_Init(this); }
-
-void clCSResultChallenge::Delete() { delete this; }
+#include "src/game/RaceHud_80147470_tail_holders.inc"
 
 #pragma use_lmw_stmw on
 HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
