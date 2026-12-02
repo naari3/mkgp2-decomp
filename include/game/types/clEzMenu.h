@@ -50,6 +50,11 @@ struct clEzMenu : clSceneInterface {
     void fn_801F0E3C();
     void fn_801F0CBC();
 };
+
+/* Defined in this header (not the .cpp), as the original: with -sym on
+ * it goes to this header's .text section, after the .cpp's functions,
+ * while being generated first. */
+void clEzMenu::Destroy() { delete this; }
 PMF_TYPE(clEzMenuMethod, clEzMenu, void, ());
 typedef clEzMenuMethod MenuMethod801F;
 extern "C" {
