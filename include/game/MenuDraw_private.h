@@ -15,9 +15,9 @@ struct MenuOwnerView {
 extern "C" {
 extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
 extern Sprite *g_flowCoinSprite, *g_flowHintSpriteA, *g_flowHintSpriteB;
-extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
+extern Sprite *g_flowTimerDigitSprites[3], *g_flowTimerRingSprites[4];
 extern unsigned char g_screenFadeIn, g_screenFadeOut;
-extern signed char g_screenFadeLevel, lbl_806D181C, lbl_806D181D, g_flowHintVariant;
+extern signed char g_screenFadeLevel, g_flowTimerDigitStyle, g_flowTimerRingStyle, g_flowHintVariant;
 extern float g_screenFadeY, g_flowHintAlpha;
 void SprSlot_Create(int, int, int, int, int);
 void SprSlot_SetScale(float, float);
