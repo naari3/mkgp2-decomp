@@ -139,7 +139,7 @@ public:
 extern "C" {
 void fn_8011F994(int);
 void fn_8011FAB8();
-void fn_801F43F8(NamCamImage *);
+void NamCamImage_Draw(NamCamImage *);
 void fn_80121E10(ResCtrl *);
 void fn_8011FAFC(ResCtrl *, int);
 void *fn_801F8E58();

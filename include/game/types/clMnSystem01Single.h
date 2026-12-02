@@ -57,7 +57,7 @@ void fn_8020A7CC(FlowFaderI *t, int from, int to, short dur);
 FlowMgrInfo *fn_801FE404(void);
 void fn_801FE554(FlowMgrInfo *mgr, PlayerData *pd);
 SceneBase *fn_801FA024(void);
-SceneBase *fn_801F3914(int chara, int arg);
+SceneBase *clEzNamCam2_Create(int chara, int arg);
 SceneBase *fn_8015B6D0(void);
 void fn_8011FAB8(void);
 void fn_8011FAFC(ResCtrl *ctrl, int layer);
@@ -123,7 +123,7 @@ struct clMnSystem01Single : clSceneInterface {
             case 7:
                 if (fn_8020A788(fade.p) == 0xFF) {
                     fn_8020A7CC(fade.p, 0, 0, 1);
-                    task = fn_801F3914(chara, 0);
+                    task = clEzNamCam2_Create(chara, 0);
                 }
                 break;
             case 11:

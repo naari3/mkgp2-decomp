@@ -11,7 +11,7 @@
 #include "game/NamCamFlow_missing_private.h"
 
 /* Vertex texture coordinates and positions of the photo quad (written by
- * fn_801F43F8), and the photo position and scale. */
+ * NamCamImage_Draw), and the photo position and scale. */
 #pragma explicit_zero_data on
 /* FAKEMATCH: nine zero words at 0x804E529C, the size of this unit's three
  * weak counter tables (clCounterInterface, clFloatCounter, clIntCounter;
@@ -81,7 +81,7 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
     }
 }
 
-extern "C" void fn_801F43F8(NamCamImage *self) {
+extern "C" void NamCamImage_Draw(NamCamImage *self) {
     if (!self->ready) return;
     float width = lbl_80598A60.namCamOffsetX;
     float height = lbl_80598A60.namCamOffsetY;
@@ -237,13 +237,13 @@ clEzNamCam2::~clEzNamCam2() {
     fn_801F8E54();
 }
 
-extern "C" NamCamFlow *fn_801F3914(int player, int mode) {
+extern "C" NamCamFlow *clEzNamCam2_Create(int player, int mode) {
     return (NamCamFlow *)new clEzNamCam2(player, mode);
 }
 
 void clEzNamCam2::Destroy() { delete this; }
 
-extern "C" void fn_801F36D0(NamCamFlow *self) {
+extern "C" void NamCam_DrawLabels(NamCamFlow *self) {
     ResCtrl rc;
     int player = GetDisplayBufferIndex();
     int role = player;
@@ -275,7 +275,7 @@ extern "C" void fn_801F36D0(NamCamFlow *self) {
     fn_801F8A34(fn_801F8E58(), self->text, 1);
 }
 
-extern "C" void fn_801F32BC(NamCamFlow *self) {
+extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     int time;
     int id;
     NamCamPlayerInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -356,7 +356,7 @@ void clEzNamCamDebug::Draw() {
 void clEzNamCamDebug::Update() {}
 
 #pragma auto_inline off
-extern "C" void fn_801F3198(NamCamFlow *self) {
+extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
     ResCtrl rc;
     if (self->camera == 1) {
         fn_80121E10(&rc);
@@ -403,7 +403,7 @@ void clEzNamCam2::Update() {
         if (self->fade->Done()) self->state = 1;
         break;
     case 1:
-        fn_801F32BC(self);
+        NamCam_TickCountdown(self);
         break;
     case 2:
         sync = fn_801DAEC0();
@@ -442,8 +442,8 @@ void clEzNamCam2::Update() {
         break;
     }
     NamCamDrawBorders();
-    fn_801F36D0(self);
-    fn_801F3198(self);
+    NamCam_DrawLabels(self);
+    NamCam_DrawPrompt(self);
     if (self->state >= 0 && self->state <= 2) {
         capture = self->capture;
         if (!NamCamFlow_bss_806D1964) { NamCamFlow_bss_806D1960 = 0; NamCamFlow_bss_806D1964 = 1; }
@@ -489,7 +489,7 @@ void clEzNamCam2::Draw() {
     NamCamFlow *self = (NamCamFlow *)this;
     if (!self->finished) {
         fn_8011F994(0);
-        if (self->camera == 1) fn_801F43F8(self->capture->image.p);
+        if (self->camera == 1) NamCamImage_Draw(self->capture->image.p);
         fn_8011FAB8();
     }
 }

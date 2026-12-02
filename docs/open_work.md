@@ -116,7 +116,7 @@ build each unless noted:
 - KartItem_Tick `VF()`: a pointer-held slot is forwarded (one `lfs` short).
 - CarObject_HandleItemEffect: one cancel body for all three sites, 64
   combinations of wrapper depth: 99.41% at best.
-- NamCamFlow fn_801F32BC and ItemAliasSprite::Draw: same instructions, the
+- NamCamFlow NamCam_TickCountdown and ItemAliasSprite::Draw: same instructions, the
   receiver lands in the lowest saved register instead of r31. The receiver
   has to be coloured first: in the landed forms it is either a temporary
   that cannot be merged with `this` (loop cursor) or has one more neighbour
@@ -1101,8 +1101,8 @@ Tried without result this round:
     fn_8019EA8C after fn_8019EC18; no section layout fits both, so not
     header definitions alone.
   - NamCamFlow (12-02): beyond the first four holder destructors (generated
-    before everything, .text after fn_801F43F8), ScaleHolder's comes after
-    fn_801F32BC and ListHolder's and fn_801F4C7C after __ct__11clEzNamCam2Fii: pending
+    before everything, .text after NamCamImage_Draw), ScaleHolder's comes after
+    NamCam_TickCountdown and ListHolder's and fn_801F4C7C after __ct__11clEzNamCam2Fii: pending
     inlines flushed after their users, so the holder dtors were inline.
     Checked: `inline` on the six holder dtors (in the .cpp) gives exactly
     those two places, but the first four then follow the clEzNamCam2 ctor

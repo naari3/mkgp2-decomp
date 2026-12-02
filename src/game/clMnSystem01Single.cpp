@@ -180,7 +180,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new Flo
             case 7:
                 if (fn_8020A788(fade.p) == 0xFF) {
                     fn_8020A7CC(fade.p, 0, 0, 1);
-                    task = fn_801F3914(chara, 0);
+                    task = clEzNamCam2_Create(chara, 0);
                 }
                 break;
             case 11:

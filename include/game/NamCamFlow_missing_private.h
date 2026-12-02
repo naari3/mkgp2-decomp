@@ -60,9 +60,9 @@ extern float NamCamFlow_data_806D0014;
 void fn_801F6804(void *);
 void fn_801F6588(int);
 void fn_801F6790(void *);
-void fn_801F32BC(NamCamFlow *);
-void fn_801F36D0(NamCamFlow *);
-void fn_801F3198(NamCamFlow *);
+void NamCam_TickCountdown(NamCamFlow *);
+void NamCam_DrawLabels(NamCamFlow *);
+void NamCam_DrawPrompt(NamCamFlow *);
 }
 
 #endif
