@@ -380,7 +380,6 @@ static inline void SetupExitSprites(CourseFlow *self) {
 
 /* 801D0C30..801D1800 share an exception table in reverse function order. */
 
-struct CourseResource { short id; char pad02[18]; };
 #include "game/types/CourseData.h"
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;

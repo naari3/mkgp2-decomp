@@ -3599,13 +3599,6 @@ int rank;
 int coins;
 unsigned char extra;
 };
-struct CardCreateNames {
-const char *cc0[3];
-const char *cc1[3];
-const char *cc2[3];
-const char *character[13];
-int rank[16];
-};
 extern "C"{
 
 extern const float lbl_806D2D44;
@@ -5253,10 +5246,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct CardCheckStep_p21 {
-unsigned char (*fn)(void);
-unsigned char checkError;
-};
 struct ReadWritePage {
 unsigned char pad0[8];
 int blink;

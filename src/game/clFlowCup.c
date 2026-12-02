@@ -423,12 +423,6 @@ static inline int GetRound(clFlowCup *self) {
 #endif
 
 
-struct CupIconDef {
-    short anim;
-    short id;
-    float x;
-    float y;
-};
 
 
 

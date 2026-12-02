@@ -691,12 +691,6 @@ static inline InputState *input_state(void) {
     return state;
 }
 
-union RoundColor {
-    unsigned int rgba;
-    struct {
-        BITFIELDS2(unsigned int rgb:24, unsigned int a:8)
-    } c;
-};
 
 static inline void SetPos(Sprite *spr, float x, float y) {
     spr->x = x;
