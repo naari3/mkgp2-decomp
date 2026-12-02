@@ -1738,25 +1738,25 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D180C_p5;
-extern signed char lbl_806D1818_p5;
-extern unsigned char lbl_806D1819_p5;
+extern struct Sprite *lbl_806D180C;
+extern signed char lbl_806D1818;
+extern unsigned char lbl_806D1819;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
-extern void Sprite_SetAnimParam_p5(void *sprite_p5, int id_p5, int value_p5);
+extern void Sprite_SetAnimParam_p5(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
 void fn_8019FF6C(struct Sprite *, int);
-int fn_801B84B4(int value_p5) {
-void *sprite_p5 = lbl_806D180C_p5;
-if (sprite_p5 == 0) {
+int fn_801B84B4(int value) {
+void *sprite = lbl_806D180C;
+if (sprite == 0) {
 return 0;
 }
-if (lbl_806D1818_p5 != 1) {
+if (lbl_806D1818 != 1) {
 return 0;
 }
-Sprite_SetupAnim(sprite_p5, 0x167, 0, 0);
-Sprite_SetAnimParam_p5(lbl_806D180C_p5, 0x1D3E, value_p5);
-fn_801A0550(lbl_806D180C_p5);
-fn_8019FF6C(lbl_806D180C_p5, 1);
+Sprite_SetupAnim(sprite, 0x167, 0, 0);
+Sprite_SetAnimParam_p5(lbl_806D180C, 0x1D3E, value);
+fn_801A0550(lbl_806D180C);
+fn_8019FF6C(lbl_806D180C, 1);
 return 1;
 }
 #pragma cplusplus reset
@@ -1768,27 +1768,27 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D180C_p4;
-extern signed char lbl_806D1818_p4;
-extern unsigned char lbl_806D1819_p4;
+extern struct Sprite *lbl_806D180C;
+extern signed char lbl_806D1818;
+extern unsigned char lbl_806D1819;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
-extern void Sprite_SetAnimParam_p4(void *sprite_p4, int id_p4, int value_p4);
+extern void Sprite_SetAnimParam_p4(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
 void fn_8019FF6C(struct Sprite *, int);
 int fn_801B8434(void) {
-void *sprite_p4 = lbl_806D180C_p4;
-if (sprite_p4 == 0) {
+void *sprite = lbl_806D180C;
+if (sprite == 0) {
 return 0;
 }
-if (lbl_806D1818_p4 != 3) {
+if (lbl_806D1818 != 3) {
 return 0;
 }
-if (lbl_806D1819_p4) {
-Sprite_SetupAnim(sprite_p4, 0x39, 1, 0);
+if (lbl_806D1819) {
+Sprite_SetupAnim(sprite, 0x39, 1, 0);
 } else {
-Sprite_SetupAnim(sprite_p4, 0x37, 1, 0);
+Sprite_SetupAnim(sprite, 0x37, 1, 0);
 }
-lbl_806D1818_p4 = 4;
+lbl_806D1818 = 4;
 return 1;
 }
 #pragma cplusplus reset
@@ -1800,26 +1800,26 @@ return 1;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
-extern struct Sprite *lbl_806D180C_p3;
-extern signed char lbl_806D1818_p3;
-extern unsigned char lbl_806D1819_p3;
+extern struct Sprite *lbl_806D180C;
+extern signed char lbl_806D1818;
+extern unsigned char lbl_806D1819;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
-extern void Sprite_SetAnimParam_p3(void *sprite_p3, int id_p3, int value_p3);
+extern void Sprite_SetAnimParam_p3(void *sprite, int id, int value);
 void fn_801A0550(struct Sprite *);
 void fn_8019FF6C(struct Sprite *, int);
-int fn_801B8398(int value_p3) {
-void *sprite_p3 = lbl_806D180C_p3;
-if (sprite_p3 == 0) {
+int fn_801B8398(int value) {
+void *sprite = lbl_806D180C;
+if (sprite == 0) {
 return 0;
 }
-if (lbl_806D1818_p3 <= 1) {
-Sprite_SetupAnim(sprite_p3, 0x1B, 0, 0);
-Sprite_SetAnimParam_p3(lbl_806D180C_p3, 0x1D3E, value_p3);
-fn_801A0550(lbl_806D180C_p3);
+if (lbl_806D1818 <= 1) {
+Sprite_SetupAnim(sprite, 0x1B, 0, 0);
+Sprite_SetAnimParam_p3(lbl_806D180C, 0x1D3E, value);
+fn_801A0550(lbl_806D180C);
 } else {
-Sprite_SetupAnim(sprite_p3, 0x13, 1, 0);
+Sprite_SetupAnim(sprite, 0x13, 1, 0);
 }
-lbl_806D1818_p3 = 4;
+lbl_806D1818 = 4;
 return 1;
 }
 #pragma cplusplus reset
