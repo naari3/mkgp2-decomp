@@ -35,27 +35,8 @@ extern unsigned char lbl_806D813C[5];
  */
 #pragma cplusplus on
 
-struct TextObjB {
-    char pad0[0x20];
-    unsigned int color;
-    char pad24[0x230 - 0x24];
-};
 
-struct TextPairB {
-    TextObjB top;
-    TextObjB bottom;
-};
 
-struct TextPanelB {
-    void *vt;
-    unsigned char done;
-    char pad5[3];
-    void *sprite;
-    TextPairB *text;
-    int state;
-    int timer;
-    float alpha;
-};
 
 
 struct ResCtrl {
@@ -106,19 +87,6 @@ public:
     virtual void End();
 };
 
-struct CreditPanel {
-    void *vt;
-    int f4;
-    int state;
-    float alpha;
-    char pad10[4];
-    int timer;
-    int duration;
-    unsigned char on;
-    char pad1D[3];
-    int credits;
-    void *sprite;
-};
 
 struct ObjListSet;
 
@@ -201,27 +169,8 @@ union ColWord {
     } f;
 };
 
-struct TextObj {
-    char pad0[0x20];
-    unsigned int color;
-    char pad24[0x230 - 0x24];
-};
 
-struct TextPair {
-    TextObj top;
-    TextObj bottom;
-};
 
-struct TextPanel {
-    void *vt;
-    unsigned char done;
-    char pad5[3];
-    void *sprite;
-    struct TextPair *text;
-    int state;
-    int timer;
-    float alpha;
-};
 
 
 class VObjC {
@@ -252,18 +201,10 @@ struct LNode;
 #include "game/types/ListHead.h"
 
 
-struct QuadFade {
-    char pad0[0xC];
-    float alpha;
-    unsigned char on;
-};
 
 
 #include "game/types/VObj.h"
 
-struct Base {
-    void *vt;
-};
 
 
 struct StateObj {
@@ -1972,17 +1913,17 @@ public:
     virtual void Draw();
     virtual unsigned char IsDone();
     clCSPartsRanking() {
-        f4 = 0;
-        f8 = 0.0f;
-        f10 = 0;
-        fC = 0.0f;
+        state = 0;
+        t = 0.0f;
+        started = 0;
+        alpha = 0.0f;
         cup = g_cupId;
         DrawManager_GetOrCreate();
     }
-    int f4;
-    float f8;
-    float fC;
-    unsigned char f10;
+    int state;
+    float t;
+    float alpha;
+    unsigned char started;
     int cup;
 };
 
@@ -1995,12 +1936,12 @@ public:
     virtual unsigned char IsDone();
     clCSPartsTitle(int arg, unsigned char flag) {
         lang = Backup_GetRegion();
-        f8 = 0;
-        fC = 0.0f;
+        state = 0;
+        alpha = 0.0f;
         f10 = flag;
-        f14 = 0;
-        f18 = arg;
-        f1C = 0;
+        timer = 0;
+        duration = arg;
+        on = 0;
         credits = CreditMgr_GetCreditCount(0);
         if (lang == 0) {
             sprite = new SceneSprite(0x138, 1, 0);
@@ -2014,12 +1955,12 @@ public:
         Update();
     }
     int lang;
-    int f8;
-    float fC;
+    int state;
+    float alpha;
     unsigned char f10;
-    int f14;
-    int f18;
-    unsigned char f1C;
+    int timer;
+    int duration;
+    unsigned char on;
     int credits;
     SceneSprite *sprite;
 };
@@ -2095,7 +2036,9 @@ public:
 struct TextManager {
     char pad0[0x18];
     int visible;
-    char pad1C[0x230 - 0x1C];
+    char pad1C[4];
+    unsigned int color;
+    char pad24[0x230 - 0x24];
     TextManager();
     ~TextManager();
 };
@@ -2370,15 +2313,6 @@ static inline void GXTexCoord2f32(float s, float t) {
 
 
 
-struct TaPanel {
-    void *vt;
-    int state;
-    float t;
-    float alpha;
-    unsigned char started;
-    char pad11[3];
-    int course;
-};
 
 struct TaEntry {
     unsigned short name[6];
@@ -3230,9 +3164,8 @@ inline int clCSPartsKart::Respond(float *a, float *b, float *c) {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline clCSPartsKart::~clCSPartsKart() {
-    Base *self = (Base *)this;
-    VisualEffectHolder_Dtor(((void **)self)[4], 1);
-    KartDriver_Dtor(((void **)self)[3], 1);
+    VisualEffectHolder_Dtor(effect, 1);
+    KartDriver_Dtor(robj, 1);
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
@@ -3835,26 +3768,23 @@ inline void clCSPartsNamco::Release() {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline void clCSPartsRanking::Draw() {
-    QuadFade *self = (QuadFade *)this;
-    if (self->on) {
+    if (started) {
         SpriteHandle_DrawSingleLayer(0);
-        if (self->alpha > 0.0f) {
-            DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
+        if (alpha > 0.0f) {
+            DrawColoredQuad(0, 0, 0, (int)(255.0f * alpha), 0.0f, 0.0f, 640.0f, 480.0f);
         }
     }
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline unsigned char clCSPartsRanking::IsDone() {
-    StateObj *o = (StateObj *)this;
-    return o->state == 9;
+    return state == 9;
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline void clCSPartsRanking::Update() {
-    TaPanel *self = (TaPanel *)this;
     float fade;
-    float t;
+    float now;
     int i;
     const char *name;
     void *db;
@@ -3866,20 +3796,20 @@ inline void clCSPartsRanking::Update() {
     int idR;
     float time;
     TaEntry *e;
-    if (self->state == 9) {
+    if (state == 9) {
         return;
     }
-    course = self->course - 1;
+    course = cup - 1;
     db = SINGLETON_INSTANCE(lbl_806D10A0);
     x0 = 0.0f;
     x1 = x0;
-    if (self->t < 30.0f) {
-        x0 = -640.0f + 640.0f * (self->t / 30.0f);
-        x1 = 640.0f - 640.0f * (self->t / 30.0f);
+    if (t < 30.0f) {
+        x0 = -640.0f + 640.0f * (t / 30.0f);
+        x1 = 640.0f - 640.0f * (t / 30.0f);
     }
     idL = -1;
     idR = -1;
-    switch (self->course) {
+    switch (cup) {
     case 1:
         sx = 244.0f;
         idL = 0x1D62;
@@ -3931,8 +3861,8 @@ inline void clCSPartsRanking::Update() {
     Draw2D_Sprite(0, 101.0f + x1, 337.0f, 0x75C, 0);
     Draw2D_Sprite(0, 101.0f + x1, 394.0f, 0x75D, 0);
 
-    time = TaRecord_GetTime_Indexed(0, 1, self->course, 0, 0);
-    e = TaRecord_GetEntry_Indexed(0, 1, self->course, 0, 0);
+    time = TaRecord_GetTime_Indexed(0, 1, cup, 0, 0);
+    e = TaRecord_GetEntry_Indexed(0, 1, cup, 0, 0);
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 180.0f);
     Draw2D_Sprite(0, 209.0f + x1, 177.0f, Chara_GetIconId(e->chr), 0);
     for (i = 0; i < 8; i++) {
@@ -3956,8 +3886,8 @@ inline void clCSPartsRanking::Update() {
     }
     TaDrawTitle(db, e, 422.0f + x1, 240.0f);
 
-    time = TaRecord_GetTime_Indexed(0, 1, self->course, 1, 0);
-    e = TaRecord_GetEntry_Indexed(0, 1, self->course, 1, 0);
+    time = TaRecord_GetTime_Indexed(0, 1, cup, 1, 0);
+    e = TaRecord_GetEntry_Indexed(0, 1, cup, 1, 0);
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 360.0f);
     Draw2D_Sprite(0, 209.0f + x1, 357.0f, Chara_GetIconId(e->chr), 0);
     for (i = 0; i < 8; i++) {
@@ -3965,8 +3895,8 @@ inline void clCSPartsRanking::Update() {
     }
     TaDrawTitle(db, e, 422.0f + x1, 364.0f);
 
-    time = TaRecord_GetTime_Indexed(0, 1, self->course, 1, 1);
-    e = TaRecord_GetEntry_Indexed(0, 1, self->course, 1, 1);
+    time = TaRecord_GetTime_Indexed(0, 1, cup, 1, 1);
+    e = TaRecord_GetEntry_Indexed(0, 1, cup, 1, 1);
     Draw2D_WTextF1(0, e->name, 68.0f + x1, 416.0f);
     Draw2D_Sprite(0, 209.0f + x1, 412.0f, Chara_GetIconId(e->chr), 0);
     for (i = 0; i < 8; i++) {
@@ -3974,26 +3904,25 @@ inline void clCSPartsRanking::Update() {
     }
     TaDrawTitle(db, e, 422.0f + x1, 420.0f);
 
-    if (!self->started) {
-        self->started = 1;
+    if (!started) {
+        started = 1;
     }
     fade = lbl_806D8060;
-    t = self->t;
-    if (t < fade) {
-        self->alpha = Saturate_Double(1.0f - t / fade, 0.0f, 1.0f);
-    } else if (t > 300.0f - fade) {
-        self->alpha = Saturate_Double((t - (300.0f - fade)) / fade, 0.0f, 1.0f);
+    now = t;
+    if (now < fade) {
+        alpha = Saturate_Double(1.0f - now / fade, 0.0f, 1.0f);
+    } else if (now > 300.0f - fade) {
+        alpha = Saturate_Double((now - (300.0f - fade)) / fade, 0.0f, 1.0f);
     } else {
-        self->alpha = 0.0f;
+        alpha = 0.0f;
     }
-    if ((self->t += 1.0f) >= 300.0f) {
-        self->state = 9;
+    if ((t += 1.0f) >= 300.0f) {
+        state = 9;
     }
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline clCSPartsRanking::~clCSPartsRanking() {
-    Base *self = (Base *)this;
     delete lbl_806D10AC;
     lbl_806D10AC = 0;
     SpriteHandle_ResetAll();
@@ -4007,12 +3936,11 @@ inline void clCSPartsRanking::Release() {
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline void clCSPartsTitle::Draw() {
-    CreditPanel *self = (CreditPanel *)this;
-    if (self->on) {
-        if (self->sprite != 0) {
-            SpriteAnim_Draw(self->sprite);
+    if (on) {
+        if (sprite != 0) {
+            SpriteAnim_Draw(sprite);
         }
-        if (self->f4 != 0) {
+        if (lang != 0) {
             ResCtrl c;
             float w, h;
             w = lbl_806D7F58[0];
@@ -4027,23 +3955,21 @@ inline void clCSPartsTitle::Draw() {
         SpriteHandle_DrawAllLayersThunk2();
         SprSlot_ClearAll();
         SpriteHandle_DrawSingleLayer(0);
-        if (self->alpha > 0.0f) {
-            DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
+        if (alpha > 0.0f) {
+            DrawColoredQuad(0, 0, 0, (int)(255.0f * alpha), 0.0f, 0.0f, 640.0f, 480.0f);
         }
     }
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline unsigned char clCSPartsTitle::IsDone() {
-    StateObj *o = (StateObj *)this;
-    return o->state8 == 9;
+    return state == 9;
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
 inline clCSPartsTitle::~clCSPartsTitle() {
-    Base *self = (Base *)this;
-    if (((void **)self)[9] != 0) {
-        Sprite_Destroy(((void **)self)[9], 1);
+    if (sprite != 0) {
+        Sprite_Destroy(sprite, 1);
     }
     SpriteHandle_ResetAll();
 }
@@ -4838,30 +4764,29 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 void clCSPartsRogo2::Update() {
-    TextPanel *self = (TextPanel *)this;
     SprSlot_ClearAll();
-    if (self->sprite != 0) {
-        if (!Sprite_AdvanceAnim(self->sprite, 0.0165f)) {
-            Sprite_Destroy(self->sprite, 1);
-            self->sprite = 0;
-            self->done = 1;
+    if (sprite != 0) {
+        if (!Sprite_AdvanceAnim(sprite, 0.0165f)) {
+            Sprite_Destroy(sprite, 1);
+            sprite = 0;
+            done = 1;
         }
     }
-    self->timer++;
-    switch (self->state) {
+    timer++;
+    switch (state) {
     case 0:
-        self->alpha += 0.016666668f;
-        if (1.0f < self->alpha) {
-            self->alpha = 1.0f;
+        alpha += 0.016666668f;
+        if (1.0f < alpha) {
+            alpha = 1.0f;
         }
         break;
     case 1:
         break;
     case 2:
-        if (self->timer > 180) {
-            self->alpha = self->alpha - 0.016666668f;
-            if (self->alpha < 0.0f) {
-                self->alpha = 0.0f;
+        if (timer > 180) {
+            alpha = alpha - 0.016666668f;
+            if (alpha < 0.0f) {
+                alpha = 0.0f;
             }
         }
         break;
@@ -4870,27 +4795,26 @@ void clCSPartsRogo2::Update() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 void clCSPartsRogo2::Draw() {
-    TextPanelB *self = (TextPanelB *)this;
     float a;
-    if (self->sprite != 0) {
-        SpriteAnim_Draw(self->sprite);
+    if (sprite != 0) {
+        SpriteAnim_Draw(sprite);
     }
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
-    if (0.0f < (a = self->alpha)) {
+    if (0.0f < (a = alpha)) {
         unsigned int col;
         void *r;
-        TexMgr_SetPos(&self->text->top, 153.0f, 416.0f);
-        TexMgr_SetScale(&self->text->top, 1.0f, 1.0f);
+        TexMgr_SetPos(&text[0], 153.0f, 416.0f);
+        TexMgr_SetScale(&text[0], 1.0f, 1.0f);
         col = 0xFFFFFF00 | ((int)(255.0f * a) & 0xFF);
-        self->text->top.color = col;
+        text[0].color = col;
         r = TextRenderer_GetInstance();
-        TextRenderer_Draw(r, &self->text->top, 0);
-        TexMgr_SetPos(&self->text->bottom, 153.0f, 442.0f);
-        TexMgr_SetScale(&self->text->bottom, 1.0f, 1.0f);
-        self->text->bottom.color = col;
+        TextRenderer_Draw(r, &text[0], 0);
+        TexMgr_SetPos(&text[1], 153.0f, 442.0f);
+        TexMgr_SetScale(&text[1], 1.0f, 1.0f);
+        text[1].color = col;
         r = TextRenderer_GetInstance();
-        TextRenderer_Draw(r, &self->text->bottom, 0);
+        TextRenderer_Draw(r, &text[1], 0);
     }
     SpriteHandle_DrawSingleLayer(0);
 }
@@ -4902,12 +4826,11 @@ void clCSPartsRogo2::Release() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 clCSPartsRogo2::~clCSPartsRogo2() {
-    Base *self = (Base *)this;
-    if (((void **)self)[2] != 0) {
-        Sprite_Destroy(((void **)self)[2], 1);
+    if (sprite != 0) {
+        Sprite_Destroy(sprite, 1);
     }
-    delete[] (TextManager *)((void **)self)[3];
-    ((void **)self)[3] = 0;
+    delete[] text;
+    text = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     fn_8002CFB8(0, 0, 0, 0);
@@ -4915,8 +4838,7 @@ clCSPartsRogo2::~clCSPartsRogo2() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 unsigned char clCSPartsRogo2::IsDone() {
-    unsigned char *o = (unsigned char *)this;
-    return o[4];
+    return done;
 }
 #pragma use_lmw_stmw off
 #pragma auto_inline on
@@ -5187,38 +5109,37 @@ clCSSceneAttract::~clCSSceneAttract() {
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 void clCSPartsTitle::Update() {
-    CreditPanel *self = (CreditPanel *)this;
     float fade;
     int prev;
     int start;
 
-    if (self->state == 9) {
+    if (state == 9) {
         return;
     }
-    if (!self->on) {
-        self->on = 1;
+    if (!on) {
+        on = 1;
     }
-    if (self->sprite != 0) {
-        Sprite_AdvanceAnim(self->sprite, 0.0165f);
+    if (sprite != 0) {
+        Sprite_AdvanceAnim(sprite, 0.0165f);
     }
-    prev = self->credits;
-    self->credits = CreditMgr_GetCreditCount(0);
-    if (self->credits != prev) {
-        self->timer = 0;
+    prev = credits;
+    credits = CreditMgr_GetCreditCount(0);
+    if (credits != prev) {
+        timer = 0;
     }
-    self->timer++;
+    timer++;
     fade = lbl_806D8060;
-    if (self->alpha && self->timer < (int)fade) {
-        self->alpha = Saturate_Double(1.0f - self->timer / fade, 0.0f, 1.0f);
+    if (alpha && timer < (int)fade) {
+        alpha = Saturate_Double(1.0f - timer / fade, 0.0f, 1.0f);
     }
-    start = self->duration - (int)fade;
-    if (self->timer > start) {
-        self->alpha = Saturate_Double((self->timer - start) / fade, 0.0f, 1.0f);
+    start = duration - (int)fade;
+    if (timer > start) {
+        alpha = Saturate_Double((timer - start) / fade, 0.0f, 1.0f);
     } else {
-        self->alpha = 0.0f;
+        alpha = 0.0f;
     }
-    if (self->timer >= self->duration) {
-        self->state = 9;
+    if (timer >= duration) {
+        state = 9;
     }
 }
 #pragma use_lmw_stmw off
