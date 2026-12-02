@@ -595,10 +595,10 @@
     "@78": "@eti_80020DB0"
   },
   "src/util/bitpack.c": {
-    "extab_bitpack_write_field": "@etb_80008F24",
-    "extab_bitpack_init": "@etb_80008F2C",
-    "extabindex_bitpack_write_field": "@eti_80021A4C",
-    "extabindex_bitpack_init": "@eti_80021A58"
+    "@56": "@etb_80008F24",
+    "@57": "@eti_80021A4C",
+    "@82": "@etb_80008F2C",
+    "@83": "@eti_80021A58"
   },
   "src/game/PathCursor_ResetToPath.c": {
     "@11": "@etb_800066C8",
@@ -641,10 +641,12 @@
     "extabindex_Object_SetColorAlphaOnly": "@eti_8001F628"
   },
   "src/game/ISESlot_Lifecycle.c": {
-    "extab_ISESlot_Init": "@etb_800068B8",
-    "extab_ISESlot_Dtor": "@etb_800068C0",
-    "extabindex_ISESlot_Init": "@eti_80020180",
-    "extabindex_ISESlot_Dtor": "@eti_8002018C"
+    "@13": "@etb_800068B8",
+    "@14": "@eti_80020180",
+    "@29": "@etb_800068C0",
+    "@30": "@eti_8002018C",
+    "@44": "@etb_800068C8",
+    "@45": "@eti_80020198"
   },
   "src/game/SeqMenuScene.c": {
     "@58": "lbl_806D22C0",
@@ -2051,8 +2053,12 @@
     "extabindex_EggItem_Dispatch_3B3C": "@eti_80023DF8"
   },
   "src/game/GabyouTripleChild.c": {
-    "extab_GabyouTripleChild_Update": "@etb_8000B6B4",
-    "extabindex_GabyouTripleChild_Update": "@eti_80023F24"
+    "@34": "@etb_8000B6A4",
+    "@35": "@eti_80023F0C",
+    "@99": "@etb_8000B6AC",
+    "@100": "@eti_80023F18",
+    "@153": "@etb_8000B6B4",
+    "@154": "@eti_80023F24"
   },
   "src/game/TaruItem_OnGroundDriftTick_25.c": {
     "extab_TaruItem_OnGroundDriftTick_25": "@etb_8000B5C4",

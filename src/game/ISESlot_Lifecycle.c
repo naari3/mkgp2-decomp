@@ -28,8 +28,8 @@
  *   +0x20 void* resolved race context slot (mode 6 only)
  *   size 0x24
  *
- * CW 1.3.2, -Cpp_exceptions on (extab pair auto-emitted for Init:
- * 0x280A0000 r27-r31, Dtor: 0x10080000 r30-r31), -use_lmw_stmw on
+ * CW 1.3.2, -Cpp_exceptions on (extab entries for Init: 0x280A0000
+ * r27-r31, Dtor: 0x10080000 r30-r31, Toggle), -use_lmw_stmw on
  * (Init prologue uses stmw r27/lmw r27).
  */
 
@@ -56,22 +56,6 @@ extern void MemoryManager_TimedFree(void *);
 void *ISESlot_Dtor(ISESlot *self, short freeFlag);
 typedef struct CoinJumpFlasher_Partial CoinJumpFlasher_Partial;
 void CoinJumpFlasher_Toggle(CoinJumpFlasher_Partial *self);
-
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_ISESlot_Dtor[8] = {
-    0x10, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_CoinJumpFlasher_Toggle[8] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ISESlot_Dtor = {
-    (void *)&ISESlot_Dtor, 0x00000084, (void *)extab_ISESlot_Dtor
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CoinJumpFlasher_Toggle = {
-    (void *)&CoinJumpFlasher_Toggle, 0x00000058, (void *)extab_CoinJumpFlasher_Toggle
-};
 
 /* Literal zero is externalized to lbl_806D26C8 by postprocess_sdata2. */
 int ISESlot_Init(ISESlot *self, int a, int mode, int b, int type) {
@@ -101,7 +85,7 @@ int ISESlot_Init(ISESlot *self, int a, int mode, int b, int type) {
     return 1;
 }
 
-#pragma exceptions off
+#pragma exceptions on
 void *ISESlot_Dtor(ISESlot *self, short freeFlag) {
     if (self != 0) {
         if (self->active != 0) {
@@ -139,7 +123,7 @@ struct CoinJumpFlasher_Partial {
 
 extern void FinalLapCoinJump_SetEnable(void *coinSystem, int enabled);
 
-#pragma exceptions off
+#pragma exceptions on
 void CoinJumpFlasher_Toggle(CoinJumpFlasher_Partial *self) {
     if (self->armed != 0) {
         if (self->togglePhase == 1) {

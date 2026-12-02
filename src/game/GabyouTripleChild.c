@@ -173,26 +173,9 @@ static inline void Mtx44_TransformVec3_ByValue(Vec3 *out, const Mtx44 m, Vec3 in
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 
-/* Manual exception metadata for Update (compiled with exceptions off).
- * postprocess_extab_user.py renames .extab_user/.extabindex_user sections
- * and symbols after compilation. Emit order (the natural one, no extab_order entry):
- * TickHitResolve (CW auto) -> TickActive (CW auto) -> Update (manual). */
+/* Extab entries in source order: TickHitResolve, TickActive, Update. */
 void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub *sub);
 void GabyouTripleChild_Update(GabyouTripleChild *self);
-
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_GabyouTripleChild_Update[8] = {
-    0x10, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct {
-    void *fn;
-    unsigned int fn_size;
-    void *extab;
-} extabindex_GabyouTripleChild_Update = {
-    (void *)&GabyouTripleChild_Update, 0x000003D4, (void *)extab_GabyouTripleChild_Update
-};
 
 void GabyouTripleChild_TickHitResolve(GabyouTripleChild *self, GabyouTripleChildSub *sub)
 {
@@ -475,7 +458,7 @@ void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub 
     }
 }
 
-#pragma exceptions off
+#pragma exceptions on
 void GabyouTripleChild_Update(GabyouTripleChild *self)
 {
     GabyouTripleChildSub *sub;
