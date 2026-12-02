@@ -212,7 +212,7 @@ public:
     ResCtrl resource;            /* 0x24 */
     int result;                  /* 0x7C */
     SpriteAnimHandle *groups[5]; /* 0x80: three reels, frame, prompt */
-    int sprite;                  /* 0x94 */
+    int sprite[1];               /* 0x94 */
     TexMgr *textures[3][4];      /* 0x98 */
     int unlocked[5];             /* 0xC8 */
     RandomState *random[3];      /* 0xDC */
@@ -291,7 +291,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     local.x = lbl_806D9DE4;
     local.y = lbl_806D9E0C;
     local.z = lbl_806D9DC0;
-    sprite = SpriteHandle_CreateDefault(&local, 5);
+    sprite[0] = SpriteHandle_CreateDefault(&local, 5);
     if ((character = g_characterId) < 0 || character >= 13) character = 0;
     {
         PlayerData *pd = &g_playerData;
@@ -374,7 +374,7 @@ clFlowRoulette::~clFlowRoulette()
             groups[i] = 0;
         }
     }
-    for (int i = 0; i < 1; ++i) SpriteHandle_Destroy((&sprite)[i]);
+    for (int i = 0; i < 1; ++i) SpriteHandle_Destroy(sprite[i]);
     for (int i = 0; i < 3; ++i) {
         if (random[i]) {
             delete random[i];
@@ -393,8 +393,8 @@ int clFlowRoulette::Update() {
     ++self->ticks;
     if (self->intro <= 15) {
         if (++self->intro >= 9) {
-            SpriteHandle_SetActiveFlag(self->sprite, 1);
-            SpriteHandle_SetCornerAlpha(self->sprite, (int)(lbl_806D9DBC * (((float)self->intro - lbl_806D9DD0) / lbl_806D9DD4)));
+            SpriteHandle_SetActiveFlag(self->sprite[0], 1);
+            SpriteHandle_SetCornerAlpha(self->sprite[0], (int)(lbl_806D9DBC * (((float)self->intro - lbl_806D9DD0) / lbl_806D9DD4)));
         } else {
             float alpha, y;
             UI_PlaySeDecide();
@@ -414,7 +414,7 @@ int clFlowRoulette::Update() {
                 SpriteGroup_CreateOrInit(&self->groups[4], &clFlowItemSelect_Update_data_806CFE18, 1, lbl_806D9DE4, lbl_806D9DE8);
                 self->groups[4]->sprite->layer = 6;
             }
-            SpriteHandle_SetCornerAlpha(self->sprite, 255);
+            SpriteHandle_SetCornerAlpha(self->sprite[0], 255);
             self->timeLeft = lbl_806D9DEC;
             fn_801699D8(0, 1);
         }
@@ -447,7 +447,7 @@ int clFlowRoulette::Update() {
     for (i = 0, animCursor = self; i < 5; ++i, animCursor = (clFlowRoulette *)((char *)animCursor + 4)) {
         if (animCursor->groups[0]) Sprite_AdvanceAnim(animCursor->groups[0]->sprite, lbl_806D9DF0);
     }
-    SpriteHandle_RecomputeCull(self->sprite);
+    SpriteHandle_RecomputeCull(self->sprite[0]);
     fn_8023CDA8(self->child.payload);
     if (self->stage <= 1) {
         self->timeLeft -= lbl_806D9DF4;
@@ -523,7 +523,7 @@ int clFlowRoulette::Decide() {
             self->textures[1][2]->color=0xFFFFFFFF;
             self->textures[1][3]->color=0xFFFFFFFF;
             SpriteAnimParamBlock_Reload(self->groups[3],0x45);
-            SpriteHandle_SetCornerAlpha(self->sprite,0);
+            SpriteHandle_SetCornerAlpha(self->sprite[0],0);
         } else if(self->countdown==0) {
             fn_801699D8(0,0);
             if(g_gameMode==0) self->result=37;
