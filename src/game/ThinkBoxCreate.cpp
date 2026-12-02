@@ -364,86 +364,92 @@ if (box_p16.p_p16) { MemoryManager_TimedFree_p16(box_p16.p_p16); box_p16.p_p16 =
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-typedef struct AIPairRecord_p15 {
-int kartId_p15;
-void *driver_p15;
-void *field08_p15;
-int waypoint_p15;
-int nearestKart_p15;
-void *nearestDriver_p15;
-float distanceSquared_p15;
-int catchupTimer_p15;
-float catchupDistanceSq_p15;
-int avoidState_p15;
-int avoidTimer_p15;
-int playerDistance_p15;
-int inSpeedRange_p15;
-float speedBonus_p15;
-} AIPairRecord_p15;
-class AIOwnedController_p15 {
+typedef struct AIPairRecord {
+    int kartId;
+    void *driver;
+    void *field08;
+    int waypoint;
+    int nearestKart;
+    void *nearestDriver;
+    float distanceSquared;
+    int catchupTimer;
+    float catchupDistanceSq;
+    int avoidState;
+    int avoidTimer;
+    int playerDistance;
+    int inSpeedRange;
+    float speedBonus;
+} AIPairRecord;
+class AIOwnedController {
 public:
-virtual void v8_p15();
-virtual ~AIOwnedController_p15();
+    virtual void v8();
+    virtual ~AIOwnedController();
 };
-struct AISystemOwner_p15 { void *storage_p15; };
-extern "C"{
-extern AIOwnedController_p15 *Read_U32_p15[8];
-extern AIPairRecord_p15 lbl_806793D8_p15[8];
-extern const float lbl_806DA3F4_p15;
-extern void *lbl_806D1928_p15;
-extern void *g_pathSystem_p15;
-void fn_801DE7DC_p15();
-void fn_801DB928_p15();
-void fn_801DC630_p15();
-void fn_801DC5C0_p15();
-void fn_801DE15C_p15();
-void fn_801DE6E8_p15();
-void fn_801DB8BC_p15();
-void MemoryManager_TimedFree_p15(void *);
+struct AISystemOwner { void *storage; };
+extern "C" {
+extern AIOwnedController *Read_U32[8];
+extern AIPairRecord lbl_806793D8[8];
+extern const float lbl_806DA3F4;
+extern void *lbl_806D1928;
+extern void *g_pathSystem;
+void fn_801DE7DC();
+void fn_801DB928();
+void fn_801DC630();
+void fn_801DC5C0();
+void fn_801DE15C();
+void fn_801DE6E8();
+void fn_801DB8BC();
+void MemoryManager_TimedFree(void *);
 }
 
 #pragma opt_propagation off
+/* fakematch (permuter): propagation off, the 0 held in a local and both
+ * loops stepped by byte offset. natural: indexed loops over Read_U32 and
+ * lbl_806793D8 with propagation on; that swaps the registers of the 0 and
+ * -1 constants in the unrolled record reset. */
+static inline void ResetRecord(AIPairRecord *p)
+{
+    void *empty = 0;
+    p->kartId = -1;
+    p->driver = empty;
+    p->field08 = 0;
+    p->waypoint = 0;
+    p->catchupTimer = 0;
+    p->catchupDistanceSq = lbl_806DA3F4;
+    p->nearestKart = -1;
+    p->nearestDriver = 0;
+    p->distanceSquared = lbl_806DA3F4;
+    p->avoidState = 0;
+    p->avoidTimer = -1;
+}
 
-static inline void ResetRecord_p15(AIPairRecord_p15 *p_p15) {
-void *empty_p15 = 0;
-p_p15->kartId_p15 = -1;
-p_p15->driver_p15 = empty_p15;
-p_p15->field08_p15 = 0;
-p_p15->waypoint_p15 = 0;
-p_p15->catchupTimer_p15 = 0;
-p_p15->catchupDistanceSq_p15 = lbl_806DA3F4_p15;
-p_p15->nearestKart_p15 = -1;
-p_p15->nearestDriver_p15 = 0;
-p_p15->distanceSquared_p15 = lbl_806DA3F4_p15;
-p_p15->avoidState_p15 = 0;
-p_p15->avoidTimer_p15 = -1;
-}
-extern "C"AISystemOwner_p15 *AI_SystemDtor(AISystemOwner_p15 *self_p15, short deleting_p15) {
-if (self_p15) {
-int offset_p15 = 7 * sizeof(Read_U32_p15[0]);
-for (int i_p15 = 7; i_p15 >= 0; --i_p15, offset_p15 -= (int)sizeof(Read_U32_p15[0])) {
-AIOwnedController_p15 **slot_p15 = (AIOwnedController_p15 **)((char *)&Read_U32_p15 + offset_p15);
-if (*slot_p15) {
-delete *slot_p15;
-*slot_p15 = 0;
-}
-}
-for (unsigned int offset_p15 = 0; offset_p15 < sizeof(lbl_806793D8_p15); offset_p15 += sizeof(AIPairRecord_p15)) {
-ResetRecord_p15((AIPairRecord_p15 *)((char *)&lbl_806793D8_p15 + offset_p15));
-}
-fn_801DE7DC_p15();
-fn_801DB928_p15();
-fn_801DC630_p15();
-fn_801DC5C0_p15();
-fn_801DE15C_p15();
-fn_801DE6E8_p15();
-fn_801DB8BC_p15();
-lbl_806D1928_p15 = 0;
-g_pathSystem_p15 = 0;
-if (self_p15) MemoryManager_TimedFree_p15(self_p15->storage_p15);
-if (deleting_p15 > 0) MemoryManager_TimedFree_p15(self_p15);
-}
-return self_p15;
+extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
+{
+    if (self) {
+        int offset = 7 * sizeof(Read_U32[0]);
+        for (int i = 7; i >= 0; --i, offset -= (int)sizeof(Read_U32[0])) {
+            AIOwnedController **slot = (AIOwnedController **)((char *)&Read_U32 + offset);
+            if (*slot) {
+                delete *slot;
+                *slot = 0;
+            }
+        }
+        for (unsigned int offset = 0; offset < sizeof(lbl_806793D8); offset += sizeof(AIPairRecord)) {
+            ResetRecord((AIPairRecord *)((char *)&lbl_806793D8 + offset));
+        }
+        fn_801DE7DC();
+        fn_801DB928();
+        fn_801DC630();
+        fn_801DC5C0();
+        fn_801DE15C();
+        fn_801DE6E8();
+        fn_801DB8BC();
+        lbl_806D1928 = 0;
+        g_pathSystem = 0;
+        if (self) MemoryManager_TimedFree(self->storage);
+        if (deleting > 0) MemoryManager_TimedFree(self);
+    }
+    return self;
 }
 #pragma opt_propagation reset
 #pragma cplusplus reset
