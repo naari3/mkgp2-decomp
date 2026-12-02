@@ -470,9 +470,9 @@ C_REGION_BEGIN
 void *GetCourseScene3D(void);
 float LUT_Sin12Bit(float x);
 void clNormal3D_Exec(void *o);
-void fn_8016C288(int id, Vec *pos);
-unsigned char fn_8016C360(int id);
-void fn_8016C394(int id);
+void SoundMgr_SetPos(int id, Vec *pos);
+unsigned char SoundMgr_IsActive(int id);
+void SoundMgr_Stop(int id);
 float PSVECSquareMag(Vec *v);
 extern const float lbl_806D7350;
 extern const float lbl_806D7354;
@@ -535,12 +535,12 @@ void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
     }
     clNormal3D_Exec(obs->model[6]);
     if (dist >= lbl_806D7330) {
-        if (!fn_8016C360(0x91)) {
+        if (!SoundMgr_IsActive(0x91)) {
             SoundMgr_PlaySE(0x91);
         }
-        fn_8016C288(0x91, &nearest);
-    } else if (fn_8016C360(0x91)) {
-        fn_8016C394(0x91);
+        SoundMgr_SetPos(0x91, &nearest);
+    } else if (SoundMgr_IsActive(0x91)) {
+        SoundMgr_Stop(0x91);
     }
 }
 #pragma exceptions reset

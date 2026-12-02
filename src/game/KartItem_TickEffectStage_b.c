@@ -85,7 +85,7 @@ extern const float lbl_806D2598;
 ItemPick *ItemEffectMgr_GetPickedSlot(void *state);
 int SoundMgr_PlaySE(int id);
 float *Object_GetJObjLocalMatrix(void *object);
-void fn_8016C288(int id, Vec3f *pos);
+void SoundMgr_SetPos(int id, Vec3f *pos);
 
 int KartItem_TickEffectStage_b(ItemKart *kart)
 {
@@ -118,7 +118,7 @@ int KartItem_TickEffectStage_b(ItemKart *kart)
             pos.x = mtx[3];
             pos.y = mtx[7];
             pos.z = mtx[11];
-            fn_8016C288(0xC0, &pos);
+            SoundMgr_SetPos(0xC0, &pos);
         }
         if (kart->counter290 > 0 && --kart->counter290 == 0) {
             ClearCurrentItem(kart);

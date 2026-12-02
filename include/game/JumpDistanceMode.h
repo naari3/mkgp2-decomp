@@ -27,8 +27,8 @@ struct GoalLine;
 struct ScenePos;
 
 extern "C" {
-unsigned char fn_8016C360(int se);
-void fn_8016C394(int se);
+unsigned char SoundMgr_IsActive(int se);
+void SoundMgr_Stop(int se);
 }
 
 /* 2D sprite model (clCSModel_SetAlpha alpha, clCSModel_SetRotationY rotation, clCSModel_SetScreenPos position). */
@@ -90,8 +90,8 @@ struct JumpGauge {
     float delta[16];
     float mtx[16];
     ~JumpGauge() {
-        if (fn_8016C360(0x42)) {
-            fn_8016C394(0x42);
+        if (SoundMgr_IsActive(0x42)) {
+            SoundMgr_Stop(0x42);
         }
     }
 };

@@ -152,18 +152,18 @@ clPacnflower::~clPacnflower() {
 
 extern "C" {
 
-extern unsigned char fn_8016C360(int);
+extern unsigned char SoundMgr_IsActive(int);
 extern unsigned char SoundMgr_PlaySE(int);
-extern void fn_8016C240(int, Vec *, int);
+extern void SoundMgr_SetPosNearest(int, Vec *, int);
 extern void *GetKartSlotKartVariant(int);
 extern float *KartDriver_GetKartRootMtx(void *);
 extern void Vec3_Subtract(Vec *, Vec *, Vec *);
 extern float PSVECSquareMag(Vec *);
 extern unsigned char fn_8016C318(int);
-extern unsigned char fn_8016C0A4(int, Vec *, unsigned char *, unsigned char *, unsigned char *);
-extern void fn_8016C1B0(int, unsigned char);
-extern void fn_8016C168(int, unsigned char);
-extern void fn_8016C120(int, unsigned char);
+extern unsigned char SoundMgr_Calc3DParams(int, Vec *, unsigned char *, unsigned char *, unsigned char *);
+extern void SoundMgr_SetVolume(int, unsigned char);
+extern void SoundMgr_SetPan(int, unsigned char);
+extern void SoundMgr_SetSurround(int, unsigned char);
 }
 static inline float AdvanceFrameTime(ObjViewFrame *frame, float step) {
     step = frame->time + step;
@@ -174,8 +174,8 @@ void clPacnflower::Update() {
     unsigned int triggered;
     int i;
     if (count == 0) return;
-    if (!fn_8016C360(40)) SoundMgr_PlaySE(40);
-    fn_8016C240(40, pos, count);
+    if (!SoundMgr_IsActive(40)) SoundMgr_PlaySE(40);
+    SoundMgr_SetPosNearest(40, pos, count);
     triggered = 0;
     for (i=0; i<count; i++) {
         ObjViewFrame *f = &frames[i];
@@ -213,13 +213,13 @@ void clPacnflower::Update() {
         for (k=0; k<count; k++) {
             if (triggered & (1 << k)) {
                 unsigned char volume, p, q;
-                if (fn_8016C0A4(41, &pos[k], &volume, &p, &q) && volume > best) {
+                if (SoundMgr_Calc3DParams(41, &pos[k], &volume, &p, &q) && volume > best) {
                     pan=p; best=volume; pitch=q;
                 }
             }
         }
         if (best && SoundMgr_PlaySE(41)) {
-            fn_8016C1B0(41,best); fn_8016C168(41,pan); fn_8016C120(41,pitch);
+            SoundMgr_SetVolume(41,best); SoundMgr_SetPan(41,pan); SoundMgr_SetSurround(41,pitch);
         }
     }
 }

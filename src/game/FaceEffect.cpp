@@ -24,8 +24,8 @@ float Cosf_LUT_Wrap(float deg);
 void PreloadResource(int id);
 void ReleaseResource(int id);
 void *PcbSlot_GetByIndex(int slot);
-unsigned char fn_8016C360(int id);
-void fn_8016C394(int id);
+unsigned char SoundMgr_IsActive(int id);
+void SoundMgr_Stop(int id);
 void SoundMgr_PlaySE(int id);
 void *GetCourseScene3D(void);
 Mtx *CObj_GetProjMatrix_Cached(void *scene);
@@ -679,8 +679,8 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             glowSpeed = 0.1f;
         }
         if (mode == 0 || mode == 1) {
-            if (fn_8016C360(0xD3) == 1) {
-                fn_8016C394(0xD3);
+            if (SoundMgr_IsActive(0xD3) == 1) {
+                SoundMgr_Stop(0xD3);
             }
             SoundMgr_PlaySE(0xD3);
         }
@@ -719,8 +719,8 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
                 penRot = 200.0f;
                 sub = 2;
                 counter = 0;
-                if (fn_8016C360(0xD3) == 1) {
-                    fn_8016C394(0xD3);
+                if (SoundMgr_IsActive(0xD3) == 1) {
+                    SoundMgr_Stop(0xD3);
                 }
                 SoundMgr_PlaySE(0xD3);
             }

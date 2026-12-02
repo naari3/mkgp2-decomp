@@ -455,7 +455,7 @@ unsigned char IsDone__16clCSPartsConquerFv(void *p);
 unsigned char fn_8014219C(void *p);
 void fn_801699D8(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
-unsigned char fn_80192010(int id);
+unsigned char ClSound_IsActive(int id);
 void fn_80192688(int id, int a);
 int fn_801932F8(void);
 extern const float lbl_806D7E40;
@@ -1533,7 +1533,7 @@ extern "C" void Update__17clCSSceneAccoladeFv(ResultPanel *self) {
         Sprite_AdvanceAnim(self->f64, 0.0165f);
     }
     if (self->state <= 10 && self->state >= 5 && self->f70 == 1 && self->f4C == 0 && self->f40 == 0 &&
-        !fn_80192010(0x1F) && !clStream_IsPlaying(1)) {
+        !ClSound_IsActive(0x1F) && !clStream_IsPlaying(1)) {
         ClSound_PlayBgmStream(1, 0);
         clStream_setVolume(1, fn_801932F8());
     }

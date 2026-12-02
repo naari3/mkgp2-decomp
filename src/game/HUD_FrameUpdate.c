@@ -20,8 +20,8 @@ extern int g_countdownPhase;
 extern unsigned char g_raceEnded;
 
 void SoundMgr_PlaySE(int se);
-unsigned char fn_8016C360(int se);
-void fn_8016C394(int se);
+unsigned char SoundMgr_IsActive(int se);
+void SoundMgr_Stop(int se);
 void TaskList_Add(FlowSceneList *list, void *task, int mode);
 void *clStartGo_Create(int layer, int id);
 void *clStartNum_Create(int kind, int layer, int id);
@@ -61,8 +61,8 @@ extern "C" void HUD_FrameUpdate(HudManager *self)
                 TaskList_Add(list, clRaceCountNum_Create(self->warnSecond, 4, self->warnSecond + 60), 0);
                 self->warnSecond--;
             }
-            if (fn_8016C360(3) == 1) {
-                fn_8016C394(3);
+            if (SoundMgr_IsActive(3) == 1) {
+                SoundMgr_Stop(3);
             }
             SoundMgr_PlaySE(3);
         }

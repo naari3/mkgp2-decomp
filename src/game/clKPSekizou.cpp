@@ -10,7 +10,7 @@ extern char lbl_806D8C7C[7];
 extern char lbl_806D8C84[5];
 extern int g_reverseRoundFlag;
 void DebugPrintf(const char *, ...);
-int fn_8016C394(int);
+int SoundMgr_Stop(int);
 void Object_GetJObjPositionVec(void *, Vec3f *);
 unsigned char fn_801379F0(Vec3f *, float);
 void Object_RenderJObjTree(void *, int);
@@ -75,7 +75,7 @@ clKPSekizou::clKPSekizou(HSD_JObj *at) {
 
 
 clKPSekizou::~clKPSekizou() {
-    fn_8016C394(0x34);
+    SoundMgr_Stop(0x34);
     if (model) {
         delete model;
     }

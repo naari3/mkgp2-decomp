@@ -31,10 +31,10 @@ typedef struct KartAudioChannel {
 extern const Vec3 KartItemAudio_PlaySEByItemId_rodata_802EDD24;
 extern const Vec3 SoundVolumePan_Update_rodata_802EDD30;
 extern int SoundMgr_PlaySE(int soundId);
-extern void fn_8016C288();
-extern void fn_8016C394();
-extern void fn_8016C0D8();
-extern unsigned char fn_8016C360();
+extern void SoundMgr_SetPos();
+extern void SoundMgr_Stop();
+extern void SoundMgr_SetPitch();
+extern unsigned char SoundMgr_IsActive();
 extern int Clamp_Int(int v, int lo, int hi);
 
 #define KAC_SE_ID(self, base) (((self->channel & 0xF) << 27) | (base))
@@ -48,7 +48,7 @@ extern int Clamp_Int(int v, int lo, int hi);
             pos.x = mtx[3];                                 \
             pos.y = mtx[7];                                 \
             pos.z = mtx[11];                                \
-            fn_8016C288(KAC_SE_ID(self, base), &pos);       \
+            SoundMgr_SetPos(KAC_SE_ID(self, base), &pos);       \
         }                                                   \
     }
 
@@ -67,7 +67,7 @@ void SoundVolumePan_Update(KartAudioChannel *self)
 
     if (self->pendingStopSE >= 0) {
         if (--self->stopTimer <= 0) {
-            fn_8016C394(self->pendingStopSE | ((self->channel & 0xF) << 27));
+            SoundMgr_Stop(self->pendingStopSE | ((self->channel & 0xF) << 27));
             self->pendingStopSE = -1;
         }
     }
@@ -91,10 +91,10 @@ void SoundVolumePan_Update(KartAudioChannel *self)
         if (self->playing == 1) {
             switch (self->mode) {
             case 0:
-                fn_8016C394(KAC_SE_ID(self, 0x51));
+                SoundMgr_Stop(KAC_SE_ID(self, 0x51));
                 break;
             case 1:
-                fn_8016C394(KAC_SE_ID(self, 0x52));
+                SoundMgr_Stop(KAC_SE_ID(self, 0x52));
                 break;
             }
             self->playing = 0;
@@ -115,10 +115,10 @@ void SoundVolumePan_Update(KartAudioChannel *self)
     if (self->playing == 1) {
         switch (self->mode) {
         case 0:
-            fn_8016C0D8(KAC_SE_ID(self, 0x51), (int)(16380.0f * self->vol));
+            SoundMgr_SetPitch(KAC_SE_ID(self, 0x51), (int)(16380.0f * self->vol));
             break;
         case 1:
-            fn_8016C0D8(KAC_SE_ID(self, 0x52), (int)(16380.0f * self->vol));
+            SoundMgr_SetPitch(KAC_SE_ID(self, 0x52), (int)(16380.0f * self->vol));
             break;
         }
     }
@@ -140,17 +140,17 @@ void SoundVolumePan_Update(KartAudioChannel *self)
         self->targetPitch = 0.0f;
         self->pitch = 0.0f;
     }
-    if (!fn_8016C360(KAC_SE_ID(self, 0x50)) && self->enabled == 1) {
+    if (!SoundMgr_IsActive(KAC_SE_ID(self, 0x50)) && self->enabled == 1) {
         KAC_PLAY_POSITIONAL(self, 0x50);
     }
     pitch = Clamp_Int((int)(8192.0f * self->pitch) + 0x2000, 0x2000, 0x3F80);
-    if (fn_8016C360(KAC_SE_ID(self, 0x50)) == 1 && self->enabled == 1) {
-        fn_8016C0D8(KAC_SE_ID(self, 0x50), (unsigned short)pitch);
+    if (SoundMgr_IsActive(KAC_SE_ID(self, 0x50)) == 1 && self->enabled == 1) {
+        SoundMgr_SetPitch(KAC_SE_ID(self, 0x50), (unsigned short)pitch);
     }
 
     if (self->skidState == 2) {
         if (self->pitch > 0.01f) {
-            if (!fn_8016C360(KAC_SE_ID(self, 0x8A))) {
+            if (!SoundMgr_IsActive(KAC_SE_ID(self, 0x8A))) {
                 self->skidState = 2;
                 KAC_PlaySkid(self);
             }
@@ -160,10 +160,10 @@ void SoundVolumePan_Update(KartAudioChannel *self)
                 pos.x = mtx[3];
                 pos.y = mtx[7];
                 pos.z = mtx[11];
-                fn_8016C288(KAC_SE_ID(self, 0x8A), &pos);
+                SoundMgr_SetPos(KAC_SE_ID(self, 0x8A), &pos);
             }
         } else if (self->skidState != -1) {
-            fn_8016C394(KAC_SE_ID(self, 0x8A));
+            SoundMgr_Stop(KAC_SE_ID(self, 0x8A));
         }
     }
 }

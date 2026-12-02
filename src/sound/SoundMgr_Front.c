@@ -11,109 +11,109 @@ typedef struct WeatherSystem {
 } WeatherSystem;
 
 extern WeatherSystem *g_weatherSystem;
-extern int fn_801915F4(int, int);
-extern int fn_801916FC(int, int);
-extern int fn_80191804(int, int);
-extern int fn_8019190C(int, int);
-extern int fn_80191A14(int MORE_REG_ARGS1(float));
-extern int fn_80191B5C(int, int, int);
-extern int fn_80191CF4(int, int);
-extern int fn_80191DF8(int MORE_REG_ARGS3(float, float, float));
+extern int ClSound_SetPitch(int, int);
+extern int ClSound_SetSurround(int, int);
+extern int ClSound_SetPan(int, int);
+extern int ClSound_SetVolume(int, int);
+extern int ClSound_SetVolumeScale(int MORE_REG_ARGS1(float));
+extern int ClSound_SetPosNearest(int, int, int);
+extern int ClSound_SetPos(int, int);
+extern int ClSound_SetPosXYZ(int MORE_REG_ARGS3(float, float, float));
 extern int fn_80191F1C(int);
-extern int fn_80192010(int);
-extern int fn_80192348(int);
+extern int ClSound_IsActive(int);
+extern int ClSound_Stop(int);
 extern int fn_80192688(int MORE_REG_ARGS1(int));
-extern int fn_80192F04(int MORE_REG_ARGS4(const void *, unsigned char *, unsigned char *, unsigned char *));
+extern int ClSound_Calc3DParams(int MORE_REG_ARGS4(const void *, unsigned char *, unsigned char *, unsigned char *));
 
 #pragma exceptions on
 
 /* The callers of these four pass the full argument list of the function
  * behind them; the extra arguments stay in their registers on the way through. */
-int fn_8016C0A4(int a0 MORE_REG_ARGS4(const void *position, unsigned char *volume, unsigned char *pan, unsigned char *surround)) {
+int SoundMgr_Calc3DParams(int a0 MORE_REG_ARGS4(const void *position, unsigned char *volume, unsigned char *pan, unsigned char *surround)) {
     if (g_weatherSystem == 0) {
         return 0;
     }
-    return fn_80192F04(a0 MORE_REG_ARGS4(position, volume, pan, surround));
+    return ClSound_Calc3DParams(a0 MORE_REG_ARGS4(position, volume, pan, surround));
 }
 
-int fn_8016C0D8(int a0, int a1) {
+int SoundMgr_SetPitch(int a0, int a1) {
     if (g_weatherSystem == 0) {
         return 0;
     }
     if (g_weatherSystem->suppress) {
         return 1;
     }
-    return fn_801915F4(a0, a1);
+    return ClSound_SetPitch(a0, a1);
 }
 
-int fn_8016C120(int a0, int a1) {
+int SoundMgr_SetSurround(int a0, int a1) {
     if (g_weatherSystem == 0) {
         return 0;
     }
     if (g_weatherSystem->suppress) {
         return 1;
     }
-    return fn_801916FC(a0, a1);
+    return ClSound_SetSurround(a0, a1);
 }
 
-int fn_8016C168(int a0, int a1) {
+int SoundMgr_SetPan(int a0, int a1) {
     if (g_weatherSystem == 0) {
         return 0;
     }
     if (g_weatherSystem->suppress) {
         return 1;
     }
-    return fn_80191804(a0, a1);
+    return ClSound_SetPan(a0, a1);
 }
 
-int fn_8016C1B0(int a0, int a1) {
+int SoundMgr_SetVolume(int a0, int a1) {
     if (g_weatherSystem == 0) {
         return 0;
     }
     if (g_weatherSystem->suppress) {
         return 1;
     }
-    return fn_8019190C(a0, a1);
+    return ClSound_SetVolume(a0, a1);
 }
 
-int fn_8016C1F8(int a0 MORE_REG_ARGS1(float f)) {
+int SoundMgr_SetVolumeScale(int a0 MORE_REG_ARGS1(float f)) {
     if (g_weatherSystem == 0) {
         return 0;
     }
     if (g_weatherSystem->suppress) {
         return 1;
     }
-    return fn_80191A14(a0 MORE_REG_ARGS1(f));
+    return ClSound_SetVolumeScale(a0 MORE_REG_ARGS1(f));
 }
 
-int fn_8016C240(int a0, int a1, int a2) {
+int SoundMgr_SetPosNearest(int a0, int a1, int a2) {
     if (g_weatherSystem == 0) {
         return 0;
     }
     if (g_weatherSystem->suppress) {
         return 1;
     }
-    return fn_80191B5C(a0, a1, a2);
+    return ClSound_SetPosNearest(a0, a1, a2);
 }
 
-int fn_8016C288(int a0, int a1) {
+int SoundMgr_SetPos(int a0, int a1) {
     if (g_weatherSystem == 0) {
         return 0;
     }
     if (g_weatherSystem->suppress) {
         return 1;
     }
-    return fn_80191CF4(a0, a1);
+    return ClSound_SetPos(a0, a1);
 }
 
-int fn_8016C2D0(int a0 MORE_REG_ARGS3(float x, float y, float z)) {
+int SoundMgr_SetPosXYZ(int a0 MORE_REG_ARGS3(float x, float y, float z)) {
     if (g_weatherSystem == 0) {
         return 0;
     }
     if (g_weatherSystem->suppress) {
         return 1;
     }
-    return fn_80191DF8(a0 MORE_REG_ARGS3(x, y, z));
+    return ClSound_SetPosXYZ(a0 MORE_REG_ARGS3(x, y, z));
 }
 
 int fn_8016C318(int a0) {
@@ -126,18 +126,18 @@ int fn_8016C318(int a0) {
     return fn_80191F1C(a0);
 }
 
-int fn_8016C360(int a0) {
+int SoundMgr_IsActive(int a0) {
     if (g_weatherSystem == 0) {
         return 0;
     }
-    return fn_80192010(a0);
+    return ClSound_IsActive(a0);
 }
 
-int fn_8016C394(int a0) {
+int SoundMgr_Stop(int a0) {
     if (g_weatherSystem == 0) {
         return 0;
     }
-    return fn_80192348(a0);
+    return ClSound_Stop(a0);
 }
 
 int fn_8016C3C8(int a0 MORE_REG_ARGS1(int v)) {

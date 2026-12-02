@@ -53,7 +53,7 @@ unsigned char fn_80137718(Vec3f *, Vec3f *, float);
 void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
-void fn_8016C394(int);
+void SoundMgr_Stop(int);
 void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 extern void CObj_LoadProjMatrix(void *, Vec3f *);
@@ -62,9 +62,9 @@ extern float PSVECSquareMag(const Vec3f *);
 extern void fn_80182B50(HSD_JObj *, float, float);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern void __assert(char *, int, char *);
-extern unsigned char fn_8016C360(int);
+extern unsigned char SoundMgr_IsActive(int);
 extern unsigned char SoundMgr_PlaySE(int);
-extern void fn_8016C288(int, Vec3f *);
+extern void SoundMgr_SetPos(int, Vec3f *);
 extern float lbl_80495A94[], lbl_80495994[];
 extern const float lbl_806D9654, lbl_806D9658, lbl_806D965C, lbl_806D9660, lbl_806D9664;
 extern const float lbl_806D9678, lbl_806D967C, lbl_806D9680, lbl_806D9684, lbl_806D9688, lbl_806D968C;
@@ -159,7 +159,7 @@ clWCYukinko::~clWCYukinko() {
     }
     Object_DtorWithGXSync(model, 1);
     MemoryManager_Free(particles);
-    fn_8016C394(0x2d);
+    SoundMgr_Stop(0x2d);
     DebugPrintf(lbl_8037DC04);
 }
 
@@ -259,8 +259,8 @@ void clWCYukinko::Update() {
                 entry->delay = (int)(lbl_806D9658 * NextDelay(o)) + 2;
             }
         }
-        if (!fn_8016C360(0x2D)) SoundMgr_PlaySE(0x2D);
-        fn_8016C288(0x2D, &nearest);
+        if (!SoundMgr_IsActive(0x2D)) SoundMgr_PlaySE(0x2D);
+        SoundMgr_SetPos(0x2D, &nearest);
         for (i = 0; i < 60; i++) {
             UpdateParticle(&o->particles[i]);
         }

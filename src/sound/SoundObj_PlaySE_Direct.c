@@ -14,7 +14,7 @@
  *      template at KartItemAudio_PlaySEByItemId_rodata_802EDD24 (12 bytes, all-zero in the rom but emitted
  *      via lwz/stw so source must mirror that shape) and (b) overwriting
  *      each lane with sub->fXX. Pass &local as the second arg to
- *      fn_8016C288, reusing the same channel-id expression (CW 1.3.2
+ *      SoundMgr_SetPos, reusing the same channel-id expression (CW 1.3.2
  *      does NOT CSE the `(self+8 & 0xF) << 0x1B` recompute).
  *
  * Struct shapes (opaque, byte offsets only):
@@ -30,7 +30,7 @@
 #include "game/types/SoundSource.h"
 
 extern int SoundMgr_PlaySE(unsigned int sound_id);
-extern void fn_8016C288(unsigned int sound_id, float *vec);
+extern void SoundMgr_SetPos(unsigned int sound_id, float *vec);
 
 extern const struct {
     unsigned int a, b, c;
@@ -51,7 +51,7 @@ void SoundObj_PlaySE_Direct(KartAudioChannel *self, unsigned int mask) {
             local[0] = sub->x;
             local[1] = sub->y;
             local[2] = sub->z;
-            fn_8016C288(
+            SoundMgr_SetPos(
                 mask | (self->channel & 0xF) << 0x1B, local);
         }
     }

@@ -588,7 +588,7 @@ ResultPartB::~ResultPartB() {
     SpriteHandle_ResetAll();
 }
 
-extern "C" void fn_80192348(int id);
+extern "C" void ClSound_Stop(int id);
 
 struct SpriteHolder {
     void *s;
@@ -609,9 +609,9 @@ struct ResultPartC : ResultPart {
 
 ResultPartC::~ResultPartC() {
     if (idx % 2 == 0) {
-        fn_80192348(0x20);
+        ClSound_Stop(0x20);
     } else {
-        fn_80192348(0x21);
+        ClSound_Stop(0x21);
     }
 }
 

@@ -429,8 +429,8 @@ void KartItem_GetCarVelocityVec3(void *car, NkVelVec *out);
 void Vec3_Normalize(void *in, void *out);
 unsigned char IsCardValid();
 void DebugPrintf(const char *fmt, ...);
-unsigned char fn_8016C360(int);
-void fn_8016C394(int);
+unsigned char SoundMgr_IsActive(int);
+void SoundMgr_Stop(int);
 void SoundMgr_PlaySE(int);
 NkSlot *KartItem_GetCurrentISESlot(void *);
 NkJObj *ResolveJointByName(void *model, const char *name);
@@ -518,8 +518,8 @@ static inline int NkFindFreeShot(NkShots *s) {
 static inline void NkFireShot(NkShots *s, NkVec *pos, NkVec *dir) {
     if (IsCardValid()) {
         DebugPrintf(NkCoinStartFormat, NkCoinHeaderName, 0x386);
-        if (fn_8016C360(0xab) == 1) {
-            fn_8016C394(0xab);
+        if (SoundMgr_IsActive(0xab) == 1) {
+            SoundMgr_Stop(0xab);
         }
         SoundMgr_PlaySE(0xab);
         int i = NkFindFreeShot(s);

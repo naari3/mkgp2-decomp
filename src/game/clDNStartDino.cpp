@@ -103,8 +103,8 @@ unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, Vec3f *pos);
 unsigned char fn_801379F0(Vec3f *pos, float radius);
-int fn_8016C288(int id, Vec3f *pos);
-int fn_8016C394(int id);
+int SoundMgr_SetPos(int id, Vec3f *pos);
+int SoundMgr_Stop(int id);
 }
 
 struct Hinoko {
@@ -2237,7 +2237,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
 }
 
 clDNStartDino::~clDNStartDino() {
-    fn_8016C394(0x34);
+    SoundMgr_Stop(0x34);
     if (anim) {
         delete anim;
         anim = 0;
@@ -2312,12 +2312,12 @@ void clDNStartDino::Update() {
             hinoko->active = 1;
         }
     } else if (fireOn != 0) {
-        fn_8016C394(0x34);
+        SoundMgr_Stop(0x34);
         fireOn = 0;
         hinoko->active = 0;
     }
     if (timer < 0) {
-        fn_8016C394(0x34);
+        SoundMgr_Stop(0x34);
         fireOn = 0;
         hinoko->active = 0;
     }
@@ -2335,7 +2335,7 @@ void clDNStartDino::Update() {
         firePos[1].x = mm[0][3];
         firePos[1].y = mm[1][3];
         firePos[1].z = mm[2][3];
-        fn_8016C288(0x34, firePos);
+        SoundMgr_SetPos(0x34, firePos);
         hinoko->SetPos(firePos);
         hinoko->SetDir(fireDir);
     }

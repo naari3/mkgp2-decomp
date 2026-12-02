@@ -1,5 +1,5 @@
 #include "game/singleton.h"
-extern "C" { unsigned char fn_8016C360(int); void fn_8016C394(int); }
+extern "C" { unsigned char SoundMgr_IsActive(int); void SoundMgr_Stop(int); }
 /* JumpDistanceMode_Init (0x80213210): constructor of the jump-distance
  * minigame mode. Builds the player kart, camera, HUD, goal lines and
  * landing-grid objects. */
@@ -215,7 +215,7 @@ struct JumpGauge {
     float lift;
     float delta[16];
     float mtx[16];
-    ~JumpGauge() { if (fn_8016C360(0x42)) fn_8016C394(0x42); }
+    ~JumpGauge() { if (SoundMgr_IsActive(0x42)) SoundMgr_Stop(0x42); }
     void Set(int n) {
         count = n;
         div = n;
@@ -640,7 +640,7 @@ extern "C" void fn_802128F4(JumpGauge *g, CarObject *car) {
             CarObject_FrameUpdate(car, 0);
             car->stepping = 0;
             if (!CarObject_IsAirborne(car)) {
-                if (fn_8016C360(0x42) == 1) {
+                if (SoundMgr_IsActive(0x42) == 1) {
                     fn_8016C3C8(0x42, 1);
                 }
                 g->landed = 1;
@@ -760,8 +760,8 @@ extern "C" void fn_802124FC(LandingGrid *g) {
             g->next++;
             g->pending--;
             g->delay = 10;
-            if (fn_8016C360(0xAB) == 1) {
-                fn_8016C394(0xAB);
+            if (SoundMgr_IsActive(0xAB) == 1) {
+                SoundMgr_Stop(0xAB);
             }
             SoundMgr_PlaySE(0xAB);
         }

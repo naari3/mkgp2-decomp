@@ -112,7 +112,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
                 fn_8023E1E4(self->hud, item, 0);
             }
             if (self->playSE && self->active) {
-                fn_8016C394(0x4d);
+                SoundMgr_Stop(0x4d);
                 SoundMgr_PlaySE(0x4e);
                 self->active = 0;
             }

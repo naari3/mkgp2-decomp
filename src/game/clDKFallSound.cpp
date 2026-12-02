@@ -14,8 +14,8 @@ struct clDKFallSound : clMapEffectParts {
 };
 extern "C" {
 unsigned char SoundMgr_PlaySE(int);
-void fn_8016C240(int, void *, int);
-void fn_8016C394(int);
+void SoundMgr_SetPosNearest(int, void *, int);
+void SoundMgr_Stop(int);
 void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
 void *FUN_8003b120(unsigned long);
@@ -72,7 +72,7 @@ clDKFallSound::~clDKFallSound() {
         MemoryManager_Free(positions);
     }
     if (playing) {
-        fn_8016C394(0x2A);
+        SoundMgr_Stop(0x2A);
         playing = 0;
     }
     DebugPrintf(" DeleteMapEffect : clDKFallSound\n");
@@ -85,5 +85,5 @@ void clDKFallSound::Update() {
     if (!playing) {
         playing = SoundMgr_PlaySE(0x2A);
     }
-    fn_8016C240(0x2A, positions, count);
+    SoundMgr_SetPosNearest(0x2A, positions, count);
 }

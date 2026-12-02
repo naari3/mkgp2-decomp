@@ -44,12 +44,12 @@ void SceneFog_Release(void);
 void SceneFog_Disable(void);
 void SceneFog_Apply(void);
 unsigned char SoundMgr_PlaySE(int id);
-unsigned char fn_8016C360(int id);
-unsigned char fn_8016C394(int id);
+unsigned char SoundMgr_IsActive(int id);
+unsigned char SoundMgr_Stop(int id);
 unsigned char fn_8016C3C8(int id, int mode);
-void fn_8016C1B0(int id, int vol);
-void fn_8016C168(int id, int pan);
-void fn_8016C1F8(int id, float vol);
+void SoundMgr_SetVolume(int id, int vol);
+void SoundMgr_SetPan(int id, int pan);
+void SoundMgr_SetVolumeScale(int id, float vol);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, struct Vec3f *pos);
@@ -881,7 +881,7 @@ inline clMapEffectMR::~clMapEffectMR() {
         delete parts;
     }
     if (done) {
-        fn_8016C394(0x24);
+        SoundMgr_Stop(0x24);
     }
 }
 
@@ -962,8 +962,8 @@ inline clMapEffectDK::~clMapEffectDK() {
         delete parts;
     }
     SceneFog_Release();
-    if (fn_8016C360(0x2C)) {
-        fn_8016C394(0x2C);
+    if (SoundMgr_IsActive(0x2C)) {
+        SoundMgr_Stop(0x2C);
     }
 }
 
@@ -973,7 +973,7 @@ inline void clMapEffectDK::Update() {
     }
     if (x08 > 0) {
         x08--;
-    } else if (!fn_8016C360(0x27)) {
+    } else if (!SoundMgr_IsActive(0x27)) {
         unsigned char vol;
         int pan;
 
@@ -981,8 +981,8 @@ inline void clMapEffectDK::Update() {
         vol = (int)(64.0f * lbl_80495994[x0c]) + 64;
         pan = (int)(127.0f * lbl_80495A94[x10]);
         SoundMgr_PlaySE(0x27);
-        fn_8016C1B0(0x27, vol);
-        fn_8016C168(0x27, pan);
+        SoundMgr_SetVolume(0x27, vol);
+        SoundMgr_SetPan(0x27, pan);
         if (++x0c >= 0x40) {
             x0c = 0;
         }
@@ -1011,11 +1011,11 @@ inline clMapEffectWC::~clMapEffectWC() {
     if (parts) {
         delete parts;
     }
-    if (fn_8016C360(0x2E)) {
-        fn_8016C394(0x2E);
+    if (SoundMgr_IsActive(0x2E)) {
+        SoundMgr_Stop(0x2E);
     }
-    if (fn_8016C360(0x2F)) {
-        fn_8016C394(0x2F);
+    if (SoundMgr_IsActive(0x2F)) {
+        SoundMgr_Stop(0x2F);
     }
 }
 
@@ -1031,7 +1031,7 @@ inline void clMapEffectWC::Update() {
         if (!IsRaceStarted()) {
             done = SoundMgr_PlaySE(0x2E);
         }
-    } else if (IsRaceStarted() && fn_8016C360(0x2E)) {
+    } else if (IsRaceStarted() && SoundMgr_IsActive(0x2E)) {
         fn_8016C3C8(0x2E, 2);
         done = 0;
     }
@@ -1047,11 +1047,11 @@ inline clMapEffectPC::~clMapEffectPC() {
     if (parts) {
         delete parts;
     }
-    if (fn_8016C360(0x31)) {
-        fn_8016C394(0x31);
+    if (SoundMgr_IsActive(0x31)) {
+        SoundMgr_Stop(0x31);
     }
-    if (fn_8016C360(0x32)) {
-        fn_8016C394(0x32);
+    if (SoundMgr_IsActive(0x32)) {
+        SoundMgr_Stop(0x32);
     }
 }
 
@@ -1067,11 +1067,11 @@ inline void clMapEffectPC::Update() {
     }
     if (ctx) {
         if (ctx->mode == 0) {
-            if (!fn_8016C360(0x32)) {
+            if (!SoundMgr_IsActive(0x32)) {
                 SoundMgr_PlaySE(0x32);
             }
-        } else if (fn_8016C360(0x32) == 1) {
-            fn_8016C394(0x32);
+        } else if (SoundMgr_IsActive(0x32) == 1) {
+            SoundMgr_Stop(0x32);
         }
     }
     if (parts) {
@@ -1128,10 +1128,10 @@ inline clMapEffectKP::~clMapEffectKP() {
     }
     SceneFog_Release();
     if (x18) {
-        fn_8016C394(0x33);
+        SoundMgr_Stop(0x33);
     }
     if (x2c) {
-        fn_8016C394(0x36);
+        SoundMgr_Stop(0x36);
     }
 }
 
@@ -1193,9 +1193,9 @@ inline void clMapEffectKP::Update() {
             if (!x18) {
                 x18 = SoundMgr_PlaySE(0x33);
             }
-            fn_8016C1B0(0x33, vol);
+            SoundMgr_SetVolume(0x33, vol);
         } else if (x18) {
-            fn_8016C394(0x33);
+            SoundMgr_Stop(0x33);
             x18 = 0;
         }
     }
@@ -1239,7 +1239,7 @@ inline void clMapEffectRB::Update() {
         if (!IsRaceStarted()) {
             done = SoundMgr_PlaySE(0x39);
         }
-    } else if (IsRaceStarted() && fn_8016C360(0x39)) {
+    } else if (IsRaceStarted() && SoundMgr_IsActive(0x39)) {
         fn_8016C3C8(0x39, 2);
         done = 0;
     }
@@ -1304,10 +1304,10 @@ inline clMapEffectDN::~clMapEffectDN() {
         delete parts;
     }
     if (done == 1) {
-        done = fn_8016C394(0x42);
+        done = SoundMgr_Stop(0x42);
     }
-    if (fn_8016C360(0x3C) == 1) {
-        fn_8016C394(0x3C);
+    if (SoundMgr_IsActive(0x3C) == 1) {
+        SoundMgr_Stop(0x3C);
     }
 }
 
@@ -1318,7 +1318,7 @@ inline void clMapEffectDN::Update() {
     if (!IsRaceStarted()) {
         if (!done) {
             SoundMgr_PlaySE(0x42);
-            fn_8016C1F8(0x42, 0.7300000190734863f);
+            SoundMgr_SetVolumeScale(0x42, 0.7300000190734863f);
             done = 1;
         }
     } else if (done == 1) {
@@ -1354,8 +1354,8 @@ inline clMapEffectWCC::~clMapEffectWCC() {
     if (parts) {
         delete parts;
     }
-    if (fn_8016C360(0x2F)) {
-        fn_8016C394(0x2F);
+    if (SoundMgr_IsActive(0x2F)) {
+        SoundMgr_Stop(0x2F);
     }
 }
 
@@ -1381,7 +1381,7 @@ inline void clMapEffectWCC::Draw(int mask) {
 
 inline clMapEffectKPC::~clMapEffectKPC() {
     if (done) {
-        fn_8016C394(0x36);
+        SoundMgr_Stop(0x36);
     }
 }
 
@@ -1401,8 +1401,8 @@ inline void clMapEffectKPC::Draw(int mask) {
 }
 
 inline clMapEffectPCC::~clMapEffectPCC() {
-    if (fn_8016C360(0x32)) {
-        fn_8016C394(0x32);
+    if (SoundMgr_IsActive(0x32)) {
+        SoundMgr_Stop(0x32);
     }
 }
 
@@ -1423,7 +1423,7 @@ inline void clMapEffectPCC::Draw(int mask) {
 inline clMapEffectDKC::~clMapEffectDKC() {
     SceneFog_Release();
     if (done) {
-        fn_8016C394(0x2C);
+        SoundMgr_Stop(0x2C);
     }
 }
 
@@ -1431,7 +1431,7 @@ inline void clMapEffectDKC::Update() {
     if (!IsRaceStarted()) {
         if (wait > 0) {
             wait--;
-        } else if (!fn_8016C360(0x27)) {
+        } else if (!SoundMgr_IsActive(0x27)) {
             unsigned char vol;
             int pan;
 
@@ -1439,8 +1439,8 @@ inline void clMapEffectDKC::Update() {
             vol = (int)(64.0f * lbl_80495994[volIdx]) + 64;
             pan = (int)(127.0f * lbl_80495A94[panIdx]);
             SoundMgr_PlaySE(0x27);
-            fn_8016C1B0(0x27, vol);
-            fn_8016C168(0x27, pan);
+            SoundMgr_SetVolume(0x27, vol);
+            SoundMgr_SetPan(0x27, pan);
             if (++volIdx >= 0x40) {
                 volIdx = 0;
             }

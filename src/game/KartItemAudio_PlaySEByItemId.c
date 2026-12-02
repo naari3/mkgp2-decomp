@@ -24,7 +24,7 @@
 extern int ItemAlias_DestToSource(unsigned int itemDestId, void *aliasOut);
 extern int SoundMgr_PlaySE(int soundId);
 extern int isJapanese(void);
-extern void fn_8016C288(); /* positional SE update (id, Vec3 *pos) */
+extern void SoundMgr_SetPos(); /* positional SE update (id, Vec3 *pos) */
 
 #include "game/types/Vec3.h"
 
@@ -67,7 +67,7 @@ static inline unsigned char KartItemAudio_IsVoicedItem(int itemId) {
                 pos.x = mtx[3];                                         \
                 pos.y = mtx[7];                                         \
                 pos.z = mtx[11];                                        \
-                fn_8016C288(se | ((self->channel & 0xF) << 27), &pos);  \
+                SoundMgr_SetPos(se | ((self->channel & 0xF) << 27), &pos);  \
             }                                                           \
         }                                                               \
         self->voiceHandle = -1;                                         \

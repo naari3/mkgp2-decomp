@@ -1,7 +1,7 @@
-extern void fn_80192348(int id);
+extern void ClSound_Stop(int id);
 
 #pragma exceptions on
 void UI_PlaySeClSound4D(void) {
-    fn_80192348(0x4D);
+    ClSound_Stop(0x4D);
 }
 #pragma exceptions reset

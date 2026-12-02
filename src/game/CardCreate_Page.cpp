@@ -5683,7 +5683,7 @@ void clSound_setAttractVolume(unsigned char vol);
 void fn_801951E4(unsigned char v);
 void fn_801951CC(unsigned char v);
 void fn_801933D0(int on);
-void fn_80192348(int id);
+void ClSound_Stop(int id);
 void clStream_stop(int id);
 void SoundMgr_Play(int id);
 void ClSound_PlayBgmStream(int id, int arg);
@@ -5770,7 +5770,7 @@ self->blink = 0x1F;
 self->timer = -1;
 if (self->sub != 0) {
 if (self->sub == 1) {
-fn_80192348(0);
+ClSound_Stop(0);
 } else {
 clStream_stop(streams[self->sub - 2]);
 }

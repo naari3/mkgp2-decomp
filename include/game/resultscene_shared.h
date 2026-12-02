@@ -279,7 +279,7 @@ struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
 
 
 
-extern "C" void fn_80192348(int id);
+extern "C" void ClSound_Stop(int id);
 
 #include "game/types/SpriteHolder.h"
 

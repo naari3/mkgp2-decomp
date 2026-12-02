@@ -29,16 +29,16 @@ struct YIState {
 
     ~YIState() {
         if (a == 1) {
-            fn_8016C394(0x3E);
+            SoundMgr_Stop(0x3E);
         }
         if (d == 1) {
-            fn_8016C394(0x3F);
+            SoundMgr_Stop(0x3F);
         }
         if (c == 1) {
-            fn_8016C394(0x40);
+            SoundMgr_Stop(0x40);
         }
         if (b == 1) {
-            fn_8016C394(0x3B);
+            SoundMgr_Stop(0x3B);
         }
     }
 
@@ -82,10 +82,10 @@ inline void YIState::Update() {
         }
     } else if (a == 1) {
         x04 -= 0.003000000026077032f;
-        fn_8016C1F8(0x3E, x04);
+        SoundMgr_SetVolumeScale(0x3E, x04);
         if (x04 <= 0.0f) {
             a = 0;
-            fn_8016C394(0x3E);
+            SoundMgr_Stop(0x3E);
         }
     }
     CObj_LoadProjMatrix(GetCourseScene3D(), &pos);
@@ -108,20 +108,20 @@ inline void YIState::Update() {
                 if (x14 >= 1.0f) {
                     x14 = 1.0f;
                 }
-                fn_8016C1F8(0x40, x14);
+                SoundMgr_SetVolumeScale(0x40, x14);
             }
         } else if (c == 1) {
             x14 -= 0.003000000026077032f;
-            fn_8016C1F8(0x40, x14);
+            SoundMgr_SetVolumeScale(0x40, x14);
             if (x14 <= 0.0f) {
                 c = 0;
-                fn_8016C394(0x40);
+                SoundMgr_Stop(0x40);
             }
         }
         if (InQuad((const float *)lbl_80370C98, &pos) == 1) {
             x24++;
             if (x24 >= 0x168) {
-                fn_8016C394(0x3F);
+                SoundMgr_Stop(0x3F);
                 d = 0;
                 x24 = 0;
             }
@@ -135,15 +135,15 @@ inline void YIState::Update() {
                     if (x1c >= 1.0f) {
                         x1c = 1.0f;
                     }
-                    fn_8016C1F8(0x3F, x1c);
+                    SoundMgr_SetVolumeScale(0x3F, x1c);
                 }
             }
         } else if (d == 1) {
             x1c -= 0.003000000026077032f;
-            fn_8016C1F8(0x3F, x1c);
+            SoundMgr_SetVolumeScale(0x3F, x1c);
             if (x1c <= 0.0f) {
                 d = 0;
-                fn_8016C394(0x3F);
+                SoundMgr_Stop(0x3F);
             }
         }
     }

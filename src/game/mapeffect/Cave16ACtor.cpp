@@ -105,13 +105,13 @@ extern "C" {
 extern void Object_SetColorAlphaOnly(void *, int MORE_REG_ARGS1(float a));
 extern void Object_RenderJObjTree(void *, int);
 extern void fn_8018D64C(void *);
-extern unsigned char fn_8016C360(int);
+extern unsigned char SoundMgr_IsActive(int);
 extern unsigned char SoundMgr_PlaySE(int);
-extern void fn_8016C1B0(int, int);
+extern void SoundMgr_SetVolume(int, int);
 extern void *CObj_GetLineBufferPtr(void *);
 extern void fn_8018D6F0(void *, void *, float *);
 extern void fn_80182B50(void *, float, float);
-extern void fn_8016C394(int);
+extern void SoundMgr_Stop(int);
 extern void fn_8018D7CC(void *, int);
 extern void fn_80123B48(void *, int);
 extern void Object_DtorWithGXSync(void *, int);
@@ -142,7 +142,7 @@ clDKRain::clDKRain() {
 }
 
 clDKRain::~clDKRain() {
-    fn_8016C394(0x3A);
+    SoundMgr_Stop(0x3A);
     fn_8018D7CC(model, 1);
     fn_80123B48(zone, 1);
     if (archive) Object_DtorWithGXSync(archive, 1);
@@ -163,15 +163,15 @@ void clDKRain::Update() {
         p.z = 30.0f * view[10] + p.z;
         hit = Contains__10ZoneVolumeFP5Vec3f((Zone16A *)zone, &p);
         if (hit) {
-            if (!fn_8016C360(0x3A)) {
+            if (!SoundMgr_IsActive(0x3A)) {
                 SoundMgr_PlaySE(0x3A);
             }
-            fn_8016C1B0(0x3A, 0x46);
+            SoundMgr_SetVolume(0x3A, 0x46);
         } else {
-            if (!fn_8016C360(0x3A)) {
+            if (!SoundMgr_IsActive(0x3A)) {
                 SoundMgr_PlaySE(0x3A);
             }
-            fn_8016C1B0(0x3A, 0x64);
+            SoundMgr_SetVolume(0x3A, 0x64);
             fn_8018D6F0(model, CObj_GetLineBufferPtr(cam), view);
         }
     }

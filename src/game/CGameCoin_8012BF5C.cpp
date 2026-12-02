@@ -139,8 +139,8 @@ extern void fn_8012BD2C(void *);
 extern void fn_8012BDA4(void *);
 extern void SetRumbleOutput(int, int);
 extern void fn_8016B32C(void *);
-extern unsigned char fn_8016C360(int);
-extern void fn_8016C394(int);
+extern unsigned char SoundMgr_IsActive(int);
+extern void SoundMgr_Stop(int);
 extern void fn_8016C554(int);
 extern void fn_8016DA78(void *);
 extern int fn_8016DC90(void *, struct CoinVec *, float);
@@ -1148,8 +1148,8 @@ static inline void CoinParticleManager_Spawn(CoinParticleManager *pm, int kind, 
         return;
     }
     DebugPrintf(s_startCoin, kind, s_coinHpp, 0x1F2);
-    if (fn_8016C360(0xAB) == 1) {
-        fn_8016C394(0xAB);
+    if (SoundMgr_IsActive(0xAB) == 1) {
+        SoundMgr_Stop(0xAB);
     }
     SoundMgr_PlaySE(0xAB);
     idx = 0;
@@ -1641,8 +1641,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
             if (self->defeated) {
                 self->koopa->reqState = 4;
-                if (fn_8016C360(0x37) == 1) {
-                    fn_8016C394(0x37);
+                if (SoundMgr_IsActive(0x37) == 1) {
+                    SoundMgr_Stop(0x37);
                 }
                 fn_80253C74(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), fn_8016DEF4(self->m70));
                 SetCourseScene3D(self->defeatDemo->scene);
@@ -1650,8 +1650,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 g_lakituStartAnimDone = 0;
             } else {
                 self->koopa->reqState = 4;
-                if (fn_8016C360(0x37) == 1) {
-                    fn_8016C394(0x37);
+                if (SoundMgr_IsActive(0x37) == 1) {
+                    SoundMgr_Stop(0x37);
                 }
                 fn_8012BDA4(self->m48);
                 fn_80253C74(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), fn_8016DEF4(self->m70));
@@ -1863,13 +1863,13 @@ extern "C" void BossKoopa_UpdateAnim(BossKoopa *self) { /* 0x8012EC44 size:0x438
     clNormal3D_Exec(self->anims[self->state]);
     if (self->state == 1 && self->frame >= 60.0f && self->frame <= 150.0f) {
         KoopaFireball_SetActive(self->fireball, 1);
-        if (!fn_8016C360(0x37)) {
+        if (!SoundMgr_IsActive(0x37)) {
             SoundMgr_PlaySE(0x37);
         }
     } else {
         KoopaFireball_SetActive(self->fireball, 0);
-        if (fn_8016C360(0x37) == 1) {
-            fn_8016C394(0x37);
+        if (SoundMgr_IsActive(0x37) == 1) {
+            SoundMgr_Stop(0x37);
         }
     }
     KoopaFireball_Update(self->fireball);
@@ -2097,8 +2097,8 @@ static inline void BossKoopa_Delete(BossKoopa *koopa) {
         for (i = 0; i < 4; i++) {
             Object_DtorWithGXSync(koopa->anims[i], 1);
         }
-        if (fn_8016C360(0x37) == 1) {
-            fn_8016C394(0x37);
+        if (SoundMgr_IsActive(0x37) == 1) {
+            SoundMgr_Stop(0x37);
         }
         MemoryManager_TimedFree(koopa);
     }

@@ -77,11 +77,11 @@ extern const float lbl_806D25AC;
 extern const float lbl_806D25B0;
 void ISESlot_StartCleanup(void *slot, int arg);
 void ISESlot_SetByte18c(void *slot, int value);
-unsigned char fn_8016C360(int se);
+unsigned char SoundMgr_IsActive(int se);
 int SoundMgr_PlaySE(int id);
 float *Object_GetJObjLocalMatrix(void *object);
-void fn_8016C288(int se, Vec3f *pos);
-void fn_8016C394(int se);
+void SoundMgr_SetPos(int se, Vec3f *pos);
+void SoundMgr_Stop(int se);
 
 int KartItem_TickTrailingFx(ItemKart *kart)
 {
@@ -100,7 +100,7 @@ int KartItem_TickTrailingFx(ItemKart *kart)
         float *mtx;
         Vec3f pos;
 
-        if (!fn_8016C360(se)) {
+        if (!SoundMgr_IsActive(se)) {
             SoundMgr_PlaySE(se);
         }
         if (kart->object == 0 || kart->driver == 0) {
@@ -111,7 +111,7 @@ int KartItem_TickTrailingFx(ItemKart *kart)
         pos.x = mtx[3];
         pos.y = mtx[7];
         pos.z = mtx[11];
-        fn_8016C288(se, &pos);
+        SoundMgr_SetPos(se, &pos);
     }
     if (kart->counter290 != 0 && kart->stunTime >= lbl_806D25AC) {
         kart->stunTime = lbl_806D25B0;
@@ -121,7 +121,7 @@ int KartItem_TickTrailingFx(ItemKart *kart)
         ISESlot_SetByte18c(kart->iseSlots[kart->currentISESlot], 1);
         kart->effectPhase = 2;
         ClearCurrentItem(kart);
-        fn_8016C394(se);
+        SoundMgr_Stop(se);
     }
     return 1;
 }

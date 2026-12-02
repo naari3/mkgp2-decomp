@@ -155,9 +155,9 @@ void Update__8GateAnimFv(AnimCtrl *a);
 void fn_8023FE74(AnimCtrl *a, int b, int frame);
 void MapAnim_LoadGroup(AnimCtrl *a, const char *file, int b, clNormal3D *m, const char **names);
 void SoundMgr_PlaySE(int id);
-void fn_8016C288(int id, Vec3f *pos);
-void fn_8016C1F8(int id, float vol);
-void fn_8016C394(int id);
+void SoundMgr_SetPos(int id, Vec3f *pos);
+void SoundMgr_SetVolumeScale(int id, float vol);
+void SoundMgr_Stop(int id);
 float LUT_Cosine(float a);
 float LUT_Sine(float a);
 void DebugPrintf(const char *fmt, ...);
@@ -360,7 +360,7 @@ clDNBress::clDNBress() {
 }
 
 clDNBress::~clDNBress() {
-    fn_8016C394(0x44);
+    SoundMgr_Stop(0x44);
     if (anim) {
         delete anim;
         anim = 0;
@@ -396,12 +396,12 @@ void clDNBress::Breathe() {
                 sePlaying = 1;
             }
         } else if (sePlaying) {
-            fn_8016C394(0x44);
+            SoundMgr_Stop(0x44);
             sePlaying = 0;
         }
     }
     if (x68 < 0) {
-        fn_8016C394(0x44);
+        SoundMgr_Stop(0x44);
         sePlaying = 0;
     }
     if (sePlaying == 1) {
@@ -415,7 +415,7 @@ void clDNBress::Breathe() {
         pos.x = m[0][3];
         pos.y = m[1][3];
         pos.z = m[2][3];
-        fn_8016C288(0x44, &pos);
+        SoundMgr_SetPos(0x44, &pos);
     }
     Tick();
     if (cooldown == 0 && sePlaying == 1) {
@@ -435,7 +435,7 @@ void clDNBress::Breathe() {
         sePlaying = 0;
         state = 3;
         fn_8023FE74(anim, 0, lbl_803D0240[1][type] + lbl_803D0240[0][type]);
-        fn_8016C394(0x44);
+        SoundMgr_Stop(0x44);
     }
 }
 
@@ -668,8 +668,8 @@ void clDNBress::Update() {
             pos.z = jobj->mtx[2][3];
             if (g_gameMode != 2) {
                 SoundMgr_PlaySE(0x3D);
-                fn_8016C288(0x3D, &pos);
-                fn_8016C1F8(0x3D, lbl_806DB408);
+                SoundMgr_SetPos(0x3D, &pos);
+                SoundMgr_SetVolumeScale(0x3D, lbl_806DB408);
             }
         } else if (timer >= lbl_803D0240[0][type]) {
             state = 2;

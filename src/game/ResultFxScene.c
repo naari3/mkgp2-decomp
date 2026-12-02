@@ -134,7 +134,7 @@ extern void TexMgr_ApplyAlign(void *tm);
 extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
-extern unsigned char fn_80192010(int id);
+extern unsigned char ClSound_IsActive(int id);
 extern unsigned char clStream_IsPlaying(int id);
 extern void ClSound_PlayBgmStream(int a, int b);
 extern int fn_801932F8(void);
@@ -335,7 +335,7 @@ void clCSPartsConquer::Update() {
         break;
     }
     if (!bgmStarted) {
-        if (fn_80192010(0x1F) == 1) {
+        if (ClSound_IsActive(0x1F) == 1) {
             fn_80192688(0x1F, 1);
         }
         SoundMgr_Play(0x23);

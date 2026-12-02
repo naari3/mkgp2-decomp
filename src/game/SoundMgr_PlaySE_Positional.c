@@ -28,9 +28,9 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) 
 #endif
 extern float Vec3_Magnitude_Wrapper(Vec *v);
 extern void fn_8016C444(int);
-extern void fn_8016C1B0(u32 se, int volume);
-extern void fn_8016C168(u32 se, int pan);
-extern void fn_8016C120(u32 se, int pan);
+extern void SoundMgr_SetVolume(u32 se, int volume);
+extern void SoundMgr_SetPan(u32 se, int pan);
+extern void SoundMgr_SetSurround(u32 se, int pan);
 
 #pragma exceptions on
 void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
@@ -78,9 +78,9 @@ void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
         pan_z = 127.0f;
     }
 
-    fn_8016C1B0(se, (int)volume);
-    fn_8016C168(se, (int)pan_x);
-    fn_8016C120(se, (int)pan_z);
+    SoundMgr_SetVolume(se, (int)volume);
+    SoundMgr_SetPan(se, (int)pan_x);
+    SoundMgr_SetSurround(se, (int)pan_z);
 }
 #pragma exceptions reset
 

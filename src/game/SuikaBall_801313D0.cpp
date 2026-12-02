@@ -212,8 +212,8 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 extern double atan2(double y, double x);
 extern void clNormal3D_Exec(void *o);
 extern void fn_8016B32C(void *ws);
-extern unsigned char fn_8016C360(int id);
-void fn_8016C394(int n);
+extern unsigned char SoundMgr_IsActive(int id);
+void SoundMgr_Stop(int n);
 extern void fn_80192688(int id, int mode);
 extern unsigned char fn_80253C40(void *hud);
 extern void fn_80253C74(void *hud, int goal, int text, int flag);
@@ -640,8 +640,8 @@ static inline void Fireworks_Launch(ShotSet *fw, Vec3 *pos, float kx, float kz, 
         float heading;
         float angle;
         DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
-        if (fn_8016C360(0xab) == 1) {
-            fn_8016C394(0xab);
+        if (SoundMgr_IsActive(0xab) == 1) {
+            SoundMgr_Stop(0xab);
         }
         SoundMgr_PlaySE(0xab);
         i = 0;
@@ -1057,7 +1057,7 @@ clCGameMR::~clCGameMR()
     clCGameMR *self = this;
         delete self->m60;
         FreeBufs(self);
-        fn_8016C394(0x24);
+        SoundMgr_Stop(0x24);
         if (g_weatherSystem != 0) {
             fn_8016C634(g_weatherSystem, 1);
             g_weatherSystem = 0;

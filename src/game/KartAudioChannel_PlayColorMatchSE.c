@@ -19,8 +19,8 @@ extern SurfaceSE KartAudioChannel_PlayColorMatchSE_rodata_802EDCBC[13];
 extern const Vec KartItemAudio_PlaySEByItemId_rodata_802EDD24;
 extern unsigned int Terrain_ApplyCup2FlagPatch(int flags);
 extern void SoundMgr_PlaySE(unsigned int id);
-extern void fn_8016C394(unsigned int id);
-extern void fn_8016C288(unsigned int id, Vec *pos);
+extern void SoundMgr_Stop(unsigned int id);
+extern void SoundMgr_SetPos(unsigned int id, Vec *pos);
 
 void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *self, int ground0, int ground1, float speed)
 {
@@ -63,7 +63,7 @@ void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *self, int ground0, int 
         return;
     }
     if (self->surfaceSE >= 0) {
-        fn_8016C394(self->surfaceSE | ((self->channel & 0xf) << 27));
+        SoundMgr_Stop(self->surfaceSE | ((self->channel & 0xf) << 27));
     }
     self->surfaceSE = KartAudioChannel_PlayColorMatchSE_rodata_802EDCBC[idx].se;
     se = self->surfaceSE;
@@ -76,7 +76,7 @@ void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *self, int ground0, int 
                 pos.x = src->x;
                 pos.y = src->y;
                 pos.z = src->z;
-                fn_8016C288(se | ((self->channel & 0xf) << 27), &pos);
+                SoundMgr_SetPos(se | ((self->channel & 0xf) << 27), &pos);
             }
         }
     }

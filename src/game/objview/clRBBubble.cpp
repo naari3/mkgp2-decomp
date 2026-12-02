@@ -77,10 +77,10 @@ void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 float LUT_Sin12Bit(float);
 void __assert(char *, int, char *);
-unsigned char fn_8016C360(int);
-void fn_8016C394(int);
+unsigned char SoundMgr_IsActive(int);
+void SoundMgr_Stop(int);
 void SoundMgr_PlaySE(int);
-void fn_8016C288(int, const Vec3 *);
+void SoundMgr_SetPos(int, const Vec3 *);
 void *FUN_8003b120(unsigned long);
 void MemoryManager_Free(void *p);
 void DebugPrintf(const char *fmt, ...);
@@ -162,7 +162,7 @@ clRBBubble::clRBBubble(clNormal3D *root) {
 
 clRBBubble::~clRBBubble() {
     int i;
-    if (fn_8016C360(0x38)) fn_8016C394(0x38);
+    if (SoundMgr_IsActive(0x38)) SoundMgr_Stop(0x38);
     if (emitters != 0) MemoryManager_Free(emitters);
     if (models != 0) {
         for (i = 0; i < 3; i++) {
@@ -175,8 +175,8 @@ clRBBubble::~clRBBubble() {
 }
 
 void clRBBubble::Enable(bool on) {
-    if (!on && fn_8016C360(0x38)) {
-        fn_8016C394(0x38);
+    if (!on && SoundMgr_IsActive(0x38)) {
+        SoundMgr_Stop(0x38);
     }
 }
 
@@ -254,8 +254,8 @@ void clRBBubble::Update() {
         if(e->burst>=15) { e->burst=0; e->delay=60; }
         else e->delay=10;
     }
-    if(!fn_8016C360(0x38)) SoundMgr_PlaySE(0x38);
-    fn_8016C288(0x38,&nearest);
+    if(!SoundMgr_IsActive(0x38)) SoundMgr_PlaySE(0x38);
+    SoundMgr_SetPos(0x38,&nearest);
     UpdateParticles(o);
 }
 

@@ -22,7 +22,7 @@ typedef struct KartAudioChannel {
 } KartAudioChannel;
 
 extern const float lbl_806D2940;
-extern void fn_8016C394(int id);
+extern void SoundMgr_Stop(int id);
 
 void KartAudioChannel_Init(KartAudioChannel *self, void *owner, unsigned char flag,
                            unsigned char flag6, int channel, int param0C)
@@ -48,9 +48,9 @@ void KartAudioChannel_Init(KartAudioChannel *self, void *owner, unsigned char fl
 #pragma exceptions on
 void KartAudioChannel_ResetSEsAndSetFlag(KartAudioChannel *self, unsigned char flag)
 {
-    fn_8016C394(((self->channel & 0xf) << 27) | 0x52);
-    fn_8016C394(((self->channel & 0xf) << 27) | 0x51);
-    fn_8016C394(((self->channel & 0xf) << 27) | 0x50);
+    SoundMgr_Stop(((self->channel & 0xf) << 27) | 0x52);
+    SoundMgr_Stop(((self->channel & 0xf) << 27) | 0x51);
+    SoundMgr_Stop(((self->channel & 0xf) << 27) | 0x50);
     self->flag4 = flag;
 }
 #pragma exceptions reset

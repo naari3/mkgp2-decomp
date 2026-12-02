@@ -425,10 +425,10 @@ extern unsigned short lbl_806CFB7A;
 extern int lbl_806D1610, lbl_806D1608;
 extern int lbl_806D166C, lbl_806D1670;
 extern Menu *g_dbgMenuTop;
-void fn_80192348(unsigned int);
+void ClSound_Stop(unsigned int);
 void SoundMgr_Play(unsigned int);
-void fn_8019190C(unsigned int, unsigned char);
-void fn_801915F4(unsigned int, unsigned short);
+void ClSound_SetVolume(unsigned int, unsigned char);
+void ClSound_SetPitch(unsigned int, unsigned short);
 unsigned char fn_801915DC(int);
 void DbgMenu_Pop();
 void fn_801920D4();
@@ -545,12 +545,12 @@ extern "C++" int fn_8017F1E8(int msg, void *, int arg, int, unsigned int sub) {
         switch (sub) {
         case 9:
             if (lbl_806CFB70 != 0xffffffff) {
-                fn_80192348(lbl_806CFB70);
+                ClSound_Stop(lbl_806CFB70);
                 lbl_806CFB70=-1;
             }
             SoundMgr_Play(arg);
-            fn_8019190C(arg,lbl_806CFB78);
-            fn_801915F4(arg,lbl_806CFB7A);
+            ClSound_SetVolume(arg,lbl_806CFB78);
+            ClSound_SetPitch(arg,lbl_806CFB7A);
             lbl_806CFB70=arg;
             break;
         case 1:
@@ -574,7 +574,7 @@ extern "C++" int fn_8017F1E8(int msg, void *, int arg, int, unsigned int sub) {
         case 7:
         case 8:
             if (lbl_806CFB70 != 0xffffffff) {
-                fn_80192348(lbl_806CFB70);
+                ClSound_Stop(lbl_806CFB70);
                 lbl_806CFB70=-1;
             }
             lbl_806CFB78=0x7f;
@@ -629,14 +629,14 @@ extern "C++" int fn_8017EC90(int msg, void *, int arg, int, unsigned int sub) {
         switch (sub) {
         case 9:
             if (lbl_806CFB70 != 0xffffffff) {
-                fn_80192348(lbl_806CFB70);
+                ClSound_Stop(lbl_806CFB70);
                 lbl_806CFB70=-1;
             }
             arg += consoleData_57C[lbl_806D1610];
             SoundMgr_Play(arg);
             lbl_806CFB70=arg;
-            fn_8019190C(arg,lbl_806CFB78);
-            fn_801915F4(lbl_806CFB70,lbl_806CFB7A);
+            ClSound_SetVolume(arg,lbl_806CFB78);
+            ClSound_SetPitch(lbl_806CFB70,lbl_806CFB7A);
             break;
         case 1:
             if (++lbl_806D160C > 1) lbl_806D160C=0;
@@ -659,7 +659,7 @@ extern "C++" int fn_8017EC90(int msg, void *, int arg, int, unsigned int sub) {
         case 7:
         case 8:
             if (lbl_806CFB70 != 0xffffffff) {
-                fn_80192348(lbl_806CFB70);
+                ClSound_Stop(lbl_806CFB70);
                 lbl_806CFB70=-1;
             }
             lbl_806CFB78=(fn_801915DC(arg+consoleData_57C[lbl_806D1610])>>1)&0x7f;

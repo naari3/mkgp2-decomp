@@ -2,7 +2,7 @@
 #include "game/types/PlayerData.h"
 /* clsound voice/listener unit, .text 0x801913B0..0x801933D0, merged from the
  * over-split per-function files (fn_801913B0 needs the listener pool that
- * fn_80192F04 owns: .data 0x80495F20..0x80495F48). */
+ * ClSound_Calc3DParams owns: .data 0x80495F20..0x80495F48). */
 #define lbl_80495F20 lbl_80495F20_hdr
 #include "game/clsound_spatial_private.h"
 #undef lbl_80495F20
@@ -77,7 +77,7 @@ static inline int FindSlot(unsigned int id) {
 
 extern unsigned char ClSound_Initialized;
 
-int fn_801915F4(unsigned int id, unsigned short vol) {
+int ClSound_SetPitch(unsigned int id, unsigned short vol) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -98,7 +98,7 @@ int fn_801915F4(unsigned int id, unsigned short vol) {
 #pragma exceptions off
 extern unsigned char ClSound_Initialized;
 
-int fn_801916FC(unsigned int id, unsigned char vol) {
+int ClSound_SetSurround(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -119,7 +119,7 @@ int fn_801916FC(unsigned int id, unsigned char vol) {
 #pragma exceptions off
 extern unsigned char ClSound_Initialized;
 
-int fn_80191804(unsigned int id, unsigned char vol) {
+int ClSound_SetPan(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -140,7 +140,7 @@ int fn_80191804(unsigned int id, unsigned char vol) {
 #pragma exceptions off
 extern unsigned char ClSound_Initialized;
 
-int fn_8019190C(unsigned int id, unsigned char vol) {
+int ClSound_SetVolume(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -172,7 +172,7 @@ static inline void SetVol(int i, unsigned char vol) {
     }
 }
 
-int fn_80191A14(unsigned int id, float f) {
+int ClSound_SetVolumeScale(unsigned int id, float f) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -200,7 +200,7 @@ extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 extern float PSVECSquareMag(Vec3 *v);
 
 
-int fn_80191B5C(unsigned int id, Vec3 *pts, int n) {
+int ClSound_SetPosNearest(unsigned int id, Vec3 *pts, int n) {
     int slot;
     int best;
     int i;
@@ -250,7 +250,7 @@ typedef struct Vec3 { float x, y, z; } Vec3;
 extern unsigned char ClSound_Initialized;
 
 
-int fn_80191CF4(unsigned int id, Vec3 *pos) {
+int ClSound_SetPos(unsigned int id, Vec3 *pos) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -278,7 +278,7 @@ extern unsigned char ClSound_Initialized;
 extern const Vec3 lbl_8037CEC4;
 
 
-int fn_80191DF8(unsigned int id, float x, float y, float z) {
+int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     int i;
     Vec3 v;
     if (!ClSound_Initialized) {
@@ -318,7 +318,7 @@ int fn_80191F1C(unsigned int id) {
 /* ==== game/clsound/fn_80192010.c (0x80192010) ==== */
 #pragma exceptions off
 
-int fn_80192010(unsigned int id) {
+int ClSound_IsActive(unsigned int id) {
     if (FindSlot(id) >= 0) {
         return 1;
     }
@@ -475,7 +475,7 @@ static inline void ReleaseVoice(unsigned int h) {
     }
 }
 
-int fn_80192348(unsigned int id) {
+int ClSound_Stop(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -800,7 +800,7 @@ int SoundMgr_Play(unsigned int id) {
 
 
 
-int fn_80192F04(unsigned int id, const ClSoundVec* position, unsigned char* volume, unsigned char* pan, unsigned char* surround) {
+int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned char* volume, unsigned char* pan, unsigned char* surround) {
     ClSoundVec delta;
     float near_distance, far_distance, distance;
     if (!ClSound_Initialized) return 0;

@@ -23,25 +23,25 @@ Patches are in `docs/archive/onmoko_patches/merge/` (`git apply`).
 | Function | Issue | TU | Before | Fix | After | Patch |
 | --- | --- | --- | --- | --- | --- | --- |
 | fn_8020B234 (ItemShowcase ctor) | #2361 | game/anon_8020AF08_nm1.cpp | 97.54% (13 lines) | The TU owns `.rodata 0x803C2E50..0x803C3508` (new split line). The 0x6B8-byte blob `lbl_803C2E50` is really three static arrays (0x18C / 0x344 / 0x1E8 bytes) passed to the three `new ShowAnim(...)`. Defined as `static const unsigned int lbl_803C2E50[] / lbl_803C2FDC[] / lbl_803C3320[]`, they pool, giving the target's `addi r30, r5, @l` + `addi r7, r30, 0 / 0x18C / 0x4D0`. | 99.86% (6 lines: `itemId` compare is loaded into r0, target r3; pragmasweep k=2 + 100 decl orders does not fix it) | anon_8020AF08_nm1_pool.patch. Clean build `main.dol: OK` with it applied. |
-| fn_80192F04 (sound volume/pan from listener) | #2394 | game/clsound/fn_80192F04.c | 97.74% (9 lines) | Defining the listener vectors in the same TU as three objects, in the order `lbl_80495F20` (right) / `lbl_80495F2C` (forward) / `lbl_80495F38` (pos + w), instead of one extern `ClSoundListener` struct, gives every instruction. Only the reloc name differs (`...data.0` vs `lbl_80495F20`), which goes away once the data is really in this TU. | instructions 100% | fn_80192F04_codegen_probe.patch. This is a codegen probe, not a link-ready patch: those three objects are owned by game/fog/Fog_UpdateFromCourseScene3D.c (`.data 0x80495F20..F48`). See the merge plan below. |
-| fn_801913B0 | #2439 | game/clsound/fn_801913B0.c | 95.42% (16 diff lines) | Same probe as fn_80192F04. | The pool part is fixed. About 10 lines are left: scheduling around the `lbl_80379554` load, and pragmasweep finds nothing. | fn_801913B0_codegen_probe.patch (probe) |
+| ClSound_Calc3DParams (sound volume/pan from listener) | #2394 | game/clsound/fn_80192F04.c | 97.74% (9 lines) | Defining the listener vectors in the same TU as three objects, in the order `lbl_80495F20` (right) / `lbl_80495F2C` (forward) / `lbl_80495F38` (pos + w), instead of one extern `ClSoundListener` struct, gives every instruction. Only the reloc name differs (`...data.0` vs `lbl_80495F20`), which goes away once the data is really in this TU. | instructions 100% | fn_80192F04_codegen_probe.patch. This is a codegen probe, not a link-ready patch: those three objects are owned by game/fog/Fog_UpdateFromCourseScene3D.c (`.data 0x80495F20..F48`). See the merge plan below. |
+| fn_801913B0 | #2439 | game/clsound/fn_801913B0.c | 95.42% (16 diff lines) | Same probe as ClSound_Calc3DParams. | The pool part is fixed. About 10 lines are left: scheduling around the `lbl_80379554` load, and pragmasweep finds nothing. | fn_801913B0_codegen_probe.patch (probe) |
 
-### Merge plan: clsound listener TU (fn_801913B0, fn_80192F04, Fog_UpdateFromCourseScene3D)
+### Merge plan: clsound listener TU (fn_801913B0, ClSound_Calc3DParams, Fog_UpdateFromCourseScene3D)
 
-`lbl_80495F20/2C/38` are used by fn_801913B0, fn_80192F04 and Fog_UpdateFromCourseScene3D.
+`lbl_80495F20/2C/38` are used by fn_801913B0, ClSound_Calc3DParams and Fog_UpdateFromCourseScene3D.
 They pool in all three, so all three were one file. That file is
 `.text 0x801913B0..0x801933D0` (or at least 0x80192F04..0x801933D0 for a first step).
 It owns `.data 0x80495F20..0x80495F48`, and probably `.rodata` around the `lbl_80379554`
 sound table too.
 
 The text range today holds 22 split TUs: fn_801913B0 … fn_80192688, SoundMgr_Play (asm),
-fn_80192F04, fn_80193134, WeatherSystem_PickVariant, fn_801932F8, and Fog. Two steps:
+ClSound_Calc3DParams, fn_80193134, WeatherSystem_PickVariant, fn_801932F8, and Fog. Two steps:
 
 1. Smallest step: merge `fn_80192F04.c + fn_80193134.c + WeatherSystem_PickVariant.c +
    fn_801932F8.c + fog/Fog_UpdateFromCourseScene3D.c` (0x80192F04..0x801933D0). Move the
    `.data` line from the Fog split into the merged one, and define the three vectors
-   before fn_80192F04, using Fog's definitions. Flags differ: Fog has
-   `extab_padding=b"\x00\x00"` and fn_80192F04 has none. Check extab with
+   before ClSound_Calc3DParams, using Fog's definitions. Flags differ: Fog has
+   `extab_padding=b"\x00\x00"` and ClSound_Calc3DParams has none. Check extab with
    extab_order.json.
 2. Later, fold the 0x801913B0..0x80192F04 TUs into it, once SoundMgr_Play is C.
    SoundMgr_Play is still asm; see docs/wip/soundmgr_play_280lines.c.

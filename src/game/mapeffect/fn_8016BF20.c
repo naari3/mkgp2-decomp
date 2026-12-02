@@ -17,7 +17,7 @@ typedef struct WeatherCtl {
 
 extern WeatherSystem *g_weatherSystem;
 extern void SoundMgr_Play(int id);
-extern void fn_80192348(int id);
+extern void ClSound_Stop(int id);
 
 void fn_8016BF20(WeatherCtl *c, unsigned int cmd, int arg) {
     if (c->active == 0) return;
@@ -51,7 +51,7 @@ void fn_8016BF20(WeatherCtl *c, unsigned int cmd, int arg) {
         if (arg != 0) {
             if (g_weatherSystem != 0 && g_weatherSystem->muted == 0) SoundMgr_Play(0x47);
         } else {
-            if (g_weatherSystem != 0) fn_80192348(0x47);
+            if (g_weatherSystem != 0) ClSound_Stop(0x47);
         }
         break;
     case 6:

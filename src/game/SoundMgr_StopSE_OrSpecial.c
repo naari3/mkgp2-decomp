@@ -1,6 +1,6 @@
 /* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
  * special channel instead. Id 0 is "no sound". */
-extern void fn_8016C394(unsigned int id);
+extern void SoundMgr_Stop(unsigned int id);
 extern void fn_8016C444(int arg);
 
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
@@ -12,7 +12,7 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
             if (channel > 0) {
                 id |= (channel & 0xf) << 27;
             }
-            fn_8016C394(id);
+            SoundMgr_Stop(id);
         }
     }
 }

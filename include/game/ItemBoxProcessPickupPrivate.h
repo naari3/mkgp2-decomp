@@ -32,6 +32,6 @@ extern void fn_8023E324(void *, int);
 extern void fn_8023E154(void *);
 extern void fn_8023E1E4(void *, int, int);
 extern void KartItem_PlaySE_0x09(void *);
-extern void fn_8016C394(int);
+extern void SoundMgr_Stop(int);
 extern void SoundMgr_PlaySE(int);
 #endif

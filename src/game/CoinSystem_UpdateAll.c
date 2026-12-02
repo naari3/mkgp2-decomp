@@ -69,8 +69,8 @@ extern float LUT_Sin12Bit(float deg);
 extern float fn_80186960(float deg);
 extern CoinStats *RoundResult_GetInstance(void);
 extern void fn_801B377C(void);
-extern unsigned char fn_8016C360(int se);
-extern void fn_8016C394(int se);
+extern unsigned char SoundMgr_IsActive(int se);
+extern void SoundMgr_Stop(int se);
 extern void SoundMgr_PlaySE(int se);
 extern void *GetCourseScene3D(void);
 extern void CObj_LoadProjMatrix(void *scene, Vec *v);
@@ -215,13 +215,13 @@ void CoinSystem_UpdateAll(void)
                 }
                 if (c->owner->human == 1) {
                     if (c->mode == 2) {
-                        if (fn_8016C360(0x71) == 1) {
-                            fn_8016C394(0x71);
+                        if (SoundMgr_IsActive(0x71) == 1) {
+                            SoundMgr_Stop(0x71);
                         }
                         SoundMgr_PlaySE(0x71);
                     } else {
-                        if (fn_8016C360(0xAB) == 1) {
-                            fn_8016C394(0xAB);
+                        if (SoundMgr_IsActive(0xAB) == 1) {
+                            SoundMgr_Stop(0xAB);
                         }
                         SoundMgr_PlaySE(0xAB);
                     }

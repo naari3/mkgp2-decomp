@@ -240,9 +240,9 @@ void clMessageTask::v0C() {
 
 clMessageTask::~clMessageTask() {
     if (idx % 2 == 0) {
-        fn_80192348(0x20);
+        ClSound_Stop(0x20);
     } else {
-        fn_80192348(0x21);
+        ClSound_Stop(0x21);
     }
 }
 

@@ -30,36 +30,36 @@ extern float Vec3_Magnitude(const Vec16B *);
 extern void Vec3_Normalize(const Vec16B *, Vec16B *);
 extern float Vec3_Dot(const Vec16B *, const Vec16B *);
 extern float Saturate_Double(float, float, float);
-extern int fn_80192010(int);
+extern int ClSound_IsActive(int);
 extern unsigned char SoundMgr_Play(int);
-extern void fn_80191A14(int, float);
-extern void fn_801915F4(int, int);
-extern void fn_80191CF4(int, const Vec16B *);
-extern void fn_80192348(int);
-extern void fn_8019190C(int, int);
+extern void ClSound_SetVolumeScale(int, float);
+extern void ClSound_SetPitch(int, int);
+extern void ClSound_SetPos(int, const Vec16B *);
+extern void ClSound_Stop(int);
+extern void ClSound_SetVolume(int, int);
 extern unsigned char clStream_IsPlaying(int);
 extern void clStream_setVolume(int, unsigned char);
 extern void clStream_stop(int);
 extern unsigned char ClSound_PlayBgmStream(int, int);
 extern void clStream_fade(int, int);
 extern void fn_80192514(int, int);
-#define Playing(id) ((unsigned char)(g_weatherSystem == 0 ? 0 : fn_80192010(id)))
+#define Playing(id) ((unsigned char)(g_weatherSystem == 0 ? 0 : ClSound_IsActive(id)))
 static inline void Play(int id) {
     if (g_weatherSystem && !g_weatherSystem->muted) SoundMgr_Play(id);
 }
 static inline void Pitch(int id, int p) {
-    if (g_weatherSystem && !g_weatherSystem->muted) fn_801915F4(id,p);
+    if (g_weatherSystem && !g_weatherSystem->muted) ClSound_SetPitch(id,p);
 }
 static inline void Gain(int id, float g) {
-    if (g_weatherSystem && !g_weatherSystem->muted) fn_80191A14(id,g);
+    if (g_weatherSystem && !g_weatherSystem->muted) ClSound_SetVolumeScale(id,g);
 }
 static inline void Position(int id, const Vec16B *p) {
-    if (g_weatherSystem && !g_weatherSystem->muted) fn_80191CF4(id,p);
+    if (g_weatherSystem && !g_weatherSystem->muted) ClSound_SetPos(id,p);
 }
 static inline void Volume(int id, int v) {
-    if (g_weatherSystem && !g_weatherSystem->muted) fn_8019190C(id,v);
+    if (g_weatherSystem && !g_weatherSystem->muted) ClSound_SetVolume(id,v);
 }
-static inline void Stop(int id) { if (g_weatherSystem) fn_80192348(id); }
+static inline void Stop(int id) { if (g_weatherSystem) ClSound_Stop(id); }
 static inline void KartPosition(Kart16B *k, Vec16B *p) {
     p->x=KartDriver_GetKartRootMtx(k)[3];
     p->y=KartDriver_GetKartRootMtx(k)[7];
