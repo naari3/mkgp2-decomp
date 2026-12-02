@@ -112,6 +112,16 @@ real cause was the member (`AcSock::ready` is `volatile`). So what is left is
 one function at a time; look for a cause in a type or declaration (volatile
 or const member, parameter type) before trying statement shapes.
 
+Register-allocation fakematches (37 comments, list them with the
+`FAKEMATCH_KINDS` of `tools/restoration.py`), 2026-12-02: two removed in
+`auto_ONKARTHIT_block.c` with pointer-held locals (regalloc_patterns 131).
+Tried there without result: the `v_vb` copy in KartItem_PerFrameStep (plain
+members, and a textbook inline copy in both local orders: x and z swap f4/f6
+every time) and `CmuVecCross` in CarObject_MainUpdate (the generic
+`PfsVecCross` loses the two `frsp` of the forwarded `up` constants; they need
+a float -> double -> float step whose natural source is unknown). Not tried
+yet: the other three in that unit and the 30 in other units.
+
 Paused 2026-12-01 22:54Z (naari3: class restoration first; restart after it).
 Also checked since the paragraph above, all still needed: the two other
 `data_order.json` units section by section (CarBodyDamage, fn_801F0CBC) and
