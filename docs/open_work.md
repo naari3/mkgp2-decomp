@@ -654,7 +654,10 @@ Tried without result this round:
   - HudFlow, HudResultFlow, HudAlternate: Destroy in the class body gives
     the extab order, but the destructor thunk (generated after every
     function, in the file that is current then) lands in the .cpp's .text;
-    the target has it after Destroy in the header's.
+    the target has it after Destroy in the header's. Checked: a header
+    function generated after the last .cpp function does pull the thunk
+    into that header's .text, so the target's last generated function was
+    from a header (nothing with an extab).
   - clDrawManager (and the other teSingleton units): with the template in
     a header (`static T *ms_instance`, inline dtor) the dtor comes right
     after DrawManager_GetOrCreate; the target has it one export earlier.
@@ -682,6 +685,27 @@ Tried without result this round:
     weak copy in StrPcb_Lifetime.cpp first (needs the TUs merged).
   - FlowCardCheck: ~clFlowCCInterface in the class body is generated last;
     the target has it after clFlowCardCheck::Update.
+  - JointTracks: `virtual ~clMapAnimBase() {}` in the class gives the
+    target order (it comes right after the dead-stripped static AddAnimated,
+    the first user of the vtable), but then the first extab entry is
+    AddAnimated's and mwld 1.3.2 stops with ELF_gen.c 819 (2.6 the same, 2.7
+    ELF_linker.c 8993, 3.0a5.2 crashes). `static inline` AddAnimated moves
+    the dtor after fn_802400A4.
+  - StrPcb_Lifetime_nm1: the target generates ~StrPcbBuffer first and puts
+    it last in .text: defining it after StrPcb_Shutdown gives the extab
+    order, but it also has to be in another file's .text.
+  - clEzTop: swapping ~clEzTopForText and the clEzTopInterface ctor gives
+    the target .text; the target generates ~clEzTopInterface right after
+    Destroy (ours after the clEzTop ctor, whose cleanup names it) and the
+    weak ~clSceneInterface last.
+  - clCSSceneAccoladeTA: the target generates each CoinContinue member
+    right after its first caller (out of line, in a header's .text). Inline
+    members give that place for Update and the ctor, but Draw, the dtor and
+    Select get inlined (dont_inline around the class, a template, out-of-class
+    template members: no change or end of file).
+  - NokoNoko / SuikaBall / CGameCoin: the coin class's inline virtuals are
+    generated right after the matching virtual call (clCGameDK::Draw then
+    Draw of the coin, Update, dtor); ours after the ctor in slot order.
   - .c units with hand-written .extab_user entries (FlowDispatcher, HeapStats,
     RivalRun, ...) keep their declarations.
 - clItemBoxResponder_SpawnDebris pointer walk: `particles[i]` is 81 lines;
