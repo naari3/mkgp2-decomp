@@ -21,7 +21,7 @@ void VfxSlot_BindResource(VfxSlot *self, int resource)
     self->scale = lbl_806D5008;
     self->visible = 1;
     self->alpha = lbl_806D5008;
-    GetSpawnPosition(self->pos, lbl_806D5008, lbl_806D5008, lbl_806D5008);
+    GetSpawnPosition(self->color, lbl_806D5008, lbl_806D5008, lbl_806D5008);
     if (self->slot != 0) {
         self->animDone = 0;
         self->animFrame = lbl_806D4FF8;

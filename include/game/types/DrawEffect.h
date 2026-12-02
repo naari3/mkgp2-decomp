@@ -1,20 +1,50 @@
 #ifndef GAME_TYPES_DRAWEFFECT_H
 #define GAME_TYPES_DRAWEFFECT_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+#include "game/types/Vec.h"
+#include "game/types/VfxSlot.h"
+
+struct KartDriver;
+
+/* An effect: one entry of the DrawEffect pool (0x200 entries of 0x1CC
+ * bytes at g_drawEffectSlots, DrawEffectPool.h). The callback runs once a
+ * frame with the entry. The header up to the slot matches ItemObject. The
+ * members from 0x120 on mean what each callback makes of them; the names
+ * are the common use. */
 typedef struct DrawEffect DrawEffect;
 struct DrawEffect {
-    /* 0x000 */ unsigned char pad_000[0x28];
-    /* 0x028 */ unsigned char active;
-    /* 0x029 */ unsigned char pad_029[0x3];
-    /* 0x02C */ float intensity;
-    /* 0x030 */ unsigned char pad_030[0x5C];
-    /* 0x08C */ float position[3];
-    /* 0x098 */ unsigned char pad_098[0x18];
+    /* 0x000 */ signed char active;
+    /* 0x001 */ unsigned char pad_001[0x3];
+    /* 0x004 */ void *callback;  /* void (*)(DrawEffect *) */
+    /* 0x008 */ int type;        /* index into the spawn table, lbl_80419FB8 */
+    /* 0x00C */ unsigned char pad_00C[0x4];
+    /* 0x010 */ int variant;     /* which joint / colour / part */
+    /* 0x014 */ VfxSlot slot;
+    /* 0x08C */ Vec pos;
+    /* 0x098 */ Vec rot;
+    /* 0x0A4 */ Vec vel;
     /* 0x0B0 */ float scale;
-    /* 0x0B4 */ unsigned char pad_0B4[0x68];
-    /* 0x11C */ void *driver;
+    /* 0x0B4 */ signed char state;
+    /* 0x0B5 */ signed char step;
+    /* 0x0B6 */ unsigned char pad_0B6[0x13];
+    /* 0x0C9 */ signed char finished;  /* set by the owner to end the effect */
+    /* 0x0CA */ unsigned char pad_0CA[0x2];
+    /* 0x0CC */ unsigned char *target;  /* object the effect follows */
+    /* 0x0D0 */ unsigned char pad_0D0[0xC];
+    /* 0x0DC */ unsigned char *child;   /* effect this one spawned */
+    /* 0x0E0 */ unsigned char pad_0E0[0x3C];
+    /* 0x11C */ struct KartDriver *driver;  /* kart the effect belongs to */
+    /* 0x120 */ Vec offset;   /* from the kart or the origin; also a velocity */
+    /* 0x12C */ Vec origin;
+    /* 0x138 */ Vec kartPos;
+    /* 0x144 */ unsigned char pad_144[0xC];
+    /* 0x150 */ float param[6];  /* per effect: grow, base scale, spin, phase... */
+    /* 0x168 */ unsigned char pad_168[0x8];
+    /* 0x170 */ void *handle[2];  /* sprite handles or SE channels */
+    /* 0x178 */ unsigned char pad_178[0x8];
+    /* 0x180 */ unsigned int timers[4];
+    /* 0x190 */ signed char flags[4];  /* per effect: phase, character, mode */
+    /* 0x194 */ unsigned char pad_194[0x38];
 };
 
 #endif /* GAME_TYPES_DRAWEFFECT_H */

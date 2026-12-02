@@ -5,13 +5,13 @@ extern void Vec3_Copy(float *dst, float *src);
 void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, float scale, float intensity,
                                        float *position) {
     if (effect != 0) {
-        Vec3_Copy(effect->position, position);
+        Vec3_Copy(&effect->pos.x, position);
         effect->scale = scale;
-        effect->intensity = intensity;
+        effect->slot.alpha = intensity;
         if (0.0f < intensity) {
-            effect->active = 1;
+            effect->slot.visible = 1;
         } else {
-            effect->active = 0;
+            effect->slot.visible = 0;
         }
     }
 }
