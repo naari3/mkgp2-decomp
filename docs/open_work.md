@@ -168,11 +168,35 @@ build each unless noted:
   but then the first lane load is no longer a temporary of its own
   (`lwz r4` straight into `lane`, target `lwz r3; mr r5,r3`): 99.40%. A
   named `cur = f->lane` is propagated away.
-Not tried yet: AI_CalcLapSpeedBonus, clFlowCard, clFlowBtPlease,
-THPDec (an invented name for a `register` temporary of the SDK routine; the
-THP source would settle it), KartPreview, CSSceneGetTitle fn_80169334 prototype,
-CardSave_Tick_CaptureAndStart, Sci2Card_BuildRetryReceiptLine (2),
-clEnemyRunInterface (3, claimed by another thread).
+Third round, same day (the eight left over; 29 comments now). Removed:
+clFlowBtPlease (133: the PCB slot header bytes are bit-fields) and both
+marks of AI_CalcLapSpeedBonus's lookup (134: the rule tables are
+multi-dimensional arrays). Tried without result:
+- KartPreview fn_8013CC24 with the real `(obj, anim, frame, a, b, c)`
+  prototype: 99.27%, same instructions, only the schedule differs (the
+  target loads `anims14[0]` last, after the float moves). 133 other calls in
+  the repo match with the real order (their `anim` is 0), so the prototype
+  cannot simply be turned round. A `static inline` wrapper in this C unit
+  makes mwld abort ("Missing symbol table entry"). CSSceneGetTitle's
+  fn_80169334 is the same case and was not tried again.
+- clFlowCard NameEntry::MoveKeys: `vert`, `c`, `r`, `wrap` are only used
+  inside it, but as its own locals (six declaration orders) the best is
+  99.39% (wrap, r, c, vert, btn, dx); 720 orders were not swept.
+- amnet_nm3 fn_8028CB64: the status as a bit-field struct (u16 and u8
+  units) 92.8%, as `s16` 95.3%.
+- auto_ONKARTHIT_block.c again: `CmuVecCross` replaced by `PfsVecCross`
+  with non-const parameters, with `up` (and `colY`) held through pointer
+  locals, with double literals: 98.62% every time. The `v_vb` copy as
+  `v_nb = v_vb`, through pointer locals or a reference: 99.95% every time.
+  So neither the pointer-to-const parameter rule (130) nor pointer-held
+  locals (131) applies to these two.
+- FindBonusCommon's float-array view (AI_CalcLapSpeedBonus):
+  `kAILapBonusRules_NonRaceCommon[i].bonus` 99.57%, `p->bonus` 97.42%.
+Left alone: THPDec (an invented name for a `register` temporary of the SDK
+routine; the THP source would settle it), CardSave_Tick_CaptureAndStart and
+Sci2Card_BuildRetryReceiptLine (126 and 128, block-boundary effects of the
+struct copy, already explored at length), clEnemyRunInterface (3, claimed
+by another thread).
 
 Paused 2026-12-01 22:54Z (naari3: class restoration first; restart after it).
 Also checked since the paragraph above, all still needed: the two other
