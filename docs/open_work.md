@@ -1720,6 +1720,11 @@ piece of the port's C++ ABI bridge) and from typed members.
     `schema[i]` loops in six spellings let MWCC create the offset in the
     loop preheader instead (18 to 24 bytes off), also with a second index
     that counts in step. The marked form may be close to the original.
+  - Repeated pragmas from unit merges: `tools/dedup_pragmas.py` removes
+    `#pragma NAME on|off` lines that repeat the state already in force
+    (218 lines in 9 files, 150 of them in clCSSceneAttract.cpp). It forgets
+    the state at push/pop/reset, quoted includes and conditionals; compare
+    main.dol after every run. Run it again after further unit merges.
 
 ### Who is on what (2026-12-01 15:12Z)
 

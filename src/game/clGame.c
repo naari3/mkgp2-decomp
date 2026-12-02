@@ -4813,7 +4813,6 @@ static inline void SetDefaultCourseParameters(void);
 #pragma cplusplus off
 C_REGION_BEGIN
 #pragma use_lmw_stmw off
-#pragma cplusplus off
 /* ==== RaceContext_EnsureSingleton.c ==== */
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
@@ -4944,7 +4943,6 @@ clGame::clGame() {
 #pragma pop
 #pragma cplusplus off
 C_REGION_BEGIN
-#pragma cplusplus off
 
 /* ==== RaceContext_Dtor.c ==== */
 C_REGION_END
@@ -4995,7 +4993,6 @@ void ProcessSystemTick(void) {
     Frame_UpdatePerFrameState();
 }
 
-#pragma cplusplus off
 
 /* ==== RaceFlow_ResetState_FullColdInit.c ==== */
 /* RaceFlow_ResetState_FullColdInit (0x8009D07C): cold reset of the race
@@ -5105,7 +5102,6 @@ void PlayerData_ResetForFlow(void)
     PlayerData_Reset(&g_playerData, 1);
 }
 
-#pragma cplusplus off
 
 /* ==== PlayerData_GetUnlockedItemIdByIndex_U8.c ==== */
 extern int PlayerData_ResolveUnlockedIdByIndex(void *playerData, int index);
@@ -5115,7 +5111,6 @@ unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
     return PlayerData_ResolveUnlockedIdByIndex(&g_playerData, index);
 }
 
-#pragma cplusplus off
 
 /* ==== PlayerData_ApplyItemUnlockById.c ==== */
 extern void PlayerData_GrantItem(void *playerData, int id, int value);
@@ -5125,7 +5120,6 @@ void PlayerData_ApplyItemUnlockById(int id)
     PlayerData_GrantItem(&g_playerData, id, 1);
 }
 
-#pragma cplusplus off
 
 /* ==== SetCourseParams.c ==== */
 C_REGION_END
@@ -6063,7 +6057,6 @@ int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
 }
 
 #pragma use_lmw_stmw off
-#pragma cplusplus off
 
 /* ==== RankSlot_AppendOrUpdate.c ==== */
 typedef struct RankSlotTime {
@@ -6109,7 +6102,6 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
     return slot;
 }
 
-#pragma cplusplus off
 
 /* ==== RaceSys_8009BAC4.c ==== */
 /* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
@@ -6214,7 +6206,6 @@ int Input_IsItemButtonPressed(int buttons)
     return 0;
 }
 
-#pragma cplusplus off
 
 
 /* ==== RaceScene_GetPerspFovyForCup ==== */

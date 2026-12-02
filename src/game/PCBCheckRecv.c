@@ -651,7 +651,6 @@ int PCBComm_UpdateSyncPhase5(void)
 #define SlotHeader SlotHeader_p2
 #define SlotView SlotView_p2
 #define PCBCheckRecv_bss_805A6154 ((SlotView *)PCBCheckRecv_bss_805A6154)
-#pragma exceptions off
 #pragma use_lmw_stmw off
 /* Observed byte/word overlays only; all storage remains externally owned. */
 typedef struct {
@@ -757,8 +756,6 @@ int PCBComm_UpdateSyncPhase1(void)
 /* ==== CommBroadcast.c ==== */
 #define CommEntry CommEntry_p3
 #define g_ringBufferBase ((CommEntry *)g_ringBufferBase)
-#pragma exceptions off
-#pragma use_lmw_stmw off
 /* Per-kart lap and rank bytes in the current ring-buffer entry (see
  * RingBuffer_Getters.c for the entry layout). The host reads its local
  * entry 0; clients read the entry at g_ringReadIdx. */
@@ -850,7 +847,6 @@ C_REGION_END
 #define ReadyFlags ReadyFlags_p4
 #define PCBCheckRecv_bss_805A6154 ((PcbSlot *)PCBCheckRecv_bss_805A6154)
 #pragma exceptions on
-#pragma use_lmw_stmw off
 /* Boot-time PCB link check screen, 0x80084A84..0x80084D98. */
 
 struct BootInput {
@@ -948,8 +944,6 @@ C_REGION_BEGIN
 
 /* ==== BootNotice_CheckEnterCondition.c ==== */
 #define PCBCheckRecv_bss_806D11B8 lbl_806D11B8_p5
-#pragma exceptions on
-#pragma use_lmw_stmw off
 /*
  * BootNotice_CheckEnterCondition @ 0x80084D98 (size 0x60).
  *
@@ -976,7 +970,6 @@ extern unsigned int lbl_806D1880;   // .sbss size 0x8: notice overlay alloc slot
 extern void DisplayContext_Dtor(unsigned int p, int q);
 extern void SetSyncTarget(int target);
 
-#pragma exceptions on
 int BootNotice_CheckEnterCondition(void) {
     if (PCBCheckRecv_bss_806D11B8 == 0) {
         return 0;
@@ -989,7 +982,6 @@ int BootNotice_CheckEnterCondition(void) {
     SetSyncTarget(2);
     return 1;
 }
-#pragma exceptions on
 #undef PCBCheckRecv_bss_806D11B8
 
 /* ==== BootPCBCheck_Init.c ==== */
@@ -997,7 +989,6 @@ int BootNotice_CheckEnterCondition(void) {
 #define PCBCheckRecv_bss_806D11B8 lbl_806D11B8_p6
 #define PCBCheckRecv_bss_806D11BC lbl_806D11BC_p6
 #pragma exceptions off
-#pragma use_lmw_stmw off
 /*
  * BootPCBCheck_Init @ 0x80084DF8 (size 0x90).
  *
@@ -1077,8 +1068,6 @@ extern "C" int BootPCBCheck_Init(void) {
 #undef PCBCheckRecv_bss_806D11BC
 
 /* ==== SetPcbScratchFlag_806d11a4.c ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 extern unsigned int lbl_806D11A4;
 
 void SetPcbScratchFlag_806d11a4(void) {
@@ -1088,7 +1077,6 @@ void SetPcbScratchFlag_806d11a4(void) {
 /* ==== PCBCommSnapshot.c ==== */
 #define PCBCheckRecv_bss_805A6154 ((SnapshotSlot *)PCBCheckRecv_bss_805A6154)
 #pragma exceptions on
-#pragma use_lmw_stmw off
 /* Observed communication-slot bytes only; all storage is external. */
 typedef struct SnapshotHeader {
     BITFIELDS4(unsigned char reserved7:1, unsigned char role:3, unsigned char ready:1, unsigned char reserved0:3)
@@ -1135,7 +1123,6 @@ int PCBComm_PackAndTriggerCardSnapshot(void)
 #define PCBCheckRecv_bss_806D11B0 lbl_806D11B0_p9
 #define PCBCheckRecv_bss_805A6154 ((ResetIOPort *)PCBCheckRecv_bss_805A6154)
 #pragma exceptions off
-#pragma use_lmw_stmw off
 /* ResetIOPorts @ 0x80084FF0, 192 bytes. */
 #include "game/ResetIOPorts_private.h"
 
@@ -1169,7 +1156,6 @@ int ResetIOPorts(void) {
 #undef PCBCheckRecv_bss_805A6154
 
 /* ==== PcbSyncTable_Ptr.c ==== */
-#pragma exceptions off
 #pragma use_lmw_stmw off
 void *PcbSyncTable_Ptr(void)
 {
@@ -1179,7 +1165,6 @@ void *PcbSyncTable_Ptr(void)
 /* ==== SyncSlot.c ==== */
 #define PCBCheckRecv_bss_805AC258 ((unsigned char *)PCBCheckRecv_bss_805AC258)
 #pragma exceptions on
-#pragma use_lmw_stmw off
 /*
  * msg_type 4 sync slot helpers.
  *
@@ -1215,8 +1200,6 @@ void SyncSlot_Reset(void) {
 
 /* ==== CommBroadcast_ClearTable.c ==== */
 #define g_ringBufferBase ((CommEntry *)g_ringBufferBase)
-#pragma exceptions on
-#pragma use_lmw_stmw off
 /* Clear all 64 ring-buffer entries and rewind the indices. */
 typedef struct CommEntry {
     unsigned char data[0xdc];
@@ -1240,8 +1223,6 @@ void CommBroadcast_ClearTable(void)
 
 /* ==== PcbSlotReset.c ==== */
 #define PCBCheckRecv_bss_805A6154 ((PcbScratchSlot *)PCBCheckRecv_bss_805A6154)
-#pragma exceptions on
-#pragma use_lmw_stmw off
 #include "game/PcbSlotReset_private.h"
 
 extern void *memset(void *dest, int value, unsigned long size);
@@ -1321,8 +1302,6 @@ void *RingBuffer_GetKartSlot(int kartIdx) {
 /* ==== PcbSlotSync.c ==== */
 #define lbl_806D3160 lbl_806D3160_p15
 #define PCBCheckRecv_bss_805A6154 ((unsigned char *)PCBCheckRecv_bss_805A6154)
-#pragma exceptions off
-#pragma use_lmw_stmw off
 /* Observed PCB storage views; definitions remain in the existing global units. */
 
 extern int g_myPcbId;
@@ -1385,8 +1364,6 @@ int PcbSyncTable_MyFlagIsSet(void)
 #undef PCBCheckRecv_bss_805A6154
 
 /* ==== PCBCommHostConfirm.c ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 /* Only the observed sync bytes are viewed here; globals retain their ownership. */
 
 extern int g_currentSceneState;
@@ -1436,8 +1413,6 @@ int PCBComm_ConfirmHostLobby(void)
 #pragma exceptions off
 
 /* ==== PcbSync_AnyPeer.c ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 /* PCB sync-table peer scan, 0x80085648..0x800856CC. */
 
 extern int g_myPcbId;
@@ -1459,8 +1434,6 @@ int PcbSync_AnyPeerAtState5(void)
 }
 
 /* ==== PCBComm_PromoteToClientConfirmed.c ==== */
-#pragma exceptions off
-#pragma use_lmw_stmw off
 extern void SetLocalPcbRole(int);
 
 #pragma exceptions on
@@ -1474,8 +1447,6 @@ int PCBComm_PromoteToClientConfirmed(void) {
 #define ReadyFlags ReadyFlags_p19
 #define PCBCheckRecv_bss_805A6154 ((PcbSlot *)PCBCheckRecv_bss_805A6154)
 #define PCBCheckRecv_bss_805AC258 ((signed char *)PCBCheckRecv_bss_805AC258)
-#pragma exceptions off
-#pragma use_lmw_stmw off
 /* PCB sync-table and link-slot peer counters, 0x800856F4..0x80085DD8. */
 
 typedef struct {
@@ -1660,7 +1631,6 @@ int PcbSync_AlwaysZero_Stub(void)
 /* ==== SyncSlot_ApplyCourseChoice.c ==== */
 #define PCBCheckRecv_bss_805AC258 ((unsigned short *)PCBCheckRecv_bss_805AC258)
 #pragma exceptions on
-#pragma use_lmw_stmw off
 /*
  * SyncSlot_ApplyCourseChoice
  *   Reads the sync-slot byte at PCBCheckRecv_bss_805AC258 (delivered via msg_type 4) and
@@ -1865,7 +1835,6 @@ C_REGION_END
 #define lbl_806D3194 lbl_806D3194
 #define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
 #pragma exceptions on
-#pragma use_lmw_stmw on
 /* Link-error screen, 0x8008604C..0x80086170.
  * The shared string pool stays in PcbDebugOverlay.c. A single pool base
  * preserves the original references across this TU boundary.
@@ -2008,8 +1977,6 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define g_ring g_ringBufferBase
 #define g_snaps PCBCheckRecv_bss_805AC258
 #define g_pcbSyncTable (*(Sync *)g_pcbSyncTable)
-#pragma exceptions on
-#pragma use_lmw_stmw on
 /* Observed PCB storage only. Allocation types are opaque external lifetimes. */
 
 class LifecycleListener {

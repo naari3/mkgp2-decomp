@@ -2281,7 +2281,6 @@ int Stats_PacketStats_UI(TestPage *, int, int);
 int SwitchTest_Page(TestPage *, int, int);
 int SystemInfo_UI(TestPage *, int, int);
 
-#pragma exceptions on
 
 int UI_PageDispatcher(TestPage *self, int phase)
 {
@@ -2466,7 +2465,6 @@ OSTime OSGetTime(void);
 void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td);
 }
 
-#pragma exceptions on
 
 extern "C"int SystemInfo_UI(TestPage *self, int phase, int arg)
 {
@@ -2529,7 +2527,6 @@ void Backup_ClearAll(void);
 void Backup_PublishShadowCopy_Inline(void);
 }
 
-#pragma exceptions on
 
 extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg)
 {
@@ -2884,7 +2881,6 @@ extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
 int NetDiag_CounterPage(TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int Stats_PacketStats_UI(TestPage *self, int phase, int unused)
 {
@@ -3110,7 +3106,6 @@ extern const char lbl_806D2D88[5];
 int NetDiag_PacketPage(TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int Stats_Display_UI(TestPage *self, int phase, int arg)
 {
@@ -3177,7 +3172,6 @@ return 1;
 #pragma cplusplus on
 
 
-#pragma exceptions on
 
 extern "C"{
 extern char lbl_8030E598[];
@@ -3282,7 +3276,6 @@ static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int sec
 DrawText(self->text, 0x1A4, y, 7, 1.0f, OperationTime_Page_rodata_803104C4, secs / 3600, (secs / 60) % 60, secs % 60);
 }
 
-#pragma exceptions on
 
 extern "C"int OperationTime_Page(TestPage *self, int phase, int arg)
 {
@@ -3380,7 +3373,6 @@ static inline ClockEntry *ClockSetting_Entry(TestPage *self)
 return &((ClockSettings *)self->data)->day[self->cursor];
 }
 
-#pragma exceptions on
 
 extern "C"int ClockSetting_Page(TestPage *self, int phase, int arg)
 {
@@ -3513,7 +3505,6 @@ extern const char lbl_806D2DAC[3];
 void Backup_PublishShadowCopy_Inline(void);
 }
 
-#pragma exceptions on
 
 extern "C"int CabinetSetting_Page(TestPage *self, int phase, int arg)
 {
@@ -3621,7 +3612,6 @@ unsigned char card_rw_state_machine(void);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int CardCreate_Page(TestPage *self, int phase, int arg)
 {
@@ -4566,7 +4556,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 
-#pragma exceptions on
 
 extern "C"int CardDataTransfer_UI(TestPage *self, int phase, int arg)
 {
@@ -4818,7 +4807,6 @@ DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
 }
 }
 
-#pragma exceptions on
 
 extern "C"int CardDataCheck_UI(TestPage *self, int phase, int arg)
 {
@@ -5678,7 +5666,6 @@ void SoundMgr_Play(int id);
 void ClSound_PlayBgmStream(int id, int arg);
 }
 
-#pragma exceptions on
 
 extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg)
 {
@@ -5860,7 +5847,6 @@ void SpriteHandle_ResetAll(void);
 void SpriteHandlePool_GC(void);
 }
 
-#pragma exceptions on
 
 extern "C"int LampTest_Page(TestPage *self, int phase, int arg)
 {
@@ -6009,7 +5995,6 @@ CameraTest_Page_bss_806D1104 = 0;
 }
 }
 
-#pragma exceptions on
 
 extern "C"int CameraTest_Page(TestPage *self, int phase, int arg)
 {
@@ -8439,7 +8424,6 @@ void StrPcb_ClearStatusBits(void *pcb, int bits);
 int MonitorTest_Page(TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int LampTestIndiv_Page(TestPage *self, int phase, int arg)
 {
@@ -8550,7 +8534,6 @@ static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
     }
 }
 
-#pragma exceptions on
 
 /* fakematch (permuter): propagation off and the accelerator reading kept in
  * `phase`. natural: a separate local with propagation on; that reorders the
@@ -8684,7 +8667,6 @@ void Backup_PublishShadowCopy_Inline(void);
 int SwitchTest_Page(TestPage *, int, int);
 }
 
-#pragma exceptions on
 
 extern "C"int HandleInitialize_Page(TestPage *self, int phase, int arg)
 {
@@ -8789,7 +8771,6 @@ return 1;
 return 0;
 }
 
-#pragma exceptions on
 
 extern "C"int MonitorTest_Page(TestPage *self, int phase, int arg)
 {

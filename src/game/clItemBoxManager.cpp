@@ -557,7 +557,6 @@ return new clItemBox(entry->x, entry->y, entry->z);
 #pragma cplusplus off
 #pragma cats off
 #pragma warn_notinlined off
-#pragma cplusplus off
 /* One spawn table row, as ItemBoxSpawnEntry above: flags bit 0 = no height,
  * bit 1 = end of table. */
 #pragma auto_inline off

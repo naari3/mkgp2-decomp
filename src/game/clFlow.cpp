@@ -1194,7 +1194,6 @@ extern void ClSound_PlayBgmStream(int stream, int flag);
 extern unsigned char fn_801932F8(void);
 extern void clStream_setVolume(int stream, unsigned char vol);
 
-#pragma exceptions on
 
 int InitBGM(void) {
 if (g_flowBgmStarted != 0) {
@@ -1223,7 +1222,6 @@ extern signed char g_flowTimerBeepsLeft, g_flowTimerDigitStyle, g_flowTimerRingS
 extern float g_flowTimerShown, g_flowTimerValue;
 extern void SoundMgr_Play(int);
 
-#pragma exceptions on
 
 int FlowTimer_Set(float value) {
 unsigned char crossed;
@@ -1288,7 +1286,6 @@ extern float g_flowTimerShown, g_flowTimerValue;
 extern double modf(double, double *);
 extern void Sprite_SetAnimTime(void *, float);
 
-#pragma exceptions on
 
 int FlowTimer_UpdateDigits(void) {
 double integral;

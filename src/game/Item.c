@@ -976,7 +976,6 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->renderMatrix);
 #pragma cplusplus off
 #pragma cats off
 #pragma warn_notinlined off
-#pragma cplusplus off
 typedef struct KartDriverCharacterView {
 char pad0[0x1F8];
 unsigned int characterId;

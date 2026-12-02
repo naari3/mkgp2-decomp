@@ -1394,7 +1394,6 @@ extern float KartReaction_Front_data_806CF040;
 extern float KartReaction_Front_data_806CF044;
 extern float KartReaction_Front_data_806CF048;
 
-#pragma exceptions on
 
 int KartReaction_Front(KartDriver_p5 *self) {
 if (self->flag204 == 0) {

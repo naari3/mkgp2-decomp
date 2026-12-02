@@ -2487,8 +2487,6 @@ extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
 extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
 extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
 extern "C" void *clCSPartsExplain_Create(void);
-#pragma auto_inline on
-#pragma auto_inline on
 inline SprInst::~SprInst() {}
 inline void clCSSceneAttract::clTaskInterface::Draw() {}
 inline unsigned char clCSSceneAttract::clTaskInterface::IsDone() { return 1; }
@@ -2514,7 +2512,6 @@ extern "C" void *CardBrowseList_ctor(void *l);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 #pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
@@ -2533,8 +2530,6 @@ extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
     }
     return self;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
@@ -2553,14 +2548,10 @@ extern "C" ListHead *dtor_80157850(ListHead *self, short flag) {
     }
     return self;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" void *CardBrowseList_ctor(void *l) {
     CardBrowseList_Init(l);
     return l;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamcam::Draw() {
     clCSPartsNamcam *self = this;
     SpriteHandle_DrawSingleLayer(0);
@@ -2572,14 +2563,10 @@ inline void clCSPartsNamcam::Draw() {
         DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsNamcam::IsDone() {
     clCSPartsNamcam *o = this;
     return o->state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamcam::Update() {
     clCSPartsNamcam *self = this;
     float x;
@@ -2659,8 +2646,6 @@ inline void clCSPartsNamcam::Update() {
         break;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsNamcam::~clCSPartsNamcam() {
     clCSPartsNamcam *self = this;
     NamCam *cam;
@@ -2686,13 +2671,9 @@ inline clCSPartsNamcam::~clCSPartsNamcam() {
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamcam::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsExplain::Draw() {
     if (this->active && this->cam != 0) {
     if (this->cam->Begin()) {
@@ -2733,13 +2714,9 @@ inline void clCSPartsExplain::Draw() {
     }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsExplain::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsExplain::Update() {
     int i;
     unsigned int n;
@@ -3007,8 +2984,6 @@ inline void clCSPartsExplain::Update() {
         this->state = 9;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsExplain::~clCSPartsExplain() {
     int i;
     SetCourseScene3D(0);
@@ -3032,27 +3007,19 @@ inline clCSPartsExplain::~clCSPartsExplain() {
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsExplain::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline int clCSPartsKart::Respond(float *a, float *b, float *c) {
     *a = mtx[0][2];
     *b = mtx[1][2];
     *c = mtx[2][2];
     return 1;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsKart::~clCSPartsKart() {
     VisualEffectHolder_Dtor(effect, 1);
     KartDriver_Dtor(robj, 1);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsSales::Draw() {
     if (this->active && this->cam->Begin()) {
         int j;
@@ -3092,13 +3059,9 @@ inline void clCSPartsSales::Draw() {
         DrawColoredQuad(0, 0, 0, (int)(255.0f * this->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsSales::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a) {
     float hw;
     float hh;
@@ -3151,8 +3114,6 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
     }
     SprList_PushBack(&layers[layer], &inst);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsSales::Update() {
     int i;
     SprNodeBase *e;
@@ -3342,8 +3303,6 @@ inline void clCSPartsSales::Update() {
         this->state = 9;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag) {
     if (o != 0) {
         int i;
@@ -3403,8 +3362,6 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
     }
     return o;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsSales::~clCSPartsSales() {
     int i;
     SetCourseScene3D(0);
@@ -3439,8 +3396,6 @@ inline clCSPartsSales::~clCSPartsSales() {
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsSales::Release() {
     delete this;
 }
@@ -3465,8 +3420,6 @@ static inline void DropMenuInput(int drop) {
         delete (clMenuInput *)g_pInputState;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNintendo::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -3520,13 +3473,9 @@ inline void clCSPartsNintendo::Draw() {
     }
     GXSavedState_Restore(&tex);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsNintendo::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNintendo::Update() {
     if (state != 9) {
         if (t < 30.0f) {
@@ -3542,8 +3491,6 @@ inline void clCSPartsNintendo::Update() {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsNintendo::~clCSPartsNintendo() {
     if (palette != 0) {
         TEXReleasePalette(&palette);
@@ -3551,13 +3498,9 @@ inline clCSPartsNintendo::~clCSPartsNintendo() {
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNintendo::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamco::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -3611,13 +3554,9 @@ inline void clCSPartsNamco::Draw() {
     }
     NamCamTexture_ctor(&tex);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsNamco::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamco::Update() {
     if (state != 9) {
         if (t < 30.0f) {
@@ -3633,8 +3572,6 @@ inline void clCSPartsNamco::Update() {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsNamco::~clCSPartsNamco() {
     if (palette != 0) {
         TEXReleasePalette(&palette);
@@ -3643,13 +3580,9 @@ inline clCSPartsNamco::~clCSPartsNamco() {
     clRom_PurgeAll();
     fn_8002CFB8(0, 0, 0, 0xFF);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsNamco::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsRanking::Draw() {
     if (started) {
         SpriteHandle_DrawSingleLayer(0);
@@ -3658,13 +3591,9 @@ inline void clCSPartsRanking::Draw() {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsRanking::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsRanking::Update() {
     float fade;
     float now;
@@ -3803,21 +3732,15 @@ inline void clCSPartsRanking::Update() {
         state = 9;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsRanking::~clCSPartsRanking() {
     delete g_drawManager;
     g_drawManager = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsRanking::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsTitle::Draw() {
     if (on) {
         if (sprite != 0) {
@@ -3843,26 +3766,18 @@ inline void clCSPartsTitle::Draw() {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline unsigned char clCSPartsTitle::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline clCSPartsTitle::~clCSPartsTitle() {
     if (sprite != 0) {
         Sprite_Destroy(sprite, 1);
     }
     SpriteHandle_ResetAll();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 inline void clCSPartsTitle::Release() {
     delete this;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h) {
     float proj[4][4];
     float view[3][4];
@@ -3901,8 +3816,6 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
     GXPosition2f32(x + w, y + h);
     GXPosition2f32(x, y + h);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     char *scripts;
     int i;
@@ -4027,8 +3940,6 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     obj574 = 0;
     PreviewModel_InitLists();
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 void clCSPartsSales2::Update() {
     int i;
     VfxVec scissor;
@@ -4313,8 +4224,6 @@ void clCSPartsSales2::Update() {
         PreviewModel_Queue(this->obj574, 7);
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 void clCSPartsSales2::Draw() {
     int i;
     if (this->objs[this->mode] != 0) {
@@ -4434,12 +4343,9 @@ void clCSPartsSales2::Draw() {
     SpriteHandle_DrawSingleLayer(6);
 }
 #pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsSales2::Release() {
     delete this;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSPartsSales2::~clCSPartsSales2() {
     int i;
     if (this->obj574 != 0) {
@@ -4495,14 +4401,11 @@ clCSPartsSales2::~clCSPartsSales2() {
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 unsigned char clCSPartsSales2::IsDone() {
     unsigned char *o = (unsigned char *)this;
     return o[0x10];
 }
 #pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
     int i;
 
@@ -4570,8 +4473,6 @@ extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg) {
         break;
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
     const char *path;
 
@@ -4607,8 +4508,6 @@ extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode) {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline on
 clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     TextPanelIds ids = TextPanelSpriteIds();
     char *info;
@@ -4645,7 +4544,6 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     }
 }
 #pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsRogo2::Update() {
     SprSlot_ClearAll();
     if (sprite != 0) {
@@ -4675,8 +4573,6 @@ void clCSPartsRogo2::Update() {
         break;
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsRogo2::Draw() {
     float a;
     if (sprite != 0) {
@@ -4701,13 +4597,9 @@ void clCSPartsRogo2::Draw() {
     }
     SpriteHandle_DrawSingleLayer(0);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsRogo2::Release() {
     delete this;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSPartsRogo2::~clCSPartsRogo2() {
     if (sprite != 0) {
         Sprite_Destroy(sprite, 1);
@@ -4718,13 +4610,9 @@ clCSPartsRogo2::~clCSPartsRogo2() {
     clRom_PurgeAll();
     fn_8002CFB8(0, 0, 0, 0);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 unsigned char clCSPartsRogo2::IsDone() {
     return done;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSPartsNamcam2::clCSPartsNamcam2() {
     state = 0;
     t = 0.0f;
@@ -4753,8 +4641,6 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
         width = 790.0f;
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsNamcam2::Update() {
     clCSPartsNamcam2 *self = this;
     float fade;
@@ -4839,8 +4725,6 @@ void clCSPartsNamcam2::Update() {
         SpriteHandle_DrawOnce(&c, 7);
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsNamcam2::Draw() {
     clCSPartsNamcam2 *self = this;
     SpriteHandle_DrawSingleLayer(0);
@@ -4851,13 +4735,9 @@ void clCSPartsNamcam2::Draw() {
     SpriteHandle_DrawSingleLayer(5);
     SpriteHandle_DrawSingleLayer(6);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsNamcam2::Release() {
     delete this;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSPartsNamcam2::~clCSPartsNamcam2() {
     clCSPartsNamcam2 *self = this;
     NamCamC *cam;
@@ -4889,18 +4769,12 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 unsigned char clCSPartsNamcam2::IsDone() {
     return state == 9;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 extern "C" void *clCSSceneAttract_Create(void) {
     return new clCSSceneAttract;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 extern "C" void clCSSceneAttract_DebugPrint(void) {
     if (g_attractScene != 0) {
         OverlayText(1, 1, 2, lbl_80367628, g_attractScene->loopCount);
@@ -4909,13 +4783,9 @@ extern "C" void clCSSceneAttract_DebugPrint(void) {
         OverlayText(1, 1, 5, lbl_80367658, clCSSceneAttract_data_8048FD50[g_attractScene->kind]);
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSSceneAttract::Release() {
     delete this;
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSSceneAttract::clCSSceneAttract() {
     loopCount = 0;
     scene = 0;
@@ -4967,8 +4837,6 @@ clCSSceneAttract::clCSSceneAttract() {
     PreloadResource(0x1553);
     PreloadResource(0x1554);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 clCSSceneAttract::~clCSSceneAttract() {
     ReleaseResource(0x1553);
     ReleaseResource(0x1554);
@@ -4988,8 +4856,6 @@ clCSSceneAttract::~clCSSceneAttract() {
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSPartsTitle::Update() {
     float fade;
     int prev;
@@ -5024,8 +4890,6 @@ void clCSPartsTitle::Update() {
         state = 9;
     }
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSSceneAttract::Update() {
     int prev = credits;
     credits = CreditMgr_GetCreditCount(0);
@@ -5193,8 +5057,6 @@ void clCSSceneAttract::Update() {
     SetRumbleOutput(0, rumble);
     RumbleUpdate();
 }
-#pragma use_lmw_stmw off
-#pragma auto_inline on
 void clCSSceneAttract::Draw() {
     DropMenuInput(0);
     if (!done) {
@@ -5229,7 +5091,6 @@ void clCSSceneAttract::Draw() {
     }
 }
 #pragma use_lmw_stmw on
-#pragma auto_inline on
 clCSPartsSales::clCSPartsSales(int a)
 {
     unsigned int j;
@@ -5343,18 +5204,13 @@ extern "C" List *LayerList_dtor(List *self, short flag)
     }
     return self;
 }
-#pragma use_lmw_stmw on
 #pragma auto_inline off
 extern "C" void *SceneCache_AcquireACamera(void *p0, int p1) {
     return SceneCache_Acquire((SceneCacheList *)p0, p1, 2);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 extern "C" void *SceneCache_AcquireModel(void *p0, int p1) {
     return SceneCache_Acquire((SceneCacheList *)p0, p1, 3);
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type)
 {
     SceneCacheEntry entry;
@@ -5414,12 +5270,9 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
     list->insert(pos, entry);
     return entry.obj;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 extern "C" void *SceneCache_AcquireNormal(void *p0, int p1) {
     return SceneCache_Acquire((SceneCacheList *)p0, p1, 0);
 }
-#pragma use_lmw_stmw on
 #pragma auto_inline on
 clCSPartsExplain::clCSPartsExplain()
 {
@@ -5484,7 +5337,6 @@ clCSPartsExplain::clCSPartsExplain()
         }
     }
 }
-#pragma use_lmw_stmw on
 #pragma auto_inline off
 extern "C" void *clCSPartsExplain_Create(void)
 {
@@ -5492,8 +5344,6 @@ extern "C" void *clCSPartsExplain_Create(void)
     Frame_UpdatePerFrameState();
     return new clCSPartsExplain;
 }
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
 {
     g_attractScene = this;

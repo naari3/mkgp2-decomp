@@ -681,7 +681,6 @@ extern const float lbl_806D9D94;
 }
 
 
-#pragma exceptions on
 static inline InputState *input_state(void) {
     InputState *state = (InputState *)g_pInputState;
 
