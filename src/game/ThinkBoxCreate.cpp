@@ -461,19 +461,19 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C"{
-typedef struct AISpeedOwner_p14 {
+typedef struct AISpeedOwner {
 void *vtable;
 void *car;
 void *partnerCar;
 int frame;
-} AISpeedOwner_p14;
-typedef struct AISpeedRender_p14 {
+} AISpeedOwner;
+typedef struct AISpeedRender {
 char pad[0x1F8];
 int state;
 char pad1FC[0x40];
 int rank;
 int lap;
-} AISpeedRender_p14;
+} AISpeedRender;
 extern void *Read_U32_p14[8];
 extern AIPairRecord lbl_806793D8[8];
 extern int lbl_806D1920;
@@ -484,8 +484,8 @@ extern float GetBaseSpeedMax(void *, int, int);
 extern float GetBaseSpeedMin(void *, int, int);
 extern float *fn_801DE7B8(void);
 extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender_p14 *KartController_GetRenderObj_p14(void *);
-extern AISpeedRender_p14 *CarObject_GetRenderObj_p14(void *);
+extern AISpeedRender *KartController_GetRenderObj(void *);
+extern AISpeedRender *CarObject_GetRenderObj(void *);
 extern int AI_GetLapDifference(void *);
 extern float AI_CalcDistanceSpeedBonus(int, int, int);
 extern float AI_CalcLapSpeedBonus(int, int, int, int);
@@ -502,8 +502,8 @@ float scale = fn_801DE7B8()[kart];
 SetSpeed_p14(ctrl, max * scale, min * scale);
 }
 static inline float LapBonus_p14(void *ctrl, int kart) {
-int rank = KartController_GetRenderObj_p14(ctrl)->rank;
-int lap = KartController_GetRenderObj_p14(ctrl)->lap;
+int rank = KartController_GetRenderObj(ctrl)->rank;
+int lap = KartController_GetRenderObj(ctrl)->lap;
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
@@ -533,7 +533,7 @@ int worst = 0;
 for (int i = 0; i < 4; ++i) {
 void *car = GetPlayerCarBySlot(i);
 if (car) {
-int rank = CarObject_GetRenderObj_p14(car)->rank;
+int rank = CarObject_GetRenderObj(car)->rank;
 if (worst < rank || last == 0) { worst = rank; last = car; }
 }
 }
@@ -545,7 +545,7 @@ int best = 8;
 for (int i = 0; i < 4; ++i) {
 void *car = GetPlayerCarBySlot(i);
 if (car) {
-int rank = CarObject_GetRenderObj_p14(car)->rank;
+int rank = CarObject_GetRenderObj(car)->rank;
 if (rank < best || first == 0) { best = rank; first = car; }
 }
 }
@@ -589,19 +589,19 @@ UpdateAll(self);
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 extern void *PathFollower_EnsureGlobalAlloc_p13(void);
-extern void fn_801DC510_p13(void *pf_p13, int arg_p13);
-extern void fn_801E6E4C_p13(void *kart_p13, int arg_p13);
+extern void fn_801DC510(void *pf, int arg);
+extern void fn_801E6E4C(void *kart, int arg);
 extern void *Read_U32_p13[8];
-extern int g_gameMode_p13;
-void fn_801EB91C(void *self_p13, int arg_p13) {
-int i_p13;
-if (g_gameMode_p13 != 1) {
-for (i_p13 = 0; i_p13 < 8; i_p13++) {
-if (Read_U32_p13[i_p13] != 0) {
-fn_801E6E4C_p13(Read_U32_p13[i_p13], arg_p13);
+extern int g_gameMode;
+void fn_801EB91C(void *self, int arg) {
+int i;
+if (g_gameMode != 1) {
+for (i = 0; i < 8; i++) {
+if (Read_U32_p13[i] != 0) {
+fn_801E6E4C(Read_U32_p13[i], arg);
 }
 }
-fn_801DC510_p13(PathFollower_EnsureGlobalAlloc_p13(), 0);
+fn_801DC510(PathFollower_EnsureGlobalAlloc_p13(), 0);
 }
 }
 #pragma cplusplus reset
@@ -645,19 +645,6 @@ return tbl[g_pseudoRandomCounter++ % 16];
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C"{
-typedef struct AISpeedOwner_p11 {
-void *vtable;
-void *car;
-void *partnerCar;
-int frame;
-} AISpeedOwner_p11;
-typedef struct AISpeedRender_p11 {
-char pad[0x1F8];
-int state;
-char pad1FC[0x40];
-int rank;
-int lap;
-} AISpeedRender_p11;
 extern void *Read_U32_p11[8];
 extern AIPairRecord lbl_806793D8[8];
 extern int lbl_806D1920;
@@ -668,8 +655,8 @@ extern float GetBaseSpeedMax(void *, int, int);
 extern float GetBaseSpeedMin(void *, int, int);
 extern float *fn_801DE7B8(void);
 extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender_p11 *KartController_GetRenderObj_p11(void *);
-extern AISpeedRender_p11 *CarObject_GetRenderObj_p11(void *);
+extern AISpeedRender *KartController_GetRenderObj(void *);
+extern AISpeedRender *CarObject_GetRenderObj(void *);
 extern int AI_GetLapDifference(void *);
 extern float AI_CalcDistanceSpeedBonus(int, int, int);
 extern float AI_CalcLapSpeedBonus(int, int, int, int);
@@ -686,8 +673,8 @@ float scale = fn_801DE7B8()[kart];
 SetSpeed_p11(ctrl, max * scale, min * scale);
 }
 static inline float LapBonus_p11(void *ctrl, int kart) {
-int rank = KartController_GetRenderObj_p11(ctrl)->rank;
-int lap = KartController_GetRenderObj_p11(ctrl)->lap;
+int rank = KartController_GetRenderObj(ctrl)->rank;
+int lap = KartController_GetRenderObj(ctrl)->lap;
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
@@ -724,7 +711,7 @@ Vec rot;
 Vec pos;
 ~CollisionObject();
 };
-struct AIFrameOwner : AISpeedOwner_p11 {
+struct AIFrameOwner : AISpeedOwner {
 char opaque10[8];
 unsigned char flag18, flag19;
 char opaque1A[0x12];
@@ -754,11 +741,11 @@ float fn_801DCC6C(int);
 }
 struct FramePairRecord {
 int kartId;
-AISpeedRender_p11 *driver;
+AISpeedRender *driver;
 int rankDifference;
 int waypoint;
 int nearestKart;
-AISpeedRender_p11 *nearestDriver;
+AISpeedRender *nearestDriver;
 float distanceSquared;
 int catchupTimer;
 float catchupDistanceSq;
@@ -778,13 +765,13 @@ static inline float FrameVecSquare(const Vec *v) {
 float x=v->x*v->x, y=v->y*v->y, z=v->z*v->z;
 return (x+y)+z;
 }
-static inline void FrameUpdatePairs(int &i, AISpeedRender_p11 *player, float px, float py, float pz) {
-AISpeedRender_p11 *driver;
+static inline void FrameUpdatePairs(int &i, AISpeedRender *player, float px, float py, float pz) {
+AISpeedRender *driver;
 FramePairRecord *p;
 for (i=0;i<8;++i) {
 p=&FramePairs()[i];
 if (p && p->driver) {
-driver = (AISpeedRender_p11 *)p->driver;
+driver = (AISpeedRender *)p->driver;
 float *mtx = KartDriver_GetKartRootMtx(driver);
 float z, y, x;
 x=mtx[3]; y=mtx[7]; z=mtx[11];
@@ -817,7 +804,7 @@ p->playerDistance=dx*dx+dz*dz;
 }
 }
 }
-static inline void FrameFindRank(int &index, int rank, AISpeedRender_p11 *&driver, FramePairRecord *&record) {
+static inline void FrameFindRank(int &index, int rank, AISpeedRender *&driver, FramePairRecord *&record) {
 for (; index < 8; ++index) {
 record = &FramePairs()[index];
 if (record && record->driver && record->driver->rank == rank) {
@@ -826,7 +813,7 @@ break;
 }
 }
 }
-static inline void FrameRaceProgress(AISpeedRender_p11 *player, int waypoint, AISpeedRender_p11 *rival,
+static inline void FrameRaceProgress(AISpeedRender *player, int waypoint, AISpeedRender *rival,
 FramePairRecord *record, int &playerProgress, int &rivalProgress) {
 int count = Path_GetTotalCount(g_pathSystem);
 int playerLap = player->lap;
@@ -847,7 +834,7 @@ float distance;
 int maxFrames = lbl_806D1920;
 ++self_p11->frame;
 if (maxFrames < self_p11->frame) self_p11->frame=maxFrames;
-AISpeedRender_p11 *player = CarObject_GetRenderObj_p11(self_p11->car);
+AISpeedRender *player = CarObject_GetRenderObj(self_p11->car);
 float *mtx = KartDriver_GetKartRootMtx(player);
 float px=mtx[3],py=mtx[7],pz=mtx[11];
 int pairIndex;
@@ -889,7 +876,7 @@ p->catchupDistanceSq=lbl_806DA3F4;
 int behindIndex;
 self_p11->flag18 = behindIndex = 0;
 if (player->rank == 0) {
-AISpeedRender_p11 *behind = 0;
+AISpeedRender *behind = 0;
 FramePairRecord *behindRecord;
 FrameFindRank(behindIndex, 1, behind, behindRecord);
 if (behind) {
@@ -905,7 +892,7 @@ self_p11->flag18 = 1;
 int aheadIndex;
 self_p11->flag19 = aheadIndex = 0;
 if (player->rank == 5) {
-AISpeedRender_p11 *ahead = 0;
+AISpeedRender *ahead = 0;
 FramePairRecord *aheadRecord;
 FrameFindRank(aheadIndex, 4, ahead, aheadRecord);
 if (ahead) {
@@ -962,13 +949,13 @@ if (p) p->speedBonus=lbl_806DA3F4;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-typedef struct PathSlot_p10 {
+typedef struct PathSlot {
 float v[3];
 float speed;
 float accel;
 int ids[3];
-} PathSlot_p10;
-class KartAI_p10 {
+} PathSlot;
+class KartAI {
 public:
 virtual void v8();
 virtual void vC();
@@ -978,7 +965,7 @@ extern "C"{
 extern void *Read_U32_p10[8];
 extern int g_cupId;
 extern int g_roundIndex;
-extern PathSlot_p10 lbl_806792D8_p10[8];
+extern PathSlot lbl_806792D8[8];
 extern const float lbl_806DA3E0;
 extern const float lbl_806DA3E4;
 void *GetEnemyParam(void);
@@ -1021,7 +1008,7 @@ mode = g_gameMode;
 items = AI_GetItemList(GetEnemyParam(), mode, cup, round, kart);
 return items;
 }
-#define self_p10 ((KartAI_p10 *)this)
+#define self_p10 ((KartAI *)this)
 void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
 void *ctrl = Read_U32_p10[kart];
 if (ctrl == 0) return;
@@ -1050,19 +1037,6 @@ fn_801E6C10(ctrl, items[ReplayRandCursor_Advance(items, count, 0)]);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-typedef struct AISpeedOwner_p9 {
-void *vtable;
-void *car;
-void *partnerCar;
-int frame;
-} AISpeedOwner_p9;
-typedef struct AISpeedRender_p9 {
-char pad[0x1F8];
-int state;
-char pad1FC[0x40];
-int rank;
-int lap;
-} AISpeedRender_p9;
 extern void *Read_U32_p9[8];
 extern AIPairRecord lbl_806793D8[8];
 extern int lbl_806D1920;
@@ -1073,8 +1047,8 @@ extern float GetBaseSpeedMax(void *, int, int);
 extern float GetBaseSpeedMin(void *, int, int);
 extern float *fn_801DE7B8(void);
 extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender_p9 *KartController_GetRenderObj_p9(void *);
-extern AISpeedRender_p9 *CarObject_GetRenderObj_p9(void *);
+extern AISpeedRender *KartController_GetRenderObj(void *);
+extern AISpeedRender *CarObject_GetRenderObj(void *);
 extern int AI_GetLapDifference(void *);
 extern float AI_CalcDistanceSpeedBonus(int, int, int);
 extern float AI_CalcLapSpeedBonus(int, int, int, int);
@@ -1091,12 +1065,12 @@ float scale = fn_801DE7B8()[kart];
 SetSpeed_p9(ctrl, max * scale, min * scale);
 }
 static inline float LapBonus_p9(void *ctrl, int kart) {
-int rank = KartController_GetRenderObj_p9(ctrl)->rank;
-int lap = KartController_GetRenderObj_p9(ctrl)->lap;
+int rank = KartController_GetRenderObj(ctrl)->rank;
+int lap = KartController_GetRenderObj(ctrl)->lap;
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
-typedef struct GPOwner { AISpeedOwner_p9 common; int field10, followDistance; } GPOwner;
+typedef struct GPOwner { AISpeedOwner common; int field10, followDistance; } GPOwner;
 typedef struct GPStatus { char pad[0x10]; unsigned long long flagsA, flagsB; } GPStatus;
 typedef struct GPDriver {
 char pad[0x1F4]; int state; char pad1F8[0x44]; int rank;
@@ -1123,16 +1097,16 @@ GPSetSpeed(ctrl, max, min);
 }
 static inline float GPLapBonus(void *ctrl, int kart) {
 int lap;
-int rank = KartController_GetRenderObj_p9(ctrl)->rank;
-lap = KartController_GetRenderObj_p9(ctrl)->lap;
+int rank = KartController_GetRenderObj(ctrl)->rank;
+lap = KartController_GetRenderObj(ctrl)->lap;
 {
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
 }
 static inline float GPDistanceBonus(GPOwner *self_p9, void *ctrl, int kart) {
-int rank = KartController_GetRenderObj_p9(ctrl)->rank;
-return AI_CalcDistanceSpeedBonus(kart, CarObject_GetRenderObj_p9(self_p9->common.car)->rank, rank);
+int rank = KartController_GetRenderObj(ctrl)->rank;
+return AI_CalcDistanceSpeedBonus(kart, CarObject_GetRenderObj(self_p9->common.car)->rank, rank);
 }
 static inline int HasFlags(GPStatus *status, unsigned long long mask) {
 unsigned long long flags = status->flagsA;
@@ -1474,19 +1448,19 @@ return bonus;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-typedef struct Vec3_p7 {
+typedef struct Vec3 {
 float x;
 float y;
 float z;
-} Vec3_p7;
-typedef struct KartMovement_p7 {
+} Vec3;
+typedef struct KartMovement {
 unsigned char _pad00[0x40];
-Vec3_p7 posXYZ;
-Vec3_p7 prevPos;
+Vec3 posXYZ;
+Vec3 prevPos;
 unsigned char _pad58[0x88 - 0x58];
-Vec3_p7 orientMatTrans;
+Vec3 orientMatTrans;
 unsigned char _pad94[0x324 - 0x94];
-} KartMovement_p7;
+} KartMovement;
 struct AIItemController {
 char pad[0xEC];
 int itemTimer;
@@ -1510,10 +1484,10 @@ int AI_GetLapDifference(void *);
 unsigned char AI_CheckItemSuppression(int, int, int);
 unsigned char AI_HasItem(void *);
 void *KartDriver_GetJObjRootIfReady(void *);
-void Object_GetJObjPositionVec_p7(void *, Vec3_p7 *);
+void Object_GetJObjPositionVec(void *, Vec3 *);
 float AI_GetYaw(void *);
 int AI_GetItemType(void *);
-unsigned char AI_CheckTargetInRange_p7(int, Vec3_p7, Vec3_p7, float);
+unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
 unsigned char AI_RollItemUseProbability(int);
 int GetCourseSectionType(int);
 void AI_UseItem(void *, void *);
@@ -1544,12 +1518,12 @@ AIItemRender *target = KartController_GetRenderObj_p7(ctrl);
 if (timer <= 0) {
 use = 1;
 } else {
-Vec3_p7 from;
-Vec3_p7 to;
-Object_GetJObjPositionVec_p7(KartDriver_GetJObjRootIfReady(KartController_GetRenderObj_p7(ctrl)), &from);
+Vec3 from;
+Vec3 to;
+Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(KartController_GetRenderObj_p7(ctrl)), &from);
 float yaw = AI_GetYaw(ctrl);
-Object_GetJObjPositionVec_p7(KartDriver_GetJObjRootIfReady(CarObject_GetRenderObj_p7(self->car)), &to);
-if (AI_CheckTargetInRange_p7(AI_GetItemType(ctrl), from, to, yaw)) {
+Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(CarObject_GetRenderObj_p7(self->car)), &to);
+if (AI_CheckTargetInRange(AI_GetItemType(ctrl), from, to, yaw)) {
 if (AI_RollItemUseProbability(rank)) {
 use = 1;
 target = CarObject_GetRenderObj_p7(self->car);
@@ -1588,19 +1562,6 @@ AI_UseItem(ctrl, target);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-typedef struct AISpeedOwner_p6 {
-void *vtable;
-void *car;
-void *partnerCar;
-int frame;
-} AISpeedOwner_p6;
-typedef struct AISpeedRender_p6 {
-char pad[0x1F8];
-int state;
-char pad1FC[0x40];
-int rank;
-int lap;
-} AISpeedRender_p6;
 extern void *Read_U32_p6[8];
 extern AIPairRecord lbl_806793D8[8];
 extern int lbl_806D1920;
@@ -1611,8 +1572,8 @@ extern float GetBaseSpeedMax(void *, int, int);
 extern float GetBaseSpeedMin(void *, int, int);
 extern float *fn_801DE7B8(void);
 extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender_p6 *KartController_GetRenderObj_p6(void *);
-extern AISpeedRender_p6 *CarObject_GetRenderObj_p6(void *);
+extern AISpeedRender *KartController_GetRenderObj(void *);
+extern AISpeedRender *CarObject_GetRenderObj(void *);
 extern int AI_GetLapDifference(void *);
 extern float AI_CalcDistanceSpeedBonus(int, int, int);
 extern float AI_CalcLapSpeedBonus(int, int, int, int);
@@ -1629,43 +1590,30 @@ float scale = fn_801DE7B8()[kart];
 SetSpeed_p6(ctrl, max * scale, min * scale);
 }
 static inline float LapBonus_p6(void *ctrl, int kart) {
-int rank = KartController_GetRenderObj_p6(ctrl)->rank;
-int lap = KartController_GetRenderObj_p6(ctrl)->lap;
+int rank = KartController_GetRenderObj(ctrl)->rank;
+int lap = KartController_GetRenderObj(ctrl)->lap;
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
-typedef struct Vec3_p6 {
-float x;
-float y;
-float z;
-} Vec3_p6;
-typedef struct KartMovement_p6 {
-unsigned char _pad00[0x40];
-Vec3_p6 posXYZ;
-Vec3_p6 prevPos;
-unsigned char _pad58[0x88 - 0x58];
-Vec3_p6 orientMatTrans;
-unsigned char _pad94[0x324 - 0x94];
-} KartMovement_p6;
 extern void *GetPlayerCarObject(void);
 extern float *KartDriver_GetKartRootMtx(void *);
-extern const Vec3_p6 lbl_803BD8A8;
+extern const Vec3 lbl_803BD8A8;
 /* With the zero vector defined here, Update matches only with this. */
 extern const float lbl_806DA3E8, lbl_806DA3EC, lbl_806DA3F0, lbl_806DA3F4;
 extern void *g_pathSystem;
 extern int Waypoint_FindNearest(void *, int, float, float, float, float);
-extern float PSVECSquareDistance_p6(const Vec3_p6 *, const Vec3_p6 *);
+extern float PSVECSquareDistance(const Vec3 *, const Vec3 *);
 extern int fn_801DCCE4(void);
 extern float fn_801DCCBC( );
 extern int fn_801DCC94(int);
 extern float fn_801DCC6C(int);
-static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3_p6 *player, float pz) {
+static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3 *player, float pz) {
 if (record && record->driver) {
 float *m = KartDriver_GetKartRootMtx(record->driver);
 float z, y, x;
 AIPairRecord *other;
 int i;
-Vec3_p6 from;
+Vec3 from;
 x = m[3]; y = m[7]; z = m[11];
 record->waypoint = Waypoint_FindNearest(g_pathSystem, 0, x, y, z, lbl_806DA3E8);
 record->nearestKart = -1;
@@ -1677,13 +1625,13 @@ from.x = x; from.y = y; from.z = z;
 for (i = 0, other = base; i < 8; ++i, ++other) {
 if (record != other && other->driver) {
 float *n = KartDriver_GetKartRootMtx(other->driver);
-Vec3_p6 to;
+Vec3 to;
 float distance;
 float ny = n[7];
 float nz = n[11];
 float nx = n[3];
 to.x = nx; to.y = ny; to.z = nz;
-distance = PSVECSquareDistance_p6(&to, &from);
+distance = PSVECSquareDistance(&to, &from);
 if (distance < record->distanceSquared) {
 record->distanceSquared = distance;
 record->nearestKart = i;
@@ -1723,9 +1671,9 @@ record->speedBonus = lbl_806DA3F4;
 static inline float GetRangeSq( ) { float range = fn_801DCCBC( ); range *= range; return range; }
 }
 void clEnemyThinkBoxVSsvr::Update() {
-AISpeedOwner_p6 *self = (AISpeedOwner_p6 *)this;
-AISpeedRender_p6 *player;
-Vec3_p6 position;
+AISpeedOwner *self = (AISpeedOwner *)this;
+AISpeedRender *player;
+Vec3 position;
 AIPairRecord *base;
 AIPairRecord *record;
 int i;
@@ -1734,7 +1682,7 @@ float pz;
 base = (AIPairRecord *)lbl_806D1920;
 ++self->frame;
 if ((int)base < self->frame) self->frame = (int)base;
-if (GetPlayerCarObject()) player = CarObject_GetRenderObj_p6(GetPlayerCarObject());
+if (GetPlayerCarObject()) player = CarObject_GetRenderObj(GetPlayerCarObject());
 else player = 0;
 { struct Words { int w[3]; }; *(Words *)&position = *(const Words *)&lbl_803BD8A8; }
 if (player) {
@@ -1779,23 +1727,11 @@ for (i = 0, record = base; i < 8; ++i, ++record) ResetRecord_p6(record);
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-typedef struct PathSlot_p5 {
-float v[3];
-float speed;
-float accel;
-int ids[3];
-} PathSlot_p5;
-class KartAI_p5 {
-public:
-virtual void v8();
-virtual void vC();
-virtual void Think(int kart);
-};
 extern "C"{
 extern void *Read_U32_p5[8];
 extern int g_cupId;
 extern int g_roundIndex;
-extern PathSlot_p5 lbl_806792D8_p5[8];
+extern PathSlot lbl_806792D8[8];
 extern const float lbl_806DA3E0;
 extern const float lbl_806DA3E4;
 void *GetEnemyParam(void);
@@ -1852,7 +1788,7 @@ unsigned char KartMovement_CanReceiveItem(void *, int);
 static inline int ItemAt(const int *items, unsigned int index) {
 return items[index];
 }
-#define self_p5 ((KartAI_p5 *)this)
+#define self_p5 ((KartAI *)this)
 void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
 void *ctrl = Read_U32_p5[kart];
 if (!ctrl) return;
@@ -1864,8 +1800,8 @@ KartController_SetTargetSpeed(ctrl, speed, speed);
 self_p5->Think(kart);
 }
 fn_801DC740(kart, fn_801E6D64(ctrl));
-lbl_806792D8_p5[kart].speed = fn_801E6CFC(ctrl);
-lbl_806792D8_p5[kart].accel = fn_801E6CC8(ctrl);
+lbl_806792D8[kart].speed = fn_801E6CFC(ctrl);
+lbl_806792D8[kart].accel = fn_801E6CC8(ctrl);
 KartController_TimedUpdate(ctrl);
 int item = -1;
 if (fn_801E6DD4(ctrl)) {
@@ -1898,13 +1834,6 @@ void *car;
 void *partnerCar;
 int frame;
 } AISpeedOwner_p4;
-typedef struct AISpeedRender_p4 {
-char pad[0x1F8];
-int state;
-char pad1FC[0x40];
-int rank;
-int lap;
-} AISpeedRender_p4;
 extern void *Read_U32_p4[8];
 extern AIPairRecord lbl_806793D8[8];
 extern int lbl_806D1920;
@@ -1917,8 +1846,8 @@ extern float GetBaseSpeedMax(void *, int, int);
 extern float GetBaseSpeedMin(void *, int, int);
 extern float *fn_801DE7B8(void);
 extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender_p4 *KartController_GetRenderObj_p4(void *);
-extern AISpeedRender_p4 *CarObject_GetRenderObj_p4(void *);
+extern AISpeedRender *KartController_GetRenderObj(void *);
+extern AISpeedRender *CarObject_GetRenderObj(void *);
 extern int AI_GetLapDifference(void *);
 extern float AI_CalcDistanceSpeedBonus(int, int, int);
 extern float AI_CalcLapSpeedBonus(int, int, int, int);
@@ -1935,8 +1864,8 @@ float scale = fn_801DE7B8()[kart];
 SetSpeed_p4(ctrl, max * scale, min * scale);
 }
 static inline float LapBonus_p4(void *ctrl, int kart) {
-int rank = KartController_GetRenderObj_p4(ctrl)->rank;
-int lap = KartController_GetRenderObj_p4(ctrl)->lap;
+int rank = KartController_GetRenderObj(ctrl)->rank;
+int lap = KartController_GetRenderObj(ctrl)->lap;
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps_p4 - lap, difference, rank);
 }
@@ -1961,7 +1890,7 @@ int cup;
 void *param;
 int drank;
 void **p;
-AISpeedRender_p4 *reference;
+AISpeedRender *reference;
 int lap;
 int rank;
 float min;
@@ -1990,23 +1919,23 @@ cup = g_cupId_p4;
 round = g_roundIndex_p4;
 max = GetBaseSpeedMax(param, cup, round);
 min = GetBaseSpeedMin(param, cup, round);
-drank = KartController_GetRenderObj_p4(ctrl)->rank;
+drank = KartController_GetRenderObj(ctrl)->rank;
 usePrimary = 1;
 p = Read_U32_p4;
 for (i = 0; i < 8; ++i, ++p) {
 void *other = *p;
 if (other && ctrl != other) {
-if (KartController_GetRenderObj_p4(other)->state == 6) {
-if (drank < KartController_GetRenderObj_p4(ctrl)->rank) usePrimary = 0;
+if (KartController_GetRenderObj(other)->state == 6) {
+if (drank < KartController_GetRenderObj(ctrl)->rank) usePrimary = 0;
 }
 }
 }
-if (usePrimary) reference = CarObject_GetRenderObj_p4(self_p4->car);
-else reference = CarObject_GetRenderObj_p4(self_p4->partnerCar);
+if (usePrimary) reference = CarObject_GetRenderObj(self_p4->car);
+else reference = CarObject_GetRenderObj(self_p4->partnerCar);
 bonus = AI_CalcDistanceSpeedBonus(kart, reference->rank, drank);
 max += bonus; min += bonus;
-rank = KartController_GetRenderObj_p4(ctrl)->rank;
-lap = KartController_GetRenderObj_p4(ctrl)->lap;
+rank = KartController_GetRenderObj(ctrl)->rank;
+lap = KartController_GetRenderObj(ctrl)->lap;
 bonus = PairLapBonus(ctrl, kart, rank, lap);
 max += bonus; min += bonus;
 AI_DecideAndUseItem_PairTracking_p4(self_p4, kart);
@@ -2029,19 +1958,6 @@ Pair(self_p4, kart);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C"{
-typedef struct AISpeedOwner_p3 {
-void *vtable;
-void *car;
-void *partnerCar;
-int frame;
-} AISpeedOwner_p3;
-typedef struct AISpeedRender_p3 {
-char pad[0x1F8];
-int state;
-char pad1FC[0x40];
-int rank;
-int lap;
-} AISpeedRender_p3;
 extern void *Read_U32_p3[8];
 extern AIPairRecord lbl_806793D8[8];
 extern int lbl_806D1920;
@@ -2052,8 +1968,8 @@ extern float GetBaseSpeedMax(void *, int, int);
 extern float GetBaseSpeedMin(void *, int, int);
 extern float *fn_801DE7B8(void);
 extern void KartController_SetTargetSpeed(void *, float, float);
-extern AISpeedRender_p3 *KartController_GetRenderObj_p3(void *);
-extern AISpeedRender_p3 *CarObject_GetRenderObj_p3(void *);
+extern AISpeedRender *KartController_GetRenderObj(void *);
+extern AISpeedRender *CarObject_GetRenderObj(void *);
 extern int AI_GetLapDifference(void *);
 extern float AI_CalcDistanceSpeedBonus(int, int, int);
 extern float AI_CalcLapSpeedBonus(int, int, int, int);
@@ -2070,24 +1986,11 @@ float scale = fn_801DE7B8()[kart];
 SetSpeed_p3(ctrl, max * scale, min * scale);
 }
 static inline float LapBonus_p3(void *ctrl, int kart) {
-int rank = KartController_GetRenderObj_p3(ctrl)->rank;
-int lap = KartController_GetRenderObj_p3(ctrl)->lap;
+int rank = KartController_GetRenderObj(ctrl)->rank;
+int lap = KartController_GetRenderObj(ctrl)->lap;
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
-typedef struct Vec3 {
-float x;
-float y;
-float z;
-} Vec3;
-typedef struct KartMovement {
-unsigned char _pad00[0x40];
-Vec3 posXYZ;
-Vec3 prevPos;
-unsigned char _pad58[0x88 - 0x58];
-Vec3 orientMatTrans;
-unsigned char _pad94[0x324 - 0x94];
-} KartMovement;
 typedef struct PairItemController { char pad[0xEC]; int itemTimer, hitTimer; } PairItemController;
 typedef struct PairItemRender { char pad[0x248]; int kartId; } PairItemRender;
 extern unsigned char AI_HasItem(void *);
@@ -2106,7 +2009,7 @@ static inline void Decrement(int timer, int &result) {
 result = timer;
 if (timer > 0) result = timer - 1;
 }
-void AI_DecideAndUseItem_PairTracking(AISpeedOwner_p3 *self, int kart) {
+void AI_DecideAndUseItem_PairTracking(AISpeedOwner *self, int kart) {
 PairItemController *ctrl = (PairItemController *)Read_U32_p3[kart];
 AIPairRecord *record = &lbl_806793D8[kart];
 int decisionValue;
@@ -2117,19 +2020,19 @@ int timer;
 Decrement(ctrl->itemTimer, timer);
 ctrl->itemTimer = timer;
 if (decisionValue <= 0) {
-int laps = g_totalLaps - KartController_GetRenderObj_p3(ctrl)->lap;
+int laps = g_totalLaps - KartController_GetRenderObj(ctrl)->lap;
 int use;
 int difference = AI_GetLapDifference(ctrl);
 void *target;
-decisionValue = KartController_GetRenderObj_p3(ctrl)->rank;
+decisionValue = KartController_GetRenderObj(ctrl)->rank;
 use = 0;
-target = KartController_GetRenderObj_p3(ctrl);
+target = KartController_GetRenderObj(ctrl);
 if (AI_CheckItemSuppression(kart, laps, difference)) {
 if (timer <= 0) use = 1;
 else if (record->nearestDriver) {
 Vec3 from, to;
 float yaw;
-Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(KartController_GetRenderObj_p3(ctrl)), &from);
+Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(KartController_GetRenderObj(ctrl)), &from);
 yaw = AI_GetYaw(ctrl);
 Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(record->nearestDriver), &to);
 if (AI_CheckTargetInRange(AI_GetItemType(ctrl), from, to, yaw)) {
@@ -2142,8 +2045,8 @@ if (use) {
 fn_801DC6B4(kart, 1);
 switch (GetCourseSectionType(AI_GetItemType(ctrl))) {
 case 1: case 2: case 3: case 4:
-AI_UseItem(ctrl, KartController_GetRenderObj_p3(ctrl));
-fn_801DC6E4(kart, ((PairItemRender *)KartController_GetRenderObj_p3(ctrl))->kartId);
+AI_UseItem(ctrl, KartController_GetRenderObj(ctrl));
+fn_801DC6E4(kart, ((PairItemRender *)KartController_GetRenderObj(ctrl))->kartId);
 return;
 case 5: case 6: case 7: break;
 case 9: break;
@@ -2241,18 +2144,6 @@ FindNearestKart(record, base, &pos, &p);
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-typedef struct PathSlot {
-float v[3];
-float speed;
-float accel;
-int ids[3];
-} PathSlot;
-class KartAI {
-public:
-virtual void v8();
-virtual void vC();
-virtual void Think(int kart);
-};
 extern "C"{
 extern void *Read_U32_p1[8];
 extern int g_cupId;
@@ -2313,19 +2204,6 @@ fn_801E6C10(ctrl, target);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-typedef struct AISpeedOwner {
-void *vtable;
-void *car;
-void *partnerCar;
-int frame;
-} AISpeedOwner;
-typedef struct AISpeedRender {
-char pad[0x1F8];
-int state;
-char pad1FC[0x40];
-int rank;
-int lap;
-} AISpeedRender;
 extern void *Read_U32_p0[8];
 extern AIPairRecord lbl_806793D8[8];
 extern int lbl_806D1920;
@@ -2429,5 +2307,5 @@ Speed(self, kart);
 
 
 #pragma cplusplus on
-extern "C" const Vec3_p6 lbl_803BD8A8_p6 = {0.0f, 0.0f, 0.0f};
+extern "C" const Vec3 lbl_803BD8A8 = {0.0f, 0.0f, 0.0f};
 #pragma cplusplus reset
