@@ -1,8 +1,10 @@
 /* ItemObject_Tick_Dispatch16To1d (0x800E246C): handheld item kinds
- * 0x16..0x1D held by the character until the hold flag 0x18C is set. Kind
+ * 0x16..0x1D held by the character until the release flag is set. Kind
  * 0x19 pulses its scale along per-axis keyframe curves, kind 0x1B keeps a
  * second sprite nudged toward the camera, kind 0x1C flickers, and the
  * others drive a child effect from a named joint. */
+#include "game/types/ItemObject.h"
+#include "game/types/HeldPropWork.h"
 #include "game/types/Vec.h"
 
 typedef struct PulseKey {
@@ -16,8 +18,8 @@ typedef struct {
 
 extern const char ItemObject_Tick_rodata_8032E060[];
 extern unsigned char lbl_805DF3D0[];
-extern void fn_800D748C(unsigned char *self);
-extern unsigned char *ItemObject_AllocFromPool(void (*fn)(unsigned char *));
+extern void fn_800D748C(ItemObject *self);
+extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
@@ -25,14 +27,14 @@ extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, in
 extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
 extern void SpriteSlot_TickAnim(void *slot);
 extern void SpriteSlot_Container_Free(void *self);
-extern void ItemObject_DecrementCategoryBudget(unsigned char *self);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_SparkSprayCompound_Init(unsigned char *self);
 extern void Effect_BindRes25_Init(unsigned char *self);
 extern void CoinJumpFx_SpawnSlots(unsigned char *self);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(unsigned char *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Matrix4_Identity(float m[4][4]);
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
@@ -80,11 +82,6 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double x);
 
-#define F(o) (*(float *)(self + (o)))
-#define I(o) (*(int *)(self + (o)))
-#define U32(o) (*(unsigned int *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
-#define P(o) (*(unsigned char **)(self + (o)))
 
 static inline float sinf(float x)
 {
@@ -98,8 +95,9 @@ static inline void Timer_Tick(unsigned int *t)
     }
 }
 
-void ItemObject_Tick_Dispatch16To1d(unsigned char *self)
+void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
 {
+    HeldPropWork *w = (HeldPropWork *)self->work;
     PulseTable tbl;
     float m[4][4];
     float sm[4][4];
@@ -115,104 +113,104 @@ void ItemObject_Tick_Dispatch16To1d(unsigned char *self)
     int i;
     int j;
 
-    switch (S8(0xC8)) {
+    switch (self->state) {
     case 0:
-        switch (I(0x8)) {
+        switch (self->kind) {
         case 0x16:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x16);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x16);
             break;
         case 0x17:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x17);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x17);
             break;
         case 0x18:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x18);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x18);
             break;
         case 0x19:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x19);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x19);
             break;
         case 0x1A:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x1A);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1A);
             break;
         case 0x1B:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x1B);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1B);
             break;
         case 0x1C:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x1C);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1C);
             break;
         case 0x1D:
-            SpriteSlot_InitNonLoop(self + 0x14, 0x1D);
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1D);
             break;
         }
-        self[0x14] = 4;
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-        F(0x2C) = 0.0f;
-        F(0x100) = 0.0f;
-        F(0x104) = 0.0f;
-        Mtx44_GetTranslation_RowMajor((Vec *)(self + 0xA0), KartDriver_GetJointByIdx(P(0x184), 12));
-        switch (I(0x8)) {
+        self->sprite.flags = 4;
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.alpha = 0.0f;
+        w->fade = 0.0f;
+        w->phase = 0.0f;
+        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
+        switch (self->kind) {
         case 0x16:
-            P(0x138) = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
         case 0x17:
             break;
         case 0x18:
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 3, 0.0f);
-            P(0x138) = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+            w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         case 0x19:
             break;
         case 0x1A:
-            P(0x138) = DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
+            w->fx = DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
             break;
         case 0x1B:
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x544, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(self + 0x14, names + 0x558, 0x10, 1);
-            P(0x148) = ItemObject_AllocFromPool(fn_800D748C);
-            if (P(0x148) != 0) {
-                SpriteSlot_InitNonLoop(P(0x148) + 0x14, 0x1B);
-                SpriteSlot_SetTranslateDxDy(P(0x148) + 0x14, 0.0f, -0.008333334f);
-                SpriteSlot_SetJointVisibilityByName(P(0x148) + 0x14, names + 0x544, 0x10, 1);
-                SpriteSlot_SetJointVisibilityByName(P(0x148) + 0x14, names + 0x558, 0x10, 0);
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(P(0x148) + 0x14, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x544, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x558, 0x10, 1);
+            w->child = ItemObject_AllocFromPool(fn_800D748C);
+            if (w->child != 0) {
+                SpriteSlot_InitNonLoop(&w->child->sprite, 0x1B);
+                SpriteSlot_SetTranslateDxDy(&w->child->sprite, 0.0f, -0.008333334f);
+                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, names + 0x544, 0x10, 1);
+                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, names + 0x558, 0x10, 0);
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&w->child->sprite, 1);
             }
             break;
         }
-        U32(0xF0) = 0;
-        S8(0xC8) = 1;
-        S8(0xC9) = 0;
+        w->timers[0] = 0;
+        self->state = 1;
+        self->step = 0;
     case 1:
         break;
     }
 
-    if (S8(0x18C)) {
-        SpriteSlot_Container_Free(P(0x148));
-        P(0x148) = 0;
-        if (P(0x138) != 0) {
-            *(signed char *)(P(0x138) + 0xC9) = 1;
+    if (w->release) {
+        SpriteSlot_Container_Free(w->child);
+        w->child = 0;
+        if (w->fx != 0) {
+            *(signed char *)(w->fx + 0xC9) = 1;
         }
-        P(0x138) = 0;
+        w->fx = 0;
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;
     }
-    if (I(0x8) == 0x16) {
+    if (self->kind == 0x16) {
         GabyouItem_BuildLocalTransformFromHandJoint(self, 0, 1.0f, 2.8797927f, 1.0f);
     } else {
         GabyouItem_BuildLocalTransformFromHandJoint(self, 0, 0.0f, 2.8797927f, 1.0f);
     }
-    if (I(0x8) == 0x19) {
+    if (self->kind == 0x19) {
         tbl = *(const PulseTable *)(names + 0x3FC);
         k = tbl.axis;
         out = &s.x;
         for (i = 0; i < 3; i++) {
-            if (F(0x104) <= k->t[0]) {
+            if (w->phase <= k->t[0]) {
                 *out = k->v[1];
-            } else if (k->t[8] <= F(0x104)) {
+            } else if (k->t[8] <= w->phase) {
                 *out = k->v[8];
             } else {
                 for (j = 0; j < 8; j++) {
-                    if (k->t[j] <= F(0x104) && F(0x104) < k->t[j + 1]) {
-                        *out = (F(0x104) - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) + k->v[j];
+                    if (k->t[j] <= w->phase && w->phase < k->t[j + 1]) {
+                        *out = (w->phase - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) + k->v[j];
                     }
                 }
             }
@@ -220,86 +218,86 @@ void ItemObject_Tick_Dispatch16To1d(unsigned char *self)
             k++;
             out++;
         }
-        Mtx_TransposeToMtx44(m, self + 0x48);
+        Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Matrix4_Identity(sm);
         Mtx44_Scale_PerAxis(sm, sm, s.x, s.y, s.z);
         Matrix4_Multiply(m, sm, m);
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, m);
-        F(0x104) += 1.0f;
-        if (101.0f <= F(0x104)) {
-            F(0x104) = 101.0f;
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+        w->phase += 1.0f;
+        if (101.0f <= w->phase) {
+            w->phase = 101.0f;
         }
     }
-    SpriteSlot_TickAnim(self + 0x14);
-    F(0x100) += 0.1f;
-    if (1.0f < F(0x100)) {
-        F(0x100) = 1.0f;
+    SpriteSlot_TickAnim(&self->sprite);
+    w->fade += 0.1f;
+    if (1.0f < w->fade) {
+        w->fade = 1.0f;
     }
-    F(0x2C) = F(0x100);
-    if (FinalLapCoinJump_CheckActiveForObject(P(0x184))) {
-        self[0x28] = 0;
+    self->sprite.alpha = w->fade;
+    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+        self->sprite.animated = 0;
     } else {
-        self[0x28] = 1;
+        self->sprite.animated = 1;
     }
-    switch (I(0x8)) {
+    switch (self->kind) {
     case 0x16:
-        if (P(0x138) != 0) {
-            JointByName_GetWorldPosition(&v, self + 0x14, names + 0x574);
-            if (S8(0x28)) {
-                Effect_TwoChildPlace_AndForward_E4(P(0x138), v, 2.0f * F(0xC4), F(0x2C));
+        if (w->fx != 0) {
+            JointByName_GetWorldPosition(&v, &self->sprite, names + 0x574);
+            if (self->sprite.animated) {
+                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_TwoChildPlace_AndForward_E4(P(0x138), v, 2.0f * F(0xC4), 0.0f);
+                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, 0.0f);
             }
         }
         break;
     case 0x18:
-        if (P(0x138) != 0) {
-            JointByName_GetWorldPosition(&v2, self + 0x14, names + 0x58C);
-            if (S8(0x28)) {
-                Effect_BuildYawPitchScaleMtx_48(P(0x138), v2, 2.5f * F(0xC4), F(0x2C));
+        if (w->fx != 0) {
+            JointByName_GetWorldPosition(&v2, &self->sprite, names + 0x58C);
+            if (self->sprite.animated) {
+                Effect_BuildYawPitchScaleMtx_48(w->fx, v2, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_BuildYawPitchScaleMtx_48(P(0x138), v2, 2.5f * F(0xC4), 0.0f);
+                Effect_BuildYawPitchScaleMtx_48(w->fx, v2, 2.5f * self->scale, 0.0f);
             }
         }
         break;
     case 0x1A:
-        if (P(0x138) != 0) {
-            JointByName_GetWorldPosition(&v3, self + 0x14, names + 0x5A0);
-            if (S8(0x28)) {
-                CoinJumpFx_UpdateParticleGrid(P(0x138), v3, 0.7f * F(0xC4), F(0x2C));
+        if (w->fx != 0) {
+            JointByName_GetWorldPosition(&v3, &self->sprite, names + 0x5A0);
+            if (self->sprite.animated) {
+                CoinJumpFx_UpdateParticleGrid(w->fx, v3, 0.7f * self->scale, self->sprite.alpha);
             } else {
-                CoinJumpFx_UpdateParticleGrid(P(0x138), v3, 0.7f * F(0xC4), 0.0f);
+                CoinJumpFx_UpdateParticleGrid(w->fx, v3, 0.7f * self->scale, 0.0f);
             }
         }
         break;
     case 0x1B:
-        if (P(0x148) != 0) {
-            Mtx_Copy(P(0x148) + 0x48, self + 0x48);
-            Vec3_Copy((Vec *)(P(0x148) + 0xA0), (Vec *)(self + 0xA0));
-            Vec3_Copy((Vec *)(P(0x148) + 0xAC), (Vec *)(self + 0xAC));
-            *(float *)(P(0x148) + 0xC4) = F(0xC4);
-            if (S8(0x28)) {
-                *(float *)(P(0x148) + 0x2C) = F(0x2C);
+        if (w->child != 0) {
+            Mtx_Copy(w->child->sprite.matrix, self->sprite.matrix);
+            Vec3_Copy(&w->child->position, &self->position);
+            Vec3_Copy(&w->child->rotation, &self->rotation);
+            w->child->scale = self->scale;
+            if (self->sprite.animated) {
+                w->child->sprite.alpha = self->sprite.alpha;
             } else {
-                *(float *)(P(0x148) + 0x2C) = 0.0f;
+                w->child->sprite.alpha = 0.0f;
             }
-            Vec3_Subtract_DestFirst(&d, (Vec *)(lbl_805DF3D0 + 0x80), (Vec *)(P(0x148) + 0xA0));
+            Vec3_Subtract_DestFirst(&d, (Vec *)(lbl_805DF3D0 + 0x80), &w->child->position);
             Vec3_Scale(&d, &d, 0.1f * (1.0f / Vec3_Magnitude_Wrapper(&d)));
-            Mtx_TransposeToMtx44(tm, P(0x148) + 0x48);
+            Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
             Mtx44_Translate(tm, tm, d);
-            DbgScene_CopyMatrix3x4Transpose(P(0x148) + 0x48, tm);
+            DbgScene_CopyMatrix3x4Transpose(w->child->sprite.matrix, tm);
         }
-        if (U32(0xF0) == 0) {
-            U32(0xF0) = 60;
+        if (w->timers[0] == 0) {
+            w->timers[0] = 60;
         }
         break;
     case 0x1C:
-        F(0x104) = BuildOrientationFromYaw(0.034906577f + F(0x104));
-        F(0x2C) *= 0.2f * sinf(F(0x104)) + 0.6f;
+        w->phase = BuildOrientationFromYaw(0.034906577f + w->phase);
+        self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
-    Timer_Tick((unsigned int *)(self + 0xF0));
-    Timer_Tick((unsigned int *)(self + 0xF4));
-    Timer_Tick((unsigned int *)(self + 0xF8));
-    Timer_Tick((unsigned int *)(self + 0xFC));
+    Timer_Tick((unsigned int *)(&w->timers[0]));
+    Timer_Tick((unsigned int *)(&w->timers[1]));
+    Timer_Tick((unsigned int *)(&w->timers[2]));
+    Timer_Tick((unsigned int *)(&w->timers[3]));
 }
