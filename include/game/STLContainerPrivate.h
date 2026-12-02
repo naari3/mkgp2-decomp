@@ -4,7 +4,8 @@ struct STLNode { STLNode *left, *right; unsigned int state; unsigned char value[
 struct STLPolicy { unsigned char tag; STLPolicy() {} };
 struct STLCompare { STLCompare() {} };
 /* A template (MSL's tree): its members are instantiated at the end of the
- * TU, after the static initializer, which is where the original has them. */
+ * TU, and only the static initializer of the one global needs them, so they
+ * come after it, which is where the original has them. */
 template <class T> struct STLTreeT {
     unsigned int count;
     STLNode *root;
