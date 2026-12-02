@@ -3,7 +3,7 @@
 extern unsigned char g_ClStream_Initialized;
 extern ClStream g_ClStreams[];
 
-int fn_80194AE0(unsigned int i, unsigned char vol) {
+int ClStream_SetVolume(unsigned int i, unsigned char vol) {
     ClStream *s;
     ClStream *p;
     if (!g_ClStream_Initialized) {

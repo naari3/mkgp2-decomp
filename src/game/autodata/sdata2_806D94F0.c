@@ -5,8 +5,8 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_80194108();
-extern void fn_80194130();
+extern void SoundHeap_Free();
+extern void SoundHeap_Alloc();
 extern char lbl_80399F28[];
 extern char lbl_80399FA0[];
 extern char lbl_8039A018[];
@@ -63,11 +63,11 @@ typedef struct lbl_806D99E4_Pool {
 
 /* decl: unsigned int */
 void *const lbl_806D94F0[1] = {
-    (void *)fn_80194130
+    (void *)SoundHeap_Alloc
 };
 /* decl: unsigned int */
 void *const lbl_806D94F4[1] = {
-    (void *)fn_80194108
+    (void *)SoundHeap_Free
 };
 const float lbl_806D94F8 = 0.0078125f;
 const double lbl_806D9500 = 4503599627370496.0;

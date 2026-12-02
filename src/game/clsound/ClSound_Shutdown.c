@@ -9,7 +9,7 @@ extern int lbl_806CF010;
 extern void *lbl_806D16B4;
 extern void *lbl_806D16B8;
 extern void *lbl_806D16BC;
-extern void fn_8019522C(void);
+extern void ClStream_Shutdown(void);
 extern void sndQuit(void);
 extern void ARReset(void);
 extern void AIReset(void);
@@ -18,7 +18,7 @@ extern void OSFreeToHeap(int heap, void *ptr);
 void ClSound_Shutdown(void) {
     int i;
     if (ClSound_Initialized) {
-        fn_8019522C();
+        ClStream_Shutdown();
         sndQuit();
         ARReset();
         AIReset();

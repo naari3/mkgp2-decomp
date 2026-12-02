@@ -5,7 +5,7 @@ typedef struct Table {
 
 extern unsigned char Contains__10ZoneVolumeFP5Vec3f(void *item, void *key);
 
-int fn_8019032C(Table *t, void *key) {
+int ZoneTable_FindContaining(Table *t, void *key) {
     int i;
     if (t->count == 0) {
         return -1;

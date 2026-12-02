@@ -598,7 +598,7 @@ void fn_8013D634(void *p, float x, float y, float z);
 void fn_8013D660(void *p, float x, float y);
 void fn_8013D704(void *p);
 void fn_8013DAC8(void *p, int layer);
-void fn_80194AE0(int h, int vol);
+void ClStream_SetVolume(int h, int vol);
 void *fn_801B3A50(int id);
 extern unsigned int g_pcbSyncReady;
 extern unsigned int lbl_806D80BC;
@@ -4920,7 +4920,7 @@ extern "C" void Update__15clCSPartsSales2Fv(RaceScene *self) {
                 }
                 self->stream = ClStream_PlayMono(*(int *)((char *)fn_801B3A50(self->script[self->scriptIdx].arg) + 8), 0, 0);
                 if (self->stream != -1) {
-                    fn_80194AE0(self->stream, (((unsigned char *)lbl_80598A60)[0x31] & 0x7F) * 2);
+                    ClStream_SetVolume(self->stream, (((unsigned char *)lbl_80598A60)[0x31] & 0x7F) * 2);
                 }
             }
             break;

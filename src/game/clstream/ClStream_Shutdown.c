@@ -7,7 +7,7 @@ extern void *lbl_806CF010;
 extern void OSFreeToHeap(void *heap, void *ptr);
 extern void sndStreamFree(unsigned int handle);
 
-void fn_8019522C(void) {
+void ClStream_Shutdown(void) {
     int i;
     if (!g_ClStream_Initialized) {
         return;

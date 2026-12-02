@@ -596,7 +596,7 @@ void clCSModel_SetPos(void *p, float x, float y, float z);
 void clCSModel_SetScreenPos(void *p, float x, float y);
 void clCSModel_Exec(void *p);
 void PreviewModel_Queue(void *p, int layer);
-void fn_80194AE0(int h, int vol);
+void ClStream_SetVolume(int h, int vol);
 VoiceClip *fn_801B3A50(int id);
 extern unsigned int g_pcbSyncReady;
 extern unsigned int lbl_806D80BC;
@@ -4440,7 +4440,7 @@ void clCSPartsSales2::Update() {
                 }
                 this->stream = ClStream_PlayMono(fn_801B3A50(this->script[this->scriptIdx].arg)->path, 0, 0);
                 if (this->stream != -1) {
-                    fn_80194AE0(this->stream, (((unsigned char *)lbl_80598A60)[0x31] & 0x7F) * 2);
+                    ClStream_SetVolume(this->stream, (((unsigned char *)lbl_80598A60)[0x31] & 0x7F) * 2);
                 }
             }
             break;

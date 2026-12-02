@@ -8,14 +8,14 @@ extern void OSFreeToHeap(void *heap, void *ptr);
 extern void sndStreamFree(unsigned int handle);
 
 extern void *OSAllocFromHeap(void *heap, unsigned int size);
-extern void fn_80194184(void);
+extern void ClStream_FillCallback(void);
 extern unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,
     unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
     unsigned int, void (*)(void), ClStream *, unsigned int);
 extern void DebugPrintf(const char *, ...);
 extern const char lbl_8037D1FC[];
 
-void fn_801952EC(void) {
+void ClStream_Init(void) {
     int i;
     if (g_ClStream_Initialized) return;
     for (i = 0; i < 5; i++) {
@@ -33,7 +33,7 @@ void fn_801952EC(void) {
         if (g_ClStreams[i].base == 0) goto fail;
         g_ClStreams[i].handle = sndStreamAllocEx(0xff, g_ClStreams[i].base,
             0x17760, 0xbb80, 0x7f, 0x40, 0x40, 0, 0, 0, 0x30001,
-            fn_80194184, &g_ClStreams[i], 0);
+            ClStream_FillCallback, &g_ClStreams[i], 0);
         if (g_ClStreams[i].handle == -1) {
             DebugPrintf(lbl_8037D1FC);
             goto fail;

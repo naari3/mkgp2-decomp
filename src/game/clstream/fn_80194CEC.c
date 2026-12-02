@@ -2,7 +2,7 @@
 
 extern unsigned char g_ClStream_Initialized;
 extern ClStream g_ClStreams[];
-extern unsigned char fn_80194158(unsigned char v, unsigned char lo, unsigned char hi);
+extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
 int fn_80194CEC(unsigned int i, unsigned char v) {
     unsigned int bits;
@@ -13,7 +13,7 @@ int fn_80194CEC(unsigned int i, unsigned char v) {
     if (i > 5) {
         return 0;
     }
-    bits = fn_80194158(v, 1, 7) << 3;
+    bits = ClampU8(v, 1, 7) << 3;
     p = &g_ClStreams[i];
     if (p->state != 0) {
         p->flags |= bits;

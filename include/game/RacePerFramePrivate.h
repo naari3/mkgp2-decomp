@@ -61,7 +61,7 @@ extern TickSyncSlot *SyncSlot_GetHostSend(void);
 extern unsigned char ClStream_IsActive(int);
 extern void ClStream_Stop(int);
 extern int ClStream_PlayMono(void *, int, int);
-extern unsigned char fn_80194AE0(unsigned int, unsigned char);
+extern unsigned char ClStream_SetVolume(unsigned int, unsigned char);
 extern void fn_801A4A10(void), fn_801A7D0C(void), fn_801A32BC(void), fn_801A24B8(void), fn_801A1D98(void);
 extern void fn_801ACC18(void), fn_801AC208(void), fn_801AAF64(void), fn_801A9D58(void), fn_801A6538(void);
 extern void fn_801A5DC0(void), fn_801A4F38(void);
@@ -117,7 +117,7 @@ static inline void TickPlay(int id) {
     if (g_currentVoiceStreamHandle != -1) TickStopStream();
     g_countdownVoiceId = id;
     g_currentVoiceStreamHandle = ClStream_PlayMono(g_voicePlayCountTable[id].path, 0, 1);
-    if (g_currentVoiceStreamHandle != -1) fn_80194AE0(g_currentVoiceStreamHandle, g_voiceStreamVolume);
+    if (g_currentVoiceStreamHandle != -1) ClStream_SetVolume(g_currentVoiceStreamHandle, g_voiceStreamVolume);
     now = OSGetTime();
     g_voiceStreamStartTime = now;
     g_voiceStreamLastPollTime = now;

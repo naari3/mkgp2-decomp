@@ -532,13 +532,13 @@ static inline void SndQueue_Stop(unsigned int id) {
     }
 }
 
-extern unsigned char fn_80194158(int a, int b, int c);
+extern unsigned char ClampU8(int a, int b, int c);
 
 int fn_80192514(unsigned int group, int a) {
     int i;
     unsigned int v;
     if (!ClSound_Initialized) return 1;
-    v = fn_80194158(a, 1, 7) << 11;
+    v = ClampU8(a, 1, 7) << 11;
     for (i = 0; i < 32; i++) {
         ClSoundVoice *s = &ClSound_InitSoundSystem_bss_80678378[i];
         if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
@@ -554,7 +554,7 @@ int fn_80192514(unsigned int group, int a) {
 #undef ClSound_InitSoundSystem_bss_80677F40
 
 /* ==== game/clsound/fn_80192688.c (0x80192688) ==== */
-#define fn_80194158 fn_80194158_p16
+#define ClampU8 fn_80194158_p16
 #define ClSound_InitSoundSystem_bss_80677F40 lbl_80677F40_p16
 #pragma exceptions on
 typedef struct SndPrio {
@@ -565,7 +565,7 @@ typedef struct SndPrio {
 
 extern unsigned char ClSound_Initialized;
 extern SndPrio ClSound_InitSoundSystem_bss_80677F40[37];
-extern unsigned char fn_80194158(unsigned char v, unsigned char lo, unsigned char hi);
+extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
 static inline void TouchPrio(unsigned int id) {
     SndPrio *e;
@@ -602,7 +602,7 @@ int fn_80192688(unsigned int id, unsigned char v) {
         return 1;
     }
     slot = FindSlot(id);
-    c = fn_80194158(v, 1, 7);
+    c = ClampU8(v, 1, 7);
     if (slot >= 0) {
         TouchPrio(ClSound_InitSoundSystem_bss_80678378[slot].id);
         ClSound_InitSoundSystem_bss_80678378[slot].flags = (c << 11) | ((ClSound_InitSoundSystem_bss_80678378[slot].flags & ~6) | 2);
@@ -610,7 +610,7 @@ int fn_80192688(unsigned int id, unsigned char v) {
     return 1;
 }
 #pragma exceptions reset
-#undef fn_80194158
+#undef ClampU8
 #undef ClSound_InitSoundSystem_bss_80677F40
 
 /* ==== game/SoundMgr_Play.c (0x80192884) ==== */

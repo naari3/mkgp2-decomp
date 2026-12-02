@@ -598,7 +598,7 @@ extern void fn_8013D634();
 void fn_8013D660(void *p, float x, float y);
 extern void fn_8013D704();
 extern void fn_8013DAC8();
-extern void fn_80194AE0();
+extern void ClStream_SetVolume();
 extern void fn_801B3A50();
 extern unsigned int g_pcbSyncReady;
 extern unsigned int lbl_806D80BC;
@@ -4131,7 +4131,7 @@ extern "C" asm void Update__15clCSPartsSales2Fv(void) { /* 0x80151234 size:0xCD4
     beq fn_80151234_L_80151930
     lbz r0, 0x31(r29)
     clrlslwi r4, r0, 25, 1
-    bl fn_80194AE0
+    bl ClStream_SetVolume
     b fn_80151234_L_80151930
     fn_80151234_L_80151924:
     lwz r5, 0xc(r3)

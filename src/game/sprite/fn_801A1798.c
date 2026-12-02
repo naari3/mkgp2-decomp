@@ -6873,7 +6873,7 @@ return (g_currentVoiceStreamHandle == -1) ? 1 : 0;
 #pragma exceptions on
 #pragma use_lmw_stmw off
 extern int ClStream_PlayMono(void *path, int volume, int channelFlag);
-extern int fn_80194AE0(int handle, int pan);
+extern int ClStream_SetVolume(int handle, int pan);
 
 int PlaySoundDSP(int soundId) {
 int handle = ClStream_PlayMono(
@@ -6882,7 +6882,7 @@ int handle = ClStream_PlayMono(
 if (handle == -1) {
 return 0;
 }
-fn_80194AE0(handle, 0xff);
+ClStream_SetVolume(handle, 0xff);
 return 1;
 }
 #pragma use_lmw_stmw reset

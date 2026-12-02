@@ -5,8 +5,8 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_80194108();
-extern void fn_80194130();
+extern void SoundHeap_Free();
+extern void SoundHeap_Alloc();
 extern char lbl_80399F28[];
 extern char lbl_80399FA0[];
 extern char lbl_8039A018[];

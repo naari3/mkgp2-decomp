@@ -6837,7 +6837,7 @@ game/autodata/sdata2_806D94F0.c:
 game/autodata/sdata_806CFCA0.c:
 	.sdata      start:0x806CFCA0 end:0x806CFCAC
 
-game/objtable/fn_8019032C.c:
+game/objtable/ZoneTable_FindContaining.c:
 	extab       start:0x80012144 end:0x8001214C
 	extabindex  start:0x80027080 end:0x8002708C
 	.text       start:0x8019032C end:0x801903D0
@@ -6945,20 +6945,20 @@ game/clsound/ClSound_InitSoundSystem.c:
 	.text       start:0x8019397C end:0x80194108
 	.bss        start:0x80677F40 end:0x80678718
 
-game/clstream/fn_80194108.c:
+game/clstream/SoundHeap_Free.c:
 	extab       start:0x80012304 end:0x8001230C
 	extabindex  start:0x80027200 end:0x8002720C
 	.text       start:0x80194108 end:0x80194130
 
-game/clstream/fn_80194130.c:
+game/clstream/SoundHeap_Alloc.c:
 	extab       start:0x8001230C end:0x80012314
 	extabindex  start:0x8002720C end:0x80027218
 	.text       start:0x80194130 end:0x80194158
 
-game/clstream/fn_80194158.c:
+game/clstream/ClampU8.c:
 	.text       start:0x80194158 end:0x80194184
 
-game/clstream/fn_80194184.c:
+game/clstream/ClStream_FillCallback.c:
 	.text       start:0x80194184 end:0x80194214
 
 game/clstream/ClStream_UpdateAll.c:
@@ -6978,7 +6978,7 @@ game/clstream/ClStream_FillChunk.c:
 game/clstream/ClStream_IsActive.c:
 	.text       start:0x80194A9C end:0x80194AE0
 
-game/clstream/fn_80194AE0.c:
+game/clstream/ClStream_SetVolume.c:
 	.text       start:0x80194AE0 end:0x80194B8C
 
 game/clstream/ClStream_Stop.c:
@@ -7016,12 +7016,12 @@ game/clstream/fn_801951FC.c:
 game/clstream/fn_80195214.c:
 	.text       start:0x80195214 end:0x8019522C
 
-game/clstream/fn_8019522C.c:
+game/clstream/ClStream_Shutdown.c:
 	extab       start:0x80012344 end:0x8001234C
 	extabindex  start:0x80027260 end:0x8002726C
 	.text       start:0x8019522C end:0x801952EC
 
-game/clstream/fn_801952EC.c:
+game/clstream/ClStream_Init.c:
 	extab       start:0x8001234C end:0x80012354
 	extabindex  start:0x8002726C end:0x80027278
 	.text       start:0x801952EC end:0x801954F4

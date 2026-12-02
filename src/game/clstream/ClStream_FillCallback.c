@@ -8,7 +8,7 @@ typedef struct StreamBuf {
     unsigned int used;
 } StreamBuf;
 
-int fn_80194184(int unused0, unsigned int avail, int unused2, unsigned int extra, StreamBuf *s) {
+int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, StreamBuf *s) {
     unsigned int total = avail + extra;
     int freed = 0;
     int i;
