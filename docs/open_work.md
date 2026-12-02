@@ -393,6 +393,9 @@ Tried without result this round:
   scale and gain, a `float *gain`: 4 lines. Without the `off && off && off`
   dummy: 3 lines (one instruction short); `>=` with nested if/else: 4;
   `target = target;`: 6.
+  With a struct view of the anchor (pos 0xA0, scale 0xC4, state 0xC8, gain
+  0x10C): 4 lines, `fmuls f29,f5,f3` for `f3,f5` (operand order), in every
+  spelling (gain local, reversed product).
 - PowItem_TickActive `sub->child = (PowItem *)(long)(j = 0)`: plain
   `sub->child = 0` with `for (j = 0; ...)` is 5 lines; with `j = 0;` on its
   own line before or after the store, 3 (an extra `li r0,0`); `j = 0` before
