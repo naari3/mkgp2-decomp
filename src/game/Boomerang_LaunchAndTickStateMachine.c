@@ -5,6 +5,8 @@
  * pacing its animation along a keyframe curve, until its timer runs out
  * and the return flight starts. A kart hit or a kick on either object ends
  * the flight. */
+#include "game/types/ItemObject.h"
+#include "game/types/BoomerangWork.h"
 #include "game/types/Vec.h"
 
 typedef struct PaceKey {
@@ -16,29 +18,29 @@ typedef struct PaceKey {
 
 extern const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(unsigned char *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 extern float BuildOrientationFromYaw(float yaw);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(unsigned char *self, void *pos, float x, float y);
-extern void ItemHitRegistry_AddEntry(unsigned char *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(unsigned char *self, int id, int flag);
-extern void Item_HomingScanAndSteer(unsigned char *self, void *yaw, int flag);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
+extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void ItemHitRegistry_AddEntry(ItemObject *self);
+extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
+extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Vec3_Copy(void *dst, void *src);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern int Item_CheckWallCollision(unsigned char *self, Vec *n, int flag);
+extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(unsigned char *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(unsigned char *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(unsigned char *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceFallingDrop(unsigned char *self, int *out, void *groundY, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, void *groundY, float f);
 #ifdef __MWERKS__
 extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
 #else
@@ -48,11 +50,11 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void ItemTracker_AcquireLock(unsigned char *self);
-extern void ItemTracker_SetTrackPhase(unsigned char *self, int phase);
-extern void ItemTracker_ReleaseLock(unsigned char *self);
-extern void *ItemTracker_GetTargetKart(unsigned char *self);
-extern void Boomerang_ReturnAndAcquireTargetTick(unsigned char *self, BoomerangWork *w);
+extern void ItemTracker_AcquireLock(ItemObject *self);
+extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
+extern void ItemTracker_ReleaseLock(ItemObject *self);
+extern void *ItemTracker_GetTargetKart(ItemObject *self);
+extern void Boomerang_ReturnAndAcquireTargetTick(ItemObject *self, BoomerangWork *w);
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -70,13 +72,11 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
-extern int ItemCollision_Check(unsigned char *self);
+extern int ItemCollision_Check(ItemObject *self);
 extern void ItemObject_DispatchVtable18_GetState(void *kart);
-extern void ItemHit_Dispatch(unsigned char *self, int a, void *pos, int b);
+extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 extern void SpriteSlot_Container_Free(void *self);
 
-#define F(o) (*(float *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
 #define C8(o) (*(char *)(self + (o)))
 
 static inline void PaceKey_Eval(PaceKey *k, float x, float *out)
@@ -96,7 +96,7 @@ static inline void PaceKey_Eval(PaceKey *k, float x, float *out)
     }
 }
 
-void Boomerang_LaunchAndTickStateMachine(unsigned char *self, BoomerangWork *w)
+void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
 {
     PaceKey k;
     Vec n;
@@ -107,88 +107,88 @@ void Boomerang_LaunchAndTickStateMachine(unsigned char *self, BoomerangWork *w)
     float p;
     float p2;
 
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        self[0xC9]++;
-        self[0xCA] = 0;
+        self->step++;
+        self->subStep = 0;
     case 1:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
             w->thrown = 0;
             if (w->sub != 0) {
-                SpriteSlot_SetAnimFrameAndApplyScale(w->sub + 0x14, 0, 0.0f);
+                SpriteSlot_SetAnimFrameAndApplyScale(&w->sub->sprite, 0, 0.0f);
             }
-            self[0x28] = 1;
-            F(0x2C) = 0.0f;
-            self[0xCA]++;
+            self->sprite.animated = 1;
+            self->sprite.alpha = 0.0f;
+            self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.0f, 2.8797927f, 1.5f);
-            F(0xB0) = BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
+            self->rotation.y = BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
             if (w->sub != 0) {
-                *(float *)(w->sub + 0xB0) = F(0xB0);
+                w->sub->rotation.y = self->rotation.y;
             }
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self[0x28] = 0;
+                self->sprite.animated = 0;
             } else {
-                self[0x28] = 1;
+                self->sprite.animated = 1;
             }
             switch (w->launch) {
             case 1:
-                self[0x28] = 1;
+                self->sprite.animated = 1;
                 w->launch = 0;
                 w->thrown = 1;
                 Item_InitLaunchFromKart(self, 0, 1.0f, 0.0f);
                 if (w->sub != 0) {
-                    *(float *)(w->sub + 0xB0) = 3.141592f + F(0xB0);
+                    w->sub->rotation.y = 3.141592f + self->rotation.y;
                 }
-                self[0xC9]++;
-                self[0xCA] = 0;
+                self->step++;
+                self->subStep = 0;
                 break;
             case 2:
                 w->launch = 0;
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
                 break;
             }
             break;
         }
         break;
     case 2:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
-            self[0x8D] = 1;
+            self->hitState = 1;
             if (w->sub != 0) {
-                w->sub[0x8D] = 1;
+                w->sub->hitState = 1;
             }
-            self[0x3C] = 1;
-            self[0xCA]++;
+            self->sprite.castShadow = 1;
+            self->subStep++;
             ItemHitRegistry_AddEntry(self);
         case 1:
-            F(0xBC) += -0.1f;
-            Item_HomingScanAndSteer(self, self + 0xB0, 1);
+            self->velocity.y += -0.1f;
+            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             Item_DecayVelocityScalar(self, 4.5f);
             kicked = 0;
-            if (C8(0x8D) == 2) {
+            if ((signed char)self->hitState == 2) {
                 kicked = 1;
             }
-            if (w->sub != 0 && *(char *)(w->sub + 0x8D) == 2) {
-                Vec3_Copy(self + 0x90, w->sub + 0x90);
+            if (w->sub != 0 && (signed char)w->sub->hitState == 2) {
+                Vec3_Copy(&self->hitImpulse, &w->sub->hitImpulse);
                 kicked = 1;
             }
             if (kicked) {
-                self[0x8D] = 0;
+                self->hitState = 0;
                 if (w->sub != 0) {
-                    w->sub[0x8D] = 0;
+                    w->sub->hitState = 0;
                 }
-                SoundMgr_PlaySE_Positional(0xCB, *(Vec *)(self + 0xA0), 0);
-                Vec3_Add_DestFirst(self + 0xB8, self + 0xB8, self + 0x90);
-                F(0xBC) = 1.0f;
-                F(0xB8) *= 0.1f;
-                F(0xC0) *= 0.1f;
-                self[0xC8] = 2;
-                self[0xC9] = 0;
-                self[0xCB] = 4;
+                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                self->velocity.y = 1.0f;
+                self->velocity.x *= 0.1f;
+                self->velocity.z *= 0.1f;
+                self->state = 2;
+                self->step = 0;
+                self->mode = 4;
                 break;
             }
             if (Item_CheckWallCollision(self, &n, 0)) {
@@ -196,26 +196,26 @@ void Boomerang_LaunchAndTickStateMachine(unsigned char *self, BoomerangWork *w)
             }
             if (Item_AdvanceFallingDrop(self, &landed, 0, 0.0f)) {
                 if (landed != 0) {
-                    SoundMgr_PlaySE_Positional(0xAA, *(Vec *)(self + 0xA0), 0);
-                    DrawEffect_ItemHitBurst_Spawn(*(Vec *)(self + 0xA0), *(Vec *)(self + 0xB8), 1);
-                    GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
-                    self[0xC9]++;
-                    self[0xCA] = 0;
+                    SoundMgr_PlaySE_Positional(0xAA, self->position, 0);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 1);
+                    GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                    self->step++;
+                    self->subStep = 0;
                 }
             } else {
-                self[0x8D] = 0;
+                self->hitState = 0;
                 if (w->sub != 0) {
-                    w->sub[0x8D] = 0;
+                    w->sub->hitState = 0;
                 }
-                self[0xC8] = 2;
-                self[0xC9] = 0;
-                self[0xCB] = 9;
+                self->state = 2;
+                self->step = 0;
+                self->mode = 9;
             }
             break;
         }
         break;
     case 3:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
@@ -225,16 +225,16 @@ void Boomerang_LaunchAndTickStateMachine(unsigned char *self, BoomerangWork *w)
             }
             w->timers[0] = 120;
             if (w->sub != 0) {
-                SpriteSlot_SetAnimFrameAndApplyScale(w->sub + 0x14, 3, 0.0f);
+                SpriteSlot_SetAnimFrameAndApplyScale(&w->sub->sprite, 3, 0.0f);
             }
-            self[0xCA]++;
-            self[0xCB] = 0;
+            self->subStep++;
+            self->mode = 0;
         case 1:
             if (w->sub != 0) {
-                x = *(float *)(w->sub + 0x20);
+                x = w->sub->sprite.frame;
                 k = Boomerang_LaunchAndTickStateMachine_rodata_80330794;
                 PaceKey_Eval(&k, x, &w->pace);
-                if (*(char *)(w->sub + 0x1E) == 1) {
+                if (w->sub->sprite.state == 1) {
                     w->timers[0] = 0;
                 }
             }
@@ -242,20 +242,20 @@ void Boomerang_LaunchAndTickStateMachine(unsigned char *self, BoomerangWork *w)
                 w->timers[0] = 900;
                 w->pace = 1.0f;
                 if (w->sub != 0) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(w->sub + 0x14, 1, 0.0f);
+                    SpriteSlot_SetAnimFrameAndApplyScale(&w->sub->sprite, 1, 0.0f);
                 }
                 w->hits = 0;
-                self[0xCA]++;
+                self->subStep++;
             }
             break;
         case 2:
             Boomerang_ReturnAndAcquireTargetTick(self, w);
             break;
         }
-        p = Item_ProbeForwardGroundPitch(*(Vec *)(self + 0xA0), F(0xB0), 5.0f, 0.0f);
-        F(0xAC) = AngleStepTowards_Shortest(F(0xAC), p, 0.052359864f);
-        p2 = Item_ProbeLateralGroundPitch(*(Vec *)(self + 0xA0), F(0xB0), 5.0f, 0.0f);
-        F(0xB4) = AngleStepTowards_Shortest(F(0xB4), p2, 0.052359864f);
+        p = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, p, 0.052359864f);
+        p2 = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+        self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, p2, 0.052359864f);
         Item_DecayVelocityScalar(self, 4.5f);
         switch (hit = ItemCollision_Check(self)) {
         case 0:
@@ -273,16 +273,16 @@ void Boomerang_LaunchAndTickStateMachine(unsigned char *self, BoomerangWork *w)
         case 4:
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
+            self->hitState = 0;
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }
             if (w->sub != 0) {
-                w->sub[0x8D] = 0;
+                w->sub->hitState = 0;
             }
-            self[0xC8] = 2;
-            self[0xC9] = 0;
-            self[0xCB] = 3;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 3;
             return;
         }
         if (w->sub != 0) {
@@ -306,50 +306,50 @@ void Boomerang_LaunchAndTickStateMachine(unsigned char *self, BoomerangWork *w)
             case 4:
                 w->target = ItemTracker_GetTargetKart(w->sub);
                 ItemTracker_ReleaseLock(self);
-                self[0x8D] = 0;
+                self->hitState = 0;
                 ItemTracker_ReleaseLock(w->sub);
-                w->sub[0x8D] = 0;
-                self[0xC8] = 2;
-                self[0xC9] = 0;
-                self[0xCB] = 3;
+                w->sub->hitState = 0;
+                self->state = 2;
+                self->step = 0;
+                self->mode = 3;
                 return;
             }
         }
         kicked = 0;
-        if (C8(0x8D) == 2) {
+        if ((signed char)self->hitState == 2) {
             kicked = 1;
         }
-        if (w->sub != 0 && *(char *)(w->sub + 0x8D) == 2) {
-            Vec3_Copy(self + 0x90, w->sub + 0x90);
+        if (w->sub != 0 && (signed char)w->sub->hitState == 2) {
+            Vec3_Copy(&self->hitImpulse, &w->sub->hitImpulse);
             kicked = 1;
         }
         if (kicked) {
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
+            self->hitState = 0;
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }
             if (w->sub != 0) {
-                w->sub[0x8D] = 0;
+                w->sub->hitState = 0;
             }
-            SoundMgr_PlaySE_Positional(0xCB, *(Vec *)(self + 0xA0), 0);
-            Vec3_Add_DestFirst(self + 0xB8, self + 0xB8, self + 0x90);
-            F(0xBC) = 1.0f;
-            F(0xB8) *= 0.1f;
-            F(0xC0) *= 0.1f;
-            self[0xC8] = 2;
-            self[0xC9] = 0;
-            self[0xCB] = 4;
+            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            self->velocity.y = 1.0f;
+            self->velocity.x *= 0.1f;
+            self->velocity.z *= 0.1f;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 4;
             return;
         }
-        if (C8(0xCA) == 2 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
+        if (self->subStep == 2 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
+            self->hitState = 0;
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }
             if (w->sub != 0) {
-                w->sub[0x8D] = 0;
+                w->sub->hitState = 0;
             }
             SpriteSlot_Container_Free(w->sub);
             w->sub = 0;

@@ -37,7 +37,9 @@ struct ItemObject {
     /* 0x0CC */ Vec center;  /* collision / culling sphere */
     /* 0x0D8 */ float radius;
     /* 0x0DC */ signed char visible;  /* set by the manager each frame */
-    /* 0x0DD */ unsigned char pad_0DD[0xF];
+    /* 0x0DD */ unsigned char pad_0DD[0x7];
+    /* 0x0E4 */ ItemObject *parent;  /* item that spawned and drives this one */
+    /* 0x0E8 */ unsigned char pad_0E8[0x4];
     /* 0x0EC */ unsigned char work[0x100];
 };
 

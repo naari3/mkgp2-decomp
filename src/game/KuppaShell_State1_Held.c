@@ -3,32 +3,34 @@
  * thrown, sub-state 2 rolls it forward, bouncing off walls a few times and
  * hopping along the ground, until a kart hit, a wall stop, a fall or a
  * timeout ends the flight. */
+#include "game/types/ItemObject.h"
+#include "game/types/KuppaShellWork.h"
 #include "game/types/Vec.h"
 
 #include "game/types/KuppaShellWork.h"
 
 extern int g_ccClass;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(unsigned char *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(unsigned char *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void ItemTracker_AcquireLock(unsigned char *self);
-extern void ItemTracker_SetTrackPhase(unsigned char *self, int phase);
-extern void ItemTracker_ReleaseLock(unsigned char *self);
-extern void *ItemTracker_GetTargetKart(unsigned char *self);
-extern void Item_AccelClampVelocity(unsigned char *self, float accel, float maxv);
+extern void ItemTracker_AcquireLock(ItemObject *self);
+extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
+extern void ItemTracker_ReleaseLock(ItemObject *self);
+extern void *ItemTracker_GetTargetKart(ItemObject *self);
+extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void fn_801B129C(void *pos);
 extern float BuildOrientationFromYaw(float yaw);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
-extern int ItemCollision_Check(unsigned char *self);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
 extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
 extern void fn_801B1660(void *driver, void *target);
 extern void fn_801B158C(void *driver, void *target);
 extern void fn_801B14B8(void *driver, void *target);
-extern void ItemHit_Dispatch(unsigned char *self, int a, void *pos, int b);
+extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
 #else
@@ -49,16 +51,16 @@ static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) 
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
 #endif
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_CheckWallCollision(unsigned char *self, Vec *n, int flag);
+extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(unsigned char *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(unsigned char *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(unsigned char *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceFallingDrop(unsigned char *self, int *out, void *groundY, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, void *groundY, float f);
 #ifdef __MWERKS__
 extern void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, int mode);
 #else
@@ -79,9 +81,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 extern float FAbs_FloatAsDouble(float x);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 
-#define F(o) (*(float *)(self + (o)))
-#define I(o) (*(int *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
 #define C8(o) (*(char *)(self + (o)))
 
 static inline void KuppaShell_StopRollSE(KuppaShellWork *w)
@@ -92,45 +91,45 @@ static inline void KuppaShell_StopRollSE(KuppaShellWork *w)
     }
 }
 
-void KuppaShell_State1_Held(unsigned char *self, KuppaShellWork *w)
+void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
 {
     Vec n;
     int hit;
     int landed;
     float gy;
 
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        self[0xC9]++;
-        self[0xCA] = 0;
+        self->step++;
+        self->subStep = 0;
     case 1:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 1);
-            self[0x28] = 1;
-            F(0x2C) = 0.0f;
-            self[0xCA]++;
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.animated = 1;
+            self->sprite.alpha = 0.0f;
+            self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 1.5f, 0.17453289f, 1.4f);
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self[0x28] = 0;
+                self->sprite.animated = 0;
             } else {
-                self[0x28] = 1;
+                self->sprite.animated = 1;
             }
             switch (w->launch) {
             case 1:
-                self[0x28] = 1;
+                self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(self + 0x14, 0);
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_InitLaunchFromKart(self, &w->launchPos, 5.0f, -0.17453289f);
-                self[0xC9]++;
-                self[0xCA] = 0;
+                self->step++;
+                self->subStep = 0;
                 break;
             case 2:
                 w->launch = 0;
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, 12));
@@ -140,30 +139,30 @@ void KuppaShell_State1_Held(unsigned char *self, KuppaShellWork *w)
         }
         break;
     case 2:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self[0x8D] = 1;
-            self[0x3C] = 1;
+            self->hitState = 1;
+            self->sprite.castShadow = 1;
             w->timers[0] = 600;
             w->timers[2] = 0;
             w->timers[1] = 0;
             w->bounces = 8;
             w->seCh = -1;
-            self[0xCA]++;
+            self->subStep++;
         case 1:
             break;
         }
-        F(0xBC) += -0.2f;
+        self->velocity.y += -0.2f;
         Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f, g_ccClass == 0 ? 1.0f : 2.0f);
-        fn_801B129C(self + 0xA0);
-        F(0xB0) = BuildOrientationFromYaw(0.26179934f + F(0xB0));
+        fn_801B129C(&self->position);
+        self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
         Item_DecayVelocityScalar(self, 8.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(I(0x8)), 0);
+            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
         case 2:
             if (hit == 2) {
                 fn_801B1660(w->driver, ItemTracker_GetTargetKart(self));
@@ -175,7 +174,7 @@ void KuppaShell_State1_Held(unsigned char *self, KuppaShellWork *w)
             break;
         case 3:
             fn_801B158C(w->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(self + 0xB8, ItemTracker_GetTargetKart(self), *(Vec *)(self + 0xA0), *(Vec *)(self + 0xB8));
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             w->timers[2] = 5;
             break;
@@ -183,11 +182,11 @@ void KuppaShell_State1_Held(unsigned char *self, KuppaShellWork *w)
             fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
+            self->hitState = 0;
             KuppaShell_StopRollSE(w);
-            self[0xC8] = 2;
-            self[0xC9] = 0;
-            self[0xCB] = 3;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 3;
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -196,14 +195,14 @@ void KuppaShell_State1_Held(unsigned char *self, KuppaShellWork *w)
         if (w->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if (C8(0x8D) == 2) {
+        if ((signed char)self->hitState == 2) {
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
-            GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
+            self->hitState = 0;
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             KuppaShell_StopRollSE(w);
-            self[0xC8] = 2;
-            self[0xC9] = 0;
-            self[0xCB] = 4;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 4;
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
@@ -214,56 +213,56 @@ void KuppaShell_State1_Held(unsigned char *self, KuppaShellWork *w)
                 Item_BounceOffWall(self, n, 0xCB, 3, 0.5f, 0.0f);
             } else {
                 ItemTracker_ReleaseLock(self);
-                self[0x8D] = 0;
-                GetSpawnPosition(self + 0xB8, 0.0f, 0.0f, 0.0f);
+                self->hitState = 0;
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 KuppaShell_StopRollSE(w);
-                self[0xC8] = 2;
-                self[0xC9] = 0;
-                self[0xCB] = 7;
+                self->state = 2;
+                self->step = 0;
+                self->mode = 7;
                 return;
             }
         }
         if (Item_AdvanceFallingDrop(self, &landed, &gy, 2.5f)) {
             if (landed != 0) {
                 if (w->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(*(Vec *)(self + 0xA0), *(Vec *)(self + 0xB8), 3);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
                     w->timers[1] = 3;
                 }
-                F(0xBC) *= -0.1f;
-                Item_ProbeLateralGroundPitch(*(Vec *)(self + 0xA0), Vec3_ToYaw(self + 0xB8), 5.0f, F(0xA4) - gy);
-                if (0.26179934f < FAbs_FloatAsDouble(F(0xB4))) {
-                    if (0.0f < F(0xB4)) {
-                        Vec2_RotateY(self + 0xB8, self + 0xB8, 0.1f * -(F(0xB4) - 0.26179934f));
+                self->velocity.y *= -0.1f;
+                Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f, self->position.y - gy);
+                if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+                    if (0.0f < self->rotation.z) {
+                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
                     } else {
-                        Vec2_RotateY(self + 0xB8, self + 0xB8, 0.1f * -(0.26179934f + F(0xB4)));
+                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
                     }
                 }
             }
         } else {
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
+            self->hitState = 0;
             KuppaShell_StopRollSE(w);
-            self[0xC8] = 2;
-            self[0xC9] = 0;
-            self[0xCB] = 9;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 9;
             return;
         }
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
+            self->hitState = 0;
             KuppaShell_StopRollSE(w);
-            self[0xC8] = 2;
-            self[0xC9] = 0;
-            self[0xCB] = 5;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 5;
             return;
         }
         if (w->seCh < 0) {
             w->seCh = SoundMgr_CountActiveSEInstances(0xB2);
             if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(0xB2, *(Vec *)(self + 0xA0), w->seCh);
+                SoundMgr_PlaySE_Positional(0xB2, self->position, w->seCh);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0xB2, *(Vec *)(self + 0xA0), w->seCh);
+            SoundMgr_PlaySE_WithChannel(0xB2, self->position, w->seCh);
         }
         break;
     }
