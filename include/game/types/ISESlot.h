@@ -15,14 +15,8 @@ struct ISESlot {
     /* 0x010 */ int kartIdx;
     /* 0x014 */ int typeId;  /* also: kind */
     /* 0x018 */ struct ItemObject *item;
-    /* 0x01C */ union {
-        struct KartDriver *owner;
-        int pairParam;
-    };
-    /* 0x020 */ union {
-        struct RaceContextSlot *target;
-        int ctxSlot;
-    };
+    /* 0x01C */ struct KartDriver *owner;
+    /* 0x020 */ struct RaceContextSlot *target;
 };
 
 #endif /* GAME_TYPES_ISESLOT_H */
