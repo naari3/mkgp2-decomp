@@ -56,9 +56,9 @@ clMnSystem::~clMnSystem() {
     SetReverseRoundFlag(reverse);
     g_courseVariantIdx = variant;
     g_roundIndex = roundIndex;
-    lbl_806D1264[0] = items[0];
-    lbl_806D1264[1] = items[1];
-    lbl_806D1264[2] = items[2];
+    g_roundItemChoices[0] = items[0];
+    g_roundItemChoices[1] = items[1];
+    g_roundItemChoices[2] = items[2];
     fn_8011F86C();
     clRom_DumpListOverlay();
     if (clStream_IsPlaying(1)) {

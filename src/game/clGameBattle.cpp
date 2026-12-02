@@ -223,7 +223,7 @@ extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, VSMode_FrameUpdat
 extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
 extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEnded;
 extern unsigned char g_finalLapBannerShown, g_lapChangePending, VSMode_FrameUpdate_data_806CF148, lbl_806D12E8;
-extern unsigned char VSMode_FrameUpdate_bss_806D1318, VSMode_FrameUpdate_bss_806D1319, VSMode_FrameUpdate_bss_806D131C[4], lbl_806D1264[3];
+extern unsigned char VSMode_FrameUpdate_bss_806D1318, VSMode_FrameUpdate_bss_806D1319, VSMode_FrameUpdate_bss_806D131C[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern int* HSD_RandSeedPtr;
 extern void* g_rankLog;
@@ -465,9 +465,9 @@ void VSMode_Init(void* self_)
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[1], 1);
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[2], 1);
                 if (i == lbl_806CF140) {
-                    lbl_806D1264[0] = peer->items[0];
-                    lbl_806D1264[1] = peer->items[1];
-                    lbl_806D1264[2] = peer->items[2];
+                    g_roundItemChoices[0] = peer->items[0];
+                    g_roundItemChoices[1] = peer->items[1];
+                    g_roundItemChoices[2] = peer->items[2];
                 }
             } else {
                 ItemSelect_AddSlotItem(g_itemSelects[i], peer->items[0], 1);

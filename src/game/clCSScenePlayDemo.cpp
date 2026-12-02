@@ -368,9 +368,9 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     SetReverseRoundFlag(demoEntries[index].reverse);
     g_courseVariantIdx = demoEntries[index].variant;
     g_roundIndex = 0;
-    lbl_806D1264[0] = 0x3d;
-    lbl_806D1264[1] = 0x2b;
-    lbl_806D1264[2] = 0x32;
+    g_roundItemChoices[0] = 0x3d;
+    g_roundItemChoices[1] = 0x2b;
+    g_roundItemChoices[2] = 0x32;
     s->recording = record;
     ProcessSystemTick(0);
     DebugPrintf(demoSizeFormat, 43200);
@@ -485,9 +485,9 @@ extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record)
     ((CarObjectView *)g_carObjects[0])->itemSelect = select;
     ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->itemSelect = g_itemSelects[0];
     if (lbl_806CF110 == 1) {
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[0], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[1], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[2], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[1], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[2], 1);
     } else {
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x3d, 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x2b, 1);

@@ -676,7 +676,7 @@ struct CardRead {
 };
 
 extern "C" {
-extern unsigned char lbl_806D12AD;
+extern unsigned char g_cardUse;
 unsigned char card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);
 void card_send_ping_cmd_init(void);
@@ -2313,7 +2313,7 @@ extern "C" void CardRead_Finish(CardRead *self) {
     FlowTimer_Set(lbl_806D9AB0);
     self->state = 6;
     ChoicePanel_Close(self->panel.p);
-    if (lbl_806D12AD == 0) {
+    if (g_cardUse == 0) {
         FlowGuide_Close();
     }
     SetRumbleOutput(0, 0);

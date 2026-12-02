@@ -18,7 +18,7 @@
 
 extern "C" {
 extern int g_cupId, g_roundIndex, g_characterId, lbl_806CF110;
-extern unsigned char lbl_806D1264[3];
+extern unsigned char g_roundItemChoices[3];
 extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
 extern PlayerData g_playerData;
 extern const float lbl_806D9E20, lbl_806D9E24, lbl_806D9E28, lbl_806D9E2C;
@@ -100,7 +100,7 @@ clFlowGpPlease::clFlowGpPlease() {
     panel->Fade();
     list.push_back(panel);
     for (int i = 0; i < 3; i++) {
-        panel = new nsFlowGpPlease::clItemInfoNode(lbl_806D1264[i], 118 + i * 202);
+        panel = new nsFlowGpPlease::clItemInfoNode(g_roundItemChoices[i], 118 + i * 202);
         panel->Fade();
         FKDrawView_SetLayerAndSprite(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 5);
         FKDrawView_SetLayer(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 6);
@@ -216,9 +216,9 @@ int clFlowGpPlease::Poll() {
         character = g_characterId;
         RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
         lbl_806CF110 = 1;
-        RaceSlot_SetItemSlotByte(slot, 0, lbl_806D1264[0]);
-        RaceSlot_SetItemSlotByte(slot, 1, lbl_806D1264[1]);
-        RaceSlot_SetItemSlotByte(slot, 2, lbl_806D1264[2]);
+        RaceSlot_SetItemSlotByte(slot, 0, g_roundItemChoices[0]);
+        RaceSlot_SetItemSlotByte(slot, 1, g_roundItemChoices[1]);
+        RaceSlot_SetItemSlotByte(slot, 2, g_roundItemChoices[2]);
         g_rendererGateFlag = 1;
         g_playerData.variant = g_characterId;
         next = 42;

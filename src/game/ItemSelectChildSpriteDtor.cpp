@@ -1,6 +1,6 @@
 #include "game/ItemSelectChildSprite.h"
 extern "C" {
-extern unsigned char lbl_806D1264[3];
+extern unsigned char g_roundItemChoices[3];
 int Item_GetDescriptorField0(int, void *);
 void ReleaseResource(int);
 }
@@ -11,7 +11,7 @@ inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
 ItemSelectChildSprite::~ItemSelectChildSprite() {
     SpriteHandle_Destroy(handle);
     for (int i=0; i<3; ++i)
-        ReleaseResource(Item_GetDescriptorField0(lbl_806D1264[i], 0));
+        ReleaseResource(Item_GetDescriptorField0(g_roundItemChoices[i], 0));
     delete overlay;
     delete effect;
     delete item;

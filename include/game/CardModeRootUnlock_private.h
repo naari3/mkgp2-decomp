@@ -61,7 +61,7 @@ extern int g_courseVariantIdx;
 extern int g_roundIndex;
 extern int g_ccClass;
 extern unsigned char lbl_806D12B0;
-extern unsigned char lbl_806D1264[3];
+extern unsigned char g_roundItemChoices[3];
 extern int lbl_806D1A30;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];

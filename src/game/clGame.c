@@ -4859,7 +4859,7 @@ extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern signed char g_isPcbHost;
 extern unsigned char lbl_806D117C, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
 extern unsigned char lbl_806D12B0, lbl_806D12E1, lbl_806D12E2;
-extern unsigned char lbl_806D1264[3], lbl_806D12E4[3];
+extern unsigned char g_roundItemChoices[3], lbl_806D12E4[3];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 }
@@ -4910,9 +4910,9 @@ clGame::clGame() {
     RACE_SLOTS[7].items[0] = 0x2B;
     RACE_SLOTS[7].items[1] = 0x2D;
     RACE_SLOTS[7].items[2] = 0x32;
-    lbl_806D1264[0] = 0x2B;
-    lbl_806D1264[1] = 0x2D;
-    lbl_806D1264[2] = 0x32;
+    g_roundItemChoices[0] = 0x2B;
+    g_roundItemChoices[1] = 0x2D;
+    g_roundItemChoices[2] = 0x32;
     g_lakituStartAnimDone = 0;
     lbl_806D1290 = 0;
     lbl_806CF110 = 1;
@@ -5006,7 +5006,7 @@ void ProcessSystemTick(void) {
 extern const float lbl_806D4790; /* 0.0 */
 extern const float lbl_806D4798; /* 1000.0 */
 
-extern unsigned char lbl_806D12AD;
+extern unsigned char g_cardUse;
 extern unsigned char lbl_806D12AE;
 extern unsigned char lbl_806D12AF;
 extern unsigned char lbl_806D12B0;
@@ -5070,7 +5070,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     ResetCourseRanks(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
     fn_8018CC64();
 
-    lbl_806D12AD = 0;
+    g_cardUse = 0;
     lbl_806D12AE = 0;
     lbl_806D12AF = 0;
     g_namCamFlag = 0;
@@ -6120,7 +6120,7 @@ extern int g_courseVariantIdx;
 extern int g_currentSceneState;
 extern int g_gameMode;
 extern int g_raceFrameCounterLo2digits;
-extern unsigned char lbl_806D12AD;
+extern unsigned char g_cardUse;
 extern int g_kartVariant;
 extern int g_localPcbRole;
 extern signed char g_isPcbHost;
@@ -6192,7 +6192,7 @@ void SetKartVariant(int v)
 
 void SetCardVolumeFlagByte(unsigned char v)
 {
-    lbl_806D12AD = v;
+    g_cardUse = v;
 }
 
 int BattleRoulette_TickAndGetCounter(void)
@@ -6255,7 +6255,7 @@ extern int g_courseVariantIdx;
 extern int g_currentSceneState;
 extern int g_gameMode;
 extern int g_raceFrameCounterLo2digits;
-extern unsigned char lbl_806D12AD;
+extern unsigned char g_cardUse;
 extern int g_kartVariant;
 extern int g_localPcbRole;
 extern signed char g_isPcbHost;

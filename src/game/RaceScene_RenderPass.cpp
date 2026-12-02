@@ -186,7 +186,7 @@ extern unsigned char g_lakituStartAnimDone;
 extern ObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
 extern int lbl_806CF110;
-extern unsigned char lbl_806D1264[3];
+extern unsigned char g_roundItemChoices[3];
 extern unsigned char g_raceEnded;
 extern int g_raceEndExitTimer;
 extern unsigned char g_rendererActivated;
@@ -637,11 +637,11 @@ clGameSingle::clGameSingle()
     g_carObjects[0]->itemSelect = g_itemSelects[0];
     KartRender_SetItemSelect(CarObject_GetRenderObj(g_carObjects[0]), g_itemSelects[0]);
     if (lbl_806CF110 == 1) {
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[0], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[1], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[2], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[1], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[2], 1);
     } else {
-        ItemSelect_AddSlotItem(g_itemSelects[0], lbl_806D1264[0], 1);
+        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x3D, 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x2B, 1);
         ItemSelect_AddSlotItem(g_itemSelects[0], 0x17, 1);

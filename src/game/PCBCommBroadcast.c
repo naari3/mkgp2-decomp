@@ -55,9 +55,9 @@ extern BroadcastSlot PCBComm_BuildBroadcastSlot_bss_805A60C4;
 extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern unsigned char g_confirmFlag, g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, lbl_806D12AD;
+extern unsigned char g_confirmFlag, g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, lbl_806D12AE, g_isPcbHost;
-extern unsigned char lbl_806D1264[3];
+extern unsigned char g_roundItemChoices[3];
 extern int g_localPcbRole, lbl_806D129C, g_currentSceneState;
 extern int lbl_806D11A4, lbl_806D11A8, lbl_806CF12C, lbl_806D12BC;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
@@ -95,7 +95,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->header.bytes.state.scratch = lbl_806D11A4;
     slot->header.bytes.state.scratchNext = lbl_806D11A8;
     slot->header.bytes.state.flag0 = lbl_806D12AE;
-    slot->header.bytes.status.flag7 = lbl_806D12AD;
+    slot->header.bytes.status.flag7 = g_cardUse;
     slot->header.bytes.status.card = card;
     slot->header.bytes.status.confirmed = confirmed;
     slot->header.bytes.status.display = g_backupData.cardRwAvailable;
@@ -112,9 +112,9 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->classes.bytes.first.kart = g_kartVariant;
     PCB_CLASS_SET_WINS(slot->classes, g_consecutiveWinsTier);
     slot->value = PCBComm_BuildBroadcastSlot_bss_806D12A8;
-    slot->counters[0] = lbl_806D1264[0];
-    slot->counters[1] = lbl_806D1264[1];
-    slot->counters[2] = lbl_806D1264[2];
+    slot->counters[0] = g_roundItemChoices[0];
+    slot->counters[1] = g_roundItemChoices[1];
+    slot->counters[2] = g_roundItemChoices[2];
     slot->score0 = g_playerData.wins;
     slot->score1 = g_playerData.losses;
     slot->titles[0] = g_playerData.title;

@@ -65,7 +65,7 @@ extern int g_characterId;
 extern int g_gameMode;
 extern PlayerData g_playerData;
 extern InputState *g_pInputState;
-extern unsigned char lbl_806D1264[4];
+extern unsigned char g_roundItemChoices[4];
 extern const float lbl_806D9DB0, lbl_806D9DB4, lbl_806D9DB8, lbl_806D9DBC, lbl_806D9DC0, lbl_806D9DC4;
 extern const float lbl_806D9DD0, lbl_806D9DD4, lbl_806D9DD8, lbl_806D9DDC, lbl_806D9DE0, lbl_806D9DE4;
 extern const float lbl_806D9DE8, lbl_806D9DEC, lbl_806D9DF0, lbl_806D9DF4, lbl_806D9DF8;
@@ -365,9 +365,9 @@ clFlowRoulette::~clFlowRoulette()
         input->held = 0;
         input->edge = 0;
     }
-    lbl_806D1264[0] = selected[0];
-    lbl_806D1264[1] = selected[1];
-    lbl_806D1264[2] = selected[2];
+    g_roundItemChoices[0] = selected[0];
+    g_roundItemChoices[1] = selected[1];
+    g_roundItemChoices[2] = selected[2];
     for (int i = 0; i < 5; ++i) {
         if (groups[i]) {
             delete groups[i];

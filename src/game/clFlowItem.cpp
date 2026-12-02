@@ -88,7 +88,7 @@ extern PlayerData g_playerData;
 /* s32 (long) in the original: the conversion into the int local gives
  * RefillItem a fresh read that keeps the selection stores in order. */
 extern long g_characterId;
-extern unsigned char lbl_806D1264[3];
+extern unsigned char g_roundItemChoices[3];
 extern InputState *g_pInputState;
 extern RefillSingleton *g_flowCardFader;
 void RefillChoice_MoveCursor(RefillChoice *, int);
@@ -917,9 +917,9 @@ static inline void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s)
 ItemSelectState::~ItemSelectState() {
     PlayerData *player=&g_playerData;
     StoreSelection(player, slots);
-    lbl_806D1264[0]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[0].item);
-    lbl_806D1264[1]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[1].item);
-    lbl_806D1264[2]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[2].item);
+    g_roundItemChoices[0]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[0].item);
+    g_roundItemChoices[1]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[1].item);
+    g_roundItemChoices[2]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[2].item);
     if(iconArray) {delete iconArray;iconArray=0;}
     if(auxBuffer) {delete auxBuffer;auxBuffer=0;}
     for(int i=0;i<9;i++) if(groups[i]) {SpriteAnimHandle_Destroy(groups[i],1);groups[i]=0;}
