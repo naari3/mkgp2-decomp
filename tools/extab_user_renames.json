@@ -6235,7 +6235,7 @@
     "@1083": "@etb_8000BCD4",
     "@1084": "@eti_80024734"
   },
-  "src/game/Scene_8014E0C4.cpp": {
+  "src/game/clCSSceneAttract.cpp": {
     "extab_fn_8014E0C4": "@etb_8000E8F4",
     "extabindex_fn_8014E0C4": "@eti_800255BC",
     "extab_fn_8014E618": "@etb_8000EA88",
@@ -11200,7 +11200,7 @@
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D050C"
   },
-  "src/game/CSSceneGetTitle_8014ADB4.cpp": {
+  "src/game/clCSSceneAccolade.cpp": {
     "extab_fn_8014ADB4": "@etb_8000E380",
     "extabindex_fn_8014ADB4": "@eti_80025484",
     "extab_fn_8014B118": "@etb_8000E388",
@@ -13460,7 +13460,7 @@
     "@446": "global:sdata_806CF750_data_8048EFC8",
     "@332": "global:LapSelect_80146410_rodata_80362650"
   },
-  "src/game/RaceHud_80147470_tail.cpp": {
+  "src/game/clCSResultChallenge.cpp": {
     "@110": "sdata_806CF750_data_8048F000",
     "@75": "@etb_8000DFAC",
     "@76": "@eti_800253AC",

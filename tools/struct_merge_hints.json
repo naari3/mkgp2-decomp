@@ -83,7 +83,7 @@
   "RaceScene": {
     "why": "The 0x580-byte struct in Scene_8014E0C4.cpp is another scene class (script-driven, 21 objects, 48 sprites), not the race mode object.",
     "exclude": [
-      "src/game/Scene_8014E0C4.cpp"
+      "src/game/clCSSceneAttract.cpp"
     ]
   },
   "HSD_JObj": {

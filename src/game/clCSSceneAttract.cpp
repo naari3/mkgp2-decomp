@@ -1161,7 +1161,7 @@ struct TextPanelIds {
     int id[4];
 };
 
-#include "src/game/Scene_8014E0C4_rodata.inc"
+#include "src/game/clCSSceneAttract_rodata.inc"
 
 /* .sdata 0x806CF828: the two joints clCSPartsExplain hides. */
 extern "C" const char *Scene_8014E0C4_data_806CF828[2] = {

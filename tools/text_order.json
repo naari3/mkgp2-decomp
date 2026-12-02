@@ -32,7 +32,7 @@
     "CoinParticleManager_Destroy",
     "CGameCoin_ProcessInput"
   ],
-"src/game/Scene_8014E0C4.cpp": [
+"src/game/clCSSceneAttract.cpp": [
 "__ct__16clCSSceneAttractFiPv",
 "clCSPartsExplain_Create",
 "__ct__16clCSPartsExplainFv",

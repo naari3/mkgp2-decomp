@@ -5569,7 +5569,7 @@ game/clCSPartsYNWindow.c:
 	.data       start:0x8048EFC8 end:0x8048F000
 	.sdata      start:0x806CF7A0 end:0x806CF7B0
 
-game/RaceHud_80147470_tail.cpp:
+game/clCSResultChallenge.cpp:
 	extab       start:0x8000DFAC end:0x8000E208
 	extabindex  start:0x80025328 end:0x800253DC
 	.text       start:0x80147778 end:0x801493B0
@@ -5600,7 +5600,7 @@ game/autodata/sdata_806CF810.c:
 game/autodata/data_8048F0F0.c:
 	.data       start:0x8048F0F0 end:0x8048F10C
 
-game/CSSceneGetTitle_8014ADB4.cpp:
+game/clCSSceneAccolade.cpp:
 	extab       start:0x8000E380 end:0x8000E640
 	extabindex  start:0x80025484 end:0x8002555C
 	.text       start:0x8014ADB4 end:0x8014D540
@@ -5608,7 +5608,7 @@ game/CSSceneGetTitle_8014ADB4.cpp:
 	.data       start:0x8048F10C end:0x8048F178
 	.sdata      start:0x806CF820 end:0x806CF828
 
-game/Scene_8014E0C4.cpp:
+game/clCSSceneAttract.cpp:
 	extab       start:0x8000E640 end:0x8000F0DC
 	extabindex  start:0x8002555C end:0x800258B0
 	.text       start:0x8014D540 end:0x80157940

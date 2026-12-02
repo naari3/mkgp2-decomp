@@ -425,7 +425,7 @@ const int lbl_806D7F64 = -256;
 const float lbl_806D7F68[2] = {
     3.2e+02f, -5e+01f
 };
-/* two frame clear colours, RGB (Scene_8014E0C4.cpp) */
+/* two frame clear colours, RGB (clCSSceneAttract.cpp) */
 const unsigned char lbl_806D7F70[8] = {
     0, 0, 0, 255, 255, 255, 0, 0
 };

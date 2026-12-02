@@ -663,7 +663,7 @@ public:
 };
 
 
-#include "src/game/RaceHud_80147470_tail_text.inc"
+#include "src/game/clCSResultChallenge_text.inc"
 
 extern "C" void fn_80147778(void) {
     lbl_8048EFB8[0] = 320.0f - lbl_80362620[0];
@@ -1114,10 +1114,10 @@ void clCSResultChallenge::Update() {
  * but that mode would also move the class name strings behind the model
  * names in .rodata. The unit is built with -sym on: the two included files
  * get .text sections of their own after the main file's, in the order they
- * are first generated into (RaceHud_80147470_tail_text.inc first, since
+ * are first generated into (clCSResultChallenge_text.inc first, since
  * Delete is the first function of the unit). */
 #pragma defer_codegen on
-#include "src/game/RaceHud_80147470_tail_holders.inc"
+#include "src/game/clCSResultChallenge_holders.inc"
 
 #pragma use_lmw_stmw on
 HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
