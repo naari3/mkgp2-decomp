@@ -121,7 +121,7 @@ void fn_8011040C(ItemObject *self, ItemWorkCommon *sub)
                 fn_801B14B8(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == 3 && self->subStep == 1) {
-                sub->approach = 0;
+                sub->homing = 0;
                 apVel = self->velocity;
                 apPos = self->position;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);

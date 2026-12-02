@@ -140,7 +140,7 @@ void fn_8010DCAC(ItemObject *self, ItemWorkCommon *sub)
             return;
         case 3:
             fn_801B158C(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->approach = 0;
+            sub->homing = 0;
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);

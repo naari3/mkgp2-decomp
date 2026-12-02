@@ -18,7 +18,8 @@ struct ItemWorkCommon {
         unsigned char pattern;
     } u00;
     /* 0x001 */ unsigned char directHit;  /* kinds that keep 0x00 for something else */
-    /* 0x002 */ unsigned char pad_002[0x2];
+    /* 0x002 */ unsigned char bounces;  /* wall bounces left */
+    /* 0x003 */ unsigned char pad_003;
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
         float f;
@@ -41,14 +42,15 @@ struct ItemWorkCommon {
     } u1C;
     /* 0x020 */ unsigned char pad_020[0x4];
     /* 0x024 */ int seCh;  /* looping SE channel, -1 = none */
-    /* 0x028 */ unsigned char pad_028[0xC];
+    /* 0x028 */ unsigned char pad_028[0x8];
+    /* 0x030 */ int rollSeCh;  /* rolling SE channel, -1 = none */
     /* 0x034 */ Vec anchor;  /* launch point; offset from the kart it follows */
     /* 0x040 */ Vec vel;
     /* 0x04C */ unsigned char *fx;  /* DrawEffect following the item */
     /* 0x050 */ unsigned char pad_050[0xC];
     /* 0x05C */ unsigned char *child;  /* second item object */
     /* 0x060 */ unsigned char pad_060[0x1C];
-    /* 0x07C */ int approach;
+    /* 0x07C */ KartDriver *homing;  /* kart the item homes on, 0 = none (ItemObject_SetField168) */
     /* 0x080 */ unsigned char pad_080[0x4];
     /* 0x084 */ int contactSlot;          /* race-context slot of the kart touched, -1 = none */
     /* 0x088 */ signed char contactState;  /* 0 = no contact */

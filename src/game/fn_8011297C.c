@@ -75,7 +75,7 @@ void fn_8011297C(ItemObject *self)
             if (w->child) {
                 ItemObject_SetByte18c(w->child, 1);
                 ItemObject_WriteVec3At0x190To(w->child, w->dir);
-                ItemObject_SetField168(w->child, w->approach);
+                ItemObject_SetField168(w->child, (int)w->homing);
                 w->child = 0;
             }
             if (!w->launch) {
