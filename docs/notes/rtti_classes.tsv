@@ -44,7 +44,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x803FE068	teSingleton<clDrawManager>		clDrawMan_vtable_803FE068	game/clDrawManager.cpp	dtor_8007AD78	0
 0x803FE0AC	clPlaneHitManager	teSingleton<clPlaneHitManager>	SpecialFaceMesh_data_803FE0AC	game/clPlaneHitManager.cpp	SpecialFaceMesh_Dtor	0
 0x803FE0B8	teSingleton<clPlaneHitManager>		SpecialFaceMesh_vtable_803FE0B8	game/clPlaneHitManager.cpp	dtor_8007CC54	0
-0x803FE0C8	clSceneInterface		lbl_803FE0C8	game/autodata/data_803FE0C8.c	dtor_8007D0D4	0
+0x803FE0C8	clSceneInterface		lbl_803FE0C8	game/extlib.cpp	dtor_8007D0D4	0
 0x803FE37C	clScreenEffect	teSingleton<clScreenEffect>	TransitionEffect_data_803FE37C	game/TransitionEffect.cpp	TransitionEffect_Dtor	0
 0x803FE3C0	teSingleton<clScreenEffect>		TransitionEffect_vtable_803FE3C0	game/TransitionEffect.cpp	dtor_8008068C	0
 0x803FE464	clNormal3DNodeManager	clNodeManager<char *, clNormal3D *>	clNormal3DNodeManager_vtable_803FE464	game/cLNormal3DWrap.cpp	cLNormal3DWrap_Mgr_Dtor	0

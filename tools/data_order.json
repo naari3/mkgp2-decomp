@@ -4,6 +4,11 @@
     ".rodata": ["lbl_803BFFD8", "lbl_803BFFF0", "lbl_803C0008"],
     ".sdata": ["lbl_806D01C8", "lbl_806D01D0", "lbl_806D01D8"]
   },
+  "src/game/extlib.cpp": {
+    "_align8": ["id2"],
+    ".data": ["lbl_803FE0C8", "GXChannel_PushChannelColors_data_803FE0E0"],
+    ".rodata": ["lbl_80311C50", "id2", "@181", "@182"]
+  },
   "src/game/clYokome.cpp": {
     ".rodata": ["lbl_803C2D90", "lbl_803C2D9C", "rodata_803C2DA8", "lbl_803C2DE8", "lbl_803C2E04", "lbl_803C2E20", "lbl_803C2E34"]
   },

@@ -2833,6 +2833,32 @@ autodata `data_803F56D0.c` is gone.
   sit in `autodata/rodata_8030E588.c`. Landed later the same day anyway,
   see "clTestMode (landed 2026-12-01)": the names do not need the pool.
 
+### clSceneInterface (landed 2026-12-02, lane 1)
+
+The one compiler-emitted `clSceneInterface` table, `lbl_803FE0C8` (pure
+slots), its record `lbl_806CEF98` and name `lbl_80311C50`, belong to the
+file 0x8007D0D4..0x8007DC08: the weak `~clSceneInterface` (old
+`CourseAuxClass_VtableDtor.c`), then the HSD tev/channel helpers
+`GXChannel_PushTransform/PushChannelColors/Unbind/Bind`, `dtor_8007D9C4`
+and `GXChannel_Init`. The `__FILE__` string of PushChannelColors' assert
+says the file is `extlib.cpp`, so the seven units became
+`src/game/extlib.cpp` (GC/1.3.2, `-Cpp_exceptions on -RTTI on -rostr`).
+
+- Nothing in the target uses the class there, so the table comes from an
+  **assumed dead-stripped user** (`SceneInterfaceUser`, calls the dtor
+  through the weak declaration `CLSCENEINTERFACE_WEAK_TABLE`), per the
+  2026-12-02 rule. It has no extab entry, so it must not be in
+  `extab_order.json` (the declared order then silently does not apply).
+- PushChannelColors is C codegen: `#pragma cplusplus off` around it, its
+  hand extab blocks gone.
+- `.rodata` is name, `id2`, `@181`, `@182` with 4 zero bytes after the
+  17-byte name: `id2` (12 bytes) is 8-aligned in the target.
+  `tools/reorder_data.py` got an `_align8` list for that (fakematch, like
+  `_align4`).
+- Weak class data in non-deferred mode comes after the TU's own data, so
+  `.data` and `.rodata` also need `data_order.json` entries, and the
+  functions `text_order.json` (the weak dtor first).
+
 ### clTestMode (landed 2026-12-01)
 
 The service menu (`ServiceMenu_Page.c` part of `game/CardCreate_Page.cpp`)

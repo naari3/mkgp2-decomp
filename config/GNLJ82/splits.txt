@@ -1688,58 +1688,27 @@ game/clPlaneHitManager.cpp:
 	.data       start:0x803FE0A0 end:0x803FE0C8
 	.sdata      start:0x806CEF88 end:0x806CEF98
 
-game/autodata/sdata_806CEF98.c:
-	.sdata      start:0x806CEF98 end:0x806CEFA8
-
-game/autodata/data_803FE0C8.c:
-	.data       start:0x803FE0C8 end:0x803FE370
-
-game/autodata/rodata_80311C50.c:
-	.rodata     start:0x80311C50 end:0x80311C64
-
 game/DrawNamCamImage.c:
 	extab       start:0x80008798 end:0x800087A0
 	extabindex  start:0x8002156C end:0x80021578
 	.text       start:0x8007CC9C end:0x8007D0D4
 
-game/CourseAuxClass_VtableDtor.c:
-	extab       start:0x800087A0 end:0x800087A8
-	extabindex  start:0x80021578 end:0x80021584
-	.text       start:0x8007D0D4 end:0x8007D11C
+game/extlib.cpp:
+	extab       start:0x800087A0 end:0x800087D8
+	extabindex  start:0x80021578 end:0x800215CC
+	.text       start:0x8007D0D4 end:0x8007DC08
+	.rodata     start:0x80311C50 end:0x80311CA0
+	.data       start:0x803FE0C8 end:0x803FE0F0
+	.sdata      start:0x806CEF98 end:0x806CEFA0
 
-game/GXChannel_PushTransform.c:
-	extab       start:0x800087A8 end:0x800087B0
-	extabindex  start:0x80021584 end:0x80021590
-	.text       start:0x8007D11C end:0x8007D2AC
+game/autodata/sdata_806CEFA0.c:
+	.sdata      start:0x806CEFA0 end:0x806CEFA8
 
-game/GXChannel_PushChannelColors.c:
-	extab       start:0x800087B0 end:0x800087B8
-	extabindex  start:0x80021590 end:0x8002159C
-	.text       start:0x8007D2AC end:0x8007D7BC
-	.rodata     start:0x80311C68 end:0x80311CA0
+game/autodata/data_803FE0F0.c:
+	.data       start:0x803FE0F0 end:0x803FE370
 
 game/autodata/rodata_80311CA0.c:
 	.rodata     start:0x80311CA0 end:0x80311D78
-
-game/GXChannel_Unbind.c:
-	extab       start:0x800087B8 end:0x800087C0
-	extabindex  start:0x8002159C end:0x800215A8
-	.text       start:0x8007D7BC end:0x8007D834
-
-game/GXChannel_Bind.c:
-	extab       start:0x800087C0 end:0x800087C8
-	extabindex  start:0x800215A8 end:0x800215B4
-	.text       start:0x8007D834 end:0x8007D9C4
-
-game/dtor_8007D9C4.c:
-	extab       start:0x800087C8 end:0x800087D0
-	extabindex  start:0x800215B4 end:0x800215C0
-	.text       start:0x8007D9C4 end:0x8007DA5C
-
-game/GXChannel_Init.c:
-	extab       start:0x800087D0 end:0x800087D8
-	extabindex  start:0x800215C0 end:0x800215CC
-	.text       start:0x8007DA5C end:0x8007DC08
 
 game/DVDLoad_DrawDoneCallback.c:
 	extab       start:0x800087D8 end:0x800087E0

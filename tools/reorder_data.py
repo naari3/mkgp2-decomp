@@ -30,6 +30,11 @@ alignment even though the rule above would give them 8 (game/clFlowCard.cpp:
 a 40-byte string that happened to start on 8 in our object sits on a 4-byte
 boundary in the target).
 
+An optional "_align8": [names] entry does the opposite: those objects get
+8-byte alignment although their size is not a multiple of 8
+(game/extlib.cpp: the 12-byte id2 table sits on 8 in the target, 4 zero bytes
+after the 17-byte "clSceneInterface" name that moves in front of it).
+
 Names are object symbols after the tools/extab_user_renames.json renames. The
 listed objects must be one contiguous run of the section (each object owns
 the padding up to the next symbol); they are laid out again inside that run
@@ -60,7 +65,7 @@ STT_SECTION = 3
 SHT_RELA = 4
 
 
-def section_plan(elf: Elf, syms, sec_name: str, order: list[str], align4=()):
+def section_plan(elf: Elf, syms, sec_name: str, order: list[str], align4=(), align8=()):
     secs = [s for s in elf.secs if s["name"] == sec_name and s["type"] == 1]
     if len(secs) != 1:
         return None
@@ -99,6 +104,8 @@ def section_plan(elf: Elf, syms, sec_name: str, order: list[str], align4=()):
         align = 8 if b["start"] % 8 == 0 and b["size"] % 8 == 0 else 4
         if name in align4:
             align = 4
+        if name in align8:
+            align = 8
         if b["start"] % 4:
             sys.exit(f"{sec_name}: {name} would lose its alignment at {pos:#x}")
         # An 8-aligned object that lands on a 4-byte boundary gets 4 zero
@@ -166,10 +173,11 @@ def reorder(path: Path, per_section: dict) -> bool:
     syms = elf.symbols()
     plans = []
     align4 = set(per_section.get("_align4", ()))
+    align8 = set(per_section.get("_align8", ()))
     for sec_name, order in per_section.items():
         if sec_name.startswith("_"):
             continue
-        plan = section_plan(elf, syms, sec_name, order, align4)
+        plan = section_plan(elf, syms, sec_name, order, align4, align8)
         if plan is None:
             return False
         plans.append(plan)

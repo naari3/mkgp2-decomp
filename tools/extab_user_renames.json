@@ -37,6 +37,12 @@
     "@178": "@etb_80017E18",
     "@179": "@eti_800294C8"
   },
+  "src/game/extlib.cpp": {
+    "__dt__16clSceneInterfaceFv": "dtor_8007D0D4",
+    "__vt__16clSceneInterface": "lbl_803FE0C8",
+    "__RTTI__16clSceneInterface": "lbl_806CEF98",
+    "@302": "lbl_80311C50"
+  },
   "src/game/clYokome.cpp": {
     "__vt__8clYokome": "JobRunnerMode_vtable_804EC7F4",
     "__RTTI__11clJobRunner": "data_804EC754_data_806D02E8",
@@ -533,26 +539,6 @@
     "extabindex_ItemEffectBus_SnapshotAndFullReset": "@eti_80021F5C",
     "@241": "jumptable_803FF4E0",
     "@322": "jumptable_803FF968"
-  },
-  "src/game/GXChannel_PushTransform.c": {
-    "extab_GXChannel_PushTransform": "@etb_800087A8",
-    "extabindex_GXChannel_PushTransform": "@eti_80021584"
-  },
-  "src/game/GXChannel_PushChannelColors.c": {
-    "extab_GXChannel_PushChannelColors": "@etb_800087B0",
-    "extabindex_GXChannel_PushChannelColors": "@eti_80021590"
-  },
-  "src/game/GXChannel_Unbind.c": {
-    "@7": "@etb_800087B8",
-    "@8": "@eti_8002159C"
-  },
-  "src/game/GXChannel_Bind.c": {
-    "extab_GXChannel_Bind": "@etb_800087C0",
-    "extabindex_GXChannel_Bind": "@eti_800215A8"
-  },
-  "src/game/GXChannel_Init.c": {
-    "extab_GXChannel_Init": "@etb_800087D0",
-    "extabindex_GXChannel_Init": "@eti_800215C0"
   },
   "src/game/InputMgr.c": {
     "__ct__11InputObjectFi": "InputObj_Ctor_Internal",
