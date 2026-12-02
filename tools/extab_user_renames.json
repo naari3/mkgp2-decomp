@@ -7192,8 +7192,6 @@
   },
   "src/game/SceneRoleTransitions.cpp": {
     "#align4": ".rodata",
-    "__dt__10clRsCardT1Fv": "fn_8024BCDC",
-    "__vt__10clRsCardT1": "lbl_804EEE98",
     "Finish__10clRsCardT1Fv": "clRsCardT1_Finish",
     "Update__10clRsCardT1Fv": "clRsCardT1_Update",
     "Draw__10clRsCardT1Fv": "clRsCardT1_Draw",
@@ -7270,12 +7268,10 @@
     "@570": "@eti_8002B604"
   },
   "src/game/CardPrintFlowLifetime.cpp": {
-    "__dt__10clRsCardT1Fv": "fn_8024BCDC",
-    "__vt__10clRsCardT1": "lbl_804EEE98",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__8FlowTaskFv": "__dt__17clMnTaskInterfaceFv",
-    "__dt__13CardPrintFlowFv": "fn_8024BCDC",
-    "__vt__13CardPrintFlow": "lbl_804EEE98",
+    "__dt__13CardPrintFlowFv": "__dt__10clRsCardT1Fv",
+    "__vt__13CardPrintFlow": "__vt__10clRsCardT1",
     "__dt__9PrintKartFv": "FlowPanel_Destroy",
     "__dt__10FlowFaderIFv": "__dt__12clIntCounterFv",
     "__vt__10FlowFaderI": "__vt__12clIntCounter",
@@ -7293,7 +7289,6 @@
     "@33": "@eti_8002B508"
   },
   "src/game/CardSetupFlowDraw.cpp": {
-    "__vt__10clRsCardT1": "lbl_804EEE98",
     "Update__10clRsCardT1Fv": "clRsCardT1_Update",
     "Draw__10clRsCardT1Fv": "clRsCardT1_Draw",
     "DrawError__10clRsCardT1Fv": "clRsCardT1_DrawError",
@@ -7303,7 +7298,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__8FlowTaskFi": "__ct__17clMnTaskInterfaceFi",
     "__dt__8FlowTaskFv": "__dt__17clMnTaskInterfaceFv",
-    "__vt__14SetupPrintTask": "lbl_804EEE98",
+    "__vt__14SetupPrintTask": "__vt__10clRsCardT1",
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__vt__13FlowSceneList": "lbl_804E533C",
     "__vt__13SceneListImpl": "__vt__15clMnTaskManager",
