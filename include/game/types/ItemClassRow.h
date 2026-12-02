@@ -7,7 +7,7 @@ struct ItemObject;
 typedef struct ItemClassRow {
     void (*tick)(struct ItemObject *);
     unsigned char flag0;
-    unsigned char flag1;
+    signed char flag1;  /* -1 for the final item class */
     unsigned char b6;
     unsigned char b7;
     signed char b8;
