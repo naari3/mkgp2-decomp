@@ -11,9 +11,11 @@ C_REGION_BEGIN
  * One TU: the first function (PCBCheck_RecvLinkData) and the last ones
  * (PCBComm_Process / PcbComm_Shutdown / PCBComm_Init) address the .bss pool
  * 0x805A5EC0..0x805AC290 off the same section anchor, every function between
- * them that touches >= 3 pool objects does too, and the weak inline FKTex
+ * them that touches >= 3 pool objects does too, and the weak inline TexMgr
  * destructor used by DrawLinkErrorOverlay sits at the very end of the range
- * (dtor_800869D0). Merged from 24 over-split files; each part keeps its own
+ * (dtor_800869D0: built with -sym on, so the header's inline goes to the
+ * header's .text after the file's own, while its extab entry stays where it
+ * is generated, right after DrawLinkErrorOverlay). Merged from 24 over-split files; each part keeps its own
  * local views of the pool behind #define/#undef renames
  * (tools/extab_user_renames.json maps X_pN back to X).
  * `&PCBCheckRecv_bss_805AC258[1]` stays a two-step `addi base,0x6398; addi +0x1c`
@@ -1098,10 +1100,8 @@ int BootNotice_CheckEnterCondition(void) {
  * MemoryManager_TimedFree). The cleanup range covers PC=0..0x44 -- through the
  * `bl PCBCheck_StateSet` call, so if any of Alloc / DisplayContext_Init /
  * SetSyncTarget / PCBCheck_StateSet throws, the just-allocated buffer is
- * freed before re-raising. CW 1.3.2 has no concise way to express this
- * scoped-pointer C++ idiom in C; emit the extab/extabindex manually via
- * the project's `.extab_user` / `.extabindex_user` pipeline (mirrors
- * ServiceMenu.c / OpenFullServiceMenu).
+ * freed before re-raising: a C++ new-expression of a class whose
+ * constructor is DisplayContext_Init.
  */
 
 extern void *Alloc(int size);
@@ -1118,52 +1118,23 @@ extern unsigned int g_pcbListener;  // .sbss size 0x4: PCB listener handle
 /* --- forward decl --- */
 int BootPCBCheck_Init(void);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) ---
- * Mirror of target @etb_80008D5C: size 0x18 with a single DELETEPOINTER
- * action covering up to PC=0x44 (the bl PCBCheck_StateSet site).
- *
- * Layout (six 4-byte words):
- *   0x08080000   header (1 PC range, r31 saved-GPR range, large frame)
- *   0x00000044   PC end (offset from function start)
- *   0x00000010   action offset
- *   0x00000000   PC range terminator
- *   0x8A80001F   action: DELETEPOINTER r31 + end bit
- *   <dtor>       destructor function pointer
- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const struct {
-    unsigned int f0;
-    unsigned int f1;
-    unsigned int f2;
-    unsigned int f3;
-    unsigned int f4;
-    void *f5;
-} extab_BootPCBCheck_Init = {
-    0x08080000, 0x00000044, 0x00000010, 0x00000000, 0x8A80001F, (void *)&MemoryManager_TimedFree
+#pragma cplusplus on
+#pragma exceptions on
+/* The 0xD8-byte boot-check display context; new-expression cleanup frees
+ * it (operator delete = MemoryManager_TimedFree) if the constructor throws. */
+void *operator new(unsigned long size);
+void operator delete(void *p);
+struct DisplayContext {
+    DisplayContext();
+    unsigned char data[0xD8];
 };
 
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct {
-    void *fn;
-    unsigned int fn_size;
-    void *extab;
-} extabindex_BootPCBCheck_Init = {
-    (void *)&BootPCBCheck_Init, 0x00000090, (void *)&extab_BootPCBCheck_Init
-};
-
-int BootPCBCheck_Init(void) {
-    void *buf;
+extern "C" int BootPCBCheck_Init(void) {
     if (PCBCheckRecv_bss_806D11B8 != 0) {
         return 0;
     }
-    buf = (void *)lbl_806D1880;
     if (lbl_806D1880 == 0) {
-        buf = Alloc(0xD8);
-        if (buf != 0) {
-            DisplayContext_Init(REG_ARGS1(buf)); /* r3 still holds buf */
-        }
-        lbl_806D1880 = (unsigned int)buf;
+        lbl_806D1880 = (unsigned int)new DisplayContext;
     }
     PCBCheckRecv_bss_806D11B8 = lbl_806D1880;
     if (lbl_806D1880 == 0) {
@@ -1174,6 +1145,8 @@ int BootPCBCheck_Init(void) {
     PCBCheckRecv_bss_806D11BC = 0xE10;
     return 1;
 }
+#pragma exceptions off
+#pragma cplusplus off
 #undef Alloc
 #undef DisplayContext_Init
 #undef MemoryManager_TimedFree
@@ -2090,9 +2063,9 @@ void DebugOverlay_DumpPcbState(void)
 #undef PCB_CHAR_ID
 #undef PCBCheckRecv_bss_805A6154
 
-/* C++ parts. Every declaration of both parts comes before the first C++
- * function: MWCC emits pending weak inline copies (FKTex::~FKTex) at the
- * next declaration, and the target has it after PCBComm_Init. */
+/* C++ parts. MWCC emits pending weak inline copies (~TexMgr) at the next
+ * declaration, so the PCBCommLifecycle declarations follow
+ * DrawLinkErrorOverlay. */
 C_REGION_END
 #pragma cplusplus on
 /* ==== PcbDebugOverlay_link.cpp  declarations ==== */
@@ -2115,18 +2088,11 @@ C_REGION_END
 /* Link-error screen, 0x8008604C..0x80086170.
  * The shared string pool stays in PcbDebugOverlay.c. A single pool base
  * preserves the original references across this TU boundary.
- * FKTex's constructor and unwind destructor bridge to the existing TexMgr
- * implementation; its empty normal-path destructor is inlined away.
+ * The TexMgr local's empty destructor is inlined away on the normal path;
+ * only the unwind action names it.
  */
-typedef struct FKTex {
-    unsigned char pad_00[0x18];
-    int field18;
-    int pad_1C;
-    int field20;
-    unsigned char pad_24[0x200];
-    FKTex();
-    ~FKTex() {}
-} FKTex;
+#include "game/types/TexMgr.h"
+typedef TexMgr FKTex;
 
 extern "C" {
 extern unsigned char lbl_806D1191;
@@ -2145,6 +2111,64 @@ extern void fn_801F8A34(void *list, FKTex *tex, int flags);
 extern int isJapanese(void);
 extern void fn_8011F994(int arg);
 
+}
+#undef TexMgr_SetTexture
+#undef fn_8011F994
+#undef fn_801F8A34
+#undef fn_801F8E58
+#undef fn_801F93EC
+#undef isJapanese
+#undef lbl_806D1191
+#undef lbl_806D3180
+#undef lbl_806D3184
+#undef lbl_806D3188
+#undef lbl_806D318C
+#undef lbl_806D3190
+#undef lbl_806D3194
+#undef PCBCheckRecv_rodata_80311E38
+/* ==== PcbDebugOverlay_link.cpp ==== */
+#define TexMgr_SetTexture TexMgr_SetTexture_p22
+#define fn_8011F994 fn_8011F994_p22
+#define fn_801F8A34 fn_801F8A34_p22
+#define fn_801F8E58 fn_801F8E58_p22
+#define fn_801F93EC fn_801F93EC_p22
+#define isJapanese isJapanese_p22
+#define lbl_806D1191 lbl_806D1191_p22
+#define lbl_806D3180 lbl_806D3180_p22
+#define lbl_806D3184 lbl_806D3184_p22
+#define lbl_806D3188 lbl_806D3188_p22
+#define lbl_806D318C lbl_806D318C_p22
+#define lbl_806D3190 lbl_806D3190_p22
+#define lbl_806D3194 lbl_806D3194_p22
+#define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
+#pragma exceptions on
+#pragma use_lmw_stmw on
+extern "C" int DrawLinkErrorOverlay(void)
+{
+    if (lbl_806D1191 == 0) {
+        return 0;
+    }
+    FKTex tex;
+    tex.mode = 1;
+    tex.color = -1;
+    fn_801F93EC(&tex, lbl_806D3180, lbl_806D3184);
+    if (isJapanese() == 0) {
+        TexMgr_SetTexture(&tex, lbl_80312338);
+    } else {
+        TexMgr_SetTexture(&tex, lbl_80312350);
+        fn_801F93EC(&tex, lbl_806D3188, lbl_806D3184);
+    }
+    fn_801F8A34(fn_801F8E58(), &tex, 0);
+    fn_801F93EC(&tex, lbl_806D318C, lbl_806D3190);
+    if (isJapanese() == 0) {
+        TexMgr_SetTexture(&tex, lbl_8031236C);
+    } else {
+        TexMgr_SetTexture(&tex, lbl_80312388);
+        fn_801F93EC(&tex, lbl_806D3194, lbl_806D3190);
+    }
+    fn_801F8A34(fn_801F8E58(), &tex, 0);
+    fn_8011F994(0);
+    return 1;
 }
 #undef TexMgr_SetTexture
 #undef fn_8011F994
@@ -2394,64 +2418,6 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #undef g_ring
 #undef g_slots
 #undef g_snaps
-/* ==== PcbDebugOverlay_link.cpp ==== */
-#define TexMgr_SetTexture TexMgr_SetTexture_p22
-#define fn_8011F994 fn_8011F994_p22
-#define fn_801F8A34 fn_801F8A34_p22
-#define fn_801F8E58 fn_801F8E58_p22
-#define fn_801F93EC fn_801F93EC_p22
-#define isJapanese isJapanese_p22
-#define lbl_806D1191 lbl_806D1191_p22
-#define lbl_806D3180 lbl_806D3180_p22
-#define lbl_806D3184 lbl_806D3184_p22
-#define lbl_806D3188 lbl_806D3188_p22
-#define lbl_806D318C lbl_806D318C_p22
-#define lbl_806D3190 lbl_806D3190_p22
-#define lbl_806D3194 lbl_806D3194_p22
-#define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
-#pragma exceptions on
-#pragma use_lmw_stmw on
-extern "C" int DrawLinkErrorOverlay(void)
-{
-    if (lbl_806D1191 == 0) {
-        return 0;
-    }
-    FKTex tex;
-    tex.field18 = 1;
-    tex.field20 = -1;
-    fn_801F93EC(&tex, lbl_806D3180, lbl_806D3184);
-    if (isJapanese() == 0) {
-        TexMgr_SetTexture(&tex, lbl_80312338);
-    } else {
-        TexMgr_SetTexture(&tex, lbl_80312350);
-        fn_801F93EC(&tex, lbl_806D3188, lbl_806D3184);
-    }
-    fn_801F8A34(fn_801F8E58(), &tex, 0);
-    fn_801F93EC(&tex, lbl_806D318C, lbl_806D3190);
-    if (isJapanese() == 0) {
-        TexMgr_SetTexture(&tex, lbl_8031236C);
-    } else {
-        TexMgr_SetTexture(&tex, lbl_80312388);
-        fn_801F93EC(&tex, lbl_806D3194, lbl_806D3190);
-    }
-    fn_801F8A34(fn_801F8E58(), &tex, 0);
-    fn_8011F994(0);
-    return 1;
-}
-#undef TexMgr_SetTexture
-#undef fn_8011F994
-#undef fn_801F8A34
-#undef fn_801F8E58
-#undef fn_801F93EC
-#undef isJapanese
-#undef lbl_806D1191
-#undef lbl_806D3180
-#undef lbl_806D3184
-#undef lbl_806D3188
-#undef lbl_806D318C
-#undef lbl_806D3190
-#undef lbl_806D3194
-#undef PCBCheckRecv_rodata_80311E38
 /* ==== PCBCommLifecycle.cpp ==== */
 #define OSGetTick OSGetTick_p23
 #define OSGetTime OSGetTime_p23

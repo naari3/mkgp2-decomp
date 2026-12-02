@@ -1330,7 +1330,7 @@ config.libs = [
             Object(Matching, "game/HUD_SetTotalLaps.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/HUD_SetCurrentLap.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/IsCardValid.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/PCBCheckRecv.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b""),
+            Object(Matching, "game/PCBCheckRecv.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"], extab_padding=b""),
             Object(Matching, "game/PCBCheckProcess.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/GetTextureByIdAndLang.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/AssocTree_FreeAll.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
