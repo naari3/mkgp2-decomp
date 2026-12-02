@@ -191,7 +191,7 @@ CupMark g_cupIconIds[10] = {
     { 0, 0, 0.0f, 0.0f },
 };
 
-short clFlowCup_Update_data_8049ADD0[10] = {
+short g_cupMusicIds[10] = {
     0x1744, 0x1745, 0x1746, 0x1747, 0x1748, 0x1749, 0x174A, 0x174B, 0, 0,
 };
 
@@ -297,7 +297,7 @@ const CupSide clFlowCup_Update_rodata_8039B228[8] = {
     { 446.0f, 192.0f, -130.0f, 526.0f, 192.0f, -50.0f },
     { 508.0f, 195.0f, 130.0f, 604.0f, 195.0f, 50.0f }
 };
-extern short clFlowCup_Update_data_8049ADD0[];
+extern short g_cupMusicIds[];
 
 /* --- function index (1 fns, .text 0x801C772C..0x801C88F4) ---
  * [  0] 0x801C772C size:0x11C8  global clFlowCup_Update
@@ -323,7 +323,7 @@ static inline void PlayCupMusic(clFlowCup *self, int sel) {
     if (self->music != 0 && self->musicState == 1) {
         self->musicSel = sel;
         Sprite_SetupAnim(self->music, 0x183, 0, 0);
-        Sprite_SetAnimParam(self->music, 0x1744, clFlowCup_Update_data_8049ADD0[self->musicSel]);
+        Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[self->musicSel]);
         fn_801A0550(self->music);
         SpriteAnim_SetFlag(self->music, 1);
     }
@@ -560,7 +560,7 @@ clFlowCup::clFlowCup() {
         musicState = 0;
         musicSel = 0;
         music = new CupSpr(0x36, 0, 0);
-        Sprite_SetAnimParam(music, 0x1744, clFlowCup_Update_data_8049ADD0[0]);
+        Sprite_SetAnimParam(music, 0x1744, g_cupMusicIds[0]);
         fn_801A0550(music);
         SetXY(music, lbl_806D9C74, lbl_806D9C78);
     }
@@ -800,7 +800,7 @@ int clFlowCup::Update() {
             if (self->music != 0 && self->musicState == 1) {
                 self->musicState = 2;
                 Sprite_SetupAnim(self->music, 0x35, 0, 0);
-                Sprite_SetAnimParam(self->music, 0x1744, clFlowCup_Update_data_8049ADD0[self->musicSel]);
+                Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[self->musicSel]);
                 fn_801A0550(self->music);
             }
             self->showC0 = 0;

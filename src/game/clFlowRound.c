@@ -219,7 +219,7 @@ short g_cupRoundResRow[10] = {
     -1, 1, 3, 4, 5, 6, 7, 0,
     2, 0
 };
-short clFlowRound_Draw_data_8049AFA0[8] = {
+short g_cupBannerRes[8] = {
     5869, 5870, 5871, 5872, 5893, 5894, 5895, 5896
 };
 
@@ -519,7 +519,7 @@ void clFlowRound_Draw(RoundView *self) {
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha158);
     SprSlot_Commit();
 
-    SprSlot_Create(clFlowRound_Draw_data_8049AFA0[cup], 5, 0, 0, 0);
+    SprSlot_Create(g_cupBannerRes[cup], 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D54, lbl_806D9D58);
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->alpha150);
     SprSlot_Commit();
@@ -1085,8 +1085,8 @@ clFlowRound::clFlowRound() {
     SpriteSystem_EnsureInit();
     cup = g_cupRoundResRow[g_cupId];
     SetSyncTarget(0x1B);
-    PreloadResource(clFlowRound_Draw_data_8049AFA0[cup]);
-    PreloadResource(clFlowRound_Draw_data_8049AFA0[cup] + 12);
+    PreloadResource(g_cupBannerRes[cup]);
+    PreloadResource(g_cupBannerRes[cup] + 12);
     PreloadResource(s_roundRes[cup][0].b);
     PreloadResource(s_roundRes[cup][0].b + 6);
     PreloadResource(s_roundRes[cup][0].a);
@@ -1235,7 +1235,7 @@ clFlowRound::~clFlowRound() {
         state->edge = 0;
     }
     FlowTimer_Set(lbl_806D9D48);
-    ReleaseResource(clFlowRound_Draw_data_8049AFA0[g_cupRoundResRow[g_cupId]]);
+    ReleaseResource(g_cupBannerRes[g_cupRoundResRow[g_cupId]]);
     ReleaseResource(clFlowRound_data_806CFDF0[0]);
     Sprite_Destroy(spr160, 1);
     Sprite_Destroy(spr15C, 1);

@@ -146,7 +146,7 @@ WeightedEntry data_8049AFD0_data_8049B0A0[18] = {
     {-3, 2}, {8, 8}, {-2, 2}, {28, 5}, {25, 5}, {29, 5}, {36, 2}, {153, 5},
     {44, 5}, {157, 5},
 };
-WeightedEntry *clFlowItemSelect_Init_data_8049B130[3] = {
+WeightedEntry *g_itemSelectWeights[3] = {
     data_8049AFD0_data_8049AFD0,
     data_8049AFD0_data_8049B020,
     data_8049AFD0_data_8049B0A0,
@@ -304,13 +304,13 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     resource.resource = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
     for (i = 0; i < 3; ++i) {
-        random[i] = new RandomState(clFlowItemSelect_Init_data_8049B130[i], clFlowItemSelect_Init_rodata_8039B3C8[i], unlocked);
+        random[i] = new RandomState(g_itemSelectWeights[i], clFlowItemSelect_Init_rodata_8039B3C8[i], unlocked);
         int sum = 0;
         int roll = Rand15() % 100 + 1;
         for (int j = 0; j < clFlowItemSelect_Init_rodata_8039B3C8[i]; ++j) {
-            sum += clFlowItemSelect_Init_data_8049B130[i][j].weight;
+            sum += g_itemSelectWeights[i][j].weight;
             if (roll <= sum) {
-                selected[i] = clFlowItemSelect_Init_data_8049B130[i][j].id;
+                selected[i] = g_itemSelectWeights[i][j].id;
                 switch (selected[i]) {
                 case -2: selected[i] = unlocked[1]; break;
                 case -3: selected[i] = unlocked[2]; break;
@@ -334,7 +334,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     }
     for (i = 0; i < 3; ++i) {
         for (j = 0; j < clFlowItemSelect_Init_rodata_8039B3C8[i]; ++j) {
-            int id = clFlowItemSelect_Init_data_8049B130[i][j].id;
+            int id = g_itemSelectWeights[i][j].id;
             PreloadResource(Item_GetDescriptorField0(id, 0));
             PreloadResource(Item_GetDescriptorFieldC(id) + 0x1E1D);
             PreloadResource(Item_GetDescriptorField8(id) + 0x17A3);

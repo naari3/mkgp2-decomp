@@ -56,7 +56,7 @@ extern const float NamCamFlow_rodata_803BE3C4[4][2], NamCamFlow_rodata_803BE3E4[
 #endif
 extern short g_namCamQuadPos[8], g_namCamTexCoords[16];
 extern short NamCamFlow_data_806D0010, NamCamFlow_data_806D0012;
-extern float NamCamFlow_data_806D0014;
+extern float g_namCamFrameScale;
 void NamCamTexture_ctor(void *);
 void OverlayView_Setup(int);
 void GXSavedState_Restore(void *);
