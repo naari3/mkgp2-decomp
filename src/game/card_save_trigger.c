@@ -16,9 +16,9 @@ struct CardPackedWords {
 #pragma pack(pop)
 
 /* fakematch (hand): the 0xA8 bytes of statistics are one flat struct that is
- * read through a __restrict pointer, and the rest of the snapshot is assigned
+ * read through a const pointer (`T *const`), and the rest of the snapshot is assigned
  * member by member. A flat struct is copied field by field (a struct of
- * structs is copied as words), and the restricted input lets MWCC load all
+ * structs is copied as words), and the const pointer lets MWCC load all
  * 42 fields before `captured` and the destination are stored.
  * natural: lbl_80598A60.player = g_playerData; */
 struct CardPlayerStats {
@@ -94,7 +94,7 @@ void fn_801D647C(struct CardPlayerSnapshot *pd, unsigned char a, unsigned char b
 static inline void CaptureSnapshot(void)
 {
     CardPlayerSnapshot *dst = &lbl_80598A60.player;
-    const CardPlayerStats *__restrict stats = &g_playerData.stats;
+    const CardPlayerStats *const stats = &g_playerData.stats;
 
     lbl_80598A60.captured = 1;
     dst->stats = *stats;

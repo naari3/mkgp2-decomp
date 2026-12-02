@@ -8,7 +8,7 @@ extern "C" struct Vec { float x, y, z;
     void Set(float a, float b, float c) { x=a; y=b; z=c; }
 };
 typedef struct SpawnPoint { float x, y, z; int tag; } SpawnPoint;
-struct PointList { int count; Vec *pts; PointList(SpawnPoint *); };
+struct PointList { int count; Vec *pts; PointList(const SpawnPoint *); };
 extern "C" {
 extern const float lbl_806D8B00, lbl_806D8B04;
 extern float PSVECSquareMag(const Vec *);
@@ -17,12 +17,12 @@ extern void DebugPrintf(const char *, ...);
 extern void *FUN_8003b120(int);
 }
 #pragma exceptions on
-PointList::PointList(SpawnPoint *__restrict spawn) {
+PointList::PointList(const SpawnPoint *spawn) {
     PointList *l = this;
     Vec points[20];
     Vec delta;
     int j, n;
-    SpawnPoint *__restrict cur;
+    const SpawnPoint *cur;
     l->count = 0;
     l->pts = 0;
     if (!spawn) return;

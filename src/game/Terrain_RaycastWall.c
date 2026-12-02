@@ -109,7 +109,7 @@ static inline SpecialFaceMesh *SpecialFaceMesh_Get(void)
     return m;
 }
 
-extern "C" unsigned char Terrain_RaycastWall(float *__restrict from, float *__restrict to, float *outPos, float *outNormal)
+extern "C" unsigned char Terrain_RaycastWall(const float *from, const float *to, float *outPos, float *outNormal)
 {
     ScopedTimer timer(0x10);
     SpecialFaceMesh *mesh = SpecialFaceMesh_Get();

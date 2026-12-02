@@ -937,7 +937,7 @@ struct CardPackedWords_p14 {
 #pragma pack(pop)
 
 /* fakematch (hand): the snapshot assignment uses the player statistics in
- * three ranges. The restricted input for the first 0x40 bytes lets MWCC
+ * three ranges. The const pointer (`T *const`) for the first 0x40 bytes lets MWCC
  * schedule the inventory updates with the copy without spilling offset 0x68.
  * The natural operation is copying the player snapshot. */
 struct CardStatsPrefix_p14 {
@@ -1138,7 +1138,7 @@ static inline void CardSM_SaveWrittenPlayer(CardBackupSnapshot_p14 *backup, Card
     player->inventory.byte198_p14 = 50;
     backup->captured_p14 = 1;
     CardPlayerSnapshot_p14 *dest = &backup->player_p14;
-    const CardStatsPrefix_p14 *__restrict statsPrefix = &player->stats.prefix;
+    const CardStatsPrefix_p14 *const statsPrefix = &player->stats.prefix;
 
     dest->stats.prefix = *statsPrefix;
     dest->stats.progress = player->stats.progress;
@@ -2053,7 +2053,7 @@ extern "C"{
 void card_force_backup_now_p14(void)
 {
     CardPlayerSnapshot_p14 *dst = &lbl_80598A60_p14.player_p14;
-    const CardPlayerStats_p14 *__restrict stats = &g_playerData_p14.stats;
+    const CardPlayerStats_p14 *const stats = &g_playerData_p14.stats;
 
     lbl_80598A60_p14.captured_p14 = 1;
     dst->stats.prefix = stats->prefix;

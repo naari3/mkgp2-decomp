@@ -10980,7 +10980,7 @@
     "@92": "@eti_800225A4"
   },
   "src/game/mapeffect/PointListConstruct.cpp": {
-    "__ct__9PointListFP10SpawnPoint": "fn_8016C94C"
+    "__ct__9PointListFPC10SpawnPoint": "fn_8016C94C"
   },
   "src/game/clMenuInput.cpp": {
     "__nw__FUl": "Alloc",

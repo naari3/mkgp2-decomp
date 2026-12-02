@@ -282,7 +282,7 @@ struct PoseChar {
     JObj *propJointA;
     float frame;
 
-    PoseChar(int kind, int mode, Vec3 *__restrict pos, Vec3 *rot, float *scale);
+    PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale);
     ~PoseChar() {
         if (model) {
             Object_DtorWithGXSync(model, 1);
@@ -608,7 +608,7 @@ void PoseChar::Draw() {
     }
 }
 
-PoseChar::PoseChar(int kind, int mode, Vec3 *__restrict pos, Vec3 *rot, float *scale) {
+PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale) {
     char nameA[32];
     char nameB[32];
     char nameC[32];

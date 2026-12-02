@@ -18,7 +18,7 @@ static inline void FreeBranch(void *tree, AssocNode *node)
     AssocTree_GetHeaderField4(tree);
     MemoryManager_TimedFree(node);
 }
-static inline void FreeSubtree(void *tree, AssocNode *__restrict node)
+static inline void FreeSubtree(void *tree, AssocNode *const node)
 {
     if (node->left) FreeBranch(tree, node->left);
     if (node->right) FreeBranch(tree, node->right);

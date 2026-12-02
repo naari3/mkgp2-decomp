@@ -1610,8 +1610,8 @@ void RankLog_InitStartRace(void *self)
     RankLog_InitStartRace_bss_806D144A = 0;
     g_hitCount = 0;
     {
-        PlayerData *__restrict dst = &RankLog_bss_805D2F40;
-        const PlayerData *__restrict src = &g_playerData;
+        PlayerData *const dst = &RankLog_bss_805D2F40;
+        const PlayerData *const src = &g_playerData;
         /* Copy the header independently of the remaining snapshot fields. */
         dst->word000 = src->word000;
         dst->word004 = src->word004;
@@ -1622,8 +1622,8 @@ void RankLog_InitStartRace(void *self)
     }
     {
         /* End these pointer lifetimes at the first byte-array copy. */
-        PlayerData *__restrict dst = &RankLog_bss_805D2F40;
-        const PlayerData *__restrict src = &g_playerData;
+        PlayerData *const dst = &RankLog_bss_805D2F40;
+        const PlayerData *const src = &g_playerData;
         dst->losses = src->losses;
         dst->word014 = src->word014;
         dst->byte018 = src->byte018;
@@ -1669,8 +1669,8 @@ void RankLog_InitStartRace(void *self)
     __copy(RankLog_bss_805D2F40.bytes121, g_playerData.bytes121, sizeof(g_playerData.bytes121));
     {
         /* The tail has its own non-aliasing copy region after both arrays. */
-        const PlayerData *__restrict src = &g_playerData;
-        PlayerData *__restrict dst = &RankLog_bss_805D2F40;
+        const PlayerData *const src = &g_playerData;
+        PlayerData *const dst = &RankLog_bss_805D2F40;
         dst->word18C = src->word18C;
         dst->word190 = src->word190;
         dst->word194 = src->word194;
@@ -1875,7 +1875,7 @@ void RankLog_OnHit(void *self, int slot)
     }
 }
 
-void RankLog_OnMatchEnd(void *self, int slot, KartResult *__restrict a, KartResult *__restrict b)
+void RankLog_OnMatchEnd(void *self, int slot, const KartResult *a, const KartResult *b)
 {
     if (IsLocalSlot(slot) == 1) {
         int ka;
