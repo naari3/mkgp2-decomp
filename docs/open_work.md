@@ -190,7 +190,7 @@ FindBonus inline with the table cast in the argument). Without result:
   94.29% (same instructions; the strength-reduction temporary starts after
   the member stores and takes r4, the target's offset starts with `bits`
   and `i` and takes r8), Item_OrbitAnchorKart 99.86%, amcoin_nm2
-  fn_8028A3EC 99.49% (r0/r3 swapped through the whole byte copy),
+  AmCoin_ApplyConfigBytes 99.49% (r0/r3 swapped through the whole byte copy),
   clItemBoxResponder_SpawnDebris `particles[i]` 98.44%.
 - clFlowCard `name.Get(i)` (`slwi; addi 0x28; lhzx`, the 135 shape) was not
   tried: the unit was claimed by another thread at the time. Try a cast on

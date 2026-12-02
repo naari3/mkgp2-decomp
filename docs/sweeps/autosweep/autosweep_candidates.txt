@@ -34,7 +34,7 @@
 32 10 src/game/fn_801DEF94.cpp game/fn_801DEF94 fn_801DF358 2.0
 33 10 src/game/kartmove/carobject.cpp game/kartmove/carobject fn_8019EA08 -
 34 11 src/game/Normal3DScale.c game/Normal3DScale clNormal3D_SetScale -
-35 11 src/triforce/amcoin_nm2.c triforce/amcoin_nm2 fn_8028A3EC -
+35 11 src/triforce/amcoin_nm2.c triforce/amcoin_nm2 AmCoin_ApplyConfigBytes -
 36 12 src/game/CardRegister_Session_Tick.c game/CardRegister_Session_Tick CardRegister_Session_Tick -
 37 12 src/game/fn_80242E80.cpp game/fn_80242E80 Update__10clMrrDisp2Fv -
 38 12 src/game/objview/clRBShootingStar.cpp game/objview/fn_8018E538 Draw__16clRBShootingStarFv -

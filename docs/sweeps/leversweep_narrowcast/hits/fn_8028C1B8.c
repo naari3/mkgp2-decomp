@@ -151,7 +151,7 @@ static inline NetHandler HandlerFor(NetPacket* pkt) {
         }
         d++;
     }
-    return fn_80291738;
+    return AmSrv_Ack;
 }
 
 s32 fn_8028C644(u8 kind) {

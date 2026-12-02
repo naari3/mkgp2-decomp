@@ -48,7 +48,7 @@
 97.69 0x80035700 Terrain_GetGroundHeight game/Terrain_GetGroundHeight 996
 97.69 0x80179f60 Update__7YIStateFv game/mapeffect/mapeffect_nm1 1484
 97.65 0x8005fd38 DoublyLinkedList_RemoveByKey game/clItemBoxManager_nm1 204
-97.61 0x802895e4 fn_802895E4 triforce/amcoin_nm1 1196
+97.61 0x802895e4 AmCoin_UpdateChute triforce/amcoin_nm1 1196
 97.57 0x80083348 PCBCheck_RecvLinkData game/PCBCheckRecv 1016
 97.44 0x8019fa30 SpriteAnim_DrawFrames game/sprite/fn_8019FA30 1064
 97.43 0x801eadc8 AI_UpdatePerFrameState game/AI_UpdatePerFrameState 2368

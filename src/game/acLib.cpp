@@ -33,7 +33,7 @@ extern "C" int acLibUpdateMedia(void) {
             DVDCmd67Sync(info, 0);
         }
         AmSys_Shutdown();
-        fn_80286774();
+        DIKey_Restore();
         GXAbortFrame();
         VISetBlack(1);
         VIFlush();

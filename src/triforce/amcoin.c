@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-char* fn_80288CC8(u32 slot) {
+char* AmCoin_GetCreditString(u32 slot) {
     CoinState* st = &Coin;
     OSSemaphore* sem = &st->sem;
     char* ret;
@@ -29,7 +29,7 @@ char* fn_80288CC8(u32 slot) {
     return ret;
 }
 
-BOOL fn_80288DEC(u32 type, u32 chute, u32 index, u32 value) {
+BOOL AmCoin_PushEvent(u32 type, u32 chute, u32 index, u32 value) {
     OSSemaphore* sem = &Coin.sem;
     EventQueue* q = &Coin.event;
     BOOL full;
@@ -53,7 +53,7 @@ BOOL fn_80288DEC(u32 type, u32 chute, u32 index, u32 value) {
     return full;
 }
 
-CoinEvent* fn_80288EAC(void) {
+CoinEvent* AmCoin_PopEvent(void) {
     OSSemaphore* sem = &Coin.sem;
     EventQueue* q = &Coin.event;
     CoinEvent* ret = NULL;
@@ -70,14 +70,14 @@ CoinEvent* fn_80288EAC(void) {
     return ret;
 }
 
-u32 fn_80289040(u32 slot, u32 game);
+u32 AmCoin_CanStart(u32 slot, u32 game);
 
-BOOL fn_80288F6C(u32 slot, u32 game) {
+BOOL AmCoin_StartGame(u32 slot, u32 game) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem;
     CoinSlot* s;
 
-    if (fn_80289040(slot, game) == 2) {
+    if (AmCoin_CanStart(slot, game) == 2) {
         sem = &Coin.sem;
         OSWaitSemaphore(sem);
         if (cfg->separate == 0) {
@@ -95,7 +95,7 @@ BOOL fn_80288F6C(u32 slot, u32 game) {
     return FALSE;
 }
 
-u32 fn_80289040(u32 slot, u32 game) {
+u32 AmCoin_CanStart(u32 slot, u32 game) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem = &Coin.sem;
     u32 ret = 0;
@@ -148,7 +148,7 @@ static inline u32 AddService(CoinConfig* cfg, u32 slot, u32 n) {
     return prev;
 }
 
-u32 fn_8028911C(u32 slot, u32 n) {
+u32 AmCoin_AddService(u32 slot, u32 n) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem = &Coin.sem;
     u32 status = 0;
@@ -189,7 +189,7 @@ u32 fn_8028911C(u32 slot, u32 n) {
     return added;
 }
 
-s32 fn_80289324(u32 slot, u32 coins) {
+s32 AmCoin_InsertCoins(u32 slot, u32 coins) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem;
     CoinSlot* s;
@@ -242,7 +242,7 @@ s32 fn_80289324(u32 slot, u32 coins) {
     return added;
 }
 
-u32 fn_802894EC(u32 chute, u32 index) {
+u32 AmCoin_ChuteToSlot(u32 chute, u32 index) {
     CoinState* st = &Coin;
     OSSemaphore* sem = &st->sem;
     u32 slot;

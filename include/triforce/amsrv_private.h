@@ -41,7 +41,7 @@ typedef struct NetLinkB {
 
 extern NetPacket* NetChan_TxPacketByIndex(u8 ch);
 extern NetPacket* NetChan_RxPacketByIndex(u8 ch);
-extern s32 fn_8028D3E4(u8 ch);
+extern s32 NetChan_Reply(u8 ch);
 extern u32* Net_GetResetState(void);
 extern s32 fn_8028F45C(void);
 

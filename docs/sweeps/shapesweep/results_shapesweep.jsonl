@@ -36,7 +36,7 @@
 {"obj": "game/CourseData_LoadPathTable", "fn": "CourseData_LoadPathTable", "pct": 99.69879, "size": 664, "start_tu": null, "start": 24, "best": 24, "moves": [], "secs": 28, "t": "2026-11-09T06:11:05Z"}
 {"obj": "triforce/amnet_nm3", "fn": "fn_8028C644", "pct": 99.69512, "size": 1312, "start_tu": null, "start": 32, "best": 32, "moves": [], "secs": 58, "t": "2026-11-09T06:12:19Z"}
 {"obj": "game/NamCamFlow", "fn": "Update__11clEzNamCam2Fv", "pct": 99.69086, "size": 1488, "start_tu": null, "start": 42, "best": 42, "moves": [], "secs": 70, "t": "2026-11-09T06:13:46Z"}
-{"obj": "triforce/amcoin_nm1", "fn": "fn_802895E4", "pct": 99.64883, "size": 1196, "start_tu": null, "start": 42, "best": 42, "moves": [], "secs": 58, "t": "2026-11-09T06:15:00Z"}
+{"obj": "triforce/amcoin_nm1", "fn": "AmCoin_UpdateChute", "pct": 99.64883, "size": 1196, "start_tu": null, "start": 42, "best": 42, "moves": [], "secs": 58, "t": "2026-11-09T06:15:00Z"}
 {"obj": "game/FlashFadeOverlay_Draw", "fn": "FlashFadeOverlay_Draw", "pct": 99.64552, "size": 1072, "start_tu": null, "start": 24, "best": 24, "moves": [], "secs": 30, "t": "2026-11-09T06:15:45Z"}
 {"obj": "game/clFlowCourse", "fn": "clFlowCourse_Dtor", "pct": 99.62209, "size": 688, "start_tu": null, "start": 16, "best": 16, "moves": [], "secs": 26, "t": "2026-11-09T06:16:27Z"}
 {"obj": "game/resultscene/resultscene", "fn": "fn_8015DEBC", "pct": 99.61539, "size": 624, "start_tu": null, "start": 16, "best": 16, "moves": [], "secs": 21, "t": "2026-11-09T06:17:05Z"}

@@ -24,9 +24,9 @@ Q023|fn_8017EFFC | game/miyazakiconsole/fn_8017EFFC | 97.79 | Register allocatio
 Q024|__ct__8clModelMFP10clNormal3DP8ModelDef | game/mapobject/fn_8017BCF8 | 99.28 | Register allocation / scheduling only (asm-A: target keeps 0.0f in f0 across LoadSegment copies; pragmasweep k2 none)
 Q025|fn_8016C94C (PointList ctor) | game/mapeffect/PointListConstruct | 99.84 | Register allocation / scheduling only
 Q026|fn_801BDEB4 | game/fn_801BAA88 | 99.71 | Register allocation / scheduling only
-Q027|fn_8028A3EC | triforce/amcoin_nm2 | 99.49 | Register allocation / scheduling only
+Q027|AmCoin_ApplyConfigBytes | triforce/amcoin_nm2 | 99.49 | Register allocation / scheduling only
 Q028|AmJvs_DecCoinNoLock | triforce/amjvs_nm2 | 99.6 | Register allocation / scheduling only
-Q029|fn_80286864 | triforce/random_nm1 | 84.8 | Register allocation / scheduling only
+Q029|AmRand_Chance | triforce/random_nm1 | 84.8 | Register allocation / scheduling only
 Q030|clItemBoxManager_InitStateTable | game/clItemBoxManager_StepTable | 91.8 | Register allocation / scheduling only
 Q031|fn_80291134 | triforce/amsrv_nm1 | 93.71 | Register allocation / scheduling only
 Q032|KartShellRibbonDraw | game/KartShellRibbonDraw | 99.91 | Register allocation / scheduling only
@@ -205,7 +205,7 @@ Q204|KartFx_BoostExhaustRayTick | game/KartFxExhaustRay | 98.95 | pooled base
 Q205|fn_8028D8CC | triforce/amnet_nm3 | 99.97 | only an r4/r5 swap left in case 0x29 (li 2 for dev->kind vs &amnet_nm3_bss_80699140 for hwFlags); R5 tried store orders, inline/manual ReadDeviceWord, ptr temps, pragmas, 5-min cperm. Same TU: fn_8028C1B8 94.8, fn_8028C644 99.7, fn_8028CB64 96.5
 Q206|__THPHuffDecodeTab | thp/THPDec | 99.6
 Q207|clFlowCourse_Init, fn_801D1684, clFlowCourse_Dtor (TU merge WIP: Init 100 / Update 99.70 in docs/wip/r2/clFlowCourse_merge.patch) | game/clFlowCourse | 98.22 / 98.21 / 99.62 | Released stale claim #2697 (R2, 2026-11-08)
-Q208|fn_802867B8 | triforce/random_nm1 | 95.23 | Released stale claim #2610 (R2, 2026-11-08)
+Q208|AmRand_Range | triforce/random_nm1 | 95.23 | Released stale claim #2610 (R2, 2026-11-08)
 Q209|JvsInput_PollAndUpdate | game/JvsInputPoll | 91.51 | Released stale claim #2601 (R1, 2026-11-08)
 Q210|PCBComm_BuildBroadcastSlot | game/PCBCommBroadcast | 88.57 | Released stale claim #2579 (R1, 2026-11-08)
 Q211|ShadowAreaMgr_QueryPoint | game/ShadowAreaMgr | 81.52 | Released stale claim #2577 (R2, 2026-11-08)

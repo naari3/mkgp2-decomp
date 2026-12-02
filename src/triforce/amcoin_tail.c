@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-s32 fn_80289A90(CoinStats* stats) {
+s32 AmCoin_GetStats(CoinStats* stats) {
     OSSemaphore* sem;
 
     if (stats == NULL) {
@@ -15,7 +15,7 @@ s32 fn_80289A90(CoinStats* stats) {
     return 0;
 }
 
-s32 fn_80289B04(CoinSlot* slots) {
+s32 AmCoin_GetSlots(CoinSlot* slots) {
     OSSemaphore* sem;
 
     if (slots == NULL) {
@@ -28,7 +28,7 @@ s32 fn_80289B04(CoinSlot* slots) {
     return 0;
 }
 
-s32 fn_80289B7C(CoinConfig* cfg) {
+s32 AmCoin_GetConfig(CoinConfig* cfg) {
     OSSemaphore* sem;
 
     if (cfg == NULL) {
@@ -41,7 +41,7 @@ s32 fn_80289B7C(CoinConfig* cfg) {
     return 0;
 }
 
-u32 fn_80289BEC(u32 i) {
+u32 AmCoin_TakeDirty(u32 i) {
     OSSemaphore* sem;
     u32 ret;
 
@@ -56,7 +56,7 @@ u32 fn_80289BEC(u32 i) {
     return ret;
 }
 
-s32 fn_80289C68(u32 mode1, u32 mode2) {
+s32 AmCoin_SetChuteModes(u32 mode1, u32 mode2) {
     OSSemaphore* sem = &Coin.sem;
 
     OSWaitSemaphore(sem);
@@ -80,7 +80,7 @@ s32 fn_80289C68(u32 mode1, u32 mode2) {
     return 0;
 }
 
-s32 fn_80289D4C(u8 max) {
+s32 AmCoin_SetCreditMax(u8 max) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem;
     CoinSlot* slots = Coin.slot;
@@ -104,12 +104,12 @@ s32 fn_80289D4C(u8 max) {
     return 0;
 }
 
-s32 fn_80289E20(void) {
+s32 AmCoin_Clear(void) {
     memset(&Coin, 0, sizeof(CoinState));
     return 0;
 }
 
-BOOL fn_80289E54(CoinSlot* slots, CoinConfig* cfg) {
+BOOL AmCoin_ValidateSlots(CoinSlot* slots, CoinConfig* cfg) {
     CoinSlot* s;
     s32 i;
 
@@ -130,7 +130,7 @@ BOOL fn_80289E54(CoinSlot* slots, CoinConfig* cfg) {
     return TRUE;
 }
 
-BOOL fn_80289ED8(CoinConfig* cfg) {
+BOOL AmCoin_ValidateConfig(CoinConfig* cfg) {
     const CoinTableEntry* t;
     u8 bonusDiv;
     u8 freePlay;
@@ -223,7 +223,7 @@ BOOL fn_80289ED8(CoinConfig* cfg) {
     return TRUE;
 }
 
-s32 fn_8028A16C(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
+s32 AmCoin_Init(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
     s32 ret = 0;
     s32 i;
     s32 n;
@@ -250,7 +250,7 @@ s32 fn_8028A16C(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
     if (cfg != NULL) {
         memcpy(&Coin.cfg, cfg, sizeof(CoinConfig));
     }
-    if (cfg == NULL || !fn_80289ED8(&Coin.cfg)) {
+    if (cfg == NULL || !AmCoin_ValidateConfig(&Coin.cfg)) {
         Coin.dirty[0] = 1;
         ret = 2;
         memcpy(&Coin.cfg, &DefaultConfig, sizeof(CoinConfig));
@@ -259,7 +259,7 @@ s32 fn_8028A16C(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
     if (slots != NULL) {
         memcpy(Coin.slot, slots, n * sizeof(CoinSlot));
     }
-    if (ret == 2 || !fn_80289E54(Coin.slot, &Coin.cfg)) {
+    if (ret == 2 || !AmCoin_ValidateSlots(Coin.slot, &Coin.cfg)) {
         Coin.dirty[1] = 1;
         memset(Coin.slot, 0, n * sizeof(CoinSlot));
         for (i = 0; i < n; i++) {

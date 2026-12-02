@@ -16,11 +16,11 @@ void OverlayText(int, int, int, const char *, ...);
 void BootStateStruct_RefreshIfDue();
 unsigned int PPCMfhid0();
 void PPCMthid0(unsigned int);
-void fn_80287FDC(void *);
+void AmBoot_GetSavedRegion(void *);
 int fn_80255640(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
 void *fn_80287EC4(int);
-void fn_80289D4C(int);
+void AmCoin_SetCreditMax(int);
 BootState *AmSys_GetInfo();
 int fn_80293BCC();
 void fn_802554DC();
@@ -91,7 +91,7 @@ void StrPcb_Shutdown();
 void PlayStats_ShutdownStub();
 void Backup_Shutdown();
 void AcLib_Shutdown();
-void fn_80287EE4(int,void *);
+void AmBoot_Reboot(int,void *);
 void SpriteHandle_ResetAll();
 void *DVDGetFSTLocation();
 void fn_802928DC();
@@ -348,7 +348,7 @@ static inline void Shutdown() {
     char *tail=(char *)OSGetArenaHi()-256;
     memset(tail,0,256);
     *(int *)tail=1;
-    fn_80287EE4(0,tail);
+    AmBoot_Reboot(0,tail);
 }
 
 #pragma cplusplus off
@@ -371,7 +371,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     unsigned char service=0;
     void *component=0;
     unsigned int bootInfo[64];
-    fn_80287FDC(bootInfo);
+    AmBoot_GetSavedRegion(bootInfo);
     int isService = bootInfo[0];
     isService = (unsigned char)(isService == 1);
     if (isService==1) { DebugPrintf(lbl_802E9588); service=1; }
@@ -387,7 +387,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     if (fn_80255640(serviceArg, mode, &error) == 0) {
         component=fn_80287EC4((~AmJvs_GetBaseStatus()>>5)&1);
         BootState *state=AmSys_GetInfo();
-        fn_80289D4C(255);
+        AmCoin_SetCreditMax(255);
         g_bootState=*state;
     }
     SceneFlow_InitCleanupList();

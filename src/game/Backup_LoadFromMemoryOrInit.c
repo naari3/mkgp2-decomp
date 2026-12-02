@@ -12,7 +12,7 @@ extern unsigned char lbl_806D1120; /* backup available */
 extern int lbl_806D1128;           /* backup busy */
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern void fn_80289A90(CoinCounters *out);
+extern void AmCoin_GetStats(CoinCounters *out);
 
 int Backup_LoadFromMemoryOrInit(void)
 {
@@ -86,7 +86,7 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.printCount = 0;
     g_backupData.b270 = 0;
 
-    fn_80289A90(&coins);
+    AmCoin_GetStats(&coins);
     g_backupData.coinsSeen = coins.totalCoins;
     g_backupData.creditsSeen = coins.serviceCredits;
     g_backupData.version = 0x0F;
