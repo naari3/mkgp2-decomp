@@ -109,7 +109,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `clFlowCourse_Dtor` | game/clFlowCourse | 99.62 | GC/1.3.2: 16 | 16 | GC/1.3.2 | onmokoworks |
 | `__dt__11clEFacePolyFv` | game/EnmyFaceEffect_nm1 | 99.11 | GC/2.6: 40 | 16 | GC/2.6 + opt_lifetimes off | onmokoworks |
 | `CalcDistance` | sysdolphin/baselib/texpdag_nm1 | 99.43 | GC/1.3.2: 17 | 17 | GC/1.3.2 | onmokoworks |
-| `fn_802889AC` | triforce/ambackup_nm2 | 95.04 | GC/1.3.2: 52 | 17 | GC/1.3 + opt_common_subs off | onmokoworks |
+| `BackupLoadHeader` | triforce/ambackup_nm2 | 95.04 | GC/1.3.2: 52 | 17 | GC/1.3 + opt_common_subs off | onmokoworks |
 | `Draw__11clMRAirShipFv` | game/objview/fn_801869F8 | 99.89 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
 | `DrawEffect_Cb_KartWheel_DualSpawn` | game/DrawEffect_Cb_KartWheel_DualSpawn | 99.83 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
 | `HSD_TExpMakeDag` | sysdolphin/baselib/texpdag_nm1 | 99.82 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |

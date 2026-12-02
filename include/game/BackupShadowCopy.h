@@ -58,7 +58,7 @@ extern unsigned char lbl_806D1120; /* backup available */
 extern int lbl_806D1128;           /* backup busy */
 extern BackupWords lbl_80598A60;    /* working copy */
 extern BackupWords g_backupShadowCopy;    /* published copy */
-extern void fn_80288210(int, BackupWords *);
+extern void BackupWriteSlot1(int, BackupWords *);
 
 /* Field-by-field publish of the working copy (alignment holes skipped). */
 static inline void Backup_CopyToPublished(void) {

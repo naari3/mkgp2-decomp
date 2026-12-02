@@ -1,6 +1,6 @@
 #include <triforce/ambackup_private.h>
 
-s32 fn_80288048(s32 chan, u32 mode, u8* bufIn, u32 addrIn, u32 lenIn) {
+s32 BackupWriteBytes(s32 chan, u32 mode, u8* bufIn, u32 addrIn, u32 lenIn) {
     u8* buf = bufIn;
     u32 len = lenIn;
     u32 addr = addrIn;
@@ -8,16 +8,16 @@ s32 fn_80288048(s32 chan, u32 mode, u8* bufIn, u32 addrIn, u32 lenIn) {
     case 0:
         switch (mode) {
         case 1:
-            fn_802876F4(0);
-            if (!fn_802870A4(0, 2, addr, buf, len, FALSE)) {
+            AmExi_WaitIdle(0);
+            if (!AmExi_WriteBlock(0, 2, addr, buf, len, FALSE)) {
                 return 1;
             }
-            fn_802876F4(0);
+            AmExi_WaitIdle(0);
             break;
         case 0:
         default:
             while (len-- != 0) {
-                if (!fn_80286C54(0, 2, addr++, *buf++)) {
+                if (!AmExi_WriteReg(0, 2, addr++, *buf++)) {
                     return 1;
                 }
             }
@@ -30,23 +30,23 @@ s32 fn_80288048(s32 chan, u32 mode, u8* bufIn, u32 addrIn, u32 lenIn) {
     return 0;
 }
 
-s32 fn_8028812C(s32 chan, u32 mode, u32 addr, u8* bufIn, u32 lenIn) {
+s32 BackupReadBytes(s32 chan, u32 mode, u32 addr, u8* bufIn, u32 lenIn) {
     u8* buf = bufIn;
     u32 len = lenIn;
     switch (chan) {
     case 0:
         switch (mode) {
         case 1:
-            fn_802876F4(0);
-            if (!fn_802873A0(0, 2, addr, buf, len, FALSE)) {
+            AmExi_WaitIdle(0);
+            if (!AmExi_ReadBlock(0, 2, addr, buf, len, FALSE)) {
                 return 1;
             }
-            fn_802876F4(0);
+            AmExi_WaitIdle(0);
             break;
         case 0:
         default:
             while (len-- != 0) {
-                if (!fn_80286E78(0, 2, addr++, buf++)) {
+                if (!AmExi_ReadReg(0, 2, addr++, buf++)) {
                     return 1;
                 }
             }
@@ -60,7 +60,7 @@ s32 fn_8028812C(s32 chan, u32 mode, u32 addr, u8* bufIn, u32 lenIn) {
 }
 
 
-s32 fn_80288210(u32 chan, void* data) {
+s32 BackupWriteSlot1(u32 chan, void* data) {
     s32 ret;
     OSSemaphore* sem;
 
@@ -76,7 +76,7 @@ s32 fn_80288210(u32 chan, void* data) {
     return ret;
 }
 
-s32 fn_802882BC(u32 chan, void* data) {
+s32 BackupWriteSlot0(u32 chan, void* data) {
     s32 ret;
     OSSemaphore* sem;
 

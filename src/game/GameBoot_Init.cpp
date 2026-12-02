@@ -31,7 +31,7 @@ static inline void ConfigureBootIP(BootBackup *backup, const char *messages) {
 static inline void FinishBootBackup(char *backup) {
     backup[0x2a] = 0;
     if (lbl_806D1120 && lbl_806D1128 == 0) {
-        fn_80288210(0, (BootBackup *)backup);
+        BackupWriteSlot1(0, (BootBackup *)backup);
         SnapshotBootBackup();
     }
 }
@@ -52,7 +52,7 @@ extern "C" void GameBoot_Init() {
         Backup_ClearHiScores();
         if (lbl_806D1120 && lbl_806D1128 == 0) ClearBootStats();
         if (lbl_806D1120 && lbl_806D1128 == 0) {
-            fn_80288210(0, &lbl_80598A60);
+            BackupWriteSlot1(0, &lbl_80598A60);
             SnapshotBootBackup();
         }
         CreditMgr_ResetState(1);

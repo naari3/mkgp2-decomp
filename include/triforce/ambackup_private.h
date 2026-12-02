@@ -33,13 +33,13 @@ typedef struct BackupState {
     OSSemaphore sem;
 } BackupState;
 
-extern BOOL fn_80286C54(s32 chan, u32 dev, u16 addr, u8 data);
-extern BOOL fn_80286E78(s32 chan, u32 dev, u16 addr, u8* data);
-extern BOOL fn_802870A4(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync);
-extern BOOL fn_802873A0(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync);
-extern void fn_802876F4(s32 chan);
-extern BOOL fn_80294DF8(s32);
-extern BOOL fn_80294E30(s32, s32);
+extern BOOL AmExi_WriteReg(s32 chan, u32 dev, u16 addr, u8 data);
+extern BOOL AmExi_ReadReg(s32 chan, u32 dev, u16 addr, u8* data);
+extern BOOL AmExi_WriteBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync);
+extern BOOL AmExi_ReadBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync);
+extern void AmExi_WaitIdle(s32 chan);
+extern BOOL AmSys_ExiRelease(s32);
+extern BOOL AmSys_ExiAcquire(s32, s32);
 
 extern u8 ambackup_nm1_bss_806835E0[0xD800];
 extern BackupState ambackup_nm1_bss_80690DE0;
@@ -55,9 +55,9 @@ static inline u16 Checksum(u8* p, u32 n) {
     return sum;
 }
 
-s32 fn_80288048(s32 chan, u32 mode, u8* buf, u32 addr, u32 len);
-s32 fn_8028812C(s32 chan, u32 mode, u32 addr, u8* buf, u32 len);
+s32 BackupWriteBytes(s32 chan, u32 mode, u8* buf, u32 addr, u32 len);
+s32 BackupReadBytes(s32 chan, u32 mode, u32 addr, u8* buf, u32 len);
 s32 BackupWriteRecord(u32 chan, void* data, BackupEntry* e);
 s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e);
-s32 fn_802889AC(u32 chan);
+s32 BackupLoadHeader(u32 chan);
 #endif

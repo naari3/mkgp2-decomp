@@ -48,7 +48,7 @@ void Backup_ClearHiScores();
 void PlayStats_Clear();
 void CreditMgr_ResetState(int);
 int fn_80288574(int, BootBackup *, BootDescriptor *);
-void fn_80288210(int, BootBackup *);
+void BackupWriteSlot1(int, BootBackup *);
 int acModifyMyIPaddr(unsigned int, unsigned int);
 void DebugPrintf(const char *, ...);
 void *memcpy(void *, const void *, unsigned long);

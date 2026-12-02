@@ -45,7 +45,7 @@ BOOL exi_connect2(s32 chan, u32 dev) {
     return TRUE;
 }
 
-BOOL fn_80286C54(s32 chan, u32 dev, u16 addr, u8 data) {
+BOOL AmExi_WriteReg(s32 chan, u32 dev, u16 addr, u8 data) {
     BOOL err = FALSE;
     u32 status;
     u32 cmd1;
@@ -84,7 +84,7 @@ BOOL fn_80286C54(s32 chan, u32 dev, u16 addr, u8 data) {
     return !err;
 }
 
-BOOL fn_80286E78(s32 chan, u32 dev, u16 addr, u8* data) {
+BOOL AmExi_ReadReg(s32 chan, u32 dev, u16 addr, u8* data) {
     BOOL err = FALSE;
     u32 status;
     u32 cmd1;
@@ -124,7 +124,7 @@ BOOL fn_80286E78(s32 chan, u32 dev, u16 addr, u8* data) {
     return !err;
 }
 
-BOOL fn_802870A4(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync) {
+BOOL AmExi_WriteBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync) {
     BOOL err = FALSE;
     u32 status;
     u32 cmd1;
@@ -179,7 +179,7 @@ BOOL fn_802870A4(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync) {
     return !err;
 }
 
-BOOL fn_802873A0(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync) {
+BOOL AmExi_ReadBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync) {
     BOOL err = FALSE;
     u32 status;
     u32 cmd1;
@@ -248,7 +248,7 @@ static void ReadDmaCallback(s32 chan, OSContext* context) {
     OSSignalSemaphore(&Sem);
 }
 
-void fn_802876F4(s32 chan) {
+void AmExi_WaitIdle(s32 chan) {
     while (EXIGetState(chan) & ~8) {
     }
 }
@@ -394,6 +394,6 @@ BOOL fn_80287CCC(s32 chan, u32 dev, u16 data) {
     return !err;
 }
 
-void fn_80287E14(s32 chan, EXICallback callback) {
+void AmExi_SetExiCallback(s32 chan, EXICallback callback) {
     EXISetExiCallback(chan, callback);
 }

@@ -12,7 +12,7 @@ int Backup_PublishShadowCopy_Inline(void) {
     if (lbl_806D1128 != 0) {
         return 0;
     }
-    fn_80288210(0, &lbl_80598A60);
+    BackupWriteSlot1(0, &lbl_80598A60);
     Backup_CopyToPublished();
     return 1;
 }

@@ -50,7 +50,7 @@ s32 BackupWriteRecord(u32 chan, void* data, BackupEntry* e) {
     if (e->cfg.flags & 2) {
         memcpy(ambackup_nm1_bss_806835E0 + recSize, ambackup_nm1_bss_806835E0, recSize);
     }
-    if (fn_80288048(chan, (e->cfg.flags >> 4) & 1, ambackup_nm1_bss_806835E0, e->addr, total)) {
+    if (BackupWriteBytes(chan, (e->cfg.flags >> 4) & 1, ambackup_nm1_bss_806835E0, e->addr, total)) {
         return 1;
     }
     return 0;

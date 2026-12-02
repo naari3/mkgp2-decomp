@@ -4178,7 +4178,7 @@
     88.92216
    ],
    [
-    "fn_802889AC",
+    "BackupLoadHeader",
     95.04273
    ]
   ],
@@ -4186,7 +4186,7 @@
   "version": "1.3.2",
   "base": {
    "BackupReadRecord": 103,
-   "fn_802889AC": 46
+   "BackupLoadHeader": 46
   },
   "hits": [],
   "improved": [
@@ -4198,7 +4198,7 @@
     "base_total": 149,
     "left": {
      "BackupReadRecord": 103,
-     "fn_802889AC": 32
+     "BackupLoadHeader": 32
     }
    },
    {
@@ -4209,7 +4209,7 @@
     "base_total": 149,
     "left": {
      "BackupReadRecord": 103,
-     "fn_802889AC": 32
+     "BackupLoadHeader": 32
     }
    },
    {
@@ -4220,7 +4220,7 @@
     "base_total": 149,
     "left": {
      "BackupReadRecord": 103,
-     "fn_802889AC": 32
+     "BackupLoadHeader": 32
     }
    },
    {
@@ -4231,7 +4231,7 @@
     "base_total": 149,
     "left": {
      "BackupReadRecord": 103,
-     "fn_802889AC": 32
+     "BackupLoadHeader": 32
     }
    }
   ]
@@ -4242,14 +4242,14 @@
   "obj": "triforce/ambackup_nm3",
   "fns": [
    [
-    "fn_80288BCC",
+    "BackupInit",
     92.93651
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80288BCC": 22
+   "BackupInit": 22
   },
   "hits": [],
   "improved": []

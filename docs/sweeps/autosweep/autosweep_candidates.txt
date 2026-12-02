@@ -62,7 +62,7 @@
 60 22 src/game/anon_80202BCC_nm2.cpp game/anon_80202BCC_nm2 fn_80202E78 -
 61 22 src/game/fn_801D676C.c game/fn_801D676C fn_801D676C -
 62 22 src/sysdolphin/baselib/texpdag_nm1.c sysdolphin/baselib/texpdag_nm1 CalcDistance -
-63 22 src/triforce/ambackup_nm3.c triforce/ambackup_nm3 fn_80288BCC -
+63 22 src/triforce/ambackup_nm3.c triforce/ambackup_nm3 BackupInit -
 64 23 src/game/RankLog.c game/RankLog RankLog_OnMatchEnd -
 65 24 src/game/fn_80243464.cpp game/fn_80243464 fn_80243464 -
 66 26 src/game/TransitionEffect.cpp game/TransitionEffect TransitionEffect_GetOrCreate -
@@ -76,7 +76,7 @@
 74 31 src/game/fn_801BAA88.cpp game/fn_801BAA88 fn_801BEDF0 2.5
 75 32 src/game/anon_801D2F0C.cpp game/anon_801D2F0C Draw__Q214nsFlowBtPlease13clPlayerPlateFv -
 76 32 src/sysdolphin/baselib/texpdag_nm2.c sysdolphin/baselib/texpdag_nm2 HSD_TExpSimplify -
-77 32 src/triforce/ambackup_nm2.c triforce/ambackup_nm2 fn_802889AC 1.3
+77 32 src/triforce/ambackup_nm2.c triforce/ambackup_nm2 BackupLoadHeader 1.3
 78 34 src/game/AI_CalcTargetSpeed_PairTracking.c game/AI_CalcTargetSpeed_PairTracking AI_CalcTargetSpeed_PairTracking -
 79 34 src/game/TransitionEffect.cpp game/TransitionEffect TransitionEffect_Tick -
 80 35 src/game/EnmyFaceEffect_nm1.cpp game/EnmyFaceEffect_nm1 __dt__11clEFacePolyFv -

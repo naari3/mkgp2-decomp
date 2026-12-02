@@ -96,10 +96,10 @@ extern s32 lbl_806CF010;
 
 extern s32 exi_disconnect(s32 a0);
 extern s32 exi_connect2(s32 a0, s32 a1);
-extern s32 fn_802882BC(s32 a, AmBackup* bk);
+extern s32 BackupWriteSlot0(s32 a, AmBackup* bk);
 extern u32 fn_80288668(s32 a, AmBackup* bk);
 extern void fn_80288B80(void);
-extern s32 fn_80288BCC(const AmBackupDesc* desc);
+extern s32 BackupInit(const AmBackupDesc* desc);
 extern void fn_80289A90(void* p);
 extern void fn_80289B04(void* p);
 extern void fn_80289B7C(void* p);
@@ -365,7 +365,7 @@ s32 fn_8029425C(void) {
         amsys_bss_806A469C.dirty = 1;
     }
     if (amsys_bss_806A469C.dirty != 0) {
-        r = fn_802882BC(0, bk);
+        r = BackupWriteSlot0(0, bk);
         if (r == 5) {
             ret = 6;
         } else if (r != 0) {
@@ -522,7 +522,7 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
         amsys_bss_806A469C.firm = opt.firm;
         amsys_bss_806A469C.ownFirm = 0;
     }
-    if (fn_80288BCC(&BackupDesc) != 0) {
+    if (BackupInit(&BackupDesc) != 0) {
         return 2;
     }
     r = fn_80288668(0, bk);
@@ -590,7 +590,7 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
         amsys_bss_806A469C.dirty = 1;
     }
     if (amsys_bss_806A469C.dirty != 0) {
-        fn_802882BC(0, bk);
+        BackupWriteSlot0(0, bk);
         amsys_bss_806A469C.dirty = 0;
     }
     if (fn_8028F160(netArg) != 0) {
@@ -622,14 +622,14 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
     return 0;
 }
 
-s32 fn_80294DF8(s32 a0) {
+s32 AmSys_ExiRelease(s32 a0) {
     if (--amsys_bss_806D1E54 == 0) {
         return exi_disconnect(a0);
     }
     return 1;
 }
 
-s32 fn_80294E30(s32 a0, s32 a1) {
+s32 AmSys_ExiAcquire(s32 a0, s32 a1) {
     if (amsys_bss_806D1E54++ == 0) {
         return exi_connect2(a0, a1);
     }
