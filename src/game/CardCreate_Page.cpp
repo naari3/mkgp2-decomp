@@ -2777,16 +2777,6 @@ return 1;
 
 #pragma use_lmw_stmw on
 
-class InputPlayer_p4 {
-public:
-virtual void vf08();
-virtual void vf0C();
-virtual void vf10();
-virtual void vf14();
-virtual void vf18();
-virtual void vf1C();
-virtual unsigned char isTriggered(int mask);
-};
 typedef struct NetStats {
 char pad_0x000[0x37C];
 int link[8][8];
@@ -2811,7 +2801,7 @@ extern "C"{
 extern const char lbl_80310484[];
 extern const float lbl_806D2D44;
 void *GetInputManager(void);
-InputPlayer_p4 *InputMgr_GetPlayer_p4(void *mgr, int index);
+InputPlayer *InputMgr_GetPlayer(void *, int);
 int NetDiag_QualityPage(TestPage *, int, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 static inline void DrawMenu(ServiceMenuRec *self, MenuItem *items)
@@ -2834,14 +2824,14 @@ if (mode == 0) {
 self->subCursor = 0;
 }
 if (mode == 1) {
-InputPlayer_p4 *player = InputMgr_GetPlayer_p4(GetInputManager(), 0);
-if (player->isTriggered(0x800)) {
+InputPlayer *player = InputMgr_GetPlayer(GetInputManager(), 0);
+if (player->Pressed(0x800)) {
 self->blinkTimer = 0x1F;
 if (++self->subCursor > 1) {
 self->subCursor = 0;
 }
 }
-if (player->isTriggered(0x1000)) {
+if (player->Pressed(0x1000)) {
 if (self->subCursor == 0) {
 self->pageId = 0x1F;
 NetDiag_QualityPage((TestPage *)self, 0, -1);
@@ -7457,7 +7447,7 @@ static inline void GXEnd(void) {
 void GXSetLineWidth(u8 width, GXTexOffset texOffsets);
 void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets);
 void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable);
-typedef s64 OSTime_p27;
+typedef s64 OSTime;
 typedef u32 OSTick;
 typedef int OSHeapHandle;
 extern volatile OSHeapHandle __OSCurrHeap;
@@ -7500,7 +7490,7 @@ typedef u32 OSInterruptMask;
 typedef void (*__OSInterruptHandler)(__OSInterrupt interrupt, OSContext* context);
 extern volatile __OSInterrupt __OSLastInterrupt;
 extern volatile u32 __OSLastInterruptSrr0;
-extern volatile OSTime_p27 __OSLastInterruptTime;
+extern volatile OSTime __OSLastInterruptTime;
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 __OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt);
 void __OSDispatchInterrupt(__OSException exception, OSContext* context);
@@ -7729,18 +7719,18 @@ typedef void (*OSAlarmHandler)(OSAlarm* alarm, OSContext* context);
 struct OSAlarm {
 OSAlarmHandler handler;
 u32 tag;
-OSTime_p27 fire;
+OSTime fire;
 OSAlarm* prev;
 OSAlarm* next;
-OSTime_p27 period;
-OSTime_p27 start;
+OSTime period;
+OSTime start;
 };
 BOOL OSCheckAlarmQueue(void);
 void OSInitAlarm(void);
 void OSCreateAlarm(OSAlarm* alarm);
-void OSSetAlarm(OSAlarm* alarm, OSTime_p27 tick, OSAlarmHandler handler);
-void OSSetAbsAlarm(OSAlarm* alarm, OSTime_p27 time, OSAlarmHandler handler);
-void OSSetPeriodicAlarm(OSAlarm* alarm, OSTime_p27 start, OSTime_p27 period, OSAlarmHandler handler);
+void OSSetAlarm(OSAlarm* alarm, OSTime tick, OSAlarmHandler handler);
+void OSSetAbsAlarm(OSAlarm* alarm, OSTime time, OSAlarmHandler handler);
+void OSSetPeriodicAlarm(OSAlarm* alarm, OSTime start, OSTime period, OSAlarmHandler handler);
 void OSCancelAlarm(OSAlarm *alarm);
 void OSSetAlarmTag(OSAlarm* alarm, u32 tag);
 void OSCancelAlarms(u32 tag);
@@ -7834,18 +7824,7 @@ void __OSPSInit(void);
 void __OSFPRInit(void);
 u32 __OSGetDIConfig(void);
 void OSDefaultExceptionHandler(__OSException exception, OSContext* context);
-typedef struct OSCalendarTime_p27 {
-int sec;
-int min;
-int hour;
-int mday;
-int mon;
-int year;
-int wday;
-int yday;
-int msec;
-int usec;
-} OSCalendarTime_p27;
+typedef struct OSCalendarTime OSCalendarTime;
 typedef struct DVDDiskID {
 char gameName[4];
 char company[2];
@@ -8000,23 +7979,23 @@ u32 FSTMaxLength;
 typedef struct OSStopwatch {
 char* name;
 u32 hits;
-OSTime_p27 total;
-OSTime_p27 min;
-OSTime_p27 max;
-OSTime_p27 last;
+OSTime total;
+OSTime min;
+OSTime max;
+OSTime last;
 BOOL running;
 u32 _padding;
 } OSStopwatch;
 void OSInitStopwatch(OSStopwatch* sw, char* name);
 void OSStartStopwatch(OSStopwatch* sw);
 void OSStopStopwatch(OSStopwatch* sw);
-OSTime_p27 OSCheckStopwatch(OSStopwatch* sw);
+OSTime OSCheckStopwatch(OSStopwatch* sw);
 void OSResetStopwatch(OSStopwatch* sw);
 void OSDumpStopwatch(OSStopwatch* sw);
 OSTick OSGetTick(void);
-OSTime_p27 OSGetTime(void);
-void OSTicksToCalendarTime_p27(OSTime_p27 ticks_p27, OSCalendarTime_p27* td);
-OSTime_p27 OSCalendarTimeToTicks(OSCalendarTime_p27* td);
+OSTime OSGetTime(void);
+void OSTicksToCalendarTime_p27(OSTime ticks_p27, OSCalendarTime* td);
+OSTime OSCalendarTimeToTicks(OSCalendarTime* td);
 BOOL OSEnableInterrupts(void);
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);
@@ -8032,10 +8011,10 @@ u32 OSCachedToPhysical(void* caddr);
 u32 OSUncachedToPhysical(void* ucaddr);
 void* OSCachedToUncached(void* caddr);
 void* OSUncachedToCached(void* ucaddr);
-extern OSTime_p27 __OSGetSystemTime(void);
+extern OSTime __OSGetSystemTime(void);
 __declspec(weak) extern int __OSIsGcam;
 extern OSExecParams __OSRebootParams;
-extern OSTime_p27 __OSStartTime;
+extern OSTime __OSStartTime;
 extern int __OSInIPL;
 typedef union {
 u8 u8;
@@ -9527,7 +9506,7 @@ unsigned char *cfg;
 extern "C"{
 
 
-extern float lbl_806D2D44_p33;
+extern const float lbl_806D2D44;
 void Game_Shutdown(void);
 void UI_PageDispatcher_p33(void *self, int mode);
 static inline void DrawStandardItems(ServiceMenuRec_p33 *self, MenuItem *items)
@@ -9544,7 +9523,7 @@ color = 8;
 }
 if (self->displayCtx != 0) {
 DrawText(self->displayCtx, items[i].x * 14, items[i].y * 24,
-(unsigned char)color, lbl_806D2D44_p33, items[i].text);
+(unsigned char)color, lbl_806D2D44, items[i].text);
 }
 }
 }
