@@ -1,6 +1,6 @@
 /* Item object manager: draw every active item slot and its ground shadow. */
-#include "game/types/ItemObject.h"
-#include "game/types/Vec.h"
+#include "game/types/ItemObjectManager.h"
+#include "game/ItemGroundProbe.h"
 
 extern void DbgScene_CopyMatrix3x4Transpose(float (*dst)[4], float (*src)[4]);
 #ifdef __MWERKS__
@@ -31,34 +31,19 @@ extern void Mtx44_Translate(float (*dst)[4], float (*src)[4], Vec *);
 static inline void Mtx44_Translate_ByValue(float (*dst)[4], float (*src)[4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #endif
-extern void Object_BindMatrixSource(void *obj, float (*m)[4], int flag);
-extern void Object_DriveAnimMatrix(void *obj);
-extern void Object_RenderJObjTree(void *obj, int mask);
-extern void Object_SetColorRGBA(void *obj, int mode, float r, float g, float b, float a);
+extern void Object_BindMatrixSource(struct clNormal3D *obj, float (*m)[4], int flag);
+extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
+extern void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
+extern void Object_SetColorRGBA(struct clNormal3D *obj, int mode, float r, float g, float b, float a);
 extern void SpriteSlot_RegisterDraw(SpriteSlot *slot);
-extern int Terrain_ApplyCup2FlagPatch(int flags);
-extern int Terrain_FlagsToTypeId(int flags);
-extern unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float *height, int *hit, int *flags, float depth);
 extern unsigned char fn_801375D8(Vec *pos, float radius);
 
 extern const float lbl_806D5AB0; /* -pi/2 */
 
 
-typedef struct ItemObjectManager {
-    ItemObject slots[256];
-    void *shadowObj;
-} ItemObjectManager;
-
-/* Inline copy of ItemObject_GetGroundTypeAt. */
-static inline signed char ItemObject_GetGroundTypeAt(Vec pos, float *height, int hit)
+static inline signed char ItemGround_RenderType(Vec pos, float *height)
 {
-    int flags;
-
-    if (!Terrain_GetGroundHeightWithPenetration(&pos, height, &hit, &flags, 10.0f)) {
-        return 0;
-    }
-    flags = Terrain_ApplyCup2FlagPatch(flags);
-    return (signed char)Terrain_FlagsToTypeId(flags);
+    return ItemGround_QueryType(&pos, height, 0);
 }
 
 /* Ground pitch along the slot's forward and lateral axes. */
@@ -125,7 +110,7 @@ void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
         }
         if (mgr->shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
             y = slot->center.y;
-            if (ItemObject_GetGroundTypeAt(slot->center, &slot->center.y, 0)) {
+            if (ItemGround_RenderType(slot->center, &slot->center.y)) {
                 scale = 0.5f * slot->radius * ((200.0f - (y - slot->center.y)) / 200.0f);
                 if (0.0f < scale) {
                     alpha = 1.0f - 0.005f * (y - slot->center.y);
