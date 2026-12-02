@@ -22,6 +22,9 @@ struct PcbSlot {
     /* 0x007 */ unsigned short pad_007 : 5;
     /* 0x008 */ unsigned char pad_008[0xE];
     /* 0x016 */ unsigned short name[6];
+    /* 0x022 */ unsigned short number;
+    /* 0x024 */ unsigned char pad_024[0x2];
+    /* 0x026 */ unsigned char title[3];  /* get_title_name arguments */
 };
 
 #endif /* GAME_TYPES_PCBSLOT_H */

@@ -679,10 +679,10 @@ clFlowBtPlease::clFlowBtPlease() {
         if ((int)((slot[0] >> 4) & 7) == g_localPcbRole) {
             int character = ((PcbSlot *)slot)->character;
             const char *name = RankingCharacterName(character);
-            if ((slot[3] >> 7) & 1) name = (const char *)(slot + 0x16);
-            int number = *(unsigned short *)(slot + 0x22);
+            if ((slot[3] >> 7) & 1) name = (const char *)((PcbSlot *)slot)->name;
+            int number = ((PcbSlot *)slot)->number;
             void *titleSource = RankingTitleSource();
-            const char *title = get_title_name(titleSource, slot[0x26], slot[0x27], ((PcbSlot *)slot)->character, slot[0x28]);
+            const char *title = get_title_name(titleSource, ((PcbSlot *)slot)->title[0], ((PcbSlot *)slot)->title[1], ((PcbSlot *)slot)->character, ((PcbSlot *)slot)->title[2]);
             if (!IsCardValid()) title = lbl_806D9FEC;
             nsFlowBtPlease::clPlayerPlate *plate = new nsFlowBtPlease::clPlayerPlate(
                 15, (float)((count & 1) == 0 ? -146 : 768), (float)((count & 1) == 0 ? 174 : 466),
