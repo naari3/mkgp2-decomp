@@ -3,9 +3,9 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -31,8 +31,8 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void Item_BounceOffWall(ItemObject *self, Vec *n, int a, int b, float k1, float k2);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, void *y, float a, float b);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
+extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
 extern int g_ccClass;
 
@@ -58,7 +58,7 @@ void fn_8010DCAC(ItemObject *self, ItemWorkCommon *sub)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 3.0f, 2.356194f, 0.5f);
+            GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.356194f, 0.5f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -69,7 +69,7 @@ void fn_8010DCAC(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, &sub->anchor, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -178,7 +178,7 @@ void fn_8010DCAC(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             w = n;
-            Item_BounceOffWall(self, &w, 0xCB, 2, 0.2f, 2.0f);
+            Item_BounceOffWall(0.2f, 2.0f, self, &w, 0xCB, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
@@ -187,7 +187,7 @@ void fn_8010DCAC(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 7.0f, 1.0f)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = 2;

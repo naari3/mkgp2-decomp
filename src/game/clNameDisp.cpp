@@ -15,24 +15,25 @@
  * the 12 zero bytes at 0x804EE88C: mwld drops it and zero-fills its space.
  * No data or text reorder is needed. */
 #include "game/RaceDigitGapPrivate.h"
+#include "game/types/PlayerData.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/HudPosition.h"
 #include "game/types/HudSelectionPosition.h"
 
 extern "C" {
 extern const float lbl_806DBF18, lbl_806DBF1C, lbl_806DBF20, lbl_806DBF24;
-extern char g_playerData[0x1dc];
+extern PlayerData g_playerData;
 extern int g_characterId;
 void fn_801F8E54();
 void MemoryManager_TimedFree(void *);
-int fn_801F8E58();
-void fn_801F9014(TextManager *, const char *, ...);
-void fn_801F93D0(TextManager *, float, float);
-void fn_801F8A34(int, TextManager *, int);
+int TextRenderer_GetInstance();
+void TexMgr_SetTextureW(TextManager *, const char *, ...);
+void TexMgr_SetScale(TextManager *, float, float);
+void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
-void fn_80120A08(int);
-void fn_8011F744(void *, float, float);
-void fn_8011F804(void *, float, float);
+void ReleaseResource(int);
+void SpriteHandle_SetScale(void *, float, float);
+void SpriteHandle_SetPos(void *, float, float);
 
 /* Short labels sit in .sdata2. */
 extern const char lbl_806DBEE0[], lbl_806DBEE8[], lbl_806DBEF0[], lbl_806DBEF8[];
@@ -193,11 +194,11 @@ clNoDisp::clNoDisp(int layer_)
 }
 
 clNoDisp::~clNoDisp() {
-    fn_80120A08(0xc29);
+    ReleaseResource(0xc29);
     SpriteHandle_Destroy(sprite);
 }
 
-extern "C" clNoDisp *fn_80246150(int layer) { return new clNoDisp(layer); }
+extern "C" clNoDisp *clNoDisp_Create(int layer) { return new clNoDisp(layer); }
 
 void clNoDisp::Update() {
     switch (state) {
@@ -248,8 +249,8 @@ void clNoDisp::Update() {
     float offset = HudFlow20Update_rodata_803EF74C[(unsigned)index & 0x7FFFFFFFu].x
                  - slide.p->Value();
     FlowFaderF *y = scale.p;
-    fn_8011F744(sprite, y->Value(), y->Value());
-    fn_8011F804(sprite, offset, HudFlow20Update_rodata_803EF74C[index].y);
+    SpriteHandle_SetScale(sprite, y->Value(), y->Value());
+    SpriteHandle_SetPos(sprite, offset, HudFlow20Update_rodata_803EF74C[index].y);
     SpriteHandle_SetActiveFlag(sprite, 1);
     SpriteHandle_RecomputeCull(sprite);
     scale.p->Step();
@@ -272,11 +273,11 @@ clNameDisp::clNameDisp(int layer_)
     : layer(layer_), state(-1), index(1), slide(new FlowFaderF(lbl_806DBF18)),
       fade(new FlowFaderF(lbl_806DBF18)) {
     text = new TextManager;
-    context = fn_801F8E58();
+    context = TextRenderer_GetInstance();
     slide.p->Set(lbl_806DBF24, lbl_806DBF18, 7);
     fade.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
     if (Sci2Card_GetByteFlag1224() == 1) {
-        fn_801F9014(text, g_playerData);
+        TexMgr_SetTextureW(text, (const char *)&g_playerData);
     } else {
         int character = g_characterId;
         const char *s = isJapanese() == 0 ? internationalLabels[character] : japaneseLabels[character];
@@ -286,13 +287,13 @@ clNameDisp::clNameDisp(int layer_)
         index = 0;
     if (g_gameMode == 2) {
         index += 2;
-        fn_801F8FCC(text, 0);
+        TexMgr_SetAlign(text, 0);
     } else {
-        fn_801F8FCC(text, 1);
+        TexMgr_SetAlign(text, 1);
     }
     text->visible = 0;
-    fn_801F93D0(text, lbl_806DBF1C, lbl_806DBF1C);
-    fn_801F8E90(text);
+    TexMgr_SetScale(text, lbl_806DBF1C, lbl_806DBF1C);
+    TexMgr_ApplyAlign(text);
     TexMgr_Apply(text);
 }
 
@@ -302,7 +303,7 @@ clNameDisp::~clNameDisp() {
     context = 0;
 }
 
-extern "C" clNameDisp *fn_80245AC4(int layer) { return new clNameDisp(layer); }
+extern "C" clNameDisp *clNameDisp_Create(int layer) { return new clNameDisp(layer); }
 
 void clNameDisp::Update() {
     switch (state) {
@@ -347,11 +348,11 @@ void clNameDisp::Update() {
         }
     }
     float value = slide.p->Value();
-    fn_801F93EC(text, HudSelectionUpdate_rodata_803EF75C[index].x - value,
+    TexMgr_SetPos(text, HudSelectionUpdate_rodata_803EF75C[index].x - value,
                 HudSelectionUpdate_rodata_803EF75C[index].y);
     float alpha = fade.p->Value();
-    fn_801F93D0(text, alpha, alpha);
-    fn_801F8A34(context, text, layer);
+    TexMgr_SetScale(text, alpha, alpha);
+    TextRenderer_Draw(context, text, layer);
     fade.p->Step();
     if (fade.p->Done()) {
         float v = fade.p->Value();

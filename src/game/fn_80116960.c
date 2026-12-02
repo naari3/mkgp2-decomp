@@ -19,14 +19,14 @@ extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos
 extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(void *self, float *out, int flag);
-extern int Item_AdvanceProjectileSimple(void *self, float *anchor, float k1, float k2);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, void *self, float *anchor);
 extern void fn_801B129C(float *pos);
 extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
-extern void Item_BounceOffWall(void *self, float *normal, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, void *self, float *normal, int se, int flag);
 extern int g_ccClass;
 
 
@@ -127,7 +127,7 @@ void fn_80116960(ItemObject *self, BounceItemWork *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         wallVec = wallResult;
-        Item_BounceOffWall(self, (float *)&wallVec, 0xcb, 2, 0.05f, 2.0f);
+        Item_BounceOffWall(0.05f, 2.0f, self, (float *)&wallVec, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity.x);
         sePos2 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos2, 0);
@@ -135,7 +135,7 @@ void fn_80116960(ItemObject *self, BounceItemWork *sub)
         self->subStep = 0;
         return;
     }
-    if (Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 7.0f, 1.0f) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->state = 2;

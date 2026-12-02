@@ -1,35 +1,26 @@
 /* ItemHit_Dispatch (0x800DCA70): deliver an item hit to the kart it touched
  * (explicit kart, or the one in the item's hit-registry slot), show the hit
  * message, work out the impact point and spawn the hit effect there.
- * C++ for the virtual-call sequence on the kart's hit sink (vtable +0x8). */
-#include "game/types/Vec.h"
-
-#include "game/types/ItemClassEntry.h"
-
-typedef struct ItemKindEntry {
-    unsigned char pad0[0x10];
-    unsigned char effect;
-    unsigned char pad11[3];
-} ItemKindEntry;
-
+ * C++ for the virtual-call sequence on the kart's hit sink (__vt__9clCGameKP +0x8). */
+#include "game/types/size_t.h"
+#include "game/ItemModelTables.h"
+#include "game/types/CameraView.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/ItemBehavior.h"
+#include "game/types/ItemClassRow.h"
 #include "game/types/ItemObject.h"
-#include "game/types/ItemWorkCommon.h"
-
-struct KartHitSink {
-    virtual unsigned char onHit(void *item, int arg); /* vtable +0x8 */
-};
+#include "game/types/RaceContextSlot.h"
 
 extern "C" {
-extern ItemClassEntry g_itemDescriptorTable[];
-extern ItemKindEntry g_itemClassTable[];
-extern unsigned char lbl_805DF3D0[];
+extern ItemClassRow g_itemClassTable[];
+extern CameraView lbl_805DF3D0;
 extern unsigned char g_finalLapCoinJumpEnabled;
 
-extern void *GetRaceContextPtr(void);
-extern unsigned char *RaceContextSlot_GetIfAlive(void *ctx, int idx);
+extern RaceContextSlot *GetRaceContextPtr(void);
+extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *ctx, int idx);
 extern short ItemAlias_HitRemapLookup(int id);
 extern int ItemAlias_SourceToDest(unsigned char id);
-extern void *memcpy(void *dst, const void *src, unsigned long n);
+extern void *memcpy(void *dst, const void *src, size_t n);
 extern void HitMessageOverlay_Show(void *owner, void *kart, int flag);
 extern void fn_8023D21C(void *kart, int kind, unsigned char cls);
 extern void *KartDriver_GetKartRootMtx(void *kart);
@@ -41,20 +32,21 @@ extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern float Vec3_Magnitude_Wrapper(const Vec *v);
 extern float Vec3_HorizontalMagnitude(const Vec *v);
-extern void Vec3_Scale(Vec *dst, const Vec *src, float s);
+extern void Vec3_Scale(float s, Vec *dst, const Vec *src);
 extern void Vec3_ScaleXZ(Vec *dst, const Vec *src, float s);
-extern unsigned char *DrawEffect_SpawnByType(int type);
+extern DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 }
 
 
-static inline unsigned char *ItemHit_GetContactKart(ItemObject *self)
+static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
 {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w;
     int slot;
 
     if (self == 0) {
         return 0;
     }
+    w = &self->common;
     if (w->contactState == 0) {
         return 0;
     }
@@ -62,21 +54,21 @@ static inline unsigned char *ItemHit_GetContactKart(ItemObject *self)
     if (slot == -1) {
         return 0;
     }
-    return *(unsigned char **)(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot) + 0xB8);
+    return RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->targetKart;
 }
 
-static inline int Kart_HasCoinJumpSlot(unsigned char *kart)
+static inline int Kart_HasCoinJumpSlot(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
     }
-    if (*(int *)(kart + 0x238) != 0) {
+    if (kart->visible_238 != 0) {
         return 1;
     }
     return 0;
 }
 
-static inline unsigned char Kart_IsFinalLapCoinJump(unsigned char *kart)
+static inline unsigned char Kart_IsFinalLapCoinJump(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
@@ -90,9 +82,9 @@ static inline unsigned char Kart_IsFinalLapCoinJump(unsigned char *kart)
     return 0;
 }
 
-extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, unsigned char *kart)
+extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, KartDriver *kart)
 {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w;
     ItemObject copy;
     Vec out;
     Vec kp;
@@ -100,7 +92,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, u
     Vec d;
     Vec kp2;
     Vec d2;
-    unsigned char *target;
+    KartDriver *target;
     int hit;
     unsigned char alias;
     int flag;
@@ -108,11 +100,12 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, u
     float m;
     float s;
     float scale;
-    unsigned char *e;
+    DrawEffect *e;
 
     if (self == 0) {
         return;
     }
+    w = &self->common;
     target = 0;
     if (kart != 0) {
         target = kart;
@@ -123,19 +116,19 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, u
         return;
     }
     if (w->aliased == 0) {
-        hit = (*(KartHitSink **)(target + 0x308))->onHit(self, -1);
+        hit = target->itemBehavior->onItemHit(self, -1);
     } else {
         alias = ItemAlias_SourceToDest(ItemAlias_HitRemapLookup(self->kind));
         if (self->kind == 0x63) {
             alias = 0x14;
         }
-        memcpy(&copy, self, 0x1EC);
+        memcpy(&copy, self, sizeof(copy));
         copy.kind = alias;
         if (w->aliasKind != 0 && w->aliasKind != 0xFF) {
             copy.kind = w->aliasKind;
-            ((ItemWorkCommon *)copy.work)->aliased = 1;
+            copy.common.aliased = 1;
         }
-        hit = (*(KartHitSink **)(target + 0x308))->onHit(&copy, -1);
+        hit = target->itemBehavior->onItemHit(&copy, -1);
     }
     if (hit) {
         flag = 1;
@@ -161,10 +154,10 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, u
         Vec3_Subtract_DestFirst(&d, &kp, &jp);
         m = Vec3_Magnitude_Wrapper(&d);
         if (m < r) {
-            Vec3_Scale(&d, &d, (1.0f / m) * r);
+            Vec3_Scale((1.0f / m) * r, &d, &d);
             Vec3_Add_DestFirst(&out, &jp, &d);
         } else {
-            Vec3_Scale(&d, &d, (1.0f / m) * r);
+            Vec3_Scale((1.0f / m) * r, &d, &d);
             Vec3_Add_DestFirst(&out, &jp, &d);
         }
     } else {
@@ -175,7 +168,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, u
         kp2.y += 5.0f;
         Vec3_Subtract_DestFirst(&d2, &out, &kp2);
         m = Vec3_HorizontalMagnitude(&d2);
-        switch (*(unsigned int *)(target + 0x1F8)) {
+        switch ((unsigned int)target->chara) {
         case 0:
             s = 1.0f;
             break;
@@ -223,9 +216,9 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, u
         Vec3_ScaleXZ(&d2, &d2, (1.0f / m) * scale);
         Vec3_Add_DestFirst(&out, &kp2, &d2);
         Mtx44_GetTranslation_RowMajor(&kp2, KartDriver_GetJointByIdx(target, 0xD));
-        Vec3_Subtract_DestFirst(&d2, (Vec *)(lbl_805DF3D0 + 0x80), &kp2);
+        Vec3_Subtract_DestFirst(&d2, &lbl_805DF3D0.eye, &kp2);
         m = Vec3_Magnitude_Wrapper(&d2);
-        Vec3_Scale(&d2, &d2, scale * (1.0f / m));
+        Vec3_Scale(scale * (1.0f / m), &d2, &d2);
         Vec3_Add_DestFirst(&out, &kp2, &d2);
     }
     if (Kart_IsFinalLapCoinJump(target)) {
@@ -247,7 +240,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, u
         break;
     }
     if (e != 0) {
-        Vec3_Copy(e + 0x8C, &out);
-        *(unsigned char **)(e + 0x11C) = target;
+        Vec3_Copy(&e->pos, &out);
+        e->driver = target;
     }
 }

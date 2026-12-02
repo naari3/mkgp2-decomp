@@ -6,7 +6,7 @@
  * The model setters and the render function start with
  * `if (kart == 0 || driver == 0) return;`, which is what produces the
  * `beq end; ...; bne body; b end` branch-over-branch on the second test.
- * The large ctor (fn_8013CC24) stays asm for now.
+ * The large ctor (__ct__13clCSKartModelFiUc) stays asm for now.
  */
 
 typedef struct HSD_JObj {
@@ -63,8 +63,8 @@ extern char lbl_806D76D0[7];
 extern char lbl_806D76D8[5];
 extern const float lbl_806D76E0;
 extern const float lbl_806D76E4;
-extern char KartPreview_data_8048EAD8[];
-extern char clCSModelInterface_vtable_8048EAE8[];
+extern char __vt__13clCSKartModel[];
+extern char __vt__18clCSModelInterface[];
 
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
@@ -77,12 +77,12 @@ extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float
 extern void Object_SetJObjRotationY(void *obj, float r);
 extern void Object_SetJObjRotationX(void *obj, float r);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-extern void *fn_8013BC98(void);
-extern void fn_8013BB1C(void *cam, float x, float y);
-extern unsigned char fn_8013BC38(void *cam);
-extern void fn_8013BBFC(void *cam);
-extern void fn_8013BB9C(void *cam);
-extern void fn_8013BCA0(void);
+extern void *OrthoCam_GetView(void);
+extern void CamView_ShiftFrustum(void *cam, float x, float y);
+extern unsigned char CamView_Begin(void *cam);
+extern void CamView_SetupLights(void *cam);
+extern void CamView_End(void *cam);
+extern void OrthoCam_Release(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
@@ -97,11 +97,11 @@ extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 extern void Object_DtorWithGXSync(void *obj, int flag);
 
-extern void fn_8013C334(RenderTargetHolder *h);
-extern int fn_8013C34C(RenderTargetHolder *h);
-extern RenderTargetHolder *fn_8013C3B8(void);
-extern void fn_8013C3C0(void);
-extern int fn_8013C428(void);
+extern void PreviewLight_Deactivate(RenderTargetHolder *h);
+extern int PreviewLight_Apply(RenderTargetHolder *h);
+extern RenderTargetHolder *PreviewLight_Get(void);
+extern void PreviewLight_Release(void);
+extern int PreviewLight_Acquire(void);
 
 void fn_8013C4A4(KartPreview *p, float a) {
     if (p->kart == 0 || p->driver == 0) {
@@ -205,22 +205,22 @@ static inline void *HSD_JObjGetMtxPtr(HSD_JObj *jobj)
     return jobj->anim;
 }
 
-void fn_8013C7BC(KartPreview *p) {
+void Draw__13clCSKartModelFv(KartPreview *p) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
-    if (fn_8013BC98() == 0) {
+    if (OrthoCam_GetView() == 0) {
         return;
     }
-    if (fn_8013C3B8() == 0) {
+    if (PreviewLight_Get() == 0) {
         return;
     }
-    fn_8013BB1C(fn_8013BC98(), p->view_x, p->view_y);
-    if (!fn_8013BC38(fn_8013BC98())) {
+    CamView_ShiftFrustum(OrthoCam_GetView(), p->view_x, p->view_y);
+    if (!CamView_Begin(OrthoCam_GetView())) {
         return;
     }
-    fn_8013C34C(fn_8013C3B8());
-    fn_8013BBFC(fn_8013BC98());
+    PreviewLight_Apply(PreviewLight_Get());
+    CamView_SetupLights(OrthoCam_GetView());
     Object_RenderJObjTree(p->kart, 7);
     Object_RenderJObjTree(p->obj8, 7);
     Object_RenderJObjTree(p->driver, 7);
@@ -229,8 +229,8 @@ void fn_8013C7BC(KartPreview *p) {
         Object_DriveAnimMatrix(p->obj24);
         Object_RenderJObjTree(p->obj24, 7);
     }
-    fn_8013BB9C(fn_8013BC98());
-    fn_8013C334(fn_8013C3B8());
+    CamView_End(OrthoCam_GetView());
+    PreviewLight_Deactivate(PreviewLight_Get());
 }
 
 
@@ -283,10 +283,10 @@ void fn_8013CA70(KartPreview *p) {
     }
 }
 
-KartPreview *fn_8013CB10(KartPreview *p, short flag) {
+KartPreview *__dt__13clCSKartModelFv(KartPreview *p, short flag) {
     int i;
     if (p) {
-        p->vtbl = KartPreview_data_8048EAD8;
+        p->vtbl = __vt__13clCSKartModel;
         if (p->kart) {
             Object_DtorWithGXSync(p->kart, 1);
         }
@@ -307,10 +307,10 @@ KartPreview *fn_8013CB10(KartPreview *p, short flag) {
         if (p->obj24) {
             Object_DtorWithGXSync(p->obj24, 1);
         }
-        fn_8013BCA0();
-        fn_8013C3C0();
+        OrthoCam_Release();
+        PreviewLight_Release();
         if (p) {
-            p->vtbl = clCSModelInterface_vtable_8048EAE8;
+            p->vtbl = __vt__18clCSModelInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(p);
@@ -361,7 +361,7 @@ extern KPModelName *GetKartModelNameEntry(int chara, int kind);
 extern KPJObj *ResolveJointByName(void *model, char *name);
 extern void clNormal3D_Construct(void *self, char *name, int flags);
 extern void clNormal3D_SetFlags(void *model, unsigned int flags, int b);
-extern void fn_8013BD7C(void);
+extern void OrthoCam_Acquire(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void HSD_JObjSetFlagsAll(void *jobj, int flags);
 extern void HSD_JObjSetMtxDirtySub(KPJObj *jobj);
@@ -370,7 +370,7 @@ extern const float lbl_806D76EC;
 extern KPStrings KartPreview_rodata_803600E0;
 extern char *KartPreview_data_8048EA98[];
 extern void dtor_8013DCBC();
-KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag);
+KartPreview *__ct__13clCSKartModelFiUc(KartPreview *p, int chara, int flag);
 
 #define KP_JOBJ(j) ((KPJObj *)(j))
 
@@ -421,7 +421,7 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 #pragma section R ".extabindex_user"
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_8013CC24 = {
-    (void *)&fn_8013CC24, 0x0000088C, (void *)&extab_fn_8013CC24
+    (void *)&__ct__13clCSKartModelFiUc, 0x0000088C, (void *)&extab_fn_8013CC24
 };
 
 /* --- asm function bodies (.text order = fn address order) --- */
@@ -436,7 +436,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 #pragma push
 #pragma use_lmw_stmw on
-KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag) {
+KartPreview *__ct__13clCSKartModelFiUc(KartPreview *p, int chara, int flag) {
     char buf[0x28];
     KPStrings *str;
     CharacterData *cd;
@@ -445,10 +445,10 @@ KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag) {
     int i;
 
     str = &KartPreview_rodata_803600E0;
-    p->vtbl = clCSModelInterface_vtable_8048EAE8;
-    p->vtbl = KartPreview_data_8048EAD8;
-    fn_8013BD7C();
-    fn_8013C428();
+    p->vtbl = __vt__18clCSModelInterface;
+    p->vtbl = __vt__13clCSKartModel;
+    OrthoCam_Acquire();
+    PreviewLight_Acquire();
     p->view_x = lbl_806D76E0;
     p->view_y = lbl_806D76E0;
     p->chara = chara;

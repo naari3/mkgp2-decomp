@@ -14,9 +14,9 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Vec3_Copy(void *dst, void *src);
-extern void Vec3_Scale(void *out, void *in, float s);
+extern void Vec3_Scale(float s, void *out, void *in);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
@@ -90,7 +90,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             case 1:
                 break;
             }
-            Vec3_Scale(&self->velocity, &self->velocity, 0.5f);
+            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
@@ -110,7 +110,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &w->tether, w->tetherScale, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -133,7 +133,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             case 1:
                 break;
             }
-            Vec3_Scale(&self->velocity, &self->velocity, 0.5f);
+            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
@@ -177,7 +177,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             case 1:
                 break;
             }
-            Vec3_Scale(&self->velocity, &self->velocity, 0.5f);
+            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
@@ -202,7 +202,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             case 1:
                 break;
             }
-            Vec3_Scale(&self->velocity, &self->velocity, 0.5f);
+            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
@@ -248,7 +248,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             case 1:
                 break;
             }
-            Vec3_Scale(&self->velocity, &self->velocity, 0.5f);
+            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
@@ -270,7 +270,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
     if (w->eff != 0) {
         JointByName_GetWorldPosition(&jp, &self->sprite, lbl_8032F530);
         Vec3_Subtract_DestFirst(&d, &jp, &self->position);
-        Vec3_Scale(&d, &d, 1.0f / Vec3_Magnitude_Wrapper(&d));
+        Vec3_Scale(1.0f / Vec3_Magnitude_Wrapper(&d), &d, &d);
         if (self->sprite.animated) {
             Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, self->sprite.alpha);
         } else {

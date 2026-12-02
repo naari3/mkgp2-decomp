@@ -71,9 +71,9 @@ extern void CObj_ApplyScissor(void *cobj, Vec *out);
 extern float Vec3_PitchTo(Vec *from, Vec *to);
 extern float Vec3_HorizontalYawTo(Vec *from, Vec *to);
 extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float angle);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float angle);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
 #else
@@ -86,8 +86,8 @@ extern void DbgScene_CopyMatrix3x4Transpose(float dst[3][4], float src[4][4]);
 extern void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void Object_RenderJObjTree(void *obj, int flags);
-extern unsigned char fn_80231B74(int id);
-extern unsigned char fn_8011D890(int id, float uv[2][2], int flags);
+extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
+extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v);
 #else
@@ -150,9 +150,9 @@ static inline void Carrot_Billboard(float m[4][4])
     pitch = Vec3_PitchTo(&at, &eye);
     yaw = Vec3_HorizontalYawTo(&at, &eye);
     Matrix4_Identity(m);
-    Mtx44_Scale_Uniform(m, m, lbl_806D50D4);
-    Matrix4_PreMultiplyRotX(m, m, pitch);
-    Matrix4_PreMultiplyRotY(m, m, yaw);
+    Mtx44_Scale_Uniform(lbl_806D50D4, m, m);
+    Matrix4_PreMultiplyRotX(pitch, m, m);
+    Matrix4_PreMultiplyRotY(yaw, m, m);
 }
 
 void CarrotItemEffect_Render(CarrotEffect *self)
@@ -189,7 +189,7 @@ void CarrotItemEffect_Render(CarrotEffect *self)
         *(CarrotPts *)pts = rd->pts;
         *(CarrotUvIdx *)uvIdx = rd->uvIdx;
         if (sub->ids[1] != -1) {
-            if (!fn_80231B74(sub->ids[0])) {
+            if (!FaceEffect_IsEmblemId__Fi(sub->ids[0])) {
                 pts[0].y += lbl_806D50D8;
                 pts[1].y += lbl_806D50D8;
                 pts[2].y += lbl_806D50D8;
@@ -212,7 +212,7 @@ void CarrotItemEffect_Render(CarrotEffect *self)
         }
         for (i = 1; i >= 0; i--) {
             if (sub->ids[i] != -1) {
-                if (!fn_8011D890(sub->ids[i], uv, 0)) {
+                if (!Resource_LoadTexUV(sub->ids[i], uv, 0)) {
                     return;
                 }
                 for (j = 0; j < 3; j++) {

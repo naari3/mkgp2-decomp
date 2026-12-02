@@ -9,7 +9,7 @@ extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void SpriteSlot_Container_Free(void *self);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
@@ -28,7 +28,7 @@ extern float Vec3_ToYaw(void *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *landed, int flag, float k);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);
 
 void fn_80100284(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -36,7 +36,7 @@ void fn_80100284(ItemObject *self, ItemWorkCommon *sub)
     Vec apVel;
     int landed;
     int hit;
-    void *g;
+    ItemObject *g;
 
     switch (self->step) {
     case 0:
@@ -53,9 +53,9 @@ void fn_80100284(ItemObject *self, ItemWorkCommon *sub)
             self->subStep++;
         case 1:
             Item_RenderFlyingFromKart(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
-            g = sub->child;
+            g = (ItemObject *)sub->child;
             if (g != 0) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, (unsigned char)self->sprite.anim, *(float *)((unsigned char *)g + 0x20));
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, (unsigned char)self->sprite.anim, g->sprite.frame);
             }
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
@@ -69,7 +69,7 @@ void fn_80100284(ItemObject *self, ItemWorkCommon *sub)
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 SpriteSlot_Container_Free(sub->child);
                 sub->child = 0;
-                Item_InitLaunchFromKart(self, 0, 1.0f, 0.0f);
+                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 SpriteSlot_SetScale(&self->sprite, 1.0f);
                 self->step++;
                 self->subStep = 0;
@@ -170,7 +170,7 @@ void fn_80100284(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 7;
             return;
         }
-        if (Item_AdvanceFallingDrop(self, &landed, 0, 0.0f)) {
+        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;

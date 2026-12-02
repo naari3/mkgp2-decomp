@@ -8,7 +8,7 @@ void card_backup(void)
     OSTicksToCalendarTime(OSGetTime(), &calendar);
     *(OSCalendarTime *)&lbl_80598A60.blk064.w[1] = calendar;
     if (lbl_806D1120 != 0 && lbl_806D1128 == 0) {
-        fn_80288210(0, &lbl_80598A60);
+        BackupWriteSlot1(0, &lbl_80598A60);
         Backup_CopyToPublished();
     }
 }

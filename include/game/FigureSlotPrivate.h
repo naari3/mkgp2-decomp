@@ -5,7 +5,7 @@
 void* operator new(size_t);
 void operator delete(void*) throw();
 struct FigureSprite {
-    int field0, layer, field8;
+    int field0, layer, pad_8;
     float x,y,sx,sy,rotation,alpha;
     char tail[12];
     void SetScale(float scale) { sx=scale; sy=scale; }
@@ -28,7 +28,7 @@ unsigned char Sprite_AdvanceAnim(FigureSprite*,float);
 void Sprite_SetupAnim(FigureSprite*,int,int,int);
 void Sprite_SetAnimParam(FigureSprite*,int,short);
 void fn_801A0550(FigureSprite*);
-void fn_8019FF6C(FigureSprite*,int);
+void SpriteAnim_SetFlag(FigureSprite*,int);
 void Sprite_Destroy(FigureSprite*,int);
 }
 #endif

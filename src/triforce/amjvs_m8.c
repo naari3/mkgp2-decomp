@@ -18,7 +18,7 @@ s32 fn_8028BFD4(void) {
     memset(&Mgr, 0, 0x26EC);
     OSInitSemaphore(&Mgr.sem, 1);
     fn_8028250C();
-    res = fn_802857A8();
+    res = Jvs_GetTxResultPtr();
     if (res[0] != 0) {
         return 2;
     }
@@ -32,27 +32,27 @@ s32 fn_8028BFD4(void) {
         return 3;
     case 1:
         do {
-            fn_80282F3C();
+            JvsTx_Begin();
             fn_80282E04();
             fn_80282BB0();
             fn_80282B54();
             fn_80282DA8();
             fn_80282CDC(0x3000);
-            fn_80282EB8();
-            fn_80282E60();
+            JvsTx_Finish();
+            JvsTx_Send();
             Delay();
         } while (res[0] != 0);
-        fn_80282F3C();
+        JvsTx_Begin();
         fn_80283E9C();
         fn_80282C68(1);
-        fn_80282EB8();
-        fn_80282E60();
+        JvsTx_Finish();
+        JvsTx_Send();
         Delay();
         do {
-            fn_80282F3C();
+            JvsTx_Begin();
             fn_80282E04();
-            fn_80282EB8();
-            fn_80282E60();
+            JvsTx_Finish();
+            JvsTx_Send();
             Delay();
         } while (!(res[0x17] & 0x10));
         fn_80293B74();

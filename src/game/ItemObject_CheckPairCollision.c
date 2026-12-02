@@ -1,13 +1,19 @@
 /* ItemObject_CheckPairCollision (0x800D7ACC): sphere test between two item
  * objects; on overlap the lower-priority one (or both on a tie) is pushed out
  * along the centre line and flagged as hit. */
-#include "game/DrawEffectAccess.h"
+#include "game/types/ItemObject.h"
 
-extern float fn_800D3184(const Vec *a, const Vec *b);
+extern void Vec3_Copy(Vec *dst, const Vec *src);
+extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
+extern float Vec3_Magnitude_Wrapper(const Vec *v);
+extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
+extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 
-void ItemObject_CheckPairCollision(unsigned char *a, unsigned char *b)
+extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
+
+void ItemObject_CheckPairCollision(ItemObject *a, ItemObject *b)
 {
-    unsigned char *obj[2];
+    ItemObject *obj[2];
     Vec d;
     Vec pos[2];
     float rad[2];
@@ -19,20 +25,20 @@ void ItemObject_CheckPairCollision(unsigned char *a, unsigned char *b)
     }
     obj[0] = a;
     obj[1] = b;
-    if ((int)a[0x8C] == 1 && (int)b[0x8C] == 1) {
+    if (a->hitPriority == 1 && b->hitPriority == 1) {
         return;
     }
 
     for (i = 0; i < 2; i++) {
-        Vec3_Copy(&pos[i], (Vec *)(obj[i] + 0xCC));
-        rad[i] = *(float *)(obj[i] + 0xD8);
+        Vec3_Copy(&pos[i], &obj[i]->center);
+        rad[i] = obj[i]->radius;
     }
 
-    if (fn_800D3184(&pos[0], &pos[1]) - rad[0] - rad[1] < 0.0f) {
-        if ((signed char)obj[0][0x8C] < (signed char)obj[1][0x8C]) {
+    if (Vec3_DistanceSqrt(&pos[0], &pos[1]) - rad[0] - rad[1] < 0.0f) {
+        if (obj[0]->hitPriority < obj[1]->hitPriority) {
             hit[0] = 1;
             hit[1] = 0;
-        } else if ((signed char)obj[0][0x8C] == (signed char)obj[1][0x8C]) {
+        } else if (obj[0]->hitPriority == obj[1]->hitPriority) {
             hit[0] = 1;
             hit[1] = 1;
         } else {
@@ -42,12 +48,11 @@ void ItemObject_CheckPairCollision(unsigned char *a, unsigned char *b)
 
         for (i = 0; i < 2; i++) {
             if (hit[i] != 0) {
-
-                obj[i][0x8D] = 2;
-                obj[i][0x8E] = 1;
+                obj[i]->hitState = 2;
+                obj[i]->hitSource = 1;
                 Vec3_Subtract_DestFirst(&d, &pos[i], &pos[1 - i]);
-                Vec3_Scale(&d, &d, rad[1 - i] * (1.0f / Vec3_Magnitude_Wrapper(&d)));
-                Vec3_Add_DestFirst((Vec *)(obj[i] + 0x90), &d, (Vec *)(obj[1 - i] + 0xB8));
+                Vec3_Scale(rad[1 - i] * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
+                Vec3_Add_DestFirst(&obj[i]->hitImpulse, &d, &obj[1 - i]->velocity);
             }
         }
     }

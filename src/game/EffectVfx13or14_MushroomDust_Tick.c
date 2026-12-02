@@ -56,7 +56,7 @@ void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
     self->param[1] = BuildOrientationFromYaw(0.13962631f + self->param[1]);
     GetSpawnPosition(&self->pos, 0.0f, -2.5f, 0.0f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->offset);
-    Vec3_Scale(&self->pos, &self->pos, KartCharacterParam_GetBoostFxSizeFactor(self->driver));
+    Vec3_Scale(KartCharacterParam_GetBoostFxSizeFactor(self->driver), &self->pos, &self->pos);
     Vec2_RotateX(&self->pos, &self->pos, self->param[1]);
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
     local = self->pos;
@@ -75,8 +75,8 @@ void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
     self->scale = 0.4f * self->param[0];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(&self->slot, self->rot.z);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

@@ -9,7 +9,7 @@ static inline u16 ChecksumFrom(u8* p, u16 sum, u32 n) {
     return sum;
 }
 
-s32 fn_802889AC(u32 chan) {
+s32 BackupLoadHeader(u32 chan) {
     const BackupInfo* info;
     BackupHeader* hdr;
     BackupEntry* e;
@@ -21,7 +21,7 @@ s32 fn_802889AC(u32 chan) {
         return 1;
     }
     info = &lbl_806DC918[chan];
-    if (fn_8028812C(chan, 0, 0, ambackup_nm1_bss_806835E0, info->words * 4)) {
+    if (BackupReadBytes(chan, 0, 0, ambackup_nm1_bss_806835E0, info->words * 4)) {
         return 1;
     }
     hdr = (BackupHeader*)ambackup_nm1_bss_806835E0;

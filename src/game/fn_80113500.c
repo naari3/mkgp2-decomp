@@ -12,7 +12,7 @@ extern float Rand_RangeFloat(float lo, float hi);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec2_RotateY(void *dst, void *src, float a);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern const float lbl_806D69C0;
@@ -64,7 +64,7 @@ void fn_80113500(ItemObject *self, ItemWorkCommon *sub)
             }
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-        Item_InitLaunchFromKart(self, &sub->anchor, lbl_806D6A04, lbl_806D69C0);
+        Item_InitLaunchFromKart(lbl_806D6A04, lbl_806D69C0, self, &sub->anchor);
         self->step++;
         self->subStep = 0;
         break;

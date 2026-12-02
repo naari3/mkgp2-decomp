@@ -2,7 +2,7 @@
 #define GAME_TYPES_TWEENINTERP_H
 
 typedef struct TweenInterp {
-    void *vtable;
+    void *__vt__9clCGameKP;
     short from;
     short to;
     float t;

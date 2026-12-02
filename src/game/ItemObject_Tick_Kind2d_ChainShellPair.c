@@ -40,11 +40,11 @@ extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern void Vec3_Add_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
 extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
@@ -156,7 +156,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &sub->groundY, sub->u18.tetherScale, 0.087266445f, 0.087266445f) != 0) {
+            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) != 0) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -237,7 +237,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
                 }
                 s *= 1.2f;
                 Matrix4_Identity(s44);
-                Mtx44_Scale_Uniform(s44, s44, s);
+                Mtx44_Scale_Uniform(s, s44, s44);
                 Matrix4_Multiply(s44, s44, m);
                 DbgScene_CopyMatrix3x4Transpose(sub->children[i]->sprite.matrix, s44);
                 Vec3_Copy(&sub->children[i]->position, &self->position);

@@ -36,7 +36,7 @@ extern void fn_801B158C(void *kart, void *target);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *landed, float *groundY, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float *groundY);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern double sin(double);
@@ -154,7 +154,7 @@ extern "C" void fn_80117494(ItemObject *self, OrbitItemWork *w)
         self->position.x = pos.x;
         self->position.z = pos.z;
     }
-    if (Item_AdvanceFallingDrop(self, &landed, 0, 0.0f) && landed != 0) {
+    if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed != 0) {
         self->velocity.y = 0.0f;
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {

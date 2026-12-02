@@ -1,8 +1,7 @@
-#include "game/types/arg_order.h"
 /*
  * Coin challenge mini game (clCGameYI), .text 0x802143E4..0x802151C8.
  * One TU: Draw, Update, destructor, constructor; it owns the coin course
- * tables, the vtable and the RTTI of clCGameYI / clCGame / clJobRunner.
+ * tables, the __vt__9clCGameKP and the RTTI of clCGameYI / clCGame / clJobRunner.
  * Flags: GC/2.6, -inline deferred (functions below are in reverse address
  * order), -RTTI on, -rostr.
  * Open: the float literals 0x806DAE20..0x806DAE58 belong to this TU too, but
@@ -63,7 +62,7 @@ struct CarObject {
     unsigned char pad[0xF9]; unsigned char fd, fe; unsigned char tail[0x19];
 };
 struct Camera {
-    Camera ARGS_ORDER((int, int, float, float, void *), (int, int, void *, float, float));
+    Camera (float, float, int, int, void *);
     virtual ~Camera();
     unsigned char opaque[0x28];
 };
@@ -92,11 +91,11 @@ void clDrawMan_Buckets_Reset(void*);
 void clDrawMan_SetMaxClipZ(void*, float);
 void TransparentDraw_SortAndDispatch();
 void CObj_DebugVizPathFlush(void*);
-void fn_8016B0C4();
+void SceneFog_Apply();
 void KartItem_RenderPipelinedWithEffects(void*, int);
 void Object_RenderJObjIfWithinRange(void*);
 void CourseEnvironment_RenderObjects_Timed(void*);
-void fn_80139810();
+void CoinRows_DrawTimed();
 void clItemBoxManager_Draw(void*);
 void Subsystem36c_DispatchPass2_Timed(void*);
 void ItemObjectManager_Render();
@@ -105,9 +104,9 @@ void clDrawMan_EndFrame_NoOp(void*);
 void clDrawMan_Buckets_Dispatch(void*);
 void Subsystem36c_DispatchPass4_Timed(void*);
 void TransitionEffect_RenderPass(void*, int);
-void fn_80253448(void*, unsigned int);
-void fn_8011F994(int);
-void fn_802535D4(void*);
+void HudManager_DrawMasked(void*, unsigned int);
+void SpriteHandle_DrawSingleLayer(int);
+void HudManager_DrawAll(void*);
 void HSD_StateInvalidate(int);
 
 /* Update */
@@ -117,14 +116,7 @@ void *GetInputManager();
 InputPlayer *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
-#ifdef __MWERKS__
 void CarObject_ApplyInput(void *, float, float, float, unsigned char);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void CarObject_ApplyInput(void *, unsigned char, float, float, float);
-static inline void CarObject_ApplyInput_Reordered(void * a0, float a1, float a2, float a3, unsigned char a4) { CarObject_ApplyInput(a0, a4, a1, a2, a3); }
-#define CarObject_ApplyInput CarObject_ApplyInput_Reordered
-#endif
 void CarObject_FrameUpdate(void *, int);
 void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
 void KartMovement_SetSpeedScale(void *, float);
@@ -134,7 +126,7 @@ void ChallengeGoalCamera_Update(void *, void *, void *);
 void Fog_UpdateFromCourseScene3D();
 void LakituStart_UpdateCountdown(void *);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);
-void fn_8013A534();
+void CoinSystem_TimedUpdate();
 int Clamp_Int(int, int, int);
 void SpriteLayer_SetResource(void *, int);
 unsigned char IsCardValid();
@@ -149,23 +141,23 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Update(&a0, &a1); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void fn_80253FD8(void *, float);
+void HudManager_SetSpeed(void *, float);
 float CarObject_CalcSpeedRatio(void *);
 void fn_80253EBC(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
 void fn_80253EC0(void *, float);
 void HUD_FrameUpdate(void *);
-void fn_8011F804(void *, float, float);
+void SpriteHandle_SetPos(void *, float, float);
 void SpriteHandle_RecomputeCull(void *);
 void TransitionEffect_Tick(void *);
 void SetCoinCount(int);
 int NokoNokoChallenge_CalcResultText(void *, int, int);
-void fn_80253C74(void *, int, int, int);
+void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
 int Object_SetByte10_Return1(void *, int);
-unsigned char fn_80253C40(void *);
+unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
 void fn_8016B32C(void *);
 
@@ -173,13 +165,13 @@ void fn_8016B32C(void *);
 void *SetActiveCamera(int a, void *cam);
 void SetPlayerCarObject(void *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
-void fn_8013A6F8(void);
+void CoinSystem_Shutdown(void);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void RankingTable_Init(void *ctx);
 void SceneDrawList_Reset(void);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void SetResourceLoadingFlag(unsigned char on);
 void clRom_PurgeAll(void);
 
@@ -208,7 +200,7 @@ void CourseObjects_Activate();
 }
 
 /* Construction views: the kart and the scene are built in place by their
- * init functions, without a vtable store of their own. */
+ * init functions, without a __vt__9clCGameKP store of their own. */
 struct CICar {
     unsigned char opaque[0x118];
     CICar(const float* x,const float* z) {
@@ -233,7 +225,7 @@ struct CoinIcons {
         for (int i = 0; i < 9; i++) {
             SpriteHandle_Destroy(icons[i]);
         }
-        fn_80121210();
+        SpriteHandle_ResetAll();
     }
 };
 
@@ -262,7 +254,7 @@ struct clCGameYI : clCGame {
     virtual ~clCGameYI();
 };
 
-/* Also read by ScoreDisplay_Init (anon_802151C8.cpp). */
+/* Also read by ScoreDisplay_Init (ScoreDisplay.cpp). */
 extern "C" extern const float CoinChallenge_rodata_803C3DD8[18];
 extern const float CoinChallenge_rodata_803C3DD8[18] = {
     320.0f, 71.25f, 250.0f, 69.25f, 320.0f, 33.25f, 285.0f, 71.25f, 315.0f, 69.25f,
@@ -281,7 +273,7 @@ clCGameYI::clCGameYI() {
     CourseObjectManager_Init(); SetReverseRoundFlag(0);
     env=new CourseEnvironment;
     lights=HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera=new Camera ARGS_ORDER((256, 256, 1000.0f, 0.1f, lights), (256, 256, lights, 1000.0f, 0.1f));
+    camera=new Camera (1000.0f, 0.1f, 256, 256, lights);
     SetActiveCamera(0,camera); g_raceCamera=camera; ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr()); lbl_806D12BC=0; SoundDriver_GetOrCreate(0);
     float x,z; GetStartPosition(0,&x,0,&z);
@@ -354,7 +346,7 @@ clCGameYI::~clCGameYI() {
     delete env;
     delete icons;
     delete hud;
-    fn_8013A6F8();
+    CoinSystem_Shutdown();
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
@@ -393,7 +385,7 @@ static inline void UpdateCoinIcons(CoinIcons *sprites) {
         cursor = sprites->icons;
         sprites->slide += 0.1f;
         for (int j = 0; j < 9; ++j, positions += 2, ++cursor)
-            fn_8011F804(*cursor, accelerator * sprites->slide + positions[0], positions[1]);
+            SpriteHandle_SetPos(*cursor, accelerator * sprites->slide + positions[0], positions[1]);
     }
     {
         for (i = 0; i < 9; ++i, sprites = (CoinIcons *)((char *)sprites + 4))
@@ -433,7 +425,7 @@ int clCGameYI::Update() {
     LakituStart_UpdateCountdown(lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(env);
     before = CarObject_GetRenderObj(car)->coins;
-    fn_8013A534();
+    CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
         after = CarObject_GetRenderObj(car)->coins;
         SetCoinIcons(icons, Clamp_Int(after, 0, targetCoins));
@@ -464,7 +456,7 @@ int clCGameYI::Update() {
             }
         }
     }
-    fn_80253FD8(hud, g_raceTimeRemaining);
+    HudManager_SetSpeed(hud, g_raceTimeRemaining);
     fn_80253EBC(hud, 100.0f * CarObject_CalcSpeedRatio(car));
     fn_80253EC0(hud, KartItem_GetCurrentSpeedWithBonus(car));
     HUD_FrameUpdate(hud);
@@ -477,18 +469,18 @@ int clCGameYI::Update() {
                 SetCoinCount(awards);
                 if (won != 0) {
                     KartDriver *render = CarObject_GetRenderObj(car);
-                    fn_80253C74(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), render->coins);
+                    HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), render->coins);
                     KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
                 } else {
                     KartDriver *render = CarObject_GetRenderObj(car);
-                    fn_80253C74(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), render->coins);
+                    HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), render->coins);
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
                 NokoNokoChallenge_SaveResult(this, awards, won);
                 icons->exiting = 1;
                 Object_SetByte10_Return1(scene, 1);
                 g_lakituStartAnimDone = 0;
-            } else if (fn_80253C40(hud)) return NokoNokoChallenge_TransitionToResult(this);
+            } else if (HudManager_ResultOverlayDone(hud)) return NokoNokoChallenge_TransitionToResult(this);
             ++resultFrames;
         }
     }
@@ -503,11 +495,11 @@ void clCGameYI::Draw() {
             clDrawMan_SetMaxClipZ(PresentOrNull(lbl_806D10AC), 2000.0f);
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(env);
-            fn_80139810();
+            CoinRows_DrawTimed();
             clItemBoxManager_Draw(PresentOrNull(lbl_806D10D0));
             Subsystem36c_DispatchPass2_Timed(env);
             ItemObjectManager_Render();
@@ -518,12 +510,12 @@ void clCGameYI::Draw() {
             TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 2);
             TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 4);
             TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 6);
-            fn_80253448(hud, lbl_806DC1B0 | lbl_806DC190);
-            fn_8011F994(1);
+            HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
+            SpriteHandle_DrawSingleLayer(1);
             scene->Render();
         }
-        fn_80253448(hud, lbl_806DC1B8);
-        fn_802535D4(hud);
+        HudManager_DrawMasked(hud, lbl_806DC1B8);
+        HudManager_DrawAll(hud);
         TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 1);
         HSD_StateInvalidate(0x7f);
     }

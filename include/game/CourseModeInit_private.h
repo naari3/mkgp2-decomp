@@ -19,30 +19,30 @@ struct CourseModeInit : GameModeBase {
     CourseModeInit();
 };
 extern "C" {
-extern CourseSprite *lbl_80679280[3];
-extern CourseSprite *lbl_8067928C[4];
-extern short *lbl_8067929C[5];
-extern void *lbl_8049A734[];
-extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, lbl_806D17F3, lbl_806D17F4;
-extern int lbl_806CFD60, lbl_806D17F8, lbl_806D17FC, lbl_806D1800, lbl_806D1804, lbl_806D1808, lbl_806D180C, lbl_806D1810;
-extern unsigned char lbl_806D1818, lbl_806D1819, lbl_806D184F, lbl_806D1850, lbl_806D1858;
-extern int lbl_806D1820;
-extern float lbl_806D1854, lbl_806D1848;
-extern unsigned char lbl_806D184C, lbl_806D184D;
-extern CourseSprite *lbl_806D1840, *lbl_806D1844;
+extern CourseSprite *g_flowTimerDigitSprites[3];
+extern CourseSprite *g_flowTimerRingSprites[4];
+extern short *g_flowTimerDigitParams[5];
+extern void *__vt__6clFlow[];
+extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, g_flowActive, g_flowBgmStarted;
+extern int g_flowBannerState, g_flowBgSprite, g_flowBannerSprite, g_flowGuideSprite, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionSprite, g_flowCaptionTimer;
+extern unsigned char g_flowCaptionState, g_flowCaptionAlt, g_screenFadeIn, g_screenFadeOut, g_screenFadeLevel;
+extern int g_flowCoinSprite;
+extern float g_screenFadeY, g_flowHintAlpha;
+extern unsigned char g_flowHintFade, g_flowHintVariant;
+extern CourseSprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 extern const float lbl_806D9890, lbl_806D98B8, lbl_806D98E0, lbl_806D9948, lbl_806D994C, lbl_806D9950;
 extern const float lbl_806D9954, lbl_806D9958, lbl_806D995C, lbl_806D991C;
 
 void fn_8002CFB8(int,int,int,int);
-void fn_801DAE54(); void fn_80121210(); void clRom_PurgeAll();
+void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
-void PreloadResource(int); void SetScreenBrightness(float);
-short *fn_801A0310(CourseSprite *, short);
+void PreloadResource(int); void FlowTimer_Set(float);
+short *SpriteAnim_FindParam(CourseSprite *, short);
 void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_ResetCommands_Neutral(void *, int);
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
-unsigned char fn_801D5A68(void *);
-void fn_801B7CD0(int);
-char *fn_801DAEC0();
+unsigned char PlayerData_IsCurrentCupStageCleared(void *);
+void FlowCoinDisplay_Show(int);
+char *PcbLink_GetInstance();
 }
 extern "C" void Sprite_CreateWithParams(CourseSprite *, int, int, float, float, float, float, float, float);
 inline CourseSprite::CourseSprite(int a, int b, float x, float y) {

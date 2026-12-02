@@ -25,7 +25,7 @@ None.
 | #492 | game/DNLensflare.cpp | 3.0 | 2026-11-07 a4c22cc | 1.0 | 100.00 | 0 / 4 |
 | #494 | game/FAllDisp.cpp | 3.0 | 2026-11-07 a4c22cc | 1.0 | 99.97 | 1 / 3 |
 | #495 | game/anon_80214B3C.cpp | 3.0 | 2026-11-07 a4c22cc | 1.0 | 100.00 | 0 / 1 |
-| #493 | game/anon_80226670.cpp | 3.0 | 2026-11-07 8bceaed | 0.4 | 100.00 | 0 / 4 |
+| #493 | game/clCSSceneNextRaceGP.cpp | 3.0 | 2026-11-07 8bceaed | 0.4 | 100.00 | 0 / 4 |
 | #491 | game/FileLoader_Open.cpp | 3.0 | 2026-11-07 aa7bd55 | 0.3 | 100.00 | 0 / 3 |
 | #2180 | game/sprite/VoiceEvent_PushRace.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 98.67 | 1 / 1 |
 | #2187 | game/TaMode_FrameUpdate.cpp | 0.2 | 2026-11-07 d4ae000 | 0.2 | 99.48 | 1 / 1 |
@@ -36,7 +36,7 @@ None.
 | #2200 | game/sprite/fn_801A7D0C.c | 0.2 | 2026-11-07 70633e6 | 0.2 | 99.63 | 1 / 1 |
 | #2202 | sysdolphin/baselib/texpdag_nm1.c | 0.2 | 2026-11-07 edb11fb | 0.2 | 99.63 | 2 / 2 |
 | #2205 | game/MenuScene_Dispatch.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.91 | 1 / 1 |
-| #2207 | game/mapobject/fn_8017CE1C.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.98 | 1 / 1 |
+| #2207 | game/mapobject/clMiyazaki.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.98 | 1 / 1 |
 | #2208 | game/fn_801046C4.c | 0.2 | 2026-11-07 45754fa | 0.2 | 99.96 | 1 / 1 |
 | #2210 | game/Scene_80164614.cpp | 0.2 | 2026-11-07 cfd6875 | 0.2 | 98.63 | 1 / 1 |
 | #2211 | game/mapobject/fn_8017DF00.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.85 | 1 / 1 |
@@ -150,7 +150,7 @@ None.
 | #2377 | game/anon_80218F40_nm2.cpp | 0.2 | 2026-11-07 4a48a1a | 0.2 | 99.08 | 1 / 1 |
 | #2378 | game/anon_801FC1E0_nm1.cpp | 0.2 | 2026-11-07 aaa29b3 | 0.2 | 99.03 | 2 / 8 |
 | #2379 | game/mobjclass/fn_801826F8.c | 0.2 | 2026-11-07 6114c3a | 0.2 | 97.75 | 1 / 1 |
-| #2380 | game/objview/fn_8018E538.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.42 | 1 / 1 |
+| #2380 | game/objview/clRBShootingStar.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.42 | 1 / 1 |
 | #2381 | game/Scene_80170B5C.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 95.50 | 1 / 1 |
 | #2382 | game/KartPhysics_ApplyCollisionForce.cpp | 0.2 | 2026-11-07 6eeb626 | 0.2 | 95.62 | 1 / 1 |
 | #2174 | game/RenderObj_ItemStateMachine.cpp | 0.2 | 2026-11-07 8f0fe4c | 0.2 | 99.97 | 1 / 1 |
@@ -166,7 +166,7 @@ None.
 | #2176 | game/PathManager_UpdateAll.c | 0.2 | 2026-11-07 1bf709c | 0.2 | 99.81 | 1 / 1 |
 | #2394 | game/clsound/fn_80192F04.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.74 | 1 / 1 |
 | #2395 | game/fn_801F8728.cpp | 0.2 | 2026-11-07 2d68302 | 0.2 | 98.32 | 1 / 1 |
-| #2396 | game/misc3d/fn_801681E8.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.88 | 1 / 1 |
+| #2396 | game/misc3d/Draw2D_TextF1ScaledRGBA.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.88 | 1 / 1 |
 | #2397 | game/DNFlash_nm2.cpp | 0.2 | 2026-11-07 fa4437d | 0.2 | 94.60 | 1 / 1 |
 | #2398 | game/anon_8021F088_nm_8021F508.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 92.57 | 1 / 1 |
 | #2399 | game/CardSetupFlowInitial.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 95.88 | 1 / 1 |
@@ -178,8 +178,8 @@ None.
 | #2404 | game/AI_UpdateItemUseLogic.cpp | 0.2 | 2026-11-07 8907290 | 0.2 | 97.63 | 1 / 1 |
 | #2405 | game/Sci2Card_BuildRetryReceiptLine.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 87.84 | 1 / 1 |
 | #2406 | game/mapeffect/Jungle16ACtor.cpp | 0.2 | 2026-11-07 01b96e6 | 0.2 | 99.79 | 1 / 1 |
-| #2407 | game/misc3d/fn_801685A4.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.71 | 1 / 1 |
-| #2408 | game/misc3d/fn_80168B90.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.71 | 1 / 1 |
+| #2407 | game/misc3d/Draw2D_TextF1RGBA.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.71 | 1 / 1 |
+| #2408 | game/misc3d/Draw2D_TextF0RGBA.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.71 | 1 / 1 |
 | #2409 | game/miyazakiconsole/fn_8017EFFC.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 97.79 | 1 / 1 |
 | #2410 | game/AI_CalcVSTargetSpeed.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 98.85 | 1 / 1 |
 | #2412 | game/RaceFlow_ResetState_FullColdInit.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 89.97 | 1 / 1 |
@@ -197,7 +197,7 @@ None.
 | #2426 | game/fn_801B7EF8.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 91.87 | 1 / 1 |
 | #2427 | game/DNStartDino.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 90.44 | 1 / 1 |
 | #2428 | game/AI_PerKartUpdate.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 99.80 | 1 / 1 |
-| #2429 | game/sprite/fn_801A0004.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 94.40 | 1 / 1 |
+| #2429 | game/sprite/SpriteAnim_Draw.c | 0.2 | 2026-11-07 a4c22cc | 0.2 | 94.40 | 1 / 1 |
 | #2185 | game/NameCheck_ScanBanned.c | 0.2 | 2026-11-07 77e6476 | 0.2 | 95.46 | 1 / 1 |
 | #2431 | game/AI_DecideAndUseItem_PairTracking.cpp | 0.2 | 2026-11-07 a4c22cc | 0.2 | 92.89 | 1 / 1 |
 | #2432 | game/clItemBoxManager.cpp | 0.2 | 2026-11-07 3832c94 | 0.2 | 99.37 | 1 / 1 |
@@ -249,7 +249,7 @@ None.
 | #2236 | game/fn_801FB778.cpp | 0.2 | 2026-11-07 51bf09a | 0.1 | 100.00 | 0 / 1 |
 | #2233 | game/AI_CalcGPTargetSpeed.c | 0.2 | 2026-11-07 0b873fc | 0.1 | 99.89 | 1 / 1 |
 | #2238 | game/CardSaveData_Parser.c | 0.2 | 2026-11-07 7b5c660 | 0.1 | 97.76 | 1 / 1 |
-| #2249 | game/objview/fn_801869F8.cpp | 0.2 | 2026-11-07 c335228 | 0.1 | 99.89 | 1 / 1 |
+| #2249 | game/objview/clMRAirShip.cpp | 0.2 | 2026-11-07 c335228 | 0.1 | 99.89 | 1 / 1 |
 | #2244 | game/fn_801DEF94.cpp | 0.2 | 2026-11-07 5a49fea | 0.1 | 97.19 | 7 / 98 |
 | #2434 | game/fn_801F7604.cpp | 0.2 | 2026-11-07 374227d | 0.1 | 99.93 | 1 / 1 |
 | #2251 | game/ranking_display.cpp | 0.2 | 2026-11-08 a9977cb | 0.1 | 91.65 | 1 / 1 |
@@ -277,12 +277,12 @@ None.
 | #2288 | game/ItemSelectUpdate.cpp | 0.2 | 2026-11-08 b006e94 | 0.0 | 90.69 | 1 / 1 |
 | #2298 | game/fn_801E9E74.c | 0.2 | 2026-11-08 466167f | 0.0 | 98.62 | 1 / 1 |
 | #2291 | game/EnemyFaceDraw.cpp | 0.2 | 2026-11-08 7d26ca7 | 0.0 | 85.49 | 1 / 1 |
-| #2296 | game/Scene_8016FE44.cpp | 0.2 | 2026-11-08 285160d | 0.0 | 99.95 | 1 / 1 |
+| #2296 | game/clKPThunder.cpp | 0.2 | 2026-11-08 285160d | 0.0 | 99.95 | 1 / 1 |
 | #2293 | game/anon_80205DCC.cpp | 0.2 | 2026-11-08 dcceef1 | 0.0 | 100.00 | 0 / 1 |
 | #2302 | game/fn_80243464.cpp | 0.2 | 2026-11-08 15d9313 | 0.0 | 99.45 | 1 / 1 |
 | #2303 | game/EffectCompoundRing.cpp | 0.2 | 2026-11-08 0747886 | 0.0 | 99.38 | 1 / 1 |
 | #2307 | game/CoinJumpFx.cpp | 0.2 | 2026-11-08 015f269 | 0.0 | 98.99 | 1 / 1 |
-| #2308 | game/sprite/fn_8019FA30.c | 0.2 | 2026-11-08 33e3390 | 0.0 | 97.44 | 1 / 1 |
+| #2308 | game/sprite/SpriteAnim_DrawFrames.c | 0.2 | 2026-11-08 33e3390 | 0.0 | 97.44 | 1 / 1 |
 | #2301 | game/kartmove/carobject.cpp | 0.2 | 2026-11-08 408ca94 | 0.0 | 94.23 | 2 / 13 |
 | #2300 | game/anon_801D286C.cpp | 0.2 | 2026-11-08 195b069 | 0.0 | 96.25 | 1 / 1 |
 | #2281 | game/STLContainer.cpp | 0.2 | 2026-11-08 617f74a | 0.0 | 100.00 | 0 / 11 |

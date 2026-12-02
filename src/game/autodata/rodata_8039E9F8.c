@@ -9,7 +9,7 @@
 #pragma force_active on
 
 /* decl: FKDrawEntry / KartInfoEntry */
-/* KartInfoEntry of fn_801D8AB4.cpp (20 bytes) and four more zero bytes */
+/* KartInfoEntry of KartInfoPanel_Construct.cpp (20 bytes) and four more zero bytes */
 const struct lbl_8039E9F8_Row {
     int res;
     short v[3];

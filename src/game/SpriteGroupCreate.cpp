@@ -3,6 +3,6 @@ extern "C" void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, int *__restrict
     if (*out == 0) {
         *out = new SpriteAnimHandle(resource);
         (*out)->sprite->SetPos(x, y);
-        fn_8019FF6C((*out)->sprite, mode);
+        SpriteAnim_SetFlag((*out)->sprite, mode);
     }
 }

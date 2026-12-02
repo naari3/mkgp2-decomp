@@ -55,11 +55,11 @@ extern void VfxSlot_SetPositionFromVec(void *, Vec3 *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, Vec3 a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
-void VfxSlot_SetRotationZ(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
+void VfxSlot_SetRotationZ(float, void *);
 void DrawEffect_Free(BoostEffect *);
 BoostEffect *DrawEffect_SpawnDirect(void (*)(BoostEffect *));
-void fn_800AF4F8(BoostEffect *);
+void DrawEffect_NoopUpdate(BoostEffect *);
 void *KartDriver_GetJointByIdx(BoostKart *, int);
 void *KartDriver_GetKartRootMtx(BoostKart *);
 float Mtx44_GetYawOfPosZ_Padded(void *);
@@ -77,7 +77,7 @@ void Vec3_Copy(Vec3 *, const Vec3 *);
 void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 float Vec3_Magnitude_Wrapper(const Vec3 *);
-void Vec3_Scale(Vec3 *, const Vec3 *, float);
+void Vec3_Scale(float, Vec3 *, const Vec3 *);
 void GetSpawnPosition(Vec3 *, float, float, float);
 void Vec2_RotateX(Vec3 *, const Vec3 *, float);
 void Vec2_RotateY(Vec3 *, const Vec3 *, float);
@@ -104,7 +104,7 @@ void KartFx_Slot5C_TripleStreakTick(BoostEffect *effect) {
     switch (effect->state) {
     case 0: {
         for (int i = 0; i < 3; ++i) {
-            payload->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            payload->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (payload->children[i])
                 VfxSlot_BindResourceEx(payload->children[i]->slot, 0x11, 0);
         }
@@ -151,7 +151,7 @@ void KartFx_Slot5C_TripleStreakTick(BoostEffect *effect) {
         Mtx44 matrix;
         Vec3_Copy(&offset, &offsets.entries[KartCharacterParam_GetIdentityIndex(payload->kart)]);
         GetSpawnPosition(&position, lbl_806D51C0, lbl_806D51C0, offset.z);
-        Vec3_Scale(&position, &position, effect->scale);
+        Vec3_Scale(effect->scale, &position, &position);
         Vec2_RotateY(&position, &position,
             BuildOrientationFromYaw(payload->phase + effect->rotation.y + (&yaw.x)[childIndex]));
         Vec2_RotateX(&position, &position, (&pitch.x)[childIndex]);
@@ -162,7 +162,7 @@ void KartFx_Slot5C_TripleStreakTick(BoostEffect *effect) {
         payload->children[childIndex]->opacity = effect->opacity;
         payload->children[childIndex]->active = effect->active;
         VfxSlot_SetPositionFromVec(payload->children[childIndex]->slot, payload->children[childIndex]->position);
-        VfxSlot_SetScaleUniform(payload->children[childIndex]->slot, payload->children[childIndex]->scale);
+        VfxSlot_SetScaleUniform(payload->children[childIndex]->scale, payload->children[childIndex]->slot);
     }
     if (payload->timer0) --payload->timer0;
     if (payload->timer1) --payload->timer1;
@@ -194,16 +194,15 @@ void KartFx_Slot57_BoostFlameTick(BoostEffect *effect) {
         Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(effect->payload.kart, 6));
     else Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(effect->payload.kart, 7));
     Vec3_Subtract_DestFirst(&direction, &position, &lbl_805DF3D0.position);
-    Vec3_Scale(&direction, &direction,
-        lbl_806D52C8 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&direction)));
+    Vec3_Scale(lbl_806D52C8 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&direction)), &direction, &direction);
     Vec3_Add_DestFirst(&position, &position, &direction);
     Vec3_Copy(&effect->position, &position);
     effect->scale = effect->payload.phase * KartCharacterParam_GetBoostFxSizeFactor(effect->payload.kart);
     effect->opacity = lbl_806D51BC * (lbl_806D51C4 - effect->payload.phase);
     if (lbl_806D51C4 < effect->opacity) effect->opacity = lbl_806D51C4;
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetRotationZ(effect->slot, effect->rotation.z);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetRotationZ(effect->rotation.z, effect->slot);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
     if (FinalLapCoinJump_CheckActiveForObject(effect->payload.kart)) effect->active = 0;
     else effect->active = 1;
 }

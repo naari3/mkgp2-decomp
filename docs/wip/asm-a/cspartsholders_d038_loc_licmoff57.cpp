@@ -68,7 +68,7 @@ extern void fn_8013D634(Part3D *p, float x, float y, float z);
 extern void fn_8013D660(Part3D *p, float x, float y);
 extern void fn_8013D738(Part3D *p, float sx, float sy);
 extern void *ItemRes_LookupByKey_Thunk(int key);
-extern void fn_8013D800();
+extern void __ct__9clCSModelFPvUc();
 extern const float lbl_806D7E2C;
 extern const float lbl_806D7E30;
 extern const float lbl_806D7EF4;
@@ -91,7 +91,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 }
 
 
-extern "C" void fn_8014CE74(VObj *p) {
+extern "C" void Destroy__17clCSSceneAccoladeFv(VObj *p) {
     delete p;
 }
 

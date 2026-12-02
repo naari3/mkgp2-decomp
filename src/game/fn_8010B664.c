@@ -8,7 +8,7 @@ extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern float Vec3_Magnitude_Wrapper(void *v);
-extern void Vec3_Scale(void *dst, void *src, float s);
+extern void Vec3_Scale(float s, void *dst, void *src);
 extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
 extern void *DrawEffect_SpawnDirect(void *fn);
 extern void Effect_Res76_MatrixSource_Init(void);
@@ -23,7 +23,7 @@ extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos
 extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, float *anchor, float k1, float k2);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 extern int g_ccClass;
 
 void fn_8010B664(ItemObject *self, ItemWorkCommon *sub)
@@ -44,7 +44,7 @@ void fn_8010B664(ItemObject *self, ItemWorkCommon *sub)
         Item_SpawnGroundExplosionAndFX(self);
         speed = (g_ccClass == 0) ? 3e+01f : 4e+01f;
         mag = 1.0f / Vec3_Magnitude_Wrapper(&self->velocity);
-        Vec3_Scale(&self->velocity, &self->velocity, mag * speed);
+        Vec3_Scale(mag * speed, &self->velocity, &self->velocity);
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 1.5f;
@@ -128,7 +128,7 @@ void fn_8010B664(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 7;
         return;
     }
-    if (Item_AdvanceProjectileSimple(self, &sub->u14.groundY, 7.0f, 1.0f) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->state = 2;

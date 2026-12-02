@@ -21,10 +21,10 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 extern void Matrix4_Identity(float m[4][4]);
-extern void Matrix4_PreMultiplyTranslation(float dst[4][4], float src[4][4], float x, float y, float z);
+extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
 extern double atan2(double, double);
 extern float BuildOrientationFromYaw(float yaw);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float angle);
+extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void Mtx_Copy(void *dst, const void *src);
@@ -42,8 +42,8 @@ void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *
         Mtx44_Inverse_GaussJordan(inv, m);
         Mtx44_TransformVec3(&local, inv, *(Vec *)(lbl_805DF3D0 + 0x80));
         Matrix4_Identity(inv);
-        Matrix4_PreMultiplyTranslation(inv, inv, lbl_806D555C, lbl_806D555C, lbl_806D5624);
-        Matrix4_PreMultiplyRotY(inv, inv, BuildOrientationFromYaw(atan2(local.x, local.z)));
+        Matrix4_PreMultiplyTranslation(lbl_806D555C, lbl_806D555C, lbl_806D5624, inv, inv);
+        Matrix4_PreMultiplyRotY(BuildOrientationFromYaw(atan2(local.x, local.z)), inv, inv);
         Matrix4_Multiply(m, inv, m);
         DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);

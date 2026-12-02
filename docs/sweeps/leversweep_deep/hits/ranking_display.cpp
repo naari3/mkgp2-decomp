@@ -48,14 +48,14 @@ static const char *rankingJapanese[13] = {
 };
 
 #include "game/RankingDisplayDispatch_private.h"
-extern const char ranking_display_data_806CFE78[], ranking_display_data_806CFE80[];
-void *fn_801D1D9C(void *, short);
-int fn_801D1890(void *);
-void fn_801D1800(void *);
+extern const char ranking_display_data_806CFE78[], __RTTI__14clFlowBtPlease[];
+void *__dt__14clFlowBtPleaseFv(void *, short);
+int Update__14clFlowBtPleaseFv(void *);
+void Draw__14clFlowBtPleaseFv(void *);
 #pragma force_active on
 static RankingBaseRecord rankingBase = {ranking_display_data_806CFE78, 0, 0};
 static RankingDispatch rankingDispatch = {
-    ranking_display_data_806CFE80, 0, fn_801D1D9C, fn_801D1890, fn_801D1800
+    __RTTI__14clFlowBtPlease, 0, __dt__14clFlowBtPleaseFv, Update__14clFlowBtPleaseFv, Draw__14clFlowBtPleaseFv
 };
 #pragma force_active reset
 
@@ -68,9 +68,9 @@ short fn_801D8DB4(int, int, int);
 short fn_801D8DA0(int);
 void Sprite_SetAnimParam(CourseSprite *, int, short);
 const char *fn_8013C100(int, int, int);
-void fn_801F9014(void *, const char *, ...);
+void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();
-unsigned char fn_802315F8(int);
+unsigned char FaceEffect_IsSlotActive(int);
 const char *get_title_name(void *, int, int, int, int);
 unsigned char *PcbSlot_GetByIndex(int);
 }
@@ -132,7 +132,7 @@ struct RankingText : RankingAnim {
         tracks[4].active = 1;
         text.visible = 1;
         fn_801F8FCC(&text, 1);
-        fn_801F9014(&text, str);
+        TexMgr_SetTextureW(&text, str);
         fn_801F8E90(&text);
         red = 255; green = 255; blue = 255;
         scale = lbl_806D9FAC;
@@ -159,7 +159,7 @@ struct RankingFlow : RankingDisplayBase {
 };
 inline RankingPanel::RankingPanel(RankingFlow *owner, int i, unsigned char *slot, const char *name,
                                   int number, const char *title) {
-    int label = !fn_802315F8(i) ? -1 : ((*(unsigned short *)(slot + 6) >> 5) & 15);
+    int label = !FaceEffect_IsSlotActive(i) ? -1 : ((*(unsigned short *)(slot + 6) >> 5) & 15);
     unsigned int flag = (slot[6] >> 1) & 3;
     int variant = flag >= 2;
     int position = owner->count;

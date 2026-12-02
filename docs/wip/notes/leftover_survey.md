@@ -38,12 +38,12 @@ G2 の 17 個は名前つきで、TaMode_Init/FrameUpdate、WarpDashMgr_Init と
 
 ### ゲーム側 482 個（G1 201 / G3 172 / G2 96 / 他 13、約 425KB）
 - 521/549 個が「extab を手で出力する asm TU」（`__declspec(section ".extab_user")`）に入っている。中身は例外テーブル付きの C++ 関数で、C で書くと extab が合わないので、asm と手書き extab で枠だけ合わせ、そこから 1 関数ずつ C に昇格させる方式だった。昇格が途中で止まったのがこの 482 個。
-- 226 ファイル（313 関数）はファイル全体が asm。ほとんどが巨大関数 1 個の入れ物で、手が付いていない。最大級: CGameCoin_Update 8.5KB、ShadowBillboard_Tick 7.7KB、Scene fn_801558CC 5.9KB、SuikaBall_Update 5.7KB、VSMode_FrameUpdate 5.0KB、CreditMgr_DrawCoinCreditBanner、clFlowChara_Update、clFlowRound_Update、PowItem_TickActive、VSMode_Init。
+- 226 ファイル（313 関数）はファイル全体が asm。ほとんどが巨大関数 1 個の入れ物で、手が付いていない。最大級: CGameCoin_Update 8.5KB、ShadowBillboard_Tick 7.7KB、Scene Update__16clCSPartsExplainFv 5.9KB、SuikaBall_Update 5.7KB、VSMode_FrameUpdate 5.0KB、CreditMgr_DrawCoinCreditBanner、clFlowChara_Update、clFlowRound_Update、PowItem_TickActive、VSMode_Init。
 - 54 ファイル（236 関数）は C と asm が混ざっている。昇格途中の TU で、auto_ONKARTHIT_block.c 39、Scene_8014E0C4.cpp 26、RaceHud_80147470.cpp 25、SpriteHandle.cpp 18、CGameCoin_8012BF5C.cpp 16、auto_800A8F4C_block.c 12 など。
 - 意図的に残した理由がわかっているもの:
   - **extab の順序が逆（reversed extab）で TU を分けられない**: dtk が分割を拒否するので 1 TU にまとめるしかない。auto_ONKARTHIT_block（KartItem_OnKartHit 系）、HeapStats、ItemEffectBus、RivalRun など。
   - **std::list 風ヘルパの命令順 3 個違い**: SpriteHandle の fn_8012215C 他、SceneList_80157940..。
-  - **レジスタ割り当て**: TexMgr_Apply（i/self 入れ替え）、clFlowItem_Draw、clFlowItemSelect_CommitSlotAnim（別々の誘導ポインタ）、fn_8011EC18（r0/r4）。
+  - **レジスタ割り当て**: TexMgr_Apply（i/self 入れ替え）、clFlowItem_Draw、clFlowItemSelect_CommitSlotAnim（別々の誘導ポインタ）、SpriteHandle_Begin2D（r0/r4）。
   - **プール基底**: PoseChar ctor（.rodata を TU が所有しないと `lis/addi` 基底が再現しない）。
   - **G3 の旧保留**: fn_80114990, fn_801193F4, fn_80117494, fn_80117E08, fn_8010C110。
 
@@ -63,7 +63,7 @@ PPCArch 23、OSCache 10、OSContext 10、TRK targimpl 7、HSD mtx 6、OS 5、mtx
 
 ### A. レジスタ割り当て（最多。体感で 6 割以上）
 命令列は同じで GPR/FPR の番号だけが違うもの。コンパイラ版とフラグの総当たり（GC 1.2.5n〜2.7 × -inline/-use_lmw_stmw/-O）では直らず、ソースの形（宣言順、inline ヘルパ化、リテラルか extern const か）でしか動かない。lit.py（float リテラル総当たり）で 17+4 個、decomp-permuter で 1 個（`kind++; kind--;` という fakematch）は拾えたが、残りは手詰まり。
-- 例: SoundMgr_Play（find ループの r6/r7）、clFlowRound_Update（self=r31 と TU 所有プール基底の優先順）、MWRTTI `__dynamic_cast`（2 か所の入れ替え）、THP fn_80299D58、Terrain_GetGroundHeight 系（98%）、ClSound キュー fn_80193624、Triforce acsocket/amnet/amsrv 全般、HSD texp TExp2TevDesc、G2 の ItemObject_SpawnWithAlias など 98〜99.9% 群。
+- 例: SoundMgr_Play（find ループの r6/r7）、clFlowRound_Update（self=r31 と TU 所有プール基底の優先順）、MWRTTI `__dynamic_cast`（2 か所の入れ替え）、THP fn_80299D58、Terrain_GetGroundHeight 系（98%）、ClSound キュー ClSound_Update、Triforce acsocket/amnet/amsrv 全般、HSD texp TExp2TevDesc、G2 の ItemObject_SpawnWithAlias など 98〜99.9% 群。
 - 未解決パターン: ゼロを書き込んだレジスタを後のループカウンタに流用（`li r31,0; stw r31..; ループ i=r31`）、オフセット付き誘導変数（`addi r0,r27,0x2c; stwx`）vs ポインタ誘導変数（clFlowRound_Init / clFlowCup_Init）。
 
 ### B. 命令スケジューリング / ロード・ストア順
@@ -75,7 +75,7 @@ PPCArch 23、OSCache 10、OSContext 10、TRK targimpl 7、HSD mtx 6、OS 5、mtx
 
 ### C. データの所有・プール（文字列・.rodata・.bss）
 関数が `lis/addi` で TU の先頭ラベルを基底にしてオフセットで参照する形は、その TU が該当 .rodata/.data/.bss を「定義」していないと再現しない。分割済み TU の境界と元のファイル境界がずれていると直せない。
-- 例: Sci2Card_Tick / AllocAndOpenSci2（3 TU を 1 つに統合しないと無理）、FinalLapBanner_Init、Card_VerifyChecksum、PcbIdToIpAndModify、ClSound_PlayBgmStream、fn_8018CFC4 / fn_8016AF3C / fn_8016AB58（文字列プール基底が vtable ストアより前に巻き上げられる）、acLibMedia / acLibInit（.bss 共有基底。3 TU の統合が必要）、Gecko `__unexpected`。
+- 例: Sci2Card_Tick / AllocAndOpenSci2（3 TU を 1 つに統合しないと無理）、FinalLapBanner_Init、Card_VerifyChecksum、PcbIdToIpAndModify、ClSound_PlayBgmStream、__ct__9clPCFruitFv / __ct__8clDKRainFv / __ct__11clDKOstrichFv（文字列プール基底が __vt__9clCGameKP ストアより前に巻き上げられる）、acLibMedia / acLibInit（.bss 共有基底。3 TU の統合が必要）、Gecko `__unexpected`。
 - DrawEffect_KartDustRing_Update: オフセット 0 のアンカーで target は `addi rX,rY,0`、CW 1.3.2 は `mr` を出す（98%）。
 
 ### D. C++ 固有の構造（extab・RTTI・弱シンボル・sinit・STL）
@@ -102,7 +102,7 @@ Triforce 52（acsocket 12、amnet 10、amjvs 8、ambackup 6 など。ほぼレ�
 ## 4. 「ほとんど C++ のクラスでは？」という前提について
 
 **前提はほぼ正しい。**
-- 元バイナリの extabindex は 4284 エントリあり、ゲーム側 5492 関数のうち 4252（77%）が extab を持つ（ライブラリは 32 だけ）。extab は「例外有効でコンパイルされた」印で、zlib のような C でも付くので単独では証拠にならない。ただし vtable、RTTI、`__ct__`/`__dt__`、`new`/`delete` の cleanup action、sinit がゲーム全域に出ていることも合わせると、ゲーム本体は C++ と見てよい。
+- 元バイナリの extabindex は 4284 エントリあり、ゲーム側 5492 関数のうち 4252（77%）が extab を持つ（ライブラリは 32 だけ）。extab は「例外有効でコンパイルされた」印で、zlib のような C でも付くので単独では証拠にならない。ただし __vt__9clCGameKP、RTTI、`__ct__`/`__dt__`、`new`/`delete` の cleanup action、sinit がゲーム全域に出ていることも合わせると、ゲーム本体は C++ と見てよい。
 - **ところがリポジトリ側は C で書いたものが多い**:
   - ゲームの Object は .c が 1543、.cpp が 480。
   - 一致済みゲーム関数は .c 2241 / .cpp 1494。
@@ -114,7 +114,7 @@ Triforce 52（acsocket 12、amnet 10、amjvs 8、ambackup 6 など。ほぼレ�
 **クラスのメソッドに書き直せば合いやすくなるか:**
 - レジスタ割り当て・スケジューリング（A/B、最多）: **ほぼ効かない**。`this` 付きメンバ関数と self 付き自由関数は r3 に同じものが入り、生成コードは同じ。
 - 効くのは C/D の「構造」系:
-  - 元の .cpp 単位で TU をまとめ直すと、プール基底（C）、extab の逆順（D）、弱い inline の出力順、vtable/RTTI の置き場所、sinit がまとめて自然に再現できる見込みが高い。今の 1 関数 1 ファイル構成は、これらと相性が悪い。
+  - 元の .cpp 単位で TU をまとめ直すと、プール基底（C）、extab の逆順（D）、弱い inline の出力順、__vt__9clCGameKP/RTTI の置き場所、sinit がまとめて自然に再現できる見込みが高い。今の 1 関数 1 ファイル構成は、これらと相性が悪い。
   - 手書き extab の asm TU に入った 482 個と、未分割 745 個の EH 関数は、最初から「クラス + ローカルオブジェクトの dtor + new/delete」で書くのが一番素直。C で extab を真似る回り道（手書き extab → 1 関数ずつ昇格）が、昇格の止まった asm を大量に残した原因でもある。
 - 注意点: RTTI 名が .rodata に出ない件と GC/2.6 でしか出ない形がある件から、ゲーム本体の一部は 1.3.2 ではない別バージョン（2.x 系）でビルドされた可能性がある。クラス化と並行して、TU ごとのコンパイラ版の見直しも必要。
 

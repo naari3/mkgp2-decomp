@@ -8,7 +8,8 @@
 
 extern const char lbl_80310DE0[]; /* string pool */
 extern PcbIpEntry g_pcbIpTable[4];
-extern signed char lbl_80598A60[0x2A];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern unsigned char lbl_806D1120;
 
 void DebugPrintf(const char *fmt, ...);
@@ -29,7 +30,7 @@ int PcbIdToIpAndModify(int id)
         return 0;
     }
     if (id <= 0) {
-        id = lbl_80598A60[0x21];
+        id = lbl_80598A60.cabinet;
     }
     DebugPrintf(strings + 0x4D0, g_pcbIpTable[id - 1].ip);
     result = acModifyMyIPaddr(g_pcbIpTable[id - 1].ip, 0xFFFFFF00);

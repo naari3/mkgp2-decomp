@@ -1,6 +1,6 @@
 extern float *Object_GetJObjLocalMatrix(void *obj);
 extern int SoundMgr_PlaySE(int sound_id);
-extern int fn_8016C2D0(int sound_id, float x, float y, float z);
+extern int SoundMgr_SetPosXYZ(int sound_id, float x, float y, float z);
 extern const float lbl_806D256C;
 
 typedef struct AnimStateObj {
@@ -66,9 +66,9 @@ void SetAnimState(AnimStateObj *self, int state, int param, unsigned char loop,
     m = Object_GetJObjLocalMatrix(self->obj);
     if (state == 0x17) {
         SoundMgr_PlaySE(0x68);
-        fn_8016C2D0(0x68, m[3], m[7], m[11]);
+        SoundMgr_SetPosXYZ(0x68, m[3], m[7], m[11]);
     } else if (state == 0x1C) {
         SoundMgr_PlaySE(0x69);
-        fn_8016C2D0(0x69, m[3], m[7], m[11]);
+        SoundMgr_SetPosXYZ(0x69, m[3], m[7], m[11]);
     }
 }

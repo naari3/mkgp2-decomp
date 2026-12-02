@@ -1,6 +1,7 @@
 #ifndef CXC_BUY_CARD_H
 #define CXC_BUY_CARD_H
 #include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
 struct CardStep { char pad[0xC]; int done; void *seq, *fader; int state, result; };
 struct RefillSingleton { char opaque[0x5C]; RefillSingleton(); };
 struct CardChoicePanel {
@@ -21,8 +22,8 @@ extern "C" {
 extern const int lbl_803BFF54[];
 extern const float lbl_806DA81C, lbl_806DA800;
 extern RefillSingleton *lbl_806D1A88;
-extern unsigned char g_playerData[];
-void fn_8020A7CC(void *, int, int, int);
+extern PlayerData g_playerData;
+void TweenI_Set(void *, int, int, int);
 }
 static inline RefillSingleton *BuyRefill() {
     return lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88 = new RefillSingleton);

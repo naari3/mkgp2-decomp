@@ -4,7 +4,7 @@
 #include "dolphin/mtx.h"
 
 struct RankingSprite {
-    int field0, layer, field8;
+    int field0, layer, pad_8;
     float x, y, sx, sy;
     char pad1C[4];
     float alpha;
@@ -38,4 +38,12 @@ struct RankingDriverSlot {
 struct RankingPlacement {
     float x, y, z, start, field10, field14, rx, ry;
 };
+/* One animated value of a menu node. */
+struct RankingTween {
+    unsigned char active;
+    char pad1[3];
+    float from, to, speed, time, value;
+    RankingTween() : speed(0.0f), time(0.0f) {}
+};
+
 #endif

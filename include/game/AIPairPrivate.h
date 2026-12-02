@@ -4,17 +4,17 @@
 typedef struct AIPairRecord {
     int kartId;
     void *driver;
-    void *field08;
+    void *pad_08;
     int waypoint;
     int nearestKart;
     void *nearestDriver;
     float distanceSquared;
-    int field1C;
-    float field20;
-    int field24;
-    int field28;
-    int field2C;
-    int field30;
+    int catchupTimer;
+    float catchupDistanceSq;
+    int avoidState;
+    int avoidTimer;
+    int playerDistance;
+    int inSpeedRange;
     float speedBonus;
 } AIPairRecord;
 #endif

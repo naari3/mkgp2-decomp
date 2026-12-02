@@ -1,6 +1,7 @@
 #ifndef ITEM_GRID_INIT_PRIVATE_H
 #define ITEM_GRID_INIT_PRIVATE_H
 #include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
 struct GridInitState {
     void *groups[7];
     int handle;
@@ -14,11 +15,11 @@ void PreloadResource(int);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_RecomputeCull(int);
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern int g_characterId;
-unsigned char fn_8023D860(int);
-int fn_8023D7A8(int);
-int fn_8023D844(int,int);
+unsigned char ItemUnlock_Contains(int);
+int ItemUnlock_FindColumn(int);
+int ItemUnlock_Get(int,int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
 int Item_GetDescriptorField0(int,int);
 extern const float lbl_806DB8DC, lbl_806DB940, lbl_806DB8CC, lbl_806DB8A0;

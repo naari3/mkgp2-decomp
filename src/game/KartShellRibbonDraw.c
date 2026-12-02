@@ -65,7 +65,7 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 extern float FAbs_FloatAsDouble(float f);
-extern unsigned char fn_8011D890(int id, float uv[2][2], int flags);
+extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
 extern void ResourceTable_GetSizeXY(int id, float *x, float *y);
 
 #include "game/types/WGPipeWord.h"
@@ -160,7 +160,7 @@ void KartShellRibbonDraw(unsigned char *self)
         *(RibbonUvIdx *)uvIdx = rd->uvIdx;
 
         if (*(int *)(self + 0x174) != -1) {
-            if (!fn_8011D890(*(int *)(self + 0x174), uv0, 0)) {
+            if (!Resource_LoadTexUV(*(int *)(self + 0x174), uv0, 0)) {
                 return;
             }
             GXBegin(0x80, 0, 4);
@@ -224,7 +224,7 @@ void KartShellRibbonDraw(unsigned char *self)
                 }
             }
 
-            if (!fn_8011D890(*(int *)(self + 0x170), uv1, 0)) {
+            if (!Resource_LoadTexUV(*(int *)(self + 0x170), uv1, 0)) {
                 return;
             }
             GXBegin(0x80, 0, 4);

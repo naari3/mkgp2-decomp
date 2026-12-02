@@ -7,13 +7,13 @@
 
 extern void fn_8017AB28();
 extern void fn_8017ACBC();
-extern void fn_8017BF90();
-extern void fn_8017C1F4();
-extern void fn_8017C58C();
-extern void fn_8017CBB0();
-extern void fn_8017FAFC();
-extern void fn_8017FB5C();
-extern void fn_8017FCAC();
+extern void Update__8clModelMFv();
+extern void Draw__8clModelMFv();
+extern void Draw__9clModelPRFv();
+extern void Draw__8clModelPFv();
+extern void Draw__10clMiyazakiFv();
+extern void Update__10clMiyazakiFv();
+extern void __dt__10clMiyazakiFv();
 extern char lbl_803766C4[];
 extern char lbl_803766D0[];
 extern char lbl_803766DC[];
@@ -31,7 +31,7 @@ extern char data_80491704_data_806CFB58[];
 extern char data_80491704_data_806CFB60[];
 extern char data_80491704_data_806CFB68[];
 extern char data_80491704_data_806CFB88[];
-extern char data_80491704_data_806CFB90[];
+extern char __RTTI__10clMiyazaki[];
 extern char lbl_806D8ED0[];
 extern char lbl_806D8ED8[];
 extern char lbl_806D8EE0[];
@@ -99,8 +99,8 @@ void *data_80491704_data_80491704[3] = {
 void *clModelM_vtable_80491710[4] = {
     (void *)&data_80491704_data_806CFB58,
     0,
-    (void *)fn_8017BF90,
-    (void *)fn_8017C1F4
+    (void *)Update__8clModelMFv,
+    (void *)Draw__8clModelMFv
 };
 void *data_80491704_data_80491720[3] = {
     (void *)&lbl_806CFB50,
@@ -111,7 +111,7 @@ void *clModelPR_vtable_8049172C[4] = {
     (void *)&data_80491704_data_806CFB60,
     0,
     (void *)fn_8017ACBC,
-    (void *)fn_8017C58C
+    (void *)Draw__9clModelPRFv
 };
 void *data_80491704_data_8049173C[3] = {
     (void *)&lbl_806CFB50,
@@ -122,7 +122,7 @@ void *clModelP_vtable_80491748[4] = {
     (void *)&data_80491704_data_806CFB68,
     0,
     (void *)fn_8017ACBC,
-    (void *)fn_8017CBB0
+    (void *)Draw__8clModelPFv
 };
 void *clModel_vtable_80491758[4] = {
     (void *)&lbl_806CFB50,

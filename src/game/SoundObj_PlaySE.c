@@ -22,7 +22,7 @@ extern const Vec3 KartItemAudio_PlaySEByItemId_rodata_802EDD24;
 
 extern int SoundMgr_PlaySE(int soundId);
 extern int isJapanese(void);
-extern void fn_8016C288(); /* positional SE update (id, Vec3 *pos) */
+extern void SoundMgr_SetPos(); /* positional SE update (id, Vec3 *pos) */
 
 #pragma exceptions on
 
@@ -43,7 +43,7 @@ void SoundObj_PlaySE(SoundObj *self, int ofs)
                 pos.x = mtx[3];
                 pos.y = mtx[7];
                 pos.z = mtx[11];
-                fn_8016C288(se | ((self->channel & 0xF) << 27), &pos);
+                SoundMgr_SetPos(se | ((self->channel & 0xF) << 27), &pos);
             }
         }
         self->voiceHandle = -1;

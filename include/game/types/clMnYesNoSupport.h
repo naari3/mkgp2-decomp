@@ -49,9 +49,9 @@ struct TextManager {
 extern "C" {
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-void fn_801F93EC(TextManager *tm, float x, float y);
-void fn_801F8FCC(TextManager *tm, int mode);
-void fn_801F8E90(TextManager *tm);
+void TexMgr_SetPos(TextManager *tm, float x, float y);
+void TexMgr_SetAlign(TextManager *tm, int mode);
+void TexMgr_ApplyAlign(TextManager *tm);
 void CreditMgr_SetActiveSlot(int slot);
 int CreditMgr_GetCoinCount(int slot, int mode);
 }
@@ -107,9 +107,9 @@ struct SceneListImpl : FlowSceneList {
 };
 
 extern "C" {
-clMnTaskInterface *fn_801F4DC0(FlowSceneList *list, int id);
-void fn_801F4DF0(FlowSceneList *list, clMnTaskInterface *task, int mode);
-void fn_801F4D3C(FlowSceneList *list);
+clMnTaskInterface *MnTaskManager_Find(FlowSceneList *list, int id);
+void MnTaskManager_Add(FlowSceneList *list, clMnTaskInterface *task, int mode);
+void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
 
@@ -162,7 +162,7 @@ struct FlowFaderI : FlowFader {
 
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int field4, mode, pad_c;
     unsigned char flag, pad11[3];
     float x, y, z, width, height, field28, scaleX, scaleY;
     unsigned int colors[4];

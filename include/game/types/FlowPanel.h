@@ -12,7 +12,7 @@ struct FlowPanel {
     /* 0x000 */ int state;
     /* 0x004 */ int field4;
     /* 0x008 */ int field8;
-    /* 0x00C */ int fieldC;
+    /* 0x00C */ int pad_C;
     /* 0x010 */ int alpha;
     /* 0x014 */ int layer;
     /* 0x018 */ unsigned char pad_018[0x8];

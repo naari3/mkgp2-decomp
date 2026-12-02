@@ -8,15 +8,15 @@ typedef struct TCPConnPollView {
     int channel;
     int connectPhase;
     int field1C;
-    int field20;
-    int field24;
-    int field28;
-    int field2C;
-    int field30;
+    int recvRetries;
+    int readPosition;
+    int recvWritePosition;
+    int sendWritePosition;
+    int headerPosition;
     int portCycle;
     int closeCount;
     unsigned char cycleEnabled;
-    unsigned char field3D;
+    unsigned char headerActive;
     unsigned char active;
     unsigned char pad3F[0x11];
     unsigned char addressLength;
@@ -74,12 +74,12 @@ static inline unsigned char TCPConn_PollOpen(TCPConnPollView* self)
     self->connectPhase = 0;
     self->retry = 0;
     self->field1C = 1;
-    self->field20 = -1;
-    self->field24 = 0;
-    self->field28 = 0;
-    self->field2C = 0;
-    self->field30 = 0;
-    self->field3D = 0;
+    self->recvRetries = -1;
+    self->readPosition = 0;
+    self->recvWritePosition = 0;
+    self->sendWritePosition = 0;
+    self->headerPosition = 0;
+    self->headerActive = 0;
     return 1;
 }
 
@@ -104,12 +104,12 @@ static inline unsigned char TCPConn_PollConnect(TCPConnPollView* self)
             self->state = 6;
             self->cycleEnabled = 0;
             self->field1C = 1;
-            self->field20 = -1;
-            self->field24 = 0;
-            self->field28 = 0;
-            self->field2C = 0;
-            self->field30 = 0;
-            self->field3D = 0;
+            self->recvRetries = -1;
+            self->readPosition = 0;
+            self->recvWritePosition = 0;
+            self->sendWritePosition = 0;
+            self->headerPosition = 0;
+            self->headerActive = 0;
             return 1;
         }
     }

@@ -59,9 +59,9 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
         c1 = dir;
         Mtx44_TransformVec3(&dir, root, &c1);
         Vec3_Subtract_DestFirst(&dir, &dir, &trans);
-        Vec3_Scale(&self->offset, &dir, !self->flags[0] ? Rand_RangeFloat(4.0f, 5.5f) : Rand_RangeFloat(5.5f, 7.5f));
+        Vec3_Scale(!self->flags[0] ? Rand_RangeFloat(4.0f, 5.5f) : Rand_RangeFloat(5.5f, 7.5f), &self->offset, &dir);
         Vec3_Add_DestFirst(&self->pos, &trans, &self->offset);
-        Vec3_Scale(&self->vel, &dir, Rand_RangeFloat(0.9f, 1.1f));
+        Vec3_Scale(Rand_RangeFloat(0.9f, 1.1f), &self->vel, &dir);
         view = lbl_805DF3D0.view;
         c2 = self->pos;
         Mtx44_TransformVec3(&a, view, &c2);
@@ -117,7 +117,7 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
         Vec3_Add_DestFirst(&self->pos, &trans, &self->offset);
         pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
-        VfxSlot_SetRotationZ(&self->slot, self->rot.z);
+        VfxSlot_SetRotationZ(self->rot.z, &self->slot);
         VfxSlot_SetScaleVec3(&self->slot, self->scale, self->scale, self->scale);
         if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
             self->slot.visible = 0;

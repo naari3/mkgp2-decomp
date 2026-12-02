@@ -149,7 +149,7 @@
 .endfn fn_8013D660
 
 # .text:0x1BC | size: 0x98
-.fn fn_8013D66C, global
+.fn Draw__9clCSModelFv, global
 /* 000001BC 000001FC  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 000001C0 00000200  7C 08 02 A6 */	mflr r0
 /* 000001C4 00000204  90 01 00 14 */	stw r0, 0x14(r1)
@@ -158,38 +158,38 @@
 /* 000001D0 00000210  80 03 00 04 */	lwz r0, 0x4(r3)
 /* 000001D4 00000214  28 00 00 00 */	cmplwi r0, 0x0
 /* 000001D8 00000218  41 82 00 68 */	beq .L_00000240
-/* 000001DC 0000021C  48 00 00 01 */	bl fn_8013BC98
+/* 000001DC 0000021C  48 00 00 01 */	bl OrthoCam_GetView
 /* 000001E0 00000220  28 03 00 00 */	cmplwi r3, 0x0
 /* 000001E4 00000224  41 82 00 5C */	beq .L_00000240
-/* 000001E8 00000228  48 00 00 01 */	bl fn_8013C3B8
+/* 000001E8 00000228  48 00 00 01 */	bl PreviewLight_Get
 /* 000001EC 0000022C  28 03 00 00 */	cmplwi r3, 0x0
 /* 000001F0 00000230  41 82 00 50 */	beq .L_00000240
-/* 000001F4 00000234  48 00 00 01 */	bl fn_8013BC98
+/* 000001F4 00000234  48 00 00 01 */	bl OrthoCam_GetView
 /* 000001F8 00000238  C0 3F 00 08 */	lfs f1, 0x8(r31)
 /* 000001FC 0000023C  C0 5F 00 0C */	lfs f2, 0xc(r31)
-/* 00000200 00000240  48 00 00 01 */	bl fn_8013BB1C
-/* 00000204 00000244  48 00 00 01 */	bl fn_8013BC98
-/* 00000208 00000248  48 00 00 01 */	bl fn_8013BC38
+/* 00000200 00000240  48 00 00 01 */	bl CamView_ShiftFrustum
+/* 00000204 00000244  48 00 00 01 */	bl OrthoCam_GetView
+/* 00000208 00000248  48 00 00 01 */	bl CamView_Begin
 /* 0000020C 0000024C  54 60 06 3F */	clrlwi. r0, r3, 24
 /* 00000210 00000250  41 82 00 30 */	beq .L_00000240
-/* 00000214 00000254  48 00 00 01 */	bl fn_8013C3B8
-/* 00000218 00000258  48 00 00 01 */	bl fn_8013C34C
-/* 0000021C 0000025C  48 00 00 01 */	bl fn_8013BC98
-/* 00000220 00000260  48 00 00 01 */	bl fn_8013BBFC
+/* 00000214 00000254  48 00 00 01 */	bl PreviewLight_Get
+/* 00000218 00000258  48 00 00 01 */	bl PreviewLight_Apply
+/* 0000021C 0000025C  48 00 00 01 */	bl OrthoCam_GetView
+/* 00000220 00000260  48 00 00 01 */	bl CamView_SetupLights
 /* 00000224 00000264  80 7F 00 04 */	lwz r3, 0x4(r31)
 /* 00000228 00000268  38 80 00 07 */	li r4, 0x7
 /* 0000022C 0000026C  48 00 00 01 */	bl Object_RenderJObjTree
-/* 00000230 00000270  48 00 00 01 */	bl fn_8013BC98
-/* 00000234 00000274  48 00 00 01 */	bl fn_8013BB9C
-/* 00000238 00000278  48 00 00 01 */	bl fn_8013C3B8
-/* 0000023C 0000027C  48 00 00 01 */	bl fn_8013C334
+/* 00000230 00000270  48 00 00 01 */	bl OrthoCam_GetView
+/* 00000234 00000274  48 00 00 01 */	bl CamView_End
+/* 00000238 00000278  48 00 00 01 */	bl PreviewLight_Get
+/* 0000023C 0000027C  48 00 00 01 */	bl PreviewLight_Deactivate
 .L_00000240:
 /* 00000240 00000280  80 01 00 14 */	lwz r0, 0x14(r1)
 /* 00000244 00000284  83 E1 00 0C */	lwz r31, 0xc(r1)
 /* 00000248 00000288  7C 08 03 A6 */	mtlr r0
 /* 0000024C 0000028C  38 21 00 10 */	addi r1, r1, 0x10
 /* 00000250 00000290  4E 80 00 20 */	blr
-.endfn fn_8013D66C
+.endfn Draw__9clCSModelFv
 
 # .text:0x254 | size: 0x34
 .fn fn_8013D704, global
@@ -233,7 +233,7 @@
 .endfn fn_8013D738
 
 # .text:0x2C8 | size: 0x88
-.fn fn_8013D778, global
+.fn __dt__9clCSModelFv, global
 /* 000002C8 00000308  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 000002CC 0000030C  7C 08 02 A6 */	mflr r0
 /* 000002D0 00000310  90 01 00 14 */	stw r0, 0x14(r1)
@@ -242,8 +242,8 @@
 /* 000002DC 0000031C  93 C1 00 08 */	stw r30, 0x8(r1)
 /* 000002E0 00000320  7C 7E 1B 79 */	mr. r30, r3
 /* 000002E4 00000324  41 82 00 50 */	beq .L_00000334
-/* 000002E8 00000328  3C 60 00 00 */	lis r3, PreviewModel_data_8048EB04@ha
-/* 000002EC 0000032C  38 03 00 00 */	addi r0, r3, PreviewModel_data_8048EB04@l
+/* 000002E8 00000328  3C 60 00 00 */	lis r3, __vt__9clCSModel@ha
+/* 000002EC 0000032C  38 03 00 00 */	addi r0, r3, __vt__9clCSModel@l
 /* 000002F0 00000330  90 1E 00 00 */	stw r0, 0x0(r30)
 /* 000002F4 00000334  80 7E 00 04 */	lwz r3, 0x4(r30)
 /* 000002F8 00000338  28 03 00 00 */	cmplwi r3, 0x0
@@ -251,12 +251,12 @@
 /* 00000300 00000340  38 80 00 01 */	li r4, 0x1
 /* 00000304 00000344  48 00 00 01 */	bl Object_DtorWithGXSync
 .L_00000308:
-/* 00000308 00000348  48 00 00 01 */	bl fn_8013BCA0
-/* 0000030C 0000034C  48 00 00 01 */	bl fn_8013C3C0
+/* 00000308 00000348  48 00 00 01 */	bl OrthoCam_Release
+/* 0000030C 0000034C  48 00 00 01 */	bl PreviewLight_Release
 /* 00000310 00000350  28 1E 00 00 */	cmplwi r30, 0x0
 /* 00000314 00000354  41 82 00 10 */	beq .L_00000324
-/* 00000318 00000358  3C 60 00 00 */	lis r3, clCSModelInterface_vtable_8048EAE8@ha
-/* 0000031C 0000035C  38 03 00 00 */	addi r0, r3, clCSModelInterface_vtable_8048EAE8@l
+/* 00000318 00000358  3C 60 00 00 */	lis r3, __vt__18clCSModelInterface@ha
+/* 0000031C 0000035C  38 03 00 00 */	addi r0, r3, __vt__18clCSModelInterface@l
 /* 00000320 00000360  90 1E 00 00 */	stw r0, 0x0(r30)
 .L_00000324:
 /* 00000324 00000364  7F E0 07 35 */	extsh. r0, r31
@@ -271,28 +271,28 @@
 /* 00000344 00000384  7C 08 03 A6 */	mtlr r0
 /* 00000348 00000388  38 21 00 10 */	addi r1, r1, 0x10
 /* 0000034C 0000038C  4E 80 00 20 */	blr
-.endfn fn_8013D778
+.endfn __dt__9clCSModelFv
 
 # .text:0x350 | size: 0xC8
-.fn fn_8013D800, global
+.fn __ct__9clCSModelFPvUc, global
 /* 00000350 00000390  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 00000354 00000394  7C 08 02 A6 */	mflr r0
-/* 00000358 00000398  3C E0 00 00 */	lis r7, clCSModelInterface_vtable_8048EAE8@ha
-/* 0000035C 0000039C  3C C0 00 00 */	lis r6, PreviewModel_data_8048EB04@ha
+/* 00000358 00000398  3C E0 00 00 */	lis r7, __vt__18clCSModelInterface@ha
+/* 0000035C 0000039C  3C C0 00 00 */	lis r6, __vt__9clCSModel@ha
 /* 00000360 000003A0  90 01 00 24 */	stw r0, 0x24(r1)
-/* 00000364 000003A4  38 06 00 00 */	addi r0, r6, PreviewModel_data_8048EB04@l
+/* 00000364 000003A4  38 06 00 00 */	addi r0, r6, __vt__9clCSModel@l
 /* 00000368 000003A8  93 E1 00 1C */	stw r31, 0x1c(r1)
 /* 0000036C 000003AC  7C BF 2B 78 */	mr r31, r5
 /* 00000370 000003B0  93 C1 00 18 */	stw r30, 0x18(r1)
 /* 00000374 000003B4  7C 9E 23 78 */	mr r30, r4
 /* 00000378 000003B8  93 A1 00 14 */	stw r29, 0x14(r1)
 /* 0000037C 000003BC  7C 7D 1B 78 */	mr r29, r3
-/* 00000380 000003C0  38 67 00 00 */	addi r3, r7, clCSModelInterface_vtable_8048EAE8@l
+/* 00000380 000003C0  38 67 00 00 */	addi r3, r7, __vt__18clCSModelInterface@l
 /* 00000384 000003C4  93 81 00 10 */	stw r28, 0x10(r1)
 /* 00000388 000003C8  90 7D 00 00 */	stw r3, 0x0(r29)
 /* 0000038C 000003CC  90 1D 00 00 */	stw r0, 0x0(r29)
-/* 00000390 000003D0  48 00 00 01 */	bl fn_8013BD7C
-/* 00000394 000003D4  48 00 00 01 */	bl fn_8013C428
+/* 00000390 000003D0  48 00 00 01 */	bl OrthoCam_Acquire
+/* 00000394 000003D4  48 00 00 01 */	bl PreviewLight_Acquire
 /* 00000398 000003D8  38 00 00 00 */	li r0, 0x0
 /* 0000039C 000003DC  C0 20 00 00 */	lfs f1, lbl_806D76E0@sda21(r0)
 /* 000003A0 000003E0  90 1D 00 04 */	stw r0, 0x4(r29)
@@ -327,7 +327,7 @@
 /* 0000040C 0000044C  7C 08 03 A6 */	mtlr r0
 /* 00000410 00000450  38 21 00 20 */	addi r1, r1, 0x20
 /* 00000414 00000454  4E 80 00 20 */	blr
-.endfn fn_8013D800
+.endfn __ct__9clCSModelFPvUc
 
 # .text:0x418 | size: 0x78
 .fn dtor_8013D8C8, global
@@ -525,9 +525,9 @@
 /* 00000694 000006D4  48 00 00 01 */	bl Alloc
 /* 00000698 000006D8  7C 7D 1B 79 */	mr. r29, r3
 /* 0000069C 000006DC  41 82 00 5C */	beq .L_000006F8
-/* 000006A0 000006E0  3C 80 00 00 */	lis r4, fn_8013DD08@ha
+/* 000006A0 000006E0  3C 80 00 00 */	lis r4, __ct__11PreviewListFv@ha
 /* 000006A4 000006E4  3C A0 00 00 */	lis r5, dtor_8013D8C8@ha
-/* 000006A8 000006E8  38 84 00 00 */	addi r4, r4, fn_8013DD08@l
+/* 000006A8 000006E8  38 84 00 00 */	addi r4, r4, __ct__11PreviewListFv@l
 /* 000006AC 000006EC  38 C0 00 0C */	li r6, 0xc
 /* 000006B0 000006F0  38 A5 00 00 */	addi r5, r5, dtor_8013D8C8@l
 /* 000006B4 000006F4  38 E0 00 08 */	li r7, 0x8
@@ -575,9 +575,9 @@
 /* 00000738 00000778  93 E1 00 0C */	stw r31, 0xc(r1)
 /* 0000073C 0000077C  7C 7F 1B 79 */	mr. r31, r3
 /* 00000740 00000780  41 82 00 1C */	beq .L_0000075C
-/* 00000744 00000784  3C A0 00 00 */	lis r5, clCSModelInterface_vtable_8048EAE8@ha
+/* 00000744 00000784  3C A0 00 00 */	lis r5, __vt__18clCSModelInterface@ha
 /* 00000748 00000788  7C 80 07 35 */	extsh. r0, r4
-/* 0000074C 0000078C  38 05 00 00 */	addi r0, r5, clCSModelInterface_vtable_8048EAE8@l
+/* 0000074C 0000078C  38 05 00 00 */	addi r0, r5, __vt__18clCSModelInterface@l
 /* 00000750 00000790  90 1F 00 00 */	stw r0, 0x0(r31)
 /* 00000754 00000794  40 81 00 08 */	ble .L_0000075C
 /* 00000758 00000798  48 00 00 01 */	bl MemoryManager_TimedFree
@@ -591,12 +591,12 @@
 .endfn dtor_8013DCBC
 
 # .text:0x774 | size: 0x4
-.fn fn_8013DD04, global
+.fn Draw__18clCSModelInterfaceFv, global
 /* 00000774 000007B4  4E 80 00 20 */	blr
-.endfn fn_8013DD04
+.endfn Draw__18clCSModelInterfaceFv
 
 # .text:0x778 | size: 0x30
-.fn fn_8013DD08, weak
+.fn __ct__11PreviewListFv, weak
 /* 00000778 000007B8  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 0000077C 000007BC  7C 08 02 A6 */	mflr r0
 /* 00000780 000007C0  90 01 00 14 */	stw r0, 0x14(r1)
@@ -609,7 +609,7 @@
 /* 0000079C 000007DC  7C 08 03 A6 */	mtlr r0
 /* 000007A0 000007E0  38 21 00 10 */	addi r1, r1, 0x10
 /* 000007A4 000007E4  4E 80 00 20 */	blr
-.endfn fn_8013DD08
+.endfn __ct__11PreviewListFv
 
 # .text:0x7A8 | size: 0x74
 # ListMid::~ListMid()
@@ -1129,7 +1129,7 @@
 
 # extabindex:0x48 | size: 0xC
 .obj "@69", local
-	.4byte fn_8013D66C
+	.4byte Draw__9clCSModelFv
 	.4byte 0x00000098
 	.4byte "@68"
 .endobj "@69"
@@ -1150,14 +1150,14 @@
 
 # extabindex:0x6C | size: 0xC
 .obj "@103", local
-	.4byte fn_8013D778
+	.4byte __dt__9clCSModelFv
 	.4byte 0x00000088
 	.4byte "@102"
 .endobj "@103"
 
 # extabindex:0x78 | size: 0xC
 .obj "@114", local
-	.4byte fn_8013D800
+	.4byte __ct__9clCSModelFPvUc
 	.4byte 0x000000C8
 	.4byte "@113"
 .endobj "@114"
@@ -1206,7 +1206,7 @@
 
 # extabindex:0xCC | size: 0xC
 .obj "@320", local
-	.4byte fn_8013DD08
+	.4byte __ct__11PreviewListFv
 	.4byte 0x00000030
 	.4byte "@319"
 .endobj "@320"

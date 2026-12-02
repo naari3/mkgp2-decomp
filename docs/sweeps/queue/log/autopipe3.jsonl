@@ -1,5 +1,5 @@
 {"t": "2026-11-08T06:09:42.849598Z", "who": "autopipe3", "op": "take", "id": "Ndd4589"}
-{"t": "2026-11-08T06:09:58.803135Z", "who": "autopipe3", "op": "add", "id": "N12bd96", "text": "fn_8018DAD0 | game/objview/fn_8018DAD0 | 99.94 | autopipe"}
+{"t": "2026-11-08T06:09:58.803135Z", "who": "autopipe3", "op": "add", "id": "N12bd96", "text": "Update__10clRBBubbleFv | game/objview/fn_8018DAD0 | 99.94 | autopipe"}
 {"t": "2026-11-08T06:09:58.803809Z", "who": "autopipe3", "op": "take", "id": "N12bd96"}
 {"t": "2026-11-08T06:16:39.315495Z", "who": "autopipe3", "op": "park", "id": "N12bd96", "note": "autopipe: pragma/decl best 6 (base 6, GC/1.3.2 -), perm best 3"}
 {"t": "2026-11-08T06:16:45.443448Z", "who": "autopipe3", "op": "add", "id": "N430d48", "text": "fn_801EE36C | game/fn_801EE36C | 99.91 | autopipe"}
@@ -12,7 +12,7 @@
 {"t": "2026-11-08T06:39:15.173326Z", "who": "autopipe3", "op": "park", "id": "Nfc7e74", "note": "autopipe: pragma/decl best 35 (base 35, GC/1.3.2 -), perm best 8"}
 {"t": "2026-11-08T06:39:19.730786Z", "who": "autopipe3", "op": "take", "id": "Q001"}
 {"t": "2026-11-08T06:46:02.158235Z", "who": "autopipe3", "op": "park", "id": "Q001", "note": "autopipe: pragma/decl best 13 (base 13, GC/1.3.2 -), perm best 6"}
-{"t": "2026-11-08T06:46:07.771192Z", "who": "autopipe3", "op": "add", "id": "N4af03a", "text": "fn_801F7F50 | game/fn_801F7F50 | 99.92 | autopipe"}
+{"t": "2026-11-08T06:46:07.771192Z", "who": "autopipe3", "op": "add", "id": "N4af03a", "text": "Draw__Q29nsG2DLoad8clSpriteFv | game/fn_801F7F50 | 99.92 | autopipe"}
 {"t": "2026-11-08T06:46:07.772221Z", "who": "autopipe3", "op": "take", "id": "N4af03a"}
 {"t": "2026-11-08T06:52:50.488313Z", "who": "autopipe3", "op": "park", "id": "N4af03a", "note": "autopipe: pragma/decl best 8 (base 8, GC/2.6 -), perm best 6"}
 {"t": "2026-11-08T06:55:05.339636Z", "who": "autopipe3", "op": "take", "id": "Q094"}
@@ -22,7 +22,7 @@
 {"t": "2026-11-08T07:12:33.772749Z", "who": "autopipe3", "op": "add", "id": "Ne43715", "text": "fn_8023A148 | game/fn_8023A148 | 99.79 | autopipe"}
 {"t": "2026-11-08T07:12:33.773339Z", "who": "autopipe3", "op": "take", "id": "Ne43715"}
 {"t": "2026-11-08T07:18:58.269469Z", "who": "autopipe3", "op": "park", "id": "Ne43715", "note": "autopipe: pragma/decl best 39 (base 39, GC/1.3.2 -), perm best 77"}
-{"t": "2026-11-08T07:21:22.884357Z", "who": "autopipe3", "op": "add", "id": "N8745cc", "text": "fn_8018F1E0 | game/objview/fn_8018F1E0 | 99.77 | autopipe"}
+{"t": "2026-11-08T07:21:22.884357Z", "who": "autopipe3", "op": "add", "id": "N8745cc", "text": "Update__8clRippleFv | game/objview/fn_8018F1E0 | 99.77 | autopipe"}
 {"t": "2026-11-08T07:21:22.885573Z", "who": "autopipe3", "op": "take", "id": "N8745cc"}
 {"t": "2026-11-08T07:28:06.299451Z", "who": "autopipe3", "op": "park", "id": "N8745cc", "note": "autopipe: pragma/decl best 68 (base 68, GC/1.3.2 -), perm best 8"}
 {"t": "2026-11-08T07:30:26.284950Z", "who": "autopipe3", "op": "take", "id": "Q052"}
@@ -34,7 +34,7 @@
 {"t": "2026-11-08T07:54:37.441250Z", "who": "autopipe3", "op": "take", "id": "Q057"}
 {"t": "2026-11-08T07:59:52.782555Z", "who": "autopipe3", "op": "park", "id": "Q057", "note": "autopipe3: stopped mid-run (reallocation), stage1 best 61 no gain"}
 {"t": "2026-11-08T08:00:40.136805Z", "who": "autopipe3", "op": "release", "id": "Q186", "note": ""}
-{"t": "2026-11-08T08:29:39.888612Z", "who": "autopipe3", "op": "add", "id": "Ndcf0ed", "text": "fn_8013CC24 (KartPreview ctor, C++ retry) | game/KartPreview | 99.27 | autopipe3: real C++ ctor KPCtor : KPBase (~KPBase -> dtor_8013DCBC, new KPNormal3D -> clNormal3D_Construct), auto EH matches, DOL differs only in 4 insns: after the anims loop target schedules lfs f1(lbl_806D76EC) before lwz r4,0x14(r28) in clNormal3D_SetScale(obj10, anims14[0], 30, 0,0,0). cperm 31k iters, pragmasweep all, ~20 arg/loop forms: no. wip/kartpreview_ctor/"}
+{"t": "2026-11-08T08:29:39.888612Z", "who": "autopipe3", "op": "add", "id": "Ndcf0ed", "text": "__ct__13clCSKartModelFiUc (KartPreview ctor, C++ retry) | game/KartPreview | 99.27 | autopipe3: real C++ ctor KPCtor : KPBase (~KPBase -> dtor_8013DCBC, new KPNormal3D -> clNormal3D_Construct), auto EH matches, DOL differs only in 4 insns: after the anims loop target schedules lfs f1(lbl_806D76EC) before lwz r4,0x14(r28) in clNormal3D_SetScale(obj10, anims14[0], 30, 0,0,0). cperm 31k iters, pragmasweep all, ~20 arg/loop forms: no. wip/kartpreview_ctor/"}
 {"t": "2026-11-08T08:29:49.792755Z", "who": "autopipe3", "op": "take", "id": "Ndcf0ed"}
 {"t": "2026-11-08T08:30:05.108337Z", "who": "autopipe3", "op": "park", "id": "Ndcf0ed", "note": "autopipe3 11-08 08:30: 4 insns left (arg load order), see item text"}
 {"t": "2026-11-08T08:30:46.365857Z", "who": "autopipe3", "op": "add", "id": "Nf7781b", "text": "RaceContext_InitDefaults | game/RaceContext_InitDefaults |  | Still inline asm; #if 0 C++ draft in the file (88.2%)"}

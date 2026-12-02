@@ -22,7 +22,7 @@ extern float Rand_RangeFloat(float lo, float hi);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec2_RotateY(void *dst, void *src, float a);
-extern void Vec3_Scale(void *out, void *in, float s);
+extern void Vec3_Scale(float s, void *out, void *in);
 #ifdef __MWERKS__
 extern void Vec3_Lerp(void *dst, Vec a, Vec b, float t);
 #else
@@ -46,7 +46,7 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double x);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 #ifdef __MWERKS__
@@ -115,7 +115,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
                 GetSpawnPosition(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
                 Vec2_RotateX(&v, &v, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&v, &v, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                Vec3_Scale(&s, &self->velocity, 0.2f);
+                Vec3_Scale(0.2f, &s, &self->velocity);
                 Vec3_Lerp(e + 0xA4, v, s, 0.5f);
                 *(float *)(e + 0xB0) = 0.4f * self->scale;
                 *(void **)(e + 0x11C) = w->target;
@@ -250,7 +250,7 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &w->groundY, w->spin, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(w->spin, 0.087266445f, 0.087266445f, self, &w->groundY)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;

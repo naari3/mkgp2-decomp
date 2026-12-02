@@ -1,2 +1,2 @@
-void fn_802300C8(void) {
+void Reset__8FaceIconFv(void) {
 }

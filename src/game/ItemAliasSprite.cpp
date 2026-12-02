@@ -29,7 +29,7 @@ ItemAliasSprite::ItemAliasSprite(int style_,int layer_) {
     color=0xFFFFFFFF; active=1; item=0;
     resource=ResolveItem(0,&alias);
     ResCtrl rc;
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId=0x1422;
     for (int i=0;i<2;++i) {
         handles[i]=SpriteHandle_CreateDefault(&rc,layer);

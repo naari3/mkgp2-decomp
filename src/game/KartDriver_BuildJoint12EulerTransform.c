@@ -8,10 +8,10 @@
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void KartDriver_GetJointMatrix4x3(void *driver, int joint, float m[4][4]);
 extern void Matrix4_Identity(float m[4][4]);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
-extern void Vec3_Scale(Vec *dst, const Vec *src, float scale);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
+extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 #else
@@ -35,10 +35,10 @@ void KartDriver_BuildJoint12EulerTransform(unsigned char *obj, void *driver, con
     scale = scale / KartFxParam_GetConst1p5(driver);
     KartDriver_GetJointMatrix4x3(driver, 12, joint);
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotY(m, m, euler->y);
-    Matrix4_PreMultiplyRotZ(m, m, euler->z);
-    Matrix4_PreMultiplyRotX(m, m, euler->x);
-    Vec3_Scale(&t, offset, scale);
+    Matrix4_PreMultiplyRotY(euler->y, m, m);
+    Matrix4_PreMultiplyRotZ(euler->z, m, m);
+    Matrix4_PreMultiplyRotX(euler->x, m, m);
+    Vec3_Scale(scale, &t, offset);
     Mtx44_Translate(m, m, t);
     Matrix4_Multiply(joint, m, joint);
     DbgScene_CopyMatrix3x4Transpose(obj + 0x34, joint);

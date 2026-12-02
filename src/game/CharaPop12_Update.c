@@ -37,8 +37,8 @@ extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #endif
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 
 void CharaPop12_Update(ItemObject *self)
 {
@@ -67,7 +67,7 @@ void CharaPop12_Update(ItemObject *self)
         (w->vel.x) = lbl_806D5068 * self->position.y;
         (w->vel.y) = lbl_806D506C * self->position.x;
         (w->vel.z) = 0.0f;
-        Vec3_Scale((&w->anchor), &self->position, lbl_806D5070);
+        Vec3_Scale(lbl_806D5070, (&w->anchor), &self->position);
         (w->timers[0]) = 55;
         self->state++;
     }
@@ -88,8 +88,8 @@ void CharaPop12_Update(ItemObject *self)
         float m[4][4];
         Matrix4_Identity(m);
         Mtx44_Translate(m, m, *(&w->anchor));
-        Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
-        Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
+        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }

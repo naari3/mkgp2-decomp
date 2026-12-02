@@ -22,12 +22,12 @@ c5_m3: DNBress UpdFire1/UpdFire2 become exact with literal 0.0f speed clamp (ext
 ## c12_u18_20261106
 Source: Codex worker c12_u18_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 404 B.
 
-c12_u18: DNBress SpawnFire2 fn_8022760C resolves the 14-instruction f6..f10 register cycle by replacing all scalar external constant uses in the function with float literals (3,1,0.4,1.2,0.1,3.141592025756836,1.570796012878418,-0.015). Existing postprocess_sdata2 maps all eight emitted constants to target labels; 404B text,8B EH,12B index exact. Flip existing TU to Matching; no split/bridge/data changes. Source-linked coordinator full build DOL SHA-1 OK.
+c12_u18: DNBress SpawnFire2 SpawnFire2__9clDNBressFv resolves the 14-instruction f6..f10 register cycle by replacing all scalar external constant uses in the function with float literals (3,1,0.4,1.2,0.1,3.141592025756836,1.570796012878418,-0.015). Existing postprocess_sdata2 maps all eight emitted constants to target labels; 404B text,8B EH,12B index exact. Flip existing TU to Matching; no split/bridge/data changes. Source-linked coordinator full build DOL SHA-1 OK.
 
 ## c12_u22_20261106
 Source: Codex worker c12_u22_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 376 B.
 
-c12_u22: DNBress SpawnFire1 fn_80227318 resolves 99.09574% FP home cycle by replacing seven external float labels with plain numeric literals; postprocess_sdata2 maps all back to existing labels. Text376 100%, leaf TU has no EH/data; flip Matching. Source-linked main.elf 80227318/376 exact and full DOL SHA-1 OK.
+c12_u22: DNBress SpawnFire1 SpawnFire1__9clDNBressFv resolves 99.09574% FP home cycle by replacing seven external float labels with plain numeric literals; postprocess_sdata2 maps all back to existing labels. Text376 100%, leaf TU has no EH/data; flip Matching. Source-linked main.elf 80227318/376 exact and full DOL SHA-1 OK.
 
 ## c14_u8_20261106
 Source: Codex worker c14_u8_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -37,7 +37,7 @@ c14_u8: HSD_LObjGetLightVector 802C42F0 text296/rodata24 reaches objdiff100 with
 ## c16_u40_20261106
 Source: Codex worker c16_u40_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c16_u40: DNBress ctor 80227B98 is a single-function NonMatching TU. Target strings use DNBress_nm3_rodata_803C6ED0+0x10000 retained across calls; actual strings are addressed with negative offsets. Retain spawn/update FireFuncs view at DNBress_nm3_data_804EDF80+0x18 to reproduce tail offsets and new-expression pointer r26. These two changes improve default objdiff84.09267->93.413124 (service report93.683395), primary size1080->1040 vs target1036. Remaining independent implicit vtable load (target derives vtable from same data base+0x54), prologue schedule and self/string register partition prevent promotion. Literal zero/one probe93.316605 reverted. No flags/splits changed; full build SHA-1 OK with fallback, native gain0.
+c16_u40: DNBress ctor 80227B98 is a single-function NonMatching TU. Target strings use DNBress_nm3_rodata_803C6ED0+0x10000 retained across calls; actual strings are addressed with negative offsets. Retain spawn/update FireFuncs view at DNBress_nm3_data_804EDF80+0x18 to reproduce tail offsets and new-expression pointer r26. These two changes improve default objdiff84.09267->93.413124 (service report93.683395), primary size1080->1040 vs target1036. Remaining independent implicit __vt__9clCGameKP load (target derives __vt__9clCGameKP from same data base+0x54), prologue schedule and self/string register partition prevent promotion. Literal zero/one probe93.316605 reverted. No flags/splits changed; full build SHA-1 OK with fallback, native gain0.
 
 ## c16_u75_20261106
 Source: Codex worker c16_u75_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -57,7 +57,7 @@ c17_u23: lobj_init_nm SpecularInit97.701866->99.347824 by fabs (not fabsf); expl
 ## c18_u225_20261107
 Source: Codex worker c18_u225_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c18_u225: DNBress ctor 80227B98 improves93.413124->98.74517 direct (report98.78378) and primary1040->1036 bytes by TU-private explicit vtable-field ABI view (same approach as AI_KartInit/clDrawMan), retaining real C++ inheritance/new/EH, plus one named data base used for vtable+0x54 and FireFuncs+0x18. Source self r30 and data r31 now exact. Inline new-expression factory helpers are byte-invariant and removed. Residual six prologue instructions plus strings/new-expression r26/r27 swap (26 instruction differences total), owned EH DELETEPOINTER register differs. Three hypotheses exhausted below99; remains NonMatching, no A/B split, zero native gain. Whole fallback-linked build SHA1 exact. No data range, flag, or bridge edits.
+c18_u225: DNBress ctor 80227B98 improves93.413124->98.74517 direct (report98.78378) and primary1040->1036 bytes by TU-private explicit __vt__9clCGameKP-field ABI view (same approach as AI_KartInit/clDrawMan), retaining real C++ inheritance/new/EH, plus one named data base used for __vt__9clCGameKP+0x54 and FireFuncs+0x18. Source self r30 and data r31 now exact. Inline new-expression factory helpers are byte-invariant and removed. Residual six prologue instructions plus strings/new-expression r26/r27 swap (26 instruction differences total), owned EH DELETEPOINTER register differs. Three hypotheses exhausted below99; remains NonMatching, no A/B split, zero native gain. Whole fallback-linked build SHA1 exact. No data range, flag, or bridge edits.
 
 ## c19_u13_20261107
 Source: Codex worker c19_u13_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

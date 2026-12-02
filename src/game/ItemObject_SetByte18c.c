@@ -1,9 +1,11 @@
-typedef unsigned char u8;
+#include "game/ItemObjectAccess.h"
+#include "game/types/ItemObject.h"
 
-void ItemObject_SetByte18c(void *item, int value)
+/* Item kinds interpret this launch state as armed or pending release. */
+void ItemObject_SetByte18c(ItemObject *item, int value)
 {
     if (item == 0) {
         return;
     }
-    *(u8 *)((char *)item + 0x18C) = value;
+    item->common.launch = value;
 }

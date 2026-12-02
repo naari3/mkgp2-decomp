@@ -39,7 +39,7 @@ extern void Object_DriveAnimMatrix(void *);
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void Object_RenderJObjTree(void *, int);
 extern void Object_SetAnimBinding(void *, void *, int);
-extern void Object_SetColorAlphaOnly(void *, int, float);
+extern void Object_SetColorAlphaOnly(void *, float, int);
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
@@ -51,8 +51,8 @@ extern void clDrawMan_Buckets_Dispatch(CoinVObj *);
 extern void clDrawMan_Buckets_Reset(CoinVObj *);
 extern void clDrawMan_EndFrame_NoOp(CoinVObj *);
 extern void fn_8012A61C(void *);
-extern void fn_8016B0C4(void);
-extern void fn_8016DA30(void *);
+extern void SceneFog_Apply(void);
+extern void DebrisBurst_Draw(void *);
 extern void fn_8016EACC(void *);
 extern void fn_8017218C(void *);
 extern float CGameCoin_8012BF5C_data_806CF58C;
@@ -67,8 +67,8 @@ extern const float lbl_806D7150;
 extern unsigned int lbl_806D7154;
 extern unsigned int lbl_806D7158;
 extern void HSD_StateInvalidate(int);
-extern void fn_80253448(void *, unsigned int);
-extern void fn_802535D4(void *);
+extern void HudManager_DrawMasked(void *, unsigned int);
+extern void HudManager_DrawAll(void *);
 extern const unsigned int lbl_806DC1B8;
 extern void CObj_ApplyScissor(void *, void *);
 extern void CObj_ApplyViewport(void *, void *);
@@ -86,14 +86,7 @@ extern void HSD_JObjSetMtxDirtySub(struct CoinJObj *);
 extern void HSD_JObjSetupMatrixSub(struct CoinJObj *);
 extern void HUD_FrameUpdate(void *);
 extern unsigned char InputCmd_GetDetectedFlag(void *);
-#ifdef __MWERKS__
 extern void InputCmd_PushSample(void *, int, float, float, float);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void InputCmd_PushSample(void *, float, float, float, int);
-static inline void InputCmd_PushSample_Reordered(void *a0, int a1, float a2, float a3, float a4) { InputCmd_PushSample(a0, a2, a3, a4, a1); }
-#define InputCmd_PushSample InputCmd_PushSample_Reordered
-#endif
 extern void InputCmd_TickAndDetectAndClear(void *);
 extern struct CoinInputPlayer *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
@@ -137,33 +130,33 @@ extern void Vec3_Subtract(struct CoinVec *, struct CoinVec *, struct CoinVec *);
 extern void VfxSlotMgr_Update(struct CoinVec *, struct CoinVec *);
 extern void __assert(const char *, int, const char *);
 extern void fn_8012A71C(void *, float);
-extern void fn_8012B924(void *);
-extern unsigned char fn_8012B9AC(void *);
-extern unsigned char fn_8012BA38(void *);
-extern void fn_8012BAC4(void *);
-extern void fn_8012BB58(void *);
-extern void fn_8012BD2C(void *);
+extern void KartPreview_AnimDropShell(void *);
+extern unsigned char KartPreview_AnimThrowShell(void *);
+extern unsigned char KartPreview_AnimHoldShell(void *);
+extern void KartPreview_AnimShellHit(void *);
+extern void KartPreview_AnimJump(void *);
+extern void KartPreview_AnimFireballHit(void *);
 extern void fn_8012BDA4(void *);
-extern void fn_801699D8(int, int);
+extern void SetRumbleOutput(int, int);
 extern void fn_8016B32C(void *);
-extern unsigned char fn_8016C360(int);
-extern void fn_8016C394(int);
+extern unsigned char SoundMgr_IsActive(int);
+extern void SoundMgr_Stop(int);
 extern void fn_8016C554(int);
-extern void fn_8016DA78(void *);
-extern int fn_8016DC90(void *, struct CoinVec *, float);
-extern int fn_8016DEF4(void *);
-extern unsigned char fn_8016DF50(void *);
+extern void DebrisBurst_Update(void *);
+extern int DebrisBurst_TriggerNear(void *, struct CoinVec *, float);
+extern int DebrisBurst_CountActive(void *);
+extern unsigned char DebrisBurst_AllActive(void *);
 extern void fn_8016EC80(void *);
 extern void fn_801734B0(void *, struct CoinVec *);
 extern void fn_80173500(void *);
 extern void fn_8017351C(void *);
 extern void fn_80182B50(void *, float, float);
 extern void fn_80192688(int, int);
-extern unsigned char fn_80253C40(void *);
-extern void fn_80253C74(void *, int, int, int);
-extern void fn_80253FD8(void *, float);
+extern unsigned char HudManager_ResultOverlayDone(void *);
+extern void HudManager_ShowChallengeResult(void *, int, int, int);
+extern void HudManager_SetSpeed(void *, float);
 extern unsigned char g_lakituStartAnimDone;
-extern struct CoinInputView *g_pInputState;
+extern struct InputState *g_pInputState;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 extern void *g_weatherSystem;
@@ -250,7 +243,7 @@ extern int KoopaFireball_Update_bss_806D1510;
 extern unsigned int lbl_806D7254;
 extern unsigned int lbl_806D7258;
 extern unsigned int lbl_806D725C;
-extern unsigned char fn_80123480(void *, struct CoinVec *);
+extern unsigned char Contains__10ZoneVolumeFP5Vec3f(void *, struct CoinVec *);
 extern void fn_80172844(void *);
 extern unsigned int lbl_806D7260;
 extern unsigned int lbl_806D7264;
@@ -271,15 +264,15 @@ extern void SetResourceLoadingFlag(unsigned char);
 extern void VfxSlotMgr_Shutdown(void);
 extern void VisualEffectHolder_Dtor(void *, int);
 extern void clRom_PurgeAll(void);
-extern void dtor_80122FD8(void *, int);
+extern void __dt__7clCGameFv(void *, int);
 extern void fn_80123B48(void *, int);
 extern void fn_80124C84(void *, int);
 extern void fn_8012B394(void *, int);
-extern void fn_80169C44(void);
+extern void DestroyRumbleController(void);
 extern void fn_8016C634(void *, int);
 extern void fn_8016DFAC(void *, int);
-extern void fn_8016EFA8(void *, int);
-extern void fn_80173550(void *, int);
+extern void __dt__7DemoVfxFv(void *, int);
+extern void __dt__12EffectHandleFv(void *, int);
 extern void fn_80254134(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *lbl_806D10D0;
@@ -332,11 +325,11 @@ extern void fn_8017363C();
 extern int lbl_806D12BC;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
-extern unsigned int lbl_8048E144[];
+extern unsigned int __vt__7clCGame[];
 extern void HSD_CObjAddAnim(void *, void *);
 extern struct CoinJObj *ResolveJointByName(void *, const char *);
-extern void clNormal3D_SetScale(void *, int, float, float, float, float);
-extern unsigned int lbl_80419EF8[];
+extern void clNormal3D_SetScale(void *, float, int, float, float, float);
+extern unsigned int __vt__9clACamera[];
 extern unsigned long OSGetTick(void);
 extern void Object_SetJObjPositionXYZ(void *, float, float, float);
 extern float BossKoopa_Init_data_806CF570;
@@ -349,7 +342,7 @@ extern void Object_SetJObjRotationY(void *, float);
 extern void Object_SetJObjScaleXYZ(void *, float, float, float);
 extern unsigned int lbl_806D7130;
 extern unsigned int lbl_806D713C;
-extern float fn_80186960(float);
+extern float LUT_CosineDeg(float);
 extern unsigned int lbl_806D7230;
 extern int Clamp_Int(int, int, int);
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
@@ -576,7 +569,7 @@ static inline void CoinShellSet_Draw(CoinShellSet *self) {
     }
     Object_SetAnimBinding(self->jobj, self->anim, 0);
     Object_DriveAnimMatrix(self->jobj);
-    Object_SetColorAlphaOnly(self->jobj, 0, self->alpha);
+    Object_SetColorAlphaOnly(self->jobj, self->alpha, 0);
     Object_RenderJObjTree(self->jobj, 7);
     fn_8017218C(self->model);
 }
@@ -607,7 +600,7 @@ static inline void KoopaFireball_Draw(KoopaFireball *self) {
         m[0][3] = self->flames[i].pos.x;
         m[1][3] = self->flames[i].pos.y;
         m[2][3] = self->flames[i].pos.z;
-        Object_SetColorAlphaOnly(self->model, 0, alpha);
+        Object_SetColorAlphaOnly(self->model, alpha, 0);
         GXChannel_PushTransform(&channel, m);
         scale = self->flames[i].scale * CGameCoin_8012BF5C_data_806CF594;
         alpha = self->flames[i].alpha * CGameCoin_8012BF5C_data_806CF598;
@@ -619,7 +612,7 @@ static inline void KoopaFireball_Draw(KoopaFireball *self) {
         m[0][3] = self->flames[i].pos.x;
         m[1][3] = self->flames[i].pos.y;
         m[2][3] = self->flames[i].pos.z;
-        Object_SetColorAlphaOnly(self->model, 0, alpha);
+        Object_SetColorAlphaOnly(self->model, alpha, 0);
         GXChannel_PushTransform(&channel, m);
     }
 }
@@ -714,13 +707,13 @@ extern "C" void fn_8012BF5C(CGameCoin *self) { /* 0x8012BF5C size:0x370 */
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(self->scene);
-        fn_8016B0C4();
+        SceneFog_Apply();
         KartItem_DispatchEffectRenderByState(self->effects);
         fn_8012A61C(self->m48);
         KartItem_FlushPendingRender_v2(self->effects);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->env);
-        fn_8016DA30(self->m70);
+        DebrisBurst_Draw(self->m70);
         Subsystem36c_DispatchPass2_Timed(self->env);
         self->particles->Draw();
         CoinShellSet_Draw(self->shellSet);
@@ -751,7 +744,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->defeatDemo->scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             demo = self->defeatDemo;
             Object_RenderJObjTree(demo->body, 7);
             Object_RenderJObjTree(demo->hand, 7);
@@ -769,7 +762,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             fn_8012A61C(self->m48);
             Object_RenderJObjIfWithinRange(self->lakitu);
             CourseEnvironment_RenderObjects_Timed(self->env);
@@ -782,8 +775,8 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             self->scene->Render();
         }
     }
-    fn_80253448(self->hud, lbl_806DC1B8);
-    fn_802535D4(self->hud);
+    HudManager_DrawMasked(self->hud, lbl_806DC1B8);
+    HudManager_DrawAll(self->hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
     HSD_StateInvalidate(0x7F);
 }
@@ -888,7 +881,8 @@ float CGameCoin_8012BF5C_data_806CF58C = 1.0f;
 float CGameCoin_8012BF5C_data_806CF590 = 0.8f;
 float CGameCoin_8012BF5C_data_806CF594 = 0.7f;
 float CGameCoin_8012BF5C_data_806CF598 = 1.0f;
-/* Fakematch: an uncalled diagnostic puts the RTTI names "clCGameKP",
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
+ * type check puts the RTTI names "clCGameKP",
  * "clCGame" (.sdata2) and "clJobRunner" here in the pool, after the default
  * course table; mwld strips the function. */
 clCGameKP *clCGameKP::CheckType(clJobRunner *p) { return dynamic_cast<clCGameKP *>(p); }
@@ -933,7 +927,8 @@ extern "C" const unsigned int lbl_80356D60[0x9C] = {
     TEXT_WORD('o', 'i', 'n', 't'), 0x00000000, TEXT_WORD('c', 'l', 'M', 'e'), TEXT_WORD('n', 'u', 'I', 'n'), TEXT_WORD('p', 'u', 't', 0), TEXT_WORD('t', 'e', 'S', 'i'),
     TEXT_WORD('n', 'g', 'l', 'e'), TEXT_WORD('t', 'o', 'n', '<'), TEXT_WORD('c', 'l', 'M', 'e'), TEXT_WORD('n', 'u', 'I', 'n'), TEXT_WORD('p', 'u', 't', '>'), 0x00000000,
 };
-/* Fakematch: as above for "clCGameCoinBase", after the file names. The
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): as above
+ * for "clCGameCoinBase", after the file names. The
  * names "clCGameKPCoin", "clACamera" and "clCamera" that end the pool come
  * from the tables the compiler writes at the end of the unit. */
 clCGameCoinBase *clCGameKP::CheckCoinType(clJobRunner *p) { return dynamic_cast<clCGameCoinBase *>(p); }
@@ -1132,7 +1127,7 @@ struct CoinCourseParams {
     unsigned char loseShellOnHit; /* 0x10 */
 };
 
-/* same vtable as CoinInputPlayer, with the slot at 0x28 typed */
+/* same __vt__9clCGameKP as CoinInputPlayer, with the slot at 0x28 typed */
 struct CoinUpdatePad {
     virtual void v08();
     virtual void v0C();
@@ -1153,8 +1148,8 @@ static inline void CoinParticleManager_Spawn(CoinParticleManager *pm, int kind, 
         return;
     }
     DebugPrintf(s_startCoin, kind, s_coinHpp, 0x1F2);
-    if (fn_8016C360(0xAB) == 1) {
-        fn_8016C394(0xAB);
+    if (SoundMgr_IsActive(0xAB) == 1) {
+        SoundMgr_Stop(0xAB);
     }
     SoundMgr_PlaySE(0xAB);
     idx = 0;
@@ -1396,20 +1391,20 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 break;
             case 2:
-                if (fn_8012BA38(self->m48)) {
+                if (KartPreview_AnimHoldShell(self->m48)) {
                     CoinShell_Arm((CoinShell *)self->shellSet, s_laneTargets + self->update.laneTarget * 3);
                     self->update.shellWait = self->update.course->shellWait;
-                    fn_801699D8(0, 1);
-                    fn_801699D8(1, 1);
+                    SetRumbleOutput(0, 1);
+                    SetRumbleOutput(1, 1);
                 }
                 break;
             case 3:
                 if (!busy) {
                     if (CoinShell_IsReady(shell.active)
                         && Input_IsItemButtonPressed(pad->Buttons(0xE3FF))
-                        && fn_8012B9AC(self->m48)) {
-                        fn_801699D8(0, 0);
-                        fn_801699D8(1, 0);
+                        && KartPreview_AnimThrowShell(self->m48)) {
+                        SetRumbleOutput(0, 0);
+                        SetRumbleOutput(1, 0);
                         SetRumbleMode(0, 4, 0x1E);
                         SoundMgr_PlaySE(0x68);
                         CoinShell_Launch((CoinShell *)self->shellSet);
@@ -1421,7 +1416,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 shellPos.x = shell.active->mtx[0][3];
                 shellPos.y = shell.active->mtx[1][3];
                 shellPos.z = shell.active->mtx[2][3];
-                hit = fn_8016DC90(self->m70, &shellPos, 5.0f);
+                hit = DebrisBurst_TriggerNear(self->m70, &shellPos, 5.0f);
                 if (hit >= 0) {
                     ss = (CoinShell *)self->shellSet;
                     if (ss->state == 4) {
@@ -1437,8 +1432,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         self->koopa->reqState = 3;
                     }
                     SoundObj_PlaySE(self->audio, 0xB);
-                    fn_8012BAC4(self->m48);
-                    if (fn_8016DEF4(self->m70) < 4) {
+                    KartPreview_AnimShellHit(self->m48);
+                    if (DebrisBurst_CountActive(self->m70) < 4) {
                         DebugPrintf(s_hitNo, hit);
                         shell.particleKind = CoinHitIsNear(hit);
                         CoinParticleManager_Spawn((CoinParticleManager *)self->particles, shell.particleKind, shellPos, 30.0f);
@@ -1453,7 +1448,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 self->update.jumpT = 0.0f;
                 TornadoEffect_SetFlagC0(self->effects);
                 SoundObj_PlaySE_Direct(self->audio, 0x56);
-                fn_8012BB58(self->m48);
+                KartPreview_AnimJump(self->m48);
                 busy = 1;
             }
             if (!busy) {
@@ -1475,7 +1470,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         CoinShell_UpdateAim((CoinShell *)self->shellSet, s_laneTargets + self->update.laneTarget * 3);
                         TornadoEffect_SetFlagC0(self->effects);
                         SoundObj_PlaySE_Direct(self->audio, 0x56);
-                        fn_8012BB58(self->m48);
+                        KartPreview_AnimJump(self->m48);
                     }
                 }
             }
@@ -1522,15 +1517,15 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         if (hitFlame) {
             ss = (CoinShell *)self->shellSet;
             if (ss->state == 3 && self->update.course->loseShellOnHit) {
-                fn_801699D8(0, 0);
-                fn_801699D8(1, 0);
+                SetRumbleOutput(0, 0);
+                SetRumbleOutput(1, 0);
                 ss = (CoinShell *)self->shellSet;
                 if (ss->state == 3) {
                     ss->state = 6;
                     ss->t = 0.0f;
                     fn_80173500(ss->effect);
                 }
-                fn_8012B924(self->m48);
+                KartPreview_AnimDropShell(self->m48);
             }
             ss = (CoinShell *)self->shellSet;
             if (CoinShell_IsFlying(ss)) {
@@ -1539,7 +1534,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             ItemEffectBus_ApplyItemEventSet(self->driver->itemBus, 0x5F, 1);
             TornadoEffect_ApplyItemVisual_Secondary(self->effects, 0x5F, 1);
             SoundObj_PlaySE(self->audio, 0xC);
-            fn_8012BD2C(self->m48);
+            KartPreview_AnimFireballHit(self->m48);
             self->update.hitT = 0.0f;
         }
         if (self->update.hitT >= 0.0f) {
@@ -1591,8 +1586,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(self->lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(self->env);
-    self->particles->Begin(); /* vtable slot 0xC: the particle manager's update */
-    fn_8016DA78(self->m70);
+    self->particles->Begin(); /* __vt__9clCGameKP slot 0xC: the particle manager's update */
+    DebrisBurst_Update(self->m70);
     fn_8016EC80(self->m74);
     fn_80182B50(self->update.spinA, 0.0f, 0.002f);
     fn_80182B50(self->update.spinB, 0.0f, -0.002f);
@@ -1609,22 +1604,22 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     CoinJObj_SetRotationY(self->update.wheelB, self->update.wheelAngleB);
 
     if (IsRaceStarted() && self->demoMode == 0) {
-        if (fn_8016DF50(self->m70)) {
+        if (DebrisBurst_AllActive(self->m70)) {
             self->demoMode = 1;
             self->defeated = 1;
-            fn_801699D8(0, 0);
-            fn_801699D8(1, 0);
+            SetRumbleOutput(0, 0);
+            SetRumbleOutput(1, 0);
         } else if (g_raceTimeRemaining >= 0.0f) {
             g_raceTimeRemaining -= 0.016666668f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 self->demoMode = 1;
-                fn_801699D8(0, 0);
-                fn_801699D8(1, 0);
+                SetRumbleOutput(0, 0);
+                SetRumbleOutput(1, 0);
             }
         }
     }
-    fn_80253FD8(self->hud, g_raceTimeRemaining);
+    HudManager_SetSpeed(self->hud, g_raceTimeRemaining);
     HUD_FrameUpdate(self->hud);
     {
         CoinVObj *transition = lbl_806D109C;
@@ -1634,7 +1629,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     if (self->demoMode != 0) {
         if (self->update.demoFrame == 0) {
             coins = 0;
-            n = fn_8016DEF4(self->m70);
+            n = DebrisBurst_CountActive(self->m70);
             divisor = NokoNokoChallenge_GetCoinDivisor();
             if (divisor != 0) {
                 if (n > 0 && n <= 4) {
@@ -1646,20 +1641,20 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
             if (self->defeated) {
                 self->koopa->reqState = 4;
-                if (fn_8016C360(0x37) == 1) {
-                    fn_8016C394(0x37);
+                if (SoundMgr_IsActive(0x37) == 1) {
+                    SoundMgr_Stop(0x37);
                 }
-                fn_80253C74(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), fn_8016DEF4(self->m70));
+                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), DebrisBurst_CountActive(self->m70));
                 SetCourseScene3D(self->defeatDemo->scene);
                 g_raceEnded = 1;
                 g_lakituStartAnimDone = 0;
             } else {
                 self->koopa->reqState = 4;
-                if (fn_8016C360(0x37) == 1) {
-                    fn_8016C394(0x37);
+                if (SoundMgr_IsActive(0x37) == 1) {
+                    SoundMgr_Stop(0x37);
                 }
                 fn_8012BDA4(self->m48);
-                fn_80253C74(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), fn_8016DEF4(self->m70));
+                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), DebrisBurst_CountActive(self->m70));
                 Object_SetByte10_Return1(self->scene, 1);
                 fn_8016C554(0);
                 g_lakituStartAnimDone = 0;
@@ -1678,7 +1673,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             CoinParticleManager_Spawn((CoinParticleManager *)self->particles, 2, coinPos, -25.0f);
             CoinParticleManager_Spawn((CoinParticleManager *)self->particles, 2, coinPos, -50.0f);
         }
-        if (fn_80253C40(self->hud)) {
+        if (HudManager_ResultOverlayDone(self->hud)) {
             return NokoNokoChallenge_TransitionToResult(self);
         }
     } else {
@@ -1868,13 +1863,13 @@ extern "C" void BossKoopa_UpdateAnim(BossKoopa *self) { /* 0x8012EC44 size:0x438
     clNormal3D_Exec(self->anims[self->state]);
     if (self->state == 1 && self->frame >= 60.0f && self->frame <= 150.0f) {
         KoopaFireball_SetActive(self->fireball, 1);
-        if (!fn_8016C360(0x37)) {
+        if (!SoundMgr_IsActive(0x37)) {
             SoundMgr_PlaySE(0x37);
         }
     } else {
         KoopaFireball_SetActive(self->fireball, 0);
-        if (fn_8016C360(0x37) == 1) {
-            fn_8016C394(0x37);
+        if (SoundMgr_IsActive(0x37) == 1) {
+            SoundMgr_Stop(0x37);
         }
     }
     KoopaFireball_Update(self->fireball);
@@ -1995,10 +1990,10 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
     self->mtx[1][3] = pos.y;
     self->mtx[2][3] = pos.z;
     if (!self->landed) {
-        if (fn_80123480(self->ground, &pos) == 1) {
+        if (Contains__10ZoneVolumeFP5Vec3f(self->ground, &pos) == 1) {
             self->landed = 1;
         }
-    } else if (pos.y < -110.0f || !fn_80123480(self->ground, &pos)) {
+    } else if (pos.y < -110.0f || !Contains__10ZoneVolumeFP5Vec3f(self->ground, &pos)) {
         self->state = 5;
         self->t = 0.0f;
     }
@@ -2080,7 +2075,7 @@ static inline void CoinHsdObj_Unref(CoinHsdObj *o) {
 
 static inline void CoinShellSet_Delete(CoinShellSet *set) {
     if (set != 0) {
-        fn_80173550(set->model, 1);
+        __dt__12EffectHandleFv(set->model, 1);
         Object_DtorWithGXSync(set->jobj, 1);
         fn_80123B48(set->shells, 1);
         MemoryManager_TimedFree(set);
@@ -2102,8 +2097,8 @@ static inline void BossKoopa_Delete(BossKoopa *koopa) {
         for (i = 0; i < 4; i++) {
             Object_DtorWithGXSync(koopa->anims[i], 1);
         }
-        if (fn_8016C360(0x37) == 1) {
-            fn_8016C394(0x37);
+        if (SoundMgr_IsActive(0x37) == 1) {
+            SoundMgr_Stop(0x37);
         }
         MemoryManager_TimedFree(koopa);
     }
@@ -2120,14 +2115,8 @@ static inline void DefeatDemo_Delete(DefeatDemo *demo) {
 }
 
 
-struct CoinInputView {
-    void **vt;
-    unsigned char enabled;
-    unsigned char flag5;
-    unsigned char flag6;
-    int fields[8];
-};
-static inline CoinInputView *input_state(void)
+#include "game/types/InputState.h"
+static inline InputState *input_state(void)
 {
     if (g_pInputState == 0) {
         return 0;
@@ -2136,22 +2125,22 @@ static inline CoinInputView *input_state(void)
 }
 static inline void CreateInputState(void)
 {
-    CoinInputView *p = (CoinInputView *)Alloc(0x28);
+    InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->vt = lbl_803FDF28;
+        p->__vt__9clCGameKP = lbl_803FDF28;
         g_pInputState = p;
-        p->vt = lbl_803FDF40;
+        p->__vt__9clCGameKP = lbl_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;
-        p->fields[0] = 0;
-        p->fields[1] = 0;
-        p->fields[2] = 0;
-        p->fields[3] = 0;
-        p->fields[4] = 0;
-        p->fields[5] = 0;
-        p->fields[6] = 0;
-        p->fields[7] = 0;
+        p->words08[0] = 0;
+        p->words08[1] = 0;
+        p->words08[2] = 0;
+        p->dir = 0;
+        p->held = 0;
+        p->edge = 0;
+        p->words20[0] = 0;
+        p->words20[1] = 0;
     }
 }
 
@@ -2162,7 +2151,7 @@ struct PlayerDriver : KartDriver {
 };
 struct TornadoEffect {
     char data[0x154];
-    TornadoEffect(int a, KartDriver *drv, int chara, int b, float x, float y, float z);
+    TornadoEffect(int a, KartDriver *drv, float x, float y, int chara, int b, float z);
 };
 struct KartAudioChannel { char data[0x38]; KartAudioChannel(int chara, int a, int b, int c, int d); };
 struct KPRival {
@@ -2283,7 +2272,7 @@ clCGameKP::clCGameKP() {
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, start);
     driver->x238 = 1;
-    tornado = new TornadoEffect(1, driver, g_characterId, 1, lbl_806D7150, lbl_806D7150, lbl_806D7150);
+    tornado = new TornadoEffect(1, driver, lbl_806D7150, lbl_806D7150, g_characterId, 1, lbl_806D7150);
     TireEffect_ResetSpin(tornado, lbl_806D7150, lbl_806D7140);
     TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
@@ -2331,10 +2320,10 @@ clCGameKP::clCGameKP() {
     StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
     StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
     {
-        CoinInputView *in = input_state();
+        InputState *in = input_state();
         in->enabled = 1;
-        in->fields[4] = 0;
-        in->fields[5] = 0;
+        in->held = 0;
+        in->edge = 0;
     }
 }
 
@@ -2363,9 +2352,9 @@ DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
         hand = new clNormal3D(pool + 0x664, 0);
     }
     effect = new clNormal3D(pool + 0x678, 0);
-    clNormal3D_SetScale(body, 0, 0.0f, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetScale(hand, 0, 0.0f, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetScale(effect, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(body, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     scene = new clACamera(pool + 0x630);
     ((clACamera *)scene)->Start();
     spinA = ResolveJointByName(body, pool + 0x688);
@@ -2415,13 +2404,13 @@ BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
         fireball->jobj = ResolveJointByName(anims[1], pool + 0x850);
         fireball->angle = BossKoopa_Init_data_806CF570;
     }
-    clNormal3D_SetScale(anims[0], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[0], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[1], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(anims[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[1], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[2], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(anims[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[2], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[3], 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(anims[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[3], 0.0f, 15.0f, 40.0f);
 }
 
@@ -2510,7 +2499,7 @@ void clCGameKPCoin::Draw() { /* 0x80130B5C size:0x1D0 */
             Object_SetJObjPositionVec(self->jobj, self->particles[i].pos);
             Object_SetJObjRotationY(self->jobj, 0.017453289f * self->particles[i].rotY);
             Object_SetJObjScaleXYZ(self->jobj, 1.2f, 1.2f, 1.2f);
-            Object_SetColorAlphaOnly(self->jobj, 0, self->particles[i].alpha);
+            Object_SetColorAlphaOnly(self->jobj, self->particles[i].alpha, 0);
             Object_RenderJObjEx(self->jobj, LinkedNode_GetField10_OrFallback(self->jobj, 0), 7);
             node = LinkedNode_GetField10_OrFallback(self->jobj, 0);
             Object_RenderJObjEx(self->jobj, node == 0 ? 0 : ((CoinJObj *)node)->next, 7);
@@ -2519,7 +2508,7 @@ void clCGameKPCoin::Draw() { /* 0x80130B5C size:0x1D0 */
                 scale = 2.0f - t;
                 Object_SetJObjPositionVec(self->trailJobj, self->particles[i].trail[j].pos);
                 Object_SetJObjScaleXYZ(self->trailJobj, scale, scale, scale);
-                Object_SetColorAlphaOnly(self->trailJobj, 0, (1.0f - t) * self->particles[i].alpha);
+                Object_SetColorAlphaOnly(self->trailJobj, (1.0f - t) * self->particles[i].alpha, 0);
                 Object_RenderJObjTree(self->trailJobj, 7);
             }
         }
@@ -2535,7 +2524,7 @@ static inline unsigned char CoinTrail_Spawn(CoinTrail *tr, float angle, float he
     angle = 360.0f * angle;
     tr->pos[0] = 5.0f * LUT_Sin12Bit(angle);
     tr->pos[1] = 10.0f * height;
-    tr->pos[2] = 5.0f * fn_80186960(angle);
+    tr->pos[2] = 5.0f * LUT_CosineDeg(angle);
     return 1;
 }
 
@@ -2601,7 +2590,7 @@ clCGameKPCoin::~clCGameKPCoin() { /* 0x80130FDC size:0x80 */
 #define self ((CGameCoin *)this)
 clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete self->particles;
-    fn_80169C44();
+    DestroyRumbleController();
     if (g_weatherSystem != 0) {
         fn_8016C634(g_weatherSystem, 1);
         g_weatherSystem = 0;
@@ -2629,7 +2618,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     CoinShellSet_Delete(self->shellSet);
     BossKoopa_Delete(self->koopa);
     fn_8016DFAC(self->m70, 1);
-    fn_8016EFA8(self->m74, 1);
+    __dt__7DemoVfxFv(self->m74, 1);
     DefeatDemo_Delete(self->defeatDemo);
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

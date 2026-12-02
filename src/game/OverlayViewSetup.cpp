@@ -1,4 +1,4 @@
-/* Overlay projection and camera setup (fn_801F6588).
+/* Overlay projection and camera setup (OverlayView_Setup).
  * Owns the view rectangle, rotation and matrix .bss pool at
  * 0x80679698..0x806796F0, addressed from one section base.
  * The indexed rotation assignment retains the local snapshot; subsequent
@@ -40,7 +40,7 @@ extern "C" void C_MTXLookAt(float [3][4],const float *,const float *,const float
 extern "C" void GXLoadPosMtxImm(float [3][4],int);
 extern "C" void GXSetCurrentMtx(int);
 #pragma exceptions on
-extern "C" void fn_801F6588(unsigned int mode) {
+extern "C" void OverlayView_Setup(unsigned int mode) {
     float projection[4][4];
     GXSetCullMode(2);
     GXSetViewport(lbl_806DA6C0,lbl_806DA6C0,lbl_806DA6B0,lbl_806DA6B4,lbl_806DA6C0,lbl_806DA6C4);

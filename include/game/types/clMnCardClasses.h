@@ -4,7 +4,7 @@
 
 struct clYTaskInterface {
     virtual ~clYTaskInterface();
-    int id, field08, field0C;
+    int id, wait, finishState;
 };
 struct clMnTaskInterface : clYTaskInterface {
     clMnTaskInterface(int);
@@ -20,6 +20,8 @@ struct clMnCardT0Interface : clMnTaskInterface {
     int state, subState, timer, cursor;
     clMnCardT0Interface(int);
 };
+/* Defined in clMnCardT0Interface.cpp. */
+extern const int lbl_806D19C8;
 struct clMnCardErr : clMnTaskInterface {
     virtual ~clMnCardErr();
     virtual void Finish();

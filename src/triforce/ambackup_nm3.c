@@ -1,6 +1,6 @@
 #include <triforce/ambackup_private.h>
 
-s32 fn_80288BCC(BackupConfig* cfg) {
+s32 BackupInit(BackupConfig* cfg) {
     BackupEntry* e;
     const BackupInfo* info;
     u32 alignment;
@@ -8,12 +8,12 @@ s32 fn_80288BCC(BackupConfig* cfg) {
 
     memset(&ambackup_nm1_bss_80690DE0, 0, 0x3C);
     OSInitSemaphore(&ambackup_nm1_bss_80690DE0.sem, 1);
-    if (!fn_80294E30(0, 2)) {
+    if (!AmSys_ExiAcquire(0, 2)) {
         return 1;
     }
     if (cfg == NULL) {
         for (chan = 0; chan < 1; chan++) {
-            if (fn_802889AC(chan)) {
+            if (BackupLoadHeader(chan)) {
                 return 1;
             }
         }

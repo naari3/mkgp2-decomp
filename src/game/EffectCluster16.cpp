@@ -27,14 +27,14 @@ struct ClusterEffect {
 };
 extern "C" {
 ClusterEffect *DrawEffect_SpawnDirect(void (*)(ClusterEffect *));
-void fn_800AF4F8(ClusterEffect *);
+void DrawEffect_NoopUpdate(ClusterEffect *);
 void DrawEffect_Free(ClusterEffect *);
 void VfxSlot_BindResourceEx(void *,int,int);
 void Vec3_Copy(ClusterVec *,const ClusterVec *);
 void Vec3_Subtract_DestFirst(ClusterVec *,const ClusterVec *,const ClusterVec *);
 void Vec3_Add_DestFirst(ClusterVec *,const ClusterVec *,const ClusterVec *);
 float Vec3_Magnitude_Wrapper(const ClusterVec *);
-void Vec3_Scale(ClusterVec *,const ClusterVec *,float);
+void Vec3_Scale(float, ClusterVec *, const ClusterVec *);
 #ifdef __MWERKS__
 void VfxSlot_SetPositionFromVec(void *,ClusterVec);
 #else
@@ -43,8 +43,8 @@ extern void VfxSlot_SetPositionFromVec(void *, ClusterVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, ClusterVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *,float);
-void VfxSlot_SetScaleUniform(void *,float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 float Rand_RangeFloat(float,float);
 void Effect_Cluster16_Update(ClusterEffect *effect) {
     int i;
@@ -54,7 +54,7 @@ void Effect_Cluster16_Update(ClusterEffect *effect) {
     switch(effect->state) {
     case 0:
         for(int spawn=0;spawn<16;++spawn) {
-            group->children[spawn]=DrawEffect_SpawnDirect(fn_800AF4F8);
+            group->children[spawn]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if(group->children[spawn]) {
                 switch(effect->variant) {
                 case 0: VfxSlot_BindResourceEx(group->children[spawn]->slot,0x8A,0); break;
@@ -84,12 +84,12 @@ void Effect_Cluster16_Update(ClusterEffect *effect) {
                 float magnitude=Vec3_Magnitude_Wrapper(&delta);
                 float limit=10.0f*((1.0f+ordinal)*(effect->scale*group->growth));
                 if(limit<magnitude) {
-                    Vec3_Scale(&delta,&delta,1.0f/limit);
+                    Vec3_Scale(1.0f/limit, &delta, &delta);
                     Vec3_Add_DestFirst(&group->children[i]->position,&effect->position,&delta);
                 }
                 VfxSlot_SetPositionFromVec(group->children[i]->slot,group->children[i]->position);
                 if(effect->variant==2 || effect->variant==3)
-                    VfxSlot_SetRotationZ(group->children[i]->slot,0.017453288659453392f*Rand_RangeFloat(-180.0f,180.0f));
+                    VfxSlot_SetRotationZ(0.017453288659453392f*Rand_RangeFloat(-180.0f,180.0f), group->children[i]->slot);
                 float scale=0.9f*((16.0f-(ordinal-8.0f))/16.0f)+0.1f;
                 if(1.0f<scale) scale=1.0f;
                 switch(effect->variant) {
@@ -99,7 +99,7 @@ void Effect_Cluster16_Update(ClusterEffect *effect) {
                 case 3: scale*=1.3f; break;
                 }
                 group->children[i]->scale=scale*effect->scale;
-                VfxSlot_SetScaleUniform(group->children[i]->slot,group->children[i]->scale);
+                VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
                 float alpha=0.8f*((16.0f-ordinal)/16.0f)+0.2f;
                 switch(effect->variant) {
                 case 2: break;

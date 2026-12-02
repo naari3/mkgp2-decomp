@@ -19,52 +19,52 @@ extern const float lbl_806D28F8;
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x800579D8 size:0x28 */
-void TornadoEffect_SetColorY(void *e, float y) {
-    TE_S32(e, 0xD4) = 1;
-    TE_F(e, 0xE0) = lbl_806D28CC;
-    TE_F(e, 0xE4) = y;
-    TE_F(e, 0xE8) = lbl_806D28CC;
-    TE_F(e, 0xEC) = lbl_806D28CC;
-    TE_F(e, 0xF0) = y;
-    TE_F(e, 0xF4) = lbl_806D28CC;
+void TornadoEffect_SetColorY(TornadoEffect *e, float y) {
+    e->scaleMode = 1;
+    e->targetScale.x = lbl_806D28CC;
+    e->targetScale.y = y;
+    e->targetScale.z = lbl_806D28CC;
+    e->scale.x = lbl_806D28CC;
+    e->scale.y = y;
+    e->scale.z = lbl_806D28CC;
 }
 
 /* 0x80057A00 size:0x8 */
-float TornadoEffect_GetField114(void *e) {
-    return TE_F(e, 0x114);
+float TornadoEffect_GetField114(TornadoEffect *e) {
+    return e->spinAngle;
 }
 
 /* 0x80057A08 size:0x10 */
-void TornadoEffect_SetField114(void *e, float v) {
-    TE_F(e, 0x118) = TE_F(e, 0x114);
-    TE_F(e, 0x114) = v;
+void TornadoEffect_SetField114(TornadoEffect *e, float v) {
+    e->previousSpinAngle = e->spinAngle;
+    e->spinAngle = v;
 }
 
 /* 0x80057A18 size:0x34 */
-void TornadoEffect_TriggerWheelScaleAnim(void *e, float v) {
-    TE_S32(e, 0x104) = 1;
-    TE_F(e, 0x108) = v;
-    if (TE_F(e, 0x108) > TE_F(e, 0x10C)) {
-        TE_F(e, 0x110) = lbl_806D28D0;
+void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *e, float v) {
+    e->wheelScaleMode = 1;
+    e->targetWheelScale = v;
+    if (e->targetWheelScale > e->wheelScale) {
+        e->wheelScaleStep = lbl_806D28D0;
     } else {
-        TE_F(e, 0x110) = lbl_806D28F8;
+        e->wheelScaleStep = lbl_806D28F8;
     }
 }
 
 /* 0x80057A4C size:0x40 */
-void TornadoEffect_SetColorRGBLerp(void *e, float r, float g, float b, unsigned char now) {
+void TornadoEffect_SetColorRGBLerp(TornadoEffect *e, float r, float g, float b, unsigned char now) {
     if (now == 1) {
-        TE_F(e, 0xEC) = r;
-        TE_F(e, 0xF0) = g;
-        TE_F(e, 0xF4) = b;
-        TE_F(e, 0xE0) = r;
-        TE_F(e, 0xE4) = g;
-        TE_F(e, 0xE8) = b;
+        e->scale.x = r;
+        e->scale.y = g;
+        e->scale.z = b;
+        e->targetScale.x = r;
+        e->targetScale.y = g;
+        e->targetScale.z = b;
     } else {
-        TE_S32(e, 0xD4) = 3;
-        TE_F(e, 0xE0) = r;
-        TE_F(e, 0xE4) = g;
-        TE_F(e, 0xE8) = b;
+        e->scaleMode = 3;
+        e->targetScale.x = r;
+        e->targetScale.y = g;
+        e->targetScale.z = b;
     }
 }
 

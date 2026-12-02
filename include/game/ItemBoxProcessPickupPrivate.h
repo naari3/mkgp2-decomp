@@ -5,17 +5,19 @@
 typedef struct PickupSlot { int uses; int itemId; } PickupSlot;
 typedef struct PickupState {
     PickupSlot slots[10];
-    int field50;
+    int pad_50;
     int slot, lastSlot, result;
     unsigned char spinning, active, pad62[2];
-    int timer, field68, state, queuedItem, field74;
+    int timer, pad_68, state, queuedItem, pad_74;
     void *hud;
     unsigned char playSE, pad7d[3];
     int cooldown;
     unsigned char visible;
 } PickupState;
 extern int g_gameMode, lbl_806CF110;
-extern unsigned char g_isCommHost, lbl_80598A60[0x4a];
+extern unsigned char g_isCommHost;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern int ItemBox_ProcessPickup_data_803F9D10[39];
 extern void *CarObject_GetRenderObj(void *);
 extern int KartMovement_GetCurrentItemId(void *);
@@ -30,6 +32,6 @@ extern void fn_8023E324(void *, int);
 extern void fn_8023E154(void *);
 extern void fn_8023E1E4(void *, int, int);
 extern void KartItem_PlaySE_0x09(void *);
-extern void fn_8016C394(int);
+extern void SoundMgr_Stop(int);
 extern void SoundMgr_PlaySE(int);
 #endif

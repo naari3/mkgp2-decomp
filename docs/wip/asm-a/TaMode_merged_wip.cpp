@@ -490,7 +490,7 @@ extern "C" const unsigned int lbl_80321FB0[92] = {
     0x2D2D2D2D, 0x0A000000,
 };
 
-/* RTTI base record and the TaMode vtable (0x8040F0A4..0x8040F0C4). */
+/* RTTI base record and the TaMode __vt__9clCGameKP (0x8040F0A4..0x8040F0C4). */
 struct TaDtorScene;
 extern "C" {
 extern char GameModeBase_RTTI_806CF1A0[];
@@ -500,7 +500,7 @@ void BtMode_RenderFrame(void);
 TaDtorScene *TaMode_Dtor(TaDtorScene *self, short flag);
 }
 extern "C" void *sdata_806CEFE0_data_8040F0A4[3] = {GameModeBase_RTTI_806CF1A0, 0, 0};
-extern "C" void *TaMode_vtable_8040F0B0[5] = {TaMode_RTTI_806CF1A8, 0, (void *)TaMode_Dtor, (void *)TaMode_FrameUpdate, (void *)BtMode_RenderFrame};
+extern "C" void *__vt__16clGameTimeAttack[5] = {TaMode_RTTI_806CF1A8, 0, (void *)TaMode_Dtor, (void *)TaMode_FrameUpdate, (void *)BtMode_RenderFrame};
 
 /* ==== TaMode_Dtor (0x800A38F8) ==== */
 #define g_carObjects (*(TaDtorCar *(*)[4])&g_carObjects)
@@ -538,7 +538,7 @@ struct HsdRefObj {
 };
 
 struct TaDtorScene {
-    void *vtable;
+    void *__vt__9clCGameKP;
     void *lakitu;          /* 0x04 */
     void *jyugemuFlag;     /* 0x08 */
     void *jyugemuReverse;  /* 0x0C */
@@ -556,7 +556,7 @@ struct TaDtorScene {
 };
 
 extern "C" {
-extern char GameModeBase_vtable_8040E76C[];
+extern char __vt__11clGameWorld[];
 extern void *g_weatherSystem;
 extern void *g_itemSelects[];
 extern void *TaMode_FrameUpdate_bss_806D13A4;
@@ -565,7 +565,7 @@ extern void *g_taSound;
 extern Deletable *g_courseData;
 extern void *g_raceCamera;
 
-void fn_801B6B94(void);
+void VoiceSystem_Shutdown(void);
 void fn_8016C634(void *p, int flag);
 void SetActiveCamera(int index, struct RaceCamera *cam);
 void fn_8020AF08(void *p, int flag);
@@ -628,7 +628,7 @@ extern "C" TaDtorScene *TaMode_Dtor(TaDtorScene *self, short flag)
     const char *log = (const char *)TaMode_FrameUpdate_rodata_80321980;
 
     if (self != 0) {
-        self->vtable = TaMode_vtable_8040F0B0;
+        self->__vt__9clCGameKP = __vt__16clGameTimeAttack;
         if (g_weatherSystem != 0) {
             fn_8016C634(g_weatherSystem, 1);
             g_weatherSystem = 0;
@@ -692,7 +692,7 @@ extern "C" TaDtorScene *TaMode_Dtor(TaDtorScene *self, short flag)
         clRom_PurgeAll();
         SetCourseScene3D(0);
         if (self != 0) {
-            self->vtable = GameModeBase_vtable_8040E76C;
+            self->__vt__9clCGameKP = __vt__11clGameWorld;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);

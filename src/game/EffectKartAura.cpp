@@ -42,13 +42,13 @@ void VfxSlot_BindResourceEx(void*, unsigned char, int);
 void Vec3_Subtract_DestFirst(AuraVec*, const AuraVec*, const AuraVec*);
 void Vec3_Add_DestFirst(AuraVec*, const AuraVec*, const AuraVec*);
 void Vec3_Copy(AuraVec*, const AuraVec*);
-void Vec3_Scale(AuraVec*, const AuraVec*, float);
+void Vec3_Scale(float, AuraVec*, const AuraVec*);
 void* KartDriver_GetKartRootMtx(void*);
 void Mtx44_GetTranslation_RowMajor(AuraVec*, const void*);
 void DrawEffect_Free(AuraEffect*);
 AuraEffect* DrawEffect_SpawnDirect(void (*)(AuraEffect*));
 void VfxSlot_SetPositionFromVec(void*, const AuraVec*);
-void VfxSlot_SetScaleUniform(void*, float);
+void VfxSlot_SetScaleUniform(float, void*);
 
 void Effect_KartAuraChild_Update(AuraEffect* effect);
 #ifndef AURA_PARENT_ONLY
@@ -72,7 +72,7 @@ void Effect_KartAuraChild_Update(AuraEffect* effect) {
             DrawEffect_Free(effect);
             break;
         }
-        Vec3_Scale(&effect->velocity, &effect->velocity, lbl_806D546C);
+        Vec3_Scale(lbl_806D546C, &effect->velocity, &effect->velocity);
         effect->velocity.y = lbl_806D5420;
         effect->scale += lbl_806D5454;
         if (effect->payload.child.kart) {
@@ -86,7 +86,7 @@ void Effect_KartAuraChild_Update(AuraEffect* effect) {
         Vec3_Add_DestFirst(&effect->position, &effect->position, &effect->velocity);
         AuraVec position = effect->position;
         VfxSlot_SetPositionFromVec(effect->slot, &position);
-        VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+        VfxSlot_SetScaleUniform(effect->scale, effect->slot);
         break;
     }
 }

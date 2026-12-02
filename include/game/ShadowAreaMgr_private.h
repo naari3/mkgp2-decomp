@@ -82,14 +82,8 @@ extern int ShadowAreaEntry_ComputeEdgeNormals(ShadowAreaEntry *self, ShadowAreaS
 }
 #endif
 
+#include "game/types/teSingleton.h"
 class clShadowManager;
-extern "C" clShadowManager *g_shadowAreaMgr;
-
-/* The singleton base of the original (RTTI name "teSingleton<clShadowManager>"). */
-template <class T> struct teSingleton {
-    teSingleton() { g_shadowAreaMgr = (T *)this; }
-    virtual ~teSingleton();
-};
 
 /* clShadowManager: up to 0x40 convex shadow volumes of the course. */
 class clShadowManager : public teSingleton<clShadowManager> {

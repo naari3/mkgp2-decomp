@@ -82,8 +82,8 @@ static inline void RequestSelf(Normal3D *self) {
     }
 }
 static inline int HasDObj(JObj *node) { if (node->flags & 0x4020) return 0; return 1; }
-extern "C" int clNormal3D_SetScale(Normal3D *self, Normal3D *source,
-    float frame, float x, float y, float z)
+extern "C" int clNormal3D_SetScale(Normal3D *self, float frame,
+    Normal3D *source, float x, float y, float z)
 {
     if (self->root == 0) return 0;
     self->changed = 1;

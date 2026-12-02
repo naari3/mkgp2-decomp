@@ -21,16 +21,16 @@ extern unsigned char lbl_806D12E2;
 extern void *lbl_806D10A0;
 void *GetInputManager();
 FinishInput *InputMgr_GetPlayer(void *, int);
-void fn_8011FAB8();
-unsigned char fn_8019FE78(Sprite *);
-FinishStatus *fn_801DAEC0();
+void SpriteHandle_DrawAllLayersThunk2();
+unsigned char SpriteAnim_IsPlaying(Sprite *);
+FinishStatus *PcbLink_GetInstance();
 void SetKartVariant(int);
-void fn_8020F220();
+void CardSession_Reset();
 void RankLog_Reset(void *);
-void fn_80121210();
-void fn_8012094C();
+void SpriteHandle_ResetAll();
+void ResEntry_ReleaseAll();
 void clRom_PurgeAll();
-void fn_801A0B70(int);
+void SpriteSystem_End(int);
 void *StrPcb_GetInstance();
 void StrPcb_WaitForState1(void *);
 void SetSyncTarget(int);
@@ -40,7 +40,6 @@ signed char GetDisplayBufferIndex();
 void *GetDisplayContext(int);
 void *memset(void *, int, unsigned long);
 }
-void clGameOver::Destroy() { delete this; }
 
 clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     SetSyncTarget(0x34);
@@ -48,8 +47,8 @@ clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     ProcessSystemTick(0);
     PlayStats_EndPlaySession();
     ProcessSystemTick(0);
-    fn_801DAEC0()->SetActive(1);
-    fn_801DAEC0()->SetMode(0);
+    PcbLink_GetInstance()->SetActive(1);
+    PcbLink_GetInstance()->SetMode(0);
     if (GetInput()) {
         InputState *input = GetInput();
         input->enabled = 0;
@@ -88,18 +87,18 @@ clGameOver::~clGameOver() {
     if (sprite) delete sprite;
     SetKartVariant(0);
     g_gameMode = 0;
-    fn_8020F220();
+    CardSession_Reset();
     if (SINGLETON_INSTANCE(lbl_806D10A0))
         RankLog_Reset(SINGLETON_INSTANCE(lbl_806D10A0));
     lbl_806D09C8 = -1;
     lbl_806D1ACC = 0;
     SpriteHandle_Destroy(handle);
-    fn_80121210();
-    fn_8012094C();
+    SpriteHandle_ResetAll();
+    ResEntry_ReleaseAll();
     clRom_PurgeAll();
-    fn_801A0B70(0);
+    SpriteSystem_End(0);
     StrPcb_WaitForState1(StrPcb_GetInstance());
-    fn_801DAEC0()->SetActive(0);
+    PcbLink_GetInstance()->SetActive(0);
 }
 
 void clGameOver::Update() {
@@ -110,7 +109,7 @@ void clGameOver::Update() {
     if (!input->Pressed(0x2000) && !(input->Axis() >= lbl_806DB9A8)) pressed = 0;
     switch (state) {
     case 0:
-        if (!fn_8019FE78(sprite)) { state = 1; timer = 0; }
+        if (!SpriteAnim_IsPlaying(sprite)) { state = 1; timer = 0; }
         if (pressed) {
             state = 2;
             timer = 0;
@@ -122,7 +121,7 @@ void clGameOver::Update() {
             timer = 0;
             state = 2;
             SpriteHandle_SetActiveFlag(handle, 1);
-            fn_801DAEC0()->SetActive(0);
+            PcbLink_GetInstance()->SetActive(0);
         }
         break;
     case 2:
@@ -140,5 +139,5 @@ void clGameOver::Update() {
 }
 
 void clGameOver::Draw() {
-    if (done != 1) { fn_801A0004(sprite); fn_8011FAB8(); }
+    if (done != 1) { SpriteAnim_Draw(sprite); SpriteHandle_DrawAllLayersThunk2(); }
 }

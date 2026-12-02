@@ -7,7 +7,7 @@
  * compiled with -inline deferred: the definitions are in reverse address
  * order. It owns .rodata 0x80378078..0x803780C8, .data 0x80495E80..0x80495EA8
  * and .sdata 0x806CFC30..0x806CFC40; the compiler emits the class name,
- * RTTI, base list and vtable.
+ * RTTI, base list and __vt__9clCGameKP.
  */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/HSD_JObj.h"

@@ -3,7 +3,7 @@
  * cabinet slot (was TeamIconRow). Update reads each slot's state from the
  * PCB sync table and switches the icon's sprite keys.
  *
- * One unit with its class data: base list and vtable in .data, the RTTI
+ * One unit with its class data: base list and __vt__9clCGameKP in .data, the RTTI
  * names in .rodata after lbl_803C53C0, the typeinfos in .sdata. The base
  * clCSPartsInerface is keyed in clCSPartsPedal.cpp.
  */
@@ -12,6 +12,8 @@
 struct AnimObj {
     int x0;
     int layer;
+    int pad_8;
+    float x, y;
 };
 
 struct SpriteAnim {
@@ -27,10 +29,10 @@ unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetCharIdByte(int slot);
 void SpriteAnimParamBlock_SetKey(SpriteAnim *s, int key, int value);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnim *s, int key, int value);
-void fn_8019FF6C(AnimObj *o, int loop);
-void fn_801A0004(AnimObj *o);
+void SpriteAnim_SetFlag(AnimObj *o, int loop);
+void SpriteAnim_Draw(AnimObj *o);
 void Sprite_AdvanceAnim(AnimObj *o, float step);
-void fn_80120A08(int res);
+void ReleaseResource(int res);
 int GetDisplayBufferIndex(void);
 }
 
@@ -51,7 +53,7 @@ struct TeamIcon {
         }
         anim = new SpriteAnim(0xC9);
         SpriteAnimParamBlock_SetAnimParamCached(anim, 0x1567, s + 0x1567);
-        fn_8019FF6C(anim->obj, 1);
+        SpriteAnim_SetFlag(anim->obj, 1);
         if (isMe == 1) {
             SpriteAnimParamBlock_SetAnimParamCached(anim, 0x156D, s + 0x1571);
         } else {
@@ -109,7 +111,7 @@ void clCSPartsContPlayerBT::SetLayer(int layer) {
 
 void clCSPartsContPlayerBT::Draw() {
     for (int i = 0; i < 4; i++) {
-        fn_801A0004(icons[i]->anim->obj);
+        SpriteAnim_Draw(icons[i]->anim->obj);
     }
 }
 
@@ -205,14 +207,14 @@ clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
             icons[i] = 0;
         }
     }
-    fn_80120A08(0x157B);
-    fn_80120A08(0x1579);
-    fn_80120A08(0x157A);
-    fn_80120A08(0x156C);
-    fn_80120A08(0x156B);
-    fn_80120A08(0x1567);
-    fn_80120A08(0x156D);
-    fn_80120A08(0x1575);
+    ReleaseResource(0x157B);
+    ReleaseResource(0x1579);
+    ReleaseResource(0x157A);
+    ReleaseResource(0x156C);
+    ReleaseResource(0x156B);
+    ReleaseResource(0x1567);
+    ReleaseResource(0x156D);
+    ReleaseResource(0x1575);
 }
 
 clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
@@ -240,7 +242,7 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     for (int i = 0; i < 4; i++) {
         icons[i] = new TeamIcon(i);
         AnimObj *o = icons[i]->anim->obj;
-        *(float *)((char *)o + 0xC) = 143.0f * i + 105.0f;
-        *(float *)((char *)o + 0x10) = 387.0f;
+        o->x = 143.0f * i + 105.0f;
+        o->y = 387.0f;
     }
 }

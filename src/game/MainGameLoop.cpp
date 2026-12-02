@@ -6,7 +6,8 @@ unsigned int OSGetTick();
 void Profiler_RecordFrame(int, float);
 extern const float lbl_806D2280;
 extern unsigned char lbl_806D1191;
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 void MetricsTable_ResetAll();
 void Sci2Card_PollAndAdvanceState();
 void Frame_Begin();
@@ -31,9 +32,9 @@ unsigned char StrPcb_HasError(void *);
 unsigned char StrPcb_GetCommErrorFlag(void *);
 void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
-void fn_80218B5C(CreditHud *);
-void fn_8011F994(int);
-void fn_801A1280();
+void CreditHud_Draw(CreditHud *);
+void SpriteHandle_DrawSingleLayer(int);
+void SprSlot_ClearAll();
 void Game_Shutdown();
 }
 class FrameInput {
@@ -104,7 +105,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 ScopedTimer draw(2);
                 Profiler_ResetWriteIndex();
             }
-            if (lbl_80598A60[0x2a]) {
+            if (lbl_80598A60.debugDisplay) {
                 FrameInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
                 int change = 0;
                 if (input->Pressed(0x40) == 1) change = -1;
@@ -120,16 +121,16 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
         }
     }
     if (error == 1) {
-        fn_80121210();
+        SpriteHandle_ResetAll();
         CreditHud *hud = new CreditHud(0);
         do {
             Frame_Begin();
             if (lbl_806D1191) DrawLinkErrorOverlay();
             else CardTaskWelcome_DrawStatus(REG_ARGS1(0)); /* the callee ignores its parameter */
             hud->Update();
-            fn_80218B5C(hud);
-            for (int i = 0; i < 8; ++i) fn_8011F994(i);
-            fn_801A1280();
+            CreditHud_Draw(hud);
+            for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);
+            SprSlot_ClearAll();
             SpriteHandlePool_GC();
             Frame_PostDraw_BackupBuffer();
             if (lbl_806D1191) {

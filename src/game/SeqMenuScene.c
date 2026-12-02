@@ -21,7 +21,7 @@ struct clMenu : clJobRunner {
 
 void operator delete(void *) throw();
 
-/* Input player object: virtual button-state query at vtable +0x20. */
+/* Input player object: virtual button-state query at __vt__9clCGameKP +0x20. */
 struct InputObject {
     virtual unsigned char vf08();
     virtual unsigned char vf0c();
@@ -39,7 +39,7 @@ extern void OverlayText(int, int, int, const char *, ...);
 extern InputObject **GetInputManager(void);
 extern InputObject *InputMgr_GetPlayer(InputObject **mgr, unsigned int playerIdx);
 extern void GameMode_BaseInit(void *self);
-extern void *dtor_8002CDF4(void *self, short flag);
+extern void *__dt__11clJobRunnerFv(void *self, short flag);
 extern void MemoryManager_TimedFree(void *);
 
 

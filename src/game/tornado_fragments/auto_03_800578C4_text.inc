@@ -12,36 +12,36 @@
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x800578C4 size:0x10 */
-void TornadoEffect_SetMatrixRow0_5c(void *e, float x, float y, float z) {
-    TE_F(e, 0x5C) = x;
-    TE_F(e, 0x60) = y;
-    TE_F(e, 0x64) = z;
+void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *e, float x, float y, float z) {
+    e->matrixRow.x = x;
+    e->matrixRow.y = y;
+    e->matrixRow.z = z;
 }
 
 /* 0x800578D4 size:0x8 */
-void TornadoEffect_SetFieldAc(void *e, float v) {
-    TE_F(e, 0xAC) = v;
+void TornadoEffect_SetFieldAc(TornadoEffect *e, float v) {
+    e->steer = v;
 }
 
 /* 0x800578DC size:0x84: copies a 4x4 matrix to e+0x1C. The pointer-to-const
  * source gets its own alias set (GC/2.6), so each load runs one ahead of the
  * previous store. */
-void TornadoEffect_SetMatrix1c(float *e, const float *m) {
-    e[7] = m[0];
-    e[8] = m[1];
-    e[9] = m[2];
-    e[10] = m[3];
-    e[11] = m[4];
-    e[12] = m[5];
-    e[13] = m[6];
-    e[14] = m[7];
-    e[15] = m[8];
-    e[16] = m[9];
-    e[17] = m[10];
-    e[18] = m[11];
-    e[19] = m[12];
-    e[20] = m[13];
-    e[21] = m[14];
-    e[22] = m[15];
+void TornadoEffect_SetMatrix1c(TornadoEffect *e, const float *m) {
+    e->modelMatrix[0] = m[0];
+    e->modelMatrix[1] = m[1];
+    e->modelMatrix[2] = m[2];
+    e->modelMatrix[3] = m[3];
+    e->modelMatrix[4] = m[4];
+    e->modelMatrix[5] = m[5];
+    e->modelMatrix[6] = m[6];
+    e->modelMatrix[7] = m[7];
+    e->modelMatrix[8] = m[8];
+    e->modelMatrix[9] = m[9];
+    e->modelMatrix[10] = m[10];
+    e->modelMatrix[11] = m[11];
+    e->modelMatrix[12] = m[12];
+    e->modelMatrix[13] = m[13];
+    e->modelMatrix[14] = m[14];
+    e->modelMatrix[15] = m[15];
 }
 

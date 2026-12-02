@@ -2,8 +2,8 @@
 #define GAME_TYPES_CLCRSDISP_H
 #include "game/types/clCDispInterface.h"
 /*
- * 0x80218F40..0x80219FF4: course minimap HUD (vtable clCrsDisp_vtable_804EDC2C, base
- * lbl_804EDB28 shared with the start countdown in anon_8021550C.cpp).
+ * 0x80218F40..0x80219FF4: course minimap HUD (__vt__9clCGameKP clCrsDisp_vtable_804EDC2C, base
+ * __vt__16clCDispInterface shared with the start countdown in anon_8021550C.cpp).
  *
  * sprites[0] is the course map, [1] the blinking own-kart ring, [2] the
  * own-kart marker and [3..10] the other karts in path order.
@@ -53,17 +53,17 @@ extern int g_gameMode;
 extern int g_cupId;
 extern int g_longRoundFlag;
 void PreloadResource(int res);
-void fn_80120A08(int res);
-void fn_801208E0(int res, float *w, float *h);
+void ReleaseResource(int res);
+void SpriteHandle_GetResourceSize(int res, float *w, float *h);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char a);
 void SpriteLayer_SetResource(int sprite, int res);
-void fn_8011F804(int sprite, float x, float y);
-void fn_8011F744(int sprite, float sx, float sy);
-void fn_8011F7AC(int sprite, float s);
+void SpriteHandle_SetPos(int sprite, float x, float y);
+void SpriteHandle_SetScale(int sprite, float sx, float sy);
+void SpriteHandle_SetRot(int sprite, float s);
 int GetDisplayBufferIndex(void);
 PathEntry *PathManager_GetEntrySubStruct(PathManager *pm, int i);
 float *KartDriver_GetKartRootMtx(KartObj *kart);
@@ -112,7 +112,7 @@ struct clCrsDisp : clCDispInterface {
         y = lbl_803C4BF8[m][1];
         scale = lbl_806DAF44;
         float w, h;
-        fn_801208E0(resId, &w, &h);
+        SpriteHandle_GetResourceSize(resId, &w, &h);
     }
 };
 

@@ -49,7 +49,7 @@ struct HeldContext {
     unsigned char pad40[0xC];
     HeldEffect *effect;
     unsigned char pad50[0x2C];
-    unsigned int field7C;
+    unsigned int homing;
     unsigned char pad80[0x18];
     HeldKart *owner, *target;
     signed char command;
@@ -61,9 +61,9 @@ extern int g_ccClass;
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(HeldSprite *, int);
 void SpriteSlot_SetAnimFrameAndApplyScale(HeldSprite *, int, float);
 void SpriteSlot_SetScale(HeldSprite *, float);
-void GabyouItem_BuildLocalTransformFromHandJoint(HeldItem *, int, float, float, float);
+void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, HeldItem *, int);
 unsigned char FinalLapCoinJump_CheckActiveForObject(HeldKart *);
-void Item_InitLaunchFromKart(HeldItem *, const Vec3 *, float, float);
+void Item_InitLaunchFromKart(float, float, HeldItem *, const Vec3 *);
 void *KartDriver_GetJointByIdx(HeldKart *, int);
 void *KartDriver_GetKartRootMtx(HeldKart *);
 void Mtx44_GetTranslation_RowMajor(Vec3 *, const void *);
@@ -101,12 +101,12 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(Vec3 *a0, HeldKart *a
 float Vec3_ToYaw(const Vec3 *);
 void GetSpawnPosition(Vec3 *, float, float, float);
 int Item_CheckWallCollision(HeldItem *, void *, void *);
-int Item_AdvanceProjectileSimple(HeldItem *, float *, float, float);
+int Item_AdvanceProjectileSimple(float, float, HeldItem *, float *);
 int KartCharacterParam_GetIdentityIndex(HeldKart *);
 float KartFxParam_GetConst1p5(HeldKart *);
 void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-void Vec3_Scale(Vec3 *, const Vec3 *, float);
+void Vec3_Scale(float, Vec3 *, const Vec3 *);
 float Vec3_HorizontalYawTo(const Vec3 *, const Vec3 *);
 float BuildOrientationFromYaw(float);
 float AngleStepTowards_Shortest(float, float, float);
@@ -148,13 +148,13 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
         case 1:
             switch (item->type) {
             case 0x2E:
-                GabyouItem_BuildLocalTransformFromHandJoint(item, 1, 0.0f, -0.26179934f, 1.0f); break;
+                GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1); break;
             case 0x2F:
-                GabyouItem_BuildLocalTransformFromHandJoint(item, 1, 0.0f, -0.26179934f, 1.0f); break;
+                GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1); break;
             case 0x30:
-                GabyouItem_BuildLocalTransformFromHandJoint(item, 1, 0.0f, 2.8797927f, 0.6f); break;
+                GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1); break;
             case 0x31:
-                GabyouItem_BuildLocalTransformFromHandJoint(item, 1, 0.0f, 2.8797927f, 0.6f); break;
+                GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1); break;
             }
             if (FinalLapCoinJump_CheckActiveForObject(context->owner)) item->active = 0;
             else item->active = 1;
@@ -165,7 +165,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
                 item->lifetime = 1.0f;
                 if (item->type == 0x31 && context->effect) context->effect->held = 0;
-                Item_InitLaunchFromKart(item, &context->offset, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->offset);
                 ++item->phase;
                 item->subphase = 0;
                 break;
@@ -227,7 +227,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
             return;
         case 3: {
             fn_801B158C(context->owner, ItemTracker_GetTargetKart(item));
-            context->field7C = 0;
+            context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             item->rotation.y = Vec3_ToYaw(&item->velocity);
             ItemTracker_SetTrackPhase(item, 0);
@@ -255,7 +255,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
             Recover(item, 7);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(item, &context->progress, 7.0f, 7.0f)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &context->progress)) {
             ItemTracker_ReleaseLock(item);
             item->trackPhase = 0;
             Recover(item, 9);
@@ -314,7 +314,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
             float ownerScale = KartFxParam_GetConst1p5(context->owner);
             targetPosition.y = ownerScale * radius + targetPosition.y;
             Vec3 scaledOffset;
-            Vec3_Scale(&scaledOffset, &context->offset, 1.0f - context->progress);
+            Vec3_Scale(1.0f - context->progress, &scaledOffset, &context->offset);
             Vec3_Add_DestFirst(&item->position, &targetPosition, &scaledOffset);
             float targetValue;
             float progress;

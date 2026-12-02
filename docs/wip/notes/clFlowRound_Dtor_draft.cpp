@@ -49,8 +49,8 @@ void SetScreenBrightness(float);
 void Sprite_Destroy(void *, int);
 void MemoryManager_TimedFree(void *);
 void fn_80120A08(int);
-void fn_801A1678(void);
-void dtor_801BA14C(void *, int);
+void SpriteSystem_ReleaseResources(void);
+void __dt__13clFlowProcessFv(void *, int);
 }
 
 static inline InputState *input_state(void) {
@@ -97,8 +97,8 @@ extern "C" clFlowRound *clFlowRound_Dtor(clFlowRound *self, short flags) {
         for (i = 0; i < 4; i++) {
             Sprite_Destroy(self->slots[i].sprite, 1);
         }
-        fn_801A1678();
-        dtor_801BA14C(self, 0);
+        SpriteSystem_ReleaseResources();
+        __dt__13clFlowProcessFv(self, 0);
         if (flags > 0) {
             MemoryManager_TimedFree(self);
         }

@@ -5,10 +5,10 @@ struct HandleAnimResource { char pad[0x1c]; short *params; };
 struct HandleSpriteView { char pad[0x28]; HandleAnimResource *res; };
 extern "C" {
 void Sprite_SetAnimParam(AnimSprite *, short, short);
-void fn_801A0500(AnimSprite *);
+void SpriteAnim_Release(AnimSprite *);
 void Sprite_Destroy(AnimSprite *, int);
 void MemoryManager_TimedFree(void *);
-void fn_8019FF6C(AnimSprite *, int);
+void SpriteAnim_SetFlag(AnimSprite *, int);
 }
 struct SpriteAnimHandle {
     AnimSprite *sprite;
@@ -46,7 +46,7 @@ struct SpriteAnimHandle {
                     params[i] = keys[i];
                 }
             }
-            fn_801A0500(sprite);
+            SpriteAnim_Release(sprite);
         }
     }
 };

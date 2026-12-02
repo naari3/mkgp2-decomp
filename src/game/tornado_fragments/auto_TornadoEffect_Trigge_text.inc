@@ -18,9 +18,9 @@
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x800576D8 size:0x44 */
-void TornadoEffect_TriggerFlagD2WithTimer(void *e) {
+void TornadoEffect_TriggerFlagD2WithTimer(TornadoEffect *e) {
     DrawEffect_SetByte10C(TE_PTR(e, 0x10), 0);
-    TE_U8(e, 0xD2) = 1;
-    TE_S32(e, 0x13C) = 15;
+    e->warpTransit = 1;
+    e->warpFrames = 15;
 }
 

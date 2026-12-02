@@ -17,21 +17,21 @@ extern "C" {
 extern DustCurve Effect_DustBurst4_Update_data_8041A398[4];
 extern unsigned char lbl_805DF3D0[0x98];
 extern const float lbl_806D5400, lbl_806D540C, lbl_806D5424, lbl_806D549C, lbl_806D54A0;
-void fn_800AF4F8(void *);
+void DrawEffect_NoopUpdate(void *);
 DustEffect *DrawEffect_SpawnDirect(void (*)(void *));
 void DrawEffect_Free(DustEffect *);
 void VfxSlot_BindResourceEx(void *, int, int);
 void Vec3_Copy(DustVec *, const DustVec *);
 void Vec3_Subtract_DestFirst(DustVec *, const DustVec *, const DustVec *);
 float Vec3_Magnitude_Wrapper(const DustVec *);
-void Vec3_Scale(DustVec *, const DustVec *, float);
+void Vec3_Scale(float, DustVec *, const DustVec *);
 void Vec3_Add_DestFirst(DustVec *, const DustVec *, const DustVec *);
 void VfxSlot_SetPositionFromVec(void *, const DustVec *);
 /* The slot API takes a pointer; this value adapter owns the caller copy. */
 static inline void SetPosition(void *slot, DustVec position) {
     VfxSlot_SetPositionFromVec(slot, &position);
 }
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 
 static inline void ApplyDustStage(DustEffect **slot, const float *row, float phase) {
     if (row[0] <= phase && phase < row[1]) {
@@ -58,12 +58,12 @@ static inline void UpdateChild(DustEffect *self, DustGroup *group, DustVec &delt
             Vec3_Subtract_DestFirst(&delta, globalPosition, &self->position);
             float magnitude = Vec3_Magnitude_Wrapper(&delta);
             if (magnitude != lbl_806D5400) {
-                Vec3_Scale(&delta, &delta, lbl_806D5424 / magnitude);
+                Vec3_Scale(lbl_806D5424 / magnitude, &delta, &delta);
                 Vec3_Add_DestFirst(&group->children[i]->position, &self->position, &delta);
             }
         }
         SetPosition(group->children[i]->slot, group->children[i]->position);
-        VfxSlot_SetScaleUniform(group->children[i]->slot, group->children[i]->scale);
+        VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
     }
 }
 
@@ -74,7 +74,7 @@ void Effect_DustBurst4_Update(DustEffect *self) {
     switch (self->state) {
     case 0: {
         for (i=0; i<4; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
                 switch (i) {
                 case 0: VfxSlot_BindResourceEx(group->children[i]->slot,0x69,0); break;

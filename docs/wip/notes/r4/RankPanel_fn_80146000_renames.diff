@@ -10,33 +10,33 @@ index 5a87a7f..d27ac75 100644
 -    "extabindex_fn_80146000": "@eti_80025268",
      "extab_fn_801460D0": "@etb_8000DE54",
      "extabindex_fn_801460D0": "@eti_80025274",
-     "__ct__21clCSPartsResultRecordFv": "fn_801458B4",
+     "__ct__21clCSPartsResultRecordFv": "__ct__18clCSPartsTARankingFv",
 @@ -5505,7 +5503,14 @@
      "__dt__7ResCtrlFv": "dtor_80082960",
      "__ct__5TweenFv": "fn_801458A4",
-     "__vt__9PanelItem": "lbl_8048EF34",
--    "__vt__9PanelIcon": "lbl_8048EF20"
-+    "__vt__9PanelIcon": "lbl_8048EF20",
-+    "__vt__9exception": "lbl_803F5710",
-+    "__vt__11logic_error": "lbl_803F5700",
-+    "__vt__12out_of_range": "lbl_8048EF68",
-+    "__dt__12out_of_rangeFv": "fn_801460D0",
+     "__vt__9PanelItem": "__vt__Q210nsMenuUtil10clMenuNode",
+-    "__vt__9PanelIcon": "__vt__Q210nsMenuUtil12clSpriteNode"
++    "__vt__9PanelIcon": "__vt__Q210nsMenuUtil12clSpriteNode",
++    "__vt__9exception": "__vt__Q23std9exception",
++    "__vt__11logic_error": "__vt__Q23std11logic_error",
++    "__vt__12out_of_range": "__vt__Q23std12out_of_range",
++    "__dt__12out_of_rangeFv": "__dt__Q23std12out_of_rangeFv",
 +    "__dt__6ExcStrFv": "dtor_80038E30",
-+    "__dt__9exceptionFv": "dtor_80038DD4",
++    "__dt__9exceptionFv": "__dt__Q23std9exceptionFv",
 +    "@627": "lbl_80361E60"
    },
-   "src/game/RankPanelBase_801461B0.cpp": {
+   "src/game/clCSPartsWindowArrow.cpp": {
      "extab_fn_801461B0": "@etb_8000DE6C",
 diff --git a/tools/extab_user_renames.json b/tools/extab_user_renames.json
 index 8d0abe2..d27ac75 100644
 --- a/tools/extab_user_renames.json
 +++ b/tools/extab_user_renames.json
 @@ -5508,7 +5508,7 @@
-     "__vt__11logic_error": "lbl_803F5700",
-     "__vt__12out_of_range": "lbl_8048EF68",
-     "__dt__12out_of_rangeFv": "fn_801460D0",
+     "__vt__11logic_error": "__vt__Q23std11logic_error",
+     "__vt__12out_of_range": "__vt__Q23std12out_of_range",
+     "__dt__12out_of_rangeFv": "__dt__Q23std12out_of_rangeFv",
 -    "__dt__9ExcStrRefFv": "dtor_80038E30",
 +    "__dt__6ExcStrFv": "dtor_80038E30",
-     "__dt__9exceptionFv": "dtor_80038DD4",
+     "__dt__9exceptionFv": "__dt__Q23std9exceptionFv",
      "@627": "lbl_80361E60"
    },

@@ -22,8 +22,8 @@ extern const float lbl_806D28CC;
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x800577FC size:0x60 */
-void TornadoEffect_SetScalePairB0BC(void *e, float a, float b) {
-    TE_F(e, 0xB0) = Saturate_Double(a, lbl_806D28C8, lbl_806D28CC);
-    TE_F(e, 0xBC) = Saturate_Double(b, lbl_806D28C8, lbl_806D28CC);
+void TornadoEffect_SetScalePairB0BC(TornadoEffect *e, float a, float b) {
+    e->initialTireStrength = Saturate_Double(a, lbl_806D28C8, lbl_806D28CC);
+    e->tireRate = Saturate_Double(b, lbl_806D28C8, lbl_806D28CC);
 }
 

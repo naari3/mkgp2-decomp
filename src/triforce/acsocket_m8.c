@@ -44,7 +44,7 @@ static inline s32 ReadResponse(s32 s) {
             lenOff = k->lenOff;
             if (addr != NULL) {
                 base = k->bufAddr + State.bufOff;
-                fn_8028D5E8(base, Buf, State.bufSize);
+                Net_DevRead(base, Buf, State.bufSize);
                 n = 0x10;
                 *len = BSWAP32(*(u32*)(Buf + lenOff - base));
                 if (*len >= 0x10) {
@@ -65,7 +65,7 @@ static inline s32 ReadResponse(s32 s) {
             lenOff = k->lenOff;
             if (addr != NULL) {
                 base = k->bufAddr + State.bufOff;
-                fn_8028D5E8(base, Buf, State.bufSize);
+                Net_DevRead(base, Buf, State.bufSize);
                 n = 0x10;
                 *len = BSWAP32(*(u32*)(Buf + lenOff - base));
                 if (*len >= 0x10) {

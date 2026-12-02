@@ -4,7 +4,7 @@
 #include "game/types/clSceneInterface.h"
 struct SelectPanel { char prefix[0x1c]; float x,y; void SetPos(float a,float b) { x=a; y=b; } };
 struct SelectBadge {
-    int mode; int field4; float x,y; char tail[0x10];
+    int mode; int pad_4; float x,y; char tail[0x10];
     SelectBadge();
     void SetPos(float a,float b) { x=a; y=b; }
 };
@@ -19,12 +19,12 @@ struct clCSSceneCardBrowse : clSceneInterface {
     unsigned char active; char pad9[3];
     int state; float timer; int mode; int nextPage;
     unsigned char flag1c,flag1d; char pad1e[2];
-    PlayerDataRecord *player;
+    PlayerData *player;
     SelectDriver *driver; int resource;
     void *panel; SelectPanel *panel2;
     SelectBadge *badge; SelectPrompt *prompt; SelectItem *item,*extraItem;
-    float f44; int character; unsigned char card; char pad4d[3];
-    float f50,f54; unsigned char track; char pad59[3];
+    float f44; int character; unsigned char camera; char pad4d[3];
+    float f50,f54; unsigned char volume; char pad59[3];
     float f5c; int count,first,kind; char pad6c[12];
     unsigned short valueA,valueB; signed char hundredsA,tensA; unsigned char onesA;
     signed char hundredsB,tensB; unsigned char onesB; char pad82[2];

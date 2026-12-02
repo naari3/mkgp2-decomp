@@ -5,9 +5,9 @@
 /*
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
  *
- *   FlowRoot (vtable lbl_8048ECF8, inline dtor)
- *     FlowTask (ctor fn_80204448, dtor dtor_802043EC, vtable FlowTask_vtable_804EC424)
- *       FlowScene (ctor fn_801FD41C, dtor dtor_801FD32C, vtable FlowScene_vtable_804EC098)
+ *   FlowRoot (__vt__9clCGameKP __vt__16clYTaskInterface, inline dtor)
+ *     FlowTask (ctor __ct__17clMnTaskInterfaceFi, dtor __dt__17clMnTaskInterfaceFv, __vt__9clCGameKP __vt__17clMnTaskInterface)
+ *       FlowScene (ctor fn_801FD41C, dtor dtor_801FD32C, __vt__9clCGameKP FlowScene_vtable_804EC098)
  *
  * Every class carries an undefined `_key` virtual so CW never emits the
  * vtables here; the vptr stores resolve to the real lbl_* tables through
@@ -46,9 +46,9 @@ template <class T> struct VHolder {
 struct FlowRoot {
     virtual void _key();
     int id;
-    int field08;
-    int field0C;
-    FlowRoot(int id_) : id(id_), field08(0), field0C(0) {}
+    int wait;
+    int finishState;
+    FlowRoot(int id_) : id(id_), wait(0), finishState(0) {}
     ~FlowRoot() {}
 };
 
@@ -59,16 +59,19 @@ struct FlowTask : FlowRoot {
     virtual void Update();
     virtual void Draw();
     bool CanUpdate() {
-        if (field08 > 0) {
+        if (wait > 0) {
             return 0;
         }
-        return field0C <= 0;
+        return finishState <= 0;
     }
 };
 
 /* 0x230-byte text manager (ctor fn_80149214, dtor dtor_800869D0). */
 struct TextManager {
-    char pad000[0x18];
+    float x, y;          /* TexMgr_SetPos */
+    float cursorX;
+    float scaleX, scaleY;  /* TexMgr_SetScale */
+    float angle;         /* TexMgr_SetAngle */
     int visible;
     char pad01C[4];
     unsigned int color;
@@ -81,9 +84,9 @@ struct TextManager {
 extern "C" {
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-void fn_801F93EC(TextManager *tm, float x, float y);
-void fn_801F8FCC(TextManager *tm, int mode);
-void fn_801F8E90(TextManager *tm);
+void TexMgr_SetPos(TextManager *tm, float x, float y);
+void TexMgr_SetAlign(TextManager *tm, int mode);
+void TexMgr_ApplyAlign(TextManager *tm);
 void CreditMgr_SetActiveSlot(int slot);
 int CreditMgr_GetCoinCount(int slot, int mode);
 }
@@ -139,9 +142,9 @@ struct SceneListImpl : FlowSceneList {
 };
 
 extern "C" {
-FlowTask *fn_801F4DC0(FlowSceneList *list, int id);
-void fn_801F4DF0(FlowSceneList *list, FlowTask *task, int mode);
-void fn_801F4D3C(FlowSceneList *list);
+FlowTask *MnTaskManager_Find(FlowSceneList *list, int id);
+void MnTaskManager_Add(FlowSceneList *list, FlowTask *task, int mode);
+void MnTaskManager_KillAll(FlowSceneList *list);
 }
 
 /* Fade helper owned by FlowScene+0x14 (dtor dtor_801F2724). */
@@ -162,7 +165,7 @@ struct FlowFader {
 
 extern "C" const float lbl_806DA880;
 
-/* Fade helper variant with three floats (vtable lbl_80419DE0). */
+/* Fade helper variant with three floats (__vt__9clCGameKP __vt__14clFloatCounter). */
 struct FlowFaderF : FlowFader {
     float x;
     float y;
@@ -174,8 +177,8 @@ struct FlowFaderF : FlowFader {
     FlowFaderF() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
 #endif
     virtual void _key2();
-    float Value();                       /* fn_8020A6CC */
-    void Set(float from, float to, short dur); /* fn_8020A734 */
+    float Value();                       /* Tween_GetValue */
+    void Set(float from, float to, short dur); /* Tween_Set */
 };
 
 struct FlowFaderI : FlowFader {
@@ -183,13 +186,13 @@ struct FlowFaderI : FlowFader {
     int y;
     int z;
 #ifdef GAME_FLOWFADERI_CTOR_OUT_OF_LINE
-    FlowFaderI();                        /* fn_80218B28 */
+    FlowFaderI();                        /* FlowFaderI_ctor */
 #else
     FlowFaderI() : x(0), y(0), z(0) {}
 #endif
     virtual void _key2();
-    int Value();                         /* fn_8020A788 */
-    void Set(int from, int to, short dur); /* fn_8020A7CC */
+    int Value();                         /* TweenI_GetValue */
+    void Set(int from, int to, short dur); /* TweenI_Set */
 };
 
 struct FlowScene : FlowTask {
@@ -206,9 +209,9 @@ struct FlowScene : FlowTask {
 
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int pad_4, mode, textMode;
     unsigned char flag, pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
     bool flipY;

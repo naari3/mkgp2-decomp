@@ -27,11 +27,11 @@ clFRnkDisp::clFRnkDisp(int layer_)
 
 clFRnkDisp::~clFRnkDisp() {
     if (other) { delete other; other = 0; }
-    /* The child vtable is owned elsewhere; deletion uses its virtual root view. */
+    /* The child __vt__9clCGameKP is owned elsewhere; deletion uses its virtual root view. */
     if (child) { delete (VObject *)child; child = 0; }
 }
 
-extern "C" clFRnkDisp *fn_8023BB6C(int layer) {
+extern "C" clFRnkDisp *clFRnkDisp_Create(int layer) {
     return new clFRnkDisp(layer);
 }
 
@@ -106,7 +106,7 @@ void clFRnkDisp::Update() {
         other->x = x;
         other->y = y;
         this->other->scale = lbl_806DB990;
-        fn_80230ED8(this->other, 1);
+        Update__12clFaceEffectFUc(this->other, 1);
     }
     this->scale.p->Step();
     if (this->scale.p->Done()) {
@@ -120,7 +120,7 @@ void clFRnkDisp::Update() {
 
 void clFRnkDisp::Draw() {
     if (this->phase < 5) {
-        if (this->other) fn_80230ED4(this->other, 1);
+        if (this->other) Dummy__12clFaceEffectFv(this->other, 1);
     }
 }
 

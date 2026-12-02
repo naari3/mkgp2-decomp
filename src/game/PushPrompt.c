@@ -25,8 +25,8 @@ extern "C" void *__va_arg(va_list v_list, int type);
 #endif
 
 extern "C" {
-extern char lbl_8048EB44[];
-extern char PushPrompt_vtable_8048ED34[];
+extern char __vt__17clCSPartsInerface[];
+extern char __vt__18clCSPartsMsgWindow[];
 extern const TextBuf PushPrompt_rodata_803607A8 = { {0} };
 extern const float lbl_806D7998, lbl_806D799C, lbl_806D79A0, lbl_806D79A4;
 extern const float lbl_806D79A8, lbl_806D79AC, lbl_806D79B0, lbl_806D79B4;
@@ -36,30 +36,16 @@ extern const float lbl_806D79D8, lbl_806D79DC, lbl_806D79E0, lbl_806D79E4;
 extern const float lbl_806D79E8, lbl_806D79EC, lbl_806D79F0, lbl_806D79F4;
 extern const float lbl_806D79F8, lbl_806D79FC, lbl_806D7A00, lbl_806D7A04;
 extern const float lbl_806D7A08, lbl_806D7A0C, lbl_806D7A10;
-#ifdef __MWERKS__
-extern void fn_8016918C(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_8016918C(void *, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a) { fn_8016918C((void *)obj, id, x, y, sx, sy, r, g, b, a, flag); }
-#define fn_8016918C fn_8016918C_Reordered
-#endif
-#ifdef __MWERKS__
-extern void fn_80169334(void *obj, int id, int flag, float x, float y, float sx, float sy, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80169334(void *, int, float, float, float, float, float, int);
-static inline void fn_80169334_Reordered(void *obj, int id, int flag, float x, float y, float sx, float sy, float a) { fn_80169334((void *)obj, id, x, y, sx, sy, a, flag); }
-#define fn_80169334 fn_80169334_Reordered
-#endif
-extern void fn_801681E8(void *obj, const char *text, float x, float y, float sx, float sy, float r, float g, float b, float a, ...);
+extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
+extern void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
+extern void Draw2D_TextF1ScaledRGBA(void *obj, const char *text, float x, float y, float sx, float sy, float r, float g, float b, float a, ...);
 extern int vsprintf(char *buf, const char *fmt, va_list args);
 extern void fn_80167440(void *p);
 extern void fn_801673A8(void *p);
 extern void fn_801674AC(void *p);
 extern void fn_801675A4(void *p);
 extern void fn_801676AC(void *p, int flag);
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 }
 
@@ -94,12 +80,12 @@ clCSPartsMsgWindow::clCSPartsMsgWindow() {
 }
 
 clCSPartsMsgWindow::~clCSPartsMsgWindow() {
-    fn_80120A08(0x57F);
+    ReleaseResource(0x57F);
     fn_801676AC(anim, 1);
 }
 
 void clCSPartsMsgWindow::Put(int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a) {
-    fn_8016918C((void *)obj, id, flag, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade);
+    Draw2D_SpriteScaledRGBA((void *)obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, id, flag);
 }
 
 void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...) {
@@ -107,7 +93,7 @@ void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, floa
     TextBuf buf = PushPrompt_rodata_803607A8;
     va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
-    fn_801681E8((void *)obj, buf.c, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade);
+    Draw2D_TextF1ScaledRGBA((void *)obj, buf.c, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade);
 }
 
 void clCSPartsMsgWindow::Update()
@@ -205,7 +191,7 @@ void clCSPartsMsgWindow::Update()
 
 void clCSPartsMsgWindow::Draw() {
     if (state != 3) {
-        fn_80169334((void *)obj, 0x57F, 0, px, py, sx, sy, fade);
+        Draw2D_SpriteScaledAlpha((void *)obj, px, py, sx, sy, fade, 0x57F, 0);
         m20();
         fn_801675A4(anim);
     }

@@ -124,7 +124,7 @@ extern void VfxSlot_SetPositionFromVec(void*, Vec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void*a0, Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void*,float);
+void VfxSlot_SetScaleUniform(float, void*);
 void Vec3_Add_DestFirst(Vec*,const Vec*,const Vec*);
 void DrawEffect_Free(Effect*);
 void CelebPop17_Update(Effect *e) {
@@ -159,7 +159,7 @@ void CelebPop17_Update(Effect *e) {
         }
         Vec3_Add_DestFirst(&e->pos,&e->pos,&e->velocity);
         VfxSlot_SetPositionFromVec(e->slot,e->pos);
-        VfxSlot_SetScaleUniform(e->slot,lbl_806D505C*e->scale);
+        VfxSlot_SetScaleUniform(lbl_806D505C*e->scale, e->slot);
         if(e->timer) --e->timer;
         if(!e->timer) DrawEffect_Free(e);
         break;

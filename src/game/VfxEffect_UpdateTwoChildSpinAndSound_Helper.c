@@ -1,6 +1,6 @@
 /* Update two orbiting children and maintain their positional sound. */
 #include "game/DrawEffectAccess.h"
-#include "game/types/DrawEffect.h"
+#include "game/DrawEffectSpin.h"
 
 extern double sin(double);
 extern int SoundMgr_CountActiveSEInstances(int sound);
@@ -10,11 +10,6 @@ extern int SoundMgr_CountActiveSEInstances(int sound);
 extern void SoundMgr_PlaySE_Positional(int sound, const Vec *position, int channel);
 extern void SoundMgr_PlaySE_WithChannel(int sound, const Vec *position, int channel);
 
-#define CHILD (*(unsigned char **)(cursor + 0x10))
-#define CF(o) (*(float *)(CHILD + (o)))
-#define ANGLE (*(float *)(state + 0x84))
-#define CHANNEL (*(signed char *)(state + 0xC4))
-
 #pragma use_lmw_stmw on
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self,
                                                 const Vec *position,
@@ -22,50 +17,53 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self,
 {
     if (self != 0) {
         unsigned char *cursor;
-        unsigned char *state = (unsigned char *)self + 0xCC;
+        unsigned char *state = DRAW_EFFECT_SPIN_WORK(self);
+        float *angle = DrawEffectSpin_Angles(state);
+        signed char *channel = DrawEffectSpin_SoundChannel(state);
         int i;
         float childScale;
         Vec3_Copy(&self->pos, position);
-        ANGLE = BuildOrientationFromYaw(0.26179933547973633f + ANGLE);
+        *angle = BuildOrientationFromYaw(0.26179933547973633f + *angle);
         childScale = 0.2f * scale;
-        for (i = 0, cursor = state; i < 2; i++, cursor += 4) {
-            if (CHILD != 0) {
-                Vec3_Copy(V_(CHILD, 0x8C), position);
-                CF(0x8C) += Rand_RangeFloat(-0.5f, 0.5f);
-                CF(0x90) += Rand_RangeFloat(-0.5f, 0.5f);
-                CF(0x94) += Rand_RangeFloat(-0.5f, 0.5f);
+        for (i = 0, cursor = state; i < 2; i++, cursor += sizeof(self->children[0])) {
+            DrawEffect **child = DrawEffectSpin_Children(cursor);
+            if (*child != 0) {
+                Vec3_Copy(&(*child)->pos, position);
+                (*child)->pos.x += Rand_RangeFloat(-0.5f, 0.5f);
+                (*child)->pos.y += Rand_RangeFloat(-0.5f, 0.5f);
+                (*child)->pos.z += Rand_RangeFloat(-0.5f, 0.5f);
                 if (i != 0) {
-                    CF(0xA0) = ANGLE;
+                    (*child)->rot.z = *angle;
                 } else {
-                    CF(0xA0) = -ANGLE;
+                    (*child)->rot.z = -*angle;
                 }
-                CF(0xB0) = childScale;
+                (*child)->scale = childScale;
                 if (i != 0) {
-                    float pulse = (float)sin(ANGLE);
-                    CF(0xB0) *= 0.2f * pulse + 1.0f;
+                    float pulse = (float)sin(*angle);
+                    (*child)->scale *= 0.2f * pulse + 1.0f;
                 } else {
-                    float pulse = (float)sin(BuildOrientationFromYaw(1.570796012878418f + ANGLE));
-                    CF(0xB0) *= 0.2f * pulse + 1.0f;
+                    float pulse = (float)sin(BuildOrientationFromYaw(1.570796012878418f + *angle));
+                    (*child)->scale *= 0.2f * pulse + 1.0f;
                 }
-                CF(0x2C) = alpha;
+                (*child)->slot.alpha = alpha;
                 {
-                    Vec pos = *V_(CHILD, 0x8C);
-                    VfxSlot_SetPositionFromVec(SLOT(CHILD), &pos);
+                    Vec pos = (*child)->pos;
+                    VfxSlot_SetPositionFromVec(&(*child)->slot, &pos);
                 }
-                VfxSlot_SetRotationZ(SLOT(CHILD), CF(0xA0));
-                VfxSlot_SetScaleUniform(SLOT(CHILD), CF(0xB0));
-                *(unsigned char *)(CHILD + 0x28) = 1;
+                VfxSlot_SetRotationZ((*child)->rot.z, &(*child)->slot);
+                VfxSlot_SetScaleUniform((*child)->scale, &(*child)->slot);
+                (*child)->slot.visible = 1;
             }
         }
-        if (CHANNEL < 0) {
-            CHANNEL = SoundMgr_CountActiveSEInstances(0xBA);
-            if (CHANNEL >= 0) {
+        if (*channel < 0) {
+            *channel = SoundMgr_CountActiveSEInstances(0xBA);
+            if (*channel >= 0) {
                 Vec pos = self->pos;
-                SoundMgr_PlaySE_Positional(0xBA, &pos, CHANNEL);
+                SoundMgr_PlaySE_Positional(0xBA, &pos, *channel);
             }
         } else {
             Vec pos = self->pos;
-            SoundMgr_PlaySE_WithChannel(0xBA, &pos, CHANNEL);
+            SoundMgr_PlaySE_WithChannel(0xBA, &pos, *channel);
         }
     }
 }

@@ -47,9 +47,9 @@ struct EffectSlot {
 extern "C" {
 extern const SlotDesc Scene_80172844_rodata_8036E8D4[4];
 extern const char *Scene_801734B0_data_806CFAC8[2];
-void fn_801F7344(EffectObj *, EffectSlot *);
-void fn_801F7198(EffectObj *, EffectSlot *, int);
-void fn_801F6D58(EffectSlot *, const SlotDesc *, int, int);
+void G2DSprite_Init(EffectObj *, EffectSlot *);
+void G2DSprite_SelectTexture(EffectObj *, EffectSlot *, int);
+void SpriteTex_SetRect(EffectSlot *, const SlotDesc *, int, int);
 }
 
 struct SharedEffect {
@@ -66,9 +66,9 @@ struct SharedEffect {
             int obj = Scene_80172844_rodata_8036E8D4[i].obj;
 
             if (objs[obj]) {
-                fn_801F7344(objs[obj], &slots[i]);
-                fn_801F7198(objs[obj], &slots[i], 0);
-                fn_801F6D58(&slots[i], &Scene_80172844_rodata_8036E8D4[i], 0, 0);
+                G2DSprite_Init(objs[obj], &slots[i]);
+                G2DSprite_SelectTexture(objs[obj], &slots[i], 0);
+                SpriteTex_SetRect(&slots[i], &Scene_80172844_rodata_8036E8D4[i], 0, 0);
             }
         }
     }
@@ -189,8 +189,8 @@ void *GetCourseScene3D(void);
 float *KartDriver_GetKartRootMtx(void *);
 void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float, float);
 float LUT_Sin12Bit(float);
-unsigned char fn_8016C360(int);
-void fn_8016C394(int);
+unsigned char SoundMgr_IsActive(int);
+void SoundMgr_Stop(int);
 void SoundMgr_PlaySE(int);
 }
 
@@ -323,11 +323,11 @@ void fn_801737F0(HomingMarker *self) {
     fn_80172948(self->ref);
     if (self->driver->sound) {
         if (state == 3) {
-            if (!fn_8016C360(0x6B)) {
+            if (!SoundMgr_IsActive(0x6B)) {
                 SoundMgr_PlaySE(0x6B);
             }
         } else {
-            fn_8016C394(0x6B);
+            SoundMgr_Stop(0x6B);
         }
     }
 }
@@ -350,7 +350,7 @@ void fn_80173BE8(HomingMarker *self) {
         self->ref->id = -1;
     }
     if (self->driver->sound) {
-        fn_8016C394(0x6B);
+        SoundMgr_Stop(0x6B);
     }
 }
 
@@ -371,7 +371,7 @@ int fn_80173C34(HomingMarker *self) {
 HomingMarker::~HomingMarker() {
     delete ref;
     ref = 0;
-    fn_8016C394(0x6B);
+    SoundMgr_Stop(0x6B);
 }
 
 HomingMarker::HomingMarker(Driver *driver) {

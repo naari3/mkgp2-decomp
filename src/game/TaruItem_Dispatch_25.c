@@ -19,14 +19,14 @@ extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
 extern void Item_DecayVelocityScalar(Item *, float);
 extern float BuildOrientationFromYaw(float);
 extern void GetSpawnPosition(Vec3 *, float, float, float);
-extern int Item_AdvanceTetherToJoint13(Item *, float *, float, float, float);
+extern int Item_AdvanceTetherToJoint13(float, float, float, Item *, float *);
 extern void ItemObject_DecrementCategoryBudget(Item *);
 extern void SpriteSlot_Container_Free(Item *);
 extern void Matrix4_Identity(float *);
-extern void Mtx44_Scale_Uniform(float *, float *, float);
-extern void Matrix4_PreMultiplyRotX(float *, float *, float);
-extern void Matrix4_PreMultiplyRotY(float *, float *, float);
-extern void Matrix4_PreMultiplyRotZ(float *, float *, float);
+extern void Mtx44_Scale_Uniform(float, float *, float *);
+extern void Matrix4_PreMultiplyRotX(float, float *, float *);
+extern void Matrix4_PreMultiplyRotY(float, float *, float *);
+extern void Matrix4_PreMultiplyRotZ(float, float *, float *);
 extern void Mtx44_Translate(float *, float *, Vec3 *);
 extern void DbgScene_CopyMatrix3x4Transpose(void *, float *);
 extern char lbl_8032F458[], lbl_8032F468[];
@@ -91,7 +91,7 @@ void TaruItem_Dispatch_25(Item *item)
                 break;
             case 1: break;
             }
-            if (Item_AdvanceTetherToJoint13(item, &state->height, state->lift, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
                 item->visible = 0;
                 item->phase = 3;
                 item->subphase = 0;
@@ -130,10 +130,10 @@ void TaruItem_Dispatch_25(Item *item)
     Vec3_Add_DestFirst(&item->pos, &item->pos, &item->velocity);
     if (state->render) {
         Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(matrix, matrix, item->param);
-        Matrix4_PreMultiplyRotX(matrix, matrix, item->rotation.x);
-        Matrix4_PreMultiplyRotZ(matrix, matrix, item->rotation.z);
-        Matrix4_PreMultiplyRotY(matrix, matrix, item->rotation.y);
+        Mtx44_Scale_Uniform(item->param, matrix, matrix);
+        Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
+        Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
+        Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
         translation = item->pos;
         Mtx44_Translate(matrix, matrix, &translation);
         DbgScene_CopyMatrix3x4Transpose((char *)item + 0x48, matrix);

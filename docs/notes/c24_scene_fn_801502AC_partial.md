@@ -17,18 +17,18 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
  extern void SceneModel_Init();
  void clNormal3D_Exec(void *o);
 @@ -1086,7 +1086,7 @@
- void fn_8014FEFC(TextPanelB *self);
- void fn_80150004(TextPanel *self);
- asm void fn_801500F4(void);
--asm void fn_801502AC(void);
-+void fn_801502AC(RaceScene *self, int part);
- unsigned char fn_80150924(unsigned char *o);
- RaceScene *fn_8015092C(RaceScene *self, short flag);
- void fn_80150BE4(VObj *p);
+ void Draw__14clCSPartsRogo2Fv(TextPanelB *self);
+ void Update__14clCSPartsRogo2Fv(TextPanel *self);
+ asm void __ct__14clCSPartsRogo2Fii(void);
+-asm void RaceScene_LoadModeModel(void);
++void RaceScene_LoadModeModel(RaceScene *self, int part);
+ unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o);
+ RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
+ void Release__15clCSPartsSales2Fv(VObj *p);
 @@ -1165,7 +1165,6 @@
  
  
- __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; unsigned int f15; void *f16; unsigned int f17; void *f18; unsigned int f19; unsigned int f20; void *f21; } extab_fn_801500F4 = { 0x300A0000, 0x00000060, 0x00050038, 0x00000094, 0x00000030, 0x000000D4, 0x00000038, 0x000000DC, 0x00090044, 0x00000120, 0x000C0038, 0x00000000, 0x0A80001A, (void *)&MemoryManager_TimedFree, 0x8680001D, 0x00000000, (void *)&dtor_801577D4, 0x0A80001C, (void *)&MemoryManager_Free, 0x8680001D, 0x00000000, (void *)&dtor_801577D4 };
+ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; unsigned int f15; void *f16; unsigned int f17; void *f18; unsigned int f19; unsigned int f20; void *f21; } extab_fn_801500F4 = { 0x300A0000, 0x00000060, 0x00050038, 0x00000094, 0x00000030, 0x000000D4, 0x00000038, 0x000000DC, 0x00090044, 0x00000120, 0x000C0038, 0x00000000, 0x0A80001A, (void *)&MemoryManager_TimedFree, 0x8680001D, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A80001C, (void *)&MemoryManager_Free, 0x8680001D, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv };
 -__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; void *f9; unsigned int f10; void *f11; unsigned int f12; void *f13; } extab_fn_801502AC = { 0x380A0000, 0x0000006C, 0x00000020, 0x00000198, 0x00000028, 0x000001C8, 0x00000030, 0x00000000, 0x8A800019, (void *)&MemoryManager_TimedFree, 0x8A80001A, (void *)&MemoryManager_TimedFree, 0x8A800019, (void *)&MemoryManager_TimedFree };
  
  
@@ -69,10 +69,10 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
 @@ -1236,9 +1261,6 @@
  
  __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801500F4 = {
-     (void *)&fn_801500F4, 0x000001B8, (void *)&extab_fn_801500F4
+     (void *)&__ct__14clCSPartsRogo2Fii, 0x000001B8, (void *)&extab_fn_801500F4
 -};
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801502AC = {
--    (void *)&fn_801502AC, 0x00000370, (void *)&extab_fn_801502AC
+-    (void *)&RaceScene_LoadModeModel, 0x00000370, (void *)&extab_fn_801502AC
  };
  
  
@@ -80,15 +80,15 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
      blr
  }
  
--extern "C" asm void fn_801502AC(void) { /* 0x801502AC size:0x370 */
+-extern "C" asm void RaceScene_LoadModeModel(void) { /* 0x801502AC size:0x370 */
 -    nofralloc
 -    stwu r1, -0x30(r1)
 -    mflr r0
--    lis r5, Scene_8014E0C4_rodata_80363D30@ha
+-    lis r5, clCSSceneAttract_rodata_80363D30@ha
 -    stw r0, 0x34(r1)
 -    mulli r0, r4, 0x18
 -    stmw r25, 0x14(r1)
--    addi r31, r5, Scene_8014E0C4_rodata_80363D30@l
+-    addi r31, r5, clCSSceneAttract_rodata_80363D30@l
 -    mr r27, r3
 -    addi r3, r31, 0x31c0
 -    add r29, r3, r0
@@ -109,9 +109,9 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
 -    beq fn_801502AC_L_80150334
 -    mr r4, r28
 -    bl Scene3D_Init
--    lis r3, lbl_80419EF8@ha
+-    lis r3, __vt__9clACamera@ha
 -    lfs f1, lbl_806D806C(r2)
--    addi r0, r3, lbl_80419EF8@l
+-    addi r0, r3, __vt__9clACamera@l
 -    lfs f0, lbl_806D8064(r2)
 -    stw r0, 0x0(r25)
 -    stfs f1, 0x3088(r25)
@@ -319,12 +319,12 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
 -    blr
 -}
 +#pragma use_lmw_stmw on
-+extern "C" void fn_801502AC(RaceScene *self, int part) {
-+    const CourseModeInfo *info = &Scene_8014E0C4_rodata_80366EF0[part];
++extern "C" void RaceScene_LoadModeModel(RaceScene *self, int part) {
++    const CourseModeInfo *info = &clCSSceneAttract_rodata_80366EF0[part];
 +    const char *name;
 +    SceneCacheAnimScene *cam;
 +    if (info->id == -1) return;
-+    name = ((const char *const *)&Scene_8014E0C4_rodata_80364368)[info->id];
++    name = ((const char *const *)&clCSSceneAttract_rodata_80364368)[info->id];
 +    if (self->objs[part] == 0) {
 +        self->objs[part] = (RaceCam *)new SceneCacheAnimScene(name);
 +        cam = (SceneCacheAnimScene *)self->objs[part];

@@ -8,16 +8,16 @@ target uses (see TIPS.md, "`addi rX, rBase, 0x0` from one big const table").
 
 | % | function | base label (section, size) | TU |
 | --- | --- | --- | --- |
-| 99.93 | fn_801F7604 | lbl_803BEDC0 (rodata, 0x20) | game/fn_801F7604 |
-| 97.44 | fn_801F894C | lbl_803BEDC0 (rodata, 0x20) | game/fn_801F894C |
+| 99.93 | G2DSprite_Draw | lbl_803BEDC0 (rodata, 0x20) | game/fn_801F7604 |
+| 97.44 | Setup__Q29nsG2DLoad6clTileFv | lbl_803BEDC0 (rodata, 0x20) | game/fn_801F894C |
 | 98.47 | fn_801913B0 | lbl_80495F20 (data, 0x18) | game/clsound/fn_801913B0 |
 | 98.22 | clFlowCourse_Init | clFlowCourse_data_8049B1E0 (data, 0x168) | game/clFlowCourse |
 | 98.13 | fn_801A4F38 | lbl_80496C38 (data, 0x1c) | game/sprite/fn_801A4F38 |
 | 96.91 | DrawEffect_ItemHitBurst_Spawn | DrawEffect_KartDustRing_Update_data_8041A4D0 (data, 0xc) | game/DrawEffect_ItemHitBurst_Spawn |
-| 96.33 | fn_8021ABFC | lbl_804EDC88 (data), lbl_803C4E60 (rodata) | game/anon_8021A7C8_nm1 |
+| 96.33 | __ct__16clCSOrgKartModelFiiUcUc | lbl_804EDC88 (data), lbl_803C4E60 (rodata) | game/anon_8021A7C8_nm1 |
 | 96.03 | Race_PerFrameTickAndAudio | g_voiceQueue (bss, 0x180) | game/RacePerFrame |
 | 94.45 | TaMode_Init | BATTLE (data, 0x64c) | game/TaMode_Init |
-| 93.74 | fn_801B9928 | lbl_80679280 (bss, 0xc) | game/fn_801B9928 |
+| 93.74 | __ct__6clFlowFv | lbl_80679280 (bss, 0xc) | game/fn_801B9928 |
 | 93.44 | CardCreate_Page | CardCreate_Page_data_803FBF80 (data, 0x98) | game/CardCreate_Page |
 | 92.45 | IsItemSelectAllowed | IsItemSelectAllowed_rodata_803DC378 (rodata, 0x1b8) | game/ItemSelectAllowed |
 | 92.40 | PCBComm_SendToAllPeers | PCBCheckRecv_bss_805A5EC0 (bss, 0x204) | game/PCBCommSendPeers |
@@ -28,7 +28,7 @@ target uses (see TIPS.md, "`addi rX, rBase, 0x0` from one big const table").
 | 90.00 | RaceFlow_ResetState_FullColdInit | SetCourseParams_bss_805AC600 (bss, 0xc0) | game/RaceFlow_ResetState_FullColdInit |
 | 89.32 | VoiceSystem_Init | g_voiceQueue (bss, 0x180) | game/VoiceSystem_Init |
 
-Some of these (fn_801F894C, fn_801913B0, fn_801A4F38, the g_voiceQueue users)
+Some of these (Setup__Q29nsG2DLoad6clTileFv, fn_801913B0, fn_801A4F38, the g_voiceQueue users)
 are already known to need TU merges, because the data belongs to a
 neighbouring TU. Nothing at >= 0x80240000 qualifies except amnet fn_8028D8CC
 (done, 4b7fe5f). Scanner: /tmp/claude-0/anchorscan.py (ephemeral). The method
@@ -51,5 +51,5 @@ is in this file's header.
   the anchor matches and the diff goes 598 -> 236 (a register swap is left). But the
   merge also needs SetCourseParams (stuck at ~95%, see gave_up) and 3 small Matching
   TUs in between. Parked. Scratch copy: docs/wip/asm-a/RaceFlow_in_SetCourseParams.c
-- TaMode_Init: needs BATTLE plus the vtable (BATTLE+0x658) owned in one TU together
+- TaMode_Init: needs BATTLE plus the __vt__9clCGameKP (BATTLE+0x658) owned in one TU together
   with TaMode_FrameUpdate (99.48%, register allocation) and TaMode_Dtor. Parked.

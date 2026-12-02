@@ -4,8 +4,8 @@
  * GameMode_DispatchSceneInit.c, CarObjects_FindByEventType.c,
  * RaceScene_PlayerSlots.c, CourseData_GetDefaultPathKey_Safe.c and
  * CourseData.c, in address order (normal mode). It owns the built-in light
- * GetCourseDataPtr() returns, the clGameMain vtable and the per-player slot
- * tables. kRaceParamsTable comes right after the vtable in .data, so it is
+ * GetCourseDataPtr() returns, the clGameMain __vt__9clCGameKP and the per-player slot
+ * tables. kRaceParamsTable comes right after the __vt__9clCGameKP in .data, so it is
  * not this unit's (RaceScene_RenderPass.cpp, the next unit, reads it). */
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -27,7 +27,7 @@ struct GMPlayerRecord;
 
 extern "C" {
 extern void CardRegister_Session_Tick(void);
-extern void fn_801A1280(void);
+extern void SprSlot_ClearAll(void);
 extern void RankLog_UpdatePerFrame(void *);
 extern void *lbl_806D10A0;
 extern int g_objCollChecker;
@@ -39,8 +39,8 @@ extern int g_cupId;
 extern int g_gameMode;
 extern int lbl_806D134C;
 extern int lbl_806D1350;
-extern void fn_8024F530(void);
-extern void fn_8024F588(void);
+extern void RoundResult_Destroy(void);
+extern void RoundResult_GetInstance(void);
 extern void *fn_80124DF8(void);
 extern void RankLog_InitStartRace(GMPlayerRecord *rec);
 extern void PlayerData_RefreshDerivedStats(GMPlayerRecord *rec);
@@ -126,7 +126,7 @@ int clGameMain::Update() {
         return 0;
     }
     CardRegister_Session_Tick();
-    fn_801A1280();
+    SprSlot_ClearAll();
     ret = scene->Update();
     dat = GetRankLog();
     if (dat != 0) {
@@ -159,8 +159,8 @@ clGameMain::~clGameMain() {
 extern "C" void *GameMode_DispatchSceneInit(void) {
     GMPlayerRecord *rec;
 
-    fn_8024F530();
-    fn_8024F588();
+    RoundResult_Destroy();
+    RoundResult_GetInstance();
     switch (g_cupId) {
     case 9:
     case 10:

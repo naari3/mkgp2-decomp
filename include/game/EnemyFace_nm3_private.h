@@ -1,4 +1,4 @@
-// TU-private constructor view; layouts follow fn_8022BBC8 and its EH actions.
+// TU-private constructor view; layouts follow __ct__11clEnemyFaceFPvi and its EH actions.
 // Kept separate from EnemyFace_private.h to preserve other TUs.
 
 #include "game/types/size_t.h"
@@ -101,8 +101,8 @@ struct clEFaceModel {
 
 extern "C" {
 extern int g_gameMode;
-unsigned char fn_80231644(int *, int *, int *, int, int);
-int fn_80231BD4(int, int, int);
+unsigned char FaceEffect_GetSlotRes(int *, int *, int *, int, int);
+int FaceEffect_GetNameRes(int, int, int);
 }
 
 struct clEFace3D {
@@ -120,8 +120,8 @@ struct clEFace3D {
         c = -1;
         a = -1;
         b = -1;
-        if (g_gameMode == 2 && !fn_80231644(&b, &a, &c, slot, k->course)) {
-            a = fn_80231BD4(6, k->course, 0);
+        if (g_gameMode == 2 && !FaceEffect_GetSlotRes(&b, &a, &c, slot, k->course)) {
+            a = FaceEffect_GetNameRes(6, k->course, 0);
         }
         model = new clEFaceModel(k, a, b, c);
     }
@@ -210,15 +210,15 @@ float HSD_CObjGetFar(void *cobj);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, Vec3c *pos);
 void CObj_ProjectPoint(void *cobj, float *x, float *y, float *w, float *z, float fx, float fy, float fz);
-void clNormal3D_SetScale(clNormal3D *m, int anim, float t, float a, float b, float c);
+void clNormal3D_SetScale(clNormal3D *m, float t, int anim, float a, float b, float c);
 void clDrawMan_AddSorted_DepthRange(void *man, void (*fn)(TireSprite *), TireSprite *obj, float x, float y, float z, float bias);
 unsigned char IsRaceStarted(void);
 const float *KartDriver_GetKartRootMtx(KartRender *k);
 void PreloadResource(int id);
 PathEntry *PathManager_GetEntrySubStruct(void *path, int idx);
 int GetDisplayBufferIndex(KartRender *k);
-unsigned char fn_80231644(int *b, int *a, int *c, int slot, int course);
-int fn_80231BD4(int kind, int course, int z);
+unsigned char FaceEffect_GetSlotRes(int *b, int *a, int *c, int slot, int course);
+int FaceEffect_GetNameRes(int kind, int course, int z);
 }
 
 extern const unsigned int EnemyFace_rodata_803DA278[258];

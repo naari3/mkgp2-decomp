@@ -4,7 +4,7 @@ C_REGION_BEGIN
  * 0x8014219C..0x8014388C: podium pose effect. A camera fly-in over a stage
  * model with up to six posed character models (PoseChar). Vtable
  * clCSPartsPlatform uses the canonical CSParts base. The compiler emits its
- * vtable (WinPose_vtable_8048EDE4), base list and RTTI. Two shared
+ * __vt__9clCGameKP (__vt__17clCSPartsPlatform), base list and RTTI. Two shared
  * prop models (s_propA/s_propB) are reference-counted across PoseChars and
  * have their matrices copied from character joints each frame.
  */
@@ -78,7 +78,7 @@ extern void Object_SetField8_AndDirty(void *model, float frame);
 extern void Object_JObjUpdate_be4(void *model, int flags);
 extern void clNormal3D_Exec(void *model);
 extern void clNormal3D_SetFlags(void *model, unsigned int set, unsigned int clear);
-extern void clNormal3D_SetScale(void *model, int a, float b, float c, float d, float e);
+extern void clNormal3D_SetScale(void *model, float b, int a, float c, float d, float e);
 extern void LObjList_ApplyForCObj(SceneModel *list);
 extern void LObjList_Destroy(SceneModel *list, int flag);
 extern void CObj_DebugVizPathFlush(Scene3D *cam);
@@ -86,7 +86,7 @@ extern void CObj_LoadProjMatrix(Scene3D *cam, Vec3 *v);
 extern void CObj_ApplyScissor(Scene3D *cam, Vec3 *v);
 extern void CObj_LoadIntoGX(Scene3D *cam, Vec3 *v);
 extern void CObj_ApplyViewport(Scene3D *cam, Vec3 *v);
-extern void fn_80181F18(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out, float t);
+extern void Curve_SinArcPoint(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out, float t);
 extern float Sinf_LUT_Wrap(float deg);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void PSMTXCopy(const Mtx src, Mtx dst);
@@ -413,7 +413,7 @@ void clCSPartsPlatform::Update() {
             p0 = PodiumPose_rodata_80360BC0[0];
             p1 = PodiumPose_rodata_80360BC0[2];
             p2 = PodiumPose_rodata_80360BC0[4];
-            fn_80181F18(&p0, &p1, &p2, &eye, t);
+            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
             if (timer >= PodiumPose_rodata_80360C08[1]) {
                 timer = 0;
                 state = 4;
@@ -431,7 +431,7 @@ void clCSPartsPlatform::Update() {
             p0 = PodiumPose_rodata_80360BC0[0];
             p1 = PodiumPose_rodata_80360BC0[2];
             p2 = PodiumPose_rodata_80360BC0[4];
-            fn_80181F18(&p0, &p1, &p2, &eye, t);
+            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
             if (timer >= PodiumPose_rodata_80360C08[3]) {
                 timer = 0;
                 state = 4;
@@ -527,7 +527,7 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     stage = new clNormal3D("ceremony.dat", 0);
     Object_JObjUpdate_be4(stage, 0x10);
     clNormal3D_SetFlags(stage, 0x40000000, 0);
-    clNormal3D_SetScale(stage, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(stage, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     cam = new Scene3D("ceremony.dat");
     lights = new SceneModel("ceremony.dat", 1);
     if (setCam == 1) {
@@ -662,7 +662,7 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale)
     s = *scale * sPoseScale[this->kind];
     model = new clNormal3D(PodiumPose_data_8048ED70[this->kind], 0);
     Object_SetJObjScaleXYZ(model, s, s, s);
-    clNormal3D_SetScale(model, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     sprintf(nameA, sPoseJointFmt[0], PodiumPose_data_8048EDA4[kind]);
     sprintf(nameB, sPoseJointFmt[2], PodiumPose_data_8048EDA4[kind]);
     sprintf(nameC, sPoseJointFmt[1], PodiumPose_data_8048EDA4[kind]);

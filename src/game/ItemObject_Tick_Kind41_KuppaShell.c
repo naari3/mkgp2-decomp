@@ -15,21 +15,21 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, void *groundY, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, void *groundY);
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -84,9 +84,9 @@ static inline void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
     self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
     Item_DecayVelocityScalar(self, 8.0f);
     if (Item_CheckWallCollision(self, &n, 0)) {
-        Item_BounceOffWall(self, n, 0, 0, 0.5f, 0.0f);
+        Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);
     }
-    if (Item_AdvanceFallingDrop(self, &landed, &gy, 2.5f) && landed != 0) {
+    if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy) && landed != 0) {
         self->velocity.y *= 0.1f;
         self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
         if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
@@ -135,7 +135,7 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &w->tether, w->tetherScale, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;

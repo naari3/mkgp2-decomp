@@ -5,27 +5,27 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void dtor_801F63F8();
-extern void dtor_801F6B44();
-extern void dtor_801F6BD0();
-extern void dtor_801F7A74();
-extern void dtor_801F7AD0();
-extern void fn_801F5FB0();
-extern void fn_801F6008();
-extern void fn_801F6178();
-extern void fn_801F6860();
-extern void fn_801F7B2C();
-extern void fn_801F7F50();
-extern void fn_801F8250();
-extern void fn_801F8404();
-extern void fn_801F8668();
-extern void fn_801F8728();
-extern void fn_801F894C();
-extern char lbl_806D005C[];
+extern void __dt__16clEzTopInterfaceFv();
+extern void __dt__8clTPLexpFv();
+extern void __dt__Q29nsG2DLoad8clSpriteFv();
+extern void __dt__Q29nsG2DLoad10clLightSprFv();
+extern void __dt__Q29nsG2DLoad6clTileFv();
+extern void Draw__7clEzTopFv();
+extern void Update__7clEzTopFv();
+extern void __dt__7clEzTopFv();
+extern void __dt__9clTPLLoadFv();
+extern void __dt__Q29nsG2DLoad14clSprInterfaceFv();
+extern void Draw__Q29nsG2DLoad8clSpriteFv();
+extern void Setup__Q29nsG2DLoad8clSpriteFv();
+extern void Draw__Q29nsG2DLoad10clLightSprFv();
+extern void Setup__Q29nsG2DLoad10clLightSprFv();
+extern void Draw__Q29nsG2DLoad6clTileFv();
+extern void Setup__Q29nsG2DLoad6clTileFv();
+extern char __RTTI__16clEzTopInterface[];
 extern char data_804E549C_data_806D007C[];
-extern char data_804E549C_data_806D0084[];
-extern char lbl_806D0090[];
-extern char lbl_806D0098[];
+extern char __RTTI__7clEzTop[];
+extern char __RTTI__8clTPLexp[];
+extern char __RTTI__9clTPLLoad[];
 extern char lbl_806D00A0[];
 extern char lbl_806D00A8[];
 extern char lbl_806D00B0[];
@@ -36,7 +36,7 @@ extern char lbl_806D00B8[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
-CardCharEntry lbl_804E5590[739] = {
+CardCharEntry g_glyphTable[739] = {
     { 0, 0x20, 7885, 9189, 10497 },
     { 1, 0x824F, 7887, 9191, 10499 },
     { 2, 0x8250, 7889, 9193, 10501 },

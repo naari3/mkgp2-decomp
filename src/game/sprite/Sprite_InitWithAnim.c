@@ -4,18 +4,14 @@
 
 #include "game/types/Remap.h"
 
-typedef struct GameCfg {
-    unsigned char pad[0x20];
-    signed char region;
-} GameCfg;
-
-extern GameCfg lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern Remap lbl_806CFD00[1];
 extern const char *lbl_80496428[];
 extern const float lbl_806D97D8;
 extern const float lbl_806D97DC;
 extern int lbl_806D16E4;
-extern SpriteAnimData *fn_801A1494(const char *name, void *a, void *b);
+extern SpriteAnimData *SpriteAnimData_Load(const char *name, void *a, void *b);
 
 static inline int Remap_(int id) {
     int i;
@@ -42,7 +38,7 @@ static inline unsigned char LoadAnim(SpriteAnim *s, int id, void *a, void *b) {
     if (s->name == 0) {
         return 0;
     }
-    s->data = fn_801A1494(s->name, a, b);
+    s->data = SpriteAnimData_Load(s->name, a, b);
     if (s->data == 0) {
         return 0;
     }

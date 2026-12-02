@@ -7,11 +7,11 @@
 
 extern "C" {
 void fn_8002CFB8(int, int, int, int);
-void fn_8019FF6C(BrowserSprite *, int);
+void SpriteAnim_SetFlag(BrowserSprite *, int);
 void Sprite_Destroy(BrowserSprite *, int);
-int fn_801A0500(BrowserSprite *);
-int fn_801A0584(BrowserSprite *, int, int, short *);
-void fn_801A1280();
+int SpriteAnim_Release(BrowserSprite *);
+int SpriteAnim_Load(BrowserSprite *, int, int, short *);
+void SprSlot_ClearAll();
 void Sprite_AdvanceAnim(BrowserSprite *, float);
 const char *ResourceTable_GetFilePathPtr(int entry);
 const char *fn_801228D4(int entry);
@@ -47,21 +47,21 @@ struct clSpriteViewer : clJobRunner {
         lbl_806CFEA8[0] = resource;
         sprite = (BrowserSprite *)new ViewerSprite(0x1EB, 1, lbl_806CFEA8);
         sprite->SetPos(lbl_806DA07C, lbl_806DA07C);
-        fn_8019FF6C(sprite, 1);
+        SpriteAnim_SetFlag(sprite, 1);
     }
     void Reload() {
-        fn_801A0500(sprite);
+        SpriteAnim_Release(sprite);
         lbl_806CFEA8[0] = resource;
-        fn_801A0584(sprite, 0x1EB, 1, lbl_806CFEA8);
+        SpriteAnim_Load(sprite, 0x1EB, 1, lbl_806CFEA8);
     }
     void Reload(int value) {
-        fn_801A0500(sprite);
+        SpriteAnim_Release(sprite);
         lbl_806CFEA8[0] = value;
-        fn_801A0584(sprite, 0x1EB, 1, lbl_806CFEA8);
+        SpriteAnim_Load(sprite, 0x1EB, 1, lbl_806CFEA8);
     }
 };
 
-extern "C" clSpriteViewer *fn_801D4060() {
+extern "C" clSpriteViewer *clSpriteViewer_Create() {
     return new clSpriteViewer;
 }
 
@@ -119,7 +119,7 @@ int clSpriteViewer::Update() {
         sprite->SetPos(lbl_806DA074, lbl_806DA070);
     }
     if (repeat > 0) repeat--;
-    fn_801A1280();
+    SprSlot_ClearAll();
     Sprite_AdvanceAnim(sprite, lbl_806DA078);
     return -2;
 }
@@ -135,6 +135,6 @@ void clSpriteViewer::Draw() {
             OverlayText(2, 0, 3, "NAME : %s", fn_801228D4(resource));
         }
     }
-    fn_801A0004(sprite);
-    fn_8011FA98();
+    SpriteAnim_Draw(sprite);
+    SpriteHandle_DrawAllLayersThunk1();
 }

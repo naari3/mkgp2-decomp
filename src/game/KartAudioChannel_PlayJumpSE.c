@@ -8,7 +8,7 @@
 
 extern const Vec KartItemAudio_PlaySEByItemId_rodata_802EDD24;
 extern void SoundMgr_PlaySE(unsigned int id);
-extern void fn_8016C288(unsigned int id, Vec *pos);
+extern void SoundMgr_SetPos(unsigned int id, Vec *pos);
 
 void KartAudioChannel_PlayJumpSE(KartAudioChannel *self, int kind)
 {
@@ -37,7 +37,7 @@ void KartAudioChannel_PlayJumpSE(KartAudioChannel *self, int kind)
             pos.x = src->x;
             pos.y = src->y;
             pos.z = src->z;
-            fn_8016C288(id | ((self->channel & 0xf) << 27), &pos);
+            SoundMgr_SetPos(id | ((self->channel & 0xf) << 27), &pos);
         }
     }
 }

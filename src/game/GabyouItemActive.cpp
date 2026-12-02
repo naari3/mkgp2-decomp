@@ -39,9 +39,9 @@ extern "C" {
 extern float lbl_806D6088, lbl_806D608C, lbl_806D6094, lbl_806D6098;
 extern float lbl_806D609C, lbl_806D60A0, lbl_806D60A4, lbl_806D60A8, lbl_806D60AC;
 extern const char lbl_8032F994[], GabyouItem_TickActive_rodata_8032F9AC[];
-void GabyouItem_BuildLocalTransformFromHandJoint(GabyouActiveView *, int, float, float, float);
+void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, GabyouActiveView *, int);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
-void Item_InitLaunchFromKart(GabyouActiveView *, const Vec3 *, float, float);
+void Item_InitLaunchFromKart(float, float, GabyouActiveView *, const Vec3 *);
 void ItemTracker_AcquireLock(GabyouActiveView *);
 void ItemTracker_SetTrackPhase(GabyouActiveView *, int);
 void ItemTracker_ReleaseLock(GabyouActiveView *);
@@ -70,14 +70,14 @@ void ItemHit_Dispatch(GabyouActiveView *, void *, int, int);
 void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 int Item_CheckWallCollision(GabyouActiveView *, Vec3 *, Vec3 *);
 #ifdef __MWERKS__
-void Item_BounceOffWall(GabyouActiveView *, Vec3, unsigned int, signed char, float, float);
+void Item_BounceOffWall(float, float, GabyouActiveView *, Vec3, unsigned int, signed char);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(GabyouActiveView *, Vec3 *, unsigned int, signed char, float, float);
-static inline void Item_BounceOffWall_ByValue(GabyouActiveView *a0, Vec3 a1, unsigned int a2, signed char a3, float a4, float a5) { Item_BounceOffWall(a0, &a1, a2, a3, a4, a5); }
+extern void Item_BounceOffWall(float, float, GabyouActiveView *, Vec3 *, unsigned int, signed char);
+static inline void Item_BounceOffWall_ByValue(GabyouActiveView *a0, Vec3 a1, unsigned int a2, signed char a3, float a4, float a5) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-int Item_AdvanceFallingDrop(GabyouActiveView *, int *, float *, float);
+int Item_AdvanceFallingDrop(GabyouActiveView *, float, int *, float *);
 #ifdef __MWERKS__
 void DrawEffect_ItemHitBurst_Spawn(Vec3, Vec3, signed char);
 #else
@@ -130,8 +130,7 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
             item->lifetime = 0.0f;
             ++item->flightPhase;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(item, 1,
-                lbl_806D6088, lbl_806D609C, lbl_806D60A0);
+            GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D6088, lbl_806D609C, lbl_806D60A0, item, 1);
             if (FinalLapCoinJump_CheckActiveForObject(context->ownerKart))
                 item->active = 0;
             else
@@ -141,7 +140,7 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
                 item->active = 1;
                 context->request = 0;
                 context->launched = 1;
-                Item_InitLaunchFromKart(item, 0, 1.0f, 0.0f);
+                Item_InitLaunchFromKart(1.0f, 0.0f, item, 0);
                 ++item->phase;
                 item->flightPhase = 0;
                 break;
@@ -239,8 +238,8 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, 0))
-            Item_BounceOffWall(item, wallNormal, 0xAA, 3, lbl_806D60A8, lbl_806D6088);
-        if (Item_AdvanceFallingDrop(item, &landed, &groundHeight, lbl_806D6088)) {
+            Item_BounceOffWall(lbl_806D60A8, lbl_806D6088, item, wallNormal, 0xAA, 3);
+        if (Item_AdvanceFallingDrop(item, lbl_806D6088, &landed, &groundHeight)) {
             if (landed) {
                 if ((int)(unsigned char)item->flightPhase == 1) {
                     DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, 3);

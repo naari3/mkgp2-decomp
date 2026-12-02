@@ -5,25 +5,25 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_801600CC();
-extern void fn_80160110();
-extern void fn_80160178();
-extern void fn_80160200();
-extern void fn_801622C8();
-extern void fn_8016234C();
-extern void fn_80162B00();
-extern void fn_80162C04();
-extern void fn_801634C4();
-extern void fn_801634FC();
-extern void fn_80163554();
-extern void fn_801635D4();
-extern void fn_801635DC();
+extern void clCSSceneGetTitle_Draw();
+extern void clCSSceneGetTitle_Update();
+extern void __dt__17clCSSceneGetTitleFv();
+extern void clCSSceneGetTitle_Destroy();
+extern void Draw__17clCSSceneNextRaceFv();
+extern void Update__17clCSSceneNextRaceFv();
+extern void __dt__17clCSSceneNextRaceFv();
+extern void Destroy__17clCSSceneNextRaceFv();
+extern void Draw__17clCSPartsPlayDemoFv();
+extern void Update__17clCSPartsPlayDemoFv();
+extern void __dt__17clCSPartsPlayDemoFv();
+extern void Done__17clCSPartsPlayDemoFv();
+extern void Destroy__17clCSPartsPlayDemoFv();
 extern char data_80490ACC_data_806CF938[];
 extern char data_80490ACC_data_806CF940[];
 extern char data_80490ACC_data_806CF948[];
 extern char data_80490ACC_data_806CF950[];
 extern char data_80490ACC_data_806CF970[];
-extern char data_80490ACC_data_806CF978[];
+extern char __RTTI__17clCSPartsPlayDemo[];
 
 /* layout as declared in src/game/Scene_80164614.cpp */
 #include "game/types/RaceLimits163.h"

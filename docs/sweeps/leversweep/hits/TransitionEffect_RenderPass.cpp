@@ -127,7 +127,7 @@ void Object_JObjUpdate_870(void *, int);
 void Object_SetByte48(void *, int);
 void fn_801F6804(void *);
 extern TransitionEffectView *lbl_806D109C;
-extern void *TransitionEffect_data_803FE37C[];
+extern void *__vt__14clScreenEffect[];
 extern const char lbl_80311DA4[];
 }
 void *operator new(unsigned long);
@@ -179,11 +179,11 @@ template <class T> struct TransitionOwner {
     ~TransitionOwner();
 };
 struct TransitionInitBase {
-    void **vtable;
+    void **__vt__9clCGameKP;
     TransitionInitBase(void **derivedVtable) {
-        vtable = TransitionEffect_vtable_803FE3C0;
+        __vt__9clCGameKP = TransitionEffect_vtable_803FE3C0;
         lbl_806D109C = (TransitionEffectView *)this;
-        vtable = derivedVtable;
+        __vt__9clCGameKP = derivedVtable;
     }
     ~TransitionInitBase();
 };
@@ -204,7 +204,7 @@ struct TransitionEffectInit : TransitionInitBase {
     unsigned char align[2];
     unsigned char renderState[0x4C];
     TransitionEffectInit() :
-        TransitionInitBase(TransitionEffect_data_803FE37C) {
+        TransitionInitBase(__vt__14clScreenEffect) {
         fn_801F6804(renderState);
         mode = 0;
         duration = lbl_806D2FD0;
@@ -294,8 +294,8 @@ static inline void RestoreScreenChannel()
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self, float fade, float angle);
 
 extern "C" {
-void fn_801F6588(int);
-void fn_801F6790(void *);
+void OverlayView_Setup(int);
+void GXSavedState_Restore(void *);
 void HSD_StateInvalidate(unsigned long);
 extern float TransitionEffect_RenderPass_bss_806D1160, TransitionEffect_RenderPass_bss_806D1168;
 extern signed char TransitionEffect_RenderPass_bss_806D1164, TransitionEffect_RenderPass_bss_806D116C;
@@ -379,7 +379,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     if (self->mode != pass) return;
     if (self->mode != 3) {
         fn_801F6804(self->rest + 3);
-        fn_801F6588(0);
+        OverlayView_Setup(0);
     }
     switch (pass) {
     case 0: break;
@@ -504,7 +504,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     if (self->mode != 3) {
         HSD_StateInvalidate(-1);
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
-        fn_801F6790(self->rest + 3);
+        GXSavedState_Restore(self->rest + 3);
     }
 }
 
@@ -718,7 +718,7 @@ BUFFER_DTOR(dtor_80080630)
 extern "C" void *dtor_8008068C(TransitionEffectView *self, short flag)
 {
     if (self) {
-        self->vtable = TransitionEffect_vtable_803FE3C0;
+        self->__vt__9clCGameKP = TransitionEffect_vtable_803FE3C0;
         if (flag > 0) operator delete(self);
     }
     return self;

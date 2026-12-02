@@ -8,24 +8,24 @@ struct PopupRoot {
     virtual void Draw() = 0;
     virtual void _keyR();
     unsigned int id;
-    int field08;
-    int field0C;
-    PopupRoot(int id_) : id(id_), field08(0), field0C(0) {}
+    int wait;
+    int finishState;
+    PopupRoot(int id_) : id(id_), wait(0), finishState(0) {}
     bool CanDraw() {
-        if (field08 > 0) {
-            field08--;
+        if (wait > 0) {
+            wait--;
             return 0;
         }
-        if (field0C == 1) {
-            field0C = 2;
+        if (finishState == 1) {
+            finishState = 2;
         }
-        return field0C <= 0;
+        return finishState <= 0;
     }
     bool CanUpdate() {
-        if (field08 > 0) {
+        if (wait > 0) {
             return 0;
         }
-        return field0C <= 0;
+        return finishState <= 0;
     }
 };
 

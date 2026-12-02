@@ -16,8 +16,8 @@ struct VariantARoot {
 };
 extern "C" {
 void *ItemDisplay_GetOrCreate();
-void fn_8020AAD4(void *);
-void fn_80120A08(int);
+void ItemDisplay_Hide(void *);
+void ReleaseResource(int);
 }
 struct VariantABase : VariantARoot {
     VariantAChild *child;

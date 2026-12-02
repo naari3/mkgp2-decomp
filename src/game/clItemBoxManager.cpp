@@ -9,23 +9,25 @@
 #pragma cplusplus on
 #pragma cats off
 #pragma warn_notinlined off
-typedef unsigned long size_t_p5;
-void *operator new(size_t_p5 size_p5);
+#include "game/types/clItemBox.h"
+#include "game/types/size_t.h"
+
+typedef struct ItemBoxSpawnEntry {
+    float x, y, z;
+    unsigned int flags;
+} ItemBoxSpawnEntry;
+void *operator new(size_t size_p5);
 void operator delete(void *ptr_p5);
-inline void *operator new(size_t_p5, void *p_p5) { return p_p5; }
-extern "C"{
+inline void *operator new(size_t, void *p_p5) { return p_p5; }
+extern "C" {
 unsigned int OSGetTick_p5(void);
 void Profiler_RecordFrame_p5(int slot_p5, float value_p5);
 extern const float lbl_806D2A10_p5;
 extern const float lbl_806D2A20_p5;
-void clItemBox_Dtor_p5(void *box_p5, int flag_p5);
-unsigned char clItemBox_Tick_p5(void *box_p5);
-void clItemBox_Draw_p5(void *box_p5);
-unsigned char clItemBox_IsPickedUp_p5(void *box_p5);
-void clItemBox_ResetTimer_p5(void *box_p5);
-void clItemBox_TransitionToDebris_p5(void *box_p5, float x_p5, float y_p5, float z_p5);
-void *clItemBox_FactoryCreate_p5(void *entry_p5);
-unsigned char IsSpawnTableTerminator_p5(void *entry_p5);
+int clItemBox_IsPickedUp(clItemBox *box);
+void clItemBox_ResetTimer(clItemBox *box);
+clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry);
+unsigned char IsSpawnTableTerminator(const ItemBoxSpawnEntry *entry);
 float *clItemBoxResponder_GetBoundPosVec3_p5(void *responder_p5);
 unsigned char clItemBoxResponder_IsCmdSlotFree_p5(void *responder_p5);
 void clItemBoxResponder_CmdGetWorldPos_p5(void *responder_p5, float *x_p5, float *y_p5, float *z_p5);
@@ -126,6 +128,7 @@ public:
 teSingleton();
 virtual ~teSingleton();
 };
+template <> teSingleton<clItemBoxManager>::~teSingleton();
 extern "C" teSingleton<clItemBoxManager> *lbl_806D10D0_p5;
 template <class T> inline teSingleton<T>::teSingleton() { lbl_806D10D0_p5 = this; }
 /* The item boxes of a course and the karts that can pick them up. */
@@ -148,8 +151,8 @@ p_p5 = 0;
 return n_p5;
 }
 };
-extern "C"void clItemBoxManager_Update_Inner(clItemBoxManager *self_p5);
-extern "C"void clItemBoxManager_Draw_Inner(clItemBoxManager *self_p5);
+extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self_p5);
+extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self_p5);
 
 #pragma auto_inline off
 
@@ -210,10 +213,10 @@ inline clItemBoxManager::clItemBoxManager(void *table_p5)
 {
 active_p5 = 1;
 if (table_p5 != 0) {
-char *entry_p5;
+const ItemBoxSpawnEntry *entry;
 clItemBoxManager_LoadAssets_p5();
-for (entry_p5 = (char *)table_p5; !IsSpawnTableTerminator_p5(entry_p5); entry_p5 += 0x10) {
-boxes_p5.push_back_p5(clItemBox_FactoryCreate_p5(entry_p5));
+for (entry = static_cast<const ItemBoxSpawnEntry *>(table_p5); !IsSpawnTableTerminator(entry); ++entry) {
+boxes_p5.push_back_p5(clItemBox_FactoryCreate(entry));
 }
 fn_8016CBAC_p5(table_p5);
 }
@@ -279,19 +282,19 @@ break;
 }
 }
 }
-extern "C"clItemBoxManager *SoundDriver_GetOrCreate(void *table_p5)
+extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(void *table_p5)
 {
 if (clItemBoxManager_Get_p5() == 0) {
 new clItemBoxManager(table_p5);
 }
 return clItemBoxManager_Get_p5();
 }
-extern "C"void clItemBoxManager_Update(clItemBoxManager *self_p5)
+extern "C" void clItemBoxManager_Update(clItemBoxManager *self_p5)
 {
 ScopedTimer_p5 timer_p5(0x24);
 clItemBoxManager_Update_Inner(self_p5);
 }
-extern "C"void clItemBoxManager_Update_Inner(clItemBoxManager *self_p5)
+extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self_p5)
 {
 ListIter_p5<void *> it_p5;
 ListIter_p5<void *> rt_p5;
@@ -306,24 +309,24 @@ return;
 boxEnd_p5 = (ListNode_p5<void *> *)&self_p5->boxes_p5.head_p5;
 responderEnd_p5 = (ListNode_p5<void *> *)&self_p5->responders_p5.head_p5;
 for (it_p5.node_p5 = (ListNode_p5<void *> *)self_p5->boxes_p5.head_p5.next_p5; it_p5.node_p5 != boxEnd_p5; ++it_p5) {
-void *box_p5 = *it_p5;
-if (clItemBox_Tick_p5(box_p5) != 1) {
+clItemBox *box = static_cast<clItemBox *>(*it_p5);
+if (static_cast<unsigned char>(box->Tick()) != 1) {
 continue;
 }
 for (rt_p5.node_p5 = (ListNode_p5<void *> *)self_p5->responders_p5.head_p5.next_p5; rt_p5.node_p5 != responderEnd_p5; ++rt_p5) {
 void *responder_p5 = *rt_p5;
 float *p_p5 = clItemBoxResponder_GetBoundPosVec3_p5(responder_p5);
 Vec3_p5 d_p5(p_p5[0], p_p5[1], p_p5[2]);
-d_p5.x_p5 -= ((float *)box_p5)[2];
-d_p5.y_p5 -= ((float *)box_p5)[3];
-d_p5.z_p5 -= ((float *)box_p5)[4];
+d_p5.x_p5 -= box->position.x;
+d_p5.y_p5 -= box->position.y;
+d_p5.z_p5 -= box->position.z;
 if (d_p5.x_p5 * d_p5.x_p5 + d_p5.y_p5 * d_p5.y_p5 + d_p5.z_p5 * d_p5.z_p5 < lbl_806D2A20_p5) {
-if (clItemBox_IsPickedUp_p5(box_p5) == 1) {
-clItemBox_ResetTimer_p5(box_p5);
+if (static_cast<unsigned char>(clItemBox_IsPickedUp(box)) == 1) {
+clItemBox_ResetTimer(box);
 } else if (clItemBoxResponder_IsCmdSlotFree_p5(responder_p5) == 1) {
 float x_p5, y_p5, z_p5;
 clItemBoxResponder_CmdGetWorldPos_p5(responder_p5, &x_p5, &y_p5, &z_p5);
-clItemBox_TransitionToDebris_p5(box_p5, x_p5, y_p5, z_p5);
+box->TransitionToDebris(x_p5, y_p5, z_p5);
 }
 break;
 }
@@ -333,12 +336,12 @@ for (rt_p5.node_p5 = responderEnd_p5->next_p5; rt_p5.node_p5 != responderEnd_p5;
 clItemBoxResponder_CmdSlotCountdown_p5(*rt_p5);
 }
 }
-extern "C"void clItemBoxManager_Draw(clItemBoxManager *self_p5)
+extern "C" void clItemBoxManager_Draw(clItemBoxManager *self_p5)
 {
 ScopedTimer_p5 timer_p5(0x24);
 clItemBoxManager_Draw_Inner(self_p5);
 }
-extern "C"void clItemBoxManager_Draw_Inner(clItemBoxManager *self_p5)
+extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self_p5)
 {
 ListNode_p5<void *> *it_p5;
 ListNode_p5<void *> *e_p5;
@@ -348,25 +351,25 @@ return;
 e_p5 = (ListNode_p5<void *> *)&self_p5->boxes_p5.head_p5;
 clItemBoxManager_Bind_p5(0);
 for (it_p5 = e_p5->next_p5; it_p5 != e_p5; it_p5 = it_p5->next_p5) {
-clItemBox_Draw_p5(it_p5->value_p5);
+static_cast<clItemBox *>(it_p5->value_p5.value_p5)->Draw();
 }
 clItemBoxManager_UnbindCurrent_p5();
 clItemBoxManager_Bind_p5(1);
 for (it_p5 = e_p5->next_p5; it_p5 != e_p5; it_p5 = it_p5->next_p5) {
-clItemBox_Draw_p5(it_p5->value_p5);
+static_cast<clItemBox *>(it_p5->value_p5.value_p5)->Draw();
 }
 clItemBoxManager_UnbindCurrent_p5();
 clItemBoxManager_Bind_p5(2);
 for (it_p5 = e_p5->next_p5; it_p5 != e_p5; it_p5 = it_p5->next_p5) {
-clItemBox_Draw_p5(it_p5->value_p5);
+static_cast<clItemBox *>(it_p5->value_p5.value_p5)->Draw();
 }
 clItemBoxManager_UnbindCurrent_p5();
 }
-extern "C"void clItemBoxManager_RegisterResponder(clItemBoxManager *self_p5, void *responder_p5)
+extern "C" void clItemBoxManager_RegisterResponder(clItemBoxManager *self_p5, void *responder_p5)
 {
 self_p5->responders_p5.push_back_p5(responder_p5);
 }
-extern "C"void clItemBoxManager_UnregisterResponder(clItemBoxManager *self_p5, void *responder_p5)
+extern "C" void clItemBoxManager_UnregisterResponder(clItemBoxManager *self_p5, void *responder_p5)
 {
 equal_to_p5<void *> equal_p5;
 binder2nd_p5<equal_to_p5<void *>, void *> pred_p5(equal_p5, responder_p5);
@@ -383,34 +386,34 @@ self_p5->responders_p5.remove_if_p5(pred_p5);
 #pragma cplusplus on
 #pragma cats off
 #pragma warn_notinlined off
-void operator delete(void *ptr_p4);
-struct ItemBoxListNode_p4 {
-ItemBoxListNode_p4 *prev_p4;
-ItemBoxListNode_p4 *next_p4;
-void *value_p4;
+void operator delete(void *ptr);
+struct ItemBoxListNode {
+ItemBoxListNode *prev;
+ItemBoxListNode *next;
+void *value;
 };
-struct ItemBoxListIter_p4 {
-ItemBoxListNode_p4 *node_p4;
-ItemBoxListIter_p4(ItemBoxListNode_p4 *p_p4) : node_p4(p_p4) {}
+struct ItemBoxListIter {
+ItemBoxListNode *node;
+ItemBoxListIter(ItemBoxListNode *p) : node(p) {}
 };
-extern "C"ItemBoxListIter_p4 DoublyLinkedList_EraseRange_p4(
-void *self_p4, const ItemBoxListIter_p4 &first_p4, const ItemBoxListIter_p4 &last_p4);
-struct ItemBoxListStorage_p4 {
-unsigned long size_p4;
-ItemBoxListNode_p4 *prev_p4;
-ItemBoxListNode_p4 *next_p4;
-~ItemBoxListStorage_p4() {
-DoublyLinkedList_EraseRange_p4(this, ItemBoxListIter_p4(next_p4),
-ItemBoxListIter_p4((ItemBoxListNode_p4 *)&prev_p4));
+extern "C" ItemBoxListIter DoublyLinkedList_EraseRange(
+void *self, const ItemBoxListIter &first, const ItemBoxListIter &last);
+struct ItemBoxListStorage {
+unsigned long size;
+ItemBoxListNode *prev;
+ItemBoxListNode *next;
+~ItemBoxListStorage() {
+DoublyLinkedList_EraseRange(this, ItemBoxListIter(next),
+ItemBoxListIter((ItemBoxListNode *)&prev));
 }
 };
-struct ItemBoxListBase_p4 : ItemBoxListStorage_p4 {
-~ItemBoxListBase_p4() {}
+struct ItemBoxListBase : ItemBoxListStorage {
+~ItemBoxListBase() {}
 };
-struct ItemBoxBoxes : ItemBoxListBase_p4 {
+struct ItemBoxBoxes : ItemBoxListBase {
 ~ItemBoxBoxes();
 };
-struct ItemBoxResponders : ItemBoxListBase_p4 {
+struct ItemBoxResponders : ItemBoxListBase {
 ~ItemBoxResponders();
 };
 ItemBoxResponders::~ItemBoxResponders() {}
@@ -425,113 +428,104 @@ ItemBoxBoxes::~ItemBoxBoxes() {}
 #pragma cplusplus on
 #pragma cats off
 #pragma warn_notinlined off
-typedef unsigned long size_t_p3;
-void *operator new(size_t_p3 size_p3);
-void operator delete(void *ptr_p3);
-extern "C"{
-unsigned int OSGetTick_p3(void);
-void Profiler_RecordFrame_p3(int slot_p3, float value_p3);
-extern const float lbl_806D2A10_p3;
-extern const float lbl_806D2A20_p3;
-void clItemBox_Dtor_p3(void *box_p3, int flag_p3);
-unsigned char clItemBox_Tick_p3(void *box_p3);
-void clItemBox_Draw_p3(void *box_p3);
-unsigned char clItemBox_IsPickedUp_p3(void *box_p3);
-void clItemBox_ResetTimer_p3(void *box_p3);
-void clItemBox_TransitionToDebris_p3(void *box_p3, float x_p3, float y_p3, float z_p3);
-void *clItemBox_FactoryCreate_p3(void *entry_p3);
-unsigned char IsSpawnTableTerminator_p3(void *entry_p3);
-float *clItemBoxResponder_GetBoundPosVec3_p3(void *responder_p3);
-unsigned char clItemBoxResponder_IsCmdSlotFree_p3(void *responder_p3);
-void clItemBoxResponder_CmdGetWorldPos_p3(void *responder_p3, float *x_p3, float *y_p3, float *z_p3);
-void clItemBoxResponder_CmdSlotCountdown_p3(void *responder_p3);
-void clItemBoxManager_Bind_p3(int index_p3);
-void clItemBoxManager_UnbindCurrent_p3(void);
-void clItemBoxManager_TeardownAssets_p3(void);
-void clItemBoxManager_LoadAssets_p3(void);
-void fn_8016CB4C_p3(void);
-void fn_8016CBAC_p3(void *table_p3);
+void *operator new(size_t size);
+void operator delete(void *ptr);
+extern "C" {
+unsigned int OSGetTick(void);
+void Profiler_RecordFrame(int slot, float value);
+extern const float lbl_806D2A10;
+extern const float lbl_806D2A20;
+float *clItemBoxResponder_GetBoundPosVec3(void *responder);
+unsigned char clItemBoxResponder_IsCmdSlotFree(void *responder);
+void clItemBoxResponder_CmdGetWorldPos(void *responder, float *x, float *y, float *z);
+void clItemBoxResponder_CmdSlotCountdown(void *responder);
+void clItemBoxManager_Bind(int index);
+void clItemBoxManager_UnbindCurrent(void);
+void clItemBoxManager_TeardownAssets(void);
+void clItemBoxManager_LoadAssets(void);
+void fn_8016CB4C(void);
+void fn_8016CBAC(void *table);
 }
-class ScopedTimer_p3 {
+class ScopedTimer {
 public:
-ScopedTimer_p3(int slot_p3) { m_slot_p3 = slot_p3; m_startTick_p3 = OSGetTick_p3(); }
-~ScopedTimer_p3() {
-Profiler_RecordFrame_p3(m_slot_p3, (float)(((OSGetTick_p3() - m_startTick_p3) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D2A10_p3);
+ScopedTimer(int slot) { m_slot = slot; m_startTick = OSGetTick(); }
+~ScopedTimer() {
+Profiler_RecordFrame(m_slot, (float)(((OSGetTick() - m_startTick) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / lbl_806D2A10);
 }
 private:
-unsigned int m_startTick_p3;
-int m_slot_p3;
+unsigned int m_startTick;
+int m_slot;
 };
-template <class T_p3> struct equal_to_p3 {
-bool operator()(const T_p3 &a_p3, const T_p3 &b_p3) const { return a_p3 == b_p3; }
+template <class T> struct equal_to {
+bool operator()(const T &a, const T &b) const { return a == b; }
 };
-template <class Op_p3, class T_p3> struct binder2nd_p3 {
-Op_p3 op_p3;
-T_p3 value_p3;
-binder2nd_p3(const Op_p3 &o_p3, const T_p3 &v_p3) : op_p3(o_p3), value_p3(v_p3) {}
-bool operator()(const T_p3 &x_p3) const { return op_p3(x_p3, value_p3); }
+template <class Op, class T> struct binder2nd {
+Op op;
+T value;
+binder2nd(const Op &o, const T &v) : op(o), value(v) {}
+bool operator()(const T &x) const { return op(x, value); }
 };
-template <class Op_p3, class T_p3> inline binder2nd_p3<Op_p3, T_p3> bind2nd(const Op_p3 &o_p3, const T_p3 &v_p3)
+template <class Op, class T> inline binder2nd<Op, T> bind2nd(const Op &o, const T &v)
 {
-return binder2nd_p3<Op_p3, T_p3>(o_p3, v_p3);
+return binder2nd<Op, T>(o, v);
 }
-template <class T_p3> struct ListNode_p3 {
-ListNode_p3 *prev_p3;
-ListNode_p3 *next_p3;
-T_p3 value_p3;
+template <class T> struct ListNode {
+ListNode *prev;
+ListNode *next;
+T value;
 };
-template <class T_p3> struct ListIter_p3 {
-ListNode_p3<T_p3> *node_p3;
-ListIter_p3() {}
-ListIter_p3(ListNode_p3<T_p3> *n_p3) : node_p3(n_p3) {}
-T_p3 &operator*() const { return node_p3->value_p3; }
-ListIter_p3 &operator++() { node_p3 = node_p3->next_p3; return *this; }
-ListIter_p3 operator++(int) { ListIter_p3 tmp_p3 = *this; node_p3 = node_p3->next_p3; return tmp_p3; }
-bool operator==(const ListIter_p3 &o_p3) const { return node_p3 == o_p3.node_p3; }
-bool operator!=(const ListIter_p3 &o_p3) const { return node_p3 != o_p3.node_p3; }
+template <class T> struct ListIter {
+ListNode<T> *node;
+ListIter() {}
+ListIter(ListNode<T> *n) : node(n) {}
+T &operator*() const { return node->value; }
+ListIter &operator++() { node = node->next; return *this; }
+ListIter operator++(int) { ListIter tmp = *this; node = node->next; return tmp; }
+bool operator==(const ListIter &o) const { return node == o.node; }
+bool operator!=(const ListIter &o) const { return node != o.node; }
 };
-struct ListHead_p3;
-template <class T_p3> struct NodeHolder_p3 {
-ListHead_p3 *owner_p3;
-ListNode_p3<T_p3> *p_p3;
-NodeHolder_p3(ListHead_p3 *o_p3, ListNode_p3<T_p3> *n_p3) : owner_p3(o_p3), p_p3(n_p3) {}
-ListNode_p3<T_p3> *release_p3() { ListNode_p3<T_p3> *n_p3 = p_p3; p_p3 = 0; return n_p3; }
+struct ListHead;
+template <class T> struct NodeHolder {
+ListHead *owner;
+ListNode<T> *p;
+NodeHolder(ListHead *o, ListNode<T> *n) : owner(o), p(n) {}
+ListNode<T> *release() { ListNode<T> *n = p; p = 0; return n; }
 };
-struct ListHead_p3 {
-ListHead_p3 *prev_p3;
-ListHead_p3 *next_p3;
+struct ListHead {
+ListHead *prev;
+ListHead *next;
 };
-template <class T_p3> struct ListImpl_p3 {
-typedef ListNode_p3<T_p3> Node_p3;
-typedef ListIter_p3<T_p3> iterator_p3;
-unsigned long size_p3;
-ListHead_p3 head_p3;
+template <class T> struct ListImpl_p3 {
+typedef ListNode<T> Node;
+typedef ListIter<T> iterator;
+unsigned long size;
+ListHead head;
 ListImpl_p3();
-~ListImpl_p3() { erase_p3(begin_p3(), end_p3()); }
-iterator_p3 begin_p3() { return iterator_p3(((Node_p3 *)&head_p3)->next_p3); }
-iterator_p3 end_p3() { return iterator_p3((Node_p3 *)&head_p3); }
-iterator_p3 erase_p3(const iterator_p3 &first_p3, const iterator_p3 &last_p3);
-iterator_p3 insert_p3(const iterator_p3 &pos_p3, const T_p3 &v_p3);
-void push_back_p3(const T_p3 &v_p3) { insert_p3(end_p3(), v_p3); }
-template <class Pred_p3> void remove_if_p3(Pred_p3 pred_p3);
+~ListImpl_p3() { erase(begin(), end()); }
+iterator begin() { return iterator(((Node *)&head)->next); }
+iterator end() { return iterator((Node *)&head); }
+iterator erase(const iterator &first, const iterator &last);
+iterator insert(const iterator &pos, const T &v);
+void push_back(const T &v) { insert(end(), v); }
+template <class Pred> void remove_if(Pred pred);
 };
-template <class T_p3> struct ListBase_p3 : ListImpl_p3<T_p3> {
-~ListBase_p3() {}
+template <class T> struct ListBase : ListImpl_p3<T> {
+~ListBase() {}
 };
-struct ResponderList_p3 : ListBase_p3<void *> {
-~ResponderList_p3() {}
+struct ResponderList : ListBase<void *> {
+~ResponderList() {}
 };
-struct BoxList_p3 : ListBase_p3<void *> {
-~BoxList_p3() {}
+struct BoxList : ListBase<void *> {
+~BoxList() {}
 };
 clItemBoxManager::~clItemBoxManager()
 {
-ListIter_p5<void *> it_p3;
-for (it_p3 = boxes_p5.begin_p5(); it_p3 != boxes_p5.end_p5(); ++it_p3) {
-clItemBox_Dtor_p3(*it_p3, 1);
+ListIter_p5<void *> it;
+for (it = boxes_p5.begin_p5(); it != boxes_p5.end_p5(); ++it) {
+delete static_cast<clItemBox *>(*it);
 }
-clItemBoxManager_TeardownAssets_p3();
-fn_8016CB4C_p3();
+clItemBoxManager_TeardownAssets();
+fn_8016CB4C();
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -543,28 +537,16 @@ fn_8016CB4C_p3();
 #pragma cplusplus on
 #pragma cats off
 #pragma warn_notinlined off
-typedef unsigned long size_t_p2;
-void *operator new(size_t_p2 size_p2);
-void operator delete(void *p_p2);
-struct ItemBoxSpawnEntry_p2 {
-float x_p2;
-float y_p2;
-float z_p2;
-unsigned int flags_p2;
-};
-class clItemBox_p2 {
-public:
-clItemBox_p2(float x_p2, float z_p2);
-clItemBox_p2(float x_p2, float y_p2, float z_p2);
-private:
-unsigned char m_body_p2[0x34];
-};
-extern "C"clItemBox_p2 *clItemBox_FactoryCreate(const ItemBoxSpawnEntry_p2 *entry_p2) {
-if (entry_p2->flags_p2 & 1) {
-return new clItemBox_p2(entry_p2->x_p2, entry_p2->z_p2);
+void *operator new(size_t size);
+void operator delete(void *p);
+#pragma auto_inline off
+extern "C" clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry) {
+if (entry->flags & 1) {
+return new clItemBox(entry->x, entry->z);
 }
-return new clItemBox_p2(entry_p2->x_p2, entry_p2->y_p2, entry_p2->z_p2);
+return new clItemBox(entry->x, entry->y, entry->z);
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
@@ -576,10 +558,13 @@ return new clItemBox_p2(entry_p2->x_p2, entry_p2->y_p2, entry_p2->z_p2);
 #pragma cats off
 #pragma warn_notinlined off
 #pragma cplusplus off
-typedef struct SpawnTableEntry_p1 SpawnTableEntry_p1;
-unsigned int IsSpawnTableTerminator(SpawnTableEntry_p1 *entry_p1) {
-return (*(unsigned int *)((char *)entry_p1 + 0xc) >> 1) & 1;
+/* One spawn table row, as ItemBoxSpawnEntry above: flags bit 0 = no height,
+ * bit 1 = end of table. */
+#pragma auto_inline off
+unsigned char IsSpawnTableTerminator(const ItemBoxSpawnEntry *entry) {
+return (entry->flags >> 1) & 1;
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma exceptions reset

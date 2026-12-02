@@ -1,7 +1,5 @@
 #include "game/ItemEffectBusPrivate.h"
 #pragma auto_inline off
-#pragma section R ".extab_user"
-#pragma section R ".extabindex_user"
 
 /* Item-effect state and driver action dispatch. Unconverted bodies retain the original assembly. */
 
@@ -57,12 +55,6 @@ void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask)
  * promoted split remains a single uninterrupted .text range. */
 extern void MemoryManager_TimedFree(void *this);
 void *dtor_80091284(void *bus, short deleting);
-
-#pragma section R ".extab_user"
-
-
-#pragma section R ".extabindex_user"
-
 
 #pragma exceptions on
 void *dtor_80091284(void *bus, short deleting)
@@ -221,10 +213,8 @@ extern const unsigned int lbl_806D3504;
 void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event);
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
 
 /* --- asm function bodies (.text order = fn address order) --- */
 static inline void KartDriver_SetFlag2B1(void *driver, unsigned char on)
@@ -452,12 +442,8 @@ extern unsigned int jumptable_803FF968[];
 void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int mode);
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-
 
 /* --- asm function bodies (.text order = fn address order) --- */
 #pragma exceptions on

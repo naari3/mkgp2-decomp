@@ -29,7 +29,7 @@ extern void VfxSlot_SetPositionFromVec(void *, ChildPairVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, ChildPairVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 void Effect_ApplyParentToChildPair_DcDe(ChildPairEffect *effect, const ChildPairMatrix *matrix, float alpha) {
     if (effect) {
         Mtx44_GetTranslation_ColMajor(&effect->position, matrix);
@@ -45,7 +45,7 @@ void Effect_ApplyParentToChildPair_DcDe(ChildPairEffect *effect, const ChildPair
             effect->child1->alpha = alpha;
             effect->child1->visible = 1;
             VfxSlot_SetPositionFromVec(effect->child1->slot, effect->child1->position);
-            VfxSlot_SetScaleUniform(effect->child1->slot, effect->child1->scale);
+            VfxSlot_SetScaleUniform(effect->child1->scale, effect->child1->slot);
         }
     }
 }

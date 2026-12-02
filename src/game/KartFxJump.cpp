@@ -32,7 +32,7 @@ void KartFx_JumpRingGlowTick(JumpEffectView *effect) {
     maximum = 1.0f;
     effect->scale = current + step;
     if (maximum < effect->scale) effect->scale = maximum;
-    VfxSlot_SetScaleUniform(effect->vfx, lbl_806D51D0 * effect->scale);
+    VfxSlot_SetScaleUniform(lbl_806D51D0 * effect->scale, effect->vfx);
     if (effect->kart->visible == 0) effect->visible = 0;
     else effect->visible = 1;
 }
@@ -46,7 +46,7 @@ void KartFx_JumpDustSmokeTick(JumpEffectView *effect) {
         case 2: VfxSlot_BindResourceEx(effect->vfx, 0x39, 0); break;
         }
         effect->vfx[0] = 1;
-        VfxSlot_SetRotationZ(effect->vfx, lbl_806D521C * Rand_RangeFloat(lbl_806D5250, lbl_806D52AC));
+        VfxSlot_SetRotationZ(lbl_806D521C * Rand_RangeFloat(lbl_806D5250, lbl_806D52AC), effect->vfx);
         effect->lifetime = lbl_806D51C4;
         effect->scale = lbl_806D51C0;
         ++effect->state;
@@ -75,7 +75,7 @@ void KartFx_JumpDustSmokeTick(JumpEffectView *effect) {
     }
     const Vec3 &transformed = Mtx44_TransformVec3(lbl_805DF3D0, effect->position);
     VfxSlot_SetPositionFromVec(effect->vfx, transformed);
-    VfxSlot_SetScaleUniform(effect->vfx, effect->scale);
+    VfxSlot_SetScaleUniform(effect->scale, effect->vfx);
     if (effect->kart->visible == 0) effect->visible = 0;
     else effect->visible = 1;
 }

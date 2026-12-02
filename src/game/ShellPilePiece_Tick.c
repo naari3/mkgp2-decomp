@@ -27,7 +27,7 @@ extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
 extern float Vec3_Magnitude_Wrapper(const Vec *v);
 extern float Vec3_ToYaw(const Vec *v);
-extern void Vec3_Scale(Vec *dst, const Vec *src, float scale);
+extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
 extern float FAbs_FloatAsDouble(float x);
 extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
@@ -37,8 +37,8 @@ extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *v);
 extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float angle);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float angle);
+extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 static inline void Timer_Tick(unsigned int *t)
@@ -97,7 +97,7 @@ void ShellPilePiece_Tick(ItemObject *self)
         Vec2_RotateY(&self->velocity, &self->velocity, lbl_806D5B60 * Rand_RangeFloat(lbl_806D5B64, lbl_806D5B68));
         w->u14.spin = Vec3_Magnitude_Wrapper(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);
-        Vec3_Scale(&self->velocity, &self->velocity, lbl_806D5B6C * Rand_RangeFloat(lbl_806D5B70, lbl_806D5B74));
+        Vec3_Scale(lbl_806D5B6C * Rand_RangeFloat(lbl_806D5B70, lbl_806D5B74), &self->velocity, &self->velocity);
         self->velocity.y = FAbs_FloatAsDouble(self->velocity.y);
         w->timers[0] = 30;
         if (w->target != 0) {
@@ -132,12 +132,12 @@ void ShellPilePiece_Tick(ItemObject *self)
         Vec3_Copy(&w->anchor, &cur);
     }
     Mtx44_GetTranslation_ColMajor(&self->position, m);
-    Vec3_Scale(&half, &self->position, lbl_806D5B84);
+    Vec3_Scale(lbl_806D5B84, &half, &self->position);
     t2 = half;
     Mtx44_Translate(m, m, &t2);
-    Matrix4_PreMultiplyRotY(m, m, -w->u18.angle);
-    Matrix4_PreMultiplyRotX(m, m, lbl_806D5B88 * w->u14.spin);
-    Matrix4_PreMultiplyRotY(m, m, w->u18.angle);
+    Matrix4_PreMultiplyRotY(-w->u18.angle, m, m);
+    Matrix4_PreMultiplyRotX(lbl_806D5B88 * w->u14.spin, m, m);
+    Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
     t3 = self->position;
     Mtx44_Translate(m, m, &t3);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);

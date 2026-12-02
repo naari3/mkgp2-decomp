@@ -24,11 +24,11 @@ typedef struct VfxEffectChild {
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void VfxSlot_SetPositionFromVec(void *slot, const Vec *pos);
 extern void VfxSlot_SetAnimFrame(void *slot, float frame);
-extern void VfxSlot_SetScaleUniform(void *slot, float scale);
+extern void VfxSlot_SetScaleUniform(float scale, void *slot);
 extern const float lbl_806D555C;
 extern const float lbl_806D55DC;
 
-void VfxEffect_UpdateChildPosScaleAlpha_Helper(VfxEffectChild *self, float scale, float alpha, const Vec *pos)
+void VfxEffect_UpdateChildPosScaleAlpha_Helper(VfxEffectChild *self, const Vec *pos, float scale, float alpha)
 {
     if (self != 0) {
         if (self->restart && !self->dying) {
@@ -48,7 +48,7 @@ void VfxEffect_UpdateChildPosScaleAlpha_Helper(VfxEffectChild *self, float scale
             VfxSlot_SetPositionFromVec(self->slot, &p);
         }
         self->scale = lbl_806D55DC * scale;
-        VfxSlot_SetScaleUniform(self->slot, self->scale);
+        VfxSlot_SetScaleUniform(self->scale, self->slot);
         self->alpha = alpha;
     }
 }

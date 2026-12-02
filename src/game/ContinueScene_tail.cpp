@@ -11,12 +11,12 @@ void CoinCounter::Show() {
     param.e = lbl_806DC020;
     param.f = 0;
     param.g = 0;
-    fn_801D92D0(window, &param);
+    FlowPanel_Open(window, &param);
 }
 
 CoinCounter::~CoinCounter() {
     if (window) {
-        fn_801D9F88(window, 1);
+        FlowPanel_Destroy(window, 1);
     }
 }
 

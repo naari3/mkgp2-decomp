@@ -26,16 +26,16 @@ extern int isJapanese(void);
 extern char *strcpy(char *, const char *);
 extern int rand(void);
 extern const char *PlayerData_Construct_data_8049B608[][2];
-extern PlayerDataRecord g_playerData;
+extern PlayerData g_playerData;
 extern int g_roundIndex;
-extern void fn_80209C88(void);
-extern void fn_80209AC4(int, int);
-extern int fn_80209A84(void);
-extern void fn_801D5F74(void *, int, unsigned char);
-extern int fn_80216988(int);
-extern CoinMilestone *fn_802169F4(int);
-extern int fn_80209338(int);
-extern int fn_80209330(void);
+extern void CardReward_RollRandomItem(void);
+extern void CardReward_Pick(int, int);
+extern int CardReward_GetItem(void);
+extern void PlayerData_GrantItem(void *, int, unsigned char);
+extern int CoinMilestone_FindIndex(int);
+extern CoinMilestone *CoinMilestone_Get(int);
+extern int CardReward_PickForCategory(int);
+extern int CardReward_GetPicked(void);
 extern void DebugPrintf(const char *, ...);
 extern const ConstructPool lbl_8039C718;
 
@@ -45,23 +45,23 @@ static inline int RollRareItem(void) {
 
 static inline void GrantMilageItem(int character, const ConstructPool *pool) {
     int item;
-    fn_80209338(character);
-    item = fn_80209330();
-    fn_801D5F74(&g_playerData, item, 1);
+    CardReward_PickForCategory(character);
+    item = CardReward_GetPicked();
+    PlayerData_GrantItem(&g_playerData, item, 1);
     DebugPrintf(pool->grantMessage, item, 0x22B);
 }
 
-void PlayerData_Construct(PlayerDataReset *self, int character, int count, int b, int c,
+void PlayerData_Construct(PlayerData *self, int character, int count, int b, int c,
     unsigned char freePlay, unsigned char allRare, unsigned char special,
     int value, int coins, unsigned char allItems) {
     const ConstructPool *pool = &lbl_8039C718;
     strcpy((char *)self->name, PlayerData_Construct_data_8049B608[character][isJapanese()]);
     self->wins = value;
     self->coinMilage = coins;
-    self->field1B0 = special;
-    if (freePlay == 1) self->speed = 0;
-    if (special == 1) self->speed = 0;
-    if (self->field1B0 != 1) {
+    self->special = special;
+    if (freePlay == 1) self->playsLeft = 0;
+    if (special == 1) self->playsLeft = 0;
+    if (self->special != 1) {
         ThreeModes modes = pool->defaults;
         int cc;
         int mode;
@@ -82,9 +82,9 @@ void PlayerData_Construct(PlayerDataReset *self, int character, int count, int b
                             int r = round;
                             if (mode == 1) r = round + 4;
                             g_roundIndex = r;
-                            fn_80209C88();
-                            fn_80209AC4(cup, round);
-                            fn_801D5F74(self, fn_80209A84(), 1);
+                            CardReward_RollRandomItem();
+                            CardReward_Pick(cup, round);
+                            PlayerData_GrantItem(self, CardReward_GetItem(), 1);
                         }
                         self->cupRank[cc][cup - 1] = mode == 0 ? 5 : 10;
                     }
@@ -93,23 +93,23 @@ void PlayerData_Construct(PlayerDataReset *self, int character, int count, int b
         }
         if (allItems == 1) {
             for (i = 14; i <= 59; i++) self->unlockFlags[i] = 1;
-            for (i = 3; i <= 48; i++) self->remapFlags[i] = 1;
+            for (i = 3; i <= 48; i++) self->extraFlags[i] = 1;
         }
         if (allRare == 1) {
-            self->remapFlags[0] = 1;
-            self->remapFlags[1] = 1;
-            self->remapFlags[2] = 1;
+            self->extraFlags[0] = 1;
+            self->extraFlags[1] = 1;
+            self->extraFlags[2] = 1;
         } else {
-            self->remapFlags[0] = RollRareItem() != 0;
-            self->remapFlags[1] = RollRareItem() != 0;
-            self->remapFlags[2] = RollRareItem() != 0;
+            self->extraFlags[0] = RollRareItem() != 0;
+            self->extraFlags[1] = RollRareItem() != 0;
+            self->extraFlags[2] = RollRareItem() != 0;
         }
         {
             int maximum;
             int mileage;
             maximum = -1;
             for (mileage = 0; mileage < coins; mileage++) {
-                int index = fn_80216988(mileage);
+                int index = CoinMilestone_FindIndex(mileage);
                 if (index < 0) {
                     DebugPrintf(pool->mileageError, 0x219);
                     return;
@@ -117,7 +117,7 @@ void PlayerData_Construct(PlayerDataReset *self, int character, int count, int b
                 if (maximum < index) {
                     CoinMilestone *entry;
                     maximum = index;
-                    entry = fn_802169F4(index);
+                    entry = CoinMilestone_Get(index);
                     if (entry != 0 && entry->type == 1) {
                         GrantMilageItem(character, pool);
                     }

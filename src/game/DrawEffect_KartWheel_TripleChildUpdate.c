@@ -52,7 +52,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
         Vec3_Subtract_DestFirst(&diff, &self->pos, pos);
         len = Vec3_Magnitude_Wrapper(&diff);
         if (0.1f < len) {
-            Vec3_Scale(&diff, &diff, 0.1f * (1.0f / len));
+            Vec3_Scale(0.1f * (1.0f / len), &diff, &diff);
             Vec3_Add_DestFirst(&self->pos, pos, &diff);
         }
         s1 = 0.5f * scale;
@@ -92,7 +92,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
                 Vec3_Subtract_DestFirst(&dir, &self->pos, (Vec *)(lbl_805DF3D0 + 0x80));
                 len = Vec3_Magnitude_Wrapper(&dir);
                 len = 1.0f / len;
-                Vec3_Scale(&dir, &dir, ChildLineScale(len, offs.v[i], CH->scale, k));
+                Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, k), &dir, &dir);
                 Vec3_Add_DestFirst(&CH->pos, &self->pos, &dir);
                 if (i != 0) {
                     t = CH->param[0];
@@ -113,8 +113,8 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
                 }
                 cpos = CH->pos;
                 VfxSlot_SetPositionFromVec(&CH->slot, &cpos);
-                VfxSlot_SetRotationZ(&CH->slot, CH->rot.z);
-                VfxSlot_SetScaleUniform(&CH->slot, CH->scale);
+                VfxSlot_SetRotationZ(CH->rot.z, &CH->slot);
+                VfxSlot_SetScaleUniform(CH->scale, &CH->slot);
                 CH->slot.visible = 1;
             }
         }

@@ -78,19 +78,12 @@ void fn_8012BDF4(struct ChallengeScene *s);
 KartModelEntry *GetKartModelNameEntry(int id, int variant);
 CharacterDataEntry *GetCharacterDataEntry(int id);
 void Object_SetAnimBinding(clNormal3D *obj, void *anim, int flags);
-#ifdef __MWERKS__
 void Object_DriveAnimAndSkin(clNormal3D *obj, float a, float b, clNormal3D *src);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void Object_DriveAnimAndSkin(clNormal3D *, clNormal3D *, float, float);
-static inline void Object_DriveAnimAndSkin_Reordered(clNormal3D *obj, float a, float b, clNormal3D *src) { Object_DriveAnimAndSkin(obj, src, a, b); }
-#define Object_DriveAnimAndSkin Object_DriveAnimAndSkin_Reordered
-#endif
 JObj *Archive_GetRootJObj(clNormal3D *obj);
-void ObjectTree_BlendOrCopy_Timed(clNormal3D *obj, JObj *src, JObj *dst, int flags, float t);
+void ObjectTree_BlendOrCopy_Timed(clNormal3D *obj, JObj *src, JObj *dst, float t, int flags);
 JObj *ResolveJointByName(clNormal3D *obj, const char *name);
 void KartTireFX_SetVisibleAll4Wheels(KartTireFX *fx, int visible);
-void clNormal3D_SetScale(clNormal3D *obj, int anim, float t, float a, float b, float c);
+void clNormal3D_SetScale(clNormal3D *obj, float t, int anim, float a, float b, float c);
 void HSD_JObjSetupMatrixSub(JObj *jobj);
 }
 
@@ -150,7 +143,7 @@ extern "C" ChallengeScene *fn_8012B48C(ChallengeScene *s, int id, void *anim) {
         }
     }
     Object_DriveAnimAndSkin(s->hand, lbl_806D70F0, lbl_806D70E0, s->parts[0]);
-    ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->hand), Archive_GetRootJObj(s->body), 0, lbl_806D70E0);
+    ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->hand), Archive_GetRootJObj(s->body), lbl_806D70E0, 0);
     s->tireFL = ResolveJointByName(s->kart, mario_cart_tire_fl_joint[s->id]);
     s->tireFR = ResolveJointByName(s->kart, mario_cart_tire_fr_joint[s->id]);
     s->tireRL = ResolveJointByName(s->kart, mario_cart_tire_rl_joint[s->id]);
@@ -170,7 +163,7 @@ extern "C" ChallengeScene *fn_8012B48C(ChallengeScene *s, int id, void *anim) {
     if (s->id == 3) {
         s->extraJoint = ResolveJointByName(s->body, lbl_80356708);
         s->extra = new clNormal3D(lbl_80356724, 0);
-        clNormal3D_SetScale(s->extra, 0, lbl_806D70E0, lbl_806D70EC, lbl_806D70E0, lbl_806D70F0);
+        clNormal3D_SetScale(s->extra, lbl_806D70E0, 0, lbl_806D70EC, lbl_806D70E0, lbl_806D70F0);
     }
     s->engineY = JObjGetWorldY(s->engine);
     s->bodyY = JObjGetWorldY(s->cartBody);

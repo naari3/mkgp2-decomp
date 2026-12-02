@@ -3,11 +3,11 @@
 #include "game/types/size_t.h"
 
 /*
- * Jump-distance minigame mode (ctor JumpDistanceMode_Init, vtable
- * JumpDistanceMode_vtable_804ECC08). Field names follow src/game/JumpDistanceMode_Init.c.
+ * Jump-distance minigame mode (ctor JumpDistanceMode_Init, __vt__9clCGameKP
+ * __vt__9clCGameDN). Field names follow src/game/JumpDistanceMode_Init.c.
  *
- *   GameModeBase (ctor GameMode_BaseInit, dtor dtor_8002CDF4)
- *     ModeBase (vtable lbl_8048E144, dtor dtor_80122FD8)
+ *   GameModeBase (ctor GameMode_BaseInit, dtor __dt__11clJobRunnerFv)
+ *     ModeBase (__vt__9clCGameKP __vt__7clCGame, dtor __dt__7clCGameFv)
  *       JumpDistanceMode
  */
 
@@ -27,20 +27,20 @@ struct GoalLine;
 struct ScenePos;
 
 extern "C" {
-unsigned char fn_8016C360(int se);
-void fn_8016C394(int se);
+unsigned char SoundMgr_IsActive(int se);
+void SoundMgr_Stop(int se);
 }
 
-/* 2D sprite model (fn_8013D4B0 alpha, fn_8013D570 rotation, fn_8013D660 position). */
+/* 2D sprite model (clCSModel_SetAlpha alpha, clCSModel_SetRotationY rotation, clCSModel_SetScreenPos position). */
 struct LandingMarker {
     virtual ~LandingMarker();
     virtual void Draw();
 };
 
 extern "C" {
-void fn_8013D660(LandingMarker *m, float x, float y);
-void fn_8013D570(LandingMarker *m, float deg);
-void fn_8013D4B0(LandingMarker *m, float alpha);
+void clCSModel_SetScreenPos(LandingMarker *m, float x, float y);
+void clCSModel_SetRotationY(LandingMarker *m, float deg);
+void clCSModel_SetAlpha(LandingMarker *m, float alpha);
 }
 
 /* Sparkle that rises from a cell for 10 frames (age < 0 = unused). */
@@ -90,8 +90,8 @@ struct JumpGauge {
     float delta[16];
     float mtx[16];
     ~JumpGauge() {
-        if (fn_8016C360(0x42)) {
-            fn_8016C394(0x42);
+        if (SoundMgr_IsActive(0x42)) {
+            SoundMgr_Stop(0x42);
         }
     }
 };
@@ -141,7 +141,7 @@ struct JumpDistanceMode : ModeBase {
     int x80, x84;
     unsigned char x88;
 #ifdef JUMPDISTANCEMODE_EXTERNAL_VTABLE
-    /* Keep the canonical vtable external in independently rescued TUs. */
+    /* Keep the canonical __vt__9clCGameKP external in independently rescued TUs. */
     virtual int Update();
 #endif
     virtual void Draw();

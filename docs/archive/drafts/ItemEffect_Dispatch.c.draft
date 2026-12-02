@@ -10,7 +10,7 @@
  * fn_802DCA5C, type 1 = indexed by the ItemObject byte at +0xEC). The
  * remapped id is then checked against the 1-entry sentinel list at
  * lbl_806D26E0; ids on the list are dispatched through the kart object's
- * vtable slot 13 with a large stack parameter block, everything else falls
+ * __vt__9clCGameKP slot 13 with a large stack parameter block, everything else falls
  * through to ItemEffect_GenericHandler. GenericHandler special-cases item
  * 0x17 (mushroom boost SE + SpeedBoost_Apply) and otherwise scans the
  * 58-entry x 0x64-byte descriptor table at ItemEffect_GenericHandler_rodata_802EBF0C, forwarding hits to

@@ -16,7 +16,7 @@
 
 #include "game/types/DrawScene.h"
 
-#include "game/types/InputView.h"
+#include "game/types/InputState.h"
 
 #include "game/types/MenuTarget.h"
 
@@ -50,10 +50,10 @@ extern "C" {
 void MemoryManager_TimedFree(void *p);
 extern void Alloc();
 extern void __throw();
-extern void fn_801F7DAC();
+extern void LBuf_ctor();
 void HSD_StateInvalidate(int state);
-void fn_8011F994(int i);
-void fn_8013D940(int i);
+void SpriteHandle_DrawSingleLayer(int i);
+void PreviewModel_RenderLayer(int i);
 extern void GetInputManager();
 extern void InputMgr_GetPlayer();
 extern void RumbleUpdate();
@@ -61,15 +61,15 @@ extern void SetRumbleMode();
 extern void SetSyncTarget();
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
-extern void fn_8015A6E4();
+extern void CardBrowse_DrawBasicData();
 extern void fn_801678FC();
-extern void fn_801698B4();
-unsigned char fn_8019083C(int ch);
+extern void Draw2D_Sprite();
+unsigned char clStream_IsPlaying(int ch);
 extern void fn_801932F8();
-extern void fn_801FE27C();
-extern void fn_801FE348();
-extern void fn_801FE390();
-extern void fn_801FEF18();
+extern void UiSE_CountdownTick();
+extern void UiSE_Decide2();
+extern void UiSE_SelectChange();
+extern void clMnTimeSprTask_SetTimer();
 extern unsigned int lbl_806D8390;
 extern const float lbl_806D8394;
 extern const float lbl_806D8398;
@@ -83,16 +83,16 @@ extern unsigned int lbl_806D83B4;
 extern unsigned int lbl_806D83B8;
 extern unsigned int lbl_806D83BC;
 extern unsigned int lbl_806D83C0;
-void fn_801FE36C(void);
-extern struct InputView *g_pInputState;
+void UiSE_CursorMove(void);
+extern struct InputState *g_pInputState;
 extern const float lbl_806D83C4;
 extern const float lbl_806D83C8;
 extern void GetTextureByIdAndLang();
-extern void fn_80167744();
-extern void fn_80168798();
-extern void fn_80168D84();
-extern void fn_80169334();
-extern void fn_801695E0();
+extern void Time_GetClockDigit();
+extern void Draw2D_TextF1Alpha();
+extern void Draw2D_TextF0Alpha();
+extern void Draw2D_SpriteScaledAlpha();
+extern void Draw2D_SpriteAlpha();
 extern void isJapanese();
 extern unsigned int lbl_806D83CC;
 extern unsigned int lbl_806D83D0;
@@ -120,7 +120,7 @@ extern unsigned int lbl_806D843C;
 extern unsigned int lbl_806D8448;
 extern unsigned int lbl_80367E24[];
 extern unsigned int lbl_80367E38[];
-extern void fn_80168404();
+extern void Draw2D_TextF1ScaledAlpha();
 extern unsigned int lbl_806D8454;
 extern unsigned int lbl_806D8458;
 extern unsigned int lbl_806D845C;
@@ -133,7 +133,7 @@ extern unsigned int lbl_806D848C;
 extern unsigned int lbl_806D8490;
 extern unsigned int lbl_806D8494;
 extern unsigned int lbl_806D84A0;
-extern unsigned int SceneList_80157EA8_rodata_803678D8[];
+extern unsigned int clCSSceneCardBrowse_rodata_803678D8[];
 extern unsigned int lbl_806D84B0;
 extern unsigned int lbl_806D84B4;
 extern unsigned int lbl_806D84B8;
@@ -148,11 +148,11 @@ extern void Item_GetDescriptorField0();
 extern void Item_GetDescriptorField8();
 extern void Item_GetDescriptorFieldC();
 extern void PlayerData_GetUnlockedItemIdByIndex_U8();
-extern void fn_8013BEC8();
-extern void fn_80168B90();
-extern void fn_8016918C();
-extern void fn_8023D938();
-extern void fn_8023DAA8();
+extern void ItemClass_GetColor();
+extern void Draw2D_TextF0RGBA();
+extern void Draw2D_SpriteScaledRGBA();
+extern void Item_GetLocalizedVariantText();
+extern void Item_GetLocalizedName();
 extern unsigned int lbl_806D84DC;
 extern unsigned int lbl_806D84E0;
 extern unsigned int lbl_806D84E4;
@@ -191,42 +191,28 @@ extern unsigned int lbl_806D8564;
 extern unsigned int lbl_806D8568;
 extern unsigned int lbl_806D856C;
 extern unsigned int lbl_806D8570;
-void fn_80157940(void);
-void fn_801579F0(ListIter *ret, List *l, ListIter *it);
-void fn_80157A68(void);
-void fn_80157B20(List *l);
-void fn_80157B38(void);
-void fn_80157BE8(ListIter *ret, List *l, ListIter *it);
-void fn_80157C60(void);
-void fn_80157D18(List *l);
-void fn_80157D30(void);
-void fn_80157EA8(List *l);
+void ObjList_EraseRange(void);
+void ObjList_Erase(ListIter *ret, List *l, ListIter *it);
+void ObjList_Insert(void);
+void ObjList_Init(List *l);
+void CacheList_EraseRange(void);
+void CacheList_Erase(ListIter *ret, List *l, ListIter *it);
+void CacheList_Insert(void);
+void CacheList_Init(List *l);
+void SetSubList_EraseRange(void);
+void CardBrowseList_Init(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
-void fn_80157F1C(DrawScene *self);
-void fn_80157FB4(void);
-void fn_801589BC(OptionMenu *self, int mode);
-void fn_80158CE4(void);
-void fn_8015915C(void);
-void fn_801596D4(void);
-void fn_80159BD0(void);
-
-#pragma section R ".extab_user"
-
-
-
-
-
-
-#pragma section R ".extabindex_user"
-
-
-
-
-
+void clCSSceneCardBrowse_Draw(DrawScene *self);
+void clCSSceneCardBrowse_Update(void);
+void CardBrowse_UpdatePage(OptionMenu *self, int mode);
+void CardBrowse_DrawTimeAttackData(void);
+void CardBrowse_DrawVersusData(void);
+void CardBrowse_DrawGrandPrixData(void);
+void CardBrowse_DrawItemData(void);
 
 }
 
-static inline InputView *input_state(void)
+static inline InputState *input_state(void)
 {
     if (g_pInputState == 0) {
         return 0;
@@ -243,7 +229,7 @@ struct LBuf {
     int pad0;
     void *data;
     char rest[0x94 - 8];
-    LBuf(const LBuf &o); /* fn_801F7DAC */
+    LBuf(const LBuf &o); /* LBuf_ctor */
 };
 struct LValue {
     int a;

@@ -34,15 +34,15 @@ FlowPanel::FlowPanel() {
         TexMgr_SetTexture(texts[i]->tm(), lbl_806DA1AC);
         texts[i]->tm()->scale = scale;
         texts[i]->tm()->visible = 1;
-        fn_801F93D0(texts[i]->tm(), spacing, spacing);
+        TexMgr_SetScale(texts[i]->tm(), spacing, spacing);
     }
     nextLayout = -1;
     queued = 0;
-    field24 = 0;
-    field28 = 0;
+    pendingResource0 = 0;
+    pendingResource1 = 0;
     strings[0] = lbl_806DA1AC;
     strings[1] = lbl_806DA1AC;
     strings[2] = lbl_806DA1AC;
-    field38 = 0;
-    field3C = -1;
+    pendingMode = 0;
+    pendingState = -1;
 }

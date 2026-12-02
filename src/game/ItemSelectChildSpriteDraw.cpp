@@ -31,49 +31,49 @@ extern const char childFloatCounterName[] = "clFloatCounter";
 #pragma force_active reset
 extern "C" {
 void fn_8023D2B8(ItemAliasSprite *);
-int fn_8020A788(FlowFader *);
+int TweenI_GetValue(FlowFader *);
 }
 static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
     ItemSelectChildEffect *effect = self->effect;
     float sx = effect->scale;
-    float sy = effect->scale * fn_8020A6CC(effect->fade.p);
-    float shift = effect->scale * (lbl_806DBDA8 - fn_8020A6CC(effect->fade.p));
+    float sy = effect->scale * Tween_GetValue(effect->fade.p);
+    float shift = effect->scale * (lbl_806DBDA8 - Tween_GetValue(effect->fade.p));
     for (int i = 0; i < 2; ++i) {
-        fn_8011F804(effect->handles[i],
+        SpriteHandle_SetPos(effect->handles[i],
             effect->scale * childEffectPositions[i][0] + effect->x,
             shift * childEffectPositions[i][1] +
                 (effect->scale * childEffectPositions[i][1] + effect->y));
-        fn_8011F744(effect->handles[i], sx, sy);
+        SpriteHandle_SetScale(effect->handles[i], sx, sy);
         SpriteHandle_SetActiveFlag(effect->handles[i], active);
         SpriteHandle_RecomputeCull(effect->handles[i]);
     }
     effect->fade.p->Step();
-    if (lbl_806DBDA8 == fn_8020A6CC(effect->fade.p)) effect->active = 0;
+    if (lbl_806DBDA8 == Tween_GetValue(effect->fade.p)) effect->active = 0;
     else effect->active = 1;
 }
 static inline void DrawOverlay(ItemSelectChildSprite *self, int active) {
     ItemSelectChildOverlay *overlay;
     int pulse;
     overlay = self->overlay;
-    float scale = overlay->scale * fn_8020A6CC(overlay->fade.p);
-    fn_8011F804(overlay->handles[0], overlay->x, overlay->y);
-    fn_8011F744(overlay->handles[0], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)fn_8020A788(overlay->alpha.p));
+    float scale = overlay->scale * Tween_GetValue(overlay->fade.p);
+    SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
+    SpriteHandle_SetScale(overlay->handles[0], scale, scale);
+    SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)TweenI_GetValue(overlay->alpha.p));
     SpriteHandle_SetActiveFlag(overlay->handles[0], active);
     SpriteHandle_RecomputeCull(overlay->handles[0]);
     pulse = 0;
-    if (lbl_806DBDA8 == fn_8020A6CC(overlay->fade.p)) pulse = active;
-    fn_8011F804(overlay->handles[1], overlay->x, overlay->y);
-    fn_8011F744(overlay->handles[1], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)fn_8020A788(overlay->pulse.p));
+    if (lbl_806DBDA8 == Tween_GetValue(overlay->fade.p)) pulse = active;
+    SpriteHandle_SetPos(overlay->handles[1], overlay->x, overlay->y);
+    SpriteHandle_SetScale(overlay->handles[1], scale, scale);
+    SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)TweenI_GetValue(overlay->pulse.p));
     SpriteHandle_SetActiveFlag(overlay->handles[1], pulse);
     SpriteHandle_RecomputeCull(overlay->handles[1]);
     overlay->fade.p->Step();
     overlay->alpha.p->Step();
     overlay->pulse.p->Step();
     if (overlay->pulse.p->Done()) {
-        if (fn_8020A788(overlay->pulse.p) == 255) fn_8020A7CC(overlay->pulse.p, 255, 0, 5);
-        else fn_8020A7CC(overlay->pulse.p, 0, 255, 5);
+        if (TweenI_GetValue(overlay->pulse.p) == 255) TweenI_Set(overlay->pulse.p, 255, 0, 5);
+        else TweenI_Set(overlay->pulse.p, 0, 255, 5);
     }
 }
 static inline void SetItemPos(ItemAliasSprite *item, float y, float x) {
@@ -95,7 +95,7 @@ extern "C" void fn_8023DCEC(ItemSelectChildSprite *self, int active) {
     y = self->baseY - self->y;
     scale = self->scale;
     x = self->x;
-    scale += fn_8020A6CC(self->fade);
+    scale += Tween_GetValue(self->fade);
     SetItemPos(self->item, y + (childOffsets[3] + childOrigins[self->variant][1]),
         x + (childOffsets[2] + childOrigins[self->variant][0]));
     SetItemScale(self->item, scale);
@@ -106,10 +106,10 @@ extern "C" void fn_8023DCEC(ItemSelectChildSprite *self, int active) {
         x + (childOffsets[0] + childOrigins[self->variant][0]));
     self->effect->scale = scale;
     DrawEffect(self, active);
-    fn_8011F804(self->handle,
+    SpriteHandle_SetPos(self->handle,
         x + (childOffsets[0] + childOrigins[self->variant][0]),
         y + (childOffsets[1] + childOrigins[self->variant][1]));
-    fn_8011F744(self->handle, scale, scale);
+    SpriteHandle_SetScale(self->handle, scale, scale);
     SpriteHandle_SetActiveFlag(self->handle, active);
     SpriteHandle_RecomputeCull(self->handle);
     SetPartPos(self->overlay, y + (childOffsets[1] + childOrigins[self->variant][1]),

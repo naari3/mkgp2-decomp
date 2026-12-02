@@ -1,7 +1,7 @@
 #include <triforce/amjvs_internal.h>
 
 s32 fn_8028B3D0(u8 node, u8 idx) {
-    JvsCmd* c = fn_802857C8();
+    JvsCmd* c = Jvs_GetCmdState();
     s32 cur = c->cur[node];
     u32 resp;
     JvsHandler fn;

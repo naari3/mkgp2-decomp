@@ -9,7 +9,7 @@ a=rd('fn_801CE800.c'); a=[l for l in a if l!='#pragma force_active on']
 pre800,fn800=cut(a,lambda l:l.startswith('void fn_801CE800('))
 fn918='\n'.join(rd('fn_801CE918.cpp'))
 fnB78='\n'.join(rd('fn_801CEB78.cpp'))
-preF188,fnF188=cut(rd('fn_801CF188.c'),lambda l:l.startswith('void fn_801CF188('))
+preF188,fnF188=cut(rd('fn_801CF188.c'),lambda l:l.startswith('void Draw__12clFlowCourseFv('))
 preUpd,fnUpd=cut(rd('clFlowCourse_Update.cpp'),lambda l:l.startswith('extern "C" int clFlowCourse_Update('))
 c=rd('clFlowCourse.cpp')
 def idx(p): return [i for i,l in enumerate(c) if l.startswith(p)][0]

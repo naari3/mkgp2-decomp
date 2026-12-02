@@ -8,11 +8,11 @@ typedef unsigned short wchar;
 
 #include "game/types/HiScoreName.h"
 
-#include "game/types/BackupHiScores.h"
 
 extern unsigned char lbl_806D1120; /* backup available */
 extern int lbl_806D1128;           /* backup busy */
-extern BackupHiScores lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern const float lbl_806D2EB4;   /* 599.999f */
 extern const wchar *Backup_ClearHiScores_data_803FDF70[9];
 extern const int Backup_ClearHiScores_rodata_8031128C[9];

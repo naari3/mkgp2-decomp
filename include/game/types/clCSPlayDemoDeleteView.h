@@ -53,7 +53,7 @@ void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
 void AI_SystemDtor(void *, int);
-void fn_80208FE4(void *, int);
+void CollisionMgr_dtor(void *, int);
 void ItemSelect_Dtor(void *, int);
 void LakituStart_Dtor(void *, int);
 void Jyugemu_Flag_Dtor(void *, int);
@@ -64,10 +64,10 @@ void SceneFlow_SetFlag1048(unsigned char);
 void CourseEnvironment_Dtor(void *, int);
 void *GetRaceContextPtr();
 void RankingTable_Init(void *);
-void fn_8013A6F8();
+void CoinSystem_Shutdown();
 void CourseBgm_Free();
 void HSD_FObjForceLinearInterp(int);
-void fn_80121210();
+void SpriteHandle_ResetAll();
 }
 
 static inline int Unref(RefObject162 *p) {

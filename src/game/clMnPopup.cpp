@@ -6,7 +6,7 @@
  * written highest address first. docs/notes/rtti_classes.md, "clMnPopup".
  *
  * FAKEMATCH: tools/data_order.json moves the clMnTaskManager type name in
- * front of its base's name (.rodata); fn_80203E30 reads through volatile
+ * front of its base's name (.rodata); MsgPopup_GetCurrent reads through volatile
  * (see there).
  */
 #include "game/FlowScene.h"
@@ -35,25 +35,26 @@ extern const float lbl_806DAAE4;
 extern const float lbl_806DAAE8;
 extern const float lbl_806DAAEC;
 extern const float lbl_806DAAF0;
-const char *fn_80202E78(int msg, int line);
-int fn_80202F28(int msg);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
+const char *MsgPopup_GetText(int msg, int line);
+int MsgPopup_GetBadge(int msg);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFader *fader, int frames, float from, float to);
-void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
-float fn_8020A6CC(FlowFader *fader);
-int fn_8020A788(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F93D0(TextManager *tm, float sx, float sy);
+void Tween_Set(FlowFader *fader, int frames, float from, float to);
+void TweenI_Set(FlowFader *fader, int a, int b, int c);
+float Tween_GetValue(FlowFader *fader);
+int TweenI_GetValue(FlowFader *fader);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 void DebugPrintf(const char *fmt, ...);
 void PreloadResource(int id);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 extern int lbl_806D19F0;
 extern const int lbl_803C210C[14];
 extern const int lbl_803C20D4[14];
 extern const int lbl_803C1650[30];
-extern unsigned char lbl_80598A60[0x2A];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 }
 
 class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
@@ -66,18 +67,18 @@ public:
 };
 
 static inline bool CanUpdate(clMnTaskInterface *t) {
-    if (t->field08 > 0) {
+    if (t->wait > 0) {
         return 0;
     }
-    return t->field0C <= 0;
+    return t->finishState <= 0;
 }
 
 static inline clMnTaskInterface *TaskFind(clMnTaskManager *list, int id) {
-    return (clMnTaskInterface *)fn_801F4DC0((FlowSceneList *)list, id);
+    return (clMnTaskInterface *)MnTaskManager_Find((FlowSceneList *)list, id);
 }
 
 static inline void TaskInsert(clMnTaskManager *list, clMnTaskInterface *task, int mode) {
-    fn_801F4DF0((FlowSceneList *)list, (FlowTask *)task, mode);
+    MnTaskManager_Add((FlowSceneList *)list, (FlowTask *)task, mode);
 }
 
 /* Message popup window. */
@@ -1274,8 +1275,8 @@ static inline void LayoutPopupTexts(clMnPopup *popup, float s, int &line) {
     float base = -40.0f;
     for (line = 0; line < 4; cursor.Next(), ++line) {
         float yy = s * (base + (float)cursor.dy);
-        fn_801F93EC(cursor.Get(popup->texts), popup->x + ox, popup->y + yy);
-        fn_801F93D0(cursor.Get(popup->texts), ts, ts);
+        TexMgr_SetPos(cursor.Get(popup->texts), popup->x + ox, popup->y + yy);
+        TexMgr_SetScale(cursor.Get(popup->texts), ts, ts);
     }
 }
 
@@ -1289,9 +1290,9 @@ static inline int CloseMsgPopup() {
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
         if (p->state < 4) {
-            fn_8020A734(p->scaleX.p, 5, lbl_806DAA9C, lbl_806DAA98);
-            fn_8020A734(p->scaleY.p, 5, lbl_806DAAA4, lbl_806DAAA0);
-            fn_8020A734(p->scale.p, 5, lbl_806DAAAC, lbl_806DAAA8);
+            Tween_Set(p->scaleX.p, 5, lbl_806DAA9C, lbl_806DAA98);
+            Tween_Set(p->scaleY.p, 5, lbl_806DAAA4, lbl_806DAAA0);
+            Tween_Set(p->scale.p, 5, lbl_806DAAAC, lbl_806DAAA8);
             p->state = 4;
         }
         return 1;
@@ -1303,14 +1304,14 @@ static inline int CloseMsgPopupQueued() {
     if (lbl_806D19E8 == 0) {
         return 0;
     }
-    FlowTask *f = fn_801F4DC0((FlowSceneList *)lbl_806D19E8, 0);
+    FlowTask *f = MnTaskManager_Find((FlowSceneList *)lbl_806D19E8, 0);
     clMnTaskInterface *t = (clMnTaskInterface *)f;
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
         if (p->state < 4) {
-            fn_8020A734(p->scaleX.p, 5, lbl_806DAA9C, lbl_806DAA98);
-            fn_8020A734(p->scaleY.p, 5, lbl_806DAAA4, lbl_806DAAA0);
-            fn_8020A734(p->scale.p, 5, lbl_806DAAAC, lbl_806DAAA8);
+            Tween_Set(p->scaleX.p, 5, lbl_806DAA9C, lbl_806DAA98);
+            Tween_Set(p->scaleY.p, 5, lbl_806DAAA4, lbl_806DAAA0);
+            Tween_Set(p->scale.p, 5, lbl_806DAAAC, lbl_806DAAA8);
             p->state = 4;
         }
         return 1;
@@ -1340,7 +1341,7 @@ static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
             int layer = lbl_806D19EC;
             TaskInsert(lbl_806D19E8, new clMnPopup(msg, layer, 0), 0);
         }
-        FlowTask *f = fn_801F4DC0((FlowSceneList *)lbl_806D19E8, 0);
+        FlowTask *f = MnTaskManager_Find((FlowSceneList *)lbl_806D19E8, 0);
         clMnTaskInterface *t = (clMnTaskInterface *)f;
         if (t) {
             clMnPopup *p = dynamic_cast<clMnPopup *>(t);
@@ -1361,7 +1362,7 @@ void clMnTaskManager::Kill(unsigned int id) {
     while (it.node != entries.End()) {
         FlowTask *t = it.node->task;
         if (id == (unsigned int)t->id) {
-            t->field0C = 1;
+            t->finishState = 1;
         }
         it.node = it.node->next;
     }
@@ -1396,19 +1397,19 @@ void clMnTaskManager::Draw() {
     while (it != self->entries.end()) {
         clMnTaskInterface *t = *it;
         bool run;
-        if (t->field08 > 0) {
+        if (t->wait > 0) {
             run = 0;
-            t->field08--;
+            t->wait--;
         } else {
-            if (t->field0C == 1) {
-                t->field0C = 2;
+            if (t->finishState == 1) {
+                t->finishState = 2;
             }
-            run = t->field0C <= 0;
+            run = t->finishState <= 0;
         }
         if (run) {
             t->Draw();
         }
-        if (t->field0C >= 2) {
+        if (t->finishState >= 2) {
             t->Finish();
             it = self->entries.erase(it);
         } else {
@@ -1441,7 +1442,7 @@ void clMnTaskManager::Sort() {
 }
 
 /* clMnPopupManager::load() */
-extern "C" void fn_80204130(int layer) {
+extern "C" void clMnPopupManager_Load(int layer) {
     DebugPrintf("clMnPopupManager::load()\n");
     if (lbl_806D19E8 == 0) {
         lbl_806D19E8 = new clMnTaskManager;
@@ -1452,7 +1453,7 @@ extern "C" void fn_80204130(int layer) {
 }
 
 /* clMnPopupManager::free() */
-extern "C" void fn_802040B0(void) {
+extern "C" void clMnPopupManager_Free(void) {
     lbl_806D0250.cur = -1;
     lbl_806D0250.pending = -1;
     if (lbl_806D19E8) {
@@ -1460,12 +1461,12 @@ extern "C" void fn_802040B0(void) {
         lbl_806D19E8 = 0;
     }
     lbl_806D19EC = 0;
-    fn_80120A08(0x72F);
-    fn_80120A08(0x731);
+    ReleaseResource(0x72F);
+    ReleaseResource(0x731);
     DebugPrintf("clMnPopupManager::free()\n");
 }
 
-extern "C" int fn_80203F5C(int msg) {
+extern "C" int MsgPopup_Open(int msg) {
     if (lbl_806D19E8 == 0) {
         return 0;
     }
@@ -1497,17 +1498,17 @@ extern "C" int fn_80203F5C(int msg) {
     return 0;
 }
 
-extern "C" int fn_80203EA0(void) {
+extern "C" int MsgPopup_Close(void) {
     return CloseMsgPopup();
 }
 
-extern "C" int fn_80203E4C(void) {
+extern "C" int MsgPopup_Finish(void) {
     if (lbl_806D19E8 == 0) {
         return 0;
     }
     clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
     if (t) {
-        t->field0C = 1;
+        t->finishState = 1;
         return 1;
     }
     return 0;
@@ -1518,7 +1519,7 @@ extern "C" int fn_80203E4C(void) {
  * `#pragma peephole off`, which -inline deferred does not honour per
  * function). `(int)` and a pointer local do not. natural: if (!list)
  * return -1; return lbl_806D0250.cur; */
-extern "C" int fn_80203E30(void) {
+extern "C" int MsgPopup_GetCurrent(void) {
     if (lbl_806D19E8 == 0) {
         return -1;
     }
@@ -1528,13 +1529,13 @@ extern "C" int fn_80203E30(void) {
 /* fakematch (permuter): keeping the pending queue pointer and the open flag
  * in the caller gives r6 for the base, r4 for pending and r5 for the flag.
  * natural: read the queue by name and keep the flag in the open helper.
- * The two queued helpers call fn_801F4DC0 directly (not through TaskFind):
+ * The two queued helpers call MnTaskManager_Find directly (not through TaskFind):
  * through the inline the result is copied (`mr. r0,r3` instead of
  * `cmplwi r3,0`) in this function. opt_propagation is honoured per
- * function under -inline deferred (peephole is not, see fn_80203E30). */
+ * function under -inline deferred (peephole is not, see MsgPopup_GetCurrent). */
 #pragma push
 #pragma opt_propagation off
-extern "C" void fn_80203C24(void) {
+extern "C" void clMnPopupManager_Update(void) {
     clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
     if (t == 0) {
         lbl_806D0250.cur = -1;
@@ -1556,7 +1557,7 @@ extern "C" void fn_80203C24(void) {
 }
 #pragma pop
 
-extern "C" void fn_80203BEC(void) {
+extern "C" void clMnPopupManager_Draw(void) {
     if (lbl_806D19E8) {
         lbl_806D19E8->Draw();
     }
@@ -1566,12 +1567,12 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     : clMnTaskInterface(id), msgId(msg), layer(layer_), counter(0), fade(new FlowFaderI),
       scaleX(new FlowFaderF(lbl_806DAADC)), scaleY(new FlowFaderF(lbl_806DAADC)),
       scale(new FlowFaderF(lbl_806DAADC)), state(0), x(lbl_806DAADC), y(lbl_806DAADC),
-      badge(fn_80202F28(msg)) {
+      badge(MsgPopup_GetBadge(msg)) {
     int i;
-    fn_8020A7CC(fade.p, 0, 0x7F, 0xA);
-    fn_8020A734(scaleX.p, 0xA, lbl_806DAAA8, lbl_806DAA98);
-    fn_8020A734(scaleY.p, 0xA, lbl_806DAAB4, lbl_806DAAA0);
-    fn_8020A734(scale.p, 0xA, lbl_806DAAB8, lbl_806DAAA8);
+    TweenI_Set(fade.p, 0, 0x7F, 0xA);
+    Tween_Set(scaleX.p, 0xA, lbl_806DAAA8, lbl_806DAA98);
+    Tween_Set(scaleY.p, 0xA, lbl_806DAAB4, lbl_806DAAA0);
+    Tween_Set(scale.p, 0xA, lbl_806DAAB8, lbl_806DAAA8);
     ctrls = new ResCtrl[4];
     ctrls[0].mode = 2;
     ctrls[0].SetSize(lbl_806DAAE0, lbl_806DAAE4);
@@ -1581,7 +1582,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     texts = new TextManager[4];
     for (i = 0; i < 4; i++) {
         texts[i].visible = 1;
-        TexMgr_SetTexture(&texts[i], fn_80202E78(msg, i));
+        TexMgr_SetTexture(&texts[i], MsgPopup_GetText(msg, i));
     }
 }
 
@@ -1591,7 +1592,7 @@ void clMnPopup::Finish() {
 
 void clMnPopup::UpdateBadge() {
     ResCtrl unused;
-    float s = fn_8020A6CC(scale.p);
+    float s = Tween_GetValue(scale.p);
     int b = badge;
     if (msgId != 0x18) {
         if (b != 0) {
@@ -1636,10 +1637,10 @@ void clMnPopup::Update() {
         break;
     case 2:
         if (scaleX.p->Done()) {
-            if (lbl_806DAA98 == fn_8020A6CC(scaleX.p)) {
-                fn_8020A734(scaleX.p, 5, lbl_806DAA98, lbl_806DAA9C);
-                fn_8020A734(scaleY.p, 5, lbl_806DAAA0, lbl_806DAAA4);
-                fn_8020A734(scale.p, 5, lbl_806DAAA8, lbl_806DAAAC);
+            if (lbl_806DAA98 == Tween_GetValue(scaleX.p)) {
+                Tween_Set(scaleX.p, 5, lbl_806DAA98, lbl_806DAA9C);
+                Tween_Set(scaleY.p, 5, lbl_806DAAA0, lbl_806DAAA4);
+                Tween_Set(scale.p, 5, lbl_806DAAA8, lbl_806DAAAC);
             } else {
                 state = 3;
             }
@@ -1649,12 +1650,12 @@ void clMnPopup::Update() {
         break;
     case 4:
         if (scaleX.p->Done()) {
-            if (lbl_806DAA98 == fn_8020A6CC(scaleX.p)) {
-                fn_8020A734(scaleX.p, 0xA, lbl_806DAA98, lbl_806DAAB0);
-                fn_8020A734(scaleY.p, 0xA, lbl_806DAAA0, lbl_806DAAB4);
-                fn_8020A734(scale.p, 0xA, lbl_806DAAA8, lbl_806DAAB8);
+            if (lbl_806DAA98 == Tween_GetValue(scaleX.p)) {
+                Tween_Set(scaleX.p, 0xA, lbl_806DAA98, lbl_806DAAB0);
+                Tween_Set(scaleY.p, 0xA, lbl_806DAAA0, lbl_806DAAB4);
+                Tween_Set(scale.p, 0xA, lbl_806DAAA8, lbl_806DAAB8);
             } else {
-                fn_8020A7CC(fade.p, 0x7F, 0, 0xA);
+                TweenI_Set(fade.p, 0x7F, 0, 0xA);
                 state = 5;
             }
         }
@@ -1665,16 +1666,16 @@ void clMnPopup::Update() {
         }
         break;
     case 6:
-        field0C = 1;
+        finishState = 1;
         state = -1;
         break;
     }
     float s;
-    float sx = fn_8020A6CC(scaleX.p);
-    float sy = fn_8020A6CC(scaleY.p);
-    s = fn_8020A6CC(scale.p);
+    float sx = Tween_GetValue(scaleX.p);
+    float sy = Tween_GetValue(scaleY.p);
+    s = Tween_GetValue(scale.p);
     ResCtrl unused;
-    ctrls[0].SetColor(fn_8020A788(fade.p));
+    ctrls[0].SetColor(TweenI_GetValue(fade.p));
     float off = lbl_806DAABC * s;
     ctrls[1].SetScaleXY(sx, sy);
     {
@@ -1700,38 +1701,38 @@ void clMnPopup::Draw() {
     if (state < 6) {
         int msg = msgId;
         if (msg != 0 && msg != 1) {
-            fn_8011FAFC(&ctrls[0], layer);
+            SpriteHandle_DrawOnce(&ctrls[0], layer);
         }
         if (state < 5) {
             int i;
-            fn_8011FAFC(&ctrls[1], layer);
-            fn_8011FAFC(&ctrls[2], layer);
+            SpriteHandle_DrawOnce(&ctrls[1], layer);
+            SpriteHandle_DrawOnce(&ctrls[2], layer);
             if (badge != 0) {
-                fn_8011FAFC(&ctrls[3], layer);
+                SpriteHandle_DrawOnce(&ctrls[3], layer);
             }
             for (i = 0; i < 4; i++) {
-                fn_801F8A34(fn_801F8E58(), &texts[i], layer);
+                TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], layer);
             }
         }
     }
 }
 
 void clMnPopupCoin::Update() {
-    TexMgr_SetTexture(&texts[1], fn_80202E78(msgId + (lbl_80598A60[0x27] != 0), 1), lbl_806D19F0);
+    TexMgr_SetTexture(&texts[1], MsgPopup_GetText(msgId + (lbl_80598A60.coin != 0), 1), lbl_806D19F0);
     clMnPopup::Update();
 }
 
 clMnPopupCoin::~clMnPopupCoin() {
 }
 
-extern "C" int fn_80202F28(int msg) {
+extern "C" int MsgPopup_GetBadge(int msg) {
     if (msg <= -1 || msg >= 30) {
         return 0;
     }
     return lbl_803C1650[msg];
 }
 
-extern "C" const char *fn_80202E78(int msg, int line) {
+extern "C" const char *MsgPopup_GetText(int msg, int line) {
     int checkedLine = line;
     if (line > 3 || line < 0) {
         checkedLine = 0;
@@ -1745,21 +1746,21 @@ extern "C" const char *fn_80202E78(int msg, int line) {
     return ((const char *const (*)[4])msgTable_803C1EF4)[msg][checkedLine];
 }
 
-extern "C" int fn_80202E4C(int msg) {
+extern "C" int YesNo_GetButtonRes(int msg) {
     if (msg <= -1 || msg >= 14) {
         return 0x734;
     }
     return lbl_803C20D4[msg];
 }
 
-extern "C" int fn_80202E20(int msg) {
+extern "C" int YesNo_GetButtonResAlt(int msg) {
     if (msg <= -1 || msg >= 14) {
         return 0x734;
     }
     return lbl_803C210C[msg];
 }
 
-extern "C" const char *fn_80202D70(int msg, int line) {
+extern "C" const char *YesNo_GetText(int msg, int line) {
     int checkedLine = line;
     if (line > 1 || line < 0) {
         checkedLine = 0;
@@ -1773,7 +1774,7 @@ extern "C" const char *fn_80202D70(int msg, int line) {
     return msgTable_803C2390[msg][checkedLine];
 }
 
-extern "C" const char *fn_80202CC0(int msg, int line) {
+extern "C" const char *YesNo_GetTextAlt(int msg, int line) {
     int checkedLine = line;
     if (line > 1 || line < 0) {
         checkedLine = 0;
@@ -1787,7 +1788,7 @@ extern "C" const char *fn_80202CC0(int msg, int line) {
     return msgTable_803C2444[msg][checkedLine];
 }
 
-extern "C" void fn_80202C34(int layer) {
+extern "C" void clMnLabelManager_Load(int layer) {
     if (lbl_806D19E0 == 0) {
         lbl_806D19E0 = new clMnTaskManager;
     }
@@ -1797,13 +1798,13 @@ extern "C" void fn_80202C34(int layer) {
     PreloadResource(0x8A9);
 }
 
-extern "C" void fn_80202BCC(void) {
+extern "C" void clMnLabelManager_Free(void) {
     if (lbl_806D19E0) {
         delete lbl_806D19E0;
         lbl_806D19E0 = 0;
     }
     lbl_806D19E4 = 0;
-    fn_80120A08(0x867);
-    fn_80120A08(0x868);
-    fn_80120A08(0x8A9);
+    ReleaseResource(0x867);
+    ReleaseResource(0x868);
+    ReleaseResource(0x8A9);
 }

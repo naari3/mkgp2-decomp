@@ -14,7 +14,7 @@ extern "C" {
 void Sprite_SetupAnim(TileSprite *, int, int, int);
 void Sprite_SetAnimParam(TileSprite *, int, int);
 void fn_801A0550(TileSprite *);
-void fn_8019FF6C(TileSprite *, int);
+void SpriteAnim_SetFlag(TileSprite *, int);
 extern const float lbl_806D9C70, lbl_806D9C80, lbl_806D9C84, lbl_806D9C88;
 extern const float lbl_806D9D28, lbl_806D9D38, lbl_806D9D3C, lbl_806D9D40;
 extern int g_cupId;

@@ -1,5 +1,6 @@
 #ifndef GAME_NAMCAMFLOW_PRIVATE_H
 #define GAME_NAMCAMFLOW_PRIVATE_H
+#include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 #include "game/FlowScene.h"
 #define CLSCENEINTERFACE_WEAK_TABLE
@@ -16,7 +17,7 @@ extern "C" void NamCam_End();
 struct NamCamByteHolder {
     unsigned char *p;
     NamCamByteHolder(unsigned char *q) : p(q) {}
-    ~NamCamByteHolder();
+    ~NamCamByteHolder() { if (p) delete p; }
 };
 struct NamCamImage {
     unsigned char ready;
@@ -41,12 +42,12 @@ struct NamCamCapture {
     struct ImageOwner {
         NamCamImage *p;
         ImageOwner(NamCamImage *q) : p(q) {}
-        ~ImageOwner();
+        ~ImageOwner() { delete p; }
     } image;
     struct BufferOwner {
         NamCamBuffers *p;
         BufferOwner(NamCamBuffers *q) : p(q) {}
-        ~BufferOwner();
+        ~BufferOwner() { delete p; }
     } buffers;
     unsigned char ready;
     char pad09[3];
@@ -57,48 +58,10 @@ struct NamCamCapture {
 struct NamCamCaptureHolder {
     NamCamCapture *p;
     NamCamCaptureHolder(NamCamCapture *q) : p(q) {}
-    ~NamCamCaptureHolder() throw();
+    ~NamCamCaptureHolder() throw() { delete p; }
 };
 
-/* The counters (FlowFaderI / FlowFaderF of game/FlowScene.h) under their
- * real names. Every unit that constructs one emits weak tables for all
- * three; mwld keeps the earlier copies (fn_801F0CBC.cpp, HitMessageOverlay.cpp)
- * and zero-fills these, the nine zero words at 0x804E529C. */
-class clCounterInterface {
-public:
-    virtual ~clCounterInterface() {}
-    short a;
-    short b;
-    clCounterInterface() : a(0), b(0) {}
-    void Step() {
-        b++;
-        short lim = a;
-        if (b >= lim) {
-            b = lim;
-        }
-    }
-    bool Done() { return b >= a; }
-};
-class clFloatCounter : public clCounterInterface {
-public:
-    float x;
-    float y;
-    float z;
-    clFloatCounter(float v) : x(v), y(v), z(v) {}
-    virtual ~clFloatCounter() {}
-    float Value();                       /* fn_8020A6CC */
-    void Set(float from, float to, short dur); /* fn_8020A734 */
-};
-class clIntCounter : public clCounterInterface {
-public:
-    int x;
-    int y;
-    int z;
-    clIntCounter() : x(0), y(0), z(0) {}
-    virtual ~clIntCounter() {}
-    int Value();                         /* fn_8020A788 */
-    void Set(int from, int to, short dur); /* fn_8020A7CC */
-};
+#include "game/NamCamCounters.h"
 
 /* Plain access view of clEzNamCam2 for the helper functions. */
 struct NamCamFlow {
@@ -120,34 +83,12 @@ struct NamCamFlow {
 struct NamCamScaleHolder {
     clFloatCounter *p;
     NamCamScaleHolder(clFloatCounter *q) : p(q) {}
-    ~NamCamScaleHolder() throw();
+    ~NamCamScaleHolder() throw() { delete p; }
 };
 
-/* The countdown digit task ("3", "2", "1"). */
-class clEzNamCamCount : public clMnTaskInterface {
-public:
-    VHolder<clIntCounter> fade;
-    NamCamScaleHolder scale;
-    int timer;
-    float x, y;
-    int resource;
-    int layer;
-    clEzNamCamCount(int id, int res) : clMnTaskInterface(id), fade(new clIntCounter),
-        scale(new clFloatCounter(lbl_806DA59C)), timer(0),
-        x(lbl_806DA59C), y(lbl_806DA59C), resource(res), layer(7) {
-        if (res < 0 || res > 5) resource = 0;
-        PreloadResource(resource + 0x68C);
-        fade.p->Set(0, 255, 15);
-        scale.p->Set(lbl_806DA5C4, lbl_806DA5C8, 15);
-    }
-    virtual ~clEzNamCamCount();
-    virtual void Finish() { delete this; }
-    virtual void Update();
-    virtual void Draw();
-};
-
+#include "game/NamCamCountTask.h"
 /* The scene list the camera scene owns (keyed in the popup unit; its
- * destructor's weak copy fn_801F4BA0 is this unit's). */
+ * destructor __dt__15clMnTaskManagerFv is defined here, in NamCamFlow_mntask.inc). */
 class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
 public:
     clMnTaskManager() {}
@@ -157,9 +98,9 @@ public:
 };
 
 struct NamCamListHolder {
-    clYTaskManager<clMnTaskInterface> *p;
-    NamCamListHolder(clYTaskManager<clMnTaskInterface> *q) : p(q) {}
-    ~NamCamListHolder() throw();
+    clMnTaskManager *p;
+    NamCamListHolder(clMnTaskManager *q) : p(q) {}
+    ~NamCamListHolder() throw() { delete p; }
 };
 
 /* The camera scenes' base: capture, fade and the countdown timer. */
@@ -196,13 +137,13 @@ public:
 };
 
 extern "C" {
-void fn_8011F994(int);
-void fn_8011FAB8();
-void fn_801F43F8(NamCamImage *);
-void fn_80121E10(ResCtrl *);
-void fn_8011FAFC(ResCtrl *, int);
-void *fn_801F8E58();
-void fn_801F8A34(void *, TextManager *, int);
+void SpriteHandle_DrawSingleLayer(int);
+void SpriteHandle_DrawAllLayersThunk2();
+void NamCamImage_Draw(NamCamImage *);
+void ResCtrl_Clear(ResCtrl *);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
+void *TextRenderer_GetInstance();
+void TextRenderer_Draw(void *, TextManager *, int);
 extern const float NamCamFlow_rodata_803BE434[];
 extern const float lbl_806DA588, lbl_806DA590, lbl_806DA594;
 extern const float lbl_806DA5C8, lbl_806DA5D8, lbl_806DA5DC;
@@ -231,12 +172,12 @@ struct NamCamPlayerInput {
 };
 void *GetInputManager();
 NamCamPlayerInput *InputMgr_GetPlayer(void *, int);
-void fn_801FE1FC(int);
+void UiSE_TimeVoice(int);
 void fn_801FE1D8();
-void *fn_80271340(void *, int, const void *, const void *, int);
+void *__dynamic_cast(void *, int, const void *, const void *, int);
 extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
 extern const int lbl_806DA858;
-void fn_80120A08(int);
+void ReleaseResource(int);
 void fn_801F8E54();
 extern const int NamCamFlow_rodata_803BE4F4[][2], NamCamFlow_rodata_803BE444[][4];
 void *FUN_8003b120(unsigned long);
@@ -245,9 +186,9 @@ unsigned char GetVBlankFlag();
 unsigned char VBlankValue_Get();
 void SetSyncTarget(int);
 unsigned char Sci2Card_GetByteFlag1224();
-void fn_801F9014(TextManager *, const void *, ...);
-void fn_801F93D0(TextManager *, float, float);
-extern const char g_playerData[];
+void TexMgr_SetTextureW(TextManager *, const void *, ...);
+void TexMgr_SetScale(TextManager *, float, float);
+extern PlayerData g_playerData;
 extern const char lbl_806DA5AC[1];
 extern const float lbl_806DA570[2], lbl_806DA5B0;
 extern const int lbl_806DA850, lbl_806DA84C;

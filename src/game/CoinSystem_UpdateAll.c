@@ -50,8 +50,8 @@ typedef struct Coin {
     CoinSpark sparks[5];   /* 0x70 */
 } Coin;
 
-extern Coin *lbl_806D1534;
-extern int lbl_806D1538;
+extern Coin *g_coinRows;
+extern int g_coinRowCount;
 extern int CoinSystem_bss_806D153C;
 extern int CoinSystem_bss_806D1540;
 extern int CoinSystem_bss_806D1544;
@@ -66,11 +66,11 @@ extern float *KartDriver_GetKartRootMtx(CoinKart *kart);
 extern Vec *KartMovement_GetVelocityPtr(CoinKart *kart);
 extern float KartMovement_GetVelocityMagnitude(CoinKart *kart);
 extern float LUT_Sin12Bit(float deg);
-extern float fn_80186960(float deg);
-extern CoinStats *fn_8024F588(void);
+extern float LUT_CosineDeg(float deg);
+extern CoinStats *RoundResult_GetInstance(void);
 extern void fn_801B377C(void);
-extern unsigned char fn_8016C360(int se);
-extern void fn_8016C394(int se);
+extern unsigned char SoundMgr_IsActive(int se);
+extern void SoundMgr_Stop(int se);
 extern void SoundMgr_PlaySE(int se);
 extern void *GetCourseScene3D(void);
 extern void CObj_LoadProjMatrix(void *scene, Vec *v);
@@ -115,7 +115,7 @@ void CoinSystem_UpdateAll(void)
     Mtx m;
     Coin *p;
 
-    if (lbl_806D1538 == 0) {
+    if (g_coinRowCount == 0) {
         return;
     }
 
@@ -124,7 +124,7 @@ void CoinSystem_UpdateAll(void)
         if (kart == 0 || kart->slot < 0 || kart->slot > 3) {
             continue;
         }
-        for (p = lbl_806D1534; p < lbl_806D1534 + lbl_806D1538; p++) {
+        for (p = g_coinRows; p < g_coinRows + g_coinRowCount; p++) {
             if (kart->coins >= 99) {
                 break;
             }
@@ -156,7 +156,7 @@ void CoinSystem_UpdateAll(void)
         CoinSystem_bss_806D153C--;
     }
 
-    for (c = lbl_806D1534; c < lbl_806D1534 + lbl_806D1538; c++) {
+    for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
         switch (c->state) {
         case 0:
             if (c->timer > 0.0f) {
@@ -203,7 +203,7 @@ void CoinSystem_UpdateAll(void)
                 if (c->mode == 2) {
                     g_coinsCollectedBySlot[c->owner->slot]++;
                     if (c->owner->human == 1 && !g_raceEnded) {
-                        fn_8024F588()->coinsGot++;
+                        RoundResult_GetInstance()->coinsGot++;
                     }
                 }
                 c->count = c->owner->coins;
@@ -215,13 +215,13 @@ void CoinSystem_UpdateAll(void)
                 }
                 if (c->owner->human == 1) {
                     if (c->mode == 2) {
-                        if (fn_8016C360(0x71) == 1) {
-                            fn_8016C394(0x71);
+                        if (SoundMgr_IsActive(0x71) == 1) {
+                            SoundMgr_Stop(0x71);
                         }
                         SoundMgr_PlaySE(0x71);
                     } else {
-                        if (fn_8016C360(0xAB) == 1) {
-                            fn_8016C394(0xAB);
+                        if (SoundMgr_IsActive(0xAB) == 1) {
+                            SoundMgr_Stop(0xAB);
                         }
                         SoundMgr_PlaySE(0xAB);
                     }
@@ -246,7 +246,7 @@ void CoinSystem_UpdateAll(void)
                         c->sparks[i].life = 0.0f;
                         c->sparks[i].x = 5.0f * LUT_Sin12Bit(360.0f * lbl_80495994[CoinSystem_bss_806D1540]);
                         c->sparks[i].y = 10.0f * lbl_80495A94[CoinSystem_bss_806D1544];
-                        c->sparks[i].z = 5.0f * fn_80186960(360.0f * lbl_80495994[CoinSystem_bss_806D1540]);
+                        c->sparks[i].z = 5.0f * LUT_CosineDeg(360.0f * lbl_80495994[CoinSystem_bss_806D1540]);
                         if (++CoinSystem_bss_806D1540 >= 64) {
                             CoinSystem_bss_806D1540 = 0;
                         }

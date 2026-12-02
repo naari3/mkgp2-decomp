@@ -349,18 +349,18 @@ extern void __construct_array();
 extern void __construct_new_array();
 extern void clNormal3D_Construct();
 extern void clNormal3D_SetScale();
-void fn_80121210(void);
-extern void fn_8013D800();
+void SpriteHandle_ResetAll(void);
+extern void __ct__9clCSModelFPvUc();
 extern void fn_80140874();
 extern void fn_8014DD5C();
 extern void fn_8014E004();
 extern void fn_8014E028();
 extern void fn_80157B20();
 extern void fn_80157D18();
-extern unsigned char fn_80169E10(void);
-int fn_80169E20(void);
-extern void fn_80171CD0();
-extern void fn_80293BBC();
+extern unsigned char Backup_IsCardRwAvailable(void);
+int Backup_GetRegion(void);
+extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
+extern void AmSys_GetInfo();
 int isJapanese(void);
 extern unsigned int g_kartStartSlot;
 extern unsigned int lbl_806D7F68;
@@ -375,8 +375,8 @@ extern unsigned int dtor_800869D0[];
 extern unsigned int fn_80149214[];
 extern unsigned int fn_8014E04C[];
 extern char Scene_8014E0C4_rodata_80363D30[];
-extern unsigned int DemoScene1C0_vtable_8048FED8[];
-extern unsigned int lbl_8048FF80[];
+extern unsigned int __vt__14clCSPartsSales[];
+extern unsigned int __vt__Q216clCSSceneAttract15clTaskInterface[];
 extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
 extern void HSD_StateInvalidate(int mask);
 extern unsigned char IsCardValid(void);
@@ -388,8 +388,8 @@ extern unsigned char ServiceEnable_Get(void);
 extern void ServiceMode_UpdateScheduleGate(void);
 extern unsigned char ServiceValue_Get(void);
 extern void __cvt_fp2unsigned();
-void fn_8011F994(int layer);
-extern void fn_80169334(int a, int res, int b, float x, float y, float sx, float sy, float alpha);
+void SpriteHandle_DrawSingleLayer(int layer);
+extern void Draw2D_SpriteScaledAlpha(int a, int res, int b, float x, float y, float sx, float sy, float alpha);
 extern unsigned int lbl_806D8084;
 extern unsigned int lbl_806D8088;
 extern unsigned int lbl_806D808C;
@@ -418,7 +418,7 @@ void fn_8002CFB8(int a, int b, int c, int d);
 extern void fn_8014D848();
 extern void fn_80163614();
 void fn_801699D8(int a, int b);
-extern void fn_8019FEF4();
+extern void SpriteAnim_SeekEnd();
 void fn_801B7CD0(int a);
 extern void fn_801F6804(void *p);
 extern unsigned int g_cupId;
@@ -426,11 +426,11 @@ extern unsigned int g_currentSceneState;
 extern struct TitleDB *lbl_806D10A0;
 extern unsigned int lbl_806D12E1;
 extern unsigned int jumptable_8048FDCC[];
-extern unsigned int EntryScene_vtable_8048FE14[];
-extern unsigned int CourseDemoScene_vtable_8048FE3C[];
-extern unsigned int StatusNoticeScene_vtable_8048FE64[];
-extern unsigned int StatusLogoScene_vtable_8048FE8C[];
-extern unsigned int AttractScene_vtable_8048FF64[];
+extern unsigned int __vt__14clCSPartsTitle[];
+extern unsigned int __vt__16clCSPartsRanking[];
+extern unsigned int __vt__14clCSPartsNamco[];
+extern unsigned int __vt__17clCSPartsNintendo[];
+extern unsigned int __vt__15clCSPartsNamcam[];
 extern void dtor_80080330();
 unsigned char Sprite_AdvanceAnim(void *s, float dt);
 extern const float lbl_806D8060;
@@ -442,8 +442,8 @@ void fn_80120A08(int id);
 void fn_80169C44(void);
 void fn_801933D0(int a);
 extern struct StatusInfo *Scene_8014E0C4_bss_806D1580;
-extern unsigned int lbl_803FE0C8[];
-extern unsigned int Scene_8014E0C4_data_8048FD98[];
+extern unsigned int __vt__16clSceneInterface[];
+extern unsigned int __vt__16clCSSceneAttract[];
 void InitRumbleController(int on);
 unsigned char PreloadResource(int id);
 void SetLocalPcbRole(int role);
@@ -452,11 +452,11 @@ extern bool lbl_806D117C;
 extern unsigned char lbl_806D12B0;
 extern unsigned char lbl_806D12E2;
 extern int lbl_80598A60[];
-extern void dtor_8007D0D4();
+extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
 extern const char *Scene_8014E0C4_data_8048FD50[];
 void Sprite_Destroy(void *s, int flag);
-extern unsigned int NamCamPanelC_vtable_8048FFC0[];
+extern unsigned int __vt__16clCSPartsNamcam2[];
 void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
 extern unsigned int lbl_806D80A8;
 extern unsigned int lbl_806D80AC;
@@ -466,11 +466,11 @@ extern int NamCam_GetImageHandle(void *out, int arg);
 extern void NamCam_LoadImage(void *handle, void *buf, void *out);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 extern void ResCtrl_Init();
-void fn_8011FAFC(struct ResCtrl *c, int layer);
-extern void fn_80121E10(struct ResCtrl *c);
-extern void fn_801698B4(int layer, int id, int flag, float x, float y);
-void fn_801A0004(void *p);
-void fn_801A1280(void);
+void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
+extern void ResCtrl_Clear(struct ResCtrl *c);
+extern void Draw2D_Sprite(int layer, int id, int flag, float x, float y);
+void SpriteAnim_Draw(void *p);
+void SprSlot_ClearAll(void);
 extern unsigned int lbl_806D80B8;
 extern unsigned int lbl_806D80C4;
 extern unsigned int lbl_806D80C8;
@@ -486,8 +486,8 @@ extern unsigned int lbl_806D80F0;
 extern unsigned int lbl_806D80F4;
 extern unsigned int lbl_806D80F8;
 void __destroy_new_array(void *p, void *dtor);
-extern unsigned int TextPanelC_vtable_8048FFE8[];
-void fn_8011FAB8(void);
+extern unsigned int __vt__14clCSPartsRogo2[];
+void SpriteHandle_DrawAllLayersThunk2(void);
 void fn_801F8A34(void *a, void *b, int c);
 void *fn_801F8E58(void);
 void fn_801F93D0(void *t, float sx, float sy);
@@ -504,7 +504,7 @@ extern void Scene3D_Init();
 extern void SceneModel_Init();
 extern void clNormal3D_Exec();
 extern unsigned int lbl_806D806C;
-extern unsigned int lbl_80419EF8[];
+extern unsigned int __vt__9clACamera[];
 void CourseEnvironment_Dtor(void *p, int flag);
 void KartDriver_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int a);
@@ -522,10 +522,10 @@ void SceneDrawList_Reset(void);
 void SetCourseScene3D(void *s);
 void VfxSlotMgr_Shutdown(void);
 void fn_8013DB9C(void);
-unsigned char fn_8019083C(int slot);
-void fn_801909A4(int slot);
+unsigned char clStream_IsPlaying(int slot);
+void clStream_stop(int slot);
 extern struct VObj *lbl_806D10AC;
-extern unsigned int RaceSceneC_vtable_80490010[];
+extern unsigned int __vt__15clCSPartsSales2[];
 void CObj_DebugVizPathFlush(void *c);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
@@ -545,7 +545,7 @@ void clDrawMan_Buckets_Dispatch(VObj *dm);
 void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
 void fn_8013D940(int layer);
-void fn_801695E0(int layer, int id, int c, float x, float y, float s);
+void Draw2D_SpriteAlpha(int layer, int id, int c, float x, float y, float s);
 void fn_802BD6AC(float u, float v);
 void fn_802BD6C0(void);
 extern const float lbl_806D7F58[2];
@@ -591,14 +591,14 @@ extern void Vec3_Copy();
 extern void VfxSlotMgr_Update();
 extern void __assert();
 extern void clStream_setVolume();
-extern void fn_800D3184();
+extern void Vec3_DistanceSqrt();
 extern void fn_8013D59C();
 void fn_8013D608(void *p, float x, float y, float z);
 extern void fn_8013D634();
 void fn_8013D660(void *p, float x, float y);
 extern void fn_8013D704();
 extern void fn_8013DAC8();
-extern void fn_80194AE0();
+extern void ClStream_SetVolume();
 extern void fn_801B3A50();
 extern unsigned int g_pcbSyncReady;
 extern unsigned int lbl_806D80BC;
@@ -660,10 +660,10 @@ extern unsigned int lbl_806D8188;
 struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d);
 float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
 int fn_8013BFCC(int chr);
-int fn_80167744(int n, float t);
-void fn_80167DDC(void *dst, const unsigned short *fmt, float x, float y, ...);
-void fn_80168910(void *dst, const char *fmt, float x, float y, float sx, float sy, ...);
-void fn_80168A4C(void *dst, const char *fmt, float x, float y, ...);
+int Time_GetClockDigit(int n, float t);
+void Draw2D_WTextF1(void *dst, const unsigned short *fmt, float x, float y, ...);
+void Draw2D_TextF1Scaled(void *dst, const char *fmt, float x, float y, float sx, float sy, ...);
+void Draw2D_TextF1(void *dst, const char *fmt, float x, float y, ...);
 const char *get_title_name(void *db, int title, int variant, int chr, int a);
 extern unsigned int lbl_806D818C;
 extern unsigned int lbl_806D8190;
@@ -717,7 +717,7 @@ extern unsigned int lbl_806D8238;
 extern unsigned int lbl_806D823C;
 extern unsigned int lbl_806D8240;
 extern unsigned int lbl_806D8244;
-extern void fn_801F6790(void *p);
+extern void GXSavedState_Restore(void *p);
 void fn_80140810(void *p, int flag);
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
 void fn_80157940(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
@@ -728,7 +728,7 @@ extern void TornadoEffect_ApplyItemVisual_Primary();
 extern void TornadoEffect_ApplyItemVisual_Secondary();
 extern void TornadoEffect_ClearFlagC0AndSetC4();
 extern void fn_80140344();
-extern void fn_80169468();
+extern void Draw2D_SpriteRGBA();
 extern unsigned int lbl_806D80D0;
 extern unsigned int lbl_806D8248;
 extern unsigned int lbl_806D824C;
@@ -754,26 +754,26 @@ float LookupCos(float a);
 float LookupSin(float a);
 void fn_80157C60(void *ret, void *list, void *pos, const void *val);
 void fn_80157DE0(void *ret, void *list, void *pos, const void *val);
-void fn_801F6D58(void *d, void *name, int a, int b);
-void fn_801F6E84(void *d, int a, int b);
-void fn_801F6EAC(void *d, int r, int g, int b, int a);
-void fn_801F6ED0(void *d, float sx, float sy);
-void fn_801F6EEC(void *d, float rot);
-void fn_801F70F0(void *d, float x, float y, float z);
-void fn_801F7198(void *res, void *d, int a);
-void fn_801F7344(void *res, void *d);
+void SpriteTex_SetRect(void *d, void *name, int a, int b);
+void SpriteParams_SetPos(void *d, int a, int b);
+void SpriteParams_SetRGBA(void *d, int r, int g, int b, int a);
+void SpriteParams_SetScale(void *d, float sx, float sy);
+void Spinner_SetAngle(void *d, float rot);
+void ScrollState_SetXY(void *d, float x, float y, float z);
+void G2DSprite_SelectTexture(void *res, void *d, int a);
+void G2DSprite_Init(void *res, void *d);
 extern void fn_801F7D50();
 void fn_801F7E98(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
 void fn_8014017C(void *p);
-void dtor_80060024(void *p, int flag);
-extern unsigned int DemoKart_vtable_8048FF20[];
+void __dt__18clItemBoxResponderFv(void *p, int flag);
+extern unsigned int __vt__13clCSPartsKart[];
 void fn_8013A6F8(void);
-void fn_80173CC4(void *o, int flag);
+void __dt__12HomingMarkerFv(void *o, int flag);
 extern VObj *lbl_806D10D0;
-extern unsigned int DemoScene_vtable_8048FF3C[];
+extern unsigned int __vt__16clCSPartsExplain[];
 extern void PSMTXTrans();
 extern void clItemBoxManager_Update();
 extern void fn_8013A534();
@@ -831,8 +831,8 @@ extern unsigned int lbl_806D834C;
 void clItemBoxManager_Draw(VObj *m);
 void fn_80139810(void);
 void fn_801737CC(void *p);
-extern void fn_801696E4(int layer, int id, int flag, float x, float y, float rot);
-extern void fn_801697C0(int layer, int id, int flag, float x, float y, float sx, float sy);
+extern void Draw2D_SpriteRotated(int layer, int id, int flag, float x, float y, float rot);
+extern void Draw2D_SpriteScaled(int layer, int id, int flag, float x, float y, float sx, float sy);
 extern unsigned int lbl_806D8350;
 extern unsigned int lbl_806D8354;
 extern unsigned int lbl_806D8358;
@@ -963,7 +963,7 @@ struct SetSubList {
 
 extern "C" void GX_EndDraw(int a);
 extern "C" void GX_BeginDraw(void);
-extern "C" void fn_801F7B74(void *obj, void *data, float a);
+extern "C" void G2DSprite_DrawAtZ(void *obj, void *data, float a);
 
 struct ObjListSet {
     char pad0[0x18];
@@ -975,7 +975,7 @@ struct ObjListSet {
             GX_EndDraw(0);
             e = sub[layer].end();
             for (n = sub[layer].begin(); n != e; n = n->next) {
-                fn_801F7B74(n->obj, n->data, -1.0f);
+                G2DSprite_DrawAtZ(n->obj, n->data, -1.0f);
             }
             GX_BeginDraw();
             sub[layer].clear();
@@ -1048,93 +1048,90 @@ struct RaceScene {
 };
 
 void *fn_8014E0C4(int a);
-asm void fn_8014E118(void *self, int a);
-void fn_8014E618(AttractPanel *self);
-asm void fn_8014E804(void);
-void fn_8014F164(CreditPanel *self);
-DemoPanel *fn_8014F2DC(DemoPanel *self, short flag);
-void fn_8014F3D8(void *self);
-void fn_8014F5A8(VObj *p);
+asm void __ct__14clCSPartsSalesFi(void *self, int a);
+void Draw__16clCSSceneAttractFv(AttractPanel *self);
+asm void Update__16clCSSceneAttractFv(void);
+void Update__14clCSPartsTitleFv(CreditPanel *self);
+DemoPanel *__dt__16clCSSceneAttractFv(DemoPanel *self, short flag);
+void __ct__16clCSSceneAttractFv(void *self);
+void Release__16clCSSceneAttractFv(VObj *p);
 void fn_8014F5E0(void);
 void *fn_8014F6A4(void);
-unsigned char fn_8014F6E0(StateObj *o);
-CamPanel *fn_8014F6F4(CamPanel *self, short flag);
-void fn_8014F81C(VObj *p);
-void fn_8014F854(FadeHolder *self);
-void fn_8014F8FC(NamCamPanel *self);
-void fn_8014FC40(void);
-unsigned char fn_8014FE08(unsigned char *o);
-Base *fn_8014FE10(Base *self, short flag);
-void fn_8014FEC4(VObj *p);
-void fn_8014FEFC(TextPanelB *self);
-void fn_80150004(TextPanel *self);
-asm void fn_801500F4(void);
+unsigned char IsDone__16clCSPartsNamcam2Fv(StateObj *o);
+CamPanel *__dt__16clCSPartsNamcam2Fv(CamPanel *self, short flag);
+void Release__16clCSPartsNamcam2Fv(VObj *p);
+void Draw__16clCSPartsNamcam2Fv(FadeHolder *self);
+void Update__16clCSPartsNamcam2Fv(NamCamPanel *self);
+void __ct__16clCSPartsNamcam2Fv(void);
+unsigned char IsDone__14clCSPartsRogo2Fv(unsigned char *o);
+Base *__dt__14clCSPartsRogo2Fv(Base *self, short flag);
+void Release__14clCSPartsRogo2Fv(VObj *p);
+void Draw__14clCSPartsRogo2Fv(TextPanelB *self);
+void Update__14clCSPartsRogo2Fv(TextPanel *self);
+asm void __ct__14clCSPartsRogo2Fii(void);
 asm void fn_801502AC(void);
 asm void fn_8015061C(void);
-unsigned char fn_80150924(unsigned char *o);
-RaceScene *fn_8015092C(RaceScene *self, short flag);
-void fn_80150BE4(VObj *p);
-void fn_80150C1C(RaceScene *self);
-asm void fn_80151234(void);
-asm void fn_80151F08(void);
+unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o);
+RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
+void Release__15clCSPartsSales2Fv(VObj *p);
+void Draw__15clCSPartsSales2Fv(RaceScene *self);
+asm void Update__15clCSPartsSales2Fv(void);
+asm void __ct__15clCSPartsSales2FUci(void);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
-void fn_80152930(VObj *p);
-Base *fn_80152968(Base *self, short flag);
-unsigned char fn_801529EC(StateObj *o);
-void fn_80152A00(CreditPanel *self);
-void fn_80152B2C(VObj *p);
-Base *fn_80152B64(Base *self, short flag);
-void fn_80152C00(struct TaPanel *self);
-unsigned char fn_80153504(StateObj *o);
-void fn_80153518(QuadFade *self);
-void fn_80153594(VObj *p);
-PalObj *fn_801535CC(PalObj *self, short flag);
-void fn_80153668(FadeTimer *o);
-unsigned char fn_80153758(StateObj *o);
-void fn_8015376C(TexFadePanel *self);
-void fn_80153A3C(VObj *p);
-PalObj *fn_80153A74(PalObj *self, short flag);
-void fn_80153AFC(FadeTimer *o);
-unsigned char fn_80153BEC(StateObj *o);
-void fn_80153C00(TexFadePanel *self);
-void fn_80153ED0(VObj *p);
-CourseScene *fn_80153F08(CourseScene *self, short flag);
+void Release__14clCSPartsTitleFv(VObj *p);
+Base *__dt__14clCSPartsTitleFv(Base *self, short flag);
+unsigned char IsDone__14clCSPartsTitleFv(StateObj *o);
+void Draw__14clCSPartsTitleFv(CreditPanel *self);
+void Release__16clCSPartsRankingFv(VObj *p);
+Base *__dt__16clCSPartsRankingFv(Base *self, short flag);
+void Update__16clCSPartsRankingFv(struct TaPanel *self);
+unsigned char IsDone__16clCSPartsRankingFv(StateObj *o);
+void Draw__16clCSPartsRankingFv(QuadFade *self);
+void Release__14clCSPartsNamcoFv(VObj *p);
+PalObj *__dt__14clCSPartsNamcoFv(PalObj *self, short flag);
+void Update__14clCSPartsNamcoFv(FadeTimer *o);
+unsigned char IsDone__14clCSPartsNamcoFv(StateObj *o);
+void Draw__14clCSPartsNamcoFv(TexFadePanel *self);
+void Release__17clCSPartsNintendoFv(VObj *p);
+PalObj *__dt__17clCSPartsNintendoFv(PalObj *self, short flag);
+void Update__17clCSPartsNintendoFv(FadeTimer *o);
+unsigned char IsDone__17clCSPartsNintendoFv(StateObj *o);
+void Draw__17clCSPartsNintendoFv(TexFadePanel *self);
+void Release__14clCSPartsSalesFv(VObj *p);
+CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag);
 struct ObjListSetFull;
 ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
-asm void fn_80154304(void);
+asm void Update__14clCSPartsSalesFv(void);
 void fn_80154FB0(struct SprScene *self, unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
-unsigned char fn_80155398(StateObj *o);
-void fn_801553AC(CourseScene *self);
-Base *fn_801556A0(Base *self, short flag);
-int fn_8015571C(char *o, float *a, float *b, float *c);
-void fn_8015573C(VObj *p);
-CoursePanel *fn_80155774(CoursePanel *self, short flag);
-asm void fn_801558CC(void);
-unsigned char fn_80156FC0(StateObj *o);
-void fn_80156FD4(CoursePanel *self);
-void fn_80157240(VObj *p);
-CamPanel *fn_80157278(CamPanel *self, short flag);
-void fn_80157378(NamCamPanel *self);
-unsigned char fn_801576D8(StateObj *o);
-void fn_801576EC(FadeHolder2 *self);
-void fn_801577C4(void);
-int fn_801577C8(void);
-void fn_801577D0(void);
-Base *dtor_801577D4(Base *self, short flag);
-void fn_8015781C(void);
+unsigned char IsDone__14clCSPartsSalesFv(StateObj *o);
+void Draw__14clCSPartsSalesFv(CourseScene *self);
+Base *__dt__13clCSPartsKartFv(Base *self, short flag);
+int Respond__13clCSPartsKartFPfPfPf(char *o, float *a, float *b, float *c);
+void Release__16clCSPartsExplainFv(VObj *p);
+CoursePanel *__dt__16clCSPartsExplainFv(CoursePanel *self, short flag);
+asm void Update__16clCSPartsExplainFv(void);
+unsigned char IsDone__16clCSPartsExplainFv(StateObj *o);
+void Draw__16clCSPartsExplainFv(CoursePanel *self);
+void Release__15clCSPartsNamcamFv(VObj *p);
+CamPanel *__dt__15clCSPartsNamcamFv(CamPanel *self, short flag);
+void Update__15clCSPartsNamcamFv(NamCamPanel *self);
+unsigned char IsDone__15clCSPartsNamcamFv(StateObj *o);
+void Draw__15clCSPartsNamcamFv(FadeHolder2 *self);
+void Draw__Q216clCSSceneAttract15clTaskInterfaceFv(void);
+int IsDone__Q216clCSSceneAttract15clTaskInterfaceFv(void);
+void Update__Q216clCSSceneAttract15clTaskInterfaceFv(void);
+Base *__dt__Q216clCSSceneAttract15clTaskInterfaceFv(Base *self, short flag);
+void Release__Q216clCSSceneAttract15clTaskInterfaceFv(void);
 void *fn_80157820(void *l);
 ListHead *dtor_80157850(ListHead *self, short flag);
 ListHead *dtor_801578C8(ListHead *self, short flag);
 
 #pragma section R ".extab_user"
 
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; unsigned int f21; unsigned int f22; unsigned int f23; unsigned int f24; unsigned int f25; unsigned int f26; unsigned int f27; unsigned int f28; unsigned int f29; unsigned int f30; unsigned int f31; unsigned int f32; unsigned int f33; unsigned int f34; unsigned int f35; unsigned int f36; unsigned int f37; unsigned int f38; unsigned int f39; unsigned int f40; unsigned int f41; unsigned int f42; unsigned int f43; unsigned int f44; void *f45; unsigned int f46; unsigned int f47; void *f48; unsigned int f49; void *f50; unsigned int f51; unsigned int f52; void *f53; unsigned int f54; void *f55; unsigned int f56; unsigned int f57; void *f58; unsigned int f59; void *f60; unsigned int f61; unsigned int f62; void *f63; unsigned int f64; void *f65; unsigned int f66; unsigned int f67; void *f68; unsigned int f69; void *f70; unsigned int f71; void *f72; unsigned int f73; unsigned int f74; void *f75; unsigned int f76; void *f77; unsigned int f78; unsigned int f79; void *f80; unsigned int f81; unsigned int f82; void *f83; unsigned int f84; unsigned int f85; void *f86; unsigned int f87; unsigned int f88; void *f89; unsigned int f90; void *f91; unsigned int f92; unsigned int f93; void *f94; } extab_fn_8014E118 = { 0x400A0000, 0x0000003C, 0x003D00B8, 0x0000013C, 0x000000B0, 0x00000168, 0x000200B8, 0x0000019C, 0x000000C4, 0x000001B8, 0x000C00B8, 0x000001FC, 0x000000D8, 0x00000208, 0x000000B8, 0x0000021C, 0x000600EC, 0x00000240, 0x000400B8, 0x0000025C, 0x00000100, 0x000002A4, 0x000000B8, 0x000002B4, 0x0000011C, 0x000002C8, 0x00000114, 0x000002D4, 0x0000011C, 0x000002E8, 0x00000130, 0x000003A8, 0x0009013C, 0x000003EC, 0x000E00B8, 0x00000430, 0x00000168, 0x00000438, 0x0000015C, 0x00000458, 0x00000150, 0x00000464, 0x002100B8, 0x00000000, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&dtor_801577D4, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&dtor_801577D4, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&dtor_801577D4, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&dtor_801577D4, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&dtor_801577D4, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&dtor_801577D4, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x0100011C, 0x0A80001D, (void *)&MemoryManager_Free, 0x8680001E, 0x00000000, (void *)&dtor_801577D4, 0x07800018, 0x0000000C, (void *)&dtor_80157850, 0x07800018, 0x00000000, (void *)&dtor_801578C8, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&dtor_801577D4 };
+__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; unsigned int f21; unsigned int f22; unsigned int f23; unsigned int f24; unsigned int f25; unsigned int f26; unsigned int f27; unsigned int f28; unsigned int f29; unsigned int f30; unsigned int f31; unsigned int f32; unsigned int f33; unsigned int f34; unsigned int f35; unsigned int f36; unsigned int f37; unsigned int f38; unsigned int f39; unsigned int f40; unsigned int f41; unsigned int f42; unsigned int f43; unsigned int f44; void *f45; unsigned int f46; unsigned int f47; void *f48; unsigned int f49; void *f50; unsigned int f51; unsigned int f52; void *f53; unsigned int f54; void *f55; unsigned int f56; unsigned int f57; void *f58; unsigned int f59; void *f60; unsigned int f61; unsigned int f62; void *f63; unsigned int f64; void *f65; unsigned int f66; unsigned int f67; void *f68; unsigned int f69; void *f70; unsigned int f71; void *f72; unsigned int f73; unsigned int f74; void *f75; unsigned int f76; void *f77; unsigned int f78; unsigned int f79; void *f80; unsigned int f81; unsigned int f82; void *f83; unsigned int f84; unsigned int f85; void *f86; unsigned int f87; unsigned int f88; void *f89; unsigned int f90; void *f91; unsigned int f92; unsigned int f93; void *f94; } extab_fn_8014E118 = { 0x400A0000, 0x0000003C, 0x003D00B8, 0x0000013C, 0x000000B0, 0x00000168, 0x000200B8, 0x0000019C, 0x000000C4, 0x000001B8, 0x000C00B8, 0x000001FC, 0x000000D8, 0x00000208, 0x000000B8, 0x0000021C, 0x000600EC, 0x00000240, 0x000400B8, 0x0000025C, 0x00000100, 0x000002A4, 0x000000B8, 0x000002B4, 0x0000011C, 0x000002C8, 0x00000114, 0x000002D4, 0x0000011C, 0x000002E8, 0x00000130, 0x000003A8, 0x0009013C, 0x000003EC, 0x000E00B8, 0x00000430, 0x00000168, 0x00000438, 0x0000015C, 0x00000458, 0x00000150, 0x00000464, 0x002100B8, 0x00000000, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x0100011C, 0x0A80001D, (void *)&MemoryManager_Free, 0x8680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x07800018, 0x0000000C, (void *)&dtor_80157850, 0x07800018, 0x00000000, (void *)&dtor_801578C8, 0x0A800018, (void *)&MemoryManager_TimedFree, 0x8680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv };
 
 
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; unsigned int f21; unsigned int f22; unsigned int f23; unsigned int f24; unsigned int f25; unsigned int f26; unsigned int f27; unsigned int f28; unsigned int f29; unsigned int f30; unsigned int f31; unsigned int f32; unsigned int f33; unsigned int f34; unsigned int f35; unsigned int f36; unsigned int f37; unsigned int f38; unsigned int f39; unsigned int f40; unsigned int f41; unsigned int f42; unsigned int f43; unsigned int f44; unsigned int f45; unsigned int f46; unsigned int f47; unsigned int f48; unsigned int f49; unsigned int f50; unsigned int f51; unsigned int f52; unsigned int f53; unsigned int f54; unsigned int f55; void *f56; unsigned int f57; unsigned int f58; void *f59; unsigned int f60; void *f61; unsigned int f62; unsigned int f63; void *f64; unsigned int f65; unsigned int f66; void *f67; unsigned int f68; void *f69; unsigned int f70; unsigned int f71; void *f72; unsigned int f73; void *f74; unsigned int f75; void *f76; unsigned int f77; unsigned int f78; void *f79; unsigned int f80; void *f81; unsigned int f82; void *f83; unsigned int f84; unsigned int f85; void *f86; unsigned int f87; unsigned int f88; void *f89; unsigned int f90; void *f91; unsigned int f92; void *f93; unsigned int f94; unsigned int f95; void *f96; unsigned int f97; unsigned int f98; void *f99; unsigned int f100; void *f101; unsigned int f102; void *f103; unsigned int f104; void *f105; unsigned int f106; void *f107; unsigned int f108; void *f109; unsigned int f110; void *f111; unsigned int f112; void *f113; unsigned int f114; void *f115; unsigned int f116; void *f117; } extab_fn_8014E804 = { 0x180A0000, 0x00000248, 0x000000E4, 0x00000260, 0x001700D8, 0x000002FC, 0x00000104, 0x00000314, 0x000D00F8, 0x00000430, 0x00000118, 0x00000498, 0x00120134, 0x000004F8, 0x0000012C, 0x00000508, 0x00000134, 0x00000520, 0x00000148, 0x00000540, 0x00050134, 0x000005B4, 0x0011015C, 0x00000610, 0x00000154, 0x00000620, 0x0000015C, 0x00000638, 0x00000170, 0x00000658, 0x0005015C, 0x000006C0, 0x000E0184, 0x0000071C, 0x0000017C, 0x0000072C, 0x00130184, 0x000007DC, 0x00000198, 0x00000808, 0x000001A0, 0x00000850, 0x000001A8, 0x00000874, 0x000001B0, 0x000008A0, 0x000001B8, 0x000008C4, 0x000001C0, 0x000008E8, 0x000001C8, 0x0000090C, 0x000001D0, 0x00000000, 0x0780001D, 0x00000034, (void *)&dtor_80080330, 0x0680001D, 0x00000000, (void *)&dtor_801577D4, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x0780001D, 0x00000034, (void *)&dtor_80080330, 0x0680001D, 0x00000000, (void *)&dtor_801577D4, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x0680001D, 0x00000000, (void *)&dtor_801577D4, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x0680001E, 0x00000000, (void *)&dtor_801577D4, 0x8A80001E, (void *)&MemoryManager_TimedFree, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x01000134, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x0680001E, 0x00000000, (void *)&dtor_801577D4, 0x8A80001E, (void *)&MemoryManager_TimedFree, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x0100015C, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x0680001E, 0x00000000, (void *)&dtor_801577D4, 0x8A80001E, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree };
-
-
-
+__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; unsigned int f21; unsigned int f22; unsigned int f23; unsigned int f24; unsigned int f25; unsigned int f26; unsigned int f27; unsigned int f28; unsigned int f29; unsigned int f30; unsigned int f31; unsigned int f32; unsigned int f33; unsigned int f34; unsigned int f35; unsigned int f36; unsigned int f37; unsigned int f38; unsigned int f39; unsigned int f40; unsigned int f41; unsigned int f42; unsigned int f43; unsigned int f44; unsigned int f45; unsigned int f46; unsigned int f47; unsigned int f48; unsigned int f49; unsigned int f50; unsigned int f51; unsigned int f52; unsigned int f53; unsigned int f54; unsigned int f55; void *f56; unsigned int f57; unsigned int f58; void *f59; unsigned int f60; void *f61; unsigned int f62; unsigned int f63; void *f64; unsigned int f65; unsigned int f66; void *f67; unsigned int f68; void *f69; unsigned int f70; unsigned int f71; void *f72; unsigned int f73; void *f74; unsigned int f75; void *f76; unsigned int f77; unsigned int f78; void *f79; unsigned int f80; void *f81; unsigned int f82; void *f83; unsigned int f84; unsigned int f85; void *f86; unsigned int f87; unsigned int f88; void *f89; unsigned int f90; void *f91; unsigned int f92; void *f93; unsigned int f94; unsigned int f95; void *f96; unsigned int f97; unsigned int f98; void *f99; unsigned int f100; void *f101; unsigned int f102; void *f103; unsigned int f104; void *f105; unsigned int f106; void *f107; unsigned int f108; void *f109; unsigned int f110; void *f111; unsigned int f112; void *f113; unsigned int f114; void *f115; unsigned int f116; void *f117; } extab_fn_8014E804 = { 0x180A0000, 0x00000248, 0x000000E4, 0x00000260, 0x001700D8, 0x000002FC, 0x00000104, 0x00000314, 0x000D00F8, 0x00000430, 0x00000118, 0x00000498, 0x00120134, 0x000004F8, 0x0000012C, 0x00000508, 0x00000134, 0x00000520, 0x00000148, 0x00000540, 0x00050134, 0x000005B4, 0x0011015C, 0x00000610, 0x00000154, 0x00000620, 0x0000015C, 0x00000638, 0x00000170, 0x00000658, 0x0005015C, 0x000006C0, 0x000E0184, 0x0000071C, 0x0000017C, 0x0000072C, 0x00130184, 0x000007DC, 0x00000198, 0x00000808, 0x000001A0, 0x00000850, 0x000001A8, 0x00000874, 0x000001B0, 0x000008A0, 0x000001B8, 0x000008C4, 0x000001C0, 0x000008E8, 0x000001C8, 0x0000090C, 0x000001D0, 0x00000000, 0x0780001D, 0x00000034, (void *)&dtor_80080330, 0x0680001D, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x0780001D, 0x00000034, (void *)&dtor_80080330, 0x0680001D, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x0680001D, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x0680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x8A80001E, (void *)&MemoryManager_TimedFree, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x01000134, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x0680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x8A80001E, (void *)&MemoryManager_TimedFree, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x0100015C, 0x0A80001D, (void *)&MemoryManager_TimedFree, 0x0680001E, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x8A80001E, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree, 0x8A80001D, (void *)&MemoryManager_TimedFree };
 
 
 
@@ -1149,7 +1146,10 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 
 
 
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; unsigned int f15; void *f16; unsigned int f17; void *f18; unsigned int f19; unsigned int f20; void *f21; } extab_fn_801500F4 = { 0x300A0000, 0x00000060, 0x00050038, 0x00000094, 0x00000030, 0x000000D4, 0x00000038, 0x000000DC, 0x00090044, 0x00000120, 0x000C0038, 0x00000000, 0x0A80001A, (void *)&MemoryManager_TimedFree, 0x8680001D, 0x00000000, (void *)&dtor_801577D4, 0x0A80001C, (void *)&MemoryManager_Free, 0x8680001D, 0x00000000, (void *)&dtor_801577D4 };
+
+
+
+__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; unsigned int f15; void *f16; unsigned int f17; void *f18; unsigned int f19; unsigned int f20; void *f21; } extab_fn_801500F4 = { 0x300A0000, 0x00000060, 0x00050038, 0x00000094, 0x00000030, 0x000000D4, 0x00000038, 0x000000DC, 0x00090044, 0x00000120, 0x000C0038, 0x00000000, 0x0A80001A, (void *)&MemoryManager_TimedFree, 0x8680001D, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A80001C, (void *)&MemoryManager_Free, 0x8680001D, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; void *f9; unsigned int f10; void *f11; unsigned int f12; void *f13; } extab_fn_801502AC = { 0x380A0000, 0x0000006C, 0x00000020, 0x00000198, 0x00000028, 0x000001C8, 0x00000030, 0x00000000, 0x8A800019, (void *)&MemoryManager_TimedFree, 0x8A80001A, (void *)&MemoryManager_TimedFree, 0x8A800019, (void *)&MemoryManager_TimedFree };
 
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; void *f11; unsigned int f12; void *f13; unsigned int f14; void *f15; unsigned int f16; void *f17; } extab_fn_8015061C = { 0x300A0000, 0x000000E8, 0x00000028, 0x00000144, 0x00000030, 0x0000027C, 0x00000038, 0x000002E4, 0x00000040, 0x00000000, 0x8A80001E, (void *)&MemoryManager_TimedFree, 0x8A80001E, (void *)&MemoryManager_TimedFree, 0x8A80001A, (void *)&MemoryManager_TimedFree, 0x8A80001A, (void *)&MemoryManager_TimedFree };
@@ -1159,7 +1159,7 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_fn_80151234 = { 0x408A0000, 0x000004B4, 0x00000010, 0x00000000, 0x8A800018, (void *)&MemoryManager_TimedFree };
 
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; void *f21; unsigned int f22; unsigned int f23; void *f24; unsigned int f25; void *f26; unsigned int f27; unsigned int f28; void *f29; unsigned int f30; void *f31; unsigned int f32; unsigned int f33; void *f34; unsigned int f35; void *f36; unsigned int f37; unsigned int f38; void *f39; } extab_fn_80151F08 = { 0x384A0000, 0x00000048, 0x00F70058, 0x00000430, 0x00000050, 0x00000438, 0x00040058, 0x00000468, 0x00000064, 0x00000478, 0x001C0058, 0x000004F4, 0x00000078, 0x00000528, 0x00020058, 0x0000055C, 0x0000008C, 0x00000574, 0x008A0058, 0x00000000, 0x0A80001B, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&dtor_801577D4, 0x0A80001B, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&dtor_801577D4, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&dtor_801577D4, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&dtor_801577D4 };
+__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; void *f21; unsigned int f22; unsigned int f23; void *f24; unsigned int f25; void *f26; unsigned int f27; unsigned int f28; void *f29; unsigned int f30; void *f31; unsigned int f32; unsigned int f33; void *f34; unsigned int f35; void *f36; unsigned int f37; unsigned int f38; void *f39; } extab_fn_80151F08 = { 0x384A0000, 0x00000048, 0x00F70058, 0x00000430, 0x00000050, 0x00000438, 0x00040058, 0x00000468, 0x00000064, 0x00000478, 0x001C0058, 0x000004F4, 0x00000078, 0x00000528, 0x00020058, 0x0000055C, 0x0000008C, 0x00000574, 0x008A0058, 0x00000000, 0x0A80001B, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A80001B, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv };
 
 
 
@@ -1207,12 +1207,12 @@ __declspec(section ".extab_user") static const unsigned char extab_fn_801558CC[8
 #pragma section R ".extabindex_user"
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_8014E118 = {
-    (void *)&fn_8014E118, 0x00000500, (void *)&extab_fn_8014E118
+    (void *)&__ct__14clCSPartsSalesFi, 0x00000500, (void *)&extab_fn_8014E118
 };
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_8014E804 = {
-    (void *)&fn_8014E804, 0x00000960, (void *)&extab_fn_8014E804
+    (void *)&Update__16clCSSceneAttractFv, 0x00000960, (void *)&extab_fn_8014E804
 };
 
 
@@ -1232,7 +1232,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801500F4 = {
-    (void *)&fn_801500F4, 0x000001B8, (void *)&extab_fn_801500F4
+    (void *)&__ct__14clCSPartsRogo2Fii, 0x000001B8, (void *)&extab_fn_801500F4
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801502AC = {
     (void *)&fn_801502AC, 0x00000370, (void *)&extab_fn_801502AC
@@ -1246,11 +1246,11 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80151234 = {
-    (void *)&fn_80151234, 0x00000CD4, (void *)&extab_fn_80151234
+    (void *)&Update__15clCSPartsSales2Fv, 0x00000CD4, (void *)&extab_fn_80151234
 };
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80151F08 = {
-    (void *)&fn_80151F08, 0x000007BC, (void *)&extab_fn_80151F08
+    (void *)&__ct__15clCSPartsSales2FUci, 0x000007BC, (void *)&extab_fn_80151F08
 };
 
 
@@ -1276,7 +1276,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 };
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80154304 = {
-    (void *)&fn_80154304, 0x00000CAC, (void *)&extab_fn_80154304
+    (void *)&Update__14clCSPartsSalesFv, 0x00000CAC, (void *)&extab_fn_80154304
 };
 
 
@@ -1286,7 +1286,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801558CC = {
-    (void *)&fn_801558CC, 0x000016F4, (void *)extab_fn_801558CC
+    (void *)&Update__16clCSPartsExplainFv, 0x000016F4, (void *)extab_fn_801558CC
 };
 
 
@@ -1301,12 +1301,12 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 }
 
 struct DemoScene1C0 {
-    inline DemoScene1C0(int a) { fn_8014E118(this, a); }
+    inline DemoScene1C0(int a) { __ct__14clCSPartsSalesFi(this, a); }
     char pad[0x1C0];
 };
 
 struct Panel44 {
-    inline Panel44() { fn_8014F3D8(this); }
+    inline Panel44() { __ct__16clCSSceneAttractFv(this); }
     char pad[0x44];
 };
 
@@ -1317,25 +1317,25 @@ extern "C" void *fn_8014E0C4(int a) {
     return new DemoScene1C0(a);
 }
 
-extern "C" asm void fn_8014E118(void *self, int a) { /* 0x8014E118 size:0x500 */
+extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 size:0x500 */
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r6, lbl_8048FF80@ha
-    lis r5, DemoScene1C0_vtable_8048FED8@ha
+    lis r6, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+    lis r5, __vt__14clCSPartsSales@ha
     stw r0, 0x34(r1)
-    addi r0, r5, DemoScene1C0_vtable_8048FED8@l
+    addi r0, r5, __vt__14clCSPartsSales@l
     lis r7, Scene_8014E0C4_rodata_80363D30@ha
     stmw r24, 0x10(r1)
     mr r30, r3
-    addi r3, r6, lbl_8048FF80@l
+    addi r3, r6, __vt__Q216clCSSceneAttract15clTaskInterface@l
     mr r25, r4
     addi r31, r7, Scene_8014E0C4_rodata_80363D30@l
     stw r3, 0x0(r30)
     stw r0, 0x0(r30)
-    bl fn_80121210
+    bl SpriteHandle_ResetAll
     bl DrawManager_GetOrCreate
-    bl fn_80169E20
+    bl Backup_GetRegion
     stw r3, 0x4(r30)
     li r3, 0x0
     lfs f1, lbl_806D8070(r2)
@@ -1363,7 +1363,7 @@ extern "C" asm void fn_8014E118(void *self, int a) { /* 0x8014E118 size:0x500 */
     bl isJapanese
     cmpwi r3, 0x1
     bne fn_8014E118_L_8014E1EC
-    bl fn_80169E10
+    bl Backup_IsCardRwAvailable
     clrlwi r0, r3, 24
     cmplwi r0, 0x1
     bne fn_8014E118_L_8014E1E0
@@ -1375,7 +1375,7 @@ extern "C" asm void fn_8014E118(void *self, int a) { /* 0x8014E118 size:0x500 */
     stw r0, 0x24(r30)
     b fn_8014E118_L_8014E210
     fn_8014E118_L_8014E1EC:
-    bl fn_80169E10
+    bl Backup_IsCardRwAvailable
     clrlwi r0, r3, 24
     cmplwi r0, 0x1
     bne fn_8014E118_L_8014E208
@@ -1468,7 +1468,7 @@ extern "C" asm void fn_8014E118(void *self, int a) { /* 0x8014E118 size:0x500 */
     mr r3, r24
     addi r4, r31, 0x3838
     fmr f2, f1
-    bl fn_80171CD0
+    bl __ct__11clLensFlareFPCcP8HSD_JObjff
     fn_8014E118_L_8014E34C:
     stw r24, 0x1a8(r30)
     lwz r3, 0x14(r30)
@@ -1507,7 +1507,7 @@ extern "C" asm void fn_8014E118(void *self, int a) { /* 0x8014E118 size:0x500 */
     beq fn_8014E118_L_8014E3E0
     addi r4, r31, 0x3860
     li r5, 0x0
-    bl fn_8013D800
+    bl __ct__9clCSModelFPvUc
     fn_8014E118_L_8014E3E0:
     stw r25, 0x0(r24)
     li r3, 0x20
@@ -1516,7 +1516,7 @@ extern "C" asm void fn_8014E118(void *self, int a) { /* 0x8014E118 size:0x500 */
     beq fn_8014E118_L_8014E400
     addi r4, r31, 0x386c
     li r5, 0x0
-    bl fn_8013D800
+    bl __ct__9clCSModelFPvUc
     fn_8014E118_L_8014E400:
     stw r25, 0x4(r24)
     addi r4, r31, 0x311c
@@ -1584,7 +1584,7 @@ extern "C" asm void fn_8014E118(void *self, int a) { /* 0x8014E118 size:0x500 */
     stw r0, 0x18(r3)
     lwz r3, 0x1bc(r30)
     stw r0, 0x248(r3)
-    bl fn_80293BBC
+    bl AmSys_GetInfo
     mr r29, r3
     lwz r3, 0x1bc(r30)
     addi r4, r31, 0x3884
@@ -1659,22 +1659,22 @@ extern "C" asm void fn_8014E118(void *self, int a) { /* 0x8014E118 size:0x500 */
     blr
 }
 
-extern "C" void fn_8014E618(AttractPanel *self) {
+extern "C" void Draw__16clCSSceneAttractFv(AttractPanel *self) {
     if (!self->done) {
         if (self->obj != 0) {
             self->obj->v14();
         }
         ServiceMode_UpdateScheduleGate();
-        if (fn_80169E10() && IsCardValid() == 1) {
+        if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
             if (!ServiceEnable_Get() || ServiceValue_Get()) {
-                fn_80169334(0, 0x1553, 0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f);
+                Draw2D_SpriteScaledAlpha(0, 0x1553, 0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f);
             } else if (Sci2Card_GetReceiptTestFlag()) {
-                fn_80169334(0, 0x1554, 0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f);
+                Draw2D_SpriteScaledAlpha(0, 0x1554, 0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f);
             } else {
-                fn_80169334(0, 0x1554, 0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f);
+                Draw2D_SpriteScaledAlpha(0, 0x1554, 0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f);
             }
         }
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         if (Scene_8014E0C4_rodata_80367488[self->idx].on) {
             float s = LUT_Sin12Bit(Saturate_Double(1.5f * self->t, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
@@ -1687,12 +1687,12 @@ extern "C" void fn_8014E618(AttractPanel *self) {
             self->t = 0.0f;
             self->blink = 0;
         }
-        fn_8011F994(6);
+        SpriteHandle_DrawSingleLayer(6);
         HSD_StateInvalidate(-1);
     }
 }
 
-extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
+extern "C" asm void Update__16clCSSceneAttractFv(void) { /* 0x8014E804 size:0x960 */
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
@@ -1844,11 +1844,11 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     bl Alloc
     mr. r29, r3
     beq fn_8014E804_L_8014EAC0
-    lis r4, lbl_8048FF80@ha
-    lis r3, StatusLogoScene_vtable_8048FE8C@ha
-    addi r0, r4, lbl_8048FF80@l
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+    lis r3, __vt__17clCSPartsNintendo@ha
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     stw r0, 0x0(r29)
-    addi r0, r3, StatusLogoScene_vtable_8048FE8C@l
+    addi r0, r3, __vt__17clCSPartsNintendo@l
     addi r3, r29, 0x34
     stw r0, 0x0(r29)
     bl fn_801F6804
@@ -1893,11 +1893,11 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     bl Alloc
     mr. r29, r3
     beq fn_8014E804_L_8014EB4C
-    lis r4, lbl_8048FF80@ha
-    lis r3, StatusNoticeScene_vtable_8048FE64@ha
-    addi r0, r4, lbl_8048FF80@l
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+    lis r3, __vt__14clCSPartsNamco@ha
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     stw r0, 0x0(r29)
-    addi r0, r3, StatusNoticeScene_vtable_8048FE64@l
+    addi r0, r3, __vt__14clCSPartsNamco@l
     addi r3, r29, 0x34
     stw r0, 0x0(r29)
     bl fn_801F6804
@@ -1969,12 +1969,12 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     bl Alloc
     mr. r29, r3
     beq fn_8014E804_L_8014EC34
-    lis r4, lbl_8048FF80@ha
-    lis r3, CourseDemoScene_vtable_8048FE3C@ha
-    addi r0, r4, lbl_8048FF80@l
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+    lis r3, __vt__16clCSPartsRanking@ha
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     lfs f0, lbl_806D8064(r2)
     stw r0, 0x0(r29)
-    addi r3, r3, CourseDemoScene_vtable_8048FE3C@l
+    addi r3, r3, __vt__16clCSPartsRanking@l
     li r0, 0x0
     stw r3, 0x0(r29)
     stw r0, 0x4(r29)
@@ -2004,13 +2004,13 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     bl Alloc
     mr. r30, r3
     beq fn_8014E804_L_8014ED58
-    lis r4, lbl_8048FF80@ha
-    lis r3, EntryScene_vtable_8048FE14@ha
-    addi r0, r4, lbl_8048FF80@l
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+    lis r3, __vt__14clCSPartsTitle@ha
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     stw r0, 0x0(r30)
-    addi r0, r3, EntryScene_vtable_8048FE14@l
+    addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
-    bl fn_80169E20
+    bl Backup_GetRegion
     stw r3, 0x4(r30)
     li r4, 0x0
     lfs f0, lbl_806D8064(r2)
@@ -2056,7 +2056,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     li r0, 0x1
     stw r0, 0x4(r3)
     lwz r3, 0x24(r30)
-    bl fn_8019FEF4
+    bl SpriteAnim_SeekEnd
     fn_8014E804_L_8014ED44:
     mr r3, r30
     lwz r12, 0x0(r30)
@@ -2081,13 +2081,13 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     bl Alloc
     mr. r30, r3
     beq fn_8014E804_L_8014EE70
-    lis r4, lbl_8048FF80@ha
-    lis r3, EntryScene_vtable_8048FE14@ha
-    addi r0, r4, lbl_8048FF80@l
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+    lis r3, __vt__14clCSPartsTitle@ha
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     stw r0, 0x0(r30)
-    addi r0, r3, EntryScene_vtable_8048FE14@l
+    addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
-    bl fn_80169E20
+    bl Backup_GetRegion
     stw r3, 0x4(r30)
     li r0, 0x0
     lfs f0, lbl_806D8064(r2)
@@ -2132,7 +2132,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     li r0, 0x1
     stw r0, 0x4(r3)
     lwz r3, 0x24(r30)
-    bl fn_8019FEF4
+    bl SpriteAnim_SeekEnd
     fn_8014E804_L_8014EE5C:
     mr r3, r30
     lwz r12, 0x0(r30)
@@ -2148,12 +2148,12 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     bl Alloc
     mr. r30, r3
     beq fn_8014E804_L_8014EF7C
-    lis r4, lbl_8048FF80@ha
-    lis r3, AttractScene_vtable_8048FF64@ha
-    addi r0, r4, lbl_8048FF80@l
+    lis r4, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+    lis r3, __vt__15clCSPartsNamcam@ha
+    addi r0, r4, __vt__Q216clCSSceneAttract15clTaskInterface@l
     lfs f0, lbl_806D8064(r2)
     stw r0, 0x0(r30)
-    addi r3, r3, AttractScene_vtable_8048FF64@l
+    addi r3, r3, __vt__15clCSPartsNamcam@l
     li r0, 0x0
     stw r3, 0x0(r30)
     stw r0, 0x4(r30)
@@ -2235,7 +2235,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014EFE0
     li r4, 0x0
     li r5, -0x1
-    bl fn_80151F08
+    bl __ct__15clCSPartsSales2FUci
     fn_8014E804_L_8014EFE0:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -2248,7 +2248,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F00C
     li r4, 0x1
     li r5, -0x1
-    bl fn_80151F08
+    bl __ct__15clCSPartsSales2FUci
     fn_8014E804_L_8014F00C:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -2267,7 +2267,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F054
     li r4, 0x0
     li r5, 0x0
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F054:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F07C
@@ -2278,7 +2278,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F078
     li r4, 0x0
     li r5, 0x1
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F078:
     stw r29, 0x8(r31)
     fn_8014E804_L_8014F07C:
@@ -2291,7 +2291,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F0A4
     li r4, 0x1
     li r5, 0x0
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F0A4:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -2301,7 +2301,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F0C8
     li r4, 0x2
     li r5, 0x2
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F0C8:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -2311,7 +2311,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     beq fn_8014E804_L_8014F0EC
     li r4, 0x3
     li r5, 0x1
-    bl fn_801500F4
+    bl __ct__14clCSPartsRogo2Fii
     fn_8014E804_L_8014F0EC:
     stw r29, 0x8(r31)
     b fn_8014E804_L_8014F114
@@ -2321,7 +2321,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     bl Alloc
     mr. r29, r3
     beq fn_8014E804_L_8014F110
-    bl fn_8014FC40
+    bl __ct__16clCSPartsNamcam2Fv
     fn_8014E804_L_8014F110:
     stw r29, 0x8(r31)
     fn_8014E804_L_8014F114:
@@ -2348,7 +2348,7 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     blr
 }
 
-extern "C" void fn_8014F164(CreditPanel *self) {
+extern "C" void Update__14clCSPartsTitleFv(CreditPanel *self) {
     float fade;
     int prev;
     int start;
@@ -2383,9 +2383,9 @@ extern "C" void fn_8014F164(CreditPanel *self) {
     }
 }
 
-extern "C" DemoPanel *fn_8014F2DC(DemoPanel *self, short flag) {
+extern "C" DemoPanel *__dt__16clCSSceneAttractFv(DemoPanel *self, short flag) {
     if (self != 0) {
-        self->vt = Scene_8014E0C4_data_8048FD98;
+        self->vt = __vt__16clCSSceneAttract;
         fn_80120A08(0x1553);
         fn_80120A08(0x1554);
         if (self->f8 != 0) {
@@ -2400,11 +2400,11 @@ extern "C" DemoPanel *fn_8014F2DC(DemoPanel *self, short flag) {
         fn_8002CFB8(0, 0, 0, 0xFF);
         fn_801699D8(0, 0);
         fn_80169C44();
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         SetResourceLoadingFlag(0);
         if (self != 0) {
-            self->vt = lbl_803FE0C8;
+            self->vt = __vt__16clSceneInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -2467,7 +2467,7 @@ StatusScene::StatusScene() {
         fC = 1;
     }
     lbl_806D12E2 = 0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
     if (StrPcb_GetInstance() != 0) {
         StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);
@@ -2494,7 +2494,7 @@ StatusScene::StatusScene() {
     PreloadResource(0x1554);
 }
 
-extern "C" void fn_8014F5A8(VObj *p) {
+extern "C" void Release__16clCSSceneAttractFv(VObj *p) {
     delete p;
 }
 
@@ -2512,14 +2512,14 @@ extern "C" void *fn_8014F6A4(void) {
     return new Panel44;
 }
 
-extern "C" unsigned char fn_8014F6E0(StateObj *o) {
+extern "C" unsigned char IsDone__16clCSPartsNamcam2Fv(StateObj *o) {
     return o->state == 9;
 }
 
-extern "C" CamPanel *fn_8014F6F4(CamPanel *self, short flag) {
+extern "C" CamPanel *__dt__16clCSPartsNamcam2Fv(CamPanel *self, short flag) {
     if (self != 0) {
         NamCamObj *cam;
-        self->vt = NamCamPanelC_vtable_8048FFC0;
+        self->vt = __vt__16clCSPartsNamcam2;
         if (self->cam != 0) {
             cam = self->cam;
             if (GetVBlankFlag() && cam->active) {
@@ -2545,10 +2545,10 @@ extern "C" CamPanel *fn_8014F6F4(CamPanel *self, short flag) {
         if (self->sprB != 0) {
             Sprite_Destroy(self->sprB, 1);
         }
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -2557,21 +2557,21 @@ extern "C" CamPanel *fn_8014F6F4(CamPanel *self, short flag) {
     return self;
 }
 
-extern "C" void fn_8014F81C(VObj *p) {
+extern "C" void Release__16clCSPartsNamcam2Fv(VObj *p) {
     delete p;
 }
 
-extern "C" void fn_8014F854(FadeHolder *self) {
-    fn_8011F994(0);
+extern "C" void Draw__16clCSPartsNamcam2Fv(FadeHolder *self) {
+    SpriteHandle_DrawSingleLayer(0);
     if (self->fade != 0) {
         FlashFadeOverlay_Draw(self->fade, 99.0f, 3.0f, 539.0f, 285.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
     }
-    fn_8011F994(4);
-    fn_8011F994(5);
-    fn_8011F994(6);
+    SpriteHandle_DrawSingleLayer(4);
+    SpriteHandle_DrawSingleLayer(5);
+    SpriteHandle_DrawSingleLayer(6);
 }
 
-extern "C" void fn_8014F8FC(NamCamPanel *self) {
+extern "C" void Update__16clCSPartsNamcam2Fv(NamCamPanel *self) {
     float fade;
     NamCamObj *cam;
     char info[0xC];
@@ -2580,18 +2580,18 @@ extern "C" void fn_8014F8FC(NamCamPanel *self) {
     if (self->state == 9) {
         return;
     }
-    fn_801698B4(0, 0x1499, 0, 320.0f, 240.0f);
-    fn_801698B4(5, 0x149B, 0, 97.0f, 284.0f);
-    fn_801698B4(5, 0x149C, 0, 544.0f, 284.0f);
+    Draw2D_Sprite(0, 0x1499, 0, 320.0f, 240.0f);
+    Draw2D_Sprite(5, 0x149B, 0, 97.0f, 284.0f);
+    Draw2D_Sprite(5, 0x149C, 0, 544.0f, 284.0f);
     if (self->logo) {
-        fn_801698B4(6, 0x50D, 0, 320.0f, 160.0f);
+        Draw2D_Sprite(6, 0x50D, 0, 320.0f, 160.0f);
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     if (self->sprA != 0) {
         Sprite_AdvanceAnim(self->sprA, 0.0165f);
     }
     if (self->sprA != 0) {
-        fn_801A0004(self->sprA);
+        SpriteAnim_Draw(self->sprA);
     }
     if (self->sprB != 0) {
         self->scroll += 4.0f;
@@ -2605,7 +2605,7 @@ extern "C" void fn_8014F8FC(NamCamPanel *self) {
             self->sprB->z = ofs;
         }
         Sprite_AdvanceAnim(self->sprB, 0.0165f);
-        fn_801A0004(self->sprB);
+        SpriteAnim_Draw(self->sprB);
     }
     cam = self->cam;
     if (cam != 0 && GetVBlankFlag() && cam->active) {
@@ -2646,12 +2646,12 @@ extern "C" void fn_8014F8FC(NamCamPanel *self) {
     }
     if (0.0f < self->alpha) {
         ResCtrl c;
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.mode = 2;
         c.Show(320.0f, 240.0f, 1.0f);
         c.SetSize(640.0f, 480.0f);
         c.SetColor((unsigned char)(255.0f * self->alpha));
-        fn_8011FAFC(&c, 7);
+        SpriteHandle_DrawOnce(&c, 7);
     }
 }
 
@@ -2742,7 +2742,7 @@ NamCamPanelC::NamCamPanelC() {
     if (sprA != 0) {
         sprA->SetPos(320.0f, 137.0f);
     }
-    if (fn_80169E20() == 0) {
+    if (Backup_GetRegion() == 0) {
         sprB = new SceneSprite(0x13D, 1, 0);
         width = 450.0f;
     } else {
@@ -2751,23 +2751,23 @@ NamCamPanelC::NamCamPanelC() {
     }
 }
 
-extern "C" unsigned char fn_8014FE08(unsigned char *o) {
+extern "C" unsigned char IsDone__14clCSPartsRogo2Fv(unsigned char *o) {
     return o[4];
 }
 
-extern "C" Base *fn_8014FE10(Base *self, short flag) {
+extern "C" Base *__dt__14clCSPartsRogo2Fv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = TextPanelC_vtable_8048FFE8;
+        self->vt = __vt__14clCSPartsRogo2;
         if (((void **)self)[2] != 0) {
             Sprite_Destroy(((void **)self)[2], 1);
         }
         __destroy_new_array(((void **)self)[3], (void *)dtor_800869D0);
         ((void **)self)[3] = 0;
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         fn_8002CFB8(0, 0, 0, 0);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -2776,17 +2776,17 @@ extern "C" Base *fn_8014FE10(Base *self, short flag) {
     return self;
 }
 
-extern "C" void fn_8014FEC4(VObj *p) {
+extern "C" void Release__14clCSPartsRogo2Fv(VObj *p) {
     delete p;
 }
 
-extern "C" void fn_8014FEFC(TextPanelB *self) {
+extern "C" void Draw__14clCSPartsRogo2Fv(TextPanelB *self) {
     float a;
     if (self->sprite != 0) {
-        fn_801A0004(self->sprite);
+        SpriteAnim_Draw(self->sprite);
     }
-    fn_8011FAB8();
-    fn_801A1280();
+    SpriteHandle_DrawAllLayersThunk2();
+    SprSlot_ClearAll();
     if (0.0f < (a = self->alpha)) {
         unsigned int col;
         void *r;
@@ -2802,11 +2802,11 @@ extern "C" void fn_8014FEFC(TextPanelB *self) {
         r = fn_801F8E58();
         fn_801F8A34(r, &self->text->bottom, 0);
     }
-    fn_8011F994(0);
+    SpriteHandle_DrawSingleLayer(0);
 }
 
-extern "C" void fn_80150004(TextPanel *self) {
-    fn_801A1280();
+extern "C" void Update__14clCSPartsRogo2Fv(TextPanel *self) {
+    SprSlot_ClearAll();
     if (self->sprite != 0) {
         if (!Sprite_AdvanceAnim(self->sprite, 0.0165f)) {
             Sprite_Destroy(self->sprite, 1);
@@ -2835,18 +2835,18 @@ extern "C" void fn_80150004(TextPanel *self) {
     }
 }
 
-extern "C" asm void fn_801500F4(void) { /* 0x801500F4 size:0x1B8 */
+extern "C" asm void __ct__14clCSPartsRogo2Fii(void) { /* 0x801500F4 size:0x1B8 */
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r7, lbl_8048FF80@ha
-    lis r6, TextPanelC_vtable_8048FFE8@ha
+    lis r7, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+    lis r6, __vt__14clCSPartsRogo2@ha
     stw r0, 0x34(r1)
-    addi r0, r6, TextPanelC_vtable_8048FFE8@l
+    addi r0, r6, __vt__14clCSPartsRogo2@l
     lis r8, Scene_8014E0C4_rodata_80363D30@ha
     stmw r26, 0x18(r1)
     mr r29, r3
-    addi r3, r7, lbl_8048FF80@l
+    addi r3, r7, __vt__Q216clCSSceneAttract15clTaskInterface@l
     addi r31, r8, Scene_8014E0C4_rodata_80363D30@l
     mr r27, r4
     mr r30, r5
@@ -2860,7 +2860,7 @@ extern "C" asm void fn_801500F4(void) { /* 0x801500F4 size:0x1B8 */
     stw r4, 0xc(r1)
     stw r3, 0x10(r1)
     stw r0, 0x14(r1)
-    bl fn_80121210
+    bl SpriteHandle_ResetAll
     li r0, 0x0
     li r3, 0x30
     stb r0, 0x4(r29)
@@ -2912,7 +2912,7 @@ extern "C" asm void fn_801500F4(void) { /* 0x801500F4 size:0x1B8 */
     stw r0, 0x18(r3)
     lwz r3, 0xc(r29)
     stw r0, 0x248(r3)
-    bl fn_80293BBC
+    bl AmSys_GetInfo
     mr r28, r3
     lwz r3, 0xc(r29)
     addi r4, r31, 0x3884
@@ -2987,9 +2987,9 @@ extern "C" asm void fn_801502AC(void) { /* 0x801502AC size:0x370 */
     beq fn_801502AC_L_80150334
     mr r4, r28
     bl Scene3D_Init
-    lis r3, lbl_80419EF8@ha
+    lis r3, __vt__9clACamera@ha
     lfs f1, lbl_806D806C(r2)
-    addi r0, r3, lbl_80419EF8@l
+    addi r0, r3, __vt__9clACamera@l
     lfs f0, lbl_806D8064(r2)
     stw r0, 0x0(r25)
     stfs f1, 0x3088(r25)
@@ -3375,7 +3375,7 @@ extern "C" asm void fn_8015061C(void) { /* 0x8015061C size:0x308 */
     beq fn_8015061C_L_80150898
     addi r4, r30, 0x3a28
     li r5, 0x0
-    bl fn_8013D800
+    bl __ct__9clCSModelFPvUc
     fn_8015061C_L_80150898:
     stw r26, 0x574(r31)
     lfs f1, lbl_806D8064(r2)
@@ -3417,7 +3417,7 @@ extern "C" asm void fn_8015061C(void) { /* 0x8015061C size:0x308 */
     blr
 }
 
-extern "C" unsigned char fn_80150924(unsigned char *o) {
+extern "C" unsigned char IsDone__15clCSPartsSales2Fv(unsigned char *o) {
     return o[0x10];
 }
 
@@ -3441,16 +3441,16 @@ static inline void ObjUnref(HsdObj *o) {
     }
 }
 
-extern "C" RaceScene *fn_8015092C(RaceScene *self, short flag) {
+extern "C" RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag) {
     if (self != 0) {
         int i;
-        self->vt = RaceSceneC_vtable_80490010;
+        self->vt = __vt__15clCSPartsSales2;
         if (self->obj574 != 0) {
             delete self->obj574;
         }
         fn_8013DB9C();
-        if (self->cardOn && self->cardSlot != -1 && fn_8019083C(self->cardSlot)) {
-            fn_801909A4(self->cardSlot);
+        if (self->cardOn && self->cardSlot != -1 && clStream_IsPlaying(self->cardSlot)) {
+            clStream_stop(self->cardSlot);
         }
         if (self->env != 0) {
             CourseEnvironment_Dtor(self->env, 1);
@@ -3494,11 +3494,11 @@ extern "C" RaceScene *fn_8015092C(RaceScene *self, short flag) {
         SceneDrawList_Reset();
         delete lbl_806D10AC;
         lbl_806D10AC = 0;
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         SetResourceLoadingFlag(0);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -3507,7 +3507,7 @@ extern "C" RaceScene *fn_8015092C(RaceScene *self, short flag) {
     return self;
 }
 
-extern "C" void fn_80150BE4(VObj *p) {
+extern "C" void Release__15clCSPartsSales2Fv(VObj *p) {
     delete p;
 }
 
@@ -3524,12 +3524,12 @@ static inline void RaceDrawLogo(float alpha) {
         c.SetSize(w, h);
         c.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
         c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f, 1.0f);
-        fn_8011FAFC(&c, 6);
+        SpriteHandle_DrawOnce(&c, 6);
     }
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_80150C1C(RaceScene *self) {
+extern "C" void Draw__15clCSPartsSales2Fv(RaceScene *self) {
     int i;
     if (self->objs[self->mode] != 0) {
         SetCourseScene3D(self->objs[self->mode]);
@@ -3595,7 +3595,7 @@ extern "C" void fn_80150C1C(RaceScene *self) {
     }
     for (i = 0; i < 48; i++) {
         if (self->sprites[i] != 0 && self->spriteOn[i] == 2) {
-            fn_801A0004(self->sprites[i]);
+            SpriteAnim_Draw(self->sprites[i]);
         }
     }
     if (isJapanese() == 1) {
@@ -3640,16 +3640,16 @@ extern "C" void fn_80150C1C(RaceScene *self) {
         if (a >= 1.0f) {
             a = 1.0f;
         }
-        fn_801695E0(6, 0x2AFD, 0, 49.0f, 445.5f, a);
+        Draw2D_SpriteAlpha(6, 0x2AFD, 0, 49.0f, 445.5f, a);
     }
-    fn_8011F994(0);
-    fn_8011F994(4);
+    SpriteHandle_DrawSingleLayer(0);
+    SpriteHandle_DrawSingleLayer(4);
     fn_8013D940(7);
-    fn_8011F994(6);
+    SpriteHandle_DrawSingleLayer(6);
 }
 #pragma use_lmw_stmw reset
 
-extern "C" asm void fn_80151234(void) { /* 0x80151234 size:0xCD4 */
+extern "C" asm void Update__15clCSPartsSales2Fv(void) { /* 0x80151234 size:0xCD4 */
     nofralloc
     stwu r1, -0xc0(r1)
     mflr r0
@@ -4070,11 +4070,11 @@ extern "C" asm void fn_80151234(void) { /* 0x80151234 size:0xCD4 */
     lwz r3, 0x14(r31)
     cmpwi r3, -0x1
     beq fn_80151234_L_80151854
-    bl fn_8019083C
+    bl clStream_IsPlaying
     clrlwi. r0, r3, 24
     beq fn_80151234_L_8015184C
     lwz r3, 0x14(r31)
-    bl fn_801909A4
+    bl clStream_stop
     fn_80151234_L_8015184C:
     li r0, -0x1
     stw r0, 0x14(r31)
@@ -4131,7 +4131,7 @@ extern "C" asm void fn_80151234(void) { /* 0x80151234 size:0xCD4 */
     beq fn_80151234_L_80151930
     lbz r0, 0x31(r29)
     clrlslwi r4, r0, 25, 1
-    bl fn_80194AE0
+    bl ClStream_SetVolume
     b fn_80151234_L_80151930
     fn_80151234_L_80151924:
     lwz r5, 0xc(r3)
@@ -4238,7 +4238,7 @@ extern "C" asm void fn_80151234(void) { /* 0x80151234 size:0xCD4 */
     fmr f30, f1
     addi r3, r1, 0x44
     addi r4, r1, 0x38
-    bl fn_800D3184
+    bl Vec3_DistanceSqrt
     fmr f0, f1
     fsubs f1, f30, f31
     fmr f30, f0
@@ -4373,7 +4373,7 @@ extern "C" asm void fn_80151234(void) { /* 0x80151234 size:0xCD4 */
     stw r5, 0x18(r1)
     stw r0, 0x1c(r1)
     bl VfxSlotMgr_Update
-    bl fn_801A1280
+    bl SprSlot_ClearAll
     li r27, 0x0
     mr r26, r31
     fn_80151234_L_80151C9C:
@@ -4542,7 +4542,7 @@ extern "C" asm void fn_80151234(void) { /* 0x80151234 size:0xCD4 */
     blr
 }
 
-extern "C" asm void fn_80151F08(void) { /* 0x80151F08 size:0x7BC */
+extern "C" asm void __ct__15clCSPartsSales2FUci(void) { /* 0x80151F08 size:0x7BC */
     nofralloc
     stwu r1, -0x40(r1)
     mflr r0
@@ -4550,24 +4550,24 @@ extern "C" asm void fn_80151F08(void) { /* 0x80151F08 size:0x7BC */
     stfd f31, 0x30(r1)
     psq_st f31, 0x38(r1), 0, 0
     stmw r25, 0x14(r1)
-    lis r7, lbl_8048FF80@ha
-    lis r6, RaceSceneC_vtable_80490010@ha
+    lis r7, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+    lis r6, __vt__15clCSPartsSales2@ha
     mr r26, r3
     lis r8, Scene_8014E0C4_data_8048F178@ha
-    addi r3, r7, lbl_8048FF80@l
-    addi r0, r6, RaceSceneC_vtable_80490010@l
+    addi r3, r7, __vt__Q216clCSSceneAttract15clTaskInterface@l
+    addi r0, r6, __vt__15clCSPartsSales2@l
     stw r3, 0x0(r26)
     mr r27, r4
     mr r29, r5
     addi r28, r8, Scene_8014E0C4_data_8048F178@l
     stw r0, 0x0(r26)
     bl DrawManager_GetOrCreate
-    bl fn_80121210
+    bl SpriteHandle_ResetAll
     bl DMAChannelManager_Init
     bl SoundChannels_ClearAll
     bl ItemObjectManager_Init
     bl CourseObjectManager_Init
-    bl fn_80169E20
+    bl Backup_GetRegion
     cmpwi r3, 0x2
     beq fn_80151F08_L_80151FB8
     bge fn_80151F08_L_80151FCC
@@ -5123,19 +5123,19 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
-extern "C" void fn_80152930(VObj *p) {
+extern "C" void Release__14clCSPartsTitleFv(VObj *p) {
     delete p;
 }
 
-extern "C" Base *fn_80152968(Base *self, short flag) {
+extern "C" Base *__dt__14clCSPartsTitleFv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = EntryScene_vtable_8048FE14;
+        self->vt = __vt__14clCSPartsTitle;
         if (((void **)self)[9] != 0) {
             Sprite_Destroy(((void **)self)[9], 1);
         }
-        fn_80121210();
+        SpriteHandle_ResetAll();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5144,14 +5144,14 @@ extern "C" Base *fn_80152968(Base *self, short flag) {
     return self;
 }
 
-extern "C" unsigned char fn_801529EC(StateObj *o) {
+extern "C" unsigned char IsDone__14clCSPartsTitleFv(StateObj *o) {
     return o->state8 == 9;
 }
 
-extern "C" void fn_80152A00(CreditPanel *self) {
+extern "C" void Draw__14clCSPartsTitleFv(CreditPanel *self) {
     if (self->on) {
         if (self->sprite != 0) {
-            fn_801A0004(self->sprite);
+            SpriteAnim_Draw(self->sprite);
         }
         if (self->f4 != 0) {
             ResCtrl c;
@@ -5162,31 +5162,31 @@ extern "C" void fn_80152A00(CreditPanel *self) {
             c.SetSize(w, h);
             c.SetColor(0xFFFFFFFF);
             c.Show(0.5f * w + 98.0f, 0.5f * h + 309.0f, 1.0f);
-            fn_8011FAFC(&c, 6);
+            SpriteHandle_DrawOnce(&c, 6);
         }
-        fn_801695E0(6, 0x2AFD, 0, 49.0f, 445.5f, 1.0f);
-        fn_8011FAB8();
-        fn_801A1280();
-        fn_8011F994(0);
+        Draw2D_SpriteAlpha(6, 0x2AFD, 0, 49.0f, 445.5f, 1.0f);
+        SpriteHandle_DrawAllLayersThunk2();
+        SprSlot_ClearAll();
+        SpriteHandle_DrawSingleLayer(0);
         if (self->alpha > 0.0f) {
             DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
         }
     }
 }
 
-extern "C" void fn_80152B2C(VObj *p) {
+extern "C" void Release__16clCSPartsRankingFv(VObj *p) {
     delete p;
 }
 
-extern "C" Base *fn_80152B64(Base *self, short flag) {
+extern "C" Base *__dt__16clCSPartsRankingFv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = CourseDemoScene_vtable_8048FE3C;
+        self->vt = __vt__16clCSPartsRanking;
         delete lbl_806D10AC;
         lbl_806D10AC = 0;
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5217,16 +5217,16 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
         const char *name = get_title_name(db, e->title, e->variant, e->chr, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
-                fn_80168910(0, name, x, y, 0.9f, 1.0f);
+                Draw2D_TextF1Scaled(0, name, x, y, 0.9f, 1.0f);
             } else {
-                fn_80168910(0, name, x, y, 0.8f, 1.0f);
+                Draw2D_TextF1Scaled(0, name, x, y, 0.8f, 1.0f);
             }
         }
     }
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_80152C00(TaPanel *self) {
+extern "C" void Update__16clCSPartsRankingFv(TaPanel *self) {
     float fade;
     float t;
     int i;
@@ -5285,66 +5285,66 @@ extern "C" void fn_80152C00(TaPanel *self) {
         idR = 0x1D62;
         break;
     }
-    fn_801698B4(0, idL, 0, 256.0f, 240.0f);
-    fn_801698B4(0, idR, 0, 576.0f, 240.0f);
-    fn_801698B4(0, 0x865, 0, 320.0f, 45.0f);
-    fn_801698B4(0, course + 0x76C, 0, 110.0f + x0, 60.0f);
+    Draw2D_Sprite(0, idL, 0, 256.0f, 240.0f);
+    Draw2D_Sprite(0, idR, 0, 576.0f, 240.0f);
+    Draw2D_Sprite(0, 0x865, 0, 320.0f, 45.0f);
+    Draw2D_Sprite(0, course + 0x76C, 0, 110.0f + x0, 60.0f);
     if (isJapanese() == 1) {
-        fn_80168A4C(0, (const char *)Scene_8014E0C4_rodata_803677B0, 318.0f + x1, 43.0f);
+        Draw2D_TextF1(0, (const char *)Scene_8014E0C4_rodata_803677B0, 318.0f + x1, 43.0f);
     } else {
-        fn_80168A4C(0, (const char *)Scene_8014E0C4_rodata_803677C8, 318.0f + x1, 43.0f);
+        Draw2D_TextF1(0, (const char *)Scene_8014E0C4_rodata_803677C8, 318.0f + x1, 43.0f);
     }
-    fn_801698B4(0, 0x76A, 0, 320.0f + x0, 137.0f);
-    fn_801698B4(0, course * 2 + 0x750, 0, 144.0f + x0, 127.0f);
-    fn_801698B4(0, 0x769, 0, x0 + sx, 127.0f);
-    fn_801698B4(0, 0x75C, 0, 101.0f + x1, 157.0f);
-    fn_801698B4(0, 0x75D, 0, 101.0f + x1, 214.0f);
-    fn_801698B4(0, 0x76A, 0, 320.0f + x0, 317.0f);
-    fn_801698B4(0, course * 2 + 0x751, 0, 144.0f + x0, 307.0f);
-    fn_801698B4(0, 0x769, 0, x0 + sx, 307.0f);
-    fn_801698B4(0, 0x75C, 0, 101.0f + x1, 337.0f);
-    fn_801698B4(0, 0x75D, 0, 101.0f + x1, 394.0f);
+    Draw2D_Sprite(0, 0x76A, 0, 320.0f + x0, 137.0f);
+    Draw2D_Sprite(0, course * 2 + 0x750, 0, 144.0f + x0, 127.0f);
+    Draw2D_Sprite(0, 0x769, 0, x0 + sx, 127.0f);
+    Draw2D_Sprite(0, 0x75C, 0, 101.0f + x1, 157.0f);
+    Draw2D_Sprite(0, 0x75D, 0, 101.0f + x1, 214.0f);
+    Draw2D_Sprite(0, 0x76A, 0, 320.0f + x0, 317.0f);
+    Draw2D_Sprite(0, course * 2 + 0x751, 0, 144.0f + x0, 307.0f);
+    Draw2D_Sprite(0, 0x769, 0, x0 + sx, 307.0f);
+    Draw2D_Sprite(0, 0x75C, 0, 101.0f + x1, 337.0f);
+    Draw2D_Sprite(0, 0x75D, 0, 101.0f + x1, 394.0f);
 
     time = TaRecord_GetTime_Indexed(0, 1, self->course, 0, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, self->course, 0, 0);
-    fn_80167DDC(0, e->name, 68.0f + x1, 180.0f);
-    fn_801698B4(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 177.0f);
+    Draw2D_WTextF1(0, e->name, 68.0f + x1, 180.0f);
+    Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 177.0f);
     for (i = 0; i < 8; i++) {
-        fn_801698B4(0, fn_80167744(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 180.0f);
+        Draw2D_Sprite(0, Time_GetClockDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 180.0f);
     }
     if (db != 0) {
         name = get_title_name(db, e->title, e->variant, e->chr, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
-                fn_80168910(0, name, 422.0f + x1, 184.0f, 0.9f, 1.0f);
+                Draw2D_TextF1Scaled(0, name, 422.0f + x1, 184.0f, 0.9f, 1.0f);
             } else {
-                fn_80168910(0, name, 422.0f + x1, 184.0f, 0.8f, 1.0f);
+                Draw2D_TextF1Scaled(0, name, 422.0f + x1, 184.0f, 0.8f, 1.0f);
             }
         }
     }
 
-    fn_80167DDC(0, e->name, 68.0f + x1, 236.0f);
-    fn_801698B4(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 233.0f);
+    Draw2D_WTextF1(0, e->name, 68.0f + x1, 236.0f);
+    Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 233.0f);
     for (i = 0; i < 8; i++) {
-        fn_801698B4(0, fn_80167744(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 236.0f);
+        Draw2D_Sprite(0, Time_GetClockDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 236.0f);
     }
     TaDrawTitle(db, e, 422.0f + x1, 240.0f);
 
     time = TaRecord_GetTime_Indexed(0, 1, self->course, 1, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, self->course, 1, 0);
-    fn_80167DDC(0, e->name, 68.0f + x1, 360.0f);
-    fn_801698B4(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 357.0f);
+    Draw2D_WTextF1(0, e->name, 68.0f + x1, 360.0f);
+    Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 357.0f);
     for (i = 0; i < 8; i++) {
-        fn_801698B4(0, fn_80167744(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 360.0f);
+        Draw2D_Sprite(0, Time_GetClockDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 360.0f);
     }
     TaDrawTitle(db, e, 422.0f + x1, 364.0f);
 
     time = TaRecord_GetTime_Indexed(0, 1, self->course, 1, 1);
     e = TaRecord_GetEntry_Indexed(0, 1, self->course, 1, 1);
-    fn_80167DDC(0, e->name, 68.0f + x1, 416.0f);
-    fn_801698B4(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 412.0f);
+    Draw2D_WTextF1(0, e->name, 68.0f + x1, 416.0f);
+    Draw2D_Sprite(0, fn_8013BFCC(e->chr), 0, 209.0f + x1, 412.0f);
     for (i = 0; i < 8; i++) {
-        fn_801698B4(0, fn_80167744(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 416.0f);
+        Draw2D_Sprite(0, Time_GetClockDigit(i, time) + 0x778, 0, 18.0f * (7 - i) + (255.0f + x1), 416.0f);
     }
     TaDrawTitle(db, e, 422.0f + x1, 420.0f);
 
@@ -5366,34 +5366,34 @@ extern "C" void fn_80152C00(TaPanel *self) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" unsigned char fn_80153504(StateObj *o) {
+extern "C" unsigned char IsDone__16clCSPartsRankingFv(StateObj *o) {
     return o->state == 9;
 }
 
-extern "C" void fn_80153518(QuadFade *self) {
+extern "C" void Draw__16clCSPartsRankingFv(QuadFade *self) {
     if (self->on) {
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         if (self->alpha > 0.0f) {
             DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
         }
     }
 }
 
-extern "C" void fn_80153594(VObj *p) {
+extern "C" void Release__14clCSPartsNamcoFv(VObj *p) {
     delete p;
 }
 
-extern "C" PalObj *fn_801535CC(PalObj *self, short flag) {
+extern "C" PalObj *__dt__14clCSPartsNamcoFv(PalObj *self, short flag) {
     if (self != 0) {
-        self->vt = StatusNoticeScene_vtable_8048FE64;
+        self->vt = __vt__14clCSPartsNamco;
         if (self->pal != 0) {
             TEXReleasePalette(&self->pal);
         }
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         fn_8002CFB8(0, 0, 0, 0xFF);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5402,7 +5402,7 @@ extern "C" PalObj *fn_801535CC(PalObj *self, short flag) {
     return self;
 }
 
-extern "C" void fn_80153668(FadeTimer *o) {
+extern "C" void Update__14clCSPartsNamcoFv(FadeTimer *o) {
     if (o->state != 9) {
         if (o->t < 30.0f) {
             o->alpha = 255.0f * Saturate_Double(o->t / 30.0f, 0.0f, 1.0f);
@@ -5418,11 +5418,11 @@ extern "C" void fn_80153668(FadeTimer *o) {
     }
 }
 
-extern "C" unsigned char fn_80153758(StateObj *o) {
+extern "C" unsigned char IsDone__14clCSPartsNamcoFv(StateObj *o) {
     return o->state == 9;
 }
 
-extern "C" void fn_8015376C(TexFadePanel *self) {
+extern "C" void Draw__14clCSPartsNamcoFv(TexFadePanel *self) {
     CamVecs *cam = (CamVecs *)(Scene_8014E0C4_rodata_80363D30 + 0x30F8);
     float proj[4][4];
     float view[3][4];
@@ -5477,20 +5477,20 @@ extern "C" void fn_8015376C(TexFadePanel *self) {
     fn_801F6804(self->tlut);
 }
 
-extern "C" void fn_80153A3C(VObj *p) {
+extern "C" void Release__17clCSPartsNintendoFv(VObj *p) {
     delete p;
 }
 
-extern "C" PalObj *fn_80153A74(PalObj *self, short flag) {
+extern "C" PalObj *__dt__17clCSPartsNintendoFv(PalObj *self, short flag) {
     if (self != 0) {
-        self->vt = StatusLogoScene_vtable_8048FE8C;
+        self->vt = __vt__17clCSPartsNintendo;
         if (self->pal != 0) {
             TEXReleasePalette(&self->pal);
         }
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5499,7 +5499,7 @@ extern "C" PalObj *fn_80153A74(PalObj *self, short flag) {
     return self;
 }
 
-extern "C" void fn_80153AFC(FadeTimer *o) {
+extern "C" void Update__17clCSPartsNintendoFv(FadeTimer *o) {
     if (o->state != 9) {
         if (o->t < 30.0f) {
             o->alpha = 255.0f * Saturate_Double(o->t / 30.0f, 0.0f, 1.0f);
@@ -5515,11 +5515,11 @@ extern "C" void fn_80153AFC(FadeTimer *o) {
     }
 }
 
-extern "C" unsigned char fn_80153BEC(StateObj *o) {
+extern "C" unsigned char IsDone__17clCSPartsNintendoFv(StateObj *o) {
     return o->state == 9;
 }
 
-extern "C" void fn_80153C00(TexFadePanel *self) {
+extern "C" void Draw__17clCSPartsNintendoFv(TexFadePanel *self) {
     CamVecs *cam = (CamVecs *)(Scene_8014E0C4_rodata_80363D30 + 0x30D4);
     float proj[4][4];
     float view[3][4];
@@ -5571,20 +5571,20 @@ extern "C" void fn_80153C00(TexFadePanel *self) {
         GXPosition2f32(left, bottom);
         GXTexCoord2f32(u0, u1);
     }
-    fn_801F6790(self->tlut);
+    GXSavedState_Restore(self->tlut);
 }
 
-extern "C" void fn_80153ED0(VObj *p) {
+extern "C" void Release__14clCSPartsSalesFv(VObj *p) {
     delete p;
 }
 
-extern "C" CourseScene *fn_80153F08(CourseScene *self, short flag) {
+extern "C" CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag) {
     if (self != 0) {
         int i;
-        self->vt = DemoScene1C0_vtable_8048FED8;
+        self->vt = __vt__14clCSPartsSales;
         SetCourseScene3D(0);
-        if (fn_8019083C(0)) {
-            fn_801909A4(0);
+        if (clStream_IsPlaying(0)) {
+            clStream_stop(0);
         }
         for (i = 0; i < 6; i++) {
             VisualEffectHolder_Dtor(self->effects[i], 1);
@@ -5610,11 +5610,11 @@ extern "C" CourseScene *fn_80153F08(CourseScene *self, short flag) {
         self->arr = 0;
         delete lbl_806D10AC;
         lbl_806D10AC = 0;
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         SetResourceLoadingFlag(0);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -5725,7 +5725,7 @@ extern "C" ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag) {
     return o;
 }
 
-extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
+extern "C" asm void Update__14clCSPartsSalesFv(void) { /* 0x80154304 size:0xCAC */
     nofralloc
     stwu r1, -0x80(r1)
     mflr r0
@@ -6214,7 +6214,7 @@ extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
     beq fn_80154304_L_80154A04
     addi r4, r31, 0x3860
     li r5, 0x0
-    bl fn_8013D800
+    bl __ct__9clCSModelFPvUc
     fn_80154304_L_80154A04:
     stw r26, 0x0(r25)
     li r3, 0x20
@@ -6223,7 +6223,7 @@ extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
     beq fn_80154304_L_80154A24
     addi r4, r31, 0x386c
     li r5, 0x0
-    bl fn_8013D800
+    bl __ct__9clCSModelFPvUc
     fn_80154304_L_80154A24:
     stw r26, 0x4(r25)
     addi r4, r31, 0x311c
@@ -6421,7 +6421,7 @@ extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
     fmr f5, f3
     li r4, 0x55
     li r5, 0x0
-    bl fn_80169468
+    bl Draw2D_SpriteRGBA
     lfs f3, lbl_806D8068(r2)
     fmr f6, f31
     lfs f1, lbl_806D81A8(r2)
@@ -6431,7 +6431,7 @@ extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
     fmr f5, f3
     li r4, 0x56
     li r5, 0x0
-    bl fn_80169468
+    bl Draw2D_SpriteRGBA
     b fn_80154304_L_80154DF8
     fn_80154304_L_80154D2C:
     lfs f3, lbl_806D8068(r2)
@@ -6443,7 +6443,7 @@ extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
     fmr f5, f3
     li r4, 0x3a9
     li r5, 0x0
-    bl fn_80169468
+    bl Draw2D_SpriteRGBA
     lfs f3, lbl_806D8068(r2)
     fmr f6, f31
     lfs f1, lbl_806D81A8(r2)
@@ -6453,7 +6453,7 @@ extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
     fmr f5, f3
     li r4, 0x3aa
     li r5, 0x0
-    bl fn_80169468
+    bl Draw2D_SpriteRGBA
     b fn_80154304_L_80154DF8
     fn_80154304_L_80154D80:
     lfs f3, lbl_806D8068(r2)
@@ -6465,7 +6465,7 @@ extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
     fmr f5, f3
     li r4, 0x9c6
     li r5, 0x0
-    bl fn_80169468
+    bl Draw2D_SpriteRGBA
     lfs f3, lbl_806D8068(r2)
     fmr f6, f31
     lfs f1, lbl_806D81A8(r2)
@@ -6475,7 +6475,7 @@ extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
     fmr f5, f3
     li r4, 0x9c8
     li r5, 0x0
-    bl fn_80169468
+    bl Draw2D_SpriteRGBA
     lfs f3, lbl_806D8068(r2)
     fmr f6, f31
     lfs f1, lbl_806D81A8(r2)
@@ -6485,7 +6485,7 @@ extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
     fmr f5, f3
     li r4, 0x582
     li r5, 0x0
-    bl fn_80169468
+    bl Draw2D_SpriteRGBA
     fn_80154304_L_80154DF8:
     lwz r3, 0x1bc(r29)
     lfs f1, lbl_806D8288(r2)
@@ -6751,15 +6751,15 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
         return;
     }
     SprInst inst(res);
-    fn_801F7344(res, &inst.d);
-    fn_801F7198(inst.res, &inst.d, 0);
-    fn_801F6D58(&inst.d, e->name, 0, 0);
-    fn_801F70F0(&inst.d, x, y, 1.0f);
-    fn_801F6ED0(&inst.d, sx, sy);
-    fn_801F6EEC(&inst.d, rot);
-    fn_801F6EAC(&inst.d, (int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
+    G2DSprite_Init(res, &inst.d);
+    G2DSprite_SelectTexture(inst.res, &inst.d, 0);
+    SpriteTex_SetRect(&inst.d, e->name, 0, 0);
+    ScrollState_SetXY(&inst.d, x, y, 1.0f);
+    SpriteParams_SetScale(&inst.d, sx, sy);
+    Spinner_SetAngle(&inst.d, rot);
+    SpriteParams_SetRGBA(&inst.d, (int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
     if (flags & 1) {
-        fn_801F6E84(&inst.d, 4, 1);
+        SpriteParams_SetPos(&inst.d, 4, 1);
     }
     if (flags & 2) {
         inst.d.f2C = 1;
@@ -6769,12 +6769,12 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
 #pragma use_lmw_stmw reset
 #pragma defer_codegen off
 
-extern "C" unsigned char fn_80155398(StateObj *o) {
+extern "C" unsigned char IsDone__14clCSPartsSalesFv(StateObj *o) {
     return o->state8 == 9;
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_801553AC(CourseScene *self) {
+extern "C" void Draw__14clCSPartsSalesFv(CourseScene *self) {
     if (self->active && self->cam->Begin()) {
         int j;
         LObjList_ApplyForCObj(self->lobjs);
@@ -6804,7 +6804,7 @@ extern "C" void fn_801553AC(CourseScene *self) {
     if (self->on1B0) {
         fn_8014017C(self->obj1AC);
     }
-    fn_8011F994(0);
+    SpriteHandle_DrawSingleLayer(0);
     self->list->FlushAll();
     if (self->pair != 0) {
         self->pair->Draw();
@@ -6815,12 +6815,12 @@ extern "C" void fn_801553AC(CourseScene *self) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" Base *fn_801556A0(Base *self, short flag) {
+extern "C" Base *__dt__13clCSPartsKartFv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = DemoKart_vtable_8048FF20;
+        self->vt = __vt__13clCSPartsKart;
         VisualEffectHolder_Dtor(((void **)self)[4], 1);
         KartDriver_Dtor(((void **)self)[3], 1);
-        dtor_80060024(self, 0);
+        __dt__18clItemBoxResponderFv(self, 0);
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }
@@ -6828,23 +6828,23 @@ extern "C" Base *fn_801556A0(Base *self, short flag) {
     return self;
 }
 
-extern "C" int fn_8015571C(char *o, float *a, float *b, float *c) {
+extern "C" int Respond__13clCSPartsKartFPfPfPf(char *o, float *a, float *b, float *c) {
     *a = *(float *)(o + 0x1C);
     *b = *(float *)(o + 0x2C);
     *c = *(float *)(o + 0x3C);
     return 1;
 }
 
-extern "C" void fn_8015573C(VObj *p) {
+extern "C" void Release__16clCSPartsExplainFv(VObj *p) {
     delete p;
 }
 
-extern "C" CoursePanel *fn_80155774(CoursePanel *self, short flag) {
+extern "C" CoursePanel *__dt__16clCSPartsExplainFv(CoursePanel *self, short flag) {
     if (self != 0) {
         int i;
-        self->vt = DemoScene_vtable_8048FF3C;
+        self->vt = __vt__16clCSPartsExplain;
         SetCourseScene3D(0);
-        fn_80173CC4(self->obj48, 1);
+        __dt__12HomingMarkerFv(self->obj48, 1);
         for (i = 0; i < 2; i++) {
             delete self->objs[i];
         }
@@ -6860,11 +6860,11 @@ extern "C" CoursePanel *fn_80155774(CoursePanel *self, short flag) {
         fn_8013A6F8();
         delete lbl_806D10AC;
         lbl_806D10AC = 0;
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         SetResourceLoadingFlag(0);
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -6873,7 +6873,7 @@ extern "C" CoursePanel *fn_80155774(CoursePanel *self, short flag) {
     return self;
 }
 
-extern "C" asm void fn_801558CC(void) { /* 0x801558CC size:0x16F4 */
+extern "C" asm void Update__16clCSPartsExplainFv(void) { /* 0x801558CC size:0x16F4 */
     nofralloc
     stwu r1, -0xb0(r1)
     mflr r0
@@ -8400,12 +8400,12 @@ extern "C" asm void fn_801558CC(void) { /* 0x801558CC size:0x16F4 */
     blr
 }
 
-extern "C" unsigned char fn_80156FC0(StateObj *o) {
+extern "C" unsigned char IsDone__16clCSPartsExplainFv(StateObj *o) {
     return o->state == 9;
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_80156FD4(CoursePanel *self) {
+extern "C" void Draw__16clCSPartsExplainFv(CoursePanel *self) {
     if (self->active && self->cam != 0) {
     if (self->cam->Begin()) {
         int j;
@@ -8447,14 +8447,14 @@ extern "C" void fn_80156FD4(CoursePanel *self) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" void fn_80157240(VObj *p) {
+extern "C" void Release__15clCSPartsNamcamFv(VObj *p) {
     delete p;
 }
 
-extern "C" CamPanel *fn_80157278(CamPanel *self, short flag) {
+extern "C" CamPanel *__dt__15clCSPartsNamcamFv(CamPanel *self, short flag) {
     if (self != 0) {
         NamCamObj *cam;
-        self->vt = AttractScene_vtable_8048FF64;
+        self->vt = __vt__15clCSPartsNamcam;
         if (self->cam != 0) {
             cam = self->cam;
             if (GetVBlankFlag() && cam->active) {
@@ -8474,10 +8474,10 @@ extern "C" CamPanel *fn_80157278(CamPanel *self, short flag) {
                 MemoryManager_TimedFree(cam);
             }
         }
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         if (self != 0) {
-            self->vt = lbl_8048FF80;
+            self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -8486,7 +8486,7 @@ extern "C" CamPanel *fn_80157278(CamPanel *self, short flag) {
     return self;
 }
 
-extern "C" void fn_80157378(NamCamPanel *self) {
+extern "C" void Update__15clCSPartsNamcamFv(NamCamPanel *self) {
     float x;
     float y1;
     float y2;
@@ -8508,19 +8508,19 @@ extern "C" void fn_80157378(NamCamPanel *self) {
     y1 = 758.0f - 879.0f * u;
     y2 = 876.0f - 1120.0f * u;
     if (self->mode == 1) {
-        fn_801698B4(0, 0x72, 0, 320.0f, 240.0f);
-        fn_801698B4(0, 0x71, 1, x, 95.0f);
-        fn_801698B4(0, 0x71, 1, y1, 288.0f);
-        fn_801696E4(0, 0x70, 0, y2, 411.0f, -1.570796f);
+        Draw2D_Sprite(0, 0x72, 0, 320.0f, 240.0f);
+        Draw2D_Sprite(0, 0x71, 1, x, 95.0f);
+        Draw2D_Sprite(0, 0x71, 1, y1, 288.0f);
+        Draw2D_SpriteRotated(0, 0x70, 0, y2, 411.0f, -1.570796f);
     } else {
-        fn_801698B4(0, 0x9, 0, 320.0f, 240.0f);
-        fn_801698B4(0, 0x8, 1, x, 95.0f);
-        fn_801698B4(0, 0x8, 1, y1, 288.0f);
-        fn_801696E4(0, 0x7, 0, y2, 411.0f, -1.570796f);
+        Draw2D_Sprite(0, 0x9, 0, 320.0f, 240.0f);
+        Draw2D_Sprite(0, 0x8, 1, x, 95.0f);
+        Draw2D_Sprite(0, 0x8, 1, y1, 288.0f);
+        Draw2D_SpriteRotated(0, 0x7, 0, y2, 411.0f, -1.570796f);
     }
-    fn_801697C0(1, 0x55C, 0, 320.0f, 144.0f, 0.75f, 0.75f);
+    Draw2D_SpriteScaled(1, 0x55C, 0, 320.0f, 144.0f, 0.75f, 0.75f);
     if (self->logo) {
-        fn_801698B4(1, 0x50D, 0, 320.0f, 160.0f);
+        Draw2D_Sprite(1, 0x50D, 0, 320.0f, 160.0f);
     }
     cam = self->cam;
     if (cam != 0 && GetVBlankFlag() && cam->active) {
@@ -8565,34 +8565,34 @@ extern "C" void fn_80157378(NamCamPanel *self) {
     }
 }
 
-extern "C" unsigned char fn_801576D8(StateObj *o) {
+extern "C" unsigned char IsDone__15clCSPartsNamcamFv(StateObj *o) {
     return o->state == 9;
 }
 
-extern "C" void fn_801576EC(FadeHolder2 *self) {
-    fn_8011F994(0);
+extern "C" void Draw__15clCSPartsNamcamFv(FadeHolder2 *self) {
+    SpriteHandle_DrawSingleLayer(0);
     if (self->fade != 0) {
         FlashFadeOverlay_Draw(self->fade, 145.0f, 20.0f, 465.0f, 260.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
     }
-    fn_8011F994(1);
+    SpriteHandle_DrawSingleLayer(1);
     if (self->alpha > 0.0f) {
         DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
     }
 }
 
-extern "C" void fn_801577C4(void) {
+extern "C" void Draw__Q216clCSSceneAttract15clTaskInterfaceFv(void) {
 }
 
-extern "C" int fn_801577C8(void) {
+extern "C" int IsDone__Q216clCSSceneAttract15clTaskInterfaceFv(void) {
     return 1;
 }
 
-extern "C" void fn_801577D0(void) {
+extern "C" void Update__Q216clCSSceneAttract15clTaskInterfaceFv(void) {
 }
 
-extern "C" Base *dtor_801577D4(Base *self, short flag) {
+extern "C" Base *__dt__Q216clCSSceneAttract15clTaskInterfaceFv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = lbl_8048FF80;
+        self->vt = __vt__Q216clCSSceneAttract15clTaskInterface;
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }
@@ -8600,7 +8600,7 @@ extern "C" Base *dtor_801577D4(Base *self, short flag) {
     return self;
 }
 
-extern "C" void fn_8015781C(void) {
+extern "C" void Release__Q216clCSSceneAttract15clTaskInterfaceFv(void) {
 }
 
 extern "C" void *fn_80157820(void *l) {

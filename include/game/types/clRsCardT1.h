@@ -11,7 +11,7 @@ struct PrintKart {
 };
 
 struct clRsCardT1 : clMnTaskInterface {
-    // Finish is the vtable key in SceneRoleTransitions.cpp. The setup and
+    // Finish is the __vt__9clCGameKP key in SceneRoleTransitions.cpp. The setup and
     // transition units retain their nondeferred/deferred generation modes.
     virtual void Finish();
     virtual ~clRsCardT1();

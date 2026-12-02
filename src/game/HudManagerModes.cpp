@@ -12,62 +12,62 @@ struct OverlayA {
     OverlayA(int layer, int a, int b, int id);
 };
 
-struct OverlayB {
+struct clCSResultTA {
     char body[0x7C];
-    OverlayB(int layer, int id);
+    clCSResultTA(int layer, int id);
 };
 
-struct OverlayC {
+struct clCSResultGP {
     char body[0x78];
-    OverlayC(int layer, int id);
+    clCSResultGP(int layer, int id);
 };
 
 extern "C" {
 extern int g_gameMode;
-unsigned char fn_80254360(FlowSceneList *list, int id);
-void fn_8020EDB4(FlowSceneList *list, void *task, int mode);
-void *fn_8020E3D0(int layer, int id);
-void fn_80251288(void);
-void fn_8025189C(void);
-void fn_802156C4(void);
-void fn_8020E388(void);
+unsigned char FlowSceneList_Contains(FlowSceneList *list, int id);
+void TaskList_Add(FlowSceneList *list, void *task, int mode);
+void *clTimeupDisp_Create(int layer, int id);
+void clStartNum_Unload(void);
+void clStartGo_Unload(void);
+void clRaceCountNum_Unload(void);
+void Unload__12clTimeupDispFv(void);
 }
 
-extern "C" void fn_80253BE4(HudManager *self) {
-    if (!fn_80254360(self->list.p, 0x13)) {
+extern "C" void HudManager_ShowTimeUp(HudManager *self) {
+    if (!FlowSceneList_Contains(self->list.p, 0x13)) {
         FlowSceneList *list = self->list.p;
-        fn_8020EDB4(list, fn_8020E3D0(4, 0x13), 0);
+        TaskList_Add(list, clTimeupDisp_Create(4, 0x13), 0);
     }
 }
 
-extern "C" bool fn_80253C40(const HudManager *self) {
-    return !fn_80254360(self->list.p, 0x10);
+extern "C" bool HudManager_ResultOverlayDone(const HudManager *self) {
+    return !FlowSceneList_Contains(self->list.p, 0x10);
 }
 
-extern "C" void fn_80253C74(HudManager *self, int a, int unused, int b) {
-    if (!fn_80254360(self->list.p, 0x10)) {
+extern "C" void HudManager_ShowChallengeResult(HudManager *self, int a, int unused, int b) {
+    if (!FlowSceneList_Contains(self->list.p, 0x10)) {
         FlowSceneList *list = self->list.p;
-        fn_8020EDB4(list, new OverlayA(5, a, b, 0x10), 0);
+        TaskList_Add(list, new OverlayA(5, a, b, 0x10), 0);
         self->style = 2;
         self->HideAll();
     }
 }
 
-extern "C" void fn_80253D00(HudManager *self) {
-    if (!fn_80254360(self->list.p, 0x10)) {
+extern "C" void HudManager_ShowFinish(HudManager *self) {
+    if (!FlowSceneList_Contains(self->list.p, 0x10)) {
         if (g_gameMode != 2) {
-            fn_80251288();
-            fn_8025189C();
-            fn_802156C4();
-            fn_8020E388();
+            clStartNum_Unload();
+            clStartGo_Unload();
+            clRaceCountNum_Unload();
+            Unload__12clTimeupDispFv();
         }
         if (g_gameMode == 1) {
             FlowSceneList *list = self->list.p;
-            fn_8020EDB4(list, new OverlayB(5, 0x10), 0);
+            TaskList_Add(list, new clCSResultTA(5, 0x10), 0);
             self->style = 1;
         } else {
             FlowSceneList *list = self->list.p;
-            fn_8020EDB4(list, new OverlayC(5, 0x10), 0);
+            TaskList_Add(list, new clCSResultGP(5, 0x10), 0);
             self->style = 0;
         }
         self->HideAll();

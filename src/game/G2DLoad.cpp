@@ -11,14 +11,14 @@
  * and "nsG2DLoad::clSprInterface" and then its inline destructor, which is
  * why 0x801F6BD0 comes first. clSprInterface (keyless) is queued by that
  * destructor and comes next; clLightSpr and clTile follow after all code.
- * The destructors of the three nodes that fn_801F7604 builds on the stack
+ * The destructors of the three nodes that G2DSprite_Draw builds on the stack
  * are generated right after it.
  *
  * The functions that are not virtual keep their old names and views of the
  * sprite description (SpriteTex801F and friends).
  *
- * Compiler: GC/2.6. The rect/position helpers (fn_801F6C2C, fn_801F6D58,
- * fn_801F6F7C, fn_801F7040) take a NON-const pointer: under 2.5+ a
+ * Compiler: GC/2.6. The rect/position helpers (TextureSprite_SetRect, SpriteTex_SetRect,
+ * fn_801F6F7C, ScrollState_SetPos) take a NON-const pointer: under 2.5+ a
  * pointer-to-const parameter gets its own alias set and its loads would be
  * hoisted above the stack stores before them. */
 #include "game/types/size_t.h"
@@ -58,9 +58,9 @@ void GXSetChanCtrl(int, int, int, int, int, int, int);
 void GXSetAlphaCompare(int, int, int, int, int);
 void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);
-void fn_801F6790(void *);
-void fn_801F6804(void *);
-void fn_801F6588(unsigned int);
+void GXSavedState_Restore(void *);
+void NamCamTexture_ctor(void *);
+void OverlayView_Setup(unsigned int);
 void HSD_StateInvalidate(unsigned int);
 }
 
@@ -167,7 +167,7 @@ using namespace nsG2DLoad;
 struct G2DGXState {
     unsigned char saved;
     char body[0x4B];
-    G2DGXState() { fn_801F6804(this); }
+    G2DGXState() { NamCamTexture_ctor(this); }
     ~G2DGXState();
 };
 G2DGXState lbl_806796FC;
@@ -199,7 +199,7 @@ static inline void DrawColor801F(unsigned int color) {
 struct DrawQuad7F50 {
     float x0, y0, x1, y1, x2, y2, x3, y3;
     DrawQuad7F50(DrawDesc801F *d) {
-        float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy;
+        float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy, centerX, centerY;
         double width = __fabs(d->width * d->scaleX);
         double height = __fabs(d->height * d->scaleY);
         w = width;
@@ -216,10 +216,12 @@ struct DrawQuad7F50 {
         }
         dy = h * cosPart;
         wx = w * cosPart;
-        left = d->x - dx;
-        top = d->y - dy;
-        right = d->x + dx;
-        bottom = d->y + dy;
+        centerX = d->x;
+        centerY = d->y;
+        left = centerX - dx;
+        top = centerY - dy;
+        right = centerX + dx;
+        bottom = centerY + dy;
         x0 = wx + left;
         y0 = top - sinPart;
         x1 = wx + right;
@@ -293,8 +295,6 @@ void clTile::Setup() {
 #pragma exceptions reset
 
 /* clTile::Draw @ 0x801F8728 */
-#pragma push
-#pragma opt_common_subs off
 void clTile::Draw() {
     DrawQuad7F50 quad(desc);
     GXBegin(128, 0, 4);
@@ -318,7 +318,6 @@ void clTile::Draw() {
         DrawColor801F(desc->colors[3]);
     }
 }
-#pragma pop
 
 /* clLightSpr::Setup @ 0x801F8668 */
 #pragma exceptions on
@@ -399,8 +398,6 @@ void clSprite::Setup() {
 }
 
 /* clSprite::Draw @ 0x801F7F50 (~DrawQuad7F50 follows at 0x801F8214) */
-#pragma push
-#pragma opt_common_subs off
 void clSprite::Draw() {
     DrawQuad7F50 quad(desc);
     GXBegin(128, 0, 4);
@@ -432,7 +429,6 @@ void clSprite::Draw() {
         DrawUV801F(desc->u1, desc->v0);
     }
 }
-#pragma pop
 
 /* Default constructor for a draw-node description (0x801F7E98). */
 struct NodeDescInit {
@@ -584,8 +580,8 @@ void GX_EndDraw(unsigned int mode) {
     } else {
         GXSetZMode(0, 7, 1);
     }
-    fn_801F6804(&lbl_806796FC);
-    fn_801F6588(mode);
+    NamCamTexture_ctor(&lbl_806796FC);
+    OverlayView_Setup(mode);
     GXSetAlphaCompare(4, 0, 1, 4, 0);
     GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
     lbl_806D196C.mode = 5;
@@ -600,17 +596,17 @@ void GX_BeginDraw(void) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    fn_801F6790(&lbl_806796FC);
+    GXSavedState_Restore(&lbl_806796FC);
     HSD_StateInvalidate(0xFFFFFFFF);
 }
 #pragma exceptions reset
 
-void fn_801F7604(TextureOwner801F *owner, SpriteTex801F *s);
+void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s);
 
 /* 0x801F7B74 */
-void fn_801F7B74(void *owner, char *self, float value) {
+void G2DSprite_DrawAtZ(void *owner, char *self, float value) {
     *(float *)(self + 0x10) = value;
-    fn_801F7604((TextureOwner801F *)owner, (SpriteTex801F *)self);
+    G2DSprite_Draw((TextureOwner801F *)owner, (SpriteTex801F *)self);
 }
 
 }
@@ -634,10 +630,10 @@ static inline void LoadTextureS56(TextureOwner801F *owner, SpriteTex801F *s) {
     }
 }
 
-/* fn_801F7604: draws one sprite description with the node for its blend
+/* G2DSprite_Draw: draws one sprite description with the node for its blend
  * mode (4 coloured, 3 textured, else mixed). ~clLightSpr (0x801F7A74),
  * ~clTile (0x801F7AD0) and ~clSprInterface (0x801F7B2C) follow it. */
-extern "C" void fn_801F7604(TextureOwner801F *owner, SpriteTex801F *s) {
+extern "C" void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s) {
     unsigned char changed = 0;
     if (lbl_806D196C.mode != s->i2C) { lbl_806D196C.mode = s->i2C; changed = 1; }
     GXSetBlendMode(s->blend, s->src, s->dst, s->logic);
@@ -691,7 +687,7 @@ static inline void SelectSpriteTextureU43(TextureOwner801F *owner, SpriteTex801F
     unsigned int count = owner->bank->count;
     unsigned int index = 0;
     /* The bounds check is a byte-sized bool tested with a record-form
-     * extrwi., the same as fn_801F7198's (index >= count) test. */
+     * extrwi., the same as G2DSprite_SelectTexture's (index >= count) test. */
     if ((count == 0) & 0xFF) __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
     unsigned int last = count - 1;
     while (index >= count) index = last;
@@ -715,7 +711,7 @@ static inline void SelectSpriteTextureU43(TextureOwner801F *owner, SpriteTex801F
     LoadSpriteMatrix801F(s);
 }
 
-extern "C" void fn_801F7344(TextureOwner801F *owner, SpriteTex801F *s) {
+extern "C" void G2DSprite_Init(TextureOwner801F *owner, SpriteTex801F *s) {
     SelectSpriteTextureU43(owner, s);
     s->i2C = 0;
     s->x = 320.0f;
@@ -760,7 +756,7 @@ static inline void SelectTexture(TextureOwner801F *owner, SpriteTex801F *s, unsi
     s->v0 = invH * ((origin.y + h) - 0.5f);
     LoadSpriteMatrix801F(s);
 }
-extern "C" void fn_801F7198(TextureOwner801F *owner, SpriteTex801F *s, unsigned int index) {
+extern "C" void G2DSprite_SelectTexture(TextureOwner801F *owner, SpriteTex801F *s, unsigned int index) {
     SelectTexture(owner, s, index);
 }
 
@@ -784,14 +780,14 @@ static inline void Wrap(ScrollState *s) {
 
 extern "C" {
 
-void fn_801F70F0(ScrollState *s, float x, float y, float speed) {
+void ScrollState_SetXY(ScrollState *s, float x, float y, float speed) {
     s->x = x;
     s->y = y;
     s->speed = speed;
     Wrap(s);
 }
 
-void fn_801F7040(ScrollState *s, Vec2f *pos, float speed) {
+void ScrollState_SetPos(ScrollState *s, Vec2f *pos, float speed) {
     float y = pos->y;
     float x = pos->x;
 
@@ -819,7 +815,7 @@ typedef struct Spinner {
     float angle;
 } Spinner;
 
-void fn_801F6EEC(Spinner *self, float angle)
+void Spinner_SetAngle(Spinner *self, float angle)
 {
     self->angle = angle;
     while (self->angle > 6.283184f) {
@@ -842,14 +838,14 @@ typedef struct SpriteParams {
     int y;
 } SpriteParams;
 
-void fn_801F6ED0(SpriteParams *s, float sx, float sy) {
+void SpriteParams_SetScale(SpriteParams *s, float sx, float sy) {
     double ax = __fabs(sx);
     double ay = __fabs(sy);
     s->scaleX = ax;
     s->scaleY = ay;
 }
 
-void fn_801F6EAC(SpriteParams *s, unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+void SpriteParams_SetRGBA(SpriteParams *s, unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     unsigned int color = (r << 24) | (g << 16) | (b << 8) | a;
     s->color[0] = color;
     s->color[1] = color;
@@ -857,21 +853,21 @@ void fn_801F6EAC(SpriteParams *s, unsigned char r, unsigned char g, unsigned cha
     s->color[3] = color;
 }
 
-void fn_801F6E98(SpriteParams *s, unsigned int color) {
+void SpriteParams_SetColor(SpriteParams *s, unsigned int color) {
     s->color[0] = color;
     s->color[1] = color;
     s->color[2] = color;
     s->color[3] = color;
 }
 
-void fn_801F6E84(SpriteParams *s, int x, int y) {
+void SpriteParams_SetPos(SpriteParams *s, int x, int y) {
     s->hasPos = 1;
     s->x = x;
     s->y = y;
 }
 
 /* Set a pixel-space texture rectangle, optionally reversing either axis (0x801F6D58). */
-void fn_801F6D58(SpriteTex801F *s, TextureRect801F *rect, unsigned char flipX, unsigned char flipY) {
+void SpriteTex_SetRect(SpriteTex801F *s, TextureRect801F *rect, unsigned char flipX, unsigned char flipY) {
     float invW = 1.0f / s->h18;
     float invH = 1.0f / s->h1A;
     float x, y, h;
@@ -904,7 +900,7 @@ struct TextureRectB801F { float reserved[2]; float x, y, width, height; };
 static inline float TextureScaleCoordinate(float coordinate, float inverseSize) {
     return coordinate * inverseSize;
 }
-extern "C" void fn_801F6C2C(TextureSprite801F *self, TextureRectB801F *rect,
+extern "C" void TextureSprite_SetRect(TextureSprite801F *self, TextureRectB801F *rect,
                             unsigned char flipX, unsigned char flipY) {
     float half;
     float invHeight;

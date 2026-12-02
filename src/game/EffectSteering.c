@@ -1,7 +1,7 @@
 /* nsEffectSteering action family, 0x8005B288..0x8005D954.
  *
  * Nondeferred code generation preserves address-order function definitions.
- * Each derived destructor is the first non-inline virtual (the vtable key).
+ * Each derived destructor is the first non-inline virtual (the __vt__9clCGameKP key).
  * The base destructor becomes inline before the derived destructors are
  * generated: its first vptr reference is therefore lazy. The class-action
  * stack emits Delay/Scale/InputViscosity/Shake/Split/Viscosity/Vibrate/base/Lock.
@@ -11,13 +11,16 @@
  * the constructor. ESRing's extra weak destructor and EH are discarded by
  * MWLD. All Reset/Step slots below are real members.
  *
- * The original constructor/destructor views of the enclosing steering owner
- * retain their distinct ownership wrappers and existing external bridges.
+ * The constructor/destructor views of the enclosing steering owner (ESCtor,
+ * ESDtor) share the ESOwn<T> holder template of game/types/ESOwn.h. Built
+ * with -sym on, its destructors follow the constructor in extab and sit in
+ * the header's .text after this file's functions.
  */
 #include "game/types/size_t.h"
 void *operator new(size_t); void *operator new[](size_t);
 void operator delete(void *); void operator delete[](void *);
 #include "game/types/nsEffectSteering_clAction.h"
+#include "game/types/ESOwn.h"
 inline nsEffectSteering::clAction::~clAction() {}
 struct ESKart { char pad0[0x9C]; float speed; };
 struct ESCtor;
@@ -93,7 +96,7 @@ struct clActionDelay : clAction {
     virtual void Step();
     ESCtor *owner;
     ESRing ring;
-    int field1C;
+    int pad_1C;
     clActionDelay(ESCtor*p,int n):owner(p),ring(n){}
 };
 
@@ -166,23 +169,13 @@ struct clActionLock : clAction {
 };
 }
 using namespace nsEffectSteering;
-struct ESOwn1 {clActionLock *p; ESOwn1(ESCtor*s):p(new clActionLock(s)){} ~ESOwn1() throw();};
-struct ESOwn2 {clActionVibrate *p; ESOwn2(ESCtor*s):p(new clActionVibrate(s)){} ~ESOwn2() throw();};
-struct ESOwn3 {clActionViscosity *p; ESOwn3(ESCtor*s):p(new clActionViscosity(s)){} ~ESOwn3() throw();};
-struct ESOwn4 {clActionSplit *p; ESOwn4(ESCtor*s):p(new clActionSplit(s)){} ~ESOwn4() throw();};
-struct ESOwn5 {clActionShake *p; ESOwn5(ESCtor*s):p(new clActionShake(s)){} ~ESOwn5() throw();};
-struct ESOwn6 {clActionInputViscosity *p; ESOwn6(ESCtor*s):p(new clActionInputViscosity(s)){} ~ESOwn6() throw();};
-struct ESOwn7 {clActionScale *p; ESOwn7(ESCtor*s):p(new clActionScale(s)){} ~ESOwn7() throw();};
 struct ESCtor {
 ESKart *owner; unsigned char mode; char pad5[3]; int start,end,cur,step;
 unsigned char active; char pad19[3]; int inputMode,input;
-ESOwn1 scale;ESOwn2 shake;ESOwn3 split;ESOwn4 viscosity;ESOwn5 vibrate;ESOwn6 lock;ESOwn7 range;
+ESOwn<clActionLock> scale;ESOwn<clActionVibrate> shake;ESOwn<clActionViscosity> split;ESOwn<clActionSplit> viscosity;
+ESOwn<clActionShake> vibrate;ESOwn<clActionInputViscosity> lock;ESOwn<clActionScale> range;
 clActionDelay *delay; float out44,out48;
 ESCtor(void*,unsigned char); float Speed(){return owner->speed;}
-};
-template <class T> struct ESOwn {
-    T *p;
-    ~ESOwn() throw() { delete p; }
 };
 
 struct ESListener {
@@ -268,12 +261,12 @@ typedef struct EffectSteeringResetState {
 } EffectSteeringResetState;
 
 typedef struct EffectActionResetState {
-    void *vtable;
+    void *__vt__9clCGameKP;
     EffectSteeringResetState *owner;
     unsigned char pad8[8];
-    int field10;
-    int field14;
-    int field18;
+    int pad_10;
+    int pad_14;
+    int pad_18;
 } EffectActionResetState;
 
 struct EffectInputDelay {
@@ -491,7 +484,7 @@ done:
 
 /* Exact asm_fn bridges for the contiguous partial-matching range. */
 typedef struct ActionShakeResetState {
-    void *vtable;
+    void *__vt__9clCGameKP;
     EffectSteeringResetState *owner;
     float amp;
     int period;
@@ -570,11 +563,11 @@ selected_split:
 }
 
 typedef struct ActionSplitResetState {
-    void *vtable;
+    void *__vt__9clCGameKP;
     EffectSteeringResetState *owner;
     unsigned char pad8[4];
-    int fieldC;
-    int field10;
+    int pad_C;
+    int pad_10;
 } ActionSplitResetState;
 
 
@@ -1008,10 +1001,3 @@ void clActionLock::Step() {
     owner->out48 = owner->owner->speed - offset;
     KartItem_SetStrPcbIntensityFromSpeed(owner->owner, -offset);
 }
-ESOwn7::~ESOwn7() throw() { delete p; }
-ESOwn6::~ESOwn6() throw() { delete p; }
-ESOwn5::~ESOwn5() throw() { delete p; }
-ESOwn4::~ESOwn4() throw() { delete p; }
-ESOwn3::~ESOwn3() throw() { delete p; }
-ESOwn2::~ESOwn2() throw() { delete p; }
-ESOwn1::~ESOwn1() throw() { delete p; }

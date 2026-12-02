@@ -40,7 +40,7 @@ static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n
 extern void Vec3_Copy(void *dst, const void *src);
 extern unsigned char *DrawEffect_SpawnDirect(void *callback);
 extern unsigned char *PcbSlot_GetByIndex(int idx);
-extern float fn_800D3184(const Vec *a, const void *b);
+extern float Vec3_DistanceSqrt(const Vec *a, const void *b);
 extern void Vec3_Subtract_DestFirst(void *out, const void *a, const void *b);
 extern float Vec3_ToPitch(const void *v);
 extern float Vec3_ToYaw(const void *v);
@@ -54,10 +54,10 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 extern void Matrix4_Identity(float m[4][4]);
-extern void Matrix4_PreMultiplyTranslation(float dst[4][4], float src[4][4], float x, float y, float z);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
+extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 #else
@@ -123,10 +123,10 @@ static inline void Chain_BuildMatrix(DrawEffect *e, float m[4][4])
 {
     if (e != 0) {
         Matrix4_Identity(m);
-        Matrix4_PreMultiplyTranslation(m, m, lbl_806D51C0, lbl_806D51C0, lbl_806D5230);
-        Matrix4_PreMultiplyRotZ(m, m, e->rot.z);
-        Matrix4_PreMultiplyRotX(m, m, e->rot.x);
-        Matrix4_PreMultiplyRotY(m, m, e->rot.y);
+        Matrix4_PreMultiplyTranslation(lbl_806D51C0, lbl_806D51C0, lbl_806D5230, m, m);
+        Matrix4_PreMultiplyRotZ(e->rot.z, m, m);
+        Matrix4_PreMultiplyRotX(e->rot.x, m, m);
+        Matrix4_PreMultiplyRotY(e->rot.y, m, m);
         Mtx44_Translate(m, m, e->pos);
         DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m);
     }
@@ -269,7 +269,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
     }
     case 1:
         if (c->type == 0) {
-            if (lbl_806D5270 < fn_800D3184(&pos, &c->prevPos)) {
+            if (lbl_806D5270 < Vec3_DistanceSqrt(&pos, &c->prevPos)) {
                 for (i = 4; i >= 1; i--) {
                     DrawEffect *cur = CHILD(c, i);
                     if (cur != 0 && CHILD(c, i - 1) != 0) {

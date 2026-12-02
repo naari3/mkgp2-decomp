@@ -19,7 +19,7 @@ extern void ItemTracker_AcquireLock(ItemObject *self);
 extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *landed, int flag, float k);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 #ifdef __MWERKS__
@@ -43,14 +43,14 @@ extern void Vec3_Add_DestFirst(void *out, void *a, void *b);
 extern void Vec3_Copy(void *dst, void *src);
 extern float Vec3_HorizontalYawTo(void *from, void *to);
 extern float Vec3_Magnitude_Wrapper(Vec *v);
-extern void Vec3_Scale(void *out, void *v, float s);
+extern void Vec3_Scale(float s, void *out, void *v);
 extern void Vec3_Subtract_DestFirst(Vec *out, void *a, void *b);
 extern void fn_801B158C(void *kart, void *target);
 extern void fn_801B1660(void *kart, void *target);
 extern void fn_801B1D5C(void *kart, void *target, int alias, int flag);
 extern unsigned int CourseInteractMover_Update[];
 extern unsigned int KartAttachedSpin_Update[];
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 #ifdef __MWERKS__
 extern void Item_BendVelocityByGroundProbe(void *vel, Vec pos, float yaw, float a, float b);
 #else
@@ -198,7 +198,7 @@ void fn_801193F4(ItemObject *self, GabyouTripleWork *sub)
         ITEM(sub, i)->velocity.x *= 0.95f;
         ITEM(sub, i)->velocity.z *= 0.95f;
         ITEM(sub, i)->velocity.y += -0.1f;
-        if (Item_AdvanceFallingDrop(ITEM(sub, i), &landed, 0, 0.0f) && landed) {
+        if (Item_AdvanceFallingDrop(ITEM(sub, i), 0.0f, &landed, 0) && landed) {
             ITEM(sub, i)->velocity.y = 0.0f;
         }
         Vec3_Add_DestFirst(&ITEM(sub, i)->position, &ITEM(sub, i)->position, &ITEM(sub, i)->velocity);
@@ -216,7 +216,7 @@ void fn_801193F4(ItemObject *self, GabyouTripleWork *sub)
         if (lbl_806D6C0C < dist) {
             Vec3_Copy(&save, &ITEM(sub, i)->position);
 
-            Vec3_Scale(&ITEM(sub, i)->position, &diff, (1.0f / dist) * lbl_806D6C0C);
+            Vec3_Scale((1.0f / dist) * lbl_806D6C0C, &ITEM(sub, i)->position, &diff);
             Vec3_Add_DestFirst(&ITEM(sub, i)->position, &ITEM(sub, i)->position, &tgt);
             if (26.0f < dist) {
                 ITEM(sub, i)->rotation.y = Vec3_HorizontalYawTo(&save, &ITEM(sub, i)->position);
@@ -273,7 +273,7 @@ void fn_80119AB4(ItemObject *self, GabyouTripleWork *sub)
         }
         self->subStep++;
     case 1:
-        GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.0f, 2.9670591f, 1.0f);
+        GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.9670591f, 1.0f, self, 1);
         self->sprite.animated = 1;
         SpriteSlot_TickAnim(&self->sprite);
         self->sprite.animated = 0;

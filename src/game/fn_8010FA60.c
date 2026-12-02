@@ -40,7 +40,7 @@ extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, void *a, float b, float c, float d);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
@@ -194,7 +194,7 @@ void fn_8010FA60(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &sub->u18.f, sub->u1C.scaleRatio, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(sub->u1C.scaleRatio, 0.087266445f, 0.087266445f, self, &sub->u18.f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;

@@ -41,7 +41,7 @@ index 9d028a2..47e0217 100644
 -/* Open prototype (`extern void Foo();`) accepts any call signature; */
 -/* refine if the real prototype matters for header consumers. */
 -extern void TexMgr_DrawText_Format_Variant2();
--extern void fn_8011F994();
+-extern void SpriteHandle_DrawSingleLayer();
 +struct CardTaskEntry {
 +    CardTask *task;
 +    int desc;
@@ -76,7 +76,7 @@ index 9d028a2..47e0217 100644
 - */
 +extern "C" {
 +extern void TexMgr_DrawText_Format_Variant2(int layer, float x, float y, const char *fmt, ...);
-+extern void fn_8011F994(int layer);
++extern void SpriteHandle_DrawSingleLayer(int layer);
  
 -/* --- forward decls --- */
 -asm void CardTaskManager_RenderOverlay(void);
@@ -159,7 +159,7 @@ index 9d028a2..47e0217 100644
 -    li r23, 0x0
 -    CardTaskManager_RenderOverlay_L_80089D08:
 -    subfic r3, r23, 0x7
--    bl fn_8011F994
+-    bl SpriteHandle_DrawSingleLayer
 -    addi r23, r23, 0x1
 -    cmpwi r23, 0x8
 -    blt CardTaskManager_RenderOverlay_L_80089D08
@@ -235,7 +235,7 @@ index 9d028a2..47e0217 100644
 -    li r22, 0x0
 -    CardTaskManager_RenderOverlay_L_80089E24:
 -    mr r3, r22
--    bl fn_8011F994
+-    bl SpriteHandle_DrawSingleLayer
 -    addi r22, r22, 0x1
 -    cmpwi r22, 0x8
 -    blt CardTaskManager_RenderOverlay_L_80089E24
@@ -263,7 +263,7 @@ index 9d028a2..47e0217 100644
 +            if (t->IsDone() == 1) {
 +                t->Render();
 +                for (int i = 0; i < 8; i++) {
-+                    fn_8011F994(7 - i);
++                    SpriteHandle_DrawSingleLayer(7 - i);
 +                }
 +                return;
 +            }
@@ -288,7 +288,7 @@ index 9d028a2..47e0217 100644
 +            t->Render();
 +        }
 +        for (int j = 0; j < 8; j++) {
-+            fn_8011F994(j);
++            SpriteHandle_DrawSingleLayer(j);
 +        }
 +    }
 +}

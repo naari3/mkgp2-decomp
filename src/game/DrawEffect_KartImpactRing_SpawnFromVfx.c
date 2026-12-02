@@ -9,7 +9,7 @@ extern void DrawEffect_Cb_KartImpactRing_Tick(unsigned char *self);
 void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx)
 {
     Vec pos;
-    unsigned char *e;
+    DrawEffect *e;
 
     if (self != 0) {
         Mtx44_GetTranslation_RowMajor(&self->pos, mtx);
@@ -24,17 +24,17 @@ void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx)
         pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
         VfxSlot_SetRotationXYZ(&self->slot, BuildOrientationFromYaw(3.141592f + self->rot.x), self->rot.y, 0.0f);
-        VfxSlot_SetScaleUniform(&self->slot, self->scale);
+        VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->slot.visible = 1;
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartImpactRing_Tick);
+        e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartImpactRing_Tick);
         if (e != 0) {
-            *(void **)(e + 0x11C) = self->driver;
-            Vec3_Copy((Vec *)(e + 0x8C), &self->pos);
-            GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f,
+            e->driver = self->driver;
+            Vec3_Copy(&e->pos, &self->pos);
+            GetSpawnPosition(&e->vel, 0.0f, 0.0f,
                              0.8f * Rand_RangeFloat(0.8f, 1.2f));
-            Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4),
+            Vec2_RotateX(&e->vel, &e->vel,
                          BuildOrientationFromYaw(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + self->rot.x));
-            Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4),
+            Vec2_RotateY(&e->vel, &e->vel,
                          BuildOrientationFromYaw(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + self->rot.y));
         }
     }

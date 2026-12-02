@@ -73,7 +73,7 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
     self->scale = self->param[0] * self->param[1];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     self->slot.alpha = 2.0f * (1.0f - self->param[0]);
     if (1.0f < self->slot.alpha) {
         self->slot.alpha = 1.0f;

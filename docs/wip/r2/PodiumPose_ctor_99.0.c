@@ -1,7 +1,7 @@
 /*
  * 0x8014219C..0x8014388C: podium pose effect. A camera fly-in over a stage
  * model with up to six posed character models (PoseChar). Vtable
- * WinPose_vtable_8048EDE4, base FxBase (lbl_8048EB44, see SpriteEffects.c). Two shared
+ * __vt__17clCSPartsPlatform, base FxBase (__vt__17clCSPartsInerface, see SpriteEffects.c). Two shared
  * prop models (s_propA/s_propB) are reference-counted across PoseChars and
  * have their matrices copied from character joints each frame.
  */
@@ -95,7 +95,7 @@ extern void CObj_LoadProjMatrix(Scene3D *cam, Vec3 *v);
 extern void CObj_ApplyScissor(Scene3D *cam, Vec3 *v);
 extern void CObj_LoadIntoGX(Scene3D *cam, Vec3 *v);
 extern void CObj_ApplyViewport(Scene3D *cam, Vec3 *v);
-extern void fn_80181F18(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out, float t);
+extern void Curve_SinArcPoint(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out, float t);
 extern float Sinf_LUT_Wrap(float deg);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void PSMTXCopy(const Mtx src, Mtx dst);
@@ -441,7 +441,7 @@ void WinPose::Update() {
             p0 = PodiumPose_rodata_80360BC0[0];
             p1 = PodiumPose_rodata_80360BC0[2];
             p2 = PodiumPose_rodata_80360BC0[4];
-            fn_80181F18(&p0, &p1, &p2, &eye, t);
+            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
             if (timer >= PodiumPose_rodata_80360C08[1]) {
                 timer = 0;
                 state = 4;
@@ -459,7 +459,7 @@ void WinPose::Update() {
             p0 = PodiumPose_rodata_80360BC0[0];
             p1 = PodiumPose_rodata_80360BC0[2];
             p2 = PodiumPose_rodata_80360BC0[4];
-            fn_80181F18(&p0, &p1, &p2, &eye, t);
+            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
             if (timer >= PodiumPose_rodata_80360C08[3]) {
                 timer = 0;
                 state = 4;

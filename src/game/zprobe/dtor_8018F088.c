@@ -1,15 +1,15 @@
 #include "game/types/ZProbe.h"
 
-extern ZProbe *lbl_806D16A0;
+extern ZProbe *g_zProbeList;
 extern void MemoryManager_TimedFree(void *p);
 
 ZProbe *dtor_8018F088(ZProbe *self, short flag) {
     ZProbe *it;
     if (self != 0) {
-        if (lbl_806D16A0 == self) {
-            lbl_806D16A0 = self->next;
+        if (g_zProbeList == self) {
+            g_zProbeList = self->next;
         } else {
-            for (it = lbl_806D16A0; it->next != self; it = it->next) {
+            for (it = g_zProbeList; it->next != self; it = it->next) {
             }
             it->next = self->next;
         }

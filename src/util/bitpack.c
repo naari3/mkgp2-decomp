@@ -20,11 +20,8 @@
  *   bitpack_init          - populate per-entry offsets, derive totals,
  *                            optionally zero the destination buffer
  *
- * dtk reversed-extab group: bitpack_write_field and bitpack_init each own
- * one extab/extabindex entry (frame-bearing functions). The two leaf
- * accessors have no extab. extab/extabindex entries are manually emitted
- * via `.extab_user`/`.extabindex_user` sections (this TU builds with -lang=c
- * and no -Cpp_exceptions; tools/postprocess_extab_user.py renames them).
+ * bitpack_write_field and bitpack_init each own one extab/extabindex entry
+ * (`#pragma exceptions on`; the two leaf accessors get none).
  *
  * bitpack_write_field is C: the tag lookup and the per-bit write loop are
  * static inline helpers (the inlined helper parameters give the target's
@@ -43,27 +40,6 @@
 extern int strcmp(const char *a, const char *b);
 extern void *memset(void *dst, int c, unsigned long n);
 
-/* --- forward decls (so extabindex can reference them) --- */
-int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int index);
-Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned char *dest, unsigned char clear);
-
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_bitpack_write_field[8] = {
-    0x30, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-__declspec(section ".extab_user") static const unsigned char extab_bitpack_init[8] = {
-    0x08, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_bitpack_write_field = {
-    (void *)&bitpack_write_field, 0x0000014C, (void *)extab_bitpack_write_field
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_bitpack_init = {
-    (void *)&bitpack_init, 0x000000C4, (void *)extab_bitpack_init
-};
 
 static inline unsigned char bitpack_tag_equal(const char *a, const char *b) {
     return strcmp(a, b) == 0;
@@ -100,6 +76,7 @@ static inline void bitpack_put_bits(BitpackEntry *entry, unsigned char *dest, in
 
 /* --- C function: bitpack_write_field @ 0x80088A5C, size 0x14C --- */
 #pragma use_lmw_stmw on
+#pragma exceptions on
 int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int index) {
     int idx;
     BitpackEntry *entry;
@@ -119,6 +96,7 @@ int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int 
     }
     return 1;
 }
+#pragma exceptions reset
 #pragma use_lmw_stmw reset
 
 /* --- C function: bitpack_get_used_bytes @ 0x80088BA8 (leaf accessor) --- */
@@ -135,6 +113,7 @@ unsigned int bitpack_get_used_bits(int self) {
 #define BITPACK_ENTRY_AT(self, ofs) ((BitpackEntry *)((char *)(self)->schema + (ofs)))
 
 /* fakematch (byte-offset walk): natural form is the self->schema[i] loop. */
+#pragma exceptions on
 Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned char *dest, unsigned char clear) {
     int ofs;
     int bits;
@@ -158,3 +137,4 @@ Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned c
     }
     return self;
 }
+#pragma exceptions reset

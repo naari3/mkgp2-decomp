@@ -1,7 +1,7 @@
 /*
- * Three-digit gauge HUD part @ 0x80251CD0..0x802529C8 (vtable SpeedHud_vtable_804EF1B4).
+ * Three-digit gauge HUD part @ 0x80251CD0..0x802529C8 (__vt__9clCGameKP __vt__9clTimDisp).
  *
- * clCDispInterface (vtable lbl_804EDB28, dtor dtor_8021617C) is the base. The gauge
+ * clCDispInterface (__vt__9clCGameKP __vt__16clCDispInterface, dtor __dt__16clCDispInterfaceFv) is the base. The gauge
  * slides in once the countdown reaches phase 2, shows the value with up to
  * three digits (resources 0xB2A + digit), and pops a GaugeMark (resource
  * 0xB35 + digit) whenever the low range value changes.
@@ -32,15 +32,15 @@ void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteLayer_SetResource(int sprite, int id);
-void fn_8011F804(int sprite, float x, float y);
-void fn_8011F744(int sprite, float sx, float sy);
-void fn_8011F610(int sprite, unsigned char r, unsigned char g, unsigned char b);
+void SpriteHandle_SetPos(int sprite, float x, float y);
+void SpriteHandle_SetScale(int sprite, float sx, float sy);
+void SpriteHandle_SetRGB(int sprite, unsigned char r, unsigned char g, unsigned char b);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFader *fader, int frames, float from, float to);
-void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
-float fn_8020A6CC(FlowFader *fader);
-int fn_8020A788(FlowFader *fader);
-int fn_8020A900(int value, int digit);
+void Tween_Set(FlowFader *fader, int frames, float from, float to);
+void TweenI_Set(FlowFader *fader, int a, int b, int c);
+float Tween_GetValue(FlowFader *fader);
+int TweenI_GetValue(FlowFader *fader);
+int Fraction_GetDigit(int value, int digit);
 void PreloadResource(int id);
 }
 
@@ -64,8 +64,8 @@ struct GaugeMark {
     ~GaugeMark() { SpriteHandle_Destroy(sprite); }
     void Start(int d) {
         active = 1;
-        fn_8020A734(scale.p, 0x1E, lbl_806DC138, lbl_806DC120);
-        fn_8020A7CC(fade.p, -0x100, 0x100, 0x1E);
+        Tween_Set(scale.p, 0x1E, lbl_806DC138, lbl_806DC120);
+        TweenI_Set(fade.p, -0x100, 0x100, 0x1E);
         if (d >= 0 && d <= 5) {
             SpriteLayer_SetResource(sprite, d + 0xB35);
         }
@@ -82,21 +82,21 @@ struct GaugeMark {
             scale.p->Step();
             fade.p->Step();
             if (scale.p->Done()) {
-                fn_8020A734(scale.p, 1, lbl_806DC120, lbl_806DC120);
+                Tween_Set(scale.p, 1, lbl_806DC120, lbl_806DC120);
             }
             if (fade.p->Done()) {
-                fn_8020A7CC(fade.p, 0xFF, 0xFF, 1);
+                TweenI_Set(fade.p, 0xFF, 0xFF, 1);
             }
-            SpriteHandle_SetCornerAlpha(sprite, fn_8020A788(fade.p) < 0 ? 0 : (unsigned char)fn_8020A788(fade.p));
+            SpriteHandle_SetCornerAlpha(sprite, TweenI_GetValue(fade.p) < 0 ? 0 : (unsigned char)TweenI_GetValue(fade.p));
             {
-                unsigned char c = 0x100 - ((fn_8020A788(fade.p) + 0x100) >> 1);
-                fn_8011F610(sprite, c, c, c);
+                unsigned char c = 0x100 - ((TweenI_GetValue(fade.p) + 0x100) >> 1);
+                SpriteHandle_SetRGB(sprite, c, c, c);
             }
             side = g_gameMode == 1 ? 1 : 0;
             px = x + SpeedHud_rodata_803F10C0[side][6].x;
-            s = fn_8020A6CC(scale.p);
-            fn_8011F804(sprite, px, SpeedHud_rodata_803F10C0[side][6].y);
-            fn_8011F744(sprite, s, s);
+            s = Tween_GetValue(scale.p);
+            SpriteHandle_SetPos(sprite, px, SpeedHud_rodata_803F10C0[side][6].y);
+            SpriteHandle_SetScale(sprite, s, s);
             SpriteHandle_SetActiveFlag(sprite, 1);
             SpriteHandle_RecomputeCull(sprite);
         }
@@ -132,9 +132,9 @@ clTimDisp::clTimDisp(int layer_)
     PreloadResource(0xB34);
     PreloadResource(0xB2A);
     PreloadResource(0xB35);
-    fn_8020A734(slide.p, 7, lbl_806DC12C, lbl_806DC128);
-    fn_8020A734(digitScale.p, 4, lbl_806DC118, lbl_806DC11C);
-    fn_8020A734(iconScale.p, 4, lbl_806DC120, lbl_806DC124);
+    Tween_Set(slide.p, 7, lbl_806DC12C, lbl_806DC128);
+    Tween_Set(digitScale.p, 4, lbl_806DC118, lbl_806DC11C);
+    Tween_Set(iconScale.p, 4, lbl_806DC120, lbl_806DC124);
     {
         ResCtrl rc;
         rc.resId = 0xB29;
@@ -155,7 +155,7 @@ clTimDisp::~clTimDisp() {
 }
 
 #pragma dont_inline on
-extern "C" clTimDisp *fn_802524C8(int layer) {
+extern "C" clTimDisp *clTimDisp_Create(int layer) {
     return new clTimDisp(layer);
 }
 #pragma dont_inline reset
@@ -189,8 +189,8 @@ void clTimDisp::Update() {
     case 1:
         if (g_countdownPhase <= 2) {
             state = 2;
-            fn_8020A734(digitScale.p, 4, lbl_806DC118, lbl_806DC11C);
-            fn_8020A734(iconScale.p, 4, lbl_806DC120, lbl_806DC124);
+            Tween_Set(digitScale.p, 4, lbl_806DC118, lbl_806DC11C);
+            Tween_Set(iconScale.p, 4, lbl_806DC120, lbl_806DC124);
         }
         break;
     case 2:
@@ -198,8 +198,8 @@ void clTimDisp::Update() {
         iconScale.p->Step();
         if (digitScale.p->Done()) {
             state = 3;
-            fn_8020A734(digitScale.p, 4, lbl_806DC11C, lbl_806DC118);
-            fn_8020A734(iconScale.p, 4, lbl_806DC124, lbl_806DC120);
+            Tween_Set(digitScale.p, 4, lbl_806DC11C, lbl_806DC118);
+            Tween_Set(iconScale.p, 4, lbl_806DC124, lbl_806DC120);
         }
         break;
     case 3:
@@ -232,7 +232,7 @@ void clTimDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = 5;
-            fn_8020A734(slide.p, 7, lbl_806DC128, lbl_806DC12C);
+            Tween_Set(slide.p, 7, lbl_806DC128, lbl_806DC12C);
         }
     }
     {
@@ -255,12 +255,12 @@ void clTimDisp::Update() {
             side = 1;
         }
         if (side == 0) {
-            off = fn_8020A6CC(slide.p);
+            off = Tween_GetValue(slide.p);
         } else {
-            off = -fn_8020A6CC(slide.p);
+            off = -Tween_GetValue(slide.p);
         }
-        ds = fn_8020A6CC(digitScale.p);
-        is = fn_8020A6CC(iconScale.p);
+        ds = Tween_GetValue(digitScale.p);
+        is = Tween_GetValue(iconScale.p);
         {
             int res = 0xB29;
             if (low) {
@@ -268,23 +268,23 @@ void clTimDisp::Update() {
             }
             x = SpeedHud_rodata_803F10B0[side].x - off;
             SpriteLayer_SetResource(sprites[0], res);
-            fn_8011F804(sprites[0], x, SpeedHud_rodata_803F10B0[side].y);
-            fn_8011F744(sprites[0], is, is);
+            SpriteHandle_SetPos(sprites[0], x, SpeedHud_rodata_803F10B0[side].y);
+            SpriteHandle_SetScale(sprites[0], is, is);
             SpriteHandle_SetActiveFlag(sprites[0], 1);
             SpriteHandle_SetActiveFlag(sprites[3], 1);
         }
         if (showDigits) {
             for (int i = 0; i < 3; i++) {
-                int d = fn_8020A900((int)v, i);
+                int d = Fraction_GetDigit((int)v, i);
                 x = SpeedHud_rodata_803F10C0[side][i].x - off;
                 SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
-                fn_8011F804(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i].y);
-                fn_8011F744(sprites[3 - i], ds, ds);
+                SpriteHandle_SetPos(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i].y);
+                SpriteHandle_SetScale(sprites[3 - i], ds, ds);
             }
             SpriteHandle_SetActiveFlag(sprites[1], 1);
             SpriteHandle_SetActiveFlag(sprites[2], 1);
         } else if (low) {
-            int d = fn_8020A900((int)v, 0);
+            int d = Fraction_GetDigit((int)v, 0);
             if (d != lastDigit) {
                 mark->Start(d);
             }
@@ -295,11 +295,11 @@ void clTimDisp::Update() {
             SpriteHandle_SetActiveFlag(sprites[2], 0);
         } else {
             for (i = 0; i < 2; i++) {
-                int d = fn_8020A900((int)v, i);
+                int d = Fraction_GetDigit((int)v, i);
                 x = SpeedHud_rodata_803F10C0[side][i + 3].x - off;
                 SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
-                fn_8011F804(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i + 3].y);
-                fn_8011F744(sprites[3 - i], ds, ds);
+                SpriteHandle_SetPos(sprites[3 - i], x, SpeedHud_rodata_803F10C0[side][i + 3].y);
+                SpriteHandle_SetScale(sprites[3 - i], ds, ds);
             }
             SpriteHandle_SetActiveFlag(sprites[1], 0);
             SpriteHandle_SetActiveFlag(sprites[2], 1);

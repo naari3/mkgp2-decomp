@@ -26,14 +26,14 @@ extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
 extern void SoundMgr_PlaySE_Positional(int, Vec3, int);
 extern int Item_CheckWallCollision(Item *, Vec3 *, int);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(Item *, Vec3, int, int, float, float);
+extern void Item_BounceOffWall(float, float, Item *, Vec3, int, int);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(Item *, Vec3 *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(Item *a0, Vec3 a1, int a2, int a3, float a4, float a5) { Item_BounceOffWall(a0, &a1, a2, a3, a4, a5); }
+extern void Item_BounceOffWall(float, float, Item *, Vec3 *, int, int);
+static inline void Item_BounceOffWall_ByValue(Item *a0, Vec3 a1, int a2, int a3, float a4, float a5) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceProjectileSimple(Item *, float *, float, float);
+extern int Item_AdvanceProjectileSimple(float, float, Item *, float *);
 
 void fn_80198F84(Item *self, State *state) {
     Vec3 wall;
@@ -87,14 +87,14 @@ void fn_80198F84(Item *self, State *state) {
     if (Item_CheckWallCollision(self, &wall, 0)) {
         ItemTracker_ReleaseLock(self);
         self->tracking = 0;
-        Item_BounceOffWall(self, wall, 0, 0, lbl_806D96B4, lbl_806D9690);
+        Item_BounceOffWall(lbl_806D96B4, lbl_806D9690, self, wall, 0, 0);
         SoundMgr_PlaySE_Positional(0xCB, self->pos, 0);
         self->phase = 2;
         self->subphase = 0;
         self->reason = 7;
         return;
     }
-    if (!Item_AdvanceProjectileSimple(self, &state->height, lbl_806D9694, lbl_806D9698)) {
+    if (!Item_AdvanceProjectileSimple(lbl_806D9694, lbl_806D9698, self, &state->height)) {
         ItemTracker_ReleaseLock(self);
         self->tracking = 0;
         self->visible = 0;

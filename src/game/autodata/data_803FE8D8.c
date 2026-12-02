@@ -48,19 +48,19 @@ extern void CardTaskWelcome_StepInputCheck();
 extern void CardTaskWelcome_StepStatus();
 extern void CardTaskWelcome_TickCounter();
 extern void CardTask_NamCamEndTrampoline();
-extern void dtor_8008A058();
-extern void fn_80089E6C();
-extern void fn_80089E70();
-extern void fn_80089F9C();
-extern void fn_80089FA0();
-extern void fn_8008A6B0();
-extern void fn_8008A760();
-extern void fn_8008ABFC();
-extern void fn_8008B668();
-extern void fn_8008BF1C();
-extern void fn_8008C034();
-extern void fn_8008C320();
-extern void fn_8008C384();
+extern void __dt__Q28nsWakeup11clInterfaceFv();
+extern void clInterface_Draw();
+extern void clInterface_Ready();
+extern void clInterface_Init();
+extern void clInterface_After();
+extern void clSteerChecker_Ready();
+extern void clSteerChecker_After();
+extern void clButtonChecker_After();
+extern void clCardPrinterChecker_Finish();
+extern void clCardPrinterChecker_Ready();
+extern void clCameraChecker_Skip();
+extern void clCameraChecker_Finish();
+extern void clCameraChecker_Ready();
 extern void fn_8008F074();
 extern char data_803FE480_rodata_80312874[];
 extern char lbl_80312884[];
@@ -354,9 +354,6 @@ extern char lbl_806D3440[];
 
 /* layout as declared in src/game/CardTaskChecks.cpp */
 #include "game/types/CardTextLine.h"
-
-/* layout as declared in src/game/card_task_manager_create.c */
-#include "game/types/CardTaskFactory.h"
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on

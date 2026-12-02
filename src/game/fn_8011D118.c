@@ -29,7 +29,7 @@ extern void fn_801B158C(void *driver, void *target);
 extern void ItemObject_DispatchVtable18_GetState(ItemObject *obj);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, int a, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
@@ -139,7 +139,7 @@ void fn_8011D118(ItemObject *self, ItemWorkCommon *sub)
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
     }
-    if (Item_AdvanceFallingDrop(self, &landed, 0, 0.0f) && landed) {
+    if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
         self->velocity.y = 0.0f;
     }
     if (ItemHitRegistry_RemoveEntry(self, (int)sub->timers[0], 0)) {

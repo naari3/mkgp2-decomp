@@ -8,7 +8,7 @@ struct TransitionChild;
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct TransitionOwner TransitionOwner;
 struct TransitionOwner {
-    /* 0x000 */ void *vtable;
+    /* 0x000 */ void *__vt__9clCGameKP;
     /* 0x004 */ int flags;
     /* 0x008 */ struct TransitionChild *child;
     /* 0x00C */ int route;

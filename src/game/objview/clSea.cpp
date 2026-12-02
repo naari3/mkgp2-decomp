@@ -8,7 +8,7 @@
  * address order. It owns .rodata 0x80378528..0x803785F8, .data
  * 0x80495EF8..0x80495F20, .sdata 0x806CFC78..0x806CFCA0 and .sdata2
  * 0x806D94C0..0x806D94F0; the compiler emits the class name, RTTI, base list
- * and vtable.
+ * and __vt__9clCGameKP.
  */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
@@ -46,14 +46,14 @@ unsigned char fn_80183538(VtxHandle *h, int attr, void *out, int count);
 unsigned char fn_80182ED0(VtxHandle *h, int attr);
 void fn_801831F8(VtxHandle *h, int attr, void *indices, int count);
 void *HSD_MObjGetTObj(void *mobj);
-void fn_80182A5C(void *tobj, float u, float v);
-float fn_80186960(float a);
+void TObjTranslate(void *tobj, float u, float v);
+float LUT_CosineDeg(float a);
 float LUT_Sin12Bit(float a);
 void DCFlushRange(void *p, unsigned int n);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-void fn_80182954(HSD_JObj *jobj, int flag);
+void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int flag);
 void DebugPrintf(const char *fmt, ...);
 extern int g_cupId;
 extern int g_courseVariantIdx;
@@ -114,7 +114,7 @@ struct WaveTex {
         for (i = 0; i < count; i++) {
             dst = &output[i];
             src = &input[indices[i]];
-            GXDATA_SET_F32(&dst->u, ampU * fn_80186960(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
+            GXDATA_SET_F32(&dst->u, ampU * LUT_CosineDeg(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
             GXDATA_SET_F32(&dst->v, ampV * LUT_Sin12Bit(GXDATA_F32(&src->v) * fv + phaseV) + GXDATA_F32(&src->v));
         }
     }
@@ -211,7 +211,7 @@ clSea::clSea() {
     }
     if (name == 0 || joint == 0) return;
     model = new clNormal3D(name, 0);
-    fn_80182954(Archive_GetRootJObj(model), 1);
+    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(model), 1);
     wave = new WaveTex(ResolveJointByName(model, joint));
     wave->speedU = 1.0f;
     wave->speedV = 1.2f;
@@ -236,7 +236,7 @@ void clSea::Update() {
         if (w->phaseU >= 360.0f) w->phaseU -= 360.0f;
         w->phaseV += w->speedV;
         if (w->phaseV >= 360.0f) w->phaseV -= 360.0f;
-        fn_80182A5C(HSD_MObjGetTObj(w->node ? w->node->mobj : 0), w->scaleU, w->scaleV);
+        TObjTranslate(HSD_MObjGetTObj(w->node ? w->node->mobj : 0), w->scaleU, w->scaleV);
         w->UpdateUV();
         DCFlushRange(w->output, w->count * 8);
     }

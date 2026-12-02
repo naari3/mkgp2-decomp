@@ -1,6 +1,7 @@
 #ifndef GAME_CARD_CREDIT_FLOW_PRIVATE_H
 #define GAME_CARD_CREDIT_FLOW_PRIVATE_H
 #include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
 #pragma auto_inline off
 struct CardChoice {
     char pad0[0x10]; int state; char tail[0x78];
@@ -23,28 +24,28 @@ struct CardCreditFlow : FlowScene {
 };
 struct CreditDisplay { char pad[8]; int mode; void SetMode(int v) { mode=v; } };
 extern "C" {
-extern char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char CardCreditFlow_bss_806D1A90;
 extern int CardCreditFlow_bss_806D1A94; extern const int lbl_806D1A98;
 extern CreditMessage *lbl_806D1A88;
 extern char CardCreditFlow_rodata_803EEF00[];
 extern void *CardCreditFlow_vtable_804EE714[];
 extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DBE4C,lbl_806DBE50,lbl_806DBE54,lbl_806DBE58;
-void fn_8016039C(CardChoice*); void fn_801D9A2C(CardText*); void fn_8024E05C(CreditPrompt*); void fn_8023CD54(CreditMark*);
-void fn_801D9B70(CardText*,int); void fn_801D919C(CardText*); void clFlowKart_SetupTextLayout(CardText*,int);
-void fn_80161888(CardChoice*); void fn_801618CC(CardChoice*,int,int); void fn_80160588(CardChoice*,int,bool);
-void fn_801FE348(); void fn_801FE3BC(); void fn_801FE390(); void fn_801FE27C(int);
-void PlayerData_ResetForFlow(); void fn_801D7610(void*,int);
-CreditDisplay *fn_801DAEC0();
+void ChoicePanel_Draw(CardChoice*); void FlowPanel_Draw(CardText*); void CoinCounter_Update(CreditPrompt*); void SpritePairOwner_Draw(CreditMark*);
+void FlowPanel_Update(CardText*,int); void FlowPanel_Close(CardText*); void clFlowKart_SetupTextLayout(CardText*,int);
+void ChoicePanel_Close(CardChoice*); void ChoicePanel_Choose(CardChoice*,int,int); void ChoicePanel_Update(CardChoice*,int,bool);
+void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
+void PlayerData_ResetForFlow(); void PlayerData_Reset(PlayerData *,int);
+CreditDisplay *PcbLink_GetInstance();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
-void fn_80218D90(int); void fn_8024E094(CreditPrompt*); void fn_8024E1DC(CreditPrompt*);
-void fn_8024E244(CreditPrompt*,int); void fn_801D9F88(CardText*,int); void fn_80161F28(CardChoice*,int); void fn_8023CFE0(CreditMark*,int);
+void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CreditPrompt*); void CoinCounter_Show(CreditPrompt*);
+void CoinCounter_dtor(CreditPrompt*,int); void FlowPanel_Destroy(CardText*,int); void ChoicePanel_dtor(CardChoice*,int); void SpritePairOwner_dtor(CreditMark*,int);
 void dtor_801FD32C(FlowScene*,int); void MemoryManager_TimedFree(void*);
-void fn_8023CFC8(CreditMark*); void fn_8023CFD4(CreditMark*); void fn_8023CDA8(CreditMark*);
-void fn_8023CD3C(CreditMark*,float,float); void fn_8023CCF8(CreditMark*,float,float); void fn_8023CD24(CreditMark*,float,float); void fn_8023CCCC(CreditMark*,float,float); void fn_8023CEB4(CreditMark*);
-void fn_80232284(CreditMessage*,float);
-unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int fn_801FDA78(int); int card_rw_get_substate(); int CardRW_GetSubState();
-void card_eject_init(); unsigned char card_eject_state_machine(); int fn_801FDCA8(int);
+void SpritePairOwner_FadeOut(CreditMark*); void SpritePairOwner_FadeIn(CreditMark*); void SpritePairOwner_Tick(CreditMark*);
+void SpritePairOwner_SetFrontPos(CreditMark*,float,float); void SpritePairOwner_SetFrontHandlePos(CreditMark*,float,float); void SpritePairOwner_SetBackPos(CreditMark*,float,float); void SpritePairOwner_SetBackHandlePos(CreditMark*,float,float); void SpritePairOwner_Reset(CreditMark*);
+void clTimerDisp_SetTime(CreditMessage*,float);
+unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSave(int); int card_rw_get_substate(); int CardRW_GetSubState();
+void card_eject_init(); unsigned char card_eject_state_machine(); int CardErr_CheckEject(int);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Start(void*,int); void DebugPrintf(const char*,...);
 void fn_80241C1C(CardCreditFlow*); void fn_80241C88(CardCreditFlow*); void fn_802422B8(CardCreditFlow*); void fn_80242530(CardCreditFlow*); void fn_8024270C(CardCreditFlow*); void fn_80242790(CardCreditFlow*); void fn_80242814(CardCreditFlow*);
 }

@@ -22,12 +22,12 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     popup = 0;
     SetInput(1);
     waiter = new SyncWaiter;
-    fn_8021B5F4(waiter, 1);
+    SetLayer__21clCSPartsContPlayerBTFi(waiter, 1);
     panel = new FlowPanel;
     clFlowKart_SetupTextLayout(panel, 0xE);
     fn_801D8E28(panel, lbl_806DB374, lbl_806DB384);
     panel->x21 = 0;
-    fn_801D9180(panel, 1);
+    FlowPanel_SetLayer(panel, 1);
     ResCtrl rc;
     rc.resId = 0x157C;
     rc.Show(320.0f, 320.0f, 1.0f);

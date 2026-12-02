@@ -1,4 +1,5 @@
 #include "game/types/text_word.h"
+#include "game/types/PlayerData.h"
 #include "game/types/sjis_word.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -28,7 +29,7 @@ void operator delete(void *p) throw();
 
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int field4, mode, pad_c;
     unsigned char flag;
     float x, y, z, width, height, field28, scaleX, scaleY;
     unsigned int colors[4];
@@ -122,7 +123,7 @@ template <> Own<MsgWindow>::~Own() throw();
 struct ChoicePanel;
 template <> OwnX<ChoicePanel>::~OwnX() throw();
 
-/* 0x8C-byte two-button yes/no panel (ctor fn_80161914, dtor fn_80161F28). */
+/* 0x8C-byte two-button yes/no panel (ctor fn_80161914, dtor ChoicePanel_dtor). */
 struct ChoicePanel {
     int x0;
     std::vector<Sprite *> buttons;
@@ -157,7 +158,7 @@ struct ChoicePanel {
     }
 };
 
-/* 0x68-byte message window (ctor fn_801DA06C, dtor fn_801D9F88). */
+/* 0x68-byte message window (ctor fn_801DA06C, dtor FlowPanel_Destroy). */
 struct MsgWindow {
     int busy;
     int kind;
@@ -169,7 +170,7 @@ struct MsgWindow {
     ~MsgWindow();
 };
 
-/* 0x10-byte credit counter (ctor fn_8024E2A4, dtor fn_8024E244). */
+/* 0x10-byte credit counter (ctor fn_8024E2A4, dtor CoinCounter_dtor). */
 struct CreditView {
     int x0;
     int x4;
@@ -179,7 +180,7 @@ struct CreditView {
     ~CreditView();
 };
 
-/* 0x5C-byte screen fader (ctor fn_802325FC, dtor fn_80232550). */
+/* 0x5C-byte screen fader (ctor fn_802325FC, dtor clTimerDisp_dtor). */
 struct Fader {
     char pad[0x5C];
     Fader();
@@ -219,51 +220,51 @@ extern const float lbl_806D9A14[2];
 extern const float lbl_806D9A1C[2];
 extern const char lbl_806D9A44[4];
 extern char SetCourseParams_bss_805D275C[];
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 
 void DebugPrintf(const char *fmt, ...);
 int isJapanese(void);
-void SetScreenBrightness(float b);
-void fn_8011FAB8(void);
-void fn_8011FAFC(ResCtrl *r, int layer);
-void fn_801A0004(Sprite *s);
+void FlowTimer_Set(float b);
+void SpriteHandle_DrawAllLayersThunk2(void);
+void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
+void SpriteAnim_Draw(Sprite *s);
 unsigned char Sprite_AdvanceAnim(Sprite *s, float step);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *mgr, void *t, int layer);
-void fn_801F8E90(void *t);
-void fn_801F8FCC(void *t, int mode);
-void fn_801F9014(void *t, const char *s, ...);
-void fn_801F93D0(void *t, float sx, float sy);
-void fn_801F93EC(void *t, float x, float y);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *mgr, void *t, int layer);
+void TexMgr_ApplyAlign(void *t);
+void TexMgr_SetAlign(void *t, int mode);
+void TexMgr_SetTextureW(void *t, const char *s, ...);
+void TexMgr_SetScale(void *t, float sx, float sy);
+void TexMgr_SetPos(void *t, float x, float y);
 void TexMgr_SetTexture(void *t, const char *s, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 
-void fn_80160588(ChoicePanel *p, int dir, bool press);
-void fn_8016039C(ChoicePanel *p);
-void fn_80161888(ChoicePanel *p);
-void fn_801618CC(ChoicePanel *p, int a, int b);
-void fn_801D9180(MsgWindow *w, int a);
+void ChoicePanel_Update(ChoicePanel *p, int dir, bool press);
+void ChoicePanel_Draw(ChoicePanel *p);
+void ChoicePanel_Close(ChoicePanel *p);
+void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
+void FlowPanel_SetLayer(MsgWindow *w, int a);
 void clFlowKart_SetupTextLayout(MsgWindow *w, int kind);
-void fn_801D919C(MsgWindow *w);
-void fn_801D9A2C(MsgWindow *w);
-void fn_801D9B70(MsgWindow *w, bool held);
-void fn_8024E05C(CreditView *v);
-void fn_8024E094(CreditView *v);
-void fn_8024E1DC(CreditView *v);
-void fn_802321F8(Fader *f);
-void fn_80232284(Fader *f, float b);
+void FlowPanel_Close(MsgWindow *w);
+void FlowPanel_Draw(MsgWindow *w);
+void FlowPanel_Update(MsgWindow *w, bool held);
+void CoinCounter_Update(CreditView *v);
+void CoinCounter_Draw(CreditView *v);
+void CoinCounter_Show(CreditView *v);
+void clTimerDisp_Draw(Fader *f);
+void clTimerDisp_SetTime(Fader *f, float b);
 void *ItemDisplay_GetOrCreate(void);
-void fn_8020AAD4(void *d);
-void fn_8020AC34(void *d);
+void ItemDisplay_Hide(void *d);
+void ItemDisplay_Draw(void *d);
 void ItemDisplay_Update(void *d);
 void ItemDisplay_Start(void *d, int id);
 
 void SetRumbleMode(int a, int b, int c);
-void fn_801699D8(int a, int b);
-void fn_801B87D8(void);
-void fn_801B8918(int id);
-void fn_801D7610(void *p, int a);
-unsigned char fn_801D6F30(void *pd, int id, int a);
+void SetRumbleOutput(int a, int b);
+void FlowGuide_Close(void);
+void FlowGuide_Open(int id);
+void PlayerData_Reset(void *p, int a);
+unsigned char PlayerData_HasItem(void *pd, int id, int a);
 void PlayerData_ResetForFlow(void);
 void PlayStats_IncVs4PJoin(void);
 unsigned char ServiceValue_Get(void);
@@ -326,7 +327,7 @@ struct FadeTrack {
 };
 
 namespace nsMenuUtil {
-/* Keyed in game/RankPanel_80144430.cpp (Update). */
+/* Keyed in game/clCSPartsTARanking.cpp (Update). */
 struct clMenuNode {
     virtual ~clMenuNode() { delete sprite; }
     virtual void Update();
@@ -389,11 +390,11 @@ struct clMenuNode {
     void Render() {
         if (shown) {
             if (sprite != 0) {
-                fn_801A0004(sprite);
+                SpriteAnim_Draw(sprite);
             }
             Draw();
             if (flush == 1) {
-                fn_8011FAB8();
+                SpriteHandle_DrawAllLayersThunk2();
             }
         }
     }
@@ -411,9 +412,9 @@ struct clStringNode : clMenuNode {
         tracks[3].Set(x, x, lbl_806D9A34);
         tracks[4].Set(y, y, lbl_806D9A34);
         text.visible = 1;
-        fn_801F8FCC(&text, 1);
-        fn_801F9014(&text, s);
-        fn_801F8E90(&text);
+        TexMgr_SetAlign(&text, 1);
+        TexMgr_SetTextureW(&text, s);
+        TexMgr_ApplyAlign(&text);
         r = 0xFF;
         g = 0xFF;
         b = 0xFF;
@@ -422,7 +423,7 @@ struct clStringNode : clMenuNode {
     }
     void SetSpacing(int spacing) {
         text.spacing = spacing;
-        fn_801F8E90(&text);
+        TexMgr_ApplyAlign(&text);
     }
     ~clStringNode();
     void Draw();
@@ -440,32 +441,32 @@ typedef nsMenuUtil::clStringNode TextNode;
         rc.SetSize(lbl_806D9A24, lbl_806D9A28);                         \
         rc.Show(lbl_806D9A2C, lbl_806D9A30, lbl_806D9A34);              \
         rc.SetColor(0xFF);                                              \
-        fn_8011FAFC(&rc, 6);                                            \
+        SpriteHandle_DrawOnce(&rc, 6);                                            \
         TextSprite t;                                                   \
-        fn_801F8FCC(&t, 1);                                             \
+        TexMgr_SetAlign(&t, 1);                                             \
         t.visible = 1;                                                  \
         t.spacing = lbl_806D9A38;                                       \
         t.color = 0xFFFFFFFF;                                           \
-        fn_801F93EC(&t, lbl_806D9A2C, lbl_806D9A30);                    \
+        TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A30);                    \
         TexMgr_SetTexture(&t, GetTextureByIdAndLang(0x99, -1));         \
-        fn_801F8E90(&t);                                                \
-        fn_801F8A34(fn_801F8E58(), &t, 7);                              \
-        fn_801F93EC(&t, lbl_806D9A2C, lbl_806D9A3C);                    \
+        TexMgr_ApplyAlign(&t);                                                \
+        TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
+        TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A3C);                    \
         TexMgr_SetTexture(&t, TEX);                                     \
-        fn_801F8E90(&t);                                                \
-        fn_801F8A34(fn_801F8E58(), &t, 7);                              \
+        TexMgr_ApplyAlign(&t);                                                \
+        TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
         if (COND) {                                                     \
-            fn_801F93EC(&t, lbl_806D9A2C, lbl_806D9A40);                \
+            TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A40);                \
             TexMgr_SetTexture(&t, lbl_806D9A44, CODE);                         \
-            fn_801F8E90(&t);                                            \
-            fn_801F8A34(fn_801F8E58(), &t, 7);                          \
+            TexMgr_ApplyAlign(&t);                                            \
+            TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                          \
         }                                                               \
     }
 
 /* 0x30: "insert your card" step (main flow +0x24). */
 struct CardEntry {
     int state;
-    float bright;
+    float timeLeft;
     Own<MsgWindow> msg;
     OwnX<ChoicePanel> panel;
     Own<CreditView> credit;
@@ -486,34 +487,34 @@ struct CardEntry {
 };
 
 extern "C" {
-void fn_801BBAF0(CardEntry *self);
-void fn_801BBDD4(CardEntry *self);
-void fn_801BBF24(CardEntry *self);
-void fn_801BBFD4(CardEntry *self);
-void fn_801BC018(CardEntry *self);
-void fn_801BC1E4(CardEntry *self);
+void CardEntry_Update(CardEntry *self);
+void CardEntry_TickEject(CardEntry *self);
+void CardEntry_Finish(CardEntry *self);
+void CardEntry_TickAccepted(CardEntry *self);
+void CardEntry_TickChoice(CardEntry *self);
+void CardEntry_TickPanelOpen(CardEntry *self);
 }
 
 
-extern "C" void fn_801BBAF0(CardEntry *self);
+extern "C" void CardEntry_Update(CardEntry *self);
 
 
-extern "C" void fn_801BBDD4(CardEntry *self);
+extern "C" void CardEntry_TickEject(CardEntry *self);
 
-extern "C" void fn_801BBF24(CardEntry *self);
+extern "C" void CardEntry_Finish(CardEntry *self);
 
-extern "C" void fn_801BBFD4(CardEntry *self);
+extern "C" void CardEntry_TickAccepted(CardEntry *self);
 
-extern "C" void fn_801BC018(CardEntry *self);
+extern "C" void CardEntry_TickChoice(CardEntry *self);
 
-extern "C" void fn_801BC1E4(CardEntry *self);
+extern "C" void CardEntry_TickPanelOpen(CardEntry *self);
 
 
 /* 0x24: "buy a new card" step (main flow +0x20). */
 struct CardBuy {
     int coins;
     int state;
-    float bright;
+    float timeLeft;
     Own<MsgWindow> msg;
     OwnX<ChoicePanel> panel;
     Own<CreditView> credit;
@@ -534,30 +535,30 @@ struct CardBuy {
 
 extern "C" {
 extern const char lbl_806D9AB4[4];
-extern signed char lbl_806D184C;
+extern signed char g_flowHintFade;
 int CreditMgr_GetCoinCount(int a, int b);
 int CreditMgr_GetCreditCount(int slot);
 void CreditMgr_SetActiveSlot(int slot);
 void CreditMgr_TryConfirmPlay(int slot);
-void fn_801B7CD0(int a);
+void FlowCoinDisplay_Show(int a);
 void card_save_trigger(int a);
 unsigned char CardSave_Tick(void);
 int CardRW_GetSubState(void);
 int card_rw_get_substate(void);
 unsigned char card_rw_state_machine(void);
-void fn_801BD1E4(CardBuy *self);
-void fn_801BD32C(CardBuy *self);
-void fn_801BD368(CardBuy *self);
-void fn_801BD56C(CardBuy *self);
-void fn_801BD744(CardBuy *self);
+void CardBuy_TickEject(CardBuy *self);
+void CardBuy_Finish(CardBuy *self);
+void CardBuy_TickRewrite(CardBuy *self);
+void CardBuy_TickCreate(CardBuy *self);
+void CardBuy_TickChoice(CardBuy *self);
 }
 
 
-extern "C" void fn_801BD038(CardBuy *self);
+extern "C" void CardBuy_Update(CardBuy *self);
 
-extern "C" void fn_801BD1E4(CardBuy *self);
+extern "C" void CardBuy_TickEject(CardBuy *self);
 
-extern "C" void fn_801BD32C(CardBuy *self);
+extern "C" void CardBuy_Finish(CardBuy *self);
 
 static inline bool CardBuy_RWError(CardBuy *self) {
     switch (Sci2Card_GetPrintErrorCode()) {
@@ -584,18 +585,18 @@ static inline bool CardBuy_RWError(CardBuy *self) {
     return false;
 }
 
-extern "C" void fn_801BD368(CardBuy *self);
+extern "C" void CardBuy_TickRewrite(CardBuy *self);
 
-extern "C" void fn_801BD56C(CardBuy *self);
+extern "C" void CardBuy_TickCreate(CardBuy *self);
 
-extern "C" void fn_801BD744(CardBuy *self);
+extern "C" void CardBuy_TickChoice(CardBuy *self);
 
 
 /* 0x20: "insert coins" step (main flow +0x10). */
 struct CoinWait {
     OwnX<ChoicePanel> panel;
     int state;
-    float bright;
+    float timeLeft;
     int coins;
     const char *errTex;
     int errCode;
@@ -615,28 +616,28 @@ extern "C" {
 extern int g_gameMode;
 void *GetInputManager(void);
 void *InputMgr_GetPlayer(void *mgr, int idx);
-void fn_801C03D0(CoinWait *self);
-void fn_801C043C(CoinWait *self);
-void fn_801C0568(CoinWait *self);
-void fn_801C07C8(CoinWait *self);
-void fn_801C0824(CoinWait *self);
+void CoinWait_Finish(CoinWait *self);
+void CoinWait_TickCardSave(CoinWait *self);
+void CoinWait_TickChoice(CoinWait *self);
+void CoinWait_TickPanelOpen(CoinWait *self);
+void CoinWait_ShowReceiptTest(CoinWait *self);
 }
 
 
-extern "C" void fn_801C03B0(CoinWait *self);
+extern "C" void CoinWait_TickFinish(CoinWait *self);
 
-extern "C" void fn_801C02C4(CoinWait *self);
+extern "C" void CoinWait_Update(CoinWait *self);
 
 
-extern "C" void fn_801C03D0(CoinWait *self);
+extern "C" void CoinWait_Finish(CoinWait *self);
 
-extern "C" void fn_801C043C(CoinWait *self);
+extern "C" void CoinWait_TickCardSave(CoinWait *self);
 
-extern "C" void fn_801C0568(CoinWait *self);
+extern "C" void CoinWait_TickChoice(CoinWait *self);
 
-extern "C" void fn_801C07C8(CoinWait *self);
+extern "C" void CoinWait_TickPanelOpen(CoinWait *self);
 
-extern "C" void fn_801C0824(CoinWait *self);
+extern "C" void CoinWait_ShowReceiptTest(CoinWait *self);
 
 
 /* 0x30: card check / cleaning / read step (main flow +0x0C). */
@@ -645,7 +646,7 @@ struct CardRead {
     OwnX<ChoicePanel> panel;
     int state;
     int retries;
-    float bright;
+    float timeLeft;
     Own<MsgWindow> msg;
     int next;
     unsigned char newCard;
@@ -667,7 +668,7 @@ struct CardRead {
     void Eject(int text) {
         state = 5;
         if (msg->busy == 0) {
-            fn_801D919C(msg.p);
+            FlowPanel_Close(msg.p);
         }
         clFlowKart_SetupTextLayout(msg.p, text);
         card_eject_init();
@@ -687,45 +688,45 @@ void Sci2Card_ResetRetryAndStatus(void);
 void Sci2Card_BeginSpace(void);
 void *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_IsStatus1OneTwoThree(void *c);
-void fn_801C0D64(CardRead *self);
-void fn_801C0D94(CardRead *self);
-void fn_801C0DF4(CardRead *self);
-unsigned char fn_801C0F20(CardRead *self);
-void fn_801C0FA8(CardRead *self);
-void fn_801C10F0(CardRead *self);
-void fn_801C1268(CardRead *self);
-void fn_801C14A0(CardRead *self);
+void CardRead_TickRetryOut(CardRead *self);
+void CardRead_Finish(CardRead *self);
+void CardRead_TickEject(CardRead *self);
+unsigned char CardRead_ConsumeRetry(CardRead *self);
+void CardRead_TickCleanThenPing(CardRead *self);
+void CardRead_TickPing(CardRead *self);
+void CardRead_TickRead(CardRead *self);
+void CardRead_TickCleaning(CardRead *self);
 }
 
 
-extern "C" void fn_801C0C30(CardRead *self);
+extern "C" void CardRead_Update(CardRead *self);
 
-extern "C" void fn_801C0D64(CardRead *self);
+extern "C" void CardRead_TickRetryOut(CardRead *self);
 
-extern "C" void fn_801C0D94(CardRead *self);
+extern "C" void CardRead_Finish(CardRead *self);
 
-extern "C" void fn_801C0DF4(CardRead *self);
+extern "C" void CardRead_TickEject(CardRead *self);
 
-extern "C" unsigned char fn_801C0F20(CardRead *self);
+extern "C" unsigned char CardRead_ConsumeRetry(CardRead *self);
 
-extern "C" void fn_801C0FA8(CardRead *self);
+extern "C" void CardRead_TickCleanThenPing(CardRead *self);
 
-extern "C" void fn_801C10F0(CardRead *self);
+extern "C" void CardRead_TickPing(CardRead *self);
 
-extern "C" void fn_801C1268(CardRead *self);
+extern "C" void CardRead_TickRead(CardRead *self);
 
-extern "C" void fn_801C14A0(CardRead *self);
+extern "C" void CardRead_TickCleaning(CardRead *self);
 
 
 extern "C" {
 extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
-void fn_8019FF6C(Sprite *s, int a);
+void SpriteAnim_SetFlag(Sprite *s, int a);
 void RumbleUpdate(void);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
-void fn_80169C44(void);
+void DestroyRumbleController(void);
 void CardRegister_KickoffArm(void);
 void SetSyncTarget(int t);
 void InitBGM(void);
@@ -744,7 +745,7 @@ struct KeyLabel {
     int y;
 };
 
-extern "C" int fn_801F96D0(unsigned short code);
+extern "C" int Glyph_GetLargeResource(unsigned short code);
 
 /* One key of the name entry keyboard (0x20). */
 struct NameKey {
@@ -778,7 +779,7 @@ struct NameKey {
         } else if (code == 0x8140) {
             res = 0x1912;
         } else {
-            res = fn_801F96D0(code);
+            res = Glyph_GetLargeResource(code);
         }
     }
 };
@@ -1403,7 +1404,7 @@ extern "C" const int lbl_80399E6C[4][3] = {
     { 0, 1, 2 }
 };
 /* decl: KeyGroup */
-/* KeyGroup of fn_801BAA88.cpp */
+/* KeyGroup of clFlowCard_Update.cpp */
 extern "C" const KeyGroup lbl_80399E9C[5] = {
     { { { 92, 388, 0x1909 }, { 92, 388, 0x190A } }, { 92, 388 }, 0x190D, { 0, 1, 2, 100 } },
     { { { 188, 388, 0x1909 }, { 188, 388, 0x190A } }, { 188, 388 }, 0x190F, { 3, 4, 100, 100 } },
@@ -1576,7 +1577,7 @@ struct NameBuf {
 };
 
 namespace nsMenuUtil {
-/* 0x94: fading resource label node (keyed in RankPanel, lbl_8048EF20). */
+/* 0x94: fading resource label node (keyed in RankPanel, __vt__Q210nsMenuUtil12clSpriteNode). */
 struct clSpriteNode : clMenuNode {
     short res;
     int layer;
@@ -1604,7 +1605,7 @@ struct NameEntry {
     int mode;
     int col;
     int row;
-    float bright;
+    float timeLeft;
     std::vector<FadeObj *> nodes;
     NameEntry(int ascii);
     void BuildKeys();
@@ -1627,8 +1628,8 @@ struct NameEntry {
             delete lbl_806D1A88;
             lbl_806D1A88 = 0;
         }
-        fn_801699D8(0, 0);
-        fn_801699D8(1, 0);
+        SetRumbleOutput(0, 0);
+        SetRumbleOutput(1, 0);
     }
     bool IsDone() { return state == 5 ? true : false; }
 };
@@ -1650,11 +1651,11 @@ struct SpritePair {
         Sprite *s = a.get();
         s->x = lbl_806D9ACC;
         s->y = lbl_806D9A48;
-        fn_8019FF6C(a.get(), 1);
+        SpriteAnim_SetFlag(a.get(), 1);
         s = b.get();
         s->x = lbl_806D9AD0;
         s->y = lbl_806D9A98;
-        fn_8019FF6C(b.get(), 1);
+        SpriteAnim_SetFlag(b.get(), 1);
     }
     void Advance() {
         Sprite_AdvanceAnim(a.get(), lbl_806D9A70);
@@ -1687,7 +1688,7 @@ static inline int IsAsciiKeyboard() {
 }
 
 
-extern "C" ResCtrl fn_801BB58C(const KeyLabel *k);
+extern "C" ResCtrl KeyLabel_MakeResCtrl(const KeyLabel *k);
 
 
 extern "C" {
@@ -1703,13 +1704,13 @@ extern const float lbl_806D9AA0;
 extern const float lbl_806D9AA4;
 extern const float lbl_806D9AA8;
 extern const float lbl_806D9AAC;
-void fn_801BEDF0(NameEntry *self);
+void NameEntry_BuildKeys(NameEntry *self);
 }
 
 
 extern "C" {
 void PlayCursorMoveSE(void);
-void fn_801B7C40(void);
+void PlayKeyPressSE(void);
 }
 
 
@@ -1751,8 +1752,8 @@ extern const float lbl_806D9A58;
 extern const float lbl_806D9A5C;
 extern const double lbl_806D9A60;
 extern const float lbl_806D9A6C;
-int fn_801F9778(unsigned short ch);
-void fn_80121E10(ResCtrl *rc);
+int Glyph_GetAltResource(unsigned short ch);
+void ResCtrl_Clear(ResCtrl *rc);
 double sin(double x);
 }
 
@@ -1775,13 +1776,13 @@ static inline void DrawKeyGroup(KeyBoard &board, int g) {
         ResCtrl rc;
         rc.resId = kg.img[n].res;
         rc.Show(kg.img[n].x, kg.img[n].y, lbl_806D9A34);
-        fn_8011FAFC(&rc, 7);
+        SpriteHandle_DrawOnce(&rc, 7);
     }
     {
         ResCtrl lc;
         lc.resId = res;
         lc.Show(kg.label.x, kg.label.y, lbl_806D9A34);
-        fn_8011FAFC(&lc, 7);
+        SpriteHandle_DrawOnce(&lc, 7);
     }
 }
 
@@ -1858,7 +1859,7 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #endif
 unsigned char NameCheck_CardName(const unsigned short *name);
 void fn_801FE2B8(void);
-void fn_801B7C1C(void);
+void PlayNameDecideSE(void);
 }
 
 
@@ -1931,7 +1932,7 @@ inline void NameEntry::MoveKeys(int &vert, int &c, int &r, bool &wrap) {
             board.lastCol = 14;
             keys[row][col]->Deselect();
         }
-        fn_801B7C40();
+        PlayKeyPressSE();
     }
     col = c;
     row = r;
@@ -2024,7 +2025,7 @@ template class __vector_imp<KeyGroup, allocator<KeyGroup>, false>;
 
 
 CardRead::CardRead(unsigned char m)
-    : mode(m), panel(new ChoicePanel(1, 0, 1)), state(0), retries(g_gameMode == 2 ? 2 : 3), bright(lbl_806D9AB8),
+    : mode(m), panel(new ChoicePanel(1, 0, 1)), state(0), retries(g_gameMode == 2 ? 2 : 3), timeLeft(lbl_806D9AB8),
       msg(new MsgWindow()) {
     newCard = 0;
     readOk = 0;
@@ -2035,19 +2036,19 @@ CardRead::CardRead(unsigned char m)
     errCode = 0;
     pingFails = 0;
     msg->open = 1;
-    fn_801D9180(msg.p, 5);
+    FlowPanel_SetLayer(msg.p, 5);
     if (ServiceValue_Get() || !ServiceEnable_Get()) {
         msg->shown = 1;
         clFlowKart_SetupTextLayout(msg.p, 6);
         state = 9;
-        bright = lbl_806D9AB0;
+        timeLeft = lbl_806D9AB0;
         next = 7;
         skip = 1;
     } else {
-        fn_801B8918(0x1AD4);
+        FlowGuide_Open(0x1AD4);
         if (Sci2Card_GetByteFlag1224() == 1) {
             card_send_read_cmd_init();
-            fn_801618CC(panel.p, 0, 0);
+            ChoicePanel_Choose(panel.p, 0, 0);
             state = 2;
         } else {
             card_send_cleaning_cmd_init();
@@ -2055,14 +2056,14 @@ CardRead::CardRead(unsigned char m)
     }
 }
 
-extern "C" void fn_801C14A0(CardRead *self) {
+extern "C" void CardRead_TickCleaning(CardRead *self) {
     if (card_cleaning_state_machine() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case 6:
             card_send_cleaning_cmd_init();
             break;
         case 0x64:
-            if (!fn_801C0F20(self)) {
+            if (!CardRead_ConsumeRetry(self)) {
                 card_send_cleaning_cmd_init();
                 break;
             }
@@ -2079,9 +2080,9 @@ extern "C" void fn_801C14A0(CardRead *self) {
         case 0x69:
         default:
             if (Sci2Card_GetByteFlag1224() == 1) {
-                fn_801618CC(self->panel.p, 0, 0);
+                ChoicePanel_Choose(self->panel.p, 0, 0);
                 self->state = 2;
-                fn_801D919C(self->msg.p);
+                FlowPanel_Close(self->msg.p);
                 card_send_read_cmd_init();
             } else {
                 card_send_cleaning_cmd_init();
@@ -2096,22 +2097,22 @@ extern "C" void fn_801C14A0(CardRead *self) {
     if (Sci2Card_GetByteFlag1224() == 1) {
         dir = 0;
         press = 0;
-        fn_801618CC(self->panel.p, 0, 0);
+        ChoicePanel_Choose(self->panel.p, 0, 0);
     }
     if (self->msg->busy == 0) {
-        fn_80160588(self->panel.p, dir, press);
-        self->bright -= lbl_806D9A78;
-        if (self->bright < lbl_806D9A74) {
-            self->bright = lbl_806D9AB0;
+        ChoicePanel_Update(self->panel.p, dir, press);
+        self->timeLeft -= lbl_806D9A78;
+        if (self->timeLeft < lbl_806D9A74) {
+            self->timeLeft = lbl_806D9AB0;
         }
         if (press == 1) {
             SetRumbleMode(0, 1, 1);
         }
     } else {
-        fn_80160588(self->panel.p, 0, 0);
+        ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    if (self->panel->Choice() == 1 || self->bright <= lbl_806D9A74) {
-        fn_801618CC(self->panel.p, 1, 1);
+    if (self->panel->Choice() == 1 || self->timeLeft <= lbl_806D9A74) {
+        ChoicePanel_Choose(self->panel.p, 1, 1);
         self->state = 3;
         return;
     }
@@ -2120,18 +2121,18 @@ extern "C" void fn_801C14A0(CardRead *self) {
         if (GetInput()) {
             SetInput(1);
         }
-        if (self->bright > lbl_806D9A74 && self->msg->busy == 0) {
+        if (self->timeLeft > lbl_806D9A74 && self->msg->busy == 0) {
             clFlowKart_SetupTextLayout(self->msg.p, 4);
             SetInput(1);
             if (self->prompted == 0) {
                 self->prompted = 1;
-                self->bright = lbl_806D9AB8;
+                self->timeLeft = lbl_806D9AB8;
             }
         }
     }
 }
 
-extern "C" void fn_801C1268(CardRead *self) {
+extern "C" void CardRead_TickRead(CardRead *self) {
     if (card_read_tick()) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case 1:
@@ -2140,21 +2141,21 @@ extern "C" void fn_801C1268(CardRead *self) {
             case 1:
             case 2:
             case 4:
-                if ((signed char)g_playerData[0x1D9] != 2) {
+                if ((signed char)g_playerData.cardState != 2) {
                     self->readOk = 1;
                 }
-                fn_801618CC(self->panel.p, 0, 0);
-                fn_801C0D94(self);
+                ChoicePanel_Choose(self->panel.p, 0, 0);
+                CardRead_Finish(self);
                 break;
             case 6:
                 PlayerData_ResetForFlow();
                 self->Eject(0x11);
                 break;
             case 5:
-                if ((signed char)g_playerData[0x1D9] != 2) {
+                if ((signed char)g_playerData.cardState != 2) {
                     self->readOk = 1;
                 }
-                fn_801C0D94(self);
+                CardRead_Finish(self);
                 self->newCard = 1;
                 self->state = 6;
                 break;
@@ -2180,7 +2181,7 @@ extern "C" void fn_801C1268(CardRead *self) {
     }
 }
 
-extern "C" void fn_801C10F0(CardRead *self) {
+extern "C" void CardRead_TickPing(CardRead *self) {
     if (self->pinged == 0) {
         if (!card_ping_state_machine()) {
             return;
@@ -2189,7 +2190,7 @@ extern "C" void fn_801C10F0(CardRead *self) {
         return;
     }
     if (Sci2Card_GetPrintErrorCode() >= 0x65) {
-        if (!fn_801C0F20(self)) {
+        if (!CardRead_ConsumeRetry(self)) {
             card_send_ping_cmd_init();
         }
         return;
@@ -2207,7 +2208,7 @@ extern "C" void fn_801C10F0(CardRead *self) {
         break;
     case 1:
         if (Sci2Card_GetByteFlag1224() == 1 || Sci2Card_IsStatus1OneTwoThree(Sci2Card_Singleton_Get()) == 1) {
-            fn_801618CC(self->panel.p, 0, 0);
+            ChoicePanel_Choose(self->panel.p, 0, 0);
             self->state = 2;
             Sci2Card_ResetRetryAndStatus();
             card_send_read_cmd_init();
@@ -2215,11 +2216,11 @@ extern "C" void fn_801C10F0(CardRead *self) {
             self->pinged = 1;
             Sci2Card_BeginSpace();
         } else {
-            fn_801C0D94(self);
+            CardRead_Finish(self);
         }
         break;
     default:
-        fn_801618CC(self->panel.p, 0, 0);
+        ChoicePanel_Choose(self->panel.p, 0, 0);
         Sci2Card_ResetRetryAndStatus();
         card_send_read_cmd_init();
         self->state = 2;
@@ -2227,7 +2228,7 @@ extern "C" void fn_801C10F0(CardRead *self) {
     }
 }
 
-extern "C" void fn_801C0FA8(CardRead *self) {
+extern "C" void CardRead_TickCleanThenPing(CardRead *self) {
     if (card_cleaning_state_machine()) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case 6:
@@ -2248,7 +2249,7 @@ extern "C" void fn_801C0FA8(CardRead *self) {
         case 0x69:
         default:
             if (Sci2Card_GetByteFlag1224() == 1) {
-                fn_801618CC(self->panel.p, 0, 0);
+                ChoicePanel_Choose(self->panel.p, 0, 0);
                 self->state = 2;
                 card_send_read_cmd_init();
             } else {
@@ -2261,22 +2262,22 @@ extern "C" void fn_801C0FA8(CardRead *self) {
     }
 }
 
-extern "C" unsigned char fn_801C0F20(CardRead *self) {
+extern "C" unsigned char CardRead_ConsumeRetry(CardRead *self) {
     self->retries--;
     Sci2Card_ResetRetryAndStatus();
     if (self->retries <= 0) {
         self->state = 8;
         if (self->msg->busy != 0) {
-            fn_801D919C(self->msg.p);
+            FlowPanel_Close(self->msg.p);
         }
         clFlowKart_SetupTextLayout(self->msg.p, 0x19);
-        fn_801618CC(self->panel.p, 1, 0);
+        ChoicePanel_Choose(self->panel.p, 1, 0);
         return 1;
     }
     return 0;
 }
 
-extern "C" void fn_801C0DF4(CardRead *self) {
+extern "C" void CardRead_TickEject(CardRead *self) {
     if (self->msg->kind != 2 && self->msg->busy == 0) {
         clFlowKart_SetupTextLayout(self->msg.p, 2);
         self->msg->shown = 0;
@@ -2284,16 +2285,16 @@ extern "C" void fn_801C0DF4(CardRead *self) {
     if (card_eject_state_machine()) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case 1:
-            if (!fn_801C0F20(self)) {
+            if (!CardRead_ConsumeRetry(self)) {
                 card_send_cleaning_cmd_init();
-                fn_801D919C(self->msg.p);
+                FlowPanel_Close(self->msg.p);
                 self->msg->shown = 1;
                 self->state = 1;
-                self->bright = lbl_806D9AB8;
+                self->timeLeft = lbl_806D9AB8;
             }
             break;
         case 7:
-            if (!fn_801C0F20(self)) {
+            if (!CardRead_ConsumeRetry(self)) {
                 card_eject_init();
             }
             break;
@@ -2307,46 +2308,46 @@ extern "C" void fn_801C0DF4(CardRead *self) {
     }
 }
 
-extern "C" void fn_801C0D94(CardRead *self) {
-    self->bright = lbl_806D9AB0;
-    SetScreenBrightness(lbl_806D9AB0);
+extern "C" void CardRead_Finish(CardRead *self) {
+    self->timeLeft = lbl_806D9AB0;
+    FlowTimer_Set(lbl_806D9AB0);
     self->state = 6;
-    fn_80161888(self->panel.p);
+    ChoicePanel_Close(self->panel.p);
     if (lbl_806D12AD == 0) {
-        fn_801B87D8();
+        FlowGuide_Close();
     }
-    fn_801699D8(0, 0);
+    SetRumbleOutput(0, 0);
 }
 
-extern "C" void fn_801C0D64(CardRead *self) {
+extern "C" void CardRead_TickRetryOut(CardRead *self) {
     if (self->msg->busy == 0) {
-        fn_801C0D94(self);
+        CardRead_Finish(self);
     }
 }
 
-extern "C" void fn_801C0C30(CardRead *self) {
+extern "C" void CardRead_Update(CardRead *self) {
     switch (self->state) {
     case 0:
         card_cleaning_state_machine();
         if (self->panel->state == 1) {
             self->state = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 1:
-        fn_801C14A0(self);
+        CardRead_TickCleaning(self);
         break;
     case 2:
-        fn_801C1268(self);
+        CardRead_TickRead(self);
         break;
     case 4:
-        fn_801C10F0(self);
+        CardRead_TickPing(self);
         break;
     case 3:
-        fn_801C0FA8(self);
+        CardRead_TickCleanThenPing(self);
         break;
     case 5:
-        fn_801C0DF4(self);
+        CardRead_TickEject(self);
         break;
     case 6:
         if (self->panel->state == 6) {
@@ -2354,7 +2355,7 @@ extern "C" void fn_801C0C30(CardRead *self) {
         }
         break;
     case 8:
-        fn_801C0D64(self);
+        CardRead_TickRetryOut(self);
         break;
     case 9:
         if (self->msg->busy == 0) {
@@ -2366,63 +2367,63 @@ extern "C" void fn_801C0C30(CardRead *self) {
         break;
     }
     if (self->skip == 0 && self->state != 1) {
-        fn_80160588(self->panel.p, 0, 0);
+        ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    fn_801D9B70(self->msg.p, GetInput()->held == 1);
-    SetScreenBrightness(self->bright);
+    FlowPanel_Update(self->msg.p, GetInput()->held == 1);
+    FlowTimer_Set(self->timeLeft);
 }
 
 CardRead::~CardRead() {
-    SetScreenBrightness(lbl_806D9AB0);
+    FlowTimer_Set(lbl_806D9AB0);
 }
 
-extern "C" void fn_801C0A0C(CardRead *self) {
+extern "C" void CardRead_Draw(CardRead *self) {
     if (self->state == 10) {
         DRAW_CARD_ERROR(self->errTex, self->errCode, 1)
     } else {
-        fn_8016039C(self->panel.p);
-        fn_801D9A2C(self->msg.p);
+        ChoicePanel_Draw(self->panel.p);
+        FlowPanel_Draw(self->msg.p);
     }
 }
 
 CoinWait::CoinWait()
-    : panel(new ChoicePanel(1, 0, 4)), state(1), bright(lbl_806D9AB8), coins(CreditMgr_GetCoinCount(0, -1)),
+    : panel(new ChoicePanel(1, 0, 4)), state(1), timeLeft(lbl_806D9AB8), coins(CreditMgr_GetCoinCount(0, -1)),
       errTex(lbl_806D9AB4), errCode(0), credit(new CreditView(2)), msg(new MsgWindow()) {
     msg->open = 1;
-    fn_801D9180(msg.p, 5);
+    FlowPanel_SetLayer(msg.p, 5);
     CreditMgr_SetActiveSlot(2);
-    fn_801B7CD0(-1);
-    fn_801B7CD0(2);
+    FlowCoinDisplay_Show(-1);
+    FlowCoinDisplay_Show(2);
     if (ServiceValue_Get()) {
         msg->shown = 1;
         clFlowKart_SetupTextLayout(msg.p, 6);
         state = 7;
-        bright = lbl_806D9AB0;
+        timeLeft = lbl_806D9AB0;
     } else if (Sci2Card_GetReceiptTestFlag() == 1) {
         msg->shown = 1;
         clFlowKart_SetupTextLayout(msg.p, 7);
         state = 7;
-        bright = lbl_806D9AB0;
+        timeLeft = lbl_806D9AB0;
     } else {
         msg->shown = 0;
-        fn_801B8918(0x1AD5);
+        FlowGuide_Open(0x1AD5);
     }
-    fn_801699D8(0, 1);
+    SetRumbleOutput(0, 1);
 }
 
-extern "C" void fn_801C0824(CoinWait *self) {
+extern "C" void CoinWait_ShowReceiptTest(CoinWait *self) {
     self->state = 7;
-    self->bright = lbl_806D9AB0;
+    self->timeLeft = lbl_806D9AB0;
     clFlowKart_SetupTextLayout(self->msg.p, 7);
     self->msg->shown = 1;
-    fn_801618CC(self->panel.p, 1, 0);
-    fn_80161888(self->panel.p);
+    ChoicePanel_Choose(self->panel.p, 1, 0);
+    ChoicePanel_Close(self->panel.p);
 }
 
-extern "C" void fn_801C07C8(CoinWait *self) {
+extern "C" void CoinWait_TickPanelOpen(CoinWait *self) {
     if (self->panel->state == 1) {
         if (Sci2Card_GetReceiptTestFlag() == 1) {
-            fn_801C0824(self);
+            CoinWait_ShowReceiptTest(self);
         } else {
             self->state = 1;
         }
@@ -2431,29 +2432,29 @@ extern "C" void fn_801C07C8(CoinWait *self) {
 
 /* fakematch (hand): opt_propagation off keeps `dir` a local, so its load is
  * emitted before the panel load (the scheduler keeps block order for the two
- * equal-key loads). natural: no pragma, fn_80160588(self->panel.p, in->dir, press). */
+ * equal-key loads). natural: no pragma, ChoicePanel_Update(self->panel.p, in->dir, press). */
 #pragma push
 #pragma opt_propagation off
-extern "C" void fn_801C0568(CoinWait *self) {
+extern "C" void CoinWait_TickChoice(CoinWait *self) {
     InputState *in = GetInput();
     InputMgr_GetPlayer(GetInputManager(), 0);
     /* fakematch: the (unsigned char) cast forces the extrwi truncation. Natural code: bool press = in->held == 1; */
     bool press = (unsigned char)(in->held == 1);
     int dir = in->dir;
-    fn_80160588(self->panel.p, dir, press);
+    ChoicePanel_Update(self->panel.p, dir, press);
     if (press == 1) {
         SetRumbleMode(0, 1, 1);
     }
     int coins = CreditMgr_GetCoinCount(0, -1);
     if (self->coins != coins) {
-        self->bright = lbl_806D9AB8;
+        self->timeLeft = lbl_806D9AB8;
     }
     self->coins = coins;
     if (self->panel->Choice() == 1) {
-        fn_801C03D0(self);
+        CoinWait_Finish(self);
     } else if (self->panel->Choice() == 0) {
         if (CreditMgr_GetCreditCount(2) > 0) {
-            fn_8024E1DC(self->credit.p);
+            CoinCounter_Show(self->credit.p);
             self->state = 6;
             self->panel->state = 1;
             if (GetInput()) {
@@ -2462,10 +2463,10 @@ extern "C" void fn_801C0568(CoinWait *self) {
         } else {
             card_save_trigger(0);
             self->state = 2;
-            self->bright = lbl_806D9AB0;
-            SetScreenBrightness(lbl_806D9AB0);
-            if (fn_801D6F30(g_playerData, 0x33, 0) == 1 || fn_801D6F30(g_playerData, 0x3A, 0) == 1 ||
-                fn_801D6F30(g_playerData, 0x3F, 0) == 1) {
+            self->timeLeft = lbl_806D9AB0;
+            FlowTimer_Set(lbl_806D9AB0);
+            if (PlayerData_HasItem(&g_playerData, 0x33, 0) == 1 || PlayerData_HasItem(&g_playerData, 0x3A, 0) == 1 ||
+                PlayerData_HasItem(&g_playerData, 0x3F, 0) == 1) {
                 clFlowKart_SetupTextLayout(self->msg.p, 1);
             } else {
                 clFlowKart_SetupTextLayout(self->msg.p, 0);
@@ -2473,23 +2474,23 @@ extern "C" void fn_801C0568(CoinWait *self) {
             return;
         }
     }
-    self->bright -= lbl_806D9A78;
-    if (self->bright < lbl_806D9A74) {
-        self->bright = lbl_806D9ABC;
+    self->timeLeft -= lbl_806D9A78;
+    if (self->timeLeft < lbl_806D9A74) {
+        self->timeLeft = lbl_806D9ABC;
     }
-    SetScreenBrightness(self->bright);
-    if (self->bright <= lbl_806D9A74) {
-        fn_801618CC(self->panel.p, 1, 1);
-        fn_801C03D0(self);
+    FlowTimer_Set(self->timeLeft);
+    if (self->timeLeft <= lbl_806D9A74) {
+        ChoicePanel_Choose(self->panel.p, 1, 1);
+        CoinWait_Finish(self);
     }
 }
 #pragma pop
 
-extern "C" void fn_801C043C(CoinWait *self) {
+extern "C" void CoinWait_TickCardSave(CoinWait *self) {
     if (CardSave_Tick()) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case 1:
-            fn_801C03D0(self);
+            CoinWait_Finish(self);
             CreditMgr_TryConfirmPlay(2);
             break;
         case 2:
@@ -2511,35 +2512,35 @@ extern "C" void fn_801C043C(CoinWait *self) {
     }
 }
 
-extern "C" void fn_801C03D0(CoinWait *self) {
+extern "C" void CoinWait_Finish(CoinWait *self) {
     self->state = 4;
-    fn_80161888(self->panel.p);
+    ChoicePanel_Close(self->panel.p);
     if (self->msg->busy != 0) {
-        fn_801D919C(self->msg.p);
+        FlowPanel_Close(self->msg.p);
     }
-    self->bright = lbl_806D9AB0;
-    fn_801B87D8();
-    SetScreenBrightness(lbl_806D9AB0);
-    fn_801699D8(0, 0);
+    self->timeLeft = lbl_806D9AB0;
+    FlowGuide_Close();
+    FlowTimer_Set(lbl_806D9AB0);
+    SetRumbleOutput(0, 0);
 }
 
-extern "C" void fn_801C03B0(CoinWait *self) {
-    fn_801C03D0(self);
+extern "C" void CoinWait_TickFinish(CoinWait *self) {
+    CoinWait_Finish(self);
 }
 
-extern "C" void fn_801C02C4(CoinWait *self) {
+extern "C" void CoinWait_Update(CoinWait *self) {
     switch (self->state) {
     case 0:
-        fn_801C07C8(self);
+        CoinWait_TickPanelOpen(self);
         break;
     case 1:
-        fn_801C0568(self);
+        CoinWait_TickChoice(self);
         break;
     case 2:
-        fn_801C043C(self);
+        CoinWait_TickCardSave(self);
         break;
     case 3:
-        fn_801C03B0(self);
+        CoinWait_TickFinish(self);
         break;
     case 4:
         if (self->panel->state == 6) {
@@ -2561,36 +2562,36 @@ extern "C" void fn_801C02C4(CoinWait *self) {
         break;
     }
     if (self->state != 1) {
-        fn_80160588(self->panel.p, 0, 0);
+        ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    fn_801D9B70(self->msg.p, 0);
-    fn_8024E094(self->credit.p);
+    FlowPanel_Update(self->msg.p, 0);
+    CoinCounter_Draw(self->credit.p);
 }
 
 CoinWait::~CoinWait() {
-    SetScreenBrightness(lbl_806D9AB0);
+    FlowTimer_Set(lbl_806D9AB0);
 }
 
-extern "C" void fn_801C0060(CoinWait *self) {
+extern "C" void CoinWait_Draw(CoinWait *self) {
     if (self->state == 8) {
         DRAW_CARD_ERROR(self->errTex, self->errCode, self->errCode != 0)
     } else {
         if (self->state != 7) {
-            fn_8016039C(self->panel.p);
+            ChoicePanel_Draw(self->panel.p);
         }
-        fn_801D9A2C(self->msg.p);
-        fn_8024E05C(self->credit.p);
+        FlowPanel_Draw(self->msg.p);
+        CoinCounter_Update(self->credit.p);
     }
 }
 
 FadeTrack::FadeTrack() : speed(lbl_806D9A74), t(lbl_806D9A74) {}
 
 NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite(0x150, 1, 0)), state(0), mode((unsigned char)ascii == 1 ? 0 : 2),
-      col(0), row(0), bright(lbl_806D9A7C) {
+      col(0), row(0), timeLeft(lbl_806D9A7C) {
     Sprite *f = frame.get();
     f->x = lbl_806D9A2C;
     f->y = lbl_806D9A80;
-    fn_801B8918(0x1AD8);
+    FlowGuide_Open(0x1AD8);
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 15; j++) {
             keys[i][j] = 0;
@@ -2602,7 +2603,7 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
     ResNode *r;
     {
         s = new Sprite(0x3F, 1, 0);
-        fn_8019FF6C(s, 1);
+        SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A84;
         s->y = lbl_806D9A40;
         s->sx = lbl_806D9A88;
@@ -2613,7 +2614,7 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
     }
     {
         s = new Sprite(0x4A, 1, 0);
-        fn_8019FF6C(s, 1);
+        SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A90;
         s->y = lbl_806D9A48;
         o = new FadeObj(s, 30);
@@ -2622,7 +2623,7 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
     }
     {
         s = new Sprite(0x75, 1, 0);
-        fn_8019FF6C(s, 1);
+        SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A94;
         s->y = lbl_806D9A98;
         o = new FadeObj(s, 30);
@@ -2631,7 +2632,7 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
     }
     {
         s = new Sprite(0x74, 1, 0);
-        fn_8019FF6C(s, 1);
+        SpriteAnim_SetFlag(s, 1);
         s->x = lbl_806D9A9C;
         s->y = lbl_806D9A98;
         o = new FadeObj(s, 30);
@@ -2750,7 +2751,7 @@ bool KeyBoard::Navigate() {
     if (btn == 1) {
         shift = 1;
         if (group < 3) {
-            fn_801B7C40();
+            PlayKeyPressSE();
         }
     } else {
         shift = 0;
@@ -2834,10 +2835,10 @@ void NameEntry::Commit() {
             buf[i] = 0;
         }
     }
-    CopyCardWide((unsigned short *)g_playerData, buf, 5);
+    CopyCardWide((unsigned short *)&g_playerData, buf, 5);
     state = 4;
-    fn_801B87D8();
-    fn_801B7C1C();
+    FlowGuide_Close();
+    PlayNameDecideSE();
 }
 
 #pragma push
@@ -2853,8 +2854,8 @@ void NameEntry::Update() {
         SetInput(1);
         state = 1;
         keys[row][col]->Select();
-        fn_801699D8(0, 1);
-        fn_801699D8(1, 1);
+        SetRumbleOutput(0, 1);
+        SetRumbleOutput(1, 1);
     } else if (state == 1) {
         MoveKeys(vert, c, r, wrap);
     } else if (state == 3) {
@@ -2897,12 +2898,12 @@ void NameEntry::Update() {
             fn_801FE2DC();
         }
     }
-    bright -= 0.016666668f;
-    if (bright < 0.0f) {
-        bright = 0.0f;
+    timeLeft -= 0.016666668f;
+    if (timeLeft < 0.0f) {
+        timeLeft = 0.0f;
     }
-    fn_80232284(GetFader(), bright);
-    if (state != 4 && state != 5 && bright <= 0.0f) {
+    clTimerDisp_SetTime(GetFader(), timeLeft);
+    if (state != 4 && state != 5 && timeLeft <= 0.0f) {
         Commit();
     }
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
@@ -2945,22 +2946,22 @@ void NameEntry::DrawKeys() {
                 rc.t2 = 1;
                 unsigned char al = (int)(255.0f * a);
                 rc.SetColor(0xFFFFFF00 | al);
-                fn_8011FAFC(&rc, 7);
+                SpriteHandle_DrawOnce(&rc, 7);
             }
-            fn_80121E10(&rc);
+            ResCtrl_Clear(&rc);
             rc.resId = k->res;
             rc.Show(k->x, k->y, 1.0f);
             float sy = k->blink == 1 ? 1.0f : 0.25f * CardSinF(3.141592653589793 * k->t) + 1.0f;
             float sx = k->blink == 1 ? 1.0f : 0.25f * CardSinF(3.141592653589793 * k->t) + 1.0f;
             rc.scaleX = sx;
             rc.scaleY = sy;
-            fn_8011FAFC(&rc, 7);
+            SpriteHandle_DrawOnce(&rc, 7);
         }
     }
 }
 
 void NameEntry::Draw() {
-    fn_801A0004(frame.get());
+    SpriteAnim_Draw(frame.get());
     DrawKeys();
     for (int i = 0; i < 5; i++) {
         ResCtrl rc;
@@ -2973,75 +2974,75 @@ void NameEntry::Draw() {
         if (ch == 0x8140) {
             rc.resId = 0x2AF7;
         } else if (ch != 0x8162) {
-            rc.resId = fn_801F9778(ch);
+            rc.resId = Glyph_GetAltResource(ch);
         } else {
-            rc.resId = fn_801F9778(0x8151);
+            rc.resId = Glyph_GetAltResource(0x8151);
         }
         rc.Show(0xB0 + i * 0x48, lbl_806D9A4C, lbl_806D9A34);
         if (i == name.pos) {
             rc.SetColor(0xE0E020FF);
         }
-        fn_8011FAFC(&rc, 7);
+        SpriteHandle_DrawOnce(&rc, 7);
     }
     DrawKeyGroups(board);
-    fn_802321F8(GetFader());
+    clTimerDisp_Draw(GetFader());
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Render();
     }
 }
 
 CardBuy::CardBuy(unsigned char rw)
-    : coins(CreditMgr_GetCoinCount(0, -1)), state(0), bright(lbl_806D9AB8), msg(new MsgWindow()),
+    : coins(CreditMgr_GetCoinCount(0, -1)), state(0), timeLeft(lbl_806D9AB8), msg(new MsgWindow()),
       panel(new ChoicePanel(0, 0, 5)), credit(new CreditView(3)), errTex(lbl_806D9AB4), errCode(0) {
     skip = 0;
     rewrite = rw;
     kicked = 0;
     msg->open = 1;
     CreditMgr_SetActiveSlot(3);
-    fn_801B7CD0(-1);
-    fn_801B7CD0(3);
+    FlowCoinDisplay_Show(-1);
+    FlowCoinDisplay_Show(3);
     if (ServiceValue_Get()) {
         msg->shown = 1;
         clFlowKart_SetupTextLayout(msg.p, 6);
         state = 7;
-        bright = lbl_806D9AB0;
+        timeLeft = lbl_806D9AB0;
         skip = 1;
     } else if (Sci2Card_GetReceiptTestFlag() == 1) {
         msg->shown = 1;
         clFlowKart_SetupTextLayout(msg.p, 7);
         state = 7;
-        bright = lbl_806D9AB0;
+        timeLeft = lbl_806D9AB0;
         skip = 1;
     } else {
-        fn_801B8918(0x1AD6);
-        SetScreenBrightness(lbl_806D9AB8);
+        FlowGuide_Open(0x1AD6);
+        FlowTimer_Set(lbl_806D9AB8);
     }
     SetInput(1);
 }
 
-extern "C" void fn_801BD744(CardBuy *self) {
+extern "C" void CardBuy_TickChoice(CardBuy *self) {
     int dir = GetInput()->dir;
     bool press = GetInput()->held == 1;
     if (press == 1) {
         SetRumbleMode(0, 1, 1);
     }
     if (self->credit->ready == 1) {
-        fn_80160588(self->panel.p, dir, press);
-        self->bright -= 0.016666668f;
-        if (self->bright < 0.0f) {
-            self->bright = 0.0f;
+        ChoicePanel_Update(self->panel.p, dir, press);
+        self->timeLeft -= 0.016666668f;
+        if (self->timeLeft < 0.0f) {
+            self->timeLeft = 0.0f;
         }
     } else {
-        fn_80160588(self->panel.p, 0, 0);
+        ChoicePanel_Update(self->panel.p, 0, 0);
     }
     int coins = CreditMgr_GetCoinCount(0, -1);
     if (self->coins != coins) {
-        self->bright = 20.0f;
+        self->timeLeft = 20.0f;
     }
     self->coins = coins;
-    if (self->panel->Choice() == 1 || self->bright <= 0.0f) {
-        fn_801618CC(self->panel.p, 1, 1);
-        fn_801699D8(0, 0);
+    if (self->panel->Choice() == 1 || self->timeLeft <= 0.0f) {
+        ChoicePanel_Choose(self->panel.p, 1, 1);
+        SetRumbleOutput(0, 0);
         self->msg->shown = 0;
         if (self->rewrite == 1) {
             self->state = 3;
@@ -3054,23 +3055,23 @@ extern "C" void fn_801BD744(CardBuy *self) {
         }
     } else if (self->panel->Choice() == 0) {
         if (CreditMgr_GetCreditCount(3) > 0) {
-            fn_8024E1DC(self->credit.p);
+            CoinCounter_Show(self->credit.p);
             self->panel->state = 1;
             if (GetInput()) {
                 SetInput(1);
             }
         } else {
             self->state = 2;
-            self->bright = -1.0f;
+            self->timeLeft = -1.0f;
             card_save_trigger(1);
             clFlowKart_SetupTextLayout(self->msg.p, 10);
             self->msg->shown = 0;
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
     }
 }
 
-extern "C" void fn_801BD56C(CardBuy *self) {
+extern "C" void CardBuy_TickCreate(CardBuy *self) {
     if (CardSave_Tick() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case 0x66:
@@ -3094,37 +3095,37 @@ extern "C" void fn_801BD56C(CardBuy *self) {
             break;
         case 1:
             DebugPrintf("flow_card_renew - create - ERR_NOTHING\n");
-            fn_801BD32C(self);
+            CardBuy_Finish(self);
             CreditMgr_TryConfirmPlay(3);
             self->state = 5;
             break;
         }
     } else if (CardRW_GetSubState() == 1) {
         if (self->msg->kind != 3) {
-            fn_801D919C(self->msg.p);
+            FlowPanel_Close(self->msg.p);
             clFlowKart_SetupTextLayout(self->msg.p, 3);
             self->msg->shown = 0;
         }
     } else if (CardRW_GetSubState() == 2) {
         if (self->msg->busy != 0) {
-            fn_801D919C(self->msg.p);
+            FlowPanel_Close(self->msg.p);
         }
     }
 }
 
-extern "C" void fn_801BD368(CardBuy *self) {
+extern "C" void CardBuy_TickRewrite(CardBuy *self) {
     switch (card_rw_get_substate()) {
     case 0:
     case 1:
         if (self->msg->kind != 5) {
-            fn_801D919C(self->msg.p);
+            FlowPanel_Close(self->msg.p);
             clFlowKart_SetupTextLayout(self->msg.p, 5);
         }
         break;
     case 2:
     case 3:
         if (self->msg->kind != 2) {
-            fn_801D919C(self->msg.p);
+            FlowPanel_Close(self->msg.p);
             clFlowKart_SetupTextLayout(self->msg.p, 2);
         }
         break;
@@ -3138,19 +3139,19 @@ extern "C" void fn_801BD368(CardBuy *self) {
     if (card_rw_state_machine()) {
         if (!CardBuy_RWError(self)) {
             PlayerData_ResetForFlow();
-            fn_801BD32C(self);
+            CardBuy_Finish(self);
             self->state = 5;
         }
     }
 }
 
-extern "C" void fn_801BD32C(CardBuy *self) {
-    fn_80161888(self->panel.p);
-    fn_801D919C(self->msg.p);
-    fn_801B87D8();
+extern "C" void CardBuy_Finish(CardBuy *self) {
+    ChoicePanel_Close(self->panel.p);
+    FlowPanel_Close(self->msg.p);
+    FlowGuide_Close();
 }
 
-extern "C" void fn_801BD1E4(CardBuy *self) {
+extern "C" void CardBuy_TickEject(CardBuy *self) {
     if (card_eject_state_machine() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case 0x69:
@@ -3171,32 +3172,32 @@ extern "C" void fn_801BD1E4(CardBuy *self) {
             break;
         case 1:
             DebugPrintf("flow_card_renew - eject - ERR_NOTHING\n");
-            fn_801BD32C(self);
+            CardBuy_Finish(self);
             self->state = 5;
             break;
         }
     }
 }
 
-extern "C" void fn_801BD038(CardBuy *self) {
+extern "C" void CardBuy_Update(CardBuy *self) {
     switch (self->state) {
     case 0:
         if (self->panel->IsOpen() == 1) {
             self->state = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 1:
-        fn_801BD744(self);
+        CardBuy_TickChoice(self);
         break;
     case 2:
-        fn_801BD56C(self);
+        CardBuy_TickCreate(self);
         break;
     case 3:
-        fn_801BD368(self);
+        CardBuy_TickRewrite(self);
         break;
     case 4:
-        fn_801BD1E4(self);
+        CardBuy_TickEject(self);
         break;
     case 5:
         if (self->skip != 0 || (self->credit->ready != 0 && self->panel->state == 6)) {
@@ -3222,41 +3223,41 @@ extern "C" void fn_801BD038(CardBuy *self) {
         }
         break;
     case 8:
-        lbl_806D184C = -1;
+        g_flowHintFade = -1;
         return;
     }
-    fn_801D9B70(self->msg.p, GetInput()->held == 1);
+    FlowPanel_Update(self->msg.p, GetInput()->held == 1);
     if (self->skip == 0) {
         if (self->state != 1) {
-            fn_80160588(self->panel.p, 0, 0);
+            ChoicePanel_Update(self->panel.p, 0, 0);
         }
-        fn_8024E094(self->credit.p);
+        CoinCounter_Draw(self->credit.p);
     }
-    SetScreenBrightness(self->bright);
+    FlowTimer_Set(self->timeLeft);
 }
 
 CardBuy::~CardBuy() {
-    fn_801B87D8();
-    SetScreenBrightness(lbl_806D9AB0);
+    FlowGuide_Close();
+    FlowTimer_Set(lbl_806D9AB0);
     SetInput(0);
 }
 
-extern "C" void fn_801BCDAC(CardBuy *self) {
+extern "C" void CardBuy_Draw(CardBuy *self) {
     if (self->state == 8) {
         DRAW_CARD_ERROR(self->errTex, self->errCode, self->errCode != 0)
     } else {
         if (self->skip == 0) {
-            fn_8016039C(self->panel.p);
+            ChoicePanel_Draw(self->panel.p);
         }
-        fn_801D9A2C(self->msg.p);
-        fn_8024E05C(self->credit.p);
+        FlowPanel_Draw(self->msg.p);
+        CoinCounter_Update(self->credit.p);
     }
 }
 
 nsMenuUtil::clStringNode::~clStringNode() {}
 
 void nsMenuUtil::clStringNode::Draw() {
-    fn_801F93EC(&text, tracks[3].value, tracks[4].value);
+    TexMgr_SetPos(&text, tracks[3].value, tracks[4].value);
     if (tracks[0].active == 1) {
         text.color = PackColor(r, g, b, (int)(lbl_806D9A68 * tracks[0].value));
     }
@@ -3268,12 +3269,12 @@ void nsMenuUtil::clStringNode::Draw() {
     if (tracks[2].active == 1) {
         sy = tracks[2].value;
     }
-    fn_801F93D0(&text, sx * scale, sy * scale);
-    fn_801F8A34(fn_801F8E58(), &text, layer);
+    TexMgr_SetScale(&text, sx * scale, sy * scale);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &text, layer);
 }
 
 CardEntry::CardEntry(unsigned char items)
-    : state(0), bright(lbl_806D9AB8), msg(new MsgWindow()), panel(new ChoicePanel(0, 0, 10)),
+    : state(0), timeLeft(lbl_806D9AB8), msg(new MsgWindow()), panel(new ChoicePanel(0, 0, 10)),
       credit(new CreditView(3)) {
     withItems = items;
     x2C = 0;
@@ -3287,10 +3288,10 @@ CardEntry::CardEntry(unsigned char items)
     p->SetButton(0, p->ax, ay);
     by = p->by; bx = p->bx;
     p->SetButton(1, bx, by);
-    fn_801F93EC(p->labels.at(0), p->ax + p->labelOfs[0][0], p->ay + p->labelOfs[0][1]);
-    fn_801F93EC(p->labels.at(1), p->ax + p->labelOfs[1][0], p->ay + p->labelOfs[1][1]);
-    fn_801F93EC(p->labels.at(2), p->bx + p->labelOfs[2][0], p->by + p->labelOfs[2][1]);
-    fn_801F93EC(p->labels.at(3), p->bx + p->labelOfs[3][0], p->by + p->labelOfs[3][1]);
+    TexMgr_SetPos(p->labels.at(0), p->ax + p->labelOfs[0][0], p->ay + p->labelOfs[0][1]);
+    TexMgr_SetPos(p->labels.at(1), p->ax + p->labelOfs[1][0], p->ay + p->labelOfs[1][1]);
+    TexMgr_SetPos(p->labels.at(2), p->bx + p->labelOfs[2][0], p->by + p->labelOfs[2][1]);
+    TexMgr_SetPos(p->labels.at(3), p->bx + p->labelOfs[3][0], p->by + p->labelOfs[3][1]);
     float cx = p->ax + 0.5f * (p->bx - p->ax);
     float cy = p->ay + 0.5f * (p->by - p->ay);
     Sprite *c = p->cursor;
@@ -3298,11 +3299,11 @@ CardEntry::CardEntry(unsigned char items)
     c->y = cy;
     msg->open = 1;
     if (withItems == 0) {
-        fn_801B8918(0x1AD6);
-        SetScreenBrightness(bright);
+        FlowGuide_Open(0x1AD6);
+        FlowTimer_Set(timeLeft);
     } else {
         ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD6);
-        fn_80232284(GetFader(), bright);
+        clTimerDisp_SetTime(GetFader(), timeLeft);
     }
     SetInput(1);
     int xOffset;
@@ -3351,47 +3352,47 @@ CardEntry::CardEntry(unsigned char items)
     nodes.push_back(n);
 }
 
-extern "C" void fn_801BC1E4(CardEntry *self) {
+extern "C" void CardEntry_TickPanelOpen(CardEntry *self) {
     if (self->panel->IsOpen() == 1) {
         if (Sci2Card_GetReceiptTestFlag() == 1 && Sci2Card_GetUnpackStatusCode() == 5) {
-            fn_801618CC(self->panel.p, 1, 0);
+            ChoicePanel_Choose(self->panel.p, 1, 0);
             self->msg->shown = 1;
             clFlowKart_SetupTextLayout(self->msg.p, 7);
             self->state = 6;
-            self->bright = lbl_806D9AB0;
+            self->timeLeft = lbl_806D9AB0;
             self->ok = 0;
         } else if (ServiceValue_Get()) {
-            fn_801618CC(self->panel.p, 1, 0);
+            ChoicePanel_Choose(self->panel.p, 1, 0);
             self->msg->shown = 1;
             clFlowKart_SetupTextLayout(self->msg.p, 6);
             self->state = 6;
-            self->bright = lbl_806D9AB0;
+            self->timeLeft = lbl_806D9AB0;
             self->ok = 0;
         } else {
             self->state = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
     }
 }
 
-extern "C" void fn_801BC018(CardEntry *self) {
+extern "C" void CardEntry_TickChoice(CardEntry *self) {
     int dir = GetInput()->dir;
     bool press = GetInput()->held == 1;
     if (press == 1) {
         SetRumbleMode(0, 1, 1);
     }
     if (self->credit->ready == 1) {
-        fn_80160588(self->panel.p, dir, press);
-        self->bright -= lbl_806D9A78;
-        if (self->bright < lbl_806D9A74) {
-            self->bright = lbl_806D9AB0;
+        ChoicePanel_Update(self->panel.p, dir, press);
+        self->timeLeft -= lbl_806D9A78;
+        if (self->timeLeft < lbl_806D9A74) {
+            self->timeLeft = lbl_806D9AB0;
         }
     } else {
-        fn_80160588(self->panel.p, 0, 0);
+        ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    if (self->panel->Choice() == 1 || self->bright <= lbl_806D9A74) {
+    if (self->panel->Choice() == 1 || self->timeLeft <= lbl_806D9A74) {
         PlayerData_ResetForFlow();
-        fn_801618CC(self->panel.p, 1, 1);
+        ChoicePanel_Choose(self->panel.p, 1, 1);
         self->state = 3;
         card_eject_init();
         clFlowKart_SetupTextLayout(self->msg.p, 2);
@@ -3400,36 +3401,36 @@ extern "C" void fn_801BC018(CardEntry *self) {
     } else if (self->panel->Choice() == 0) {
         PlayStats_IncVs4PJoin();
         self->state = 2;
-        self->bright = lbl_806D9AB0;
+        self->timeLeft = lbl_806D9AB0;
         clFlowKart_SetupTextLayout(self->msg.p, 0x18);
         self->msg->shown = 1;
         self->ok = 1;
         if (self->withItems == 0) {
-            g_playerData[0x1D9] = 2;
+            g_playerData.cardState = 2;
         }
     }
 }
 
-extern "C" void fn_801BBFD4(CardEntry *self) {
+extern "C" void CardEntry_TickAccepted(CardEntry *self) {
     if (self->msg->busy == 0) {
-        fn_801BBF24(self);
+        CardEntry_Finish(self);
         self->state = 4;
     }
 }
 
-extern "C" void fn_801BBF24(CardEntry *self) {
-    fn_80161888(self->panel.p);
-    fn_801D919C(self->msg.p);
+extern "C" void CardEntry_Finish(CardEntry *self) {
+    ChoicePanel_Close(self->panel.p);
+    FlowPanel_Close(self->msg.p);
     if (self->withItems == 0) {
-        fn_801B87D8();
+        FlowGuide_Close();
     } else {
-        fn_8020AAD4(ItemDisplay_GetOrCreate());
+        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
     }
     for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
         FadeObj *n = *it;
         n->tracks[0].Set(lbl_806D9A34, lbl_806D9A74, lbl_806D9AC0);
     }
-    fn_801699D8(0, 0);
+    SetRumbleOutput(0, 0);
 }
 
 static inline bool CardEntry_EjectDone(CardEntry *self) {
@@ -3457,28 +3458,28 @@ static inline bool CardEntry_EjectDone(CardEntry *self) {
     return true;
 }
 
-extern "C" void fn_801BBDD4(CardEntry *self) {
+extern "C" void CardEntry_TickEject(CardEntry *self) {
     if (card_eject_state_machine() == 1) {
         if (!CardEntry_EjectDone(self)) {
-            fn_801BBF24(self);
+            CardEntry_Finish(self);
             self->state = 4;
         }
     }
 }
 
-extern "C" void fn_801BBAF0(CardEntry *self) {
+extern "C" void CardEntry_Update(CardEntry *self) {
     switch (self->state) {
     case 0:
-        fn_801BC1E4(self);
+        CardEntry_TickPanelOpen(self);
         break;
     case 1:
-        fn_801BC018(self);
+        CardEntry_TickChoice(self);
         break;
     case 2:
-        fn_801BBFD4(self);
+        CardEntry_TickAccepted(self);
         break;
     case 3:
-        fn_801BBDD4(self);
+        CardEntry_TickEject(self);
         break;
     case 4:
         if (self->credit->ready != 0 && self->panel->state == 6 && self->msg->busy == 0) {
@@ -3498,14 +3499,14 @@ extern "C" void fn_801BBAF0(CardEntry *self) {
         break;
     }
     if (self->state != 1) {
-        fn_80160588(self->panel.p, 0, 0);
+        ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    fn_801D9B70(self->msg.p, GetInput()->held == 1);
-    fn_8024E094(self->credit.p);
+    FlowPanel_Update(self->msg.p, GetInput()->held == 1);
+    CoinCounter_Draw(self->credit.p);
     if (self->withItems == 0) {
-        SetScreenBrightness(self->bright);
+        FlowTimer_Set(self->timeLeft);
     } else {
-        fn_80232284(GetFader(), self->bright);
+        clTimerDisp_SetTime(GetFader(), self->timeLeft);
         ItemDisplay_Update(ItemDisplay_GetOrCreate());
     }
     for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
@@ -3515,11 +3516,11 @@ extern "C" void fn_801BBAF0(CardEntry *self) {
 
 CardEntry::~CardEntry() {
     if (withItems == 0) {
-        fn_801B87D8();
-        SetScreenBrightness(lbl_806D9AB0);
+        FlowGuide_Close();
+        FlowTimer_Set(lbl_806D9AB0);
     } else {
-        fn_8020AAD4(ItemDisplay_GetOrCreate());
-        fn_80232284(GetFader(), lbl_806D9AB0);
+        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+        clTimerDisp_SetTime(GetFader(), lbl_806D9AB0);
     }
     SetInput(0);
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
@@ -3527,39 +3528,39 @@ CardEntry::~CardEntry() {
     }
     if (!Sci2Card_GetByteFlag1224()) {
         PlayerData_ResetForFlow();
-        fn_801D7610(SetCourseParams_bss_805D275C, 1);
+        PlayerData_Reset(SetCourseParams_bss_805D275C, 1);
     }
 }
 
-extern "C" void fn_801BB6D4(CardEntry *self) {
+extern "C" void CardEntry_Draw(CardEntry *self) {
     if (self->state == 7) {
         DRAW_CARD_ERROR(self->errTex, self->errCode, self->errCode != 0)
     } else {
-        fn_8016039C(self->panel.p);
-        fn_801D9A2C(self->msg.p);
-        fn_8024E05C(self->credit.p);
+        ChoicePanel_Draw(self->panel.p);
+        FlowPanel_Draw(self->msg.p);
+        CoinCounter_Update(self->credit.p);
         for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
             (*it)->Render();
         }
         if (self->withItems == 1) {
-            fn_802321F8(GetFader());
-            fn_8020AC34(ItemDisplay_GetOrCreate());
+            clTimerDisp_Draw(GetFader());
+            ItemDisplay_Draw(ItemDisplay_GetOrCreate());
         }
     }
 }
 
-extern "C" ResCtrl fn_801BB58C(const KeyLabel *k) {
+extern "C" ResCtrl KeyLabel_MakeResCtrl(const KeyLabel *k) {
     ResCtrl r;
     r.resId = k->res;
     r.Show(k->x, k->y, lbl_806D9A34);
     return r;
 }
 
-extern "C" void fn_801BB474(const KeyLabel *list, int n, int layer) {
+extern "C" void KeyLabel_ShowList(const KeyLabel *list, int n, int layer) {
     const KeyLabel *p = list;
     for (int i = 0; i < n; i++) {
-        ResCtrl r = fn_801BB58C(p);
-        fn_8011FAFC(&r, layer);
+        ResCtrl r = KeyLabel_MakeResCtrl(p);
+        SpriteHandle_DrawOnce(&r, layer);
         p++;
     }
 }
@@ -3585,7 +3586,7 @@ clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
 }
 
 clFlowCard::~clFlowCard() {
-    fn_80169C44();
+    DestroyRumbleController();
     delete read;
     delete coin;
     delete name;
@@ -3601,13 +3602,13 @@ int clFlowCard::Update() {
     sprites->Advance();
     RumbleUpdate();
     if (state == 0) {
-        fn_801C0C30(read);
+        CardRead_Update(read);
         if (read->IsDone() == 1) {
             newCard = read->newCard;
             readOk = read->readOk;
             delete read;
             read = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (ServiceValue_Get() == 1 || !ServiceEnable_Get()) {
                 state = 6;
@@ -3629,11 +3630,11 @@ int clFlowCard::Update() {
             }
         }
     } else if (state == 4) {
-        fn_801BD038(buy);
+        CardBuy_Update(buy);
         if (buy->IsDone() == 1) {
             delete buy;
             buy = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_GetByteFlag1224() == 1) {
                 print = new PrintJob();
@@ -3644,14 +3645,14 @@ int clFlowCard::Update() {
             }
         }
     } else if (state == 5) {
-        fn_801BBAF0(entry);
+        CardEntry_Update(entry);
         if (entry->IsDone() == 1) {
             if (entry->ok == 0) {
                 newCard = 0;
             }
             delete entry;
             entry = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (newCard == 1) {
                 buy = new CardBuy(1);
@@ -3665,11 +3666,11 @@ int clFlowCard::Update() {
             }
         }
     } else if (state == 1) {
-        fn_801C02C4(coin);
+        CoinWait_Update(coin);
         if (coin->IsDone() == 1) {
             delete coin;
             coin = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_GetUnpackStatusCode() == 1) {
                 name = new NameEntry(IsAsciiKeyboard());
@@ -3684,7 +3685,7 @@ int clFlowCard::Update() {
         if (name->IsDone() == 1) {
             delete name;
             name = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             state = 3;
             sprites->show = 0;
@@ -3704,22 +3705,22 @@ int clFlowCard::Update() {
 void clFlowCard::Draw() {
     SpritePair *pair = sprites.p;
     if (pair->show) {
-        fn_801A0004(pair->a.get());
-        fn_801A0004(pair->b.get());
-        fn_801BB474((const KeyLabel *)lbl_8039A2E8, 2, 5);
+        SpriteAnim_Draw(pair->a.get());
+        SpriteAnim_Draw(pair->b.get());
+        KeyLabel_ShowList((const KeyLabel *)lbl_8039A2E8, 2, 5);
     }
     if (state == 0) {
-        fn_801C0A0C(read);
+        CardRead_Draw(read);
     } else if (state == 1) {
-        fn_801C0060(coin);
+        CoinWait_Draw(coin);
     } else if (state == 2) {
         name->Draw();
     } else if (state == 3) {
         print->Draw();
     } else if (state == 4) {
-        fn_801BCDAC(buy);
+        CardBuy_Draw(buy);
     } else if (state == 5) {
-        fn_801BB6D4(entry);
+        CardEntry_Draw(entry);
     }
 }
 

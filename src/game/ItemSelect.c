@@ -9,7 +9,7 @@ C_REGION_BEGIN
  * ItemSelect_Init):
  *
  *   struct SlotEntry {   // 8 bytes
- *       int field_0;     // +0x0  (unread in helpers; written by AddSlotItem
+ *       int pad_0;     // +0x0  (unread in helpers; written by AddSlotItem
  *                        //         via next entry's "slot8")
  *       int itemId;      // +0x4  (compared / written)
  *   };
@@ -20,7 +20,7 @@ C_REGION_BEGIN
  *
  * Field offsets in the wider ItemSelect state object (the `self` arg of
  * Reset/Dtor/Init):
- *   +0x00     vtable / first slot entry
+ *   +0x00     __vt__9clCGameKP / first slot entry
  *   +0x04..0x50  SlotEntry[N] (N=4 or 6, see above)
  *   +0x54..0x60  three -1 sentinels + three zero words (init-cleared block)
  *   +0x60     byte_0x60 (init to 0)
@@ -55,12 +55,13 @@ C_REGION_BEGIN
  */
 
 typedef struct SlotEntry {
-    int field_0;
+    int pad_0;
     int itemId;
 } SlotEntry;
 
 extern int lbl_806CF110;
-extern unsigned char lbl_80598A60[0x4A];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 
 /* StrPcb-side helpers (renamed in Ghidra; not yet promoted in symbols.txt) */
 extern void *StrPcb_GetInstance(void);
@@ -73,7 +74,7 @@ extern void fn_8023EA80(void *child, int mode);   /* child-obj init  */
 extern void MemoryManager_TimedFree(void *self);            /* MemoryManager_TimedFree */
 
 /* Init retains the ordinary three-argument C ABI. */
-void *ItemSelect_Init(void *self, void *vtable, int mode);
+void *ItemSelect_Init(void *self, void *__vt__9clCGameKP, int mode);
 
 #pragma exceptions off
 
@@ -111,11 +112,11 @@ void ItemSelect_Reset(unsigned char *self, unsigned char newValue) {
     if (self[0x7c] == 1) {
         *(int *)(self + 0x80) = 0;
         if (self[0x7c] == 1) {
-            if (lbl_80598A60[0x44] == 1) {
+            if (lbl_80598A60.itemButton2000 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 4);
             }
-            if (lbl_80598A60[0x45] == 1) {
+            if (lbl_80598A60.itemButton400 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 8);
             }
@@ -131,11 +132,11 @@ void *ItemSelect_Dtor(unsigned char *self, short freeSelf) {
         *(int *)(self + 0x78) = 0;
         *(int *)(self + 0x80) = 0;
         if (self[0x7c] == 1) {
-            if (lbl_80598A60[0x44] == 1) {
+            if (lbl_80598A60.itemButton2000 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 4);
             }
-            if (lbl_80598A60[0x45] == 1) {
+            if (lbl_80598A60.itemButton400 == 1) {
                 pcb = StrPcb_GetInstance();
                 StrPcb_ClearStatusBits(pcb, 8);
             }
@@ -160,11 +161,11 @@ public:
     ItemSelectChild(int mode);
 };
 
-extern "C" void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
+extern "C" void *ItemSelect_Init(void *selfArg, void *__vt__9clCGameKP, int mode) {
     unsigned char *self = (unsigned char *)selfArg;
     SlotEntry *cursor = (SlotEntry *)self;
     int i = 0;
-    *(void **)self = vtable;
+    *(void **)self = __vt__9clCGameKP;
     while (i < ((lbl_806CF110 == 1) ? 3 : 5) + 1) {
         cursor->itemId = 0;
         cursor++;
@@ -184,10 +185,10 @@ extern "C" void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
     self[0x7c] = mode;
     *(int *)(self + 0x80) = 0;
     if (self[0x7c] == 1) {
-        if (lbl_80598A60[0x44] == 1) {
+        if (lbl_80598A60.itemButton2000 == 1) {
             StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
         }
-        if (lbl_80598A60[0x45] == 1) {
+        if (lbl_80598A60.itemButton400 == 1) {
             StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
         }
     }

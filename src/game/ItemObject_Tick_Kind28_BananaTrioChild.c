@@ -18,7 +18,7 @@ extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
-extern void Vec3_Scale(Vec *dst, const Vec *src, float scale);
+extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
@@ -78,7 +78,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
         Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
         if (w->driver != 0) {
             Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(w->driver));
-            Vec3_Scale(&scaled, &w->offset, KartFxParam_GetConst1p5(w->driver));
+            Vec3_Scale(KartFxParam_GetConst1p5(w->driver), &scaled, &w->offset);
             local = scaled;
             Mtx44_TransformVec3(&self->position, root, &local);
         }

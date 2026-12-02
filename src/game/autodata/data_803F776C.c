@@ -23,10 +23,10 @@ extern void ItemEffectSpin_Dtor();
 extern void ItemEffectSpin_Tick();
 extern void ItemState_InitKeyframeBufferAndArm();
 extern void dtor_80052744();
-extern void dtor_80054B2C();
+extern void __dt__Q215nsCarBodyDamage14clDamageActionFv();
 extern unsigned char data_803F7690_data_803F7820[];
 extern char lbl_806CEE10[];
-extern char CarObject_data_806CEE18[];
+extern char __RTTI__12clCollPlayer[];
 extern char lbl_806CEE20[];
 extern char data_803F7690_data_806CEE28[];
 extern char data_803F7690_data_806CEE30[];
@@ -37,7 +37,7 @@ extern char data_803F7690_data_806CEE48[];
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
-/* 0x14 zero bytes behind clDamage's vtable (CarBodyDamage.cpp). */
+/* 0x14 zero bytes behind clDamage's __vt__9clCGameKP (CarBodyDamage.cpp). */
 unsigned int lbl_803F776C[5] = {
     0, 0, 0, 0, 0
 };

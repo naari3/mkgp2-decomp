@@ -62,17 +62,7 @@ struct BootState {
 
 #include "game/types/BootTimer.h"
 
-struct BootConfig {
-    unsigned char pad00[0x21];
-    signed char effect, intensity;
-    unsigned char card, cardDisabled, otherDisabled;
-    unsigned char pad26[4];
-    unsigned char skipNotice, pad2B, volume, effectsVolume, soundMode, pad2F, soundOption;
-    unsigned char pad31[3];
-    int steering, position, brake, accel;
-    unsigned char pad44[0x22C];
-    unsigned char receiptTest;
-};
+#include "game/types/BackupData.h"
 struct BootError {
     unsigned char code[3]; unsigned char pad03;
     unsigned int pad04, enabled;

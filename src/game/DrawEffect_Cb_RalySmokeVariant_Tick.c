@@ -39,9 +39,9 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
     case 0:
         VfxSlot_BindResourceEx(&self->slot, 0x70, 0);
         VfxSlot_ResolveJoint(&self->slot, joints.name[self->variant]);
-        Vec3_Scale(&self->offset, &dirs.v[self->variant], self->scale);
+        Vec3_Scale(self->scale, &self->offset, &dirs.v[self->variant]);
         Vec3_Copy(&self->origin, &self->pos);
-        Vec3_Scale(&self->vel, &dirs.v[self->variant], 10.0f);
+        Vec3_Scale(10.0f, &self->vel, &dirs.v[self->variant]);
         self->slot.alpha = 1.0f;
         self->timers[0] = 10;
         self->param[0] = self->scale / 20.0f;
@@ -62,7 +62,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
             return;
         }
     }
-    Vec3_Scale(&self->vel, &self->vel, 0.8f);
+    Vec3_Scale(0.8f, &self->vel, &self->vel);
     Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
     if (self->driver != 0) {
         Mtx44_GetTranslation_RowMajor(&cur, KartDriver_GetKartRootMtx(self->driver));
@@ -77,7 +77,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &self->origin, &v);
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

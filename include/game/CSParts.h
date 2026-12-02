@@ -4,7 +4,7 @@
 
 /*
  * Result-screen model parts (clCSParts family). clCSPartsInerface is the
- * effect base whose vtable (lbl_8048EB44) and dtor live in SpriteEffects.c;
+ * effect base whose __vt__9clCGameKP (__vt__17clCSPartsInerface) and dtor live in SpriteEffects.c;
  * clCSParts owns a chain of clCSModel instances and forwards its virtuals to
  * the head model. Built with RTTI on: every TU carries its own type-info
  * names in .rodata and records in .sdata.
@@ -23,7 +23,7 @@ extern "C" {
 extern int g_cupId;
 extern int g_gameMode;
 extern void PreloadResource(int id);
-extern void fn_8013B7A8(clCSModel *head, clCSModel *next);
+extern void CSAnim_Append(clCSModel *head, clCSModel *next);
 }
 
 struct clCSPartsInerface {
@@ -48,14 +48,26 @@ struct clCSPartsInerface {
 };
 
 /*
- * CSPartsResultRank.c defines the dtor out of line; the other users define
- * CSPARTS_INLINE_DTOR and see it inline in the class.
+ * CSPartsResultRank.c (CSPARTS_MEMBERS) has every member in the class body:
+ * its exception table has the four forwarders first and the dtor after the
+ * badge constructor, as inline members give under -inline deferred, and
+ * -sym on puts them in this header's .text after the unit's own. Users
+ * before it in link order (PodiumPose, ResultFx) must not see them, and the
+ * others define CSPARTS_INLINE_DTOR and see only the dtor inline.
  */
+#ifdef CSPARTS_MEMBERS
+extern "C" {
+extern void CSAnim_PlayTrack(clCSModel *m, int n);
+extern void CSAnim_ResetTrack(clCSModel *m, int n);
+extern void clCSAnim_update(clCSModel *m, float x, float y, float a);
+extern void CSAnim_DrawTrack(clCSModel *m, int obj, int n);
+}
+#endif
 struct clCSParts : clCSPartsInerface {
     clCSModel *model;
 
     clCSParts() { model = 0; }
-#ifdef CSPARTS_INLINE_DTOR
+#if defined(CSPARTS_INLINE_DTOR) || defined(CSPARTS_MEMBERS)
     virtual ~clCSParts() {
         if (model) {
             delete model;
@@ -64,13 +76,20 @@ struct clCSParts : clCSPartsInerface {
 #else
     virtual ~clCSParts();
 #endif
+#ifdef CSPARTS_MEMBERS
+    virtual void m0C() { CSAnim_PlayTrack(model, -1); }
+    virtual void m10() { CSAnim_ResetTrack(model, -1); }
+    virtual void Update() { clCSAnim_update(model, x, y, alpha); }
+    virtual void Draw() { CSAnim_DrawTrack(model, obj, -1); }
+#else
     virtual void m0C();
     virtual void m10();
     virtual void Update();
     virtual void Draw();
+#endif
     void Add(clCSModel *m) {
         if (model) {
-            fn_8013B7A8(model, m);
+            CSAnim_Append(model, m);
         } else {
             model = m;
         }

@@ -3,19 +3,19 @@
 #include "game/types/clMnCardClasses.h"
 struct clMnCardT02 : clMnCardT0Interface {
     virtual ~clMnCardT02();
-    virtual void Finish();
+    virtual void Finish() { delete this; }
     virtual void Update();
     virtual void Draw();
     void Save();
     void Eject();
     void Select();
-    int kind, arg2C, field30, coins;
-    unsigned char field38;
+    int kind, arg2C, waitTimer, coins;
+    unsigned char firstTry;
     char pad39[3];
     int slot;
-    unsigned char field40, field41;
+    unsigned char unavailableShown, creditUnavailable;
     char pad42[2];
-    int field44;
+    int lightTimer;
     clMnCardT02(int arg, int base);
 };
 #endif

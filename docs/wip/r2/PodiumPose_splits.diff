@@ -10,7 +10,7 @@ index 4d9bd96..26baf81 100644
  
  game/CSPartsResultRank.c:
  	extab       start:0x8000D92C end:0x8000DB00
-@@ -6237,6 +6238,7 @@ game/RankPanel_80144430.cpp:
+@@ -6237,6 +6238,7 @@ game/clCSPartsTARanking.cpp:
  	extab       start:0x8000DBE4 end:0x8000DE5C
  	extabindex  start:0x800251D8 end:0x80025280
  	.text       start:0x80144430 end:0x80146160

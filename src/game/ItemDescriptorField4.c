@@ -3,9 +3,9 @@ extern unsigned int g_itemIdToIndexTable[0x148];
 
 typedef struct ItemDescriptor {
     unsigned int nameMsgId;
-    unsigned int field_4;
-    unsigned int field_8;
-    unsigned int field_C;
+    unsigned int resourceId;
+    unsigned int pad_8;
+    unsigned int pad_C;
 } ItemDescriptor;
 
 extern struct ItemDescriptor lbl_803DC530[];
@@ -23,6 +23,6 @@ unsigned int fn_8023DBEC(unsigned int itemDestId) {
         aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
-    return lbl_803DC530[descriptorIndex].field_4;
+    return lbl_803DC530[descriptorIndex].resourceId;
 }
 

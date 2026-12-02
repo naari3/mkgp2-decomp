@@ -12,7 +12,7 @@ extern void EffectSpeedAction_MueScale_Dtor();
 extern void EffectSpeedAction_MueScale_Reset();
 extern void EffectSpeedAction_SpeedScale_Dtor();
 extern void EffectSpeedAction_SpeedScale_Reset();
-extern void dtor_8006528C();
+extern void __dt__Q213nsEffectSpeed8clActionFv();
 extern char lbl_806CEF00[];
 extern char data_803F9F2C_data_806CEF08[];
 extern char data_803F9F2C_data_806CEF10[];

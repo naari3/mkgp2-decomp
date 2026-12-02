@@ -34,7 +34,7 @@ extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_SparkSprayCompound_Init(unsigned char *self);
 extern void Effect_BindRes25_Init(unsigned char *self);
 extern void CoinJumpFx_SpawnSlots(unsigned char *self);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Matrix4_Identity(float m[4][4]);
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
@@ -70,7 +70,7 @@ extern void Mtx_Copy(void *dst, const void *src);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern float Vec3_Magnitude_Wrapper(const Vec *v);
-extern void Vec3_Scale(Vec *out, const Vec *in, float s);
+extern void Vec3_Scale(float s, Vec *out, const Vec *in);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 #else
@@ -194,9 +194,9 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         return;
     }
     if (self->kind == 0x16) {
-        GabyouItem_BuildLocalTransformFromHandJoint(self, 0, 1.0f, 2.8797927f, 1.0f);
+        GabyouItem_BuildLocalTransformFromHandJoint(1.0f, 2.8797927f, 1.0f, self, 0);
     } else {
-        GabyouItem_BuildLocalTransformFromHandJoint(self, 0, 0.0f, 2.8797927f, 1.0f);
+        GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
     }
     if (self->kind == 0x19) {
         tbl = *(const PulseTable *)(names + 0x3FC);
@@ -282,7 +282,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
                 w->child->sprite.alpha = 0.0f;
             }
             Vec3_Subtract_DestFirst(&d, (Vec *)(lbl_805DF3D0 + 0x80), &w->child->position);
-            Vec3_Scale(&d, &d, 0.1f * (1.0f / Vec3_Magnitude_Wrapper(&d)));
+            Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
             Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
             Mtx44_Translate(tm, tm, d);
             DbgScene_CopyMatrix3x4Transpose(w->child->sprite.matrix, tm);

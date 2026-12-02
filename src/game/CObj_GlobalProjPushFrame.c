@@ -32,7 +32,7 @@ float HSD_CObjGetFar(HSDObj *cobj);
 int HSD_CObjGetProjectionType(HSDObj *cobj);
 float HSD_CObjGetAspect(HSDObj *cobj);
 float HSD_CObjGetFov(HSDObj *cobj);
-void fn_8013879C(void *proj, float fov, float aspect, float near, float far);
+void Frustum_Build(void *proj, float fov, float aspect, float near, float far);
 void DebugPrintf(const char *fmt, ...);
 void MemoryManager_TimedFree(void *p);
 
@@ -76,13 +76,13 @@ extern "C" {
 void HSD_CObjEndCurrent(void *);
 void HSD_LObjSetupInit(HSDObj *);
 float *HSD_CObjGetViewingMtxPtr(HSDObj *);
-void fn_80137C8C(const float *, const void *);
+void Cull_BeginFrame(const float *, const void *);
 int HSD_CObjSetCurrent(HSDObj *);
 }
 void clCamera::Render() { HSD_CObjEndCurrent(this); }
 void clCamera::DebugFlush() {
     HSD_LObjSetupInit(cobj);
-    fn_80137C8C(HSD_CObjGetViewingMtxPtr(cobj), projection);
+    Cull_BeginFrame(HSD_CObjGetViewingMtxPtr(cobj), projection);
 }
 int clCamera::Ready() {
     if (archive == 0) return 0;
@@ -125,7 +125,7 @@ clCamera::clCamera(const char *name) {
             farClip = HSD_CObjGetFar(cobj);
             if (HSD_CObjGetProjectionType(cobj) == 1) {
                 float aspect = HSD_CObjGetAspect(cobj);
-                fn_8013879C(projection, lbl_806D22E0 * HSD_CObjGetFov(cobj), aspect, nearClip,
+                Frustum_Build(projection, lbl_806D22E0 * HSD_CObjGetFov(cobj), aspect, nearClip,
                             farClip);
             } else {
                 DebugPrintf(lbl_802E96D0);

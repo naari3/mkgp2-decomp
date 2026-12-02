@@ -53,14 +53,14 @@ clCGameDemoMR::clCGameDemoMR() {
     scene = new DemoScene(ChallengeDemoObj_data_806CF4E0, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(ChallengeDemoObj_data_806CF4E0, 0);
-    clNormal3D_SetScale(normal, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new DemoTornado(0, driver, g_characterId, 0, 0.0f, 0.0f, 0.0f);
+    tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     joint = ResolveJointByName(normal, ChallengeDemoObj_data_806CF4E4);
     ProcessSystemTick(0);
     obj = new DemoNormal("MH_challenge_obj.dat", 0);
-    clNormal3D_SetScale(obj, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
@@ -154,7 +154,7 @@ void clCGameDemoMR::Draw() {
         clDrawMan_Buckets_Reset(GetDrawMan());
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(scene);
-        fn_8016B0C4();
+        SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         Object_RenderJObjTree(obj, 7);
         KartDriver_RenderTimed(driver, 0, 1);
@@ -171,7 +171,7 @@ void clCGameDemoMR::Draw() {
             alpha = 255.0f - 255.0f * DemoClamp((260.0f - t) / 30.0f, 0.0f, 1.0f);
         }
         if (alpha) {
-            fn_80181790(scene, 0, 1.0f, 0, 0, alpha, 0);
+            DebugDraw_ScreenFill(scene, 0, 1.0f, 0, 0, alpha, 0);
         }
         scene->Render();
         HSD_StateInvalidate(0x7F);

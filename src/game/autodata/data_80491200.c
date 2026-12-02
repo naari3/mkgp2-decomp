@@ -5,30 +5,30 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_801702E0();
-extern void fn_801704A0();
-extern void fn_801706C8();
-extern void fn_801707FC();
-extern void fn_801709FC();
-extern void fn_80170EE0();
-extern void fn_80171190();
-extern void fn_801714E8();
-extern void fn_80171754();
-extern void fn_80171940();
-extern void fn_80171C2C();
+extern void Update__11clKPThunderFv();
+extern void __dt__11clKPThunderFv();
+extern void Draw__8clKPTrapFv();
+extern void Update__8clKPTrapFv();
+extern void __dt__8clKPTrapFv();
+extern void Draw__12clLavaSplashFv();
+extern void Update__12clLavaSplashFv();
+extern void __dt__12clLavaSplashFv();
+extern void Draw__11clLensFlareFv();
+extern void Update__11clLensFlareFv();
+extern void __dt__11clLensFlareFv();
 extern char lbl_8036DD5C[];
 extern char lbl_8036DD6C[];
 extern char lbl_8036DD7C[];
-extern char data_804911C4_data_806CFAA0[];
+extern char __RTTI__8clKPTrap[];
 extern char data_804911C4_data_806CFAA8[];
 extern char data_804911C4_data_806CFAB0[];
 extern char data_804911C4_data_806CFAB8[];
-extern char data_804911C4_data_806CFAC0[];
+extern char __RTTI__11clLensFlare[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
-/* 0x18 zero bytes after the clKPCharaData vtable; no user known. */
+/* 0x18 zero bytes after the clKPCharaData __vt__9clCGameKP; no user known. */
 void *lbl_80491200[6] = {
     0, 0, 0, 0, 0, 0
 };

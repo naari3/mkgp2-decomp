@@ -9,12 +9,12 @@ extern void *lbl_80677EC8[];
 extern const float lbl_806D9318;
 extern const float lbl_806D931C;
 extern const float lbl_806D9320;
-extern unsigned char fn_801379F0(Vec *pos, float r);
+extern unsigned char Cull_SphereVisible(Vec *pos, float r);
 extern void Object_SetField8_AndDirty(void *obj, float v);
 extern void clNormal3D_Exec(void *obj);
 extern void *Archive_GetRootJObj(void *obj);
-extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *src, void *dst, void *base, float t);
-extern void Object_SetColorAlphaOnly(void *obj, int idx, float a);
+extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *src, void *dst, float t, void *base);
+extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjPositionVec(void *obj, Vec *pos);
 extern void Object_SetJObjRotationY(void *obj, float v);
 extern void Object_RenderJObjTree(void *obj, int flags);
@@ -30,7 +30,7 @@ void NokoNoko_Render(void) {
         if (n->model == -1) {
             continue;
         }
-        if (!fn_801379F0(&n->pos, lbl_806D9318)) {
+        if (!Cull_SphereVisible(&n->pos, lbl_806D9318)) {
             continue;
         }
         Object_SetField8_AndDirty(lbl_80677EC8[n->model], n->frame);
@@ -38,12 +38,10 @@ void NokoNoko_Render(void) {
         if (n->model2 != -1) {
             Object_SetField8_AndDirty(lbl_80677EC8[n->model2], n->frame2);
             clNormal3D_Exec(lbl_80677EC8[n->model2]);
-            ObjectTree_BlendOrCopy_Timed(lbl_80677EC8[n->model], Archive_GetRootJObj(lbl_80677EC8[n->model2]),
-                                         Archive_GetRootJObj(lbl_80677EC8[n->model]),
-                                         Archive_GetRootJObj(lbl_80677EC8[n->model]), n->blend);
+            ObjectTree_BlendOrCopy_Timed(lbl_80677EC8[n->model], Archive_GetRootJObj(lbl_80677EC8[n->model2]), Archive_GetRootJObj(lbl_80677EC8[n->model]), n->blend, Archive_GetRootJObj(lbl_80677EC8[n->model]));
         }
         if (n->model == 3) {
-            Object_SetColorAlphaOnly(lbl_80677EC8[n->model], 0, lbl_806D931C - n->frame / lbl_806D9320);
+            Object_SetColorAlphaOnly(lbl_80677EC8[n->model], lbl_806D931C - n->frame / lbl_806D9320, 0);
         }
         Object_SetJObjPositionVec(lbl_80677EC8[n->model], &n->pos);
         Object_SetJObjRotationY(lbl_80677EC8[n->model], n->yaw);

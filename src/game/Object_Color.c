@@ -26,7 +26,7 @@ void Object_SetColorRGBA(ColorObject *obj, void *model, float r, float g, float 
     }
 }
 
-void Object_SetColorAlphaOnly(ColorObject *obj, void *model, float a) {
+void Object_SetColorAlphaOnly(ColorObject *obj, float a, void *model) {
     if (model == 0) {
         model = obj->altModel ? obj->altModel : obj->model;
     }

@@ -6,7 +6,7 @@ void operator delete(void *);
 struct ClassSprite {
     char pad0[12]; float x,y,sx,sy; char pad1C[20];
     ClassSprite(int,int,int);
-    ClassSprite(int,unsigned char,float,float);
+    ClassSprite(int, float, float, unsigned char);
     void pos(float a,float b) { x=a; y=b; }
     void scale(float a,float b) { sx=a; sy=b; }
 };
@@ -14,7 +14,7 @@ struct ClassUpdate {
     void *vptr;
     unsigned char advance, mode, fading, pad7;
     int count, selection, unknown10, state, selectedSpecial, indicatorStarted;
-    float brightness, elapsed;
+    float timeLeft, elapsed;
     int result;
     ClassSprite *indicator, *sprites[3], *extra;
     int unknown40;

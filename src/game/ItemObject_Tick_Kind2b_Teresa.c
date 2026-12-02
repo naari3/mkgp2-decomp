@@ -37,9 +37,9 @@ extern void Vec2_RotateX(Vec *out, const Vec *in, float angle);
 extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
 extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern void Vec3_Add_DestFirst(Vec *out, const Vec *a, const Vec *b);
-extern void Vec3_Scale(Vec *out, const Vec *in, float s);
+extern void Vec3_Scale(float s, Vec *out, const Vec *in);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 
@@ -92,7 +92,7 @@ static inline void Teresa_Fade(ItemObject *self, TeresaWork *sub)
         break;
     }
     Item_DecayVelocityScalar(self, 1.0f);
-    Vec3_Scale(&self->velocity, &self->velocity, 0.9f);
+    Vec3_Scale(0.9f, &self->velocity, &self->velocity);
     if (sub->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
@@ -138,7 +138,7 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &sub->u14.groundY, sub->tetherScale, 0.087266445f, 0.087266445f) != 0) {
+            if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY) != 0) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;

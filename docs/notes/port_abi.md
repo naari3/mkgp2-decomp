@@ -66,7 +66,7 @@ a callee that takes floats.
 ### int and float parameters in another order
 
 About 90 prototypes list the same parameters as the definition but with the
-floats moved (`fn_80181790`: caller `(ptr, int, float, int, int, int, int)`,
+floats moved (`DebugDraw_ScreenFill`: caller `(ptr, int, float, int, int, int, int)`,
 definition `(ptr, int, int, int, int, float, int)`). PowerPC numbers integer
 and float argument registers separately, so only the order inside each class
 matters and the declared order is free; it is sometimes a matching lever
@@ -121,7 +121,7 @@ port's argument-count census (mkgp2-pc docs/port/arg_count_census.txt) listed
   `SoundDriver_GetOrCreate(GetCourseBgmEntry())` in DbgMenu.cpp,
   `TitleStats_MarkAllCoursesClearedIfDistance(t, score, self->timerB4)` (the
   float was still in f1 from the comparison just before), and
-  `fn_801B7C1C` / `fn_801B7C40`, whose unused `int` parameter is gone.
+  `PlayNameDecideSE` / `PlayKeyPressSE`, whose unused `int` parameter is gone.
 - about 35 destructors "called with 1, take 2": every one is a C++
   destructor (`~T()`, `delete`, a member or base) joined to its C definition
   by `tools/extab_user_renames.json`. MWCC passes the hidden second argument
@@ -145,8 +145,8 @@ generated wrappers themselves.
 ### Still open
 
 - Seven calls pass an explicit result pointer to a definition that returns a
-  small class by value (`fn_80157940`, `fn_80157B38`, `fn_80157C60`,
-  `fn_80157D30`, `fn_80157DE0` from `Scene_8014E0C4.cpp`; `fn_80247C3C` from
+  small class by value (`ObjList_EraseRange`, `CacheList_EraseRange`, `CacheList_Insert`,
+  `SetSubList_EraseRange`, `fn_80157DE0` from `Scene_8014E0C4.cpp`; `fn_80247C3C` from
   `RaceDigitLap.cpp`). The classes have user-written copy operations, so
   Itanium-style ABIs pass and return them by address like MWCC does; the only
   difference is 32-bit x86, where a struct-returning callee pops the result
@@ -182,17 +182,17 @@ the same object under MWCC, so no macro was needed:
 | `NamCam_LoadImage` | result of `Asset_LoadAndDecompressByType` |
 | `TCPConn_LogError` | `acGetLastError(socket)` when result is -1, otherwise `result` |
 | `Vtable_CallSlot2` | result of the virtual call |
-| `fn_8014D4F0` | result of `runner->m18()` |
+| `ModelView_UpdateDone` | result of `runner->m18()` |
 | `fn_80169DF0` | result of `Sci2Card_GetByteFlag1224` (`unsigned char`; the two callers that declared `int` now declare `unsigned char`) |
-| `fn_801E6594` | result of `fn_801E9290` (`unsigned char`) |
+| `fn_801E6594` | result of `IsIdle__15clEnemyItemDeguFv` (`unsigned char`) |
 | `fn_80241C08` | its argument (it is a constructor passed to `__construct_array`) |
 
 Three were the caller's mistake, and the caller was corrected instead; their
 definitions stay `void`:
 
-- `fn_801A1128`, `fn_801A1174`: `fn_801DA46C.c` nested the three calls
-  (`fn_801A0DF0(fn_801A1128(fn_801A1174(...), x, y))`) although
-  `fn_801A1128` takes two floats and `fn_801A0DF0` takes nothing. Written as
+- `SprSlot_SetPos`, `SprSlot_Create`: `fn_801DA46C.c` nested the three calls
+  (`SprSlot_Commit(SprSlot_SetPos(SprSlot_Create(...), x, y))`) although
+  `SprSlot_SetPos` takes two floats and `SprSlot_Commit` takes nothing. Written as
   three statements it gives the same object.
 - `fn_801E93A0`: `Scene_80164614.cpp` passed its "result" to
   `ReplayRandCursor_Reset`, which ignores its parameter. Now
@@ -209,7 +209,7 @@ the array and `delete[]` calls `__destroy_new_array(p, dtor)`. A host compiler
 keeps its own cookie, so an explicit `__destroy_new_array(arr, dtor)` on an
 array made with `new T[n]` frees a wrong pointer there. Write `delete[]
 (T *)arr;` with the element class: it compiles to the same call. The two
-sites in `Scene_8014E0C4.cpp` (`fn_8014FE10` and the demo scene destructor)
+sites in `Scene_8014E0C4.cpp` (`__dt__14clCSPartsRogo2Fv` and the demo scene destructor)
 were changed this way; the code and relocations are identical, only the order
 of two undefined symbols in the object's symbol table moved, and main.dol is
 unchanged. No other source calls `__destroy_new_array` or
@@ -252,22 +252,24 @@ definition: `RaceCamera(float, int, float, int, void *)` for
 `clShadow::clShadow(int width, int height, HSD_LObj *lobj, float far, float
 near)` (`Camera_Create`). PowerPC does not care; another ABI does.
 
-The written order cannot simply be corrected: it decides the order in which
-MWCC loads the arguments at the call (tried on `RaceSceneC`; the three loads
-swap). So both orders are written with `ARGS_ORDER((as written), (as
-defined))` from `include/game/types/arg_order.h`, in the declaration and in
-every `new` expression. MWCC sees the first list, everything else the second.
-The keys in the rename table stay the MWCC names.
+The first answer (2026-11-10) kept both orders with an `ARGS_ORDER((as
+written), (as defined))` macro, because correcting a declaration to the
+definition's order changes the order in which MWCC loads the arguments at
+the call. 2026-12-02: the other direction works. Every caller and the
+definition match with ONE order, the one the order-sensitive callers need,
+so the macro and include/game/types/arg_order.h are gone and each
+constructor has a single order under every compiler.
+`python3 -I tools/ctor_order.py TARGET ORDER --write` rewrites the
+declarations, definitions, `new` expressions and rename-table keys of every
+unit that reaches TARGET; `python3 tools/port_abi/rename_order.py -v` lists
+targets reached under differing orders (0 now).
 
-`python3 tools/port_abi/rename_order.py -v` lists the targets reached under
-differing orders (constructors and member functions). Four, all fixed:
-
-| target | definition | declarations rewritten |
+| target | the one order | units |
 |---|---|---|
-| `Camera_Create` | (int, int, lobj, float, float) | `Camera` (types/Camera.h, CoinChallenge.cpp), `RaceCamera` (types/RaceCamera.h, Scene_8014E0C4.cpp), `BLCamera`, `RCCamera`, `RICamera`, `VSCamera`, `Camera163` |
-| `CarObject_Init` | 8 integers, then x, y, yaw | `CarObject` (RaceScene_Init.cpp, TaModeInitPrivate.h), `Car163` |
-| `TornadoEffect_Ctor` | 4 integers, then 3 floats | `Owned80052B50` (auto_ONKARTHIT_block.c) |
-| `fn_801A08B8` | (int id, unsigned char flag, float x, float y) | `FKSprite` (clFlowKart_Init.c) |
+| `Camera_Create` (`clShadow::clShadow`) | (float far, float near, int width, int height, lobj) | 13. The callers match with any order that has the light after the floats; only (int, int, lobj, float, float) fails in all twelve |
+| `CarObject_Init` | (display, character, float x, float y, float yaw, 6 integers) | 12; three race scenes need it |
+| `TornadoEffect_Ctor` | (int, driver, float, float, int, int, float) | 14; auto_ONKARTHIT_block.c needs it |
+| `SpriteAnim_Create` | (int id, float x, float y, flag) | 7; clFlowKart_Init.c needs it |
 
 Floats keep their relative order and integers theirs, which is exactly what
 the registers do.
@@ -353,7 +355,7 @@ under MWCC and keep the 12-byte layout elsewhere:
 | macro | MWCC | elsewhere |
 |---|---|---|
 | `PMF_TYPE(Name, Class, Ret, Args);` | `typedef Ret (Class::*Name) Args;` | `typedef PortPmf<Ret (Class::*) Args> Name;` (12-byte struct) |
-| `PMF_CALL(obj, pmf)(args)` | `((obj)->*(pmf))(args)` | adds `thisDelta`, takes `func` or the vtable entry at `*(this + vptrOffset) + vtableOffset`, calls it with `this` first |
+| `PMF_CALL(obj, pmf)(args)` | `((obj)->*(pmf))(args)` | adds `thisDelta`, takes `func` or the __vt__9clCGameKP entry at `*(this + vptrOffset) + vtableOffset`, calls it with `this` first |
 | `PMF_OF(&Class::Method)` | the constant | built at run time from the host's `{ ptr, adj }` (Itanium ABI; a virtual function gets `vptrOffset` 0) |
 | `PMF_IS_SET(pmf)` | `(pmf)` | any of the three words non-zero |
 
@@ -373,12 +375,12 @@ MSVC `thiscall`).
 
 ## Vtable pointer position (measured by the port thread, 2026-11-10)
 
-MWCC GC/1.3.2 puts the vtable pointer where the first virtual function is
+MWCC GC/1.3.2 puts the __vt__9clCGameKP pointer where the first virtual function is
 declared, not at the start of the class: `struct { int a; virtual void f();
 int b; }` has it at +4 and `b` at +8; at +0 when the virtual comes first;
 after a non-polymorphic base when there is one. A virtual destructor takes
-one vtable slot. Itanium-ABI compilers always put the pointer first and use
-two destructor slots. The port rewrites clang's output for the vtable target
+one __vt__9clCGameKP slot. Itanium-ABI compilers always put the pointer first and use
+two destructor slots. The port rewrites clang's output for the __vt__9clCGameKP target
 and the destructor slot (mkgp2-pc `port/tools/mwcc_cxx_abi.py`); the pointer
 position is not handled there yet and affects base-less classes with data
 members before the first virtual (about 12 in `src`, 5 in `include`:
@@ -438,7 +440,7 @@ everything the callee takes. What it still prints:
 
 - `ItemEffectDamp_TryArm`: its one caller casts to the five-parameter type;
   the virtual `Reset()` inside is declared without parameters.
-- `fn_80157C60`, `fn_80157DE0`, `fn_80247C3C`: the fourth argument in the C
+- `CacheList_Insert`, `fn_80157DE0`, `fn_80247C3C`: the fourth argument in the C
   prototypes is the hidden pointer for the returned struct, not a forwarded
   argument.
 
@@ -456,7 +458,7 @@ values written as numbers of that type (MWCC output unchanged):
 - twelve float-and-count records in autodata/rodata_80355078.c
   (`lbl_803551C8`.., `NokoNokoChallenge_GetCoinDivisor_rodata_80355630`..):
   `Rodata80355078_FloatInt`; two five-word records there: `Rodata80355078_Row5`.
-- `Scene_8015BF18_rodata_80368C84`: `const int[6]`.
+- `EndingIntroSpriteIds`: `const int[6]`.
 
 `python3 tools/port_abi/data_width.py --content` finds them: definitions with a
 1- or 2-byte element whose `extern` declarations or pointer casts elsewhere
@@ -507,7 +509,7 @@ applied to a function name, and prototypes (also `name_pN`), with the
 definition, parameter by parameter. State on 2026-11-10: 369 places, 43
 functions.
 
-- One cast: Scene_8014E0C4.cpp calls `fn_80157D30` (returns `ListPos`, takes
+- One cast: Scene_8014E0C4.cpp calls `SetSubList_EraseRange` (returns `ListPos`, takes
   two `ListPos` by value) as `(ListIter *ret, List *, ListIter *, ListIter *)`.
 - 316 prototypes of 38 functions pass a `Vec3`-like struct by value where the
   definition takes a pointer (`Mtx44_TransformVec3`, `ItemObject_GetGroundTypeAt`,
@@ -549,16 +551,16 @@ the two bytes:
 - RankPanel_80144430.cpp: the title label loop (`memcpy(&ch, c, 2)` before).
 
 Not changed, read natively on purpose: fn_801F9014.cpp (card name, already
-unsigned short codes), the name entry in fn_801BAA88.cpp and the card pack /
+unsigned short codes), the name entry in clFlowCard_Update.cpp and the card pack /
 unpack code (16-bit codes), and the display-list readers in
 src/game/dlistutil (`*(unsigned short *)(p + 1)`: big-endian asset data, not
 text).
 
-## fn_8020A734: argument order by macro
+## Tween_Set: argument order by macro
 
-`fn_8020A734` is `Tween::Set(float from, float to, short frames)`, reached
+`Tween_Set` is `Tween::Set(float from, float to, short frames)`, reached
 under its address name through the rename table. 23 prototypes (and about 280
-calls in 46 files) are written `fn_8020A734(tween, frames, from, to)`. The
+calls in 46 files) are written `Tween_Set(tween, frames, from, to)`. The
 written order fixes MWCC's argument loads, so it stays; each prototype is
 preceded by `#include "game/types/tween_set_order.h"`, whose macro (host
 compilers only) reorders every prototype and call after it to
@@ -581,7 +583,7 @@ For functions of the SDK, MSL, HSD and MusyX it reports 0 after this change;
 `-v` adds prototypes with another parameter count (20, none of them called
 from game code with a float involved; most are MetroTRK and Melee headers);
 `--all` adds functions defined in src/game, which the port's
-arg_order_census.py covers (those are handled by ARGS_ORDER, `_Reordered`
+arg_order_census.py covers (those are handled by `_Reordered`
 wrappers or tween_set_order.h, which this text tool reads as written).
 
 ## GX stream data read on the CPU
@@ -782,7 +784,7 @@ that fills the object through a flat view wrote the wrong place.
 
 The padding is now a member of the base (`unsigned char pad86[2];` and the
 like; nothing changes for MWCC): `PanelItem` (RankPanel_80144430.cpp),
-`FadeObj` (fn_801BAA88.cpp, anon_8021F088_private.h, anon_8021BC44Types.h),
+`FadeObj` (clFlowCard_Update.cpp, anon_8021F088_private.h, anon_8021BC44Types.h),
 `clGetCoinLine`, `clFlowCCInterface` (both headers), `SceneRoot163`, `JobTask`
 (types/JobTask.h) and the `SceneBase` copies that end in `done`.
 

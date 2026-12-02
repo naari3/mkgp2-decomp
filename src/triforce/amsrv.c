@@ -53,9 +53,9 @@ s32 fn_80291010(u32* cfg) {
 }
 
 s32 fn_80291098(u8 ch) {
-    NetPacket* req = fn_8028CF1C(ch);
-    NetPacket* rsp = fn_8028CE34(ch);
-    u32* base = fn_8028D6B0();
+    NetPacket* req = NetChan_RxPacketByIndex(ch);
+    NetPacket* rsp = NetChan_TxPacketByIndex(ch);
+    u32* base = Net_GetResetState();
 
     base[9] = BSWAP32(req->result);
     base[10] = BSWAP32(req->arg[0]);

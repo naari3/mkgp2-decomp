@@ -12,9 +12,10 @@
  * units, each old unit in its own namespace; the Init bodies still read the
  * object through their old C views (cast of `this`).
  *
- * FAKEMATCH: tools/text_order.json moves the four C7Owner destructors
- * behind the Tick functions, tools/data_order.json lays out the class data
- * in the target order (both docs/matching_rules.md §0). */
+ * -sym on: the four weak C7Owner destructors are the .text of
+ * game/C7ItemOwnersPrivate.h, so they land behind the Tick functions.
+ * FAKEMATCH: tools/data_order.json lays out the class data in the target
+ * order (docs/matching_rules.md §0). */
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
 #include "game/MathInline.h"
@@ -29,8 +30,8 @@ void KartItem_SetCarObjectField2d4Float(void *kart, float v);
 void KartItem_SetCarObjectField1c8Float(void *kart, float v);
 void KartItem_SetCarVelocityVec3(void *kart, void *v);
 void KartItem_StopCarObjectSE(void *kart, float v);
-void KartItem_ForwardToCarMovement_8019a4e0(void *kart, void *mtx);
-void KartItem_ForwardToCarMovement_8019a6a4(void *kart, void *mtx);
+void CarObject_SetMatrix(void *kart, void *mtx);
+void CarObject_SetRotation(void *kart, void *mtx);
 void KartItem_TryArmBoostOnLanding(void *kart, int arg);
 unsigned char SpecialFaceMesh_RaycastThunk(void *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
 extern void *lbl_806D1138;
@@ -249,9 +250,10 @@ inline void nsCarBodyDamage::clDamageAction::SetKartPos(float x, float y, float 
 }
 
 /* 0x80055F10..0x80056150: the weak C7Owner<T> destructors of the damage,
- * slip, fly and tornado owners come here, behind the Tick functions
- * (tools/text_order.json); the compiler generates them after the
- * C7ItemOwners constructor, which is where their extab entries are. */
+ * slip, fly and tornado owners come here, behind the Tick functions: the
+ * compiler generates them after the C7ItemOwners constructor (where their
+ * extab entries are), and -sym on puts their text in the header's .text
+ * section, after this file's. */
 
 /* 0x80055C08 */
 bool nsCarBodyDamage::clDamage::Tick() {
@@ -269,7 +271,7 @@ bool nsCarBodyDamage::clDamage::Tick() {
     pos.z += vel.z;
     FxConcat(&mtx, &mtx, &rot);
     FxSetTrans(&mtx, pos.x, pos.y, pos.z);
-    KartItem_ForwardToCarMovement_8019a6a4(owner->kart, &mtx);
+    CarObject_SetRotation(owner->kart, &mtx);
     KartItem_SetCarVelocityVec3(owner->kart, &vel);
     return true;
 }
@@ -311,7 +313,7 @@ void nsCarBodyDamage::clTornadoDamage::Work() {
     if (axis.y < 0.0f) {
         axis.y = 0.0f;
     }
-    KartItem_ForwardToCarMovement_8019a4e0(owner->kart, &mtx);
+    CarObject_SetMatrix(owner->kart, &mtx);
 }
 
 /* 0x80055558 */
@@ -365,7 +367,7 @@ bool nsCarBodyDamage::clFlyDamage::Tick() {
         FxSetTrans(&mtx, pos.x, pos.y, pos.z);
         vel.y += -1.0f;
         timer--;
-        KartItem_ForwardToCarMovement_8019a4e0(owner->kart, &mtx);
+        CarObject_SetMatrix(owner->kart, &mtx);
     }
     if (vel.y < 0.0f) {
         bool landed = owner->IsLanded();
@@ -416,7 +418,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Work() {
     FxRotateY(&mtx, &mtx, 0.20943952f);
     FxSetTrans(&mtx, ctr.x, ctr.y, ctr.z);
     timer--;
-    KartItem_ForwardToCarMovement_8019a4e0(owner->kart, &mtx);
+    CarObject_SetMatrix(owner->kart, &mtx);
 }
 
 /* 0x80054B74 */
@@ -562,7 +564,7 @@ static inline void ArmAxisNormalize(C7Vec* v) {
 /* fakematch (register allocation): the copy of `src` and the cross product share one inline, the
  * copied components are locals declared z,y,x after the results, and the vectors arrive as PlainVec
  * pointers (a pointer of another type keeps tx/ty/tz from being forwarded into the stores).
- * natural: C7Vec axis = up; Cross(&axis, &v);  (a = b x a, as fn_8019E9C0 in carobject.cpp)
+ * natural: C7Vec axis = up; Cross(&axis, &v);  (a = b x a, as Car_Vec3CrossInPlace in carobject.cpp)
  * See docs/regalloc_patterns.md section 105. */
 struct PlainVec { float x,y,z; };
 static inline void ArmCrossCopy(PlainVec* out, const PlainVec* o, const PlainVec* src) {

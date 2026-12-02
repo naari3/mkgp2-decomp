@@ -190,7 +190,7 @@ const char *lbl_806CF810[2] = {
     (const char *)&lbl_80363CA4, 0
 };
 /* decl: unsigned char */
-void *CSSceneGetTitle_8014ADB4_data_806CF818[2] = {
+void *clCSSceneAccolade_data_806CF818[2] = {
     (void *)&lbl_80363C90,
     (void *)&sdata_806CF750_data_8048F0F0
 };

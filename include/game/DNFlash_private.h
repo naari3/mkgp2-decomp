@@ -9,7 +9,7 @@
  * player's row and column, and a burst plays when the player drives through
  * one of four trigger boxes in the right direction. The TU owns .rodata
  * 0x803D0390..0x803D08A8, addressed off one hoisted base. The trigger box
- * bounds are dynamically initialized (fn_80228D64 is the static
+ * bounds are dynamically initialized (__sinit_clDNFlash_cpp is the static
  * initializer, Max<float> / Min<float> follow it).
  */
 
@@ -96,10 +96,10 @@ void __assert(const char *file, int line, const char *cond);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
 void *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
-void fn_80182954(HSD_JObj *jobj, int on);
+void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
 float (*Object_GetJObjLocalMatrix(clNormal3D *m))[4];
 void Object_DtorWithGXSync(clNormal3D *m, int flag);
-void Object_SetColorAlphaOnly(clNormal3D *m, int idx, float alpha);
+void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
 const float *KartDriver_GetKartRootMtx(KartRender *k);

@@ -3,12 +3,13 @@
 /*
  * Continue (insert coin) flow scene @ 0x8024D764..0x8024E338.
  *
- * ContinueScene derives from FlowScene (vtable ContinueScene_vtable_804EF000). CoinCounter
+ * ContinueScene derives from FlowScene (__vt__9clCGameKP __vt__16clRsContinueTask). CoinCounter
  * (0x10 bytes) is defined first so CW auto-inlines its methods into the
  * scene; its out-of-line copies are the functions at the end of the range.
  */
 
 #include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
 
 struct CoinWindow {
     int state;
@@ -66,13 +67,14 @@ extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
 extern int g_roundIndex;
-extern char g_playerData[];
+extern PlayerData g_playerData;
 extern const char lbl_806DC020[4];
 extern const char lbl_803F0848[];
 extern const char ContinueScene_rodata_803F0860[];
 extern const char lbl_803EFEA0[];
 extern const char *lbl_806D0970[2];
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern const float lbl_806DC024;
 extern const float lbl_806DC028;
 extern const float lbl_806DC02C;
@@ -83,33 +85,33 @@ extern const float lbl_806DC00C;
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
-void fn_801D9F88(CoinWindow *p, int flag);
-void fn_801D9A2C(CoinWindow *p);
-void fn_801D9B70(CoinWindow *p, bool on);
-void fn_801D8DF8(CoinWindow *p, const char *text, int line);
-void fn_801D919C(CoinWindow *p);
-void fn_801D92D0(CoinWindow *p, MsgParam *param);
-void fn_8023CFE0(CoinPrompt *p, int flag);
-void fn_8023CEB4(CoinPrompt *p);
-void fn_8023CD3C(CoinPrompt *p, float a, float b);
-void fn_8023CCF8(CoinPrompt *p, float a, float b);
-void fn_8023CD24(CoinPrompt *p, float a, float b);
-void fn_8023CCCC(CoinPrompt *p, float a, float b);
-void fn_80232284(ItemMsgWnd *wnd, float t);
-void fn_801618CC(CoinPopupDetail *p, int a, int b);
-void fn_80161F28(CoinPopupDetail *p, int flag);
-void fn_80161888(CoinPopupDetail *p);
-void fn_8020A7CC(FlowFaderI *f, int a, int b, int c);
+void FlowPanel_Destroy(CoinWindow *p, int flag);
+void FlowPanel_Draw(CoinWindow *p);
+void FlowPanel_Update(CoinWindow *p, bool on);
+void FlowPanel_SetText(CoinWindow *p, const char *text, int line);
+void FlowPanel_Close(CoinWindow *p);
+void FlowPanel_Open(CoinWindow *p, MsgParam *param);
+void SpritePairOwner_dtor(CoinPrompt *p, int flag);
+void SpritePairOwner_Reset(CoinPrompt *p);
+void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
+void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
+void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
+void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
+void ChoicePanel_Close(CoinPopupDetail *p);
+void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
-void fn_8020AAD4(ItemDisplay *d);
-void fn_801FE27C(int t);
+void ItemDisplay_Hide(ItemDisplay *d);
+void UiSE_CountdownTick(int t);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);
-RoundResult *fn_8024F588(void);
+RoundResult *RoundResult_GetInstance(void);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
-unsigned char fn_801D5C88(void *data, int cc);
-unsigned char fn_801D5B8C(void *data, int cc, int cup, int mode);
+unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
+unsigned char PlayerData_HasReachedRound(void *data, int cc, int cup, int mode);
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {

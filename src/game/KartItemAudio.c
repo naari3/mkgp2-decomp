@@ -10,7 +10,7 @@
  * ((self->channel & 0xF) << 27) | <seBase> (clrlslwi + ori in the target).
  *
  * If self->playerType == 0 and self->mtx != NULL, every played SE is
- * followed by a positional update (fn_8016C288) using the translation
+ * followed by a positional update (SoundMgr_SetPos) using the translation
  * column of the 3x4 matrix at self->mtx ([3], [7], [11]). The Vec3 is
  * initialized from the shared zero vector KartItemAudio_PlaySEByItemId_rodata_802EDD24 and then overwritten
  * component-wise (the dead struct copy is emitted by CW and kept).
@@ -28,8 +28,8 @@
 extern int ItemAlias_DestToSource(unsigned int itemDestId, void *aliasOut);
 extern int SoundMgr_PlaySE(int soundId);
 extern void KartItemAudio_PlaySEByItemId(); /* 0x8005982C: play the item's main SE */
-extern void fn_8016C288();                  /* positional SE update (id, Vec3 *pos) */
-extern void fn_8016C394();                  /* stop SE by id */
+extern void SoundMgr_SetPos();                  /* positional SE update (id, Vec3 *pos) */
+extern void SoundMgr_Stop();                  /* stop SE by id */
 extern void fn_8016C488();                  /* global SE stop (mode) */
 extern void fn_8016C4CC();                  /* global SE stop / reset (mode) */
 
@@ -53,7 +53,7 @@ extern const Vec3 KartItemAudio_PlaySEByItemId_rodata_802EDD24;
             pos.x = mtx[3];                                 \
             pos.y = mtx[7];                                 \
             pos.z = mtx[11];                                \
-            fn_8016C288(KIA_SE_ID(self, base), &pos);       \
+            SoundMgr_SetPos(KIA_SE_ID(self, base), &pos);       \
         }                                                   \
     }
 
@@ -84,7 +84,7 @@ void KartItemAudio_StopSEByItemId(KartItemAudio *self, int itemId) {
         break;
     case 0x21:
         if (self->playerType == 1) {
-            fn_8016C394(KIA_SE_ID(self, 0xC5));
+            SoundMgr_Stop(KIA_SE_ID(self, 0xC5));
         }
         break;
     case 0x3C:
@@ -98,10 +98,10 @@ void KartItemAudio_StopSEByItemId(KartItemAudio *self, int itemId) {
     case 0x2D:
     case 0x46:
     case 0x5D:
-        fn_8016C394(KIA_SE_ID(self, 0x8A));
+        SoundMgr_Stop(KIA_SE_ID(self, 0x8A));
         break;
     case 0x98:
-        fn_8016C394(KIA_SE_ID(self, 0xCF));
+        SoundMgr_Stop(KIA_SE_ID(self, 0xCF));
         break;
     }
 }

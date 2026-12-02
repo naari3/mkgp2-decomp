@@ -2,7 +2,7 @@ typedef unsigned char u8;
 
 typedef struct JyugemuReverseFlag {
     void *jobj;
-    int field_4;
+    int pad_4;
     u8 state;
     u8 pad_9[3];
     int timer;

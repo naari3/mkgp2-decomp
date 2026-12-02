@@ -5,10 +5,12 @@
  * static particle effects on marker joints. Every member function is defined
  * inline, so the constructors and the virtual methods are emitted as weak
  * copies after the factory, in the order the compiler first needs them; the
- * vtables, typeinfo and RTTI names fall out in the same order.
- * YIState::Update is a member template so it is instantiated last, as in the
- * target. It is the only function that does not match yet: the quad tests
- * get a different float register assignment (TU kept NonMatching for that).
+ * vtables, __RTTI__12clGameSingle and RTTI names fall out in the same order.
+ * Built with `-sym on` like the original: the inline functions that come
+ * from headers (YIState::Update in YIState.h, the course classes' weak
+ * members) go to their header's .text after this file's, while the exception
+ * table keeps generation order. PartsNode's constructor and Append are
+ * defined here, so they stay in this file's .text.
  * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
@@ -33,26 +35,26 @@ void __assert(const char *, int, const char *);
 void HSD_JObjSetupMatrixSub(JObj *);
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
 void DrawEffect_SetFlagsByte(DrawEffect *, unsigned char);
-void fn_8016B248(void *desc);
-void fn_8016B178(int mode);
-void fn_8016B160(float v);
-void fn_8016B148(float v);
-void fn_8016B0F0(unsigned char r, unsigned char g, unsigned char b);
-void fn_8016B190(void);
-void fn_8016B0A0(void);
-void fn_8016B0C4(void);
+void SceneFog_Create(void *desc);
+void SceneFog_SetType(int mode);
+void SceneFog_SetStart(float v);
+void SceneFog_SetEnd(float v);
+void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b);
+void SceneFog_Release(void);
+void SceneFog_Disable(void);
+void SceneFog_Apply(void);
 unsigned char SoundMgr_PlaySE(int id);
-unsigned char fn_8016C360(int id);
-unsigned char fn_8016C394(int id);
+unsigned char SoundMgr_IsActive(int id);
+unsigned char SoundMgr_Stop(int id);
 unsigned char fn_8016C3C8(int id, int mode);
-void fn_8016C1B0(int id, int vol);
-void fn_8016C168(int id, int pan);
-void fn_8016C1F8(int id, float vol);
+void SoundMgr_SetVolume(int id, int vol);
+void SoundMgr_SetPan(int id, int pan);
+void SoundMgr_SetVolumeScale(int id, float vol);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, struct Vec3f *pos);
 void fn_80193134(unsigned char on);
-void fn_80182E18(JObj *joint, float u, float v);
+void JObjTranslateDObjs(JObj *joint, float u, float v);
 float LUT_Sin12Bit(float);
 void HSD_JObjSetMtxDirtySub(JObj *);
 extern const float lbl_80495994[];
@@ -555,6 +557,26 @@ inline clMapEffectWCC::clMapEffectWCC(JObj *root, int arg) {
     }
 }
 
+inline PartsNode::PartsNode(int kind, int prio, clMapEffectParts *parts) {
+    this->kind = kind;
+    this->prio = prio;
+    this->parts = parts;
+    done = 0;
+    next = 0;
+}
+
+inline int PartsNode::Append(int kind, int prio, clMapEffectParts *parts) {
+    if (parts) {
+        if (next) {
+            next->Append(kind, prio, parts);
+        } else {
+            next = new PartsNode(kind, prio, parts);
+        }
+        return 1;
+    }
+    return 0;
+}
+
 inline int PartsList::Add(int kind, int prio, clMapEffectParts *parts) {
     if (!parts) {
         return 0;
@@ -588,11 +610,11 @@ inline clMapEffectDN::clMapEffectDN(JObj *root, int arg) {
             parts->Add(0, 0, new clReverbCtrl(lbl_803719BC, 1));
         }
     }
-    fn_8016B248(0);
-    fn_8016B178(2);
-    fn_8016B160(1000.0f);
-    fn_8016B148(15000.0f);
-    fn_8016B0F0(0xB9, 0xFF, 0xFF);
+    SceneFog_Create(0);
+    SceneFog_SetType(2);
+    SceneFog_SetStart(1000.0f);
+    SceneFog_SetEnd(15000.0f);
+    SceneFog_SetColor(0xB9, 0xFF, 0xFF);
 }
 
 inline clMapEffectYI::clMapEffectYI(JObj *root, int arg) {
@@ -696,11 +718,11 @@ inline clMapEffectKP::clMapEffectKP(JObj *root, int arg) {
             DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j));
         }
     }
-    fn_8016B248(0);
-    fn_8016B178(0);
-    fn_8016B160(65535.0f);
-    fn_8016B148(65535.0f);
-    fn_8016B0F0(0xFF, 0x7F, 0);
+    SceneFog_Create(0);
+    SceneFog_SetType(0);
+    SceneFog_SetStart(65535.0f);
+    SceneFog_SetEnd(65535.0f);
+    SceneFog_SetColor(0xFF, 0x7F, 0);
     x0c = 0.0f;
 }
 
@@ -774,25 +796,25 @@ inline clMapEffectDK::clMapEffectDK(JObj *root, int arg) {
     }
     switch (g_courseVariantIdx) {
     case 0:
-        fn_8016B248(0);
-        fn_8016B178(2);
-        fn_8016B160(0.0f);
-        fn_8016B148(10000.0f);
-        fn_8016B0F0(0xC0, 0xC0, 0xC0);
+        SceneFog_Create(0);
+        SceneFog_SetType(2);
+        SceneFog_SetStart(0.0f);
+        SceneFog_SetEnd(10000.0f);
+        SceneFog_SetColor(0xC0, 0xC0, 0xC0);
         break;
     case 1:
-        fn_8016B248(0);
-        fn_8016B178(2);
-        fn_8016B160(0.0f);
-        fn_8016B148(3000.0f);
-        fn_8016B0F0(0xC0, 0xC0, 0xC0);
+        SceneFog_Create(0);
+        SceneFog_SetType(2);
+        SceneFog_SetStart(0.0f);
+        SceneFog_SetEnd(3000.0f);
+        SceneFog_SetColor(0xC0, 0xC0, 0xC0);
         break;
     case 2:
-        fn_8016B248(0);
-        fn_8016B178(2);
-        fn_8016B160(0.0f);
-        fn_8016B148(10000.0f);
-        fn_8016B0F0(0xC0, 0xC0, 0xC0);
+        SceneFog_Create(0);
+        SceneFog_SetType(2);
+        SceneFog_SetStart(0.0f);
+        SceneFog_SetEnd(10000.0f);
+        SceneFog_SetColor(0xC0, 0xC0, 0xC0);
         break;
     }
     JObj *j;
@@ -859,7 +881,7 @@ inline clMapEffectMR::~clMapEffectMR() {
         delete parts;
     }
     if (done) {
-        fn_8016C394(0x24);
+        SoundMgr_Stop(0x24);
     }
 }
 
@@ -922,9 +944,9 @@ inline void PartsList::Draw(int mask) {
 inline void PartsNode::Draw(int mask) {
     if (done && (prio & mask)) {
         if (prio & 0x20) {
-            fn_8016B0A0();
+            SceneFog_Disable();
             parts->Draw();
-            fn_8016B0C4();
+            SceneFog_Apply();
         } else {
             parts->Draw();
         }
@@ -939,9 +961,9 @@ inline clMapEffectDK::~clMapEffectDK() {
     if (parts) {
         delete parts;
     }
-    fn_8016B190();
-    if (fn_8016C360(0x2C)) {
-        fn_8016C394(0x2C);
+    SceneFog_Release();
+    if (SoundMgr_IsActive(0x2C)) {
+        SoundMgr_Stop(0x2C);
     }
 }
 
@@ -951,7 +973,7 @@ inline void clMapEffectDK::Update() {
     }
     if (x08 > 0) {
         x08--;
-    } else if (!fn_8016C360(0x27)) {
+    } else if (!SoundMgr_IsActive(0x27)) {
         unsigned char vol;
         int pan;
 
@@ -959,8 +981,8 @@ inline void clMapEffectDK::Update() {
         vol = (int)(64.0f * lbl_80495994[x0c]) + 64;
         pan = (int)(127.0f * lbl_80495A94[x10]);
         SoundMgr_PlaySE(0x27);
-        fn_8016C1B0(0x27, vol);
-        fn_8016C168(0x27, pan);
+        SoundMgr_SetVolume(0x27, vol);
+        SoundMgr_SetPan(0x27, pan);
         if (++x0c >= 0x40) {
             x0c = 0;
         }
@@ -989,11 +1011,11 @@ inline clMapEffectWC::~clMapEffectWC() {
     if (parts) {
         delete parts;
     }
-    if (fn_8016C360(0x2E)) {
-        fn_8016C394(0x2E);
+    if (SoundMgr_IsActive(0x2E)) {
+        SoundMgr_Stop(0x2E);
     }
-    if (fn_8016C360(0x2F)) {
-        fn_8016C394(0x2F);
+    if (SoundMgr_IsActive(0x2F)) {
+        SoundMgr_Stop(0x2F);
     }
 }
 
@@ -1009,7 +1031,7 @@ inline void clMapEffectWC::Update() {
         if (!IsRaceStarted()) {
             done = SoundMgr_PlaySE(0x2E);
         }
-    } else if (IsRaceStarted() && fn_8016C360(0x2E)) {
+    } else if (IsRaceStarted() && SoundMgr_IsActive(0x2E)) {
         fn_8016C3C8(0x2E, 2);
         done = 0;
     }
@@ -1025,11 +1047,11 @@ inline clMapEffectPC::~clMapEffectPC() {
     if (parts) {
         delete parts;
     }
-    if (fn_8016C360(0x31)) {
-        fn_8016C394(0x31);
+    if (SoundMgr_IsActive(0x31)) {
+        SoundMgr_Stop(0x31);
     }
-    if (fn_8016C360(0x32)) {
-        fn_8016C394(0x32);
+    if (SoundMgr_IsActive(0x32)) {
+        SoundMgr_Stop(0x32);
     }
 }
 
@@ -1045,11 +1067,11 @@ inline void clMapEffectPC::Update() {
     }
     if (ctx) {
         if (ctx->mode == 0) {
-            if (!fn_8016C360(0x32)) {
+            if (!SoundMgr_IsActive(0x32)) {
                 SoundMgr_PlaySE(0x32);
             }
-        } else if (fn_8016C360(0x32) == 1) {
-            fn_8016C394(0x32);
+        } else if (SoundMgr_IsActive(0x32) == 1) {
+            SoundMgr_Stop(0x32);
         }
     }
     if (parts) {
@@ -1104,12 +1126,12 @@ inline clMapEffectKP::~clMapEffectKP() {
     if (zone) {
         delete zone;
     }
-    fn_8016B190();
+    SceneFog_Release();
     if (x18) {
-        fn_8016C394(0x33);
+        SoundMgr_Stop(0x33);
     }
     if (x2c) {
-        fn_8016C394(0x36);
+        SoundMgr_Stop(0x36);
     }
 }
 
@@ -1159,21 +1181,21 @@ inline void clMapEffectKP::Update() {
         }
         x0c = x0c < 0.0f ? 0.0f : (x0c > 1.0f ? 1.0f : x0c);
         if (x0c > 0.0f) {
-            fn_8016B178(2);
+            SceneFog_SetType(2);
         } else {
-            fn_8016B178(0);
+            SceneFog_SetType(0);
         }
-        fn_8016B160(3000.0f - 2900.0f * x0c);
-        fn_8016B148(10000.0f - 3000.0f * x0c);
+        SceneFog_SetStart(3000.0f - 2900.0f * x0c);
+        SceneFog_SetEnd(10000.0f - 3000.0f * x0c);
         if (x0c > 0.0f) {
             int vol = (int)(127.0f * x0c);
 
             if (!x18) {
                 x18 = SoundMgr_PlaySE(0x33);
             }
-            fn_8016C1B0(0x33, vol);
+            SoundMgr_SetVolume(0x33, vol);
         } else if (x18) {
-            fn_8016C394(0x33);
+            SoundMgr_Stop(0x33);
             x18 = 0;
         }
     }
@@ -1217,7 +1239,7 @@ inline void clMapEffectRB::Update() {
         if (!IsRaceStarted()) {
             done = SoundMgr_PlaySE(0x39);
         }
-    } else if (IsRaceStarted() && fn_8016C360(0x39)) {
+    } else if (IsRaceStarted() && SoundMgr_IsActive(0x39)) {
         fn_8016C3C8(0x39, 2);
         done = 0;
     }
@@ -1277,15 +1299,15 @@ inline void clReverbCtrl::Draw() {
 }
 
 inline clMapEffectDN::~clMapEffectDN() {
-    fn_8016B190();
+    SceneFog_Release();
     if (parts) {
         delete parts;
     }
     if (done == 1) {
-        done = fn_8016C394(0x42);
+        done = SoundMgr_Stop(0x42);
     }
-    if (fn_8016C360(0x3C) == 1) {
-        fn_8016C394(0x3C);
+    if (SoundMgr_IsActive(0x3C) == 1) {
+        SoundMgr_Stop(0x3C);
     }
 }
 
@@ -1296,7 +1318,7 @@ inline void clMapEffectDN::Update() {
     if (!IsRaceStarted()) {
         if (!done) {
             SoundMgr_PlaySE(0x42);
-            fn_8016C1F8(0x42, 0.7300000190734863f);
+            SoundMgr_SetVolumeScale(0x42, 0.7300000190734863f);
             done = 1;
         }
     } else if (done == 1) {
@@ -1323,7 +1345,7 @@ inline void clMoveTex::Update() {
 
     for (i = 0; i < count; i++) {
         if (joints[i]) {
-            fn_80182E18(joints[i], table[i].u, table[i].v);
+            JObjTranslateDObjs(joints[i], table[i].u, table[i].v);
         }
     }
 }
@@ -1332,8 +1354,8 @@ inline clMapEffectWCC::~clMapEffectWCC() {
     if (parts) {
         delete parts;
     }
-    if (fn_8016C360(0x2F)) {
-        fn_8016C394(0x2F);
+    if (SoundMgr_IsActive(0x2F)) {
+        SoundMgr_Stop(0x2F);
     }
 }
 
@@ -1359,7 +1381,7 @@ inline void clMapEffectWCC::Draw(int mask) {
 
 inline clMapEffectKPC::~clMapEffectKPC() {
     if (done) {
-        fn_8016C394(0x36);
+        SoundMgr_Stop(0x36);
     }
 }
 
@@ -1379,8 +1401,8 @@ inline void clMapEffectKPC::Draw(int mask) {
 }
 
 inline clMapEffectPCC::~clMapEffectPCC() {
-    if (fn_8016C360(0x32)) {
-        fn_8016C394(0x32);
+    if (SoundMgr_IsActive(0x32)) {
+        SoundMgr_Stop(0x32);
     }
 }
 
@@ -1399,9 +1421,9 @@ inline void clMapEffectPCC::Draw(int mask) {
 }
 
 inline clMapEffectDKC::~clMapEffectDKC() {
-    fn_8016B190();
+    SceneFog_Release();
     if (done) {
-        fn_8016C394(0x2C);
+        SoundMgr_Stop(0x2C);
     }
 }
 
@@ -1409,7 +1431,7 @@ inline void clMapEffectDKC::Update() {
     if (!IsRaceStarted()) {
         if (wait > 0) {
             wait--;
-        } else if (!fn_8016C360(0x27)) {
+        } else if (!SoundMgr_IsActive(0x27)) {
             unsigned char vol;
             int pan;
 
@@ -1417,8 +1439,8 @@ inline void clMapEffectDKC::Update() {
             vol = (int)(64.0f * lbl_80495994[volIdx]) + 64;
             pan = (int)(127.0f * lbl_80495A94[panIdx]);
             SoundMgr_PlaySE(0x27);
-            fn_8016C1B0(0x27, vol);
-            fn_8016C168(0x27, pan);
+            SoundMgr_SetVolume(0x27, vol);
+            SoundMgr_SetPan(0x27, pan);
             if (++volIdx >= 0x40) {
                 volIdx = 0;
             }
@@ -1436,32 +1458,9 @@ inline void clMapEffectDKC::Update() {
 }
 
 
-static inline float QuadCross(float edgeX, float posZ, float edgeZ, float posX) {
-    return edgeX * posZ - edgeZ * posX;
-}
-
-static inline unsigned char InQuad(const float *q, const Vec3f *p) {
-    float z0, x3, z3, x2, z2, pz, px, x1, z1, x0;
-    x0 = q[0]; px = p->x; z0 = q[1]; z1 = q[3]; x1 = q[2]; pz = p->z;
-    if ((QuadCross(x1 - x0, pz - z0, z1 - z0, px - x0) <= 0.0f) == 0) {
-        return 0;
-    }
-    z2 = q[5]; x2 = q[4];
-    if ((QuadCross(x2 - x1, pz - z1, z2 - z1, px - x1) <= 0.0f) == 0) {
-        return 0;
-    }
-    z3 = q[7]; x3 = q[6];
-    if ((QuadCross(x3 - x2, pz - z2, z3 - z2, px - x2) <= 0.0f) == 0) {
-        return 0;
-    }
-    if ((QuadCross(x0 - x3, pz - z3, z0 - z3, px - x3) <= 0.0f) == 0) {
-        return 0;
-    }
-    return 1;
-}
 
 
-extern "C" clMapEffect *fn_801752C0(JObj *root, int arg) {
+extern "C" clMapEffect *clMapEffect_CreateForCup(JObj *root, int arg) {
     if (!root) {
         return 0;
     }
@@ -1503,85 +1502,7 @@ extern "C" clMapEffect *fn_801752C0(JObj *root, int arg) {
 inline void clMapEffectDKC::Draw(int mask) {
 }
 
-extern "C" const float lbl_806D8E90;
 
-template <int N>
-inline void YIState::UpdateT() {
-    Vec3f pos;
 
-    if (!IsRaceStarted()) {
-        if (!a) {
-            SoundMgr_PlaySE(0x3E);
-            a = 1;
-            x04 = 1.0f;
-        }
-    } else if (a == 1) {
-        x04 -= 0.003000000026077032f;
-        fn_8016C1F8(0x3E, x04);
-        if (x04 <= 0.0f) {
-            a = 0;
-            fn_8016C394(0x3E);
-        }
-    }
-    CObj_LoadProjMatrix(GetCourseScene3D(), &pos);
-    if (!g_longRoundFlag) {
-        if (InQuad((const float *)lbl_80370C78, &pos) == 1) {
-            if (++x20 >= 0x78) {
-                x20 = 0;
-            }
-            if (x20 == 0x1A) {
-                SoundMgr_PlaySE(0x3B);
-            }
-        }
-    } else {
-        if (InQuad((const float *)lbl_80370CB8, &pos) == 1) {
-            if (!c) {
-                SoundMgr_PlaySE(0x40);
-                c = 1;
-            } else if (x14 < 1.0f) {
-                x14 += lbl_806D8E90;
-                if (x14 >= 1.0f) {
-                    x14 = 1.0f;
-                }
-                fn_8016C1F8(0x40, x14);
-            }
-        } else if (c == 1) {
-            x14 -= 0.003000000026077032f;
-            fn_8016C1F8(0x40, x14);
-            if (x14 <= 0.0f) {
-                c = 0;
-                fn_8016C394(0x40);
-            }
-        }
-        if (InQuad((const float *)lbl_80370C98, &pos) == 1) {
-            x24++;
-            if (x24 >= 0x168) {
-                fn_8016C394(0x3F);
-                d = 0;
-                x24 = 0;
-            }
-            if (x24 > 0x96) {
-                if (!d) {
-                    SoundMgr_PlaySE(0x3F);
-                    d = 1;
-                    x1c = 1.0f;
-                } else if (x1c < 1.0f) {
-                    x1c += lbl_806D8E90;
-                    if (x1c >= 1.0f) {
-                        x1c = 1.0f;
-                    }
-                    fn_8016C1F8(0x3F, x1c);
-                }
-            }
-        } else if (d == 1) {
-            x1c -= 0.003000000026077032f;
-            fn_8016C1F8(0x3F, x1c);
-            if (x1c <= 0.0f) {
-                d = 0;
-                fn_8016C394(0x3F);
-            }
-        }
-    }
-}
 
 #pragma exceptions reset

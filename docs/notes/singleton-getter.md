@@ -45,5 +45,5 @@ static T* GetInstance() { if (ms_pInstance == 0) return 0; return ms_pInstance; 
 - Other no-op null checks remain rejected.
 
 Precedents written before this rule:
-- `src/game/anon_80211B10.cpp`
+- `src/game/clCGameDN.cpp`
 - `src/game/BtMode_RenderFrame.c`

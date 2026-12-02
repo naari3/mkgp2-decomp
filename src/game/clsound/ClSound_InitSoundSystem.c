@@ -25,7 +25,7 @@ extern void AIInit(void *);
 extern int DVDLoad_WaitIfSamePage(unsigned int);
 extern void DVDLoad_RecordOpStart(unsigned int);
 extern void *memset(void *, int, unsigned long);
-extern void fn_801952EC(void);
+extern void ClStream_Init(void);
 extern void fn_80195214(unsigned char);
 extern void fn_801951FC(unsigned char);
 extern void fn_801951B4(unsigned char);
@@ -123,7 +123,7 @@ void ClSound_InitSoundSystem(void) {
             ClSound_InitSoundSystem_bss_80678378[i].flags = 0;
         }
         ResetStreams(ClSound_ActiveStreams);
-        fn_801952EC();
+        ClStream_Init();
         fn_80195214(lbl_806CFCA1);
         fn_801951FC(lbl_806CFCA2);
         fn_801951B4(lbl_806D16B1);

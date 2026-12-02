@@ -1,4 +1,3 @@
-#include "game/types/arg_order.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* Exact asm_fn implementation for the remaining RivalRun unit members. */
@@ -36,8 +35,8 @@ C_REGION_END
 /* scene camera object (self->scene) */
 struct RRScene {
     virtual void v08();
-    virtual unsigned char BeginDraw(); /* vtable +0x0C */
-    virtual void EndDraw();            /* vtable +0x10 */
+    virtual unsigned char BeginDraw(); /* __vt__9clCGameKP +0x0C */
+    virtual void EndDraw();            /* __vt__9clCGameKP +0x10 */
 };
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
@@ -100,7 +99,7 @@ typedef struct RRRival {
 } RRRival;
 
 typedef struct RivalRunState {
-    void *vtable;         /* 0x00 */
+    void *__vt__9clCGameKP;         /* 0x00 */
     unsigned char pad4[4];
     void *car;            /* 0x08 */
     void *lakitu;         /* 0x0C */
@@ -686,7 +685,8 @@ float RivalRun_RivalAIUpdate_data_806CF620 = 1.0f;
 #pragma force_active reset
 C_REGION_END
 #pragma cplusplus on
-/* Fakematch: an uncalled diagnostic puts the RTTI names "clCGameRB",
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
+ * type check puts the RTTI names "clCGameRB",
  * "clCGame" (.sdata2) and "clJobRunner" here in the pool, ahead of the
  * Lakitu file name; mwld strips the function. */
 clCGameRB *clCGameRB::CheckType(clJobRunner *p) { return dynamic_cast<clCGameRB *>(p); }
@@ -717,9 +717,9 @@ extern void clDrawMan_Buckets_Dispatch(void *);
 extern void clDrawMan_Buckets_Reset(void *);
 extern void clDrawMan_EndFrame_NoOp(void *);
 extern void clItemBoxManager_Draw(void *);
-extern void fn_8016B0C4();
-extern void fn_80253448(void *, unsigned int);
-extern void fn_802535D4(void *);
+extern void SceneFog_Apply();
+extern void HudManager_DrawMasked(void *, unsigned int);
+extern void HudManager_DrawAll(void *);
 extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -747,7 +747,7 @@ void clCGameRB::Draw() {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(self->car, 0);
             Object_RenderJObjIfWithinRange(self->lakitu);
             CourseEnvironment_RenderObjects_Timed(self->environment);
@@ -755,7 +755,7 @@ void clCGameRB::Draw() {
             KartItem_RenderPipelinedWithEffects(self->rival->car, 0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(lbl_806D10D0));
-            fn_80253448(self->hud, lbl_806DC190);
+            HudManager_DrawMasked(self->hud, lbl_806DC190);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(lbl_806D10AC));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(lbl_806D10AC));
@@ -763,11 +763,11 @@ void clCGameRB::Draw() {
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 6);
-            fn_80253448(self->hud, lbl_806DC1B0 | lbl_806DC190);
+            HudManager_DrawMasked(self->hud, lbl_806DC1B0 | lbl_806DC190);
             self->scene->EndDraw();
         }
-        fn_80253448(self->hud, lbl_806DC1B8);
-        fn_802535D4(self->hud);
+        HudManager_DrawMasked(self->hud, lbl_806DC1B8);
+        HudManager_DrawAll(self->hud);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 1);
         HSD_StateInvalidate(0x7F);
     }
@@ -787,14 +787,7 @@ C_REGION_BEGIN
 /* refine if the real prototype matters for header consumers. */
 extern void CObj_ApplyScissor(void *, void *);
 extern void CObj_LoadProjMatrix(void *, void *);
-#ifdef __MWERKS__
 extern void CarObject_ApplyInput(void *car, float steer, float accel, float brake, unsigned char started);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void CarObject_ApplyInput(void *, unsigned char, float, float, float);
-static inline void CarObject_ApplyInput_Reordered(void * a0, float a1, float a2, float a3, unsigned char a4) { CarObject_ApplyInput(a0, a4, a1, a2, a3); }
-#define CarObject_ApplyInput CarObject_ApplyInput_Reordered
-#endif
 extern void CarObject_FrameUpdate(void *car, int flag);
 extern void *CarObject_GetRenderObj(void *car);
 extern void ChallengeGoalCamera_Update(void *, void *, void *);
@@ -833,10 +826,10 @@ static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Up
 extern void clItemBoxManager_Update(void *);
 extern void fn_8016B32C(void *);
 extern void fn_8016C554(int);
-extern void fn_801A1280();
-extern unsigned char fn_80253C40(void *hud);
-extern void fn_80253C74(void *, int, int, int);
-extern void fn_80253FD8(void *hud, float v);
+extern void SprSlot_ClearAll();
+extern unsigned char HudManager_ResultOverlayDone(void *hud);
+extern void HudManager_ShowChallengeResult(void *, int, int, int);
+extern void HudManager_SetSpeed(void *hud, float v);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_lakituStartAnimDone;
@@ -945,25 +938,25 @@ int clCGameRB::Update()
             }
         }
     }
-    fn_801A1280();
-    fn_80253FD8(self->hud, *(float *)&g_raceTimeRemaining);
+    SprSlot_ClearAll();
+    HudManager_SetSpeed(self->hud, *(float *)&g_raceTimeRemaining);
     HUD_FrameUpdate(self->hud);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
     if (self->finished) {
         if (self->resultFrames == 0) {
             if (self->won) {
                 SetCoinCount(*NokoNokoChallenge_GetCoinDivisor());
-                fn_80253C74(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 15);
+                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 15);
                 fn_8016C554(1);
             } else {
                 SetCoinCount(0);
-                fn_80253C74(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
+                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
                 fn_8016C554(0);
             }
             NokoNokoChallenge_SaveResult(self, self->won ? 15 : 0, self->won);
             *(unsigned char *)&g_raceEnded = 1;
             *(unsigned char *)&g_lakituStartAnimDone = 0;
-        } else if (fn_80253C40(self->hud)) {
+        } else if (HudManager_ResultOverlayDone(self->hud)) {
             return NokoNokoChallenge_TransitionToResult(self);
         }
         self->resultFrames++;
@@ -1152,17 +1145,6 @@ typedef struct RRPathRoute {
 } RRPathRoute;
 void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_RivalRun_UpdatePathFollower[8] = {
-    0x39, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_RivalRun_UpdatePathFollower = {
-    (void *)&RivalRun_UpdatePathFollower, 0x0000024C, (void *)extab_RivalRun_UpdatePathFollower
-};
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /*
@@ -1311,6 +1293,7 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
     }
 }
 
+#pragma exceptions on
 void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
     RRVec3 *pts = RR_Routes(pf->lane)[pf->route].pts;
     int count = RR_Routes(pf->lane)[pf->route].count;
@@ -1322,6 +1305,7 @@ void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
     }
     RR_Follow(pf, pts, count - 1, pos, &rel);
 }
+#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_RivalTactic_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1330,14 +1314,7 @@ void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-#ifdef __MWERKS__
 extern unsigned char CarObject_ApplyDriftBoost(void *car, int kind, float amount);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern unsigned char CarObject_ApplyDriftBoost(void *, float, int);
-static inline unsigned char CarObject_ApplyDriftBoost_Reordered(void * a0, int a1, float a2) { return CarObject_ApplyDriftBoost(a0, a2, a1); }
-#define CarObject_ApplyDriftBoost CarObject_ApplyDriftBoost_Reordered
-#endif
 extern void *CarObject_GetRenderObj(void *car);
 extern void *GetRaceContextPtr(void);
 extern unsigned char IsRaceStarted(void);
@@ -1380,17 +1357,6 @@ extern unsigned int lbl_80495994[];
 /* --- forward decls --- */
 void RivalRun_RivalTactics(RRRivalAI *self);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_RivalRun_RivalTactics[8] = {
-    0x10, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_RivalRun_RivalTactics = {
-    (void *)&RivalRun_RivalTactics, 0x000006AC, (void *)extab_RivalRun_RivalTactics
-};
 
 /* --- asm function bodies (.text order = fn address order) --- */
 typedef struct RRRivalInfo {
@@ -1422,7 +1388,11 @@ static inline void RivalRun_CopyVec(RRVec3 *dst, RRVec3 *src) {
     dst->z = src->z;
 }
 
-static inline void RivalRun_SetLane(RRPathFollower *f, int lane) {
+/* The follower comes in untyped: the conversion makes a copy of the pointer,
+ * so a caller that has already read f->lane reads it again here (as the
+ * target does in RivalRun_RivalTactics). */
+static inline void RivalRun_SetLane(void *follower, int lane) {
+    RRPathFollower *f = follower;
     if (lane >= 0 && lane < 3 && f->lane != lane) {
         f->lane = lane;
         f->needsSearch = 1;
@@ -1435,6 +1405,7 @@ static inline float RivalRun_RandF(void) {
     return ((float *)lbl_80495994)[RR_MILLISECONDS() % 64];
 }
 
+#pragma exceptions on
 void RivalRun_RivalTactics(RRRivalAI *self) {
     RRVec3 other;
     RRVec3 me;
@@ -1502,12 +1473,7 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         lane = f->lane;
         if (dist > lbl_806D73AC || dist < lbl_806D73B8) {
             if (self->laneCooldown == 0) {
-                /* fakematch (hand): RivalRun_SetLane(f, 1);
-                 * The natural form shares the lane load above with this test
-                 * (cmpwi r3,1); the target reloads 4(f) here, and the lane
-                 * load temp must stay a frontend CSE temp numbered above f
-                 * (regalloc_patterns §59). */
-                if (*(int *)((char *)f + 4) != 1) { f->lane = 1; f->needsSearch = 1; }
+                RivalRun_SetLane(f, 1);
                 self->laneCooldown = 120;
             }
         } else if (dist > lbl_806D738C) {
@@ -1601,6 +1567,7 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(lbl_806D73C4 * RivalRun_RandF());
     }
 }
+#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_CalcPathDis_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1629,19 +1596,9 @@ extern const float lbl_806D738C;
 /* --- forward decls --- */
 float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const unsigned char extab_RivalRun_CalcPathDistance[8] = {
-    0x41, 0x4A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_RivalRun_CalcPathDistance = {
-    (void *)&RivalRun_CalcPathDistance, 0x000003B4, (void *)extab_RivalRun_CalcPathDistance
-};
 
 /* --- asm function bodies (.text order = fn address order) --- */
+#pragma exceptions on
 float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     RRVec3 *pts = RR_Routes(pf->lane)[pf->route].pts;
     int count = RR_Routes(pf->lane)[pf->route].count;
@@ -1703,6 +1660,7 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     dist -= Vec3_Dot(&rel, &dir);
     return dist;
 }
+#pragma exceptions reset
 
 /* === extracted from auto_RivalRun_Destroy_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1727,7 +1685,7 @@ extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 extern void fn_80124C84(void *, int);
 extern void fn_8016C634(void *, int);
-extern void fn_80208FE4(void *, int);
+extern void CollisionMgr_dtor(void *, int);
 extern void fn_80254134(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -1810,7 +1768,7 @@ clCGameRB::~clCGameRB()
         }
         SetActiveCamera(0, 0);
         g_objCollChecker = 0;
-        fn_80208FE4(self->collision, 1);
+        CollisionMgr_dtor(self->collision, 1);
         delete (RRVirtual *)self->scene;
         LakituStart_Dtor(self->lakitu, 1);
         fn_80124C84(self->goalCamera, 1);
@@ -1908,7 +1866,7 @@ extern unsigned int lbl_806D73D8;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int lbl_8048E144[];
+extern unsigned int __vt__7clCGame[];
 
 /* --- native C++ ctor (same shape as ReverseChallenge_Init / JumpDistanceMode_Init) --- */
 C_REGION_END
@@ -1918,16 +1876,16 @@ void operator delete(void *p);
 
 typedef struct RIVec { float x, y, z; } RIVec;
 struct RIInputManager { char data[0x37C]; RIInputManager(); };
-struct RICamera { char data[0x2C]; RICamera ARGS_ORDER((float a, float b, int w, int h, int target), (int w, int h, int target, float a, float b)); };
+struct RICamera { char data[0x2C]; RICamera (float a, float b, int w, int h, int target); };
 struct RICarObject {
     char data[0x118];
-    RICarObject(int disp, int chara, int cc, int a, int b, int c, int d, int e, float x, float z, float yaw);
+    RICarObject(int disp, int chara, float x, float z, float yaw, int cc, int a, int b, int c, int d, int e);
 };
 static inline int RIGetCC() { return (int)g_ccClass; }
 static inline int RIGetChara() { return (int)g_characterId; }
 struct RIPlayerCar : RICarObject {
     RIPlayerCar(RIVec *pos, int chara, int cc)
-        : RICarObject(GetDisplayBufferIndex(), chara, cc, 0, 1, -1, 0, 0, pos->x, pos->z, GetCourseStartYaw()) {}
+        : RICarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, -1, 0, 0) {}
 };
 struct RIRenderObj { char pad0[0x238]; int x238; };
 struct RIPathManager {
@@ -1968,7 +1926,7 @@ struct RIRival {
 };
 struct RIRivalCar : RICarObject {
     RIRivalCar(RIVec *pos, int cc, int lod)
-        : RICarObject(6, 0, cc, 0, 0, lod, 0, 0, pos->x, pos->z, GetCourseStartYaw()) {}
+        : RICarObject(6, 0, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 0, lod, 0, 0) {}
 };
 struct RILakituStart { char data[0x58]; RILakituStart(const void *data, int arg, float x, float y, float z); };
 struct RIScene3D { char data[0x3084]; RIScene3D(int name); };
@@ -2014,7 +1972,7 @@ clCGameRB::clCGameRB() {
     input = new RIInputManager;
     CourseData_GetOrCreate(6, 0, 0);
     renderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new RICamera ARGS_ORDER((1000.0f, 0.1f, 0x100, 0x100, renderTarget), (0x100, 0x100, renderTarget, 1000.0f, 0.1f));
+    camera = new RICamera (1000.0f, 0.1f, 0x100, 0x100, renderTarget);
     SetActiveCamera(0, camera);
     *(RICamera **)&g_raceCamera = camera;
     ProcessSystemTick(0);

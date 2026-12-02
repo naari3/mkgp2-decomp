@@ -1,5 +1,6 @@
 #ifndef GAME_SCI2CARDRECEIPT_H
 #define GAME_SCI2CARDRECEIPT_H
+#include "game/types/PlayerData.h"
 
 /* Receipt print flow shared by the card session ticks. The out-of-line
  * copies live in Sci2Card_PrintReceipt.c; the session ticks inline them. */
@@ -36,7 +37,7 @@ extern unsigned char lbl_806D1229;
 extern unsigned char lbl_806D122A;
 extern unsigned char lbl_806D122B;
 extern int lbl_806D123C;
-extern signed char g_playerData[];
+extern PlayerData g_playerData;
 
 /* Map the card's failure status to an error code (0 = not determined). */
 static inline void Sci2Card_SetFailCode(void)

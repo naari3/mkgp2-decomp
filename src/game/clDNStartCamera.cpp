@@ -58,9 +58,9 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     hidden = 0;
     cam = new clNormal3D("DNA_cameraman_a.dat", 0);
     flash = new clNormal3D("ef_camflash.dat", 1);
-    fn_80182954(Archive_GetRootJObj(flash), 1);
+    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(flash), 1);
     HSD_JObjSetFlags(Archive_GetRootJObj(flash), 0x200);
-    clNormal3D_SetScale(cam, 0, lbl_806DB4F4, lbl_806DB4F8, lbl_806DB4F4, lbl_806DB4F4);
+    clNormal3D_SetScale(cam, lbl_806DB4F4, 0, lbl_806DB4F8, lbl_806DB4F4, lbl_806DB4F4);
     if (at) {
         Object_SetJObjPositionX(cam, JObjGetTranslationX(at));
         Object_SetJObjPositionY(cam, JObjGetTranslationY(at));
@@ -158,7 +158,7 @@ void clDNStartCamera::Draw() {
             m[0][3] = flashes[i].fp.owner->pos.x;
             m[1][3] = flashes[i].fp.owner->pos.y;
             m[2][3] = flashes[i].fp.owner->pos.z;
-            Object_SetColorAlphaOnly(flash, 0, flashes[i].fp.alpha);
+            Object_SetColorAlphaOnly(flash, flashes[i].fp.alpha, 0);
             ch.PushTransform(m);
         }
     }

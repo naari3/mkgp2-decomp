@@ -52,7 +52,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
             GetSpawnPosition(&self->vel, 0.0f, Rand_RangeFloat(0.6f, 1.0f), 1.3f);
             Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-25.0f, 15.0f));
             Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * (180.0f + Rand_RangeFloat(-15.0f, 15.0f)));
-            Vec3_Scale(&self->vel, &self->vel, Rand_RangeFloat(1.8f, 3.0f));
+            Vec3_Scale(Rand_RangeFloat(1.8f, 3.0f), &self->vel, &self->vel);
             local = self->vel;
             Mtx44_TransformVec3(&self->vel, root, &local);
             Vec3_Subtract_DestFirst(&self->vel, &self->vel, &trans);
@@ -67,7 +67,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
             Vec2_RotateY(&self->vel, &self->vel, yaw);
         }
         self->timers[0] = (signed char)Rand_RangeInt(5, 15);
-        Vec3_Scale(&self->vel, &self->vel, 0.2f);
+        Vec3_Scale(0.2f, &self->vel, &self->vel);
         if (!self->flags[0]) {
             self->param[0] = 3.0f;
         } else {
@@ -76,7 +76,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
         self->state++;
     case 1:
         if (self->timers[0] == 0) {
-            Vec3_Scale(&self->vel, &self->vel, 5.0f);
+            Vec3_Scale(5.0f, &self->vel, &self->vel);
             if (!self->flags[0]) {
                 self->timers[0] = 0;
             } else {
@@ -116,7 +116,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
     self->rot.z = atan2(a.x, a.y);
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(&self->slot, lbl_806D51BC * self->rot.z);
+    VfxSlot_SetRotationZ(lbl_806D51BC * self->rot.z, &self->slot);
     VfxSlot_SetScaleVec3(&self->slot, self->scale, self->scale, self->scale);
     if (self->flags[0]) {
         if (self->driver->visible_238 == 0) {

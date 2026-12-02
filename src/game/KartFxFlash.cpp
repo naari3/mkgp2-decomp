@@ -38,7 +38,7 @@ const float *KartDriver_GetKartRootMtx(void *);
 void Mtx44_GetTranslation_RowMajor(FlashVec3 *, const float *);
 void Vec3_Subtract_DestFirst(FlashVec3 *, const FlashVec3 *, const FlashVec3 *);
 float Vec3_Magnitude_Wrapper(const FlashVec3 *);
-void Vec3_Scale(FlashVec3 *, const FlashVec3 *, float);
+void Vec3_Scale(float, FlashVec3 *, const FlashVec3 *);
 void Vec3_Add_DestFirst(FlashVec3 *, const FlashVec3 *, const FlashVec3 *);
 #ifdef __MWERKS__
 void Mtx44_TransformVec3(FlashVec3 *, const float *, FlashVec3);
@@ -91,10 +91,9 @@ void KartFx_FlashOrbitTick(FlashEffect *effect) {
     FlashVec3 displacement;
     FlashVec3 *camera = &lbl_805DF3D0.position;
     Vec3_Subtract_DestFirst(&displacement, &effect->position, camera);
-    Vec3_Scale(&displacement, &displacement,
-        effect->scale * (lbl_806D5300 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&displacement))));
+    Vec3_Scale(effect->scale * (lbl_806D5300 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&displacement))), &displacement, &displacement);
     Vec3_Add_DestFirst(&effect->position, &effect->position, &displacement);
-    Vec3_Scale(&displacement, &effect->offset, effect->scale);
+    Vec3_Scale(effect->scale, &displacement, &effect->offset);
     Mtx44_TransformVec3(&displacement, lbl_805DF3D0.matrix, displacement);
     Vec3_Subtract_DestFirst(&displacement, &displacement, camera);
     Vec3_Add_DestFirst(&effect->position, &effect->position, &displacement);

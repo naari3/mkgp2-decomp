@@ -3,7 +3,6 @@
  * ~DigitListBase (0x80247B8C); the list template code and the static
  * initializer after it stay in their own units for now. Deferred inlining:
  * functions are defined in reverse address order. */
-#define RACE_DIGITS_OUTLINE
 #include "game/RaceDigitsMatchPrivate.h"
 #include "game/RaceDigitGapPrivate.h"
 #include "game/RaceDigitListPrivate.h"
@@ -16,7 +15,7 @@ public:
     int state, mode;
     float offset, scale;
     VHolder<FlowFaderF> slide;
-    int field30;
+    int lastLap;
     DigitList list;
     DigitOwner main, others[5];
     clRecDisp(int, int);
@@ -67,11 +66,6 @@ const DigitMap RaceDigits_rodata_803EF800 = { { 0, 1, -1, 2, 3, -1, -1, 4, 5, 6 
 int RaceDigits_data_806D0860[1] = { 0 };
 }
 
-DigitListBase::~DigitListBase() { Erase(DigitIter(End()->next),DigitIter(End())); }
-DigitList::~DigitList() {}
-DigitOwner::DigitOwner() : p(0) {}
-DigitOwner::~DigitOwner() throw() { delete p; }
-
 DigitPanel::DigitPanel(int layer_) : layer(layer_),state(-1),variant(0),
     slide(new FlowFaderF(0.0f)),reveal(new FlowFaderI) {
     offset=220.0f; scale=1.0f;
@@ -89,7 +83,7 @@ DigitPanel::DigitPanel(int layer_) : layer(layer_),state(-1),variant(0),
         reveal.p->Set(0,10,20);
     }
     ResCtrl ctrl;
-    fn_80121E10(&ctrl);
+    ResCtrl_Clear(&ctrl);
     ctrl.flag=0; ctrl.x=0.0f; ctrl.y=0.0f; ctrl.z=1.0f;
     ctrl.resId=0xB53;
     for(int i=0;i<10;i++) {
@@ -150,16 +144,16 @@ void DigitPanel::Update() {
     for(int i=1;i<10;i++) {
         float size=scale;
         if(style==2) {
-            if(map.digits[i]>=0) resource=fn_8020A9EC(map.digits[i],number)+0xBE5;
+            if(map.digits[i]>=0) resource=RecTime_GetDigit(map.digits[i],number)+0xBE5;
             else resource=0xBEF;
             if(i>=5) size*=0.7f;
         } else {
-            if(map.digits[i]>=0) resource=fn_8020A9EC(map.digits[i],number)+0xB53;
+            if(map.digits[i]>=0) resource=RecTime_GetDigit(map.digits[i],number)+0xB53;
             else resource=0xB5D;
         }
         float value=tweens[i].Value();
-        fn_8011F804(sprites[i],position.x+lbl_804EE8F0[style][i][0]-value,position.y+lbl_804EE8F0[style][i][1]);
-        fn_8011F744(sprites[i],size,size);
+        SpriteHandle_SetPos(sprites[i],position.x+lbl_804EE8F0[style][i][0]-value,position.y+lbl_804EE8F0[style][i][1]);
+        SpriteHandle_SetScale(sprites[i],size,size);
         SpriteLayer_SetResource(sprites[i],resource);
         SpriteHandle_SetActiveFlag(sprites[i],1);
         SpriteHandle_RecomputeCull(sprites[i]);
@@ -169,7 +163,7 @@ void DigitPanel::Update() {
 #pragma push
 #pragma optimization_level 3
 clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_),
-    offset(220.0f),scale(1.0f),slide(new FlowFaderF(0.0f)),field30(0),main(0) {
+    offset(220.0f),scale(1.0f),slide(new FlowFaderF(0.0f)),lastLap(0),main(0) {
     PreloadResource(0xB53); PreloadResource(0xBD3);
     if(g_gameMode==1) { PreloadResource(0xBE5); PreloadResource(0xBF1); }
     {
@@ -214,7 +208,7 @@ clRecDisp::~clRecDisp() {
     list.Erase(begin, end);
 }
 
-extern "C" clRecDisp *fn_80246B78(int mode, int layer) { return new clRecDisp(mode, layer); }
+extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
 
 static inline float PositionX(const DigitPosition &src) { return src.x; }
 static inline float PositionY(const DigitPosition &src) { return src.y; }
@@ -231,10 +225,10 @@ void clRecDisp::SetLapTime(int lap,float input) {
     if(lap>=g_totalLaps) return;
     if(value<0.0f) value=0.0f;
     if(value>599.999f) value=599.999f;
-    if(field30==lap) {
+    if(lastLap==lap) {
         ((LapNode *)list.first)->value=value;
     } else {
-        field30=lap;
+        lastLap=lap;
         where=(LapNode *)list.first;
         fn_80247C3C(&result,&list,&where,&value);
         if(lap<5 && !others[lap].p) {
@@ -268,9 +262,9 @@ static inline void ShowHudSprites(clRecDisp &hud, int variant) {
         float y;
         y=RaceDigitUpdate_rodata_803EF7C0[variant][renderIndex].y;
         x=RaceDigitUpdate_rodata_803EF7C0[variant][renderIndex].x-hud.offset;
-        fn_8011F744(hud.sprites[renderIndex],hud.scale,hud.scale);
+        SpriteHandle_SetScale(hud.sprites[renderIndex],hud.scale,hud.scale);
         SpriteHandle_SetActiveFlag(hud.sprites[renderIndex],1);
-        fn_8011F804(hud.sprites[renderIndex],x,y);
+        SpriteHandle_SetPos(hud.sprites[renderIndex],x,y);
     }
 }
 void clRecDisp::Update() {
@@ -326,7 +320,7 @@ void clRecDisp::Update() {
         if(total<0.0f) total=0.0f;
         if(total>599.999f) total=599.999f;
         main.p->number=total;
-        fn_80247258(main.p);
+        DigitPanel_Update(main.p);
     }
     node=LapBegin(&list);
     for(int i=0;i<5;i++,LapNext(node)) {
@@ -335,7 +329,7 @@ void clRecDisp::Update() {
             if(value<0.0f) value=0.0f;
             if(value>599.999f) value=599.999f;
             others[i].p->number=value;
-            fn_80247258(others[i].p);
+            DigitPanel_Update(others[i].p);
         }
     }
 }

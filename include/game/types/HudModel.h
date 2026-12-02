@@ -4,7 +4,7 @@
 struct HudModel {
     char data[0x90];
     HudModel(int kart, int flag) {
-        fn_8013CC24(this, kart, flag);
+        __ct__13clCSKartModelFiUc(this, kart, flag);
     }
 };
 

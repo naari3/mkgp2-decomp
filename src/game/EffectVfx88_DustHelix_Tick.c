@@ -79,7 +79,7 @@ void EffectVfx88_DustHelix_Tick(DrawEffect *self)
         Vec rot = self->rot;
         VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
     }
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     if (self->timers[0] != 0) {
         self->timers[0]--;
     }

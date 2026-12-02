@@ -9,11 +9,11 @@
  * Built with -inline deferred, the functions are generated in reverse source
  * order, which is why the source runs Init, Destroy, FrameUpdate, Show. That
  * gives the data order (clCounterInterface's table first) and ~clFloatCounter
- * inlining ~clCounterInterface's body as in the target, but the generated
- * .text order is Show, FrameUpdate, ~ResCtrl, Destroy, ~clFloatCounter, Init,
- * ~clCounterInterface. FAKEMATCH: tools/text_order.json moves
- * ~clFloatCounter after Init (tools/reorder_text.py, docs/matching_rules.md
- * §0 2026-12-01); the bytes of every function are the compiler's.
+ * inlining ~clCounterInterface's body as in the target. The two counters are
+ * in their headers (game/types/clFloatCounter.h, clCounterInterface.h) and
+ * the unit is built with -sym on, so their destructors' .text follows this
+ * file's in that order (generation: Show, FrameUpdate, Destroy,
+ * ~clFloatCounter, Init, ~clCounterInterface).
  */
 #include "game/types/LineTable.h"
 
@@ -30,33 +30,16 @@ extern void MemoryManager_TimedFree(void *p);
 extern void *Alloc(unsigned long size);
 }
 
-class clCounterInterface {
-public:
-    virtual ~clCounterInterface() {}
-    short from;
-    short to;
-    clCounterInterface() : from(0), to(0) {}
-};
-
-extern "C" const float lbl_806D4E90; /* 0.0 */
-
-class clFloatCounter : public clCounterInterface {
-public:
-    float t;
-    float value;
-    float speed;
-    clFloatCounter() : t(lbl_806D4E90), value(lbl_806D4E90), speed(lbl_806D4E90) {}
-    virtual ~clFloatCounter() {}
-};
+#include "game/types/clFloatCounter.h"
 
 /* Sprite draw request (ResCtrl_Init / dtor_80082960). */
 struct ResCtrl {
     ResCtrl();
     ~ResCtrl() {}
     int resId;
-    int field4;
+    int pad_4;
     int mode;
-    int fieldc;
+    int pad_c;
     unsigned char flag;
     unsigned char pad11[3];
     float x;
@@ -146,17 +129,17 @@ extern const float lbl_806D4EDC;
 extern const float lbl_806D4EE0; /* 0.2 */
 
 extern int SoundMgr_PlaySE(int se);
-extern int fn_80231BD4(int set, int character, int alt);
-extern int fn_80231B94(int set);
-extern unsigned char fn_80231B74(int line);
-extern unsigned char fn_80231644(int *outVoice, int *outLine, int *outExtra, int set, int character);
+extern int FaceEffect_GetNameRes(int set, int character, int alt);
+extern int FaceEffect_GetEmblemRes(int set);
+extern unsigned char FaceEffect_IsEmblemId__Fi(int line);
+extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(clFloatCounter *t, int frames, float from, float to);
-float fn_8020A6CC(clFloatCounter *t);
-void fn_80121E10(ResCtrl *c);
-void fn_8011FAFC(ResCtrl *c, int layer);
+void Tween_Set(clFloatCounter *t, int frames, float from, float to);
+float Tween_GetValue(clFloatCounter *t);
+void ResCtrl_Clear(ResCtrl *c);
+void SpriteHandle_DrawOnce(ResCtrl *c, int layer);
 extern void PreloadResource(int id);
-extern void fn_80120A08(int);
+extern void ReleaseResource(int);
 }
 
 extern "C" int HitMessageOverlay_Init(void)
@@ -191,9 +174,9 @@ extern "C" int HitMessageOverlay_Destroy(void)
     HitMessageOverlay_bss_806D1490 = 0;
     HitMessageOverlay_bss_806D148C = 0;
     HitMessageOverlay_bss_806D1478 = 0;
-    fn_80120A08(0xC6C);
-    fn_80120A08(0xC6D);
-    fn_80120A08(0xC6E);
+    ReleaseResource(0xC6C);
+    ReleaseResource(0xC6D);
+    ReleaseResource(0xC6E);
     return 1;
 }
 
@@ -226,7 +209,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     HitMessageOverlay_bss_806D147C++;
     Tween_Tick(HitMessageOverlay_bss_806D148C);
     if (HitMessageOverlay_bss_806D147C == 0xA6) {
-        fn_8020A734(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E90, lbl_806D4E98);
+        Tween_Set(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E90, lbl_806D4E98);
     }
     if (HitMessageOverlay_bss_806D147C == 0xB6) {
         HitMessageOverlay_data_806CF274 = -1;
@@ -244,65 +227,65 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     Tween_Tick(HitMessageOverlay_bss_806D1490);
     HitMessageOverlay_bss_806D1480 = (HitMessageOverlay_bss_806D1480 + 1) % 20;
     if (HitMessageOverlay_bss_806D1480 == 0) {
-        fn_8020A734(HitMessageOverlay_bss_806D1490, 10, lbl_806D4E90, lbl_806D4E94);
+        Tween_Set(HitMessageOverlay_bss_806D1490, 10, lbl_806D4E90, lbl_806D4E94);
     } else if (HitMessageOverlay_bss_806D1480 == 10) {
-        fn_8020A734(HitMessageOverlay_bss_806D1490, 10, lbl_806D4E94, lbl_806D4E90);
+        Tween_Set(HitMessageOverlay_bss_806D1490, 10, lbl_806D4E94, lbl_806D4E90);
     }
 
     if (HitMessageOverlay_data_806CF274 == -1) {
         return 0;
     }
 
-    fn_80121E10(&c);
+    ResCtrl_Clear(&c);
     c.resId = 0xC6E;
     c.tail[0] = 1;
     c.tail[1] = 4;
     c.tail[2] = 1;
-    c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
+    c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
     c.SetScaleXY(lbl_806D4EB4, lbl_806D4EB8);
     c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
-    fn_8011FAFC(&c, 4);
+    SpriteHandle_DrawOnce(&c, 4);
 
     if (HitMessageOverlay_data_806CF278 != -1) {
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.resId = HitMessageOverlay_data_806CF278;
-        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
+        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.SetScaleXY(lbl_806D4EC0, lbl_806D4EC4);
         c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
-        fn_8011FAFC(&c, 4);
+        SpriteHandle_DrawOnce(&c, 4);
     }
 
     if (HitMessageOverlay_bss_806D1494 != -1) {
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.resId = HitMessageOverlay_bss_806D1494;
-        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
+        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.scaleY = c.scaleX = lbl_806D4EC8;
         c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
-        fn_8011FAFC(&c, 4);
+        SpriteHandle_DrawOnce(&c, 4);
     }
 
     if (HitMessageOverlay_data_806CF274 != -1) {
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         off = lbl_806D4E90;
         c.resId = HitMessageOverlay_data_806CF274;
         if (HitMessageOverlay_bss_806D1498 == 1) {
             off = lbl_806D4ECC;
         }
-        c.Show(lbl_806D4EB0, off + (lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C))), lbl_806D4E94);
+        c.Show(lbl_806D4EB0, off + (lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C))), lbl_806D4E94);
         c.SetScale(HitMessageOverlay_FrameUpdate_rodata_80328BC4[HitMessageOverlay_bss_806D1498]);
         c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
-        fn_8011FAFC(&c, 4);
+        SpriteHandle_DrawOnce(&c, 4);
     }
 
     {
-        float blink = fn_8020A6CC(HitMessageOverlay_bss_806D1490);
+        float blink = Tween_GetValue(HitMessageOverlay_bss_806D1490);
         unsigned int col = (unsigned int)(lbl_806D4ED0 * blink) | 0xFFFFFF00;
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.resId = 0xC6C;
-        c.Show(lbl_806D4EB0, lbl_806D4ED4 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
+        c.Show(lbl_806D4EB0, lbl_806D4ED4 + (lbl_806D4EAC - Tween_GetValue(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.SetScale(lbl_806D4EDC * blink + lbl_806D4ED8);
         c.SetColor(col);
-        fn_8011FAFC(&c, 4);
+        SpriteHandle_DrawOnce(&c, 4);
     }
     return 1;
 }
@@ -334,12 +317,12 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
     set = src->lineSet;
     if (g_gameMode == 0) {
         if (set != 6 && g_namCamFlag == 1) {
-            line = fn_80231BD4(set, src->character, 1);
+            line = FaceEffect_GetNameRes(set, src->character, 1);
             HitMessageOverlay_data_806CF278 = voices.lines[set];
-            HitMessageOverlay_bss_806D1494 = fn_80231B94(set);
-            HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1 ? 1 : 0) + 1;
+            HitMessageOverlay_bss_806D1494 = FaceEffect_GetEmblemRes(set);
+            HitMessageOverlay_bss_806D1498 = (FaceEffect_IsEmblemId__Fi(line) == 1 ? 1 : 0) + 1;
         } else {
-            line = fn_80231BD4(6, src->character, 1);
+            line = FaceEffect_GetNameRes(6, src->character, 1);
             HitMessageOverlay_data_806CF278 = -1;
             HitMessageOverlay_bss_806D1494 = -1;
             HitMessageOverlay_bss_806D1498 = 0;
@@ -347,15 +330,15 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
     }
     if (g_gameMode == 2) {
         if (set != 6) {
-            if (fn_80231644(&HitMessageOverlay_data_806CF278, &line, &HitMessageOverlay_bss_806D1494, set, src->character) == 0) {
-                line = fn_80231BD4(6, src->character, 0);
-                HitMessageOverlay_bss_806D1494 = fn_80231B94(src->lineSet);
+            if (FaceEffect_GetSlotRes(&HitMessageOverlay_data_806CF278, &line, &HitMessageOverlay_bss_806D1494, set, src->character) == 0) {
+                line = FaceEffect_GetNameRes(6, src->character, 0);
+                HitMessageOverlay_bss_806D1494 = FaceEffect_GetEmblemRes(src->lineSet);
                 HitMessageOverlay_bss_806D1498 = 0;
             } else {
-                HitMessageOverlay_bss_806D1498 = (fn_80231B74(line) == 1 ? 1 : 0) + 1;
+                HitMessageOverlay_bss_806D1498 = (FaceEffect_IsEmblemId__Fi(line) == 1 ? 1 : 0) + 1;
             }
         } else {
-            line = fn_80231BD4(6, src->character, 1);
+            line = FaceEffect_GetNameRes(6, src->character, 1);
             HitMessageOverlay_data_806CF278 = -1;
             HitMessageOverlay_bss_806D1494 = -1;
             HitMessageOverlay_bss_806D1498 = 0;
@@ -366,8 +349,8 @@ extern "C" int HitMessageOverlay_Show(HitKart *src, HitKart *dst, unsigned char 
     HitMessageOverlay_bss_806D1480 = 0;
     HitMessageOverlay_bss_806D1484 = lbl_806D4E90;
     HitMessageOverlay_bss_806D1488 = lbl_806D4E94;
-    fn_8020A734(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E98, lbl_806D4E90);
-    fn_8020A734(HitMessageOverlay_bss_806D1490, 0xA, lbl_806D4E90, lbl_806D4E94);
+    Tween_Set(HitMessageOverlay_bss_806D148C, 0x10, lbl_806D4E98, lbl_806D4E90);
+    Tween_Set(HitMessageOverlay_bss_806D1490, 0xA, lbl_806D4E90, lbl_806D4E94);
     return 1;
 }
 

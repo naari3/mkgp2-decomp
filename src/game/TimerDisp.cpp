@@ -26,9 +26,9 @@ struct Sprite {
 };
 
 extern "C" {
-void fn_801A0004(Sprite *s);
-void fn_8019FF6C(Sprite *s, int on);
-short *fn_801A0310(Sprite *s, int ch);
+void SpriteAnim_Draw(Sprite *s);
+void SpriteAnim_SetFlag(Sprite *s, int on);
+short *SpriteAnim_FindParam(Sprite *s, int ch);
 void Sprite_SetAnimTime(Sprite *s, float t);
 void SoundMgr_Play(int id);
 }
@@ -62,9 +62,9 @@ void clTimerDisp::Reset() {
 void clTimerDisp::Draw() {
     if (sec >= 0) {
         rings[ring]->prio = prio;
-        fn_801A0004(rings[ring]);
+        SpriteAnim_Draw(rings[ring]);
         digitSpr[digitSet]->prio = prio;
-        fn_801A0004(digitSpr[digitSet]);
+        SpriteAnim_Draw(digitSpr[digitSet]);
     }
 }
 
@@ -158,8 +158,8 @@ clTimerDisp::clTimerDisp() {
     digitSpr[0] = new Sprite(0xA2, 1, 0);
     digitSpr[1] = new Sprite(0xA1, 1, 0);
     digitSpr[2] = new Sprite(0xA0, 1, 0);
-    fn_8019FF6C(rings[1], 1);
-    fn_8019FF6C(rings[3], 1);
+    SpriteAnim_SetFlag(rings[1], 1);
+    SpriteAnim_SetFlag(rings[3], 1);
     rings[0]->SetPos(x, y);
     rings[1]->SetPos(x, y);
     rings[2]->SetPos(x, y);
@@ -173,8 +173,8 @@ clTimerDisp::clTimerDisp() {
     digitSpr[2]->SetPos(x, 8.0f + y);
     digits[2][0] = 0;
     digits[2][1] = 0;
-    digits[0][0] = fn_801A0310(digitSpr[0], 0x1842);
-    digits[0][1] = fn_801A0310(digitSpr[0], 0x1843);
-    digits[1][0] = fn_801A0310(digitSpr[1], 0x1842);
-    digits[2][0] = fn_801A0310(digitSpr[2], 0x184C);
+    digits[0][0] = SpriteAnim_FindParam(digitSpr[0], 0x1842);
+    digits[0][1] = SpriteAnim_FindParam(digitSpr[0], 0x1843);
+    digits[1][0] = SpriteAnim_FindParam(digitSpr[1], 0x1842);
+    digits[2][0] = SpriteAnim_FindParam(digitSpr[2], 0x184C);
 }

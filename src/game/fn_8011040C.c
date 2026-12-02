@@ -3,9 +3,9 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(ItemObject *self, int flag, float a, float b);
+extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
 extern float Vec3_ToYaw(void *v);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
@@ -23,8 +23,8 @@ extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, V
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void Item_BounceOffWall(ItemObject *self, Vec *n, int a, int b, float k1, float k2);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *landed, int flag, float k);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
@@ -54,7 +54,7 @@ void fn_8011040C(ItemObject *self, ItemWorkCommon *sub)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 3.0f, 0.0f, 1.2f);
+            GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -65,7 +65,7 @@ void fn_8011040C(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, 0, 1.0f, 0.0f);
+                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -173,10 +173,10 @@ void fn_8011040C(ItemObject *self, ItemWorkCommon *sub)
         if (self->subStep == 1) {
             if (Item_CheckWallCollision(self, &n, 0)) {
                 wall = n;
-                Item_BounceOffWall(self, &wall, 0xCB, 2, 0.2f, 0.0f);
+                Item_BounceOffWall(0.2f, 0.0f, self, &wall, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
-            if (Item_AdvanceFallingDrop(self, &landed, 0, 4.0f)) {
+            if (Item_AdvanceFallingDrop(self, 4.0f, &landed, 0)) {
                 if (landed != 0) {
                     bvel = self->velocity;
                     bpos = self->position;

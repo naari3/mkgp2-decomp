@@ -30,7 +30,7 @@ float CalcSoundDirection(void *kart, void *path, float *outVolume, int index) {
         return 0.0f;
     }
     entry = PathManager_GetEntrySubStruct(path, index);
-    segment = entry->segment;
+    segment = entry->maxNode;
     if (lbl_806CEEFC != -1 && segment != lbl_806CEEFC && lbl_806CEEF8 > 3) {
         lbl_806CEEF8--;
     }

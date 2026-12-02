@@ -20,12 +20,12 @@ extern int g_countdownPhase;
 extern unsigned char g_raceEnded;
 
 void SoundMgr_PlaySE(int se);
-unsigned char fn_8016C360(int se);
-void fn_8016C394(int se);
-void fn_8020EDB4(FlowSceneList *list, void *task, int mode);
-void *fn_802518EC(int layer, int id);
-void *fn_802512D0(int kind, int layer, int id);
-void *fn_80215784(int kind, int layer, int id);
+unsigned char SoundMgr_IsActive(int se);
+void SoundMgr_Stop(int se);
+void TaskList_Add(FlowSceneList *list, void *task, int mode);
+void *clStartGo_Create(int layer, int id);
+void *clStartNum_Create(int kind, int layer, int id);
+void *clRaceCountNum_Create(int kind, int layer, int id);
 }
 
 #pragma exceptions on
@@ -45,24 +45,24 @@ extern "C" void HUD_FrameUpdate(HudManager *self)
         int id = self->phase + 50;
         if (g_countdownPhase == 0) {
             list = self->list.p;
-            fn_8020EDB4(list, fn_802518EC(4, id), 0);
+            TaskList_Add(list, clStartGo_Create(4, id), 0);
         } else {
             list = self->list.p;
-            fn_8020EDB4(list, fn_802512D0(self->phase, 4, id), 0);
+            TaskList_Add(list, clStartNum_Create(self->phase, 4, id), 0);
         }
         self->phase--;
     }
 
     if (self->parts[HUD_PART_TIMER] != 0) {
-        next = self->field08 + 1;
-        if (self->field70 <= next && next > 1.0f) {
+        next = self->warnSecond + 1;
+        if (self->timeLeft <= next && next > 1.0f) {
             if (!g_raceEnded) {
                 list = self->list.p;
-                fn_8020EDB4(list, fn_80215784(self->field08, 4, self->field08 + 60), 0);
-                self->field08--;
+                TaskList_Add(list, clRaceCountNum_Create(self->warnSecond, 4, self->warnSecond + 60), 0);
+                self->warnSecond--;
             }
-            if (fn_8016C360(3) == 1) {
-                fn_8016C394(3);
+            if (SoundMgr_IsActive(3) == 1) {
+                SoundMgr_Stop(3);
             }
             SoundMgr_PlaySE(3);
         }

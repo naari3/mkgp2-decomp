@@ -2,7 +2,7 @@
  * 3D preview models drawn through the orthographic camera into the shared
  * render target, plus eight per-layer lists of them.
  *
- * The vtables (clCSModelInterface_vtable_8048EAE8 base, PreviewModel_data_8048EB04 model) stay in data, so the
+ * The vtables (__vt__18clCSModelInterface base, __vt__9clCSModel model) stay in data, so the
  * vptr stores and the virtual Render call are spelled out by hand.
  *
  * The base dtor (dtor_8013DCBC) is written as a plain deleting-dtor
@@ -24,8 +24,8 @@ struct Normal3D {
 };
 
 extern "C" {
-extern char clCSModelInterface_vtable_8048EAE8[];
-extern char PreviewModel_data_8048EB04[];
+extern char __vt__18clCSModelInterface[];
+extern char __vt__9clCSModel[];
 extern void *Alloc(unsigned long size);
 extern void MemoryManager_TimedFree(void *p);
 extern void Object_SetColorRGBA(Normal3D *obj, int, float r, float g, float b, float a);
@@ -38,18 +38,18 @@ extern void Object_RenderJObjTree(Normal3D *obj, int flags);
 extern int clNormal3D_Exec(Normal3D *obj);
 extern int clNormal3D_SetScale(Normal3D *obj, int, float, float, float, float);
 extern void clNormal3D_SetFlags(Normal3D *obj, unsigned int set, unsigned int clear);
-extern void *fn_8013BC98(void);
-extern void fn_8013BB1C(void *cam, float x, float y);
-extern unsigned char fn_8013BC38(void *cam);
-extern void fn_8013BBFC(void *cam);
-extern void fn_8013BB9C(void *cam);
-extern int fn_8013BD7C(void);
-extern void fn_8013BCA0(void);
-extern void *fn_8013C3B8(void);
-extern void fn_8013C34C(void *rt);
-extern void fn_8013C334(void *rt);
-extern int fn_8013C428(void);
-extern void fn_8013C3C0(void);
+extern void *OrthoCam_GetView(void);
+extern void CamView_ShiftFrustum(void *cam, float x, float y);
+extern unsigned char CamView_Begin(void *cam);
+extern void CamView_SetupLights(void *cam);
+extern void CamView_End(void *cam);
+extern int OrthoCam_Acquire(void);
+extern void OrthoCam_Release(void);
+extern void *PreviewLight_Get(void);
+extern void PreviewLight_Apply(void *rt);
+extern void PreviewLight_Deactivate(void *rt);
+extern int PreviewLight_Acquire(void);
+extern void PreviewLight_Release(void);
 }
 
 void *operator new(unsigned long size);
@@ -57,8 +57,8 @@ void operator delete(void *p);
 
 struct PreviewBase {
     void *vptr;
-    PreviewBase() { vptr = clCSModelInterface_vtable_8048EAE8; }
-    ~PreviewBase() { vptr = clCSModelInterface_vtable_8048EAE8; }
+    PreviewBase() { vptr = __vt__18clCSModelInterface; }
+    ~PreviewBase() { vptr = __vt__18clCSModelInterface; }
 };
 
 struct PreviewModel : PreviewBase {
@@ -156,15 +156,15 @@ extern "C" void fn_8013D660(PreviewModel *p, float x, float y) {
     p->y = y;
 }
 
-extern "C" void fn_8013D66C(PreviewModel *p) {
-    if (p->model && fn_8013BC98() && fn_8013C3B8()) {
-        fn_8013BB1C(fn_8013BC98(), p->x, p->y);
-        if (fn_8013BC38(fn_8013BC98())) {
-            fn_8013C34C(fn_8013C3B8());
-            fn_8013BBFC(fn_8013BC98());
+extern "C" void Draw__9clCSModelFv(PreviewModel *p) {
+    if (p->model && OrthoCam_GetView() && PreviewLight_Get()) {
+        CamView_ShiftFrustum(OrthoCam_GetView(), p->x, p->y);
+        if (CamView_Begin(OrthoCam_GetView())) {
+            PreviewLight_Apply(PreviewLight_Get());
+            CamView_SetupLights(OrthoCam_GetView());
             Object_RenderJObjTree(p->model, 7);
-            fn_8013BB9C(fn_8013BC98());
-            fn_8013C334(fn_8013C3B8());
+            CamView_End(OrthoCam_GetView());
+            PreviewLight_Deactivate(PreviewLight_Get());
         }
     }
 }
@@ -188,12 +188,12 @@ extern "C" int fn_8013D738(PreviewModel *p, float sx, float sy) {
 }
 
 PreviewModel::~PreviewModel() {
-    vptr = PreviewModel_data_8048EB04;
+    vptr = __vt__9clCSModel;
     if (model) {
         delete model;
     }
-    fn_8013BCA0();
-    fn_8013C3C0();
+    OrthoCam_Release();
+    PreviewLight_Release();
 }
 
 /* fakematch (class view): the ctor is built on a second view of the base
@@ -203,7 +203,7 @@ PreviewModel::~PreviewModel() {
  * PreviewModel/PreviewBase. */
 struct PreviewBaseOOL {
     void *vptr;
-    PreviewBaseOOL() { vptr = clCSModelInterface_vtable_8048EAE8; }
+    PreviewBaseOOL() { vptr = __vt__18clCSModelInterface; }
     ~PreviewBaseOOL();
 };
 
@@ -215,9 +215,9 @@ struct PreviewModelCtor : PreviewBaseOOL {
 };
 
 PreviewModelCtor::PreviewModelCtor(void *resource, unsigned char flag) {
-    vptr = PreviewModel_data_8048EB04;
-    fn_8013BD7C();
-    fn_8013C428();
+    vptr = __vt__9clCSModel;
+    OrthoCam_Acquire();
+    PreviewLight_Acquire();
     model = 0;
     x = lbl_806D76E0;
     y = lbl_806D76E0;
@@ -370,7 +370,7 @@ extern "C" int fn_8013DBF8(void) {
 #pragma exceptions off
 extern "C" PreviewBase *dtor_8013DCBC(PreviewBase *self, short flag) {
     if (self != 0) {
-        self->vptr = clCSModelInterface_vtable_8048EAE8;
+        self->vptr = __vt__18clCSModelInterface;
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }
@@ -379,5 +379,5 @@ extern "C" PreviewBase *dtor_8013DCBC(PreviewBase *self, short flag) {
 }
 #pragma exceptions reset
 
-extern "C" void fn_8013DD04(void) {
+extern "C" void Draw__18clCSModelInterfaceFv(void) {
 }

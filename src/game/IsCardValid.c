@@ -10,8 +10,8 @@
  *   - state = (signed char)p[0x20];
  *   - if (state == 2) return 0;          // disabled
  *   - if (state == 1) {                   // normal card path
- *         if (p[0x24] == 0) return 0;
- *         if (p[0x23] == 0) return 0;
+ *         if (p->cardRw == 0) return 0;
+ *         if (p->cardRwAvailable == 0) return 0;
  *         if (p[0x21] != 1 &&
  *             PcbSlot_GetCharIdByte(0) > 0 &&
  *             PcbSlot_GetCharIdByte(0) < 0x35 &&
@@ -29,27 +29,28 @@
  * auto-generates them.
  */
 
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 
 extern unsigned int PcbSlot_GetCharIdByte(int pcbIdx);
 extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
 
 #pragma exceptions on
 unsigned int IsCardValid(void) {
-    unsigned char *p = lbl_80598A60;
-    int state = (signed char)p[0x20];
+    BackupData *p = &lbl_80598A60;
+    int state = p->region;
 
     if (state == 2) {
         return 0;
     }
     if (state == 1) {
-        if (p[0x24] == 0) {
+        if (p->cardRw == 0) {
             return 0;
         }
-        if (p[0x23] == 0) {
+        if (p->cardRwAvailable == 0) {
             return 0;
         }
-        if ((int)(signed char)p[0x21] != 1 &&
+        if (p->cabinet != 1 &&
             (int)PcbSlot_GetCharIdByte(0) > 0 &&
             (int)PcbSlot_GetCharIdByte(0) < 0x35 &&
             ((PcbSlot_GetByIndex(0)[3] >> 4) & 1) == 0) {

@@ -5,7 +5,7 @@
 struct TextDraw801F {
     float x,y,cursorX,scaleX,scaleY,angle;
     int font;
-    int field1C;
+    int pad_1C;
     unsigned int color;
     unsigned short glyphs[256];
     float z;
@@ -14,14 +14,14 @@ struct TextDraw801F {
 };
 struct GlyphDraw801F {
     unsigned short card,code;
-    int normalResource,largeResource,advance;
+    int normalResource,largeResource,altResource;
 };
 extern "C" {
-extern GlyphDraw801F lbl_804E5590[];
+extern GlyphDraw801F g_glyphTable[];
 extern const float lbl_806DA738[2], lbl_806DA740[2], lbl_806DA748[2];
 extern const float lbl_806DA750[2], lbl_806DA758[2], lbl_806DA760[2];
 extern const float lbl_806DA768, lbl_806DA76C, lbl_806DA770;
-void fn_8011FAFC(ResCtrl *, int);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
 double sin(double);
 double cos(double);
 }

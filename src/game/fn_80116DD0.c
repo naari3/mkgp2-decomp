@@ -35,8 +35,8 @@ extern void AnimState_SetGlobalScale(void *anim, float scale);
 extern void AnimState_Step(void *anim);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 src);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float speed, float b);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
+extern void Item_InitLaunchFromKart(float speed, float b, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *driver, int idx);
 extern void Matrix4_Identity(Mtx44 m);
 extern void Matrix4_Multiply(Mtx44 a, Mtx44 b, Mtx44 out);
@@ -61,7 +61,7 @@ void fn_80116DD0(ItemObject *self, BounceItemWork *w)
         self->sprite.alpha = 0.0f;
         self->subStep++;
     case 1:
-        GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.0f, 2.7925262f, 1.5f);
+        GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);
         if (w->anim) {
             void *anim;
             float y;
@@ -89,7 +89,7 @@ void fn_80116DD0(ItemObject *self, BounceItemWork *w)
             }
             w->anim = 0;
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-            Item_InitLaunchFromKart(self, &w->anchor, 5.0f, 0.0f);
+            Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
             self->step++;
             self->subStep = 0;
             return;

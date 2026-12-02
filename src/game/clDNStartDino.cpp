@@ -8,7 +8,7 @@
  * The TU owns .rodata 0x803D0DB0..0x803DA278 (the gate's animation data
  * tables plus strings, addressed off one hoisted base).
  *
- * A real class: the unit emits the base list, vtable, RTTI records and
+ * A real class: the unit emits the base list, __vt__9clCGameKP, RTTI records and
  * names (-RTTI on -rostr -inline deferred,auto, so the members are written
  * in reverse address order). Was four units (DNStartDino.cpp, _hinoko,
  * _nm1, _tail) with an undefined Enable(int) as a dummy key.
@@ -87,13 +87,13 @@ HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
 void *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-void fn_80182954(HSD_JObj *jobj, int on);
-void Object_SetColorAlphaOnly(clNormal3D *m, int idx, float alpha);
+void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
+void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
 void Object_RenderJObjTree(clNormal3D *m, int flags);
 void Object_SetJObjPositionX(clNormal3D *m, float v);
 void Object_SetJObjPositionY(clNormal3D *m, float v);
 void Object_SetJObjField40(clNormal3D *m, float v);
-void clNormal3D_SetScale(clNormal3D *m, int anim, float t, float a, float b, float c);
+void clNormal3D_SetScale(clNormal3D *m, float t, int anim, float a, float b, float c);
 void clNormal3D_Exec(clNormal3D *m);
 void Object_DriveAnimMatrix(clNormal3D *m);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
@@ -102,9 +102,9 @@ void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, Vec3f *pos);
-unsigned char fn_801379F0(Vec3f *pos, float radius);
-int fn_8016C288(int id, Vec3f *pos);
-int fn_8016C394(int id);
+unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
+int SoundMgr_SetPos(int id, Vec3f *pos);
+int SoundMgr_Stop(int id);
 }
 
 struct Hinoko {
@@ -2168,7 +2168,7 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
 static inline void DrawHinoko(Hinoko *h) {
     int c;
     int i;
-    if (h->model && h->joints[0] && h->joints[1] && h->joints[2] && fn_801379F0(h->pos, lbl_806DB540)) {
+    if (h->model && h->joints[0] && h->joints[1] && h->joints[2] && Cull_SphereVisible(h->pos, lbl_806DB540)) {
         for (c = 0; c < 3; c++) {
             Mtx em;
             GXChannel ch(h->joints[c], HSD_JObjGetDObj(h->joints[c]), 0x40000000, 1);
@@ -2178,7 +2178,7 @@ static inline void DrawHinoko(Hinoko *h) {
                     em[0][3] = h->embers[i].pos.x;
                     em[1][3] = h->embers[i].pos.y;
                     em[2][3] = h->embers[i].pos.z;
-                    Object_SetColorAlphaOnly(h->model, 0, h->embers[i].alpha);
+                    Object_SetColorAlphaOnly(h->model, h->embers[i].alpha, 0);
                     ch.PushTransform(em);
                 }
             }
@@ -2215,14 +2215,14 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
         Object_SetJObjPositionY(gate, JObjGetTranslationY(at));
         Object_SetJObjField40(gate, JObjGetTranslationZ(at));
     }
-    clNormal3D_SetScale(gate, 0, lbl_806DB524, lbl_806DB534, lbl_806DB524, lbl_806DB524);
+    clNormal3D_SetScale(gate, lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
     if (gate) {
         fireL = ResolveJointByName(gate, "DNA_FIRE_L_joint");
         fireR = ResolveJointByName(gate, "DNA_FIRE_R_joint");
     }
     fire = new clNormal3D("koopa_fire.dat", 1);
     if (fire) {
-        fn_80182954(Archive_GetRootJObj(fire), 1);
+        JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(fire), 1);
         HSD_JObjSetFlags(Archive_GetRootJObj(fire), 0x200);
     }
     for (int i = 0; i < 20; i++) {
@@ -2237,7 +2237,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
 }
 
 clDNStartDino::~clDNStartDino() {
-    fn_8016C394(0x34);
+    SoundMgr_Stop(0x34);
     if (anim) {
         delete anim;
         anim = 0;
@@ -2312,12 +2312,12 @@ void clDNStartDino::Update() {
             hinoko->active = 1;
         }
     } else if (fireOn != 0) {
-        fn_8016C394(0x34);
+        SoundMgr_Stop(0x34);
         fireOn = 0;
         hinoko->active = 0;
     }
     if (timer < 0) {
-        fn_8016C394(0x34);
+        SoundMgr_Stop(0x34);
         fireOn = 0;
         hinoko->active = 0;
     }
@@ -2335,7 +2335,7 @@ void clDNStartDino::Update() {
         firePos[1].x = mm[0][3];
         firePos[1].y = mm[1][3];
         firePos[1].z = mm[2][3];
-        fn_8016C288(0x34, firePos);
+        SoundMgr_SetPos(0x34, firePos);
         hinoko->SetPos(firePos);
         hinoko->SetDir(fireDir);
     }
@@ -2444,7 +2444,7 @@ void clDNStartDino::Draw() {
                 m[0][3] = puffs[i].pos.x;
                 m[1][3] = puffs[i].pos.y;
                 m[2][3] = puffs[i].pos.z;
-                Object_SetColorAlphaOnly(fire, 0, puffs[i].alpha);
+                Object_SetColorAlphaOnly(fire, puffs[i].alpha, 0);
                 ch.PushTransform(m);
             }
         }
@@ -2520,7 +2520,7 @@ Hinoko::Hinoko() {
         joints[0] = ResolveJointByName(model, "_hinoko_o_joint");
         joints[1] = ResolveJointByName(model, "_hinoko_r_joint");
         joints[2] = ResolveJointByName(model, "_hinoko_y_joint");
-        fn_80182954(Archive_GetRootJObj(model), 1);
+        JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(model), 1);
         HSD_JObjSetFlags(joints[0], 0x200);
         HSD_JObjSetFlags(joints[1], 0x200);
         HSD_JObjSetFlags(joints[2], 0x200);

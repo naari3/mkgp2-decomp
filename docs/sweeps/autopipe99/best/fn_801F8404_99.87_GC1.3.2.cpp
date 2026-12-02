@@ -39,7 +39,7 @@ struct DrawQuadS {
         x3 = left - wx;
         y3 = sinPart + top;
     }
-    // fn_801F8728 form (the tag only selects the overload).
+    // Draw__Q29nsG2DLoad6clTileFv form (the tag only selects the overload).
     DrawQuadS(DrawDesc801F *d, int) {
         float w, h, top, left, sinPart, wx, dx, right, bottom, cosPart, dy;
         w = d->width * d->scaleX;
@@ -119,7 +119,7 @@ void GXClearVtxDesc(); void GXSetVtxDescv(const void *); void GXSetVtxAttrFmtv(i
 DrawQuadS::~DrawQuadS() {}
 extern "C" {
 
-void fn_801F8250(DrawNode801F *self) {
+void Setup__Q29nsG2DLoad8clSpriteFv(DrawNode801F *self) {
     int offset;
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
@@ -159,7 +159,7 @@ static inline void DrawPositionDepth8404(float x, float y, const DrawDesc801F *d
 }
 #pragma push
 #pragma optimization_level 3
-void fn_801F8404(DrawNode801F *self) {
+void Draw__Q29nsG2DLoad10clLightSprFv(DrawNode801F *self) {
     DrawQuadS quad(self->description);
     GXBegin(128,0,4);
     if (!self->depth) {
@@ -187,7 +187,7 @@ void fn_801F8404(DrawNode801F *self) {
 
 
 #pragma exceptions on
-void fn_801F8668(DrawNode801F *self) {
+void Setup__Q29nsG2DLoad10clLightSprFv(DrawNode801F *self) {
     const unsigned char *tables = (const unsigned char *)lbl_803BEDC0;
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
@@ -212,7 +212,7 @@ static inline void DrawPositionDepth8728(float x, float y, const DrawDesc801F *d
 }
 #pragma push
 #pragma opt_common_subs off
-void fn_801F8728(DrawNode801F *self) {
+void Draw__Q29nsG2DLoad6clTileFv(DrawNode801F *self) {
     DrawQuadS quad(self->description, 0);
     GXBegin(128,0,4);
     if (!self->depth) {
@@ -240,7 +240,7 @@ void fn_801F8728(DrawNode801F *self) {
 
 
 #pragma exceptions on
-void fn_801F894C(DrawNode801F *self) {
+void Setup__Q29nsG2DLoad6clTileFv(DrawNode801F *self) {
     GXSetNumTexGens(0);
     GXSetNumChans(1);
     GXSetNumTevStages(1);

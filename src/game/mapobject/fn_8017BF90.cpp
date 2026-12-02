@@ -12,7 +12,7 @@ void clModelM::Update() {
         LoadSegment();
     }
     prevPos = pos;
-    fn_80181EA4(&p0, &p1, &p2, &pos, t);
+    Curve_QuadBezier(&p0, &p1, &p2, &pos, t);
     Vec3_Subtract(&pos, &prevPos, &d);
     if (0.0f != d.x || 0.0f != d.y || 0.0f != d.z) {
         heading = atan2(d.x, d.z);

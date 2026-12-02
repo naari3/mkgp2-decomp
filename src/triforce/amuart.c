@@ -5,15 +5,15 @@
 
 #include <triforce/amuart_private.h>
 
-extern u8 fn_80282708(u8 ch);
-extern u16 fn_80282768(u8 ch);
-extern void fn_802827E0(u8 ch, u8* buf, u16 size);
+extern u8 JvsRing_GetByte(u8 ch);
+extern u16 JvsRing_Count(u8 ch);
+extern void JvsRing_Init(u8 ch, u8* buf, u16 size);
 extern BOOL fn_80282818(u8 ch, u8* data, u8 len);
 extern BOOL fn_802828B0(u8 ch, u8 v);
 extern BOOL fn_80282928(u8 a, u8 b, u8 c, u8 d, u8 e, u8 f);
 extern BOOL fn_80282A24(u8 a, u8 b, u8 c);
-extern JvsPort* fn_80285798(void);
-extern u8* fn_802857A8(void);
+extern JvsPort* Jvs_GetRings(void);
+extern u8* Jvs_GetTxResultPtr(void);
 
 static inline s32 RingCount(s32 ch, s32* n) {
     UartChan* c;
@@ -75,7 +75,7 @@ u8 fn_8029321C(s32 ch) {
     if (ch < 0 || ch > 1) {
         ret = 0;
     } else {
-        ret = fn_80282708(ch);
+        ret = JvsRing_GetByte(ch);
     }
     OSSignalSemaphore(sem);
     return ret;
@@ -90,7 +90,7 @@ s32 fn_80293290(s32 ch, s32* out) {
     if (ch < 0 || ch > 1 || out == NULL) {
         ret = 1;
     } else {
-        n = fn_80282768(ch);
+        n = JvsRing_Count(ch);
         if (n == 0xFFFF) {
             ret = 1;
             *out = 0;
@@ -140,17 +140,17 @@ s32 fn_8029345C(s32 ch, u8* data, u32 len) {
     }
     c = &amuart_bss_806A1D60.chan[ch];
     if (c->newFirm != 0) {
-        port = fn_80285798();
+        port = Jvs_GetRings();
         port += ch;
         if (port->flags & 3) {
             ret = 1;
             sem = &amuart_bss_806A1D60.sem;
             OSWaitSemaphore(sem);
             c->tail = c->head;
-            n = fn_80282768(ch);
+            n = JvsRing_Count(ch);
             if (n != 0xFFFF) {
                 while (n-- > 0) {
-                    fn_80282708(ch);
+                    JvsRing_GetByte(ch);
                 }
             }
             OSSignalSemaphore(sem);
@@ -250,7 +250,7 @@ s32 fn_80293860(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, UartCfg* cfg) {
     c->head = 0;
     c->tail = 0;
     memcpy(&c->cfg, cfg, sizeof(UartCfg));
-    info = fn_802857A8();
+    info = Jvs_GetTxResultPtr();
     ver = (info[0x20] << 8) | info[0x21];
     c->newFirm = FALSE;
     c->newFirm = (ver >= 0x37 && ver <= 0x999);
@@ -259,7 +259,7 @@ s32 fn_80293860(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, UartCfg* cfg) {
     c->cfg.parity = 0;
     c->cfg.baud = 15;
     c->cfg.stop = 0;
-    fn_802827E0(1, txBuf, txSize);
+    JvsRing_Init(1, txBuf, txSize);
     OSSignalSemaphore(sem);
     return 0;
 }
@@ -293,11 +293,11 @@ s32 fn_802939F0(u8* txBuf, u16 txSize, u8* rxBuf, u16 rxSize, u8* cfg) {
     c->head = 0;
     c->tail = 0;
     memcpy(&c->cfg, cfg, 3);
-    info = fn_802857A8();
+    info = Jvs_GetTxResultPtr();
     ver = (info[0x20] << 8) | info[0x21];
     c->newFirm = FALSE;
     c->newFirm = (ver >= 0x37 && ver <= 0x999);
-    fn_802827E0(0, txBuf, txSize);
+    JvsRing_Init(0, txBuf, txSize);
     OSSignalSemaphore(sem);
     return 0;
 }

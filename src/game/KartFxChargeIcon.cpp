@@ -34,7 +34,7 @@ void DrawEffect_Free(ChargeEffect *);
 const float *KartDriver_GetKartRootMtx(ChargeKart *);
 void Mtx_TransposeToMtx44(float *, const float *);
 void Matrix4_Identity(float *);
-void Matrix4_PreMultiplyTranslation(float *, const float *, float, float, float);
+void Matrix4_PreMultiplyTranslation(float, float, float, float *, const float *);
 void Mtx44_Scale_PerAxis(float *, const float *, float, float, float);
 void Matrix4_Multiply(float *, const float *, const float *);
 void DbgScene_CopyMatrix3x4Transpose(float *, const float *);
@@ -76,7 +76,7 @@ void KartFx_BoostChargeIconTick(ChargeEffect *effect) {
     }
     Mtx_TransposeToMtx44(base, KartDriver_GetKartRootMtx(effect->kart));
     Matrix4_Identity(local);
-    Matrix4_PreMultiplyTranslation(local, local, effect->offset.x, effect->offset.y, effect->offset.z);
+    Matrix4_PreMultiplyTranslation(effect->offset.x, effect->offset.y, effect->offset.z, local, local);
     Matrix4_Multiply(base, local, base);
     Matrix4_Identity(local);
     Mtx44_Scale_PerAxis(local, local, effect->size.x, effect->size.y, effect->size.z);

@@ -48,7 +48,7 @@ void BananaTriple_Dispatch_32to36(Item *item)
                 break;
             case 1: break;
             }
-            if (Item_AdvanceTetherToJoint13(item, &state->height, state->lift, 0.08726644515991211f, 0.08726644515991211f)) {
+            if (Item_AdvanceTetherToJoint13(state->lift, 0.08726644515991211f, 0.08726644515991211f, item, &state->height)) {
                 item->visible = 0; item->phase = 3; item->subphase = 0;
             }
             break;
@@ -86,10 +86,10 @@ void BananaTriple_Dispatch_32to36(Item *item)
     Vec3_Add_DestFirst(&item->pos, &item->pos, &item->velocity);
     if (state->matrixEnabled) {
         Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(matrix, matrix, item->param);
-        Matrix4_PreMultiplyRotZ(matrix, matrix, item->rotation.z);
-        Matrix4_PreMultiplyRotX(matrix, matrix, item->rotation.x);
-        Matrix4_PreMultiplyRotY(matrix, matrix, item->rotation.y);
+        Mtx44_Scale_Uniform(item->param, matrix, matrix);
+        Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
+        Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
+        Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
         Mtx44_Translate(matrix, matrix, item->pos);
         DbgScene_CopyMatrix3x4Transpose((char *)item + 0x48, matrix);
     }

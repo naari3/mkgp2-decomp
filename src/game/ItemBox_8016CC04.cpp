@@ -6,7 +6,7 @@ typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"
 extern "C" {
 extern const float lbl_80495A94[];
-void fn_801712E4(void *, float, float, float, float);
+void Spawn__12clLavaSplashFffff(void *, float, float, float, float);
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
@@ -19,7 +19,7 @@ void DebugPrintf(const char *, ...);
 
 void HSD_DObjClearFlags(BoxDObj *, int);
 
-unsigned char fn_801379F0(Vec3f *, float);
+unsigned char Cull_SphereVisible(Vec3f *, float);
 void Object_SetJObjPositionVec(void *, Vec3f *);
 void Object_SetJObjRotationX(void *, float);
 void Object_SetJObjRotationY(void *, float);
@@ -113,11 +113,11 @@ void clKPBubble::Update() {
             }
         } else {
             if (0.0f == it->t && sound) {
-                fn_801712E4(sound, it->points[1].x, it->points[1].y, it->points[1].z, 5.0f);
+                Spawn__12clLavaSplashFffff(sound, it->points[1].x, it->points[1].y, it->points[1].z, 5.0f);
             }
             if (it->t >= 1.0f) {
                 if (sound) {
-                    fn_801712E4(sound, it->points[2].x, it->points[2].y, it->points[2].z, 5.0f);
+                    Spawn__12clLavaSplashFffff(sound, it->points[2].x, it->points[2].y, it->points[2].z, 5.0f);
                 }
                 it->delay = 60;
             }
@@ -192,7 +192,7 @@ void clKPBubble::Draw() {
     for (it = slots; it <= &slots[count - 1]; it++) {
         it->visible = 0;
         if (it->delay == 0) {
-            it->visible = fn_801379F0(&it->pos, 20.0f);
+            it->visible = Cull_SphereVisible(&it->pos, 20.0f);
         }
     }
 
@@ -220,7 +220,7 @@ void clKPBubble::Draw() {
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         for (i = 0; i < 10; i++) {
-            if (it->shadows[i].scale > 0.0f && fn_801379F0(&it->shadows[i].pos, 10.0f)) {
+            if (it->shadows[i].scale > 0.0f && Cull_SphereVisible(&it->shadows[i].pos, 10.0f)) {
                 Mtx m;
                 PSMTXScale(m, it->shadows[i].scale, it->shadows[i].scale, it->shadows[i].scale);
                 m[0][3] = it->shadows[i].pos.x;

@@ -3,7 +3,7 @@
  * the min/max excursion of each, and on teardown publishes the calibration
  * to the JVS input layer and the backup shadow block.
  *
- * Built with RTTI: the clJobRunner / clCab type_info objects, the vtable
+ * Built with RTTI: the clJobRunner / clCab type_info objects, the __vt__9clCGameKP
  * and the TU's string pool (pedal names, "clJobRunner", overlay formats)
  * are all owned here. */
 
@@ -15,13 +15,6 @@ struct JvsOperatorInput {
 };
 
 /* backup shadow block @ lbl_80598A60, calibration slice */
-struct BackupCalibView {
-    unsigned char pad_0x00[0x34];
-    int steer; /* 0x34 */
-    int pos;   /* 0x38 */
-    int brake; /* 0x3C */
-    int accel; /* 0x40 */
-};
 
 #include "game/types/InputPlayer.h"
 
@@ -38,7 +31,8 @@ void JvsInput_SetAccelCalibration(int value);
 void JvsInput_SetBrakeCalibration(int value);
 void Backup_PublishShadowCopy_Inline(void);
 
-extern BackupCalibView lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern JvsOperatorInput g_jvsOperatorBits;
 }
 
@@ -158,10 +152,10 @@ clCab::~clCab()
     JvsInput_SetAccelCalibration(accelMin);
     JvsInput_SetBrakeCalibration(brakeMin);
     StrPcb_SetPositionTarget(StrPcb_GetInstance(), (short)posData);
-    lbl_80598A60.steer = steer;
-    lbl_80598A60.pos = posData;
-    lbl_80598A60.accel = accelMin;
-    lbl_80598A60.brake = brakeMin;
+    lbl_80598A60.steerCalib = steer;
+    lbl_80598A60.posCalib = posData;
+    lbl_80598A60.accelCalib = accelMin;
+    lbl_80598A60.brakeCalib = brakeMin;
     Backup_PublishShadowCopy_Inline();
 }
 

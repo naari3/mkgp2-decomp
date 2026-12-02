@@ -8,14 +8,7 @@ extern void *lbl_806D10AC;
 extern const float lbl_806D5960;
 extern void SpriteSlot_Render(void *object);
 extern void Object_SetColorRGBA(void *object, int joint, float r, float g, float b, float a);
-#ifdef __MWERKS__
-extern void JObjTree_TranslateAndMul(void *object, int joint, float u, float v);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void JObjTree_TranslateAndMul(void *, float, float, int);
-static inline void JObjTree_TranslateAndMul_Reordered(void *object, int joint, float u, float v) { JObjTree_TranslateAndMul(object, u, v, joint); }
-#define JObjTree_TranslateAndMul JObjTree_TranslateAndMul_Reordered
-#endif
+extern void JObjTree_TranslateAndMul(void *object, float u, float v, int joint);
 extern void Object_GetJObjPositionVec(void *object, Vec *out);
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                            float x, float y, float z, float depth);
@@ -43,7 +36,7 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self)
         return;
     }
     Object_SetColorRGBA(self->object, 0, self->r, self->g, self->b, self->alpha);
-    JObjTree_TranslateAndMul(self->object, 0, self->translate_dx, self->translate_dy);
+    JObjTree_TranslateAndMul(self->object, self->translate_dx, self->translate_dy, 0);
     object = self->object;
     Object_GetJObjPositionVec(object, &pos);
     if (!(self->flags & 1)) {

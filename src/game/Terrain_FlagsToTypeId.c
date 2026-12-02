@@ -1,18 +1,4 @@
-typedef struct TerrainState {
-    int a;                       /* 0x00 */
-    int b;                       /* 0x04 */
-    int c;                       /* 0x08 */
-    int d;                       /* 0x0C */
-    unsigned char pad10[0x70 - 0x10];
-    int e;                       /* 0x70 */
-    unsigned char pad74[0x84 - 0x74];
-    int f;                       /* 0x84 */
-    int g;                       /* 0x88 */
-    int h;                       /* 0x8C */
-    int i;                       /* 0x90 */
-    int j;                       /* 0x94 */
-} TerrainState;
-
+#include "game/types/RaceContextSlot.h"
 #include "game/types/TerrainTypeEntry.h"
 
 extern TerrainTypeEntry Terrain_FlagsToTypeId_data_8040F100[9];
@@ -24,18 +10,18 @@ extern const float lbl_806D48B8;
 extern const float lbl_806D48BC;
 extern const float lbl_806D48C0;
 
-void fn_800A51C4(TerrainState *s)
+void fn_800A51C4(RaceContextSlot *slot)
 {
-    s->a = -1;
-    s->b = -1;
-    s->c = 0;
-    s->d = 0;
-    s->e = 0;
-    s->f = 0;
-    s->g = 0;
-    s->h = 0;
-    s->i = -1;
-    s->j = -1;
+    slot->type = -1;
+    slot->id = -1;
+    slot->phase = 0;
+    slot->word0C = 0;
+    slot->driver = 0;
+    slot->index84 = 0;
+    slot->word88 = 0;
+    slot->word8C = 0;
+    slot->index90 = -1;
+    slot->index94 = -1;
 }
 
 static inline unsigned int Terrain_TestMask(unsigned int mask, unsigned int flags)

@@ -75,7 +75,7 @@ index ca940641..f9cd4c1c 100644
  void GXSetTevAlphaIn(int,int,int,int,int); void GXSetTevAlphaOp(int,int,int,int,int,int);
  void GXClearVtxDesc(); void GXSetVtxDescv(const void *); void GXSetVtxAttrFmtv(int,const void *);
 -struct DrawNode801F {
--    void *vtable; void *description; unsigned char depth; unsigned char pad[3]; int mode;
+-    void *__vt__9clCGameKP; void *description; unsigned char depth; unsigned char pad[3]; int mode;
 -};
 -void *dtor_801F8214(void *self, short flag) {
 -    if (self != 0 && flag > 0) MemoryManager_TimedFree(self);
@@ -90,9 +90,9 @@ index ca940641..f9cd4c1c 100644
 +DrawQuad::~DrawQuad() {}
 +extern "C" {
  
- void fn_801F8250(DrawNode801F *self) {
+ void Setup__Q29nsG2DLoad8clSpriteFv(DrawNode801F *self) {
      int offset;
-@@ -81,3 +84,132 @@ void fn_801F8250(DrawNode801F *self) {
+@@ -81,3 +84,132 @@ void Setup__Q29nsG2DLoad8clSpriteFv(DrawNode801F *self) {
  }
  
  }
@@ -137,7 +137,7 @@ index ca940641..f9cd4c1c 100644
 +    float z = description->z;
 +    DrawPositionDepth801F(x, y, z);
 +}
-+extern "C" void fn_801F8404(DrawNode801F *self) {
++extern "C" void Draw__Q29nsG2DLoad10clLightSprFv(DrawNode801F *self) {
 +    DrawQuad quad(self->description);
 +    GXBegin(128,0,4);
 +    if (!self->depth) {
@@ -162,7 +162,7 @@ index ca940641..f9cd4c1c 100644
 +}
 +
 +extern "C" {
-+void fn_801F8668(DrawNode801F *self) {
++void Setup__Q29nsG2DLoad10clLightSprFv(DrawNode801F *self) {
 +    GXSetNumTexGens(1);
 +    GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
 +    GXSetNumChans(0);
@@ -185,7 +185,7 @@ index ca940641..f9cd4c1c 100644
 +    float z = description->z;
 +    DrawPositionDepth801F(x, y, z);
 +}
-+extern "C" void fn_801F8728(DrawNode801F *self) {
++extern "C" void Draw__Q29nsG2DLoad6clTileFv(DrawNode801F *self) {
 +    DrawQuad quad(self->description);
 +    GXBegin(128,0,4);
 +    if (!self->depth) {
@@ -210,7 +210,7 @@ index ca940641..f9cd4c1c 100644
 +}
 +
 +extern "C" {
-+void fn_801F894C(DrawNode801F *self) {
++void Setup__Q29nsG2DLoad6clTileFv(DrawNode801F *self) {
 +    GXSetNumTexGens(0);
 +    GXSetNumChans(1);
 +    GXSetNumTevStages(1);
@@ -230,8 +230,8 @@ index dd710839..cded8ff1 100644
 --- a/tools/extab_user_renames.json
 +++ b/tools/extab_user_renames.json
 @@ -6912,24 +6912,6 @@
-     "__vt__11Path186Base": "lbl_80490FE0",
-     "__vt__11Path186View": "Path186View_vtable_80495BBC"
+     "__vt__11Path186Base": "__vt__16clMapEffectParts",
+     "__vt__11Path186View": "__vt__11clMRAirShip"
    },
 -  "src/game/fn_801F8404.cpp": {
 -    "__dt__12DrawQuad801FFv": "dtor_801F8214",
@@ -286,4 +286,4 @@ index dd710839..cded8ff1 100644
 +    "@295": "@eti_80029054"
    },
    "src/game/fn_801F7604.cpp": {
-     "__dt__12ColorDrawS56Fv": "dtor_801F7AD0",
+     "__dt__12ColorDrawS56Fv": "__dt__Q29nsG2DLoad6clTileFv",

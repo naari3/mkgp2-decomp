@@ -41,8 +41,8 @@ void KartFx_DriftPuffParticleTick(Effect *effect) {
     if (FinalLapCoinJump_CheckActiveForObject(effect->kart)) effect->visible = 0;
     else effect->visible = 1;
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetRotationZ(effect->slot, effect->rotation);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetRotationZ(effect->rotation, effect->slot);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
     Timers(effect);
 }
 }

@@ -26,7 +26,7 @@ void fn_8013D59C(ParamModel *, float, float, float);
 void fn_8013D608(ParamModel *, float, float, float);
 void fn_8013D4B0(ParamModel *, float);
 void fn_8013DAC8(ParamModel *, int);
-void fn_80168A4C(int, char *, float, float, ...);
+void Draw2D_TextF1(int, char *, float, float, ...);
 int Item_GetDescriptorField8(int);
 int Item_GetDescriptorFieldC(int);
 float *fn_8013BEC8(int);
@@ -34,11 +34,11 @@ int fn_8013BF70(int, int);
 int Item_GetDescriptorField0(int, int);
 char *fn_8023DAA8(int);
 char *fn_8023D938(int, int);
-void fn_8016918C(int, int, float,float,float,float,float,float,float,float,int);
-void fn_80169468(int, int, float,float,float,float,float,float,int);
-void fn_801685A4(int, char *, float,float,float,float,float,float,...);
-void fn_801681E8(int, char *, float,float,float,float,...);
-void fn_80168B90(int, char *, float,float,float,float,float,float,...);
+void Draw2D_SpriteScaledRGBA(int, int, float,float,float,float,float,float,float,float,int);
+void Draw2D_SpriteRGBA(int, int, float,float,float,float,float,float,int);
+void Draw2D_TextF1RGBA(int, char *, float,float,float,float,float,float,...);
+void Draw2D_TextF1ScaledRGBA(int, char *, float,float,float,float,...);
+void Draw2D_TextF0RGBA(int, char *, float,float,float,float,float,float,...);
 }
 #pragma readonly_strings on
 void ParamEditScene::Update() {
@@ -125,43 +125,43 @@ void ParamEditScene::Update() {
         fn_8013D59C(this->model, p->v[3] * 0.017453292f, 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
         register float scale = p->v[6] * 0.02f;
         fn_8013D608(this->model, scale, scale, scale);
-        fn_80168A4C(this->text, lbl_806D8958, 70.0f, 24.0f * (this->cursor + 1) + 50.0f);
+        Draw2D_TextF1(this->text, lbl_806D8958, 70.0f, 24.0f * (this->cursor + 1) + 50.0f);
         register int _t529 = this->item;
-        fn_80168A4C(this->text, "\203A\203C\203e\203\200\202m\202n %03d", 100.0f, 50.0f, _t529);
+        Draw2D_TextF1(this->text, "\203A\203C\203e\203\200\202m\202n %03d", 100.0f, 50.0f, _t529);
         int _t867 = this->text;
-        fn_80168A4C(_t867, "\202s\202w\201F%f", 100.0f, 74.0f, p->v[0]);
-        fn_80168A4C(this->text, "\202s\202x\201F%f", 100.0f, 98.0f, p->v[1]);
-        fn_80168A4C(this->text, "\202s\202y\201F%f", 100.0f, 122.0f, p->v[2]);
-        fn_80168A4C(this->text, "\202q\202w\201F%f", 100.0f, 146.0f, p->v[3]);
-        fn_80168A4C(this->text, "\202q\202x\201F%f", 100.0f, 170.0f, p->v[4]);
-        { fn_80168A4C(this->text, "\202q\202y\201F%f", 100.0f, 194.0f, p->v[5]); }
-        { fn_80168A4C(this->text, "\202r\201@\201F%f", 100.0f, 218.0f, p->v[6]); }
+        Draw2D_TextF1(_t867, "\202s\202w\201F%f", 100.0f, 74.0f, p->v[0]);
+        Draw2D_TextF1(this->text, "\202s\202x\201F%f", 100.0f, 98.0f, p->v[1]);
+        Draw2D_TextF1(this->text, "\202s\202y\201F%f", 100.0f, 122.0f, p->v[2]);
+        Draw2D_TextF1(this->text, "\202q\202w\201F%f", 100.0f, 146.0f, p->v[3]);
+        Draw2D_TextF1(this->text, "\202q\202x\201F%f", 100.0f, 170.0f, p->v[4]);
+        { Draw2D_TextF1(this->text, "\202q\202y\201F%f", 100.0f, 194.0f, p->v[5]); }
+        { Draw2D_TextF1(this->text, "\202r\201@\201F%f", 100.0f, 218.0f, p->v[6]); }
         field8 = Item_GetDescriptorField8(this->item);
         fieldC = Item_GetDescriptorFieldC(this->item);
         if (field8 < 0) icon8 = -1;
         else icon8 = field8 + 0x503;
         iconC = fieldC < 0 ? -1 : fieldC + 0x4f3;
         params = fn_8013BEC8(field8);
-        fn_8016918C(this->text, 0x8c7, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-        fn_80169468(this->text, 0x8c9, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+        Draw2D_SpriteScaledRGBA(this->text, 0x8c7, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+        Draw2D_SpriteRGBA(this->text, 0x8c9, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
         int icon;
         icon = fn_8013BF70(g_cupId, 0);
-        fn_80169468(this->text, icon8, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-        fn_80169468(this->text + 1, icon, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-        fn_80169468(this->text, iconC, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+        Draw2D_SpriteRGBA(this->text, icon8, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+        Draw2D_SpriteRGBA(this->text + 1, icon, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+        Draw2D_SpriteRGBA(this->text, iconC, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
         icon = Item_GetDescriptorField0(this->item, 0);
-        fn_80169468(this->text, icon, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-        fn_801685A4(this->text, "\220V\202\265\202\242\203A\203C\203e\203\200\202\360\212l\223\276\202\265\202\334\202\265\202\275\201I\201I", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+        Draw2D_SpriteRGBA(this->text, icon, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+        Draw2D_TextF1RGBA(this->text, "\220V\202\265\202\242\203A\203C\203e\203\200\202\360\212l\223\276\202\265\202\334\202\265\202\275\201I\201I", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
         if (params) {
             register char *name = fn_8023DAA8(this->item);
-            fn_801681E8(this->text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);
+            Draw2D_TextF1ScaledRGBA(this->text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);
         }
         { char *name = fn_8023D938(this->item, 0);
-        fn_80168B90(this->text, name, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f); }
+        Draw2D_TextF0RGBA(this->text, name, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f); }
         { char *name = fn_8023D938(this->item, 1);
-        fn_80168B90(this->text, name, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f); }
+        Draw2D_TextF0RGBA(this->text, name, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f); }
         { char *name = fn_8023D938(this->item, 2);
-        fn_80168B90(this->text, name, 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f); }
+        Draw2D_TextF0RGBA(this->text, name, 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f); }
         fn_8013D4B0(this->model, 1.0f);
         fn_8013DAC8(this->model, 0);
     }

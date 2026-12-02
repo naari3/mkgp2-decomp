@@ -1,8 +1,8 @@
 #ifndef NET_JOIN_PRIVATE_H
 #define NET_JOIN_PRIVATE_H
 /*
- * 0x802253EC..0x80226640: network single-play join scene (vtable
- * clCSSceneNextRaceBT_vtable_804EDF3C, base clSceneInterface lbl_803FE0C8). Scrolls a "waiting
+ * 0x802253EC..0x80226640: network single-play join scene (__vt__9clCGameKP
+ * __vt__19clCSSceneNextRaceBT, base clSceneInterface __vt__16clSceneInterface). Scrolls a "waiting
  * for host" text, waits for the host PCB through a SyncWaiter and lets the
  * player open a coin popup (NetJoinPopup) while waiting.
  */
@@ -93,11 +93,7 @@ extern unsigned char lbl_806D17F0;
 extern unsigned char lbl_806D17F1;
 /* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
  * original const object here; the host declaration follows the C initializer. */
-#ifdef __MWERKS__
 extern const int lbl_806D1A78;
-#else
-extern int lbl_806D1A78;
-#endif
 extern int g_localPcbRole;
 extern const float lbl_806DB358;
 extern const float lbl_806DB35C;
@@ -125,45 +121,45 @@ extern const float lbl_806DB3B0;
 extern const float lbl_806DB3B4;
 extern const float lbl_806DB3B8;
 extern const float lbl_806DB3C8;
-PcbMode *fn_801DAEC0(void);
+PcbMode *PcbLink_GetInstance(void);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
 void SetPcbScratchFlag_806d11a4(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 void PlayStats_IncSinglePlayJoin(void);
-int fn_8021B568(SyncWaiter *w);
-void fn_8021B5D4(SyncWaiter *w);
-void fn_8021B5F4(SyncWaiter *w, int a);
-void fn_801D9A2C(FlowPanel *p);
-void fn_801D9B70(FlowPanel *p, int pressed);
-void fn_801D9F88(FlowPanel *p, short flag);
-void fn_801D919C(FlowPanel *p);
-void fn_801D8E28(FlowPanel *p, float x, float y);
-void fn_801D9180(FlowPanel *p, int v);
+int CountFlagged__21clCSPartsContPlayerBTFv(SyncWaiter *w);
+void Close__21clCSPartsContPlayerBTFv(SyncWaiter *w);
+void SetLayer__21clCSPartsContPlayerBTFi(SyncWaiter *w, int a);
+void FlowPanel_Draw(FlowPanel *p);
+void FlowPanel_Update(FlowPanel *p, int pressed);
+void FlowPanel_Destroy(FlowPanel *p, short flag);
+void FlowPanel_Close(FlowPanel *p);
+void FlowPanel_SetPos(FlowPanel *p, float x, float y);
+void FlowPanel_SetLayer(FlowPanel *p, int v);
 void clFlowKart_SetupTextLayout(FlowPanel *p, int layout);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int mode);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int mode);
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
-void fn_8023CD3C(SceneObj *p, float a, float b);
-void fn_8023CCF8(SceneObj *p, float a, float b);
-void fn_8023CD24(SceneObj *p, float a, float b);
-void fn_8023CCCC(SceneObj *p, float a, float b);
-void fn_8023CEB4(SceneObj *p);
-void fn_8023CFD4(SceneObj *p);
-void fn_80232284(ItemMsgWnd *wnd, float t);
-void fn_801FE27C(int t);
-void fn_801FE348(void);
+void SpritePairOwner_SetFrontPos(SceneObj *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(SceneObj *p, float a, float b);
+void SpritePairOwner_SetBackPos(SceneObj *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(SceneObj *p, float a, float b);
+void SpritePairOwner_Reset(SceneObj *p);
+void SpritePairOwner_FadeIn(SceneObj *p);
+void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
+void UiSE_CountdownTick(int t);
+void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);
-void fn_80161F28(CoinPopupDetail *p, int flag);
-void fn_8016039C(CoinPopupDetail *p);
-void fn_80160588(CoinPopupDetail *p, int dir, bool b);
-void fn_801A0004(Sprite *spr);
-unsigned char fn_8019FE78(Sprite *spr);
+void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
+void ChoicePanel_Draw(CoinPopupDetail *p);
+void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
+void SpriteAnim_Draw(Sprite *spr);
+unsigned char SpriteAnim_IsPlaying(Sprite *spr);
 void Sprite_SetupAnim(Sprite *spr, int anim, int loop, int arg);
 unsigned char Sprite_AdvanceAnim(Sprite *spr, float dt);
-void fn_80121E10(ResCtrl *rc);
+void ResCtrl_Clear(ResCtrl *rc);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
@@ -209,12 +205,12 @@ static inline RankLog *GetRankLog() {
 }
 
 static inline void SetPcbMode(int mode) {
-    PcbMode *m = fn_801DAEC0();
+    PcbMode *m = PcbLink_GetInstance();
     m->mode = mode;
 }
 
 static inline void SetPcbSub(int sub) {
-    PcbMode *m = fn_801DAEC0();
+    PcbMode *m = PcbLink_GetInstance();
     m->sub = sub;
 }
 

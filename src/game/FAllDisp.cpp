@@ -1,6 +1,6 @@
 #include "game/types/text_word.h"
 /*
- * 0x80231D50..0x802321D4: clFAllDisp, the pulsing "ALL" banner (resource
+ * 0x80231D4C..0x802321D4: clFAllDisp, the pulsing "ALL" banner (resource
  * 0xC6F) that slides in above the face icons.
  * Owns .rodata 0x803DB630..0x803DB6E0: the leading block holds the RTTI names
  * of weak classes whose copies the linker dropped.
@@ -11,8 +11,8 @@
 extern "C" {
 extern unsigned char g_finalLapCoinJumpEnabled;
 void PreloadResource(int id);
-void fn_80120A08(int id);
-void fn_8011FAFC(ResCtrl *r, int prio);
+void ReleaseResource(int id);
+void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 }
 
 #pragma force_active on
@@ -30,8 +30,12 @@ public:
     VHolder<FlowFaderF> scale;
 
     clFAllDisp();
+    void Update();
     void Draw();
 };
+
+/* Called once per frame from the kart driver; empty. */
+void clFAllDisp::Update() {}
 
 void clFAllDisp::Draw() {
     if (g_finalLapCoinJumpEnabled == 1) {
@@ -45,10 +49,10 @@ void clFAllDisp::Draw() {
         float dy = -19.2f;
         r.Show(px, (y + dy) + slide.p->Value(), 1.0f);
         r.SetScale(s);
-        fn_8011FAFC(&r, 3);
+        SpriteHandle_DrawOnce(&r, 3);
         r.mode = 3;
         r.SetColor(fade.p->Value() | 0xFFFFFF00);
-        fn_8011FAFC(&r, 3);
+        SpriteHandle_DrawOnce(&r, 3);
     }
     fade.p->Step();
     slide.p->Step();
@@ -67,7 +71,7 @@ void clFAllDisp::Draw() {
 }
 
 clFAllDisp::~clFAllDisp() {
-    fn_80120A08(0xC6F);
+    ReleaseResource(0xC6F);
 }
 
 clFAllDisp::clFAllDisp() : visible(0), x(0.0f), y(0.0f), fade(new FlowFaderI), slide(new FlowFaderF(0.0f)), scale(new FlowFaderF(0.0f)) {

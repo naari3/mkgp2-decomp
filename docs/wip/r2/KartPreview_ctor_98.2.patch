@@ -22,10 +22,10 @@ index 9d90b15..1b8c2f3 100644
 -extern float lbl_806D76E4;
 +extern const float lbl_806D76E0;
 +extern const float lbl_806D76E4;
- extern char KartPreview_data_8048EAD8[];
- extern char clCSModelInterface_vtable_8048EAE8[];
+ extern char __vt__13clCSKartModel[];
+ extern char __vt__18clCSModelInterface[];
  
-@@ -319,20 +319,138 @@ KartPreview *fn_8013CB10(KartPreview *p, short flag) {
+@@ -319,20 +319,138 @@ KartPreview *__dt__13clCSKartModelFv(KartPreview *p, short flag) {
      return p;
  }
  
@@ -33,7 +33,7 @@ index 9d90b15..1b8c2f3 100644
 -extern void ResolveJointByName();
 -extern void clNormal3D_Construct();
 -extern void clNormal3D_SetFlags();
--extern void fn_8013BD7C();
+-extern void OrthoCam_Acquire();
 -extern void sprintf();
 -extern void HSD_JObjSetFlagsAll();
 -extern void HSD_JObjSetMtxDirtySub();
@@ -83,7 +83,7 @@ index 9d90b15..1b8c2f3 100644
 +extern KPJObj *ResolveJointByName(void *model, const char *name);
 +extern void clNormal3D_Construct(void *self, const char *name, int flags);
 +extern void clNormal3D_SetFlags(void *model, unsigned int flags, int b);
-+extern void fn_8013BD7C(void);
++extern void OrthoCam_Acquire(void);
 +extern int sprintf(char *buf, const char *fmt, ...);
 +extern void HSD_JObjSetFlagsAll(void *jobj, int flags);
 +extern void HSD_JObjSetMtxDirtySub(KPJObj *jobj);
@@ -130,8 +130,8 @@ index 9d90b15..1b8c2f3 100644
 +static const char sKP_hidden19[0x18] = "cart_punk_tire_rr_joint";
 +extern char *KartPreview_data_8048EA98[];
  extern void dtor_8013DCBC();
--asm void fn_8013CC24(void);
-+KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag);
+-asm void __ct__13clCSKartModelFiUc(void);
++KartPreview *__ct__13clCSKartModelFiUc(KartPreview *p, int chara, int flag);
 +
 +#define KP_JOBJ(j) ((KPJObj *)(j))
 +
@@ -181,7 +181,7 @@ index 9d90b15..1b8c2f3 100644
  };
  
  /* --- asm function bodies (.text order = fn address order) --- */
--asm void fn_8013CC24(void) { /* 0x8013CC24 size:0x88C */
+-asm void __ct__13clCSKartModelFiUc(void) { /* 0x8013CC24 size:0x88C */
 -    nofralloc
 -    stwu r1, -0x80(r1)
 -    mflr r0
@@ -193,19 +193,19 @@ index 9d90b15..1b8c2f3 100644
 -    stfd f29, 0x50(r1)
 -    psq_st f29, 0x58(r1), 0, 0
 -    stmw r25, 0x34(r1)
--    lis r7, clCSModelInterface_vtable_8048EAE8@ha
--    lis r6, KartPreview_data_8048EAD8@ha
+-    lis r7, __vt__18clCSModelInterface@ha
+-    lis r6, __vt__13clCSKartModel@ha
 -    mr r28, r3
 -    lis r8, KartPreview_rodata_803600E0@ha
--    addi r3, r7, clCSModelInterface_vtable_8048EAE8@l
--    addi r0, r6, KartPreview_data_8048EAD8@l
+-    addi r3, r7, __vt__18clCSModelInterface@l
+-    addi r0, r6, __vt__13clCSKartModel@l
 -    stw r3, 0x0(r28)
 -    mr r26, r4
 -    mr r29, r5
 -    addi r30, r8, KartPreview_rodata_803600E0@l
 -    stw r0, 0x0(r28)
--    bl fn_8013BD7C
--    bl fn_8013C428
+-    bl OrthoCam_Acquire
+-    bl PreviewLight_Acquire
 -    lfs f1, lbl_806D76E0(r2)
 -    li r0, 0x0
 -    lfs f0, lbl_806D76E8(r2)
@@ -773,17 +773,17 @@ index 9d90b15..1b8c2f3 100644
 +
 +#pragma push
 +#pragma use_lmw_stmw on
-+KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag) {
++KartPreview *__ct__13clCSKartModelFiUc(KartPreview *p, int chara, int flag) {
 +    char buf[0x28];
 +    CharacterData *cd;
 +    KPModelName *km;
 +    KPJObj *src;
 +    int i;
 +
-+    p->vtbl = clCSModelInterface_vtable_8048EAE8;
-+    p->vtbl = KartPreview_data_8048EAD8;
-+    fn_8013BD7C();
-+    fn_8013C428();
++    p->vtbl = __vt__18clCSModelInterface;
++    p->vtbl = __vt__13clCSKartModel;
++    OrthoCam_Acquire();
++    PreviewLight_Acquire();
 +    p->view_x = lbl_806D76E0;
 +    p->view_y = lbl_806D76E0;
 +    p->chara = chara;

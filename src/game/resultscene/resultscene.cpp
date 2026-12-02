@@ -159,7 +159,7 @@ extern const char lbl_80368C40[] = "THE TYPEFACES";
 extern const char lbl_80368C50[] = "INCLUDED HEREIN";
 extern const char lbl_80368C60[] = "ARE DEVELOPED BY";
 extern const char lbl_80368C74[] = "DYNACOMWARE.";
-extern const int Scene_8015BF18_rodata_80368C84[6] = {
+extern const int EndingIntroSpriteIds[6] = {
     0x79, 0x7D, 0x77, 0x7B, 0x78, 0x7C,
 };
 }
@@ -185,8 +185,8 @@ int clMessageTask::v14() {
 void clMessageTask::v10() {
     Obj8015E804 *o = reinterpret_cast<Obj8015E804 *>(this);
     if (o->mode != 1) {
-        fn_8011FAFC(o->sub, 3);
-        fn_801A0004(o->p6c);
+        SpriteHandle_DrawOnce(o->sub, 3);
+        SpriteAnim_Draw(o->p6c);
     }
 }
 
@@ -240,9 +240,9 @@ void clMessageTask::v0C() {
 
 clMessageTask::~clMessageTask() {
     if (idx % 2 == 0) {
-        fn_80192348(0x20);
+        ClSound_Stop(0x20);
     } else {
-        fn_80192348(0x21);
+        ClSound_Stop(0x21);
     }
 }
 
@@ -251,11 +251,11 @@ void clAccoladeTask::v10() {
     int i;
     if (o->on) {
         o->inner->v1C();
-        fn_8014017C(o->p1c);
-        fn_8011FAFC(o->res28, 0);
-        fn_8011FAFC(o->res80, 7);
-        if (o->stage >= 3) fn_801A0004(o->p24);
-        for (i = 0; i < 8; i++) fn_8011F994(i);
+        ConfettiField_Draw(o->p1c);
+        SpriteHandle_DrawOnce(o->res28, 0);
+        SpriteHandle_DrawOnce(o->res80, 7);
+        if (o->stage >= 3) SpriteAnim_Draw(o->p24);
+        for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
         o->on = 0;
     }
@@ -267,7 +267,7 @@ void clAccoladeTask::v0C() {
     if (!o->soundStarted) {
         if (SoundMgr_Play(o->sound)) o->soundStarted = 1;
     }
-    bool pressed = PopupInput_Get()->x18 == 1;
+    bool pressed = PopupInput_Get()->held == 1;
     switch (o->stage) {
     case 0: {
         unsigned int c = (unsigned char)(int)(lbl_806D86E8 * (lbl_806D8674 - o->timer / lbl_806D86A4));
@@ -301,7 +301,7 @@ void clAccoladeTask::v0C() {
         break;
     }
     case 3:
-        if (!fn_8019FE78(o->sprite)) {
+        if (!SpriteAnim_IsPlaying(o->sprite)) {
             o->timer = lbl_806D8678;
             o->stage = 4;
         }
@@ -327,7 +327,7 @@ void clAccoladeTask::v0C() {
     }
     o->timer += lbl_806D8674;
     o->inner->v14();
-    fn_80140344(o->p1c);
+    ConfettiField_Update(o->p1c);
     if (o->stage >= 3) Sprite_AdvanceAnim(o->sprite, lbl_806D878C);
     if (!o->on) o->on = 1;
 }
@@ -339,27 +339,27 @@ int clAccoladeTask::v14() {
 
 clAccoladeTask::~clAccoladeTask() {
     Sprite_Destroy(sprite, 1);
-    fn_80140810(p1c, 1);
+    ConfettiField_dtor(p1c, 1);
     delete inner;
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 void clStaffrollTask::v10() {
     ResultPartYD *o = reinterpret_cast<ResultPartYD *>(this);
     if (o->active) {
         RYBuf_Draw(o->buf);
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         RYPair_Draw(o->pair);
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
         RYKarts_Draw(o->karts);
-        fn_8011FAFC(o->res90, 7);
+        SpriteHandle_DrawOnce(o->res90, 7);
         HSD_StateInvalidate(-1);
         o->active = 0;
     }
 }
 
 extern "C" {
-void fn_8015D9F0(RYPair *p) {
+void RYPair_Update(RYPair *p) {
     if (!p->stopped) {
         if (++p->timer >= p->interval) {
             RYPair_Spawn(p);
@@ -394,7 +394,7 @@ void fn_8015D9F0(RYPair *p) {
 }
 
 extern "C" {
-void fn_8015D4F8(void *unused, float x, float y, int color, const char *text) {
+void EndingText_Draw(void *unused, float x, float y, int color, const char *text) {
     if (!text) return;
     unsigned long length = strlen(text);
     float alpha = lbl_806D8674;
@@ -407,31 +407,31 @@ void fn_8015D4F8(void *unused, float x, float y, int color, const char *text) {
     for (unsigned int i = 0; i < length; ++i, ++text) {
         if (!*text) return;
         if (*text == 'i') {
-            fn_80169468(1, 0x1dc5, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc5, 0);
         } else if (*text >= 'A' && *text <= 'Z') {
-            fn_80169468(1, *text + 0x1d60, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d60, 0);
         } else if (*text >= 'a' && *text <= 'z') {
-            fn_80169468(1, *text + 0x1d40, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d40, 0);
         } else if (*text == '.') {
-            fn_80169468(1, 0x1dbb, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbb, 0);
         } else if (*text == '<') {
-            fn_80169468(1, 0x1dbc, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbc, 0);
         } else if (*text == '>') {
-            fn_80169468(1, 0x1dbd, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbd, 0);
         } else if (*text == '(') {
-            fn_80169468(1, 0x1dbe, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbe, 0);
         } else if (*text == ')') {
-            fn_80169468(1, 0x1dbf, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbf, 0);
         } else if (*text == '2') {
-            fn_80169468(1, 0x1dc0, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc0, 0);
         } else if (*text == '?') {
-            fn_80169468(1, 0x1dc1, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc1, 0);
         } else if (*text == '+') {
-            fn_80169468(1, 0x1dc2, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc2, 0);
         } else if (*text == '-') {
-            fn_80169468(1, 0x1dc3, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc3, 0);
         } else if (*text == '&') {
-            fn_80169468(1, 0x1dc4, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc4, 0);
         }
     }
 }
@@ -460,7 +460,7 @@ void clStaffrollTask::v0C() {
     if (lbl_806D86F4 == timer) reinterpret_cast<ResultKartSet *>(karts)->on2 = 1;
     KartSet_Update(reinterpret_cast<ResultKartSet *>(karts));
     if (lbl_806D8710 == timer) reinterpret_cast<RYPair *>(pair)->stopped = 1;
-    fn_8015D9F0(reinterpret_cast<RYPair *>(pair));
+    RYPair_Update(reinterpret_cast<RYPair *>(pair));
     {
         float base = lbl_806D8718 * (timer - lbl_806D871C) + lbl_806D8714;
         for (i = 0;; i++) {
@@ -470,7 +470,7 @@ void clStaffrollTask::v0C() {
             y = lbl_80490080[i].y - base;
             if (y > lbl_806D8720 && y < lbl_806D8724) {
                 float x = lbl_80490080[i].big == 1 ? lbl_806D8728 : lbl_806D872C;
-                fn_8015D4F8(this, x, y, lbl_80490080[i].color, text);
+                EndingText_Draw(this, x, y, lbl_80490080[i].color, text);
             }
         }
     }
@@ -486,18 +486,18 @@ void clStaffrollTask::v0C() {
             fade = lbl_806D8678;
         }
         if (mode != 0) {
-            fn_801695E0(5, 0xfc1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
-            fn_801695E0(5, 0xfc2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
-            fn_801695E0(5, 0x2afc, 0, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D873C + a, lbl_806D8674, 0xfc1, 0);
+            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674, 0xfc2, 0);
+            Draw2D_SpriteAlpha(5, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674, 0x2afc, 0);
         } else {
-            fn_801695E0(5, 0x17a1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
-            fn_801695E0(5, 0x17a2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
-            fn_80169334(5, 0x2afc, 0, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f);
+            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D873C + a, lbl_806D8674, 0x17a1, 0);
+            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674, 0x17a2, 0);
+            Draw2D_SpriteScaledAlpha(5, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f, 0x2afc, 0);
         }
     }
     if ((InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x100)) &&
         fade < lbl_806D8678) {
-        if (fn_8019083C(2)) fn_80190A70(2, 1);
+        if (clStream_IsPlaying(2)) clStream_fade(2, 1);
         fade = lbl_806D8678;
     }
     float fd = fade;
@@ -525,11 +525,11 @@ clStaffrollTask::~clStaffrollTask() {
     delete pair;
     if (buf) delete buf;
     delete karts;
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 extern "C" {
-clSceneInterface *fn_8015CB5C(int cup) {
+clSceneInterface *clCSSceneEnding_Create(int cup) {
     return new clCSSceneEnding(cup);
 }
 }
@@ -541,12 +541,12 @@ void clCSSceneEnding::Destroy() {
 
 clCSSceneEnding::~clCSSceneEnding() {
     if (obj) delete obj;
-    if (fn_8019083C(2)) fn_801909A4(2);
+    if (clStream_IsPlaying(2)) clStream_stop(2);
 }
 
 clStaffrollTask::clStaffrollTask(int n) {
-    fn_80121210();
-    mode = fn_80169E20();
+    SpriteHandle_ResetAll();
+    mode = Backup_GetRegion();
     half = n / 2;
     idx = n;
     timer = lbl_806D8678;

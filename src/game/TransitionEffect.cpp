@@ -6,7 +6,11 @@
  * `-inline deferred,auto -RTTI on`: the class data comes out before the jump
  * tables, and functions come out in reverse source order, so the file reads
  * from the last address to the first. The member types and most functions
- * still carry the working names of the earlier C-style version. */
+ * still carry the working names of the earlier C-style version.
+ * The member holders and teSingleton are templates from headers, so under
+ * -sym on their out-of-line destructors follow the file's .text; the dead
+ * out-of-line constructor at the end generates them where the target has
+ * them (docs/notes/rtti_classes.md, "clScreenEffect"). */
 #include "game/types/size_t.h"
 #include "game/TransitionEffectPrivate.h"
 #include "game/singleton.h"
@@ -26,40 +30,37 @@ void *Alloc(unsigned long);
 void clNormal3D_Construct(void *, const char *, int);
 void Object_JObjUpdate_870(void *, int);
 void Object_SetByte48(void *, int);
-void fn_801F6804(void *);
-extern TransitionEffectView *lbl_806D109C;
-extern void *TransitionEffect_data_803FE37C[];
+void NamCamTexture_ctor(void *);
+extern void *__vt__14clScreenEffect[];
 }
 void *operator new(size_t);
 
 struct TransitionFadeInit : TransitionFade {
     TransitionFadeInit() { delay = 0.0f; remaining = 0.0f; }
+    ~TransitionFadeInit() {}
 };
 struct TransitionIrisInit : TransitionIris {
     TransitionIrisInit() { remaining = 0.0f; step = 0.0f; closing = 1; }
+    ~TransitionIrisInit() {}
 };
 struct TransitionShakeInit {
     float remaining;
     TransitionShakeInit() { remaining = 0.0f; }
+    ~TransitionShakeInit() {}
 };
 struct TransitionFlashInit : TransitionFlash {
     TransitionFlashInit() { remaining = 0.0f; active = 0; }
+    ~TransitionFlashInit() {}
 };
 struct TransitionQuadInit : TransitionQuad {
     TransitionQuadInit() { active = 0; }
+    ~TransitionQuadInit() {}
 };
 struct TransitionModelInit {
     unsigned char opaque[0x5C];
     TransitionModelInit() { clNormal3D_Construct(this, "warp.dat", 1); }
 };
-/* Destructor declarations bridge to the owned deleting dtors below. The
- * model owner is constructed only after its nested new expression completes. */
-template <class T> struct TransitionModelOwnerT {
-    void *object;
-    TransitionModelOwnerT() : object(new T) {}
-    ~TransitionModelOwnerT() throw();
-};
-template <> TransitionModelOwnerT<TransitionModelInit>::~TransitionModelOwnerT() throw();
+#include "game/TransitionEffectMembers.h"
 typedef TransitionModelOwnerT<TransitionModelInit> TransitionModelOwner;
 struct TransitionRouletteInit {
     TransitionModelOwner holder;
@@ -73,39 +74,8 @@ struct TransitionRouletteInit {
         remaining = 0.0f;
     }
 };
-/* A constructor keeps allocation failure cleanups native. The owner views
- * above describe the same pointer layout without imposing shared headers. */
-template <class T> struct TransitionOwner {
-    T *p;
-    TransitionOwner() : p(new T) {}
-    ~TransitionOwner();
-};
+#include "game/types/teSingleton.h"
 class clScreenEffect;
-/* The singleton base of the original (RTTI name "teSingleton<clScreenEffect>"). */
-template <class T> struct teSingleton {
-    teSingleton() { lbl_806D109C = (TransitionEffectView *)this; }
-    virtual ~teSingleton();
-};
-/* Member types with a destructor of their own; the destructors are defined
- * near the end of this file (see the note there). */
-template <class T> struct TransitionEmptyMember {
-    ~TransitionEmptyMember();
-};
-template <class T> struct TransitionRenderState {
-    unsigned char opaque[0x4C];
-    TransitionRenderState() { fn_801F6804(this); }
-    ~TransitionRenderState();
-};
-/* Declared before the class uses them, as the language asks (clang insists). */
-template <> teSingleton<clScreenEffect>::~teSingleton();
-template <> TransitionOwner<TransitionFadeInit>::~TransitionOwner();
-template <> TransitionOwner<TransitionIrisInit>::~TransitionOwner();
-template <> TransitionOwner<TransitionShakeInit>::~TransitionOwner();
-template <> TransitionOwner<TransitionFlashInit>::~TransitionOwner();
-template <> TransitionOwner<TransitionQuadInit>::~TransitionOwner();
-template <> TransitionOwner<TransitionRouletteInit>::~TransitionOwner();
-template <> TransitionEmptyMember<clScreenEffect>::~TransitionEmptyMember();
-template <> TransitionRenderState<clScreenEffect>::~TransitionRenderState();
 class clScreenEffect : public teSingleton<clScreenEffect> {
 public:
     TransitionOwner<TransitionFadeInit> fade;
@@ -120,17 +90,14 @@ public:
     TransitionEmptyMember<clScreenEffect> emptyMember;
     unsigned char align[2];
     TransitionRenderState<clScreenEffect> renderState;
-    clScreenEffect() {
-        mode = 0;
-        duration = 0.0f;
-    }
+    clScreenEffect();
     virtual ~clScreenEffect();
     static TransitionEffectView *Create();
 };
 inline TransitionEffectView *clScreenEffect::Create()
 {
-    if (SINGLETON_INSTANCE(lbl_806D109C) == 0) new clScreenEffect;
-    return SINGLETON_INSTANCE(lbl_806D109C);
+    if (SINGLETON_INSTANCE(ms_instance) == 0) new clScreenEffect;
+    return (TransitionEffectView *)SINGLETON_INSTANCE(ms_instance);
 }
 
 
@@ -168,14 +135,7 @@ float (*CObj_GetProjMatrix_Cached(void *))[4];
 void Object_SetJObjPositionXYZ(void *, float, float, float);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
 void Object_SetColorRGBA(void *, int, float, float, float, float);
-#ifdef __MWERKS__
-void JObjTree_TranslateAndMul(void *, int, float, float);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void JObjTree_TranslateAndMul(void *, float, float, int);
-static inline void JObjTree_TranslateAndMul_Reordered(void *a0, int a1, float a2, float a3) { JObjTree_TranslateAndMul(a0, a2, a3, a1); }
-#define JObjTree_TranslateAndMul JObjTree_TranslateAndMul_Reordered
-#endif
+void JObjTree_TranslateAndMul(void *, float, float, int);
 void Object_RenderJObjTree(void *, int);
 GXTexObj *BackupBuffer_InitAsTexture();
 float Saturate_Double(float, float, float);
@@ -234,8 +194,8 @@ static inline void RestoreScreenChannel()
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self, float fade, float angle);
 
 extern "C" {
-void fn_801F6588(int);
-void fn_801F6790(void *);
+void OverlayView_Setup(int);
+void GXSavedState_Restore(void *);
 void HSD_StateInvalidate(unsigned long);
 extern float TransitionEffect_RenderPass_bss_806D1160, TransitionEffect_RenderPass_bss_806D1168;
 extern signed char TransitionEffect_RenderPass_bss_806D1164, TransitionEffect_RenderPass_bss_806D116C;
@@ -320,25 +280,8 @@ static inline void ScreenRouletteTableQuad(float ox, float oy)
 
 
 
-/* fakematch (ordering): the destructors of the base and of the members are
- * written as explicit specializations, i.e. ordinary functions, in the order
- * the target has them counted from the end of the unit. Natural code would be
- * `~TransitionOwner() { delete p; }` etc. inside the templates, but then the
- * compiler emits the out-of-line copies right after TransitionEffect_GetOrCreate
- * instead of after every other function. Automatic inlining still puts them
- * into ~clScreenEffect. */
-template <> teSingleton<clScreenEffect>::~teSingleton() {}
-template <> TransitionOwner<TransitionFadeInit>::~TransitionOwner() { if (p != 0) delete p; }
-template <> TransitionOwner<TransitionIrisInit>::~TransitionOwner() { if (p != 0) delete p; }
-template <> TransitionOwner<TransitionShakeInit>::~TransitionOwner() { if (p != 0) delete p; }
-template <> TransitionOwner<TransitionFlashInit>::~TransitionOwner() { if (p != 0) delete p; }
-template <> TransitionOwner<TransitionQuadInit>::~TransitionOwner() { if (p != 0) delete p; }
-template <> TransitionModelOwnerT<TransitionModelInit>::~TransitionModelOwnerT() throw() { Object_DtorWithGXSync(object, 1); }
-template <> TransitionOwner<TransitionRouletteInit>::~TransitionOwner() { delete p; }
-template <> TransitionEmptyMember<clScreenEffect>::~TransitionEmptyMember() {}
-template <> TransitionRenderState<clScreenEffect>::~TransitionRenderState() {}
 
-extern "C" int CameraEffect_Apply(TransitionEffectView *self, int mode, float duration)
+extern "C" int CameraEffect_Apply(TransitionEffectView *self, float duration, int mode)
 {
     switch (mode) {
     case 0: break;
@@ -401,8 +344,14 @@ extern "C" int ShadowBillboard_SetEffectParams(TransitionEffectView *self, int m
     return 1;
 }
 
-/* The target keeps copies that copy propagation would fold here. */
-#pragma opt_propagation off
+/* The view transform goes through a null-checking helper. The check on
+ * &position folds away, but it splits the block, so the camera table base
+ * stays in a saved register from the top of the function (no
+ * opt_propagation pragma needed). */
+static inline void TransformToView(MtxPtr m, Vec *v)
+{
+    if (v) PSMTXMultVec(m, v, v);
+}
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self, float fade, float angle)
 {
     const Vec *camera = TransitionEffect_rodata_80311CA0;
@@ -411,11 +360,11 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
     position.x = 0.0f;
     position.y = 0.0f;
     position.z = (-5e+02f) * fade + (-1e+03f) * (1.0f - fade);
-    PSMTXMultVec(matrix, &position, &position);
+    TransformToView(matrix, &position);
     Object_SetJObjPositionXYZ(self->holder.object, position.x, position.y, position.z);
     Object_SetJObjScaleXYZ(self->holder.object, 4e+01f, 4e+01f, 4e+01f);
     Object_SetColorRGBA(self->holder.object, 0, fade, fade, fade, fade);
-    JObjTree_TranslateAndMul(self->holder.object, 0, 0.0f, angle);
+    JObjTree_TranslateAndMul(self->holder.object, 0.0f, angle, 0);
     Object_RenderJObjTree(self->holder.object, 7);
     float c;
     float alpha = 0.8f * self->fade;
@@ -451,7 +400,6 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
     ScreenPosition(x0, y1); ScreenColor(r,g,b,a);
     RestoreScreenChannel();
 }
-#pragma opt_propagation reset
 
 /* fakematch: with automatic inlining on, RenderPass would swallow this. */
 #pragma dont_inline on
@@ -501,8 +449,8 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     ScopedTimer timer(0x2C);
     if (self->mode != pass) return;
     if (self->mode != 3) {
-        fn_801F6804(self->rest + 3);
-        fn_801F6588(0);
+        NamCamTexture_ctor(self->rest + 3);
+        OverlayView_Setup(0);
     }
     switch (pass) {
     case 0: break;
@@ -622,7 +570,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     if (self->mode != 3) {
         HSD_StateInvalidate(-1);
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
-        fn_801F6790(self->rest + 3);
+        GXSavedState_Restore(self->rest + 3);
     }
 }
 
@@ -719,6 +667,15 @@ extern "C" void TransitionEffect_Tick(TransitionEffectView *self)
     }
     if (!fadeActive && !irisActive && !shakeActive && !(unsigned char)flashActive && !quadActive && !rouletteActive)
         self->mode = 0;
+}
+
+/* An ordinary out-of-line constructor: deferred mode inlines it into
+ * TransitionEffect_GetOrCreate and mwld strips this copy, but it is generated
+ * right after the destructor, and its cleanup generates the member and base
+ * destructors (in destruction order) there, as in the target. */
+clScreenEffect::clScreenEffect() {
+    mode = 0;
+    duration = 0.0f;
 }
 
 clScreenEffect::~clScreenEffect() {}

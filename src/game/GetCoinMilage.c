@@ -18,16 +18,16 @@ void SetKartVariantOnPlayer(PlayerData *p, int v) {
     p->kartVariant = v;
 }
 
-void fn_801D5DB4(PlayerData *p, int v) {
+void PlayerData_SetVariant(PlayerData *p, int v) {
     if (v < 0 || v >= 13) {
         v = 0;
     }
     p->variant = v;
 }
 
-void fn_801D5DD0(PlayerData *p) {
-    if (p->raceCount < 50) {
-        p->raceCount++;
+void PlayerData_IncPlayCount(PlayerData *p) {
+    if (p->playCount < 50) {
+        p->playCount++;
     }
 }
 
@@ -52,11 +52,11 @@ static inline int ExcludePairs(PlayerData *p, int n) {
     return n;
 }
 
-int fn_801D5DE8(PlayerData *p) {
+int PlayerData_GetItemTotal(PlayerData *p) {
     return ExcludePairs(p, 0x79);
 }
 
-int fn_801D5E80(PlayerData *p) {
+int PlayerData_CountItems(PlayerData *p) {
     int n = 0;
     int i;
     for (i = 0; i < 0x79; i++) {
@@ -67,8 +67,8 @@ int fn_801D5E80(PlayerData *p) {
     return ExcludePairs(p, n);
 }
 
-int fn_801D5F40(PlayerData *p) {
-    if (p->unk_121[0] == 1 || p->unk_121[1] == 1 || p->unk_121[2] == 1) {
+int PlayerData_HasExtraItem(PlayerData *p) {
+    if (p->extraFlags[0] == 1 || p->extraFlags[1] == 1 || p->extraFlags[2] == 1) {
         return 1;
     }
     return 0;

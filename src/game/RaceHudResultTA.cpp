@@ -79,32 +79,7 @@ struct StrBox {
     StrBox(int a, int b, int c, int d, int e);
 };
 
-class clCSResultTA : public clCTaskInterface {
-public:
-    int layer;
-    float f14;
-    float f18;
-    float f1C;
-    int f20;
-    int rank;
-    unsigned char f28;
-    unsigned char f29;
-    float time;
-    float f30;
-    CountText *text;
-    StrGauge *gauge;
-    StrDigit *digits[9];
-    clCSPartsAppearGhost *f60;
-    int f64;
-    StrBox *box;
-    int f6C;
-    short f70[6];
-    clCSResultTA(int layer, int id);
-    virtual void Draw();
-    virtual ~clCSResultTA();
-    virtual void Delete();
-    virtual void Update();
-};
+#include "game/types/clCSResultTA.h"
 
 struct clCSPartsAppearGhost : clCSPartsMsgWindow {
     clCSPartsAppearGhost() : clCSPartsMsgWindow() {}
@@ -152,14 +127,14 @@ inline unsigned char clCSResultTA_Pressed(int mask) {
 inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
     int i;
     float t;
-    LUT_Sin12Bit(3.0f * self->f1C);
-    if (self->f18 > 10.0f) {
-        t = Saturate_Double((self->f18 - 10.0f) / 25.0f, 0.0f, 1.0f);
-        fn_80169468(self->layer, 0x9A4, 0, 173.0f - 320.0f * (1.0f - t), 112.0f, 1.0f, 1.0f, 1.0f, a);
+    LUT_Sin12Bit(3.0f * self->blinkT);
+    if (self->slideT > 10.0f) {
+        t = Saturate_Double((self->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
+        Draw2D_SpriteRGBA(self->layer, 173.0f - 320.0f * (1.0f - t), 112.0f, 1.0f, 1.0f, 1.0f, a, 0x9A4, 0);
     }
     for (i = 0; i < 9; i++) {
-        if (!(self->f18 < 10.0f + 2.0f * (float)i)) {
-            t = Saturate_Double((self->f18 - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
+        if (!(self->slideT < 10.0f + 2.0f * (float)i)) {
+            t = Saturate_Double((self->slideT - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
             if (0.0f == t) {
                 self->digits[i]->Start();
             }
@@ -169,10 +144,10 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
             ((VObj14 *)self->digits[i])->v18();
         }
     }
-    self->f18 += 1.0f;
-    self->f1C += 1.0f;
-    if (self->f1C >= 60.0f) {
-        self->f1C = 0.0f;
+    self->slideT += 1.0f;
+    self->blinkT += 1.0f;
+    if (self->blinkT >= 60.0f) {
+        self->blinkT = 0.0f;
     }
     ((GaugePos *)self->gauge)->alpha = a;
     ((VObj14 *)self->gauge)->v14();
@@ -195,10 +170,6 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
 
 
 
-
-void clCSResultTA::Delete() {
-    delete this;
-}
 
 void clCSPartsAppearGhost::m20() {
     Put(0x580, 0, 134.0f, lbl_806D7D68, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60);
@@ -224,21 +195,21 @@ void clCSPartsAppearGhost::PrintClassNames() {
 clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
-    f14 = lbl_806D7D68;
-    f18 = lbl_806D7D68;
-    f1C = lbl_806D7D68;
-    f20 = 0;
+    timer = lbl_806D7D68;
+    slideT = lbl_806D7D68;
+    blinkT = lbl_806D7D68;
+    state = 0;
     time = g_totalRaceTime;
     f30 = lbl_806D7E00;
     rank = TaRecord_GetLastInsertedRank();
     f28 = fn_80169DF0();
-    f29 = fn_8024F588()[1];
-    f60 = 0;
+    ghostAppeared = RoundResult_GetInstance()[1];
+    ghostMsg = 0;
     for (i = 0; i < 6; i++) {
-        f70[i] = 0;
+        name[i] = 0;
     }
     for (i = 0; i < 9; i++) {
-        char *res = fn_80167744(8 - i, time) + 0x998;
+        char *res = Time_GetClockDigit(8 - i, time) + 0x998;
         digits[i] = new StrDigit(res);
         digits[i]->SetKind(ly);
         digits[i]->Start();
@@ -248,9 +219,9 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     f64 = 0;
     gauge->SetKind(ly);
     box = new StrBox(0x74, -1, 0x1872, -1, 4);
-    fn_8023CEB4(box);
-    fn_8023CD3C(box, 286.0f, 454.0f);
-    fn_8023CCF8(box, 345.0f, 450.0f);
+    SpritePairOwner_Reset(box);
+    SpritePairOwner_SetFrontPos(box, 286.0f, 454.0f);
+    SpritePairOwner_SetFrontHandlePos(box, 345.0f, 450.0f);
     f6C = 0;
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
@@ -262,13 +233,13 @@ clCSResultTA::~clCSResultTA() {
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     if (text != 0) ((VObjC *)text)->vC();
     delete (VObj14 *)gauge;
-    fn_8023CFE0(box, 1);
-    if (f60 != 0) delete (VObj14 *)f60;
+    SpritePairOwner_dtor(box, 1);
+    if (ghostMsg != 0) delete (VObj14 *)ghostMsg;
     for (i = 0; i < 9; i++) delete (VObj14 *)digits[i];
 }
 
 clCSPartsAppearGhost::~clCSPartsAppearGhost() {
-    fn_80120A08(0x580);
+    ReleaseResource(0x580);
 }
 
 void clCSResultTA::Update() {
@@ -277,58 +248,58 @@ void clCSResultTA::Update() {
     float a;
     float t;
     float x;
-    switch (self->f20) {
+    switch (self->state) {
     case 0:
         clCSResultTA_DrawRank(self, 1.0f);
-        if (145.0f == self->f14) {
+        if (145.0f == self->timer) {
             StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-            fn_8023CFD4(self->box);
+            SpritePairOwner_FadeIn(self->box);
         }
-        if ((self->f14 += 1.0f) >= 450.0f || (self->f14 > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
-            fn_8023CFC8(self->box);
-            self->f14 = 0.0f;
+        if ((self->timer += 1.0f) >= 450.0f || (self->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
+            SpritePairOwner_FadeOut(self->box);
+            self->timer = 0.0f;
             self->fC = 1;
-            self->f20 = 5;
+            self->state = 5;
         }
         break;
     case 1:
-        a = 1.0f - self->f14 / 30.0f;
+        a = 1.0f - self->timer / 30.0f;
         clCSResultTA_DrawRank(self, a);
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
-        if ((self->f14 += 1.0f) >= 30.0f) {
-            self->f14 = 0.0f;
-            if (self->f29 == 1) {
-                self->f20 = 2;
+        if ((self->timer += 1.0f) >= 30.0f) {
+            self->timer = 0.0f;
+            if (self->ghostAppeared == 1) {
+                self->state = 2;
             } else if (self->f28 == 0) {
-                self->f20 = 3;
+                self->state = 3;
             } else {
-                self->f20 = 5;
+                self->state = 5;
             }
         }
         break;
     case 2:
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        if (self->f60 == 0) {
+        if (self->ghostMsg == 0) {
             clCSPartsAppearGhost *m = new clCSPartsAppearGhost;
-            self->f60 = m;
+            self->ghostMsg = m;
             if (m != 0) {
-                self->f60->SetKind(self->layer);
+                self->ghostMsg->SetKind(self->layer);
             }
         } else {
-            ((VObj14 *)self->f60)->v14();
-            if (self->f60->active) {
-                delete (VObj14 *)self->f60;
-                self->f60 = 0;
-                self->f14 = 0.0f;
+            ((VObj14 *)self->ghostMsg)->v14();
+            if (self->ghostMsg->active) {
+                delete (VObj14 *)self->ghostMsg;
+                self->ghostMsg = 0;
+                self->timer = 0.0f;
                 if (self->rank >= 0 && self->rank < 10) {
                     if (self->f28 == 0) {
-                        self->f20 = 3;
+                        self->state = 3;
                     } else {
-                        self->f20 = 5;
+                        self->state = 5;
                     }
                 } else {
                     self->fC = 1;
-                    self->f20 = 6;
+                    self->state = 6;
                 }
             }
         }
@@ -336,9 +307,9 @@ void clCSResultTA::Update() {
     case 3: {
         TaEntry *e;
         void *p;
-        self->f14 += 1.0f;
+        self->timer += 1.0f;
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        t = self->f14;
+        t = self->timer;
         x = 284.0f;
         if (t < 10.0f) {
             x += 640.0f;
@@ -347,10 +318,10 @@ void clCSResultTA::Update() {
         } else if (t < 30.0f) {
             x += -20.0f + 21.0f * (t - 25.0f) / 5.0f;
         }
-        fn_801698B4(self->layer, 0x8AE, 0, x, 60.0f);
+        Draw2D_Sprite(self->layer, x, 60.0f, 0x8AE, 0);
         self->f6C = 0;
         e = TaRecord_GetEntry_Current(self->rank);
-        wcscpy(e, self->f70);
+        wcscpy(e, self->name);
         p = StrTitle_GetInstance();
         if (p != 0) {
             int ra;
@@ -360,14 +331,14 @@ void clCSResultTA::Update() {
                 e->titleB = rb;
             }
         }
-        self->f20 = 4;
-        self->f14 = 0.0f;
+        self->state = 4;
+        self->timer = 0.0f;
         break;
     }
     case 4:
-        self->f14 += 1.0f;
+        self->timer += 1.0f;
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        t = self->f14;
+        t = self->timer;
         if (t < 7.0f) {
             x = 50.0f * (t / 7.0f) + 284.0f;
         } else if (t < 13.0f) {
@@ -379,44 +350,44 @@ void clCSResultTA::Update() {
         } else {
             x = -356.0f;
         }
-        fn_801698B4(self->layer, 0x8AE, 0, x, 60.0f);
-        if (self->f14 > 20.0f) {
-            self->f20 = 5;
-            self->f14 = 0.0f;
+        Draw2D_Sprite(self->layer, x, 60.0f, 0x8AE, 0);
+        if (self->timer > 20.0f) {
+            self->state = 5;
+            self->timer = 0.0f;
         }
         break;
     case 5:
-        if (0.0f == self->f14) {
-            fn_80120A08(0x8AE);
+        if (0.0f == self->timer) {
+            ReleaseResource(0x8AE);
         }
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        if ((self->f14 += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
+        if ((self->timer += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
             self->fC = 1;
-            self->f14 = 0.0f;
-            self->f20 = 6;
+            self->timer = 0.0f;
+            self->state = 6;
         }
         break;
     }
-    fn_8023CDA8(self->box);
+    SpritePairOwner_Tick(self->box);
     if (self->text != 0) {
         if (Countdown_IsDone((Countdown *)self->text)) {
             ((VObjC *)self->text)->v10();
         }
     }
-    if (self->f60 != 0) {
-        ((VObj14 *)self->f60)->v18();
+    if (self->ghostMsg != 0) {
+        ((VObj14 *)self->ghostMsg)->v18();
     }
     RumbleUpdate();
 }
 
 void clCSResultTA::Draw() {
-    fn_8023CD54(box);
+    SpritePairOwner_Draw(box);
     if (text != 0) {
         if (Countdown_Tick((Countdown *)text)) {
             ((VObjC *)text)->v14();
         }
     }
-    if (f60 != 0) {
-        ((VObj14 *)f60)->v1C();
+    if (ghostMsg != 0) {
+        ((VObj14 *)ghostMsg)->v1C();
     }
 }

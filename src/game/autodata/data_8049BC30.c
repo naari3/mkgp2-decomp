@@ -7,20 +7,20 @@
 
 extern void clFlowKart_Update();
 extern void dtor();
-extern void fn_801D2F0C();
-extern void fn_801D3118();
-extern void fn_801D3364();
-extern void fn_801D3480();
-extern void fn_801D35D4();
-extern void fn_801D394C();
-extern void fn_801D3A70();
-extern void fn_801D3B7C();
-extern void fn_801D3FF0();
-extern void fn_801D7CC4();
-extern void fn_801DA46C();
-extern void fn_801DA574();
-extern void fn_801DA700();
-extern void fn_801DAB20();
+extern void Update__Q214nsFlowBtPlease13clPlayerPlateFv();
+extern void Draw__Q214nsFlowBtPlease13clPlayerPlateFv();
+extern void __dt__Q214nsFlowBtPlease13clPlayerPlateFv();
+extern void Draw__13clFlashViewerFv();
+extern void Update__13clFlashViewerFv();
+extern void __dt__13clFlashViewerFv();
+extern void Draw__14clSpriteViewerFv();
+extern void Update__14clSpriteViewerFv();
+extern void __dt__14clSpriteViewerFv();
+extern void Draw__10clFlowKartFv();
+extern void Draw__12clFlowFigureFv();
+extern void Update__12clFlowFigureFv();
+extern void __dt__12clFlowFigureFv();
+extern void __dt__12clAdjustmentFv();
 extern char data_8049B530_rodata_8039D8C0[];
 extern char data_8049B530_rodata_8039D8CC[];
 extern char data_8049B530_rodata_8039D8D8[];
@@ -105,14 +105,14 @@ extern char lbl_8039DDA0[];
 extern char lbl_806CFE88[];
 extern char data_8049B530_data_806CFE90[];
 extern char lbl_806CFE98[];
-extern char lbl_806CFEA0[];
+extern char __RTTI__13clFlashViewer[];
 extern char lbl_806CFEAC[];
-extern char lbl_806CFEB4[];
+extern char __RTTI__14clSpriteViewer[];
 extern char data_8049B530_data_806CFEC0[];
-extern char data_8049B530_data_806CFEC8[];
+extern char __RTTI__10clFlowKart[];
 extern char lbl_806CFED8[];
-extern char lbl_806CFEE0[];
-extern char lbl_806CFEE8[];
+extern char __RTTI__12clFlowFigure[];
+extern char __RTTI__12clAdjustment[];
 extern char lbl_806DA080[];
 extern char lbl_806DA088[];
 extern char lbl_806DA090[];
@@ -132,13 +132,13 @@ extern char lbl_806DA0F8[];
 extern char lbl_806DA100[];
 extern char lbl_806DA108[];
 
-/* layout as declared in src/game/fn_801DB800.c */
+/* layout as declared in src/game/EnemyItemTable_GetEffectKind.c */
 #include "game/types/TableEntry_8049BC30.h"
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
-TableEntry_8049BC30 lbl_8049BC30[159] = {
+TableEntry_8049BC30 g_enemyItemTable[159] = {
     { 0, 0, 60, 1.0f, 0, 0, 0, 0 },
     { 6, 180, 120, 0.2f, 0, 0, 0, 0 },
     { 6, 180, 120, 0.2f, 0, 0, 0, 0 },

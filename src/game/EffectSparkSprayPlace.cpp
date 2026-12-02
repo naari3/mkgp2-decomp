@@ -28,7 +28,7 @@ struct SprayEffect {
 };
 extern "C" {
 void Vec3_Copy(SprayVec *, const SprayVec *);
-void Vec3_Scale(SprayVec *, const SprayVec *, float);
+void Vec3_Scale(float, SprayVec *, const SprayVec *);
 void Vec3_Add_DestFirst(SprayVec *, const SprayVec *, const SprayVec *);
 #ifdef __MWERKS__
 void VfxSlot_SetPositionFromVec(void *, SprayVec);
@@ -38,8 +38,8 @@ extern void VfxSlot_SetPositionFromVec(void *, SprayVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, SprayVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 
 void Effect_SparkSpray_PlaceChildren(SprayEffect *effect, const SprayVec *position, float scale, float alpha) {
     if (effect) {
@@ -52,12 +52,12 @@ void Effect_SparkSpray_PlaceChildren(SprayEffect *effect, const SprayVec *positi
             child = group->children[i];
             if (child) {
                 SprayVec offset;
-                Vec3_Scale(&offset, &child->local, scale);
+                Vec3_Scale(scale, &offset, &child->local);
                 Vec3_Add_DestFirst(&child->position, position, &offset);
                 child->position.y += child->verticalOffset;
                 VfxSlot_SetPositionFromVec(child->slot, child->position);
-                VfxSlot_SetRotationZ(child->slot, child->rotation);
-                VfxSlot_SetScaleUniform(child->slot, child->scale);
+                VfxSlot_SetRotationZ(child->rotation, child->slot);
+                VfxSlot_SetScaleUniform(child->scale, child->slot);
                 child->alpha = alpha;
                 if (!group->children[i]->cleanup) child->visible = 1;
             }

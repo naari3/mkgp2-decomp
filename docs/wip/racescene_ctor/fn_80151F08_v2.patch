@@ -16,7 +16,7 @@ index aaf185c..02555c1 100644
  extern void PreloadEffectResources();
  extern void PreloadItemResources();
  void *ResolveJointByName(void *root, char *name);
-@@ -372,8 +372,8 @@ extern void fn_80293BBC();
+@@ -372,8 +372,8 @@ extern void AmSys_GetInfo();
  int isJapanese(void);
  extern unsigned int g_kartStartSlot;
  extern unsigned int lbl_806D7F68;
@@ -48,20 +48,20 @@ index aaf185c..02555c1 100644
  extern unsigned int lbl_8041BC00[];
  extern char *Scene_8014E0C4_data_8048F178[];
  extern void C_MTXLookAt(float m[3][4], const struct Vec3f *eye, const struct Vec3f *up, const struct Vec3f *target);
-@@ -1102,7 +1102,7 @@ RaceScene *fn_8015092C(RaceScene *self, short flag);
- void fn_80150BE4(VObj *p);
- void fn_80150C1C(RaceScene *self);
- void fn_80151234(RaceScene *self);
--asm void fn_80151F08(void);
-+extern "C" void fn_80151F08();
+@@ -1102,7 +1102,7 @@ RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
+ void Release__15clCSPartsSales2Fv(VObj *p);
+ void Draw__15clCSPartsSales2Fv(RaceScene *self);
+ void Update__15clCSPartsSales2Fv(RaceScene *self);
+-asm void __ct__15clCSPartsSales2FUci(void);
++extern "C" void __ct__15clCSPartsSales2FUci();
  void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
- void fn_80152930(VObj *p);
- Base *fn_80152968(Base *self, short flag);
+ void Release__14clCSPartsTitleFv(VObj *p);
+ Base *__dt__14clCSPartsTitleFv(Base *self, short flag);
 @@ -1184,7 +1184,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
  
  
  
--__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; void *f21; unsigned int f22; unsigned int f23; void *f24; unsigned int f25; void *f26; unsigned int f27; unsigned int f28; void *f29; unsigned int f30; void *f31; unsigned int f32; unsigned int f33; void *f34; unsigned int f35; void *f36; unsigned int f37; unsigned int f38; void *f39; } extab_fn_80151F08 = { 0x384A0000, 0x00000048, 0x00F70058, 0x00000430, 0x00000050, 0x00000438, 0x00040058, 0x00000468, 0x00000064, 0x00000478, 0x001C0058, 0x000004F4, 0x00000078, 0x00000528, 0x00020058, 0x0000055C, 0x0000008C, 0x00000574, 0x008A0058, 0x00000000, 0x0A80001B, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&dtor_801577D4, 0x0A80001B, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&dtor_801577D4, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&dtor_801577D4, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&dtor_801577D4 };
+-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; void *f21; unsigned int f22; unsigned int f23; void *f24; unsigned int f25; void *f26; unsigned int f27; unsigned int f28; void *f29; unsigned int f30; void *f31; unsigned int f32; unsigned int f33; void *f34; unsigned int f35; void *f36; unsigned int f37; unsigned int f38; void *f39; } extab_fn_80151F08 = { 0x384A0000, 0x00000048, 0x00F70058, 0x00000430, 0x00000050, 0x00000438, 0x00040058, 0x00000468, 0x00000064, 0x00000478, 0x001C0058, 0x000004F4, 0x00000078, 0x00000528, 0x00020058, 0x0000055C, 0x0000008C, 0x00000574, 0x008A0058, 0x00000000, 0x0A80001B, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A80001B, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv, 0x0A800019, (void *)&MemoryManager_TimedFree, 0x8680001A, 0x00000000, (void *)&__dt__Q216clCSSceneAttract15clTaskInterfaceFv };
  
  
  
@@ -70,16 +70,16 @@ index aaf185c..02555c1 100644
  
  
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80151F08 = {
--    (void *)&fn_80151F08, 0x000007BC, (void *)&extab_fn_80151F08
+-    (void *)&__ct__15clCSPartsSales2FUci, 0x000007BC, (void *)&extab_fn_80151F08
 -};
  
  
  
-@@ -4004,531 +4000,196 @@ extern "C" void fn_80151234(RaceScene *self) {
+@@ -4004,531 +4000,196 @@ extern "C" void Update__15clCSPartsSales2Fv(RaceScene *self) {
  }
  #pragma use_lmw_stmw reset
  
--extern "C" asm void fn_80151F08(void) { /* 0x80151F08 size:0x7BC */
+-extern "C" asm void __ct__15clCSPartsSales2FUci(void) { /* 0x80151F08 size:0x7BC */
 -    nofralloc
 -    stwu r1, -0x40(r1)
 -    mflr r0
@@ -87,24 +87,24 @@ index aaf185c..02555c1 100644
 -    stfd f31, 0x30(r1)
 -    psq_st f31, 0x38(r1), 0, 0
 -    stmw r25, 0x14(r1)
--    lis r7, lbl_8048FF80@ha
--    lis r6, RaceSceneC_vtable_80490010@ha
+-    lis r7, __vt__Q216clCSSceneAttract15clTaskInterface@ha
+-    lis r6, __vt__15clCSPartsSales2@ha
 -    mr r26, r3
 -    lis r8, Scene_8014E0C4_data_8048F178@ha
--    addi r3, r7, lbl_8048FF80@l
--    addi r0, r6, RaceSceneC_vtable_80490010@l
+-    addi r3, r7, __vt__Q216clCSSceneAttract15clTaskInterface@l
+-    addi r0, r6, __vt__15clCSPartsSales2@l
 -    stw r3, 0x0(r26)
 -    mr r27, r4
 -    mr r29, r5
 -    addi r28, r8, Scene_8014E0C4_data_8048F178@l
 -    stw r0, 0x0(r26)
 -    bl DrawManager_GetOrCreate
--    bl fn_80121210
+-    bl SpriteHandle_ResetAll
 -    bl DMAChannelManager_Init
 -    bl SoundChannels_ClearAll
 -    bl ItemObjectManager_Init
 -    bl CourseObjectManager_Init
--    bl fn_80169E20
+-    bl Backup_GetRegion
 -    cmpwi r3, 0x2
 -    beq fn_80151F08_L_80151FB8
 -    bge fn_80151F08_L_80151FCC
@@ -673,13 +673,13 @@ index aaf185c..02555c1 100644
 +    int i;
 +
 +    DrawManager_GetOrCreate();
-+    fn_80121210();
++    SpriteHandle_ResetAll();
 +    DMAChannelManager_Init();
 +    SoundChannels_ClearAll();
 +    ItemObjectManager_Init();
 +    CourseObjectManager_Init();
 +    scripts = (char *)Scene_8014E0C4_data_8048F178;
-+    switch (fn_80169E20()) {
++    switch (Backup_GetRegion()) {
 +    case 1:
 +        if (IsCardValid() == 1) {
 +            script = (RaceScriptEntry *)(scripts + 0x444);

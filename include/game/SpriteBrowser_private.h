@@ -15,18 +15,18 @@ struct BrowserSprite {
     void SetPos(float px, float py) { x = px; y = py; }
 };
 struct SpriteBrowser {
-    void *vtable;
+    void *__vt__9clCGameKP;
     int animation;
     int repeat;
-    int fieldC;
+    int pad_C;
     BrowserSprite *sprite;
 };
 extern "C" {
 void *GetInputManager();
 BrowserInput *InputMgr_GetPlayer(void *, int);
 void OverlayText(int, int, int, const char *, ...);
-unsigned char fn_8019FF50(BrowserSprite *);
-void fn_801A0004(BrowserSprite *);
-void fn_8011FA98();
+unsigned char SpriteAnim_IsLooping(BrowserSprite *);
+void SpriteAnim_Draw(BrowserSprite *);
+void SpriteHandle_DrawAllLayersThunk1();
 }
 #endif

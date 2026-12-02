@@ -1,8 +1,6 @@
 /* EffectVfx55_HornBlastTrio_Tick (0x800C1860): horn blast made of three
  * child effects (resources 0x5C-0x5E) pinned to a kart hand joint; each
- * child's scale/alpha follow a 3-key curve over the timer.
- * NonMatching (98%): callee-saved register permutation only (self/ext and
- * the two hoisted function addresses of the spawn loop). */
+ * child's scale/alpha follow a 3-key curve over the timer. */
 #include "game/DrawEffectAccess.h"
 #include "game/types/DrawEffect.h"
 
@@ -10,7 +8,7 @@
 
 typedef struct HornBlastExt {
     unsigned char pad0[0x10];
-    unsigned char *children[3];
+    DrawEffect *children[3];
     unsigned char pad1C[0x50 - 0x1C];
     unsigned char *driver;
     unsigned char pad54[0x84 - 0x54];
@@ -18,7 +16,7 @@ typedef struct HornBlastExt {
 } HornBlastExt;
 
 extern HornBlastCurve EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[3];
-extern void fn_800AF4F8(unsigned char *self);
+extern void DrawEffect_NoopUpdate(unsigned char *self);
 extern void EffectVfx_KartChildAttached_RenderHook(unsigned char *self);
 
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
@@ -33,21 +31,21 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
     switch (self->state) {
     case 0:
         for (i = 0; i < 3; i++) {
-            ext->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            ext->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             self->slot.draw = (void (*)(VfxSlot *))EffectVfx_KartChildAttached_RenderHook;
             if (ext->children[i] != 0) {
                 switch (i) {
                 case 0:
-                    VfxSlot_BindResourceEx(SLOT(ext->children[i]), 0x5C, 0);
+                    VfxSlot_BindResourceEx(&ext->children[i]->slot, 0x5C, 0);
                     break;
                 case 1:
-                    VfxSlot_BindResourceEx(SLOT(ext->children[i]), 0x5D, 0);
+                    VfxSlot_BindResourceEx(&ext->children[i]->slot, 0x5D, 0);
                     break;
                 case 2:
-                    VfxSlot_BindResourceEx(SLOT(ext->children[i]), 0x5E, 0);
+                    VfxSlot_BindResourceEx(&ext->children[i]->slot, 0x5E, 0);
                     break;
                 }
-                GetSpawnPosition(V_(ext->children[i], 0x30), 1.0f, 0.5f, 0.0f);
+                GetSpawnPosition(&ext->children[i]->slot.color, 1.0f, 0.5f, 0.0f);
             }
         }
         ext->timer = 0.0f;
@@ -83,26 +81,26 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
         if (ext->children[i] != 0) {
             Vec pos;
 
-            Vec3_Copy(V_(ext->children[i], 0x8C), &self->pos);
+            Vec3_Copy(&ext->children[i]->pos, &self->pos);
             curve = &EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[i];
             if (curve->keys[0] <= ext->timer && ext->timer < curve->keys[2]) {
                 for (j = 0; j < 2; j++) {
                     if (curve->keys[j] <= ext->timer && ext->timer < curve->keys[j + 1]) {
                         float f = (ext->timer - curve->keys[j]) * (1.0f / (curve->keys[j + 1] - curve->keys[j]));
-                        *(float *)(ext->children[i] + 0xB0) =
+                        ext->children[i]->scale =
                             f * (curve->scale[j + 1] - curve->scale[j]) + curve->scale[j];
-                        *(float *)(ext->children[i] + 0x2C) =
+                        ext->children[i]->slot.alpha =
                             f * (curve->alpha[j + 1] - curve->alpha[j]) + curve->alpha[j];
                     }
                 }
             } else {
-                *(float *)(ext->children[i] + 0xB0) = 0.0f;
-                *(float *)(ext->children[i] + 0x2C) = 0.0f;
+                ext->children[i]->scale = 0.0f;
+                ext->children[i]->slot.alpha = 0.0f;
             }
-            ext->children[i][0x28] = self->slot.visible;
-            pos = *V_(ext->children[i], 0x8C);
-            VfxSlot_SetPositionFromVec(SLOT(ext->children[i]), &pos);
-            VfxSlot_SetScaleUniform(SLOT(ext->children[i]), *(float *)(ext->children[i] + 0xB0));
+            ext->children[i]->slot.visible = self->slot.visible;
+            pos = ext->children[i]->pos;
+            VfxSlot_SetPositionFromVec(&ext->children[i]->slot, &pos);
+            VfxSlot_SetScaleUniform(ext->children[i]->scale, &ext->children[i]->slot);
         }
     }
 }

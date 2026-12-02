@@ -1,9 +1,6 @@
 /* Per-kart item use counters by item category, 0x80045EE8..0x800461F0. */
 
-typedef struct ItemDataEntry {
-    unsigned char pad_00[5];
-    signed char category;
-} ItemDataEntry;
+#include "game/ItemClassTable.h"
 
 typedef struct ItemUseStats {
     unsigned char pad_00[4];
@@ -16,16 +13,6 @@ typedef struct ItemUseStats {
     unsigned char pad_16[2];
     int itemId;
 } ItemUseStats;
-
-extern ItemDataEntry *GetItemDataEntry(int id);
-
-static inline ItemDataEntry *ItemUseStats_LookupItem(int id)
-{
-    if (id >= 0x115) {
-        return 0;
-    }
-    return GetItemDataEntry(id);
-}
 
 static inline void ItemUseStats_DecrementCategory(ItemUseStats *stats, int category)
 {
@@ -89,12 +76,12 @@ static inline void ItemUseStats_IncrementCategory(ItemUseStats *stats, int categ
     }
 }
 
-void fn_80045EE8(ItemUseStats *stats, int category)
+void ItemUseStats_Decrement(ItemUseStats *stats, int category)
 {
     ItemUseStats_DecrementCategory(stats, category);
 }
 
-void fn_80045F98(ItemUseStats *stats, int category)
+void ItemUseStats_Increment(ItemUseStats *stats, int category)
 {
     ItemUseStats_IncrementCategory(stats, category);
 }
@@ -138,12 +125,12 @@ int ItemUseStats_GetCountCat5_6_8(ItemUseStats *stats)
 #pragma exceptions on
 void ItemCategoryBudget_Decrement(ItemUseStats *stats, int itemId)
 {
-    ItemUseStats_DecrementCategory(stats, ItemUseStats_LookupItem(itemId)->category);
+    ItemUseStats_DecrementCategory(stats, ItemClass_LookupBounded(itemId)->category);
 }
 
 void ItemUseStats_RegisterUse(ItemUseStats *stats)
 {
     stats->flag14 = 1;
-    ItemUseStats_IncrementCategory(stats, ItemUseStats_LookupItem(stats->itemId)->category);
+    ItemUseStats_IncrementCategory(stats, ItemClass_LookupBounded(stats->itemId)->category);
 }
 #pragma exceptions reset

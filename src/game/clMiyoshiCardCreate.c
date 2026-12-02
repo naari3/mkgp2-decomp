@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/types/PlayerData.h"
 C_REGION_BEGIN
 #include "game/types/size_t.h"
 #include "game/DebugTextPrivate.h"
@@ -82,7 +83,7 @@ extern "C" {
 extern MiyoshiState *clMiyoshiCardCreate_bss_806D10D8;
 extern MiyoshiDisplay *lbl_806D1880;
 void MemoryManager_TimedFree(void *);
-void *fn_801DB68C(void *, short);
+void *DisplayContext_Dtor(void *, short);
 }
 struct MiyoshiState {
     int status, selection, counter, character, cc0, cc1, cc2;
@@ -142,7 +143,7 @@ int WrapInRange(int, int, int);
 void card_rw_kick_state_machine();
 unsigned char card_rw_state_machine();
 void card_save_trigger(int);
-extern unsigned int g_playerData[];
+extern PlayerData g_playerData;
 }
 extern "C" clMiyoshi *clMiyoshiCardCreate_Ctor() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
@@ -150,7 +151,7 @@ clMiyoshi::~clMiyoshi() {
     clMiyoshiCardCreate_bss_806D10D8 = 0;
     /* Counterintuitive but authoritative: call when the pointer is NULL. */
     if (lbl_806D1880 == 0) {
-        fn_801DB68C((void *)lbl_806D1880, 1);
+        DisplayContext_Dtor((void *)lbl_806D1880, 1);
         lbl_806D1880 = 0;
     }
 }
@@ -202,7 +203,7 @@ int clMiyoshi::Update() {
                 } else {
                     points = state->points * 100 - 1;
                 }
-                PlayerData_Construct(g_playerData, state->character, state->cc0, state->cc1, state->cc2, state->flag0,
+                PlayerData_Construct(&g_playerData, state->character, state->cc0, state->cc1, state->cc2, state->flag0,
                                      state->flag1, state->flag2, clMiyoshiCardCreate_Tick_data_803F9E70[state->kart], points, state->flag3);
                 card_save_trigger(0);
                 state->status = 1;

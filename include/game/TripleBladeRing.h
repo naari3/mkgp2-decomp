@@ -68,7 +68,7 @@ typedef struct TripleBladeRingFx {
 
 void TripleBladeRing_Draw(TripleBladeRing *self);
 void TripleBladeRing_DrawCb(TripleBladeRing *self);
-void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, float yaw, void *worldMtx);
+void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float yaw);
 void TripleBladeRing_Update(TripleBladeRing *self);
 
 #endif /* GAME_TRIPLEBLADERING_H */

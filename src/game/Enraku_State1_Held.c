@@ -17,7 +17,7 @@ extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Vec3_Copy(void *dst, void *src);
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -43,7 +43,7 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *targ
 extern float Vec3_ToYaw(const void *v);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, int a, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 
 #define C8(o) (*(char *)(self + (o)))
 
@@ -79,7 +79,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
                 self->sprite.animated = 1;
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, 0, 1.0f, 0.0f);
+                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -178,7 +178,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             self->mode = 7;
             return;
         }
-        if (Item_AdvanceFallingDrop(self, &landed, 0, 0.0f)) {
+        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed != 0) {
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;

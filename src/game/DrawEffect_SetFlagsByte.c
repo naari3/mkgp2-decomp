@@ -3,7 +3,7 @@ typedef struct DrawEffectFlagsView {
     int flags;
 } DrawEffectFlagsView;
 
-void fn_800AF4F8(void)
+void DrawEffect_NoopUpdate(void)
 {
 }
 

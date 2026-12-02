@@ -8,7 +8,7 @@ extern const int ResultFx_rodata_803604D8[8] = { 5286, 5284, 5283, 5287, 5285, 5
 /*
  * clCSPartsChallenge : clCSPartsInerface, the cup trophy part of the result
  * screen (0x8013EC58..0x8014017C). Built with -RTTI on -inline deferred: the
- * unit emits the base list, vtable, names and records of the class.
+ * unit emits the base list, __vt__9clCGameKP, names and records of the class.
  */
 C_REGION_END
 #pragma cplusplus on
@@ -26,7 +26,7 @@ extern const float lbl_806D77AC, lbl_806D77B0, lbl_806D77B8, lbl_806D7840, lbl_8
 extern const float lbl_806D7868;
 extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
 extern void PreloadResource(int resId);
-extern void fn_80120A08(int resId);
+extern void ReleaseResource(int resId);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(int h);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
@@ -34,18 +34,18 @@ extern void TexMgr_Init(void *self);
 extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
 extern void TexMgr_Apply(void *self);
 extern const char *GetTextureByIdAndLang(int id, int lang);
-extern int fn_8013C198(int id, int lang);
-extern void *fn_8013BC98(void);
-extern void *fn_8013C3B8(void);
-extern unsigned char fn_8013BC38(void *rt);
-extern void fn_8013C34C(void *rt);
-extern void fn_8013BBFC(void *rt);
-extern void fn_8013C334(void *rt);
-extern void fn_8013BB9C(void *rt);
-extern void fn_8013BCA0(void);
-extern void fn_8013C3C0(void);
-extern int fn_8013BD7C(void);
-extern int fn_8013C428(void);
+extern int Cup_GetName(int id, int lang);
+extern void *OrthoCam_GetView(void);
+extern void *PreviewLight_Get(void);
+extern unsigned char CamView_Begin(void *rt);
+extern void PreviewLight_Apply(void *rt);
+extern void CamView_SetupLights(void *rt);
+extern void PreviewLight_Deactivate(void *rt);
+extern void CamView_End(void *rt);
+extern void OrthoCam_Release(void);
+extern void PreviewLight_Release(void);
+extern int OrthoCam_Acquire(void);
+extern int PreviewLight_Acquire(void);
 extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInitDirect(int a, int b);
 extern void *HSD_CObjGetCurrent(void);
@@ -56,9 +56,9 @@ extern void GXLoadPosMtxImm(Mtx m, int id);
 extern void GXBegin(int prim, int fmt, int n);
 extern void *FUN_8003b120(unsigned long size);
 extern void MemoryManager_Free(void *p);
-extern void fn_801A0004(void *p);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *p, void *tm, int n);
+extern void SpriteAnim_Draw(void *p);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *p, void *tm, int n);
 extern void MemoryManager_TimedFree(void *p);
 extern void dtor_800869D0();
 }
@@ -68,7 +68,7 @@ extern void dtor_800869D0();
 
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int field4, mode, pad_c;
     unsigned char flag, pad11[3];
     float x, y, z, width, height, field28, scaleX, scaleY;
     unsigned int colors[4];
@@ -85,48 +85,34 @@ struct ResCtrl {
 
 extern "C" {
 extern void fn_801678FC(int layer, float r, float g, float b, float a);
-#ifdef __MWERKS__
-extern void fn_801695E0(int obj, int id, int flag, float x, float y, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801695E0(int, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(int obj, int id, int flag, float x, float y, float a) { fn_801695E0(obj, id, x, y, a, flag); }
-#define fn_801695E0 fn_801695E0_Reordered
-#endif
-#ifdef __MWERKS__
-extern void fn_8016918C(int obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_8016918C(int, int, float, float, float, float, float, float, float, float, int);
-static inline void fn_8016918C_Reordered(int obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a) { fn_8016918C(obj, id, x, y, sx, sy, r, g, b, a, flag); }
-#define fn_8016918C fn_8016918C_Reordered
-#endif
-extern void fn_8011FAFC(void *res, int n);
-extern const char *fn_8013BFF8(int cup, int line, int lang);
+extern void Draw2D_SpriteAlpha(int obj, float x, float y, float a, int id, int flag);
+extern void Draw2D_SpriteScaledRGBA(int obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
+extern void SpriteHandle_DrawOnce(void *res, int n);
+extern const char *Course_GetTexture(int cup, int line, int lang);
 extern unsigned char IsCardValid(void);
 extern int MiniGame_GetTimerValue(void);
 extern const float *MiniGame_GetCourseData(void);
-extern void fn_801F93EC(void *tm, float x, float y);
-extern void fn_801F8FCC(void *tm, int on);
-extern void fn_801F93D0(void *tm, float sx, float sy);
-extern void fn_801F8E90(void *tm);
+extern void TexMgr_SetPos(void *tm, float x, float y);
+extern void TexMgr_SetAlign(void *tm, int on);
+extern void TexMgr_SetScale(void *tm, float sx, float sy);
+extern void TexMgr_ApplyAlign(void *tm);
 extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
-extern unsigned char fn_80192010(int id);
-extern unsigned char fn_8019083C(int id);
+extern unsigned char ClSound_IsActive(int id);
+extern unsigned char clStream_IsPlaying(int id);
 extern void ClSound_PlayBgmStream(int a, int b);
 extern int fn_801932F8(void);
 extern void clStream_setVolume(int a, int v);
 extern void SpriteAnimParamBlock_Reload(void *p, int id);
-extern void fn_801FFFF4(void *h);
-extern void fn_8023F1C8(void *p);
+extern void clMnPedalSprTask_Close(void *h);
+extern void SpriteAnimHandle_Flush(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
-extern void fn_8011F744(int h, float sx, float sy);
+extern void SpriteHandle_SetScale(int h, float sx, float sy);
 extern void SpriteHandle_SetCornerAlpha(int h, int a);
 extern void SpriteHandle_SetActiveFlag(int h, int f);
-extern void fn_80190A70(int a, int b);
+extern void clStream_fade(int a, int b);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 extern void SpriteHandle_RecomputeCull(int h);
 extern void *GetInputManager(void);
@@ -182,7 +168,7 @@ public:
 
 #include "game/types/HandleF.h"
 
-extern "C" HandleF *fn_8020007C(int a, int obj, int b);
+extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 
 #include "game/types/SpriteRef.h"
 
@@ -243,7 +229,7 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(0x1CDA);
     {
         TexMgr tm;
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), fn_8013C198(cup, -1));
+        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), Cup_GetName(cup, -1));
         TexMgr_Apply(&tm);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x56, -1));
         TexMgr_Apply(&tm);
@@ -268,13 +254,13 @@ clCSPartsChallenge::~clCSPartsChallenge() {
     }
     SpriteHandle_Destroy(sprite);
     int idx = cup - 1;
-    fn_80120A08(ResultFx_rodata_803604D8[idx]);
-    fn_80120A08(ResultFx_rodata_80360498[idx][0]);
-    fn_80120A08(ResultFx_rodata_80360498[idx][1]);
-    fn_80120A08(0x14E5);
-    fn_80120A08(0x14F5);
-    fn_80120A08(0x1CDA);
-    fn_80120A08(0x1CDD);
+    ReleaseResource(ResultFx_rodata_803604D8[idx]);
+    ReleaseResource(ResultFx_rodata_80360498[idx][0]);
+    ReleaseResource(ResultFx_rodata_80360498[idx][1]);
+    ReleaseResource(0x14E5);
+    ReleaseResource(0x14F5);
+    ReleaseResource(0x1CDA);
+    ReleaseResource(0x1CDD);
 }
 
 void clCSPartsChallenge::Update() {
@@ -293,7 +279,7 @@ void clCSPartsChallenge::Update() {
             pressed = 1;
         }
     }
-    if (!fn_80192010(0x1F) && !fn_8019083C(3) && state <= 6) {
+    if (!ClSound_IsActive(0x1F) && !clStream_IsPlaying(3) && state <= 6) {
         ClSound_PlayBgmStream(3, 0);
         clStream_setVolume(3, fn_801932F8());
     }
@@ -313,12 +299,12 @@ void clCSPartsChallenge::Update() {
             if (handle) {
                 handle->Stop();
             }
-            handle = fn_8020007C(1, obj, 0);
+            handle = clMnPedalSprTask_Create(1, obj, 0);
             handle->SetXY(lbl_806DA870, lbl_806DA874);
         }
         if ((t += 1.0f) > 300.0f || pressed) {
             if (handle) {
-                fn_801FFFF4(handle);
+                clMnPedalSprTask_Close(handle);
             }
             state++;
             t = 0.0f;
@@ -328,8 +314,8 @@ void clCSPartsChallenge::Update() {
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
-            fn_8023F1C8(anims[0]);
-            fn_8023F1C8(anims[2]);
+            SpriteAnimHandle_Flush(anims[0]);
+            SpriteAnimHandle_Flush(anims[2]);
         }
         break;
     case 3:
@@ -348,14 +334,14 @@ void clCSPartsChallenge::Update() {
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
-            fn_8011F744(sprite, 1.1f, 1.1f);
+            SpriteHandle_SetScale(sprite, 1.1f, 1.1f);
             SpriteHandle_SetCornerAlpha(sprite, 0);
             SpriteHandle_SetActiveFlag(sprite, 1);
         }
         break;
     case 5:
         u = t / 15.0f;
-        fn_8011F744(sprite, 0.1f * (1.0f - u) + 1.0f, 0.1f * (1.0f - u) + 1.0f);
+        SpriteHandle_SetScale(sprite, 0.1f * (1.0f - u) + 1.0f, 0.1f * (1.0f - u) + 1.0f);
         SpriteHandle_SetCornerAlpha(sprite, (int)(255.0f * u));
         if ((t += 1.0f) > 15.0f) {
             state++;
@@ -367,13 +353,13 @@ void clCSPartsChallenge::Update() {
             if (handle) {
                 handle->Stop();
             }
-            handle = fn_8020007C(1, obj, 0);
+            handle = clMnPedalSprTask_Create(1, obj, 0);
             handle->SetXY(lbl_806DA870, lbl_806DA874);
         }
         if ((t += 1.0f) > 600.0f || pressed) {
-            fn_80190A70(3, 5);
+            clStream_fade(3, 5);
             if (handle) {
-                fn_801FFFF4(handle);
+                clMnPedalSprTask_Close(handle);
             }
             state++;
             t = 0.0f;
@@ -399,9 +385,8 @@ void clCSPartsChallenge::DrawTitle(float a) {
     char buf[0x80];
     int len;
 
-    fn_8016918C(obj, 0x14E5, 0, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f,
-                1.0f, 1.0f, a);
-    fn_801695E0(obj, 0x1CDA, 0, 320.0f, 266.0f, a);
+    Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, a, 0x14E5, 0);
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, a, 0x1CDA, 0);
     k = 0.0f;
     if (t3 >= 90.0f) {
         t3 = 0.0f;
@@ -411,20 +396,20 @@ void clCSPartsChallenge::DrawTitle(float a) {
             k = 1.0f - (k - 1.0f);
         }
     }
-    fn_801695E0(obj, 0x1CDA, 2, 320.0f, 266.0f, k);
-    ctx = fn_801F8E58();
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, k, 0x1CDA, 2);
+    ctx = TextRenderer_GetInstance();
     TexMgr tm;
-    fn_801F8FCC(&tm, 1);
-    TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), fn_8013C198(cup, -1));
+    TexMgr_SetAlign(&tm, 1);
+    TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), Cup_GetName(cup, -1));
     tm.fade = -2.0f;
-    fn_801F93EC(&tm, 320.0f, 340.0f);
+    TexMgr_SetPos(&tm, 320.0f, 340.0f);
     alpha = (int)(255.0f * a);
     color = alpha | 0xFFFFFF00;
     tm.SetColor(color);
-    fn_801F8E90(&tm);
-    fn_801F8A34(ctx, &tm, obj);
-    fn_801F8FCC(&tm, 0);
-    fn_801F8E90(&tm);
+    TexMgr_ApplyAlign(&tm);
+    TextRenderer_Draw(ctx, &tm, obj);
+    TexMgr_SetAlign(&tm, 0);
+    TexMgr_ApplyAlign(&tm);
     tm.mode = 1;
     tm.fade = -3.0f;
     if (isJapanese() == 0) {
@@ -432,44 +417,44 @@ void clCSPartsChallenge::DrawTitle(float a) {
                 GetTextureByIdAndLang(0x58, -1));
         len = strlen(buf);
         x = 320.0f - 10.5f * (0.5f * (len - 1));
-        fn_801F93EC(&tm, x, 377.0f);
+        TexMgr_SetPos(&tm, x, 377.0f);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x56, -1));
         tm.color = color;
-        fn_801F8A34(ctx, &tm, obj);
+        TextRenderer_Draw(ctx, &tm, obj);
         len = strlen(GetTextureByIdAndLang(0x56, -1));
         x += 10.5f * len;
-        fn_801F93EC(&tm, x, 377.0f);
+        TexMgr_SetPos(&tm, x, 377.0f);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x57, -1));
         tm.color = alpha | 0xE0E02000;
-        fn_801F8A34(ctx, &tm, obj);
+        TextRenderer_Draw(ctx, &tm, obj);
         len = strlen(GetTextureByIdAndLang(0x57, -1));
         x += 10.5f * len;
-        fn_801F93EC(&tm, x, 377.0f);
+        TexMgr_SetPos(&tm, x, 377.0f);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x58, -1));
         tm.color = color;
-        fn_801F8A34(ctx, &tm, obj);
+        TextRenderer_Draw(ctx, &tm, obj);
     } else {
-        fn_801F93EC(&tm, 320.0f, 370.0f);
+        TexMgr_SetPos(&tm, 320.0f, 370.0f);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x59, -1));
         tm.color = color;
-        fn_801F8FCC(&tm, 1);
-        fn_801F8E90(&tm);
-        fn_801F8A34(ctx, &tm, obj);
-        fn_801F8FCC(&tm, 0);
+        TexMgr_SetAlign(&tm, 1);
+        TexMgr_ApplyAlign(&tm);
+        TextRenderer_Draw(ctx, &tm, obj);
+        TexMgr_SetAlign(&tm, 0);
         sprintf(buf, lbl_806D7824, GetTextureByIdAndLang(0x5A, -1), GetTextureByIdAndLang(0x5B, -1));
         len = strlen(buf);
         x = 320.0f - 15.5f * (0.5f * (len - 1));
-        fn_801F93EC(&tm, x, 400.0f);
+        TexMgr_SetPos(&tm, x, 400.0f);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x5A, -1));
         tm.color = color;
-        fn_801F8E90(&tm);
-        fn_801F8A34(ctx, &tm, obj);
+        TexMgr_ApplyAlign(&tm);
+        TextRenderer_Draw(ctx, &tm, obj);
         len = strlen(GetTextureByIdAndLang(0x5A, -1));
         x += 15.5f * len;
-        fn_801F93EC(&tm, x, 400.0f);
+        TexMgr_SetPos(&tm, x, 400.0f);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x5B, -1));
         tm.color = alpha | 0xE0E02000;
-        fn_801F8A34(ctx, &tm, obj);
+        TextRenderer_Draw(ctx, &tm, obj);
     }
 }
 
@@ -488,41 +473,41 @@ void clCSPartsChallenge::DrawCaption(float a) {
     rc.y = 238.0f;
     rc.z = 1.0f;
     rc.SetColor((unsigned char)alpha | 0xFFFFFF00);
-    fn_8011FAFC(&rc, 5);
+    SpriteHandle_DrawOnce(&rc, 5);
     TexMgr t0;
     TexMgr t1;
     TexMgr t2;
     s = 0.1f * (1.0f - a) + 1.0f;
     if (lbl_80598A60.f20 == 0) {
-        TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-        TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
+        TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+        TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
         TexMgr_SetTexture(&t2, lbl_806D77C4);
-        fn_801F93EC(&t0, 330.0f, 340.0f);
-        fn_801F93EC(&t1, 330.0f, 374.0f);
-        fn_801F93EC(&t2, 0.0f, 0.0f);
+        TexMgr_SetPos(&t0, 330.0f, 340.0f);
+        TexMgr_SetPos(&t1, 330.0f, 374.0f);
+        TexMgr_SetPos(&t2, 0.0f, 0.0f);
         t0.fade = -4.0f;
         t1.fade = -4.0f;
         t2.fade = -2.0f;
     } else if (IsCardValid() == 1) {
-        TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-        TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
-        TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
-        fn_801F93EC(&t0, 335.0f, 330.0f);
-        fn_801F93EC(&t1, 335.0f, 355.0f);
-        fn_801F93EC(&t2, 335.0f, 380.0f);
+        TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+        TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
+        TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
+        TexMgr_SetPos(&t0, 335.0f, 330.0f);
+        TexMgr_SetPos(&t1, 335.0f, 355.0f);
+        TexMgr_SetPos(&t2, 335.0f, 380.0f);
         s *= 0.85f;
     } else {
         switch (g_cupId) {
         case 1:
         case 3:
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1), MiniGame_GetTimerValue());
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1), MiniGame_GetTimerValue());
             break;
         case 4:
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1), MiniGame_GetTimerValue());
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1), MiniGame_GetTimerValue());
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         case 2: {
             const float *cd = MiniGame_GetCourseData();
@@ -531,9 +516,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
             } else {
                 n = 15;
             }
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1), n);
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1), MiniGame_GetTimerValue());
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1), n);
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1), MiniGame_GetTimerValue());
             break;
         }
         case 7: {
@@ -543,9 +528,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
             } else {
                 f = 75.0f;
             }
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1), (int)f);
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1), MiniGame_GetTimerValue());
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1), (int)f);
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1), MiniGame_GetTimerValue());
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         }
         case 8: {
@@ -555,40 +540,40 @@ void clCSPartsChallenge::DrawCaption(float a) {
             } else {
                 f = 70.0f;
             }
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1), (int)f);
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1), (int)f);
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         }
         case 5:
         case 6:
-            TexMgr_SetTexture(&t0, fn_8013BFF8(cup, 0, -1));
-            TexMgr_SetTexture(&t1, fn_8013BFF8(cup, 1, -1));
-            TexMgr_SetTexture(&t2, fn_8013BFF8(cup, 2, -1));
+            TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
+            TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
+            TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         }
-        fn_801F93EC(&t0, 335.0f, 330.0f);
-        fn_801F93EC(&t1, 335.0f, 355.0f);
-        fn_801F93EC(&t2, 335.0f, 380.0f);
+        TexMgr_SetPos(&t0, 335.0f, 330.0f);
+        TexMgr_SetPos(&t1, 335.0f, 355.0f);
+        TexMgr_SetPos(&t2, 335.0f, 380.0f);
         s *= 0.85f;
     }
-    ctx = fn_801F8E58();
-    fn_801F8FCC(&t0, 1);
-    fn_801F93D0(&t0, s, s);
+    ctx = TextRenderer_GetInstance();
+    TexMgr_SetAlign(&t0, 1);
+    TexMgr_SetScale(&t0, s, s);
     t0.color = (alpha & 0xFF) | 0xFFFFFF00;
     t0.mode = 1;
-    fn_801F8E90(&t0);
-    fn_801F8A34(ctx, &t0, 5);
-    fn_801F8FCC(&t1, 1);
-    fn_801F93D0(&t1, s, s);
+    TexMgr_ApplyAlign(&t0);
+    TextRenderer_Draw(ctx, &t0, 5);
+    TexMgr_SetAlign(&t1, 1);
+    TexMgr_SetScale(&t1, s, s);
     t1.SetColor((alpha & 0xFF) | 0xFFFFFF00);
-    fn_801F8E90(&t1);
-    fn_801F8A34(ctx, &t1, 5);
-    fn_801F8FCC(&t2, 1);
-    fn_801F93D0(&t2, s, s);
+    TexMgr_ApplyAlign(&t1);
+    TextRenderer_Draw(ctx, &t1, 5);
+    TexMgr_SetAlign(&t2, 1);
+    TexMgr_SetScale(&t2, s, s);
     t2.SetColor((alpha & 0xFF) | 0xFFFFFF00);
-    fn_801F8E90(&t2);
-    fn_801F8A34(ctx, &t2, 5);
+    TexMgr_ApplyAlign(&t2);
+    TextRenderer_Draw(ctx, &t2, 5);
 }
 
 void clCSPartsChallenge::Animate() {
@@ -625,7 +610,7 @@ void clCSPartsChallenge::Draw() {
     int i;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            fn_801A0004(*(void **)anims[i]);
+            SpriteAnim_Draw(*(void **)anims[i]);
         }
     }
 }

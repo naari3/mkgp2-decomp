@@ -32,10 +32,10 @@ static inline void NamCamTexCoord(unsigned char index) {
 }
 
 extern "C" {
-struct NamCamSettings { char pad[0x48]; int height, width; };
-extern NamCamSettings lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 struct NamCamSyncState { char pad[8]; int state; };
-NamCamSyncState *fn_801DAEC0();
+NamCamSyncState *PcbLink_GetInstance();
 unsigned char IsSyncReached();
 void GX_BeginDraw();
 void GX_EndDraw(int);
@@ -57,12 +57,12 @@ extern const float NamCamFlow_rodata_803BE3C4[4][2], NamCamFlow_rodata_803BE3E4[
 extern short NamCamFlow_data_804E52E0[8], NamCamFlow_data_804E52C0[16];
 extern short NamCamFlow_data_806D0010, NamCamFlow_data_806D0012;
 extern float NamCamFlow_data_806D0014;
-void fn_801F6804(void *);
-void fn_801F6588(int);
-void fn_801F6790(void *);
-void fn_801F32BC(NamCamFlow *);
-void fn_801F36D0(NamCamFlow *);
-void fn_801F3198(NamCamFlow *);
+void NamCamTexture_ctor(void *);
+void OverlayView_Setup(int);
+void GXSavedState_Restore(void *);
+void NamCam_TickCountdown(NamCamFlow *);
+void NamCam_DrawLabels(NamCamFlow *);
+void NamCam_DrawPrompt(NamCamFlow *);
 }
 
 #endif

@@ -60,7 +60,10 @@ struct ItemWorkCommon {
     /* 0x08C */ unsigned int hitCooldown;
     /* 0x090 */ signed char active;
     /* 0x091 */ unsigned char pad_091[0x3];
-    /* 0x094 */ void *owner;
+    /* 0x094 */ union {
+        int ownerSlot;  /* race-context index supplied by the kart that used the item */
+        void *owner;
+    };
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;
     /* 0x0A0 */ signed char launch;

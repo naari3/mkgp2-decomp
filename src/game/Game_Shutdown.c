@@ -4,14 +4,14 @@ extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void CardTaskManager_Dtor(void *self, int free_flag);
 extern void Sci2Card_Shutdown(void);
-extern void fn_80193838(void);
+extern void ClSound_Shutdown(void);
 extern void InputMgr_Shutdown(void);
 extern void StrPcb_Shutdown(void);
 extern void MemoryManager_TimedFree(void *ptr);
 extern void MemoryManager_Free(void *ptr);
 extern void PlayStats_ShutdownStub(void);
 extern void Backup_Shutdown(void);
-extern void fn_80255620(void);
+extern void AcLib_Shutdown(void);
 extern void *OSGetArenaHi(void);
 extern void *memset(void *dst, int value, unsigned int size);
 extern void fn_80287EE4(int, void *);
@@ -22,7 +22,7 @@ extern void *lbl_806D0FD8;
 extern void *lbl_806D12DC;
 }
 
-/* C++ object with a virtual deleting dtor in vtable slot 0 (+8). */
+/* C++ object with a virtual deleting dtor in __vt__9clCGameKP slot 0 (+8). */
 struct ShutdownObj {
     virtual void Destroy(int free_flag);
 };
@@ -39,7 +39,7 @@ void Game_Shutdown(void)
     CardTaskManager_Dtor(g_cardTaskManager, 1);
     g_cardTaskManager = 0;
     Sci2Card_Shutdown();
-    fn_80193838();
+    ClSound_Shutdown();
     InputMgr_Shutdown();
     StrPcb_Shutdown();
 
@@ -53,13 +53,13 @@ void Game_Shutdown(void)
     PlayStats_ShutdownStub();
     Backup_Shutdown();
 
-    /* A C++ virtual call: the object stays in r3 and both vtable loads go through r12. */
+    /* A C++ virtual call: the object stays in r3 and both __vt__9clCGameKP loads go through r12. */
     if (lbl_806D12DC != 0) {
         ((ShutdownObj *)lbl_806D12DC)->Destroy(1);
     }
 
     lbl_806D12DC = 0;
-    fn_80255620();
+    AcLib_Shutdown();
 
     arena_tail = (char *)OSGetArenaHi() - 0x100;
     memset(arena_tail, 0, 0x100);

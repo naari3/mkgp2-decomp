@@ -3,9 +3,9 @@
 #include "game/types/Vec.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float a, float b);
+extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -26,8 +26,8 @@ extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void Item_BounceOffWall(ItemObject *self, Vec *n, int a, int b, float k1, float k2);
-extern int Item_AdvanceProjectileSimple(ItemObject *self, void *y, float a, float b);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
+extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
 extern void fn_801B129C(void *pos);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
@@ -62,7 +62,7 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.5f, -0.26179934f, 1.7f);
+            GabyouItem_BuildLocalTransformFromHandJoint(0.5f, -0.26179934f, 1.7f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -73,7 +73,7 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, &sub->offset, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->offset);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -195,7 +195,7 @@ void fn_8010CC40(ItemObject *self, CloudItemWork *sub)
             self->mode = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(self, &sub->u14.grow, 7.0f, 7.0f) &&
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) &&
             self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

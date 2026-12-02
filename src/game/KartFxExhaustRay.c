@@ -78,7 +78,7 @@ extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern void VfxSlot_SetUVScroll(void *slot, float u, float v);
 extern void Matrix4_Copy(float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float angle);
+extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
 #else
@@ -149,8 +149,8 @@ extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeLateralGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float angle);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float angle);
+extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 
 static inline int CharacterIndex(struct RayKart *kart) {
     int index;
@@ -222,7 +222,7 @@ void KartFx_BoostExhaustRayTick(RayEffect *effect) {
     Vec3_Subtract_DestFirst(&delta, &effect->anchor, &center);
     distance = Vec3_Magnitude_Wrapper(&delta);
     if (speed < distance) {
-        Vec3_Scale(&delta, &delta, (1.0f / distance) * speed);
+        Vec3_Scale((1.0f / distance) * speed, &delta, &delta);
         Vec3_Add_DestFirst(&effect->anchor, &center, &delta);
     }
     if (ItemObject_GetGroundTypeAt(effect->anchor, &ground, 0) != 0) {
@@ -254,11 +254,11 @@ void KartFx_BoostExhaustRayTick(RayEffect *effect) {
     if (1.0f < effect->growth) { DrawEffect_Free(effect); return; }
     Matrix4_Identity(matrix);
     Mtx44_Scale_PerAxis(matrix, matrix, 2.0f * effect->scale, 2.0f * effect->scale, effect->scale);
-    Matrix4_PreMultiplyRotY(matrix, matrix, lbl_806D5348);
-    Matrix4_PreMultiplyRotX(matrix, matrix, lbl_806D52B8);
-    Matrix4_PreMultiplyRotX(matrix, matrix, effect->rotation.x);
-    Matrix4_PreMultiplyRotZ(matrix, matrix, effect->rotation.z);
-    Matrix4_PreMultiplyRotY(matrix, matrix, effect->rotation.y);
+    Matrix4_PreMultiplyRotY(lbl_806D5348, matrix, matrix);
+    Matrix4_PreMultiplyRotX(lbl_806D52B8, matrix, matrix);
+    Matrix4_PreMultiplyRotX(effect->rotation.x, matrix, matrix);
+    Matrix4_PreMultiplyRotZ(effect->rotation.z, matrix, matrix);
+    Matrix4_PreMultiplyRotY(effect->rotation.y, matrix, matrix);
     Mtx44_Translate(matrix, matrix, effect->position);
     DbgScene_CopyMatrix3x4Transpose(effect->matrix, matrix);
     if (effect->timer0) --effect->timer0;
@@ -316,7 +316,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
     Vec off;
     KartTrailPayload *payload;
 
-    payload = (KartTrailPayload *)(self->child + 0xCC);
+    payload = (KartTrailPayload *)&self->children[0]->target;
 
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
 
@@ -389,7 +389,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         off.z = -8.0f * self->param[2];
         Matrix4_Copy(m, root);
         Matrix4_Identity(t);
-        Matrix4_PreMultiplyRotY(t, t, lbl_806D5348);
+        Matrix4_PreMultiplyRotY(lbl_806D5348, t, t);
         Mtx44_Translate(t, t, off);
         Matrix4_Multiply(m, t, m);
         Matrix4_Identity(t);

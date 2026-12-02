@@ -2,8 +2,8 @@
 
 Source: Codex worker cxb_r1_itemsel386_20261104 (gpt-6.1-sol/medium) + coordinator acceptance.
 
-- fn_80238980 setup (1052B) native exact incl. 24B automatic DELETEPOINTER extab + extabindex: genuine `new TextManager`, per-TU ctor bridge to TexMgr_Init, `-Cpp_exceptions on` + lmw/stmw. In the four-text-manager loop declare `int i` before the explicit cursor (i=r29, cursor=r28); the reversed declaration leaves a pure r28/r29 swap at 99.79%.
-- Honest NonMatching after 3 approaches: fn_802386E0 refill 91.79% (direct scalar 77.38%, explicit layout pointers/top-tested wait 90.15%), fn_80238D9C update 87.94%.
+- ItemSelect_InitSprites setup (1052B) native exact incl. 24B automatic DELETEPOINTER extab + extabindex: genuine `new TextManager`, per-TU ctor bridge to TexMgr_Init, `-Cpp_exceptions on` + lmw/stmw. In the four-text-manager loop declare `int i` before the explicit cursor (i=r29, cursor=r28); the reversed declaration leaves a pure r28/r29 swap at 99.79%.
+- Honest NonMatching after 3 approaches: ItemSelect_FillRemainingSlots refill 91.79% (direct scalar 77.38%, explicit layout pointers/top-tested wait 90.15%), ItemSelect_Update update 87.94%.
 
 ## c15_u68_20261106
 Source: Codex worker c15_u68_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -13,7 +13,7 @@ c15_u68: direct fresh baseline91.791664 (assignment report93.13). Adding void *p
 ## c16_u19_20261106
 Source: Codex worker c16_u19_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c16_u19: fn_80238D9C baseline87.93535/1840B ->90.24354/1856B. Caller playerData snapshot plus separate SelectChoice pointer parameter restores hoisted caller global web; helper global still rematerializes after grid getter. Explicit float slide temporary, even with existing fp_contract pragma unchanged, restores target separate multiply/add where inline return expression fused. Bitwise alpha insert gives clrlwi/oris/ori (target li/rlwimi). Byte-stride GridItem plus resources argument improves small amount; target subarray-base materialization and GPR cycles remain. Automatic owned extab28/index12 now100; jump table0 due branch offsets. Singleton stays NonMatching; fallback full DOL SHA1 exact.
+c16_u19: ItemSelect_Update baseline87.93535/1840B ->90.24354/1856B. Caller playerData snapshot plus separate SelectChoice pointer parameter restores hoisted caller global web; helper global still rematerializes after grid getter. Explicit float slide temporary, even with existing fp_contract pragma unchanged, restores target separate multiply/add where inline return expression fused. Bitwise alpha insert gives clrlwi/oris/ori (target li/rlwimi). Byte-stride GridItem plus resources argument improves small amount; target subarray-base materialization and GPR cycles remain. Automatic owned extab28/index12 now100; jump table0 due branch offsets. Singleton stays NonMatching; fallback full DOL SHA1 exact.
 
 ## c19_u112_20261107
 Source: Codex worker c19_u112_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 12 fn / 2920 B.
@@ -53,4 +53,4 @@ c23_u67: pool checked FIRST; owner remains out-of-scope ChoiceUpdate, eight-TU m
 ## c25_u34_20261110
 Source: Codex worker c25_u34_20261110 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 11 fn / 1636 B.
 
-c25_u34 fresh direct fn_802386E0 97.39881 ->97.440475,672B. Snapshot assigned in CompleteChoice argument plus direct pool arrays preserves both g_playerData copies; all other functions/sections invariant. Outer resource-ref97.309525 and named first choice lifetime97.291664 rejected. Anchor/saved-GPR residual persists. Already owns whole pool; no safe B cut without undoing original-TU merge. Full service SHA1 exact, no native gain.
+c25_u34 fresh direct ItemSelect_FillRemainingSlots 97.39881 ->97.440475,672B. Snapshot assigned in CompleteChoice argument plus direct pool arrays preserves both g_playerData copies; all other functions/sections invariant. Outer resource-ref97.309525 and named first choice lifetime97.291664 rejected. Anchor/saved-GPR residual persists. Already owns whole pool; no safe B cut without undoing original-TU merge. Full service SHA1 exact, no native gain.

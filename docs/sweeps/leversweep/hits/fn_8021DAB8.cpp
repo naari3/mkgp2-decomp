@@ -43,7 +43,7 @@ TimeAttackResult::TimeAttackResult()
     }
     int res;
     for (int i = 0; i < 9; i++) {
-        res = fn_80167744(8 - i, time) + 0x1531;
+        res = Time_GetClockDigit(8 - i, time) + 0x1531;
         digits[i] = new clCSPartsResultTimeNum(res);
         digits[i]->obj = 1;
         digits[i]->m0C();
@@ -51,7 +51,7 @@ TimeAttackResult::TimeAttackResult()
     record = new clCSPartsResultRecord;
     record->obj = 1;
     record->m0C();
-    title = (TitlePart *)fn_80271340(fn_80160238(), 0, lbl_806D04B0, lbl_806D04A8, 0);
+    title = (TitlePart *)__dynamic_cast(fn_80160238(), 0, lbl_806D04B0, lbl_806D04A8, 0);
     showBanner = fn_8024F588()->flag;
     fn_8023CEB4(prompt.p);
     fn_8023CD3C(prompt.p, lbl_806DB08C, lbl_806DB090);
@@ -76,16 +76,16 @@ void TimeAttackResult::Draw() {
     bg.SetSize(lbl_806DB0AC, lbl_806DB0B0);
     bg.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
     bg.SetColor(c);
-    fn_8011FAFC(&bg, 7);
+    SpriteHandle_DrawOnce(&bg, 7);
     if (done != 1) {
-        fn_801A0004(course.p);
+        SpriteAnim_Draw(course.p);
         ResCtrl band;
         unsigned int c2 = PackColor(0x3C, 0x28, 0x0A, (int)(lbl_806DB0B4 * course.p->alpha));
         band.mode = 2;
         band.SetSize(lbl_806DB0AC, lbl_806DB0B0);
         band.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
         band.SetColor(c2);
-        fn_8011FAFC(&band, 0);
+        SpriteHandle_DrawOnce(&band, 0);
         fn_8023CD54(prompt.p);
         if (banner != 0) {
             banner->Draw();
@@ -104,7 +104,7 @@ void TimeAttackResult::Draw() {
         }
         Blink *b = blink.p;
         if (b->active) {
-            fn_801A0004(b->spr);
+            SpriteAnim_Draw(b->spr);
         }
         HSD_StateInvalidate(-1);
     }
@@ -414,7 +414,7 @@ void RecordBanner::Update() {
         if (back->id >= 0) {
             SpriteHandle_SetCornerAlpha(back->id, a);
         }
-        if (!fn_8019FE78(flash.p)) {
+        if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
             if (glow->id >= 0) {
                 SpriteHandle_SetActiveFlag(glow->id, 1);
@@ -460,7 +460,7 @@ void RecordBanner::Update() {
         if (back->id >= 0) {
             SpriteHandle_SetCornerAlpha(back->id, a);
         }
-        if (!fn_8019FE78(flash.p)) {
+        if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
             timer = 0;
             done = 1;
@@ -510,14 +510,14 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     if (label->id >= 0) {
         SpriteHandle_SetActiveFlag(label->id, 0);
     }
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0x1D08;
     rc.Show(lbl_806DB144, lbl_806DB148, lbl_806DB07C);
     glow = new SpriteBox(&rc, 6);
     if (glow->id >= 0) {
         SpriteHandle_SetActiveFlag(glow->id, 0);
     }
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.mode = 2;
     rc.SetSize(lbl_806DB0AC, lbl_806DB0B0);
     rc.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
@@ -525,13 +525,13 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     back = new SpriteBox(&rc, 5);
 }
 
-static inline void fn_801695E0__lv345012(float a3, float a4, float a5, int a0, int a1, int a2) { fn_801695E0(a0, a1, a2, a3, a4, a5); }
+static inline void Draw2D_SpriteAlpha__lv345012(float a3, float a4, float a5, int a0, int a1, int a2) { Draw2D_SpriteAlpha(a0, a1, a2, a3, a4, a5); }
 void TimeAttackResult::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
-    fn_80169334(1, 0x152F, 0, 320.0f, 154.0f, 1.25f, 1.0f, alpha);
-    fn_801695E0__lv345012(lbl_806DB158, lbl_806DB0A4, alpha, 1, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
-    fn_801695E0__lv345012(173.0f, 132.0f, alpha, 1, 0x1530, 0);
+    Draw2D_SpriteScaledAlpha(1, 0x152F, 0, 320.0f, 154.0f, 1.25f, 1.0f, alpha);
+    Draw2D_SpriteAlpha__lv345012(lbl_806DB158, lbl_806DB0A4, alpha, 1, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
+    Draw2D_SpriteAlpha__lv345012(173.0f, 132.0f, alpha, 1, 0x1530, 0);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
             digits[i]->m0C();
@@ -541,60 +541,60 @@ void TimeAttackResult::DrawResult(float alpha) {
         digits[i]->Update();
         digits[i]->Draw();
     }
-    fn_80169334(1, 0x1540, 1, 320.0f, 102.0f, 1.25f, 1.0f, alpha);
-    fn_80169334(1, 0x1540, 1, 320.0f, 207.0f, 1.25f, 1.0f, alpha);
+    Draw2D_SpriteScaledAlpha(1, 0x1540, 1, 320.0f, 102.0f, 1.25f, 1.0f, alpha);
+    Draw2D_SpriteScaledAlpha(1, 0x1540, 1, 320.0f, 207.0f, 1.25f, 1.0f, alpha);
     const float *lx = &lbl_806DB064[isJapanese()];
     const float *vx = &lbl_806DB06C[isJapanese()];
     if (rank >= 0) {
         if (rank < 10) {
-            fn_801685A4(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, pulse, pulse,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, pulse, pulse,
                         alpha);
-            fn_801685A4(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, pulse, pulse,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, pulse, pulse,
                         alpha, rank + 1);
         } else {
-            fn_801685A4(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, 1.0f, 1.0f,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, 1.0f, 1.0f,
                         alpha);
-            fn_801685A4(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, 1.0f, 1.0f,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, 1.0f, 1.0f,
                         alpha, rank + 1);
         }
     }
     if (time < best || best < 0.0f) {
-        fn_801685A4(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, pulse, pulse,
+        Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, pulse, pulse,
                     alpha);
-        fn_80167A24(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
+        Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
     } else {
-        fn_801685A4(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, 1.0f, 1.0f,
+        Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, 1.0f, 1.0f,
                     alpha);
-        fn_80167A24(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
+        Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
     if (g_ccClass != 0) {
         Saturate_Double((x10 - 125.0f) / 25.0f, 0.0f, 1.0f);
         if (rank == 0) {
             if (isJapanese() == 1) {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
                             pulse, alpha);
             } else {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
                             pulse, alpha);
             }
-            fn_80167A24(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha,
+            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha,
                         TaRecord_GetTime_Current(0));
         } else {
             if (isJapanese() == 1) {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
                             1.0f, alpha);
             } else {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
                             1.0f, alpha);
             }
-            fn_80167A24(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
+            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
                         TaRecord_GetTime_Current(0));
         }
     }
     if (rank == 0) {
-        fn_801695E0__lv345012(298.0f, 363.0f, alpha, 1, 0x153D, 0);
-        fn_801695E0__lv345012(504.0f, 363.0f, alpha, 1, 0x153E, 0);
-        fn_801695E0__lv345012(320.0f, 362.0f, alpha, 1, 0x153F, 0);
+        Draw2D_SpriteAlpha__lv345012(298.0f, 363.0f, alpha, 1, 0x153D, 0);
+        Draw2D_SpriteAlpha__lv345012(504.0f, 363.0f, alpha, 1, 0x153E, 0);
+        Draw2D_SpriteAlpha__lv345012(320.0f, 362.0f, alpha, 1, 0x153F, 0);
     }
 }
 

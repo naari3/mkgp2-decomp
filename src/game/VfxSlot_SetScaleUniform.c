@@ -3,7 +3,7 @@
 
 extern void cLNormal3DWrap_Slot_SetScaleVec3(void *model, float x, float y, float z);
 
-void VfxSlot_SetScaleUniform(VfxSlot *self, float scale)
+void VfxSlot_SetScaleUniform(float scale, VfxSlot *self)
 {
     void *model = self->slot;
 

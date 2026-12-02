@@ -11,7 +11,7 @@ typedef struct CSAnimHead {
     int index;
 } CSAnimHead;
 
-void fn_8013BA78(CSAnimHead *n) {
+void CSAnim_Reset(CSAnimHead *n) {
     n->flags = 2;
     n->frame = 0;
     n->index = 0;

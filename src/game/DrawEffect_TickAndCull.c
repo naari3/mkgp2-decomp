@@ -8,7 +8,7 @@ C_REGION_END
 extern "C" {
 unsigned int OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
-signed char fn_80137718(void *sphere, float *viewPos, float radius);
+signed char Cull_SphereVisibleEx(void *sphere, float *viewPos, float radius);
 void VfxSlot_TickAnim(void *slot, int visible);
 extern const float lbl_806D4FD8; /* -1000.0 */
 extern const float lbl_806D4FDC; /* 1000000.0 */
@@ -62,7 +62,7 @@ static inline void TickDrawEffectPool(void)
             if (g_drawEffectSlots[i].slot[0] & 1) {
                 g_drawEffectSlots[i].visible = 1;
             } else {
-                g_drawEffectSlots[i].visible = fn_80137718(g_drawEffectSlots[i].sphere, view, g_drawEffectSlots[i].radius);
+                g_drawEffectSlots[i].visible = Cull_SphereVisibleEx(g_drawEffectSlots[i].sphere, view, g_drawEffectSlots[i].radius);
                 if (g_drawEffectSlots[i].visible && view[2] < lbl_806D4FD8) {
                     g_drawEffectSlots[i].visible = 0;
                 }

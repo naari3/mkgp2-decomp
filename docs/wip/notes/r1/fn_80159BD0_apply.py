@@ -9,8 +9,8 @@ s=s[:a]+body+s[b:]
 # prototypes
 rep={'extern void Item_GetDescriptorField8();':'extern int Item_GetDescriptorField8(int);',
 'extern void fn_8013BEC8();':'struct ItemColor;\nextern ItemColor *fn_8013BEC8(int);',
-'extern void fn_80168B90();':'void fn_80168B90(int layer, const void *s, float x, float y, float r, float g, float b, float a, ...);',
-'extern void fn_8016918C();':'void fn_8016918C(int layer, int id, int f, float x, float y, float sx, float sy, float r, float g, float b, float a);',
+'extern void Draw2D_TextF0RGBA();':'void Draw2D_TextF0RGBA(int layer, const void *s, float x, float y, float r, float g, float b, float a, ...);',
+'extern void Draw2D_SpriteScaledRGBA();':'void Draw2D_SpriteScaledRGBA(int layer, int id, int f, float x, float y, float sx, float sy, float r, float g, float b, float a);',
 'extern void fn_8023D938();':'extern const char *fn_8023D938(int, int);',
 'extern void fn_8023DAA8();':'extern const char *fn_8023DAA8(int);',
 '    char pad68[4];\n    int rule;':'    int equipped;\n    int rule;'}

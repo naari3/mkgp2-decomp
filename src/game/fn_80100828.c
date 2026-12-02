@@ -8,9 +8,9 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void fn_80100284(ItemObject *self, ItemWorkCommon *w);
 extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void Vec3_Copy(void *dst, void *src);
-extern void Vec3_Scale(void *dst, void *src, float s);
+extern void Vec3_Scale(float s, void *dst, void *src);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
@@ -47,7 +47,7 @@ static inline void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w
     case 1:
         break;
     }
-    Vec3_Scale(&self->velocity, &self->velocity, 0.5f);
+    Vec3_Scale(0.5f, &self->velocity, &self->velocity);
     self->sprite.alpha -= 0.1f;
     if (self->sprite.alpha < 0.0f) {
         self->sprite.animated = 0;
@@ -95,7 +95,7 @@ void fn_80100828(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &w->u14.tether, w->u18.tetherScale, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;

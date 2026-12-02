@@ -13,7 +13,7 @@ typedef struct Menu {
 
 extern void MemoryManager_TimedFree(void *p);
 
-void fn_80180458(Menu *m) {
+void Clear__4MenuFv(Menu *m) {
     if (m->head != 0) {
         Item *p = m->head;
         while (p != 0) {

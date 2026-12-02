@@ -1,7 +1,7 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
- * Ref-counted render-target singleton used by the kart preview
+ * Ref-counted light set (an HSD LObj) used by the kart preview
  * (0x8013C334..0x8013C4A4), same shape as OrthoCam.
  */
 
@@ -21,8 +21,8 @@ extern char lbl_806D76D0[];
 extern char lbl_806D76D8[];
 extern float lbl_806D76E0;
 extern float lbl_806D76E4;
-extern char KartPreview_data_8048EAD8[];
-extern char clCSModelInterface_vtable_8048EAE8[];
+extern char __vt__13clCSKartModel[];
+extern char __vt__18clCSModelInterface[];
 
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
@@ -30,38 +30,38 @@ extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
 extern void *Alloc(unsigned int size);
 extern void MemoryManager_TimedFree(void *p);
-extern void Object_SetColorAlphaOnly(void *obj, int, float a);
+extern void Object_SetColorAlphaOnly(void *obj, float a, int);
 extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float a);
 extern void Object_SetJObjRotationY(void *obj, float r);
 extern void Object_SetJObjRotationX(void *obj, float r);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-extern void *fn_8013BC98(void);
-extern void fn_8013BB1C(void *cam, float x, float y);
-extern unsigned char fn_8013BC38(void *cam);
-extern void fn_8013BBFC(void *cam);
-extern void fn_8013BB9C(void *cam);
-extern void fn_8013BCA0(void);
+extern void *OrthoCam_GetView(void);
+extern void CamView_ShiftFrustum(void *cam, float x, float y);
+extern unsigned char CamView_Begin(void *cam);
+extern void CamView_SetupLights(void *cam);
+extern void CamView_End(void *cam);
+extern void OrthoCam_Release(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_SetAnimBinding(void *obj, void *anim, int);
 extern void Object_DriveAnimMatrix(void *obj);
-extern void clNormal3D_SetScale(void *obj, void *anim, float frame, float a, float b, float c);
+extern void clNormal3D_SetScale(void *obj, float frame, void *anim, float a, float b, float c);
 extern void *Archive_GetRootJObj(void *obj);
-extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, int, float t);
+extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, int);
 extern void clNormal3D_Exec(void *obj);
 extern CharacterData *GetCharacterDataEntry(int chara);
 extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 extern void Object_DtorWithGXSync(void *obj, int flag);
 
-void fn_8013C334(RenderTargetHolder *h) {
+void PreviewLight_Deactivate(RenderTargetHolder *h) {
     if (h->active) {
         h->active = 0;
     }
 }
 
-int fn_8013C34C(RenderTargetHolder *h) {
+int PreviewLight_Apply(RenderTargetHolder *h) {
     if (!h->rt) {
         return 0;
     }
@@ -74,7 +74,7 @@ int fn_8013C34C(RenderTargetHolder *h) {
     return 1;
 }
 
-RenderTargetHolder *fn_8013C3B8(void) {
+RenderTargetHolder *PreviewLight_Get(void) {
     return RenderTargetSingleton_bss_806D155C;
 }
 
@@ -87,7 +87,7 @@ static inline void RenderTargetHolder_Free(RenderTargetHolder *h) {
     }
 }
 
-void fn_8013C3C0(void) {
+void PreviewLight_Release(void) {
     if (RenderTargetSingleton_bss_806D1558 != 0) {
         if (--RenderTargetSingleton_bss_806D1558 == 0) {
             RenderTargetHolder_Free(RenderTargetSingleton_bss_806D155C);
@@ -109,7 +109,7 @@ struct RenderTargetObj {
     }
 };
 
-extern "C" int fn_8013C428(void) {
+extern "C" int PreviewLight_Acquire(void) {
     if (RenderTargetSingleton_bss_806D1558 == 0) {
         RenderTargetObj *h = new RenderTargetObj;
         RenderTargetSingleton_bss_806D155C = (RenderTargetHolder *)h;

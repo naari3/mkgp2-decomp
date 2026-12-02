@@ -20,7 +20,7 @@ struct TextMgr {
     float x, y;
     char pad08[0x10];
     int visible;
-    int field1C;
+    int pad_01C;
     unsigned int color;
     char pad24[0x22C - 0x24];
     float scale;
@@ -28,17 +28,7 @@ struct TextMgr {
     ~TextMgr() {}
 };
 
-struct PlayerData {
-    char pad00[0xE];
-    unsigned short stamps;
-    unsigned short stamps2;
-    char pad12[0xA8-0x12];
-    unsigned char unlocked[61];
-    char padE5[0x198-0xE5];
-    signed char cardCount;
-    char pad199[4];
-    unsigned char datePage, dateMode;
-};
+#include "game/types/PlayerData.h"
 
 struct InputPlayer {
     virtual void v0();
@@ -52,20 +42,13 @@ struct InputPlayer {
     virtual unsigned int Held(int mask);
 };
 
-struct InputState {
-    char pad00[4];
-    unsigned char enabled;
-    char pad05[0xF];
-    int pageInput;
-    int cardState;
-    int i1C;
-};
+#include "game/types/InputState.h"
 
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int pad_004, mode, pad_00C;
     unsigned char flag, pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    float x, y, z, width, height, pad_028, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
     bool flipY;
@@ -93,59 +76,59 @@ extern PlayerData g_playerData;
 extern InputState *g_pInputState;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
-int fn_8023D844(int group, int slot);
-void fn_8019FF6C(Sprite *s, int flag);
-const char *fn_8023DAA8(int item);
-const char *fn_8023D938(int item, int kind);
-void fn_801699D8(int a, int b);
+int ItemUnlock_Get(int group, int slot);
+void SpriteAnim_SetFlag(Sprite *s, int flag);
+const char *Item_GetLocalizedName(int item);
+const char *Item_GetLocalizedVariantText(int item, int kind);
+void SetRumbleOutput(int a, int b);
 void SetRumbleMode(int a, int b, int c);
-void fn_801FE390(void);
-void fn_801FE348(void);
-void fn_801FE36C(void);
-void SetScreenBrightness(float b);
-void fn_801B7EF8(void);
-void fn_8023CD54(clIndicator *ind);
-void fn_8023CDA8(clIndicator *ind);
-void fn_8023CD3C(clIndicator *ind, float x, float y);
-void fn_8023CD24(clIndicator *ind, float x, float y);
-void fn_8023CCF8(clIndicator *ind, float x, float y);
-void fn_8023CCCC(clIndicator *ind, float x, float y);
+void UiSE_SelectChange(void);
+void UiSE_Decide2(void);
+void UiSE_CursorMove(void);
+void FlowTimer_Set(float b);
+void FlowTimer_UpdateDigits(void);
+void SpritePairOwner_Draw(clIndicator *ind);
+void SpritePairOwner_Tick(clIndicator *ind);
+void SpritePairOwner_SetFrontPos(clIndicator *ind, float x, float y);
+void SpritePairOwner_SetBackPos(clIndicator *ind, float x, float y);
+void SpritePairOwner_SetFrontHandlePos(clIndicator *ind, float x, float y);
+void SpritePairOwner_SetBackHandlePos(clIndicator *ind, float x, float y);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *pd, int idx);
 int Item_GetDescriptorField0(int item, int a);
 int Item_GetDescriptorFieldC(int item);
-void fn_80120A08(int id);
+void ReleaseResource(int id);
 void PreloadResource(int id);
 void SetSyncTarget(int target);
 void InitBGM(void);
 void SetupBgSprites(int on);
-void fn_801B8918(int id);
-void fn_801B8874(int id);
+void FlowGuide_Open(int id);
+void FlowGuide_SetText(int id);
 void InitRumbleController(int on);
-void fn_801A0004(Sprite *s);
+void SpriteAnim_Draw(Sprite *s);
 void Sprite_SetAnimTime(Sprite *s, float t);
 int Sprite_AdvanceAnim(Sprite *s, float dt);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *list, TextMgr *tm, int prio);
-void fn_801F93EC(TextMgr *tm, float x, float y);
-void fn_801F9518(TextMgr *tm);
-void fn_801F95A0(TextMgr *tm);
-void fn_801F8E90(TextMgr *tm);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *list, TextMgr *tm, int prio);
+void TexMgr_SetPos(TextMgr *tm, float x, float y);
+void TextDraw_ReleaseLargeGlyphs(TextMgr *tm);
+void TextDraw_ReleaseNormalGlyphs(TextMgr *tm);
+void TexMgr_ApplyAlign(TextMgr *tm);
 void TexMgr_SetTexture(TextMgr *tm, const char *fmt, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 int isJapanese(void);
 extern unsigned char lbl_806D12E4[4];
-unsigned char fn_801D5C88(PlayerData *pd, int cc);
-int fn_801D59A0(PlayerData *pd, int cc, int cup);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
+unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
+int PlayerData_GetCupRank(PlayerData *pd, int cc, int cup);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int h);
 void SpriteHandle_SetActiveFlag(int h, int flag);
-void fn_8023CCA0(clIndicator *ind, int on);
-void fn_8023CC74(clIndicator *ind, int on);
-void fn_8011FAB8(void);
-void fn_801A1280(void);
+void SpritePairOwner_SetFrontHandleActive(clIndicator *ind, int on);
+void SpritePairOwner_SetBackHandleActive(clIndicator *ind, int on);
+void SpriteHandle_DrawAllLayersThunk2(void);
+void SprSlot_ClearAll(void);
 void SpriteHandle_RecomputeCull(int h);
-void fn_8011F804(int h, float x, float y);
+void SpriteHandle_SetPos(int h, float x, float y);
 void SpriteGroup_CreateOrInit(Sprite ***slot, const int *ids, int flag, float x, float y);
 void SpriteAnimHandle_Destroy(Sprite **h, int flag);
 void SpriteAnimParamBlock_SetAnimParamCached(Sprite **h, int oldParam, int newParam);
@@ -162,12 +145,12 @@ extern "C" const float lbl_806DB7AC;
 extern "C" const char lbl_806DB7F8[4];
 extern "C" const char lbl_806DB818[5];
 extern "C" {
-void fn_80121E10(ResCtrl *ctrl);
+void ResCtrl_Clear(ResCtrl *ctrl);
 void SpriteAnimParamBlock_Reload(Sprite **group, int id);
-void fn_8023CEB4(clIndicator *ind);
-void fn_8023CFD4(clIndicator *ind);
-void fn_801F9014(TextMgr *text, const void *data, ...);
-void fn_801F93D0(TextMgr *text, float sx, float sy);
+void SpritePairOwner_Reset(clIndicator *ind);
+void SpritePairOwner_FadeIn(clIndicator *ind);
+void TexMgr_SetTextureW(TextMgr *text, const void *data, ...);
+void TexMgr_SetScale(TextMgr *text, float sx, float sy);
 int GetCoinMilage(void *pd);
 const char *get_title_name_global(void *mgr);
 extern void *lbl_806D10A0;
@@ -240,7 +223,7 @@ public:
 
 class clFlowCCCharaItem : public clFlowCCInterface {
 public:
-    int which, field20, field24, field28;
+    int which, unlockedCount, cursorGroup, cursorSlot;
     float slots[2][5];
     unsigned char first;
     Sprite **grp[11];
@@ -259,7 +242,7 @@ public:
 
 class clFlowCCItem : public clFlowCCInterface {
 public:
-    int field1C, field20;
+    int cursorColumn, cursorRow;
     int resId, paramId;
     unsigned char first;
     clIndicator *indicator;
@@ -283,8 +266,8 @@ public:
 
 class clFlowCCDate : public clFlowCCInterface {
 public:
-    unsigned char field1C, field1D, field1E;
-    int field20;
+    unsigned char datePage, dateMode, leverLatched;
+    int flashTimer;
     clIndicator *indicator;
     Sprite **grp[6];
     TextMgr *text[12];

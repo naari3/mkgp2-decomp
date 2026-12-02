@@ -6,7 +6,7 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void fn_801094E4(ItemObject *self, ItemWorkCommon *sub);
 extern void fn_801092B0(ItemObject *self, ItemWorkCommon *sub);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, void *a, float b, float c, float d);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -106,7 +106,7 @@ void fn_80109AB8(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &sub->u14.f, sub->u18.tetherScale, 0.0f, 0.34906578f)) {
+            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.f)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;

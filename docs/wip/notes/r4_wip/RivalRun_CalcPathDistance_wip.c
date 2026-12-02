@@ -43,8 +43,8 @@ typedef struct RRRivalAI {
 /* scene camera object (self->scene) */
 struct RRScene {
     virtual void v08();
-    virtual unsigned char BeginDraw(); /* vtable +0x0C */
-    virtual void EndDraw();            /* vtable +0x10 */
+    virtual unsigned char BeginDraw(); /* __vt__9clCGameKP +0x0C */
+    virtual void EndDraw();            /* __vt__9clCGameKP +0x10 */
 };
 
 #pragma cplusplus reset
@@ -72,7 +72,7 @@ typedef struct RRRival {
 } RRRival;
 
 typedef struct RivalRunState {
-    void *vtable;         /* 0x00 */
+    void *__vt__9clCGameKP;         /* 0x00 */
     unsigned char pad4[4];
     void *car;            /* 0x08 */
     void *lakitu;         /* 0x0C */
@@ -115,7 +115,7 @@ extern void clDrawMan_Buckets_Dispatch();
 extern void clDrawMan_Buckets_Reset();
 extern void clDrawMan_EndFrame_NoOp();
 extern void clItemBoxManager_Draw();
-extern void fn_8016B0C4();
+extern void SceneFog_Apply();
 extern void fn_80253448();
 extern void fn_802535D4();
 extern void HSD_StateInvalidate();
@@ -142,7 +142,7 @@ extern "C" void RivalRun_Draw(RivalRunState *self) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->scene);
-            fn_8016B0C4();
+            SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(self->car, 0);
             Object_RenderJObjIfWithinRange(self->lakitu);
             CourseEnvironment_RenderObjects_Timed(self->environment);
@@ -212,7 +212,7 @@ extern void VfxSlotMgr_Update(RRVec3 a, RRVec3 b);
 extern void clItemBoxManager_Update();
 extern void fn_8016B32C();
 extern void fn_8016C554();
-extern void fn_801A1280();
+extern void SprSlot_ClearAll();
 extern unsigned char fn_80253C40(void *hud);
 extern void fn_80253C74();
 extern void fn_80253FD8(void *hud, float v);
@@ -322,7 +322,7 @@ extern "C" int RivalRun_Update(RivalRunState *self)
             }
         }
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     fn_80253FD8(self->hud, *(float *)&g_raceTimeRemaining);
     HUD_FrameUpdate(self->hud);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
@@ -1387,7 +1387,7 @@ extern void SetPlayerCarObject();
 extern void SetResourceLoadingFlag();
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
-extern void dtor_80122FD8();
+extern void __dt__7clCGameFv();
 extern void fn_80124C84();
 extern void fn_8016C634();
 extern void fn_80208FE4();
@@ -1405,7 +1405,7 @@ extern void *lbl_806D10D0;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int RivalRun_vtable_8048E4A0[];
+extern unsigned int __vt__9clCGameRB[];
 
 /* --- function index (1 fns, .text 0x80136BA8..0x80136EA0) ---
  * [  0] 0x80136BA8 size:0x2F8   global RivalRun_Destroy
@@ -1466,7 +1466,7 @@ static inline void RRDestroyRival(RRRival *rival)
 extern "C" void *RivalRun_Destroy(RivalRunState *self, short freeMemory)
 {
     if (self) {
-        self->vtable = RivalRun_vtable_8048E4A0;
+        self->__vt__9clCGameKP = __vt__9clCGameRB;
         if (g_weatherSystem) {
             fn_8016C634((void *)g_weatherSystem, 1);
             g_weatherSystem = 0;
@@ -1503,7 +1503,7 @@ extern "C" void *RivalRun_Destroy(RivalRunState *self, short freeMemory)
         g_courseData = 0;
         delete (RRVirtual *)lbl_806D10AC;
         lbl_806D10AC = 0;
-        dtor_80122FD8(self, 0);
+        __dt__7clCGameFv(self, 0);
         if (freeMemory > 0)
             MemoryManager_TimedFree(self);
     }
@@ -1576,8 +1576,8 @@ extern unsigned int lbl_806D73D8;
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern unsigned int lbl_8035C22C[];
-extern unsigned int lbl_8048E144[];
-extern unsigned int RivalRun_vtable_8048E4A0[];
+extern unsigned int __vt__7clCGame[];
+extern unsigned int __vt__9clCGameRB[];
 
 /* --- native C++ ctor (same shape as ReverseChallenge_Init / JumpDistanceMode_Init) --- */
 #pragma cplusplus on

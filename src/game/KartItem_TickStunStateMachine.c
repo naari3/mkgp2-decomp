@@ -16,25 +16,25 @@ static inline void ClearCurrentItem(ItemKart *kart)
     if (kart->iseActive == 1) {
         ISESlot_Deactivate(kart->iseSlots[kart->currentISESlot]);
     }
-    kart->field2B0 = 0;
+    kart->refusesItems = 0;
     kart->iseActive = 0;
-    kart->field2B4 = 0;
+    kart->effectPhase = 0;
     kart->currentISESlot = -1;
     kart->currentItemId = -1;
     kart->flag205 = 0;
-    if (kart->field32C != 0) {
-        ItemEffectState_Init(kart->field32C, -1);
+    if (kart->effectState != 0) {
+        ItemEffectState_Init(kart->effectState, -1);
     }
-    kart->field174 = 0;
-    fn_80173B68(kart->field29C, 0);
-    fn_80173BE8(kart->field29C);
-    if (kart->field35C != 0) {
-        kart->field35C->active = 0;
+    kart->showAccessory = 0;
+    fn_80173B68(kart->accessory, 0);
+    fn_80173BE8(kart->accessory);
+    if (kart->helper35C != 0) {
+        kart->helper35C->active = 0;
     }
-    if (kart->field360 != 0) {
-        kart->field360->active = 0;
+    if (kart->helper360 != 0) {
+        kart->helper360->active = 0;
     }
-    fn_80173BE8(kart->field29C);
+    fn_80173BE8(kart->accessory);
 }
 
 extern const float lbl_806D2560;
@@ -50,17 +50,17 @@ int KartItem_TickStunStateMachine(ItemKart *kart)
     if (slot == -1) {
         return 0;
     }
-    if (kart->field2B4 == 0 && kart->stunTime >= lbl_806D25A0) {
+    if (kart->effectPhase == 0 && kart->stunTime >= lbl_806D25A0) {
         ISESlot_StopEffect(kart->iseSlots[slot], 0, 1);
-        kart->field2B4 = 1;
+        kart->effectPhase = 1;
     }
     if (kart->counter290 != 0 && kart->stunTime >= lbl_806D25A4) {
         kart->stunTime = lbl_806D2590;
         kart->counter290--;
     }
-    if (kart->field2B4 == 1 && kart->stunTime >= lbl_806D2560) {
+    if (kart->effectPhase == 1 && kart->stunTime >= lbl_806D2560) {
         ISESlot_SetByte18c(kart->iseSlots[kart->currentISESlot], 1);
-        kart->field2B4 = 2;
+        kart->effectPhase = 2;
         ClearCurrentItem(kart);
     }
     return 1;

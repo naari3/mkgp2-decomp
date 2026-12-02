@@ -2,7 +2,7 @@
  * Trivial deleting destructors @ 0x8006178C / 0x800617C8 (each size 0x3C, 15 instr).
  *
  * Two byte-identical CW C++ ABI trivial deleting dtors generated per
- * vtable instance. Each dispatches to `MemoryManager_TimedFree` when the second
+ * __vt__9clCGameKP instance. Each dispatches to `MemoryManager_TimedFree` when the second
  * argument (the delete-flag) is positive, otherwise it just returns
  * `this`. Same pattern as dtor_80036988 / dtor_80036E40 (commit fb9a2cf)
  * and dtor_8024F40C (commit dd3a581).

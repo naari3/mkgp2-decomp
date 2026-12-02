@@ -3,9 +3,9 @@
 #include "game/HudFlowPrivate.h"
 struct HudResultFlow : HudRoot { HudResultFlow(); };
 extern "C" {
-extern void *HudResultFlow_data_804EEBA8[];
-HudChild *fn_8021E0C0();
-HudChild *fn_8024C564();
+extern void *__vt__14clResultType01[];
+HudChild *clCSSceneAccoladeTA_Create();
+HudChild *clRsContinueTA_Create();
 void CalcEarnedCoins();
 }
 #endif

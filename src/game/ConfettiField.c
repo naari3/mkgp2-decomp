@@ -17,19 +17,19 @@ extern const float lbl_806D787C, lbl_806D7880, lbl_806D7884, lbl_806D7888;
 extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
 extern float lbl_80495994[];
 extern float lbl_80495A94[];
-extern void *fn_8013BC98(void);
-extern void *fn_8013C3B8(void);
-extern unsigned char fn_8013BC38(void *rt);
-extern void fn_8013C34C(void *rt);
-extern void fn_8013BBFC(void *rt);
-extern void fn_8013C334(void *rt);
-extern void fn_8013BB9C(void *rt);
-extern void fn_8013BCA0(void);
-extern void fn_8013C3C0(void);
-extern int fn_8013BD7C(void);
-extern int fn_8013C428(void);
-extern float fn_8013BA90(void *rt);
-extern float fn_8013BAE8(void *rt);
+extern void *OrthoCam_GetView(void);
+extern void *PreviewLight_Get(void);
+extern unsigned char CamView_Begin(void *rt);
+extern void PreviewLight_Apply(void *rt);
+extern void CamView_SetupLights(void *rt);
+extern void PreviewLight_Deactivate(void *rt);
+extern void CamView_End(void *rt);
+extern void OrthoCam_Release(void);
+extern void PreviewLight_Release(void);
+extern int OrthoCam_Acquire(void);
+extern int PreviewLight_Acquire(void);
+extern float CamView_GetFov(void *rt);
+extern float CamView_GetAspect(void *rt);
 extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInitDirect(int a, int b);
 extern void *HSD_CObjGetCurrent(void);
@@ -126,17 +126,17 @@ void ConfettiField::Draw() {
     ConfettiColor c;
     float z = 0.0f;
 
-    if (fn_8013BC98() == 0) {
+    if (OrthoCam_GetView() == 0) {
         return;
     }
-    if (fn_8013C3B8() == 0) {
+    if (PreviewLight_Get() == 0) {
         return;
     }
-    if (!fn_8013BC38(fn_8013BC98())) {
+    if (!CamView_Begin(OrthoCam_GetView())) {
         return;
     }
-    fn_8013C34C(fn_8013C3B8());
-    fn_8013BBFC(fn_8013BC98());
+    PreviewLight_Apply(PreviewLight_Get());
+    CamView_SetupLights(OrthoCam_GetView());
     HSD_StateSetCullMode(0);
     HSD_StateInitDirect(0, 0x40000002);
     HSD_CObjGetViewingMtx(HSD_CObjGetCurrent(), view);
@@ -157,8 +157,8 @@ void ConfettiField::Draw() {
             GXColor4u8(c.c.r, c.c.g, c.c.b, c.c.a);
         }
     }
-    fn_8013C334(fn_8013C3B8());
-    fn_8013BB9C(fn_8013BC98());
+    PreviewLight_Deactivate(PreviewLight_Get());
+    CamView_End(OrthoCam_GetView());
 }
 
 void ConfettiField::Update() {
@@ -179,15 +179,15 @@ void ConfettiField::Update() {
     int i;
     void *rt;
 
-    if (fn_8013BC98() == 0) {
+    if (OrthoCam_GetView() == 0) {
         return;
     }
-    if (fn_8013C3B8() == 0) {
+    if (PreviewLight_Get() == 0) {
         return;
     }
-    rt = fn_8013BC98();
-    aspect = fn_8013BAE8(rt);
-    t = tan(lbl_806D786C * fn_8013BA90(rt));
+    rt = OrthoCam_GetView();
+    aspect = CamView_GetAspect(rt);
+    t = tan(lbl_806D786C * CamView_GetFov(rt));
     if (timer != 0) {
         timer--;
     }
@@ -245,15 +245,15 @@ ConfettiField::~ConfettiField() {
     if (pieces) {
         MemoryManager_Free(pieces);
     }
-    fn_8013BCA0();
-    fn_8013C3C0();
+    OrthoCam_Release();
+    PreviewLight_Release();
 }
 
 ConfettiField::ConfettiField() {
     int i;
 
-    fn_8013BD7C();
-    fn_8013C428();
+    OrthoCam_Acquire();
+    PreviewLight_Acquire();
     size = lbl_806D788C;
     count = 10;
     f10 = lbl_806D7890;

@@ -3,7 +3,6 @@
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
-extern void *g_courseData;
 void *FUN_8003b120(unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 void DebugPrintf(const char *, ...);
@@ -12,16 +11,8 @@ unsigned long FUN_8007e344(const char *);
 void FUN_8007dfe4(const char *, void *, unsigned long, int, int);
 void MemoryManager_Free(void *);
 }
-template <class T> struct teSingleton {
-    teSingleton() { g_courseData = this; }
-    virtual ~teSingleton();
-};
+#include "game/types/teSingleton.h"
 class clLineManager;
-/* fakematch (deferred codegen order): the natural code is the inline
- * `virtual ~teSingleton() {}` in the template; the specialization is an
- * ordinary function, which deferred mode emits last, where the original has
- * it (docs/notes/rtti_classes.md). */
-template <> teSingleton<clLineManager>::~teSingleton() {}
 class clLineManager : public teSingleton<clLineManager> {
 public:
     void *keys;
@@ -92,8 +83,8 @@ static const CoursePathSource pathSources[9][2][2] = {
  {{{0,0x00000000},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},
 };
 static inline void *CourseData_Current() {
-    if (g_courseData == 0) return 0;
-    return g_courseData;
+    if (teSingleton<clLineManager>::ms_instance == 0) return 0;
+    return teSingleton<clLineManager>::ms_instance;
 }
 extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
     DebugPrintf("create line manager\n");
@@ -103,25 +94,25 @@ extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
     return CourseData_Current();
 }
 
-extern "C" void *CourseData_GetPath(void *p, int idx) {
+extern "C" void *CourseData_GetPath(clLineManager *p, int idx) {
     if (idx < 0) goto bad;
     if (idx < 6) goto good;
 bad:
     return 0;
 good:
-    return ((void **)*(void **)((char *)p + 4))[idx];
+    return ((void **)p->keys)[idx];
 }
 
-extern "C" void *CourseData_GetDefaultPathKey(void *p) {
-    return *(void **)((char *)*(void **)((char *)p + 4) + 0x18);
+extern "C" void *CourseData_GetDefaultPathKey(clLineManager *p) {
+    return ((void **)p->keys)[6];
 }
 
-extern "C" int CourseData_ResolveByKey(void *p, unsigned int key) {
-    unsigned int *keys = ((unsigned int **)p)[1];
+extern "C" int CourseData_ResolveByKey(clLineManager *p, unsigned int key) {
+    unsigned int *keys = (unsigned int *)p->keys;
     int i = 0;
     while (*keys != 0) {
         if (*keys == key) {
-            return ((int **)p)[2][i];
+            return p->values[i];
         }
         keys++;
         i++;

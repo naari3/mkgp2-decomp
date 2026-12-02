@@ -9,7 +9,7 @@ extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
         }
     }
     SpriteHandlePool_GC();
-    fn_80121210();
+    SpriteHandle_ResetAll();
     SceneFlow_DefaultGetZero(-2);
     SceneFlow_InitCleanupList();
     ++self->cleanupTag;

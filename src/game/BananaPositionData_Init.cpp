@@ -2,7 +2,7 @@ extern "C" {
 void *FUN_8003b120(int size);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
 void Object_SetJObjRotationY(void *, float);
-void clNormal3D_SetScale(void *, int, float, float, float, float);
+void clNormal3D_SetScale(void *, float, int, float, float, float);
 int Object_SetField8_AndDirty(void *, float);
 void clNormal3D_Exec(void *);
 unsigned char IsSpawnTableTerminator(void *);
@@ -46,7 +46,7 @@ BananaPositionData::BananaPositionData(int course) {
     model = new Normal3D(lbl_8037DA7C, 1);
     Object_SetJObjScaleXYZ(model, 2.5f, 2.5f, 2.5f);
     Object_SetJObjRotationY(model, 3.141592f);
-    clNormal3D_SetScale(model, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetField8_AndDirty(model, 153.0f);
     clNormal3D_Exec(model);
     spawn = BananaPositionData_Init_data_806CFCD0[course];

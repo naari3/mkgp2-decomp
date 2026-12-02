@@ -1,7 +1,7 @@
-extern void fn_801BA110(void);
+extern void clFlow_Create(void);
 
 #pragma exceptions on
 void TrampolineTo_801ba110(void) {
-    fn_801BA110();
+    clFlow_Create();
 }
 #pragma exceptions reset

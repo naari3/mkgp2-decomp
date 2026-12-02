@@ -7,13 +7,13 @@
 #include "game/types/PathCond.h"
 #include "game/types/KartCond.h"
 
-extern void fn_801E08A0();
-extern void fn_801E091C();
-extern void fn_801E0924();
-extern void fn_801E092C();
-extern void fn_801E093C();
-extern char lbl_806CFF20[];
-extern char data_804E21B0_data_806CFF28[];
+extern void Update__14clEnemyHitJumpFv();
+extern void IsDone__14clEnemyHitJumpFv();
+extern void IsBlocking__14clEnemyHitJumpFv();
+extern void Start__14clEnemyHitJumpFi();
+extern void __dt__14clEnemyHitJumpFv();
+extern char __RTTI__26clEnemyHitPostureInterface[];
+extern char __RTTI__14clEnemyHitJump[];
 
 /* layout as declared in src/game/LateralOffset_GetMagnitude.c */
 #include "game/types/LateralOffsetEntry.h"
@@ -39,13 +39,13 @@ extern char data_804E21B0_data_806CFF28[];
 /* layout as declared in src/game/AI_CalcDistanceSpeedBonus.c */
 #include "game/types/DistanceBonusEntry.h"
 
-/* layout as declared in src/game/fn_801DCC6C.c */
+/* layout as declared in src/game/GroupBonusRule_GetBonus.c */
 #include "game/types/Entry_804E3644.h"
 
 /* layout as declared in src/game/PathVariant_Select.c */
 #include "game/types/PathVariantEntry.h"
 
-/* layout as declared in src/game/fn_801DC9AC.c */
+/* layout as declared in src/game/PathRule_GetPath.c */
 #include "game/types/Entry_804E3C5C.h"
 
 /* layout as declared in src/game/AI_GetHitCooldown.c */

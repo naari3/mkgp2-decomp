@@ -25,7 +25,7 @@ extern const float lbl_806D93EC;
 extern void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
 extern void *HSD_MObjGetTObj(void *mobj);
-extern void fn_80182A5C(void *tobj, float u, float v);
+extern void TObjTranslate(void *tobj, float u, float v);
 
 static inline void *GetMObj(MObjHolder *h) {
     if (h != 0) {
@@ -50,5 +50,5 @@ void fn_8018D6F0(Light *o, Cam *cam, float (*m)[4]) {
     o->pos.z = R[0];
     PSMTXMultVec(inv, &o->pos, &o->pos);
     o->scale = cam->b * -R[0] / cam->a / lbl_806D93EC;
-    fn_80182A5C(HSD_MObjGetTObj(GetMObj(o->mat)), R[2], R[3]);
+    TObjTranslate(HSD_MObjGetTObj(GetMObj(o->mat)), R[2], R[3]);
 }

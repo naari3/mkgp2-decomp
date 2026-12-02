@@ -15,41 +15,46 @@ struct clEzMenu : clSceneInterface {
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
-    /* Three additional null vtable slots in the target; original names unknown. */
+    /* Three additional null __vt__9clCGameKP slots in the target; original names unknown. */
     virtual void Slot18() = 0;
     virtual void Slot1C() = 0;
     virtual void Slot20() = 0;
     void *context;
     MenuSprite801F *sprites;
     VHolder<FlowFaderI> fade;
-    int field14;
+    int pad_14;
     int selection;
     int option;
     int level;
     int state;
-    void fn_801F2400();
-    void fn_801F2370();
-    void fn_801F21C8();
-    void fn_801F20A0();
-    void fn_801F1EE0();
-    void fn_801F1C58();
-    void fn_801F1AC8();
-    void fn_801F19C8();
-    void fn_801F1664();
-    void fn_801F140C();
-    void fn_801F1244();
-    void fn_801F0ECC();
-    void fn_801F0D04();
-    void fn_801F0CC0();
-    void fn_801F230C();
-    void fn_801F1FE4();
-    void fn_801F1BC8();
-    void fn_801F190C();
-    void fn_801F15D4();
-    void fn_801F115C();
-    void fn_801F0E3C();
-    void fn_801F0CBC();
+    void TickTitleFadeIn();
+    void TickTitleWait();
+    void TickTitleToSelect();
+    void TickSelectToTitle();
+    void TickSelectFadeIn();
+    void TickSelect();
+    void TickSelectToOption();
+    void TickOptionToSelect();
+    void TickOption();
+    void TickOptionToLevel();
+    void TickLevelToOption();
+    void TickLevel();
+    void TickLevelFadeOut();
+    void TickFinish();
+    void DrawTitle();
+    void DrawTitleAndSelect();
+    void DrawSelect();
+    void DrawSelectAndOption();
+    void DrawOption();
+    void DrawOptionAndLevel();
+    void DrawLevel();
+    void DrawNone();
 };
+
+/* Defined in this header (not the .cpp), as the original: with -sym on
+ * it goes to this header's .text section, after the .cpp's functions,
+ * while being generated first. */
+void clEzMenu::Destroy() { delete this; }
 PMF_TYPE(clEzMenuMethod, clEzMenu, void, ());
 typedef clEzMenuMethod MenuMethod801F;
 extern "C" {
@@ -62,15 +67,15 @@ extern clEzMenuMethod lbl_804E5050[], lbl_804E51A0[];
 void clCGameDemoWC_StubBlr_800adda0(clEzMenu *);
 void clCGameDemoWC_StubBlr_800adda4();
 void clCGameDemoWC_StubBlr_800adda8(int);
-int fn_8020A788(FlowFaderI *);
-void fn_8020A7CC(FlowFaderI *, int, int, int);
-void fn_801F6E98(MenuSprite801F *, unsigned int);
-void fn_801F7B74(void *, MenuSprite801F *, float);
-void fn_801F6D58(MenuSprite801F *, void *, int, int);
-void fn_801F6C2C(MenuSprite801F *, void *, int, int);
-void fn_801F7040(MenuSprite801F *, void *, float);
+int TweenI_GetValue(FlowFaderI *);
+void TweenI_Set(FlowFaderI *, int, int, int);
+void SpriteParams_SetColor(MenuSprite801F *, unsigned int);
+void G2DSprite_DrawAtZ(void *, MenuSprite801F *, float);
+void SpriteTex_SetRect(MenuSprite801F *, void *, int, int);
+void TextureSprite_SetRect(MenuSprite801F *, void *, int, int);
+void ScrollState_SetPos(MenuSprite801F *, void *, float);
 void fn_801F6F7C(MenuSprite801F *, void *, float);
-void fn_801F6ED0(MenuSprite801F *, float, float);
+void SpriteParams_SetScale(MenuSprite801F *, float, float);
 void fn_801F7CD8(void *, int);
 void *StrPcb_GetInstance();
 void StrPcb_RunAndWaitIdle(void *);

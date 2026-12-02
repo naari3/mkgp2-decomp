@@ -8,7 +8,7 @@ index aa0b3e5..f82d049 100644
  	.text       start:0x8020B234 end:0x8020B4F8
 +	.rodata     start:0x803C2E50 end:0x803C3508
  
- game/anon_8020B4F8.cpp:
+ game/clMnSystem01Battle.cpp:
  	extab       start:0x80019538 end:0x800195C8
 diff --git a/src/game/anon_8020AF08_nm1.cpp b/src/game/anon_8020AF08_nm1.cpp
 index 9c6b9df..48090b0 100644

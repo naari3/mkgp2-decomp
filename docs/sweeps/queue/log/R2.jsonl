@@ -41,7 +41,7 @@
 {"t": "2026-11-08T06:43:08.059713Z", "who": "R2", "op": "take", "id": "Q165"}
 {"t": "2026-11-08T07:00:40.680348Z", "who": "R2", "op": "park", "id": "Q165", "note": "R2 11-08: 99.97 (2 instrs: x/z load order at XZ sqrt) with 'float xx = d.x*d.x; float z = d.z; float zz = z*z;' -> wip/r2/JumpDistanceMode_Update_9997.cpp (build with -lang=c++ -Cpp_exceptions on -use_lmw_stmw on). 40 more forms + cperm 15 min: no match"}
 {"t": "2026-11-08T07:01:54.519572Z", "who": "R2", "op": "take", "id": "Q169"}
-{"t": "2026-11-08T07:04:32.402891Z", "who": "R2", "op": "park", "id": "Q169", "note": "R2 11-08: wip3 in its own TU (C++, use_lmw_stmw, rename __ct__8FKSpriteFiffi->fn_801A08B8) = 4 lines: only need1/need2[kart] addressing (target addi base,0x3fc; lwzx). File-wide opt_propagation off fixes it but breaks the loops (85.9). Index/pointer/offset forms, pragmasweep k2: no. Needs the pooled-rodata TU merge. wip/r2/clFlowKart_UpdateDisplay_4line.cpp"}
+{"t": "2026-11-08T07:04:32.402891Z", "who": "R2", "op": "park", "id": "Q169", "note": "R2 11-08: wip3 in its own TU (C++, use_lmw_stmw, rename __ct__8FKSpriteFiffi->SpriteAnim_Create) = 4 lines: only need1/need2[kart] addressing (target addi base,0x3fc; lwzx). File-wide opt_propagation off fixes it but breaks the loops (85.9). Index/pointer/offset forms, pragmasweep k2: no. Needs the pooled-rodata TU merge. wip/r2/clFlowKart_UpdateDisplay_4line.cpp"}
 {"t": "2026-11-08T07:05:11.857079Z", "who": "R2", "op": "take", "id": "Q168"}
 {"t": "2026-11-08T07:06:21.371004Z", "who": "R2", "op": "park", "id": "Q168", "note": "R2 11-08: integrated wip = 98.42 (self r26/pool r31 vs target r31/r30). self copy / wrapper forms: no change"}
 {"t": "2026-11-08T07:06:56.052254Z", "who": "R2", "op": "take", "id": "N6bb463"}

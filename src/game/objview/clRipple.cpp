@@ -10,7 +10,7 @@
  * order. It owns .rodata 0x80378210..0x80378524, .data
  * 0x80495ED0..0x80495EF8, .sdata 0x806CFC58..0x806CFC78 and .sdata2
  * 0x806D9488..0x806D94C0; the compiler emits the class names, RTTI, base
- * list and vtable.
+ * list and __vt__9clCGameKP.
  */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
@@ -40,13 +40,13 @@ unsigned char fn_80183538(MorphHandle *h, int attr, void *out, int count);
 unsigned char fn_80182ED0(MorphHandle *h, int attr);
 void fn_801831F8(MorphHandle *h, int attr, void *indices, int count);
 float LUT_Sin12Bit(float a);
-void fn_80182578(void *material, int alpha);
+void SetMObjFlag(void *material, int alpha);
 void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-void fn_801825FC(void);
-void fn_801825C8(void);
+void MObjDefaultClass_Override(void);
+void MObjDefaultClass_Restore(void);
 extern int g_cupId;
 extern int g_courseVariantIdx;
 }
@@ -227,7 +227,7 @@ static inline void MorphSides(MorphNode *n, float angles[2]) {
         blend=Clamp(blend);
         alpha=Clamp(alpha);
         material=n->obj[side] ? n->obj[side]->material : 0;
-        if (material) fn_80182578(material,(int)(255.0f*alpha));
+        if (material) SetMObjFlag(material,(int)(255.0f*alpha));
         MorphBlend(n,side,blend);
     }
 }
@@ -255,9 +255,9 @@ clRipple::clRipple() {
     case 9: name=sDayModel; pairs=sDayPairs; count=3; break;
     }
     if (!name || !pairs) return;
-    fn_801825FC();
+    MObjDefaultClass_Override();
     model=new clNormal3D(name,0);
-    fn_801825C8();
+    MObjDefaultClass_Restore();
     cursor=(const char *)pairs;
     for (int i=0;i<count;cursor+=8,i++) {
         a=ResolveJointByName(model,((const Pair *)cursor)->a);

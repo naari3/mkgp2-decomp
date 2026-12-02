@@ -10,10 +10,10 @@
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x8005771C size:0x1C */
-void KartBody_SetWarpTransitFlag(void *e, unsigned char on) {
-    TE_U8(e, 0xD2) = on;
-    if (TE_U8(e, 0xD2) == 1) {
-        TE_S32(e, 0x13C) = -1;
+void KartBody_SetWarpTransitFlag(TornadoEffect *e, unsigned char on) {
+    e->warpTransit = on;
+    if (e->warpTransit == 1) {
+        e->warpFrames = -1;
     }
 }
 

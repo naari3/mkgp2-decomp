@@ -1,7 +1,7 @@
 #ifndef GAME_ANON_8021BC44_PRIVATE_H
 #define GAME_ANON_8021BC44_PRIVATE_H
 
-/* Keyboard/vector layout from fn_801BAA88.cpp. */
+/* Keyboard/vector layout from clFlowCard_Update.cpp. */
 struct KeyGroup {
     struct { short x, y; int res; } img[2];
     struct { short x, y; } label;

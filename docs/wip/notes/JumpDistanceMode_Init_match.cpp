@@ -82,8 +82,8 @@ static const char s_lakituFile[20] = "jyugemu_start.dat";
 static const char s_coinFile[16] = "mario_coin.dat";
 static const char s_kiraFile[16] = "k_kira13.dat";
 
-extern char lbl_8048E144[];
-extern char JumpDistanceMode_vtable_804ECC08[];
+extern char __vt__7clCGame[];
+extern char __vt__9clCGameDN[];
 extern int g_ccClass;
 extern int g_characterId;
 extern int g_kartStartSlot;

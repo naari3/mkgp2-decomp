@@ -9,7 +9,7 @@
  * the definitions are in reverse address order. It owns .rodata
  * 0x80377F70..0x80378078, .data 0x80495E50..0x80495E80 and .sdata
  * 0x806CFC18..0x806CFC30; the compiler emits the class names, RTTI, base list
- * and vtable.
+ * and __vt__9clCGameKP.
  */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
@@ -62,14 +62,14 @@ void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 void Object_RenderJObjTree(clNormal3D *, int);
 void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
-void fn_80182A5C(HSD_TObj *tobj, float u, float v);
+void TObjTranslate(HSD_TObj *tobj, float u, float v);
 HSD_CObj *HSD_CObjGetCurrent(void);
 Mtx *HSD_CObjGetInvViewingMtxPtr(HSD_CObj *cobj);
 void PSMTXCopy(const Mtx src, Mtx dst);
-unsigned char fn_801379F0(Vec3 *pos, float radius);
+unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-void Object_SetColorAlphaOnly(clNormal3D *model, int idx, float alpha);
+void Object_SetColorAlphaOnly(clNormal3D *model, float alpha, int idx);
 void GXChannel_PushTransform(GXChannel *ch, Mtx m);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *, Vec3 *);
@@ -77,10 +77,10 @@ void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 float LUT_Sin12Bit(float);
 void __assert(char *, int, char *);
-unsigned char fn_8016C360(int);
-void fn_8016C394(int);
+unsigned char SoundMgr_IsActive(int);
+void SoundMgr_Stop(int);
 void SoundMgr_PlaySE(int);
-void fn_8016C288(int, const Vec3 *);
+void SoundMgr_SetPos(int, const Vec3 *);
 void *FUN_8003b120(unsigned long);
 void MemoryManager_Free(void *p);
 void DebugPrintf(const char *fmt, ...);
@@ -162,7 +162,7 @@ clRBBubble::clRBBubble(clNormal3D *root) {
 
 clRBBubble::~clRBBubble() {
     int i;
-    if (fn_8016C360(0x38)) fn_8016C394(0x38);
+    if (SoundMgr_IsActive(0x38)) SoundMgr_Stop(0x38);
     if (emitters != 0) MemoryManager_Free(emitters);
     if (models != 0) {
         for (i = 0; i < 3; i++) {
@@ -175,8 +175,8 @@ clRBBubble::~clRBBubble() {
 }
 
 void clRBBubble::Enable(bool on) {
-    if (!on && fn_8016C360(0x38)) {
-        fn_8016C394(0x38);
+    if (!on && SoundMgr_IsActive(0x38)) {
+        SoundMgr_Stop(0x38);
     }
 }
 
@@ -254,8 +254,8 @@ void clRBBubble::Update() {
         if(e->burst>=15) { e->burst=0; e->delay=60; }
         else e->delay=10;
     }
-    if(!fn_8016C360(0x38)) SoundMgr_PlaySE(0x38);
-    fn_8016C288(0x38,&nearest);
+    if(!SoundMgr_IsActive(0x38)) SoundMgr_PlaySE(0x38);
+    SoundMgr_SetPos(0x38,&nearest);
     UpdateParticles(o);
 }
 
@@ -280,13 +280,13 @@ void clRBBubble::Draw() {
         GXChannel ch(Archive_GetRootJObj(o->models[i]), HSD_JObjGetDObj(Archive_GetRootJObj(o->models[i])), 0x40000000, 1);
         for (j = 0; j < 60; j++) {
             p = &o->parts[j];
-            if (p->type == i && fn_801379F0(&p->pos, lbl_806D93F4)) {
+            if (p->type == i && Cull_SphereVisible(&p->pos, lbl_806D93F4)) {
                 PSMTXScale(sc, p->scale, p->scale, p->scale);
                 PSMTXConcat(sc, inv, m);
                 m[0][3] = p->offset * inv[0][0] + p->pos.x;
                 m[1][3] = p->pos.y;
                 m[2][3] = p->offset * inv[2][0] + p->pos.z;
-                Object_SetColorAlphaOnly(o->models[i], 0, p->alpha);
+                Object_SetColorAlphaOnly(o->models[i], p->alpha, 0);
                 GXChannel_PushTransform(&ch, m);
             }
         }

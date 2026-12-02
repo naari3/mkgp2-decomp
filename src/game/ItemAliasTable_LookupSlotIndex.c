@@ -1,9 +1,8 @@
 #include "game/types/ItemAliasEntry.h"
+#include "game/types/ItemClassRow.h"
 
-#include "game/types/ItemClassEntry.h"
-
-extern ItemAliasEntry g_itemAliasTable[155];
-extern ItemClassEntry g_itemClassTable[];
+extern ItemAliasEntry g_itemAliasTable[156];
+extern ItemClassRow g_itemClassTable[278];
 
 int ItemAliasTable_LookupSlotIndex(int id)
 {
@@ -27,7 +26,7 @@ unsigned char ItemClass_GetFlagByte0(int id)
     return g_itemClassTable[id].flag0;
 }
 
-ItemClassEntry *GetItemDataEntry(int id)
+ItemClassRow *GetItemDataEntry(int id)
 {
     return &g_itemClassTable[id];
 }

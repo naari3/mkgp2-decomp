@@ -5,7 +5,8 @@ extern void Mtx4x4_TransposeTo4x3(const void *, void *);
 extern void GXChannel_PushTransform(void *, const void *);
 extern void *clItemBox_bss_806D10B8;
 
-#include "game/ItemBoxDebrisParticlePrivate.h"
+#include "game/types/DebrisParticle.h"
+#include "game/types/Matrix.h"
 
 static inline void Identity(Matrix *m)
 {
@@ -75,9 +76,9 @@ void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
     float transform[3][4];
     Matrix m;
     Identity(&m);
-    RotateY(&m, &m, particle->yaw);
-    RotateX(&m, &m, particle->pitch);
-    SetTranslation(&m, particle->position[0], particle->position[1], particle->position[2]);
+    RotateY(&m, &m, particle->rotation);
+    RotateX(&m, &m, particle->spin);
+    SetTranslation(&m, particle->x, particle->y, particle->z);
     m.v[0] *= particle->scale; m.v[4] *= particle->scale; m.v[8] *= particle->scale;
     m.v[1] *= particle->scale; m.v[5] *= particle->scale; m.v[9] *= particle->scale;
     m.v[2] *= particle->scale; m.v[6] *= particle->scale; m.v[10] *= particle->scale;

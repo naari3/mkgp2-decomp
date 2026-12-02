@@ -6,7 +6,7 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void Effect_BindRes25_Init(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern void Mtx_TransposeToMtx44(float *dst, void *src);
@@ -51,7 +51,7 @@ void fn_801172D8(ItemObject *self)
     case 1:
         break;
     }
-    GabyouItem_BuildLocalTransformFromHandJoint(self, 1, lbl_806CF42C, lbl_806CF430, lbl_806CF434);
+    GabyouItem_BuildLocalTransformFromHandJoint(lbl_806CF42C, lbl_806CF430, lbl_806CF434, self, 1);
     if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;
     } else {

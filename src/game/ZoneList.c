@@ -1,7 +1,7 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
- * Trigger-zone lists (box and quad zones chained through `next`, vtable at
+ * Trigger-zone lists (box and quad zones chained through `next`, __vt__9clCGameKP at
  * +4). The area classes own their compiler-emitted vtables and RTTI. The
  * game-mode wrapper clAttract is in ZoneList_Attract.cpp; the mini-game
  * lookups that used to head this file are in MiniGame.c, whose translation
@@ -22,7 +22,7 @@ extern float Vec3_Magnitude(const Vec3 *v);
 extern void Vec3_Normalize(const Vec3 *in, Vec3 *out);
 extern void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
 extern float Vec3_Dot(const Vec3 *a, const Vec3 *b);
-extern void *fn_8014F6A4(void);
+extern void *clCSSceneAttract_Create(void);
 }
 
 
@@ -30,7 +30,7 @@ void *operator new(size_t size);
 
 void operator delete(void *p);
 
-extern "C" void fn_8012347C(void) {
+extern "C" void Draw__10ZoneVolumeFv(void) {
 }
 
 struct ZoneSrc {
@@ -88,7 +88,7 @@ struct ZoneList {
     ~ZoneList();
 };
 
-extern "C" int fn_80123480(ZoneList *l, Vec3 *pos) {
+extern "C" int Contains__10ZoneVolumeFP5Vec3f(ZoneList *l, Vec3 *pos) {
     clAreaData *z;
     for (z = l->head; z; z = z->next) {
         if (z->Contains(pos)) {
@@ -102,9 +102,9 @@ unsigned char clAreaData::Contains(Vec3 *pos) {
     return 0;
 }
 
-extern "C" void fn_801235A0(clAreaData *z, clAreaData *add);
+extern "C" void clAreaData_Append(clAreaData *z, clAreaData *add);
 
-extern "C" void fn_801234F8(ZoneList *l, const ZoneSrc *src, int count) {
+extern "C" void ZoneList_Build(ZoneList *l, const ZoneSrc *src, int count) {
     int i;
     for (i = 0; i < count; i++) {
         clAreaData *z;
@@ -116,14 +116,14 @@ extern "C" void fn_801234F8(ZoneList *l, const ZoneSrc *src, int count) {
         if (l->head == 0) {
             l->head = z;
         } else {
-            fn_801235A0(l->head, z);
+            clAreaData_Append(l->head, z);
         }
     }
 }
 
-extern "C" void fn_801235A0(clAreaData *z, clAreaData *add) {
+extern "C" void clAreaData_Append(clAreaData *z, clAreaData *add) {
     if (z->next) {
-        fn_801235A0(z->next, add);
+        clAreaData_Append(z->next, add);
     } else {
         z->next = add;
     }
@@ -167,7 +167,7 @@ clAreaDataSimple::clAreaDataSimple(const ZoneSrc *src) {
 }
 
 
-/* dtor_80123870 is clAreaData::~clAreaData (emitted here for the ctors' cleanup). */
+/* __dt__10clAreaDataFv is clAreaData::~clAreaData (emitted here for the ctors' cleanup). */
 
 clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
     flags = src->flags;
@@ -225,7 +225,7 @@ ZoneList::~ZoneList() {
 
 ZoneList::ZoneList(const ZoneSrc *src, int count) {
     head = 0;
-    fn_801234F8(this, src, count);
+    ZoneList_Build(this, src, count);
 }
 
 clAreaDataExact::~clAreaDataExact() {

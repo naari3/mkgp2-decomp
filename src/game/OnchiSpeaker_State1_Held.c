@@ -4,9 +4,9 @@
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetScale(void *, float);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(Item *, int, float, float, float);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, Item *, int);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
-extern void Item_InitLaunchFromKart(Item *, Vec3 *, float, float);
+extern void Item_InitLaunchFromKart(float, float, Item *, Vec3 *);
 extern void *KartDriver_GetJointByIdx(void *, int);
 extern void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
 extern void ItemTracker_AcquireLock(Item *);
@@ -37,14 +37,14 @@ extern void SoundMgr_PlaySE_Positional(int, Vec3, int);
 extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
 extern int Item_CheckWallCollision(Item *, Vec3 *, int);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(Item *, Vec3, int, int, float, float);
+extern void Item_BounceOffWall(float, float, Item *, Vec3, int, int);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(Item *, Vec3 *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(Item *a0, Vec3 a1, int a2, int a3, float a4, float a5) { Item_BounceOffWall(a0, &a1, a2, a3, a4, a5); }
+extern void Item_BounceOffWall(float, float, Item *, Vec3 *, int, int);
+static inline void Item_BounceOffWall_ByValue(Item *a0, Vec3 a1, int a2, int a3, float a4, float a5) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceProjectileSimple(Item *, float *, float, float);
+extern int Item_AdvanceProjectileSimple(float, float, Item *, float *);
 extern int g_ccClass;
 
 static inline void SetLaunchGround(Item *item, State *state)
@@ -56,8 +56,7 @@ static inline void DeflectSpeaker(Item *item, State *state)
 {
     Vec3 vel, pos;
     fn_801B158C(state->owner, ItemTracker_GetTargetKart(item));
-    /* Per-state counter outside the common State view. */
-    *(int *)((char *)state + 0x7c) = 0;
+    state->counter = 0;
     vel = item->velocity;
     pos = item->pos;
     Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), &pos, &vel);
@@ -73,7 +72,7 @@ static inline void PlayImpactSound(Item *item)
 
 static inline void BounceSpeaker(Item *item, Vec3 *wall)
 {
-    Item_BounceOffWall(item, *wall, 203, 2, 0.2f, 2.0f);
+    Item_BounceOffWall(0.2f, 2.0f, item, *wall, 203, 2);
 }
 
 #pragma exceptions on
@@ -94,7 +93,7 @@ void OnchiSpeaker_State1_Held(Item *item, State *state)
             item->scale = 0.0f;
             item->step++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(item, 1, 3.0f, 2.8797926902770996f, 1.2f);
+            GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.8797926902770996f, 1.2f, item, 1);
             if (FinalLapCoinJump_CheckActiveForObject(state->owner)) item->visible = 0;
             else item->visible = 1;
             switch (state->action) {
@@ -102,7 +101,7 @@ void OnchiSpeaker_State1_Held(Item *item, State *state)
                 item->visible = 1;
                 state->action = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 0);
-                Item_InitLaunchFromKart(item, &state->delta, 5.0f, 0.0f);
+                Item_InitLaunchFromKart(5.0f, 0.0f, item, &state->delta);
                 item->subphase++;
                 item->step = 0;
                 break;
@@ -210,7 +209,7 @@ void OnchiSpeaker_State1_Held(Item *item, State *state)
             item->reason = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(item, &state->height, 7.0f, 7.0f)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->height)) {
             ItemTracker_ReleaseLock(item);
             item->tracking = 0;
             item->phase = 2;

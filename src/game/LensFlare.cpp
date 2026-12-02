@@ -3,7 +3,7 @@
  * world position: draw, update (projects the anchor to the screen and fades
  * in or out), destructor and two constructors. Real C++ ctors for their EH
  * actions. Deferred generation emits the definitions in reverse source order;
- * the compiler owns the vtable and RTTI. Mangled names are bridged in
+ * the compiler owns the __vt__9clCGameKP and RTTI. Mangled names are bridged in
  * tools/extab_user_renames.json.
  */
 
@@ -82,10 +82,10 @@ void dtor_8018F088(void *, int);
 void MemoryManager_TimedFree(void *);
 void *Archive_GetRootJObj(void *);
 HSD_DObj *HSD_JObjGetDObj(void *);
-void fn_801825FC(void);
-void fn_801825C8(void);
+void MObjDefaultClass_Override(void);
+void MObjDefaultClass_Restore(void);
 void fn_80182644(void *, unsigned int);
-void fn_80182578(void *, int);
+void SetMObjFlag(void *, int);
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
@@ -156,9 +156,9 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     this->spread = spread;
     screenW = HSD_VIData.fbWidth;
     screenH = HSD_VIData.xfbHeight;
-    fn_801825FC();
+    MObjDefaultClass_Override();
     model = new clNormal3D(res, 0);
-    fn_801825C8();
+    MObjDefaultClass_Restore();
     if (model) {
         Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
         for (dobj = HSD_JObjGetDObj(Archive_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
@@ -207,9 +207,9 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
         HSD_JObjGetTranslation(at, &pos);
         screenW = HSD_VIData.fbWidth;
         screenH = HSD_VIData.xfbHeight;
-        fn_801825FC();
+        MObjDefaultClass_Override();
         model = new clNormal3D(res, 0);
-        fn_801825C8();
+        MObjDefaultClass_Restore();
         if (model) {
             Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
             for (dobj = HSD_JObjGetDObj(Archive_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
@@ -317,7 +317,7 @@ void clLensFlare::Draw() {
                         HSD_DObjSetFlags(dobjs[j], 1);
                     }
                 }
-                fn_80182578(HSD_DObjGetMObj(dobjs[i]), frame);
+                SetMObjFlag(HSD_DObjGetMObj(dobjs[i]), frame);
                 if (i < 2) {
                     t = 0.0f;
                 } else {

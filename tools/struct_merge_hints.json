@@ -7,7 +7,7 @@
     ]
   },
   "KartDriver": {
-    "why": "names at 0x0-0x20 from KartDriver_Render (LOD selection, driver/accessory trees) and KartDriver_Dtor; 0xE8 is the four wheel joints (KartDriver_SetUniformScale_4Wheels). Driver, KartRender, RenderObj, KartItem, DispatchKart and Kart are the same object under other names: they agree with KartDriver on 0x1F4/0x1F8 (slot, character), 0x248, 0x2D0 and the pointer at 0x304, with no overlapping member. Not aliases: BoostKart (int/float at 0x08/0x0C), KartObj, KartPreview, and the `Kart` in kartmove/fn_8019A8A4.c (a Vec3 position at 0x40, where KartDriver has model pointers).",
+    "why": "names at 0x0-0x20 from KartDriver_Render (LOD selection, driver/accessory trees) and KartDriver_Dtor; 0xE8 is the four wheel joints (KartDriver_SetUniformScale_4Wheels). Driver, KartRender, RenderObj, KartItem, DispatchKart and Kart are the same object under other names: they agree with KartDriver on 0x1F4/0x1F8 (slot, character), 0x248, 0x2D0 and the pointer at 0x304, with no overlapping member. Not aliases: BoostKart (int/float at 0x08/0x0C), KartObj, KartPreview, and the `Kart` in kartmove/KartMovement_TryJump.c (a Vec3 position at 0x40, where KartDriver has model pointers).",
     "names": {
       "0x0": "model",
       "0x4": "lodMid",
@@ -29,7 +29,7 @@
       "Kart"
     ],
     "exclude": [
-      "src/game/kartmove/fn_8019A8A4.c"
+      "src/game/kartmove/KartMovement_TryJump.c"
     ]
   },
   "NokoNoko": {
@@ -83,7 +83,7 @@
   "RaceScene": {
     "why": "The 0x580-byte struct in Scene_8014E0C4.cpp is another scene class (script-driven, 21 objects, 48 sprites), not the race mode object.",
     "exclude": [
-      "src/game/Scene_8014E0C4.cpp"
+      "src/game/clCSSceneAttract.cpp"
     ]
   },
   "HSD_JObj": {

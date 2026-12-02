@@ -5,7 +5,7 @@
 /*
  * Coin / credit counter HUD (0x80218B5C..0x80218F40): an animated sprite
  * (ctor Sprite_InitWithAnim, dtor Sprite_Destroy) whose digit frames are
- * patched through the short pointers returned by fn_801A0310.
+ * patched through the short pointers returned by SpriteAnim_FindParam.
  */
 
 void *operator new(size_t size);

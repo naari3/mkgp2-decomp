@@ -10,7 +10,7 @@ extern const float lbl_806D51C8; /* 0.1 */
 extern const float lbl_806D51D0; /* 3.0 */
 extern const float lbl_806D5348; /* pi */
 extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float angle);
+extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 
 void EffectVfx15_StarItemAura_Tick(DrawEffect *self)
 {
@@ -70,7 +70,7 @@ void EffectVfx15_StarItemAura_Tick(DrawEffect *self)
     if (self->slot.visible && self->driver != 0) {
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
         Matrix4_Identity(rot);
-        Matrix4_PreMultiplyRotY(rot, rot, lbl_806D5348);
+        Matrix4_PreMultiplyRotY(lbl_806D5348, rot, rot);
         Matrix4_Multiply(root, rot, root);
         DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);

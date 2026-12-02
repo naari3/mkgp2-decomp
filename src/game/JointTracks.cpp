@@ -4282,10 +4282,10 @@ int fn_80240618(TaskBucket *self, const char *name, int group, void *model) {
     default: return 0;
     }
     if (!groups) return 0;
-    return fn_80240378(self, name, group, model, groups);
+    return MapAnim_LoadGroup(self, name, group, model, groups);
 }
 
-int fn_80240378(TaskBucket *self, const char *name, int group, void *model,
+int MapAnim_LoadGroup(TaskBucket *self, const char *name, int group, void *model,
                 const TrackGroup *groups) {
     if (!name) return 0;
     if (!model) return 0;
@@ -4298,7 +4298,7 @@ int fn_80240378(TaskBucket *self, const char *name, int group, void *model,
             DebugPrintf("  %d : %s\n", group, name);
             AddTracks(self, &groups[index], group, model);
             AddAnimated(self, groups[index].animated, group, model);
-            fn_802400A4(self, groups[index].children, group, model);
+            MapAnim_AddInstances(self, groups[index].children, group, model);
             return 1;
         }
     }
@@ -4322,7 +4322,7 @@ static void AddTracks(TaskBucket *self, const TrackGroup *entry, int group, void
     }
 }
 
-void fn_802400A4(TaskBucket *self, const ChildBinding *binding, int group, void *model) {
+void MapAnim_AddInstances(TaskBucket *self, const ChildBinding *binding, int group, void *model) {
     clMapAnim *owner;
     const char **name;
     const ChildBinding *cursor;

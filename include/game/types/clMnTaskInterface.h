@@ -7,9 +7,9 @@ struct clYTaskInterface {
     virtual void Update() = 0;
     virtual void Draw() = 0;
     int id;
-    int field08;
-    int field0C;
-    clYTaskInterface(int n) : id(n), field08(0), field0C(0) {}
+    int wait;
+    int finishState;
+    clYTaskInterface(int n) : id(n), wait(0), finishState(0) {}
 };
 inline clYTaskInterface::~clYTaskInterface() {}
 

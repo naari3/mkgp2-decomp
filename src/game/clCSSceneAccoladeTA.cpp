@@ -44,7 +44,7 @@ static inline int TA_isReverse() { return g_reverseRoundFlag == 1 ? 1 : 0; }
  * the inline temps. */
 static inline void TA_makeDigits(clCSSceneAccoladeTA *self, int &res) {
     for (int i = 0; i < 9; i++) {
-        res = fn_80167744(8 - i, self->time) + 0x1531;
+        res = Time_GetClockDigit(8 - i, self->time) + 0x1531;
         self->digits[i] = new clCSPartsResultTimeNum(res);
         self->digits[i]->obj = 1;
         self->digits[i]->m0C();
@@ -95,12 +95,12 @@ CoinContinue::CoinContinue()
     CoinPopupDetail *popup = detail.p;
     popup->SetRect(lbl_806DB100, lbl_806DB104, lbl_806DB108, lbl_806DB104);
     ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AE8);
-    fn_8023CD3C(prompt.p, lbl_806DB110, lbl_806DB090);
-    fn_8023CCF8(prompt.p, lbl_806DB0CC, lbl_806DB098);
-    fn_8023CD24(prompt.p, lbl_806DB114, lbl_806DB098);
-    fn_8023CCCC(prompt.p, lbl_806DB0C8, lbl_806DB098);
-    fn_8023CEB4(prompt.p);
-    fn_8023CFD4(prompt.p);
+    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DB110, lbl_806DB090);
+    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DB0CC, lbl_806DB098);
+    SpritePairOwner_SetBackPos(prompt.p, lbl_806DB114, lbl_806DB098);
+    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DB0C8, lbl_806DB098);
+    SpritePairOwner_Reset(prompt.p);
+    SpritePairOwner_FadeIn(prompt.p);
     FadeObj *o = new FadeText((const unsigned short *)GetTextureByIdAndLang(0x75, -1), lbl_806DB118);
     o->tracks[0].Set(lbl_806DB074, lbl_806DB07C, lbl_806DB0F4);
     ((FadeText *)o)->layer = 5;
@@ -123,25 +123,25 @@ CoinContinue::CoinContinue()
 void CoinContinue::Select() {
     int dir = GetInput()->dir;
     InputState *in = GetInput();
-    fn_80160588(detail.p, dir, in->held == 1);
+    ChoicePanel_Update(detail.p, dir, in->held == 1);
     timer -= 0.016666668f;
     if (timer < 0.0f) {
         timer = 0.0f;
     }
     if (timer <= 0.0f) {
-        fn_801618CC(detail.p, 1, 0);
-        fn_80161888(detail.p);
+        ChoicePanel_Choose(detail.p, 1, 0);
+        ChoicePanel_Close(detail.p);
         state = 2;
     }
     if (detail.p->Choice() == 1) {
         fn_8018B248();
         state = 2;
     } else if (detail.p->Choice() == 0) {
-        g_playerData.last = lbl_80679C88;
+        *(TaEntry *)&g_playerData.raceTime = lbl_80679C88;
         state = 2;
     }
     if (state == 2) {
-        fn_8023CFC8(prompt.p);
+        SpritePairOwner_FadeOut(prompt.p);
         timer = -1.0f;
     }
 }
@@ -157,10 +157,10 @@ void CoinContinue::Update() {
         break;
     case 2:
         if (detail.p->state == 6) {
-            fn_8020AAD4(ItemDisplay_GetOrCreate());
-            FadeObj *o = *(FadeObj **)fn_80146000(&objs, 0);
+            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+            FadeObj *o = *(FadeObj **)PtrVec_At(&objs, 0);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
-            o = *(FadeObj **)fn_80146000(&objs, 1);
+            o = *(FadeObj **)PtrVec_At(&objs, 1);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
             state = 3;
         }
@@ -168,11 +168,11 @@ void CoinContinue::Update() {
     case 3:
         break;
     }
-    fn_80232284(ItemMsg_Get(), timer);
+    clTimerDisp_SetTime(ItemMsg_Get(), timer);
     if (state != 1) {
-        fn_80160588(detail.p, 0, 0);
+        ChoicePanel_Update(detail.p, 0, 0);
     }
-    fn_8023CDA8(prompt.p);
+    SpritePairOwner_Tick(prompt.p);
     for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
         (*it)->Tick();
     }
@@ -181,17 +181,15 @@ void CoinContinue::Draw() {
     for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
         (*it)->Render();
     }
-    fn_8023CD54(prompt.p);
-    fn_8016039C(detail.p);
+    SpritePairOwner_Draw(prompt.p);
+    ChoicePanel_Draw(detail.p);
 }
-#pragma push
-#pragma opt_propagation off
 CoinContinue::~CoinContinue() {
     SetInput(0);
-    objs.DeleteAll();
+    PtrVec<FadeObj *> &list = objs;
+    list.DeleteAll();
 }
-#pragma pop
-extern "C" clCSSceneAccoladeTA *fn_8021E0C0(void) {
+extern "C" clCSSceneAccoladeTA *clCSSceneAccoladeTA_Create(void) {
     return new clCSSceneAccoladeTA;
 }
 void clCSSceneAccoladeTA::Destroy() {
@@ -200,7 +198,7 @@ void clCSSceneAccoladeTA::Destroy() {
 void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
-    fn_80169334(1, 0x152F, 0, 320.0f, 154.0f, 1.25f, 1.0f, alpha);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, 0x152F, 0);
     DrawResultSprite(1, lbl_806DB158, lbl_806DB0A4, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
     DrawResultSprite(1, 173.0f, 132.0f, alpha, 0x1530, 0);
     for (int i = 0; i < 9; i++) {
@@ -212,53 +210,53 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         digits[i]->Update();
         digits[i]->Draw();
     }
-    fn_80169334(1, 0x1540, 1, 320.0f, 102.0f, 1.25f, 1.0f, alpha);
-    fn_80169334(1, 0x1540, 1, 320.0f, 207.0f, 1.25f, 1.0f, alpha);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 102.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 207.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
     const float *lx = &lbl_806DB064[isJapanese()];
     const float *vx = &lbl_806DB06C[isJapanese()];
     if (rank >= 0) {
         if (rank < 10) {
-            fn_801685A4(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, pulse, pulse,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, pulse, pulse,
                         alpha);
-            fn_801685A4(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, pulse, pulse,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, pulse, pulse,
                         alpha, rank + 1);
         } else {
-            fn_801685A4(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, 1.0f, 1.0f,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3A, -1), *lx, s_rowY[0], 1.0f, 1.0f, 1.0f,
                         alpha);
-            fn_801685A4(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, 1.0f, 1.0f,
+            Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3B, -1), *vx, s_rowY[0], 1.0f, 1.0f, 1.0f,
                         alpha, rank + 1);
         }
     }
     if (time < best || best < 0.0f) {
-        fn_801685A4(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, pulse, pulse,
+        Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, pulse, pulse,
                     alpha);
-        fn_80167A24(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
+        Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
     } else {
-        fn_801685A4(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, 1.0f, 1.0f,
+        Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x40, -1), *lx, s_rowY[1], 1.0f, 1.0f, 1.0f,
                     alpha);
-        fn_80167A24(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
+        Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
     if (g_ccClass != 0) {
         Saturate_Double((x10 - 125.0f) / 25.0f, 0.0f, 1.0f);
         if (rank == 0) {
             if (isJapanese() == 1) {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
                             pulse, alpha);
             } else {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, pulse,
                             pulse, alpha);
             }
-            fn_80167A24(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha,
+            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha,
                         TaRecord_GetTime_Current(0));
         } else {
             if (isJapanese() == 1) {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
                             1.0f, alpha);
             } else {
-                fn_801685A4(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
+                Draw2D_TextF1RGBA(1, GetTextureByIdAndLang(0x3C, -1), *lx, s_rowY[2], 1.0f, 1.0f,
                             1.0f, alpha);
             }
-            fn_80167A24(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
+            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
                         TaRecord_GetTime_Current(0));
         }
     }
@@ -273,18 +271,18 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     rows[0].SetPos(lbl_806DB128, lbl_806DB12C);
     rows[1].SetPos(lbl_806DB128, lbl_806DB130);
     if (isJapanese() == 1) {
-        fn_80217298(&rows[0], "Staff ghost car", 0xE0, 0x20, 0x20, lbl_806DB134);
-        fn_80217298(&rows[1], "is available !", 0xFF, 0xFF, 0xFF, lbl_806DB134);
+        TextRow_AddText(&rows[0], "Staff ghost car", 0xE0, 0x20, 0x20, lbl_806DB134);
+        TextRow_AddText(&rows[1], "is available !", 0xFF, 0xFF, 0xFF, lbl_806DB134);
     } else {
-        fn_80217298(&rows[0], "スタッフゴースト", 0xE0, 0x20, 0x20, lbl_806DB134);
-        fn_80217298(&rows[0], lbl_806DB138, 0xFF, 0xFF, 0xFF, lbl_806DB134);
-        fn_80217298(&rows[1], "するようになりました！", 0xFF, 0xFF, 0xFF, lbl_806DB134);
+        TextRow_AddText(&rows[0], "スタッフゴースト", 0xE0, 0x20, 0x20, lbl_806DB134);
+        TextRow_AddText(&rows[0], lbl_806DB138, 0xFF, 0xFF, 0xFF, lbl_806DB134);
+        TextRow_AddText(&rows[1], "するようになりました！", 0xFF, 0xFF, 0xFF, lbl_806DB134);
     }
     for (int i = 0; i < 2; i++) {
         rows[i].SetVisible(1);
         rows[i].SetLayer(6);
-        fn_802170F0(&rows[i], 0);
-        fn_8021713C(&rows[i]);
+        TextRow_SetAlpha(&rows[i], 0);
+        TextRow_Layout(&rows[i]);
     }
     flash.p->SetPos(lbl_806DB09C, lbl_806DB140);
     flash.p->layer = 5;
@@ -295,14 +293,14 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     if (label->id >= 0) {
         SpriteHandle_SetActiveFlag(label->id, 0);
     }
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0x1D08;
     rc.Show(lbl_806DB144, lbl_806DB148, lbl_806DB07C);
     glow = new SpriteBox(&rc, 6);
     if (glow->id >= 0) {
         SpriteHandle_SetActiveFlag(glow->id, 0);
     }
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.mode = 2;
     rc.SetSize(lbl_806DB0AC, lbl_806DB0B0);
     rc.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
@@ -320,7 +318,7 @@ void RecordBanner::Update() {
         if (back->id >= 0) {
             SpriteHandle_SetCornerAlpha(back->id, a);
         }
-        if (!fn_8019FE78(flash.p)) {
+        if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
             if (glow->id >= 0) {
                 SpriteHandle_SetActiveFlag(glow->id, 1);
@@ -338,8 +336,8 @@ void RecordBanner::Update() {
     case 1:
         if (timer <= 10) {
             int a = lbl_806DB0A8 * (timer / lbl_806DB0F0);
-            fn_802170F0(&rows[0], a);
-            fn_802170F0(&rows[1], a);
+            TextRow_SetAlpha(&rows[0], a);
+            TextRow_SetAlpha(&rows[1], a);
         }
         if (in->held == 1 || timer >= 240) {
             state++;
@@ -356,8 +354,8 @@ void RecordBanner::Update() {
     case 2: {
         if (timer <= 10) {
             int a = lbl_806DB0A8 * (lbl_806DB07C - timer / lbl_806DB0F0);
-            fn_802170F0(&rows[0], a);
-            fn_802170F0(&rows[1], a);
+            TextRow_SetAlpha(&rows[0], a);
+            TextRow_SetAlpha(&rows[1], a);
         }
         int a = lbl_806DB0B8 * (lbl_806DB07C - timer / lbl_806DB0EC);
         if (a < 0) {
@@ -366,7 +364,7 @@ void RecordBanner::Update() {
         if (back->id >= 0) {
             SpriteHandle_SetCornerAlpha(back->id, a);
         }
-        if (!fn_8019FE78(flash.p)) {
+        if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
             timer = 0;
             done = 1;
@@ -417,7 +415,7 @@ void clCSSceneAccoladeTA::Update() {
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
             state = 1;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
             if (g_reverseRoundFlag == 1) {
                 blink.p->Open();
             }
@@ -428,13 +426,13 @@ void clCSSceneAccoladeTA::Update() {
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
             state = 2;
-            fn_8023CFD4(prompt.p);
+            SpritePairOwner_FadeIn(prompt.p);
         }
         break;
     case 2:
         DrawResult(lbl_806DB07C);
         if (timer >= lbl_806DB0D4 || pressed) {
-            fn_8023CFC8(prompt.p);
+            SpritePairOwner_FadeOut(prompt.p);
             timer = lbl_806DB074;
             if (showBanner == 1) {
                 state = 4;
@@ -503,7 +501,7 @@ void clCSSceneAccoladeTA::Update() {
         state = 8;
         break;
     case 8:
-        fn_801BE170(entry);
+        NameEntry_Update(entry);
         if (entry->Done() == 1) {
             unsigned short buf[5];
             wcsncpy(buf, entry->name, 5);
@@ -516,7 +514,7 @@ void clCSSceneAccoladeTA::Update() {
             name.c[4] = buf[4];
             delete entry;
             entry = 0;
-            fn_8020AAD4(ItemDisplay_GetOrCreate());
+            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             RecName *rec = TaRecord_GetEntry_Current(rank);
             rec->c[0] = name.c[0];
             rec->c[1] = name.c[1];
@@ -534,7 +532,7 @@ void clCSSceneAccoladeTA::Update() {
         state = 10;
         break;
     case 10:
-        fn_80144C1C(record);
+        clCSPartsTARanking_Show(record);
         timer = lbl_806DB074;
         state = 11;
         break;
@@ -570,7 +568,7 @@ void clCSSceneAccoladeTA::Update() {
         } else {
             state = 22;
         }
-        fn_8021A0DC(lbl_806D1A60);
+        FlashFx_Show(g_flashFx);
         break;
     case 15:
         fade = lbl_806DB07C - timer / lbl_806DB0D0;
@@ -588,7 +586,7 @@ void clCSSceneAccoladeTA::Update() {
         break;
     case 16:
         if (timer <= lbl_806DB07C) {
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
         title->Update();
         if (timer >= lbl_806DB0E0) {
@@ -601,7 +599,7 @@ void clCSSceneAccoladeTA::Update() {
         if (title->done == 1) {
             state = 18;
             timer = lbl_806DB074;
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 18:
@@ -614,7 +612,7 @@ void clCSSceneAccoladeTA::Update() {
             }
             timer = lbl_806DB074;
             fade = lbl_806DB07C;
-            fn_8021A0DC(lbl_806D1A60);
+            FlashFx_Show(g_flashFx);
         }
         break;
     case 19:
@@ -629,7 +627,7 @@ void clCSSceneAccoladeTA::Update() {
             int kart = TA_kart();
             int chara = TA_chara();
             fn_8018B31C(&g_playerData, chara, kart, cc, cup, lng, rev, GetCoinMilage(&g_playerData) + GetEarnedCoins(),
-                        g_playerData.b19B, g_playerData.b19C, g_playerData.b1B1, 1, g_totalRaceTime);
+                        g_playerData.title, g_playerData.titleParam, g_playerData.titleName, 1, g_totalRaceTime);
             DebugPrintf("password : %s\n", fn_8018B300());
             coin = new CoinContinue;
         }
@@ -657,8 +655,8 @@ void clCSSceneAccoladeTA::Update() {
         }
         break;
     case 22:
-        fn_801699D8(0, 0);
-        fn_8021A0B0(lbl_806D1A60);
+        SetRumbleOutput(0, 0);
+        FlashFx_Hide(g_flashFx);
         state = 23;
         break;
     }
@@ -667,7 +665,7 @@ void clCSSceneAccoladeTA::Update() {
     }
     timer += lbl_806DB07C;
     Sprite_AdvanceAnim(course.p, lbl_806DB0E4);
-    fn_8023CDA8(prompt.p);
+    SpritePairOwner_Tick(prompt.p);
     RumbleUpdate();
     Blink *b = blink.p;
     if (b->active) {
@@ -691,10 +689,10 @@ void clCSSceneAccoladeTA::Draw() {
         bg.SetSize(lbl_806DB0AC, lbl_806DB0B0);
         bg.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
         bg.SetColor(c);
-        fn_8011FAFC(&bg, 7);
+        SpriteHandle_DrawOnce(&bg, 7);
     }
     if (done != 1) {
-        fn_801A0004(course.p);
+        SpriteAnim_Draw(course.p);
         {
             ResCtrl band;
             unsigned int c2 = PackColor(0x3C, 0x28, 0x0A, (int)(lbl_806DB0B4 * course.p->alpha));
@@ -702,9 +700,9 @@ void clCSSceneAccoladeTA::Draw() {
             band.SetSize(lbl_806DB0AC, lbl_806DB0B0);
             band.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
             band.SetColor(c2);
-            fn_8011FAFC(&band, 0);
+            SpriteHandle_DrawOnce(&band, 0);
         }
-        fn_8023CD54(prompt.p);
+        SpritePairOwner_Draw(prompt.p);
         if (banner != 0) {
             banner->Draw();
         }
@@ -715,14 +713,14 @@ void clCSSceneAccoladeTA::Draw() {
             coin->Draw();
         }
         if (entry != 0) {
-            fn_801BDB60(entry);
+            NameEntry_Draw(entry);
         }
         if (state >= 10 && state <= 12) {
             record->Draw();
         }
         Blink *b = blink.p;
         if (b->active) {
-            fn_801A0004(b->spr);
+            SpriteAnim_Draw(b->spr);
         }
         HSD_StateInvalidate(-1);
     }
@@ -733,7 +731,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
       course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
     rank = TaRecord_GetLastInsertedRank();
     noRecord = fn_80169DF0();
-    showBanner = fn_8024F588()->flag;
+    showBanner = RoundResult_GetInstance()->flag;
     time = g_totalRaceTime;
     name.c[0] = 0;
     name.c[1] = 0;
@@ -758,18 +756,18 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
         DebugPrintf("record:%f \n", fn_8018A8D4());
     }
     if (noRecord == 0) {
-        g_playerData.last = lbl_80679C88;
+        *(TaEntry *)&g_playerData.raceTime = lbl_80679C88;
     }
     int res;
     TA_makeDigits(this, res);
     record = new clCSPartsResultRecord;
     record->obj = 1;
     record->m0C();
-    title = dynamic_cast<clCSSceneGetTitle *>(fn_80160238());
-    showBanner = fn_8024F588()->flag;
-    fn_8023CEB4(prompt.p);
-    fn_8023CD3C(prompt.p, lbl_806DB08C, lbl_806DB090);
-    fn_8023CCF8(prompt.p, lbl_806DB094, lbl_806DB098);
+    title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
+    showBanner = RoundResult_GetInstance()->flag;
+    SpritePairOwner_Reset(prompt.p);
+    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DB08C, lbl_806DB090);
+    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DB094, lbl_806DB098);
     entry = 0;
     course.p->layer = 0;
     course.p->SetPos(lbl_806DB09C, lbl_806DB0A0);
@@ -778,7 +776,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     fn_801A0550(course.p);
     course.p->alpha = lbl_806DB07C;
     blink.p->spr->layer = 5;
-    blink.p->spr->x = fn_801D8D3C(g_cupId, g_longRoundFlag);
+    blink.p->spr->x = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
     blink.p->spr->y = lbl_806DB0A4;
     SetInput(1);
 }

@@ -7,7 +7,7 @@ struct BtModeView {
     void *vt;
     void *start, *flag, *reverseFlag, *banner, *environment;
     DeleteObject162 *child;
-    void *field1c;
+    void *pad_1c;
     DeleteObject162 *child20;
     void *field24, *field28, *ai, *system, *field34;
 };

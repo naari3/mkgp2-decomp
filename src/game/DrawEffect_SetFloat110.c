@@ -1,6 +1,6 @@
 typedef struct DrawEffectParamView {
     unsigned char pad000[0xCC];
-    int fieldCC;                 /* 0x0CC */
+    int target;                 /* 0x0CC */
     unsigned char pad0d0[4];
     unsigned char fieldD4;       /* 0x0D4 */
     unsigned char fieldD5;       /* 0x0D5 */
@@ -55,7 +55,7 @@ void DrawEffect_SetFloat108Avg(DrawEffectParamView *self, float a, float b)
 DrawEffectParamView *DrawEffect_SetU32CC(DrawEffectParamView *self, int value)
 {
     if (self != 0) {
-        self->fieldCC = value;
+        self->target = value;
     }
     return self;
 }

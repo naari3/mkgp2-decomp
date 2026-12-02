@@ -7,8 +7,8 @@ s32 fn_8028AF48(s32 node, u8* players, u8* bits) {
     s32 ret;
 
     OSWaitSemaphore(sem);
-    count = fn_80285778();
-    nodes = fn_802857B8();
+    count = Jvs_GetNodeCountPtr();
+    nodes = Jvs_GetNodes();
     if (node < 1 || node > *count) {
         ret = 1;
     } else {
@@ -45,7 +45,7 @@ u8 fn_8028B090(void) {
 }
 
 u8 fn_8028B0B4(void) {
-    return *fn_80285778();
+    return *Jvs_GetNodeCountPtr();
 }
 
 s32 fn_8028B0D8(s32 node, JvsStats* out) {

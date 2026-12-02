@@ -1,7 +1,7 @@
 #ifndef CARD_MODE_ROOT_UNLOCK_PRIVATE_H
 #define CARD_MODE_ROOT_UNLOCK_PRIVATE_H
 /* Private declaration view: existing virtual overrides precede inline dtors
- * to leave vtable ownership with the original defining translation units.
+ * to leave __vt__9clCGameKP ownership with the original defining translation units.
  * 0x8020C974..0x8020D1C0: card mode root scene. Runs the card attract /
  * entry / menu tasks in turn and writes the chosen race settings back to the
  * globals when it goes away.
@@ -19,7 +19,7 @@
 
 #include "game/types/DispFlags.h"
 
-/* Menu mode base (vtable MenuModeBase_vtable_804E549C, ctor fn_801F5B54). */
+/* Menu mode base (__vt__9clCGameKP __vt__16clEzTopInterface, ctor __ct__16clEzTopInterfaceFv). */
 struct MenuModeBase : SceneBase {
     int f08;
     int f0C;
@@ -39,7 +39,7 @@ struct MenuModeBase : SceneBase {
     ~MenuModeBase() {}
 };
 
-/* Holds the scene list at +4 (vtable FlowSceneHost_vtable_804EC190). */
+/* Holds the scene list at +4 (__vt__9clCGameKP FlowSceneHost_vtable_804EC190). */
 struct FlowSceneHost {
     virtual ~FlowSceneHost();
     VHolder<FlowSceneList> list;
@@ -66,16 +66,16 @@ extern int lbl_806D1A30;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 void *Alloc(unsigned long size);
-FlowMgrInfo *fn_801FE404(void);
-void fn_801FE584(FlowMgrInfo *mgr);
-CardConfig *fn_8024F588(FlowMgrInfo *mgr);
-DispFlags *fn_801DAEC0(void);
-void fn_801DABFC(void *);
-void fn_801DAE54(void);
-void fn_8011FAB8(void);
+FlowMgrInfo *clMnSetting_GetInstance(void);
+void clMnCardInfo_Reset(FlowMgrInfo *mgr);
+CardConfig *RoundResult_GetInstance(FlowMgrInfo *mgr);
+DispFlags *PcbLink_GetInstance(void);
+void StatusOutput_Update(void *);
+void PcbLink_Destroy(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void fn_8011F86C(void);
-void fn_80121210(void);
-void fn_80218F1C(void);
+void SpriteHandle_ResetAll(void);
+void CreditHud_Load(void);
 void ServiceMode_UpdateScheduleGate(void);
 void SetLocalPcbRole(int role);
 void *StrPcb_GetInstance(void);
@@ -86,13 +86,13 @@ void Frame_UpdatePerFrameState(void);
 void DemoFlow_ResetTwoFlags(void);
 void OperationClock_Commit(void);
 void RaceFlow_ResetState_FullColdInit(void);
-SceneBase *fn_8014F6A4(void);
-CardMenuRoot *fn_8020C7F4(void);
+SceneBase *clCSSceneAttract_Create(void);
+CardMenuRoot *clMnSystem01_Create(void);
 void CGameCoin_ProcessInput(InputState *in);
 void SetReverseRoundFlag(int flag);
 void clRom_DumpListOverlay(void);
-unsigned char fn_8019083C(int slot);
-void fn_801909A4(int slot);
+unsigned char clStream_IsPlaying(int slot);
+void clStream_stop(int slot);
 void ClSound_PlayBgmStream(int slot, int id);
 int fn_801932F8(void);
 void clStream_setVolume(int slot, int vol);

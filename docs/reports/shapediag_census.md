@@ -42,7 +42,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 
 | % | unit | fn | insns t/o | reg lines | classes (places) | first note |
 |---|---|---|---|---|---|---|
-| 99.97 | game/FlowCardCheck_nm2 | `fn_802353EC` | 527/527 | 3 | register-only |  |
+| 99.97 | game/FlowCardCheck_nm2 | `__ct__17clFlowCCCharaItemFi` | 527/527 | 3 | register-only |  |
 | 99.95 | game/PCBCheckRecv | `PCBComm_Process` | 296/296 | 0 | order:const (1) |  |
 | 99.93 | game/sprite/fn_801A1798 | `fn_801B4548` | 1414/1414 | 16 | register-only |  |
 | 99.93 | game/resultscene/resultscene_nm1 | `result_screen_update` | 620/620 | 9 | register-only |  |
@@ -51,11 +51,11 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 99.88 | triforce/jvsio | `fn_802854B0` | 98/98 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs |
 | 99.87 | game/NameCheck_CardName | `NameCheck_ScanBannedWords` | 1834/1834 | 46 | register-only |  |
 | 99.85 | game/fn_80243074 | `fn_80243074` | 252/252 | 5 | order:load (1) |  |
-| 99.84 | game/NamCamFlow | `fn_801F3BD8` | 277/277 | 0 | order:args (2) | order:args: before `bl fn_801F93EC` |
+| 99.84 | game/NamCamFlow | `__ct__11clEzNamCam2Fii` | 277/277 | 0 | order:args (2) | order:args: before `bl fn_801F93EC` |
 | 99.82 | game/KartFxExhaustRay | `EffectVfx10_KartTrail_Tick` | 285/285 | 10 | register-only |  |
 | 99.82 | game/ItemEffectImpact_TryArmInit | `ItemEffectImpact_TryArmInit` | 411/411 | 12 | operand-order (1) |  |
 | 99.81 | game/TaMode_FrameUpdate | `TaMode_Init` | 592/592 | 19 | operand-order (1) |  |
-| 99.79 | game/NamCamFlow | `fn_801F2BC8` | 372/372 | 15 | order:const (1) |  |
+| 99.79 | game/NamCamFlow | `Update__11clEzNamCam2Fv` | 372/372 | 15 | order:const (1) |  |
 | 99.79 | game/fn_801BAA88 | `fn_801BE170` | 554/554 | 23 | register-only |  |
 | 99.76 | game/kartmove/carobject | `KartMovement_Init` | 493/493 | 23 | register-only |  |
 | 99.75 | game/NamCamFlow | `fn_801F43F8` | 261/261 | 12 | register-only |  |
@@ -72,46 +72,46 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 99.39 | game/PhysicsState_KartCollisionCheck | `PhysicsState_KartCollisionCheck` | 344/344 | 1 | loop:shape (1), address:materialise (1), imm (1) | loop:shape: target bx1 / ours - |
 | 99.36 | game/BootDispatcher | `BootDispatcher` | 1594/1594 | 51 | saved-regs (1), address:pool (1), select:muldiv (1), load:target-reloads (1), copy:ours-extra (2), load:const-vs-copy (1), select:compare (1), order:const (1), stack:offset (1) | saved-regs: target saves 11 GPR / 3 FPR, ours 12 / 3 |
 | 99.31 | game/CoinJumpFx | `CoinJumpFx_UpdateParticleGrid` | 267/267 | 34 | register-only |  |
-| 99.29 | game/FlowCardCheck_nm2 | `fn_80236CDC` | 387/386 | 22 | imm (2), length:other (2) | imm: target `lwz r6,44(r4)` / ours `lwz r5,56(r30)` |
+| 99.29 | game/FlowCardCheck_nm2 | `Update__12clFlowCCDateFv` | 387/386 | 22 | imm (2), length:other (2) | imm: target `lwz r6,44(r4)` / ours `lwz r5,56(r30)` |
 | 99.25 | triforce/amnet_setup_nm | `fn_8028D8CC` | 1143/1143 | 4 | order:store (2), order:other (1) |  |
 | 99.15 | game/PhysicsState_WallCollisionCheck | `PhysicsState_WallCollisionCheck` | 428/428 | 26 | address:materialise (2), order:load (1), stack:offset (1) | address:materialise: target has addix1 |
 | 99.08 | game/CardSaveData_Parser | `CardSaveData_Parser` | 466/466 | 39 | order:const (2) |  |
 | 99.07 | game/NamCamFlow | `fn_801F32BC` | 261/261 | 43 | order:loopstep (1) |  |
 | 99.07 | sysdolphin/baselib/lobj_nm1 | `HSD_LObjSetupInit` | 754/756 | 53 | address:pool (1), address:materialise (2), reloc:symbol (3) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
-| 99.05 | game/objview/fn_8018F8A8 | `fn_8018F8A8` | 211/211 | 0 | order:other (1) | order:other: registers are identical too: the scheduler alone differs (post-RA re-scheduling, 69: `python3 tools/mwsched.py resched UNIT FN`) |
+| 99.05 | game/objview/fn_8018F8A8 | `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | 211/211 | 0 | order:other (1) | order:other: registers are identical too: the scheduler alone differs (post-RA re-scheduling, 69: `python3 tools/mwsched.py resched UNIT FN`) |
 | 99.01 | thp/THPDec | `fn_80299D58` | 395/395 | 65 | imm (5) | imm: target `vaddeuqm v10,v1,v13,v27` / ours `vaddeuqm v10,v1,v13,v31` |
 | 98.97 | triforce/amsrv_nm1 | `fn_80291134` | 58/58 | 8 | register-only |  |
-| 98.92 | game/HudFlow20Update | `fn_80245E6C` | 185/185 | 0 | order:args (1) | order:args: before `bl fn_8020A6CC` |
+| 98.92 | game/HudFlow20Update | `Update__8clNoDispFv` | 185/185 | 0 | order:args (1) | order:args: before `bl fn_8020A6CC` |
 | 98.91 | game/Terrain_GetGroundHeight | `Terrain_GetGroundHeightWithPenetration` | 294/294 | 0 | order:const (1), order:load (1) | order:load: registers are identical too: only the schedule differs; global `g_collisionData` involved |
 | 98.90 | game/ExplosionTumble_Init | `ExplosionTumble_Init` | 434/434 | 5 | order:store (2), order:load (2) | order:store: target loads BEFORE the store (no alias assumed in the target) |
 | 98.79 | game/anon_8021F088_nm_80221C94_nm1_nm1 | `fn_80222968` | 470/470 | 9 | load:const-vs-copy (2), order:store (2) | load:const-vs-copy: target `mr r5,r4` / ours `li r5,-256` |
-| 98.71 | game/Scene_801661FC | `fn_801661FC` | 587/587 | 152 | register-only |  |
+| 98.71 | game/Scene_801661FC | `Update__20clCSPartsGetItemTestFv` | 587/587 | 152 | register-only |  |
 | 98.66 | game/dlistutil/fn_80184928 | `fn_80184928` | 383/383 | 73 | order:expr (1), stack:offset (3) |  |
 | 98.64 | game/KartPhysics_ApplyCollisionForce | `KartPhysics_ApplyCollisionForce` | 224/224 | 21 | load:target-reloads (1), load:ours-reloads (1), order:load (2) | load:target-reloads: target lfsx1 / ours stfsx1 (no identical earlier load found: may be a different value) |
 | 98.61 | game/EnemyFace | `fn_8022ACE4` | 283/283 | 27 | order:copyrun (1), order:load (1) | order:copyrun: 2 loads / 1 stores |
-| 98.51 | game/JointTracks | `fn_80240378` | 168/168 | 43 | register-only |  |
+| 98.51 | game/JointTracks | `MapAnim_LoadGroup` | 168/168 | 43 | register-only |  |
 | 98.49 | game/AI_CalcRivalAvoidance | `AI_CalcRivalAvoidance` | 314/314 | 35 | load:target-reloads (2), load:ours-reloads (2), address:materialise (3), reloc:symbol (1) | load:target-reloads: target lfsx1 / ours - (no identical earlier load found: may be a different value) |
-| 98.45 | game/EnmyFaceEffect | `fn_8022BFA8` | 911/911 | 213 | select:muldiv (1) | select:muldiv: target mr / ours mulli |
-| 98.44 | game/sprite/fn_8019FA30 | `fn_8019FA30` | 266/266 | 58 | address:materialise (1) | address:materialise: target `mr r5,r24` / ours `addi r10,r1,56` |
+| 98.45 | game/EnmyFaceEffect | `FaceDrawModel_Draw` | 911/911 | 213 | select:muldiv (1) | select:muldiv: target mr / ours mulli |
+| 98.44 | game/sprite/fn_8019FA30 | `SpriteAnim_DrawFrames` | 266/266 | 58 | address:materialise (1) | address:materialise: target `mr r5,r24` / ours `addi r10,r1,56` |
 | 98.43 | game/EffectDustBurst4 | `Effect_DustBurst4_Update` | 214/214 | 52 | order:regswap (1) | order:regswap: r27 <-> r30 (or the instructions are swapped) |
 | 98.38 | game/RankLog | `get_title_name` | 133/131 | 2 | copy:target-extra (2) | copy:target-extra: right after a conditional branch: section 76 shape |
 | 98.28 | game/AI_UpdatePerFrameState | `AI_UpdatePerFrameState` | 592/593 | 103 | address:pool (1), load:const-vs-copy (1), address:materialise (2), order:loopstep (2), reloc:symbol (2) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
 | 98.09 | game/RankLog | `get_title_name_global` | 136/134 | 11 | copy:target-extra (2) | copy:target-extra: right after a conditional branch: section 76 shape |
 | 97.93 | game/ItemAliasSpriteDraw | `fn_8023D2B8` | 104/104 | 42 | register-only |  |
-| 97.93 | triforce/jvsio | `fn_80283154` | 826/826 | 141 | address:materialise (4), order:load (1), imm (2) | address:materialise: ours has addix3 |
+| 97.93 | triforce/jvsio | `JvsRx_DecodeReplies` | 826/826 | 141 | address:materialise (4), order:load (1), imm (2) | address:materialise: ours has addix3 |
 | 97.88 | triforce/acsocket_nm2 | `acModifyMyIPaddr` | 78/77 | 1 | address:materialise (2) | address:materialise: target has addix1 / ours has lix1 |
 | 97.85 | game/kartmove/KartMovement_PhysicsStep | `KartMovement_PhysicsStep` | 1310/1309 | 84 | load:target-reloads (2), operand-order (2), stack:offset (1), length:other (9) | load:target-reloads: 1 reload(s); `lfs f0,0(0)` was already loaded 11 insns earlier (1 stores, 0 calls in between; memory) |
 | 97.85 | triforce/acsocket_nm4 | `acConnect` | 93/92 | 6 | address:materialise (2) | address:materialise: target has addix1 / ours has lix1 |
 | 97.76 | game/acLib_nm1 | `fn_80255154` | 226/226 | 47 | load:const-vs-copy (2), address:materialise (1) | load:const-vs-copy: target `li r12,7` / ours `mr r9,r8` |
 | 97.74 | game/KartPhysics_GroundedMovement | `KartPhysics_GroundedMovement` | 1188/1189 | 137 | load:target-reloads (1), load:ours-reloads (1), copy:target-extra (1), order:blocks (1), order:store (4), operand-order (4), select:other (1), length:other (1) | load:target-reloads: 1 reload(s); `lfs f0,236(r1)` was already loaded 42 insns earlier (6 stores, 0 calls in between; stack slot); stack float loaded twice: ... |
 | 97.74 | game/sprite/fn_8019F5BC | `fn_8019F5BC` | 285/285 | 33 | order:const (1) |  |
-| 97.66 | game/MenuModeLane | `fn_801F6178` | 139/139 | 1 | order:store (2) |  |
+| 97.66 | game/MenuModeLane | `__dt__7clEzTopFv` | 139/139 | 1 | order:store (2) |  |
 | 97.65 | triforce/acsocket_nm5 | `acBind` | 85/84 | 6 | address:materialise (2) | address:materialise: target has addix1 / ours has lix1 |
 | 97.61 | game/KartController_Update | `KartController_Update` | 1179/1180 | 93 | select:fused (1), load:ours-reloads (2), address:materialise (2), order:load (3), order:other (2), operand-order (4), stack:offset (2), length:other (2) | select:fused: ours fuses, the target does not |
 | 97.46 | triforce/ambackup_nm2 | `BackupReadRecord` | 167/167 | 3 | order:load (1) |  |
 | 97.44 | game/ItemSelectState | `fn_802386E0` | 168/168 | 56 | order:store (1) |  |
 | 97.26 | triforce/acsocket_nm3 | `acInetAddr` | 73/72 | 6 | address:materialise (2) | address:materialise: target has addix1 / ours has lix1 |
-| 96.99 | game/sprite/fn_801A0004 | `fn_801A0004` | 146/146 | 62 | register-only |  |
+| 96.99 | game/sprite/fn_801A0004 | `SpriteAnim_Draw` | 146/146 | 62 | register-only |  |
 | 96.96 | game/kartmove/KartMovement_CollisionUpdate | `KartMovement_CollisionUpdate` | 960/962 | 206 | load:target-reloads (2), load:ours-reloads (3), address:materialise (4), order:copyrun (1), order:store (4), order:load (1), operand-order (3), imm (8), stack:offset (59), length:other (4) | load:target-reloads: 2 reload(s); `lfs f2,64(r1)` was already loaded 4 insns earlier (2 stores, 0 calls in between; stack slot); stack float loaded twice: se... |
 | 96.60 | triforce/acsocket_nm5 | `acAccept` | 111/110 | 0 | address:materialise (1), order:store (1) | address:materialise: target has addix1 |
 | 96.55 | triforce/amnet_nm3 | `fn_8028CB64` | 71/71 | 8 | order:store (1) |  |
@@ -125,12 +125,12 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 96.05 | game/kartmove/fn_8019ADF4 | `fn_8019ADF4` | 163/163 | 13 | order:load (2), stack:offset (4) | order:load: global `lbl_806D9710` involved |
 | 96.04 | game/SetCourseParams | `RaceFlow_ResetState_FullColdInit` | 351/351 | 26 | order:store (2) | order:store: target stores first, ours loads first |
 | 95.65 | game/SpriteGroupCreate | `SpriteGroup_CreateOrInit` | 92/92 | 0 | order:store (1) | order:store: target loads BEFORE the store (no alias assumed in the target) |
-| 95.49 | game/DNStartDino | `fn_80229998` | 149/146 | 20 | loop:shape (2), copy:ours-extra (1), order:blocks (1), order:loopstep (1) | loop:shape: target bx1 / ours - |
+| 95.49 | game/DNStartDino | `Spawn__6HinokoFv` | 149/146 | 20 | loop:shape (2), copy:ours-extra (1), order:blocks (1), order:loopstep (1) | loop:shape: target bx1 / ours - |
 | 95.44 | game/SetCourseParams | `SetCourseParams` | 248/248 | 17 | order:store (1) | order:store: target stores first, ours loads first |
-| 95.35 | game/FlowCardCheck_nm2 | `fn_80234840` | 423/424 | 151 | loop:shape (1), address:pool (2), select:muldiv (1), address:materialise (1), order:expr (1), imm (1) | loop:shape: target bgex1 / ours bx1 bltx1 lix1 |
+| 95.35 | game/FlowCardCheck_nm2 | `Select__17clFlowCCCharaItemFi` | 423/424 | 151 | loop:shape (1), address:pool (2), select:muldiv (1), address:materialise (1), order:expr (1), imm (1) | loop:shape: target bgex1 / ours bx1 bltx1 lix1 |
 | 95.23 | triforce/random_nm1 | `fn_802867B8` | 43/43 | 1 | order:store (1) |  |
 | 94.68 | game/JvsInputPoll | `JvsInput_PollAndUpdate` | 173/173 | 40 | extend (2), load:ours-reloads (1), address:materialise (1), order:store (1), length:other (2) | extend: target - / ours not rlwinm |
-| 94.65 | game/anon_802253EC_nm1 | `fn_80225C2C` | 194/194 | 15 | address:pool (1), load:target-reloads (1), load:ours-reloads (1), select:other (1), length:other (2) | address:pool: target has 1 `lis` here, ours 0: ours reuses a base, the target builds the address again |
+| 94.65 | game/anon_802253EC_nm1 | `__ct__19clCSSceneNextRaceBTFv` | 194/194 | 15 | address:pool (1), load:target-reloads (1), load:ours-reloads (1), select:other (1), length:other (2) | address:pool: target has 1 `lis` here, ours 0: ours reuses a base, the target builds the address again |
 | 94.41 | game/bitread/fn_8018B31C | `fn_8018B31C` | 1618/1618 | 671 | select:indexed (4), select:muldiv (2), order:const (1), order:load (1), order:expr (3), length:other (6) | select:indexed: ours uses lbzx |
 | 94.25 | game/SpecialFaceMesh_Raycast | `SpecialFaceMesh_Raycast` | 99/96 | 24 | load:target-reloads (1), order:load (1), imm (1), length:other (4) | load:target-reloads: target lfsx2 / ours - (no identical earlier load found: may be a different value) |
 | 93.97 | game/QuadFrame_FromCornerPtrs | `QuadFrame_FromCornerPtrs` | 274/271 | 86 | select:fused (1), load:target-reloads (2), load:ours-reloads (2), order:store (2), order:load (2), stack:offset (3), length:other (5) | select:fused: ours fuses, the target does not |
@@ -142,4 +142,4 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 89.29 | game/PCBCommBroadcast | `PCBComm_BuildBroadcastSlot` | 263/264 | 38 | address:sda (1), extend (8), load:target-reloads (1), load:ours-reloads (1), address:materialise (1), order:load (1), reloc:symbol (1), imm (2), length:other (6) | address:sda: target none / ours R_PPC_EMB_SDA21 |
 | 86.64 | game/ShadowAreaMgr | `ShadowAreaMgr_QueryPoint` | 84/81 | 15 | address:materialise (3), order:store (2), imm (5) | address:materialise: target has addix1 |
 | 84.14 | game/Sci2Card_BuildRetryReceiptLine | `card_force_backup_now` | 226/234 | 68 | saved-regs (1), address:pool (1), load:target-reloads (3), load:ours-reloads (1), address:materialise (1), imm (15), stack:offset (1), select:other (2), length:other (8) | saved-regs: target saves 22 GPR / 0 FPR, ours 21 / 0 |
-| 79.84 | game/fn_801DEF94 | `fn_801E1870` | 249/249 | 6 | load:target-reloads (12), length:other (2) | load:target-reloads: target lwzx1 stwx1 / ours - (no identical earlier load found: may be a different value) |
+| 79.84 | game/fn_801DEF94 | `Update__17clEnemyHitFuttobiFv` | 249/249 | 6 | load:target-reloads (12), length:other (2) | load:target-reloads: target lwzx1 stwx1 / ours - (no identical earlier load found: may be a different value) |

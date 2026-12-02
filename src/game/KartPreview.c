@@ -8,7 +8,7 @@ C_REGION_BEGIN
  * The model setters and the render function start with
  * `if (kart == 0 || driver == 0) return;`, which is what produces the
  * `beq end; ...; bne body; b end` branch-over-branch on the second test.
- * clCSKartModel owns its compiler-emitted vtable and RTTI. Deferred
+ * clCSKartModel owns its compiler-emitted __vt__9clCGameKP and RTTI. Deferred
  * generation requires the out-of-line definitions in reverse address order.
  * The base Draw method and strong destructor remain in PreviewModel.c.
  */
@@ -46,47 +46,36 @@ extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
 extern void *Alloc(unsigned int size);
 extern void MemoryManager_TimedFree(void *p);
-extern void Object_SetColorAlphaOnly(void *obj, int, float a);
+extern void Object_SetColorAlphaOnly(void *obj, float a, int);
 extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float a);
 extern void Object_SetJObjRotationY(void *obj, float r);
 extern void Object_SetJObjRotationX(void *obj, float r);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-extern void *fn_8013BC98(void);
-extern void fn_8013BB1C(void *cam, float x, float y);
-extern unsigned char fn_8013BC38(void *cam);
-extern void fn_8013BBFC(void *cam);
-extern void fn_8013BB9C(void *cam);
-extern void fn_8013BCA0(void);
+extern void *OrthoCam_GetView(void);
+extern void CamView_ShiftFrustum(void *cam, float x, float y);
+extern unsigned char CamView_Begin(void *cam);
+extern void CamView_SetupLights(void *cam);
+extern void CamView_End(void *cam);
+extern void OrthoCam_Release(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_SetAnimBinding(void *obj, void *anim, int);
 extern void Object_DriveAnimMatrix(void *obj);
-/* fakematch (regalloc_patterns §74): the real prototype is
- * (obj, anim, frame, a, b, c) (Normal3DScale.c). Declaring the first float
- * before the anim pointer keeps the same argument registers but makes the
- * ctor evaluate `1.0f` before `anims14[0]`, as the target does. */
-#ifdef __MWERKS__
 extern void clNormal3D_SetScale(void *obj, float frame, void *anim, float a, float b, float c);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void clNormal3D_SetScale(void *, void *, float, float, float, float);
-static inline void clNormal3D_SetScale_Reordered(void *obj, float frame, void *anim, float a, float b, float c) { clNormal3D_SetScale(obj, anim, frame, a, b, c); }
-#define clNormal3D_SetScale clNormal3D_SetScale_Reordered
-#endif
 extern void *Archive_GetRootJObj(void *obj);
-extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, int, float t);
+extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, int);
 extern void clNormal3D_Exec(void *obj);
 extern CharacterData *GetCharacterDataEntry(int chara);
 extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 extern void Object_DtorWithGXSync(void *obj, int flag);
 
-extern void fn_8013C334(RenderTargetHolder *h);
-extern int fn_8013C34C(RenderTargetHolder *h);
-extern RenderTargetHolder *fn_8013C3B8(void);
-extern void fn_8013C3C0(void);
-extern int fn_8013C428(void);
+extern void PreviewLight_Deactivate(RenderTargetHolder *h);
+extern int PreviewLight_Apply(RenderTargetHolder *h);
+extern RenderTargetHolder *PreviewLight_Get(void);
+extern void PreviewLight_Release(void);
+extern int PreviewLight_Acquire(void);
 
 }
 
@@ -208,7 +197,7 @@ extern KPModelName *GetKartModelNameEntry(int chara, int kind);
 extern KPJObj *ResolveJointByName(void *model, const char *name);
 extern void clNormal3D_Construct(void *self, const char *name, int flags);
 extern void clNormal3D_SetFlags(void *model, unsigned int flags, int b);
-extern void fn_8013BD7C(void);
+extern void OrthoCam_Acquire(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void HSD_JObjSetFlagsAll(void *jobj, int flags);
 extern void HSD_JObjSetMtxDirtySub(KPJObj *jobj);
@@ -311,8 +300,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     KPJObj *src;
     int i;
 
-    fn_8013BD7C();
-    fn_8013C428();
+    OrthoCam_Acquire();
+    PreviewLight_Acquire();
     view_x = lbl_806D76E0;
     view_y = lbl_806D76E0;
     chara = ch;
@@ -442,7 +431,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             anims14[i] = new KPNormal3D(((KPCharData *)cd)->anims[KartPreview_rodata_803600E0[i]], 0);
         }
         clNormal3D_SetScale(obj10, lbl_806D76EC, anims14[0], lbl_806D76E0, lbl_806D76E0, lbl_806D76E0);
-        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(obj10), Archive_GetRootJObj(driver), 0, lbl_806D76E0);
+        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(obj10), Archive_GetRootJObj(driver), lbl_806D76E0, 0);
         if (flag) {
             clNormal3D_SetFlags(kart, 0x40000000, 0);
             clNormal3D_SetFlags(driver, 0x40000000, 0);
@@ -476,14 +465,14 @@ clCSKartModel::~clCSKartModel() {
         if (p->obj24) {
             Object_DtorWithGXSync(p->obj24, 1);
         }
-        fn_8013BCA0();
-        fn_8013C3C0();
+        OrthoCam_Release();
+        PreviewLight_Release();
 
     }
 
 }
 
-extern "C" void fn_8013CA70(KartPreview *p) {
+extern "C" void clCSKartModel_PlayWinAnim(KartPreview *p) {
     p->anim_state = 2;
     p->frame = 0.0f;
     p->end_frame = GetCharacterDataEntry(p->chara)->anim1C;
@@ -498,7 +487,7 @@ extern "C" void fn_8013CA70(KartPreview *p) {
     }
 }
 
-extern "C" void fn_8013CA04(KartPreview *p) {
+extern "C" void clCSKartModel_PlayPlacedAnim(KartPreview *p) {
     p->anim_state = 3;
     p->frame = 0.0f;
     p->end_frame = GetCharacterDataEntry(p->chara)->anim24;
@@ -507,7 +496,7 @@ extern "C" void fn_8013CA04(KartPreview *p) {
     HSD_JObjSetFlags(p->jobj44, 0x10);
 }
 
-extern "C" void fn_8013C91C(KartPreview *p) {
+extern "C" void clCSKartModel_Animate(KartPreview *p) {
     void *anim;
     float frame;
     if (p->driver) {
@@ -519,7 +508,7 @@ extern "C" void fn_8013C91C(KartPreview *p) {
             anim = p->anims14[1];
         }
         clNormal3D_SetScale(p->obj10, p->frame, anim, lbl_806D76E0, lbl_806D76E0, lbl_806D76E0);
-        ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->obj10), Archive_GetRootJObj(p->driver), 0, lbl_806D76E0);
+        ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->obj10), Archive_GetRootJObj(p->driver), lbl_806D76E0, 0);
         Object_DriveAnimMatrix(p->driver);
         if (p->obj24) {
             clNormal3D_Exec(p->obj24);
@@ -537,18 +526,18 @@ void clCSKartModel::Draw() {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
-    if (fn_8013BC98() == 0) {
+    if (OrthoCam_GetView() == 0) {
         return;
     }
-    if (fn_8013C3B8() == 0) {
+    if (PreviewLight_Get() == 0) {
         return;
     }
-    fn_8013BB1C(fn_8013BC98(), p->view_x, p->view_y);
-    if (!fn_8013BC38(fn_8013BC98())) {
+    CamView_ShiftFrustum(OrthoCam_GetView(), p->view_x, p->view_y);
+    if (!CamView_Begin(OrthoCam_GetView())) {
         return;
     }
-    fn_8013C34C(fn_8013C3B8());
-    fn_8013BBFC(fn_8013BC98());
+    PreviewLight_Apply(PreviewLight_Get());
+    CamView_SetupLights(OrthoCam_GetView());
     Object_RenderJObjTree(p->kart, 7);
     Object_RenderJObjTree(p->obj8, 7);
     Object_RenderJObjTree(p->driver, 7);
@@ -557,16 +546,16 @@ void clCSKartModel::Draw() {
         Object_DriveAnimMatrix(p->obj24);
         Object_RenderJObjTree(p->obj24, 7);
     }
-    fn_8013BB9C(fn_8013BC98());
-    fn_8013C334(fn_8013C3B8());
+    CamView_End(OrthoCam_GetView());
+    PreviewLight_Deactivate(PreviewLight_Get());
 }
 
-extern "C" void fn_8013C7B0(KartPreview *p, float x, float y) {
+extern "C" void clCSKartModel_SetViewOffset(KartPreview *p, float x, float y) {
     p->view_x = x;
     p->view_y = y;
 }
 
-extern "C" void fn_8013C6EC(KartPreview *p, float x, float y, float z) {
+extern "C" void clCSKartModel_SetScale(KartPreview *p, float x, float y, float z) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
@@ -579,7 +568,7 @@ extern "C" void fn_8013C6EC(KartPreview *p, float x, float y, float z) {
     }
 }
 
-extern "C" void fn_8013C674(KartPreview *p, float r) {
+extern "C" void clCSKartModel_SetRotationX(KartPreview *p, float r) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
@@ -589,7 +578,7 @@ extern "C" void fn_8013C674(KartPreview *p, float r) {
     Object_SetJObjRotationX(p->obj10, r);
 }
 
-extern "C" void fn_8013C5FC(KartPreview *p, float r) {
+extern "C" void clCSKartModel_SetRotationY(KartPreview *p, float r) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
@@ -599,7 +588,7 @@ extern "C" void fn_8013C5FC(KartPreview *p, float r) {
     Object_SetJObjRotationY(p->obj10, r);
 }
 
-extern "C" void fn_8013C534(KartPreview *p, float r, float g, float b, float a) {
+extern "C" void clCSKartModel_SetColor(KartPreview *p, float r, float g, float b, float a) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
@@ -611,15 +600,15 @@ extern "C" void fn_8013C534(KartPreview *p, float r, float g, float b, float a) 
     }
 }
 
-extern "C" void fn_8013C4A4(KartPreview *p, float a) {
+extern "C" void clCSKartModel_SetAlpha(KartPreview *p, float a) {
     if (p->kart == 0 || p->driver == 0) {
         return;
     }
-    Object_SetColorAlphaOnly(p->kart, 0, a);
-    Object_SetColorAlphaOnly(p->obj8, 0, a);
-    Object_SetColorAlphaOnly(p->driver, 0, a);
+    Object_SetColorAlphaOnly(p->kart, a, 0);
+    Object_SetColorAlphaOnly(p->obj8, a, 0);
+    Object_SetColorAlphaOnly(p->driver, a, 0);
     if (p->obj24) {
-        Object_SetColorAlphaOnly(p->obj24, 0, a);
+        Object_SetColorAlphaOnly(p->obj24, a, 0);
     }
 }
 

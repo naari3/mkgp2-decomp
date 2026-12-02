@@ -21,7 +21,7 @@ int fn_80255640(int, int, BootError *);
 unsigned int fn_8028B090();
 void *fn_80287EC4(int);
 void fn_80289D4C(int);
-BootState *fn_80293BBC();
+BootState *AmSys_GetInfo();
 int fn_80293BCC();
 void fn_802554DC();
 void SceneFlow_InitCleanupList();
@@ -46,18 +46,18 @@ void *StrPcb_GetInstance();
 void StrPcb_SetPositionTarget(void *, short);
 void StrPcb_SetIntensityMode(void *, int);
 void ClSound_InitSoundSystem();
-void fn_801934A0(unsigned char);
+void clSound_setSystemVolume(unsigned char);
 void fn_8019345C(unsigned char);
-void fn_80193404(unsigned char);
+void clSound_setAttractVolume(unsigned char);
 void fn_801951E4(unsigned char);
 void fn_801951CC(unsigned char);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
 void *FUN_8003b120(unsigned int);
-void fn_801F8E58();
+void TextRenderer_GetInstance();
 void StrPcb_BeginEffect(void *, int);
 void StrPcb_DrainInputBuffer(void *);
-void fn_801213EC();
+void SpriteHandle_InitSystem();
 int CardTaskManager_Tick(void *);
 void CardTaskManager_RenderOverlay(void *);
 void CardTaskManager_Dtor(void *, int);
@@ -69,7 +69,7 @@ void GXSetTexCopySrc(int,int,int,int);
 void GXSetTexCopyDst(int,int,int,int);
 void GXCopyTex(void *, int);
 void GXDrawDone();
-void fn_8018F14C();
+void ZProbe_SampleAll();
 void HSD_VICopyXFBAsync(int);
 void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
@@ -78,21 +78,21 @@ void Sci2Card_Tick(void *);
 void *GetInputManager();
 void InputObj_TickAndDispatch(void *);
 void StrPcb_OutputTick(void *);
-void fn_80193624();
+void ClSound_Update();
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 unsigned char ServiceButton_Handler();
 void PcbComm_Shutdown();
 void FreeMediaBuffers();
 void Sci2Card_Shutdown();
-void fn_80193838();
+void ClSound_Shutdown();
 void InputMgr_Shutdown();
 void StrPcb_Shutdown();
 void PlayStats_ShutdownStub();
 void Backup_Shutdown();
-void fn_80255620();
+void AcLib_Shutdown();
 void fn_80287EE4(int,void *);
-void fn_80121210();
+void SpriteHandle_ResetAll();
 void *DVDGetFSTLocation();
 void fn_802928DC();
 void fn_80290ED8();
@@ -106,12 +106,12 @@ void PCBComm_Process(int,int);
 int BootNotice_CheckEnterCondition();
 void SetSyncTarget(int);
 void DisplayContext_Flush(void *);
-void fn_8011F994(int);
-void fn_801DB68C(void *,int);
+void SpriteHandle_DrawSingleLayer(int);
+void DisplayContext_Dtor(void *,int);
 extern void (*g_dvdLoadCallback)();
 
 extern BootState g_bootState;
-extern BootConfig lbl_80598A60;
+extern BackupData lbl_80598A60;
 extern BootHooks lbl_806CED28;
 extern unsigned char lbl_806D0FA1, g_serviceEnable, vblank_flag;
 extern unsigned char g_vblankValue, g_serviceValue, lbl_806D0F96, lbl_806D0F97;
@@ -241,7 +241,7 @@ public:
     }
     ~BootNotice() {
         if (!lbl_806D1880) {
-            fn_801DB68C(lbl_806D1880,1);
+            DisplayContext_Dtor(lbl_806D1880,1);
             lbl_806D1880=0;
         }
     }
@@ -273,7 +273,7 @@ struct BootShutdownObject { virtual void Destroy(int); };
 
 static inline void RefreshBootState() {
     fn_802554DC();
-    BootState *src=fn_80293BBC();
+    BootState *src=AmSys_GetInfo();
     BootTimer *timer=g_bootTimer;
     g_bootState=*src;
     timer->lastTick=OSGetTick();
@@ -303,7 +303,7 @@ static inline void FinishFrame() {
         OverlayText(1,12,29,lbl_802E9578,&g_bootState.f2C);
     }
     GXDrawDone();
-    fn_8018F14C();
+    ZProbe_SampleAll();
     SetBootColor(lbl_806CED34);
     HSD_VICopyXFBAsync(0);
     HSD_VIDrawDoneXFBAll();
@@ -322,7 +322,7 @@ static inline void FinishFrame() {
     if (input) InputObj_TickAndDispatch(input);
     void *pcb=StrPcb_GetInstance();
     if (pcb) StrPcb_OutputTick(pcb);
-    fn_80193624();
+    ClSound_Update();
     FrameUpdate();
     CreditMgr_PollInsertAndPlay(0);
 }
@@ -333,7 +333,7 @@ static inline void Shutdown() {
     CardTaskManager_Dtor(g_cardTaskManager,1);
     g_cardTaskManager=0;
     Sci2Card_Shutdown();
-    fn_80193838();
+    ClSound_Shutdown();
     InputMgr_Shutdown();
     StrPcb_Shutdown();
     if (lbl_806D0FD8) MemoryManager_TimedFree(lbl_806D0FD8);
@@ -344,7 +344,7 @@ static inline void Shutdown() {
     Backup_Shutdown();
     if (lbl_806D12DC) ((BootShutdownObject *)lbl_806D12DC)->Destroy(1);
     lbl_806D12DC=0;
-    fn_80255620();
+    AcLib_Shutdown();
     char *tail=(char *)OSGetArenaHi()-256;
     memset(tail,0,256);
     *(int *)tail=1;
@@ -386,7 +386,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     if (isService) mode=2;
     if (fn_80255640(serviceArg, mode, &error) == 0) {
         component=fn_80287EC4((~fn_8028B090()>>5)&1);
-        BootState *state=fn_80293BBC();
+        BootState *state=AmSys_GetInfo();
         fn_80289D4C(255);
         g_bootState=*state;
     }
@@ -417,27 +417,27 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     GameBoot_Init();
     PlayStats_LoadOrInitForBoot();
     RaceContext_EnsureSingleton();
-    if (lbl_80598A60.receiptTest==1) Sci2Card_FlagReceiptTestEnable();
-    BootConfig *config=&lbl_80598A60;
-    unsigned char enabled=config->card;
+    if (lbl_80598A60.b270==1) Sci2Card_FlagReceiptTestEnable();
+    BackupData *config=&lbl_80598A60;
+    unsigned char enabled=config->cardRwAvailable;
     g_serviceEnable=enabled;
     if (!enabled) g_serviceValue=1;
     vblank_flag=1;
-    int disabled=BootOptionDisabled(config->cardDisabled);
+    int disabled=BootOptionDisabled(config->cardRw);
     g_serviceValue=enabled ? disabled : 1;
-    g_vblankValue=BootOptionDisabled(config->otherDisabled);
+    g_vblankValue=BootOptionDisabled(config->camera);
     InputMgr_Init();
     StrPcb_EnsureInstance();
-    BootConfig *calibration = &lbl_80598A60;
-    JvsInput_SetSteeringCalibration(calibration->steering);
-    JvsInput_SetAccelCalibration(calibration->accel);
-    JvsInput_SetBrakeCalibration(calibration->brake);
-    StrPcb_SetPositionTarget(StrPcb_GetInstance(),(short)calibration->position);
-    StrPcb_SetIntensityMode(StrPcb_GetInstance(),config->intensity);
+    BackupData *calibration = &lbl_80598A60;
+    JvsInput_SetSteeringCalibration(calibration->steerCalib);
+    JvsInput_SetAccelCalibration(calibration->accelCalib);
+    JvsInput_SetBrakeCalibration(calibration->brakeCalib);
+    StrPcb_SetPositionTarget(StrPcb_GetInstance(),(short)calibration->posCalib);
+    StrPcb_SetIntensityMode(StrPcb_GetInstance(),config->steeringPower);
     ClSound_InitSoundSystem();
-    fn_801934A0((unsigned char)((lbl_80598A60.volume<<7)/15));
+    clSound_setSystemVolume((unsigned char)((lbl_80598A60.volume<<7)/15));
     fn_8019345C((unsigned char)((lbl_80598A60.volume<<7)/15));
-    fn_80193404((unsigned char)((lbl_80598A60.effectsVolume<<7)/15));
+    clSound_setAttractVolume((unsigned char)((lbl_80598A60.effectsVolume<<7)/15));
     fn_801951E4(lbl_80598A60.soundMode);
     fn_801951CC(lbl_80598A60.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);
@@ -450,14 +450,14 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         lbl_806D0FC8=(char *)FUN_8003b120(BootDispatcher_bss_806D0FD4);
         memset(lbl_806D0FC8,0,BootDispatcher_bss_806D0FD4);
     }
-    fn_801F8E58();
-    int effect=lbl_80598A60.effect-1;
+    TextRenderer_GetInstance();
+    int effect=lbl_80598A60.cabinet-1;
     StrPcb_BeginEffect(StrPcb_GetInstance(),effect);
     StrPcb_DrainInputBuffer(StrPcb_GetInstance());
     if (service==1) {
         *serviceMode=1;
         DebugPrintf(lbl_802E9598);
-        fn_801213EC();
+        SpriteHandle_InitSystem();
         return;
     }
     if ((~fn_8028B090())&1) {
@@ -468,12 +468,12 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         Boot_bss_806D0FA0=0;
         DebugPrintf(lbl_802E95AC);
     } else Boot_bss_806D0FA0=1;
-    fn_801213EC();
+    SpriteHandle_InitSystem();
     if (Boot_bss_806D0FA0==1) {
         int card=1, other=1;
         if (!g_serviceEnable || g_serviceValue==1) card=0;
         if (!vblank_flag || g_vblankValue==1) other=0;
-        g_cardTaskManager=new BootCardManager(lbl_80598A60.intensity!=0,card,other);
+        g_cardTaskManager=new BootCardManager(lbl_80598A60.steeringPower!=0,card,other);
         int state=CardTaskManager_Tick(g_cardTaskManager);
         while (state==2) {
             if (lbl_806CED28.begin) lbl_806CED28.begin->Tick();
@@ -493,10 +493,10 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     CardTaskManager_Dtor(g_cardTaskManager,1);
     g_cardTaskManager=0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     DebugPrintf(lbl_802E95DC,DVDGetFSTLocation());
     for (;;) {
-        BootState state=*fn_80293BBC();
+        BootState state=*AmSys_GetInfo();
         if (((unsigned char *)&state)[0x14] && ((unsigned char *)&state)[0x15]) break;
         BootWait wait;
         wait.Start();
@@ -518,14 +518,14 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         if (ServiceButton_Handler()==1) Shutdown();
     }
     BootNotice_CheckEnterCondition();
-    if (!lbl_80598A60.skipNotice) {
+    if (!lbl_80598A60.debugDisplay) {
         SetSyncTarget(55);
         BootNotice notice;
         while (!notice.Done()) {
             if (lbl_806CED28.begin) lbl_806CED28.begin->Tick();
             HSD_StartRender(0);
             notice.Draw();
-            for (int i=0;i<8;++i) fn_8011F994(i);
+            for (int i=0;i<8;++i) SpriteHandle_DrawSingleLayer(i);
             fn_802D47E8(); SpriteHandlePool_GC();
             if (lbl_806CED28.end) lbl_806CED28.end->Tick();
             CopyFrame();

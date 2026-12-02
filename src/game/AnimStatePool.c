@@ -16,7 +16,7 @@ void operator delete(void*) throw();
 
 struct PoolAnimState {
     unsigned char opaque00[0x28];
-    float field28;
+    float speed;
     unsigned char opaque2C[0x18];
     int key44;
     float position[4][3];
@@ -38,7 +38,7 @@ struct PoolAnimState {
             scale[i][2] = lbl_806D4FCC;
             weight[i] = lbl_806D4FCC;
         }
-        field28 = lbl_806D4FCC;
+        speed = lbl_806D4FCC;
         AnimState_Init(this, data);
     }
 };

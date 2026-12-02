@@ -42,7 +42,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 |---|---|---|---|---|---|---|---|
 | fn_8029B54C | 99.97 | 2 | chain | body | other | r26->r23 | thp/THPDec.c |
 | PathManager_UpdateAll | 99.95 | 13 | chain | body | const | r24->r28 r28->r25 r31->r24 | game/PathManager_UpdateAll.c |
-| fn_8018DAD0 | 99.94 | 3 | chain | after_call | const | r26->r30 | game/objview/fn_8018DAD0.c |
+| Update__10clRBBubbleFv | 99.94 | 3 | chain | after_call | const | r26->r30 | game/objview/fn_8018DAD0.c |
 | TitleCheck_NewClearedRecord_Race | 99.88 | 6 | chain | body | const | r28->r24 | game/RankLog.c [claimed] |
 | fn_8017DF00 | 99.85 | 15 | chain | after_call | load | r29->r28 | game/mapobject/fn_8017DF00.cpp |
 | CardRegister_Session_Tick | 99.8 | 12 | chain | after_call | call_result | r31->r30 | game/CardRegister_Session_Tick.c |
@@ -51,26 +51,26 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | Object_DriveAnimAndSkin | 99.44 | 40 | cycle | after_call | load | r26->r28 r27->r26 r28->r29 r29->r27 | game/Object_DriveAnimAndSkin.cpp |
 | CoinJumpFx_UpdateParticleGrid | 99.31 | 34 | cycle | body | const | r26->r28 r27->r26 r28->r27 | game/CoinJumpFx.cpp |
 | RankingMgr_UpdatePositions | 99.3 | 9 | cycle | after_call | const | r26->r28 r27->r26 r28->r27 | game/RankingMgr_UpdatePositions.cpp |
-| fn_801661FC | 98.71 | 152 | cycle | prologue | param | r29->r31 r30->r29 r31->r30 | game/Scene_801661FC.cpp |
-| fn_80221104 | 98.15 | 40 | cycle | after_call | load | r28->r29 r29->r30 r30->r28 | game/anon_8021F088_nm_80220A54_nm1.cpp [claimed] |
+| Update__20clCSPartsGetItemTestFv | 98.71 | 152 | cycle | prologue | param | r29->r31 r30->r29 r31->r30 | game/Scene_801661FC.cpp |
+| Draw__19clCSSceneCoinMilageFv | 98.15 | 40 | cycle | after_call | load | r28->r29 r29->r30 r30->r28 | game/anon_8021F088_nm_80220A54_nm1.cpp [claimed] |
 | clNormal3D_SetScale | 99.8 | 11 | multi | after_call | load | r27->r30 r28->r31 r30->r27 r31->r28 | game/Normal3DScale.c |
 | AI_CalcTargetSpeed_PairTracking | 99.72 | 8 | multi | body | address_calc | r26->r24 r27->r26 | game/AI_CalcTargetSpeed_PairTracking.c |
 | AI_DecideAndUseItem_PairTracking | 99.41 | 17 | multi | body | param | r26->r28 r27->r29 r28->r26 r29->r27 | game/AI_DecideAndUseItem_PairTracking.cpp [claimed] |
-| fn_801893BC | 98.64 | 59 | multi | loop | load | r26->r28 r27->r29 r28->r31 | game/nokonoko/fn_801893BC.c |
-| fn_801826F8 | 98.01 | 56 | multi | loop | other | r27->r29 r28->r30 r29->r27 r30->r31 r31->r28 | game/mobjclass/fn_801826F8.c [claimed] |
+| BBox_Cull | 98.64 | 59 | multi | loop | load | r26->r28 r27->r29 r28->r31 | game/nokonoko/fn_801893BC.c |
+| JObjTree_SetMObjBuffers | 98.01 | 56 | multi | loop | other | r27->r29 r28->r30 r29->r27 r30->r31 r31->r28 | game/mobjclass/fn_801826F8.c [claimed] |
 | fn_8023D2B8 | 97.93 | 42 | multi | body | param | r30->r31 r31->r29 | game/ItemAliasSpriteDraw.cpp |
 | PCBCheck_ProcessLinks | 99.96 | 2 | swap | body | global | r27->r28 r28->r27 | game/PCBCheckProcess.c |
 | ItemObject_Tick_Kind2d_ChainShellPair | 99.89 | 12 | swap | after_call | const | r30->r31 r31->r30 | game/ItemObject_Tick_Kind2d_ChainShellPair.c |
 | fn_8017F538 | 99.89 | 7 | swap | after_call | other | r29->r30 r30->r29 | game/miyazakiconsole/fn_8017F538.cpp |
-| fn_8024D3D4 | 99.87 | 6 | swap | after_call | call_result | r28->r29 r29->r28 | game/ContinueSceneTick.cpp |
-| fn_801E96BC | 99.85 | 2 | swap | body | global | r28->r29 r29->r28 | game/fn_801E96BC.c |
+| Update__16clRsContinueTaskFv | 99.87 | 6 | swap | after_call | call_result | r28->r29 r29->r28 | game/ContinueSceneTick.cpp |
+| Update__20clEnemyThinkBoxVScliFv | 99.85 | 2 | swap | body | global | r28->r29 r29->r28 | game/fn_801E96BC.c |
 | ClRomTable_PurgeAll | 99.7 | 2 | swap | body | global | r27->r29 r29->r27 | game/ClRomTable_PurgeAll.c |
 | fn_801F1EE0 | 99.54 | 5 | swap | after_call | const | r29->r30 r30->r29 | game/Menu801F0CC0.cpp |
 | AI_CalcVSTargetSpeed | 99.51 | 12 | swap | body | address_calc | r24->r27 r27->r24 | game/AI_CalcVSTargetSpeed.c [ours] |
 | fn_801F2400 | 99.48 | 5 | swap | after_call | const | r29->r30 r30->r29 | game/Menu801F0CC0.cpp |
 | SpecialFaceMesh_Dtor | 99.46 | 5 | swap | body | global | r30->r31 r31->r30 | game/SpecialFaceMesh_Dtor.cpp |
 | SoundDriver_GetOrCreate | 99.42 | 6 | swap | after_call | param | r30->r31 r31->r30 | game/clItemBoxManager_nm1.cpp |
-| fn_8018E538 | 99.42 | 12 | swap | after_call | const | r29->r30 r30->r29 | game/objview/fn_8018E538.cpp |
+| Draw__16clRBShootingStarFv | 99.42 | 12 | swap | after_call | const | r29->r30 r30->r29 | game/objview/clRBShootingStar.cpp |
 | clItemBoxManager_Dtor | 99.37 | 7 | swap | body | address_calc | r28->r29 r29->r28 | game/clItemBoxManager.cpp |
 | fn_801F1AC8 | 99.22 | 8 | swap | body | const | r29->r30 r30->r29 | game/Menu801F0CC0.cpp |
 | fn_801F19C8 | 99.14 | 9 | swap | body | const | r29->r30 r30->r29 | game/Menu801F0CC0.cpp |
@@ -83,7 +83,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
-| fn_80170B5C | 99.06 | 9 | chain | body | const | r0->r30 | game/Scene_80170B5C.cpp |
+| __ct__8clKPTrapFv | 99.06 | 9 | chain | body | const | r0->r30 | game/Scene_80170B5C.cpp |
 | CardData_InitDefaults | 99.92 | 3 | cycle | epilogue | load | r0->r31 r30->r0 r31->r30 | game/CardData_InitDefaults.c |
 | EffectVfx29_30_Item4SubFlame_Tick | 98.22 | 16 | cycle | body | load | r0->r4 r3->r0 r4->r3 | game/EffectVfx29_30_Item4SubFlame_Tick.c [claimed] |
 | TaMode_FrameUpdate | 99.61 | 22 | multi | body | const | r3->r4 r4->r0 r6->r3 r26->r28 | game/TaMode_FrameUpdate.cpp |
@@ -92,7 +92,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801E5454 | 99.22 | 26 | multi | body | param | r0->r4 r4->r5 r5->r0 r28->r29 r29->r28 | game/fn_801E5454.cpp |
 | BootDispatcher | 98.89 | 103 remat | multi | prologue | other | r0->r3 r4->r0 r21->r20 r23->r21 r24->r23 r26->r24 r28->r26 r29->r31 | game/BootDispatcher.cpp |
 | fn_801AECF4 | 98.65 | 40 | multi | body | address_calc | r3->r4 r4->r5 r5->r3 r6->r7 r8->r0 | game/sprite/fn_801AECF4.c |
-| fn_801E9E74 | 98.62 | 54 | multi | body | load | f1->f2 f2->f1 f30->f31 f31->f30 r3->r31 r4->r6 r5->r4 r6->r5 r28->r29 r29->r28 r31->r0 | game/fn_801E9E74.c |
+| Update__20clEnemyThinkBoxVSsvrFv | 98.62 | 54 | multi | body | load | f1->f2 f2->f1 f30->f31 f31->f30 r3->r31 r4->r6 r5->r4 r6->r5 r28->r29 r29->r28 r31->r0 | game/fn_801E9E74.c |
 | clFlowCourse_Init | 98.22 | 30 remat | multi | body | global | f3->f5 f4->f6 f5->f3 f6->f4 r3->r0 r4->r6 r6->r4 r30->r28 | game/clFlowCourse.cpp |
 | fn_8023AC14 | 98.17 | 18 | multi | body | global | r0->r5 r27->r0 r28->r27 | game/ItemSelectChoiceUpdate.cpp |
 | Terrain_GetGroundHeight | 97.69 | 56 remat | multi | body | param | f2->f6 f3->f2 f4->f3 f5->f4 f6->f5 r3->r4 r4->r0 r5->r6 r6->r3 r28->r31 r29->r28 r30->r29 r31->r30 | game/Terrain_GetGroundHeight.c |
@@ -102,17 +102,17 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
-| fn_801F3BD8 | 99.84 | 4 | multi | body | load | f1->f2 f2->f1 r4->r31 r31->r4 | game/NamCamFlow.cpp |
+| __ct__11clEzNamCam2Fii | 99.84 | 4 | multi | body | load | f1->f2 f2->f1 r4->r31 r31->r4 | game/NamCamFlow.cpp |
 | TransitionEffect_RenderPass | 99.77 | 80 | multi | switch | load | f0->f6 f5->f0 f6->f5 r27->r29 r29->r28 | game/TransitionEffect.cpp [ours] |
 | fn_80243074 | 99.28 | 32 | multi | body | param | f6->f7 f7->f6 f26->f31 f30->f26 f31->f27 r28->r29 r29->r28 | game/fn_80243074.cpp |
 | fn_80299D58 | 99.01 | 70 | multi | body | float_const | f27->f31 f31->f27 r10->r9 r24->r26 r26->r24 | thp/THPDec.c |
 | fn_8022ACE4 | 98.61 | 33 | multi | loop | induction | f0->f5 f1->f0 f2->f4 f3->f1 f4->f2 f5->f3 r23->r26 r24->r23 r25->r24 r26->r25 | game/EnemyFace.cpp |
-| fn_80236CDC | 98.56 | 64 | multi | body | load | f1->f3 f2->f1 r4->r3 r5->r4 r6->r5 | game/FlowCardCheck_nm1.cpp |
+| Update__12clFlowCCDateFv | 98.56 | 64 | multi | body | load | f1->f3 f2->f1 r4->r3 r5->r4 r6->r5 | game/FlowCardCheck_nm1.cpp |
 | fn_801ED798 | 98.43 | 76 | multi | after_call | const | f0->f1 f1->f2 f2->f3 f3->f0 f4->f5 r1->r23 r3->r4 r4->r5 r5->r6 r6->r3 r23->r1 | game/fn_801ED798.cpp |
 | fn_80184928 | 98.41 | 89 | multi | body | other | r1->r30 r4->r3 r5->r4 r7->r5 r8->r6 r19->r20 r20->r21 r21->r19 r24->r29 r26->r28 r27->r31 r28->r24 r29->r25 r30->r26 r31->r27 | game/dlistutil/fn_80184928.c |
 | KartPhysics_ApplyCollisionForce | 98.33 | 38 | multi | body | load | f1->f0 f2->f1 f3->f5 f5->f3 f6->f4 r1->r31 r31->r1 | game/KartPhysics_ApplyCollisionForce.cpp |
 | fn_801A6538 | 98.25 | 220 remat | multi | after_call | load | r1->r4 r3->r31 r4->r11 r5->r3 r6->r5 r7->r6 r8->r7 r9->r8 r10->r9 r11->r12 r24->r25 r25->r24 r26->r27 r27->r26 | game/sprite/fn_801A6538.c |
-| fn_80179F60 | 97.69 | 67 | multi | after_call | address_calc | f0->f1 f1->f0 f6->f9 f9->f10 f10->f12 f12->f6 r3->r31 | game/mapeffect/mapeffect_nm1.cpp |
+| Update__7YIStateFv | 97.69 | 67 | multi | after_call | address_calc | f0->f1 f1->f0 f6->f9 f9->f10 f10->f12 f12->f6 r3->r31 | game/mapeffect/mapeffect_nm1.cpp |
 | PhysicsState_WallCollisionCheck | 97.69 | 66 | multi | body | &local | f0->f2 f1->f9 f2->f1 f3->f0 f4->f3 f5->f4 f10->f12 f12->f10 f30->f31 f31->f30 r22->r7 r30->r31 r31->r30 | game/PhysicsState_WallCollisionCheck.cpp |
 | AI_CalcRivalAvoidance | 97.59 | 50 remat | multi | prologue | other | f0->f1 f1->f3 f2->f0 f3->f2 f28->f29 f29->f28 f30->f31 f31->f30 r27->r29 r29->r30 | game/AI_CalcRivalAvoidance.cpp |
 | fn_801C1964 | 97.4 | 5 | multi | loop | load | r1->r3 r31->r5 | game/fn_801BAA88.cpp |
@@ -124,9 +124,9 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801A4F38 | 98.13 | 124 | chain | after_call | global | r4->r5 r5->r31 r6->r4 r7->r6 | game/sprite/fn_801A4F38.c |
 | fn_801BF644 | 98.27 | 20 | cycle | body | address_calc | r3->r27 r4->r3 r27->r30 r30->r4 | game/fn_801BAA88.cpp |
 | fn_801C0568 | 99.86 | 2 | multi | after_call | load | r3->r4 r4->r3 r30->r31 r31->r30 | game/fn_801BAA88.cpp |
-| fn_8021C778 | 99.6 | 38 | multi | body | const | r5->r4 r10->r29 r23->r25 r24->r26 r29->r10 | game/anon_8021BC44_nm1.cpp |
+| Update__19clCSSceneAccoladeTAFv | 99.6 | 38 | multi | body | const | r5->r4 r10->r29 r23->r25 r24->r26 r29->r10 | game/anon_8021BC44_nm1.cpp |
 | fn_801BE170 | 99.49 | 39 remat | multi | body | const | r3->r4 r4->r5 r5->r3 r26->r28 | game/fn_801BAA88.cpp |
-| fn_80227B98 | 98.78 | 27 | multi | body | global | r4->r6 r5->r4 r6->r5 r26->r27 r27->r26 | game/DNBress_nm3.cpp |
+| __ct__9clDNBressFv | 98.78 | 27 | multi | body | global | r4->r6 r5->r4 r6->r5 r26->r27 r27->r26 | game/DNBress_nm3.cpp |
 | fn_801B1D5C | 98.76 | 71 | multi | body | other | r3->r31 r25->r26 r26->r27 r27->r28 r28->r4 r30->r3 | game/fn_801B1D5C.c |
 | fn_801913B0 | 98.47 | 18 remat | multi | after_call | const | r5->r6 r6->r5 r28->r29 r29->r28 | game/clsound/fn_801913B0.c [ours] |
 | PCBCheck_RecvLinkData | 98.3 | 54 | multi | body | address_calc | r3->r7 r28->r30 r29->r28 r30->r29 | game/PCBCheckRecv.c [claimed] |
@@ -134,22 +134,22 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | AI_UpdatePerFrameState | 97.97 | 132 remat | multi | body | global | r3->r4 r4->r5 r24->r25 r25->r24 r26->r30 r30->r26 | game/AI_UpdatePerFrameState.cpp |
 | CardSaveData_Parser | 97.76 | 67 | multi | after_call | const | r3->r4 r4->r3 r23->r29 r24->r30 r26->r27 r30->r23 | game/CardSaveData_Parser.c |
 | fn_802386E0 | 97.68 | 69 | multi | body | global | r3->r4 r4->r3 r6->r5 r24->r25 r25->r24 r27->r30 r28->r29 r29->r28 r30->r27 | game/ItemSelectRefill.cpp |
-| fn_80271340 | 99.77 | 9 | swap | loop | load | r12->r31 r31->r12 | Runtime.PPCEABI.H/MWRTTI.cpp |
+| __dynamic_cast | 99.77 | 9 | swap | loop | load | r12->r31 r31->r12 | Runtime.PPCEABI.H/MWRTTI.cpp |
 
 ### volatile / reg_only (12)
 
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
 | fn_801C64DC | 99.94 | 2 | chain | body | address_calc | r4->r5 | game/clFlowFigure_Unlocks.c |
-| fn_80234F70 | 99.91 | 3 | chain | loop | load | r4->r3 | game/FlowCardCheck_nm1.cpp |
+| Update__17clFlowCCCharaItemFv | 99.91 | 3 | chain | loop | load | r4->r3 | game/FlowCardCheck_nm1.cpp |
 | ItemObject_Tick_Kind29_LightAttachment | 99.73 | 8 | cycle | after_call | global | r3->r4 r4->r5 r5->r3 | game/ItemObject_Tick_Kind29_LightAttachment.c |
 | RaceAnnouncer_TickAndEnqueue | 99.7 | 60 | cycle | body | load | r4->r7 r5->r4 r6->r5 r7->r6 | game/sprite/RaceAnnouncer_TickAndEnqueue.c |
 | clFlowCourse_Dtor | 99.62 | 8 | cycle | after_call | load | r3->r5 r4->r3 r5->r4 | game/clFlowCourse.cpp |
 | fn_80291134 | 98.97 | 8 | cycle | after_call | load | r4->r5 r5->r6 r6->r4 | triforce/amsrv_nm1.c |
-| fn_80282F54 | 98.01 | 38 | multi | body | const | r3->r4 r4->r6 r5->r7 r6->r8 r7->r9 r8->r3 | triforce/jvsio.c |
+| JvsTx_OnTransferDone | 98.01 | 38 | multi | body | const | r3->r4 r4->r6 r5->r7 r6->r8 r7->r9 r8->r3 | triforce/jvsio.c |
 | NameCheck_CardName | 99.81 | 8 | swap | body | other | r4->r5 r5->r4 | game/NameCheck_CardName.c |
-| fn_8018F1E0 | 99.77 | 8 | swap | loop | address_calc | r4->r5 r5->r4 | game/objview/fn_8018F1E0.c |
-| fn_801B9928 | 99.77 | 21 | swap | after_call | address_calc | r4->r5 r5->r4 | game/fn_801B9928.cpp [claimed] |
+| Update__8clRippleFv | 99.77 | 8 | swap | loop | address_calc | r4->r5 r5->r4 | game/objview/fn_8018F1E0.c |
+| __ct__6clFlowFv | 99.77 | 21 | swap | after_call | address_calc | r4->r5 r5->r4 | game/fn_801B9928.cpp [claimed] |
 | fn_80203C24 | 99.73 | 7 | swap | body | const | r5->r6 r6->r5 | game/anon_8020314C_nm2.cpp |
 | fn_8028C644 | 99.7 | 16 | swap | body | other | r3->r8 r8->r3 | triforce/amnet_nm3.c |
 
@@ -161,29 +161,29 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | TripleBladeRing_SetWorldYaw | 98.71 | 29 | cycle | after_call | load | f1->f2 f2->f3 f3->f4 f4->f1 | game/TripleBladeRing_SetWorldYaw.c |
 | fn_8015A6E4 | 99.91 | 7 | multi | body | float_arith | f0->f1 f1->f0 f30->f24 | game/OptionMenuDraw.cpp |
 | fn_801EE36C | 99.91 | 5 | multi | body | load | f2->f10 f3->f2 | game/fn_801EE36C.cpp |
-| fn_8022D9E4 | 99.81 | 18 | multi | after_call | load | f24->f28 f25->f26 f26->f25 | game/EnmyFaceEffect_nm1.cpp |
+| UpdBanana__17clEFacePolyEffectFv | 99.81 | 18 | multi | after_call | load | f24->f28 f25->f26 f26->f25 | game/EnmyFaceEffect_nm1.cpp |
 | FlashFadeOverlay_Draw | 99.65 | 12 | multi | after_call | float_const | f0->f3 f1->f4 f3->f0 f4->f5 f5->f1 | game/FlashFadeOverlay_Draw.c |
 | fn_80243464 | 99.6 | 12 | multi | loop | float_const | f0->f2 f1->f0 f2->f4 f4->f5 | game/fn_80243464.cpp |
-| fn_801F6588 | 99.46 | 12 | multi | body | float_const | f6->f9 f7->f10 f9->f6 f10->f7 | game/OverlayViewSetup.cpp |
+| OverlayView_Setup | 99.46 | 12 | multi | body | float_const | f6->f9 f7->f10 f9->f6 f10->f7 | game/OverlayViewSetup.cpp |
 | LakituStart_UpdateCountdown | 99.95 | 5 | swap | body | load | f27->f28 f28->f27 | game/LakituStart_UpdateCountdown.cpp |
-| fn_80231D50 | 99.92 | 2 | swap | after_call | load | f2->f3 f3->f2 | game/FAllDisp.cpp [claimed] |
+| Draw__10clFAllDispFv | 99.92 | 2 | swap | after_call | load | f2->f3 f3->f2 | game/FAllDisp.cpp [claimed] |
 | TransitionEffect_DrawCarRouletteOverlay | 99.82 | 8 | swap | after_call | float_const | f5->f6 f6->f5 | game/TransitionEffect.cpp [ours] |
 
 ### - / no_reg (11)
 
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
-| fn_801D1890 | 99.99 | 3 | none | body | - |  | game/fn_801D1890.cpp |
+| Update__14clFlowBtPleaseFv | 99.99 | 3 | none | body | - |  | game/fn_801D1890.cpp |
 | fn_8017A68C | 99.98 | 1 | none | body | - |  | game/mapobject/fn_8017A68C.cpp |
-| fn_8016FE44 | 99.95 | 16 | none | body | - |  | game/Scene_8016FE44.cpp |
-| fn_80203224 | 99.75 | 4 remat | none | body | const |  | game/anon_8020314C_nm1.cpp |
+| Draw__11clKPThunderFv | 99.95 | 16 | none | body | - |  | game/clKPThunder.cpp |
+| Update__9clMnPopupFv | 99.75 | 4 remat | none | body | const |  | game/anon_8020314C_nm1.cpp |
 | EffectItemChainIndicator_Tick | 99.7 | 2 | none | body | address_calc |  | game/EffectItemChainIndicator_Tick.c |
 | fn_8015CD74 | 99.58 | 2 | none | loop | load |  | game/resultscene/resultscene.cpp |
-| fn_8018F8A8 | 99.05 | 2 | none | body | param |  | game/objview/fn_8018F8A8.c |
-| fn_80245E6C | 98.92 | 2 | none | body | load |  | game/HudFlow20Update.cpp |
+| __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj | 99.05 | 2 | none | body | param |  | game/objview/fn_8018F8A8.c |
+| Update__8clNoDispFv | 98.92 | 2 | none | body | load |  | game/HudFlow20Update.cpp |
 | fn_8024AD8C | 97.97 | 4 | none | body | const |  | game/CardSetupFlowInitial.cpp |
 | IsItemSelectAllowed | 97.51 | 6 | none | body | const |  | game/ItemSelectAllowed.c |
-| fn_801F894C | 97.44 | 2 | none | after_call | address_calc |  | game/fn_801F894C.c |
+| Setup__Q29nsG2DLoad6clTileFv | 97.44 | 2 | none | after_call | address_calc |  | game/fn_801F894C.c |
 
 ### r0 / reg_only (10)
 
@@ -191,9 +191,9 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 |---|---|---|---|---|---|---|---|
 | Terrain_FindTriangleAtPosition | 99.91 | 3 | chain | body | load | r4->r0 | game/Terrain_FindTriangleAtPosition.c [claimed] |
 | CourseScene_Load | 99.84 | 22 | multi | body | const | r0->r25 r24->r22 r25->r0 r26->r28 r28->r26 | game/CourseEnvironment.cpp [ours] |
-| fn_80187410 | 99.81 | 6 | multi | loop | address_calc | r3->r0 r4->r3 | game/objview/fn_80187410.cpp |
+| __ct__11clMRAirShipFv | 99.81 | 6 | multi | loop | address_calc | r3->r0 r4->r3 | game/objview/fn_80187410.cpp |
 | TextRenderer_DrawEntry | 98.85 | 46 | multi | prologue | param | r0->r7 r6->r0 r7->r8 r8->r6 r26->r30 r27->r31 r28->r26 r29->r27 r30->r28 r31->r29 | game/TextRenderer_DrawEntry.c |
-| fn_80240378 | 98.75 | 36 | multi | body | param | r0->r4 r4->r5 r5->r6 r24->r25 r25->r24 r27->r28 r28->r29 r29->r30 r30->r31 r31->r27 | game/JointTracks.cpp |
+| MapAnim_LoadGroup | 98.75 | 36 | multi | body | param | r0->r4 r4->r5 r5->r6 r24->r25 r25->r24 r27->r28 r28->r29 r29->r30 r30->r31 r31->r27 | game/JointTracks.cpp |
 | fn_801F140C | 98.16 | 32 | multi | after_call | const | r0->r27 r28->r29 r29->r28 | game/Menu801F0CC0.cpp |
 | clFlowGpPlease_Init | 99.84 | 21 | swap | body | const | r0->r7 r7->r0 | game/GpPleaseInit.cpp |
 | fn_8023A148 | 99.79 | 16 | swap | body | other | r0->r4 r4->r0 | game/fn_8023A148.cpp |
@@ -207,11 +207,11 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801AC208 | 99.68 | 5 | chain | body | load | r5->r6 | game/sprite/fn_801AC208.c |
 | PhysicsState_KartCollisionCheck | 99.39 | 4 | chain | body | const | r5->r9 | game/PhysicsState_KartCollisionCheck.cpp |
 | EnemyRun_BaseInit | 99.37 | 3 | chain | body | address_calc | r7->r9 | game/EnemyRun_BaseInit.cpp |
-| fn_8021DAB8 | 98.88 | 61 | chain | body | address_calc | r4->r3 | game/anon_8021BC44_nm1.cpp |
-| fn_8020F080 | 98.13 | 8 | chain | loop | load | r3->r4 | game/anon_8020E3D0_nm1.cpp |
+| DrawResult__19clCSSceneAccoladeTAFf | 98.88 | 61 | chain | body | address_calc | r4->r3 | game/anon_8021BC44_nm1.cpp |
+| Draw__14clCTaskManagerFv | 98.13 | 8 | chain | loop | load | r3->r4 | game/anon_8020E3D0_nm1.cpp |
 | VoiceEvent_PushRace | 98.71 | 297 | cycle | body | load | r4->r6 r5->r4 r6->r5 | game/sprite/VoiceEvent_PushRace.c |
 | CalcEarnedCoins | 98.53 | 53 | multi | body | load | r4->r3 r5->r4 r6->r5 | game/anon_80216568.cpp |
-| fn_80233310 | 98.26 | 59 | multi | after_call | load | r4->r3 r5->r4 r7->r5 r8->r7 r9->r8 r10->r9 | game/FlowCardCheck_nm1.cpp |
+| Update__14clFlowCCBattleFv | 98.26 | 59 | multi | after_call | load | r4->r3 r5->r4 r7->r5 r8->r7 r9->r8 r10->r9 | game/FlowCardCheck_nm1.cpp |
 | fn_8028D8CC | 99.97 | 6 | swap | body | const | r4->r5 r5->r4 | triforce/amnet_setup_nm.c |
 | AI_SystemDtor | 98.22 | 38 | swap | loop | const | r3->r4 r4->r3 | game/AI_SystemDtor.cpp |
 
@@ -222,12 +222,12 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801BC2EC | 99.79 | 4 | chain | body | const | r0->r3 | game/fn_801BAA88.cpp |
 | AnimState_Init | 98.87 | 27 | chain | body | const | r5->r0 | game/AnimState_Step.c [claimed] |
 | clFlowCourse_Update | 99.78 | 22 | multi | body | load | r0->r27 r3->r5 r4->r3 r5->r4 r7->r6 r27->r0 | game/clFlowCourse_Update.cpp [claimed] |
-| fn_802353EC | 99.31 | 22 | multi | loop | const | r0->r4 r4->r0 r19->r25 r25->r19 | game/FlowCardCheck_nm1.cpp |
+| __ct__17clFlowCCCharaItemFi | 99.31 | 22 | multi | loop | const | r0->r4 r4->r0 r19->r25 r25->r19 | game/FlowCardCheck_nm1.cpp |
 | fn_80222968 | 98.79 | 15 remat | multi | body | global | f2->f0 f3->f2 f4->f3 r3->r0 | game/anon_8021F088_nm_80221C94_nm1_nm1.cpp |
 | PtrVec_InsertFill | 98.43 | 46 | multi | body | address_calc | r0->r3 r4->r5 r5->r4 | game/SpecialFaceMesh_Raycast.cpp |
-| fn_8019FA30 | 97.44 | 62 remat | multi | loop | &local | r0->r24 r3->r4 r4->r3 r5->r6 r10->r11 r11->r5 r12->r10 r15->r31 r16->r15 r17->r16 r18->r17 r19->r22 r22->r19 r26->r9 r27->r26 r28->r27 r29->r28 r31->r29 | game/sprite/fn_8019FA30.c |
+| SpriteAnim_DrawFrames | 97.44 | 62 remat | multi | loop | &local | r0->r24 r3->r4 r4->r3 r5->r6 r10->r11 r11->r5 r12->r10 r15->r31 r16->r15 r17->r16 r18->r17 r19->r22 r22->r19 r26->r9 r27->r26 r28->r27 r29->r28 r31->r29 | game/sprite/SpriteAnim_DrawFrames.c |
 | BackupReadRecord | 97.4 | 10 | multi | body | global | r0->r3 r3->r0 r4->r5 r5->r4 | triforce/ambackup_nm2.c |
-| fn_8015B790 | 98.5 | 8 | swap | after_call | load | r0->r4 r4->r0 | game/Scene_8015B790.cpp |
+| Update__18clCSSceneCourceAdjFv | 98.5 | 8 | swap | after_call | load | r0->r4 r4->r0 | game/Scene_8015B790.cpp |
 
 ### saved / reg+other (6)
 
@@ -263,24 +263,24 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
 | GabyouItem_Tick_HeldAndHoming_2Eto31 | 99.36 | 11 | multi | body | load | f1->f2 f3->f1 r3->r27 | game/GabyouItemHeld.cpp [ours] |
-| fn_8018E6FC | 99.02 | 28 remat | multi | body | float_const | f1->f2 f2->f1 r7->r9 r9->r7 | game/objview/fn_8018E6FC.cpp |
+| Update__16clRBShootingStarFv | 99.02 | 28 remat | multi | body | float_const | f1->f2 f2->f1 r7->r9 r9->r7 | game/objview/fn_8018E6FC.cpp |
 | Effect_DustBurst4_Update | 98.43 | 54 | multi | prologue | param | f1->f3 f3->f1 r26->r29 r27->r30 r29->r26 r30->r27 r31->r28 | game/EffectDustBurst4.cpp |
-| fn_80219538 | 97.61 | 39 | multi | after_call | const | f2->f3 f3->f2 f30->f31 f31->f30 r5->r3 r24->r25 r25->r26 r26->r29 r27->r24 r29->r27 | game/anon_80218F40_nm1_tail.cpp |
+| UpdateMarkers__9clCrsDispFv | 97.61 | 39 | multi | after_call | const | f2->f3 f3->f2 f30->f31 f31->f30 r5->r3 r24->r25 r25->r26 r26->r29 r27->r24 r29->r27 | game/anon_80218F40_nm1_tail.cpp |
 
 ### fpr / reg+other (3)
 
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
-| fn_801F8404 | 99.48 | 14 | cycle | body | float_arith | f0->f5 f2->f0 f3->f2 f5->f3 | game/fn_801F8404.cpp |
-| fn_801F8728 | 99.42 | 14 | cycle | body | float_arith | f0->f5 f2->f0 f3->f2 f5->f3 | game/fn_801F8728.cpp [claimed] |
-| fn_80246988 | 99.9 | 4 | swap | epilogue | load | f0->f1 f1->f0 | game/RaceDigitLap.cpp [ours] |
+| Draw__Q29nsG2DLoad10clLightSprFv | 99.48 | 14 | cycle | body | float_arith | f0->f5 f2->f0 f3->f2 f5->f3 | game/fn_801F8404.cpp |
+| Draw__Q29nsG2DLoad6clTileFv | 99.42 | 14 | cycle | body | float_arith | f0->f5 f2->f0 f3->f2 f5->f3 | game/fn_801F8728.cpp [claimed] |
+| SetLapTime__9clRecDispFif | 99.9 | 4 | swap | epilogue | load | f0->f1 f1->f0 | game/RaceDigitLap.cpp [ours] |
 
 ### mixed / reg_only (2)
 
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
-| fn_801F2BC8 | 99.64 | 23 | multi | after_call | call_result | f0->f1 f1->f0 r27->r28 r28->r30 | game/NamCamFlow.cpp |
-| fn_8017BCF8 | 99.28 | 16 | multi | body | load | f1->f0 r4->r3 | game/mapobject/fn_8017BCF8.cpp |
+| Update__11clEzNamCam2Fv | 99.64 | 23 | multi | after_call | call_result | f0->f1 f1->f0 r27->r28 r28->r30 | game/NamCamFlow.cpp |
+| __ct__8clModelMFP10clNormal3DP8ModelDef | 99.28 | 16 | multi | body | load | f1->f0 r4->r3 | game/mapobject/fn_8017BCF8.cpp |
 
 ### volatile / reg+sched (1)
 
@@ -302,8 +302,8 @@ A shared cause (compiler version, pragma, a common inline) is likely; fix one, r
 |---|---|---|
 | game/Menu801F0CC0.cpp | 8 | fn_801F1EE0, fn_801F2400, fn_801F1AC8, fn_801F19C8, fn_801F21C8, fn_801F20A0, fn_801F140C, fn_801F1244 |
 | game/fn_801BAA88.cpp | 5 | fn_801C0568, fn_801BC2EC, fn_801BE170, fn_801BF644, fn_801C1964 |
-| game/NamCamFlow.cpp | 4 | fn_801F3BD8, fn_801F43F8, fn_801F2BC8, fn_801F32BC |
-| game/FlowCardCheck_nm1.cpp | 4 | fn_80234F70, fn_802353EC, fn_80236CDC, fn_80233310 |
+| game/NamCamFlow.cpp | 4 | __ct__11clEzNamCam2Fii, fn_801F43F8, Update__11clEzNamCam2Fv, fn_801F32BC |
+| game/FlowCardCheck_nm1.cpp | 4 | Update__17clFlowCCCharaItemFv, __ct__17clFlowCCCharaItemFi, Update__12clFlowCCDateFv, Update__14clFlowCCBattleFv |
 | game/resultscene/resultscene.cpp | 3 | result_screen_update, fn_8015DEBC, fn_8015CD74 |
 | game/clFlowCourse.cpp | 3 | clFlowCourse_Dtor, fn_801D1684, clFlowCourse_Init |
 

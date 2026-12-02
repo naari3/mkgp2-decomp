@@ -15,7 +15,7 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxDescv(const void *);
 extern void GXSetVtxAttrFmtv(int,const void *);
 typedef struct DrawSetup801F {
-    void *vtable;
+    void *__vt__9clCGameKP;
     void *description;
     unsigned char depth;
     unsigned char pad[3];

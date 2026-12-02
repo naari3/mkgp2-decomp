@@ -1,5 +1,5 @@
 #include "game/objview/emitter_private.h"
-extern "C" void fn_8018E538(ViewEmitter *o) {
+extern "C" void Draw__16clRBShootingStarFv(ViewEmitter *o) {
     ViewMatrixParticle *p;
     ViewBillboardParticle *q;
     int i;
@@ -13,7 +13,7 @@ extern "C" void fn_8018E538(ViewEmitter *o) {
             pos.x = p->matrix[0][3];
             pos.y = p->matrix[1][3];
             pos.z = p->matrix[2][3];
-            if (fn_801379F0(&pos, lbl_806D9444)) {
+            if (Cull_SphereVisible(&pos, lbl_806D9444)) {
                 Object_SetField8_AndDirty(o->model, p->age);
                 Object_SetAnimBinding(o->model, p->matrix, 0);
                 clNormal3D_Exec(o->model);
@@ -26,7 +26,7 @@ extern "C" void fn_8018E538(ViewEmitter *o) {
     Mtx m;
     { int i; for (i = 0; i < 60; i++) {
         q = &o->particles[i];
-        if (!(q->age < lbl_806D9440) && fn_801379F0(&q->pos, lbl_806D9448)) {
+        if (!(q->age < lbl_806D9440) && Cull_SphereVisible(&q->pos, lbl_806D9448)) {
             PSMTXScale(m, q->scale, q->scale, q->scale);
             PSMTXConcat(m, *view, m);
             m[0][3] = q->pos.x;

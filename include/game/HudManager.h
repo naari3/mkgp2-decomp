@@ -15,7 +15,7 @@ struct HudPart {
     virtual void SetDelay(int n);
 };
 
-/* FlowTask as seen through the manager's list (Draw at vtable +0x14). */
+/* FlowTask as seen through the manager's list (Draw at __vt__9clCGameKP +0x14). */
 struct HudTask {
     virtual void _key();
     virtual void Finish();
@@ -39,13 +39,13 @@ struct HudTask {
 struct HudManager {
     VHolder<FlowSceneList> list;
     int phase;
-    int field08;
+    int warnSecond;
     int mode;
     HudPart *parts[23];
-    int field6C;
-    float field70;
-    float field74;
-    float field78;
+    int lap;
+    float timeLeft;
+    float pad_74;
+    float lapScale;
     int style;
     HudPart *CreatePart(int idx, unsigned char force);
     void DrawMasked(unsigned int mask);

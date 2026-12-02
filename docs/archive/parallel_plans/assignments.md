@@ -19,11 +19,11 @@ Current claims kept: game/resultscene/resultscene.cpp (#2132), triforce/ambackup
 
 ## R4 — Match menu and game objects (cmsg_0196XbURMw7aF5GZao3Y3ayrXxumTfFMphEDKFqWFbancp)
 Current claims kept: game/OverlayViewSetup.c (#2558)
-- 0x801934F4 game/clsound/fn_801934F4  fn_801934F4 (90.9%)
+- 0x801934F4 game/clsound/fn_801934F4  ClSound_DrawDebugEvents (90.9%)
 - 0x8019ADF4 game/kartmove/fn_8019ADF4  fn_8019ADF4 (87.5%)
 - 0x801F27B4 game/fn_801F27B4  fn_801F27B4 (79.9%) (the autosweep cc sweep found GC/1.2.5n cuts the diff from 1922 to 1133)
-- 0x801F8250 game/fn_801F8250  fn_801F8250 (96.3%)
-- 0x801F894C game/fn_801F894C  fn_801F894C (97.4%)
+- 0x801F8250 game/fn_801F8250  Setup__Q29nsG2DLoad8clSpriteFv (96.3%)
+- 0x801F894C game/fn_801F894C  Setup__Q29nsG2DLoad6clTileFv (97.4%)
 
 ## Mid-range near-miss (cmsg_0196XbURMw7aF5GZao3Y3ayrFveADsVoXZRcrxJvRf49jK)
 Current claims kept: ClRomTable_PurgeAll.c (#2559), SpriteGroupCreate.cpp (#2552), anon_80218F40_nm1_tail.cpp (#2520), fn_801F9B64.cpp (#2491), PCBCommSendPeers.c (#2480)
@@ -31,10 +31,10 @@ Current claims kept: ClRomTable_PurgeAll.c (#2559), SpriteGroupCreate.cpp (#2552
 - 0x80204218 game/anon_80203EA0_nm2  fn_80204218 (98.4%)
 - 0x8020A6CC game/anon_80209FA4_nm2  fn_8020A6CC (92.9%)
 - 0x8020A788 game/anon_80209FA4_nm3  fn_8020A788 (93.8%)
-- 0x8020F080 game/anon_8020E3D0_nm1  fn_8020F080 (96.6%)
+- 0x8020F080 game/anon_8020E3D0_nm1  Draw__14clCTaskManagerFv (96.6%)
 
 ## R5 — Match late game code and OS asm (cmsg_0196XbURMw7aF5GZao3Y3ayr49BkbE54yfKZXvB2L9Bf7U)
-- 0x80225124 game/anon_80224ECC_nm1  fn_80225124 (89.5%)
+- 0x80225124 game/anon_80224ECC_nm1  __dt__16clCSSceneGetRaceFv (89.5%)
 - 0x802867B8 triforce/random_nm1  fn_802867B8 (88.5%)
 - 0x80286864 triforce/random_nm1  fn_80286864 (84.8%)
 - 0x80288364 triforce/ambackup_nm1  BackupWriteRecord (94.6%) (the permuter got it from 64 to 31; GC/1.3 also helps)

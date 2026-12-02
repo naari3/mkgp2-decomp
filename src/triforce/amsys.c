@@ -94,12 +94,12 @@ typedef struct AmBackupDesc {
 
 extern s32 lbl_806CF010;
 
-extern s32 fn_80286B80(s32 a0);
-extern s32 fn_80286BD4(s32 a0, s32 a1);
-extern s32 fn_802882BC(s32 a, AmBackup* bk);
+extern s32 exi_disconnect(s32 a0);
+extern s32 exi_connect2(s32 a0, s32 a1);
+extern s32 BackupWriteSlot0(s32 a, AmBackup* bk);
 extern u32 fn_80288668(s32 a, AmBackup* bk);
 extern void fn_80288B80(void);
-extern s32 fn_80288BCC(const AmBackupDesc* desc);
+extern s32 BackupInit(const AmBackupDesc* desc);
 extern void fn_80289A90(void* p);
 extern void fn_80289B04(void* p);
 extern void fn_80289B7C(void* p);
@@ -113,11 +113,11 @@ extern s32 fn_8028BFD4(void);
 extern void fn_8028C158(u8 ch);
 extern void fn_8028C5E4(u8 ch);
 extern s32 fn_8028CB64(u8* ch);
-extern s32 fn_8028D000(u8 id);
-extern void fn_8028D6C0(u32 idx, void* cb);
-extern void fn_8028D6EC(s32 (*cb)(u8));
+extern s32 NetChan_Free(u8 id);
+extern void Net_SetCallback(u32 idx, void* cb);
+extern void Net_SetSendHook(s32 (*cb)(u8));
 extern void fn_8028D704(s32 (*cb)(u8));
-extern void fn_8028D71C(u32 idx, u32 val);
+extern void Net_SetBase(u32 idx, u32 val);
 extern u8 fn_8028D870(void);
 extern s32 fn_8028D8CC(u8 id, void* arg);
 extern void fn_8028EAA8(u8 id);
@@ -131,7 +131,7 @@ extern s32 fn_80290B28(u16* a, u16* b);
 extern s32 fn_80290C6C(u16* a, u16* b);
 extern s32 fn_80290DB0(u8 id, u32* out);
 extern u8 fn_80290E44(s32 mask, u32 a0);
-extern u8* fn_802857A8(void);
+extern u8* Jvs_GetTxResultPtr(void);
 
 extern AmThread amsys_bss_806A1DB8;
 extern AmThread amsys_bss_806A3130;
@@ -160,7 +160,7 @@ static inline void InsertDash(char* s) {
     }
 }
 
-AmInfo* fn_80293BBC(void) {
+AmInfo* AmSys_GetInfo(void) {
     return &amsys_bss_806A469C.info;
 }
 
@@ -168,7 +168,7 @@ BOOL fn_80293BCC(void) {
     return amsys_bss_806A469C.state >= 4;
 }
 
-u32 fn_80293BF4(void) {
+u32 AmSys_IsReady(void) {
     return amsys_bss_806A469C.ready;
 }
 
@@ -275,13 +275,13 @@ s32 fn_80293DD4(void) {
                 s->state = 0;
             }
             amsys_bss_806D1E4C = 0;
-            fn_8028D000(amsys_bss_806D1E50);
+            NetChan_Free(amsys_bss_806D1E50);
             amsys_bss_806D1E50 = 0;
             fn_8028EAA8(amsys_bss_806A469C.mbId);
             break;
         }
         amsys_bss_806D1E50 = 0;
-        fn_8028D71C(0, ip);
+        Net_SetBase(0, ip);
         info = &amsys_bss_806A469C.info;
         ver = 0;
         fn_80290C6C(&ver, NULL);
@@ -327,7 +327,7 @@ s32 fn_80293DD4(void) {
                 amsys_bss_806A469C.netId = 0;
             }
             amsys_bss_806D1E4C = 0;
-            fn_8028D000(amsys_bss_806D1E50);
+            NetChan_Free(amsys_bss_806D1E50);
             amsys_bss_806D1E50 = 0;
             fn_8028EAA8(amsys_bss_806A469C.netId);
             break;
@@ -365,7 +365,7 @@ s32 fn_8029425C(void) {
         amsys_bss_806A469C.dirty = 1;
     }
     if (amsys_bss_806A469C.dirty != 0) {
-        r = fn_802882BC(0, bk);
+        r = BackupWriteSlot0(0, bk);
         if (r == 5) {
             ret = 6;
         } else if (r != 0) {
@@ -434,7 +434,7 @@ void fn_80294448(void) {
     OSCreateThread(&amsys_bss_806A1DB8.thread, (void* (*)(void*))fn_80294340, rxq, rxq, 0x1000, 8, 1);
     OSResumeThread(&amsys_bss_806A1DB8.thread);
     fn_8028D704(fn_8029440C);
-    fn_8028D6EC(fn_802943D0);
+    Net_SetSendHook(fn_802943D0);
 }
 
 s32 fn_802946A4(u8 id) {
@@ -472,7 +472,7 @@ s32 fn_802946A4(u8 id) {
     return 0;
 }
 
-s32 fn_802947CC(void) {
+s32 AmSys_Shutdown(void) {
     fn_8028BFB0();
     fn_8028F0E8();
     fn_80289E20();
@@ -522,7 +522,7 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
         amsys_bss_806A469C.firm = opt.firm;
         amsys_bss_806A469C.ownFirm = 0;
     }
-    if (fn_80288BCC(&BackupDesc) != 0) {
+    if (BackupInit(&BackupDesc) != 0) {
         return 2;
     }
     r = fn_80288668(0, bk);
@@ -590,15 +590,15 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
         amsys_bss_806A469C.dirty = 1;
     }
     if (amsys_bss_806A469C.dirty != 0) {
-        fn_802882BC(0, bk);
+        BackupWriteSlot0(0, bk);
         amsys_bss_806A469C.dirty = 0;
     }
     if (fn_8028F160(netArg) != 0) {
         return 3;
     }
-    fn_8028D6C0(0, bk->jvsCfg);
+    Net_SetCallback(0, bk->jvsCfg);
     info = &amsys_bss_806A469C.info;
-    fn_8028D6C0(1, info);
+    Net_SetCallback(1, info);
     fn_80294448();
     if (fn_8028BFD4() != 0) {
         return 4;
@@ -606,12 +606,12 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
     fn_8028AFF4(&bk->netCfg);
     amsys_bss_806A469C.ready = 1;
     memcpy(info->region, bk->region, 2);
-    memcpy(info->jvsVer, fn_802857A8() + 0x20, 2);
-    memcpy(info->jvsCmdVer, fn_802857A8() + 0x22, 2);
+    memcpy(info->jvsVer, Jvs_GetTxResultPtr() + 0x20, 2);
+    memcpy(info->jvsCmdVer, Jvs_GetTxResultPtr() + 0x22, 2);
     memcpy(info->gameId, bk->gameId, 8);
-    info->commVer = fn_802857A8()[0x28];
-    info->boardId = *(u16*)(fn_802857A8() + 0x2A);
-    memcpy(info->serial, fn_802857A8() + 6, 0x10);
+    info->commVer = Jvs_GetTxResultPtr()[0x28];
+    info->boardId = *(u16*)(Jvs_GetTxResultPtr() + 0x2A);
+    memcpy(info->serial, Jvs_GetTxResultPtr() + 6, 0x10);
     if (info->serial[4] != '-') {
         for (i = 16; i > 4; i--) {
             info->serial[i] = info->serial[i - 1];
@@ -622,16 +622,16 @@ s32 fn_80294810(s32 mode, s32 netArg, AmOptions* optIn) {
     return 0;
 }
 
-s32 fn_80294DF8(s32 a0) {
+s32 AmSys_ExiRelease(s32 a0) {
     if (--amsys_bss_806D1E54 == 0) {
-        return fn_80286B80(a0);
+        return exi_disconnect(a0);
     }
     return 1;
 }
 
-s32 fn_80294E30(s32 a0, s32 a1) {
+s32 AmSys_ExiAcquire(s32 a0, s32 a1) {
     if (amsys_bss_806D1E54++ == 0) {
-        return fn_80286BD4(a0, a1);
+        return exi_connect2(a0, a1);
     }
     return 1;
 }

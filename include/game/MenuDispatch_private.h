@@ -22,18 +22,18 @@ struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menurank
 
 extern "C" {
 void CGameCoin_ProcessInput(InputState *);
-void fn_801A1280(); void fn_8020F290(); void fn_801DAEC0(); void fn_801DABFC();
-void GXDrawDone(); void fn_80121210(); void clRom_PurgeAll();
+void SprSlot_ClearAll(); void CardSession_Step(); void PcbLink_GetInstance(); void StatusOutput_Update();
+void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void Sprite_SetupAnim(Sprite *, int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, short);
 void fn_801A0550(Sprite *); void Sprite_Destroy(Sprite *, int);
-int fn_801B7EF8();
+int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);
-extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, lbl_806D1810, lbl_806D1814, lbl_806D1824;
-extern signed char lbl_806D1818, lbl_806D184C;
-extern unsigned char lbl_806D1819;
-extern short lbl_806D181A;
-extern short *lbl_806D1828, *lbl_806D182C, *lbl_806D1830, *lbl_806D1834;
+extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer, g_flowCaptionKind, g_flowCoinPlayer;
+extern signed char g_flowCaptionState, g_flowHintFade;
+extern unsigned char g_flowCaptionAlt;
+extern short g_flowCaptionParam;
+extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
 extern const float lbl_806D9890, lbl_806D98E0, lbl_806D98E8, lbl_806D98EC, lbl_806D98F8, lbl_806D98FC;
 extern const float lbl_806D9924, lbl_806D9928, lbl_806D992C, lbl_806D9930, lbl_806D9934;
 extern const double lbl_806D9938, lbl_806D9940;

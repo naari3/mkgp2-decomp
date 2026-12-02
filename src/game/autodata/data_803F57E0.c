@@ -9,7 +9,7 @@ extern void MObj1_ClassInit();
 extern void MObj_ClassInit();
 extern void SceneRender_DrawObjectWithLights();
 extern void SceneRender_Dtor();
-extern void dtor_8003A71C();
+extern void __dt__10clCallbackFv();
 extern void model_jobj_ClassInit();
 extern char lbl_802E9EB8[];
 extern char lbl_802E9ED0[];
@@ -118,7 +118,7 @@ extern char lbl_802EAC30[];
 extern char lbl_802EAC48[];
 extern char data_803F57E0_data_806CEDA0[];
 extern char data_803F57E0_data_806CEDA8[];
-extern char data_803F57E0_data_806CEDB0[];
+extern char __RTTI__8clShadow[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on

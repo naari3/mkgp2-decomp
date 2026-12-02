@@ -22,9 +22,9 @@ extern const float lbl_806D28CC;
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x8005785C size:0x68 */
-void TireEffect_ResetSpin(void *e, float a, float b) {
-    TE_F(e, 0xB0) = Saturate_Double(a, lbl_806D28C8, lbl_806D28CC);
-    TE_F(e, 0xBC) = Saturate_Double(b, lbl_806D28C8, lbl_806D28CC);
-    TE_F(e, 0xB8) = TE_F(e, 0xB0);
+void TireEffect_ResetSpin(TornadoEffect *e, float a, float b) {
+    e->initialTireStrength = Saturate_Double(a, lbl_806D28C8, lbl_806D28CC);
+    e->tireRate = Saturate_Double(b, lbl_806D28C8, lbl_806D28CC);
+    e->tireStrength = e->initialTireStrength;
 }
 

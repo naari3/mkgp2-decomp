@@ -16,7 +16,7 @@ struct FlightContext {
     unsigned char pad00[4]; unsigned int timer,effectTimer,trackTimer;
     unsigned char pad10[4]; float ground;
     unsigned char pad18[0x44]; void *sprite;
-    unsigned char pad60[0x1C]; unsigned int field7C;
+    unsigned char pad60[0x1C]; unsigned int homing;
     unsigned char pad80[0x18]; void *kart,*target; signed char command;
 };
 struct FlightEffect {
@@ -54,7 +54,7 @@ void *ItemObject_AllocGabyou();
 void Item_RenderFlyingFromKart(FlightItem *,void *,int,float,float,float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 void SpriteSlot_Container_Free(void *);
-void Item_InitLaunchFromKart(FlightItem *,int,float,float);
+void Item_InitLaunchFromKart(float, float, FlightItem *, int);
 void ItemTracker_AcquireLock(FlightItem *);
 void ItemTracker_SetTrackPhase(FlightItem *,int);
 #ifdef __MWERKS__
@@ -88,7 +88,7 @@ void Vec2_RotateX(FlightVec *,const FlightVec *,float);
 void Vec2_RotateY(FlightVec *,const FlightVec *,float);
 void *KartDriver_GetJointByIdx(void *,int);
 void Mtx44_GetTranslation_RowMajor(FlightVec *,void *);
-float fn_800D3184(const FlightVec *,const FlightVec *);
+float Vec3_DistanceSqrt(const FlightVec *,const FlightVec *);
 #ifdef __MWERKS__
 void Item_ComputeYawRelativeApproach(FlightVec *,void *,FlightVec,FlightVec);
 #else
@@ -101,11 +101,11 @@ float Vec3_ToYaw(const FlightVec *);
 void Vec3_Add_DestFirst(FlightVec *,const FlightVec *,const FlightVec *);
 int Item_CheckWallCollision(FlightItem *,FlightVec *,void *);
 float BuildOrientationFromYaw(float);
-int Item_AdvanceProjectileSimple(FlightItem *,float *,float,float);
+int Item_AdvanceProjectileSimple(float, float, FlightItem *, float *);
 float Vec3_ToPitch(const FlightVec *);
 float AngleStepTowards_Shortest(float,float,float);
 double sin(double);
-int Item_AdvanceFallingDrop(FlightItem *,int *,float *,float);
+int Item_AdvanceFallingDrop(FlightItem *, float, int *, float *);
 float Vec3_Magnitude_Wrapper(const FlightVec *);
 #ifdef __MWERKS__
 void DrawEffect_ItemHitOriented_Spawn(FlightVec,FlightVec,int);
@@ -124,7 +124,7 @@ static inline float Item_ProbeForwardGroundPitch_ByValue(FlightVec a0, float a1,
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
 float AngleStepForward_OrSnap(float,float,float);
-void Vec3_Scale(FlightVec *,const FlightVec *,float);
+void Vec3_Scale(float, FlightVec *, const FlightVec *);
 }
 #define SET_REASON(n) do { item->state=2; item->phase=0; item->reason=(n); } while(0)
 static inline void InitializeParticle(FlightEffect *effect, FlightItem *item, FlightContext *context, int kind, float angle)
@@ -179,7 +179,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
                 item->active=1; context->command=0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite,0);
                 SpriteSlot_Container_Free(context->sprite); context->sprite=0;
-                Item_InitLaunchFromKart(item,0,lbl_806D6314,lbl_806D62C0);
+                Item_InitLaunchFromKart(lbl_806D6314, lbl_806D62C0, item, 0);
                 ++item->phase; item->flightPhase=0; break;
             case 2:
                 context->command=0; SpriteSlot_Container_Free(context->sprite); context->sprite=0;
@@ -217,7 +217,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
             PARTICLES(0,0.0f)
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,15));
-            if(fn_800D3184(&item->position,&hand)<lbl_806D6324) {SET_REASON(0); return;}
+            if(Vec3_DistanceSqrt(&item->position,&hand)<lbl_806D6324) {SET_REASON(0); return;}
             item->velocity.y=lbl_806D6300; item->velocity.x*=lbl_806D6328; item->velocity.z*=lbl_806D6328;
             SET_REASON(1); return;
         }
@@ -228,7 +228,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
             item->velocity.y=lbl_806D6300; item->velocity.x*=lbl_806D6328; item->velocity.z*=lbl_806D6328;
             SET_REASON(1); return;
         case 3:
-            fn_801B158C(context->kart,ItemTracker_GetTargetKart(item)); context->field7C=0;
+            fn_801B158C(context->kart,ItemTracker_GetTargetKart(item)); context->homing=0;
             Item_ComputeYawRelativeApproach(&item->velocity,ItemTracker_GetTargetKart(item),item->position,item->velocity);
             item->yaw=Vec3_ToYaw(&item->velocity); ItemTracker_SetTrackPhase(item,0); context->trackTimer=5; break;
         case 4:
@@ -263,12 +263,12 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
             }
         }
         if(item->flightPhase==1) {
-            alive=Item_AdvanceProjectileSimple(item,&context->ground,lbl_806D6330,lbl_806D6330);
+            alive=Item_AdvanceProjectileSimple(lbl_806D6330, lbl_806D6330, item, &context->ground);
             item->pitch=AngleStepTowards_Shortest(item->pitch,lbl_806D62F8+Vec3_ToPitch(&item->velocity),lbl_806D62FC);
         } else {
             if(item->flightPhase!=4) angle=lbl_806D630C*(float)sin(item->pitch);
             else angle=lbl_806D62C0;
-            alive=Item_AdvanceFallingDrop(item,&hitGround,&height,angle);
+            alive=Item_AdvanceFallingDrop(item, angle, &hitGround, &height);
             if(alive) switch(item->flightPhase) {
             case 2:
                 item->pitch=AngleStepTowards_Shortest(item->pitch,lbl_806D62F8+Vec3_ToPitch(&item->velocity),lbl_806D62FC);
@@ -299,7 +299,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
                     DrawEffect_ItemHitOriented_Spawn(item->position,item->velocity,2); context->effectTimer=3;
                 }
                 item->pitch=BuildOrientationFromYaw(lbl_806D6338+Item_ProbeForwardGroundPitch(item->position,item->yaw,lbl_806D630C,lbl_806D62C0));
-                Vec3_Scale(&item->velocity,&item->velocity,lbl_806D6340); item->velocity.y=lbl_806D62C0;
+                Vec3_Scale(lbl_806D6340, &item->velocity, &item->velocity); item->velocity.y=lbl_806D62C0;
                 if(Vec3_Magnitude_Wrapper(&item->velocity)<lbl_806D6344) {
                     ItemTracker_ReleaseLock(item); item->lockState=0;
                     GetSpawnPosition(&item->velocity,lbl_806D62C0,lbl_806D62C0,lbl_806D62C0); SET_REASON(8); return;

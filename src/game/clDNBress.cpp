@@ -10,9 +10,8 @@
  * so the definitions are in reverse address order. Its .rodata starts with the
  * dinosaur and start gate animation data (clDNBress_anim.inc); the constructor
  * reaches its file names and strings off that section's base. The squared
- * radii, turn rates and the breath box sizes are filled in by the static
- * initializer at 0x80227FA4, still a separate unit (DNBressInit.c): written
- * as dynamic initializers here, its schedule differs (see the notes).
+ * radii, turn rates and the breath box sizes are dynamically initialized
+ * (the static initializer at 0x80227FA4 is the compiler's).
  */
 
 #include "game/types/size_t.h"
@@ -146,24 +145,24 @@ void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 float PSVECSquareMag(Vec3f *v);
 void Object_SetColorRGBA(clNormal3D *m, int idx, float r, float g, float b, float a);
 void Object_DriveAnimMatrix(clNormal3D *m);
-void clNormal3D_SetScale(clNormal3D *m, int idx, float x, float y, float z, float w);
+void clNormal3D_SetScale(clNormal3D *m, float x, int idx, float y, float z, float w);
 KartDriver *GetKartSlotKartVariant(int slot);
 void *GetPlayerCarObject(void);
 KartDriver *CarObject_GetRenderObj(void *car);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
-void fn_80240014(AnimCtrl *a);
+void Update__8GateAnimFv(AnimCtrl *a);
 void fn_8023FE74(AnimCtrl *a, int b, int frame);
-void fn_80240378(AnimCtrl *a, const char *file, int b, clNormal3D *m, const char **names);
+void MapAnim_LoadGroup(AnimCtrl *a, const char *file, int b, clNormal3D *m, const char **names);
 void SoundMgr_PlaySE(int id);
-void fn_8016C288(int id, Vec3f *pos);
-void fn_8016C1F8(int id, float vol);
-void fn_8016C394(int id);
+void SoundMgr_SetPos(int id, Vec3f *pos);
+void SoundMgr_SetVolumeScale(int id, float vol);
+void SoundMgr_Stop(int id);
 float LUT_Cosine(float a);
 float LUT_Sine(float a);
 void DebugPrintf(const char *fmt, ...);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void JObj_Hide(clNormal3D *m, HSD_JObj *jobj, int flags);
-void fn_80182954(HSD_JObj *jobj, int on);
+void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
 }
 
 static inline HSD_JObj *GetJObj(clNormal3D *m) {
@@ -227,6 +226,15 @@ static void *const lbl_803D0220[8] = {
 };
 
 extern "C" {
+/* fakematch (hand): the breath box sizes are read two points past each list
+ * (probably meant `end[t] - start[t]`: the second row runs into the rectangle
+ * and the next table). MWCC cannot move a read outside an object's known
+ * bounds across the initializer's stores, and the original does move them:
+ * it did not know the lists' sizes here. These block-scope declarations hide
+ * the bounds; how the original was written is unknown. */
+inline const Vec3f *BreathStart() { extern const Vec3f lbl_803D02A0[]; return lbl_803D02A0; }
+inline const Vec3f *BreathEnd() { extern const float DNBressInit_rodata_803D02B8[]; return (const Vec3f *)DNBressInit_rodata_803D02B8; }
+
 extern const int lbl_803D0240[4][2] = {
     { 130, 60 },
     { 150, 160 },
@@ -255,29 +263,34 @@ extern const float DNBressInit_rodata_803D02B8[10] = {
 float DNBressInit_data_806D0540 = 1e+03f;
 float DNBressInit_data_806D0544 = 1e+03f;
 float lbl_806D0548[2] = {
-    0.0f, 0.0f
+    DNBressInit_data_806D0540 * DNBressInit_data_806D0540,
+    DNBressInit_data_806D0544 * DNBressInit_data_806D0544
 };
 float DNBressInit_data_806D0550 = 8e+02f;
 float DNBressInit_data_806D0554 = 1.3e+03f;
 float DNBressInit_data_806D0558[2] = {
-    0.0f, 0.0f
+    DNBressInit_data_806D0550 * DNBressInit_data_806D0550,
+    DNBressInit_data_806D0554 * DNBressInit_data_806D0554
 };
 float DNBressInit_data_806D0560 = 45.0f;
 float DNBressInit_data_806D0564 = 6e+01f;
 float DNBressInit_data_806D0568[2] = {
-    0.0f, 0.0f
+    -(0.017453288659453392f * DNBressInit_data_806D0560),
+    -(0.017453288659453392f * DNBressInit_data_806D0564)
 };
 float DNBressInit_data_806D0570 = 15.0f;
 float DNBressInit_data_806D0574 = 135.0f;
 float DNBressInit_data_806D0578[2] = {
-    0.0f, 0.0f
+    -(0.017453288659453392f * DNBressInit_data_806D0570),
+    -(0.017453288659453392f * DNBressInit_data_806D0574)
 };
 float DNBress_breath_data_806D0580 = 0.0f;
 float DNBress_breath_data_806D0584 = 0.0f;
 float DNBress_breath_data_806D0588 = -1.0f;
 
 float DNBress_nm3_data_804EDF80[2][3] = {
-    { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }
+    { BreathEnd()[2].x - BreathStart()[2].x, BreathEnd()[2].y - BreathStart()[2].y, BreathEnd()[2].z - BreathStart()[2].z },
+    { BreathEnd()[3].x - BreathStart()[3].x, BreathEnd()[3].y - BreathStart()[3].y, BreathEnd()[3].z - BreathStart()[3].z }
 };
 }
 #pragma force_active reset
@@ -312,13 +325,13 @@ clDNBress::clDNBress() {
     anim = new AnimCtrl;
     if (type == 0) {
         model = new clNormal3D(lbl_803D01BC, 0);
-        fn_80240378(anim, lbl_803D01BC, 0, model, (const char **)lbl_803D01DC);
+        MapAnim_LoadGroup(anim, lbl_803D01BC, 0, model, (const char **)lbl_803D01DC);
     } else {
         model = new clNormal3D(lbl_803D01CC, 0);
-        fn_80240378(anim, lbl_803D01CC, 0, model, (const char **)lbl_803D01DC);
+        MapAnim_LoadGroup(anim, lbl_803D01CC, 0, model, (const char **)lbl_803D01DC);
     }
     if (model) {
-        clNormal3D_SetScale(model, 0, lbl_806DB400, lbl_806DB404, lbl_806DB400, lbl_806DB400);
+        clNormal3D_SetScale(model, lbl_806DB400, 0, lbl_806DB404, lbl_806DB400, lbl_806DB400);
     }
     if (model) {
         if (type == 0) {
@@ -334,7 +347,7 @@ clDNBress::clDNBress() {
     fx = new clNormal3D("ef_dino_bress.dat", 1);
     if (fx) {
         JObj_Hide(fx, Archive_GetRootJObj(fx), 4);
-        fn_80182954(Archive_GetRootJObj(fx), 1);
+        JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(fx), 1);
         HSD_JObjSetFlags(Archive_GetRootJObj(fx), 0x200);
     }
     for (int i = 0; i < 20; i++) {
@@ -360,7 +373,7 @@ clDNBress::clDNBress() {
 }
 
 clDNBress::~clDNBress() {
-    fn_8016C394(0x44);
+    SoundMgr_Stop(0x44);
     if (anim) {
         delete anim;
         anim = 0;
@@ -381,7 +394,7 @@ clDNBress::~clDNBress() {
 }
 
 void clDNBress::Breathe() {
-    fn_80240014(anim);
+    Update__8GateAnimFv(anim);
     hidden = 1;
     KartDriver *k;
     if ((k = g_playerRenderObj) != 0) {
@@ -396,12 +409,12 @@ void clDNBress::Breathe() {
                 sePlaying = 1;
             }
         } else if (sePlaying) {
-            fn_8016C394(0x44);
+            SoundMgr_Stop(0x44);
             sePlaying = 0;
         }
     }
     if (x68 < 0) {
-        fn_8016C394(0x44);
+        SoundMgr_Stop(0x44);
         sePlaying = 0;
     }
     if (sePlaying == 1) {
@@ -415,7 +428,7 @@ void clDNBress::Breathe() {
         pos.x = m[0][3];
         pos.y = m[1][3];
         pos.z = m[2][3];
-        fn_8016C288(0x44, &pos);
+        SoundMgr_SetPos(0x44, &pos);
     }
     Tick();
     if (cooldown == 0 && sePlaying == 1) {
@@ -435,7 +448,7 @@ void clDNBress::Breathe() {
         sePlaying = 0;
         state = 3;
         fn_8023FE74(anim, 0, lbl_803D0240[1][type] + lbl_803D0240[0][type]);
-        fn_8016C394(0x44);
+        SoundMgr_Stop(0x44);
     }
 }
 
@@ -653,12 +666,12 @@ void clDNBress::Update() {
         break;
     }
     case 1:
-        fn_80240014(anim);
+        Update__8GateAnimFv(anim);
         Tick();
         if (timer == 0) {
             timer = 0;
             x4c = 0;
-            clNormal3D_SetScale(model, 0, lbl_806DB400, lbl_806DB404, lbl_806DB400, lbl_806DB400);
+            clNormal3D_SetScale(model, lbl_806DB400, 0, lbl_806DB404, lbl_806DB400, lbl_806DB400);
             fn_8023FE74(anim, 0, 0);
         } else if (timer == lbl_806DB3E8[type]) {
             HSD_JObj *jobj = joint;
@@ -668,8 +681,8 @@ void clDNBress::Update() {
             pos.z = jobj->mtx[2][3];
             if (g_gameMode != 2) {
                 SoundMgr_PlaySE(0x3D);
-                fn_8016C288(0x3D, &pos);
-                fn_8016C1F8(0x3D, lbl_806DB408);
+                SoundMgr_SetPos(0x3D, &pos);
+                SoundMgr_SetVolumeScale(0x3D, lbl_806DB408);
             }
         } else if (timer >= lbl_803D0240[0][type]) {
             state = 2;
@@ -684,7 +697,7 @@ void clDNBress::Update() {
         Breathe();
         break;
     case 3:
-        fn_80240014(anim);
+        Update__8GateAnimFv(anim);
         Tick();
         if (timer == 0) {
             x4c = 2;

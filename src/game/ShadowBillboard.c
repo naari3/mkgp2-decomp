@@ -7,6 +7,9 @@ C_REGION_BEGIN
  * bridged to the C symbols via tools/extab_user_renames.json.
  * The TU owns .rodata 0x802EE320..0x802EE510 (camera table, lerp weights,
  * zero vectors, "playcamera.cpp"), addressed as one pooled base.
+ * Built with -sym on: Mtx34_Orthonormalize comes from a header, so it is
+ * generated first (first extab entry) while its text goes to the header's
+ * .text after this file's.
  */
 
 #include "game/ShadowBillboardPrivate.h"
@@ -40,7 +43,7 @@ typedef struct ShadowBillboard {
     float fade60;
     float fade64;
     int fadeMode; /* 0x68 */
-    int field6C;
+    int holdMode;
     Vec3f vec70;
     Vec3f camPos;
     Vec3f axis;
@@ -74,7 +77,7 @@ extern void *lbl_806D109C; /* camera effect singleton */
 
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *scene, Vec3f *out);
-void CameraEffect_Apply(void *effect, int kind, float value);
+void CameraEffect_Apply(void *effect, float value, int kind);
 void MemoryManager_TimedFree(void *p);
 
 /* --- extern decls: branch callees (bl/b targets) --- */
@@ -185,6 +188,7 @@ void ShadowBillboard_Tick(struct ShadowBillboard *sb, struct LineCam *lineCam, v
 void ShadowBillboard_StepSimple(struct ShadowBillboard *sb, void *lineCam, void *worldObj);
 void Camera_RotateByYaw(PlayCamera *cam, float yaw);
 void Mtx34_Orthonormalize(float (*m)[4]);
+#include "game/types/Mtx34Orthonormalize.h"
 
 /* --- function bodies --- */
 static inline void Vec3f_Set(Vec3f *v, float x, float y, float z) {
@@ -200,7 +204,7 @@ void ShadowBillboard_SetField0x6CAndComputeAxis(ShadowBillboard *sb, int value) 
     float len;
     float inv;
 
-    sb->field6C = value;
+    sb->holdMode = value;
     CObj_LoadProjMatrix(GetCourseScene3D(), &cam);
     Vec3f_Set(&sb->camPos, cam.x, cam.y, cam.z);
     Vec3f_Set(&sb->axis, sb->src->mtx[8], 0.0f, sb->src->mtx[10]);
@@ -654,7 +658,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
         lo = 0.8333333f * sCamTable[sb->mode][sb->level][2];
         hi = 0.8333333f * sCamTable[sb->mode][sb->level][3] + lo;
         src = sb->src;
-        if (sb->field6C == 0) {
+        if (sb->holdMode == 0) {
             Vec3f sh = SBShake_GetOffset(&sb->shake);
             Mtx44_SetTrans(sb->camMtx, sh.x + src->mtx[12], sh.y + src->mtx[13], sh.z + src->mtx[14]);
             if (sb->fadeMode == 0) {
@@ -682,7 +686,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
         } else {
             Vec3f sh = SBShake_GetOffset(&sb->shake);
             Vec3f pos;
-            int mode = sb->field6C;
+            int mode = sb->holdMode;
             if (mode == 1) {
                 pos.x = src->mtx[12];
                 pos.y = y + src->mtx[13];
@@ -752,7 +756,7 @@ int ShadowBillboard_TriggerSpinFlash(ShadowBillboard *sb) {
     sb->spinFlash = 1;
     sb->spinB0 = lbl_806D2B78;
     if (sb->active == 1) {
-        CameraEffect_Apply(lbl_806D109C == 0 ? 0 : lbl_806D109C, 2, lbl_806D2C0C);
+        CameraEffect_Apply(lbl_806D109C == 0 ? 0 : lbl_806D109C, lbl_806D2C0C, 2);
     }
     return 1;
 }
@@ -879,14 +883,14 @@ struct clPlayCamera {
     float fade60;
     float fade64;
     int fadeMode;
-    int field6C;
+    int holdMode;
     PCVec3 vec70;
     PCVec3 camPos;
     PCVec3 axis;
     float field94;
-    float field98;
     float targetSaturation;
-    float fieldA0;
+    float saturation;
+    float introA0;
     float heightA4;
     float fieldA8;
     PCSpin spin;
@@ -923,10 +927,10 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
     : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
       src(src_), flag18(flag18_), flag19(1),
       view((float *)MemoryManager_AllocTagged(0x40, lbl_802EE4FC, 0x8E)),
-      fade60(0.0f), fade64(0.0f), fadeMode(0), field6C(0),
-      field98(0.0f), targetSaturation(0.0f), fieldA0(0.0f), heightA4(0.0f), fieldA8(0.0f) {
+      fade60(0.0f), fade64(0.0f), fadeMode(0), holdMode(0),
+      targetSaturation(0.0f), saturation(0.0f), introA0(0.0f), heightA4(0.0f), fieldA8(0.0f) {
     if (isPlayer == 1) {
-        fieldA0 = 1.0f;
+        introA0 = 1.0f;
     }
     Mtx44_Identity(view.m);
     RotateByYaw(180.0f + yaw);
@@ -966,72 +970,11 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
             }
         }
         if (courseCam == -1) {
-            fieldA0 = 0.0f;
+            introA0 = 0.0f;
         }
     }
 }
 
-struct OrthoVec {
-    float x, y, z;
-    OrthoVec(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    ~OrthoVec() {}
-    OrthoVec &operator=(const OrthoVec &o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-    float Dot(const OrthoVec &o) const {
-        float xx = x * o.x;
-        float yy = y * o.y;
-        float zz = z * o.z;
-        return zz + (xx + yy);
-    }
-    void Cross(const OrthoVec &a, const OrthoVec &b) {
-        float cx = a.y * b.z - a.z * b.y;
-        float cy = a.z * b.x - a.x * b.z;
-        float cz = a.x * b.y - a.y * b.x;
-        x = cx;
-        y = cy;
-        z = cz;
-    }
-    void Normalize() {
-        float len = MathInline_sqrtf(Dot(*this));
-        if (len <= 0.0f) {
-            z = 0.0f;
-            y = 0.0f;
-            x = 0.0f;
-        } else {
-            float s = 1.0f / len;
-            x *= s;
-            y *= s;
-            z *= s;
-        }
-    }
-};
-
-extern "C" void Mtx34_Orthonormalize(float (*m)[4]) {
-    OrthoVec x(m[0][0], m[0][1], m[0][2]);
-    OrthoVec y(m[1][0], m[1][1], m[1][2]);
-    OrthoVec z(m[2][0], m[2][1], m[2][2]);
-
-    y = x;
-    y.Cross(z, y);
-    x = z;
-    x.Cross(y, x);
-    x.Normalize();
-    y.Normalize();
-    z.Normalize();
-    m[0][0] = x.x;
-    m[0][1] = x.y;
-    m[0][2] = x.z;
-    m[1][0] = y.x;
-    m[1][1] = y.y;
-    m[1][2] = y.z;
-    m[2][0] = z.x;
-    m[2][1] = z.y;
-    m[2][2] = z.z;
-}
 
 #pragma cplusplus reset
 C_REGION_BEGIN

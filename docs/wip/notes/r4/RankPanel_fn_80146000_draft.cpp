@@ -58,7 +58,7 @@ public:
     unsigned char flag85;
 };
 
-/* resource label (vtable lbl_8048EF20) */
+/* resource label (__vt__9clCGameKP __vt__Q210nsMenuUtil12clSpriteNode) */
 class PanelIcon : public PanelItem {
 public:
     PanelIcon(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)
@@ -131,8 +131,8 @@ struct VecHolder { int pad0; int pad4; void *data; };
 /* TOP-END */
 
 extern "C" {
-void fn_8011FAB8(void);
-void fn_801A0004(void *s);
+void SpriteHandle_DrawAllLayersThunk2(void);
+void SpriteAnim_Draw(void *s);
 extern unsigned char IsCardValid(void);
 extern void Sprite_AdvanceAnim(SpriteObj *s, float dt);
 extern void fn_801699D8(int a, int b);
@@ -150,8 +150,8 @@ extern const float lbl_806D7B08;
 void MemoryManager_TimedFree(void *p);
 void Sprite_Destroy(void *s, int flag);
 extern void __unexpected();
-extern unsigned int lbl_8048EB44[];
-extern unsigned int clCSPartsResultRecord_vtable_8048EEF4[];
+extern unsigned int __vt__17clCSPartsInerface[];
+extern unsigned int __vt__18clCSPartsTARanking[];
 extern void Alloc();
 extern void Sprite_InitWithAnim();
 extern void __construct_array();
@@ -171,35 +171,35 @@ extern const float lbl_806D7B34;
 extern const float lbl_806D7B38;
 extern const float lbl_806D7B3C;
 extern const short RankPanel_80144430_rodata_80361D60[][2];
-extern void *lbl_8048EF20[];
-extern void *lbl_8048EF34[];
+extern void *__vt__Q210nsMenuUtil12clSpriteNode[];
+extern void *__vt__Q210nsMenuUtil10clMenuNode[];
 extern void ResCtrl_Init();
-void fn_8011FAFC(struct ResCtrl *ctrl, int layer);
+void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 extern const float lbl_806D7B4C;
 extern void dtor_80082960();
 void *FUN_8003b120(unsigned long n);
 void SharedPtr_Init(void *sp, void *p);
-extern unsigned int lbl_803F5700[];
-extern unsigned int lbl_803F5710[];
-extern unsigned int lbl_8048EF68[];
-extern void dtor_80038DD4();
+extern unsigned int __vt__Q23std11logic_error[];
+extern unsigned int __vt__Q23std9exception[];
+extern unsigned int __vt__Q23std12out_of_range[];
+extern void __dt__Q23std9exceptionFv();
 extern void dtor_80038E30(struct ExcString *s, int flag);
-void fn_80144430(RankPanel *self);
-asm void fn_80144500(void);
+void Draw__18clCSPartsTARankingFv(RankPanel *self);
+asm void Update__18clCSPartsTARankingFv(void);
 void fn_801449D4(RankPanel *self);
 void fn_80144ADC(RankPanel *self);
-RankPanel *fn_80144AF0(RankPanel *self, short flag);
+RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag);
 void fn_80144C1C(RankPanel *self);
 void fn_801458A4(Pair *p);
-SpriteHolder *fn_80145D34(SpriteHolder *self, short flag);
-void fn_80145DA8(void);
+SpriteHolder *__dt__Q210nsMenuUtil12clSpriteNodeFv(SpriteHolder *self, short flag);
+void Draw__Q210nsMenuUtil10clMenuNodeFv(void);
 void fn_80145DAC(void);
-SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag);
-void fn_80145E14(struct PanelIcon *self);
+SpriteHolder *__dt__Q210nsMenuUtil10clMenuNodeFv(SpriteHolder *self, short flag);
+void Draw__Q210nsMenuUtil12clSpriteNodeFv(struct PanelIcon *self);
 struct SpriteBoxPtr *dtor_80145F04(struct SpriteBoxPtr *self, short flag) throw();
 VecHolder *dtor_80145F9C(VecHolder *self, short flag);
 struct PanelEntry **fn_80146000(struct EntryVec *v, unsigned long id);
-struct ExcObj *fn_801460D0(struct ExcObj *self, short flag);
+struct ExcObj *__dt__Q23std12out_of_rangeFv(struct ExcObj *self, short flag);
 
 #pragma section R ".extab_user"
 
@@ -222,7 +222,7 @@ __declspec(section ".extab_user") static const unsigned char extab_fn_80144500[8
 #pragma section R ".extabindex_user"
 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80144500 = {
-    (void *)&fn_80144500, 0x000004D4, (void *)extab_fn_80144500
+    (void *)&Update__18clCSPartsTARankingFv, 0x000004D4, (void *)extab_fn_80144500
 };
 
 
@@ -239,7 +239,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 }
 
-/* C++ view of the record panel for its constructors (fn_801458B4, fn_80145AF4). */
+/* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
 void *operator new(unsigned long size);
 void operator delete(void *p);
 
@@ -255,7 +255,7 @@ extern "C" {
 extern const float lbl_806D7B40;
 extern const float lbl_806D7B44;
 extern short RankPanel_80144430_rodata_80361D80[];
-void fn_8019FF8C(Sprite *s, int id, struct SpriteNodeInfo *out);
+void SpriteAnim_Sample(Sprite *s, int id, struct SpriteNodeInfo *out);
 int isJapanese(void);
 }
 struct SpriteNodeInfo {
@@ -319,7 +319,7 @@ struct clCSPartsResultRecord : clCSPartsInerface {
     void LoadColumns(Sprite *s) {
         for (int i = 0; i < 0x26; i++) {
             SpriteNodeInfo info;
-            fn_8019FF8C(s, RankPanel_80144430_rodata_80361D80[i], &info);
+            SpriteAnim_Sample(s, RankPanel_80144430_rodata_80361D80[i], &info);
             xs[i] = info.x;
         }
     }
@@ -329,11 +329,11 @@ static inline void DrawItem(PanelItem *p)
 {
     if (p->active) {
         if (p->sprite) {
-            fn_801A0004(p->sprite);
+            SpriteAnim_Draw(p->sprite);
         }
         p->Draw();
         if (p->flag85 == 1) {
-            fn_8011FAB8();
+            SpriteHandle_DrawAllLayersThunk2();
         }
     }
 }
@@ -349,19 +349,19 @@ static inline void SetEntry(PanelEntry *e, float y)
 
 
 
-extern "C" void fn_80144430(RankPanel *self)
+extern "C" void Draw__18clCSPartsTARankingFv(RankPanel *self)
 {
     if (self->state != 0 && self->visible) {
         for (PanelItem **it = self->vec.data; it != self->vec.data + self->vec.size; it++) {
             DrawItem(*it);
         }
         if (self->cursor->on) {
-            fn_801A0004(self->cursor->sprite);
+            SpriteAnim_Draw(self->cursor->sprite);
         }
     }
 }
 
-extern "C" asm void fn_80144500(void) { /* 0x80144500 size:0x4D4 */
+extern "C" asm void Update__18clCSPartsTARankingFv(void) { /* 0x80144500 size:0x4D4 */
     nofralloc
     stwu r1, -0x80(r1)
     mflr r0
@@ -727,16 +727,16 @@ extern "C" void fn_80144ADC(RankPanel *self)
     self->f1c = lbl_806D7AE4;
 }
 
-extern "C" RankPanel *fn_80144AF0(RankPanel *self, short flag)
+extern "C" RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag)
 {
     if (self) {
-        self->vt14 = (void **)clCSPartsResultRecord_vtable_8048EEF4;
+        self->vt14 = (void **)__vt__18clCSPartsTARanking;
         for (PanelItem **it = self->vec.begin(); it != self->vec.end(); it++) {
             delete *it;
         }
         self->cursor.~CursorPtr();
         self->vec.~EntryVec();
-        if (self) self->vt14 = (void **)lbl_8048EB44;
+        if (self) self->vt14 = (void **)__vt__17clCSPartsInerface;
         if (flag > 0) MemoryManager_TimedFree(self);
     }
     return self;
@@ -762,12 +762,12 @@ TaEntry *TaRecord_GetEntry_Current(int row);
 int fn_8013BFCC(int chara);
 int fn_801F96D0(unsigned short part);
 int fn_801F9628(unsigned short ch);
-int fn_80167744(int digit, float time);
+int Time_GetClockDigit(int digit, float time);
 void PreloadResource(int res);
 const char *get_title_name(void *mgr, int a, int b, int chara, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
 float fn_801D8D3C(int cup, int longRound);
-void fn_8019FF6C(Sprite *s, int a);
+void SpriteAnim_SetFlag(Sprite *s, int a);
 }
 
 extern "C" void fn_80144C1C(RankPanel *self)
@@ -826,7 +826,7 @@ extern "C" void fn_80144C1C(RankPanel *self)
         for (; n < 0x16; n++)
             self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[7 + n], y, 0x1ecd, 7));
         for (int d = 0; d < 9; d++) {
-            int digit = fn_80167744(d, time);
+            int digit = Time_GetClockDigit(d, time);
             self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[0x1d + d], y, 0x1ce8 + digit, 7));
         }
         y += lbl_806D7B18;
@@ -844,7 +844,7 @@ extern "C" void fn_80144C1C(RankPanel *self)
     Sprite *sprite = new Sprite(0x74, 1, 0);
     sprite->x = lbl_806D7B30;
     sprite->y = lbl_806D7B34;
-    fn_8019FF6C(sprite, 1);
+    SpriteAnim_SetFlag(sprite, 1);
     item = new PanelItem((SpriteObj *)sprite, 0x2d);
     item->tw[0].Start(0.0f, 1.0f, lbl_806D7B08);
     self->vec.push_back(item);
@@ -898,12 +898,12 @@ clCSPartsResultRecord::clCSPartsResultRecord(int, int, int) : visible(0), f1c(lb
     delete s;
 }
 
-extern "C" SpriteHolder *fn_80145D34(SpriteHolder *self, short flag)
+extern "C" SpriteHolder *__dt__Q210nsMenuUtil12clSpriteNodeFv(SpriteHolder *self, short flag)
 {
     if (self) {
-        self->vt = lbl_8048EF20;
+        self->vt = __vt__Q210nsMenuUtil12clSpriteNode;
         if (self) {
-            self->vt = lbl_8048EF34;
+            self->vt = __vt__Q210nsMenuUtil10clMenuNode;
             Sprite_Destroy(self->sprite, 1);
         }
         if (flag > 0) MemoryManager_TimedFree(self);
@@ -911,14 +911,14 @@ extern "C" SpriteHolder *fn_80145D34(SpriteHolder *self, short flag)
     return self;
 }
 
-extern "C" void fn_80145DA8(void) {}
+extern "C" void Draw__Q210nsMenuUtil10clMenuNodeFv(void) {}
 
 extern "C" void fn_80145DAC(void) {}
 
-extern "C" SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag)
+extern "C" SpriteHolder *__dt__Q210nsMenuUtil10clMenuNodeFv(SpriteHolder *self, short flag)
 {
     if (self) {
-        self->vt = lbl_8048EF34;
+        self->vt = __vt__Q210nsMenuUtil10clMenuNode;
         Sprite_Destroy(self->sprite, 1);
         if (flag > 0) MemoryManager_TimedFree(self);
     }
@@ -954,7 +954,7 @@ struct ResCtrl {
     }
 };
 
-extern "C" void fn_80145E14(PanelIcon *self)
+extern "C" void Draw__Q210nsMenuUtil12clSpriteNodeFv(PanelIcon *self)
 {
     ResCtrl rc;
     rc.resId = self->resId;
@@ -977,7 +977,7 @@ extern "C" void fn_80145E14(PanelIcon *self)
         rc.tail[1] = 4;
         rc.tail[2] = 1;
     }
-    fn_8011FAFC(&rc, self->layer);
+    SpriteHandle_DrawOnce(&rc, self->layer);
 }
 
 struct SpriteBox { void *sprite; };
@@ -1053,14 +1053,14 @@ extern "C" struct PanelEntry **fn_80146000(struct EntryVec *v, unsigned long id)
 struct ExcString { char *p; };
 struct ExcObj { void **vt; ExcString str; };
 
-extern "C" ExcObj *fn_801460D0(ExcObj *self, short flag)
+extern "C" ExcObj *__dt__Q23std12out_of_rangeFv(ExcObj *self, short flag)
 {
     if (self) {
-        self->vt = (void **)lbl_8048EF68;
+        self->vt = (void **)__vt__Q23std12out_of_range;
         if (self) {
-            self->vt = (void **)lbl_803F5700;
+            self->vt = (void **)__vt__Q23std11logic_error;
             if (&self->str) dtor_80038E30(&self->str, -1);
-            if (self) self->vt = (void **)lbl_803F5710;
+            if (self) self->vt = (void **)__vt__Q23std9exception;
         }
         if (flag > 0) MemoryManager_TimedFree(self);
     }

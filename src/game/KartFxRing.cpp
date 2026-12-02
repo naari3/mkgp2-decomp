@@ -19,8 +19,8 @@ extern void VfxSlot_SetPositionFromVec(void *, Vec3 *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, Vec3 a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
-void VfxSlot_SetRotationZ(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
+void VfxSlot_SetRotationZ(float, void *);
 void DrawEffect_Free(RingEffectView *);
 RingEffectView *DrawEffect_SpawnDirect(void (*)(RingEffectView *));
 void *KartDriver_GetJointByIdx(RingKartView *, int);
@@ -30,7 +30,7 @@ void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
 void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 float Vec3_Magnitude_Wrapper(const Vec3 *);
-void Vec3_Scale(Vec3 *, const Vec3 *, float);
+void Vec3_Scale(float, Vec3 *, const Vec3 *);
 void GetSpawnPosition(Vec3 *, float, float, float);
 void Vec2_RotateX(Vec3 *, const Vec3 *, float);
 void Vec2_RotateY(Vec3 *, const Vec3 *, float);
@@ -94,8 +94,8 @@ void KartFx_RingExplodeSparkTick(RingEffectView *effect) {
     Mtx44_GetTranslation_RowMajor(&effect->position, KartDriver_GetJointByIdx(effect->kart, 15));
     Vec3_Add_DestFirst(&effect->position, &effect->position, &effect->offset);
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetRotationZ(effect->slot, effect->rotation.z);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetRotationZ(effect->rotation.z, effect->slot);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
     if (FinalLapCoinJump_CheckActiveForObject(effect->kart)) effect->active = 0;
     else effect->active = 1;
     AdvanceTimers(effect);
@@ -134,11 +134,11 @@ void KartFx_Slot50_RingExplodeTick(RingEffectView *effect) {
     Vec3_Subtract_DestFirst(&towardCamera, &lbl_805DF3D0.position, &effect->position);
     float magnitude = Vec3_Magnitude_Wrapper(&towardCamera);
     magnitude = lbl_806D51C4 / magnitude;
-    Vec3_Scale(&towardCamera, &towardCamera, lbl_806D5200 * magnitude);
+    Vec3_Scale(lbl_806D5200 * magnitude, &towardCamera, &towardCamera);
     Vec3_Add_DestFirst(&effect->position, &effect->position, &towardCamera);
     effect->scale = lbl_806D5214 * effect->amount;
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
     if (FinalLapCoinJump_CheckActiveForObject(effect->kart)) effect->active = 0;
     else effect->active = 1;
     AdvanceTimers(effect);

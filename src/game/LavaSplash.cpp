@@ -67,7 +67,7 @@ void *Archive_GetRootJObj(void *);
 void HSD_JObjSetFlags(void *, int);
 void HSD_JObjClearFlags(void *, int);
 void *HSD_JObjGetDObj(void *);
-unsigned char fn_801379F0(Vec3f *, float);
+unsigned char Cull_SphereVisible(Vec3f *, float);
 void PSMTXScale(Mtx, float, float, float);
 void Object_SetJObjPositionVec(void *, Vec3f *);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
@@ -192,7 +192,7 @@ void clLavaSplash::Draw() {
     for (b = bursts; b <= &bursts[29]; b++) {
         b->visible = 0;
         if (b->active) {
-            b->visible = fn_801379F0(&b->pos, 15.0f * b->size);
+            b->visible = Cull_SphereVisible(&b->pos, 15.0f * b->size);
         }
     }
     {

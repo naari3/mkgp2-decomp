@@ -3,24 +3,25 @@
    them one after another and the picks are kept for the race.
 
    One original TU, 0x801CB620..0x801CCAAC. Its .data starts with the three
-   weighted tables and their pointer array, then the base list and vtable;
+   weighted tables and their pointer array, then the base list and __vt__9clCGameKP;
    .rodata holds the table sizes and then the RTTI names; .sdata the sprite
    group descriptors and then the two RTTI records. Built with GC/2.6
-   -RTTI on -rostr -inline deferred,auto, so the compiler emits the vtable,
+   -RTTI on -rostr -inline deferred,auto, so the compiler emits the __vt__9clCGameKP,
    base list and RTTI, and generates the functions last to first: they are
    defined below in reverse address order. The weak FlowChildOwner dtor
    (dtor_801CCA30) is emitted right after the constructor, which needs it for
    its exception cleanup. */
 #include "game/types/size_t.h"
+#include "game/types/PlayerData.h"
 #include "game/types/clFlowProcess.h"
-#include "game/types/InputView.h"
+#include "game/types/InputState.h"
 #include "game/types/SpriteNodeInfo.h"
 
 void *operator new(size_t);
 void operator delete(void *) throw();
 
 struct Sprite {
-    int field0, layer, field8;
+    int pad_0, layer, pad_8;
     float x, y;
     char pad14[0x20 - 0x14];
     float alpha;
@@ -31,7 +32,7 @@ struct SpriteAnimHandle {
     ~SpriteAnimHandle();
 };
 struct ResCtrl {
-    int resource, field4, field8, fieldC;
+    int resource, pad_4, pad_8, pad_C;
     unsigned char enabled, pad11[3];
     float x, y, z;
     unsigned char tail[0x38];
@@ -62,8 +63,8 @@ struct WeightedEntry { int id, weight; };
 extern "C" {
 extern int g_characterId;
 extern int g_gameMode;
-extern unsigned int g_playerData[0x1DC / 4];
-extern InputView *g_pInputState;
+extern PlayerData g_playerData;
+extern InputState *g_pInputState;
 extern unsigned char lbl_806D1264[4];
 extern const float lbl_806D9DB0, lbl_806D9DB4, lbl_806D9DB8, lbl_806D9DBC, lbl_806D9DC0, lbl_806D9DC4;
 extern const float lbl_806D9DD0, lbl_806D9DD4, lbl_806D9DD8, lbl_806D9DDC, lbl_806D9DE0, lbl_806D9DE4;
@@ -81,13 +82,13 @@ void ItemDisplay_Destroy();
 unsigned char PreloadResource(int);
 void TexMgr_SetTexture(TexMgr *, const char *, ...);
 void TexMgr_Apply(TexMgr *);
-void fn_801F8E90(TexMgr *);
-void fn_801F93EC(TexMgr *, float, float);
+void TexMgr_ApplyAlign(TexMgr *);
+void TexMgr_SetPos(TexMgr *, float, float);
 void SpriteGroup_CreateOrInit(SpriteAnimHandle **, const int *, int, float, float);
 void SpriteAnimParamBlock_Reload(SpriteAnimHandle *, int);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *, int, int);
 void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *, int, int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetCornerAlpha(int, int);
@@ -95,25 +96,25 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(int);
 unsigned char Sprite_AdvanceAnim(Sprite *, float);
 void Sprite_SetAnimTime(Sprite *, float);
-float fn_8019FEBC(Sprite *);
-float fn_8019FED8(Sprite *);
-void fn_8019FF6C(Sprite *, int);
-unsigned char fn_8019FF8C(Sprite *, int, SpriteNodeInfo *);
-void fn_801A0004(Sprite *);
+float SpriteAnim_GetLength(Sprite *);
+float SpriteAnim_GetTime(Sprite *);
+void SpriteAnim_SetFlag(Sprite *, int);
+unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
+void SpriteAnim_Draw(Sprite *);
 void fn_801A0550(Sprite *);
-void fn_801F8A34(void *, void *, int);
-void *fn_801F8E58(void);
-void fn_8020AC34(void *);
-int fn_8023D844(int, int);
+void TextRenderer_Draw(void *, void *, int);
+void *TextRenderer_GetInstance(void);
+void ItemDisplay_Draw(void *);
+int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
-void fn_8023CD3C(FlowChild *, float, float);
-void fn_8023CCF8(FlowChild *, float, float);
-void fn_8023CD54(FlowChild *);
-void fn_8023CDA8(FlowChild *);
+void SpritePairOwner_SetFrontPos(FlowChild *, float, float);
+void SpritePairOwner_SetFrontHandlePos(FlowChild *, float, float);
+void SpritePairOwner_Draw(FlowChild *);
+void SpritePairOwner_Tick(FlowChild *);
 unsigned int OSGetTick();
 void Rand_SetSeedDebug(unsigned int);
 int Rand15();
-const char *fn_8023DAA8(int);
+const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
 int Item_GetDescriptorField0(int, unsigned char *);
 int Item_GetDescriptorFieldC(int);
@@ -124,11 +125,11 @@ void RumbleUpdate(void);
 void UI_PlaySeDecide(void);
 void UI_PlaySeClSound4D();
 void UI_PlaySeToggle(int);
-void fn_801699D8(int, int);
-void fn_80169C44();
-unsigned char SetScreenBrightness(float);
-void fn_801B7EF8(void);
-void fn_80121210();
+void SetRumbleOutput(int, int);
+void DestroyRumbleController();
+unsigned char FlowTimer_Set(float);
+void FlowTimer_UpdateDigits(void);
+void SpriteHandle_ResetAll();
 
 /* Weighted item tables of the three reels (id < 0: the character's own
    unlocked items, resolved through unlocked[]). */
@@ -207,11 +208,11 @@ public:
     int countdown;               /* 0x14 */
     int ticks;                   /* 0x18 */
     int stage;                   /* 0x1C */
-    float brightness;            /* 0x20 */
+    float timeLeft;            /* 0x20 */
     ResCtrl resource;            /* 0x24 */
     int result;                  /* 0x7C */
     SpriteAnimHandle *groups[5]; /* 0x80: three reels, frame, prompt */
-    int sprite;                  /* 0x94 */
+    int sprite[1];               /* 0x94 */
     TexMgr *textures[3][4];      /* 0x98 */
     int unlocked[5];             /* 0xC8 */
     RandomState *random[3];      /* 0xDC */
@@ -225,7 +226,7 @@ public:
     void CommitSlotAnim(int slot, int item);
 };
 
-static inline InputView *input_state()
+static inline InputState *input_state()
 {
     if (g_pInputState == 0) return 0;
     return g_pInputState;
@@ -235,7 +236,7 @@ static inline void StopRoll(RandomState *roll) {
 }
 
 /* clFlowRoulette::clFlowRoulette @ 0x801CC2EC */
-clFlowRoulette::clFlowRoulette() : brightness(lbl_806D9DF8)
+clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
 {
     int i, j, character;
     SetSyncTarget(0x22);
@@ -251,7 +252,7 @@ clFlowRoulette::clFlowRoulette() : brightness(lbl_806D9DF8)
         textures[i][3]->fade = lbl_806D9DF8;
     }
     if (input_state()) {
-        InputView* input = input_state();
+        InputState* input = input_state();
         input->enabled = 1;
         input->held = 0;
         input->edge = 0;
@@ -280,26 +281,26 @@ clFlowRoulette::clFlowRoulette() : brightness(lbl_806D9DF8)
         SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ED3, 0x1ECD);
         for (int j = 0; j < 4; ++j) {
             textures[i][j]->color = 0xFFFFFF00;
-            fn_801F8E90(textures[i][j]);
+            TexMgr_ApplyAlign(textures[i][j]);
         }
     }
     ResCtrl local;
-    fn_80121E10(&local);
+    ResCtrl_Clear(&local);
     local.resource = 0x17AB;
     local.enabled = 1;
     local.x = lbl_806D9DE4;
     local.y = lbl_806D9E0C;
     local.z = lbl_806D9DC0;
-    sprite = SpriteHandle_CreateDefault(&local, 5);
+    sprite[0] = SpriteHandle_CreateDefault(&local, 5);
     if ((character = g_characterId) < 0 || character >= 13) character = 0;
     {
-        void *pd = g_playerData;
+        PlayerData *pd = &g_playerData;
         for (i = 0; i < 5; ++i)
-            unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, fn_8023D844(character, i + 1));
+            unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
     }
-    fn_8023CD3C(child.payload, lbl_806D9E10, lbl_806D9E14);
-    fn_8023CCF8(child.payload, lbl_806D9E18, lbl_806D9E1C);
-    fn_80121E10(&resource);
+    SpritePairOwner_SetFrontPos(child.payload, lbl_806D9E10, lbl_806D9E14);
+    SpritePairOwner_SetFrontHandlePos(child.payload, lbl_806D9E18, lbl_806D9E1C);
+    ResCtrl_Clear(&resource);
     resource.resource = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
     for (i = 0; i < 3; ++i) {
@@ -325,7 +326,7 @@ clFlowRoulette::clFlowRoulette() : brightness(lbl_806D9DF8)
         }
     }
     for (i = 0; i < 3; ++i) {
-        TexMgr_SetTexture(textures[i][0], fn_8023DAA8(selected[i]));
+        TexMgr_SetTexture(textures[i][0], Item_GetLocalizedName(selected[i]));
         TexMgr_SetTexture(textures[i][1], Item_GetLocalizedAsset(selected[i], 0));
         TexMgr_SetTexture(textures[i][2], Item_GetLocalizedAsset(selected[i], 1));
         TexMgr_SetTexture(textures[i][3], Item_GetLocalizedAsset(selected[i], 2));
@@ -346,8 +347,8 @@ clFlowRoulette::clFlowRoulette() : brightness(lbl_806D9DF8)
 /* clFlowRoulette::~clFlowRoulette @ 0x801CC104 */
 clFlowRoulette::~clFlowRoulette()
 {
-    fn_80169C44();
-    SetScreenBrightness(lbl_806D9DF8);
+    DestroyRumbleController();
+    FlowTimer_Set(lbl_806D9DF8);
     ItemDisplay_Stop(ItemDisplay_GetOrCreate());
     ItemDisplay_Destroy();
     for (int i = 0; i < 3; ++i) {
@@ -359,7 +360,7 @@ clFlowRoulette::~clFlowRoulette()
         }
     }
     if (input_state()) {
-        InputView* input = input_state();
+        InputState* input = input_state();
         input->enabled = 0;
         input->held = 0;
         input->edge = 0;
@@ -373,14 +374,14 @@ clFlowRoulette::~clFlowRoulette()
             groups[i] = 0;
         }
     }
-    for (int i = 0; i < 1; ++i) SpriteHandle_Destroy((&sprite)[i]);
+    for (int i = 0; i < 1; ++i) SpriteHandle_Destroy(sprite[i]);
     for (int i = 0; i < 3; ++i) {
         if (random[i]) {
             delete random[i];
             random[i] = 0;
         }
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 /* clFlowRoulette::Update @ 0x801CBD58 */
@@ -392,8 +393,8 @@ int clFlowRoulette::Update() {
     ++self->ticks;
     if (self->intro <= 15) {
         if (++self->intro >= 9) {
-            SpriteHandle_SetActiveFlag(self->sprite, 1);
-            SpriteHandle_SetCornerAlpha(self->sprite, (int)(lbl_806D9DBC * (((float)self->intro - lbl_806D9DD0) / lbl_806D9DD4)));
+            SpriteHandle_SetActiveFlag(self->sprite[0], 1);
+            SpriteHandle_SetCornerAlpha(self->sprite[0], (int)(lbl_806D9DBC * (((float)self->intro - lbl_806D9DD0) / lbl_806D9DD4)));
         } else {
             float alpha, y;
             UI_PlaySeDecide();
@@ -408,14 +409,14 @@ int clFlowRoulette::Update() {
         }
         if (self->intro == 16) {
             SpriteAnimParamBlock_Reload(self->groups[3], 70);
-            fn_8019FF6C(self->groups[3]->sprite, 1);
+            SpriteAnim_SetFlag(self->groups[3]->sprite, 1);
             if (self->stage == 0) {
                 SpriteGroup_CreateOrInit(&self->groups[4], &clFlowItemSelect_Update_data_806CFE18, 1, lbl_806D9DE4, lbl_806D9DE8);
                 self->groups[4]->sprite->layer = 6;
             }
-            SpriteHandle_SetCornerAlpha(self->sprite, 255);
-            self->brightness = lbl_806D9DEC;
-            fn_801699D8(0, 1);
+            SpriteHandle_SetCornerAlpha(self->sprite[0], 255);
+            self->timeLeft = lbl_806D9DEC;
+            SetRumbleOutput(0, 1);
         }
     }
     for (i = 0, cursor = self; i < 3; ++i, cursor = (clFlowRoulette *)((char *)cursor + 4)) {
@@ -446,14 +447,14 @@ int clFlowRoulette::Update() {
     for (i = 0, animCursor = self; i < 5; ++i, animCursor = (clFlowRoulette *)((char *)animCursor + 4)) {
         if (animCursor->groups[0]) Sprite_AdvanceAnim(animCursor->groups[0]->sprite, lbl_806D9DF0);
     }
-    SpriteHandle_RecomputeCull(self->sprite);
-    fn_8023CDA8(self->child.payload);
+    SpriteHandle_RecomputeCull(self->sprite[0]);
+    SpritePairOwner_Tick(self->child.payload);
     if (self->stage <= 1) {
-        self->brightness -= lbl_806D9DF4;
-        if (self->brightness < lbl_806D9DB0) self->brightness = lbl_806D9DF8;
-    } else self->brightness = lbl_806D9DF8;
-    SetScreenBrightness(self->brightness);
-    fn_801B7EF8();
+        self->timeLeft -= lbl_806D9DF4;
+        if (self->timeLeft < lbl_806D9DB0) self->timeLeft = lbl_806D9DF8;
+    } else self->timeLeft = lbl_806D9DF8;
+    FlowTimer_Set(self->timeLeft);
+    FlowTimer_UpdateDigits();
     ItemDisplay_Update(ItemDisplay_GetOrCreate());
     return self->Decide();
 }
@@ -467,14 +468,14 @@ void clFlowRoulette::Draw() {
     int j;
 
     for (k = 0; k < 5; k++) {
-        if (this->groups[k]) fn_801A0004(this->groups[k]->sprite);
+        if (this->groups[k]) SpriteAnim_Draw(this->groups[k]->sprite);
     }
-    ctx = fn_801F8E58();
+    ctx = TextRenderer_GetInstance();
     for (i = 0; i < 3; i++) {
-        for (j = 0; j < 4; j++) fn_801F8A34(ctx, this->textures[i][j], 5);
+        for (j = 0; j < 4; j++) TextRenderer_Draw(ctx, this->textures[i][j], 5);
     }
-    fn_8023CD54(this->child.payload);
-    fn_8020AC34(ItemDisplay_GetOrCreate());
+    SpritePairOwner_Draw(this->child.payload);
+    ItemDisplay_Draw(ItemDisplay_GetOrCreate());
 }
 
 /* clFlowRoulette::Decide @ 0x801CB818: stop the reels one by one (button or
@@ -483,9 +484,9 @@ int clFlowRoulette::Decide() {
     clFlowRoulette *self = this;
     if(self->result!=-1) return self->result;
     if(self->intro<=15) return -1;
-    InputView *input=input_state();
+    InputState *input=input_state();
     unsigned char automatic=0;
-    if(self->brightness<=lbl_806D9DB0 && self->stage<2) automatic=1;
+    if(self->timeLeft<=lbl_806D9DB0 && self->stage<2) automatic=1;
     if(input->held==1 || automatic) {
         SetRumbleMode(0,1,1);
         ++self->stage;
@@ -493,7 +494,7 @@ int clFlowRoulette::Decide() {
             if(self->groups[4]) {
                 SpriteAnimParamBlock_Reload(self->groups[4],0x54);
                 self->groups[4]->sprite->layer=6;
-                fn_8019FF6C(self->groups[4]->sprite,0);
+                SpriteAnim_SetFlag(self->groups[4]->sprite,0);
             }
             self->stage=2;
         }
@@ -522,9 +523,9 @@ int clFlowRoulette::Decide() {
             self->textures[1][2]->color=0xFFFFFFFF;
             self->textures[1][3]->color=0xFFFFFFFF;
             SpriteAnimParamBlock_Reload(self->groups[3],0x45);
-            SpriteHandle_SetCornerAlpha(self->sprite,0);
+            SpriteHandle_SetCornerAlpha(self->sprite[0],0);
         } else if(self->countdown==0) {
-            fn_801699D8(0,0);
+            SetRumbleOutput(0,0);
             if(g_gameMode==0) self->result=37;
             else self->result=39;
         }
@@ -576,18 +577,18 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     }
     this->textures[slot][0]->color = 0xE0202000;
 
-    savedTime = fn_8019FED8(this->groups[slot]->sprite);
+    savedTime = SpriteAnim_GetTime(this->groups[slot]->sprite);
     sprite = this->groups[slot]->sprite;
-    Sprite_SetAnimTime(sprite, fn_8019FEBC(sprite));
+    Sprite_SetAnimTime(sprite, SpriteAnim_GetLength(sprite));
 
-    fn_8019FF8C(this->groups[slot]->sprite, 0x1ECD, &pos);
-    fn_801F93EC(this->textures[slot][0], pos.x, pos.y);
-    fn_8019FF8C(this->groups[slot]->sprite, 0x1ECF, &pos);
-    fn_801F93EC(this->textures[slot][1], pos.x, pos.y);
-    fn_8019FF8C(this->groups[slot]->sprite, 0x1ED1, &pos);
-    fn_801F93EC(this->textures[slot][2], pos.x, pos.y);
-    fn_8019FF8C(this->groups[slot]->sprite, 0x1ED3, &pos);
-    fn_801F93EC(this->textures[slot][3], pos.x, pos.y);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECD, &pos);
+    TexMgr_SetPos(this->textures[slot][0], pos.x, pos.y);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECF, &pos);
+    TexMgr_SetPos(this->textures[slot][1], pos.x, pos.y);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED1, &pos);
+    TexMgr_SetPos(this->textures[slot][2], pos.x, pos.y);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED3, &pos);
+    TexMgr_SetPos(this->textures[slot][3], pos.x, pos.y);
 
     Sprite_SetAnimTime(this->groups[slot]->sprite, savedTime);
     SpriteAnimParamBlock_SetAnimParamCached(this->groups[slot], 0x1ECF, 0x1ECD);

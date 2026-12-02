@@ -13,8 +13,8 @@ s32 fn_8028A598(s32 node, u8 n, u8* data) {
 }
 
 s32 fn_8028A618(s32 node, u8 n, u8* data) {
-    u8* count = fn_80285778();
-    JvsNode* nodes = fn_802857B8();
+    u8* count = Jvs_GetNodeCountPtr();
+    JvsNode* nodes = Jvs_GetNodes();
     JvsMgrNode* m;
     u32 used;
     u8* p;

@@ -1,4 +1,4 @@
-#include "game/types/arg_order.h"
+#include "game/types/PlayerData.h"
 /* clFlowKart owns its methods, lookup tables and compiler-generated RTTI.
  * Deferred generation requires definitions in reverse target-address order.
  * Mangled symbols retain the existing link names through extab_user_renames.
@@ -91,13 +91,10 @@ const int lbl_8039E9A0[3] = {
 static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
 
 #include "game/types/clFlowProcess.h"
-struct FKInput {
-    unsigned char opaque0[4], enabled, opaque5[0xF];
-    int delta, first, second;
-};
+#include "game/types/InputState.h"
 struct FKSprite {
     unsigned char data[0x30];
-    FKSprite ARGS_ORDER((int id, float x, float y, int flag), (int id, int flag, float x, float y));
+    FKSprite (int id, float x, float y, int flag);
     FKSprite(int, int, float, float, float, float, float, float);
 };
 struct FKResource {
@@ -122,7 +119,7 @@ public:
     int selection, result, state;
     unsigned char pending, pad11[3];
     int frame;
-    float brightness;
+    float timeLeft;
     FKScene* scene;
     FKModel* model;
     FKDriver* drivers[2];
@@ -137,10 +134,10 @@ public:
 };
 extern "C" {
 extern unsigned int g_characterId;
-extern FKInput* g_pInputState;
-extern unsigned char g_playerData[];
+extern InputState* g_pInputState;
+extern PlayerData g_playerData;
 extern int g_gameMode;
-extern signed char lbl_806D184C, lbl_806D184D;
+extern signed char g_flowHintFade, g_flowHintVariant;
 extern const float lbl_806DA130, lbl_806DA134, lbl_806DA138, lbl_806DA13C, lbl_806DA144, lbl_806DA14C, lbl_806DA154, lbl_806DA15C, lbl_806DA174, lbl_806DA178, lbl_806DA17C, lbl_806DA180, lbl_806DA184, lbl_806DA188, lbl_806DA18C, lbl_806DA120, lbl_806DA124, lbl_806DA128, lbl_806DA12C, lbl_806DA140, lbl_806DA148, lbl_806DA150, lbl_806DA158, lbl_806DA160, lbl_806DA164, lbl_806DA168, lbl_806DA16C, lbl_806DA170;
 void SetSyncTarget(int);
 unsigned char PreloadResource(int);
@@ -152,37 +149,37 @@ void PSMTXIdentity(float*);
 void PSMTXConcat(const float*, const float*, float*);
 void PSMTXRotRad(float*, int, float);
 unsigned char RenderObj_ItemStateMachine_Timed(FKDriver*, int, float, float);
-unsigned char SetScreenBrightness(float);
-unsigned char fn_801B8918(int);
+unsigned char FlowTimer_Set(float);
+unsigned char FlowGuide_Open(int);
 const char* GetTextureByIdAndLang(unsigned int, int);
 void TexMgr_SetTexture(FKTex*, const char*, ...);
-void fn_801F93EC(FKTex*, float, float);
+void TexMgr_SetPos(FKTex*, float, float);
 int isJapanese();
-int GetCoinMilage(const void*);
+int GetCoinMilage(PlayerData *);
 unsigned char InitRumbleController(unsigned char);
 void* GetInputManager();
 void InputMgr_GetPlayer(void*, int);
 void SetRumbleMode(int,int,int);
 void SetKartVariant(int);
-void fn_801B7C64();
+void PlayDecideSE();
 unsigned char IsCardValid();
 void Sprite_Destroy(FKSprite*, int);
 void Sprite_SetAnimParam(FKSprite*, short, short);
-void fn_8011FAB8(); void fn_801A1280();
+void SpriteHandle_DrawAllLayersThunk2(); void SprSlot_ClearAll();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
 void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
-void fn_801A1174(int,int,int,int,int); void fn_801A1128(float,float); void fn_801A0DF0();
-void* fn_801F8E58(); void fn_801F8A34(void*,void*,int); void fn_8011FAFC(void*,int); void fn_801A0004(void*);
-void RumbleUpdate(); void fn_801699D8(unsigned int,unsigned char);
-void fn_801B7CAC(); int fn_801B87D8(); int fn_801B8398(int);
+void SprSlot_Create(int,int,int,int,int); void SprSlot_SetPos(float,float); void SprSlot_Commit();
+void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void SpriteAnim_Draw(void*);
+void RumbleUpdate(); void SetRumbleOutput(unsigned int,unsigned char);
+void PlaySelectChangeSE(); int FlowGuide_Close(); int FlowCaption_Close(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 int Sprite_AdvanceAnim(FKSprite*,float);
-void fn_80169C44(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void fn_80120A08(int);
+void DestroyRumbleController(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
 }
-static inline FKInput* input() { return SINGLETON_INSTANCE(g_pInputState); }
+static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline int indexed_value(const int* table, unsigned int index) { return table[index]; }
 static inline void copy_position(FKVec* destination, const FKVec* source) { *destination = *source; }
-static inline void ApplyFlowInput(clFlowKart* self, FKInput* state) { self->selection += state->delta; }
+static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->selection += state->dir; }
 struct FKParams { int v[5]; };
 
 extern "C" {
@@ -215,7 +212,7 @@ clFlowKart::clFlowKart() {
     sprites[0] = 0;
     sprites[1] = 0;
     sprites[2] = 0;
-    brightness = initialScale;
+    timeLeft = initialScale;
     frame = 0;
     sprites[3] = 0;
     sprites[4] = 0;
@@ -244,16 +241,16 @@ clFlowKart::clFlowKart() {
     if (drivers[0]) RenderObj_ItemStateMachine_Timed(drivers[0], 0, lbl_806DA13C, lbl_806DA13C);
     if (drivers[1]) RenderObj_ItemStateMachine_Timed(drivers[1], 0, lbl_806DA13C, lbl_806DA13C);
     if (input()) {
-        FKInput* controller = input();
+        InputState* controller = input();
         controller->enabled = 1;
-        controller->first = 0;
-        controller->second = 0;
+        controller->held = 0;
+        controller->edge = 0;
     }
-    SetScreenBrightness(lbl_806DA144);
-    fn_801B8918(0x1ae2);
+    FlowTimer_Set(lbl_806DA144);
+    FlowGuide_Open(0x1ae2);
     texture = new FKTex;
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(lbl_8039E96C, g_characterId) + 0x95, -1));
-    fn_801F93EC(texture, lbl_806DA17C, lbl_806DA14C);
+    TexMgr_SetPos(texture, lbl_806DA17C, lbl_806DA14C);
     texture->scale = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
     resource.id = 0x1d5c;
     resource.width = lbl_806DA188;
@@ -263,7 +260,7 @@ clFlowKart::clFlowKart() {
     resource.y = lbl_806DA154;
     resource.z = lbl_806DA15C;
     character = g_characterId;
-    if (GetCoinMilage(g_playerData) < g_kartEnhancedUnlockThreshold[character]) {
+    if (GetCoinMilage(&g_playerData) < g_kartEnhancedUnlockThreshold[character]) {
         resource.parameters[0] = -256;
         resource.parameters[1] = -256;
         resource.parameters[2] = -256;
@@ -273,15 +270,15 @@ clFlowKart::clFlowKart() {
 }
 
 clFlowKart::~clFlowKart() {
-    fn_80169C44();
+    DestroyRumbleController();
     if (input() != 0) {
-        FKInput *state = input();
+        InputState *state = input();
 
         state->enabled = 0;
-        state->first = 0;
-        state->second = 0;
+        state->held = 0;
+        state->edge = 0;
     }
-    SetScreenBrightness(lbl_806DA144);
+    FlowTimer_Set(lbl_806DA144);
     Sprite_Destroy(sprites[0], 1);
     Sprite_Destroy(sprites[1], 1);
     Sprite_Destroy(sprites[2], 1);
@@ -295,7 +292,7 @@ clFlowKart::~clFlowKart() {
     if (texture != 0) {
         MemoryManager_TimedFree(texture);
     }
-    fn_80120A08(0x167F);
+    ReleaseResource(0x167F);
 }
 
 int clFlowKart::Update() {
@@ -315,12 +312,12 @@ int clFlowKart::Update() {
             sprites[2] = new FKSprite(0x9C, 1, lbl_806DA16C, lbl_806DA164,
                 lbl_806DA15C, lbl_806DA15C, lbl_806DA13C, lbl_806DA15C);
             UpdateDisplay(g_characterId);
-            SetScreenBrightness(brightness);
+            FlowTimer_Set(timeLeft);
         }
         if (frame > 30) {
-            fn_801699D8(0, 1);
-            lbl_806D184C = 1;
-            lbl_806D184D = 0;
+            SetRumbleOutput(0, 1);
+            g_flowHintFade = 1;
+            g_flowHintVariant = 0;
             pending = 1;
         }
         break;
@@ -333,15 +330,15 @@ int clFlowKart::Update() {
             if (selection < 0)
                 selection = 0;
             if (previous != selection)
-                fn_801B7CAC();
+                PlaySelectChangeSE();
             UpdateDisplay(g_characterId);
         }
         if (HandleConfirm() != -1) {
             frame = 0;
             pending = 1;
             KartMovement_ResetOnGoal(drivers[selection]);
-            fn_801B87D8();
-            lbl_806D184C = -1;
+            FlowGuide_Close();
+            g_flowHintFade = -1;
             Sprite_Destroy(sprites[1], 1);
             Sprite_Destroy(sprites[2], 1);
             sprites[1] = 0;
@@ -351,8 +348,8 @@ int clFlowKart::Update() {
     }
     case 2:
         if (frame == 50) {
-            fn_801B87D8();
-            fn_801B8398(0);
+            FlowGuide_Close();
+            FlowCaption_Close(0);
             KartDriver_Dtor(drivers[0], 1);
             KartDriver_Dtor(drivers[1], 1);
             Sprite_Destroy(sprites[0], 1);
@@ -371,7 +368,7 @@ int clFlowKart::Update() {
             sprites[4] = 0;
             sprites[5] = 0;
             pending = 1;
-            fn_801699D8(0, 0);
+            SetRumbleOutput(0, 0);
         }
         break;
     case 3:
@@ -401,8 +398,8 @@ int clFlowKart::Update() {
 }
 
 void clFlowKart::Draw() {
-    fn_8011FAB8();
-    fn_801A1280();
+    SpriteHandle_DrawAllLayersThunk2();
+    SprSlot_ClearAll();
     if (scene != 0) {
         SetCourseScene3D(scene);
         if ((unsigned char)scene->Begin()) {
@@ -416,58 +413,58 @@ void clFlowKart::Draw() {
         SetCourseScene3D(0);
     }
     if (state == 0 || state == 1 || state == 2) {
-        fn_801A1174(0x16ad, 4, 0, 0, 0);
-        fn_801A1128(lbl_806DA148, lbl_806DA14C);
-        fn_801A0DF0();
-        fn_801A1174(clFlowKart_Init_data_8049BBA8[g_characterId], 4, 0, 0, 0);
-        fn_801A1128(lbl_806DA150, lbl_806DA154);
-        fn_801A0DF0();
-        fn_801F8A34(fn_801F8E58(), texture, 5);
+        SprSlot_Create(0x16ad, 4, 0, 0, 0);
+        SprSlot_SetPos(lbl_806DA148, lbl_806DA14C);
+        SprSlot_Commit();
+        SprSlot_Create(clFlowKart_Init_data_8049BBA8[g_characterId], 4, 0, 0, 0);
+        SprSlot_SetPos(lbl_806DA150, lbl_806DA154);
+        SprSlot_Commit();
+        TextRenderer_Draw(TextRenderer_GetInstance(), texture, 5);
         if (selection == 1) {
-            fn_8011FAFC(&resource, 5);
+            SpriteHandle_DrawOnce(&resource, 5);
         }
     }
-    if (sprites[0] != 0) fn_801A0004(sprites[0]);
+    if (sprites[0] != 0) SpriteAnim_Draw(sprites[0]);
     if (selection == 0) {
-        if (sprites[2] != 0) fn_801A0004(sprites[2]);
+        if (sprites[2] != 0) SpriteAnim_Draw(sprites[2]);
     } else {
-        if (sprites[1] != 0) fn_801A0004(sprites[1]);
+        if (sprites[1] != 0) SpriteAnim_Draw(sprites[1]);
     }
-    if (sprites[3] != 0) fn_801A0004(sprites[3]);
-    if (sprites[4] != 0) fn_801A0004(sprites[4]);
-    if (sprites[5] != 0) fn_801A0004(sprites[5]);
+    if (sprites[3] != 0) SpriteAnim_Draw(sprites[3]);
+    if (sprites[4] != 0) SpriteAnim_Draw(sprites[4]);
+    if (sprites[5] != 0) SpriteAnim_Draw(sprites[5]);
 }
 
 int clFlowKart::HandleConfirm() {
     char *input;
-    unsigned char *pd;
+    PlayerData *pd;
     unsigned char flag;
 
     if (result != -1) {
         return result;
     }
-    brightness -= lbl_806DA140;
+    timeLeft -= lbl_806DA140;
     InputMgr_GetPlayer(GetInputManager(), 0);
     input = (char*)SINGLETON_INSTANCE(g_pInputState);
-    if (*(int *)(input + 0x18) == 1 || brightness < lbl_806DA13C) {
+    if (*(int *)(input + 0x18) == 1 || timeLeft < lbl_806DA13C) {
         SetRumbleMode(0, 1, 1);
         if (selection == 0) {
             SetKartVariant(0);
         } else {
             int chara = g_characterId;
-            if (GetCoinMilage(g_playerData) >= g_kartEnhancedUnlockThreshold[chara]) {
+            if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[chara]) {
                 SetKartVariant(3);
             } else {
                 SetKartVariant(2);
             }
         }
-        pd = g_playerData;
+        pd = &g_playerData;
         flag = 0;
         if (g_gameMode != 2) {
-            if (pd[0x19F] == 0) {
+            if (pd->volumeFlag == 0) {
                 flag = 1;
             }
-            if (pd[0x19D] == 1) {
+            if (pd->camera == 1) {
                 flag = 1;
             }
         } else {
@@ -482,10 +479,10 @@ int clFlowKart::HandleConfirm() {
         } else {
             result = 0x13;
         }
-        brightness = lbl_806DA144;
-        fn_801B7C64();
+        timeLeft = lbl_806DA144;
+        PlayDecideSE();
     }
-    SetScreenBrightness(brightness);
+    FlowTimer_Set(timeLeft);
     return result;
 }
 
@@ -496,16 +493,16 @@ void clFlowKart::UpdateDisplay(int kart) {
     int level = 0;
     FKParams params;
     if (selection >= 1) {
-        if (GetCoinMilage(g_playerData) >= lbl_8039E904[kart]) level = 1;
-        if (GetCoinMilage(g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) level = 2;
+        if (GetCoinMilage(&g_playerData) >= lbl_8039E904[kart]) level = 1;
+        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) level = 2;
         if (!IsCardValid()) level = 1;
     }
     Sprite_Destroy(sprites[3], 1);
     Sprite_Destroy(sprites[4], 1);
     Sprite_Destroy(sprites[5], 1);
-    sprites[3] = new FKSprite ARGS_ORDER((0x16B, lbl_806DA120, lbl_806DA124, 1), (0x16B, 1, lbl_806DA120, lbl_806DA124));
-    sprites[4] = new FKSprite ARGS_ORDER((0x16B, lbl_806DA120, lbl_806DA128, 1), (0x16B, 1, lbl_806DA120, lbl_806DA128));
-    sprites[5] = new FKSprite ARGS_ORDER((0x16B, lbl_806DA120, lbl_806DA12C, 1), (0x16B, 1, lbl_806DA120, lbl_806DA12C));
+    sprites[3] = new FKSprite (0x16B, lbl_806DA120, lbl_806DA124, 1);
+    sprites[4] = new FKSprite (0x16B, lbl_806DA120, lbl_806DA128, 1);
+    sprites[5] = new FKSprite (0x16B, lbl_806DA120, lbl_806DA12C, 1);
     {
     int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
     for (int a = 0; a < 5 - clFlowKart_UpdateDisplay_data_8049BB30[level][kart][0]; a++) Sprite_SetAnimParam(sprites[3], arr[a], -1);

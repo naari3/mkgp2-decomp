@@ -25,9 +25,9 @@ extern unsigned int jumptable_803F98F4[];
 
 /* --- asm function bodies (.text order = fn address order) --- */
 #pragma use_lmw_stmw on
-void TornadoEffect_ApplyItemVisual_Compact(void *e, int item, int flag)
+void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
 {
-    int prev = TE_S32(e, 0x14C);
+    int prev = e->primaryItem;
     int eq = item == prev;
     unsigned char same = eq != 0;
     int r;
@@ -36,16 +36,16 @@ void TornadoEffect_ApplyItemVisual_Compact(void *e, int item, int flag)
     if (prev != -1) {
         TornadoEffect_ApplyItemVisual_Primary(e, prev, eq);
     }
-    TE_S32(e, 0x14C) = item;
+    e->primaryItem = item;
     r = 0;
     r2 = 0;
     switch (item) {
     case 0x19:
         if (!same) {
-            TE_S32(e, 0xD4) = 2;
-            TE_F(e, 0xE0) = lbl_806D2914;
-            TE_F(e, 0xE4) = lbl_806D2914;
-            TE_F(e, 0xE8) = lbl_806D2914;
+            e->scaleMode = 2;
+            e->targetScale.x = lbl_806D2914;
+            e->targetScale.y = lbl_806D2914;
+            e->targetScale.z = lbl_806D2914;
         }
         break;
     case 0x1B:

@@ -145,18 +145,18 @@ extern float lbl_806D18C8;
 extern float lbl_803BD0F0[];
 extern const float lbl_806DA30C;
 
-extern void *SteerBounce_vtable_804E4834[];
-extern void *SteerJump_vtable_804E4884[];
-extern void *SteerTurn_vtable_804E48AC[];
-extern void *SteerHold_vtable_804E48D4[];
-extern void *SteerSquash_vtable_804E48FC[];
-extern void *SteerSpinOut_vtable_804E4924[];
-extern void *SteerHop_vtable_804E494C[];
-extern void *SteerFlip_vtable_804E4974[];
-extern void *SteerRollA_vtable_804E499C[];
-extern void *SteerRollB_vtable_804E49C4[];
-extern void *SteerNone_vtable_804E49EC[];
-extern void *SteerBase_vtable_804E4A08[];
+extern void *__vt__14clEnemyHitJump[];
+extern void *__vt__17clEnemyHitTornado[];
+extern void *__vt__14clEnemyHitSlip[];
+extern void *__vt__13clEnemyHitAir[];
+extern void *__vt__15clEnemyHitPress[];
+extern void *__vt__16clEnemyHitGaraga[];
+extern void *__vt__17clEnemyHitFuttobi[];
+extern void *__vt__15clEnemyHitLarge[];
+extern void *__vt__16clEnemyHitMedium[];
+extern void *__vt__15clEnemyHitSmall[];
+extern void *__vt__16clEnemyHitNormal[];
+extern void *__vt__26clEnemyHitPostureInterface[];
 
 typedef struct Vec3f {
     float x, y, z;
@@ -354,7 +354,7 @@ Mtx44f *fn_801DF3A8(SteeringMgr *self) {
 
 /* --- steering actions --- */
 
-void fn_801E08A0(SteerAction *self) {
+void Update__14clEnemyHitJumpFv(SteerAction *self) {
     float s = sin(Mul2((float)(20 - self->timer) / 20.0f, 3.1415927f));
     /* fakematch: the copy into y gives the product its own FPR.
      * Natural code: s *= 5.0f; self->trans.SetTrans(0.0f, s, 0.0f); */
@@ -363,19 +363,19 @@ void fn_801E08A0(SteerAction *self) {
     self->trans.SetTrans(0.0f, y, 0.0f);
 }
 
-int fn_801E091C(SteerAction *self) { return 0; }
-int fn_801E0924(SteerAction *self) { return 0; }
+int IsDone__14clEnemyHitJumpFv(SteerAction *self) { return 0; }
+int IsBlocking__14clEnemyHitJumpFv(SteerAction *self) { return 0; }
 
-int fn_801E092C(SteerAction *self) {
+int Start__14clEnemyHitJumpFi(SteerAction *self) {
     self->timer = 20;
     return 20;
 }
 
-SteerAction *fn_801E093C(SteerAction *self, short flag) {
+SteerAction *__dt__14clEnemyHitJumpFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerBounce_vtable_804E4834);
+        SET_VT(self, __vt__14clEnemyHitJump);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -384,7 +384,7 @@ SteerAction *fn_801E093C(SteerAction *self, short flag) {
     return self;
 }
 
-void fn_801E0998(SteerAction *self) {
+void Update__17clEnemyHitTornadoFv(SteerAction *self) {
     int e = 120 - self->timer;
     if (self->phase == 0) {
         float sn;
@@ -438,20 +438,20 @@ void fn_801E0998(SteerAction *self) {
     }
 }
 
-int fn_801E0B8C(SteerAction *self) { return 0; }
-int fn_801E0B94(SteerAction *self) { return 1; }
+int IsDone__17clEnemyHitTornadoFv(SteerAction *self) { return 0; }
+int IsBlocking__17clEnemyHitTornadoFv(SteerAction *self) { return 1; }
 
-int fn_801E0B9C(SteerAction *self) {
+int Start__17clEnemyHitTornadoFi(SteerAction *self) {
     self->timer = 120;
     self->phase = 0;
     return 120;
 }
 
-SteerAction *fn_801E0BB4(SteerAction *self, short flag) {
+SteerAction *__dt__17clEnemyHitTornadoFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerJump_vtable_804E4884);
+        SET_VT(self, __vt__17clEnemyHitTornado);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -460,26 +460,26 @@ SteerAction *fn_801E0BB4(SteerAction *self, short flag) {
     return self;
 }
 
-int fn_801E0FBC(SteerAction *self) { return 1; }
-int fn_801E0FC4(SteerAction *self) { return 0; }
+int IsDone__14clEnemyHitSlipFv(SteerAction *self) { return 1; }
+int IsBlocking__14clEnemyHitSlipFv(SteerAction *self) { return 0; }
 
-int fn_801E0FCC(SteerAction *self) {
+int Start__14clEnemyHitSlipFi(SteerAction *self) {
     self->timer = 60;
     return 60;
 }
 
-void fn_801E0C10(SteerAction *self) {
+void Update__14clEnemyHitSlipFv(SteerAction *self) {
     Mtx44f m;
     m.RotY((1.0f / 60.0f) * (lbl_806D18E0 * (float)(60 - self->timer)));
     m.Mul(self->rot);
     self->rot = m;
 }
 
-SteerAction *fn_801E0FDC(SteerAction *self, short flag) {
+SteerAction *__dt__14clEnemyHitSlipFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerTurn_vtable_804E48AC);
+        SET_VT(self, __vt__14clEnemyHitSlip);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -488,20 +488,20 @@ SteerAction *fn_801E0FDC(SteerAction *self, short flag) {
     return self;
 }
 
-void fn_801E1038(SteerAction *self) {}
-int fn_801E103C(SteerAction *self) { return 0; }
-int fn_801E1044(SteerAction *self) { return 1; }
+void Update__13clEnemyHitAirFv(SteerAction *self) {}
+int IsDone__13clEnemyHitAirFv(SteerAction *self) { return 0; }
+int IsBlocking__13clEnemyHitAirFv(SteerAction *self) { return 1; }
 
-int fn_801E104C(SteerAction *self) {
+int Start__13clEnemyHitAirFi(SteerAction *self) {
     self->timer = 60000;
     return 60000;
 }
 
-SteerAction *fn_801E1060(SteerAction *self, short flag) {
+SteerAction *__dt__13clEnemyHitAirFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerHold_vtable_804E48D4);
+        SET_VT(self, __vt__13clEnemyHitAir);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -516,7 +516,7 @@ static inline float Lerp(float a, float b, float t) {
     return t;
 }
 
-void fn_801E10BC(SteerAction *self) {
+void Update__15clEnemyHitPressFv(SteerAction *self) {
     int e = 30 - self->timer;
     if (e < 30) {
         self->rot.m[1][1] = Lerp(0.2f, 1.0f, (1.0f / 30.0f) * (float)(30 - e));
@@ -530,19 +530,19 @@ void fn_801E10BC(SteerAction *self) {
     }
 }
 
-int fn_801E123C(SteerAction *self) { return 0; }
-int fn_801E1244(SteerAction *self) { return 1; }
+int IsDone__15clEnemyHitPressFv(SteerAction *self) { return 0; }
+int IsBlocking__15clEnemyHitPressFv(SteerAction *self) { return 1; }
 
-int fn_801E124C(SteerAction *self) {
+int Start__15clEnemyHitPressFi(SteerAction *self) {
     self->timer = 30;
     return 30;
 }
 
-SteerAction *fn_801E125C(SteerAction *self, short flag) {
+SteerAction *__dt__15clEnemyHitPressFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerSquash_vtable_804E48FC);
+        SET_VT(self, __vt__15clEnemyHitPress);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -551,7 +551,7 @@ SteerAction *fn_801E125C(SteerAction *self, short flag) {
     return self;
 }
 
-void fn_801E12B8(SteerAction *self) {
+void Update__16clEnemyHitGaragaFv(SteerAction *self) {
     float k = lbl_806D18DC;
     int d = fn_801DB8A4(fn_801DB8F0(), self->arg);
     int e = d - self->timer;
@@ -590,20 +590,20 @@ void fn_801E12B8(SteerAction *self) {
     self->trans.m[3][2] = 0.0f;
 }
 
-int fn_801E17B8(SteerAction *self) { return 0; }
-int fn_801E17C0(SteerAction *self) { return 1; }
+int IsDone__16clEnemyHitGaragaFv(SteerAction *self) { return 0; }
+int IsBlocking__16clEnemyHitGaragaFv(SteerAction *self) { return 1; }
 
-int fn_801E17C8(SteerAction *self, int item) {
+int Start__16clEnemyHitGaragaFi(SteerAction *self, int item) {
     self->arg = item;
     self->timer = fn_801DB8A4(fn_801DB8F0(), item);
     return self->timer;
 }
 
-SteerAction *fn_801E1814(SteerAction *self, short flag) {
+SteerAction *__dt__16clEnemyHitGaragaFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerSpinOut_vtable_804E4924);
+        SET_VT(self, __vt__16clEnemyHitGaraga);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -612,7 +612,7 @@ SteerAction *fn_801E1814(SteerAction *self, short flag) {
     return self;
 }
 
-void fn_801E1870(SteerAction *self) {
+void Update__17clEnemyHitFuttobiFv(SteerAction *self) {
     Mtx44f m;
     float angle;
     float f;
@@ -629,19 +629,19 @@ void fn_801E1870(SteerAction *self) {
     }
 }
 
-int fn_801E1C54(SteerAction *self) { return 0; }
-int fn_801E1C5C(SteerAction *self) { return 1; }
+int IsDone__17clEnemyHitFuttobiFv(SteerAction *self) { return 0; }
+int IsBlocking__17clEnemyHitFuttobiFv(SteerAction *self) { return 1; }
 
-int fn_801E1C64(SteerAction *self) {
+int Start__17clEnemyHitFuttobiFi(SteerAction *self) {
     self->timer = 60;
     return 60;
 }
 
-SteerAction *fn_801E1C74(SteerAction *self, short flag) {
+SteerAction *__dt__17clEnemyHitFuttobiFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerHop_vtable_804E494C);
+        SET_VT(self, __vt__17clEnemyHitFuttobi);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -650,7 +650,7 @@ SteerAction *fn_801E1C74(SteerAction *self, short flag) {
     return self;
 }
 
-void fn_801E1CD0(SteerAction *self) {
+void Update__15clEnemyHitLargeFv(SteerAction *self) {
     Mtx44f m;
     float ang = lbl_806D18D0 * ((float)(90 - self->timer) / 90.0f);
     m.RotX(ang);
@@ -679,19 +679,19 @@ void fn_801E1CD0(SteerAction *self) {
     }
 }
 
-int fn_801E210C(SteerAction *self) { return 0; }
-int fn_801E2114(SteerAction *self) { return 0; }
+int IsDone__15clEnemyHitLargeFv(SteerAction *self) { return 0; }
+int IsBlocking__15clEnemyHitLargeFv(SteerAction *self) { return 0; }
 
-int fn_801E211C(SteerAction *self) {
+int Start__15clEnemyHitLargeFi(SteerAction *self) {
     self->timer = 90;
     return 90;
 }
 
-SteerAction *fn_801E212C(SteerAction *self, short flag) {
+SteerAction *__dt__15clEnemyHitLargeFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerFlip_vtable_804E4974);
+        SET_VT(self, __vt__15clEnemyHitLarge);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -700,7 +700,7 @@ SteerAction *fn_801E212C(SteerAction *self, short flag) {
     return self;
 }
 
-void fn_801E2188(SteerAction *self) {
+void Update__16clEnemyHitMediumFv(SteerAction *self) {
     Mtx44f m;
     float ang = lbl_806D18CC * ((float)(60 - self->timer) / 60.0f);
     m.RotX(ang);
@@ -729,19 +729,19 @@ void fn_801E2188(SteerAction *self) {
     }
 }
 
-int fn_801E25C4(SteerAction *self) { return 0; }
-int fn_801E25CC(SteerAction *self) { return 0; }
+int IsDone__16clEnemyHitMediumFv(SteerAction *self) { return 0; }
+int IsBlocking__16clEnemyHitMediumFv(SteerAction *self) { return 0; }
 
-int fn_801E25D4(SteerAction *self) {
+int Start__16clEnemyHitMediumFi(SteerAction *self) {
     self->timer = 60;
     return 60;
 }
 
-SteerAction *fn_801E25E4(SteerAction *self, short flag) {
+SteerAction *__dt__16clEnemyHitMediumFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerRollA_vtable_804E499C);
+        SET_VT(self, __vt__16clEnemyHitMedium);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -750,7 +750,7 @@ SteerAction *fn_801E25E4(SteerAction *self, short flag) {
     return self;
 }
 
-void fn_801E2640(SteerAction *self) {
+void Update__15clEnemyHitSmallFv(SteerAction *self) {
     Mtx44f m;
     float x = (float)(30 - self->timer);
     float f;
@@ -787,19 +787,19 @@ void fn_801E2640(SteerAction *self) {
     }
 }
 
-int fn_801E2A94(SteerAction *self) { return 0; }
-int fn_801E2A9C(SteerAction *self) { return 0; }
+int IsDone__15clEnemyHitSmallFv(SteerAction *self) { return 0; }
+int IsBlocking__15clEnemyHitSmallFv(SteerAction *self) { return 0; }
 
-int fn_801E2AA4(SteerAction *self) {
+int Start__15clEnemyHitSmallFi(SteerAction *self) {
     self->timer = 30;
     return 30;
 }
 
-SteerAction *fn_801E2AB4(SteerAction *self, short flag) {
+SteerAction *__dt__15clEnemyHitSmallFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerRollB_vtable_804E49C4);
+        SET_VT(self, __vt__15clEnemyHitSmall);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -808,16 +808,16 @@ SteerAction *fn_801E2AB4(SteerAction *self, short flag) {
     return self;
 }
 
-void fn_801E2B10(SteerAction *self) {}
-int fn_801E2B14(SteerAction *self) { return 0; }
-int fn_801E2B1C(SteerAction *self) { return 0; }
-int fn_801E2B24(SteerAction *self) { return 0; }
+void Update__16clEnemyHitNormalFv(SteerAction *self) {}
+int IsDone__16clEnemyHitNormalFv(SteerAction *self) { return 0; }
+int IsBlocking__16clEnemyHitNormalFv(SteerAction *self) { return 0; }
+int Start__16clEnemyHitNormalFi(SteerAction *self) { return 0; }
 
-SteerAction *fn_801E2B2C(SteerAction *self, short flag) {
+SteerAction *__dt__16clEnemyHitNormalFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerNone_vtable_804E49EC);
+        SET_VT(self, __vt__16clEnemyHitNormal);
         if (self) {
-            SET_VT(self, SteerBase_vtable_804E4A08);
+            SET_VT(self, __vt__26clEnemyHitPostureInterface);
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -826,9 +826,9 @@ SteerAction *fn_801E2B2C(SteerAction *self, short flag) {
     return self;
 }
 
-SteerAction *fn_801E2B88(SteerAction *self, short flag) {
+SteerAction *__dt__26clEnemyHitPostureInterfaceFv(SteerAction *self, short flag) {
     if (self) {
-        SET_VT(self, SteerBase_vtable_804E4A08);
+        SET_VT(self, __vt__26clEnemyHitPostureInterface);
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }

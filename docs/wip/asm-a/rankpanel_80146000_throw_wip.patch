@@ -1,9 +1,9 @@
-diff --git a/src/game/RankPanel_80144430.cpp b/src/game/RankPanel_80144430.cpp
+diff --git a/src/game/clCSPartsTARanking.cpp b/src/game/clCSPartsTARanking.cpp
 index 5179d40..507edf8 100644
---- a/src/game/RankPanel_80144430.cpp
-+++ b/src/game/RankPanel_80144430.cpp
+--- a/src/game/clCSPartsTARanking.cpp
++++ b/src/game/clCSPartsTARanking.cpp
 @@ -177,13 +177,13 @@ extern void ResCtrl_Init();
- void fn_8011FAFC(struct ResCtrl *ctrl, int layer);
+ void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
  extern const float lbl_806D7B4C;
  extern void dtor_80082960();
 -extern void FUN_8003b120();
@@ -20,15 +20,15 @@ index 5179d40..507edf8 100644
 +unsigned long strlen(const char *s);
 +extern const char lbl_80361E40[];
 +extern const char lbl_80361E60[];
- extern unsigned int lbl_803F5700[];
- extern unsigned int lbl_803F5710[];
- extern unsigned int lbl_8048EF68[];
-@@ -203,8 +203,8 @@ SpriteHolder *dtor_80145DB0(SpriteHolder *self, short flag);
- void fn_80145E14(struct PanelIcon *self);
+ extern unsigned int __vt__Q23std11logic_error[];
+ extern unsigned int __vt__Q23std9exception[];
+ extern unsigned int __vt__Q23std12out_of_range[];
+@@ -203,8 +203,8 @@ SpriteHolder *__dt__Q210nsMenuUtil10clMenuNodeFv(SpriteHolder *self, short flag);
+ void Draw__Q210nsMenuUtil12clSpriteNodeFv(struct PanelIcon *self);
  struct SpriteBoxPtr *dtor_80145F04(struct SpriteBoxPtr *self, short flag) throw();
  VecHolder *dtor_80145F9C(VecHolder *self, short flag);
 -asm struct PanelEntry **fn_80146000(struct EntryVec *v, int id);
- struct ExcObj *fn_801460D0(struct ExcObj *self, short flag);
+ struct ExcObj *__dt__Q23std12out_of_rangeFv(struct ExcObj *self, short flag);
 +struct PanelEntry **fn_80146000(struct EntryVec *v, unsigned long id);
  
  #pragma section R ".extab_user"
@@ -37,7 +37,7 @@ index 5179d40..507edf8 100644
  
  
  
--__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; void *f8; unsigned int f9; unsigned int f10; void *f11; } extab_fn_80146000 = { 0x20080000, 0x0000005C, 0x00050024, 0x00000080, 0x00000018, 0x00000000, 0x0780001C, 0x00000000, (void *)&dtor_80038E30, 0x8680001D, 0x00000000, (void *)&dtor_80038DD4 };
+-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; void *f8; unsigned int f9; unsigned int f10; void *f11; } extab_fn_80146000 = { 0x20080000, 0x0000005C, 0x00050024, 0x00000080, 0x00000018, 0x00000000, 0x0780001C, 0x00000000, (void *)&dtor_80038E30, 0x8680001D, 0x00000000, (void *)&__dt__Q23std9exceptionFv };
  
  
  #pragma section R ".extabindex_user"
@@ -69,12 +69,12 @@ index 5179d40..507edf8 100644
 -    lwz r0, 0x4(r3)
 -    cmplw r31, r0
 -    blt fn_80146000_L_801460A4
--    lis r3, lbl_803F5710@ha
+-    lis r3, __vt__Q23std9exception@ha
 -    addi r29, r1, 0x8
--    addi r0, r3, lbl_803F5710@l
--    lis r4, lbl_803F5700@ha
+-    addi r0, r3, __vt__Q23std9exception@l
+-    lis r4, __vt__Q23std11logic_error@ha
 -    stw r0, 0x8(r1)
--    addi r0, r4, lbl_803F5700@l
+-    addi r0, r4, __vt__Q23std11logic_error@l
 -    lis r3, lbl_80361E40@ha
 -    addi r28, r29, 0x4
 -    stw r0, 0x8(r1)
@@ -89,12 +89,12 @@ index 5179d40..507edf8 100644
 -    lwz r3, 0x0(r28)
 -    addi r4, r4, lbl_80361E40@l
 -    bl strcpy
--    lis r4, lbl_8048EF68@ha
+-    lis r4, __vt__Q23std12out_of_range@ha
 -    lis r3, lbl_80361E60@ha
--    addi r0, r4, lbl_8048EF68@l
--    lis r4, fn_801460D0@ha
+-    addi r0, r4, __vt__Q23std12out_of_range@l
+-    lis r4, __dt__Q23std12out_of_rangeFv@ha
 -    stw r0, 0x8(r1)
--    addi r5, r4, fn_801460D0@l
+-    addi r5, r4, __dt__Q23std12out_of_rangeFv@l
 -    addi r3, r3, lbl_80361E60@l
 -    mr r4, r29
 -    bl __throw
@@ -144,7 +144,7 @@ index 5179d40..507edf8 100644
 +{
 +    if (id >= v->size) {
 +        AtOutOfRange e(lbl_80361E40);
-+        __throw(lbl_80361E60, &e, (void *)fn_801460D0);
++        __throw(lbl_80361E60, &e, (void *)__dt__Q23std12out_of_rangeFv);
 +    }
 +    return (PanelEntry **)&v->data[id];
  }
@@ -157,14 +157,14 @@ index 43fadb5..5cce833 100644
 @@ -5436,7 +5436,12 @@
      "__dt__7ResCtrlFv": "dtor_80082960",
      "__ct__5TweenFv": "fn_801458A4",
-     "__vt__9PanelItem": "lbl_8048EF34",
--    "__vt__9PanelIcon": "lbl_8048EF20"
-+    "__vt__9PanelIcon": "lbl_8048EF20",
-+    "__vt__11AtException": "lbl_803F5710",
-+    "__vt__12AtLogicError": "lbl_803F5700",
-+    "__vt__12AtOutOfRange": "lbl_8048EF68",
+     "__vt__9PanelItem": "__vt__Q210nsMenuUtil10clMenuNode",
+-    "__vt__9PanelIcon": "__vt__Q210nsMenuUtil12clSpriteNode"
++    "__vt__9PanelIcon": "__vt__Q210nsMenuUtil12clSpriteNode",
++    "__vt__11AtException": "__vt__Q23std9exception",
++    "__vt__12AtLogicError": "__vt__Q23std11logic_error",
++    "__vt__12AtOutOfRange": "__vt__Q23std12out_of_range",
 +    "__dt__11AtExcStrRefFv": "dtor_80038E30",
-+    "__dt__11AtExceptionFv": "dtor_80038DD4"
++    "__dt__11AtExceptionFv": "__dt__Q23std9exceptionFv"
    },
-   "src/game/RankPanelBase_801461B0.cpp": {
+   "src/game/clCSPartsWindowArrow.cpp": {
      "extab_fn_801461B0": "@etb_8000DE6C",

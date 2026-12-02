@@ -25,7 +25,7 @@
 | fn | TU | % | base lines | best lines | objdiff % | lever | variant |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `fn_8028C1B8` | triforce/amnet_nm3 | 98.37 | 164 | 162 | 98.37 -> 97.85 | narrow-cast-toggle | [SendPacket] add (int) cast to narrow assignment 0 (id) |
-| `fn_80283154` | triforce/jvsio | 97.93 | 366 | 364 | 97.93 -> 97.45 | narrow-cast-toggle | add (int) cast to narrow assignment 0 (c) |
+| `JvsRx_DecodeReplies` | triforce/jvsio | 97.93 | 366 | 364 | 97.93 -> 97.45 | narrow-cast-toggle | add (int) cast to narrow assignment 0 (c) |
 
 ## Levers not automated here
 
@@ -34,7 +34,7 @@
 | inline-asm r2/r13 fixed offsets -> symbol refs | - | auto (nothing left) | 71b5ffd4 | grep: no game TU has a numeric r2/r13 displacement in inline asm any more (only TRK, already matching) |
 | split the pool at `addi rX, anchor, N` | anchor-addi-object-boundary | semi (detect only) | §40 | `leversweep.py detect` lists the functions and offsets; the split edits the pool source and symbols.txt |
 | rolled-loop + opt_unroll_instr_count | loop-unroll-budget | semi | 833c85a | pragma half is automatic (pragmasweep --set extended sweeps opt_unroll_instr_count 8/16/32); rolling a hand-unrolled loop back needs the loop count and the induction step, which differ per site |
-| base vtable store in the ctor body | base-init-in-body | semi | §36 | needs the base class vtable symbol and a ctor that has address locals; trigger (prologue lis/addi swap) is cheap but there were 2 C++ ctors near misses with that shape, done by hand |
+| base __vt__9clCGameKP store in the ctor body | base-init-in-body | semi | §36 | needs the base class __vt__9clCGameKP symbol and a ctor that has address locals; trigger (prologue lis/addi swap) is cheap but there were 2 C++ ctors near misses with that shape, done by hand |
 | avoid IRO CSE temps | - | semi | 3cc4b0e | the rewrite (read through a cast pointer / hoist before) is a fakematch-flavoured choice per site; shapesweep hoist covers the hoist half, the trigger needs a mwtrace TEMPNEW trace |
 | pool-owner TU merges | merge-pool-owner | semi | 7653d99 | pool_audit.py finds them; the merge edits splits.txt/configure.py/symbols and has to respect claims |
 | TU merges (correct structure) | merge-pool-owner | manual | 5d5f466b | tu_audit.py proposes; each merge is a splits/configure/extab job checked against main.dol |

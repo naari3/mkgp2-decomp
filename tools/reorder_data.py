@@ -4,7 +4,7 @@
 Why: GC/2.6 and older emit a TU's class data (vtables, base lists, RTTI
 records, the type names) in the order their class actions come off a stack,
 which for some original TUs is the reverse of what the target shows (e.g.
-game/fn_801F0CBC.cpp: clEzMenu's base list and table come before
+game/clEzMenu.cpp: clEzMenu's base list and table come before
 clIntCounter's in the target, after them in every arrangement our compilers
 give; docs/notes/rtti_classes.md, "clIntCounter"). This tool only moves whole
 objects inside one section; the bytes of each object are the compiler's.
@@ -20,7 +20,7 @@ template base's name, as in the target).
 The order is declared per TU and section in tools/data_order.json:
 
   {
-    "src/game/fn_801F0CBC.cpp": {
+    "src/game/clEzMenu.cpp": {
       ".data": ["data_804E5248_data_804E5248", "Menu801F_vtable_804E5254", ...]
     }
   }

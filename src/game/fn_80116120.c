@@ -8,8 +8,8 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Matrix4_Identity(float *m);
 extern void Mtx44_Scale_PerAxis(float *m, float *src, float x, float y, float z);
-extern void Matrix4_PreMultiplyRotX(float *m, float *src, float a);
-extern void Matrix4_PreMultiplyRotY(float *m, float *src, float a);
+extern void Matrix4_PreMultiplyRotX(float a, float *m, float *src);
+extern void Matrix4_PreMultiplyRotY(float a, float *m, float *src);
 extern void Mtx44_Translate(float *m, float *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
 
@@ -74,9 +74,9 @@ void fn_80116120(ItemObject *self, BounceItemWork *sub)
     Item_DecayVelocityScalar(self, 2.0f);
     Matrix4_Identity(m);
     Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
-    Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
+    Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
     Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.groundY, 1.0f - sub->u14.groundY, 1.0f + sub->u14.groundY);
-    Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
+    Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     tpos = self->position;
     Mtx44_Translate(m, m, &tpos);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);

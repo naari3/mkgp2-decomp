@@ -2,7 +2,7 @@
  * TripleBladeRing_Update (0x800B4094 size:0xD0) - matched 100%
  *
  * Per-frame update. First-frame init: spawns the two child draw-effect
- * actors from factory fn_800AF4F8, binds sub-effect resources 0x90/0x91,
+ * actors from factory DrawEffect_NoopUpdate, binds sub-effect resources 0x90/0x91,
  * clears their +0x28 flags, seeds phase0 and installs
  * TripleBladeRing_DrawCb as the draw callback. On termination flag:
  * frees both children then self.
@@ -19,15 +19,15 @@
 extern void *DrawEffect_SpawnDirect(void *factory);
 extern void DrawEffect_Free(void *p);
 extern void VfxSlot_BindResource(void *slot, int id);
-extern void fn_800AF4F8(void); /* draw-effect factory descriptor */
+extern void DrawEffect_NoopUpdate(void); /* draw-effect factory descriptor */
 
 extern const float lbl_806D5034;
 
 void TripleBladeRing_Update(TripleBladeRing *self)
 {
     if (self->initFlag == 0) {
-        self->slotA = DrawEffect_SpawnDirect((void *)fn_800AF4F8);
-        self->slotB = DrawEffect_SpawnDirect((void *)fn_800AF4F8);
+        self->slotA = DrawEffect_SpawnDirect((void *)DrawEffect_NoopUpdate);
+        self->slotB = DrawEffect_SpawnDirect((void *)DrawEffect_NoopUpdate);
         VfxSlot_BindResource(self->slotA->bindSlot, 0x90);
         VfxSlot_BindResource(self->slotB->bindSlot, 0x91);
         self->slotA->flag28 = 0;

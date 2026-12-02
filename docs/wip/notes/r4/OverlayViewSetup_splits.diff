@@ -8,5 +8,5 @@ index 73b5941..6eded76 100644
  	.text       start:0x801F6588 end:0x801F6790
 +	.bss        start:0x80679698 end:0x806796FC
  
- game/fn_801F6790.c:
+ game/GXSavedState_Restore.c:
  	extab       start:0x800174FC end:0x80017504

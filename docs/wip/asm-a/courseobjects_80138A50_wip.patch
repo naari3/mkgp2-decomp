@@ -18,7 +18,7 @@ index 836e47a..cc4f083 100644
 +extern const float lbl_806D73E4;
  float Vec3_Magnitude(const Vec3f *v);
  void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
- unsigned char fn_801375D8(const Vec3f *p, float r);
+ unsigned char Cull_SphereInFrustum(const Vec3f *p, float r);
 @@ -71,15 +71,9 @@ Occluder *fn_80138A50(Occluder *o, const Vec3f *a, const Vec3f *b, const Vec3f *
  
  #pragma section R ".extab_user"

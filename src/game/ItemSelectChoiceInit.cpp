@@ -36,16 +36,16 @@ extern "C" RefillChoice *fn_8023B1A8(RefillChoice *self) {
     self->text[2] = 0;
     self->text[3] = 0;
     TextManager text;
-    unsigned char *player = g_playerData;
+    PlayerData *player = &g_playerData;
     int row;
     int column;
     for (row = 0; row < 6; ++row) {
         for (column = 0; column < 11; ++column) {
             int character = ChoiceCharacter();
             int id;
-            if (column >= 10) id = fn_8023D844(character, row);
+            if (column >= 10) id = ItemUnlock_Get(character, row);
             else id = ItemSelectState_rodata_803DC180[row][column];
-            if (player[id + 0xa8] == 1) {
+            if (player->unlockFlags[id] == 1) {
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, id);
                 TexMgr_SetTexture(&text, Item_GetLocalizedAsset(descriptor, 0));
                 TexMgr_Apply(&text);

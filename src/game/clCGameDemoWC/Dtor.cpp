@@ -56,10 +56,10 @@ clCGameDemoWC::clCGameDemoWC()
     scene = new clACamera(clCGameDemoWC_Ctor_data_806CF2C8, lbl_806D4FA8, lbl_806D4F94);
     scene->Start(lbl_806D4F94, lbl_806D4F98);
     normal = new DemoNormal(clCGameDemoWC_Ctor_data_806CF2C8, 0);
-    clNormal3D_SetScale(normal, 0, lbl_806D4F94, lbl_806D4F98, lbl_806D4F94, lbl_806D4F94);
+    clNormal3D_SetScale(normal, lbl_806D4F94, 0, lbl_806D4F98, lbl_806D4F94, lbl_806D4F94);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new DemoTornado(0, driver, g_characterId, 0, lbl_806D4F94, lbl_806D4F94, lbl_806D4F94);
+    tornado = new DemoTornado(0, driver, lbl_806D4F94, lbl_806D4F94, g_characterId, 0, lbl_806D4F94);
     joint = ResolveJointByName(normal, clCGameDemoWC_Ctor_data_806CF2CC);
     event = 0;
     aux = new DemoWCAux;
@@ -152,7 +152,7 @@ void clCGameDemoWC::Draw()
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(lbl_806D10AC));
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(this->scene);
-        fn_8016B0C4();
+        SceneFog_Apply();
         Object_RenderJObjTree(this->normal, 7);
         KartDriver_RenderTimed(this->driver, 0, 1);
         this->aux->Render();
@@ -166,7 +166,7 @@ void clCGameDemoWC::Draw()
             alpha = 255.0f - 255.0f * Clamp(frame / 30.0f, 0.0f, 1.0f);
         if (frame > 240.0f)
             alpha = 255.0f - 255.0f * Clamp((270.0f - frame) / 30.0f, 0.0f, 1.0f);
-        if (alpha) fn_80181790(this->scene, 0, 1.0f, 0, 0, alpha, 0);
+        if (alpha) DebugDraw_ScreenFill(this->scene, 0, 1.0f, 0, 0, alpha, 0);
         this->scene->Render();
         HSD_StateInvalidate(0x7f);
     }

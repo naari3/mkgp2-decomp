@@ -36,27 +36,27 @@ extern const float lbl_806DA810;
 extern const float lbl_806DA7E4;
 int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-void fn_801F93EC(TextManager *tm, float x, float y);
-void fn_80232284(ItemMsgWnd *wnd, float t);
-void fn_80161F28(CardChoicePanel *p, int flag);
-void fn_8024E244(CoinCounter *p, int flag);
-void fn_80218D90(int mode);
+void TexMgr_SetPos(TextManager *tm, float x, float y);
+void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
+void ChoicePanel_dtor(CardChoicePanel *p, int flag);
+void CoinCounter_dtor(CoinCounter *p, int flag);
+void CreditHud_SetActiveSlot(int mode);
 
-void fn_8023CFE0(CoinPrompt *p, int flag);
-void fn_801D9F88(CoinWindow *p, int flag);
-void fn_8023CEB4(CoinPrompt *p);
-void fn_8023CD3C(CoinPrompt *p, float a, float b);
-void fn_8023CCF8(CoinPrompt *p, float a, float b);
-void fn_8023CD24(CoinPrompt *p, float a, float b);
-void fn_8023CCCC(CoinPrompt *p, float a, float b);
-void fn_8023CDA8(CoinPrompt *p);
-void fn_8023CFD4(CoinPrompt *p);
+void SpritePairOwner_dtor(CoinPrompt *p, int flag);
+void FlowPanel_Destroy(CoinWindow *p, int flag);
+void SpritePairOwner_Reset(CoinPrompt *p);
+void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_Tick(CoinPrompt *p);
+void SpritePairOwner_FadeIn(CoinPrompt *p);
 }
 
 struct CoinWindowHolder {
     CoinWindow *p;
     CoinWindowHolder(CoinWindow *q) : p(q) {}
-    ~CoinWindowHolder() throw() { fn_801D9F88(p, 1); }
+    ~CoinWindowHolder() throw() { FlowPanel_Destroy(p, 1); }
 };
 
 #include "game/types/CoinPromptHolder.h"
@@ -79,12 +79,12 @@ struct CardChoicePanel {
 };
 struct clMnCardT01 : clMnCardT0Interface {
     int kind;
-    unsigned char field2C; char pad2D[3];
-    int field30;
+    unsigned char creditOnly; char pad2D[3];
+    int retries;
     TextManager *texts;
     int coins;
-    unsigned char field3C; char pad3D[3];
-    int field40;
+    unsigned char creditOnlyShown; char pad3D[3];
+    int lightTimer;
     CoinCounter *counter;
     CardChoicePanel *detail;
     CoinWindowHolder window;

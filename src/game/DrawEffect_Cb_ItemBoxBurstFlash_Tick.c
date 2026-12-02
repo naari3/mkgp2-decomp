@@ -14,7 +14,7 @@ typedef struct ItemBoxBurstFlash {
 extern void VfxSlot_BindResource(void *slot, int res);
 extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
 extern void VfxSlot_SetPositionFromVec(void *slot, const FlashVec3 *pos);
-extern void VfxSlot_SetScaleUniform(void *slot, float scale);
+extern void VfxSlot_SetScaleUniform(float scale, void *slot);
 extern void DrawEffect_Free(void *);
 
 static inline int Flash_AnimDone(ItemBoxBurstFlash *self)
@@ -33,7 +33,7 @@ void DrawEffect_Cb_ItemBoxBurstFlash_Tick(ItemBoxBurstFlash *self)
         self->scale = 2.0f;
         pos = self->pos;
         VfxSlot_SetPositionFromVec(self->slot, &pos);
-        VfxSlot_SetScaleUniform(self->slot, self->scale);
+        VfxSlot_SetScaleUniform(self->scale, self->slot);
         self->state++;
         break;
     case 1:

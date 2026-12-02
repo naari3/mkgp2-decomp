@@ -9,7 +9,7 @@ extern const float lbl_806D5308; /* 12.0 */
 
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Matrix4_Identity(float m[4][4]);
-extern void Matrix4_PreMultiplyTranslation(float dst[4][4], float src[4][4], float x, float y, float z);
+extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
 extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
@@ -53,7 +53,7 @@ void EffectVfx16_StarItemBurst_Tick(DrawEffect *self)
         y = self->offset.y;
         z = self->offset.z - lbl_806D5308;
         Matrix4_Identity(local);
-        Matrix4_PreMultiplyTranslation(local, local, x, y, z);
+        Matrix4_PreMultiplyTranslation(x, y, z, local, local);
         Matrix4_Multiply(root, local, root);
         DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);

@@ -8,12 +8,12 @@ static inline unsigned char IsBusy(PickupState *self, void *car) {
     return 0;
 }
 static inline void ClearLights(void) {
-    if (lbl_80598A60[0x44] == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-    if (lbl_80598A60[0x45] == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+    if (lbl_80598A60.itemButton2000 == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
+    if (lbl_80598A60.itemButton400 == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
 }
 static inline void SetLights(void) {
-    if (lbl_80598A60[0x44] == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-    if (lbl_80598A60[0x45] == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
+    if (lbl_80598A60.itemButton2000 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
+    if (lbl_80598A60.itemButton400 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
 }
 static inline void GiveItem(PickupState *self, void *car, int item) {
     if (IsBusy(self, car) == 1) return;
@@ -112,7 +112,7 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
                 fn_8023E1E4(self->hud, item, 0);
             }
             if (self->playSE && self->active) {
-                fn_8016C394(0x4d);
+                SoundMgr_Stop(0x4d);
                 SoundMgr_PlaySE(0x4e);
                 self->active = 0;
             }

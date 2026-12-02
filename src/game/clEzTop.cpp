@@ -9,21 +9,23 @@
  * pools follow, clEzTopForText's class action comes before the code (its
  * table is before Update's jump table), the keyless clEzTopInterface table is
  * made while the code is generated, and clEzTop's action is last.
- * clEzTopInterface's constructor is defined after ~clEzTopForText so that it
- * is generated first: it takes clSceneInterface's table address before
- * clEzTopInterface's, which puts clEzTopInterface's table first in .data and
- * the weak clSceneInterface table (dropped by mwld, zeros in the DOL) after
- * it, as in the target.
- *
- * FAKEMATCH: the generated .text order differs (the constructor, and the
- * weak ~clEzTopInterface that the target has last); tools/text_order.json
- * puts the functions in target order (tools/reorder_text.py).
+ * clEzTopForText's constructor is an ordinary out-of-line definition placed
+ * between Destroy and ~clEzTopForText: it is generated right after Destroy,
+ * its cleanup names ~clEzTopInterface (in game/clEzTopInterface.h), which is
+ * generated next and takes clEzTopInterface's table before clSceneInterface's
+ * (the weak one that mwld drops, zeros in the DOL), as in the target. The
+ * constructor itself is inlined into clEzTop's constructor and dead-stripped
+ * at link. Under -sym on ~clEzTopInterface's .text goes to the header's
+ * section after the file's.
  * docs/notes/rtti_classes.md, "clEzTop".
  */
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
+#include "game/types/PlayerData.h"
 #include "game/types/clJobRunner.h"
 #include "game/TestMenuPage.h"
+#include "game/ItemClassTable.h"
+#include "game/InputJumpMode.h"
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
@@ -70,12 +72,6 @@ extern const float DebugOverlay_RaceConfig_rodata_803BE6C0[255] = {
 };
 }
 
-struct RaceItem801F {
-    char reserved0[5];
-    signed char category;
-    char reserved6[6];
-    const char *name;
-};
 struct MenuWidget {
     char pad[0x3c]; float x, y;
     MenuWidget(int);
@@ -94,28 +90,27 @@ extern unsigned char lbl_806D1290;
 extern unsigned char lbl_806D1264[3];
 extern int lbl_806CF110;
 extern volatile int lbl_806D12C0;
-extern char g_playerData[0x2000];
+extern PlayerData g_playerData;
 extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 extern const char lbl_806DA68C[3];
 void fn_8023E808(MenuWidget *, int);
-void fn_80209FA4(); void fn_801F9888();
-void InputCmd_SetGlobalConfig(void *); void *InputCmd_GetGlobalConfig();
-void fn_801F6494(); int fn_801DC868();
-clSceneInterface *fn_8020CEAC();
-void *fn_801F98CC(); void fn_80209FE8();
-void fn_80218B5C(MenuDisplay *); void fn_80218B80(MenuDisplay *);
-void fn_80218D98(MenuDisplay *, int);
+void JobRunner_Destroy(); void CupRoundTable_Destroy();
+void fn_801F6494(); int GetTableVariant();
+clSceneInterface *clMnSystem_Create();
+void *CupRoundTable_GetInstance(); void JobRunner_GetInstance();
+void CreditHud_Draw(MenuDisplay *); void CreditHud_Update(MenuDisplay *);
+void CreditHud_dtor(MenuDisplay *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 int GetDisplayBufferIndex();
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void fn_801DC870(int);
-void fn_80121210(); void clRom_PurgeAll();
+void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 int WrapInRange(int, int, int);
-int fn_801F9868(void *, int, int);
-int fn_801F9844(void *, int, int);
-int fn_801F9820(void *, int, int);
+int CupRoundTable_GetCourse(void *, int, int);
+int CupRoundTable_GetVariant(void *, int, int);
+int CupRoundTable_GetRound(void *, int, int);
 signed char ItemClass_GetFlagByte0(int);
 void fn_8023E1E4(MenuWidget *, int, int);
 void fn_8023E324(MenuWidget *, int);
@@ -124,7 +119,6 @@ const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);
 const char *GetCharacterName(int);
-RaceItem801F *GetItemDataEntry_Bounded(int);
 void fn_8023E2F8(void *);
 extern const char lbl_806DA600[];
 extern const char lbl_806DA608[];
@@ -148,27 +142,11 @@ extern const char lbl_806DA67C[];
 extern const char lbl_806DA680[];
 }
 
-class clEzTopInterface : public clSceneInterface {
-public:
-    clEzTopInterface();
-    virtual ~clEzTopInterface() {}
-    int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
-    int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, gate;
-    void *input;
-    int selection;
-};
+#include "game/clEzTopInterface.h"
 
 class clEzTopForText : public clEzTopInterface {
 public:
-    clEzTopForText() {
-        state2 = 0;
-        fn_801F98CC(); fn_80209FE8(); state = 0;
-        widgets[0] = new MenuWidget(0); widgets[1] = new MenuWidget(0); widgets[2] = new MenuWidget(0);
-        widgets[0]->SetPosition(lbl_806DA690, lbl_806DA694);
-        widgets[1]->SetPosition(lbl_806DA698, lbl_806DA694);
-        widgets[2]->SetPosition(lbl_806DA69C, lbl_806DA694);
-        input = InputCmd_GetGlobalConfig();
-    }
+    clEzTopForText();
     virtual ~clEzTopForText();
     virtual void Destroy();
     virtual void Update();
@@ -201,7 +179,7 @@ extern "C" clEzTop *fn_801F63A4() {
 }
 
 clEzTop::~clEzTop() {
-    fn_80218D98(display, 1);
+    CreditHud_dtor(display, 1);
     SetTimerModeEnabled(timer);
     SetCourseParams(cup, course, variant, round);
     int slot = VSMode_SeedRandomItemSequence(0, character, itemCount);
@@ -225,8 +203,8 @@ clEzTop::~clEzTop() {
     if (selection == 0) { lbl_806D12C0 = 0; lbl_806D12C0 = 1; fn_801DC870(1); }
     else if (selection == 1) { lbl_806D12C0 = 0; fn_801DC870(0); }
     else { lbl_806D12C0 = 0; lbl_806D12C0 = 1; fn_801DC870(2); }
-    g_playerData[0x1b8] = character;
-    fn_80121210(); clRom_PurgeAll();
+    g_playerData.variant = character;
+    SpriteHandle_ResetAll(); clRom_PurgeAll();
 }
 
 int clEzTop::Update() {
@@ -249,14 +227,14 @@ int clEzTop::Update() {
         scene->Destroy();
         scene = 0;
     }
-    fn_80218B80(display);
+    CreditHud_Update(display);
     return -2;
 }
 
 void clEzTop::Draw() {
     if (scene) {
         if (!scene->done) scene->Draw();
-        fn_80218B5C(display);
+        CreditHud_Draw(display);
     }
 }
 
@@ -268,14 +246,14 @@ clEzTop::clEzTop() {
     modeFlag = 1; menuId = 43; mode = g_gameMode; roundIndex = g_roundIndex;
     gate = g_rendererGateFlag; kart = g_kartVariant;
     if (kart < 0) kart = 0;
-    switch (fn_801DC868()) {
+    switch (GetTableVariant()) {
     case 0: selection = 1; break;
     case 1: selection = 0; break;
     case 2: selection = 2; break;
     default: selection = 1; break;
     }
     display = new MenuDisplay(0);
-    if (lbl_806D0051) scene = dynamic_cast<clEzTopInterface *>(fn_8020CEAC());
+    if (lbl_806D0051) scene = dynamic_cast<clEzTopInterface *>(clMnSystem_Create());
     else scene = dynamic_cast<clEzTopInterface *>((clSceneInterface *)new clEzTopForText);
     if (scene) {
         scene->timer = timer; scene->cup = cup; scene->course = course;
@@ -287,22 +265,32 @@ clEzTop::clEzTop() {
     }
 }
 
-clEzTopForText::~clEzTopForText() {
-    fn_8023E808(widgets[2], 1);
-    fn_8023E808(widgets[1], 1);
-    fn_8023E808(widgets[0], 1);
-    fn_80209FA4();
-    fn_801F9888();
-    g_ccClass = cc;
-    InputCmd_SetGlobalConfig(input);
-}
-
 clEzTopInterface::clEzTopInterface() {
     cup = g_cupId; course = 0; variant = 0; round = 0; startAnim = 1; randomItem = 0;
     role = g_localPcbRole; timer = 1; itemCount = 5; modeFlag = 1;
     character = g_characterId; mode = g_gameMode; roundIndex = g_roundIndex;
     cc = g_ccClass; gate = g_rendererGateFlag; kart = g_kartVariant; selection = 1;
     if (kart < 0) kart = 0;
+}
+
+clEzTopForText::~clEzTopForText() {
+    fn_8023E808(widgets[2], 1);
+    fn_8023E808(widgets[1], 1);
+    fn_8023E808(widgets[0], 1);
+    JobRunner_Destroy();
+    CupRoundTable_Destroy();
+    g_ccClass = cc;
+    InputCmd_SetGlobalConfig(jumpMode);
+}
+
+clEzTopForText::clEzTopForText() {
+    state2 = 0;
+    CupRoundTable_GetInstance(); JobRunner_GetInstance(); state = 0;
+    widgets[0] = new MenuWidget(0); widgets[1] = new MenuWidget(0); widgets[2] = new MenuWidget(0);
+    widgets[0]->SetPosition(lbl_806DA690, lbl_806DA694);
+    widgets[1]->SetPosition(lbl_806DA698, lbl_806DA694);
+    widgets[2]->SetPosition(lbl_806DA69C, lbl_806DA694);
+    jumpMode = InputCmd_GetGlobalConfig();
 }
 
 void clEzTopForText::Destroy() {
@@ -333,7 +321,7 @@ const char *lbl_804E5424[3] = {lbl_806DA67C, lbl_806DA628, lbl_806DA680};
 }
 
 static inline void *CourseTable801F() {
-    return fn_801F98CC();
+    return CupRoundTable_GetInstance();
 }
 void clEzTopForText::Update() {
     clEzTopForText *self = this;
@@ -401,9 +389,9 @@ void clEzTopForText::Update() {
                 self->roundIndex = WrapInRange(self->roundIndex, 0, 7);
             }
             if (self->mode == 0) {
-                self->course = fn_801F9868(CourseTable801F(), self->cup, self->roundIndex);
-                self->variant = fn_801F9844(CourseTable801F(), self->cup, self->roundIndex);
-                self->round = fn_801F9820(CourseTable801F(), self->cup, self->roundIndex);
+                self->course = CupRoundTable_GetCourse(CourseTable801F(), self->cup, self->roundIndex);
+                self->variant = CupRoundTable_GetVariant(CourseTable801F(), self->cup, self->roundIndex);
+                self->round = CupRoundTable_GetRound(CourseTable801F(), self->cup, self->roundIndex);
             }
         }
         break;
@@ -415,8 +403,8 @@ void clEzTopForText::Update() {
         break;
     case 11:
         if (pressed == 1) {
-            self->input = (void *)((int)self->input + 1);
-            self->input = (void *)WrapInRange((int)self->input, 0, 2);
+            self->jumpMode++;
+            self->jumpMode = WrapInRange(self->jumpMode, JUMP_INPUT_ACCEL_AND_BRAKE, JUMP_INPUT_DOUBLE_ACCEL);
         }
         break;
     case 13: {
@@ -536,7 +524,7 @@ void clEzTopForText::Draw() {
     OverlayText(2, 3, 8, "time count  : %02d : %s", self->gate, DebugOverlay_RaceConfig_data_806D006C[self->gate]);
     OverlayText(2, 3, 9, "round       : %02d : Round %02d", self->roundIndex, self->roundIndex + 1);
     OverlayText(2, 3, 10, "class       : %02d : %s", self->cc, lbl_804E53C8[self->cc]);
-    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", self->input, lbl_803BEB7C[(int)self->input]);
+    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", self->jumpMode, lbl_803BEB7C[self->jumpMode]);
     OverlayText(2, 3, 12, "EnemyLevel  : %02d : %s\n", self->selection, lbl_804E5424[self->selection]);
     OverlayText(2, 3, 13, "Item-0      :%03d : %s : %s", self->items[0],
                 lbl_804E53E4[GetItemDataEntry_Bounded(self->items[0])->category],

@@ -1,15 +1,15 @@
 #include "game/FlowScene.h"
 #include "game/types/clRsCardT1.h"
 extern "C" {
-void fn_801D919C(PrintKart *);
+void FlowPanel_Close(PrintKart *);
 void clFlowKart_SetupTextLayout(PrintKart *, int);
-void fn_801D9B70(PrintKart *, int);
-unsigned char fn_8020F278();
-unsigned char fn_8020F280();
-unsigned char fn_8020F288();
+void FlowPanel_Update(PrintKart *, int);
+unsigned char CardSession_IsFinished();
+unsigned char CardSession_IsRwDone();
+unsigned char CardSession_IsRwStarted();
 int Sci2Card_GetPrintErrorCode();
-int fn_8020F270();
-int fn_8020F268();
+int CardSession_GetRwError();
+int CardSession_GetEjectError();
 unsigned char card_is_ejected();
 int card_rw_get_substate();
 void DebugPrintf(const char *, ...);

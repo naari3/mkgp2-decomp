@@ -52,7 +52,7 @@ void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
     self->scale = lbl_806D51BC * KartCharacterParam_GetFxSizeFactor(self->driver);
     Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->driver, 0xF));
     Vec3_Subtract_DestFirst(&d, (Vec *)(lbl_805DF3D0 + 0x80), &self->pos);
-    Vec3_Scale(&d, &d, lbl_806D5200 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&d)));
+    Vec3_Scale(lbl_806D5200 * (lbl_806D51C4 / Vec3_Magnitude_Wrapper(&d)), &d, &d);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
 
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
@@ -64,5 +64,5 @@ void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
 }

@@ -77,16 +77,16 @@ typedef struct NetDispatch {
     const NetHandler* fns;
 } NetDispatch;
 
-extern BOOL fn_80286934(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback,
+extern BOOL DVDCmd66AsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback,
                         s32 prio);
-extern s32 fn_802869A0(DVDCommandBlock* block);
-extern s32 fn_80286A74(DVDCommandBlock* block, u32 arg);
+extern s32 DVDCmd65Sync(DVDCommandBlock* block);
+extern s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg);
 extern BOOL fn_8028772C(s32 chan, u32 dev, u16* data);
 extern BOOL fn_802878B4(s32 chan, u32 dev, u16 data);
 extern BOOL fn_802879FC(s32 chan, u32 dev, u16 data);
 extern BOOL fn_80287B44(s32 chan, u32 dev, u16* data);
 extern BOOL fn_80287CCC(s32 chan, u32 dev, u16 data);
-extern void fn_80287E14(s32 chan, EXICallback callback);
+extern void AmExi_SetExiCallback(s32 chan, EXICallback callback);
 extern void fn_80290F70(u32* cfg);
 extern void fn_80291010(u32* cfg);
 extern void fn_80291098(u8 ch);
@@ -101,8 +101,8 @@ extern void fn_80291690(u8 ch);
 extern void fn_802916E4(u8 ch);
 extern void fn_80291738(u8 ch);
 extern void fn_80293070(u32* cfg);
-extern BOOL fn_80294DF8(s32);
-extern BOOL fn_80294E30(s32, s32);
+extern BOOL AmSys_ExiRelease(s32);
+extern BOOL AmSys_ExiAcquire(s32, s32);
 
 void fn_8028CC80(void);
 void fn_8028F25C(void);
@@ -130,8 +130,8 @@ extern const char lbl_806DC934[5];
 
 #define LOG(v) (amnet_nm3_bss_80693940[amnet_nm3_bss_806D1E40++ & 0xFFF] = (v))
 #define ALIGN32(p) ((void*)(((u32)(p) + 0x1F) & ~0x1F))
-#define BSWAP16(v) ((((v) << 8) & 0xFF00) | (((v) >> 8) & 0xFF))
-#define BSWAP32(v) (((v) << 24) | (((v) << 8) & 0xFF0000) | (((v) >> 8) & 0xFF00) | ((v) >> 24))
+#define BSWAP16(v) ((((v) & 0xFFu) << 8) | (((v) & 0xFF00u) >> 8))
+#define BSWAP32(v) ((((v) & 0xFFu) << 24) | (((v) & 0xFF00u) << 8) | (((v) & 0xFF0000u) >> 8) | ((v) >> 24))
 
 static inline void TraceAdd(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
     NetTrace* t;
@@ -155,11 +155,11 @@ static inline void DevWrite(void* buf, u32 addr, u32 len) {
     DVDCommandBlock block;
     if (addr < 0x80000000) {
         memset(&block, 0, sizeof(block));
-        fn_80286A74(&block, amnet_nm3_bss_80699140.prio);
+        DVDCmd67Sync(&block, amnet_nm3_bss_80699140.prio);
     }
     DCFlushRange(buf, len);
     memset(&block, 0, sizeof(block));
-    fn_80286934(&block, buf, len, addr, NULL, 2);
+    DVDCmd66AsyncPrio(&block, buf, len, addr, NULL, 2);
     while (DVDGetCommandBlockStatus(&block) != 0) {
     }
 }
@@ -168,7 +168,7 @@ static inline void DevRead(u32 addr, void* buf, u32 len) {
     DVDCommandBlock block;
     if (addr < 0x80000000) {
         memset(&block, 0, sizeof(block));
-        fn_80286A74(&block, amnet_nm3_bss_80699140.prio);
+        DVDCmd67Sync(&block, amnet_nm3_bss_80699140.prio);
     }
     DCInvalidateRange(buf, len);
     memset(&block, 0, sizeof(block));
@@ -282,8 +282,8 @@ static inline NetHandler GetHandler(u16 cmd) {
 
 s32 fn_8028C1B8(u8 ch);
 s32 fn_8028C644(u8 kind);
-u8 fn_8028D15C(NetPacket* pkt);
-s32 fn_8028D750(s32 mask, u8 kind, u8* out);
+u8 NetChan_PostIncoming(NetPacket* pkt);
+s32 Net_FindDeviceOfKind(s32 mask, u8 kind, u8* out);
 
 static inline s32 LockedSend(u8 ch) {
     OSSemaphore* sem = &amnet_nm3_bss_80699140.sem;

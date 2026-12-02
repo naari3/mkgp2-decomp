@@ -10,18 +10,18 @@ void operator delete(void *);
 extern "C" {
 void DoublyLinkedList_Init(void *list);
 void *memset(void *destination, int value, unsigned long size);
-void fn_801477BC(void);
-void fn_80149CD8(void);
-void fn_8020E3AC(void);
-void fn_80215708(void);
-void fn_80215DB0(void);
+void clCSResultChallenge_Load(void);
+void clCSResultGP_Load(void);
+void Preload__12clTimeupDispFv(void);
+void clRaceCountNum_Load(void);
+void clCoinDisp_Load(void);
 void fn_80217E9C(void);
 void fn_8021819C(void);
 void fn_8022B9B0(void);
 void fn_80243958(void);
-void fn_802512AC(void);
-void fn_802518C8(void);
-void fn_80252D6C(void);
+void clStartNum_Load(void);
+void clStartGo_Load(void);
+void clTitleDisp2_Load(void);
 extern int g_cupId;
 extern int g_gameMode;
 extern const float lbl_806DC1DC;
@@ -44,46 +44,46 @@ struct HUDListOwner {
 };
 struct HUDInitView {
     HUDListOwner owner;
-    int field04;
-    int field08;
+    int phase;
+    int warnSecond;
     int mode;
     unsigned char entries[0x5c];
-    int field6c;
-    float field70;
+    int lap;
+    float timeLeft;
     float field74;
-    float field78;
-    int field7c;
+    float lapScale;
+    int style;
     HUDInitView(int);
 };
 
 HUDInitView::HUDInitView(int value) : owner(new HUDList)
 {
-    field04 = 3;
-    field08 = 5;
+    phase = 3;
+    warnSecond = 5;
     mode = value;
-    field6c = 0;
-    field70 = lbl_806DC1DC;
-    field78 = lbl_806DC1E0;
+    lap = 0;
+    timeLeft = lbl_806DC1DC;
+    lapScale = lbl_806DC1E0;
     field74 = lbl_806DC1E0;
-    field7c = -1;
+    style = -1;
     memset(entries, 0, sizeof(entries));
     if (g_cupId >= 9 && g_cupId <= 16) {
-        fn_802518C8();
+        clStartGo_Load();
         fn_80217E9C();
         fn_8021819C();
-        fn_801477BC();
+        clCSResultChallenge_Load();
     } else {
-        fn_802512AC();
-        fn_802518C8();
-        fn_80215708();
-        fn_8020E3AC();
+        clStartNum_Load();
+        clStartGo_Load();
+        clRaceCountNum_Load();
+        Preload__12clTimeupDispFv();
         fn_8022B9B0();
-        fn_80252D6C();
+        clTitleDisp2_Load();
         fn_80243958();
-        fn_80215DB0();
+        clCoinDisp_Load();
     }
     if (g_gameMode == 2) {
-        fn_80149CD8();
+        clCSResultGP_Load();
     }
 }
 #pragma cplusplus off

@@ -63,7 +63,7 @@ void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self)
     }
     self->scale = lbl_806D5208 * KartFxParam_GetConst1p5(self->driver);
     if (self->variant == 0) {
-        VfxSlot_SetScaleUniform(&self->slot, self->scale);
+        VfxSlot_SetScaleUniform(self->scale, &self->slot);
     } else {
         VfxSlot_SetScaleVec3(&self->slot, self->scale * (1.0f - lbl_806D51E8 * self->param[0]),
                              self->scale * (lbl_806D520C * self->param[0] + lbl_806D51D4), self->scale);
@@ -72,7 +72,7 @@ void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self)
     {
         Vec d;
         Vec3_Subtract_DestFirst(&d, &self->pos, &lbl_805DF3D0.eye);
-        Vec3_Scale(&d, &d, lbl_806D5210 * (self->scale * (1.0f / Vec3_Magnitude_Wrapper(&d))));
+        Vec3_Scale(lbl_806D5210 * (self->scale * (1.0f / Vec3_Magnitude_Wrapper(&d))), &d, &d);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
     }
     self->pos.y -= lbl_806D5214;

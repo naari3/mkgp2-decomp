@@ -3,27 +3,20 @@
  * Returns 0 (no contact), 1 (hit), 2 (blocked/guarded), 3, or 5 (lost).
  * C++ for the virtual-call sequence (lwz r12; lwz r12, 0xC(r12)).
  * The team accessor mirrors the inline getter used by the hit path. */
-#include "game/types/Vec.h"
-
-#include "game/types/ItemClassEntry.h"
+#include "game/ItemModelTables.h"
+#include "game/types/ItemBehavior.h"
+#include "game/types/RaceContextSlot.h"
 #include "game/types/ItemObject.h"
-#include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 
-struct ItemHitSink {
-    virtual void f0();
-    virtual void onHit(void *kart, int kind); /* vtable +0xC */
-};
-
 extern "C" {
-extern ItemClassEntry g_itemDescriptorTable[];
 extern void *lbl_806D10A0;
 
-extern void *GetRaceContextPtr(void);
-extern unsigned char *RaceContextSlot_GetIfAlive(void *ctx, int idx);
+extern RaceContextSlot *GetRaceContextPtr(void);
+extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int idx);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern void ItemEffectBus_OrMask(void *bus, unsigned long long mask);
-extern void ItemHit_CommonKnockdown(void *owner, int arg);
+extern int ItemHit_CommonKnockdown(KartDriver *owner, void *raceSlot);
 extern signed char ItemClass_GetFlagByte1(int idx);
 extern void RankLog_OnOpponentDefeated(void *log, int team, int flag);
 }
@@ -38,13 +31,14 @@ static inline void Timer_Tick(unsigned int *t)
 
 static inline int ItemCollision_IsContactActive(ItemObject *self)
 {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w;
     int slot;
     float r;
 
     if (self == 0) {
         return 0;
     }
+    w = &self->common;
     if (w->contactState == 0) {
         return 0;
     }
@@ -56,8 +50,8 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     if (r < 1.0f) {
         r = 1.0f;
     }
-    *(float *)(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot) + 0xA4) = r;
-    if (*(int *)(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), w->contactSlot) + 0x8) == 3) {
+    RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->scale = r;
+    if (RaceContextSlot_GetIfAlive(GetRaceContextPtr(), w->contactSlot)->phase == 3) {
         if (w->contactState == 1) {
             return 1;
         }
@@ -68,12 +62,13 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
 
 static inline KartDriver *ItemCollision_GetContactKart(ItemObject *self)
 {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w;
     int slot;
 
     if (self == 0) {
         return 0;
     }
+    w = &self->common;
     if (w->contactState == 0) {
         return 0;
     }
@@ -81,7 +76,7 @@ static inline KartDriver *ItemCollision_GetContactKart(ItemObject *self)
     if (slot == -1) {
         return 0;
     }
-    return *(KartDriver **)(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot) + 0xB8);
+    return RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->targetKart;
 }
 
 static inline unsigned char ItemCollision_HasFlag(ItemEffectBus *st, unsigned long long mask)
@@ -133,7 +128,7 @@ static inline int ItemCollision_GetTeam(KartDriver *kart)
 
 static inline void ItemCollision_LogDefeat(ItemObject *self, int team)
 {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     void *log = RankLog_Get();
 
     if (log != 0 && team >= 0 && team <= 3) {
@@ -162,7 +157,7 @@ static inline int ItemCollision_IsRacer(KartDriver *kart)
 
 extern "C" int ItemCollision_Check(ItemObject *self)
 {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w;
     KartDriver *kart;
     int result;
     ItemEffectBus *st;
@@ -171,7 +166,8 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     if (self == 0) {
         return 0;
     }
-    Timer_Tick((unsigned int *)(&w->hitCooldown));
+    w = &self->common;
+    Timer_Tick(&w->hitCooldown);
     if (!ItemCollision_IsContactActive(self)) {
         return 0;
     }
@@ -197,9 +193,9 @@ extern "C" int ItemCollision_Check(ItemObject *self)
                 if (w->driver != 0) {
                     team = ItemCollision_GetTeam(w->driver);
                     if (team != kart->slot) {
-                        ItemHit_CommonKnockdown(w->driver, *(int *)&kart->raceSlot);
+                        ItemHit_CommonKnockdown(w->driver, kart->raceSlot);
                     }
-                    (*(ItemHitSink **)&w->driver->itemBehavior)->onHit(kart, self->kind);
+                    w->driver->itemBehavior->onKartHit(kart, self->kind);
                     ItemCollision_LogDefeat(self, team);
                 }
             }

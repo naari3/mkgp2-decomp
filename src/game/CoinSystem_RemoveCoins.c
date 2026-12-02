@@ -22,8 +22,8 @@ typedef struct CoinOwner {
     int coinsHeld; /* 0x2CC */
 } CoinOwner;
 
-extern Coin *lbl_806D1534;
-extern int lbl_806D1538;
+extern Coin *g_coinRows;
+extern int g_coinRowCount;
 
 int CoinSystem_RemoveCoins(CoinOwner *owner, int n)
 {
@@ -32,7 +32,7 @@ int CoinSystem_RemoveCoins(CoinOwner *owner, int n)
     float t;
     Coin *c;
 
-    if (lbl_806D1538 == 0) {
+    if (g_coinRowCount == 0) {
         return 0;
     }
     if (owner == 0 || n <= 0) {
@@ -41,7 +41,7 @@ int CoinSystem_RemoveCoins(CoinOwner *owner, int n)
     removed = 0;
     held = 0;
     t = 0.0f;
-    for (c = lbl_806D1534; c < lbl_806D1534 + lbl_806D1538; c++) {
+    for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
         if (c->owner == owner) {
             if (c->state == 4) {
                 removed++;
@@ -53,7 +53,7 @@ int CoinSystem_RemoveCoins(CoinOwner *owner, int n)
     if (removed > n) {
         removed = n;
     }
-    for (c = lbl_806D1534; c < lbl_806D1534 + lbl_806D1538; c++) {
+    for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
         if (c->owner == owner && c->count >= 0) {
             c->count -= removed;
             if (c->count < 0) {

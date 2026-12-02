@@ -71,21 +71,21 @@ extern void HSD_CObjSetCurrent(void *cobj);
 extern void *Alloc(unsigned int size);
 extern void MemoryManager_TimedFree(void *p);
 
-float fn_8013BA90(CamView *v) {
+float CamView_GetFov(CamView *v) {
     if (v->cobj == 0) {
         return lbl_806D74A0;
     }
     return lbl_806D74A4 * (float)atan(v->c / HSD_CObjGetNear(v->cobj));
 }
 
-float fn_8013BAE8(CamView *v) {
+float CamView_GetAspect(CamView *v) {
     if (v->cobj == 0) {
         return lbl_806D74A0;
     }
     return (v->a - v->b) / (v->d - v->c);
 }
 
-void fn_8013BB1C(CamView *v, float x, float y) {
+void CamView_ShiftFrustum(CamView *v, float x, float y) {
     float dx;
     float dy;
     if (v->cobj) {
@@ -95,7 +95,7 @@ void fn_8013BB1C(CamView *v, float x, float y) {
     }
 }
 
-void fn_8013BB9C(CamView *v) {
+void CamView_End(CamView *v) {
     if (v->active) {
         HSD_CObjEndCurrent();
         if (v->cobj) {
@@ -105,13 +105,13 @@ void fn_8013BB9C(CamView *v) {
     }
 }
 
-void fn_8013BBFC(CamView *v) {
+void CamView_SetupLights(CamView *v) {
     if (v->cobj && v->active) {
         HSD_LObjSetupInit(v->cobj);
     }
 }
 
-int fn_8013BC38(CamView *v) {
+int CamView_Begin(CamView *v) {
     void *cobj = v->cobj;
     if (cobj == 0) {
         return 0;
@@ -124,7 +124,7 @@ int fn_8013BC38(CamView *v) {
     return 1;
 }
 
-CamView *fn_8013BC98(void) {
+CamView *OrthoCam_GetView(void) {
     return OrthoCam_bss_806D1554;
 }
 
@@ -161,7 +161,7 @@ static inline void CamHolder_Free(CamHolder *h) {
     }
 }
 
-void fn_8013BCA0(void) {
+void OrthoCam_Release(void) {
     if (OrthoCam_bss_806D1550 != 0) {
         if (--OrthoCam_bss_806D1550 == 0) {
             CamHolder_Free((CamHolder *)OrthoCam_bss_806D1554);
@@ -203,7 +203,7 @@ struct OrthoCamObj {
     }
 };
 
-extern "C" int fn_8013BD7C(void) {
+extern "C" int OrthoCam_Acquire(void) {
     if (OrthoCam_bss_806D1550 == 0) {
         OrthoCamObj *v = new OrthoCamObj;
         OrthoCam_bss_806D1554 = (CamView *)v;

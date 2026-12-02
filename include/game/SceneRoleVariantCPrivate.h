@@ -38,11 +38,11 @@ struct SceneRoleVariantCContext {
     float value;
 };
 extern "C" {
-extern SceneRoleVariantCContext *lbl_806D1A60;
+extern SceneRoleVariantCContext *g_flashFx;
 extern const float lbl_806DBFC8, lbl_806DBFCC, lbl_806DBFD0;
 extern const float lbl_806DBFD4, lbl_806DBFD8, lbl_806DBFDC;
 void *ItemDisplay_GetOrCreate();
-void fn_8020AAD4(void *);
-void fn_80120A08(int);
+void ItemDisplay_Hide(void *);
+void ReleaseResource(int);
 }
 #endif

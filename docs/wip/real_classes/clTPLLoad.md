@@ -10,11 +10,11 @@ What matches: all three functions, the vtables, base list, RTTI records and
 name strings, each in the target order. Found on the way:
 
 - `count` is a member of clTPLexp, not of clTPLLoad: the constructor stores
-  it before it stores clTPLLoad's vtable pointer.
+  it before it stores clTPLLoad's __vt__9clCGameKP pointer.
 - The virtual destructor is declared before the data members so that the
-  vtable pointer is at offset 0 (MWCC puts it where the first virtual
+  __vt__9clCGameKP pointer is at offset 0 (MWCC puts it where the first virtual
   function is declared).
-- Not deferred gives weak base vtable, base list, vtable and the base name
+- Not deferred gives weak base __vt__9clCGameKP, base list, __vt__9clCGameKP and the base name
   string first; deferred gives the target order.
 
 What does not: **mwld puts the constructor's exception table entry at

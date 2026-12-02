@@ -13,12 +13,12 @@ extern const char lbl_806D923C[4];
 extern void *lbl_803FDF28[], *lbl_803FDF40[];
 extern int lbl_806D15F8, lbl_806D1600, lbl_806D166C, lbl_806D1670;
 extern void *lbl_806D15FC;
-void fn_80180170();
-Menu *fn_801816AC(const char *);
+void DbgConsole_Init();
+Menu *DbgMenu_Push(const char *);
 void fn_801805AC(Menu *, void *);
-void fn_801804CC(Menu *, const char *);
+void DbgMenu_AddItem(Menu *, const char *);
 void fn_8017F538();
-ConsoleDisplay *fn_801DAEC0();
+ConsoleDisplay *PcbLink_GetInstance();
 }
 struct ConsoleInputData {
     void *vt;
@@ -41,17 +41,17 @@ struct MiyazakiMode : DemoRoot {
         lbl_806D15F8=0;
         lbl_806D15FC=0;
         lbl_806D1600=0;
-        fn_80180170();
+        DbgConsole_Init();
         lbl_806D166C=0;
         lbl_806D1670=5;
-        Menu *menu=fn_801816AC(s+0xb68);
+        Menu *menu=DbgMenu_Push(s+0xb68);
         fn_801805AC(menu,(void *)fn_8017F538);
-        fn_801804CC(menu,s+0xb74);
-        fn_801804CC(menu,s+0xb84);
-        fn_801804CC(menu,s+0xb94);
-        fn_801804CC(menu,s+0x7d0);
-        fn_801804CC(menu,s+0xba8);
-        fn_801804CC(menu,lbl_806D923C);
+        DbgMenu_AddItem(menu,s+0xb74);
+        DbgMenu_AddItem(menu,s+0xb84);
+        DbgMenu_AddItem(menu,s+0xb94);
+        DbgMenu_AddItem(menu,s+0x7d0);
+        DbgMenu_AddItem(menu,s+0xba8);
+        DbgMenu_AddItem(menu,lbl_806D923C);
         if (GetInput()==0) new ConsoleInputData;
         if (GetInput()!=0) {
             InputState *in=GetInput();
@@ -59,7 +59,7 @@ struct MiyazakiMode : DemoRoot {
             in->held=0;
             in->edge=0;
         }
-        fn_801DAEC0()->Enable();
+        PcbLink_GetInstance()->Enable();
     }
 };
 

@@ -7,7 +7,7 @@
 
 extern "C" {
 extern void TexMgr_DrawText_Format_Variant2(int layer, float x, float y, const char *fmt, ...);
-extern void fn_8011F994(int layer);
+extern void SpriteHandle_DrawSingleLayer(int layer);
 
 extern char lbl_806D32CC[5];
 extern char lbl_806D32DC[3];
@@ -68,7 +68,7 @@ extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
             if (t->IsDone() == 1) {
                 t->Render();
                 for (i = 0; i < 8; i++) {
-                    fn_8011F994(7 - i);
+                    SpriteHandle_DrawSingleLayer(7 - i);
                 }
                 return;
             }
@@ -93,7 +93,7 @@ extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
             t->Render();
         }
         for (j = 0; j < 8; j++) {
-            fn_8011F994(j);
+            SpriteHandle_DrawSingleLayer(j);
         }
     }
 }

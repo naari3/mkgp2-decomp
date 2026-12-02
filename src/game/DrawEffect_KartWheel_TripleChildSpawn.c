@@ -3,10 +3,10 @@
 
 typedef struct WheelWork {
     unsigned char pad00[0x10];
-    unsigned char *children[3];  /* 0x0DC */
+    DrawEffect *children[3];  /* 0x0DC */
 } WheelWork;
 
-extern void fn_800AF4F8(unsigned char *self);
+extern void DrawEffect_NoopUpdate(unsigned char *self);
 
 void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
 {
@@ -16,16 +16,16 @@ void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
     switch (self->state) {
     case 0:
         for (i = 0; i < 3; i++) {
-            work->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            work->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->children[i] != 0) {
                 if (i == 0) {
-                    VfxSlot_BindResourceEx(SLOT(work->children[i]), 0x55, 0);
+                    VfxSlot_BindResourceEx(&work->children[i]->slot, 0x55, 0);
                 } else {
-                    VfxSlot_BindResourceEx(SLOT(work->children[i]), 0x54, 0);
+                    VfxSlot_BindResourceEx(&work->children[i]->slot, 0x54, 0);
                 }
-                work->children[i][0x28] = 0;
+                work->children[i]->slot.visible = 0;
                 if (i == 2) {
-                    *(float *)(work->children[i] + 0x150) = 0.5f;
+                    work->children[i]->param[0] = 0.5f;
                 }
             }
         }

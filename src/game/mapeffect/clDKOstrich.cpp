@@ -8,7 +8,7 @@
  * the definitions are in reverse address order. It owns .rodata
  * 0x8036CA00..0x8036CF68, .data 0x80491048..0x80491070, .sdata
  * 0x806CFA00..0x806CFA18 and .sdata2 0x806D8A40..0x806D8A70; the compiler
- * emits the class names, RTTI, base list and vtable.
+ * emits the class names, RTTI, base list and __vt__9clCGameKP.
  */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
@@ -38,19 +38,19 @@ void __assert(char *file, int line, char *expr);
 void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-unsigned char fn_80137718(Vec3f *pos, Vec3f *view, float radius);
+unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
-unsigned char fn_80123480(Zone16A *, Vec3f *);
-float fn_80186960(float);
+unsigned char Contains__10ZoneVolumeFP5Vec3f(Zone16A *, Vec3f *);
+float LUT_CosineDeg(float);
 void *GetCourseScene3D();
 void CObj_LoadProjMatrix(void *, Vec3f *);
 float *CObj_GetViewMatrix_Cached(void *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void DebugPrintf(const char *fmt, ...);
-void clNormal3D_SetScale(clNormal3D *, int, float, float, float, float);
+void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 void MemoryManager_Free(void *);
 void *FUN_8003b120(unsigned long);
@@ -127,7 +127,7 @@ static const OstrichDesc sDescs[2] = {
 clDKOstrich::clDKOstrich() {
     DebugPrintf(" CreateMapEffect : clDKOstrich\n");
     model = new clNormal3D(sModel, 0);
-    clNormal3D_SetScale(model, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     zone = new Zone16A(sZone, 1);
     birds = (Ostrich *)FUN_8003b120(0x40);
     const OstrichDesc *desc = sDescs;
@@ -160,7 +160,7 @@ void clDKOstrich::Update() {
             p.x = KartDriver_GetKartRootMtx(kart)[3];
             p.y = KartDriver_GetKartRootMtx(kart)[7];
             p.z = KartDriver_GetKartRootMtx(kart)[11];
-            if (fn_80123480(zone, &p)) hit = 1;
+            if (Contains__10ZoneVolumeFP5Vec3f(zone, &p)) hit = 1;
         }
     }
     for (i=0; i<2; ++i) {
@@ -173,7 +173,7 @@ void clDKOstrich::Update() {
         case 1:
             m->frame += 1.0f;
             if (m->frame > 25.0f) {
-                float t = 1.0f - fn_80186960(90.0f * ((m->frame - 25.0f) / 155.0f));
+                float t = 1.0f - LUT_CosineDeg(90.0f * ((m->frame - 25.0f) / 155.0f));
                 m->pos.x = t * (d->end.x - d->start.x) + d->start.x;
                 m->pos.y = t * (d->end.y - d->start.y) + d->start.y;
                 m->pos.z = t * (d->end.z - d->start.z) + d->start.z;
@@ -207,7 +207,7 @@ void clDKOstrich::Update() {
 void clDKOstrich::Draw() {
     Vec3f view;
     for (int i=0; i<2; ++i) {
-        if (birds[i].state != 2 && fn_80137718(&birds[i].pos, &view, 30.0f)) {
+        if (birds[i].state != 2 && Cull_SphereVisibleEx(&birds[i].pos, &view, 30.0f)) {
             HSD_JObjReqAnimAll(birds[i].joint, birds[i].frame);
             HSD_JObjAnimAll(birds[i].joint);
             JObjSetTranslate(birds[i].joint, &birds[i].pos);

@@ -16,7 +16,7 @@ extern void fn_801B1660(void *driver, void *target);
 extern void fn_801B158C(void *driver, void *target);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(void *self, void *out, void *out2);
-extern int Item_AdvanceFallingDrop(void *self, void *a, float *out, float f);
+extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern void ItemObject_DecrementCategoryBudget(void *self);
 extern void SpriteSlot_Container_Free(void *self);
 extern double sin(double);
@@ -111,7 +111,7 @@ void fn_80118858(ItemObject *self, BobItemWork *sub)
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
     }
-    Item_AdvanceFallingDrop(self, 0, &groundY, 0.0f);
+    Item_AdvanceFallingDrop(self, 0.0f, 0, &groundY);
     s = sin(0.017453289f * (3.6e+02f * sub->phase));
     self->position.y = self->position.y - (lbl_806D6BD8 * s + lbl_806D6BD8);
     if (self->position.y + self->velocity.y < 8.0f + groundY) {

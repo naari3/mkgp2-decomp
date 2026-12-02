@@ -35,7 +35,7 @@ index be17be7..a7931a2 100644
 -extern void IsCardValid();
 -extern void Sprite_Destroy();
 -extern void Sprite_SetAnimParam();
--extern void fn_801A08B8();
+-extern void SpriteAnim_Create();
 +void *operator new(unsigned long);
 +void operator delete(void *);
  
@@ -151,7 +151,7 @@ index be17be7..a7931a2 100644
 -    li r4, 0x16b
 -    lfs f2, lbl_806DA124(r2)
 -    li r5, 0x1
--    bl fn_801A08B8
+-    bl SpriteAnim_Create
 -    clFlowKart_UpdateDisplay_L_801D79EC:
 -    stw r26, 0x74(r27)
 -    li r3, 0x30
@@ -162,7 +162,7 @@ index be17be7..a7931a2 100644
 -    li r4, 0x16b
 -    lfs f2, lbl_806DA128(r2)
 -    li r5, 0x1
--    bl fn_801A08B8
+-    bl SpriteAnim_Create
 -    clFlowKart_UpdateDisplay_L_801D7A14:
 -    stw r26, 0x78(r27)
 -    li r3, 0x30
@@ -173,7 +173,7 @@ index be17be7..a7931a2 100644
 -    li r4, 0x16b
 -    lfs f2, lbl_806DA12C(r2)
 -    li r5, 0x1
--    bl fn_801A08B8
+-    bl SpriteAnim_Create
 -    clFlowKart_UpdateDisplay_L_801D7A3C:
 -    stw r26, 0x7c(r27)
 -    lis r3, clFlowKart_UpdateDisplay_data_8049BB30@ha
@@ -285,7 +285,7 @@ index be17be7..a7931a2 100644
 -    FlowKartSprite(int id, int flag, float x, float y);
 -};
 -struct FlowKartDisplay {
--    void *vtable;
+-    void *__vt__9clCGameKP;
 -    int state;
 -    unsigned char unknown08[0x6c];
 -    FlowKartSprite *first, *second, *third;
@@ -417,7 +417,7 @@ index d6e4023..df51a95 100644
    "src/game/clFlowKart_UpdateDisplay.c": {
 -    "extab_clFlowKart_UpdateDisplay": "@etb_80015334",
 -    "extabindex_clFlowKart_UpdateDisplay": "@eti_80028130"
-+    "__ct__8FKSpriteFiffi": "fn_801A08B8",
++    "__ct__8FKSpriteFiffi": "SpriteAnim_Create",
 +    "__nw__FUl": "Alloc",
 +    "__dl__FPv": "MemoryManager_TimedFree"
    },

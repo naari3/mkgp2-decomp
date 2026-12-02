@@ -60,8 +60,7 @@ static inline void JObj_RequestMatrixDirty(JObjFlagsView *jobj)
     }
 }
 
-extern "C" void ObjectTree_BlendOrCopy_Timed(void *object, void *source,
-    void *destination, JObjFlagsView *blend, float weight)
+extern "C" void ObjectTree_BlendOrCopy_Timed(void *object, void *source, void *destination, float weight, JObjFlagsView *blend)
 {
     ScopedTimer timer(9);
     ObjectTree_BlendOrCopy(object, source, destination, blend, weight);

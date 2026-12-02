@@ -5,8 +5,8 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_80194108();
-extern void fn_80194130();
+extern void SoundHeap_Free();
+extern void SoundHeap_Alloc();
 extern char lbl_80399F28[];
 extern char lbl_80399FA0[];
 extern char lbl_8039A018[];
@@ -425,7 +425,7 @@ const int lbl_806D7F64 = -256;
 const float lbl_806D7F68[2] = {
     3.2e+02f, -5e+01f
 };
-/* two frame clear colours, RGB (Scene_8014E0C4.cpp) */
+/* two frame clear colours, RGB (clCSSceneAttract.cpp) */
 const unsigned char lbl_806D7F70[8] = {
     0, 0, 0, 255, 255, 255, 0, 0
 };

@@ -16,8 +16,8 @@ extern int fn_8028AF48(int node, unsigned char *players, unsigned char *width);
 extern int fn_8028A808(int node, unsigned char *channels, unsigned char *width);
 extern int fn_8028ACEC(int node, unsigned char *counters);
 extern int fn_8028AE64(int node, unsigned char player, unsigned char byte);
-extern int fn_8028A740(int node, unsigned char channel);
-extern int fn_8028AC1C(int node, unsigned char counter);
+extern int AmJvs_GetAnalog(int node, unsigned char channel);
+extern int AmJvs_GetCoin(int node, unsigned char counter);
 extern int fn_80293580(void);
 
 int JvsInput_PollAndUpdate(void)
@@ -58,12 +58,12 @@ int JvsInput_PollAndUpdate(void)
         }
         for (j = 0; j < analogCount; ++j) {
             if (analogIndex < 8) {
-                g_jvsOperatorBits[ANALOG_BASE + analogIndex++] = fn_8028A740(node, (unsigned char)j);
+                g_jvsOperatorBits[ANALOG_BASE + analogIndex++] = AmJvs_GetAnalog(node, (unsigned char)j);
             }
         }
         for (j = 0; j < counterCount; ++j) {
             if (counterIndex < 4) {
-                g_jvsOperatorBits[COUNTER_BASE + counterIndex++] = fn_8028AC1C(node, (unsigned char)j);
+                g_jvsOperatorBits[COUNTER_BASE + counterIndex++] = AmJvs_GetCoin(node, (unsigned char)j);
             }
         }
         if (node <= fn_8028B0B4() - 2) break;

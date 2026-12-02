@@ -9,20 +9,20 @@
 {"t": "2026-11-08T06:31:59.378932Z", "who": "autopipe4", "op": "take", "id": "N4f8c02"}
 {"t": "2026-11-08T06:32:15.216655Z", "who": "autopipe4", "op": "take", "id": "Q058"}
 {"t": "2026-11-08T06:39:55.934347Z", "who": "autopipe4", "op": "park", "id": "Q058", "note": "autopipe: pragma/decl best 10 (base 10, GC/1.3.2 -), perm best 53"}
-{"t": "2026-11-08T06:40:00.828758Z", "who": "autopipe4", "op": "add", "id": "N679c36", "text": "fn_80246988 | game/RaceDigitLap | 99.90 | autopipe"}
+{"t": "2026-11-08T06:40:00.828758Z", "who": "autopipe4", "op": "add", "id": "N679c36", "text": "SetLapTime__9clRecDispFif | game/RaceDigitLap | 99.90 | autopipe"}
 {"t": "2026-11-08T06:40:00.829307Z", "who": "autopipe4", "op": "take", "id": "N679c36"}
 {"t": "2026-11-08T06:46:40.682623Z", "who": "autopipe4", "op": "park", "id": "N679c36", "note": "autopipe: pragma/decl best 18 (base 18, GC/2.6 -), perm best 4"}
 {"t": "2026-11-08T06:46:44.961590Z", "who": "autopipe4", "op": "take", "id": "Q082"}
 {"t": "2026-11-08T06:53:28.425246Z", "who": "autopipe4", "op": "park", "id": "Q082", "note": "autopipe: pragma/decl best 15 (base 15, GC/1.3.2 -), perm best 15"}
-{"t": "2026-11-08T06:55:34.252252Z", "who": "autopipe4", "op": "add", "id": "N341617", "text": "fn_80187410 | game/objview/fn_80187410 | 99.81 | autopipe"}
+{"t": "2026-11-08T06:55:34.252252Z", "who": "autopipe4", "op": "add", "id": "N341617", "text": "__ct__11clMRAirShipFv | game/objview/fn_80187410 | 99.81 | autopipe"}
 {"t": "2026-11-08T06:55:34.252664Z", "who": "autopipe4", "op": "take", "id": "N341617"}
 {"t": "2026-11-08T07:02:15.826101Z", "who": "autopipe4", "op": "park", "id": "N341617", "note": "autopipe: pragma/decl best 26 (base 26, GC/1.3.2 -), perm best 6"}
-{"t": "2026-11-08T07:02:22.514048Z", "who": "autopipe4", "op": "add", "id": "Nd2e5d7", "text": "fn_8016AB58 | game/mapeffect/Jungle16ACtor | 99.79 | autopipe"}
+{"t": "2026-11-08T07:02:22.514048Z", "who": "autopipe4", "op": "add", "id": "Nd2e5d7", "text": "__ct__11clDKOstrichFv | game/mapeffect/Jungle16ACtor | 99.79 | autopipe"}
 {"t": "2026-11-08T07:02:22.514718Z", "who": "autopipe4", "op": "take", "id": "Nd2e5d7"}
 {"t": "2026-11-08T07:09:03.859887Z", "who": "autopipe4", "op": "park", "id": "Nd2e5d7", "note": "autopipe: pragma/decl best 21 (base 21, GC/1.3.2 -), perm best 4"}
 {"t": "2026-11-08T07:11:08.031663Z", "who": "autopipe4", "op": "take", "id": "N950f1c"}
 {"t": "2026-11-08T07:17:51.291094Z", "who": "autopipe4", "op": "park", "id": "N950f1c", "note": "autopipe: pragma/decl best 25 (base 25, GC/1.3.2 -), perm best 18"}
-{"t": "2026-11-08T07:19:58.426926Z", "who": "autopipe4", "op": "add", "id": "N8bf2b3", "text": "fn_801F2BC8 | game/NamCamFlow | 99.64 | autopipe"}
+{"t": "2026-11-08T07:19:58.426926Z", "who": "autopipe4", "op": "add", "id": "N8bf2b3", "text": "Update__11clEzNamCam2Fv | game/NamCamFlow | 99.64 | autopipe"}
 {"t": "2026-11-08T07:19:58.427686Z", "who": "autopipe4", "op": "take", "id": "N8bf2b3"}
 {"t": "2026-11-08T07:27:01.429964Z", "who": "autopipe4", "op": "park", "id": "N8bf2b3", "note": "autopipe: pragma/decl best 36 (base 36, GC/1.3.2 -), perm best 81"}
 {"t": "2026-11-08T07:27:07.455076Z", "who": "autopipe4", "op": "add", "id": "Nd0457d", "text": "clFlowCourse_Dtor | game/clFlowCourse | 99.62 | autopipe"}
@@ -46,7 +46,7 @@
 {"t": "2026-11-08T08:53:36.417429Z", "who": "autopipe4", "op": "park", "id": "N78c72f", "note": "autopipe4 11-08: now 98.01; diff = inline jvsFailReplies loop vars (target i r8 j r9, ours r3/r4 with temps in r5-r9). swap i/j decl, int res, tx.result direct, split c decl: no gain (inline is shared with another fn)."}
 {"t": "2026-11-08T08:54:29.307271Z", "who": "autopipe4", "op": "add", "id": "N9d9b8a", "text": "fn_8028CB64 | triforce/amnet_nm3 | 96.55 | autopipe4 11-08: only out(r29)/kind(r30) callee swap; decl perms, PollKind inline, index inline, *out direct: no gain"}
 {"t": "2026-11-08T08:55:38.805794Z", "who": "autopipe4", "op": "take", "id": "N913e46"}
-{"t": "2026-11-08T08:57:52.673020Z", "who": "autopipe4", "op": "park", "id": "N913e46", "note": "autopipe4 11-08: 97.40 (4a65614: size + 0xC + align - 1, buffer after words). Left: fn_8028812C arg scheduling (target extrwi mode before lbl@l/e->addr; mode/len locals, buffer var worse) + Checksum vs hdr->sum cmplw operand order (shared inline in ambackup_private.h; swapping != sides no effect)."}
+{"t": "2026-11-08T08:57:52.673020Z", "who": "autopipe4", "op": "park", "id": "N913e46", "note": "autopipe4 11-08: 97.40 (4a65614: size + 0xC + align - 1, buffer after words). Left: BackupReadBytes arg scheduling (target extrwi mode before lbl@l/e->addr; mode/len locals, buffer var worse) + Checksum vs hdr->sum cmplw operand order (shared inline in ambackup_private.h; swapping != sides no effect)."}
 {"t": "2026-11-08T08:58:30.381964Z", "who": "autopipe4", "op": "take", "id": "N945253"}
 {"t": "2026-11-08T08:59:25.203696Z", "who": "autopipe4", "op": "park", "id": "N945253", "note": "autopipe4 11-08: target loop guard is cmplwi n,0 + ble (ours beq) and keeps n in one reg for the unrolled remainder (ours mr r3,r6 copy); n/mulli temp r5/r6 swap. Tried s32 n (cmpwi, 95.6), while(n--), n!=0, up-count i (66%), dst end ptr, count local: no gain."}
 {"t": "2026-11-08T08:59:39.095526Z", "who": "autopipe4", "op": "take", "id": "N53b9e9"}

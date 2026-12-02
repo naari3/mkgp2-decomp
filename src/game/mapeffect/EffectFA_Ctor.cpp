@@ -10,7 +10,7 @@ static inline void InitModels() {
     for (int i = 0; i < 3; i++) {
         lbl_80491224[i] = new clNormal3D(EffectFA_Ctor_data_80491218[i], 0);
         HSD_JObjSetFlagsAll(Archive_GetRootJObj(lbl_80491224[i]), 0x200);
-        fn_801826F8(Archive_GetRootJObj(lbl_80491224[i]), lbl_80495988);
+        JObjTree_SetMObjBuffers(Archive_GetRootJObj(lbl_80491224[i]), lbl_80495988);
     }
 }
 
@@ -18,11 +18,11 @@ MapEffectFA::MapEffectFA() {
     const char *data = EffectFA_Ctor_rodata_8036D960;
     if (lbl_806D15D8 == 0) {
         lbl_806D15D0 = new clNormal3D(data + 0x71c, 1);
-        clNormal3D_SetScale(lbl_806D15D0, 0, lbl_806D8C28, lbl_806D8C30, lbl_806D8C28, lbl_806D8C28);
+        clNormal3D_SetScale(lbl_806D15D0, lbl_806D8C28, 0, lbl_806D8C30, lbl_806D8C28, lbl_806D8C28);
         lbl_806D15D4 = ResolveJointByName(lbl_806D15D0, data + 0x72c);
-        fn_801825FC();
+        MObjDefaultClass_Override();
         InitModels();
-        fn_801825C8();
+        MObjDefaultClass_Restore();
     }
     lbl_806D15D8++;
     position.x = lbl_806D8C28;

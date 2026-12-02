@@ -2,10 +2,10 @@
  * Mini-game setup (.text 0x80122E80..0x8012347C): the per-course tables and
  * their lookups, the mini-game base class clCGame, the factory
  * MiniGame_CreateByCourseid and the timer lookup. One translation unit: its
- * static initializer (fn_801232E0, the last function) fills the last entry of
+ * static initializer (__sinit_MiniGame_c, the last function) fills the last entry of
  * the 24 step tables, which sit between the first and the second pointer
  * table of this file's .data.
- * Compiled with -inline deferred (base list and vtable come before the
+ * Compiled with -inline deferred (base list and __vt__9clCGameKP come before the
  * factory's jump table in .data), so the functions are written from the last
  * address to the first.
  *
@@ -27,7 +27,7 @@ extern const int MiniGame_GetTimerValue_rodata_80355078[][3][2];
 extern const int MiniGame_GetTimerValue_rodata_803554E0[][3][2];
 extern unsigned char IsCardValid(void);
 void HSD_FObjForceLinearInterp(int);
-void fn_801DE6E8();
+void clEnemyParam_Release();
 void SetCourseScene3D(void *);
 struct CoinTable;
 
@@ -405,7 +405,7 @@ void *MiniGame_CreateByCourseid(void) {
 
 clCGame::~clCGame() {
     HSD_FObjForceLinearInterp(0);
-    fn_801DE6E8();
+    clEnemyParam_Release();
     SetCourseScene3D(0);
 }
 

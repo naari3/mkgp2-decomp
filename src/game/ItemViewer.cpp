@@ -3,9 +3,9 @@
  * stick edits the selected field (position, rotation, scale, light color, or
  * the item number itself), Y toggles the field list and B leaves.
  *
- * A real class: the compiler emits its base list, vtable (804F211C), RTTI
+ * A real class: the compiler emits its base list, __vt__9clCGameKP (804F211C), RTTI
  * records and names. The base clSceneInterface keeps its table elsewhere
- * (lbl_803FE0C8). Built with -inline deferred, so the functions are written
+ * (__vt__16clSceneInterface). Built with -inline deferred, so the functions are written
  * in reverse address order (docs/notes/rtti_classes.md, "clItemViewer").
  */
 
@@ -42,21 +42,21 @@ extern float ItemViewer_data_806D0A78;
 extern const char lbl_806DC1E8[2];
 extern const char lbl_806DC218[8];
 void *ItemRes_LookupByKey_Thunk(int key);
-ShowXform *fn_8013BE98(int item);
-void fn_8013D59C(ShowModel *m, float x, float y, float z);
-void fn_8013D608(ShowModel *m, float x, float y, float z);
-void fn_8013D634(ShowModel *m, float x, float y, float z);
-void fn_8013D660(ShowModel *m, float x, float y);
-void fn_8013D738(ShowModel *m, float a, float b);
+ShowXform *Item_GetDisplayXform(int item);
+void clCSModel_SetRotation(ShowModel *m, float x, float y, float z);
+void clCSModel_SetScale(ShowModel *m, float x, float y, float z);
+void clCSModel_SetPos(ShowModel *m, float x, float y, float z);
+void clCSModel_SetScreenPos(ShowModel *m, float x, float y);
+void clCSModel_SetScreenScale(ShowModel *m, float a, float b);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
-const char *fn_8023DAA8(int item);
+const char *Item_GetLocalizedName(int item);
 void DebugPrintf(const char *fmt, ...);
-void fn_8011FAFC(ResCtrl *rc, int a);
-void fn_8011F994(int mode);
-void fn_8011FAB8(void);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *ctx, InfoText *text, int a);
+void SpriteHandle_DrawOnce(ResCtrl *rc, int a);
+void SpriteHandle_DrawSingleLayer(int mode);
+void SpriteHandle_DrawAllLayersThunk2(void);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *ctx, InfoText *text, int a);
 }
 
 /* Leading zero object of the unit's .rodata; nothing in the unit reads it. */
@@ -116,7 +116,7 @@ static inline float WrapUnit(float v) {
     return v;
 }
 
-extern "C" clItemViewer *fn_80254F74(void) {
+extern "C" clItemViewer *clItemViewer_Create(void) {
     return new clItemViewer;
 }
 
@@ -211,9 +211,9 @@ void clItemViewer::Update() {
     }
     if (model) {
         float s = 0.02f * scale;
-        fn_8013D634(model, 0.02f * pos[0], 0.02f * pos[1], 0.02f * pos[2]);
-        fn_8013D59C(model, 0.017453292f * rot[0], 0.017453292f * rot[1], 0.017453292f * rot[2]);
-        fn_8013D608(model, s, s, s);
+        clCSModel_SetPos(model, 0.02f * pos[0], 0.02f * pos[1], 0.02f * pos[2]);
+        clCSModel_SetRotation(model, 0.017453292f * rot[0], 0.017453292f * rot[1], 0.017453292f * rot[2]);
+        clCSModel_SetScale(model, s, s, s);
     }
 }
 
@@ -227,53 +227,53 @@ void clItemViewer::Draw() {
         ((unsigned char)(int)(255.0f * color[1]) << 16) |
         ((unsigned char)(int)(255.0f * color[2]) << 8) | 0xFF;
     rc.SetColor(c);
-    fn_8011FAFC(&rc, 0);
-    fn_8011F994(0);
+    SpriteHandle_DrawOnce(&rc, 0);
+    SpriteHandle_DrawSingleLayer(0);
     if (model) {
         model->Render();
     }
     if (showInfo == 1) {
-        void *ctx = fn_801F8E58();
+        void *ctx = TextRenderer_GetInstance();
         InfoText text;
         text.color = 0xFFFFFFFF;
-        fn_801F93EC(text.tm(), 20.0f, 20.0f * field + 50.0f);
+        TexMgr_SetPos(text.tm(), 20.0f, 20.0f * field + 50.0f);
         TexMgr_SetTexture(text.tm(), lbl_806DC218);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 50.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 50.0f);
         TexMgr_SetTexture(text.tm(), "Pos   x=%3.1f", pos[0]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 70.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 70.0f);
         TexMgr_SetTexture(text.tm(), "Pos   y=%3.1f", pos[1]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 90.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 90.0f);
         TexMgr_SetTexture(text.tm(), "Pos   z=%3.1f", pos[2]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 110.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 110.0f);
         TexMgr_SetTexture(text.tm(), "Rot   x=%3.1f", rot[0]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 130.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 130.0f);
         TexMgr_SetTexture(text.tm(), "Rot   y=%3.1f", rot[1]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 150.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 150.0f);
         TexMgr_SetTexture(text.tm(), "Rot   z=%3.1f", rot[2]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 170.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 170.0f);
         TexMgr_SetTexture(text.tm(), "Scale  =%2.2f", scale);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 190.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 190.0f);
         TexMgr_SetTexture(text.tm(), "Color r=%1.2f", color[0]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 210.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 210.0f);
         TexMgr_SetTexture(text.tm(), "Color g=%1.2f", color[1]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 230.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 230.0f);
         TexMgr_SetTexture(text.tm(), "Color b=%1.2f", color[2]);
-        fn_801F8A34(ctx, &text, 7);
-        fn_801F93EC(text.tm(), 50.0f, 250.0f);
+        TextRenderer_Draw(ctx, &text, 7);
+        TexMgr_SetPos(text.tm(), 50.0f, 250.0f);
         TexMgr_SetTexture(text.tm(), "Next Item");
-        fn_801F8A34(ctx, &text, 7);
+        TextRenderer_Draw(ctx, &text, 7);
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 void clItemViewer::LoadModel() {
@@ -283,14 +283,14 @@ void clItemViewer::LoadModel() {
         model = 0;
     }
     if (item < 0x9F) {
-        ShowXform *xf = fn_8013BE98(item);
+        ShowXform *xf = Item_GetDisplayXform(item);
         s = 0.02f * xf->scale;
         model = new ShowModel(ItemRes_LookupByKey_Thunk(item), 0);
-        fn_8013D738(model, 0.0f, 1.0f);
-        fn_8013D660(model, 320.0f, 240.0f);
-        fn_8013D634(model, 0.02f * xf->pos[0], 0.02f * xf->pos[1], 0.02f * xf->pos[2]);
-        fn_8013D59C(model, 0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
-        fn_8013D608(model, s, s, s);
+        clCSModel_SetScreenScale(model, 0.0f, 1.0f);
+        clCSModel_SetScreenPos(model, 320.0f, 240.0f);
+        clCSModel_SetPos(model, 0.02f * xf->pos[0], 0.02f * xf->pos[1], 0.02f * xf->pos[2]);
+        clCSModel_SetRotation(model, 0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
+        clCSModel_SetScale(model, s, s, s);
         pos[0] = xf->pos[0];
         pos[1] = xf->pos[1];
         pos[2] = xf->pos[2];
@@ -302,11 +302,11 @@ void clItemViewer::LoadModel() {
         const ViewerEntry *e = &ItemViewer_rodata_803F1234[item - 0x9F];
         s = 0.02f * e->xf.scale;
         model = new ShowModel((void *)e->file, 0);
-        fn_8013D738(model, 0.0f, 1.0f);
-        fn_8013D660(model, 320.0f, 240.0f);
-        fn_8013D634(model, 0.02f * e->xf.pos[0], 0.02f * e->xf.pos[1], 0.02f * e->xf.pos[2]);
-        fn_8013D59C(model, 0.017453292f * e->xf.rot[0], 0.017453292f * e->xf.rot[1], 0.017453292f * e->xf.rot[2]);
-        fn_8013D608(model, s, s, s);
+        clCSModel_SetScreenScale(model, 0.0f, 1.0f);
+        clCSModel_SetScreenPos(model, 320.0f, 240.0f);
+        clCSModel_SetPos(model, 0.02f * e->xf.pos[0], 0.02f * e->xf.pos[1], 0.02f * e->xf.pos[2]);
+        clCSModel_SetRotation(model, 0.017453292f * e->xf.rot[0], 0.017453292f * e->xf.rot[1], 0.017453292f * e->xf.rot[2]);
+        clCSModel_SetScale(model, s, s, s);
         pos[0] = e->xf.pos[0];
         pos[1] = e->xf.pos[1];
         pos[2] = e->xf.pos[2];
@@ -324,7 +324,7 @@ void clItemViewer::LoadModel() {
 void clItemViewer::PrintTrans() {
     DebugPrintf(lbl_806DC1E8);
     DebugPrintf("[ItemTrans]\n");
-    DebugPrintf("ItemName = %s\n", fn_8023DAA8(item));
+    DebugPrintf("ItemName = %s\n", Item_GetLocalizedName(item));
     DebugPrintf("Pos.x = %f\n", pos[0]);
     DebugPrintf("Pos.y = %f\n", pos[1]);
     DebugPrintf("Pos.z = %f\n", pos[2]);

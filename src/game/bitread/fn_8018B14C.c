@@ -12,13 +12,13 @@ static inline unsigned char ReadBits(int start, int n) {
     return result;
 }
 
-extern short fn_801F8DB0(int value);
+extern short CardChar_ToGlyphCode(int value);
 void fn_8018B14C(short *dest) {
     if (lbl_806D1698) {
         int i;
         short *out = dest;
         for (i = 0; i < 5 && i < 5; i++) {
-            out[i] = fn_801F8DB0(ReadBits(lbl_80377C00[i], lbl_80377BE0[i]));
+            out[i] = CardChar_ToGlyphCode(ReadBits(lbl_80377C00[i], lbl_80377BE0[i]));
         }
     }
 }

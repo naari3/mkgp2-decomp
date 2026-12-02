@@ -2,7 +2,7 @@
  * The TU owns .data 0x8049B1E0..0x8049B4A8 (row layouts, row animations,
  * cup map ids, then the compiler's RTTI/vtable and jump tables), .rodata
  * 0x8039B990..0x8039BF88 and the RTTI .sdata. clFlowCourse_Init addresses
- * the row table and the vtable off one pooled .data base.
+ * the row table and the __vt__9clCGameKP off one pooled .data base.
  * Each former file keeps its own declarations in a namespace. */
 #define CourseFlow clFlowCourse
 #define CourseBase clFlowProcess
@@ -72,7 +72,7 @@ typedef struct CourseSel {
 } CourseSel;
 
 extern CupNames clFlowCourse_data_8049B388[8];
-void fn_80121E10(void *ctrl);
+void ResCtrl_Clear(void *ctrl);
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 
 }
@@ -131,8 +131,8 @@ typedef struct ItemSelectView {
 } ItemSelectView;
 
 extern int g_gameMode;
-extern void fn_801A0004(Sprite *s);
-extern void fn_8011FAFC(void *ctrl, int layer);
+extern void SpriteAnim_Draw(Sprite *s);
+extern void SpriteHandle_DrawOnce(void *ctrl, int layer);
 
 }
 }
@@ -232,8 +232,8 @@ void Sprite_SetAnimParam(CourseSprite *, int, short);
 void Sprite_SetupAnim(CourseSprite *, int, int, int);
 unsigned char Sprite_AdvanceAnim(CourseSprite *, float);
 void fn_801A0550(CourseSprite *);
-void fn_8019FF6C(CourseSprite *, int);
-void fn_80121E10(ResCtrl *);
+void SpriteAnim_SetFlag(CourseSprite *, int);
+void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);
 void fn_801699D8(int, int);
 void fn_801B7CAC();
@@ -276,7 +276,7 @@ static inline void UpdatePreview(CourseFlow *self, int selection) {
     int cup = selection / 2;
     *self->mapIdA = clFlowCourse_data_8049B388[cup][0];
     *self->mapIdB = clFlowCourse_data_8049B388[cup][1];
-    fn_80121E10(&self->preview);
+    ResCtrl_Clear(&self->preview);
     self->preview.resId = GetCourseShortIdByCupAndMirror(CourseCup(cup), selection % 2);
     self->preview.Show((265.0f), (388.0f), (1.0f));
 }
@@ -339,7 +339,7 @@ struct CourseData {
     char pad168[0x1A8-0x168];
     short mapIds[9][2];
     char pad1CC[8];
-    int vtable[5];
+    int __vt__9clCGameKP[5];
 };
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
@@ -348,14 +348,14 @@ void fn_80169C44();
 void SetScreenBrightness(float);
 void SetReverseRoundFlag(int);
 void fn_801B87D8();
-void fn_801A1678();
+void SpriteSystem_ReleaseResources();
 void SpriteSystem_EnsureInit();
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);
 void PreloadResource(int);
 void SetSyncTarget(int);
-short *fn_801A0310(CourseSprite *, int);
-void fn_80121E10(ResCtrl *);
+short *SpriteAnim_FindParam(CourseSprite *, int);
+void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);
 int fn_801B8918(int);
 void InitBGM();
@@ -501,14 +501,14 @@ CourseFlow::CourseFlow() {
     FlowSetSpritePosition(right, (9.6e+02f), (213.0f));
     map = new CourseSprite(0x17F, 1, (92.0f), (383.0f),
         (0.6f), (0.6f), (0.0f), (0.0f));
-    mapIdA = fn_801A0310(map, 0x1777);
-    mapIdB = fn_801A0310(map, 0x1780);
+    mapIdA = SpriteAnim_FindParam(map, 0x1777);
+    mapIdB = SpriteAnim_FindParam(map, 0x1780);
     sel = selection;
     cup = sel / 2;
     mapIds = course_data::clFlowCourse_data_8049B388;
     *mapIdA = mapIds[cup][0];
     *mapIdB = mapIds[cup][1];
-    fn_80121E10(&preview);
+    ResCtrl_Clear(&preview);
     preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), sel % 2);
     preview.Show((265.0f), (388.0f), (1.0f));
     preview.SetColor(0xFFFFFF00);
@@ -570,7 +570,7 @@ CourseFlow::~CourseFlow() {
     delete fieldC0;
     for (int i = 0; i < 18; i++) delete slots[i].sprite;
     fn_801B87D8();
-    fn_801A1678();
+    SpriteSystem_ReleaseResources();
 }
 
 namespace course_update {
@@ -646,7 +646,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 Sprite_SetAnimParam(self->fieldC4, 0x1970, animIds[self->selection / 2]);
                 fn_801A0550(self->fieldC4);
                 SetSpritePosition(self->fieldC4, (3.2e+02f), (386.0f));
-                fn_8019FF6C(self->fieldC4, 1);
+                SpriteAnim_SetFlag(self->fieldC4, 1);
             }
             fn_801B7CAC(); lbl_806CF12C = self->selection;
         }
@@ -791,20 +791,20 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
     }
     if (self->left) {
         if (!Sprite_AdvanceAnim(self->left, (0.0165f)) && !self->field06) {
-            Sprite_SetupAnim(self->left, 0x16D, 1, 0); fn_8019FF6C(self->left, 1);
+            Sprite_SetupAnim(self->left, 0x16D, 1, 0); SpriteAnim_SetFlag(self->left, 1);
         }
         SetSpritePosition(self->left, (3.2e+02f) + self->field14, (213.0f));
     }
     if (self->right) {
         if (!Sprite_AdvanceAnim(self->right, (0.0165f)) && !self->field06) {
-            Sprite_SetupAnim(self->right, 0x16F, 1, 0); fn_8019FF6C(self->right, 1);
+            Sprite_SetupAnim(self->right, 0x16F, 1, 0); SpriteAnim_SetFlag(self->right, 1);
         }
         SetSpritePosition(self->right, (9.6e+02f) + self->field14, (213.0f));
     }
     if (self->fieldC4 && !Sprite_AdvanceAnim(self->fieldC4, (0.0165f)) && !self->field06) {
         Sprite_SetupAnim(self->fieldC4, 0x1BF, 0, 0);
         Sprite_SetAnimParam(self->fieldC4, 0x1970, 0x196F);
-        fn_801A0550(self->fieldC4); fn_8019FF6C(self->fieldC4, 1);
+        fn_801A0550(self->fieldC4); SpriteAnim_SetFlag(self->fieldC4, 1);
     }
     if (self->fieldBC) {
         Sprite_AdvanceAnim(self->fieldBC, (0.0165f));
@@ -860,63 +860,63 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
 }
 namespace course_draw {
 extern "C" {
-void fn_801CF188(ItemSelectView *self)
+void Draw__12clFlowCourseFv(ItemSelectView *self)
 {
     LinkBanner *b;
     int i;
     int j;
 
     if (self->bg != 0) {
-        fn_801A0004(self->bg);
+        SpriteAnim_Draw(self->bg);
     }
     if (self->frame != 0) {
-        fn_801A0004(self->frame);
+        SpriteAnim_Draw(self->frame);
     }
     if (self->arrowL != 0) {
-        fn_801A0004(self->arrowL);
+        SpriteAnim_Draw(self->arrowL);
     }
     if (self->title != 0) {
-        fn_801A0004(self->title);
+        SpriteAnim_Draw(self->title);
     }
     if (self->cursor != 0) {
-        fn_801A0004(self->cursor);
+        SpriteAnim_Draw(self->cursor);
     }
     if (self->arrowR != 0) {
-        fn_801A0004(self->arrowR);
+        SpriteAnim_Draw(self->arrowR);
     }
     if (self->help != 0) {
-        fn_801A0004(self->help);
+        SpriteAnim_Draw(self->help);
     }
     if (self->timer != 0) {
-        fn_801A0004(self->timer);
+        SpriteAnim_Draw(self->timer);
     }
-    fn_8011FAFC(self->fade, 5);
+    SpriteHandle_DrawOnce(self->fade, 5);
     if (self->badge != 0 && self->badge->visible) {
-        fn_801A0004(self->badge->sprite);
+        SpriteAnim_Draw(self->badge->sprite);
     }
     for (i = 0; i < 18; i++) {
         if (i != self->selected && self->items[i].sprite != 0) {
-            fn_801A0004(self->items[i].sprite);
+            SpriteAnim_Draw(self->items[i].sprite);
         }
     }
     if (self->items[self->selected].sprite != 0) {
-        fn_801A0004(self->items[self->selected].sprite);
+        SpriteAnim_Draw(self->items[self->selected].sprite);
     }
     if (self->extra0 != 0 && self->showExtra0) {
-        fn_801A0004(self->extra0);
+        SpriteAnim_Draw(self->extra0);
     }
     if (self->extra1 != 0 && self->showExtra1) {
-        fn_801A0004(self->extra1);
+        SpriteAnim_Draw(self->extra1);
     }
     if (g_gameMode == 2) {
         for (j = 0; j < 4; j++) {
-            fn_8011FAFC(self->players[j], self->players[j]->layer);
+            SpriteHandle_DrawOnce(self->players[j], self->players[j]->layer);
         }
         b = self->banner;
         if (b != 0 && b->state != 3) {
-            fn_8011FAFC(b->ctrl0, 6);
-            fn_8011FAFC(b->ctrl1, 6);
-            fn_8011FAFC(b->ctrl2, 6);
+            SpriteHandle_DrawOnce(b->ctrl0, 6);
+            SpriteHandle_DrawOnce(b->ctrl1, 6);
+            SpriteHandle_DrawOnce(b->ctrl2, 6);
         }
     }
 }
@@ -956,7 +956,7 @@ extern "C" int fn_801CEB78(CourseRows *self, int index, int state) {
         fn_801A0550(row->sprite);
         SetRowScale(row->sprite,animations[2].scale);
         row->sprite->SetPos(layout->x + self->x,layout->alternateY);
-        fn_8019FF6C(row->sprite,1);
+        SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
     case 3: {
@@ -996,7 +996,7 @@ extern "C" int fn_801CEB78(CourseRows *self, int index, int state) {
         fn_801A0550(row->sprite);
         SetRowScale(row->sprite,animations[5].scale);
         row->sprite->SetPos(layout->x + self->x,layout->y);
-        fn_8019FF6C(row->sprite,1);
+        SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
     case 6: {
@@ -1010,7 +1010,7 @@ extern "C" int fn_801CEB78(CourseRows *self, int index, int state) {
         fn_801A0550(row->sprite);
         SetRowScale(row->sprite,animations[6].scale);
         row->sprite->SetPos(layout->x + self->x,layout->y);
-        fn_8019FF6C(row->sprite,1);
+        SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
     case 7: {
@@ -1046,7 +1046,7 @@ extern "C" int fn_801CE918(CourseRows *self, int index) {
         fn_801A0550(row->sprite);
         SetRowScale(row->sprite,animations[5].scale);
         row->sprite->SetPos(layout->x + self->x,layout->y);
-        fn_8019FF6C(row->sprite,1);
+        SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
     case 2: break;
@@ -1061,7 +1061,7 @@ extern "C" int fn_801CE918(CourseRows *self, int index) {
         fn_801A0550(row->sprite);
         SetRowScale(row->sprite,animations[2].scale);
         row->sprite->SetPos(layout->x + self->x,layout->alternateY);
-        fn_8019FF6C(row->sprite,1);
+        SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
     case 4:
@@ -1083,7 +1083,7 @@ void fn_801CE800(CourseSel *sel, int index) {
 
     *sel->nameA = clFlowCourse_data_8049B388[cup].first;
     *sel->nameB = clFlowCourse_data_8049B388[cup].second;
-    fn_80121E10(&sel->course);
+    ResCtrl_Clear(&sel->course);
     switch (cup) {
     case 0:
         cupId = 7;

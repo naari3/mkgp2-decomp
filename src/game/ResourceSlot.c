@@ -41,7 +41,7 @@ extern void MemoryManager_Free(void *p);
 
 extern signed char lbl_806D14FD;
 
-void fn_8011DC20(ResourceSlot *slot) {
+void ResEntry_Release(ResourceSlot *slot) {
     if (slot->palette && slot->id < 0x2B00) {
         TEXReleasePalette(&slot->palette);
     }

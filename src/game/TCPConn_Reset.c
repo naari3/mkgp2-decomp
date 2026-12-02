@@ -3,29 +3,37 @@
  * Marks a TCP connection as resetting and seeds the retry/timeout counter
  * based on whether the global game timer has expired.
  *
- * conn layout (offsets in bytes):
- *   +0x0C  state    (10 = closed/terminal; 1 = resetting)
- *   +0x38  retry    (0xF when timer still running, 0 when expired)
+ * state: 10 = closed/terminal, 1 = resetting. portCycle: 0xF while the
+ * timer still runs, 0 once it has expired (TCPConnCloseInit's name).
  *
  * Returns 1 on successful reset, 0 when the connection is already terminal.
  */
 
+typedef struct TCPConnResetView {
+    int socket;
+    int retry;
+    int mode;
+    int state;
+    unsigned char pad10[0x28];
+    int portCycle;
+} TCPConnResetView;
+
 extern unsigned int IsGlobalTimerExpired(void);
 
 #pragma exceptions on
-int TCPConn_Reset(int conn) {
+int TCPConn_Reset(TCPConnResetView *conn) {
     int ret;
     unsigned char timerExpired;
 
-    if (*(int *)(conn + 0xC) == 10) {
+    if (conn->state == 10) {
         ret = 0;
     } else {
-        *(int *)(conn + 0xC) = 1;
+        conn->state = 1;
         timerExpired = (unsigned char)IsGlobalTimerExpired();
         if (timerExpired) {
-            *(int *)(conn + 0x38) = 0;
+            conn->portCycle = 0;
         } else {
-            *(int *)(conn + 0x38) = 0xF;
+            conn->portCycle = 0xF;
         }
         ret = 1;
     }

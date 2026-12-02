@@ -6,14 +6,14 @@
    tables and the two message strings, and its .sdata holds the sprite-group
    descriptors of both halves followed by the two RTTI records, so the halves
    were one file. Built with -RTTI on -rostr -inline deferred,auto: the
-   compiler emits the vtable, base list and RTTI, and generates the functions
+   compiler emits the __vt__9clCGameKP, base list and RTTI, and generates the functions
    last to first, so they are defined below in reverse address order.
 
    Every table and string below is in the .rodata pool (0x803DC0C0..
    0x803DC318), reached off one section anchor. Split apart, the anchor
    offsets turn into separate lis/addi pairs, and a pointer past the end of a
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
-   fn_80238D9C and the ItemSelectState ctor only match with the data owned
+   ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
 #include "game/types/size_t.h"
 #ifdef __MWERKS__
@@ -41,13 +41,13 @@ struct ItemGridState {
     ~ItemGridState();
 };
 struct ResCtrl {
-    int resId; int field4, mode, fieldc; unsigned char flag, pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    int resId; int pad_4, mode, pad_c; unsigned char flag, pad11[3];
+    float x, y, z, width, height, rotation, scaleX, scaleY;
     unsigned int colors[4]; int tail[5];
     ResCtrl(); ~ResCtrl() {}
 };
 #include "game/types/PlayerData.h"
-struct ItemSelectInput { char pad00[4]; unsigned char active, pad05[0xf]; int dir, held, submode; };
+#include "game/types/InputState.h"
 struct RefillSingleton { int state; char opaque[0x58]; RefillSingleton(); };
 
 extern "C" {
@@ -84,50 +84,52 @@ static const float choiceY[6] = {230.0f, 261.0f, 292.0f, 323.0f, 354.0f, 385.0f}
 static const int choiceResources[3] = {0x1424, 0x1423, 0x1425};
 
 extern "C" {
-extern unsigned char g_playerData[];
-extern int g_characterId;
+extern PlayerData g_playerData;
+/* s32 (long) in the original: the conversion into the int local gives
+ * RefillItem a fresh read that keeps the selection stores in order. */
+extern long g_characterId;
 extern unsigned char lbl_806D1264[3];
-extern ItemSelectInput *g_pInputState;
+extern InputState *g_pInputState;
 extern RefillSingleton *lbl_806D1A88;
-void fn_8023AA0C(RefillChoice *, int);
-void fn_8023AC14(RefillChoice *);
-int fn_8023D844(int, int);
-unsigned char fn_8023D860(int);
-int fn_8023D7A8(int);
-int PlayerData_ResolveUnlockedIdByIndex(void *, int);
+void RefillChoice_MoveCursor(RefillChoice *, int);
+void RefillChoice_Update(RefillChoice *);
+int ItemUnlock_Get(int, int);
+unsigned char ItemUnlock_Contains(int);
+int ItemUnlock_FindColumn(int);
+int PlayerData_ResolveUnlockedIdByIndex(PlayerData *, int);
 int Item_GetDescriptorField0(int, void *);
 int Item_GetDescriptorFieldC(int);
 int Item_GetDescriptorField8(int);
-const char *fn_8023DAA8(int);
+const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
 void SpriteAnimParamBlock_Reload(void *, int);
 void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 void SpriteGroup_CreateOrInit(void *, const void *, int, float, float);
 void SpriteAnimHandle_Destroy(void *, int);
 void PreloadResource(int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 unsigned int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(unsigned int);
 int Sprite_AdvanceAnim(RefillSprite *, float);
-void fn_8011F804(int, float, float);
-void fn_80120A08(int);
-void fn_8019FF6C(RefillSprite *, int);
-unsigned char fn_8019FF8C(RefillSprite *, int, void *);
-unsigned char fn_801D6F30(void *, int, int);
+void SpriteHandle_SetPos(int, float, float);
+void ReleaseResource(int);
+void SpriteAnim_SetFlag(RefillSprite *, int);
+unsigned char SpriteAnim_Sample(RefillSprite *, int, void *);
+unsigned char PlayerData_HasItem(PlayerData *, int, int);
 int isJapanese();
 void TexMgr_SetTexture(TextManager *, const char *, ...);
-void fn_801F93EC(TextManager *, float, float);
-void fn_801F8E90(TextManager *);
-void fn_801FE300();
-void fn_801FE324();
-void fn_801FE348();
-void fn_801FE36C();
-void fn_801FE390();
-void fn_80232284(RefillSingleton *, float);
-void fn_8023F1C8(void *);
+void TexMgr_SetPos(TextManager *, float, float);
+void TexMgr_ApplyAlign(TextManager *);
+void UiSE_Decide();
+void UiSE_KeyPress();
+void UiSE_Decide2();
+void UiSE_CursorMove();
+void UiSE_SelectChange();
+void clTimerDisp_SetTime(RefillSingleton *, float);
+void SpriteAnimHandle_Flush(void *);
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
 int ItemSelectState_data_806D0728 = 81;
 int ItemSelectState_data_806D072C = 88;
@@ -183,20 +185,17 @@ inline ItemGridState::~ItemGridState() {
         }
     }
     SpriteHandle_Destroy(this->handle);
-    fn_80120A08(0x192A);
-    fn_80120A08(0x192C);
+    ReleaseResource(0x192A);
+    ReleaseResource(0x192C);
 }
 
 static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
 static inline RefillSprite *GroupSprite(void *group) { return ((RefillGroup *)group)->sprite; }
 static inline int RefillItem(int column, int row) {
-    /* fakematch (hand): the no-op (int) cast gives a fresh character read here,
-     * which keeps the selection stores in order (it used to be a volatile read).
-     * natural: read g_characterId directly. */
-    int character = (int)g_characterId;
+    int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
-    if (column >= 10) return fn_8023D844(character, row);
+    if (column >= 10) return ItemUnlock_Get(character, row);
     const int (*items)[10] = ItemSelectState_rodata_803DC180;
     return items[row][column];
 }
@@ -207,11 +206,11 @@ static inline int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
-    if (column >= 10) return fn_8023D844(character, row);
+    if (column >= 10) return ItemUnlock_Get(character, row);
     return items[row][column];
 }
 static inline void SelectChoice(RefillChoice *choice, int slot, const int *resources) {
-    unsigned char *playerData = g_playerData;
+    PlayerData *playerData = &g_playerData;
     choice->selected = 1;
     choice->timer = 0;
     SpriteAnimParamBlock_Reload(choice->groups[1], slot + 0x4e);
@@ -225,10 +224,10 @@ static inline void SelectChoice(RefillChoice *choice, int slot, const int *resou
     choice->phase = 0;
 }
 static inline void WaitChoice(RefillChoice *choice) {
-    if (choice->selected == 1) fn_8023AA0C(choice, 1);
+    if (choice->selected == 1) RefillChoice_MoveCursor(choice, 1);
     while (true) {
         if (choice->done == 1) break;
-        fn_8023AA0C(choice, 1);
+        RefillChoice_MoveCursor(choice, 1);
     }
 }
 static inline void SetRefillPosition(RefillSprite *sprite, float x, float y) {
@@ -241,14 +240,14 @@ static inline void CompletePending(RefillChoice *choice, int slot) {
     choice->done = 0;
 }
 
-static inline int RecordRefill(ItemSelectState *self, void *playerData,
+static inline int RecordRefill(ItemSelectState *self, PlayerData *playerData,
                               const RefillChoice *choice, int &row, int &item) {
     int column = choice->column;
     row = choice->row;
-    self->slots[self->field14c].row = column;
-    self->slots[self->field14c].col = row;
-    self->slots[self->field14c].item = RefillItem(column, row);
-    int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, self->slots[self->field14c].item);
+    self->slots[self->slotIndex].row = column;
+    self->slots[self->slotIndex].col = row;
+    self->slots[self->slotIndex].item = RefillItem(column, row);
+    int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, self->slots[self->slotIndex].item);
     item = Item_GetDescriptorField0(unlocked, 0);
     return column;
 }
@@ -335,13 +334,13 @@ static inline void SetTextAlpha(ItemGridState *self, int alpha) {
         *(unsigned int *)(self->texts[i][3]->data + 0x20) = color;
     }
 }
-static inline void InitializeGridItem(ItemGridState *self, unsigned char *player, int *ids, int i) {
+static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, int *ids, int i) {
     int id;
     unsigned char found;
-    if(fn_8023D860(*(int *)(player+0x18c+i*4))==1) {
+    if(ItemUnlock_Contains(player->selected[i])==1) {
         int character=g_characterId;
-        id=fn_8023D844(character,fn_8023D7A8(*(int *)(player+0x18c+i*4)));
-        if(player[id+0xa8]==0) {
+        id=ItemUnlock_Get(character,ItemUnlock_FindColumn(player->selected[i]));
+        if(player->unlockFlags[id]==0) {
             int j;
             const int *p=ItemGridState_Init_rodata_803DC174;
             for(j=0;j<3;++p,++j) {
@@ -354,7 +353,7 @@ static inline void InitializeGridItem(ItemGridState *self, unsigned char *player
                 if (!found) {id=ItemGridState_Init_rodata_803DC174[j];break;}
             }
         }
-    } else id=*(int *)(player+0x18c+i*4);
+    } else id=player->selected[i];
     ids[i]=id;
     self->itemIndices[i]=id;
     self->resources[i]=Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,id),0);
@@ -365,7 +364,7 @@ static inline int ChoiceItem(RefillChoice *self) {
     int column = self->column;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
-    if (column >= 10) return fn_8023D844(character, row);
+    if (column >= 10) return ItemUnlock_Get(character, row);
     return ItemSelectState_rodata_803DC180[row][column];
 }
 static inline unsigned char ChoiceOccupied(RefillChoice *self) {
@@ -380,8 +379,8 @@ static inline unsigned char ChoiceOccupied(RefillChoice *self) {
 }
 
 struct ChoicePoint { float x, y; char rest[0x28]; };
-static inline unsigned char *ChoicePlayerData() {
-    unsigned char *player = g_playerData;
+static inline PlayerData *ChoicePlayerData() {
+    PlayerData *player = &g_playerData;
     return player;
 }
 static inline int ChoiceAdvanceRow(RefillChoice *self) {
@@ -390,22 +389,22 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
         ++self->row;
         if (self->row >= 6) self->row = 0;
     } while (ChoiceOccupied(self) == 1);
-    unsigned char *player = ChoicePlayerData();
-    self->done = player[ChoiceItem(self) + 0xa8];
+    PlayerData *player = ChoicePlayerData();
+    self->done = player->unlockFlags[ChoiceItem(self)];
     resource = (short)Item_GetDescriptorField0(
         PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItem(self)), 0);
     if (!self->done) resource = 0x1422;
     SpriteAnimParamBlock_SetAnimParamCached(self->groups[1], self->resource, resource);
-    fn_8019FF6C(self->groups[1]->sprite, 1);
+    SpriteAnim_SetFlag(self->groups[1]->sprite, 1);
     self->resource = resource;
     return 1;
 }
-// ChoiceItem with the cursor read into locals by the caller (fn_8023AC14 phase 40).
+// ChoiceItem with the cursor read into locals by the caller (RefillChoice_Update phase 40).
 static inline int ChoiceItemRC(int row, int column) {
     int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= 13) character = 0;
-    if (column >= 10) return fn_8023D844(character, row);
+    if (column >= 10) return ItemUnlock_Get(character, row);
     return ItemSelectState_rodata_803DC180[row][column];
 }
 
@@ -417,19 +416,19 @@ static inline int ChoiceItemRC(int row, int column) {
 
 extern "C" {
 extern int g_gameMode;
-extern void fn_801A0004(void *obj);
-extern void *fn_801F8E58(void);
-extern void fn_801F8A34(void *ctx, void *item, int mode);
+extern void SpriteAnim_Draw(void *obj);
+extern void *TextRenderer_GetInstance(void);
+extern void TextRenderer_Draw(void *ctx, void *item, int mode);
 extern void *ItemDisplay_GetOrCreate(void);
-extern void fn_8020AC34(void *);
+extern void ItemDisplay_Draw(void *);
 extern void ItemDisplay_Update(void *disp);
 extern void ItemDisplay_Start(void *disp, int id);
 extern void ItemDisplay_Destroy(void);
-extern void fn_802321F8(RefillSingleton *wnd);
-extern void fn_80232550(RefillSingleton *wnd, int flag);
-extern void fn_80121210(void);
-extern void fn_80169C44(void);
-extern void fn_801699D8(int a, int b);
+extern void clTimerDisp_Draw(RefillSingleton *wnd);
+extern void clTimerDisp_dtor(RefillSingleton *wnd, int flag);
+extern void SpriteHandle_ResetAll(void);
+extern void DestroyRumbleController(void);
+extern void SetRumbleOutput(int a, int b);
 extern void SetRumbleMode(int a, int b, int c);
 extern void RumbleUpdate(void);
 extern void InitRumbleController(int mode);
@@ -459,12 +458,12 @@ public:
 
 static inline void ItemMsg_Destroy(void) {
     if (lbl_806D1A88 != 0) {
-        fn_80232550(lbl_806D1A88, 1);
+        clTimerDisp_dtor(lbl_806D1A88, 1);
         lbl_806D1A88 = 0;
     }
 }
 
-static inline ItemSelectInput *GetInput(void) {
+static inline InputState *GetInput(void) {
     /* inverted-cond spelling: false arm (li 0) lays out first, matching the
      * target's bne-to-value branch shape */
     return SINGLETON_INSTANCE(g_pInputState);
@@ -480,13 +479,13 @@ static inline void IconPack_Draw(IconPack *icons) {
         int i;
         for (i = 0; i < 4; i++) {
             if (icons->handles[i]) {
-                fn_801A0004(GroupSprite(icons->handles[i]));
+                SpriteAnim_Draw(GroupSprite(icons->handles[i]));
             }
         }
-        void *ctx = fn_801F8E58();
+        void *ctx = TextRenderer_GetInstance();
         for (int k = 0; k < 4; k++) {
             if (icons->values[k]) {
-                fn_801F8A34(ctx, icons->values[k], 6);
+                TextRenderer_Draw(ctx, icons->values[k], 6);
             }
         }
     }
@@ -500,15 +499,15 @@ static inline void ItemGrid_Draw(ItemGridState *grid) {
     for (i = 0; i < 7; i++) {
         if (grid->groups[i]) {
             if (GroupSprite(grid->groups[i])->alpha > lbl_806DB888) {
-                fn_801A0004(GroupSprite(grid->groups[i]));
+                SpriteAnim_Draw(GroupSprite(grid->groups[i]));
             }
         }
     }
-    ctx = fn_801F8E58();
+    ctx = TextRenderer_GetInstance();
     for (j = 0; j < 3; j++) {
         for (int k = 0; k < 4; k++) {
             if (grid->texts[j][k]) {
-                fn_801F8A34(ctx, grid->texts[j][k], 6);
+                TextRenderer_Draw(ctx, grid->texts[j][k], 6);
             }
         }
     }
@@ -519,10 +518,10 @@ static inline void ItemSelect_Draw(ItemSelectState *sel) {
 
     for (i = 0; i < 9; i++) {
         if (sel->groups[i]) {
-            fn_801A0004(GroupSprite(sel->groups[i]));
+            SpriteAnim_Draw(GroupSprite(sel->groups[i]));
         }
     }
-    fn_801F8A34(fn_801F8E58(), sel->auxBuffer, 5);
+    TextRenderer_Draw(TextRenderer_GetInstance(), sel->auxBuffer, 5);
     IconPack_Draw(sel->iconArray);
 }
 
@@ -545,7 +544,7 @@ static inline void ItemSel_Ready(ItemSelectState *sel) {
 /* Function definitions in reverse address order: under -inline deferred
  * the compiler generates them last to first. */
 
-extern "C" void fn_8023AC14(RefillChoice *self) {
+extern "C" void RefillChoice_Update(RefillChoice *self) {
     if (!self->active) return;
     if (self->count >= 3) return;
     int horizontal = 0;
@@ -554,45 +553,45 @@ extern "C" void fn_8023AC14(RefillChoice *self) {
         if (++self->timer == 15) {
             horizontal = 1;
             SpriteAnimParamBlock_Reload(self->groups[1], 0x51);
-            fn_8019FF6C(self->groups[1]->sprite, 1);
+            SpriteAnim_SetFlag(self->groups[1]->sprite, 1);
             SpriteAnimParamBlock_SetAnimParamCached(self->groups[1], 0x17e4, self->count + 0x17e4);
             self->resource = 0x13b9;
             self->selected = 0;
         }
         self->phase = 0;
     } else {
-        ItemSelectInput *input = SINGLETON_INSTANCE(g_pInputState);
+        InputState *input = SINGLETON_INSTANCE(g_pInputState);
         horizontal = input->dir;
         if (input->held == 3) {
             vertical = ChoiceAdvanceRow(self);
         }
-        if (horizontal + vertical) fn_801FE36C();
+        if (horizontal + vertical) UiSE_CursorMove();
     }
-    fn_8023AA0C(self, horizontal);
+    RefillChoice_MoveCursor(self, horizontal);
     if (self->done == 1) {
         if (++self->phase >= 40) {
             if (self->phase == 40) {
-                unsigned char *player = ChoicePlayerData();
+                PlayerData *player = ChoicePlayerData();
                 ChoicePoint pos;
                 // `group` (named, low vreg) and the named row/column locals are pushed
                 // before `player` in the first simplify sweep, so `player` is coloured
                 // after ChoiceAdvanceRow's `resource` and resource keeps r28.
                 RefillGroup *group;
-                fn_8019FF8C(self->groups[0]->sprite, 0x1ecd, &pos);
-                fn_801F93EC(self->text[0], pos.x, pos.y);
+                SpriteAnim_Sample(self->groups[0]->sprite, 0x1ecd, &pos);
+                TexMgr_SetPos(self->text[0], pos.x, pos.y);
                 group = self->groups[0];
-                fn_8019FF8C(group->sprite, 0x1ecf, &pos);
-                fn_801F93EC(self->text[1], pos.x, pos.y);
+                SpriteAnim_Sample(group->sprite, 0x1ecf, &pos);
+                TexMgr_SetPos(self->text[1], pos.x, pos.y);
                 group = self->groups[0];
-                fn_8019FF8C(group->sprite, 0x1ed1, &pos);
-                fn_801F93EC(self->text[2], pos.x, pos.y);
+                SpriteAnim_Sample(group->sprite, 0x1ed1, &pos);
+                TexMgr_SetPos(self->text[2], pos.x, pos.y);
                 group = self->groups[0];
-                fn_8019FF8C(group->sprite, 0x1ed3, &pos);
-                fn_801F93EC(self->text[3], pos.x, pos.y);
+                SpriteAnim_Sample(group->sprite, 0x1ed3, &pos);
+                TexMgr_SetPos(self->text[3], pos.x, pos.y);
                 int row = self->row;
                 int column = self->column;
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItemRC(row, column));
-                TexMgr_SetTexture(self->text[0], fn_8023DAA8(descriptor));
+                TexMgr_SetTexture(self->text[0], Item_GetLocalizedName(descriptor));
                 TexMgr_SetTexture(self->text[1], Item_GetLocalizedAsset(descriptor, 0));
                 TexMgr_SetTexture(self->text[2], Item_GetLocalizedAsset(descriptor, 1));
                 TexMgr_SetTexture(self->text[3], Item_GetLocalizedAsset(descriptor, 2));
@@ -642,9 +641,9 @@ extern "C" void fn_8023AC14(RefillChoice *self) {
 }
 
 #pragma auto_inline off
-extern "C" void fn_8023AA0C(RefillChoice *self, int step) {
+extern "C" void RefillChoice_MoveCursor(RefillChoice *self, int step) {
     if (step) {
-        unsigned char *player = g_playerData;
+        PlayerData *player = &g_playerData;
         unsigned char occupied;
         do {
             self->column += step;
@@ -654,12 +653,12 @@ extern "C" void fn_8023AA0C(RefillChoice *self, int step) {
             if (self->row > 5) self->row = 0;
             occupied = ChoiceOccupied(self);
         } while (occupied == 1);
-        self->done = player[ChoiceItem(self) + 0xa8];
+        self->done = player->unlockFlags[ChoiceItem(self)];
         int resource = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,
             ChoiceItem(self)), 0);
         if (!self->done) resource = 0x1422;
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[1], self->resource, resource);
-        fn_8019FF6C(self->groups[1]->sprite, 1);
+        SpriteAnim_SetFlag(self->groups[1]->sprite, 1);
         self->resource = resource;
     }
 }
@@ -693,20 +692,20 @@ ItemGridState::ItemGridState() {
 
     int ids[3];
     int i;
-    unsigned char *player=g_playerData;
-    ids[0]=*(int *)(player+0x18c); ids[1]=*(int *)(player+0x190); ids[2]=*(int *)(player+0x194);
+    PlayerData *player=&g_playerData;
+    ids[0]=player->selected[0]; ids[1]=player->selected[1]; ids[2]=player->selected[2];
     for(i=0;i<3;++i) {
         InitializeGridItem(this,player,ids,i);
     }
 }
 
-extern "C" void fn_8023A148(ItemGridState *self) {
-    ItemSelectInput *input = SINGLETON_INSTANCE(g_pInputState);
+extern "C" void ItemGrid_Update(ItemGridState *self) {
+    InputState *input = SINGLETON_INSTANCE(g_pInputState);
     switch (self->phase) {
     case 0: break;
     case 1:
         if (self->timer == 6) {
-            fn_8023F1C8(self->groups[0]);
+            SpriteAnimHandle_Flush(self->groups[0]);
             SpriteHandle_SetActiveFlag(self->handle, 1);
         }
         if (self->timer < 6) {
@@ -734,7 +733,7 @@ extern "C" void fn_8023A148(ItemGridState *self) {
             self->selected += direction;
             if (self->selected < 0) self->selected = 0;
             if (self->selected > 1) self->selected = 1;
-            if (previous != self->selected) fn_801FE390();
+            if (previous != self->selected) UiSE_SelectChange();
             int other = (~self->selected) & 1;
             SpriteAnimParamBlock_Reload(self->groups[self->selected + 1], 0x1a8);
             SpriteAnimParamBlock_Reload(self->groups[other + 1], 0x1a7);
@@ -758,7 +757,7 @@ extern "C" void fn_8023A148(ItemGridState *self) {
             SetTextAlpha(self, textAlpha);
         }
         if (input->held == 1 || self->automatic == 1) {
-            fn_801FE348();
+            UiSE_Decide2();
             SpriteAnimParamBlock_Reload(self->groups[self->selected + 1], 0x59);
             if (self->selected == 1) PresentationParams(self);
             self->timer = 0;
@@ -799,7 +798,7 @@ extern "C" void fn_8023A148(ItemGridState *self) {
     SpriteHandle_RecomputeCull(self->handle);
 }
 
-extern "C" void fn_80239D6C(ItemGridState *self) {
+extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
     SpriteGroup_CreateOrInit(&self->groups[0], &ItemSelectState_data_806D073C, 0, lbl_806DB8DC, lbl_806DB940);
     SpriteGroup_CreateOrInit(&self->groups[1], &ItemSelectState_data_806D0740, 0, lbl_806DB944, lbl_806DB948);
     SpriteGroup_CreateOrInit(&self->groups[2], &ItemSelectState_data_806D0744, 0, lbl_806DB94C, lbl_806DB948);
@@ -820,7 +819,7 @@ extern "C" void fn_80239D6C(ItemGridState *self) {
     SpriteAnimParamBlock_SetAnimParamCached(self->groups[4], 0x13b9, self->resources[1]);
     SpriteAnimParamBlock_SetAnimParamCached(self->groups[5], 0x13b9, self->resources[2]);
     SpriteAnimSample pos;
-    unsigned char *player = g_playerData;
+    PlayerData *player = &g_playerData;
     for (int i = 0; i < 3; i++) {
         int group = i + 3;
         self->groups[group]->sprite->alpha = lbl_806DB888;
@@ -830,15 +829,15 @@ extern "C" void fn_80239D6C(ItemGridState *self) {
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1e1d, field < 0 ? -1 : field + 0x1e1d);
         field = Item_GetDescriptorField8(item);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x17a4, field < 0 ? -1 : field + 0x17a3);
-        fn_8019FF8C(self->groups[group]->sprite, 0x1ecd, &pos);
-        fn_801F93EC(self->texts[i][0], pos.x, pos.y);
-        fn_8019FF8C(self->groups[group]->sprite, 0x1ecf, &pos);
-        fn_801F93EC(self->texts[i][1], pos.x, pos.y);
-        fn_8019FF8C(self->groups[group]->sprite, 0x1ed1, &pos);
-        fn_801F93EC(self->texts[i][2], pos.x, pos.y);
-        fn_8019FF8C(self->groups[group]->sprite, 0x1ed3, &pos);
-        fn_801F93EC(self->texts[i][3], pos.x, pos.y);
-        TexMgr_SetTexture(self->texts[i][0], fn_8023DAA8(item));
+        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecd, &pos);
+        TexMgr_SetPos(self->texts[i][0], pos.x, pos.y);
+        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecf, &pos);
+        TexMgr_SetPos(self->texts[i][1], pos.x, pos.y);
+        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ed1, &pos);
+        TexMgr_SetPos(self->texts[i][2], pos.x, pos.y);
+        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ed3, &pos);
+        TexMgr_SetPos(self->texts[i][3], pos.x, pos.y);
+        TexMgr_SetTexture(self->texts[i][0], Item_GetLocalizedName(item));
         TexMgr_SetTexture(self->texts[i][1], Item_GetLocalizedAsset(item, 0));
         TexMgr_SetTexture(self->texts[i][2], Item_GetLocalizedAsset(item, 1));
         TexMgr_SetTexture(self->texts[i][3], Item_GetLocalizedAsset(item, 2));
@@ -857,7 +856,7 @@ extern "C" void fn_80239D6C(ItemGridState *self) {
 
 ItemSelectState::ItemSelectState() {
 
- iconArray=0;auxBuffer=0;field148=0;field14c=0;resultCode=0;phase=0;doneFlag=0;shownFlag=0;
+ iconArray=0;auxBuffer=0;fadeAlpha=0;slotIndex=0;resultCode=0;phase=0;doneFlag=0;shownFlag=0;
  for(int i=0;i<9;i++)groups[i]=0;
  for(int i=0;i<66;i++)itemSprites[i]=-1;
  for(int i=0;i<5;i++)sprites[i]=-1;
@@ -866,7 +865,7 @@ ItemSelectState::ItemSelectState() {
  ResCtrl res;
  res.resId=0x17bb;res.flag=1;res.x=lbl_806DB88C;res.y=lbl_806DB890;res.z=lbl_806DB8CC;
  sprites[0]=SpriteHandle_CreateDefault(&res,5);
- fn_80121E10(&res);
+ ResCtrl_Clear(&res);
  res.resId=portraitIndex()+0x1d23;res.flag=1;res.x=lbl_806DB900;res.y=lbl_806DB924;res.z=lbl_806DB8CC;
  sprites[1]=SpriteHandle_CreateDefault(&res,6);
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
@@ -874,12 +873,12 @@ ItemSelectState::ItemSelectState() {
  if(!isJapanese())TexMgr_SetTexture(auxBuffer,"\x83\x41\x83\x43\x83\x65\x83\x80\x82\xf0\x82\x52\x82\xc2\x91\x49\x82\xf1\x82\xc5\x89\xba\x82\xb3\x82\xa2");
  else {*(float *)(auxBuffer->data+0x22c)=lbl_806DB928;TexMgr_SetTexture(auxBuffer,"3 items will be selected");}
  *(int *)(auxBuffer->data+0x18)=1;
- fn_801F93EC(auxBuffer,lbl_806DB92C,lbl_806DB930);fn_801F8E90(auxBuffer);
+ TexMgr_SetPos(auxBuffer,lbl_806DB92C,lbl_806DB930);TexMgr_ApplyAlign(auxBuffer);
  *(unsigned int *)(auxBuffer->data+0x20)=0xffffff00;
- unsigned int *table; float *ys; unsigned char *player; int row; int col;
+ unsigned int *table; float *ys; PlayerData *player; int row; int col;
  table=(unsigned int *)ItemSelectState_rodata_803DC180;
  ys=(float *)choiceY;
- player=g_playerData;
+ player=&g_playerData;
  for(row=0;row<6;row++,table+=10,ys++) {
  for(col=0;col<11;col++){
    int idx=row*11+col;
@@ -887,17 +886,17 @@ ItemSelectState::ItemSelectState() {
    unsigned int resource=0x1422;
    if(character<0)character=0;if(character>=13)character=0;
    int index;
-   if(col>=10)index=fn_8023D844(character,row);else index=table[col];
-   if(player[index+0xa8]==1)resource=Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0);
+   if(col>=10)index=ItemUnlock_Get(character,row);else index=table[col];
+   if(player->unlockFlags[index]==1)resource=Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0);
    itemSprites[idx]=MakeCell(resource,ys);
  }
  }
- fn_80121E10(&res);
+ ResCtrl_Clear(&res);
  res.tail[1]=1;res.tail[2]=1;res.tail[3]=1;
  res.resId=0x1e3d;res.flag=1;res.x=lbl_806DB8DC;res.y=lbl_806DB934;res.z=1.0f;
  res.scaleX=lbl_806DB938;res.scaleY=1.0f;
  sprites[3]=SpriteHandle_CreateDefault(&res,6);
- fn_80121E10(&res);
+ ResCtrl_Clear(&res);
  res.resId=0x17ed;res.flag=1;res.x=lbl_806DB900;res.y=lbl_806DB93C;res.z=lbl_806DB8CC;
  sprites[2]=SpriteHandle_CreateDefault(&res,6);
  {ResCtrl last;
@@ -916,11 +915,11 @@ static inline void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s)
 }
 
 ItemSelectState::~ItemSelectState() {
-    PlayerData *player=(PlayerData *)g_playerData;
+    PlayerData *player=&g_playerData;
     StoreSelection(player, slots);
-    lbl_806D1264[0]=PlayerData_ResolveUnlockedIdByIndex(g_playerData,slots[0].item);
-    lbl_806D1264[1]=PlayerData_ResolveUnlockedIdByIndex(g_playerData,slots[1].item);
-    lbl_806D1264[2]=PlayerData_ResolveUnlockedIdByIndex(g_playerData,slots[2].item);
+    lbl_806D1264[0]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[0].item);
+    lbl_806D1264[1]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[1].item);
+    lbl_806D1264[2]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[2].item);
     if(iconArray) {delete iconArray;iconArray=0;}
     if(auxBuffer) {delete auxBuffer;auxBuffer=0;}
     for(int i=0;i<9;i++) if(groups[i]) {SpriteAnimHandle_Destroy(groups[i],1);groups[i]=0;}
@@ -928,23 +927,23 @@ ItemSelectState::~ItemSelectState() {
         SpriteHandle_Destroy(itemSprites[i]);
         int character=characterId();
         int index;
-        if(i%11>=10) index=fn_8023D844(character,i/11);
+        if(i%11>=10) index=ItemUnlock_Get(character,i/11);
         else index=ItemSelectState_rodata_803DC180[i/11][i%11];
-        fn_80120A08(Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0));
+        ReleaseResource(Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0));
     }
     for(int i=0;i<5;i++) SpriteHandle_Destroy(sprites[i]);
-    fn_80120A08(0x17bb);fn_80120A08(0x1d23);fn_80120A08(0x17ed);fn_80120A08(0x1e3d);
+    ReleaseResource(0x17bb);ReleaseResource(0x1d23);ReleaseResource(0x17ed);ReleaseResource(0x1e3d);
 }
 
-extern "C" void fn_80238D9C(ItemSelectState *self) {
+extern "C" void ItemSelect_Update(ItemSelectState *self) {
     int row;
     int i;
     int k;
     int m;
     int q;
     if (self->doneFlag == 1) return;
-    ItemSelectInput *input = SINGLETON_INSTANCE(g_pInputState);
-    void *playerData = g_playerData;
+    InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    PlayerData *playerData = &g_playerData;
     switch (self->phase) {
     case 0: break;
     case 2: break;
@@ -963,7 +962,7 @@ extern "C" void fn_80238D9C(ItemSelectState *self) {
                     int offset = 8 - (self->resultCode - (row + i));
                     if (offset > 8) offset = 8;
                     if (offset < 0) offset = 0;
-                    fn_8011F804(self->itemSprites[row * 11 + i],
+                    SpriteHandle_SetPos(self->itemSprites[row * 11 + i],
                         SlideX(offset, xs[i]), y);
                 }
             }
@@ -982,18 +981,18 @@ extern "C" void fn_80238D9C(ItemSelectState *self) {
         break;
     }
     case 3:
-        self->field148 = lbl_806DB91C * (self->resultCode / lbl_806DB920);
+        self->fadeAlpha = lbl_806DB91C * (self->resultCode / lbl_806DB920);
         if (self->resultCode >= 5) self->phase = 2;
-        SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->field148);
+        SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->fadeAlpha);
         break;
     case 4:
-        self->field148 = lbl_806DB91C * (lbl_806DB8CC - self->resultCode / lbl_806DB920);
+        self->fadeAlpha = lbl_806DB91C * (lbl_806DB8CC - self->resultCode / lbl_806DB920);
         if (self->resultCode >= 5) {
-            self->field148 = 0;
+            self->fadeAlpha = 0;
             self->phase = 5;
             SpriteHandle_SetActiveFlag(self->sprites[4], 0);
         }
-        SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->field148);
+        SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->fadeAlpha);
         break;
     case 5: {
         if (input->held == 1) {
@@ -1003,44 +1002,44 @@ extern "C" void fn_80238D9C(ItemSelectState *self) {
                 row = choice->row;
                 struct SlotsView { char padding[0x15c]; int slots[3][3]; };
                 SlotsView *view = (SlotsView *)self;
-                view->slots[self->field14c][0] = i;
-                view->slots[self->field14c][1] = row;
-                view->slots[self->field14c][2] = GridItem(ItemSelectState_rodata_803DC180, i, row);
-                SelectChoice((RefillChoice *)self->iconArray, self->field14c, choiceResources);
+                view->slots[self->slotIndex][0] = i;
+                view->slots[self->slotIndex][1] = row;
+                view->slots[self->slotIndex][2] = GridItem(ItemSelectState_rodata_803DC180, i, row);
+                SelectChoice((RefillChoice *)self->iconArray, self->slotIndex, choiceResources);
                 int item = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
-                    view->slots[self->field14c][2]), 0);
-                SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->field14c + 3], 0x13b9, item);
-                RefillSprite *sprite = GroupSprite(self->groups[self->field14c + 3]);
+                    view->slots[self->slotIndex][2]), 0);
+                SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
+                RefillSprite *sprite = GroupSprite(self->groups[self->slotIndex + 3]);
                 sprite->x = choiceX[i];
                 sprite->y = choiceY[row];
                 SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + i], 0);
                 int resource = 0x1424;
-                if (self->field14c == 1) resource = 0x1423;
-                if (self->field14c == 2) resource = 0x1425;
+                if (self->slotIndex == 1) resource = 0x1423;
+                if (self->slotIndex == 2) resource = 0x1425;
                 SpriteAnimParamBlock_SetAnimParamCached(self->groups[6], resource, item);
-                ++self->field14c;
-                if (self->field14c > 2) fn_801FE300();
-                fn_801FE324();
+                ++self->slotIndex;
+                if (self->slotIndex > 2) UiSE_Decide();
+                UiSE_KeyPress();
             }
         }
-        if (self->field14c > 2) {
+        if (self->slotIndex > 2) {
             self->phase = 6;
             self->resultCode = 0;
         }
         break;
     }
     case 6:
-        fn_80232284(GetRefillSingleton(), lbl_806DB8A0);
+        clTimerDisp_SetTime(GetRefillSingleton(), lbl_806DB8A0);
         if (self->resultCode == 90) self->doneFlag = 1;
         break;
     }
     ++self->resultCode;
-    fn_8023AC14((RefillChoice *)self->iconArray);
+    RefillChoice_Update((RefillChoice *)self->iconArray);
     if (self->groups[8]) {
         GroupSprite(self->groups[8])->y = lbl_806DB89C * ((RefillChoice *)self->iconArray)->row + lbl_806DB8E8;
         GroupSprite(self->groups[7])->y = lbl_806DB89C * ((RefillChoice *)self->iconArray)->row + lbl_806DB8E8;
     }
-    fn_8011F804(self->sprites[3], lbl_806DB8DC, choiceY[((RefillChoice *)self->iconArray)->row]);
+    SpriteHandle_SetPos(self->sprites[3], lbl_806DB8DC, choiceY[((RefillChoice *)self->iconArray)->row]);
     /* the sprite-advance loops were written out here: separate counters
        declared last (k, m, q) give the target's saved-register order */
     for (k = 0; k < 9; ++k) {
@@ -1052,7 +1051,7 @@ extern "C" void fn_80238D9C(ItemSelectState *self) {
         SpriteHandle_RecomputeCull(self->sprites[q]);
 }
 
-extern "C" void fn_80238980(ItemSelectState *self) {
+extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     SpriteGroup_CreateOrInit(&self->groups[8], &ItemSelectState_data_806D075C, 1, lbl_806DB8E4, lbl_806DB8E8);
     SpriteGroup_CreateOrInit(&self->groups[7], &ItemSelectState_data_806D0760, 1, lbl_806DB8EC, lbl_806DB8E8);
     GroupSprite(self->groups[8])->layer = 6;
@@ -1068,7 +1067,7 @@ extern "C" void fn_80238980(ItemSelectState *self) {
     choice->groups[2]->sprite->layer = 6;
     choice->groups[3]->sprite->layer = 6;
     choice->groups[0]->sprite->layer = 6;
-    if (fn_801D6F30(g_playerData, 63, 0) == 1) {
+    if (PlayerData_HasItem(&g_playerData, 63, 0) == 1) {
         SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], 0x13b9, 0x13be);
         choice->resource = 0x13be;
     }
@@ -1079,7 +1078,7 @@ extern "C" void fn_80238980(ItemSelectState *self) {
         cursor->text[0] = new TextManager;
         TexMgr_SetTexture(cursor->text[0], lbl_806DB8F8);
         *(float *)(cursor->text[0]->data + 0x22c) = lbl_806DB8A0;
-        fn_801F8E90(cursor->text[0]);
+        TexMgr_ApplyAlign(cursor->text[0]);
     }
     choice->phase = 0;
     choice->active = 1;
@@ -1110,24 +1109,24 @@ extern "C" void fn_80238980(ItemSelectState *self) {
     sprite->sx = lbl_806DB910; sprite->sy = lbl_806DB910;
 }
 
-extern "C" void fn_802386E0(ItemSelectState *self) {
-    void *playerData = g_playerData;
-    while (self->field14c < 3) {
-        int slot = self->field14c;
+extern "C" void ItemSelect_FillRemainingSlots(ItemSelectState *self) {
+    PlayerData *playerData = &g_playerData;
+    while (self->slotIndex < 3) {
+        int slot = self->slotIndex;
         RefillChoice *pending = GetRefillChoice(self);
         CompletePending(pending, slot);
         const RefillChoice *choice = reinterpret_cast<const RefillChoice *>(self->iconArray);
         int row, item;
         int column = RecordRefill(self, playerData, choice, row, item);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->field14c + 3], 0x13b9, item);
-        SetRefillPosition(((RefillGroup *)self->groups[self->field14c + 3])->sprite,
+        SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
+        SetRefillPosition(((RefillGroup *)self->groups[self->slotIndex + 3])->sprite,
             choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + column], 0);
         int oldResource = 0x1424;
-        if (self->field14c == 1) oldResource = 0x1423;
-        if (self->field14c == 2) oldResource = 0x1425;
+        if (self->slotIndex == 1) oldResource = 0x1423;
+        if (self->slotIndex == 2) oldResource = 0x1425;
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[6], oldResource, item);
-        ++self->field14c;
+        ++self->slotIndex;
     }
 }
 
@@ -1147,10 +1146,10 @@ clFlowItem::clFlowItem() {
     this->itemGrid = new ItemGridState;
     SetSyncTarget(0x22);
     if (GetInput() != 0) {
-        ItemSelectInput *in = GetInput();
-        in->active = 1;
+        InputState *in = GetInput();
+        in->enabled = 1;
         in->held = 0;
-        in->submode = 0;
+        in->edge = 0;
     }
     InitBGM();
     SetupBgSprites(1);
@@ -1166,14 +1165,14 @@ clFlowItem::clFlowItem() {
         desc.y = lbl_806DB8BC;
         desc.z = lbl_806DB8CC;
         this->hudSpr[1] = SpriteHandle_CreateDefault(&desc, 6);
-        fn_80121E10(&desc);
+        ResCtrl_Clear(&desc);
         desc.resId = 0x1874;
         desc.flag = 1;
         desc.x = lbl_806DB8D0;
         desc.y = lbl_806DB8BC;
         desc.z = lbl_806DB8CC;
         this->hudSpr[0] = SpriteHandle_CreateDefault(&desc, 6);
-        fn_80121E10(&desc);
+        ResCtrl_Clear(&desc);
         desc.mode = 2;
         desc.width = lbl_806DB8D4;
         desc.height = lbl_806DB8D8;
@@ -1188,7 +1187,7 @@ clFlowItem::clFlowItem() {
         this->hudSpr[2] = SpriteHandle_CreateDefault(&desc, 5);
         SpriteHandle_SetActiveFlag(this->hudSpr[2], 0);
         SpriteHandle_RecomputeCull(this->hudSpr[2]);
-        fn_80121E10(&desc);
+        ResCtrl_Clear(&desc);
         desc.mode = 2;
         desc.width = lbl_806DB8D4;
         desc.height = lbl_806DB8D8;
@@ -1218,7 +1217,7 @@ clFlowItem::clFlowItem() {
 clFlowItem::~clFlowItem() {
     int i;
 
-    fn_80169C44();
+    DestroyRumbleController();
     GetRefillSingleton()->state = 4;
     ItemMsg_Destroy();
     ItemDisplay_Destroy();
@@ -1239,14 +1238,14 @@ clFlowItem::~clFlowItem() {
     for (i = 0; i < 4; i++) {
         SpriteHandle_Destroy(this->hudSpr[i]);
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 /* clFlowItem::Update @ 0x80237BE0: rumble bookkeeping, the 5-state award
  * flow state machine, sprite anim advance, and the display/message window
  * updates. Returns the next scene id (-1 = stay). */
 int clFlowItem::Update() {
-    PlayerData *pd = (PlayerData *)g_playerData;
+    PlayerData *pd = &g_playerData;
     int alpha;
     int flag;
     unsigned char ok;
@@ -1278,7 +1277,7 @@ int clFlowItem::Update() {
             i = 0;
             do {
                 id = PlayerData_ResolveUnlockedIdByIndex(pd, pd->selected[0]);
-                ok = fn_801D6F30(pd, id, 0);
+                ok = PlayerData_HasItem(pd, id, 0);
                 if (ok == 0) {
                     break;
                 }
@@ -1286,16 +1285,16 @@ int clFlowItem::Update() {
             } while (i < 3);
             if (ok == 0) {
                 this->subState = 3;
-                fn_80238980(this->itemSelection);
+                ItemSelect_InitSprites(this->itemSelection);
                 this->fadeAlpha = lbl_806DB89C;
-                fn_801699D8(1, 1);
+                SetRumbleOutput(1, 1);
             } else {
                 this->subState = 2;
-                fn_80239D6C(this->itemGrid);
+                ItemGrid_InitSprites(this->itemGrid);
                 ItemSel_Ready(this->itemSelection);
                 this->fadeAlpha = lbl_806DB898;
             }
-            fn_801699D8(0, 1);
+            SetRumbleOutput(0, 1);
         }
         break;
     case 2:
@@ -1307,9 +1306,9 @@ int clFlowItem::Update() {
         if (this->itemGrid->done == 1) {
             if (flag == 0) {
                 this->subState = 3;
-                fn_80238980(this->itemSelection);
+                ItemSelect_InitSprites(this->itemSelection);
                 this->fadeAlpha = lbl_806DB89C;
-                fn_801699D8(1, 1);
+                SetRumbleOutput(1, 1);
             } else {
                 this->subState = 4;
                 this->frameCounter = 0;
@@ -1326,7 +1325,7 @@ int clFlowItem::Update() {
         break;
     case 3:
         if (this->fadeAlpha <= lbl_806DB888) {
-            fn_802386E0(this->itemSelection);
+            ItemSelect_FillRemainingSlots(this->itemSelection);
         }
         if (this->itemSelection->doneFlag == 1) {
             this->subState = 4;
@@ -1335,10 +1334,10 @@ int clFlowItem::Update() {
         }
         break;
     case 4:
-        fn_801699D8(0, 0);
-        fn_801699D8(1, 0);
+        SetRumbleOutput(0, 0);
+        SetRumbleOutput(1, 0);
         this->fadeAlpha = lbl_806DB8A0;
-        fn_80232284(GetRefillSingleton(), lbl_806DB8A0);
+        clTimerDisp_SetTime(GetRefillSingleton(), lbl_806DB8A0);
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],
                                     (int)(lbl_806DB894 * ((float)this->frameCounter / lbl_806DB8A4)));
         if (this->frameCounter >= 0x28) {
@@ -1361,16 +1360,16 @@ int clFlowItem::Update() {
     for (i = 0; i < 4; i++) {
         SpriteHandle_RecomputeCull(this->hudSpr[i]);
     }
-    fn_80238D9C(this->itemSelection);
+    ItemSelect_Update(this->itemSelection);
     if (this->itemGrid) {
-        fn_8023A148(this->itemGrid);
+        ItemGrid_Update(this->itemGrid);
     }
     if (this->fadeAlpha > lbl_806DB888) {
         this->fadeAlpha = this->fadeAlpha - lbl_806DB8AC;
         if (this->fadeAlpha < lbl_806DB888) {
             this->fadeAlpha = lbl_806DB8A0;
         }
-        fn_80232284(GetRefillSingleton(), this->fadeAlpha);
+        clTimerDisp_SetTime(GetRefillSingleton(), this->fadeAlpha);
     }
     ItemDisplay_Update(ItemDisplay_GetOrCreate());
     return this->nextSceneId;
@@ -1384,13 +1383,13 @@ void clFlowItem::Draw() {
 
     for (i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {
-            fn_801A0004(GroupSprite(this->bgSpr[i]));
+            SpriteAnim_Draw(GroupSprite(this->bgSpr[i]));
         }
     }
     ItemSelect_Draw(this->itemSelection);
     if (this->itemGrid) {
         ItemGrid_Draw(this->itemGrid);
     }
-    fn_8020AC34(ItemDisplay_GetOrCreate());
-    fn_802321F8(GetRefillSingleton());
+    ItemDisplay_Draw(ItemDisplay_GetOrCreate());
+    clTimerDisp_Draw(GetRefillSingleton());
 }

@@ -1,20 +1,16 @@
-#include "game/types/Vec3.h"
+#include "game/types/RaceContextSlot.h"
 
-typedef struct IseMatrixHolder {
-    unsigned char pad[0x70];
-    float *mtx;
-} IseMatrixHolder;
+extern void Vec3_Normalize(const Vec *src, Vec *dst);
 
-extern void Vec3_Normalize(Vec3 *dst, Vec3 *src);
-
-int ISE_ScaleColumnDirectionByMagnitude(IseMatrixHolder *self, void *unused, Vec3 *out, float scale)
+int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
+                                       Vec *out, float scale)
 {
-    float *m = self->mtx;
-    Vec3 dir;
+    const float (*matrix)[4] = *slot->srcMtx;
+    Vec dir;
 
-    dir.x = m[2];
-    dir.y = m[6];
-    dir.z = m[10];
+    dir.x = matrix[0][2];
+    dir.y = matrix[1][2];
+    dir.z = matrix[2][2];
     Vec3_Normalize(&dir, &dir);
     out->x = dir.x * scale;
     out->y = dir.y * scale;

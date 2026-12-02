@@ -49,11 +49,11 @@ void Vec3_Subtract_DestFirst(SparkVec3 *, const SparkVec3 *, const SparkVec3 *);
 void Vec3_Add_DestFirst(SparkVec3 *, const SparkVec3 *, const SparkVec3 *);
 const float *KartDriver_GetKartRootMtx(SparkKart *);
 void Mtx_TransposeToMtx44(float *, const float *);
-void Vec3_Scale(SparkVec3 *, const SparkVec3 *, float);
+void Vec3_Scale(float, SparkVec3 *, const SparkVec3 *);
 float Rand_RangeFloat(float, float);
 int Rand_RangeIntMax(int);
 void Vec2_RotateZ(SparkVec3 *, const SparkVec3 *, float);
-void VfxSlot_SetRotationZ(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
 void VfxSlot_SetScaleVec3(void *, float, float, float);
 void Vec3_Copy(SparkVec3 *, const SparkVec3 *);
 #ifdef __MWERKS__
@@ -81,7 +81,7 @@ void KartFx_DriftSparkParticleTick(SparkEffect *effect) {
         Mtx44_TransformVec3(&kartOffset, matrix, kartOffset);
         Vec3_Add_DestFirst(&effect->position, &kartOffset, &cameraOffset);
         Mtx44_TransformVec3(&screen, lbl_805DF3D0.view, effect->position);
-        Vec3_Scale(&screen, &screen, lbl_806D51C4 / screen.z);
+        Vec3_Scale(lbl_806D51C4 / screen.z, &screen, &screen);
         effect->position.x = lbl_806D5314 * screen.x;
         effect->position.y = lbl_806D5314 * screen.y;
         effect->position.z = lbl_806D51C0;
@@ -91,7 +91,7 @@ void KartFx_DriftSparkParticleTick(SparkEffect *effect) {
         effect->velocity.y *= lbl_806D5230;
         effect->opacity = lbl_806D51C0;
         effect->maximumOpacity = Rand_RangeFloat(lbl_806D5280, lbl_806D5208);
-        VfxSlot_SetRotationZ(effect->slot, effect->rotation);
+        VfxSlot_SetRotationZ(effect->rotation, effect->slot);
         effect->scale = lbl_806D51C4;
         if (Rand_RangeIntMax(15) < 12) {
             VfxSlot_SetScaleVec3(effect->slot,

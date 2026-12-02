@@ -1,17 +1,7 @@
-/* NonMatching ~97.9%: CW coalesces the item id and the remapped result into
- * r3; the target keeps the id in r0 and seeds r3 with `mr r3, r0`. */
-typedef struct ItemSpawner {
-    float timer;
-    unsigned char pad_04[8];
-    int spawnCount;
-    int pairA;
-    int itemId;
-    void *item;
-    int pairB;
-} ItemSpawner;
+#include "game/ItemObjectAccess.h"
+#include "game/types/ISESlot.h"
 
-extern void *ItemObject_SpawnWithAlias(int id, int alias);
-extern void ItemObject_SetPair180(void *item, int a, int b);
+extern struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 
 static inline int remap_item(int id) {
     int result = id;
@@ -47,21 +37,21 @@ static inline int remap_item(int id) {
 }
 
 #pragma exceptions on
-void ItemSpawner_TimedRemapAndSpawn(ItemSpawner *spawner) {
+void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     int itemId;
 
-    spawner->timer += 1.0f;
-    if (spawner->timer <= 10.0f) {
+    slot->timer += 1.0f;
+    if (slot->timer <= 10.0f) {
         return;
     }
-    itemId = spawner->itemId;
+    itemId = slot->typeId;
     {
         int id = remap_item(itemId);
 
-        spawner->timer = 0.0f;
-        spawner->item = ItemObject_SpawnWithAlias(id, 0xFF);
-        ItemObject_SetPair180(spawner->item, spawner->pairA, spawner->pairB);
-        spawner->spawnCount++;
+        slot->timer = 0.0f;
+        slot->item = ItemObject_SpawnWithAlias(id, 0xFF);
+        ItemObject_SetPair180(slot->item, slot->kartIdx, slot->owner);
+        slot->subState++;
     }
 }
 

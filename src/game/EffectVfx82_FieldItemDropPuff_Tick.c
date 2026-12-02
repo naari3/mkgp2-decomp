@@ -54,7 +54,7 @@ void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self)
         Vec rot = self->rot;
         VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
     }
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer(&self->timers[0]);
     DrawEffect_TickTimer(&self->timers[1]);
     DrawEffect_TickTimer(&self->timers[2]);

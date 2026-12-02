@@ -1,4 +1,4 @@
-# fn_8022BFA8 (enemy face draw, game/EnmyFaceEffect.cpp) parked 2026-11-10 04:30Z
+# FaceDrawModel_Draw (enemy face draw, game/EnmyFaceEffect.cpp) parked 2026-11-10 04:30Z
 
 Parked at the 7512 stop line. main has the 534-line state (d8b9a7c1,
 97.6 %). Two further states are saved here as diffs against that commit;

@@ -1,6 +1,6 @@
 #include "game/types/bitfields.h"
 /*
- * Kart alert panel @ 0x802506F8..0x80250F34 (vtable KartAlertPanel_vtable_804EF130).
+ * Kart alert panel @ 0x802506F8..0x80250F34 (__vt__9clCGameKP __vt__9clRubStar).
  *
  * Watches the kart slots for a kart carrying the 0x8000 state flag and
  * shows its driver's name (or character name) with two sprites; OnItem
@@ -57,13 +57,13 @@ void SpriteHandle_SetActiveFlag(int sprite, unsigned char active);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
 void SpriteLayer_SetResource(int sprite, int id);
-void fn_80121E10(ResCtrl *ctrl);
+void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFader *fader, int frames, float from, float to);
-float fn_8020A6CC(FlowFader *fader);
-void *fn_801F8E58(void);
-void fn_801F8A34(void *a, TextManager *tm, int layer);
-void fn_801F9014(TextManager *tm, const unsigned short *text, ...);
+void Tween_Set(FlowFader *fader, int frames, float from, float to);
+float Tween_GetValue(FlowFader *fader);
+void *TextRenderer_GetInstance(void);
+void TextRenderer_Draw(void *a, TextManager *tm, int layer);
+void TexMgr_SetTextureW(TextManager *tm, const unsigned short *text, ...);
 void DebugPrintf(const char *fmt, ...);
 }
 
@@ -156,7 +156,7 @@ void clRubStar::Refresh() {
             hidden = 1;
             kart = 0;
             f = fader.p;
-            fn_8020A734(f, 10, fn_8020A6CC(f), lbl_806DC0E8);
+            Tween_Set(f, 10, Tween_GetValue(f), lbl_806DC0E8);
             DebugPrintf(base + 0x524);
         }
     } else if (hold != 1 && kart != k) {
@@ -194,11 +194,11 @@ void clRubStar::Refresh() {
             sprites[1]->SetResource(0x1ECD);
         }
         if (*(unsigned short *)&name != 0xFFFF) {
-            fn_801F9014(text->tm(), (unsigned short *)&name);
+            TexMgr_SetTextureW(text->tm(), (unsigned short *)&name);
         } else {
             TexMgr_SetTexture(text->tm(), tex);
         }
-        fn_8020A734(fader.p, 10, lbl_806DC0E8, lbl_806DC0EC);
+        Tween_Set(fader.p, 10, lbl_806DC0E8, lbl_806DC0EC);
         DebugPrintf(base + 0x534);
     }
 }
@@ -207,7 +207,7 @@ void clRubStar::Update() {
     unsigned char vis = 1;
     Refresh();
     fader.p->Step();
-    if (fn_8020A6CC(fader.p) <= lbl_806DC0E8 && fader.p->Done()) {
+    if (Tween_GetValue(fader.p) <= lbl_806DC0E8 && fader.p->Done()) {
         active = 0;
         hidden = 1;
     }
@@ -218,7 +218,7 @@ void clRubStar::Update() {
         timer--;
     }
     {
-        int alpha = lbl_806DC0F0 * fn_8020A6CC(fader.p);
+        int alpha = lbl_806DC0F0 * Tween_GetValue(fader.p);
         int i;
         for (i = 0; i < 2; i++) {
             sprites[i]->SetAlpha(alpha);
@@ -227,7 +227,7 @@ void clRubStar::Update() {
         }
         text->tm()->color = 0xFFFFFF00 | (alpha & 0xFF);
         if (vis == 1) {
-            fn_801F8A34(fn_801F8E58(), text->tm(), 4);
+            TextRenderer_Draw(TextRenderer_GetInstance(), text->tm(), 4);
         }
     }
 }
@@ -244,7 +244,7 @@ void clRubStar::OnItem(int id, Kart *k) {
                         timer = 0x9A;
                     }
                     hold = 1;
-                    fn_8020A734(fader.p, 10, lbl_806DC0E8, lbl_806DC0E8);
+                    Tween_Set(fader.p, 10, lbl_806DC0E8, lbl_806DC0E8);
                     DebugPrintf(KartAlertPanel_rodata_803F1034);
                 }
                 return;
@@ -288,12 +288,12 @@ clRubStar::clRubStar()
     rc.Show(lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[0].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[0].y, lbl_806DC0EC);
     sprites[0] = new SpriteBox(&rc, 4);
     sprites[0]->SetActive(0);
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0x1ECD;
     rc.Show(lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[1].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[1].y, lbl_806DC0EC);
     sprites[1] = new SpriteBox(&rc, 4);
     sprites[1]->SetActive(0);
     text = new TextBox;
     TexMgr_SetTexture(text->tm(), lbl_806DC0F4);
-    fn_801F93EC(text->tm(), lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[2].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[2].y);
+    TexMgr_SetPos(text->tm(), lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[2].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[2].y);
 }

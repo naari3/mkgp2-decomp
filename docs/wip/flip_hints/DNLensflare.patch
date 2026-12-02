@@ -16,12 +16,12 @@ index 1bcf5b9..7743794 100644
 --- a/tools/extab_user_renames.json
 +++ b/tools/extab_user_renames.json
 @@ -5728,7 +5728,8 @@
-     "__ct__13clDNLensflareFv": "fn_80229180",
-     "__vt__13clDNLensflare": "clDNLensflare_vtable_804EE09C",
-     "__vt__16clMapEffectParts": "lbl_80490FE0",
--    "__ct__11clLensFlareFPCcfffff": "fn_80171F34"
-+    "__ct__11clLensFlareFPCcfffff": "fn_80171F34",
-+    "__dt__16clMapEffectPartsFv": "dtor_8016A270"
+     "__ct__13clDNLensflareFv": "__ct__13clDNLensflareFv",
+     "__vt__13clDNLensflare": "__vt__13clDNLensflare",
+     "__vt__16clMapEffectParts": "__vt__16clMapEffectParts",
+-    "__ct__11clLensFlareFPCcfffff": "__ct__11clLensFlareFPCcfffff"
++    "__ct__11clLensFlareFPCcfffff": "__ct__11clLensFlareFPCcfffff",
++    "__dt__16clMapEffectPartsFv": "__dt__16clMapEffectPartsFv"
    },
    "src/game/DNStartCamera.cpp": {
      "__nw__FUl": "Alloc",

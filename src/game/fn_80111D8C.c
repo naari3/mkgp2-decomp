@@ -4,7 +4,7 @@
 
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -19,10 +19,10 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *out, int a, float f);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -46,7 +46,7 @@ void fn_80111D8C(ItemObject *self, ItemWorkCommon *sub)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 0.0f, 2.8797927f, 1.0f);
+            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -57,7 +57,7 @@ void fn_80111D8C(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(self, 0, 1.0f, -0.034906577f);
+                Item_InitLaunchFromKart(1.0f, -0.034906577f, self, 0);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -157,7 +157,7 @@ void fn_80111D8C(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 7;
             return;
         }
-        if (Item_AdvanceFallingDrop(self, &landed, 0, 0.0f) && landed) {
+        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
             GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

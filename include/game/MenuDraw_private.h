@@ -7,23 +7,23 @@ struct MenuChildView {
     virtual void Draw();
 };
 struct MenuOwnerView {
-    void *vtable;
+    void *__vt__9clCGameKP;
     unsigned char finished;
     unsigned char padding[3];
     MenuChildView *child;
 };
 extern "C" {
-extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *lbl_806D180C;
-extern Sprite *lbl_806D1820, *lbl_806D1840, *lbl_806D1844;
-extern Sprite *lbl_80679280[3], *lbl_8067928C[4];
-extern unsigned char lbl_806D184F, lbl_806D1850;
-extern signed char lbl_806D1858, lbl_806D181C, lbl_806D181D, lbl_806D184D;
-extern float lbl_806D1854, lbl_806D1848;
-void fn_801A1174(int, int, int, int, int);
-void fn_801A10DC(float, float);
-void fn_801A1128(float, float);
-void fn_801A0FD4(float, float, float, float);
-void fn_801A0DF0();
-void fn_8011FA98();
+extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
+extern Sprite *g_flowCoinSprite, *g_flowHintSpriteA, *g_flowHintSpriteB;
+extern Sprite *g_flowTimerDigitSprites[3], *g_flowTimerRingSprites[4];
+extern unsigned char g_screenFadeIn, g_screenFadeOut;
+extern signed char g_screenFadeLevel, g_flowTimerDigitStyle, g_flowTimerRingStyle, g_flowHintVariant;
+extern float g_screenFadeY, g_flowHintAlpha;
+void SprSlot_Create(int, int, int, int, int);
+void SprSlot_SetScale(float, float);
+void SprSlot_SetPos(float, float);
+void SprSlot_SetColor(float, float, float, float);
+void SprSlot_Commit();
+void SpriteHandle_DrawAllLayersThunk1();
 }
 #endif

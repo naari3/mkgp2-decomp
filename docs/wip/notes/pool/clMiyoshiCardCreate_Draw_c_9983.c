@@ -94,7 +94,7 @@ extern "C" {
 extern MiyoshiState *clMiyoshiCardCreate_bss_806D10D8;
 extern MiyoshiDisplay *lbl_806D1880;
 void MemoryManager_TimedFree(void *);
-void *fn_801DB68C(void *, short);
+void *DisplayContext_Dtor(void *, short);
 }
 struct MiyoshiState {
     int status, selection, counter, character, cc0, cc1, cc2;
@@ -483,7 +483,7 @@ MiyoshiMode::~MiyoshiMode() {
     clMiyoshiCardCreate_bss_806D10D8 = 0;
     /* Counterintuitive but authoritative: call when the pointer is NULL. */
     if (lbl_806D1880 == 0) {
-        fn_801DB68C((void *)lbl_806D1880, 1);
+        DisplayContext_Dtor((void *)lbl_806D1880, 1);
         lbl_806D1880 = 0;
     }
 }

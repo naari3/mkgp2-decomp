@@ -7,17 +7,6 @@ C_REGION_BEGIN
 
 #include "game/types/CoinCounters.h"
 
-typedef struct CreditCfg {
-    unsigned char pad00[0x0C];
-    unsigned int coinsSeen; /* 0x0C */
-    unsigned int creditsSeen; /* 0x10 */
-    unsigned char pad14[0x13];
-    unsigned char bannerAltLayout; /* 0x27 */
-    unsigned char pad28[0x28];
-    unsigned char freeVs2P; /* 0x50 */
-    unsigned char freeVs3P; /* 0x51 */
-    unsigned char freeVs4P; /* 0x52 */
-} CreditCfg;
 
 typedef struct CoinStatus {
     int credits; /* 0x00 */
@@ -34,7 +23,8 @@ typedef struct CoinConfig {
     unsigned char perSlot[0x14]; /* 0x0C */
 } CoinConfig;
 
-extern CreditCfg lbl_80598A60;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern int CreditMgr_bss_806D1180; /* active slot */
 extern int CreditMgr_bss_806D1184; /* last queried slot */
 extern unsigned char lbl_806D117C;
@@ -72,11 +62,11 @@ C_REGION_END
 /* Sprite draw request (ResCtrl_Init / dtor_80082960). */
 struct ResCtrl {
     ResCtrl();
-    ~ResCtrl() {}
+    ~ResCtrl();
     int resId;
-    int field4;
+    int pad_4;
     int mode;
-    int fieldc;
+    int pad_c;
     unsigned char flag;
     unsigned char pad11[3];
     float x;
@@ -105,18 +95,19 @@ struct ResCtrl {
         colors[3] = col;
     }
 };
+#include "game/ResCtrlDtor.h"
 
-extern "C" void fn_80121E10(ResCtrl *ctrl);
-extern "C" void fn_8011FAFC(ResCtrl *ctrl, int layer);
+extern "C" void ResCtrl_Clear(ResCtrl *ctrl);
+extern "C" void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 
 
 static inline void DrawBannerSprite(int id, float x, float y, unsigned int color) {
     ResCtrl ctrl;
-    fn_80121E10(&ctrl);
+    ResCtrl_Clear(&ctrl);
     ctrl.resId = id;
     ctrl.Show(x, y, 1.0f);
     ctrl.SetColor(color);
-    fn_8011FAFC(&ctrl, 6);
+    SpriteHandle_DrawOnce(&ctrl, 6);
 }
 
 /* Same body as CreditMgr_GetPlayState below. */
@@ -211,7 +202,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
         int credits = CreditMgr_GetCreditCount(slot);
         int tens = credits / 10 + 0x1B54;
         int ones = credits % 10 + 0x1B54;
-        if (lbl_80598A60.bannerAltLayout == 0) {
+        if (lbl_80598A60.coin == 0) {
             if (BannerCoinCount() == 0) {
                 if (sBlinkOn) {
                     DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);
@@ -295,8 +286,9 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
 C_REGION_BEGIN
 
 /* The rest of the unit is code-generated deferred: CW emits deferred
- * functions back to front, so they are written in reverse address order,
- * and the weak ResCtrl destructor lands after them as in the target. */
+ * functions back to front, so they are written in reverse address order.
+ * ~ResCtrl comes from game/ResCtrlDtor.h: with -sym on it is generated
+ * first and placed after the unit's own functions, as in the target. */
 #pragma defer_codegen on
 
 int CreditMgr_ResetState(void) {
@@ -310,7 +302,7 @@ int CreditMgr_ResetState(void) {
 
 void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     CoinCounters cnt;
-    CreditCfg *cfg;
+    BackupData *cfg;
     int event = 0;
     unsigned char sound = 1;
     int coins;

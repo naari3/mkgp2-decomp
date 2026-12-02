@@ -1,7 +1,7 @@
 /*
  * 0x80125948..0x80126CC4: clCGameDemoKP, the Koopa challenge demo. A real
  * class like clCGameDemoRB (ChallengeDemoUra.cpp): the unit emits its base
- * lists, vtable, RTTI and names. -inline deferred, so the members are in
+ * lists, __vt__9clCGameKP, RTTI and names. -inline deferred, so the members are in
  * reverse address order.
  */
 /* The scene classes under their real names; the inline clACamera dtor makes
@@ -69,8 +69,8 @@ char *lbl_806CF4BC = "KP_callenge_player_set_joint";
 extern "C" {
 float lbl_806CF4C0 = 1.0f;
 extern void fn_8016EACC(void *);
-extern void fn_801825C8();
-extern void fn_801825FC();
+extern void MObjDefaultClass_Restore();
+extern void MObjDefaultClass_Override();
 }
 
 /* Particle/VFX holder (0x898 bytes, ctor fn_8016F010). */
@@ -254,10 +254,10 @@ clCGameDemoKP::clCGameDemoKP() {
     scene = new DemoScene(lbl_806CF4B8, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new DemoNormal(lbl_806CF4B8, 0);
-    clNormal3D_SetScale(normal, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new DemoTornado(0, driver, g_characterId, 0, 0.0f, 0.0f, 0.0f);
+    tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     anchor = ResolveJointByName(normal, lbl_806CF4BC);
     if (g_characterId == 4) {
         extra = new DemoNormal("boss_meka_koopa.dat", 0);
@@ -266,12 +266,12 @@ clCGameDemoKP::clCGameDemoKP() {
         extra = new DemoNormal("boss_koopa.dat", 0);
         joint = ResolveJointByName(extra, "challenge_koopa_effect_set_joint");
     }
-    clNormal3D_SetScale(extra, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetScale(extra, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
-    fn_801825FC();
+    MObjDefaultClass_Override();
     effect = new DemoNormal("ef_cm5_02_opening.dat", 0);
-    fn_801825C8();
-    clNormal3D_SetScale(effect, 0, 0.0f, 1.0f, 0.0f, 0.0f);
+    MObjDefaultClass_Restore();
+    clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     effectJoints[0] = ResolveJointByName(effect, "_circle_wind2_joint");
     effectJoints[1] = ResolveJointByName(effect, "_circle_wind4_joint");
     effectJoints[2] = ResolveJointByName(effect, "_wind_sphere_joint");
@@ -450,7 +450,7 @@ void clCGameDemoKP::Draw()
         clDrawMan_Buckets_Reset(GetDrawMan());
         TransparentDraw_SortAndDispatch();
         CObj_DebugVizPathFlush(scene);
-        fn_8016B0C4();
+        SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         Object_RenderJObjTree(extra, 7);
         KartDriver_RenderTimed(driver, 0, 1);
@@ -464,7 +464,7 @@ void clCGameDemoKP::Draw()
         float frame = time;
         if (frame < 30.0f) alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));
         if (frame > 350.0f) alpha = (255.0f - 255.0f * DemoClamp((380.0f - frame) / 30.0f, 0.0f, 1.0f));
-        if ((unsigned char)alpha) fn_80181790(scene, 0, 1.0f, 0, 0, alpha, 0);
+        if ((unsigned char)alpha) DebugDraw_ScreenFill(scene, 0, 1.0f, 0, 0, alpha, 0);
         scene->Render();
         HSD_StateInvalidate(0x7f);
     }

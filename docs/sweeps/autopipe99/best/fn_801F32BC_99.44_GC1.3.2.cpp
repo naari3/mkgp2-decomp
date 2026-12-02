@@ -3,11 +3,11 @@
 #include "game/NamCamFlow_private.h"
 #include "game/NamCamFlow_layout_private.h"
 
-extern "C" void fn_801F2B70(NamCamFlow *self) {
+extern "C" void Draw__11clEzNamCam2Fv(NamCamFlow *self) {
     if (!self->finished) {
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         if (self->camera == 1) fn_801F43F8(self->capture->image.p);
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
     }
 }
 
@@ -16,22 +16,22 @@ extern "C" void fn_801F2B70(NamCamFlow *self) {
 extern "C" void fn_801F3198(NamCamFlow *self) {
     ResCtrl rc;
     if (self->camera == 1) {
-        fn_80121E10(&rc);
+        ResCtrl_Clear(&rc);
         int japanese = isJapanese();
         int resource = 0x1A8;
         if (!japanese) resource = 0x50E;
         rc.resId = resource;
         rc.Show(kNamCamConfirm[0], kNamCamConfirm[1], lbl_806DA590);
-        fn_8011FAFC(&rc, 1);
+        SpriteHandle_DrawOnce(&rc, 1);
     }
     if (self->camera == 0) {
-        fn_80121E10(&rc);
+        ResCtrl_Clear(&rc);
         int japanese = isJapanese();
         int resource = 0x1A7;
         if (!japanese) resource = 0x50D;
         rc.resId = resource;
         rc.Show(lbl_806DA588, lbl_806DA594, lbl_806DA590);
-        fn_8011FAFC(&rc, 1);
+        SpriteHandle_DrawOnce(&rc, 1);
     } else if (self->timer <= lbl_806DA854) {
         fn_801F8A34(fn_801F8E58(), self->text + 1, 1);
         fn_801F8A34(fn_801F8E58(), self->text + 2, 1);
@@ -40,7 +40,7 @@ extern "C" void fn_801F3198(NamCamFlow *self) {
 
 #pragma auto_inline reset
 
-extern "C" void fn_801F38DC(VObject *p) { delete p; }
+extern "C" void Destroy__11clEzNamCam2Fv(VObject *p) { delete p; }
 
 static inline void NamCamAddCountdown(FlowSceneList *list, int id, int number) {
     fn_801F4DF0(list, new NamCamCountdown(id, number), 0);
@@ -67,14 +67,14 @@ extern "C" void fn_801F32BC(NamCamFlow *self) {
             NamCamAddCountdown(self->list, id, number);
             FlowTask *task = fn_801F4DC0(self->list, id);
             if (task) {
-                NamCamCountdown *counter = (NamCamCountdown *)fn_80271340(task, 0, lbl_806D0028, lbl_806D0020, 0);
+                NamCamCountdown *counter = (NamCamCountdown *)__dynamic_cast(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0);
                 counter->x = lbl_806DA5CC;
                 counter->y = lbl_806DA5D0;
             }
             NamCamAddCountdown(self->list, id + 1, number);
             task = fn_801F4DC0(self->list, id + 1);
             if (task) {
-                NamCamCountdown *counter = (NamCamCountdown *)fn_80271340(task, 0, lbl_806D0028, lbl_806D0020, 0);
+                NamCamCountdown *counter = (NamCamCountdown *)__dynamic_cast(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0);
                 counter->x = lbl_806DA5D4;
                 counter->y = lbl_806DA5D0;
             }
@@ -107,29 +107,29 @@ extern "C" void fn_801F36D0(NamCamFlow *self) {
     int role = player;
     if (g_localPcbRole >= 2)
         role = ((signed char *)SyncSlot_GetRecv())[player + 0x11];
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = kNamCamIcons[self->player][role];
     rc.Show(lbl_806DA588, lbl_806DA598, lbl_806DA590);
     rc.SetScale(0.75f);
-    fn_8011FAFC(&rc, 1);
-    fn_80121E10(&rc);
+    SpriteHandle_DrawOnce(&rc, 1);
+    ResCtrl_Clear(&rc);
     int japanese = isJapanese();
     int resource = 0x1A9;
     if (!japanese) resource = 0x50F;
     rc.resId = resource;
     rc.Show(kNamCamLabels[0], kNamCamLabels[1], lbl_806DA590);
-    fn_8011FAFC(&rc, 1);
-    fn_80121E10(&rc);
+    SpriteHandle_DrawOnce(&rc, 1);
+    ResCtrl_Clear(&rc);
     if (isJapanese() == 0) resource = kNamCamPlayerLabels[player][0];
     else resource = kNamCamPlayerLabels[player][1];
     rc.resId = resource;
     rc.Show(kNamCamLabels[2], kNamCamLabels[3], lbl_806DA590);
-    fn_8011FAFC(&rc, 1);
-    fn_80121E10(&rc);
+    SpriteHandle_DrawOnce(&rc, 1);
+    ResCtrl_Clear(&rc);
     if (isJapanese() == 0) rc.resId = kNamCamModes[self->player][0];
     else rc.resId = kNamCamModes[self->player][1];
     rc.Show(lbl_806DA578[0], lbl_806DA578[1], lbl_806DA590);
-    fn_8011FAFC(&rc, 1);
+    SpriteHandle_DrawOnce(&rc, 1);
     fn_801F8A34(fn_801F8E58(), self->text, 1);
 }
 
@@ -137,15 +137,15 @@ extern "C" NamCamFlow *fn_801F3914(int player, int mode) {
     return (NamCamFlow *)new NamCamScene(player, mode);
 }
 
-extern "C" void fn_801F418C() {}
+extern "C" void Draw__15clEzNamCamCountFv() {}
 
-extern "C" void fn_801F4190(NamCamCountdown *self) {
+extern "C" void Update__15clEzNamCamCountFv(NamCamCountdown *self) {
     ResCtrl rc;
     rc.resId = self->resource + 0x68C;
     rc.Show(self->x, self->y, lbl_806DA590);
     rc.SetColor(__rlwimi(0xFFFFFF00, self->fade.p->Value(), 0, 24, 31));
     rc.SetScale(self->scale.p->Value());
-    fn_8011FAFC(&rc, self->layer);
+    SpriteHandle_DrawOnce(&rc, self->layer);
     if (self->timer == 15)
         self->scale.p->Set(lbl_806DA5C8, lbl_806DA590, 5);
     else if (self->timer == 40)
@@ -229,7 +229,7 @@ NamCamScene::NamCamScene(int whichPlayer, int mode) : NamCamBase(whichPlayer),
     text = new TextManager[3];
     text->visible = 1;
     fn_801F93EC(text, lbl_806DA570[0], lbl_806DA570[1]);
-    if (Sci2Card_GetByteFlag1224()) fn_801F9014(text, g_playerData);
+    if (Sci2Card_GetByteFlag1224()) TexMgr_SetTextureW(text, g_playerData);
     else TexMgr_SetTexture(text, lbl_806DA5AC);
     text[1].color = 0xFFFFFFBF;
     fn_801F93D0(text + 1, lbl_806DA5B0, lbl_806DA5B0);
@@ -264,19 +264,19 @@ static inline void NamCamDrawBorders() {
         rc.SetSize(lbl_806DA580, lbl_806DA584);
         rc.Show(lbl_806DA588, lbl_806DA58C, lbl_806DA590);
         rc.SetColor(0x1BFFFF);
-        fn_8011FAFC(&rc, 0);
+        SpriteHandle_DrawOnce(&rc, 0);
         for (int i = 0; i < 4; ++i) {
-            fn_80121E10(&rc);
+            ResCtrl_Clear(&rc);
             rc.resId = 0x50B;
             rc.Show(NamCamFlow_rodata_803BE3C4[i][0], NamCamFlow_rodata_803BE3C4[i][1], lbl_806DA590);
-            fn_8011FAFC(&rc, 0);
-            fn_80121E10(&rc);
+            SpriteHandle_DrawOnce(&rc, 0);
+            ResCtrl_Clear(&rc);
             rc.resId = 0x50C;
             float y, x;
             x = NamCamFlow_rodata_803BE3E4[i][0];
             y = NamCamFlow_rodata_803BE3E4[i][1];
             rc.Show(x, y, lbl_806DA590);
-            fn_8011FAFC(&rc, 0);
+            SpriteHandle_DrawOnce(&rc, 0);
         }
     }
 
@@ -298,7 +298,7 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
         }
 }
 
-extern "C" void fn_801F2BC8(NamCamFlow *self) {
+extern "C" void Update__11clEzNamCam2Fv(NamCamFlow *self) {
     if (self->finished) return;
     NamCamPlayerInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
     NamCamSyncState *sync;
@@ -383,12 +383,12 @@ extern "C" void fn_801F2BC8(NamCamFlow *self) {
     self->list->Update();
     ResCtrl overlay;
     unsigned int color = self->color | (unsigned char)self->fade->Value();
-    fn_80121E10(&overlay);
+    ResCtrl_Clear(&overlay);
     overlay.mode = 2;
     overlay.SetSize(lbl_806DA580, lbl_806DA584);
     overlay.Show(lbl_806DA588, lbl_806DA58C, lbl_806DA590);
     overlay.SetColor(color);
-    fn_8011FAFC(&overlay, 7);
+    SpriteHandle_DrawOnce(&overlay, 7);
 }
 
 extern "C" void fn_801F43F8(NamCamImage *self) {
@@ -416,7 +416,7 @@ extern "C" void fn_801F43F8(NamCamImage *self) {
     NamCamFlow_data_804E52C0[4] = u1; NamCamFlow_data_804E52C0[5] = v1;
     NamCamFlow_data_804E52C0[6] = u0; NamCamFlow_data_804E52C0[7] = v1;
     fn_801F6804(self->display.p);
-    fn_801F6588(0);
+    OverlayView_Setup(0);
     GXSetZCompLoc(0);
     GXSetZMode(0, 7, 1);
     GXLoadTexObj(self->texture, 0);
@@ -443,5 +443,5 @@ extern "C" void fn_801F43F8(NamCamImage *self) {
     NamCamPosition(x - halfWidth, halfHeight + y); NamCamTexCoord(3);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    fn_801F6790(self->display.p);
+    GXSavedState_Restore(self->display.p);
 }

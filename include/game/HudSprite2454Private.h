@@ -10,27 +10,27 @@ struct HudByteTween {
     short limit, frame;
 };
 struct HudSprite2454 {
-    void *vtable;
+    void *__vt__9clCGameKP;
     int layer;
     float x, y, scale;
     HudTween *size, *rotation;
     HudByteTween *color;
 };
 struct HudSprite2457 {
-    void *vtable;
+    void *__vt__9clCGameKP;
     unsigned char visible;
     char pad[3];
     float x,y;
 };
 extern "C" {
-void fn_8011FAFC(ResCtrl *, int);
-void fn_80121E10(ResCtrl *);
-void fn_80120A08(int);
-float fn_8020A6CC(HudTween *);
-int fn_8020A788(HudByteTween *);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
+void ResCtrl_Clear(ResCtrl *);
+void ReleaseResource(int);
+float Tween_GetValue(HudTween *);
+int TweenI_GetValue(HudByteTween *);
 #include "game/types/tween_set_order.h"
-void fn_8020A734(HudTween *, int, float, float);
-void fn_8020A7CC(HudByteTween *, int, int, int);
+void Tween_Set(HudTween *, int, float, float);
+void TweenI_Set(HudByteTween *, int, int, int);
 void MemoryManager_TimedFree(void *);
 extern float lbl_806DBE90, lbl_806DBE64, lbl_806DBED8;
 }

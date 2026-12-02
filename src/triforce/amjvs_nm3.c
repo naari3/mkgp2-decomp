@@ -3,8 +3,8 @@
 s16 amjvs_nm3_bss_806D1E30[4];
 
 static inline s32 ReadAnalog(s32 node, s16** out, u8* chans) {
-    u8* count = fn_80285778();
-    JvsNode* nodes = fn_802857B8();
+    u8* count = Jvs_GetNodeCountPtr();
+    JvsNode* nodes = Jvs_GetNodes();
     u8* p;
     u32 n;
     s16* dst;
@@ -13,13 +13,13 @@ static inline s32 ReadAnalog(s32 node, s16** out, u8* chans) {
         return 1;
     }
     if (chans != NULL) {
-        *chans = nodes[node].analogCh;
+        *chans = nodes[node].coinSlots;
     }
     n = 4;
-    if (nodes[node].analogCh <= 4) {
-        n = nodes[node].analogCh;
+    if (nodes[node].coinSlots <= 4) {
+        n = nodes[node].coinSlots;
     }
-    p = nodes[node].analog;
+    p = nodes[node].coin;
     if (p == (u8*)nodes) {
         return 5;
     }

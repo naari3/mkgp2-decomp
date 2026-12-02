@@ -1,6 +1,7 @@
 #ifndef TAMODE_FRAMEUPDATE_PRIVATE_H
 #define TAMODE_FRAMEUPDATE_PRIVATE_H
 #include "game/singleton.h"
+#include "game/types/PlayerData.h"
 struct TaRender {
     unsigned char pad0[0x23c];
     int position;
@@ -30,7 +31,7 @@ struct InputPlayer {
 };
 
 struct RaceScene {
-    void *vtable;
+    void *__vt__9clCGameKP;
     void *lakitu;          /* 0x04 */
     void *jyugemuFlag;     /* 0x08 */
     void *jyugemuReverse;  /* 0x0C */
@@ -59,7 +60,7 @@ extern void *g_carObjects[];
 #else /* this namespace sees g_carObjects with another type: a view of the same object */
 static void * *const g_carObjects = (void * *)::g_carObjects;
 #endif
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char g_rendererGateFlag;
 extern float g_raceTimeRemaining;
 extern int g_currentLap;
@@ -95,16 +96,9 @@ TaRender *CarObject_GetRenderObj(void *car);
 static inline TaRender * CarObject_GetRenderObj(void * a0) { return ((TaRender * (*)(void *))&::CarObject_GetRenderObj)(a0); }
 #endif
 float CalcSoundDirection(void *render, void *path, float *steer, int flag);
-#ifdef __MWERKS__
 void CarObject_ApplyInput(void *car, float accel, float steer, float brake, unsigned char started);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void CarObject_ApplyInput(void *, unsigned char, float, float, float);
-static inline void CarObject_ApplyInput_Reordered(void * a0, float a1, float a2, float a3, unsigned char a4) { CarObject_ApplyInput(a0, a4, a1, a2, a3); }
-#define CarObject_ApplyInput CarObject_ApplyInput_Reordered
-#endif
 void CarObject_FrameUpdate(void *car, unsigned int held);
-int GetCoinMilage(unsigned char *playerData);
+int GetCoinMilage(PlayerData *playerData);
 void CoinJumpFlasher_Toggle(void *car);
 int GetDisplayBufferIndex(void);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
@@ -126,25 +120,25 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void fn_80253BE4(void *hud);
+void HudManager_ShowTimeUp(void *hud);
 void fn_8016C554(int flag);
 void Tachometer_RenderDigits(void);
 void HUD_SetCurrentLap(void *hud, int lap);
-void fn_80253FD8(void *hud, float time);
+void HudManager_SetSpeed(void *hud, float time);
 float CarObject_CalcSpeedRatio(void *car);
 void fn_80253EBC(void *hud, float v);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
 void fn_80253EC0(void *hud, float v);
-void fn_80253EC4(void *hud, float v);
+void HudManager_SetLapScale(void *hud, float v);
 void fn_80253F2C(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
-void fn_80253E18(void *hud, int v);
+void HudManager_SetCoinCount(void *hud, int v);
 void TransitionEffect_Tick(void *fx);
 void fn_80253DF0(void *hud);
 void KartItem_OnFallOffOrDeath(void *car);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 int GetKartSlotCharId(int slot);
-void fn_80253D00(void *hud);
+void HudManager_ShowFinish(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
@@ -154,7 +148,7 @@ void fn_8016C5CC(void);
 void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
-void fn_8013A534(void);
+void CoinSystem_TimedUpdate(void);
 void fn_8016B32C(void *weather);
 }
 
@@ -223,14 +217,7 @@ unsigned char KartItem_GetByte_f4(void *);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(TaRender *, int, int);
 void RankLog_OnPlayerVictory(void *, int, int);
-#ifdef __MWERKS__
 void CarObject_ApplyDriftBoost(void *, int, float);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void CarObject_ApplyDriftBoost(void *, float, int);
-static inline void CarObject_ApplyDriftBoost_Reordered(void * a0, int a1, float a2) { CarObject_ApplyDriftBoost(a0, a2, a1); }
-#define CarObject_ApplyDriftBoost CarObject_ApplyDriftBoost_Reordered
-#endif
 #ifdef __MWERKS__
 void fn_8023E1E4(void *, int, int);
 #else /* this namespace declares fn_8023E1E4 with other types: a view of the same object */
@@ -257,13 +244,13 @@ float *CarObject_GetTransformMatrix(void *);
 static inline float * CarObject_GetTransformMatrix(void * a0) { return ((float * (*)(void *))&::CarObject_GetTransformMatrix)(a0); }
 #endif
 void SceneRender_SetViewportRect(void *, float, float, float, float, float, float);
-int TaRecord_InsertResult(unsigned char *, int, int, int, int, float);
-void fn_801D670C(unsigned char *);
-void fn_801D676C(unsigned char *);
-void fn_801D597C(unsigned char *);
+int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
+void PlayerProgress_MarkCourseVisited(PlayerData *);
+void PlayerProgress_MarkCourseCompleted(PlayerData *);
+void PlayerData_IncStreak(PlayerData *);
 void PlayStats_IncTaBestRecord(void);
 void TitleStats_CaptureRoundContext(void *, int, float);
 void TitleStats_FinalizeRace_PlayCountThenTitle(void *);
-unsigned char fn_80253C40(void *);
+unsigned char HudManager_ResultOverlayDone(void *);
 }
 #endif

@@ -3,11 +3,12 @@
 
 /* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
 extern "C" {
-void fn_80147574(void *, int);
+void clCSPartsYNWindow_SetTimer(void *, int);
 int CreditMgr_GetCreditCount(int);
 int CreditMgr_GetCoinsPerCredit(int);
 void CreditMgr_SetActiveSlot(int);
-extern unsigned char lbl_80598A60[0x2a];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 }
 struct ItemTransform162 { float x, y, z, scale; };
 extern "C" {
@@ -16,35 +17,21 @@ extern const float lbl_806D8898, lbl_806D889C, lbl_806D88A0, lbl_806D88A4;
 extern const char lbl_806D88A8[8];
 extern const float lbl_806D88B0, lbl_806D88B4, lbl_806D88B8, lbl_806D88BC;
 extern const float lbl_806D88C0, lbl_806D88C4, lbl_806D88C8;
-int fn_8013BEF4(int, int, int);
-const char *fn_8013C100(int, int, int);
-const char *fn_8013C204(int, int);
+int Cup_GetSpriteResource(int, int, int);
+const char *Course_GetName(int, int, int);
+const char *Round_GetName(int, int);
 int Item_GetDescriptorField8(int);
 int Item_GetDescriptorFieldC(int);
-ItemTransform162 *fn_8013BEC8(int);
+ItemTransform162 *ItemClass_GetColor(int);
 int Item_GetDescriptorField0(int, int);
 int GetTextureByIdAndLang(int, int);
-int fn_8023DAA8(int);
-#ifdef __MWERKS__
-void fn_801695E0(int, int, int, float, float, float);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801695E0(int, int, float, float, float, int);
-static inline void fn_801695E0_Reordered(int a0, int a1, int a2, float a3, float a4, float a5) { fn_801695E0(a0, a1, a3, a4, a5, a2); }
-#define fn_801695E0 fn_801695E0_Reordered
-#endif
-#ifdef __MWERKS__
-void fn_801698B4(int, int, int, float, float);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801698B4(int, int, float, float, int);
-static inline void fn_801698B4_Reordered(int a0, int a1, int a2, float a3, float a4) { fn_801698B4(a0, a1, a3, a4, a2); }
-#define fn_801698B4 fn_801698B4_Reordered
-#endif
-void fn_80168798(int, const char *, float, float, float, ...);
-void fn_80168D84(int, int, float, float, float, ...);
-void fn_80168B90(int, int, float, float, float, float, float, float, ...);
-void fn_801699D8(int, int);
+int Item_GetLocalizedName(int);
+void Draw2D_SpriteAlpha(int, float, float, float, int, int);
+void Draw2D_Sprite(int, float, float, int, int);
+void Draw2D_TextF1Alpha(int, const char *, float, float, float, ...);
+void Draw2D_TextF0Alpha(int, int, float, float, float, ...);
+void Draw2D_TextF0RGBA(int, int, float, float, float, float, float, float, ...);
+void SetRumbleOutput(int, int);
 void RumbleUpdate();
 }
 

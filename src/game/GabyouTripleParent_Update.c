@@ -29,7 +29,7 @@ extern void Mtx_Copy(void *dst, void *src);
 extern void Vec3_Copy(void *dst, void *src);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 
 
@@ -94,7 +94,7 @@ void GabyouTripleParent_Update(ItemObject *self)
                         WORK(c)->driver = sub->driver;
                         angles = GabyouTripleParent_Update_rodata_8032FA10;
                         speeds = GabyouTripleParent_Update_rodata_8032FA1C;
-                        Item_InitLaunchFromKart(c, 0, lbl_806D60E8, speeds.v[self->variant]);
+                        Item_InitLaunchFromKart(lbl_806D60E8, speeds.v[self->variant], c, 0);
                         Vec2_RotateY(&c->velocity, &c->velocity, angles.v[c->variant]);
                     }
                 }

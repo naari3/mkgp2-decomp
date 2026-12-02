@@ -38,8 +38,8 @@ void VfxSlot_BindResourceEx(void *, int, int);
 void VfxSlot_BindResource(void *, int);
 void VfxSlot_SetMatrixSourceEnabled(void *, int);
 void VfxSlot_SetAnimSpeed(void *, float);
-void VfxSlot_SetRotationZ(void *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 #ifdef __MWERKS__
 void VfxSlot_SetPositionFromVec(void *, Vec3);
 #else
@@ -60,7 +60,7 @@ void DrawEffect_Free(Effect *);
 Effect *DrawEffect_SpawnDirect(void (*)(Effect *));
 void Mtx_TransposeToMtx44(float *, const float *);
 void Matrix4_Identity(float *);
-void Matrix4_PreMultiplyTranslation(float *, const float *, float, float, float);
+void Matrix4_PreMultiplyTranslation(float, float, float, float *, const float *);
 void Matrix4_Multiply(float *, const float *, const float *);
 void Mtx44_Inverse_GaussJordan(float *, const float *);
 #ifdef __MWERKS__
@@ -71,10 +71,10 @@ extern void Mtx44_TransformVec3(Vec3 *, const float *, Vec3 *);
 static inline Vec3 Mtx44_TransformVec3_ByValue(const float *a0, Vec3 a1) { Vec3 port_ret; Mtx44_TransformVec3(&port_ret, a0, &a1); return port_ret; }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-void Mtx44_Scale_Uniform(float *, const float *, float);
+void Mtx44_Scale_Uniform(float, float *, const float *);
 double atan2(double, double);
 float BuildOrientationFromYaw(float);
-void Matrix4_PreMultiplyRotY(float *, const float *, float);
+void Matrix4_PreMultiplyRotY(float, float *, const float *);
 void DbgScene_CopyMatrix3x4Transpose(float *, const float *);
 static inline void Timers(Effect *effect) {
     if (effect->delay != 0) --effect->delay;

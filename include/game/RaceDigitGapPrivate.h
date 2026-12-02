@@ -9,7 +9,7 @@ int GetDisplayBufferIndex();
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 unsigned char Sci2Card_GetByteFlag1224();
-void fn_80247258(DigitPanel *);
+void DigitPanel_Update(DigitPanel *);
 struct LapNode { LapNode *prev,*next; float value; };
 void fn_80247C3C(void *, DigitList *, LapNode **,float *);
 }

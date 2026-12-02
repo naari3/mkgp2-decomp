@@ -73,7 +73,7 @@ static inline void ResetRecord(AIPairRecord *record) {
         *(unsigned char *)&record->field30 = 0;
     }
 }
-void fn_801E9E74(AISpeedOwner *self) {
+void Update__20clEnemyThinkBoxVSsvrFv(AISpeedOwner *self) {
     AISpeedRender *player;
     Vec3 position;
     AIPairRecord *base;

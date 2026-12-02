@@ -49,7 +49,7 @@ ItemEffect_SelectAndDispatch 99.38% are the known cosmetic artifacts).
       "status": "matched",
       "src_path": "game/auto_ONKARTHIT_block.c",
       "objdiff_percent": 100.0,
-      "notes": "first try. Single-guard deleting dtor with vtable demote to CarObjectManager_vtable_803F7690 (CarObjectManager base subobject); flag stays in r4 (tested before the call)."
+      "notes": "first try. Single-guard deleting dtor with __vt__9clCGameKP demote to CarObjectManager_vtable_803F7690 (CarObjectManager base subobject); flag stays in r4 (tested before the call)."
     },
     {
       "addr": "0x80052808",

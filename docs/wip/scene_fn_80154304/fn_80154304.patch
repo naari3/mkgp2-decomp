@@ -16,9 +16,9 @@ index e25e68e..12360fc 100644
 +void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
  void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
 -extern void fn_80140344();
--extern void fn_80169468();
+-extern void Draw2D_SpriteRGBA();
 +void fn_80140344(void *o);
-+void fn_80169468(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
++void Draw2D_SpriteRGBA(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
  extern unsigned int lbl_806D80D0;
  extern unsigned int lbl_806D8248;
  extern unsigned int lbl_806D824C;
@@ -116,15 +116,15 @@ index e25e68e..12360fc 100644
      CourseFx *obj1A8;
      void *obj1AC;
      unsigned char on1B0;
-@@ -1120,7 +1155,7 @@ void fn_80153ED0(VObj *p);
- CourseScene *fn_80153F08(CourseScene *self, short flag);
+@@ -1120,7 +1155,7 @@ void Release__14clCSPartsSalesFv(VObj *p);
+ CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag);
  struct ObjListSetFull;
  ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
--asm void fn_80154304(void);
-+void fn_80154304(CourseScene *self);
+-asm void Update__14clCSPartsSalesFv(void);
++void Update__14clCSPartsSalesFv(CourseScene *self);
  void fn_80154FB0(struct SprScene *self, unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
- unsigned char fn_80155398(StateObj *o);
- void fn_801553AC(CourseScene *self);
+ unsigned char IsDone__14clCSPartsSalesFv(StateObj *o);
+ void Draw__14clCSPartsSalesFv(CourseScene *self);
 @@ -1197,7 +1232,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
  
  
@@ -138,7 +138,7 @@ index e25e68e..12360fc 100644
  
  
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80154304 = {
--    (void *)&fn_80154304, 0x00000CAC, (void *)&extab_fn_80154304
+-    (void *)&Update__14clCSPartsSalesFv, 0x00000CAC, (void *)&extab_fn_80154304
 -};
  
  
@@ -147,7 +147,7 @@ index e25e68e..12360fc 100644
      return o;
  }
  
--extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
+-extern "C" asm void Update__14clCSPartsSalesFv(void) { /* 0x80154304 size:0xCAC */
 -    nofralloc
 -    stwu r1, -0x80(r1)
 -    mflr r0
@@ -636,7 +636,7 @@ index e25e68e..12360fc 100644
 -    beq fn_80154304_L_80154A04
 -    addi r4, r31, 0x3860
 -    li r5, 0x0
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_80154304_L_80154A04:
 -    stw r26, 0x0(r25)
 -    li r3, 0x20
@@ -645,7 +645,7 @@ index e25e68e..12360fc 100644
 -    beq fn_80154304_L_80154A24
 -    addi r4, r31, 0x386c
 -    li r5, 0x0
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_80154304_L_80154A24:
 -    stw r26, 0x4(r25)
 -    addi r4, r31, 0x311c
@@ -843,7 +843,7 @@ index e25e68e..12360fc 100644
 -    fmr f5, f3
 -    li r4, 0x55
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -853,7 +853,7 @@ index e25e68e..12360fc 100644
 -    fmr f5, f3
 -    li r4, 0x56
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    b fn_80154304_L_80154DF8
 -    fn_80154304_L_80154D2C:
 -    lfs f3, lbl_806D8068(r2)
@@ -865,7 +865,7 @@ index e25e68e..12360fc 100644
 -    fmr f5, f3
 -    li r4, 0x3a9
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -875,7 +875,7 @@ index e25e68e..12360fc 100644
 -    fmr f5, f3
 -    li r4, 0x3aa
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    b fn_80154304_L_80154DF8
 -    fn_80154304_L_80154D80:
 -    lfs f3, lbl_806D8068(r2)
@@ -887,7 +887,7 @@ index e25e68e..12360fc 100644
 -    fmr f5, f3
 -    li r4, 0x9c6
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -897,7 +897,7 @@ index e25e68e..12360fc 100644
 -    fmr f5, f3
 -    li r4, 0x9c8
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -907,7 +907,7 @@ index e25e68e..12360fc 100644
 -    fmr f5, f3
 -    li r4, 0x582
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    fn_80154304_L_80154DF8:
 -    lwz r3, 0x1bc(r29)
 -    lfs f1, lbl_806D8288(r2)
@@ -1065,7 +1065,7 @@ index e25e68e..12360fc 100644
 +}
 +
 +#pragma use_lmw_stmw on
-+extern "C" void fn_80154304(CourseScene *self) {
++extern "C" void Update__14clCSPartsSalesFv(CourseScene *self) {
 +    void *jobj;
 +    int i;
 +    SprNodeBase *e;
@@ -1278,17 +1278,17 @@ index e25e68e..12360fc 100644
 +        float a = Saturate_Double((self->t - 1715.0f) / 5.0f, 0.0f, 1.0f);
 +        switch (self->variant) {
 +        case 1:
-+            fn_80169468(0, 0x55, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x56, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x55, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x56, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        case 2:
-+            fn_80169468(0, 0x3A9, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x3AA, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x3A9, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x3AA, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        default:
-+            fn_80169468(0, 0x9C6, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x9C8, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x9C6, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x9C8, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        }
 +        fn_801F93EC(self->arr, 280.0f, 16.0f);
@@ -1435,9 +1435,9 @@ index 3c7320d..b9212e4 100644
      "__ct__10RaceDriverFv": "KartDriver_New_Empty",
      "__ct__11RaceTornadoFiP10RaceDriveriifff": "TornadoEffect_Ctor",
      "__ct__16RaceInputManagerFv": "InputManager_Init",
--    "__vt__10RaceSceneC": "RaceSceneC_vtable_80490010"
-+    "__vt__10RaceSceneC": "RaceSceneC_vtable_80490010",
-+    "__ct__7PairObjFPCci": "fn_8013D800"
+-    "__vt__10RaceSceneC": "__vt__15clCSPartsSales2"
++    "__vt__10RaceSceneC": "__vt__15clCSPartsSales2",
++    "__ct__7PairObjFPCci": "__ct__9clCSModelFPvUc"
    },
    "src/game/RaceHud_80147470.cpp": {
      "extab_fn_80147470": "@etb_8000DF44",

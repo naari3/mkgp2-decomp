@@ -36,7 +36,7 @@ float Rand_RangeFloat(float, float);
 void GetSpawnPosition(AuxVec3 *, float, float, float);
 void Vec2_RotateX(AuxVec3 *, const AuxVec3 *, float);
 void Vec2_RotateY(AuxVec3 *, const AuxVec3 *, float);
-void Vec3_Scale(AuxVec3 *, const AuxVec3 *, float);
+void Vec3_Scale(float, AuxVec3 *, const AuxVec3 *);
 void Vec3_Add_DestFirst(AuxVec3 *, const AuxVec3 *, const AuxVec3 *);
 void Vec3_Subtract_DestFirst(AuxVec3 *, const AuxVec3 *, const AuxVec3 *);
 const float *KartDriver_GetKartRootMtx(AuxKart *);
@@ -53,8 +53,8 @@ extern void VfxSlot_SetPositionFromVec(void *, AuxVec3 *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, AuxVec3 a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 
 void KartFx_Slot4C_AuxAccelBurstTick(AuxEffect *effect) {
     AuxVec3 root, joint, displacement, currentRoot;
@@ -81,12 +81,12 @@ void KartFx_Slot4C_AuxAccelBurstTick(AuxEffect *effect) {
                     lbl_806D521C * Rand_RangeFloat(lbl_806D5220, lbl_806D525C));
             }
         }
-        Vec3_Scale(&effect->offset, &effect->velocity, lbl_806D51D0);
+        Vec3_Scale(lbl_806D51D0, &effect->offset, &effect->velocity);
         Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->kart));
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(effect->kart, 15));
         Vec3_Subtract_DestFirst(&displacement, &joint, &root);
         Vec3_Add_DestFirst(&effect->offset, &effect->offset, &displacement);
-        Vec3_Scale(&effect->velocity, &effect->velocity, lbl_806D51D4);
+        Vec3_Scale(lbl_806D51D4, &effect->velocity, &effect->velocity);
         effect->rotation = lbl_806D521C * Rand_RangeFloat(lbl_806D5220, lbl_806D5224);
         if (effect->variant == 0)
             effect->size = Rand_RangeFloat(lbl_806D51C8, lbl_806D51D4);
@@ -114,7 +114,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(AuxEffect *effect) {
     effect->rotation = BuildOrientationFromYaw(effect->rotation - lbl_806D5288);
     effect->growth += lbl_806D51D8;
     if (1.0f < effect->growth) effect->growth = 1.0f;
-    Vec3_Scale(&effect->velocity, &effect->velocity, lbl_806D5268);
+    Vec3_Scale(lbl_806D5268, &effect->velocity, &effect->velocity);
     effect->velocity.y += lbl_806D526C;
     Vec3_Add_DestFirst(&effect->offset, &effect->offset, &effect->velocity);
     Mtx44_GetTranslation_RowMajor(&currentRoot, KartDriver_GetKartRootMtx(effect->kart));
@@ -123,8 +123,8 @@ void KartFx_Slot4C_AuxAccelBurstTick(AuxEffect *effect) {
     if (FinalLapCoinJump_CheckActiveForObject(effect->kart)) effect->visible = 0;
     else effect->visible = 1;
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetRotationZ(effect->slot, effect->rotation);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetRotationZ(effect->rotation, effect->slot);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
     if (effect->delay) --effect->delay;
     if (effect->timer1) --effect->timer1;
     if (effect->timer2) --effect->timer2;

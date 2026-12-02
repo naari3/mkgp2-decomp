@@ -9,7 +9,7 @@ extern void fn_8010BF20(ItemObject *self, CloudItemWork *sub);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, void *a, float b, float c, float d);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -20,14 +20,7 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
-#ifdef __MWERKS__
 extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(void *e, Vec *pos, float scale, float alpha);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(void *, float, float, Vec *);
-static inline void VfxEffect_UpdateChildPosScaleAlpha_Helper_Reordered(void *e, Vec *pos, float scale, float alpha) { VfxEffect_UpdateChildPosScaleAlpha_Helper(e, scale, alpha, pos); }
-#define VfxEffect_UpdateChildPosScaleAlpha_Helper VfxEffect_UpdateChildPosScaleAlpha_Helper_Reordered
-#endif
 extern void VfxEffect_UpdateChildVisScale_Helper(void *e, Vec *pos, float scale, float alpha);
 
 extern const char lbl_80331698[];
@@ -140,7 +133,7 @@ void fn_8010D270(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &sub->u14.grow, sub->tetherScale, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -203,12 +196,10 @@ void fn_8010D270(ItemObject *self)
             jp.y -= 2.0f;
             if (self->sprite.animated != 0) {
                 c1 = jp;
-                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, &c1, self->scale,
-                                                          self->sprite.alpha);
+                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, &c1, self->scale, self->sprite.alpha);
             } else {
                 c2 = jp;
-                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, &c2, self->scale,
-                                                          0.0f);
+                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, &c2, self->scale, 0.0f);
             }
             break;
         case 0x72:

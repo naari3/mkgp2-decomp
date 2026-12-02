@@ -17,7 +17,7 @@ struct Joint12Effect {
 extern "C" {
 extern const float lbl_806D555C, lbl_806D5570, lbl_806D55D8, lbl_806D5584;
 Joint12Effect *DrawEffect_SpawnDirect(void (*)(Joint12Effect *));
-void fn_800AF4F8(Joint12Effect *);
+void DrawEffect_NoopUpdate(Joint12Effect *);
 void DrawEffect_Free(Joint12Effect *);
 void VfxSlot_BindResourceEx(void *, int, int);
 void *KartDriver_GetKartRootMtx(void *);
@@ -39,7 +39,7 @@ extern void VfxSlot_SetPositionFromVec(void *, JointVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, JointVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 }
 static inline float stageFraction(float start, float end, float age) {
  return (age - start) * (lbl_806D5584 / (end - start));
@@ -66,7 +66,7 @@ static inline void updateChild(float *row, Joint12Group *group, Joint12Effect *e
    group->children[i]->alpha = lbl_806D555C;
   }
   VfxSlot_SetPositionFromVec(group->children[i]->slot, group->children[i]->position);
-  VfxSlot_SetScaleUniform(group->children[i]->slot, group->children[i]->scale);
+  VfxSlot_SetScaleUniform(group->children[i]->scale, group->children[i]->slot);
  }
 }
 extern "C" void Effect_KartJoint12_3Stage_Update(Joint12Effect *effect) {
@@ -75,7 +75,7 @@ extern "C" void Effect_KartJoint12_3Stage_Update(Joint12Effect *effect) {
  switch (effect->state) {
  case 0:
   for (i = 0; i < 3; ++i) {
-   group->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+   group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
    if (group->children[i]) {
     switch (i) {
     case 0: VfxSlot_BindResourceEx(group->children[i]->slot, 0x5C, 0); break;

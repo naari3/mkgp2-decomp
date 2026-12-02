@@ -29,7 +29,7 @@ fn_801E4AF4, fn_801E5454).
 | fn_801E4504 / 4524 | `cdeque<T*>::reserve` / `resize` |
 | fn_801E4544 / 4824 / 4AF4 / 5454 / 5724 / 5A00 | `cdeque<const void*>::do_assign` / `erase` / `insert` / `push_back` / `push_front` / `max_size` |
 | lbl_806DA360 | `deque<T>::default_bufsize_s` |
-| ClStrPcb_Dtor / ClStrPcb_Mid_Dtor / dtor_80038DD4 | `std::length_error` / `logic_error` / `exception` destructors |
+| ClStrPcb_Dtor / ClStrPcb_Mid_Dtor / __dt__Q23std9exceptionFv | `std::length_error` / `logic_error` / `exception` destructors |
 | SharedPtr_Init / dtor_80038E30 | `std::_RefCountedPtr<char, _Array<char>>` ctor / dtor |
 | FUN_8003b120 / MemoryManager_Free / Alloc / MemoryManager_TimedFree | `operator new[]` / `delete[]` / `new` / `delete` |
 
@@ -41,14 +41,14 @@ fn_801E4AF4, fn_801E5454).
 | DoublyLinkedList_PushBefore | `__list_deleter<const void*>::insert(iterator, const T&)` (what `push_back` calls) |
 | fn_8012215C | `__list_deleter<const void*>::erase(iterator)` |
 | PtrVec_InsertFill | `std::__vector_pod<unsigned long>::insert(pointer, size_type, const T&)` (every `vector<T*>::push_back`) |
-| fn_80146000 | `__vector_pod<unsigned long>::at(size_type)` |
-| fn_801460D0 | `std::out_of_range::~out_of_range` |
+| PtrVec_At | `__vector_pod<unsigned long>::at(size_type)` |
+| __dt__Q23std12out_of_rangeFv | `std::out_of_range::~out_of_range` |
 | dtor_80145F9C | `std::vector<FadeObj*>::~vector` |
 | fn_801C1964 / 1AA8 / 1BD8, dtor_801C1B78 / 1CE8 | `__vector_imp<KeyGroup,...,0>::init` / `at`, `__vector_deleter::clear` / dtor, `vector<KeyGroup>` dtor |
 
 Matched with the real headers after long hand sweeps had failed:
 
-- `it = list.erase(it)` loops (fn_80204218, fn_8020F080, about 300 hand-written
+- `it = list.erase(it)` loops (clMnTaskManager_Draw, Draw__14clCTaskManagerFv, about 300 hand-written
   forms tried): the list<void const*> iterator is converted back to the
   list<T*> iterator, which is where the extra stack copies come from.
 - `std::vector<KeyGroup> groups(5)` + `for (int i = 0; i < groups.size(); i++)
@@ -110,6 +110,13 @@ as a reference and for local experiments only.
   (bytes of every function untouched; relocations, symbol values and
   unrelocated cross-function branches remapped). It runs from
   `tools/postprocess_extab_user.py` before `reorder_extab.py`.
+  Superseded 2026-12-02: the order is natural under `-sym on`. That
+  option gives every source file its own .text section (the unit's own file
+  first, then each header in the order its first function is generated), so
+  the weak functions are generated in the extab order yet land in their
+  header's section: this file, `<deque>`, `game/SteerPtr.h` (SteerPtr moved
+  there), `<cdeque>`; `__sinit` follows the last generated function. The
+  text_order entry is gone.
   Other things this unit needed:
   - `SteerPtr` (a stand-in for MSL `auto_ptr`) with an in-class `throw()`
     destructor; an out-of-class one makes the manager destructor 0x2D0
@@ -132,7 +139,7 @@ as a reference and for local experiments only.
 
 ### Card flow keyboard storage and linker attributes
 
-In `game/fn_801BAA88.cpp`, the keyboard owns five key groups. Under GC/2.6,
+In `game/clFlowCard_Update.cpp`, the keyboard owns five key groups. Under GC/2.6,
 using the MSL vector storage as the base gives its destructor one allocation
 check. Deriving from the public vector adds another null check. Defining the
 wrapper destructor out of class after the four panel owners, with
@@ -148,7 +155,7 @@ external ownership changes. Without it the linked DOL grows by 32 bytes.
 ## Where else to look
 
 Any near miss around an error string from MSL, or with hand-written
-`Ring` / `Vector` / `SharedPtr` / `length_error` helpers: fn_80204218
-(iterator temps), fn_801BF644 / fn_801BE170 (`vector::at`), WarpZoneVector,
+`Ring` / `Vector` / `SharedPtr` / `length_error` helpers: clMnTaskManager_Draw
+(iterator temps), fn_801BF644 / NameEntry_Update (`vector::at`), WarpZoneVector,
 the list code in clItemBoxManager.  Compile the real header with the element
 size of the target and compare (see the mangled-name mapping above).

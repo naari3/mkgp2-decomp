@@ -11,7 +11,7 @@ extern "C" {
 extern unsigned char g_finalLapCoinJumpEnabled;
 void PreloadResource(int id);
 void fn_80120A08(int id);
-void fn_8011FAFC(ResCtrl *r, int prio);
+void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 }
 
 const unsigned int lbl_803DB630[40] = {0x636C466C, 0x6F617443, 0x6F756E74, 0x65720000, 0x636C436F, 0x756E7465, 0x72496E74, 0x65726661, 0x63650000, 0x636C496E, 0x74436F75, 0x6E746572, 0x00000000, 0x636C4354, 0x61736B49, 0x6E746572, 0x66616365, 0x00000000, 0x636C5954, 0x61736B49, 0x6E746572, 0x66616365, 0x00000000, 0x636C4661, 0x63654E52, 0x69676874, 0x45796500, 0x636C4661, 0x63654E61, 0x6D696461, 0x49546173, 0x6B000000, 0x636C4661, 0x63654E4C, 0x65667445, 0x79650000, 0x636C4661, 0x63654E54, 0x65617273, 0x00000000};
@@ -43,10 +43,10 @@ void clFAllDisp::Draw() {
         t0 = -19.2f;
         r.Show(px, y + t0 + slide.p->Value(), 1.0f);
         r.SetScale(s);
-        fn_8011FAFC(&r, 3);
+        SpriteHandle_DrawOnce(&r, 3);
         r.mode = 3;
         r.SetColor(fade.p->Value() | 0xFFFFFF00);
-        fn_8011FAFC(&r, 3);
+        SpriteHandle_DrawOnce(&r, 3);
     }
     fade.p->Step();
     slide.p->Step();

@@ -279,14 +279,14 @@ extern const char lbl_806D2684[7], lbl_806D268C[5];
 extern const float lbl_806D2680, lbl_806D2694, lbl_806D269C, lbl_806D26A8;
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int lbl_806CF128;
-void fn_801746A8(void *);
+void Caster_Cull(void *);
 void fn_8017A52C(void *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void Object_RenderJObjEx(void *, HSD_JObj *, int);
 void Object_RenderJObjTree(void *, int);
-void fn_8016B0A0();
-void fn_8016B0C4();
+void SceneFog_Disable();
+void SceneFog_Apply();
 HSD_JObj *LinkedNode_GetField10_OrFallback(void *, HSD_JObj *);
 void ObjectChain_RenderInZRange(CourseEnvironmentView *, int, HSD_JObj *, void *, float, float);
 void fn_8023FF18(void *, int);
@@ -302,14 +302,14 @@ void fn_8017AC54(void *);
 unsigned char fn_8023FF90(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
-void fn_80138578();
-void fn_80174C30(void *, int);
-void fn_80174090(void *, int);
+void Occluder_FreeAll();
+void __dt__6CasterFv(void *, int);
+void __dt__14ZoneVisibilityFv(void *, int);
 void fn_8017ACF4(void *, int);
 void fn_8017A614(void *, int);
 void fn_802406A4(void *, int);
 void Object_DtorWithGXSync(void *, int);
-void fn_801F98E8(void *, int);
+void HeapBuffer_Destroy(void *, int);
 void ProcessSystemTick(int);
 void TransparentDraw_RemoveByOwner(void *);
 void clRom_DtorForce(void *, int);
@@ -324,15 +324,15 @@ const char *GetCollisionBinFilename();
 const char *GetCollisionFilename();
 CourseObject *GetCourseObjectTable();
 void *SceneDrawList_RegisterArchive(void *, int);
-void clNormal3D_SetScale(void *, int, float, float, float, float);
+void clNormal3D_SetScale(void *, float, int, float, float, float);
 int strcmp(const char *, const char *);
 void fn_80240618(void *, const char *, int, void *);
 void clNormal3D_SetFlags(void *, unsigned int, HSD_JObj *);
 void Collision_SetGlobalData(void *, int);
 void FUN_8007c56c(void *, int);
 void Collision_RegisterSpecialFaces();
-void *fn_801752C0(void *, void *);
-void fn_801385CC(HSD_JObj *);
+void *clMapEffect_CreateForCup(void *, void *);
+void Occluder_CollectFromJObj(HSD_JObj *);
 void *Archive_GetRootJObj(void *);
 unsigned long long OSGetTime();
 void DebugPrintf(const char *, ...);
@@ -362,6 +362,8 @@ private:
     volatile int slot;
 };
 
+#include "game/JObjEvalInline.h"
+
 extern "C" {
 void Subsystem36c_DispatchPass4_Timed(CourseEnvironmentView *self) {
     ScopedTimer timer(0x21);
@@ -375,7 +377,7 @@ void Subsystem36c_DispatchPass2_Timed(CourseEnvironmentView *self) {
 void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
     int i;
     for (i = 0; i < 8; ++i) {
-        if (self->renderers[i]) fn_801746A8(self->renderers[i]);
+        if (self->renderers[i]) Caster_Cull(self->renderers[i]);
     }
     if (self->objectManager) fn_8017A52C(self->objectManager);
     if (self->joint48) HSD_JObjSetFlags(self->joint48, 0x10);
@@ -390,10 +392,10 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
         }
     }
     if (self->joint48) {
-        fn_8016B0A0();
+        SceneFog_Disable();
         HSD_JObjClearFlags(self->joint48, 0x10);
         Object_RenderJObjEx(self->models[0], self->joint48, 7);
-        fn_8016B0C4();
+        SceneFog_Apply();
     }
     if (self->objects) {
         for (int j = 0; self->objects[j].filename; ++j) {
@@ -537,7 +539,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
             self->objects[i].model = new CEModel(self->objects[i].filename, 0);
             self->objects[i].joint = (HSD_JObj *)ResolveJointByName(self->models[0], self->objects[i].jointName);
             if (self->objects[i].model && g_gameMode != 2)
-                clNormal3D_SetScale(self->objects[i].model, 0, lbl_806D2680, lbl_806D2694, lbl_806D2680, lbl_806D2680);
+                clNormal3D_SetScale(self->objects[i].model, lbl_806D2680, 0, lbl_806D2694, lbl_806D2680, lbl_806D2680);
         }
     }
     ProcessSystemTick(0);
@@ -595,7 +597,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                         slot->joint = (HSD_JObj *)ResolveJointByName(self->models[0], slot->jointName);
                         slot->references = 0;
                         if (slot->model)
-                            clNormal3D_SetScale(slot->model, 0, lbl_806D2680, lbl_806D2694, lbl_806D2680, lbl_806D2680);
+                            clNormal3D_SetScale(slot->model, lbl_806D2680, 0, lbl_806D2694, lbl_806D2680, lbl_806D2680);
                     } else {
                         slot->filename = 0;
                         slot->jointName = o->jointName;
@@ -693,11 +695,11 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     self->effects = new CEEffects(self->models[0]);
     if (self->effects) *(void **)self->effects = self->animationManager;
     ProcessSystemTick(0);
-    self->subsystem = (CourseSubsystem *)fn_801752C0(self->models[0], self->animationManager);
+    self->subsystem = (CourseSubsystem *)clMapEffect_CreateForCup(self->models[0], self->animationManager);
     ProcessSystemTick(0);
     self->objectManager = new CEObjectManager(self->models[0]);
     if (self->models[0]) {
-        if (!g_longRoundFlag) fn_801385CC(shortJoint); else fn_801385CC(longJoint);
+        if (!g_longRoundFlag) Occluder_CollectFromJObj(shortJoint); else Occluder_CollectFromJObj(longJoint);
         JObj_Hide(self->models[0], shortJoint, 0x10);
         JObj_Hide(self->models[0], longJoint, 0x10);
     }
@@ -742,14 +744,14 @@ void CourseEnvironment_ZeroInit(CourseEnvironmentView *self) {
 
 CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short flag) {
     if (self) {
-        fn_80138578();
+        Occluder_FreeAll();
         for (int i = 0; i < 8; ++i) {
-            if (self->renderers[i]) fn_80174C30(self->renderers[i], 1);
+            if (self->renderers[i]) __dt__6CasterFv(self->renderers[i], 1);
             self->renderers[i] = 0;
         }
-        if (self->secondaryRenderer) fn_80174C30(self->secondaryRenderer, 1);
+        if (self->secondaryRenderer) __dt__6CasterFv(self->secondaryRenderer, 1);
         self->secondaryRenderer = 0;
-        if (self->animationManager) fn_80174090(self->animationManager, 1);
+        if (self->animationManager) __dt__14ZoneVisibilityFv(self->animationManager, 1);
         self->animationManager = 0;
         if (self->effects) fn_8017ACF4(self->effects, 1);
         self->effects = 0;
@@ -767,7 +769,7 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
         }
         if (self->secondaryModel) Object_DtorWithGXSync(self->secondaryModel, 1);
         self->secondaryModel = 0;
-        fn_801F98E8(self->collision, 1); self->collision = 0;
+        HeapBuffer_Destroy(self->collision, 1); self->collision = 0;
         ProcessSystemTick(0);
         if (self->objects) {
             for (int k = 0; self->objects[k].filename; ++k) {
@@ -791,42 +793,14 @@ CourseEnvironmentView *CourseEnvironment_Dtor(CourseEnvironmentView *self, short
     }
     return self;
 }
+}
+
+#include "game/clMapEffect.h"
+
+extern "C" {
 CourseEnvironmentView *InputManager_Init(CourseEnvironmentView *self) {
     CourseEnvironment_ZeroInit(self);
     if (g_cupId >= 0) CourseScene_Load(self, g_cupId);
     return self;
 }
 }
-
-/* Define these first in the file's inline graph, as in the original TU. */
-static inline unsigned char NeedsEval(HSD_JObj *joint) {
-    if (!joint) __assert(lbl_806D2684, 0x25D, lbl_806D268C);
-    unsigned char dirty = 0;
-    if (!(joint->flags & 0x800000) && (joint->flags & 0x40)) dirty = 1;
-    return dirty;
-}
-extern "C" {
-void *JObj_EvalIfDirtyAndGetMtxPtr(HSD_JObj *joint) {
-    if (!joint) __assert(lbl_806D2684, 0x47C, lbl_806D268C);
-    if (joint && NeedsEval(joint)) HSD_JObjSetupMatrixSub(joint);
-    return (char *)joint + 0x44;
-}
-void JObj_EvalIfDirty(HSD_JObj *joint) {
-    if (!joint || !NeedsEval(joint)) return;
-    HSD_JObjSetupMatrixSub(joint);
-}
-int JObj_NeedsEval(HSD_JObj *joint) { return NeedsEval(joint); }
-}
-
-/* Its two empty methods are the key functions, so the vtable, the RTTI and
- * the inline destructor (0x800488F4) are emitted here, after them. */
-class clMapEffect {
-public:
-    virtual ~clMapEffect() {}
-    virtual void Update();
-    virtual void Draw();
-};
-
-void clMapEffect::Draw() {}
-
-void clMapEffect::Update() {}

@@ -1190,7 +1190,7 @@ extern void *RaceScene_GetPerspFovyForCup_data_8040B71C[];
 extern void *RaceScene_GetPerspFovyForCup_data_8040B764[];
 extern void *RaceScene_GetPerspFovyForCup_data_8040B7AC[];
 
-void *RaceScene_GetPerspFovyForCup_data_80401118[117] = {
+void *RaceScene_GetPerspFovyForCup_data_80401118[3][13][3] = {
     (void *)lbl_8031866C, (void *)lbl_8031867C, (void *)lbl_80318690, (void *)lbl_803186A4,
     (void *)lbl_803186B4, (void *)lbl_803186C8, (void *)lbl_803186DC, (void *)lbl_803186EC,
     (void *)lbl_80318700, (void *)lbl_80318714, (void *)lbl_80318724, (void *)lbl_80318738,
@@ -4112,7 +4112,7 @@ void *RaceScene_GetPerspFovyForCup_data_8040B11C[63] = {
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
 };
-void *GetCoinSpawnTable_data_8040B218[64] = {
+void *GetCoinSpawnTable_data_8040B218[8][2][2][2] = {
     RaceScene_GetPerspFovyForCup_data_80405CF4, RaceScene_GetPerspFovyForCup_data_804090F4, RaceScene_GetPerspFovyForCup_data_804076F4, RaceScene_GetPerspFovyForCup_data_80409BF4,
     RaceScene_GetPerspFovyForCup_data_80405E94, RaceScene_GetPerspFovyForCup_data_804091A4, RaceScene_GetPerspFovyForCup_data_80407894, RaceScene_GetPerspFovyForCup_data_80409CA4,
     RaceScene_GetPerspFovyForCup_data_80406034, RaceScene_GetPerspFovyForCup_data_80409254, RaceScene_GetPerspFovyForCup_data_80407A34, RaceScene_GetPerspFovyForCup_data_80409D54,
@@ -4269,594 +4269,404 @@ void *RaceScene_GetPerspFovyForCup_data_8040B7AC[88] = {
     (void *)lbl_8031CE1C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
 };
-void *SetCourseParams_data_8040B90C[2346] = {
-    (void *)lbl_8031CE38, RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C,
-    RaceScene_GetPerspFovyForCup_data_8040B44C, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, RaceScene_GetPerspFovyForCup_data_8040B35C, RaceScene_GetPerspFovyForCup_data_8040B374, (void *)0x43340000,
-    (void *)0x00000000, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, lbl_806D3620, lbl_806D3620, lbl_806D3620,
-    lbl_806D3620, RaceScene_GetPerspFovyForCup_data_8040B3D4, RaceScene_GetPerspFovyForCup_data_8040B3EC, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, lbl_806D3620, lbl_806D3620, lbl_806D3620,
-    lbl_806D3620, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031CE60, RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C,
-    RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, (void *)lbl_8031CE48, RaceScene_GetPerspFovyForCup_data_8040B35C, RaceScene_GetPerspFovyForCup_data_8040B374,
-    (void *)0x43340000, (void *)lbl_8031CE70, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, lbl_806D3620, lbl_806D3620,
-    lbl_806D3620, lbl_806D3620, RaceScene_GetPerspFovyForCup_data_8040B3D4, RaceScene_GetPerspFovyForCup_data_8040B3EC,
-    (void *)0x00000000, (void *)lbl_8031CE8C, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48,
-    (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, lbl_806D3620, lbl_806D3620,
-    lbl_806D3620, lbl_806D3620, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031CEA8, RaceScene_GetPerspFovyForCup_data_8040B494,
-    RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494, (void *)lbl_8031CEBC,
-    (void *)lbl_8031CECC, (void *)lbl_8031CEDC, (void *)lbl_8031CEBC, RaceScene_GetPerspFovyForCup_data_8040A6F4,
-    RaceScene_GetPerspFovyForCup_data_8040A724, (void *)0x43340000, (void *)lbl_8031CEEC, (void *)lbl_8031CF08,
-    (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38, (void *)lbl_8031CF08,
-    (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80401F74,
-    RaceScene_GetPerspFovyForCup_data_80401F74, RaceScene_GetPerspFovyForCup_data_80401F74, RaceScene_GetPerspFovyForCup_data_80401F74, RaceScene_GetPerspFovyForCup_data_80405CF4,
-    RaceScene_GetPerspFovyForCup_data_80405CF4, RaceScene_GetPerspFovyForCup_data_80405CF4, RaceScene_GetPerspFovyForCup_data_80405CF4, (void *)lbl_8031CF50,
-    (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50, RaceScene_GetPerspFovyForCup_data_8040A70C,
-    RaceScene_GetPerspFovyForCup_data_8040A784, (void *)0x00000000, (void *)lbl_8031CF68, (void *)lbl_8031CF08,
-    (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38, (void *)lbl_8031CF08,
-    (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80403D94,
-    RaceScene_GetPerspFovyForCup_data_80403D94, RaceScene_GetPerspFovyForCup_data_80403D94, RaceScene_GetPerspFovyForCup_data_80403D94, RaceScene_GetPerspFovyForCup_data_804076F4,
-    RaceScene_GetPerspFovyForCup_data_804076F4, RaceScene_GetPerspFovyForCup_data_804076F4, RaceScene_GetPerspFovyForCup_data_804076F4, (void *)lbl_8031CF50,
-    (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF84,
-    (void *)lbl_8031CF9C, (void *)lbl_8031CFB4, (void *)lbl_8031CF84, (void *)lbl_8031CFCC,
-    RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494,
-    (void *)lbl_8031CFE0, (void *)lbl_8031CFF0, (void *)lbl_8031D000, (void *)lbl_8031D010,
-    RaceScene_GetPerspFovyForCup_data_8040A6F4, RaceScene_GetPerspFovyForCup_data_8040A724, (void *)0x43340000, (void *)lbl_8031CE70,
-    (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058,
-    (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    RaceScene_GetPerspFovyForCup_data_804020B4, RaceScene_GetPerspFovyForCup_data_804020B4, RaceScene_GetPerspFovyForCup_data_804020B4, RaceScene_GetPerspFovyForCup_data_804020B4,
-    RaceScene_GetPerspFovyForCup_data_80405E94, RaceScene_GetPerspFovyForCup_data_80405E94, RaceScene_GetPerspFovyForCup_data_80405E94, RaceScene_GetPerspFovyForCup_data_80405E94,
-    (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070,
-    RaceScene_GetPerspFovyForCup_data_8040A70C, RaceScene_GetPerspFovyForCup_data_8040A784, (void *)0x00000000, (void *)lbl_8031CE8C,
-    (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058,
-    (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    RaceScene_GetPerspFovyForCup_data_80403ED4, RaceScene_GetPerspFovyForCup_data_80403ED4, RaceScene_GetPerspFovyForCup_data_80403ED4, RaceScene_GetPerspFovyForCup_data_80403ED4,
-    RaceScene_GetPerspFovyForCup_data_80407894, RaceScene_GetPerspFovyForCup_data_80407894, RaceScene_GetPerspFovyForCup_data_80407894, RaceScene_GetPerspFovyForCup_data_80407894,
-    (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070,
-    (void *)lbl_8031D084, (void *)lbl_8031D09C, (void *)lbl_8031D0B4, (void *)lbl_8031D084,
-    (void *)lbl_8031D0CC, RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC,
-    RaceScene_GetPerspFovyForCup_data_8040B4DC, (void *)lbl_8031D0E0, (void *)lbl_8031D0F0, (void *)lbl_8031D100,
-    (void *)lbl_8031D110, RaceScene_GetPerspFovyForCup_data_8040A7E4, RaceScene_GetPerspFovyForCup_data_8040A814, (void *)0x43340000,
-    (void *)lbl_8031D128, (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110,
-    (void *)lbl_8031D110, (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110,
-    (void *)lbl_8031D110, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_804021F4, RaceScene_GetPerspFovyForCup_data_804021F4, RaceScene_GetPerspFovyForCup_data_804021F4,
-    RaceScene_GetPerspFovyForCup_data_804021F4, RaceScene_GetPerspFovyForCup_data_80406034, RaceScene_GetPerspFovyForCup_data_80406034, RaceScene_GetPerspFovyForCup_data_80406034,
-    RaceScene_GetPerspFovyForCup_data_80406034, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174,
-    (void *)lbl_8031D174, RaceScene_GetPerspFovyForCup_data_8040A7FC, RaceScene_GetPerspFovyForCup_data_8040A874, (void *)0x00000000,
-    (void *)lbl_8031D188, (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110,
-    (void *)lbl_8031D110, (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110,
-    (void *)lbl_8031D110, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_804040A4, RaceScene_GetPerspFovyForCup_data_804040A4, RaceScene_GetPerspFovyForCup_data_804040A4,
-    RaceScene_GetPerspFovyForCup_data_804040A4, RaceScene_GetPerspFovyForCup_data_80407A34, RaceScene_GetPerspFovyForCup_data_80407A34, RaceScene_GetPerspFovyForCup_data_80407A34,
-    RaceScene_GetPerspFovyForCup_data_80407A34, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174,
-    (void *)lbl_8031D174, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031D1A4, RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC,
-    RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC, (void *)lbl_8031D1B8, (void *)lbl_8031D1C8,
-    (void *)lbl_8031D1D8, (void *)lbl_8031D1E8, RaceScene_GetPerspFovyForCup_data_8040A7E4, RaceScene_GetPerspFovyForCup_data_8040A814,
-    (void *)0x43340000, (void *)lbl_8031D200, (void *)lbl_8031D218, (void *)lbl_8031D230,
-    (void *)lbl_8031D1E8, (void *)lbl_8031D1E8, (void *)lbl_8031D218, (void *)lbl_8031D230,
-    (void *)lbl_8031D1E8, (void *)lbl_8031D1E8, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80402334, RaceScene_GetPerspFovyForCup_data_80402334,
-    RaceScene_GetPerspFovyForCup_data_80402334, RaceScene_GetPerspFovyForCup_data_80402334, RaceScene_GetPerspFovyForCup_data_804061D4, RaceScene_GetPerspFovyForCup_data_804061D4,
-    RaceScene_GetPerspFovyForCup_data_804061D4, RaceScene_GetPerspFovyForCup_data_804061D4, (void *)lbl_8031D248, (void *)lbl_8031D248,
-    (void *)lbl_8031D248, (void *)lbl_8031D248, RaceScene_GetPerspFovyForCup_data_8040A7FC, RaceScene_GetPerspFovyForCup_data_8040A874,
-    (void *)0x00000000, (void *)lbl_8031D25C, (void *)lbl_8031D218, (void *)lbl_8031D230,
-    (void *)lbl_8031D1E8, (void *)lbl_8031D1E8, (void *)lbl_8031D218, (void *)lbl_8031D230,
-    (void *)lbl_8031D1E8, (void *)lbl_8031D1E8, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_804041E4, RaceScene_GetPerspFovyForCup_data_804041E4,
-    RaceScene_GetPerspFovyForCup_data_804041E4, RaceScene_GetPerspFovyForCup_data_804041E4, RaceScene_GetPerspFovyForCup_data_80407BD4, RaceScene_GetPerspFovyForCup_data_80407BD4,
-    RaceScene_GetPerspFovyForCup_data_80407BD4, RaceScene_GetPerspFovyForCup_data_80407BD4, (void *)lbl_8031D248, (void *)lbl_8031D248,
-    (void *)lbl_8031D248, (void *)lbl_8031D248, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D278, RaceScene_GetPerspFovyForCup_data_8040B524,
-    RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, (void *)lbl_8031D28C,
-    (void *)lbl_8031D298, (void *)lbl_8031D298, (void *)lbl_8031D2A4, RaceScene_GetPerspFovyForCup_data_8040A8D4,
-    RaceScene_GetPerspFovyForCup_data_8040A904, (void *)0x43340000, (void *)lbl_8031D2B0, (void *)lbl_8031D2C8,
-    (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8, (void *)lbl_8031D2C8,
-    (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80402D64,
-    RaceScene_GetPerspFovyForCup_data_80402D64, RaceScene_GetPerspFovyForCup_data_80402D64, RaceScene_GetPerspFovyForCup_data_80402D64, RaceScene_GetPerspFovyForCup_data_804069F4,
-    RaceScene_GetPerspFovyForCup_data_804069F4, RaceScene_GetPerspFovyForCup_data_804069F4, RaceScene_GetPerspFovyForCup_data_804069F4, (void *)lbl_8031D310,
-    (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, RaceScene_GetPerspFovyForCup_data_8040A8EC,
-    RaceScene_GetPerspFovyForCup_data_8040A964, (void *)0x00000000, (void *)lbl_8031D324, (void *)lbl_8031D2C8,
-    (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8, (void *)lbl_8031D2C8,
-    (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80404CB4,
-    RaceScene_GetPerspFovyForCup_data_80404CB4, RaceScene_GetPerspFovyForCup_data_80404CB4, RaceScene_GetPerspFovyForCup_data_80404CB4, RaceScene_GetPerspFovyForCup_data_804083F4,
-    RaceScene_GetPerspFovyForCup_data_804083F4, RaceScene_GetPerspFovyForCup_data_804083F4, RaceScene_GetPerspFovyForCup_data_804083F4, (void *)lbl_8031D310,
-    (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D340,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D340, (void *)lbl_8031D358,
-    RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524,
-    (void *)lbl_8031D28C, (void *)lbl_8031D298, (void *)lbl_8031D298, (void *)lbl_8031D2A4,
-    RaceScene_GetPerspFovyForCup_data_8040A8D4, RaceScene_GetPerspFovyForCup_data_8040A904, (void *)0x43340000, (void *)lbl_8031D36C,
-    (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC,
-    (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    RaceScene_GetPerspFovyForCup_data_80402E64, RaceScene_GetPerspFovyForCup_data_80402E64, RaceScene_GetPerspFovyForCup_data_80402E64, RaceScene_GetPerspFovyForCup_data_80402E64,
-    RaceScene_GetPerspFovyForCup_data_80406B94, RaceScene_GetPerspFovyForCup_data_80406B94, RaceScene_GetPerspFovyForCup_data_80406B94, RaceScene_GetPerspFovyForCup_data_80406B94,
-    (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0,
-    RaceScene_GetPerspFovyForCup_data_8040A8EC, RaceScene_GetPerspFovyForCup_data_8040A964, (void *)0x00000000, (void *)lbl_8031D3D4,
-    (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC,
-    (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    RaceScene_GetPerspFovyForCup_data_80404DB4, RaceScene_GetPerspFovyForCup_data_80404DB4, RaceScene_GetPerspFovyForCup_data_80404DB4, RaceScene_GetPerspFovyForCup_data_80404DB4,
-    RaceScene_GetPerspFovyForCup_data_80408594, RaceScene_GetPerspFovyForCup_data_80408594, RaceScene_GetPerspFovyForCup_data_80408594, RaceScene_GetPerspFovyForCup_data_80408594,
-    (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0,
-    (void *)lbl_8031D3F0, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D3F0,
-    (void *)lbl_8031D408, RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C,
-    RaceScene_GetPerspFovyForCup_data_8040B56C, (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418,
-    (void *)lbl_8031D418, RaceScene_GetPerspFovyForCup_data_8040A9C4, RaceScene_GetPerspFovyForCup_data_8040AA24, (void *)0x43340000,
-    (void *)lbl_8031D428, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440,
-    (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440,
-    (void *)lbl_8031D440, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80402FD4, RaceScene_GetPerspFovyForCup_data_80402FD4, RaceScene_GetPerspFovyForCup_data_80402FD4,
-    RaceScene_GetPerspFovyForCup_data_80402FD4, RaceScene_GetPerspFovyForCup_data_80406D34, RaceScene_GetPerspFovyForCup_data_80406D34, RaceScene_GetPerspFovyForCup_data_80406D34,
-    RaceScene_GetPerspFovyForCup_data_80406D34, (void *)lbl_8031D454, (void *)lbl_8031D468, (void *)lbl_8031D47C,
-    (void *)lbl_8031D490, RaceScene_GetPerspFovyForCup_data_8040A9F4, RaceScene_GetPerspFovyForCup_data_8040AAE4, (void *)0x00000000,
-    (void *)lbl_8031D4A4, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440,
-    (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440,
-    (void *)lbl_8031D440, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80404F34, RaceScene_GetPerspFovyForCup_data_80404F34, RaceScene_GetPerspFovyForCup_data_80404F34,
-    RaceScene_GetPerspFovyForCup_data_80404F34, RaceScene_GetPerspFovyForCup_data_80408734, RaceScene_GetPerspFovyForCup_data_80408734, RaceScene_GetPerspFovyForCup_data_80408734,
-    RaceScene_GetPerspFovyForCup_data_80408734, (void *)lbl_8031D454, (void *)lbl_8031D468, (void *)lbl_8031D47C,
-    (void *)lbl_8031D490, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031D4C0, RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C,
-    RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0,
-    (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, RaceScene_GetPerspFovyForCup_data_8040A9DC, RaceScene_GetPerspFovyForCup_data_8040AA84,
-    (void *)0x00000000, (void *)lbl_8031D4E0, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8,
-    (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8,
-    (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80403154, RaceScene_GetPerspFovyForCup_data_80403154,
-    RaceScene_GetPerspFovyForCup_data_80403154, RaceScene_GetPerspFovyForCup_data_80403154, RaceScene_GetPerspFovyForCup_data_80406ED4, RaceScene_GetPerspFovyForCup_data_80406ED4,
-    RaceScene_GetPerspFovyForCup_data_80406ED4, RaceScene_GetPerspFovyForCup_data_80406ED4, (void *)lbl_8031D50C, (void *)lbl_8031D520,
-    (void *)lbl_8031D534, (void *)lbl_8031D548, RaceScene_GetPerspFovyForCup_data_8040AA0C, RaceScene_GetPerspFovyForCup_data_8040AB44,
-    (void *)0x434C0000, (void *)lbl_8031D55C, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8,
-    (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8,
-    (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_804050B4, RaceScene_GetPerspFovyForCup_data_804050B4,
-    RaceScene_GetPerspFovyForCup_data_804050B4, RaceScene_GetPerspFovyForCup_data_804050B4, RaceScene_GetPerspFovyForCup_data_804088D4, RaceScene_GetPerspFovyForCup_data_804088D4,
-    RaceScene_GetPerspFovyForCup_data_804088D4, RaceScene_GetPerspFovyForCup_data_804088D4, (void *)lbl_8031D50C, (void *)lbl_8031D520,
-    (void *)lbl_8031D534, (void *)lbl_8031D548, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D574, RaceScene_GetPerspFovyForCup_data_8040B5B4,
-    RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4, (void *)lbl_8031D588,
-    (void *)lbl_8031D588, (void *)lbl_8031D588, (void *)lbl_8031D598, RaceScene_GetPerspFovyForCup_data_8040ABA4,
-    RaceScene_GetPerspFovyForCup_data_8040ABD4, (void *)0x43340000, (void *)lbl_8031D5B0, (void *)lbl_8031D598,
-    (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598,
-    (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80402434,
-    RaceScene_GetPerspFovyForCup_data_80402434, RaceScene_GetPerspFovyForCup_data_80402434, RaceScene_GetPerspFovyForCup_data_80402434, RaceScene_GetPerspFovyForCup_data_80406374,
-    RaceScene_GetPerspFovyForCup_data_80406374, RaceScene_GetPerspFovyForCup_data_80406374, RaceScene_GetPerspFovyForCup_data_80406374, (void *)lbl_8031D5CC,
-    (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, RaceScene_GetPerspFovyForCup_data_8040ABBC,
-    RaceScene_GetPerspFovyForCup_data_8040AC34, (void *)0x00000000, (void *)lbl_8031D5E0, (void *)lbl_8031D598,
-    (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598,
-    (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80404394,
-    RaceScene_GetPerspFovyForCup_data_80404394, RaceScene_GetPerspFovyForCup_data_80404394, RaceScene_GetPerspFovyForCup_data_80404394, RaceScene_GetPerspFovyForCup_data_80407D74,
-    RaceScene_GetPerspFovyForCup_data_80407D74, RaceScene_GetPerspFovyForCup_data_80407D74, RaceScene_GetPerspFovyForCup_data_80407D74, (void *)lbl_8031D5CC,
-    (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D5FC,
-    RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4,
-    (void *)lbl_8031D610, (void *)lbl_8031D610, (void *)lbl_8031D610, (void *)lbl_8031D620,
-    RaceScene_GetPerspFovyForCup_data_8040ABA4, RaceScene_GetPerspFovyForCup_data_8040ABD4, (void *)0x43340000, (void *)lbl_8031D638,
-    (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620,
-    (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    RaceScene_GetPerspFovyForCup_data_804025A4, RaceScene_GetPerspFovyForCup_data_804025A4, RaceScene_GetPerspFovyForCup_data_804025A4, RaceScene_GetPerspFovyForCup_data_804025A4,
-    RaceScene_GetPerspFovyForCup_data_80406514, RaceScene_GetPerspFovyForCup_data_80406514, RaceScene_GetPerspFovyForCup_data_80406514, RaceScene_GetPerspFovyForCup_data_80406514,
-    (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650,
-    RaceScene_GetPerspFovyForCup_data_8040ABBC, RaceScene_GetPerspFovyForCup_data_8040AC34, (void *)0x00000000, (void *)lbl_8031D664,
-    (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620,
-    (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    RaceScene_GetPerspFovyForCup_data_804044F4, RaceScene_GetPerspFovyForCup_data_804044F4, RaceScene_GetPerspFovyForCup_data_804044F4, RaceScene_GetPerspFovyForCup_data_804044F4,
-    RaceScene_GetPerspFovyForCup_data_80407F14, RaceScene_GetPerspFovyForCup_data_80407F14, RaceScene_GetPerspFovyForCup_data_80407F14, RaceScene_GetPerspFovyForCup_data_80407F14,
-    (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031D680, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC,
-    RaceScene_GetPerspFovyForCup_data_8040B5FC, (void *)lbl_8031D690, (void *)lbl_8031D6A0, (void *)lbl_8031D6B0,
-    (void *)lbl_8031D6C0, RaceScene_GetPerspFovyForCup_data_8040AC94, RaceScene_GetPerspFovyForCup_data_8040ACC4, (void *)0x43340000,
-    (void *)lbl_8031D6D0, (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710,
-    (void *)lbl_8031D724, (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710,
-    (void *)lbl_8031D724, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80402724, RaceScene_GetPerspFovyForCup_data_80402724, RaceScene_GetPerspFovyForCup_data_80402724,
-    RaceScene_GetPerspFovyForCup_data_80402724, RaceScene_GetPerspFovyForCup_data_804066B4, RaceScene_GetPerspFovyForCup_data_804066B4, RaceScene_GetPerspFovyForCup_data_804066B4,
-    RaceScene_GetPerspFovyForCup_data_804066B4, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738,
-    (void *)lbl_8031D738, RaceScene_GetPerspFovyForCup_data_8040ACAC, RaceScene_GetPerspFovyForCup_data_8040AD24, (void *)0x00000000,
-    (void *)lbl_8031D74C, (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710,
-    (void *)lbl_8031D724, (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710,
-    (void *)lbl_8031D724, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80404654, RaceScene_GetPerspFovyForCup_data_80404654, RaceScene_GetPerspFovyForCup_data_80404654,
-    RaceScene_GetPerspFovyForCup_data_80404654, RaceScene_GetPerspFovyForCup_data_804080B4, RaceScene_GetPerspFovyForCup_data_804080B4, RaceScene_GetPerspFovyForCup_data_804080B4,
-    RaceScene_GetPerspFovyForCup_data_804080B4, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738,
-    (void *)lbl_8031D738, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031D768, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC,
-    RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, (void *)lbl_8031D690, (void *)lbl_8031D6A0,
-    (void *)lbl_8031D6B0, (void *)lbl_8031D6C0, RaceScene_GetPerspFovyForCup_data_8040AC94, RaceScene_GetPerspFovyForCup_data_8040ACC4,
-    (void *)0x43340000, (void *)lbl_8031D778, (void *)lbl_8031D790, (void *)lbl_8031D7A4,
-    (void *)lbl_8031D7B8, (void *)lbl_8031D7CC, (void *)lbl_8031D790, (void *)lbl_8031D7A4,
-    (void *)lbl_8031D7B8, (void *)lbl_8031D7CC, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80402A44, RaceScene_GetPerspFovyForCup_data_80402A44,
-    RaceScene_GetPerspFovyForCup_data_80402A44, RaceScene_GetPerspFovyForCup_data_80402A44, RaceScene_GetPerspFovyForCup_data_80406854, RaceScene_GetPerspFovyForCup_data_80406854,
-    RaceScene_GetPerspFovyForCup_data_80406854, RaceScene_GetPerspFovyForCup_data_80406854, (void *)lbl_8031D7E0, (void *)lbl_8031D7E0,
-    (void *)lbl_8031D7E0, (void *)lbl_8031D7E0, RaceScene_GetPerspFovyForCup_data_8040ACAC, RaceScene_GetPerspFovyForCup_data_8040AD24,
-    (void *)0x00000000, (void *)lbl_8031D7F4, (void *)lbl_8031D80C, (void *)lbl_8031D824,
-    (void *)lbl_8031D83C, (void *)lbl_8031D854, (void *)lbl_8031D80C, (void *)lbl_8031D824,
-    (void *)lbl_8031D83C, (void *)lbl_8031D854, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, RaceScene_GetPerspFovyForCup_data_80404994, RaceScene_GetPerspFovyForCup_data_80404994,
-    RaceScene_GetPerspFovyForCup_data_80404994, RaceScene_GetPerspFovyForCup_data_80404994, RaceScene_GetPerspFovyForCup_data_80408254, RaceScene_GetPerspFovyForCup_data_80408254,
-    RaceScene_GetPerspFovyForCup_data_80408254, RaceScene_GetPerspFovyForCup_data_80408254, (void *)lbl_8031D86C, (void *)lbl_8031D86C,
-    (void *)lbl_8031D86C, (void *)lbl_8031D86C, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D880, RaceScene_GetPerspFovyForCup_data_8040B644,
-    RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, RaceScene_GetPerspFovyForCup_data_8040AD84,
-    RaceScene_GetPerspFovyForCup_data_8040ADB4, (void *)0x43340000, (void *)lbl_8031D8A4, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, RaceScene_GetPerspFovyForCup_data_8040AE74,
-    RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_80403324,
-    RaceScene_GetPerspFovyForCup_data_80403324, RaceScene_GetPerspFovyForCup_data_80403324, RaceScene_GetPerspFovyForCup_data_80403324, RaceScene_GetPerspFovyForCup_data_80407074,
-    RaceScene_GetPerspFovyForCup_data_80407074, RaceScene_GetPerspFovyForCup_data_80407074, RaceScene_GetPerspFovyForCup_data_80407074, (void *)lbl_8031D8BC,
-    (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, RaceScene_GetPerspFovyForCup_data_8040AD9C,
-    RaceScene_GetPerspFovyForCup_data_8040AE14, (void *)0x00000000, (void *)lbl_8031D8D0, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, RaceScene_GetPerspFovyForCup_data_8040AE74,
-    RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_80405284,
-    RaceScene_GetPerspFovyForCup_data_80405284, RaceScene_GetPerspFovyForCup_data_80405284, RaceScene_GetPerspFovyForCup_data_80405284, RaceScene_GetPerspFovyForCup_data_80408A74,
-    RaceScene_GetPerspFovyForCup_data_80408A74, RaceScene_GetPerspFovyForCup_data_80408A74, RaceScene_GetPerspFovyForCup_data_80408A74, (void *)lbl_8031D8BC,
-    (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D8EC,
-    RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644,
-    (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC,
-    RaceScene_GetPerspFovyForCup_data_8040AD84, RaceScene_GetPerspFovyForCup_data_8040ADB4, (void *)0x43340000, (void *)lbl_8031D910,
-    (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC,
-    (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC,
-    RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90,
-    RaceScene_GetPerspFovyForCup_data_80403654, RaceScene_GetPerspFovyForCup_data_80403654, RaceScene_GetPerspFovyForCup_data_80403654, RaceScene_GetPerspFovyForCup_data_80403654,
-    RaceScene_GetPerspFovyForCup_data_80407214, RaceScene_GetPerspFovyForCup_data_80407214, RaceScene_GetPerspFovyForCup_data_80407214, RaceScene_GetPerspFovyForCup_data_80407214,
-    (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928,
-    RaceScene_GetPerspFovyForCup_data_8040AD9C, RaceScene_GetPerspFovyForCup_data_8040AE14, (void *)0x00000000, (void *)lbl_8031D93C,
-    (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC,
-    (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC,
-    RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90,
-    RaceScene_GetPerspFovyForCup_data_804055B4, RaceScene_GetPerspFovyForCup_data_804055B4, RaceScene_GetPerspFovyForCup_data_804055B4, RaceScene_GetPerspFovyForCup_data_804055B4,
-    RaceScene_GetPerspFovyForCup_data_80408C14, RaceScene_GetPerspFovyForCup_data_80408C14, RaceScene_GetPerspFovyForCup_data_80408C14, RaceScene_GetPerspFovyForCup_data_80408C14,
-    (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031D954, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C,
-    RaceScene_GetPerspFovyForCup_data_8040B68C, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968,
-    (void *)lbl_8031D968, RaceScene_GetPerspFovyForCup_data_8040AEAC, RaceScene_GetPerspFovyForCup_data_8040AEDC, (void *)0x43340000,
-    (void *)lbl_8031D980, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968,
-    (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968,
-    (void *)lbl_8031D968, RaceScene_GetPerspFovyForCup_data_8040AF9C, RaceScene_GetPerspFovyForCup_data_8040AF9C, RaceScene_GetPerspFovyForCup_data_8040AF9C,
-    RaceScene_GetPerspFovyForCup_data_8040AF9C, RaceScene_GetPerspFovyForCup_data_804039B4, RaceScene_GetPerspFovyForCup_data_804039B4, RaceScene_GetPerspFovyForCup_data_804039B4,
-    RaceScene_GetPerspFovyForCup_data_804039B4, RaceScene_GetPerspFovyForCup_data_804073B4, RaceScene_GetPerspFovyForCup_data_804073B4, RaceScene_GetPerspFovyForCup_data_804073B4,
-    RaceScene_GetPerspFovyForCup_data_804073B4, (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C,
-    (void *)lbl_8031D99C, RaceScene_GetPerspFovyForCup_data_8040AEC4, RaceScene_GetPerspFovyForCup_data_8040AF3C, (void *)0x00000000,
-    (void *)lbl_8031D9B4, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968,
-    (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968,
-    (void *)lbl_8031D968, RaceScene_GetPerspFovyForCup_data_8040AFD4, RaceScene_GetPerspFovyForCup_data_8040AFD4, RaceScene_GetPerspFovyForCup_data_8040AFD4,
-    RaceScene_GetPerspFovyForCup_data_8040AFD4, RaceScene_GetPerspFovyForCup_data_80405914, RaceScene_GetPerspFovyForCup_data_80405914, RaceScene_GetPerspFovyForCup_data_80405914,
-    RaceScene_GetPerspFovyForCup_data_80405914, RaceScene_GetPerspFovyForCup_data_80408DB4, RaceScene_GetPerspFovyForCup_data_80408DB4, RaceScene_GetPerspFovyForCup_data_80408DB4,
-    RaceScene_GetPerspFovyForCup_data_80408DB4, (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C,
-    (void *)lbl_8031D99C, (void *)lbl_8031D9D0, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031D9E8, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C,
-    RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC,
-    (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, RaceScene_GetPerspFovyForCup_data_8040AEAC, RaceScene_GetPerspFovyForCup_data_8040AEDC,
-    (void *)0x43340000, (void *)lbl_8031DA14, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC,
-    (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC,
-    (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, RaceScene_GetPerspFovyForCup_data_8040AFB8, RaceScene_GetPerspFovyForCup_data_8040AFB8,
-    RaceScene_GetPerspFovyForCup_data_8040AFB8, RaceScene_GetPerspFovyForCup_data_8040AFB8, RaceScene_GetPerspFovyForCup_data_80403BA4, RaceScene_GetPerspFovyForCup_data_80403BA4,
-    RaceScene_GetPerspFovyForCup_data_80403BA4, RaceScene_GetPerspFovyForCup_data_80403BA4, RaceScene_GetPerspFovyForCup_data_80407554, RaceScene_GetPerspFovyForCup_data_80407554,
-    RaceScene_GetPerspFovyForCup_data_80407554, RaceScene_GetPerspFovyForCup_data_80407554, (void *)lbl_8031DA30, (void *)lbl_8031DA30,
-    (void *)lbl_8031DA30, (void *)lbl_8031DA44, RaceScene_GetPerspFovyForCup_data_8040AEC4, RaceScene_GetPerspFovyForCup_data_8040AF3C,
-    (void *)0x00000000, (void *)lbl_8031DA5C, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC,
-    (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC,
-    (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, RaceScene_GetPerspFovyForCup_data_8040AFF0, RaceScene_GetPerspFovyForCup_data_8040AFF0,
-    RaceScene_GetPerspFovyForCup_data_8040AFF0, RaceScene_GetPerspFovyForCup_data_8040AFF0, RaceScene_GetPerspFovyForCup_data_80405B04, RaceScene_GetPerspFovyForCup_data_80405B04,
-    RaceScene_GetPerspFovyForCup_data_80405B04, RaceScene_GetPerspFovyForCup_data_80405B04, RaceScene_GetPerspFovyForCup_data_80408F54, RaceScene_GetPerspFovyForCup_data_80408F54,
-    RaceScene_GetPerspFovyForCup_data_80408F54, RaceScene_GetPerspFovyForCup_data_80408F54, (void *)lbl_8031DA30, (void *)lbl_8031DA30,
-    (void *)lbl_8031DA30, (void *)lbl_8031DA44, (void *)lbl_8031DA78, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DA90, Block2,
-    Block2, Block2, Block2, (void *)lbl_8031CEBC,
-    (void *)lbl_8031CEBC, (void *)lbl_8031CEBC, (void *)lbl_8031CEBC, RaceScene_GetPerspFovyForCup_data_8040B00C,
-    RaceScene_GetPerspFovyForCup_data_8040B024, (void *)0x43A50000, (void *)0x00000000, (void *)lbl_8031DAA8,
-    (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8,
-    (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DAC4,
-    (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, RaceScene_GetPerspFovyForCup_data_8040B00C,
-    RaceScene_GetPerspFovyForCup_data_8040B024, (void *)0x43A50000, (void *)0x00000000, (void *)lbl_8031DAA8,
-    (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8,
-    (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DAC4,
-    (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DA90,
-    Block2, Block2, Block2, Block2,
-    (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8,
-    RaceScene_GetPerspFovyForCup_data_8040B00C, RaceScene_GetPerspFovyForCup_data_8040B024, (void *)0x43A50000, (void *)0x00000000,
-    (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8,
-    (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4,
-    RaceScene_GetPerspFovyForCup_data_8040B00C, RaceScene_GetPerspFovyForCup_data_8040B024, (void *)0x43A50000, (void *)0x00000000,
-    (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8,
-    (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DAE0, RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C,
-    RaceScene_GetPerspFovyForCup_data_8040B71C, (void *)lbl_8031D0E0, (void *)lbl_8031D0E0, (void *)lbl_8031D0E0,
-    (void *)lbl_8031D0E0, RaceScene_GetPerspFovyForCup_data_8040B030, RaceScene_GetPerspFovyForCup_data_8040B048, (void *)0x43340000,
-    (void *)0x00000000, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4,
-    (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4,
-    (void *)lbl_8031DAF4, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174,
-    (void *)lbl_8031D174, RaceScene_GetPerspFovyForCup_data_8040B030, RaceScene_GetPerspFovyForCup_data_8040B048, (void *)0x43340000,
-    (void *)0x00000000, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4,
-    (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4,
-    (void *)lbl_8031DAF4, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174,
-    (void *)lbl_8031D174, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031DAE0, RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C,
-    RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4,
-    (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, RaceScene_GetPerspFovyForCup_data_8040B030, RaceScene_GetPerspFovyForCup_data_8040B048,
-    (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4,
-    (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4,
-    (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D174, (void *)lbl_8031D174,
-    (void *)lbl_8031D174, (void *)lbl_8031D174, RaceScene_GetPerspFovyForCup_data_8040B030, RaceScene_GetPerspFovyForCup_data_8040B048,
-    (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4,
-    (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4,
-    (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D174, (void *)lbl_8031D174,
-    (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DB0C, RaceScene_GetPerspFovyForCup_data_8040B524,
-    RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, (void *)lbl_8031D28C,
-    (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C, RaceScene_GetPerspFovyForCup_data_8040A8D4,
-    RaceScene_GetPerspFovyForCup_data_8040A904, (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031DB20,
-    (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20,
-    (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D310,
-    (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, RaceScene_GetPerspFovyForCup_data_8040A8D4,
-    RaceScene_GetPerspFovyForCup_data_8040A904, (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031DB20,
-    (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20,
-    (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D310,
-    (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DB0C,
-    RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524,
-    (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C,
-    RaceScene_GetPerspFovyForCup_data_8040A8D4, RaceScene_GetPerspFovyForCup_data_8040A904, (void *)0x43340000, (void *)0x00000000,
-    (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20,
-    (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38,
-    RaceScene_GetPerspFovyForCup_data_8040A8D4, RaceScene_GetPerspFovyForCup_data_8040A904, (void *)0x43340000, (void *)0x00000000,
-    (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20,
-    (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DB50, RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764,
-    RaceScene_GetPerspFovyForCup_data_8040B764, (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418,
-    (void *)lbl_8031D418, RaceScene_GetPerspFovyForCup_data_8040B054, RaceScene_GetPerspFovyForCup_data_8040B06C, (void *)0x43340000,
-    (void *)0x00000000, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64,
-    (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64,
-    (void *)lbl_8031DB64, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078,
-    RaceScene_GetPerspFovyForCup_data_8040B078, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C,
-    (void *)lbl_8031DB7C, RaceScene_GetPerspFovyForCup_data_8040B054, RaceScene_GetPerspFovyForCup_data_8040B06C, (void *)0x43340000,
-    (void *)0x00000000, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64,
-    (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64,
-    (void *)lbl_8031DB64, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078,
-    RaceScene_GetPerspFovyForCup_data_8040B078, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C,
-    (void *)lbl_8031DB7C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031DB50, RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764,
-    RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0,
-    (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, RaceScene_GetPerspFovyForCup_data_8040B054, RaceScene_GetPerspFovyForCup_data_8040B06C,
-    (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031DB64, (void *)lbl_8031DB64,
-    (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64,
-    (void *)lbl_8031DB64, (void *)lbl_8031DB64, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078,
-    RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C,
-    (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, RaceScene_GetPerspFovyForCup_data_8040B054, RaceScene_GetPerspFovyForCup_data_8040B06C,
-    (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031DB64, (void *)lbl_8031DB64,
-    (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64,
-    (void *)lbl_8031DB64, (void *)lbl_8031DB64, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078,
-    RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C,
-    (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DB94, RaceScene_GetPerspFovyForCup_data_8040B7AC,
-    RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC, (void *)lbl_8031DBA8,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, RaceScene_GetPerspFovyForCup_data_8040B0B0,
-    RaceScene_GetPerspFovyForCup_data_8040B0C8, (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031DBA8,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DBC0,
-    (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, RaceScene_GetPerspFovyForCup_data_8040B0B0,
-    RaceScene_GetPerspFovyForCup_data_8040B0C8, (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031DBA8,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DBC0,
-    (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DB94,
-    RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8,
-    RaceScene_GetPerspFovyForCup_data_8040B0B0, RaceScene_GetPerspFovyForCup_data_8040B0C8, (void *)0x43340000, (void *)0x00000000,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0,
-    RaceScene_GetPerspFovyForCup_data_8040B0B0, RaceScene_GetPerspFovyForCup_data_8040B0C8, (void *)0x43340000, (void *)0x00000000,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8,
-    (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DBD8, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC,
-    RaceScene_GetPerspFovyForCup_data_8040B5FC, (void *)lbl_8031D6B0, (void *)lbl_8031D6B0, (void *)lbl_8031D6B0,
-    (void *)lbl_8031D6B0, RaceScene_GetPerspFovyForCup_data_8040AC94, RaceScene_GetPerspFovyForCup_data_8040ACC4, (void *)0x43340000,
-    (void *)0x00000000, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710,
-    (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710,
-    (void *)lbl_8031D710, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738,
-    (void *)lbl_8031D738, RaceScene_GetPerspFovyForCup_data_8040AC94, RaceScene_GetPerspFovyForCup_data_8040ACC4, (void *)0x43340000,
-    (void *)0x00000000, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710,
-    (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710,
-    (void *)lbl_8031D710, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738,
-    (void *)lbl_8031D738, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031DBD8, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC,
-    RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8,
-    (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, RaceScene_GetPerspFovyForCup_data_8040AC94, RaceScene_GetPerspFovyForCup_data_8040ACC4,
-    (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8,
-    (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8,
-    (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC,
-    (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, RaceScene_GetPerspFovyForCup_data_8040AC94, RaceScene_GetPerspFovyForCup_data_8040ACC4,
-    (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8,
-    (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8,
-    (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC,
-    (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DC04, RaceScene_GetPerspFovyForCup_data_8040B644,
-    RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, RaceScene_GetPerspFovyForCup_data_8040AD84,
-    RaceScene_GetPerspFovyForCup_data_8040ADB4, (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, RaceScene_GetPerspFovyForCup_data_8040AE74,
-    RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D8BC,
-    (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, RaceScene_GetPerspFovyForCup_data_8040AD84,
-    RaceScene_GetPerspFovyForCup_data_8040ADB4, (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, RaceScene_GetPerspFovyForCup_data_8040AE74,
-    RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031D8BC,
-    (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DC04,
-    RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890,
-    RaceScene_GetPerspFovyForCup_data_8040AD84, RaceScene_GetPerspFovyForCup_data_8040ADB4, (void *)0x43340000, (void *)0x00000000,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890,
-    RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC,
-    RaceScene_GetPerspFovyForCup_data_8040AD84, RaceScene_GetPerspFovyForCup_data_8040ADB4, (void *)0x43340000, (void *)0x00000000,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890,
-    (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890,
-    RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031DC18, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C,
-    RaceScene_GetPerspFovyForCup_data_8040B68C, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968,
-    (void *)lbl_8031D968, RaceScene_GetPerspFovyForCup_data_8040B0D4, RaceScene_GetPerspFovyForCup_data_8040B104, (void *)0x43340000,
-    (void *)0x00000000, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30,
-    (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30,
-    (void *)lbl_8031DC30, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C,
-    RaceScene_GetPerspFovyForCup_data_8040B11C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C,
-    (void *)lbl_8031DC4C, RaceScene_GetPerspFovyForCup_data_8040B0EC, RaceScene_GetPerspFovyForCup_data_8040B110, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30,
-    (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30,
-    (void *)lbl_8031DC30, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C,
-    RaceScene_GetPerspFovyForCup_data_8040B11C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C,
-    (void *)lbl_8031DC4C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031DC18, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C,
-    RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, (void *)lbl_8031D968, (void *)lbl_8031D968,
-    (void *)lbl_8031D968, (void *)lbl_8031D968, RaceScene_GetPerspFovyForCup_data_8040B0D4, RaceScene_GetPerspFovyForCup_data_8040B104,
-    (void *)0x43340000, (void *)0x00000000, (void *)lbl_8031DC30, (void *)lbl_8031DC30,
-    (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30,
-    (void *)lbl_8031DC30, (void *)lbl_8031DC30, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C,
-    RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C,
-    (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, RaceScene_GetPerspFovyForCup_data_8040B0EC, RaceScene_GetPerspFovyForCup_data_8040B110,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DC30, (void *)lbl_8031DC30,
-    (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30,
-    (void *)lbl_8031DC30, (void *)lbl_8031DC30, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C,
-    RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C,
-    (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000,
+#include "game/types/Vec3f.h"
+/* The per-course table, indexed [cup][longRound]; read by the accessors below. */
+typedef struct CourseDir {
+    void *finishLine;           /* 0x00 */
+    Vec3f *startPos;            /* 0x04 */
+    float startYaw;             /* 0x08 */
+    void *bgmPath;              /* 0x0C */
+    void *model[4];             /* 0x10 */
+    void *modelTimer[4];        /* 0x20 */
+    void *objectTable[4];       /* 0x30 */
+    void *bgm[4];               /* 0x40 */
+    void *pad_50[4];             /* 0x50 */
+    void *collision[4];         /* 0x60 */
+} CourseDir;
+
+typedef struct CourseData {
+    void *pad_0;                 /* 0x000 */
+    void *jointNames[4];        /* 0x004 */
+    void *collisionBin[4];      /* 0x014 */
+    CourseDir dir[2];           /* 0x024 */
+    void *variantTable[4];      /* 0x104 */
+} CourseData;
+
+CourseData SetCourseParams_data_8040B90C[17][2] = {
+    {
+        { /* [0][0] */
+            (void *)lbl_8031CE38,
+            { RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C },
+            { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B35C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B374, 180.0f, 0, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { lbl_806D3620, lbl_806D3620, lbl_806D3620, lbl_806D3620 } },
+                { RaceScene_GetPerspFovyForCup_data_8040B3D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B3EC, 0.0f, 0, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { lbl_806D3620, lbl_806D3620, lbl_806D3620, lbl_806D3620 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [0][1] */
+            (void *)lbl_8031CE60,
+            { RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C, RaceScene_GetPerspFovyForCup_data_8040B44C },
+            { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B35C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B374, 180.0f, (void *)lbl_8031CE70, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { lbl_806D3620, lbl_806D3620, lbl_806D3620, lbl_806D3620 } },
+                { RaceScene_GetPerspFovyForCup_data_8040B3D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B3EC, 0.0f, (void *)lbl_8031CE8C, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { lbl_806D3620, lbl_806D3620, lbl_806D3620, lbl_806D3620 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [1][0] */
+            (void *)lbl_8031CEA8,
+            { RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494 },
+            { (void *)lbl_8031CEBC, (void *)lbl_8031CECC, (void *)lbl_8031CEDC, (void *)lbl_8031CEBC },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A6F4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A724, 180.0f, (void *)lbl_8031CEEC, { (void *)lbl_8031CF08, (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38 }, { (void *)lbl_8031CF08, (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80401F74, RaceScene_GetPerspFovyForCup_data_80401F74, RaceScene_GetPerspFovyForCup_data_80401F74, RaceScene_GetPerspFovyForCup_data_80401F74 }, { RaceScene_GetPerspFovyForCup_data_80405CF4, RaceScene_GetPerspFovyForCup_data_80405CF4, RaceScene_GetPerspFovyForCup_data_80405CF4, RaceScene_GetPerspFovyForCup_data_80405CF4 }, { (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50 } },
+                { RaceScene_GetPerspFovyForCup_data_8040A70C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A784, 0.0f, (void *)lbl_8031CF68, { (void *)lbl_8031CF08, (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38 }, { (void *)lbl_8031CF08, (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80403D94, RaceScene_GetPerspFovyForCup_data_80403D94, RaceScene_GetPerspFovyForCup_data_80403D94, RaceScene_GetPerspFovyForCup_data_80403D94 }, { RaceScene_GetPerspFovyForCup_data_804076F4, RaceScene_GetPerspFovyForCup_data_804076F4, RaceScene_GetPerspFovyForCup_data_804076F4, RaceScene_GetPerspFovyForCup_data_804076F4 }, { (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50 } },
+            },
+            { (void *)lbl_8031CF84, (void *)lbl_8031CF9C, (void *)lbl_8031CFB4, (void *)lbl_8031CF84 },
+        },
+        { /* [1][1] */
+            (void *)lbl_8031CFCC,
+            { RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494, RaceScene_GetPerspFovyForCup_data_8040B494 },
+            { (void *)lbl_8031CFE0, (void *)lbl_8031CFF0, (void *)lbl_8031D000, (void *)lbl_8031D010 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A6F4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A724, 180.0f, (void *)lbl_8031CE70, { (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058 }, { (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_804020B4, RaceScene_GetPerspFovyForCup_data_804020B4, RaceScene_GetPerspFovyForCup_data_804020B4, RaceScene_GetPerspFovyForCup_data_804020B4 }, { RaceScene_GetPerspFovyForCup_data_80405E94, RaceScene_GetPerspFovyForCup_data_80405E94, RaceScene_GetPerspFovyForCup_data_80405E94, RaceScene_GetPerspFovyForCup_data_80405E94 }, { (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070 } },
+                { RaceScene_GetPerspFovyForCup_data_8040A70C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A784, 0.0f, (void *)lbl_8031CE8C, { (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058 }, { (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80403ED4, RaceScene_GetPerspFovyForCup_data_80403ED4, RaceScene_GetPerspFovyForCup_data_80403ED4, RaceScene_GetPerspFovyForCup_data_80403ED4 }, { RaceScene_GetPerspFovyForCup_data_80407894, RaceScene_GetPerspFovyForCup_data_80407894, RaceScene_GetPerspFovyForCup_data_80407894, RaceScene_GetPerspFovyForCup_data_80407894 }, { (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070 } },
+            },
+            { (void *)lbl_8031D084, (void *)lbl_8031D09C, (void *)lbl_8031D0B4, (void *)lbl_8031D084 },
+        },
+    },
+    {
+        { /* [2][0] */
+            (void *)lbl_8031D0CC,
+            { RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC },
+            { (void *)lbl_8031D0E0, (void *)lbl_8031D0F0, (void *)lbl_8031D100, (void *)lbl_8031D110 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A7E4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A814, 180.0f, (void *)lbl_8031D128, { (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110, (void *)lbl_8031D110 }, { (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110, (void *)lbl_8031D110 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_804021F4, RaceScene_GetPerspFovyForCup_data_804021F4, RaceScene_GetPerspFovyForCup_data_804021F4, RaceScene_GetPerspFovyForCup_data_804021F4 }, { RaceScene_GetPerspFovyForCup_data_80406034, RaceScene_GetPerspFovyForCup_data_80406034, RaceScene_GetPerspFovyForCup_data_80406034, RaceScene_GetPerspFovyForCup_data_80406034 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
+                { RaceScene_GetPerspFovyForCup_data_8040A7FC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A874, 0.0f, (void *)lbl_8031D188, { (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110, (void *)lbl_8031D110 }, { (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110, (void *)lbl_8031D110 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_804040A4, RaceScene_GetPerspFovyForCup_data_804040A4, RaceScene_GetPerspFovyForCup_data_804040A4, RaceScene_GetPerspFovyForCup_data_804040A4 }, { RaceScene_GetPerspFovyForCup_data_80407A34, RaceScene_GetPerspFovyForCup_data_80407A34, RaceScene_GetPerspFovyForCup_data_80407A34, RaceScene_GetPerspFovyForCup_data_80407A34 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [2][1] */
+            (void *)lbl_8031D1A4,
+            { RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC, RaceScene_GetPerspFovyForCup_data_8040B4DC },
+            { (void *)lbl_8031D1B8, (void *)lbl_8031D1C8, (void *)lbl_8031D1D8, (void *)lbl_8031D1E8 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A7E4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A814, 180.0f, (void *)lbl_8031D200, { (void *)lbl_8031D218, (void *)lbl_8031D230, (void *)lbl_8031D1E8, (void *)lbl_8031D1E8 }, { (void *)lbl_8031D218, (void *)lbl_8031D230, (void *)lbl_8031D1E8, (void *)lbl_8031D1E8 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80402334, RaceScene_GetPerspFovyForCup_data_80402334, RaceScene_GetPerspFovyForCup_data_80402334, RaceScene_GetPerspFovyForCup_data_80402334 }, { RaceScene_GetPerspFovyForCup_data_804061D4, RaceScene_GetPerspFovyForCup_data_804061D4, RaceScene_GetPerspFovyForCup_data_804061D4, RaceScene_GetPerspFovyForCup_data_804061D4 }, { (void *)lbl_8031D248, (void *)lbl_8031D248, (void *)lbl_8031D248, (void *)lbl_8031D248 } },
+                { RaceScene_GetPerspFovyForCup_data_8040A7FC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A874, 0.0f, (void *)lbl_8031D25C, { (void *)lbl_8031D218, (void *)lbl_8031D230, (void *)lbl_8031D1E8, (void *)lbl_8031D1E8 }, { (void *)lbl_8031D218, (void *)lbl_8031D230, (void *)lbl_8031D1E8, (void *)lbl_8031D1E8 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_804041E4, RaceScene_GetPerspFovyForCup_data_804041E4, RaceScene_GetPerspFovyForCup_data_804041E4, RaceScene_GetPerspFovyForCup_data_804041E4 }, { RaceScene_GetPerspFovyForCup_data_80407BD4, RaceScene_GetPerspFovyForCup_data_80407BD4, RaceScene_GetPerspFovyForCup_data_80407BD4, RaceScene_GetPerspFovyForCup_data_80407BD4 }, { (void *)lbl_8031D248, (void *)lbl_8031D248, (void *)lbl_8031D248, (void *)lbl_8031D248 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [3][0] */
+            (void *)lbl_8031D278,
+            { RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524 },
+            { (void *)lbl_8031D28C, (void *)lbl_8031D298, (void *)lbl_8031D298, (void *)lbl_8031D2A4 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A8D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A904, 180.0f, (void *)lbl_8031D2B0, { (void *)lbl_8031D2C8, (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8 }, { (void *)lbl_8031D2C8, (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80402D64, RaceScene_GetPerspFovyForCup_data_80402D64, RaceScene_GetPerspFovyForCup_data_80402D64, RaceScene_GetPerspFovyForCup_data_80402D64 }, { RaceScene_GetPerspFovyForCup_data_804069F4, RaceScene_GetPerspFovyForCup_data_804069F4, RaceScene_GetPerspFovyForCup_data_804069F4, RaceScene_GetPerspFovyForCup_data_804069F4 }, { (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310 } },
+                { RaceScene_GetPerspFovyForCup_data_8040A8EC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A964, 0.0f, (void *)lbl_8031D324, { (void *)lbl_8031D2C8, (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8 }, { (void *)lbl_8031D2C8, (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80404CB4, RaceScene_GetPerspFovyForCup_data_80404CB4, RaceScene_GetPerspFovyForCup_data_80404CB4, RaceScene_GetPerspFovyForCup_data_80404CB4 }, { RaceScene_GetPerspFovyForCup_data_804083F4, RaceScene_GetPerspFovyForCup_data_804083F4, RaceScene_GetPerspFovyForCup_data_804083F4, RaceScene_GetPerspFovyForCup_data_804083F4 }, { (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310 } },
+            },
+            { (void *)lbl_8031D340, 0, 0, (void *)lbl_8031D340 },
+        },
+        { /* [3][1] */
+            (void *)lbl_8031D358,
+            { RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524 },
+            { (void *)lbl_8031D28C, (void *)lbl_8031D298, (void *)lbl_8031D298, (void *)lbl_8031D2A4 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A8D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A904, 180.0f, (void *)lbl_8031D36C, { (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC }, { (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80402E64, RaceScene_GetPerspFovyForCup_data_80402E64, RaceScene_GetPerspFovyForCup_data_80402E64, RaceScene_GetPerspFovyForCup_data_80402E64 }, { RaceScene_GetPerspFovyForCup_data_80406B94, RaceScene_GetPerspFovyForCup_data_80406B94, RaceScene_GetPerspFovyForCup_data_80406B94, RaceScene_GetPerspFovyForCup_data_80406B94 }, { (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0 } },
+                { RaceScene_GetPerspFovyForCup_data_8040A8EC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A964, 0.0f, (void *)lbl_8031D3D4, { (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC }, { (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80404DB4, RaceScene_GetPerspFovyForCup_data_80404DB4, RaceScene_GetPerspFovyForCup_data_80404DB4, RaceScene_GetPerspFovyForCup_data_80404DB4 }, { RaceScene_GetPerspFovyForCup_data_80408594, RaceScene_GetPerspFovyForCup_data_80408594, RaceScene_GetPerspFovyForCup_data_80408594, RaceScene_GetPerspFovyForCup_data_80408594 }, { (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0 } },
+            },
+            { (void *)lbl_8031D3F0, 0, 0, (void *)lbl_8031D3F0 },
+        },
+    },
+    {
+        { /* [4][0] */
+            (void *)lbl_8031D408,
+            { RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C },
+            { (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A9C4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AA24, 180.0f, (void *)lbl_8031D428, { (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440 }, { (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80402FD4, RaceScene_GetPerspFovyForCup_data_80402FD4, RaceScene_GetPerspFovyForCup_data_80402FD4, RaceScene_GetPerspFovyForCup_data_80402FD4 }, { RaceScene_GetPerspFovyForCup_data_80406D34, RaceScene_GetPerspFovyForCup_data_80406D34, RaceScene_GetPerspFovyForCup_data_80406D34, RaceScene_GetPerspFovyForCup_data_80406D34 }, { (void *)lbl_8031D454, (void *)lbl_8031D468, (void *)lbl_8031D47C, (void *)lbl_8031D490 } },
+                { RaceScene_GetPerspFovyForCup_data_8040A9F4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AAE4, 0.0f, (void *)lbl_8031D4A4, { (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440 }, { (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80404F34, RaceScene_GetPerspFovyForCup_data_80404F34, RaceScene_GetPerspFovyForCup_data_80404F34, RaceScene_GetPerspFovyForCup_data_80404F34 }, { RaceScene_GetPerspFovyForCup_data_80408734, RaceScene_GetPerspFovyForCup_data_80408734, RaceScene_GetPerspFovyForCup_data_80408734, RaceScene_GetPerspFovyForCup_data_80408734 }, { (void *)lbl_8031D454, (void *)lbl_8031D468, (void *)lbl_8031D47C, (void *)lbl_8031D490 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [4][1] */
+            (void *)lbl_8031D4C0,
+            { RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C, RaceScene_GetPerspFovyForCup_data_8040B56C },
+            { (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A9DC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AA84, 0.0f, (void *)lbl_8031D4E0, { (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8 }, { (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80403154, RaceScene_GetPerspFovyForCup_data_80403154, RaceScene_GetPerspFovyForCup_data_80403154, RaceScene_GetPerspFovyForCup_data_80403154 }, { RaceScene_GetPerspFovyForCup_data_80406ED4, RaceScene_GetPerspFovyForCup_data_80406ED4, RaceScene_GetPerspFovyForCup_data_80406ED4, RaceScene_GetPerspFovyForCup_data_80406ED4 }, { (void *)lbl_8031D50C, (void *)lbl_8031D520, (void *)lbl_8031D534, (void *)lbl_8031D548 } },
+                { RaceScene_GetPerspFovyForCup_data_8040AA0C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AB44, 204.0f, (void *)lbl_8031D55C, { (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8 }, { (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_804050B4, RaceScene_GetPerspFovyForCup_data_804050B4, RaceScene_GetPerspFovyForCup_data_804050B4, RaceScene_GetPerspFovyForCup_data_804050B4 }, { RaceScene_GetPerspFovyForCup_data_804088D4, RaceScene_GetPerspFovyForCup_data_804088D4, RaceScene_GetPerspFovyForCup_data_804088D4, RaceScene_GetPerspFovyForCup_data_804088D4 }, { (void *)lbl_8031D50C, (void *)lbl_8031D520, (void *)lbl_8031D534, (void *)lbl_8031D548 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [5][0] */
+            (void *)lbl_8031D574,
+            { RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4 },
+            { (void *)lbl_8031D588, (void *)lbl_8031D588, (void *)lbl_8031D588, (void *)lbl_8031D598 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040ABA4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ABD4, 180.0f, (void *)lbl_8031D5B0, { (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598 }, { (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80402434, RaceScene_GetPerspFovyForCup_data_80402434, RaceScene_GetPerspFovyForCup_data_80402434, RaceScene_GetPerspFovyForCup_data_80402434 }, { RaceScene_GetPerspFovyForCup_data_80406374, RaceScene_GetPerspFovyForCup_data_80406374, RaceScene_GetPerspFovyForCup_data_80406374, RaceScene_GetPerspFovyForCup_data_80406374 }, { (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC } },
+                { RaceScene_GetPerspFovyForCup_data_8040ABBC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AC34, 0.0f, (void *)lbl_8031D5E0, { (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598 }, { (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80404394, RaceScene_GetPerspFovyForCup_data_80404394, RaceScene_GetPerspFovyForCup_data_80404394, RaceScene_GetPerspFovyForCup_data_80404394 }, { RaceScene_GetPerspFovyForCup_data_80407D74, RaceScene_GetPerspFovyForCup_data_80407D74, RaceScene_GetPerspFovyForCup_data_80407D74, RaceScene_GetPerspFovyForCup_data_80407D74 }, { (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [5][1] */
+            (void *)lbl_8031D5FC,
+            { RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4, RaceScene_GetPerspFovyForCup_data_8040B5B4 },
+            { (void *)lbl_8031D610, (void *)lbl_8031D610, (void *)lbl_8031D610, (void *)lbl_8031D620 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040ABA4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ABD4, 180.0f, (void *)lbl_8031D638, { (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620 }, { (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_804025A4, RaceScene_GetPerspFovyForCup_data_804025A4, RaceScene_GetPerspFovyForCup_data_804025A4, RaceScene_GetPerspFovyForCup_data_804025A4 }, { RaceScene_GetPerspFovyForCup_data_80406514, RaceScene_GetPerspFovyForCup_data_80406514, RaceScene_GetPerspFovyForCup_data_80406514, RaceScene_GetPerspFovyForCup_data_80406514 }, { (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650 } },
+                { RaceScene_GetPerspFovyForCup_data_8040ABBC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AC34, 0.0f, (void *)lbl_8031D664, { (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620 }, { (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_804044F4, RaceScene_GetPerspFovyForCup_data_804044F4, RaceScene_GetPerspFovyForCup_data_804044F4, RaceScene_GetPerspFovyForCup_data_804044F4 }, { RaceScene_GetPerspFovyForCup_data_80407F14, RaceScene_GetPerspFovyForCup_data_80407F14, RaceScene_GetPerspFovyForCup_data_80407F14, RaceScene_GetPerspFovyForCup_data_80407F14 }, { (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [6][0] */
+            (void *)lbl_8031D680,
+            { RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC },
+            { (void *)lbl_8031D690, (void *)lbl_8031D6A0, (void *)lbl_8031D6B0, (void *)lbl_8031D6C0 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AC94, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ACC4, 180.0f, (void *)lbl_8031D6D0, { (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710, (void *)lbl_8031D724 }, { (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710, (void *)lbl_8031D724 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80402724, RaceScene_GetPerspFovyForCup_data_80402724, RaceScene_GetPerspFovyForCup_data_80402724, RaceScene_GetPerspFovyForCup_data_80402724 }, { RaceScene_GetPerspFovyForCup_data_804066B4, RaceScene_GetPerspFovyForCup_data_804066B4, RaceScene_GetPerspFovyForCup_data_804066B4, RaceScene_GetPerspFovyForCup_data_804066B4 }, { (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738 } },
+                { RaceScene_GetPerspFovyForCup_data_8040ACAC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AD24, 0.0f, (void *)lbl_8031D74C, { (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710, (void *)lbl_8031D724 }, { (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710, (void *)lbl_8031D724 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80404654, RaceScene_GetPerspFovyForCup_data_80404654, RaceScene_GetPerspFovyForCup_data_80404654, RaceScene_GetPerspFovyForCup_data_80404654 }, { RaceScene_GetPerspFovyForCup_data_804080B4, RaceScene_GetPerspFovyForCup_data_804080B4, RaceScene_GetPerspFovyForCup_data_804080B4, RaceScene_GetPerspFovyForCup_data_804080B4 }, { (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [6][1] */
+            (void *)lbl_8031D768,
+            { RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC },
+            { (void *)lbl_8031D690, (void *)lbl_8031D6A0, (void *)lbl_8031D6B0, (void *)lbl_8031D6C0 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AC94, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ACC4, 180.0f, (void *)lbl_8031D778, { (void *)lbl_8031D790, (void *)lbl_8031D7A4, (void *)lbl_8031D7B8, (void *)lbl_8031D7CC }, { (void *)lbl_8031D790, (void *)lbl_8031D7A4, (void *)lbl_8031D7B8, (void *)lbl_8031D7CC }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80402A44, RaceScene_GetPerspFovyForCup_data_80402A44, RaceScene_GetPerspFovyForCup_data_80402A44, RaceScene_GetPerspFovyForCup_data_80402A44 }, { RaceScene_GetPerspFovyForCup_data_80406854, RaceScene_GetPerspFovyForCup_data_80406854, RaceScene_GetPerspFovyForCup_data_80406854, RaceScene_GetPerspFovyForCup_data_80406854 }, { (void *)lbl_8031D7E0, (void *)lbl_8031D7E0, (void *)lbl_8031D7E0, (void *)lbl_8031D7E0 } },
+                { RaceScene_GetPerspFovyForCup_data_8040ACAC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AD24, 0.0f, (void *)lbl_8031D7F4, { (void *)lbl_8031D80C, (void *)lbl_8031D824, (void *)lbl_8031D83C, (void *)lbl_8031D854 }, { (void *)lbl_8031D80C, (void *)lbl_8031D824, (void *)lbl_8031D83C, (void *)lbl_8031D854 }, { 0, 0, 0, 0 }, { RaceScene_GetPerspFovyForCup_data_80404994, RaceScene_GetPerspFovyForCup_data_80404994, RaceScene_GetPerspFovyForCup_data_80404994, RaceScene_GetPerspFovyForCup_data_80404994 }, { RaceScene_GetPerspFovyForCup_data_80408254, RaceScene_GetPerspFovyForCup_data_80408254, RaceScene_GetPerspFovyForCup_data_80408254, RaceScene_GetPerspFovyForCup_data_80408254 }, { (void *)lbl_8031D86C, (void *)lbl_8031D86C, (void *)lbl_8031D86C, (void *)lbl_8031D86C } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [7][0] */
+            (void *)lbl_8031D880,
+            { RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644 },
+            { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AD84, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ADB4, 180.0f, (void *)lbl_8031D8A4, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74 }, { RaceScene_GetPerspFovyForCup_data_80403324, RaceScene_GetPerspFovyForCup_data_80403324, RaceScene_GetPerspFovyForCup_data_80403324, RaceScene_GetPerspFovyForCup_data_80403324 }, { RaceScene_GetPerspFovyForCup_data_80407074, RaceScene_GetPerspFovyForCup_data_80407074, RaceScene_GetPerspFovyForCup_data_80407074, RaceScene_GetPerspFovyForCup_data_80407074 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
+                { RaceScene_GetPerspFovyForCup_data_8040AD9C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AE14, 0.0f, (void *)lbl_8031D8D0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74 }, { RaceScene_GetPerspFovyForCup_data_80405284, RaceScene_GetPerspFovyForCup_data_80405284, RaceScene_GetPerspFovyForCup_data_80405284, RaceScene_GetPerspFovyForCup_data_80405284 }, { RaceScene_GetPerspFovyForCup_data_80408A74, RaceScene_GetPerspFovyForCup_data_80408A74, RaceScene_GetPerspFovyForCup_data_80408A74, RaceScene_GetPerspFovyForCup_data_80408A74 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [7][1] */
+            (void *)lbl_8031D8EC,
+            { RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644 },
+            { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AD84, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ADB4, 180.0f, (void *)lbl_8031D910, { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC }, { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC }, { RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90 }, { RaceScene_GetPerspFovyForCup_data_80403654, RaceScene_GetPerspFovyForCup_data_80403654, RaceScene_GetPerspFovyForCup_data_80403654, RaceScene_GetPerspFovyForCup_data_80403654 }, { RaceScene_GetPerspFovyForCup_data_80407214, RaceScene_GetPerspFovyForCup_data_80407214, RaceScene_GetPerspFovyForCup_data_80407214, RaceScene_GetPerspFovyForCup_data_80407214 }, { (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928 } },
+                { RaceScene_GetPerspFovyForCup_data_8040AD9C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AE14, 0.0f, (void *)lbl_8031D93C, { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC }, { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC }, { RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90, RaceScene_GetPerspFovyForCup_data_8040AE90 }, { RaceScene_GetPerspFovyForCup_data_804055B4, RaceScene_GetPerspFovyForCup_data_804055B4, RaceScene_GetPerspFovyForCup_data_804055B4, RaceScene_GetPerspFovyForCup_data_804055B4 }, { RaceScene_GetPerspFovyForCup_data_80408C14, RaceScene_GetPerspFovyForCup_data_80408C14, RaceScene_GetPerspFovyForCup_data_80408C14, RaceScene_GetPerspFovyForCup_data_80408C14 }, { (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [8][0] */
+            (void *)lbl_8031D954,
+            { RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C },
+            { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AEAC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AEDC, 180.0f, (void *)lbl_8031D980, { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 }, { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 }, { RaceScene_GetPerspFovyForCup_data_8040AF9C, RaceScene_GetPerspFovyForCup_data_8040AF9C, RaceScene_GetPerspFovyForCup_data_8040AF9C, RaceScene_GetPerspFovyForCup_data_8040AF9C }, { RaceScene_GetPerspFovyForCup_data_804039B4, RaceScene_GetPerspFovyForCup_data_804039B4, RaceScene_GetPerspFovyForCup_data_804039B4, RaceScene_GetPerspFovyForCup_data_804039B4 }, { RaceScene_GetPerspFovyForCup_data_804073B4, RaceScene_GetPerspFovyForCup_data_804073B4, RaceScene_GetPerspFovyForCup_data_804073B4, RaceScene_GetPerspFovyForCup_data_804073B4 }, { (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C } },
+                { RaceScene_GetPerspFovyForCup_data_8040AEC4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AF3C, 0.0f, (void *)lbl_8031D9B4, { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 }, { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 }, { RaceScene_GetPerspFovyForCup_data_8040AFD4, RaceScene_GetPerspFovyForCup_data_8040AFD4, RaceScene_GetPerspFovyForCup_data_8040AFD4, RaceScene_GetPerspFovyForCup_data_8040AFD4 }, { RaceScene_GetPerspFovyForCup_data_80405914, RaceScene_GetPerspFovyForCup_data_80405914, RaceScene_GetPerspFovyForCup_data_80405914, RaceScene_GetPerspFovyForCup_data_80405914 }, { RaceScene_GetPerspFovyForCup_data_80408DB4, RaceScene_GetPerspFovyForCup_data_80408DB4, RaceScene_GetPerspFovyForCup_data_80408DB4, RaceScene_GetPerspFovyForCup_data_80408DB4 }, { (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C } },
+            },
+            { (void *)lbl_8031D9D0, 0, 0, 0 },
+        },
+        { /* [8][1] */
+            (void *)lbl_8031D9E8,
+            { RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C },
+            { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AEAC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AEDC, 180.0f, (void *)lbl_8031DA14, { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC }, { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC }, { RaceScene_GetPerspFovyForCup_data_8040AFB8, RaceScene_GetPerspFovyForCup_data_8040AFB8, RaceScene_GetPerspFovyForCup_data_8040AFB8, RaceScene_GetPerspFovyForCup_data_8040AFB8 }, { RaceScene_GetPerspFovyForCup_data_80403BA4, RaceScene_GetPerspFovyForCup_data_80403BA4, RaceScene_GetPerspFovyForCup_data_80403BA4, RaceScene_GetPerspFovyForCup_data_80403BA4 }, { RaceScene_GetPerspFovyForCup_data_80407554, RaceScene_GetPerspFovyForCup_data_80407554, RaceScene_GetPerspFovyForCup_data_80407554, RaceScene_GetPerspFovyForCup_data_80407554 }, { (void *)lbl_8031DA30, (void *)lbl_8031DA30, (void *)lbl_8031DA30, (void *)lbl_8031DA44 } },
+                { RaceScene_GetPerspFovyForCup_data_8040AEC4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040AF3C, 0.0f, (void *)lbl_8031DA5C, { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC }, { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC }, { RaceScene_GetPerspFovyForCup_data_8040AFF0, RaceScene_GetPerspFovyForCup_data_8040AFF0, RaceScene_GetPerspFovyForCup_data_8040AFF0, RaceScene_GetPerspFovyForCup_data_8040AFF0 }, { RaceScene_GetPerspFovyForCup_data_80405B04, RaceScene_GetPerspFovyForCup_data_80405B04, RaceScene_GetPerspFovyForCup_data_80405B04, RaceScene_GetPerspFovyForCup_data_80405B04 }, { RaceScene_GetPerspFovyForCup_data_80408F54, RaceScene_GetPerspFovyForCup_data_80408F54, RaceScene_GetPerspFovyForCup_data_80408F54, RaceScene_GetPerspFovyForCup_data_80408F54 }, { (void *)lbl_8031DA30, (void *)lbl_8031DA30, (void *)lbl_8031DA30, (void *)lbl_8031DA44 } },
+            },
+            { (void *)lbl_8031DA78, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [9][0] */
+            (void *)lbl_8031DA90,
+            { Block2, Block2, Block2, Block2 },
+            { (void *)lbl_8031CEBC, (void *)lbl_8031CEBC, (void *)lbl_8031CEBC, (void *)lbl_8031CEBC },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B00C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B024, 330.0f, 0, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4 } },
+                { RaceScene_GetPerspFovyForCup_data_8040B00C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B024, 330.0f, 0, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [9][1] */
+            (void *)lbl_8031DA90,
+            { Block2, Block2, Block2, Block2 },
+            { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B00C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B024, 330.0f, 0, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4 } },
+                { RaceScene_GetPerspFovyForCup_data_8040B00C, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B024, 330.0f, 0, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [10][0] */
+            (void *)lbl_8031DAE0,
+            { RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C },
+            { (void *)lbl_8031D0E0, (void *)lbl_8031D0E0, (void *)lbl_8031D0E0, (void *)lbl_8031D0E0 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B030, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B048, 180.0f, 0, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
+                { RaceScene_GetPerspFovyForCup_data_8040B030, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B048, 180.0f, 0, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [10][1] */
+            (void *)lbl_8031DAE0,
+            { RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C, RaceScene_GetPerspFovyForCup_data_8040B71C },
+            { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B030, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B048, 180.0f, 0, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
+                { RaceScene_GetPerspFovyForCup_data_8040B030, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B048, 180.0f, 0, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [11][0] */
+            (void *)lbl_8031DB0C,
+            { RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524 },
+            { (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A8D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A904, 180.0f, 0, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310 } },
+                { RaceScene_GetPerspFovyForCup_data_8040A8D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A904, 180.0f, 0, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [11][1] */
+            (void *)lbl_8031DB0C,
+            { RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524, RaceScene_GetPerspFovyForCup_data_8040B524 },
+            { (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040A8D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A904, 180.0f, 0, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38 } },
+                { RaceScene_GetPerspFovyForCup_data_8040A8D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040A904, 180.0f, 0, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [12][0] */
+            (void *)lbl_8031DB50,
+            { RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764 },
+            { (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B054, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B06C, 180.0f, 0, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C } },
+                { RaceScene_GetPerspFovyForCup_data_8040B054, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B06C, 180.0f, 0, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [12][1] */
+            (void *)lbl_8031DB50,
+            { RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764, RaceScene_GetPerspFovyForCup_data_8040B764 },
+            { (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B054, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B06C, 180.0f, 0, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C } },
+                { RaceScene_GetPerspFovyForCup_data_8040B054, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B06C, 180.0f, 0, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078, RaceScene_GetPerspFovyForCup_data_8040B078 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [13][0] */
+            (void *)lbl_8031DB94,
+            { RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC },
+            { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B0B0, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B0C8, 180.0f, 0, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0 } },
+                { RaceScene_GetPerspFovyForCup_data_8040B0B0, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B0C8, 180.0f, 0, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [13][1] */
+            (void *)lbl_8031DB94,
+            { RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC, RaceScene_GetPerspFovyForCup_data_8040B7AC },
+            { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B0B0, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B0C8, 180.0f, 0, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0 } },
+                { RaceScene_GetPerspFovyForCup_data_8040B0B0, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B0C8, 180.0f, 0, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [14][0] */
+            (void *)lbl_8031DBD8,
+            { RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC },
+            { (void *)lbl_8031D6B0, (void *)lbl_8031D6B0, (void *)lbl_8031D6B0, (void *)lbl_8031D6B0 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AC94, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ACC4, 180.0f, 0, { (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710 }, { (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738 } },
+                { RaceScene_GetPerspFovyForCup_data_8040AC94, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ACC4, 180.0f, 0, { (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710 }, { (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738 } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [14][1] */
+            (void *)lbl_8031DBD8,
+            { RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC, RaceScene_GetPerspFovyForCup_data_8040B5FC },
+            { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AC94, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ACC4, 180.0f, 0, { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 }, { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC } },
+                { RaceScene_GetPerspFovyForCup_data_8040AC94, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ACC4, 180.0f, 0, { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 }, { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [15][0] */
+            (void *)lbl_8031DC04,
+            { RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644 },
+            { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AD84, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ADB4, 180.0f, 0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
+                { RaceScene_GetPerspFovyForCup_data_8040AD84, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ADB4, 180.0f, 0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [15][1] */
+            (void *)lbl_8031DC04,
+            { RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644, RaceScene_GetPerspFovyForCup_data_8040B644 },
+            { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040AD84, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ADB4, 180.0f, 0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
+                { RaceScene_GetPerspFovyForCup_data_8040AD84, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040ADB4, 180.0f, 0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74, RaceScene_GetPerspFovyForCup_data_8040AE74 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
+    {
+        { /* [16][0] */
+            (void *)lbl_8031DC18,
+            { RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C },
+            { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B0D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B104, 180.0f, 0, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C } },
+                { RaceScene_GetPerspFovyForCup_data_8040B0EC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B110, 0.0f, 0, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C } },
+            },
+            { 0, 0, 0, 0 },
+        },
+        { /* [16][1] */
+            (void *)lbl_8031DC18,
+            { RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C, RaceScene_GetPerspFovyForCup_data_8040B68C },
+            { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 },
+            {
+                { RaceScene_GetPerspFovyForCup_data_8040B0D4, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B104, 180.0f, 0, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C } },
+                { RaceScene_GetPerspFovyForCup_data_8040B0EC, (Vec3f *)RaceScene_GetPerspFovyForCup_data_8040B110, 0.0f, 0, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C, RaceScene_GetPerspFovyForCup_data_8040B11C }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C } },
+            },
+            { 0, 0, 0, 0 },
+        },
+    },
 };
 float lbl_8040DDB4[2][4] = {
     {65535.0f, 3000.0f, 65535.0f, 65535.0f},
@@ -4933,6 +4743,16 @@ float TaMode_GetDemoCameraBookend_data_8040DE94[204] = {
  * each part keeps its own local views of the pool behind #define/#undef
  * renames (tools/extab_user_renames.json maps X_pN back to X). */
 
+#include "game/types/RankEntry.h"
+#include "game/types/RankSlot.h"
+#include "game/types/RaceContextSlot.h"
+
+/* The result RaceResult_StoreLatest keeps, next to the best-five tables. */
+typedef struct LatestResult {
+    RankEntry entry;
+    int pad10;
+} LatestResult;
+
 /* .bss pool, in address order. Defined in C++ mode: C orders pooled .bss by
  * first use, C++ by definition. */
 typedef struct RaceKartSlot {
@@ -4949,15 +4769,25 @@ C_REGION_END
 #pragma cplusplus on
 extern "C" {
 RaceKartSlot SetCourseParams_bss_805AC600[8];
-unsigned char KartDriverArray_StaticCtor_bss_805AC6C0[0xC];     /* global-object registration node */
-unsigned char SetCourseParams_bss_805AC6CC[0x5E00];  /* driver array */
-unsigned char SetCourseParams_bss_805B24CC[0xA0];    /* rank rows [2][5], 0x10 each */
-unsigned char RaceResult_StoreLatest_bss_805B256C[0x14];    /* latest result */
+}
+/* The 128 race context slots are one global object with a constructor and a
+ * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
+ * initializer constructs it and registers it for destruction. */
+struct RaceContextArray {
+    RaceContextSlot slots[128];
+    RaceContextArray();
+    ~RaceContextArray();
+};
+extern "C" {
+RaceContextArray SetCourseParams_bss_805AC6CC;
+RankEntry SetCourseParams_bss_805B24CC[2][5];          /* best five per round length */
+volatile LatestResult RaceResult_StoreLatest_bss_805B256C;
 unsigned char SetCourseParams_bss_805B2580[0x20000]; /* four 0x8000 banks */
-unsigned char g_playerData[0x1DC];
+#include "game/types/PlayerData.h"
+PlayerData g_playerData;
 unsigned char SetCourseParams_bss_805D275C[0x1DC];
 unsigned char RaceSlot_ResetAll_bss_805D2938[0x10];    /* per-slot counters (written 8 wide) */
-unsigned char SetCourseParams_bss_805D2948[0x160];   /* 8 rank slots, 0x2C each */
+RankSlot SetCourseParams_bss_805D2948[8];
 }
 #pragma cplusplus off
 C_REGION_BEGIN
@@ -4982,32 +4812,9 @@ public:
 static inline void SetDefaultCourseParameters(void);
 #pragma cplusplus off
 C_REGION_BEGIN
-/* ==== KartDriverArray_StaticCtor.c ==== */
-#define RaceContextArray_Dtor RaceContextArray_Dtor_p14
-#define RaceContextArray_Init RaceContextArray_Init_p14
-#define __register_global_object __register_global_object_p14
-#define KartDriverArray_StaticCtor_bss_805AC6C0 ((unsigned char *)KartDriverArray_StaticCtor_bss_805AC6C0)
-#define SetCourseParams_bss_805AC6CC ((unsigned char *)SetCourseParams_bss_805AC6CC)
 #pragma use_lmw_stmw off
-extern void *RaceContextArray_Init(void *);
-extern void *RaceContextArray_Dtor(void *, short);
-extern void __register_global_object(void *object, void *dtor, void *regmem);
-
-void KartDriverArray_StaticCtor(void)
-{
-    __register_global_object(RaceContextArray_Init(SetCourseParams_bss_805AC6CC), (void *)RaceContextArray_Dtor, KartDriverArray_StaticCtor_bss_805AC6C0);
-}
-
-
-__declspec(section ".ctors") static void (*const s_KartDriverArray_StaticCtor_ctor)(void) = KartDriverArray_StaticCtor;
-#undef RaceContextArray_Dtor
-#undef RaceContextArray_Init
-#undef __register_global_object
-#undef KartDriverArray_StaticCtor_bss_805AC6C0
-#undef SetCourseParams_bss_805AC6CC
 #pragma cplusplus off
 /* ==== RaceContext_EnsureSingleton.c ==== */
-#pragma use_lmw_stmw off
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
 C_REGION_END
@@ -5033,34 +4840,6 @@ extern "C" clGame *RaceContext_EnsureSingleton(void)
 C_REGION_BEGIN
 
 /* ==== RaceContext_InitDefaults.c ==== */
-#define CreditMgr_GetCreditCount CreditMgr_GetCreditCount_p12
-#define ItemTable_PopulateAliasedSlots ItemTable_PopulateAliasedSlots_p12
-#define TitleTracker_GetOrCreateSingleton TitleTracker_GetOrCreateSingleton_p12
-#define fn_8018CC64 fn_8018CC64_p12
-#define fn_801D7610 fn_801D7610_p12
-#define g_ccClass g_ccClass_p12
-#define g_consecutiveWinsTier g_consecutiveWinsTier_p12
-#define g_currentSceneState g_currentSceneState_p12
-#define g_gameMode g_gameMode_p12
-#define g_humanPlayerCount g_humanPlayerCount_p12
-#define g_isCommHost g_isCommHost_p12
-#define g_isPcbHost g_isPcbHost_p12
-#define g_kartVariant g_kartVariant_p12
-#define g_lakituStartAnimDone g_lakituStartAnimDone_p12
-#define g_localPcbRole g_localPcbRole_p12
-#define g_timerModeEnabled g_timerModeEnabled_p12
-#define lbl_80598A60 lbl_80598A60_p12
-#define lbl_806CF110 lbl_806CF110_p12
-#define lbl_806CF12C lbl_806CF12C_p12
-#define lbl_806D117C lbl_806D117C_p12
-#define RaceContext_InitDefaults_bss_806D1259 lbl_806D1259_p12
-#define lbl_806D1264 lbl_806D1264_p12
-#define lbl_806D1290 lbl_806D1290_p12
-#define lbl_806D12B0 lbl_806D12B0_p12
-#define lbl_806D12E1 lbl_806D12E1_p12
-#define lbl_806D12E2 lbl_806D12E2_p12
-#define lbl_806D12E4 lbl_806D12E4_p12
-#define memset memset_p12
 C_REGION_END
 #pragma cplusplus on
 #pragma push
@@ -5071,16 +4850,18 @@ void ItemTable_PopulateAliasedSlots(void);
 int CreditMgr_GetCreditCount(int);
 void *TitleTracker_GetOrCreateSingleton(void);
 void fn_8018CC64(void);
-void fn_801D7610(void *, unsigned char);
+void PlayerData_Reset(void *, int);
 void *memset(void *, int, unsigned long);
 extern int g_ccClass, g_consecutiveWinsTier;
 extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
 extern int g_localPcbRole, g_timerModeEnabled, lbl_806CF110, lbl_806CF12C;
-extern unsigned char g_isCommHost, g_isPcbHost, g_lakituStartAnimDone;
+extern unsigned char g_isCommHost, g_lakituStartAnimDone;
+extern signed char g_isPcbHost;
 extern unsigned char lbl_806D117C, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
 extern unsigned char lbl_806D12B0, lbl_806D12E1, lbl_806D12E2;
 extern unsigned char lbl_806D1264[3], lbl_806D12E4[3];
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 }
 
 
@@ -5095,7 +4876,7 @@ clGame::clGame() {
     ItemTable_PopulateAliasedSlots();
     if (RaceContext_InitDefaults_bss_806D1259 != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
-            signed char fill = (signed char)((signed char)lbl_80598A60[0x21] - 1);
+            signed char fill = (signed char)(lbl_80598A60.cabinet - 1);
             memset(SetCourseParams_bss_805B2580 + bank * 0x8000, fill, 0x8000);
         }
         RaceContext_InitDefaults_bss_806D1259 = 1;
@@ -5145,8 +4926,8 @@ clGame::clGame() {
     g_humanPlayerCount = -1;
     g_consecutiveWinsTier = 0;
     lbl_806CF12C = -1;
-    memset(g_playerData, 0, 0x1DC);
-    fn_801D7610(g_playerData, 1);
+    memset(&g_playerData, 0, 0x1DC);
+    PlayerData_Reset(&g_playerData, 1);
     fn_8018CC64();
     TitleTracker_GetOrCreateSingleton();
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
@@ -5163,34 +4944,6 @@ clGame::clGame() {
 #pragma pop
 #pragma cplusplus off
 C_REGION_BEGIN
-#undef CreditMgr_GetCreditCount
-#undef ItemTable_PopulateAliasedSlots
-#undef TitleTracker_GetOrCreateSingleton
-#undef fn_8018CC64
-#undef fn_801D7610
-#undef g_ccClass
-#undef g_consecutiveWinsTier
-#undef g_currentSceneState
-#undef g_gameMode
-#undef g_humanPlayerCount
-#undef g_isCommHost
-#undef g_isPcbHost
-#undef g_kartVariant
-#undef g_lakituStartAnimDone
-#undef g_localPcbRole
-#undef g_timerModeEnabled
-#undef lbl_80598A60
-#undef lbl_806CF110
-#undef lbl_806CF12C
-#undef lbl_806D117C
-#undef RaceContext_InitDefaults_bss_806D1259
-#undef lbl_806D1264
-#undef lbl_806D1290
-#undef lbl_806D12B0
-#undef lbl_806D12E1
-#undef lbl_806D12E2
-#undef lbl_806D12E4
-#undef memset
 #pragma cplusplus off
 
 /* ==== RaceContext_Dtor.c ==== */
@@ -5214,14 +4967,6 @@ clGame::~clGame()
 C_REGION_BEGIN
 
 /* ==== ProcessSystemTick.c ==== */
-#define Frame_Begin Frame_Begin_p10
-#define Frame_PostDrawOverlay Frame_PostDrawOverlay_p10
-#define Frame_PostDraw_BackupBuffer Frame_PostDraw_BackupBuffer_p10
-#define Frame_UpdatePerFrameState Frame_UpdatePerFrameState_p10
-#define PCBComm_Process PCBComm_Process_p10
-#define SpriteHandlePool_GC SpriteHandlePool_GC_p10
-#define Timer_Decrement Timer_Decrement_p10
-#pragma use_lmw_stmw off
 /*
  * ProcessSystemTick @ 0x8009D5F8 (size 0x40).
  *
@@ -5250,105 +4995,13 @@ void ProcessSystemTick(void) {
     Frame_UpdatePerFrameState();
 }
 
-#undef Frame_Begin
-#undef Frame_PostDrawOverlay
-#undef Frame_PostDraw_BackupBuffer
-#undef Frame_UpdatePerFrameState
-#undef PCBComm_Process
-#undef SpriteHandlePool_GC
-#undef Timer_Decrement
 #pragma cplusplus off
 
 /* ==== RaceFlow_ResetState_FullColdInit.c ==== */
-#define KartSlot KartSlot_p9
-#define RaceEntries_Reset RaceEntries_Reset_p9
-#define RaceEntry RaceEntry_p9
-#define RaceEntry_Init RaceEntry_Init_p9
-#define RankRow RankRow_p9
-#define fn_8018CC64 fn_8018CC64_p9
-#define fn_801D7610 fn_801D7610_p9
-#define g_ccClass g_ccClass_p9
-#define g_consecutiveWinsTier g_consecutiveWinsTier_p9
-#define g_courseVariantIdx g_courseVariantIdx_p9
-#define g_cupId g_cupId_p9
-#define g_currentSceneState g_currentSceneState_p9
-#define g_finalLapCoinJumpEnabled g_finalLapCoinJumpEnabled_p9
-#define g_isCommHost g_isCommHost_p9
-#define g_isPcbHost g_isPcbHost_p9
-#define g_localPcbRole g_localPcbRole_p9
-#define g_longRoundFlag g_longRoundFlag_p9
-#define g_namCamFlag g_namCamFlag_p9
-#define g_nonFirstFinishFlag g_nonFirstFinishFlag_p9
-#define g_raceStarted g_raceStarted_p9
-#define g_reverseRoundFlag g_reverseRoundFlag_p9
-#define SetCourseParams_data_806CF10C lbl_806CF10C_p9
-#define SetCourseParams_bss_806D1258 lbl_806D1258_p9
-#define SetCourseParams_bss_806D1280 lbl_806D1280_p9
-#define lbl_806D12AD lbl_806D12AD_p9
-#define lbl_806D12AE lbl_806D12AE_p9
-#define lbl_806D12AF lbl_806D12AF_p9
-#define lbl_806D12B0 lbl_806D12B0_p9
-#define lbl_806D12C0 lbl_806D12C0_p9
-#define SetCourseParams_bss_806D12D8 lbl_806D12D8_p9
-#define lbl_806D12E4 lbl_806D12E4_p9
-#define lbl_806D4790 lbl_806D4790_p9
-#define lbl_806D4798 lbl_806D4798_p9
-#define memset memset_p9
-#define SetCourseParams_bss_805AC600 ((KartSlot *)SetCourseParams_bss_805AC600)
-#define SetCourseParams_bss_805D2948 ((RaceEntry *)SetCourseParams_bss_805D2948)
-#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
-#define SetCourseParams_bss_805B24CC ((RankRow *)SetCourseParams_bss_805B24CC)
-#define RaceResult_StoreLatest_bss_805B256C (*(volatile RankRow *)RaceResult_StoreLatest_bss_805B256C)
-#define g_playerData ((unsigned char *)g_playerData)
-#pragma use_lmw_stmw off
 /* RaceFlow_ResetState_FullColdInit (0x8009D07C): cold reset of the race
- * flow state. Clears player data, eight race entries, kart slots and flow
- * flags; on the first call it also resets the ranking table.
- *
- * These objects share the .bss pool defined in SetCourseParams.c. Keep a
- * byte-addressed view because the eight score stores at pool+0x26338
- * extend into the first race entry at pool+0x26348. A four-element score
- * member indexed eight times would exceed that member's bounds.
- *
- */
-
-typedef struct KartSlot {
-    int character;      /* 0x00 */
-    int variant;        /* 0x04 */
-    int active;         /* 0x08 */
-    int pad0C;
-    int score;          /* 0x10 */
-    unsigned char colorA;  /* 0x14 */
-    unsigned char colorB;  /* 0x15 */
-    unsigned char colorC;  /* 0x16 */
-    unsigned char pad17;
-} KartSlot;
-
-typedef struct RankRow {
-    int id;
-    int group;
-    float time;
-    float best;
-} RankRow;
-
-typedef struct RaceEntry {
-    unsigned char used;    /* 0x00 */
-    unsigned char pad01;
-    short count;           /* 0x02 */
-    unsigned char pad04[0xC];
-    int kart;              /* 0x10 */
-    int driver;            /* 0x14 */
-    unsigned char flagA;   /* 0x18 */
-    unsigned char flagB;   /* 0x19 */
-    unsigned char pad1A[2];
-    int lap;               /* 0x1C */
-    float time;            /* 0x20 */
-    float lapTime;         /* 0x24 */
-    unsigned char alive;   /* 0x28 */
-    unsigned char pad29[3];
-} RaceEntry;
-
-/* The score view extends into the race-entry storage. */
+ * flow state. Clears player data, the eight rank slots and the flow flags,
+ * then applies the default course (SetDefaultCourseParameters), which on the
+ * first call also resets the ranking table. */
 
 extern const float lbl_806D4790; /* 0.0 */
 extern const float lbl_806D4798; /* 1000.0 */
@@ -5361,11 +5014,11 @@ extern int lbl_806D12C0;
 extern int SetCourseParams_bss_806D12D8;
 extern unsigned char lbl_806D12E4[3];
 extern volatile unsigned char SetCourseParams_bss_806D1258;
-extern volatile int SetCourseParams_bss_806D1280;
+extern void *volatile SetCourseParams_bss_806D1280;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
-extern unsigned char g_isPcbHost;
+extern signed char g_isPcbHost;
 extern unsigned char g_raceStarted;
 extern unsigned char g_nonFirstFinishFlag;
 extern unsigned char g_finalLapCoinJumpEnabled;
@@ -5379,303 +5032,18 @@ extern int g_reverseRoundFlag;
 extern int g_ccClass;
 
 extern void *memset(void *, int, unsigned long);
-extern void fn_801D7610(void *playerData, int enabled);
+extern void PlayerData_Reset(void *playerData, int enabled);
 extern void fn_8018CC64(void);
-
-static inline void RaceEntry_Init(RaceEntry *e, float zero, int enabled)
-{
-    e->used = 0;
-    e->count = 0;
-    e->kart = -1;
-    e->driver = -1;
-    e->flagA = 0;
-    e->flagB = 0;
-    e->lap = 0;
-    e->time = zero;
-    e->lapTime = zero;
-    e->alive = enabled;
-}
-
-static inline void RaceEntries_Reset(RaceEntry *e, float zero, int enabled)
-{
-    int i;
-
-    for (i = 0; i < 8; i++) {
-        RaceEntry_Init(&e[i], zero, enabled);
-    }
-    SetCourseParams_bss_806D12D8 = 0;
-}
-
-#pragma push
-/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
- * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
-#pragma opt_dead_assignments off
-void RaceFlow_ResetState_FullColdInit(void)
-{
-    int i;
-
-    memset(g_playerData, 0, 0x1DC);
-    fn_801D7610(g_playerData, 1);
-    RaceEntries_Reset(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
-    fn_8018CC64();
-
-    lbl_806D12AD = 0;
-    lbl_806D12AE = 0;
-    lbl_806D12AF = 0;
-    g_namCamFlag = 0;
-    lbl_806D12C0 = 0;
-    g_isCommHost = 0;
-    g_currentSceneState = 2;
-    g_isPcbHost = 0;
-    g_localPcbRole = 0;
-    g_consecutiveWinsTier = 0;
-    lbl_806D12B0 = 0;
-    g_cupId = 1;
-    g_longRoundFlag = 0;
-    g_courseVariantIdx = 0;
-    g_reverseRoundFlag = 0;
-
-    for (i = 0; i < 8; i++) {
-        SetCourseParams_bss_805AC600[i].character = -1;
-        SetCourseParams_bss_805AC600[i].variant = -1;
-        SetCourseParams_bss_805AC600[i].active = 1;
-        SetCourseParams_bss_805AC600[i].colorA = 0x24;
-        SetCourseParams_bss_805AC600[i].colorB = 0x25;
-        SetCourseParams_bss_805AC600[i].colorC = 0x26;
-        SetCourseParams_bss_805AC600[i].score = 0;
-        RaceSlot_ResetAll_bss_805D2938[i] = 0;
-    }
-
-    if (g_cupId >= 0 && g_longRoundFlag >= 0) {
-        g_raceStarted = 0;
-    }
-
-    SetCourseParams_data_806CF10C = 0;
-    if (!SetCourseParams_bss_806D1258) {
-        RaceEntry *rank = SetCourseParams_bss_805D2948;
-        volatile RankRow *row = SetCourseParams_bss_805B24CC;
-        float limit, zero;
-        int enabled = 1;
-
-        row[0].id = 0;
-        zero = *(volatile const float *)&lbl_806D4790;
-        row[0].group = 0;
-        limit = *(volatile const float *)&lbl_806D4798;
-        row[0].time = zero;
-        row[0].best = limit;
-        for (i = 1; i < 5; ++i) {
-            row[i].id = 0;
-            row[i].group = 0;
-            row[i].time = zero;
-            row[i].best = limit;
-        }
-        for (i = 5; i < 10; i++) {
-            row[i].id = 0;
-            row[i].group = enabled;
-            row[i].time = zero;
-            row[i].best = limit;
-        }
-        RaceResult_StoreLatest_bss_805B256C.id = 0;
-        RaceResult_StoreLatest_bss_805B256C.group = 0;
-        RaceResult_StoreLatest_bss_805B256C.time = zero;
-        RaceResult_StoreLatest_bss_805B256C.best = limit;
-        SetCourseParams_bss_806D1280 = 4;
-        SetCourseParams_bss_806D1258 = enabled;
-        RaceEntries_Reset(rank, zero, enabled);
-    }
-
-    g_ccClass = 0;
-    g_nonFirstFinishFlag = 0;
-    g_finalLapCoinJumpEnabled = 0;
-    lbl_806D12E4[0] = 0;
-    lbl_806D12E4[1] = 0;
-    lbl_806D12E4[2] = 0;
-}
-
-#pragma pop
-
-#undef KartSlot
-#undef RaceEntries_Reset
-#undef RaceEntry
-#undef RaceEntry_Init
-#undef RankRow
-#undef fn_8018CC64
-#undef fn_801D7610
-#undef g_ccClass
-#undef g_consecutiveWinsTier
-#undef g_courseVariantIdx
-#undef g_cupId
-#undef g_currentSceneState
-#undef g_finalLapCoinJumpEnabled
-#undef g_isCommHost
-#undef g_isPcbHost
-#undef g_localPcbRole
-#undef g_longRoundFlag
-#undef g_namCamFlag
-#undef g_nonFirstFinishFlag
-#undef g_raceStarted
-#undef g_reverseRoundFlag
-#undef SetCourseParams_data_806CF10C
-#undef SetCourseParams_bss_806D1258
-#undef SetCourseParams_bss_806D1280
-#undef lbl_806D12AD
-#undef lbl_806D12AE
-#undef lbl_806D12AF
-#undef lbl_806D12B0
-#undef lbl_806D12C0
-#undef SetCourseParams_bss_806D12D8
-#undef lbl_806D12E4
-#undef lbl_806D4790
-#undef lbl_806D4798
-#undef memset
-#undef g_playerData
-#undef SetCourseParams_bss_805AC600
-#undef SetCourseParams_bss_805B24CC
-#undef RaceResult_StoreLatest_bss_805B256C
-#undef RaceSlot_ResetAll_bss_805D2938
-#undef SetCourseParams_bss_805D2948
-#pragma cplusplus off
-
-/* ==== PlayerData_ResetForFlow.c ==== */
-#define fn_801D7610 fn_801D7610_p8
-#define memset memset_p8
-#define g_playerData ((unsigned char *)g_playerData)
-#pragma use_lmw_stmw off
-extern void *memset(void *, int, unsigned long);
-extern void fn_801D7610(void *playerData, int flag);
-
-void PlayerData_ResetForFlow(void)
-{
-    memset(g_playerData, 0, 0x1DC);
-    fn_801D7610(g_playerData, 1);
-}
-
-#undef fn_801D7610
-#undef memset
-#undef g_playerData
-#pragma cplusplus off
-
-/* ==== PlayerData_GetUnlockedItemIdByIndex_U8.c ==== */
-#define PlayerData_ResolveUnlockedIdByIndex PlayerData_ResolveUnlockedIdByIndex_p7
-#define g_playerData ((unsigned char *)g_playerData)
-#pragma use_lmw_stmw off
-extern int PlayerData_ResolveUnlockedIdByIndex(void *playerData, int index);
-
-unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
-{
-    return PlayerData_ResolveUnlockedIdByIndex(g_playerData, index);
-}
-
-#undef PlayerData_ResolveUnlockedIdByIndex
-#undef g_playerData
-#pragma cplusplus off
-
-/* ==== PlayerData_ApplyItemUnlockById.c ==== */
-#define fn_801D5F74 fn_801D5F74_p6
-#define g_playerData ((unsigned char *)g_playerData)
-#pragma use_lmw_stmw off
-extern void fn_801D5F74(void *playerData, int id, int value);
-
-void PlayerData_ApplyItemUnlockById(int id)
-{
-    fn_801D5F74(g_playerData, id, 1);
-}
-
-#undef fn_801D5F74
-#undef g_playerData
-#pragma cplusplus off
-
-/* ==== SetCourseParams.c ==== */
-C_REGION_END
-#pragma cplusplus on
-#define KartSlot KartSlot_p5
-#define LapEntry LapEntry_p5
-#define LapExtra LapExtra_p5
-#define RankSlot RankSlot_p5
-#define ResetRankSlot ResetRankSlot_p5
-#define g_courseVariantIdx g_courseVariantIdx_p5
-#define g_cupId g_cupId_p5
-#define g_longRoundFlag g_longRoundFlag_p5
-#define g_raceStarted g_raceStarted_p5
-#define g_reverseRoundFlag g_reverseRoundFlag_p5
-#define SetCourseParams_data_806CF10C lbl_806CF10C_p5
-#define SetCourseParams_bss_806D1258 lbl_806D1258_p5
-#define SetCourseParams_bss_806D1280 lbl_806D1280_p5
-#define SetCourseParams_bss_806D12D8 lbl_806D12D8_p5
-#define lbl_806D4790 lbl_806D4790_p5
-#define lbl_806D4798 lbl_806D4798_p5
-#define SetCourseParams_bss_805AC600 ((KartSlot *)SetCourseParams_bss_805AC600)
-#define KartDriverArray_StaticCtor_bss_805AC6C0 ((unsigned char *)KartDriverArray_StaticCtor_bss_805AC6C0)
-#define SetCourseParams_bss_805AC6CC ((unsigned char *)SetCourseParams_bss_805AC6CC)
-#define SetCourseParams_bss_805B24CC ((LapEntry *)SetCourseParams_bss_805B24CC)
-#define RaceResult_StoreLatest_bss_805B256C (*(volatile struct LapExtra *)RaceResult_StoreLatest_bss_805B256C)
-#define SetCourseParams_bss_805B2580 ((unsigned char *)SetCourseParams_bss_805B2580)
-#define g_playerData ((unsigned char *)g_playerData)
-#define SetCourseParams_bss_805D275C ((unsigned char *)SetCourseParams_bss_805D275C)
-#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
-#define SetCourseParams_bss_805D2948 ((RankSlot *)SetCourseParams_bss_805D2948)
-#pragma use_lmw_stmw off
-/* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
- * per-race kart, lap and rank slots.
- *
- * The target addresses these .bss objects pooled off one base. Compiled as
- * C++ (-lang=c++, extern "C" names) MWCC lays uninitialized globals out in
- * definition order, which matches; as C it uses first-use order.
- */
-
-extern "C" {
-typedef RaceKartSlot KartSlot;
-
-typedef struct LapEntry {
-    int a;
-    int b;
-    float c;
-    float d;
-} LapEntry;
-
-struct LapExtra {
-    LapEntry e;
-    int f10;
-};
-
-typedef struct RankSlot {
-    unsigned char active;
-    unsigned char pad1;
-    unsigned short count;
-    unsigned char pad4[0xC];
-    int target;
-    int source;
-    unsigned char flag18;
-    unsigned char flag19;
-    unsigned char pad1A[2];
-    int timer;
-    float value20;
-    float value24;
-    unsigned char enabled;
-    unsigned char pad29[3];
-} RankSlot;
-
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
-extern int g_reverseRoundFlag;
-extern unsigned char g_raceStarted;
-extern volatile unsigned char SetCourseParams_bss_806D1258;
-extern int SetCourseParams_data_806CF10C;
-extern volatile int SetCourseParams_bss_806D1280;
-extern int SetCourseParams_bss_806D12D8;
-extern volatile const float lbl_806D4790;
-extern volatile const float lbl_806D4798;
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
 {
     slot->active = 0;
-    slot->count = 0;
-    slot->target = -1;
-    slot->source = -1;
+    slot->name[0] = 0;
+    slot->driverId = -1;
+    slot->charId = -1;
     slot->flag18 = 0;
     slot->flag19 = 0;
-    slot->timer = 0;
+    slot->icon = 0;
     slot->value20 = zero;
     slot->value24 = zero;
     slot->enabled = enabled;
@@ -5690,6 +5058,101 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
     }
     SetCourseParams_bss_806D12D8 = 0;
 }
+
+#pragma push
+/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
+ * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
+#pragma opt_dead_assignments off
+void RaceFlow_ResetState_FullColdInit(void)
+{
+    memset(&g_playerData, 0, 0x1DC);
+    PlayerData_Reset(&g_playerData, 1);
+    ResetCourseRanks(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
+    fn_8018CC64();
+
+    lbl_806D12AD = 0;
+    lbl_806D12AE = 0;
+    lbl_806D12AF = 0;
+    g_namCamFlag = 0;
+    lbl_806D12C0 = 0;
+    g_isCommHost = 0;
+    g_currentSceneState = 2;
+    g_isPcbHost = 0;
+    g_localPcbRole = 0;
+    g_consecutiveWinsTier = 0;
+    lbl_806D12B0 = 0;
+    SetDefaultCourseParameters();
+
+    g_ccClass = 0;
+    g_nonFirstFinishFlag = 0;
+    g_finalLapCoinJumpEnabled = 0;
+    lbl_806D12E4[0] = 0;
+    lbl_806D12E4[1] = 0;
+    lbl_806D12E4[2] = 0;
+}
+
+#pragma pop
+
+#pragma cplusplus off
+
+/* ==== PlayerData_ResetForFlow.c ==== */
+extern void *memset(void *, int, unsigned long);
+extern void PlayerData_Reset(void *playerData, int flag);
+
+void PlayerData_ResetForFlow(void)
+{
+    memset(&g_playerData, 0, 0x1DC);
+    PlayerData_Reset(&g_playerData, 1);
+}
+
+#pragma cplusplus off
+
+/* ==== PlayerData_GetUnlockedItemIdByIndex_U8.c ==== */
+extern int PlayerData_ResolveUnlockedIdByIndex(void *playerData, int index);
+
+unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
+{
+    return PlayerData_ResolveUnlockedIdByIndex(&g_playerData, index);
+}
+
+#pragma cplusplus off
+
+/* ==== PlayerData_ApplyItemUnlockById.c ==== */
+extern void PlayerData_GrantItem(void *playerData, int id, int value);
+
+void PlayerData_ApplyItemUnlockById(int id)
+{
+    PlayerData_GrantItem(&g_playerData, id, 1);
+}
+
+#pragma cplusplus off
+
+/* ==== SetCourseParams.c ==== */
+C_REGION_END
+#pragma cplusplus on
+#define SetCourseParams_bss_805AC600 ((RaceKartSlot *)SetCourseParams_bss_805AC600)
+#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
+/* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
+ * per-race kart, lap and rank slots.
+ *
+ * The target addresses these .bss objects pooled off one base. Compiled as
+ * C++ (-lang=c++, extern "C" names) MWCC lays uninitialized globals out in
+ * definition order, which matches; as C it uses first-use order.
+ */
+
+extern "C" {
+
+extern int g_cupId;
+extern int g_longRoundFlag;
+extern int g_courseVariantIdx;
+extern int g_reverseRoundFlag;
+extern unsigned char g_raceStarted;
+extern volatile unsigned char SetCourseParams_bss_806D1258;
+extern int SetCourseParams_data_806CF10C;
+extern void *volatile SetCourseParams_bss_806D1280;
+extern int SetCourseParams_bss_806D12D8;
+extern const float lbl_806D4790;
+extern const float lbl_806D4798;
 
 #pragma push
 /* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
@@ -5743,33 +5206,33 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     SetCourseParams_data_806CF10C = 0;
     if (!SetCourseParams_bss_806D1258) {
         RankSlot *rank = SetCourseParams_bss_805D2948;
-        volatile LapEntry *lap = SetCourseParams_bss_805B24CC;
+        volatile RankEntry *lap = (RankEntry *)SetCourseParams_bss_805B24CC;
         float limit, zero;
         int enabled = 1;
 
         lap[0].a = 0;
-        zero = lbl_806D4790;
+        zero = *(volatile const float *)&lbl_806D4790;
         lap[0].b = 0;
-        limit = lbl_806D4798;
-        lap[0].c = zero;
-        lap[0].d = limit;
+        limit = *(volatile const float *)&lbl_806D4798;
+        lap[0].score = zero;
+        lap[0].time = limit;
         for (i = 1; i < 5; ++i) {
             lap[i].a = 0;
             lap[i].b = 0;
-            lap[i].c = zero;
-            lap[i].d = limit;
+            lap[i].score = zero;
+            lap[i].time = limit;
         }
         for (i = 5; i < 10; i++) {
             lap[i].a = 0;
             lap[i].b = enabled;
-            lap[i].c = zero;
-            lap[i].d = limit;
+            lap[i].score = zero;
+            lap[i].time = limit;
         }
-        RaceResult_StoreLatest_bss_805B256C.e.a = 0;
-        RaceResult_StoreLatest_bss_805B256C.e.b = 0;
-        RaceResult_StoreLatest_bss_805B256C.e.c = zero;
-        RaceResult_StoreLatest_bss_805B256C.e.d = limit;
-        SetCourseParams_bss_806D1280 = 4;
+        RaceResult_StoreLatest_bss_805B256C.entry.a = 0;
+        RaceResult_StoreLatest_bss_805B256C.entry.b = 0;
+        RaceResult_StoreLatest_bss_805B256C.entry.score = zero;
+        RaceResult_StoreLatest_bss_805B256C.entry.time = limit;
+        SetCourseParams_bss_806D1280 = (void *)4;
         SetCourseParams_bss_806D1258 = enabled;
         ResetCourseRanks(rank, zero, enabled);
     }
@@ -5777,12 +5240,12 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 }
 
 
-static inline void ResetDefaultLap(volatile LapEntry *lap, int enabled, float zero, float limit)
+static inline void ResetDefaultLap(volatile RankEntry *lap, int enabled, float zero, float limit)
 {
     lap->a = 0;
     lap->b = enabled;
-    lap->c = zero;
-    lap->d = limit;
+    lap->score = zero;
+    lap->time = limit;
 }
 
 /* The constructor inlines the default course reset. Its lap loads and rank
@@ -5794,99 +5257,40 @@ static inline void SetDefaultCourseParameters(void)
     ResetCourseKarts(1, 0, 0, 0, i);
     SetCourseParams_data_806CF10C = 0;
     if (!SetCourseParams_bss_806D1258) {
-        volatile LapEntry *lap = SetCourseParams_bss_805B24CC;
+        volatile RankEntry *lap = (RankEntry *)SetCourseParams_bss_805B24CC;
         RankSlot *rank = SetCourseParams_bss_805D2948;
         float zero, limit;
         int enabled = 1;
 
         lap[0].a = 0;
-        zero = lbl_806D4790;
+        zero = *(volatile const float *)&lbl_806D4790;
         lap[0].b = 0;
-        limit = lbl_806D4798;
-        lap[0].c = zero;
-        lap[0].d = limit;
+        limit = *(volatile const float *)&lbl_806D4798;
+        lap[0].score = zero;
+        lap[0].time = limit;
         for (i = 1; i < 5; ++i) {
             ResetDefaultLap(&lap[i], 0, zero, limit);
         }
         for (i = 5; i < 10; i++) {
             ResetDefaultLap(&lap[i], enabled, zero, limit);
         }
-        ResetDefaultLap(&RaceResult_StoreLatest_bss_805B256C.e, 0, zero, limit);
-        SetCourseParams_bss_806D1280 = 4;
+        ResetDefaultLap(&RaceResult_StoreLatest_bss_805B256C.entry, 0, zero, limit);
+        SetCourseParams_bss_806D1280 = (void *)4;
         SetCourseParams_bss_806D1258 = enabled;
         ResetCourseRanks(rank, zero, 1);
     }
 }
 
 }
-#undef KartSlot
-#undef LapEntry
-#undef LapExtra
-#undef RankSlot
 #pragma pop
 
-#undef ResetRankSlot
-#undef g_courseVariantIdx
-#undef g_cupId
-#undef g_longRoundFlag
-#undef g_raceStarted
-#undef g_reverseRoundFlag
-#undef SetCourseParams_data_806CF10C
-#undef SetCourseParams_bss_806D1258
-#undef SetCourseParams_bss_806D1280
-#undef SetCourseParams_bss_806D12D8
-#undef lbl_806D4790
-#undef lbl_806D4798
-#undef g_playerData
 #undef SetCourseParams_bss_805AC600
-#undef KartDriverArray_StaticCtor_bss_805AC6C0
-#undef SetCourseParams_bss_805AC6CC
-#undef SetCourseParams_bss_805B24CC
-#undef RaceResult_StoreLatest_bss_805B256C
-#undef SetCourseParams_bss_805B2580
-#undef SetCourseParams_bss_805D275C
 #undef RaceSlot_ResetAll_bss_805D2938
-#undef SetCourseParams_bss_805D2948
 #pragma cplusplus off
 C_REGION_BEGIN
 
 /* ==== RaceData_8009BEF4.c ==== */
-#define CharacterData CharacterData_p4
-#define CourseData CourseData_p4
-#define CourseDir CourseDir_p4
-#define DisplayState DisplayState_p4
-#define GetStartPositionPtr GetStartPositionPtr_p4
-#define RankEntry RankEntry_p4
-#define Vec3f Vec3f_p4
-#define g_ccClass g_ccClass_p4
-#define g_characterDataTable g_characterDataTable_p4
-#define g_courseScene3D g_courseScene3D_p4
-#define g_courseVariantIdx g_courseVariantIdx_p4
-#define g_cupId g_cupId_p4
-#define g_gameMode g_gameMode_p4
-#define g_longRoundFlag g_longRoundFlag_p4
-#define g_raceStarted g_raceStarted_p4
-#define g_reverseRoundFlag g_reverseRoundFlag_p4
-#define g_timerModeEnabled g_timerModeEnabled_p4
-#define SetCourseParams_rodata_80320604 lbl_80320604_p4
-#define RaceScene_GetPerspFovyForCup_data_80401118 lbl_80401118_p4
-#define GetCoinSpawnTable_data_8040B218 lbl_8040B218_p4
-#define DebugOverlay_GetCupLabel_data_8040B318 lbl_8040B318_p4
-#define SetCourseParams_data_8040B90C lbl_8040B90C_p4
-#define lbl_80598A60 lbl_80598A60_p4
-#define DebugOverlay_GetLongRoundLabel_data_806CF100 lbl_806CF100_p4
-#define SetCourseParams_bss_806D1278 lbl_806D1278_p4
-#define SetCourseParams_bss_806D1280 lbl_806D1280_p4
-#define lbl_806D46CC lbl_806D46CC_p4
-#define lbl_806D46D4 lbl_806D46D4_p4
-#define lbl_806D46DC lbl_806D46DC_p4
-#define lbl_806D4790 lbl_806D4790_p4
-#define SetCourseParams_bss_805B2580 ((unsigned char *)SetCourseParams_bss_805B2580)
-#define RaceResult_StoreLatest_bss_805B256C (*(RankEntry *)RaceResult_StoreLatest_bss_805B256C)
-#define SetCourseParams_bss_805B24CC ((RankEntry (*)[5])SetCourseParams_bss_805B24CC)
-#define SetCourseParams_bss_805AC6CC ((unsigned char *)SetCourseParams_bss_805AC6CC)
 #define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
-#pragma use_lmw_stmw off
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 extern char lbl_806D46CC[];
 extern char lbl_806D46D4[];
@@ -6068,35 +5472,9 @@ void *DebugOverlay_GetDaytimeLabel_data_8040E1C4[163] = {
 
 #include "game/types/RankEntry.h"
 
-typedef struct CourseDir {
-    void *finishLine;           /* 0x00 */
-    Vec3f *startPos;            /* 0x04 */
-    float startYaw;             /* 0x08 */
-    void *bgmPath;              /* 0x0C */
-    void *model[4];             /* 0x10 */
-    void *modelTimer[4];        /* 0x20 */
-    void *objectTable[4];       /* 0x30 */
-    void *bgm[4];               /* 0x40 */
-    void *unk50[4];             /* 0x50 */
-    void *collision[4];         /* 0x60 */
-} CourseDir;
 
-typedef struct CourseData {
-    void *unk0;                 /* 0x000 */
-    void *jointNames[4];        /* 0x004 */
-    void *collisionBin[4];      /* 0x014 */
-    CourseDir dir[2];           /* 0x024 */
-    void *variantTable[4];      /* 0x104 */
-} CourseData;
-
-typedef RaceKartSlot KartSlot;
 
 #include "game/types/CharacterData.h"
-
-typedef struct DisplayState {
-    unsigned char pad[0x21];
-    signed char bufferIndex;
-} DisplayState;
 
 extern int g_cupId;
 extern int g_longRoundFlag;
@@ -6108,16 +5486,12 @@ extern int g_gameMode;
 extern unsigned char g_raceStarted;
 extern void *g_courseScene3D;
 extern void *SetCourseParams_bss_806D1278;
-extern void *SetCourseParams_bss_806D1280;
+extern void *volatile SetCourseParams_bss_806D1280;
 extern const float lbl_806D4790;
 
-extern DisplayState lbl_80598A60;
+extern BackupData lbl_80598A60;
 
-extern CourseData SetCourseParams_data_8040B90C[][2];
-extern void *GetCoinSpawnTable_data_8040B218[][2][2][2];
 
-extern unsigned char RaceScene_GetPerspFovyForCup_data_80401118[];
-extern CharacterData g_characterDataTable[15];
 extern void *DebugOverlay_GetLongRoundLabel_data_806CF100[2];
 extern void *DebugOverlay_GetCupLabel_data_8040B318[17];
 
@@ -6310,7 +5684,7 @@ CharacterData *GetCharacterDataEntry(int i)
     if (i < 0 || i >= 15) {
         return 0;
     }
-    return &g_characterDataTable[i];
+    return (CharacterData *)&g_characterDataTable[i];
 }
 
 void *GetCharacterName(int i)
@@ -6335,7 +5709,7 @@ void *GetKartModelNameEntry(int chara, int kart)
     if (kart == 3) {
         k = 2;
     }
-    return RaceScene_GetPerspFovyForCup_data_80401118 + k * 0x9C + chara * 0xC;
+    return RaceScene_GetPerspFovyForCup_data_80401118[k][chara];
 }
 
 int GetKartStartSlot(int driver)
@@ -6564,9 +5938,9 @@ void SetPlayerCarObject(void *p)
     SetCourseParams_bss_806D1278 = p;
 }
 
-void *GetRaceContextPtr(void)
+RaceContextSlot *GetRaceContextPtr(void)
 {
-    return SetCourseParams_bss_805AC6CC;
+    return SetCourseParams_bss_805AC6CC.slots;
 }
 
 int RaceResult_InsertSortedRank(int a, int b, float score, float time)
@@ -6619,10 +5993,10 @@ RankEntry *RaceResult_GetRankEntry(int i)
 
 void RaceResult_StoreLatest(int a, int b, float score, float time)
 {
-    RaceResult_StoreLatest_bss_805B256C.a = a;
-    RaceResult_StoreLatest_bss_805B256C.b = b;
-    RaceResult_StoreLatest_bss_805B256C.score = score;
-    RaceResult_StoreLatest_bss_805B256C.time = time;
+    RaceResult_StoreLatest_bss_805B256C.entry.a = a;
+    RaceResult_StoreLatest_bss_805B256C.entry.b = b;
+    RaceResult_StoreLatest_bss_805B256C.entry.score = score;
+    RaceResult_StoreLatest_bss_805B256C.entry.time = time;
 }
 
 void SetRaceResultLatestPtr(void *p)
@@ -6632,7 +6006,7 @@ void SetRaceResultLatestPtr(void *p)
 
 int GetDisplayBufferIndex(void)
 {
-    return lbl_80598A60.bufferIndex - 1;
+    return lbl_80598A60.cabinet - 1;
 }
 
 void *GetDisplayContext(int i)
@@ -6643,65 +6017,16 @@ void *GetDisplayContext(int i)
     return SetCourseParams_bss_805B2580 + (i << 15);
 }
 
-#undef CharacterData
-#undef CourseData
-#undef CourseDir
-#undef DisplayState
-#undef GetStartPositionPtr
-#undef RankEntry
-#undef Vec3f
-#undef g_ccClass
-#undef g_characterDataTable
-#undef g_courseScene3D
-#undef g_courseVariantIdx
-#undef g_cupId
-#undef g_gameMode
-#undef g_longRoundFlag
-#undef g_raceStarted
-#undef g_reverseRoundFlag
-#undef g_timerModeEnabled
-#undef SetCourseParams_rodata_80320604
-#undef RaceScene_GetPerspFovyForCup_data_80401118
-#undef GetCoinSpawnTable_data_8040B218
-#undef DebugOverlay_GetCupLabel_data_8040B318
-#undef SetCourseParams_data_8040B90C
-#undef lbl_80598A60
-#undef DebugOverlay_GetLongRoundLabel_data_806CF100
-#undef SetCourseParams_bss_806D1278
-#undef SetCourseParams_bss_806D1280
-#undef lbl_806D46CC
-#undef lbl_806D46D4
-#undef lbl_806D46DC
-#undef lbl_806D4790
-#undef SetCourseParams_bss_805AC6CC
-#undef SetCourseParams_bss_805B24CC
-#undef RaceResult_StoreLatest_bss_805B256C
-#undef SetCourseParams_bss_805B2580
 #undef RaceSlot_ResetAll_bss_805D2938
 #pragma cplusplus off
 
 /* ==== VSMode_SeedRandomItemSequence.c ==== */
-#define KartSlot KartSlot_p3
-#define KartSlot_Set KartSlot_Set_p3
-#define rand rand_p3
-#define SetCourseParams_bss_805AC600 ((KartSlot *)SetCourseParams_bss_805AC600)
-#pragma use_lmw_stmw off
 /* VSMode_SeedRandomItemSequence (0x8009BDC0): fill `count` consecutive kart
  * slots starting at `slot` with CPU drivers (driverId 6) whose characters are
  * drawn at random without repetition from the 13 selectable characters;
  * `exclude` (the player's character) is never drawn. Returns the next slot. */
 
 extern int rand(void);
-
-typedef struct KartSlot {
-    int driverId;           /* 0x00 */
-    int charId;             /* 0x04 */
-    int field8;             /* 0x08 */
-    int fieldC;             /* 0x0C */
-    int kartVariant;        /* 0x10 */
-    unsigned char items[3]; /* 0x14 */
-    unsigned char pad17;
-} KartSlot;
 
 static inline void KartSlot_Set(int i, int driver, int chr)
 {
@@ -6738,38 +6063,12 @@ int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
 }
 
 #pragma use_lmw_stmw off
-#undef KartSlot
-#undef KartSlot_Set
-#undef rand
-#undef SetCourseParams_bss_805AC600
 #pragma cplusplus off
 
 /* ==== RankSlot_AppendOrUpdate.c ==== */
-#define RankSlot RankSlot_p2
-#define RankSlotTime RankSlotTime_p2
-#define SetCourseParams_bss_806D12D8 lbl_806D12D8_p2
-#define SetCourseParams_bss_805D2948 ((RankSlot *)SetCourseParams_bss_805D2948)
-#pragma use_lmw_stmw off
 typedef struct RankSlotTime {
     unsigned short v[5];
 } RankSlotTime;
-
-typedef struct RankSlot {
-    unsigned char kart;
-    unsigned char pad01;
-    unsigned short time[6];
-    unsigned char pad0e[2];
-    int field10;
-    int field14;
-    unsigned char field18;
-    unsigned char field19;
-    unsigned char pad1a[2];
-    int field1c;
-    float field20;
-    float field24;
-    unsigned char field28;
-    unsigned char pad29[3];
-} RankSlot;
 
 extern int SetCourseParams_bss_806D12D8;
 
@@ -6788,70 +6087,32 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
     }
     p = &SetCourseParams_bss_805D2948[slot];
     SetCourseParams_bss_806D12D8 = slot + 1;
-    p->kart = kart;
-    p->field10 = a1;
-    p->field14 = a2;
-    p->field18 = b18;
-    p->field19 = b19;
-    p->field1c = a1c;
-    p->field20 = f20;
-    p->field24 = f24;
-    p->field28 = b28;
+    p->active = kart;
+    p->driverId = a1;
+    p->charId = a2;
+    p->flag18 = b18;
+    p->flag19 = b19;
+    p->icon = a1c;
+    p->value20 = f20;
+    p->value24 = f24;
+    p->enabled = b28;
     if (time == 0) {
-        p->time[0] = 0;
+        p->name[0] = 0;
     } else {
-        p->time[0] = time->v[0];
-        p->time[1] = time->v[1];
-        p->time[2] = time->v[2];
-        p->time[3] = time->v[3];
-        p->time[4] = time->v[4];
-        p->time[5] = 0;
+        p->name[0] = time->v[0];
+        p->name[1] = time->v[1];
+        p->name[2] = time->v[2];
+        p->name[3] = time->v[3];
+        p->name[4] = time->v[4];
+        p->name[5] = 0;
     }
     return slot;
 }
 
-#undef RankSlot
-#undef RankSlotTime
-#undef SetCourseParams_bss_806D12D8
-#undef SetCourseParams_bss_805D2948
 #pragma cplusplus off
 
 /* ==== RaceSys_8009BAC4.c ==== */
-#define RankSlot RankSlot_p1
-#define g_courseVariantIdx g_courseVariantIdx_p1
-#define g_cupId g_cupId_p1
-#define g_currentSceneState g_currentSceneState_p1
-#define g_gameMode g_gameMode_p1
-#define g_isPcbHost g_isPcbHost_p1
-#define g_kartVariant g_kartVariant_p1
-#define g_localPcbRole g_localPcbRole_p1
-#define g_longRoundFlag g_longRoundFlag_p1
-#define g_raceFrameCounterLo2digits g_raceFrameCounterLo2digits_p1
-#define TaMode_GetDemoCameraBookend_data_8040DE94 lbl_8040DE94_p1
-#define lbl_806D12AD lbl_806D12AD_p1
-#define SetCourseParams_bss_806D12D8 lbl_806D12D8_p1
-#define lbl_806D4790 lbl_806D4790_p1
-#define lbl_806D4794 lbl_806D4794_p1
-#define SetCourseParams_bss_805D2948 ((RankSlot *)SetCourseParams_bss_805D2948)
-#pragma use_lmw_stmw off
 /* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
-
-typedef struct RankSlot {
-    unsigned char active;
-    unsigned char pad1;
-    unsigned short count;
-    unsigned char pad4[0xC];
-    int target;
-    int source;
-    unsigned char flag18;
-    unsigned char flag19;
-    unsigned char pad1A[2];
-    int timer;
-    float value20;
-    float value24;
-    unsigned char enabled;
-    unsigned char pad29[3];
-} RankSlot;
 
 extern int g_cupId;
 extern int g_longRoundFlag;
@@ -6891,12 +6152,12 @@ void ItemUse_ResetAllKartUseSlots(void)
     for (i = 0; i < 8; i++) {
         RankSlot *s = &SetCourseParams_bss_805D2948[i];
         s->active = 0;
-        s->count = 0;
-        s->target = -1;
-        s->source = -1;
+        s->name[0] = 0;
+        s->driverId = -1;
+        s->charId = -1;
         s->flag18 = 0;
         s->flag19 = 0;
-        s->timer = 0;
+        s->icon = 0;
         s->value20 = lbl_806D4790;
         s->value24 = lbl_806D4790;
         s->enabled = 1;
@@ -6953,27 +6214,10 @@ int Input_IsItemButtonPressed(int buttons)
     return 0;
 }
 
-#undef RankSlot
-#undef g_courseVariantIdx
-#undef g_cupId
-#undef g_currentSceneState
-#undef g_gameMode
-#undef g_isPcbHost
-#undef g_kartVariant
-#undef g_localPcbRole
-#undef g_longRoundFlag
-#undef g_raceFrameCounterLo2digits
-#undef TaMode_GetDemoCameraBookend_data_8040DE94
-#undef lbl_806D12AD
-#undef SetCourseParams_bss_806D12D8
-#undef lbl_806D4790
-#undef lbl_806D4794
-#undef SetCourseParams_bss_805D2948
 #pragma cplusplus off
 
 
 /* ==== RaceScene_GetPerspFovyForCup ==== */
-#pragma use_lmw_stmw off
 float RaceScene_GetPerspFovyForCup(void)
 {
     if (g_cupId < 0) {
@@ -10232,7 +9476,7 @@ extern int strncmp(const void *, const void *, unsigned int);
 extern void *strstr(const void *, const void *);
 extern void *strcpy(void *, const void *);
 extern void *strcat(void *, const void *);
-extern void *memset(void *, int, unsigned int);
+extern void *memset(void *, int, unsigned long);
 #include "game/types/namecode_str.h"
 extern void DebugPrintf(const char *, ...);
 /* The bracket pairs and the separators the banned-word scan looks for. */

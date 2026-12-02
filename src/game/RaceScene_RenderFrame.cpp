@@ -5,7 +5,7 @@
 #include "game/types/SceneCamera.h"
 
 struct VsScene {
-    void *vtable;
+    void *__vt__9clCGameKP;
     void *object;          /* 0x04 */
     void *jyugemuFlag;     /* 0x08 */
     void *jyugemuReverse;  /* 0x0C */
@@ -54,7 +54,7 @@ extern unsigned int lbl_806DC1B8;
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
-void fn_8016B0C4(void);
+void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
 void Stub_NoOp_80030aec(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
@@ -64,7 +64,7 @@ void LapBannerScene_RenderIfActive(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);
 void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
-void fn_801EB91C(void *p, int flag);
+void AISystem_RenderAll(void *p, int flag);
 void fn_80208E2C(void *p);
 void NoopRenderHook_Pending_80064d28(void);
 void ItemObjectManager_Render(void);
@@ -73,15 +73,15 @@ void *GetKartSlotKartVariant(int slot);
 void KartItem_TriggerStateAction(void *kart);
 void KartItem_IsAtStartSlot(void *kart);
 void KartItem_RenderPipelinedWithEffects(void *car, int flag);
-void fn_80139810(void);
+void CoinRows_DrawTimed(void);
 void clItemBoxManager_Draw(void *mgr);
 void clDrawMan_EndFrame_NoOp(void *mgr);
 void clDrawMan_Buckets_Dispatch(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
 unsigned char IsRaceStarted(void);
-void fn_80253448(void *hud, unsigned int layers);
+void HudManager_DrawMasked(void *hud, unsigned int layers);
 void ItemSelect_DrawUIHelperIfActive(void *sel);
-void fn_8020AFD4(void *p);
+void ItemShowcase_Draw(void *p);
 void HSD_StateInvalidate(int mask);
 }
 
@@ -119,7 +119,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             clDrawMan_Buckets_Reset(DrawMan());
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(self->camera);
-            fn_8016B0C4();
+            SceneFog_Apply();
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }
@@ -133,7 +133,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             CourseEnvironment_RenderObjects_Timed(self->environment);
             Subsystem36c_DispatchPass2_Timed(self->environment);
             ItemObjectManager_Render();
-            fn_801EB91C(self->hud2C, 1);
+            AISystem_RenderAll(self->hud2C, 1);
             fn_80208E2C(self->hud30);
             NoopRenderHook_Pending_80064d28();
             DrawEffect_TickAndCull();
@@ -150,7 +150,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
                 }
             }
             KartItem_RenderPipelinedWithEffects(g_carObjects[lbl_806CF140], 0);
-            fn_80139810();
+            CoinRows_DrawTimed();
             clItemBoxManager_Draw(ItemBoxMgr());
             clDrawMan_EndFrame_NoOp(DrawMan());
             clDrawMan_Buckets_Dispatch(DrawMan());
@@ -158,24 +158,24 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
             if (IsRaceStarted() == 1) {
-                fn_80253448(self->hud, lbl_806DC178);
+                HudManager_DrawMasked(self->hud, lbl_806DC178);
             }
-            fn_80253448(self->hud, lbl_806DC190 | lbl_806DC188 | lbl_806DC18C | lbl_806DC184 | lbl_806DC198 | lbl_806DC19C);
+            HudManager_DrawMasked(self->hud, lbl_806DC190 | lbl_806DC188 | lbl_806DC18C | lbl_806DC184 | lbl_806DC198 | lbl_806DC19C);
             if (g_currentLap < g_totalLaps + 1) {
                 ItemSelect_DrawUIHelperIfActive(g_itemSelects[lbl_806CF140]);
             }
-            fn_80253448(self->hud, lbl_806DC180 | lbl_806DC17C | lbl_806DC1A0 | lbl_806DC1A4 | lbl_806DC1AC |
+            HudManager_DrawMasked(self->hud, lbl_806DC180 | lbl_806DC17C | lbl_806DC1A0 | lbl_806DC1A4 | lbl_806DC1AC |
                                        lbl_806DC194 | lbl_806DC1B0 | lbl_806DC1B4);
-            fn_80253448(self->hud, lbl_806DC1A8);
+            HudManager_DrawMasked(self->hud, lbl_806DC1A8);
             TransitionEffect_RenderPass(Transition(), 2);
             TransitionEffect_RenderPass(Transition(), 4);
             TransitionEffect_RenderPass(Transition(), 6);
             self->camera->End();
         }
-        fn_80253448(self->hud, lbl_806DC1B8);
+        HudManager_DrawMasked(self->hud, lbl_806DC1B8);
         TransitionEffect_RenderPass(Transition(), 1);
         if (self->overlay != 0) {
-            fn_8020AFD4(self->overlay);
+            ItemShowcase_Draw(self->overlay);
         }
         HSD_StateInvalidate(0x7F);
     }

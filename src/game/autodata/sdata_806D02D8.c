@@ -243,8 +243,8 @@ extern char lbl_806DA6A0[];
 #pragma force_active on
 
 int lbl_806D02D8 = -1;
-int lbl_806D02DC = -1;
-int lbl_806D02E0 = -1;
+int g_cardRewardRandomItem = -1;
+int g_cardRewardItem = -1;
 int lbl_806D02E4 = -1;
 
 #pragma force_active reset

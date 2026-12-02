@@ -19,12 +19,12 @@ extern "C" {
 extern UvCamera lbl_805DF3D0;
 extern const float lbl_806D57BC, lbl_806D57C0, lbl_806D57C4;
 extern const float lbl_806D5770, lbl_806D5790, lbl_806D57C8;
-float fn_800D3184(UvVec *, const UvVec *);
+float Vec3_DistanceSqrt(UvVec *, const UvVec *);
 void VfxSlot_SetUVScroll(void *, float, float);
 void Vec3_Copy(UvVec *, const UvVec *);
 void Vec3_Subtract_DestFirst(UvVec *, const UvVec *, const UvVec *);
 float Vec3_Magnitude_Wrapper(const UvVec *);
-void Vec3_Scale(UvVec *, const UvVec *, float);
+void Vec3_Scale(float, UvVec *, const UvVec *);
 void Vec3_Add_DestFirst(UvVec *, const UvVec *, const UvVec *);
 #ifdef __MWERKS__
 void VfxSlot_SetPositionFromVec(void *, UvVec);
@@ -34,12 +34,12 @@ extern void VfxSlot_SetPositionFromVec(void *, UvVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, UvVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 void Effect_ApplyUvScrollAlong_E4(UvEffect *effect, const UvVec *position, float scale, float alpha) {
     UvVec offset;
     if (!effect) return;
     if (effect->scrollEnabled) {
-        float uv = fn_800D3184(&effect->previous, position) / lbl_806D57BC;
+        float uv = Vec3_DistanceSqrt(&effect->previous, position) / lbl_806D57BC;
         if (0.033333335f < uv) uv = 0.033333335f;
         if (uv < lbl_806D57C4) uv = lbl_806D57C4;
         VfxSlot_SetUVScroll(effect->slot, uv, lbl_806D5770);
@@ -49,11 +49,11 @@ void Effect_ApplyUvScrollAlong_E4(UvEffect *effect, const UvVec *position, float
     Vec3_Copy(&effect->position, position);
     Vec3_Subtract_DestFirst(&offset, &lbl_805DF3D0.position, &effect->position);
     float reciprocal = lbl_806D5790 / Vec3_Magnitude_Wrapper(&offset);
-    Vec3_Scale(&offset, &offset, (2.0f * scale) * reciprocal);
+    Vec3_Scale((2.0f * scale) * reciprocal, &offset, &offset);
     Vec3_Add_DestFirst(&effect->position, &effect->position, &offset);
     effect->alpha = alpha;
     effect->visible = 1;
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
 }
 }

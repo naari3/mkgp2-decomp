@@ -476,15 +476,15 @@ struct SceneBase {
 
 
 extern "C" {
-extern unsigned char fn_8019083C(int id);
-extern int fn_801909A4(int id);
+extern unsigned char clStream_IsPlaying(int id);
+extern int clStream_stop(int id);
 }
 
 extern "C" {
 extern int g_cupId;
 extern void DebugPrintf(const char *fmt, ...);
 extern void fn_8014017C(void *p);
-extern void fn_8011F994(int i);
+extern void SpriteHandle_DrawSingleLayer(int i);
 }
 
 struct ResultSceneX : SceneBase {
@@ -509,7 +509,7 @@ struct ResultSceneX : SceneBase {
 
 ResultSceneX::~ResultSceneX() {
     if (obj) delete obj;
-    if (fn_8019083C(2)) fn_801909A4(2);
+    if (clStream_IsPlaying(2)) clStream_stop(2);
 }
 
 extern "C" {
@@ -563,7 +563,7 @@ struct ResultInner : ResultInnerBase {
 extern "C" {
 extern void Sprite_Destroy(void *s, int flag);
 extern void fn_80140810(void *p, int flag);
-extern void fn_80121210(void);
+extern void SpriteHandle_ResetAll(void);
 }
 
 struct ResultPart {
@@ -585,10 +585,10 @@ ResultPartB::~ResultPartB() {
     Sprite_Destroy(sprite, 1);
     fn_80140810(p1c, 1);
     delete inner;
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
-extern "C" void fn_80192348(int id);
+extern "C" void ClSound_Stop(int id);
 
 struct SpriteHolder {
     void *s;
@@ -609,9 +609,9 @@ struct ResultPartC : ResultPart {
 
 ResultPartC::~ResultPartC() {
     if (idx % 2 == 0) {
-        fn_80192348(0x20);
+        ClSound_Stop(0x20);
     } else {
-        fn_80192348(0x21);
+        ClSound_Stop(0x21);
     }
 }
 
@@ -694,7 +694,7 @@ ResultPartY::~ResultPartY() {
     delete pair;
     if (buf) delete buf;
     delete karts;
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 struct ItemMsgWnd {
@@ -972,15 +972,15 @@ struct ResultSceneA : SceneBase {
 extern "C" {
 
 extern void MemoryManager_TimedFree(void *p);
-extern void fn_8011FAFC(void *p, int n);
-extern void fn_801A0004(void *p);
+extern void SpriteHandle_DrawOnce(void *p, int n);
+extern void SpriteAnim_Draw(void *p);
 extern void fn_80160588(void *self, int n, bool confirm);
 extern void fn_80161720(CoinPopupDetail *self);
-extern char ResultPart_vtable_80490A58[];
+extern char __vt__Q215clCSSceneEnding15clTaskInterface[];
 extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
 
-void fn_8015CB24(VObj *p) {
+void Destroy__15clCSSceneEndingFv(VObj *p) {
     delete p;
 }
 
@@ -1015,8 +1015,8 @@ typedef struct {
 
 void fn_8015E804(Obj8015E804 *o) {
     if (o->mode != 1) {
-        fn_8011FAFC(o->sub, 3);
-        fn_801A0004(o->p6c);
+        SpriteHandle_DrawOnce(o->sub, 3);
+        SpriteAnim_Draw(o->p6c);
     }
 }
 
@@ -1025,7 +1025,7 @@ unsigned char fn_8015E84C(Obj8015E804 *o) {
 }
 
 
-void fn_80160364(VObj *p) {
+void Finish__17clCSPartsGetTitleFv(VObj *p) {
     delete p;
 }
 
@@ -1067,17 +1067,17 @@ void fn_8015E48C(Obj8015E48C *o) {
     if (o->on) {
         o->inner->v1C();
         fn_8014017C(o->p1c);
-        fn_8011FAFC(o->res28, 0);
-        fn_8011FAFC(o->res80, 7);
-        if (o->stage >= 3) fn_801A0004(o->p24);
-        for (i = 0; i < 8; i++) fn_8011F994(i);
+        SpriteHandle_DrawOnce(o->res28, 0);
+        SpriteHandle_DrawOnce(o->res80, 7);
+        if (o->stage >= 3) SpriteAnim_Draw(o->p24);
+        for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
         o->on = 0;
     }
 }
 
 extern void fn_8023CD54(void *p);
-extern void fn_8019FF8C(void *obj, int id, float *out);
+extern void SpriteAnim_Sample(void *obj, int id, float *out);
 extern void fn_801F93EC(void *t, float x, float y);
 extern void *fn_801F8E58(void);
 extern void fn_801F8A34(void *a, void *b, int c);
@@ -1099,18 +1099,18 @@ typedef struct {
     float alpha;
 } ResultScreen;
 
-void fn_8015F0FC(ResultScreen *s) {
+void Draw__17clCSPartsGetTitleFv(ResultScreen *s) {
     int i;
     if (s->state == 99) return;
     for (i = 0; i < 3; i++) {
-        if (s->items[i]) fn_801A0004(s->items[i]->obj);
+        if (s->items[i]) SpriteAnim_Draw(s->items[i]->obj);
     }
     if (s->p54) fn_8023CD54(s->p54);
     if (s->items[0]) {
         float pos[14];
         void *mgr;
         int j;
-        fn_8019FF8C(s->items[0]->obj, 0x23e5, pos);
+        SpriteAnim_Sample(s->items[0]->obj, 0x23e5, pos);
         fn_801F93EC(s->texts[0], pos[0], 12.0f + pos[1]);
         mgr = fn_801F8E58();
         for (j = 0; j < 2; j++) fn_801F8A34(mgr, s->texts[j], 6);
@@ -1120,7 +1120,7 @@ void fn_8015F0FC(ResultScreen *s) {
 }
 
 
-extern void fn_80121E10(ResCtrlR *r);
+extern void ResCtrl_Clear(ResCtrlR *r);
 extern void fn_8011FAFC_r(ResCtrlR *r, int n);
 extern const float lbl_806D87CC;
 extern const float lbl_806D87D0;
@@ -1149,25 +1149,25 @@ void fn_8016039C(CoinPopupDetail *o) {
         r.c2 = 0x80;
         r.c3 = 0x80;
         fn_8011FAFC_r(&r, 4);
-        fn_801A0004(o->h5c.s);
+        SpriteAnim_Draw(o->h5c.s);
         if (o->extra) {
-            fn_80121E10(&r);
+            ResCtrl_Clear(&r);
             r.id = 0x1aea;
             r.enable = 1;
             r.x = lbl_806D87D4;
             r.y = lbl_806D87E0;
             r.z = lbl_806D87DC;
             fn_8011FAFC_r(&r, 4);
-            fn_801A0004(o->h64.s);
-            fn_80121E10(&r);
+            SpriteAnim_Draw(o->h64.s);
+            ResCtrl_Clear(&r);
             r.id = 0x1875;
             r.enable = 1;
             r.x = lbl_806D87E4;
             r.y = lbl_806D87E8;
             r.z = lbl_806D87DC;
             fn_8011FAFC_r(&r, 4);
-            fn_801A0004(o->h68.s);
-            fn_80121E10(&r);
+            SpriteAnim_Draw(o->h68.s);
+            ResCtrl_Clear(&r);
             r.id = 0x1874;
             r.enable = 1;
             r.x = lbl_806D87EC;
@@ -1176,13 +1176,13 @@ void fn_8016039C(CoinPopupDetail *o) {
             fn_8011FAFC_r(&r, 4);
         }
     }
-    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) fn_801A0004(*it);
+    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) SpriteAnim_Draw(*it);
     mgr = fn_801F8E58();
     {
         void **jt;
         for (jt = o->bufs.data; jt != o->bufs.data + o->bufs.b; ++jt) fn_801F8A34(mgr, *jt, 5);
     }
-    fn_801A0004(o->h60.s);
+    SpriteAnim_Draw(o->h60.s);
 }
 
 typedef struct {
@@ -1202,7 +1202,7 @@ extern PopupInfo *resultscene_nm1_data_806CF908[2];
 extern const PopupAnim resultscene_nm1_rodata_80368D80[];
 extern int isJapanese(void);
 extern void **fn_80146000(void *v, int i);
-extern unsigned char fn_801A024C(void *s);
+extern unsigned char SpriteAnim_IsPlaying2(void *s);
 extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
 extern void fn_80161128(CoinPopupDetail *o);
 
@@ -1214,7 +1214,7 @@ void fn_80161444(CoinPopupDetail *o) {
     int cnt = 0;
     void **it;
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
-        if (!fn_801A024C(*it)) cnt++;
+        if (!SpriteAnim_IsPlaying2(*it)) cnt++;
     }
     if (cnt == 2) {
         if (o->mode == 0) {
@@ -1250,7 +1250,7 @@ void fn_80161720(CoinPopupDetail *o) {
 }
 
 extern void fn_801FE348(void);
-extern void fn_801A0500(void *s);
+extern void SpriteAnim_Release(void *s);
 extern void TexMgr_SetTexture(void *tm, const char *fmt, ...);
 extern const char lbl_806D884C[4];
 
@@ -1266,7 +1266,7 @@ void fn_801615A4(CoinPopupDetail *o) {
             TexMgr_SetTexture(*fn_80146000(&o->bufs, 0), lbl_806D884C);
             TexMgr_SetTexture(*fn_80146000(&o->bufs, 1), lbl_806D884C);
         }
-        fn_801A0500(o->h60.s);
+        SpriteAnim_Release(o->h60.s);
         fn_80161128(o);
         o->state = 4;
     }
@@ -1412,7 +1412,7 @@ extern const float lbl_806D8760, lbl_806D86B8, lbl_806D86B4;
 extern void fn_8013D4B0(VObj *p, float a);
 extern void fn_8013D608(VObj *p, float x, float y, float z);
 extern void fn_8013D59C(VObj *p, float x, float y, float z);
-extern void fn_8011FAB8(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(RYScene *s);
 extern void LObjList_ApplyForCObj(void *l);
 extern void CObj_DebugVizPathFlush(RYScene *s);
@@ -1468,18 +1468,18 @@ static inline void RYKarts_Draw(RYKarts *k) {
 }
 
 static inline void RYBuf_Draw(char *buf) {
-    fn_8011FAFC(buf + 0x58, 0);
-    fn_8011FAFC(buf, 0);
+    SpriteHandle_DrawOnce(buf + 0x58, 0);
+    SpriteHandle_DrawOnce(buf, 0);
 }
 
 void fn_8015DEBC(ResultPartYD *o) {
     if (o->active) {
         RYBuf_Draw(o->buf);
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         RYPair_Draw(o->pair);
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
         RYKarts_Draw(o->karts);
-        fn_8011FAFC(o->res90, 7);
+        SpriteHandle_DrawOnce(o->res90, 7);
         HSD_StateInvalidate(-1);
         o->active = 0;
     }
@@ -1524,7 +1524,7 @@ void fn_80160A90(CoinPopupDetail *o) {
         offset = lbl_806D87C4;
         scale = lbl_806D8848;
     }
-    fn_8019FF8C(*fn_80146000(&o->sprites, 0), 0x23e5, pos);
+    SpriteAnim_Sample(*fn_80146000(&o->sprites, 0), 0x23e5, pos);
     fn_801F93EC(*fn_80146000(&o->bufs, 0), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
     fn_801F93D0(*fn_80146000(&o->bufs, 0), pos[2] * scale, pos[3] * scale);
     fn_801F93C8(*fn_80146000(&o->bufs, 0), pos[4]);
@@ -1533,7 +1533,7 @@ void fn_80160A90(CoinPopupDetail *o) {
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
         POPUP_TXT(o, 0)->col = c;
     }
-    fn_8019FF8C(*fn_80146000(&o->sprites, 0), 0x1ecd, pos);
+    SpriteAnim_Sample(*fn_80146000(&o->sprites, 0), 0x1ecd, pos);
     fn_801F93EC(*fn_80146000(&o->bufs, 1), pos[0] + offset, pos[1]);
     fn_801F93D0(*fn_80146000(&o->bufs, 1), pos[2] * scale, pos[3] * scale);
     fn_801F93C8(*fn_80146000(&o->bufs, 1), pos[4]);
@@ -1542,7 +1542,7 @@ void fn_80160A90(CoinPopupDetail *o) {
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
         POPUP_TXT(o, 1)->col = c;
     }
-    fn_8019FF8C(*fn_80146000(&o->sprites, 1), 0x23e5, pos);
+    SpriteAnim_Sample(*fn_80146000(&o->sprites, 1), 0x23e5, pos);
     fn_801F93EC(*fn_80146000(&o->bufs, 2), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
     fn_801F93D0(*fn_80146000(&o->bufs, 2), pos[2] * scale, pos[3] * scale);
     fn_801F93C8(*fn_80146000(&o->bufs, 2), pos[4]);
@@ -1551,7 +1551,7 @@ void fn_80160A90(CoinPopupDetail *o) {
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
         POPUP_TXT(o, 2)->col = c;
     }
-    fn_8019FF8C(*fn_80146000(&o->sprites, 1), 0x1ecd, pos);
+    SpriteAnim_Sample(*fn_80146000(&o->sprites, 1), 0x1ecd, pos);
     fn_801F93EC(*fn_80146000(&o->bufs, 3), pos[0] + offset, pos[1]);
     fn_801F93D0(*fn_80146000(&o->bufs, 3), pos[2] * scale, pos[3] * scale);
     fn_801F93C8(*fn_80146000(&o->bufs, 3), pos[4]);
@@ -1568,7 +1568,7 @@ extern "C" {
 extern int CreditMgr_GetCreditCount(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
 extern void fn_801F8E90(void *text);
-extern void fn_8019FF6C(void *sprite, int enabled);
+extern void SpriteAnim_SetFlag(void *sprite, int enabled);
 extern PopupInputState *g_pInputState;
 
 static inline PopupInputState *PopupInput_Get() {
@@ -1618,7 +1618,7 @@ void fn_80160E04(CoinPopupDetail *o) {
             } else {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
                 Sprite_SetupAnim(*fn_80146000(&o->sprites, 0), resultscene_nm1_rodata_80368D80[info->a].pad4, 1, 0);
-                fn_8019FF6C(*fn_80146000(&o->sprites, 0), 1);
+                SpriteAnim_SetFlag(*fn_80146000(&o->sprites, 0), 1);
             }
             if (PopupInput_Peek()) {
                 PopupInputState *input = PopupInput_Get();
@@ -1647,7 +1647,7 @@ static inline int Popup_CountIdle(CoinPopupDetail *o) {
     int cnt = 0;
     void **it;
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
-        if (!fn_801A024C(*it)) cnt++;
+        if (!SpriteAnim_IsPlaying2(*it)) cnt++;
     }
     return cnt;
 }
@@ -1660,9 +1660,9 @@ void fn_80160588(void *self, int step, bool confirm) {
             o->x44++;
         }
         int cnt = Popup_CountIdle(o);
-        if (cnt == 2 && fn_801A024C(o->h60.s) != 1) {
+        if (cnt == 2 && SpriteAnim_IsPlaying2(o->h60.s) != 1) {
             Sprite_SetupAnim(o->h60.s, 0x9c, 1, 0);
-            fn_8019FF6C(o->h60.s, 1);
+            SpriteAnim_SetFlag(o->h60.s, 1);
             o->state = 1;
             if (PopupInput_Peek()) {
                 PopupInputState *input = PopupInput_Get();
@@ -1710,8 +1710,8 @@ void fn_80160588(void *self, int step, bool confirm) {
         if (o->mode == 1) anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].pad4;
         else anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim14;
         Sprite_SetupAnim(*fn_80146000(&o->sprites, 1), anim, 1, 0);
-        fn_8019FF6C(*fn_80146000(&o->sprites, 0), 1);
-        fn_8019FF6C(*fn_80146000(&o->sprites, 1), 1);
+        SpriteAnim_SetFlag(*fn_80146000(&o->sprites, 0), 1);
+        SpriteAnim_SetFlag(*fn_80146000(&o->sprites, 1), 1);
         ((PopupCursorSprite *)o->h60.s)->y = o->mode == 0 ? lbl_806D87C8 : lbl_806D8838;
         fn_80161128(o);
         o->pad14 = o->mode;
@@ -1733,7 +1733,7 @@ void fn_80160588(void *self, int step, bool confirm) {
 extern "C" {
 extern unsigned char SoundMgr_Play(int id);
 extern void Sprite_SetAnimTime(void *s, float time);
-extern unsigned char fn_8019FE78(void *s);
+extern unsigned char SpriteAnim_IsPlaying(void *s);
 extern void fn_80140344(void *p);
 extern const float lbl_806D8678;
 extern const float lbl_806D8784;
@@ -1779,7 +1779,7 @@ void fn_8015E1E8(ResultPartBUpdate *o) {
         break;
     }
     case 3:
-        if (!fn_8019FE78(o->sprite)) {
+        if (!SpriteAnim_IsPlaying(o->sprite)) {
             o->timer = lbl_806D8678;
             o->stage = 4;
         }
@@ -1881,9 +1881,9 @@ CoinPopupDetail::CoinPopupDetail(int initialMode, int enabled, int index)
     PopupSprite_SetPos((PopupSprite *)h60.s, lbl_806D87D4, lbl_806D8850);
     ((ResultPopupSprite *)h60.s)->angle = mode == 0 ? lbl_806D87C8 : lbl_806D8838;
     PopupSprite_SetPos((PopupSprite *)h64.s, lbl_806D8804, lbl_806D87E8);
-    fn_8019FF6C(h64.s, 1);
+    SpriteAnim_SetFlag(h64.s, 1);
     PopupSprite_SetPos((PopupSprite *)h68.s, lbl_806D87FC, lbl_806D8800);
-    fn_8019FF6C(h68.s, 1);
+    SpriteAnim_SetFlag(h68.s, 1);
     fn_80161128(this);
 }
 
@@ -1902,7 +1902,7 @@ extern void SpriteGroup_CreateOrInit(void **, const char *, int, float, float);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 extern void *SpriteHandle_CreateDefault(ResCtrlR *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
-extern void fn_8011F804(void *, float, float);
+extern void SpriteHandle_SetPos(void *, float, float);
 extern void SpriteHandle_RecomputeCull(void *);
 extern void fn_8023CD3C(CoinPrompt *, float, float);
 extern void fn_8023CCF8(CoinPrompt *, float, float);
@@ -1939,7 +1939,7 @@ ResultSub::ResultSub(int a, int b) : ResultMid(b) {
     SpriteGroup_CreateOrInit(&anims[2], resultscene_nm1_data_806CF91C, 0, lbl_806D8858, lbl_806D885C);
     SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1ad4, 0x1ad9);
     ((ResultPopupSprite *)*(void **)anims[1])->alpha = lbl_806D87C8;
-    fn_8019FF6C(*(void **)anims[1], 1);
+    SpriteAnim_SetFlag(*(void **)anims[1], 1);
     texts[0] = new ResultPopupText;
     int charId = g_characterId;
     TexMgr_SetTexture(texts[0], get_title_name(TitleTracker_Get(), title, rank, charId, character));
@@ -1964,7 +1964,7 @@ ResultSub::ResultSub(int a, int b) : ResultMid(b) {
     r.id = 0x152c;
     sprite = SpriteHandle_CreateDefault(&r, 1);
     SpriteHandle_SetActiveFlag(sprite, 0);
-    fn_8011F804(sprite, lbl_806D87D4, lbl_806D886C);
+    SpriteHandle_SetPos(sprite, lbl_806D87D4, lbl_806D886C);
     SpriteHandle_RecomputeCull(sprite);
     prompt = new CoinPrompt(0x74, -1, 0x1872, -1, 5);
     fn_8023CD3C(prompt, lbl_806D8874, lbl_806D8800);
@@ -2038,7 +2038,7 @@ static inline void RSSub_DeletePrompt(ResultSub *s) {
     }
 }
 
-/* ResultSub::Update (vtable slot of resultscene_nm1_data_80490A90). NonMatching: only the
+/* ResultSub::Update (__vt__9clCGameKP slot of __vt__17clCSPartsGetTitle). NonMatching: only the
  * input pointer (r29) and the ItemMsgWnd singleton temp (r30) are swapped. */
 void result_screen_update(ResultSub *s) {
     PopupInputState *in = PopupInput_Get();
@@ -2384,7 +2384,7 @@ __declspec(section ".ctors") static void (*const resultMessageInit)(void) = fn_8
 extern "C" {
 extern const float resultscene_rodata_80368704[][4];
 extern const float lbl_806D8758, lbl_806D875C, lbl_806D8760;
-extern void fn_80169468(int mode, int resource, int flags, float x, float y,
+extern void Draw2D_SpriteRGBA(int mode, int resource, int flags, float x, float y,
                         float r, float g, float b, float alpha);
 
 void fn_8015D4F8(void *unused, int color, const char *text, float x, float y) {
@@ -2400,31 +2400,31 @@ void fn_8015D4F8(void *unused, int color, const char *text, float x, float y) {
     for (unsigned int i = 0; i < length; ++i, ++text) {
         if (!*text) return;
         if (*text == 'i') {
-            fn_80169468(1, 0x1dc5, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc5, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text >= 'A' && *text <= 'Z') {
-            fn_80169468(1, *text + 0x1d60, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, *text + 0x1d60, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text >= 'a' && *text <= 'z') {
-            fn_80169468(1, *text + 0x1d40, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, *text + 0x1d40, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '.') {
-            fn_80169468(1, 0x1dbb, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbb, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '<') {
-            fn_80169468(1, 0x1dbc, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbc, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '>') {
-            fn_80169468(1, 0x1dbd, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbd, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '(') {
-            fn_80169468(1, 0x1dbe, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbe, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == ')') {
-            fn_80169468(1, 0x1dbf, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dbf, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '2') {
-            fn_80169468(1, 0x1dc0, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc0, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '?') {
-            fn_80169468(1, 0x1dc1, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc1, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '+') {
-            fn_80169468(1, 0x1dc2, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc2, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '-') {
-            fn_80169468(1, 0x1dc3, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc3, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         } else if (*text == '&') {
-            fn_80169468(1, 0x1dc4, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
+            Draw2D_SpriteRGBA(1, 0x1dc4, 0, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha);
         }
     }
 }
@@ -2442,7 +2442,7 @@ extern void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern void CObj_LoadIntoGX(VObj *cam, ResultVec *v);
 extern void CObj_ApplyViewport(VObj *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
-extern int fn_80169E20(void);
+extern int Backup_GetRegion(void);
 extern void fn_8013D738(VObj *f, float a, float b);
 extern void fn_8013D634(VObj *f, float x, float y, float z);
 extern void ClSound_PlayBgmStream(int ch, int n);
@@ -2591,8 +2591,8 @@ struct ResultFlakes : RYPair {
 };
 
 ResultPartY::ResultPartY(int n) {
-    fn_80121210();
-    mode = fn_80169E20();
+    SpriteHandle_ResetAll();
+    mode = Backup_GetRegion();
     half = n / 2;
     idx = n;
     x10 = lbl_806D8678;
@@ -2687,9 +2687,9 @@ extern void KartDriver_TriggerSlotC3Action(ResultDriver *d, float t);
 extern void KartDriver_TickAction_79234(ResultDriver *d, float t);
 extern void RenderObj_ItemStateMachine_Timed(ResultDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
-extern void fn_801695E0(int obj, int id, int flag, float x, float y, float a);
-extern void fn_80169334(int obj, int id, int flag, float x, float y, float z, float a, float b);
-extern void fn_80190A70(int a, int b);
+extern void Draw2D_SpriteAlpha(int obj, int id, int flag, float x, float y, float a);
+extern void Draw2D_SpriteScaledAlpha(int obj, int id, int flag, float x, float y, float z, float a, float b);
+extern void clStream_fade(int a, int b);
 extern const float lbl_806D86DC, lbl_806D86E0, lbl_806D86E4, lbl_806D86F4, lbl_806D86F8, lbl_806D86FC;
 extern const float lbl_806D8700, lbl_806D8704, lbl_806D8708, lbl_806D870C, lbl_806D8710, lbl_806D8714;
 extern const float lbl_806D8718, lbl_806D871C, lbl_806D8720, lbl_806D8724, lbl_806D8728, lbl_806D872C;
@@ -2847,18 +2847,18 @@ void fn_8015CD74(ResultPartYU *o) {
             o->fade = lbl_806D8678;
         }
         if (o->mode != 0) {
-            fn_801695E0(5, 0xfc1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
-            fn_801695E0(5, 0xfc2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
-            fn_801695E0(5, 0x2afc, 0, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, 0xfc1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, 0xfc2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, 0x2afc, 0, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674);
         } else {
-            fn_801695E0(5, 0x17a1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
-            fn_801695E0(5, 0x17a2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
-            fn_80169334(5, 0x2afc, 0, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f);
+            Draw2D_SpriteAlpha(5, 0x17a1, 0, lbl_806D866C, lbl_806D873C + a, lbl_806D8674);
+            Draw2D_SpriteAlpha(5, 0x17a2, 0, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674);
+            Draw2D_SpriteScaledAlpha(5, 0x2afc, 0, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f);
         }
     }
     if ((InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->Held(0x100)) &&
         o->fade < lbl_806D8678) {
-        if (fn_8019083C(2)) fn_80190A70(2, 1);
+        if (clStream_IsPlaying(2)) clStream_fade(2, 1);
         o->fade = lbl_806D8678;
     }
     float fd = o->fade;

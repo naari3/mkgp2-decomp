@@ -13,11 +13,10 @@
  * Until 2026-12-01 this was 15 units (DriveBehavior_HandleWpType.c ..
  * fn_801E5A18.cpp, docs/reports/tu_boundary_audit.md M8).
  *
- * fakematch (post-process): tools/reorder_text.py moves the out-of-line
- *   template and inline functions into the target's .text order
- *   (tools/text_order.json). The target's extab shows the original compiler
- *   generated them in our order, so no source arrangement gives the text order.
- * natural: this file as it is, compiled without the reorder.
+ * -sym on: the out-of-line template and inline functions are generated in
+ * the target's extab order, and each lands in the .text section of the file
+ * it is defined in (this file, <deque>, game/SteerPtr.h, <cdeque>), which
+ * gives the target's .text order with no reorder tool.
  */
 #include <deque>
 
@@ -29,15 +28,15 @@ double cos(double);
 
 void Vec3_Copy(Vec3f *dst, const Vec3f *src);
 void Vec3_Normalize_SafeXZY(Vec3f *dst, const Vec3f *src);
-void Vec3_Scale(Vec3f *dst, const Vec3f *src, float s);
+void Vec3_Scale(float s, Vec3f *dst, const Vec3f *src);
 
-void *fn_801DB8F0(void);
-void fn_801DB8BC(void);
-int fn_801DB818(void *tbl, int item);
-int fn_801DB830(void *tbl, int idx);
-float fn_801DB860(void *tbl, int idx);
-int fn_801DB890(void *tbl, int item);
-int fn_801DB8A4(void *tbl, int item);
+void *EnemyItemTable_Get(void);
+void EnemyItemTable_Release(void);
+int EnemyItemTable_HasPushBack(void *tbl, int item);
+int EnemyItemTable_GetDriveType(void *tbl, int idx);
+float EnemyItemTable_GetDriveParam(void *tbl, int idx);
+int EnemyItemTable_GetPosture(void *tbl, int item);
+int EnemyItemTable_GetDuration(void *tbl, int item);
 
 extern const float lbl_806DA2D0, lbl_806DA2D4, lbl_806DA2DC;
 extern const float lbl_806DA30C;
@@ -210,22 +209,7 @@ public:
 
 ENEMY_HIT_POSTURE(clEnemyHitJump)
 
-/* Owning pointer of the manager (a stand-in for MSL auto_ptr). */
-template <class T>
-class SteerPtr {
-public:
-    T *p;
-
-    SteerPtr() throw() : p(0) {}
-    ~SteerPtr() throw() { delete p; }
-    T *get() const throw() { return p; }
-    void reset(T *q) throw() {
-        if (p != q) {
-            delete p;
-            p = q;
-        }
-    }
-};
+#include "game/SteerPtr.h"
 
 class SteerMgr {
 public:
@@ -452,7 +436,7 @@ clEnemyHitGaraga::~clEnemyHitGaraga() {}
 
 int clEnemyHitGaraga::Start(int item) {
     this->arg = item;
-    this->timer = fn_801DB8A4(fn_801DB8F0(), item);
+    this->timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), item);
     return this->timer;
 }
 
@@ -462,7 +446,7 @@ int clEnemyHitGaraga::IsDone() { return 0; }
 
 void clEnemyHitGaraga::Update() {
     float k = lbl_806D18DC;
-    int d = fn_801DB8A4(fn_801DB8F0(), this->arg);
+    int d = EnemyItemTable_GetDuration(EnemyItemTable_Get(), this->arg);
     int e = d - this->timer;
     float scale = 1.0f;
     float h;
@@ -641,7 +625,7 @@ void clEnemyHitJump::Update() {
 
 SteerMgr::SteerMgr(KartRef *kart, void *effect) {
     int i;
-    fn_801DB8F0();
+    EnemyItemTable_Get();
     this->kart = kart;
     this->effect = effect;
     state = 0;
@@ -687,14 +671,14 @@ SteerMgr::SteerMgr(KartRef *kart, void *effect) {
 }
 
 SteerMgr::~SteerMgr() {
-    fn_801DB8BC();
+    EnemyItemTable_Release();
 }
 
 extern "C" {
 
-void fn_801DEF94(SteerMgr *self);
+void SteerMgr_ClearItem(SteerMgr *self);
 
-void fn_801DF3B0(SteerMgr *self) {
+void SteerMgr_Update(SteerMgr *self) {
     clEnemyHitPostureInterface *a;
     self->rot.Identity();
     self->trans.Identity();
@@ -702,7 +686,7 @@ void fn_801DF3B0(SteerMgr *self) {
         self->state = 6;
         self->cur = self->a6.p;
         self->cur->Start(0);
-        self->timer = fn_801DB8A4(fn_801DB8F0(), self->savedItem);
+        self->timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), self->savedItem);
         self->timer += 30;
         self->savedItem = 0;
     }
@@ -727,7 +711,7 @@ void fn_801DF3B0(SteerMgr *self) {
     if (self->timer > 0) {
         self->timer--;
         if (self->timer <= 0) {
-            fn_801DEF94(self);
+            SteerMgr_ClearItem(self);
         }
     }
     self->push[0] = 0.0f;
@@ -735,26 +719,26 @@ void fn_801DF3B0(SteerMgr *self) {
     self->push[2] = 0.0f;
 }
 
-Mtx44f *fn_801DF3A8(SteerMgr *self) {
+Mtx44f *SteerMgr_GetRotMatrix(SteerMgr *self) {
     return &self->rot;
 }
 
-Mtx44f *fn_801DF3A0(SteerMgr *self) {
+Mtx44f *SteerMgr_GetTransMatrix(SteerMgr *self) {
     return &self->trans;
 }
 
-int fn_801DF398(SteerMgr *self) {
+int SteerMgr_GetState(SteerMgr *self) {
     return self->state;
 }
 
-int fn_801DF358(const SteerMgr *self) {
+int SteerMgr_IsBlocking(const SteerMgr *self) {
     if (self->cur) {
         return self->cur->IsBlocking();
     }
     return 0;
 }
 
-int fn_801DF318(const SteerMgr *self) {
+int SteerMgr_IsDone(const SteerMgr *self) {
     clEnemyHitPostureInterface *a = self->cur;
     if (a) {
         return a->IsDone();
@@ -762,11 +746,11 @@ int fn_801DF318(const SteerMgr *self) {
     return 0;
 }
 
-float fn_801DF310(SteerMgr *self) {
+float SteerMgr_GetScale(SteerMgr *self) {
     return self->scale;
 }
 
-float *fn_801DF308(SteerMgr *self) {
+float *SteerMgr_GetPush(SteerMgr *self) {
     return self->push;
 }
 
@@ -775,7 +759,7 @@ static inline void ForceAction(SteerMgr *self, int state) {
     int t;
     if (self->item == 0) {
             bus = self->kart->bus;
-            fn_801DB8F0();
+            EnemyItemTable_Get();
             self->state = state;
             self->cur = self->actions[state];
             t = self->cur->Start(self->item);
@@ -787,14 +771,14 @@ static inline void ForceAction(SteerMgr *self, int state) {
     }
 }
 
-void fn_801DF24C(SteerMgr *self, int state) {
+void SteerMgr_ForcePosture(SteerMgr *self, int state) {
     if (state <= 0 || state >= 11 || state == 7) {
         return;
     }
     ForceAction(self, state);
 }
 
-void fn_801DF010(SteerMgr *self, int item, char *other) {
+void SteerMgr_ApplyItemHit(SteerMgr *self, int item, char *other) {
     ItemBus *bus;
     void *tbl;
     int st;
@@ -803,7 +787,7 @@ void fn_801DF010(SteerMgr *self, int item, char *other) {
         return;
     }
     if (self->item != 0) {
-        fn_801DEF94(self);
+        SteerMgr_ClearItem(self);
     }
     self->item = item;
     if (item <= 0 || item >= 0x115) {
@@ -823,35 +807,35 @@ void fn_801DF010(SteerMgr *self, int item, char *other) {
         self->cur->Start(0);
         return;
     }
-    tbl = fn_801DB8F0();
-    if (fn_801DB818(tbl, self->item) && other) {
+    tbl = EnemyItemTable_Get();
+    if (EnemyItemTable_HasPushBack(tbl, self->item) && other) {
         Vec3f v;
         Vec3_Copy(&v, (Vec3f *)(other + 0xb8));
         Vec3f tmp = v;
         Vec3_Normalize_SafeXZY(&v, &tmp);
-        Vec3_Scale(&v, &v, 6.0f);
+        Vec3_Scale(6.0f, &v, &v);
         self->push[0] = -v.x;
         self->push[1] = -v.y;
         self->push[2] = -v.z;
     }
-    st = fn_801DB890(tbl, self->item);
+    st = EnemyItemTable_GetPosture(tbl, self->item);
     self->state = st;
     self->cur = self->actions[st];
     t = self->cur->Start(self->item);
     if (st == 8) {
         bus->speedScale = lbl_806D18E0 / 60.0f;
     }
-    self->timer = fn_801DB8A4(tbl, self->item);
+    self->timer = EnemyItemTable_GetDuration(tbl, self->item);
     if (self->item != 0x6b && self->item != 0x102) {
         self->timer += t;
     }
 }
 
-void fn_801DF008(SteerMgr *self, unsigned char hold) {
+void SteerMgr_SetHold(SteerMgr *self, unsigned char hold) {
     self->hold = hold;
 }
 
-void fn_801DEF94(SteerMgr *self) {
+void SteerMgr_ClearItem(SteerMgr *self) {
     ItemBus *bus = self->kart->bus;
     ItemEffectBus_ApplyItemEventClear(bus, self->item);
     TornadoEffect_ApplyItemVisual_Primary(self->effect, self->item);
@@ -917,7 +901,7 @@ void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint);
 DriveBehavior::DriveBehavior(void *owner, void *path) : queue(1) {
     this->owner = owner;
     this->path = path;
-    fn_801DB8F0();
+    EnemyItemTable_Get();
     direction = 0;
     itemLocked = 0;
     flag15 = 0;
@@ -930,10 +914,10 @@ DriveBehavior::DriveBehavior(void *owner, void *path) : queue(1) {
 }
 
 DriveBehavior::~DriveBehavior() {
-    fn_801DB8BC();
+    EnemyItemTable_Release();
 }
 
-extern "C" void fn_801DEC74(DriveBehavior *self) {
+extern "C" void DriveBehavior_Update(DriveBehavior *self) {
     self->mtx.Identity();
     DriveBehavior_HandleWpType(self, self->waypoint);
     if (self->remaining > 0) {
@@ -946,7 +930,7 @@ extern "C" void fn_801DEC74(DriveBehavior *self) {
             } else {
                 self->remaining = self->queue.front().duration;
                 self->waypoint = self->queue.front().waypoint;
-                switch (fn_801DB830(fn_801DB8F0(), self->waypoint)) {
+                switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), self->waypoint)) {
                 case 3:
                 case 4:
                     self->direction = 1;
@@ -963,7 +947,7 @@ extern "C" void fn_801DEC74(DriveBehavior *self) {
     }
 }
 
-extern "C" DriveMtx *fn_801DEC6C(DriveBehavior *self) {
+extern "C" DriveMtx *DriveBehavior_GetMatrix(DriveBehavior *self) {
     return &self->mtx;
 }
 
@@ -975,11 +959,11 @@ extern "C" unsigned char fn_801DEC5C(DriveBehavior *self) {
     return self->flag15;
 }
 
-extern "C" float fn_801DEC54(DriveBehavior *self) {
+extern "C" float DriveBehavior_GetSpeedScale(DriveBehavior *self) {
     return self->speedScale;
 }
 
-extern "C" float fn_801DEC4C(DriveBehavior *self) {
+extern "C" float DriveBehavior_GetAcceleration(DriveBehavior *self) {
     return self->acceleration;
 }
 
@@ -987,11 +971,11 @@ extern "C" float fn_801DEC44(DriveBehavior *self) {
     return self->parameter20;
 }
 
-extern "C" unsigned char fn_801DEC3C(DriveBehavior *self) {
+extern "C" unsigned char DriveBehavior_ShouldSpin(DriveBehavior *self) {
     return self->flag28;
 }
 
-extern "C" void fn_801DEAF4(DriveBehavior *self, int wp) {
+extern "C" void DriveBehavior_QueueItemReaction(DriveBehavior *self, int wp) {
     DriveStep q;
     DriveStep p;
 
@@ -1001,7 +985,7 @@ extern "C" void fn_801DEAF4(DriveBehavior *self, int wp) {
         self->queue.clear();
     }
     if (self->remaining <= 0 && self->waypoint == 0) {
-        switch (fn_801DB830(fn_801DB8F0(), wp)) {
+        switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), wp)) {
         case 3:
         case 4:
             self->direction = 1;
@@ -1020,10 +1004,10 @@ extern "C" void fn_801DEAF4(DriveBehavior *self, int wp) {
         case 10:
             break;
         }
-        p.duration = fn_801DB8A4(fn_801DB8F0(), wp);
+        p.duration = EnemyItemTable_GetDuration(EnemyItemTable_Get(), wp);
         p.waypoint = wp;
         self->queue.push_front(p);
-        q.duration = lbl_803BD0FC[fn_801DB890(fn_801DB8F0(), wp)];
+        q.duration = lbl_803BD0FC[EnemyItemTable_GetPosture(EnemyItemTable_Get(), wp)];
         q.waypoint = 0;
         self->queue.push_front(q);
         self->remaining = q.duration;
@@ -1044,7 +1028,7 @@ extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
     speed = lbl_806DA2D0;
     limit = lbl_806D18E4;
     step = lbl_806D18E8;
-    switch (fn_801DB830(fn_801DB8F0(), waypoint)) {
+    switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), waypoint)) {
     case 3: {
         float current = self->speedScale;
         if (current > limit) self->direction = -1;
@@ -1102,7 +1086,7 @@ extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
     }
     self->speedScale = speed;
     self->acceleration = acceleration;
-    self->parameter20 = fn_801DB860(fn_801DB8F0(), waypoint);
+    self->parameter20 = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), waypoint);
 }
 
 

@@ -37,12 +37,12 @@ extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, FKPanelEntry *entry) {
         fn_801F8E90(self->texts[i]);
         self->texts[i]->color=0xFFFFFF00;
     }
-    fn_80121E10(self->icons[1]);
+    ResCtrl_Clear(self->icons[1]);
     self->icons[1]->resId=entry->resource[1];
     FKShowIcon(self->icons[1],lbl_8039FC60[0]+lbl_8039FC60[7]);
     self->icons[0]->resId=0x1E86;
     FKShowIcon(self->icons[0],lbl_8039FC60[0]+lbl_8039FC60[9]);
-    fn_80121E10(self->icons[2]);
+    ResCtrl_Clear(self->icons[2]);
     self->icons[2]->resId=entry->resource[0];
     FKShowIcon(self->icons[2],lbl_8039FC60[0]+lbl_8039FC60[8]);
     self->iconMode=entry->state;
@@ -50,7 +50,7 @@ extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, FKPanelEntry *entry) {
     if (entry->state==3) {
         if (self->labelB) Sprite_SetupAnim(self->labelB,0x19,1,0);
         else self->labelB=new FKPanelSprite(0x19,1,0);
-        fn_8019FF6C(self->labelB,1);
+        SpriteAnim_SetFlag(self->labelB,1);
         self->labelB->layer=6;
         self->labelB->SetPosition(lbl_8039FC60[0]+lbl_8039FC60[7]);
     }

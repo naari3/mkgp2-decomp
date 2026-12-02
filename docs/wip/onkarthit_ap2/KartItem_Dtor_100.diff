@@ -101,9 +101,9 @@ index 3a68648..f21afdb 100644
 -    mr. r29, r3
 -    stw r28, 0x140(r1)
 -    beq KartItem_Dtor_L_8004E5EC
--    lis r3, CarObject_vtable_803F75F8@ha
+-    lis r3, __vt__11clCarObject@ha
 -    li r0, 0x0
--    addi r3, r3, CarObject_vtable_803F75F8@l
+-    addi r3, r3, __vt__11clCarObject@l
 -    stw r3, 0x0(r29)
 -    addi r3, r3, 0x10
 -    stw r3, 0xc(r29)
@@ -321,10 +321,10 @@ index 3a68648..f21afdb 100644
 -    KartItem_Dtor_L_8004E5C4:
 -    addi r3, r29, 0xc
 -    li r4, 0x0
--    bl dtor_800AA888
+-    bl __dt__13clHitReactionFv
 -    mr r3, r29
 -    li r4, 0x0
--    bl dtor_80060024
+-    bl __dt__18clItemBoxResponderFv
 -    extsh. r0, r30
 -    ble KartItem_Dtor_L_8004E5EC
 -    mr r3, r29
@@ -429,8 +429,8 @@ index 3a68648..f21afdb 100644
 +#define gCarList (*(KartItemCarList **)&g_carObjectList)
 +extern "C" void *KartItem_Dtor(KartItemObj *self, short flag) { /* 0x8004E2B0 size:0x368 */
 +    if (self) {
-+        self->vptr = (void *)CarObject_vtable_803F75F8;
-+        self->warpVptr = (char *)CarObject_vtable_803F75F8 + 0x10;
++        self->vptr = (void *)__vt__11clCarObject;
++        self->warpVptr = (char *)__vt__11clCarObject + 0x10;
 +        g_playerCarObject = 0;
 +        if (self->f20 == 1 && self->f21 == 0 && self->f20 != 0) {
 +            StrPcb_SetCmdByte2d(StrPcb_GetInstance(), 0x28);
@@ -471,8 +471,8 @@ index 3a68648..f21afdb 100644
 +        self->driver.~KartItemOwn();
 +        self->car.~KartItemOwn();
 +        self->audio.~KartItemOwn();
-+        ((void (*)(void *, int))dtor_800AA888)(&self->warpVptr, 0);
-+        ((void (*)(void *, int))dtor_80060024)(self, 0);
++        ((void (*)(void *, int))__dt__13clHitReactionFv)(&self->warpVptr, 0);
++        ((void (*)(void *, int))__dt__18clItemBoxResponderFv)(self, 0);
 +        if (flag > 0) {
 +            MemoryManager_TimedFree(self);
 +        }

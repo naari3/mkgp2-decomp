@@ -49,17 +49,17 @@ extern const float lbl_806D9EC0,lbl_806D9EC4,lbl_806D9EC8,lbl_806D9ECC,lbl_806D9
 void Sprite_CreateWithParams(C8ParamSprite *,int,int,float,float,float,float,float,float);
 void SetSyncTarget(int);
 void SetupBgSprites(int);
-const char *fn_8023DAA8(int);
+const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int,int);
 
-short *fn_801A0310(AnimSprite *,int);
+short *SpriteAnim_FindParam(AnimSprite *,int);
 void Sprite_SetAnimParam(AnimSprite *,short,short);
 float TaRecord_GetTime_Current(int);
-int fn_80167744(int,float);
+int Time_GetClockDigit(int,float);
 void fn_801A0550(AnimSprite *);
-void fn_8023CD3C(C8Prompt *,float,float);
-void fn_8023CCF8(C8Prompt *,float,float);
-float fn_801D8D3C(int,int);
+void SpritePairOwner_SetFrontPos(C8Prompt *,float,float);
+void SpritePairOwner_SetFrontHandlePos(C8Prompt *,float,float);
+float Course_GetRecordCursorX(int,int);
 void InitRumbleController(int);
 }
 inline C8Input *C8GetInput() { return SINGLETON_INSTANCE(g_pInputState); }

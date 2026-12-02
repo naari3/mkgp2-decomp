@@ -6,64 +6,19 @@
  * objects try to acquire each other as targets, and a type-7 slot either
  * counts down its lock on its own target or locks onto a kart/type-6 slot
  * that comes within its hit radius. */
+#include "game/MathInline.h"
+#include "game/types/ItemObject.h"
+#include "game/types/RaceContextSlot.h"
+
 typedef float Mtx[3][4];
-
-#include "game/types/Vec.h"
-
-typedef struct RaceContextSlot {
-    int type;               /* 0x00 */
-    int id;                 /* 0x04 */
-    int mode;               /* 0x08 */
-    int modeTimer;          /* 0x0C */
-    Mtx mtx;                /* 0x10 */
-    Mtx srcCopy;            /* 0x40 */
-    Mtx *srcMtx;            /* 0x70 */
-    Vec pos;                /* 0x74 */
-    Vec *srcPos;            /* 0x80 */
-    unsigned char pad84[0x90 - 0x84];
-    int target;             /* 0x90 */
-    unsigned char pad94[0x98 - 0x94];
-    int word98;             /* 0x98 */
-    struct RaceContextSlot *targetSlot; /* 0x9C */
-    float targetDist;       /* 0xA0 */
-    float scale;            /* 0xA4 */
-    unsigned char *item;    /* 0xA8 */
-    int owner;              /* 0xAC */
-    int ownerLock;          /* 0xB0 */
-    unsigned int tag;       /* 0xB4 */
-    unsigned int targetTag; /* 0xB8 */
-} RaceContextSlot;
 
 extern unsigned char IsRaceStarted(void);
 extern signed char ItemClass_GetFlagByte1(int itemId);
-#ifdef __MWERKS__
-extern void ItemObject_TryAcquireTarget(RaceContextSlot *self, int selfIndex, int otherIndex,
-                                        RaceContextSlot *other, float range, float radius);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void ItemObject_TryAcquireTarget(RaceContextSlot *, float, float, int, int, RaceContextSlot *);
-static inline void ItemObject_TryAcquireTarget_Reordered(RaceContextSlot *self, int selfIndex, int otherIndex, RaceContextSlot *other, float range, float radius) { ItemObject_TryAcquireTarget(self, range, radius, selfIndex, otherIndex, other); }
-#define ItemObject_TryAcquireTarget ItemObject_TryAcquireTarget_Reordered
-#endif
+extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
+                                       int selfIndex, int otherIndex, RaceContextSlot *other);
 extern void PSMTXIdentity(Mtx *m);
 extern void PSMTXCopy(Mtx *src, Mtx *dst);
 extern void PSMTXTranspose(Mtx *src, Mtx *dst);
-
-static inline float sqrtf(float x)
-{
-    static const double _half = 0.5;
-    static const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = _half * guess * (_three - x * (guess * guess));
-        guess = _half * guess * (_three - x * (guess * guess));
-        guess = _half * guess * (_three - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
 
 static inline unsigned int Slot_IsAlive(RaceContextSlot *slot)
 {
@@ -75,25 +30,25 @@ static inline float Vec_Distance(Vec *a, Vec *b)
     float dy = b->y - a->y;
     float dx = b->x - a->x;
     float dz = b->z - a->z;
-    return sqrtf(dx * dx + dy * dy + dz * dz);
+    return MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
 static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlot *other, float radius)
 {
-    if (self->mode != 3) {
+    if (self->phase != 3) {
         radius *= self->scale;
         if (!(radius < Vec_Distance(&self->pos, &other->pos))) {
             self->target = index;
             self->targetSlot = other;
-            self->targetTag = other->tag;
-            self->mode = 3;
+            self->targetKart = other->ownerKart;
+            self->phase = 3;
             if (self->id == 0xD) {
                 other->modeTimer = 480;
-                other->mode = 1;
+                other->phase = 1;
             }
             if (self->id == 0xE) {
                 other->modeTimer = 0;
-                other->mode = 2;
+                other->phase = 2;
             }
         }
     }
@@ -133,7 +88,7 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
             }
             slot->targetDist = 10000.0f;
             slot->target = -1;
-            slot->word98 = 0;
+            slot->lockCount = 0;
         }
     }
 
@@ -152,21 +107,21 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
                 otherType = other->type;
                 type = slot->type;
                 if (type >= 0 && type <= 3 && otherType == 6) {
-                    ItemObject_TryAcquireTarget(slot, i, j, other, 300.0f, 20.0f);
+                    ItemObject_TryAcquireTarget(slot, 300.0f, 20.0f, i, j, other);
                 }
                 if (otherType >= 0 && otherType <= 3 && type == 6) {
-                    ItemObject_TryAcquireTarget(slot, i, j, other, 260.0f, 24.0f);
+                    ItemObject_TryAcquireTarget(slot, 260.0f, 24.0f, i, j, other);
                 }
                 if (type != 7) {
                     continue;
                 }
-                if (j == slot->owner) {
-                    if (slot->item != 0 && ItemClass_GetFlagByte1(*(int *)(slot->item + 8)) == 1) {
+                if (j == slot->ownerIndex) {
+                    if (slot->item != 0 && ItemClass_GetFlagByte1(slot->item->kind) == 1) {
                         continue;
                     }
                     slot->ownerLock--;
                     if (slot->ownerLock <= 0) {
-                        slot->owner = -1;
+                        slot->ownerIndex = -1;
                     }
                     continue;
                 }
@@ -180,7 +135,7 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
             if (slot->modeTimer > 0) {
                 slot->modeTimer--;
                 if (slot->modeTimer <= 0) {
-                    slot->mode = 0;
+                    slot->phase = 0;
                 }
             }
         }

@@ -11,7 +11,7 @@ struct RenderJoint {
     char pad28[0x10]; float x, y, z;
 };
 struct SparkRender {
-    void *vtable; RenderJoint *root; int count;
+    void *__vt__9clCGameKP; RenderJoint *root; int count;
     clNormal3D *modelA, *modelB;
     RenderJoint *joints[4];
     CourseSpark sparks[5];

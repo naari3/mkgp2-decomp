@@ -28,5 +28,5 @@ void KartFadeInEffect_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &root, &self->offset);
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
 }

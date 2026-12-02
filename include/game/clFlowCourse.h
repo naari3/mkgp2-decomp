@@ -5,7 +5,7 @@
 struct CourseSprite {
     void *vt;
     int layer;
-    int field08;
+    int pad_08;
     float x, y;
     float scaleX, scaleY, rotation, alpha;
     char pad24[0xC];
@@ -39,7 +39,7 @@ struct CourseBanner {
 
 struct CourseBase {
 #ifdef CLFLOWCOURSE_REAL_VTABLE
-    /* The merged course TU (clFlowCourse.cpp) emits the real vtable and RTTI;
+    /* The merged course TU (clFlowCourse.cpp) emits the real __vt__9clCGameKP and RTTI;
      * it renames CourseBase/CourseFlow to clFlowProcess/clFlowCourse. */
     CourseBase();
     virtual ~CourseBase();
@@ -50,24 +50,27 @@ struct CourseBase {
 #endif
 };
 
-struct CourseSlot { CourseSprite *sprite; int field4; };
+struct CourseSlot { CourseSprite *sprite; int state; };  /* same layout as CourseRow */
 struct CourseFlow : CourseBase {
-    unsigned char field04, advance, field06, pad07;
+    unsigned char decided, advance, exiting, pad07;  /* decided: leave to the default next flow */
     int selection, state, timer;
-    float field14, field18;
-    int reverse, field20;
+    float scrollX, timeLeft;
+    int reverse, nextFlow;
     CourseSlot slots[18];
-    CourseSprite *left, *right, *fieldBC, *fieldC0, *fieldC4, *map;
+    CourseSprite *left, *right;
+    CourseSprite *pageHintA, *pageHintB;  /* hidden when only the first page (0..7) is selectable */
+    CourseSprite *cupName;                /* anim param = cup of the selection (selection / 2) */
+    CourseSprite *map;
     short *mapIdA, *mapIdB;
     ResCtrl preview;
-    CourseSprite *field12C, *field130;
+    CourseSprite *leftFrame, *rightFrame;
     CoursePulse *pulse;
     CourseSprite *prevArrow, *nextArrow;
     unsigned char prevArrowShown, nextArrowShown, pad142[2];
     CourseIcon *icons[4];
     CourseBanner *banner;
     int selected;
-    unsigned char field15C, firstHalfOnly;  /* 50cc in game mode 2: only selections 0..7 */
+    unsigned char centerSelected, firstHalfOnly;  /* centerSelected: pin the chosen slot to the centre */  /* 50cc in game mode 2: only selections 0..7 */
 #ifdef CLFLOWCOURSE_REAL_VTABLE
     CourseFlow();
     virtual ~CourseFlow();
@@ -80,7 +83,7 @@ struct CourseFlow : CourseBase {
 #endif
 };
 
-extern "C" int fn_801D161C(int);
+extern "C" int FlowCourse_GetCup(int);
 extern "C" void fn_801D1684(CourseBanner *);
 
 typedef char CourseSpriteSizeCheck[sizeof(void *) != 4 || sizeof(CourseSprite) == 0x30 ? 1 : -1];

@@ -53,7 +53,7 @@ void KartImpactRingItem_Update(ItemObject *self)
         }
         self->scale = lbl_806D60BC * (lbl_806D60C0 * (lbl_806D60C4 * w->u14.f));
         GetSpawnPosition(&self->position, 0.0f, 0.0f, lbl_806D60C8);
-        Vec3_Scale(&self->position, &self->position, w->u14.f);
+        Vec3_Scale(w->u14.f, &self->position, &self->position);
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);
         DbgScene_CopyMatrix3x4Transpose(m34, w->mtx);

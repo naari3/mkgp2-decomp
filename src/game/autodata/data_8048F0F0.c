@@ -5,82 +5,82 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void dtor_80145DB0();
-extern void dtor_80147584();
-extern void fn_80038E28();
-extern void fn_8013EB44();
+extern void __dt__Q210nsMenuUtil10clMenuNodeFv();
+extern void __dt__17clCSPartsYNWindowFv();
+extern void what__Q23std11logic_errorCFv();
+extern void clCSPartsInerface_Start();
 extern void fn_8013EB48();
-extern void fn_8013EB4C();
+extern void clCSPartsInerface_Draw();
 extern void fn_80141A70();
-extern void fn_80141A94();
-extern void fn_80141B08();
+extern void Draw__18clCSPartsMsgWindowFv();
+extern void Update__18clCSPartsMsgWindowFv();
 extern void fn_80143E58();
 extern void fn_80143E80();
-extern void fn_80143EA8();
-extern void fn_80143EDC();
-extern void fn_80144430();
-extern void fn_80144500();
+extern void Update__9clCSPartsFv();
+extern void Draw__9clCSPartsFv();
+extern void Draw__18clCSPartsTARankingFv();
+extern void Update__18clCSPartsTARankingFv();
 extern void fn_801449D4();
 extern void fn_80144ADC();
-extern void fn_80144AF0();
-extern void fn_80145D34();
-extern void fn_80145DA8();
-extern void fn_80145DAC();
-extern void fn_80145E14();
-extern void fn_801460D0();
-extern void fn_801461B0();
-extern void fn_8014640C();
-extern void fn_80146410();
-extern void fn_80146574();
-extern void fn_8014660C();
-extern void fn_80146960();
-extern void fn_80147EE8();
-extern void fn_8014816C();
-extern void fn_80148648();
-extern void fn_801491DC();
-extern void fn_80149420();
-extern void fn_801494A4();
-extern void fn_80149A88();
-extern void fn_80149D58();
-extern void fn_80149D90();
-extern void fn_80149E44();
-extern void fn_8014A890();
-extern void fn_8014A8FC();
+extern void __dt__18clCSPartsTARankingFv();
+extern void __dt__Q210nsMenuUtil12clSpriteNodeFv();
+extern void Draw__Q210nsMenuUtil10clMenuNodeFv();
+extern void clMenuNode_Update();
+extern void Draw__Q210nsMenuUtil12clSpriteNodeFv();
+extern void __dt__Q23std12out_of_rangeFv();
+extern void __dt__20clCSPartsWindowArrowFv();
+extern void clCSPartsYNWindow_DrawExtra();
+extern void clCSPartsYNWindow_IsReady();
+extern void clCSPartsYNWindow_TickCountdown();
+extern void Draw__17clCSPartsYNWindowFv();
+extern void Update__17clCSPartsYNWindowFv();
+extern void Draw__19clCSResultChallengeFv();
+extern void Update__19clCSResultChallengeFv();
+extern void __dt__19clCSResultChallengeFv();
+extern void Delete__19clCSResultChallengeFv();
+extern void Draw__12clCSResultGPFv();
+extern void Update__12clCSResultGPFv();
+extern void __dt__12clCSResultGPFv();
+extern void Delete__12clCSResultGPFv();
+extern void Draw__12clCSResultTAFv();
+extern void Update__12clCSResultTAFv();
+extern void __dt__20clCSPartsAppearGhostFv();
+extern void __dt__12clCSResultTAFv();
 extern void fn_8014AC48();
-extern void fn_8014AD7C();
-extern void fn_8014ADB4();
-extern void fn_8014B118();
-extern void fn_8014C308();
-extern void fn_8014CE74();
+extern void Delete__12clCSResultTAFv();
+extern void Draw__17clCSSceneAccoladeFv();
+extern void Update__17clCSSceneAccoladeFv();
+extern void __dt__17clCSSceneAccoladeFv();
+extern void Destroy__17clCSSceneAccoladeFv();
 extern char lbl_80363CB8[];
 extern char data_8048EEE8_rodata_80363CC8[];
 extern char data_8048EEE8_rodata_80363CD4[];
 extern char data_8048EEE8_data_806CF750[];
-extern char data_8048EEE8_data_806CF758[];
+extern char __RTTI__18clCSPartsTARanking[];
 extern char lbl_806CF760[];
 extern char lbl_806CF768[];
 extern char lbl_806CF770[];
 extern char lbl_806CF778[];
 extern char lbl_806CF780[];
 extern char lbl_806CF788[];
-extern char data_8048EEE8_data_806CF790[];
-extern char data_8048EEE8_data_806CF798[];
+extern char __RTTI__9clCSParts[];
+extern char __RTTI__20clCSPartsWindowArrow[];
 extern char data_8048EEE8_data_806CF7A0[];
-extern char data_8048EEE8_data_806CF7A8[];
+extern char __RTTI__17clCSPartsYNWindow[];
 extern char lbl_806CF7B0[];
 extern char data_8048EEE8_data_806CF7B8[];
-extern char data_8048EEE8_data_806CF7C0[];
+extern char __RTTI__19clCSResultChallenge[];
 extern char lbl_806CF7C8[];
 extern char data_8048EEE8_data_806CF7D0[];
-extern char data_8048EEE8_data_806CF7D8[];
+extern char __RTTI__12clCSResultGP[];
 extern char lbl_806CF7E0[];
 extern char data_8048EEE8_data_806CF7E8[];
-extern char data_8048EEE8_data_806CF7F0[];
+extern char __RTTI__12clCSResultTA[];
 extern char lbl_806CF7F8[];
 extern char data_8048EEE8_data_806CF800[];
-extern char data_8048EEE8_data_806CF808[];
+extern char __RTTI__20clCSPartsAppearGhost[];
 extern char lbl_806CF810[];
-extern char data_8048EEE8_data_806CF820[];
+extern char __RTTI__17clCSSceneAccolade[];
 extern char lbl_806D7E20[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
@@ -92,7 +92,7 @@ void *sdata_806CF750_data_8048F0F0[3] = {
     0
 };
 /* decl: unsigned int */
-void *CSSceneGetTitle_8014ADB4_data_8048F0FC[4] = {
+void *clCSSceneAccolade_data_8048F0FC[4] = {
     (void *)&lbl_806D7E20,
     (void *)&lbl_80363CB8,
     (void *)&data_8048EEE8_rodata_80363CC8,

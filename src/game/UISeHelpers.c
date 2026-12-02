@@ -16,7 +16,7 @@ void fn_801FE1D8(void) {
     SoundMgr_Play(0x16);
 }
 
-void fn_801FE1FC(int time) {
+void UiSE_TimeVoice(int time) {
     if (time == 300) {
         if (isJapanese() == 0) {
             SoundMgr_Play(0x12);
@@ -32,7 +32,7 @@ void fn_801FE1FC(int time) {
     }
 }
 
-void fn_801FE27C(int time) {
+void UiSE_CountdownTick(int time) {
     if (time == 180 || time == 120 || time == 60) {
         SoundMgr_Play(3);
     }
@@ -46,23 +46,23 @@ void fn_801FE2DC(void) {
     SoundMgr_Play(0xB);
 }
 
-void fn_801FE300(void) {
+void UiSE_Decide(void) {
     SoundMgr_Play(8);
 }
 
-void fn_801FE324(void) {
+void UiSE_KeyPress(void) {
     SoundMgr_Play(9);
 }
 
-void fn_801FE348(void) {
+void UiSE_Decide2(void) {
     SoundMgr_Play(8);
 }
 
-void fn_801FE36C(void) {
+void UiSE_CursorMove(void) {
     SoundMgr_Play(6);
 }
 
-void fn_801FE390(void) {
+void UiSE_SelectChange(void) {
     SoundMgr_Play(5);
 }
 

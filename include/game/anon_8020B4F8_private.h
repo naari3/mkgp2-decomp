@@ -7,7 +7,7 @@
 
 #include "game/FlowScene.h"
 
-/* Scene object with a done flag (base vtable lbl_803FE0C8). */
+/* Scene object with a done flag (base __vt__9clCGameKP __vt__16clSceneInterface). */
 #include "game/types/SceneBase.h"
 
 struct FlowMgrInfo {
@@ -17,10 +17,7 @@ struct FlowMgrInfo {
     int mode;
 };
 
-struct PlayerData {
-    char pad000[0x1B8];
-    unsigned char chara;
-};
+#include "game/types/PlayerData.h"
 
 #include "game/types/SyncSlot.h"
 
@@ -38,20 +35,20 @@ SyncSlot *SyncSlot_GetHostSend(void);
 void ClSound_PlayBgmStream(int slot, int id);
 int fn_801932F8(void);
 void clStream_setVolume(int slot, int vol);
-void fn_80202A24(void);
-void fn_80202BCC(void);
-void fn_80202C34(int arg);
-int fn_80202B48(int cur);
-FlowTask *fn_80201A48(int arg);
-void fn_802043B8(FlowSceneList *list, int id);
-int fn_8020A788(FlowFaderI *t);
-void fn_8020A7CC(FlowFaderI *t, int from, int to, short dur);
-FlowMgrInfo *fn_801FE404(void);
-void fn_801FE554(FlowMgrInfo *mgr, PlayerData *pd);
-SceneBase *fn_801FA024(void);
-SceneBase *fn_801F3914(int chara, int arg);
-void fn_8011FAB8(void);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
+void clMnLabelManager_Update(void);
+void clMnLabelManager_Free(void);
+void clMnLabelManager_Load(int arg);
+int clMnLabel_Add(int cur);
+FlowTask *clMnBackTask_Create(int arg);
+void clMnTaskManager_Kill(FlowSceneList *list, int id);
+int TweenI_GetValue(FlowFaderI *t);
+void TweenI_Set(FlowFaderI *t, int from, int to, short dur);
+FlowMgrInfo *clMnSetting_GetInstance(void);
+void clMnCardInfo_CopyName(FlowMgrInfo *mgr, PlayerData *pd);
+SceneBase *clMnCard_Create(void);
+SceneBase *clEzNamCam2_Create(int chara, int arg);
+void SpriteHandle_DrawAllLayersThunk2(void);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 unsigned char Sci2Card_GetByteFlag1224(void);
@@ -96,8 +93,8 @@ struct BattleMenu : SceneBase {
         int mode;
         int id = state;
         if (task == 0) {
-            mode = fn_801FE404()->mode;
-            chara = fn_801FE404()->chara;
+            mode = clMnSetting_GetInstance()->mode;
+            chara = clMnSetting_GetInstance()->chara;
             DebugPrintf(lbl_803C3544, id, mode, chara);
             switch (id) {
             case 0:
@@ -109,12 +106,12 @@ struct BattleMenu : SceneBase {
             case 12:
                 break;
             case 1:
-                task = fn_801FA024();
+                task = clMnCard_Create();
                 break;
             case 7:
-                if (fn_8020A788(fade.p) == 0xFF) {
-                    fn_8020A7CC(fade.p, 0, 0, 1);
-                    task = fn_801F3914(chara, 1);
+                if (TweenI_GetValue(fade.p) == 0xFF) {
+                    TweenI_Set(fade.p, 0, 0, 1);
+                    task = clEzNamCam2_Create(chara, 1);
                 }
                 break;
             default:

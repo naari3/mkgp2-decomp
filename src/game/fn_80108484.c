@@ -29,11 +29,11 @@ extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void Item_ComputeBiasedTargetPos(void *dst, Vec *pos, void *target);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void Item_BounceOffWall(ItemObject *self, Vec *n, int a, int b, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
 extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
 extern void Vec3_OrthoProjectThenScaleByLen(void *dst, Vec *v, Vec *n);
-extern void Vec3_Scale(void *dst, void *src, float k);
+extern void Vec3_Scale(float k, void *dst, void *src);
 extern float Vec3_Magnitude_Wrapper(void *v);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
@@ -163,7 +163,7 @@ void fn_80108484(ItemObject *self, ItemWorkCommon *sub)
     if (self->subStep == 1) {
         if (Item_CheckWallCollision(self, &n, 0)) {
             wall = n;
-            Item_BounceOffWall(self, &wall, 0, 0, 0.2f, 0.0f);
+            Item_BounceOffWall(0.2f, 0.0f, self, &wall, 0, 0);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
         gpos = self->position;
@@ -179,7 +179,7 @@ void fn_80108484(ItemObject *self, ItemWorkCommon *sub)
                 nrm2 = n;
                 vel = self->velocity;
                 Vec3_OrthoProjectThenScaleByLen(&self->velocity, &vel, &nrm2);
-                Vec3_Scale(&self->velocity, &self->velocity, 0.5f);
+                Vec3_Scale(0.5f, &self->velocity, &self->velocity);
                 if (Vec3_Magnitude_Wrapper(&self->velocity) < 1.0f) {
                     GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                     self->subStep = 2;

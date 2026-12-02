@@ -9,76 +9,70 @@
  * Sound_8016730C.cpp and the autodata they read), compiled with
  * -inline deferred: the scene's members are in reverse address order. The
  * page classes are written entirely inside their class bodies, so they have
- * no key function: each page's vtable is emitted when the scene constructor
+ * no key function: each page's __vt__9clCGameKP is emitted when the scene constructor
  * first takes its address, and its inline members right after it, which
  * gives the original's name/vtable/code interleaving one page at a time
  * (docs/notes/rtti_classes.md, "the test-mode scene").
  */
 #include "game/TestMenuPage.h"
+#include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 
 void *operator new(size_t);
 void operator delete(void *) throw();
 
 extern "C" {
-void fn_80121210(void);
-void fn_80252D6C(void);
-void fn_80252D48(void);
-void fn_8013DBF8(void);
-void fn_8013DB9C(void);
+void SpriteHandle_ResetAll(void);
+void clTitleDisp2_Load(void);
+void clTitleDisp2_Unload(void);
+void PreviewModel_InitLists(void);
+void PreviewModel_FreeLists(void);
 void *FUN_8003b120(unsigned long);
 void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
-extern char g_playerData[];
+extern PlayerData g_playerData;
 extern int g_characterId, g_ccClass, g_cupId;
 extern void *lbl_806D10A0;
 void TaRecord_InsertResult(void *, int, int, int, int, float);
-unsigned char fn_801D5C88(void *, int);
+unsigned char PlayerData_AllCupsCleared3rd(void *, int);
 void SetCourseParams(unsigned int, int, int, int);
-void fn_8011F994(int on);
+void SpriteHandle_DrawSingleLayer(int on);
 void fn_801493B0(void *d);
-void fn_8013DA00(void);
-void fn_8011FAB8(void);
+void PreviewModel_RenderAll(void);
+void SpriteHandle_DrawAllLayersThunk2(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(void *, int, unsigned char, int, int);
-void fn_80168A4C(void *, const char *, float, float, ...);
-char *fn_8013C26C(int, int);
-void fn_80120A08(int);
-#ifdef __MWERKS__
-void fn_801698B4(void *, float, float, int, unsigned int);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_801698B4(void *, int, float, float, unsigned int);
-static inline void fn_801698B4_Reordered(void *a0, float a1, float a2, int a3, unsigned int a4) { fn_801698B4(a0, a3, a1, a2, a4); }
-#define fn_801698B4 fn_801698B4_Reordered
-#endif
-void fn_80168EFC(void *, const char *, float, float, ...);
+void Draw2D_TextF1(void *, const char *, float, float, ...);
+char *Chara_GetName(int, int);
+void ReleaseResource(int);
+void Draw2D_Sprite(void *, float, float, int, unsigned int);
+void Draw2D_TextF0(void *, const char *, float, float, ...);
 void GXDrawDone();
-void fn_8013DB2C();
+void PreviewModel_ClearLists();
 void *ItemRes_LookupByKey_Thunk(int);
 unsigned int Item_GetDescriptorField8(unsigned int);
 unsigned int Item_GetDescriptorFieldC(unsigned int);
-float *fn_8013BEC8(int);
-int fn_8013BF70(int, int);
+float *ItemClass_GetColor(int);
+int Cup_GetModelResource(int, int);
 int Item_GetDescriptorField0(int, int);
-char *fn_8023DAA8(int);
-char *fn_8023D938(int, int);
-void fn_8016918C(void *, int, float, float, float, float, float, float, float, float, int);
-void fn_80169468(void *, int, float, float, float, float, float, float, int);
-void fn_801685A4(void *, const char *, float, float, float, float, float, float, ...);
-void fn_801681E8(void *, const char *, float, float, float, float, ...);
-void fn_80168B90(void *, const char *, float, float, float, float, float, float, ...);
+char *Item_GetLocalizedName(int);
+char *Item_GetLocalizedVariantText(int, int);
+void Draw2D_SpriteScaledRGBA(void *, float, float, float, float, float, float, float, float, int, int);
+void Draw2D_SpriteRGBA(void *, float, float, float, float, float, float, int, int);
+void Draw2D_TextF1RGBA(void *, const char *, float, float, float, float, float, float, ...);
+void Draw2D_TextF1ScaledRGBA(void *, const char *, float, float, float, float, ...);
+void Draw2D_TextF0RGBA(void *, const char *, float, float, float, float, float, float, ...);
 extern const float lbl_806D8918;
 }
 struct ParamModel;
 extern "C" {
-void fn_8013D738(ParamModel *, float, float);
-void fn_8013D660(ParamModel *, float, float);
-void fn_8013D634(ParamModel *, float, float, float);
-void fn_8013D59C(ParamModel *, float, float, float);
-void fn_8013D608(ParamModel *, float, float, float);
-void fn_8013D4B0(ParamModel *, float);
-void fn_8013DAC8(ParamModel *, int);
+void clCSModel_SetScreenScale(ParamModel *, float, float);
+void clCSModel_SetScreenPos(ParamModel *, float, float);
+void clCSModel_SetPos(ParamModel *, float, float, float);
+void clCSModel_SetRotation(ParamModel *, float, float, float);
+void clCSModel_SetScale(ParamModel *, float, float, float);
+void clCSModel_SetAlpha(ParamModel *, float);
+void PreviewModel_Queue(ParamModel *, int);
 }
 
 /* The shared 255-float table that starts many units' .rodata; nothing reads
@@ -104,14 +98,14 @@ struct clYTaskInterface {
     virtual void Update() = 0;
     virtual void Draw() = 0;
     int id;
-    int field08;
+    int wait;
     int done;
-    clYTaskInterface() { id = 0; field08 = 0; done = 0; }
+    clYTaskInterface() { id = 0; wait = 0; done = 0; }
 
     /* Counts the start delay down; true once the task is idle. */
     bool Tick() {
-        if (field08 > 0) {
-            field08--;
+        if (wait > 0) {
+            wait--;
             return 0;
         }
         if (done == 1) {
@@ -120,7 +114,7 @@ struct clYTaskInterface {
         return done <= 0;
     }
     bool IsIdle() {
-        if (field08 > 0) {
+        if (wait > 0) {
             return 0;
         }
         return done <= 0;
@@ -145,13 +139,13 @@ struct clCSPartsInerface {
     virtual void Animate() {}
     virtual void Draw() {}
 };
-struct clCSPartsTitle : clCTaskInterface { char bytes[0x78 - 0x10]; clCSPartsTitle(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
-struct clCSPartsRanking : clCTaskInterface { char bytes[0x7c - 0x10]; clCSPartsRanking(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
+struct clCSResultGP : clCTaskInterface { char bytes[0x78 - 0x10]; clCSResultGP(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
+struct clCSResultTA : clCTaskInterface { char bytes[0x7c - 0x10]; clCSResultTA(int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
 struct clCSPartsKart : clCTaskInterface { char bytes[0xa0 - 0x10]; clCSPartsKart(int, int, int, int); virtual void Finish(); virtual void Update(); virtual void Draw(); };
-struct clCSPartsPedal : clCSPartsInerface { char bytes[0x44 - 0x18]; clCSPartsPedal(); };
-struct clCSPartsHandle : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPartsHandle(int); };
-struct clCSPartsPageChange : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsPageChange(); };
-struct clCSPartsModelD : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsModelD(int, int, int); };
+struct clCSPartsChallenge : clCSPartsInerface { char bytes[0x44 - 0x18]; clCSPartsChallenge(); };
+struct clCSPartsYNWindow : clCSPartsInerface { char bytes[0x84 - 0x18]; clCSPartsYNWindow(int); };
+struct clCSPartsMsgWindow : clCSPartsInerface { char bytes[0x48 - 0x18]; clCSPartsMsgWindow(); };
+struct clCSPartsTARanking : clCSPartsInerface { char bytes[0xd0 - 0x18]; clCSPartsTARanking(int, int, int); };
 
 struct ParamModel {
     virtual ~ParamModel();
@@ -169,14 +163,14 @@ struct ParamEntry {
     int f;
     float g;
 };
-extern "C" ParamEntry *fn_8013BE98(int);
+extern "C" ParamEntry *Item_GetDisplayXform(int);
 
 struct TitlePreview {
     virtual ~TitlePreview();
     virtual void Update();
     virtual void Draw();
 };
-extern "C" TitlePreview *fn_80252D90(void *);
+extern "C" TitlePreview *clTitleDisp2_Create(void *);
 
 /* Sprite/sound id viewer (scene 3). */
 class clCSPartsSpriteTest : public clCTaskInterface {
@@ -185,9 +179,9 @@ public:
     void *text;
     int soundId;
     int repeat;
-    clCSPartsSpriteTest() { quit = 0; text = 0; soundId = 0x32e; repeat = 0; fn_80121210(); }
+    clCSPartsSpriteTest() { quit = 0; text = 0; soundId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
-    virtual ~clCSPartsSpriteTest() { fn_80121210(); }
+    virtual ~clCSPartsSpriteTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
         if (quit == 1) { done = 1; return; }
         if (InputMgr_GetPlayer(GetInputManager(), 0)->StickRight() > 0.7f) {
@@ -210,9 +204,9 @@ public:
         soundId += step;
         if (soundId <= -1) soundId = 0x2aff;
         if (soundId >= 0x2b00) soundId = 0;
-        if (old != soundId) fn_80120A08(old);
-        fn_801698B4(text, 320.0f, 240.0f, soundId, 0);
-        fn_80168EFC(text, "\203X\203v\203\211\203C\203gID %04d", 20.0f, 20.0f, soundId);
+        if (old != soundId) ReleaseResource(old);
+        Draw2D_Sprite(text, 320.0f, 240.0f, soundId, 0);
+        Draw2D_TextF0(text, "\203X\203v\203\211\203C\203gID %04d", 20.0f, 20.0f, soundId);
     }
     virtual void Draw() {}
 };
@@ -229,11 +223,11 @@ public:
     TitlePreview *preview;
     clCSPartsTitleTest() {
         text = 0; cursor = 0; repeat = 0; character = 0; title = 0; variant = 0; preview = 0;
-        fn_80121210();
-        fn_80252D6C();
+        SpriteHandle_ResetAll();
+        clTitleDisp2_Load();
     }
     virtual void Finish() { delete this; }
-    virtual ~clCSPartsTitleTest() { fn_80252D48(); fn_80121210(); }
+    virtual ~clCSPartsTitleTest() { clTitleDisp2_Unload(); SpriteHandle_ResetAll(); }
     virtual void Update() {
         if (InputMgr_GetPlayer(GetInputManager(), 0)->StickRight() > 0.7f) {
             if (repeat < 0) repeat = 0;
@@ -273,15 +267,15 @@ public:
                 break;
             }
         }
-        fn_80168A4C(text, "\201\204", 20.0f, 24.0f * cursor + 140.0f);
-        fn_80168A4C(text, "\202b\202g\202`\202q\202` \201F %s", 40.0f, 140.0f, fn_8013C26C(character, -1));
-        fn_80168A4C(text, "\202s\202h\202s\202k\202d \201F %d", 40.0f, 164.0f, title);
-        fn_80168A4C(text, "\202o\202`\202q\202`\202l \201F %d", 40.0f, 188.0f, variant);
+        Draw2D_TextF1(text, "\201\204", 20.0f, 24.0f * cursor + 140.0f);
+        Draw2D_TextF1(text, "\202b\202g\202`\202q\202` \201F %s", 40.0f, 140.0f, Chara_GetName(character, -1));
+        Draw2D_TextF1(text, "\202s\202h\202s\202k\202d \201F %d", 40.0f, 164.0f, title);
+        Draw2D_TextF1(text, "\202o\202`\202q\202`\202l \201F %d", 40.0f, 188.0f, variant);
         void *db;
         if ((db = lbl_806D10A0) == 0) db = 0;
         if (db) {
             char *name = get_title_name(db, title, variant, character, 0);
-            fn_80168A4C(text, "\217\314\215\206\201u %s \201v", 40.0f, 236.0f, name);
+            Draw2D_TextF1(text, "\217\314\215\206\201u %s \201v", 40.0f, 236.0f, name);
         }
         if (changed) {
             if (preview) {
@@ -290,10 +284,10 @@ public:
             }
         }
         if (!preview) {
-            g_playerData[0x1b8] = character;
-            g_playerData[0x19b] = title;
-            g_playerData[0x19c] = variant;
-            preview = fn_80252D90(text);
+            g_playerData.variant = character;
+            g_playerData.title = title;
+            g_playerData.titleParam = variant;
+            preview = clTitleDisp2_Create(text);
             if (!preview) return;
         }
         preview->Update();
@@ -318,15 +312,15 @@ public:
     int editRepeat;
     ParamEntry *table;
     clCSPartsGetItemTest() {
-        fn_8013DBF8();
+        PreviewModel_InitLists();
         quit = 0; text = 0; item = 1; model = 0;
         table = (ParamEntry *)FUN_8003b120(0x1e4c);
         cursor = 0; editRepeat = 0;
-        for (int i = 0; i < 277; i++) table[i] = *fn_8013BE98(i);
+        for (int i = 0; i < 277; i++) table[i] = *Item_GetDisplayXform(i);
     }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsGetItemTest() {
-        fn_8013DB9C();
+        PreviewModel_FreeLists();
         if (model) {
             delete model;
         }
@@ -341,7 +335,7 @@ public:
     virtual void Update() {
         ParamValues *p;
         int next;
-        int field8;
+        int tier;
         int fieldC;
         int icon8;
         int iconC;
@@ -372,7 +366,7 @@ public:
         else if (repeat == -1) next = item - 1;
         if (next != item) {
             GXDrawDone();
-            fn_8013DB2C();
+            PreviewModel_ClearLists();
             if (model) { delete model; model = 0; }
             if (next >= 0x115) item = 1;
             else if (next <= 0) item = 0x114;
@@ -411,47 +405,47 @@ public:
         if (p->v[5] >= 360.0f) p->v[5] -= 360.0f;
         if (!model) {
             model = new ParamModel(ItemRes_LookupByKey_Thunk(item), 1);
-            fn_8013D738(model, 0.0f, 1.0f);
+            clCSModel_SetScreenScale(model, 0.0f, 1.0f);
         }
         if (model) {
-            fn_8013D660(model, 114.0f, 358.0f);
-            fn_8013D634(model, 0.02f * p->v[0], 0.02f * p->v[1], 0.02f * p->v[2]);
-            fn_8013D59C(model, 0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
+            clCSModel_SetScreenPos(model, 114.0f, 358.0f);
+            clCSModel_SetPos(model, 0.02f * p->v[0], 0.02f * p->v[1], 0.02f * p->v[2]);
+            clCSModel_SetRotation(model, 0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
             float scale = 0.02f * p->v[6];
-            fn_8013D608(model, scale, scale, scale);
-            fn_80168A4C(text, ">", 70.0f, 24.0f * (cursor + 1) + 50.0f);
-            fn_80168A4C(text, "\203A\203C\203e\203\200\202m\202n %03d", 100.0f, 50.0f, item);
-            fn_80168A4C(text, "\202s\202w\201F%f", 100.0f, 74.0f, p->v[0]);
-            fn_80168A4C(text, "\202s\202x\201F%f", 100.0f, 98.0f, p->v[1]);
-            fn_80168A4C(text, "\202s\202y\201F%f", 100.0f, 122.0f, p->v[2]);
-            fn_80168A4C(text, "\202q\202w\201F%f", 100.0f, 146.0f, p->v[3]);
-            fn_80168A4C(text, "\202q\202x\201F%f", 100.0f, 170.0f, p->v[4]);
-            fn_80168A4C(text, "\202q\202y\201F%f", 100.0f, 194.0f, p->v[5]);
-            fn_80168A4C(text, "\202r\201@\201F%f", 100.0f, 218.0f, p->v[6]);
-            field8 = Item_GetDescriptorField8(item);
+            clCSModel_SetScale(model, scale, scale, scale);
+            Draw2D_TextF1(text, ">", 70.0f, 24.0f * (cursor + 1) + 50.0f);
+            Draw2D_TextF1(text, "\203A\203C\203e\203\200\202m\202n %03d", 100.0f, 50.0f, item);
+            Draw2D_TextF1(text, "\202s\202w\201F%f", 100.0f, 74.0f, p->v[0]);
+            Draw2D_TextF1(text, "\202s\202x\201F%f", 100.0f, 98.0f, p->v[1]);
+            Draw2D_TextF1(text, "\202s\202y\201F%f", 100.0f, 122.0f, p->v[2]);
+            Draw2D_TextF1(text, "\202q\202w\201F%f", 100.0f, 146.0f, p->v[3]);
+            Draw2D_TextF1(text, "\202q\202x\201F%f", 100.0f, 170.0f, p->v[4]);
+            Draw2D_TextF1(text, "\202q\202y\201F%f", 100.0f, 194.0f, p->v[5]);
+            Draw2D_TextF1(text, "\202r\201@\201F%f", 100.0f, 218.0f, p->v[6]);
+            tier = Item_GetDescriptorField8(item);
             fieldC = Item_GetDescriptorFieldC(item);
-            if (field8 < 0) icon8 = -1;
-            else icon8 = field8 + 0x503;
+            if (tier < 0) icon8 = -1;
+            else icon8 = tier + 0x503;
             iconC = fieldC < 0 ? -1 : fieldC + 0x4f3;
-            params = fn_8013BEC8(field8);
-            fn_8016918C(text, 0x8c7, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            fn_80169468(text, 0x8c9, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            int icon = fn_8013BF70(g_cupId, 0);
-            fn_80169468((char *)text + 1, icon, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            fn_80169468(text, icon8, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            fn_80169468(text, iconC, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
+            params = ItemClass_GetColor(tier);
+            Draw2D_SpriteScaledRGBA(text, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
+            Draw2D_SpriteRGBA(text, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);
+            int icon = Cup_GetModelResource(g_cupId, 0);
+            Draw2D_SpriteRGBA((char *)text + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
+            Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon8, 0);
+            Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, iconC, 0);
             icon = Item_GetDescriptorField0(item, 0);
-            fn_80169468(text, icon, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0);
-            fn_801685A4(text, "\220V\202\265\202\242\203A\203C\203e\203\200\202\360\212l\223\276\202\265\202\334\202\265\202\275\201I\201I", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_SpriteRGBA(text, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
+            Draw2D_TextF1RGBA(text, "\220V\202\265\202\242\203A\203C\203e\203\200\202\360\212l\223\276\202\265\202\334\202\265\202\275\201I\201I", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             if (params) {
-                char *name = fn_8023DAA8(item);
-                fn_801681E8(text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);
+                char *name = Item_GetLocalizedName(item);
+                Draw2D_TextF1ScaledRGBA(text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);
             }
-            fn_80168B90(text, fn_8023D938(item, 0), 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            fn_80168B90(text, fn_8023D938(item, 1), 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            fn_80168B90(text, fn_8023D938(item, 2), 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            fn_8013D4B0(model, 1.0f);
-            fn_8013DAC8(model, 0);
+            Draw2D_TextF0RGBA(text, Item_GetLocalizedVariantText(item, 0), 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_TextF0RGBA(text, Item_GetLocalizedVariantText(item, 1), 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_TextF0RGBA(text, Item_GetLocalizedVariantText(item, 2), 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            clCSModel_SetAlpha(model, 1.0f);
+            PreviewModel_Queue(model, 0);
         }
     }
     virtual void Draw() {}
@@ -465,9 +459,9 @@ public:
     int titleId;
     int variant;
     int repeat;
-    clCSPartsRankTest() { quit = 0; text = 0; titleId = 0; variant = 0; repeat = 0; fn_80121210(); }
+    clCSPartsRankTest() { quit = 0; text = 0; titleId = 0; variant = 0; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
-    virtual ~clCSPartsRankTest() { fn_80121210(); }
+    virtual ~clCSPartsRankTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
         void *db;
 
@@ -518,7 +512,7 @@ public:
             db = 0;
         }
         if (db) {
-            fn_80168A4C(text, get_title_name(db, titleId, variant, 0, 0), 20.0f, 20.0f);
+            Draw2D_TextF1(text, get_title_name(db, titleId, variant, 0, 0), 20.0f, 20.0f);
         }
     }
     virtual void Draw() {}
@@ -532,11 +526,11 @@ public:
     clCSPartsTest(int t) {
         type = t; model = 0;
         switch (t) {
-        case 0: model = new clCSPartsPedal; break;
-        case 1: model = new clCSPartsHandle(0); break;
-        case 2: model = new clCSPartsPageChange; break;
+        case 0: model = new clCSPartsChallenge; break;
+        case 1: model = new clCSPartsYNWindow(0); break;
+        case 2: model = new clCSPartsMsgWindow; break;
         case 3:
-            model = new clCSPartsModelD(1, 0, 0);
+            model = new clCSPartsTARanking(1, 0, 0);
             model->Start();
             break;
         }
@@ -574,7 +568,7 @@ public:
     virtual void Draw();
 };
 
-extern "C" clCSSceneTest *fn_80165C04(unsigned int id, unsigned int value) {
+extern "C" clCSSceneTest *clCSSceneTest_Create(unsigned int id, unsigned int value) {
     return new clCSSceneTest(id, value);
 }
 
@@ -583,26 +577,26 @@ void clCSSceneTest::Release() {
 }
 
 clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
-    fn_80121210();
+    SpriteHandle_ResetAll();
     active = 0;
     panel = 0;
     kind = id;
     switch (kind) {
     case 0:
-        panel = new clCSPartsTitle(0, 0);
+        panel = new clCSResultGP(0, 0);
         break;
     case 1:
-        TaRecord_InsertResult(g_playerData, 0, 0, 0, g_characterId, lbl_806D8918);
-        panel = new clCSPartsRanking(0, 0);
+        TaRecord_InsertResult(&g_playerData, 0, 0, 0, g_characterId, lbl_806D8918);
+        panel = new clCSResultTA(0, 0);
         break;
     case 2:
         if (!value) panel = new clCSPartsKart(0, 0, 1, 0);
         else {
-            int count = fn_801D5C88(g_playerData, g_ccClass) == 1 ? 10 : 5;
+            int count = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1 ? 10 : 5;
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 8; j++) {
-                    if ((unsigned int)j < value) g_playerData[0x1ba + i * 8 + j] = count;
-                    else g_playerData[0x1ba + i * 8 + j] = 1;
+                    if ((unsigned int)j < value) g_playerData.cupRank[i][j] = count;
+                    else g_playerData.cupRank[i][j] = 1;
                 }
             }
         }
@@ -618,7 +612,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
     case 8: panel = new clCSPartsTest(1); break;
     case 9: panel = new clCSPartsTest(2); break;
     case 10: panel = new clCSPartsTest(3); break;
-    case 11: panel = new clCSPartsRanking(0, 0); break;
+    case 11: panel = new clCSResultTA(0, 0); break;
     default:
         done = 1;
         return;
@@ -626,7 +620,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
 }
 
 clCSSceneTest::~clCSSceneTest() {
-    fn_80121210();
+    SpriteHandle_ResetAll();
     if (panel) {
         panel->Finish();
     }
@@ -636,12 +630,12 @@ void clCSSceneTest::Update() {
     if (done != 0) return;
     if (active == 0) active = 1;
     if (kind == 11) {
-        if (panel == 0) panel = new clCSPartsRanking(0, 0);
+        if (panel == 0) panel = new clCSResultTA(0, 0);
         if (panel == 0) return;
         if (panel->done >= 2) {
             panel->Finish();
             panel = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             return;
         }
         if (panel->IsIdle()) panel->Update();
@@ -665,24 +659,24 @@ void clCSSceneTest::Draw() {
     case 0:
         if (panel->Tick()) {
             panel->Draw();
-            fn_8011F994(0);
+            SpriteHandle_DrawSingleLayer(0);
             fn_801493B0(panel);
-            fn_8011F994(1);
+            SpriteHandle_DrawSingleLayer(1);
         }
         break;
     case 2:
         if (panel->Tick()) {
             panel->Draw();
-            fn_8011F994(0);
-            fn_8011F994(1);
+            SpriteHandle_DrawSingleLayer(0);
+            SpriteHandle_DrawSingleLayer(1);
         }
         break;
     case 5:
         if (panel->Tick()) {
             panel->Draw();
-            fn_8011F994(0);
-            fn_8013DA00();
-            fn_8011F994(1);
+            SpriteHandle_DrawSingleLayer(0);
+            PreviewModel_RenderAll();
+            SpriteHandle_DrawSingleLayer(1);
         }
         break;
     case 11:
@@ -696,6 +690,6 @@ void clCSSceneTest::Draw() {
         }
         break;
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
     HSD_StateInvalidate(-1);
 }

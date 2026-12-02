@@ -209,15 +209,15 @@ float HSD_CObjGetFar(void *cobj);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, Vec3c *pos);
 void CObj_ProjectPoint(void *cobj, float *x, float *y, float *w, float *z, float fx, float fy, float fz);
-void clNormal3D_SetScale(clNormal3D *m, int anim, float t, float a, float b, float c);
+void clNormal3D_SetScale(clNormal3D *m, float t, int anim, float a, float b, float c);
 void clDrawMan_AddSorted_DepthRange(void *man, void (*fn)(TireSprite *), TireSprite *obj, float x, float y, float z, float bias);
 unsigned char IsRaceStarted(void);
 const float *KartDriver_GetKartRootMtx(KartRender *k);
 void PreloadResource(int id);
 PathEntry *PathManager_GetEntrySubStruct(void *path, int idx);
 int GetDisplayBufferIndex(KartRender *k);
-unsigned char fn_80231644(int *b, int *a, int *c, int slot, int course);
-int fn_80231BD4(int kind, int course, int z);
+unsigned char FaceEffect_GetSlotRes(int *b, int *a, int *c, int slot, int course);
+int FaceEffect_GetNameRes(int kind, int course, int z);
 }
 
 extern const unsigned int EnemyFace_rodata_803DA278[258];

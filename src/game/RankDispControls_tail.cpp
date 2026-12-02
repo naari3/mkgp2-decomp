@@ -6,18 +6,18 @@ extern int g_countdownPhase;
 extern const float lbl_806DBF58[2];
 extern const float lbl_806DBF60,lbl_806DBF64,lbl_806DBF68,lbl_806DBF6C,lbl_806DBF70,lbl_806DBF74,lbl_806DBF78;
 #include "game/types/tween_set_order.h"
-void fn_8020A734(FlowFaderF *,int,float,float);
-float fn_8020A6CC(FlowFaderF *);
-int fn_8020A788(FlowFaderI *);
-void fn_8020A7CC(FlowFaderI *,int,int,int);
-void fn_80120A08(int);
+void Tween_Set(FlowFaderF *,int,float,float);
+float Tween_GetValue(FlowFaderF *);
+int TweenI_GetValue(FlowFaderI *);
+void TweenI_Set(FlowFaderI *,int,int,int);
+void ReleaseResource(int);
 void SpriteHandle_SetActiveFlag(int,int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_SetCornerAlpha(int,unsigned char);
 void SpriteLayer_SetResource(int,int);
-void fn_8011F804(int,float,float);
-void fn_8011F744(int,float,float);
-void fn_8011F7AC(int,float);
+void SpriteHandle_SetPos(int,float,float);
+void SpriteHandle_SetScale(int,float,float);
+void SpriteHandle_SetRot(int,float);
 
 extern const float lbl_806DBF7C;
 void PreloadResource(int);
@@ -61,7 +61,7 @@ clRnkDisp::clRnkDisp(int layer_)
 clRnkDisp::~clRnkDisp() {
     for (int i = 0; i < 2; ++i) SpriteHandle_Destroy(sprites[i]);
 }
-extern "C" clRnkDisp *fn_802499F4(int layer) {
+extern "C" clRnkDisp *clRnkDisp_Create(int layer) {
     return new clRnkDisp(layer);
 }
 void clRnkDisp::SetPosition(int newPosition) {
@@ -73,7 +73,7 @@ void clRnkDisp::SetPosition(int newPosition) {
         p = 0;
     }
     if (position != p) {
-        fn_8020A734(scale.p, 4, lbl_806DBF64, lbl_806DBF68);
+        Tween_Set(scale.p, 4, lbl_806DBF64, lbl_806DBF68);
     }
     position = p;
 }
@@ -81,33 +81,33 @@ void clRnkDisp::Update() {
     switch(state) {
     case -1: if(g_countdownPhase<4) state=0; return;
     case 0:
-        offset=fn_8020A6CC(fade.p);
+        offset=Tween_GetValue(fade.p);
         fade.p->Step();
         if(fade.p->Done()) { offset=lbl_806DBF60; state=1; }
         break;
     case 1:
-        if(g_countdownPhase<=2) { fn_8020A734(scale.p,4,lbl_806DBF64,lbl_806DBF68); state=2; }
+        if(g_countdownPhase<=2) { Tween_Set(scale.p,4,lbl_806DBF64,lbl_806DBF68); state=2; }
         break;
     case 2:
-        if(scale.p->Done() && lbl_806DBF64==fn_8020A6CC(scale.p)) state=3;
+        if(scale.p->Done() && lbl_806DBF64==Tween_GetValue(scale.p)) state=3;
         break;
     case 7:
-        if(--countdown==0) { state=3; fn_8020A7CC(alpha.p,0,255,2); }
+        if(--countdown==0) { state=3; TweenI_Set(alpha.p,0,255,2); }
         break;
     case 4:
         if(scale.p->Done()) {
             state=5;
-            fn_8020A734(scale.p,15,lbl_806DBF6C,lbl_806DBF70);
-            fn_8020A734(rotation.p,1,lbl_806DBF60,lbl_806DBF60);
+            Tween_Set(scale.p,15,lbl_806DBF6C,lbl_806DBF70);
+            Tween_Set(rotation.p,1,lbl_806DBF60,lbl_806DBF60);
         }
         break;
     case 5:
-        if(scale.p->Done()) { state=6; fn_8020A734(fade.p,5,lbl_806DBF70,lbl_806DBF74); }
+        if(scale.p->Done()) { state=6; Tween_Set(fade.p,5,lbl_806DBF70,lbl_806DBF74); }
         break;
     case 6:
         if(scale.p->Done()) {
             state=8;
-            fn_80120A08(0xB23);
+            ReleaseResource(0xB23);
             for(int i=0;i<2;i++) { SpriteHandle_SetActiveFlag(sprites[i],0); SpriteHandle_RecomputeCull(sprites[i]); }
             return;
         }
@@ -120,39 +120,39 @@ void clRnkDisp::Update() {
         id--;
         if(id<=0) {
             id=0; state=4;
-            fn_8020A734(scale.p,15,lbl_806DBF64,lbl_806DBF6C);
-            fn_8020A734(rotation.p,15,lbl_806DBF60,lbl_806DBF78);
+            Tween_Set(scale.p,15,lbl_806DBF64,lbl_806DBF6C);
+            Tween_Set(rotation.p,15,lbl_806DBF60,lbl_806DBF78);
         }
     }
     int resource;
     int active=0;
     resource=position+0xB23;
     if(resource) {
-        SpriteHandle_SetCornerAlpha(sprites[1],(unsigned char)fn_8020A788(alpha.p));
+        SpriteHandle_SetCornerAlpha(sprites[1],(unsigned char)TweenI_GetValue(alpha.p));
         float x=lbl_806DBF58[0]-offset;
         float y=lbl_806DBF58[1];
         active=1;
-        float rotationValue=fn_8020A6CC(rotation.p);
-        float scaleValue=fn_8020A6CC(scale.p);
+        float rotationValue=Tween_GetValue(rotation.p);
+        float scaleValue=Tween_GetValue(scale.p);
         for(int i=0;i<2;i++) {
             SpriteLayer_SetResource(sprites[i],resource);
-            fn_8011F804(sprites[i],x,y);
-            fn_8011F744(sprites[i],scaleValue,scaleValue);
-            fn_8011F7AC(sprites[i],rotationValue);
+            SpriteHandle_SetPos(sprites[i],x,y);
+            SpriteHandle_SetScale(sprites[i],scaleValue,scaleValue);
+            SpriteHandle_SetRot(sprites[i],rotationValue);
         }
     }
     for(int i=0;i<2;i++) { SpriteHandle_SetActiveFlag(sprites[i],active); SpriteHandle_RecomputeCull(sprites[i]); }
     scale.p->Step(); rotation.p->Step();
     if(scale.p->Done()) {
-        float value=fn_8020A6CC(scale.p);
-        if(lbl_806DBF68==value) fn_8020A734(scale.p,4,lbl_806DBF68,lbl_806DBF64);
-        else if(lbl_806DBF64==value) fn_8020A734(scale.p,1,lbl_806DBF64,lbl_806DBF64);
+        float value=Tween_GetValue(scale.p);
+        if(lbl_806DBF68==value) Tween_Set(scale.p,4,lbl_806DBF68,lbl_806DBF64);
+        else if(lbl_806DBF64==value) Tween_Set(scale.p,1,lbl_806DBF64,lbl_806DBF64);
     }
     alpha.p->Step();
     if(alpha.p->Done()) {
-        unsigned char value=(unsigned char)fn_8020A788(alpha.p);
-        if(value==255) fn_8020A7CC(alpha.p,255,0,2);
-        else if(value==0) fn_8020A7CC(alpha.p,0,0,1);
+        unsigned char value=(unsigned char)TweenI_GetValue(alpha.p);
+        if(value==255) TweenI_Set(alpha.p,255,0,2);
+        else if(value==0) TweenI_Set(alpha.p,0,0,1);
     }
 }
 

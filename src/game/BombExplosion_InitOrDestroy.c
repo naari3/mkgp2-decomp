@@ -5,7 +5,7 @@ extern const float lbl_806D63AC; /* 0.3 */
 
 #include "game/types/BombWork.h"
 
-extern void fn_800AF4F8(unsigned char *self);
+extern void DrawEffect_NoopUpdate(unsigned char *self);
 extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
@@ -19,7 +19,7 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
         self->released = 0;
         self->kind = 0x53;
         self->sprite.cls = 0x9B;
-        work->fx[0] = DrawEffect_SpawnDirect(fn_800AF4F8);
+        work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         if (work->fx[0] != 0) {
             VfxSlot_BindResource(SLOT(work->fx[0]), 0x4F);
             VfxSlot_SetMatrixSourceEnabled(SLOT(work->fx[0]), 1);
@@ -28,7 +28,7 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
             work->fx[0][0x28] = 0;
         }
         for (i = 1; i < 4; i++) {
-            work->fx[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            work->fx[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->fx[i] != 0) {
                 VfxSlot_BindResource(SLOT(work->fx[i]), 0x8A);
                 VfxSlot_SetMatrixSourceEnabled(SLOT(work->fx[i]), 1);

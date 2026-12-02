@@ -8,22 +8,22 @@ clResultInterface::clResultInterface() : state(-1),child(0) {
         InputState *in=GetInput();
         in->enabled=1; in->held=0; in->edge=0;
     }
-    fn_801DAEC0();
-    fn_801DAEC0()->SetActive(1);
-    fn_801DAEC0()->SetOther(1);
-    fn_8021A354();
+    PcbLink_GetInstance();
+    PcbLink_GetInstance()->SetActive(1);
+    PcbLink_GetInstance()->SetOther(1);
+    FlashFx_GetInstance();
     ItemDisplay_GetOrCreate();
     lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);
 }
 clResultInterface::~clResultInterface() {
-    if(lbl_806D1A88) { fn_80232550(lbl_806D1A88,1); lbl_806D1A88=0; }
-    fn_8011F86C(); fn_801DAEC0()->SetOther(0);
-    fn_801DAE54(); fn_8021A2B4(); ItemDisplay_Destroy();
+    if(lbl_806D1A88) { clTimerDisp_dtor(lbl_806D1A88,1); lbl_806D1A88=0; }
+    fn_8011F86C(); PcbLink_GetInstance()->SetOther(0);
+    PcbLink_Destroy(); FlashFx_Destroy(); ItemDisplay_Destroy();
 }
 void clResultInterface::Update() {
     if(GetInput()) { InputState *in=g_pInputState; CGameCoin_ProcessInput(SINGLETON_INSTANCE(in)); }
     if(!this->done) {
-        fn_8021A1C4(lbl_806D1A60);
+        FlashFx_Update(g_flashFx);
         ItemDisplay_Update(ItemDisplay_GetOrCreate());
         if(!this->child) {
             if(this->state == -1) this->done=1;
@@ -33,22 +33,22 @@ void clResultInterface::Update() {
             if(!((SceneBase *)this->child)->done) ((SceneBase *)this->child)->Update();
             else this->Leave(this->state);
         }
-        if(fn_801FD924(&static_cast<ResultListOwner &>(*this))) {
+        if(FlowSceneHost_HasEjectTask(&static_cast<ResultListOwner &>(*this))) {
             if(this->child) this->Leave(this->state);
             this->state=7;
         }
-        fn_801FD830(&static_cast<ResultListOwner &>(*this));
-        fn_801DABFC(fn_801DAEC0());
+        FlowSceneHost_UpdateScenes(&static_cast<ResultListOwner &>(*this));
+        StatusOutput_Update(PcbLink_GetInstance());
     }
 }
 void clResultInterface::Draw() {
     if (!this->done) {
-        fn_8021A17C(lbl_806D1A60);
+        FlashFx_Draw(g_flashFx);
         if (this->child && !((SceneBase *)this->child)->done) ((SceneBase *)this->child)->Draw();
-        fn_8020AC34(ItemDisplay_GetOrCreate());
+        ItemDisplay_Draw(ItemDisplay_GetOrCreate());
         ItemMsgWnd *msg=lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);
-        fn_802321F8(msg);
-        fn_801FD800(&static_cast<ResultListOwner &>(*this));
-        for(int i=0;i<=7;++i) { fn_8011F994(i); fn_8013D940(i); }
+        clTimerDisp_Draw(msg);
+        clMnCardT0Interface_DrawOwner(&static_cast<ResultListOwner &>(*this));
+        for(int i=0;i<=7;++i) { SpriteHandle_DrawSingleLayer(i); PreviewModel_RenderLayer(i); }
     }
 }

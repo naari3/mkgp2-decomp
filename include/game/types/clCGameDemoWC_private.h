@@ -8,8 +8,8 @@
  * with its tornado effect and some extra models, run for a fixed time with
  * a fade in / fade out.
  *
- *   DemoRoot (ctor GameMode_BaseInit, dtor dtor_8002CDF4)
- *     DemoBase (vtable lbl_80419F0C, inline)
+ *   DemoRoot (ctor GameMode_BaseInit, dtor __dt__11clJobRunnerFv)
+ *     DemoBase (__vt__9clCGameKP __vt__11clCGameDemo, inline)
  */
 
 void *operator new(size_t size);
@@ -80,7 +80,7 @@ struct clCamera {
     clCamera(const char *path);
 };
 
-/* Course scene with a camera animation (vtable lbl_80419EF8). */
+/* Course scene with a camera animation (__vt__9clCGameKP __vt__9clACamera). */
 struct clACamera : clCamera {
     float speed;
     float frame;
@@ -132,7 +132,7 @@ struct DemoDriver : DemoDriverBase {
 
 struct DemoTornado {
     unsigned char opaque[0x154];
-    DemoTornado(unsigned char a, DemoDriver *driver, int character, unsigned char b, float x, float y, float z);
+    DemoTornado(unsigned char a, DemoDriver *driver, float x, float y, int character, unsigned char b, float z);
 };
 
 struct DrawMan {
@@ -178,7 +178,7 @@ void ItemObjectManager_Render(void);
 void ItemObjectManager_Reset(void);
 void CourseObjectManager_Init(void);
 void ProcessSystemTick(int arg);
-unsigned char clNormal3D_SetScale(DemoNormal *n, void *a, float x, float y, float z, float w);
+unsigned char clNormal3D_SetScale(DemoNormal *n, float x, void *a, float y, float z, float w);
 void clNormal3D_Exec(DemoNormal *n);
 void Object_SetField8_AndDirty(DemoNormal *n, float t);
 void Object_RenderJObjTree(DemoNormal *n, int mask);
@@ -198,15 +198,8 @@ void clDrawMan_Buckets_Dispatch(DrawMan *dm);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void CObj_LoadProjMatrix(clCamera *scene, Vec *out);
 void CObj_ApplyScissor(clCamera *scene, Vec *out);
-void fn_8016B0C4(void);
-#ifdef __MWERKS__
-void fn_80181790(clCamera *scene, int a, float f, int b, int c, unsigned char alpha, int d);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void fn_80181790(clCamera *, int, int, int, unsigned char, float, int);
-static inline void fn_80181790_Reordered(clCamera *scene, int a, float f, int b, int c, unsigned char alpha, int d) { fn_80181790(scene, a, b, c, alpha, f, d); }
-#define fn_80181790 fn_80181790_Reordered
-#endif
+void SceneFog_Apply(void);
+void DebugDraw_ScreenFill(clCamera *scene, int a, float f, int b, int c, unsigned char alpha, int d);
 void KartDriver_RenderTimed(DemoDriver *driver, int a, int b);
 void KartDriver_Dtor(DemoDriver *driver, int del);
 void RenderObj_ItemStateMachine_Timed(DemoDriver *driver, int a, float b, float c);

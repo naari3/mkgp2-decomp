@@ -35,6 +35,8 @@ force_active:
 
 # 0x80010003 is a magic division constant (Rand15 % range), not "@etb_8000FFF8"+0xB.
 block_relocations:
+# crc_table[0][0x95] is the CRC-32 polynomial remainder 0x806567CB.
+- source: 0x803F2EB4
 # Sci2Card receipt font glyph bitmaps (0x803FFEA8..): bit patterns, not pointers.
 - source: 0x803FFFC0
 - source: 0x80400060

@@ -5,24 +5,24 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_8020BD68();
-extern void fn_8020BDC4();
-extern void fn_8020C21C();
-extern void fn_8020C290();
+extern void Draw__18clMnSystem01SingleFv();
+extern void Update__18clMnSystem01SingleFv();
+extern void Destroy__18clMnSystem01SingleFv();
+extern void __dt__18clMnSystem01SingleFv();
 extern void fn_8020C650();
 extern void fn_8020C69C();
 extern void fn_8020C7BC();
-extern void fn_8020C830();
+extern void __dt__12clMnSystem01Fv();
 extern void fn_8020CD18();
 extern void fn_8020CD68();
 extern void fn_8020CE74();
-extern void fn_8020CEE8();
+extern void __dt__10clMnSystemFv();
 extern void fn_8020D1B8();
 extern char SceneBase_RTTI_806D0308[];
 extern char CardMenuRoot_RTTI_806D0310[];
-extern char data_804EC990_data_806D0320[];
+extern char __RTTI__18clMnSystem01Single[];
 extern char data_804EC990_data_806D0328[];
-extern char data_804EC990_data_806D0330[];
+extern char __RTTI__10clMnSystem[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on

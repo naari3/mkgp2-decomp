@@ -3,8 +3,8 @@
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType01.h"
 extern "C" {
-HudChild *fn_8021E0C0();
-HudChild *fn_8024C564();
+HudChild *clCSSceneAccoladeTA_Create();
+HudChild *clRsContinueTA_Create();
 void CalcEarnedCoins();
 }
 void clResultType01::Destroy() { delete this; }
@@ -18,26 +18,26 @@ clResultType01::clResultType01() {
 clResultType01::~clResultType01() {}
 void clResultType01::Enter(unsigned int state) {
     if (!this->child) {
-        fn_8024F43C(fn_8024F588());
+        RoundResult_UpdateShowResult(RoundResult_GetInstance());
         switch (state) {
         case 0:
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_8021E0C0(); break;
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            this->child=clCSSceneAccoladeTA_Create(); break;
         case 1:
-            fn_8021A0DC(lbl_806D1A60);
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_80160238(); break;
+            FlashFx_Show(g_flashFx);
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            this->child=clCSSceneGetTitle_Create(); break;
         case 2:
-            fn_8021A0DC(lbl_806D1A60);
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_80223500(); break;
+            FlashFx_Show(g_flashFx);
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            this->child=clCSSceneCoinMilage_Create(); break;
         case 4:
-            fn_80219FF4(lbl_806D1A60);
-            if (!fn_8019083C(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
-            this->child=fn_8024C564(); break;
+            FlashFx_Restart(g_flashFx);
+            if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,fn_801932F8()); }
+            this->child=clRsContinueTA_Create(); break;
         case 6:
-            if (fn_8019083C(1)) fn_801909A4(1);
-            fn_8024F530(); this->child=(HudChild *)new HudSmall; break;
+            if (clStream_IsPlaying(1)) clStream_stop(1);
+            RoundResult_Destroy(); this->child=(HudChild *)new clGameOver; break;
         default: this->child=0; break;
         }
     }
@@ -46,14 +46,14 @@ void clResultType01::Leave(unsigned int state) {
     if (this->child) {
         switch (state) {
         case 0: this->state=2; break;
-        case 1: this->state=2; fn_8021A0B0(lbl_806D1A60); break;
-        case 2: this->state=4; fn_8021A0B0(lbl_806D1A60); break;
+        case 1: this->state=2; FlashFx_Hide(g_flashFx); break;
+        case 2: this->state=4; FlashFx_Hide(g_flashFx); break;
         case 4:
             if (!lbl_806D17F0) this->state=6; else this->state=-1;
-            fn_8021A0D0(lbl_806D1A60); break;
+            FlashFx_FadeOut(g_flashFx); break;
         case 6: this->state=-1; break;
         }
-        if (this->state == -1 && fn_8019083C(1)) fn_801909A4(1);
+        if (this->state == -1 && clStream_IsPlaying(1)) clStream_stop(1);
         if (this->child) { this->child->Stop(); this->child=0; }
     }
 }

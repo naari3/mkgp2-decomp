@@ -37,12 +37,12 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
-extern void Vec3_Scale(void *dst, void *src, float s);
+extern void Vec3_Scale(float s, void *dst, void *src);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 #ifdef __MWERKS__
@@ -56,10 +56,10 @@ static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
 extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
-extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
-extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
 #else
@@ -165,7 +165,7 @@ static inline void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w, uns
         }
         break;
     case 2:
-        Vec3_Scale(&w->offset, &w->offset, 0.9f);
+        Vec3_Scale(0.9f, &w->offset, &w->offset);
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
@@ -288,7 +288,7 @@ void fn_8010376C(ItemObject *self)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(self, &w->u18.groundY, w->tetherScale, 0.087266445f, 0.087266445f)) {
+            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -342,10 +342,10 @@ void fn_8010376C(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (w->applyTransform) {
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, self->scale);
-        Matrix4_PreMultiplyRotZ(m, m, self->rotation.z);
-        Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
-        Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
+        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
+        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }

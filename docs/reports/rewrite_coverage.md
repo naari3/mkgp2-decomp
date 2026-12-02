@@ -50,26 +50,26 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_8023AC14 (game/ItemSelectChoiceUpdate) | 99.94 | saved/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_8028AAC0 (triforce/amjvs_nm3) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
 | fn_80204218 (game/anon_80203EA0_nm2) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
-| fn_8020F080 (game/anon_8020E3D0_nm1) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
+| Draw__14clCTaskManagerFv (game/anon_8020E3D0_nm1) | 99.94 | -/no_reg/- | no edit | `compiler-version` |
 | fn_801D7610 (game/fn_801D7610) | 99.94 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_8018DAD0 (game/objview/fn_8018DAD0) | 99.94 | saved/reg_only/const | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `literal-vs-extern` |
+| Update__10clRBBubbleFv (game/objview/fn_8018DAD0) | 99.94 | saved/reg_only/const | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `literal-vs-extern` |
 | result_screen_update (game/resultscene/resultscene_nm1) | 99.93 | saved/reg+other/load | create_after temp | `lifetime-block-reuse`*, `real-definition-type`, `temp-to-local`* |
 | fn_8017F538 (game/miyazakiconsole/fn_8017F538) | 99.92 | saved/reg_only/other | create_after temp | `lifetime-block-reuse`*, `decl-order`*, `inline-boundary` |
 | CardData_InitDefaults (game/CardData_InitDefaults) | 99.92 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | clFlowCourse_Update (game/clFlowCourse_Update) | 99.91 | volatile/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801EE36C (game/fn_801EE36C) | 99.91 | fpr/reg_only/load | create_before ? | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | SwitchTest_Page (game/SwitchTest_Page) | 99.91 | saved+volatile/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_80234F70 (game/FlowCardCheck_nm2) | 99.91 | volatile/reg_only/load | keep temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
+| Update__17clFlowCCCharaItemFv (game/FlowCardCheck_nm2) | 99.91 | volatile/reg_only/load | keep temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | fn_801ED798 (game/fn_801ED798) | 99.91 | fpr/reg_only/load | create_before ? | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
-| fn_801F8728 (game/dtor_801F8214_nm1) | 99.90 | fpr/reg+other/float_arith | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
+| Draw__Q29nsG2DLoad6clTileFv (game/dtor_801F8214_nm1) | 99.90 | fpr/reg+other/float_arith | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | TitleCheck_NewClearedRecord_Race (game/RankLog) | 99.88 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | fn_802854B0 (triforce/jvsio) | 99.88 | volatile/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
-| fn_8024D3D4 (game/ContinueSceneTick) | 99.87 | saved/reg_only/call_result | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
+| Update__16clRsContinueTaskFv (game/ContinueSceneTick) | 99.87 | saved/reg_only/call_result | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | fn_801C0568 (game/fn_801BAA88) | 99.86 | saved+volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_80219538 (game/anon_80218F40_nm1_tail) | 99.85 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |
+| UpdateMarkers__9clCrsDispFv (game/anon_80218F40_nm1_tail) | 99.85 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |
 | fn_8017DF00 (game/mapobject/fn_8017DF00) | 99.85 | saved/reg_only/load | create_after local | `lifetime-block-reuse`*, `decl-order`*, `inline-boundary` |
-| fn_801E96BC (game/fn_801E96BC) | 99.85 | saved/reg_only/global | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_801F3BD8 (game/NamCamFlow) | 99.84 | mixed/reg+other/load | no edit | `real-definition-type`, `rlwimi-colour-gc2x`*, `pragma-opt-off` |
+| Update__20clEnemyThinkBoxVScliFv (game/fn_801E96BC) | 99.85 | saved/reg_only/global | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
+| __ct__11clEzNamCam2Fii (game/NamCamFlow) | 99.84 | mixed/reg+other/load | no edit | `real-definition-type`, `rlwimi-colour-gc2x`*, `pragma-opt-off` |
 | clFlowGpPlease_Init (game/GpPleaseInit) | 99.84 | r0/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | EffectVfx10_KartTrail_Tick (game/KartFxExhaustRay) | 99.82 | saved/reg+other/global | create_after temp | `lifetime-block-reuse`*, `ref-local-across-loop`*, `real-definition-type` |
 | TransitionEffect_DrawCarRouletteOverlay (game/TransitionEffect) | 99.82 | fpr/reg_only/float_const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
@@ -77,24 +77,24 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | NameCheck_CardName (game/NameCheck_CardName) | 99.81 | volatile/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801E4AF4 (game/fn_801E4AF4) | 99.81 | saved/reg_only/other | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | clNormal3D_SetScale (game/Normal3DScale) | 99.80 | saved/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_802353EC (game/FlowCardCheck_nm2) | 99.80 | r0/reg_only/const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
+| __ct__17clFlowCCCharaItemFi (game/FlowCardCheck_nm2) | 99.80 | r0/reg_only/const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | fn_8023A148 (game/fn_8023A148) | 99.79 | r0/reg_only/other | create_after temp | `rlwimi-colour-gc2x`*, `lifetime-block-reuse`*, `inline-boundary` |
-| fn_801B9928 (game/fn_801B9928) | 99.77 | volatile/reg_only/address_calc | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
+| __ct__6clFlowFv (game/fn_801B9928) | 99.77 | volatile/reg_only/address_calc | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | TransitionEffect_RenderPass (game/TransitionEffect) | 99.77 | mixed/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | DetermineTitle (game/RankLog) | 99.76 | saved+volatile/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | RaceAnnouncer_TickAndEnqueue (game/sprite/RaceAnnouncer_TickAndEnqueue) | 99.76 | volatile/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_80203224 (game/anon_8020314C_nm1) | 99.75 | -/no_reg/const | no edit | `literal-vs-extern`, `compiler-version`, `counter-init-by-caller` |
+| Update__9clMnPopupFv (game/anon_8020314C_nm1) | 99.75 | -/no_reg/const | no edit | `literal-vs-extern`, `compiler-version`, `counter-init-by-caller` |
 | fn_801F43F8 (game/NamCamFlow) | 99.75 | saved+volatile/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | ItemObject_Tick_Kind29_LightAttachment (game/ItemObject_Tick_Kind29_LightAttachment) | 99.73 | volatile/reg_only/global | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | fn_80203C24 (game/anon_8020314C_nm2) | 99.73 | volatile/reg_only/load | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | AI_CalcTargetSpeed_PairTracking (game/AI_CalcTargetSpeed_PairTracking) | 99.72 | saved/reg_only/address_calc | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801B1D5C (game/fn_801B1D5C) | 99.72 | volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_801F8404 (game/dtor_801F8214_nm1) | 99.71 | fpr/reg_only/float_const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
+| Draw__Q29nsG2DLoad10clLightSprFv (game/dtor_801F8214_nm1) | 99.71 | fpr/reg_only/float_const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | ClRomTable_PurgeAll (game/ClRomTable_PurgeAll) | 99.70 | saved/reg_only/global | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | CourseData_LoadPathTable (game/CourseData_LoadPathTable) | 99.70 | saved/reg_only/load | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | EffectItemChainIndicator_Tick (game/EffectItemChainIndicator_Tick) | 99.70 | -/no_reg/address_calc | - | `ref-local-across-loop`*, `compiler-version`, `no-cached-pointer` |
 | fn_8028C644 (triforce/amnet_nm3) | 99.70 | volatile/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_801F2BC8 (game/NamCamFlow) | 99.69 | saved/reg_only/call_result | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
+| Update__11clEzNamCam2Fv (game/NamCamFlow) | 99.69 | saved/reg_only/call_result | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801BF644 (game/fn_801BAA88) | 99.69 | -/no_reg/induction | - | `loop-index-shape`, `compiler-version`, `loop-into-inline` |
 | fn_801BE170 (game/fn_801BAA88) | 99.68 | saved/reg+sched/const | - | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
 | fn_801AC208 (game/sprite/fn_801AC208) | 99.68 | volatile/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
@@ -103,7 +103,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | clFlowCourse_Dtor (game/clFlowCourse) | 99.62 | volatile/reg_only/load | create_after local | `lifetime-block-reuse`*, `decl-order`*, `inline-boundary` |
 | fn_80243464 (game/fn_80243464) | 99.62 | fpr/reg_only/float_const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | fn_8015DEBC (game/resultscene/resultscene) | 99.62 | fpr/reg_only/float_const | swap ? | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
-| fn_8021C778 (game/anon_8021BC44_nm1) | 99.60 | saved+volatile/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
+| Update__19clCSSceneAccoladeTAFv (game/anon_8021BC44_nm1) | 99.60 | saved+volatile/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | RankingMgr_UpdatePositions (game/RankingMgr_UpdatePositions) | 99.59 | saved/reg_only/global | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | Object_DriveAnimAndSkin (game/Object_DriveAnimAndSkin) | 99.56 | saved/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | PtrVec_InsertFill (game/SpecialFaceMesh_Raycast) | 99.55 | volatile/reg_only/address_calc | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
@@ -115,9 +115,9 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801F2400 (game/fn_801F27B4) | 99.48 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | ItemGridState_Init (game/ItemGridState_Init) | 99.47 | saved/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | SpecialFaceMesh_Dtor (game/SpecialFaceMesh_Dtor) | 99.46 | saved/reg_only/global | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
-| fn_801F6588 (game/OverlayViewSetup) | 99.46 | fpr/reg_only/float_const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
+| OverlayView_Setup (game/OverlayViewSetup) | 99.46 | fpr/reg_only/float_const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | Sci2Card_Tick (game/Sci2Card_Tick) | 99.46 | r0/reg+other/&local | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_8018E538 (game/objview/fn_8018E538) | 99.42 | saved/reg_only/const | create_after temp | `lifetime-block-reuse`*, `ref-local-across-loop`*, `inline-boundary` |
+| Draw__16clRBShootingStarFv (game/objview/fn_8018E538) | 99.42 | saved/reg_only/const | create_after temp | `lifetime-block-reuse`*, `ref-local-across-loop`*, `inline-boundary` |
 | Terrain_WallEdgeTest (game/Terrain_WallEdgeTest) | 99.42 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | SoundDriver_GetOrCreate (game/clItemBoxManager_nm1) | 99.42 | saved/reg_only/param | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801AECF4 (game/sprite/fn_801AECF4) | 99.42 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
@@ -131,37 +131,37 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | TripleBladeRing_SetWorldYaw (game/TripleBladeRing_SetWorldYaw) | 99.33 | fpr/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | CoinJumpFx_UpdateParticleGrid (game/CoinJumpFx) | 99.31 | saved/reg_only/const | create_after temp | `lifetime-block-reuse`*, `ref-local-across-loop`*, `inline-boundary` |
 | fn_80243074 (game/fn_80243074) | 99.28 | mixed/reg+other/param | create_after local | `lifetime-block-reuse`*, `decl-order`*, `real-definition-type` |
-| fn_8017BCF8 (game/mapobject/fn_8017BCF8) | 99.28 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |
+| __ct__8clModelMFP10clNormal3DP8ModelDef (game/mapobject/fn_8017BCF8) | 99.28 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |
 | fn_8028D8CC (triforce/amnet_setup_nm) | 99.25 | volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801E5454 (game/fn_801E5454) | 99.22 | r0/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `pragma-opt-off` |
-| fn_80227B98 (game/DNBress_nm3) | 99.17 | volatile/reg+other/global | no edit | `cxx-copy-to-c-inline`*, `real-definition-type`, `pragma-opt-off` |
+| __ct__9clDNBressFv (game/DNBress_nm3) | 99.17 | volatile/reg+other/global | no edit | `cxx-copy-to-c-inline`*, `real-definition-type`, `pragma-opt-off` |
 | PhysicsState_WallCollisionCheck (game/PhysicsState_WallCollisionCheck) | 99.15 | mixed/reg+other/&local | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | clNormal3D_Exec (game/clNormal3D_Exec) | 99.13 | saved/reg+sched/load | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
-| fn_80170B5C (game/Scene_80170B5C) | 99.08 | r0/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
+| __ct__8clKPTrapFv (game/Scene_80170B5C) | 99.08 | r0/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | fn_801F32BC (game/NamCamFlow) | 99.07 | saved/reg+other/param | no edit | `real-definition-type`, `rlwimi-colour-gc2x`*, `pragma-opt-off` |
-| fn_8018E6FC (game/objview/fn_8018E6FC) | 99.07 | volatile/reg+sched/const | swap temp | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
-| fn_8018F8A8 (game/objview/fn_8018F8A8) | 99.05 | -/no_reg/param | no edit | `compiler-version` |
+| Update__16clRBShootingStarFv (game/objview/fn_8018E6FC) | 99.07 | volatile/reg+sched/const | swap temp | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
+| __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj (game/objview/fn_8018F8A8) | 99.05 | -/no_reg/param | no edit | `compiler-version` |
 | AssocTree_FreeAll (game/AssocTree_FreeAll) | 99.03 | saved/reg_only/param | create_before local | `lifetime-block-reuse`*, `decl-order`*, `inline-boundary` |
-| fn_8021ABFC (game/anon_8021A7C8_nm1) | 99.01 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
+| __ct__16clCSOrgKartModelFiiUcUc (game/anon_8021A7C8_nm1) | 99.01 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_80299D58 (thp/THPDec) | 99.01 | mixed/reg+other/float_const | create_before ? | `lifetime-block-reuse`*, `real-definition-type`, `literal-vs-extern` |
 | fn_80291134 (triforce/amsrv_nm1) | 98.97 | volatile/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801913B0 (game/clsound/fn_801913B0) | 98.95 | volatile/reg+sched/const | create_after temp | `lifetime-block-reuse`*, `real-definition-type`, `inline-boundary` |
-| fn_80245E6C (game/HudFlow20Update) | 98.92 | -/no_reg/load | no edit | `compiler-version`, `no-cached-pointer` |
+| Update__8clNoDispFv (game/HudFlow20Update) | 98.92 | -/no_reg/load | no edit | `compiler-version`, `no-cached-pointer` |
 | Terrain_GetGroundHeightWithPenetration (game/Terrain_GetGroundHeight) | 98.91 | -/no_reg/float_const | no edit | `literal-vs-extern`, `expr-operand-order`, `compiler-version` |
-| fn_80221104 (game/anon_8021F088_nm_80220A54_nm1) | 98.90 | saved/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
+| Draw__19clCSSceneCoinMilageFv (game/anon_8021F088_nm_80220A54_nm1) | 98.90 | saved/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | BootDispatcher (game/BootDispatcher) | 98.89 | r0/reg+other/other | - | `cxx-copy-to-c-inline`*, `real-definition-type`, `pragma-opt-off` |
-| fn_8021DAB8 (game/anon_8021BC44_nm1) | 98.88 | volatile/reg+other/address_calc | keep temp | `lifetime-block-reuse`*, `real-definition-type`, `pragma-opt-off` |
-| fn_8015B790 (game/Scene_8015B790) | 98.79 | r0/reg+sched/float_const | no edit | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
+| DrawResult__19clCSSceneAccoladeTAFf (game/anon_8021BC44_nm1) | 98.88 | volatile/reg+other/address_calc | keep temp | `lifetime-block-reuse`*, `real-definition-type`, `pragma-opt-off` |
+| Update__18clCSSceneCourceAdjFv (game/Scene_8015B790) | 98.79 | r0/reg+sched/float_const | no edit | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
 | fn_80222968 (game/anon_8021F088_nm_80221C94_nm1_nm1) | 98.79 | r0/reg+sched/global | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
-| fn_80240378 (game/JointTracks) | 98.75 | r0/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `pragma-opt-off` |
+| MapAnim_LoadGroup (game/JointTracks) | 98.75 | r0/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `pragma-opt-off` |
 | VoiceEvent_PushRace (game/sprite/VoiceEvent_PushRace) | 98.71 | volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_801661FC (game/Scene_801661FC) | 98.71 | saved/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_801E9E74 (game/fn_801E9E74) | 98.70 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
+| Update__20clCSPartsGetItemTestFv (game/Scene_801661FC) | 98.71 | saved/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
+| Update__20clEnemyThinkBoxVSsvrFv (game/fn_801E9E74) | 98.70 | r0/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | EffectVfx29_30_Item4SubFlame_Tick (game/EffectVfx29_30_Item4SubFlame_Tick) | 98.68 | mixed/reg_only/load | create_before ? | `lifetime-block-reuse`*, `ref-local-across-loop`*, `inline-boundary` |
 | fn_80184928 (game/dlistutil/fn_80184928) | 98.66 | mixed/reg+other/other | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | KartPhysics_ApplyCollisionForce (game/KartPhysics_ApplyCollisionForce) | 98.64 | mixed/reg+other/float_arith | no edit | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
-| fn_801893BC (game/nokonoko/fn_801893BC) | 98.64 | saved/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_80236CDC (game/FlowCardCheck_nm2) | 98.64 | volatile/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
+| BBox_Cull (game/nokonoko/fn_801893BC) | 98.64 | saved/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
+| Update__12clFlowCCDateFv (game/FlowCardCheck_nm2) | 98.64 | volatile/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_8022ACE4 (game/EnemyFace) | 98.61 | mixed/reg+other/induction | no edit | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | CalcEarnedCoins (game/anon_80216568) | 98.53 | volatile/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801F140C (game/fn_801F27B4) | 98.46 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
@@ -169,17 +169,17 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801F1244 (game/fn_801F27B4) | 98.42 | saved/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | AI_CalcLapSpeedBonus (game/AI_CalcLapSpeedBonus) | 98.42 | saved+volatile/reg+sched/induction | - | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
 | clFlowCourse_Init (game/clFlowCourse) | 98.41 | r0/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
-| fn_8019FA30 (game/sprite/fn_8019FA30) | 98.38 | r0/reg+sched/&local | no edit | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
+| SpriteAnim_DrawFrames (game/sprite/fn_8019FA30) | 98.38 | r0/reg+sched/&local | no edit | `real-definition-type`, `inline-boundary`, `loop-index-shape` |
 | fn_8028C1B8 (triforce/amnet_nm3) | 98.37 | saved+volatile/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | HSD_TExpSetReg (sysdolphin/baselib/texp_nm1) | 98.37 | saved/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
-| fn_80233310 (game/FlowCardCheck_nm2) | 98.32 | volatile/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
+| Update__14clFlowCCBattleFv (game/FlowCardCheck_nm2) | 98.32 | volatile/reg+other/load | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | AI_UpdatePerFrameState (game/AI_UpdatePerFrameState) | 98.28 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | HSD_LObjSetupInit (sysdolphin/baselib/lobj_nm1) | 98.28 | saved/reg+other/global | - | `ref-local-across-loop`*, `real-definition-type`, `pragma-opt-off` |
 | fn_801A4F38 (game/sprite/fn_801A4F38) | 98.13 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_8019A9BC (game/kartmove/fn_8019A9BC) | 98.11 | fpr/reg_only/float_arith | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_801826F8 (game/mobjclass/fn_801826F8) | 98.01 | saved/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_80282F54 (triforce/jvsio) | 98.01 | volatile/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
-| fn_80179F60 (game/mapeffect/mapeffect_nm1) | 97.99 | mixed/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
+| JObjTree_SetMObjBuffers (game/mobjclass/fn_801826F8) | 98.01 | saved/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
+| JvsTx_OnTransferDone (triforce/jvsio) | 98.01 | volatile/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
+| Update__7YIStateFv (game/mapeffect/mapeffect_nm1) | 97.99 | mixed/reg+other/address_calc | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | CardSaveData_Parser (game/CardSaveData_Parser) | 97.98 | saved+volatile/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | fn_8024AD8C (game/CardSetupFlowInitial) | 97.97 | -/no_reg/const | no edit | `literal-vs-extern`, `compiler-version`, `counter-init-by-caller` |
 | fn_8023D2B8 (game/ItemAliasSpriteDraw) | 97.93 | saved/reg_only/param | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
@@ -199,7 +199,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | NameCheck_ScanBannedWords (game/NameCheck_ScanBanned) | 96.84 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_801E435C (game/fn_801DEF94) | 96.84 | r0/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | acBind (triforce/acsocket_nm5) | 96.76 | saved/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
-| fn_80283154 (triforce/jvsio) | 96.75 | volatile/reg+other/load | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
+| JvsRx_DecodeReplies (triforce/jvsio) | 96.75 | volatile/reg+other/load | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | KartController_Update (game/KartController_Update) | 96.74 | mixed/reg+other/param | - | `ref-local-across-loop`*, `real-definition-type`, `pragma-opt-off` |
 | PCBComm_Init (game/PCBCommLifecycle) | 96.55 | r0/reg+other/address_calc | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | fn_8028CB64 (triforce/amnet_nm3) | 96.55 | saved/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
@@ -216,7 +216,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | acAccept (triforce/acsocket_nm5) | 96.12 | saved+volatile/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | ranking_display (game/ranking_display) | 96.10 | r0/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_80172948 (game/HomingMarkerUpdate) | 95.86 | fpr/reg+other/float_arith | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
-| fn_80234840 (game/FlowCardCheck_nm2) | 95.73 | r0/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
+| Select__17clFlowCCCharaItemFi (game/FlowCardCheck_nm2) | 95.73 | r0/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | SpriteGroup_CreateOrInit (game/SpriteGroupCreate) | 95.65 | -/no_reg/const | - | `literal-vs-extern`, `compiler-version`, `counter-init-by-caller` |
 | TaMode_Init (game/TaMode_Init) | 95.63 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | SetCourseParams (game/SetCourseParams) | 95.44 | r0/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
@@ -225,8 +225,8 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_802386E0 (game/ItemSelectRefill) | 95.05 | saved+volatile/reg+other/global | no edit | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_8020A6CC (game/anon_80209FA4_nm2) | 95.00 | fpr/reg+other/load | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | PCBComm_ComputeSyncState (game/PCBCommCompute) | 94.76 | saved+volatile/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
-| fn_801A0004 (game/sprite/fn_801A0004) | 94.68 | fpr/reg+other/other | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
-| fn_80225C2C (game/anon_802253EC_nm1) | 94.65 | r0/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
+| SpriteAnim_Draw (game/sprite/fn_801A0004) | 94.68 | fpr/reg+other/other | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
+| __ct__19clCSSceneNextRaceBTFv (game/anon_802253EC_nm1) | 94.65 | r0/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | JvsInput_PollAndUpdate (game/JvsInputPoll) | 94.56 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | KartMovement_RotateByYaw (game/kartmove/KartMovement_RotateByYaw) | 94.49 | mixed/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_80238D9C (game/ItemSelectUpdate) | 94.34 | mixed/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
@@ -240,7 +240,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_80292AD8 (triforce/acsocket_nm6) | 93.42 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_80286864 (triforce/random_nm1) | 92.98 | r0/reg+sched/address_calc | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | ExplosionTumble_Init (game/ExplosionTumble_Init) | 92.82 | mixed/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_801F6178 (game/MenuModeLane) | 92.73 | volatile/reg+sched/const | - | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
+| __dt__7clEzTopFv (game/MenuModeLane) | 92.73 | volatile/reg+sched/const | - | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
 | PCBComm_Process (game/PCBCommLifecycle) | 92.70 | saved/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801E32C8 (game/fn_801DEF94) | 92.67 | saved+volatile/reg+other/other | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | PCBComm_SendToAllPeers (game/PCBCommSendPeers) | 92.40 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
@@ -249,7 +249,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801B7EF8 (game/fn_801B7EF8) | 91.87 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_8018B31C (game/bitread/fn_8018B31C) | 91.72 | r0/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801C9288 (game/fn_801C9288) | 91.35 | r0/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_80229998 (game/DNStartDino) | 91.34 | mixed/reg+other/global | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
+| Spawn__6HinokoFv (game/DNStartDino) | 91.34 | mixed/reg+other/global | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | VoiceSystem_Init (game/VoiceSystem_Init) | 90.41 | r0/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_801D92D0 (game/fn_801D92D0) | 90.39 | r0/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | fn_801D8E28 (game/fn_801D8E28) | 90.10 | r0/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |

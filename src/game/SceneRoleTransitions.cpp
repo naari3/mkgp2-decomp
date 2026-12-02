@@ -1,31 +1,32 @@
 #include "game/types/clRsCardT1.h"
+#include "game/types/PlayerData.h"
 #include "game/types/clRsContinue.h"
 struct ContinueSettings { char pad[12]; float value; };
 extern "C" {
-extern ContinueSettings *lbl_806D1A60;
+extern ContinueSettings *g_flashFx;
 extern const float lbl_806DBFC8, lbl_806DBFCC, lbl_806DBFD0, lbl_806DBFD4, lbl_806DBFD8, lbl_806DBFDC;
 extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2;
-extern unsigned char g_playerData[0x1DC];
+extern PlayerData g_playerData;
 void PreloadResource(int);
 void card_force_backup_now();
-void fn_8020F3F0();
+void CardSession_AbortForService();
 void *ItemDisplay_GetOrCreate();
-void fn_8020AAD4(void *);
-void fn_80120A08(int);
+void ItemDisplay_Hide(void *);
+void ReleaseResource(int);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
-clSceneInterface *fn_80225F6C();
-clSceneInterface *fn_8024D140();
-clSceneInterface *fn_8021EFB4();
-clSceneInterface *fn_8024B0D8();
-clSceneInterface *fn_80226860();
+clSceneInterface *clCSSceneNextRaceBT_Create();
+clSceneInterface *clRsContinue00_Create();
+clSceneInterface *clCSSceneChangeSingle_Create();
+clSceneInterface *clRsCard_Create();
+clSceneInterface *clCSSceneNextRaceGP_Create();
 void SetLocalPcbRole(int);
 void SetSyncTarget(int);
-void fn_801D6DF0(void *);
+void PlayerData_RefreshAllCupsComplete(void *);
 void HSD_StateInvalidate(unsigned int);
-void fn_8021A0D0(ContinueSettings *);
-void fn_802043B8(FlowSceneList *, int);
-void fn_8011FAFC(ResCtrl *, int);
+void FlashFx_FadeOut(ContinueSettings *);
+void clMnTaskManager_Kill(FlowSceneList *, int);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
 }
 inline clRsContinue::clRsContinue()
     : child(0), route(5), list(new SceneListImpl), fader(new FlowFaderI)
@@ -34,10 +35,10 @@ inline clRsContinue::clRsContinue()
     PreloadResource(0x72F);
     PreloadResource(0x734);
     PreloadResource(0x730);
-    if ((lbl_806DBFC8 == lbl_806D1A60->value) == 1)
+    if ((lbl_806DBFC8 == g_flashFx->value) == 1)
         fader.p->Set(255, 0, 15);
     card_force_backup_now();
-    fn_8020F3F0();
+    CardSession_AbortForService();
 }
 inline clRsContinueBT::clRsContinueBT() {
     if (lbl_806D17F2) route = 4;
@@ -46,7 +47,7 @@ inline clRsContinueBT::clRsContinueBT() {
 }
 inline clRsContinueTA::clRsContinueTA() { fader.p->Set(255, 0, 15); route = 5; Start(route); }
 inline clRsContinueGP::clRsContinueGP() {
-    fn_801D6DF0(g_playerData);
+    PlayerData_RefreshAllCupsComplete(&g_playerData);
     if (lbl_806D17F2 && lbl_806D17F0)
         route = 4;
     else
@@ -56,20 +57,20 @@ inline clRsContinueGP::clRsContinueGP() {
 
 /* Deferred generation: reverse target order. */
 clRsContinue::~clRsContinue() {
-    fn_801F4D3C(list.p);
-    fn_8020AAD4(ItemDisplay_GetOrCreate());
-    fn_80120A08(0x72F);
-    fn_80120A08(0x734);
-    fn_80120A08(0x730);
+    MnTaskManager_KillAll(list.p);
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+    ReleaseResource(0x72F);
+    ReleaseResource(0x734);
+    ReleaseResource(0x730);
 }
 
 void clRsContinue::Update() {
     list.p->Update();
     if (!child) {
         if (route == 10) {
-            fn_8021A0D0(lbl_806D1A60);
-            if (lbl_806DBFC8 == lbl_806D1A60->value && fader.p->Value() == 255) {
-                fn_802043B8(list.p, 0);
+            FlashFx_FadeOut(g_flashFx);
+            if (lbl_806DBFC8 == g_flashFx->value && fader.p->Value() == 255) {
+                clMnTaskManager_Kill(list.p, 0);
                 done = 1;
             }
         } else Start(route);
@@ -84,7 +85,7 @@ void clRsContinue::Update() {
     ctrl.SetSize(lbl_806DBFCC, lbl_806DBFD0);
     ctrl.Show(lbl_806DBFD4, lbl_806DBFD8, lbl_806DBFDC);
     ctrl.SetColor(color);
-    fn_8011FAFC(&ctrl, 7);
+    SpriteHandle_DrawOnce(&ctrl, 7);
     fader.p->Step();
 }
 
@@ -99,18 +100,18 @@ void clRsContinue::Draw() {
 
 clRsContinueGP::~clRsContinueGP() {}
 
-extern "C" clRsContinueGP *fn_8024CA18() { return new clRsContinueGP; }
+extern "C" clRsContinueGP *clRsContinueGP_Create() { return new clRsContinueGP; }
 
 void clRsContinueGP::Destroy() { delete this; }
 
 void clRsContinueGP::Start(int route) {
     if (!child) {
         switch (route) {
-        case 4: child = fn_80226860(); break;
+        case 4: child = clCSSceneNextRaceGP_Create(); break;
         case 5:
             fader.p->Set(255, 0, 15);
-            child = fn_8024D140(); break;
-        case 7: child = fn_8024B0D8(); break;
+            child = clRsContinue00_Create(); break;
+        case 7: child = clRsCard_Create(); break;
         default: child = 0; break;
         }
     }
@@ -149,15 +150,15 @@ void clRsContinueGP::Finish(int route) {
 
 clRsContinueTA::~clRsContinueTA() {}
 
-extern "C" clRsContinueTA *fn_8024C564() { return new clRsContinueTA; }
+extern "C" clRsContinueTA *clRsContinueTA_Create() { return new clRsContinueTA; }
 
 void clRsContinueTA::Destroy() { delete this; }
 
 void clRsContinueTA::Start(int route) {
     if (!child) {
         switch (route) {
-        case 5: child = fn_8024D140(); break;
-        case 7: child = fn_8024B0D8(); break;
+        case 5: child = clRsContinue00_Create(); break;
+        case 7: child = clRsCard_Create(); break;
         case 6:
         default: child = 0; break;
         }
@@ -193,20 +194,20 @@ void clRsContinueTA::Finish(int route) {
 
 clRsContinueBT::~clRsContinueBT() {}
 
-extern "C" clRsContinueBT *fn_8024C0F4() { return new clRsContinueBT; }
+extern "C" clRsContinueBT *clRsContinueBT_Create() { return new clRsContinueBT; }
 
 void clRsContinueBT::Destroy() { delete this; }
 
 void clRsContinueBT::Start(int route) {
     if (!child) {
         switch (route) {
-        case 4: child = fn_80225F6C(); break;
-        case 5: child = fn_8024D140(); break;
-        case 6: child = fn_8021EFB4(); break;
+        case 4: child = clCSSceneNextRaceBT_Create(); break;
+        case 5: child = clRsContinue00_Create(); break;
+        case 6: child = clCSSceneChangeSingle_Create(); break;
         case 7:
             SetLocalPcbRole(0);
             SetSyncTarget(0x33);
-            child = fn_8024B0D8();
+            child = clRsCard_Create();
             break;
         default: child = 0; break;
         }

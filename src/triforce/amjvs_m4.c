@@ -7,13 +7,13 @@ s32 fn_8028ACEC(s32 node, u8* chans) {
     s32 ret;
 
     OSWaitSemaphore(sem);
-    count = fn_80285778();
-    nodes = fn_802857B8();
+    count = Jvs_GetNodeCountPtr();
+    nodes = Jvs_GetNodes();
     if (node < 1 || node > *count) {
         ret = 1;
     } else {
         if (chans != NULL) {
-            *chans = nodes[node].analogCh;
+            *chans = nodes[node].coinSlots;
         }
         ret = 0;
     }
@@ -28,8 +28,8 @@ s32 fn_8028AD94(s32 node, u8** sw, u8* players, u8* bits) {
     s32 ret;
 
     OSWaitSemaphore(sem);
-    count = fn_80285778();
-    nodes = fn_802857B8();
+    count = Jvs_GetNodeCountPtr();
+    nodes = Jvs_GetNodes();
     if (node < 1 || node > *count || sw == NULL) {
         ret = 1;
     } else {

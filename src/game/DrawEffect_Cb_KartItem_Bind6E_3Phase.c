@@ -69,7 +69,7 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
         break;
     }
 
-    Vec3_Scale(&self->vel, &self->vel, 0.95f);
+    Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
     Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->driver));
@@ -80,8 +80,8 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
     self->slot.alpha = self->param[2];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(&self->slot, self->rot.z);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
     } else {

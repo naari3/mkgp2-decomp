@@ -1,6 +1,6 @@
 #ifndef GAME_TA_MODE_INIT_PRIVATE_H
 #define GAME_TA_MODE_INIT_PRIVATE_H
-#include "game/types/arg_order.h"
+#include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *);
@@ -10,7 +10,7 @@ struct GameModeBase {
     GameModeBase() {}
     virtual ~GameModeBase() {}
 #ifdef __MWERKS__
-    /* The base vtable is owned by the VS mode unit. A key function declared
+    /* The base __vt__9clCGameKP is owned by the VS mode unit. A key function declared
      * out of line prevents CodeWarrior from appending a weak copy here. */
     virtual int FrameUpdate();
 #else
@@ -25,7 +25,7 @@ struct GameModeBase {
 
 struct CarObject {
     unsigned char data[0x118];
-    CarObject ARGS_ORDER((int displayIdx, int charId, float x, float y, float yaw, int ccClass, int variant, int human, int team, int local, int ghost), (int displayIdx, int charId, int ccClass, int variant, int human, int team, int local, int ghost, float x, float y, float yaw));
+    CarObject (int displayIdx, int charId, float x, float y, float yaw, int ccClass, int variant, int human, int team, int local, int ghost);
 };
 
 #include "game/types/PathManager.h"
@@ -122,7 +122,7 @@ extern void *g_raceRenderTarget;
 extern RaceCamera *g_raceCamera;
 extern CarObject *g_carObjects[4];
 extern ItemSelect *g_itemSelects[4];
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern unsigned char g_namCamFlag;
 extern void *g_playerRenderObj;
 extern PathManager *g_pathManager;
@@ -183,7 +183,7 @@ void GetStartPosition(int slot, float *x, int flag, float *y);
 float GetCourseStartYaw(void);
 int GetKartSlotCharId(int slot);
 void *CarObject_GetRenderObj(CarObject *car);
-void KartItem_SetShortArray34a(void *renderObj, unsigned char *playerData);
+void KartItem_SetShortArray34a(void *renderObj, PlayerData *playerData);
 void VoiceSystem_BindKartCarObject(int slot, CarObject *car);
 void KartItem_SetField358(void *renderObj, int displayIdx);
 void SetPlayerCarObject(CarObject *car);
@@ -216,7 +216,7 @@ void fn_80253EB8(RaceHud *hud, float scale);
 void HUD_SetTotalLaps(RaceHud *hud, int laps);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
-int fn_80209A84(void);
+int CardReward_GetItem(void);
 void VoiceSystem_SetCheckpointsForTotalLaps(int laps);
 void VoiceQueue_Clear(int flag);
 }

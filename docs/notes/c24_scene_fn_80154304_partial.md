@@ -2,15 +2,15 @@
 
 Source: Codex worker c24_a21_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current TU while preserving existing matched bodies and DemoPhase.id spelling. Three approaches: block-local cache, function-scope cache (best), inline cache helper + named event zero. Remaining real differences: event-table pointer addi is scheduled before lfs f31; cache spr/n2 roles remain r26/r27 vs target r28/r31 (end sentinel r25 becomes correct in best). Other printed identical instruction mismatches are synthetic R_PPC_NONE pool label boundaries. Not promoted; original asm retained. The following patch is relative to the verified fn_801500F4 conversion snapshot. PairObj ctor bridge __ct__7PairObjFPCci -> fn_8013D800 is needed for this draft only; NOT added to final renames.
+Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current TU while preserving existing matched bodies and DemoPhase.id spelling. Three approaches: block-local cache, function-scope cache (best), inline cache helper + named event zero. Remaining real differences: event-table pointer addi is scheduled before lfs f31; cache spr/n2 roles remain r26/r27 vs target r28/r31 (end sentinel r25 becomes correct in best). Other printed identical instruction mismatches are synthetic R_PPC_NONE pool label boundaries. Not promoted; original asm retained. The following patch is relative to the verified __ct__14clCSPartsRogo2Fii conversion snapshot. PairObj ctor bridge __ct__7PairObjFPCci -> __ct__9clCSModelFPvUc is needed for this draft only; NOT added to final renames.
 
 ```diff
 --- a/src/game/Scene_8014E0C4.cpp
 +++ b/src/game/Scene_8014E0C4.cpp
 @@ -718,13 +718,13 @@
  extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
- void fn_80157940(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
- void fn_80157B38(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
+ void ObjList_EraseRange(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
+ void CacheList_EraseRange(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
 -extern void ItemEffectBus_ApplyItemEventClear();
 -extern void ItemEffectBus_ApplyItemEventSet();
 -extern void TornadoEffect_ApplyItemVisual_Primary();
@@ -20,15 +20,15 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
 +void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
  void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
--extern void fn_80140344();
--extern void fn_80169468();
-+void fn_80140344(void *o);
-+void fn_80169468(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
+-extern void ConfettiField_Update();
+-extern void Draw2D_SpriteRGBA();
++void ConfettiField_Update(void *o);
++void Draw2D_SpriteRGBA(int layer, int id, int flags, float x, float y, float sx, float sy, float a, float b);
  extern unsigned int lbl_806D80D0;
  extern unsigned int lbl_806D8248;
  extern unsigned int lbl_806D824C;
 @@ -846,8 +846,10 @@
- void fn_80157EA8(void *l);
+ void CardBrowseList_Init(void *l);
  class PairObj : public VObj {
  public:
 +    PairObj(const char *name, int flag);
@@ -123,14 +123,14 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
      void *obj1AC;
      unsigned char on1B0;
 @@ -1117,7 +1153,7 @@
- CourseScene *fn_80153F08(CourseScene *self, short flag);
+ CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag);
  struct ObjListSetFull;
- ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
--asm void fn_80154304(void);
-+void fn_80154304(CourseScene *self);
+ ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
+-asm void Update__14clCSPartsSalesFv(void);
++void Update__14clCSPartsSalesFv(CourseScene *self);
  void fn_80154FB0(struct SprScene *self, unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
- unsigned char fn_80155398(StateObj *o);
- void fn_801553AC(CourseScene *self);
+ unsigned char IsDone__14clCSPartsSalesFv(StateObj *o);
+ void Draw__14clCSPartsSalesFv(CourseScene *self);
 @@ -1191,7 +1227,6 @@
  
  
@@ -144,7 +144,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
  
  
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80154304 = {
--    (void *)&fn_80154304, 0x00000CAC, (void *)&extab_fn_80154304
+-    (void *)&Update__14clCSPartsSalesFv, 0x00000CAC, (void *)&extab_fn_80154304
 -};
  
  
@@ -153,7 +153,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
      return o;
  }
  
--extern "C" asm void fn_80154304(void) { /* 0x80154304 size:0xCAC */
+-extern "C" asm void Update__14clCSPartsSalesFv(void) { /* 0x80154304 size:0xCAC */
 -    nofralloc
 -    stwu r1, -0x80(r1)
 -    mflr r0
@@ -162,9 +162,9 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    psq_st f31, 0x78(r1), 0, 0
 -    stmw r25, 0x54(r1)
 -    mr r29, r3
--    lis r3, Scene_8014E0C4_rodata_80363D30@ha
+-    lis r3, clCSSceneAttract_rodata_80363D30@ha
 -    lwz r0, 0x8(r29)
--    addi r31, r3, Scene_8014E0C4_rodata_80363D30@l
+-    addi r31, r3, clCSSceneAttract_rodata_80363D30@l
 -    cmpwi r0, 0x9
 -    beq fn_80154304_L_80154F94
 -    lbz r0, 0x28(r29)
@@ -220,19 +220,19 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    lwz r3, 0x1b8(r29)
 -    slwi r0, r0, 3
 -    lwzx r4, r25, r0
--    bl fn_8014E028
+-    bl SceneCache_AcquireACamera
 -    stw r3, 0x18(r29)
 -    lwz r0, 0x2c(r29)
 -    lwz r3, 0x1b8(r29)
 -    slwi r0, r0, 3
 -    lwzx r4, r25, r0
--    bl fn_8014E004
+-    bl SceneCache_AcquireModel
 -    stw r3, 0x1c(r29)
 -    lwz r0, 0x2c(r29)
 -    lwz r3, 0x1b8(r29)
 -    slwi r0, r0, 3
 -    lwzx r4, r25, r0
--    bl fn_8014DD5C
+-    bl SceneCache_AcquireNormal
 -    stw r3, 0x20(r29)
 -    lwz r3, 0x18(r29)
 -    cmplwi r3, 0x0
@@ -280,9 +280,9 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fn_80154304_L_801544C8:
 -    lwz r3, 0x18(r29)
 -    bl SetCourseScene3D
--    lis r3, Scene_8014E0C4_data_8048F1A8@ha
+-    lis r3, clCSSceneAttract_data_8048F1A8@ha
 -    mr r27, r29
--    addi r28, r3, Scene_8014E0C4_data_8048F1A8@l
+-    addi r28, r3, clCSSceneAttract_data_8048F1A8@l
 -    mr r26, r29
 -    li r30, 0x0
 -    fn_80154304_L_801544E4:
@@ -622,7 +622,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    cmplwi r0, 0x0
 -    beq fn_80154304_L_801549B8
 -    lwz r3, 0x1ac(r29)
--    bl fn_80140344
+-    bl ConfettiField_Update
 -    fn_80154304_L_801549B8:
 -    lfs f1, 0xc(r29)
 -    lfs f0, lbl_806D8268(r2)
@@ -642,7 +642,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    beq fn_80154304_L_80154A04
 -    addi r4, r31, 0x3860
 -    li r5, 0x0
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_80154304_L_80154A04:
 -    stw r26, 0x0(r25)
 -    li r3, 0x20
@@ -651,7 +651,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    beq fn_80154304_L_80154A24
 -    addi r4, r31, 0x386c
 -    li r5, 0x0
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_80154304_L_80154A24:
 -    stw r26, 0x4(r25)
 -    addi r4, r31, 0x311c
@@ -849,7 +849,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x55
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -859,7 +859,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x56
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    b fn_80154304_L_80154DF8
 -    fn_80154304_L_80154D2C:
 -    lfs f3, lbl_806D8068(r2)
@@ -871,7 +871,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x3a9
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -881,7 +881,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x3aa
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    b fn_80154304_L_80154DF8
 -    fn_80154304_L_80154D80:
 -    lfs f3, lbl_806D8068(r2)
@@ -893,7 +893,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x9c6
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -903,7 +903,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x9c8
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    lfs f3, lbl_806D8068(r2)
 -    fmr f6, f31
 -    lfs f1, lbl_806D81A8(r2)
@@ -913,35 +913,35 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fmr f5, f3
 -    li r4, 0x582
 -    li r5, 0x0
--    bl fn_80169468
+-    bl Draw2D_SpriteRGBA
 -    fn_80154304_L_80154DF8:
 -    lwz r3, 0x1bc(r29)
 -    lfs f1, lbl_806D8288(r2)
 -    lfs f2, lbl_806D80D0(r2)
--    bl fn_801F93EC
+-    bl TexMgr_SetPos
 -    lfs f1, lbl_806D8068(r2)
 -    lwz r3, 0x1bc(r29)
 -    fmr f2, f1
--    bl fn_801F93D0
--    bl fn_801F8E58
+-    bl TexMgr_SetScale
+-    bl TextRenderer_GetInstance
 -    lwz r4, 0x1bc(r29)
 -    li r5, 0x0
--    bl fn_801F8A34
+-    bl TextRenderer_Draw
 -    lwz r3, 0x1bc(r29)
 -    lfs f1, lbl_806D8288(r2)
 -    lfs f2, lbl_806D828C(r2)
 -    addi r3, r3, 0x230
--    bl fn_801F93EC
+-    bl TexMgr_SetPos
 -    lfs f1, lbl_806D8068(r2)
 -    lwz r3, 0x1bc(r29)
 -    fmr f2, f1
 -    addi r3, r3, 0x230
--    bl fn_801F93D0
--    bl fn_801F8E58
+-    bl TexMgr_SetScale
+-    bl TextRenderer_GetInstance
 -    lwz r4, 0x1bc(r29)
 -    li r5, 0x0
 -    addi r4, r4, 0x230
--    bl fn_801F8A34
+-    bl TextRenderer_Draw
 -    fn_80154304_L_80154E64:
 -    lwz r3, 0x18(r29)
 -    addi r4, r1, 0x3c
@@ -991,7 +991,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    addi r3, r1, 0x10
 -    addi r4, r28, 0xc
 -    addi r5, r1, 0x14
--    bl fn_80157BE8
+-    bl CacheList_Erase
 -    lwz r31, 0x10(r1)
 -    b fn_80154304_L_80154F28
 -    fn_80154304_L_80154F24:
@@ -1110,7 +1110,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +}
 +
 +#pragma use_lmw_stmw on
-+extern "C" void fn_80154304(CourseScene *self) {
++extern "C" void Update__14clCSPartsSalesFv(CourseScene *self) {
 +    void *jobj;
 +    int i;
 +    SprNodeBase *e;
@@ -1140,9 +1140,9 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +            self->keyT = 0.0f;
 +        }
 +    }
-+    self->cam = (SceneCam *)fn_8014E028(self->list, lbl_80366E88[self->keyIdx].id);
-+    self->lobjs = fn_8014E004(self->list, lbl_80366E88[self->keyIdx].id);
-+    self->obj20 = fn_8014DD5C(self->list, lbl_80366E88[self->keyIdx].id);
++    self->cam = (SceneCam *)SceneCache_AcquireACamera(self->list, lbl_80366E88[self->keyIdx].id);
++    self->lobjs = SceneCache_AcquireModel(self->list, lbl_80366E88[self->keyIdx].id);
++    self->obj20 = SceneCache_AcquireNormal(self->list, lbl_80366E88[self->keyIdx].id);
 +    if (self->cam != 0) {
 +        CamAnim_SetFrame((CourseCamAnim *)self->cam, self->keyT);
 +        CamAnim_Tick((CourseCamAnim *)self->cam);
@@ -1153,7 +1153,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +    }
 +    SetCourseScene3D(self->cam);
 +    for (i = 0; i < 6; i++) {
-+        self->jobjs[i] = ResolveJointByName(self->obj20, (char *)Scene_8014E0C4_data_8048F1A8[i]);
++        self->jobjs[i] = ResolveJointByName(self->obj20, (char *)clCSSceneAttract_data_8048F1A8[i]);
 +        jobj = self->jobjs[i];
 +        if (jobj != 0) {
 +            JObjSetupMatrix(jobj);
@@ -1265,7 +1265,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +        self->on1B0 = 0;
 +    }
 +    if (self->on1B0) {
-+        fn_80140344(self->obj1AC);
++        ConfettiField_Update(self->obj1AC);
 +    }
 +    if (self->t >= 1710.0f) {
 +        if (self->pair == 0) {
@@ -1282,25 +1282,25 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +        float a = Saturate_Double((self->t - 1715.0f) / 5.0f, 0.0f, 1.0f);
 +        switch (self->variant) {
 +        case 1:
-+            fn_80169468(0, 0x55, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x56, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x55, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x56, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        case 2:
-+            fn_80169468(0, 0x3A9, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x3AA, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x3A9, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x3AA, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        default:
-+            fn_80169468(0, 0x9C6, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x9C8, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
-+            fn_80169468(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x9C6, 0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x9C8, 0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a);
++            Draw2D_SpriteRGBA(0, 0x582, 0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a);
 +            break;
 +        }
-+        fn_801F93EC(self->arr, 280.0f, 16.0f);
-+        fn_801F93D0(self->arr, 1.0f, 1.0f);
-+        fn_801F8A34(fn_801F8E58(), self->arr, 0);
-+        fn_801F93EC((char *)self->arr + 0x230, 280.0f, 32.0f);
-+        fn_801F93D0((char *)self->arr + 0x230, 1.0f, 1.0f);
-+        fn_801F8A34(fn_801F8E58(), (char *)self->arr + 0x230, 0);
++        TexMgr_SetPos(self->arr, 280.0f, 16.0f);
++        TexMgr_SetScale(self->arr, 1.0f, 1.0f);
++        TextRenderer_Draw(TextRenderer_GetInstance(), self->arr, 0);
++        TexMgr_SetPos((char *)self->arr + 0x230, 280.0f, 32.0f);
++        TexMgr_SetScale((char *)self->arr + 0x230, 1.0f, 1.0f);
++        TextRenderer_Draw(TextRenderer_GetInstance(), (char *)self->arr + 0x230, 0);
 +    }
 +    {
 +        VfxVec eye;
@@ -1326,7 +1326,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +                        fn_801F7CD8(((SprNode *)n2)->res, 1);
 +                    }
 +                    pos.n = n2;
-+                    fn_80157BE8(&ret, &spr->cache, &pos);
++                    CacheList_Erase(&ret, &spr->cache, &pos);
 +                    n2 = ret.n;
 +                    continue;
 +                }
@@ -1400,7 +1400,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +    {695.0f, 2, 50, 1}, {719.0f, 2, 50, 0}, {750.0f, 3, 57, 1}, {779.0f, 3, 57, 0},
 +    {800.0f, 4, 8, 1}, {839.0f, 4, 8, 0}, {-1.0f, -1, -1, 0},
  };
- static const unsigned int Scene_8014E0C4_rodata_80364C50[30] = {
+ static const unsigned int clCSSceneAttract_rodata_80364C50[30] = {
      0x43700000, 0x44900000, 0x43700000, 0x40000000, 0x40000000, 0x00000000,
 @@ -825,23 +819,13 @@
  static const unsigned int lbl_80366E40[3] = {
@@ -1431,5 +1431,5 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +    {60.0f, 5}, {240.0f, 6}, {300.0f, 7}, {180.0f, 8}, {240.0f, 9},
  };
  static const char lbl_80366ED8[] = "DN_stadium_short_a.dat";
- static const CourseModeInfo Scene_8014E0C4_rodata_80366EF0[21] = {
+ static const CourseModeInfo clCSSceneAttract_rodata_80366EF0[21] = {
 ```

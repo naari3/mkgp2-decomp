@@ -931,14 +931,14 @@
   "obj": "game/mapeffect/Cave16ACtor",
   "fns": [
    [
-    "fn_8016AF3C",
+    "__ct__8clDKRainFv",
     93.37079
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8016AF3C": 30
+   "__ct__8clDKRainFv": 30
   },
   "hits": [],
   "improved": []
@@ -1009,14 +1009,14 @@
   "obj": "game/mapobject/fn_8017BCF8",
   "fns": [
    [
-    "fn_8017BCF8",
+    "__ct__8clModelMFP10clNormal3DP8ModelDef",
     99.27711
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8017BCF8": 16
+   "__ct__8clModelMFP10clNormal3DP8ModelDef": 16
   },
   "hits": [],
   "improved": []
@@ -1027,14 +1027,14 @@
   "obj": "game/objview/fn_8018A70C",
   "fns": [
    [
-    "fn_8018A70C",
+    "__ct__12clPacnflowerFv",
     92.4386
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8018A70C": 37
+   "__ct__12clPacnflowerFv": 37
   },
   "hits": [],
   "improved": []
@@ -1045,14 +1045,14 @@
   "obj": "game/objview/fn_8018CFC4",
   "fns": [
    [
-    "fn_8018CFC4",
+    "__ct__9clPCFruitFv",
     79.731705
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8018CFC4": 19
+   "__ct__9clPCFruitFv": 19
   },
   "hits": [],
   "improved": []
@@ -1077,36 +1077,36 @@
  },
  {
   "unit": "main/game/objview/fn_8018E538",
-  "src": "src/game/objview/fn_8018E538.cpp",
+  "src": "src/game/objview/clRBShootingStar.cpp",
   "obj": "game/objview/fn_8018E538",
   "fns": [
    [
-    "fn_8018E538",
+    "Draw__16clRBShootingStarFv",
     99.42478
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8018E538": 12
+   "Draw__16clRBShootingStarFv": 12
   },
   "hits": [],
   "improved": []
  },
  {
   "unit": "main/game/clsound/fn_801934F4",
-  "src": "src/game/clsound/fn_801934F4.c",
+  "src": "src/game/clsound/ClSound_DrawDebugEvents.c",
   "obj": "game/clsound/fn_801934F4",
   "fns": [
    [
-    "fn_801934F4",
+    "ClSound_DrawDebugEvents",
     90.85526
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801934F4": 38
+   "ClSound_DrawDebugEvents": 38
   },
   "hits": [],
   "improved": []
@@ -1135,14 +1135,14 @@
   "obj": "game/objview/fn_801967F0",
   "fns": [
    [
-    "fn_801967F0",
+    "__ct__11clWCBlossomFv",
     93.12791
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801967F0": 55
+   "__ct__11clWCBlossomFv": 55
   },
   "hits": [],
   "improved": []
@@ -1277,18 +1277,18 @@
  },
  {
   "unit": "main/game/sprite/fn_801A0004",
-  "src": "src/game/sprite/fn_801A0004.c",
+  "src": "src/game/sprite/SpriteAnim_Draw.c",
   "obj": "game/sprite/fn_801A0004",
   "fns": [
    [
-    "fn_801A0004",
+    "SpriteAnim_Draw",
     94.404106
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801A0004": 120
+   "SpriteAnim_Draw": 120
   },
   "hits": [],
   "improved": []
@@ -1335,14 +1335,14 @@
   "obj": "game/fn_801B9928",
   "fns": [
    [
-    "fn_801B9928",
+    "__ct__6clFlowFv",
     92.59424
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801B9928": 218
+   "__ct__6clFlowFv": 218
   },
   "hits": [],
   "improved": []
@@ -1840,19 +1840,19 @@
   "obj": "game/anon_801D2F0C",
   "fns": [
    [
-    "fn_801D2F0C",
+    "Update__Q214nsFlowBtPlease13clPlayerPlateFv",
     99.908394
    ],
    [
-    "fn_801D3118",
+    "Draw__Q214nsFlowBtPlease13clPlayerPlateFv",
     99.405594
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801D2F0C": 10,
-   "fn_801D3118": 32
+   "Update__Q214nsFlowBtPlease13clPlayerPlateFv": 10,
+   "Draw__Q214nsFlowBtPlease13clPlayerPlateFv": 32
   },
   "hits": [],
   "improved": []
@@ -2038,7 +2038,7 @@
     87.5
    ],
    [
-    "fn_801E1870",
+    "Update__17clEnemyHitFuttobiFv",
     79.6747
    ],
    [
@@ -2083,7 +2083,7 @@
   "base": {
    "fn_801DF318": 10,
    "fn_801DF358": 10,
-   "fn_801E1870": 294,
+   "Update__17clEnemyHitFuttobiFv": 294,
    "fn_801E2C40": 365,
    "fn_801E2DF0": 161,
    "fn_801E2FD4": 363,
@@ -2105,7 +2105,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2126,7 +2126,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2147,7 +2147,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2168,7 +2168,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2189,7 +2189,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2210,7 +2210,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2231,7 +2231,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2252,7 +2252,7 @@
     "left": {
      "fn_801DF318": 10,
      "fn_801DF358": 10,
-     "fn_801E1870": 294,
+     "Update__17clEnemyHitFuttobiFv": 294,
      "fn_801E2C40": 365,
      "fn_801E2DF0": 161,
      "fn_801E2FD4": 351,
@@ -2869,14 +2869,14 @@
   "obj": "game/OverlayViewSetup",
   "fns": [
    [
-    "fn_801F6588",
+    "OverlayView_Setup",
     85.723076
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801F6588": 177
+   "OverlayView_Setup": 177
   },
   "hits": [],
   "improved": []
@@ -2905,14 +2905,14 @@
   "obj": "game/MenuModeLane",
   "fns": [
    [
-    "fn_801F6178",
+    "__dt__7clEzTopFv",
     92.73381
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801F6178": 51
+   "__dt__7clEzTopFv": 51
   },
   "hits": [],
   "improved": []
@@ -3222,7 +3222,7 @@
   "obj": "game/NamCamFlow",
   "fns": [
    [
-    "fn_801F2BC8",
+    "Update__11clEzNamCam2Fv",
     82.68817
    ],
    [
@@ -3234,7 +3234,7 @@
     70.53435
    ],
    [
-    "fn_801F3BD8",
+    "__ct__11clEzNamCam2Fii",
     86.16968
    ],
    [
@@ -3245,10 +3245,10 @@
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801F2BC8": 471,
+   "Update__11clEzNamCam2Fv": 471,
    "fn_801F32BC": 94,
    "fn_801F36D0": 241,
-   "fn_801F3BD8": 327,
+   "__ct__11clEzNamCam2Fii": 327,
    "fn_801F43F8": 330
   },
   "hits": [],
@@ -3386,14 +3386,14 @@
   "obj": "game/anon_80218F40_nm1_tail",
   "fns": [
    [
-    "fn_80219538",
+    "UpdateMarkers__9clCrsDispFv",
     85.30965
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80219538": 196
+   "UpdateMarkers__9clCrsDispFv": 196
   },
   "hits": [],
   "improved": [
@@ -3404,7 +3404,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3414,7 +3414,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3424,7 +3424,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3434,7 +3434,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3444,7 +3444,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3454,7 +3454,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    },
    {
@@ -3464,7 +3464,7 @@
     "total": 189,
     "base_total": 196,
     "left": {
-     "fn_80219538": 189
+     "UpdateMarkers__9clCrsDispFv": 189
     }
    }
   ]
@@ -3497,7 +3497,7 @@
     93.275314
    ],
    [
-    "fn_8021C778",
+    "Update__19clCSSceneAccoladeTAFv",
     96.75
    ],
    [
@@ -3505,7 +3505,7 @@
     95.694176
    ],
    [
-    "fn_8021DAB8",
+    "DrawResult__19clCSSceneAccoladeTAFf",
     82.17204
    ],
    [
@@ -3521,9 +3521,9 @@
   "version": "2.6",
   "base": {
    "fn_8021C070": 136,
-   "fn_8021C778": 234,
+   "Update__19clCSSceneAccoladeTAFv": 234,
    "fn_8021D780": 47,
-   "fn_8021DAB8": 453,
+   "DrawResult__19clCSSceneAccoladeTAFf": 453,
    "fn_8021E0FC": 37,
    "fn_8021E714": 36
   },
@@ -3536,14 +3536,14 @@
   "obj": "game/anon_80224ECC_nm1",
   "fns": [
    [
-    "fn_80225124",
+    "__dt__16clCSSceneGetRaceFv",
     89.5
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80225124": 49
+   "__dt__16clCSSceneGetRaceFv": 49
   },
   "hits": [],
   "improved": []
@@ -3554,14 +3554,14 @@
   "obj": "game/anon_802253EC_nm1",
   "fns": [
    [
-    "fn_80225C2C",
+    "__ct__19clCSSceneNextRaceBTFv",
     94.49484
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80225C2C": 104
+   "__ct__19clCSSceneNextRaceBTFv": 104
   },
   "hits": [],
   "improved": []
@@ -3572,14 +3572,14 @@
   "obj": "game/DNStartDino",
   "fns": [
    [
-    "fn_80229998",
+    "Spawn__6HinokoFv",
     90.43624
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80229998": 143
+   "Spawn__6HinokoFv": 143
   },
   "hits": [],
   "improved": []
@@ -3608,14 +3608,14 @@
   "obj": "game/EnemyFaceDraw",
   "fns": [
    [
-    "fn_8022BFA8",
+    "FaceDrawModel_Draw",
     85.44128
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_8022BFA8": 2542
+   "FaceDrawModel_Draw": 2542
   },
   "hits": [],
   "improved": [
@@ -3626,7 +3626,7 @@
     "total": 2243,
     "base_total": 2542,
     "left": {
-     "fn_8022BFA8": 2243
+     "FaceDrawModel_Draw": 2243
     }
    },
    {
@@ -3636,7 +3636,7 @@
     "total": 2243,
     "base_total": 2542,
     "left": {
-     "fn_8022BFA8": 2243
+     "FaceDrawModel_Draw": 2243
     }
    },
    {
@@ -3646,7 +3646,7 @@
     "total": 2243,
     "base_total": 2542,
     "left": {
-     "fn_8022BFA8": 2243
+     "FaceDrawModel_Draw": 2243
     }
    },
    {
@@ -3656,7 +3656,7 @@
     "total": 2277,
     "base_total": 2542,
     "left": {
-     "fn_8022BFA8": 2277
+     "FaceDrawModel_Draw": 2277
     }
    }
   ]
@@ -3667,19 +3667,19 @@
   "obj": "game/EnmyFaceEffect_nm1",
   "fns": [
    [
-    "fn_8022CE34",
+    "__dt__11clEFacePolyFv",
     98.40741
    ],
    [
-    "fn_8022D9E4",
+    "UpdBanana__17clEFacePolyEffectFv",
     99.81328
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_8022CE34": 35,
-   "fn_8022D9E4": 18
+   "__dt__11clEFacePolyFv": 35,
+   "UpdBanana__17clEFacePolyEffectFv": 18
   },
   "hits": [],
   "improved": []
@@ -3883,64 +3883,64 @@
   "obj": "game/FlowCardCheck_nm1",
   "fns": [
    [
-    "fn_80233310",
+    "Update__14clFlowCCBattleFv",
     98.25541
    ],
    [
-    "fn_80234300",
+    "__ct__10clFlowCCGPFi",
     99.384384
    ],
    [
-    "fn_80234840",
+    "Select__17clFlowCCCharaItemFi",
     87.71867
    ],
    [
-    "fn_80234F70",
+    "Update__17clFlowCCCharaItemFv",
     98.42857
    ],
    [
-    "fn_802351F4",
+    "__dt__17clFlowCCCharaItemFv",
     96.78571
    ],
    [
-    "fn_802353EC",
+    "__ct__17clFlowCCCharaItemFi",
     96.502846
    ],
    [
-    "fn_80235CD4",
+    "Select__12clFlowCCItemFi",
     97.27273
    ],
    [
-    "fn_80235FA4",
+    "Update__12clFlowCCItemFv",
     92.112724
    ],
    [
-    "fn_80236554",
+    "__ct__12clFlowCCItemFv",
     96.273384
    ],
    [
-    "fn_80236CDC",
+    "Update__12clFlowCCDateFv",
     98.21706
    ],
    [
-    "fn_80237434",
+    "__ct__12clFlowCCDateFv",
     98.933716
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80233310": 181,
-   "fn_80234300": 44,
-   "fn_80234840": 409,
-   "fn_80234F70": 21,
-   "fn_802351F4": 54,
-   "fn_802353EC": 218,
-   "fn_80235CD4": 47,
-   "fn_80235FA4": 134,
-   "fn_80236554": 105,
-   "fn_80236CDC": 90,
-   "fn_80237434": 20
+   "Update__14clFlowCCBattleFv": 181,
+   "__ct__10clFlowCCGPFi": 44,
+   "Select__17clFlowCCCharaItemFi": 409,
+   "Update__17clFlowCCCharaItemFv": 21,
+   "__dt__17clFlowCCCharaItemFv": 54,
+   "__ct__17clFlowCCCharaItemFi": 218,
+   "Select__12clFlowCCItemFi": 47,
+   "Update__12clFlowCCItemFv": 134,
+   "__ct__12clFlowCCItemFv": 105,
+   "Update__12clFlowCCDateFv": 90,
+   "__ct__12clFlowCCDateFv": 20
   },
   "hits": [],
   "improved": []
@@ -3987,14 +3987,14 @@
   "obj": "game/fn_80242E80",
   "fns": [
    [
-    "fn_80242E80",
+    "Update__10clMrrDisp2Fv",
     99.4
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80242E80": 12
+   "Update__10clMrrDisp2Fv": 12
   },
   "hits": [],
   "improved": []
@@ -4046,14 +4046,14 @@
   "obj": "Runtime.PPCEABI.H/MWRTTI",
   "fns": [
    [
-    "fn_80271340",
+    "__dynamic_cast",
     99.77124
    ]
   ],
   "claimed": false,
   "version": "2.6",
   "base": {
-   "fn_80271340": 7
+   "__dynamic_cast": 7
   },
   "hits": [],
   "improved": []
@@ -4064,14 +4064,14 @@
   "obj": "game/HudFlow24Ctor",
   "fns": [
    [
-    "fn_80245C1C",
+    "__ct__10clNameDispFi",
     93.914894
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80245C1C": 86
+   "__ct__10clNameDispFi": 86
   },
   "hits": [],
   "improved": []
@@ -4086,11 +4086,11 @@
     90.68627
    ],
    [
-    "fn_80282F54",
+    "JvsTx_OnTransferDone",
     96.09375
    ],
    [
-    "fn_80283154",
+    "JvsRx_DecodeReplies",
     89.6138
    ],
    [
@@ -4102,8 +4102,8 @@
   "version": "1.2.5n",
   "base": {
    "fn_80282CDC": 26,
-   "fn_80282F54": 419,
-   "fn_80283154": 1126,
+   "JvsTx_OnTransferDone": 419,
+   "JvsRx_DecodeReplies": 1126,
    "fn_802854B0": 20
   },
   "hits": [],
@@ -4178,7 +4178,7 @@
     88.92216
    ],
    [
-    "fn_802889AC",
+    "BackupLoadHeader",
     95.04273
    ]
   ],
@@ -4186,7 +4186,7 @@
   "version": "1.3.2",
   "base": {
    "BackupReadRecord": 103,
-   "fn_802889AC": 46
+   "BackupLoadHeader": 46
   },
   "hits": [],
   "improved": [
@@ -4198,7 +4198,7 @@
     "base_total": 149,
     "left": {
      "BackupReadRecord": 103,
-     "fn_802889AC": 32
+     "BackupLoadHeader": 32
     }
    },
    {
@@ -4209,7 +4209,7 @@
     "base_total": 149,
     "left": {
      "BackupReadRecord": 103,
-     "fn_802889AC": 32
+     "BackupLoadHeader": 32
     }
    },
    {
@@ -4220,7 +4220,7 @@
     "base_total": 149,
     "left": {
      "BackupReadRecord": 103,
-     "fn_802889AC": 32
+     "BackupLoadHeader": 32
     }
    },
    {
@@ -4231,7 +4231,7 @@
     "base_total": 149,
     "left": {
      "BackupReadRecord": 103,
-     "fn_802889AC": 32
+     "BackupLoadHeader": 32
     }
    }
   ]
@@ -4242,14 +4242,14 @@
   "obj": "triforce/ambackup_nm3",
   "fns": [
    [
-    "fn_80288BCC",
+    "BackupInit",
     92.93651
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_80288BCC": 22
+   "BackupInit": 22
   },
   "hits": [],
   "improved": []
@@ -4318,7 +4318,7 @@
     96.14942
    ],
    [
-    "fn_8028AC1C",
+    "AmJvs_GetCoin",
     93.71154
    ]
   ],
@@ -4326,7 +4326,7 @@
   "version": "1.3.2",
   "base": {
    "fn_8028AAC0": 48,
-   "fn_8028AC1C": 29
+   "AmJvs_GetCoin": 29
   },
   "hits": [],
   "improved": []
@@ -4349,7 +4349,7 @@
     96.54929
    ],
    [
-    "fn_8028D234",
+    "NetChan_Alloc",
     96.34259
    ]
   ],
@@ -4359,7 +4359,7 @@
    "fn_8028C1B8": 134,
    "fn_8028C644": 16,
    "fn_8028CB64": 18,
-   "fn_8028D234": 55
+   "NetChan_Alloc": 55
   },
   "hits": [],
   "improved": []
@@ -4416,14 +4416,14 @@
   "obj": "triforce/amnet_nm1",
   "fns": [
    [
-    "fn_8028D750",
+    "Net_FindDeviceOfKind",
     99.07895
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8028D750": 7
+   "Net_FindDeviceOfKind": 7
   },
   "hits": [],
   "improved": []

@@ -35,12 +35,12 @@ struct MediaRequestSlot {
 
 extern "C" {
 extern const char lbl_803F13E4[];
-ResetState *fn_8028D6B0(void);
+ResetState *Net_GetResetState(void);
 int sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
 void *memset(void *dst, int c, unsigned long n);
-void fn_80286A74(void *info, int hot);
-void fn_802947CC(void);
+void DVDCmd67Sync(void *info, int hot);
+void AmSys_Shutdown(void);
 void fn_80286774(void);
 void GXAbortFrame(void);
 void VISetBlack(int black);
@@ -50,7 +50,7 @@ void OSResetSystem(int reset, unsigned int code, int menu);
 int fn_8028AA40(unsigned char board, int *a, unsigned char *b);
 int fn_8028AD94(unsigned char board, unsigned char **data, unsigned char *players, unsigned char *bits);
 void fn_802895E4(int id, unsigned char b, int a, unsigned int pressed);
-int fn_80293BF4(void);
+int AmSys_IsReady(void);
 void fn_8028B9A4(void);
 unsigned char fn_8028B0B4(void);
 MediaRequest *fn_80288EAC(void);
@@ -58,7 +58,7 @@ int fn_8028A8B4(unsigned char port, unsigned char arg, unsigned short len);
 void fn_8029425C(void);
 int fn_80293BCC(void);
 void fn_80293DD4(void);
-int fn_80255000(void);
+int acLibUpdateMedia(void);
 int fn_80255154(int board, int id);
 }
 

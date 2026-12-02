@@ -1,5 +1,27 @@
 # tornado-native-c26-partials
 
+## Matched in native C on 2026-12-02
+
+All six tornado callbacks and their exception records match. In the last
+flight loop the sprite scale is a three-component vector. Assigning the
+width product to both `scale.x` and `scale.z` and modifying only `scale.y`
+before `SpriteSlot_SetScaleXYZ` makes CodeWarrior keep the width in f3 and
+copy it to f1 at the call. Two scalar locals made it keep the width in f1,
+putting the 0.8 multiplier in f3. The existing phase `+=` and `-=` forms
+reproduce the register order for the phase wrap. All 623 instruction words
+in the flight callback match.
+
+The 28-byte switch tables start at 0x804217D8 and 0x804217F8. Compiling
+all callbacks together placed the second table four bytes early. The
+constant pools identify the source boundary after `TornadoLaunch_Tick`.
+The first two callbacks read zero and one from 0x806D61F0 and 0x806D6208.
+The four starting at `Tornado_HomingChildTick` use 0x806D6264 and
+0x806D6260. In separate translation units, both jump tables begin on their
+original eight-byte boundaries, all exception records are compiler-generated,
+and the rebuilt DOL has the original SHA-1.
+
+## Earlier drafts
+
 Source: Codex worker c26_a5_20261110 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
 NOT LANDED: bounded scratch C for Flight (best 99.50241%, after normal sdata2 target-aware postprocessing; raw 99.374%) and Hold (98.63424%). The checked-in guarded C/asm bodies remain original. Rules consulted: allocate_local_vregs and IRO_SplitLifetimes naming/order; Coloring.c simplifygraph/colorgraph (already obtained saved-register preference); InterferenceGraph.c coalescenodes (named-vs-temp copies). These are explanatory rules from docs/mwcc_internals.md, not a native trace; debugger and build/mweppc unavailable. Flight residual: f0/f1/f2 permutations in phase wrap, 0.5/1.0 phase offset, sx f1 instead of target f3 and scale constant f3 instead of f1, opacity 1.0/0.5 register/order; last loop preheader mr/li order. Hold residual: first cursor r27 vs target r29, first counter r29 vs target r27, final counter r28 vs target r29, sub addi scheduled before pool addi. Do not retry blind declaration permutations.

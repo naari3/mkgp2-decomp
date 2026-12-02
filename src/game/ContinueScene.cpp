@@ -16,7 +16,7 @@ inline CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
 
 inline CoinCounter::~CoinCounter() {
     if (window) {
-        fn_801D9F88(window, 1);
+        FlowPanel_Destroy(window, 1);
     }
 }
 
@@ -31,22 +31,22 @@ inline void CoinCounter::Show() {
     param.e = lbl_806DC020;
     param.f = 0;
     param.g = 0;
-    fn_801D92D0(window, &param);
+    FlowPanel_Open(window, &param);
 }
 
 void clRsContinueTask::Confirm() {
-    fn_801618CC(detail, 1, 0);
-    fn_80161888(detail);
+    ChoicePanel_Choose(detail, 1, 0);
+    ChoicePanel_Close(detail);
     fader.p->Step();
     if (fader.p->Done()) {
         cursor = 1;
         state = 7;
     }
-    fn_8020AAD4(ItemDisplay_GetOrCreate());
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
 }
 
 void clRsContinueTask::Cancel() {
-    fn_801618CC(detail, 0, 0);
+    ChoicePanel_Choose(detail, 0, 0);
     fader.p->Step();
     if (fader.p->Done()) {
         cursor = 0;
@@ -79,10 +79,10 @@ void clRsContinueTask::Select() {
     if (timer > 0) {
         timer--;
     }
-    fn_80232284(ItemMsg_Get(), (float)timer / lbl_806DC024);
-    fn_801FE27C(timer);
+    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
+    UiSE_CountdownTick(timer);
     if (noCred && noCredit != noCred && !started && cursor > 0) {
-        fn_8020A7CC(fader.p, 0, 0xF, 0xF);
+        TweenI_Set(fader.p, 0, 0xF, 0xF);
         started = 1;
         state = 3;
     }
@@ -101,7 +101,7 @@ void clRsContinueTask::Select() {
                         retries++;
                         timer = lbl_806D1AB8 + 1;
                     }
-                    fn_801618CC(detail, 0, 0);
+                    ChoicePanel_Choose(detail, 0, 0);
                 }
             }
         } else {
@@ -118,11 +118,11 @@ void clRsContinueTask::Select() {
     if (timer <= 0) {
         lbl_806D17F0 = 0;
         if (cursor == 0) {
-            fn_8020A7CC(fader.p, 0, 0xF, 0xF);
+            TweenI_Set(fader.p, 0, 0xF, 0xF);
             state = 4;
         } else {
             state = 7;
-            fn_80161888(detail);
+            ChoicePanel_Close(detail);
         }
         {
             RankLog *log = GetRankLog();
@@ -135,10 +135,10 @@ void clRsContinueTask::Select() {
     return;
 
 confirmed:
-    fn_80161888(detail);
+    ChoicePanel_Close(detail);
     lbl_806D17F0 = 1;
     {
-        RoundResult *res = fn_8024F588();
+        RoundResult *res = RoundResult_GetInstance();
         if (g_gameMode == 0) {
             int cup;
             bool clear;
@@ -146,12 +146,12 @@ confirmed:
             clear = 0;
             DebugPrintf(ContinueScene_rodata_803F0860, ++lbl_806D12C0, 0x244);
             if (!res->done && cup >= 1 && cup <= 8) {
-                unsigned char all = fn_801D5C88(g_playerData, g_ccClass);
+                unsigned char all = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
                 int m = 3;
                 if (all == 1) {
                     m = 7;
                 }
-                if (!fn_801D5B8C(g_playerData, g_ccClass, g_cupId, m)) {
+                if (!PlayerData_HasReachedRound(&g_playerData, g_ccClass, g_cupId, m)) {
                     clear = 1;
                 }
             }
@@ -173,7 +173,7 @@ confirmed:
             TitleStats_ResetRaceStagingState(log);
         }
     }
-    fn_8020AAD4(ItemDisplay_GetOrCreate());
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
 }
 
 void clRsContinueTask::Finish() {
@@ -181,7 +181,7 @@ void clRsContinueTask::Finish() {
 }
 
 #pragma dont_inline on
-extern "C" clRsContinueTask *fn_8024DD04(int id) {
+extern "C" clRsContinueTask *clRsContinueTask_Create(int id) {
     return new clRsContinueTask(id);
 }
 #pragma dont_inline reset
@@ -190,7 +190,7 @@ clRsContinueTask::~clRsContinueTask() {
     CreditMgr_SetActiveSlot(0);
     delete counter;
     if (detail) {
-        fn_80161F28(detail, 1);
+        ChoicePanel_dtor(detail, 1);
     }
 }
 
@@ -200,20 +200,20 @@ clRsContinueTask::clRsContinueTask(int id)
     state = 0;
     timer = lbl_806D1AB8 + 1;
     detail = new CoinPopupDetail(0, 0, 7);
-    fn_8020A7CC(fader.p, 0, 0x1E, 0x1E);
+    TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
-    fn_80232284(ItemMsg_Get(), (float)timer / lbl_806DC024);
-    fn_8023CD3C(prompt.p, lbl_806DC028, lbl_806DC02C);
-    fn_8023CCF8(prompt.p, lbl_806DC014, lbl_806DC010);
-    fn_8023CD24(prompt.p, lbl_806DC030, lbl_806DC010);
-    fn_8023CCCC(prompt.p, lbl_806DC00C, lbl_806DC010);
-    fn_8023CEB4(prompt.p);
+    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
+    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DC028, lbl_806DC02C);
+    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DC014, lbl_806DC010);
+    SpritePairOwner_SetBackPos(prompt.p, lbl_806DC030, lbl_806DC010);
+    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DC00C, lbl_806DC010);
+    SpritePairOwner_Reset(prompt.p);
 }
 
 void CoinCounter::Update() {
-    fn_801D9A2C(window);
+    FlowPanel_Draw(window);
     if (done == 1) {
         return;
     }

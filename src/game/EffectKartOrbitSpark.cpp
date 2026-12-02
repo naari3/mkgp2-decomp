@@ -40,7 +40,7 @@ extern void VfxSlot_SetPositionFromVec(void *, OrbitSparkVec3 *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, OrbitSparkVec3 a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 
 void Effect_KartOrbitSpark_Update(OrbitSparkEffect *effect) {
     switch (effect->state) {
@@ -86,6 +86,6 @@ void Effect_KartOrbitSpark_Update(OrbitSparkEffect *effect) {
     if (FinalLapCoinJump_CheckActiveForObject(effect->kart)) effect->visible = 0;
     else effect->visible = 1;
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
 }
 }

@@ -46,9 +46,9 @@ struct SpeedMueHolder {
 };
 struct SpeedInitOwner {
     void *kart;
-    int field04, field08, field0c, field10;
-    unsigned char field14;
-    int field18;
+    int startFrame, endFrame, frame, step;
+    unsigned char running;
+    int mode;
     SpeedInitAction *active;
     SpeedScaleHolder scale;
     SpeedMueHolder mue;

@@ -498,7 +498,7 @@ extern char lbl_80381060[];
 extern char lbl_80381078[];
 extern char lbl_8038108C[];
 
-/* layout as declared in src/game/kartmove/fn_8019C078.c */
+/* layout as declared in src/game/kartmove/KartMovement_UpdateSuspension.c */
 #include "game/types/SuspParam.h"
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */

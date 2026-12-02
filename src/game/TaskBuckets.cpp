@@ -2,8 +2,8 @@
 #include "game/types/TaskBucket.h"
 extern "C" {
 extern char lbl_806D07D8[8], lbl_806D07D0[8];
-void *fn_80271340(void *, int, void *, void *, int);
-void fn_80240810(void *, int);
+void *__dynamic_cast(void *, int, void *, void *, int);
+void Seek__9clMapAnimFi(void *, int);
 void fn_8023FF18(TaskBucket *self, int group) {
     TaskBucket *bucket = &self[group];
     if (bucket->count != 0) {
@@ -16,7 +16,7 @@ int fn_8023FF90(TaskBucket *self, int group) {
     for (BucketTask **it = bucket->start; it != bucket->End(); ++it) (*it)->Update();
     return 1;
 }
-void fn_80240014(TaskBucket *self) {
+void Update__8GateAnimFv(TaskBucket *self) {
     BucketTask **it;
     TaskBucket *bucket = self;
     int i = 0;

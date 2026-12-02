@@ -7,41 +7,41 @@
 #include "game/types/Vec3.h"
 
 extern void fn_8016A26C();
-extern void fn_8016A2BC();
+extern void Draw__16clMapEffectPartsFv();
 extern void fn_8018219C();
-extern void fn_801869F8();
-extern void fn_80187084();
-extern void fn_80187370();
-extern void fn_80187754();
-extern void fn_80187784();
-extern void fn_801877E8();
-extern void fn_8018791C();
-extern void fn_801879E4();
-extern void fn_80187B54();
-extern void fn_8018A32C();
-extern void fn_8018A418();
-extern void fn_8018A66C();
-extern void fn_8018CD68();
-extern void fn_8018CE38();
-extern void fn_8018CF34();
-extern void fn_8018D068();
-extern void fn_8018D0F4();
-extern void fn_8018D320();
-extern void fn_8018D968();
-extern void fn_8018DAD0();
-extern void fn_8018DFC4();
-extern void fn_8018E000();
-extern void fn_8018E37C();
-extern void fn_8018E4B4();
-extern void fn_8018E538();
-extern void fn_8018E6FC();
-extern void fn_8018ED1C();
-extern void fn_8018F1B0();
-extern void fn_8018F1E0();
-extern void fn_8018F4A4();
-extern void fn_8018FBF4();
-extern void fn_8018FC24();
-extern void fn_8018FDA4();
+extern void Draw__11clMRAirShipFv();
+extern void Update__11clMRAirShipFv();
+extern void __dt__11clMRAirShipFv();
+extern void Draw__14clMRLightHouseFv();
+extern void Update__14clMRLightHouseFv();
+extern void __dt__14clMRLightHouseFv();
+extern void Draw__12clMRPukupukuFv();
+extern void Update__12clMRPukupukuFv();
+extern void __dt__12clMRPukupukuFv();
+extern void Draw__12clPacnflowerFv();
+extern void Update__12clPacnflowerFv();
+extern void __dt__12clPacnflowerFv();
+extern void Draw__9clPCFruitFv();
+extern void Update__9clPCFruitFv();
+extern void __dt__9clPCFruitFv();
+extern void Draw__9clPCGrassFv();
+extern void Update__9clPCGrassFv();
+extern void __dt__9clPCGrassFv();
+extern void Draw__10clRBBubbleFv();
+extern void Update__10clRBBubbleFv();
+extern void Enable__10clRBBubbleFb();
+extern void __dt__10clRBBubbleFv();
+extern void Update__13clRBSatelliteFv();
+extern void __dt__13clRBSatelliteFv();
+extern void Draw__16clRBShootingStarFv();
+extern void Update__16clRBShootingStarFv();
+extern void __dt__16clRBShootingStarFv();
+extern void Draw__8clRippleFv();
+extern void Update__8clRippleFv();
+extern void __dt__8clRippleFv();
+extern void Draw__5clSeaFv();
+extern void Update__5clSeaFv();
+extern void __dt__5clSeaFv();
 extern char NokoNoko_rodata_8037754C[];
 extern char NokoNoko_rodata_80377588[];
 extern char NokoNoko_rodata_803775C4[];
@@ -60,25 +60,25 @@ extern char lbl_80377F98[];
 extern char data_80491988_data_806CFBA8[];
 extern char data_80491988_data_806CFBB0[];
 extern char data_80491988_data_806CFBB8[];
-extern char data_80491988_data_806CFBC0[];
+extern char __RTTI__14clMRLightHouse[];
 extern char data_80491988_data_806CFBC8[];
-extern char data_80491988_data_806CFBD0[];
+extern char __RTTI__12clMRPukupuku[];
 extern char data_80491988_data_806CFBE8[];
-extern char data_80491988_data_806CFBF0[];
+extern char __RTTI__12clPacnflower[];
 extern char data_80491988_data_806CFBF8[];
-extern char data_80491988_data_806CFC00[];
+extern char __RTTI__9clPCFruit[];
 extern char data_80491988_data_806CFC08[];
-extern char data_80491988_data_806CFC10[];
+extern char __RTTI__9clPCGrass[];
 extern char data_80491988_data_806CFC1C[];
-extern char data_80491988_data_806CFC24[];
+extern char __RTTI__10clRBBubble[];
 extern char data_80491988_data_806CFC30[];
-extern char data_80491988_data_806CFC38[];
+extern char __RTTI__13clRBSatellite[];
 extern char data_80491988_data_806CFC48[];
-extern char data_80491988_data_806CFC50[];
+extern char __RTTI__16clRBShootingStar[];
 extern char data_80491988_data_806CFC64[];
-extern char data_80491988_data_806CFC6C[];
+extern char __RTTI__8clRipple[];
 extern char data_80491988_data_806CFC90[];
-extern char data_80491988_data_806CFC98[];
+extern char __RTTI__5clSea[];
 
 /* layout as declared in src/game/NokoNoko_Init.c */
 #include "game/types/SpawnRow.h"
@@ -94,7 +94,7 @@ typedef struct TexWrap {
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 
-float lbl_80491988[4096] = {
+float g_sinLut[4096] = {
     0.0f, 0.001534f, 0.003068f, 0.004602f, 0.006136f, 0.00767f, 0.009204f, 0.010738f,
     0.012272f, 0.013805f, 0.015339f, 0.016873f, 0.018407f, 0.01994f, 0.021474f, 0.023008f,
     0.024541f, 0.026075f, 0.027608f, 0.029142f, 0.030675f, 0.032208f, 0.033741f, 0.035274f,

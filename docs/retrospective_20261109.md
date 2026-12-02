@@ -47,7 +47,7 @@ rounded. "Landings" are functions that reached 100 % and are on main.
 | autopipe shards 1-4 (pragma -> decl order -> cperm) | 11-08 06:00 .. 11:45 | ~20 | 0 of 59 functions | 0 | `docs/sweeps/autopipe/results_*.jsonl`: 56 nomatch, 3 held |
 | autopipe99 (pragma + decl + stmt + typesweep, >=99 % only) | 11-09 03:53 .. 07:14 | ~3.5 | 0 of 80 functions (335 attempts incl. re-runs) | 0 | `docs/sweeps/autopipe99/*.jsonl`: 142 nomatch, 193 held |
 | stmtsweep trial | 11-08 12:06 .. 12:21 | 0.3 | 0 (re-finds the TextRenderer_DrawEntry fix) | 0 | `docs/gave_up.md` "stmtsweep trial" |
-| shapesweep (source-shape beam search), 3 passes | 11-09 04:50 .. 07:33 | ~2.7 build + ~3 runs | 2 (fn_80231D50, CardRegister_Session_Tick), both "hoist into a local" | ~0.35 | `docs/sweeps/shapesweep/hits/` |
+| shapesweep (source-shape beam search), 3 passes | 11-09 04:50 .. 07:33 | ~2.7 build + ~3 runs | 2 (Draw__10clFAllDispFv, CardRegister_Session_Tick), both "hoist into a local" | ~0.35 | `docs/sweeps/shapesweep/hits/` |
 | regfix (MWCC regalloc simulator, diag + decl solver + auto inline move) | 11-09 09:57 .. now | ~3 | 2 direct (Sci2Card_BuildItemGetReceiptLine, THPDec fn_8029B54C); diag used in 3 more hand landings; batch over 51 fns running, 0 so far | ~0.7 direct, more as an assist | `tools/patterns/hits.jsonl`, `docs/sweeps/regfix/` |
 | asm->source catalog (asmgrep, rules.jsonl, hits.jsonl, sibling list) | 11-09 11:17 .. 12:40 | ~1.4 | 0 directly; the sibling list gave 3 hand landings within 2 hours | n/a (enabler) | `docs/sibling_candidates.md`, hits `inline-matched-sibling` x3 |
 | 3 hand threads by address range, regfix-diag first | 11-09 11:49 .. 13:00 | ~3.5 | 11 (7 rule ids: inline-matched-sibling x3, decl-order, stmt-order, shared-local-into-inline, inline-local-to-outer-ref, nested-inline-level, rolled-loop-blocks-cse, const-pointee-hoist, loop-unroll-budget) | ~3 | `tools/patterns/hits.jsonl` (11 landed rows dated 11-09) |
@@ -77,7 +77,7 @@ global `extern const`, change an unroll budget).
    in regfix replaces a 5040-build sweep with a simulation.
 2. **Copying a matched sibling.** `asmgrep similar` lists unmatched functions
    that contain a matched function's body. 3 of 3 attempts where the body was a
-   true duplicate landed within minutes (fn_8024D3D4, DoublyLinkedList_RemoveByKey,
+   true duplicate landed within minutes (Update__16clRsContinueTaskFv, DoublyLinkedList_RemoveByKey,
    AssocTree_FreeAll); the one that did not (fn_8022ACE4) was not a true
    duplicate. `docs/sibling_candidates.md` still has ~17 untried rows.
 3. **Writing rules down as soon as they land**, in one place with an id.

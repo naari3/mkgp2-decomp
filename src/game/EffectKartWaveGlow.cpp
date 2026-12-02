@@ -23,7 +23,7 @@ extern const float lbl_806D540C, lbl_806D5424;
 void DrawEffect_Free(WaveGlowEffect *);
 void VfxSlot_BindResourceEx(void *, int, int);
 void VfxSlot_SetAnimSpeed(void *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetScaleUniform(float, void *);
 void *KartDriver_GetKartRootMtx(void *);
 void Mtx_TransposeToMtx44(float *, const void *);
 #ifdef __MWERKS__
@@ -55,7 +55,7 @@ void Effect_KartWaveGlow_Update(WaveGlowEffect *effect) {
         VfxSlot_BindResourceEx(effect->slot, 0x64, 0);
         VfxSlot_SetAnimSpeed(effect->slot, lbl_806D540C);
         effect->scale = lbl_806D5424;
-        VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+        VfxSlot_SetScaleUniform(effect->scale, effect->slot);
         ++effect->state;
         break;
     case 1:

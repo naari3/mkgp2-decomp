@@ -22,14 +22,14 @@ extern const float lbl_806D5790, lbl_806D57D8, lbl_806D57DC, lbl_806D57E0, lbl_8
 void Vec3_Copy(YawPitchVec *, const YawPitchVec *);
 void Vec3_Subtract_DestFirst(YawPitchVec *, const YawPitchVec *, const YawPitchVec *);
 float Vec3_Magnitude_Wrapper(const YawPitchVec *);
-void Vec3_Scale(YawPitchVec *, const YawPitchVec *, float);
+void Vec3_Scale(float, YawPitchVec *, const YawPitchVec *);
 void Vec3_Add_DestFirst(YawPitchVec *, const YawPitchVec *, const YawPitchVec *);
 float BuildOrientationFromYaw(float);
 float Vec3_HorizontalYawTo(const YawPitchVec *, const YawPitchVec *);
 void Matrix4_Identity(YawPitchMatrix *);
-void Mtx44_Scale_Uniform(YawPitchMatrix *, const YawPitchMatrix *, float);
-void Matrix4_PreMultiplyRotY(YawPitchMatrix *, const YawPitchMatrix *, float);
-void Matrix4_PreMultiplyRotX(YawPitchMatrix *, const YawPitchMatrix *, float);
+void Mtx44_Scale_Uniform(float, YawPitchMatrix *, const YawPitchMatrix *);
+void Matrix4_PreMultiplyRotY(float, YawPitchMatrix *, const YawPitchMatrix *);
+void Matrix4_PreMultiplyRotX(float, YawPitchMatrix *, const YawPitchMatrix *);
 #ifdef __MWERKS__
 void Mtx44_Translate(YawPitchMatrix *, const YawPitchMatrix *, YawPitchVec);
 #else
@@ -46,7 +46,7 @@ void Effect_BuildYawPitchScaleMtx_48(YawPitchEffect *effect, const YawPitchVec *
         Vec3_Copy(&effect->position, position);
         YawPitchVec *camera = &lbl_805DF3D0.position;
         Vec3_Subtract_DestFirst(&delta, camera, &effect->position);
-        Vec3_Scale(&delta, &delta, lbl_806D57D8 * (lbl_806D5790 / Vec3_Magnitude_Wrapper(&delta)));
+        Vec3_Scale(lbl_806D57D8 * (lbl_806D5790 / Vec3_Magnitude_Wrapper(&delta)), &delta, &delta);
         Vec3_Add_DestFirst(&effect->position, &effect->position, &delta);
         effect->scale = lbl_806D57D8 * scale;
         effect->alpha = alpha;
@@ -54,10 +54,10 @@ void Effect_BuildYawPitchScaleMtx_48(YawPitchEffect *effect, const YawPitchVec *
         effect->phase = BuildOrientationFromYaw(lbl_806D57DC + effect->phase);
         float yaw = BuildOrientationFromYaw(lbl_806D57E0 + Vec3_HorizontalYawTo(&effect->position, camera));
         Matrix4_Identity(&matrix);
-        Mtx44_Scale_Uniform(&matrix, &matrix, effect->scale);
-        Matrix4_PreMultiplyRotY(&matrix, &matrix, effect->phase);
-        Matrix4_PreMultiplyRotX(&matrix, &matrix, lbl_806D57E4);
-        Matrix4_PreMultiplyRotY(&matrix, &matrix, yaw);
+        Mtx44_Scale_Uniform(effect->scale, &matrix, &matrix);
+        Matrix4_PreMultiplyRotY(effect->phase, &matrix, &matrix);
+        Matrix4_PreMultiplyRotX(lbl_806D57E4, &matrix, &matrix);
+        Matrix4_PreMultiplyRotY(yaw, &matrix, &matrix);
         Mtx44_Translate(&matrix, &matrix, effect->position);
         DbgScene_CopyMatrix3x4Transpose(effect->matrix, &matrix);
     }

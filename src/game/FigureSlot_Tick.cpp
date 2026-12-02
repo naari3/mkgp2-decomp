@@ -4,7 +4,7 @@ static inline float InterpolateFigurePosition(float start, float delta, int tick
     return start + delta * (float)ticks / 12.0f;
 }
 
-extern "C" unsigned char fn_801C6744(FigureSlotView* self,int index) {
+extern "C" unsigned char FigureSlot_Tick(FigureSlotView* self,int index) {
     FigureSlot* slot=&self->slots[index];
     if(!slot->sprite) return 0;
     if(Sprite_AdvanceAnim(slot->sprite,lbl_806D9C7C) == 1) return 1;
@@ -21,7 +21,7 @@ extern "C" unsigned char fn_801C6744(FigureSlotView* self,int index) {
         fn_801A0550(slot->sprite);
         slot->sprite->SetPos(clFlowCup_data_8049AD58[index].x,lbl_806D9C80+clFlowCup_data_8049AD58[index].y);
         slot->sprite->SetScale(lbl_806D9C70);
-        fn_8019FF6C(slot->sprite,1);
+        SpriteAnim_SetFlag(slot->sprite,1);
         break;
     case 3:
         Sprite_Destroy(slot->sprite,1); slot->state=0; slot->sprite=0; return 0;

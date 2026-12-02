@@ -20,12 +20,13 @@ int fn_8028AF48(int node, unsigned char *players, unsigned char *width);
 int fn_8028A808(int node, unsigned char *channels, unsigned char *width);
 int fn_8028ACEC(int node, unsigned char *counters);
 int fn_8028AE64(int node, unsigned char player, unsigned char byte);
-int fn_8028A740(int node, unsigned char channel);
-int fn_8028AC1C(int node, unsigned char counter);
+int AmJvs_GetAnalog(int node, unsigned char channel);
+int AmJvs_GetCoin(int node, unsigned char counter);
 int fn_80293580(void);
 extern unsigned short g_jvsOperatorBits[16];
 extern volatile unsigned short g_jvsPlayerButtons[16];
-extern unsigned char lbl_80598A60[];
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern int g_steeringMaxRange;
 extern int g_steeringCenterRaw;
 extern int g_accelCenterRaw;
@@ -146,12 +147,12 @@ int clInputJAMMA::Poll()
         }
         for (i = 0; i < analogCount; ++i) {
             if (analogIndex < 8) {
-                g_jvsOperatorBits[ANALOG_BASE + analogIndex++] = fn_8028A740(node, (unsigned char)i);
+                g_jvsOperatorBits[ANALOG_BASE + analogIndex++] = AmJvs_GetAnalog(node, (unsigned char)i);
             }
         }
         for (i = 0; i < counterCount; ++i) {
             if (counterIndex < 4) {
-                g_jvsOperatorBits[COUNTER_BASE + counterIndex++] = fn_8028AC1C(node, (unsigned char)i);
+                g_jvsOperatorBits[COUNTER_BASE + counterIndex++] = AmJvs_GetCoin(node, (unsigned char)i);
             }
         }
         if (node <= fn_8028B0B4() - 2) break;
@@ -287,7 +288,7 @@ void clInputJAMMA::Read()
         }
     }
 
-    if (lbl_80598A60[0x44] == 1) {
+    if (lbl_80598A60.itemButton2000 == 1) {
         if (mPrev & 0x4000) {
             mRepeatA = 0x12;
         } else if (mRepeatA != 0) {
@@ -300,7 +301,7 @@ void clInputJAMMA::Read()
         bits &= ~0x4000;
     }
 
-    if (lbl_80598A60[0x45] == 1) {
+    if (lbl_80598A60.itemButton400 == 1) {
         if (mPrev & 0x8000) {
             mRepeatB = 0x12;
         } else if (mRepeatB != 0) {

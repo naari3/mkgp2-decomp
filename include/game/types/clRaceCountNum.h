@@ -9,9 +9,9 @@ struct clYTaskInterface {
     virtual void Update();
     virtual void Draw();
     unsigned int id;
-    int field08;
-    int field0C;
-    clYTaskInterface(int id_) : id(id_), field08(0), field0C(0) {}
+    int wait;
+    int finishState;
+    clYTaskInterface(int id_) : id(id_), wait(0), finishState(0) {}
 };
 
 struct clCTaskInterface : clYTaskInterface {

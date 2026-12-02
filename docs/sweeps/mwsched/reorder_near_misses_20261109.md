@@ -15,10 +15,10 @@ the scheduler's reason. How to act on a reason (docs/mwcc_internals.md):
 
 | fn | unit | % | diff rows | reasons |
 |---|---|---|---|---|
-| `fn_80227B98` | game/DNBress_nm3 | 99.17 | 2 | debugger failed |
+| `__ct__9clDNBressFv` | game/DNBress_nm3 | 99.17 | 2 | debugger failed |
 | `Effect_DustBurst4_Update` | game/EffectDustBurst4 | 98.43 | 2 | not ready, order, critical |
 | `EffectItemChainIndicator_Tick` | game/EffectItemChainIndicator_Tick | 99.70 | 2 | rank |
-| `fn_80245E6C` | game/HudFlow20Update | 98.92 | 2 | uncovering |
+| `Update__8clNoDispFv` | game/HudFlow20Update | 98.92 | 2 | uncovering |
 | `SpriteGroup_CreateOrInit` | game/SpriteGroupCreate | 95.65 | 2 | not ready x2, memory |
 | `Terrain_WallEdgeTest` | game/Terrain_WallEdgeTest | 99.42 | 2 | - |
 | `CalcEarnedCoins` | game/anon_80216568 | 98.53 | 2 | - |
@@ -28,7 +28,7 @@ the scheduler's reason. How to act on a reason (docs/mwcc_internals.md):
 | `fn_8028CB64` | triforce/amnet_nm3 | 96.55 | 2 | - |
 | `fn_802854B0` | triforce/jvsio | 99.88 | 2 | - |
 | `CardData_InitDefaults` | game/CardData_InitDefaults | 99.92 | 3 | - |
-| `fn_8018F8A8` | game/objview/fn_8018F8A8 | 99.05 | 3 | rank x2 |
+| `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | game/objview/fn_8018F8A8 | 99.05 | 3 | rank x2 |
 | `VoiceEvent_PushRace` | game/sprite/VoiceEvent_PushRace | 98.71 | 3 | order, unit was busy |
 | `Card_VerifyChecksum` | game/Card_VerifyChecksum | 96.21 | 4 | - |
 | `fn_8022ACE4` | game/EnemyFace | 98.61 | 4 | debugger failed |
@@ -66,7 +66,7 @@ ours: mr      r31,r28  before  addi    r30,r1,156   (lines 0, 0)
    -> cycle 0: both ready, #1 wins on rank: #1 {'critical': True, 'uncovering': 0, 'height': 1, 'rank': 0} vs #2 {'critical': True, 'uncovering': 0, 'height': 1, 'rank': 2}
 ```
 
-### fn_80245E6C (game/HudFlow20Update)
+### Update__8clNoDispFv (game/HudFlow20Update)
 ```
 ours: lwz     r30,28(r31)  before  addi    r3,r3,0   (lines 56, 55)
    -> cycle 1: both ready, #6 wins on uncovering: #6 {'critical': False, 'uncovering': 1, 'height': 3, 'rank': 3} vs #3 {'critical': False, 'uncovering': 0, 'height': 6, 'rank': 2}
@@ -98,7 +98,7 @@ ours: lfs     f5,68(r1)  before  lfs     f7,72(r1)   (lines 60, 60)
    -> cycle 0: both ready, #2 wins on order: #2 {'critical': False, 'uncovering': 1, 'height': 20, 'rank': 3} vs #4 {'critical': False, 'uncovering': 1, 'height': 20, 'rank': 3}
 ```
 
-### fn_8018F8A8 (game/objview/fn_8018F8A8)
+### __ct__9MorphNodeFP8HSD_JObjP8HSD_JObj (game/objview/fn_8018F8A8)
 ```
 ours: mr      r31,r27  before  addi    r30,r1,8   (lines 24, 24)
    -> cycle 0: both ready, #2 wins on rank: #2 {'critical': True, 'uncovering': 0, 'height': 1, 'rank': 0} vs #0 {'critical': True, 'uncovering': 0, 'height': 1, 'rank': 2}
@@ -201,10 +201,10 @@ the same code as our real build for this function.
 
 | fn | stand-in | reasons (phase:kind) | note |
 |---|---|---|---|
-| `fn_80227B98` | differs | - |  |
+| `__ct__9clDNBressFv` | differs | - |  |
 | `Effect_DustBurst4_Update` | same | post-RA:not-ready:latency, post-RA:order, post-RA:critical |  |
 | `EffectItemChainIndicator_Tick` | same | pre-RA:rank |  |
-| `fn_80245E6C` | same | pre-RA:uncovering | resched: MATCH if B31 re-scheduled post-RA |
+| `Update__8clNoDispFv` | same | pre-RA:uncovering | resched: MATCH if B31 re-scheduled post-RA |
 | `SpriteGroup_CreateOrInit` | same | pre-RA:not-ready:latency, pre-RA:not-ready:preds, pre-RA:dependence:memory |  |
 | `Terrain_WallEdgeTest` | same | - | register diff, not a pure reorder |
 | `CalcEarnedCoins` | same | - | register diff, not a pure reorder |
@@ -214,7 +214,7 @@ the same code as our real build for this function.
 | `fn_8028CB64` | same | post-RA:not-ready:latency |  |
 | `fn_802854B0` | differs | pre-RA:dependence:RAW |  |
 | `CardData_InitDefaults` | same | - | resched: MATCH if last block B18 re-scheduled post-RA (epilogue) |
-| `fn_8018F8A8` | same | pre-RA:rank x2 |  |
+| `__ct__9MorphNodeFP8HSD_JObjP8HSD_JObj` | same | pre-RA:rank x2 |  |
 | `VoiceEvent_PushRace` | same | pre-RA:order, pre-RA:unit-busy |  |
 | `Card_VerifyChecksum` | same | - | register/prologue diff (save of r29), not a pure reorder |
 | `fn_8022ACE4` | differs | - |  |
@@ -236,4 +236,4 @@ the same code as our real build for this function.
 
 Post-RA reasons (blocks scheduled again after regalloc) are new: the first run only read pre-RA
 blocks. Across all 183 near misses at 90-99.99% (report.json), re-scheduling the last block or every block after regalloc turns exactly three into matches:
-fn_801D7610, CardData_InitDefaults, fn_80245E6C (docs/gave_up.md rows updated).
+fn_801D7610, CardData_InitDefaults, Update__8clNoDispFv (docs/gave_up.md rows updated).

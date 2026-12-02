@@ -40,7 +40,7 @@ void FinalLapCoinJump_Tick(DrawEffect *self)
     case 0:
         self->child = DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
         if (self->child != 0) {
-            *(unsigned int *)(self->child + 0x10) = 1;
+            self->children[0]->variant = 1;
         }
         self->slot.alpha = 0.0f;
         self->flags[0] = -1;
@@ -51,7 +51,7 @@ void FinalLapCoinJump_Tick(DrawEffect *self)
 
     if (self->finished) {
         if (self->child != 0) {
-            *(signed char *)(self->child + 0xC9) = 1;
+            self->children[0]->finished = 1;
         }
         self->child = 0;
         if (self->flags[0] >= 0) {

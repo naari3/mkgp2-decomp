@@ -64,8 +64,8 @@ index 9b4c287..d6972b1 100644
 -extern void Vec3_Copy();
 -extern void Vec3_HorizontalYawTo();
 -extern void Vec3_PitchTo();
--extern void fn_8011D890();
--extern void fn_80231B74();
+-extern void Resource_LoadTexUV();
+-extern void FaceEffect_IsEmblemId__Fi();
 -extern void PSMTXMultVec();
 -extern void GXSetAlphaCompare();
 -extern void HSD_StateInvalidate();
@@ -158,9 +158,9 @@ index 9b4c287..d6972b1 100644
 +extern void Object_BindMatrixSource(void *obj, Mtx34 m, int flag);
 +extern void Object_DriveAnimMatrix(void *obj);
 +extern void Object_RenderJObjTree(void *obj, int mask);
-+extern unsigned char fn_80231B74(int id);
++extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
 +extern void Mtx44_TransformVec3(Vec3 *out, Mtx44 m, Vec3 v);
-+extern unsigned char fn_8011D890(int id, float uv[2][2], int flags);
++extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
  
 -/* --- asm function bodies (.text order = fn address order) --- */
 -asm void CarrotItemEffect_Render(void) { /* 0x800B23CC size:0x698 */
@@ -418,7 +418,7 @@ index 9b4c287..d6972b1 100644
 -    stw r0, 0xa0(r1)
 -    beq CarrotItemEffect_Render_L_800B2878
 -    lwz r3, 0x8(r23)
--    bl fn_80231B74
+-    bl FaceEffect_IsEmblemId__Fi
 -    clrlwi. r0, r3, 24
 -    bne CarrotItemEffect_Render_L_800B27F0
 -    lfs f0, 0xa8(r1)
@@ -517,7 +517,7 @@ index 9b4c287..d6972b1 100644
 -    beq CarrotItemEffect_Render_L_800B2A00
 -    addi r4, r1, 0x5c
 -    li r5, 0x0
--    bl fn_8011D890
+-    bl Resource_LoadTexUV
 -    clrlwi. r0, r3, 24
 -    beq CarrotItemEffect_Render_L_800B2A18
 -    mr r24, r26
@@ -717,7 +717,7 @@ index 9b4c287..d6972b1 100644
 +    *(CarrotPts *)pts = rd->pts;
 +    *(CarrotUvIdx *)uvIdx = rd->uvIdx;
 +    if (q->ids[1] != -1) {
-+        if (!fn_80231B74(q->ids[0])) {
++        if (!FaceEffect_IsEmblemId__Fi(q->ids[0])) {
 +            for (i = 0; i < 4; i++) {
 +                pts[i].y += lbl_806D50D8;
 +            }
@@ -739,7 +739,7 @@ index 9b4c287..d6972b1 100644
 +    }
 +    for (k = 1; k >= 0; k--) {
 +        if (q->ids[k] != -1) {
-+            if (!fn_8011D890(q->ids[k], uv, 0)) {
++            if (!Resource_LoadTexUV(q->ids[k], uv, 0)) {
 +                return;
 +            }
 +            for (j = 0; j < 3; j++) {

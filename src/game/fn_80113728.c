@@ -33,9 +33,9 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void Matrix4_Identity(Mtx44 *m);
-extern void Matrix4_PreMultiplyTranslation(Mtx44 *dst, Mtx44 *src, float x, float y, float z);
+extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 *dst, Mtx44 *src);
 extern void Mtx44_Scale_PerAxis(Mtx44 *dst, Mtx44 *src, float x, float y, float z);
-extern void Matrix4_PreMultiplyRotY(Mtx44 *dst, Mtx44 *src, float a);
+extern void Matrix4_PreMultiplyRotY(float a, Mtx44 *dst, Mtx44 *src);
 extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(Mtx34 *dst, Mtx44 *src);
 extern void VfxEffect_UpdateChildSpinMatrix_Helper(void *e, Mtx34 *m);
@@ -202,9 +202,9 @@ void fn_80113728(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
     if (sub->fx != 0) {
         Matrix4_Identity(&m);
-        Matrix4_PreMultiplyTranslation(&m, &m, 0.0f, 0.0f, 0.5f);
+        Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, &m, &m);
         Mtx44_Scale_PerAxis(&m, &m, self->scale, self->scale, self->scale);
-        Matrix4_PreMultiplyRotY(&m, &m, self->rotation.y);
+        Matrix4_PreMultiplyRotY(self->rotation.y, &m, &m);
         tp = self->position;
         Mtx44_Translate(&m, &m, &tp);
         DbgScene_CopyMatrix3x4Transpose(&m34, &m);

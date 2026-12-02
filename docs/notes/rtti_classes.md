@@ -10,8 +10,8 @@ class MWCC leaves:
 | object | layout | where |
 | --- | --- | --- |
 | record | `{ const char *name; void *baseList; }` (base list 0 without bases) | `.sdata` (8 bytes) |
-| base list | `{ record, offset }` per ancestor, then `0` | `.data`, just before the vtable |
-| vtable | `{ record, offset to top, slot 0, slot 1, ... }` | `.data` |
+| base list | `{ record, offset }` per ancestor, then `0` | `.data`, just before the __vt__9clCGameKP |
+| __vt__9clCGameKP | `{ record, offset to top, slot 0, slot 1, ... }` | `.data` |
 
 A class with two bases has its secondary tables right after the primary one
 in the same object (`{ record, -offset, slots }`). Pure virtual slots are 0.
@@ -20,15 +20,15 @@ A class defined entirely in a header gets one table per unit that needs it
 
 `python3 tools/rtti_classes.py` reads all of it (from `orig/.../main.dol`, or
 from the committed `docs/notes/rtti_classes.tsv` when there is no dol) and
-prints one row per vtable: real class name, ancestors, the symbol the table
+prints one row per __vt__9clCGameKP: real class name, ancestors, the symbol the table
 has today, the unit its data is in, the functions in its slots.
 `--class clScreenEffect` shows one class with its slots; `--tsv` regenerates
 the table.
 
 Numbers on 2026-11-10: **416 vtables, 388 class names**, 353 of the tables
 written by hand in `src/game/autodata`. Only 62 symbols carry the real class
-name: `TripletFaderOwner_vtable_804EECDC` is `clRnkDisp : clCDispInterface`,
-`TransitionEffect_data_803FE37C` is `clScreenEffect :
+name: `__vt__9clRnkDisp` is `clRnkDisp : clCDispInterface`,
+`__vt__14clScreenEffect` is `clScreenEffect :
 teSingleton<clScreenEffect>`. The sources use 445 invented class names for
 these (`tools/extab_user_renames.json`, `__vt__` rows). The common ancestors
 are `clYTaskInterface` (47 classes), `clSceneInterface` (35), `clJobRunner`
@@ -37,13 +37,13 @@ are `clYTaskInterface` (47 classes), `clSceneInterface` (35), `clJobRunner`
 `tools/port_readiness.py` reports "Vtables written out by hand as data" and
 "Vtables whose symbol carries the real class name" from the same data.
 
-## Turning one hand-written vtable into a real class: clScreenEffect
+## Turning one hand-written __vt__9clCGameKP into a real class: clScreenEffect
 
 Done 2026-11-10 (`src/game/TransitionEffect.cpp`), main.dol unchanged. It took
 about 35 minutes and 22 compiles, most of them spent finding the rules below;
 with the rules known the next class of this shape should be much quicker.
 
-What the RTTI table said: `TransitionEffect_data_803FE37C` is the vtable of
+What the RTTI table said: `__vt__14clScreenEffect` is the __vt__9clCGameKP of
 `clScreenEffect : teSingleton<clScreenEffect>`, its only slot is the
 destructor `TransitionEffect_Dtor`, which was a unit of its own in front of
 `TransitionEffect.cpp`; the weak table of the template base sits after that
@@ -55,8 +55,8 @@ Steps:
 1. Merge the destructor's unit into the unit that follows it (splits.txt,
    configure.py, extab_user_renames.json).
 2. Take the class data out of the data-only units with
-   `python3 tools/autodata_carve.py SEC LO HI` (base list + vtable, the weak
-   base vtable, the two RTTI records in `.sdata`, the name strings in
+   `python3 tools/autodata_carve.py SEC LO HI` (base list + __vt__9clCGameKP, the weak
+   base __vt__9clCGameKP, the two RTTI records in `.sdata`, the name strings in
    `.rodata`) and add the ranges to the unit. String literals that follow
    the names up to the next 8-byte boundary have to come along, written as
    literals in the code.
@@ -73,7 +73,7 @@ Rules found on the way (GC/1.3.2):
 - **Data order tells the mode.** Without `-inline deferred` the compiler emits
   vtables, base lists and RTTI names at the very end of the unit, after all
   jump tables, in every compiler version. With it they come first. A base
-  list and vtable in front of the unit's jump tables therefore means
+  list and __vt__9clCGameKP in front of the unit's jump tables therefore means
   deferred code generation (the same sign as matching_rules section 6).
 - **Deferred means reverse source order** for ordinary functions, and an
   inline function that is needed out of line (here: member destructors named
@@ -96,7 +96,7 @@ Rules found on the way (GC/1.3.2):
 `src/game/clMenuInput.cpp` replaces four one-function units and the first
 function of a fifth. Differences from clScreenEffect:
 
-- **Not deferred.** The data order is weak base vtable, base list, vtable,
+- **Not deferred.** The data order is weak base __vt__9clCGameKP, base list, __vt__9clCGameKP,
   and the functions are in source order with the weak base destructor last,
   which is what the compiler does without `-inline deferred`. So the mode is
   per unit; read it from the data order before starting.
@@ -104,7 +104,7 @@ function of a fifth. Differences from clScreenEffect:
   allocation that is freed when the constructor throws. As
   `new ServiceMenu(-1)` the compiler writes that table itself.
 - Where the unit ends: the weak destructor of `teSingleton<X>` is the last
-  function of X's file (slot 0 of the `teSingleton<X>` vtable in
+  function of X's file (slot 0 of the `teSingleton<X>` __vt__9clCGameKP in
   `rtti_classes.py`), so the file runs from X's own destructor to there.
   For the ten singleton classes this gives 1 to 5 of today's units each.
 
@@ -112,7 +112,7 @@ function of a fifth. Differences from clScreenEffect:
 
 `src/game/clLineManager.cpp` replaces `CourseData_LoadPathTable.cpp` (the
 constructor), `CourseData_Lookup.c` and two data-only units. Deferred mode
-again (data order base list, vtable, weak base vtable). New rules:
+again (data order base list, __vt__9clCGameKP, weak base __vt__9clCGameKP). New rules:
 
 - **Under deferred mode the file does not start at the class destructor.**
   The constructor sits before it in the binary, so it is later in the
@@ -151,16 +151,34 @@ destructor, two array-element destructors, the node constructors) and
 `include/game/clDrawMan_private.h`, which already had the class almost
 written. Went straight through with the rules above:
 
-- The data order (base list, vtable, weak base vtable) was again the
+- The data order (base list, __vt__9clCGameKP, weak base __vt__9clCGameKP) was again the
   deferred one; the same source without `-inline deferred` gives weak base
-  vtable first, also when the destructor is the first function. **So far:
-  base vtable first = not deferred, base list first = deferred.**
+  __vt__9clCGameKP first, also when the destructor is the first function. **So far:
+  base __vt__9clCGameKP first = not deferred, base list first = deferred.**
 - Deferred, so the source is in reverse address order, the destructor last.
 - The element destructors and constructors (`DrawNode`, `DrawBucket`) are
   plain out-of-line definitions; `delete[]` of a class with a destructor is
   the `__destroy_new_array` call the old C file spelled by hand.
 - The weak `ScopedTimer` destructor lands in the middle of the object and
   the linker drops it, as before.
+- **Solved 2026-12-02** (no order tables): teSingleton from
+  `game/types/teSingleton.h` (inline virtual destructor, `ms_instance`
+  renamed to lbl_806D10AC) under `-sym on`, and clDrawManager's constructor
+  as an ordinary out-of-line definition between GetOrCreate and the
+  DrawBucket constructor. It is generated right before GetOrCreate, its
+  cleanup names ~teSingleton (generated next, where the target has it), and
+  it is inlined into GetOrCreate and dead-stripped. Its extab entry is
+  dropped at link but takes the first two padding slots, so extab_padding
+  repeats `C6 02` four times.
+- Same in TransitionEffect.cpp ("clScreenEffect", solved 2026-12-02): the
+  member holder templates in `game/TransitionEffectMembers.h`, the
+  constructor out of line between Tick and the destructor; its cleanup
+  flushes every member destructor and the base one in destruction order
+  right after ~clScreenEffect. The Fade/Iris/Shake/Flash/Quad parts have an
+  empty inline destructor (that is what gives `delete p` the null test the
+  target has). The dead constructor shifted raw .text offsets, which made
+  tools/postprocess_sdata2.py rename a literal by raw offset; it now matches
+  relocs in a function the target has by function-relative position only.
 
 ### Fifth: clTPLLoad / clTPLexp (parked, then landed 2026-12-01)
 
@@ -179,11 +197,11 @@ extab symbol keeps its 4-byte .comment alignment, so the 4-byte shift is gone
 The second (unused) constructor of the draft was dropped.
 Two rules from it that hold in general:
 
-- MWCC puts the vtable pointer where the first virtual function is
+- MWCC puts the __vt__9clCGameKP pointer where the first virtual function is
   declared, so declare the virtual destructor before the data members of a
   class without bases (also what other ABIs expect).
 - A member that the constructor stores before it stores the class's own
-  vtable pointer belongs to the base class.
+  __vt__9clCGameKP pointer belongs to the base class.
 
 ### Rules for every converted class
 
@@ -249,16 +267,16 @@ Things that are easy to get wrong:
 
 - A weak table of a header-only base (`clMapEffectParts`, the interface
   classes) is emitted by every unit that needs it and the linker keeps one
-  copy per unit in this binary, so the same class has several vtable rows
+  copy per unit in this binary, so the same class has several __vt__9clCGameKP rows
   in the tsv. Each belongs to the unit whose data it sits in; do not try to
   merge them into one.
 - A function that is in the object but not in the target (weak
   `ScopedTimer` destructor, an uncalled member) is fine as long as mwld
   drops it; check the linked addresses, not the object size.
 - The unit's first `.data` object must be where the original file's was.
-  If the vtable is not 8-aligned, data of the same file precedes it and has
+  If the __vt__9clCGameKP is not 8-aligned, data of the same file precedes it and has
   to move into the unit too.
-- Other units that name the vtable symbol (`extern void *X_vtable[]`,
+- Other units that name the __vt__9clCGameKP symbol (`extern void *X_vtable[]`,
   stores of the vptr by hand in constructors written as C) keep linking,
   because the symbol name is kept by the rename; converting those
   constructors is part of the same class and should go in the same unit.
@@ -276,27 +294,27 @@ not mechanical.
 ## r1_c8_20261111
 Source: Codex worker r1_c8_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-Added working-note paragraph on vtable symbol sizes including inter-unit alignment, lens successful size correction and camera following-unit alignment blocker.
+Added working-note paragraph on __vt__9clCGameKP symbol sizes including inter-unit alignment, lens successful size correction and camera following-unit alignment blocker.
 
 ## r2_c11_20261111
 Source: Codex worker r2_c11_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clMRAirShip converted in game/objview/fn_801869F8.cpp: four source units merged, deferred reverse definitions, canonical clMapEffectParts base, compiler RTTI and vtable 80495BBC, SHA-1 unchanged. A Vec3f snapshot uses copy initialization before declaring its delta local to preserve the original integer copy and stack layout; assigning the same POD later in C++ instead emitted scalar FP loads/stores. Assertion helpers use literals so strings pool after compiler RTTI names. No new general compiler rule was traced.
+clMRAirShip converted in game/objview/clMRAirShip.cpp: four source units merged, deferred reverse definitions, canonical clMapEffectParts base, compiler RTTI and __vt__9clCGameKP 80495BBC, SHA-1 unchanged. A Vec3f snapshot uses copy initialization before declaring its delta local to preserve the original integer copy and stack layout; assigning the same POD later in C++ instead emitted scalar FP loads/stores. Assertion helpers use literals so strings pool after compiler RTTI names. No new general compiler rule was traced.
 
 ## r2_c17_20261111
 Source: Codex worker r2_c17_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clRBSatellite is a small deferred clMapEffectParts descendant: ctor, dtor, Update definitions in reverse target order emit all owned text/data/RTTI exactly. Its vtable symbol included four bytes of inter-unit alignment; correct size is 0x18. (n3, 2026-12-01: this note was written by a worker whose code never reached main; the conversion landed then as src/game/objview/clRBSatellite.cpp, replacing objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp, and the fn_8018E510 entry of the ctor-bridge list in configure.py is gone. The assert text "!(jobj->flags & JOBJ_USE_QUATERNION)" has to be a literal of the unit: left in an autodata file of its own it moved to the next 8-byte boundary.)
+clRBSatellite is a small deferred clMapEffectParts descendant: ctor, dtor, Update definitions in reverse target order emit all owned text/data/RTTI exactly. Its __vt__9clCGameKP symbol included four bytes of inter-unit alignment; correct size is 0x18. (n3, 2026-12-01: this note was written by a worker whose code never reached main; the conversion landed then as src/game/objview/clRBSatellite.cpp, replacing objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp, and the __ct__13clRBSatelliteFP8HSD_JObj entry of the ctor-bridge list in configure.py is gone. The assert text "!(jobj->flags & JOBJ_USE_QUATERNION)" has to be a literal of the unit: left in an autodata file of its own it moved to the next 8-byte boundary.)
 
 ## r3_c7_20261111
 Source: Codex worker r3_c7_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-When expanding a converted TU backwards from an existing 4-aligned jump-table section to its 8-aligned class data, remove its obsolete DATA_ALIGN4_TUS opt-in. clMnCardT02 changed .data start 804EC044 -> 804EBFF0; retaining the override left the compiler vtable four bytes early despite 100% object comparisons. Restoring default MWLD alignment gave the exact DOL.
+When expanding a converted TU backwards from an existing 4-aligned jump-table section to its 8-aligned class data, remove its obsolete DATA_ALIGN4_TUS opt-in. clMnCardT02 changed .data start 804EC044 -> 804EBFF0; retaining the override left the compiler __vt__9clCGameKP four bytes early despite 100% object comparisons. Restoring default MWLD alignment gave the exact DOL.
 
 ## r3_c20_20261111
 Source: Codex worker r3_c20_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clRsContinueTaskBT converted in game/BattleContinueScene.cpp using canonical clMnCardClasses.h bases, deferred reverse definitions and explicit VHolder<Panel> dtor specialization; compiler vtable 804EF054, base lists, RTTI and name pool exact, clang OK, main.dol SHA1 unchanged. No new compiler rule found.
+clRsContinueTaskBT converted in game/BattleContinueScene.cpp using canonical clMnCardClasses.h bases, deferred reverse definitions and explicit VHolder<Panel> dtor specialization; compiler __vt__9clCGameKP 804EF054, base lists, RTTI and name pool exact, clang OK, main.dol SHA1 unchanged. No new compiler rule found.
 
 ## r3_c21_20261111
 Source: Codex worker r3_c21_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -306,7 +324,7 @@ clStartNum/clStartGo: deferred reverse function definitions plus -inline deferre
 ## r4_c2_20261111
 Source: Codex worker r4_c2_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clCSSceneCardBrowse converted in game/SceneList_80157EA8.cpp, merging game/Scene_8015B698.cpp. Deferred reverse definitions and direct member Update/Draw preserve 13 native functions; compiler vtable 8049003C, base list, RTTI/name pool exact. Uncalled marked diagnostic member preserves the final clCSPartsInerface pooled string, following clLineManager precedent. Canonical clSceneInterface explicitly spells its three tail-padding bytes. Clang OK; coordinator full DOL SHA-1 unchanged. No new general compiler rule traced.
+clCSSceneCardBrowse converted in game/SceneList_80157EA8.cpp, merging game/Scene_8015B698.cpp. Deferred reverse definitions and direct member Update/Draw preserve 13 native functions; compiler __vt__9clCGameKP 8049003C, base list, RTTI/name pool exact. Uncalled marked diagnostic member preserves the final clCSPartsInerface pooled string, following clLineManager precedent. Canonical clSceneInterface explicitly spells its three tail-padding bytes. Clang OK; coordinator full DOL SHA-1 unchanged. No new general compiler rule traced.
 
 ## r4_c17_20261111
 Source: Codex worker r4_c17_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -331,7 +349,7 @@ clCallback/clShadow: preserve the standalone base destructor TU separately from 
 ## r7_c9_20261111
 Source: Codex worker r7_c9_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-nsEffectSpeed::clActionMueScale/clAction/clActionSpeedScale converted together in game/EffectSpeedAction_SpeedScale_Dtor.cpp (four code TUs merged). Deferred reverse definitions retain all 14 functions / 1968 B. Declaring MueScale::Reset first and SpeedScale::Process first chooses vtable keys whose generation reproduces MueScale/base/SpeedScale data order; RTTI names and sdata then match too. Last vtable symbol size corrected 0x18 -> 0x14, excluding 4-byte inter-unit alignment. All six owned sections, clang, 25 linked symbol addresses and full DOL SHA-1 verified. This is an object/full-link observation, not a compiler-source trace.
+nsEffectSpeed::clActionMueScale/clAction/clActionSpeedScale converted together in game/EffectSpeedAction_SpeedScale_Dtor.cpp (four code TUs merged). Deferred reverse definitions retain all 14 functions / 1968 B. Declaring MueScale::Reset first and SpeedScale::Process first chooses __vt__9clCGameKP keys whose generation reproduces MueScale/base/SpeedScale data order; RTTI names and sdata then match too. Last __vt__9clCGameKP symbol size corrected 0x18 -> 0x14, excluding 4-byte inter-unit alignment. All six owned sections, clang, 25 linked symbol addresses and full DOL SHA-1 verified. This is an object/full-link observation, not a compiler-source trace.
 
 ## r7_c11_20261111
 Source: Codex worker r7_c11_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -341,7 +359,7 @@ clGameSingle converted in game/RaceScene_RenderPass.cpp, merging FrameUpdate/Dto
 ## r7_c13_20261111
 Source: Codex worker r7_c13_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clSeqEnding/clStageSelect/clTitle share one nondeferred TU: ordinary address-order definitions preserve all 12 functions, and the compiler emits class data SeqEnding/StageSelect/Title in reverse at the end. Base-list-first alone cannot distinguish deferred mode when the external canonical base emits no weak vtable in the TU. Deferred reverse definitions matched text but reversed all class data; all-inline deferred recovered data but moved methods after factories. Keep debug-label strings external here so compiler RTTI names alone occupy 80328D90..80328DB8. Existing #align4 .sdata2 directive handles short clTitle name at 806D4F34. Object/full-link observations, not a traced general compiler rule. Full DOL exact.
+clSeqEnding/clStageSelect/clTitle share one nondeferred TU: ordinary address-order definitions preserve all 12 functions, and the compiler emits class data SeqEnding/StageSelect/Title in reverse at the end. Base-list-first alone cannot distinguish deferred mode when the external canonical base emits no weak __vt__9clCGameKP in the TU. Deferred reverse definitions matched text but reversed all class data; all-inline deferred recovered data but moved methods after factories. Keep debug-label strings external here so compiler RTTI names alone occupy 80328D90..80328DB8. Existing #align4 .sdata2 directive handles short clTitle name at 806D4F34. Object/full-link observations, not a traced general compiler rule. Full DOL exact.
 
 ## r7_c18_20261111
 Source: Codex worker r7_c18_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -371,7 +389,7 @@ clEnemyFace/clEFace3D converted in EnemyFace_exact2.cpp + EnemyFace_nm4.cpp: fou
 ## r7_c47_20261111
 Source: Codex worker r7_c47_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clMnCardRenew: if carving all ancestor names would leave an 8-aligned autodata tail at 803EF454, the existing extern: string rename mechanism can leave the ancestor names in autodata and carve only the derived name (803EF408..418). Tail 803EF418 is 8 aligned; compiler still emits all RTTI records/base lists and the derived vtable. DATA_ALIGN4_TUS only pins .data and does not fix a .rodata tail. All sections, ten functions and full DOL SHA-1 exact.
+clMnCardRenew: if carving all ancestor names would leave an 8-aligned autodata tail at 803EF454, the existing extern: string rename mechanism can leave the ancestor names in autodata and carve only the derived name (803EF408..418). Tail 803EF418 is 8 aligned; compiler still emits all RTTI records/base lists and the derived __vt__9clCGameKP. DATA_ALIGN4_TUS only pins .data and does not fix a .rodata tail. All sections, ten functions and full DOL SHA-1 exact.
 
 ## r8_c9_20261112
 Source: Codex worker r8_c9_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -386,7 +404,7 @@ clCSSceneNextRace converted using existing mechanisms: own name pool at 80369684
 ## r8_c11_20261112
 Source: Codex worker r8_c11_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-r8_c11: clCSPartsPlatform converts in PodiumPose.c without merging the surrounding CSParts units. As already observed for r7_c13, base-list-first is not proof of deferred mode when the canonical base vtable is external: nondeferred ordinary source order preserves the existing eager PoseChar asm ctor. An approved marked uncalled diagnostic member pools RTTI names before ceremony/trpy/flower filenames. Split the existing 80360B81 padding+pointer-table symbol at 80360B84 and the resource filename pool at 80360C44/54/64; this removes synthetic R_PPC_NONE objdiff mismatches. Six sections, ten retained functions, clang and full source-linked SHA-1 exact. This is an application of existing rules and object/link evidence, not a new compiler-source trace.
+r8_c11: clCSPartsPlatform converts in PodiumPose.c without merging the surrounding CSParts units. As already observed for r7_c13, base-list-first is not proof of deferred mode when the canonical base __vt__9clCGameKP is external: nondeferred ordinary source order preserves the existing eager PoseChar asm ctor. An approved marked uncalled diagnostic member pools RTTI names before ceremony/trpy/flower filenames. Split the existing 80360B81 padding+pointer-table symbol at 80360B84 and the resource filename pool at 80360C44/54/64; this removes synthetic R_PPC_NONE objdiff mismatches. Six sections, ten retained functions, clang and full source-linked SHA-1 exact. This is an application of existing rules and object/link evidence, not a new compiler-source trace.
 
 ## r8_c16_20261112
 Source: Codex worker r8_c16_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -401,12 +419,12 @@ clMiyazaki uses the approved uncalled diagnostic member to emit its trailing lab
 ## r8_c28_20261112
 Source: Codex worker r8_c28_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clRsCardT1 converts without merging the nondeferred setup and deferred transition TUs: declare Finish first so its existing definition in SceneRoleTransitions selects the vtable key owner, ahead of the continue-family data. Canonical shared class/header, existing extern ancestor bridges and DATA_ALIGN4_WEAK_TUS preserve 35 primary functions, owned sections, exact linked addresses and full DOL SHA-1. Existing-mechanism object/link observation, not a new compiler-source rule.
+clRsCardT1 converts without merging the nondeferred setup and deferred transition TUs: declare Finish first so its existing definition in SceneRoleTransitions selects the __vt__9clCGameKP key owner, ahead of the continue-family data. Canonical shared class/header, existing extern ancestor bridges and DATA_ALIGN4_WEAK_TUS preserve 35 primary functions, owned sections, exact linked addresses and full DOL SHA-1. Existing-mechanism object/link observation, not a new compiler-source rule.
 
 ## r9_c4_20261112
 Source: Codex worker r9_c4_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-RULE (GC/2.7, clAreaData family): vtable order follows the LIFO class-action queue, not class declaration or destructor-body order. CDecl_SetupClassLayout selects the first lexically declared non-inline, non-pure virtual as the key; CClass_MemberDef queues its class when that key is defined. Without a key, CClass_MakeStaticActionClass installs a lazy vtable callback, queued by CInline_ObjectAddrRef on the first generated address reference. CParser_NewClassAction prepends, and CParser_GlobalCleanup(TRUE) emits one class then drains inline exports before the next class. In a simple non-template class, CScope list insertion, CClass_BuildOVClassTree, vtable relocation-list construction and CInline_ObjectAddrRef reverse the lists in succession, so otherwise-unreferenced inline virtual copies follow their declaration order, independent of body-definition order. Probes: all keyed area classes emit Simple/Exact/base; making both Simple virtuals inline gives Exact/Simple/base; swapping only their definitions does not change Contains/dtor order, while declaring the inline dtor first gives dtor/Contains. The matching source keeps base Contains and Exact Contains as keys, makes Simple keyless with dtor declared before Contains, uses Vec3* throughout, and splits the already-matched clAttract tail at 80123F34 so its later key cannot precede the area actions. All 24 functions, EH and data remain 100%, and the source-linked DOL SHA-1 is unchanged.
+RULE (GC/2.7, clAreaData family): __vt__9clCGameKP order follows the LIFO class-action queue, not class declaration or destructor-body order. CDecl_SetupClassLayout selects the first lexically declared non-inline, non-pure virtual as the key; CClass_MemberDef queues its class when that key is defined. Without a key, CClass_MakeStaticActionClass installs a lazy __vt__9clCGameKP callback, queued by CInline_ObjectAddrRef on the first generated address reference. CParser_NewClassAction prepends, and CParser_GlobalCleanup(TRUE) emits one class then drains inline exports before the next class. In a simple non-template class, CScope list insertion, CClass_BuildOVClassTree, __vt__9clCGameKP relocation-list construction and CInline_ObjectAddrRef reverse the lists in succession, so otherwise-unreferenced inline virtual copies follow their declaration order, independent of body-definition order. Probes: all keyed area classes emit Simple/Exact/base; making both Simple virtuals inline gives Exact/Simple/base; swapping only their definitions does not change Contains/dtor order, while declaring the inline dtor first gives dtor/Contains. The matching source keeps base Contains and Exact Contains as keys, makes Simple keyless with dtor declared before Contains, uses Vec3* throughout, and splits the already-matched clAttract tail at 80123F34 so its later key cannot precede the area actions. All 24 functions, EH and data remain 100%, and the source-linked DOL SHA-1 is unchanged.
 
 ## r9_c6_20261112
 Source: Codex worker r9_c6_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -416,7 +434,7 @@ Nondeferred weak-copy exports are flushed by the normal CParser_ParseDeclaration
 ## r9_c5_20261112
 Source: Codex worker r9_c5_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-RULE (r9_c5, GC/1.3.2 verified; compiler-source model at pinned mweppc 919828d): vtable order is the class-action stack, not a universal base-first/deferred test. [CClass_MemberDef](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CClass.c#L1940) queues a key-function class when its definition is parsed; [CParser_NewClassAction/GlobalCleanup](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CParser.c#L3666) prepend/pop this stack, while inline-base vtables queue lazily through CInline_ObjectAddrRef callbacks. Ordinary deferred code uses a separate reverse-definition export list ([CInline_GenFunc/GenerateDeferredFuncs](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CInline.c#L4375)). For DK/Coin, -inline deferred,noauto, ordinary methods in reverse target order, a non-inline DKCoin destructor and an inline CoinBase destructor give .data DK lists/vtable -> CoinBase weak vtable -> DKCoin list/vtable. The early weak destructor body is harmless because the existing strong native dtor_8012A5AC bridge remains separate and MWLD discards the copies. Names can be placed independently: the CRTTI dynamic_cast parser calls ConstructTypeInfoObject immediately, allocating the name before its recursive ancestor records/base lists. The approved marked uncalled CheckType member after icon positions seeds DK/JobRunner/clCGame names; explicit real log-string arrays then filenames follow; a second CheckType after filenames seeds CoinBase; DKCoin names/list arrive with its later class action. Reproduction: build/r9_c5_probe/order*.cpp separates declarations, key definitions and inline/deferred mode; Noko_probe.cpp has the right table order but wrong name pool; Noko_rtti_probe.cpp fixes pooling; Noko_members_probe.cpp removes the unnecessary local self and makes all seven native methods 100%. Final production owner is game/NokoNoko_801287F8.cpp; all 14 touched-TU methods, owned EH/data and full source-linked DOL verified, SHA-1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. No new function pragma, table payload, or filler was used.
+RULE (r9_c5, GC/1.3.2 verified; compiler-source model at pinned mweppc 919828d): __vt__9clCGameKP order is the class-action stack, not a universal base-first/deferred test. [CClass_MemberDef](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CClass.c#L1940) queues a key-function class when its definition is parsed; [CParser_NewClassAction/GlobalCleanup](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CParser.c#L3666) prepend/pop this stack, while inline-base vtables queue lazily through CInline_ObjectAddrRef callbacks. Ordinary deferred code uses a separate reverse-definition export list ([CInline_GenFunc/GenerateDeferredFuncs](https://github.com/doldecomp/mweppc/blob/919828d97d33d236da675824d43c5d57332afe74/src/compiler/frontend/CInline.c#L4375)). For DK/Coin, -inline deferred,noauto, ordinary methods in reverse target order, a non-inline DKCoin destructor and an inline CoinBase destructor give .data DK lists/vtable -> CoinBase weak __vt__9clCGameKP -> DKCoin list/vtable. The early weak destructor body is harmless because the existing strong native dtor_8012A5AC bridge remains separate and MWLD discards the copies. Names can be placed independently: the CRTTI dynamic_cast parser calls ConstructTypeInfoObject immediately, allocating the name before its recursive ancestor records/base lists. The approved marked uncalled CheckType member after icon positions seeds DK/JobRunner/clCGame names; explicit real log-string arrays then filenames follow; a second CheckType after filenames seeds CoinBase; DKCoin names/list arrive with its later class action. Reproduction: build/r9_c5_probe/order*.cpp separates declarations, key definitions and inline/deferred mode; Noko_probe.cpp has the right table order but wrong name pool; Noko_rtti_probe.cpp fixes pooling; Noko_members_probe.cpp removes the unnecessary local self and makes all seven native methods 100%. Final production owner is game/NokoNoko_801287F8.cpp; all 14 touched-TU methods, owned EH/data and full source-linked DOL verified, SHA-1 ea30f3b1cd90b133ce9affa3ffe3bb26408e7e65. No new function pragma, table payload, or filler was used.
 
 ## r9_c5_20261112
 Source: Codex worker r9_c5_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -426,7 +444,7 @@ r9_c5 metadata observation (existing r7_c24 mechanism, not a new compiler rule):
 ## r9_c5_20261112
 Source: Codex worker r9_c5_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-r9_c5 RTTI inventory correction: 8048E3B4 is NOT a second clCGameCoinBase vtable. Its words are {806CF5B4,0,0}; the real clCGameKPCoin RTTI record at 806CF5BC is {80356FE0,8048E3B4}, so it is that derived class's base list. symbols.txt gives the latter record size 0xC (8-byte record plus four alignment bytes); tools/rtti_classes.py collect() only accepts z==8, misses clCGameKPCoin and consequently mislabels its base list as a zero-slot CoinBase table. Actual KPCoin vtable is 8048E3C0. No tool, symbol-size or unassigned KPCoin range was edited. This removes the packet's supposed second-CoinBase-table/asm dependency; the sole actual CoinBase table 8048E34C is now compiler emitted.
+r9_c5 RTTI inventory correction: 8048E3B4 is NOT a second clCGameCoinBase __vt__9clCGameKP. Its words are {806CF5B4,0,0}; the real clCGameKPCoin RTTI record at 806CF5BC is {80356FE0,8048E3B4}, so it is that derived class's base list. symbols.txt gives the latter record size 0xC (8-byte record plus four alignment bytes); tools/rtti_classes.py collect() only accepts z==8, misses clCGameKPCoin and consequently mislabels its base list as a zero-slot CoinBase table. Actual KPCoin __vt__9clCGameKP is 8048E3C0. No tool, symbol-size or unassigned KPCoin range was edited. This removes the packet's supposed second-CoinBase-table/asm dependency; the sole actual CoinBase table 8048E34C is now compiler emitted.
 
 ### clCSSceneEnding and the ending tasks (GC/2.6)
 
@@ -457,7 +475,7 @@ patchwork of four C/C++ parts) and `BtMode_BaseDtor.c`; it owns `.text`
 
 | class | table | slots |
 | --- | --- | --- |
-| clGameWorld (keyless, pure Update/Draw) | 0x8040E76C (weak, the copy mwld keeps) | `dtor_800A0688`, 0, 0 |
+| clGameWorld (keyless, pure Update/Draw) | 0x8040E76C (weak, the copy mwld keeps) | `__dt__11clGameWorldFv`, 0, 0 |
 | clGameBattle : clGameWorld (key = dtor) | 0x8040E734 | `BtMode_Dtor`, `VSMode_FrameUpdate` (Update), `RaceScene_RenderFrame` (Draw) |
 
 What the data said: the pool starts with "clGameBattle", "clGameWorld",
@@ -488,7 +506,7 @@ pages, all real classes now. The unit owns `.data` 8048F178..80490030 and
 `.sdata` 806CF828..806CF8B8 (`data_8048FE08.c` and `sdata_806CF828.c`
 removed); flags `-Cpp_exceptions on -RTTI on -inline deferred -rostr`.
 
-| class | vtable | ctor | slots (dtor, Release, Update, Draw, IsDone) |
+| class | __vt__9clCGameKP | ctor | slots (dtor, Release, Update, Draw, IsDone) |
 | --- | --- | --- | --- |
 | clCSSceneAttract : clSceneInterface | 0x8048FD98 (keyed) | 0x8014D540 (mode, arg), 0x8014F3D8 () | F2DC, F5A8, E804, E618 (4 slots) |
 | clCSSceneAttract::clTaskInterface | 0x8048FF80 (keyless) | inline | 77D4, 781C, 77D0, 77C4, 77C8 |
@@ -510,12 +528,12 @@ How it matches:
   `clCSPartsTitle::Update`, 0x8014F164, is a normal member). In deferred mode
   a keyless class is queued when the generated code first references it and
   the queue runs last-in first-out after one class (clCSSceneAttract) and all
-  normal functions; each class action emits the base list, vtable, RTTI name
+  normal functions; each class action emits the base list, __vt__9clCGameKP, RTTI name
   and then generates the class's inline members. That one rule gives the
   `.data` order, the `.sdata` type_info order, the pool order (the literals of
   clCSPartsRanking::Draw, "TIME ATTACK RANKING", sit after its name) and the
   text order of the page members. Within a class our members come out in
-  vtable order and the target has Release, dtor, Update, IsDone, Draw;
+  __vt__9clCGameKP order and the target has Release, dtor, Update, IsDone, Draw;
   `tools/text_order.json` lists the whole unit, which also moves
   clTaskInterface's members and 0x80157820/50/C8 back after the pages (the
   "four exports land early" problem of the earlier attempt).
@@ -545,7 +563,7 @@ How it matches:
   but the page destructors never call it.
 - **Rodata.** The `.inc` objects from 0x80367518 on are the string pool:
   they are `#define`d literals now, and the RTTI names come from the
-  compiler. fn_8014F5E0's debug overlay uses its literals instead of the
+  compiler. clCSSceneAttract_DebugPrint's debug overlay uses its literals instead of the
   section base plus offsets.
 - `tools/extab_order.json` gains the extab entries of the dropped weak
   functions at its end.
@@ -557,8 +575,8 @@ order with invented class names (`ResultSub`, `ResultSceneA`) and both
 tables in data-only units. What the data said, and what reproduced it:
 
 - **Two keyed classes with a jump table between their tables mean deferred
-  mode.** `.data` is Parts base lists and vtable, the jump table of
-  `clCSPartsGetTitle::Update`, then the Scene base list and vtable. Class
+  mode.** `.data` is Parts base lists and __vt__9clCGameKP, the jump table of
+  `clCSPartsGetTitle::Update`, then the Scene base list and __vt__9clCGameKP. Class
   actions only run at the end of the file (`CParser_GlobalCleanup(TRUE)`,
   CParser.c): it pops ONE class, then generates every deferred function,
   then pops the next class. So the class whose key function is defined last
@@ -584,7 +602,7 @@ tables in data-only units. What the data said, and what reproduced it:
   slots). `#define CLSCENEINTERFACE_WEAK_TABLE` before including
   `game/types/clSceneInterface.h` declares it that way; the weak table lands
   between the jump table and the scene's base list in the object and mwld
-  drops it in favour of the first copy (`lbl_803FE0C8`). Units converted
+  drops it in favour of the first copy (`__vt__16clSceneInterface`). Units converted
   earlier keep the keyed declaration and are unchanged.
 - `Draw` and `Finish` of the task were C functions over a second view
   struct (`ResultScreen`); they are members now and the view is gone.
@@ -592,7 +610,7 @@ tables in data-only units. What the data said, and what reproduced it:
   `@N` of the other units that include it (here `resultscene.cpp`, by 2):
   shift its non-extab `@N` keys by hand, then `tools/extab_renumber.py`.
 - `tools/extab_order.json` lists function names after renames. Renaming a
-  class changes those names (`__dt__9ResultTopFv` became `fn_80141A24`) and
+  class changes those names (`__dt__9ResultTopFv` became `__dt__16clYTaskInterfaceFv`) and
   the declared order then silently does not apply: check that
   `reorder_extab: applied declared order` is printed for the unit.
 
@@ -634,7 +652,7 @@ the clCDispInterface table; the base destructor is the last function.
   destructor and everything inline. `#define CLCDISPINTERFACE_WEAK_TABLE`
   before `game/types/clCDispInterface.h` declares that. This unit is the
   first in link order that emits the weak table and the weak destructor,
-  so mwld keeps its copies: `lbl_804EDB28` and `dtor_8021617C` are the
+  so mwld keeps its copies: `__vt__16clCDispInterface` and `__dt__16clCDispInterfaceFv` are the
   compiler's now, not a C file and an array.
 - Went through on the first compile with: definitions reversed,
   `-inline deferred,noauto -RTTI on -rostr`, the position table as a
@@ -683,7 +701,7 @@ three private headers (`RivalMarkerPrivate.h`, `SelectionSlotsPrivate.h`,
   both had to go. Units that use clMapEffectParts need
   `"Enable__16clMapEffectPartsFi": "fn_8016A26C"` in their renames.
 - **A static initializer with weak helpers after it is a dynamically
-  initialized table.** `fn_80228D64` (in `.ctors`) stored only x and z of
+  initialized table.** `__sinit_clDNFlash_cpp` (in `.ctors`) stored only x and z of
   two `Vec3f[4]` in `.data`, through `fn_80228F98` (min) and `fn_80228F80`
   (max) that sit after it. The original is
   `const Vec3f lo[4] = { { Min(a.x, b.x), 0.0f, Min(a.z, b.z) }, ... }`
@@ -719,18 +737,25 @@ shape as clDNFlash (`-inline deferred,noauto`, reverse address order, no
   initialized with `&clDNBress::SpawnFire1` etc. is filled at run time (the
   constants come first, then a copy in the initializer); the original has no
   table: the constructor assigns `spawn = &clDNBress::SpawnFire1;` and MWCC
-  emits the four constants in `.data`, off the same base as the vtable.
-- **The static initializer stays a separate unit (`DNBressInit.c`).** As
-  dynamic initializers in the TU (`float sq[2] = { r[0] * r[0], ... }`,
-  `diff = B[6] - A[2].x`, ...) the code is the same but the schedule is
-  not: the original loads and computes everything first and keeps five
-  values in f27..f31; ours stores as it goes (0x10C bytes, original 0x154).
-  The diff entries read past both point lists (the second row into the name
-  string), which is probably why. Moving the hand-written initializer into
-  the TU gives the short schedule too; as its own unit with `extern`
-  declarations it matches. The dynamic-initializer attempt (needs the
-  `extern` definitions and a deletion of `DNBressInit.c` and its split):
-  `docs/wip/classes/clDNBress_sinit.patch`.
+  emits the four constants in `.data`, off the same base as the __vt__9clCGameKP.
+- **The static initializer is the TU's own (2026-12-02; `DNBressInit.c` is
+  gone).** The squared radii, the turn rates and the breath box sizes are
+  dynamic initializers (`float sq[2] = { r0 * r0, r1 * r1 };`, ...) and the
+  compiler emits `__sinit_clDNBress_cpp` at the end of the TU. The first
+  attempt came out 0x10C bytes against the original's 0x154, storing as it
+  went where the original loads everything first (five values in f27..f31).
+  Cause: the box sizes read two points past each point list
+  (`end[2 + t] - start[2 + t]`, surely meant `end[t] - start[t]`), and MWCC
+  does not move a load that lies outside its object's KNOWN bounds across a
+  store. With the sizes unknown (a bare `extern const Vec3f list[];`) it
+  hoists them all, which is what the original shows; a size of 12 floats
+  does the same, but the lists are 0x18 apart, so they cannot both be that
+  big. In one TU the definition completes the type whatever the declaration
+  said (static member `[]`, `extern [] ` before or after, casts and pointer
+  arithmetic were all tried), except for a block-scope `extern` inside an
+  inline function: that is what the source uses now, marked as a fakematch
+  (`BreathStart()` / `BreathEnd()`), because how the original hid the
+  bounds is unknown. docs/regalloc_patterns.md section 138.
 
 ### clDNStartCamera (GC/2.6, 2026-12-01)
 
@@ -811,7 +836,7 @@ at 0xB0..0xC0; the old Draw/Update view had them shifted as `CupSlot` at
 `.rodata` 0x8039B228..0x8039B304 (the CupSide table and the names) and
 `.sdata` 0x806CFDE0..0x806CFDF0.
 
-- **Normal mode is not enough when the constructor reads the vtable off the
+- **Normal mode is not enough when the constructor reads the __vt__9clCGameKP off the
   `.data` pool base.** In the original, the constructor forms the table
   address as `addi r0,r30,0x104` from the pool base of the TU's tables. In
   normal mode the table is generated after the functions, so the
@@ -820,11 +845,11 @@ at 0xB0..0xC0; the old Draw/Update view had them shifted as `CupSlot` at
   destructor, Update, Draw), plus the explicit tables defined before them,
   the table is known when the constructor is compiled, and it matched.
   Section order alone (tables, base list, table at the end) does not tell
-  the two modes apart here: look at how the constructor stores the vtable.
+  the two modes apart here: look at how the constructor stores the __vt__9clCGameKP.
 
 ### nsMenuUtil::clMenuNode and clSpriteNode (GC/2.6, 2026-12-01)
 
-`game/RankPanel_80144430.cpp` (clCSPartsTARanking) now declares the row
+`game/clCSPartsTARanking.cpp` (clCSPartsTARanking) now declares the row
 classes `nsMenuUtil::clMenuNode` (sprite, delay, five tweens) and
 `clSpriteNode : clMenuNode` (resource id, layer, flip) and lets the compiler
 emit every table: the RTTI of clMenuNode, clSpriteNode, std::exception,
@@ -857,9 +882,9 @@ from the compiler in target order.
   order of the target (the inline copies' entries right after their first
   user) suggests the original had them in-class; see docs/notes/msl_cpp.md,
   "Open".
-- `std::logic_error::what` is declared non-inline so its vtable (and
-  `std::exception`'s) stays in the MSL unit; the out_of_range vtable's
-  second slot is bridged to `fn_80038E28`.
+- `std::logic_error::what` is declared non-inline so its __vt__9clCGameKP (and
+  `std::exception`'s) stays in the MSL unit; the out_of_range __vt__9clCGameKP's
+  second slot is bridged to `what__Q23std11logic_errorCFv`.
 
 ### clSea (GC/2.6, 2026-12-01)
 
@@ -888,7 +913,7 @@ class name "clSea" is the first `.sdata2` object).
 `game/CourseEnvironment.cpp` now declares `class clMapEffect` (the base of
 the map effects in `mapeffect/mapeffect.cpp`): two empty out-of-line
 virtuals (`Draw` 0x800488EC, `Update` 0x800488F0, the key functions) and an
-inline destructor (0x800488F4), at the end of the unit. Its vtable is the
+inline destructor (0x800488F4), at the end of the unit. Its __vt__9clCGameKP is the
 last object of the unit's `.data` and its name the last of `.rodata`, so the
 unit took over `autodata/rodata_802EB03C.c` and `autodata/data_803F60B4.c`
 (now `src/game/CourseEnvironment_tables.inc`, included as data: the course
@@ -926,7 +951,7 @@ nodes (`include/game/types/clKPCharaData.h`) with two derived kinds.
   still emitted early (0x8016E354) because `clKPChara::Update` calls it
   virtually; the derived ones land at the end of `.text`.
 - The weak `~clMapEffectParts` copy (emitted for the constructor's cleanup)
-  is renamed to `dtor_8016A270` and dropped by mwld, like in clSea.
+  is renamed to `__dt__16clMapEffectPartsFv` and dropped by mwld, like in clSea.
 
 ### clShadowManager (GC/2.6, 2026-12-01)
 
@@ -976,6 +1001,16 @@ pieces of `data_803FE078.c` and `sdata_806CEF88.c`. One GC/2.6 unit with
   entries, and mwld drops them; `tools/extab_order.json` lists them last.
 - The literals ("vector::insert length error", the thrown type string,
   "vector::reserve length error") replace the old extern string labels.
+- **Solved 2026-12-02** (no order tables, `-sym on`): SpecialFaceNative's
+  constructor (`SpecialFace_Init`) and `SpecialFace_BuildPlaneAndEdges` are
+  `inline` definitions in the .cpp, FacePtrVec with `~FacePtrVec() {}` in
+  class and the Reserve/InsertFill helpers are in `game/FacePtrVec.h`, the
+  base is `game/types/teSingleton.h`. The constructor (dont_inline, so it
+  calls them) leaves Init, ~FacePtrVec and ~teSingleton pending; they are
+  flushed in reverse order of reference (Init, which flushes
+  BuildPlaneAndEdges, then ~FacePtrVec, then ~teSingleton), the target
+  order. In .text ~FacePtrVec and the helpers share the header's section
+  and ~teSingleton has its own, last.
 
 ### clDKOstrich (2026-12-01)
 
@@ -995,18 +1030,18 @@ clDKRain (`Cave16ACtor.cpp`) still uses.
 
 `game/CourseMarker.cpp` (0x80169E34..0x8016A2C0) is clDKBirdB (three birds
 of the DK course) followed by the out-of-line members of clMapEffectParts
-(`Enable` 0x8016A26C, the deleting destructor `dtor_8016A270`, `Update`,
-`Draw`), so this TU owns the clMapEffectParts vtable `lbl_80490FE0`. Its data
+(`Enable` 0x8016A26C, the deleting destructor `__dt__16clMapEffectPartsFv`, `Update`,
+`Draw`), so this TU owns the clMapEffectParts __vt__9clCGameKP `__vt__16clMapEffectParts`. Its data
 is still in autodata (`rodata_8036C8B0.c`, `data_80490FE0.c`, `sdata_806CF9D8..`).
 A real-class draft was `docs/wip/classes/clDKBirdB.cpp` (now the unit); every function
 compiles to the right size, but the order does not come out:
 
 - Target: `.rodata` "clMapEffectParts", " DeleteMapEffect...",
-  " CreateMapEffect...", "clDKBirdB"; `.data` clMapEffectParts vtable, then
-  clDKBirdB base list and vtable; `.text` ... ctor, `Enable`, base destructor,
+  " CreateMapEffect...", "clDKBirdB"; `.data` clMapEffectParts __vt__9clCGameKP, then
+  clDKBirdB base list and __vt__9clCGameKP; `.text` ... ctor, `Enable`, base destructor,
   `Update`, `Draw`.
 - `-inline deferred` (reverse order): names "clDKBirdB", "clMapEffectParts"
-  before both messages, clMapEffectParts vtable last in `.data`, base
+  before both messages, clMapEffectParts __vt__9clCGameKP last in `.data`, base
   destructor before `Enable`.
 - Normal mode (address order): `.data` right, but both names after the
   messages and the base destructor still right after the constructor (its
@@ -1021,14 +1056,14 @@ which tables `-inline deferred` puts in front:
 
 - **Exactly one class goes in front: the one whose key function (first
   virtual not defined in the class body) is defined last in the source.**
-  Its name and vtable come before every function literal; all other classes
+  Its name and __vt__9clCGameKP come before every function literal; all other classes
   follow at the end, in reverse order of their key functions. Declaration
   order of the classes does not matter; the same holds in every version
   from 1.0 to 2.7 (3.0a puts all names first).
 - With the base's key function defined last the toy gives exactly the
   target's `.rodata` ("clMapEffectParts", the clDKBirdB strings,
-  "clDKBirdB") and `.data` (clMapEffectParts vtable, clDKBirdB base list
-  and vtable), but then `Enable` is generated first and sits at the start
+  "clDKBirdB") and `.data` (clMapEffectParts __vt__9clCGameKP, clDKBirdB base list
+  and __vt__9clCGameKP), but then `Enable` is generated first and sits at the start
   of `.text`. A brute force over 256 placements of the four
   clMapEffectParts members (in the class body, defined before or after the
   clDKBirdB members, with or without `inline`) gave either the right text
@@ -1040,15 +1075,15 @@ clCSSceneTest and its five pages clCSPartsTest, clCSPartsRankTest,
 clCSPartsGetItemTest, clCSPartsTitleTest, clCSPartsSpriteTest (all
 `clYTaskInterface, clCTaskInterface`) are one TU, 0x8016504C..0x80167310,
 now twelve units (`misc3d/fn_8016504C.cpp` .. `Scene_801670FC.cpp`). The
-proof: `fn_80166BE8` (clCSPartsTitleTest::Update) addresses its strings from
+proof: `Update__18clCSPartsTitleTestFv` (clCSPartsTitleTest::Update) addresses its strings from
 0x80369D78, the shared 255-float table that starts `Scene_801661FC.cpp`'s
 `.rodata`, i.e. the first static of the unit. The unit owns `.rodata`
 0x80369D78..0x8036A390, `.data` 0x80490E10..0x80490FB8 and `.sdata`
 0x806CF990..0x806CF9D8 (the last two pieces are in autodata).
 
-What makes it hard: `.data` is scene base list + vtable, the two jump tables
-of `fn_8016504C` and the constructor, three page tables, the two jump tables
-of `fn_801661FC`, then the last two page tables; `.rodata` likewise has each
+What makes it hard: `.data` is scene base list + __vt__9clCGameKP, the two jump tables
+of `Draw__13clCSSceneTestFv` and the constructor, three page tables, the two jump tables
+of `Update__20clCSPartsGetItemTestFv`, then the last two page tables; `.rodata` likewise has each
 class name just before the strings of that class's functions. Vtables and
 names therefore come out one class at a time in code order, which neither
 `-inline deferred` (all first) nor normal mode with `auto`/`noauto` (all at
@@ -1066,26 +1101,26 @@ so the interleaved layout here is still unexplained.
 
 **Explained (same day), from the compiler source** (`cparser()` and
 `CParser_GlobalCleanup` in doldecomp/mweppc `src/compiler/frontend/CParser.c`
-at 919828d): class actions (vtable, RTTI, names) run only at the end of the
+at 919828d): class actions (__vt__9clCGameKP, RTTI, names) run only at the end of the
 unit, in a loop of "one class action, then drain every pending inline or
 deferred function". A class whose key function is defined is queued when the
 definition is parsed; a class without a key function (every virtual defined
 in the class body) is queued lazily the first time generated code takes the
-address of its vtable, e.g. from an inline constructor. Its inline virtual
-functions are queued when its vtable is emitted, so they are generated right
+address of its __vt__9clCGameKP, e.g. from an inline constructor. Its inline virtual
+functions are queued when its __vt__9clCGameKP is emitted, so they are generated right
 after it, with their jump tables and literals. A toy with a keyed scene class
 (ordinary deferred members, constructor doing `new PageOne; new PageTwo`)
 and two page classes whose members are all in the class body gives, in
 deferred and normal mode alike: scene name, scene strings, then "PageTwoX"
 and its functions' strings, then "PageOneX" and its strings; `.data` scene
-list and vtable, page two list and vtable, page one list and vtable (the last
+list and __vt__9clCGameKP, page two list and __vt__9clCGameKP, page one list and __vt__9clCGameKP (the last
 referenced page comes first). That is the test-mode layout: the page classes
 are written entirely inside their class bodies.
 
 **Landed** as `src/game/clCSSceneTest.cpp` (GC/1.3.2, `-Cpp_exceptions on
 -use_lmw_stmw on -RTTI on -rostr -inline deferred,auto`), replacing the twelve
 units and four autodata pieces; `Sound_8016730C.cpp` became
-`Sound_80167310.cpp` (its first function, the empty `fn_8016730C`, is
+`Sound_80167310.cpp` (its first function, the empty `Draw__19clCSPartsSpriteTestFv`, is
 clCSPartsSpriteTest::Draw). What it took:
 
 - Scene members out of line in reverse address order; the five page classes
@@ -1094,9 +1129,9 @@ clCSPartsSpriteTest::Draw). What it took:
   and `clCSPartsInerface` (the type of clCSPartsTest's model, so that its
   name lands after clCSPartsTest's) are keyless inline classes too.
 - Their weak vtables and inline members come out as extra copies; they are
-  renamed to the existing symbols (`lbl_803FE0C8`, `lbl_8048ECF8`,
-  `lbl_8048ED10`, `lbl_8048EB44`, `dtor_8007D0D4`, `dtor_801419C8`,
-  `fn_80141A24`, `dtor_8013EB50`, `fn_8013EB44`..) and mwld drops them.
+  renamed to the existing symbols (`__vt__16clSceneInterface`, `__vt__16clYTaskInterface`,
+  `__vt__16clCTaskInterface`, `__vt__17clCSPartsInerface`, `__dt__16clSceneInterfaceFv`, `__dt__16clCTaskInterfaceFv`,
+  `__dt__16clYTaskInterfaceFv`, `__dt__17clCSPartsInerfaceFv`, `clCSPartsInerface_Start`..) and mwld drops them.
   That only works while the object keeps its `.comment` section: MWLD reads
   the weak flag from there, not from the ELF binding. The `DATA_ALIGN4_TUS`
   rule (`postprocess_data_alignment.py`) removes `.comment`, and then every
@@ -1109,7 +1144,7 @@ clCSPartsSpriteTest::Draw). What it took:
 ### clCSPartsPedal, clCSPartsHandle, clCSPartsPageChange (2026-12-01)
 
 `src/game/clCSPartsPedal.cpp` replaces `SpriteEffects.c` (C with hand-set
-vptrs) and three autodata pieces. `fn_8013EC58` at the end of the old unit
+vptrs) and three autodata pieces. `Draw__18clCSPartsChallengeFv` at the end of the old unit
 is clCSPartsChallenge's Draw: the RTTI shows clCSPartsChallenge has its own
 clCSPartsInerface record and name, so it is another unit (ResultFx.c,
 GC/2.6); it sits in `clCSPartsChallenge_Draw.cpp` until that unit is done.
@@ -1158,7 +1193,7 @@ them) and the autodata `rodata_8037D61C.c`, `data_80495F48.c`,
 `sdata_806CFCB0.c` and the head of `sdata2_806D94F0.c`.
 
 - The earlier row here said the constructor's C++ form computes the rodata
-  base after both vtable stores. In a real class with `-inline deferred,auto`
+  base after both __vt__9clCGameKP stores. In a real class with `-inline deferred,auto`
   it does not: the first attempt matched byte for byte.
 - The unit's `.rodata` starts with the 255-float table that many units carry
   (`1.0f, 0.7f, 0.9f, 0, 0, 500, 66.67, ...`, an unused static of some shared
@@ -1200,7 +1235,7 @@ the class data only has to come last, which it does. Flags as before plus
 `-RTTI on -rostr`; it compiled byte-identical on the first try.
 
 - **The `.data` gap at 0x804EDD4C is the next unit's alignment, not a 7th
-  slot.** The old autodata array was 9 words; the vtable is 8
+  slot.** The old autodata array was 9 words; the __vt__9clCGameKP is 8
   (`symbols.txt` size changed to 0x20, else dtk refuses a split ending
   inside it). 0x804EDD50 starts the time-attack result unit: its first
   object `lbl_804EDD50` is the 12-word array that `fn_8021ED1C.cpp` (the
@@ -1219,9 +1254,9 @@ a dummy key), `fn_8021ED0C.c` and `fn_8021ED1C.cpp` are one unit again,
 - **Read the data first.** `.data` is the 12-word start-up array
   (0x804EDD50, the static initializer's target), clCSSceneGetTitle's base
   list, the scene's base list and table, then Update's jump table. GetTitle
-  has no table here: its typeinfo comes from `dynamic_cast<clCSSceneGetTitle
-  *>` in the constructor (it was `fn_80271340(..., lbl_806D04B0, ...)`), and
-  a dynamic_cast typeinfo is made while parsing, so it is first even in
+  has no table here: its __RTTI__12clGameSingle comes from `dynamic_cast<clCSSceneGetTitle
+  *>` in the constructor (it was `__dynamic_cast(..., lbl_806D04B0, ...)`), and
+  a dynamic_cast __RTTI__12clGameSingle is made while parsing, so it is first even in
   deferred mode. The table before the jump table says deferred.
 - **What is made when, in deferred mode (toy files, GC/2.6):** file-scope
   and function-local statics at their definition (parse); dynamic_cast
@@ -1262,7 +1297,7 @@ three autodata pieces) are one unit again, `game/clCSSceneNextRace.cpp`
   clCSPartsYNWindow` (both had hand-written vtables, `CreditChild162` and
   friends). Its only out-of-line member is the destructor (the key
   function); `Poll` (was the `Tick` at 0x80162D90) and `SetLabels` (was
-  `fn_8016303C`) are inline virtuals defined in the class. They are
+  `SetLabels__19clCSPartsYNWindowNRFv`) are inline virtuals defined in the class. They are
   emitted at the class action at end of file, which is why they sat after
   every other function of the unit and looked like two more units.
 - `Scene_8016303C` had been matched under GC/2.7 alone, but it matches under
@@ -1288,7 +1323,7 @@ compiler.
   functions last-to-first.
 - Normal mode gives the same order but the constructor comes out 12 bytes
   long: the original reaches `mileageCharacter`, `mileageEntries` and the
-  vtable through one `...data.0` pool base, and the compiler-made vtable only
+  __vt__9clCGameKP through one `...data.0` pool base, and the compiler-made __vt__9clCGameKP only
   joins that pool when it exists before the constructor is generated, which
   is the case in deferred mode.
 - The three old views of the object (`clFlowNamcamRec`, `Scene801C5C34`,
@@ -1297,13 +1332,13 @@ compiler.
   `NamCam` type; `delete` on a sprite is `~Sprite` (`Sprite_Destroy`).
 - The RTTI names (.rodata 0x8039B1F8..0x8039B218) and typeinfos (.sdata
   0x806CFDD0..0x806CFDE0) belong to this unit; the shorts after the names
-  stay in `autodata/rodata_8039B218.c`. The vtable is 0x14 bytes; the last
+  stay in `autodata/rodata_8039B218.c`. The __vt__9clCGameKP is 0x14 bytes; the last
   word of the old 0x18 symbol is alignment padding.
 
 ### clSpriteViewer (2026-12-01)
 
 `game/fn_801D3A70.cpp`, `fn_801D3B7C.cpp`, `fn_801D3FF0.c` and
-`fn_801D4060.cpp` (with three autodata pieces) are one unit again,
+`clSpriteViewer_Create.cpp` (with three autodata pieces) are one unit again,
 `game/clSpriteViewer.cpp` (0x801D3A70..0x801D4118), `class clSpriteViewer :
 public clJobRunner`, the same shape and flags as its neighbour
 `fn_801D3480.cpp` (clFlashViewer): `-inline deferred -rostr`, factory first
@@ -1335,8 +1370,8 @@ normal mode, `-rostr`, default compiler): `GameModeBase_FrameUpdate2.cpp`,
   followed by 7 bytes of padding up to the 16.0f at 0x806CF168; in one unit
   the float would sit at 0x806CF164. Their strings end just before the class
   names in `.rodata` at an 8-aligned boundary, so `.rodata` does not decide it.
-- Where its `.data` ends: `kRaceParamsTable` follows the vtable, and a
-  normal-mode unit emits its vtable after all of its own data, so the table
+- Where its `.data` ends: `kRaceParamsTable` follows the __vt__9clCGameKP, and a
+  normal-mode unit emits its __vt__9clCGameKP after all of its own data, so the table
   is not this unit's. It stays in `autodata/data_8040E7D0.c`; most likely it
   is the first object of `RaceScene_RenderPass.cpp`, which reads it.
 - Leaf functions without a frame (`GetPlayerCarBySlot`,
@@ -1390,6 +1425,14 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
   `GpNodeList::iterator it = list.begin(); TickNodes(it, list.end());`.
   The constructor needs `#pragma use_lmw_stmw on`, clFilterNode::Draw packs
   the colour through an inline function with `unsigned char` parameters.
+- text_order removed (2026-12-02): with `-sym on` the inline functions land
+  naturally once the classes live in three headers whose sections are
+  created in the target's order: `game/FlowGpPleaseNodes.h` (GpTween ctor,
+  clFilterNode dtor and Draw; created when the GpTween ctor is generated
+  for the constructor), `game/FlowGpPleasePayload.h` (~GpPayloadHolder),
+  then `<list>` (the list dtor), then `game/FlowGpPleaseItemInfo.h`
+  (~clItemInfoNode). clItemInfoNode::Draw is an `inline` defined in the
+  .cpp so it stays in the main file's section, right after Init.
   The extab came out right with no declaration.
 
 ### clInputJAMMA (GC/1.3.2, 2026-12-01, lane 2)
@@ -1401,14 +1444,14 @@ replaces ten units (`InputObj.c`, `InputObj_ReadRawInput.c`,
 `JvsInput_Calibration.c`, `InputObj_Ctor.c`, `InputObj_Ctor_Internal.c`,
 `JvsInput_TickPoll.c`, `InputMgr_TeardownStub.c`, `JvsInputReset.c`,
 `JvsInputPoll.c`, `JvsInputClear.c`, all C) and takes `.data`
-0x803F5720..0x803F5788 (`kRawGameMap_Raw0`, base list, vtable) and `.sdata`
+0x803F5720..0x803F5788 (`kRawGameMap_Raw0`, base list, __vt__9clCGameKP) and `.sdata`
 0x806CED78..0x806CED88 (the two records) out of autodata. Matched on the
 first link, 3 compiles.
 
 - Deferred mode: the two class names lead the unit's `.rodata`, followed by
   the calibration format strings in the order the setters are generated.
   An initialized global (`kRawGameMap_Raw0`) still comes before the base
-  list and vtable in `.data`.
+  list and __vt__9clCGameKP in `.data`.
 - `-inline deferred` inlined `ClearBuffers` into `Initialize`; `#pragma
   dont_inline on` around the callee's definition stops it (around the
   caller it does nothing).
@@ -1428,14 +1471,14 @@ first link, 3 compiles.
 ### clItemViewer, and the tool's missing classes (GC/2.6, 2026-12-01)
 
 `src/game/ItemViewer.cpp` (one unit, already C++) now emits its base list,
-vtable 804F211C, both RTTI records and the names. It owns .rodata
+__vt__9clCGameKP 804F211C, both RTTI records and the names. It owns .rodata
 803F1208..803F13B8, .data 804F2110..804F2160 and .sdata 806D0A7C..806D0A90
 (`data_804F2110.c` removed, `rodata_803F11A0.c` and `sdata_806D0A30.c` split).
 About 30 minutes, 4 compiles.
 
 - **`rtti_classes.py` missed classes whose record symbols.txt sized 0xC**
   (the 8-byte record plus the alignment word). Without the record, the base
-  list was not known as one, so it was listed as a vtable of the BASE class
+  list was not known as one, so it was listed as a __vt__9clCGameKP of the BASE class
   with no slots ("clSceneInterface at 804F2110") and the real table after it
   was missing. The tool now accepts such 12-byte records; the table went
   from 416 to 421 rows and 20 slotless "base" rows became the real derived
@@ -1449,7 +1492,7 @@ About 30 minutes, 4 compiles.
   `CLSCENEINTERFACE_WEAK_TABLE`: the names have the derived class first and
   no base table sits in the unit. The slot is called `Destroy` there, so
   `Release` became `Destroy`.
-- Deferred (base list, vtable, then the jump table), so the functions are in
+- Deferred (base list, __vt__9clCGameKP, then the jump table), so the functions are in
   reverse address order. The string pool has Update's debug prints BEFORE
   Draw's strings although Update comes after Draw in the text. Reverse order
   generates Draw first, so the prints were in a function generated before
@@ -1533,25 +1576,25 @@ About 4 hours, most of it on the merge.
 ### clFlow + clFlowProcess (GC/1.3.2, 2026-12-01)
 
 `src/game/clFlow.cpp` is the TU 0x801B7B04..0x801BA1A4: the 12 units from
-`fn_801B7B04.c` to `ui/FrameSelection.c`, with the 18-part patchwork of
-`fn_801B7EF8.c` in the middle. It owns `.data` 8049A248..8049A858 (course
+`EndScreenFade.c` to `ui/FrameSelection.c`, with the 18-part patchwork of
+`FlowTimer_UpdateDigits.c` in the middle. It owns `.data` 8049A248..8049A858 (course
 tables, clFlow's base list and table, two jump tables, clFlowProcess's
 table), `.rodata` 80399830..80399850, `.sdata` 806CFD60..806CFD80 and `.bss`.
 
 - Flags `-RTTI on -rostr -inline deferred,noauto`; everything is in reverse
   address order, the patchwork parts included. The per-part pragmas
   (`cplusplus off`, `use_lmw_stmw`, `optimize_for_size`) keep working in
-  deferred mode; `fn_801B7CD0` needs `use_lmw_stmw on` around it. The text
+  deferred mode; `FlowCoinDisplay_Show` needs `use_lmw_stmw on` around it. The text
   order came out right on the first compile.
 - `clFlowProcess` (`game/types/clFlowProcess.h` with `CLFLOWPROCESS_PURE`)
   has its out-of-line ctor (`InitializeFrameSelection`) and dtor
-  (`dtor_801BA14C`) here and pure Update/Draw (0 in its table).
-  `fn_801BA110` is `new clFlow`.
+  (`__dt__13clFlowProcessFv`) here and pure Update/Draw (0 in its table).
+  `clFlow_Create` is `new clFlow`.
 - The name "clFlow" is 7 bytes and lands in `.sdata2`, which is the shared
   pool; `"@649": "extern:lbl_806D9880"` in the renames points it at the
   existing string.
 - The second jump table sits at a 4-aligned address, so the unit is in
-  `DATA_ALIGN4_TUS` (as `fn_801B7EF8` was).
+  `DATA_ALIGN4_TUS` (as `FlowTimer_UpdateDigits` was).
 - Not done: the clFlow members still read the object through their part's
   view (`MenuOwnerView_p14 *self_p14 = (MenuOwnerView_p14 *)this`), and the
   parts keep their `_pN` types. Giving clFlow its real members (`finished`,
@@ -1577,7 +1620,7 @@ should explain other unreferenced class names at the end of a pool.
 
 ### clCGameDemoYI (GC/2.6, 2026-12-01)
 
-`src/game/anon_80210078.cpp` (was `CoinDemoScene : DemoBase` with a dummy
+`src/game/clCGameDemoYI.cpp` (was `CoinDemoScene : DemoBase` with a dummy
 key). Same recipe as clCGameDemoDN in the unit before it: base
 `clCGameDemo` from `game/types/clCGameDemoMR.h`, flags
 `-RTTI on -rostr -inline deferred,auto`, members in reverse address order.
@@ -1648,7 +1691,7 @@ called it clFlowBase).
 `src/game/clFlowRoulette.cpp` replaces seven units: `clFlowItemSelect_CommitSlotAnim.c`,
 `fn_801CB818.cpp`, `clFlowItemSelect_Draw.c`, `_Update.c`, `_Dtor.c`,
 `_Init.c` and `dtor_801CCA30.cpp` (0x801CB620..0x801CCAAC), plus the front of
-`autodata/data_8049AFD0.c` (weighted reel tables, base list, vtable),
+`autodata/data_8049AFD0.c` (weighted reel tables, base list, __vt__9clCGameKP),
 `sdata_806CFE08.c` (descriptors, RTTI records) and `rodata_8039B3C8.c`
 (table sizes, RTTI names). The rest of those autodata files moved behind the
 unit (`data_8049B160.c`, `sdata_806CFE30.c`, `rodata_8039B3F8.c`; they belong
@@ -1657,7 +1700,7 @@ to clFlowGpPlease's TU).
 - The five C units matched under GC/2.6 too, so one compiler fits.
 - Flags `-use_lmw_stmw on -RTTI on -rostr -inline deferred,noauto`. With
   `deferred,auto` CommitSlotAnim is inlined three times into Decide
-  (fn_801CB818). Without `-use_lmw_stmw on` four functions grow by 8.
+  (Decide__14clFlowRouletteFv). Without `-use_lmw_stmw on` four functions grow by 8.
 - `dtor_801CCA30` is the weak `~FlowChildOwner` (an owning pointer member
   whose dtor deletes a FlowChild); deferred mode emits it right after the
   ctor, which needs it for the exception cleanup, so it lands last as in the
@@ -1665,7 +1708,7 @@ to clFlowGpPlease's TU).
 - One layout for five views: RandomState is the reel (`active`, `selected`,
   `last`, `counter`, table, unlocked ids), the labels are TexMgr (`color` at
   0x20), the sprite groups are a `SpriteAnimHandle` whose out-of-line dtor is
-  SpriteAnimHandle_Destroy. fn_801CB818 and CommitSlotAnim became the
+  SpriteAnimHandle_Destroy. Decide__14clFlowRouletteFv and CommitSlotAnim became the
   members `Decide()` and `CommitSlotAnim(int, int)`.
 - Update keeps the old fakematch-style cursor walk
   (`(clFlowRoulette *)((char *)cursor + 4)`) over `random[0]` / `groups[0]`.
@@ -1675,7 +1718,7 @@ to clFlowGpPlease's TU).
 The rival-race mini-game. `RivalRun.c` keeps its C regions; the C++ islands
 now hold `clCGame : clJobRunner` and `clCGameRB : clCGame` (Update = RivalRun_Update,
 Draw = RivalRun_Draw, dtor = RivalRun_Destroy, ctor = RivalRun_Init). The unit
-took `.data` 8048E480..4B8 (clCGame/clCGameRB base lists, vtable; the whole
+took `.data` 8048E480..4B8 (clCGame/clCGameRB base lists, __vt__9clCGameKP; the whole
 `data_8048E480.c`), `.sdata` 806CF610..640 (RivalAIUpdate tuning floats, RTTI
 records) and `.sdata2` 806D7378..380 (the "clCGame" name); the tails
 `sdata_806CF640.c` and `sdata2_806D7380.c` moved behind the unit.
@@ -1705,8 +1748,8 @@ dtor; were CoinScene3D/CoinAnimScene3D). The unit took all of `data_8048E380.c`,
 ("clCGame"; the tail is `sdata2_806D7130.c`, behind the unit). Flags
 `-RTTI on -rostr`, non-deferred (as before).
 
-- Target order: `.data` KP base lists, KP vtable, KPCoin base list, KPCoin
-  vtable; pool tail "clCGameCoinBase", "clCGameKPCoin", "clACamera",
+- Target order: `.data` KP base lists, KP __vt__9clCGameKP, KPCoin base list, KPCoin
+  __vt__9clCGameKP; pool tail "clCGameCoinBase", "clCGameKPCoin", "clACamera",
   "clCamera". Found with a probe search (2160 small arrangements, deferred and
   not, KPCoin strong / all-inline, KP strong / all-inline): the rules seen in
   GC/1.3.2 are
@@ -1745,7 +1788,7 @@ dtor; were CoinScene3D/CoinAnimScene3D). The unit took all of `data_8048E380.c`,
 `src/game/clRecDisp.cpp` replaces six units: `FlowAdvance1C.c`,
 `RaceDigitUpdate.cpp`, `RaceDigitLap.cpp`, `RaceDigitFactory.cpp`,
 `RaceDigitHudDtor.cpp` and `RaceDigits.cpp` (0x80246460..0x80247B8C), plus the
-tails of `autodata/data_804EE88C.c` (digit offset tables, base list, vtable),
+tails of `autodata/data_804EE88C.c` (digit offset tables, base list, __vt__9clCGameKP),
 `rodata_803EF668.c` (HUD positions, digit map, RTTI names) and
 `sdata_806D0840.c` (the list's zero value, RTTI records). It is the race HUD's
 lap-time panel; base `clCDispInterface` from `include/game/types/clCDispInterface.h`.
@@ -1762,8 +1805,8 @@ The list template code (`RaceDigitList*.cpp`) and the static initializer
   register and the dtor grows by 4.
 - The ctor keeps its `#pragma optimization_level 3` (else two loads swap).
 - Slots after the dtor: `Update`, `Draw` (`if (state == 6) return;`),
-  `Start(int)`; fn_80246988 became `SetLapTime(int, float)`.
-- extab_order.json needs the weak `~clCDispInterface` (dtor_8021617C) in its
+  `Start(int)`; SetLapTime__9clRecDispFif became `SetLapTime(int, float)`.
+- extab_order.json needs the weak `~clCDispInterface` (__dt__16clCDispInterfaceFv) in its
   lists, or reorder_extab does not match the function set and leaves the
   compiler order.
 
@@ -1778,7 +1821,7 @@ with the "clJobRunner" name), `.data` 0x804E53B0..0x804E54EC, `.sdata`
 RTTI tool misses this class because its 8-byte name sits in `.sdata2`).
 `MenuMode` was clEzTop : clJobRunner, `MenuModeBase` clEzTopInterface :
 clSceneInterface (keyless, pure Destroy/Update/Draw), `MenuScene`
-clEzTopForText. The `fn_80271340(..., lbl_806D005C, lbl_806D0054, 0)` in
+clEzTopForText. The `__dynamic_cast(..., __RTTI__16clEzTopInterface, lbl_806D0054, 0)` in
 clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
 
 - The data says deferred: the dynamic_cast typeinfos (and their names) at
@@ -1796,10 +1839,18 @@ clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
   clEzTopInterface constructor the clSceneInterface table comes first. The
   constructor is therefore defined after ~clEzTopForText (generated before
   it), which gives the target `.data`.
-- **FAKEMATCH**: `.text` then has the constructor before ~clEzTopForText and
-  the weak ~clEzTopInterface right after clEzTop's constructor; the target
-  has ~clEzTopInterface last, after the creator. `tools/text_order.json`
-  puts every function in target order (`tools/reorder_text.py`).
+- **Solved 2026-12-02** (no order tables): clEzTopForText's constructor is
+  an out-of-line definition between Destroy and ~clEzTopForText. Generated
+  right after Destroy, its cleanup names ~clEzTopInterface, which is
+  generated next (the target extab: Destroy, ~clEzTopInterface,
+  ~clEzTopForText) and takes clEzTopInterface's table before
+  clSceneInterface's, so the clEzTopInterface constructor can now be defined
+  before ~clEzTopForText (target .text). The constructor is inlined into
+  clEzTop's (deferred allows a later definition) and dead-stripped by mwld.
+  clEzTopInterface is in `game/clEzTopInterface.h` and `-sym on` puts
+  ~clEzTopInterface's .text after the file's. A dead-stripped out-of-line
+  copy that is generated first is a general way to get an inline generated
+  early (see also NamCamFlow in docs/open_work.md).
 
 ### clDKBirdB / clMapEffectParts (lane 2, landed 2026-12-01)
 
@@ -1808,7 +1859,7 @@ clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
 course birds) and the keyless base `clMapEffectParts` (four inline
 virtuals; every map effect unit makes a weak copy of its table, this unit's
 is the one linked, and other units' derived tables point at its
-`fn_8016A26C` / `fn_8016A2BC`). It now owns its `.rodata` 8036C8B0..990,
+`fn_8016A26C` / `Draw__16clMapEffectPartsFv`). It now owns its `.rodata` 8036C8B0..990,
 `.data` 80490FE0..91020 and `.sdata` 806CF9D8..9F0 (three autodata files
 gone).
 
@@ -1829,6 +1880,20 @@ both are marked FAKEMATCHes:
   (`tools/reorder_text.py`); `tools/extab_order.json` already puts the base
   destructor's extab entry first.
 
+Solved 2026-12-02 without either FAKEMATCH or order tool: `-inline deferred`
+with the definitions in reverse address order, `-sym on`, the class in
+`game/clMapEffectParts.h` with only the destructor inline, Unk14 defined in
+the .cpp before the clDKBirdB ctor (so it is the file's last function), and
+Update (the key function) and Draw defined in `game/clMapEffectParts_impl.h`
+included at the end. Under deferred generation the inline destructor of a
+class whose key function is defined near the end is generated first (before
+every function of the file); its .text goes to the class header's section
+and Update/Draw to the impl header's, after the file's. That gives extab,
+.text, .data and .rodata (the base name before the DebugPrintf texts) with
+no probe. Rule of thumb: a weak inline virtual whose extab entry is first
+and whose .text is in a header section after the file is a class whose key
+function is defined at the end of a deferred TU.
+
 What was ruled out before reorder_text existed (kept for the other units
 with the same weak-inline-functions-last shape: clCSSceneAttract,
 clFlowGpPlease, clEzTop; all three landed since): every GC compiler 1.0 .. 2.7, `-inline deferred`
@@ -1840,20 +1905,20 @@ of class as `inline`, and the base as a template.
 ### clHidaka_test00 in DbgMenu.cpp (2026-12-01, lane 2)
 
 The first debug scene (`DbgScene01_SprMng2Test_*`) was `SpriteTestScene`
-with an undefined `virtual void Key2()`, a trick that kept its vtable out of
+with an undefined `virtual void Key2()`, a trick that kept its __vt__9clCGameKP out of
 `DbgMenu.o` so the hand-written table in autodata could stand in. Its RTTI
 record names it `clHidaka_test00 : clHidaka_base`, like the thirteen other
 `clHidaka_testNN` scenes of the file, so it is now written the same way:
 `Update`, `Draw` and the destructor as members (they were three `extern "C"`
 functions, one storing the vptrs by hand). The unit's `.data` grows to
-0x8041CBA8 (base list + vtable land after `clHidaka_test01`'s, last, with no
+0x8041CBA8 (base list + __vt__9clCGameKP land after `clHidaka_test01`'s, last, with no
 change to the source order) and `.sdata` to 0x806CF3BC (the record).
 
 - Removing the three `extern "C"` definitions shifted every `@N` of the
   unit by 4; the non-extab `@N` keys of the block were shifted by script,
   then `extab_renumber.py` redid the extab ones. The name string stays in
   autodata through `extern:lbl_8032D360`, like the other thirteen names.
-- `autodata_carve.py` cut the 12-byte record object `data_8041C9D4_data_806CF3B4`
+- `autodata_carve.py` cut the 12-byte record object `__RTTI__15clHidaka_test00`
   (typed as three words) and the `ItemClassRow` typedef that sat between the
   carved objects and the next one. The typedef was put back by hand. The
   third word was not data but the 4 bytes of padding before the next unit's
@@ -1863,11 +1928,11 @@ change to the source order) and `.sdata` to 0x806CF3BC (the record).
 
 ### clCSPartsChallenge in ResultFx.c (GC/2.6, 2026-12-01, lane 2)
 
-The cup trophy of the result screen (`TrophyFx`, vtable
-`TrophyFx_vtable_8048EBCC`) is `clCSPartsChallenge : clCSPartsInerface`.
+The cup trophy of the result screen (`TrophyFx`, __vt__9clCGameKP
+`__vt__18clCSPartsChallenge`) is `clCSPartsChallenge : clCSPartsInerface`.
 `clCSPartsChallenge_Draw.cpp` (its `Draw`, 0x8013EC58) is merged into
 `ResultFx.c`, which now runs 0x8013EC58..0x8014017C and owns `.data`
-0x8048EBC0.. (base list, vtable, then the three jump tables), `.rodata` to
+0x8048EBC0.. (base list, __vt__9clCGameKP, then the three jump tables), `.rodata` to
 0x80360520 (the two names after the two id tables) and `.sdata`
 0x806CF688..0x806CF6A4 (three sprite-group ids, then the two records).
 Matched on the first link.
@@ -1878,7 +1943,7 @@ Matched on the first link.
   `-inline deferred` GC/2.6 also generates in reverse source order, so the
   definitions were reversed (constructor first, `Draw` last).
 - The base has its key in `clCSPartsPedal.cpp`, so here it is declared with
-  only the inline constructor and destructor; no base vtable copy is
+  only the inline constructor and destructor; no base __vt__9clCGameKP copy is
   emitted (none sits in this unit's data in the target).
 - `clCSPartsChallenge_Draw.cpp` (default compiler) is byte-identical under
   GC/2.6. Its function goes to the front of the `#trophy` list in
@@ -1894,10 +1959,10 @@ Matched on the first link.
 
 ### clCSPartsConquer in ResultFxScene.c (GC/2.6, 2026-12-01, lane 2)
 
-The cup-conquered part of the result screen (`ResultFx`, vtable
-`ResultFx_vtable_8048EC9C`) is `clCSPartsConquer : clCSPartsInerface`. Normal
+The cup-conquered part of the result screen (`ResultFx`, __vt__9clCGameKP
+`__vt__16clCSPartsConquer`) is `clCSPartsConquer : clCSPartsInerface`. Normal
 mode (no `-inline deferred`): the unit now owns `.data` 0x8048EC50..0x8048ECBC
-(the trophy file table, then base list and vtable), `.rodata` to 0x8036076C
+(the trophy file table, then base list and __vt__9clCGameKP), `.rodata` to 0x8036076C
 (the two names after the strings) and `.sdata` 0x806CF6A8..0x806CF6CC (five
 sprite-group ids, then the two records). Flags `-RTTI on -rostr` added; the
 source order was kept. Matched on the first link.
@@ -1905,8 +1970,8 @@ source order was kept. Matched on the first link.
 - `FxBase` is replaced by the same local `clCSPartsInerface` declaration as in
   `ResultFx.c` (inline constructor and destructor only, key elsewhere).
 - The old virtual `Draw` (slot 4, 0x801409B0) is `Animate`; slot 5 stays the
-  base `Draw` (0x8013EB4C). The dummy `m0C` that suppressed the vtable is gone.
-- The hand vtable had been typed as 9 words and the second record as 12
+  base `Draw` (0x8013EB4C). The dummy `m0C` that suppressed the __vt__9clCGameKP is gone.
+- The hand __vt__9clCGameKP had been typed as 9 words and the second record as 12
   bytes; the last word of each is padding before `LogoAnim.c`. Sizes fixed in
   symbols.txt and the three autodata files are gone.
 
@@ -1914,8 +1979,8 @@ source order was kept. Matched on the first link.
 
 `LogoAnim.c` (clCSPartsGoal : clCTaskInterface : clYTaskInterface) already
 emitted the class records, base lists and names; the two base vtables
-(`lbl_8048ECF8`, `lbl_8048ED10`, autodata) and the two base destructors at
-the end of its `.text` (`dtor_801419C8`, `fn_80141A24`) were hand-written
+(`__vt__16clYTaskInterface`, `__vt__16clCTaskInterface`, autodata) and the two base destructors at
+the end of its `.text` (`__dt__16clCTaskInterfaceFv`, `__dt__16clYTaskInterfaceFv`) were hand-written
 views. They are the weak copies of the keyless task interfaces: both bases
 have an inline destructor and three pure slots (the zero words in the
 tables). The unit now declares them that way locally (not in the shared
@@ -1925,11 +1990,11 @@ tables). The unit now declares them that way locally (not in the shared
 - Class actions run as a stack (`CParser_NewClassAction` pushes), so the
   class queued last is emitted first. clCSPartsGoal is queued when its key
   function is defined, the bases when generated code first takes their
-  vtable address. With the destructor as key, Goal was queued before the
+  __vt__9clCGameKP address. With the destructor as key, Goal was queued before the
   bases and came out last. The target has Goal first, then Y, then C, so
   `Delete` is declared first in the class: it becomes the key function, is
   defined last, and Goal is queued after C and Y (from `~clCSPartsGoal`).
-  Declaration order inside the class does not move the vtable slots, which
+  Declaration order inside the class does not move the __vt__9clCGameKP slots, which
   follow the base.
 - `tools/extab_order.json` lost the two old `__dt__7AnimMidFv` /
   `__dt__8AnimBaseFv` names (they are now the symbols.txt names).
@@ -1937,18 +2002,18 @@ tables). The unit now declares them that way locally (not in the shared
 ### clCGamePC in BiribiriLand.c (GC/1.3.2, 2026-12-01, lane 2)
 
 The Biribiri land mini-game (`BiribiriState` / `BiribiriLand : ModeBase`
-with a dummy `_key3`, hand vtable `BiribiriLand_vtable_8048E46C`) is
+with a dummy `_key3`, hand __vt__9clCGameKP `__vt__9clCGamePC`) is
 `clCGamePC : clCGame : clJobRunner`. Render, Update and Destroy became
 `Draw`, `Update` and the destructor; `BiribiriLand_Init` is the constructor.
 `-RTTI on -rostr` added; the unit now owns `.data` 0x8048E430..0x8048E480
 (the model archive table, clCGame's base list, clCGamePC's base list and
-vtable), `.sdata` 0x806CF5F0..0x806CF60C (the glow offset, then the three
+__vt__9clCGameKP), `.sdata` 0x806CF5F0..0x806CF60C (the glow offset, then the three
 records) and `.sdata2` 0x806D7318..0x806D7320 ("clCGame", an 8-byte string,
 goes to `.sdata2`). Every function kept its size on the first compile.
 
 - clCGame is declared as in `NokoNoko_801287F8.cpp` (key elsewhere,
-  `__vt__7clCGame` renamed to `lbl_8048E144`, `__dt__7clCGameFv` to
-  `dtor_80122FD8`); the compiler-written deleting destructor reproduces the
+  `__vt__7clCGame` renamed to `__vt__7clCGame`, `__dt__7clCGameFv` to
+  `__dt__7clCGameFv`); the compiler-written deleting destructor reproduces the
   old hand-written Destroy exactly.
 - Normal mode puts the names after every function literal, but the target
   has "clCGamePC", "clJobRunner" before "jyugemu_start.dat". As in
@@ -1966,8 +2031,8 @@ The hit message overlay (0x800ABF58..0x800AC884) is one TU,
 `_FrameUpdate.cpp`, `_Destroy.c`, `_Init.c` and `TweenInterp_VtableTrim.c`.
 Its `.rodata` is the sound table, the frame-update scales, the line table
 and the names "clCounterInterface" / "clFloatCounter" (0x80328B98..C03),
-its `.data` the clCounterInterface vtable, the clFloatCounter base list and
-vtable (0x80419DC8..DF0), its `.sdata` the flag, two ints and the two
+its `.data` the clCounterInterface __vt__9clCGameKP, the clFloatCounter base list and
+__vt__9clCGameKP (0x80419DC8..DF0), its `.sdata` the flag, two ints and the two
 records (0x806CF270..290). `TweenInterp_Dtor` and `TweenInterp_VtableTrim`
 are ~clFloatCounter and ~clCounterInterface (the FlowFaderF / FlowFader of
 `game/FlowScene.h`); both are inline in the class, and many other units'
@@ -1981,9 +2046,11 @@ The target needs (a) the clCounterInterface table before clFloatCounter's,
 destructors, positions, orders, normal and deferred). The source takes
 (a) and (c): inline destructors, the functions in reverse order (Init,
 Destroy, FrameUpdate, Show) under `-inline deferred`, which generates
-~clFloatCounter right after Destroy. **FAKEMATCH**: `tools/text_order.json`
-moves it after Init (`tools/reorder_text.py`, matching_rules §0
-2026-12-01). The `(x == 1) + 1` results in Show are written
+~clFloatCounter right after Destroy. Solved 2026-12-02 without the text
+order entry: the two classes live in `game/types/clFloatCounter.h` and
+`game/types/clCounterInterface.h` and the unit is built with `-sym on`, so
+each destructor's .text goes to its header's section after the unit's own
+(b holds with the generation order unchanged). The `(x == 1) + 1` results in Show are written
 `(x == 1 ? 1 : 0) + 1`: a C++ `bool` is masked with `rlwinm ..,24,31`, the
 target uses `srwi` (an int).
 
@@ -1995,7 +2062,7 @@ target uses `srwi` (an int).
 and `autodata/data_804E4A28.c`, `sdata_806CFF90.c`, `rodata_803BD7C8.c`.
 `class clEnemyThink : public clItemBoxResponder, clHitReaction` (the kart AI
 controller; clHitReaction is a private base, which is why the base list names
-only clItemBoxResponder). The compiler emits the base list, the 0x44 vtable,
+only clItemBoxResponder). The compiler emits the base list, the 0x44 __vt__9clCGameKP,
 both RTTI records, the names, the five `this -= 12` thunks and the weak
 `AIOwn<T>` destructors.
 
@@ -2006,13 +2073,13 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   the LR save, whatever the form). `fn_801E6B64` matches under 2.x once its
   `pos` parameter is not `const`: 2.x lets loads through a `const float *`
   move above stores to the object, which the target does not do.
-- **Deferred, written last-first.** Target `.data` is base list + vtable,
+- **Deferred, written last-first.** Target `.data` is base list + __vt__9clCGameKP,
   then the jump table of `AI_UpdateItemEffects`, then clEnemyItemInterface's
   weak table; `.rodata` is the static tables, the two class names, then the
   string literals ("GRID ...", "clEnemyThink : entry error."), then the weak
   class's name. A probe reproduces exactly that with `-inline deferred` and
   the definitions in reverse address order, the key function
-  (`Respond` = fn_801E5A84, declared before the destructor) last in the file:
+  (`Respond` = Respond__12clEnemyThinkFPfPfPf, declared before the destructor) last in the file:
   the keyed class's data come out at the key function's parse, before any
   generated code; normal mode puts them at the end instead.
 - **The overriders of the clHitReaction methods are appended to the primary
@@ -2024,11 +2091,15 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   of the TU: under deferred, inlining is decided at generation time, after a
   `#pragma pop` would have restored the default (UpdateTerrainColors then
   stays out of line).
-- FAKEMATCH (`tools/text_order.json`): the weak `~clEnemyItemInterface`
-  (fn_801E89A0) is generated right after `~clEnemyThink` (its inline
-  `AIOwn<clEnemyItemInterface>` member destructor is the first user); the
-  target has it after the constructor. Every other function, the data and the
-  extab come out in target order on their own.
+- (Text order solved 2026-12-02, no text_order entry.) With `-sym on` the
+  weak `~clEnemyItemInterface` is the .text of
+  game/types/clEnemyItemInterface.h and the AIOwn destructors that of
+  game/AIOwn.h, so both land after the constructor. __sinit_clEnemyThink_cpp is the real
+  `__sinit_clEnemyThink_cpp` of two globals initialized from the float
+  constants (`float lbl_806D1910 = lbl_806DA3C0;`, .sbss 806D1910..1918 now
+  in this unit's split); being compiler-generated it and the `this -= 12`
+  thunks go to the section of the last generated function (AIOwn.h's), after
+  the AIOwn destructors, as in the target.
 - The accessors (fn_801E6B0C .. fn_801E6E4C), Respond, GrantItem,
   CancelItem, Collide, ApplyIncomingItem and AI_UpdateItemEffects use the
   class members (item timers 0x98..0xEC named after the old
@@ -2058,12 +2129,12 @@ RTTI records, the three names, and the weak `VHolder<EnemyRunPath>` dtor.
   multi-function units (the 25 PhysicsState accessors and the two byte
   setters are written last-first too).
 - **All three dtors are out of line**: the target has `~clEnemyRunInterface`
-  (fn_801F05A8) right before the ctor and `~clEnemyRunType1` (fn_801F0BD4)
+  (__dt__19clEnemyRunInterfaceFv) right before the ctor and `~clEnemyRunType1` (__dt__15clEnemyRunType1Fv)
   after the weak VHolder dtor, i.e. defined second in the file. Inline ones
   land after their first user instead.
 - **The sinit is real.** The seven floats at 0x806D1930 are this TU's
   globals initialised from `.sdata2` constants; defining them here makes the
-  compiler's `__sinit_clEnemyRunInterface_cpp` (= fn_801F0C80) the last
+  compiler's `__sinit_clEnemyRunInterface_cpp` (= __sinit_clEnemyRunInterface_cpp) the last
   function, after the Type1 dtor, as in the target. The TU now owns `.sbss`
   0x806D1930..0x806D194C (the rival-avoidance function statics after it are
   still dtk's).
@@ -2090,7 +2161,7 @@ and `anon_80203EA0*.cpp` except `anon_80203EA0_m2.cpp` (0x80202BCC..
 clMnTaskInterface of `types/clMnTaskInterface.h`, not FlowScene.h's
 FlowTask) and clMnTaskManager : clYTaskManager<clMnTaskInterface> (the
 template of `types/clYTaskManager.h`; its functions and the weak
-~clMnTaskManager copy fn_801F4BA0 live in the NamCam TU). The compiler emits the three tables, base lists, six RTTI records and
+~clMnTaskManager copy __dt__15clMnTaskManagerFv live in the NamCam TU). The compiler emits the three tables, base lists, six RTTI records and
 names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 
 - **TU bounds.** .data 804EC370..804EC418 (bases, coin table, Update's jump
@@ -2106,8 +2177,8 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
   the deferred one reproduces .data and .sdata exactly. The text is written
   highest address first.
 - **Per-function pragmas under deferred**: `#pragma opt_propagation off`
-  (push/pop around fn_80203C24) is honoured, `#pragma peephole off` is not
-  (fn_80203E30: FAKEMATCH volatile read instead).
+  (push/pop around clMnPopupManager_Update) is honoured, `#pragma peephole off` is not
+  (MsgPopup_GetCurrent: FAKEMATCH volatile read instead).
 - clMnTaskManager::Draw keeps the real std::list view (`ListView`, the
   `it = erase(it)` copies); the other members still walk the hand-written
   DoublyLinkedList of FlowScene.h. One layout for both is the next step.
@@ -2120,10 +2191,10 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 
 ### clFlowCard: Draw merged into clFlowCard.cpp, whole data in the TU (lane 2, landed 2026-12-01)
 
-`src/game/clFlowCard.cpp` (was `fn_801BAA88.cpp`, GC/2.6 deferred + MSL
+`src/game/clFlowCard.cpp` (was `clFlowCard_Update.cpp`, GC/2.6 deferred + MSL
 `vector`, now `-RTTI on -rostr`) holds `clFlowCard : clFlowProcess` and
 `nsMenuUtil::clStringNode` (was `TextNode`; `FadeObj`/`ResNode` are
-`nsMenuUtil::clMenuNode`/`clSpriteNode`, typedefs kept). `fn_801BA9A0.cpp`
+`nsMenuUtil::clMenuNode`/`clSpriteNode`, typedefs kept). `clFlowCard_Draw.cpp`
 (Draw, GC/1.3.2) is merged as `clFlowCard::Draw`, last in the file (lowest
 address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
 800131A4.., `.rodata` 80399870..8039A5A0, `.data` 8049A890..8049AA00 and
@@ -2159,8 +2230,8 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   weak table here; only the name survived) comes from a never-called static
   function's literal (the linker drops the function). All three marked
   FAKEMATCH in the source.
-- Jump tables: target order fn_801C02C4, fn_801BBAF0, fn_801BD038,
-  fn_801C0C30; deferred mode gives address order. `tools/data_order.json`.
+- Jump tables: target order CoinWait_Update, CardEntry_Update, CardBuy_Update,
+  CardRead_Update; deferred mode gives address order. `tools/data_order.json`.
 - `tools/reorder_data.py` learned `"_align4": [names]`: the 8-alignment
   guess (8-aligned start + 8-multiple block) was wrong for strings and jump
   tables that merely started on 8 here.
@@ -2197,7 +2268,7 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   table is renamed `lbl_804EE898` (unique, so the link keeps it next to
   HitMessageOverlay's 3-word `__vt__18clCounterInterface`); the dead
   function's only other reference, `__vt__9clCounter`, is renamed onto
-  `lbl_804EE8D4` so the link resolves before the function is stripped.
+  `__vt__8clNoDisp` so the link resolves before the function is stripped.
   Other positions of the probe put the table BEFORE the clCDispInterface
   one. Which real function used the counter is unknown.
 - The clNoDisp Update permuter fakematch (`(unsigned)index & 0x7FFFFFFF`)
@@ -2216,7 +2287,7 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
 `clFlowBtPlease : clFlowProcess` (cup banner and player plates before the race) and
 `nsFlowBtPlease::clPlayerPlate : nsMenuUtil::clMenuNode` (one player's
 plate with the driver model). The four hand views (RankingFlow,
-RankingFlowView, RankingOwner, the fn_801D1800 owner; RankingSpriteOwnerCtor
+RankingFlowView, RankingOwner, the Draw__14clFlowBtPleaseFv owner; RankingSpriteOwnerCtor
 and RankingSpriteOwnerView) and the private headers RankingFlow_private.h,
 RankingDisplayBase_private.h, RankingDisplayDispatch_private.h and
 RankingCtorTables_801D286C.h are gone.
@@ -2227,7 +2298,7 @@ RankingCtorTables_801D286C.h are gone.
   clFlowProcess, clFlowBtPlease, clMenuNode, clPlayerPlate) and `.rodata`
   (tables, then "clFlowBtPlease", "clFlowProcess", "cone.dat", the plate
   name and "nsMenuUtil::clMenuNode") in target order with no reorder.
-- fn_801D3354 is the out-of-line constructor of the tween (`RankingTween`),
+- RankingTween_ctor is the out-of-line constructor of the tween (`RankingTween`),
   defined between the plate's Draw and its destructor; an inline one comes
   out after its first user instead.
 - clMenuNode is keyed in RankPanel (inline dtor, out-of-line Update/Draw),
@@ -2284,11 +2355,11 @@ compiler emits all six tables, base lists, RTTI records and names.
   `clFlyDamage::Snap` (inline, two `Vec3f` aggregate locals) must be
   defined after the tornado functions: its initializer templates follow
   theirs in `.rodata`.
-- FAKEMATCH (`tools/text_order.json`): the weak `C7Owner<T>` dtors of the
-  damage, tornado, fly and slip owners are generated right after the
-  C7ItemOwners ctor (their extab entries are there in the target too) but
-  sit behind the Tick functions in the target text (the documented MWCC
-  pattern, docs/notes/msl_cpp.md "Open"). The spin owner's dtor is
+- (Solved 2026-12-02 by `-sym on`, no text_order entry.) The weak
+  `C7Owner<T>` dtors of the damage, tornado, fly and slip owners are
+  generated right after the C7ItemOwners ctor (their extab entries are
+  there in the target too) and sit behind the Tick functions because they
+  are game/C7ItemOwnersPrivate.h's .text. The spin owner's dtor is
   generated too, never referenced, and dead-stripped.
 - FAKEMATCH (`tools/data_order.json`): the class data come out as clDamage,
   Tornado, Fly, Slip, Tractor (names with clDamageAction second, records
@@ -2304,12 +2375,12 @@ compiler emits all six tables, base lists, RTTI records and names.
 
 ### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
 
-**Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer fn_801232E0 compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
+**Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer __sinit_MiniGame_c compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
 
 `clCGame : clJobRunner` (float x4) now lives in `MiniGameBase.cpp`, flags
 `-Cpp_exceptions on -RTTI on -rostr`. `~clCGame` is declared first, so it is
 the key function and this unit emits everything: `.rodata` 803558A8
-("clJobRunner"), `.data` 8048E138..158 (base list + vtable, was autodata
+("clJobRunner"), `.data` 8048E138..158 (base list + __vt__9clCGameKP, was autodata
 data_8048E138.c), `.sdata` 806CF460..470 (the two RTTI records, carved out of
 sdata_806CF3C0.c) and `.sdata2` 806D6E38 ("clCGame", carved out of
 sdata2_806D5658.c; the tail is the new `sdata2_806D6E40.c`).
@@ -2318,9 +2389,9 @@ sdata2_806D5658.c; the tail is the new `sdata2_806D6E40.c`).
   ZoneList merged into one TU because of the `.data` order (table, then the
   factory jump table, then the zone tables). It does not: the units stay
   separate and the link order gives that `.data` order by itself.
-- Update/Draw are still the plain functions fn_801232D8/DC in GC/2.7
-  `ZoneList.c`; the vtable reaches them through renames
-  (`Update__7clCGameFv` -> fn_801232D8, `Draw__7clCGameFv` -> fn_801232DC).
+- Update/Draw are still the plain functions Update__7clCGameFv/DC in GC/2.7
+  `ZoneList.c`; the __vt__9clCGameKP reaches them through renames
+  (`Update__7clCGameFv` -> Update__7clCGameFv, `Draw__7clCGameFv` -> Draw__7clCGameFv).
   Making them real members means reversing ZoneList.c, not needed for the
   table.
 - Byte-identical on the first build; no fakematch.
@@ -2346,7 +2417,7 @@ How the layout came out (all from the compiler, no table payload):
   table; clGetCoinLine declares `Update` first (key 80224260), so its table
   comes after the jump table, followed by SumLine/Perfect/CoinSum.
 - `~clGetCoinLine` is inline: the target inlines it into `~clGetSumLine`
-  and emits the out-of-line copy (dtor_80220780) right after the first
+  and emits the out-of-line copy (__dt__13clGetCoinLineFv) right after the first
   user, the clGetSumLine constructor. The NextWnd/ItemWnd constructors are
   ordinary out-of-line functions.
 - nsMenuUtil::clFilterNode is fully inline (as in clFlowGpPlease.cpp): the
@@ -2365,14 +2436,18 @@ How the layout came out (all from the compiler, no table payload):
   compiler names.
 
 Fakematches / tooling:
-- tools/text_order.json moves the weak FadeTrack constructor (fn_80224EBC)
-  to the end; our compiler emits it after the clGetCoinSum constructor.
+- (Removed 2026-12-02) tools/text_order.json used to move the weak
+  FadeTrack constructor (fn_80224EBC) to the end. Now FadeTrack lives in
+  `game/CoinMilageFadeTrack.h` and the unit has `-sym on`: the header's
+  .text section is created after the main file's, so the constructor lands
+  last naturally. (Defining the inline after its last user without -sym on
+  did not move it.)
 - MWCC gives the extab entry of clCSSceneCoinMilage::Draw 8-byte alignment
   in .comment, so mwld padded 4 bytes before it. New renames option
   `"#align4": "extab:syms"` (tools/postprocess_extab_user.py passes `syms`
   to postprocess_data_align4_keep_comment.py) pins the extab symbols to 4.
 - The .sdata2 floats stay externs into `autodata/sdata2_806DAE20.c`.
-- clang check: needs the MSL headers (same as fn_801BAA88.cpp).
+- clang check: needs the MSL headers (same as clFlowCard_Update.cpp).
 
 ### clEzNamCam2 family in NamCamFlow.cpp (GC/1.3.2, 2026-12-01, lane 1)
 
@@ -2384,15 +2459,15 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
 - Classes: `clEzNamCam2 : clNamcamMenuInterface : clSceneInterface` (the old
   NamCamScene / NamCamBase / NamCamRoot), `clEzNamCamCount :
   clMnTaskInterface` (the "3, 2, 1" digits, old NamCamCountdown; `Finish` is
-  the inline `delete this`, fn_801F4E78), `clYTaskManager<clMnTaskInterface>`
+  the inline `delete this`, Finish__15clEzNamCamCountFv), `clYTaskManager<clMnTaskInterface>`
   (new shared header `game/types/clYTaskManager.h`: ~ inline, Update/Draw
-  pure, KillAll/Find/Add = fn_801F4D3C/4DC0/4DF0 defined out of the class in
+  pure, KillAll/Find/Add = MnTaskManager_KillAll/4DC0/4DF0 defined out of the class in
   this unit) and `clMnTaskManager` (declared here only: Update/Draw declared
   before the destructor so the key function is Update, keyed in the popup
-  unit; this unit's ~clMnTaskManager is fn_801F4BA0). The counters are
+  unit; this unit's ~clMnTaskManager is __dt__15clMnTaskManagerFv). The counters are
   declared under their real names (clCounterInterface / clIntCounter /
   clFloatCounter) so their names land in the pool.
-- `fn_80271340(task, 0, lbl_806D0028, lbl_806D0020, 0)` is
+- `__dynamic_cast(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0)` is
   `dynamic_cast<clEzNamCamCount *>(clMnTaskInterface *)`.
 - The pool has a dead class: "clEzNamCamDebug", eight floats and four
   "PHOTO SCALE/POS X/POS Y/FRAME SCALE" strings that nothing references.
@@ -2411,8 +2486,23 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
   local alias moved the first `mr r31,r3`, as in CharaSelect). The new list
   member type has an out-of-line ctor (`DoublyLinkedList_Init`), which the
   inlined clMnTaskManager ctor calls.
-- FAKEMATCH: the inline `Finish` comes out before the template members;
-  `tools/text_order.json` puts it last.
+- (Solved 2026-12-02, no text_order entry.) `-sym on`: the counters moved
+  to game/NamCamCounters.h (their weak dtors were creating the
+  NamCamFlow_private.h section early) and KillAll/Find/Add are defined at
+  the end of game/types/clYTaskManager.h under `CLYTASKMANAGER_MEMBERS`
+  (only NamCamFlow.cpp defines it). The header's section is created by the
+  weak ~clYTaskManager, then the inline `Finish` creates
+  NamCamFlow_private.h's: the target's order.
+- (extab_order removed too, 2026-12-02.) The target's extab order follows
+  from: the six holder destructors inline in their classes (four are
+  generated first, by the flushes of the clNamcamMenuInterface /
+  NamCamCapture / NamCamBuffers / NamCamImage constructors, now defined at
+  the end of the file; ScaleHolder's and ListHolder's at their users);
+  clEzNamCamCount in game/NamCamCountTask.h; ~clMnTaskManager (strong, at
+  0x801F4BA0) in src/game/NamCamFlow_mntask.inc, included between the
+  clEzNamCam2 constructor and destructor; and NamCamListHolder owning a
+  `clMnTaskManager *` (with the base pointer, ~clYTaskManager was generated
+  right after ~clEzNamCam2 instead of after the constructor).
 
 ### clCarObject, clCollPlayer, teSingleton<clCollPlayer> (auto_ONKARTHIT_block.c, GC/2.6, 2026-12-01, lane 1)
 
@@ -2473,7 +2563,7 @@ the card-name check's .rodata, "clGame" in .sdata2 among its strings, and the
 banned-word tables (.data 0x8040E450) sit between SetCourseParams' table and
 the class tables.
 
-- **Deferred** (base list, clGame vtable, weak teSingleton vtable after all
+- **Deferred** (base list, clGame __vt__9clCGameKP, weak teSingleton __vt__9clCGameKP after all
   .data). Flags `-Cpp_exceptions on -RTTI on -rostr -inline deferred,noauto`.
   The file stays a .c with C++ regions (`C_REGION`, `#pragma cplusplus`);
   only the class code is C++. The functions were moved into reverse address
@@ -2504,7 +2594,7 @@ the data-only `autodata/data_80411B18.c`; main.dol unchanged. The file name
 is in the game's own error strings ("game/ranklog.cpp Line.719").
 
 - **Deferred.** The .data order is the unit's tables, then base list,
-  clRankLog vtable, weak teSingleton vtable; names derived first. Flags
+  clRankLog __vt__9clCGameKP, weak teSingleton __vt__9clCGameKP; names derived first. Flags
   `-RTTI on -rostr -inline deferred,noauto -use_lmw_stmw on`; the 76 C
   functions were moved in reverse address order by a script (plain
   `deferred` inlined DateTitle_GetMonthSeasonIndex into
@@ -2516,6 +2606,14 @@ is in the game's own error strings ("game/ranklog.cpp Line.719").
   defined at that place (with `#pragma auto_inline on/reset` so that
   ~clRankLog still inlines it) gives the position, as in clItemBoxManager.
   Possibly the original had a function there that the linker dropped.
+  Superseded 2026-12-02 (no extab_order entry): the unit has `-sym on`;
+  the specialization is in src/game/RankLog_singleton.inc, included right
+  before ~clRankLog (so it is generated right after it, as the target's
+  extab says), and the title checks (TaTitle_CheckAllCoursesRecorded ..
+  DetermineNameId) are in src/game/RankLog_titlecheck.inc. Sections in
+  creation order give the target's text: the main file (ending with
+  DateTitle_GetMonthSeasonIndex, now defined above the title checks so it
+  is generated last), the base destructor, the title checks.
 - **C to C++ differences that changed code:** `int lr = a == 1;` gives a
   `bool` that is masked (`clrlwi 24`) after cntlzw/srwi; `a == 1 ? 1 : 0`
   gives C's int (3 sites). `pos = constVec;` copies floats, while
@@ -2541,7 +2639,7 @@ owns pool 803C35F0..3670 and records 806D0358..0388, including its own
 `clYTaskManager<clCTaskInterface>` name + record and the weak table 804ECAC0;
 clCTaskManager's TU (0x8020F02C..0x8020F220) owns a second copy of that name
 (803C3680) and record (806D0388), its own name (803C3670), the base list
-804ECB38 and the vtable 804ECB44.
+804ECB38 and the __vt__9clCGameKP 804ECB44.
 
 `src/game/clCTaskManager.cpp` (replaces `anon_8020E3D0_sort.cpp`, `_nm1.cpp`
 (GC/2.6), `_update.cpp` and three autodata files) defines Update, Draw, Sort
@@ -2551,9 +2649,9 @@ builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
 
 - The destructors are inline (`~clCTaskManager() { KillAll(); }`,
   `~clYTaskManager() { KillAll(); tasks.clear(); }`), so the key function is
-  Update and the strong vtable lands here. Their weak copies (and the two
+  Update and the strong __vt__9clCGameKP lands here. Their weak copies (and the two
   `__list_deleter::erase`) are renamed to the clTimeupDisp TU's
-  fn_8020EB94 / fn_8020EC70 / fn_8012215C / DoublyLinkedList_EraseRange and
+  __dt__14clCTaskManagerFv / TaskListBase_dtor / fn_8012215C / DoublyLinkedList_EraseRange and
   mwld drops them, as it drops the weak clYTaskManager table (renamed to
   lbl_804ECAC0). Both destructors compile byte-identical to the target here.
 - Sort matched only with `ta`, `tb` declared first and `tb = *b` assigned
@@ -2568,7 +2666,7 @@ builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
 
 `src/game/clTimeupDisp.cpp` (0x8020E2D8..0x8020F02C) replaces
 `anon_8020E2D8.cpp`, `fn_8020E388.c`, `fn_8020E3AC.c`, `anon_8020E3D0.cpp`,
-`anon_8020E3D0_nm2.cpp` (which kept every vtable out of the TU with dummy key
+`anon_8020E3D0_nm2.cpp` (which kept every __vt__9clCGameKP out of the TU with dummy key
 slots and a twin class for ~clYTaskManager) and three autodata files. Real
 classes clTimeupDisp, clTimeupTime, clTimeupInterface, plus the template
 members clYTaskManager<T>::Add / KillAll; the weak clYTaskManager table,
@@ -2587,15 +2685,21 @@ inline clTimeupDisp ctor).
   end. That is exactly what `-inline deferred,noauto` gives for the source in
   reverse of that order, and our extab comes out identical. The code itself
   is in another order (ctor, ~clTimeupInterface and the inline functions
-  before ~clTimeupTime, which is last), so `tools/text_order.json` moves the
-  functions (marked fakematch, same rule as csSceneCoinMilage).
+  before ~clTimeupTime, which is last). Solved 2026-12-02 with `-sym on`
+  (no text_order entry): Add/KillAll are defined at the end of
+  game/types/clCTaskManager.h (under CLCTASKMANAGER_MEMBERS), so they share
+  that header's section with ~clCTaskManager/~clYTaskManager, and
+  ~clTimeupTime stays the non-inline key function but is defined in
+  src/game/clTimeupDisp_dtor.inc, included at its old place: its section is
+  created when it is generated, after the headers', so it lands last.
+  ~clTimeupInterface stays in the main file, right after the ctor.
 - Data: the target allocates names, records and tables as factory (Y, C,
   Disp, YTM), then ~clTimeupTime (Interface base list, Time base list and
   table, Interface table); our compilers allocate them in front-end order of
   the definitions, which the generation order above fixes the other way
   round. `tools/data_order.json` puts `.data`, `.rodata` and `.sdata` in the
   target order (marked fakematch). The weak clYTaskInterface /
-  clCTaskInterface tables are renamed to lbl_8048ECF8 / lbl_8048ED10 and
+  clCTaskInterface tables are renamed to __vt__16clYTaskInterface / __vt__16clCTaskInterface and
   dropped by mwld; the unnamed std::list / alloc_ptr destructors the
   compiler emits are unreferenced and dead-stripped.
 - This settles the old note in `docs/thread_tips.md` (thread B, 2026-11-07)
@@ -2614,24 +2718,24 @@ order and no `extab_order`/`text_order` entry is needed.
 - The real classes are in `game/types/clFloatCntScheduler.h`:
   `clCntSchedulerInterface` (inline ctor and virtual dtor, pure `Done`/`Update`,
   `bool loop`) and `clFloatCntScheduler` (`head`, `cur`, `VHolder<Tween>
-  tween`; inline dtor; `Done`/`Update` out of line, so the vtable 0x804EC814,
+  tween`; inline dtor; `Done`/`Update` out of line, so the __vt__9clCGameKP 0x804EC814,
   the base list 0x804EC808 and both records come from this TU). The old
   `FadeSeq`/`FadeSeqBase` views are gone.
 - `Tween::Set` is non-inline here and still auto-inlined into the ctor and
   `Update` by deferred inlining; the split `_nm1`/`_set` pair only existed to
   get the inline and the out-of-line copy in separate units.
 - The weak copies this TU emits are renamed to the copies mwld already keeps
-  and drop out: `~clFloatCntScheduler` = fn_801FE970,
-  `~clCntSchedulerInterface` = dtor_801FEA70 (with its table lbl_804EC1C8),
+  and drop out: `~clFloatCntScheduler` = __dt__19clFloatCntSchedulerFv,
+  `~clCntSchedulerInterface` = __dt__23clCntSchedulerInterfaceFv (with its table __vt__23clCntSchedulerInterface),
   `~VHolder<Tween>` = dtor_801F4A80, `~Tween` = TweenInterp_Dtor,
-  `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = fn_801FE8B8.
+  `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = __dt__18clFloatCntScheduleFv.
 - `.rodata`: MWCC puts the four class names after the Draw format strings and
   the digit tables, and `clCntSchedulerInterface` before `clFloatCntScheduler`;
   `tools/data_order.json` restores the target order (marked fakematch).
 - Tween keeps its dummy-key view: the target has no record for it in this
   TU. FadeKey became the real clFloatCntSchedule later the same day (see
   "clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp"). `Tween::Value`/`TweenI::Value` stay the extern "C"
-  `fn_8020A6CC`/`fn_8020A788` forms that matched before.
+  `Tween_GetValue`/`TweenI_GetValue` forms that matched before.
 
 ### clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp (GC/2.6, 2026-12-01, lane 3)
 
@@ -2678,7 +2782,7 @@ pool of the next TU starts.
   with `-inline deferred`, see "nsCarBodyDamage: 20 units merged into
   CarBodyDamage.cpp".
 - **clCGame**: landed later by lane 3 in `MiniGameBase.cpp` (no ZoneList change).
-- **clSceneInterface** (`lbl_803FE0C8`): a weak copy whose owning unit is not
+- **clSceneInterface** (`__vt__16clSceneInterface`): a weak copy whose owning unit is not
   clear (the DrawNamCamImage / GXChannel area).
 - **clCarObject / clCollPlayer**: **landed 2026-12-01 by lane 1**, see
   "clCarObject, clCollPlayer, teSingleton<clCollPlayer>". Earlier notes: inside `auto_ONKARTHIT_block`, which was
@@ -2721,12 +2825,12 @@ autodata `data_803F56D0.c` is gone.
 ### Probes for the last blocked classes (lane 1, 2026-12-01 late)
 
 - **nsG2DLoad**: the 12 units are one TU for sure: the helpers
-  (fn_801F6C2C, 6D58, 7198, 7344) and fn_801F7604.cpp share the `.sdata2`
+  (TextureSprite_SetRect, 6D58, 7198, 7344) and fn_801F7604.cpp share the `.sdata2`
   constants 806DA710/714/718, which two TUs would each have their own copy
   of. The two behaviours: GC/1.3.2 never moves a load through a pointer
   parameter above the callee-save `stw rN,x(r1)` stores (treats them as
   possible aliases); 2.x does. The helpers match 1.3.2, NodeDesc::operator=
-  (fn_801F7DAC) needs 2.x. Under GC/2.6 fn_801F6C2C is 10 to 12 lines off
+  (LBuf_ctor) needs 2.x. Under GC/2.6 TextureSprite_SetRect is 10 to 12 lines off
   (one `lfs` of `rect->width` scheduled early into another register); all 72
   orders of its four loads, the two stores and the two constants were tried,
   best 10. Still blocked.
@@ -2736,15 +2840,15 @@ autodata `data_803F56D0.c` is gone.
   the char arrays word by word instead of the target's two `memcpy` calls,
   so the target's operator= is user-written. Taking the source by value
   (`operator=(NodeDesc)`) changes nothing under 1.3.2 and breaks 2.6. In the
-  other direction, `const volatile TextureRect801F *rect` in fn_801F6C2C
+  other direction, `const volatile TextureRect801F *rect` in TextureSprite_SetRect
   under GC/2.6 stops the early `lfs` of rect fields only partly (6 words off
   instead of 8): the target loads the three `.sdata2` constants before the
   rect fields, 2.6 the other way round. Still blocked on the compiler.
 - **nsG2DLoad, why it is one TU and why no weak-copy escape (lane 3,
   2026-12-02)**: the extabindex rows 0x80028F1C..0x8002906C are in address
   order with no gap; the `.sdata2` pool 806DA710..73C is first-use ordered
-  in address order (1.0/0.5/0.0 first used by fn_801F6C2C, -0.5 at 734 first
-  by fn_801F7F50), and fn_801F7E98/7F50/8404/8728 (after operator= at
+  in address order (1.0/0.5/0.0 first used by TextureSprite_SetRect, -0.5 at 734 first
+  by Draw__Q29nsG2DLoad8clSpriteFv), and fn_801F7E98/7F50/8404/8728 (after operator= at
   0x801F7DAC) use 710/714/718 too, so nothing after the helpers can be a
   separate TU with its own pool. NodeDesc::operator= has exactly one caller,
   fn_80157DE0 (another TU, GC/2.6, earlier in link order, which calls it out
@@ -2752,7 +2856,7 @@ autodata `data_803F56D0.c` is gone.
   weak copy that mwld could have kept from another TU (a kept weak copy sits
   in its own TU's text). Sweep with the same sources over every compiler in
   build/compilers/GC (1.1 .. 3.0a5.2) and Wii/1.0..1.7: operator= matches
-  only on 2.0, 2.0p1, 2.5, 2.6, 2.7; fn_801F6C2C only on 1.3, 1.3.2, 1.3.2r.
+  only on 2.0, 2.0p1, 2.5, 2.6, 2.7; TextureSprite_SetRect only on 1.3, 1.3.2, 1.3.2r.
   Under 1.3.x operator= is not scheduled at all (each load is followed by
   its store; `this` and `o` may alias and 1.3.x ignores `__restrict`
   locals as well as params); under 2.x the helper's rect loads move above
@@ -2783,7 +2887,7 @@ autodata `data_803F56D0.c` is gone.
   So operator= is 2.x code, and the fix has to come from the helpers' side
   (lane 3), or from a compiler build we do not have.
 - **nsG2DLoad, helpers under GC/2.6 (lane 3, 2026-12-02)**: for
-  fn_801F6C2C the target keeps every rect load behind the preceding stack
+  TextureSprite_SetRect the target keeps every rect load behind the preceding stack
   store (the 1.3.x alias model). Tried under 2.6: a by-value rect (8 words
   off), `volatile` with all 24 read orders before/after the reciprocals
   (best 5 off), a union u16-to-float conversion, `-O4,s`,
@@ -2865,8 +2969,8 @@ autodata `data_803F56D0.c` is gone.
 
 ### clSceneInterface (landed 2026-12-02, lane 1)
 
-The one compiler-emitted `clSceneInterface` table, `lbl_803FE0C8` (pure
-slots), its record `lbl_806CEF98` and name `lbl_80311C50`, belong to the
+The one compiler-emitted `clSceneInterface` table, `__vt__16clSceneInterface` (pure
+slots), its record `__RTTI__16clSceneInterface` and name `lbl_80311C50`, belong to the
 file 0x8007D0D4..0x8007DC08: the weak `~clSceneInterface` (old
 `CourseAuxClass_VtableDtor.c`), then the HSD tev/channel helpers
 `GXChannel_PushTransform/PushChannelColors/Unbind/Bind`, `dtor_8007D9C4`
@@ -2902,10 +3006,10 @@ The service menu (`ServiceMenu_Page.c` part of `game/CardCreate_Page.cpp`)
 is `class clTestMode : public clJobRunner` (`game/types/clJobRunner.h`):
 `Draw`, `Update` and the destructor are members (they were three
 `extern "C"` functions, the destructor storing the vptr and calling
-`dtor_8002CDF4` by hand), the constructor was already one.
+`__dt__11clJobRunnerFv` by hand), the constructor was already one.
 
 - Flags `-RTTI on -rostr` added to the unit; nothing else in it has a
-  vtable, so they change only this class.
+  __vt__9clCGameKP, so they change only this class.
 - The two names stay in the autodata string pool through `extern:`
   renames (`@4661` -> `lbl_803100EC`, `@4663` ->
   `CardCreate_Page_rodata_803100F8`, whose first bytes are "clJobRunner"),
@@ -2927,7 +3031,7 @@ the bases and which units hold the slot functions.
 Procedure used for the last three landings (sections above):
 
 1. `rtti_classes.py --class X`: if the slot functions are in several units,
-   the units have to be merged first (the vtable goes where the key function
+   the units have to be merged first (the __vt__9clCGameKP goes where the key function
    is, and all members of a class with one jump table are one TU).
 2. Look at the order in `.data` of the original: base lists and vtables
    BEFORE the unit's jump tables means `-inline deferred` and the definitions
@@ -2956,16 +3060,16 @@ Looked at and not done:
 | --- | --- | --- |
 | clNoDisp + clNameDisp | `HudSelectionStep.c` .. `AdvanceCardCtor.cpp` | **Landed 2026-12-02 by lane 2**, see "clNameDisp + clNoDisp: 7 units merged into clNameDisp.cpp". |
 | clCGame (mini-game base) | `MiniGameBase.cpp` | **Landed 2026-12-01 by lane 3**, see "clCGame in MiniGameBase.cpp". No merge was needed. |
-| clSceneInterface (weak table 803FE0C8 + weak dtor dtor_8007D0D4) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
+| clSceneInterface (weak table 803FE0C8 + weak dtor __dt__16clSceneInterfaceFv) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
 | std::exception / logic_error / length_error | `ClStrPcb.cpp` (default compiler), `STLContainer.cpp` (GC/2.0) | Lane 3, 2026-12-01: one TU 0x80038824..0x80038F54 (one `.ctors` entry 802E88EC; StrPcb_* up to 0x80038824 is the TU before, with its own `.ctors` 802E88E8). It owns the tables 803F56D0..5720, records 806CED60..78 and names 802E9898..98DC. Text: ~length_error, ~logic_error, the `__sinit` (global MSL tree), the tree code, ~exception, exception::what, logic_error::what, ~_RefCountedPtrArray, its ctor; the extab order is the weak exception/refcount functions first, then sinit and tree code, so it is a deferred-style TU. The tree is a hand view of an MSL `__tree` (recursive dispose expanded three levels with `__restrict`), so this needs the original MSL tree header, not just the classes. Not tried further. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | (was `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp`) | **Landed 2026-12-01 by lane 3**: clFloatCntScheduler in clYokome.cpp, the rest in clFloatCntSchedule.cpp (see both sections). |
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
-| clFlowCard | `fn_801BA9A0.cpp`, `fn_801BAA88.cpp` | **Landed 2026-12-01 by lane 2**, see "clFlowCard: Draw merged into clFlowCard.cpp". |
-| nsMenuUtil::clStringNode (TextNode) | `fn_801BAA88.cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
+| clFlowCard | `clFlowCard_Draw.cpp`, `clFlowCard_Update.cpp` | **Landed 2026-12-01 by lane 2**, see "clFlowCard: Draw merged into clFlowCard.cpp". |
+| nsMenuUtil::clStringNode (TextNode) | `clFlowCard_Update.cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
 | nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | **All landed 2026-12-01** (CarBodyDamage.cpp; clCarObject/clCollPlayer by lane 1, see their section). |
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | (done) | Landed by lane 2 on 2026-12-01: see "clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp". |
-| clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (fn_801F6C2C, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (fn_801F7DAC) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
+| clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (TextureSprite_SetRect, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (LBuf_ctor) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |
 | clGame + teSingleton<clGame> | `clGame.c` | Done 2026-12-01 (lane 1), see its section. |
 | clRankLog + teSingleton<clRankLog> | `RankLog.cpp` | Done 2026-12-01 (lane 1), see its section. |
@@ -2979,11 +3083,11 @@ classes used by many units, so removing their dummy keys changes every
 user's object; not a one-unit job).
 
 clIntCounter, looked at by lane 2 (2026-12-01): only its destructor
-`fn_801F26C8` (end of `fn_801F0CBC.cpp`) uses its table; nothing in the game
+`__dt__12clIntCounterFv` (end of `fn_801F0CBC.cpp`) uses its table; nothing in the game
 constructs one. Target `.data` after clEzMenu's base list and table
 (0x804E5248/54): clIntCounter's base list (0x804E5278, record 806D0000 =
 clCounterInterface, name 803BDEF8), its table {record 806D0008, 0,
-`fn_801F26C8`} and then 12 zero words (to 0x804E52C0); `.rodata` names
+`__dt__12clIntCounterFv`} and then 12 zero words (to 0x804E52C0); `.rodata` names
 "clCounterInterface", "clIntCounter" after clEzMenu's two; `.sdata` the two
 records after clEzMenu's. GC/2.6 with `class clIntCounter :
 clCounterInterface { virtual ~clIntCounter(); }` (clCounterInterface as in

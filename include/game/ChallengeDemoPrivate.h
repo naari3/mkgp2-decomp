@@ -8,7 +8,7 @@ struct DemoDeleteView {
     virtual void Destroy(int);
 };
 struct DemoMode {
-    void *vtable;
+    void *__vt__9clCGameKP;
     unsigned char first;
     unsigned char pad[3];
     float frame;

@@ -3,9 +3,9 @@
  * Network battle continue scene @ 0x8024E344..0x8024F400.
  *
  * clRsContinueTaskBT derives from clMnCardT0Interface. The compiler emits
- * its vtable (bridged to BattleContinueScene_vtable_804EF054) and RTTI. It
+ * its __vt__9clCGameKP (bridged to __vt__18clRsContinueTaskBT) and RTTI. It
  * reuses CoinCounter from ContinueScene.cpp out of line and waits for the
- * host PCB through a SyncWaiter (ctor fn_8021BA20).
+ * host PCB through a SyncWaiter (ctor __ct__21clCSPartsContPlayerBTFv).
  */
 
 #include "game/types/clMnCardClasses.h"
@@ -107,46 +107,46 @@ int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 int CreditMgr_GetCoinsPerCredit(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
-void fn_8023CFE0(CoinPrompt *p, int flag);
-void fn_8023CEB4(CoinPrompt *p);
-void fn_8023CD3C(CoinPrompt *p, float a, float b);
-void fn_8023CCF8(CoinPrompt *p, float a, float b);
-void fn_8023CD24(CoinPrompt *p, float a, float b);
-void fn_8023CCCC(CoinPrompt *p, float a, float b);
-void fn_8023CD54(CoinPrompt *p);
-void fn_8023CDA8(CoinPrompt *p);
-void fn_8023CFD4(CoinPrompt *p);
-void fn_8023CFC8(CoinPrompt *p);
-void fn_80232284(ItemMsgWnd *wnd, float t);
+void SpritePairOwner_dtor(CoinPrompt *p, int flag);
+void SpritePairOwner_Reset(CoinPrompt *p);
+void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_Draw(CoinPrompt *p);
+void SpritePairOwner_Tick(CoinPrompt *p);
+void SpritePairOwner_FadeIn(CoinPrompt *p);
+void SpritePairOwner_FadeOut(CoinPrompt *p);
+void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void fn_802321D4(ItemMsgWnd *wnd);
-void fn_801618CC(CoinPopupDetail *p, int a, int b);
-void fn_80161888(CoinPopupDetail *p);
-void fn_80161F28(CoinPopupDetail *p, int flag);
-void fn_8016039C(CoinPopupDetail *p);
-void fn_80160588(CoinPopupDetail *p, int dir, int b);
-void **fn_80146000(void *list, int index);
-void fn_8020A7CC(FlowFaderI *f, int a, int b, int c);
+void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
+void ChoicePanel_Close(CoinPopupDetail *p);
+void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
+void ChoicePanel_Draw(CoinPopupDetail *p);
+void ChoicePanel_Update(CoinPopupDetail *p, int dir, int b);
+void **PtrVec_At(void *list, int index);
+void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
-void fn_8020AAD4(ItemDisplay *d);
-void fn_801FE27C(int t);
-void fn_801FE348(void);
+void ItemDisplay_Hide(ItemDisplay *d);
+void UiSE_CountdownTick(int t);
+void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);
 void DebugPrintf(const char *fmt, ...);
-void fn_8024E244(CoinCounter *p, int flag);
-void fn_8024E094(CoinCounter *p);
-void fn_8024E05C(CoinCounter *p);
-void fn_8024E1DC(CoinCounter *p);
-PcbMode *fn_801DAEC0(void);
+void CoinCounter_dtor(CoinCounter *p, int flag);
+void CoinCounter_Draw(CoinCounter *p);
+void CoinCounter_Update(CoinCounter *p);
+void CoinCounter_Show(CoinCounter *p);
+PcbMode *PcbLink_GetInstance(void);
 void fn_801D1684(Panel *p);
-void fn_8011FAFC(ResCtrl *r, int mode);
+void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
 void SetPcbScratchFlag_806d11a4(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
-int fn_8021B568(SyncWaiter *w);
-void fn_8021B5D4(SyncWaiter *w);
+int CountFlagged__21clCSPartsContPlayerBTFv(SyncWaiter *w);
+void Close__21clCSPartsContPlayerBTFv(SyncWaiter *w);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 }
@@ -160,7 +160,7 @@ static inline RankLog *GetRankLog() {
 }
 
 static inline void SetPcbMode(int mode) {
-    PcbMode *m = fn_801DAEC0();
+    PcbMode *m = PcbLink_GetInstance();
     m->mode = mode;
 }
 
@@ -203,12 +203,12 @@ inline void CoinPopupDetail::SetRect(float x0, float y0, float x1, float y1) {
     rect[1] = y0;
     rect[2] = x1;
     rect[3] = y1;
-    SetXY((Sprite *)*fn_80146000(list04, 0), rect[0], rect[1]);
-    SetXY((Sprite *)*fn_80146000(list04, 1), rect[2], rect[3]);
-    fn_801F93EC((TextManager *)*fn_80146000(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
-    fn_801F93EC((TextManager *)*fn_80146000(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
-    fn_801F93EC((TextManager *)*fn_80146000(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
-    fn_801F93EC((TextManager *)*fn_80146000(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
+    SetXY((Sprite *)*PtrVec_At(list04, 0), rect[0], rect[1]);
+    SetXY((Sprite *)*PtrVec_At(list04, 1), rect[2], rect[3]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(list50, 0), rect[0] + offs[0], rect[1] + offs[1]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(list50, 1), rect[0] + offs[2], rect[1] + offs[3]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(list50, 2), rect[2] + offs[4], rect[3] + offs[5]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(list50, 3), rect[2] + offs[6], rect[3] + offs[7]);
     SetXY(center, 0.5f * (rect[2] - rect[0]) + rect[0], 0.5f * (rect[3] - rect[1]) + rect[1]);
 }
 
@@ -253,23 +253,23 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     autoQuit = 1;
     detail = new CoinPopupDetail(0, 0, 8);
     detail->SetRect(lbl_806DC06C, lbl_806DC070, lbl_806DC074, lbl_806DC070);
-    fn_8020A7CC(fader.p, 0, 0x1E, 0x1E);
+    TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
     waiter = new SyncWaiter;
     counter = new CoinCounter(1);
-    fn_8023CD3C(prompt.p, lbl_806DC078, lbl_806DC07C);
-    fn_8023CCF8(prompt.p, lbl_806DC054, lbl_806DC050);
-    fn_8023CD24(prompt.p, lbl_806DC080, lbl_806DC050);
-    fn_8023CCCC(prompt.p, lbl_806DC04C, lbl_806DC050);
-    fn_8023CEB4(prompt.p);
+    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DC078, lbl_806DC07C);
+    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DC054, lbl_806DC050);
+    SpritePairOwner_SetBackPos(prompt.p, lbl_806DC080, lbl_806DC050);
+    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DC04C, lbl_806DC050);
+    SpritePairOwner_Reset(prompt.p);
 }
 
 clRsContinueTaskBT::~clRsContinueTaskBT() {
     SetPcbMode(1);
     CreditMgr_SetActiveSlot(0);
     if (detail) {
-        fn_80161F28(detail, 1);
+        ChoicePanel_dtor(detail, 1);
         detail = 0;
     }
     if (waiter) {
@@ -277,14 +277,14 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
         waiter = 0;
     }
     if (counter) {
-        fn_8024E244(counter, 1);
+        CoinCounter_dtor(counter, 1);
         counter = 0;
     }
 }
 
 
 #pragma dont_inline on
-extern "C" clRsContinueTaskBT *fn_8024EDC4(int id) {
+extern "C" clRsContinueTaskBT *clRsContinueTaskBT_Create(int id) {
     return new clRsContinueTaskBT(id);
 }
 #pragma dont_inline reset
@@ -321,8 +321,8 @@ void clRsContinueTaskBT::Select() {
                 lbl_806D11A8 = 1;
             }
             if (coins == CreditMgr_GetCoinsPerCredit(-1) - 1) {
-                fn_80160588(detail, 0, 0);
-                fn_801618CC(detail, 0, 0);
+                ChoicePanel_Update(detail, 0, 0);
+                ChoicePanel_Choose(detail, 0, 0);
                 CreditMgr_TryConfirmPlay(1);
                 goto confirmed_;
             }
@@ -331,10 +331,10 @@ void clRsContinueTaskBT::Select() {
     coins = CreditMgr_GetCoinCount(0, -1);
     noCred = IsNoCredit();
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
-    fn_801FE27C((int)timeLeft);
-    fn_80232284(ItemMsg_Get(), timeLeft);
+    UiSE_CountdownTick((int)timeLeft);
+    clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
     if (timeLeft > lbl_806DC05C && noCred && noCredit != noCred && !started && cursor > 0) {
-        fn_8020A7CC(fader.p, 0, 0xF, 0xF);
+        TweenI_Set(fader.p, 0, 0xF, 0xF);
         started = 1;
         state = 4;
     }
@@ -348,10 +348,10 @@ void clRsContinueTaskBT::Select() {
                 }
             } else if (!noCred) {
                 lbl_806D17F0 = 0;
-                fn_8024E1DC(counter);
+                CoinCounter_Show(counter);
                 state = 6;
                 if (!active) {
-                    fn_801618CC(detail, 0, 0);
+                    ChoicePanel_Choose(detail, 0, 0);
                 }
             }
         } else {
@@ -373,9 +373,9 @@ void clRsContinueTaskBT::Select() {
         lbl_806D17F0 = 0;
         SetLocalPcbRole(0);
         SetSyncTarget(0x34);
-        fn_801618CC(detail, 1, 0);
-        fn_80160588(detail, 0, 0);
-        fn_80161888(detail);
+        ChoicePanel_Choose(detail, 1, 0);
+        ChoicePanel_Update(detail, 0, 0);
+        ChoicePanel_Close(detail);
         state = 9;
         {
             RankLog *log = GetRankLog();
@@ -389,7 +389,7 @@ void clRsContinueTaskBT::Select() {
 
 confirmed_:
     cursor = 0;
-    fn_801618CC(detail, 0, 1);
+    ChoicePanel_Choose(detail, 0, 1);
     DebugPrintf("Continue  - RsContinueTaskBT.cpp\n");
     {
         Panel *p = panel.p;
@@ -406,7 +406,7 @@ confirmed_:
 
 #pragma auto_inline off
 void clRsContinueTaskBT::Cancel() {
-    fn_801618CC(detail, 0, 0);
+    ChoicePanel_Choose(detail, 0, 0);
     fader.p->Step();
     if (fader.p->Done()) {
         cursor = 0;
@@ -418,8 +418,8 @@ void clRsContinueTaskBT::Cancel() {
 
 #pragma auto_inline off
 void clRsContinueTaskBT::Confirm() {
-    fn_801618CC(detail, 1, 0);
-    fn_80161888(detail);
+    ChoicePanel_Choose(detail, 1, 0);
+    ChoicePanel_Close(detail);
     SetLocalPcbRole(0);
     fader.p->Step();
     if (fader.p->Done()) {
@@ -444,7 +444,7 @@ void clRsContinueTaskBT::Update() {
             coins = CreditMgr_GetCoinCount(0, -1);
             noCredit = IsNoCredit();
             state = 2;
-            fn_8023CFD4(prompt.p);
+            SpritePairOwner_FadeIn(prompt.p);
         }
         break;
     case 2:
@@ -455,13 +455,13 @@ void clRsContinueTaskBT::Update() {
             SetPcbScratchFlag_806d11a4();
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
-        fn_801FE27C((int)timeLeft);
-        fn_80232284(ItemMsg_Get(), timeLeft);
-        if (fn_8021B568(waiter) == 0 && waiting == 0) {
+        UiSE_CountdownTick((int)timeLeft);
+        clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
+        if (CountFlagged__21clCSPartsContPlayerBTFv(waiter) == 0 && waiting == 0) {
             waiting = 1;
             field38 = 0;
             waitStart = OSGetTime();
-            fn_8021B5D4(waiter);
+            Close__21clCSPartsContPlayerBTFv(waiter);
         }
         if (waiting > 0) {
             if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC05C) {
@@ -472,7 +472,7 @@ void clRsContinueTaskBT::Update() {
                         p->timer = 0;
                     }
                     lbl_806D17F0 = 1;
-                    fn_801FE348();
+                    UiSE_Decide2();
                     lbl_806D17F1 = g_localPcbRole != 0;
                     state = 8;
                     waitStart = OSGetTime();
@@ -494,22 +494,22 @@ void clRsContinueTaskBT::Update() {
         Confirm();
         break;
     case 6:
-        fn_8024E094(counter);
+        CoinCounter_Draw(counter);
         if (counter->done == 1) {
             state = 2;
         }
         break;
     case 8:
         if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC060) {
-            fn_8021B5D4(waiter);
+            Close__21clCSPartsContPlayerBTFv(waiter);
             state = 9;
         }
         break;
     case 9:
-        fn_80161888(detail);
-        fn_8023CFC8(prompt.p);
+        ChoicePanel_Close(detail);
+        SpritePairOwner_FadeOut(prompt.p);
         fn_802321D4(ItemMsg_Get());
-        fn_8020AAD4(ItemDisplay_GetOrCreate());
+        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
         state = 10;
         break;
     case -1:
@@ -518,22 +518,22 @@ void clRsContinueTaskBT::Update() {
         break;
     case 10:
         if (list.p->entries.count <= 0 && detail->Closed() == 1) {
-            field0C = 1;
+            finishState = 1;
             state = -1;
         }
         break;
     }
     waiter->Update();
     list.p->Update();
-    fn_8023CDA8(prompt.p);
+    SpritePairOwner_Tick(prompt.p);
     if (detail) {
         if (state == 6) {
-            fn_80160588(detail, 0, 0);
+            ChoicePanel_Update(detail, 0, 0);
         } else {
-            fn_80160588(detail, in->dir, 0);
+            ChoicePanel_Update(detail, in->dir, 0);
         }
     }
-    fn_8024E094(counter);
+    CoinCounter_Draw(counter);
     fn_801D1684(panel.p);
 }
 
@@ -541,19 +541,19 @@ void clRsContinueTaskBT::Update() {
 void clRsContinueTaskBT::Draw() {
     waiter->Draw();
     list.p->Draw();
-    fn_8023CD54(prompt.p);
+    SpritePairOwner_Draw(prompt.p);
     if (detail) {
-        fn_8016039C(detail);
+        ChoicePanel_Draw(detail);
     }
     if (counter) {
-        fn_8024E05C(counter);
+        CoinCounter_Update(counter);
     }
     {
         Panel *p = panel.p;
         if (p->kind != 3) {
-            fn_8011FAFC(&p->frame, 6);
-            fn_8011FAFC(&p->labels[0], 6);
-            fn_8011FAFC(&p->labels[1], 6);
+            SpriteHandle_DrawOnce(&p->frame, 6);
+            SpriteHandle_DrawOnce(&p->labels[0], 6);
+            SpriteHandle_DrawOnce(&p->labels[1], 6);
         }
     }
 }

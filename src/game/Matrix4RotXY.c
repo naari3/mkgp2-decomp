@@ -69,7 +69,7 @@ static inline void Matrix4_ApplyX(const Matrix4 source, Matrix4 rotation,
     Matrix4_Multiply(source, rotation, product);
 }
 
-void Matrix4_PreMultiplyRotY(Matrix4 destination, const Matrix4 source, float angle)
+void Matrix4_PreMultiplyRotY(float angle, Matrix4 destination, const Matrix4 source)
 {
     Matrix4 rotation;
     Matrix4 product;
@@ -84,7 +84,7 @@ void Matrix4_PreMultiplyRotY(Matrix4 destination, const Matrix4 source, float an
     }
 }
 
-void Matrix4_PreMultiplyRotX(Matrix4 destination, const Matrix4 source, float angle)
+void Matrix4_PreMultiplyRotX(float angle, Matrix4 destination, const Matrix4 source)
 {
     Matrix4 rotation;
     Matrix4 product;

@@ -3,9 +3,9 @@
 #include "game/TestMenuPage.h"
 /* The older menu header discards this getter's return value. Keep its
  * layout declarations while supplying the getter signature used here. */
-#define fn_801F98CC fn_801F98CC_legacy_declaration
+#define CupRoundTable_GetInstance CupRoundTable_GetInstance_legacy_declaration
 #include "game/MenuModeLane_private.h"
-#undef fn_801F98CC
+#undef CupRoundTable_GetInstance
 typedef MenuScene RaceConfig801F;
 struct RaceItem801F {
     char reserved0[5];
@@ -14,7 +14,7 @@ struct RaceItem801F {
     const char *name;
 };
 extern "C" {
-void *fn_801F98CC();
+void *CupRoundTable_GetInstance();
 void OverlayText(int, int, int, const char *, ...);
 extern const char DebugOverlay_RaceConfig_rodata_803BE6C0[];
 

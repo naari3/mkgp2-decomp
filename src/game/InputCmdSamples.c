@@ -29,7 +29,7 @@ void InputCmd_TickAndDetectAndClear(InputCmdView *self) {
     }
 }
 
-void InputCmd_PushSample(InputCmdView *self, float x, float y, float z, int code) {
+void InputCmd_PushSample(InputCmdView *self, int code, float x, float y, float z) {
     InputCmdSampleView *sample = &self->samples[self->writeIndex];
     sample->x = x;
     sample->y = y;

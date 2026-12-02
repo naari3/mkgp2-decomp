@@ -86,7 +86,7 @@ void PSMTXTrans(CharaMatrix*, float, float, float);
 void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 int Sprite_AdvanceAnim(CharaSprite*, float);
-int fn_8019FF6C(CharaSprite*, unsigned char);
+int SpriteAnim_SetFlag(CharaSprite*, unsigned char);
 int SetScreenBrightness(float);
 void fn_801699D8(unsigned int, unsigned char);
 int fn_801B84B4(int);
@@ -94,7 +94,7 @@ void fn_801B7CAC();
 int clFlowChara_HandleConfirm(CharaView*);
 int clNormal3D_SetScale(CharaNormal*, CharaNormal*, float, float, float, float);
 CharaSprite* Sprite_Destroy(CharaSprite*, short);
-int fn_801A024C(CharaSprite*);
+int SpriteAnim_IsPlaying2(CharaSprite*);
 int fn_801B87D8();
 int fn_801B8540(int);
 int fn_801B8398(int);
@@ -105,7 +105,7 @@ int Object_DriveAnimMatrix(CharaNormal*);
 int Object_SetAnimBinding(CharaNormal*, CharaMatrix*, CharaJoint*);
 void fn_8021A660(CharaModel*, float, float, float);
 void fn_8021A71C(CharaModel*, float, float, float);
-void fn_8021A9E8(CharaModel*);
+void Update__16clCSOrgKartModelFv(CharaModel*);
 void __assert(const char*, int, const char*);
 void HSD_JObjSetupMatrixSub(CharaJoint*);
 }
@@ -231,7 +231,7 @@ extern "C" int clFlowChara_Update(CharaView* self)
             for (int i = 0; i < 13; ++i) {
                 if (i == self->selection) fn_801C37E8(self, i, 0x1E, 0, FLOAT_FULL_ALPHA);
                 else fn_801C37E8(self, i, 0x168, 0, FLOAT_ARROW_SCALE);
-                fn_8019FF6C(self->sprites[i], 1);
+                SpriteAnim_SetFlag(self->sprites[i], 1);
             }
             SetScreenBrightness(self->brightness); self->pending = 1;
             fn_801699D8(0, 1);
@@ -268,7 +268,7 @@ extern "C" int clFlowChara_Update(CharaView* self)
         if (self->complete) self->pending = 1;
         break;
     case 4:
-        if ((unsigned char)fn_801A024C(self->sprites[self->selection]) == 0) {
+        if ((unsigned char)SpriteAnim_IsPlaying2(self->sprites[self->selection]) == 0) {
             fn_801C37E8(self, self->selection, 0x1D, -1, FLOAT_FULL_ALPHA);
             fn_801B87D8(); self->frame = 0; self->pending = 1;
         }
@@ -349,7 +349,7 @@ extern "C" int clFlowChara_Update(CharaView* self)
     } else if (self->models[self->selection] && self->joint) {
         CharaMatrix* matrix = CharaJointMatrix(self->joint);
         self->models[self->selection]->matrix = matrix;
-        fn_8021A9E8(self->models[self->selection]);
+        Update__16clCSOrgKartModelFv(self->models[self->selection]);
     }
     return -1;
 }

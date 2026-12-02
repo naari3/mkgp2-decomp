@@ -6,7 +6,7 @@
 struct CoinPromptHolder {
     CoinPrompt *p;
     CoinPromptHolder(CoinPrompt *q) : p(q) {}
-    ~CoinPromptHolder() throw() { fn_8023CFE0(p, 1); }
+    ~CoinPromptHolder() throw() { SpritePairOwner_dtor(p, 1); }
 };
 
 #endif /* GAME_TYPES_COINPROMPTHOLDER_H */

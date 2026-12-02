@@ -31,7 +31,7 @@ extern const float lbl_806D5500, lbl_806D5504, lbl_806D5508, lbl_806D550C;
 extern const float lbl_806D5510, lbl_806D5514, lbl_806D5518, lbl_806D551C;
 void VfxSlot_BindResourceEx(void *, int, int);
 void Vec3_Copy(ExplosionVec *, const ExplosionVec *);
-void Vec3_Scale(ExplosionVec *, const ExplosionVec *, float);
+void Vec3_Scale(float, ExplosionVec *, const ExplosionVec *);
 void Vec3_Add_DestFirst(ExplosionVec *, const ExplosionVec *, const ExplosionVec *);
 void Vec3_Subtract_DestFirst(ExplosionVec *, const ExplosionVec *, const ExplosionVec *);
 float Rand_RangeFloat(float, float);
@@ -48,8 +48,8 @@ extern void VfxSlot_SetPositionFromVec(void *, ExplosionVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, ExplosionVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 
 void Effect_ExplosionPiece_Update(ExplosionEffect *effect) {
@@ -105,13 +105,13 @@ void Effect_ExplosionPiece_Update(ExplosionEffect *effect) {
         float zero = 0.0f;
         if (effect->tracking < zero) effect->tracking = zero;
     }
-    Vec3_Scale(&effect->velocity, &effect->velocity, lbl_806D5518);
+    Vec3_Scale(lbl_806D5518, &effect->velocity, &effect->velocity);
     effect->velocity.y += lbl_806D54F4;
     Vec3_Add_DestFirst(&effect->position, &effect->position, &effect->velocity);
     if (effect->kart) {
         Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->kart));
         Vec3_Subtract_DestFirst(&delta, &translation, &effect->previous);
-        Vec3_Scale(&delta, &delta, effect->tracking);
+        Vec3_Scale(effect->tracking, &delta, &delta);
         Vec3_Add_DestFirst(&effect->position, &effect->position, &delta);
         Vec3_Copy(&effect->previous, &translation);
         Vec3_Copy(&effect->tracked, &delta);
@@ -128,8 +128,8 @@ void Effect_ExplosionPiece_Update(ExplosionEffect *effect) {
     case 2: effect->opacity = lbl_806D551C * effect->fade; break;
     }
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetRotationZ(effect->slot, effect->yaw);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetRotationZ(effect->yaw, effect->slot);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];

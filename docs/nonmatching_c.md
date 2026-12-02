@@ -62,7 +62,7 @@ asm void Foo_Update(Foo *self) { /* 0x80012345 size:0x1F0 */
 - A helper, type or prototype that only the C side needs goes inside the same
   `#ifdef NON_MATCHING` (or its own one), so the default compile cannot change.
 - If the C++ side makes the compiler emit a mangled symbol that the binary
-  has under another name (a ctor/dtor of a class view, a vtable), add the
+  has under another name (a ctor/dtor of a class view, a __vt__9clCGameKP), add the
   rename to this TU's block in `tools/extab_user_renames.json` (text edit,
   never `json.dump`). The default object does not contain these symbols, so
   the default build is unaffected; the check tool applies the renames.

@@ -69,9 +69,9 @@ void DebugPrintf(const char *fmt, ...);
 void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
 unsigned int OSGetTick(void);
 void MemoryManager_TimedFree(void *p);
-void fn_801DB68C(void *p, int flag);
+void DisplayContext_Dtor(void *p, int flag);
 void fn_802554DC(void);
-BootState *fn_80293BBC(void);
+BootState *AmSys_GetInfo(void);
 
 extern const float SAFE;
 extern void *lbl_806CF010;
@@ -84,6 +84,8 @@ extern const float lbl_806D22B4;
 extern const char lbl_802E8F48[];
 extern BootState g_bootState;
 }
+
+#include "game/HeapStatsDtors.h"
 
 static inline unsigned char BootState_IsDue(void)
 {
@@ -105,7 +107,7 @@ extern "C" void BootStateStruct_RefreshIfDue(void)
     if (BootState_IsDue() == 1) {
         BootTimer *timer;
         fn_802554DC();
-        g_bootState = *fn_80293BBC();
+        g_bootState = *AmSys_GetInfo();
         timer = g_bootTimer;
         timer->lastTick = OSGetTick();
     }
@@ -138,24 +140,3 @@ extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
     DebugPrintf(DebugLog_LvIdMsg_rodata_802E9650, lv, id, msg);
 }
 
-extern "C" void *dtor_8002F910(void *self, short flag)
-{
-    if (self) {
-        if (lbl_806D1880 == 0) {
-            fn_801DB68C(lbl_806D1880, 1);
-            lbl_806D1880 = 0;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-extern "C" void *dtor_8002F978(void *self, short flag)
-{
-    if (self && flag > 0) {
-        MemoryManager_TimedFree(self);
-    }
-    return self;
-}

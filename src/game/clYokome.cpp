@@ -23,7 +23,7 @@ void *GetInputManager(void);
 
 #include "game/types/JobRunner.h"
 
-extern "C" JobRunner *lbl_806D1A00;
+extern "C" JobRunner *g_jobRunner;
 extern "C" JobRunner lbl_806D1A20;
 
 /* ---- clJobRunner debug mode ---- */
@@ -35,8 +35,8 @@ extern "C" InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 #include "game/types/JobTask.h"
 
 extern "C" {
-JobTask *fn_8020CEAC(void);
-JobTask *fn_80254F74(void);
+JobTask *clMnSystem_Create(void);
+JobTask *clItemViewer_Create(void);
 }
 
 #include "game/types/JobTask15.h"
@@ -75,7 +75,7 @@ public:
 static inline JobTask *CreateJob(int type) {
     switch (type) {
     case 6:
-        return fn_80254F74();
+        return clItemViewer_Create();
     case 0:
     case 1:
     case 2:
@@ -90,7 +90,7 @@ static inline JobTask *CreateJob(int type) {
     case 12:
     case 13:
     case 14:
-        return fn_8020CEAC();
+        return clMnSystem_Create();
     case 15:
         return new JobTask15;
     default:
@@ -139,7 +139,7 @@ const unsigned int lbl_803C2E04[7] = {
 }
 #pragma force_active reset
 
-extern "C" unsigned int fn_8020A9EC(int pos, float time) {
+extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
     unsigned int r = 0;
     unsigned int v;
     int i;
@@ -165,7 +165,7 @@ extern "C" unsigned int fn_8020A9EC(int pos, float time) {
     return r;
 }
 
-extern "C" unsigned int fn_8020A900(unsigned int value, int pos) {
+extern "C" unsigned int Fraction_GetDigit(unsigned int value, int pos) {
     unsigned int digit = 0;
     if ((pos & ~3) == 0) {
         unsigned int p = 10;
@@ -200,7 +200,7 @@ void TweenI::Set(int f, int t, short d) {
     rate = ((t - f) << 16) / d;
 }
 
-extern "C" int fn_8020A788(TweenI *self) {
+extern "C" int TweenI_GetValue(TweenI *self) {
     short n = self->a;
     short t = self->b;
     int result;
@@ -226,7 +226,7 @@ void Tween::Set(float f, float t, short d) {
     rate = (lbl_806DABD8 * (t - f)) / d;
 }
 
-extern "C" float fn_8020A6CC(const FlowFaderF *self) {
+extern "C" float Tween_GetValue(const FlowFaderF *self) {
     int t = self->b;
     int n = self->a;
     float value;
@@ -267,7 +267,7 @@ void clFloatCntScheduler::Update() {
     }
 }
 
-extern "C" clJobRunner *fn_8020A3FC(void) {
+extern "C" clJobRunner *clYokome_Create(void) {
     return new clYokome;
 }
 
@@ -332,18 +332,18 @@ void clYokome::Draw() {
     DeadCounter_Set_ced48(7);
 }
 
-extern "C" JobRunner *fn_80209FE8(void) {
-    if (lbl_806D1A00 == 0) {
-        lbl_806D1A00 = &lbl_806D1A20;
+extern "C" JobRunner *JobRunner_GetInstance(void) {
+    if (g_jobRunner == 0) {
+        g_jobRunner = &lbl_806D1A20;
     }
-    return lbl_806D1A00;
+    return g_jobRunner;
 }
 
-extern "C" void fn_80209FA4(void) {
-    if (lbl_806D1A00 != 0) {
-        if (lbl_806D1A00 != 0) {
+extern "C" void JobRunner_Destroy(void) {
+    if (g_jobRunner != 0) {
+        if (g_jobRunner != 0) {
             memset(&lbl_806D1A20, 0, sizeof(JobRunner));
         }
-        lbl_806D1A00 = 0;
+        g_jobRunner = 0;
     }
 }

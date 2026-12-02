@@ -1,7 +1,7 @@
 /* clAttract tail of ZoneList; kept as a separate nondeferred unit so its
  * class action follows the area-family tables without changing text order. */
 #include "game/types/size_t.h"
-extern "C" void *fn_8014F6A4(void);
+extern "C" void *clCSSceneAttract_Create(void);
 void *operator new(size_t);
 void operator delete(void*);
 struct ModeTaskBase {
@@ -19,7 +19,7 @@ struct ModeTask : ModeTaskBase {
 
 struct clAttract : clJobRunner {
     ModeTask *task;
-    clAttract() { task = (ModeTask *)fn_8014F6A4(); }
+    clAttract() { task = (ModeTask *)clCSSceneAttract_Create(); }
     virtual int Update();
     virtual void Draw();
     virtual ~clAttract();
@@ -50,7 +50,7 @@ clAttract::~clAttract() {
     }
 }
 
-extern "C" clAttract *fn_80124064(void) {
+extern "C" clAttract *clAttract_Create(void) {
     return new clAttract;
 }
 

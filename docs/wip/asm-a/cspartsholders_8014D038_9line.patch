@@ -51,7 +51,7 @@ index 1f66f8dd..0fa1d040 100644
 -    beq fn_8014D038_L_8014D0C4
 -    addi r4, r31, 0xf74
 -    li r5, 0x1
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_8014D038_L_8014D0C4:
 -    stw r29, 0x4(r28)
 -    li r3, 0x20
@@ -60,7 +60,7 @@ index 1f66f8dd..0fa1d040 100644
 -    beq fn_8014D038_L_8014D0E4
 -    addi r4, r31, 0xf88
 -    li r5, 0x1
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_8014D038_L_8014D0E4:
 -    addi r3, r31, 0xef4
 -    stw r29, 0x8(r28)

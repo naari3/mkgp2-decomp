@@ -30,8 +30,8 @@ extern void VfxSlot_SetPositionFromVec(void *, BurstVec *);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *a0, BurstVec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #define VfxSlot_SetPositionFromVec VfxSlot_SetPositionFromVec_ByValue
 #endif
-void VfxSlot_SetRotationZ(void *, float);
-void VfxSlot_SetScaleUniform(void *, float);
+void VfxSlot_SetRotationZ(float, void *);
+void VfxSlot_SetScaleUniform(float, void *);
 void Effect_Burst_Res8F_Update(BurstEffect *effect) {
     switch (effect->state) {
     case 0:
@@ -53,8 +53,8 @@ void Effect_Burst_Res8F_Update(BurstEffect *effect) {
     effect->rotationZ = lbl_806D5574 * Rand_RangeFloatMax(lbl_806D5578);
     effect->scale = Rand_RangeFloat(lbl_806D5560, lbl_806D5570);
     VfxSlot_SetPositionFromVec(effect->slot, effect->position);
-    VfxSlot_SetRotationZ(effect->slot, effect->rotationZ);
-    VfxSlot_SetScaleUniform(effect->slot, effect->scale);
+    VfxSlot_SetRotationZ(effect->rotationZ, effect->slot);
+    VfxSlot_SetScaleUniform(effect->scale, effect->slot);
     if (effect->timer0) --effect->timer0;
     if (effect->timer1) --effect->timer1;
     if (effect->timer2) --effect->timer2;

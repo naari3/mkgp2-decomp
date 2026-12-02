@@ -28,5 +28,5 @@ extern struct FrameBackup lbl_80598A60, g_backupShadowCopy;
 extern unsigned char g_jvsOperatorBits[];
 extern unsigned char lbl_806D1120;
 extern int lbl_806D1124, lbl_806D1128, lbl_806D1114, lbl_806D1110;
-extern void fn_80288210(int, struct FrameBackup *);
+extern void BackupWriteSlot1(int, struct FrameBackup *);
 #endif

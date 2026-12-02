@@ -15,7 +15,7 @@ typedef struct CObjProjectView {
 extern int HSD_CObjGetProjectionType(void *);
 extern float HSD_CObjGetAspect(void *);
 extern float HSD_CObjGetFov(void *);
-extern void fn_8013879C(float *, float, float, float, float);
+extern void Frustum_Build(float *, float, float, float, float);
 extern void DebugPrintf(const char *, ...);
 extern const float lbl_806D22E0;
 extern const char lbl_802E96D0[], lbl_802E96FC[];
@@ -43,7 +43,7 @@ int CObj_UpdatePerspParam(CObjProjectView *self, float farPlane)
     self->farPlane = farPlane;
     if (HSD_CObjGetProjectionType(self->camera) == 1) {
         aspect = HSD_CObjGetAspect(self->camera);
-        fn_8013879C(self->projectionBuffer, lbl_806D22E0 * HSD_CObjGetFov(self->camera),
+        Frustum_Build(self->projectionBuffer, lbl_806D22E0 * HSD_CObjGetFov(self->camera),
                     aspect, self->nearPlane, self->farPlane);
     } else {
         DebugPrintf(lbl_802E96D0);

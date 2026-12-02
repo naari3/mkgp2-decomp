@@ -202,7 +202,7 @@ still nothing to convert.
 | 8009E0D4 | 5032 | game/VSMode_FrameUpdate.c | VSMode_FrameUpdate |
 | 8009F814 | 3516 | game/VSMode_FrameUpdate.c | VSMode_Init |
 | 800A981C | 368 | game/auto_800A8F4C_block.c | WarpZone_CheckEntry |
-| 801232E0 | 412 | game/ZoneList.c | fn_801232E0 |
+| 801232E0 | 412 | game/ZoneList.c | __sinit_MiniGame_c |
 | 801289B8 | 3260 | game/NokoNoko_801287F8.cpp | NokoNokoChallenge_Update |
 | 8012C538 | 8548 | game/CGameCoin_8012BF5C.cpp | CGameCoin_Update |
 | 80135EFC | 588 | game/RivalRun.c | RivalRun_UpdatePathFollower |
@@ -210,22 +210,22 @@ still nothing to convert.
 | 801367F4 | 948 | game/RivalRun.c | RivalRun_CalcPathDistance |
 | 8013732C | 604 | game/RivalRun.c | RivalRun_RivalInit |
 | 80139898 | 3228 | game/CoinSystem_UpdateAll.c | CoinSystem_UpdateAll |
-| 8013AE20 | 1248 | game/csAnim.c | fn_8013AE20 |
-| 8013CC24 | 2188 | game/KartPreview.c | fn_8013CC24 |
+| 8013AE20 | 1248 | game/csAnim.c | clCSAnim_update |
+| 8013CC24 | 2188 | game/KartPreview.c | __ct__13clCSKartModelFiUc |
 | 8013DA00 | 200 | game/PreviewModel.c | fn_8013DA00 |
-| 80141454 | 1124 | game/LogoAnim.c | fn_80141454 |
+| 80141454 | 1124 | game/LogoAnim.c | Update__13clCSPartsGoalFv |
 | 80147900 | 500 | game/RaceHud_80147470.cpp | fn_80147900 |
 | 80147AF4 | 500 | game/RaceHud_80147470.cpp | fn_80147AF4 |
 | 80147CE8 | 512 | game/RaceHud_80147470.cpp | fn_80147CE8 |
 | 80148A44 | 1848 | game/RaceHud_80147470.cpp | fn_80148A44 |
-| 80149E44 | 2636 | game/RaceHud_80147470.cpp | fn_80149E44 |
-| 8014ADB4 | 868 | game/RaceHud_80147470.cpp | fn_8014ADB4 |
-| 8014BBE4 | 924 | game/RaceHud_80147470.cpp | fn_8014BBE4 |
-| 8014C53C | 2360 | game/RaceHud_80147470.cpp | fn_8014C53C |
-| 8014E804 | 2400 | game/Scene_8014E0C4.cpp | fn_8014E804 |
-| 801500F4 | 440 | game/Scene_8014E0C4.cpp | fn_801500F4 |
+| 80149E44 | 2636 | game/RaceHud_80147470.cpp | Update__12clCSResultTAFv |
+| 8014ADB4 | 868 | game/RaceHud_80147470.cpp | Draw__17clCSSceneAccoladeFv |
+| 8014BBE4 | 924 | game/RaceHud_80147470.cpp | DrawPrize__17clCSSceneAccoladeFf |
+| 8014C53C | 2360 | game/RaceHud_80147470.cpp | __ct__17clCSSceneAccoladeFv |
+| 8014E804 | 2400 | game/Scene_8014E0C4.cpp | Update__16clCSSceneAttractFv |
+| 801500F4 | 440 | game/Scene_8014E0C4.cpp | __ct__14clCSPartsRogo2Fii |
 | 801502AC | 880 | game/Scene_8014E0C4.cpp | fn_801502AC |
-| 80154304 | 3244 | game/Scene_8014E0C4.cpp | fn_80154304 |
+| 80154304 | 3244 | game/Scene_8014E0C4.cpp | Update__14clCSPartsSalesFv |
 | 80157DE0 | 200 | game/SceneList_80157EA8.cpp | fn_80157DE0 |
 | 80158CE4 | 1144 | game/fn_80157DE0.cpp | fn_80158CE4 |
 | 8015915C | 1400 | game/fn_80157DE0.cpp | fn_8015915C |
@@ -252,12 +252,12 @@ The table above is the list as of 13:15Z. Since then (`tools/scan_asm_fns.py`):
 | clFlowKart_UpdateDisplay | game/clFlowKart_UpdateDisplay.c | C, 100 %, inside the merged game/clFlowKart_Init.c (5eca6fc) | n3 |
 | clFlowRound_Update | game/clFlowRound.c | C, 100 % (3f6d3c7) | n3 |
 | fn_801502AC | game/Scene_8014E0C4.cpp | C, 100 % (cf30eee) | n3 |
-| fn_80154304 | game/Scene_8014E0C4.cpp | C, 100 % (regalloc_patterns §48) | n3 |
-| fn_801500F4 | game/Scene_8014E0C4.cpp | C, 100 % since 163c054f (`TextPanelC::TextPanelC`; the init template is placed by an inline function defined among the pool statics in Scene_8014E0C4_rodata.inc). The list still showed it because of a stale `asm void fn_801500F4(void);` declaration, now removed | om |
+| Update__14clCSPartsSalesFv | game/Scene_8014E0C4.cpp | C, 100 % (regalloc_patterns §48) | n3 |
+| __ct__14clCSPartsRogo2Fii | game/Scene_8014E0C4.cpp | C, 100 % since 163c054f (`TextPanelC::TextPanelC`; the init template is placed by an inline function defined among the pool statics in Scene_8014E0C4_rodata.inc). The list still showed it because of a stale `asm void __ct__14clCSPartsRogo2Fii(void);` declaration, now removed | om |
 | RaceContext_InitDefaults | game/RaceContext_InitDefaults.c | still asm; the file is now part of game/SetCourseParams.c (887c513, 14-TU merge) | n3 merge |
 | SoundMgr_Play | game/SoundMgr_Play.c | still asm; the file is now part of game/clsound/fn_801913B0.c (a4d82de, 19-TU merge) | n3 merge |
 | WarpZone_CheckEntry | game/auto_800A8F4C_block.c | C, 100 % (regalloc_patterns §50) | n3 |
-| fn_80141454 | game/LogoAnim.c | C, 100 % (regalloc_patterns §51) | n3 |
+| Update__13clCSPartsGoalFv | game/LogoAnim.c | C, 100 % (regalloc_patterns §51) | n3 |
 | fn_80158CE4 | game/fn_80157DE0.cpp | C, 100 %, in game/SceneList_80157EA8.cpp (regalloc_patterns §74) | n3 |
 | fn_8015915C | game/fn_80157DE0.cpp | C, 100 %, in game/SceneList_80157EA8.cpp (regalloc_patterns §74) | n3 |
 | fn_80159BD0 | game/fn_80157DE0.cpp | C, 100 %, in game/SceneList_80157EA8.cpp (regalloc_patterns §71) | n3 |

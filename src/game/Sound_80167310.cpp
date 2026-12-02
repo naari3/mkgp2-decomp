@@ -38,16 +38,16 @@ static inline void SndVoice_SetFade(SndVoice *v, float a, float b) {
 }
 
 extern "C" {
-extern void fn_80201148(SndVoice *);
-extern SndVoice *fn_802011D0(int, int);
-extern void fn_801FFFF4(SndVoice *);
-extern SndVoice *fn_8020007C(int, int, int);
+extern void clMnHandleTask_Close(SndVoice *);
+extern SndVoice *clMnHandleTask_Create(int, int);
+extern void clMnPedalSprTask_Close(SndVoice *);
+extern SndVoice *clMnPedalSprTask_Create(int, int, int);
 
 #pragma exceptions on
 
 void fn_80167310(SndSlot8 *self) {
     if (self->voice) {
-        fn_80201148(self->voice);
+        clMnHandleTask_Close(self->voice);
     }
 }
 
@@ -55,13 +55,13 @@ void fn_8016733C(SndSlot8 *self) {
     if (self->voice) {
         self->handle->Stop();
     }
-    self->voice = fn_802011D0(self->id, 0);
+    self->voice = clMnHandleTask_Create(self->id, 0);
     SndVoice_SetVol(self->voice, 89.0f, 458.0f);
 }
 
 void fn_801673A8(SndSlot4 *self) {
     if (self->voice) {
-        fn_801FFFF4(self->voice);
+        clMnPedalSprTask_Close(self->voice);
     }
 }
 
@@ -69,7 +69,7 @@ void fn_801673D4(SndSlot4 *self) {
     if (self->voice) {
         ((SndHandle *)self->voice)->Stop();
     }
-    self->voice = fn_8020007C(0, self->id, 0);
+    self->voice = clMnPedalSprTask_Create(0, self->id, 0);
     SndVoice_SetFade(self->voice, 315.0f, 457.0f);
 }
 
@@ -77,7 +77,7 @@ void fn_80167440(SndSlot4 *self) {
     if (self->voice) {
         ((SndHandle *)self->voice)->Stop();
     }
-    self->voice = fn_8020007C(1, self->id, 0);
+    self->voice = clMnPedalSprTask_Create(1, self->id, 0);
     SndVoice_SetFade(self->voice, 315.0f, 457.0f);
 }
 

@@ -35,7 +35,7 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
     info = &lbl_806DC918[chan];
     mode = (e->cfg.flags >> 4) & 1;
     recSize = (size + 0xC + info->align - 1) & -info->align;
-    if (fn_8028812C(chan, mode, e->addr, ambackup_nm1_bss_806835E0,
+    if (BackupReadBytes(chan, mode, e->addr, ambackup_nm1_bss_806835E0,
                       (e->cfg.flags & 2) ? recSize * 2 : recSize)) {
         return 1;
     }

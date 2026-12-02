@@ -18,8 +18,8 @@
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x80057738 size:0x54 */
-void TornadoEffect_SetColorPairC8CC(void *e, unsigned int a, unsigned int b) {
-    TE_S32(e, 0xC8) = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(a));
-    TE_S32(e, 0xCC) = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(b));
+void TornadoEffect_SetColorPairC8CC(TornadoEffect *e, unsigned int a, unsigned int b) {
+    e->leftTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(a));
+    e->rightTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(b));
 }
 

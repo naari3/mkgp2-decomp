@@ -57,9 +57,9 @@ float *KartDriver_GetKartRootMtx(void *ro);
 void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
 float Vec3_Dot(const void *a, const Vec3 *b);
 unsigned char Terrain_GetGroundHeight(Vec3 *pos, float *height, int a, int b);
-unsigned char fn_8016C360(int id);
+unsigned char SoundMgr_IsActive(int id);
 void SoundMgr_PlaySE(int id);
-void fn_8016C1F8(int id, float v);
+void SoundMgr_SetVolumeScale(int id, float v);
 void JumpDistanceMode_PredictLanding(JDMode *self);
 struct CoinStep { int threshold; int coins; };
 struct CoinTable { CoinStep *steps; };
@@ -192,9 +192,9 @@ extern "C" void JumpDistanceMode_UpdateGameplay(JDMode *self) {
 
                     self->last = pos;
                     landing = self->landing;
-                    if (fn_8016C360(0x42) == 0) {
+                    if (SoundMgr_IsActive(0x42) == 0) {
                         SoundMgr_PlaySE(0x42);
-                        fn_8016C1F8(0x42, lbl_806DADAC);
+                        SoundMgr_SetVolumeScale(0x42, lbl_806DADAC);
                     }
                     landing->active = 1;
                     landing->x4 = landing->x8;

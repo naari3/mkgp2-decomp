@@ -41,21 +41,14 @@ void *GetInputManager(void);
 Pad *InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char IsRaceStarted(void);
 unsigned char NokoNokoChallenge_HandleBrakeInput(JumpDistanceMode *self, int brake);
-void CarObject_ApplyInput(CarObject *car, unsigned char started, float steer, float brake, float accel);
+void CarObject_ApplyInput(CarObject *car, float steer, float brake, float accel, unsigned char started);
 void CarObject_FrameUpdate(CarObject *car, int buttons);
 void *CarObject_GetRenderObj(CarObject *car);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(void *ro, int a, int b);
-#ifdef __MWERKS__
 void CarObject_ApplyDriftBoost(CarObject *car, int kind, float amount);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void CarObject_ApplyDriftBoost(CarObject *, float, int);
-static inline void CarObject_ApplyDriftBoost_Reordered(CarObject * a0, int a1, float a2) { CarObject_ApplyDriftBoost(a0, a2, a1); }
-#define CarObject_ApplyDriftBoost CarObject_ApplyDriftBoost_Reordered
-#endif
 void fn_8023E1E4(void *p, int a, int b);
-void fn_801699D8(int a, int b);
+void SetRumbleOutput(int a, int b);
 void KartItem_UpdateShadowBillboardAndViewport(CarObject *car, void *view, int a);
 float KartMovement_GetVelocityMagnitude(void *ro);
 float *KartMovement_GetVelocityPtr(void *ro);
@@ -128,21 +121,21 @@ extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
         if (NokoNokoChallenge_HandleBrakeInput(self, braking) == 1) {
             brake = lbl_806DAD70;
         }
-        CarObject_ApplyInput(self->car, IsRaceStarted(), steer, brake, accel);
+        CarObject_ApplyInput(self->car, steer, brake, accel, IsRaceStarted());
         buttons = 0;
         if (IsRaceStarted() == 1) {
             buttons = pad->GetButton(0xE7FF);
             if (Input_IsItemButtonPressed(pad->GetButton(0xE3FF)) && RenderObj_UseItem(CarObject_GetRenderObj(self->car), 0, 0)) {
                 CarObject_ApplyDriftBoost(self->car, 5, lbl_806DADB0);
                 fn_8023E1E4(self->x1C, -1, 0);
-                fn_801699D8(0, 0);
-                fn_801699D8(1, 0);
+                SetRumbleOutput(0, 0);
+                SetRumbleOutput(1, 0);
             }
         }
         CarObject_FrameUpdate(self->car, buttons);
         KartItem_UpdateShadowBillboardAndViewport(self->car, self->x14, 0);
     } else if (self->state == 1 || self->state == 2) {
-        CarObject_ApplyInput(self->car, 1, lbl_806DAD7C, lbl_806DAD7C, lbl_806DAD7C);
+        CarObject_ApplyInput(self->car, lbl_806DAD7C, lbl_806DAD7C, lbl_806DAD7C, 1);
         CarObject_FrameUpdate(self->car, 0);
         KartItem_UpdateShadowBillboardAndViewport(self->car, self->x14, 0);
     } else if (self->state == 3) {
@@ -167,7 +160,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
                 steer = lbl_806DAD8C;
             }
         }
-        CarObject_ApplyInput(self->car, 1, steer, self->speed, lbl_806DAD7C);
+        CarObject_ApplyInput(self->car, steer, self->speed, lbl_806DAD7C, 1);
         CarObject_FrameUpdate(self->car, 0);
         KartItem_UpdateShadowBillboardAndViewport(self->car, self->x14, 0);
         if (self->speed < lbl_806DADAC) {
@@ -192,14 +185,14 @@ extern "C" void JumpDistanceMode_HandlePhysics(JumpDistanceMode *self) {
                 }
             }
         }
-        CarObject_ApplyInput(self->car, 1, goalSteer, self->speed > lbl_806DADAC ? lbl_806DADAC : self->speed, lbl_806DAD7C);
+        CarObject_ApplyInput(self->car, goalSteer, self->speed > lbl_806DADAC ? lbl_806DADAC : self->speed, lbl_806DAD7C, 1);
         CarObject_FrameUpdate(self->car, 0);
         KartItem_UpdateShadowBillboardAndViewport(self->car, self->x14, 0);
         if (self->speed > lbl_806DAD7C) {
             self->speed -= lbl_806DADCC;
         }
     } else {
-        CarObject_ApplyInput(self->car, 1, lbl_806DAD7C, lbl_806DAD7C, lbl_806DAD7C);
+        CarObject_ApplyInput(self->car, lbl_806DAD7C, lbl_806DAD7C, lbl_806DAD7C, 1);
         CarObject_FrameUpdate(self->car, 0);
         ChallengeGoalCamera_Update(self->camera, self->x14, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
     }

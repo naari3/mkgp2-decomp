@@ -13,17 +13,17 @@ game/anon_8020314C_nm2.cpp 62 '#pragma opt_common_subs off' new100 [] lost100 []
 game/anon_80203EA0_nm2.cpp 33 '#pragma opt_propagation off' new100 [] lost100 [] gained [('fn_80204218', 96.58209, 98.41791)] lost 0
 game/anon_80209330_nm2.cpp 39 '#pragma opt_common_subs off' new100 [] lost100 ['fn_80209AC4'] gained [] lost 1
 game/anon_8021BC44_nm1.cpp 610 '#pragma opt_propagation off' new100 [] lost100 ['fn_8021E0FC'] gained [] lost 1
-game/DNStartDino.cpp 1245 '#pragma auto_inline off' new100 [] lost100 [] gained [('fn_80229998', 90.020134, 93.557045)] lost 0
+game/DNStartDino.cpp 1245 '#pragma auto_inline off' new100 [] lost100 [] gained [('Spawn__6HinokoFv', 90.020134, 93.557045)] lost 0
 game/EnemyFace.cpp 60 '#pragma opt_lifetimes off' new100 [] lost100 [] gained [] lost 1
-game/EnmyFaceEffect_nm1.cpp 314 '#pragma opt_lifetimes off' new100 [] lost100 ['fn_8022CE34', 'fn_8022D050', 'fn_8022D210', 'fn_8022D514', 'fn_8022E16C', 'fn_8022E624', 'fn_8022E810', 'fn_8022EB30', 'fn_8022EFC8', 'fn_8022F548', 'fn_8022FCA8', 'fn_8023001C'] gained [] lost 13
+game/EnmyFaceEffect_nm1.cpp 314 '#pragma opt_lifetimes off' new100 [] lost100 ['__dt__11clEFacePolyFv', 'fn_8022D050', 'UpdSlide__17clEFacePolyEffectFv', 'UpdWobble__17clEFacePolyEffectFv', 'UpdStar__17clEFacePolyEffectFv', 'UpdSquash__17clEFacePolyEffectFv', 'UpdSpin__17clEFacePolyEffectFv', 'UpdBounce__17clEFacePolyEffectFv', 'UpdDrop__17clEFacePolyEffectFv', 'Update__17clEFacePolyEffectFv', 'fn_8022FCA8', '__sinit_EnmyFaceEffect_cpp'] gained [] lost 13
 game/FlowCardCheck_nm1.cpp 1427 '#pragma opt_lifetimes off' new100 [] lost100 [] gained [] lost 1
 game/ItemSelectUpdate.cpp 49 '#pragma fp_contract reset' new100 [] lost100 [] gained [] lost 1
 game/SpecialFaceMesh_Raycast.cpp 89 '#pragma dont_inline reset' new100 [] lost100 ['PtrVec_Reserve'] gained [] lost 3
 game/Menu801F0CC0.cpp 48 '#pragma opt_strength_reduction off' new100 [] lost100 ['fn_801F0D04'] gained [] lost 1
 game/Menu801F0CC0.cpp 61 '#pragma opt_strength_reduction reset' new100 [] lost100 ['fn_801F0E3C', 'fn_801F115C', 'fn_801F15D4', 'fn_801F190C', 'fn_801F1BC8', 'fn_801F1FE4', 'fn_801F230C'] gained [] lost 15
 game/NamCamFlow.cpp 15 '#pragma auto_inline off' new100 [] lost100 [] gained [] lost 1
-game/NamCamFlow.cpp 41 '#pragma auto_inline reset' new100 [] lost100 ['dtor_801F402C', 'dtor_801F480C', 'dtor_801F498C', 'fn_801F3970', 'fn_801F4BA0'] gained [] lost 7
-game/nokonoko/fn_801893BC.c 123 '#pragma auto_inline off' new100 [] lost100 [] gained [('fn_801893BC', 98.63636, 98.96364)] lost 0
+game/NamCamFlow.cpp 41 '#pragma auto_inline reset' new100 [] lost100 ['__dt__21clNamcamMenuInterfaceFv', 'dtor_801F480C', 'dtor_801F498C', '__dt__11clEzNamCam2Fv', '__dt__15clMnTaskManagerFv'] gained [] lost 7
+game/nokonoko/fn_801893BC.c 123 '#pragma auto_inline off' new100 [] lost100 [] gained [('BBox_Cull', 98.63636, 98.96364)] lost 0
 game/clsound/ClSound_InitSoundSystem.c 95 '#pragma opt_common_subs off' new100 [] lost100 [] gained [] lost 1
 game/kartmove/KartMovement_PhysicsStep.cpp 47 '#pragma fp_contract reset' new100 [] lost100 [] gained [] lost 1
 game/resultscene/resultscene.cpp 2802 '#pragma opt_common_subs off' new100 [] lost100 [] gained [] lost 1

@@ -5,7 +5,7 @@ static inline bool HasAllItems(PlayerData *pd) {
         const ItemList &l = CardSnapshot_ResolveCommonItems_data_804EC7D4[k];
         int j = l.count;
         while (j-- > 0) {
-            if (!fn_801D6F30(pd, l.items[j], 1)) {
+            if (!PlayerData_HasItem(pd, l.items[j], 1)) {
                 return false;
             }
         }
@@ -16,7 +16,7 @@ static inline bool HasAllItems(PlayerData *pd) {
 static inline int CountOwners(PlayerData **snaps, int item) {
     int count = 0;
     for (int j = 0; j < 4; j++) {
-        if (snaps[j] && fn_801D6F30(snaps[j], item, 1) == 1) {
+        if (snaps[j] && PlayerData_HasItem(snaps[j], item, 1) == 1) {
             count++;
         }
     }
@@ -34,8 +34,8 @@ int CardSnapshot_ResolveCommonItems(void **cards) {
         snaps[i] = 0;
         if (cards[i]) {
             snaps[i] = new PlayerData;
-            fn_801D7610(snaps[i], 0);
-            if (fn_801D4FF4(snaps[i], cards[i], 0) == 1) {
+            PlayerData_Reset(snaps[i], 0);
+            if (PlayerData_LoadFromCard(snaps[i], cards[i], 0) == 1) {
                 valid++;
             } else {
                 delete snaps[i];
@@ -81,9 +81,9 @@ int CardSnapshot_ResolveCommonItems(void **cards) {
     return result;
 }
 
-int fn_80209A84(void) {
+int CardReward_GetItem(void) {
     if (!CardOK()) {
         return 0;
     }
-    return lbl_806D02E0;
+    return g_cardRewardItem;
 }

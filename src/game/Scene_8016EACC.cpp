@@ -48,7 +48,7 @@ void *HSD_JObjGetDObj(void *);
 void PSMTXMultVec(float *, Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(Mtx, float *, Mtx);
-void Object_SetColorAlphaOnly(void *, int, float);
+void Object_SetColorAlphaOnly(void *, float, int);
 float LookupSin(float);
 float LookupCos(float);
 void Object_DtorWithGXSync(void *, int);
@@ -56,7 +56,7 @@ void MemoryManager_TimedFree(void *);
 extern float lbl_80495994[64];
 extern float lbl_80495A94[48];
 void *Archive_GetRootJObj(void *);
-void fn_80182954(void *, int);
+void JObjTree_SetMObjBufferPreset(void *, int);
 void *ResolveJointByName(void *, const char *);
 }
 
@@ -116,7 +116,7 @@ void fn_8016EACC(ScreenParticleLayer *self) {
                 m[0][3] = pos.x;
                 m[1][3] = pos.y;
                 m[2][3] = pos.z;
-                Object_SetColorAlphaOnly(self->model, 0, self->parts[i].alpha);
+                Object_SetColorAlphaOnly(self->model, self->parts[i].alpha, 0);
                 ch.PushTransform(m);
             }
         }
@@ -171,7 +171,7 @@ void fn_8016EC80(ScreenParticleLayer *self) {
     }
 }
 
-ScreenParticleLayer *fn_8016EFA8(ScreenParticleLayer *self, short flag) {
+ScreenParticleLayer *__dt__7DemoVfxFv(ScreenParticleLayer *self, short flag) {
     if (self) {
         if (self->model) {
             Object_DtorWithGXSync(self->model, 1);
@@ -196,7 +196,7 @@ ScreenParticleLayer::ScreenParticleLayer() {
     int i;
 
     model = new clNormal3D(sHinokoModel, 1);
-    fn_80182954(Archive_GetRootJObj(model), 1);
+    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(model), 1);
     roots[0] = ResolveJointByName(model, sHinokoJointO);
     roots[1] = ResolveJointByName(model, sHinokoJointR);
     roots[2] = ResolveJointByName(model, sHinokoJointY);

@@ -49,9 +49,9 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(TrailVec a0, float a1, 
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 void Matrix4_Identity(TrailMatrix *);
-void Matrix4_PreMultiplyRotX(TrailMatrix *,const TrailMatrix *,float);
-void Matrix4_PreMultiplyRotZ(TrailMatrix *,const TrailMatrix *,float);
-void Mtx44_Scale_Uniform(TrailMatrix *,const TrailMatrix *,float);
+void Matrix4_PreMultiplyRotX(float, TrailMatrix *, const TrailMatrix *);
+void Matrix4_PreMultiplyRotZ(float, TrailMatrix *, const TrailMatrix *);
+void Mtx44_Scale_Uniform(float, TrailMatrix *, const TrailMatrix *);
 #ifdef __MWERKS__
 void Mtx44_Translate(TrailMatrix *,const TrailMatrix *,TrailVec);
 #else
@@ -94,10 +94,10 @@ void Effect_KartTrailRes3A_Update(TrailEffect *effect) {
  effect->scale=lbl_806D5814*effect->phase;
  TrailMatrix matrix;
  Matrix4_Identity(&matrix);
- Matrix4_PreMultiplyRotX(&matrix,&matrix,lbl_806D5818);
- Mtx44_Scale_Uniform(&matrix,&matrix,effect->scale);
- Matrix4_PreMultiplyRotZ(&matrix,&matrix,effect->roll);
- Matrix4_PreMultiplyRotX(&matrix,&matrix,effect->pitch);
+ Matrix4_PreMultiplyRotX(lbl_806D5818, &matrix, &matrix);
+ Mtx44_Scale_Uniform(effect->scale, &matrix, &matrix);
+ Matrix4_PreMultiplyRotZ(effect->roll, &matrix, &matrix);
+ Matrix4_PreMultiplyRotX(effect->pitch, &matrix, &matrix);
  Mtx44_Translate(&matrix,&matrix,effect->position);
  DbgScene_CopyMatrix3x4Transpose(effect->matrix,&matrix);
  if(FinalLapCoinJump_CheckActiveForObject(effect->kart)) effect->visible=0;

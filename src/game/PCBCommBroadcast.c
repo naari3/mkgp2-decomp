@@ -49,20 +49,12 @@ struct BroadcastSlot {
     unsigned char queued;
     unsigned char tail[5];
 };
-struct PlayerSnapshot {
-    unsigned short name[6];
-    unsigned char padC[2];
-    unsigned short score0, score1;
-    unsigned char pad12[0x189];
-    unsigned char title0, title1, card;
-    unsigned char pad19E[0x13];
-    unsigned char title2;
-    unsigned char tail[0x2A];
-};
+#include "game/types/PlayerData.h"
 extern "C" {
 extern BroadcastSlot PCBComm_BuildBroadcastSlot_bss_805A60C4;
-extern PlayerSnapshot g_playerData;
-extern unsigned char lbl_80598A60[0x2A];
+extern PlayerData g_playerData;
+#include "game/types/BackupData.h"
+extern BackupData lbl_80598A60;
 extern unsigned char g_confirmFlag, g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, lbl_806D12AD;
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, lbl_806D12AE, g_isPcbHost;
 extern unsigned char lbl_806D1264[3];
@@ -76,7 +68,7 @@ extern BroadcastInput** GetInputManager(void);
 extern BroadcastInput* InputMgr_GetPlayer(BroadcastInput**, unsigned int);
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
 extern int GetDisplayBufferIndex(void);
-extern int fn_801D5C88(PlayerSnapshot*, int);
+extern int PlayerData_AllCupsCleared3rd(PlayerData *, int);
 
 static inline float QuantizeBroadcastInput(float value)
 {
@@ -89,7 +81,7 @@ void PCBComm_BuildBroadcastSlot(void)
     BroadcastInput* input = InputMgr_GetPlayer(GetInputManager(), 0);
     int card = 1;
     int confirmed = 1;
-    if (g_playerData.card == 0) card = 0;
+    if (g_playerData.camera == 0) card = 0;
     if (!GetVBlankFlag() || VBlankValue_Get() == 1) confirmed = 0;
     if (g_confirmFlag == 0) confirmed = 0;
     slot->header.bytes.first.active = 1;
@@ -106,28 +98,28 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->header.bytes.status.flag7 = lbl_806D12AD;
     slot->header.bytes.status.card = card;
     slot->header.bytes.status.confirmed = confirmed;
-    slot->header.bytes.status.display = lbl_80598A60[0x23];
+    slot->header.bytes.status.display = lbl_80598A60.cardRwAvailable;
     slot->header.bytes.status.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12C4;
     slot->header.bytes.status.host = g_isPcbHost;
-    slot->header.bytes.status.displayLow = lbl_80598A60[0x29];
+    slot->header.bytes.status.displayLow = lbl_80598A60.vsBonus;
     slot->display.buffer = GetDisplayBufferIndex();
     slot->display.character = (unsigned char)g_characterId;
     slot->round.round = lbl_806CF12C;
     slot->round.reverse = (unsigned char)g_reverseRoundFlag;
     slot->classes.bytes.first.mode = lbl_806D12BC;
     slot->classes.bytes.first.cc = g_ccClass;
-    slot->classes.bytes.first.allCleared = fn_801D5C88(&g_playerData, g_ccClass);
+    slot->classes.bytes.first.allCleared = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
     slot->classes.bytes.first.kart = g_kartVariant;
     PCB_CLASS_SET_WINS(slot->classes, g_consecutiveWinsTier);
     slot->value = PCBComm_BuildBroadcastSlot_bss_806D12A8;
     slot->counters[0] = lbl_806D1264[0];
     slot->counters[1] = lbl_806D1264[1];
     slot->counters[2] = lbl_806D1264[2];
-    slot->score0 = g_playerData.score0;
-    slot->score1 = g_playerData.score1;
-    slot->titles[0] = g_playerData.title0;
-    slot->titles[1] = g_playerData.title1;
-    slot->titles[2] = g_playerData.title2;
+    slot->score0 = g_playerData.wins;
+    slot->score1 = g_playerData.losses;
+    slot->titles[0] = g_playerData.title;
+    slot->titles[1] = g_playerData.titleParam;
+    slot->titles[2] = g_playerData.titleName;
     for (int i = 0; i < 6; ++i) slot->name[i] = g_playerData.name[i];
     slot->steering = QuantizeBroadcastInput(input->Steering());
     slot->accelerator = QuantizeBroadcastInput(input->Accelerator());

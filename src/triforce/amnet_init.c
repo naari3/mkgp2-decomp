@@ -21,7 +21,7 @@ u8 fn_8028F008(void) {
     u8 id;
 
     memset(&block, 0, sizeof(block));
-    v = fn_802869A0(&block);
+    v = DVDCmd65Sync(&block);
     id = BSWAP32(v);
     for (p = lbl_806DC930; *p != 0;) {
         if (*p++ == id) {
@@ -41,7 +41,7 @@ s32 fn_8028F0E8(void) {
     fn_80287B44(0, 2, &v);
     v |= 0x37F;
     fn_802879FC(0, 2, v);
-    if (!fn_80294DF8(0)) {
+    if (!AmSys_ExiRelease(0)) {
         return 1;
     }
     memset(&amnet_nm3_bss_80699140, 0, sizeof(NetState));
@@ -56,14 +56,14 @@ s32 fn_8028F160(u32 param) {
     amnet_nm3_bss_80699140.unkC8 = 0x01000000;
     OSInitSemaphore(&amnet_nm3_bss_80699140.sem, 1);
     memset(amnet_nm3_bss_80697940, 0, sizeof(amnet_nm3_bss_80697940));
-    if (!fn_80294E30(0, 2)) {
+    if (!AmSys_ExiAcquire(0, 2)) {
         return 1;
     }
     OSInitSemaphore(&amnet_nm3_bss_80699140.irqSem, 0);
     if (amnet_nm3_data_804F5800[4] != NULL) {
         amnet_nm3_data_804F5800[4]();
     }
-    fn_80287E14(2, (EXICallback)fn_8028CC80);
+    AmExi_SetExiCallback(2, (EXICallback)fn_8028CC80);
     fn_80287B44(0, 2, &v);
     v &= ~0x7E;
     fn_802879FC(0, 2, v);

@@ -16,25 +16,25 @@ static inline void ClearCurrentItem(ItemKart *kart)
     if (kart->iseActive == 1) {
         ISESlot_Deactivate(kart->iseSlots[kart->currentISESlot]);
     }
-    kart->field2B0 = 0;
+    kart->refusesItems = 0;
     kart->iseActive = 0;
-    kart->field2B4 = 0;
+    kart->effectPhase = 0;
     kart->currentISESlot = -1;
     kart->currentItemId = -1;
     kart->flag205 = 0;
-    if (kart->field32C != 0) {
-        ItemEffectState_Init(kart->field32C, -1);
+    if (kart->effectState != 0) {
+        ItemEffectState_Init(kart->effectState, -1);
     }
-    kart->field174 = 0;
-    fn_80173B68(kart->field29C, 0);
-    fn_80173BE8(kart->field29C);
-    if (kart->field35C != 0) {
-        kart->field35C->active = 0;
+    kart->showAccessory = 0;
+    fn_80173B68(kart->accessory, 0);
+    fn_80173BE8(kart->accessory);
+    if (kart->helper35C != 0) {
+        kart->helper35C->active = 0;
     }
-    if (kart->field360 != 0) {
-        kart->field360->active = 0;
+    if (kart->helper360 != 0) {
+        kart->helper360->active = 0;
     }
-    fn_80173BE8(kart->field29C);
+    fn_80173BE8(kart->accessory);
 }
 
 #include "game/types/ItemPick.h"
@@ -57,9 +57,9 @@ int ItemHandler_Shell(ItemKart *kart)
     if (kart->timer2A0 <= 0.0f) {
         float scale = 0.0f;
 
-        if (kart->field294 < 0.0f) {
-            if (kart->field32C != 0 && ItemEffectMgr_GetPickedSlot(kart->field32C) != 0) {
-                int rank = ItemEffectMgr_GetPickedSlot(kart->field32C)->field8;
+        if (kart->stageLength < 0.0f) {
+            if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
+                int rank = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
 
                 if (rank == 1) {
                     rank = 2;
@@ -69,21 +69,21 @@ int ItemHandler_Shell(ItemKart *kart)
                 scale = rank;
             }
         } else {
-            scale = kart->field294;
+            scale = kart->stageLength;
         }
         kart->stunTime = 20.0f * scale + 10.0f + kart->dt;
         ISESlot_StopEffect(kart->iseSlots[kart->currentISESlot], 0, 1);
     }
     kart->timer2A0 = kart->timer2A0 + kart->dt;
-    if (kart->timer2A0 >= lbl_806D2594 && kart->field298 == 1) {
-        kart->field298 = 0;
+    if (kart->timer2A0 >= lbl_806D2594 && kart->stageArmed == 1) {
+        kart->stageArmed = 0;
         if (kart->counter290 > 0 && --kart->counter290 == 0) {
             ClearCurrentItem(kart);
             kart->field1E4 = lbl_806D257C + kart->stunTime;
         }
     }
     if (kart->timer2A0 >= lbl_806D2598 && kart->counter290 != 0) {
-        kart->field298 = 1;
+        kart->stageArmed = 1;
         kart->timer2A0 = 0.0f;
     }
     return 1;

@@ -23,8 +23,8 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
-extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
-extern void Matrix4_PreMultiplyTranslation(float dst[4][4], float src[4][4], float x, float y, float z);
+extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
 extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
@@ -71,8 +71,8 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
         self->scale = self->param[0] * self->param[1];
         Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, self->scale);
-        Matrix4_PreMultiplyTranslation(m, m, lbl_806D51C0, lbl_806D51C0, lbl_806D51CC);
+        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_PreMultiplyTranslation(lbl_806D51C0, lbl_806D51C0, lbl_806D51CC, m, m);
         Matrix4_Multiply(m, m, kart);
         Matrix4_Identity(t);
         Mtx44_Translate(t, t, self->offset);

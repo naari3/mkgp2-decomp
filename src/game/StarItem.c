@@ -59,12 +59,8 @@ extern char lbl_80330380[];
 void StarItem_BoundToVictimTick(Item *, StarWork *);
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-
 
 /* --- asm function bodies (.text order = fn address order) --- */
 typedef struct StarDriverFlags {
@@ -299,12 +295,12 @@ void *ItemTracker_GetTargetKart();
 extern void ItemTracker_ReleaseLock();
 extern void ItemTracker_SetTrackPhase();
 extern void Item_AccelClampVelocity(void *, float, float);
-int Item_AdvanceProjectileSimple(void *, void *, float, float);
+int Item_AdvanceProjectileSimple(float, float, void *, void *);
 int Item_CheckWallCollision();
 extern void Item_ComputeYawRelativeApproach();
 extern void Item_DecayVelocityScalar(Item *, float);
 extern void Item_HomingScanAndSteer();
-extern void Item_InitLaunchFromKart(void *, void *, float, float);
+extern void Item_InitLaunchFromKart(float, float, void *, void *);
 #ifdef __MWERKS__
 extern void Item_RenderCharacterScaledFromJoint12();
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
@@ -325,7 +321,7 @@ extern void SpriteSlot_SetScale(void *, float);
 extern void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 extern void Vec3_Copy(Vec3 *, const Vec3 *);
 float Vec3_HorizontalMagnitude();
-extern void Vec3_Scale(void *, void *, float);
+extern void Vec3_Scale(float, void *, void *);
 extern void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 extern float Vec3_ToPitch();
 float Vec3_ToYaw();
@@ -363,12 +359,8 @@ extern unsigned int EffectVfx82_FieldItemDropPuff_Tick[];
 void StarItem_FlightAndLockOnTick(Item *, StarWork *);
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-#pragma section R ".extab_user"
-
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-#pragma section R ".extabindex_user"
-
 
 /* --- asm function bodies (.text order = fn address order) --- */
 typedef struct StarFlightConstants {
@@ -409,7 +401,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
                 item->visible = 1;
                 work->action = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 0);
-                Item_InitLaunchFromKart(item, &work->delta, lbl_806D6460, lbl_806D63F8);
+                Item_InitLaunchFromKart(lbl_806D6460, lbl_806D63F8, item, &work->delta);
                 item->subphase++;
                 item->step = 0;
                 return;
@@ -527,7 +519,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             ItemTracker_ReleaseLock(item);
             item->tracking = 0;
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->pos);
-            Vec3_Scale(&correction, &item->velocity, (lbl_806D6430 / Vec3_HorizontalMagnitude(&item->velocity)) * (Vec3_HorizontalMagnitude(&correction) - lbl_806D6470));
+            Vec3_Scale((lbl_806D6430 / Vec3_HorizontalMagnitude(&item->velocity)) * (Vec3_HorizontalMagnitude(&correction) - lbl_806D6470), &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->pos, &joint, &correction);
             GetSpawnPosition(&item->velocity, lbl_806D63F8, lbl_806D63F8, lbl_806D63F8);
             SpriteSlot_SetAnimFrameAndApplyScale(item->sprite, 0, lbl_806D63F8);
@@ -542,7 +534,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             item->phase = 2; item->subphase = 0; item->reason = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(item, &work->height, lbl_806D6474, lbl_806D6474) && item->step == 2) {
+        if (!Item_AdvanceProjectileSimple(lbl_806D6474, lbl_806D6474, item, &work->height) && item->step == 2) {
             ItemTracker_ReleaseLock(item);
             item->tracking = 0; item->phase = 2; item->subphase = 0; item->reason = 9;
             return;
@@ -567,7 +559,7 @@ extern float AngleStepTowards_Shortest(float, float, float);
 extern float BuildOrientationFromYaw(float);
 extern void GetSpawnPosition(Vec3 *, float, float, float);
 extern void ItemObject_DecrementCategoryBudget(Item *);
-extern int Item_AdvanceTetherToJoint13(Item *, float *, float, float, float);
+extern int Item_AdvanceTetherToJoint13(float, float, float, Item *, float *);
 extern void Item_DecayVelocityScalar(Item *, float);
 extern int Item_OrbitAnchorKart(Item *, Vec3 *, unsigned int, float, float);
 extern void SpriteSlot_Container_Free(Item *);
@@ -666,7 +658,7 @@ void StarItem_Tick(Item *item)
             case 1:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(item, &work->height, work->lift, lbl_806D643C, lbl_806D643C)) {
+            if (Item_AdvanceTetherToJoint13(work->lift, lbl_806D643C, lbl_806D643C, item, &work->height)) {
                 item->visible = 0;
                 item->phase = 3;
                 item->subphase = 0;

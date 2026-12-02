@@ -9,7 +9,7 @@ static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(void *a0,
 #endif
 extern void GetSpawnPosition(Vec3 *, float, float, float);
 extern void ItemObject_DecrementCategoryBudget(Item *);
-extern int Item_AdvanceTetherToJoint13(Item *, float *, float, float, float);
+extern int Item_AdvanceTetherToJoint13(float, float, float, Item *, float *);
 extern void Item_DecayVelocityScalar(Item *, float);
 extern int Item_OrbitAnchorKart(Item *, Vec3 *, unsigned int, float, float);
 extern void OnchiSpeaker_State1_Held(Item *, OnchiSpeakerTickState *);
@@ -63,7 +63,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(Item *item)
                 break;
             case 1: break;
             }
-            if (Item_AdvanceTetherToJoint13(item, &state->height, state->lift, lbl_806D5F28, lbl_806D5F28)) {
+            if (Item_AdvanceTetherToJoint13(state->lift, lbl_806D5F28, lbl_806D5F28, item, &state->height)) {
                 item->visible = 0;
                 item->phase = 3;
                 item->subphase = 0;

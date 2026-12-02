@@ -5,7 +5,7 @@
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct GameModeTitle GameModeTitle;
 struct GameModeTitle {
-    /* 0x000 */ void *vtable;
+    /* 0x000 */ void *__vt__9clCGameKP;
     /* 0x004 */ int counter;
 };
 

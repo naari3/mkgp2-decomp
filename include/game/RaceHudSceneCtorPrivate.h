@@ -24,8 +24,8 @@ extern "C" {
 extern void *lbl_803FDF28[],*lbl_803FDF40[];
 void *Alloc(unsigned long);
 struct HudDisplayFlags { unsigned char active; char pad01[0x11]; unsigned char other; void SetActive(unsigned char v) { active=v; } void SetOther(unsigned char v) { other=v; } };
-HudDisplayFlags *fn_801DAEC0();
-void fn_8021A354();
+HudDisplayFlags *PcbLink_GetInstance();
+void FlashFx_GetInstance();
 void *ItemDisplay_GetOrCreate();
 extern ItemMsgWnd *lbl_806D1A88;
 }

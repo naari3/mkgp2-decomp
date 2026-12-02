@@ -1,6 +1,27 @@
+#include "libc/stddef.h"
+
 /* --- owned .rodata 0x80313048..0x803133E0 (tools/own_data.py) --- */
 #pragma force_active on
-const char OSCheckHeap_rodata_80313048[920] = { 10, 79, 83, 68, 117, 109, 112, 72, 101, 97, 112, 40, 37, 100, 41, 58, 10, 0, 0, 0, 45, 45, 45, 45, 45, 45, 45, 45, 73, 110, 97, 99, 116, 105, 118, 101, 10, 0, 0, 0, 97, 100, 100, 114, 9, 115, 105, 122, 101, 9, 9, 101, 110, 100, 9, 112, 114, 101, 118, 9, 110, 101, 120, 116, 10, 0, 0, 0, 45, 45, 45, 45, 45, 45, 45, 45, 65, 108, 108, 111, 99, 97, 116, 101, 100, 10, 0, 0, 37, 120, 9, 37, 100, 9, 37, 120, 9, 37, 120, 9, 37, 120, 10, 0, 45, 45, 45, 45, 45, 45, 45, 45, 70, 114, 101, 101, 10, 0, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 72, 101, 97, 112, 65, 114, 114, 97, 121, 32, 105, 110, 32, 37, 100, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 48, 32, 60, 61, 32, 104, 101, 97, 112, 32, 38, 38, 32, 104, 101, 97, 112, 32, 60, 32, 78, 117, 109, 72, 101, 97, 112, 115, 32, 105, 110, 32, 37, 100, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 48, 32, 60, 61, 32, 104, 100, 45, 62, 115, 105, 122, 101, 32, 105, 110, 32, 37, 100, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 104, 100, 45, 62, 97, 108, 108, 111, 99, 97, 116, 101, 100, 32, 61, 61, 32, 78, 85, 76, 76, 32, 124, 124, 32, 104, 100, 45, 62, 97, 108, 108, 111, 99, 97, 116, 101, 100, 45, 62, 112, 114, 101, 118, 32, 61, 61, 32, 78, 85, 76, 76, 32, 105, 110, 32, 37, 100, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 73, 110, 82, 97, 110, 103, 101, 40, 99, 101, 108, 108, 44, 32, 65, 114, 101, 110, 97, 83, 116, 97, 114, 116, 44, 32, 65, 114, 101, 110, 97, 69, 110, 100, 41, 32, 105, 110, 32, 37, 100, 0, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 79, 70, 70, 83, 69, 84, 40, 99, 101, 108, 108, 44, 32, 65, 76, 73, 71, 78, 77, 69, 78, 84, 41, 32, 61, 61, 32, 48, 32, 105, 110, 32, 37, 100, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 99, 101, 108, 108, 45, 62, 110, 101, 120, 116, 32, 61, 61, 32, 78, 85, 76, 76, 32, 124, 124, 32, 99, 101, 108, 108, 45, 62, 110, 101, 120, 116, 45, 62, 112, 114, 101, 118, 32, 61, 61, 32, 99, 101, 108, 108, 32, 105, 110, 32, 37, 100, 0, 0, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 77, 73, 78, 79, 66, 74, 83, 73, 90, 69, 32, 60, 61, 32, 99, 101, 108, 108, 45, 62, 115, 105, 122, 101, 32, 105, 110, 32, 37, 100, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 79, 70, 70, 83, 69, 84, 40, 99, 101, 108, 108, 45, 62, 115, 105, 122, 101, 44, 32, 65, 76, 73, 71, 78, 77, 69, 78, 84, 41, 32, 61, 61, 32, 48, 32, 105, 110, 32, 37, 100, 0, 0, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 48, 32, 60, 32, 116, 111, 116, 97, 108, 32, 38, 38, 32, 116, 111, 116, 97, 108, 32, 60, 61, 32, 104, 100, 45, 62, 115, 105, 122, 101, 32, 105, 110, 32, 37, 100, 0, 0, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 104, 100, 45, 62, 102, 114, 101, 101, 32, 61, 61, 32, 78, 85, 76, 76, 32, 124, 124, 32, 104, 100, 45, 62, 102, 114, 101, 101, 45, 62, 112, 114, 101, 118, 32, 61, 61, 32, 78, 85, 76, 76, 32, 105, 110, 32, 37, 100, 0, 0, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 99, 101, 108, 108, 45, 62, 110, 101, 120, 116, 32, 61, 61, 32, 78, 85, 76, 76, 32, 124, 124, 32, 40, 99, 104, 97, 114, 42, 41, 32, 99, 101, 108, 108, 32, 43, 32, 99, 101, 108, 108, 45, 62, 115, 105, 122, 101, 32, 60, 32, 40, 99, 104, 97, 114, 42, 41, 32, 99, 101, 108, 108, 45, 62, 110, 101, 120, 116, 32, 105, 110, 32, 37, 100, 0, 0, 79, 83, 67, 104, 101, 99, 107, 72, 101, 97, 112, 58, 32, 70, 97, 105, 108, 101, 100, 32, 116, 111, 116, 97, 108, 32, 61, 61, 32, 104, 100, 45, 62, 115, 105, 122, 101, 32, 105, 110, 32, 37, 100, 0, 0, 0, 0, 0 };
+const char OSCheckHeap_rodata_80313048[920] =
+    "\nOSDumpHeap(%d):\n\0\0\0"
+    "--------Inactive\n\0\0\0"
+    "addr\tsize\t\tend\tprev\tnext\n\0\0\0"
+    "--------Allocated\n\0\0"
+    "%x\t%d\t%x\t%x\t%x\n\0"
+    "--------Free\n\0\0\0"
+    "OSCheckHeap: Failed HeapArray in %d\0"
+    "OSCheckHeap: Failed 0 <= heap && heap < NumHeaps in %d\0\0"
+    "OSCheckHeap: Failed 0 <= hd->size in %d\0"
+    "OSCheckHeap: Failed hd->allocated == NULL || hd->allocated->prev == NULL in %d\0\0"
+    "OSCheckHeap: Failed InRange(cell, ArenaStart, ArenaEnd) in %d\0\0\0"
+    "OSCheckHeap: Failed OFFSET(cell, ALIGNMENT) == 0 in %d\0\0"
+    "OSCheckHeap: Failed cell->next == NULL || cell->next->prev == cell in %d\0\0\0\0"
+    "OSCheckHeap: Failed MINOBJSIZE <= cell->size in %d\0\0"
+    "OSCheckHeap: Failed OFFSET(cell->size, ALIGNMENT) == 0 in %d\0\0\0\0"
+    "OSCheckHeap: Failed 0 < total && total <= hd->size in %d\0\0\0\0"
+    "OSCheckHeap: Failed hd->free == NULL || hd->free->prev == NULL in %d\0\0\0\0"
+    "OSCheckHeap: Failed cell->next == NULL || (char*) cell + cell->size < (char*) cell->next in %d\0\0"
+    "OSCheckHeap: Failed total == hd->size in %d\0\0\0\0";
 #pragma force_active reset
 /*
  * Game-side copy of the Dolphin OS heap allocator, 0x8008E9A0..0x8008F07C.
@@ -20,6 +41,12 @@ typedef struct HeapDesc {
     Cell *allocated;
 } HeapDesc;
 
+#define ALIGNMENT 32
+#define ROUND_DOWN(n) ((n) & ~(size_t)(ALIGNMENT - 1))
+#define ROUND_UP(n) ROUND_DOWN((n) + ALIGNMENT - 1)
+#define HEADERSIZE ROUND_UP(sizeof(Cell))
+#define MINOBJSIZE (HEADERSIZE + ALIGNMENT)
+
 extern void *g_texPaletteTotalLoadedSize; /* TEXPalette total loaded size */
 extern HeapDesc *OSAlloc_Game_bss_806D1200; /* HeapArray */
 extern int OSAlloc_Game_bss_806D1204; /* NumHeaps */
@@ -36,8 +63,8 @@ void DebugPrintf(const char *fmt, ...);
 #define __OSCurrHeap lbl_806CF010
 
 #define InRange(cell, arenaStart, arenaEnd) \
-    ((unsigned long)arenaStart <= (unsigned long)cell) && ((unsigned long)cell < (unsigned long)arenaEnd)
-#define OFFSET(n, a) (((unsigned long)(n)) & ((a)-1))
+    ((size_t)arenaStart <= (size_t)cell) && ((size_t)cell < (size_t)arenaEnd)
+#define OFFSET(n, a) (((size_t)(n)) & ((a)-1))
 
 #define ASSERTREPORT(line, msg, cond) \
     if (!(cond)) { DebugPrintf(strings + (msg), line); return -1; }
@@ -49,12 +76,12 @@ void *TEXPalette_GetTotalLoadedSize(void)
 
 void MemoryHeap_GetStats(int heap, long *total, long *largest, long *count)
 {
-    Cell *cell;
+    const Cell *cell;
     long sum = 0;
     long max = 0;
     long n = 0;
 
-    for (cell = *(Cell **)((char *)HeapArray + heap * 12 + 4); cell != 0; cell = cell->next) {
+    for (cell = ((const HeapDesc *)HeapArray)[heap].free; cell != 0; cell = cell->next) {
         n++;
         sum += cell->size;
         if (max <= cell->size) {
@@ -83,10 +110,10 @@ long OSCheckHeap(int heap)
     ASSERTREPORT(0x3C5, 0xFC, hd->allocated == 0 || hd->allocated->prev == 0);
     for (cell = hd->allocated; cell; cell = cell->next) {
         ASSERTREPORT(0x3C8, 0x14C, InRange(cell, ArenaStart, ArenaEnd));
-        ASSERTREPORT(0x3C9, 0x18C, OFFSET(cell, 32) == 0);
+        ASSERTREPORT(0x3C9, 0x18C, OFFSET(cell, ALIGNMENT) == 0);
         ASSERTREPORT(0x3CA, 0x1C4, cell->next == 0 || cell->next->prev == cell);
-        ASSERTREPORT(0x3CB, 0x210, 64u <= cell->size);
-        ASSERTREPORT(0x3CC, 0x244, OFFSET(cell->size, 32) == 0);
+        ASSERTREPORT(0x3CB, 0x210, MINOBJSIZE <= cell->size);
+        ASSERTREPORT(0x3CC, 0x244, OFFSET(cell->size, ALIGNMENT) == 0);
         total += cell->size;
         ASSERTREPORT(0x3CF, 0x284, 0 < total && total <= hd->size);
     }
@@ -94,14 +121,14 @@ long OSCheckHeap(int heap)
     ASSERTREPORT(0x3D7, 0x2C0, hd->free == 0 || hd->free->prev == 0);
     for (cell = hd->free; cell; cell = cell->next) {
         ASSERTREPORT(0x3DA, 0x14C, InRange(cell, ArenaStart, ArenaEnd));
-        ASSERTREPORT(0x3DB, 0x18C, OFFSET(cell, 32) == 0);
+        ASSERTREPORT(0x3DB, 0x18C, OFFSET(cell, ALIGNMENT) == 0);
         ASSERTREPORT(0x3DC, 0x1C4, cell->next == 0 || cell->next->prev == cell);
-        ASSERTREPORT(0x3DD, 0x210, 64u <= cell->size);
-        ASSERTREPORT(0x3DE, 0x244, OFFSET(cell->size, 32) == 0);
+        ASSERTREPORT(0x3DD, 0x210, MINOBJSIZE <= cell->size);
+        ASSERTREPORT(0x3DE, 0x244, OFFSET(cell->size, ALIGNMENT) == 0);
         ASSERTREPORT(0x3DF, 0x308, cell->next == 0 || (char *)cell + cell->size < (char *)cell->next);
         total += cell->size;
-        free = (cell->size + free);
-        free -= 32;
+        free = cell->size + free;
+        free -= HEADERSIZE;
         ASSERTREPORT(0x3E3, 0x284, 0 < total && total <= hd->size);
     }
 
@@ -124,13 +151,13 @@ int OSCreateHeap(void *start, void *end)
     HeapDesc *hd;
     Cell *cell;
 
-    start = (void *)(((unsigned long)start + 0x1FU) & ~31);
-    end = (void *)(((unsigned long)end) & ~31);
+    start = (void *)ROUND_UP((size_t)start);
+    end = (void *)ROUND_DOWN((size_t)end);
 
     for (heap = 0; heap < NumHeaps; heap++) {
         hd = &HeapArray[heap];
         if (hd->size < 0) {
-            hd->size = (unsigned long)end - (unsigned long)start;
+            hd->size = (char *)end - (char *)start;
             cell = start;
             cell->prev = 0;
             cell->next = 0;
@@ -145,7 +172,7 @@ int OSCreateHeap(void *start, void *end)
 
 void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps)
 {
-    unsigned long arraySize;
+    size_t arraySize;
     int i;
     HeapDesc *hd;
 
@@ -159,10 +186,10 @@ void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps)
         hd->free = hd->allocated = 0;
     }
     __OSCurrHeap = -1;
-    arenaStart = (void *)((unsigned long)((char *)HeapArray + arraySize));
-    arenaStart = (void *)(((unsigned long)arenaStart + 0x1F) & 0xFFFFFFE0);
+    arenaStart = (char *)HeapArray + arraySize;
+    arenaStart = (void *)ROUND_UP((size_t)arenaStart);
     ArenaStart = arenaStart;
-    ArenaEnd = (void *)((unsigned long)arenaEnd & 0xFFFFFFE0);
+    ArenaEnd = (void *)ROUND_DOWN((size_t)arenaEnd);
     return arenaStart;
 }
 
@@ -240,7 +267,7 @@ void OSFreeToHeap(int heap, void *ptr)
     HeapDesc *hd;
     Cell *cell;
 
-    cell = (void *)((unsigned long)ptr - 0x20);
+    cell = (void *)((char *)ptr - HEADERSIZE);
     hd = &HeapArray[heap];
     hd->allocated = DLExtract(hd->allocated, cell);
     hd->free = DLInsert(hd->free, cell);
@@ -255,8 +282,8 @@ void *OSAllocFromHeap(int heap, unsigned long size)
     long leftoverSize;
 
     hd = &HeapArray[heap];
-    size += 0x20;
-    size = (size + 0x1F) & 0xFFFFFFE0;
+    size += HEADERSIZE;
+    size = ROUND_UP(size);
 
     best = 0;
     for (cell = hd->free; cell != 0; cell = cell->next) {
@@ -273,7 +300,7 @@ void *OSAllocFromHeap(int heap, unsigned long size)
     }
 
     leftoverSize = cell->size - size;
-    if (leftoverSize < 0x40U) {
+    if (leftoverSize < MINOBJSIZE) {
         hd->free = DLExtract(hd->free, cell);
     } else {
         cell->size = size;
@@ -292,7 +319,7 @@ void *OSAllocFromHeap(int heap, unsigned long size)
     }
 
     hd->allocated = DLAddFront(hd->allocated, cell);
-    return (unsigned char *)cell + 0x20;
+    return (unsigned char *)cell + HEADERSIZE;
 }
 
 int fn_8008F074(void)

@@ -1,6 +1,6 @@
 #ifndef PLAYER_DATA_CONSTRUCT_PRIVATE_H
 #define PLAYER_DATA_CONSTRUCT_PRIVATE_H
-#include "game/PlayerDataResetPrivate.h"
+#include "game/PlayerDataProgressPrivate.h"
 
 /* Read-only view of the shared player-card pool; no data is emitted here. */
 typedef struct ThreeModes { int modes[3]; } ThreeModes;

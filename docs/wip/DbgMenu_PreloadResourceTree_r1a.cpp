@@ -158,7 +158,7 @@ extern void fn_8002CFB8(int r, int g, int b, int a);
 extern void PreloadResource(int id);
 extern void fn_80120A08(int id);
 extern void DrawManager_GetOrCreate(void);
-extern void fn_80121210(void);
+extern void SpriteHandle_ResetAll(void);
 extern void DMAChannelManager_Init(void);
 extern void SoundChannels_ClearAll(void);
 extern void ItemObjectManager_Init(void);
@@ -169,17 +169,17 @@ extern void TEXBindPaletteEntry_CI(void *pal, void *rgb, void *ci, int color, in
 extern void TEXBindPaletteEntry_RGB(void *pal, void *rgb, int i);
 extern void *FUN_8003b120(unsigned long size);
 extern void ResCtrl_Init(ResCtrl *r);
-extern void fn_80121E10(ResCtrl *r);
+extern void ResCtrl_Clear(ResCtrl *r);
 extern int SpriteHandle_CreateDefault(ResCtrl *r, int type);
-extern void fn_8011FAFC(ResCtrl *r, int type);
+extern void SpriteHandle_DrawOnce(ResCtrl *r, int type);
 extern void clNormal3D_Construct(void *p, char *name, int a);
 extern void Sprite_InitWithAnim(void *p, int id, int a, int b);
 extern void Sprite_AdvanceAnim(Sprite *s, float t);
-extern void fn_801A0004(Sprite *s);
+extern void SpriteAnim_Draw(Sprite *s);
 extern void Sprite_Destroy(Sprite *s, int flag);
-extern void fn_8019FEF4(Sprite *s);
-extern void fn_801A1280(void);
-extern void fn_8011FAB8(void);
+extern void SpriteAnim_SeekEnd(Sprite *s);
+extern void SprSlot_ClearAll(void);
+extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetTimerModeEnabled(int on);
 extern void SetReverseRoundFlag(int on);
 extern void fn_80209AC4(int a, int b);
@@ -188,7 +188,7 @@ extern void fn_8013DBF8(void);
 extern void fn_8013DB9C(void);
 extern ScaleVec *fn_8013BE98(int item);
 extern void *ItemRes_LookupByKey_Thunk(int item);
-extern void fn_8013D800(void *p, void *res, int a);
+extern void __ct__9clCSModelFPvUc(void *p, void *res, int a);
 extern void fn_8013D738(DbgModel *p, float a, float b);
 extern void fn_8013D660(DbgModel *p, float a, float b);
 extern void fn_8013D634(DbgModel *p, float x, float y, float z);
@@ -198,7 +198,7 @@ extern void fn_8013D4B0(DbgModel *p, float t);
 extern void fn_8013DAC8(DbgModel *p, int a);
 extern void fn_8013D940(int a);
 extern int Item_GetDescriptorField0(int item, int a);
-extern void fn_801695E0(int a, int id, int b, float x, float y, float z);
+extern void Draw2D_SpriteAlpha(int a, int id, int b, float x, float y, float z);
 extern void fn_8020B234(void *p, int a);
 extern void fn_8020AF08(void *p, int flag);
 extern void fn_8020AFD4(void *p);
@@ -210,21 +210,21 @@ extern int DbgMenu_HandleInput_data_806CF330;
 extern int TestMenuScrollList_Update_data_806CF32C;
 extern char lbl_806D5870[4];
 extern char lbl_806D5874[4];
-extern void *SpriteViewerScene_vtable_8041C99C[];
-extern void *MenuSceneBase_vtable_8041C9D4[];
-extern void *RaceStartScene_vtable_8041C9F4[];
-extern void *ItemTestScene_vtable_8041CA14[];
-extern void *PrizeTestScene_vtable_8041CA34[];
-extern void *DbgMenu_data_8041CA54[];
-extern void *TitleTestScene_vtable_8041CA74[];
-extern void *DbgMenu_data_8041CA94[];
-extern void *AtrTestScene_vtable_8041CAB4[];
-extern void *ScreenEffScene_vtable_8041CAD4[];
-extern void *PaletteTestScene_vtable_8041CAF4[];
-extern void *AnmTestScene_vtable_8041CB34[];
-extern void *TplTestScene_vtable_8041CB54[];
-extern void *MapViewerScene_vtable_8041CB74[];
-extern void *SpriteTestScene_vtable_8041CB94[];
+extern void *__vt__8clHidaka[];
+extern void *__vt__13clHidaka_base[];
+extern void *__vt__15clHidaka_test13[];
+extern void *__vt__15clHidaka_test12[];
+extern void *__vt__15clHidaka_test11[];
+extern void *__vt__15clHidaka_test10[];
+extern void *__vt__15clHidaka_test09[];
+extern void *__vt__15clHidaka_test08[];
+extern void *__vt__15clHidaka_test07[];
+extern void *__vt__15clHidaka_test06[];
+extern void *__vt__15clHidaka_test05[];
+extern void *__vt__15clHidaka_test03[];
+extern void *__vt__15clHidaka_test02[];
+extern void *__vt__15clHidaka_test01[];
+extern void *__vt__15clHidaka_test00[];
 extern int DbgMenu_bss_806D14C4;
 extern int DbgMenu_bss_806D14C0;
 extern int DbgMenu_data_8041C7E0[16];
@@ -292,7 +292,7 @@ typedef struct Particle {
 extern "C" {
 extern void fn_8014D4B8(DbgModel *p);
 extern unsigned char fn_8014D4F0(DbgModel *view);
-extern void fn_8014D540(void *p, int a, int b);
+extern void __ct__16clCSSceneAttractFiPv(void *p, int a, int b);
 extern JointTable TestMenuJointBrowser_Update_rodata_8032CC64;
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
@@ -321,7 +321,7 @@ extern void DbgScene_PreloadResourceTree(ResNode *tree);
 extern unsigned char DbgMenu_data_8041C8A0[];
 extern Particle DbgScene_bss_80618C68[500];
 extern char DbgMenu_bss_80638068[500];
-extern void *ParticleTestScene_vtable_8041CB14[];
+extern void *__vt__15clHidaka_test04[];
 extern char lbl_806D58CC[8];
 extern const float lbl_806D58AC;
 extern const float lbl_806D58B0;
@@ -498,7 +498,7 @@ extern void Vec3_Copy(Vec3 *dst, Vec3 *src);
 extern void Vec3_Lerp(Vec3 *dst, Vec3 *a, Vec3 *b, float t);
 extern float Vec3_HorizontalYawTo(Vec3 *a, Vec3 *b);
 extern float Vec3_PitchTo(Vec3 *a, Vec3 *b);
-extern float fn_800D3184(Vec3 *a, Vec3 *b);
+extern float Vec3_DistanceSqrt(Vec3 *a, Vec3 *b);
 extern float BuildOrientationFromYaw(float a);
 extern void GetCourseBgmEntry(void);
 extern void SoundDriver_GetOrCreate(void);
@@ -527,7 +527,7 @@ extern void AnimState_New(void *anim, void *src);
 
 static inline void SceneBase_Init(void *p)
 {
-    ((SceneHdr *)p)->vt = MenuSceneBase_vtable_8041C9D4;
+    ((SceneHdr *)p)->vt = __vt__13clHidaka_base;
 }
 
 #define Pad0() InputMgr_GetPlayer(GetInputManager(), 0)
@@ -578,7 +578,7 @@ extern "C" SceneWords *DbgScene00_SpriteViewer_Ctor(void)
     SceneWords *p = (SceneWords *)Alloc(0xC);
     if (p != 0) {
         GameMode_BaseInit(p);
-        p->vt = SpriteViewerScene_vtable_8041C99C;
+        p->vt = __vt__8clHidaka;
         p->w4 = 8;
         p->w8 = 0;
     }
@@ -636,7 +636,7 @@ extern "C" SceneF2 *DbgScene02_MapViewer_Ctor(void)
     SceneF2 *p = (SceneF2 *)Alloc(0xC);
     if (p != 0) {
         SceneBase_Init(p);
-        p->vt = MapViewerScene_vtable_8041CB74;
+        p->vt = __vt__15clHidaka_test01;
         p->x = 320.0f;
         p->y = 240.0f;
         fn_8002CFB8(0xFF, 0xFF, 0xFF, 0);
@@ -650,9 +650,9 @@ extern "C" SceneTpl *DbgScene03_TplTest_Ctor(void)
     SceneTpl *p = (SceneTpl *)Alloc(0xB0);
     if (p != 0) {
         SceneBase_Init(p);
-        p->vt = TplTestScene_vtable_8041CB54;
+        p->vt = __vt__15clHidaka_test02;
         DrawManager_GetOrCreate();
-        fn_80121210();
+        SpriteHandle_ResetAll();
         DMAChannelManager_Init();
         SoundChannels_ClearAll();
         ItemObjectManager_Init();
@@ -742,7 +742,7 @@ public:
     ScreenEffScene() {
         ResCtrl r;
         ResCtrl_Init(&r);
-        fn_80121E10(&r);
+        ResCtrl_Clear(&r);
         r.id = 0x868;
         r.flag10 = 1;
         r.x = 320.0f;
@@ -778,7 +778,7 @@ extern "C" SceneWords *DbgScene09_Flash_Ctor(void)
     SceneWords *p = (SceneWords *)Alloc(0xC);
     if (p != 0) {
         SceneBase_Init(p);
-        p->vt = DbgMenu_data_8041CA94;
+        p->vt = __vt__15clHidaka_test08;
         p->w4 = 0;
         p->w8 = 0x1C;
     }
@@ -819,7 +819,7 @@ extern "C" SceneHdr *DbgScene11_Empty_Ctor(void)
     SceneHdr *p = (SceneHdr *)Alloc(4);
     if (p != 0) {
         SceneBase_Init(p);
-        p->vt = DbgMenu_data_8041CA54;
+        p->vt = __vt__15clHidaka_test10;
     }
     return p;
 }
@@ -832,7 +832,7 @@ public:
         SpritePair *p = (SpritePair *)this;
         p->s[0] = (Sprite *)new MenuAnimSprite(0x138, 1, 0);
         p->s[0]->w4 = 0;
-        fn_8019FEF4(p->s[0]);
+        SpriteAnim_SeekEnd(p->s[0]);
     }
 };
 
@@ -911,13 +911,13 @@ extern "C" SceneObj *TestMenuRaceStart_Ctor(void)
 extern "C" SceneObj *TestMenuRaceStart_Dtor(SceneObj *self, short flag)
 {
     if (self != 0) {
-        self->vt = RaceStartScene_vtable_8041C9F4;
+        self->vt = __vt__15clHidaka_test13;
         if (self->obj != 0) {
             fn_8020AF08(self->obj, 1);
             self->obj = 0;
         }
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -948,7 +948,7 @@ extern "C" unsigned char TestMenuRaceStart_Update(SceneObj *self)
 extern "C" SceneItem *TestMenuItemDesc_Dtor(SceneItem *self, short flag)
 {
     if (self != 0) {
-        self->vt = ItemTestScene_vtable_8041CA14;
+        self->vt = __vt__15clHidaka_test12;
         if (self->flags & 1) {
             delete self->model;
             fn_8013DB9C();
@@ -959,7 +959,7 @@ extern "C" SceneItem *TestMenuItemDesc_Dtor(SceneItem *self, short flag)
             fn_80120A08(Item_GetDescriptorField0(self->item, 0));
         }
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -971,11 +971,11 @@ extern "C" SceneItem *TestMenuItemDesc_Dtor(SceneItem *self, short flag)
 extern "C" void TestMenuItemDesc_Render(SceneItem *self)
 {
     if (self->flags & 1) {
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
         fn_8013D940(7);
     }
     if (self->flags & 2) {
-        fn_8011FAB8();
+        SpriteHandle_DrawAllLayersThunk2();
     }
 }
 
@@ -985,13 +985,13 @@ extern "C" unsigned char TestMenuItemDesc_Update(SceneItem *self)
         return 1;
     }
     if (self->flags & 1) {
-        fn_801695E0(0, 0x14E2, 0, 113.0f, 374.0f, 1.0f);
+        Draw2D_SpriteAlpha(0, 0x14E2, 0, 113.0f, 374.0f, 1.0f);
         fn_8013D4B0(self->model, 1.0f);
         fn_8013DAC8(self->model, 7);
     }
     if (self->flags & 2) {
-        fn_801695E0(0, 0x14E2, 0, 413.0f, 374.0f, 1.0f);
-        fn_801695E0(0, Item_GetDescriptorField0(self->item, 0), 0, 413.0f, 374.0f, 1.0f);
+        Draw2D_SpriteAlpha(0, 0x14E2, 0, 413.0f, 374.0f, 1.0f);
+        Draw2D_SpriteAlpha(0, Item_GetDescriptorField0(self->item, 0), 0, 413.0f, 374.0f, 1.0f);
     }
     return 0;
 }
@@ -999,9 +999,9 @@ extern "C" unsigned char TestMenuItemDesc_Update(SceneItem *self)
 extern "C" SceneHdr *TestMenuScrollList_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = PrizeTestScene_vtable_8041CA34;
+        self->vt = __vt__15clHidaka_test11;
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1012,7 +1012,7 @@ extern "C" SceneHdr *TestMenuScrollList_Dtor(SceneHdr *self, short flag)
 
 extern "C" void TestMenuScrollList_Render(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char TestMenuScrollList_Update(SpritePair *self)
@@ -1032,28 +1032,28 @@ extern "C" unsigned char TestMenuScrollList_Update(SpritePair *self)
         for (i = 0; i < TestMenuScrollList_Update_data_806CF32C; i++) {
             ResCtrl r;
             ResCtrl_Init(&r);
-            fn_80121E10(&r);
+            ResCtrl_Clear(&r);
             r.id = TestMenuScrollList_Update_data_8041C8C0[i].id;
             r.flag10 = 1;
             r.x = TestMenuScrollList_Update_data_8041C8C0[i].x;
             r.y = TestMenuScrollList_Update_bss_806D14C8 + TestMenuScrollList_Update_data_8041C8C0[i].y;
             r.z = 1.0f;
             r.w28 = TestMenuScrollList_Update_data_8041C8C0[i].w;
-            fn_8011FAFC(&r, 7);
+            SpriteHandle_DrawOnce(&r, 7);
         }
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     Sprite_AdvanceAnim(self->s[0], 0.0165f);
-    fn_801A0004(self->s[0]);
+    SpriteAnim_Draw(self->s[0]);
     return 0;
 }
 
 extern "C" SceneHdr *TestMenuPageD_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = DbgMenu_data_8041CA54;
+        self->vt = __vt__15clHidaka_test10;
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1062,7 +1062,7 @@ extern "C" SceneHdr *TestMenuPageD_Dtor(SceneHdr *self, short flag)
     return self;
 }
 
-extern "C" void fn_800CF754(void)
+extern "C" void Draw__15clHidaka_test10Fv(void)
 {
 }
 
@@ -1075,14 +1075,14 @@ extern "C" SpritePair *TestMenuFourSprite_Dtor(SpritePair *self, short flag)
 {
     if (self != 0) {
         int i;
-        self->vt = TitleTestScene_vtable_8041CA74;
+        self->vt = __vt__15clHidaka_test09;
         for (i = 0; i < 4; i++) {
             if (self->s[i] != 0) {
                 Sprite_Destroy(self->s[i], 1);
             }
         }
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1093,7 +1093,7 @@ extern "C" SpritePair *TestMenuFourSprite_Dtor(SpritePair *self, short flag)
 
 extern "C" void TestMenuFourSprite_Render(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char TestMenuFourSprite_Update(SpritePair *self)
@@ -1103,11 +1103,11 @@ extern "C" unsigned char TestMenuFourSprite_Update(SpritePair *self)
     if (Pad0()->IsHeld(0x400) == 1) {
         return 1;
     }
-    fn_801A1280();
+    SprSlot_ClearAll();
     for (i = 0; i < 4; i++) {
         if (self->s[i] != 0) {
             Sprite_AdvanceAnim(self->s[i], 0.0165f);
-            fn_801A0004(self->s[i]);
+            SpriteAnim_Draw(self->s[i]);
         }
     }
     return 0;
@@ -1116,12 +1116,12 @@ extern "C" unsigned char TestMenuFourSprite_Update(SpritePair *self)
 extern "C" SceneJoint *TestMenuJointBrowser_Dtor(SceneJoint *self, short flag)
 {
     if (self != 0) {
-        self->vt = DbgMenu_data_8041CA94;
+        self->vt = __vt__15clHidaka_test08;
         if (self->view != 0) {
             delete self->view;
         }
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1135,7 +1135,7 @@ extern "C" void TestMenuJointBrowser_Render(SceneJoint *self)
     if (self->view != 0) {
         fn_8014D4B8(self->view);
     }
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char TestMenuJointBrowser_Update(SceneJoint *self)
@@ -1162,7 +1162,7 @@ extern "C" unsigned char TestMenuJointBrowser_Update(SceneJoint *self)
         if (pad->IsHeld(1)) {
             void *m = Alloc(0x44);
             if (m != 0) {
-                fn_8014D540(m, t.e[self->sel].a, t.e[self->sel].b);
+                __ct__16clCSSceneAttractFiPv(m, t.e[self->sel].a, t.e[self->sel].b);
             }
             self->view = (DbgModel *)m;
         }
@@ -1176,9 +1176,9 @@ extern "C" unsigned char TestMenuJointBrowser_Update(SceneJoint *self)
 extern "C" SceneHdr *TestMenuModelView_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = AtrTestScene_vtable_8041CAB4;
+        self->vt = __vt__15clHidaka_test07;
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1239,9 +1239,9 @@ extern "C" unsigned char TestMenuModelView_Update(void)
 extern "C" SceneHdr *TestMenuFwp_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = ScreenEffScene_vtable_8041CAD4;
+        self->vt = __vt__15clHidaka_test06;
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1252,7 +1252,7 @@ extern "C" SceneHdr *TestMenuFwp_Dtor(SceneHdr *self, short flag)
 
 extern "C" void TestMenuFwp_Render(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char TestMenuFwp_Update(void)
@@ -1267,9 +1267,9 @@ extern "C" unsigned char TestMenuFwp_Update(void)
 extern "C" SceneHdr *TestMenuModelText_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = PaletteTestScene_vtable_8041CAF4;
+        self->vt = __vt__15clHidaka_test05;
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1284,7 +1284,7 @@ extern "C" void TestMenuModelText_Render(void)
 
     DbgScene_Setup2D();
     ResCtrl_Init(&r);
-    fn_80121E10(&r);
+    ResCtrl_Clear(&r);
     r.flag10 = 1;
     r.x = 0.0f;
     r.y = 0.0f;
@@ -1300,10 +1300,10 @@ extern "C" unsigned char DbgScene05_TplTest2_InputCheck(void)
 extern "C" SceneHdr *DbgScene05_TplTest2_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = ParticleTestScene_vtable_8041CB14;
-        fn_80121210();
+        self->vt = __vt__15clHidaka_test04;
+        SpriteHandle_ResetAll();
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1314,7 +1314,7 @@ extern "C" SceneHdr *DbgScene05_TplTest2_Dtor(SceneHdr *self, short flag)
 
 extern "C" void DbgScene05_TplTest2_SetupBlit(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 static inline void Particle_Reset(Particle *e, void *anim)
@@ -1376,7 +1376,7 @@ static inline void Particle_UpdatePool(char *state_, Particle *e_)
             if (e->handle == 0 && e->id != -1) {
                 ResCtrl r;
                 ResCtrl_Init(&r);
-                fn_80121E10(&r);
+                ResCtrl_Clear(&r);
                 r.id = e->id;
                 e->handle = (int)SpriteHandle_CreateDefault(&r, e->type);
             }
@@ -1429,9 +1429,9 @@ ParticleTestScene::ParticleTestScene()
 extern "C" SceneHdr *DbgScene04_AnmTest_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = AnmTestScene_vtable_8041CB34;
+        self->vt = __vt__15clHidaka_test03;
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1467,7 +1467,7 @@ extern "C" void DbgScene04_AnmTest_Draw(void)
     PaletteSet *set;
 
     ResCtrl_Init((ResCtrl *)&r);
-    fn_80121E10((ResCtrl *)&r);
+    ResCtrl_Clear((ResCtrl *)&r);
     r.mode = 2;
     r.flag10 = 0;
     r.x = 0.0f;
@@ -1479,8 +1479,8 @@ extern "C" void DbgScene04_AnmTest_Draw(void)
     r.colors[1] = -1;
     r.colors[2] = -1;
     r.colors[3] = -1;
-    fn_8011FAFC((ResCtrl *)&r, 0);
-    fn_8011FAB8();
+    SpriteHandle_DrawOnce((ResCtrl *)&r, 0);
+    SpriteHandle_DrawAllLayersThunk2();
     DbgScene_Setup2D();
     GXSetBlendMode(1, 4, 5, 0xF);
     GXSetNumTexGens(2);
@@ -1547,7 +1547,7 @@ extern "C" unsigned char DbgScene04_AnmTest_InputCheck(void)
 extern "C" TplScene *DbgScene03_TplTest_Dtor(TplScene *self, short flag)
 {
     if (self != 0) {
-        self->vt = TplTestScene_vtable_8041CB54;
+        self->vt = __vt__15clHidaka_test02;
         if (self->env != 0) {
             CourseEnvironment_Dtor(self->env, 1);
         }
@@ -1565,9 +1565,9 @@ extern "C" TplScene *DbgScene03_TplTest_Dtor(TplScene *self, short flag)
         SceneDrawList_Reset();
         delete lbl_806D10AC;
         lbl_806D10AC = 0;
-        fn_80121210();
+        SpriteHandle_ResetAll();
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -1699,7 +1699,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
         }
         self->yaw = Vec3_HorizontalYawTo(&self->pos, &self->target);
         self->pitch = Vec3_PitchTo(&self->pos, &self->target);
-        self->dist = fn_800D3184(&self->pos, &self->target);
+        self->dist = Vec3_DistanceSqrt(&self->pos, &self->target);
     }
     switch (self->mode) {
     case 0: {
@@ -2038,10 +2038,10 @@ extern "C" unsigned char DbgScene03_TplTest_InputCheck(TplScene *self)
 extern "C" SceneHdr *DbgScene02_MapViewer_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = MapViewerScene_vtable_8041CB74;
-        fn_80121210();
+        self->vt = __vt__15clHidaka_test01;
+        SpriteHandle_ResetAll();
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -2052,7 +2052,7 @@ extern "C" SceneHdr *DbgScene02_MapViewer_Dtor(SceneHdr *self, short flag)
 
 extern "C" void DbgScene02_MapViewer_SetupBlit(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char DbgScene02_MapViewer_InputCheck(void)
@@ -2063,30 +2063,30 @@ extern "C" unsigned char DbgScene02_MapViewer_InputCheck(void)
         return 1;
     }
     ResCtrl_Init(&r);
-    fn_80121E10(&r);
+    ResCtrl_Clear(&r);
     r.id = 0xBFF;
     r.flag10 = 1;
     r.x = 150.0f;
     r.y = 240.0f;
     r.z = 1.0f;
-    fn_8011FAFC(&r, 0);
-    fn_80121E10(&r);
+    SpriteHandle_DrawOnce(&r, 0);
+    ResCtrl_Clear(&r);
     r.id = 0x1E91;
     r.flag10 = 1;
     r.x = 300.0f;
     r.y = 240.0f;
     r.z = 1.0f;
-    fn_8011FAFC(&r, 0);
+    SpriteHandle_DrawOnce(&r, 0);
     return 0;
 }
 
 extern "C" SceneHdr *DbgScene01_SprMng2Test_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = SpriteTestScene_vtable_8041CB94;
-        fn_80121210();
+        self->vt = __vt__15clHidaka_test00;
+        SpriteHandle_ResetAll();
         if (self != 0) {
-            self->vt = MenuSceneBase_vtable_8041C9D4;
+            self->vt = __vt__13clHidaka_base;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -2097,7 +2097,7 @@ extern "C" SceneHdr *DbgScene01_SprMng2Test_Dtor(SceneHdr *self, short flag)
 
 extern "C" void DbgScene01_SprMng2Test_SetupBlit(void)
 {
-    fn_8011FAB8();
+    SpriteHandle_DrawAllLayersThunk2();
 }
 
 extern "C" unsigned char DbgScene01_SprMng2Test_InputCheck(void)
@@ -2148,13 +2148,13 @@ extern "C" unsigned char DbgScene01_SprMng2Test_InputCheck(void)
         fn_80120A08(prev);
     }
     ResCtrl_Init(&r);
-    fn_80121E10(&r);
+    ResCtrl_Clear(&r);
     r.id = DbgMenu_bss_806D14C4;
     r.flag10 = 1;
     r.x = 320.0f;
     r.y = 240.0f;
     r.z = 1.0f;
-    fn_8011FAFC(&r, 1);
+    SpriteHandle_DrawOnce(&r, 1);
     return 0;
 }
 
@@ -2254,10 +2254,10 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
     QuadVtx(x, y + h, lbl_806D5884, lbl_806D5880);
 }
 
-extern "C" SceneHdr *dtor_800D2B98(SceneHdr *self, short flag)
+extern "C" SceneHdr *__dt__13clHidaka_baseFv(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = MenuSceneBase_vtable_8041C9D4;
+        self->vt = __vt__13clHidaka_base;
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }

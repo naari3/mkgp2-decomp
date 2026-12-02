@@ -4,6 +4,7 @@
  * effect frees itself. Picks the character voice lines on its first frame. */
 
 #include "game/types/ItemObject.h"
+#include "game/types/PlayerData.h"
 #include "game/types/Vec.h"
 #include "game/types/Vec2.h"
 #include "game/types/Int4.h"
@@ -46,7 +47,7 @@ typedef struct Camera {
 
 extern int g_gameMode;
 extern unsigned char g_namCamFlag;
-extern unsigned char g_playerData[];
+extern PlayerData g_playerData;
 extern Int4 Kart_rodata_803292E0;
 extern Vec KartPair3ArmUpdate_rodata_803293D0;
 extern Camera lbl_805DF3D0;
@@ -57,9 +58,9 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 extern unsigned char GetVBlankFlag(void);
 extern unsigned char VBlankValue_Get(void);
 extern unsigned char *PcbSlot_GetByIndex(int idx);
-extern int fn_80231BD4(int character, int set, int alt);
+extern int FaceEffect_GetNameRes(int character, int set, int alt);
 extern void PreloadResource(int id);
-extern void fn_80120A08(int id);
+extern void ReleaseResource(int id);
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 #ifdef __MWERKS__
@@ -87,17 +88,17 @@ static inline void Carrot_InitVoice(Carrots *c)
     lines = Kart_rodata_803292E0;
     character = kart->character;
     if (g_gameMode == 0) {
-        if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData[0x19D] && g_namCamFlag &&
+        if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.camera && g_namCamFlag &&
             character != 6) {
-            c->voice = fn_80231BD4(character, kart->lineSet, 0);
+            c->voice = FaceEffect_GetNameRes(character, kart->lineSet, 0);
             c->line = lines.v[character];
         }
     } else if (g_gameMode == 2 && character != 6 && ((PcbSlot_GetByIndex(character)[3] >> 5) & 1)) {
-        c->voice = fn_80231BD4(character, kart->lineSet, 1);
+        c->voice = FaceEffect_GetNameRes(character, kart->lineSet, 1);
         c->line = lines.v[character];
     }
     if (c->voice == -1 && c->line == -1) {
-        c->voice = fn_80231BD4(6, kart->lineSet, 0);
+        c->voice = FaceEffect_GetNameRes(6, kart->lineSet, 0);
         c->line = -1;
     }
     if (c->voice != -1) {
@@ -231,10 +232,10 @@ void KartPair3ArmUpdate(ItemObject *self)
             c->se = -1;
         }
         if (c->voice != -1) {
-            fn_80120A08(c->voice);
+            ReleaseResource(c->voice);
         }
         if (c->line != -1) {
-            fn_80120A08(c->line);
+            ReleaseResource(c->line);
         }
         SpriteSlot_Container_Free(self);
         return;

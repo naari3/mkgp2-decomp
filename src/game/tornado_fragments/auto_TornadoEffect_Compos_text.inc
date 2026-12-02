@@ -6,7 +6,7 @@ extern double cos(double x);
 extern double sin(double x);
 
 typedef union { float m[4][4]; float f[16]; } TEMtx;
-void TornadoEffect_ComposeRenderMatrix(const void *e, const TEMtx *src, TEMtx *out);
+void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out);
 
 static inline void TE_MtxIdentity(TEMtx *a)
 {
@@ -67,14 +67,13 @@ static inline void TE_MtxMulNested(TEMtx *a, const TEMtx *b, float *t)
  *   natural: TE_MtxMul(rp, &a, t2).
  * - The kart position is read into a z/y/x struct through a pointer local, so
  *   the three floats stay on the stack at 0x10/0xC/0x8. natural: a Vec3 copy.
- * Not a fakematch: `const void *e`. A pointer-to-const parameter has its own
- * alias set in GC/2.6, which is why the three scale loads run between the
- * identity stores. */
+ * GC/2.6 gives the const effect parameter its own alias set, allowing the
+ * three scale loads to run between the identity stores. */
 #pragma push
 #pragma inline_max_size(100000)
 #pragma inline_max_total_size(100000)
 #pragma always_inline on
-static inline void TE_Body(const void *e, const TEMtx *src, TEMtx *out)
+static inline void TE_Body(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
 {
     float t2[16];
     float t3[16];
@@ -83,20 +82,20 @@ static inline void TE_Body(const void *e, const TEMtx *src, TEMtx *out)
     TEMtx a;
     TEMtx *rp;
     TEMtx *ap;
-    void *st;
+    ItemEffectBus *st;
     float ang;
     int k;
 
     TE_MtxIdentity(out);
-    out->m[0][0] *= 1.2f * TE_F(e, 0xEC);
-    out->m[1][1] *= 1.2f * TE_F(e, 0xF0);
-    out->m[2][2] *= 1.2f * TE_F(e, 0xF4);
+    out->m[0][0] *= 1.2f * e->scale.x;
+    out->m[1][1] *= 1.2f * e->scale.y;
+    out->m[2][2] *= 1.2f * e->scale.z;
     TE_MtxMul(out, src, t1);
 
     ap = &a;
-    st = TE_PTR(TE_PTR(e, 0xC), 0x304);
+    st = ((KartDriver *)TE_PTR(e, 0xC))->itemBus;
     TE_MtxIdentity(&a);
-    ang = 0.017453292519943295 * Saturate_Double(TE_F(e, 0x120), -10.0f, 10.0f);
+    ang = 0.017453292519943295 * Saturate_Double(e->lean, -10.0f, 10.0f);
     rp = &r;
     TE_MtxIdentity(&r);
     {
@@ -116,18 +115,18 @@ static inline void TE_Body(const void *e, const TEMtx *src, TEMtx *out)
     }
 
     if (TE_StateHasFlagLo(st, 0x10) == 1 || TE_StateHasFlagLo(st, 0x8) == 1) {
-        float k = TE_F(e, 0x10C);
-        if (TE_StateHasFlagLo(TE_PTR(TE_PTR(e, 0xC), 0x304), 0x10) == 1) {
-            k *= 1.0f + (1.0f - (float)__fabs((float)sin(TE_F(e, 0x114))));
+        float k = e->wheelScale;
+        if (TE_StateHasFlagLo(((KartDriver *)TE_PTR(e, 0xC))->itemBus, 0x10) == 1) {
+            k *= 1.0f + (1.0f - (float)__fabs((float)sin(e->spinAngle)));
         }
-        out->m[3][1] += TE_F(e, 0x18) * (k - 1.0f);
+        out->m[3][1] += e->wheelHeight * (k - 1.0f);
     }
     {
         struct TEVec3r { float z, y, x; } p;
         struct TEVec3r *pp = &p;
-        pp->x = TE_F(st, 0x30);
-        pp->y = TE_F(st, 0x34);
-        pp->z = TE_F(st, 0x38);
+        pp->x = st->position[0];
+        pp->y = st->position[1];
+        pp->z = st->position[2];
         out->m[3][0] += pp->x;
         out->m[3][1] += pp->y;
         out->m[3][2] += pp->z;
@@ -135,7 +134,7 @@ static inline void TE_Body(const void *e, const TEMtx *src, TEMtx *out)
 }
 
 #pragma use_lmw_stmw on
-void TornadoEffect_ComposeRenderMatrix(const void *e, const TEMtx *src, TEMtx *out)
+void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
 {
     TE_Body(e, src, out);
 }

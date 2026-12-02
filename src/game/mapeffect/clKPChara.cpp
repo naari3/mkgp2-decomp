@@ -22,14 +22,14 @@
 typedef float Mtx[3][4];
 
 extern "C" {
-unsigned char fn_801379F0(Vec3f *, float);
+unsigned char Cull_SphereVisible(Vec3f *, float);
 void Object_SetField8_AndDirty(void *, float);
 void clNormal3D_Exec(void *);
 void Object_SetJObjPositionVec(void *, const Vec3f *);
 void Object_SetJObjRotationY(void *, float);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
 void Object_RenderJObjTree(void *, int);
-void clNormal3D_SetScale(clNormal3D *, int, float, float, float, float);
+void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 void DebugPrintf(const char *, ...);
 KartDriver *GetKartSlotKartVariant(int slot);
 Mtx *KartDriver_GetKartRootMtx(KartDriver *k);
@@ -182,7 +182,7 @@ clKPChara::clKPChara() {
     DebugPrintf(" CreateMapEffect : clKPChara\n");
     for (int i = 0; i < 3; i++) {
         models[i] = new clNormal3D(sKinds[i].resource, 0);
-        clNormal3D_SetScale(models[i], 0, 0.0f, lbl_806D8BAC, 0.0f, 0.0f);
+        clNormal3D_SetScale(models[i], 0.0f, 0, lbl_806D8BAC, 0.0f, 0.0f);
     }
     nodes = 0;
     const CoursePropData **items = SelectCourseProps();
@@ -233,7 +233,7 @@ void clKPChara::Draw() {
         pos.y = d->position.y;
         pos.z = d->position.z;
         pos.y = pos.y + sKinds[d->kind].height;
-        if (fn_801379F0(&pos, sKinds[d->kind].radius)) {
+        if (Cull_SphereVisible(&pos, sKinds[d->kind].radius)) {
             Object_SetField8_AndDirty(models[d->kind], node->frame);
             clNormal3D_Exec(models[d->kind]);
             Object_SetJObjPositionVec(models[d->kind], &d->position);

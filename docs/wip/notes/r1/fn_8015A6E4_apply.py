@@ -14,9 +14,9 @@ rep={'extern void fn_8013C26C();':'const char *fn_8013C26C(int,int);',
 'extern void fn_8013C7B0();':'void fn_8013C7B0(void *,float,float);',
 'extern void fn_8013C91C();':'void fn_8013C91C(void *);',
 'extern void fn_8013DAC8();':'void fn_8013DAC8(void *,int);',
-'extern void fn_80167C60();':'void fn_80167C60(int,const void *,float,float,float,...);',
+'extern void Draw2D_WTextF1Alpha();':'void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);',
 'extern void get_title_name_global();':'struct RankLog;\nconst char *get_title_name_global(RankLog *log);',
-'extern void fn_80168B90();':'void fn_80168B90(int layer, const void *s, float x, float y, float r, float g, float b, float a, ...);',
+'extern void Draw2D_TextF0RGBA();':'void Draw2D_TextF0RGBA(int layer, const void *s, float x, float y, float r, float g, float b, float a, ...);',
 }
 for k,v in rep.items():
     assert k in s,k; s=s.replace(k,v)

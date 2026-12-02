@@ -22,26 +22,26 @@ void __assert(const char *, int, const char *);
 void HSD_JObjSetupMatrixSub(JObj *);
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
 void DrawEffect_SetFlagsByte(DrawEffect *, unsigned char);
-void fn_8016B248(void *desc);
-void fn_8016B178(int mode);
-void fn_8016B160(float v);
-void fn_8016B148(float v);
-void fn_8016B0F0(unsigned char r, unsigned char g, unsigned char b);
-void fn_8016B190(void);
-void fn_8016B0A0(void);
-void fn_8016B0C4(void);
+void SceneFog_Create(void *desc);
+void SceneFog_SetType(int mode);
+void SceneFog_SetStart(float v);
+void SceneFog_SetEnd(float v);
+void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b);
+void SceneFog_Release(void);
+void SceneFog_Disable(void);
+void SceneFog_Apply(void);
 unsigned char SoundMgr_PlaySE(int id);
-unsigned char fn_8016C360(int id);
-unsigned char fn_8016C394(int id);
+unsigned char SoundMgr_IsActive(int id);
+unsigned char SoundMgr_Stop(int id);
 unsigned char fn_8016C3C8(int id, int mode);
-void fn_8016C1B0(int id, int vol);
-void fn_8016C168(int id, int pan);
-void fn_8016C1F8(int id, float vol);
+void SoundMgr_SetVolume(int id, int vol);
+void SoundMgr_SetPan(int id, int pan);
+void SoundMgr_SetVolumeScale(int id, float vol);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, struct Vec3f *pos);
 void fn_80193134(unsigned char on);
-void fn_80182E18(JObj *joint, float u, float v);
+void JObjTranslateDObjs(JObj *joint, float u, float v);
 float LUT_Sin12Bit(float);
 void HSD_JObjSetMtxDirtySub(JObj *);
 extern const float lbl_80495994[];
@@ -434,7 +434,7 @@ static inline float (*JObjGetMtxPtr(JObj *jobj))[4] {
 
 #include "game/types/clMapEffectParts.h"
 
-// Named namespace gives vtable references external linkage across the TU split.
+// Named namespace gives __vt__9clCGameKP references external linkage across the TU split.
 namespace MapEffectPrivate {
 
 struct clReverbCtrl : clMapEffectParts {
@@ -500,34 +500,34 @@ using namespace MapEffectPrivate;
 
 PART1(fn_8018EDE0, 0x24)
 PART1(fn_8018E108, 0x1C)
-PART1(fn_8018E510, 0xC)
-PART0(fn_801715A0, 0x2974)
-PART1(fn_8016FD0C, 0x8)
+PART1(__ct__13clRBSatelliteFP8HSD_JObj, 0xC)
+PART0(__ct__12clLavaSplashFv, 0x2974)
+PART1(__ct__11clKPSekizouFP8HSD_JObj, 0x8)
 PART1(fn_8016D920, 0xC)
 PART1(fn_80170544, 0x68)
-PART0(fn_8016E568, 0x14)
-PART0(fn_80170B5C, 0x10)
-PART0(fn_8018D3E0, 0x10)
-PART0(fn_8018CFC4, 0xC)
-PART0(fn_801987C4, 0x20)
-PART0(fn_801967F0, 0x24)
-PART0(fn_80197D20, 0x34)
-PART0(fn_8018A70C, 0x20)
-PART0(fn_8016AB58, 0x10)
-PART0(fn_8016A1AC, 0xC)
+PART0(__ct__9clKPCharaFv, 0x14)
+PART0(__ct__8clKPTrapFv, 0x10)
+PART0(__ct__9clPCGrassFv, 0x10)
+PART0(__ct__9clPCFruitFv, 0xC)
+PART0(__ct__11clWCYukinkoFv, 0x20)
+PART0(__ct__11clWCBlossomFv, 0x24)
+PART0(__ct__8clWCSnowFv, 0x34)
+PART0(__ct__12clPacnflowerFv, 0x20)
+PART0(__ct__11clDKOstrichFv, 0x10)
+PART0(__ct__9clDKBirdBFv, 0xC)
 PART1(fn_8016A3D4, 0x10)
 PART0(MapWaterEffect_Init, 0x10)
-PART0(fn_8016AF3C, 0x18)
-PART0(fn_80187878, 0xC)
-PART0(fn_8018FEAC, 0xC)
-PART0(fn_8018F614, 0x10)
-PART0(fn_80187410, 0x18)
-PART0(fn_80187BF4, 0xC)
-PART1(fn_80228884, 0x1300)
-PART1(fn_8022A890, 0x528)
-PART0(fn_80229180, 0x14)
-PART1(fn_80229768, 0x158)
-PART1(fn_80227B98, 0x748)
+PART0(__ct__8clDKRainFv, 0x18)
+PART0(__ct__14clMRLightHouseFv, 0xC)
+PART0(__ct__5clSeaFv, 0xC)
+PART0(__ct__8clRippleFv, 0x10)
+PART0(__ct__11clMRAirShipFv, 0x18)
+PART0(__ct__12clMRPukupukuFv, 0xC)
+PART1(__ct__9clDNFlashFv, 0x1300)
+PART1(__ct__13clDNStartDinoFP8HSD_JObj, 0x528)
+PART0(__ct__13clDNLensflareFv, 0x14)
+PART1(__ct__15clDNStartCameraFP8HSD_JObj, 0x158)
+PART1(__ct__9clDNBressFv, 0x748)
 
 struct P_fn_8016D2D0 : clMapEffectParts {
     clMapEffectParts *link;

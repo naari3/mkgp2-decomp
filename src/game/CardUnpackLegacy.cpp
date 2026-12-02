@@ -1,5 +1,7 @@
 /* --- owned .data 0x803FED70..0x803FF4E0 (tools/own_data.py) --- */
 #include "game/types/size_t.h"
+#include "game/types/PlayerData.h"
+#include "game/types/LegacyCardData.h"
 extern "C" char lbl_803170FC[];
 extern "C" char lbl_80317108[];
 extern "C" char lbl_80317114[];
@@ -560,8 +562,8 @@ int Card_VerifyChecksum(void *, void *);
 void *bitpack_init(void *, void *, int, void *, u8);
 int bitpack_get_used_bytes(void *);
 int bitpack_get_used_bits(void *);
-u8 card_unpack_v1(u8 *, void *, u8);
-u8 CardSaveData_Parser(u8 *, void *, u8);
+u8 card_unpack_v1(LegacyCardData *, void *, u8);
+u8 CardSaveData_Parser(LegacyCardData *, void *, u8);
 void MemoryManager_TimedFree(void *);
 void SetCardVolumeFlagByte(u8);
 #ifdef __MWERKS__
@@ -569,7 +571,7 @@ extern const char CardSaveData_Parser_rodata_80315378[0x3FC];
 #else
 extern const char lbl_803175A0[0xE0];
 #endif
-extern u8 g_playerData[0x1DC];
+extern PlayerData g_playerData;
 extern u8 lbl_806D12AF;
 }
 void *operator new(size_t);
@@ -583,7 +585,7 @@ public:
     }
 };
 
-extern "C" u8 card_unpack_legacy_dispatch(u8 *dest, const void *raw, u8 publish)
+extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw, u8 publish)
 {
 #ifdef __MWERKS__
     /* The code addresses the messages from the start of CardSaveData_Parser's
@@ -612,8 +614,8 @@ extern "C" u8 card_unpack_legacy_dispatch(u8 *dest, const void *raw, u8 publish)
         pack = new CardBitpack(card_unpack_legacy_dispatch_data_803FED70, 0x37, copy, 0);
         if (bitpack_get_used_bytes(pack) <= 0x45)
             result = card_unpack_v1(dest, pack, publish);
-        dest[0x16C] = 0;
-        if (publish == 1) g_playerData[0x1A0] = 1;
+        dest->remain = 0;
+        if (publish == 1) g_playerData.b1A0 = 1;
       } else if (version == 1) {
         pack = new CardBitpack(card_unpack_legacy_dispatch_data_803FF0E0, 0x40, copy, 0);
         if (bitpack_get_used_bytes(pack) <= 0x45)
@@ -632,9 +634,9 @@ extern "C" u8 card_unpack_legacy_dispatch(u8 *dest, const void *raw, u8 publish)
     if (bitpack_get_used_bytes(pack) > 0x45) return 0;
     MemoryManager_TimedFree(pack);
     if (publish == 1 && result == 1) {
-        dest[0x17E] = 1;
-        lbl_806D12AF = *(int *)(dest + 0x40) >= 1;
-        SetCardVolumeFlagByte(dest[0x17E]);
+        dest->volumeFlag = 1;
+        lbl_806D12AF = dest->ura >= 1;
+        SetCardVolumeFlagByte(dest->volumeFlag);
     }
     return result;
 }

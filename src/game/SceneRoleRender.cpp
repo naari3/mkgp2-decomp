@@ -22,21 +22,21 @@ extern "C" {
 extern unsigned char lbl_806D0988[8], lbl_806D0980[8];
 extern RankLog *lbl_806D10A0;
 extern unsigned char lbl_806D17F0;
-SceneRoleResult *fn_80271340(void *, int, void *, void *, int);
+SceneRoleResult *__dynamic_cast(void *, int, void *, void *, int);
 ItemDisplay *ItemDisplay_GetOrCreate();
-void fn_8020AAD4(ItemDisplay *);
+void ItemDisplay_Hide(ItemDisplay *);
 void TitleStats_ResetRaceStagingState(RankLog *);
 void RankLog_Reset(RankLog *);
 void HSD_StateInvalidate(unsigned int);
 void ItemDisplay_Start(ItemDisplay *, int);
-void fn_8020F3F0();
-void fn_8020F38C(int);
+void CardSession_AbortForService();
+void CardSession_Start(int);
 extern int g_gameMode;
 void SetSyncTarget(int);
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();
-FlowTask *fn_8024EDC4(int);
-FlowTask *fn_8024DD04(int);
+FlowTask *clRsContinueTaskBT_Create(int);
+FlowTask *clRsContinueTask_Create(int);
 }
 static inline RankLog *RoleRankLog() { return SINGLETON_INSTANCE(lbl_806D10A0); }
 
@@ -48,38 +48,38 @@ clRsContinue00::clRsContinue00() : list(new SceneListImpl), result(0), missing(0
     in->enabled = 1;
     in->held = 0;
     in->edge = 0;
-    fn_8020F3F0();
-    fn_8020F38C(0);
+    CardSession_AbortForService();
+    CardSession_Start(0);
     if (g_gameMode == 2) {
         SetSyncTarget(0x31);
         PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
         PCBComm_PromoteToClientConfirmed();
         FlowSceneList *target = list.p;
-        fn_801F4DF0(target, fn_8024EDC4(0), 0x28);
+        MnTaskManager_Add(target, clRsContinueTaskBT_Create(0), 0x28);
     } else {
         FlowSceneList *target = list.p;
-        fn_801F4DF0(target, fn_8024DD04(0), 0x28);
+        MnTaskManager_Add(target, clRsContinueTask_Create(0), 0x28);
     }
 }
 
 clRsContinue00::~clRsContinue00() {
-    fn_801F4D3C(list.p);
-    fn_8020AAD4(ItemDisplay_GetOrCreate());
+    MnTaskManager_KillAll(list.p);
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
 }
-extern "C" clRsContinue00 *fn_8024D140() { return new clRsContinue00; }
+extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; }
 void clRsContinue00::Destroy() { delete this; }
 void clRsContinue00::Update() {
     if (!done) {
-        FlowTask *task = fn_801F4DC0(list.p, 0);
+        FlowTask *task = MnTaskManager_Find(list.p, 0);
         if (task) {
-            result = fn_80271340(task, 0, lbl_806D0988, lbl_806D0980, 0)->value;
+            result = __dynamic_cast(task, 0, lbl_806D0988, lbl_806D0980, 0)->value;
         } else {
-            fn_8020AAD4(ItemDisplay_GetOrCreate());
+            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             missing = 1;
         }
         if (list.p->entries.count <= 0) {
             done = 1;
-            fn_8020AAD4(ItemDisplay_GetOrCreate());
+            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             RankLog *log = RoleRankLog();
             if (log) {
                 if (lbl_806D17F0 == 1) {

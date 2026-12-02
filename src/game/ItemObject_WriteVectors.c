@@ -1,17 +1,18 @@
-#include "game/types/Vec3.h"
+#include "game/ItemObjectAccess.h"
+#include "game/types/ItemObject.h"
 
-extern void Vec3_Copy(Vec3 *dst, const Vec3 *src);
+extern void Vec3_Copy(Vec *dst, const Vec *src);
 
-void ItemObject_WritePositionTo(void *item, const Vec3 *position)
+void ItemObject_WritePositionTo(ItemObject *item, const Vec *position)
 {
     if (item != 0) {
-        Vec3_Copy((Vec3 *)((char *)item + 0xA0), position);
+        Vec3_Copy(&item->position, position);
     }
 }
 
-void ItemObject_WriteVec3At0x190To(void *item, const Vec3 *value)
+void ItemObject_WriteVec3At0x190To(ItemObject *item, const Vec *direction)
 {
     if (item != 0) {
-        Vec3_Copy((Vec3 *)((char *)item + 0x190), value);
+        Vec3_Copy(&item->common.dir, direction);
     }
 }

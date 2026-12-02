@@ -73,7 +73,7 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
         Vec3_Subtract_DestFirst(&diff, &self->offset, &kartPos);
         len = Vec3_Magnitude_Wrapper(&diff);
         if (len != lbl_806D51C0 && self->param[3] < len) {
-            Vec3_Scale(&diff, &diff, 1.0f / len * self->param[3]);
+            Vec3_Scale(1.0f / len * self->param[3], &diff, &diff);
             Vec3_Add_DestFirst(&self->offset, &kartPos, &diff);
         }
         Vec3_Add_DestFirst(&self->pos, &self->offset, &self->origin);
@@ -95,5 +95,5 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
     }
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetScaleUniform(&self->slot, self->scale);
+    VfxSlot_SetScaleUniform(self->scale, &self->slot);
 }

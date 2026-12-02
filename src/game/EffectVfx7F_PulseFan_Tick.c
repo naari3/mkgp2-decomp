@@ -65,13 +65,13 @@ void EffectVfx7F_PulseFan_Tick(DrawEffect *self)
             VfxSlot_SetPositionFromVec(&self->slot, &pos);
         }
         self->rot.z = BuildOrientationFromYaw(lbl_806D53EC * (lbl_806D544C * self->param[1]) + self->rot.z);
-        VfxSlot_SetRotationZ(&self->slot, self->rot.z);
+        VfxSlot_SetRotationZ(self->rot.z, &self->slot);
         if (self->param[0] < lbl_806D540C) {
             s = lbl_806D5424 + (float)sin(lbl_806D53EC * (lbl_806D5458 * (lbl_806D544C * self->param[0]) + lbl_806D543C));
         } else {
             s = lbl_806D5424 + (float)sin(lbl_806D53EC * (lbl_806D5458 * (lbl_806D544C * (self->param[0] - lbl_806D540C)) + lbl_806D53F4));
         }
-        VfxSlot_SetScaleUniform(&self->slot, s * (self->scale * self->param[2]));
+        VfxSlot_SetScaleUniform(s * (self->scale * self->param[2]), &self->slot);
         self->param[0] += lbl_806D5468;
         if (lbl_806D5424 < self->param[0]) {
             self->state = 1;

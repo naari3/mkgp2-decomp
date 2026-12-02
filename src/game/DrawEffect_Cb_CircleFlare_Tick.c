@@ -21,7 +21,7 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
         rot = self->rot;
         VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
         self->scale = lbl_806D55AC;
-        VfxSlot_SetScaleUniform(&self->slot, self->scale);
+        VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->timers[0] = 5;
         self->state++;
         break;

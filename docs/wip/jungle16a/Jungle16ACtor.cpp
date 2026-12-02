@@ -1,7 +1,7 @@
 #include "../src/game/mapeffect/mapfx16a_private.h"
 
 /* This TU owns its rodata pool (0x8036CA00..0x8036CF68): the ctor reaches it
- * through the section anchor, which puts the pool lis ahead of the vtable
+ * through the section anchor, which puts the pool lis ahead of the __vt__9clCGameKP
  * stores. */
 extern "C" {
 extern const unsigned char Jungle16ACtor_rodata_8036CA00[0x3FC] = {
@@ -88,10 +88,10 @@ extern const char lbl_8036CF44[] = " CreateMapEffect : clDKOstrich\n";
 
 /* Draw and Update save their registers with stmw; the ctor and dtor do not. */
 #pragma use_lmw_stmw on
-extern "C" void fn_8016A654(Jungle16A *self) {
+extern "C" void Draw__11clDKOstrichFv(Jungle16A *self) {
     Vec3f view;
     for (int i=0; i<2; ++i) {
-        if (self->motions[i].state != 2 && fn_80137718(&self->motions[i].pos, &view, lbl_806D8A40)) {
+        if (self->motions[i].state != 2 && Cull_SphereVisibleEx(&self->motions[i].pos, &view, lbl_806D8A40)) {
             HSD_JObjReqAnimAll(self->motions[i].joint, self->motions[i].frame);
             HSD_JObjAnimAll(self->motions[i].joint);
             Translate16A(self->motions[i].joint, &self->motions[i].pos);
@@ -101,7 +101,7 @@ extern "C" void fn_8016A654(Jungle16A *self) {
     }
 }
 
-extern "C" void fn_8016A854(Jungle16A *self) {
+extern "C" void Update__11clDKOstrichFv(Jungle16A *self) {
     const Desc16A *d;
     int i;
     unsigned char hit;
@@ -113,7 +113,7 @@ extern "C" void fn_8016A854(Jungle16A *self) {
             p.x = KartDriver_GetKartRootMtx(kart)[3];
             p.y = KartDriver_GetKartRootMtx(kart)[7];
             p.z = KartDriver_GetKartRootMtx(kart)[11];
-            if (fn_80123480(self->zone, &p)) hit = 1;
+            if (Contains__10ZoneVolumeFP5Vec3f(self->zone, &p)) hit = 1;
         }
     }
     for (i=0; i<2; ++i) {
@@ -126,7 +126,7 @@ extern "C" void fn_8016A854(Jungle16A *self) {
         case 1:
             m->frame += 1.0f;
             if (m->frame > 25.0f) {
-                float t = lbl_806D8A54 - fn_80186960(lbl_806D8A5C * ((m->frame - 25.0f) / lbl_806D8A60));
+                float t = lbl_806D8A54 - LUT_CosineDeg(lbl_806D8A5C * ((m->frame - 25.0f) / lbl_806D8A60));
                 m->pos.x = t * (d->end.x - d->start.x) + d->start.x;
                 m->pos.y = t * (d->end.y - d->start.y) + d->start.y;
                 m->pos.z = t * (d->end.z - d->start.z) + d->start.z;
@@ -159,20 +159,20 @@ extern "C" void fn_8016A854(Jungle16A *self) {
 #pragma use_lmw_stmw reset
 
 /*
- * 0x8016AABC..0x8016AB58: deleting destructor of a course object (vtable
- * Jungle16A_vtable_80491054, base vtable lbl_80490FE0).
+ * 0x8016AABC..0x8016AB58: deleting destructor of a course object (__vt__9clCGameKP
+ * __vt__11clDKOstrich, base __vt__9clCGameKP __vt__16clMapEffectParts).
  */
 
 struct CourseObj8016AABC {
-    void *vtable;
+    void *__vt__9clCGameKP;
     void *model;
     void *anim;
     void *buffer;
 };
 
 extern "C" {
-extern char Jungle16A_vtable_80491054[];
-extern char lbl_80490FE0[];
+extern char __vt__11clDKOstrich[];
+extern char __vt__16clMapEffectParts[];
 extern void Object_DtorWithGXSync(void *, int);
 extern void fn_80123B48(void *, int);
 extern void MemoryManager_Free(void *);
@@ -180,15 +180,15 @@ extern void MemoryManager_TimedFree(void *);
 
 #pragma exceptions on
 
-CourseObj8016AABC *fn_8016AABC(CourseObj8016AABC *self, short flag) {
+CourseObj8016AABC *__dt__11clDKOstrichFv(CourseObj8016AABC *self, short flag) {
     if (self) {
-        self->vtable = Jungle16A_vtable_80491054;
+        self->__vt__9clCGameKP = __vt__11clDKOstrich;
         Object_DtorWithGXSync(self->model, 1);
         fn_80123B48(self->anim, 1);
         MemoryManager_Free(self->buffer);
         DebugPrintf(lbl_8036CF24);
         if (self) {
-            self->vtable = lbl_80490FE0;
+            self->__vt__9clCGameKP = __vt__16clMapEffectParts;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);

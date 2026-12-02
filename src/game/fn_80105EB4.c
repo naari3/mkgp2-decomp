@@ -4,9 +4,9 @@
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int flag, float a, float b, float c);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -43,11 +43,11 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 
@@ -56,7 +56,7 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void fn_80105CC4(ItemObject *self, ThrownItemWork *w, int type, float yaw);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_Cluster16_Update(unsigned char *e);
-extern int Item_AdvanceFallingDrop(ItemObject *self, int *landed, float *gy, float k);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float *gy);
 
 extern int g_ccClass;
 
@@ -82,7 +82,7 @@ void fn_80105EB4(ItemObject *self, ThrownItemWork *w)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(self, 1, 4.0f, 0.0f, 0.7f);
+            GabyouItem_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -94,7 +94,7 @@ void fn_80105EB4(ItemObject *self, ThrownItemWork *w)
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 w->applyTransform = 0;
-                Item_InitLaunchFromKart(self, &w->anchor, 10.0f, 0.0f);
+                Item_InitLaunchFromKart(10.0f, 0.0f, self, &w->anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
@@ -224,7 +224,7 @@ void fn_80105EB4(ItemObject *self, ThrownItemWork *w)
         }
         if (self->subStep == 1) {
             if (Item_CheckWallCollision(self, &n, 0)) {
-                Item_BounceOffWall(self, n, 0, 0, 1.0f, 0.0f);
+                Item_BounceOffWall(1.0f, 0.0f, self, n, 0, 0);
                 self->rotation.y = Vec3_ToYaw(&n);
                 if (w->bounces != 0) {
                     w->bounces--;
@@ -251,7 +251,7 @@ void fn_80105EB4(ItemObject *self, ThrownItemWork *w)
                 }
             }
             self->position.y -= self->velocity.y;
-            if (Item_AdvanceFallingDrop(self, &landed, &gy, 0.6f)) {
+            if (Item_AdvanceFallingDrop(self, 0.6f, &landed, &gy)) {
                 self->position.y += self->velocity.y;
                 self->position.y += gy - w->u18.groundY;
                 w->u18.groundY = gy;

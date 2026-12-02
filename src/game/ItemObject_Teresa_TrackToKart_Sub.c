@@ -28,7 +28,7 @@ extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
-extern void Vec3_Scale(Vec *out, const Vec *in, float s);
+extern void Vec3_Scale(float s, Vec *out, const Vec *in);
 extern void Vec3_Add_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
 extern float AngleStepTowards_Shortest(float current, float target, float step);
@@ -151,7 +151,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
             Vec3_Copy(&self->position, &target);
         } else {
             Vec3_Subtract_DestFirst(&diff, &target, &self->position);
-            Vec3_Scale(&diff, &diff, sub->u14.groundY);
+            Vec3_Scale(sub->u14.groundY, &diff, &diff);
             Vec3_Add_DestFirst(&self->position, &self->position, &diff);
         }
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_HorizontalYawTo(&self->position, &trans), 0.785398f);

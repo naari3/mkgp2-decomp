@@ -9,12 +9,12 @@ index 5e86ea5..0acee18 100644
 +ClSoundVec lbl_80495F20 = {0.0f, 0.0f, 0.0f};
 +ClSoundVec lbl_80495F2C = {0.0f, 0.0f, 0.0f};
 +struct { ClSoundVec pos; float w; } lbl_80495F38 = {{0.0f, 0.0f, 0.0f}, 0.0f};
- int fn_80192F04(unsigned int id, const ClSoundVec* position, unsigned char* volume, unsigned char* pan, unsigned char* surround) {
+ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned char* volume, unsigned char* pan, unsigned char* surround) {
 -    ClSoundListener* listener = &lbl_80495F20;
      ClSoundVec delta;
      float near_distance, far_distance, distance;
      if (!ClSound_Initialized) return 0;
-@@ -9,7 +13,7 @@ int fn_80192F04(unsigned int id, const ClSoundVec* position, unsigned char* volu
+@@ -9,7 +13,7 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned char* volu
      if (id >= 490) return 0;
      near_distance = lbl_80379554[id].near_distance;
      far_distance = lbl_80379554[id].far_distance;
@@ -23,7 +23,7 @@ index 5e86ea5..0acee18 100644
      distance = Vec3_Magnitude(&delta);
      if (distance >= far_distance) {
          if (volume) *volume = 0;
-@@ -21,13 +25,13 @@ int fn_80192F04(unsigned int id, const ClSoundVec* position, unsigned char* volu
+@@ -21,13 +25,13 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned char* volu
              else *volume = (int)(lbl_806D9514 - lbl_806D9514 * ((distance-near_distance)/(far_distance-near_distance)));
          }
          if (pan) {

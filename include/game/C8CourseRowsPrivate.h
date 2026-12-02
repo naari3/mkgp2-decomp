@@ -14,7 +14,7 @@ unsigned char Sprite_AdvanceAnim(AnimSprite *, float);
 void Sprite_SetupAnim(AnimSprite *, int, int, int);
 void Sprite_SetAnimParam(AnimSprite *, short, short);
 void fn_801A0550(AnimSprite *);
-void fn_8019FF6C(AnimSprite *, int);
+void SpriteAnim_SetFlag(AnimSprite *, int);
 }
 inline void SetRowScale(AnimSprite *p, float scale) {
     RowSpriteView *v = (RowSpriteView *)p;
