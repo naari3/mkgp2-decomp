@@ -3,6 +3,8 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include "game/types/size_t.h"
+#include "game/ItemModelTables.h"
+#include "game/types/clNormal3D.h"
 class InputPlayer {
 public:
     virtual void v8();
@@ -455,7 +457,6 @@ typedef struct NameEntry {
 
 extern "C" {
 extern char DbgMenu_rodata_8032CB38[];
-extern void *g_itemDescriptorTable[];
 extern DbgModel *lbl_806D10D0;
 extern DbgModel *lbl_806D10AC;
 extern char lbl_806D58F8[8];
@@ -543,11 +544,6 @@ class MenuScene3D {
     char opaque[0x3084];
 public:
     MenuScene3D(char *);
-};
-class MenuNormalModel {
-    char opaque[0x5C];
-public:
-    MenuNormalModel(char *, int);
 };
 class MenuAnimSprite {
     char opaque[0x30];
@@ -744,7 +740,7 @@ public:
 public:
     clHidaka_test07() {
         clHidaka_test07 *p = this;
-        p->obj = new MenuNormalModel(DbgScene08_AtrTest_Ctor_rodata_8032D098, 1);
+        p->obj = new clNormal3D(DbgScene08_AtrTest_Ctor_rodata_8032D098, 1);
     }
 };
 
@@ -1509,7 +1505,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(TplScene *self)
         self->dist = 100.0f;
         OrbitOffset(&self->target, self, self->dist);
         Vec3_Add_DestFirst(&self->target, &self->pos, &self->target);
-        self->obj = new MenuNormalModel((char *)g_itemDescriptorTable[0x46], 1);
+        self->obj = new clNormal3D(g_itemDescriptorTable[14].model, 1);
         self->mode = 0;
         Vec3_Copy(&self->c, &self->target);
         Vec3_Copy(&self->a, &self->pos);

@@ -10345,7 +10345,7 @@
     "__vt__14PrizeTestScene": "PrizeTestScene_vtable_8041CA34",
     "__vt__13ItemTestScene": "ItemTestScene_vtable_8041CA14",
     "__vt__14RaceStartScene": "RaceStartScene_vtable_8041C9F4",
-    "__ct__15MenuNormalModelFPci": "clNormal3D_Construct",
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct",
     "__ct__14MenuAnimSpriteFiii": "Sprite_InitWithAnim",
     "__ct__13MenuRaceStartFi": "fn_8020B234",
     "__ct__13MenuItemModelFPvi": "fn_8013D800",
