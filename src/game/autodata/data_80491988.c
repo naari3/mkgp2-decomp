@@ -60,25 +60,25 @@ extern char lbl_80377F98[];
 extern char data_80491988_data_806CFBA8[];
 extern char data_80491988_data_806CFBB0[];
 extern char data_80491988_data_806CFBB8[];
-extern char data_80491988_data_806CFBC0[];
+extern char __RTTI__14clMRLightHouse[];
 extern char data_80491988_data_806CFBC8[];
-extern char data_80491988_data_806CFBD0[];
+extern char __RTTI__12clMRPukupuku[];
 extern char data_80491988_data_806CFBE8[];
-extern char data_80491988_data_806CFBF0[];
+extern char __RTTI__12clPacnflower[];
 extern char data_80491988_data_806CFBF8[];
-extern char data_80491988_data_806CFC00[];
+extern char __RTTI__9clPCFruit[];
 extern char data_80491988_data_806CFC08[];
-extern char data_80491988_data_806CFC10[];
+extern char __RTTI__9clPCGrass[];
 extern char data_80491988_data_806CFC1C[];
-extern char data_80491988_data_806CFC24[];
+extern char __RTTI__10clRBBubble[];
 extern char data_80491988_data_806CFC30[];
-extern char data_80491988_data_806CFC38[];
+extern char __RTTI__13clRBSatellite[];
 extern char data_80491988_data_806CFC48[];
-extern char data_80491988_data_806CFC50[];
+extern char __RTTI__16clRBShootingStar[];
 extern char data_80491988_data_806CFC64[];
-extern char data_80491988_data_806CFC6C[];
+extern char __RTTI__8clRipple[];
 extern char data_80491988_data_806CFC90[];
-extern char data_80491988_data_806CFC98[];
+extern char __RTTI__5clSea[];
 
 /* layout as declared in src/game/NokoNoko_Init.c */
 #include "game/types/SpawnRow.h"

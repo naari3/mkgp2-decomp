@@ -63,8 +63,8 @@ extern char lbl_806D76D0[7];
 extern char lbl_806D76D8[5];
 extern const float lbl_806D76E0;
 extern const float lbl_806D76E4;
-extern char KartPreview_data_8048EAD8[];
-extern char clCSModelInterface_vtable_8048EAE8[];
+extern char __vt__13clCSKartModel[];
+extern char __vt__18clCSModelInterface[];
 
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
@@ -286,7 +286,7 @@ void fn_8013CA70(KartPreview *p) {
 KartPreview *__dt__13clCSKartModelFv(KartPreview *p, short flag) {
     int i;
     if (p) {
-        p->vtbl = KartPreview_data_8048EAD8;
+        p->vtbl = __vt__13clCSKartModel;
         if (p->kart) {
             Object_DtorWithGXSync(p->kart, 1);
         }
@@ -310,7 +310,7 @@ KartPreview *__dt__13clCSKartModelFv(KartPreview *p, short flag) {
         fn_8013BCA0();
         fn_8013C3C0();
         if (p) {
-            p->vtbl = clCSModelInterface_vtable_8048EAE8;
+            p->vtbl = __vt__18clCSModelInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(p);
@@ -445,8 +445,8 @@ KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag) {
     int i;
 
     str = &KartPreview_rodata_803600E0;
-    p->vtbl = clCSModelInterface_vtable_8048EAE8;
-    p->vtbl = KartPreview_data_8048EAD8;
+    p->vtbl = __vt__18clCSModelInterface;
+    p->vtbl = __vt__13clCSKartModel;
     fn_8013BD7C();
     fn_8013C428();
     p->view_x = lbl_806D76E0;

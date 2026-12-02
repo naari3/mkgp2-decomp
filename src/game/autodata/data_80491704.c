@@ -31,7 +31,7 @@ extern char data_80491704_data_806CFB58[];
 extern char data_80491704_data_806CFB60[];
 extern char data_80491704_data_806CFB68[];
 extern char data_80491704_data_806CFB88[];
-extern char data_80491704_data_806CFB90[];
+extern char __RTTI__10clMiyazaki[];
 extern char lbl_806D8ED0[];
 extern char lbl_806D8ED8[];
 extern char lbl_806D8EE0[];

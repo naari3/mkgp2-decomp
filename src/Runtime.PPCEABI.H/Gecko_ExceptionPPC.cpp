@@ -658,7 +658,7 @@ extern void __unexpected(CatchInfo* catchinfo)
 	try {
 		unexpected();
 	} catch (...) {
-		if (ExPPC_IsInSpecification((char*)((CatchInfo*)&__exception_magic)->typeinfo, unexp)) {
+		if (ExPPC_IsInSpecification((char*)((CatchInfo*)&__exception_magic)->__RTTI__12clGameSingle, unexp)) {
 			throw;
 		}
 		if (ExPPC_IsInSpecification("!bad_exception!!", unexp)) {
@@ -783,7 +783,7 @@ static void ExPPC_HandleUnexpected(ThrowContext* context, MWExceptionInfo* info,
 
 	catchinfo           = (CatchInfo*)(context->FP + unexp->cinfo_ref);
 	catchinfo->location = context->location;
-	catchinfo->typeinfo = context->throwtype;
+	catchinfo->__RTTI__12clGameSingle = context->throwtype;
 	catchinfo->dtor     = context->dtor;
 	catchinfo->stacktop = unexp;
 
@@ -843,7 +843,7 @@ static void ExPPC_ThrowHandler(ThrowContext* context)
 		}
 
 		catchinfo          = (CatchInfo*)(iter.current_FP + ((ex_activecatchblock*)iter.info.action_pointer)->cinfo_ref);
-		context->throwtype = (char*)catchinfo->typeinfo;
+		context->throwtype = (char*)catchinfo->__RTTI__12clGameSingle;
 		context->location  = catchinfo->location;
 		context->dtor      = 0;
 		context->catchinfo = catchinfo;
@@ -901,7 +901,7 @@ static void ExPPC_ThrowHandler(ThrowContext* context)
 
 		catchinfo           = (CatchInfo*)(context->FP + catchblock_32->cinfo_ref);
 		catchinfo->location = context->location;
-		catchinfo->typeinfo = context->throwtype;
+		catchinfo->__RTTI__12clGameSingle = context->throwtype;
 		catchinfo->dtor     = context->dtor;
 
 		if (*context->throwtype == '*') {
@@ -920,7 +920,7 @@ static void ExPPC_ThrowHandler(ThrowContext* context)
 
 		catchinfo           = (CatchInfo*)(context->FP + catchblock->cinfo_ref);
 		catchinfo->location = context->location;
-		catchinfo->typeinfo = context->throwtype;
+		catchinfo->__RTTI__12clGameSingle = context->throwtype;
 		catchinfo->dtor     = context->dtor;
 
 		if (*context->throwtype == '*') {

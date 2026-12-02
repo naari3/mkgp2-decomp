@@ -1435,8 +1435,8 @@ index 3c7320d..b9212e4 100644
      "__ct__10RaceDriverFv": "KartDriver_New_Empty",
      "__ct__11RaceTornadoFiP10RaceDriveriifff": "TornadoEffect_Ctor",
      "__ct__16RaceInputManagerFv": "InputManager_Init",
--    "__vt__10RaceSceneC": "RaceSceneC_vtable_80490010"
-+    "__vt__10RaceSceneC": "RaceSceneC_vtable_80490010",
+-    "__vt__10RaceSceneC": "__vt__15clCSPartsSales2"
++    "__vt__10RaceSceneC": "__vt__15clCSPartsSales2",
 +    "__ct__7PairObjFPCci": "fn_8013D800"
    },
    "src/game/RaceHud_80147470.cpp": {

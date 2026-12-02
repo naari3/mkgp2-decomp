@@ -242,8 +242,8 @@
 /* 000002DC 0000031C  93 C1 00 08 */	stw r30, 0x8(r1)
 /* 000002E0 00000320  7C 7E 1B 79 */	mr. r30, r3
 /* 000002E4 00000324  41 82 00 50 */	beq .L_00000334
-/* 000002E8 00000328  3C 60 00 00 */	lis r3, PreviewModel_data_8048EB04@ha
-/* 000002EC 0000032C  38 03 00 00 */	addi r0, r3, PreviewModel_data_8048EB04@l
+/* 000002E8 00000328  3C 60 00 00 */	lis r3, __vt__9clCSModel@ha
+/* 000002EC 0000032C  38 03 00 00 */	addi r0, r3, __vt__9clCSModel@l
 /* 000002F0 00000330  90 1E 00 00 */	stw r0, 0x0(r30)
 /* 000002F4 00000334  80 7E 00 04 */	lwz r3, 0x4(r30)
 /* 000002F8 00000338  28 03 00 00 */	cmplwi r3, 0x0
@@ -255,8 +255,8 @@
 /* 0000030C 0000034C  48 00 00 01 */	bl fn_8013C3C0
 /* 00000310 00000350  28 1E 00 00 */	cmplwi r30, 0x0
 /* 00000314 00000354  41 82 00 10 */	beq .L_00000324
-/* 00000318 00000358  3C 60 00 00 */	lis r3, clCSModelInterface_vtable_8048EAE8@ha
-/* 0000031C 0000035C  38 03 00 00 */	addi r0, r3, clCSModelInterface_vtable_8048EAE8@l
+/* 00000318 00000358  3C 60 00 00 */	lis r3, __vt__18clCSModelInterface@ha
+/* 0000031C 0000035C  38 03 00 00 */	addi r0, r3, __vt__18clCSModelInterface@l
 /* 00000320 00000360  90 1E 00 00 */	stw r0, 0x0(r30)
 .L_00000324:
 /* 00000324 00000364  7F E0 07 35 */	extsh. r0, r31
@@ -277,17 +277,17 @@
 .fn fn_8013D800, global
 /* 00000350 00000390  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 00000354 00000394  7C 08 02 A6 */	mflr r0
-/* 00000358 00000398  3C E0 00 00 */	lis r7, clCSModelInterface_vtable_8048EAE8@ha
-/* 0000035C 0000039C  3C C0 00 00 */	lis r6, PreviewModel_data_8048EB04@ha
+/* 00000358 00000398  3C E0 00 00 */	lis r7, __vt__18clCSModelInterface@ha
+/* 0000035C 0000039C  3C C0 00 00 */	lis r6, __vt__9clCSModel@ha
 /* 00000360 000003A0  90 01 00 24 */	stw r0, 0x24(r1)
-/* 00000364 000003A4  38 06 00 00 */	addi r0, r6, PreviewModel_data_8048EB04@l
+/* 00000364 000003A4  38 06 00 00 */	addi r0, r6, __vt__9clCSModel@l
 /* 00000368 000003A8  93 E1 00 1C */	stw r31, 0x1c(r1)
 /* 0000036C 000003AC  7C BF 2B 78 */	mr r31, r5
 /* 00000370 000003B0  93 C1 00 18 */	stw r30, 0x18(r1)
 /* 00000374 000003B4  7C 9E 23 78 */	mr r30, r4
 /* 00000378 000003B8  93 A1 00 14 */	stw r29, 0x14(r1)
 /* 0000037C 000003BC  7C 7D 1B 78 */	mr r29, r3
-/* 00000380 000003C0  38 67 00 00 */	addi r3, r7, clCSModelInterface_vtable_8048EAE8@l
+/* 00000380 000003C0  38 67 00 00 */	addi r3, r7, __vt__18clCSModelInterface@l
 /* 00000384 000003C4  93 81 00 10 */	stw r28, 0x10(r1)
 /* 00000388 000003C8  90 7D 00 00 */	stw r3, 0x0(r29)
 /* 0000038C 000003CC  90 1D 00 00 */	stw r0, 0x0(r29)
@@ -575,9 +575,9 @@
 /* 00000738 00000778  93 E1 00 0C */	stw r31, 0xc(r1)
 /* 0000073C 0000077C  7C 7F 1B 79 */	mr. r31, r3
 /* 00000740 00000780  41 82 00 1C */	beq .L_0000075C
-/* 00000744 00000784  3C A0 00 00 */	lis r5, clCSModelInterface_vtable_8048EAE8@ha
+/* 00000744 00000784  3C A0 00 00 */	lis r5, __vt__18clCSModelInterface@ha
 /* 00000748 00000788  7C 80 07 35 */	extsh. r0, r4
-/* 0000074C 0000078C  38 05 00 00 */	addi r0, r5, clCSModelInterface_vtable_8048EAE8@l
+/* 0000074C 0000078C  38 05 00 00 */	addi r0, r5, __vt__18clCSModelInterface@l
 /* 00000750 00000790  90 1F 00 00 */	stw r0, 0x0(r31)
 /* 00000754 00000794  40 81 00 08 */	ble .L_0000075C
 /* 00000758 00000798  48 00 00 01 */	bl MemoryManager_TimedFree

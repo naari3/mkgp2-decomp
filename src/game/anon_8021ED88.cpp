@@ -1,7 +1,7 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 /*
- * 0x8021ED88..0x8021F088: clCSSceneChangeSingle (vtable clCSSceneChangeSingle_vtable_804EDE1C, base
+ * 0x8021ED88..0x8021F088: clCSSceneChangeSingle (vtable __vt__21clCSSceneChangeSingle, base
  * clSceneInterface lbl_803FE0C8). Shows one FlowPanel message, then drops
  * the local PCB role back to 0.
  */

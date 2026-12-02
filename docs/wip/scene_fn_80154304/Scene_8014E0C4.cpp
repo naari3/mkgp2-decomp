@@ -381,7 +381,7 @@ extern unsigned int lbl_806D807C;
 extern unsigned int lbl_806D8080;
 extern unsigned int dtor_800869D0[];
 extern unsigned int fn_80149214[];
-extern unsigned int DemoScene1C0_vtable_8048FED8[];
+extern unsigned int __vt__14clCSPartsSales[];
 extern unsigned int lbl_8048FF80[];
 extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
 extern void HSD_StateInvalidate(int mask);
@@ -429,11 +429,11 @@ extern unsigned int g_currentSceneState;
 extern struct TitleDB *lbl_806D10A0;
 extern unsigned int lbl_806D12E1;
 extern unsigned int jumptable_8048FDCC[];
-extern unsigned int EntryScene_vtable_8048FE14[];
-extern unsigned int CourseDemoScene_vtable_8048FE3C[];
-extern unsigned int StatusNoticeScene_vtable_8048FE64[];
-extern unsigned int StatusLogoScene_vtable_8048FE8C[];
-extern unsigned int AttractScene_vtable_8048FF64[];
+extern unsigned int __vt__14clCSPartsTitle[];
+extern unsigned int __vt__16clCSPartsRanking[];
+extern unsigned int __vt__14clCSPartsNamco[];
+extern unsigned int __vt__17clCSPartsNintendo[];
+extern unsigned int __vt__15clCSPartsNamcam[];
 extern void dtor_80080330();
 unsigned char Sprite_AdvanceAnim(void *s, float dt);
 extern const float lbl_806D8060;
@@ -458,7 +458,7 @@ extern void dtor_8007D0D4();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
 extern const char *Scene_8014E0C4_data_8048FD50[];
 void Sprite_Destroy(void *s, int flag);
-extern unsigned int NamCamPanelC_vtable_8048FFC0[];
+extern unsigned int __vt__16clCSPartsNamcam2[];
 void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
 extern unsigned int lbl_806D80A8;
 extern unsigned int lbl_806D80AC;
@@ -488,7 +488,7 @@ extern unsigned int lbl_806D80F0;
 extern unsigned int lbl_806D80F4;
 extern unsigned int lbl_806D80F8;
 void __destroy_new_array(void *p, void *dtor);
-extern unsigned int TextPanelC_vtable_8048FFE8[];
+extern unsigned int __vt__14clCSPartsRogo2[];
 void fn_8011FAB8(void);
 void fn_801F8A34(void *a, void *b, int c);
 void *fn_801F8E58(void);
@@ -526,7 +526,7 @@ void fn_8013DB9C(void);
 unsigned char fn_8019083C(int slot);
 void fn_801909A4(int slot);
 extern struct VObj *lbl_806D10AC;
-extern unsigned int RaceSceneC_vtable_80490010[];
+extern unsigned int __vt__15clCSPartsSales2[];
 void CObj_DebugVizPathFlush(void *c);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
@@ -764,11 +764,11 @@ void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
 void fn_8014017C(void *p);
 void __dt__18clItemBoxResponderFv(void *p, int flag);
-extern unsigned int DemoKart_vtable_8048FF20[];
+extern unsigned int __vt__13clCSPartsKart[];
 void fn_8013A6F8(void);
 void fn_80173CC4(void *o, int flag);
 extern VObj *lbl_806D10D0;
-extern unsigned int DemoScene_vtable_8048FF3C[];
+extern unsigned int __vt__16clCSPartsExplain[];
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
 void fn_8013A534(void);
@@ -1353,7 +1353,7 @@ extern const char lbl_806D8048[];
 extern const char lbl_806D8050[];
 extern const char lbl_806D8058[];
 extern char Scene_8014E0C4_data_806CF830[];
-extern char Scene_8014E0C4_data_806CF838[];
+extern char __RTTI__16clCSSceneAttract[];
 
 #pragma push
 #pragma force_active on
@@ -1528,7 +1528,7 @@ const char *Scene_8014E0C4_data_8048FD50[15] = {
 
 unsigned int sdata_806CF750_data_8048FD8C[3] = { (unsigned int)Scene_8014E0C4_data_806CF830, 0, 0 };
 
-void *Scene_8014E0C4_data_8048FD98[6] = { (void *)Scene_8014E0C4_data_806CF838, 0, (void *)&__dt__16clCSSceneAttractFv, (void *)&fn_8014F5A8, (void *)&fn_8014E804, (void *)&fn_8014E618 };
+void *__vt__16clCSSceneAttract[6] = { (void *)__RTTI__16clCSSceneAttract, 0, (void *)&__dt__16clCSSceneAttractFv, (void *)&fn_8014F5A8, (void *)&fn_8014E804, (void *)&fn_8014E618 };
 #pragma pop
 
 /* ---- formerly SceneFactory_8014D540.cpp ---- */
@@ -1605,8 +1605,8 @@ extern void fn_80173DB4();
 extern void fn_801F7D50();
 extern unsigned int g_kartStartSlot;
 extern const float lbl_806D8068;
-extern unsigned int DemoKart_vtable_8048FF20[];
-extern unsigned int DemoScene_vtable_8048FF3C[];
+extern unsigned int __vt__13clCSPartsKart[];
+extern unsigned int __vt__16clCSPartsExplain[];
 void *fn_8014D848(void);
 asm void __ct__16clCSPartsExplainFv(void *p);
 
@@ -1803,9 +1803,9 @@ extern "C" asm void __ct__16clCSPartsExplainFv(void *p) { /* 0x8014D88C size:0x4
     stwu r1, -0x50(r1)
     mflr r0
     lis r5, lbl_8048FF80@ha
-    lis r4, DemoScene_vtable_8048FF3C@ha
+    lis r4, __vt__16clCSPartsExplain@ha
     stw r0, 0x54(r1)
-    addi r0, r4, DemoScene_vtable_8048FF3C@l
+    addi r0, r4, __vt__16clCSPartsExplain@l
     lis r6, Scene_8014E0C4_rodata_80363D30@ha
     stmw r24, 0x30(r1)
     mr r27, r3
@@ -1862,9 +1862,9 @@ extern "C" asm void __ct__16clCSPartsExplainFv(void *p) { /* 0x8014D88C size:0x4
     lwz r26, 0x0(r30)
     addi r4, r25, 0x44
     bl clItemBoxResponder_Ctor
-    lis r4, DemoKart_vtable_8048FF20@ha
+    lis r4, __vt__13clCSPartsKart@ha
     addi r3, r25, 0x14
-    addi r0, r4, DemoKart_vtable_8048FF20@l
+    addi r0, r4, __vt__13clCSPartsKart@l
     stw r0, 0x0(r25)
     bl PSMTXIdentity
     lfs f0, lbl_806D8064(r2)
@@ -2382,9 +2382,9 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     stwu r1, -0x30(r1)
     mflr r0
     lis r6, lbl_8048FF80@ha
-    lis r5, DemoScene1C0_vtable_8048FED8@ha
+    lis r5, __vt__14clCSPartsSales@ha
     stw r0, 0x34(r1)
-    addi r0, r5, DemoScene1C0_vtable_8048FED8@l
+    addi r0, r5, __vt__14clCSPartsSales@l
     lis r7, Scene_8014E0C4_rodata_80363D30@ha
     stmw r24, 0x10(r1)
     mr r30, r3
@@ -2905,10 +2905,10 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     mr. r29, r3
     beq fn_8014E804_L_8014EAC0
     lis r4, lbl_8048FF80@ha
-    lis r3, StatusLogoScene_vtable_8048FE8C@ha
+    lis r3, __vt__17clCSPartsNintendo@ha
     addi r0, r4, lbl_8048FF80@l
     stw r0, 0x0(r29)
-    addi r0, r3, StatusLogoScene_vtable_8048FE8C@l
+    addi r0, r3, __vt__17clCSPartsNintendo@l
     addi r3, r29, 0x34
     stw r0, 0x0(r29)
     bl fn_801F6804
@@ -2954,10 +2954,10 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     mr. r29, r3
     beq fn_8014E804_L_8014EB4C
     lis r4, lbl_8048FF80@ha
-    lis r3, StatusNoticeScene_vtable_8048FE64@ha
+    lis r3, __vt__14clCSPartsNamco@ha
     addi r0, r4, lbl_8048FF80@l
     stw r0, 0x0(r29)
-    addi r0, r3, StatusNoticeScene_vtable_8048FE64@l
+    addi r0, r3, __vt__14clCSPartsNamco@l
     addi r3, r29, 0x34
     stw r0, 0x0(r29)
     bl fn_801F6804
@@ -3030,11 +3030,11 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     mr. r29, r3
     beq fn_8014E804_L_8014EC34
     lis r4, lbl_8048FF80@ha
-    lis r3, CourseDemoScene_vtable_8048FE3C@ha
+    lis r3, __vt__16clCSPartsRanking@ha
     addi r0, r4, lbl_8048FF80@l
     lfs f0, lbl_806D8064(r2)
     stw r0, 0x0(r29)
-    addi r3, r3, CourseDemoScene_vtable_8048FE3C@l
+    addi r3, r3, __vt__16clCSPartsRanking@l
     li r0, 0x0
     stw r3, 0x0(r29)
     stw r0, 0x4(r29)
@@ -3065,10 +3065,10 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     mr. r30, r3
     beq fn_8014E804_L_8014ED58
     lis r4, lbl_8048FF80@ha
-    lis r3, EntryScene_vtable_8048FE14@ha
+    lis r3, __vt__14clCSPartsTitle@ha
     addi r0, r4, lbl_8048FF80@l
     stw r0, 0x0(r30)
-    addi r0, r3, EntryScene_vtable_8048FE14@l
+    addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
     bl fn_80169E20
     stw r3, 0x4(r30)
@@ -3142,10 +3142,10 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     mr. r30, r3
     beq fn_8014E804_L_8014EE70
     lis r4, lbl_8048FF80@ha
-    lis r3, EntryScene_vtable_8048FE14@ha
+    lis r3, __vt__14clCSPartsTitle@ha
     addi r0, r4, lbl_8048FF80@l
     stw r0, 0x0(r30)
-    addi r0, r3, EntryScene_vtable_8048FE14@l
+    addi r0, r3, __vt__14clCSPartsTitle@l
     stw r0, 0x0(r30)
     bl fn_80169E20
     stw r3, 0x4(r30)
@@ -3209,11 +3209,11 @@ extern "C" asm void fn_8014E804(void) { /* 0x8014E804 size:0x960 */
     mr. r30, r3
     beq fn_8014E804_L_8014EF7C
     lis r4, lbl_8048FF80@ha
-    lis r3, AttractScene_vtable_8048FF64@ha
+    lis r3, __vt__15clCSPartsNamcam@ha
     addi r0, r4, lbl_8048FF80@l
     lfs f0, lbl_806D8064(r2)
     stw r0, 0x0(r30)
-    addi r3, r3, AttractScene_vtable_8048FF64@l
+    addi r3, r3, __vt__15clCSPartsNamcam@l
     li r0, 0x0
     stw r3, 0x0(r30)
     stw r0, 0x4(r30)
@@ -3445,7 +3445,7 @@ extern "C" void fn_8014F164(CreditPanel *self) {
 
 extern "C" DemoPanel *__dt__16clCSSceneAttractFv(DemoPanel *self, short flag) {
     if (self != 0) {
-        self->vt = Scene_8014E0C4_data_8048FD98;
+        self->vt = __vt__16clCSSceneAttract;
         fn_80120A08(0x1553);
         fn_80120A08(0x1554);
         if (self->f8 != 0) {
@@ -3579,7 +3579,7 @@ extern "C" unsigned char fn_8014F6E0(StateObj *o) {
 extern "C" CamPanel *__dt__16clCSPartsNamcam2Fv(CamPanel *self, short flag) {
     if (self != 0) {
         NamCamObj *cam;
-        self->vt = NamCamPanelC_vtable_8048FFC0;
+        self->vt = __vt__16clCSPartsNamcam2;
         if (self->cam != 0) {
             cam = self->cam;
             if (GetVBlankFlag() && cam->active) {
@@ -3817,7 +3817,7 @@ extern "C" unsigned char fn_8014FE08(unsigned char *o) {
 
 extern "C" Base *__dt__14clCSPartsRogo2Fv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = TextPanelC_vtable_8048FFE8;
+        self->vt = __vt__14clCSPartsRogo2;
         if (((void **)self)[2] != 0) {
             Sprite_Destroy(((void **)self)[2], 1);
         }
@@ -3900,9 +3900,9 @@ extern "C" asm void __ct__14clCSPartsRogo2Fii(void) { /* 0x801500F4 size:0x1B8 *
     stwu r1, -0x30(r1)
     mflr r0
     lis r7, lbl_8048FF80@ha
-    lis r6, TextPanelC_vtable_8048FFE8@ha
+    lis r6, __vt__14clCSPartsRogo2@ha
     stw r0, 0x34(r1)
-    addi r0, r6, TextPanelC_vtable_8048FFE8@l
+    addi r0, r6, __vt__14clCSPartsRogo2@l
     lis r8, Scene_8014E0C4_rodata_80363D30@ha
     stmw r26, 0x18(r1)
     mr r29, r3
@@ -4504,7 +4504,7 @@ static inline void ObjUnref(HsdObj *o) {
 extern "C" RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag) {
     if (self != 0) {
         int i;
-        self->vt = RaceSceneC_vtable_80490010;
+        self->vt = __vt__15clCSPartsSales2;
         if (self->obj574 != 0) {
             delete self->obj574;
         }
@@ -5299,7 +5299,7 @@ extern "C" void fn_80152930(VObj *p) {
 
 extern "C" Base *__dt__14clCSPartsTitleFv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = EntryScene_vtable_8048FE14;
+        self->vt = __vt__14clCSPartsTitle;
         if (((void **)self)[9] != 0) {
             Sprite_Destroy(((void **)self)[9], 1);
         }
@@ -5350,7 +5350,7 @@ extern "C" void fn_80152B2C(VObj *p) {
 
 extern "C" Base *__dt__16clCSPartsRankingFv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = CourseDemoScene_vtable_8048FE3C;
+        self->vt = __vt__16clCSPartsRanking;
         delete lbl_806D10AC;
         lbl_806D10AC = 0;
         fn_80121210();
@@ -5555,7 +5555,7 @@ extern "C" void fn_80153594(VObj *p) {
 
 extern "C" PalObj *__dt__14clCSPartsNamcoFv(PalObj *self, short flag) {
     if (self != 0) {
-        self->vt = StatusNoticeScene_vtable_8048FE64;
+        self->vt = __vt__14clCSPartsNamco;
         if (self->pal != 0) {
             TEXReleasePalette(&self->pal);
         }
@@ -5652,7 +5652,7 @@ extern "C" void fn_80153A3C(VObj *p) {
 
 extern "C" PalObj *__dt__17clCSPartsNintendoFv(PalObj *self, short flag) {
     if (self != 0) {
-        self->vt = StatusLogoScene_vtable_8048FE8C;
+        self->vt = __vt__17clCSPartsNintendo;
         if (self->pal != 0) {
             TEXReleasePalette(&self->pal);
         }
@@ -5749,7 +5749,7 @@ extern "C" void fn_80153ED0(VObj *p) {
 extern "C" CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag) {
     if (self != 0) {
         int i;
-        self->vt = DemoScene1C0_vtable_8048FED8;
+        self->vt = __vt__14clCSPartsSales;
         SetCourseScene3D(0);
         if (fn_8019083C(0)) {
             fn_801909A4(0);
@@ -6394,7 +6394,7 @@ extern "C" void fn_801553AC(CourseScene *self) {
 
 extern "C" Base *__dt__13clCSPartsKartFv(Base *self, short flag) {
     if (self != 0) {
-        self->vt = DemoKart_vtable_8048FF20;
+        self->vt = __vt__13clCSPartsKart;
         VisualEffectHolder_Dtor(((void **)self)[4], 1);
         KartDriver_Dtor(((void **)self)[3], 1);
         __dt__18clItemBoxResponderFv(self, 0);
@@ -6419,7 +6419,7 @@ extern "C" void fn_8015573C(VObj *p) {
 extern "C" CoursePanel *__dt__16clCSPartsExplainFv(CoursePanel *self, short flag) {
     if (self != 0) {
         int i;
-        self->vt = DemoScene_vtable_8048FF3C;
+        self->vt = __vt__16clCSPartsExplain;
         SetCourseScene3D(0);
         fn_80173CC4(self->obj48, 1);
         for (i = 0; i < 2; i++) {
@@ -6787,7 +6787,7 @@ extern "C" void fn_80157240(VObj *p) {
 extern "C" CamPanel *__dt__15clCSPartsNamcamFv(CamPanel *self, short flag) {
     if (self != 0) {
         NamCamObj *cam;
-        self->vt = AttractScene_vtable_8048FF64;
+        self->vt = __vt__15clCSPartsNamcam;
         if (self->cam != 0) {
             cam = self->cam;
             if (GetVBlankFlag() && cam->active) {

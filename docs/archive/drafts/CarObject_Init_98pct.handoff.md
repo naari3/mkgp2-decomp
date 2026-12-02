@@ -330,9 +330,9 @@ index b65cbb3..8a5b548 100644
 -    bl clItemBoxResponder_Ctor
 -    addi r3, r31, 0xc
 -    bl WarpZone_VtableTrim
--    lis r4, CarObject_vtable_803F75F8@ha
+-    lis r4, __vt__11clCarObject@ha
 -    li r3, 0x38
--    addi r5, r4, CarObject_vtable_803F75F8@l
+-    addi r5, r4, __vt__11clCarObject@l
 -    addi r4, r2, -0x7A84  /* lbl_806D27DC */
 -    stw r5, 0x0(r31)
 -    addi r0, r5, 0x10
@@ -721,8 +721,8 @@ index b65cbb3..8a5b548 100644
 -    lis r3, CarObjectManager_vtable_803F7690@ha
 -    addi r0, r3, CarObjectManager_vtable_803F7690@l
 -    stw r0, 0x0(r23)
--    lis r3, CarObject_data_803F76A8@ha
--    addi r0, r3, CarObject_data_803F76A8@l
+-    lis r3, __vt__12clCollPlayer@ha
+-    addi r0, r3, __vt__12clCollPlayer@l
 -    stw r23, g_carObjectList(r13)
 -    addi r3, r23, 0x4
 -    stw r0, 0x0(r23)
@@ -859,8 +859,8 @@ index b65cbb3..8a5b548 100644
 +
 +    clItemBoxResponder_Ctor(self, self->responder90);
 +    WarpZone_VtableTrim((char *)self + 0xc);
-+    self->vt0 = CarObject_vtable_803F75F8;
-+    self->vtC = (void *)(CarObject_vtable_803F75F8 + 4);
++    self->vt0 = __vt__11clCarObject;
++    self->vtC = (void *)(__vt__11clCarObject + 4);
 +    self->kartSlot = kartSlot;
 +    self->param14 = a5;
 +    self->param18 = a6;
@@ -1084,7 +1084,7 @@ index b65cbb3..8a5b548 100644
 +            if (mgr != 0) {
 +                mgr->vtable = CarObjectManager_vtable_803F7690;
 +                g_carObjectList = (unsigned int)mgr;
-+                mgr->vtable = CarObject_data_803F76A8;
++                mgr->vtable = __vt__12clCollPlayer;
 +                StlList_InitEmpty(&mgr->list);
 +                mgr->frame = 0;
 +            }

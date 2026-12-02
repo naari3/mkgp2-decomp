@@ -5,7 +5,7 @@
  * static particle effects on marker joints. Every member function is defined
  * inline, so the constructors and the virtual methods are emitted as weak
  * copies after the factory, in the order the compiler first needs them; the
- * vtables, typeinfo and RTTI names fall out in the same order.
+ * vtables, __RTTI__12clGameSingle and RTTI names fall out in the same order.
  * Built with `-sym on` like the original: the inline functions that come
  * from headers (YIState::Update in YIState.h, the course classes' weak
  * members) go to their header's .text after this file's, while the exception

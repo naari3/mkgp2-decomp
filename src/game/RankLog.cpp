@@ -1042,9 +1042,9 @@ void TitleTracker_OnRaceStart_Stub(void) {}
 extern "C" {
 extern char lbl_806CF228[];
 extern char TitleTracker_data_806CF230[];
-extern char WarpZone_data_806CF240[];
+extern char __RTTI__13clHitReaction[];
 extern char lbl_806CF248[];
-extern char data_80411B18_data_806CF250[];
+extern char __RTTI__15clShadowManager[];
 extern char lbl_806D4910[];
 extern char lbl_806D4918[];
 extern char lbl_806D4920[];

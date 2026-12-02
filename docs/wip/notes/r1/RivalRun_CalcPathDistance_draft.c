@@ -1382,7 +1382,7 @@ extern void *lbl_806D10D0;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int RivalRun_vtable_8048E4A0[];
+extern unsigned int __vt__9clCGameRB[];
 
 /* --- function index (1 fns, .text 0x80136BA8..0x80136EA0) ---
  * [  0] 0x80136BA8 size:0x2F8   global RivalRun_Destroy
@@ -1443,7 +1443,7 @@ static inline void RRDestroyRival(RRRival *rival)
 extern "C" void *RivalRun_Destroy(RivalRunState *self, short freeMemory)
 {
     if (self) {
-        self->vtable = RivalRun_vtable_8048E4A0;
+        self->vtable = __vt__9clCGameRB;
         if (g_weatherSystem) {
             fn_8016C634((void *)g_weatherSystem, 1);
             g_weatherSystem = 0;
@@ -1554,7 +1554,7 @@ extern unsigned int lbl_806D73D8;
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern unsigned int lbl_8035C22C[];
 extern unsigned int lbl_8048E144[];
-extern unsigned int RivalRun_vtable_8048E4A0[];
+extern unsigned int __vt__9clCGameRB[];
 
 /* --- native C++ ctor (same shape as ReverseChallenge_Init / JumpDistanceMode_Init) --- */
 #pragma cplusplus on

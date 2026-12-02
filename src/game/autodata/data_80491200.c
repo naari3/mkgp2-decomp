@@ -19,11 +19,11 @@ extern void __dt__11clLensFlareFv();
 extern char lbl_8036DD5C[];
 extern char lbl_8036DD6C[];
 extern char lbl_8036DD7C[];
-extern char data_804911C4_data_806CFAA0[];
+extern char __RTTI__8clKPTrap[];
 extern char data_804911C4_data_806CFAA8[];
 extern char data_804911C4_data_806CFAB0[];
 extern char data_804911C4_data_806CFAB8[];
-extern char data_804911C4_data_806CFAC0[];
+extern char __RTTI__11clLensFlare[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on

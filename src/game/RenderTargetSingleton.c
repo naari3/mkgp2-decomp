@@ -21,8 +21,8 @@ extern char lbl_806D76D0[];
 extern char lbl_806D76D8[];
 extern float lbl_806D76E0;
 extern float lbl_806D76E4;
-extern char KartPreview_data_8048EAD8[];
-extern char clCSModelInterface_vtable_8048EAE8[];
+extern char __vt__13clCSKartModel[];
+extern char __vt__18clCSModelInterface[];
 
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);

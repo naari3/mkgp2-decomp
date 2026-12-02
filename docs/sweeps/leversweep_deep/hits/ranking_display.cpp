@@ -48,14 +48,14 @@ static const char *rankingJapanese[13] = {
 };
 
 #include "game/RankingDisplayDispatch_private.h"
-extern const char ranking_display_data_806CFE78[], ranking_display_data_806CFE80[];
+extern const char ranking_display_data_806CFE78[], __RTTI__14clFlowBtPlease[];
 void *__dt__14clFlowBtPleaseFv(void *, short);
 int fn_801D1890(void *);
 void fn_801D1800(void *);
 #pragma force_active on
 static RankingBaseRecord rankingBase = {ranking_display_data_806CFE78, 0, 0};
 static RankingDispatch rankingDispatch = {
-    ranking_display_data_806CFE80, 0, __dt__14clFlowBtPleaseFv, fn_801D1890, fn_801D1800
+    __RTTI__14clFlowBtPlease, 0, __dt__14clFlowBtPleaseFv, fn_801D1890, fn_801D1800
 };
 #pragma force_active reset
 

@@ -38,14 +38,14 @@ extern char data_804EEE60_data_806D0930[];
 extern char data_804EEE60_data_806D0938[];
 extern char lbl_806D0940[];
 extern char lbl_806D0948[];
-extern char lbl_806D0950[];
-extern char data_804EEE60_data_806D0958[];
-extern char data_804EEE60_data_806D0960[];
-extern char data_804EEE60_data_806D0968[];
+extern char __RTTI__12clRsContinue[];
+extern char __RTTI__14clRsContinueBT[];
+extern char __RTTI__14clRsContinueTA[];
+extern char __RTTI__14clRsContinueGP[];
 extern char lbl_806D0978[];
 extern char lbl_806D0980[];
 extern char lbl_806D0990[];
-extern char lbl_806D0998[];
+extern char __RTTI__14clRsContinue00[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on

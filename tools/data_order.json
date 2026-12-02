@@ -1,8 +1,8 @@
 {
   "src/game/clFloatCntSchedule.cpp": {
-    ".data": ["lbl_804EC1C8", "lbl_804EC1DC", "lbl_804EC1E8", "lbl_804EC1F4"],
+    ".data": ["__vt__23clCntSchedulerInterface", "lbl_804EC1DC", "lbl_804EC1E8", "lbl_804EC1F4"],
     ".rodata": ["lbl_803BFFD8", "lbl_803BFFF0", "lbl_803C0008"],
-    ".sdata": ["lbl_806D01C8", "lbl_806D01D0", "lbl_806D01D8"]
+    ".sdata": ["lbl_806D01C8", "__RTTI__22clCntScheduleInterface", "__RTTI__18clFloatCntSchedule"]
   },
   "src/game/extlib.cpp": {
     "_align8": ["id2"],
@@ -19,12 +19,12 @@
     ".data": [
       "CarObject_HandleItemEffect_data_803F75D0",
       "data_803F75D0_data_803F75EC",
-      "CarObject_vtable_803F75F8",
+      "__vt__11clCarObject",
       "jumptable_803F7640",
       "jumptable_803F7668",
       "CarObjectManager_vtable_803F7690",
       "CarObject_data_803F769C",
-      "CarObject_data_803F76A8"
+      "__vt__12clCollPlayer"
     ],
     ".rodata": [
       "lbl_802EDA00",
@@ -41,15 +41,15 @@
     ],
     ".sdata": [
       "data_803F75D0_data_806CEE00",
-      "data_803F75D0_data_806CEE08",
+      "__RTTI__11clCarObject",
       "lbl_806CEE10",
-      "CarObject_data_806CEE18"
+      "__RTTI__12clCollPlayer"
     ]
   },
   "src/game/clTimeupDisp.cpp": {
-    ".data": ["lbl_804ECA88", "sdata_806D0358_data_804ECA94", "FadeLogoScene_vtable_804ECAA8", "lbl_804ECAC0", "lbl_804ECAD4", "sdata_806D0358_data_804ECAE8", "FadeLogo_vtable_804ECB04", "FadeTaskBase_vtable_804ECB1C", "lbl_8048ED10", "lbl_8048ECF8"],
+    ".data": ["lbl_804ECA88", "sdata_806D0358_data_804ECA94", "__vt__12clTimeupDisp", "lbl_804ECAC0", "lbl_804ECAD4", "sdata_806D0358_data_804ECAE8", "__vt__12clTimeupTime", "__vt__17clTimeupInterface", "lbl_8048ED10", "lbl_8048ECF8"],
     ".rodata": ["lbl_803C35F0", "lbl_803C3600", "lbl_803C3614", "lbl_803C3628", "lbl_803C364C", "lbl_803C365C"],
-    ".sdata": ["lbl_806D0358", "lbl_806D0360", "data_804ECA88_data_806D0368", "lbl_806D0370", "lbl_806D0378", "data_804ECA88_data_806D0380"]
+    ".sdata": ["lbl_806D0358", "lbl_806D0360", "__RTTI__12clTimeupDisp", "lbl_806D0370", "__RTTI__17clTimeupInterface", "__RTTI__12clTimeupTime"]
   },
   "src/game/clFlowCard.cpp": {
     "_align4": [
@@ -150,7 +150,7 @@
   "src/game/fn_801F0CBC.cpp": {
     ".data": [
       "data_804E5248_data_804E5248",
-      "Menu801F_vtable_804E5254",
+      "__vt__8clEzMenu",
       "data_804E5248_data_804E5278",
       "FlowFaderI_vtable_804E5284",
       "FlowFader_vtable_80419DC8"
@@ -163,9 +163,9 @@
     ],
     ".sdata": [
       "data_804E5248_data_806CFFF0",
-      "data_804E5248_data_806CFFF8",
+      "__RTTI__8clEzMenu",
       "data_804E5248_data_806D0000",
-      "data_804E5248_data_806D0008"
+      "__RTTI__12clIntCounter"
     ]
   }
 }

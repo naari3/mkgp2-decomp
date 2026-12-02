@@ -160,7 +160,7 @@ extern "C" void fn_8016A854(Jungle16A *self) {
 
 /*
  * 0x8016AABC..0x8016AB58: deleting destructor of a course object (vtable
- * Jungle16A_vtable_80491054, base vtable lbl_80490FE0).
+ * __vt__11clDKOstrich, base vtable lbl_80490FE0).
  */
 
 struct CourseObj8016AABC {
@@ -171,7 +171,7 @@ struct CourseObj8016AABC {
 };
 
 extern "C" {
-extern char Jungle16A_vtable_80491054[];
+extern char __vt__11clDKOstrich[];
 extern char lbl_80490FE0[];
 extern void Object_DtorWithGXSync(void *, int);
 extern void fn_80123B48(void *, int);
@@ -182,7 +182,7 @@ extern void MemoryManager_TimedFree(void *);
 
 CourseObj8016AABC *__dt__11clDKOstrichFv(CourseObj8016AABC *self, short flag) {
     if (self) {
-        self->vtable = Jungle16A_vtable_80491054;
+        self->vtable = __vt__11clDKOstrich;
         Object_DtorWithGXSync(self->model, 1);
         fn_80123B48(self->anim, 1);
         MemoryManager_Free(self->buffer);

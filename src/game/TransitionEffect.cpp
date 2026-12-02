@@ -31,7 +31,7 @@ void clNormal3D_Construct(void *, const char *, int);
 void Object_JObjUpdate_870(void *, int);
 void Object_SetByte48(void *, int);
 void fn_801F6804(void *);
-extern void *TransitionEffect_data_803FE37C[];
+extern void *__vt__14clScreenEffect[];
 }
 void *operator new(size_t);
 

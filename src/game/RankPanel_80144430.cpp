@@ -66,7 +66,7 @@ void MemoryManager_TimedFree(void *p);
 void Sprite_Destroy(void *s, int flag);
 extern void __unexpected();
 extern unsigned int lbl_8048EB44[];
-extern unsigned int clCSPartsResultRecord_vtable_8048EEF4[];
+extern unsigned int __vt__18clCSPartsTARanking[];
 extern void Alloc();
 extern void Sprite_InitWithAnim();
 extern void __construct_array();

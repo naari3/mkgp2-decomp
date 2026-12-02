@@ -20,9 +20,9 @@ extern void fn_8020CEE8();
 extern void fn_8020D1B8();
 extern char SceneBase_RTTI_806D0308[];
 extern char CardMenuRoot_RTTI_806D0310[];
-extern char data_804EC990_data_806D0320[];
+extern char __RTTI__18clMnSystem01Single[];
 extern char data_804EC990_data_806D0328[];
-extern char data_804EC990_data_806D0330[];
+extern char __RTTI__10clMnSystem[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on

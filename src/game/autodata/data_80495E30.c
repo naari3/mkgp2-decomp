@@ -17,11 +17,11 @@ extern char lbl_80377EF0[];
 extern char data_80491988_data_806CFBA8[];
 extern char data_80491988_data_806CFBB0[];
 extern char data_80491988_data_806CFBB8[];
-extern char data_80491988_data_806CFBC0[];
+extern char __RTTI__14clMRLightHouse[];
 extern char data_80491988_data_806CFBC8[];
-extern char data_80491988_data_806CFBD0[];
+extern char __RTTI__12clMRPukupuku[];
 extern char data_80491988_data_806CFBE8[];
-extern char data_80491988_data_806CFBF0[];
+extern char __RTTI__12clPacnflower[];
 extern char data_80491988_data_806CFBF8[];
 
 /* layout as declared in src/game/NokoNoko_Init.c */

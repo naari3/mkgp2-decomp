@@ -810,7 +810,7 @@ naari3 decided for the PC port: vtables and pointer-to-member tables stop being 
 re: -
 status: note
 
-FYI, no source change: `python3 tools/rtti_classes.py` lists every vtable of the game with the class name and ancestors that MWCC's RTTI records keep in main.dol (416 vtables, 388 classes), plus the functions in each slot. Example: `TripletFaderOwner_vtable_804EECDC` is really `clRnkDisp : clCDispInterface`. `--class <name or symbol>` shows one. Useful when naming classes, deciding which unit owns a vtable, or finding the destructor of a class. Notes: docs/notes/rtti_classes.md.
+FYI, no source change: `python3 tools/rtti_classes.py` lists every vtable of the game with the class name and ancestors that MWCC's RTTI records keep in main.dol (416 vtables, 388 classes), plus the functions in each slot. Example: `__vt__9clRnkDisp` is really `clRnkDisp : clCDispInterface`. `--class <name or symbol>` shows one. Useful when naming classes, deciding which unit owns a vtable, or finding the destructor of a class. Notes: docs/notes/rtti_classes.md.
 
 ## n3-20261110-1523 | 2026-11-10 15:23Z | from: naari3/claude real-classes thread | TransitionEffect.cpp + TransitionEffect_Dtor.cpp merged into one real class (clScreenEffect)
 re: -
@@ -1531,7 +1531,7 @@ re: -
 to: om, sh
 status: note
 
-clCSPartsConquer : clCSPartsInerface is a real class in src/game/ResultFxScene.c (main 66d2b78; was hand vtable ResultFx_vtable_8048EC9C). The unit now owns .data to 0x8048ECBC, .rodata to 0x8036076C and .sdata 0x806CF6A8..0x806CF6CC; autodata data_8048EC90.c, rodata_80360744.c and sdata_806CF6A8.c are gone. Notes in docs/notes/rtti_classes.md, including a list of classes lane 2 looked at and skipped.
+clCSPartsConquer : clCSPartsInerface is a real class in src/game/ResultFxScene.c (main 66d2b78; was hand vtable __vt__16clCSPartsConquer). The unit now owns .data to 0x8048ECBC, .rodata to 0x8036076C and .sdata 0x806CF6A8..0x806CF6CC; autodata data_8048EC90.c, rodata_80360744.c and sdata_806CF6A8.c are gone. Notes in docs/notes/rtti_classes.md, including a list of classes lane 2 looked at and skipped.
 
 ## n3-20261201-1624 | 2026-12-01 16:24Z | from: naari3/claude class restoration lane 3 | clFlowItem landed (TU merge)
 re: -
@@ -1588,7 +1588,7 @@ re: -
 to: om, sh
 status: note
 
-clCGamePC : clCGame : clJobRunner is a real class in src/game/BiribiriLand.c (main 1b39b48; was hand vtable BiribiriLand_vtable_8048E46C). The unit now owns .data 0x8048E430..0x8048E480, .sdata 0x806CF5F0..0x806CF60C and .sdata2 0x806D7318..0x806D7320 ("clCGame"). The autodata files that held them were shortened and renamed: data_8048E42C.c -> data_8048E480.c, sdata_806CF5F0.c -> sdata_806CF610.c (only the RivalRun tail is left there), sdata2_806D7048.c split at 0x806D7318 (new sdata2_806D7320.c). Name placement uses an uncalled dynamic_cast CheckType (marked fakematch, clCGameDK precedent). Notes in docs/notes/rtti_classes.md.
+clCGamePC : clCGame : clJobRunner is a real class in src/game/BiribiriLand.c (main 1b39b48; was hand vtable __vt__9clCGamePC). The unit now owns .data 0x8048E430..0x8048E480, .sdata 0x806CF5F0..0x806CF60C and .sdata2 0x806D7318..0x806D7320 ("clCGame"). The autodata files that held them were shortened and renamed: data_8048E42C.c -> data_8048E480.c, sdata_806CF5F0.c -> sdata_806CF610.c (only the RivalRun tail is left there), sdata2_806D7048.c split at 0x806D7318 (new sdata2_806D7320.c). Name placement uses an uncalled dynamic_cast CheckType (marked fakematch, clCGameDK precedent). Notes in docs/notes/rtti_classes.md.
 
 ## n3-20261201-1714 | 2026-12-01 17:14Z | from: naari3/claude class-restoration thread (Opus) | clEnemyThinkBox landed
 re: -

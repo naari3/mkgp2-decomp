@@ -88,11 +88,11 @@ index 8777e0e..db771ce 100644
 -    psq_st f31, 0x38(r1), 0, 0
 -    stmw r25, 0x14(r1)
 -    lis r7, lbl_8048FF80@ha
--    lis r6, RaceSceneC_vtable_80490010@ha
+-    lis r6, __vt__15clCSPartsSales2@ha
 -    mr r26, r3
 -    lis r8, Scene_8014E0C4_data_8048F178@ha
 -    addi r3, r7, lbl_8048FF80@l
--    addi r0, r6, RaceSceneC_vtable_80490010@l
+-    addi r0, r6, __vt__15clCSPartsSales2@l
 -    stw r3, 0x0(r26)
 -    mr r27, r4
 -    mr r29, r5
@@ -812,7 +812,7 @@ index d0f2fcc..219e519 100644
 @@ -5259,7 +5259,13 @@
      "__ct__11StatusSceneFv": "__ct__16clCSSceneAttractFv",
      "__vt__9ModeScene": "lbl_803FE0C8",
-     "__vt__11StatusScene": "Scene_8014E0C4_data_8048FD98",
+     "__vt__11StatusScene": "__vt__16clCSSceneAttract",
 -    "__dt__9ModeSceneFv": "dtor_8007D0D4"
 +    "__dt__9ModeSceneFv": "dtor_8007D0D4",
 +    "__ct__10RaceSceneCFUci": "__ct__15clCSPartsSales2FUci",
@@ -820,7 +820,7 @@ index d0f2fcc..219e519 100644
 +    "__ct__10RaceDriverFv": "KartDriver_New_Empty",
 +    "__ct__11RaceTornadoFiP10RaceDriveriifff": "TornadoEffect_Ctor",
 +    "__ct__16RaceInputManagerFv": "InputManager_Init",
-+    "__vt__10RaceSceneC": "RaceSceneC_vtable_80490010"
++    "__vt__10RaceSceneC": "__vt__15clCSPartsSales2"
    },
    "src/game/RaceHud_80147470.cpp": {
      "extab_fn_80147470": "@etb_8000DF44",

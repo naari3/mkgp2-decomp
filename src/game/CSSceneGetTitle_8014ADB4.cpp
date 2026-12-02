@@ -286,7 +286,7 @@ extern unsigned int lbl_806D7DE8;
 extern unsigned int lbl_806D7DEC;
 extern unsigned int lbl_806D7DF0;
 extern unsigned int lbl_806D7DF8;
-extern unsigned int RaceHud_80147470_data_8048F0C8[];
+extern unsigned int __vt__20clCSPartsAppearGhost[];
 void __dt__18clCSPartsMsgWindowFv(void *self, int flag);
 void StrPcb_ClearStatusBits(void *p, int bits);
 void fn_8023CFE0(void *p, int flag);

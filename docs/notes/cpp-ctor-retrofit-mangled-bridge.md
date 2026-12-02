@@ -258,7 +258,7 @@ No-EH C++ leaf split: extab_padding invokes dtk extab clean, which errors when n
 ## c2_r2_enemyface_20261105
 Source: Codex worker c2_r2_enemyface_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 32 fn / 5952 B.
 
-EnemyFace 8022BEB4 text/EH is exact but emitted clEFace3D vtable under RTTI-off has null at +0 whereas target 804EE134 references data_804EE0EC_data_806D0618. Leave destructor NonMatching and isolate exact Trigger 8022BF2C; do not promote based solely on 100% text.
+EnemyFace 8022BEB4 text/EH is exact but emitted clEFace3D vtable under RTTI-off has null at +0 whereas target 804EE134 references __RTTI__9clEFace3D. Leave destructor NonMatching and isolate exact Trigger 8022BF2C; do not promote based solely on 100% text.
 
 ## c3_u7_8021bc44_20261105
 Source: Codex worker c3_u7_8021bc44_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

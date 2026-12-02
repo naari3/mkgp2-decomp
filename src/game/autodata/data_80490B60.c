@@ -23,7 +23,7 @@ extern char data_80490ACC_data_806CF940[];
 extern char data_80490ACC_data_806CF948[];
 extern char data_80490ACC_data_806CF950[];
 extern char data_80490ACC_data_806CF970[];
-extern char data_80490ACC_data_806CF978[];
+extern char __RTTI__17clCSPartsPlayDemo[];
 
 /* layout as declared in src/game/Scene_80164614.cpp */
 #include "game/types/RaceLimits163.h"

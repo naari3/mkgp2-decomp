@@ -364,7 +364,7 @@ extern unsigned int lbl_803F5710[];
 short CarObject_HandleItemEffect_data_803F75D0[14] = {
     0x24, 0x26, 0x25, 0x0C, 0x14, 0x0D, 0x11, 0x18, 0x13, 0x27, 0x0F, 0x8B, 0x91, 0
 };
-extern unsigned int CarObject_vtable_803F75F8[];
+extern unsigned int __vt__11clCarObject[];
 
 /* --- function index (107 fns, .text 0x8004A238..0x80052F20) ---
  * [  0] 0x8004A238 size:0x680   global KartItem_OnKartHit
@@ -4106,8 +4106,8 @@ typedef void (*KartItemRemoveFn)(void *, KartItemListKey);
 #define gCarList (*(KartItemCarList **)&g_carObjectList)
 extern "C" void *KartItem_Dtor(KartItemObj *self, short flag) { /* 0x8004E2B0 size:0x368 */
     if (self) {
-        self->vptr = (void *)CarObject_vtable_803F75F8;
-        self->warpVptr = (char *)CarObject_vtable_803F75F8 + 0x10;
+        self->vptr = (void *)__vt__11clCarObject;
+        self->warpVptr = (char *)__vt__11clCarObject + 0x10;
         g_playerCarObject = 0;
         if (self->f20 == 1 && self->f21 == 0 && self->f20 != 0) {
             StrPcb_SetCmdByte2d(StrPcb_GetInstance(), 0x28);

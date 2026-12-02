@@ -26,7 +26,7 @@ extern void dtor_80052744();
 extern void dtor_80054B2C();
 extern unsigned char data_803F7690_data_803F7820[];
 extern char lbl_806CEE10[];
-extern char CarObject_data_806CEE18[];
+extern char __RTTI__12clCollPlayer[];
 extern char lbl_806CEE20[];
 extern char data_803F7690_data_806CEE28[];
 extern char data_803F7690_data_806CEE30[];

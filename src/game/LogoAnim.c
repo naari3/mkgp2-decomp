@@ -21,7 +21,7 @@ C_REGION_END
 #pragma cplusplus on
 
 extern "C" {
-extern char LogoAnim_data_8048ECE0[];
+extern char __vt__13clCSPartsGoal[];
 #ifdef __MWERKS__
 extern void fn_8016918C(void *obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
 #else

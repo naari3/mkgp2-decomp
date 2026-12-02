@@ -12,8 +12,8 @@ extern void fn_801E091C();
 extern void fn_801E0924();
 extern void fn_801E092C();
 extern void __dt__14clEnemyHitJumpFv();
-extern char lbl_806CFF20[];
-extern char data_804E21B0_data_806CFF28[];
+extern char __RTTI__26clEnemyHitPostureInterface[];
+extern char __RTTI__14clEnemyHitJump[];
 
 /* layout as declared in src/game/LateralOffset_GetMagnitude.c */
 #include "game/types/LateralOffsetEntry.h"

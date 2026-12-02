@@ -2,7 +2,7 @@
 
 `__ct__15clCSPartsSales2FUci.patch` applies to game/Scene_8014E0C4.cpp at origin/main cd5ffe2. It also touches tools/extab_user_renames.json, and that file needs a clean build.
 
-**Status:** 523 instructions, and the probe now differs by only 12 lines. The manual extab entry for this function is removed and the extab is generated automatically. Renames: `__ct__10RaceSceneCFUci`->__ct__15clCSPartsSales2FUci, RaceCamera/RaceDriver/RaceTornado/RaceInputManager ctors -> Camera_Create/KartDriver_New_Empty/TornadoEffect_Ctor/InputManager_Init, `__vt__10RaceSceneC`->RaceSceneC_vtable_80490010.
+**Status:** 523 instructions, and the probe now differs by only 12 lines. The manual extab entry for this function is removed and the extab is generated automatically. Renames: `__ct__10RaceSceneCFUci`->__ct__15clCSPartsSales2FUci, RaceCamera/RaceDriver/RaceTornado/RaceInputManager ctors -> Camera_Create/KartDriver_New_Empty/TornadoEffect_Ctor/InputManager_Init, `__vt__10RaceSceneC`->__vt__15clCSPartsSales2.
 
 **Key finds:**
 - ONE `char *` local holds Scene_8014E0C4_data_8048F178 (the script tables) and later walks Scene_8014E0C4_rodata_80367200 (the kart descs, +0xC) in the kart loop. Sharing it gives the target's r28. Separate locals swap the i/desc registers.

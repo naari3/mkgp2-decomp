@@ -6,7 +6,7 @@ struct HudModeDisplay { char opaque[0x1c]; HudModeDisplay(int); };
 struct HudModeOther { char opaque[0x18]; HudModeOther(); };
 struct HudModeLast { char opaque[0x18]; HudModeLast(); };
 extern "C" {
-extern void *lbl_804EEAEC[];
+extern void *__vt__8clResult[];
 extern unsigned char lbl_806D17F1,lbl_806D17F2;
 void fn_801F98CC(); void fn_8020F220();
 void fn_801D5DB4(PlayerData *,int); void SetKartVariantOnPlayer(PlayerData *,int);
@@ -14,7 +14,7 @@ void fn_801D5DB4(PlayerData *,int); void SetKartVariantOnPlayer(PlayerData *,int
 struct HudMode : GameModeBase {
     int mode; void *scene; HudModeDisplay *display;
     HudMode() {
-        vt=lbl_804EEAEC; mode=0; scene=0;
+        vt=__vt__8clResult; mode=0; scene=0;
         display=new HudModeDisplay(0);
         fn_801F98CC(); fn_8020F220();
         fn_801D5DB4(&g_playerData,g_characterId);

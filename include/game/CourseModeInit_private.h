@@ -22,7 +22,7 @@ extern "C" {
 extern CourseSprite *lbl_80679280[3];
 extern CourseSprite *lbl_8067928C[4];
 extern short *lbl_8067929C[5];
-extern void *lbl_8049A734[];
+extern void *__vt__6clFlow[];
 extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, lbl_806D17F3, lbl_806D17F4;
 extern int lbl_806CFD60, lbl_806D17F8, lbl_806D17FC, lbl_806D1800, lbl_806D1804, lbl_806D1808, lbl_806D180C, lbl_806D1810;
 extern unsigned char lbl_806D1818, lbl_806D1819, lbl_806D184F, lbl_806D1850, lbl_806D1858;

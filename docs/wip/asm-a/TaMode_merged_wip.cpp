@@ -500,7 +500,7 @@ void BtMode_RenderFrame(void);
 TaDtorScene *TaMode_Dtor(TaDtorScene *self, short flag);
 }
 extern "C" void *sdata_806CEFE0_data_8040F0A4[3] = {GameModeBase_RTTI_806CF1A0, 0, 0};
-extern "C" void *TaMode_vtable_8040F0B0[5] = {TaMode_RTTI_806CF1A8, 0, (void *)TaMode_Dtor, (void *)TaMode_FrameUpdate, (void *)BtMode_RenderFrame};
+extern "C" void *__vt__16clGameTimeAttack[5] = {TaMode_RTTI_806CF1A8, 0, (void *)TaMode_Dtor, (void *)TaMode_FrameUpdate, (void *)BtMode_RenderFrame};
 
 /* ==== TaMode_Dtor (0x800A38F8) ==== */
 #define g_carObjects (*(TaDtorCar *(*)[4])&g_carObjects)
@@ -628,7 +628,7 @@ extern "C" TaDtorScene *TaMode_Dtor(TaDtorScene *self, short flag)
     const char *log = (const char *)TaMode_FrameUpdate_rodata_80321980;
 
     if (self != 0) {
-        self->vtable = TaMode_vtable_8040F0B0;
+        self->vtable = __vt__16clGameTimeAttack;
         if (g_weatherSystem != 0) {
             fn_8016C634(g_weatherSystem, 1);
             g_weatherSystem = 0;

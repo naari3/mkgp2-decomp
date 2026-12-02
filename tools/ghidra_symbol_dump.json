@@ -8063,7 +8063,7 @@
       "type_hint": "undefined4"
     },
     "0x803f5754": {
-      "name": "g_InputObjectVtable",
+      "name": "__vt__12clInputJAMMA",
       "type_hint": "pointer"
     },
     "0x803fdf50": {
@@ -8075,7 +8075,7 @@
       "type_hint": "undefined *"
     },
     "0x8040e7bc": {
-      "name": "g_GameModeBaseVtable",
+      "name": "__vt__10clGameMain",
       "type_hint": "pointer"
     },
     "0x8040e7d0": {
@@ -8083,7 +8083,7 @@
       "type_hint": "RaceParamsEntry[48]"
     },
     "0x8040ea1c": {
-      "name": "g_RaceModeVtable",
+      "name": "__vt__12clGameSingle",
       "type_hint": "pointer"
     },
     "0x8041e160": {

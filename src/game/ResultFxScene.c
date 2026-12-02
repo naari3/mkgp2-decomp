@@ -22,8 +22,8 @@ struct SpritePos {
 
 extern "C" {
 extern char lbl_8048EB44[];
-extern char TrophyFx_vtable_8048EBCC[];
-extern char ResultFx_vtable_8048EC9C[];
+extern char __vt__18clCSPartsChallenge[];
+extern char __vt__16clCSPartsConquer[];
 extern int ResultFx_rodata_803604D8[];
 extern int ResultFx_rodata_80360498[][2];
 extern unsigned int ConfettiField_rodata_80360520[];

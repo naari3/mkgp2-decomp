@@ -101,9 +101,9 @@ index 21c0389..d9a3988 100644
 -    stwu r1, -0x30(r1)
 -    mflr r0
 -    lis r7, lbl_8048FF80@ha
--    lis r6, TextPanelC_vtable_8048FFE8@ha
+-    lis r6, __vt__14clCSPartsRogo2@ha
 -    stw r0, 0x34(r1)
--    addi r0, r6, TextPanelC_vtable_8048FFE8@l
+-    addi r0, r6, __vt__14clCSPartsRogo2@l
 -    lis r8, Scene_8014E0C4_rodata_80363D30@ha
 -    stmw r26, 0x18(r1)
 -    mr r29, r3

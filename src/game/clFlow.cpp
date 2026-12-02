@@ -242,7 +242,7 @@ extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; ext
 #define lbl_80679280_p17 ((Sprite **)lbl_80679280)
 #define lbl_8067928C_p17 ((Sprite **)lbl_8067928C)
 #define lbl_8067929C ((short **)lbl_8067929C)
-extern void *lbl_8049A734[];
+extern void *__vt__6clFlow[];
 extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, lbl_806D17F3, lbl_806D17F4;
 extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, lbl_806D1810;
 extern Sprite *lbl_806D17F8, *lbl_806D17FC, *lbl_806D1800, *lbl_806D180C;
@@ -366,7 +366,7 @@ C_REGION_END
 C_REGION_END
 #pragma cplusplus on
 extern "C"{
-extern void *lbl_8049A734[];
+extern void *__vt__6clFlow[];
 extern unsigned char lbl_806D17F4;
 extern unsigned char lbl_806D17F3;
 extern int lbl_806CFD60;

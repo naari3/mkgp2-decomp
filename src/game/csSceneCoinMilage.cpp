@@ -11,7 +11,7 @@
 #include <memory>
 /*
  * 0x8021F088..0x80224ECC: csSceneCoinMilage.cpp, clCSSceneCoinMilage
- * (vtable clCSSceneCoinMilage_vtable_804EDE44, base clSceneInterface lbl_803FE0C8).
+ * (vtable __vt__19clCSSceneCoinMilage, base clSceneInterface lbl_803FE0C8).
  *
  * After a race the scene rains coins, adds up the coins earned this game
  * into the coin mileage, then walks through every item the new mileage

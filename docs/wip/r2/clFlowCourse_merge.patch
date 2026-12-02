@@ -463,7 +463,7 @@ index 5f6e567..0856e65 100644
  };
  extern "C" {
 -extern CourseData clFlowCourse_data_8049B1E0;
--extern char clFlowCourse_vtable_8049B3B4[];
+-extern char __vt__12clFlowCourse[];
 -extern const char lbl_8039BF5C[], lbl_8039BF78[];
  extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
  extern int lbl_806CF12C;
@@ -2194,7 +2194,7 @@ index 95d2beb..da7bb7c 100644
 +    "__dl__FPv": "MemoryManager_TimedFree",
      "__ct__7ResCtrlFv": "ResCtrl_Init",
      "__dt__7ResCtrlFv": "dtor_80082960",
--    "__vt__10CourseFlow": "clFlowCourse_vtable_8049B3B4"
+-    "__vt__10CourseFlow": "__vt__12clFlowCourse"
 -  },
 -  "src/game/clFlowCourse_Update.cpp": {
 -    "motionCurves": "global:clFlowCourse_Update_rodata_8039B990",
@@ -2202,9 +2202,9 @@ index 95d2beb..da7bb7c 100644
 -    "__ct__12CourseSpriteFiiffffff": "Sprite_CreateWithParams",
 -    "__dt__12CourseSpriteFv": "Sprite_Destroy"
 +    "motionCurves__13course_update": "global:clFlowCourse_Update_rodata_8039B990",
-+    "__vt__12clFlowCourse": "clFlowCourse_vtable_8049B3B4",
++    "__vt__12clFlowCourse": "__vt__12clFlowCourse",
 +    "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806CFE68",
-+    "__RTTI__12clFlowCourse": "clFlowCourse_RTTI_806CFE70",
++    "__RTTI__12clFlowCourse": "__RTTI__12clFlowCourse",
 +    "@596": "clFlowCourse",
 +    "@598": "lbl_8039BF4C",
 +    "@597": "lbl_8049B3A8",

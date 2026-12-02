@@ -841,7 +841,7 @@ target asm: `lwz r12, 0(r3); lwz r12, 0x8(r12); mtctr r12; bctrl;` (vtable ptr �
 | `void(**vtbl)(void) = (void(**)(void))*(int*)self; vtbl[2]();` (intermediate local) | 同上 (CW が local を optimize) | × |
 | C++ virtual fn (`struct VT { virtual void f0(); }; self->f0();`) | `lwz r12, 0(r3); lwz r12, 0x8(r12); ...` (r12-only chain) | ✓ byte-identical |
 
-**mkgp2 vtable layout** (Itanium-like): `+0x0` offset_to_top, `+0x4` typeinfo (metadata 2 slot), `+0x8` 最初の user virtual fn。よって `*self + 0x8` で呼ばれているのは class の **1 個目の virtual fn**。関数名の "Slot2" は byte offset 2 ではなく **0/4/8 の 3 slot 目** (= 1st user virtual fn) を指す。
+**mkgp2 vtable layout** (Itanium-like): `+0x0` offset_to_top, `+0x4` __RTTI__12clGameSingle (metadata 2 slot), `+0x8` 最初の user virtual fn。よって `*self + 0x8` で呼ばれているのは class の **1 個目の virtual fn**。関数名の "Slot2" は byte offset 2 ではなく **0/4/8 の 3 slot 目** (= 1st user virtual fn) を指す。
 
 **実装手順**:
 1. `.cpp` ファイルとして書く (拡張子だけで CW MWCC は C++ コンパイラに切替、`game` lib の C cflags でも OK)
@@ -972,8 +972,8 @@ Small data relocation (109) requires that symbol be in a small data section but 
 
 | C source | CW codegen | 結果 |
 |---|---|---|
-| `extern void *lbl_804E4BEC;` | SDA21 reloc (109) | × linker error |
-| `extern void *lbl_804E4BEC[4];` | large-data lis/addi | ✓ target asm 一致 |
+| `extern void *__vt__15clEnemyRunType2;` | SDA21 reloc (109) | × linker error |
+| `extern void *__vt__15clEnemyRunType2[4];` | large-data lis/addi | ✓ target asm 一致 |
 
 `FrameSelection.c` の `extern char lbl[]` と同 idiom。.data / .rodata 居住の symbol を C TU から参照する際は **必ず array form (`[]` または `[N]`)** で書く。
 

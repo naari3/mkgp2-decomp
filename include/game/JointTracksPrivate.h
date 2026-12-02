@@ -22,7 +22,7 @@ void DebugPrintf(const char *, ...);
 int strcmp(const char *, const char *);
 extern const char lbl_806DBDE4[7], lbl_806DBDEC[5], lbl_806DBDF4[4];
 extern const float lbl_806DBDE0, lbl_806DBE00;
-extern const unsigned char lbl_804EE6C0[], JointTracks_data_804EE68C[], lbl_804EE6AC[];
+extern const unsigned char __vt__13clMapAnimBase[], __vt__9clMapAnim[], __vt__12clMapAnimHSD[];
 extern int g_cupId;
 }
 
@@ -68,7 +68,7 @@ struct TrackState { int key, frame; };
 struct JointTask {
     const unsigned char *vtable;
     HSD_JObj *joint;
-    JointTask(HSD_JObj *j) { vtable = lbl_804EE6C0; joint = j; }
+    JointTask(HSD_JObj *j) { vtable = __vt__13clMapAnimBase; joint = j; }
     ~JointTask();
 };
 struct MatrixChild {
@@ -94,7 +94,7 @@ struct TrackTask : JointTask {
     TrackState state[9];
     ChildVector children;
     TrackTask(HSD_JObj *j, const TrackSet *t) : JointTask(j) {
-        vtable = JointTracks_data_804EE68C;
+        vtable = __vt__9clMapAnim;
         tracks = t;
         children.allocation = 0; children.count = 0; children.start = 0;
         state[0].frame = 0; state[0].key = 0;
@@ -110,7 +110,7 @@ struct TrackTask : JointTask {
 };
 struct AnimTask : JointTask {
     AnimTask(HSD_JObj *j) : JointTask(j) {
-        vtable = lbl_804EE6AC;
+        vtable = __vt__12clMapAnimHSD;
         HSD_JObjReqAnim(joint, lbl_806DBDE0);
     }
 };

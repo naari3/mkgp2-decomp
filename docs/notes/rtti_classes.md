@@ -27,8 +27,8 @@ the table.
 
 Numbers on 2026-11-10: **416 vtables, 388 class names**, 353 of the tables
 written by hand in `src/game/autodata`. Only 62 symbols carry the real class
-name: `TripletFaderOwner_vtable_804EECDC` is `clRnkDisp : clCDispInterface`,
-`TransitionEffect_data_803FE37C` is `clScreenEffect :
+name: `__vt__9clRnkDisp` is `clRnkDisp : clCDispInterface`,
+`__vt__14clScreenEffect` is `clScreenEffect :
 teSingleton<clScreenEffect>`. The sources use 445 invented class names for
 these (`tools/extab_user_renames.json`, `__vt__` rows). The common ancestors
 are `clYTaskInterface` (47 classes), `clSceneInterface` (35), `clJobRunner`
@@ -43,7 +43,7 @@ Done 2026-11-10 (`src/game/TransitionEffect.cpp`), main.dol unchanged. It took
 about 35 minutes and 22 compiles, most of them spent finding the rules below;
 with the rules known the next class of this shape should be much quicker.
 
-What the RTTI table said: `TransitionEffect_data_803FE37C` is the vtable of
+What the RTTI table said: `__vt__14clScreenEffect` is the vtable of
 `clScreenEffect : teSingleton<clScreenEffect>`, its only slot is the
 destructor `TransitionEffect_Dtor`, which was a unit of its own in front of
 `TransitionEffect.cpp`; the weak table of the template base sits after that
@@ -1247,9 +1247,9 @@ a dummy key), `fn_8021ED0C.c` and `fn_8021ED1C.cpp` are one unit again,
 - **Read the data first.** `.data` is the 12-word start-up array
   (0x804EDD50, the static initializer's target), clCSSceneGetTitle's base
   list, the scene's base list and table, then Update's jump table. GetTitle
-  has no table here: its typeinfo comes from `dynamic_cast<clCSSceneGetTitle
+  has no table here: its __RTTI__12clGameSingle comes from `dynamic_cast<clCSSceneGetTitle
   *>` in the constructor (it was `fn_80271340(..., lbl_806D04B0, ...)`), and
-  a dynamic_cast typeinfo is made while parsing, so it is first even in
+  a dynamic_cast __RTTI__12clGameSingle is made while parsing, so it is first even in
   deferred mode. The table before the jump table says deferred.
 - **What is made when, in deferred mode (toy files, GC/2.6):** file-scope
   and function-local statics at their definition (parse); dynamic_cast
@@ -1911,7 +1911,7 @@ change to the source order) and `.sdata` to 0x806CF3BC (the record).
   unit by 4; the non-extab `@N` keys of the block were shifted by script,
   then `extab_renumber.py` redid the extab ones. The name string stays in
   autodata through `extern:lbl_8032D360`, like the other thirteen names.
-- `autodata_carve.py` cut the 12-byte record object `data_8041C9D4_data_806CF3B4`
+- `autodata_carve.py` cut the 12-byte record object `__RTTI__15clHidaka_test00`
   (typed as three words) and the `ItemClassRow` typedef that sat between the
   carved objects and the next one. The typedef was put back by hand. The
   third word was not data but the 4 bytes of padding before the next unit's
@@ -1922,7 +1922,7 @@ change to the source order) and `.sdata` to 0x806CF3BC (the record).
 ### clCSPartsChallenge in ResultFx.c (GC/2.6, 2026-12-01, lane 2)
 
 The cup trophy of the result screen (`TrophyFx`, vtable
-`TrophyFx_vtable_8048EBCC`) is `clCSPartsChallenge : clCSPartsInerface`.
+`__vt__18clCSPartsChallenge`) is `clCSPartsChallenge : clCSPartsInerface`.
 `clCSPartsChallenge_Draw.cpp` (its `Draw`, 0x8013EC58) is merged into
 `ResultFx.c`, which now runs 0x8013EC58..0x8014017C and owns `.data`
 0x8048EBC0.. (base list, vtable, then the three jump tables), `.rodata` to
@@ -1953,7 +1953,7 @@ Matched on the first link.
 ### clCSPartsConquer in ResultFxScene.c (GC/2.6, 2026-12-01, lane 2)
 
 The cup-conquered part of the result screen (`ResultFx`, vtable
-`ResultFx_vtable_8048EC9C`) is `clCSPartsConquer : clCSPartsInerface`. Normal
+`__vt__16clCSPartsConquer`) is `clCSPartsConquer : clCSPartsInerface`. Normal
 mode (no `-inline deferred`): the unit now owns `.data` 0x8048EC50..0x8048ECBC
 (the trophy file table, then base list and vtable), `.rodata` to 0x8036076C
 (the two names after the strings) and `.sdata` 0x806CF6A8..0x806CF6CC (five
@@ -1995,7 +1995,7 @@ tables). The unit now declares them that way locally (not in the shared
 ### clCGamePC in BiribiriLand.c (GC/1.3.2, 2026-12-01, lane 2)
 
 The Biribiri land mini-game (`BiribiriState` / `BiribiriLand : ModeBase`
-with a dummy `_key3`, hand vtable `BiribiriLand_vtable_8048E46C`) is
+with a dummy `_key3`, hand vtable `__vt__9clCGamePC`) is
 `clCGamePC : clCGame : clJobRunner`. Render, Update and Destroy became
 `Draw`, `Update` and the destructor; `BiribiriLand_Init` is the constructor.
 `-RTTI on -rostr` added; the unit now owns `.data` 0x8048E430..0x8048E480
@@ -2460,7 +2460,7 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
   unit; this unit's ~clMnTaskManager is __dt__15clMnTaskManagerFv). The counters are
   declared under their real names (clCounterInterface / clIntCounter /
   clFloatCounter) so their names land in the pool.
-- `fn_80271340(task, 0, lbl_806D0028, lbl_806D0020, 0)` is
+- `fn_80271340(task, 0, __RTTI__15clEzNamCamCount, lbl_806D0020, 0)` is
   `dynamic_cast<clEzNamCamCount *>(clMnTaskInterface *)`.
 - The pool has a dead class: "clEzNamCamDebug", eight floats and four
   "PHOTO SCALE/POS X/POS Y/FRAME SCALE" strings that nothing references.
@@ -2719,7 +2719,7 @@ order and no `extab_order`/`text_order` entry is needed.
   get the inline and the out-of-line copy in separate units.
 - The weak copies this TU emits are renamed to the copies mwld already keeps
   and drop out: `~clFloatCntScheduler` = __dt__19clFloatCntSchedulerFv,
-  `~clCntSchedulerInterface` = __dt__23clCntSchedulerInterfaceFv (with its table lbl_804EC1C8),
+  `~clCntSchedulerInterface` = __dt__23clCntSchedulerInterfaceFv (with its table __vt__23clCntSchedulerInterface),
   `~VHolder<Tween>` = dtor_801F4A80, `~Tween` = TweenInterp_Dtor,
   `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = __dt__18clFloatCntScheduleFv.
 - `.rodata`: MWCC puts the four class names after the Draw format strings and

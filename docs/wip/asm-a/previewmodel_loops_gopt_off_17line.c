@@ -2,7 +2,7 @@
  * 3D preview models drawn through the orthographic camera into the shared
  * render target, plus eight per-layer lists of them.
  *
- * The vtables (clCSModelInterface_vtable_8048EAE8 base, PreviewModel_data_8048EB04 model) stay in data, so the
+ * The vtables (__vt__18clCSModelInterface base, __vt__9clCSModel model) stay in data, so the
  * vptr stores and the virtual Render call are spelled out by hand.
  *
  * The base dtor (dtor_8013DCBC) is written as a plain deleting-dtor
@@ -24,8 +24,8 @@ struct Normal3D {
 };
 
 extern "C" {
-extern char clCSModelInterface_vtable_8048EAE8[];
-extern char PreviewModel_data_8048EB04[];
+extern char __vt__18clCSModelInterface[];
+extern char __vt__9clCSModel[];
 extern void *Alloc(unsigned long size);
 extern void MemoryManager_TimedFree(void *p);
 extern void Object_SetColorRGBA(Normal3D *obj, int, float r, float g, float b, float a);
@@ -57,8 +57,8 @@ void operator delete(void *p);
 
 struct PreviewBase {
     void *vptr;
-    PreviewBase() { vptr = clCSModelInterface_vtable_8048EAE8; }
-    ~PreviewBase() { vptr = clCSModelInterface_vtable_8048EAE8; }
+    PreviewBase() { vptr = __vt__18clCSModelInterface; }
+    ~PreviewBase() { vptr = __vt__18clCSModelInterface; }
 };
 
 struct PreviewModel : PreviewBase {
@@ -188,7 +188,7 @@ extern "C" int fn_8013D738(PreviewModel *p, float sx, float sy) {
 }
 
 PreviewModel::~PreviewModel() {
-    vptr = PreviewModel_data_8048EB04;
+    vptr = __vt__9clCSModel;
     if (model) {
         delete model;
     }
@@ -203,7 +203,7 @@ PreviewModel::~PreviewModel() {
  * PreviewModel/PreviewBase. */
 struct PreviewBaseOOL {
     void *vptr;
-    PreviewBaseOOL() { vptr = clCSModelInterface_vtable_8048EAE8; }
+    PreviewBaseOOL() { vptr = __vt__18clCSModelInterface; }
     ~PreviewBaseOOL();
 };
 
@@ -215,7 +215,7 @@ struct PreviewModelCtor : PreviewBaseOOL {
 };
 
 PreviewModelCtor::PreviewModelCtor(void *resource, unsigned char flag) {
-    vptr = PreviewModel_data_8048EB04;
+    vptr = __vt__9clCSModel;
     fn_8013BD7C();
     fn_8013C428();
     model = 0;
@@ -370,7 +370,7 @@ extern "C" int fn_8013DBF8(void) {
 #pragma exceptions off
 extern "C" PreviewBase *dtor_8013DCBC(PreviewBase *self, short flag) {
     if (self != 0) {
-        self->vptr = clCSModelInterface_vtable_8048EAE8;
+        self->vptr = __vt__18clCSModelInterface;
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }

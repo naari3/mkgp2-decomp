@@ -215,16 +215,16 @@ extern void *MenuSceneBase_vtable_8041C9D4[];
 extern void *RaceStartScene_vtable_8041C9F4[];
 extern void *ItemTestScene_vtable_8041CA14[];
 extern void *PrizeTestScene_vtable_8041CA34[];
-extern void *DbgMenu_data_8041CA54[];
+extern void *__vt__15clHidaka_test10[];
 extern void *TitleTestScene_vtable_8041CA74[];
-extern void *DbgMenu_data_8041CA94[];
+extern void *__vt__15clHidaka_test08[];
 extern void *AtrTestScene_vtable_8041CAB4[];
 extern void *ScreenEffScene_vtable_8041CAD4[];
 extern void *PaletteTestScene_vtable_8041CAF4[];
 extern void *AnmTestScene_vtable_8041CB34[];
 extern void *TplTestScene_vtable_8041CB54[];
 extern void *MapViewerScene_vtable_8041CB74[];
-extern void *SpriteTestScene_vtable_8041CB94[];
+extern void *__vt__15clHidaka_test00[];
 extern int DbgMenu_bss_806D14C4;
 extern int DbgMenu_bss_806D14C0;
 extern int DbgMenu_data_8041C7E0[16];
@@ -778,7 +778,7 @@ extern "C" SceneWords *DbgScene09_Flash_Ctor(void)
     SceneWords *p = (SceneWords *)Alloc(0xC);
     if (p != 0) {
         SceneBase_Init(p);
-        p->vt = DbgMenu_data_8041CA94;
+        p->vt = __vt__15clHidaka_test08;
         p->w4 = 0;
         p->w8 = 0x1C;
     }
@@ -819,7 +819,7 @@ extern "C" SceneHdr *DbgScene11_Empty_Ctor(void)
     SceneHdr *p = (SceneHdr *)Alloc(4);
     if (p != 0) {
         SceneBase_Init(p);
-        p->vt = DbgMenu_data_8041CA54;
+        p->vt = __vt__15clHidaka_test10;
     }
     return p;
 }
@@ -1051,7 +1051,7 @@ extern "C" unsigned char TestMenuScrollList_Update(SpritePair *self)
 extern "C" SceneHdr *TestMenuPageD_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = DbgMenu_data_8041CA54;
+        self->vt = __vt__15clHidaka_test10;
         if (self != 0) {
             self->vt = MenuSceneBase_vtable_8041C9D4;
         }
@@ -1116,7 +1116,7 @@ extern "C" unsigned char TestMenuFourSprite_Update(SpritePair *self)
 extern "C" SceneJoint *TestMenuJointBrowser_Dtor(SceneJoint *self, short flag)
 {
     if (self != 0) {
-        self->vt = DbgMenu_data_8041CA94;
+        self->vt = __vt__15clHidaka_test08;
         if (self->view != 0) {
             delete self->view;
         }
@@ -2083,7 +2083,7 @@ extern "C" unsigned char DbgScene02_MapViewer_InputCheck(void)
 extern "C" SceneHdr *DbgScene01_SprMng2Test_Dtor(SceneHdr *self, short flag)
 {
     if (self != 0) {
-        self->vt = SpriteTestScene_vtable_8041CB94;
+        self->vt = __vt__15clHidaka_test00;
         fn_80121210();
         if (self != 0) {
             self->vt = MenuSceneBase_vtable_8041C9D4;
