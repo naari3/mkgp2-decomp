@@ -2484,7 +2484,7 @@
     "extabindex_SpriteSlot_SetMatrixSourceEnabled_WithReseed": "@eti_800238C4"
   },
   "src/game/SpriteSlot_InitNonLoop.c": {
-    "__ct__15NonLoopNormal3DFPvi": "clNormal3D_Construct"
+    "__ct__10clNormal3DFPCci": "clNormal3D_Construct"
   },
   "src/game/SpriteSlot_InitLoop.c": {
     "__ct__10clNormal3DFPCci": "clNormal3D_Construct"
