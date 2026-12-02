@@ -6,7 +6,7 @@ struct ResCtrl {
  ResCtrl(); ~ResCtrl() {}
 };
 extern "C" {
-void PreloadResource(int);void fn_80121E10(ResCtrl *);
+void PreloadResource(int);void ResCtrl_Clear(ResCtrl *);
 unsigned int SpriteHandle_CreateDefault(ResCtrl *,int);
 void SpriteHandle_SetActiveFlag(unsigned int,int);void SpriteHandle_RecomputeCull(unsigned int);
 int isJapanese();void TexMgr_SetTexture(TextManager *,const char *,...);
@@ -57,7 +57,7 @@ ItemSelectState::ItemSelectState() {
  ResCtrl res;
  res.resId=0x17bb;res.flag=1;res.x=lbl_806DB88C;res.y=lbl_806DB890;res.z=lbl_806DB8CC;
  sprites[0]=SpriteHandle_CreateDefault(&res,5);
- fn_80121E10(&res);
+ ResCtrl_Clear(&res);
  res.resId=portraitIndex()+0x1d23;res.flag=1;res.x=lbl_806DB900;res.y=lbl_806DB924;res.z=lbl_806DB8CC;
  sprites[1]=SpriteHandle_CreateDefault(&res,6);
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
@@ -84,12 +84,12 @@ ItemSelectState::ItemSelectState() {
    itemSprites[k++]=MakeCell(resource,ys);
  }
  }
- fn_80121E10(&res);
+ ResCtrl_Clear(&res);
  res.tail[1]=1;res.tail[2]=1;res.tail[3]=1;
  res.resId=0x1e3d;res.flag=1;res.x=lbl_806DB8DC;res.y=lbl_806DB934;res.scaleY=res.z=lbl_806DB8CC;
  res.scaleX=lbl_806DB938;
  sprites[3]=SpriteHandle_CreateDefault(&res,6);
- fn_80121E10(&res);
+ ResCtrl_Clear(&res);
  res.resId=0x17ed;res.flag=1;res.x=lbl_806DB900;res.y=lbl_806DB93C;res.z=lbl_806DB8CC;
  sprites[2]=SpriteHandle_CreateDefault(&res,6);
  {ResCtrl last;

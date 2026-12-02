@@ -68,7 +68,7 @@ public:
         ctrl.Show(lbl_806D9E30, lbl_806D9E34, lbl_806D9E24);
         unsigned int color = PackRGBA(r, g, b, (unsigned char)(lbl_806D9E78 * tween[0].v));
         ctrl.SetColor(color);
-        fn_8011FAFC(&ctrl, layer);
+        SpriteHandle_DrawOnce(&ctrl, layer);
     }
     unsigned char r, g, b, pad8B;
     int layer;

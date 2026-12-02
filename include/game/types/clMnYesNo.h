@@ -42,8 +42,8 @@ void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
 int fn_8020A788(FlowFader *fader);
 void PreloadResource(int id);
 void ReleaseResource(int id);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
-void fn_80121E10(ResCtrl *ctrl);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
+void ResCtrl_Clear(ResCtrl *ctrl);
 }
 
 struct clMnYesNoInterface : clMnTaskInterface {
@@ -90,12 +90,12 @@ struct clMnYesNoInterface : clMnTaskInterface {
     }
     /* Draws resource res at the absolute position (px, py). */
     void PutAbs(ResCtrl &c, int res, unsigned int col, float px, float py, int lay) {
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.resId = res;
         c.SetColor(col);
         c.SetScaleXY(scaleX, scaleY);
         c.Show(px, py, lbl_806DAB20);
-        fn_8011FAFC(&c, lay);
+        SpriteHandle_DrawOnce(&c, lay);
     }
 
     void SetSelected(bool sel) {
@@ -120,10 +120,10 @@ struct clMnYesNoInterface : clMnTaskInterface {
 
 /* Draws resource res of a clMnYesNoInterface member function at (ox, oy) in button space. */
 #define YN_PUT(c, res, col, ox, oy, lay) \
-    fn_80121E10(&c);                    \
+    ResCtrl_Clear(&c);                    \
     c.resId = res;                      \
     Place(c, col, ox, oy);              \
-    fn_8011FAFC(&c, lay)
+    SpriteHandle_DrawOnce(&c, lay)
 
 /* Same as clMnYesNoInterface::SetSelected, with the condition re-evaluated in place. */
 #define YESNO_SET_SELECTED(b, cond)                                                     \

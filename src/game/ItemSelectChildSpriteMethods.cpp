@@ -34,5 +34,5 @@ extern "C" void fn_8023E1E4(ItemSelectChildSprite *self, int item, unsigned char
 }
 extern "C" void fn_8023E2F8(ItemSelectChildSprite *self) {
     fn_8023D2B4(self->item);
-    fn_8011F994(3);
+    SpriteHandle_DrawSingleLayer(3);
 }

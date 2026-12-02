@@ -107,8 +107,8 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
  */
 
 extern "C" {
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
-void fn_80121E10(ResCtrl *ctrl);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
+void ResCtrl_Clear(ResCtrl *ctrl);
 float fn_8020A6CC(FlowFader *fader);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *a, TextManager *tm, int layer);
@@ -141,8 +141,8 @@ extern const float lbl_803C26AC[3];
  */
 
 extern "C" {
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
-void fn_80121E10(ResCtrl *ctrl);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
+void ResCtrl_Clear(ResCtrl *ctrl);
 float fn_8020A6CC(FlowFader *fader);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *a, TextManager *tm, int layer);
@@ -176,10 +176,10 @@ static inline void PlaceButton(clMnYesNoInterface *button, ResCtrl &c, unsigned 
 }
 
 #define PUT_BUTTON(c, res, col, ox, oy, lay) \
-    fn_80121E10(&c); \
+    ResCtrl_Clear(&c); \
     c.resId = res; \
     PlaceButton(this, c, col, ox, oy); \
-    fn_8011FAFC(&c, lay)
+    SpriteHandle_DrawOnce(&c, lay)
 
 static inline float SpriteX(const clMnYesNoInterface *button, float offset) {
     return offset * button->scaleX + (button->x + button->slideX);
@@ -204,18 +204,18 @@ static inline void DrawButtonSprites(clMnSelNo *button) {
     int lay = button->layer;
     unsigned int col = button->Color();
     float f = fn_8020A6CC(button->fade.p);
-    fn_80121E10(&c);
+    ResCtrl_Clear(&c);
     c.resId = 0x72F;
     PlaceButtonSprite(button, c, col, lbl_806DAB00[0], lbl_806DAB08[0]);
-    fn_8011FAFC(&c, lay);
-    fn_80121E10(&c);
+    SpriteHandle_DrawOnce(&c, lay);
+    ResCtrl_Clear(&c);
     c.resId = 0x72E;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px = ButtonX(button, lbl_806DAB00[1] + f);
     float py = SpriteY(button, lbl_806DAB08[1]);
     c.Show(px, py, lbl_806DAB20);
-    fn_8011FAFC(&c, lay);
+    SpriteHandle_DrawOnce(&c, lay);
 }
 
 
@@ -233,8 +233,8 @@ static inline float TextRow(float row, float origin) {
  */
 
 extern "C" {
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
-void fn_80121E10(ResCtrl *ctrl);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
+void ResCtrl_Clear(ResCtrl *ctrl);
 float fn_8020A6CC(FlowFader *fader);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *a, TextManager *tm, int layer);
@@ -311,22 +311,22 @@ static inline void DrawBackground(clMnSelYes *button) {
     int lay = button->layer;
     unsigned int col = button->Color();
     float f = -fn_8020A6CC(button->fade.p);
-    fn_80121E10(&c);
+    ResCtrl_Clear(&c);
     c.resId = 0x72F;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px = LocalX(button, lbl_806DAB00[0]);
     float py = LocalY(button, lbl_806DAB08[0]);
     c.Show(px, py, lbl_806DAB20);
-    fn_8011FAFC(&c, lay);
-    fn_80121E10(&c);
+    SpriteHandle_DrawOnce(&c, lay);
+    ResCtrl_Clear(&c);
     c.resId = 0x72E;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px2 = SlidingX(button, lbl_806DAB00[1], f);
     float py2 = LocalY(button, lbl_806DAB08[1]);
     c.Show(px2, py2, lbl_806DAB20);
-    fn_8011FAFC(&c, lay);
+    SpriteHandle_DrawOnce(&c, lay);
 }
 
 
@@ -765,7 +765,7 @@ void clMnSelYes::DrawLabel() {
         oy = lbl_806DAB8C;
     }
     if (promptActive && state <= 1) {
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.resId = 0x730;
         c.SetColor((col & ~0xFF) | fn_8020A788(fader70.p));
         float sy = scaleY * fn_8020A6CC(fader78.p);
@@ -774,7 +774,7 @@ void clMnSelYes::DrawLabel() {
         float px = scaleX * (lbl_803C2688[0] + f) + (x + slideX);
         float py = scaleY * (lbl_803C2694[0] + oy) + (y + slideY);
         c.Show(px, py, lbl_806DAB20);
-        fn_8011FAFC(&c, lay);
+        SpriteHandle_DrawOnce(&c, lay);
     }
     if (!isJapanese()) {
         int res = 0x729;
@@ -797,14 +797,14 @@ void clMnSelYes::DrawLabel() {
         py = scaleY * (lbl_803C2694[1] + oy) + (y + slideY);
         PutAbs(c, 0x729, col, px, py, lay);
     }
-    fn_80121E10(&c);
+    ResCtrl_Clear(&c);
     c.resId = buttonRes;
     c.SetColor(col);
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(this, lbl_803C2688[2] + f);
     float py = ButtonY(this, lbl_803C2694[2] + oy);
     c.Show(px, py, lbl_806DAB20);
-    fn_8011FAFC(&c, lay);
+    SpriteHandle_DrawOnce(&c, lay);
 }
 
 void clMnSelYes::DrawCredits() {
@@ -1012,7 +1012,7 @@ void clMnCdAllowDraw::Update() {
     c.SetScale(s);
     c.flipX = flag == 0;
     c.flipY = 0;
-    fn_8011FAFC(&c, layer);
+    SpriteHandle_DrawOnce(&c, layer);
     offset.p->Step();
     scale.p->Step();
     alpha.p->Step();

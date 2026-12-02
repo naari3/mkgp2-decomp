@@ -77,7 +77,7 @@ extern void Alloc();
 extern void __throw();
 extern void fn_801F7DAC();
 void HSD_StateInvalidate(int state);
-void fn_8011F994(int i);
+void SpriteHandle_DrawSingleLayer(int i);
 void PreviewModel_RenderLayer(int i);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
@@ -507,7 +507,7 @@ extern "C" {
 extern char Scene8015AFCC_vtable_8049003C[];
 extern char __vt__16clSceneInterface[];
 extern void MemoryManager_TimedFree(void *);
-extern void fn_80121210(void);
+extern void SpriteHandle_ResetAll(void);
 extern void PreviewModel_FreeLists(void);
 extern unsigned char clStream_IsPlaying(int);
 extern int fn_801932F8(void);
@@ -530,7 +530,7 @@ extern "C" {
 extern PlayerData g_playerData;
 extern const float lbl_806D8394,lbl_806D8398,lbl_806D839C;
 extern const float lbl_806D85D0,lbl_806D85D4,lbl_806D85D8,lbl_806D85DC,lbl_806D85E0;
-void fn_80121210(); void PreviewModel_InitLists();
+void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 void *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(void *,float,float);
 SelectPanel *clMnPedalSprTask_Create(int,int,int);
 void InitRumbleController(int); void fn_801699D8(int,int); void SetRumbleMode(int,int,int);
@@ -547,7 +547,7 @@ void clCSSceneCardBrowse::Destroy() { delete this; }
 
 clCSSceneCardBrowse::clCSSceneCardBrowse() {
     int i; int itemId; int extra;
-    fn_80121210(); PreviewModel_InitLists();
+    SpriteHandle_ResetAll(); PreviewModel_InitLists();
     active = 0; state = 0; timer = lbl_806D8394; mode = 0;
     driver = 0; player = &g_playerData; flag1c = 0; flag1d = 0; resource = 0x708;
     panel = clMnTimeSprTask_Create(0,0);
@@ -620,7 +620,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
 }
 
 clCSSceneCardBrowse::~clCSSceneCardBrowse() {
-    fn_80121210();
+    SpriteHandle_ResetAll();
     PreviewModel_FreeLists();
     if (clStream_IsPlaying(1)) {
         clStream_setVolume(1, fn_801932F8());
@@ -1317,7 +1317,7 @@ void clCSSceneCardBrowse::Draw()
         HSD_StateInvalidate(-1);
         for (int i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);
-            fn_8011F994(i);
+            SpriteHandle_DrawSingleLayer(i);
         }
         HSD_StateInvalidate(-1);
     }

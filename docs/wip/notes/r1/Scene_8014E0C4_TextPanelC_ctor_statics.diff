@@ -121,7 +121,7 @@ index 5fe80fd..2d2385a 100644
 -    stw r4, 0xc(r1)
 -    stw r3, 0x10(r1)
 -    stw r0, 0x14(r1)
--    bl fn_80121210
+-    bl SpriteHandle_ResetAll
 -    li r0, 0x0
 -    li r3, 0x30
 -    stb r0, 0x4(r29)
@@ -246,7 +246,7 @@ index 5fe80fd..2d2385a 100644
 +    int ids[4] = {316, 314, 218, 217};
 +    char *info;
 +
-+    fn_80121210();
++    SpriteHandle_ResetAll();
 +    done = 0;
 +    sprite = 0;
 +    sprite = new SceneSprite(ids[which], 1, 0);

@@ -137,11 +137,11 @@ public:
 };
 
 extern "C" {
-void fn_8011F994(int);
+void SpriteHandle_DrawSingleLayer(int);
 void fn_8011FAB8();
 void NamCamImage_Draw(NamCamImage *);
-void fn_80121E10(ResCtrl *);
-void fn_8011FAFC(ResCtrl *, int);
+void ResCtrl_Clear(ResCtrl *);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
 void *fn_801F8E58();
 void fn_801F8A34(void *, TextManager *, int);
 extern const float NamCamFlow_rodata_803BE434[];

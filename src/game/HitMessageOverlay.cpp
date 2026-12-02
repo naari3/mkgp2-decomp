@@ -136,8 +136,8 @@ extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *out
 #include "game/types/tween_set_order.h"
 void fn_8020A734(clFloatCounter *t, int frames, float from, float to);
 float fn_8020A6CC(clFloatCounter *t);
-void fn_80121E10(ResCtrl *c);
-void fn_8011FAFC(ResCtrl *c, int layer);
+void ResCtrl_Clear(ResCtrl *c);
+void SpriteHandle_DrawOnce(ResCtrl *c, int layer);
 extern void PreloadResource(int id);
 extern void ReleaseResource(int);
 }
@@ -236,7 +236,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         return 0;
     }
 
-    fn_80121E10(&c);
+    ResCtrl_Clear(&c);
     c.resId = 0xC6E;
     c.tail[0] = 1;
     c.tail[1] = 4;
@@ -244,28 +244,28 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
     c.SetScaleXY(lbl_806D4EB4, lbl_806D4EB8);
     c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
-    fn_8011FAFC(&c, 4);
+    SpriteHandle_DrawOnce(&c, 4);
 
     if (HitMessageOverlay_data_806CF278 != -1) {
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.resId = HitMessageOverlay_data_806CF278;
         c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.SetScaleXY(lbl_806D4EC0, lbl_806D4EC4);
         c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
-        fn_8011FAFC(&c, 4);
+        SpriteHandle_DrawOnce(&c, 4);
     }
 
     if (HitMessageOverlay_bss_806D1494 != -1) {
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.resId = HitMessageOverlay_bss_806D1494;
         c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.scaleY = c.scaleX = lbl_806D4EC8;
         c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
-        fn_8011FAFC(&c, 4);
+        SpriteHandle_DrawOnce(&c, 4);
     }
 
     if (HitMessageOverlay_data_806CF274 != -1) {
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         off = lbl_806D4E90;
         c.resId = HitMessageOverlay_data_806CF274;
         if (HitMessageOverlay_bss_806D1498 == 1) {
@@ -274,18 +274,18 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         c.Show(lbl_806D4EB0, off + (lbl_806D4EA8 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C))), lbl_806D4E94);
         c.SetScale(HitMessageOverlay_FrameUpdate_rodata_80328BC4[HitMessageOverlay_bss_806D1498]);
         c.rot = lbl_806D4EBC * HitMessageOverlay_bss_806D1484;
-        fn_8011FAFC(&c, 4);
+        SpriteHandle_DrawOnce(&c, 4);
     }
 
     {
         float blink = fn_8020A6CC(HitMessageOverlay_bss_806D1490);
         unsigned int col = (unsigned int)(lbl_806D4ED0 * blink) | 0xFFFFFF00;
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.resId = 0xC6C;
         c.Show(lbl_806D4EB0, lbl_806D4ED4 + (lbl_806D4EAC - fn_8020A6CC(HitMessageOverlay_bss_806D148C)), lbl_806D4E94);
         c.SetScale(lbl_806D4EDC * blink + lbl_806D4ED8);
         c.SetColor(col);
-        fn_8011FAFC(&c, 4);
+        SpriteHandle_DrawOnce(&c, 4);
     }
     return 1;
 }

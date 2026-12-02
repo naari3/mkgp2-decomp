@@ -19,7 +19,7 @@ void SpriteHandle_RecomputeCull(void *);
 void SpriteLayer_SetResource(void *, int);
 void fn_8011F804(void *, float, float);
 void fn_8011F744(void *, float, float);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 unsigned char IsRaceStarted();
 int fn_8020A9EC(int, float);
 }

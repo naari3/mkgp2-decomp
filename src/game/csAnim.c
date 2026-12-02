@@ -79,7 +79,7 @@ extern const char lbl_8035C678[] = "csAnim.cpp";
 extern const char lbl_8035C684[] = "clCSAnim::update() : ACT_JUMP    not found LABEL\n";
 #pragma force_active reset
 
-extern void fn_8011FAFC(void *res, void *arg);
+extern void SpriteHandle_DrawOnce(void *res, void *arg);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void ResCtrl_Init(void *res);
 
@@ -93,7 +93,7 @@ inline void fn_8013BA78(CSAnim *n) {
 
 void fn_8013AB74(CSAnim *n, void *arg, int id) {
     if ((id < 0 || n->id == id) && n->keys && (n->flags & 4)) {
-        fn_8011FAFC(&n->res, arg);
+        SpriteHandle_DrawOnce(&n->res, arg);
     }
     if (n->next) {
         fn_8013AB74(n->next, arg, id);

@@ -64,7 +64,7 @@ clMnSystem::~clMnSystem() {
     if (clStream_IsPlaying(1)) {
         clStream_stop(1);
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
     fn_801DAE54();
     delete (VObject *)g_pInputState;
     g_pInputState = 0;

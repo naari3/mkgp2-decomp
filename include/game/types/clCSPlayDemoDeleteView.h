@@ -67,7 +67,7 @@ void RankingTable_Init(void *);
 void fn_8013A6F8();
 void CourseBgm_Free();
 void HSD_FObjForceLinearInterp(int);
-void fn_80121210();
+void SpriteHandle_ResetAll();
 }
 
 static inline int Unref(RefObject162 *p) {

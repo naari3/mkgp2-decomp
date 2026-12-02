@@ -364,7 +364,7 @@ extern "C" void Draw__Q210nsMenuUtil12clSpriteNodeFv(PanelIcon *self)
         rc.tail[1] = 4;
         rc.tail[2] = 1;
     }
-    fn_8011FAFC(&rc, self->layer);
+    SpriteHandle_DrawOnce(&rc, self->layer);
 }
 ```
 

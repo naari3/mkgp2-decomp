@@ -23,8 +23,8 @@ struct HudSprite2457 {
     float x,y;
 };
 extern "C" {
-void fn_8011FAFC(ResCtrl *, int);
-void fn_80121E10(ResCtrl *);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
+void ResCtrl_Clear(ResCtrl *);
 void ReleaseResource(int);
 float fn_8020A6CC(HudTween *);
 int fn_8020A788(HudByteTween *);

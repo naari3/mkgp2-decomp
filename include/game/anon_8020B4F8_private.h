@@ -48,7 +48,7 @@ void fn_801FE554(FlowMgrInfo *mgr, PlayerData *pd);
 SceneBase *fn_801FA024(void);
 SceneBase *clEzNamCam2_Create(int chara, int arg);
 void fn_8011FAB8(void);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 unsigned char Sci2Card_GetByteFlag1224(void);

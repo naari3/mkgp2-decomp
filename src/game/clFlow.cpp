@@ -224,7 +224,7 @@ int GetDisplayBufferIndex();
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void fn_801DC870(int);
-void fn_80121210(); void clRom_PurgeAll();
+void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void MemoryManager_TimedFree(void *);
 void __dt__11clJobRunnerFv(void *, int);
 }
@@ -257,7 +257,7 @@ extern Sprite *lbl_806D1840, *lbl_806D1844;
 extern const float lbl_806D9890, lbl_806D98B8, lbl_806D98E0, lbl_806D9948, lbl_806D994C, lbl_806D9950;
 extern const float lbl_806D9954, lbl_806D9958, lbl_806D995C, lbl_806D991C;
 void fn_8002CFB8(int,int,int,int);
-void fn_801DAE54(); void fn_80121210(); void clRom_PurgeAll();
+void fn_801DAE54(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 void PreloadResource(int); int FlowTimer_Set(float);
 short *fn_801A0310(Sprite *, short);
@@ -297,7 +297,7 @@ clFlow::clFlow() {
 fn_8002CFB8(0,0,0,0);
 delete (VObject *)g_pInputState;
 g_pInputState=0;
-fn_801DAE54(); fn_80121210(); clRom_PurgeAll(); ProcessSystemTick(0);
+fn_801DAE54(); SpriteHandle_ResetAll(); clRom_PurgeAll(); ProcessSystemTick(0);
 PcbSlot_ResetScratchAreas(); CommBroadcast_ClearTable(); SyncSlot_Reset();
 PreloadResource(0x186E); PreloadResource(0x186F); PreloadResource(0x1870); PreloadResource(0x1871);
 PreloadResource(0x1872); PreloadResource(0x1873); PreloadResource(0x1874); PreloadResource(0x1875);
@@ -386,7 +386,7 @@ void clStream_stop(int arg);
 void clStream_StopAll(void);
 void FlowCoinDisplay_Show(int arg);
 void fn_801DAE54(void);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
 }
 clFlow::~clFlow() {
@@ -433,7 +433,7 @@ lbl_8067928C[j] = 0;
 delete (VObject *)g_pInputState;
 g_pInputState = 0;
 fn_801DAE54();
-fn_80121210();
+SpriteHandle_ResetAll();
 clRom_PurgeAll();
 }
 #pragma cplusplus reset
@@ -497,7 +497,7 @@ struct Menuranking_displayScene : MenuChildView { char state[0x3c - 4]; Menurank
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
 void fn_801A1280(); void fn_8020F290(); void *fn_801DAEC0(); void fn_801DABFC(void *);
-void GXDrawDone(); void fn_80121210(); void clRom_PurgeAll();
+void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void Sprite_SetAnimParam_p15(Sprite *, int, short);
 void fn_801A0550(struct Sprite *); void Sprite_Destroy(struct Sprite *, int);
@@ -529,7 +529,7 @@ if (next != -1) {
 GXDrawDone();
 delete self->child;
 self->child = 0;
-fn_80121210();
+SpriteHandle_ResetAll();
 clRom_PurgeAll();
 switch (next) {
 case 2:

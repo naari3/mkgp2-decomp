@@ -6,7 +6,7 @@ extern int g_characterId; /* g_ccClass: PlayerDataProgressPrivate.h */
 extern const float lbl_806D866C,lbl_806D8670,lbl_806D8674,lbl_806D8678,lbl_806D867C,lbl_806D8680;
 extern int Scene_8015BF18_rodata_80368C84[];
 unsigned char IsCardValid(); unsigned char PlayerData_AllCupsCleared3rd(PlayerData *,int);
-void SoundMgr_Play(int); void fn_80121210(); void fn_801426A0(void *,int,int);
+void SoundMgr_Play(int); void SpriteHandle_ResetAll(); void fn_801426A0(void *,int,int);
 void GXDrawDone();
 void Sprite_CreateWithParams(void *,int,int,float,float,float,float,float,float);
 }
@@ -23,7 +23,7 @@ inline ResultAward::ResultAward(int i) : idx(i), timer(0), phase(0), done(0), sp
     resource.SetColor(0xffffff00);
 }
 inline ResultIntro::ResultIntro(int i) {
-    fn_80121210(); idx=i; stage=0; timer=lbl_806D8678; on=0;
+    SpriteHandle_ResetAll(); idx=i; stage=0; timer=lbl_806D8678; on=0;
     sound=0x1f; soundStarted=0;
     env=new ResultEnvironment;
     model=new ResultInnerModel(0);

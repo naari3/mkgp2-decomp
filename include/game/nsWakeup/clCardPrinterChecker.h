@@ -8,7 +8,7 @@ struct clCardPrinterChecker : clInterface {
         ResCtrl rc;
         rc.resId = 0x891 + (frames >> 4) % 5;
         rc.Show(leftX, y, 1.0f);
-        fn_8011FAFC(&rc, 0);
+        SpriteHandle_DrawOnce(&rc, 0);
     }
     int StepStart() {
         PrintObject *self=this;
@@ -183,7 +183,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
         TexMgr_DrawText_Format_Variant2(1,212.0f,256.0f,lbl_806D32EC,(const char *)CardPrinterChecker_Draw_rodata_80312BA8[8+isJapanese()]);
         ResCtrl rc;
         rc.resId=0x735; rc.Show(320.0f,348.0f,1.0f);
-        fn_8011FAFC(&rc,0);
+        SpriteHandle_DrawOnce(&rc,0);
         break;
     }
     case 5: {
@@ -208,7 +208,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
         { ResCtrl right;
         right.resId=0x896+(self->frames>>4)%4;
         right.Show(self->rightX,self->y,1.0f);
-        fn_8011FAFC(&right,0); }
+        SpriteHandle_DrawOnce(&right,0); }
         break;
     }
     case 6: CardPrinterChecker_DrawErrorOverlay(self->job.p); break;

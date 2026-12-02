@@ -111,7 +111,7 @@ inline void nsWakeup::clSteerChecker::Draw() {
         rc.width=540.0f; rc.height=380.0f;
         rc.Show(320.0f,240.0f,1.0f);
         rc.SetColor(0xFFFFFF7F);
-        fn_8011FAFC(&rc,7);
+        SpriteHandle_DrawOnce(&rc,7);
     }
 }
 extern "C" inline clInterface *CardTaskWelcome_New() { return new WelcomeObject; }

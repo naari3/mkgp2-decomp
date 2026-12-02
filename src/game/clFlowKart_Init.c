@@ -170,7 +170,7 @@ void fn_8011FAB8(); void fn_801A1280();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
 void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
 void fn_801A1174(int,int,int,int,int); void fn_801A1128(float,float); void fn_801A0DF0();
-void* fn_801F8E58(); void fn_801F8A34(void*,void*,int); void fn_8011FAFC(void*,int); void fn_801A0004(void*);
+void* fn_801F8E58(); void fn_801F8A34(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void fn_801A0004(void*);
 void RumbleUpdate(); void fn_801699D8(unsigned int,unsigned char);
 void PlaySelectChangeSE(); int FlowGuide_Close(); int fn_801B8398(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
@@ -422,7 +422,7 @@ void clFlowKart::Draw() {
         fn_801A0DF0();
         fn_801F8A34(fn_801F8E58(), texture, 5);
         if (selection == 1) {
-            fn_8011FAFC(&resource, 5);
+            SpriteHandle_DrawOnce(&resource, 5);
         }
     }
     if (sprites[0] != 0) fn_801A0004(sprites[0]);

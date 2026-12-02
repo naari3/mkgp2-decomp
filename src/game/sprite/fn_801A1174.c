@@ -19,7 +19,7 @@ extern int lbl_806D16E8;
 extern SprMgr lbl_8067897C;
 extern int lbl_80496BD8[24];
 extern void *lbl_80678A0C[];
-extern void fn_80121E10(ResCtrl *rc);
+extern void ResCtrl_Clear(ResCtrl *rc);
 extern void *SpriteHandle_CreateDefault(ResCtrl *rc, void *dst);
 
 static inline int IsSpecial(int id) {
@@ -38,7 +38,7 @@ void fn_801A1174(int id, void *dst, short a, short b, short c) {
     if (lbl_806D16E8 < 199) {
         lbl_8067897C.id = id;
         rc = &lbl_8067897C.rc;
-        fn_80121E10(rc);
+        ResCtrl_Clear(rc);
         rc->id = id;
         if (a > 0 || b > 0 || c > 0) {
             lbl_8067897C.rc.mode = 4;

@@ -5867,7 +5867,7 @@ unsigned char data[8];
 };
 extern "C"{
 
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void SpriteHandlePool_GC(void);
 }
 
@@ -5880,7 +5880,7 @@ if (phase == 0) {
 self->cursor = 4;
 self->sub = -1;
 self->lampTester = new LampTester(0);
-fn_80121210();
+SpriteHandle_ResetAll();
 }
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);

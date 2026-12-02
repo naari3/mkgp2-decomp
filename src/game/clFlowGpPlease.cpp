@@ -45,7 +45,7 @@ void FKDrawView_SetLayerAndSprite(void *, int);
 void FKDrawView_SetLayer(void *, int);
 void FKDrawView_SetAlpha(void *, float);
 void fn_801D878C(void *);
-void fn_8011FAFC(ResCtrl *, int);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
 void fn_8011FAB8(void);
 int VSMode_SeedRandomItemSequence(int, int, int);
 void FlowCoinDisplay_Show(int);

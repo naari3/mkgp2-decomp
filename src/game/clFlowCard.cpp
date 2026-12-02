@@ -226,7 +226,7 @@ void DebugPrintf(const char *fmt, ...);
 int isJapanese(void);
 void FlowTimer_Set(float b);
 void fn_8011FAB8(void);
-void fn_8011FAFC(ResCtrl *r, int layer);
+void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void fn_801A0004(Sprite *s);
 unsigned char Sprite_AdvanceAnim(Sprite *s, float step);
 void *fn_801F8E58(void);
@@ -441,7 +441,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         rc.SetSize(lbl_806D9A24, lbl_806D9A28);                         \
         rc.Show(lbl_806D9A2C, lbl_806D9A30, lbl_806D9A34);              \
         rc.SetColor(0xFF);                                              \
-        fn_8011FAFC(&rc, 6);                                            \
+        SpriteHandle_DrawOnce(&rc, 6);                                            \
         TextSprite t;                                                   \
         fn_801F8FCC(&t, 1);                                             \
         t.visible = 1;                                                  \
@@ -724,7 +724,7 @@ extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
 void fn_8019FF6C(Sprite *s, int a);
 void RumbleUpdate(void);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
 void fn_80169C44(void);
 void CardRegister_KickoffArm(void);
@@ -1753,7 +1753,7 @@ extern const float lbl_806D9A5C;
 extern const double lbl_806D9A60;
 extern const float lbl_806D9A6C;
 int fn_801F9778(unsigned short ch);
-void fn_80121E10(ResCtrl *rc);
+void ResCtrl_Clear(ResCtrl *rc);
 double sin(double x);
 }
 
@@ -1776,13 +1776,13 @@ static inline void DrawKeyGroup(KeyBoard &board, int g) {
         ResCtrl rc;
         rc.resId = kg.img[n].res;
         rc.Show(kg.img[n].x, kg.img[n].y, lbl_806D9A34);
-        fn_8011FAFC(&rc, 7);
+        SpriteHandle_DrawOnce(&rc, 7);
     }
     {
         ResCtrl lc;
         lc.resId = res;
         lc.Show(kg.label.x, kg.label.y, lbl_806D9A34);
-        fn_8011FAFC(&lc, 7);
+        SpriteHandle_DrawOnce(&lc, 7);
     }
 }
 
@@ -2946,16 +2946,16 @@ void NameEntry::DrawKeys() {
                 rc.t2 = 1;
                 unsigned char al = (int)(255.0f * a);
                 rc.SetColor(0xFFFFFF00 | al);
-                fn_8011FAFC(&rc, 7);
+                SpriteHandle_DrawOnce(&rc, 7);
             }
-            fn_80121E10(&rc);
+            ResCtrl_Clear(&rc);
             rc.resId = k->res;
             rc.Show(k->x, k->y, 1.0f);
             float sy = k->blink == 1 ? 1.0f : 0.25f * CardSinF(3.141592653589793 * k->t) + 1.0f;
             float sx = k->blink == 1 ? 1.0f : 0.25f * CardSinF(3.141592653589793 * k->t) + 1.0f;
             rc.scaleX = sx;
             rc.scaleY = sy;
-            fn_8011FAFC(&rc, 7);
+            SpriteHandle_DrawOnce(&rc, 7);
         }
     }
 }
@@ -2982,7 +2982,7 @@ void NameEntry::Draw() {
         if (i == name.pos) {
             rc.SetColor(0xE0E020FF);
         }
-        fn_8011FAFC(&rc, 7);
+        SpriteHandle_DrawOnce(&rc, 7);
     }
     DrawKeyGroups(board);
     fn_802321F8(GetFader());
@@ -3560,7 +3560,7 @@ extern "C" void KeyLabel_ShowList(const KeyLabel *list, int n, int layer) {
     const KeyLabel *p = list;
     for (int i = 0; i < n; i++) {
         ResCtrl r = KeyLabel_MakeResCtrl(p);
-        fn_8011FAFC(&r, layer);
+        SpriteHandle_DrawOnce(&r, layer);
         p++;
     }
 }
@@ -3608,7 +3608,7 @@ int clFlowCard::Update() {
             readOk = read->readOk;
             delete read;
             read = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (ServiceValue_Get() == 1 || !ServiceEnable_Get()) {
                 state = 6;
@@ -3634,7 +3634,7 @@ int clFlowCard::Update() {
         if (buy->IsDone() == 1) {
             delete buy;
             buy = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_GetByteFlag1224() == 1) {
                 print = new PrintJob();
@@ -3652,7 +3652,7 @@ int clFlowCard::Update() {
             }
             delete entry;
             entry = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (newCard == 1) {
                 buy = new CardBuy(1);
@@ -3670,7 +3670,7 @@ int clFlowCard::Update() {
         if (coin->IsDone() == 1) {
             delete coin;
             coin = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_GetUnpackStatusCode() == 1) {
                 name = new NameEntry(IsAsciiKeyboard());
@@ -3685,7 +3685,7 @@ int clFlowCard::Update() {
         if (name->IsDone() == 1) {
             delete name;
             name = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             clRom_PurgeAll();
             state = 3;
             sprites->show = 0;

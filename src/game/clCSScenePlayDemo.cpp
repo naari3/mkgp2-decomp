@@ -172,7 +172,7 @@ extern "C" LoaderDelete162 *DemoRace_Destroy(LoaderDelete162 *s, short flag) {
         ProcessSystemTick(0);
         delete lbl_806D10AC;
         lbl_806D10AC = 0;
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clRom_PurgeAll();
         ProcessSystemTick(0);
         if (flag > 0) MemoryManager_TimedFree(s);
@@ -349,7 +349,7 @@ extern "C" int DemoRace_Tick(LoaderTick163 *s) {
 }
 
 extern "C" LoaderInit163 *DemoRace_Init(LoaderInit163 *s, int index, int record) {
-    fn_80121210();
+    SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
     fn_801E93A0();
     ReplayRandCursor_Reset(REG_ARGS1(0));

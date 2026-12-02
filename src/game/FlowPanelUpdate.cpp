@@ -25,9 +25,9 @@ static inline void ClosePanel(FlowPanel *self) {
             TexMgr_SetTexture(self->texts[i]->tm(), lbl_806DA1AC);
             self->texts[i]->tm()->color = 0xFFFFFF00;
         }
-        fn_80121E10(self->icons[1]);
-        fn_80121E10(self->icons[0]);
-        fn_80121E10(self->icons[2]);
+        ResCtrl_Clear(self->icons[1]);
+        ResCtrl_Clear(self->icons[0]);
+        ResCtrl_Clear(self->icons[2]);
         if (self->labelB) fn_801A0500(self->labelB);
         fn_801FE1D0();
     }

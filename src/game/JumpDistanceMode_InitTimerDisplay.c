@@ -23,7 +23,7 @@ struct ResCtrl {
     ~ResCtrl() {}
 };
 extern "C" void *SpriteHandle_CreateDefault(ResCtrl *, int);
-extern "C" void fn_80121E10(ResCtrl *);
+extern "C" void ResCtrl_Clear(ResCtrl *);
 extern const float lbl_806DAD70;
 extern const float lbl_806DAD7C;
 extern const float lbl_806DAE10;
@@ -41,7 +41,7 @@ struct JumpTimer {
  * away, but it splits the block, so the tens digit stays computed before
  * the reset call instead of being substituted into its use. */
 static inline void ResetDesc(ResCtrl *rc) {
-    if (rc) fn_80121E10(rc);
+    if (rc) ResCtrl_Clear(rc);
 }
 JumpTimer::JumpTimer(int input) {
     state = 0;

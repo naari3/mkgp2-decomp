@@ -129,7 +129,7 @@ void clMnSystem01Battle::Update() {
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);
     ctrl.SetColor(a);
-    fn_8011FAFC(&ctrl, 7);
+    SpriteHandle_DrawOnce(&ctrl, 7);
     fade.p->Step();
 }
 

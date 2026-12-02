@@ -15,7 +15,7 @@ extern char s_clCDispInterface[8];
 void *fn_80271340(void *p, int offset, void *from, void *to, int rethrow);
 void SetValue__9clTimDispFf(void *gauge, float v);
 void fn_8020ED30(FlowSceneList *list);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 }
 
 void HudManager::SetSpeed(float v) {
@@ -50,5 +50,5 @@ HudManager::~HudManager() {
             parts[i] = 0;
         }
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }

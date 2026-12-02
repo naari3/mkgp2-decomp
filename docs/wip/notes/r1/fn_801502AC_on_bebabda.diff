@@ -8,7 +8,7 @@ index e25e68e..adda9ef 100644
  extern void clNormal3D_Construct();
 -extern void clNormal3D_SetScale();
 +void clNormal3D_SetScale(void *o, int idx, float a, float b, float c, float d);
- void fn_80121210(void);
+ void SpriteHandle_ResetAll(void);
  extern void __ct__9clCSModelFPvUc();
  extern void fn_80140874();
 @@ -500,7 +500,7 @@ extern unsigned int lbl_806D8104;

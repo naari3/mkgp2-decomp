@@ -52,8 +52,8 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 const char *fn_8023DAA8(int item);
 void DebugPrintf(const char *fmt, ...);
-void fn_8011FAFC(ResCtrl *rc, int a);
-void fn_8011F994(int mode);
+void SpriteHandle_DrawOnce(ResCtrl *rc, int a);
+void SpriteHandle_DrawSingleLayer(int mode);
 void fn_8011FAB8(void);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *ctx, InfoText *text, int a);
@@ -227,8 +227,8 @@ void clItemViewer::Draw() {
         ((unsigned char)(int)(255.0f * color[1]) << 16) |
         ((unsigned char)(int)(255.0f * color[2]) << 8) | 0xFF;
     rc.SetColor(c);
-    fn_8011FAFC(&rc, 0);
-    fn_8011F994(0);
+    SpriteHandle_DrawOnce(&rc, 0);
+    SpriteHandle_DrawSingleLayer(0);
     if (model) {
         model->Render();
     }

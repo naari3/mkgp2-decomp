@@ -484,7 +484,7 @@ extern "C" {
 extern int g_cupId;
 extern void DebugPrintf(const char *fmt, ...);
 extern void fn_8014017C(void *p);
-extern void fn_8011F994(int i);
+extern void SpriteHandle_DrawSingleLayer(int i);
 }
 
 struct ResultSceneX : SceneBase {
@@ -563,7 +563,7 @@ struct ResultInner : ResultInnerBase {
 extern "C" {
 extern void Sprite_Destroy(void *s, int flag);
 extern void fn_80140810(void *p, int flag);
-extern void fn_80121210(void);
+extern void SpriteHandle_ResetAll(void);
 }
 
 struct ResultPart {
@@ -585,7 +585,7 @@ ResultPartB::~ResultPartB() {
     Sprite_Destroy(sprite, 1);
     fn_80140810(p1c, 1);
     delete inner;
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 extern "C" void fn_80192348(int id);
@@ -694,7 +694,7 @@ ResultPartY::~ResultPartY() {
     delete pair;
     if (buf) delete buf;
     delete karts;
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 struct ItemMsgWnd {
@@ -972,7 +972,7 @@ struct ResultSceneA : SceneBase {
 extern "C" {
 
 extern void MemoryManager_TimedFree(void *p);
-extern void fn_8011FAFC(void *p, int n);
+extern void SpriteHandle_DrawOnce(void *p, int n);
 extern void fn_801A0004(void *p);
 extern void fn_80160588(void *self, int n, bool confirm);
 extern void fn_80161720(CoinPopupDetail *self);
@@ -1015,7 +1015,7 @@ typedef struct {
 
 void fn_8015E804(Obj8015E804 *o) {
     if (o->mode != 1) {
-        fn_8011FAFC(o->sub, 3);
+        SpriteHandle_DrawOnce(o->sub, 3);
         fn_801A0004(o->p6c);
     }
 }
@@ -1067,10 +1067,10 @@ void fn_8015E48C(Obj8015E48C *o) {
     if (o->on) {
         o->inner->v1C();
         fn_8014017C(o->p1c);
-        fn_8011FAFC(o->res28, 0);
-        fn_8011FAFC(o->res80, 7);
+        SpriteHandle_DrawOnce(o->res28, 0);
+        SpriteHandle_DrawOnce(o->res80, 7);
         if (o->stage >= 3) fn_801A0004(o->p24);
-        for (i = 0; i < 8; i++) fn_8011F994(i);
+        for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
         o->on = 0;
     }
@@ -1120,7 +1120,7 @@ void Draw__17clCSPartsGetTitleFv(ResultScreen *s) {
 }
 
 
-extern void fn_80121E10(ResCtrlR *r);
+extern void ResCtrl_Clear(ResCtrlR *r);
 extern void fn_8011FAFC_r(ResCtrlR *r, int n);
 extern const float lbl_806D87CC;
 extern const float lbl_806D87D0;
@@ -1151,7 +1151,7 @@ void fn_8016039C(CoinPopupDetail *o) {
         fn_8011FAFC_r(&r, 4);
         fn_801A0004(o->h5c.s);
         if (o->extra) {
-            fn_80121E10(&r);
+            ResCtrl_Clear(&r);
             r.id = 0x1aea;
             r.enable = 1;
             r.x = lbl_806D87D4;
@@ -1159,7 +1159,7 @@ void fn_8016039C(CoinPopupDetail *o) {
             r.z = lbl_806D87DC;
             fn_8011FAFC_r(&r, 4);
             fn_801A0004(o->h64.s);
-            fn_80121E10(&r);
+            ResCtrl_Clear(&r);
             r.id = 0x1875;
             r.enable = 1;
             r.x = lbl_806D87E4;
@@ -1167,7 +1167,7 @@ void fn_8016039C(CoinPopupDetail *o) {
             r.z = lbl_806D87DC;
             fn_8011FAFC_r(&r, 4);
             fn_801A0004(o->h68.s);
-            fn_80121E10(&r);
+            ResCtrl_Clear(&r);
             r.id = 0x1874;
             r.enable = 1;
             r.x = lbl_806D87EC;
@@ -1468,18 +1468,18 @@ static inline void RYKarts_Draw(RYKarts *k) {
 }
 
 static inline void RYBuf_Draw(char *buf) {
-    fn_8011FAFC(buf + 0x58, 0);
-    fn_8011FAFC(buf, 0);
+    SpriteHandle_DrawOnce(buf + 0x58, 0);
+    SpriteHandle_DrawOnce(buf, 0);
 }
 
 void fn_8015DEBC(ResultPartYD *o) {
     if (o->active) {
         RYBuf_Draw(o->buf);
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         RYPair_Draw(o->pair);
         fn_8011FAB8();
         RYKarts_Draw(o->karts);
-        fn_8011FAFC(o->res90, 7);
+        SpriteHandle_DrawOnce(o->res90, 7);
         HSD_StateInvalidate(-1);
         o->active = 0;
     }
@@ -2591,7 +2591,7 @@ struct ResultFlakes : RYPair {
 };
 
 ResultPartY::ResultPartY(int n) {
-    fn_80121210();
+    SpriteHandle_ResetAll();
     mode = fn_80169E20();
     half = n / 2;
     idx = n;

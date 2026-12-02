@@ -26,7 +26,7 @@ void PlayerData_RefreshAllCupsComplete(void *);
 void HSD_StateInvalidate(unsigned int);
 void fn_8021A0D0(ContinueSettings *);
 void fn_802043B8(FlowSceneList *, int);
-void fn_8011FAFC(ResCtrl *, int);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
 }
 inline clRsContinue::clRsContinue()
     : child(0), route(5), list(new SceneListImpl), fader(new FlowFaderI)
@@ -85,7 +85,7 @@ void clRsContinue::Update() {
     ctrl.SetSize(lbl_806DBFCC, lbl_806DBFD0);
     ctrl.Show(lbl_806DBFD4, lbl_806DBFD8, lbl_806DBFDC);
     ctrl.SetColor(color);
-    fn_8011FAFC(&ctrl, 7);
+    SpriteHandle_DrawOnce(&ctrl, 7);
     fader.p->Step();
 }
 

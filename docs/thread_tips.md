@@ -171,7 +171,7 @@ Remaining in range (not done, why), as of PR #247:
   - clFlowItem_Draw: walker regalloc; the C body is in `#if 0`.
   - SpriteAnimParamBlock_Reload: dead row counter.
   - clFlowRound_Dtor: DONE in PR #273 (TU owns .data 0x8049AE70..0x8049AFD0).
-  - JumpDistanceMode_InitTimerDisplay: about 20 lines off. The tens-digit value is computed after `fn_80121E10` instead of before, and one `lis` gets scheduled differently. C draft: docs/wip/notes/JumpDistanceMode_InitTimerDisplay_draft.cpp. (clFlowRound_Dtor draft: notes/clFlowRound_Dtor_draft.cpp.)
+  - JumpDistanceMode_InitTimerDisplay: about 20 lines off. The tens-digit value is computed after `ResCtrl_Clear` instead of before, and one `lis` gets scheduled differently. C draft: docs/wip/notes/JumpDistanceMode_InitTimerDisplay_draft.cpp. (clFlowRound_Dtor draft: notes/clFlowRound_Dtor_draft.cpp.)
   - Done after #247: JumpDistanceMode_Init (#263), clFlowRound_Draw/Dtor, clFlowCup_Draw, Update__9clMnLabelFv (#273).
   - SoundMgr_Play: C draft notes/SoundMgr_Play_draft.c is structurally equal. About 40 normalized lines remain, all register numbering (find-loop walker r6/r7, bubble i/q swapped).
   - clFlowRound_Init: draft notes/clFlowRound_Init_draft.cpp. Only the 4-iteration slot loop differs: the target uses an offset IV (`addi r0,r27,0x2c; stwx r6,r31,r0`) and mine a pointer IV (`stw 44(r29)`). Tried 2D-array, ctor form, unsigned, do-while and pointer forms.

@@ -25,7 +25,7 @@ extern const float lbl_806DAD70;
 extern const float lbl_806DAD7C;
 extern const float lbl_806DAE10;
 extern float JumpDistanceMode_rodata_803C3CF0[];
-void fn_80121E10(ResCtrl *rc);
+void ResCtrl_Clear(ResCtrl *rc);
 unsigned int SpriteHandle_CreateDefault(ResCtrl *rc, int layer);
 }
 
@@ -45,7 +45,7 @@ extern "C" TimerDisplay *JumpDistanceMode_InitTimerDisplay(TimerDisplay *self, i
         rc.y = JumpDistanceMode_rodata_803C3CF0[1];
         rc.z = lbl_806DAD70;
         self->sprites[0] = SpriteHandle_CreateDefault(&rc, 4);
-        fn_80121E10(&rc);
+        ResCtrl_Clear(&rc);
         rc.resId = 0x1ECD;
         rc.flag = 1;
         rc.x = JumpDistanceMode_rodata_803C3CF0[2];
@@ -57,7 +57,7 @@ extern "C" TimerDisplay *JumpDistanceMode_InitTimerDisplay(TimerDisplay *self, i
         rc.y = JumpDistanceMode_rodata_803C3CF0[5];
         rc.z = lbl_806DAD70;
         self->sprites[2] = SpriteHandle_CreateDefault(&rc, 4);
-        fn_80121E10(&rc);
+        ResCtrl_Clear(&rc);
         rc.resId = 0x1B73;
         rc.flag = 1;
         rc.x = JumpDistanceMode_rodata_803C3CF0[6];
@@ -65,7 +65,7 @@ extern "C" TimerDisplay *JumpDistanceMode_InitTimerDisplay(TimerDisplay *self, i
         rc.z = lbl_806DAD70;
         self->sprites[3] = SpriteHandle_CreateDefault(&rc, 4);
         d = (value / 100) % 10;
-        fn_80121E10(&rc);
+        ResCtrl_Clear(&rc);
         rc.resId = d != 0 ? d + 0x1B73 : 0x1ECD;
         rc.flag = 1;
         rc.x = JumpDistanceMode_rodata_803C3CF0[8];
@@ -74,7 +74,7 @@ extern "C" TimerDisplay *JumpDistanceMode_InitTimerDisplay(TimerDisplay *self, i
         rc.scaleY = rc.scaleX = lbl_806DAE10;
         self->sprites[4] = SpriteHandle_CreateDefault(&rc, 4);
         t = (value / 10) % 10;
-        fn_80121E10(&rc);
+        ResCtrl_Clear(&rc);
         rc.resId = t + 0x1B73;
         rc.flag = 1;
         rc.x = JumpDistanceMode_rodata_803C3CF0[10];
@@ -82,7 +82,7 @@ extern "C" TimerDisplay *JumpDistanceMode_InitTimerDisplay(TimerDisplay *self, i
         rc.z = lbl_806DAD70;
         rc.scaleY = rc.scaleX = lbl_806DAE10;
         self->sprites[5] = SpriteHandle_CreateDefault(&rc, 4);
-        fn_80121E10(&rc);
+        ResCtrl_Clear(&rc);
         rc.resId = value % 10 + 0x1B73;
         rc.flag = 1;
         rc.x = JumpDistanceMode_rodata_803C3CF0[12];

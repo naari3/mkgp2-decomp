@@ -90,7 +90,7 @@
 +addi r30, r30, 0x28
  blt .L
  addi r3, r1, 0xb8
- bl fn_80121E10
+ bl ResCtrl_Clear
 @@ -344,8 +345,8 @@
  stfs f3, 0xcc(r1)
  stfs f2, 0xd0(r1)

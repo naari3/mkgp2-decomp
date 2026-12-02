@@ -87,7 +87,7 @@ extern const float lbl_806D7B38;
 extern const float lbl_806D7B3C;
 extern const short RankPanel_80144430_rodata_80361D60[][2];
 extern void ResCtrl_Init();
-void fn_8011FAFC(struct ResCtrl *ctrl, int layer);
+void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 extern const float lbl_806D7B4C;
 extern void dtor_80082960();
 void *FUN_8003b120(unsigned long n);

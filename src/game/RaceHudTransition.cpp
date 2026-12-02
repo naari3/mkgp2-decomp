@@ -2,7 +2,7 @@
 #include "game/types/clResult.h"
 struct HudModeInput { virtual void Destroy(int); };
 extern "C" {
-void fn_801A1280(); void fn_8011F994(int); void fn_8012094C(); void fn_801A0B70(int); void fn_8020F290();
+void fn_801A1280(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void fn_801A0B70(int); void fn_8020F290();
 extern HudModeInput *g_pInputState;
 extern void *lbl_806D1A88;
 void fn_801F9888(); void fn_80209FA4(); void PreviewModel_FreeLists();
@@ -32,8 +32,8 @@ int clResult::Update() {
                 scene=0;
             }
         }
-        fn_80121210();
-        fn_8012094C();
+        SpriteHandle_ResetAll();
+        ResEntry_ReleaseAll();
         clRom_PurgeAll();
         fn_801A0B70(1);
         fn_801F8E54();
@@ -53,6 +53,6 @@ void clResult::Draw() {
     if (scene) {
         if (!scene->done) scene->Draw();
         fn_80218B5C((MenuDisplay *)display);
-        fn_8011F994(7);
+        SpriteHandle_DrawSingleLayer(7);
     }
 }

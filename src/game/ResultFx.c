@@ -101,7 +101,7 @@ extern void fn_8016918C(int, int, float, float, float, float, float, float, floa
 static inline void fn_8016918C_Reordered(int obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a) { fn_8016918C(obj, id, x, y, sx, sy, r, g, b, a, flag); }
 #define fn_8016918C fn_8016918C_Reordered
 #endif
-extern void fn_8011FAFC(void *res, int n);
+extern void SpriteHandle_DrawOnce(void *res, int n);
 extern const char *fn_8013BFF8(int cup, int line, int lang);
 extern unsigned char IsCardValid(void);
 extern int MiniGame_GetTimerValue(void);
@@ -488,7 +488,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
     rc.y = 238.0f;
     rc.z = 1.0f;
     rc.SetColor((unsigned char)alpha | 0xFFFFFF00);
-    fn_8011FAFC(&rc, 5);
+    SpriteHandle_DrawOnce(&rc, 5);
     TexMgr t0;
     TexMgr t1;
     TexMgr t2;

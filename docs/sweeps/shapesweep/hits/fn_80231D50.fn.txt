@@ -11,10 +11,10 @@ void clFAllDisp::Draw() {
         t0 = -19.2f;
         r.Show(px, y + t0 + slide.p->Value(), 1.0f);
         r.SetScale(s);
-        fn_8011FAFC(&r, 3);
+        SpriteHandle_DrawOnce(&r, 3);
         r.mode = 3;
         r.SetColor(fade.p->Value() | 0xFFFFFF00);
-        fn_8011FAFC(&r, 3);
+        SpriteHandle_DrawOnce(&r, 3);
     }
     fade.p->Step();
     slide.p->Step();

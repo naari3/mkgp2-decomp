@@ -362,7 +362,7 @@ extern void __construct_array();
 extern void __construct_new_array();
 extern void clNormal3D_Construct();
 void clNormal3D_SetScale(void *o, int a, float x, float y, float z, float w);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 extern void __ct__9clCSModelFPvUc();
 extern void fn_80140874();
 void *SceneCache_AcquireNormal(void *spr, int phase);
@@ -397,7 +397,7 @@ extern unsigned char ServiceEnable_Get(void);
 extern void ServiceMode_UpdateScheduleGate(void);
 extern unsigned char ServiceValue_Get(void);
 extern void __cvt_fp2unsigned();
-void fn_8011F994(int layer);
+void SpriteHandle_DrawSingleLayer(int layer);
 #ifdef __MWERKS__
 extern void fn_80169334(int a, int res, int b, float x, float y, float sx, float sy, float alpha);
 #else
@@ -469,8 +469,8 @@ extern int NamCam_GetImageHandle(void *out, int arg);
 extern void NamCam_LoadImage(void *handle, void *buf, void *out);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 extern void ResCtrl_Init();
-void fn_8011FAFC(struct ResCtrl *c, int layer);
-extern void fn_80121E10(struct ResCtrl *c);
+void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
+extern void ResCtrl_Clear(struct ResCtrl *c);
 #ifdef __MWERKS__
 extern void fn_801698B4(int layer, int id, int flag, float x, float y);
 #else
@@ -1382,7 +1382,7 @@ void SetResourceLoadingFlag(int);
 void SetSyncTarget(int);
 unsigned char VBlankValue_Get(void);
 void clRom_PurgeAll(void);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void *clCSPartsSales_Create(int);
 void *fn_80163614(void *);
 void fn_801933D0(int);
@@ -2324,7 +2324,7 @@ static inline void RaceDrawLogo(float alpha) {
         c.SetSize(w, h);
         c.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
         c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f, 1.0f);
-        fn_8011FAFC(&c, 6);
+        SpriteHandle_DrawOnce(&c, 6);
     }
 }
 
@@ -2845,11 +2845,11 @@ extern "C" void *fn_80157820(void *l) {
 #pragma auto_inline on
 inline void clCSPartsNamcam::Draw() {
     FadeHolder2 *self = (FadeHolder2 *)this;
-    fn_8011F994(0);
+    SpriteHandle_DrawSingleLayer(0);
     if (self->fade != 0) {
         FlashFadeOverlay_Draw(self->fade, 145.0f, 20.0f, 465.0f, 260.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
     }
-    fn_8011F994(1);
+    SpriteHandle_DrawSingleLayer(1);
     if (self->alpha > 0.0f) {
         DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
     }
@@ -2965,7 +2965,7 @@ inline clCSPartsNamcam::~clCSPartsNamcam() {
             MemoryManager_TimedFree(cam);
         }
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
 #pragma use_lmw_stmw on
@@ -3311,7 +3311,7 @@ inline clCSPartsExplain::~clCSPartsExplain() {
     fn_8013A6F8();
     delete lbl_806D10AC;
     lbl_806D10AC = 0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
@@ -3367,7 +3367,7 @@ inline void clCSPartsSales::Draw() {
     if (this->on1B0) {
         fn_8014017C(this->obj1AC);
     }
-    fn_8011F994(0);
+    SpriteHandle_DrawSingleLayer(0);
     this->list->FlushAll();
     if (this->pair != 0) {
         this->pair->Draw();
@@ -3720,7 +3720,7 @@ inline clCSPartsSales::~clCSPartsSales() {
     this->arr = 0;
     delete lbl_806D10AC;
     lbl_806D10AC = 0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
@@ -3837,7 +3837,7 @@ inline clCSPartsNintendo::~clCSPartsNintendo() {
     if (self->pal != 0) {
         TEXReleasePalette(&self->pal);
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
 #pragma use_lmw_stmw on
@@ -3932,7 +3932,7 @@ inline clCSPartsNamco::~clCSPartsNamco() {
     if (self->pal != 0) {
         TEXReleasePalette(&self->pal);
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
     fn_8002CFB8(0, 0, 0, 0xFF);
 }
@@ -3946,7 +3946,7 @@ inline void clCSPartsNamco::Release() {
 inline void clCSPartsRanking::Draw() {
     QuadFade *self = (QuadFade *)this;
     if (self->on) {
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         if (self->alpha > 0.0f) {
             DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
         }
@@ -4105,7 +4105,7 @@ inline clCSPartsRanking::~clCSPartsRanking() {
     Base *self = (Base *)this;
     delete lbl_806D10AC;
     lbl_806D10AC = 0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
 #pragma use_lmw_stmw on
@@ -4130,12 +4130,12 @@ inline void clCSPartsTitle::Draw() {
             c.SetSize(w, h);
             c.SetColor(0xFFFFFFFF);
             c.Show(0.5f * w + 98.0f, 0.5f * h + 309.0f, 1.0f);
-            fn_8011FAFC(&c, 6);
+            SpriteHandle_DrawOnce(&c, 6);
         }
         fn_801695E0(6, 0x2AFD, 0, 49.0f, 445.5f, 1.0f);
         fn_8011FAB8();
         fn_801A1280();
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         if (self->alpha > 0.0f) {
             DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
         }
@@ -4154,7 +4154,7 @@ inline clCSPartsTitle::~clCSPartsTitle() {
     if (((void **)self)[9] != 0) {
         Sprite_Destroy(((void **)self)[9], 1);
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
@@ -4208,7 +4208,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     int i;
 
     DrawManager_GetOrCreate();
-    fn_80121210();
+    SpriteHandle_ResetAll();
     DMAChannelManager_Init();
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
@@ -4728,10 +4728,10 @@ void clCSPartsSales2::Draw() {
         }
         fn_801695E0(6, 0x2AFD, 0, 49.0f, 445.5f, a);
     }
-    fn_8011F994(0);
-    fn_8011F994(4);
+    SpriteHandle_DrawSingleLayer(0);
+    SpriteHandle_DrawSingleLayer(4);
     PreviewModel_RenderLayer(7);
-    fn_8011F994(6);
+    SpriteHandle_DrawSingleLayer(6);
 }
 #pragma use_lmw_stmw off
 #pragma auto_inline on
@@ -4791,7 +4791,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     SceneDrawList_Reset();
     delete lbl_806D10AC;
     lbl_806D10AC = 0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
@@ -4913,7 +4913,7 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     TextPanelIds ids = TextPanelSpriteIds();
     char *info;
 
-    fn_80121210();
+    SpriteHandle_ResetAll();
     done = 0;
     sprite = 0;
     sprite = new SceneSprite(ids.id[which], 1, 0);
@@ -5001,7 +5001,7 @@ void clCSPartsRogo2::Draw() {
         r = fn_801F8E58();
         fn_801F8A34(r, &self->text->bottom, 0);
     }
-    fn_8011F994(0);
+    SpriteHandle_DrawSingleLayer(0);
 }
 #pragma use_lmw_stmw off
 #pragma auto_inline on
@@ -5017,7 +5017,7 @@ clCSPartsRogo2::~clCSPartsRogo2() {
     }
     delete[] (TextManager *)((void **)self)[3];
     ((void **)self)[3] = 0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
     fn_8002CFB8(0, 0, 0, 0);
 }
@@ -5135,25 +5135,25 @@ void clCSPartsNamcam2::Update() {
     }
     if (0.0f < self->alpha) {
         ResCtrl c;
-        fn_80121E10(&c);
+        ResCtrl_Clear(&c);
         c.mode = 2;
         c.Show(320.0f, 240.0f, 1.0f);
         c.SetSize(640.0f, 480.0f);
         c.SetColor((unsigned char)(255.0f * self->alpha));
-        fn_8011FAFC(&c, 7);
+        SpriteHandle_DrawOnce(&c, 7);
     }
 }
 #pragma use_lmw_stmw off
 #pragma auto_inline on
 void clCSPartsNamcam2::Draw() {
     FadeHolder *self = (FadeHolder *)this;
-    fn_8011F994(0);
+    SpriteHandle_DrawSingleLayer(0);
     if (self->fade != 0) {
         FlashFadeOverlay_Draw(self->fade, 99.0f, 3.0f, 539.0f, 285.0f, (float)lbl_80598A60[0x13], (float)lbl_80598A60[0x12]);
     }
-    fn_8011F994(4);
-    fn_8011F994(5);
-    fn_8011F994(6);
+    SpriteHandle_DrawSingleLayer(4);
+    SpriteHandle_DrawSingleLayer(5);
+    SpriteHandle_DrawSingleLayer(6);
 }
 #pragma use_lmw_stmw off
 #pragma auto_inline on
@@ -5190,7 +5190,7 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
     if (self->sprB != 0) {
         Sprite_Destroy(self->sprB, 1);
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
 #pragma use_lmw_stmw off
@@ -5246,7 +5246,7 @@ clCSSceneAttract::clCSSceneAttract() {
         index = 1;
     }
     lbl_806D12E2 = 0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
     if (StrPcb_GetInstance() != 0) {
         StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);
@@ -5289,7 +5289,7 @@ clCSSceneAttract::~clCSSceneAttract() {
     fn_8002CFB8(0, 0, 0, 0xFF);
     fn_801699D8(0, 0);
     fn_80169C44();
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
@@ -5517,7 +5517,7 @@ void clCSSceneAttract::Draw() {
                 fn_80169334(0, 0x1554, 0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f);
             }
         }
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         if (clCSSceneAttract_rodata_80367488[index].on) {
             float s = LUT_Sin12Bit(Saturate_Double(1.5f * f28, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
@@ -5530,7 +5530,7 @@ void clCSSceneAttract::Draw() {
             f28 = 0.0f;
             f2C = 0;
         }
-        fn_8011F994(6);
+        SpriteHandle_DrawSingleLayer(6);
         HSD_StateInvalidate(-1);
     }
 }
@@ -5542,7 +5542,7 @@ clCSPartsSales::clCSPartsSales(int a)
     int i;
     char *font;
 
-    fn_80121210();
+    SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
     variant = fn_80169E20();
     state = 0;
@@ -5815,7 +5815,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     f38 = 0;
     course = 0;
     f20 = 0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     clRom_PurgeAll();
     if (SINGLETON_INSTANCE(g_pInputState) != 0) {
         delete g_pInputState;

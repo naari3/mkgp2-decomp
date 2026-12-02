@@ -83,7 +83,7 @@ DigitPanel::DigitPanel(int layer_) : layer(layer_),state(-1),variant(0),
         reveal.p->Set(0,10,20);
     }
     ResCtrl ctrl;
-    fn_80121E10(&ctrl);
+    ResCtrl_Clear(&ctrl);
     ctrl.flag=0; ctrl.x=0.0f; ctrl.y=0.0f; ctrl.z=1.0f;
     ctrl.resId=0xB53;
     for(int i=0;i<10;i++) {

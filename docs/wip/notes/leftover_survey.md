@@ -43,7 +43,7 @@ G2 の 17 個は名前つきで、TaMode_Init/FrameUpdate、WarpDashMgr_Init と
 - 意図的に残した理由がわかっているもの:
   - **extab の順序が逆（reversed extab）で TU を分けられない**: dtk が分割を拒否するので 1 TU にまとめるしかない。auto_ONKARTHIT_block（KartItem_OnKartHit 系）、HeapStats、ItemEffectBus、RivalRun など。
   - **std::list 風ヘルパの命令順 3 個違い**: SpriteHandle の fn_8012215C 他、SceneList_80157940..。
-  - **レジスタ割り当て**: TexMgr_Apply（i/self 入れ替え）、clFlowItem_Draw、clFlowItemSelect_CommitSlotAnim（別々の誘導ポインタ）、fn_8011EC18（r0/r4）。
+  - **レジスタ割り当て**: TexMgr_Apply（i/self 入れ替え）、clFlowItem_Draw、clFlowItemSelect_CommitSlotAnim（別々の誘導ポインタ）、SpriteHandle_Begin2D（r0/r4）。
   - **プール基底**: PoseChar ctor（.rodata を TU が所有しないと `lis/addi` 基底が再現しない）。
   - **G3 の旧保留**: fn_80114990, fn_801193F4, fn_80117494, fn_80117E08, fn_8010C110。
 

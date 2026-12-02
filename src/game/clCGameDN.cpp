@@ -376,7 +376,7 @@ void ClRomTable_PurgeAll(void);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void SceneDrawList_Reset(void);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void SetResourceLoadingFlag(unsigned char on);
 void clRom_PurgeAll(void);
 }
@@ -541,7 +541,7 @@ clCGameDN::~clCGameDN() {
     SceneDrawList_Reset();
     delete lbl_806D109C;
     lbl_806D109C = 0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
     delete lbl_806D10AC;

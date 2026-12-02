@@ -9,7 +9,7 @@ inline ItemSelectChildEffect::ItemSelectChildEffect()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new FlowFaderF(0.0f)) {
     fn_8020A734(fade.p, 1, 1.0f, 1.0f);
     ResCtrl rc;
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0xb4f;
     handles[0] = SpriteHandle_CreateDefault(&rc, 3);
     SpriteHandle_SetActiveFlag(handles[0], 0);
@@ -25,7 +25,7 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     fn_8020A7CC(alpha.p, 0, 0, 1);
     fn_8020A7CC(pulse.p, 0, 255, 5);
     ResCtrl rc;
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0x13b7;
     handles[0] = SpriteHandle_CreateDefault(&rc, 3);
     SpriteHandle_SetActiveFlag(handles[0], 0);
@@ -54,7 +54,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     item = new ItemAliasSprite(1, 3);
     effect = new ItemSelectChildEffect;
     ResCtrl rc;
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0xb4e;
     handle = SpriteHandle_CreateDefault(&rc, 3);
     SpriteHandle_SetActiveFlag(handle, 0);

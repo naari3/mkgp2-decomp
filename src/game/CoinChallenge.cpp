@@ -106,7 +106,7 @@ void clDrawMan_Buckets_Dispatch(void*);
 void Subsystem36c_DispatchPass4_Timed(void*);
 void TransitionEffect_RenderPass(void*, int);
 void fn_80253448(void*, unsigned int);
-void fn_8011F994(int);
+void SpriteHandle_DrawSingleLayer(int);
 void fn_802535D4(void*);
 void HSD_StateInvalidate(int);
 
@@ -179,7 +179,7 @@ void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void RankingTable_Init(void *ctx);
 void SceneDrawList_Reset(void);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void SetResourceLoadingFlag(unsigned char on);
 void clRom_PurgeAll(void);
 
@@ -233,7 +233,7 @@ struct CoinIcons {
         for (int i = 0; i < 9; i++) {
             SpriteHandle_Destroy(icons[i]);
         }
-        fn_80121210();
+        SpriteHandle_ResetAll();
     }
 };
 
@@ -519,7 +519,7 @@ void clCGameYI::Draw() {
             TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 4);
             TransitionEffect_RenderPass(PresentOrNull(lbl_806D109C), 6);
             fn_80253448(hud, lbl_806DC1B0 | lbl_806DC190);
-            fn_8011F994(1);
+            SpriteHandle_DrawSingleLayer(1);
             scene->Render();
         }
         fn_80253448(hud, lbl_806DC1B8);

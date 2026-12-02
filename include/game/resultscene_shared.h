@@ -179,7 +179,7 @@ extern "C" {
 extern int g_cupId;
 extern void DebugPrintf(const char *fmt, ...);
 extern void fn_8014017C(void *p);
-extern void fn_8011F994(int i);
+extern void SpriteHandle_DrawSingleLayer(int i);
 }
 
 struct clCSSceneEnding : clSceneInterface {
@@ -256,7 +256,7 @@ struct ResultInner : ResultInnerBase {
 extern "C" {
 extern void Sprite_Destroy(void *s, int flag);
 extern void fn_80140810(void *p, int flag);
-extern void fn_80121210(void);
+extern void SpriteHandle_ResetAll(void);
 }
 
 struct clCSSceneEnding::clTaskInterface {
@@ -545,7 +545,7 @@ struct clCSSceneGetTitle : clSceneInterface {
 extern "C" {
 
 extern void MemoryManager_TimedFree(void *p);
-extern void fn_8011FAFC(void *p, int n);
+extern void SpriteHandle_DrawOnce(void *p, int n);
 extern void fn_801A0004(void *p);
 extern void ChoicePanel_Update(void *self, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(CoinPopupDetail *self);
@@ -627,7 +627,7 @@ extern void fn_801678FC(int mode, float r, float g, float b, float a);
 
 
 
-extern void fn_80121E10(ResCtrlR *r);
+extern void ResCtrl_Clear(ResCtrlR *r);
 extern void fn_8011FAFC_r(ResCtrlR *r, int n);
 extern const float lbl_806D87CC;
 extern const float lbl_806D87D0;
@@ -836,8 +836,8 @@ static inline void RYKarts_Draw(RYKarts *k) {
 }
 
 static inline void RYBuf_Draw(char *buf) {
-    fn_8011FAFC(buf + 0x58, 0);
-    fn_8011FAFC(buf, 0);
+    SpriteHandle_DrawOnce(buf + 0x58, 0);
+    SpriteHandle_DrawOnce(buf, 0);
 }
 
 void fn_8015DEBC(ResultPartYD *o) ;

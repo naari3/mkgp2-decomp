@@ -6,7 +6,7 @@ void fn_801A0004(void *);
 void fn_8023CD54(void *);
 void *fn_801F8E58();
 void fn_801F8A34(void *, void *, int);
-void fn_8011FAFC(ResCtrl *, int);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
 void fn_80169C44();
 void PcbSlot_ResetScratchAreas();
 void CommBroadcast_ClearTable();
@@ -409,6 +409,6 @@ void clFlowTaPlease::Draw()
         ctrl.SetSize(640.0f, 480.0f);
         ctrl.Show(320.0f, 240.0f, 1.0f);
         ctrl.SetColor((unsigned char)(255.0f * (self->state / 30.0f)));
-        fn_8011FAFC(&ctrl, 7);
+        SpriteHandle_DrawOnce(&ctrl, 7);
     }
 }

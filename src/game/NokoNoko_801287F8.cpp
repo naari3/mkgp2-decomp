@@ -174,7 +174,7 @@ void clDrawMan_Buckets_Reset(void *dm);
 void clDrawMan_EndFrame_NoOp(void *dm);
 void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
-void fn_8011F994(int arg);
+void SpriteHandle_DrawSingleLayer(int arg);
 void fn_8016B0C4(void);
 void fn_80253448(void *hud, unsigned int mask);
 void fn_802535D4(void *hud);
@@ -198,7 +198,7 @@ void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
 void clRom_PurgeAll(void);
 void __dt__7clCGameFv(void *self, int del);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void fn_80124C84(void *cam, int del);
 void fn_8016C634(void *w, int del);
 void fn_80188DA8(void);
@@ -447,7 +447,7 @@ void HSD_JObjSetupMatrixSub(NkJObj *);
 void NokoNoko_UpdateAll();
 int NokoNoko_CountDefeated();
 int Clamp_Int(int, int, int);
-void fn_80121E10(NkIcon *);
+void ResCtrl_Clear(NkIcon *);
 void NokoNoko_StopAllAlive();
 unsigned char NokoNoko_FindNearest(NkVec *pos, NkVec *out);
 void Vec3_Subtract(NkVec *a, NkVec *b, NkVec *out);
@@ -469,7 +469,7 @@ void fn_80253EBC(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
 void fn_80253EC0(void *, float);
 void HUD_FrameUpdate(void *);
-void fn_8011FAFC(NkIcon *, int);
+void SpriteHandle_DrawOnce(NkIcon *, int);
 void TransitionEffect_Tick(void *);
 int *NokoNokoChallenge_GetCoinDivisor();
 void SetCoinCount(int);
@@ -563,8 +563,8 @@ static inline void NkSetCounter(NkIcons *icons, int shown) {
     if (shown > 99) shown = 99;
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
-    fn_80121E10(&icons->icons[3]);
-    fn_80121E10(&icons->icons[4]);
+    ResCtrl_Clear(&icons->icons[3]);
+    ResCtrl_Clear(&icons->icons[4]);
     icons->icons[3].id = tens != 0 ? tens + 0x14BA : 0x1ECD;
     icons->icons[4].id = ones + 0x14BA;
     icons->icons[3].Set(s_iconPos[3].x, s_iconPos[3].y);
@@ -581,7 +581,7 @@ static inline void NkUpdateIcons(NkIcons *icons) {
         }
     }
     for (i = 0; i < 8; i++) {
-        fn_8011FAFC(&icons->icons[i], 0);
+        SpriteHandle_DrawOnce(&icons->icons[i], 0);
     }
 done:
     return;
@@ -959,7 +959,7 @@ clCGameDK::~clCGameDK()
         CourseEnvironment_Dtor(self->env, 1);
         void *icons = self->icons;
         if (icons != 0) {
-            fn_80121210();
+            SpriteHandle_ResetAll();
             __destroy_arr(icons, (void *)dtor_80082960, 0x58, 8);
             MemoryManager_TimedFree(icons);
         }
@@ -1181,7 +1181,7 @@ void clCGameDK::Draw()
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(lbl_806D109C), 4);
         fn_80253448(self->hud, lbl_806DC1B0 | lbl_806DC190);
-        fn_8011F994(1);
+        SpriteHandle_DrawSingleLayer(1);
         self->scene->Draw();
     }
     fn_80253448(self->hud, lbl_806DC1B8);

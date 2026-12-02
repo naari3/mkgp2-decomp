@@ -6,7 +6,7 @@
  * clFlowGpPlease, clCSSceneAccoladeTA, csSceneCoinMilage) still carry their
  * own copies of these classes. */
 extern "C" void Sprite_Destroy(void *s, int flag);
-extern "C" void fn_8011FAFC(struct ResCtrl *ctrl, int layer);
+extern "C" void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 struct ResCtrl {
     int resId;
     int pad_4;
@@ -117,7 +117,7 @@ public:
             rc.tail[1] = 4;
             rc.tail[2] = 1;
         }
-        fn_8011FAFC(&rc, layer);
+        SpriteHandle_DrawOnce(&rc, layer);
     }
     short resId;
     char pad8A[2];

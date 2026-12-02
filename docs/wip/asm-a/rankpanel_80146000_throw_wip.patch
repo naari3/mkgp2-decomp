@@ -3,7 +3,7 @@ index 5179d40..507edf8 100644
 --- a/src/game/clCSPartsTARanking.cpp
 +++ b/src/game/clCSPartsTARanking.cpp
 @@ -177,13 +177,13 @@ extern void ResCtrl_Init();
- void fn_8011FAFC(struct ResCtrl *ctrl, int layer);
+ void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
  extern const float lbl_806D7B4C;
  extern void dtor_80082960();
 -extern void FUN_8003b120();

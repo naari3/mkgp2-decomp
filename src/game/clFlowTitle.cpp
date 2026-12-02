@@ -24,7 +24,7 @@ void RaceSlot_ResetAll(void);
 void *StrPcb_GetInstance(void);
 void StrPcb_ForceRun_Neutral(void *pcb);
 void StrPcb_ResetCommands_Neutral(void *pcb, int arg);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 }
 
 static inline InputState *input_state() {
@@ -114,7 +114,7 @@ clFlowTitle::~clFlowTitle() {
     }
     StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
     StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
-    fn_80121210();
+    SpriteHandle_ResetAll();
     lbl_806D1193 = 0;
 }
 

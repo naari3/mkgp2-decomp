@@ -37,7 +37,7 @@ extern const float lbl_806DAAEC;
 extern const float lbl_806DAAF0;
 const char *MsgPopup_GetText(int msg, int line);
 int MsgPopup_GetBadge(int msg);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 #include "game/types/tween_set_order.h"
 void fn_8020A734(FlowFader *fader, int frames, float from, float to);
 void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
@@ -1701,14 +1701,14 @@ void clMnPopup::Draw() {
     if (state < 6) {
         int msg = msgId;
         if (msg != 0 && msg != 1) {
-            fn_8011FAFC(&ctrls[0], layer);
+            SpriteHandle_DrawOnce(&ctrls[0], layer);
         }
         if (state < 5) {
             int i;
-            fn_8011FAFC(&ctrls[1], layer);
-            fn_8011FAFC(&ctrls[2], layer);
+            SpriteHandle_DrawOnce(&ctrls[1], layer);
+            SpriteHandle_DrawOnce(&ctrls[2], layer);
             if (badge != 0) {
-                fn_8011FAFC(&ctrls[3], layer);
+                SpriteHandle_DrawOnce(&ctrls[3], layer);
             }
             for (i = 0; i < 4; i++) {
                 fn_801F8A34(fn_801F8E58(), &texts[i], layer);

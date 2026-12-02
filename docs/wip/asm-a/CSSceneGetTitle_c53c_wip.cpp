@@ -221,8 +221,8 @@ extern unsigned int lbl_806D7C4C;
 extern unsigned int lbl_806D7C50;
 unsigned char IsCardValid(void);
 extern void ResCtrl_Init();
-void fn_8011F994(int layer);
-void fn_8011FAFC(void *ctrl, int layer);
+void SpriteHandle_DrawSingleLayer(int layer);
+void SpriteHandle_DrawOnce(void *ctrl, int layer);
 void fn_8013D4B0(void *model, float a);
 void fn_8013D570(void *m, float a);
 void fn_8013D608(void *m, float x, float y, float z);
@@ -517,8 +517,8 @@ extern unsigned int lbl_806D7EE0;
 extern unsigned int lbl_806D7EE4;
 void Sprite_Destroy(void *p, int flag);
 extern void clRom_PurgeAll();
-extern void fn_8012094C();
-extern void fn_80121210();
+extern void ResEntry_ReleaseAll();
+extern void SpriteHandle_ResetAll();
 extern void fn_8013DB9C();
 extern void fn_80169C44();
 extern unsigned int __vt__16clSceneInterface[];
@@ -1696,8 +1696,8 @@ extern "C" ResultPanel *__dt__17clCSSceneAccoladeFv(ResultPanel *self, short fla
             self->f54->vC();
         }
         fn_80169C44();
-        fn_80121210();
-        fn_8012094C();
+        SpriteHandle_ResetAll();
+        ResEntry_ReleaseAll();
         clRom_PurgeAll();
         if (self != 0) {
             self->vt = __vt__16clSceneInterface;

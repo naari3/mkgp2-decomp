@@ -1775,7 +1775,7 @@ extern void fn_801F93EC(FKTex *tex, float x, float y);
 extern void *fn_801F8E58(void);
 extern void fn_801F8A34(void *list, FKTex *tex, int flags);
 extern int isJapanese(void);
-extern void fn_8011F994(int arg);
+extern void SpriteHandle_DrawSingleLayer(int arg);
 
 #define PCB_CHAR_ID(s) PCB_HDR_SCENE((s)->hdr.word)
 
@@ -1851,7 +1851,7 @@ C_REGION_END
 #pragma cplusplus on
 /* ==== PcbDebugOverlay_link.cpp  declarations ==== */
 #define TexMgr_SetTexture TexMgr_SetTexture_p22
-#define fn_8011F994 fn_8011F994
+#define SpriteHandle_DrawSingleLayer SpriteHandle_DrawSingleLayer
 #define fn_801F8A34 fn_801F8A34_p22
 #define fn_801F8E58 fn_801F8E58
 #define fn_801F93EC fn_801F93EC_p22
@@ -1890,11 +1890,11 @@ extern void fn_801F93EC(FKTex *tex, float x, float y);
 extern void *fn_801F8E58(void);
 extern void fn_801F8A34(void *list, FKTex *tex, int flags);
 extern int isJapanese(void);
-extern void fn_8011F994(int arg);
+extern void SpriteHandle_DrawSingleLayer(int arg);
 
 }
 #undef TexMgr_SetTexture
-#undef fn_8011F994
+#undef SpriteHandle_DrawSingleLayer
 #undef fn_801F8A34
 #undef fn_801F8E58
 #undef fn_801F93EC
@@ -1909,7 +1909,7 @@ extern void fn_8011F994(int arg);
 #undef PCBCheckRecv_rodata_80311E38
 /* ==== PcbDebugOverlay_link.cpp ==== */
 #define TexMgr_SetTexture TexMgr_SetTexture_p22
-#define fn_8011F994 fn_8011F994
+#define SpriteHandle_DrawSingleLayer SpriteHandle_DrawSingleLayer
 #define fn_801F8A34 fn_801F8A34_p22
 #define fn_801F8E58 fn_801F8E58
 #define fn_801F93EC fn_801F93EC_p22
@@ -1948,11 +1948,11 @@ extern "C" int DrawLinkErrorOverlay(void)
         fn_801F93EC(&tex, lbl_806D3194, lbl_806D3190);
     }
     fn_801F8A34(fn_801F8E58(), &tex, 0);
-    fn_8011F994(0);
+    SpriteHandle_DrawSingleLayer(0);
     return 1;
 }
 #undef TexMgr_SetTexture
-#undef fn_8011F994
+#undef SpriteHandle_DrawSingleLayer
 #undef fn_801F8A34
 #undef fn_801F8E58
 #undef fn_801F93EC

@@ -12,7 +12,7 @@ extern "C" {
 extern unsigned char g_finalLapCoinJumpEnabled;
 void PreloadResource(int id);
 void ReleaseResource(int id);
-void fn_8011FAFC(ResCtrl *r, int prio);
+void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 }
 
 #pragma force_active on
@@ -45,10 +45,10 @@ void clFAllDisp::Draw() {
         float dy = -19.2f;
         r.Show(px, (y + dy) + slide.p->Value(), 1.0f);
         r.SetScale(s);
-        fn_8011FAFC(&r, 3);
+        SpriteHandle_DrawOnce(&r, 3);
         r.mode = 3;
         r.SetColor(fade.p->Value() | 0xFFFFFF00);
-        fn_8011FAFC(&r, 3);
+        SpriteHandle_DrawOnce(&r, 3);
     }
     fade.p->Step();
     slide.p->Step();

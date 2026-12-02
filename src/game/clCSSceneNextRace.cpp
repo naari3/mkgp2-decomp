@@ -245,8 +245,8 @@ struct clCSSceneNextRace : clSceneInterface {
     clCSSceneNextRace();
 };
 extern "C" {
-void fn_8011F994(int); void HSD_StateInvalidate(int);
-void fn_80121210(); void fn_80169C44();
+void SpriteHandle_DrawSingleLayer(int); void HSD_StateInvalidate(int);
+void SpriteHandle_ResetAll(); void fn_80169C44();
 }
 extern "C" {
 extern const float lbl_806D8894;
@@ -295,7 +295,7 @@ clCSPartsYNWindowNR::~clCSPartsYNWindowNR() {
     CreditMgr_SetActiveSlot(0);
 }
 clCSSceneNextRace::~clCSSceneNextRace() {
-    fn_80121210();
+    SpriteHandle_ResetAll();
     if (panel) delete panel;
     fn_80169C44();
 }
@@ -373,7 +373,7 @@ void clCSSceneNextRace::Draw() {
     int i;
     if (!self->done && self->active == 1) {
         for (i = 0; i < 8; i++) {
-            fn_8011F994(i);
+            SpriteHandle_DrawSingleLayer(i);
         }
         if (self->panel) {
             self->panel->m1C();

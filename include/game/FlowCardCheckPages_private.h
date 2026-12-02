@@ -119,7 +119,7 @@ int isJapanese(void);
 extern unsigned char lbl_806D12E4[4];
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 int PlayerData_GetCupRank(PlayerData *pd, int cc, int cup);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int h);
 void SpriteHandle_SetActiveFlag(int h, int flag);
@@ -145,7 +145,7 @@ extern "C" const float lbl_806DB7AC;
 extern "C" const char lbl_806DB7F8[4];
 extern "C" const char lbl_806DB818[5];
 extern "C" {
-void fn_80121E10(ResCtrl *ctrl);
+void ResCtrl_Clear(ResCtrl *ctrl);
 void SpriteAnimParamBlock_Reload(Sprite **group, int id);
 void fn_8023CEB4(clIndicator *ind);
 void fn_8023CFD4(clIndicator *ind);

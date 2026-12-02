@@ -35,25 +35,25 @@ clFaceRank::clFaceRank(ChoiceRender *render_, int layer_)
     PreloadResource(0xc28);
     PreloadResource(texture);
     ResCtrl res;
-    fn_80121E10(&res);
+    ResCtrl_Clear(&res);
     res.resId = alias;
     sprites[0] = SpriteHandle_CreateDefault(&res, layer);
     if (alias < 0) {
-        fn_80121E10(&res);
+        ResCtrl_Clear(&res);
         res.resId = resource;
         sprites[1] = SpriteHandle_CreateDefault(&res, layer);
-        fn_80121E10(&res);
+        ResCtrl_Clear(&res);
         res.resId = texture;
         sprites[2] = SpriteHandle_CreateDefault(&res, layer);
     } else {
-        fn_80121E10(&res);
+        ResCtrl_Clear(&res);
         res.resId = texture;
         sprites[2] = SpriteHandle_CreateDefault(&res, layer);
-        fn_80121E10(&res);
+        ResCtrl_Clear(&res);
         res.resId = resource;
         sprites[1] = SpriteHandle_CreateDefault(&res, layer);
     }
-    fn_80121E10(&res);
+    ResCtrl_Clear(&res);
     res.resId = 0xc28;
     sprites[3] = SpriteHandle_CreateDefault(&res, layer);
     for (int i = 0; i < 4; ++i) {

@@ -4,7 +4,7 @@ extern "C" {
 extern const float lbl_806DBDD0, lbl_806DBDD4, lbl_806DBDC8, lbl_806DBDCC;
 extern int g_longRoundFlag, g_countdownPhase;
 void PreloadResource(int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_RecomputeCull(int);
@@ -43,7 +43,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
     fade.p->Set(lbl_806DBDD4, lbl_806DBDD0, 7);
     scale.p->Set(lbl_806DBDC8, lbl_806DBDCC, 4);
     ResCtrl res;
-    fn_80121E10(&res);
+    ResCtrl_Clear(&res);
     res.resId = 0xB3B;
     for (int i = 0; i < 3; ++i) {
         sprites[i] = SpriteHandle_CreateDefault(&res, layer);

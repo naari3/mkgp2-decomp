@@ -97,8 +97,8 @@ extern unsigned int lbl_806D7C4C;
 extern unsigned int lbl_806D7C50;
 unsigned char IsCardValid(void);
 extern void ResCtrl_Init();
-void fn_8011F994(int layer);
-void fn_8011FAFC(void *ctrl, int layer);
+void SpriteHandle_DrawSingleLayer(int layer);
+void SpriteHandle_DrawOnce(void *ctrl, int layer);
 void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
@@ -376,8 +376,8 @@ extern unsigned int lbl_806D7EE0;
 extern unsigned int lbl_806D7EE4;
 void Sprite_Destroy(void *p, int flag);
 extern void clRom_PurgeAll();
-extern void fn_8012094C();
-extern void fn_80121210();
+extern void ResEntry_ReleaseAll();
+extern void SpriteHandle_ResetAll();
 extern void PreviewModel_FreeLists();
 extern void fn_80169C44();
 extern unsigned int __vt__16clSceneInterface[];
@@ -959,9 +959,9 @@ struct ResCtrl {
 };
 
 inline void ResTrio_Draw(ResTrio *t, int layer) {
-    fn_8011FAFC(&t->res[0], layer);
-    fn_8011FAFC(&t->res[1], layer);
-    fn_8011FAFC(&t->res[2], layer);
+    SpriteHandle_DrawOnce(&t->res[0], layer);
+    SpriteHandle_DrawOnce(&t->res[1], layer);
+    SpriteHandle_DrawOnce(&t->res[2], layer);
 }
 
 inline void HudResSet_Draw(HudResSet *res) {
@@ -972,7 +972,7 @@ inline void HudResSet_Draw(HudResSet *res) {
         fn_801F8A34(ctx, &res->texts[i], res->layer);
     }
     for (i = 0; i < 11; i++) {
-        fn_8011FAFC(&res->res[i], res->layer);
+        SpriteHandle_DrawOnce(&res->res[i], res->layer);
     }
 }
 
@@ -997,8 +997,8 @@ void clCSResultChallenge::Draw() {
     rc.mode = 2;
     rc.SetSize(lbl_806D7C74, lbl_806D7C78);
     rc.Show(lbl_806D7C7C, lbl_806D7C80, lbl_806D7C38);
-    fn_8011FAFC(&rc, this->layer);
-    fn_8011F994(this->layer);
+    SpriteHandle_DrawOnce(&rc, this->layer);
+    SpriteHandle_DrawSingleLayer(this->layer);
     if (this->state == 0 && this->counter->Tick() == 1) {
         this->counter->v14();
     }

@@ -57,7 +57,7 @@ void SpriteHandle_SetActiveFlag(int sprite, unsigned char active);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
 void SpriteLayer_SetResource(int sprite, int id);
-void fn_80121E10(ResCtrl *ctrl);
+void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 void fn_8020A734(FlowFader *fader, int frames, float from, float to);
 float fn_8020A6CC(FlowFader *fader);
@@ -288,7 +288,7 @@ clRubStar::clRubStar()
     rc.Show(lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[0].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[0].y, lbl_806DC0EC);
     sprites[0] = new SpriteBox(&rc, 4);
     sprites[0]->SetActive(0);
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0x1ECD;
     rc.Show(lbl_806DC0E0.x + KartAlertPanel_rodata_803F0FC4[1].x, lbl_806DC0E0.y + KartAlertPanel_rodata_803F0FC4[1].y, lbl_806DC0EC);
     sprites[1] = new SpriteBox(&rc, 4);

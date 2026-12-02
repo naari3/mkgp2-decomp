@@ -57,7 +57,7 @@ extern const float lbl_806DB970[2], lbl_806DB978, lbl_806DB97C;
 extern const float lbl_803DC318[2][2];
 extern int g_gameMode, g_countdownPhase;
 void PreloadResource(int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(int);
 void SpriteHandle_SetActiveFlag(int, int);

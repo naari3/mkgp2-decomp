@@ -326,7 +326,7 @@ void clFlowCCGP::Draw() {
     ResCtrl rc;
     rc.resId = fn_801D5C88(&g_playerData, cc) == 1 ? 0x15F4 : 0x1ECD;
     rc.Show(kGPHandlePos[1].x + slide, kGPHandlePos[1].y, 1.0f);
-    fn_8011FAFC(&rc, 4);
+    SpriteHandle_DrawOnce(&rc, 4);
 }
 
 int clFlowCCGP::Update() {
@@ -718,7 +718,7 @@ int clFlowCCItem::Update() {
                     handles[i] = SpriteHandle_CreateDefault(&cards[i], 5);
                 }
             }
-            fn_80121E10(&rc);
+            ResCtrl_Clear(&rc);
             rc.tail[0] = 1; rc.tail[1] = 1; rc.tail[2] = 1;
             rc.resId = 0x1E3D;
             rc.Show(lbl_806DB834, lbl_806DB838, 1.0f);
@@ -777,7 +777,7 @@ clFlowCCItem::clFlowCCItem() : field1C(0), field20(0), resId(0x13B9), paramId(0x
             int i = row * 12 + col;
             int res = 0x1422;
             if (pd->unlocked[kCards[row][col]] == 1) res = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[row][col]), 0);
-            fn_80121E10(&cards[i]);
+            ResCtrl_Clear(&cards[i]);
             cards[i].resId = res;
             float y;
             float x;

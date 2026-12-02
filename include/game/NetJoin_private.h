@@ -163,7 +163,7 @@ void fn_801A0004(Sprite *spr);
 unsigned char fn_8019FE78(Sprite *spr);
 void Sprite_SetupAnim(Sprite *spr, int anim, int loop, int arg);
 unsigned char Sprite_AdvanceAnim(Sprite *spr, float dt);
-void fn_80121E10(ResCtrl *rc);
+void ResCtrl_Clear(ResCtrl *rc);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);

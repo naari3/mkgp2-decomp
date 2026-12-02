@@ -165,7 +165,7 @@ extern const float lbl_806D9DA8;
 extern const float lbl_806D9DAC;
 extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
-void fn_8011FAFC(void *obj, int layer);
+void SpriteHandle_DrawOnce(void *obj, int layer);
 void fn_801A0004(void *spr);
 void fn_801A0DF0(void);
 void fn_801A0FD4(float r, float g, float b, float a);
@@ -510,8 +510,8 @@ void clFlowRound_Draw(RoundView *self) {
     if (self->sprEC != 0) {
         fn_801A0004(self->sprEC);
     }
-    fn_8011FAFC(self->layer94, 5);
-    fn_8011FAFC(self->layerF4, 5);
+    SpriteHandle_DrawOnce(self->layer94, 5);
+    SpriteHandle_DrawOnce(self->layerF4, 5);
 
     cup = clFlowRound_Draw_data_8049AF8C[g_cupId];
     fn_801A1174(clFlowRound_data_806CFDF0[self->mirror], 5, 0, 0, 0);

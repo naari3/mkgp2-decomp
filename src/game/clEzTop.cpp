@@ -106,7 +106,7 @@ int GetDisplayBufferIndex();
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void fn_801DC870(int);
-void fn_80121210(); void clRom_PurgeAll();
+void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 int WrapInRange(int, int, int);
 int fn_801F9868(void *, int, int);
 int fn_801F9844(void *, int, int);
@@ -204,7 +204,7 @@ clEzTop::~clEzTop() {
     else if (selection == 1) { lbl_806D12C0 = 0; fn_801DC870(0); }
     else { lbl_806D12C0 = 0; lbl_806D12C0 = 1; fn_801DC870(2); }
     g_playerData.variant = character;
-    fn_80121210(); clRom_PurgeAll();
+    SpriteHandle_ResetAll(); clRom_PurgeAll();
 }
 
 int clEzTop::Update() {

@@ -1,10 +1,11 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
- * 0x8011DF98..0x8011EB1C: sprite handle pool. Releasing a handle runs its
- * draw-release callback, frees the pool slot and walks the chain of linked
- * handles (the self-recursion is inlined four levels deep). fn_8011E9C0
- * releases every live handle of one type under the frame profiler.
+ * 0x8011DF98..0x8011EB1C: sprite handle pool. Drawing a handle runs its draw
+ * callback (or the default quad), frees a one-frame handle's pool slot and
+ * walks the chain of linked handles (the self-recursion is inlined four
+ * levels deep). SpriteHandle_DrawLayer draws every live handle of one type
+ * under the frame profiler.
  */
 C_REGION_END
 #pragma cplusplus on
@@ -162,7 +163,7 @@ struct SpriteUVTable {
 #include "game/types/SavedGXState.h"
 
 extern "C" {
-void fn_8011EC18(unsigned char a);
+void SpriteHandle_Begin2D(unsigned char a);
 void HSD_StateInvalidate(int state);
 extern unsigned char lbl_806D14F0;
 extern signed char lbl_806D14F1;
@@ -171,17 +172,17 @@ extern void *lbl_806D14F8;
 extern signed char lbl_806D14FC;
 extern const SpriteUVTable SpriteHandlePool_rodata_803325D0;
 extern SavedGXState SpriteHandle_bss_806573A0;
-void fn_8011E31C(SpriteHandle *h);
+void SpriteHandle_DrawDefault(SpriteHandle *h);
 }
 
 
-extern "C" void fn_8011DF98(SpriteHandle *h) {
+extern "C" void SpriteHandle_Draw(SpriteHandle *h) {
     if (h && h->active && !h->released) {
         if (h->hasCallback == 1 && h->callbackOn == 1) {
             if (h->callback) {
                 h->callback(h->callbackArg);
             } else {
-                fn_8011E31C(h);
+                SpriteHandle_DrawDefault(h);
             }
         }
         h->released = 1;
@@ -190,13 +191,13 @@ extern "C" void fn_8011DF98(SpriteHandle *h) {
             SpriteHandlePool_bss_80677C38[h->type]--;
         }
         if (h->next != -1) {
-            fn_8011DF98(&g_SpriteHandlePool[h->next]);
+            SpriteHandle_Draw(&g_SpriteHandlePool[h->next]);
         }
     }
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_8011E31C(SpriteHandle *h) {
+extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     int is3D = 0;
     int useColor = 0;
     int useTex = 0;
@@ -244,7 +245,7 @@ extern "C" void fn_8011E31C(SpriteHandle *h) {
         GXSetProjectionv(SpriteHandle_bss_806573A0.proj);
         GXSetCullMode(SpriteHandle_bss_806573A0.cullMode);
         HSD_StateInvalidate(-1);
-        fn_8011EC18(h->posMode);
+        SpriteHandle_Begin2D(h->posMode);
     }
     GXSetBlendMode(h->blendType, h->blendSrc, h->blendDst, h->blendOp);
 
@@ -367,7 +368,7 @@ extern "C" void fn_8011E31C(SpriteHandle *h) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" void fn_8011E9C0(int type) {
+extern "C" void SpriteHandle_DrawLayer(int type) {
     ScopedAccum accum(1);
     ScopedTimer timer(13);
     SpriteNode *node;
@@ -378,7 +379,7 @@ extern "C" void fn_8011E9C0(int type) {
         next = node->next;
         h = &g_SpriteHandlePool[node->index];
         if (type == h->type) {
-            fn_8011DF98(h);
+            SpriteHandle_Draw(h);
         }
     }
 }

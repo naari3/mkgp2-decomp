@@ -202,7 +202,7 @@ void clMnHandleFont::Draw() {
     ResCtrl ctrl;
     float s = self->mul * fn_8020A6CC(self->scale.p);
     int col = fn_8020A788(self->fade.p) | ~0xFF;
-    fn_80121E10(&ctrl);
+    ResCtrl_Clear(&ctrl);
     ctrl.resId = 0x8A2;
     {
         float px = lbl_806DA8BC * s + self->x;
@@ -211,7 +211,7 @@ void clMnHandleFont::Draw() {
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    fn_8011FAFC(&ctrl, self->layer);
+    SpriteHandle_DrawOnce(&ctrl, self->layer);
     self->counter++;
     if (self->counter >= 60) {
         self->counter = 0;
@@ -287,7 +287,7 @@ void clMnHandleTask::Update() {
     ctrl.resId = res;
     ctrl.Show(self->x, self->y, lbl_806DA878);
     ctrl.SetScale(s);
-    fn_8011FAFC(&ctrl, self->layer);
+    SpriteHandle_DrawOnce(&ctrl, self->layer);
     self->part.p->SetPos(self->x, self->y);
     self->part.p->mul = s;
     self->part.p->Draw();
@@ -349,12 +349,12 @@ void clMnPedalFontRight::Draw() {
     } else {
         offX += lbl_806DA8AC * s;
     }
-    fn_80121E10(&ctrl);
+    ResCtrl_Clear(&ctrl);
     ctrl.resId = res;
     ctrl.Show(self->x + offX, self->y + offY, lbl_806DA878);
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    fn_8011FAFC(&ctrl, self->layer);
+    SpriteHandle_DrawOnce(&ctrl, self->layer);
     self->counter++;
     if (self->counter >= 120) {
         self->counter = 0;
@@ -457,12 +457,12 @@ void clMnPedalFontLeft::Draw() {
         offX += lbl_806DA8AC * s;
     }
     if (visible) {
-        fn_80121E10(&ctrl);
+        ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(self->x + offX, self->y + offY, lbl_806DA878);
         ctrl.SetScale(s);
         ctrl.SetColor(col);
-        fn_8011FAFC(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, self->layer);
     }
     self->counter++;
     if (self->counter >= 120) {
@@ -602,11 +602,11 @@ void clMnPedalSprTask::Update() {
         ResCtrl ctrl;
         float s = fn_8020A6CC(self->scale.p);
         int col;
-        fn_80121E10(&ctrl);
+        ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(self->x, self->y, lbl_806DA878);
         ctrl.SetScale(s);
-        fn_8011FAFC(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, self->layer);
         switch (count) {
         case 0x12:
             self->resId = 0x88B;
@@ -618,12 +618,12 @@ void clMnPedalSprTask::Update() {
             break;
         }
         col = fn_8020A788(self->fade.p) | ~0xFF;
-        fn_80121E10(&ctrl);
+        ResCtrl_Clear(&ctrl);
         ctrl.resId = self->resId;
         ctrl.Show(self->x, self->y, lbl_806DA878);
         ctrl.SetScale(s);
         ctrl.SetColor(col);
-        fn_8011FAFC(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, self->layer);
         self->partA.p->SetPos(self->x, self->y);
         self->partB.p->SetPos(self->x, self->y);
         self->partA.p->mul = s;
@@ -679,7 +679,7 @@ void clMnTimeNumSpr::Update() {
     int col = (fn_8020A788(self->fade.p) & 0xFF) | ~0xFF;
     int d;
     d = fn_8020A900(self->seconds, 1);
-    fn_80121E10(&ctrl);
+    ResCtrl_Clear(&ctrl);
     ctrl.resId = lbl_803C0200[d];
     {
         float px = lbl_803C0228[0][0] * s + self->x;
@@ -688,9 +688,9 @@ void clMnTimeNumSpr::Update() {
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    fn_8011FAFC(&ctrl, self->layer);
+    SpriteHandle_DrawOnce(&ctrl, self->layer);
     d = fn_8020A900(self->seconds, 0);
-    fn_80121E10(&ctrl);
+    ResCtrl_Clear(&ctrl);
     ctrl.resId = lbl_803C0200[d];
     {
         float px = lbl_803C0228[1][0] * s + self->x;
@@ -699,7 +699,7 @@ void clMnTimeNumSpr::Update() {
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    fn_8011FAFC(&ctrl, self->layer);
+    SpriteHandle_DrawOnce(&ctrl, self->layer);
     self->scale.p->Step();
     self->fade.p->Step();
     if (self->scale.p->Done()) {
@@ -753,8 +753,8 @@ void clMnTimeLightsSpr::Update() {
             fn_8020A7CC(self->fade.p, 0xFF, 0, 0x30);
             self->active = 2;
         }
-        fn_8011FAFC(&c[0], self->layer);
-        fn_8011FAFC(&c[1], self->layer);
+        SpriteHandle_DrawOnce(&c[0], self->layer);
+        SpriteHandle_DrawOnce(&c[1], self->layer);
         break;
     case 2:
         c[0].SetColor(col);
@@ -763,7 +763,7 @@ void clMnTimeLightsSpr::Update() {
             c[0].SetColor(0xFFFFFF00);
             self->active = 3;
         }
-        fn_8011FAFC(&c[0], self->layer);
+        SpriteHandle_DrawOnce(&c[0], self->layer);
         break;
     case 3:
         self->active = 0;
@@ -832,7 +832,7 @@ void clMnTimeSprTask::Update() {
         int frac;
         ctrl.resId = 0x869;
         ctrl.Show(self->x, self->y, lbl_806DA878);
-        fn_8011FAFC(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, self->layer);
         frac = self->timer % 60;
         if (frac % 4 == 0) {
             FlowTask *t = fn_801F4DC0(self->list.p, frac / 4);

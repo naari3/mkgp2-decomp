@@ -93,7 +93,7 @@ clRubMark::clRubMark()
     fn_8020A7CC(fade1.p, 0, 0, 9);
     {
         ResCtrl rc;
-        fn_80121E10(&rc);
+        ResCtrl_Clear(&rc);
         rc.SetColor(0xFFFFFF00);
         rc.resId = isJapanese() == 0 ? 0x1557 : 0xD77;
         sprites[0] = SpriteHandle_CreateDefault(&rc, 3);

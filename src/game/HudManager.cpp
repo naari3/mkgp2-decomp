@@ -26,8 +26,8 @@ unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 unsigned char Sci2Card_GetByteFlag1224(void);
 HudTask *FlowSceneList_Find(FlowSceneList *list, int id);
-void fn_8011F870(int flags);
-void fn_8011F994(int mode);
+void SpriteHandle_DrawLayerMask(int flags);
+void SpriteHandle_DrawSingleLayer(int mode);
 void fn_801493B0(HudTask *task);
 void fn_8011FAB8(void);
 }
@@ -113,25 +113,25 @@ void HudManager::DrawMasked(unsigned int mask) {
     if (mask & 0xEE000) {
         flags |= 0x10;
     }
-    fn_8011F870(flags);
+    SpriteHandle_DrawLayerMask(flags);
     if (mask & 0x10000) {
         HudTask *t = FlowSceneList_Find(list.p, 0x10);
         if (t && t->Ready()) {
             t->Draw();
             switch (style) {
             case 0:
-                fn_8011F994(5);
+                SpriteHandle_DrawSingleLayer(5);
                 fn_801493B0(t);
-                fn_8011F994(6);
+                SpriteHandle_DrawSingleLayer(6);
                 break;
             case 2:
-                fn_8011F994(5);
-                fn_8011F994(6);
+                SpriteHandle_DrawSingleLayer(5);
+                SpriteHandle_DrawSingleLayer(6);
                 break;
             case 1:
             default:
-                fn_8011F994(5);
-                fn_8011F994(6);
+                SpriteHandle_DrawSingleLayer(5);
+                SpriteHandle_DrawSingleLayer(6);
                 break;
             }
         }

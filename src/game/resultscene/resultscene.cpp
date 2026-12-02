@@ -185,7 +185,7 @@ int clMessageTask::v14() {
 void clMessageTask::v10() {
     Obj8015E804 *o = reinterpret_cast<Obj8015E804 *>(this);
     if (o->mode != 1) {
-        fn_8011FAFC(o->sub, 3);
+        SpriteHandle_DrawOnce(o->sub, 3);
         fn_801A0004(o->p6c);
     }
 }
@@ -252,10 +252,10 @@ void clAccoladeTask::v10() {
     if (o->on) {
         o->inner->v1C();
         fn_8014017C(o->p1c);
-        fn_8011FAFC(o->res28, 0);
-        fn_8011FAFC(o->res80, 7);
+        SpriteHandle_DrawOnce(o->res28, 0);
+        SpriteHandle_DrawOnce(o->res80, 7);
         if (o->stage >= 3) fn_801A0004(o->p24);
-        for (i = 0; i < 8; i++) fn_8011F994(i);
+        for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
         o->on = 0;
     }
@@ -341,18 +341,18 @@ clAccoladeTask::~clAccoladeTask() {
     Sprite_Destroy(sprite, 1);
     fn_80140810(p1c, 1);
     delete inner;
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 void clStaffrollTask::v10() {
     ResultPartYD *o = reinterpret_cast<ResultPartYD *>(this);
     if (o->active) {
         RYBuf_Draw(o->buf);
-        fn_8011F994(0);
+        SpriteHandle_DrawSingleLayer(0);
         RYPair_Draw(o->pair);
         fn_8011FAB8();
         RYKarts_Draw(o->karts);
-        fn_8011FAFC(o->res90, 7);
+        SpriteHandle_DrawOnce(o->res90, 7);
         HSD_StateInvalidate(-1);
         o->active = 0;
     }
@@ -525,7 +525,7 @@ clStaffrollTask::~clStaffrollTask() {
     delete pair;
     if (buf) delete buf;
     delete karts;
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 extern "C" {
@@ -545,7 +545,7 @@ clCSSceneEnding::~clCSSceneEnding() {
 }
 
 clStaffrollTask::clStaffrollTask(int n) {
-    fn_80121210();
+    SpriteHandle_ResetAll();
     mode = fn_80169E20();
     half = n / 2;
     idx = n;

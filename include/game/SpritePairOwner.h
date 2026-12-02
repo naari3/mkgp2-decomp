@@ -21,7 +21,7 @@ void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(int);
 void fn_8019FF6C(Sprite *, int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 extern const float lbl_806DB9D8, lbl_806DB9DC, lbl_806DB9E0, lbl_806DB9E4;
 }

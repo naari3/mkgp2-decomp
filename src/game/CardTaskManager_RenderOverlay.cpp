@@ -192,7 +192,7 @@ extern const char lbl_80312F14[] = "error exec mode %d\n";
 #include "game/types/CardTaskEntry.h"
 #include "game/types/CardTaskManager.h"
 #include "game/types/CardTaskFactory.h"
-extern "C" { void fn_8011F994(int); extern const char lbl_806D32CC[5],lbl_806D32DC[3],lbl_806D32E0[6]; extern const float lbl_806D32D4,lbl_806D32D8,lbl_806D32E8,lbl_806D32F0; extern float lbl_806D32F4; }
+extern "C" { void SpriteHandle_DrawSingleLayer(int); extern const char lbl_806D32CC[5],lbl_806D32DC[3],lbl_806D32E0[6]; extern const float lbl_806D32D4,lbl_806D32D8,lbl_806D32E8,lbl_806D32F0; extern float lbl_806D32F4; }
 /* One header per nsWakeup task class: states inline in the class body (the
  * compiler's pointer-to-member constants for them are this unit's .data from
  * 803FE5C0), virtuals inline after it. Built with -inline deferred and
@@ -303,7 +303,7 @@ extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
             if (t->Ready() == 1) {
                 t->Draw();
                 for (int i = 0; i < 8; i++) {
-                    fn_8011F994(7 - i);
+                    SpriteHandle_DrawSingleLayer(7 - i);
                 }
                 return;
             }
@@ -326,7 +326,7 @@ extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
             t->Draw();
         }
         for (int j = 0; j < 8; j++) {
-            fn_8011F994(j);
+            SpriteHandle_DrawSingleLayer(j);
         }
     }
 }

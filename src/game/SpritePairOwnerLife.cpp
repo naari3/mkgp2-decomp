@@ -27,7 +27,7 @@ SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontH
         handles[1]=SpriteHandle_CreateDefault(&rc,layer);
         resources[1]=backHandle;
     }
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     if (frontHandle>=0) {
         rc.resId=frontHandle;
         handles[0]=SpriteHandle_CreateDefault(&rc,layer);

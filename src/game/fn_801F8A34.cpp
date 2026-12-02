@@ -73,7 +73,7 @@ extern "C" void fn_801F8A34(void *, TextManager *manager, int layer) {
             } else {
                 ctrl.Show(px, py, lbl_806DA770);
             }
-            fn_8011FAFC(&ctrl, draw.layer);
+            SpriteHandle_DrawOnce(&ctrl, draw.layer);
             if (glyph < 0x28E) {
                 cursorX += normalAdvance;
             } else if (draw.text->font == 1) {

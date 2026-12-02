@@ -20,7 +20,7 @@ extern int g_countdownPhase;
 extern int g_gameMode;
 void PreloadResource(int res);
 void ReleaseResource(int res);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);

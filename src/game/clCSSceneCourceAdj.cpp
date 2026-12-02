@@ -15,7 +15,7 @@ struct ViewerScene3D {
 };
 struct ViewerNormal3D { char opaque[0x5c]; ViewerNormal3D(unsigned int, int); };
 extern "C" {
-void fn_80121210();
+void SpriteHandle_ResetAll();
 void GXDrawDone();
 void Object_DtorWithGXSync(void *, int);
 void CObj_DebugVizPathFlush(ViewerScene3D *);
@@ -104,7 +104,7 @@ struct clCSSceneCourceAdj : clSceneInterface {
     virtual void Update();
     virtual void Draw();
     clCSSceneCourceAdj() {
-        fn_80121210();
+        SpriteHandle_ResetAll();
         lbl_806D1594 = 0;
         lbl_806D1598 = 0;
         lbl_806D159C = 0;
@@ -163,7 +163,7 @@ clCSSceneCourceAdj::~clCSSceneCourceAdj() {
     GXDrawDone();
     if (lbl_806D1588) { delete lbl_806D1588; lbl_806D1588 = 0; }
     if (lbl_806D158C) { Object_DtorWithGXSync(lbl_806D158C, 1); lbl_806D158C = 0; }
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 static inline float ViewerMul(float a, float b) { return a * b; }

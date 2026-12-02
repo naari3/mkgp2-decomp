@@ -22,7 +22,7 @@ struct ResCtrl {
 
 extern "C" {
 extern const float lbl_806D8A0C;
-extern void fn_8011FAFC(ResCtrl *r, void *dst);
+extern void SpriteHandle_DrawOnce(ResCtrl *r, void *dst);
 }
 
 extern "C" void fn_801696E4(void *dst, int id, float x, float y, float w, unsigned int flags) {
@@ -44,5 +44,5 @@ extern "C" void fn_801696E4(void *dst, int id, float x, float y, float w, unsign
     if (flags & 2) {
         r.mode = 3;
     }
-    fn_8011FAFC(&r, dst);
+    SpriteHandle_DrawOnce(&r, dst);
 }

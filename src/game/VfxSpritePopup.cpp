@@ -10,7 +10,7 @@ struct Popup {
     float alpha; char pad154[0x1c]; void *sprite; char pad174[12]; unsigned int timer;
 };
 extern "C" {
-void fn_80121E10(PopupResCtrl *);
+void ResCtrl_Clear(PopupResCtrl *);
 void *SpriteHandle_CreateDefault(PopupResCtrl *,int);
 void SpriteHandle_Destroy(void *);
 void DrawEffect_Free(void *);
@@ -21,7 +21,7 @@ void VfxSpritePopup_TickType0(Popup *p) {
  switch(p->state) {
  case 0: {
     PopupResCtrl r;
-    fn_80121E10(&r);
+    ResCtrl_Clear(&r);
     r.mode=2; r.visible=1;
     r.x=lbl_806D5020; r.y=lbl_806D5024; r.z=lbl_806D5028;
     r.width=lbl_806D502C; r.height=lbl_806D5030;
@@ -47,7 +47,7 @@ void VfxSpritePopup_TickType1(Popup *p) {
  switch(p->state) {
  case 0: {
     PopupResCtrl r;
-    fn_80121E10(&r);
+    ResCtrl_Clear(&r);
     r.mode=2; r.visible=1;
     r.x=lbl_806D5020; r.y=lbl_806D5024; r.z=lbl_806D5028;
     r.width=lbl_806D502C; r.height=lbl_806D5030;

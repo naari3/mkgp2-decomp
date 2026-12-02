@@ -34,7 +34,7 @@ extern const float lbl_806D9890, lbl_806D98B8, lbl_806D98E0, lbl_806D9948, lbl_8
 extern const float lbl_806D9954, lbl_806D9958, lbl_806D995C, lbl_806D991C;
 
 void fn_8002CFB8(int,int,int,int);
-void fn_801DAE54(); void fn_80121210(); void clRom_PurgeAll();
+void fn_801DAE54(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 void PreloadResource(int); void FlowTimer_Set(float);
 short *fn_801A0310(CourseSprite *, short);

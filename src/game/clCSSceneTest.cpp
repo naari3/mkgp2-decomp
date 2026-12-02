@@ -22,7 +22,7 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 
 extern "C" {
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void clTitleDisp2_Load(void);
 void clTitleDisp2_Unload(void);
 void PreviewModel_InitLists(void);
@@ -36,7 +36,7 @@ extern void *lbl_806D10A0;
 void TaRecord_InsertResult(void *, int, int, int, int, float);
 unsigned char PlayerData_AllCupsCleared3rd(void *, int);
 void SetCourseParams(unsigned int, int, int, int);
-void fn_8011F994(int on);
+void SpriteHandle_DrawSingleLayer(int on);
 void fn_801493B0(void *d);
 void PreviewModel_RenderAll(void);
 void fn_8011FAB8(void);
@@ -186,9 +186,9 @@ public:
     void *text;
     int soundId;
     int repeat;
-    clCSPartsSpriteTest() { quit = 0; text = 0; soundId = 0x32e; repeat = 0; fn_80121210(); }
+    clCSPartsSpriteTest() { quit = 0; text = 0; soundId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
-    virtual ~clCSPartsSpriteTest() { fn_80121210(); }
+    virtual ~clCSPartsSpriteTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
         if (quit == 1) { done = 1; return; }
         if (InputMgr_GetPlayer(GetInputManager(), 0)->StickRight() > 0.7f) {
@@ -230,11 +230,11 @@ public:
     TitlePreview *preview;
     clCSPartsTitleTest() {
         text = 0; cursor = 0; repeat = 0; character = 0; title = 0; variant = 0; preview = 0;
-        fn_80121210();
+        SpriteHandle_ResetAll();
         clTitleDisp2_Load();
     }
     virtual void Finish() { delete this; }
-    virtual ~clCSPartsTitleTest() { clTitleDisp2_Unload(); fn_80121210(); }
+    virtual ~clCSPartsTitleTest() { clTitleDisp2_Unload(); SpriteHandle_ResetAll(); }
     virtual void Update() {
         if (InputMgr_GetPlayer(GetInputManager(), 0)->StickRight() > 0.7f) {
             if (repeat < 0) repeat = 0;
@@ -466,9 +466,9 @@ public:
     int titleId;
     int variant;
     int repeat;
-    clCSPartsRankTest() { quit = 0; text = 0; titleId = 0; variant = 0; repeat = 0; fn_80121210(); }
+    clCSPartsRankTest() { quit = 0; text = 0; titleId = 0; variant = 0; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
-    virtual ~clCSPartsRankTest() { fn_80121210(); }
+    virtual ~clCSPartsRankTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
         void *db;
 
@@ -584,7 +584,7 @@ void clCSSceneTest::Release() {
 }
 
 clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
-    fn_80121210();
+    SpriteHandle_ResetAll();
     active = 0;
     panel = 0;
     kind = id;
@@ -627,7 +627,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
 }
 
 clCSSceneTest::~clCSSceneTest() {
-    fn_80121210();
+    SpriteHandle_ResetAll();
     if (panel) {
         panel->Finish();
     }
@@ -642,7 +642,7 @@ void clCSSceneTest::Update() {
         if (panel->done >= 2) {
             panel->Finish();
             panel = 0;
-            fn_80121210();
+            SpriteHandle_ResetAll();
             return;
         }
         if (panel->IsIdle()) panel->Update();
@@ -666,24 +666,24 @@ void clCSSceneTest::Draw() {
     case 0:
         if (panel->Tick()) {
             panel->Draw();
-            fn_8011F994(0);
+            SpriteHandle_DrawSingleLayer(0);
             fn_801493B0(panel);
-            fn_8011F994(1);
+            SpriteHandle_DrawSingleLayer(1);
         }
         break;
     case 2:
         if (panel->Tick()) {
             panel->Draw();
-            fn_8011F994(0);
-            fn_8011F994(1);
+            SpriteHandle_DrawSingleLayer(0);
+            SpriteHandle_DrawSingleLayer(1);
         }
         break;
     case 5:
         if (panel->Tick()) {
             panel->Draw();
-            fn_8011F994(0);
+            SpriteHandle_DrawSingleLayer(0);
             PreviewModel_RenderAll();
-            fn_8011F994(1);
+            SpriteHandle_DrawSingleLayer(1);
         }
         break;
     case 11:

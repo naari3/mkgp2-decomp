@@ -72,7 +72,7 @@ typedef struct CourseSel {
 } CourseSel;
 
 extern CupNames clFlowCourse_data_8049B388[8];
-void fn_80121E10(void *ctrl);
+void ResCtrl_Clear(void *ctrl);
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 
 }
@@ -132,7 +132,7 @@ typedef struct ItemSelectView {
 
 extern int g_gameMode;
 extern void fn_801A0004(Sprite *s);
-extern void fn_8011FAFC(void *ctrl, int layer);
+extern void SpriteHandle_DrawOnce(void *ctrl, int layer);
 
 }
 }
@@ -233,7 +233,7 @@ void Sprite_SetupAnim(CourseSprite *, int, int, int);
 unsigned char Sprite_AdvanceAnim(CourseSprite *, float);
 void fn_801A0550(CourseSprite *);
 void fn_8019FF6C(CourseSprite *, int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);
 void fn_801699D8(int, int);
 void fn_801B7CAC();
@@ -276,7 +276,7 @@ static inline void UpdatePreview(CourseFlow *self, int selection) {
     int cup = selection / 2;
     *self->mapIdA = clFlowCourse_data_8049B388[cup][0];
     *self->mapIdB = clFlowCourse_data_8049B388[cup][1];
-    fn_80121E10(&self->preview);
+    ResCtrl_Clear(&self->preview);
     self->preview.resId = GetCourseShortIdByCupAndMirror(CourseCup(cup), selection % 2);
     self->preview.Show((265.0f), (388.0f), (1.0f));
 }
@@ -355,7 +355,7 @@ void DebugPrintf(const char *, ...);
 void PreloadResource(int);
 void SetSyncTarget(int);
 short *fn_801A0310(CourseSprite *, int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);
 int fn_801B8918(int);
 void InitBGM();
@@ -508,7 +508,7 @@ CourseFlow::CourseFlow() {
     mapIds = course_data::clFlowCourse_data_8049B388;
     *mapIdA = mapIds[cup][0];
     *mapIdB = mapIds[cup][1];
-    fn_80121E10(&preview);
+    ResCtrl_Clear(&preview);
     preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), sel % 2);
     preview.Show((265.0f), (388.0f), (1.0f));
     preview.SetColor(0xFFFFFF00);
@@ -890,7 +890,7 @@ void Draw__12clFlowCourseFv(ItemSelectView *self)
     if (self->timer != 0) {
         fn_801A0004(self->timer);
     }
-    fn_8011FAFC(self->fade, 5);
+    SpriteHandle_DrawOnce(self->fade, 5);
     if (self->badge != 0 && self->badge->visible) {
         fn_801A0004(self->badge->sprite);
     }
@@ -910,13 +910,13 @@ void Draw__12clFlowCourseFv(ItemSelectView *self)
     }
     if (g_gameMode == 2) {
         for (j = 0; j < 4; j++) {
-            fn_8011FAFC(self->players[j], self->players[j]->layer);
+            SpriteHandle_DrawOnce(self->players[j], self->players[j]->layer);
         }
         b = self->banner;
         if (b != 0 && b->state != 3) {
-            fn_8011FAFC(b->ctrl0, 6);
-            fn_8011FAFC(b->ctrl1, 6);
-            fn_8011FAFC(b->ctrl2, 6);
+            SpriteHandle_DrawOnce(b->ctrl0, 6);
+            SpriteHandle_DrawOnce(b->ctrl1, 6);
+            SpriteHandle_DrawOnce(b->ctrl2, 6);
         }
     }
 }
@@ -1083,7 +1083,7 @@ void fn_801CE800(CourseSel *sel, int index) {
 
     *sel->nameA = clFlowCourse_data_8049B388[cup].first;
     *sel->nameB = clFlowCourse_data_8049B388[cup].second;
-    fn_80121E10(&sel->course);
+    ResCtrl_Clear(&sel->course);
     switch (cup) {
     case 0:
         cupId = 7;

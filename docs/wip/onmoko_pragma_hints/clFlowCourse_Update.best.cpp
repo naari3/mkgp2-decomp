@@ -102,7 +102,7 @@ void Sprite_SetupAnim(CourseSprite *, int, int, int);
 unsigned char Sprite_AdvanceAnim(CourseSprite *, float);
 void fn_801A0550(CourseSprite *);
 void fn_8019FF6C(CourseSprite *, int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);
 void fn_801699D8(int, int);
 void fn_801B7CAC();
@@ -145,7 +145,7 @@ static inline void UpdatePreview(CourseFlow *self, int selection) {
     int cup = selection / 2;
     *self->mapIdA = clFlowCourse_data_8049B388[cup][0];
     *self->mapIdB = clFlowCourse_data_8049B388[cup][1];
-    fn_80121E10(&self->preview);
+    ResCtrl_Clear(&self->preview);
     self->preview.resId = GetCourseShortIdByCupAndMirror(CourseCup(cup), selection % 2);
     self->preview.Show(lbl_806D9EE8, lbl_806D9EEC, lbl_806D9EDC);
 }

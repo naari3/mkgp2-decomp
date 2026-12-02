@@ -107,7 +107,7 @@ void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 void SpriteGroup_CreateOrInit(void *, const void *, int, float, float);
 void SpriteAnimHandle_Destroy(void *, int);
 void PreloadResource(int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 unsigned int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetCornerAlpha(int, int);
@@ -426,7 +426,7 @@ extern void ItemDisplay_Start(void *disp, int id);
 extern void ItemDisplay_Destroy(void);
 extern void fn_802321F8(RefillSingleton *wnd);
 extern void fn_80232550(RefillSingleton *wnd, int flag);
-extern void fn_80121210(void);
+extern void SpriteHandle_ResetAll(void);
 extern void fn_80169C44(void);
 extern void fn_801699D8(int a, int b);
 extern void SetRumbleMode(int a, int b, int c);
@@ -865,7 +865,7 @@ ItemSelectState::ItemSelectState() {
  ResCtrl res;
  res.resId=0x17bb;res.flag=1;res.x=lbl_806DB88C;res.y=lbl_806DB890;res.z=lbl_806DB8CC;
  sprites[0]=SpriteHandle_CreateDefault(&res,5);
- fn_80121E10(&res);
+ ResCtrl_Clear(&res);
  res.resId=portraitIndex()+0x1d23;res.flag=1;res.x=lbl_806DB900;res.y=lbl_806DB924;res.z=lbl_806DB8CC;
  sprites[1]=SpriteHandle_CreateDefault(&res,6);
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
@@ -891,12 +891,12 @@ ItemSelectState::ItemSelectState() {
    itemSprites[idx]=MakeCell(resource,ys);
  }
  }
- fn_80121E10(&res);
+ ResCtrl_Clear(&res);
  res.tail[1]=1;res.tail[2]=1;res.tail[3]=1;
  res.resId=0x1e3d;res.flag=1;res.x=lbl_806DB8DC;res.y=lbl_806DB934;res.z=1.0f;
  res.scaleX=lbl_806DB938;res.scaleY=1.0f;
  sprites[3]=SpriteHandle_CreateDefault(&res,6);
- fn_80121E10(&res);
+ ResCtrl_Clear(&res);
  res.resId=0x17ed;res.flag=1;res.x=lbl_806DB900;res.y=lbl_806DB93C;res.z=lbl_806DB8CC;
  sprites[2]=SpriteHandle_CreateDefault(&res,6);
  {ResCtrl last;
@@ -1165,14 +1165,14 @@ clFlowItem::clFlowItem() {
         desc.y = lbl_806DB8BC;
         desc.z = lbl_806DB8CC;
         this->hudSpr[1] = SpriteHandle_CreateDefault(&desc, 6);
-        fn_80121E10(&desc);
+        ResCtrl_Clear(&desc);
         desc.resId = 0x1874;
         desc.flag = 1;
         desc.x = lbl_806DB8D0;
         desc.y = lbl_806DB8BC;
         desc.z = lbl_806DB8CC;
         this->hudSpr[0] = SpriteHandle_CreateDefault(&desc, 6);
-        fn_80121E10(&desc);
+        ResCtrl_Clear(&desc);
         desc.mode = 2;
         desc.width = lbl_806DB8D4;
         desc.height = lbl_806DB8D8;
@@ -1187,7 +1187,7 @@ clFlowItem::clFlowItem() {
         this->hudSpr[2] = SpriteHandle_CreateDefault(&desc, 5);
         SpriteHandle_SetActiveFlag(this->hudSpr[2], 0);
         SpriteHandle_RecomputeCull(this->hudSpr[2]);
-        fn_80121E10(&desc);
+        ResCtrl_Clear(&desc);
         desc.mode = 2;
         desc.width = lbl_806DB8D4;
         desc.height = lbl_806DB8D8;
@@ -1238,7 +1238,7 @@ clFlowItem::~clFlowItem() {
     for (i = 0; i < 4; i++) {
         SpriteHandle_Destroy(this->hudSpr[i]);
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 /* clFlowItem::Update @ 0x80237BE0: rumble bookkeeping, the 5-state award

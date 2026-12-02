@@ -1431,7 +1431,7 @@
     "__vt__9ResultMid": "__vt__16clCTaskInterface",
     "__vt__9ResultTop": "__vt__16clYTaskInterface",
     "__ct__8ResCtrlRFv": "ResCtrl_Init",
-    "fn_8011FAFC_r": "fn_8011FAFC",
+    "fn_8011FAFC_r": "SpriteHandle_DrawOnce",
     "fn_80146000__FP6PtrVeci": "fn_80146000",
     "__ct__15CoinPopupDetailFiii": "fn_80161914",
     "__ct__17ResultPopupSpriteFiii": "Sprite_InitWithAnim",
@@ -7156,7 +7156,7 @@
     "Draw__7clENo3DFv": "fn_80230404",
     "SetPos__7clENo3DFPCf": "fn_80230518",
     "__ct__7clENo3DFP10KartRenderi": "fn_8023057C",
-    "fn_8011FAFC__FP7ResCtrli": "fn_8011FAFC",
+    "SpriteHandle_DrawOnce__FP7ResCtrli": "SpriteHandle_DrawOnce",
     "__dt__8ENo3DPosFv": "dtor_80036E40"
   },
   "src/game/FaceEffect.cpp": {
@@ -11140,7 +11140,7 @@
     "__RTTI__16clSceneInterface": "data_80490ACC_data_806CF938",
     "__RTTI__17clCSSceneGetTitle": "data_80490ACC_data_806CF940",
     "__ct__8ResCtrlRFv": "ResCtrl_Init",
-    "fn_8011FAFC_r": "fn_8011FAFC",
+    "fn_8011FAFC_r": "SpriteHandle_DrawOnce",
     "fn_80146000__FP6PtrVeci": "fn_80146000",
     "__ct__15CoinPopupDetailFiii": "fn_80161914",
     "__ct__17ResultPopupSpriteFiii": "Sprite_InitWithAnim",

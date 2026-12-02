@@ -97,17 +97,17 @@ struct ResCtrl {
 };
 #include "game/ResCtrlDtor.h"
 
-extern "C" void fn_80121E10(ResCtrl *ctrl);
-extern "C" void fn_8011FAFC(ResCtrl *ctrl, int layer);
+extern "C" void ResCtrl_Clear(ResCtrl *ctrl);
+extern "C" void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 
 
 static inline void DrawBannerSprite(int id, float x, float y, unsigned int color) {
     ResCtrl ctrl;
-    fn_80121E10(&ctrl);
+    ResCtrl_Clear(&ctrl);
     ctrl.resId = id;
     ctrl.Show(x, y, 1.0f);
     ctrl.SetColor(color);
-    fn_8011FAFC(&ctrl, 6);
+    SpriteHandle_DrawOnce(&ctrl, 6);
 }
 
 /* Same body as CreditMgr_GetPlayState below. */

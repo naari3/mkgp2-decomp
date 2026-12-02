@@ -70,7 +70,7 @@ int GetDisplayBufferIndex();
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void fn_801DC870(int);
-void fn_80121210(); void clRom_PurgeAll();
+void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void MemoryManager_TimedFree(void *);
 void __dt__11clJobRunnerFv(void *, int);
 }

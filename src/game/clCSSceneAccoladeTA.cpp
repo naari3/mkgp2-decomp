@@ -293,14 +293,14 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     if (label->id >= 0) {
         SpriteHandle_SetActiveFlag(label->id, 0);
     }
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0x1D08;
     rc.Show(lbl_806DB144, lbl_806DB148, lbl_806DB07C);
     glow = new SpriteBox(&rc, 6);
     if (glow->id >= 0) {
         SpriteHandle_SetActiveFlag(glow->id, 0);
     }
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.mode = 2;
     rc.SetSize(lbl_806DB0AC, lbl_806DB0B0);
     rc.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
@@ -689,7 +689,7 @@ void clCSSceneAccoladeTA::Draw() {
         bg.SetSize(lbl_806DB0AC, lbl_806DB0B0);
         bg.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
         bg.SetColor(c);
-        fn_8011FAFC(&bg, 7);
+        SpriteHandle_DrawOnce(&bg, 7);
     }
     if (done != 1) {
         fn_801A0004(course.p);
@@ -700,7 +700,7 @@ void clCSSceneAccoladeTA::Draw() {
             band.SetSize(lbl_806DB0AC, lbl_806DB0B0);
             band.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
             band.SetColor(c2);
-            fn_8011FAFC(&band, 0);
+            SpriteHandle_DrawOnce(&band, 0);
         }
         fn_8023CD54(prompt.p);
         if (banner != 0) {

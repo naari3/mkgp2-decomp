@@ -99,7 +99,7 @@ index aaf185c..02555c1 100644
 -    addi r28, r8, Scene_8014E0C4_data_8048F178@l
 -    stw r0, 0x0(r26)
 -    bl DrawManager_GetOrCreate
--    bl fn_80121210
+-    bl SpriteHandle_ResetAll
 -    bl DMAChannelManager_Init
 -    bl SoundChannels_ClearAll
 -    bl ItemObjectManager_Init
@@ -673,7 +673,7 @@ index aaf185c..02555c1 100644
 +    int i;
 +
 +    DrawManager_GetOrCreate();
-+    fn_80121210();
++    SpriteHandle_ResetAll();
 +    DMAChannelManager_Init();
 +    SoundChannels_ClearAll();
 +    ItemObjectManager_Init();

@@ -63,8 +63,8 @@ void *fn_801F8E58();
 void fn_801F8A34(void *, void *, int);
 void LObjList_ApplyForCObj(void *);
 void KartDriver_RenderTimed(RankingDriver *, int, int);
-void fn_8011FAFC(ResCtrl *, int);
-void fn_80121E10(ResCtrl *);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
+void ResCtrl_Clear(ResCtrl *);
 }
 struct RankingWorld;
 extern "C" {
@@ -479,24 +479,24 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     ctrl.Show(self->labelPos[3][0] + self->tracks[3].value,
               self->y + self->labelPos[3][1], 1.0f);
     if (self->alternate == 0) ctrl.SetScaleXY(0.45410156f, 0.4947917f);
-    fn_8011FAFC(&ctrl, 6);
+    SpriteHandle_DrawOnce(&ctrl, 6);
     if (self->labelB >= 0) {
-        fn_80121E10(&ctrl);
+        ResCtrl_Clear(&ctrl);
         ctrl.resId = self->labelB;
         ctrl.Show(self->labelPos[3][0] + self->tracks[3].value,
                   self->y + self->labelPos[3][1], 1.0f);
         ctrl.SetScaleXY(0.6888889f, 0.6972477f);
-        fn_8011FAFC(&ctrl, 6);
+        SpriteHandle_DrawOnce(&ctrl, 6);
     }
     if (self->labelA >= 0) {
-        fn_80121E10(&ctrl);
+        ResCtrl_Clear(&ctrl);
         ctrl.resId = self->labelA;
         float offset = 0.0f;
         if (self->labelVariant == 0) offset = 6.8888893f;
         ctrl.Show(self->labelPos[3][0] + self->tracks[3].value,
                   (self->y + self->labelPos[3][1]) - offset, 1.0f);
         ctrl.SetScale(0.6888889f);
-        fn_8011FAFC(&ctrl, 6);
+        SpriteHandle_DrawOnce(&ctrl, 6);
     }
     fn_801A0004(self->front.p);
     if (self->hideMark != 1) fn_801A0004(self->mark.p);

@@ -101,8 +101,8 @@ extern const float lbl_806DAF28;
 extern int g_cupId;
 unsigned char IsCardValid(void);
 void PreloadResource(int res);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
-void fn_80121E10(ResCtrl *ctrl);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
+void ResCtrl_Clear(ResCtrl *ctrl);
 }
 
 static inline unsigned int PackGray(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
@@ -193,7 +193,7 @@ void clCpopFail1::Update() {
     }
     rc.Show(lbl_806DAF10, seq1.p->tween.p->Value(), lbl_806DAED8);
     rc.SetScaleXY(seq2.p->tween.p->Value(), seq3.p->tween.p->Value());
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     seq1.p->Update();
     seq2.p->Update();
     seq3.p->Update();
@@ -271,13 +271,13 @@ void clCpopSuccess::Intro() {
     rc.SetScaleXY(sx, sy);
     rc.Show(lbl_803C4B90[0], lbl_803C4B90[1], lbl_806DAED8);
     rc.SetColor(a0 | 0xFFFFFF00);
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     rc.mode = 3;
     rc.SetColor(a1 | 0xFFFFFF00);
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     float gs = scale[2].Value();
     unsigned char g = alpha[2].Value();
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = PromptRes();
     rc.SetScaleXY(gs, gs);
     rc.tail[0] = 1;
@@ -285,7 +285,7 @@ void clCpopSuccess::Intro() {
     rc.tail[2] = 1;
     rc.Show(lbl_803C4B90[0], lbl_803C4B90[1], lbl_806DAED8);
     rc.SetColor(PackGray(g, g, g, 0xFF));
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     alpha[2].Step();
     scale[2].Step();
     if (scale[2].Done()) {
@@ -341,15 +341,15 @@ void clCpopSuccess::Hold() {
     rc.SetScaleXY(sx, sy);
     rc.Show(lbl_803C4B90[0], lbl_803C4B90[1], lbl_806DAED8);
     rc.SetColor(a0 | 0xFFFFFF00);
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     rc.mode = 3;
     rc.SetColor(a1 | 0xFFFFFF00);
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     float gx = scale[2].Value();
     float gy = scale[3].Value();
     float off = scale[4].Value();
     unsigned char g = alpha[2].Value();
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = PromptRes();
     rc.SetScaleXY(gx, gy);
     rc.tail[0] = 1;
@@ -357,9 +357,9 @@ void clCpopSuccess::Hold() {
     rc.tail[2] = 1;
     rc.Show(lbl_803C4B90[0] + off, lbl_803C4B90[1], lbl_806DAED8);
     rc.SetColor(PackGray(g, g, g, 0xFF));
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     rc.Show(lbl_803C4B90[0] - off, lbl_803C4B90[1], lbl_806DAED8);
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     alpha[0].Step();
     alpha[1].Step();
     scale[0].Step();

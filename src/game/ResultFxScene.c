@@ -122,7 +122,7 @@ extern "C" {
 extern void fn_801678FC(int layer, float r, float g, float b, float a);
 extern void fn_801695E0(int obj, int id, int flag, float x, float y, float a);
 extern void fn_8016918C(int obj, int id, int flag, float x, float y, float sx, float sy, float r, float g, float b, float a);
-extern void fn_8011FAFC(void *res, int n);
+extern void SpriteHandle_DrawOnce(void *res, int n);
 extern const char *fn_8013BFF8(int cup, int line, int lang);
 extern unsigned char IsCardValid(void);
 extern int MiniGame_GetTimerValue(void);

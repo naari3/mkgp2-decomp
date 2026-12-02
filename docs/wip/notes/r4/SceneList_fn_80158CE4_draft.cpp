@@ -152,7 +152,7 @@ extern void Alloc();
 extern void __throw();
 extern void fn_801F7DAC();
 void HSD_StateInvalidate(int state);
-void fn_8011F994(int i);
+void SpriteHandle_DrawSingleLayer(int i);
 void fn_8013D940(int i);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
@@ -391,7 +391,7 @@ extern "C" void fn_80157F1C(DrawScene *self)
         HSD_StateInvalidate(-1);
         for (int i = 0; i < 8; i++) {
             fn_8013D940(i);
-            fn_8011F994(i);
+            SpriteHandle_DrawSingleLayer(i);
         }
         HSD_StateInvalidate(-1);
     }

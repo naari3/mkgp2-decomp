@@ -6,7 +6,7 @@ extern const float lbl_806DBFB0, lbl_806DBFB4, lbl_806DBFB8, lbl_806DBFBC;
 extern const char lbl_806DBFC0[4];
 #include "game/types/PrintErrorCaption.h"
 extern PrintErrorCaption CardPrintFlowRender_rodata_803EFD6C[];
-void fn_8011FAFC(ResCtrl *, int);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
 const char *GetTextureByIdAndLang(int, int);
 void *fn_801F8E58();
 void fn_801F8A34(void *, TextManager *, int);
@@ -20,7 +20,7 @@ void clRsCardT1::DrawError() {
     ctrl.SetSize(lbl_806DBFA4, lbl_806DBFA8);
     ctrl.Show(lbl_806DBFAC, lbl_806DBFB0, lbl_806DBFA0);
     ctrl.SetColor(255);
-    fn_8011FAFC(&ctrl, 6);
+    SpriteHandle_DrawOnce(&ctrl, 6);
     TextManager text;
     fn_801F8FCC(&text, 1);
     text.visible = 1;

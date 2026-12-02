@@ -74,7 +74,7 @@ void fn_801DABFC(void *);
 void fn_801DAE54(void);
 void fn_8011FAB8(void);
 void fn_8011F86C(void);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 void fn_80218F1C(void);
 void ServiceMode_UpdateScheduleGate(void);
 void SetLocalPcbRole(int role);

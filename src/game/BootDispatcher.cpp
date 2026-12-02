@@ -57,7 +57,7 @@ void *FUN_8003b120(unsigned int);
 void fn_801F8E58();
 void StrPcb_BeginEffect(void *, int);
 void StrPcb_DrainInputBuffer(void *);
-void fn_801213EC();
+void SpriteHandle_InitSystem();
 int CardTaskManager_Tick(void *);
 void CardTaskManager_RenderOverlay(void *);
 void CardTaskManager_Dtor(void *, int);
@@ -92,7 +92,7 @@ void PlayStats_ShutdownStub();
 void Backup_Shutdown();
 void fn_80255620();
 void fn_80287EE4(int,void *);
-void fn_80121210();
+void SpriteHandle_ResetAll();
 void *DVDGetFSTLocation();
 void fn_802928DC();
 void fn_80290ED8();
@@ -106,7 +106,7 @@ void PCBComm_Process(int,int);
 int BootNotice_CheckEnterCondition();
 void SetSyncTarget(int);
 void DisplayContext_Flush(void *);
-void fn_8011F994(int);
+void SpriteHandle_DrawSingleLayer(int);
 void DisplayContext_Dtor(void *,int);
 extern void (*g_dvdLoadCallback)();
 
@@ -457,7 +457,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     if (service==1) {
         *serviceMode=1;
         DebugPrintf(lbl_802E9598);
-        fn_801213EC();
+        SpriteHandle_InitSystem();
         return;
     }
     if ((~fn_8028B090())&1) {
@@ -468,7 +468,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         Boot_bss_806D0FA0=0;
         DebugPrintf(lbl_802E95AC);
     } else Boot_bss_806D0FA0=1;
-    fn_801213EC();
+    SpriteHandle_InitSystem();
     if (Boot_bss_806D0FA0==1) {
         int card=1, other=1;
         if (!g_serviceEnable || g_serviceValue==1) card=0;
@@ -493,7 +493,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     CardTaskManager_Dtor(g_cardTaskManager,1);
     g_cardTaskManager=0;
-    fn_80121210();
+    SpriteHandle_ResetAll();
     DebugPrintf(lbl_802E95DC,DVDGetFSTLocation());
     for (;;) {
         BootState state=*fn_80293BBC();
@@ -525,7 +525,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
             if (lbl_806CED28.begin) lbl_806CED28.begin->Tick();
             HSD_StartRender(0);
             notice.Draw();
-            for (int i=0;i<8;++i) fn_8011F994(i);
+            for (int i=0;i<8;++i) SpriteHandle_DrawSingleLayer(i);
             fn_802D47E8(); SpriteHandlePool_GC();
             if (lbl_806CED28.end) lbl_806CED28.end->Tick();
             CopyFrame();

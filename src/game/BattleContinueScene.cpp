@@ -139,7 +139,7 @@ void fn_8024E05C(CoinCounter *p);
 void fn_8024E1DC(CoinCounter *p);
 PcbMode *fn_801DAEC0(void);
 void fn_801D1684(Panel *p);
-void fn_8011FAFC(ResCtrl *r, int mode);
+void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
@@ -551,9 +551,9 @@ void clRsContinueTaskBT::Draw() {
     {
         Panel *p = panel.p;
         if (p->kind != 3) {
-            fn_8011FAFC(&p->frame, 6);
-            fn_8011FAFC(&p->labels[0], 6);
-            fn_8011FAFC(&p->labels[1], 6);
+            SpriteHandle_DrawOnce(&p->frame, 6);
+            SpriteHandle_DrawOnce(&p->labels[0], 6);
+            SpriteHandle_DrawOnce(&p->labels[1], 6);
         }
     }
 }

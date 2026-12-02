@@ -104,8 +104,8 @@ extern unsigned int lbl_806D7C4C;
 extern unsigned int lbl_806D7C50;
 unsigned char IsCardValid(void);
 extern void ResCtrl_Init();
-void fn_8011F994(int layer);
-void fn_8011FAFC(void *ctrl, int layer);
+void SpriteHandle_DrawSingleLayer(int layer);
+void SpriteHandle_DrawOnce(void *ctrl, int layer);
 void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
@@ -414,8 +414,8 @@ extern unsigned int lbl_806D7EE0;
 extern float lbl_806D7EE4;
 void Sprite_Destroy(void *p, int flag);
 extern void clRom_PurgeAll();
-extern void fn_8012094C();
-extern void fn_80121210();
+extern void ResEntry_ReleaseAll();
+extern void SpriteHandle_ResetAll();
 extern void PreviewModel_FreeLists();
 extern void fn_80169C44();
 extern unsigned int __vt__16clSceneInterface[];
@@ -1404,8 +1404,8 @@ clCSSceneAccolade::~clCSSceneAccolade() {
             self->f54->vC();
         }
         fn_80169C44();
-        fn_80121210();
-        fn_8012094C();
+        SpriteHandle_ResetAll();
+        ResEntry_ReleaseAll();
         clRom_PurgeAll();
 
 }

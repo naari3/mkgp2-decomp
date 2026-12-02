@@ -78,7 +78,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
             for (i = 1, j = 0; i < count; i++, j++) {
                 int code;
                 float s;
-                fn_80121E10(&rc);
+                ResCtrl_Clear(&rc);
                 code = text.glyphs[j];
                 if (code == 0xFFFF) {
                     break;

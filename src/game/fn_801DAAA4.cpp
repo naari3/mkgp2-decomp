@@ -1,7 +1,7 @@
 #include "game/types/ResCtrl.h"
 
 extern "C" {
-void fn_8011FAFC(ResCtrl *rc, int arg);
+void SpriteHandle_DrawOnce(ResCtrl *rc, int arg);
 extern void *lbl_8039FCD0[];
 extern const float lbl_806DA250;
 extern const float lbl_806DA254;
@@ -16,5 +16,5 @@ extern "C" void fn_801DAAA4(char *self) {
     rc.x = lbl_806DA250;
     rc.y = lbl_806DA254;
     rc.z = lbl_806DA258;
-    fn_8011FAFC(&rc, 0);
+    SpriteHandle_DrawOnce(&rc, 0);
 }

@@ -3,7 +3,7 @@
 #include "game/types/FlowPanel.h"
 
 extern "C" {
-void fn_8011FAFC(ResCtrl *rc, int layer);
+void SpriteHandle_DrawOnce(ResCtrl *rc, int layer);
 void fn_801A0004(void *label);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *mgr, void *text, int layer);
@@ -27,7 +27,7 @@ extern "C" void fn_801D9A2C(FlowPanel *self) {
         rc.colors[1] = color;
         rc.colors[2] = color;
         rc.colors[3] = color;
-        fn_8011FAFC(&rc, self->layer);
+        SpriteHandle_DrawOnce(&rc, self->layer);
     }
     if (self->labelA != 0) {
         fn_801A0004(self->labelA);
@@ -38,7 +38,7 @@ extern "C" void fn_801D9A2C(FlowPanel *self) {
     for (i = 0; i < 3; i++) {
         ResCtrl *icon = self->icons[i];
         if (icon != 0 && self->state == 2 && (int)icon->resId != -1) {
-            fn_8011FAFC(icon, self->layer);
+            SpriteHandle_DrawOnce(icon, self->layer);
         }
     }
     {

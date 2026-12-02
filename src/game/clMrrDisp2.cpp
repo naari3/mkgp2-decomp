@@ -80,7 +80,7 @@ extern "C" const float ItemPanelDraw_rodata_803EF5B0[12] = {
 };
 
 #include "game/FlowScene.h"
-extern "C" void fn_8011FAFC(ResCtrl *, int);
+extern "C" void SpriteHandle_DrawOnce(ResCtrl *, int);
 #include "game/types/clMrrCaution.h"
 struct PulseOwner {
     void *vt;
@@ -123,25 +123,25 @@ extern "C" void fn_80243C70(ItemPanel *self) {
     if (PanelSuppressed(self->kart)==1) { self->enabled=0; visible=0; }
     ResCtrl rc;
     int layer=self->layer;
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId=0xC2E;
     rc.Show(ItemPanelDraw_rodata_803EF5B0[0]*scale+x,ItemPanelDraw_rodata_803EF5B0[1]*scale+y,lbl_806DBE90);
     rc.SetScale(scale);
-    if (visible) fn_8011FAFC(&rc,layer);
+    if (visible) SpriteHandle_DrawOnce(&rc,layer);
     if (self->overlay!=-1) {
         ResCtrl overlay;
-        fn_80121E10(&overlay);
+        ResCtrl_Clear(&overlay);
         overlay.resId=self->overlay;
         overlay.Show(ItemPanelDraw_rodata_803EF5B0[2]*scale+x,ItemPanelDraw_rodata_803EF5B0[3]*scale+y,lbl_806DBE90);
         overlay.SetScaleXY(scale*lbl_806D6DE4,scale*lbl_806D6DE8);
-        if (visible) fn_8011FAFC(&overlay,layer);
+        if (visible) SpriteHandle_DrawOnce(&overlay,layer);
     }
     if (self->extra!=-1) {
         ResCtrl extra;
         extra.resId=self->extra;
         extra.Show(ItemPanelDraw_rodata_803EF5B0[10]*scale+x,ItemPanelDraw_rodata_803EF5B0[11]*scale+y,lbl_806DBE90);
         extra.SetScaleXY(lbl_806DBEB0*scale,lbl_806DBEB4*scale);
-        if (visible) fn_8011FAFC(&extra,self->layer);
+        if (visible) SpriteHandle_DrawOnce(&extra,self->layer);
     }
     float px=ItemPanelDraw_rodata_803EF5B0[4]*self->scale+x;
     float py=ItemPanelDraw_rodata_803EF5B0[5]*self->scale+y;
@@ -151,11 +151,11 @@ extern "C" void fn_80243C70(ItemPanel *self) {
         size=lbl_806DBEB0*self->scale;
         py-=lbl_806DBEB8*self->scale;
     } else size=lbl_806DBEB0*self->scale;
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId=self->icon;
     rc.Show(px,py,lbl_806DBE90);
     rc.SetScale(size);
-    if (visible) fn_8011FAFC(&rc,self->layer);
+    if (visible) SpriteHandle_DrawOnce(&rc,self->layer);
     fn_80244128(self,ItemPanelDraw_rodata_803EF5B0[4]*scale+x,ItemPanelDraw_rodata_803EF5B0[5]*scale+y,scale);
     fn_80244128(self,ItemPanelDraw_rodata_803EF5B0[4]*scale+x,ItemPanelDraw_rodata_803EF5B0[5]*scale+y,scale);
     float mx=ItemPanelDraw_rodata_803EF5B0[6]*scale+x;

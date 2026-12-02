@@ -106,12 +106,12 @@ NetJoinPopup::NetJoinPopup() {
     rc.Show(lbl_806DB374, lbl_806DB3A8, lbl_806DB37C);
     rc.SetColor(0);
     boxes[2] = new SpriteBox(&rc, 2);
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0x1E88;
     rc.Show(lbl_806DB374, lbl_806DB3C8, lbl_806DB37C);
     boxes[0] = new SpriteBox(&rc, 2);
     boxes[0]->SetActive(0);
-    fn_80121E10(&rc);
+    ResCtrl_Clear(&rc);
     rc.resId = 0x1AEA;
     rc.Show(lbl_806DB374, lbl_806DB3AC, lbl_806DB37C);
     boxes[1] = new SpriteBox(&rc, 2);

@@ -174,7 +174,7 @@ extern const short RankPanel_80144430_rodata_80361D60[][2];
 extern void *__vt__Q210nsMenuUtil12clSpriteNode[];
 extern void *__vt__Q210nsMenuUtil10clMenuNode[];
 extern void ResCtrl_Init();
-void fn_8011FAFC(struct ResCtrl *ctrl, int layer);
+void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 extern const float lbl_806D7B4C;
 extern void dtor_80082960();
 void *FUN_8003b120(unsigned long n);
@@ -977,7 +977,7 @@ extern "C" void Draw__Q210nsMenuUtil12clSpriteNodeFv(PanelIcon *self)
         rc.tail[1] = 4;
         rc.tail[2] = 1;
     }
-    fn_8011FAFC(&rc, self->layer);
+    SpriteHandle_DrawOnce(&rc, self->layer);
 }
 
 struct SpriteBox { void *sprite; };

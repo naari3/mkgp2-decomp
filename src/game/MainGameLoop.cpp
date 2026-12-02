@@ -33,7 +33,7 @@ unsigned char StrPcb_GetCommErrorFlag(void *);
 void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 void fn_80218B5C(CreditHud *);
-void fn_8011F994(int);
+void SpriteHandle_DrawSingleLayer(int);
 void fn_801A1280();
 void Game_Shutdown();
 }
@@ -121,7 +121,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
         }
     }
     if (error == 1) {
-        fn_80121210();
+        SpriteHandle_ResetAll();
         CreditHud *hud = new CreditHud(0);
         do {
             Frame_Begin();
@@ -129,7 +129,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             else CardTaskWelcome_DrawStatus(REG_ARGS1(0)); /* the callee ignores its parameter */
             hud->Update();
             fn_80218B5C(hud);
-            for (int i = 0; i < 8; ++i) fn_8011F994(i);
+            for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);
             fn_801A1280();
             SpriteHandlePool_GC();
             Frame_PostDraw_BackupBuffer();

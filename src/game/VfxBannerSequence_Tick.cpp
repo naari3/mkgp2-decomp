@@ -20,7 +20,7 @@ extern const float lbl_806D503C; /* 255.0 */
 extern const float lbl_806D5040; /* 2.0 */
 extern const float lbl_806D5044; /* 0.1 */
 extern void *VfxBannerSequence_Tick_rodata_803297E0[68];
-void fn_80121E10(ResCtrl *rc);
+void ResCtrl_Clear(ResCtrl *rc);
 void *SpriteHandle_CreateDefault(ResCtrl *rc, int layer);
 void SpriteHandle_SetActiveFlag(void *h, int on);
 void SpriteLayer_SetResource(void *h, void *res);
@@ -38,7 +38,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         {
         ResCtrl banner;
 
-        fn_80121E10(&banner);
+        ResCtrl_Clear(&banner);
         banner.resId = VfxBannerSequence_Tick_rodata_803297E0[0];
         banner.flag = 1;
         banner.x = lbl_806D5020;
@@ -54,7 +54,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         }
         {
         ResCtrl overlay;
-        fn_80121E10(&overlay);
+        ResCtrl_Clear(&overlay);
         overlay.mode = 2;
         overlay.flag = 1;
         overlay.x = lbl_806D5020;

@@ -9,6 +9,6 @@ extern "C" void fn_80245704(HudSprite2457 *self) {
         c.tail[0]=1;
         c.tail[1]=1;
         c.tail[2]=1;
-        fn_8011FAFC(&c,3);
+        SpriteHandle_DrawOnce(&c,3);
     }
 }

@@ -88,7 +88,7 @@ void SpriteGroup_CreateOrInit(SpriteAnimHandle **, const int *, int, float, floa
 void SpriteAnimParamBlock_Reload(SpriteAnimHandle *, int);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *, int, int);
 void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *, int, int);
-void fn_80121E10(ResCtrl *);
+void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetCornerAlpha(int, int);
@@ -129,7 +129,7 @@ void fn_801699D8(int, int);
 void fn_80169C44();
 unsigned char FlowTimer_Set(float);
 void FlowTimer_UpdateDigits(void);
-void fn_80121210();
+void SpriteHandle_ResetAll();
 
 /* Weighted item tables of the three reels (id < 0: the character's own
    unlocked items, resolved through unlocked[]). */
@@ -285,7 +285,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
         }
     }
     ResCtrl local;
-    fn_80121E10(&local);
+    ResCtrl_Clear(&local);
     local.resource = 0x17AB;
     local.enabled = 1;
     local.x = lbl_806D9DE4;
@@ -300,7 +300,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     }
     fn_8023CD3C(child.payload, lbl_806D9E10, lbl_806D9E14);
     fn_8023CCF8(child.payload, lbl_806D9E18, lbl_806D9E1C);
-    fn_80121E10(&resource);
+    ResCtrl_Clear(&resource);
     resource.resource = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
     for (i = 0; i < 3; ++i) {
@@ -381,7 +381,7 @@ clFlowRoulette::~clFlowRoulette()
             random[i] = 0;
         }
     }
-    fn_80121210();
+    SpriteHandle_ResetAll();
 }
 
 /* clFlowRoulette::Update @ 0x801CBD58 */

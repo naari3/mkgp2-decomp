@@ -151,7 +151,7 @@ void GXSetViewport(float, float, float, float, float, float);
 void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);
 void HSD_StateInvalidate(int);
-void fn_8011E9C0(int type);
+void SpriteHandle_DrawLayer(int type);
 extern unsigned char lbl_806D14F0;
 extern SavedGXState SpriteHandle_bss_806573A0;
 void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
@@ -233,23 +233,23 @@ SavedGXState SpriteHandle_bss_806573A0;
 ResEntry SpriteHandle_bss_806573E8[600];
 int SpriteHandle_bss_8065B588[600];
 SpriteHandle g_SpriteHandlePool[500];
-void fn_8011EB1C(void);
-void fn_8011EC18(unsigned char a);
+void SpriteHandle_DrawAllLayers(void);
+void SpriteHandle_Begin2D(unsigned char a);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteLayer_SetResource(int h, int id);
-void fn_8011F870(unsigned int mask);
-void fn_8011F994(int type);
+void SpriteHandle_DrawLayerMask(unsigned int mask);
+void SpriteHandle_DrawSingleLayer(int type);
 int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c);
-void fn_8012094C(void);
+void ResEntry_ReleaseAll(void);
 int ReleaseResource(int id);
 unsigned char PreloadResource(int id);
 void SpriteHandlePool_GC(void);
-void fn_80121210(void);
-void fn_801213EC(void);
+void SpriteHandle_ResetAll(void);
+void SpriteHandle_InitSystem(void);
 void fn_801217E8(SpriteHandle *s);
 int Stub_NoOp_80121c34(int x);
-unsigned char fn_80121C38(ResCtrl *r);
-void fn_80121E10(ResCtrl *r);
+unsigned char ResCtrl_IsOnScreen(ResCtrl *r);
+void ResCtrl_Clear(ResCtrl *r);
 ResCtrl *ResCtrl_Init(ResCtrl *r);
 void *fn_80121F54(void *self, short flag);
 LList *fn_80121FB4(LList *l, short flag);
@@ -377,11 +377,11 @@ static inline SpriteHandle *GetHandle(int h) {
 #include "src/game/SpriteHandle_lists.inc"
 #undef SH_LIST_PART
 
-extern "C" void fn_8011EB1C(void) {
+extern "C" void SpriteHandle_DrawAllLayers(void) {
     int i;
-    fn_8011EC18(lbl_806D14F0);
+    SpriteHandle_Begin2D(lbl_806D14F0);
     for (i = 0; i < 8; i++) {
-        fn_8011E9C0(i);
+        SpriteHandle_DrawLayer(i);
     }
     GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
@@ -395,7 +395,7 @@ extern "C" void fn_8011EB1C(void) {
 }
 #pragma auto_inline reset
 
-extern "C" void fn_8011EC18(unsigned char a) {
+extern "C" void SpriteHandle_Begin2D(unsigned char a) {
     float proj[4][4];
     float view[3][4];
     Vec3 pos;
@@ -700,15 +700,15 @@ extern "C" void fn_8011F804(int h, float x, float y) {
 extern "C" void fn_8011F86C(void) {
 }
 
-extern "C" void fn_8011F870(unsigned int mask) {
+extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
     int i;
     if (mask == 0) {
         return;
     }
-    fn_8011EC18(lbl_806D14F0);
+    SpriteHandle_Begin2D(lbl_806D14F0);
     for (i = 0; i < 8; i++) {
         if (mask & (1 << i)) {
-            fn_8011E9C0(i);
+            SpriteHandle_DrawLayer(i);
         }
     }
     GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
@@ -722,13 +722,13 @@ extern "C" void fn_8011F870(unsigned int mask) {
     HSD_StateInvalidate(-1);
 }
 
-extern "C" void fn_8011F994(int type) {
+extern "C" void SpriteHandle_DrawSingleLayer(int type) {
     int t = type;
     if (type < 0 || type >= 8) {
         t = 0;
     }
-    fn_8011EC18(lbl_806D14F0);
-    fn_8011E9C0(t);
+    SpriteHandle_Begin2D(lbl_806D14F0);
+    SpriteHandle_DrawLayer(t);
     GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
     GXSetZCompLoc(1);
@@ -741,18 +741,18 @@ extern "C" void fn_8011F994(int type) {
 }
 
 extern "C" void fn_8011FA98(void) {
-    fn_8011EB1C();
+    SpriteHandle_DrawAllLayers();
 }
 
 extern "C" void fn_8011FAB8(void) {
-    fn_8011EB1C();
+    SpriteHandle_DrawAllLayers();
 }
 
 extern "C" int SpriteHandle_CreateDefault(int a, int b) {
     return SpriteHandle_CreateEx((ResCtrl *)a, b, 1);
 }
 
-extern "C" unsigned char fn_8011FAFC(int a, int b) {
+extern "C" unsigned char SpriteHandle_DrawOnce(int a, int b) {
     return SpriteHandle_CreateEx((ResCtrl *)a, b, 0) != 0;
 }
 
@@ -808,7 +808,7 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     if (a == 0) {
         return 0;
     }
-    if (!c && !fn_80121C38(a)) {
+    if (!c && !ResCtrl_IsOnScreen(a)) {
         return 0;
     }
     int id = a->id;
@@ -1027,7 +1027,7 @@ extern "C" void fn_801208E0(int id, float *x, float *y) {
     }
 }
 
-extern "C" void fn_8012094C(void) {
+extern "C" void ResEntry_ReleaseAll(void) {
     int i;
     for (i = 0; i < 600; i++) {
         ResEntry *e = &SpriteHandle_bss_806573E8[i];
@@ -1158,16 +1158,16 @@ extern "C" void SpriteHandlePool_GC(void) {
     }
 }
 
-extern "C" void fn_80121210(void) {
+extern "C" void SpriteHandle_ResetAll(void) {
     ScopedTimer timer(0xD);
-    fn_8012094C();
+    ResEntry_ReleaseAll();
     SpriteList_Clear(lbl_806D1500);
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_801213EC(void) {
+extern "C" void SpriteHandle_InitSystem(void) {
     lbl_806D1500 = new SpriteList(500);
-    fn_80121210();
+    SpriteHandle_ResetAll();
     lbl_806D14FD = 0;
     fn_801F6494();
 }
@@ -1245,7 +1245,7 @@ static inline void SortPair(float &a, float &b) {
 #include "src/game/SpriteHandle_lists.inc"
 #undef SH_LIST_PART
 
-extern "C" unsigned char fn_80121C38(ResCtrl *r) {
+extern "C" unsigned char ResCtrl_IsOnScreen(ResCtrl *r) {
     int id;
     float sx;
     float sy;
@@ -1308,7 +1308,7 @@ extern "C" unsigned char fn_80121C38(ResCtrl *r) {
     return 1;
 }
 
-extern "C" void fn_80121E10(ResCtrl *r) {
+extern "C" void ResCtrl_Clear(ResCtrl *r) {
     ResCtrl_Reset(r);
 }
 

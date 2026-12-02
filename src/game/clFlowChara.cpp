@@ -290,7 +290,7 @@ void fn_801A0004(void*);
 void fn_8011FAB8(); void fn_801A1280();
 void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
 void Object_RenderJObjTree(void*,int);
-void* fn_801F8E58(); void fn_801F8A34(void*,int,int); void fn_8011FAFC(void*,int);
+void* fn_801F8E58(); void fn_801F8A34(void*,int,int); void SpriteHandle_DrawOnce(void*,int);
 }
 
 /* ------------------------------------------------------------------ */
@@ -936,7 +936,7 @@ void clFlowChara::Draw() {
         fn_801A1174(0x16ad,5,0,0,0);
         fn_801A1128(lbl_806D9BA8,lbl_806D9BAC); fn_801A0DF0();
         fn_801F8A34(fn_801F8E58(),self->extra,6);
-        if(self->variants[self->cursor] == 2) fn_8011FAFC((char*)self+0x17c,5);
+        if(self->variants[self->cursor] == 2) SpriteHandle_DrawOnce((char*)self+0x17c,5);
     }
 }
 

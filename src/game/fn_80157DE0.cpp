@@ -52,7 +52,7 @@ extern void Alloc();
 extern void __throw();
 extern void fn_801F7DAC();
 void HSD_StateInvalidate(int state);
-void fn_8011F994(int i);
+void SpriteHandle_DrawSingleLayer(int i);
 void PreviewModel_RenderLayer(int i);
 extern void GetInputManager();
 extern void InputMgr_GetPlayer();

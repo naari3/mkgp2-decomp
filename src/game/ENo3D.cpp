@@ -44,7 +44,7 @@ struct ResCtrl {
     }
 };
 
-void fn_8011FAFC(ResCtrl *r, int prio);
+void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 
 struct PcbSlot {
     BITFIELDS2_PAD(unsigned char :4, unsigned char pad:1, unsigned char role:3)
@@ -111,7 +111,7 @@ void clENo3D::Draw() {
                 r.resId = resId;
                 r.Show(px, py, pos.z);
                 r.SetScale(s);
-                fn_8011FAFC(&r, prio);
+                SpriteHandle_DrawOnce(&r, prio);
             }
         }
     }

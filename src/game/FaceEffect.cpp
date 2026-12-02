@@ -71,8 +71,8 @@ struct ResCtrl {
 };
 
 extern "C" {
-void fn_8011FAFC(ResCtrl *r, int prio);
-void fn_80121E10(ResCtrl *r);
+void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
+void ResCtrl_Clear(ResCtrl *r);
 }
 
 struct PcbSlot {
@@ -620,11 +620,11 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     }
     if (timer != 0 && draw && animOn != 1) {
         ResCtrl r;
-        fn_80121E10(&r);
+        ResCtrl_Clear(&r);
         r.resId = resId;
         r.Show(px, py, 1.0f);
         r.SetScale(scale);
-        fn_8011FAFC(&r, prio);
+        SpriteHandle_DrawOnce(&r, prio);
     }
 }
 
@@ -779,12 +779,12 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     if (draw) {
         ResCtrl r;
         if (state == 2) {
-            fn_80121E10(&r);
+            ResCtrl_Clear(&r);
             r.resId = 0xC6C;
             r.Show(x + kGlowOffset[0], y + kGlowOffset[1], 1.0f);
             r.SetScale(0.4f * glow + 0.8f);
             r.SetColor((unsigned int)(255.0f * glow) | 0xFFFFFF00);
-            fn_8011FAFC(&r, 4);
+            SpriteHandle_DrawOnce(&r, 4);
         }
         if (state == 3) {
             Mtx m, s;
@@ -809,12 +809,12 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         }
         float px2 = x;
         float py2 = y;
-        fn_80121E10(&r);
+        ResCtrl_Clear(&r);
         r.resId = kModeRes[mode];
         r.Show(px2, py2, 1.0f);
         r.SetScale(scale);
         r.SetColor((unsigned int)(255.0f * alpha) | 0xFFFFFF00);
-        fn_8011FAFC(&r, prio);
+        SpriteHandle_DrawOnce(&r, prio);
     }
 }
 

@@ -33,8 +33,8 @@ struct ItemPanel {
 extern "C" {
 extern const float ItemPanelDraw_rodata_803EF5B0[12];
 extern const float lbl_806DBE90,lbl_806D6DE4,lbl_806D6DE8,lbl_806DBEB0,lbl_806DBEB4,lbl_806DBEB8;
-void fn_80121E10(ResCtrl *);
-void fn_8011FAFC(ResCtrl *, int);
+void ResCtrl_Clear(ResCtrl *);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
 void fn_80244128(ItemPanel *,float,float,float);
 void Update__12clFaceEffectFUc(PanelMark *,unsigned char);
 void Draw__9clMrrItemFUc(PanelItem *,unsigned char);

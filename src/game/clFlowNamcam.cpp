@@ -75,7 +75,7 @@ void fn_801699D8(int, int);
 void fn_80169C44(void);
 void EndScreenFade(int);
 void ReleaseResource(int id);
-void fn_80121210(void);
+void SpriteHandle_ResetAll(void);
 
 extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
@@ -344,7 +344,7 @@ clFlowNamcam::~clFlowNamcam() {
         delete labels[i];
     }
     ReleaseResource(0x18DD);
-    fn_80121210();
+    SpriteHandle_ResetAll();
     SetupBgSprites(1);
 }
 

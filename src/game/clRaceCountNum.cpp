@@ -23,7 +23,7 @@ extern int g_countdownPhase;
 extern int g_gameMode;
 void PreloadResource(int res);
 void ReleaseResource(int res);
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
@@ -91,7 +91,7 @@ void clRaceCountNum::Update() {
     rc.Show(lbl_806DAE60, lbl_806DAE64, lbl_806DAE68);
     rc.SetColor(c);
     rc.SetScale(s);
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     alpha.p->Step();
     scale.p->Step();
     if (scale.p->Done()) {

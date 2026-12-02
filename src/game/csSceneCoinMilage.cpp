@@ -287,10 +287,10 @@ double cos(double x);
 int sprintf(char *buf, const char *fmt, ...);
 char *strcpy(char *dst, const char *src);
 void DebugPrintf(const char *fmt, ...);
-void fn_8011F994(int a);
+void SpriteHandle_DrawSingleLayer(int a);
 void fn_8011FAB8(void);
-void fn_8011FAFC(ResCtrl *r, int layer);
-void fn_80121E10(ResCtrl *r);
+void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
+void ResCtrl_Clear(ResCtrl *r);
 void fn_8013BEC8(int id);
 const char *fn_8013C26C(int id, int lang);
 void clCSModel_SetAlpha(Model *m, float a);
@@ -555,7 +555,7 @@ struct clFilterNode : FadeObj {
         ctrl.height = lbl_806DB274;
         ctrl.Show(lbl_806DB1E8, lbl_806DB2AC, lbl_806DB194);
         ctrl.SetColor(PackColor(r, g, b, (unsigned char)(lbl_806DB24C * tracks[0].value)));
-        fn_8011FAFC(&ctrl, layer);
+        SpriteHandle_DrawOnce(&ctrl, layer);
     }
 };
 }
@@ -709,10 +709,10 @@ struct ItemWnd {
             fn_801F8A34(mgr, &texts[i], 5);
         }
         for (i = 0; i < 4; i++) {
-            fn_8011FAFC(&digits[i], 5);
+            SpriteHandle_DrawOnce(&digits[i], 5);
         }
-        fn_8011FAFC(&label, labelLayer);
-        fn_8011FAFC(&fade, 3);
+        SpriteHandle_DrawOnce(&label, labelLayer);
+        SpriteHandle_DrawOnce(&fade, 3);
     }
 };
 
@@ -744,11 +744,11 @@ struct NextWnd {
     }
     void Draw() {
         if (state != 0) {
-            fn_8011FAFC(&back, 3);
-            fn_8011FAFC(&label, 4);
+            SpriteHandle_DrawOnce(&back, 3);
+            SpriteHandle_DrawOnce(&label, 4);
             int i;
             for (i = 0; i < 3; i++) {
-                fn_8011FAFC(&digits[i], 5);
+                SpriteHandle_DrawOnce(&digits[i], 5);
             }
             for (i = 0; i < 2; i++) {
                 if (spr[i] != 0) {
@@ -860,14 +860,14 @@ extern "C" clCSSceneCoinMilage *fn_80223500(void);
 void clGetCoinSum::Draw() {
         fn_801A0004(spr.get());
         if (isJapanese() == 0) {
-            fn_8011FAFC(&r[0], 1);
+            SpriteHandle_DrawOnce(&r[0], 1);
         } else {
             fn_801F8A34(fn_801F8E58(), &text, 1);
         }
-        fn_8011FAFC(&r[1], 1);
+        SpriteHandle_DrawOnce(&r[1], 1);
         for (int i = 0; i < 5; i++) {
-            fn_8011FAFC(&digits[i], 1);
-            fn_8011FAFC(&glow[i], 1);
+            SpriteHandle_DrawOnce(&digits[i], 1);
+            SpriteHandle_DrawOnce(&glow[i], 1);
         }
     }
 void clGetCoinSum::Layout() {
@@ -892,7 +892,7 @@ void clGetCoinSum::Layout() {
     float x = lbl_806DB200 + px;
     float y = lbl_806DB314 + py;
     for (int i = 0; i < 5; i++) {
-        fn_80121E10(&digits[i]);
+        ResCtrl_Clear(&digits[i]);
         digits[i].Show(x, y, lbl_806DB194);
         digits[i].scaleX = lbl_806DB318;
         digits[i].scaleY = lbl_806DB318;
@@ -943,7 +943,7 @@ clGetCoinSum::~clGetCoinSum() {}
 void clCoinPerfect::Draw() {
         fn_801F8A34(fn_801F8E58(), &text, 1);
         for (int i = 0; i < 3; i++) {
-            fn_8011FAFC(&r[i], 1);
+            SpriteHandle_DrawOnce(&r[i], 1);
         }
     }
 void clCoinPerfect::Update() {
@@ -970,7 +970,7 @@ void clGetSumLine::Draw() {
         } else {
             label.Show(lbl_806DB300 + x, y - lbl_806DB194, lbl_806DB194);
         }
-        fn_8011FAFC(&label, 1);
+        SpriteHandle_DrawOnce(&label, 1);
     }
 clGetSumLine::~clGetSumLine() {}
 void clGetCoinLine::Draw() {
@@ -978,7 +978,7 @@ void clGetCoinLine::Draw() {
         float y = tracks[4].value;
         spr->SetPos(x, y);
         fn_801A0004(spr.get());
-        fn_8011F994(1);
+        SpriteHandle_DrawSingleLayer(1);
         if (model != 0) {
             clCSModel_SetScreenPos(model, x - lbl_806DB2E0, lbl_806DB2E4 + y);
             clCSModel_SetPos(model, lbl_806DB190, lbl_806DB190, lbl_806DB248);
@@ -988,11 +988,11 @@ void clGetCoinLine::Draw() {
         }
         Layout(y);
         for (int i = 0; i < 3; i++) {
-            fn_8011FAFC(&digits[i], 1);
+            SpriteHandle_DrawOnce(&digits[i], 1);
         }
         if (flash) {
             for (int i = 0; i < 3; i++) {
-                fn_8011FAFC(&glow[i], 1);
+                SpriteHandle_DrawOnce(&glow[i], 1);
             }
         }
         void *mgr = fn_801F8E58();
@@ -1250,7 +1250,7 @@ void ItemWnd::Open() {
             }
             const float *xs = kDigitPositions[row];
             for (int i = 0; i < 4; i++) {
-                fn_80121E10(&digits[i]);
+                ResCtrl_Clear(&digits[i]);
                 if (d[i] < 0) {
                     digits[i].resId = 0x1ECD;
                 } else {
@@ -1335,7 +1335,7 @@ void ItemWnd::ShowItem() {
         texts[4].color = 0xFFFFFF00;
         texts[5].color = 0xFFFFFF00;
         texts[6].color = 0xFFFFFF00;
-        fn_80121E10(&label);
+        ResCtrl_Clear(&label);
         label.resId = 0x1D5E;
         label.Show(lbl_806DB1CC, lbl_806DB290, lbl_806DB194);
         label.SetColor(0xFFFFFF00);
@@ -1482,7 +1482,7 @@ void ItemWnd::ShowOther() {
             delete spr[1];
             spr[1] = 0;
         }
-        fn_80121E10(&label);
+        ResCtrl_Clear(&label);
         const char *name = fn_8013C26C(fn_80216960(entry->id), -1);
         if (entry->type == 3) {
             TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x61, -1), name);
@@ -1590,7 +1590,7 @@ void ItemWnd::ShowKart() {
     bool pressed = GetInput()->held == 1;
     switch (sub) {
     case 0:
-        fn_80121E10(&label);
+        ResCtrl_Clear(&label);
         label.resId = 0x1D5D;
         label.SetColor(0xFFFFFF00);
         label.Show(lbl_806DB1E8, lbl_806DB290, lbl_806DB194);
@@ -1633,7 +1633,7 @@ void ItemWnd::ShowKart() {
             sub = 0;
             TexMgr_SetTexture(&texts[0], lbl_806DB220);
             TexMgr_SetTexture(&texts[1], lbl_806DB220);
-            fn_80121E10(&label);
+            ResCtrl_Clear(&label);
             label.resId = 0x1ECD;
             label.SetColor(0xFFFFFF00);
         }
@@ -1923,7 +1923,7 @@ void clGetCoinLine::Layout(float y) {
         a = 0;
     }
     for (int i = 0; i < 3; i++) {
-        fn_80121E10(&digits[i]);
+        ResCtrl_Clear(&digits[i]);
         digits[i].scaleX = lbl_806DB1F0;
         digits[i].scaleY = lbl_806DB1F0;
         digits[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
@@ -2017,7 +2017,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
     : clGetCoinLine(lbl_806DB220, n, y, 0), perfect(p), bar(new Sprite(0x140, 1, 0)) {
     bar->SetPos(lbl_806DB224, lbl_806DB228);
     bar->layer = 1;
-    fn_80121E10(&label);
+    ResCtrl_Clear(&label);
     label.resId = 0x16D7;
     if (isJapanese() == 0) {
         label.Show(lbl_806DB22C, lbl_806DB230, lbl_806DB194);
@@ -2313,7 +2313,7 @@ void NextWnd::Start(int n) {
         timer = 0;
         state = 1;
         for (int i = 0; i < 3; i++) {
-            fn_80121E10(&digits[i]);
+            ResCtrl_Clear(&digits[i]);
             digits[i].SetColor(0xFFFFFF00);
         }
         digits[0].resId = value % 10 + 0x1931;
@@ -2327,7 +2327,7 @@ void NextWnd::Start(int n) {
                 digits[0].Show(lbl_806DB1A8, lbl_806DB1AC, lbl_806DB194);
                 digits[1].Show(lbl_806DB1B0, lbl_806DB1AC, lbl_806DB194);
             }
-            fn_80121E10(&digits[2]);
+            ResCtrl_Clear(&digits[2]);
             digits[2].resId = 0x1ECD;
         } else if (isJapanese() == 0) {
             digits[0].Show(lbl_806DB1B4, lbl_806DB1A0, lbl_806DB194);

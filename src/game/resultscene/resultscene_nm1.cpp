@@ -408,7 +408,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
         fn_8011FAFC_r(&r, 4);
         fn_801A0004(o->h5c.s);
         if (o->extra) {
-            fn_80121E10(&r);
+            ResCtrl_Clear(&r);
             r.id = 0x1aea;
             r.enable = 1;
             r.x = lbl_806D87D4;
@@ -416,7 +416,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
             r.z = lbl_806D87DC;
             fn_8011FAFC_r(&r, 4);
             fn_801A0004(o->h64.s);
-            fn_80121E10(&r);
+            ResCtrl_Clear(&r);
             r.id = 0x1875;
             r.enable = 1;
             r.x = lbl_806D87E4;
@@ -424,7 +424,7 @@ void ChoicePanel_Draw(CoinPopupDetail *o) {
             r.z = lbl_806D87DC;
             fn_8011FAFC_r(&r, 4);
             fn_801A0004(o->h68.s);
-            fn_80121E10(&r);
+            ResCtrl_Clear(&r);
             r.id = 0x1874;
             r.enable = 1;
             r.x = lbl_806D87EC;

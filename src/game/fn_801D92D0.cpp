@@ -48,12 +48,12 @@ extern "C" unsigned char fn_801D92D0(FKSetupPanel *self, const FKPanelEntry *ent
         fn_801F8E90(self->texts[i]);
         self->texts[i]->color=0xFFFFFF00;
     }
-    fn_80121E10(self->icons[1]);
+    ResCtrl_Clear(self->icons[1]);
     self->icons[1]->resId=entry->resource[1];
     FKShowIcon(self->icons[1],lbl_8039FC60[0]+lbl_8039FC60[7]);
     self->icons[0]->resId=0x1E86;
     ShowPanelIcon(self->icons[0], lbl_8039FC60[0]+lbl_8039FC60[9]);
-    fn_80121E10(self->icons[2]);
+    ResCtrl_Clear(self->icons[2]);
     self->icons[2]->resId=entry->resource[0];
     FKShowIcon(self->icons[2],lbl_8039FC60[0]+lbl_8039FC60[8]);
     self->iconMode=entry->state;

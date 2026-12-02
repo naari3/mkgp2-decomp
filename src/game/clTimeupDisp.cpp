@@ -32,7 +32,7 @@ extern const float lbl_806DACEC;
 extern const float lbl_806DACF0;
 extern const float lbl_806DACF4;
 extern const float lbl_806DACF8;
-void fn_8011FAFC(ResCtrl *ctrl, int layer);
+void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ReleaseResource(int);
 void PreloadResource(int);
 }
@@ -109,7 +109,7 @@ void clTimeupTime::Update() {
     rc.resId = 0x2AFA;
     rc.Show(lbl_806DACD8, seq1.p->tween.p->Value(), lbl_806DACDC);
     rc.SetScaleXY(seq2.p->tween.p->Value(), seq3.p->tween.p->Value());
-    fn_8011FAFC(&rc, layer);
+    SpriteHandle_DrawOnce(&rc, layer);
     seq1.p->Update();
     seq2.p->Update();
     seq3.p->Update();

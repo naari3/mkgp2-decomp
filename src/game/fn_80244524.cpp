@@ -1,7 +1,7 @@
 #include "game/types/clMrrItem.h"
 extern "C" {
-void fn_8011FAFC(ResCtrl *, int);
-void fn_80121E10(ResCtrl *);
+void SpriteHandle_DrawOnce(ResCtrl *, int);
+void ResCtrl_Clear(ResCtrl *);
 }
 inline void MrrTweenTick(FlowFader *t) { t->b++; short limit=t->a; if(t->b>=limit) t->b=limit; }
 static inline unsigned int MaskColor(int value) { int mask=-256; return value | mask; }
@@ -12,7 +12,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     ResCtrl c;
     int layer=(int)this->context;
     float scale=this->scale * this->fade.p->Value();
-    fn_80121E10(&c);
+    ResCtrl_Clear(&c);
     c.resId=0x1CD3;
     float x=this->x;
     float y=this->y;
@@ -22,7 +22,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     c.tail[0]=1; c.tail[1]=1; c.tail[2]=1;
     unsigned int color=(unsigned char)this->alpha.p->Value();
     c.SetColor((color<<24)|(color<<16)|(color<<8)|255);
-    if (draw) fn_8011FAFC(&c,layer);
+    if (draw) SpriteHandle_DrawOnce(&c,layer);
     MrrTweenTick(this->fade.p);
     MrrTweenTick(this->size.p);
     MrrTweenTick(this->alpha.p);
@@ -208,25 +208,25 @@ draw:
     }
     {
         float size=scale*this->fade.p->Value();
-        fn_80121E10(&r);
+        ResCtrl_Clear(&r);
         r.resId=0xc2d;
         offset=offset*scale;
         r.Show(this->x,this->y+offset,1.0f);
         r.SetScale(size);
         r.SetColor(MaskColor(this->alpha.p->Value()));
-        if (visible) fn_8011FAFC(&r,layer);
+        if (visible) SpriteHandle_DrawOnce(&r,layer);
     }
     {
         float size=scale*this->size.p->Value();
-        fn_80121E10(&r);
+        ResCtrl_Clear(&r);
         r.resId=this->item;
         r.Show(this->x,this->y+offset,1.0f);
         r.SetScale(size);
         r.SetColor(MaskColor(this->color.p->Value()));
-        if (visible) fn_8011FAFC(&r,layer);
+        if (visible) SpriteHandle_DrawOnce(&r,layer);
         r.mode=3;
         r.SetColor(MaskColor(this->flash.p->Value()));
-        if (visible) fn_8011FAFC(&r,layer);
+        if (visible) SpriteHandle_DrawOnce(&r,layer);
     }
     Update();
 }

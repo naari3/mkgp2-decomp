@@ -80,7 +80,7 @@ void clMnLabel::Update() {
         int res = lbl_803C0300[self->prev];
         float px = lbl_806DA8D0 + fn_8020A6CC(self->slideOut.p);
         float s = fn_8020A6CC(self->scale.p);
-        fn_80121E10(&ctrl);
+        ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(px, lbl_806DA8D4, 1.0f);
         SetScaleXY(ctrl, s, 1.0f);
@@ -89,20 +89,20 @@ void clMnLabel::Update() {
         } else {
             ctrl.SetColor(-1);
         }
-        fn_8011FAFC(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, self->layer);
         res = lbl_803C0300[self->cur];
-        fn_80121E10(&ctrl);
+        ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(lbl_806DA8D0 + fn_8020A6CC(self->slideIn.p), lbl_806DA8D4, 1.0f);
         ctrl.SetColor(col);
-        fn_8011FAFC(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, self->layer);
     } else {
         int res = lbl_803C0300[self->cur];
-        fn_80121E10(&ctrl);
+        ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(lbl_806DA8D0, lbl_806DA8D4, 1.0f);
         ctrl.SetColor(col);
-        fn_8011FAFC(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, self->layer);
     }
     self->slideOut.p->Step();
     self->slideIn.p->Step();
