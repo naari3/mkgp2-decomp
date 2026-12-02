@@ -16,7 +16,7 @@ C_REGION_END
 
 extern "C" {
 extern unsigned char *RankSlot_GetByIndex(int i);
-extern int fn_8013BF70(int cup, int mode);
+extern int Cup_GetModelResource(int cup, int mode);
 }
 
 /* row layout read off the values (per column: all floats, all small integers, one byte, or
@@ -320,7 +320,7 @@ extern "C" void fn_80143DB0(void) {
     if (g_gameMode != 2) {
         PreloadResource(0x96A);
     }
-    PreloadResource(fn_8013BF70(cup, mode));
+    PreloadResource(Cup_GetModelResource(cup, mode));
 }
 
 clCSPartsResultRank::clCSPartsResultRank() {
@@ -343,10 +343,10 @@ clCSPartsResultRank::clCSPartsResultRank() {
         PreloadResource(0x1E91);
         Add(new clCSModel(0x1E91, 0, 0, lbl_80360D78, 0));
         Add(new clCSModel(0x1E91, 3, 0, lbl_80360DFC, 0));
-        if (fn_8013BF70(cup, mode) != -1) {
-            PreloadResource(fn_8013BF70(cup, mode));
-            Add(new clCSModel(fn_8013BF70(cup, mode), 0, 0, lbl_80360EAC, 0));
-            Add(new clCSModel(fn_8013BF70(cup, mode), 3, 0, lbl_80360F30, 0));
+        if (Cup_GetModelResource(cup, mode) != -1) {
+            PreloadResource(Cup_GetModelResource(cup, mode));
+            Add(new clCSModel(Cup_GetModelResource(cup, mode), 0, 0, lbl_80360EAC, 0));
+            Add(new clCSModel(Cup_GetModelResource(cup, mode), 3, 0, lbl_80360F30, 0));
         }
         PreloadResource(0x1E90);
         Add(new clCSModel(0x1E90, 0, 0, lbl_80360FE0, 0));

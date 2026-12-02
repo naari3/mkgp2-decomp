@@ -1812,7 +1812,7 @@ Entry10 *ItemClass_GetColor(int id) {
     return (Entry10 *)&CourseTables_rodata_8035E220[id];
 }
 
-int fn_8013BEF4(int course, int a, int b) {
+int Cup_GetSpriteResource(int course, int a, int b) {
     int idx;
     if (course <= 0 || course >= 0x11) {
         return -1;
@@ -1831,7 +1831,7 @@ int fn_8013BEF4(int course, int a, int b) {
     return CourseTables_rodata_8035E120[idx][a][b];
 }
 
-int fn_8013BF70(int course, int a) {
+int Cup_GetModelResource(int course, int a) {
     int idx;
     if (course <= 0 || course >= 0x11) {
         return -1;

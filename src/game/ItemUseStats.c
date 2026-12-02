@@ -76,12 +76,12 @@ static inline void ItemUseStats_IncrementCategory(ItemUseStats *stats, int categ
     }
 }
 
-void fn_80045EE8(ItemUseStats *stats, int category)
+void ItemUseStats_Decrement(ItemUseStats *stats, int category)
 {
     ItemUseStats_DecrementCategory(stats, category);
 }
 
-void fn_80045F98(ItemUseStats *stats, int category)
+void ItemUseStats_Increment(ItemUseStats *stats, int category)
 {
     ItemUseStats_IncrementCategory(stats, category);
 }

@@ -53,7 +53,7 @@ void *ItemRes_LookupByKey_Thunk(int);
 unsigned int Item_GetDescriptorField8(unsigned int);
 unsigned int Item_GetDescriptorFieldC(unsigned int);
 float *ItemClass_GetColor(int);
-int fn_8013BF70(int, int);
+int Cup_GetModelResource(int, int);
 int Item_GetDescriptorField0(int, int);
 char *Item_GetLocalizedName(int);
 char *Item_GetLocalizedVariantText(int, int);
@@ -430,7 +430,7 @@ public:
             params = ItemClass_GetColor(tier);
             Draw2D_SpriteScaledRGBA(text, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
             Draw2D_SpriteRGBA(text, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);
-            int icon = fn_8013BF70(g_cupId, 0);
+            int icon = Cup_GetModelResource(g_cupId, 0);
             Draw2D_SpriteRGBA((char *)text + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
             Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon8, 0);
             Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, iconC, 0);

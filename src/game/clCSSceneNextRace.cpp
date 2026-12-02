@@ -300,7 +300,7 @@ clCSSceneNextRace::~clCSSceneNextRace() {
     DestroyRumbleController();
 }
 static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
-    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, fn_8013BEF4(s->a, s->c, s->d), 0);
+    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->a, s->c, s->d), 0);
     const char *first = Course_GetName(s->a, s->c, -1);
     const char *second = Round_GetName(s->b, -1);
     Draw2D_TextF1Alpha(0, lbl_806D88A8, 185.0f, 93.0f, alpha, second, first);
