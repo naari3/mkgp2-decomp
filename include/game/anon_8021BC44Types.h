@@ -3,6 +3,7 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/anon_8021BC44Private.h"
+#include "game/types/PlayerData.h"
 
 /*
  * 0x8021BC44..0x8021ED88: time attack result scene clCSSceneAccoladeTA (vtable 0x804EDD98,
@@ -255,6 +256,7 @@ struct NameEntry {
     bool Done() { return state == 5; }
 };
 
+/* The time attack record, laid out like PlayerData raceTime..kart. */
 struct TaEntry {
     int time;
     unsigned char cup;
@@ -266,15 +268,6 @@ struct TaEntry {
     void Set(int k, int ch, int c, bool rev, bool lng, int cu, int t) { time = t; cup = cu; longRound = lng; reverse = rev; cc = c; chara = ch; kart = k; }
 };
 
-struct PlayerData {
-    char pad000[0x14];
-    TaEntry last;
-    char pad028[0x19B - 0x28];
-    unsigned char title;
-    unsigned char titleParam;
-    char pad19D[0x1B1 - 0x19D];
-    unsigned char titleName;
-};
 
 struct RecName {
     unsigned short c[6];

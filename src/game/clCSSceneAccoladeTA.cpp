@@ -137,7 +137,7 @@ void CoinContinue::Select() {
         fn_8018B248();
         state = 2;
     } else if (detail.p->Choice() == 0) {
-        g_playerData.last = lbl_80679C88;
+        *(TaEntry *)&g_playerData.raceTime = lbl_80679C88;
         state = 2;
     }
     if (state == 2) {
@@ -756,7 +756,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
         DebugPrintf("record:%f \n", fn_8018A8D4());
     }
     if (noRecord == 0) {
-        g_playerData.last = lbl_80679C88;
+        *(TaEntry *)&g_playerData.raceTime = lbl_80679C88;
     }
     int res;
     TA_makeDigits(this, res);
