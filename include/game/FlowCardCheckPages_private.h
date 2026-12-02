@@ -20,7 +20,7 @@ struct TextMgr {
     float x, y;
     char pad08[0x10];
     int visible;
-    int field1C;
+    int pad_01C;
     unsigned int color;
     char pad24[0x22C - 0x24];
     float scale;
@@ -63,9 +63,9 @@ struct InputState {
 
 struct ResCtrl {
     int resId;
-    int field4, mode, fieldc;
+    int pad_004, mode, pad_00C;
     unsigned char flag, pad11[3];
-    float x, y, z, width, height, field28, scaleX, scaleY;
+    float x, y, z, width, height, pad_028, scaleX, scaleY;
     unsigned int colors[4];
     bool flipX;
     bool flipY;
@@ -240,7 +240,7 @@ public:
 
 class clFlowCCCharaItem : public clFlowCCInterface {
 public:
-    int which, field20, field24, field28;
+    int which, unlockedCount, cursorGroup, cursorSlot;
     float slots[2][5];
     unsigned char first;
     Sprite **grp[11];
@@ -259,7 +259,7 @@ public:
 
 class clFlowCCItem : public clFlowCCInterface {
 public:
-    int field1C, field20;
+    int cursorColumn, cursorRow;
     int resId, paramId;
     unsigned char first;
     clIndicator *indicator;
@@ -283,8 +283,8 @@ public:
 
 class clFlowCCDate : public clFlowCCInterface {
 public:
-    unsigned char field1C, field1D, field1E;
-    int field20;
+    unsigned char datePage, dateMode, leverLatched;
+    int flashTimer;
     clIndicator *indicator;
     Sprite **grp[6];
     TextMgr *text[12];

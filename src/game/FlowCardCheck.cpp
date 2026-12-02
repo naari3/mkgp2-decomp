@@ -290,8 +290,8 @@ static inline int CardRes(PlayerData *pd, int i) {
 extern "C" unsigned char fn_8019FF8C(Sprite *s, int key, SpriteAnimSample *out);
 
 inline void clFlowCCItem::PositionSelection() {
-    float x = kItemX[field1C];
-    float y = kItemY[field20];
+    float x = kItemX[cursorColumn];
+    float y = kItemY[cursorRow];
     { Sprite *sprite = *grp[4]; sprite->x = x; sprite->y = y; }
     { Sprite *sprite = *grp[5]; sprite->x = x; sprite->y = y; }
     { Sprite *sprite = *grp[6]; sprite->x = x; sprite->y = y; }
@@ -377,7 +377,7 @@ static inline void PositionOffsetText(TextMgr *text, const Vec2 &position, float
 }
 
 
-clFlowCCDate::clFlowCCDate() : field1C(1), field1D(1), field1E(0), field20(0), indicator(0) {
+clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashTimer(0), indicator(0) {
     int i;
     indicator = new clIndicator(0x75, 0x4A, 0x1875, 0x1875, 6);
     fn_8023CD3C(indicator, lbl_806DB85C, lbl_806DB860);
@@ -389,11 +389,11 @@ clFlowCCDate::clFlowCCDate() : field1C(1), field1D(1), field1E(0), field20(0), i
     grp[0] = 0; grp[1] = 0; grp[2] = 0;
     grp[3] = 0; grp[4] = 0; grp[5] = 0;
     PlayerData *pd = &g_playerData;
-    field1C = pd->datePage;
-    field1D = pd->dateMode;
+    datePage = pd->datePage;
+    dateMode = pd->dateMode;
     SpriteGroup_CreateOrInit(&grp[0], kDateGrp0, 0, kDateGrpPos[0].x, kDateGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kDateGrp1, 0, kDateGrpPos[1].x, kDateGrpPos[1].y);
-    if (field1C == 1) {
+    if (datePage == 1) {
         SpriteGroup_CreateOrInit(&grp[2], kDateGrp2a, 0, kDateGrpPos[2].x, kDateGrpPos[2].y);
         SpriteGroup_CreateOrInit(&grp[3], kDateGrp3a, 0, kDateGrpPos[3].x, kDateGrpPos[3].y);
     } else {
@@ -402,7 +402,7 @@ clFlowCCDate::clFlowCCDate() : field1C(1), field1D(1), field1E(0), field20(0), i
     }
     SpriteGroup_CreateOrInit(&grp[4], kDateGrp4, 0, kDateGrpPos[4].x, kDateGrpPos[4].y);
     SpriteGroup_CreateOrInit(&grp[5], kDateGrp5, 0, kDateGrpPos[5].x, kDateGrpPos[5].y);
-    if (field1D == 1) {
+    if (dateMode == 1) {
         SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15F9, 0x15F7);
         SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15D2, 0x1ECD);
     } else {
@@ -440,8 +440,8 @@ clFlowCCDate::clFlowCCDate() : field1C(1), field1D(1), field1E(0), field20(0), i
 
 clFlowCCDate::~clFlowCCDate() {
     PlayerData *pd = &g_playerData;
-    pd->datePage = field1C;
-    pd->dateMode = field1D;
+    pd->datePage = datePage;
+    pd->dateMode = dateMode;
     for (int i = 0; i < 12; i++) {
         if (i < 6) fn_801F9518(text[i]);
         else fn_801F95A0(text[i]);
@@ -463,40 +463,40 @@ int clFlowCCDate::Update() {
     UpdateSlide();
     if (IsIdle() == 1) {
         unsigned char changed = 0;
-        if (pl->v5() >= lbl_806DB7A0 && field1E == 0) {
-            field1E = 1;
-            if (field1C == 0) {
-                field1C = 1;
+        if (pl->v5() >= lbl_806DB7A0 && leverLatched == 0) {
+            leverLatched = 1;
+            if (datePage == 0) {
+                datePage = 1;
                 changed = 1;
                 SpriteAnimParamBlock_Reload(grp[2], 0x166);
                 SpriteAnimParamBlock_Reload(grp[3], 0x163);
             } else {
-                field1C = 0;
+                datePage = 0;
                 changed = 1;
                 SpriteAnimParamBlock_Reload(grp[2], 0x165);
                 SpriteAnimParamBlock_Reload(grp[3], 0x164);
             }
         }
         if (changed) fn_801FE390();
-        if (pl->v5() <= lbl_806DB854) field1E = 0;
+        if (pl->v5() <= lbl_806DB854) leverLatched = 0;
         int delta = input_state()->pageInput;
         unsigned char pageChanged = 0;
-        if (delta < 0 && field1D == 0) {
-            field1D = 1;
+        if (delta < 0 && dateMode == 0) {
+            dateMode = 1;
             pageChanged = 1;
             SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15F6, 0x15F8);
             SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15F9, 0x15F7);
             SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x1ECD, 0x15D2);
             SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15D2, 0x1ECD);
-        } else if (delta > 0 && field1D == 1) {
-            field1D = 0;
+        } else if (delta > 0 && dateMode == 1) {
+            dateMode = 0;
             pageChanged = 1;
             SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15F8, 0x15F6);
             SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15F7, 0x15F9);
             SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15D2, 0x1ECD);
             SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x1ECD, 0x15D2);
         }
-        if (pageChanged) { fn_801FE390(); field20 = 120; }
+        if (pageChanged) { fn_801FE390(); flashTimer = 120; }
     } else {
         for (int i = 0; i < 6; i++) {
             Sprite **group = grp[i];
@@ -515,22 +515,22 @@ int clFlowCCDate::Update() {
         fn_8023CCF8(indicator, lbl_806DB868 + slide, lbl_806DB86C);
         fn_8023CCCC(indicator, lbl_806DB868 + slide, lbl_806DB870);
     }
-    if (field20 > 105) {
-        unsigned int color = (int)(lbl_806DB874 - lbl_806DB874 * ((field20 - lbl_806DB878) / lbl_806DB858));
+    if (flashTimer > 105) {
+        unsigned int color = (int)(lbl_806DB874 - lbl_806DB874 * ((flashTimer - lbl_806DB878) / lbl_806DB858));
         color = (unsigned char)color;
         color |= 0xFFFFFF00U;
         text[11]->color = color;
-    } else if (field20 > 15) {
+    } else if (flashTimer > 15) {
         text[11]->color = 0xFFFFFFFF;
-    } else if (field20 > 0) {
-        unsigned int color = (int)(lbl_806DB874 * (field20 / lbl_806DB858));
+    } else if (flashTimer > 0) {
+        unsigned int color = (int)(lbl_806DB874 * (flashTimer / lbl_806DB858));
         color = (unsigned char)color;
         color |= 0xFFFFFF00U;
         text[11]->color = color;
     } else {
         text[11]->color = 0xFFFFFF00;
     }
-    if (field20 > 0) --field20;
+    if (flashTimer > 0) --flashTimer;
     for (int i = 0; i < 6; i++) {
         if (grp[i] != 0) Sprite_AdvanceAnim(*grp[i], 0.0165f);
     }
@@ -565,7 +565,7 @@ void clFlowCCDate::OnHidden() {
 
 void clFlowCCDate::Unk14() {}
 
-clFlowCCItem::clFlowCCItem() : field1C(0), field20(0), resId(0x13B9), paramId(0x1E1D), first(0), indicator(0) {
+clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), paramId(0x1E1D), first(0), indicator(0) {
     PlayerData *pd = &g_playerData;
     grp[0] = 0; grp[1] = 0; grp[2] = 0; grp[3] = 0;
     grp[4] = 0; grp[5] = 0; grp[6] = 0;
@@ -634,7 +634,7 @@ clFlowCCItem::clFlowCCItem() : field1C(0), field20(0), resId(0x13B9), paramId(0x
         text[1]->scale = lbl_806DB830;
     }
     for (i = 0; i < 8; i++) fn_801F8E90(text[i]);
-    field1C = -1;
+    cursorColumn = -1;
     Select(1);
 }
 
@@ -725,13 +725,13 @@ void clFlowCCItem::Select(int delta) {
     if (delta != 0) {
         PlayerData *pd = &g_playerData;
         do {
-            field1C += delta;
-            if (field1C < 0) { field1C = 11; --field20; }
-            if (field1C > 11) { field1C = 0; ++field20; }
-            if (field20 < 0) field20 = 4;
-            if (field20 > 4) field20 = 0;
-        } while (pd->unlocked[kCards[field20][field1C]] != 1);
-        int item = PlayerData_ResolveUnlockedIdByIndex(pd, kCards[field20][field1C]);
+            cursorColumn += delta;
+            if (cursorColumn < 0) { cursorColumn = 11; --cursorRow; }
+            if (cursorColumn > 11) { cursorColumn = 0; ++cursorRow; }
+            if (cursorRow < 0) cursorRow = 4;
+            if (cursorRow > 4) cursorRow = 0;
+        } while (pd->unlocked[kCards[cursorRow][cursorColumn]] != 1);
+        int item = PlayerData_ResolveUnlockedIdByIndex(pd, kCards[cursorRow][cursorColumn]);
         int res = (short)Item_GetDescriptorField0(item, 0);
         SpriteAnimParamBlock_SetAnimParamCached(grp[4], resId, res);
         fn_8019FF6C(*grp[4], 1);
@@ -767,7 +767,7 @@ void clFlowCCItem::SlideOut() {
 
 void clFlowCCItem::Unk14() {}
 
-clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), field20(0), field24(0), field28(0), first(1), resId(0x13B9), paramId(0x1E1D) {
+clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0), cursorGroup(0), cursorSlot(0), first(1), resId(0x13B9), paramId(0x1E1D) {
     PlayerData *pd = &g_playerData;
     for (int i = 0; i < 11; i++) grp[i] = 0;
     SpriteGroup_CreateOrInit(&grp[0], kCharaGrp0, 0, kCharaGrpPos[0].x, kCharaGrpPos[0].y);
@@ -816,11 +816,11 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), field20(0), fiel
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
     for (int group = 0; group < 13; group++) {
         if (group != 1 && group != 9) {
-            for (int j = 0; j < 5; j++) if (pd->unlocked[fn_8023D844(group, j + 1)] == 1) ++field20;
+            for (int j = 0; j < 5; j++) if (pd->unlocked[fn_8023D844(group, j + 1)] == 1) ++unlockedCount;
         }
     }
-    if (pd->unlocked[fn_8023D844(0, 0)] == 1) ++field20;
-    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x7F, -1), field20, 56);
+    if (pd->unlocked[fn_8023D844(0, 0)] == 1) ++unlockedCount;
+    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x7F, -1), unlockedCount, 56);
     TexMgr_SetTexture(text[4], lbl_806DB82C);
     TexMgr_SetTexture(text[5], lbl_806DB82C);
     TexMgr_SetTexture(text[6], lbl_806DB82C);
@@ -835,7 +835,7 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), field20(0), fiel
     fn_801F93EC(text[5], kCharaTextPos[5].x, kCharaTextPos[5].y);
     fn_801F93EC(text[6], kCharaTextPos[6].x, kCharaTextPos[6].y);
     fn_801F93EC(text[7], kCharaTextPos[7].x, kCharaTextPos[7].y);
-    if (field20 == 0) {
+    if (unlockedCount == 0) {
         TexMgr_SetTexture(text[4], lbl_806DB824);
         TexMgr_SetTexture(text[5], lbl_806DB824);
         TexMgr_SetTexture(text[6], lbl_806DB824);
@@ -849,7 +849,7 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), field20(0), fiel
         text[1]->scale = lbl_806DB830;
     }
     for (i = 0; i < 8; i++) fn_801F8E90(text[i]);
-    field28 = -1;
+    cursorSlot = -1;
     Select(1);
 }
 
@@ -884,11 +884,11 @@ int clFlowCCCharaItem::Update() {
     InputPlayer *pl = InputMgr_GetPlayer(GetInputManager(), 0);
     UpdateSlide();
     if (IsIdle() == 1) {
-        if (first == 1) { first = 0; field28 = -1; Select(1); }
+        if (first == 1) { first = 0; cursorSlot = -1; Select(1); }
         InputState *in = SINGLETON_INSTANCE(g_pInputState);
-        int old = field24;
+        int old = cursorGroup;
         Select(in->pageInput);
-        if (old != field24) fn_801FE36C();
+        if (old != cursorGroup) fn_801FE36C();
     } else {
         for (int i = 0; i < 11; i++) {
             Sprite **group = grp[i];
@@ -921,27 +921,27 @@ void clFlowCCCharaItem::Draw() {
 }
 
 void clFlowCCCharaItem::Select(int delta) {
-    if (delta != 0 && field20 != 0) {
-        int oldGroup = field24;
+    if (delta != 0 && unlockedCount != 0) {
+        int oldGroup = cursorGroup;
         unsigned char special = 0;
         int max = CharaCardCount(which);
-        int oldSlot = field28;
+        int oldSlot = cursorSlot;
         PlayerData *pd = &g_playerData;
         int n;
         for (n = 0; n < max; n++) {
-            field28 += delta;
-            if (field28 < 0) { field28 = 4; --field24; }
-            if (field28 > 4) { field28 = 0; ++field24; }
-            if (field24 > 5) field24 = 0;
-            if (field24 < 0) field24 = 5;
-            int id = kCharaGroups[which][field24];
+            cursorSlot += delta;
+            if (cursorSlot < 0) { cursorSlot = 4; --cursorGroup; }
+            if (cursorSlot > 4) { cursorSlot = 0; ++cursorGroup; }
+            if (cursorGroup > 5) cursorGroup = 0;
+            if (cursorGroup < 0) cursorGroup = 5;
+            int id = kCharaGroups[which][cursorGroup];
             if (id == -1) {
-                if (field28 == 0 && pd->unlocked[60] == 1) { special = 1; break; }
+                if (cursorSlot == 0 && pd->unlocked[60] == 1) { special = 1; break; }
             } else {
-                if (!(id == -1 && field28 >= 1) && pd->unlocked[fn_8023D844(id, field28 + 1)] == 1) break;
+                if (!(id == -1 && cursorSlot >= 1) && pd->unlocked[fn_8023D844(id, cursorSlot + 1)] == 1) break;
             }
         }
-        if (oldGroup == field24 && oldSlot == field28) return;
+        if (oldGroup == cursorGroup && oldSlot == cursorSlot) return;
         if (n >= max) {
             if (oldSlot < 0) {
                 TexMgr_SetTexture(text[4], lbl_806DB824);
@@ -954,7 +954,7 @@ void clFlowCCCharaItem::Select(int delta) {
             return;
         }
         int item = !special
-            ? PlayerData_ResolveUnlockedIdByIndex(pd, fn_8023D844(kCharaGroups[which][field24], field28 + 1))
+            ? PlayerData_ResolveUnlockedIdByIndex(pd, fn_8023D844(kCharaGroups[which][cursorGroup], cursorSlot + 1))
             : PlayerData_ResolveUnlockedIdByIndex(pd, 60);
         short res = Item_GetDescriptorField0(item, 0);
         SpriteAnimParamBlock_SetAnimParamCached(grp[8], resId, res);
@@ -969,16 +969,16 @@ void clFlowCCCharaItem::Select(int delta) {
         SpriteAnimParamBlock_SetAnimParamCached(grp[1], paramId, newParam);
         resId = res;
         paramId = newParam;
-        float x = slots[field24 % 2][field28];
-        float y = kCharaY[field24 / 2];
+        float x = slots[cursorGroup % 2][cursorSlot];
+        float y = kCharaY[cursorGroup / 2];
         { Sprite *sprite = *grp[8]; sprite->x = x; sprite->y = y; }
         { Sprite *sprite = *grp[9]; sprite->x = x; sprite->y = y; }
         { Sprite *sprite = *grp[10]; sprite->x = x; sprite->y = y; }
-        if (oldGroup != field24) {
+        if (oldGroup != cursorGroup) {
             SpriteAnimParamBlock_Reload(grp[oldGroup + 2], 0x15E);
-            SpriteAnimParamBlock_Reload(grp[field24 + 2], 0x15F);
+            SpriteAnimParamBlock_Reload(grp[cursorGroup + 2], 0x15F);
             SetPageCharaGroup(this, oldGroup);
-            SetPageCharaGroup(this, field24);
+            SetPageCharaGroup(this, cursorGroup);
         }
     }
 }
