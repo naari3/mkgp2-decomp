@@ -218,6 +218,10 @@ Tried without result this round:
   the Free call, 5; at the top of the block, 823; one `i` for both loops, 8.
 - QuadFrame_FromCornerPtrs: removed (f55d9fbfe). Binding normalize()'s
   returned reference, as the forward axis already did, gives the reload.
+- KartPreview clNormal3D_SetScale swapped prototype: the real
+  (obj, anim, frame, ...) order is 4 lines in the clCSKartModel ctor
+  (`lwz r4` before `fmr f4`); `*anims14`, `this->` on either argument, the
+  literal `1.0f` / `0.0f`: same 4. The other three calls match either way.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
