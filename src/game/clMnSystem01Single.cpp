@@ -118,7 +118,7 @@ extern "C" clMnSystem01Single *fn_8020C254(void) {
 
 clMnSystem01Single::~clMnSystem01Single() {
     fn_801F4D3C(list.p);
-    fn_80202BCC();
+    clMnLabelManager_Free();
 }
 
 
@@ -127,7 +127,7 @@ static inline void AddInitialTask(FlowSceneList *l) {
 }
 
 clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new FlowFaderI), task(0), state(0) {
-    fn_80202C34(0);
+    clMnLabelManager_Load(0);
     fn_80202B48(0);
     switch (lbl_806D1A30) {
     case 1:

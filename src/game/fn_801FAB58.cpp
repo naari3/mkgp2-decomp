@@ -46,7 +46,7 @@ int fn_801FE030(int, int);
 void fn_80207CC4(int);
 void fn_801FE348();
 void fn_801F4D3C(void *);
-void fn_80203E4C();
+void MsgPopup_Finish();
 void fn_802078B4();
 void card_send_ping_cmd_init();
 unsigned char card_ping_state_machine();
@@ -66,9 +66,9 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 PcbMode *fn_801DAEC0(void);
 unsigned char card_read_tick(void);
-void fn_80203EA0(void);
+void MsgPopup_Close(void);
 void CardRegister_KickoffArm(void);
-int fn_80203E30(void);
+int MsgPopup_GetCurrent(void);
 int fn_801FDDA4(int code);
 int fn_801FDCA8(int code);
 CardInfo *fn_801FE404(void);
@@ -76,7 +76,7 @@ void fn_801FE588(CardInfo *info);
 void fn_801FE584(CardInfo *info);
 void DebugPrintf(const char *fmt, ...);
 void PlayerData_ResetForFlow(void);
-void fn_80203F5C(int id);
+void MsgPopup_Open(int id);
 void fn_8020A7CC(Fader *f, int a, int b, int c);
 void card_eject_init(void);
 void fn_801D7610(PlayerData *data, int arg);
@@ -111,7 +111,7 @@ void clMnCardT00::CleanCard() {
     unsigned char done;
     int retry;
 
-    if (fn_80203E30() == -1) {
+    if (MsgPopup_GetCurrent() == -1) {
         this->active += fn_801FE858(input);
     }
     if (this->active < 0) {
@@ -141,7 +141,7 @@ void clMnCardT00::CleanCard() {
         }
         switch (fn_801FE030(Sci2Card_GetPrintErrorCode(), retry)) {
         case 0:
-            fn_80203EA0();
+            MsgPopup_Close();
             fn_80207CC4(0);
             this->active = 0;
             fn_801FE348();
@@ -150,7 +150,7 @@ void clMnCardT00::CleanCard() {
         case 6:
         case 7:
             fn_801F4D3C(this->seq);
-            fn_80203E4C();
+            MsgPopup_Finish();
             fn_802078B4();
             this->state = -1;
             break;
@@ -184,13 +184,13 @@ void clMnCardT00::PrintCard() {
     switch (state) {
     case 0:
         if (card_read_tick()) {
-            fn_80203EA0();
+            MsgPopup_Close();
             this->result = 1;
             CardRegister_KickoffArm();
         }
         break;
     case 1:
-        if (fn_80203E30() != -1) {
+        if (MsgPopup_GetCurrent() != -1) {
             break;
         }
         sel = -1;
@@ -216,7 +216,7 @@ void clMnCardT00::PrintCard() {
         case 6:
         case 7:
             fn_801F4D3C(this->seq);
-            fn_80203E4C();
+            MsgPopup_Finish();
             fn_802078B4();
             this->state = -1;
             break;
@@ -234,7 +234,7 @@ void clMnCardT00::PrintCard() {
         }
         PlayerData_ResetForFlow();
         fn_801FE584(fn_801FE404());
-        fn_80203F5C(voice);
+        MsgPopup_Open(voice);
         fn_8020A7CC(this->fader, 0, 0x78, 0x78);
         this->result = 2;
         break;
@@ -243,7 +243,7 @@ void clMnCardT00::PrintCard() {
         if (input->Pressed(lbl_806DA860) || FaderDone(this->fader)) {
             card_eject_init();
             fn_801D7610(&g_playerData, 1);
-            fn_80203F5C(1);
+            MsgPopup_Open(1);
             this->result = 3;
         }
         break;
@@ -259,7 +259,7 @@ void clMnCardT00::PrintCard() {
         case 6:
         case 7:
             fn_801F4D3C(this->seq);
-            fn_80203E4C();
+            MsgPopup_Finish();
             fn_802078B4();
             this->state = -1;
             this->result = 7;
@@ -272,7 +272,7 @@ void clMnCardT00::PrintCard() {
     case 4:
         FaderTick(this->fader);
         if (input->Pressed(lbl_806DA860) || FaderDone(this->fader)) {
-            fn_80203EA0();
+            MsgPopup_Close();
             Sci2Card_ResetRetryAndStatus();
             if (fn_801FE404()->printCount < 3 && this->timeout > 1) {
                 this->result = 5;
@@ -282,7 +282,7 @@ void clMnCardT00::PrintCard() {
         }
         break;
     case 5:
-        if (fn_80203E30() == -1) {
+        if (MsgPopup_GetCurrent() == -1) {
             this->timeout = lbl_803BFF54[0] + 1;
             fn_80207760(1);
             card_send_cleaning_cmd_init();
@@ -292,9 +292,9 @@ void clMnCardT00::PrintCard() {
         }
         break;
     case 6:
-        if (fn_80203E30() == -1) {
+        if (MsgPopup_GetCurrent() == -1) {
             this->result = 7;
-            fn_80203EA0();
+            MsgPopup_Close();
             this->state = 9;
         }
         break;
@@ -329,11 +329,11 @@ void clMnCardT00::Update() {
         if (card_cleaning_state_machine() == 1) {
             switch (fn_801FE030(Sci2Card_GetPrintErrorCode(), 0)) {
             case 0:
-                fn_80203EA0(); fn_80207CC4(0); this->active = 0;
+                MsgPopup_Close(); fn_80207CC4(0); this->active = 0;
                 fn_801FE348(); this->state = 7;
                 break;
             case 6: case 7:
-                fn_801F4D3C(this->seq); fn_80203E4C(); fn_802078B4(); this->state = -1;
+                fn_801F4D3C(this->seq); MsgPopup_Finish(); fn_802078B4(); this->state = -1;
                 break;
             case 9:
                 card_send_ping_cmd_init(); this->state = 4;
@@ -346,19 +346,19 @@ void clMnCardT00::Update() {
         if (card_ping_state_machine()) {
             switch (fn_801FDF20()) {
             default:
-                fn_80207CC4(0); this->active = 0; fn_80203EA0();
+                fn_80207CC4(0); this->active = 0; MsgPopup_Close();
                 Sci2Card_ResetRetryAndStatus(); this->state = 8; this->result = 0;
                 break;
             case 0:
                 if (!Sci2Card_GetByteFlag1224()) {
                     if (this->active == 0) { fn_80207CC4(1); this->active = 1; }
-                    fn_801FE348(); fn_80203EA0(); this->state = 9;
+                    fn_801FE348(); MsgPopup_Close(); this->state = 9;
                 } else {
-                    fn_80207CC4(0); this->active = 0; fn_80203EA0(); this->state = 7;
+                    fn_80207CC4(0); this->active = 0; MsgPopup_Close(); this->state = 7;
                 }
                 break;
             case 6: case 7:
-                fn_801F4D3C(this->seq); fn_80203E4C(); fn_802078B4(); this->state = -1;
+                fn_801F4D3C(this->seq); MsgPopup_Finish(); fn_802078B4(); this->state = -1;
                 break;
             }
         }
@@ -378,7 +378,7 @@ void clMnCardT00::Update() {
         }
         break;
     case 7:
-        if (fn_80203E30() == -1) { PcbMode *m = fn_801DAEC0(); m->light = 4; }
+        if (MsgPopup_GetCurrent() == -1) { PcbMode *m = fn_801DAEC0(); m->light = 4; }
         else { PcbMode *m = fn_801DAEC0(); m->light = 0; }
         this->reading = 1; card_send_read_cmd_init(); this->state = 8; this->result = 0;
         break;

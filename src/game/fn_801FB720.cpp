@@ -14,7 +14,7 @@ PanelText *fn_80146000(void *, int);
 void fn_801618CC(void *, int, int); void fn_80161888(void *);
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int fn_801FDB90(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
-void fn_801D919C(void *); int fn_80203E30();
+void fn_801D919C(void *); int MsgPopup_GetCurrent();
 void fn_8023CFC8(void *); void fn_80232284(ItemMsgWnd *, float);
 void *fn_801F8E58(); void fn_801F8A34(void *, void *, int);
 void fn_80160588(void *, int, int); void fn_8024E094(void *);
@@ -263,7 +263,7 @@ void clMnCardT01::Update() {
             break;
         }
         case 3:
-            if (fn_80203E30() == -1) { fn_801D919C(self->window.p); self->state = 7; }
+            if (MsgPopup_GetCurrent() == -1) { fn_801D919C(self->window.p); self->state = 7; }
             break;
         }
         break;

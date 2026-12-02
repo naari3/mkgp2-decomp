@@ -6,7 +6,7 @@ void fn_801A1280(); void fn_8011F994(int); void fn_8012094C(); void fn_801A0B70(
 extern HudModeInput *g_pInputState;
 extern void *lbl_806D1A88;
 void fn_801F9888(); void fn_80209FA4(); void fn_8013DB9C();
-void fn_801FE3BC(); void fn_80202BCC(); void fn_802040B0(); void fn_80207D38();
+void fn_801FE3BC(); void clMnLabelManager_Free(); void clMnPopupManager_Free(); void fn_80207D38();
 void ItemDisplay_Destroy(); void fn_80232550(void *,int);
 void fn_8021A2B4(); void fn_8013C3C0(); void fn_801F8E54(); void fn_8018B248();
 void PlayStats_TickActiveSessionSeconds();
@@ -15,7 +15,7 @@ void __dt__11clJobRunnerFv(void *,int);
 extern "C" clResult *fn_80248248() { return new clResult; }
 clResult::~clResult() {
     fn_801F9888(); fn_80209FA4(); fn_8013DB9C(); fn_801FE3BC();
-        fn_80202BCC(); fn_802040B0(); fn_80207D38(); ItemDisplay_Destroy();
+        clMnLabelManager_Free(); clMnPopupManager_Free(); fn_80207D38(); ItemDisplay_Destroy();
         if(lbl_806D1A88) { fn_80232550(lbl_806D1A88,1); lbl_806D1A88=0; }
         fn_8021A2B4(); fn_8024F530(); fn_8013C3C0(); fn_801F8E54();
         if(g_pInputState) g_pInputState->Destroy(1);

@@ -5,11 +5,11 @@
 extern "C" {
 extern int lbl_806D19B8, lbl_806D0108, lbl_806D00C8;
 void SetSyncTarget(int); void *fn_801F8E58();
-void fn_80207DA8(int); void fn_80204130(int); void PreloadResource(int);
+void fn_80207DA8(int); void clMnPopupManager_Load(int); void PreloadResource(int);
 char *fn_80271340(void *, int, void *, void *, int);
-void fn_802040B0(); void fn_80207D38(); void fn_801F8E54();
-void fn_8011FAB8(); void fn_80203BEC(); void fn_80207810();
-void HSD_StateInvalidate(int); void fn_80203C24(); void fn_80207848();
+void clMnPopupManager_Free(); void fn_80207D38(); void fn_801F8E54();
+void fn_8011FAB8(); void clMnPopupManager_Draw(); void fn_80207810();
+void HSD_StateInvalidate(int); void clMnPopupManager_Update(); void fn_80207848();
 }
 struct clMnCardT0 : clMnTaskInterface {
     VHolder<FlowSceneList> seq;
@@ -40,12 +40,12 @@ extern "C" {
 extern const int lbl_806DA860;
 extern int lbl_803BFF40[], lbl_806D00D0, lbl_806D00D8, lbl_806D00E0, lbl_806D00F0, lbl_806D00F8, lbl_806D0100;
 void *GetInputManager(); CardInput *InputMgr_GetPlayer(void *,int);
-CardMode *fn_801DAEC0(); void fn_80203EA0();
+CardMode *fn_801DAEC0(); void MsgPopup_Close();
 void fn_8020A7CC(void *,int,int,int);
 void fn_801FEF18(void *,int); void fn_80202A5C(int);
-void fn_802043B8(void *,int); void fn_801FFFF4(void *); void fn_80201148(void *); int fn_80203E30();
+void fn_802043B8(void *,int); void fn_801FFFF4(void *); void fn_80201148(void *); int MsgPopup_GetCurrent();
 char *fn_801FE404(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
-void fn_80203F5C(int); void *fn_801FC1E0(int); unsigned char ServiceValue_Get();
+void MsgPopup_Open(int); void *fn_801FC1E0(int); unsigned char ServiceValue_Get();
 void *fn_801FF00C(int,int); void *fn_8020007C(int,int,int); void *fn_802011D0(int,int); void *fn_801FB634(int);
 void fn_80120A08(int);
 }
@@ -59,7 +59,7 @@ struct clMnCard : clSceneInterface {
     int step;
     clMnCard() : seq(new SceneListImpl), step(0) {
         SetSyncTarget(9); lbl_806D19B8 = 0;
-        fn_801F8E58(); fn_80207DA8(6); fn_80204130(7);
+        fn_801F8E58(); fn_80207DA8(6); clMnPopupManager_Load(7);
         FlowSceneList *list = seq.p;
         fn_801F4DF0(list, (FlowTask *)new clMnCardT0, 0);
         FlowTask *task = fn_801F4DC0(seq.p, 0);
@@ -82,7 +82,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
 
     if (ServiceValue_Get()) {
         fn_8020A7CC(self->fade.p, 0, 0x78, 0x78);
-        fn_80203F5C(9);
+        MsgPopup_Open(9);
         self->state = 1;
         return;
     }
@@ -141,7 +141,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
         } else if ((int)p == 2) self->state = 8;
         else if (Sci2Card_GetReceiptTestFlag()) {
             fn_8020A7CC(self->fade.p, 0, 0x78, 0x78);
-            fn_80203F5C(10);
+            MsgPopup_Open(10);
             self->state = 1;
         } else {
             p = self->seq.p;
@@ -164,7 +164,7 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         else { CardMode *m = fn_801DAEC0(); m->light = 1; }
         self->fade.p->Step();
         if (input->Pressed(lbl_806DA860) || self->fade.p->b >= self->fade.p->a) {
-            fn_80203EA0(); self->state = 8;
+            MsgPopup_Close(); self->state = 8;
         }
         break;
     case 2:
@@ -204,11 +204,11 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         if (p) fn_801FFFF4(fn_80271340(p, 0, &lbl_806D00D8, &lbl_806D00C8, 0));
         p = fn_801F4DC0(self->seq.p, 10);
         if (p) fn_80201148(fn_80271340(p, 0, &lbl_806D00E0, &lbl_806D00C8, 0));
-        fn_80203EA0(); self->state = 9;
+        MsgPopup_Close(); self->state = 9;
         break;
     }
     case 9:
-        if (self->seq.p->entries.count <= 0 && fn_80203E30() == -1) { self->finishState = 1; self->state = -1; }
+        if (self->seq.p->entries.count <= 0 && MsgPopup_GetCurrent() == -1) { self->finishState = 1; self->state = -1; }
         break;
     }
     self->seq.p->Update();
@@ -218,7 +218,7 @@ void clMnCardT0::Draw() { seq.p->Draw(); }
 
 clMnCard::~clMnCard() {
     fn_801F4D3C(seq.p);
-    fn_802040B0(); fn_80207D38(); fn_801F8E54();
+    clMnPopupManager_Free(); fn_80207D38(); fn_801F8E54();
 }
 extern "C" clMnCard *fn_801FA024() { return new clMnCard; }
 void clMnCard::Destroy() { delete this; }
@@ -230,12 +230,12 @@ void clMnCard::Update() {
         }
         if (seq.p->entries.count <= 0) done = 1;
         seq.p->Update();
-        fn_80207848(); fn_80203C24();
+        fn_80207848(); clMnPopupManager_Update();
     }
 }
 void clMnCard::Draw() {
     if (done == 0) {
         seq.p->Draw();
-        fn_80207810(); fn_80203BEC(); fn_8011FAB8(); HSD_StateInvalidate(-1);
+        fn_80207810(); clMnPopupManager_Draw(); fn_8011FAB8(); HSD_StateInvalidate(-1);
     }
 }

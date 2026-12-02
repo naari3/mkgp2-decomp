@@ -6,7 +6,7 @@
  * written highest address first. docs/notes/rtti_classes.md, "clMnPopup".
  *
  * FAKEMATCH: tools/data_order.json moves the clMnTaskManager type name in
- * front of its base's name (.rodata); fn_80203E30 reads through volatile
+ * front of its base's name (.rodata); MsgPopup_GetCurrent reads through volatile
  * (see there).
  */
 #include "game/FlowScene.h"
@@ -35,8 +35,8 @@ extern const float lbl_806DAAE4;
 extern const float lbl_806DAAE8;
 extern const float lbl_806DAAEC;
 extern const float lbl_806DAAF0;
-const char *fn_80202E78(int msg, int line);
-int fn_80202F28(int msg);
+const char *MsgPopup_GetText(int msg, int line);
+int MsgPopup_GetBadge(int msg);
 void fn_8011FAFC(ResCtrl *ctrl, int layer);
 #include "game/types/tween_set_order.h"
 void fn_8020A734(FlowFader *fader, int frames, float from, float to);
@@ -1442,7 +1442,7 @@ void clMnTaskManager::Sort() {
 }
 
 /* clMnPopupManager::load() */
-extern "C" void fn_80204130(int layer) {
+extern "C" void clMnPopupManager_Load(int layer) {
     DebugPrintf("clMnPopupManager::load()\n");
     if (lbl_806D19E8 == 0) {
         lbl_806D19E8 = new clMnTaskManager;
@@ -1453,7 +1453,7 @@ extern "C" void fn_80204130(int layer) {
 }
 
 /* clMnPopupManager::free() */
-extern "C" void fn_802040B0(void) {
+extern "C" void clMnPopupManager_Free(void) {
     lbl_806D0250.cur = -1;
     lbl_806D0250.pending = -1;
     if (lbl_806D19E8) {
@@ -1466,7 +1466,7 @@ extern "C" void fn_802040B0(void) {
     DebugPrintf("clMnPopupManager::free()\n");
 }
 
-extern "C" int fn_80203F5C(int msg) {
+extern "C" int MsgPopup_Open(int msg) {
     if (lbl_806D19E8 == 0) {
         return 0;
     }
@@ -1498,11 +1498,11 @@ extern "C" int fn_80203F5C(int msg) {
     return 0;
 }
 
-extern "C" int fn_80203EA0(void) {
+extern "C" int MsgPopup_Close(void) {
     return CloseMsgPopup();
 }
 
-extern "C" int fn_80203E4C(void) {
+extern "C" int MsgPopup_Finish(void) {
     if (lbl_806D19E8 == 0) {
         return 0;
     }
@@ -1519,7 +1519,7 @@ extern "C" int fn_80203E4C(void) {
  * `#pragma peephole off`, which -inline deferred does not honour per
  * function). `(int)` and a pointer local do not. natural: if (!list)
  * return -1; return lbl_806D0250.cur; */
-extern "C" int fn_80203E30(void) {
+extern "C" int MsgPopup_GetCurrent(void) {
     if (lbl_806D19E8 == 0) {
         return -1;
     }
@@ -1532,10 +1532,10 @@ extern "C" int fn_80203E30(void) {
  * The two queued helpers call fn_801F4DC0 directly (not through TaskFind):
  * through the inline the result is copied (`mr. r0,r3` instead of
  * `cmplwi r3,0`) in this function. opt_propagation is honoured per
- * function under -inline deferred (peephole is not, see fn_80203E30). */
+ * function under -inline deferred (peephole is not, see MsgPopup_GetCurrent). */
 #pragma push
 #pragma opt_propagation off
-extern "C" void fn_80203C24(void) {
+extern "C" void clMnPopupManager_Update(void) {
     clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
     if (t == 0) {
         lbl_806D0250.cur = -1;
@@ -1557,7 +1557,7 @@ extern "C" void fn_80203C24(void) {
 }
 #pragma pop
 
-extern "C" void fn_80203BEC(void) {
+extern "C" void clMnPopupManager_Draw(void) {
     if (lbl_806D19E8) {
         lbl_806D19E8->Draw();
     }
@@ -1567,7 +1567,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     : clMnTaskInterface(id), msgId(msg), layer(layer_), counter(0), fade(new FlowFaderI),
       scaleX(new FlowFaderF(lbl_806DAADC)), scaleY(new FlowFaderF(lbl_806DAADC)),
       scale(new FlowFaderF(lbl_806DAADC)), state(0), x(lbl_806DAADC), y(lbl_806DAADC),
-      badge(fn_80202F28(msg)) {
+      badge(MsgPopup_GetBadge(msg)) {
     int i;
     fn_8020A7CC(fade.p, 0, 0x7F, 0xA);
     fn_8020A734(scaleX.p, 0xA, lbl_806DAAA8, lbl_806DAA98);
@@ -1582,7 +1582,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     texts = new TextManager[4];
     for (i = 0; i < 4; i++) {
         texts[i].visible = 1;
-        TexMgr_SetTexture(&texts[i], fn_80202E78(msg, i));
+        TexMgr_SetTexture(&texts[i], MsgPopup_GetText(msg, i));
     }
 }
 
@@ -1718,21 +1718,21 @@ void clMnPopup::Draw() {
 }
 
 void clMnPopupCoin::Update() {
-    TexMgr_SetTexture(&texts[1], fn_80202E78(msgId + (lbl_80598A60.coin != 0), 1), lbl_806D19F0);
+    TexMgr_SetTexture(&texts[1], MsgPopup_GetText(msgId + (lbl_80598A60.coin != 0), 1), lbl_806D19F0);
     clMnPopup::Update();
 }
 
 clMnPopupCoin::~clMnPopupCoin() {
 }
 
-extern "C" int fn_80202F28(int msg) {
+extern "C" int MsgPopup_GetBadge(int msg) {
     if (msg <= -1 || msg >= 30) {
         return 0;
     }
     return lbl_803C1650[msg];
 }
 
-extern "C" const char *fn_80202E78(int msg, int line) {
+extern "C" const char *MsgPopup_GetText(int msg, int line) {
     int checkedLine = line;
     if (line > 3 || line < 0) {
         checkedLine = 0;
@@ -1746,21 +1746,21 @@ extern "C" const char *fn_80202E78(int msg, int line) {
     return ((const char *const (*)[4])msgTable_803C1EF4)[msg][checkedLine];
 }
 
-extern "C" int fn_80202E4C(int msg) {
+extern "C" int YesNo_GetButtonRes(int msg) {
     if (msg <= -1 || msg >= 14) {
         return 0x734;
     }
     return lbl_803C20D4[msg];
 }
 
-extern "C" int fn_80202E20(int msg) {
+extern "C" int YesNo_GetButtonResAlt(int msg) {
     if (msg <= -1 || msg >= 14) {
         return 0x734;
     }
     return lbl_803C210C[msg];
 }
 
-extern "C" const char *fn_80202D70(int msg, int line) {
+extern "C" const char *YesNo_GetText(int msg, int line) {
     int checkedLine = line;
     if (line > 1 || line < 0) {
         checkedLine = 0;
@@ -1774,7 +1774,7 @@ extern "C" const char *fn_80202D70(int msg, int line) {
     return msgTable_803C2390[msg][checkedLine];
 }
 
-extern "C" const char *fn_80202CC0(int msg, int line) {
+extern "C" const char *YesNo_GetTextAlt(int msg, int line) {
     int checkedLine = line;
     if (line > 1 || line < 0) {
         checkedLine = 0;
@@ -1788,7 +1788,7 @@ extern "C" const char *fn_80202CC0(int msg, int line) {
     return msgTable_803C2444[msg][checkedLine];
 }
 
-extern "C" void fn_80202C34(int layer) {
+extern "C" void clMnLabelManager_Load(int layer) {
     if (lbl_806D19E0 == 0) {
         lbl_806D19E0 = new clMnTaskManager;
     }
@@ -1798,7 +1798,7 @@ extern "C" void fn_80202C34(int layer) {
     PreloadResource(0x8A9);
 }
 
-extern "C" void fn_80202BCC(void) {
+extern "C" void clMnLabelManager_Free(void) {
     if (lbl_806D19E0) {
         delete lbl_806D19E0;
         lbl_806D19E0 = 0;

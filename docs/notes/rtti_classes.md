@@ -2170,8 +2170,8 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
   the deferred one reproduces .data and .sdata exactly. The text is written
   highest address first.
 - **Per-function pragmas under deferred**: `#pragma opt_propagation off`
-  (push/pop around fn_80203C24) is honoured, `#pragma peephole off` is not
-  (fn_80203E30: FAKEMATCH volatile read instead).
+  (push/pop around clMnPopupManager_Update) is honoured, `#pragma peephole off` is not
+  (MsgPopup_GetCurrent: FAKEMATCH volatile read instead).
 - clMnTaskManager::Draw keeps the real std::list view (`ListView`, the
   `it = erase(it)` copies); the other members still walk the hand-written
   DoublyLinkedList of FlowScene.h. One layout for both is the next step.

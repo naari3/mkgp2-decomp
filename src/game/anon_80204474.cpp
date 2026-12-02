@@ -523,10 +523,10 @@ extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
 
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
-int fn_80202E4C(int msg);
-int fn_80202E20(int msg);
-const char *fn_80202D70(int msg, int line);
-const char *fn_80202CC0(int msg, int line);
+int YesNo_GetButtonRes(int msg);
+int YesNo_GetButtonResAlt(int msg);
+const char *YesNo_GetText(int msg, int line);
+const char *YesNo_GetTextAlt(int msg, int line);
 clMnYesNoWindow *fn_80204778(int kind, unsigned char defYes, int layer, int id);
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -625,13 +625,13 @@ clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
     PreloadResource(0x72F);
     PreloadResource(0x72E);
     if (flag) {
-        buttonRes = fn_80202E4C(kind_);
-        text0 = fn_80202D70(kind_, 0);
-        text1 = fn_80202D70(kind_, 1);
+        buttonRes = YesNo_GetButtonRes(kind_);
+        text0 = YesNo_GetText(kind_, 0);
+        text1 = YesNo_GetText(kind_, 1);
     } else {
-        buttonRes = fn_80202E20(kind_);
-        text0 = fn_80202CC0(kind_, 0);
-        text1 = fn_80202CC0(kind_, 1);
+        buttonRes = YesNo_GetButtonResAlt(kind_);
+        text0 = YesNo_GetTextAlt(kind_, 0);
+        text1 = YesNo_GetTextAlt(kind_, 1);
     }
     scale = lbl_806DAB10;
     scaleX = scale;

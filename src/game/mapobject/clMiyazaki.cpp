@@ -137,7 +137,7 @@ extern ConsolePage *lbl_806D15FC;
 extern int lbl_806D1600;
 extern int lbl_806D15F8;
 extern unsigned char lbl_806CFBA1;
-void fn_80202BCC();
+void clMnLabelManager_Free();
 void fn_80202A24();
 void *fn_801DAEC0();
 void fn_801DABFC(void *);
@@ -161,7 +161,7 @@ int clMiyazaki::Update() {
         if (view10::lbl_806D15FC->closed != 0 || close) {
             view10::lbl_806D15FC->Release();
             view10::lbl_806D15FC = 0;
-            view10::fn_80202BCC();
+            view10::clMnLabelManager_Free();
             if (view10::lbl_806CFBA1 != 1) view10::lbl_806CFBA1 = 1;
         } else {
             view10::fn_80202A24();
@@ -1382,7 +1382,7 @@ VObject *fn_8015BE44();
 VObject *fn_8015CB5C(int);
 VObject *fn_80163804(int,int);
 VObject *fn_80165C04(int,int);
-void fn_80202C34(int);
+void clMnLabelManager_Load(int);
 void fn_80202B48(int);
 void *fn_80180670(const char *,int);
 void fn_801804CC(void *,const char *);
@@ -1633,7 +1633,7 @@ extern "C++" int fn_8017CE1C(int event, int unused, int item, int unused2, int s
             case 6: SetScene(fn_80162C3C()); return 0;
             case 7: SetScene(fn_8015BE44()); return 0;
             case 8:
-                fn_80202C34(0); fn_80202B48(0);
+                clMnLabelManager_Load(0); fn_80202B48(0);
                 if (lbl_806CFBA1 != 0) lbl_806CFBA1 = 0;
                 return 0;
             case 9:

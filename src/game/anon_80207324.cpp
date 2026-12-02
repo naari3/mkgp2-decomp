@@ -28,10 +28,10 @@ static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) {
 
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
-int fn_80202E4C(int msg);
-int fn_80202E20(int msg);
-const char *fn_80202D70(int msg, int line);
-const char *fn_80202CC0(int msg, int line);
+int YesNo_GetButtonRes(int msg);
+int YesNo_GetButtonResAlt(int msg);
+const char *YesNo_GetText(int msg, int line);
+const char *YesNo_GetTextAlt(int msg, int line);
 clMnYesNoWindow *fn_80204778(int kind, unsigned char defYes, int layer, int id);
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;

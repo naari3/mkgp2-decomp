@@ -241,7 +241,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
 - fn_801BAA88 `press`: `unsigned char press` with an `unsigned char`
   parameter matches CoinWait_TickChoice alone, but CardRead_TickCleaning then loses its
   `extrwi r0; mr r29,r0` copy, and the prototype is shared.
-- clMiyoshiCardCreate goto, clMnPopup fn_80203E30: ternary, if/else, switch
+- clMiyoshiCardCreate goto, clMnPopup MsgPopup_GetCurrent: ternary, if/else, switch
   and result-variable forms all let the peephole merge the two exits.
 - (lane 3, 2026-12-02) Removed in G2DLoad.cpp: the integer-address
   helpers. Under GC/2.5+ a pointer-to-const PARAMETER gets its own alias set,
@@ -333,7 +333,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   block-split-null-check) and three more, still without a natural source:
   CoinWait_TickChoice (clFlowCard, split right before fn_80160588; a second
   GetInput(), SINGLETON_INSTANCE on the panel do not do it),
-  fn_80203C24 (clMnPopup, split right before `if (st->pending != -1)`;
+  clMnPopupManager_Update (clMnPopup, split right before `if (st->pending != -1)`;
   st via SINGLETON_INSTANCE, moving st above the TaskFind check, a
   ServicePending(t, &lbl_806D0250) inline do not), clCrsDisp::UpdateMarkers
   (anon_80218F40, split in WorldToMap between `rot = mi->rot` and
@@ -466,7 +466,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   Sci2Card_Tick: only opt_common_subs matters for the last word: with CSE
   on, &command.available (RecvByte's count) is kept in r31 across the
   receive loop (`addi r31,r1,12; mr r4,r31`); pointer/reference params and
-  a for(;;)/break loop do not stop it. fn_80203C24 (clMnPopup): the target
+  a for(;;)/break loop do not stop it. clMnPopupManager_Update (clMnPopup): the target
   materialises &lbl_806D0250 in r6 (`li r6,0; lwz r4,4(r6)`), which only
   the unpropagated `st` gives. AI_SystemDtor (ThinkBoxCreate _p15): only
   the -1/0 constant registers swap in ResetRecord; an `empty` local, index

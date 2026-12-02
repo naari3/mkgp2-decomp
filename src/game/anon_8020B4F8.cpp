@@ -7,7 +7,7 @@ static inline void AddInitialTask(FlowSceneList *l) {
 }
 
 clMnSystem01Battle::clMnSystem01Battle() : list(new SceneListImpl), fade(new FlowFaderI), task(0), state(0) {
-    fn_80202C34(0);
+    clMnLabelManager_Load(0);
     fn_80202B48(0);
     if (GetInput() == 0) {
         CreateInputState();
@@ -28,7 +28,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new SceneListImpl), fade(new Flo
 
 clMnSystem01Battle::~clMnSystem01Battle() {
     fn_801F4D3C(list.p);
-    fn_80202BCC();
+    clMnLabelManager_Free();
 }
 
 extern "C" clMnSystem01Battle *fn_8020B994(void) {

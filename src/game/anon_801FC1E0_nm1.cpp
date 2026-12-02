@@ -11,9 +11,9 @@ extern const int lbl_806DA860;
 void *GetInputManager();
 CardInput *InputMgr_GetPlayer(void *, int);
 CardMode *fn_801DAEC0();
-void fn_80203EA0();
+void MsgPopup_Close();
 void fn_8020A7CC(FlowFaderI *, int, int, int);
-int fn_80203E30();
+int MsgPopup_GetCurrent();
 }
 extern "C" {
 extern unsigned char lbl_806D19C0;
@@ -25,13 +25,13 @@ extern int lbl_806D19C4;
 extern const int lbl_806D19C8[2];
 extern PlayerData g_playerData;
 extern int g_currentSceneState;
-void fn_80203F5C(int);
+void MsgPopup_Open(int);
 void card_save_trigger(int);
 unsigned char CardSave_Tick();
 int Sci2Card_GetPrintErrorCode();
 int fn_801FDA78(int);
 int fn_801FDCA8(int);
-void fn_80203E4C();
+void MsgPopup_Finish();
 void fn_802078B4();
 int CardRW_GetSubState();
 void card_eject_init();
@@ -150,11 +150,11 @@ void clMnCardT02::Eject() {
     CardInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
     switch (this->subState) {
     case 0:
-        if (fn_80203E30() == -1) {
+        if (MsgPopup_GetCurrent() == -1) {
             this->subState = 1;
             fn_8020A7CC(this->fader.p, 0, lbl_806D19C8[0], (short)lbl_806D19C8[0]);
-            if (lbl_806D19C0 == 1) fn_80203F5C(20);
-            else fn_80203F5C(1);
+            if (lbl_806D19C0 == 1) MsgPopup_Open(20);
+            else MsgPopup_Open(1);
             card_eject_init();
             fn_801D7610(&g_playerData, 1);
         }
@@ -167,7 +167,7 @@ void clMnCardT02::Eject() {
                 this->subState = 2;
                 break;
             case 6: case 7:
-                fn_80203E4C();
+                MsgPopup_Finish();
                 fn_802078B4();
                 this->state = -1;
                 break;
@@ -177,12 +177,12 @@ void clMnCardT02::Eject() {
     case 2:
         this->fader.p->Step();
         if (input->Pressed(lbl_806DA860) || this->fader.p->b >= this->fader.p->a) {
-            fn_80203EA0();
+            MsgPopup_Close();
             this->subState = 3;
         }
         break;
     case 3:
-        if (fn_80203E30() == -1) this->subState = 7;
+        if (MsgPopup_GetCurrent() == -1) this->subState = 7;
         break;
     case 7:
         this->state = 10;
@@ -195,9 +195,9 @@ void clMnCardT02::Save() {
     CardInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
     switch (this->subState) {
     case 4:
-        if (fn_80203E30() == -1) {
+        if (MsgPopup_GetCurrent() == -1) {
             card_save_trigger(1);
-            fn_80203F5C(8);
+            MsgPopup_Open(8);
             this->subState = 5;
             lbl_806D19C0 = 1;
             lbl_806D19C4 = 0;
@@ -211,7 +211,7 @@ void clMnCardT02::Save() {
                 fn_8020A7CC(this->fader.p, 0, lbl_806D19C8[0], (short)lbl_806D19C8[0]);
                 break;
             case 6: case 7:
-                fn_80203E4C();
+                MsgPopup_Finish();
                 fn_802078B4();
                 this->state = -1;
                 break;
@@ -219,12 +219,12 @@ void clMnCardT02::Save() {
         } else {
             if (lbl_806D19C4 == 0) {
                 if (CardRW_GetSubState() == 1) {
-                    fn_80203F5C(1);
+                    MsgPopup_Open(1);
                     lbl_806D19C4 = 1;
                 }
             } else if (lbl_806D19C4 == 1) {
                 if (CardRW_GetSubState() == 2) {
-                    fn_80203E4C();
+                    MsgPopup_Finish();
                     lbl_806D19C4 = 2;
                 }
             }
@@ -233,12 +233,12 @@ void clMnCardT02::Save() {
     case 6:
         this->fader.p->Step();
         if (input->Pressed(lbl_806DA860) || this->fader.p->b >= this->fader.p->a) {
-            fn_80203EA0();
+            MsgPopup_Close();
             this->subState = 7;
         }
         break;
     case 7:
-        if (fn_80203E30() == -1) {
+        if (MsgPopup_GetCurrent() == -1) {
             this->state = 10;
             this->subState = 8;
         }
@@ -263,18 +263,18 @@ void clMnCardT02::Update() {
         if (this->arg2C == 1) {
             if (!g_playerData.b1A0) {
                 this->slot = 3;
-                fn_80203F5C(6);
+                MsgPopup_Open(6);
             } else {
                 this->slot = 4;
-                fn_80203F5C(27);
+                MsgPopup_Open(27);
             }
         } else {
             if (!g_playerData.b1A0) {
                 this->slot = 3;
-                fn_80203F5C(7);
+                MsgPopup_Open(7);
             } else {
                 this->slot = 4;
-                fn_80203F5C(26);
+                MsgPopup_Open(26);
             }
         }
         CreditMgr_SetActiveSlot(this->slot);
@@ -287,12 +287,12 @@ void clMnCardT02::Update() {
         this->fader.p->Step();
         if (this->fader.p->b >= this->fader.p->a || input->Pressed(lbl_806DA860)) {
             if (Sci2Card_GetReceiptTestFlag()) {
-                fn_80203F5C(10);
+                MsgPopup_Open(10);
                 fn_8020A7CC(this->fader.p, 0, lbl_806D19C8[0], (short)lbl_806D19C8[0]);
                 this->waitTimer = 180;
                 this->state = 2;
             } else {
-                fn_80203EA0();
+                MsgPopup_Close();
                 this->state = 3;
             }
         }
@@ -303,7 +303,7 @@ void clMnCardT02::Update() {
         this->fader.p->Step();
         if (this->waitTimer != 0) --this->waitTimer;
         else if (this->fader.p->b >= this->fader.p->a || input->Pressed(lbl_806DA860)) {
-            fn_80203EA0();
+            MsgPopup_Close();
             PlayerData_ResetForFlow();
             fn_801FE3BC();
             fn_801FE404();
@@ -313,7 +313,7 @@ void clMnCardT02::Update() {
         }
         break;
     case 3:
-        if (fn_80203E30() == -1) {
+        if (MsgPopup_GetCurrent() == -1) {
             if (g_currentSceneState < 44) {
                 if (this->slot == 3) fn_80207AD8(10, 1);
                 else fn_80207AD8(12, 1);
