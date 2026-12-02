@@ -8,6 +8,7 @@
  * keyed elsewhere here; see docs/notes/rtti_classes.md ("clFlowBtPlease")
  * for the weak tables the original emitted after clPlayerPlate's table.
  */
+#include "game/types/PcbSlot.h"
 #include "game/RankingSpriteOwner_private.h"
 #include "game/types/clFlowProcess.h"
 #include "game/types/pcb_link.h"
@@ -684,23 +685,21 @@ clFlowBtPlease::clFlowBtPlease() {
         players[i] = 0;
         unsigned char *slot = PcbSlot_GetByIndex(i);
         if ((int)((slot[0] >> 4) & 7) == g_localPcbRole) {
-            int character = (slot[4] >> 4) & 15;
+            int character = ((PcbSlot *)slot)->character;
             const char *name = RankingCharacterName(character);
             if ((slot[3] >> 7) & 1) name = (const char *)(slot + 0x16);
             int number = *(unsigned short *)(slot + 0x22);
             void *titleSource = RankingTitleSource();
-            const char *title = get_title_name(titleSource, slot[0x26], slot[0x27], (slot[4] >> 4) & 15, slot[0x28]);
+            const char *title = get_title_name(titleSource, slot[0x26], slot[0x27], ((PcbSlot *)slot)->character, slot[0x28]);
             if (!IsCardValid()) title = lbl_806D9FEC;
-            /* fakematch (regalloc): forming the screen-byte address as an integer keeps
-             * IRO from hoisting both nibble reads. The backend shares one byte load. */
             nsFlowBtPlease::clPlayerPlate *plate = new nsFlowBtPlease::clPlayerPlate(
                 15, (float)((count & 1) == 0 ? -146 : 768), (float)((count & 1) == 0 ? 174 : 466),
                 (float)(count / 2 == 0 ? 206 : 346), count,
-                *reinterpret_cast<unsigned char *>(reinterpret_cast<size_t>(slot) + 4) & 15,
-                (slot[4] >> 4) & 15, ((unsigned int)((slot[6] >> 1) & 3) >= 2 ? 1 : 0) != 0,
-                ((unsigned char)reinterpret_cast<const char *>(slot)[6] >> 6) & 3,
+                ((PcbSlot *)slot)->screen,
+                ((PcbSlot *)slot)->character, ((unsigned int)((PcbSlot *)slot)->variant >= 2 ? 1 : 0) != 0,
+                ((PcbSlot *)slot)->plateArg8,
                 name, number, title,
-                !fn_802315F8(i) ? -1 : ((*(unsigned short *)(slot + 6) >> 5) & 15),
+                !fn_802315F8(i) ? -1 : ((PcbSlot *)slot)->label,
                 world, lights);
             players[i] = plate;
             RankingAdd(&list, plate);

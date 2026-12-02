@@ -4193,3 +4193,23 @@ What decided it (36 combinations swept, same score under GC 1.3 to 2.7):
 - **Source not const.** With `static const` the first word load runs ahead of the index load (the copy is scheduled as a constant load).
 
 **Sign to look for:** a struct copy written as word temporaries through a union; a function that needs `opt_propagation off` only to keep hand-made temporaries apart. Try the plain struct assignment first, then un-name the locals around it one at a time.
+
+## 133. Byte reads that needed integer-address casts to stop IRO sharing them: the bytes are bit-fields (clFlowBtPlease ranking_display, PcbSlot, one fakematch removed)
+
+The ranking screen passes six pieces of a PCB slot header to the player plate constructor. Target: `lbz 4` twice (low nibble and high nibble read separately), `lhz 6` for a 4-bit value that straddles bytes 6 and 7, `lbz 6` for two 2-bit values. Written as `slot[4] & 15`, `(slot[4] >> 4) & 15`, `(slot[6] >> 6) & 3` the byte loads are shared and hoisted (94.8%); the landed form built one address as an integer and read byte 6 through a `const char *` cast.
+
+**Natural form.** The header is a struct of bit-fields, and MWCC reads each bit-field with the width of its declared type:
+
+```c
+unsigned char character : 4;  unsigned char screen : 4;        /* byte 4 */
+unsigned char pad_005;
+unsigned char plateArg8 : 2;  unsigned char pad_006 : 3;       /* byte 6, lbz */
+unsigned char variant : 2;
+unsigned short label : 4;     unsigned short pad_007 : 5;      /* bytes 6..7, lhz */
+```
+
+`unsigned char` and `unsigned short` fields share the 16-bit unit at offset 6 (the `sizeof` stays 8 for the first eight bytes). With `((PcbSlot *)slot)->screen` etc. every read comes out as in the target with no cast tricks: 100%.
+
+**Sign to look for:** the same byte loaded twice for two masks; a 16-bit load at an even offset next to byte loads of the same offset; `(x >> n) & m` of raw bytes that needs `volatile`, integer-address or signedness casts to keep the loads apart. Other users of the PCB slot header (`PCB_HDR_SCENE`, `(slot[0] >> 4) & 7`, `(slot[3] >> 7) & 1`) are candidates for the same treatment.
+
+**Bookkeeping.** Using two more distinct types in the unit moved every `@N` by two; `extab_renumber.py --write` again put extab names on two data keys (`@811`, `@812`), fixed by hand from `objdump -t`.
