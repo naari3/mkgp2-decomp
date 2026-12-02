@@ -9480,7 +9480,7 @@ extern "C"{
 
 extern const float lbl_806D2D44;
 void Game_Shutdown(void);
-void UI_PageDispatcher_p33(void *self, int mode);
+int UI_PageDispatcher(TestPage *, int);
 static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 {
 int i;
@@ -9529,7 +9529,7 @@ return 0;
 }
 self->next = self->pageCursor + 1;
 self->cursor = 0;
-UI_PageDispatcher_p33(self, 0);
+UI_PageDispatcher(self, 0);
 }
 }
 if (mode == 2) {
@@ -9556,7 +9556,7 @@ return 1;
 #pragma cplusplus on
 #include "game/types/clJobRunner.h"
 extern "C"{
-extern void UI_PageDispatcher_p34(void *self, int mode);
+int UI_PageDispatcher(TestPage *, int);
 extern void DisplayContext_Flush(void *ctx);
 extern void OperationClock_Commit(void);
 extern void Sprite_Destroy(void *sprite, int flag);
@@ -9633,7 +9633,7 @@ extern InputState *g_pInputState;
  * The compiler emits its base list and table after the unit's jump tables;
  * tools/data_order.json moves them in front, as in the target (FAKEMATCH). */
 void clTestMode::Draw() {
-UI_PageDispatcher_p34(this, 2);
+UI_PageDispatcher((TestPage *)this, 2);
 DisplayContext_Flush(this->displayCtx);
 }
 int clTestMode::Update() {
@@ -9644,7 +9644,7 @@ if (t >= 0x258) {
 OperationClock_Commit();
 this->clockTimer = 0;
 }
-UI_PageDispatcher_p34(this, 1);
+UI_PageDispatcher((TestPage *)this, 1);
 this->blinkTimer = this->blinkTimer + 1;
 if (this->blinkTimer > 0x32) {
 this->blinkTimer = 0;
@@ -9703,7 +9703,7 @@ PreloadResource(0x55C);
 this->pageState = 1;
 this->pageId = pageId_;
 this->openedByExtra = 1;
-UI_PageDispatcher_p34(this, 0);
+UI_PageDispatcher((TestPage *)this, 0);
 Backup_PublishShadowCopy_Inline();
 if (g_pInputState) {
 g_pInputState->vShutdown(1);

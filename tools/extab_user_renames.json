@@ -13381,8 +13381,6 @@
     "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__ct__6SpriteFiiff": "fn_801A08B8",
     "lbl_8030E598_p27": "lbl_8030E598",
-    "UI_PageDispatcher_p33": "UI_PageDispatcher",
-    "UI_PageDispatcher_p34": "UI_PageDispatcher",
     "__ct__10Sprite_p34Fiiff": "fn_801A08B8",
     "__ct__18DisplayContext_p34Fv": "DisplayContext_Init",
     "__ct__14LampTester_p25Fi": "fn_801DAB7C"
