@@ -276,6 +276,19 @@ strings). Tried without result, so start elsewhere or with a new idea:
   class names in .rodata; an int index folds the + 1). Item_OrbitAnchorKart
   `gainOfs`: every plain form (direct, gain/radius locals, a float array from
   0xC4, `*=`) is 2 words off, the two `fmuls` operands swapped.
+  regalloc_patterns 135 (cast on the array address) does not move
+  NameEntry::Draw: `name.c` is a member, and every cast of it
+  (`(const unsigned short *)name.c`, via `const void *`, a `NameBuf` view)
+  still folds the + 1 into the displacement.
+  Pragma sweep (lane 3, 2026-12-02, 8fbd9e9ef): each compiler-setting pragma
+  of the game units (not `auto_inline`, not PCBCheckProcess) was commented
+  out alone and the unit compiled with its own compiler and with GC/2.6,
+  2.7, 2.0 and 1.3.2. 22 changed no byte in main.dol and were deleted (15
+  units: inline_max_size/inline_depth, fp_contract, optimize_for_size, two
+  opt_propagation, a ppc_unroll_instructions_limit). Every other one changes
+  .text under all five compilers, so each needs a source-level cause. The
+  auto_ONKARTHIT_block inline_max_size/always_inline pair keeps .text but
+  changes main.dol (data or order).
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
