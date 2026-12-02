@@ -18,7 +18,7 @@ static inline void KartPreview_SetAnim(KartPreviewParts *self, int anim)
     self->animNext = anim;
 }
 
-int fn_8012B924(KartPreviewParts *self)
+int KartPreview_AnimDropShell(KartPreviewParts *self)
 {
     int base = self->animBase;
     int cur;
@@ -45,7 +45,7 @@ int fn_8012B924(KartPreviewParts *self)
     return 1;
 }
 
-int fn_8012B9AC(KartPreviewParts *self)
+int KartPreview_AnimThrowShell(KartPreviewParts *self)
 {
     int base = self->animBase;
     int cur;
@@ -72,7 +72,7 @@ int fn_8012B9AC(KartPreviewParts *self)
     return 1;
 }
 
-int fn_8012BA38(KartPreviewParts *self)
+int KartPreview_AnimHoldShell(KartPreviewParts *self)
 {
     if (self->animNext != 0) {
         return 0;
@@ -90,7 +90,7 @@ int fn_8012BA38(KartPreviewParts *self)
     return 1;
 }
 
-int fn_8012BAC4(KartPreviewParts *self)
+int KartPreview_AnimShellHit(KartPreviewParts *self)
 {
     if (self->animNext != 0) {
         return 0;
@@ -109,7 +109,7 @@ int fn_8012BAC4(KartPreviewParts *self)
     return 1;
 }
 
-int fn_8012BB58(KartPreviewParts *self)
+int KartPreview_AnimJump(KartPreviewParts *self)
 {
     if (self->animNext != 0) {
         return 0;
@@ -154,7 +154,7 @@ int fn_8012BB58(KartPreviewParts *self)
     return 1;
 }
 
-int fn_8012BD2C(KartPreviewParts *self)
+int KartPreview_AnimFireballHit(KartPreviewParts *self)
 {
     KartPreview_SetAnim(self, 0x14);
     self->f10C = lbl_806CF01C;

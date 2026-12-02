@@ -130,12 +130,12 @@ extern void Vec3_Subtract(struct CoinVec *, struct CoinVec *, struct CoinVec *);
 extern void VfxSlotMgr_Update(struct CoinVec *, struct CoinVec *);
 extern void __assert(const char *, int, const char *);
 extern void fn_8012A71C(void *, float);
-extern void fn_8012B924(void *);
-extern unsigned char fn_8012B9AC(void *);
-extern unsigned char fn_8012BA38(void *);
-extern void fn_8012BAC4(void *);
-extern void fn_8012BB58(void *);
-extern void fn_8012BD2C(void *);
+extern void KartPreview_AnimDropShell(void *);
+extern unsigned char KartPreview_AnimThrowShell(void *);
+extern unsigned char KartPreview_AnimHoldShell(void *);
+extern void KartPreview_AnimShellHit(void *);
+extern void KartPreview_AnimJump(void *);
+extern void KartPreview_AnimFireballHit(void *);
 extern void fn_8012BDA4(void *);
 extern void SetRumbleOutput(int, int);
 extern void fn_8016B32C(void *);
@@ -1391,7 +1391,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 break;
             case 2:
-                if (fn_8012BA38(self->m48)) {
+                if (KartPreview_AnimHoldShell(self->m48)) {
                     CoinShell_Arm((CoinShell *)self->shellSet, s_laneTargets + self->update.laneTarget * 3);
                     self->update.shellWait = self->update.course->shellWait;
                     SetRumbleOutput(0, 1);
@@ -1402,7 +1402,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (!busy) {
                     if (CoinShell_IsReady(shell.active)
                         && Input_IsItemButtonPressed(pad->Buttons(0xE3FF))
-                        && fn_8012B9AC(self->m48)) {
+                        && KartPreview_AnimThrowShell(self->m48)) {
                         SetRumbleOutput(0, 0);
                         SetRumbleOutput(1, 0);
                         SetRumbleMode(0, 4, 0x1E);
@@ -1432,7 +1432,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         self->koopa->reqState = 3;
                     }
                     SoundObj_PlaySE(self->audio, 0xB);
-                    fn_8012BAC4(self->m48);
+                    KartPreview_AnimShellHit(self->m48);
                     if (DebrisBurst_CountActive(self->m70) < 4) {
                         DebugPrintf(s_hitNo, hit);
                         shell.particleKind = CoinHitIsNear(hit);
@@ -1448,7 +1448,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 self->update.jumpT = 0.0f;
                 TornadoEffect_SetFlagC0(self->effects);
                 SoundObj_PlaySE_Direct(self->audio, 0x56);
-                fn_8012BB58(self->m48);
+                KartPreview_AnimJump(self->m48);
                 busy = 1;
             }
             if (!busy) {
@@ -1470,7 +1470,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         CoinShell_UpdateAim((CoinShell *)self->shellSet, s_laneTargets + self->update.laneTarget * 3);
                         TornadoEffect_SetFlagC0(self->effects);
                         SoundObj_PlaySE_Direct(self->audio, 0x56);
-                        fn_8012BB58(self->m48);
+                        KartPreview_AnimJump(self->m48);
                     }
                 }
             }
@@ -1525,7 +1525,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     ss->t = 0.0f;
                     fn_80173500(ss->effect);
                 }
-                fn_8012B924(self->m48);
+                KartPreview_AnimDropShell(self->m48);
             }
             ss = (CoinShell *)self->shellSet;
             if (CoinShell_IsFlying(ss)) {
@@ -1534,7 +1534,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             ItemEffectBus_ApplyItemEventSet(self->driver->itemBus, 0x5F, 1);
             TornadoEffect_ApplyItemVisual_Secondary(self->effects, 0x5F, 1);
             SoundObj_PlaySE(self->audio, 0xC);
-            fn_8012BD2C(self->m48);
+            KartPreview_AnimFireballHit(self->m48);
             self->update.hitT = 0.0f;
         }
         if (self->update.hitT >= 0.0f) {
