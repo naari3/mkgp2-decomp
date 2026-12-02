@@ -2166,7 +2166,7 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 
 - **TU bounds.** .data 804EC370..804EC418 (bases, coin table, Update's jump
   table, popup table, manager bases + table), .sdata 806D0250..806D0288
-  (lbl_806D0250 = the popup queue state, then the records clYTaskInterface,
+  (g_popupState = the popup queue state, then the records clYTaskInterface,
   clMnTaskInterface, clMnPopup, clMnPopupCoin, the template, clMnTaskManager),
   .rodata 803C0390..803C257C (message tables, then the names and the two
   clMnPopupManager::free/load debug strings). The RTTI records repeat at

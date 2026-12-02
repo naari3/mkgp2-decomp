@@ -335,7 +335,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   GetInput(), SINGLETON_INSTANCE on the panel do not do it),
   clMnPopupManager_Update (clMnPopup, split right before `if (st->pending != -1)`;
   st via SINGLETON_INSTANCE, moving st above the TaskFind check, a
-  ServicePending(t, &lbl_806D0250) inline do not), clCrsDisp::UpdateMarkers
+  ServicePending(t, &g_popupState) inline do not), clCrsDisp::UpdateMarkers
   (anon_80218F40, split in WorldToMap between `rot = mi->rot` and
   `ang = K * rot`; `rot * K` leaves only the fmuls operand order, a
   null-checked mi read adds code). ItemWnd::ShowItem's opt_lifetimes half
@@ -467,7 +467,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   on, &command.available (RecvByte's count) is kept in r31 across the
   receive loop (`addi r31,r1,12; mr r4,r31`); pointer/reference params and
   a for(;;)/break loop do not stop it. clMnPopupManager_Update (clMnPopup): the target
-  materialises &lbl_806D0250 in r6 (`li r6,0; lwz r4,4(r6)`), which only
+  materialises &g_popupState in r6 (`li r6,0; lwz r4,4(r6)`), which only
   the unpropagated `st` gives. AI_SystemDtor (ThinkBoxCreate _p15): only
   the -1/0 constant registers swap in ResetRecord; an `empty` local, index
   loops and declaration forms do not move them. TripleBladeRing_SetWorldYaw:
@@ -723,7 +723,7 @@ Tried without result this round:
 - PCBCheck_ProcessLinks dead `base = 0`: no pragma with or without the
   dead store, `base` initialised at its declaration, indexing the global
   directly: all differ.
-- Scene_8015B70C integer table address: `&table[lbl_806D1594]`, through an
+- Scene_8015B70C integer table address: `&table[g_adjCourse]`, through an
   `index` local, `table + idx`, through a `models` pointer: all differ (the
   table is defined in the unit already).
 - Lane 3's non-const pointer finding (6e6bb5254) tried on the 2.x units of

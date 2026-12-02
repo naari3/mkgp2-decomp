@@ -27,11 +27,11 @@ void HSD_StateInvalidate(int);
 
 extern "C" {
 void *GetInputManager(); ViewerInput *InputMgr_GetPlayer(void *, int);
-extern int lbl_806D1594, lbl_806D1598, lbl_806D159C, lbl_806D15A0;
-extern float lbl_806D15A4, lbl_806D15A8;
+extern int g_adjCourse, g_adjAxis, g_adjCourseRepeat, g_adjValueRepeat;
+extern float g_adjModelX, g_adjModelZ;
 extern ViewerScene3D *g_adjViewerScene;
 extern ViewerNormal3D *g_adjViewerModel;
-extern ViewerVec lbl_80677CD8;
+extern ViewerVec g_adjEyePos;
 void clCSSceneCourceAdj_LoadViewer(unsigned int, float);
 void Draw2D_TextF0(int, float, float, const char *, ...);
 void Draw2D_SpriteScaledRotAlpha(void *, float, float, float, float, float, float, int, unsigned int);
@@ -73,7 +73,7 @@ static const char lbl_8036801C[] = "KP_castle_ground_A.dat";
 static const char lbl_80368034[] = "KP_castle_ground_B.dat";
 static const char lbl_8036804C[] = "RB_road_short_a.dat";
 static const char lbl_80368060[] = "RB_road_long_a.dat";
-extern "C" const ModelEntry Scene_8015BE44_rodata_80368074[14] = {
+extern "C" const ModelEntry g_adjCourseModels[14] = {
     {lbl_80367F68, 10000.0f, 57, 1.0f, -25.0f, -2.0f, 0.032f, 0.034f, 0.0f},
     {lbl_80367F80, 13000.0f, 56, 0.75f, -33.0f, 25.0f, 0.025f, 0.025f, 0.0f},
     {lbl_80367F98, 7000.0f, 59, 0.8f, -15.0f, 3.0f, 0.033f, 0.033f, 0.0f},
@@ -98,12 +98,12 @@ struct clCSSceneCourceAdj : clSceneInterface {
     virtual void Draw();
     clCSSceneCourceAdj() {
         SpriteHandle_ResetAll();
-        lbl_806D1594 = 0;
-        lbl_806D1598 = 0;
-        lbl_806D159C = 0;
-        lbl_806D15A0 = 0;
-        clCSSceneCourceAdj_LoadViewer((unsigned int)Scene_8015BE44_rodata_80368074[0].res, Scene_8015BE44_rodata_80368074[0].scale);
-        lbl_806D15A8 = lbl_806D15A4 = 0.0f;
+        g_adjCourse = 0;
+        g_adjAxis = 0;
+        g_adjCourseRepeat = 0;
+        g_adjValueRepeat = 0;
+        clCSSceneCourceAdj_LoadViewer((unsigned int)g_adjCourseModels[0].res, g_adjCourseModels[0].scale);
+        g_adjModelZ = g_adjModelX = 0.0f;
     }
 };
 extern "C" clCSSceneCourceAdj *clCSSceneCourceAdj_Create() { return new clCSSceneCourceAdj; }
@@ -135,16 +135,16 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(unsigned int resId, float scale) {
         g_adjViewerModel = new ViewerNormal3D(resId, 0);
 
         if (!g_adjViewerScene || !g_adjViewerModel) return;
-        lbl_80677CD8.x = lbl_806D85EC;
-        lbl_80677CD8.y = scale;
-        lbl_80677CD8.z = lbl_806D85EC;
+        g_adjEyePos.x = lbl_806D85EC;
+        g_adjEyePos.y = scale;
+        g_adjEyePos.z = lbl_806D85EC;
         void *camera = g_adjViewerScene->camera;
         if (camera) {
             ViewerVec interest;
             interest.x = lbl_806D85EC;
             interest.y = lbl_806D85EC;
             interest.z = lbl_806D85EC;
-            HSD_CObjSetEyePosition(camera, &lbl_80677CD8);
+            HSD_CObjSetEyePosition(camera, &g_adjEyePos);
             HSD_CObjSetInterest(camera, &interest);
             HSD_CObjSetRoll(camera, lbl_806D8648);
             Scene_8015BCC4_bss_806D1590 = HSD_CObjGetFov(camera);
@@ -162,65 +162,65 @@ clCSSceneCourceAdj::~clCSSceneCourceAdj() {
 static inline float ViewerMul(float a, float b) { return a * b; }
 void clCSSceneCourceAdj::Update() {
     if (InputMgr_GetPlayer(GetInputManager(),0)->right() > lbl_806D85E8) {
-        if (lbl_806D159C < 0) lbl_806D159C = 0;
-        else if (++lbl_806D159C > 20) lbl_806D159C = 18;
+        if (g_adjCourseRepeat < 0) g_adjCourseRepeat = 0;
+        else if (++g_adjCourseRepeat > 20) g_adjCourseRepeat = 18;
     } else if (InputMgr_GetPlayer(GetInputManager(),0)->left() > lbl_806D85E8) {
-        if (lbl_806D159C > 0) lbl_806D159C = 0;
-        else if (--lbl_806D159C < -20) lbl_806D159C = -18;
-    } else lbl_806D159C = 0;
-    int selected = lbl_806D1594;
-    if (lbl_806D159C == 1) { if (++selected >= 14) selected = 0; }
-    if (lbl_806D159C == -1) { if (--selected < 0) selected = 13; }
-    if (lbl_806D1594 != selected) {
-        lbl_806D1594 = selected;
-        const ModelEntry *models = Scene_8015BE44_rodata_80368074;
+        if (g_adjCourseRepeat > 0) g_adjCourseRepeat = 0;
+        else if (--g_adjCourseRepeat < -20) g_adjCourseRepeat = -18;
+    } else g_adjCourseRepeat = 0;
+    int selected = g_adjCourse;
+    if (g_adjCourseRepeat == 1) { if (++selected >= 14) selected = 0; }
+    if (g_adjCourseRepeat == -1) { if (--selected < 0) selected = 13; }
+    if (g_adjCourse != selected) {
+        g_adjCourse = selected;
+        const ModelEntry *models = g_adjCourseModels;
         clCSSceneCourceAdj_LoadViewer((unsigned int)models[selected].res, models[selected].scale);
-        lbl_806D15A4 = lbl_806D85EC;
-        lbl_806D15A8 = lbl_806D85EC;
+        g_adjModelX = lbl_806D85EC;
+        g_adjModelZ = lbl_806D85EC;
         return;
     }
     if (InputMgr_GetPlayer(GetInputManager(),0)->pressed(0x400)) {
-        if (++lbl_806D1598 >= 3) lbl_806D1598 = 0;
+        if (++g_adjAxis >= 3) g_adjAxis = 0;
     } else {
         float axis = InputMgr_GetPlayer(GetInputManager(),0)->axis();
         if (axis > lbl_806D85F0) {
-            if (lbl_806D15A0 < 0) lbl_806D15A0 = 0;
-            else if (++lbl_806D15A0 > 20) lbl_806D15A0 = 18;
+            if (g_adjValueRepeat < 0) g_adjValueRepeat = 0;
+            else if (++g_adjValueRepeat > 20) g_adjValueRepeat = 18;
         } else if (axis < lbl_806D85F4) {
-            if (lbl_806D15A0 > 0) lbl_806D15A0 = 0;
-            else if (--lbl_806D15A0 < -20) lbl_806D15A0 = -18;
-        } else lbl_806D15A0 = 0;
+            if (g_adjValueRepeat > 0) g_adjValueRepeat = 0;
+            else if (--g_adjValueRepeat < -20) g_adjValueRepeat = -18;
+        } else g_adjValueRepeat = 0;
     }
     float step = lbl_806D85EC;
-    if (lbl_806D15A0 == 1 || lbl_806D15A0 == 20) { const float *steps = viewerSteps; step = steps[lbl_806D1598]; }
-    if (lbl_806D15A0 == -1 || lbl_806D15A0 == -20) { const float *steps = viewerSteps; step = -steps[lbl_806D1598]; }
+    if (g_adjValueRepeat == 1 || g_adjValueRepeat == 20) { const float *steps = viewerSteps; step = steps[g_adjAxis]; }
+    if (g_adjValueRepeat == -1 || g_adjValueRepeat == -20) { const float *steps = viewerSteps; step = -steps[g_adjAxis]; }
     if (InputMgr_GetPlayer(GetInputManager(),0)->held(0x2000)) step = ViewerMul(step, lbl_806D85F8);
     if (lbl_806D85EC != step) {
-        switch (lbl_806D1598) {
-        case 0: lbl_806D15A4 += step; break;
-        case 1: lbl_806D15A8 += step; break;
-        case 2: lbl_80677CD8.y += step; break;
+        switch (g_adjAxis) {
+        case 0: g_adjModelX += step; break;
+        case 1: g_adjModelZ += step; break;
+        case 2: g_adjEyePos.y += step; break;
         }
     }
-    Draw2D_TextF0(1, lbl_806D85FC, lbl_806D8604 * (lbl_806D1598 + 1) + lbl_806D8600, lbl_806D8608);
-    Draw2D_TextF0(1, lbl_806D85FC, lbl_806D8600, "COURCE %03d", lbl_806D1594);
+    Draw2D_TextF0(1, lbl_806D85FC, lbl_806D8604 * (g_adjAxis + 1) + lbl_806D8600, lbl_806D8608);
+    Draw2D_TextF0(1, lbl_806D85FC, lbl_806D8600, "COURCE %03d", g_adjCourse);
     Draw2D_TextF0(1, lbl_806D860C, lbl_806D8610, lbl_806D8614);
     Draw2D_TextF0(1, lbl_806D860C, lbl_806D8618, lbl_806D861C);
     Draw2D_TextF0(1, lbl_806D860C, lbl_806D8620, lbl_806D8624);
     if (!g_adjViewerScene || !g_adjViewerModel) return;
     {
-        Object_SetJObjPositionX(g_adjViewerModel, lbl_806D15A4);
-        Object_SetJObjField40(g_adjViewerModel, lbl_806D15A8);
-        /* fakematch (hand): natural code is `entry = &Scene_8015BE44_rodata_80368074[lbl_806D1594]`.
+        Object_SetJObjPositionX(g_adjViewerModel, g_adjModelX);
+        Object_SetJObjField40(g_adjViewerModel, g_adjModelZ);
+        /* fakematch (hand): natural code is `entry = &g_adjCourseModels[g_adjCourse]`.
            The target keeps the scaled index in the entry register and adds the
            table base to it, so the offset has to be a named value first. */
-        int off = lbl_806D1594 * 36;
-        off += (int)Scene_8015BE44_rodata_80368074;
+        int off = g_adjCourse * 36;
+        off += (int)g_adjCourseModels;
         const ModelEntry *entry = (const ModelEntry *)off;
         float size = lbl_806D8628 * entry->iconScale;
         Draw2D_SpriteScaledRotAlpha(0, lbl_806D862C, lbl_806D8630, size, size, lbl_806D8634 * -entry->iconY, lbl_806D8638, entry->icon, 0);
         void *camera = g_adjViewerScene->camera;
-        if (camera) HSD_CObjSetEyePosition(camera, &lbl_80677CD8);
+        if (camera) HSD_CObjSetEyePosition(camera, &g_adjEyePos);
     }
 }
 

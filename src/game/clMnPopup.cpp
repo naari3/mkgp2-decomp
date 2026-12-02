@@ -117,13 +117,13 @@ public:
 };
 
 extern "C" {
-extern clMnTaskManager *lbl_806D19E0;
-extern int lbl_806D19E4;
-extern clMnTaskManager *lbl_806D19E8;
-extern int lbl_806D19EC;
+extern clMnTaskManager *g_labelTasks;
+extern int g_labelLayer;
+extern clMnTaskManager *g_popupTasks;
+extern int g_popupLayer;
 }
 
-MsgPopupState lbl_806D0250 = { -1, -1 };
+MsgPopupState g_popupState = { -1, -1 };
 
 /* ---- anon_80202BCC: a second task list's free/load ---- */
 
@@ -1283,10 +1283,10 @@ static inline void LayoutPopupTexts(clMnPopup *popup, float s, int &line) {
 /* ---- popup service ---- */
 
 static inline int CloseMsgPopup() {
-    if (lbl_806D19E8 == 0) {
+    if (g_popupTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
+    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
         if (p->state < 4) {
@@ -1301,10 +1301,10 @@ static inline int CloseMsgPopup() {
 }
 
 static inline int CloseMsgPopupQueued() {
-    if (lbl_806D19E8 == 0) {
+    if (g_popupTasks == 0) {
         return 0;
     }
-    FlowTask *f = MnTaskManager_Find((FlowSceneList *)lbl_806D19E8, 0);
+    FlowTask *f = MnTaskManager_Find((FlowSceneList *)g_popupTasks, 0);
     clMnTaskInterface *t = (clMnTaskInterface *)f;
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
@@ -1320,11 +1320,11 @@ static inline int CloseMsgPopupQueued() {
 }
 
 static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
-    if (lbl_806D19E8 == 0) {
+    if (g_popupTasks == 0) {
         return 0;
     }
     open = 0;
-    if (lbl_806D0250.cur == -1) {
+    if (g_popupState.cur == -1) {
         open = 1;
     } else {
         if (st->pending != -1) {
@@ -1333,15 +1333,15 @@ static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
         st->pending = msg;
     }
     if (open) {
-        lbl_806D0250.cur = msg;
+        g_popupState.cur = msg;
         if (msg == 0x1C) {
-            int layer = lbl_806D19EC;
-            TaskInsert(lbl_806D19E8, new clMnPopupCoin(msg, layer, 0), 0);
+            int layer = g_popupLayer;
+            TaskInsert(g_popupTasks, new clMnPopupCoin(msg, layer, 0), 0);
         } else {
-            int layer = lbl_806D19EC;
-            TaskInsert(lbl_806D19E8, new clMnPopup(msg, layer, 0), 0);
+            int layer = g_popupLayer;
+            TaskInsert(g_popupTasks, new clMnPopup(msg, layer, 0), 0);
         }
-        FlowTask *f = MnTaskManager_Find((FlowSceneList *)lbl_806D19E8, 0);
+        FlowTask *f = MnTaskManager_Find((FlowSceneList *)g_popupTasks, 0);
         clMnTaskInterface *t = (clMnTaskInterface *)f;
         if (t) {
             clMnPopup *p = dynamic_cast<clMnPopup *>(t);
@@ -1444,50 +1444,50 @@ void clMnTaskManager::Sort() {
 /* clMnPopupManager::load() */
 extern "C" void clMnPopupManager_Load(int layer) {
     DebugPrintf("clMnPopupManager::load()\n");
-    if (lbl_806D19E8 == 0) {
-        lbl_806D19E8 = new clMnTaskManager;
+    if (g_popupTasks == 0) {
+        g_popupTasks = new clMnTaskManager;
     }
-    lbl_806D19EC = layer;
+    g_popupLayer = layer;
     PreloadResource(0x72F);
     PreloadResource(0x731);
 }
 
 /* clMnPopupManager::free() */
 extern "C" void clMnPopupManager_Free(void) {
-    lbl_806D0250.cur = -1;
-    lbl_806D0250.pending = -1;
-    if (lbl_806D19E8) {
-        delete lbl_806D19E8;
-        lbl_806D19E8 = 0;
+    g_popupState.cur = -1;
+    g_popupState.pending = -1;
+    if (g_popupTasks) {
+        delete g_popupTasks;
+        g_popupTasks = 0;
     }
-    lbl_806D19EC = 0;
+    g_popupLayer = 0;
     ReleaseResource(0x72F);
     ReleaseResource(0x731);
     DebugPrintf("clMnPopupManager::free()\n");
 }
 
 extern "C" int MsgPopup_Open(int msg) {
-    if (lbl_806D19E8 == 0) {
+    if (g_popupTasks == 0) {
         return 0;
     }
     bool open = 0;
-    if (lbl_806D0250.cur == -1) {
+    if (g_popupState.cur == -1) {
         open = 1;
-    } else if (lbl_806D0250.pending == -1) {
-        lbl_806D0250.pending = msg;
+    } else if (g_popupState.pending == -1) {
+        g_popupState.pending = msg;
     } else {
         return 0;
     }
     if (open) {
-        lbl_806D0250.cur = msg;
+        g_popupState.cur = msg;
         if (msg == 0x1C) {
-            int layer = lbl_806D19EC;
-            TaskInsert(lbl_806D19E8, new clMnPopupCoin(msg, layer, 0), 0);
+            int layer = g_popupLayer;
+            TaskInsert(g_popupTasks, new clMnPopupCoin(msg, layer, 0), 0);
         } else {
-            int layer = lbl_806D19EC;
-            TaskInsert(lbl_806D19E8, new clMnPopup(msg, layer, 0), 0);
+            int layer = g_popupLayer;
+            TaskInsert(g_popupTasks, new clMnPopup(msg, layer, 0), 0);
         }
-        clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
+        clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
         if (t) {
             clMnPopup *p = dynamic_cast<clMnPopup *>(t);
             p->x = lbl_806DAAE8;
@@ -1503,10 +1503,10 @@ extern "C" int MsgPopup_Close(void) {
 }
 
 extern "C" int MsgPopup_Finish(void) {
-    if (lbl_806D19E8 == 0) {
+    if (g_popupTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
+    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
     if (t) {
         t->finishState = 1;
         return 1;
@@ -1518,12 +1518,12 @@ extern "C" int MsgPopup_Finish(void) {
  * `li -1; blr` exit apart (it used to be a volatile read; the old unit used
  * `#pragma peephole off`, which -inline deferred does not honour per
  * function). `(int)` and a pointer local do not. natural: if (!list)
- * return -1; return lbl_806D0250.cur; */
+ * return -1; return g_popupState.cur; */
 extern "C" int MsgPopup_GetCurrent(void) {
-    if (lbl_806D19E8 == 0) {
+    if (g_popupTasks == 0) {
         return -1;
     }
-    return *(int *)&lbl_806D0250.cur;
+    return *(int *)&g_popupState.cur;
 }
 
 /* fakematch (permuter): keeping the pending queue pointer and the open flag
@@ -1536,12 +1536,12 @@ extern "C" int MsgPopup_GetCurrent(void) {
 #pragma push
 #pragma opt_propagation off
 extern "C" void clMnPopupManager_Update(void) {
-    clMnTaskInterface *t = TaskFind(lbl_806D19E8, 0);
+    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
     if (t == 0) {
-        lbl_806D0250.cur = -1;
+        g_popupState.cur = -1;
     }
     bool open;
-    MsgPopupState *st = &lbl_806D0250;
+    MsgPopupState *st = &g_popupState;
     if (st->pending != -1) {
         if (t) {
             CloseMsgPopupQueued();
@@ -1551,15 +1551,15 @@ extern "C" void clMnPopupManager_Update(void) {
             OpenMsgPopupQueued(req, st, open);
         }
     }
-    if (lbl_806D19E8) {
-        lbl_806D19E8->Update();
+    if (g_popupTasks) {
+        g_popupTasks->Update();
     }
 }
 #pragma pop
 
 extern "C" void clMnPopupManager_Draw(void) {
-    if (lbl_806D19E8) {
-        lbl_806D19E8->Draw();
+    if (g_popupTasks) {
+        g_popupTasks->Draw();
     }
 }
 
@@ -1789,21 +1789,21 @@ extern "C" const char *YesNo_GetTextAlt(int msg, int line) {
 }
 
 extern "C" void clMnLabelManager_Load(int layer) {
-    if (lbl_806D19E0 == 0) {
-        lbl_806D19E0 = new clMnTaskManager;
+    if (g_labelTasks == 0) {
+        g_labelTasks = new clMnTaskManager;
     }
-    lbl_806D19E4 = layer;
+    g_labelLayer = layer;
     PreloadResource(0x867);
     PreloadResource(0x868);
     PreloadResource(0x8A9);
 }
 
 extern "C" void clMnLabelManager_Free(void) {
-    if (lbl_806D19E0) {
-        delete lbl_806D19E0;
-        lbl_806D19E0 = 0;
+    if (g_labelTasks) {
+        delete g_labelTasks;
+        g_labelTasks = 0;
     }
-    lbl_806D19E4 = 0;
+    g_labelLayer = 0;
     ReleaseResource(0x867);
     ReleaseResource(0x868);
     ReleaseResource(0x8A9);
