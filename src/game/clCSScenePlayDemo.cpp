@@ -286,10 +286,10 @@ extern "C" int DemoRace_Tick(LoaderTick163 *s) {
     Jyugemu_ReverseFlag_Tick(s->reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(s->banner);
     CourseEnvironment_UpdateAndCullZones_Timed(s->environment);
-    CObj_LoadProjMatrix(s->scene, &Scene_80163EF4_bss_80677CE8);
-    CObj_ApplyScissor(s->scene, &Scene_80163EF4_bss_80677CF4);
+    CObj_LoadProjMatrix(s->scene, &g_playDemoProjMtx);
+    CObj_ApplyScissor(s->scene, &g_playDemoScissor);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(Scene_80163EF4_bss_80677CE8, Scene_80163EF4_bss_80677CF4);
+    VfxSlotMgr_Update(g_playDemoProjMtx, g_playDemoScissor);
     if (g_rendererGateFlag == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
         float zero = 0.0f;
         float raceTime = g_raceTimeRemaining;

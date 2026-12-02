@@ -369,7 +369,7 @@ extern unsigned int lbl_806D7E84;
 extern unsigned int lbl_806D7E88;
 extern unsigned int lbl_806D7E94;
 extern unsigned int lbl_806D7E98;
-extern unsigned int clCSSceneAccolade_data_8048F0FC[];
+extern unsigned int g_accoladeWinnerText[];
 int Item_GetDescriptorFieldC(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
@@ -1407,9 +1407,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     if (name[0] != 0) {
         TexMgr_Init(&tm);
         if (!isJapanese()) {
-            TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)clCSSceneAccolade_data_8048F0FC)[2], name, ((const char **)clCSSceneAccolade_data_8048F0FC)[3]);
+            TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)g_accoladeWinnerText)[2], name, ((const char **)g_accoladeWinnerText)[3]);
         } else {
-            TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)clCSSceneAccolade_data_8048F0FC)[0], name, ((const char **)clCSSceneAccolade_data_8048F0FC)[1]);
+            TexMgr_SetTexture(&tm, (const char *)lbl_806D7E8C, ((const char **)g_accoladeWinnerText)[0], name, ((const char **)g_accoladeWinnerText)[1]);
         }
         tm.visible = 1;
         TexMgr_SetPos(&tm, FK(lbl_806D7E94), FK(lbl_806D7E98));

@@ -4226,7 +4226,7 @@ CardRWStepFn run;
 const char *name;
 };
 extern "C"{
-extern int CardRW_TestTopMenu_Page_bss_806D1108;
+extern int g_printFontSent;
 extern const float lbl_806D2D44;
 extern const char CardRW_TestTopMenu_Page_rodata_80310118[], CardRW_TestTopMenu_Page_rodata_80310A0C[];
 
@@ -4246,7 +4246,7 @@ self->tick = 0;
 self->error = 1;
 if (arg == -1) self->cursor = 9;
 else self->cursor = arg;
-if (CardRW_TestTopMenu_Page_bss_806D1108 == 0) CardPrintJob_KickFontTransfer();
+if (g_printFontSent == 0) CardPrintJob_KickFontTransfer();
 }
 if (phase == 1) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -4254,7 +4254,7 @@ if (self->error != 1) {
 if (input->Pressed(0x1000)) self->next = 0;
 return 1;
 }
-if (CardRW_TestTopMenu_Page_bss_806D1108 == 0) {
+if (g_printFontSent == 0) {
 if (!CardPrintJob_TickFontTransfer()) return 1;
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->error != 1) self->state = -2;
@@ -4263,7 +4263,7 @@ if (!Sci2Card_BeginSpace()) self->state = -1;
 else self->state = 0;
 }
 if (self->error != 101) {
-CardRW_TestTopMenu_Page_bss_806D1108 = 1;
+g_printFontSent = 1;
 self->error = 1;
 }
 return 1;
@@ -4315,7 +4315,7 @@ CardRW_ErrorDisplay(self, 1, 1, 0);
 self->blink = blink;
 if (self->blink <= 30)
 DrawText(self->text, 84, 264, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80310118);
-} else if (CardRW_TestTopMenu_Page_bss_806D1108 == 0) {
+} else if (g_printFontSent == 0) {
 if (self->blink <= 30)
 DrawText(self->text, 154, 216, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80310A0C);
 } else {
@@ -4599,7 +4599,7 @@ extern const char *const lbl_806D2D08;
 extern const char *const lbl_806D2D0C;
 extern const char lbl_806D2D64[3];
 extern const char lbl_806D2D68[5];
-extern void *CardCreate_Page_bss_806D1100;
+extern void *g_testModeSprite;
 void *Alloc(unsigned long size);
 void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);
@@ -4845,8 +4845,8 @@ if (g_cameraTestImage != 0) {
 FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
 (float)((CameraAdjust *)self->data)->adjustY , (float)((CameraAdjust *)self->data)->adjustX );
 SprSlot_ClearAll();
-Sprite_AdvanceAnim(CardCreate_Page_bss_806D1100, 0.0165f);
-SpriteAnim_Draw(CardCreate_Page_bss_806D1100);
+Sprite_AdvanceAnim(g_testModeSprite, 0.0165f);
+SpriteAnim_Draw(g_testModeSprite);
 SpriteHandle_DrawAllLayersThunk1();
 SpriteHandlePool_GC();
 }
@@ -8079,7 +8079,7 @@ extern void StrPcb_ResetCommands_NeutralDefault(void *self);
 extern void SpriteSystem_Begin(void);
 
 extern char g_backupData[0x2A];
-extern void *CardCreate_Page_bss_806D1100;
+extern void *g_testModeSprite;
 extern unsigned char lbl_806D117D;
 extern float lbl_806D2E24;
 extern float lbl_806D2E9C;
@@ -8151,8 +8151,8 @@ return -2;
 }
 clTestMode::~clTestMode() {
 void *ctx;
-Sprite_Destroy(CardCreate_Page_bss_806D1100, 1);
-CardCreate_Page_bss_806D1100 = 0;
+Sprite_Destroy(g_testModeSprite, 1);
+g_testModeSprite = 0;
 SpriteSystem_End(0);
 SpriteSystem_EnsureInit();
 OperationClock_Commit();
@@ -8212,7 +8212,7 @@ StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
 SpriteSystem_EnsureInit();
 SpriteSystem_Begin();
 spr = new Sprite(0x1AE, lbl_806D2E24, lbl_806D2E9C, 1);
-CardCreate_Page_bss_806D1100 = spr;
+g_testModeSprite = spr;
 }
 
 

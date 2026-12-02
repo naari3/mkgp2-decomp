@@ -280,9 +280,9 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    fn_80154304_L_801544C8:
 -    lwz r3, 0x18(r29)
 -    bl SetCourseScene3D
--    lis r3, clCSSceneAttract_data_8048F1A8@ha
+-    lis r3, g_opDemoJointNames@ha
 -    mr r27, r29
--    addi r28, r3, clCSSceneAttract_data_8048F1A8@l
+-    addi r28, r3, g_opDemoJointNames@l
 -    mr r26, r29
 -    li r30, 0x0
 -    fn_80154304_L_801544E4:
@@ -1153,7 +1153,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 +    }
 +    SetCourseScene3D(self->cam);
 +    for (i = 0; i < 6; i++) {
-+        self->jobjs[i] = ResolveJointByName(self->obj20, (char *)clCSSceneAttract_data_8048F1A8[i]);
++        self->jobjs[i] = ResolveJointByName(self->obj20, (char *)g_opDemoJointNames[i]);
 +        jobj = self->jobjs[i];
 +        if (jobj != 0) {
 +            JObjSetupMatrix(jobj);

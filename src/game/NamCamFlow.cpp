@@ -446,9 +446,9 @@ void clEzNamCam2::Update() {
     NamCam_DrawPrompt(self);
     if (self->state >= 0 && self->state <= 2) {
         capture = self->capture;
-        if (!NamCamFlow_bss_806D1964) { NamCamFlow_bss_806D1960 = 0; NamCamFlow_bss_806D1964 = 1; }
-        if (NamCamFlow_bss_806D1960 > 0) --NamCamFlow_bss_806D1960;
-        if (NamCamFlow_bss_806D1960 <= 0) {
+        if (!g_namCamLoadDelayInit) { g_namCamLoadDelay = 0; g_namCamLoadDelayInit = 1; }
+        if (g_namCamLoadDelay > 0) --g_namCamLoadDelay;
+        if (g_namCamLoadDelay <= 0) {
             void *handle;
             unsigned char descriptor[12];
             if (NamCam_GetImageHandle(&handle, 0) == 1) {
@@ -470,7 +470,7 @@ void clEzNamCam2::Update() {
                 }
                 capture->ready = 1;
             }
-            NamCamFlow_bss_806D1960 = 0;
+            g_namCamLoadDelay = 0;
         }
     }
     self->list->Update();

@@ -894,7 +894,7 @@ struct TextPanelIds {
 #include "src/game/clCSSceneAttract_rodata.inc"
 
 /* .sdata 0x806CF828: the two joints clCSPartsExplain hides. */
-extern "C" const char *clCSSceneAttract_data_806CF828[2] = {
+extern "C" const char *g_dkDemoJointNames[2] = {
     lbl_80364BA8, sdata_806CF750_rodata_80364BC4,
 };
 
@@ -910,15 +910,15 @@ extern const char lbl_806D8058[];
 
 #pragma push
 #pragma force_active on
-static const char *clCSSceneAttract_data_8048F178[12] = {
+static const char *g_attractSpriteFiles[12] = {
     lbl_803643DC, lbl_803643F0, lbl_80364404, lbl_80364418, lbl_8036442C, lbl_80364440, lbl_80364454, lbl_80364468, lbl_8036447C, lbl_80364490, lbl_803644A8, lbl_803644BC,
 };
 
-static const char *clCSSceneAttract_data_8048F1A8[6] = {
+static const char *g_opDemoJointNames[6] = {
     lbl_80364B28, lbl_80364B3C, lbl_80364B50, lbl_80364B64, lbl_80364B78, lbl_80364B90,
 };
 
-static RaceScriptEntry lbl_8048F1C0[51] = {
+static RaceScriptEntry g_attractScriptJp[51] = {
     {1, 0, 2, 0, 0},
     {4, 0, 8, 0, 0},
     {4, 0x78, 0, 0, 0},
@@ -972,7 +972,7 @@ static RaceScriptEntry lbl_8048F1C0[51] = {
     {0x14, 0x78, 0, 0x17, 0},
 };
 
-static RaceScriptEntry lbl_8048F5BC[51] = {
+static RaceScriptEntry g_attractScriptExport[51] = {
     {1, 0, 2, 0, 0},
     {4, 0, 8, 0x18, 0},
     {4, 0x78, 0, 0x18, 0},
@@ -1026,7 +1026,7 @@ static RaceScriptEntry lbl_8048F5BC[51] = {
     {0x14, 0x78, 0, 0x2F, 0},
 };
 
-static RaceScriptEntry lbl_8048F9B8[46] = {
+static RaceScriptEntry g_attractScriptNoCard[46] = {
     {1, 0, 2, 0, 0},
     {4, 0, 8, 0x18, 0},
     {4, 0x78, 0, 0x18, 0},
@@ -1337,7 +1337,7 @@ static inline void *SprCache_Get(SprList *cache, unsigned int key) {
         SprCacheVal v;
         v.key = key;
         v.ref = 1;
-        v.res = new SprRes((char *)clCSSceneAttract_data_8048F178[key]);
+        v.res = new SprRes((char *)g_attractSpriteFiles[key]);
         SprCache_Insert(cache, &v);
         return v.res;
     }
@@ -2373,7 +2373,7 @@ static inline void SprScene_Sweep(clCSPartsSales *self, SprNodeBase *&e) {
 static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     int i;
     for (i = 0; i < 6; i++) {
-        self->jobjs[i] = ResolveJointByName(self->obj20, ((char **)clCSSceneAttract_data_8048F1A8)[i]);
+        self->jobjs[i] = ResolveJointByName(self->obj20, ((char **)g_opDemoJointNames)[i]);
         if (self->jobjs[i] != 0) {
             PSMTXCopy(JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
             if (self->hidden[i]) {
@@ -2761,7 +2761,7 @@ inline void clCSPartsExplain::Update() {
 
     for (i = 0; i < 2; i++) {
         ItemEffectBus_SnapshotAndFullReset(((KartDriver *)this->objs[i]->robj)->itemBus);
-        this->jobjs[i] = ResolveJointByName(this->obj20, (char *)clCSSceneAttract_data_806CF828[i]);
+        this->jobjs[i] = ResolveJointByName(this->obj20, (char *)g_dkDemoJointNames[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
             JObjSetupMatrix(jobj);
@@ -3827,19 +3827,19 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     switch (Backup_GetRegion()) {
     case 1:
         if (IsCardValid() == 1) {
-            script = lbl_8048F5BC;
+            script = g_attractScriptExport;
             scriptCount = 0x33;
         } else {
-            script = lbl_8048F9B8;
+            script = g_attractScriptNoCard;
             scriptCount = 0x2E;
         }
         break;
     case 2:
-        script = lbl_8048F9B8;
+        script = g_attractScriptNoCard;
         scriptCount = 0x2E;
         break;
     default:
-        script = lbl_8048F1C0;
+        script = g_attractScriptJp;
         scriptCount = 0x33;
         break;
     }
