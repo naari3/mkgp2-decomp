@@ -4,7 +4,8 @@
 typedef struct Item {
     unsigned char pad0[8];
     int id;
-    unsigned char padc[8];
+    unsigned char padc[4];
+    int variant;
     unsigned char sprite[0x14];
     unsigned char visible;
     unsigned char pad29[3];
@@ -34,7 +35,8 @@ typedef struct State {
     float height;
     float lift;
     float gravity;
-    unsigned char pad20[0x34 - 0x20];
+    float wobble;  /* swing phase, MukadeItem */
+    unsigned char pad24[0x34 - 0x24];
     Vec3 delta;
     unsigned char pad40[0x98 - 0x40];
     void *owner;

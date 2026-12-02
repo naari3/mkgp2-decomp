@@ -31,7 +31,7 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 
 extern unsigned char lbl_805DF3D0[];
 
-#define KART_FLAGS(k) (*(unsigned long long *)(*(unsigned char **)((unsigned char *)(k) + 0x304) + 0x10))
+#define KART_FLAGS(k) (((KartDriver *)(k))->itemBus->mask)
 
 static inline unsigned char Kart_IsFlag200(void *kart)
 {

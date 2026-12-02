@@ -7,20 +7,8 @@ C_REGION_BEGIN
 
 /* --- shared types for the native C members --- */
 #include "game/types/size_t.h"
-typedef struct RRVec3 {
-    float x, y, z;
-} RRVec3;
-
-/* PathFollower context (0x2C bytes, see RivalRun_PathFollowerInit.c) */
-typedef struct RRPathFollower {
-    unsigned char needsSearch; /* 0x00 */
-    int lane;                  /* 0x04 (row of RivalRun_rodata_8035C1E4) */
-    int route;                 /* 0x08 (0/1, toggled by warp zones) */
-    int seg;                   /* 0x0C */
-    RRVec3 target;             /* 0x10 */
-    RRVec3 dir;                /* 0x1C */
-    float endDist;             /* 0x28 */
-} RRPathFollower;
+#include "game/types/RRPathFollower.h"
+#include "game/types/KartDriver.h"
 
 /* rival driver block (built by RivalRun_RivalInit) */
 typedef struct RRRivalAI {
@@ -939,8 +927,8 @@ int clCGameRB::Update()
     ItemObjectManager_Update();
     VfxSlotMgr_Update(*(RRVec3 *)RivalRun_Update_bss_80677CA0, *(RRVec3 *)RivalRun_Update_bss_80677CAC);
     if (IsRaceStarted() && self->finished == 0 && *(float *)&g_raceTimeRemaining >= 0.0f) {
-        mine = *(int *)((char *)CarObject_GetRenderObj(self->car) + 0x240);
-        rival = *(int *)((char *)CarObject_GetRenderObj(self->rival->car) + 0x240);
+        mine = ((KartDriver *)CarObject_GetRenderObj(self->car))->lap;
+        rival = ((KartDriver *)CarObject_GetRenderObj(self->rival->car))->lap;
         if (mine <= 0) {
             self->finished = 1;
             self->won = 1;
@@ -1115,7 +1103,7 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
         CarObject_ApplyInput(self->car, steer, accel, lbl_806D738C, IsRaceStarted());
     }
     CarObject_FrameUpdate(self->car, 0);
-    ItemEffectBus_OrMask(*(void **)((char *)CarObject_GetRenderObj(self->car) + 0x304), 0x0080000000000000ULL);
+    ItemEffectBus_OrMask(((KartDriver *)CarObject_GetRenderObj(self->car))->itemBus, 0x0080000000000000ULL);
     self->pos.x = mtx[3];
     self->pos.y = mtx[7];
     self->pos.z = mtx[11];
@@ -2103,7 +2091,7 @@ RIRival::RIRival(RIPathManager *p, int startSlot, void *course) {
         car = new RIRivalCar(&pos, RIGetCC(), -1);
     }
     CarObject_SetPosition(car, &pos);
-    ItemEffectBus_OrMask(*(void **)((char *)CarObject_GetRenderObj(car) + 0x304), 0x0080000000000000ULL);
+    ItemEffectBus_OrMask(((KartDriver *)CarObject_GetRenderObj(car))->itemBus, 0x0080000000000000ULL);
     pathSlot = -1;
     pathSlot = PathManager_RegisterCarObject(
         path, &pos.x, &pos.y, &pos.z, car, CarObject_GetRenderObj(car), -1);

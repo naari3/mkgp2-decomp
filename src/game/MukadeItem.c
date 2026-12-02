@@ -112,12 +112,12 @@ void MukadeItem_Tick_HeldAndHoming_3839(Item *item, State *state)
             state->height = 0.0f;
             state->lift = 11.0f;
             state->gravity = 0.0f;
-            *(float *)((char *)state + 0x20) = 0.0f;
+            state->wobble = 0.0f;
             item->step++;
         case 1:
             item->rotation.y = BuildOrientationFromYaw(0.34906578063964844f + item->rotation.y);
-            *(float *)((char *)state + 0x20) = BuildOrientationFromYaw(0.5235986709594727f + *(float *)((char *)state + 0x20));
-            item->rotation.x = 0.26179933547973633f * (float)sin(*(float *)((char *)state + 0x20));
+            state->wobble = BuildOrientationFromYaw(0.5235986709594727f + state->wobble);
+            item->rotation.x = 0.26179933547973633f * (float)sin(state->wobble);
             if (state->timer == 0) item->step++;
             break;
         case 2:
@@ -244,7 +244,7 @@ void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
     Vec3 wall;
     switch (item->subphase) {
     case 0:
-        if (*(int *)((char *)item + 0x10) != 0) {
+        if (item->variant != 0) {
             float speed = g_ccClass == 0 ? lbl_806D5EB0 : lbl_806D5EB4;
             Vec3 probe = item->pos;
             Item_BendVelocityByGroundProbe(&item->velocity, &probe, item->rotation.y,
