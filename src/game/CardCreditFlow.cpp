@@ -206,7 +206,7 @@ void clMnCardRenew::Update() {
         if(this->choice) {
             if((unsigned char)(this->choice->state==6)==1 && done==1) done=1; else done=0;
         }
-        if(done==1) { this->field0C=1; this->state=-1; }
+        if(done==1) { this->finishState=1; this->state=-1; }
         break;
     }
     }

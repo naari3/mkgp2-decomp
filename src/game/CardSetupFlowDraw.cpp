@@ -406,7 +406,7 @@ void clRsCardT1::Update() {
         }
         break;
     case 14:
-        if (this->kart.p->busy == 0) { this->field0C = 1; this->phase = -1; }
+        if (this->kart.p->busy == 0) { this->finishState = 1; this->phase = -1; }
         break;
     case -1: DrawError(); break;
     }

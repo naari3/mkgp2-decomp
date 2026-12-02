@@ -4,7 +4,7 @@
 
 struct clYTaskInterface {
     virtual ~clYTaskInterface();
-    int id, field08, field0C;
+    int id, wait, finishState;
 };
 struct clMnTaskInterface : clYTaskInterface {
     clMnTaskInterface(int);

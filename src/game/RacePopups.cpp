@@ -30,9 +30,9 @@ struct clYTaskInterface {
     virtual void Update() = 0;
     virtual void Draw() = 0;
     int id;
-    int field08;
+    int wait;
     int done;
-    clYTaskInterface(int id_) : id(id_), field08(0), done(0) {}
+    clYTaskInterface(int id_) : id(id_), wait(0), done(0) {}
 };
 
 struct clCTaskInterface : clYTaskInterface {

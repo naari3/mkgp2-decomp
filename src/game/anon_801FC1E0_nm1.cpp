@@ -368,7 +368,7 @@ void clMnCardT02::Update() {
         break;
     case 11:
         if (list.p->entries.count <= 0 && !fn_80207880()) {
-            this->field0C = 1;
+            this->finishState = 1;
             this->state = -1;
         }
         break;

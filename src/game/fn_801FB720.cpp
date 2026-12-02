@@ -274,7 +274,7 @@ void clMnCardT01::Update() {
         fn_8023CFC8(self->prompt.p); fn_80232284(ItemMsg_Get(), lbl_806DA800);
         if (self->detail->state == 6) self->state = 8;
         break;
-    case 8: self->field0C = 1; self->state = -1; break;
+    case 8: self->finishState = 1; self->state = -1; break;
     }
     if (self->state >= 1 && self->state < 6) {
         fn_801F8A34(fn_801F8E58(), self->texts, 4);

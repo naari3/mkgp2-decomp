@@ -90,14 +90,14 @@ template <class T> bool clYTaskManager<T>::Add(T *task, int delay) {
         }
         ++it;
     }
-    task->field08 = delay;
+    task->wait = delay;
     tasks.insert(it, task);
     return true;
 }
 
 template <class T> void clYTaskManager<T>::KillAll() {
     for (typename std::list<T *>::iterator it = tasks.begin(); it != tasks.end(); ++it) {
-        (*it)->field0C = 1;
+        (*it)->finishState = 1;
     }
     while (Count() > 0) {
         Update();
@@ -140,7 +140,7 @@ void clTimeupTime::Update() {
     seq2.p->Update();
     seq3.p->Update();
     if (seq1.p->Done()) {
-        field0C = 1;
+        finishState = 1;
     }
 }
 
@@ -168,7 +168,7 @@ void clTimeupDisp::Finish() {
 
 void clTimeupDisp::Update() {
     if (list.p->Count() <= 0) {
-        field0C = 1;
+        finishState = 1;
     }
     list.p->Update();
 }

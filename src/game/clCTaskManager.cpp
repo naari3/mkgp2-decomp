@@ -27,7 +27,7 @@ void clCTaskManager::Draw() {
         if ((*it)->CanDraw()) {
             (*it)->Draw();
         }
-        if ((*it)->field0C >= 2) {
+        if ((*it)->finishState >= 2) {
             (*it)->Finish();
             it = tasks.erase(it);
         } else {

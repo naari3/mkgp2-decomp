@@ -106,7 +106,7 @@ void clRaceCountNum::Update() {
             alpha.p->Set(0xFF, 0, 15);
             scale.p->Set(lbl_806DAE74, lbl_806DAE78, 15);
         } else {
-            field0C = 1;
+            finishState = 1;
         }
     }
 }

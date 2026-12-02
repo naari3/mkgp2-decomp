@@ -203,7 +203,7 @@ void clCpopFail1::Update() {
     seq2.p->Update();
     seq3.p->Update();
     if (seq1.p->Done()) {
-        field0C = 1;
+        finishState = 1;
     }
 }
 
@@ -230,7 +230,7 @@ extern "C" void fn_8021819C(void) {
 
 void clCpopFail::Update() {
     if (list.p->entries.count <= 0) {
-        field0C = 1;
+        finishState = 1;
     }
     list.p->Update();
     list.p->Draw();
@@ -382,7 +382,7 @@ void clCpopSuccess::Hold() {
             scale[3].Set(lbl_806DAEE4, lbl_806DAEE8, 10);
             scale[4].Set(lbl_806DAEEC, lbl_806DAEF0, 10);
         } else {
-            field0C = 1;
+            finishState = 1;
         }
     }
 }

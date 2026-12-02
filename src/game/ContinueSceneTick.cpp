@@ -70,7 +70,7 @@ void clRsContinueTask::Update() {
     case 8:
         if (this->list.p->entries.count <= 0) {
             if ((unsigned char)(this->detail->state == 6) == 1) {
-                this->field0C = 1;
+                this->finishState = 1;
                 this->state = -1;
             }
         }
