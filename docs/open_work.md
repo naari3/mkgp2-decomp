@@ -1025,11 +1025,11 @@ Tried without result this round:
     header definitions alone.
   - NamCamFlow (12-02): beyond the first four holder destructors (generated
     before everything, .text after fn_801F43F8), ScaleHolder's comes after
-    fn_801F32BC and ListHolder's and fn_801F4C7C after fn_801F3BD8: pending
+    fn_801F32BC and ListHolder's and fn_801F4C7C after __ct__11clEzNamCam2Fii: pending
     inlines flushed after their users, so the holder dtors were inline.
     Checked: `inline` on the six holder dtors (in the .cpp) gives exactly
     those two places, but the first four then follow the clEzNamCam2 ctor
-    (fn_801F3BD8) instead of leading, and for .text they would have to be
+    (__ct__11clEzNamCam2Fii) instead of leading, and for .text they would have to be
     in one header. The target .text also puts ~clMnTaskManager (4BA0) and
     ~clYTaskManager (4C7C) with KillAll/Find/Add after the holders, and
     Finish (4E78) last.

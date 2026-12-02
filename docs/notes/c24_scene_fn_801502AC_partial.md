@@ -19,7 +19,7 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
 @@ -1086,7 +1086,7 @@
  void fn_8014FEFC(TextPanelB *self);
  void fn_80150004(TextPanel *self);
- asm void fn_801500F4(void);
+ asm void __ct__14clCSPartsRogo2Fii(void);
 -asm void fn_801502AC(void);
 +void fn_801502AC(RaceScene *self, int part);
  unsigned char fn_80150924(unsigned char *o);
@@ -69,7 +69,7 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
 @@ -1236,9 +1261,6 @@
  
  __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801500F4 = {
-     (void *)&fn_801500F4, 0x000001B8, (void *)&extab_fn_801500F4
+     (void *)&__ct__14clCSPartsRogo2Fii, 0x000001B8, (void *)&extab_fn_801500F4
 -};
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_801502AC = {
 -    (void *)&fn_801502AC, 0x00000370, (void *)&extab_fn_801502AC

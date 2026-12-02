@@ -102,7 +102,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
-| fn_801F3BD8 | 99.84 | 4 | multi | body | load | f1->f2 f2->f1 r4->r31 r31->r4 | game/NamCamFlow.cpp |
+| __ct__11clEzNamCam2Fii | 99.84 | 4 | multi | body | load | f1->f2 f2->f1 r4->r31 r31->r4 | game/NamCamFlow.cpp |
 | TransitionEffect_RenderPass | 99.77 | 80 | multi | switch | load | f0->f6 f5->f0 f6->f5 r27->r29 r29->r28 | game/TransitionEffect.cpp [ours] |
 | fn_80243074 | 99.28 | 32 | multi | body | param | f6->f7 f7->f6 f26->f31 f30->f26 f31->f27 r28->r29 r29->r28 | game/fn_80243074.cpp |
 | fn_80299D58 | 99.01 | 70 | multi | body | float_const | f27->f31 f31->f27 r10->r9 r24->r26 r26->r24 | thp/THPDec.c |
@@ -222,7 +222,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801BC2EC | 99.79 | 4 | chain | body | const | r0->r3 | game/fn_801BAA88.cpp |
 | AnimState_Init | 98.87 | 27 | chain | body | const | r5->r0 | game/AnimState_Step.c [claimed] |
 | clFlowCourse_Update | 99.78 | 22 | multi | body | load | r0->r27 r3->r5 r4->r3 r5->r4 r7->r6 r27->r0 | game/clFlowCourse_Update.cpp [claimed] |
-| fn_802353EC | 99.31 | 22 | multi | loop | const | r0->r4 r4->r0 r19->r25 r25->r19 | game/FlowCardCheck_nm1.cpp |
+| __ct__17clFlowCCCharaItemFi | 99.31 | 22 | multi | loop | const | r0->r4 r4->r0 r19->r25 r25->r19 | game/FlowCardCheck_nm1.cpp |
 | fn_80222968 | 98.79 | 15 remat | multi | body | global | f2->f0 f3->f2 f4->f3 r3->r0 | game/anon_8021F088_nm_80221C94_nm1_nm1.cpp |
 | PtrVec_InsertFill | 98.43 | 46 | multi | body | address_calc | r0->r3 r4->r5 r5->r4 | game/SpecialFaceMesh_Raycast.cpp |
 | fn_8019FA30 | 97.44 | 62 remat | multi | loop | &local | r0->r24 r3->r4 r4->r3 r5->r6 r10->r11 r11->r5 r12->r10 r15->r31 r16->r15 r17->r16 r18->r17 r19->r22 r22->r19 r26->r9 r27->r26 r28->r27 r29->r28 r31->r29 | game/sprite/fn_8019FA30.c |
@@ -302,8 +302,8 @@ A shared cause (compiler version, pragma, a common inline) is likely; fix one, r
 |---|---|---|
 | game/Menu801F0CC0.cpp | 8 | fn_801F1EE0, fn_801F2400, fn_801F1AC8, fn_801F19C8, fn_801F21C8, fn_801F20A0, fn_801F140C, fn_801F1244 |
 | game/fn_801BAA88.cpp | 5 | fn_801C0568, fn_801BC2EC, fn_801BE170, fn_801BF644, fn_801C1964 |
-| game/NamCamFlow.cpp | 4 | fn_801F3BD8, fn_801F43F8, fn_801F2BC8, fn_801F32BC |
-| game/FlowCardCheck_nm1.cpp | 4 | fn_80234F70, fn_802353EC, fn_80236CDC, fn_80233310 |
+| game/NamCamFlow.cpp | 4 | __ct__11clEzNamCam2Fii, fn_801F43F8, fn_801F2BC8, fn_801F32BC |
+| game/FlowCardCheck_nm1.cpp | 4 | fn_80234F70, __ct__17clFlowCCCharaItemFi, fn_80236CDC, fn_80233310 |
 | game/resultscene/resultscene.cpp | 3 | result_screen_update, fn_8015DEBC, fn_8015CD74 |
 | game/clFlowCourse.cpp | 3 | clFlowCourse_Dtor, fn_801D1684, clFlowCourse_Init |
 

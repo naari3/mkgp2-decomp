@@ -69,7 +69,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_80219538 (game/anon_80218F40_nm1_tail) | 99.85 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |
 | fn_8017DF00 (game/mapobject/fn_8017DF00) | 99.85 | saved/reg_only/load | create_after local | `lifetime-block-reuse`*, `decl-order`*, `inline-boundary` |
 | fn_801E96BC (game/fn_801E96BC) | 99.85 | saved/reg_only/global | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_801F3BD8 (game/NamCamFlow) | 99.84 | mixed/reg+other/load | no edit | `real-definition-type`, `rlwimi-colour-gc2x`*, `pragma-opt-off` |
+| __ct__11clEzNamCam2Fii (game/NamCamFlow) | 99.84 | mixed/reg+other/load | no edit | `real-definition-type`, `rlwimi-colour-gc2x`*, `pragma-opt-off` |
 | clFlowGpPlease_Init (game/GpPleaseInit) | 99.84 | r0/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | EffectVfx10_KartTrail_Tick (game/KartFxExhaustRay) | 99.82 | saved/reg+other/global | create_after temp | `lifetime-block-reuse`*, `ref-local-across-loop`*, `real-definition-type` |
 | TransitionEffect_DrawCarRouletteOverlay (game/TransitionEffect) | 99.82 | fpr/reg_only/float_const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
@@ -77,7 +77,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | NameCheck_CardName (game/NameCheck_CardName) | 99.81 | volatile/reg_only/other | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801E4AF4 (game/fn_801E4AF4) | 99.81 | saved/reg_only/other | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | clNormal3D_SetScale (game/Normal3DScale) | 99.80 | saved/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_802353EC (game/FlowCardCheck_nm2) | 99.80 | r0/reg_only/const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
+| __ct__17clFlowCCCharaItemFi (game/FlowCardCheck_nm2) | 99.80 | r0/reg_only/const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | fn_8023A148 (game/fn_8023A148) | 99.79 | r0/reg_only/other | create_after temp | `rlwimi-colour-gc2x`*, `lifetime-block-reuse`*, `inline-boundary` |
 | fn_801B9928 (game/fn_801B9928) | 99.77 | volatile/reg_only/address_calc | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | TransitionEffect_RenderPass (game/TransitionEffect) | 99.77 | mixed/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
@@ -226,7 +226,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_8020A6CC (game/anon_80209FA4_nm2) | 95.00 | fpr/reg+other/load | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
 | PCBComm_ComputeSyncState (game/PCBCommCompute) | 94.76 | saved+volatile/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | fn_801A0004 (game/sprite/fn_801A0004) | 94.68 | fpr/reg+other/other | - | `real-definition-type`, `expr-operand-order`, `pragma-opt-off` |
-| fn_80225C2C (game/anon_802253EC_nm1) | 94.65 | r0/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
+| __ct__19clCSSceneNextRaceBTFv (game/anon_802253EC_nm1) | 94.65 | r0/reg+other/const | - | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | JvsInput_PollAndUpdate (game/JvsInputPoll) | 94.56 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | KartMovement_RotateByYaw (game/kartmove/KartMovement_RotateByYaw) | 94.49 | mixed/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_80238D9C (game/ItemSelectUpdate) | 94.34 | mixed/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |

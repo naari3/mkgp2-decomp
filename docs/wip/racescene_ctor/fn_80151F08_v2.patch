@@ -52,8 +52,8 @@ index aaf185c..02555c1 100644
  void fn_80150BE4(VObj *p);
  void fn_80150C1C(RaceScene *self);
  void fn_80151234(RaceScene *self);
--asm void fn_80151F08(void);
-+extern "C" void fn_80151F08();
+-asm void __ct__15clCSPartsSales2FUci(void);
++extern "C" void __ct__15clCSPartsSales2FUci();
  void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
  void fn_80152930(VObj *p);
  Base *fn_80152968(Base *self, short flag);
@@ -70,7 +70,7 @@ index aaf185c..02555c1 100644
  
  
 -__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_80151F08 = {
--    (void *)&fn_80151F08, 0x000007BC, (void *)&extab_fn_80151F08
+-    (void *)&__ct__15clCSPartsSales2FUci, 0x000007BC, (void *)&extab_fn_80151F08
 -};
  
  
@@ -79,7 +79,7 @@ index aaf185c..02555c1 100644
  }
  #pragma use_lmw_stmw reset
  
--extern "C" asm void fn_80151F08(void) { /* 0x80151F08 size:0x7BC */
+-extern "C" asm void __ct__15clCSPartsSales2FUci(void) { /* 0x80151F08 size:0x7BC */
 -    nofralloc
 -    stwu r1, -0x40(r1)
 -    mflr r0

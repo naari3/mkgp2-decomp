@@ -20,7 +20,7 @@
 {"obj": "game/anon_80218F40_nm1_tail", "fn": "fn_80219538", "pct": 99.84772, "size": 788, "start": 10, "best": 2, "moves": ["id self->team", "hoist-front IsBattleCup()"], "secs": 32, "t": "2026-11-09T05:35:52Z"}
 {"obj": "game/mapobject/fn_8017DF00", "fn": "fn_8017DF00", "pct": 99.84694, "size": 1960, "start": 34, "best": 34, "moves": [], "secs": 28, "t": "2026-11-09T05:36:21Z"}
 {"obj": "game/fn_801E96BC", "fn": "fn_801E96BC", "pct": 99.84536, "size": 388, "start": 4, "best": 4, "moves": [], "secs": 2, "t": "2026-11-09T05:36:23Z"}
-{"obj": "game/NamCamFlow", "fn": "fn_801F3BD8", "pct": 99.841156, "size": 1108, "start": 4, "best": 4, "moves": [], "secs": 17, "t": "2026-11-09T05:36:41Z"}
+{"obj": "game/NamCamFlow", "fn": "__ct__11clEzNamCam2Fii", "pct": 99.841156, "size": 1108, "start": 4, "best": 4, "moves": [], "secs": 17, "t": "2026-11-09T05:36:41Z"}
 {"obj": "game/KartFxExhaustRay", "fn": "EffectVfx10_KartTrail_Tick", "pct": 99.82456, "size": 1140, "start": 20, "best": 20, "moves": [], "secs": 5, "t": "2026-11-09T05:36:47Z"}
 {"obj": "game/TransitionEffect", "fn": "TransitionEffect_DrawCarRouletteOverlay", "pct": 99.82222, "size": 900, "start": 14, "best": 14, "moves": [], "secs": 6, "t": "2026-11-09T05:36:53Z"}
 {"obj": "game/clsound/ClSound_InitSoundSystem", "fn": "ClSound_InitSoundSystem", "pct": 99.81367, "size": 1932, "start": 30, "best": 30, "moves": [], "secs": 11, "t": "2026-11-09T05:37:05Z"}
