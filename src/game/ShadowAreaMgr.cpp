@@ -13,12 +13,6 @@
 
 extern "C" void DebugPrintf(const char *, ...);
 
-/* fakematch (deferred codegen order): the natural code is the inline
- * `virtual ~teSingleton() {}` in the template; as a specialization it is an
- * ordinary function, which deferred mode emits last, where the original has
- * it (same as clDrawManager.cpp). */
-template <> teSingleton<clShadowManager>::~teSingleton() {}
-
 ShadowAreaEntry::ShadowAreaEntry() : valid(0)
 {
 }
@@ -90,16 +84,16 @@ extern "C" int ShadowAreaEntry_ComputeEdgeNormals(ShadowAreaEntry *self, ShadowA
 
 extern "C" int ShadowAreaMgr_GetOrCreate(void *archive)
 {
-    if (g_shadowAreaMgr == 0) {
-        g_shadowAreaMgr = new ShadowAreaMgr(archive);
+    if (teSingleton<clShadowManager>::ms_instance == 0) {
+        teSingleton<clShadowManager>::ms_instance = new ShadowAreaMgr(archive);
     }
     return 1;
 }
 
 extern "C" int ShadowAreaMgr_Destroy(void)
 {
-    delete g_shadowAreaMgr;
-    g_shadowAreaMgr = 0;
+    delete teSingleton<clShadowManager>::ms_instance;
+    teSingleton<clShadowManager>::ms_instance = 0;
     return 1;
 }
 
