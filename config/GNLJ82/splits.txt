@@ -7929,7 +7929,7 @@ game/PathFollower_Update.cpp:
 	extabindex  start:0x80028340 end:0x8002834C
 	.text       start:0x801DBAA8 end:0x801DC29C
 
-game/fn_801DC29C.cpp:
+game/PathFollower_dtor.cpp:
 	extab       start:0x80015844 end:0x8001586C
 	extabindex  start:0x8002834C end:0x80028358
 	.text       start:0x801DC29C end:0x801DC320

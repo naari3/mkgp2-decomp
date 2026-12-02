@@ -1943,7 +1943,7 @@ config.libs = [
             Object(Matching, "game/AI_CalcLapSpeedBonus.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CupTile_StateChange.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/GXSavedState_Restore.c"),
-            Object(Matching, "game/fn_801DC29C.cpp", extab_padding=b""),
+            Object(Matching, "game/PathFollower_dtor.cpp", extab_padding=b""),
             Object(Matching, "game/clEnemyRunInterface.cpp", mw_version="GC/2.6", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/clTPLLoad.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/ModelBank_GetInstance.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),

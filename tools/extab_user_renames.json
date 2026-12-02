@@ -167,7 +167,7 @@
     "@1044": "lbl_803BDEB4",
     "@2432": "lbl_803BDEC4",
     "__ct__12EnemyRunPathFii": "PathFollower_Init",
-    "__dt__12EnemyRunPathFv": "fn_801DC29C",
+    "__dt__12EnemyRunPathFv": "PathFollower_dtor",
     "__dt__23VHolder<12EnemyRunPath>Fv": "dtor_801F0B58",
     "__dt__19PhysicsCollisionVecFv": "dtor_80036E40",
     "__dt__12CollisionVecFv": "dtor_80036E40",
@@ -180,8 +180,8 @@
   "src/game/clEnemyThink.cpp": {
     "#preserve_comment": "1",
     "GrantItem__12clEnemyThinkFiUc": "AI_GrantItem",
-    "Collide__12clEnemyThinkFP17AICollisionDriver": "fn_801E66B4",
-    "ApplyIncomingItem__12clEnemyThinkFP14AIIncomingItem": "fn_801E68B4",
+    "Collide__12clEnemyThinkFP17AICollisionDriver": "AI_Collide",
+    "ApplyIncomingItem__12clEnemyThinkFP14AIIncomingItem": "AI_ApplyIncomingItem",
     "__ct__12clEnemyThinkFPviii": "AI_KartInit",
     "@12@Collide__12clEnemyThinkFP17AICollisionDriver": "fn_801E8CA8",
     "@12@ApplyIncomingItem__12clEnemyThinkFP14AIIncomingItem": "fn_801E8CB0",
@@ -3188,8 +3188,8 @@
     "__dt__8GXObjectFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/fn_801DC29C.cpp": {
-    "__dt__16PathUser801DC29CFv": "fn_801DC29C",
+  "src/game/PathFollower_dtor.cpp": {
+    "__dt__16PathUser801DC29CFv": "PathFollower_dtor",
     "__dt__13Owned801DC29CFv": "PathCursor_Free",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
