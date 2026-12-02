@@ -1963,7 +1963,7 @@ config.libs = [
             Object(Matching, "game/fn_801DDD6C.c"),
             Object(Matching, "game/G2DLoad.cpp", extab_padding=b"", extra_cflags=["-rostr","-RTTI on","-Cpp_exceptions on","-use_lmw_stmw on","-inline deferred"], mw_version="GC/2.6"),
             Object(Matching, "game/fn_801F8A34.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/clFlowBtPlease.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-i include/libc"]),
+            Object(Matching, "game/clFlowBtPlease.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-i include/libc", "-sym on"]),
             Object(Matching, "game/AI_CalcLapSpeedBonus.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CupTile_StateChange.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/fn_801F6790.c"),

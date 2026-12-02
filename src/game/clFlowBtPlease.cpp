@@ -71,14 +71,6 @@ void SetCourseScene3D(RankingWorld *);
 void CObj_DebugVizPathFlush(RankingWorld *);
 }
 
-/* One animated value of a menu node. */
-struct RankingTween {
-    unsigned char active;
-    char pad1[3];
-    float from, to, speed, time, value;
-    RankingTween();
-};
-
 struct RankingWorld {
     RankingWorld(const char *);
     virtual ~RankingWorld();
@@ -196,7 +188,6 @@ public:
                   int position, int screen, int character, unsigned char variant,
                   int unused, const char *name, int number, const char *detail, int label,
                   RankingWorld *scene_, RankingLights *lights_);
-    virtual ~clPlayerPlate();
     virtual void Update();
     virtual void Draw();
     const RankingPlacement *placement;
@@ -459,11 +450,13 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
 
 
 /* ---- definitions, highest address first (-inline deferred) ---- */
-nsFlowBtPlease::clPlayerPlate::~clPlayerPlate() {}
+/* clPlayerPlate has no key function (Update and Draw are inline, its
+ * destructor is implicit), so its vtable is emitted where the constructor
+ * first uses it and the three virtuals are generated right after it. The
+ * implicit destructor goes to the .text of RankingSpriteOwner_private.h
+ * (-sym on), after RankingTween's constructor (0x801D3354, 0x801D3364). */
 
-RankingTween::RankingTween() : speed(0.0f), time(0.0f) {}
-
-void nsFlowBtPlease::clPlayerPlate::Draw() {
+inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     clPlayerPlate *self = this;
     fn_801A0004(self->back.p);
     fn_8011FAB8();
@@ -508,7 +501,7 @@ void nsFlowBtPlease::clPlayerPlate::Draw() {
     if (self->hideMark != 1) fn_801A0004(self->mark.p);
 }
 
-void nsFlowBtPlease::clPlayerPlate::Update() {
+inline void nsFlowBtPlease::clPlayerPlate::Update() {
     clPlayerPlate *self = this;
     float x = self->tracks[3].value;
     self->back.p->SetPos(x, self->y);

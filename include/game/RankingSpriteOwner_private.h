@@ -38,4 +38,12 @@ struct RankingDriverSlot {
 struct RankingPlacement {
     float x, y, z, start, field10, field14, rx, ry;
 };
+/* One animated value of a menu node. */
+struct RankingTween {
+    unsigned char active;
+    char pad1[3];
+    float from, to, speed, time, value;
+    RankingTween() : speed(0.0f), time(0.0f) {}
+};
+
 #endif
