@@ -2791,16 +2791,16 @@ typedef struct NetStats {
 typedef struct ServiceMenuRec {
 void *vtbl;
 int isJapanese;
-int blinkTimer;
-int clockTimer;
-int pageId;
+int blink;
+int ticks;
+int next;
+int pageCursor;
 int cursor;
-int subCursor;
 char pad_0x1C[0x34 - 0x1C];
-int cabinetType;
+int variant;
 char pad_0x38[0x270 - 0x38];
-void *displayCtx;
-NetStats *stats;
+void *text;
+NetStats *data;
 } ServiceMenuRec;
 extern "C"{
 
@@ -2813,14 +2813,14 @@ int NetDiag_QualityPage(TestPage *, int, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 static inline void DrawMenu(ServiceMenuRec *self, MenuItem *items)
 {
-int selected = self->subCursor + 11;
+int selected = self->cursor + 11;
 int i;
 for (i = 0; items[i].text != 0; i++) {
-if (i == selected && self->blinkTimer > 30) {
+if (i == selected && self->blink > 30) {
 continue;
 }
-if (self->displayCtx != 0) {
-DrawText(self->displayCtx, items[i].x * 14, items[i].y * 24, 7, lbl_806D2D44, items[i].text);
+if (self->text != 0) {
+DrawText(self->text, items[i].x * 14, items[i].y * 24, 7, lbl_806D2D44, items[i].text);
 }
 }
 }
@@ -2828,47 +2828,47 @@ int NetDiag_CounterPage(ServiceMenuRec *self, int mode)
 {
 NetStats *s;
 if (mode == 0) {
-self->subCursor = 0;
+self->cursor = 0;
 }
 if (mode == 1) {
 InputPlayer *player = InputMgr_GetPlayer(GetInputManager(), 0);
 if (player->Pressed(0x800)) {
-self->blinkTimer = 0x1F;
-if (++self->subCursor > 1) {
-self->subCursor = 0;
+self->blink = 0x1F;
+if (++self->cursor > 1) {
+self->cursor = 0;
 }
 }
 if (player->Pressed(0x1000)) {
-if (self->subCursor == 0) {
-self->pageId = 0x1F;
+if (self->cursor == 0) {
+self->next = 0x1F;
 NetDiag_QualityPage((TestPage *)self, 0, -1);
 } else {
-self->pageId = 0;
+self->next = 0;
 }
 }
 }
 if (mode == 2) {
-s = self->stats;
-if (self->cabinetType == 0) {
+s = self->data;
+if (self->variant == 0) {
 DrawMenu(self, (*(MenuItem (*)[])&NetDiag_CounterPage_data_803FD71C));
 } else {
 DrawMenu(self, (*(MenuItem (*)[])&NetDiag_CounterPage_data_803FD7DC));
 }
-DrawText(self->displayCtx, 126, 96, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 96, 7, lbl_806D2D44, lbl_80310484,
 s->link[6][0], s->link[6][2], s->link[6][4], s->link[6][6]);
-DrawText(self->displayCtx, 126, 120, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 120, 7, lbl_806D2D44, lbl_80310484,
 s->link[0][0], s->link[0][2], s->link[0][4], s->link[0][6]);
-DrawText(self->displayCtx, 126, 144, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 144, 7, lbl_806D2D44, lbl_80310484,
 s->link[7][0], s->link[7][2], s->link[7][4], s->link[7][6]);
-DrawText(self->displayCtx, 126, 168, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 168, 7, lbl_806D2D44, lbl_80310484,
 s->link[1][0], s->link[1][2], s->link[1][4], s->link[1][6]);
-DrawText(self->displayCtx, 126, 192, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 192, 7, lbl_806D2D44, lbl_80310484,
 s->link[2][0], s->link[2][2], s->link[2][4], s->link[2][6]);
-DrawText(self->displayCtx, 126, 216, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 216, 7, lbl_806D2D44, lbl_80310484,
 s->link[3][0], s->link[3][2], s->link[3][4], s->link[3][6]);
-DrawText(self->displayCtx, 126, 240, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 240, 7, lbl_806D2D44, lbl_80310484,
 s->link[4][0], s->link[4][2], s->link[4][4], s->link[4][6]);
-DrawText(self->displayCtx, 126, 264, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 264, 7, lbl_806D2D44, lbl_80310484,
 s->link[5][0], s->link[5][2], s->link[5][4], s->link[5][6]);
 }
 return 1;
@@ -9490,15 +9490,15 @@ void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, 
 typedef struct ServiceMenuRec_p33 {
 void *vtbl;
 int isJapanese;
-int blinkTimer;
-int clockTimer;
-int pageId;
+int blink;
+int ticks;
+int next;
+int pageCursor;
 int cursor;
-int subCursor;
 char pad_0x1C[0x34 - 0x1C];
-int cabinetType;
+int variant;
 char pad_0x38[0x270 - 0x38];
-void *displayCtx;
+void *text;
 unsigned char *cfg;
 } ServiceMenuRec_p33;
 extern "C"{
@@ -9510,17 +9510,17 @@ void UI_PageDispatcher_p33(void *self, int mode);
 static inline void DrawStandardItems(ServiceMenuRec_p33 *self, MenuItem *items)
 {
 int i;
-int selected = self->cursor + 2;
+int selected = self->pageCursor + 2;
 for (i = 0; items[i].text != 0; i++) {
-if (i == selected && self->blinkTimer > 30) {
+if (i == selected && self->blink > 30) {
 continue;
 }
 int color = 7;
 if (i == 6 && (self->cfg[0x23] == 0 || self->cfg[0x24] == 0)) {
 color = 8;
 }
-if (self->displayCtx != 0) {
-DrawText(self->displayCtx, items[i].x * 14, items[i].y * 24,
+if (self->text != 0) {
+DrawText(self->text, items[i].x * 14, items[i].y * 24,
 (unsigned char)color, lbl_806D2D44, items[i].text);
 }
 }
@@ -9534,33 +9534,33 @@ player = InputMgr_GetPlayer(GetInputManager(), 0);
 if (player->Pressed(0x800)) {
 signed char coinA = (signed char)self->cfg[0x23];
 signed char coinB = (signed char)self->cfg[0x24];
-self->blinkTimer = 0x1F;
-if (++self->cursor > 10) {
-self->cursor = 0;
+self->blink = 0x1F;
+if (++self->pageCursor > 10) {
+self->pageCursor = 0;
 }
-if (self->cabinetType == 2 && self->cursor == 4) {
-self->cursor = 7;
+if (self->variant == 2 && self->pageCursor == 4) {
+self->pageCursor = 7;
 }
-if (coinA == 0 && self->cursor == 4) {
-self->cursor = 5;
+if (coinA == 0 && self->pageCursor == 4) {
+self->pageCursor = 5;
 }
-if (coinB == 0 && self->cursor == 4) {
-self->cursor = 5;
+if (coinB == 0 && self->pageCursor == 4) {
+self->pageCursor = 5;
 }
 }
 if (player->Pressed(0x1000)) {
-if (self->cursor == 10) {
+if (self->pageCursor == 10) {
 Game_Shutdown();
 return 0;
 }
-self->pageId = self->cursor + 1;
-self->subCursor = 0;
+self->next = self->pageCursor + 1;
+self->cursor = 0;
 UI_PageDispatcher_p33(self, 0);
 }
 }
 if (mode == 2) {
-if (self->cabinetType == 2) {
-selected = self->cursor;
+if (self->variant == 2) {
+selected = self->pageCursor;
 if (selected > 4) {
 selected -= 3;
 }
