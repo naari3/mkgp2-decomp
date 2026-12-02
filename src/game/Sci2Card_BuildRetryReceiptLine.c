@@ -916,14 +916,7 @@ C_REGION_END
 #pragma use_lmw_stmw on
 #pragma inline_max_size(10000)
 extern "C" {
-typedef PlayerData CardPlayerSnapshot;
-struct CardBackupSnapshot {
-    unsigned char prefix000[0x64];
-    unsigned char captured;
-    unsigned char prefix065[0x90 - 0x65];
-    struct CardPlayerSnapshot player;
-    int receiptCount;
-};
+#include "game/types/CardBackupSnapshot.h"
 extern struct CardBackupSnapshot lbl_80598A60;
 extern void card_backup(void);
 

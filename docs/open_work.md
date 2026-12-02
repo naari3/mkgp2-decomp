@@ -1249,8 +1249,23 @@ piece of the port's C++ ABI bridge) and from typed members.
   the include), or the copy is a block copy. Still separate: the hand
   fakematches in CardSave_Tick_CaptureAndStart and card_read_state_machine
   (g_playerData_p23; the natural copy gives a different block split),
-  anon_8021BC44Types (TaEntry at 0x14 copied as one struct) and the
-  PlayerProgress pointer steps in fn_801D670C/676C.
+  and the PlayerProgress pointer steps in fn_801D670C/676C. The TA scene
+  (anon_8021BC44Types) now uses PlayerData and copies its TaEntry through
+  a cast on `raceTime`.
+- Card records (12-02, lane 2): PlayerData member names follow the card
+  tags card_unpack reads (the strings in its pool: LAST-GET-ITEM, MISS-GP,
+  CAMERA-TAG, LIVE-TAG, COUNTRY, PLAYCOUNT-TAG, LAST-CLEAR-CUP-*,
+  RANKIN-TAG, TA-RECORD-*; completed/visited are `[2][8][4]`, GHOST and
+  WIN-GHOST). card_unpack, card_pack, fn_801D7610/680C, PlayerData_Construct
+  and fn_801D4FF4 take PlayerData. Version 0/1 cards unpack into
+  `LegacyCardData` (include/game/types/LegacyCardData.h, named from the
+  CardSaveData_Parser tags), used by CardData_InitDefaults, the two legacy
+  parsers, the dispatch, fn_801D4118 and Items. The parser's row loops keep
+  byte pointers (typed loops change the strength reduction). The card part
+  of lbl_80598A60 is `CardBackupSnapshot`. Still open: the rest of
+  lbl_80598A60 has about 30 per-TU views (BackupData in BackupShadowCopy.h
+  is the packed copy view; settings bytes 0x20..0x31 have several names);
+  a single type needs care with the packed publish copies.
 
 ### Who is on what (2026-12-01 15:12Z)
 

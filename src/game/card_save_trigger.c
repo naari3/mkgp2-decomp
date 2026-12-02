@@ -10,13 +10,7 @@
 extern "C" {
 #include "game/types/PlayerData.h"
 
-struct CardBackupSnapshot {
-    unsigned char prefix000[0x64];
-    unsigned char captured;
-    unsigned char prefix065[0x90 - 0x65];
-    PlayerData player;
-    int receiptCount;
-};
+#include "game/types/CardBackupSnapshot.h"
 extern PlayerData g_playerData;
 extern struct CardBackupSnapshot lbl_80598A60;
 
