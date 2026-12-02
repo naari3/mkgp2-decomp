@@ -40,7 +40,13 @@ struct ItemObject {
     /* 0x0DD */ unsigned char pad_0DD[0x7];
     /* 0x0E4 */ ItemObject *parent;  /* item that spawned and drives this one */
     /* 0x0E8 */ unsigned char pad_0E8[0x4];
-    /* 0x0EC */ unsigned char work[0x100];
+    /* 0x0EC */ union {
+        unsigned char work[0x100];
+        struct {
+            unsigned char pad_00[0x20];
+            float radiusScale;  /* scales both ends of the kart collision cone */
+        } kartCollision;
+    };
 };
 
 #endif /* GAME_TYPES_ITEMOBJECT_H */

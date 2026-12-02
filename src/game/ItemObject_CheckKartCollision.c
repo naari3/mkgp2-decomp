@@ -1,15 +1,18 @@
 /* ItemObject_CheckKartCollision (0x800D78FC): item sphere vs kart cone hull.
  * The kart is a vertical cone of height 60*scale whose radius blends from
- * 10*scale*k at the base to 40*scale*k at the top. On contact, item kinds
+ * 10*scale*k at the base to 40*scale*k at the top. On contact, collision priorities
  * 1..3 are knocked upward and remember the kart; kind 4 stops the kart. */
-#include "game/DrawEffectAccess.h"
+#include "game/types/ItemObject.h"
+
+extern void Vec3_Copy(Vec *dst, const Vec *src);
+extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 
 extern const float lbl_806D5A80; /* 60.0 */
 extern const float lbl_806D5A8C; /* 0.0 */
 extern const float lbl_806D5A90; /* 1.0 */
 extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
 
-void ItemObject_CheckKartCollision(unsigned char *kart, unsigned char *item)
+void ItemObject_CheckKartCollision(ItemObject *kart, ItemObject *item)
 {
     Vec kartPos;
     Vec itemPos;
@@ -20,7 +23,7 @@ void ItemObject_CheckKartCollision(unsigned char *kart, unsigned char *item)
     float itemR;
     float y;
     float scale;
-    float k;
+    float radiusScale;
     float itemY;
     float top;
     float dist;
@@ -29,16 +32,16 @@ void ItemObject_CheckKartCollision(unsigned char *kart, unsigned char *item)
         return;
     }
 
-    Vec3_Copy(&kartPos, (Vec *)(kart + 0xA0));
-    scale = *(float *)(kart + 0xC4);
-    k = *(float *)(kart + 0x10C);
+    Vec3_Copy(&kartPos, &kart->position);
+    scale = kart->scale;
+    radiusScale = kart->kartCollision.radiusScale;
     height = lbl_806D5A80 * scale;
-    baseR = (10.0f * scale) * k;
-    topR = (40.0f * scale) * k;
-    Vec3_Copy(&itemPos, (Vec *)(item + 0xCC));
+    baseR = (10.0f * scale) * radiusScale;
+    topR = (40.0f * scale) * radiusScale;
+    Vec3_Copy(&itemPos, &item->center);
 
     kartY = kartPos.y;
-    itemR = *(float *)(item + 0xD8);
+    itemR = item->radius;
     itemY = itemPos.y;
     top = kartY + height;
     if (top < itemY - itemR) {
@@ -60,16 +63,14 @@ void ItemObject_CheckKartCollision(unsigned char *kart, unsigned char *item)
         return;
     }
 
-    {
-        if ((signed char)item[0x8C] == 1 || (signed char)item[0x8C] == 2 || (signed char)item[0x8C] == 3) {
-            item[0x8D] = 2;
-            item[0x8E] = 2;
-            GetSpawnPosition((Vec *)(item + 0x90), lbl_806D5A8C, lbl_806D5A90, lbl_806D5A8C);
-            *(unsigned char **)(item + 0x9C) = kart;
-        } else if ((signed char)item[0x8C] == 4) {
-            kart[0x8D] = 2;
-            kart[0x8E] = 1;
-            GetSpawnPosition((Vec *)(kart + 0x90), lbl_806D5A8C, lbl_806D5A8C, lbl_806D5A8C);
-        }
+    if (item->hitPriority == 1 || item->hitPriority == 2 || item->hitPriority == 3) {
+        item->hitState = 2;
+        item->hitSource = 2;
+        GetSpawnPosition(&item->hitImpulse, lbl_806D5A8C, lbl_806D5A90, lbl_806D5A8C);
+        item->hitBy = kart;
+    } else if (item->hitPriority == 4) {
+        kart->hitState = 2;
+        kart->hitSource = 1;
+        GetSpawnPosition(&kart->hitImpulse, lbl_806D5A8C, lbl_806D5A8C, lbl_806D5A8C);
     }
 }
