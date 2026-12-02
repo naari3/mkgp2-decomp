@@ -13,7 +13,8 @@ public:
     virtual void Update() = 0;
     virtual void UpdateKart(int kart) = 0;
     virtual void CalcTargetSpeed(int kart) = 0;
-    int field04, field08, field0C, characterCount;
+    void *car, *partnerCar;
+    int frame, characterCount;
 };
 /* Versus, client cabinet. */
 class clEnemyThinkBoxVScli : public clEnemyThinkBoxInterface {
@@ -67,7 +68,7 @@ __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor_p18)(void) =
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-typedef unsigned long size_t_p17;
+#include "game/types/size_t.h"
 typedef struct AIPairRecord {
 int kartId;
 void *driver;
@@ -84,7 +85,7 @@ int playerDistance;
 int inSpeedRange;
 float speedBonus;
 } AIPairRecord;
-void *operator new(size_t_p17);
+void *operator new(size_t);
 void operator delete(void *) throw();
 extern "C"{
 extern int g_gameMode_p17;
@@ -98,9 +99,9 @@ void fn_801DC778_p17();
 void MemoryManager_TimedFree_p17(void *);
 }
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
-field04 = 0;
-field08 = 0;
-field0C = 0;
+car = 0;
+partnerCar = 0;
+frame = 0;
 characterCount = 0;
 for (int i_p17 = 0; i_p17 < 8; ++i_p17)
 if (GetKartSlotCharId_p17(i_p17) == 6) ++characterCount;
@@ -143,7 +144,6 @@ return new clEnemyThinkBoxVScli;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-typedef unsigned long size_t;
 void *operator new(size_t);
 void operator delete(void *) throw();
 struct AIPosition {
@@ -1732,12 +1732,6 @@ fn_801DC714(kart, item);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-typedef struct AISpeedOwner_p4 {
-void *vtable;
-void *car;
-void *partnerCar;
-int frame;
-} AISpeedOwner_p4;
 extern void *Read_U32[8];
 extern AIPairRecord lbl_806793D8[8];
 extern int lbl_806D1920;
@@ -1760,18 +1754,20 @@ extern float AI_CalcLapSpeedBonus(int, int, int, int);
 static inline void PairSetSpeed(void *ctrl, float max, float min) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * max), 10.0f * (1000.0f * min));
 }
-extern void AI_DecideAndUseItem_PairTracking_p4(AISpeedOwner_p4 *, int);
+extern void AI_DecideAndUseItem_PairTracking_p4(clEnemyThinkBoxVSsvr *, int);
 static inline float PairLapBonus(void *ctrl, int kart, int rank, int lap) {
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps_p4 - lap, difference, rank);
 }
-static inline void Pair(AISpeedOwner_p4 *self_p4, int kart) {
+static inline void Pair(clEnemyThinkBoxVSsvr *self_p4, int kart) {
 AIPairRecord *record;
 void *ctrl;
 int i;
 unsigned char usePrimary;
 int round;
-int off;
+/* fakematch (regalloc): MWCC keeps one float-table byte offset across the calls.
+ * natural: index both Read_U32 and the speed scale table with kart. */
+unsigned int scaleOffset;
 int cup;
 void *param;
 int drank;
@@ -1787,13 +1783,13 @@ int icup;
 int iround;
 if (self_p4->frame < lbl_806D1920) {
 float imax, imin, scale;
-off = kart * 4;
-ictrl = *(void **)((char *)Read_U32 + off);
+scaleOffset = kart * sizeof(float);
+ictrl = Read_U32[scaleOffset / sizeof(float)];
 icup = g_cupId_p4;
 iround = g_roundIndex_p4;
 imax = GetBaseSpeedMax(GetEnemyParam(), icup, iround);
 imin = GetBaseSpeedMin(GetEnemyParam(), icup, iround);
-scale = *(float *)((char *)fn_801DE7B8() + off);
+scale = *(float *)((char *)fn_801DE7B8() + scaleOffset);
 imax *= scale;
 imin *= scale;
 PairSetSpeed(ictrl, imax, imin);
@@ -1831,9 +1827,8 @@ PairSetSpeed(ctrl, max, min);
 }
 }
 }
-#define self_p4 ((AISpeedOwner_p4 *)this)
 void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
-Pair(self_p4, kart);
+Pair(this, kart);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -2086,14 +2081,14 @@ extern void AI_UseItem(void *, void *);
 static inline void VSSetSpeed(void *ctrl, float max, float min) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * max), 10.0f * (1000.0f * min));
 }
-static inline void Speed(AISpeedOwner *self, int kart) {
+static inline void Speed(clEnemyThinkBoxVScli *self, int kart) {
 int round;
 float min;
 AIPairRecord *record;
 void *param;
 float bonus;
 void *ctrl;
-int off;
+unsigned int scaleOffset;
 int lap;
 int rank;
 float max;
@@ -2104,13 +2099,13 @@ int icup;
 int iround;
 if (self->frame < lbl_806D1920) {
 float imax, imin, scale;
-off = kart * 4;
-ictrl = *(void **)((char *)Read_U32 + off);
+scaleOffset = kart * sizeof(float);
+ictrl = Read_U32[scaleOffset / sizeof(float)];
 icup = g_cupId;
 iround = g_roundIndex;
 imax = GetBaseSpeedMax(GetEnemyParam(), icup, iround);
 imin = GetBaseSpeedMin(GetEnemyParam(), icup, iround);
-scale = *(float *)((char *)fn_801DE7B8() + off);
+scale = *(float *)((char *)fn_801DE7B8() + scaleOffset);
 imax *= scale;
 imin *= scale;
 VSSetSpeed(ictrl, imax, imin);
@@ -2136,9 +2131,8 @@ KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * max), 10.0f * (1000.0f * 
 }
 }
 }
-#define self ((AISpeedOwner *)this)
 void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
-Speed(self, kart);
+Speed(this, kart);
 }
 #pragma opt_propagation reset
 #pragma cplusplus reset
