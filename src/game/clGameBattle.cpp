@@ -829,7 +829,7 @@ void fn_8016C600(void);
 void fn_8016C598(void);
 int RaceSlot_GetDriverId(int slot);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
-void fn_801DC740(int slot, void *pos);
+void AIItemSlot_SetPosition(int slot, void *pos);
 void AIItemSlot_SetGrantedItem(int slot, int v);
 void AIItemSlot_SetItemTarget(int slot, int v);
 void AIItemSlot_SetItemUse(int slot, int v);
@@ -1129,7 +1129,7 @@ int clGameBattle::Update()
             if (RaceSlot_GetDriverId(i) == 6) {
                 CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
                 Entry_806792D8 *e = &lbl_806792D8[i];
-                fn_801DC740(i, rank);
+                AIItemSlot_SetPosition(i, rank);
                 e->speed = rank->speed;
                 e->accel = rank->accel;
                 AIItemSlot_SetGrantedItem(i, rank->grantedItem);

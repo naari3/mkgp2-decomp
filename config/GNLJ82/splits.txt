@@ -7888,36 +7888,36 @@ game/fn_801DB95C.c:
 	extabindex  start:0x800282F8 end:0x80028304
 	.text       start:0x801DB95C end:0x801DB994
 
-game/fn_801DB994.c:
+game/PathFollower_RequestPath.c:
 	.text       start:0x801DB994 end:0x801DB99C
 
-game/fn_801DB99C.c:
+game/PathFollower_FindNearestWaypoint.c:
 	extab       start:0x8001570C end:0x80015714
 	extabindex  start:0x80028304 end:0x80028310
 	.text       start:0x801DB99C end:0x801DB9C4
 
-game/fn_801DB9C4.c:
+game/PathFollower_GetWaypointAhead.c:
 	extab       start:0x80015714 end:0x8001571C
 	extabindex  start:0x80028310 end:0x8002831C
 	.text       start:0x801DB9C4 end:0x801DBA2C
 
-game/fn_801DBA2C.c:
+game/PathFollower_GetCursor.c:
 	.text       start:0x801DBA2C end:0x801DBA34
 
-game/fn_801DBA34.c:
+game/PathFollower_GetWaypointIndex.c:
 	extab       start:0x8001571C end:0x80015724
 	extabindex  start:0x8002831C end:0x80028328
 	.text       start:0x801DBA34 end:0x801DBA58
 
-game/fn_801DBA58.c:
+game/PathFollower_GetPath.c:
 	.text       start:0x801DBA58 end:0x801DBA60
 
-game/fn_801DBA60.c:
+game/PathFollower_SetWaypointIndex.c:
 	extab       start:0x80015724 end:0x8001572C
 	extabindex  start:0x80028328 end:0x80028334
 	.text       start:0x801DBA60 end:0x801DBA84
 
-game/fn_801DBA84.c:
+game/PathFollower_AdvanceWaypoint.c:
 	extab       start:0x8001572C end:0x80015734
 	extabindex  start:0x80028334 end:0x80028340
 	.text       start:0x801DBA84 end:0x801DBAA8
@@ -7980,7 +7980,7 @@ game/fn_801DC664.c:
 game/AIItemSlot_GetItemUse.c:
 	.text       start:0x801DC69C end:0x801DC740
 
-game/fn_801DC740.c:
+game/AIItemSlot_SetPosition.c:
 	extab       start:0x80015930 end:0x80015938
 	extabindex  start:0x800283B8 end:0x800283C4
 	.text       start:0x801DC740 end:0x801DC774

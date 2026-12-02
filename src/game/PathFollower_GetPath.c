@@ -3,6 +3,6 @@ typedef struct Obj {
     int f_8;
 } Obj;
 
-int fn_801DBA58(Obj *obj) {
+int PathFollower_GetPath(Obj *obj) {
     return obj->f_8;
 }

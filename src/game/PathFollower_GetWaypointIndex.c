@@ -5,6 +5,6 @@ typedef struct PathOwner {
     void *path;
 } PathOwner;
 
-int fn_801DBA34(const PathOwner *self) {
+int PathFollower_GetWaypointIndex(const PathOwner *self) {
     return Path_GetCurrentIndex(self->path);
 }

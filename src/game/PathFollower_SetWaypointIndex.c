@@ -2,6 +2,6 @@
 
 extern void PathCursor_SetIndex(int, int);
 
-void fn_801DBA60(void *p0, int index) {
+void PathFollower_SetWaypointIndex(void *p0, int index) {
     PathCursor_SetIndex(((Obj *)p0)->f_C, index);
 }

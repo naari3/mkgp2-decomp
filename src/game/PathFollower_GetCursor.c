@@ -1,5 +1,5 @@
 #include "game/types/Obj.h"
 
-int fn_801DBA2C(Obj *obj) {
+int PathFollower_GetCursor(Obj *obj) {
     return obj->f_C;
 }

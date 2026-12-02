@@ -50,7 +50,7 @@ void PhysicsState_WallCollisionCheck(class clEnemyRunInterface *);
 int PhysicsState_KartCollisionCheck(class clEnemyRunInterface *);
 void fn_801ED798(PhysicsGroundState *, Vec3 *, PhysicsGroundMatrix *, float);
 void *Path_GetWaypointPtr(void *, int);
-char *fn_801DB9C4(void *, int);
+char *PathFollower_GetWaypointAhead(void *, int);
 }
 
 extern "C" {
@@ -350,7 +350,7 @@ extern float lbl_806D1930, lbl_806D193C;
 float PseudoRandom_Next();
 float LateralOffset_GetMagnitude(void *);
 int PseudoRandom_NextIndex();
-void fn_801DB994(void *, int);
+void PathFollower_RequestPath(void *, int);
 int RaceSlot_GetDriverId(int);
 int RivalAvoidance_CalcPattern(void *, int, float);
 int fn_801DDADC(int);
@@ -364,9 +364,9 @@ void Vec3_Add_DestFirst(PhysicsPlainVec *, const PhysicsPlainVec *, const Physic
 void Vec2_RotateY(PhysicsPlainVec *, const PhysicsPlainVec *, float);
 GroundedWaypoint *CourseData_GetPath(void *, int);
 int CourseData_ResolveByKey(void *, const void *);
-int fn_801DBA58(void *);
-int fn_801DBA34(void *);
-void *fn_801DBA2C(void *);
+int PathFollower_GetPath(void *);
+int PathFollower_GetWaypointIndex(void *);
+void *PathFollower_GetCursor(void *);
 int PathIndex_AdvanceCircular(void *, int);
 float Vec3_DistanceSqrt(const PhysicsPlainVec *, const PhysicsPlainVec *);
 #ifdef __MWERKS__
@@ -381,7 +381,7 @@ float Vec3_HorizontalYawTo(const PhysicsPlainVec *, const PhysicsPlainVec *);
 void Vec3_Copy(PhysicsPlainVec *, const PhysicsPlainVec *);
 float LUT_Sine(float);
 float LUT_Cosine(float);
-void fn_801DBA84(void *);
+void PathFollower_AdvanceWaypoint(void *);
 float fn_801DE7B0();
 }
 
@@ -478,7 +478,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     switch (self->avoidanceMode) {
     case 0: case 1: case 2: case 3:
         if (self->avoidanceTimer<=0) {
-            if (self->selectedPath!=-1) fn_801DB994(self->follower,self->previousSelectedPath);
+            if (self->selectedPath!=-1) PathFollower_RequestPath(self->follower,self->previousSelectedPath);
             self->avoidanceOffset=0.0f;
             self->selectedPath=-1;
             self->previousSelectedPath=-1;
@@ -527,9 +527,9 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
                 float rightDistance=leftDistance;
                 void *follower=self->follower;
                 void *course=courseData();
-                GroundedWaypoint *path=CourseData_GetPath(course,fn_801DBA58(follower));
+                GroundedWaypoint *path=CourseData_GetPath(course,PathFollower_GetPath(follower));
                 int count=CourseData_ResolveByKey(courseData(),path);
-                int index=fn_801DBA34(self->follower)%count;
+                int index=PathFollower_GetWaypointIndex(self->follower)%count;
                 PhysicsPlainVec start=*(const PhysicsPlainVec *)(constants+0x444);
                 groundedSetWaypoint(start, path, index);
                 index=(index+1)%count;
@@ -541,9 +541,9 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
                 float directionZ = direction.z;
                 for (int i=0;i<5;i++) {
                     GroundedWaypoint *candidate=CourseData_GetPath(courseData(),i);
-                    if (candidate && i!=fn_801DBA58(self->follower)) {
+                    if (candidate && i!=PathFollower_GetPath(self->follower)) {
                         int n=CourseData_ResolveByKey(courseData(),candidate);
-                        int j=fn_801DBA34(self->follower)%n;
+                        int j=PathFollower_GetWaypointIndex(self->follower)%n;
                         PhysicsPlainVec point=*(const PhysicsPlainVec *)(constants+0x468);
                         /* Target reads +0x10 for this z, across the record boundary. */
                         GroundedWaypoint *record=candidate+j;
@@ -572,7 +572,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
                     else self->selectedPath=left;
                 }
                 if (self->selectedPath!=-1) {
-                    fn_801DB994(self->follower,self->selectedPath);
+                    PathFollower_RequestPath(self->follower,self->selectedPath);
                     self->lateralWander=0.0f;
                     self->wanderTimer=self->avoidanceTimer;
                 }
@@ -584,7 +584,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
         break;
     }
 
-    void *path=fn_801DBA2C(self->follower);
+    void *path=PathFollower_GetCursor(self->follower);
     GroundedWaypoint *ahead=(GroundedWaypoint *)Path_GetWaypointPtr(path,PathIndex_AdvanceCircular(path,2));
     float yaw=self->yaw;
     float bend=(float)atan2(ahead->x-self->position.x,ahead->z-self->position.z)-yaw;
@@ -601,7 +601,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     if (self->maximumSpeed<=self->speed) self->speed=self->maximumSpeed;
     else if (self->speed<=self->minimumSpeed) self->speed=self->minimumSpeed;
 
-    int selected=fn_801DBA58(self->follower);
+    int selected=PathFollower_GetPath(self->follower);
     if (self->selectedPath!=-1) selected=self->selectedPath;
     if (self->currentPath!=selected) {
         float zero=0.0f;
@@ -617,18 +617,18 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     int currentPath=self->currentPath;
     if (currentPath==-1) {
         void *follower=self->follower;
-        GroundedWaypoint *p=(GroundedWaypoint *)fn_801DB9C4(follower,fn_801DBA34(follower));
+        GroundedWaypoint *p=(GroundedWaypoint *)PathFollower_GetWaypointAhead(follower,PathFollower_GetWaypointIndex(follower));
         GetSpawnPosition(&current,p->x,p->y,p->z);
     } else {
         GroundedWaypoint *p=CourseData_GetPath(courseData(),currentPath);
         int count=CourseData_ResolveByKey(courseData(),p);
-        int index=fn_801DBA34(self->follower)%count;
+        int index=PathFollower_GetWaypointIndex(self->follower)%count;
         GetSpawnPosition(&current,p[index].x,p[index].y,p[index].z);
         int previousPath=self->previousPath;
         if (previousPath!=-1 && 1.0f!=self->pathBlend) {
             p=CourseData_GetPath(courseData(),previousPath);
             count=CourseData_ResolveByKey(courseData(),p);
-            index=fn_801DBA34(self->follower)%count;
+            index=PathFollower_GetWaypointIndex(self->follower)%count;
             PhysicsPlainVec previous=*(const PhysicsPlainVec *)(constants+0x48c);
             previous.x=p[index].x;
             previous.y=p[index].y;
@@ -640,18 +640,18 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     currentPath=self->currentPath;
     if (currentPath==-1) {
         void *follower=self->follower;
-        GroundedWaypoint *p=(GroundedWaypoint *)fn_801DB9C4(follower,fn_801DBA34(follower)+1);
+        GroundedWaypoint *p=(GroundedWaypoint *)PathFollower_GetWaypointAhead(follower,PathFollower_GetWaypointIndex(follower)+1);
         GetSpawnPosition(&next,p->x,p->y,p->z);
     } else {
         GroundedWaypoint *p=CourseData_GetPath(courseData(),currentPath);
         int count=CourseData_ResolveByKey(courseData(),p);
-        int index=(fn_801DBA34(self->follower)+1)%count;
+        int index=(PathFollower_GetWaypointIndex(self->follower)+1)%count;
         GetSpawnPosition(&next,p[index].x,p[index].y,p[index].z);
         int previousPath=self->previousPath;
         if (previousPath!=-1 && 1.0f!=self->pathBlend) {
             p=CourseData_GetPath(courseData(),previousPath);
             count=CourseData_ResolveByKey(courseData(),p);
-            index=fn_801DBA34(self->follower)%count;
+            index=PathFollower_GetWaypointIndex(self->follower)%count;
             PhysicsPlainVec previous=*(const PhysicsPlainVec *)(constants+0x4a4);
             previous.x=p[index].x;
             previous.y=p[index].y;
@@ -675,9 +675,9 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
         if (difference>0.0f) offset.x-=wander;
         else offset.x+=wander;
     }
-    int pathId=self->follower ? fn_801DBA58(self->follower) : -1;
+    int pathId=self->follower ? PathFollower_GetPath(self->follower) : -1;
     if (pathId==1 && offset.x>0.0f) offset.x=0.0f;
-    pathId=self->follower ? fn_801DBA58(self->follower) : -1;
+    pathId=self->follower ? PathFollower_GetPath(self->follower) : -1;
     if (pathId==5 && offset.x<0.0f) offset.x=0.0f;
     Vec2_RotateY(&offset,&offset,pathYaw);
     Vec3_Add_DestFirst(&current,&current,&offset);
@@ -694,17 +694,17 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     Vec3_Copy(&self->targetPosition,&current);
     int advanced=0;
     if (distance<120.0f || (side<=0.0f && distance<40.0f)) {
-        fn_801DBA84(self->follower);
+        PathFollower_AdvanceWaypoint(self->follower);
         advanced=1;
     } else {
         void *follower=self->follower;
-        GroundedWaypoint *p=(GroundedWaypoint *)fn_801DB9C4(follower,fn_801DBA34(follower)-1);
+        GroundedWaypoint *p=(GroundedWaypoint *)PathFollower_GetWaypointAhead(follower,PathFollower_GetWaypointIndex(follower)-1);
         PhysicsPlainVec previous=*(const PhysicsPlainVec *)(constants+0x4bc);
         previous.x=p->x;
         previous.y=p->y;
         previous.z=p->z;
         follower=self->follower;
-        p=(GroundedWaypoint *)fn_801DB9C4(follower,fn_801DBA34(follower));
+        p=(GroundedWaypoint *)PathFollower_GetWaypointAhead(follower,PathFollower_GetWaypointIndex(follower));
         PhysicsPlainVec point=*(const PhysicsPlainVec *)(constants+0x4c8);
         point.x=p->x;
         point.y=p->y;
@@ -715,7 +715,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
         passed.y=self->position.y-current.y;
         passed.z=self->position.z-current.z;
         Vec2_RotateY(&passed,&passed,angle);
-        if (0.0f<passed.z) { fn_801DBA84(self->follower); advanced=1; }
+        if (0.0f<passed.z) { PathFollower_AdvanceWaypoint(self->follower); advanced=1; }
     }
     float steering=heading;
     if (self->avoidanceEnabled) {
@@ -796,7 +796,7 @@ extern float lbl_806DA4F4,lbl_806DA4F8,lbl_806DA448;
 extern float lbl_806D1934,lbl_806D1938,AI_CalcRivalAvoidance_bss_806D194C,AI_CalcRivalAvoidance_bss_806D1954;
 extern signed char AI_CalcRivalAvoidance_bss_806D1950,AI_CalcRivalAvoidance_bss_806D1958;
 RivalPathEntry *PathManager_GetEntrySubStruct(void *, int);
-void *fn_801DBA2C(void *);
+void *PathFollower_GetCursor(void *);
 int Waypoint_FindNearest(void *, int, float,float,float,float);
 int Path_GetTotalCount(void *);
 float GetCourseStartYaw();
@@ -865,7 +865,7 @@ extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
     if(!AI_CalcRivalAvoidance_bss_806D1958) { AI_CalcRivalAvoidance_bss_806D1954=-AI_CalcRivalAvoidance_bss_806D194C; AI_CalcRivalAvoidance_bss_806D1958=1; }
     if(candidate.angle>AI_CalcRivalAvoidance_bss_806D194C) return -amount;
     if(AI_CalcRivalAvoidance_bss_806D1954>candidate.angle) return amount;
-    void *path=fn_801DBA2C(self->follower);
+    void *path=PathFollower_GetCursor(self->follower);
     /* fakematch: the ray origin is materialized after the path lookup.
      * natural: pass &candidate.position to both raycasts. */
     PhysicsPlainVec *rayStart = reinterpret_cast<PhysicsPlainVec *>(
@@ -1668,9 +1668,9 @@ extern "C" {
  * are addressed off its pooled section base, so the block is defined here
  * in target order. */
 extern const float lbl_806DA468;
-extern int fn_801DB99C(void *, float, float, float, float);
-extern void fn_801DBA60(void *, int);
-extern int fn_801DBA34(void *);
+extern int PathFollower_FindNearestWaypoint(void *, float, float, float, float);
+extern void PathFollower_SetWaypointIndex(void *, int);
+extern int PathFollower_GetWaypointIndex(void *);
 extern void DebugPrintf(const char *, ...);
 
 /* element type read off the values (all floats), not from code */
@@ -1731,13 +1731,13 @@ const unsigned int lbl_803BDE24[9] = {
 void fn_801ECA14(clEnemyRunInterface *self) {
     void *path = self->path.p;
     char *point;
-    fn_801DBA60(path, fn_801DB99C(path, self->position.x, self->position.y, self->position.z, lbl_806DA468) + 2);
+    PathFollower_SetWaypointIndex(path, PathFollower_FindNearestWaypoint(path, self->position.x, self->position.y, self->position.z, lbl_806DA468) + 2);
     DebugPrintf("*************************************\n");
-    DebugPrintf("renewal line %d\n", fn_801DBA34(self->path.p));
+    DebugPrintf("renewal line %d\n", PathFollower_GetWaypointIndex(self->path.p));
     DebugPrintf("%f %f %f\n", self->position.x, self->position.y, self->position.z);
     path = self->path.p;
-    point = fn_801DB9C4(path, fn_801DBA34(path));
-    DebugPrintf("%d %f %f %f\n", fn_801DBA34(self->path.p), *(float *)(point + 4), *(float *)(point + 8), *(float *)(point + 12));
+    point = PathFollower_GetWaypointAhead(path, PathFollower_GetWaypointIndex(path));
+    DebugPrintf("%d %f %f %f\n", PathFollower_GetWaypointIndex(self->path.p), *(float *)(point + 4), *(float *)(point + 8), *(float *)(point + 12));
 }
 
 
@@ -1886,12 +1886,12 @@ float PhysicsState_GetSpeed(clEnemyRunInterface *self) { return self->speed; }
 /* 0x801EC700..0x801EC734 (was fn_801EC700.c) */
 namespace unit_fn_801EC700 {
 extern "C" {
-extern int fn_801DBA58(void *follower);
+extern int PathFollower_GetPath(void *follower);
 
 int fn_801EC700(clEnemyRunInterface *self) {
     void *follower = self->path.p;
     if (follower != 0) {
-        return fn_801DBA58(follower);
+        return PathFollower_GetPath(follower);
     }
     return -1;
 }
@@ -1903,7 +1903,7 @@ int fn_801EC700(clEnemyRunInterface *self) {
 /* 0x801EC6CC..0x801EC700 (was fn_801EC6CC.c) */
 namespace unit_fn_801EC6CC {
 extern "C" {
-extern int fn_801DBA34(void *p);
+extern int PathFollower_GetWaypointIndex(void *p);
 
 typedef struct Holder_801EC6CC {
     int pad_0_;
@@ -1912,7 +1912,7 @@ typedef struct Holder_801EC6CC {
 
 int fn_801EC6CC(const Holder_801EC6CC *self) {
     if (self->follower != 0) {
-        return fn_801DBA34(self->follower);
+        return PathFollower_GetWaypointIndex(self->follower);
     }
     return -1;
 }
@@ -1924,7 +1924,7 @@ int fn_801EC6CC(const Holder_801EC6CC *self) {
 /* 0x801EC698..0x801EC6CC (was fn_801EC698.c) */
 namespace unit_fn_801EC698 {
 extern "C" {
-extern int fn_801DBA34(void *p);
+extern int PathFollower_GetWaypointIndex(void *p);
 
 typedef struct Holder_801EC698 {
     int pad_0_;
@@ -1933,7 +1933,7 @@ typedef struct Holder_801EC698 {
 
 int fn_801EC698(const Holder_801EC698 *self) {
     if (self->follower != 0) {
-        return fn_801DBA34(self->follower);
+        return PathFollower_GetWaypointIndex(self->follower);
     }
     return -1;
 }

@@ -3,6 +3,6 @@ typedef struct Obj {
     int f_1C;
 } Obj;
 
-void fn_801DB994(Obj *obj, int value) {
+void PathFollower_RequestPath(Obj *obj, int value) {
     obj->f_1C = value;
 }

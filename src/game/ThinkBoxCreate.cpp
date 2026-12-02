@@ -1680,7 +1680,7 @@ return items;
 }
 extern "C"{
 void AIItemSlot_SetItemUse(int, int);
-void fn_801DC740(int, int);
+void AIItemSlot_SetPosition(int, int);
 void AIItemSlot_SetGrantedItem(int, int);
 int AI_GetPosition(void *);
 float fn_801E6CFC(void *);
@@ -1703,7 +1703,7 @@ KartController_SetTargetSpeed(ctrl, speed, speed);
 } else {
 self_p5->Think(kart);
 }
-fn_801DC740(kart, AI_GetPosition(ctrl));
+AIItemSlot_SetPosition(kart, AI_GetPosition(ctrl));
 lbl_806792D8[kart].speed = fn_801E6CFC(ctrl);
 lbl_806792D8[kart].accel = AI_GetMatrixYaw(ctrl);
 KartController_TimedUpdate(ctrl);
