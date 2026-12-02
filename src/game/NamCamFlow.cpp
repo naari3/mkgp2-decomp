@@ -1,9 +1,11 @@
 /* clEzNamCam2: the photo-taking scene, with its countdown digits
  * (clEzNamCamCount) and the task list it owns (clYTaskManager /
  * clMnTaskManager); one TU 0x801F2B70..0x801F4EB0.
- * `-inline deferred,auto`: definitions in reverse address order.
+ * `-inline deferred,auto -sym on`: definitions in reverse address order; the
+ * template and inline members land in their headers' .text sections.
  * docs/notes/rtti_classes.md, "clEzNamCam2 family".
  * The root cleanup uses dtor_8007D0D4 via the per-TU EH name bridge. */
+#define CLYTASKMANAGER_MEMBERS /* this unit generates them */
 #include "game/NamCamFlow_private.h"
 #include "game/NamCamFlow_layout_private.h"
 #include "game/NamCamFlow_missing_private.h"
@@ -25,48 +27,6 @@ short NamCamFlow_data_804E52E0[8] = {0};
 short NamCamFlow_data_806D0010 = 305;
 short NamCamFlow_data_806D0012 = 140;
 float NamCamFlow_data_806D0014 = 1.0f;
-
-/* clYTaskManager<T> list operations (0x801F4D3C..0x801F4E78). */
-extern "C" ListIter DoublyLinkedList_PushBefore(DoublyLinkedList *, const ListIter &, FlowTask *const &);
-
-template <class T> int clYTaskManager<T>::Add(T *task, int mode) {
-    if (!task) return 0;
-    ListIter n;
-    ListIter end;
-    n = entries.first;
-    end = entries.End();
-    ListIter result;
-    ListIter position;
-    for (; n.node != end.node; n.node = n.node->next) {
-        T *other = (T *)n.node->task;
-        if (other && (unsigned)task->id < (unsigned)other->id) break;
-    }
-    task->wait = mode;
-    position.node = n.node;
-    result = DoublyLinkedList_PushBefore((DoublyLinkedList *)&entries, position, (FlowTask *)task);
-    return 1;
-}
-
-template <class T> T *clYTaskManager<T>::Find(int id) {
-    ListIter n;
-    ListIter end;
-    n = entries.first;
-    end = entries.End();
-    for (; n.node != end.node; n.node = n.node->next) {
-        T *task = (T *)n.node->task;
-        if ((unsigned)id == (unsigned)task->id) return task;
-    }
-    return 0;
-}
-
-template <class T> void clYTaskManager<T>::KillAll() {
-    ListIter n;
-    ListIter end;
-    n = entries.first;
-    end = entries.End();
-    for (; n.node != end.node; n.node = n.node->next) n.node->task->finishState = 1;
-    while (entries.count > 0) { Update(); Draw(); }
-}
 
 struct NamCamTexture {
     char data[0x4C];

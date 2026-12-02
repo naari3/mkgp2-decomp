@@ -2348,11 +2348,11 @@ compiler emits all six tables, base lists, RTTI records and names.
   `clFlyDamage::Snap` (inline, two `Vec3f` aggregate locals) must be
   defined after the tornado functions: its initializer templates follow
   theirs in `.rodata`.
-- FAKEMATCH (`tools/text_order.json`): the weak `C7Owner<T>` dtors of the
-  damage, tornado, fly and slip owners are generated right after the
-  C7ItemOwners ctor (their extab entries are there in the target too) but
-  sit behind the Tick functions in the target text (the documented MWCC
-  pattern, docs/notes/msl_cpp.md "Open"). The spin owner's dtor is
+- (Solved 2026-12-02 by `-sym on`, no text_order entry.) The weak
+  `C7Owner<T>` dtors of the damage, tornado, fly and slip owners are
+  generated right after the C7ItemOwners ctor (their extab entries are
+  there in the target too) and sit behind the Tick functions because they
+  are game/C7ItemOwnersPrivate.h's .text. The spin owner's dtor is
   generated too, never referenced, and dead-stripped.
 - FAKEMATCH (`tools/data_order.json`): the class data come out as clDamage,
   Tornado, Fly, Slip, Tractor (names with clDamageAction second, records
@@ -2479,8 +2479,13 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
   local alias moved the first `mr r31,r3`, as in CharaSelect). The new list
   member type has an out-of-line ctor (`DoublyLinkedList_Init`), which the
   inlined clMnTaskManager ctor calls.
-- FAKEMATCH: the inline `Finish` comes out before the template members;
-  `tools/text_order.json` puts it last.
+- (Solved 2026-12-02, no text_order entry.) `-sym on`: the counters moved
+  to game/NamCamCounters.h (their weak dtors were creating the
+  NamCamFlow_private.h section early) and KillAll/Find/Add are defined at
+  the end of game/types/clYTaskManager.h under `CLYTASKMANAGER_MEMBERS`
+  (only NamCamFlow.cpp defines it). The header's section is created by the
+  weak ~clYTaskManager, then the inline `Finish` creates
+  NamCamFlow_private.h's: the target's order.
 
 ### clCarObject, clCollPlayer, teSingleton<clCollPlayer> (auto_ONKARTHIT_block.c, GC/2.6, 2026-12-01, lane 1)
 
