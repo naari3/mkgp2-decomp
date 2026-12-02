@@ -18,8 +18,8 @@
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x800577C8 size:0x34 */
-void TornadoEffect_SetFlagC0(void *e) {
-    TE_U8(e, 0xC0) = 1;
+void TornadoEffect_SetFlagC0(TornadoEffect *e) {
+    e->suppressTireEffect = 1;
     DrawEffect_SetBytePairD4D5(TE_PTR(e, 0x10), 0, 0);
 }
 

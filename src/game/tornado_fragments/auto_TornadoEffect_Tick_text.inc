@@ -34,135 +34,133 @@ extern const float lbl_806D2920;
 extern const float lbl_806D2924;
 extern const float lbl_806D2928;
 
-typedef struct { float *p[3]; } TEPtr3;
-extern const TEPtr3 TornadoEffect_Tick_rodata_802EDC3C; /* zero templates for the two pointer triples */
-extern const TEPtr3 TornadoEffect_Tick_rodata_802EDC48;
+#include "game/types/TEPtr3.h"
+extern const TEPtr3 TornadoEffect_Tick_rodata_802EDC3C[1]; /* zero templates for the two pointer triples */
+extern const TEPtr3 TornadoEffect_Tick_rodata_802EDC48[1];
 
-#define TE_U64(p, o) (*(unsigned long long *)((char *)(p) + (o)))
-
-static inline unsigned char TE_StateHasFlag(void *st, unsigned long long mask)
+static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)
 {
-    unsigned long long f = TE_U64(st, 0x10);
-    f |= TE_U64(st, 0x18);
+    ItemEffectMask f = st->mask;
+    f |= st->snapshot;
     if ((f & mask) == 0) {
         return 0;
     }
     return 1;
 }
 
-static inline unsigned char TE_StateHasFlagLo(void *st, unsigned long long mask)
+static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask mask)
 {
-    if ((TE_U64(st, 0x10) & mask) == 0) {
+    if ((st->mask & mask) == 0) {
         return 0;
     }
     return 1;
 }
 
-void TornadoEffect_Tick(void *e)
+void TornadoEffect_Tick(TornadoEffect *e)
 {
     float old;
-    void *st;
+    ItemEffectBus *st;
     float l;
     float r;
 
-    st = TE_PTR(TE_PTR(e, 0xC), 0x304);
-    if (TE_S32(e, 0x140) > 0) {
-        TE_S32(e, 0x140)--;
+    st = ((KartDriver *)TE_PTR(e, 0xC))->itemBus;
+    if (e->shadowAreaFrames > 0) {
+        e->shadowAreaFrames--;
     }
     if (TE_StateHasFlag(st, 0x0800000000000000ULL) == 1) {
-        KartItem_BroadcastParamToCarAndISE(TE_PTR(e, 0xC), TE_S32(st, 0x4C));
+        KartItem_BroadcastParamToCarAndISE(TE_PTR(e, 0xC), st->field4C);
     } else {
         KartItem_BroadcastParamToCarAndISE(TE_PTR(e, 0xC), -1);
     }
-    if (TE_S32(e, 0x138) > 0) {
-        TE_S32(e, 0x138)--;
+    if (e->itemCooldown > 0) {
+        e->itemCooldown--;
     }
-    if (TE_S32(e, 0x124) != 0) {
-        TE_S32(e, 0x130)++;
+    if (e->visualState != 0) {
+        e->visualStateFrames++;
     }
-    if (TE_S32(e, 0x128) != 0) {
-        TE_S32(e, 0x134)++;
+    if (e->secondaryVisualState != 0) {
+        e->secondaryVisualStateFrames++;
     }
-    if (TE_S32(e, 0x100) > 0) {
-        TE_S32(e, 0x100)--;
+    if (e->renderFrames > 0) {
+        e->renderFrames--;
         Object_SetJObjRotationY(TE_PTR(e, 0xA8), Object_GetJObjRotationY(TE_PTR(e, 0xA8)) - lbl_806D28DC);
         Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), 0,
-                                 Saturate_Double(lbl_806D28E8 * ((float)TE_S32(e, 0x100) / lbl_806D28EC), lbl_806D28C8,
-                                                 TE_U8(e, 0x8) == 1 ? lbl_806D28D4 : lbl_806D28D8));
+                                 Saturate_Double(lbl_806D28E8 * ((float)e->renderFrames / lbl_806D28EC), lbl_806D28C8,
+                                                 e->tireEffectsEnabled == 1 ? lbl_806D28D4 : lbl_806D28D8));
     }
 
-    old = TE_F(e, 0x10C);
-    switch (TE_S32(e, 0x104)) {
+    old = e->wheelScale;
+    switch (e->wheelScaleMode) {
     case 0:
         if (old > lbl_806D28CC) {
-            TE_F(e, 0x10C) = old - lbl_806D28D0;
-            if (TE_F(e, 0x10C) < lbl_806D28CC) {
-                TE_F(e, 0x10C) = lbl_806D28CC;
+            e->wheelScale = old - lbl_806D28D0;
+            if (e->wheelScale < lbl_806D28CC) {
+                e->wheelScale = lbl_806D28CC;
             }
         } else {
-            TE_F(e, 0x10C) = old + lbl_806D28D0;
-            if (TE_F(e, 0x10C) > lbl_806D28CC) {
-                TE_F(e, 0x10C) = lbl_806D28CC;
+            e->wheelScale = old + lbl_806D28D0;
+            if (e->wheelScale > lbl_806D28CC) {
+                e->wheelScale = lbl_806D28CC;
             }
         }
         break;
     case 1:
-        if (old > TE_F(e, 0x108)) {
-            TE_F(e, 0x10C) = old - lbl_806D28D0;
-            if (TE_F(e, 0x10C) < TE_F(e, 0x108)) {
-                TE_F(e, 0x10C) = TE_F(e, 0x108);
+        if (old > e->targetWheelScale) {
+            e->wheelScale = old - lbl_806D28D0;
+            if (e->wheelScale < e->targetWheelScale) {
+                e->wheelScale = e->targetWheelScale;
             }
         } else {
-            TE_F(e, 0x10C) = old + lbl_806D28D0;
-            if (TE_F(e, 0x10C) > TE_F(e, 0x108)) {
-                TE_F(e, 0x10C) = TE_F(e, 0x108);
+            e->wheelScale = old + lbl_806D28D0;
+            if (e->wheelScale > e->targetWheelScale) {
+                e->wheelScale = e->targetWheelScale;
             }
         }
         break;
     case 2: {
-        float d = TE_F(e, 0x110);
+        float d = e->wheelScaleStep;
         float v = old + d;
         if (v > lbl_806D28F0 || v < lbl_806D28F4) {
-            TE_F(e, 0x110) = -d;
+            e->wheelScaleStep = -d;
         }
-        TE_F(e, 0x10C) = Saturate_Double(v, lbl_806D28F4, lbl_806D28F0);
+        e->wheelScale = Saturate_Double(v, lbl_806D28F4, lbl_806D28F0);
         break;
     }
     }
-    if (TE_F(e, 0x10C) > old) {
-        if (TE_S32(e, 0x144) <= 0) {
-            TE_S32(e, 0x144) = 1;
-            TE_S32(e, 0x148) = 1;
+    if (e->wheelScale > old) {
+        if (e->scaleChange <= 0) {
+            e->scaleChange = 1;
+            e->wheelScaleChange = 1;
         }
-    } else if (TE_F(e, 0x10C) < old) {
-        if (TE_S32(e, 0x144) >= 0) {
-            TE_S32(e, 0x144) = -1;
-            TE_S32(e, 0x148) = -1;
+    } else if (e->wheelScale < old) {
+        if (e->scaleChange >= 0) {
+            e->scaleChange = -1;
+            e->wheelScaleChange = -1;
         }
     } else {
-        TE_S32(e, 0x144) = 0;
-        TE_S32(e, 0x148) = 0;
+        e->scaleChange = 0;
+        e->wheelScaleChange = 0;
     }
-    KartDriver_SetUniformScale_4Wheels(TE_PTR(e, 0xC), TE_F(e, 0x10C));
+    KartDriver_SetUniformScale_4Wheels(TE_PTR(e, 0xC), e->wheelScale);
 
     {
         float inc;
         float max;
-        if (TE_F(e, 0xBC) < lbl_806D28D8) {
+        if (e->tireRate < lbl_806D28D8) {
             inc = lbl_806D28D0;
         } else {
             inc = lbl_806D28F8;
         }
         max = lbl_806D28FC;
-        if (TE_U8(e, 0xB4) == 1) {
+        if (e->fullTireStrength == 1) {
             max = lbl_806D28CC;
         }
-        TE_F(e, 0xB8) = Saturate_Double(TE_F(e, 0xB8) + inc, lbl_806D28C8, max);
+        e->tireStrength = Saturate_Double(e->tireStrength + inc, lbl_806D28C8, max);
     }
     {
-        float steer = TE_F(e, 0xAC);
+        float steer = e->steer;
         float a;
-        l = TE_F(e, 0xB8);
+        l = e->tireStrength;
         r = l;
         { double d = __fabs(steer); a = d; }
         if (a > lbl_806D2900) {
@@ -174,89 +172,89 @@ void TornadoEffect_Tick(void *e)
             }
         }
     }
-    if (TE_U8(e, 0x8) == 0 || TE_U8(e, 0xC0) == 1 || TE_U8(e, 0xD2) == 1) {
+    if (e->tireEffectsEnabled == 0 || e->suppressTireEffect == 1 || e->warpTransit == 1) {
         l = lbl_806D28C8;
         r = l;
     }
     DrawEffect_SetFloat108Avg(TE_PTR(e, 0x10), l, r);
 
-    if (TE_U8(e, 0xD2) == 1) {
+    if (e->warpTransit == 1) {
         DrawEffect_SetByte10C(TE_PTR(e, 0x10), 1);
-        if (TE_S32(e, 0x13C) > 0) {
-            TE_S32(e, 0x13C)--;
-            if (TE_S32(e, 0x13C) == 0) {
+        if (e->warpFrames > 0) {
+            e->warpFrames--;
+            if (e->warpFrames == 0) {
                 DrawEffect_SetByte10C(TE_PTR(e, 0x10), 0);
-                TE_U8(e, 0xD2) = 0;
+                e->warpTransit = 0;
             }
         }
     } else {
         DrawEffect_SetByte10C(TE_PTR(e, 0x10), 0);
-        TE_S32(e, 0x13C) = 0;
+        e->warpFrames = 0;
     }
 
-    if (TE_U8(e, 0xC0) == 1) {
+    if (e->suppressTireEffect == 1) {
         DrawEffect_SetBytePairD4D5(TE_PTR(e, 0x10), 0, 0);
     } else {
-        if (TE_U8(e, 0x8) == 1) {
-            DrawEffect_SetBytePairD4D5(TE_PTR(e, 0x10), TE_S32(e, 0xC8), TE_S32(e, 0xCC));
+        if (e->tireEffectsEnabled == 1) {
+            DrawEffect_SetBytePairD4D5(TE_PTR(e, 0x10), e->leftTerrainType, e->rightTerrainType);
         } else {
             DrawEffect_SetBytePairD4D5(TE_PTR(e, 0x10), 0, 0);
         }
-        if (TE_F(e, 0xC4) > lbl_806D28C8 && TE_U8(e, 0x8) == 1) {
-            DrawEffect_SetFloat110(TE_PTR(e, 0x10), TE_F(e, 0xC4));
+        if (e->pendingTireStrength > lbl_806D28C8 && e->tireEffectsEnabled == 1) {
+            DrawEffect_SetFloat110(TE_PTR(e, 0x10), e->pendingTireStrength);
         }
-        TE_F(e, 0xC4) = lbl_806D28C8;
+        e->pendingTireStrength = lbl_806D28C8;
     }
 
     {
         float add = lbl_806D28C8;
-        st = TE_PTR(TE_PTR(e, 0xC), 0x304);
+        st = ((KartDriver *)TE_PTR(e, 0xC))->itemBus;
         if (TE_StateHasFlagLo(st, 0x20) == 1) {
-            if (TE_S32(st, 0x2C) == 1) {
+            if (st->actionMode == 1) {
                 add = lbl_806D2908;
             } else {
                 add = lbl_806D290C;
             }
         }
-        TE_F(e, 0x120) = TE_F(e, 0x120) + Saturate_Double(TE_F(e, 0x11C) + add - TE_F(e, 0x120), lbl_806D2910, lbl_806D2914);
-        TE_F(st, 0x48) = lbl_806D2918 * TE_F(e, 0x120);
+        e->lean = e->lean + Saturate_Double(e->targetLean + add - e->lean, lbl_806D2910, lbl_806D2914);
+        st->timer48 = lbl_806D2918 * e->lean;
     }
-    if (TE_U8(e, 0x12C) == 1) {
+    if (e->drawSpecialEffect == 1) {
         DrawEffect_SetByte104(TE_PTR(e, 0x10), 1);
     } else {
         DrawEffect_SetByte104(TE_PTR(e, 0x10), 0);
     }
 
-    if (TE_S32(e, 0xD4) == 0) {
+    if (e->scaleMode == 0) {
         return;
     }
-    switch (TE_S32(e, 0xD4)) {
+    switch (e->scaleMode) {
     case 1:
-        TE_F(e, 0xF0) += 0.016666668f;
-        if (TE_F(e, 0xF0) > 1.0f) {
-            TE_F(e, 0xF0) = 1.0f;
-            TE_S32(e, 0xD4) = 0;
+        e->scale.y += 0.016666668f;
+        if (e->scale.y > 1.0f) {
+            e->scale.y = 1.0f;
+            e->scaleMode = 0;
         }
         break;
     case 2: {
-        float t = TE_F(e, 0xE4);
-        float c = TE_F(e, 0xF0);
+        float t = e->targetScale.y;
+        float c = e->scale.y;
         if (c < t) {
             c += lbl_806D2924;
             if (c > t) {
-                TE_S32(e, 0xD4) = 0;
+                e->scaleMode = 0;
                 c = t;
             }
         } else if (c > t) {
             c -= lbl_806D2928;
             if (c < t) {
-                TE_S32(e, 0xD4) = 0;
+                e->scaleMode = 0;
                 c = t;
             }
         }
-        TE_F(e, 0xEC) = c;
-        TE_F(e, 0xF0) = c;
-        TE_F(e, 0xF4) = c;
+        e->scale.x = c;
+        e->scale.y = c;
+        e->scale.z = c;
         break;
     }
     case 3: {
@@ -266,14 +264,14 @@ void TornadoEffect_Tick(void *e)
         int i;
         float **tp;
         float **cp;
-        tgt = TornadoEffect_Tick_rodata_802EDC3C;
-        tgt.p[0] = &TE_F(e, 0xE0);
-        tgt.p[1] = &TE_F(e, 0xE4);
-        tgt.p[2] = &TE_F(e, 0xE8);
-        cur = TornadoEffect_Tick_rodata_802EDC48;
-        cur.p[0] = &TE_F(e, 0xEC);
-        cur.p[1] = &TE_F(e, 0xF0);
-        cur.p[2] = &TE_F(e, 0xF4);
+        tgt = TornadoEffect_Tick_rodata_802EDC3C[0];
+        tgt.p[0] = &e->targetScale.x;
+        tgt.p[1] = &e->targetScale.y;
+        tgt.p[2] = &e->targetScale.z;
+        cur = TornadoEffect_Tick_rodata_802EDC48[0];
+        cur.p[0] = &e->scale.x;
+        cur.p[1] = &e->scale.y;
+        cur.p[2] = &e->scale.z;
         done = 0;
         tp = tgt.p;
         cp = cur.p;
@@ -298,7 +296,7 @@ void TornadoEffect_Tick(void *e)
             cp++;
         }
         if (done >= 3) {
-            TE_S32(e, 0xD4) = 0;
+            e->scaleMode = 0;
         }
         break;
     }

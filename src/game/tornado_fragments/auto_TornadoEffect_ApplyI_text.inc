@@ -22,44 +22,44 @@ extern const float lbl_806D2914;
  */
 
 /* --- forward decls --- */
-void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int flag);
+void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag);
 
-static inline void TE_SetVisualState(void *e, int r, int flag)
+static inline void TE_SetVisualState(TornadoEffect *e, int r, int flag)
 {
     if (r == 0) {
         return;
     }
     if ((unsigned char)flag == 1) {
-        TE_S32(e, 0x130) = 0;
+        e->visualStateFrames = 0;
     }
-    TE_S32(e, 0x124) = r;
-    if (TE_S32(e, 0x124) == 6) {
-        TE_U8(e, 0x12C) = 1;
+    e->visualState = r;
+    if (e->visualState == 6) {
+        e->drawSpecialEffect = 1;
     }
 }
 
-static inline void TE_SetVisualState2(void *e, int r, int flag)
+static inline void TE_SetVisualState2(TornadoEffect *e, int r, int flag)
 {
     if (r == 0) {
         return;
     }
     if ((unsigned char)flag == 1) {
-        TE_S32(e, 0x134) = 0;
+        e->secondaryVisualStateFrames = 0;
     }
-    TE_S32(e, 0x128) = r;
+    e->secondaryVisualState = r;
 }
 
 #ifdef __MWERKS__
 void TornadoEffect_ApplyItemVisual_Primary(); /* the call below passes two arguments */
 #else
-void TornadoEffect_ApplyItemVisual_Primary(void *e, int item, int eq);
+void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq);
 #endif
 
 /* ApplyItemVisual_Compact's steps, as inlined at the end of Primary (the
  * self-call there passes no eq). */
-static inline void TE_ReapplyCompact(void *e, int item, int flag)
+static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
 {
-    int prev = TE_S32(e, 0x14C);
+    int prev = e->primaryItem;
     int eq = item == prev;
     unsigned char same = eq != 0;
     int r;
@@ -72,16 +72,16 @@ static inline void TE_ReapplyCompact(void *e, int item, int flag)
         TornadoEffect_ApplyItemVisual_Primary(e, prev, 0); /* eq is never read */
 #endif
     }
-    TE_S32(e, 0x14C) = item;
+    e->primaryItem = item;
     r = 0;
     r2 = 0;
     switch (item) {
     case 0x19:
         if (!same) {
-            TE_S32(e, 0xD4) = 2;
-            TE_F(e, 0xE0) = lbl_806D2914;
-            TE_F(e, 0xE4) = lbl_806D2914;
-            TE_F(e, 0xE8) = lbl_806D2914;
+            e->scaleMode = 2;
+            e->targetScale.x = lbl_806D2914;
+            e->targetScale.y = lbl_806D2914;
+            e->targetScale.z = lbl_806D2914;
         }
         break;
     case 0x1B:
@@ -130,7 +130,7 @@ static inline void TE_ReapplyCompact(void *e, int item, int flag)
 
 /* Undoes the visual state of an item; then re-applies whichever item is
  * still active. */
-void TornadoEffect_ApplyItemVisual_Primary(void *e, int item, int eq)
+void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq)
 {
     int r = 0;
     int r2 = 0;
@@ -157,16 +157,16 @@ void TornadoEffect_ApplyItemVisual_Primary(void *e, int item, int eq)
             break;
         case 0x19:
         case 0x92:
-            TE_S32(e, 0xD4) = 2;
-            TE_F(e, 0xE0) = lbl_806D28CC;
-            TE_F(e, 0xE4) = lbl_806D28CC;
-            TE_F(e, 0xE8) = lbl_806D28CC;
+            e->scaleMode = 2;
+            e->targetScale.x = lbl_806D28CC;
+            e->targetScale.y = lbl_806D28CC;
+            e->targetScale.z = lbl_806D28CC;
             break;
         case 0x98:
-            TE_S32(e, 0xD4) = 3;
-            TE_F(e, 0xE0) = lbl_806D28CC;
-            TE_F(e, 0xE4) = lbl_806D28CC;
-            TE_F(e, 0xE8) = lbl_806D28CC;
+            e->scaleMode = 3;
+            e->targetScale.x = lbl_806D28CC;
+            e->targetScale.y = lbl_806D28CC;
+            e->targetScale.z = lbl_806D28CC;
             break;
         case 0x0E:
         case 0x10:
@@ -223,42 +223,42 @@ void TornadoEffect_ApplyItemVisual_Primary(void *e, int item, int eq)
             r2 = 10;
             break;
         case 0x6B:
-            TE_S32(e, 0xD4) = 2;
-            TE_F(e, 0xE0) = lbl_806D28CC;
-            TE_F(e, 0xE4) = lbl_806D28CC;
-            TE_F(e, 0xE8) = lbl_806D28CC;
+            e->scaleMode = 2;
+            e->targetScale.x = lbl_806D28CC;
+            e->targetScale.y = lbl_806D28CC;
+            e->targetScale.z = lbl_806D28CC;
             break;
         }
     }
     if (r != 0) {
         if (r == 6) {
-            if (TE_U8(e, 0x0) == 0) {
-                TE_S32(e, 0x104) = 0;
+            if (e->mode == 0) {
+                e->wheelScaleMode = 0;
             }
-            TE_S32(e, 0x104) = 1;
-            TE_F(e, 0x108) = lbl_806D28CC;
-            if (TE_F(e, 0x108) > TE_F(e, 0x10C)) {
-                TE_F(e, 0x110) = lbl_806D28D0;
+            e->wheelScaleMode = 1;
+            e->targetWheelScale = lbl_806D28CC;
+            if (e->targetWheelScale > e->wheelScale) {
+                e->wheelScaleStep = lbl_806D28D0;
             } else {
-                TE_F(e, 0x110) = lbl_806D28F8;
+                e->wheelScaleStep = lbl_806D28F8;
             }
-            TE_U8(e, 0x12C) = 0;
+            e->drawSpecialEffect = 0;
         }
-        TE_S32(e, 0x124) = 0;
+        e->visualState = 0;
     }
     if (r2 != 0) {
-        TE_S32(e, 0x128) = 0;
+        e->secondaryVisualState = 0;
     }
-    if (item == TE_S32(e, 0x14C)) {
-        TE_S32(e, 0x14C) = -1;
+    if (item == e->primaryItem) {
+        e->primaryItem = -1;
     } else {
-        TE_S32(e, 0x150) = -1;
+        e->secondaryItem = -1;
     }
-    prev = TE_S32(e, 0x14C);
+    prev = e->primaryItem;
     if (prev != -1) {
         TE_ReapplyCompact(e, prev, 1);
-    } else if (TE_S32(e, 0x150) != -1) {
-        TornadoEffect_ApplyItemVisual_Secondary(e, TE_S32(e, 0x150), 1);
+    } else if (e->secondaryItem != -1) {
+        TornadoEffect_ApplyItemVisual_Secondary(e, e->secondaryItem, 1);
     }
 }
 

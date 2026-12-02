@@ -10,13 +10,13 @@
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x80058510 size:0x24 */
-void TornadoEffect_SetField128AndMaybeClear134(void *e, int v, unsigned char reset) {
+void TornadoEffect_SetField128AndMaybeClear134(TornadoEffect *e, int v, unsigned char reset) {
     if (v == 0) {
         return;
     }
     if (reset == 1) {
-        TE_S32(e, 0x134) = 0;
+        e->secondaryVisualStateFrames = 0;
     }
-    TE_S32(e, 0x128) = v;
+    e->secondaryVisualState = v;
 }
 

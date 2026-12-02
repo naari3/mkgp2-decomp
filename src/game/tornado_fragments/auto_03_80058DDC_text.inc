@@ -10,7 +10,7 @@
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x80058DDC size:0xC */
-void TornadoEffect_TriggerField140(void *e) {
-    TE_S32(e, 0x140) = 2;
+void TornadoEffect_TriggerField140(TornadoEffect *e) {
+    e->shadowAreaFrames = 2;
 }
 

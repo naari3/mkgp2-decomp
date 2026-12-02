@@ -1,37 +1,97 @@
-/*
- * TornadoEffect reversed-extab bundle.
- *
- * The included fragments are generated from the target assembly with
- * tools/extract_fn_asm.py.  Keep their order in lockstep with .text.
- */
+/* Tornado visual controller. Its fragments follow the target text order. */
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
+#include "game/types/Vec.h"
 
-/* Helpers for the functions already converted to C. */
+/* Constants shared by the effect's animation and render functions. */
 extern const float lbl_806D28C8; /* 0.0f */
 extern const float lbl_806D28CC; /* 1.0f */
 extern const float lbl_806D28D0;
 extern const float lbl_806D28F8;
 extern unsigned int TornadoEffect_rodata_802EDC30[];
-#define TE_F(p, o) (*(float *)((char *)(p) + (o)))
-#define TE_U8(p, o) (*(unsigned char *)((char *)(p) + (o)))
-#define TE_S32(p, o) (*(int *)((char *)(p) + (o)))
 #define TE_PTR(p, o) (*(void **)((char *)(p) + (o)))
-typedef struct { float x, y, z; } TornadoSpawnPos;
-typedef struct { float a0, a1, a2, a3, b0, b1, b2, b3, c0, c1, c2, c3, d0, d1, d2, d3; } TornadoMtx16;
-#define TE_SPAWN_POS (*(const TornadoSpawnPos *)TornadoEffect_rodata_802EDC30)
+#define TE_SPAWN_POS (*(const Vec *)TornadoEffect_rodata_802EDC30)
 void DrawEffect_SetBytePairD4D5(void *, signed char, signed char);
 void DrawEffect_SetByte10C(void *, int);
 unsigned int Terrain_ApplyCup2FlagPatch(unsigned int);
 int Terrain_FlagsToTypeId(unsigned int);
 float Saturate_Double(float, float, float);
 #ifdef __MWERKS__
-void *DrawEffect_SpawnWithDescriptor(int, TornadoSpawnPos);
+void *DrawEffect_SpawnWithDescriptor(int, Vec);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void * DrawEffect_SpawnWithDescriptor(int, TornadoSpawnPos *);
-static inline void * DrawEffect_SpawnWithDescriptor_ByValue(int a0, TornadoSpawnPos a1) { return DrawEffect_SpawnWithDescriptor(a0, &a1); }
+struct DrawEffect;
+extern struct DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
+static inline struct DrawEffect *DrawEffect_SpawnWithDescriptor_ByValue(unsigned char type, Vec pos)
+{
+    return DrawEffect_SpawnWithDescriptor(type, &pos);
+}
 #define DrawEffect_SpawnWithDescriptor DrawEffect_SpawnWithDescriptor_ByValue
 #endif
 void Object_RenderJObjTree(void *, int);
+
+#pragma cplusplus on
+typedef struct TornadoEffect TornadoEffect;
+struct TEVec3 {
+    float x, y, z;
+    TEVec3() {}
+    ~TEVec3();
+};
+
+struct TornadoEffect {
+    unsigned char mode;
+    int characterId;
+    unsigned char tireEffectsEnabled;
+    /* These four-byte slots are also used by the GameCube-format callers. */
+    int xC;
+    int x10;
+    int x14;
+    float wheelHeight;
+    float modelMatrix[16];
+    TEVec3 matrixRow;
+    float localMatrix[16];
+    int xA8;
+    float steer;
+    float initialTireStrength;
+    unsigned char fullTireStrength;
+    float tireStrength;
+    float tireRate;
+    unsigned char suppressTireEffect;
+    float pendingTireStrength;
+    int leftTerrainType;
+    int rightTerrainType;
+    unsigned char flagD0, flagD1, warpTransit;
+    int scaleMode;
+    char padD8[8];
+    TEVec3 targetScale;
+    TEVec3 scale;
+    unsigned char flagF8;
+    float valueFC;
+    int renderFrames;
+    int wheelScaleMode;
+    float targetWheelScale;
+    float wheelScale;
+    float wheelScaleStep;
+    float spinAngle;
+    float previousSpinAngle;
+    float targetLean;
+    float lean;
+    int visualState;
+    int secondaryVisualState;
+    unsigned char drawSpecialEffect;
+    int visualStateFrames;
+    int secondaryVisualStateFrames;
+    int itemCooldown;
+    int warpFrames;
+    int shadowAreaFrames;
+    int scaleChange;
+    int wheelScaleChange;
+    int primaryItem;
+    int secondaryItem;
+    TornadoEffect(unsigned char a, int b, int c, unsigned char d, float x, float y, float z);
+};
+
+#pragma cplusplus off
 
 #include "tornado_fragments/auto_TornadoEffect_InitDe_text.inc"
 #include "tornado_fragments/auto_TornadoEffect_Ctor_text.inc"
@@ -54,3 +114,13 @@ void Object_RenderJObjTree(void *, int);
 #include "tornado_fragments/auto_TornadoEffect_ApplyI_text_1.inc"
 #include "tornado_fragments/auto_TornadoEffect_ApplyI_text_2.inc"
 #include "tornado_fragments/auto_03_80058DDC_text.inc"
+
+/* The linked deleting destructor and exception record are owned by StrPcb.c.
+ * fakematch (exception layout): emit this TU's weak copy after the controller
+ * functions, with no duplicate exception record. Natural: an empty inline
+ * destructor in TEVec3 itself. */
+#pragma cplusplus on
+#pragma exceptions off
+inline TEVec3::~TEVec3() {}
+#pragma exceptions reset
+#pragma cplusplus off

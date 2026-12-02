@@ -24,16 +24,16 @@ extern const float lbl_806D2938;
 
 
 #pragma use_lmw_stmw on
-void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int flag)
+void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag)
 {
-    int prev = TE_S32(e, 0x150);
+    int prev = e->secondaryItem;
     int eq = item == prev;
     unsigned char same = eq != 0;
     int r;
     if (prev != -1) {
         TornadoEffect_ApplyItemVisual_Primary(e, prev, eq);
     }
-    TE_S32(e, 0x150) = item;
+    e->secondaryItem = item;
     r = 0;
     switch (item) {
     case 0x36:
@@ -48,15 +48,15 @@ void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int flag)
     if (r == 0) {
         switch (item) {
         case 0x5C:
-            if (TE_U8(e, 0x0) == 0 && !same) {
-                TE_S32(e, 0x104) = 2;
-                TE_F(e, 0x110) = lbl_806D28D0;
+            if (e->mode == 0 && !same) {
+                e->wheelScaleMode = 2;
+                e->wheelScaleStep = lbl_806D28D0;
             }
             r = 6;
             break;
         case 0x5D:
             if (!same) {
-                TE_F(e, 0x10C) = lbl_806D2938;
+                e->wheelScale = lbl_806D2938;
             }
             r = 6;
             break;
@@ -88,27 +88,27 @@ void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int flag)
             break;
         case 0x92:
             if (!same) {
-                TE_S32(e, 0xD4) = 2;
-                TE_F(e, 0xE0) = lbl_806D28F4;
-                TE_F(e, 0xE4) = lbl_806D28F4;
-                TE_F(e, 0xE8) = lbl_806D28F4;
+                e->scaleMode = 2;
+                e->targetScale.x = lbl_806D28F4;
+                e->targetScale.y = lbl_806D28F4;
+                e->targetScale.z = lbl_806D28F4;
             }
             break;
         case 0x4F:
-            Object_SetJObjPositionXYZ(TE_PTR(e, 0xA8), TE_F(e, 0x4C), TE_F(e, 0x50), TE_F(e, 0x54));
-            if (TE_U8(e, 0x8) == 1) {
+            Object_SetJObjPositionXYZ(TE_PTR(e, 0xA8), e->modelMatrix[12], e->modelMatrix[13], e->modelMatrix[14]);
+            if (e->tireEffectsEnabled == 1) {
                 Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), 0, lbl_806D28D4);
             } else {
                 Object_SetColorAlphaOnly(TE_PTR(e, 0xA8), 0, lbl_806D28D8);
             }
-            TE_S32(e, 0x100) = 0x3C;
+            e->renderFrames = 0x3C;
             break;
         case 0x6B:
             if (!same) {
-                TE_S32(e, 0xD4) = 2;
-                TE_F(e, 0xE0) = lbl_806D2900;
-                TE_F(e, 0xE4) = lbl_806D2900;
-                TE_F(e, 0xE8) = lbl_806D2900;
+                e->scaleMode = 2;
+                e->targetScale.x = lbl_806D2900;
+                e->targetScale.y = lbl_806D2900;
+                e->targetScale.z = lbl_806D2900;
             }
             break;
         case 0x50:
@@ -120,7 +120,7 @@ void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int flag)
     if (r != 0) {
         TE_SetVisualState(e, r, flag);
     } else if (!same) {
-        TE_S32(e, 0x138) = 0x1E;
+        e->itemCooldown = 0x1E;
     }
 }
 #pragma use_lmw_stmw reset

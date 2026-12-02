@@ -25,7 +25,7 @@ extern unsigned int TornadoEffect_rodata_802EDC30[];
 /* 0x80057960 size:0x78 */
 void fn_80057960(void *e, float x, float y, float z) {
     if (TE_PTR(e, 0x14)) {
-        TornadoSpawnPos pos = TE_SPAWN_POS;
+        Vec pos = TE_SPAWN_POS;
         pos.x = x;
         pos.y = y;
         pos.z = z;
