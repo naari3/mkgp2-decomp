@@ -100,7 +100,7 @@ extern void AmSrv_SetMemBase(u8 ch);
 extern void fn_80291690(u8 ch);
 extern void fn_802916E4(u8 ch);
 extern void AmSrv_Ack(u8 ch);
-extern void fn_80293070(u32* cfg);
+extern void AcSock_Init(u32* cfg);
 extern BOOL AmSys_ExiRelease(s32);
 extern BOOL AmSys_ExiAcquire(s32, s32);
 

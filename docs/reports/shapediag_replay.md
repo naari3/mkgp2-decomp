@@ -61,7 +61,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register lever, other classes shown | inline-boundary | `ClSound_InitSoundSystem` | 0b362350 | 483/483 | 13 | operand-order (3) |  |
 | register lever, other classes shown | inline-matched-sibling | `Draw__Q29nsG2DLoad6clTileFv` | e65ad939 | 137/137 | 2 | order:load (1) |  |
 | register lever, other classes shown | loop-unroll-budget | `AmJvs_GetCoinsNoLock` | afe7ea51 | 87/87 | 0 | select:compare (1) | select:compare: target `ble` / ours `beq` |
-| register lever, other classes shown | loop-unroll-budget | `fn_80293070` | 833c85a8 | 107/108 | 61 | address:materialise (2), order:store (3) | address:materialise: target has lix1 |
+| register lever, other classes shown | loop-unroll-budget | `AcSock_Init` | 833c85a8 | 107/108 | 61 | address:materialise (2), order:store (3) | address:materialise: target has lix1 |
 | register lever, other classes shown | named-local-among-inline-temps | `fn_8019C6B4` | 9f253c6a | 350/350 | 7 | order:store (1) |  |
 | register lever, other classes shown | saved-reg-first-handout-order | `Update__19clCSSceneAccoladeTAFv` | 8853f176 | 808/808 | 35 | order:loopstep (1), operand-order (1) | order:loopstep: registers are identical too: only the schedule differs |
 | hit | anchor-addi-object-boundary | `Sci2Card_BuildRetryReceiptLine` | 90b91fb3 | 386/394 | 68 | loop:shape (1), select:indexed (9), select:muldiv (1), load:ours-reloads (8), copy:target-extra (1), copy:ours-extra (9), address:materialise (11), order:expr (1), imm (1) | loop:shape: target - / ours bx1 lix1 |

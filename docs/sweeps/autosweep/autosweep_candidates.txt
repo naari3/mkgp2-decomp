@@ -47,7 +47,7 @@
 45 16 src/game/anon_80209FA4_nm2.cpp game/anon_80209FA4_nm2 fn_8020A6CC -
 46 16 src/game/mapobject/clModelM_Ctor.cpp game/mapobject/fn_8017BCF8 __ct__8clModelMFP10clNormal3DP8ModelDef -
 47 16 src/sysdolphin/baselib/tobj_info_nm.c sysdolphin/baselib/tobj_info_nm TObjInfoInit -
-48 16 src/triforce/acsocket_nm7.c triforce/acsocket_nm7 fn_80292D18 -
+48 16 src/triforce/acsocket_nm7.c triforce/acsocket_nm7 AcSock_ReadRxChunk -
 49 16 src/triforce/amnet_nm3.c triforce/amnet_nm3 fn_8028C644 -
 50 17 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F19C8 2.0
 51 17 src/game/clFlowClass_Update.cpp game/clFlowClass_Update clFlowClass_Update -

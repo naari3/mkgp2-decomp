@@ -23,7 +23,7 @@ extern const char lbl_806D31A8[7];
 extern int acSelect(int count, void *readSet, void *writeSet, void *exceptSet,
                     SendTimeout *timeout);
 extern int acSend(int socket, const void *source, int length, int flags);
-extern int fn_802929BC(const void *source, void *destination, int length);
+extern int AcSock_WriteTxBuf(const void *source, void *destination, int length);
 extern int TCPConn_LogError(int result, int socket, const char *operation);
 extern void *memset(void *destination, int fill, unsigned long length);
 
@@ -82,7 +82,7 @@ int TCPConn_PollSend(TCPConnSendView *self)
     }
     self->headerActive = 0;
     if (TCPConn_Writable(self->socket) == 0) return 0;
-    fn_802929BC(self->buffer, self->transferBuffer, self->writePosition);
+    AcSock_WriteTxBuf(self->buffer, self->transferBuffer, self->writePosition);
     acSend(self->socket, self->transferBuffer, self->writePosition, 0);
     self->writePosition = 0;
     self->headerPosition = 0;

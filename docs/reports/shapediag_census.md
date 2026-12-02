@@ -118,7 +118,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 96.49 | game/CardSaveData_Parser | `Card_VerifyChecksum` | 141/141 | 39 | order:store (1) |  |
 | 96.49 | game/fn_801D4DC0 | `fn_801D4DC0` | 141/141 | 39 | order:store (1) |  |
 | 96.29 | game/anon_801D286C | `fn_801D286C` | 424/426 | 141 | loop:shape (1), select:bool (1), select:muldiv (1), address:materialise (1), imm (5), length:other (2) | loop:shape: target bnex1 lix2 / ours - |
-| 96.27 | triforce/acsocket_nm7 | `fn_80292D18` | 67/66 | 4 | copy:target-extra (1), order:expr (1) |  |
+| 96.27 | triforce/acsocket_nm7 | `AcSock_ReadRxChunk` | 67/66 | 4 | copy:target-extra (1), order:expr (1) |  |
 | 96.16 | game/SpecialFaceMesh_Raycast | `SpecialFace_RaycastSegment` | 285/284 | 104 | load:target-reloads (1), order:store (1), order:load (3), imm (1) | load:target-reloads: 1 reload(s); `lfs f9,32(r5)` was already loaded 19 insns earlier (0 stores, 0 calls in between; memory) |
 | 96.10 | game/ranking_display | `ranking_display` | 624/622 | 46 | select:bool (1), select:indexed (2), extend (3), load:target-reloads (1), copy:target-extra (1), address:materialise (1), select:other (1), length:other (6) | select:bool: ours computes the flag with arithmetic (neg), the other side branches |
 | 96.08 | game/HomingMarkerUpdate | `fn_80172948` | 730/730 | 84 | load:target-reloads (3), load:ours-reloads (1), order:store (5), imm (1), select:other (1), length:other (3) | load:target-reloads: target lfsx1 / ours - (no identical earlier load found: may be a different value) |
@@ -135,7 +135,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 94.25 | game/SpecialFaceMesh_Raycast | `SpecialFaceMesh_Raycast` | 99/96 | 24 | load:target-reloads (1), order:load (1), imm (1), length:other (4) | load:target-reloads: target lfsx2 / ours - (no identical earlier load found: may be a different value) |
 | 93.97 | game/QuadFrame_FromCornerPtrs | `QuadFrame_FromCornerPtrs` | 274/271 | 86 | select:fused (1), load:target-reloads (2), load:ours-reloads (2), order:store (2), order:load (2), stack:offset (3), length:other (5) | select:fused: ours fuses, the target does not |
 | 93.82 | game/anon_80209FA4_nm3 | `fn_8020A788` | 17/16 | 1 | copy:target-extra (1) |  |
-| 93.42 | triforce/acsocket_nm6 | `fn_80292AD8` | 73/72 | 6 | copy:target-extra (1), order:blocks (1), order:expr (1) | order:blocks: the run contains branches |
+| 93.42 | triforce/acsocket_nm6 | `AcSock_WriteTxChunk` | 73/72 | 6 | copy:target-extra (1), order:blocks (1), order:expr (1) | order:blocks: the run contains branches |
 | 92.98 | triforce/random_nm1 | `AmRand_Chance` | 52/52 | 13 | select:muldiv (2), address:materialise (1) | select:muldiv: target - / ours mullw |
 | 90.39 | game/fn_801D92D0 | `fn_801D92D0` | 368/368 | 16 | order:store (6), order:load (4) | order:store: target loads BEFORE the store (no alias assumed in the target) |
 | 90.10 | game/fn_801D8E28 | `fn_801D8E28` | 214/214 | 43 | order:store (4) | order:store: target loads BEFORE the store (no alias assumed in the target) |

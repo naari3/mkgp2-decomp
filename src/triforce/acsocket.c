@@ -99,7 +99,7 @@ s32 acSelect(s32 nfds, void* rd, void* wr, void* ex, void* tv) {
     k->result = 0;
     memset(&k->addrOff, 0, 0x10);
     OSSignalSemaphore(sem);
-    fn_80291C7C(k, rd, &rdOff, wr, &wrOff, ex, &exOff, tv, &tvOff);
+    AcSock_PackSelectSets(k, rd, &rdOff, wr, &wrOff, ex, &exOff, tv, &tvOff);
     k->cmd = 12;
     k->result = fn_8028FA70(nfds, State.devBase + rdOff, State.devBase + wrOff, State.devBase + exOff,
                             State.devBase + tvOff);

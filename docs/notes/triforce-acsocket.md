@@ -22,7 +22,7 @@ c16_u5: acBind inline GetSocketBuffer(n,&off) plus ClearBindBuffer(k,&off), reta
 ## c17_u24_20261107
 Source: Codex worker c17_u24_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c17_u24: acsocket_nm7 remains NonMatching, native gain 0. Fresh direct objdiff: fn_80292D18 89.23881 -> 96.268654 by static inline ReceiveBuffer(dst,off,mis,&al); it restores off/dst/len homes and early aligned-offset calculation. Remaining selected-buffer direct r27 versus target short-lived r4 plus late save, rounded-end add association, source 264 vs target268. InitSocket inline helper called four times improves initializer34.037384 ->73.76636 and restores target428B/frame10/save r31, but signed loop backedge versus target CTR16 and scratch scheduling remain. Natural for unrolls8, single-helper do/while56.093456. Poll explicit return capture invariant; descriptor helper swaps socket/semaphore homes; completion helper adds branch. ReadResponse per-case scopes, target declaration ordering and inline ReadSocketAddress do not improve baseline. BSS remains original 94.11732%: AcState currently combines target header and socket array; no new padding/storage changes. Final full fallback DOL SHA1 exact.
+c17_u24: acsocket_nm7 remains NonMatching, native gain 0. Fresh direct objdiff: AcSock_ReadRxChunk 89.23881 -> 96.268654 by static inline ReceiveBuffer(dst,off,mis,&al); it restores off/dst/len homes and early aligned-offset calculation. Remaining selected-buffer direct r27 versus target short-lived r4 plus late save, rounded-end add association, source 264 vs target268. InitSocket inline helper called four times improves initializer34.037384 ->73.76636 and restores target428B/frame10/save r31, but signed loop backedge versus target CTR16 and scratch scheduling remain. Natural for unrolls8, single-helper do/while56.093456. Poll explicit return capture invariant; descriptor helper swaps socket/semaphore homes; completion helper adds branch. ReadResponse per-case scopes, target declaration ordering and inline ReadSocketAddress do not improve baseline. BSS remains original 94.11732%: AcState currently combines target header and socket array; no new padding/storage changes. Final full fallback DOL SHA1 exact.
 
 ## c18_u121_20261107
 Source: Codex worker c18_u121_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 44 B.
@@ -67,7 +67,7 @@ c21_u187: acAccept89.90991 ->94.675674 via byte-pointer board arithmetic (b+4)+S
 ## c21_u191_20261108
 Source: Codex worker c21_u191_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c21_u191: initializer fn_80293070 81.98131 ->82.71028 by complete-body static inline InitSockets plus exported ABI wrapper. InitSocket ready parameter is byte-invariant81.98131; H2 GC/2.0 and2.6 both82.71028, production1.3.2 retained. Source432 versus target428: ready1 and limit63 remain rematerialized inside CTR16, State/index/comparison/multiply scratch homes and scheduling differ. regswap_classify reports r0/reg+other/multi/after_call/load,81 differing aligned rows. No pool ownership residual, single function prevents B. No flag/range/header/data edits or native gain; existing fallback DOL SHA1 exact.
+c21_u191: initializer AcSock_Init 81.98131 ->82.71028 by complete-body static inline InitSockets plus exported ABI wrapper. InitSocket ready parameter is byte-invariant81.98131; H2 GC/2.0 and2.6 both82.71028, production1.3.2 retained. Source432 versus target428: ready1 and limit63 remain rematerialized inside CTR16, State/index/comparison/multiply scratch homes and scheduling differ. regswap_classify reports r0/reg+other/multi/after_call/load,81 differing aligned rows. No pool ownership residual, single function prevents B. No flag/range/header/data edits or native gain; existing fallback DOL SHA1 exact.
 
 ## c22_u161_20261109
 Source: Codex worker c22_u161_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -87,19 +87,19 @@ c25_u98: acAccept96.11712 ->96.60361 by lifting lenOff/addrOff from inline Accep
 ## c26_u76_20261110
 Source: Codex worker c26_u76_20261110 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c26_u76: fn_80292D18 improves96.268654->99.850746 with p=(u8*)(void*)ReceiveBuffer(...) (rule76 cast-keeps-copy-of-cse-temp) plus rounded end ((len+off)+0x1F) (rule84 three-term-sum-grouping-rotation). Now target268B and exact all but addi/add source operands: ours off+31 then len, target len+31 then off. H3 pointer sum and H4 size inline revert93.1194; H5 named expanded buffer98.283585 adds branch-local mr; H6 signed offset invariant99.850746. BSS94.11732 unchanged. All drafts/JSON build/w/c26_u76. NonMatching, no native gain.
+c26_u76: AcSock_ReadRxChunk improves96.268654->99.850746 with p=(u8*)(void*)ReceiveBuffer(...) (rule76 cast-keeps-copy-of-cse-temp) plus rounded end ((len+off)+0x1F) (rule84 three-term-sum-grouping-rotation). Now target268B and exact all but addi/add source operands: ours off+31 then len, target len+31 then off. H3 pointer sum and H4 size inline revert93.1194; H5 named expanded buffer98.283585 adds branch-local mr; H6 signed offset invariant99.850746. BSS94.11732 unchanged. All drafts/JSON build/w/c26_u76. NonMatching, no native gain.
 
 ## c27_u1_20261111
 Source: Codex worker c27_u1_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 268 B.
 
-c27_u1: fn_80292D18 99.850746 ->100 naturally using named unsigned rounded-end accumulator: end=(u32)len+0x1F; end=off+end; size=(end&~0x1F)-al. Unlike one expression, this retains len+31 as target first operation; +=off alone reverses final add operands. Rule expr-operand-order; inverse of single-expr-local. Existing storage separated verbatim to NonMatching acsocket_nm7_storage; 1 native function/268B, full DOL SHA1 exact.
+c27_u1: AcSock_ReadRxChunk 99.850746 ->100 naturally using named unsigned rounded-end accumulator: end=(u32)len+0x1F; end=off+end; size=(end&~0x1F)-al. Unlike one expression, this retains len+31 as target first operation; +=off alone reverses final add operands. Rule expr-operand-order; inverse of single-expr-local. Existing storage separated verbatim to NonMatching acsocket_nm7_storage; 1 native function/268B, full DOL SHA1 exact.
 
-c27_u1 follow-up (om, 2026-11-11): the acsocket_nm7_storage.c split is undone (n3-20261110-1932, matching_rules section 2 rule 5): the four BSS objects are back in acsocket_nm7.c, which is NonMatching again because their layout still falls back to the target; fn_80292D18 stays C at 100 %.
+c27_u1 follow-up (om, 2026-11-11): the acsocket_nm7_storage.c split is undone (n3-20261110-1932, matching_rules section 2 rule 5): the four BSS objects are back in acsocket_nm7.c, which is NonMatching again because their layout still falls back to the target; AcSock_ReadRxChunk stays C at 100 %.
 
 ## Aligned transmit buffer
 
 The receive-side compiler, GC/1.3.2, also reproduces all 73 instructions of
-fn_80292AD8. GC/3.0a5 folded the bounce selection into r28 and moved the
+AcSock_WriteTxChunk. GC/3.0a5 folded the bounce selection into r28 and moved the
 memcpy length beside the call. Return the selected buffer as a void pointer
 and compute the aligned offset after selection. This leaves the transient
 pointer in r7 and the call-spanning pointer in r28. The length plus 31,

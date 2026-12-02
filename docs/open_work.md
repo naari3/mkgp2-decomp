@@ -140,7 +140,7 @@ build each unless noted:
   per-field indexing) all give `add base, idx`.
 - Stated natural form only: RankLog get_title_name_global 98.75%,
   SpriteAnim_DrawFrames without the pragma 97.97%, clMrrDisp2 `AddOffset` 99.76%,
-  amnet_nm3 fn_8028CB64 96.18%, acsocket_nm6 fn_80292AD8 99.93%.
+  amnet_nm3 fn_8028CB64 96.18%, acsocket_nm6 AcSock_WriteTxChunk 99.93%.
 - RivalRun_CalcPathDistance (GC/2.6): ONE helper for both searches with
   `dist = K;` in front gives 99.94%; all that is left is `lfs f27; fmr
   f31,f27` against the target's `lfs f31; fmr f27,f31`. Trace: the constant

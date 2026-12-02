@@ -46,7 +46,7 @@ Q045|UpdateMarkers__9clCrsDispFv (MinimapHud::UpdateMarkers) | game/anon_80218F4
 Q046|acInetAddr (also acConnect/acBind/acModifyMyIPaddr) | triforce/acsocket_nm3 (nm2/nm4/nm5) | 95.82 | Register allocation / scheduling only
 Q047|acBind | triforce/acsocket_nm5 | 96.76 | Register allocation / scheduling only
 Q048|acAccept | triforce/acsocket_nm5 | 89.5 | Register allocation / scheduling only
-Q049|fn_80292AD8 (tx DMA write) | triforce/acsocket_nm6 | 93.4 | Register allocation / scheduling only
+Q049|AcSock_WriteTxChunk (tx DMA write) | triforce/acsocket_nm6 | 93.4 | Register allocation / scheduling only
 Q050|all 28 fns (cLNormal3DWrap) | game/cLNormal3DWrap | 100 (TU NonMatching) | Register allocation / scheduling only
 Q051|all 7 fns (WarpZoneVector_Reserve) | game/WarpZoneVector_Reserve | 100 (TU NonMatching) | Register allocation / scheduling only
 Q052|CollisionFile_Load | game/CollisionFile_Load | 97.6 | Register allocation / scheduling only
@@ -190,7 +190,7 @@ Q189|fn_80146000 (vector::at with throw out_of_range) | game/RankPanel_80144430 
 Q190|fn_80158CE4 (option menu, time-attack records page draw) | game/SceneList_80157EA8 |  | Still inline asm (the report counts these as 100%)
 Q191|Update__18clCSSceneCourceAdjFv | game/Scene_8015B790 |  | Pragma hints from a per-function `opt_*` sweep (2026-11-07)
 Q192|TaMode_Init | game/TaMode_Init |  | Pragma hints from a per-function `opt_*` sweep (2026-11-07)
-Q193|fn_80292AD8 | triforce/acsocket_nm6.c (GC/3.0a5) | 93.42 | Parked 2026-11-07 22:10 (mid-range thread)
+Q193|AcSock_WriteTxChunk | triforce/acsocket_nm6.c (GC/3.0a5) | 93.42 | Parked 2026-11-07 22:10 (mid-range thread)
 Q194|fn_801F27B4 | game/fn_801F27B4.cpp | 79.95 | Parked 2026-11-07 22:10 (mid-range thread)
 Q195|Update__13clCSPartsGoalFv (LogoAnim update) | game/LogoAnim | asm (C draft is 3 lines off). The draft is the whole function in C++ with float literals, removing the manual extab entry and its two renames. Everything matches except one FPR: in the `t < 105` block the target puts `sx` in f28 (a f30, sy f29, f31 unused), the draft puts it in f31. The other two-call block matched once `y` was assigned inside the call argument (`..., y = 300.0f - 4.0f * a, ...`) and the block locals were declared `sy, a, y, sx`. | Parked 2026-11-07 22:10 (mid-range thread)
 Q196|ItemEffectBus_ApplyItemEventClear | game/ItemEffectBus | asm (C draft is 1 instruction off). The draft is a 0x121-case switch (case bodies in address order; the five `bits = const` groups, then one `ClearMaskI(bus, X)` inline per Commit case, then `default: return;`) with the ClearByTable8 tail as a static inline. It needs the TU's .data split to start at 0x803FF4E0 so it owns jumptable_803FF4E0, plus a `@N` -> jumptable_803FF4E0 rename. Writing the masks as `ClearMaskI(bus, bit)` (`bus->mask & ~mask`) is what keeps case 0x5A's `and` with -1 unfolded. Left: cases 0x1A/0x23 store `driver->0x2B1 = 0` from `li r4, 0`; ours uses r0. | Parked 2026-11-07 22:10 (mid-range thread)

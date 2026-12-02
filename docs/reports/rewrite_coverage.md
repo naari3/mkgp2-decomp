@@ -207,7 +207,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_801D4DC0 (game/fn_801D4DC0) | 96.49 | saved/reg+sched/other | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_801D286C (game/anon_801D286C) | 96.29 | r0/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | Race_PerFrameTickAndAudio (game/RacePerFrame) | 96.28 | r0/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
-| fn_80292D18 (triforce/acsocket_nm7) | 96.27 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| AcSock_ReadRxChunk (triforce/acsocket_nm7) | 96.27 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_8021C070 (game/anon_8021BC44_nm1) | 96.27 | r0/reg+other/float_const | - | `real-definition-type`, `literal-vs-extern`, `expr-operand-order` |
 | get_title_name_global (game/RankLog) | 96.21 | r0/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | Card_VerifyChecksum (game/Card_VerifyChecksum) | 96.21 | saved/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
@@ -237,7 +237,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_80255154 (game/acLib_nm1) | 93.79 | volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | DbgScene_PreloadResourceTree (game/DbgMenu) | 93.55 | saved+volatile/reg+other/other | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | CardCreate_Page (game/CardCreate_Page) | 93.44 | volatile/reg+other/address_calc | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
-| fn_80292AD8 (triforce/acsocket_nm6) | 93.42 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
+| AcSock_WriteTxChunk (triforce/acsocket_nm6) | 93.42 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | AmRand_Chance (triforce/random_nm1) | 92.98 | r0/reg+sched/address_calc | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | ExplosionTumble_Init (game/ExplosionTumble_Init) | 92.82 | mixed/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | __dt__7clEzTopFv (game/MenuModeLane) | 92.73 | volatile/reg+sched/const | - | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |

@@ -37,5 +37,5 @@
 {"fn": "fn_80255154", "unit": "game/acLib_nm1", "pct": 94.37168, "levers": [], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
 {"fn": "AmRand_Chance", "unit": "triforce/random_nm1", "pct": 92.98077, "levers": ["inline-wrapper-named-locals", "dead-def-split"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
 {"fn": "fn_8028CB64", "unit": "triforce/amnet_nm3", "pct": 96.54929, "levers": ["dead-def-split"], "axes": ["h0"], "base": 18, "best": 18, "best_pick": "(all first)", "want_true": 0, "confirm": 96.55, "status": "same", "secs": 5}
-{"fn": "fn_80292D18", "unit": "triforce/acsocket_nm7", "pct": 96.268654, "levers": ["inline-wrapper-named-locals", "inline-boundary", "dead-def-split"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
+{"fn": "AcSock_ReadRxChunk", "unit": "triforce/acsocket_nm7", "pct": 96.268654, "levers": ["inline-wrapper-named-locals", "inline-boundary", "dead-def-split"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}
 {"fn": "ranking_display", "unit": "game/ranking_display", "pct": 96.10096, "levers": ["base-init-in-body", "inline-boundary"], "axes": [], "base": null, "status": "not_reg_only", "secs": 1}

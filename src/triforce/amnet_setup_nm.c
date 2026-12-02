@@ -205,7 +205,7 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
             amnet_nm3_bss_80699140.cfgA[0] += off;
             amnet_nm3_bss_80699140.cfgA[6] += off;
             amnet_nm3_bss_80699140.cfgA[8] += off;
-            fn_80293070(amnet_nm3_bss_80699140.cfgA);
+            AcSock_Init(amnet_nm3_bss_80699140.cfgA);
             memcpy(amnet_nm3_bss_80699140.cfgB, lbl_803F27C0, sizeof(amnet_nm3_bss_80699140.cfgB));
             amnet_nm3_bss_80699140.cfgB[0] += off;
             amnet_nm3_bss_80699140.cfgB[4] += off;
@@ -251,7 +251,7 @@ s32 fn_8028D8CC(u8 id, NetBlob* blob) {
         amnet_nm3_bss_80699140.cfgA[0] += 0x89000000;
         amnet_nm3_bss_80699140.cfgA[6] += 0x89000000;
         amnet_nm3_bss_80699140.cfgA[8] += 0x89000000;
-        fn_80293070(amnet_nm3_bss_80699140.cfgA);
+        AcSock_Init(amnet_nm3_bss_80699140.cfgA);
         memcpy(amnet_nm3_bss_80699140.cfgB, lbl_803F2810, sizeof(amnet_nm3_bss_80699140.cfgB));
         amnet_nm3_bss_80699140.cfgB[0] += 0x89000000;
         amnet_nm3_bss_80699140.cfgB[4] += 0x89000000;
