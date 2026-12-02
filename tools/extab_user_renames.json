@@ -18115,7 +18115,8 @@
     "clNormal3D_SetScale_p29": "clNormal3D_SetScale"
   },
   "src/game/Item.c": {
-    "@30": "jumptable_8041E8E4",
+    "@36": "jumptable_8041E8B0",
+    "@487": "jumptable_8041E8E4",
     "extab_GabyouItem_BuildLocalTransformFromHandJoint": "@etb_8000B3DC",
     "extabindex_GabyouItem_BuildLocalTransformFromHandJoint": "@eti_80023AE0",
     "@5": "@etb_8000B454",
@@ -18445,6 +18446,29 @@
     "lbl_806D5B4C_p27": "lbl_806D5B4C",
     "lbl_806D5B50_p27": "lbl_806D5B50",
     "lbl_806D5B54_p27": "lbl_806D5B54",
-    "lbl_806D5B58_p27": "lbl_806D5B58"
+    "lbl_806D5B58_p27": "lbl_806D5B58",
+    "DrawEffect_SpawnDirect_p28": "DrawEffect_SpawnDirect",
+    "BuildOrientationFromYaw_p28": "BuildOrientationFromYaw",
+    "Mtx_TransposeToMtx44_p28": "Mtx_TransposeToMtx44",
+    "Matrix4_Identity_p28": "Matrix4_Identity",
+    "Matrix4_PreMultiplyTranslation_p28": "Matrix4_PreMultiplyTranslation",
+    "Matrix4_Multiply_p28": "Matrix4_Multiply",
+    "DbgScene_CopyMatrix3x4Transpose_p28": "DbgScene_CopyMatrix3x4Transpose",
+    "FinalLapCoinJump_CheckActiveForObject_p28": "FinalLapCoinJump_CheckActiveForObject",
+    "KartDriver_GetKartRootMtx_p28": "KartDriver_GetKartRootMtx",
+    "Mtx44_GetTranslation_RowMajor_p28": "Mtx44_GetTranslation_RowMajor",
+    "Vec3_Copy_p28": "Vec3_Copy",
+    "Vec3_Add_DestFirst_p28": "Vec3_Add_DestFirst",
+    "Vec3_Subtract_DestFirst_p28": "Vec3_Subtract_DestFirst",
+    "Vec3_Magnitude_Wrapper_p28": "Vec3_Magnitude_Wrapper",
+    "Vec3_Scale_p28": "Vec3_Scale",
+    "Rand_RangeFloat_p28": "Rand_RangeFloat",
+    "Vec2_RotateX_p28": "Vec2_RotateX",
+    "Vec2_RotateY_p28": "Vec2_RotateY",
+    "GetSpawnPosition_p28": "GetSpawnPosition",
+    "KartDriver_GetJointByIdx_p28": "KartDriver_GetJointByIdx",
+    "Vec3_HorizontalMagnitude_p28": "Vec3_HorizontalMagnitude",
+    "Vec3_ScaleXZ_p28": "Vec3_ScaleXZ",
+    "d_p28": "d"
   }
 }

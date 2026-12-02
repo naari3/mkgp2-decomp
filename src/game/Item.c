@@ -1,6 +1,88 @@
-/* 28 TUs merged by tools/merge_tus.py, .text 0x800d8f6c..0x800dca70.
+/* 29 TUs merged by tools/merge_tus.py, .text 0x800d8e20..0x800dca70.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
+/* ==== game/Item_ComputeBiasedTargetPos.c (0x800d8e20) ==== */
+#pragma exceptions on
+#pragma use_lmw_stmw off
+typedef struct Vec_p28 {
+float x_p28;
+float y_p28;
+float z_p28;
+} Vec_p28;
+extern unsigned char *DrawEffect_SpawnDirect_p28(void *callback_p28);
+extern void DrawEffect_Free_p28(void *e_p28);
+extern void VfxSlot_BindResource_p28(void *slot_p28, int res_p28);
+extern void VfxSlot_BindResourceEx_p28(void *slot_p28, unsigned int res_p28, int flags_p28);
+extern void VfxSlot_SetMatrixSourceEnabled_p28(void *slot_p28, int enabled_p28);
+extern void VfxSlot_SetPositionFromVec_p28(void *slot_p28, const Vec_p28 *pos_p28);
+extern void VfxSlot_SetRotationZ_p28(void *slot_p28, float angle_p28);
+extern void VfxSlot_SetRotationXYZFromVec_p28(void *slot_p28, const Vec_p28 *rot_p28);
+extern void VfxSlot_SetRotationXYZ_p28(void *slot_p28, float x_p28, float y_p28, float z_p28);
+extern float BuildOrientationFromYaw_p28(float yaw_p28);
+extern void Mtx_TransposeToMtx44_p28(float dst_p28[4][4], const void *src_p28);
+extern void Matrix4_Identity_p28(float m_p28[4][4]);
+extern void Matrix4_PreMultiplyTranslation_p28(float dst_p28[4][4], float src_p28[4][4], float x_p28, float y_p28, float z_p28);
+extern void Matrix4_Multiply_p28(float a_p28[4][4], float b_p28[4][4], float out_p28[4][4]);
+extern void DbgScene_CopyMatrix3x4Transpose_p28(void *dst_p28, float src_p28[4][4]);
+extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver_p28);
+extern void VfxSlot_SetScaleUniform_p28(void *slot_p28, float scale_p28);
+extern void *KartDriver_GetKartRootMtx_p28(void *driver_p28);
+extern void Mtx44_GetTranslation_RowMajor_p28(Vec_p28 *out_p28, void *mtx_p28);
+extern void Vec3_Copy_p28(Vec_p28 *dst_p28, const Vec_p28 *src_p28);
+extern void Vec3_Add_DestFirst_p28(Vec_p28 *dst_p28, const Vec_p28 *a_p28, const Vec_p28 *b_p28);
+extern void Vec3_Subtract_DestFirst_p28(Vec_p28 *dst_p28, const Vec_p28 *a_p28, const Vec_p28 *b_p28);
+extern float Vec3_Magnitude_Wrapper_p28(const Vec_p28 *v_p28);
+extern void Vec3_Scale_p28(Vec_p28 *dst_p28, const Vec_p28 *src_p28, float scale_p28);
+extern float Rand_RangeFloat_p28(float lo_p28, float hi_p28);
+extern void Vec2_RotateX_p28(Vec_p28 *out_p28, const Vec_p28 *in_p28, float angle_p28);
+extern void Vec2_RotateY_p28(Vec_p28 *out_p28, const Vec_p28 *in_p28, float angle_p28);
+extern void Vec2_RotateZ_p28(Vec_p28 *out_p28, const Vec_p28 *in_p28, float angle_p28);
+extern void GetSpawnPosition_p28(Vec_p28 *out_p28, float x_p28, float y_p28, float z_p28);
+extern void *KartDriver_GetJointByIdx_p28(void *driver_p28, int idx_p28);
+static inline void DrawEffect_TickTimer_p28(unsigned int *t_p28)
+{
+if (*t_p28 != 0) {
+(*t_p28)--;
+}
+}
+extern float Vec3_HorizontalMagnitude_p28(const Vec_p28 *v_p28);
+extern void Vec3_ScaleXZ_p28(Vec_p28 *dst_p28, const Vec_p28 *src_p28, float s_p28);
+void Item_ComputeBiasedTargetPos(Vec_p28 *out_p28, const Vec_p28 *target_p28, unsigned char *driver_p28)
+{
+Vec_p28 kartPos_p28;
+Vec_p28 d_p28;
+float mag_p28;
+float k_p28;
+Mtx44_GetTranslation_RowMajor_p28(&kartPos_p28, KartDriver_GetKartRootMtx_p28(driver_p28));
+Vec3_Subtract_DestFirst_p28(&d_p28, target_p28, &kartPos_p28);
+mag_p28 = Vec3_HorizontalMagnitude_p28(&d_p28);
+switch (*(unsigned int *)(driver_p28 + 0x1F8)) {
+case 0: k_p28 = 1.0f; break;
+case 1: k_p28 = 1.0f; break;
+case 2: k_p28 = 1.1f; break;
+case 3: k_p28 = 1.0f; break;
+case 4: k_p28 = 1.2f; break;
+case 5: k_p28 = 1.0f; break;
+case 6: k_p28 = 1.2f; break;
+case 7: k_p28 = 1.0f; break;
+case 8: k_p28 = 1.0f; break;
+case 9: k_p28 = 1.0f; break;
+case 10: k_p28 = 1.0f; break;
+case 11: k_p28 = 1.0f; break;
+case 12: k_p28 = 1.0f; break;
+default: k_p28 = 1.0f; break;
+}
+k_p28 = 15.0f * k_p28;
+if (mag_p28) {
+mag_p28 = 1.0f / mag_p28;
+Vec3_ScaleXZ_p28(&d_p28, &d_p28, mag_p28 * k_p28);
+} else {
+GetSpawnPosition_p28(&d_p28, 0.0f, d_p28.y_p28, k_p28);
+}
+Vec3_Add_DestFirst_p28(out_p28, &kartPos_p28, &d_p28);
+}
+#pragma use_lmw_stmw reset
+#pragma exceptions reset
 /* ==== game/Vec3_AddNormalizedXZ.c (0x800d8f6c) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
