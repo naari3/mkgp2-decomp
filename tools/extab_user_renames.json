@@ -11932,6 +11932,13 @@
     "@41": "@etb_8001DA3C",
     "@42": "@eti_8002B2F8"
   },
+  "src/game/MetricsTable.c": {
+    "__sinit_MetricsTable_c": "global:MetricsTable_Init",
+    "__arraydtor$4": "global:MetricsTable_Shutdown",
+    "__dt__10MetricSlotFv": "MetricsTable_DefaultDtor",
+    "__ct__10MetricSlotFv": "MetricsTable_DefaultSlotInit",
+    "@5": "global:MetricsTable_Init_bss_805985A8"
+  },
   "src/game/auto_800A8F4C_block.c": {
     "__dt__12WarpZoneListFv": "dtor_800AA69C",
     "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
