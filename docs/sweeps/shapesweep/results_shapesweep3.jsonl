@@ -8,7 +8,7 @@
 {"obj": "game/EffectVfx29_30_Item4SubFlame_Tick", "fn": "EffectVfx29_30_Item4SubFlame_Tick", "pct": 99.05093, "size": 864, "start_tu": null, "start": 130, "best": 130, "moves": [], "secs": 0, "t": "2026-11-09T07:07:14Z"}
 {"obj": "game/objview/fn_8018E6FC", "fn": "Update__16clRBShootingStarFv", "pct": 99.01786, "size": 1568, "start_tu": null, "start": 176, "best": 176, "moves": [], "secs": 13, "t": "2026-11-09T07:07:43Z"}
 {"obj": "game/Terrain_GetGroundHeight", "fn": "Terrain_GetGroundHeight", "pct": 98.97591, "size": 996, "start_tu": null, "error": "definition not found", "secs": 0, "t": "2026-11-09T07:07:59Z"}
-{"obj": "game/clsound/fn_801913B0", "fn": "fn_801913B0", "pct": 98.94964, "size": 556, "start_tu": null, "start": 30, "best": 30, "moves": [], "secs": 0, "t": "2026-11-09T07:08:14Z"}
+{"obj": "game/clsound/fn_801913B0", "fn": "ClSound_Update3DVoice", "pct": 98.94964, "size": 556, "start_tu": null, "start": 30, "best": 30, "moves": [], "secs": 0, "t": "2026-11-09T07:08:14Z"}
 {"obj": "game/HudFlow20Update", "fn": "Update__8clNoDispFv", "pct": 98.91892, "size": 740, "start_tu": null, "start": 2, "best": 2, "moves": [], "secs": 18, "t": "2026-11-09T07:08:48Z"}
 {"obj": "game/anon_8021BC44_nm1", "fn": "DrawResult__19clCSSceneAccoladeTAFf", "pct": 98.88172, "size": 1488, "start_tu": null, "start": 100, "best": 8, "moves": ["wrap-lay x10 - 125.0f", "id LUT_Sin12Bit(3.0f * x14)", "wrap-fwd SubL_f(x10, 125.0f) / 25.0f"], "secs": 74, "t": "2026-11-09T07:10:19Z"}
 {"obj": "game/AnimState_Step", "fn": "AnimState_Init", "pct": 98.867, "size": 812, "start_tu": null, "start": 6, "best": 6, "moves": [], "secs": 2, "t": "2026-11-09T07:10:37Z"}

@@ -42,7 +42,7 @@ extern void clStream_setVolume(int, unsigned char);
 extern void clStream_stop(int);
 extern unsigned char ClSound_PlayBgmStream(int, int);
 extern void clStream_fade(int, int);
-extern void fn_80192514(int, int);
+extern void ClSound_FadeOutGroup(int, int);
 #define Playing(id) ((unsigned char)(g_weatherSystem == 0 ? 0 : ClSound_IsActive(id)))
 static inline void Play(int id) {
     if (g_weatherSystem && !g_weatherSystem->muted) SoundMgr_Play(id);
@@ -214,7 +214,7 @@ void fn_8016B32C(Weather16B *w) {
                 if (w->mode==6) { if (SoundMgr_Play(0x1c)) w->phase++; }
                 else { if (SoundMgr_Play(0x1e)) w->phase++; }
                 w->muted=1;
-                fn_80192514(4,2); fn_80192514(5,2); fn_80192514(6,2); fn_80192514(7,2);
+                ClSound_FadeOutGroup(4,2); ClSound_FadeOutGroup(5,2); ClSound_FadeOutGroup(6,2); ClSound_FadeOutGroup(7,2);
                 break;
             case 1:
                 if (clStream_IsPlaying(w->bgm[0])) clStream_fade(w->bgm[0],1);

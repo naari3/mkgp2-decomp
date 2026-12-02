@@ -20,7 +20,7 @@
 98.63 0x80164614 fn_80164614 game/Scene_80164614 2616
 98.62 0x801e9e74 Update__20clEnemyThinkBoxVSsvrFv game/fn_801E9E74 1160
 98.53 0x80216568 CalcEarnedCoins game/anon_80216568 928
-98.47 0x801913b0 fn_801913B0 game/clsound/fn_801913B0 556
+98.47 0x801913b0 ClSound_Update3DVoice game/clsound/fn_801913B0 556
 98.43 0x800c48d8 Effect_DustBurst4_Update game/EffectDustBurst4 856
 98.41 0x80035ed4 Terrain_FindTriangleAtPosition game/Terrain_FindTriangleAtPosition 640
 98.40 0x8017a68c fn_8017A68C game/mapobject/fn_8017A68C 1012

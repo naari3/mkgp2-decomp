@@ -35,7 +35,7 @@
 {"t": "2026-11-08T05:48:01.211257Z", "who": "R6", "op": "add", "id": "N665c65", "text": "fn_80164614 | game/Scene_80164614 | 98.63 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.264998Z", "who": "R6", "op": "add", "id": "N5f265a", "text": "Update__20clEnemyThinkBoxVSsvrFv | game/fn_801E9E74 | 98.62 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.318964Z", "who": "R6", "op": "add", "id": "N4ba121", "text": "CalcEarnedCoins | game/anon_80216568 | 98.53 | unqueued near miss (R6 report sweep 11-08)"}
-{"t": "2026-11-08T05:48:01.378541Z", "who": "R6", "op": "add", "id": "N8aaa3f", "text": "fn_801913B0 | game/clsound/fn_801913B0 | 98.47 | unqueued near miss (R6 report sweep 11-08)"}
+{"t": "2026-11-08T05:48:01.378541Z", "who": "R6", "op": "add", "id": "N8aaa3f", "text": "ClSound_Update3DVoice | game/clsound/fn_801913B0 | 98.47 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.433236Z", "who": "R6", "op": "add", "id": "N71aee4", "text": "Effect_DustBurst4_Update | game/EffectDustBurst4 | 98.43 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.488231Z", "who": "R6", "op": "add", "id": "N0630d3", "text": "Terrain_FindTriangleAtPosition | game/Terrain_FindTriangleAtPosition | 98.41 | unqueued near miss (R6 report sweep 11-08)"}
 {"t": "2026-11-08T05:48:01.547808Z", "who": "R6", "op": "add", "id": "Nb2d720", "text": "fn_8017A68C | game/mapobject/fn_8017A68C | 98.40 | unqueued near miss (R6 report sweep 11-08)"}

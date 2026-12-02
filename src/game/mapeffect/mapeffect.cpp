@@ -53,7 +53,7 @@ void SoundMgr_SetVolumeScale(int id, float vol);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_LoadProjMatrix(void *cobj, struct Vec3f *pos);
-void fn_80193134(unsigned char on);
+void ClSound_SetReverb(unsigned char on);
 void JObjTranslateDObjs(JObj *joint, float u, float v);
 float LUT_Sin12Bit(float);
 void HSD_JObjSetMtxDirtySub(JObj *);
@@ -1277,7 +1277,7 @@ inline void clMapEffectYI::Draw(int mask) {
 
 inline clReverbCtrl::~clReverbCtrl() {
     if (vol) {
-        fn_80193134(0);
+        ClSound_SetReverb(0);
         delete vol;
         vol = 0;
     }
@@ -1288,7 +1288,7 @@ inline void clReverbCtrl::Update() {
         Vec3f pos;
 
         CObj_LoadProjMatrix(GetCourseScene3D(), &pos);
-        fn_80193134(vol->Contains(&pos));
+        ClSound_SetReverb(vol->Contains(&pos));
     }
 }
 

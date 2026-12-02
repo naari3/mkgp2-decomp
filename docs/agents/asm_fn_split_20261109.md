@@ -255,7 +255,7 @@ The table above is the list as of 13:15Z. Since then (`tools/scan_asm_fns.py`):
 | Update__14clCSPartsSalesFv | game/Scene_8014E0C4.cpp | C, 100 % (regalloc_patterns §48) | n3 |
 | __ct__14clCSPartsRogo2Fii | game/Scene_8014E0C4.cpp | C, 100 % since 163c054f (`TextPanelC::TextPanelC`; the init template is placed by an inline function defined among the pool statics in Scene_8014E0C4_rodata.inc). The list still showed it because of a stale `asm void __ct__14clCSPartsRogo2Fii(void);` declaration, now removed | om |
 | RaceContext_InitDefaults | game/RaceContext_InitDefaults.c | still asm; the file is now part of game/SetCourseParams.c (887c513, 14-TU merge) | n3 merge |
-| SoundMgr_Play | game/SoundMgr_Play.c | still asm; the file is now part of game/clsound/fn_801913B0.c (a4d82de, 19-TU merge) | n3 merge |
+| SoundMgr_Play | game/SoundMgr_Play.c | still asm; the file is now part of game/clsound/ClSound_Update3DVoice.c (a4d82de, 19-TU merge) | n3 merge |
 | WarpZone_CheckEntry | game/auto_800A8F4C_block.c | C, 100 % (regalloc_patterns §50) | n3 |
 | Update__13clCSPartsGoalFv | game/LogoAnim.c | C, 100 % (regalloc_patterns §51) | n3 |
 | fn_80158CE4 | game/fn_80157DE0.cpp | C, 100 %, in game/SceneList_80157EA8.cpp (regalloc_patterns §74) | n3 |

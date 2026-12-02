@@ -286,7 +286,7 @@ unsigned char clCSPartsPlatform_IsDone(void *p);
 void SetRumbleOutput(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
 unsigned char ClSound_IsActive(int id);
-void fn_80192688(int id, int a);
+void ClSound_FadeOut(int id, int a);
 int fn_801932F8(void);
 extern const float lbl_806D7E40;
 extern const float lbl_806D7E44;

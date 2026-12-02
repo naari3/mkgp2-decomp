@@ -59,7 +59,7 @@ mid (09:24Z) AcSock_WriteTxChunk same reassoc wall as nm7; working Net_WaitIrq (
 R1 (09:24Z) no gain: UpdateKart__20clEnemyThinkBoxVSsvrFi/AI_PerKartUpdate (ItemList regs), fn_801A7D0C (8 lines best via local entry ptr; target keeps separate addi +64), Setup__Q29nsG2DLoad6clTileFv (needs TU to own lbl_803BEDC0 pool)
 R1 (09:25Z) __ct__11clMRAirShipFv CyclicPoint mulli reg (16 lines) no gain. R1 stops takeover; total landed 2 (CollisionFile_Load, AI_CalcGPTargetSpeed)
 R1 (09:26Z) PhysicsState_KartCollisionCheck: immune-flag 'bne;b;li 1' shape, 14 variants no gain
-2026-11-08 09:26Z gaveup-retry: clsound #2924 fn_801913B0 19-TU merge tried, NOT landed (99.46%, 1 reg swap). WIP docs/wip/clsound_merge/README_v2.txt
+2026-11-08 09:26Z gaveup-retry: clsound #2924 ClSound_Update3DVoice 19-TU merge tried, NOT landed (99.46%, 1 reg swap). WIP docs/wip/clsound_merge/README_v2.txt
 2026-11-08T09:33:57Z R4 303ba85 ClSound_DrawDebugEvents (clsound) MATCHED by dropping #pragma peephole off; TU -> Matching
 mid (09:34Z) STOPPED touching onmoko TUs. Landed this window: DoublyLinkedList_EraseRange, fn_801FCBCC, fn_801FCD9C, RankLog_OnMatchEnd, BaseReq_GetBoardInfo (5 fns). Attempts logged in docs/gave_up.md (944c711)
 2026-11-08T09:2xZ R4 d791d7c resultscene.cpp (#2764 TU) fn_8015CD74 99.38->99.58 (opt_common_subs off around fn); still NonMatching

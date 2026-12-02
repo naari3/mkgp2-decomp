@@ -250,7 +250,7 @@ naari3 から「今の方針と onmokoworks に伝えた内容に差がないか
 | game/NameCheck_CardName.c | + NameCheck_ScanBanned.c、.rodata 0x80318270 の pool を所有 | 2d609dd |
 | game/clCSOrgKartModel.cpp (clCSOrgKartModel) | + anon_8021A7C8_nm1.cpp | 28b9fb6 |
 | game/CardSaveData_Parser.c | + CardUnpackV1.c、Card_VerifyChecksum.c | 77f25f5 |
-| game/clsound/fn_801913B0.c | clsound 19 TU (0x801913B0..0x801933D0、SoundMgr_Play の asm を含む) | a4d82de |
+| game/clsound/ClSound_Update3DVoice.c | clsound 19 TU (0x801913B0..0x801933D0、SoundMgr_Play の asm を含む) | a4d82de |
 | game/clFlowCourse.cpp | 6 ファイル (0x801CE800..0x801D1800) | 5d5f466 |
 | game/DrawEffect_KartDustRing_Update.c | DrawEffect 6 TU (tint pool の所有者) | eccac84 |
 | game/clFlowKart_Init.c | clFlowKart 6 TU (clFlowKart_UpdateDisplay を含む) | 5eca6fc |

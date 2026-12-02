@@ -456,7 +456,7 @@ unsigned char fn_8014219C(void *p);
 void fn_801699D8(int a, int b);
 unsigned char clStream_IsPlaying(int slot);
 unsigned char ClSound_IsActive(int id);
-void fn_80192688(int id, int a);
+void ClSound_FadeOut(int id, int a);
 int fn_801932F8(void);
 extern const float lbl_806D7E40;
 extern const float lbl_806D7E44;
@@ -1509,7 +1509,7 @@ extern "C" void Update__17clCSSceneAccoladeFv(ResultPanel *self) {
         break;
     case 17:
         if (self->f21 != 0) {
-            fn_80192688(0x1F, 5);
+            ClSound_FadeOut(0x1F, 5);
             self->f21 = 0;
         }
         self->fC->v14();

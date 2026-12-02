@@ -145,7 +145,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | __ct__16clCSOrgKartModelFiiUcUc (game/anon_8021A7C8_nm1) | 99.01 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_80299D58 (thp/THPDec) | 99.01 | mixed/reg+other/float_const | create_before ? | `lifetime-block-reuse`*, `real-definition-type`, `literal-vs-extern` |
 | fn_80291134 (triforce/amsrv_nm1) | 98.97 | volatile/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
-| fn_801913B0 (game/clsound/fn_801913B0) | 98.95 | volatile/reg+sched/const | create_after temp | `lifetime-block-reuse`*, `real-definition-type`, `inline-boundary` |
+| ClSound_Update3DVoice (game/clsound/fn_801913B0) | 98.95 | volatile/reg+sched/const | create_after temp | `lifetime-block-reuse`*, `real-definition-type`, `inline-boundary` |
 | Update__8clNoDispFv (game/HudFlow20Update) | 98.92 | -/no_reg/load | no edit | `compiler-version`, `no-cached-pointer` |
 | Terrain_GetGroundHeightWithPenetration (game/Terrain_GetGroundHeight) | 98.91 | -/no_reg/float_const | no edit | `literal-vs-extern`, `expr-operand-order`, `compiler-version` |
 | Draw__19clCSSceneCoinMilageFv (game/anon_8021F088_nm_80220A54_nm1) | 98.90 | saved/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
