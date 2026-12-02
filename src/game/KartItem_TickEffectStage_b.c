@@ -29,7 +29,7 @@ typedef struct ItemKart {
     unsigned char refusesItems;
     unsigned char pad2B1[2];
     unsigned char iseActive; /* 0x2B3 */
-    int field2B4;
+    int effectPhase;
     unsigned char pad2B8[0x2C0 - 0x2B8];
     int currentItemId; /* 0x2C0 */
     unsigned char pad2C4[4];
@@ -55,7 +55,7 @@ static inline void ClearCurrentItem(ItemKart *kart)
     }
     kart->refusesItems = 0;
     kart->iseActive = 0;
-    kart->field2B4 = 0;
+    kart->effectPhase = 0;
     kart->currentISESlot = -1;
     kart->currentItemId = -1;
     kart->flag205 = 0;

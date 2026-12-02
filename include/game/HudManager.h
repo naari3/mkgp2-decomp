@@ -39,13 +39,13 @@ struct HudTask {
 struct HudManager {
     VHolder<FlowSceneList> list;
     int phase;
-    int field08;
+    int warnSecond;
     int mode;
     HudPart *parts[23];
-    int field6C;
-    float field70;
+    int lap;
+    float timeLeft;
     float field74;
-    float field78;
+    float lapScale;
     int style;
     HudPart *CreatePart(int idx, unsigned char force);
     void DrawMasked(unsigned int mask);

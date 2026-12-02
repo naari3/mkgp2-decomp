@@ -720,7 +720,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     float steering=heading;
     if (self->avoidanceEnabled) {
         AIPairRecord *pair=lbl_806793D8+self->kartId;
-        if (pair->field24!=2) steering=heading+AI_CalcRivalAvoidance((RivalAvoidanceState *)self);
+        if (pair->avoidState!=2) steering=heading+AI_CalcRivalAvoidance((RivalAvoidanceState *)self);
     }
     if (self->steeringLock<=0) steering+=self->SteeringCorrection(steering);
     steering+=self->yawBias;

@@ -80,10 +80,10 @@ void *nearestDriver_p17;
 float distanceSquared_p17;
 int field1C_p17;
 float field20_p17;
-int field24_p17;
-int field28_p17;
-int field2C_p17;
-int field30_p17;
+int avoidState_p17;
+int avoidTimer_p17;
+int playerDistance_p17;
+int inSpeedRange_p17;
 float speedBonus_p17;
 } AIPairRecord_p17;
 void *operator new(size_t_p17);
@@ -258,10 +258,10 @@ void *nearestDriver_p16;
 float distanceSquared_p16;
 int field1C_p16;
 float field20_p16;
-int field24_p16;
-int field28_p16;
-int field2C_p16;
-int field30_p16;
+int avoidState_p16;
+int avoidTimer_p16;
+int playerDistance_p16;
+int inSpeedRange_p16;
 float speedBonus_p16;
 } AIPairRecord_p16;
 struct ThinkBoxBase_p16;
@@ -311,8 +311,8 @@ p_p16->field20_p16 = lbl_806DA3F4_p16;
 p_p16->nearestKart_p16 = -1;
 p_p16->nearestDriver_p16 = 0;
 p_p16->distanceSquared_p16 = lbl_806DA3F4_p16;
-p_p16->field24_p16 = 0;
-p_p16->field28_p16 = -1;
+p_p16->avoidState_p16 = 0;
+p_p16->avoidTimer_p16 = -1;
 }
 struct SlotTuning_p16 { char pad_p16[0x50]; int mode_p16; };
 static inline SlotTuning_p16 *GetSlotTuning_p16(int i_p16) {
@@ -342,8 +342,8 @@ fn_801E6E20_p16(ctrl_p16);
 } else if (driver_p16 >= 0 && driver_p16 <= 3) {
 lbl_806793D8_p16[i_p16].driver_p16 = CarObjects_FindByEventType_p16(driver_p16, &lbl_806793D8_p16[i_p16].kartId_p16);
 }
-lbl_806793D8_p16[i_p16].field24_p16 = 0;
-lbl_806793D8_p16[i_p16].field28_p16 = -1;
+lbl_806793D8_p16[i_p16].avoidState_p16 = 0;
+lbl_806793D8_p16[i_p16].avoidTimer_p16 = -1;
 }
 AISystemInitOwner::AISystemInitOwner(void *path_p16, void *coll_p16, int flag_p16) {
 g_pseudoRandomCounter_p16 = 0;
@@ -382,10 +382,10 @@ void *nearestDriver_p15;
 float distanceSquared_p15;
 int field1C_p15;
 float field20_p15;
-int field24_p15;
-int field28_p15;
-int field2C_p15;
-int field30_p15;
+int avoidState_p15;
+int avoidTimer_p15;
+int playerDistance_p15;
+int inSpeedRange_p15;
 float speedBonus_p15;
 } AIPairRecord_p15;
 class AIOwnedController_p15 {
@@ -423,8 +423,8 @@ p_p15->field20_p15 = lbl_806DA3F4_p15;
 p_p15->nearestKart_p15 = -1;
 p_p15->nearestDriver_p15 = 0;
 p_p15->distanceSquared_p15 = lbl_806DA3F4_p15;
-p_p15->field24_p15 = 0;
-p_p15->field28_p15 = -1;
+p_p15->avoidState_p15 = 0;
+p_p15->avoidTimer_p15 = -1;
 }
 extern "C"AISystemOwner_p15 *AI_SystemDtor(AISystemOwner_p15 *self_p15, short deleting_p15) {
 if (self_p15) {
@@ -473,10 +473,10 @@ void *nearestDriver_p14;
 float distanceSquared_p14;
 int field1C_p14;
 float field20_p14;
-int field24_p14;
-int field28_p14;
-int field2C_p14;
-int field30_p14;
+int avoidState_p14;
+int avoidTimer_p14;
+int playerDistance_p14;
+int inSpeedRange_p14;
 float speedBonus_p14;
 } AIPairRecord_p14;
 typedef struct AISpeedOwner_p14 {
@@ -673,10 +673,10 @@ void *nearestDriver_p11;
 float distanceSquared_p11;
 int field1C_p11;
 float field20_p11;
-int field24_p11;
-int field28_p11;
-int field2C_p11;
-int field30_p11;
+int avoidState_p11;
+int avoidTimer_p11;
+int playerDistance_p11;
+int inSpeedRange_p11;
 float speedBonus_p11;
 } AIPairRecord_p11;
 typedef struct AISpeedOwner_p11 {
@@ -751,7 +751,7 @@ Vec_p11 normal_p11;
 Vec_p11 contact_p11;
 CollisionObject_p11 *next_p11;
 int type_p11;
-int field2C_p11;
+int playerDistance_p11;
 float radius_p11;
 Vec_p11 half_p11;
 Vec_p11 rot_p11;
@@ -768,8 +768,8 @@ struct AIFramePosition_p11 : Vec_p11 {
 AIFramePosition_p11(float a_p11, float b_p11, float c_p11) { x_p11=a_p11; y_p11=b_p11; z_p11=c_p11; }
 ~AIFramePosition_p11() {}
 };
-static inline float &PlayerDistance_p11(AIPairRecord_p11 *p_p11) { return *(float *)&p_p11->field2C_p11; }
-static inline unsigned char &InSpeedRange_p11(AIPairRecord_p11 *p_p11) { return *(unsigned char *)&p_p11->field30_p11; }
+static inline float &PlayerDistance_p11(AIPairRecord_p11 *p_p11) { return *(float *)&p_p11->playerDistance_p11; }
+static inline unsigned char &InSpeedRange_p11(AIPairRecord_p11 *p_p11) { return *(unsigned char *)&p_p11->inSpeedRange_p11; }
 extern "C"{
 extern void *g_pathSystem_p11;
 extern const float lbl_806DA3E8_p11, lbl_806DA3EC_p11, lbl_806DA3F0_p11, lbl_806DA3F4_p11;
@@ -796,7 +796,7 @@ AISpeedRender_p11 *nearestDriver_p11;
 float distanceSquared_p11;
 int field1C_p11;
 float field20_p11;
-int field24_p11, field28_p11;
+int avoidState_p11, avoidTimer_p11;
 float playerDistance_p11;
 unsigned char inSpeedRange_p11;
 unsigned char opaque31_p11[3];
@@ -1094,10 +1094,10 @@ void *nearestDriver_p9;
 float distanceSquared_p9;
 int field1C_p9;
 float field20_p9;
-int field24_p9;
-int field28_p9;
-int field2C_p9;
-int field30_p9;
+int avoidState_p9;
+int avoidTimer_p9;
+int playerDistance_p9;
+int inSpeedRange_p9;
 float speedBonus_p9;
 } AIPairRecord_p9;
 typedef struct AISpeedOwner_p9 {
@@ -1217,9 +1217,9 @@ return factor_p9 * value_p9;
 static inline float FollowBonus_p9(GPOwner_p9 *self_p9, AIPairRecord_p9 *record_p9, AIPairRecord_p9 *other_p9, int mode_p9) {
 int delta_p9;
 float bonus_p9;
-if (record_p9->field24_p9) return 0.0f;
-if (mode_p9 == 2) { record_p9->field24_p9 = 2; record_p9->field28_p9 = 120; }
-else { record_p9->field24_p9 = 1; record_p9->field28_p9 = 240; }
+if (record_p9->avoidState_p9) return 0.0f;
+if (mode_p9 == 2) { record_p9->avoidState_p9 = 2; record_p9->avoidTimer_p9 = 120; }
+else { record_p9->avoidState_p9 = 1; record_p9->avoidTimer_p9 = 240; }
 delta_p9 = abs_p9(record_p9->waypoint_p9 - other_p9->waypoint_p9) - self_p9->followDistance_p9;
 bonus_p9 = GPScaleFollowDelta_p9(delta_p9, mode_p9 == 2 ? 2.4f : 4.2000003f);
 if (mode_p9 == 2) { if (0.0f < bonus_p9) bonus_p9 = -bonus_p9; }
@@ -1232,8 +1232,8 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart_p9) {
 AIPairRecord_p9 *record_p9 = &lbl_806793D8_p9[kart_p9];
 if (self_p9->common_p9.frame_p9 < lbl_806D1920_p9) {
 GPInitialSpeed_p9(kart_p9);
-record_p9->field24_p9 = 2;
-record_p9->field28_p9 = 1;
+record_p9->avoidState_p9 = 2;
+record_p9->avoidTimer_p9 = 1;
 } else {
 void *ctrl_p9 = Read_U32_p9[kart_p9];
 void *param_p9 = GetEnemyParam_p9();
@@ -1271,8 +1271,8 @@ i_p9 = 0; other_p9 = 0; ++distance_p9;
 } else other_p9 = 0;
 ++i_p9;
 }
-if (record_p9->field24_p9 == 0) {
-if (!other_p9) record_p9->field28_p9 = -1;
+if (record_p9->avoidState_p9 == 0) {
+if (!other_p9) record_p9->avoidTimer_p9 = -1;
 else if (!HasFlags_p9(((GPDriver_p9 *)other_p9->driver_p9)->status_p9, ~(unsigned long long)0)) {
 int separation_p9 = abs_p9(record_p9->waypoint_p9 - other_p9->waypoint_p9);
 if (separation_p9 < self_p9->followDistance_p9) {
@@ -1283,11 +1283,11 @@ if (self_p9->followDistance_p9 < separation_p9) {
 bonus_p9 = FollowBonus_p9(self_p9, record_p9, other_p9, 1);
 max_p9 += bonus_p9; min_p9 += bonus_p9;
 }
-} else record_p9->field28_p9 = -1;
+} else record_p9->avoidTimer_p9 = -1;
 }
-if (record_p9->field28_p9 > 0) {
---record_p9->field28_p9;
-if (record_p9->field28_p9 <= 0) { record_p9->field24_p9 = 0; record_p9->field28_p9 = -1; }
+if (record_p9->avoidTimer_p9 > 0) {
+--record_p9->avoidTimer_p9;
+if (record_p9->avoidTimer_p9 <= 0) { record_p9->avoidState_p9 = 0; record_p9->avoidTimer_p9 = -1; }
 }
 }
 bonus_p9 = GPLapBonus_p9(ctrl_p9, kart_p9);
@@ -1648,10 +1648,10 @@ void *nearestDriver_p6;
 float distanceSquared_p6;
 int field1C_p6;
 float field20_p6;
-int field24_p6;
-int field28_p6;
-int field2C_p6;
-int field30_p6;
+int avoidState_p6;
+int avoidTimer_p6;
+int playerDistance_p6;
+int inSpeedRange_p6;
 float speedBonus_p6;
 } AIPairRecord_p6;
 typedef struct AISpeedOwner_p6 {
@@ -1760,30 +1760,30 @@ record_p6->nearestDriver_p6 = other_p6->driver_p6;
 {
 float dz_p6 = z_p6 - pz_p6;
 float dx_p6 = x_p6 - player_p6->x_p6;
-*(float *)&record_p6->field2C_p6 = dx_p6 * dx_p6 + dz_p6 * dz_p6;
+*(float *)&record_p6->playerDistance_p6 = dx_p6 * dx_p6 + dz_p6 * dz_p6;
 }
 }
 }
 static inline void ClassifyRecord_p6(AIPairRecord_p6 *record_p6, float range_p6, int *count_p6, int *result_p6) {
 *result_p6 = 0;
 if (record_p6 && record_p6->driver_p6) {
-unsigned char active_p6 = *(unsigned char *)&record_p6->field30_p6;
+unsigned char active_p6 = *(unsigned char *)&record_p6->inSpeedRange_p6;
 float previous_p6 = record_p6->speedBonus_p6;
 record_p6->speedBonus_p6 = lbl_806DA3F4_p6;
-*(unsigned char *)&record_p6->field30_p6 = 0;
-if (*(float *)&record_p6->field2C_p6 < range_p6) {
+*(unsigned char *)&record_p6->inSpeedRange_p6 = 0;
+if (*(float *)&record_p6->playerDistance_p6 < range_p6) {
 ++*count_p6;
 if (!active_p6) *result_p6 = 2;
 else *result_p6 = 1;
 if (lbl_806DA3F4_p6 != previous_p6) *result_p6 = 2;
-*(unsigned char *)&record_p6->field30_p6 = 1;
+*(unsigned char *)&record_p6->inSpeedRange_p6 = 1;
 }
 }
 }
 static inline void ResetRecord_p6(AIPairRecord_p6 *record_p6) {
 if (record_p6) {
 record_p6->speedBonus_p6 = lbl_806DA3F4_p6;
-*(unsigned char *)&record_p6->field30_p6 = 0;
+*(unsigned char *)&record_p6->inSpeedRange_p6 = 0;
 }
 }
 static inline float GetRangeSq_p6( ) { float range_p6 = fn_801DCCBC_p6( ); range_p6 *= range_p6; return range_p6; }
@@ -1968,10 +1968,10 @@ void *nearestDriver_p4;
 float distanceSquared_p4;
 int field1C_p4;
 float field20_p4;
-int field24_p4;
-int field28_p4;
-int field2C_p4;
-int field30_p4;
+int avoidState_p4;
+int avoidTimer_p4;
+int playerDistance_p4;
+int inSpeedRange_p4;
 float speedBonus_p4;
 } AIPairRecord_p4;
 typedef struct AISpeedOwner_p4 {
@@ -2121,10 +2121,10 @@ void *nearestDriver_p3;
 float distanceSquared_p3;
 int field1C_p3;
 float field20_p3;
-int field24_p3;
-int field28_p3;
-int field2C_p3;
-int field30_p3;
+int avoidState_p3;
+int avoidTimer_p3;
+int playerDistance_p3;
+int inSpeedRange_p3;
 float speedBonus_p3;
 } AIPairRecord_p3;
 typedef struct AISpeedOwner_p3 {
@@ -2273,10 +2273,10 @@ void *nearestDriver_p2;
 float distanceSquared_p2;
 int field1C_p2;
 float field20_p2;
-int field24_p2;
-int field28_p2;
-int field2C_p2;
-int field30_p2;
+int avoidState_p2;
+int avoidTimer_p2;
+int playerDistance_p2;
+int inSpeedRange_p2;
 float speedBonus_p2;
 } AIPairRecord_p2;
 typedef struct Vec3_p2 {
@@ -2450,10 +2450,10 @@ void *nearestDriver_p0;
 float distanceSquared_p0;
 int field1C_p0;
 float field20_p0;
-int field24_p0;
-int field28_p0;
-int field2C_p0;
-int field30_p0;
+int avoidState_p0;
+int avoidTimer_p0;
+int playerDistance_p0;
+int inSpeedRange_p0;
 float speedBonus_p0;
 } AIPairRecord_p0;
 typedef struct AISpeedOwner_p0 {

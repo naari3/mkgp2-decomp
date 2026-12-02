@@ -26,7 +26,7 @@ static inline void CancelCurrentItem(CancelKart *kart) {
         }
         kart->refusesItems = 0;
         kart->iseActive = 0;
-        kart->field2B4 = 0;
+        kart->effectPhase = 0;
         kart->currentISESlot = -1;
         kart->currentItemId = -1;
         kart->flag205 = 0;

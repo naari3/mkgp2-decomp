@@ -22,21 +22,21 @@ void HudManager::SetSpeed(float v) {
     if (parts[6]) {
         fn_802524A0(fn_80271340(parts[6], 0, HudManagerLife_data_806D0A38, s_clCDispInterface, 0), v);
     }
-    field70 = v;
-    if (field70 <= lbl_806DC1C8 && field70 > lbl_806DC1CC && field08 < 0) {
-        field08 = 1;
+    timeLeft = v;
+    if (timeLeft <= lbl_806DC1C8 && timeLeft > lbl_806DC1CC && warnSecond < 0) {
+        warnSecond = 1;
     }
-    if (field70 <= lbl_806DC1D0 && field70 > lbl_806DC1C8 && field08 < 1) {
-        field08 = 2;
+    if (timeLeft <= lbl_806DC1D0 && timeLeft > lbl_806DC1C8 && warnSecond < 1) {
+        warnSecond = 2;
     }
-    if (field70 <= lbl_806DC1D4 && field70 > lbl_806DC1D0 && field08 < 2) {
-        field08 = 3;
+    if (timeLeft <= lbl_806DC1D4 && timeLeft > lbl_806DC1D0 && warnSecond < 2) {
+        warnSecond = 3;
     }
-    if (field70 <= lbl_806DC1D8 && field70 > lbl_806DC1D4 && field08 < 3) {
-        field08 = 4;
+    if (timeLeft <= lbl_806DC1D8 && timeLeft > lbl_806DC1D4 && warnSecond < 3) {
+        warnSecond = 4;
     }
-    if (field70 > lbl_806DC1D8 && field08 < 4) {
-        field08 = 5;
+    if (timeLeft > lbl_806DC1D8 && warnSecond < 4) {
+        warnSecond = 5;
     }
 }
 

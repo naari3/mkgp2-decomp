@@ -44,28 +44,28 @@ struct HUDListOwner {
 };
 struct HUDInitView {
     HUDListOwner owner;
-    int field04;
-    int field08;
+    int phase;
+    int warnSecond;
     int mode;
     unsigned char entries[0x5c];
-    int field6c;
-    float field70;
+    int lap;
+    float timeLeft;
     float field74;
-    float field78;
-    int field7c;
+    float lapScale;
+    int style;
     HUDInitView(int);
 };
 
 HUDInitView::HUDInitView(int value) : owner(new HUDList)
 {
-    field04 = 3;
-    field08 = 5;
+    phase = 3;
+    warnSecond = 5;
     mode = value;
-    field6c = 0;
-    field70 = lbl_806DC1DC;
-    field78 = lbl_806DC1E0;
+    lap = 0;
+    timeLeft = lbl_806DC1DC;
+    lapScale = lbl_806DC1E0;
     field74 = lbl_806DC1E0;
-    field7c = -1;
+    style = -1;
     memset(entries, 0, sizeof(entries));
     if (g_cupId >= 9 && g_cupId <= 16) {
         fn_802518C8();

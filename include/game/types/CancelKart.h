@@ -18,7 +18,7 @@ typedef struct CancelKart {
     unsigned char refusesItems;
     unsigned char pad2B1[2];
     unsigned char iseActive;
-    int field2B4;
+    int effectPhase;
     unsigned char pad2B8[0x2C0 - 0x2B8];
     int currentItemId;
     unsigned char pad2C4[4];

@@ -12,8 +12,8 @@ void fn_80246988(void *part, int lap, float v);
 }
 
 void HudManager::SetLapScale(float v) {
-    field78 = v;
+    lapScale = v;
     if (parts[5]) {
-        fn_80246988(fn_80271340(parts[5], 0, HudManagerLap_data_806D0A48, s_clCDispInterface, 0), field6C - 1, v);
+        fn_80246988(fn_80271340(parts[5], 0, HudManagerLap_data_806D0A48, s_clCDispInterface, 0), lap - 1, v);
     }
 }

@@ -54,12 +54,12 @@ extern "C" void HUD_FrameUpdate(HudManager *self)
     }
 
     if (self->parts[HUD_PART_TIMER] != 0) {
-        next = self->field08 + 1;
-        if (self->field70 <= next && next > 1.0f) {
+        next = self->warnSecond + 1;
+        if (self->timeLeft <= next && next > 1.0f) {
             if (!g_raceEnded) {
                 list = self->list.p;
-                fn_8020EDB4(list, fn_80215784(self->field08, 4, self->field08 + 60), 0);
-                self->field08--;
+                fn_8020EDB4(list, fn_80215784(self->warnSecond, 4, self->warnSecond + 60), 0);
+                self->warnSecond--;
             }
             if (fn_8016C360(3) == 1) {
                 fn_8016C394(3);
