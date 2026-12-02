@@ -6,7 +6,7 @@
  * The model setters and the render function start with
  * `if (kart == 0 || driver == 0) return;`, which is what produces the
  * `beq end; ...; bne body; b end` branch-over-branch on the second test.
- * The large ctor (fn_8013CC24) stays asm for now.
+ * The large ctor (__ct__13clCSKartModelFiUc) stays asm for now.
  */
 
 typedef struct HSD_JObj {
@@ -370,7 +370,7 @@ extern const float lbl_806D76EC;
 extern KPStrings KartPreview_rodata_803600E0;
 extern char *KartPreview_data_8048EA98[];
 extern void dtor_8013DCBC();
-KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag);
+KartPreview *__ct__13clCSKartModelFiUc(KartPreview *p, int chara, int flag);
 
 #define KP_JOBJ(j) ((KPJObj *)(j))
 
@@ -421,7 +421,7 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 #pragma section R ".extabindex_user"
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_fn_8013CC24 = {
-    (void *)&fn_8013CC24, 0x0000088C, (void *)&extab_fn_8013CC24
+    (void *)&__ct__13clCSKartModelFiUc, 0x0000088C, (void *)&extab_fn_8013CC24
 };
 
 /* --- asm function bodies (.text order = fn address order) --- */
@@ -436,7 +436,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 #pragma push
 #pragma use_lmw_stmw on
-KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag) {
+KartPreview *__ct__13clCSKartModelFiUc(KartPreview *p, int chara, int flag) {
     char buf[0x28];
     KPStrings *str;
     CharacterData *cd;

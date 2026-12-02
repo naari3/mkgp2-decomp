@@ -7,7 +7,7 @@
 
 extern void fn_801600CC();
 extern void fn_80160110();
-extern void fn_80160178();
+extern void __dt__17clCSSceneGetTitleFv();
 extern void fn_80160200();
 extern void fn_801622C8();
 extern void fn_8016234C();

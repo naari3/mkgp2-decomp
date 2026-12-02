@@ -1882,7 +1882,7 @@ extern unsigned int lbl_806D73D8;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int lbl_8048E144[];
+extern unsigned int __vt__7clCGame[];
 
 /* --- native C++ ctor (same shape as ReverseChallenge_Init / JumpDistanceMode_Init) --- */
 C_REGION_END

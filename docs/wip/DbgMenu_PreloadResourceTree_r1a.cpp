@@ -188,7 +188,7 @@ extern void fn_8013DBF8(void);
 extern void fn_8013DB9C(void);
 extern ScaleVec *fn_8013BE98(int item);
 extern void *ItemRes_LookupByKey_Thunk(int item);
-extern void fn_8013D800(void *p, void *res, int a);
+extern void __ct__9clCSModelFPvUc(void *p, void *res, int a);
 extern void fn_8013D738(DbgModel *p, float a, float b);
 extern void fn_8013D660(DbgModel *p, float a, float b);
 extern void fn_8013D634(DbgModel *p, float x, float y, float z);
@@ -292,7 +292,7 @@ typedef struct Particle {
 extern "C" {
 extern void fn_8014D4B8(DbgModel *p);
 extern unsigned char fn_8014D4F0(DbgModel *view);
-extern void fn_8014D540(void *p, int a, int b);
+extern void __ct__16clCSSceneAttractFiPv(void *p, int a, int b);
 extern JointTable TestMenuJointBrowser_Update_rodata_8032CC64;
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
@@ -1162,7 +1162,7 @@ extern "C" unsigned char TestMenuJointBrowser_Update(SceneJoint *self)
         if (pad->IsHeld(1)) {
             void *m = Alloc(0x44);
             if (m != 0) {
-                fn_8014D540(m, t.e[self->sel].a, t.e[self->sel].b);
+                __ct__16clCSSceneAttractFiPv(m, t.e[self->sel].a, t.e[self->sel].b);
             }
             self->view = (DbgModel *)m;
         }
@@ -2254,7 +2254,7 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
     QuadVtx(x, y + h, lbl_806D5884, lbl_806D5880);
 }
 
-extern "C" SceneHdr *dtor_800D2B98(SceneHdr *self, short flag)
+extern "C" SceneHdr *__dt__13clHidaka_baseFv(SceneHdr *self, short flag)
 {
     if (self != 0) {
         self->vt = MenuSceneBase_vtable_8041C9D4;

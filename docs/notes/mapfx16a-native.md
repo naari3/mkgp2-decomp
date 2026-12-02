@@ -7,7 +7,7 @@ Source: Codex worker cxb_b2_mapfx16a_20261104 (gpt-6.1-sol/medium) + coordinator
 - Weather "playing" expression: cast the whole null-first int-return expression, `(unsigned char)(g_weatherSystem == 0 ? 0 : fn_80192010(id))`; otherwise the call branch is truncated and an extra cmpwi appears.
 - Saturate_Double actually has float/float/float ABI (see Clamp.c). Literal 0/1 clamp limits give exact FP identities.
 - Caution: tools/postprocess_sdata2.py renames by relocation offset without checking literal values; only trust its names once text offsets align (mismatching NM text can get wrong symbol names).
-- Honest NonMatching: fn_8016A854 97.69% (GPR web identities + extra descriptor-pointer copy), fn_8016AB58 97.84% (real C++ new guards/base cleanup exact; pool materialization / GPR identities), fn_8016AF3C 93.31% (prologue pool/vtable register scheduling, next-DObj copy).
+- Honest NonMatching: fn_8016A854 97.69% (GPR web identities + extra descriptor-pointer copy), __ct__11clDKOstrichFv 97.84% (real C++ new guards/base cleanup exact; pool materialization / GPR identities), __ct__8clDKRainFv 93.31% (prologue pool/vtable register scheduling, next-DObj copy).
 
 ## c5_s18_fn801fbe14_20261105
 Source: Codex worker c5_s18_fn801fbe14_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

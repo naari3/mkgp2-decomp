@@ -25,7 +25,7 @@ extern "C" void *__va_arg(va_list v_list, int type);
 #endif
 
 extern "C" {
-extern char lbl_8048EB44[];
+extern char __vt__17clCSPartsInerface[];
 extern char __vt__18clCSPartsMsgWindow[];
 extern const TextBuf PushPrompt_rodata_803607A8 = { {0} };
 extern const float lbl_806D7998, lbl_806D799C, lbl_806D79A0, lbl_806D79A4;

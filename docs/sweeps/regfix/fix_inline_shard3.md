@@ -12,7 +12,7 @@ Move counts are from /tmp/regfix/FN.log.jsonl (diagnosed variants only, 12-24 pe
 | TitleCheck_NewClearedRecord_Race | 28 -> 28 | 0,1,20,1 | declmove mode->0 | |
 | clNormal3D_SetScale | 22 -> 22 | 0,4,20,1 | propoff | |
 | fn_801826F8 | 190 -> 190 | 0,8,20,1 | - | variants all broke opcodes (129 opc diffs) |
-| fn_801B9928 | 42 -> 42 | 0,7,20,0 | - | variants all broke opcodes (101 opc diffs) |
+| __ct__6clFlowFv | 42 -> 42 | 0,7,20,0 | - | variants all broke opcodes (101 opc diffs) |
 | fn_801F2BC8 | 42 -> 42 | 0,5,20,1 | hoist-front | |
 | fn_80203C24 | 14 -> 14 | 0,2,1,0 | - | graph edit unknown |
 | fn_8023DCEC | 110 -> 110 | 0,1,20,1 | hoist-back | |

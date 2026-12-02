@@ -931,14 +931,14 @@
   "obj": "game/mapeffect/Cave16ACtor",
   "fns": [
    [
-    "fn_8016AF3C",
+    "__ct__8clDKRainFv",
     93.37079
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8016AF3C": 30
+   "__ct__8clDKRainFv": 30
   },
   "hits": [],
   "improved": []
@@ -1027,14 +1027,14 @@
   "obj": "game/objview/fn_8018A70C",
   "fns": [
    [
-    "fn_8018A70C",
+    "__ct__12clPacnflowerFv",
     92.4386
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8018A70C": 37
+   "__ct__12clPacnflowerFv": 37
   },
   "hits": [],
   "improved": []
@@ -1045,14 +1045,14 @@
   "obj": "game/objview/fn_8018CFC4",
   "fns": [
    [
-    "fn_8018CFC4",
+    "__ct__9clPCFruitFv",
     79.731705
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_8018CFC4": 19
+   "__ct__9clPCFruitFv": 19
   },
   "hits": [],
   "improved": []
@@ -1135,14 +1135,14 @@
   "obj": "game/objview/fn_801967F0",
   "fns": [
    [
-    "fn_801967F0",
+    "__ct__11clWCBlossomFv",
     93.12791
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801967F0": 55
+   "__ct__11clWCBlossomFv": 55
   },
   "hits": [],
   "improved": []
@@ -1335,14 +1335,14 @@
   "obj": "game/fn_801B9928",
   "fns": [
    [
-    "fn_801B9928",
+    "__ct__6clFlowFv",
     92.59424
    ]
   ],
   "claimed": false,
   "version": "1.3.2",
   "base": {
-   "fn_801B9928": 218
+   "__ct__6clFlowFv": 218
   },
   "hits": [],
   "improved": []

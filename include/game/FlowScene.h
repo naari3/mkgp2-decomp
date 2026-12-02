@@ -5,8 +5,8 @@
 /*
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
  *
- *   FlowRoot (vtable lbl_8048ECF8, inline dtor)
- *     FlowTask (ctor fn_80204448, dtor dtor_802043EC, vtable FlowTask_vtable_804EC424)
+ *   FlowRoot (vtable __vt__16clYTaskInterface, inline dtor)
+ *     FlowTask (ctor __ct__17clMnTaskInterfaceFi, dtor __dt__17clMnTaskInterfaceFv, vtable FlowTask_vtable_804EC424)
  *       FlowScene (ctor fn_801FD41C, dtor dtor_801FD32C, vtable FlowScene_vtable_804EC098)
  *
  * Every class carries an undefined `_key` virtual so CW never emits the
@@ -165,7 +165,7 @@ struct FlowFader {
 
 extern "C" const float lbl_806DA880;
 
-/* Fade helper variant with three floats (vtable lbl_80419DE0). */
+/* Fade helper variant with three floats (vtable __vt__14clFloatCounter). */
 struct FlowFaderF : FlowFader {
     float x;
     float y;

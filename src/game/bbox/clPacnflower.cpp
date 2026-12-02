@@ -93,7 +93,7 @@ extern "C" const float sPacnRot[5] = {0.620000303f, 0.0699999258f, -0.609999597f
 
 extern "C" {
 extern char __vt__12clPacnflower[];
-extern char lbl_80490FE0[];
+extern char __vt__16clMapEffectParts[];
 void Object_DtorWithGXSync(void *obj, int flag);
 void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);

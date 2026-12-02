@@ -9,7 +9,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_80243C70` | game/ItemPanelDraw | 99.97 | GC/1.3.2: 4 | 0 | GC/1.3.2 + opt_lifetimes off | onmokoworks |
 | `card_unpack_v1` | game/CardUnpackV1 | 98.99 | GC/1.3.2: 13 | 0 | GC/1.3.2 + opt_lifetimes off | onmokoworks |
 | `fn_801F8A34` | game/fn_801F8A34 | 98.16 | GC/1.3.2: 5 | 0 | GC/1.3.2 + opt_common_subs off | onmokoworks |
-| `fn_801987C4` | game/objview/fn_801987C4 | 99.55 | GC/1.3.2: 32 | 0 | GC/1.3.2 + decl order | onmokoworks |
+| `__ct__11clWCYukinkoFv` | game/objview/fn_801987C4 | 99.55 | GC/1.3.2: 32 | 0 | GC/1.3.2 + decl order | onmokoworks |
 | `STLContainer_DisposeRecursive` | game/STLContainer | 99.03 | GC/2.0: 430 | 0 | GC/2.0 + opt_propagation off | onmokoworks |
 | `fn_8021E0FC` | game/anon_8021BC44 | 92.99 | GC/2.6: 34 | 0 | GC/2.6 + opt_propagation off | onmokoworks |
 | `fn_8028EAA8` | triforce/amnet_nm2_rest | 99.28 | GC/1.3.2: 49 | 1 | GC/1.3.2 + opt_dead_assignments off | onmokoworks |
@@ -62,7 +62,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_8018F8A8` | game/objview/fn_8018F8A8 | 98.91 | GC/1.3.2: 8 | 8 | GC/1.3.2 | onmokoworks |
 | `fn_8024AD8C` | game/CardSetupFlowInitial | 95.88 | GC/1.3.2: 8 | 8 | GC/1.3.2 | onmokoworks |
 | `fn_80282CDC` | triforce/jvsio | 90.69 | GC/1.2.5n: 8 | 8 | GC/1.2.5n | onmokoworks |
-| `fn_8016AB58` | game/mapeffect/Jungle16ACtor | 99.79 | GC/1.3.2: 8 | 8 | GC/1.3.2 | onmokoworks |
+| `__ct__11clDKOstrichFv` | game/mapeffect/Jungle16ACtor | 99.79 | GC/1.3.2: 8 | 8 | GC/1.3.2 | onmokoworks |
 | `fn_80192F04` | game/clsound/fn_80192F04 | 97.74 | GC/1.3.2: 9 | 9 | GC/1.3.2 | onmokoworks |
 | `LakituStart_UpdateCountdown` | game/LakituStart_UpdateCountdown | 99.95 | GC/1.3.2: 10 | 10 | GC/1.3.2 | onmokoworks |
 | `fn_8019C15C` | game/kartmove/fn_8019C15C | 99.93 | GC/1.3.2: 10 | 10 | GC/1.3.2 | onmokoworks |
@@ -87,7 +87,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_80209AC4` | game/anon_80209330_nm2 | 97.20 | GC/2.6: 42 | 12 | GC/2.6 + opt_common_subs off, opt_propagation off | onmokoworks |
 | `__dt__7clEzTopFv` | game/MenuModeLane | 92.73 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
 | `fn_80162D90` | game/Scene_80162D90 | 99.82 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
-| `fn_80187410` | game/objview/fn_80187410 | 99.81 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
+| `__ct__11clMRAirShipFv` | game/objview/fn_80187410 | 99.81 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
 | `acConnect` | triforce/acsocket_nm4 | 96.34 | GC/1.3.2: 13 | 13 | GC/1.3.2 | naari3 |
 | `fn_802554DC` | game/acLib | 93.54 | GC/2.6: 13 | 13 | GC/2.6 | onmokoworks |
 | `LObjInfoInit` | sysdolphin/baselib/lobj_load_nm | 93.12 | GC/1.3.2: 13 | 13 | GC/1.3.2 |  |
@@ -147,7 +147,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `AI_CalcTargetSpeed_PairTracking` | game/AI_CalcTargetSpeed_PairTracking | 99.47 | GC/1.3.2: 28 | 28 | GC/1.3.2 | onmokoworks |
 | `fn_8023AC14` | game/ItemSelectChoiceUpdate | 97.91 | GC/1.3.2: 40 | 28 | GC/1.3.2 + opt_common_subs off | onmokoworks |
 | `TripleBladeRing_SetWorldYaw` | game/TripleBladeRing_SetWorldYaw | 97.72 | GC/1.3.2: 74 | 28 | GC/1.3.2 + opt_propagation off, opt_lifetimes off | onmokoworks |
-| `fn_8016E568` | game/mapeffect/CoursePropCtor | 97.39 | GC/1.3.2: 28 | 28 | GC/1.3.2 | onmokoworks |
+| `__ct__9clKPCharaFv` | game/mapeffect/CoursePropCtor | 97.39 | GC/1.3.2: 28 | 28 | GC/1.3.2 | onmokoworks |
 | `fn_8015B790` | game/Scene_8015B790 | 96.16 | GC/1.3.2: 29 | 29 | GC/1.3.2 | onmokoworks |
 | `fn_80243464` | game/fn_80243464 | 99.40 | GC/1.3.2: 30 | 30 | GC/1.3.2 | onmokoworks |
 | `fn_80291134` | triforce/amsrv_nm1 | 93.71 | GC/1.3.2: 62 | 30 | GC/1.3.2 + opt_common_subs off | naari3 |
@@ -161,7 +161,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_8023A148` | game/fn_8023A148 | 99.79 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `fn_801F19C8` | game/Menu801F0CC0 | 95.31 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `fn_802867B8` | triforce/random_nm1 | 88.49 | GC/1.2.5n: 34 | 34 | GC/1.2.5n | naari3 |
-| `fn_80170B5C` | game/Scene_80170B5C | 95.50 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
+| `__ct__8clKPTrapFv` | game/Scene_80170B5C | 95.50 | GC/1.3.2: 34 | 34 | GC/1.3.2 | onmokoworks |
 | `fn_801685A4` | game/misc3d/fn_801685A4 | 97.71 | GC/1.3.2: 39 | 35 | GC/1.3.2 + opt_propagation off | onmokoworks |
 | `fn_8015E608` | game/resultscene/resultscene | 99.21 | GC/1.3.2: 36 | 36 | GC/1.3.2 | naari3 |
 | `fn_80190D24` | game/clsound/fn_80190D24 | 99.77 | GC/1.3.2: 38 | 38 | GC/1.3.2 | onmokoworks |
@@ -186,7 +186,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_8022D9E4` | game/EnmyFaceEffect_nm1 | 99.81 | GC/2.6: 44 | 44 | GC/2.6 | onmokoworks |
 | `fn_801BEDF0` | game/fn_801BAA88 | 99.11 | GC/1.3.2: 44 | 44 | GC/1.3.2 | onmokoworks |
 | `fn_802055F4` | game/anon_802052E0_nm1 | 98.96 | GC/2.6: 44 | 44 | GC/2.6 | onmokoworks |
-| `fn_801967F0` | game/objview/fn_801967F0 | 93.13 | GC/1.3.2: 44 | 44 | GC/1.3.2 | onmokoworks |
+| `__ct__11clWCBlossomFv` | game/objview/fn_801967F0 | 93.13 | GC/1.3.2: 44 | 44 | GC/1.3.2 | onmokoworks |
 | `fn_802351F4` | game/FlowCardCheck_nm1 | 96.79 | GC/2.6: 99 | 45 | GC/2.6 + opt_propagation off | onmokoworks |
 | `fn_801F2BC8` | game/NamCamFlow | 99.64 | GC/1.3.2: 46 | 46 | GC/1.3.2 | onmokoworks |
 | `fn_801F8728` | game/fn_801F8728 | 98.32 | GC/1.3.2: 60 | 46 | GC/1.3.2 + opt_common_subs off | onmokoworks |
@@ -210,7 +210,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_80240378` | game/JointTracks | 98.42 | GC/1.3.2: 96 | 64 | GC/1.3.2 + opt_dead_assignments off | onmokoworks |
 | `get_title_name` | game/RankLog | 96.50 | GC/1.3.2: 64 | 64 | GC/1.3.2 | onmokoworks |
 | `Item_PropagateHitToDriversInRadius` | game/ItemHitPropagation | 96.11 | GC/1.3.2: 72 | 64 | GC/1.3.2 + opt_common_subs off | onmokoworks |
-| `fn_80227B98` | game/DNBress_nm3 | 98.78 | GC/2.6: 64 | 64 | GC/2.6 | onmokoworks |
+| `__ct__9clDNBressFv` | game/DNBress_nm3 | 98.78 | GC/2.6: 64 | 64 | GC/2.6 | onmokoworks |
 | `clFlowTaPlease_Init` | game/clFlowTaPlease_Init | 94.40 | GC/1.3.2: 64 | 64 | GC/1.3.2 | onmokoworks |
 | `CardCreate_Page` | game/CardCreate_Page | 93.44 | GC/1.3.2: 65 | 65 | GC/1.3.2 | onmokoworks |
 | `AnimState_Step` | game/AnimState_Step | 99.36 | GC/1.3.2: 84 | 66 | GC/1.3.2 + decl order | onmokoworks |
@@ -285,7 +285,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `fn_8028C1B8` | triforce/amnet_nm3 | 94.82 | GC/1.3.2: 204 | 190 | GC/1.3.2 + opt_propagation off, opt_lifetimes off | onmokoworks |
 | `ItemEffectImpact_TryArmInit` | game/ItemEffectImpact_TryArmInit | 93.87 | GC/1.3.2: 196 | 196 | GC/1.3.2 | onmokoworks |
 | `Terrain_GetGroundHeightWithPenetration` | game/Terrain_GetGroundHeight | 95.97 | GC/1.3.2: 203 | 203 | GC/1.3.2 | onmokoworks |
-| `fn_801B9928` | game/fn_801B9928 | 93.74 | GC/1.3.2: 204 | 204 | GC/1.3.2 | onmokoworks |
+| `__ct__6clFlowFv` | game/fn_801B9928 | 93.74 | GC/1.3.2: 204 | 204 | GC/1.3.2 | onmokoworks |
 | `fn_8023DCEC` | game/ItemSelectChildSpriteDraw | 95.23 | GC/1.3.2: 251 | 208 | GC/1.3.2 + opt_common_subs off, opt_dead_assignments off | onmokoworks |
 | `fn_80238D9C` | game/ItemSelectUpdate | 90.56 | GC/1.3.2: 264 | 213 | GC/2.0 + opt_common_subs off, opt_strength_reduction off | onmokoworks |
 | `fn_8021DAB8` | game/anon_8021BC44 | 83.37 | GC/2.6: 332 | 220 | GC/2.6 + opt_common_subs off | onmokoworks |

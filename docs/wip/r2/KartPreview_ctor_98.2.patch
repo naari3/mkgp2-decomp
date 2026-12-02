@@ -130,8 +130,8 @@ index 9d90b15..1b8c2f3 100644
 +static const char sKP_hidden19[0x18] = "cart_punk_tire_rr_joint";
 +extern char *KartPreview_data_8048EA98[];
  extern void dtor_8013DCBC();
--asm void fn_8013CC24(void);
-+KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag);
+-asm void __ct__13clCSKartModelFiUc(void);
++KartPreview *__ct__13clCSKartModelFiUc(KartPreview *p, int chara, int flag);
 +
 +#define KP_JOBJ(j) ((KPJObj *)(j))
 +
@@ -181,7 +181,7 @@ index 9d90b15..1b8c2f3 100644
  };
  
  /* --- asm function bodies (.text order = fn address order) --- */
--asm void fn_8013CC24(void) { /* 0x8013CC24 size:0x88C */
+-asm void __ct__13clCSKartModelFiUc(void) { /* 0x8013CC24 size:0x88C */
 -    nofralloc
 -    stwu r1, -0x80(r1)
 -    mflr r0
@@ -773,7 +773,7 @@ index 9d90b15..1b8c2f3 100644
 +
 +#pragma push
 +#pragma use_lmw_stmw on
-+KartPreview *fn_8013CC24(KartPreview *p, int chara, int flag) {
++KartPreview *__ct__13clCSKartModelFiUc(KartPreview *p, int chara, int flag) {
 +    char buf[0x28];
 +    CharacterData *cd;
 +    KPModelName *km;

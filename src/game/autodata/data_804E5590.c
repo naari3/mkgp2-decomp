@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void dtor_801F63F8();
+extern void __dt__16clEzTopInterfaceFv();
 extern void __dt__8clTPLexpFv();
 extern void dtor_801F6BD0();
 extern void dtor_801F7A74();
@@ -21,7 +21,7 @@ extern void fn_801F8404();
 extern void fn_801F8668();
 extern void fn_801F8728();
 extern void fn_801F894C();
-extern char lbl_806D005C[];
+extern char __RTTI__16clEzTopInterface[];
 extern char data_804E549C_data_806D007C[];
 extern char __RTTI__7clEzTop[];
 extern char __RTTI__8clTPLexp[];

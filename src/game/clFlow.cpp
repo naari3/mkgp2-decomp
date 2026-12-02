@@ -13,7 +13,7 @@ C_REGION_BEGIN
 /* 18 TUs merged by tools/merge_tus.py, .text 0x801b7ef8..0x801ba034.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
-/* ==== .bss pool: countdown sprites, used through the section anchor by fn_801B7EF8 and fn_801B9928 ==== */
+/* ==== .bss pool: countdown sprites, used through the section anchor by fn_801B7EF8 and __ct__6clFlowFv ==== */
 /* defined in C++ mode: a C++ TU lays .bss out in definition order, a C TU in first-use order */
 #include "game/types/size_t.h"
 C_REGION_END
@@ -206,9 +206,9 @@ extern unsigned char lbl_806D1264[3];
 extern int lbl_806CF110;
 extern volatile int lbl_806D12C0;
 extern int lbl_804E53B0[3];
-extern char lbl_806D005C[8], lbl_806D0054[8];
+extern char __RTTI__16clEzTopInterface[8], lbl_806D0054[8];
 extern PlayerData g_playerData;
-extern void *lbl_804E5444[], *lbl_804E549C[], *lbl_803FE0C8[], *lbl_804E54D8[];
+extern void *lbl_804E5444[], *lbl_804E549C[], *__vt__16clSceneInterface[], *lbl_804E54D8[];
 extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();
@@ -226,7 +226,7 @@ int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void fn_801DC870(int);
 void fn_80121210(); void clRom_PurgeAll();
 void MemoryManager_TimedFree(void *);
-void dtor_8002CDF4(void *, int);
+void __dt__11clJobRunnerFv(void *, int);
 }
 #include "game/FlowScene.h"
 struct CourseClassTask { char data[0x58]; CourseClassTask(); };
@@ -237,7 +237,7 @@ struct CourseEntryTask { char data[0x14]; CourseEntryTask(); };
 
 extern "C"{
 extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; extern unsigned short *lbl_8067929C[5]; }
-/* fakematch: the same-type casts keep fn_801B9928's register order (plain
+/* fakematch: the same-type casts keep __ct__6clFlowFv's register order (plain
  * lbl_80679280[i] swaps r4/r5 in the sprite setup). */
 #define lbl_80679280_p17 ((Sprite **)lbl_80679280)
 #define lbl_8067928C_p17 ((Sprite **)lbl_8067928C)

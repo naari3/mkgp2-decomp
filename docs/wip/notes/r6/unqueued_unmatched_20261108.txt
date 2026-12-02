@@ -10,7 +10,7 @@
 98.85 0x801e93ac AI_CalcVSTargetSpeed game/AI_CalcVSTargetSpeed 488
 98.85 0x801daf38 TextRenderer_DrawEntry game/TextRenderer_DrawEntry 832
 98.79 0x80222968 fn_80222968 game/anon_8021F088_nm_80221C94_nm1_nm1 1880
-98.78 0x80227b98 fn_80227B98 game/DNBress_nm3 1036
+98.78 0x80227b98 __ct__9clDNBressFv game/DNBress_nm3 1036
 98.75 0x80240378 fn_80240378 game/JointTracks 672
 98.71 0x800b3ed4 TripleBladeRing_SetWorldYaw game/TripleBladeRing_SetWorldYaw 448
 98.71 0x801661fc fn_801661FC game/Scene_801661FC 2348
@@ -56,7 +56,7 @@
 97.24 0x8022ace4 fn_8022ACE4 game/EnemyFace 1132
 97.20 0x80209ac4 fn_80209AC4 game/anon_80209330_nm2 452
 97.17 0x801e9840 AI_DecideAndUseItem_PairTracking game/AI_DecideAndUseItem_PairTracking 580
-97.10 0x80170b5c fn_80170B5C game/Scene_80170B5C 900
+97.10 0x80170b5c __ct__8clKPTrapFv game/Scene_80170B5C 900
 96.82 0x801b4548 fn_801B4548 game/fn_801B4548 5656
 96.79 0x802351f4 fn_802351F4 game/FlowCardCheck_nm1 504
 96.54 0x801f1244 fn_801F1244 game/Menu801F0CC0 456
@@ -90,7 +90,7 @@
 94.38 0x80209338 fn_80209338 game/anon_80209330_nm1 844
 94.16 0x8019a9bc fn_8019A9BC game/kartmove/fn_8019A9BC 1080
 93.90 0x80053ed0 ItemEffectImpact_TryArmInit game/ItemEffectImpact_TryArmInit 1644
-93.74 0x801b9928 fn_801B9928 game/fn_801B9928 1804
+93.74 0x801b9928 __ct__6clFlowFv game/fn_801B9928 1804
 93.67 0x8005feb4 DoublyLinkedList_PushBefore game/clItemBoxManager_nm1 168
 93.54 0x802554dc fn_802554DC game/acLib 324
 93.44 0x8006ad0c CardCreate_Page game/CardCreate_Page 1568

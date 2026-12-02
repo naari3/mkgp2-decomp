@@ -492,7 +492,7 @@ static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&lbl_806D10A0; 
 /* ---- formerly game/Scene_8015AE3C.cpp ---- */
 /*
  * 0x8015AE3C..0x8015AFCC: deleting destructor of the scene object built by
- * fn_8015AFCC (vtable Scene8015AFCC_vtable_8049003C, base vtable lbl_803FE0C8).
+ * fn_8015AFCC (vtable Scene8015AFCC_vtable_8049003C, base vtable __vt__16clSceneInterface).
  */
 
 struct VObj {
@@ -508,7 +508,7 @@ struct VObj14 : VObjPad {
 
 extern "C" {
 extern char Scene8015AFCC_vtable_8049003C[];
-extern char lbl_803FE0C8[];
+extern char __vt__16clSceneInterface[];
 extern void MemoryManager_TimedFree(void *);
 extern void fn_80121210(void);
 extern void fn_8013DB9C(void);

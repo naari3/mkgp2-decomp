@@ -211,7 +211,7 @@ still nothing to convert.
 | 8013732C | 604 | game/RivalRun.c | RivalRun_RivalInit |
 | 80139898 | 3228 | game/CoinSystem_UpdateAll.c | CoinSystem_UpdateAll |
 | 8013AE20 | 1248 | game/csAnim.c | fn_8013AE20 |
-| 8013CC24 | 2188 | game/KartPreview.c | fn_8013CC24 |
+| 8013CC24 | 2188 | game/KartPreview.c | __ct__13clCSKartModelFiUc |
 | 8013DA00 | 200 | game/PreviewModel.c | fn_8013DA00 |
 | 80141454 | 1124 | game/LogoAnim.c | fn_80141454 |
 | 80147900 | 500 | game/RaceHud_80147470.cpp | fn_80147900 |
@@ -221,7 +221,7 @@ still nothing to convert.
 | 80149E44 | 2636 | game/RaceHud_80147470.cpp | fn_80149E44 |
 | 8014ADB4 | 868 | game/RaceHud_80147470.cpp | fn_8014ADB4 |
 | 8014BBE4 | 924 | game/RaceHud_80147470.cpp | fn_8014BBE4 |
-| 8014C53C | 2360 | game/RaceHud_80147470.cpp | fn_8014C53C |
+| 8014C53C | 2360 | game/RaceHud_80147470.cpp | __ct__17clCSSceneAccoladeFv |
 | 8014E804 | 2400 | game/Scene_8014E0C4.cpp | fn_8014E804 |
 | 801500F4 | 440 | game/Scene_8014E0C4.cpp | __ct__14clCSPartsRogo2Fii |
 | 801502AC | 880 | game/Scene_8014E0C4.cpp | fn_801502AC |

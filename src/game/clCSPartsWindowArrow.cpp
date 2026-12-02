@@ -16,7 +16,7 @@
 extern "C" {
 void MemoryManager_TimedFree(void *p);
 void fn_8013B87C(void *p, int flag);
-extern void *lbl_8048EB44[];
+extern void *__vt__17clCSPartsInerface[];
 extern void *__vt__9clCSParts[];
 extern void *__vt__20clCSPartsWindowArrow[];
 TripleObj *__dt__20clCSPartsWindowArrowFv(TripleObj *self, short flag);

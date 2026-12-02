@@ -7,7 +7,7 @@
 
 #include "game/FlowScene.h"
 
-/* Scene object with a done flag (base vtable lbl_803FE0C8). */
+/* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
 #include "game/types/SceneBase.h"
 #include "game/types/clSceneInterface.h"
 

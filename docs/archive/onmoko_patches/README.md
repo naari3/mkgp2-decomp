@@ -69,7 +69,7 @@ on its own with a fresh link; main.dol stayed OK.
 | amnet_nm2_rest.patch | fn_8028D8CC + fn_8028EAA8 | triforce/amnet_nm2_rest.c | 98.42% / 99.28% | fn_8028EAA8.patch plus, for fn_8028D8CC: opt_propagation off + opt_loop_invariants off; `base = BSWAP16(hdr[1]); base <<= 16; base |= BSWAP16(hdr[0]);`; ReadDeviceWordImpl returns `BSWAP32(*(u32*)buf)` with no local (fixes the lwz/rlwinm register pair) | 99.83% / 100% (clean build main.dol OK, 2026-11-07) | no: 17 diff lines left. The target puts `configs` straight into r30 and copies it with `addi r4, r30, 0x0` (ours: `addi r4,...; mr r30, r4` and `mr r4, r30`); case 0x29 swaps r4/r5 between `li 2` (dev->kind) and the &amnet_nm3_bss_80699140 base. Tried: decl orders, struct/array/char*/int views of the table, inline helpers, index vars, all compilers 1.3..2.7, 14 extra pragmas, 30-min cperm |
 | FrameUpdate.patch | FrameUpdate | game/FrameUpdate.c | 93.66% | GC/1.3.2 (was 3.0a5) + opt_common_subs off; the FrameBackup field at 0x18 is one `unsigned long long qw18` (0x14 is padding before it), so the copy loads 0x18/0x1C into a register pair the way the target does. include/game/FrameUpdate_private.h changes; TaMode_FrameUpdate (the other includer) is unchanged at 99.48% | 100% | yes, included (clean build main.dol OK) |
 
-Not needed any more: STLContainer_DisposeRecursive and fn_801987C4 are already
+Not needed any more: STLContainer_DisposeRecursive and __ct__11clWCYukinkoFv are already
 100% on current main (fixed after the sweep table was generated).
 
 ## Switch case-set patch (R6, 2026-11-07)
@@ -84,9 +84,9 @@ From docs/reports/flip_hints.md. Verified on a throwaway branch off main: all fo
 
 | Patch | TU | Issue | Blocker | Fix |
 | --- | --- | --- | --- | --- |
-| DNLensflare.patch | game/DNLensflare.cpp | #492 | unrenamed weak `__dt__16clMapEffectPartsFv` grows the DOL by 0x60 | rename it to dtor_8016A270, then flip |
+| DNLensflare.patch | game/DNLensflare.cpp | #492 | unrenamed weak `__dt__16clMapEffectPartsFv` grows the DOL by 0x60 | rename it to __dt__16clMapEffectPartsFv, then flip |
 | anon_80214B3C.patch | game/anon_80214B3C.cpp | #495 | the TU emits vtable __vt__9clCGameYI (multiply-defined) | `virtual void _key();` key stub in CoinChallengeMode, then flip |
-| anon_80226670.patch | game/clCSSceneNextRaceGP.cpp | #493 | emits vtable __vt__19clCSSceneNextRaceGP + unrenamed weak `__dt__9SceneBaseFv` | key stub + rename to dtor_8007D0D4, then flip |
+| anon_80226670.patch | game/clCSSceneNextRaceGP.cpp | #493 | emits vtable __vt__19clCSSceneNextRaceGP + unrenamed weak `__dt__9SceneBaseFv` | key stub + rename to __dt__16clSceneInterfaceFv, then flip |
 | STLContainer.patch | game/STLContainer.cpp | #2281 | CW puts __sinit last, the target has it first (text shifted 0x4C) | hand-written static init first + `.ctors` entry (fakematch), then flip |
 
 ## Pool / TU-merge patches (thread B, 2026-11-07)
@@ -126,7 +126,7 @@ Verified on main with the patch applied: clean build (`rm -rf build/GNLJ82/src b
 | PCBComm_UpdateSyncPhase5.patch | PCBComm_UpdateSyncPhase5 | game/PCBCommPhase5.c | #2327 | 98.59% | chained `slot = slots = PCBCheckRecv_bss_805A6154; phase = phases = g_pcbSyncPhasePerPcb;` keeps the `mr r5,r31` copy; inline `first + 2` at the store (no `hostRole` local) fixes the out/value r5/r6 swap. `PCBCheckRecv_bss_806D11C8+0x4` vs `lbl_806D11CC` reloc is cosmetic (objdiff 100%) | 100% | yes, included |
 | PCBComm_UpdateSyncPhase1.patch | PCBComm_UpdateSyncPhase1 | game/PCBCommPhase1.c | #2402 | 94.97% | same as Phase5: decls first (`phase` before `phases`), then chained `slot = slots = PCBCheckRecv_bss_805A6154; phase = phases = g_pcbSyncPhasePerPcb;`; `first + 2` inline at the store; in PublishTimers declare `cursor`/`out` in an inner block after `timer` is read (Phase5's layout) | 100% | yes, included |
 | ItemHitPropagation.patch | Item_PropagateHitToAllDrivers, Item_PropagateHitToDriversInRadius | game/ItemHitPropagation.c | #2363 | 94.52% / 96.11% | the classifier reads `effects` through a separate kart-object type (`HitKartObject`), so case 2's `driver->effects` is reloaded instead of CSE'd (that freed r3 and fixed the whole register shift); add an empty `case 3: break;` before `default:` for the target's dead second `b` | 100% / 100% | yes, included |
-| CoursePropCtor.patch | fn_8016E568 | game/mapeffect/CoursePropCtor.cpp | #2373 | 97.39% | TU owns `.data` 0x80491150..0x804911C4 (splits.txt): the four null-terminated item lists as separate static arrays, plus the global `sdata_806CF750_data_804911A0` __RTTI__12clGameSingle and `__vt__9clKPChara` vtable (Scene_8016E1C0 still references the vtable by name). mwcc then addresses all of them off the section anchor (`addi r31+0x5c/0x0/0x1c/...`). Pick the list in an inline `SelectItems()` with a `return` per branch; that gives the `addi r0` + `mr r31, r0` at the join | 100% (data 100%) | yes, included |
+| CoursePropCtor.patch | __ct__9clKPCharaFv | game/mapeffect/CoursePropCtor.cpp | #2373 | 97.39% | TU owns `.data` 0x80491150..0x804911C4 (splits.txt): the four null-terminated item lists as separate static arrays, plus the global `sdata_806CF750_data_804911A0` __RTTI__12clGameSingle and `__vt__9clKPChara` vtable (Scene_8016E1C0 still references the vtable by name). mwcc then addresses all of them off the section anchor (`addi r31+0x5c/0x0/0x1c/...`). Pick the list in an inline `SelectItems()` with a `return` per branch; that gives the `addi r0` + `mr r31, r0` at the join | 100% (data 100%) | yes, included |
 | acsocket_nm7_acReadResponse.patch | acReadResponse | triforce/acsocket_nm7.c | #2443 | 98.83% | move the per-case read-out into `static inline void ReadOut(AcSock* k, u32 addrOff)` (decls `len, addr, lenOff, base, n`), so each case gets its own registers; in the caller declare `u32 addrOff;` before `AcSock* k = SOCK(s);` | 100% | no (fn_80292D18 96%, fn_80293070 74% left) |
 
 ### Diagnoses without a patch (R2)

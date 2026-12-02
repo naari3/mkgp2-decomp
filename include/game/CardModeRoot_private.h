@@ -18,7 +18,7 @@
 
 #include "game/types/DispFlags.h"
 
-/* Menu mode base (vtable MenuModeBase_vtable_804E549C, ctor fn_801F5B54). */
+/* Menu mode base (vtable MenuModeBase_vtable_804E549C, ctor __ct__16clEzTopInterfaceFv). */
 struct MenuModeBase : SceneBase {
     int f08;
     int f0C;

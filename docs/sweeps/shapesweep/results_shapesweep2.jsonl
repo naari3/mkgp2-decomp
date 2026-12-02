@@ -25,5 +25,5 @@
 {"obj": "game/TransitionEffect", "fn": "TransitionEffect_DrawCarRouletteOverlay", "pct": 99.82222, "size": 900, "start": 14, "best": 14, "moves": [], "secs": 6, "t": "2026-11-09T05:36:53Z"}
 {"obj": "game/clsound/ClSound_InitSoundSystem", "fn": "ClSound_InitSoundSystem", "pct": 99.81367, "size": 1932, "start": 30, "best": 30, "moves": [], "secs": 11, "t": "2026-11-09T05:37:05Z"}
 {"obj": "game/NameCheck_CardName", "fn": "NameCheck_CardName", "pct": 99.81132, "size": 848, "start": 16, "best": 16, "moves": [], "secs": 4, "t": "2026-11-09T05:37:09Z"}
-{"obj": "game/objview/fn_80187410", "fn": "fn_80187410", "pct": 99.80861, "size": 836, "start": 12, "best": 12, "moves": [], "secs": 16, "t": "2026-11-09T05:37:25Z"}
+{"obj": "game/objview/fn_80187410", "fn": "__ct__11clMRAirShipFv", "pct": 99.80861, "size": 836, "start": 12, "best": 12, "moves": [], "secs": 16, "t": "2026-11-09T05:37:25Z"}
 {"obj": "game/Normal3DScale", "fn": "clNormal3D_SetScale", "pct": 99.8048, "size": 1332, "start": 22, "best": 22, "moves": [], "secs": 2, "t": "2026-11-09T05:37:28Z"}

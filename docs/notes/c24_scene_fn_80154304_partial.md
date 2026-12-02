@@ -2,7 +2,7 @@
 
 Source: Codex worker c24_a21_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current TU while preserving existing matched bodies and DemoPhase.id spelling. Three approaches: block-local cache, function-scope cache (best), inline cache helper + named event zero. Remaining real differences: event-table pointer addi is scheduled before lfs f31; cache spr/n2 roles remain r26/r27 vs target r28/r31 (end sentinel r25 becomes correct in best). Other printed identical instruction mismatches are synthetic R_PPC_NONE pool label boundaries. Not promoted; original asm retained. The following patch is relative to the verified __ct__14clCSPartsRogo2Fii conversion snapshot. PairObj ctor bridge __ct__7PairObjFPCci -> fn_8013D800 is needed for this draft only; NOT added to final renames.
+Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current TU while preserving existing matched bodies and DemoPhase.id spelling. Three approaches: block-local cache, function-scope cache (best), inline cache helper + named event zero. Remaining real differences: event-table pointer addi is scheduled before lfs f31; cache spr/n2 roles remain r26/r27 vs target r28/r31 (end sentinel r25 becomes correct in best). Other printed identical instruction mismatches are synthetic R_PPC_NONE pool label boundaries. Not promoted; original asm retained. The following patch is relative to the verified __ct__14clCSPartsRogo2Fii conversion snapshot. PairObj ctor bridge __ct__7PairObjFPCci -> __ct__9clCSModelFPvUc is needed for this draft only; NOT added to final renames.
 
 ```diff
 --- a/src/game/Scene_8014E0C4.cpp
@@ -642,7 +642,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    beq fn_80154304_L_80154A04
 -    addi r4, r31, 0x3860
 -    li r5, 0x0
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_80154304_L_80154A04:
 -    stw r26, 0x0(r25)
 -    li r3, 0x20
@@ -651,7 +651,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
 -    beq fn_80154304_L_80154A24
 -    addi r4, r31, 0x386c
 -    li r5, 0x0
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_80154304_L_80154A24:
 -    stw r26, 0x4(r25)
 -    addi r4, r31, 0x311c

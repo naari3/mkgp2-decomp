@@ -3,7 +3,7 @@
 Source: Codex worker cxc_u3_kartchoice23a_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, SHA-1 OK, actual main.elf ranges).
 
 ## Native (source-linked): game/KartChoiceFinish.cpp, 5 fn / 1308 B
-- fn_8023C394, fn_8023C3C8, fn_8023C5A4, fn_8023C6A8, fn_8023C878: inline setters remove extra constant loads and fix register lifetimes; text 100 %, owned EH payloads exact.
+- fn_8023C394, fn_8023C3C8, __dt__10clGameOverFv, __ct__10clGameOverFv, fn_8023C878: inline setters remove extra constant loads and fix register lifetimes; text 100 %, owned EH payloads exact.
 - Target places fn_8023C878's extab entry first → per-TU entry in tools/extab_order.json is required (added). Remaining object-level extab/extabindex difference = two compiler-emitted weak destructor entries discarded at link; the coordinator flipped the TU to Matching and verified by full build + DOL SHA-1 + linked ranges.
 
 ## Honest NonMatching drafts

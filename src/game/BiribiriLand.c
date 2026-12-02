@@ -594,7 +594,7 @@ extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
-extern void dtor_80122FD8(void *, int);
+extern void __dt__7clCGameFv(void *, int);
 extern void fn_80124C84(void *, int);
 extern void fn_8016C634(void *, int);
 extern void fn_80254134(void *, int);
@@ -739,7 +739,7 @@ void clNormal3D_SetScale(void *obj, int arg, float a, float b, float c, float d)
 extern int g_characterId;
 extern int lbl_806D12BC;
 extern const char *BiribiriLand_Init_data_8048E430[];
-extern char lbl_8048E144[];
+extern char __vt__7clCGame[];
 }
 
 #pragma exceptions on

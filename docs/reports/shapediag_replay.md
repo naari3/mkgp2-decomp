@@ -68,15 +68,15 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | anchor-addi-object-boundary | `VoiceEvent_PushRace` | 73d857b2 | 1520/1520 | 279 | address:materialise (2) | address:materialise: target has addx1 |
 | hit | anchor-addi-object-boundary | `fn_801A4F38` | a15cdd3a | 930/921 | 97 | address:materialise (13), imm (9) | address:materialise: target has addix1 / ours has lix1 |
 | hit | anchor-addi-object-boundary | `fn_801B1D5C` | bd2511d7 | 1293/1291 | 9 | load:target-reloads (1), load:ours-reloads (1), address:materialise (2), imm (1) | load:target-reloads: target lbzx1 / ours - (no identical earlier load found: may be a different value) |
-| hit | arg-order-prototype | `fn_8021ABFC` | 28b9fb6e | 603/604 | 7 | address:pool (1), address:materialise (3), order:args (1) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
-| hit | base-init-in-body | `fn_80227B98` | daddaf99 | 259/259 | 2 | order:store (1) |  |
+| hit | arg-order-prototype | `__ct__16clCSOrgKartModelFiiUcUc` | 28b9fb6e | 603/604 | 7 | address:pool (1), address:materialise (3), order:args (1) | address:pool: target has 0 `lis` here, ours 1: the target reaches the data from a base it already holds |
+| hit | base-init-in-body | `__ct__9clDNBressFv` | daddaf99 | 259/259 | 2 | order:store (1) |  |
 | hit | base-local-two-uses | `Race_PerFrameTickAndAudio` | e68d5a01 | 863/855 | 86 | select:muldiv (1), extend (2), load:const-vs-copy (1), address:materialise (13), order:load (1), imm (30), select:other (2), length:other (8) | select:muldiv: target add addi mulli slwi / ours - |
 | hit | cast-keeps-copy-of-cse-temp | `GabyouItem_Tick_HeldAndHoming_2Eto31` | f8ddff04 | 979/979 | 2 | copy:direction (1) | copy:direction: target `mr r27,r3`, ours the reverse |
 | hit | codex:declaration-order | `GameTestTopMenu_Page` | ac5be6a6 | 162/163 | 1 | copy:ours-extra (1) |  |
 | hit | codex:declaration-order | `card_unpack_v1` | e5223334 | 153/152 | 7 | address:materialise (1) | address:materialise: target has lix1 |
 | hit | codex:declaration-order | `fn_801807E0` | 10f7f8cf | 213/215 | 3 | address:materialise (2) | address:materialise: ours has lix1 |
 | hit | codex:declaration-order | `fn_801F7F50` | 8258c4ef | 177/177 | 2 | order:load (1) |  |
-| hit | codex:declaration-order | `fn_80201BE8` | 4a39829f | 169/169 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs; global `g_ccClass` involved |
+| hit | codex:declaration-order | `__ct__12clMnBackTaskFi` | 4a39829f | 169/169 | 0 | order:load (1) | order:load: registers are identical too: only the schedule differs; global `g_ccClass` involved |
 | hit | codex:declaration-order | `fn_8021FC4C` | 854e9a5e | 651/651 | 40 | select:indexed (2), address:materialise (2) | select:indexed: target uses lfsx |
 | hit | codex:expression-form | `GabyouItem_FlightAndLockOnTick` | 6e750f17 | 931/932 | 4 | loop:shape (2), select:signedness (2), copy:target-extra (1), address:materialise (1), imm (1) | loop:shape: target beqx1 / ours - |
 | hit | codex:expression-form | `fn_801D4FF4` | 2130431f | 148/149 | 4 | copy:ours-extra (1) |  |
@@ -89,7 +89,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:inline-helper | `Item_BendVelocityByGroundProbe` | 5c70d00c | 108/108 | 0 | order:store (1) |  |
 | hit | codex:inline-helper | `Item_HomingScanAndSteer` | 18c3dd0f | 233/234 | 1 | copy:ours-extra (1), load:const-vs-copy (1) | load:const-vs-copy: target `mr r28,r29` / ours `li r28,0` |
 | hit | codex:inline-helper | `Sci2Card_BuildScoreReceiptLine` | b0571482 | 565/568 | 6 | saved-regs (1), loop:shape (1) | saved-regs: target saves 8 GPR / 0 FPR, ours 8 / 0; one side calls _savegpr, the other uses stmw/stw |
-| hit | codex:inline-helper | `fn_8016E568` | d328db64 | 159/159 | 11 | copy:target-extra (1), address:materialise (3), order:const (1) | address:materialise: ours has addix1 |
+| hit | codex:inline-helper | `__ct__9clKPCharaFv` | d328db64 | 159/159 | 11 | copy:target-extra (1), address:materialise (3), order:const (1) | address:materialise: ours has addix1 |
 | hit | codex:inline-helper | `fn_801D2F0C` | 88ce6cad | 131/131 | 0 | order:args (1) | order:args: before `bl PSMTXTrans` |
 | hit | codex:inline-helper | `fn_801F6C2C` | e4054d04 | 75/75 | 2 | operand-order (2) |  |
 | hit | codex:inline-helper | `fn_8020579C` | 484e8743 | 230/230 | 1 | operand-order (1) |  |
@@ -109,7 +109,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | codex:local-lifetimes | `DrawEffect_KartWheel_TripleChildUpdate` | 0d0eff15 | 225/225 | 2 | operand-order (1) |  |
 | hit | codex:local-lifetimes | `KartFx_BurnoutChargeTick` | aabe6516 | 980/980 | 44 | operand-order (2) |  |
 | hit | codex:local-lifetimes | `card_unpack_legacy_dispatch` | fb43691e | 143/144 | 7 | copy:ours-extra (1) |  |
-| hit | codex:local-lifetimes | `fn_8020D00C` | d8d47578 | 107/108 | 0 | address:materialise (1) | address:materialise: ours has lix1 |
+| hit | codex:local-lifetimes | `__ct__10clMnSystemFv` | d8d47578 | 107/108 | 0 | address:materialise (1) | address:materialise: ours has lix1 |
 | hit | codex:loop | `fn_8015BCC4` | 8db7c72f | 82/81 | 0 | loop:shape (1) | loop:shape: target bx1 bnex1 / ours beqx1 |
 | hit | codex:loop | `fn_801CDF10` | e9bb50f9 | 183/183 | 4 | order:store (1) |  |
 | hit | codex:loop | `fn_801DABFC` | fea84a21 | 150/150 | 0 | select:signedness (2) | select:signedness: target `cmplwi` / ours `cmpwi` |
@@ -138,7 +138,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | hit | merge-pool-owner | `fn_801913B0` | a4d82de9 | 139/139 | 14 | copy:ours-extra (1), address:materialise (1) | address:materialise: target has addix1 |
 | hit | merge-pool-owner | `fn_80238D9C` | 48630b5d | 464/464 | 27 | select:indexed (6), select:muldiv (2), load:ours-reloads (1), address:materialise (6) | select:indexed: target uses lwzx |
 | hit | offset-after-index | `fn_801BDB60` | f181244f | 213/213 | 1 | select:indexed (2) | select:indexed: target `lhzx` / ours `lhz` |
-| hit | pointer-as-cse-temp-before-split-counter | `fn_80170B5C` | 716f5486 | 225/225 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r30,r29` / ours `li r30,0` |
+| hit | pointer-as-cse-temp-before-split-counter | `__ct__8clKPTrapFv` | 716f5486 | 225/225 | 0 | load:const-vs-copy (1) | load:const-vs-copy: target `mr r30,r29` / ours `li r30,0` |
 | hit | pragma-opt-off | `fn_801E36A8` | 1aa5fad2 | 104/105 | 51 | saved-regs (1), load:target-reloads (2), load:ours-reloads (1), order:blocks (1), order:store (1), imm (1), stack:offset (1), length:other (2) | saved-regs: target saves 1 GPR / 0 FPR, ours 0 / 0 |
 | hit | ref-local-across-loop | `KartController_Update` | 496deb4e | 1179/1179 | 192 | load:ours-reloads (1), address:materialise (6), order:load (3), operand-order (4), stack:offset (2), select:other (1), length:other (3) | load:ours-reloads: target - / ours lfsx1 (no identical earlier load found: may be a different value) |
 | hit | restrict-input-ptrs | `fn_8019EB9C` | fa1d62e0 | 31/31 | 15 | order:load (1) |  |
@@ -194,7 +194,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | codex:local-lifetimes | `fn_8015AFCC` | 192e1cee | 435/435 | 5 | repro |  |
 | register-only (right) | codex:local-lifetimes | `fn_80173FA4` | 39062fac | 59/59 | 5 | reg_only |  |
 | register-only (right) | codex:local-lifetimes | `fn_801869F8` | f089a13c | 419/419 | 9 | reg_only |  |
-| register-only (right) | codex:local-lifetimes | `fn_801987C4` | 7f37c8a0 | 190/190 | 16 | repro |  |
+| register-only (right) | codex:local-lifetimes | `__ct__11clWCYukinkoFv` | 7f37c8a0 | 190/190 | 16 | repro |  |
 | register-only (right) | codex:local-lifetimes | `__ct__18clMnSystem01SingleFv` | 9edc94fe | 177/177 | 7 | repro |  |
 | register-only (right) | codex:local-lifetimes | `fn_802170F0` | 8c1a9897 | 19/19 | 8 | reg_only |  |
 | register-only (right) | codex:local-lifetimes | `fn_80229398` | 5b52c4d0 | 203/203 | 8 | repro |  |
@@ -225,7 +225,7 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | inline-matched-sibling | `DoublyLinkedList_RemoveByKey` | b27f188 | 51/51 | 17 | reg_only |  |
 | register-only (right) | inline-matched-sibling | `fn_8024D3D4` | d857cd3 | 228/228 | 6 | repro |  |
 | register-only (right) | inline-result-via-ref-out-param | `fn_8018E6FC` | 7cfe9674 | 392/392 | 21 | reg_only |  |
-| register-only (right) | inline-this-via-reused-named-local | `fn_801B9928` | 454d0e85 | 451/451 | 21 | repro |  |
+| register-only (right) | inline-this-via-reused-named-local | `__ct__6clFlowFv` | 454d0e85 | 451/451 | 21 | repro |  |
 | register-only (right) | later-loops-block-local-counter | `TitleCheck_NewClearedRecord_Race` | b879fcb5 | 287/287 | 6 | reg_only |  |
 | register-only (right) | long-index-hoisted-copy | `DetermineTitle` | dae93cc1 | 190/190 | 8 | reg_only |  |
 | register-only (right) | loop-index-shape | `ItemGridState_Init` | 320f20ce | 152/152 | 8 | repro |  |
@@ -253,8 +253,8 @@ Cases: tools/patterns/hits.jsonl and the Codex table of docs/regalloc_patterns.m
 | register-only (right) | temp-to-local | `fn_801ED798` | 7894c0ca | 533/533 | 8 | reg_only |  |
 | not reproducible | alias-in-range | `ItemSelectState_Init` | 48630b5d | / |  | no_fn | compiled, function not found in the old object (asm before the fix, or another name) |
 | not reproducible | backend-hoisted-address-named-inline-local | `SoundDriver_GetOrCreate` | 7961b3ed | / |  | no_source | the fix commit changes no source file that existed before (asm -> C in a new file, or data/splits only) |
-| not reproducible | callee-proto-float-before-int | `fn_8013CC24` | 55a9a461 | 547/547 | 0 | same |  |
-| not reproducible | callee-proto-float-before-int | `fn_8013CC24` | 075c8d47 | / |  | no_source | commit not in this clone |
+| not reproducible | callee-proto-float-before-int | `__ct__13clCSKartModelFiUc` | 55a9a461 | 547/547 | 0 | same |  |
+| not reproducible | callee-proto-float-before-int | `__ct__13clCSKartModelFiUc` | 075c8d47 | / |  | no_source | commit not in this clone |
 | not reproducible | callee-proto-float-before-int | `fn_8014ADB4` | ee80ae43 | 217/217 | 0 | same |  |
 | not reproducible | callee-proto-float-before-int | `fn_80158CE4` | 05b35bf3 | 286/286 | 0 | same |  |
 | not reproducible | callee-proto-float-before-int | `fn_8015915C` | 05b35bf3 | 350/350 | 0 | same |  |

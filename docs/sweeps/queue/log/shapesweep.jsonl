@@ -72,7 +72,7 @@
 {"t": "2026-11-09T06:01:19.447120Z", "who": "shapesweep", "op": "add", "id": "N5e3f75", "text": "NameCheck_CardName | game/NameCheck_CardName | 99.81 | autopipe"}
 {"t": "2026-11-09T06:01:19.447935Z", "who": "shapesweep", "op": "take", "id": "N5e3f75"}
 {"t": "2026-11-09T06:02:03.739552Z", "who": "shapesweep", "op": "park", "id": "N5e3f75", "note": "shapesweep: 16 -> 16 lines (id NameCheck_ScanBannedWords(buf) == 1)"}
-{"t": "2026-11-09T06:02:03.894014Z", "who": "shapesweep", "op": "add", "id": "Ne314ff", "text": "fn_80187410 | game/objview/fn_80187410 | 99.81 | autopipe"}
+{"t": "2026-11-09T06:02:03.894014Z", "who": "shapesweep", "op": "add", "id": "Ne314ff", "text": "__ct__11clMRAirShipFv | game/objview/fn_80187410 | 99.81 | autopipe"}
 {"t": "2026-11-09T06:02:03.894763Z", "who": "shapesweep", "op": "take", "id": "Ne314ff"}
 {"t": "2026-11-09T06:02:56.502037Z", "who": "shapesweep", "op": "park", "id": "Ne314ff", "note": "shapesweep: 12 -> 12 lines ()"}
 {"t": "2026-11-09T06:02:56.660710Z", "who": "shapesweep", "op": "add", "id": "N66ed5a", "text": "clNormal3D_SetScale | game/Normal3DScale | 99.80 | autopipe"}
@@ -81,7 +81,7 @@
 {"t": "2026-11-09T06:03:42.799803Z", "who": "shapesweep", "op": "add", "id": "Nf9329d", "text": "fn_8023A148 | game/fn_8023A148 | 99.79 | autopipe"}
 {"t": "2026-11-09T06:03:42.800411Z", "who": "shapesweep", "op": "take", "id": "Nf9329d"}
 {"t": "2026-11-09T06:04:44.854326Z", "who": "shapesweep", "op": "park", "id": "Nf9329d", "note": "shapesweep: 34 -> 34 lines ()"}
-{"t": "2026-11-09T06:04:45.020147Z", "who": "shapesweep", "op": "add", "id": "N74a9db", "text": "fn_801B9928 | game/fn_801B9928 | 99.77 | autopipe"}
+{"t": "2026-11-09T06:04:45.020147Z", "who": "shapesweep", "op": "add", "id": "N74a9db", "text": "__ct__6clFlowFv | game/fn_801B9928 | 99.77 | autopipe"}
 {"t": "2026-11-09T06:04:45.020924Z", "who": "shapesweep", "op": "take", "id": "N74a9db"}
 {"t": "2026-11-09T06:06:20.552328Z", "who": "shapesweep", "op": "park", "id": "N74a9db", "note": "shapesweep: 42 -> 42 lines ()"}
 {"t": "2026-11-09T06:06:20.931800Z", "who": "shapesweep", "op": "add", "id": "N859be9", "text": "DetermineTitle | game/RankLog | 99.76 | autopipe"}
@@ -192,13 +192,13 @@
 {"t": "2026-11-09T06:30:52.606138Z", "who": "shapesweep", "op": "add", "id": "Ne31c5b", "text": "fn_801E5454 | game/fn_801E5454 | 99.22 | autopipe"}
 {"t": "2026-11-09T06:30:52.607105Z", "who": "shapesweep", "op": "take", "id": "Ne31c5b"}
 {"t": "2026-11-09T06:31:35.271797Z", "who": "shapesweep", "op": "park", "id": "Ne31c5b", "note": "shapesweep: 48 -> 48 lines ()"}
-{"t": "2026-11-09T06:31:35.497253Z", "who": "shapesweep", "op": "add", "id": "N7e32e1", "text": "fn_80227B98 | game/DNBress_nm3 | 99.17 | autopipe"}
+{"t": "2026-11-09T06:31:35.497253Z", "who": "shapesweep", "op": "add", "id": "N7e32e1", "text": "__ct__9clDNBressFv | game/DNBress_nm3 | 99.17 | autopipe"}
 {"t": "2026-11-09T06:31:35.498644Z", "who": "shapesweep", "op": "take", "id": "N7e32e1"}
 {"t": "2026-11-09T06:31:51.087114Z", "who": "shapesweep", "op": "release", "id": "N7e32e1", "note": ""}
 {"t": "2026-11-09T06:31:51.210364Z", "who": "shapesweep", "op": "add", "id": "N4c87e6", "text": "clNormal3D_Exec | game/clNormal3D_Exec | 99.13 | autopipe"}
 {"t": "2026-11-09T06:31:51.211345Z", "who": "shapesweep", "op": "take", "id": "N4c87e6"}
 {"t": "2026-11-09T06:32:06.820276Z", "who": "shapesweep", "op": "release", "id": "N4c87e6", "note": ""}
-{"t": "2026-11-09T06:32:06.946926Z", "who": "shapesweep", "op": "add", "id": "N6817c7", "text": "fn_80170B5C | game/Scene_80170B5C | 99.08 | autopipe"}
+{"t": "2026-11-09T06:32:06.946926Z", "who": "shapesweep", "op": "add", "id": "N6817c7", "text": "__ct__8clKPTrapFv | game/Scene_80170B5C | 99.08 | autopipe"}
 {"t": "2026-11-09T06:32:06.947939Z", "who": "shapesweep", "op": "take", "id": "N6817c7"}
 {"t": "2026-11-09T06:32:22.564880Z", "who": "shapesweep", "op": "release", "id": "N6817c7", "note": ""}
 {"t": "2026-11-09T06:32:22.693554Z", "who": "shapesweep", "op": "add", "id": "Neca051", "text": "fn_801F32BC | game/NamCamFlow | 99.07 | autopipe"}

@@ -184,10 +184,10 @@
 {"t": "2026-11-09T05:07:14.690494Z", "who": "autopipe99", "op": "add", "id": "N4e2576", "text": "fn_801E5454 | game/fn_801E5454 | 99.22 | autopipe"}
 {"t": "2026-11-09T05:07:14.691357Z", "who": "autopipe99", "op": "take", "id": "N4e2576"}
 {"t": "2026-11-09T05:08:09.186230Z", "who": "autopipe99", "op": "park", "id": "N4e2576", "note": "autopipe: pragma/decl best 83 (base 83, GC/2.7 -), perm best None"}
-{"t": "2026-11-09T05:08:09.801122Z", "who": "autopipe99", "op": "add", "id": "N6bc231", "text": "fn_80227B98 | game/DNBress_nm3 | 99.17 | autopipe"}
+{"t": "2026-11-09T05:08:09.801122Z", "who": "autopipe99", "op": "add", "id": "N6bc231", "text": "__ct__9clDNBressFv | game/DNBress_nm3 | 99.17 | autopipe"}
 {"t": "2026-11-09T05:08:09.801937Z", "who": "autopipe99", "op": "take", "id": "N6bc231"}
 {"t": "2026-11-09T05:10:18.582350Z", "who": "autopipe99", "op": "park", "id": "N6bc231", "note": "autopipe: pragma/decl best 87 (base 87, GC/2.6 -), perm best None"}
-{"t": "2026-11-09T05:10:19.340500Z", "who": "autopipe99", "op": "add", "id": "N5aa89d", "text": "fn_80170B5C | game/Scene_80170B5C | 99.08 | autopipe"}
+{"t": "2026-11-09T05:10:19.340500Z", "who": "autopipe99", "op": "add", "id": "N5aa89d", "text": "__ct__8clKPTrapFv | game/Scene_80170B5C | 99.08 | autopipe"}
 {"t": "2026-11-09T05:10:19.341756Z", "who": "autopipe99", "op": "take", "id": "N5aa89d"}
 {"t": "2026-11-09T05:11:07.009170Z", "who": "autopipe99", "op": "park", "id": "N5aa89d", "note": "autopipe: pragma/decl best 96 (base 96, GC/1.3.2 -), perm best None"}
 {"t": "2026-11-09T05:11:07.717626Z", "who": "autopipe99", "op": "add", "id": "N98c2f3", "text": "fn_801F32BC | game/NamCamFlow | 99.07 | autopipe"}
@@ -280,13 +280,13 @@
 {"t": "2026-11-09T06:03:00.961619Z", "who": "autopipe99", "op": "add", "id": "Nb877ce", "text": "NameCheck_CardName | game/NameCheck_CardName | 99.81 | autopipe"}
 {"t": "2026-11-09T06:03:00.962916Z", "who": "autopipe99", "op": "take", "id": "Nb877ce"}
 {"t": "2026-11-09T06:03:34.501144Z", "who": "autopipe99", "op": "park", "id": "Nb877ce", "note": "autopipe: pragma/decl best 19 (base 19, GC/1.3.2 -), perm best None"}
-{"t": "2026-11-09T06:03:35.276471Z", "who": "autopipe99", "op": "add", "id": "Nc21820", "text": "fn_80187410 | game/objview/fn_80187410 | 99.81 | autopipe"}
+{"t": "2026-11-09T06:03:35.276471Z", "who": "autopipe99", "op": "add", "id": "Nc21820", "text": "__ct__11clMRAirShipFv | game/objview/fn_80187410 | 99.81 | autopipe"}
 {"t": "2026-11-09T06:03:35.278130Z", "who": "autopipe99", "op": "take", "id": "Nc21820"}
 {"t": "2026-11-09T06:05:49.887949Z", "who": "autopipe99", "op": "park", "id": "Nc21820", "note": "autopipe: pragma/decl best 26 (base 26, GC/1.3.2 -), perm best None"}
 {"t": "2026-11-09T06:05:50.700130Z", "who": "autopipe99", "op": "add", "id": "N421b73", "text": "clNormal3D_SetScale | game/Normal3DScale | 99.80 | autopipe"}
 {"t": "2026-11-09T06:05:50.701342Z", "who": "autopipe99", "op": "take", "id": "N421b73"}
 {"t": "2026-11-09T06:06:38.480879Z", "who": "autopipe99", "op": "park", "id": "N421b73", "note": "autopipe: pragma/decl best 27 (base 27, GC/1.3.2 -), perm best None"}
-{"t": "2026-11-09T06:06:39.374422Z", "who": "autopipe99", "op": "add", "id": "N81e586", "text": "fn_801B9928 | game/fn_801B9928 | 99.77 | autopipe"}
+{"t": "2026-11-09T06:06:39.374422Z", "who": "autopipe99", "op": "add", "id": "N81e586", "text": "__ct__6clFlowFv | game/fn_801B9928 | 99.77 | autopipe"}
 {"t": "2026-11-09T06:06:39.376625Z", "who": "autopipe99", "op": "take", "id": "N81e586"}
 {"t": "2026-11-09T06:07:35.891390Z", "who": "autopipe99", "op": "park", "id": "N81e586", "note": "autopipe: pragma/decl best 23 (base 23, GC/1.3.2 -), perm best None"}
 {"t": "2026-11-09T06:07:36.785371Z", "who": "autopipe99", "op": "add", "id": "N50c250", "text": "DetermineTitle | game/RankLog | 99.76 | autopipe"}
@@ -412,10 +412,10 @@
 {"t": "2026-11-09T07:06:11.170309Z", "who": "autopipe99", "op": "add", "id": "N3bb10f", "text": "fn_801E5454 | game/fn_801E5454 | 99.22 | autopipe"}
 {"t": "2026-11-09T07:06:11.171112Z", "who": "autopipe99", "op": "take", "id": "N3bb10f"}
 {"t": "2026-11-09T07:07:00.745338Z", "who": "autopipe99", "op": "park", "id": "N3bb10f", "note": "autopipe: pragma/decl best 83 (base 83, GC/2.7 -), perm best None"}
-{"t": "2026-11-09T07:07:01.600044Z", "who": "autopipe99", "op": "add", "id": "Na93d79", "text": "fn_80227B98 | game/DNBress_nm3 | 99.17 | autopipe"}
+{"t": "2026-11-09T07:07:01.600044Z", "who": "autopipe99", "op": "add", "id": "Na93d79", "text": "__ct__9clDNBressFv | game/DNBress_nm3 | 99.17 | autopipe"}
 {"t": "2026-11-09T07:07:01.600818Z", "who": "autopipe99", "op": "take", "id": "Na93d79"}
 {"t": "2026-11-09T07:09:24.347041Z", "who": "autopipe99", "op": "park", "id": "Na93d79", "note": "autopipe: pragma/decl best 87 (base 87, GC/2.6 -), perm best None"}
-{"t": "2026-11-09T07:09:25.094799Z", "who": "autopipe99", "op": "add", "id": "Nb72300", "text": "fn_80170B5C | game/Scene_80170B5C | 99.08 | autopipe"}
+{"t": "2026-11-09T07:09:25.094799Z", "who": "autopipe99", "op": "add", "id": "Nb72300", "text": "__ct__8clKPTrapFv | game/Scene_80170B5C | 99.08 | autopipe"}
 {"t": "2026-11-09T07:09:25.095443Z", "who": "autopipe99", "op": "take", "id": "Nb72300"}
 {"t": "2026-11-09T07:10:15.343947Z", "who": "autopipe99", "op": "park", "id": "Nb72300", "note": "autopipe: pragma/decl best 96 (base 96, GC/1.3.2 -), perm best None"}
 {"t": "2026-11-09T07:10:16.055810Z", "who": "autopipe99", "op": "add", "id": "Nf9107c", "text": "fn_801F32BC | game/NamCamFlow | 99.07 | autopipe"}

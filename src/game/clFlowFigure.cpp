@@ -85,7 +85,7 @@ extern void MemoryManager_TimedFree(void *p);
 extern void SetScreenBrightness(float level);
 extern void Sprite_Destroy(void *sprite, int flag);
 
-extern void dtor_801BA14C(void *self, int flag);
+extern void __dt__13clFlowProcessFv(void *self, int flag);
 extern void fn_80120A08(int id);
 extern void fn_801699D8(int a, int b);
 extern void fn_80169C44(void);

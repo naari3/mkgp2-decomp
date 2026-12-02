@@ -109,9 +109,9 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
 -    beq fn_801502AC_L_80150334
 -    mr r4, r28
 -    bl Scene3D_Init
--    lis r3, lbl_80419EF8@ha
+-    lis r3, __vt__9clACamera@ha
 -    lfs f1, lbl_806D806C(r2)
--    addi r0, r3, lbl_80419EF8@l
+-    addi r0, r3, __vt__9clACamera@l
 -    lfs f0, lbl_806D8064(r2)
 -    stw r0, 0x0(r25)
 -    stfs f1, 0x3088(r25)

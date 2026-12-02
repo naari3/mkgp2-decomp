@@ -14,7 +14,7 @@ index 5fe80fd..2d2385a 100644
 @@ -368,7 +368,7 @@ extern void fn_80157D18();
  extern unsigned char fn_80169E10(void);
  int fn_80169E20(void);
- extern void fn_80171CD0();
+ extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
 -extern void fn_80293BBC();
 +char *fn_80293BBC(void);
  int isJapanese(void);
@@ -297,7 +297,7 @@ index 9b3cf2d..990f0c6 100644
 @@ -5615,6 +5613,11 @@
      "__ct__7KartDrvFv": "KartDriver_New_Empty",
      "__ct__9TornadoFxFiPviifff": "TornadoEffect_Ctor",
-     "__ct__9VObjModelFPCci": "fn_8013D800",
+     "__ct__9VObjModelFPCci": "__ct__9clCSModelFPvUc",
 +    "__ct__10TextPanelCFii": "__ct__14clCSPartsRogo2Fii",
 +    "__ct__11TextManagerFv": "fn_80149214",
 +    "__dt__11TextManagerFv": "dtor_800869D0",

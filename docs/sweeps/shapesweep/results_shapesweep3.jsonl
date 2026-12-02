@@ -1,9 +1,9 @@
 {"obj": "game/anon_8020314C_nm1", "fn": "fn_80203224", "pct": 99.75309, "size": 972, "start_tu": null, "start": 2, "best": 2, "moves": [], "secs": 21, "t": "2026-11-09T07:03:31Z"}
 {"obj": "game/Sci2Card_Tick", "fn": "Sci2Card_Tick", "pct": 99.45914, "size": 1664, "start_tu": null, "start": 10, "best": 10, "moves": [], "secs": 21, "t": "2026-11-09T07:04:08Z"}
 {"obj": "game/PhysicsState_KartCollisionCheck", "fn": "PhysicsState_KartCollisionCheck", "pct": 99.38663, "size": 1376, "start_tu": null, "start": 6, "best": 6, "moves": [], "secs": 28, "t": "2026-11-09T07:04:52Z"}
-{"obj": "game/DNBress_nm3", "fn": "fn_80227B98", "pct": 99.16988, "size": 1036, "start_tu": null, "start": 8, "best": 8, "moves": [], "secs": 22, "t": "2026-11-09T07:05:30Z"}
+{"obj": "game/DNBress_nm3", "fn": "__ct__9clDNBressFv", "pct": 99.16988, "size": 1036, "start_tu": null, "start": 8, "best": 8, "moves": [], "secs": 22, "t": "2026-11-09T07:05:30Z"}
 {"obj": "game/clNormal3D_Exec", "fn": "clNormal3D_Exec", "pct": 99.132324, "size": 1844, "start_tu": null, "start": 124, "best": 124, "moves": [], "secs": 1, "t": "2026-11-09T07:05:47Z"}
-{"obj": "game/Scene_80170B5C", "fn": "fn_80170B5C", "pct": 99.08444, "size": 900, "start_tu": null, "start": 2, "best": 2, "moves": [], "secs": 20, "t": "2026-11-09T07:06:23Z"}
+{"obj": "game/Scene_80170B5C", "fn": "__ct__8clKPTrapFv", "pct": 99.08444, "size": 900, "start_tu": null, "start": 2, "best": 2, "moves": [], "secs": 20, "t": "2026-11-09T07:06:23Z"}
 {"obj": "game/objview/fn_8018F8A8", "fn": "fn_8018F8A8", "pct": 99.05213, "size": 844, "start_tu": null, "start": 2, "best": 2, "moves": [], "secs": 20, "t": "2026-11-09T07:06:58Z"}
 {"obj": "game/EffectVfx29_30_Item4SubFlame_Tick", "fn": "EffectVfx29_30_Item4SubFlame_Tick", "pct": 99.05093, "size": 864, "start_tu": null, "start": 130, "best": 130, "moves": [], "secs": 0, "t": "2026-11-09T07:07:14Z"}
 {"obj": "game/objview/fn_8018E6FC", "fn": "fn_8018E6FC", "pct": 99.01786, "size": 1568, "start_tu": null, "start": 176, "best": 176, "moves": [], "secs": 13, "t": "2026-11-09T07:07:43Z"}

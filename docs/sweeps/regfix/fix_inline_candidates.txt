@@ -28,7 +28,7 @@ game/mobjclass/fn_801826F8 fn_801826F8
 game/dlistutil/fn_80184928 fn_80184928 
 game/objview/fn_8018E538 fn_8018E538 
 game/kartmove/fn_8019A9BC fn_8019A9BC 
-game/fn_801B9928 fn_801B9928 
+game/fn_801B9928 __ct__6clFlowFv 
 game/fn_801E5454 fn_801E5454 /home/user/mkgp2-decomp/docs/sweeps/autopipe99/best/fn_801E5454_99.27_GC2.7.cpp
 game/fn_801ED798 fn_801ED798 
 game/fn_801EE36C fn_801EE36C 

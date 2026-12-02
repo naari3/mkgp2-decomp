@@ -10,7 +10,7 @@ void fn_801FE3BC(); void fn_80202BCC(); void fn_802040B0(); void fn_80207D38();
 void ItemDisplay_Destroy(); void fn_80232550(void *,int);
 void fn_8021A2B4(); void fn_8013C3C0(); void fn_801F8E54(); void fn_8018B248();
 void PlayStats_TickActiveSessionSeconds();
-void dtor_8002CDF4(void *,int);
+void __dt__11clJobRunnerFv(void *,int);
 }
 extern "C" clResult *fn_80248248() { return new clResult; }
 clResult::~clResult() {

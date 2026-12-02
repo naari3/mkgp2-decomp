@@ -52,9 +52,9 @@ extern unsigned char lbl_806D1264[3];
 extern int lbl_806CF110;
 extern volatile int lbl_806D12C0;
 extern int DebugOverlay_RaceConfig_data_804E53B0[3];
-extern char lbl_806D005C[8], lbl_806D0054[8];
+extern char __RTTI__16clEzTopInterface[8], lbl_806D0054[8];
 extern PlayerData g_playerData;
-extern void *__vt__14clEzTopForText[], *MenuModeBase_vtable_804E549C[], *lbl_803FE0C8[], *__vt__7clEzTop[];
+extern void *__vt__14clEzTopForText[], *MenuModeBase_vtable_804E549C[], *__vt__16clSceneInterface[], *__vt__7clEzTop[];
 extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void fn_8023E808(MenuWidget *, int);
 void fn_80209FA4(); void fn_801F9888();
@@ -72,6 +72,6 @@ int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void fn_801DC870(int);
 void fn_80121210(); void clRom_PurgeAll();
 void MemoryManager_TimedFree(void *);
-void dtor_8002CDF4(void *, int);
+void __dt__11clJobRunnerFv(void *, int);
 }
 #endif

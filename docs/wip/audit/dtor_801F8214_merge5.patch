@@ -230,7 +230,7 @@ index dd710839..cded8ff1 100644
 --- a/tools/extab_user_renames.json
 +++ b/tools/extab_user_renames.json
 @@ -6912,24 +6912,6 @@
-     "__vt__11Path186Base": "lbl_80490FE0",
+     "__vt__11Path186Base": "__vt__16clMapEffectParts",
      "__vt__11Path186View": "__vt__11clMRAirShip"
    },
 -  "src/game/fn_801F8404.cpp": {

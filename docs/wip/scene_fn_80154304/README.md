@@ -1,6 +1,6 @@
 # fn_80154304 (CourseScene update) C++ draft, R5, 2026-11-08
 
-Scene_8014E0C4.cpp here = main bebabda-era file + fn_80154304 as C++ (also has the ctor already). Its rodata.inc split (PairPos/lbl_80366E74/E88/ED8, lbl_80364BE0[7], lbl_80367590/9C strings) is in Scene_8014E0C4_rodata.inc.pre_kd (before RaceKartDescR became u8 enabled; re-apply that on top). extab_user_renames: add "__ct__7PairObjFPCci": "fn_8013D800".
+Scene_8014E0C4.cpp here = main bebabda-era file + fn_80154304 as C++ (also has the ctor already). Its rodata.inc split (PairPos/lbl_80366E74/E88/ED8, lbl_80364BE0[7], lbl_80367590/9C strings) is in Scene_8014E0C4_rodata.inc.pre_kd (before RaceKartDescR became u8 enabled; re-apply that on top). extab_user_renames: add "__ct__7PairObjFPCci": "__ct__9clCSModelFPvUc".
 Status: probe NOLBL DIFF 326 / 811 lines, ALL callee-saved register numbering (loop counters r25 in target vs r26/r27 mine; joint loop i r30; pair/cache loop regs; VObjPair ctor scheduling). Two cperm runs (25 min) found nothing.
 Lesson from __ct__15clCSPartsSales2FUci (landed bebabda): a separate block-local loop counter / indexing the static table (lbl_X[i].field instead of a walking pointer) fixed exactly this kind of swap. Try that on each loop here.
 bebabda Scene_8014E0C4: __ct__15clCSPartsSales2FUci (race scene ctor) asm -> C++

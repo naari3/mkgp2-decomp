@@ -206,7 +206,7 @@ the remaining candidates (~175 KB in Matching TUs). What blocked the rest:
 ## Pool-merge sweep 2026-11-09 (data ownership / §13 thread)
 
 Landed: b788065 (dtor_801F8214 owns the 801F8214..801F89F0 group, fn_801F894C 100),
-8acbced (fn_801F27B4 owns Menu801F0CC0 + fn_801F26C8 + dtor_801F2724, +3).
+8acbced (fn_801F27B4 owns Menu801F0CC0 + __dt__12clIntCounterFv + dtor_801F2724, +3).
 
 | Unit(s) | Finding |
 |---|---|

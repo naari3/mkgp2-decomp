@@ -150,7 +150,7 @@ extern const float lbl_806D7B08;
 void MemoryManager_TimedFree(void *p);
 void Sprite_Destroy(void *s, int flag);
 extern void __unexpected();
-extern unsigned int lbl_8048EB44[];
+extern unsigned int __vt__17clCSPartsInerface[];
 extern unsigned int __vt__18clCSPartsTARanking[];
 extern void Alloc();
 extern void Sprite_InitWithAnim();
@@ -239,7 +239,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 
 }
 
-/* C++ view of the record panel for its constructors (fn_801458B4, fn_80145AF4). */
+/* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
 void *operator new(unsigned long size);
 void operator delete(void *p);
 
@@ -736,7 +736,7 @@ extern "C" RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag)
         }
         self->cursor.~CursorPtr();
         self->vec.~EntryVec();
-        if (self) self->vt14 = (void **)lbl_8048EB44;
+        if (self) self->vt14 = (void **)__vt__17clCSPartsInerface;
         if (flag > 0) MemoryManager_TimedFree(self);
     }
     return self;

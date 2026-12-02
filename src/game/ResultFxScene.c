@@ -21,7 +21,7 @@ struct SpritePos {
 #include "game/types/TexMgr.h"
 
 extern "C" {
-extern char lbl_8048EB44[];
+extern char __vt__17clCSPartsInerface[];
 extern char __vt__18clCSPartsChallenge[];
 extern char __vt__16clCSPartsConquer[];
 extern int ResultFx_rodata_803604D8[];

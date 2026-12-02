@@ -7,8 +7,8 @@
  * with its tornado effect and some extra models, run for a fixed time with
  * a fade in / fade out.
  *
- *   DemoRoot (ctor GameMode_BaseInit, dtor dtor_8002CDF4)
- *     DemoBase (vtable lbl_80419F0C, inline)
+ *   DemoRoot (ctor GameMode_BaseInit, dtor __dt__11clJobRunnerFv)
+ *     DemoBase (vtable __vt__11clCGameDemo, inline)
  */
 
 void *operator new(size_t size);
@@ -78,7 +78,7 @@ struct DemoSceneBase {
     DemoSceneBase(const char *path);
 };
 
-/* Course scene with a camera animation (vtable lbl_80419EF8). */
+/* Course scene with a camera animation (vtable __vt__9clACamera). */
 struct DemoScene : DemoSceneBase {
     float speed;
     float frame;

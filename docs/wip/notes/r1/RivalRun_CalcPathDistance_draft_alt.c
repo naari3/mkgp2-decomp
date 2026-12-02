@@ -1405,7 +1405,7 @@ extern void SetPlayerCarObject();
 extern void SetResourceLoadingFlag();
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
-extern void dtor_80122FD8();
+extern void __dt__7clCGameFv();
 extern void fn_80124C84();
 extern void fn_8016C634();
 extern void fn_80208FE4();
@@ -1521,7 +1521,7 @@ extern "C" void *RivalRun_Destroy(RivalRunState *self, short freeMemory)
         g_courseData = 0;
         delete (RRVirtual *)lbl_806D10AC;
         lbl_806D10AC = 0;
-        dtor_80122FD8(self, 0);
+        __dt__7clCGameFv(self, 0);
         if (freeMemory > 0)
             MemoryManager_TimedFree(self);
     }
@@ -1594,7 +1594,7 @@ extern unsigned int lbl_806D73D8;
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern unsigned int lbl_8035C22C[];
-extern unsigned int lbl_8048E144[];
+extern unsigned int __vt__7clCGame[];
 extern unsigned int __vt__9clCGameRB[];
 
 /* --- native C++ ctor (same shape as ReverseChallenge_Init / JumpDistanceMode_Init) --- */

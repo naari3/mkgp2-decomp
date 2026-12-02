@@ -5,7 +5,7 @@
  *
  * A real class: the compiler emits its base list, vtable (804F211C), RTTI
  * records and names. The base clSceneInterface keeps its table elsewhere
- * (lbl_803FE0C8). Built with -inline deferred, so the functions are written
+ * (__vt__16clSceneInterface). Built with -inline deferred, so the functions are written
  * in reverse address order (docs/notes/rtti_classes.md, "clItemViewer").
  */
 

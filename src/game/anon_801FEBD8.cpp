@@ -30,7 +30,7 @@ void clNormal3D_SetScale(void *, int, float, float, float, float);
 void Object_SetColorRGBA(void *, int, float, float, float, float);
 }
 
-/* Gauge sprite (vtable lbl_804EC300). */
+/* Gauge sprite (vtable __vt__14clMnHandleFont). */
 struct clMnHandleFont {
     virtual ~clMnHandleFont();
     void Draw();

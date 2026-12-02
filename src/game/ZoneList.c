@@ -167,7 +167,7 @@ clAreaDataSimple::clAreaDataSimple(const ZoneSrc *src) {
 }
 
 
-/* dtor_80123870 is clAreaData::~clAreaData (emitted here for the ctors' cleanup). */
+/* __dt__10clAreaDataFv is clAreaData::~clAreaData (emitted here for the ctors' cleanup). */
 
 clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
     flags = src->flags;

@@ -2172,19 +2172,19 @@ index 95d2beb..da7bb7c 100644
 --- a/tools/extab_user_renames.json
 +++ b/tools/extab_user_renames.json
 @@ -6740,22 +6740,37 @@
-     "__dt__10MapPart16AFv": "dtor_8016A270"
+     "__dt__10MapPart16AFv": "__dt__16clMapEffectPartsFv"
    },
    "src/game/clFlowCourse.cpp": {
 -    "__ct__10CourseFlowFv": "clFlowCourse_Init",
 -    "__dt__10CourseFlowFv": "clFlowCourse_Dtor",
 -    "__ct__10CourseBaseFv": "InitializeFrameSelection",
--    "__dt__10CourseBaseFv": "dtor_801BA14C",
+-    "__dt__10CourseBaseFv": "__dt__13clFlowProcessFv",
 +    "__ct__12clFlowCourseFv": "clFlowCourse_Init",
 +    "__dt__12clFlowCourseFv": "clFlowCourse_Dtor",
 +    "Update__12clFlowCourseFv": "clFlowCourse_Update",
 +    "Draw__12clFlowCourseFv": "fn_801CF188",
 +    "__ct__13clFlowProcessFv": "InitializeFrameSelection",
-+    "__dt__13clFlowProcessFv": "dtor_801BA14C",
++    "__dt__13clFlowProcessFv": "__dt__13clFlowProcessFv",
      "__ct__12CourseSpriteFiii": "Sprite_InitWithAnim",
      "__ct__12CourseSpriteFiiffffff": "Sprite_CreateWithParams",
      "__dt__12CourseSpriteFv": "Sprite_Destroy",

@@ -358,7 +358,7 @@ extern void __construct_new_array();
 extern void clNormal3D_Construct();
 extern void clNormal3D_SetScale();
 void fn_80121210(void);
-extern void fn_8013D800();
+extern void __ct__9clCSModelFPvUc();
 extern void fn_80140874();
 void *fn_8014DD5C(void *spr, int phase);
 void *fn_8014E004(void *spr, int phase);
@@ -367,7 +367,7 @@ extern void fn_80157B20();
 extern void fn_80157D18();
 extern unsigned char fn_80169E10(void);
 int fn_80169E20(void);
-extern void fn_80171CD0();
+extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
 extern void fn_80293BBC();
 int isJapanese(void);
 extern unsigned int g_kartStartSlot;
@@ -445,7 +445,7 @@ void fn_80120A08(int id);
 void fn_80169C44(void);
 void fn_801933D0(int a);
 extern struct StatusInfo *Scene_8014E0C4_bss_806D1580;
-extern unsigned int lbl_803FE0C8[];
+extern unsigned int __vt__16clSceneInterface[];
 void InitRumbleController(int on);
 unsigned char PreloadResource(int id);
 void SetLocalPcbRole(int role);
@@ -454,7 +454,7 @@ extern bool lbl_806D117C;
 extern unsigned char lbl_806D12B0;
 extern unsigned char lbl_806D12E2;
 extern int lbl_80598A60[];
-extern void dtor_8007D0D4();
+extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
 extern const char *Scene_8014E0C4_data_8048FD50[];
 void Sprite_Destroy(void *s, int flag);
@@ -505,7 +505,7 @@ extern void Scene3D_Init();
 extern void SceneModel_Init();
 void clNormal3D_Exec(void *o);
 extern unsigned int lbl_806D806C;
-extern unsigned int lbl_80419EF8[];
+extern unsigned int __vt__9clACamera[];
 void CourseEnvironment_Dtor(void *p, int flag);
 void KartDriver_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int a);
@@ -1584,7 +1584,7 @@ extern unsigned char lbl_806D12B0;
 extern const float lbl_806D8064;
 extern unsigned int lbl_8048FF80[];
 void MemoryManager_TimedFree(void *p);
-extern void dtor_8007D0D4();
+extern void __dt__16clSceneInterfaceFv();
 extern void CoinSystem_Init();
 extern void CourseObjectManager_Init();
 extern void DrawManager_GetOrCreate();
@@ -2528,7 +2528,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     mr r3, r24
     addi r4, r31, 0x3838
     fmr f2, f1
-    bl fn_80171CD0
+    bl __ct__11clLensFlareFPCcP8HSD_JObjff
     fn_8014E118_L_8014E34C:
     stw r24, 0x1a8(r30)
     lwz r3, 0x14(r30)
@@ -2567,7 +2567,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     beq fn_8014E118_L_8014E3E0
     addi r4, r31, 0x3860
     li r5, 0x0
-    bl fn_8013D800
+    bl __ct__9clCSModelFPvUc
     fn_8014E118_L_8014E3E0:
     stw r25, 0x0(r24)
     li r3, 0x20
@@ -2576,7 +2576,7 @@ extern "C" asm void __ct__14clCSPartsSalesFi(void *self, int a) { /* 0x8014E118 
     beq fn_8014E118_L_8014E400
     addi r4, r31, 0x386c
     li r5, 0x0
-    bl fn_8013D800
+    bl __ct__9clCSModelFPvUc
     fn_8014E118_L_8014E400:
     stw r25, 0x4(r24)
     addi r4, r31, 0x311c
@@ -3464,7 +3464,7 @@ extern "C" DemoPanel *__dt__16clCSSceneAttractFv(DemoPanel *self, short flag) {
         clRom_PurgeAll();
         SetResourceLoadingFlag(0);
         if (self != 0) {
-            self->vt = lbl_803FE0C8;
+            self->vt = __vt__16clSceneInterface;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -4047,9 +4047,9 @@ extern "C" asm void fn_801502AC(void) { /* 0x801502AC size:0x370 */
     beq fn_801502AC_L_80150334
     mr r4, r28
     bl Scene3D_Init
-    lis r3, lbl_80419EF8@ha
+    lis r3, __vt__9clACamera@ha
     lfs f1, lbl_806D806C(r2)
-    addi r0, r3, lbl_80419EF8@l
+    addi r0, r3, __vt__9clACamera@l
     lfs f0, lbl_806D8064(r2)
     stw r0, 0x0(r25)
     stfs f1, 0x3088(r25)
@@ -4435,7 +4435,7 @@ extern "C" asm void fn_8015061C(void) { /* 0x8015061C size:0x308 */
     beq fn_8015061C_L_80150898
     addi r4, r30, 0x3a28
     li r5, 0x0
-    bl fn_8013D800
+    bl __ct__9clCSModelFPvUc
     fn_8015061C_L_80150898:
     stw r26, 0x574(r31)
     lfs f1, lbl_806D8064(r2)

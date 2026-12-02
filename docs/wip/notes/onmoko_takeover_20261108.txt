@@ -57,7 +57,7 @@ mid (09:23Z) fn_802854B0: only addi order of &cmd.len/&tx.len left (6 lines), le
 mid (09:23Z) PushBefore: n/p reg swap + stw r1 EH placement, decl order no effect; now fn_80292AD8 (acsocket_nm6)
 mid (09:24Z) fn_80292AD8 same reassoc wall as nm7; working fn_8028CB64 (triforce/amnet_nm3)
 R1 (09:24Z) no gain: fn_801E9CBC/AI_PerKartUpdate (ItemList regs), fn_801A7D0C (8 lines best via local entry ptr; target keeps separate addi +64), fn_801F894C (needs TU to own lbl_803BEDC0 pool)
-R1 (09:25Z) fn_80187410 CyclicPoint mulli reg (16 lines) no gain. R1 stops takeover; total landed 2 (CollisionFile_Load, AI_CalcGPTargetSpeed)
+R1 (09:25Z) __ct__11clMRAirShipFv CyclicPoint mulli reg (16 lines) no gain. R1 stops takeover; total landed 2 (CollisionFile_Load, AI_CalcGPTargetSpeed)
 R1 (09:26Z) PhysicsState_KartCollisionCheck: immune-flag 'bne;b;li 1' shape, 14 variants no gain
 2026-11-08 09:26Z gaveup-retry: clsound #2924 fn_801913B0 19-TU merge tried, NOT landed (99.46%, 1 reg swap). WIP docs/wip/clsound_merge/README_v2.txt
 2026-11-08T09:33:57Z R4 303ba85 fn_801934F4 (clsound) MATCHED by dropping #pragma peephole off; TU -> Matching

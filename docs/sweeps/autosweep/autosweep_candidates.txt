@@ -55,7 +55,7 @@
 53 18 src/game/EnmyFaceEffect_nm1.cpp game/EnmyFaceEffect_nm1 fn_8022D9E4 -
 54 18 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F1AC8 2.0
 55 18 src/triforce/amnet_nm3.c triforce/amnet_nm3 fn_8028CB64 -
-56 19 src/game/objview/fn_8018CFC4.cpp game/objview/fn_8018CFC4 fn_8018CFC4 -
+56 19 src/game/objview/fn_8018CFC4.cpp game/objview/fn_8018CFC4 __ct__9clPCFruitFv -
 57 20 src/game/FlowCardCheck_nm1.cpp game/FlowCardCheck_nm1 __ct__12clFlowCCDateFv -
 58 20 src/triforce/jvsio.c triforce/jvsio fn_802854B0 -
 59 21 src/game/FlowCardCheck_nm1.cpp game/FlowCardCheck_nm1 fn_80234F70 -
@@ -72,7 +72,7 @@
 70 29 src/triforce/amjvs_nm3.c triforce/amjvs_nm3 fn_8028AC1C -
 71 30 src/game/CollisionFile_Load.c game/CollisionFile_Load CollisionFile_Load 1.3
 72 30 src/game/Menu801F0CC0.cpp game/Menu801F0CC0 fn_801F1664 2.0
-73 30 src/game/mapeffect/Cave16ACtor.cpp game/mapeffect/Cave16ACtor fn_8016AF3C -
+73 30 src/game/mapeffect/Cave16ACtor.cpp game/mapeffect/Cave16ACtor __ct__8clDKRainFv -
 74 31 src/game/fn_801BAA88.cpp game/fn_801BAA88 fn_801BEDF0 2.5
 75 32 src/game/anon_801D2F0C.cpp game/anon_801D2F0C fn_801D3118 -
 76 32 src/sysdolphin/baselib/texpdag_nm2.c sysdolphin/baselib/texpdag_nm2 HSD_TExpSimplify -
@@ -83,7 +83,7 @@
 81 36 src/game/AI_CalcGPTargetSpeed.c game/AI_CalcGPTargetSpeed AI_CalcGPTargetSpeed -
 82 36 src/game/anon_8021BC44.cpp game/anon_8021BC44 fn_8021E714 -
 83 37 src/game/anon_8021BC44.cpp game/anon_8021BC44 fn_8021E0FC -
-84 37 src/game/objview/fn_8018A70C.cpp game/objview/fn_8018A70C fn_8018A70C -
+84 37 src/game/objview/fn_8018A70C.cpp game/objview/fn_8018A70C __ct__12clPacnflowerFv -
 85 38 src/game/clsound/fn_801934F4.c game/clsound/fn_801934F4 fn_801934F4 -
 86 38 src/game/misc3d/fn_8018D64C.c game/misc3d/fn_8018D64C fn_8018D64C -
 87 39 src/game/SpecialFaceMesh_Raycast.cpp game/SpecialFaceMesh_Raycast PtrVec_Reserve -

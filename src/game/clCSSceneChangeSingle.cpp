@@ -2,7 +2,7 @@
 #include "game/singleton.h"
 /*
  * 0x8021ED88..0x8021F088: clCSSceneChangeSingle (vtable __vt__21clCSSceneChangeSingle, base
- * clSceneInterface lbl_803FE0C8). Shows one FlowPanel message, then drops
+ * clSceneInterface __vt__16clSceneInterface). Shows one FlowPanel message, then drops
  * the local PCB role back to 0.
  */
 

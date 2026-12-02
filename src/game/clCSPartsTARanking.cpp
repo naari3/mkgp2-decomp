@@ -65,7 +65,7 @@ extern const float lbl_806D7B08;
 void MemoryManager_TimedFree(void *p);
 void Sprite_Destroy(void *s, int flag);
 extern void __unexpected();
-extern unsigned int lbl_8048EB44[];
+extern unsigned int __vt__17clCSPartsInerface[];
 extern unsigned int __vt__18clCSPartsTARanking[];
 extern void Alloc();
 extern void Sprite_InitWithAnim();
@@ -116,7 +116,7 @@ void fn_801458A4(Pair *p);
 
 }
 
-/* C++ view of the record panel for its constructors (fn_801458B4, fn_80145AF4). */
+/* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
 void *operator new(size_t size);
 void operator delete(void *p);
 

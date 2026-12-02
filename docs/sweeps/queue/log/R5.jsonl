@@ -18,7 +18,7 @@
 {"t": "2026-11-08T06:58:17.802394Z", "who": "R5", "op": "add", "id": "N6bb463", "text": "fn_8020A788 (TweenI value) | game/anon_80209FA4_nm3 | 93.8 | only the final add lands in r3 directly; target adds into r0 then mr r3,r0. R5 11-08: 20 expression/return shapes, single-exit, inline helper, __restrict/int t like nm2 Tween, pragmasweep all, 8-min cperm (best 6): no"}
 {"t": "2026-11-08T06:59:35.697307Z", "who": "R5", "op": "take", "id": "Q172"}
 {"t": "2026-11-08T07:19:12.261454Z", "who": "R5", "op": "done", "id": "Q172", "note": "0098b46"}
-{"t": "2026-11-08T07:19:38.258972Z", "who": "R5", "op": "add", "id": "N2fe404", "text": "fn_8016AB58 (Jungle16A ctor) | game/mapeffect/Jungle16ACtor | 99.79 | vtable/pool HA regs r6/r3 vs r3/r5; R5 11-08: pool pointer forms, implicit/inline/out-of-line base ctor: no (see gave_up)"}
+{"t": "2026-11-08T07:19:38.258972Z", "who": "R5", "op": "add", "id": "N2fe404", "text": "__ct__11clDKOstrichFv (Jungle16A ctor) | game/mapeffect/Jungle16ACtor | 99.79 | vtable/pool HA regs r6/r3 vs r3/r5; R5 11-08: pool pointer forms, implicit/inline/out-of-line base ctor: no (see gave_up)"}
 {"t": "2026-11-08T07:19:38.332283Z", "who": "R5", "op": "add", "id": "N541c09", "text": "fn_80219538 (MinimapHud::UpdateMarkers) | game/anon_80218F40_nm1_tail | 97.61 | GPR colouring across the marker loop (see gave_up); not retried by R5"}
 {"t": "2026-11-08T07:19:43.963432Z", "who": "R5", "op": "take", "id": "Q183"}
 {"t": "2026-11-08T07:20:16.496575Z", "who": "R5", "op": "release", "id": "Q183", "note": ""}

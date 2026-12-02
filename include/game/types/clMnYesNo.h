@@ -11,7 +11,7 @@
  *     clMnYesNoWindow    (vtable YesNoTask_vtable_804EC4C0, size 0x24)
  *     clMnCdAllow  (vtable YesNoCursor_vtable_804EC4D8, size 0x28)
  *     clMnCdAllowDraw   (vtable YesNoSpark_vtable_804EC504, size 0x2C)
- *     clMnYesNoInterface  (ctor fn_80207324, vtable YesNoButton_vtable_804EC54C, size 0x6C)
+ *     clMnYesNoInterface  (ctor __ct__18clMnYesNoInterfaceFibii, vtable YesNoButton_vtable_804EC54C, size 0x6C)
  *       clMnSelYes (vtable YesNoButtonL_vtable_804EC534, size 0x84)
  *       clMnSelNo (vtable YesNoButtonR_vtable_804EC51C, size 0x74)
  */

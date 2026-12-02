@@ -15,7 +15,7 @@ the scheduler's reason. How to act on a reason (docs/mwcc_internals.md):
 
 | fn | unit | % | diff rows | reasons |
 |---|---|---|---|---|
-| `fn_80227B98` | game/DNBress_nm3 | 99.17 | 2 | debugger failed |
+| `__ct__9clDNBressFv` | game/DNBress_nm3 | 99.17 | 2 | debugger failed |
 | `Effect_DustBurst4_Update` | game/EffectDustBurst4 | 98.43 | 2 | not ready, order, critical |
 | `EffectItemChainIndicator_Tick` | game/EffectItemChainIndicator_Tick | 99.70 | 2 | rank |
 | `fn_80245E6C` | game/HudFlow20Update | 98.92 | 2 | uncovering |
@@ -201,7 +201,7 @@ the same code as our real build for this function.
 
 | fn | stand-in | reasons (phase:kind) | note |
 |---|---|---|---|
-| `fn_80227B98` | differs | - |  |
+| `__ct__9clDNBressFv` | differs | - |  |
 | `Effect_DustBurst4_Update` | same | post-RA:not-ready:latency, post-RA:order, post-RA:critical |  |
 | `EffectItemChainIndicator_Tick` | same | pre-RA:rank |  |
 | `fn_80245E6C` | same | pre-RA:uncovering | resched: MATCH if B31 re-scheduled post-RA |

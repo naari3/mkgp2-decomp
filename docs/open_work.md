@@ -158,7 +158,7 @@ Third round, same day (the eight left over; 29 comments now). Removed:
 clFlowBtPlease (133: the PCB slot header bytes are bit-fields) and both
 marks of AI_CalcLapSpeedBonus's lookup (134: the rule tables are
 multi-dimensional arrays). Tried without result:
-- KartPreview fn_8013CC24 with the real `(obj, anim, frame, a, b, c)`
+- KartPreview __ct__13clCSKartModelFiUc with the real `(obj, anim, frame, a, b, c)`
   prototype: 99.27%, same instructions, only the schedule differs (the
   target loads `anims14[0]` last, after the float moves). 133 other calls in
   the repo match with the real order (their `anim` is 0), so the prototype
@@ -972,7 +972,7 @@ Tried without result this round:
     ~ObjListSetFull -> inlined); clCSPartsKart dtor 0x8015571C comes
     before Respond 0x801556A0; the clTaskInterface members come out
     dtor first (target Draw, IsDone, Update, dtor, Release), probably
-    because EH actions in fn_8014D540 need the dtor early. Likely needs the
+    because EH actions in __ct__16clCSSceneAttractFiPv need the dtor early. Likely needs the
     std::list-like classes (dtor_801578C8/80157850, fn_80157820, erase in
     SceneList_80157EA8.cpp) and ObjListSetFull as real classes. Reverted.
   - STLContainer (12-02, lane 2): -sym on with the MSL classes in an

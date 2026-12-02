@@ -636,7 +636,7 @@ index e25e68e..12360fc 100644
 -    beq fn_80154304_L_80154A04
 -    addi r4, r31, 0x3860
 -    li r5, 0x0
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_80154304_L_80154A04:
 -    stw r26, 0x0(r25)
 -    li r3, 0x20
@@ -645,7 +645,7 @@ index e25e68e..12360fc 100644
 -    beq fn_80154304_L_80154A24
 -    addi r4, r31, 0x386c
 -    li r5, 0x0
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_80154304_L_80154A24:
 -    stw r26, 0x4(r25)
 -    addi r4, r31, 0x311c
@@ -1437,7 +1437,7 @@ index 3c7320d..b9212e4 100644
      "__ct__16RaceInputManagerFv": "InputManager_Init",
 -    "__vt__10RaceSceneC": "__vt__15clCSPartsSales2"
 +    "__vt__10RaceSceneC": "__vt__15clCSPartsSales2",
-+    "__ct__7PairObjFPCci": "fn_8013D800"
++    "__ct__7PairObjFPCci": "__ct__9clCSModelFPvUc"
    },
    "src/game/RaceHud_80147470.cpp": {
      "extab_fn_80147470": "@etb_8000DF44",

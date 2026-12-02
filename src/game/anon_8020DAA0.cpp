@@ -40,7 +40,7 @@ struct InputPlayer {
     virtual unsigned int Held(int mask);
 };
 
-/* Flow base (ctor InitializeFrameSelection, dtor dtor_801BA14C). */
+/* Flow base (ctor InitializeFrameSelection, dtor __dt__13clFlowProcessFv). */
 struct clFlowProcess {
     clFlowProcess();
     virtual ~clFlowProcess();

@@ -26,7 +26,7 @@ after writing literals in a unit that does not own its `.sdata2`.
 | game/KartTireFX.cpp | ctor | spin 1.0, scale 1000.0 | 0.0, 1.0 |
 | game/ItemBox_8016CC04.cpp | fn_8016CC04 | radii 3.0, 1.0 | 20.0, 10.0 |
 | game/fn_801B7EF8.c | fn_801B8BD8 | sprites 0x1B12/0x1B13 x 0.0 | 320.0 |
-| game/clKPTrap.cpp | fn_80170B5C | scale 1.0 | 2.0 |
+| game/clKPTrap.cpp | __ct__8clKPTrapFv | scale 1.0 | 2.0 |
 | include/game/FlowKartPosition_private.h | FKPositionIcon::SetPosition (fn_801D8E28) | z 0.0 | 1.0 |
 | game/DNBress_nm2.cpp, DNBress_update2.cpp | fn_802271A4, fn_80227490 | speed floor 0.0 | 0.1 |
 | game/DrawEffect_Cb_MutekiStar_VfxA.c, VfxB.c | | yaw step 0.008726646 | 0.034906577 |

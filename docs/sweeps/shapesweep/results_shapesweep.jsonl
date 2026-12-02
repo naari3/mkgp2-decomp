@@ -22,10 +22,10 @@
 {"obj": "game/TransitionEffect", "fn": "TransitionEffect_DrawCarRouletteOverlay", "pct": 99.82222, "size": 900, "start_tu": null, "start": 14, "best": 14, "moves": [], "secs": 40, "t": "2026-11-09T05:59:22Z"}
 {"obj": "game/clsound/ClSound_InitSoundSystem", "fn": "ClSound_InitSoundSystem", "pct": 99.81367, "size": 1932, "start_tu": null, "start": 30, "best": 30, "moves": [], "secs": 101, "t": "2026-11-09T06:01:19Z"}
 {"obj": "game/NameCheck_CardName", "fn": "NameCheck_CardName", "pct": 99.81132, "size": 848, "start_tu": null, "start": 16, "best": 16, "moves": ["id NameCheck_ScanBannedWords(buf) == 1"], "secs": 28, "t": "2026-11-09T06:02:03Z"}
-{"obj": "game/objview/fn_80187410", "fn": "fn_80187410", "pct": 99.80861, "size": 836, "start_tu": null, "start": 12, "best": 12, "moves": [], "secs": 37, "t": "2026-11-09T06:02:56Z"}
+{"obj": "game/objview/fn_80187410", "fn": "__ct__11clMRAirShipFv", "pct": 99.80861, "size": 836, "start_tu": null, "start": 12, "best": 12, "moves": [], "secs": 37, "t": "2026-11-09T06:02:56Z"}
 {"obj": "game/Normal3DScale", "fn": "clNormal3D_SetScale", "pct": 99.8048, "size": 1332, "start_tu": null, "start": 22, "best": 22, "moves": [], "secs": 30, "t": "2026-11-09T06:03:42Z"}
 {"obj": "game/fn_8023A148", "fn": "fn_8023A148", "pct": 99.792175, "size": 1636, "start_tu": null, "start": 34, "best": 34, "moves": [], "secs": 46, "t": "2026-11-09T06:04:44Z"}
-{"obj": "game/fn_801B9928", "fn": "fn_801B9928", "pct": 99.76718, "size": 1804, "start_tu": null, "start": 42, "best": 42, "moves": [], "secs": 80, "t": "2026-11-09T06:06:20Z"}
+{"obj": "game/fn_801B9928", "fn": "__ct__6clFlowFv", "pct": 99.76718, "size": 1804, "start_tu": null, "start": 42, "best": 42, "moves": [], "secs": 80, "t": "2026-11-09T06:06:20Z"}
 {"obj": "game/RankLog", "fn": "DetermineTitle", "pct": 99.76316, "size": 760, "start_tu": null, "start": 16, "best": 16, "moves": [], "secs": 34, "t": "2026-11-09T06:07:10Z"}
 {"obj": "game/anon_8020314C_nm1", "fn": "fn_80203224", "pct": 99.75309, "size": 972, "start_tu": null, "start": 2, "best": 2, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:07:26Z"}
 {"obj": "game/NamCamFlow", "fn": "fn_801F43F8", "pct": 99.75096, "size": 1044, "start_tu": null, "start": 24, "best": 24, "moves": [], "secs": 55, "t": "2026-11-09T06:08:37Z"}
@@ -62,9 +62,9 @@
 {"obj": "game/fn_80243074", "fn": "fn_80243074", "pct": 99.27778, "size": 1008, "start_tu": null, "start": 66, "best": 62, "moves": ["wrap-loc a->x - position->x"], "secs": 40, "t": "2026-11-09T06:30:23Z"}
 {"obj": "game/mapobject/fn_8017BCF8", "fn": "fn_8017BCF8", "pct": 99.27711, "size": 664, "start_tu": null, "start": 32, "best": 32, "moves": [], "secs": 13, "t": "2026-11-09T06:30:52Z"}
 {"obj": "game/fn_801E5454", "fn": "fn_801E5454", "pct": 99.22222, "size": 720, "start_tu": null, "start": 48, "best": 48, "moves": [], "secs": 27, "t": "2026-11-09T06:31:35Z"}
-{"obj": "game/DNBress_nm3", "fn": "fn_80227B98", "pct": 99.16988, "size": 1036, "start_tu": null, "start": 8, "best": 8, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:31:51Z"}
+{"obj": "game/DNBress_nm3", "fn": "__ct__9clDNBressFv", "pct": 99.16988, "size": 1036, "start_tu": null, "start": 8, "best": 8, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:31:51Z"}
 {"obj": "game/clNormal3D_Exec", "fn": "clNormal3D_Exec", "pct": 99.132324, "size": 1844, "start_tu": null, "start": 124, "best": 124, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:32:06Z"}
-{"obj": "game/Scene_80170B5C", "fn": "fn_80170B5C", "pct": 99.08444, "size": 900, "start_tu": null, "start": 2, "best": 2, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:32:22Z"}
+{"obj": "game/Scene_80170B5C", "fn": "__ct__8clKPTrapFv", "pct": 99.08444, "size": 900, "start_tu": null, "start": 2, "best": 2, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:32:22Z"}
 {"obj": "game/NamCamFlow", "fn": "fn_801F32BC", "pct": 99.0728, "size": 1044, "start_tu": null, "start": 102, "best": 102, "moves": [], "secs": 47, "t": "2026-11-09T06:33:25Z"}
 {"obj": "game/objview/fn_8018F8A8", "fn": "fn_8018F8A8", "pct": 99.05213, "size": 844, "start_tu": null, "start": 2, "best": 2, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:33:41Z"}
 {"obj": "game/EffectVfx29_30_Item4SubFlame_Tick", "fn": "EffectVfx29_30_Item4SubFlame_Tick", "pct": 99.05093, "size": 864, "start_tu": null, "start": 29, "best": 29, "moves": [], "skipped": "not register-only", "secs": 0, "t": "2026-11-09T06:33:57Z"}

@@ -5,13 +5,13 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void fn_80250C18();
+extern void __dt__9clRubStarFv();
 extern void fn_80250F34();
 extern void fn_80250F38();
-extern void fn_8025147C();
+extern void __dt__10clStartNumFv();
 extern void fn_80251590();
 extern void fn_80251594();
-extern void fn_80251948();
+extern void __dt__9clStartGoFv();
 extern void fn_80251C60();
 extern void fn_80251C98();
 extern void fn_80251CD0();

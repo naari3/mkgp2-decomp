@@ -304,7 +304,7 @@ clMRAirShip converted in game/objview/clMRAirShip.cpp: four source units merged,
 ## r2_c17_20261111
 Source: Codex worker r2_c17_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clRBSatellite is a small deferred clMapEffectParts descendant: ctor, dtor, Update definitions in reverse target order emit all owned text/data/RTTI exactly. Its vtable symbol included four bytes of inter-unit alignment; correct size is 0x18. (n3, 2026-12-01: this note was written by a worker whose code never reached main; the conversion landed then as src/game/objview/clRBSatellite.cpp, replacing objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp, and the fn_8018E510 entry of the ctor-bridge list in configure.py is gone. The assert text "!(jobj->flags & JOBJ_USE_QUATERNION)" has to be a literal of the unit: left in an autodata file of its own it moved to the next 8-byte boundary.)
+clRBSatellite is a small deferred clMapEffectParts descendant: ctor, dtor, Update definitions in reverse target order emit all owned text/data/RTTI exactly. Its vtable symbol included four bytes of inter-unit alignment; correct size is 0x18. (n3, 2026-12-01: this note was written by a worker whose code never reached main; the conversion landed then as src/game/objview/clRBSatellite.cpp, replacing objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp, and the __ct__13clRBSatelliteFP8HSD_JObj entry of the ctor-bridge list in configure.py is gone. The assert text "!(jobj->flags & JOBJ_USE_QUATERNION)" has to be a literal of the unit: left in an autodata file of its own it moved to the next 8-byte boundary.)
 
 ## r3_c7_20261111
 Source: Codex worker r3_c7_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -602,7 +602,7 @@ tables in data-only units. What the data said, and what reproduced it:
   slots). `#define CLSCENEINTERFACE_WEAK_TABLE` before including
   `game/types/clSceneInterface.h` declares it that way; the weak table lands
   between the jump table and the scene's base list in the object and mwld
-  drops it in favour of the first copy (`lbl_803FE0C8`). Units converted
+  drops it in favour of the first copy (`__vt__16clSceneInterface`). Units converted
   earlier keep the keyed declaration and are unchanged.
 - `Draw` and `Finish` of the task were C functions over a second view
   struct (`ResultScreen`); they are members now and the view is gone.
@@ -610,7 +610,7 @@ tables in data-only units. What the data said, and what reproduced it:
   `@N` of the other units that include it (here `resultscene.cpp`, by 2):
   shift its non-extab `@N` keys by hand, then `tools/extab_renumber.py`.
 - `tools/extab_order.json` lists function names after renames. Renaming a
-  class changes those names (`__dt__9ResultTopFv` became `fn_80141A24`) and
+  class changes those names (`__dt__9ResultTopFv` became `__dt__16clYTaskInterfaceFv`) and
   the declared order then silently does not apply: check that
   `reorder_extab: applied declared order` is printed for the unit.
 
@@ -652,7 +652,7 @@ the clCDispInterface table; the base destructor is the last function.
   destructor and everything inline. `#define CLCDISPINTERFACE_WEAK_TABLE`
   before `game/types/clCDispInterface.h` declares that. This unit is the
   first in link order that emits the weak table and the weak destructor,
-  so mwld keeps its copies: `lbl_804EDB28` and `dtor_8021617C` are the
+  so mwld keeps its copies: `__vt__16clCDispInterface` and `__dt__16clCDispInterfaceFv` are the
   compiler's now, not a C file and an array.
 - Went through on the first compile with: definitions reversed,
   `-inline deferred,noauto -RTTI on -rostr`, the position table as a
@@ -944,7 +944,7 @@ nodes (`include/game/types/clKPCharaData.h`) with two derived kinds.
   still emitted early (0x8016E354) because `clKPChara::Update` calls it
   virtually; the derived ones land at the end of `.text`.
 - The weak `~clMapEffectParts` copy (emitted for the constructor's cleanup)
-  is renamed to `dtor_8016A270` and dropped by mwld, like in clSea.
+  is renamed to `__dt__16clMapEffectPartsFv` and dropped by mwld, like in clSea.
 
 ### clShadowManager (GC/2.6, 2026-12-01)
 
@@ -1023,8 +1023,8 @@ clDKRain (`Cave16ACtor.cpp`) still uses.
 
 `game/CourseMarker.cpp` (0x80169E34..0x8016A2C0) is clDKBirdB (three birds
 of the DK course) followed by the out-of-line members of clMapEffectParts
-(`Enable` 0x8016A26C, the deleting destructor `dtor_8016A270`, `Update`,
-`Draw`), so this TU owns the clMapEffectParts vtable `lbl_80490FE0`. Its data
+(`Enable` 0x8016A26C, the deleting destructor `__dt__16clMapEffectPartsFv`, `Update`,
+`Draw`), so this TU owns the clMapEffectParts vtable `__vt__16clMapEffectParts`. Its data
 is still in autodata (`rodata_8036C8B0.c`, `data_80490FE0.c`, `sdata_806CF9D8..`).
 A real-class draft was `docs/wip/classes/clDKBirdB.cpp` (now the unit); every function
 compiles to the right size, but the order does not come out:
@@ -1122,9 +1122,9 @@ clCSPartsSpriteTest::Draw). What it took:
   and `clCSPartsInerface` (the type of clCSPartsTest's model, so that its
   name lands after clCSPartsTest's) are keyless inline classes too.
 - Their weak vtables and inline members come out as extra copies; they are
-  renamed to the existing symbols (`lbl_803FE0C8`, `lbl_8048ECF8`,
-  `lbl_8048ED10`, `lbl_8048EB44`, `dtor_8007D0D4`, `dtor_801419C8`,
-  `fn_80141A24`, `dtor_8013EB50`, `fn_8013EB44`..) and mwld drops them.
+  renamed to the existing symbols (`__vt__16clSceneInterface`, `__vt__16clYTaskInterface`,
+  `__vt__16clCTaskInterface`, `__vt__17clCSPartsInerface`, `__dt__16clSceneInterfaceFv`, `__dt__16clCTaskInterfaceFv`,
+  `__dt__16clYTaskInterfaceFv`, `__dt__17clCSPartsInerfaceFv`, `fn_8013EB44`..) and mwld drops them.
   That only works while the object keeps its `.comment` section: MWLD reads
   the weak flag from there, not from the ELF binding. The `DATA_ALIGN4_TUS`
   rule (`postprocess_data_alignment.py`) removes `.comment`, and then every
@@ -1581,7 +1581,7 @@ table), `.rodata` 80399830..80399850, `.sdata` 806CFD60..806CFD80 and `.bss`.
   order came out right on the first compile.
 - `clFlowProcess` (`game/types/clFlowProcess.h` with `CLFLOWPROCESS_PURE`)
   has its out-of-line ctor (`InitializeFrameSelection`) and dtor
-  (`dtor_801BA14C`) here and pure Update/Draw (0 in its table).
+  (`__dt__13clFlowProcessFv`) here and pure Update/Draw (0 in its table).
   `fn_801BA110` is `new clFlow`.
 - The name "clFlow" is 7 bytes and lands in `.sdata2`, which is the shared
   pool; `"@649": "extern:lbl_806D9880"` in the renames points it at the
@@ -1799,7 +1799,7 @@ The list template code (`RaceDigitList*.cpp`) and the static initializer
 - The ctor keeps its `#pragma optimization_level 3` (else two loads swap).
 - Slots after the dtor: `Update`, `Draw` (`if (state == 6) return;`),
   `Start(int)`; fn_80246988 became `SetLapTime(int, float)`.
-- extab_order.json needs the weak `~clCDispInterface` (dtor_8021617C) in its
+- extab_order.json needs the weak `~clCDispInterface` (__dt__16clCDispInterfaceFv) in its
   lists, or reorder_extab does not match the function set and leaves the
   compiler order.
 
@@ -1814,7 +1814,7 @@ with the "clJobRunner" name), `.data` 0x804E53B0..0x804E54EC, `.sdata`
 RTTI tool misses this class because its 8-byte name sits in `.sdata2`).
 `MenuMode` was clEzTop : clJobRunner, `MenuModeBase` clEzTopInterface :
 clSceneInterface (keyless, pure Destroy/Update/Draw), `MenuScene`
-clEzTopForText. The `fn_80271340(..., lbl_806D005C, lbl_806D0054, 0)` in
+clEzTopForText. The `fn_80271340(..., __RTTI__16clEzTopInterface, lbl_806D0054, 0)` in
 clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
 
 - The data says deferred: the dynamic_cast typeinfos (and their names) at
@@ -1972,8 +1972,8 @@ source order was kept. Matched on the first link.
 
 `LogoAnim.c` (clCSPartsGoal : clCTaskInterface : clYTaskInterface) already
 emitted the class records, base lists and names; the two base vtables
-(`lbl_8048ECF8`, `lbl_8048ED10`, autodata) and the two base destructors at
-the end of its `.text` (`dtor_801419C8`, `fn_80141A24`) were hand-written
+(`__vt__16clYTaskInterface`, `__vt__16clCTaskInterface`, autodata) and the two base destructors at
+the end of its `.text` (`__dt__16clCTaskInterfaceFv`, `__dt__16clYTaskInterfaceFv`) were hand-written
 views. They are the weak copies of the keyless task interfaces: both bases
 have an inline destructor and three pure slots (the zero words in the
 tables). The unit now declares them that way locally (not in the shared
@@ -2005,8 +2005,8 @@ records) and `.sdata2` 0x806D7318..0x806D7320 ("clCGame", an 8-byte string,
 goes to `.sdata2`). Every function kept its size on the first compile.
 
 - clCGame is declared as in `NokoNoko_801287F8.cpp` (key elsewhere,
-  `__vt__7clCGame` renamed to `lbl_8048E144`, `__dt__7clCGameFv` to
-  `dtor_80122FD8`); the compiler-written deleting destructor reproduces the
+  `__vt__7clCGame` renamed to `__vt__7clCGame`, `__dt__7clCGameFv` to
+  `__dt__7clCGameFv`); the compiler-written deleting destructor reproduces the
   old hand-written Destroy exactly.
 - Normal mode puts the names after every function literal, but the target
   has "clCGamePC", "clJobRunner" before "jyugemu_start.dat". As in
@@ -2261,7 +2261,7 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   table is renamed `lbl_804EE898` (unique, so the link keeps it next to
   HitMessageOverlay's 3-word `__vt__18clCounterInterface`); the dead
   function's only other reference, `__vt__9clCounter`, is renamed onto
-  `lbl_804EE8D4` so the link resolves before the function is stripped.
+  `__vt__8clNoDisp` so the link resolves before the function is stripped.
   Other positions of the probe put the table BEFORE the clCDispInterface
   one. Which real function used the counter is unknown.
 - The clNoDisp Update permuter fakematch (`(unsigned)index & 0x7FFFFFFF`)
@@ -2692,7 +2692,7 @@ inline clTimeupDisp ctor).
   the definitions, which the generation order above fixes the other way
   round. `tools/data_order.json` puts `.data`, `.rodata` and `.sdata` in the
   target order (marked fakematch). The weak clYTaskInterface /
-  clCTaskInterface tables are renamed to lbl_8048ECF8 / lbl_8048ED10 and
+  clCTaskInterface tables are renamed to __vt__16clYTaskInterface / __vt__16clCTaskInterface and
   dropped by mwld; the unnamed std::list / alloc_ptr destructors the
   compiler emits are unreferenced and dead-stripped.
 - This settles the old note in `docs/thread_tips.md` (thread B, 2026-11-07)
@@ -2775,7 +2775,7 @@ pool of the next TU starts.
   with `-inline deferred`, see "nsCarBodyDamage: 20 units merged into
   CarBodyDamage.cpp".
 - **clCGame**: landed later by lane 3 in `MiniGameBase.cpp` (no ZoneList change).
-- **clSceneInterface** (`lbl_803FE0C8`): a weak copy whose owning unit is not
+- **clSceneInterface** (`__vt__16clSceneInterface`): a weak copy whose owning unit is not
   clear (the DrawNamCamImage / GXChannel area).
 - **clCarObject / clCollPlayer**: **landed 2026-12-01 by lane 1**, see
   "clCarObject, clCollPlayer, teSingleton<clCollPlayer>". Earlier notes: inside `auto_ONKARTHIT_block`, which was
@@ -2962,8 +2962,8 @@ autodata `data_803F56D0.c` is gone.
 
 ### clSceneInterface (landed 2026-12-02, lane 1)
 
-The one compiler-emitted `clSceneInterface` table, `lbl_803FE0C8` (pure
-slots), its record `lbl_806CEF98` and name `lbl_80311C50`, belong to the
+The one compiler-emitted `clSceneInterface` table, `__vt__16clSceneInterface` (pure
+slots), its record `__RTTI__16clSceneInterface` and name `lbl_80311C50`, belong to the
 file 0x8007D0D4..0x8007DC08: the weak `~clSceneInterface` (old
 `CourseAuxClass_VtableDtor.c`), then the HSD tev/channel helpers
 `GXChannel_PushTransform/PushChannelColors/Unbind/Bind`, `dtor_8007D9C4`
@@ -2999,7 +2999,7 @@ The service menu (`ServiceMenu_Page.c` part of `game/CardCreate_Page.cpp`)
 is `class clTestMode : public clJobRunner` (`game/types/clJobRunner.h`):
 `Draw`, `Update` and the destructor are members (they were three
 `extern "C"` functions, the destructor storing the vptr and calling
-`dtor_8002CDF4` by hand), the constructor was already one.
+`__dt__11clJobRunnerFv` by hand), the constructor was already one.
 
 - Flags `-RTTI on -rostr` added to the unit; nothing else in it has a
   vtable, so they change only this class.
@@ -3053,7 +3053,7 @@ Looked at and not done:
 | --- | --- | --- |
 | clNoDisp + clNameDisp | `HudSelectionStep.c` .. `AdvanceCardCtor.cpp` | **Landed 2026-12-02 by lane 2**, see "clNameDisp + clNoDisp: 7 units merged into clNameDisp.cpp". |
 | clCGame (mini-game base) | `MiniGameBase.cpp` | **Landed 2026-12-01 by lane 3**, see "clCGame in MiniGameBase.cpp". No merge was needed. |
-| clSceneInterface (weak table 803FE0C8 + weak dtor dtor_8007D0D4) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
+| clSceneInterface (weak table 803FE0C8 + weak dtor __dt__16clSceneInterfaceFv) | `CourseAuxClass_VtableDtor.c`, then `GXChannel_*.c`, `dtor_8007D9C4.c` (0x8007D0D4..0x8007DC08; `.rodata` 80311C50.. starts with the name, `.sdata` 806CEF98 the record) | This is the copy mwld kept for the whole game (every clSceneInterface user renames to it). The TU is C (GXChannel/HSD render code) and no code in it stores the table; a probe shows MWCC does not emit a keyless class's table unless an inline ctor is used, so what made this TU emit it is unknown. Same open question as clNoDisp's unreferenced clCounterInterface table. (n3 lane 3, 2026-12-01) |
 | std::exception / logic_error / length_error | `ClStrPcb.cpp` (default compiler), `STLContainer.cpp` (GC/2.0) | Lane 3, 2026-12-01: one TU 0x80038824..0x80038F54 (one `.ctors` entry 802E88EC; StrPcb_* up to 0x80038824 is the TU before, with its own `.ctors` 802E88E8). It owns the tables 803F56D0..5720, records 806CED60..78 and names 802E9898..98DC. Text: ~length_error, ~logic_error, the `__sinit` (global MSL tree), the tree code, ~exception, exception::what, logic_error::what, ~_RefCountedPtrArray, its ctor; the extab order is the weak exception/refcount functions first, then sinit and tree code, so it is a deferred-style TU. The tree is a hand view of an MSL `__tree` (recursive dispose expanded three levels with `__restrict`), so this needs the original MSL tree header, not just the classes. Not tried further. |
 | clEnemyHit* | `fn_801DEF94.cpp` | Unit is NonMatching; the DOL check proves nothing there. |
 | clFloatCntSchedule / clFloatCntScheduler / clCntSchedule(r)Interface | (was `anon_801FE8B8.cpp`, `dtor_801FEA70.c`, `anon_80209FA4_nm1.cpp`) | **Landed 2026-12-01 by lane 3**: clFloatCntScheduler in clYokome.cpp, the rest in clFloatCntSchedule.cpp (see both sections). |
@@ -3076,11 +3076,11 @@ classes used by many units, so removing their dummy keys changes every
 user's object; not a one-unit job).
 
 clIntCounter, looked at by lane 2 (2026-12-01): only its destructor
-`fn_801F26C8` (end of `fn_801F0CBC.cpp`) uses its table; nothing in the game
+`__dt__12clIntCounterFv` (end of `fn_801F0CBC.cpp`) uses its table; nothing in the game
 constructs one. Target `.data` after clEzMenu's base list and table
 (0x804E5248/54): clIntCounter's base list (0x804E5278, record 806D0000 =
 clCounterInterface, name 803BDEF8), its table {record 806D0008, 0,
-`fn_801F26C8`} and then 12 zero words (to 0x804E52C0); `.rodata` names
+`__dt__12clIntCounterFv`} and then 12 zero words (to 0x804E52C0); `.rodata` names
 "clCounterInterface", "clIntCounter" after clEzMenu's two; `.sdata` the two
 records after clEzMenu's. GC/2.6 with `class clIntCounter :
 clCounterInterface { virtual ~clIntCounter(); }` (clCounterInterface as in

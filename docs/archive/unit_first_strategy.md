@@ -109,10 +109,10 @@ C++ class だった可能性が高い。C + idiom で寄せず、**最初から 
     `-Cpp_exceptions on` の C++ ctor でしか自然に出ない
   - virtual call の r12/r12 dispatch は `-lang=c++` の実 virtual でのみ再現
     (SeqMenuScene_HandleInput、Vtable_CallSlot2.cpp 先例)
-  - 各 unit の Dtor は「vtable demote → dtor_8002CDF4(self, 0) →
+  - 各 unit の Dtor は「vtable demote → __dt__11clJobRunnerFv(self, 0) →
     flag > 0 で MemoryManager_TimedFree」の CW deleting-dtor 定型 =
     共通基底 + 仮想 dtor の継承階層が存在した
-- 前提作業: 共通基底 (dtor_8002CDF4 / vtable layout) を `include/game/` に
+- 前提作業: 共通基底 (__dt__11clJobRunnerFv / vtable layout) を `include/game/` に
   1 回だけ class としてモデル化し全 unit で共有する。各 sub が独自定義すると
   header conflict になるので main が管理
 - 注意: C++ 化で symbol が mangled 名になる場合は symbols.txt rename が要る

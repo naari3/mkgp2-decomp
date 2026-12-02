@@ -3,10 +3,10 @@
 /*
  * Fading logo task (0x8020E2D8..0x8020F220).
  *
- *   PopupRoot (vtable lbl_8048ECF8, inline) -> PopupTask (vtable lbl_8048ED10, inline)
+ *   PopupRoot (vtable __vt__16clYTaskInterface, inline) -> PopupTask (vtable __vt__16clCTaskInterface, inline)
  *     FadeLogoScene (vtable __vt__12clTimeupDisp): owns a task list holding one FadeLogo.
  *     FadeTaskBase (vtable __vt__17clTimeupInterface) -> FadeLogo (vtable __vt__12clTimeupTime).
- *   TaskListBase (vtable lbl_804ECAC0) -> TaskListImpl (vtable lbl_804ECB44).
+ *   TaskListBase (vtable lbl_804ECAC0) -> TaskListImpl (vtable __vt__14clCTaskManager).
  */
 
 #include "game/FlowScene.h"

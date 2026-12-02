@@ -199,7 +199,7 @@ extern void fn_8013DBF8(void);
 extern void fn_8013DB9C(void);
 extern ScaleVec *fn_8013BE98(int item);
 extern void *ItemRes_LookupByKey_Thunk(int item);
-extern void fn_8013D800(void *p, void *res, int a);
+extern void __ct__9clCSModelFPvUc(void *p, void *res, int a);
 extern void fn_8013D738(DbgModel *p, float a, float b);
 extern void fn_8013D660(DbgModel *p, float a, float b);
 extern void fn_8013D634(DbgModel *p, float x, float y, float z);
@@ -306,7 +306,7 @@ typedef struct Particle {
 extern "C" {
 extern void fn_8014D4B8(DbgModel *p);
 extern unsigned char fn_8014D4F0(DbgModel *view);
-extern void fn_8014D540(void *p, int a, int b);
+extern void __ct__16clCSSceneAttractFiPv(void *p, int a, int b);
 extern JointTable TestMenuJointBrowser_Update_rodata_8032CC64;
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);

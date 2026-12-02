@@ -32,7 +32,7 @@ void *ItemDisplay_GetOrCreate(); void ItemDisplay_Stop(void *);
 HudChild *fn_8014CEAC(); HudChild *fn_80160238(); HudChild *fn_80223500(); HudChild *fn_802253B0(); HudChild *fn_8024CA18(); HudChild *fn_8015CB5C(int);
 void fn_801DC870(int); unsigned char has_title_changed();
 void MemoryManager_TimedFree(void *);
-void dtor_80249274(HudRoot *, int);
+void __dt__17clResultInterfaceFv(HudRoot *, int);
 }
 #endif
 

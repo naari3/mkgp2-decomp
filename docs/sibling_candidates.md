@@ -30,7 +30,7 @@ fn_801F1EE0 [game/fn_801F27B4]  contains  fn_801F0D04 (78 insns, src/game/fn_801
 fn_801F2400 [game/fn_801F27B4]  contains  fn_801F0D04 (78 insns, src/game/fn_801F27B4.cpp:181)
 fn_801F8404 [game/dtor_801F8214_nm1]  contains  fn_801F7F50 (177 insns, src/game/fn_801F7F50.cpp:8)
 fn_801F8728 [game/dtor_801F8214_nm1]  contains  fn_801F7F50 (177 insns, src/game/fn_801F7F50.cpp:8)
-fn_8021ABFC [game/anon_8021A7C8_nm1]  contains  fn_8013CC24 (547 insns, src/game/KartPreview.c:348)
+__ct__16clCSOrgKartModelFiiUcUc [game/anon_8021A7C8_nm1]  contains  __ct__13clCSKartModelFiUc (547 insns, src/game/KartPreview.c:348)
 fn_8022ACE4 [game/EnemyFace]  contains  fn_8022B278 (73 insns, src/game/EnemyFace_nm1.cpp:3)
 fn_80245E6C [game/HudFlow20Update]  contains  fn_80245850 (157 insns, src/game/HudSelectionUpdate.cpp:54)
 fn_8024AD8C [game/CardSetupFlowInitial]  contains  fn_8024A06C (161 insns, src/game/CardSetupFlowReceipt.cpp:7)

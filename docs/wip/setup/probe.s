@@ -233,7 +233,7 @@
 .endfn fn_8013D738
 
 # .text:0x2C8 | size: 0x88
-.fn fn_8013D778, global
+.fn __dt__9clCSModelFv, global
 /* 000002C8 00000308  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 000002CC 0000030C  7C 08 02 A6 */	mflr r0
 /* 000002D0 00000310  90 01 00 14 */	stw r0, 0x14(r1)
@@ -271,10 +271,10 @@
 /* 00000344 00000384  7C 08 03 A6 */	mtlr r0
 /* 00000348 00000388  38 21 00 10 */	addi r1, r1, 0x10
 /* 0000034C 0000038C  4E 80 00 20 */	blr
-.endfn fn_8013D778
+.endfn __dt__9clCSModelFv
 
 # .text:0x350 | size: 0xC8
-.fn fn_8013D800, global
+.fn __ct__9clCSModelFPvUc, global
 /* 00000350 00000390  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 00000354 00000394  7C 08 02 A6 */	mflr r0
 /* 00000358 00000398  3C E0 00 00 */	lis r7, __vt__18clCSModelInterface@ha
@@ -327,7 +327,7 @@
 /* 0000040C 0000044C  7C 08 03 A6 */	mtlr r0
 /* 00000410 00000450  38 21 00 20 */	addi r1, r1, 0x20
 /* 00000414 00000454  4E 80 00 20 */	blr
-.endfn fn_8013D800
+.endfn __ct__9clCSModelFPvUc
 
 # .text:0x418 | size: 0x78
 .fn dtor_8013D8C8, global
@@ -1150,14 +1150,14 @@
 
 # extabindex:0x6C | size: 0xC
 .obj "@103", local
-	.4byte fn_8013D778
+	.4byte __dt__9clCSModelFv
 	.4byte 0x00000088
 	.4byte "@102"
 .endobj "@103"
 
 # extabindex:0x78 | size: 0xC
 .obj "@114", local
-	.4byte fn_8013D800
+	.4byte __ct__9clCSModelFPvUc
 	.4byte 0x000000C8
 	.4byte "@113"
 .endobj "@114"

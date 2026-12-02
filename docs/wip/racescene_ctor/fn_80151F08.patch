@@ -811,10 +811,10 @@ index d0f2fcc..219e519 100644
 +++ b/tools/extab_user_renames.json
 @@ -5259,7 +5259,13 @@
      "__ct__11StatusSceneFv": "__ct__16clCSSceneAttractFv",
-     "__vt__9ModeScene": "lbl_803FE0C8",
+     "__vt__9ModeScene": "__vt__16clSceneInterface",
      "__vt__11StatusScene": "__vt__16clCSSceneAttract",
--    "__dt__9ModeSceneFv": "dtor_8007D0D4"
-+    "__dt__9ModeSceneFv": "dtor_8007D0D4",
+-    "__dt__9ModeSceneFv": "__dt__16clSceneInterfaceFv"
++    "__dt__9ModeSceneFv": "__dt__16clSceneInterfaceFv",
 +    "__ct__10RaceSceneCFUci": "__ct__15clCSPartsSales2FUci",
 +    "__ct__10RaceCameraFfifiPv": "Camera_Create",
 +    "__ct__10RaceDriverFv": "KartDriver_New_Empty",

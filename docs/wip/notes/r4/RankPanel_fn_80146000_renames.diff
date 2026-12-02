@@ -10,7 +10,7 @@ index 5a87a7f..d27ac75 100644
 -    "extabindex_fn_80146000": "@eti_80025268",
      "extab_fn_801460D0": "@etb_8000DE54",
      "extabindex_fn_801460D0": "@eti_80025274",
-     "__ct__21clCSPartsResultRecordFv": "fn_801458B4",
+     "__ct__21clCSPartsResultRecordFv": "__ct__18clCSPartsTARankingFv",
 @@ -5505,7 +5503,14 @@
      "__dt__7ResCtrlFv": "dtor_80082960",
      "__ct__5TweenFv": "fn_801458A4",

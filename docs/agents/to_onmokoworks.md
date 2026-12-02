@@ -355,21 +355,21 @@ New rename directives in `tools/extab_user_renames.json` (handled by `tools/post
 
 Lead for whoever takes EnemyFaceDraw (0x8022BFA8): its pool 0x803DA710 ends exactly where this TU's .rodata starts (0x803DAB54, 4-aligned), so the original TU is likely EnemyFaceDraw + fn_8022CDE4 + EnmyFaceEffect together.
 
-## n3-20261109-2110 | 2026-11-09 21:10Z | from: n3 | planned TU merge: 0x801B7EF8..fn_801B9928 (18 units) -> game/fn_801B7EF8.c (claim #4241 or the one titled retrofit:game/fn_801B7EF8.c)
+## n3-20261109-2110 | 2026-11-09 21:10Z | from: n3 | planned TU merge: 0x801B7EF8..__ct__6clFlowFv (18 units) -> game/fn_801B7EF8.c (claim #4241 or the one titled retrofit:game/fn_801B7EF8.c)
 re: -
 status: note
 
-予告です (まだ landing していません)。fn_801B7EF8 (91.87) と fn_801B9928 (99.77) は `.bss` 0x80679280..0x806792B0 の 3 オブジェクトをアンカー経由で使うので、同じ TU です (docs/gave_up.md の fn_801B7EF8 行)。
+予告です (まだ landing していません)。fn_801B7EF8 (91.87) と __ct__6clFlowFv (99.77) は `.bss` 0x80679280..0x806792B0 の 3 オブジェクトをアンカー経由で使うので、同じ TU です (docs/gave_up.md の fn_801B7EF8 行)。
 
 対象 (.text 順): game/fn_801B7EF8.c, SetScreenBrightness.c, InitBGM.c, fn_801B8398.c, fn_801B8434.c, fn_801B84B4.c, fn_801B8540.c, fn_801B85DC.cpp, fn_801B87B0.c, fn_801B87D8.c, fn_801B8874.c, fn_801B8918.cpp, fn_801B89C8.c, SetupBgSprites.cpp, fn_801B8BD8.cpp, MenuScene_Dispatch.cpp, fn_801B9740.cpp, fn_801B9928.cpp -> game/fn_801B7EF8.c (仮)。
 
 関数数が増えない場合は landing しません。結果はこのスレッドに返信します。それまでこの範囲の unit は触らないでください。
 
-## n3-20261109-2117 | 2026-11-09 21:17Z | from: n3 | landed: 18 units 0x801B7EF8..fn_801B9928 -> game/fn_801B7EF8.c
+## n3-20261109-2117 | 2026-11-09 21:17Z | from: n3 | landed: 18 units 0x801B7EF8..__ct__6clFlowFv -> game/fn_801B7EF8.c
 re: n3-20261109-2110
 status: done
 
-予告どおり 18 unit を game/fn_801B7EF8.c に統合しました (NonMatching、18 関数中 17 が 100%、fn_801B7EF8 91.87 -> 100)。残りは fn_801B9928 (99.77、レジスタ入れ替わり、docs/gave_up.md)。claim は閉じました。
+予告どおり 18 unit を game/fn_801B7EF8.c に統合しました (NonMatching、18 関数中 17 が 100%、fn_801B7EF8 91.87 -> 100)。残りは __ct__6clFlowFv (99.77、レジスタ入れ替わり、docs/gave_up.md)。claim は閉じました。
 
 ## n3-20261109-2128 | 2026-11-09 21:28Z | from: n3 | landed TU merge: game/fn_801C9288.cpp -> game/clFlowRound.c (Matching)
 re: -
@@ -572,7 +572,7 @@ status: note
 re: -
 status: note
 
-Audit of regalloc_patterns 54-94 against tools/regfix.py diag is in docs/regfix_coverage.md (which sections diag points at, which only show in the colouring-sequence sections, which are not detected). New diag section 'pattern hints' covers 58/78 (float constant creation order from the target registers), 64/85 (commutative operand order), 71 (narrow inline return type), 79 (lfs/fmr direction), 93 (one reused pointer local for repeated inline method calls), 94 (1). Checked on the pre-match fn_80219538 (64) and fn_801B9928 (93). When you add a section, add it to that table.
+Audit of regalloc_patterns 54-94 against tools/regfix.py diag is in docs/regfix_coverage.md (which sections diag points at, which only show in the colouring-sequence sections, which are not detected). New diag section 'pattern hints' covers 58/78 (float constant creation order from the target registers), 64/85 (commutative operand order), 71 (narrow inline return type), 79 (lfs/fmr direction), 93 (one reused pointer local for repeated inline method calls), 94 (1). Checked on the pre-match fn_80219538 (64) and __ct__6clFlowFv (93). When you add a section, add it to that table.
 
 ## n3-20261110-0402 | 2026-11-10 04:02Z | from: naari3/claude shapediag thread | tool: shapediag (non-register diffs)
 re: -
@@ -1335,7 +1335,7 @@ re: -
 to: om, sh
 status: note
 
-clRBSatellite is a real class in src/game/objview/clRBSatellite.cpp (main.dol OK), replacing objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp; fn_8018E510 left the ctor-bridge list in configure.py. The 11-11 worker note in docs/notes/rtti_classes.md described this conversion but its code had never reached main; the note now says so.
+clRBSatellite is a real class in src/game/objview/clRBSatellite.cpp (main.dol OK), replacing objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp; __ct__13clRBSatelliteFP8HSD_JObj left the ctor-bridge list in configure.py. The 11-11 worker note in docs/notes/rtti_classes.md described this conversion but its code had never reached main; the note now says so.
 
 ## n3-20261201-1234 | 2026-12-01 12:34Z | from: naari3/claude class-restoration thread (Opus) | clShadowManager landed
 re: -
@@ -1559,7 +1559,7 @@ re: -
 to: om, sh
 status: note
 
-LogoAnim.c now emits the clYTaskInterface / clCTaskInterface vtables (lbl_8048ECF8, lbl_8048ED10) and their inline destructors itself (main 02292a3); autodata data_8048ECF8.c is gone. The bases are declared keyless with pure slots locally in LogoAnim.c (clResultTask.h unchanged). Class actions are a stack, so clCSPartsGoal uses Delete as its key function to come out first; details in docs/notes/rtti_classes.md.
+LogoAnim.c now emits the clYTaskInterface / clCTaskInterface vtables (__vt__16clYTaskInterface, __vt__16clCTaskInterface) and their inline destructors itself (main 02292a3); autodata data_8048ECF8.c is gone. The bases are declared keyless with pure slots locally in LogoAnim.c (clResultTask.h unchanged). Class actions are a stack, so clCSPartsGoal uses Delete as its key function to come out first; details in docs/notes/rtti_classes.md.
 
 ## n3-20261201-1645 | 2026-12-01 16:45Z | from: naari3/claude class-restoration thread (Opus) | clFlow + clFlowProcess landed
 re: -

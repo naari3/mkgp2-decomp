@@ -265,7 +265,7 @@ void SetPlayerCarObject(void *car);
 void SetResourceLoadingFlag(int flag);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
-void dtor_80122FD8(void *p, int flag);
+void __dt__7clCGameFv(void *p, int flag);
 void fn_8012491C(void *p, int flag);
 void fn_80124C84(void *p, int flag);
 void fn_8016C634(void *p, int flag);

@@ -722,11 +722,11 @@ is K+1 or K+2, and few of its neighbours have lower numbers. Add named locals
 push; re-run until it is pushed in sweep 1. A quick simulator of the sweep
 order on the IGNODE dump tells how many neighbours must go.
 
-## 36. Address constants coloured in the wrong order because a base-class initializer is generated first: store the base vtable in the derived ctor body (fn_80227B98, 11-09)
+## 36. Address constants coloured in the wrong order because a base-class initializer is generated first: store the base vtable in the derived ctor body (__ct__9clDNBressFv, 11-09)
 
 Vreg numbers follow codegen order, and simplify/colour gives the HIGHEST
 number first pick (Coloring.c `simplifygraph`/`colorgraph`). In a derived ctor
-the base initializer (`clMapEffectParts() : vtable(lbl_80490FE0)`) is
+the base initializer (`clMapEffectParts() : vtable(__vt__16clMapEffectParts)`) is
 generated before the body, so the `lis` of the base vtable gets the lowest
 vreg of the prologue address constants and is coloured last. In
 clDNBress::clDNBress the target has base vtable r4, data r6, strings r5, i.e.
@@ -741,14 +741,14 @@ body, after the locals that load the other bases:
     clMapEffectParts() {}
     ...
     const char *data = ...; const char *strings = ...;
-    *(const void **)this = lbl_80490FE0;   /* base vtable, kept: not dead */
+    *(const void **)this = __vt__16clMapEffectParts;   /* base vtable, kept: not dead */
     vtable = data + 0x54;
 
 **Check:** dump both objects with relocations (`objdump -dr`), map each
 `lis`/`addi` to its symbol and compare the registers; `mwtrace` PCODE pre
 shows the vreg numbers per symbol and COLOR shows who is coloured first.
 
-## 37. Call arguments scheduled in the wrong order: the prototype interleaves int and float parameters differently (fn_8021ABFC, 11-09)
+## 37. Call arguments scheduled in the wrong order: the prototype interleaves int and float parameters differently (__ct__16clCSOrgKartModelFiiUcUc, 11-09)
 
 `call_function` (optimizer/FunctionCalls.c) generates the arguments in
 PARAMETER order (calls first), and the pre-RA scheduler breaks ties by that
@@ -1019,11 +1019,11 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `Effect_SparkPlain_Update` | game/EffectSparkPlain.cpp | 99.69 | Resolved: target lifetime f4 and pulse f2 versus source lifetime f2 and pulse f4/f3 at 800C5968..800C5980, five instruction rows. | Single compound lifetime * pulse expression with /2.0f half operations after float-rounded sin result: 100%; target lifetime f4, pulse f2, and arithmetic operand order restored. Retained. | a0bee72b |
 | `dtor_801CDC68` | game/PanelCda40.cpp | 99.67 | Sentinel address addi/store used r7 instead of target r0 at 0x801CDC90/0x801CDC98; resolved. | H2: begin() reads head.next directly instead of incrementing end() temporary, shortening sentinel lifetime/CSE web: 100%; retained. | 744056e3 |
 | `DebugOverlay_Dispatch` | game/DebugOverlay_Dispatch.cpp | 99.61 | Case 9 FP accumulator used f30 instead of target f28 across 19 instructions; all other instructions and owned sections were exact. | Give case 9 its own lexical block, accumulator and draw-time local instead of reusing case 1 other/draw variables. Distinct case-local lifetimes restore f28 accumulator and retain f31 drawTime: 100.0%. | 4a374555 |
-| `fn_801987C4` | game/objview/fn_801987C4.cpp | 99.55 | Resolved all16 GPR operand differences: source resource r28/positions+counter r27 become target resource r27/positions+counter r28. | 2. Declaration/coalescing: declare the reused int i before resource and positions, so the counter/placement coalesced web gets r28 and resource gets r27: 100% text760/EH88/index12/rodata464; retained... | 7f37c8a0 |
+| `__ct__11clWCYukinkoFv` | game/objview/fn_801987C4.cpp | 99.55 | Resolved all16 GPR operand differences: source resource r28/positions+counter r27 become target resource r27/positions+counter r28. | 2. Declaration/coalescing: declare the reused int i before resource and positions, so the counter/placement coalesced web gets r28 and resource gets r27: 100% text760/EH88/index12/rodata464; retained... | 7f37c8a0 |
 | `fn_80173FA4` | game/ZoneVisibilityUpdate.cpp | 99.49 | Resolved: mask and compiler-generated array byte offset had r28/r29 swapped across five instructions. | Inline Zone::GetMask() const accessor produces a distinct inline-return web: 100% text with exact owned EH/index. | 39062fac |
 | `ServiceMode_UpdateScheduleGate` | game/ServiceMode_UpdateScheduleGate.c | 99.44 | Resolved pure volatile GPR three-cycle: baseline weekday r9 vs target r11, hour-base r10 vs r9, minute-base r11 vs r10; nine operand differences at... | 3. Variable reuse family: cache time->wday in one int day, use it for current-day lookup, then day -= 1 and wrap -1 to 6 for previous-day lookup; 100% text320/extab8/extabindex12; retained. | ba36dd17 |
 | `fn_80242E80` | game/fn_80242E80.cpp | 99.40 | Resolved: initial 12 GPR-only rows (item index/round r30/r31 versus target r31/r30; marker index/cursor r28/r30 versus target r29/r28). Final no instruction... | H3 pointer lifetime/declaration: in H2 declare int *p before mode/cup/round/i, assign p inside the loop: 100%, 500 B; all nine residual rows resolved, extab8/index12 remain exact. Retained. | 43e91654 |
-| `fn_8020D00C` | game/anon_8020C974_nm2.cpp | 99.07 | Resolved extra li r3,1 in state=3 branch (baseline function 432B versus target 428B). | A static inline selection helper isolates the default mode local and permits reuse of the earlier constant 1: 100.0%, 428B. | d8d47578 |
+| `__ct__10clMnSystemFv` | game/anon_8020C974_nm2.cpp | 99.07 | Resolved extra li r3,1 in state=3 branch (baseline function 432B versus target 428B). | A static inline selection helper isolates the default mode local and permits reuse of the earlier constant 1: 100.0%, 428B. | d8d47578 |
 | `card_unpack_legacy_dispatch` | game/CardUnpackLegacy.cpp | 99.06 | Resolved: checksum version and usage values had r26/r27 homes reversed; second used-bits result moved through r0, adding 4 bytes. | Direct DebugPrintf argument expressions restore right-to-left call evaluation and compiler temporary lifetimes; 100.0% text, extab, extabindex. | fb43691e |
 | `DrawEffect_TickAndCull` | game/DrawEffect_TickAndCull.c | 98.78 | Resolved: target cursor=r30, counter=r31; baseline cursor=r31, counter=r30. No control-flow, timer-tail or instruction-count mismatch in baseline. | Whole pool loop plus view/count locals in static inline TickDrawEffectPool(), ScopedTimer retained in caller: 100%; exact 344-byte text and owned EH after new symbol bridges. | 441bcd34 |
 | `fn_80221FC4 / ItemWnd::ShowOther` | game/anon_8021F088_nm_80221C94_nm1.cpp | 98.76 | Resolved: case-2 scale/alpha constant CSE hoisted lbl_806DB194 into f4, inserted fmr f1,f4, swapped timer-conversion r0/r4 and FP scratch homes, and removed... | H2: Spell the invariant alpha argument as native literal 1.0f so it is distinct from the externally loaded scale initializer. 100% text/extab/index; retained. Original declaration order restored and remains 100%. | ff34c519 |
@@ -1037,7 +1037,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `fn_801F7F50` | game/fn_801F7F50.cpp | 99.92 | Resolved: six initial instruction rows at +1C/+20/+24/+28/+44/+48. Baseline computes height before width and exchanges fabs-result input registers during... | H2 targeted declaration-order lever: with H1 products retained, declare h before w (all other locals unchanged). Fixes the isolated f5/f6 swap; 100.0%, 708 bytes. Retained. | 8258c4ef |
 | `DisplayContext_Flush` | game/DisplayContext_Flush.c | 99.83 | Initial: count r30 and compiler-generated byte offset r31 instead of target count r31 / offset r30 at 801DB490/498/4A8/4B0/4B8. Final: none. | H2: Represent byte offset as explicit int offset declared before count/i, keep self->entries reload in each iteration, advance by sizeof(DebugTextEntry). 99.87778%; count/offset homes become exact. Refinement:... | 12e68d9b |
 | `GameTestTopMenu_Page` | game/GameTestTopMenu_Page.cpp | 99.35 | Resolved: extra mr r28,r0 for cabinet-2 table setup; then standard-loop index/selection r30/r31 swap. | 3. Keep standard selection calculation local to its helper: initially unchanged 99.78395%; targeted index-before-selection declaration order for these plain local webs resolves the observed swap: 100%. | ac5be6a6 |
-| `fn_80201BE8` | game/anon_8020007C_nm1.cpp | 99.29 | Resolved: g_ccClass and model-name lwz instruction order; readonly pointer-element qualification was missing. | {"hypothesis": "H6: declare the .rodata table as const char *const rather than const char *", "percent": 100.0, "result": "Restores g_ccClass load before the name-pointer load without moving the member store; retained."} | 4a39829f |
+| `__ct__12clMnBackTaskFi` | game/anon_8020007C_nm1.cpp | 99.29 | Resolved: g_ccClass and model-name lwz instruction order; readonly pointer-element qualification was missing. | {"hypothesis": "H6: declare the .rodata table as const char *const rather than const char *", "percent": 100.0, "result": "Restores g_ccClass load before the name-pointer load without moving the member store; retained."} | 4a39829f |
 | `card_unpack_v1` | game/CardUnpackV1.c | 98.99 | Resolved. Initially 0x800902F8..0x8009031C used r4/r0 for boolean normalization and merged scratch-zero initialization with index r24, omitting li r0,0 (608... | H3 declaration order: on H2 declare u16* cursor before name-loop int i. 100% text612/extab8/index12. Retained. build/w/attempt_3.c and attempt_3.json. | e5223334 |
 | `fn_801807E0` | game/miyazakiconsole/fn_801807E0.cpp | 98.97 | None. Baseline had two extra li r0,0 instructions before buffer-clear stores; each target store uses the initialized column counter instead. | H2: Extract both row/column loops plus line draw into shared inline DrawBorderFrame. Initial text 99.248825%, now only plain row/column local swaps. Declare col before row per allocator model: text/extab/extabindex... | 10f7f8cf |
 | `fn_80246484` | game/RaceDigitUpdate.cpp | 98.89 | None. All text instructions and owned data/EH/relocations exact. | H6 reference render helper: ShowHudSprites(DigitHud&, int) inlines loop, recovering all GPR homes. Initial 99.9377% with four FP x/y swap rows. Within this helper, declare x before y while computing y first, then x:... | a33ca3a2 |
@@ -1109,7 +1109,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `Item_BendVelocityByGroundProbe` | game/Item_BendVelocityByGroundProbe.c | 98.15 | Resolved yaw-result precision/store: target frsp f0,f1 at +0x148 and stfs original f1 at +0x14C; original draft stored rounded f0 at +0x158. Inline... | H3: Keep ground queries in outer function and factor only final yaw-frame rotation into static inline BendInYawFrame(vel,pitch,&groundY). 100%, 432B; all stack slots, instructions and relocations exact; EH/index 100%. | 5c70d00c |
 | `Terrain_GetTractionFactor` | game/Terrain_FlagsToTypeId_nm1.c | 97.59 | None. | H2: move only factor selection into static inline Terrain_TractionForFlags after caller normalization: 100%, 116B. Restores andis. mask and all target homes. | 73eae11a |
 | `fn_802064D8` | game/anon_80205DCC_m2.cpp | 97.56 | Resolved: right-to-left Show argument evaluation, cached scale loads, and FP coordinate homes. | Scale-first multiply in axis helpers plus Japanese py-before-px declarations: 100.0. | 354e45b4 |
-| `fn_8016E568` | game/mapeffect/CoursePropCtor.cpp | 97.33 | Resolved: early redundant table addi/mr, pool/resource/model-offset register partition, and pointer-selection merge; owned EH PC spans now exact. | {"id": 2, "family": "inline helper return boundary", "hypothesis": "SelectCourseProps() returns the native array for the round flags; retain traversal local in constructor.", "percent": 99.559746, "size": 636,... | d328db64 |
+| `__ct__9clKPCharaFv` | game/mapeffect/CoursePropCtor.cpp | 97.33 | Resolved: early redundant table addi/mr, pool/resource/model-offset register partition, and pointer-selection merge; owned EH PC spans now exact. | {"id": 2, "family": "inline helper return boundary", "hypothesis": "SelectCourseProps() returns the native array for the round flags; retain traversal local in constructor.", "percent": 99.559746, "size": 636,... | d328db64 |
 | `fn_80287EE4` | triforce/amboot.c | 97.26 | Duplicate lis 0x8120 in save-region fallback: address subtraction used r3, then end was loaded separately into r31; extra instruction and differing argument... | Extract a static inline save-region helper with a size parameter: 100%; compiler shares end in r31 and emits target argument schedule. | 3ec6135e |
 | `CardSnapshot_ResolveCommonItems` | game/CardRewardSnapshot.cpp | 97.15 | None. | Extract real inline CountOwners(snaps,item) helper: 100%; restores target owner-count scan register partition and instruction schedule. | 004deaaa |
 
@@ -1979,7 +1979,7 @@ register already in use (see 70), and r29 was opened by the split temp, so
 whichever of `p` / `i` is coloured first now gets r29. Declare `i` before
 `p` to give `i` r29 and `p` r30.
 
-Same rule the other way round (fn_80170B5C, clKPTrap ctor, 11-10): the
+Same rule the other way round (__ct__8clKPTrapFv, clKPTrap ctor, 11-10): the
 target has `li r29,0; mr r30,r29` (bit counter, then the strength-reduced
 `entries[used]` offset) and ours `li r30,0`. The earlier clear loop was
 written `for (int i = 0; ...)`; sharing the later loop's counter
@@ -2587,7 +2587,7 @@ Left: the special branch's `res` takes j's free register (r19) instead of
 the walker's (r23). `j` has degree 29 (survives the first simplify round and
 opens r19 before `res` is coloured); see docs/gave_up.md.
 
-## 93. Inline `this` temps coloured before an address CSE temp: call the method through one reused named pointer local (fn_801B9928, 99.77 -> 100, 11-10)
+## 93. Inline `this` temps coloured before an address CSE temp: call the method through one reused named pointer local (__ct__6clFlowFv, 99.77 -> 100, 11-10)
 
 Seven `arr[i]->SetPosition(x, y)` calls after `arr[i] = new Sprite(...)`. The
 target keeps `&arr2[3]` (a CSE temp, reused by the 7th call) in r4 and every

@@ -331,7 +331,7 @@ index 288922d..635bed2 100644
  unsigned char IsCardValid(void);
  extern void ResCtrl_Init();
  void fn_8011F994(int layer);
-@@ -560,9 +560,9 @@ HudPanel *dtor_80147584(HudPanel *self, short flag);
+@@ -560,9 +560,9 @@ HudPanel *__dt__17clCSPartsYNWindowFv(HudPanel *self, short flag);
  void fn_80147778(void);
  void fn_801477BC(void);
  void fn_801478B0(StepHolder *self);
@@ -344,7 +344,7 @@ index 288922d..635bed2 100644
  void fn_80147EE8(StepHolder *self);
  void fn_8014816C(StepHolder *self);
  struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
-@@ -597,17 +597,8 @@ asm void fn_8014C53C(void);
+@@ -597,17 +597,8 @@ asm void __ct__17clCSSceneAccoladeFv(void);
  
  
  

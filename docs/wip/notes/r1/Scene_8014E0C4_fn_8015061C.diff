@@ -244,7 +244,7 @@ index 21c0389..ac061e3 100644
 -    beq fn_8015061C_L_80150898
 -    addi r4, r30, 0x3a28
 -    li r5, 0x0
--    bl fn_8013D800
+-    bl __ct__9clCSModelFPvUc
 -    fn_8015061C_L_80150898:
 -    stw r26, 0x574(r31)
 -    lfs f1, lbl_806D8064(r2)
@@ -421,7 +421,7 @@ index 72f5a3d..ae7dfbf 100644
      "extabindex_dtor_801578C8": "@eti_800258A4",
 +    "__ct__7KartDrvFv": "KartDriver_New_Empty",
 +    "__ct__9TornadoFxFiPviifff": "TornadoEffect_Ctor",
-+    "__ct__9VObjModelFPCci": "fn_8013D800",
++    "__ct__9VObjModelFPCci": "__ct__9clCSModelFPvUc",
      "__nw__FUl": "Alloc",
      "__dl__FPv": "MemoryManager_TimedFree",
      "__ct__7ResCtrlFv": "ResCtrl_Init",

@@ -83,7 +83,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
-| fn_80170B5C | 99.06 | 9 | chain | body | const | r0->r30 | game/Scene_80170B5C.cpp |
+| __ct__8clKPTrapFv | 99.06 | 9 | chain | body | const | r0->r30 | game/Scene_80170B5C.cpp |
 | CardData_InitDefaults | 99.92 | 3 | cycle | epilogue | load | r0->r31 r30->r0 r31->r30 | game/CardData_InitDefaults.c |
 | EffectVfx29_30_Item4SubFlame_Tick | 98.22 | 16 | cycle | body | load | r0->r4 r3->r0 r4->r3 | game/EffectVfx29_30_Item4SubFlame_Tick.c [claimed] |
 | TaMode_FrameUpdate | 99.61 | 22 | multi | body | const | r3->r4 r4->r0 r6->r3 r26->r28 | game/TaMode_FrameUpdate.cpp |
@@ -126,7 +126,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_801C0568 | 99.86 | 2 | multi | after_call | load | r3->r4 r4->r3 r30->r31 r31->r30 | game/fn_801BAA88.cpp |
 | fn_8021C778 | 99.6 | 38 | multi | body | const | r5->r4 r10->r29 r23->r25 r24->r26 r29->r10 | game/anon_8021BC44_nm1.cpp |
 | fn_801BE170 | 99.49 | 39 remat | multi | body | const | r3->r4 r4->r5 r5->r3 r26->r28 | game/fn_801BAA88.cpp |
-| fn_80227B98 | 98.78 | 27 | multi | body | global | r4->r6 r5->r4 r6->r5 r26->r27 r27->r26 | game/DNBress_nm3.cpp |
+| __ct__9clDNBressFv | 98.78 | 27 | multi | body | global | r4->r6 r5->r4 r6->r5 r26->r27 r27->r26 | game/DNBress_nm3.cpp |
 | fn_801B1D5C | 98.76 | 71 | multi | body | other | r3->r31 r25->r26 r26->r27 r27->r28 r28->r4 r30->r3 | game/fn_801B1D5C.c |
 | fn_801913B0 | 98.47 | 18 remat | multi | after_call | const | r5->r6 r6->r5 r28->r29 r29->r28 | game/clsound/fn_801913B0.c [ours] |
 | PCBCheck_RecvLinkData | 98.3 | 54 | multi | body | address_calc | r3->r7 r28->r30 r29->r28 r30->r29 | game/PCBCheckRecv.c [claimed] |
@@ -149,7 +149,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | fn_80282F54 | 98.01 | 38 | multi | body | const | r3->r4 r4->r6 r5->r7 r6->r8 r7->r9 r8->r3 | triforce/jvsio.c |
 | NameCheck_CardName | 99.81 | 8 | swap | body | other | r4->r5 r5->r4 | game/NameCheck_CardName.c |
 | fn_8018F1E0 | 99.77 | 8 | swap | loop | address_calc | r4->r5 r5->r4 | game/objview/fn_8018F1E0.c |
-| fn_801B9928 | 99.77 | 21 | swap | after_call | address_calc | r4->r5 r5->r4 | game/fn_801B9928.cpp [claimed] |
+| __ct__6clFlowFv | 99.77 | 21 | swap | after_call | address_calc | r4->r5 r5->r4 | game/fn_801B9928.cpp [claimed] |
 | fn_80203C24 | 99.73 | 7 | swap | body | const | r5->r6 r6->r5 | game/anon_8020314C_nm2.cpp |
 | fn_8028C644 | 99.7 | 16 | swap | body | other | r3->r8 r8->r3 | triforce/amnet_nm3.c |
 
@@ -191,7 +191,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 |---|---|---|---|---|---|---|---|
 | Terrain_FindTriangleAtPosition | 99.91 | 3 | chain | body | load | r4->r0 | game/Terrain_FindTriangleAtPosition.c [claimed] |
 | CourseScene_Load | 99.84 | 22 | multi | body | const | r0->r25 r24->r22 r25->r0 r26->r28 r28->r26 | game/CourseEnvironment.cpp [ours] |
-| fn_80187410 | 99.81 | 6 | multi | loop | address_calc | r3->r0 r4->r3 | game/objview/fn_80187410.cpp |
+| __ct__11clMRAirShipFv | 99.81 | 6 | multi | loop | address_calc | r3->r0 r4->r3 | game/objview/fn_80187410.cpp |
 | TextRenderer_DrawEntry | 98.85 | 46 | multi | prologue | param | r0->r7 r6->r0 r7->r8 r8->r6 r26->r30 r27->r31 r28->r26 r29->r27 r30->r28 r31->r29 | game/TextRenderer_DrawEntry.c |
 | fn_80240378 | 98.75 | 36 | multi | body | param | r0->r4 r4->r5 r5->r6 r24->r25 r25->r24 r27->r28 r28->r29 r29->r30 r30->r31 r31->r27 | game/JointTracks.cpp |
 | fn_801F140C | 98.16 | 32 | multi | after_call | const | r0->r27 r28->r29 r29->r28 | game/Menu801F0CC0.cpp |

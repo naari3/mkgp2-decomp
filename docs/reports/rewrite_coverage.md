@@ -79,7 +79,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | clNormal3D_SetScale (game/Normal3DScale) | 99.80 | saved/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | __ct__17clFlowCCCharaItemFi (game/FlowCardCheck_nm2) | 99.80 | r0/reg_only/const | - | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | fn_8023A148 (game/fn_8023A148) | 99.79 | r0/reg_only/other | create_after temp | `rlwimi-colour-gc2x`*, `lifetime-block-reuse`*, `inline-boundary` |
-| fn_801B9928 (game/fn_801B9928) | 99.77 | volatile/reg_only/address_calc | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
+| __ct__6clFlowFv (game/fn_801B9928) | 99.77 | volatile/reg_only/address_calc | create_after temp | `lifetime-block-reuse`*, `inline-boundary`, `decl-order` |
 | TransitionEffect_RenderPass (game/TransitionEffect) | 99.77 | mixed/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | DetermineTitle (game/RankLog) | 99.76 | saved+volatile/reg_only/const | no edit | `lifetime-block-reuse`, `inline-boundary`, `literal-vs-extern` |
 | RaceAnnouncer_TickAndEnqueue (game/sprite/RaceAnnouncer_TickAndEnqueue) | 99.76 | volatile/reg_only/load | - | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
@@ -134,15 +134,15 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_8017BCF8 (game/mapobject/fn_8017BCF8) | 99.28 | mixed/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `temp-to-local` |
 | fn_8028D8CC (triforce/amnet_setup_nm) | 99.25 | volatile/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801E5454 (game/fn_801E5454) | 99.22 | r0/reg_only/param | no edit | `lifetime-block-reuse`, `inline-boundary`, `pragma-opt-off` |
-| fn_80227B98 (game/DNBress_nm3) | 99.17 | volatile/reg+other/global | no edit | `cxx-copy-to-c-inline`*, `real-definition-type`, `pragma-opt-off` |
+| __ct__9clDNBressFv (game/DNBress_nm3) | 99.17 | volatile/reg+other/global | no edit | `cxx-copy-to-c-inline`*, `real-definition-type`, `pragma-opt-off` |
 | PhysicsState_WallCollisionCheck (game/PhysicsState_WallCollisionCheck) | 99.15 | mixed/reg+other/&local | no edit | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | clNormal3D_Exec (game/clNormal3D_Exec) | 99.13 | saved/reg+sched/load | no edit | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
-| fn_80170B5C (game/Scene_80170B5C) | 99.08 | r0/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
+| __ct__8clKPTrapFv (game/Scene_80170B5C) | 99.08 | r0/reg+other/const | no edit | `real-definition-type`, `literal-vs-extern`, `pragma-opt-off` |
 | fn_801F32BC (game/NamCamFlow) | 99.07 | saved/reg+other/param | no edit | `real-definition-type`, `rlwimi-colour-gc2x`*, `pragma-opt-off` |
 | fn_8018E6FC (game/objview/fn_8018E6FC) | 99.07 | volatile/reg+sched/const | swap temp | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
 | fn_8018F8A8 (game/objview/fn_8018F8A8) | 99.05 | -/no_reg/param | no edit | `compiler-version` |
 | AssocTree_FreeAll (game/AssocTree_FreeAll) | 99.03 | saved/reg_only/param | create_before local | `lifetime-block-reuse`*, `decl-order`*, `inline-boundary` |
-| fn_8021ABFC (game/anon_8021A7C8_nm1) | 99.01 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
+| __ct__16clCSOrgKartModelFiiUcUc (game/anon_8021A7C8_nm1) | 99.01 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |
 | fn_80299D58 (thp/THPDec) | 99.01 | mixed/reg+other/float_const | create_before ? | `lifetime-block-reuse`*, `real-definition-type`, `literal-vs-extern` |
 | fn_80291134 (triforce/amsrv_nm1) | 98.97 | volatile/reg_only/load | no edit | `lifetime-block-reuse`, `inline-boundary`, `decl-order` |
 | fn_801913B0 (game/clsound/fn_801913B0) | 98.95 | volatile/reg+sched/const | create_after temp | `lifetime-block-reuse`*, `real-definition-type`, `inline-boundary` |

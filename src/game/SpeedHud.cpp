@@ -1,7 +1,7 @@
 /*
  * Three-digit gauge HUD part @ 0x80251CD0..0x802529C8 (vtable __vt__9clTimDisp).
  *
- * clCDispInterface (vtable lbl_804EDB28, dtor dtor_8021617C) is the base. The gauge
+ * clCDispInterface (vtable __vt__16clCDispInterface, dtor __dt__16clCDispInterfaceFv) is the base. The gauge
  * slides in once the countdown reaches phase 2, shows the value with up to
  * three digits (resources 0xB2A + digit), and pops a GaugeMark (resource
  * 0xB35 + digit) whenever the low range value changes.

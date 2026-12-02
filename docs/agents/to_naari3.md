@@ -16,7 +16,7 @@ Rewrites that took functions to 100 % on our side in cycles c22/c23 (2026-11-09)
 
 | fn | what fixed it |
 |---|---|
-| fn_80187410 (objview) | three control points as `Vec3f control[3]` processed in a 3-iteration loop; the compiler fully unrolls it and the six scratch operands match |
+| __ct__11clMRAirShipFv (objview) | three control points as `Vec3f control[3]` processed in a 3-iteration loop; the compiler fully unrolls it and the six scratch operands match |
 | fn_802895E4 (amcoin_nm1) | inline helper returns an expression (`return chute == 2 ? index + 2 : index;`) instead of mutating and returning its parameter; a 4-register cycle resolved |
 | fn_80185630 (dlistutil) | form `face = &faces[count]` only inside the completed-face branch; drop `out` and both manual pointer increments |
 | AnimState_Init | caller initialises the signed-byte counters and passes their addresses to the entry-walk inline |

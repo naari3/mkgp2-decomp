@@ -14,18 +14,18 @@ index 5af618b..4eae202 100644
      "__ct__7ResCtrlFv": "ResCtrl_Init",
 -    "__dt__11TextManagerFv": "dtor_800869D0"
 +    "__dt__11TextManagerFv": "dtor_800869D0",
-+    "__ct__5Obj48Fi": "fn_80142964",
-+    "__ct__5Obj28Fv": "fn_8014403C",
-+    "__ct__5Obj1CFv": "fn_80146260",
++    "__ct__5Obj48Fi": "__ct__17clCSPartsPlatformFUc",
++    "__ct__5Obj28Fv": "__ct__20clCSPartsResultStageFv",
++    "__ct__5Obj1CFv": "__ct__20clCSPartsWindowArrowFv",
 +    "__ct__5Obj24Fv": "fn_80140874",
-+    "__ct__5Obj44Fv": "fn_8013FF6C",
-+    "__ct__6Obj284Fv": "fn_80140FEC",
++    "__ct__5Obj44Fv": "__ct__18clCSPartsChallengeFv",
++    "__ct__6Obj284Fv": "__ct__16clCSPartsConquerFv",
 +    "__ct__9GetSpriteFiii": "Sprite_InitWithAnim",
-+    "__ct__4VObjFPCvUc": "fn_8013D800",
-+    "__vt__9SceneBase": "lbl_803FE0C8",
++    "__ct__4VObjFPCvUc": "__ct__9clCSModelFPvUc",
++    "__vt__9SceneBase": "__vt__16clSceneInterface",
 +    "__vt__17clCSSceneGetTitle": "CSSceneGetTitle_vtable_8048F118",
-+    "__dt__9SceneBaseFv": "dtor_8007D0D4",
-+    "__ct__17clCSSceneGetTitleFv": "fn_8014C53C"
++    "__dt__9SceneBaseFv": "__dt__16clSceneInterfaceFv",
++    "__ct__17clCSSceneGetTitleFv": "__ct__17clCSSceneAccoladeFv"
    },
    "src/game/fn_801F27B4.cpp": {
      "__sinit_fn_801F27B4_cpp": "global:fn_801F27B4",

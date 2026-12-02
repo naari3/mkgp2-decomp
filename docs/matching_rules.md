@@ -272,7 +272,7 @@ below say the same thing.
   `-Cpp_exceptions on` for every unit, and a section merged with exceptions off loses its extab
   entries and the exception-safe `new`. `tools/merge_tus.py` does this since 3edd2cdc; check a
   merged unit by comparing its extabindex function list with the target object.
-- 2026-11-09 21:40Z: 18 units 0x801B7EF8..fn_801B9928 are one TU, `game/fn_801B7EF8.c`
+- 2026-11-09 21:40Z: 18 units 0x801B7EF8..__ct__6clFlowFv are one TU, `game/fn_801B7EF8.c`
   (board n3-20261109-2110).
 - 2026-11-09 21:15Z: test-menu pages UI_PageDispatcher..CardCreate_Page (13 units) are one TU,
   `game/CardCreate_Page.cpp`; the 23 pages after it belong to the same TU and are not merged yet
@@ -439,7 +439,7 @@ each `NonMatching` TU with every version above (and `GC/2.0`, `GC/2.5`,
 that went straight to 100% (`fn_800D4174` 1.3, `fn_801D680C` 2.5,
 `fn_801D5C88` 1.2.5n) and eleven that moved closer. A second pass over flags
 found `-O4,s` (instead of `-O4,p`) better for `PCBCommSendPeers`,
-`EnemyFace`, `anon_8021A7C8_nm1` and `fn_801B9928`. Setting `mw_version` or
+`EnemyFace`, `anon_8021A7C8_nm1` and `__ct__6clFlowFv`. Setting `mw_version` or
 `extra_cflags` on a `NonMatching` TU is SHA-safe (the object is not linked),
 so these are cheap to land even before the TU matches. Get the exact compile
 command with `ninja -t commands <obj>` and write sweep objects outside
@@ -503,7 +503,7 @@ without those flags ninja tries to download tools and fails.
   (e.g. `lbl_X size:0x44`) where the source defines two (`lbl_X` + `lbl_Y`),
   the same instruction reads `lbl_X+0x20` vs `lbl_Y` and counts as a miss.
   Fix: split the object in `symbols.txt` to match the source objects
-  (e263a5ca, Jungle16ACtor fn_8016AB58 99.79 -> 100). Find them with
+  (e263a5ca, Jungle16ACtor __ct__11clDKOstrichFv 99.79 -> 100). Find them with
   `objdiff-cli diff -p . -u main/<unit> -o out.json <fn>`: same `formatted`
   text on both sides, `R_PPC_NONE` relocation, left addend != 0.
   Found 2026-11-08 in: fn_8017EFFC (16 of 18 diff lines), fn_801F7604 (10/14),

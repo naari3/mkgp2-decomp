@@ -131,7 +131,7 @@ void Sprite_Destroy(void *, int);
 void MemoryManager_TimedFree(void *);
 void fn_80120A08(int);
 void fn_801A1678(void);
-void dtor_801BA14C(void *, int);
+void __dt__13clFlowProcessFv(void *, int);
 
 /* === extracted from auto_clFlowCup_Draw_text === */
 /* Copy into the TU between forward decls and function bodies; */

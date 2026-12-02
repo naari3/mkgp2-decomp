@@ -90,11 +90,11 @@ Q089|PathManager_UpdateAll | game/PathManager_UpdateAll | 99.81 | onmokoworks Co
 Q090|HSD_LObjSetupSpecularInit | sysdolphin/baselib/lobj_init_nm | 99.81 | onmokoworks Codex near misses (>= 99%)
 Q091|fn_8022D9E4 | game/EnmyFaceEffect_nm1 | 99.81 | onmokoworks Codex near misses (>= 99%)
 Q092|NameCheck_CardName | game/NameCheck_CardName | 99.81 | onmokoworks Codex near misses (>= 99%)
-Q093|fn_80187410 | game/objview/fn_80187410 | 99.81 | onmokoworks Codex near misses (>= 99%)
+Q093|__ct__11clMRAirShipFv | game/objview/fn_80187410 | 99.81 | onmokoworks Codex near misses (>= 99%)
 Q094|clNormal3D_SetScale | game/Normal3DScale | 99.80 | onmokoworks Codex near misses (>= 99%)
 Q095|CourseEnvironment_UpdateAndCullZones | game/CourseEnvironment | 99.80 | onmokoworks Codex near misses (>= 99%)
 Q096|CardRegister_Session_Tick | game/CardRegister_Session_Tick | 99.80 | onmokoworks Codex near misses (>= 99%)
-Q097|fn_8016AB58 | game/mapeffect/Jungle16ACtor | 99.79 | onmokoworks Codex near misses (>= 99%)
+Q097|__ct__11clDKOstrichFv | game/mapeffect/Jungle16ACtor | 99.79 | onmokoworks Codex near misses (>= 99%)
 Q098|TransitionEffect_DrawCarRouletteOverlay | game/TransitionEffect | 99.78 | onmokoworks Codex near misses (>= 99%)
 Q099|fn_8018F1E0 | game/objview/fn_8018F1E0 | 99.77 | onmokoworks Codex near misses (>= 99%)
 Q100|fn_80190D24 | game/clsound/fn_80190D24 | 99.77 | onmokoworks Codex near misses (>= 99%)
@@ -110,7 +110,7 @@ Q109|clFlowCourse_Update | game/clFlowCourse_Update | 99.62 | onmokoworks Codex 
 Q110|fn_8021C778 | game/anon_8021BC44 | 99.60 | onmokoworks Codex near misses (>= 99%)
 Q111|fn_80203224 | game/anon_8020314C_nm1 | 99.56 | onmokoworks Codex near misses (>= 99%)
 Q112|ItemObject_Tick_Kind29_LightAttachment | game/ItemObject_Tick_Kind29_LightAttachment | 99.56 | onmokoworks Codex near misses (>= 99%)
-Q113|fn_801987C4 | game/objview/fn_801987C4 | 99.55 | onmokoworks Codex near misses (>= 99%)
+Q113|__ct__11clWCYukinkoFv | game/objview/fn_801987C4 | 99.55 | onmokoworks Codex near misses (>= 99%)
 Q114|FlashFadeOverlay_Draw | game/FlashFadeOverlay_Draw | 99.55 | onmokoworks Codex near misses (>= 99%)
 Q115|KartPhysics_UpdateSmoothing | game/KartPhysics_UpdateSmoothing | 99.53 | onmokoworks Codex near misses (>= 99%)
 Q116|fn_801BE170 | game/fn_801BAA88 | 99.48 | onmokoworks Codex near misses (>= 99%)
@@ -144,7 +144,7 @@ Q143|fn_801ECA14 | game/fn_801ECA14 | 74.07 | Data layout / TU split problems
 Q144|Card_VerifyChecksum | game/Card_VerifyChecksum | 91.97 | Data layout / TU split problems
 Q145|fn_8020B234 | game/anon_8020AF08_nm1 | 97.54 | Data layout / TU split problems
 Q146|WarpDashMgr_Init | game/WarpDashMgr_Init | 94.48 | Data layout / TU split problems
-Q147|fn_8015C41C (ResultPartY ctor) | game/resultscene/resultscene | 97.75 | Data layout / TU split problems
+Q147|__ct__15clStaffrollTaskFi (ResultPartY ctor) | game/resultscene/resultscene | 97.75 | Data layout / TU split problems
 Q148|fn_8015CD74 | game/resultscene/resultscene | 98.08 | Data layout / TU split problems
 Q149|fn_801E35FC | game/fn_801DEF94 | 86.79 | Data layout / TU split problems
 Q150|AI_AdjustThunks (and the AI TU ending at __sinit fn_801E8C7C) | game/AI_AdjustThunks + the AI TUs before it | 100 (TU NonMatching) | Data layout / TU split problems
@@ -177,13 +177,13 @@ Q176|__ct__14clCSPartsRogo2Fii (SprTexPanel ctor, dtor is __dt__14clCSPartsRogo2
 Q177|fn_8015061C (RaceScene part load/release switch) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
 Q178|RivalRun_RivalInit (RIRival ctor) | game/RivalRun |  | Still inline asm (the report counts these as 100%)
 Q179|fn_8014ADB4 (RankBoard draw) | game/CSSceneGetTitle_8014ADB4 | ~93 | Still inline asm (the report counts these as 100%)
-Q180|fn_8014C53C (clCSSceneGetTitle ctor) | game/CSSceneGetTitle_8014ADB4 |  | Still inline asm (the report counts these as 100%)
+Q180|__ct__17clCSSceneAccoladeFv (clCSSceneGetTitle ctor) | game/CSSceneGetTitle_8014ADB4 |  | Still inline asm (the report counts these as 100%)
 Q181|NokoNokoChallenge_CalcResultText | game/NokoNokoChallenge |  | Still inline asm (the report counts these as 100%)
 Q182|KartItem_Tick, KartItem_OnKartHit, KartItem_ApplyImpact*, KartItem_PerFrameStep | game/auto_ONKARTHIT_block |  | Still inline asm (the report counts these as 100%)
 Q183|clNormal3D_Exec | auto_clNormal3D_Exec_text |  | Still inline asm (the report counts these as 100%)
 Q184|__ct__8PoseCharFiiP4Vec3P4Vec3Pf (PoseChar ctor, 0x80143450) | game/PodiumPose |  | Still inline asm (the report counts these as 100%)
 Q185|RivalRun_RivalTactics | game/RivalRun |  | Still inline asm (the report counts these as 100%)
-Q186|fn_8013CC24 (KartPreview ctor) | game/KartPreview |  | Still inline asm (the report counts these as 100%)
+Q186|__ct__13clCSKartModelFiUc (KartPreview ctor) | game/KartPreview |  | Still inline asm (the report counts these as 100%)
 Q187|ShadowBillboard_Tick (play camera update, 0x1E14) | game/ShadowBillboard |  | Still inline asm (the report counts these as 100%)
 Q188|clItemBoxResponder_SpawnDebris (real name DebrisResponder::DebrisResponder(DebrisVec, DebrisVec), renamed like game/DebrisArray.cpp) | game/clItemBoxResponder_SpawnDebris |  | Still inline asm (the report counts these as 100%)
 Q189|fn_80146000 (vector::at with throw out_of_range) | game/RankPanel_80144430 |  | Still inline asm (the report counts these as 100%)

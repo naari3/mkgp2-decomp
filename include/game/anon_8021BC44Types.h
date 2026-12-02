@@ -7,7 +7,7 @@
 
 /*
  * 0x8021BC44..0x8021ED88: time attack result scene clCSSceneAccoladeTA (vtable 0x804EDD98,
- * base lbl_803FE0C8). Shows the lap time and rank, lets a new record enter
+ * base __vt__16clSceneInterface). Shows the lap time and rank, lets a new record enter
  * its name, then offers the coin continue panel.
  *
  * clCSSceneAccoladeTA.cpp owns the rodata 0x803C5400..0x803C65E0

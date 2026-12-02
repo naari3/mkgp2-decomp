@@ -27,7 +27,7 @@ extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
-extern void dtor_80122FD8(void *, int);
+extern void __dt__7clCGameFv(void *, int);
 extern void fn_80124C84(void *, int);
 extern void fn_8016C634(void *, int);
 extern void fn_80254134(void *, int);
@@ -355,7 +355,7 @@ extern unsigned int lbl_806D4F88;
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
 extern unsigned int ReverseChallenge_vtable_80419E70[];
-extern unsigned int lbl_8048E144[];
+extern unsigned int __vt__7clCGame[];
 
 /* --- function index (1 fns, .text 0x800AD910..0x800ADDA0) ---
  * [  0] 0x800AD910 size:0x490   global ReverseChallenge_Init

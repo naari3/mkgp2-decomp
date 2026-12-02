@@ -11,7 +11,7 @@
 #include <memory>
 /*
  * 0x8021F088..0x80224ECC: csSceneCoinMilage.cpp, clCSSceneCoinMilage
- * (vtable __vt__19clCSSceneCoinMilage, base clSceneInterface lbl_803FE0C8).
+ * (vtable __vt__19clCSSceneCoinMilage, base clSceneInterface __vt__16clSceneInterface).
  *
  * After a race the scene rains coins, adds up the coins earned this game
  * into the coin mileage, then walks through every item the new mileage
@@ -133,7 +133,7 @@ struct TextManager {
     ~TextManager();
 };
 
-/* 0x20-byte 3D model (ctor fn_8013D800). */
+/* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */
 struct Model {
     virtual ~Model();
     virtual void Draw();
@@ -141,7 +141,7 @@ struct Model {
     Model(const void *res, int flag);
 };
 
-/* 0x64-byte item model group (ctor fn_8021ABFC). */
+/* 0x64-byte item model group (ctor __ct__16clCSOrgKartModelFiiUcUc). */
 struct ItemModel {
     virtual ~ItemModel();
     char pad04[0x60];

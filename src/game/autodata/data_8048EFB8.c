@@ -6,7 +6,7 @@
 #include "game/autodata.h"
 
 extern void dtor_80145DB0();
-extern void dtor_80147584();
+extern void __dt__17clCSPartsYNWindowFv();
 extern void fn_80038E28();
 extern void fn_8013EB44();
 extern void fn_8013EB48();

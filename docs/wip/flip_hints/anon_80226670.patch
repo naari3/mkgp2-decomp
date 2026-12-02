@@ -30,10 +30,10 @@ index 1bcf5b9..cde4e0b 100644
 @@ -4932,7 +4932,8 @@
      "Destroy__16clCSSceneJoinMsgFv": "fn_80226828",
      "__vt__16clCSSceneJoinMsg": "__vt__19clCSSceneNextRaceGP",
-     "__vt__9SceneBase": "lbl_803FE0C8",
+     "__vt__9SceneBase": "__vt__16clSceneInterface",
 -    "__ct__9FlowPanelFv": "fn_801DA06C"
 +    "__ct__9FlowPanelFv": "fn_801DA06C",
-+    "__dt__9SceneBaseFv": "dtor_8007D0D4"
++    "__dt__9SceneBaseFv": "__dt__16clSceneInterfaceFv"
    },
    "src/game/ChallengeGoalCamera_Init.cpp": {
      "__nw__FUl": "Alloc",

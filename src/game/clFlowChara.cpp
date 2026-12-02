@@ -487,7 +487,7 @@ extern void Object_DtorWithGXSync(void *o, int del);
 extern void clRom_PurgeAll(void);
 extern void fn_80120A08(int id);
 extern void fn_801A1678(void);
-extern void dtor_801BA14C(void *self, int del);
+extern void __dt__13clFlowProcessFv(void *self, int del);
 
 
 

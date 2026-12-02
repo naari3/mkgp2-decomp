@@ -4,7 +4,7 @@
  * `-inline deferred,auto -sym on`: definitions in reverse address order; the
  * template and inline members land in their headers' .text sections.
  * docs/notes/rtti_classes.md, "clEzNamCam2 family".
- * The root cleanup uses dtor_8007D0D4 via the per-TU EH name bridge. */
+ * The root cleanup uses __dt__16clSceneInterfaceFv via the per-TU EH name bridge. */
 #define CLYTASKMANAGER_MEMBERS /* this unit generates them */
 #include "game/NamCamFlow_private.h"
 #include "game/NamCamFlow_layout_private.h"

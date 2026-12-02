@@ -75,7 +75,7 @@ PPCArch 23、OSCache 10、OSContext 10、TRK targimpl 7、HSD mtx 6、OS 5、mtx
 
 ### C. データの所有・プール（文字列・.rodata・.bss）
 関数が `lis/addi` で TU の先頭ラベルを基底にしてオフセットで参照する形は、その TU が該当 .rodata/.data/.bss を「定義」していないと再現しない。分割済み TU の境界と元のファイル境界がずれていると直せない。
-- 例: Sci2Card_Tick / AllocAndOpenSci2（3 TU を 1 つに統合しないと無理）、FinalLapBanner_Init、Card_VerifyChecksum、PcbIdToIpAndModify、ClSound_PlayBgmStream、fn_8018CFC4 / fn_8016AF3C / fn_8016AB58（文字列プール基底が vtable ストアより前に巻き上げられる）、acLibMedia / acLibInit（.bss 共有基底。3 TU の統合が必要）、Gecko `__unexpected`。
+- 例: Sci2Card_Tick / AllocAndOpenSci2（3 TU を 1 つに統合しないと無理）、FinalLapBanner_Init、Card_VerifyChecksum、PcbIdToIpAndModify、ClSound_PlayBgmStream、__ct__9clPCFruitFv / __ct__8clDKRainFv / __ct__11clDKOstrichFv（文字列プール基底が vtable ストアより前に巻き上げられる）、acLibMedia / acLibInit（.bss 共有基底。3 TU の統合が必要）、Gecko `__unexpected`。
 - DrawEffect_KartDustRing_Update: オフセット 0 のアンカーで target は `addi rX,rY,0`、CW 1.3.2 は `mr` を出す（98%）。
 
 ### D. C++ 固有の構造（extab・RTTI・弱シンボル・sinit・STL）

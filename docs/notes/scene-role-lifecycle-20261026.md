@@ -6,7 +6,7 @@ First native structural approach matches text220/EH8/index12 completely. Existin
 
 ## Native lifetime trio: fn_8024D108..8024D244, 316 bytes
 
-All3 match the first structural approach: canonical VObject virtual deletion56B; true new-expression60B with target-observed0x14 allocation and external constructor symbol bridge; actual owner destructor200B using an inline polymorphic base and canonical VHolder<FlowSceneList> member at+8. The member's throw() specification naturally emits the40B SPECIFICATION/ACTIVECATCHBLOCK unexpected island; the owner itself has no throw() specification. Base/owner vptr identities bridge to lbl_803FE0C8/lbl_804EEFA4. Compiler-generated EH sizes8/24/40 and12B indices all100. Empty extab_padding activates existing symbol-rename machinery, not manual EH metadata. Shared FlowScene.h unchanged; no live type query, ASM or manual payload.
+All3 match the first structural approach: canonical VObject virtual deletion56B; true new-expression60B with target-observed0x14 allocation and external constructor symbol bridge; actual owner destructor200B using an inline polymorphic base and canonical VHolder<FlowSceneList> member at+8. The member's throw() specification naturally emits the40B SPECIFICATION/ACTIVECATCHBLOCK unexpected island; the owner itself has no throw() specification. Base/owner vptr identities bridge to __vt__16clSceneInterface/lbl_804EEFA4. Compiler-generated EH sizes8/24/40 and12B indices all100. Empty extab_padding activates existing symbol-rename machinery, not manual EH metadata. Shared FlowScene.h unchanged; no live type query, ASM or manual payload.
 
 ## Render: fn_8024CFE8, 68 bytes
 

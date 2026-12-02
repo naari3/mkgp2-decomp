@@ -14,7 +14,7 @@ index 21c0389..d9a3988 100644
 @@ -368,7 +368,7 @@ extern void fn_80157D18();
  extern unsigned char fn_80169E10(void);
  int fn_80169E20(void);
- extern void fn_80171CD0();
+ extern void __ct__11clLensFlareFPCcP8HSD_JObjff();
 -extern void fn_80293BBC();
 +char *fn_80293BBC(void);
  int isJapanese(void);

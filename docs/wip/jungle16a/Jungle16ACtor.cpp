@@ -160,7 +160,7 @@ extern "C" void fn_8016A854(Jungle16A *self) {
 
 /*
  * 0x8016AABC..0x8016AB58: deleting destructor of a course object (vtable
- * __vt__11clDKOstrich, base vtable lbl_80490FE0).
+ * __vt__11clDKOstrich, base vtable __vt__16clMapEffectParts).
  */
 
 struct CourseObj8016AABC {
@@ -172,7 +172,7 @@ struct CourseObj8016AABC {
 
 extern "C" {
 extern char __vt__11clDKOstrich[];
-extern char lbl_80490FE0[];
+extern char __vt__16clMapEffectParts[];
 extern void Object_DtorWithGXSync(void *, int);
 extern void fn_80123B48(void *, int);
 extern void MemoryManager_Free(void *);
@@ -188,7 +188,7 @@ CourseObj8016AABC *__dt__11clDKOstrichFv(CourseObj8016AABC *self, short flag) {
         MemoryManager_Free(self->buffer);
         DebugPrintf(lbl_8036CF24);
         if (self) {
-            self->vtable = lbl_80490FE0;
+            self->vtable = __vt__16clMapEffectParts;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);

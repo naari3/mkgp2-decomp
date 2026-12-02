@@ -7,11 +7,11 @@
 #include "game/types/hsd_desc.h"
 
 extern void dtor_8013DCBC();
-extern void dtor_8013EB50();
+extern void __dt__17clCSPartsInerfaceFv();
 extern void fn_8013C7BC();
 extern void __dt__13clCSKartModelFv();
 extern void fn_8013D66C();
-extern void fn_8013D778();
+extern void __dt__9clCSModelFv();
 extern void fn_8013DD04();
 extern void __dt__14clCSPartsPedalFv();
 extern void fn_8013DD94();
@@ -267,7 +267,7 @@ extern char data_8048E548_data_806CF648[];
 extern char lbl_806CF650[];
 extern char __RTTI__13clCSKartModel[];
 extern char __RTTI__9clCSModel[];
-extern char lbl_806CF668[];
+extern char __RTTI__17clCSPartsInerface[];
 extern char __RTTI__14clCSPartsPedal[];
 extern char __RTTI__15clCSPartsHandle[];
 extern char __RTTI__19clCSPartsPageChange[];
