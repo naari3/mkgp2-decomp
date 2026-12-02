@@ -93,10 +93,10 @@ void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
 void Sprite_SetAnimTime(Sprite *sprite, float t);
 void Sprite_Destroy(Sprite *sprite, int del);
 void fn_80161F28(Dialog *dlg, int del);
-void fn_801618CC(Dialog *dlg, int a, int b);
-void fn_80161888(Dialog *dlg);
-void fn_80160588(Dialog *dlg, int dir, unsigned char edge);
-void fn_8016039C(Dialog *dlg);
+void ChoicePanel_Choose(Dialog *dlg, int a, int b);
+void ChoicePanel_Close(Dialog *dlg);
+void ChoicePanel_Update(Dialog *dlg, int dir, unsigned char edge);
+void ChoicePanel_Draw(Dialog *dlg);
 }
 
 struct clFlowEntryBT : clFlowProcess {
@@ -153,7 +153,7 @@ void clFlowEntryBT::Draw() {
         fn_801A0004(fade);
     }
     if (dialog != 0) {
-        fn_8016039C(dialog);
+        ChoicePanel_Draw(dialog);
     }
 }
 
@@ -204,8 +204,8 @@ int clFlowEntryBT::Update() {
                     }
                 } else if (sync < lbl_806DACC4) {
                     if (dialog != 0) {
-                        fn_801618CC(dialog, 1, 0);
-                        fn_80161888(dialog);
+                        ChoicePanel_Choose(dialog, 1, 0);
+                        ChoicePanel_Close(dialog);
                     }
                     finished = 1;
                 } else {
@@ -220,13 +220,13 @@ int clFlowEntryBT::Update() {
                     }
                 }
                 if (dialog != 0) {
-                    fn_80160588(dialog, dir, edge);
+                    ChoicePanel_Update(dialog, dir, edge);
                     if (!finished) {
                         if (dialog->Result() == 1) {
-                            fn_80161888(dialog);
+                            ChoicePanel_Close(dialog);
                             finished = 1;
                         } else if (dialog->Result() == 0) {
-                            fn_80161888(dialog);
+                            ChoicePanel_Close(dialog);
                             finished = 1;
                             g_gameMode = 0;
                             SetTimerModeEnabled(0);
@@ -246,7 +246,7 @@ int clFlowEntryBT::Update() {
             if (dialog->phase == 6) {
                 return st;
             }
-            fn_80160588(dialog, 0, 0);
+            ChoicePanel_Update(dialog, 0, 0);
         } else {
             return st;
         }

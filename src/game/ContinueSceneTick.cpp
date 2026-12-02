@@ -6,7 +6,7 @@ void fn_8023CFD4(CoinPrompt *);
 void fn_8023CFC8(CoinPrompt *);
 void fn_8023CDA8(CoinPrompt *);
 void fn_802321D4(ItemMsgWnd *);
-void fn_80160588(CoinPopupDetail *, int, int);
+void ChoicePanel_Update(CoinPopupDetail *, int, int);
 static inline void CounterDraw(CoinCounter *c, const char *base) {
     char buf[0x80];
     int idx;
@@ -63,7 +63,7 @@ void clRsContinueTask::Update() {
     case 7:
         fn_802321D4(ItemMsg_Get());
         fn_8023CFC8(this->prompt.p);
-        fn_80161888(this->detail);
+        ChoicePanel_Close(this->detail);
         this->state = 8;
         fn_8020AAD4(ItemDisplay_GetOrCreate());
         break;
@@ -79,10 +79,10 @@ void clRsContinueTask::Update() {
     this->list.p->Update();
     fn_8023CDA8(this->prompt.p);
     if (this->detail) {
-        if (this->state == 5) fn_80160588(this->detail, 0, 0);
+        if (this->state == 5) ChoicePanel_Update(this->detail, 0, 0);
         else {
             InputState *in = GetInput();
-            fn_80160588(this->detail, in->dir, 0);
+            ChoicePanel_Update(this->detail, in->dir, 0);
         }
     }
     CounterDraw(this->counter, strings);

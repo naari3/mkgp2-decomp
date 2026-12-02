@@ -331,7 +331,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   or around each statement. It matched JumpTimer and TransitionEffect
   (both landed with a null-checking pointer helper, rule
   block-split-null-check) and three more, still without a natural source:
-  CoinWait_TickChoice (clFlowCard, split right before fn_80160588; a second
+  CoinWait_TickChoice (clFlowCard, split right before ChoicePanel_Update; a second
   GetInput(), SINGLETON_INSTANCE on the panel do not do it),
   clMnPopupManager_Update (clMnPopup, split right before `if (st->pending != -1)`;
   st via SINGLETON_INSTANCE, moving st above the TaskFind check, a
@@ -1011,14 +1011,14 @@ Tried without result this round:
     declaration order.
   - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
     clCSPartsGetTitle::Finish (inline, generated first through the vtable)
-    and the CoinPopupDetail functions (fn_8016039C..fn_80161914, its
+    and the CoinPopupDetail functions (ChoicePanel_Draw..fn_80161914, its
     destructor fn_80161F28) in one file, the two ResultBuf destructors in a
     second; the CoinPopupDetail functions would have to be generated out of
     line after their first user (PGT::Draw / Update) although they are
     called directly. Tried (12-02): the CoinPopupDetail functions and
     Finish `inline` in one included file, the ResultBuf destructors inline
     in a second, -sym on: the whole extab order comes out except that
-    fn_8016039C (into clCSPartsGetTitle::Draw) and ~CoinPopupDetail (into
+    ChoicePanel_Draw (into clCSPartsGetTitle::Draw) and ~CoinPopupDetail (into
     ~clCSPartsGetTitle) get inlined, even when defined after their users.
     `#pragma inline_max_size(N)` keeps both out of line for N up to ~350
     but then RSDetail_SetPos (and below 300 RSDetail_Layout) is called out
@@ -1126,10 +1126,10 @@ Tried without result this round:
   - resultscene_nm1 (12-02), nearly: the target is the .cpp (clCSPartsGetTitle,
     clCSSceneGetTitle, has_title_changed) plus two headers whose functions
     are inline and flushed after their users. Moving lines 6..446 into two
-    headers (ResultBuf1/2 dtors inline; Finish, fn_8016039C..fn_80161914,
+    headers (ResultBuf1/2 dtors inline; Finish, ChoicePanel_Draw..fn_80161914,
     the CoinPopupDetail ctor and dtor inline, wrapped in push/dont_inline
     on/pop) and -sym on gives the target extab and .text for everything
-    except fn_8016039C and ~CoinPopupDetail: our compiler inlines them into
+    except ChoicePanel_Draw and ~CoinPopupDetail: our compiler inlines them into
     clCSPartsGetTitle::Draw and ~clCSPartsGetTitle (the target calls them,
     and generates them right after those callers). dont_inline around the
     callers does not stop deferred inlining; `#pragma inline_max_size(N)`

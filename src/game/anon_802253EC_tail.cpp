@@ -13,7 +13,7 @@ void NetJoinPopup::Draw() {
         fn_801A0004(spr);
     }
     if (popup) {
-        fn_8016039C(popup);
+        ChoicePanel_Draw(popup);
     }
 }
 
@@ -62,7 +62,7 @@ void NetJoinPopup::Update() {
     }
     timer++;
     if (popup) {
-        fn_80160588(popup, in->dir, pressed);
+        ChoicePanel_Update(popup, in->dir, pressed);
     }
     if (spr) {
         Sprite_AdvanceAnim(spr, lbl_806DB3B8);

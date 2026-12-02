@@ -68,12 +68,12 @@ void clMnCardRenew::Select() {
 }
 
 void clMnCardRenew::SelectNo() {
-    fn_801618CC(this->choice,0,0); this->fader.p->Step();
+    ChoicePanel_Choose(this->choice,0,0); this->fader.p->Step();
     if(this->fader.p->Done()) { this->cursor=0; fn_801FE348(); this->state=this->resumeState; }
 }
 
 void clMnCardRenew::SelectYes() {
-    fn_801618CC(this->choice,1,0); this->fader.p->Step();
+    ChoicePanel_Choose(this->choice,1,0); this->fader.p->Step();
     if(this->fader.p->Done()) { this->cursor=1; fn_801FE348(); this->state=this->resumeState; }
 }
 
@@ -90,7 +90,7 @@ void clMnCardRenew::Eject() {
         if(card_eject_state_machine()) {
             switch(fn_801FDCA8(Sci2Card_GetPrintErrorCode())) {
             case 0: this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98); this->subState=2; fn_801D919C(this->text); break;
-            case 6: case 7: fn_801D919C(this->text); fn_80161888(this->choice); this->state=-1; break;
+            case 6: case 7: fn_801D919C(this->text); ChoicePanel_Close(this->choice); this->state=-1; break;
             }
         } break;
     case 2: this->fader.p->Step(); if(in->held==1 || this->fader.p->Done()) this->subState=3; break;
@@ -111,7 +111,7 @@ void clMnCardRenew::Create() {
         if(CardSave_Tick()) {
             switch(fn_801FDA78(Sci2Card_GetPrintErrorCode())) {
             case 0: { this->subState=6; this->fader.p->Set(0,lbl_806D1A98,(short)lbl_806D1A98); CreditMgr_TryConfirmPlay(this->slot); break; }
-            case 6: case 7: fn_801D919C(this->text); if(this->choice) fn_80161888(this->choice); this->state=-1; break;
+            case 6: case 7: fn_801D919C(this->text); if(this->choice) ChoicePanel_Close(this->choice); this->state=-1; break;
             }
         } else if(card_rw_get_substate()==2 && this->mode==1) {
             if((unsigned char)(this->text->state==0)==1) clFlowKart_SetupTextLayout(this->text,3);
@@ -199,7 +199,7 @@ void clMnCardRenew::Update() {
     case 10: DebugPrintf(strings+0x594,strings+0x564); Create(); break;
     case 11:
         DebugPrintf(strings+0x5a4,strings+0x564);
-        if(this->choice) fn_80161888(this->choice); this->state=12; break;
+        if(this->choice) ChoicePanel_Close(this->choice); this->state=12; break;
     case 12: {
         unsigned char done=0;
         if(this->list.p->entries.count<=0) done=1;
@@ -213,15 +213,15 @@ void clMnCardRenew::Update() {
     this->list.p->Update(); fn_8024E094(this->prompt);
     if(this->text) { fn_801D9B70(this->text,(oldState!=10 ? (unsigned char)pressed : 0) != 0); }
     if(this->choice) {
-        if(this->state==5) fn_80160588(this->choice,in->dir,pressed);
-        else fn_80160588(this->choice,0,0);
+        if(this->state==5) ChoicePanel_Update(this->choice,in->dir,pressed);
+        else ChoicePanel_Update(this->choice,0,0);
     }
     fn_8023CDA8(this->mark);
 }
 
 void clMnCardRenew::Draw() {
     this->list.p->Draw();
-    if(this->choice) fn_8016039C(this->choice);
+    if(this->choice) ChoicePanel_Draw(this->choice);
     if(this->text) fn_801D9A2C(this->text);
     fn_8024E05C(this->prompt);
     fn_8023CD54(this->mark);

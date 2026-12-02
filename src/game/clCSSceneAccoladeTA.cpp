@@ -123,14 +123,14 @@ CoinContinue::CoinContinue()
 void CoinContinue::Select() {
     int dir = GetInput()->dir;
     InputState *in = GetInput();
-    fn_80160588(detail.p, dir, in->held == 1);
+    ChoicePanel_Update(detail.p, dir, in->held == 1);
     timer -= 0.016666668f;
     if (timer < 0.0f) {
         timer = 0.0f;
     }
     if (timer <= 0.0f) {
-        fn_801618CC(detail.p, 1, 0);
-        fn_80161888(detail.p);
+        ChoicePanel_Choose(detail.p, 1, 0);
+        ChoicePanel_Close(detail.p);
         state = 2;
     }
     if (detail.p->Choice() == 1) {
@@ -170,7 +170,7 @@ void CoinContinue::Update() {
     }
     fn_80232284(ItemMsg_Get(), timer);
     if (state != 1) {
-        fn_80160588(detail.p, 0, 0);
+        ChoicePanel_Update(detail.p, 0, 0);
     }
     fn_8023CDA8(prompt.p);
     for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
@@ -182,7 +182,7 @@ void CoinContinue::Draw() {
         (*it)->Render();
     }
     fn_8023CD54(prompt.p);
-    fn_8016039C(detail.p);
+    ChoicePanel_Draw(detail.p);
 }
 CoinContinue::~CoinContinue() {
     SetInput(0);

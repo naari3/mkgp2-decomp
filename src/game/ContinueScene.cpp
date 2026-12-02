@@ -35,8 +35,8 @@ inline void CoinCounter::Show() {
 }
 
 void clRsContinueTask::Confirm() {
-    fn_801618CC(detail, 1, 0);
-    fn_80161888(detail);
+    ChoicePanel_Choose(detail, 1, 0);
+    ChoicePanel_Close(detail);
     fader.p->Step();
     if (fader.p->Done()) {
         cursor = 1;
@@ -46,7 +46,7 @@ void clRsContinueTask::Confirm() {
 }
 
 void clRsContinueTask::Cancel() {
-    fn_801618CC(detail, 0, 0);
+    ChoicePanel_Choose(detail, 0, 0);
     fader.p->Step();
     if (fader.p->Done()) {
         cursor = 0;
@@ -101,7 +101,7 @@ void clRsContinueTask::Select() {
                         retries++;
                         timer = lbl_806D1AB8 + 1;
                     }
-                    fn_801618CC(detail, 0, 0);
+                    ChoicePanel_Choose(detail, 0, 0);
                 }
             }
         } else {
@@ -122,7 +122,7 @@ void clRsContinueTask::Select() {
             state = 4;
         } else {
             state = 7;
-            fn_80161888(detail);
+            ChoicePanel_Close(detail);
         }
         {
             RankLog *log = GetRankLog();
@@ -135,7 +135,7 @@ void clRsContinueTask::Select() {
     return;
 
 confirmed:
-    fn_80161888(detail);
+    ChoicePanel_Close(detail);
     lbl_806D17F0 = 1;
     {
         RoundResult *res = fn_8024F588();

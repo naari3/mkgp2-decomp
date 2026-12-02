@@ -547,8 +547,8 @@ extern "C" {
 extern void MemoryManager_TimedFree(void *p);
 extern void fn_8011FAFC(void *p, int n);
 extern void fn_801A0004(void *p);
-extern void fn_80160588(void *self, int n, bool confirm);
-extern void fn_80161720(CoinPopupDetail *self);
+extern void ChoicePanel_Update(void *self, int n, bool confirm);
+extern void ChoicePanel_StartConfirm(CoinPopupDetail *self);
 extern char ResultPart_vtable_80490A58[];
 extern const float lbl_806D86A4;
 extern const float lbl_806D86D8;
@@ -593,9 +593,9 @@ typedef struct {
     int next;
 } Obj80161888;
 
-int fn_801618CC(Obj80161888 *o, int v, bool unused);
+int ChoicePanel_Choose(Obj80161888 *o, int v, bool unused);
 
-void fn_80161888(Obj80161888 *o);
+void ChoicePanel_Close(Obj80161888 *o);
 
 clSceneInterface *fn_80160238(void) ;
 
@@ -621,7 +621,7 @@ extern void fn_8019FF8C(void *obj, int id, float *out);
 extern void fn_801F93EC(void *t, float x, float y);
 extern void *fn_801F8E58(void);
 extern void fn_801F8A34(void *a, void *b, int c);
-extern void fn_8016039C(CoinPopupDetail *p);
+extern void ChoicePanel_Draw(CoinPopupDetail *p);
 extern void fn_801678FC(int mode, float r, float g, float b, float a);
 
 
@@ -639,7 +639,7 @@ extern const float lbl_806D87E4;
 extern const float lbl_806D87E8;
 extern const float lbl_806D87EC;
 
-void fn_8016039C(CoinPopupDetail *o) ;
+void ChoicePanel_Draw(CoinPopupDetail *o) ;
 
 typedef struct {
     int a;
@@ -660,22 +660,22 @@ extern int isJapanese(void);
 extern void **fn_80146000(void *v, int i);
 extern unsigned char fn_801A024C(void *s);
 extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
-extern void fn_80161128(CoinPopupDetail *o);
+extern void ChoicePanel_RefreshLayout(CoinPopupDetail *o);
 
 static inline PopupInfo *PopupInfo_Get(int k) {
     return &resultscene_nm1_data_806CF908[isJapanese()][k];
 }
 
-void fn_80161444(CoinPopupDetail *o) ;
+void ChoicePanel_TickHide(CoinPopupDetail *o) ;
 
-void fn_80161720(CoinPopupDetail *o) ;
+void ChoicePanel_StartConfirm(CoinPopupDetail *o) ;
 
 extern void fn_801FE348(void);
 extern void fn_801A0500(void *s);
 extern void TexMgr_SetTexture(void *tm, const char *fmt, ...);
 extern const char lbl_806D884C[4];
 
-void fn_801615A4(CoinPopupDetail *o) ;
+void ChoicePanel_TickConfirm(CoinPopupDetail *o) ;
 
 typedef struct {
     char pad[0xc];
@@ -692,7 +692,7 @@ typedef struct {
 
 extern void Sprite_SetAnimParam(void *spr, short from, short to);
 extern unsigned char lbl_80598A60[0x2a];
-extern void fn_80160A90(CoinPopupDetail *o);
+extern void ChoicePanel_PlaceTexts(CoinPopupDetail *o);
 
 static inline void PopupSprite_SetPos(PopupSprite *s, float x, float y) {
     s->x = x;
@@ -711,7 +711,7 @@ static inline void PopupText_SetCol(PopupText *t, unsigned int c) {
 #define POPUP_SPR(o, i) ((PopupSprite *)*fn_80146000(&(o)->sprites, (i)))
 #define POPUP_TXT(o, i) ((PopupText *)*fn_80146000(&(o)->bufs, (i)))
 
-void fn_80161128(CoinPopupDetail *o) ;
+void ChoicePanel_RefreshLayout(CoinPopupDetail *o) ;
 
 }
 
@@ -864,7 +864,7 @@ extern const float lbl_806D87F4;
 extern void fn_801F93D0(void *t, float sx, float sy);
 extern void fn_801F93C8(void *t, float angle);
 
-void fn_80160A90(CoinPopupDetail *o) ;
+void ChoicePanel_PlaceTexts(CoinPopupDetail *o) ;
 }
 
 
@@ -883,7 +883,7 @@ static inline PopupInputState *PopupInput_Peek() {
     return SINGLETON_INSTANCE(g_pInputState);
 }
 
-void fn_80160E04(CoinPopupDetail *o) ;
+void ChoicePanel_UpdateCredits(CoinPopupDetail *o) ;
 }
 
 
@@ -905,7 +905,7 @@ static inline int Popup_CountIdle(CoinPopupDetail *o) {
     return cnt;
 }
 
-void fn_80160588(void *self, int step, bool confirm) ;
+void ChoicePanel_Update(void *self, int step, bool confirm) ;
 }
 
 
@@ -1035,9 +1035,9 @@ static inline void RSSub_DeletePrompt(clCSPartsGetTitle *s) {
     }
 }
 
-void fn_80161888(Obj80161888 *o) ;
+void ChoicePanel_Close(Obj80161888 *o) ;
 
-int fn_801618CC(Obj80161888 *o, int v, bool unused) ;
+int ChoicePanel_Choose(Obj80161888 *o, int v, bool unused) ;
 }
 
 extern "C" {

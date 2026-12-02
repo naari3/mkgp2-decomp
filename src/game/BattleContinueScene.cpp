@@ -119,11 +119,11 @@ void fn_8023CFD4(CoinPrompt *p);
 void fn_8023CFC8(CoinPrompt *p);
 void fn_80232284(ItemMsgWnd *wnd, float t);
 void fn_802321D4(ItemMsgWnd *wnd);
-void fn_801618CC(CoinPopupDetail *p, int a, int b);
-void fn_80161888(CoinPopupDetail *p);
+void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
+void ChoicePanel_Close(CoinPopupDetail *p);
 void fn_80161F28(CoinPopupDetail *p, int flag);
-void fn_8016039C(CoinPopupDetail *p);
-void fn_80160588(CoinPopupDetail *p, int dir, int b);
+void ChoicePanel_Draw(CoinPopupDetail *p);
+void ChoicePanel_Update(CoinPopupDetail *p, int dir, int b);
 void **fn_80146000(void *list, int index);
 void fn_8020A7CC(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
@@ -321,8 +321,8 @@ void clRsContinueTaskBT::Select() {
                 lbl_806D11A8 = 1;
             }
             if (coins == CreditMgr_GetCoinsPerCredit(-1) - 1) {
-                fn_80160588(detail, 0, 0);
-                fn_801618CC(detail, 0, 0);
+                ChoicePanel_Update(detail, 0, 0);
+                ChoicePanel_Choose(detail, 0, 0);
                 CreditMgr_TryConfirmPlay(1);
                 goto confirmed_;
             }
@@ -351,7 +351,7 @@ void clRsContinueTaskBT::Select() {
                 fn_8024E1DC(counter);
                 state = 6;
                 if (!active) {
-                    fn_801618CC(detail, 0, 0);
+                    ChoicePanel_Choose(detail, 0, 0);
                 }
             }
         } else {
@@ -373,9 +373,9 @@ void clRsContinueTaskBT::Select() {
         lbl_806D17F0 = 0;
         SetLocalPcbRole(0);
         SetSyncTarget(0x34);
-        fn_801618CC(detail, 1, 0);
-        fn_80160588(detail, 0, 0);
-        fn_80161888(detail);
+        ChoicePanel_Choose(detail, 1, 0);
+        ChoicePanel_Update(detail, 0, 0);
+        ChoicePanel_Close(detail);
         state = 9;
         {
             RankLog *log = GetRankLog();
@@ -389,7 +389,7 @@ void clRsContinueTaskBT::Select() {
 
 confirmed_:
     cursor = 0;
-    fn_801618CC(detail, 0, 1);
+    ChoicePanel_Choose(detail, 0, 1);
     DebugPrintf("Continue  - RsContinueTaskBT.cpp\n");
     {
         Panel *p = panel.p;
@@ -406,7 +406,7 @@ confirmed_:
 
 #pragma auto_inline off
 void clRsContinueTaskBT::Cancel() {
-    fn_801618CC(detail, 0, 0);
+    ChoicePanel_Choose(detail, 0, 0);
     fader.p->Step();
     if (fader.p->Done()) {
         cursor = 0;
@@ -418,8 +418,8 @@ void clRsContinueTaskBT::Cancel() {
 
 #pragma auto_inline off
 void clRsContinueTaskBT::Confirm() {
-    fn_801618CC(detail, 1, 0);
-    fn_80161888(detail);
+    ChoicePanel_Choose(detail, 1, 0);
+    ChoicePanel_Close(detail);
     SetLocalPcbRole(0);
     fader.p->Step();
     if (fader.p->Done()) {
@@ -506,7 +506,7 @@ void clRsContinueTaskBT::Update() {
         }
         break;
     case 9:
-        fn_80161888(detail);
+        ChoicePanel_Close(detail);
         fn_8023CFC8(prompt.p);
         fn_802321D4(ItemMsg_Get());
         fn_8020AAD4(ItemDisplay_GetOrCreate());
@@ -528,9 +528,9 @@ void clRsContinueTaskBT::Update() {
     fn_8023CDA8(prompt.p);
     if (detail) {
         if (state == 6) {
-            fn_80160588(detail, 0, 0);
+            ChoicePanel_Update(detail, 0, 0);
         } else {
-            fn_80160588(detail, in->dir, 0);
+            ChoicePanel_Update(detail, in->dir, 0);
         }
     }
     fn_8024E094(counter);
@@ -543,7 +543,7 @@ void clRsContinueTaskBT::Draw() {
     list.p->Draw();
     fn_8023CD54(prompt.p);
     if (detail) {
-        fn_8016039C(detail);
+        ChoicePanel_Draw(detail);
     }
     if (counter) {
         fn_8024E05C(counter);

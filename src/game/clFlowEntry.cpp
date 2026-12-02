@@ -43,9 +43,9 @@ void RumbleUpdate(); void card_cleaning_state_machine(); int CountPeersWithRole(
 float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 void Sprite_SetAnimTime(void *, float); void Sprite_AdvanceAnim(void *, float);
 void *GetInputManager(); EntryPad *InputMgr_GetPlayer(void *, int);
-void fn_80161F28(EntryCard *, int); void fn_801618CC(EntryCard *, int, int);
-void fn_80161888(EntryCard *); void SetRumbleMode(int, int, int);
-void fn_80160588(EntryCard *, int, int); int fn_801BA1A4(clFlowEntry *);
+void fn_80161F28(EntryCard *, int); void ChoicePanel_Choose(EntryCard *, int, int);
+void ChoicePanel_Close(EntryCard *); void SetRumbleMode(int, int, int);
+void ChoicePanel_Update(EntryCard *, int, int); int fn_801BA1A4(clFlowEntry *);
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
@@ -56,7 +56,7 @@ unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
 void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
 void card_send_cleaning_cmd_init(); void fn_801699D8(int,int); void fn_80169C44();
 void Sprite_Destroy(void *, int);
-void fn_801A0004(void *); void fn_8016039C(void *);
+void fn_801A0004(void *); void ChoicePanel_Draw(void *);
 }
 extern "C" void Sprite_SetAnimParam(void *, int, int);
 static inline InputState *input_state() { return SINGLETON_INSTANCE(g_pInputState); }
@@ -138,8 +138,8 @@ int clFlowEntry::Update() {
                     this->cardMode = 0;
                 }
             } else if (this->timeLeft < lbl_806D9978) {
-                fn_801618CC(this->card, 1, 0);
-                fn_80161888(this->card);
+                ChoicePanel_Choose(this->card, 1, 0);
+                ChoicePanel_Close(this->card);
                 this->cardDone = 1;
             } else {
                 InputState *input = GetInput();
@@ -149,7 +149,7 @@ int clFlowEntry::Update() {
                     if (held) SetRumbleMode(0, 1, 1);
                 }
             }
-            if (this->card) fn_80160588(this->card, dir, held);
+            if (this->card) ChoicePanel_Update(this->card, dir, held);
         } else if (!this->done && this->timeLeft > lbl_806D997C) {
             if (pad->IsPressed(0x400)) {
                 SetRumbleMode(1, 1, 1);
@@ -163,7 +163,7 @@ int clFlowEntry::Update() {
     } else {
         if (this->card) {
             if (this->card->stage == 6) return this->next;
-            else fn_80160588(this->card, 0, 0);
+            else ChoicePanel_Update(this->card, 0, 0);
         } else return this->next;
     }
     if (this->done) {
@@ -180,5 +180,5 @@ int clFlowEntry::Update() {
 void clFlowEntry::Draw() {
     if (sprite) fn_801A0004(sprite);
     if (timeLeft < 6.0f && fade) fn_801A0004(fade);
-    if (card) fn_8016039C(card);
+    if (card) ChoicePanel_Draw(card);
 }

@@ -76,7 +76,7 @@ CoinPopupDetail::CoinPopupDetail(int initialMode, int enabled, int index)
         TexMgr_SetTexture(*fn_80146000(&bufs, 3), info->textD);
     }
     for (it = bufs.data; it != bufs.data + bufs.b; ++it) fn_801F8E90(*it);
-    fn_80160E04(this);
+    ChoicePanel_UpdateCredits(this);
     PopupSprite_SetPos((PopupSprite *)h5c.s, lbl_806D87D4, lbl_806D8850);
     PopupSprite_SetPos((PopupSprite *)h60.s, lbl_806D87D4, lbl_806D8850);
     ((ResultPopupSprite *)h60.s)->angle = mode == 0 ? lbl_806D87C8 : lbl_806D8838;
@@ -84,29 +84,29 @@ CoinPopupDetail::CoinPopupDetail(int initialMode, int enabled, int index)
     fn_8019FF6C(h64.s, 1);
     PopupSprite_SetPos((PopupSprite *)h68.s, lbl_806D87FC, lbl_806D8800);
     fn_8019FF6C(h68.s, 1);
-    fn_80161128(this);
+    ChoicePanel_RefreshLayout(this);
 }
 
 extern "C" {
-int fn_801618CC(Obj80161888 *o, int v, bool unused) {
+int ChoicePanel_Choose(Obj80161888 *o, int v, bool unused) {
     if (o->ready == 0) return 0;
     o->next = v;
     o->cur = -1;
-    fn_80160588(o, 0, unused);
+    ChoicePanel_Update(o, 0, unused);
     return 1;
 }
 }
 
 extern "C" {
-void fn_80161888(Obj80161888 *o) {
+void ChoicePanel_Close(Obj80161888 *o) {
     o->active = 1;
-    fn_801618CC(o, o->next, 1);
-    fn_80161720((CoinPopupDetail *)o);
+    ChoicePanel_Choose(o, o->next, 1);
+    ChoicePanel_StartConfirm((CoinPopupDetail *)o);
 }
 }
 
 extern "C" {
-void fn_80161720(CoinPopupDetail *o) {
+void ChoicePanel_StartConfirm(CoinPopupDetail *o) {
     int anim;
     if (o->mode == 0) {
         anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxA)->a].animC;
@@ -120,13 +120,13 @@ void fn_80161720(CoinPopupDetail *o) {
         anim = resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim14;
     }
     Sprite_SetupAnim(*fn_80146000(&o->sprites, 1), anim, 1, 0);
-    fn_80161128(o);
+    ChoicePanel_RefreshLayout(o);
     o->state = 3;
 }
 }
 
 extern "C" {
-void fn_801615A4(CoinPopupDetail *o) {
+void ChoicePanel_TickConfirm(CoinPopupDetail *o) {
     if (o->active) {
         fn_801FE348();
         if (o->mode == 0) {
@@ -139,14 +139,14 @@ void fn_801615A4(CoinPopupDetail *o) {
             TexMgr_SetTexture(*fn_80146000(&o->bufs, 1), lbl_806D884C);
         }
         fn_801A0500(o->h60.s);
-        fn_80161128(o);
+        ChoicePanel_RefreshLayout(o);
         o->state = 4;
     }
 }
 }
 
 extern "C" {
-void fn_80161444(CoinPopupDetail *o) {
+void ChoicePanel_TickHide(CoinPopupDetail *o) {
     int cnt = 0;
     void **it;
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
@@ -158,7 +158,7 @@ void fn_80161444(CoinPopupDetail *o) {
         } else {
             Sprite_SetupAnim(*fn_80146000(&o->sprites, 1), resultscene_nm1_rodata_80368D80[PopupInfo_Get(o->idxB)->b].anim8, 1, 0);
         }
-        fn_80161128(o);
+        ChoicePanel_RefreshLayout(o);
         o->x40 = 0x80;
         o->x44 = 0;
         o->state = 5;
@@ -169,7 +169,7 @@ void fn_80161444(CoinPopupDetail *o) {
 }
 
 extern "C" {
-void fn_80161128(CoinPopupDetail *o) {
+void ChoicePanel_RefreshLayout(CoinPopupDetail *o) {
     PopupSprite_SetPos(POPUP_SPR(o, 0), o->ax, o->ay);
     PopupSprite_SetPos(POPUP_SPR(o, 1), o->bx, o->by);
     Sprite_SetAnimParam(*fn_80146000(&o->sprites, 0), 0x23e7, 0x1ecd);
@@ -203,12 +203,12 @@ void fn_80161128(CoinPopupDetail *o) {
         PopupText_SetCol(POPUP_TXT(o, 2), 0xFFFFFFFF);
         PopupText_SetCol(POPUP_TXT(o, 3), 0xFFFFFFFF);
     }
-    fn_80160A90(o);
+    ChoicePanel_PlaceTexts(o);
 }
 }
 
 extern "C" {
-void fn_80160E04(CoinPopupDetail *o) {
+void ChoicePanel_UpdateCredits(CoinPopupDetail *o) {
     if (o->state < 2 && o->creditOn == 1) {
         bool unavailable;
         int credits = CreditMgr_GetCreditCount(o->creditMgr);
@@ -256,14 +256,14 @@ void fn_80160E04(CoinPopupDetail *o) {
                 input->x1c = 0;
             }
             o->changed = 1;
-            fn_80161128(o);
+            ChoicePanel_RefreshLayout(o);
         }
     }
 }
 }
 
 extern "C" {
-void fn_80160A90(CoinPopupDetail *o) {
+void ChoicePanel_PlaceTexts(CoinPopupDetail *o) {
     float offset = lbl_806D87C8;
     float scale = lbl_806D87DC;
     float pos[12];
@@ -311,7 +311,7 @@ void fn_80160A90(CoinPopupDetail *o) {
 }
 
 extern "C" {
-void fn_80160588(void *self, int step, bool confirm) {
+void ChoicePanel_Update(void *self, int step, bool confirm) {
     CoinPopupDetail *o = (CoinPopupDetail *)self;
     if (o->state == 0) {
         if (o->x44 <= 10) {
@@ -348,11 +348,11 @@ void fn_80160588(void *self, int step, bool confirm) {
             if (old != o->mode) fn_801FE390();
         }
     } else if (o->state == 2) {
-        fn_80161720(o);
+        ChoicePanel_StartConfirm(o);
     } else if (o->state == 3) {
-        fn_801615A4(o);
+        ChoicePanel_TickConfirm(o);
     } else if (o->state == 4) {
-        fn_80161444(o);
+        ChoicePanel_TickHide(o);
     } else if (o->state == 5) {
         if (o->x44 <= 15) {
             o->x40 = (int)(lbl_806D8834 * (lbl_806D87DC - (float)o->x44 / lbl_806D87F0));
@@ -372,7 +372,7 @@ void fn_80160588(void *self, int step, bool confirm) {
         fn_8019FF6C(*fn_80146000(&o->sprites, 0), 1);
         fn_8019FF6C(*fn_80146000(&o->sprites, 1), 1);
         ((PopupCursorSprite *)o->h60.s)->y = o->mode == 0 ? lbl_806D87C8 : lbl_806D8838;
-        fn_80161128(o);
+        ChoicePanel_RefreshLayout(o);
         o->pad14 = o->mode;
     }
     void **it;
@@ -383,13 +383,13 @@ void fn_80160588(void *self, int step, bool confirm) {
     Sprite_AdvanceAnim(o->h60.s, lbl_806D8830);
     Sprite_AdvanceAnim(o->h64.s, lbl_806D8830);
     Sprite_AdvanceAnim(o->h68.s, lbl_806D8830);
-    fn_80160E04(o);
-    fn_80160A90(o);
+    ChoicePanel_UpdateCredits(o);
+    ChoicePanel_PlaceTexts(o);
 }
 }
 
 extern "C" {
-void fn_8016039C(CoinPopupDetail *o) {
+void ChoicePanel_Draw(CoinPopupDetail *o) {
     void **it;
     void *mgr;
     if (o->on) {
@@ -668,8 +668,8 @@ void clCSPartsGetTitle::Update() {
         s->scale -= lbl_806D8824;
         if (s->scale <= lbl_806D87C8) {
             s->scale = lbl_806D8828;
-            fn_801618CC((Obj80161888 *)s->detail, 1, 0);
-            fn_80161888((Obj80161888 *)s->detail);
+            ChoicePanel_Choose((Obj80161888 *)s->detail, 1, 0);
+            ChoicePanel_Close((Obj80161888 *)s->detail);
         }
         if (RSDetail_Mode(s->detail) != 2 || s->scale <= lbl_806D87C8) {
             s->titleChanged = RSDetail_Accept(s->detail);
@@ -703,8 +703,8 @@ void clCSPartsGetTitle::Update() {
     }
     if (s->prompt) fn_8023CDA8(s->prompt);
     if (s->detail) {
-        if (s->state == 6) fn_80160588(s->detail, in->x14, RSInput_Pressed(in));
-        else fn_80160588(s->detail, 0, 0);
+        if (s->state == 6) ChoicePanel_Update(s->detail, in->x14, RSInput_Pressed(in));
+        else ChoicePanel_Update(s->detail, 0, 0);
     }
     SpriteHandle_RecomputeCull(s->sprite);
     RumbleUpdate();
@@ -727,6 +727,6 @@ void clCSPartsGetTitle::Draw() {
         mgr = fn_801F8E58();
         for (j = 0; j < 2; j++) fn_801F8A34(mgr, texts[j], 6);
     }
-    if (detail) fn_8016039C(detail);
+    if (detail) ChoicePanel_Draw(detail);
     fn_801678FC(7, 0.0f, 0.0f, 0.0f, alpha);
 }
