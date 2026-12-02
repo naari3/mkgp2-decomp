@@ -594,7 +594,9 @@ typedef struct KartMovementSpeedView {
     float boostBlendB;               /* 0x2ec */
     char pad_0x2f0[0x8];
     float mueScale2f8;               /* 0x2f8 */
-    char pad_0x2fc[0x14];
+    char pad_0x2fc[0x4];
+    float blend300;                  /* 0x300: set when item 0x19 hits */
+    char pad_0x304[0xc];
     float rumbleX310;                /* 0x310 */
     float rumbleY314;                /* 0x314 */
     float rumbleZ318;                /* 0x318 */
@@ -715,6 +717,8 @@ typedef struct ItemEffectTable {
 typedef struct ItemBusFlagsView {
     char pad_0x0[0x10];
     unsigned long long flags;          /* 0x10 */
+    char pad_0x18[0x10];
+    float timer28;                     /* 0x28 (ItemEffectBus.timer28) */
 } ItemBusFlagsView;
 
 typedef struct KartDriverBusView {
@@ -5173,7 +5177,7 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
         break;
     case 0x19:
         self->blend = lbl_806D2704;
-        *(float *)((char *)self->owner->movement + 0x300) = lbl_806D2708;
+        self->owner->movement->blend300 = lbl_806D2708;
         break;
     case 0x141:
         HIE_CancelC(self->owner);
@@ -6156,7 +6160,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
     }
     {
         typedef struct { int a, b; } TrapPair;
-        *(float *)((char *)self->owner->ownerDriver->itemBus + 0x28) = scale;
+        self->owner->ownerDriver->itemBus->timer28 = scale;
         *(TrapPair *)&self->activeId = *(const TrapPair *)&ItemEffect_Trap_rodata_802ED7BC[idx].valC;
     }
 }
