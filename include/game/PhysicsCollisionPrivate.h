@@ -35,11 +35,21 @@ struct PhysicsCollisionCar {
     virtual void OnKartHit(void *);
 };
 
-#define PH_F(p, o) (*(float *)((char *)(p) + (o)))
-#define PH_I(p, o) (*(int *)((char *)(p) + (o)))
-#define PH_B(p, o) (*(unsigned char *)((char *)(p) + (o)))
-#define PH_P(p, o) (*(void **)((char *)(p) + (o)))
-#define PH_V(p, o) (*(PhysicsCollisionVec *)((char *)(p) + (o)))
+/* The other kart's collision body, as a kart collision record names it. */
+struct PhysicsCollisionBody {
+    char pad00[0x2C];
+    int kartIndex;              /* 0x2C: index into Read_U32 (the kart controllers) */
+    char pad30[0x1C];
+    PhysicsPlainVec center;     /* 0x4C */
+};
+/* The record PhysicsState_SetCollidedObject stores (clEnemyRunInterface 0x124). */
+struct PhysicsCollisionHit {
+    unsigned char hit;          /* 0x00 */
+    char pad01[3];
+    PhysicsCollisionBody *other; /* 0x04 */
+    float penetration;          /* 0x08 */
+    PhysicsPlainVec direction;  /* 0x0C */
+};
 
 extern "C" {
 extern char lbl_803BD920[];

@@ -14,6 +14,7 @@
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
 #include "game/types/ItemEffectBusView.h"
+#include "game/types/KartDriver.h"
 #include "game/PhysicsCollisionPrivate.h"
 #include "game/PhysicsGroundPrivate.h"
 #include "game/KartPhysicsCollisionForcePrivate.h"
@@ -1520,19 +1521,19 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     self->collidedKart = 0;
     char *strings = lbl_803BD920;
     unsigned char hit = 0;
-    void *collision = self->collidedObject;
+    PhysicsCollisionHit *collision = (PhysicsCollisionHit *)self->collidedObject;
     PhysicsCollisionVec direction;
     float centerX, centerY, centerZ;
     float penetration = 0.0f;
-    if (collision && PH_B(collision, 0)) {
+    if (collision && collision->hit) {
         hit = 1;
-        self->collidedKart = KartController_GetRenderObj(Read_U32[PH_I(PH_P(collision, 4), 0x2C)]);
-        void *other = PH_P(collision, 4);
-        direction.set(PH_F(collision, 0xC), PH_F(collision, 0x10), PH_F(collision, 0x14));
-        centerX = PH_F(other, 0x4C);
-        centerY = PH_F(other, 0x50);
-        centerZ = PH_F(other, 0x54);
-        penetration = PH_F(collision, 8);
+        self->collidedKart = KartController_GetRenderObj(Read_U32[collision->other->kartIndex]);
+        PhysicsCollisionBody *other = collision->other;
+        direction.set(collision->direction.x, collision->direction.y, collision->direction.z);
+        centerX = other->center.x;
+        centerY = other->center.y;
+        centerZ = other->center.z;
+        penetration = collision->penetration;
     }
     if (!hit && g_objCollChecker) {
         for (int slot = 0; slot < 4; ++slot) {
@@ -1564,7 +1565,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                     Vec3_Subtract(&previous, &otherPosition, &delta);
                     Vec3_Normalize(&delta, &delta);
                     direction.set(delta.x, delta.y, delta.z);
-                    penetration = PH_F(strings, 0x3FC) * self->scale + PH_F(strings, 0x3FC) - Vec3_Distance(&otherPosition, &previous);
+                    penetration = *(float *)(strings + 0x3FC) * self->scale + *(float *)(strings + 0x3FC) - Vec3_Distance(&otherPosition, &previous);
                     car->OnKartHit(KartController_GetRenderObj(Read_U32[self->kartId]));
                     break;
                 }
@@ -1573,7 +1574,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     }
     if (!hit) return 0;
     void *render = (void *)self->ownerId;
-    ItemEffectBusView *effects = (ItemEffectBusView *)PH_P(render, 0x304);
+    ItemEffectBusView *effects = (ItemEffectBusView *)((KartDriver *)render)->itemBus;
     void *reaction = (void *)self->driverId;
     unsigned long long flags = effects->flags;
     /* fakematch (branch layout): switching on the byte preserves the mask
@@ -1585,7 +1586,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     default:
         return 1;
     }
-    ItemEffectBusView *otherEffects = (ItemEffectBusView *)PH_P(self->collidedKart, 0x304);
+    ItemEffectBusView *otherEffects = (ItemEffectBusView *)((KartDriver *)self->collidedKart)->itemBus;
     if ((otherEffects->flags & 0x80ULL) != 0 || (flags & 0x80ULL) != 0) return 0;
     PhysicsCollisionVec movement;
     fn_80057960(reaction, self->previous.x, self->previous.y, self->previous.z, centerX, centerY, centerZ, 1.0f);
@@ -1598,7 +1599,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
         self->collision.z += direction.z;
     }
     {
-        ApplyHitMovement(movement, PH_V(self, 0x4C), PH_V(self, 0x58), 1.0f);
+        ApplyHitMovement(movement, self->position, self->previous, 1.0f);
         if (penetration >= 3.0f) {
             float yaw = RelativeHitYaw((float)atan2(self->previous.x - centerX, self->previous.z - centerZ), self->matrixYaw);
             if (yaw > 180.0f && yaw < 360.0f) KartReaction_Front(render);
