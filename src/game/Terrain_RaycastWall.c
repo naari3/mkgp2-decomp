@@ -31,35 +31,23 @@ struct TerrainStepper {
     TerrainStepper(float x, float y, float z)
     {
         index = 0;
-        samples[0].x = x;
-        samples[0].y = y;
-        samples[0].z = z;
-        samples[0].walls = 0;
-        samples[0].triangle = 0;
-        samples[1].x = x;
-        samples[1].y = y;
-        samples[1].z = z;
-        samples[1].walls = 0;
-        samples[1].triangle = 0;
+        for (int i = 0; i < 2; i++) {
+            samples[i].x = x;
+            samples[i].y = y;
+            samples[i].z = z;
+            samples[i].walls = 0;
+            samples[i].triangle = 0;
+        }
         samples[index].onTriangle = Terrain_FindTriangleAtPosition(this, x, y, z);
-    }
-
-    /* fakematch (register allocation): MWCC holds all three field addresses
-     * across the initial triangle query. The stride includes two pointers.
-     * natural: samples[index].x = x, and likewise for y and z. */
-    static inline float &CoordinateAt(float &first, int index)
-    {
-        size_t address = reinterpret_cast<size_t>(&first);
-        return *reinterpret_cast<float *>(address + index * sizeof(TerrainSample));
     }
 
     void Advance(float x, float y, float z)
     {
         index++;
         index &= 1;
-        CoordinateAt(samples[0].x, index) = x;
-        CoordinateAt(samples[0].y, index) = y;
-        CoordinateAt(samples[0].z, index) = z;
+        samples[index].x = x;
+        samples[index].y = y;
+        samples[index].z = z;
         samples[index].onTriangle = Terrain_FindTriangleAtPosition(this, x, y, z);
     }
 

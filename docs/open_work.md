@@ -1241,6 +1241,19 @@ Tried without result this round:
   still one 8-byte block), a user `operator=`, a `long long` copy (loads
   both words first), a union with a 64-bit member. Still needed: a natural
   construct that leaves two opaque 4-byte copies inside 8-byte objects.
+  Terrain_RaycastWall `CoordinateAt` (LANDED, marker removed): the three
+  field bases held in saved registers before the first triangle query come
+  from the constructor, which is a loop over the two samples
+  (`for (i = 0; i < 2; i++) { samples[i].x = x; ... }`); unrolled, its
+  address expressions are shared with `samples[index].x = x` in Advance
+  (rule `unrolled-init-loop-shares-field-bases`). Worth checking wherever
+  a marker says an address is "held across a call".
+  fn_80105CC4 `kind++; kind--`: only the order of `extsb r29` (kind) and
+  `clrlwi r28` (sub) in the loop preheader differs without it. A
+  `signed char` parameter is wrong (the target subtracts 3 from the raw
+  register and re-extends at each later test). No locals, either
+  declaration order, split declaration and assignment, `sub` declared in
+  the loop or in the `if`, `sub = kind - 3`: 6 to 44 lines.
   fn_801D4DC0 / Card_VerifyChecksum 16-byte checksum groups: a plain
   `for (i = 0; i < 0x45; i++) sum += *raw++;` (also indexed, while, do,
   counting down, count in a local, in an inline parameter, as sizeof) is
