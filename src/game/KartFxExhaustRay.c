@@ -316,7 +316,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
     Vec off;
     KartTrailPayload *payload;
 
-    payload = (KartTrailPayload *)(self->child + 0xCC);
+    payload = (KartTrailPayload *)&self->children[0]->target;
 
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
 
