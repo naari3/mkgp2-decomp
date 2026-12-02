@@ -4,7 +4,7 @@ extern void SetCardVolumeFlagByte(unsigned char flag);
 
 typedef struct CardFlags {
     char pad[0x19B];
-    unsigned char unk19B;
+    unsigned char pendingItem;
     char pad19C[3];
     unsigned char volumeFlag;
 } CardFlags;
@@ -21,8 +21,8 @@ void fn_801D647C(CardFlags *self, unsigned char a, unsigned char b, unsigned cha
     }
     if (a == 1 || b == 1 || c == 1) {
         SoundMgr_Play(1);
-        if (self->unk19B == 0) {
-            self->unk19B = 0x72;
+        if (self->pendingItem == 0) {
+            self->pendingItem = 0x72;
         }
     }
     self->volumeFlag = 1;

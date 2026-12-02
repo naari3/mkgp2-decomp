@@ -23,14 +23,14 @@ typedef struct ItemBoxStep {
     unsigned char pad00[4];
     DebrisSet *debris; /* 0x04 */
     unsigned char pad08[0x14 - 0x08];
-    float field14;
+    float rotation;
     unsigned char pad18[4];
     float field1C;
     unsigned char pad20[4];
     int state;
-    float field28;
+    float phase;
     float timer;
-    float field30;
+    float scale;
 } ItemBoxStep;
 
 extern const float lbl_806D29A8;
@@ -52,10 +52,10 @@ int fn_8005E794(ItemBoxStep *box) {
         box->timer = 1.0f;
         return 3;
     }
-    box->field14 = lbl_806D29A8;
-    box->field28 = lbl_806D29A8;
+    box->rotation = lbl_806D29A8;
+    box->phase = lbl_806D29A8;
     box->timer = lbl_806D29A8;
-    box->field30 = lbl_806D29A8;
+    box->scale = lbl_806D29A8;
     box->state = 0;
     return 0;
 }

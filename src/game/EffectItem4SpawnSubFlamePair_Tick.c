@@ -2,14 +2,14 @@ typedef struct SubFlameEffect {
     unsigned char pad000[0x10];
     int variant;                 /* 0x010 */
     unsigned char pad014[0xDC - 0x14];
-    int fieldDC;                 /* 0x0DC */
+    int child;                 /* 0x0DC */
     unsigned char pad0e0[0x11C - 0xE0];
     int owner;                   /* 0x11C */
 } SubFlameEffect;
 
 typedef struct Item4Work {
     unsigned char pad00[0x10];
-    int field10;                 /* 0x0DC */
+    int child;                 /* 0x0DC */
     SubFlameEffect *children[2]; /* 0x0E0 */
     unsigned char pad1c[0x50 - 0x1C];
     int owner;                   /* 0x11C */
@@ -39,7 +39,7 @@ void EffectItem4SpawnSubFlamePair_Tick(Item4Effect *self)
             work->children[i] = DrawEffect_SpawnDirect(EffectVfx29_30_Item4SubFlame_Tick);
             if (work->children[i] != 0) {
                 work->children[i]->owner = work->owner;
-                work->children[i]->fieldDC = work->field10;
+                work->children[i]->child = work->child;
                 work->children[i]->variant = i;
             }
         }
