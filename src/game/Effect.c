@@ -21,10 +21,11 @@ struct SmokePuff {
     float alpha;                /* 0x02C */
     unsigned char pad030[0x5C];
     SmokeVec pos;               /* 0x08C */
-    unsigned char pad098[0xC];
+    SmokeVec rot;               /* 0x098 */
     SmokeVec vel;               /* 0x0A4 */
     float scale;                /* 0x0B0 */
-    unsigned char pad0B4[0x15];
+    signed char state;          /* 0x0B4 */
+    unsigned char pad0B5[0x14];
     signed char finished;       /* 0x0C9 */
     unsigned char pad0CA[0x2];
     SmokePuffSet set;           /* 0x0CC */
