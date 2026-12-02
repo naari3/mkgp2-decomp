@@ -219,9 +219,9 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     f64 = 0;
     gauge->SetKind(ly);
     box = new StrBox(0x74, -1, 0x1872, -1, 4);
-    fn_8023CEB4(box);
-    fn_8023CD3C(box, 286.0f, 454.0f);
-    fn_8023CCF8(box, 345.0f, 450.0f);
+    SpritePairOwner_Reset(box);
+    SpritePairOwner_SetFrontPos(box, 286.0f, 454.0f);
+    SpritePairOwner_SetFrontHandlePos(box, 345.0f, 450.0f);
     f6C = 0;
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
@@ -233,7 +233,7 @@ clCSResultTA::~clCSResultTA() {
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     if (text != 0) ((VObjC *)text)->vC();
     delete (VObj14 *)gauge;
-    fn_8023CFE0(box, 1);
+    SpritePairOwner_dtor(box, 1);
     if (ghostMsg != 0) delete (VObj14 *)ghostMsg;
     for (i = 0; i < 9; i++) delete (VObj14 *)digits[i];
 }
@@ -253,10 +253,10 @@ void clCSResultTA::Update() {
         clCSResultTA_DrawRank(self, 1.0f);
         if (145.0f == self->timer) {
             StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-            fn_8023CFD4(self->box);
+            SpritePairOwner_FadeIn(self->box);
         }
         if ((self->timer += 1.0f) >= 450.0f || (self->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
-            fn_8023CFC8(self->box);
+            SpritePairOwner_FadeOut(self->box);
             self->timer = 0.0f;
             self->fC = 1;
             self->state = 5;
@@ -368,7 +368,7 @@ void clCSResultTA::Update() {
         }
         break;
     }
-    SceneObj_Update(self->box);
+    SpritePairOwner_Tick(self->box);
     if (self->text != 0) {
         if (Countdown_IsDone((Countdown *)self->text)) {
             ((VObjC *)self->text)->v10();
@@ -381,7 +381,7 @@ void clCSResultTA::Update() {
 }
 
 void clCSResultTA::Draw() {
-    fn_8023CD54(box);
+    SpritePairOwner_Draw(box);
     if (text != 0) {
         if (Countdown_Tick((Countdown *)text)) {
             ((VObjC *)text)->v14();

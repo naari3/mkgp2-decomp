@@ -205,11 +205,11 @@ clRsContinueTask::clRsContinueTask(int id)
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
     clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
-    fn_8023CD3C(prompt.p, lbl_806DC028, lbl_806DC02C);
-    fn_8023CCF8(prompt.p, lbl_806DC014, lbl_806DC010);
-    fn_8023CD24(prompt.p, lbl_806DC030, lbl_806DC010);
-    fn_8023CCCC(prompt.p, lbl_806DC00C, lbl_806DC010);
-    fn_8023CEB4(prompt.p);
+    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DC028, lbl_806DC02C);
+    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DC014, lbl_806DC010);
+    SpritePairOwner_SetBackPos(prompt.p, lbl_806DC030, lbl_806DC010);
+    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DC00C, lbl_806DC010);
+    SpritePairOwner_Reset(prompt.p);
 }
 
 void CoinCounter::Update() {

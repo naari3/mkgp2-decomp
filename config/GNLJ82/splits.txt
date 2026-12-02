@@ -9243,7 +9243,7 @@ game/SpritePairOwnerTick.cpp:
 	extabindex  start:0x8002ADB8 end:0x8002ADD0
 	.text       start:0x8023CDA8 end:0x8023CFC8
 
-game/fn_8023CFC8.c:
+game/SpritePairOwnerFade.c:
 	.text       start:0x8023CFC8 end:0x8023CFE0
 
 game/SpritePairOwnerLife.cpp:

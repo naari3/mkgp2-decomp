@@ -15,10 +15,10 @@ void ChoicePanel_Choose(void *, int, int); void ChoicePanel_Close(void *);
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void FlowPanel_Close(void *); int MsgPopup_GetCurrent();
-void fn_8023CFC8(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
+void SpritePairOwner_FadeOut(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
 void *TextRenderer_GetInstance(); void TextRenderer_Draw(void *, void *, int);
 void ChoicePanel_Update(void *, int, int); void CoinCounter_Draw(void *);
-void fn_801D9B70(void *, unsigned char); void SceneObj_Update(CoinPrompt *);
+void FlowPanel_Update(void *, unsigned char); void SpritePairOwner_Tick(CoinPrompt *);
 }
 static inline void SetPanelTextPosition(TextManager *tm, float x, float y) {
     tm->scaleX = x;
@@ -47,7 +47,7 @@ static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
 }
 static inline void UpdateKart(void *kart) {
     InputState *input = SINGLETON_INSTANCE(g_pInputState);
-    fn_801D9B70(kart, input->dir != 0);
+    FlowPanel_Update(kart, input->dir != 0);
 }
 
 extern "C" {
@@ -61,7 +61,7 @@ void CoinCounter_Show(void *); void ChoicePanel_Choose(void *, int, int);
 void ChoicePanel_Close(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
 void *ItemDisplay_GetOrCreate(); void fn_8020AAD4(void *);
-void fn_8023CFC8(void *); void card_save_trigger(int);
+void SpritePairOwner_FadeOut(void *); void card_save_trigger(int);
 void FlowPanel_Close(void *); unsigned char PlayerData_HasExtraItem(void *);
 void clFlowKart_SetupTextLayout(void *, int);
 }
@@ -105,13 +105,13 @@ clMnCardT01::clMnCardT01(int arg)
     CreditMgr_SetActiveSlot(2);
     CreditHud_SetActiveSlot(2);
     counter = new CoinCounter(2);
-    fn_8023CEB4(prompt.p);
-    fn_8023CD3C(prompt.p, lbl_806DA814, lbl_806DA818);
-    fn_8023CCF8(prompt.p, lbl_806DA7EC, lbl_806DA7E8);
-    fn_8023CD24(prompt.p, lbl_806DA810, lbl_806DA7E8);
-    fn_8023CCCC(prompt.p, lbl_806DA7E4, lbl_806DA7E8);
-    SceneObj_Update(prompt.p);
-    fn_8023CFD4(prompt.p);
+    SpritePairOwner_Reset(prompt.p);
+    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DA814, lbl_806DA818);
+    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DA7EC, lbl_806DA7E8);
+    SpritePairOwner_SetBackPos(prompt.p, lbl_806DA810, lbl_806DA7E8);
+    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DA7E4, lbl_806DA7E8);
+    SpritePairOwner_Tick(prompt.p);
+    SpritePairOwner_FadeIn(prompt.p);
     *((unsigned char *)window.p + 0x20) = 1;
 }
 
@@ -191,7 +191,7 @@ void clMnCardT01::Select() {
 purchase:
     fn_8020AAD4(ItemDisplay_GetOrCreate());
     clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
-    fn_8023CFC8(self->prompt.p); ChoicePanel_Close(self->detail); UiSE_Decide2();
+    SpritePairOwner_FadeOut(self->prompt.p); ChoicePanel_Close(self->detail); UiSE_Decide2();
     self->state = 6; self->subState = 1;
     card_save_trigger(0);
     if (*(int *)self->window.p) FlowPanel_Close(self->window.p);
@@ -272,7 +272,7 @@ void clMnCardT01::Update() {
         if (*((unsigned char *)self->counter + 8) == 1) self->state = 2;
         break;
     case 7:
-        fn_8023CFC8(self->prompt.p); clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
+        SpritePairOwner_FadeOut(self->prompt.p); clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
         if (self->detail->state == 6) self->state = 8;
         break;
     case 8: self->finishState = 1; self->state = -1; break;
@@ -288,15 +288,15 @@ void clMnCardT01::Update() {
     }
     CoinCounter_Draw(self->counter);
     UpdateKart(self->window.p);
-    SceneObj_Update(self->prompt.p);
+    SpritePairOwner_Tick(self->prompt.p);
 }
 
-extern "C" { void ChoicePanel_Draw(void *); void CoinCounter_Update(void *); void FlowPanel_Draw(void *); void fn_8023CD54(void *); }
+extern "C" { void ChoicePanel_Draw(void *); void CoinCounter_Update(void *); void FlowPanel_Draw(void *); void SpritePairOwner_Draw(void *); }
 void clMnCardT01::Draw() {
     if (detail) ChoicePanel_Draw(detail);
     if (counter) CoinCounter_Update(counter);
     FlowPanel_Draw(window.p);
-    fn_8023CD54(prompt.p);
+    SpritePairOwner_Draw(prompt.p);
 }
 
 extern "C" {

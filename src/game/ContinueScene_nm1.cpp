@@ -5,7 +5,7 @@ void CoinCounter::Draw() {
     char buf[0x80];
     int idx;
     int credits = CreditMgr_GetCreditCount(slot);
-    fn_801D9B70(window, GetInput()->held == 1);
+    FlowPanel_Update(window, GetInput()->held == 1);
     if (done != 1) {
         idx = lbl_80598A60.coin ? 1 : 0;
         if (isJapanese() == 0) {

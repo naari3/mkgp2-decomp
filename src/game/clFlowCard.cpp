@@ -247,7 +247,7 @@ void FlowPanel_SetLayer(MsgWindow *w, int a);
 void clFlowKart_SetupTextLayout(MsgWindow *w, int kind);
 void FlowPanel_Close(MsgWindow *w);
 void FlowPanel_Draw(MsgWindow *w);
-void fn_801D9B70(MsgWindow *w, bool held);
+void FlowPanel_Update(MsgWindow *w, bool held);
 void CoinCounter_Update(CreditView *v);
 void CoinCounter_Draw(CreditView *v);
 void CoinCounter_Show(CreditView *v);
@@ -2369,7 +2369,7 @@ extern "C" void CardRead_Update(CardRead *self) {
     if (self->skip == 0 && self->state != 1) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    fn_801D9B70(self->msg.p, GetInput()->held == 1);
+    FlowPanel_Update(self->msg.p, GetInput()->held == 1);
     FlowTimer_Set(self->timeLeft);
 }
 
@@ -2564,7 +2564,7 @@ extern "C" void CoinWait_Update(CoinWait *self) {
     if (self->state != 1) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    fn_801D9B70(self->msg.p, 0);
+    FlowPanel_Update(self->msg.p, 0);
     CoinCounter_Draw(self->credit.p);
 }
 
@@ -3226,7 +3226,7 @@ extern "C" void CardBuy_Update(CardBuy *self) {
         lbl_806D184C = -1;
         return;
     }
-    fn_801D9B70(self->msg.p, GetInput()->held == 1);
+    FlowPanel_Update(self->msg.p, GetInput()->held == 1);
     if (self->skip == 0) {
         if (self->state != 1) {
             ChoicePanel_Update(self->panel.p, 0, 0);
@@ -3501,7 +3501,7 @@ extern "C" void CardEntry_Update(CardEntry *self) {
     if (self->state != 1) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    fn_801D9B70(self->msg.p, GetInput()->held == 1);
+    FlowPanel_Update(self->msg.p, GetInput()->held == 1);
     CoinCounter_Draw(self->credit.p);
     if (self->withItems == 0) {
         FlowTimer_Set(self->timeLeft);

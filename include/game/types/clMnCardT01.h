@@ -42,15 +42,15 @@ void fn_80161F28(CardChoicePanel *p, int flag);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
 
-void fn_8023CFE0(CoinPrompt *p, int flag);
+void SpritePairOwner_dtor(CoinPrompt *p, int flag);
 void FlowPanel_Destroy(CoinWindow *p, int flag);
-void fn_8023CEB4(CoinPrompt *p);
-void fn_8023CD3C(CoinPrompt *p, float a, float b);
-void fn_8023CCF8(CoinPrompt *p, float a, float b);
-void fn_8023CD24(CoinPrompt *p, float a, float b);
-void fn_8023CCCC(CoinPrompt *p, float a, float b);
-void SceneObj_Update(CoinPrompt *p);
-void fn_8023CFD4(CoinPrompt *p);
+void SpritePairOwner_Reset(CoinPrompt *p);
+void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_Tick(CoinPrompt *p);
+void SpritePairOwner_FadeIn(CoinPrompt *p);
 }
 
 struct CoinWindowHolder {

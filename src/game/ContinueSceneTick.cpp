@@ -2,16 +2,16 @@
 struct ContinueMode { int pad[2]; int mode; };
 extern "C" {
 ContinueMode *PcbLink_GetInstance();
-void fn_8023CFD4(CoinPrompt *);
-void fn_8023CFC8(CoinPrompt *);
-void SceneObj_Update(CoinPrompt *);
+void SpritePairOwner_FadeIn(CoinPrompt *);
+void SpritePairOwner_FadeOut(CoinPrompt *);
+void SpritePairOwner_Tick(CoinPrompt *);
 void fn_802321D4(ItemMsgWnd *);
 void ChoicePanel_Update(CoinPopupDetail *, int, int);
 static inline void CounterDraw(CoinCounter *c, const char *base) {
     char buf[0x80];
     int idx;
     int credits = CreditMgr_GetCreditCount(c->slot);
-    fn_801D9B70(c->window, GetInput()->held == 1);
+    FlowPanel_Update(c->window, GetInput()->held == 1);
     if (c->done != 1) {
         idx = lbl_80598A60.coin ? 1 : 0;
         if (isJapanese() == 0) {
@@ -51,7 +51,7 @@ void clRsContinueTask::Update() {
             this->coins = coins;
             this->noCredit = IsNoCredit();
             this->state = 2;
-            fn_8023CFD4(this->prompt.p);
+            SpritePairOwner_FadeIn(this->prompt.p);
         }
         break;
     case 2: Select(); break;
@@ -62,7 +62,7 @@ void clRsContinueTask::Update() {
         break;
     case 7:
         fn_802321D4(ItemMsg_Get());
-        fn_8023CFC8(this->prompt.p);
+        SpritePairOwner_FadeOut(this->prompt.p);
         ChoicePanel_Close(this->detail);
         this->state = 8;
         fn_8020AAD4(ItemDisplay_GetOrCreate());
@@ -77,7 +77,7 @@ void clRsContinueTask::Update() {
         break;
     }
     this->list.p->Update();
-    SceneObj_Update(this->prompt.p);
+    SpritePairOwner_Tick(this->prompt.p);
     if (this->detail) {
         if (this->state == 5) ChoicePanel_Update(this->detail, 0, 0);
         else {

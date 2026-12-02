@@ -147,7 +147,7 @@ void clCSSceneNextRaceBT::Update() {
         }
         TexMgr_SetPos(text->tm(), scroll, lbl_806DB374);
         waiter->Update();
-        fn_801D9B70(panel, 0);
+        FlowPanel_Update(panel, 0);
         box->Cull();
         prompt->Update();
         list->Update();

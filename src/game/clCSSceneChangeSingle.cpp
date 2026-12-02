@@ -21,7 +21,7 @@ struct FlowPanel {
 
 extern "C" {
 void FlowPanel_Draw(FlowPanel *self);
-void fn_801D9B70(FlowPanel *self, int pressed);
+void FlowPanel_Update(FlowPanel *self, int pressed);
 void FlowPanel_Destroy(FlowPanel *self, short flag);
 void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
 void SetLocalPcbRole(int role);
@@ -112,7 +112,7 @@ void clCSSceneChangeSingle::Update() {
         break;
     }
     if (panel) {
-        fn_801D9B70(panel, pressed);
+        FlowPanel_Update(panel, pressed);
     }
 }
 

@@ -57,8 +57,8 @@ void Sprite_SetAnimParam(AnimSprite *,short,short);
 float TaRecord_GetTime_Current(int);
 int Time_GetClockDigit(int,float);
 void fn_801A0550(AnimSprite *);
-void fn_8023CD3C(C8Prompt *,float,float);
-void fn_8023CCF8(C8Prompt *,float,float);
+void SpritePairOwner_SetFrontPos(C8Prompt *,float,float);
+void SpritePairOwner_SetFrontHandlePos(C8Prompt *,float,float);
 float Course_GetRecordCursorX(int,int);
 void InitRumbleController(int);
 }

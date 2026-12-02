@@ -38,12 +38,12 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     TexMgr_SetTexture((TextManager *)text, GetTextureByIdAndLang(0x74, -1));
     TexMgr_SetPos(text->tm(), scroll, lbl_806DB374);
     prompt = new SceneObj(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
-    fn_8023CD3C(prompt, lbl_806DB38C, lbl_806DB390);
-    fn_8023CCF8(prompt, lbl_806DB394, lbl_806DB398);
-    fn_8023CD24(prompt, lbl_806DB39C, lbl_806DB390);
-    fn_8023CCCC(prompt, lbl_806DB3A0, lbl_806DB398);
-    fn_8023CEB4(prompt);
-    fn_8023CFD4(prompt);
+    SpritePairOwner_SetFrontPos(prompt, lbl_806DB38C, lbl_806DB390);
+    SpritePairOwner_SetFrontHandlePos(prompt, lbl_806DB394, lbl_806DB398);
+    SpritePairOwner_SetBackPos(prompt, lbl_806DB39C, lbl_806DB390);
+    SpritePairOwner_SetBackHandlePos(prompt, lbl_806DB3A0, lbl_806DB398);
+    SpritePairOwner_Reset(prompt);
+    SpritePairOwner_FadeIn(prompt);
     TexMgr_SetAlign(text->tm(), 2);
     TexMgr_ApplyAlign(text->tm());
     scrollMin = -text->width;

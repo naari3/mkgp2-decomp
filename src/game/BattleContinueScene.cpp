@@ -107,16 +107,16 @@ int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 int CreditMgr_GetCoinsPerCredit(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
-void fn_8023CFE0(CoinPrompt *p, int flag);
-void fn_8023CEB4(CoinPrompt *p);
-void fn_8023CD3C(CoinPrompt *p, float a, float b);
-void fn_8023CCF8(CoinPrompt *p, float a, float b);
-void fn_8023CD24(CoinPrompt *p, float a, float b);
-void fn_8023CCCC(CoinPrompt *p, float a, float b);
-void fn_8023CD54(CoinPrompt *p);
-void SceneObj_Update(CoinPrompt *p);
-void fn_8023CFD4(CoinPrompt *p);
-void fn_8023CFC8(CoinPrompt *p);
+void SpritePairOwner_dtor(CoinPrompt *p, int flag);
+void SpritePairOwner_Reset(CoinPrompt *p);
+void SpritePairOwner_SetFrontPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetFrontHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
+void SpritePairOwner_Draw(CoinPrompt *p);
+void SpritePairOwner_Tick(CoinPrompt *p);
+void SpritePairOwner_FadeIn(CoinPrompt *p);
+void SpritePairOwner_FadeOut(CoinPrompt *p);
 void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void fn_802321D4(ItemMsgWnd *wnd);
 void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
@@ -258,11 +258,11 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     CreditMgr_SetActiveSlot(1);
     waiter = new SyncWaiter;
     counter = new CoinCounter(1);
-    fn_8023CD3C(prompt.p, lbl_806DC078, lbl_806DC07C);
-    fn_8023CCF8(prompt.p, lbl_806DC054, lbl_806DC050);
-    fn_8023CD24(prompt.p, lbl_806DC080, lbl_806DC050);
-    fn_8023CCCC(prompt.p, lbl_806DC04C, lbl_806DC050);
-    fn_8023CEB4(prompt.p);
+    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DC078, lbl_806DC07C);
+    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DC054, lbl_806DC050);
+    SpritePairOwner_SetBackPos(prompt.p, lbl_806DC080, lbl_806DC050);
+    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DC04C, lbl_806DC050);
+    SpritePairOwner_Reset(prompt.p);
 }
 
 clRsContinueTaskBT::~clRsContinueTaskBT() {
@@ -444,7 +444,7 @@ void clRsContinueTaskBT::Update() {
             coins = CreditMgr_GetCoinCount(0, -1);
             noCredit = IsNoCredit();
             state = 2;
-            fn_8023CFD4(prompt.p);
+            SpritePairOwner_FadeIn(prompt.p);
         }
         break;
     case 2:
@@ -507,7 +507,7 @@ void clRsContinueTaskBT::Update() {
         break;
     case 9:
         ChoicePanel_Close(detail);
-        fn_8023CFC8(prompt.p);
+        SpritePairOwner_FadeOut(prompt.p);
         fn_802321D4(ItemMsg_Get());
         fn_8020AAD4(ItemDisplay_GetOrCreate());
         state = 10;
@@ -525,7 +525,7 @@ void clRsContinueTaskBT::Update() {
     }
     waiter->Update();
     list.p->Update();
-    SceneObj_Update(prompt.p);
+    SpritePairOwner_Tick(prompt.p);
     if (detail) {
         if (state == 6) {
             ChoicePanel_Update(detail, 0, 0);
@@ -541,7 +541,7 @@ void clRsContinueTaskBT::Update() {
 void clRsContinueTaskBT::Draw() {
     waiter->Draw();
     list.p->Draw();
-    fn_8023CD54(prompt.p);
+    SpritePairOwner_Draw(prompt.p);
     if (detail) {
         ChoicePanel_Draw(detail);
     }

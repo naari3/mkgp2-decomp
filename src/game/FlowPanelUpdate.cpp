@@ -32,7 +32,7 @@ static inline void ClosePanel(FlowPanel *self) {
         fn_801FE1D0();
     }
 }
-extern "C" void fn_801D9B70(FlowPanel *self, unsigned char pressed) {
+extern "C" void FlowPanel_Update(FlowPanel *self, unsigned char pressed) {
     switch (self->state) {
     case 0: self->timer = 0; break;
     case 1:

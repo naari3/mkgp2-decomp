@@ -107,10 +107,10 @@ void *TextRenderer_GetInstance(void);
 void fn_8020AC34(void *);
 int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
-void fn_8023CD3C(FlowChild *, float, float);
-void fn_8023CCF8(FlowChild *, float, float);
-void fn_8023CD54(FlowChild *);
-void SceneObj_Update(FlowChild *);
+void SpritePairOwner_SetFrontPos(FlowChild *, float, float);
+void SpritePairOwner_SetFrontHandlePos(FlowChild *, float, float);
+void SpritePairOwner_Draw(FlowChild *);
+void SpritePairOwner_Tick(FlowChild *);
 unsigned int OSGetTick();
 void Rand_SetSeedDebug(unsigned int);
 int Rand15();
@@ -298,8 +298,8 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
         for (i = 0; i < 5; ++i)
             unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
     }
-    fn_8023CD3C(child.payload, lbl_806D9E10, lbl_806D9E14);
-    fn_8023CCF8(child.payload, lbl_806D9E18, lbl_806D9E1C);
+    SpritePairOwner_SetFrontPos(child.payload, lbl_806D9E10, lbl_806D9E14);
+    SpritePairOwner_SetFrontHandlePos(child.payload, lbl_806D9E18, lbl_806D9E1C);
     ResCtrl_Clear(&resource);
     resource.resource = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
@@ -448,7 +448,7 @@ int clFlowRoulette::Update() {
         if (animCursor->groups[0]) Sprite_AdvanceAnim(animCursor->groups[0]->sprite, lbl_806D9DF0);
     }
     SpriteHandle_RecomputeCull(self->sprite[0]);
-    SceneObj_Update(self->child.payload);
+    SpritePairOwner_Tick(self->child.payload);
     if (self->stage <= 1) {
         self->timeLeft -= lbl_806D9DF4;
         if (self->timeLeft < lbl_806D9DB0) self->timeLeft = lbl_806D9DF8;
@@ -474,7 +474,7 @@ void clFlowRoulette::Draw() {
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 4; j++) TextRenderer_Draw(ctx, this->textures[i][j], 5);
     }
-    fn_8023CD54(this->child.payload);
+    SpritePairOwner_Draw(this->child.payload);
     fn_8020AC34(ItemDisplay_GetOrCreate());
 }
 

@@ -95,12 +95,12 @@ CoinContinue::CoinContinue()
     CoinPopupDetail *popup = detail.p;
     popup->SetRect(lbl_806DB100, lbl_806DB104, lbl_806DB108, lbl_806DB104);
     ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AE8);
-    fn_8023CD3C(prompt.p, lbl_806DB110, lbl_806DB090);
-    fn_8023CCF8(prompt.p, lbl_806DB0CC, lbl_806DB098);
-    fn_8023CD24(prompt.p, lbl_806DB114, lbl_806DB098);
-    fn_8023CCCC(prompt.p, lbl_806DB0C8, lbl_806DB098);
-    fn_8023CEB4(prompt.p);
-    fn_8023CFD4(prompt.p);
+    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DB110, lbl_806DB090);
+    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DB0CC, lbl_806DB098);
+    SpritePairOwner_SetBackPos(prompt.p, lbl_806DB114, lbl_806DB098);
+    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DB0C8, lbl_806DB098);
+    SpritePairOwner_Reset(prompt.p);
+    SpritePairOwner_FadeIn(prompt.p);
     FadeObj *o = new FadeText((const unsigned short *)GetTextureByIdAndLang(0x75, -1), lbl_806DB118);
     o->tracks[0].Set(lbl_806DB074, lbl_806DB07C, lbl_806DB0F4);
     ((FadeText *)o)->layer = 5;
@@ -141,7 +141,7 @@ void CoinContinue::Select() {
         state = 2;
     }
     if (state == 2) {
-        fn_8023CFC8(prompt.p);
+        SpritePairOwner_FadeOut(prompt.p);
         timer = -1.0f;
     }
 }
@@ -172,7 +172,7 @@ void CoinContinue::Update() {
     if (state != 1) {
         ChoicePanel_Update(detail.p, 0, 0);
     }
-    SceneObj_Update(prompt.p);
+    SpritePairOwner_Tick(prompt.p);
     for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
         (*it)->Tick();
     }
@@ -181,7 +181,7 @@ void CoinContinue::Draw() {
     for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
         (*it)->Render();
     }
-    fn_8023CD54(prompt.p);
+    SpritePairOwner_Draw(prompt.p);
     ChoicePanel_Draw(detail.p);
 }
 CoinContinue::~CoinContinue() {
@@ -426,13 +426,13 @@ void clCSSceneAccoladeTA::Update() {
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
             state = 2;
-            fn_8023CFD4(prompt.p);
+            SpritePairOwner_FadeIn(prompt.p);
         }
         break;
     case 2:
         DrawResult(lbl_806DB07C);
         if (timer >= lbl_806DB0D4 || pressed) {
-            fn_8023CFC8(prompt.p);
+            SpritePairOwner_FadeOut(prompt.p);
             timer = lbl_806DB074;
             if (showBanner == 1) {
                 state = 4;
@@ -665,7 +665,7 @@ void clCSSceneAccoladeTA::Update() {
     }
     timer += lbl_806DB07C;
     Sprite_AdvanceAnim(course.p, lbl_806DB0E4);
-    SceneObj_Update(prompt.p);
+    SpritePairOwner_Tick(prompt.p);
     RumbleUpdate();
     Blink *b = blink.p;
     if (b->active) {
@@ -702,7 +702,7 @@ void clCSSceneAccoladeTA::Draw() {
             band.SetColor(c2);
             SpriteHandle_DrawOnce(&band, 0);
         }
-        fn_8023CD54(prompt.p);
+        SpritePairOwner_Draw(prompt.p);
         if (banner != 0) {
             banner->Draw();
         }
@@ -765,9 +765,9 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     record->m0C();
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
     showBanner = RoundResult_GetInstance()->flag;
-    fn_8023CEB4(prompt.p);
-    fn_8023CD3C(prompt.p, lbl_806DB08C, lbl_806DB090);
-    fn_8023CCF8(prompt.p, lbl_806DB094, lbl_806DB098);
+    SpritePairOwner_Reset(prompt.p);
+    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DB08C, lbl_806DB090);
+    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DB094, lbl_806DB098);
     entry = 0;
     course.p->layer = 0;
     course.p->SetPos(lbl_806DB09C, lbl_806DB0A0);

@@ -29,7 +29,7 @@ extern int g_ccClass;
 extern const float lbl_806DB3D0;
 extern const float lbl_806DB3D4;
 extern const float lbl_806DB3D8;
-void fn_801D9B70(FlowPanel *self, int pressed);
+void FlowPanel_Update(FlowPanel *self, int pressed);
 void FlowPanel_Destroy(FlowPanel *self, short flag);
 void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
 void RankLog_OnRoundComplete(RankLog *log);
@@ -94,7 +94,7 @@ void clCSSceneNextRaceGP::Update() {
         break;
     }
     time += lbl_806DB3D0;
-    fn_801D9B70(panel, pressed);
+    FlowPanel_Update(panel, pressed);
 }
 
 clCSSceneNextRaceGP::~clCSSceneNextRaceGP() {

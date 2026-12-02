@@ -616,7 +616,7 @@ typedef struct {
 
 void fn_8015E48C(Obj8015E48C *o) ;
 
-extern void fn_8023CD54(void *p);
+extern void SpritePairOwner_Draw(void *p);
 extern void SpriteAnim_Sample(void *obj, int id, float *out);
 extern void TexMgr_SetPos(void *t, float x, float y);
 extern void *TextRenderer_GetInstance(void);
@@ -949,9 +949,9 @@ extern void *SpriteHandle_CreateDefault(ResCtrlR *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
 extern void SpriteHandle_SetPos(void *, float, float);
 extern void SpriteHandle_RecomputeCull(void *);
-extern void fn_8023CD3C(CoinPrompt *, float, float);
-extern void fn_8023CCF8(CoinPrompt *, float, float);
-extern void fn_8023CCA0(CoinPrompt *, int);
+extern void SpritePairOwner_SetFrontPos(CoinPrompt *, float, float);
+extern void SpritePairOwner_SetFrontHandlePos(CoinPrompt *, float, float);
+extern void SpritePairOwner_SetFrontHandleActive(CoinPrompt *, int);
 }
 
 
@@ -961,9 +961,9 @@ extern void SetRumbleMode(int a, int b, int c);
 extern void RumbleUpdate(void);
 extern void SpriteAnimParamBlock_Reload(void *, int);
 extern void SpriteHandle_SetCornerAlpha(void *, int);
-extern void fn_8023CD24(CoinPrompt *, float, float);
-extern void fn_8023CCCC(CoinPrompt *, float, float);
-extern void SceneObj_Update(CoinPrompt *);
+extern void SpritePairOwner_SetBackPos(CoinPrompt *, float, float);
+extern void SpritePairOwner_SetBackHandlePos(CoinPrompt *, float, float);
+extern void SpritePairOwner_Tick(CoinPrompt *);
 extern void FlashFx_Hide(void *);
 extern void *g_flashFx;
 extern const float lbl_806D87F8, lbl_806D8808, lbl_806D8810, lbl_806D8814;

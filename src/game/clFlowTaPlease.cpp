@@ -3,7 +3,7 @@
 #include "game/GpPleaseUpdate_private.h"
 extern "C" {
 void SpriteAnim_Draw(void *);
-void fn_8023CD54(void *);
+void SpritePairOwner_Draw(void *);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
@@ -277,8 +277,8 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new C8Prompt(0x74,-1,0x1872,-1,5)), bo
     Sprite_SetAnimParam(sprite,0x1E1D,0x1E20);
     Sprite_SetAnimParam(sprite,0x17A4,0x17A6);
     fn_801A0550(sprite);
-    fn_8023CD3C(prompt.p,lbl_806D9EC0,lbl_806D9EC4);
-    fn_8023CCF8(prompt.p,lbl_806D9EC8,lbl_806D9ECC);
+    SpritePairOwner_SetFrontPos(prompt.p,lbl_806D9EC0,lbl_806D9EC4);
+    SpritePairOwner_SetFrontHandlePos(prompt.p,lbl_806D9EC8,lbl_806D9ECC);
     if(g_reverseRoundFlag==1) {
         box.p->sprite->layer=5;
         float x=Course_GetRecordCursorX(g_cupId,g_longRoundFlag);
@@ -315,7 +315,7 @@ extern "C" {
 void RumbleUpdate();
 void SpriteAnim_Sample(void *, int, float *);
 void Sprite_AdvanceAnim(void *, float);
-void SceneObj_Update(void *);
+void SpritePairOwner_Tick(void *);
 void SetRumbleOutput(int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 void SetTimerModeEnabled(int);
@@ -363,7 +363,7 @@ int clFlowTaPlease::Update() {
     SpriteAnim_Sample(self->sprite, *self->params[3], pos);
     TexMgr_SetPos(self->texts[2], pos[0], pos[1]);
     Sprite_AdvanceAnim(self->sprite, lbl_806D9EB0);
-    SceneObj_Update(self->prompt.p);
+    SpritePairOwner_Tick(self->prompt.p);
     C8SpriteBox *badge = self->box.p;
     if (badge->enabled) {
         if (badge->timer <= 8) {
@@ -394,7 +394,7 @@ void clFlowTaPlease::Draw()
     int i;
 
     SpriteAnim_Draw(self->sprite);
-    fn_8023CD54(self->prompt.p);
+    SpritePairOwner_Draw(self->prompt.p);
     if (self->box.p->enabled) {
         SpriteAnim_Draw(self->box.p->sprite);
     }

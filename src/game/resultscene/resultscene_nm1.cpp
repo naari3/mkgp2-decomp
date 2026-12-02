@@ -541,9 +541,9 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     SpriteHandle_SetPos(sprite, lbl_806D87D4, lbl_806D886C);
     SpriteHandle_RecomputeCull(sprite);
     prompt = new CoinPrompt(0x74, -1, 0x1872, -1, 5);
-    fn_8023CD3C(prompt, lbl_806D8874, lbl_806D8800);
-    fn_8023CCF8(prompt, lbl_806D8878, lbl_806D87E8);
-    fn_8023CCA0(prompt, 0);
+    SpritePairOwner_SetFrontPos(prompt, lbl_806D8874, lbl_806D8800);
+    SpritePairOwner_SetFrontHandlePos(prompt, lbl_806D8878, lbl_806D87E8);
+    SpritePairOwner_SetFrontHandleActive(prompt, 0);
 }
 
 clCSPartsGetTitle::~clCSPartsGetTitle() {
@@ -581,7 +581,7 @@ void clCSPartsGetTitle::Update() {
     if (pressed == 1) SetRumbleMode(0, 1, 1);
     switch (s->state) {
     case 0:
-        if (lbl_806D87C8 == s->timer) fn_8023CCA0(s->prompt, 1);
+        if (lbl_806D87C8 == s->timer) SpritePairOwner_SetFrontHandleActive(s->prompt, 1);
         {
             float a = s->timer / lbl_806D87F0;
             ((ResultPopupSprite *)*(void **)s->anims[1])->alpha = a;
@@ -612,10 +612,10 @@ void clCSPartsGetTitle::Update() {
                 SpriteAnimParamBlock_Reload(s->anims[2], 0xc7);
                 SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ad9);
                 s->prompt = new CoinPrompt(0x74, 0x4a, 0x1874, 0x1875, 5);
-                fn_8023CD3C(s->prompt, lbl_806D87FC, lbl_806D8800);
-                fn_8023CCF8(s->prompt, lbl_806D87EC, lbl_806D87E8);
-                fn_8023CD24(s->prompt, lbl_806D8804, lbl_806D87E8);
-                fn_8023CCCC(s->prompt, lbl_806D87E4, lbl_806D87E8);
+                SpritePairOwner_SetFrontPos(s->prompt, lbl_806D87FC, lbl_806D8800);
+                SpritePairOwner_SetFrontHandlePos(s->prompt, lbl_806D87EC, lbl_806D87E8);
+                SpritePairOwner_SetBackPos(s->prompt, lbl_806D8804, lbl_806D87E8);
+                SpritePairOwner_SetBackHandlePos(s->prompt, lbl_806D87E4, lbl_806D87E8);
             } else {
                 s->state = 3;
             }
@@ -701,7 +701,7 @@ void clCSPartsGetTitle::Update() {
     for (i = 0; i < 3; i++) {
         if (s->anims[i]) Sprite_AdvanceAnim(*(void **)s->anims[i], lbl_806D8830);
     }
-    if (s->prompt) SceneObj_Update(s->prompt);
+    if (s->prompt) SpritePairOwner_Tick(s->prompt);
     if (s->detail) {
         if (s->state == 6) ChoicePanel_Update(s->detail, in->dir, RSInput_Pressed(in));
         else ChoicePanel_Update(s->detail, 0, 0);
@@ -717,7 +717,7 @@ void clCSPartsGetTitle::Draw() {
     for (i = 0; i < 3; i++) {
         if (anims[i]) SpriteAnim_Draw(*(void **)anims[i]);
     }
-    if (prompt) fn_8023CD54(prompt);
+    if (prompt) SpritePairOwner_Draw(prompt);
     if (anims[0]) {
         float pos[14];
         void *mgr;

@@ -3,7 +3,7 @@
 extern "C" {
 void FlowPanel_Close(PrintKart *);
 void clFlowKart_SetupTextLayout(PrintKart *, int);
-void fn_801D9B70(PrintKart *, int);
+void FlowPanel_Update(PrintKart *, int);
 unsigned char CardSession_IsFinished();
 unsigned char CardSession_IsRwDone();
 unsigned char CardSession_IsRwStarted();

@@ -114,7 +114,7 @@ void PreloadResource(int);
 extern "C" {
 void FlowPanel_Close(PrintKart *);
 void clFlowKart_SetupTextLayout(PrintKart *, int);
-void fn_801D9B70(PrintKart *, int);
+void FlowPanel_Update(PrintKart *, int);
 unsigned char CardSession_IsFinished();
 unsigned char CardSession_IsRwDone();
 unsigned char CardSession_IsRwStarted();
@@ -196,7 +196,7 @@ void clRsCard::Update() {
         }
         this->list.p->Update();
         if (this->receipt) CardEntry_Draw(this->receipt);
-        fn_801D9B70(this->kart.p, 0);
+        FlowPanel_Update(this->kart.p, 0);
     }
 }
 
@@ -410,5 +410,5 @@ void clRsCardT1::Update() {
         break;
     case -1: DrawError(); break;
     }
-    fn_801D9B70(this->kart.p, 0);
+    FlowPanel_Update(this->kart.p, 0);
 }
