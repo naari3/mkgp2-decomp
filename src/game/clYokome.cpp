@@ -139,7 +139,7 @@ const unsigned int lbl_803C2E04[7] = {
 }
 #pragma force_active reset
 
-extern "C" unsigned int Time_GetDigit(int pos, float time) {
+extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
     unsigned int r = 0;
     unsigned int v;
     int i;
