@@ -28,8 +28,8 @@ void clMnLabelManager_Draw(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void ModelBank_Destroy(void);
 void ModelBank_GetInstance(void);
-void fn_801F9CA8(void);
-void fn_801F9DA4(void);
+void ItemModelSet_Destroy(void);
+void ItemModelSet_GetInstance(void);
 unsigned char PcbSyncTable_MyFlagIsSet(void);
 clSceneInterface *clMnSystem01Battle_Create(void);
 clSceneInterface *clMnSystem01Single_Create(void);
@@ -37,7 +37,7 @@ clSceneInterface *clMnSystem01Single_Create(void);
 
 clMnSystem01::clMnSystem01() : task(0) {
     ModelBank_GetInstance();
-    fn_801F9DA4();
+    ItemModelSet_GetInstance();
     if (g_localPcbRole > 1 || PcbSyncTable_MyFlagIsSet() > 1) {
         mode = 2;
         clMnSetting_GetInstance()->mode = mode;
@@ -53,7 +53,7 @@ clMnSystem01::clMnSystem01() : task(0) {
 }
 
 clMnSystem01::~clMnSystem01() {
-    fn_801F9CA8();
+    ItemModelSet_Destroy();
     ModelBank_Destroy();
 }
 

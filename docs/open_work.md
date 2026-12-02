@@ -1012,7 +1012,7 @@ Tried without result this round:
   - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
     clCSPartsGetTitle::Finish (inline, generated first through the __vt__9clCGameKP)
     and the CoinPopupDetail functions (ChoicePanel_Draw..fn_80161914, its
-    destructor fn_80161F28) in one file, the two ResultBuf destructors in a
+    destructor ChoicePanel_dtor) in one file, the two ResultBuf destructors in a
     second; the CoinPopupDetail functions would have to be generated out of
     line after their first user (PGT::Draw / Update) although they are
     called directly. Tried (12-02): the CoinPopupDetail functions and

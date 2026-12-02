@@ -12,7 +12,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
 clMnCardRenew::~clMnCardRenew() {
     CreditMgr_SetActiveSlot(0); CreditHud_SetActiveSlot(0); CoinCounter_dtor(prompt,1);
     if(text) FlowPanel_Destroy(text,1);
-    if(choice) fn_80161F28(choice,1);
+    if(choice) ChoicePanel_dtor(choice,1);
     if(mark) SpritePairOwner_dtor(mark,1);
 }
 

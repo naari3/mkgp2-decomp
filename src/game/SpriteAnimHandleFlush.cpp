@@ -1,5 +1,5 @@
 #include "game/SpriteAnimHandle_private.h"
-extern "C" void fn_8023F1C8(SpriteAnimHandle *self) {
+extern "C" void SpriteAnimHandle_Flush(SpriteAnimHandle *self) {
     if (self->sprite) {
         SpriteAnimHandle *cursor;
         int i;

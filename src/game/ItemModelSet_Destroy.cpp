@@ -2,7 +2,7 @@
 #pragma force_active on
 extern "C" const char lbl_803BFB30[96] = { 68, 101, 115, 116, 114, 111, 121, 32, 105, 116, 101, 109, 32, 109, 111, 100, 101, 108, 46, 46, 46, 10, 0, 0, 46, 47, 105, 116, 101, 109, 95, 98, 111, 120, 46, 100, 97, 116, 0, 0, 105, 116, 101, 109, 95, 98, 111, 120, 95, 104, 97, 104, 101, 110, 95, 110, 117, 108, 108, 49, 95, 106, 111, 105, 110, 116, 0, 0, 67, 114, 101, 97, 116, 101, 32, 105, 116, 101, 109, 32, 109, 111, 100, 101, 108, 46, 46, 46, 10, 0, 0, 0, 0, 0, 0, 0 };
 #pragma force_active reset
-extern "C" /* Course object set owned by lbl_806D19B0; deleted through its inline dtor. */
+extern "C" /* Item box model set owned by g_itemModelSet; deleted through its inline dtor. */
 struct HSD_Obj;
 #include "game/types/ObjEntry.h"
 extern "C" {
@@ -14,13 +14,13 @@ unsigned char ServiceValue_Get(void);
 void DebugPrintf(const char *fmt, ...);
 }
 
-struct CourseObjSet {
+struct ItemModelSet {
     HSD_Obj *objs[3][30];
     HSD_Obj *extra[3];
-    ~CourseObjSet();
+    ~ItemModelSet();
 };
 
-inline CourseObjSet::~CourseObjSet()
+inline ItemModelSet::~ItemModelSet()
 {
     ObjEntry *e;
     HSD_Obj **o;
@@ -44,15 +44,15 @@ inline CourseObjSet::~CourseObjSet()
 }
 
 extern "C" {
-extern CourseObjSet *lbl_806D19B0;
+extern ItemModelSet *g_itemModelSet;
 }
 
 void operator delete(void *p);
 
-extern "C" void fn_801F9CA8(void)
+extern "C" void ItemModelSet_Destroy(void)
 {
-    if (lbl_806D19B0 != 0) {
-        delete lbl_806D19B0;
-        lbl_806D19B0 = 0;
+    if (g_itemModelSet != 0) {
+        delete g_itemModelSet;
+        g_itemModelSet = 0;
     }
 }

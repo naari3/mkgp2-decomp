@@ -121,7 +121,7 @@ void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void fn_802321D4(ItemMsgWnd *wnd);
 void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
 void ChoicePanel_Close(CoinPopupDetail *p);
-void fn_80161F28(CoinPopupDetail *p, int flag);
+void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
 void ChoicePanel_Draw(CoinPopupDetail *p);
 void ChoicePanel_Update(CoinPopupDetail *p, int dir, int b);
 void **PtrVec_At(void *list, int index);
@@ -269,7 +269,7 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
     SetPcbMode(1);
     CreditMgr_SetActiveSlot(0);
     if (detail) {
-        fn_80161F28(detail, 1);
+        ChoicePanel_dtor(detail, 1);
         detail = 0;
     }
     if (waiter) {

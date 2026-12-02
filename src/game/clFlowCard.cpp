@@ -123,7 +123,7 @@ template <> Own<MsgWindow>::~Own() throw();
 struct ChoicePanel;
 template <> OwnX<ChoicePanel>::~OwnX() throw();
 
-/* 0x8C-byte two-button yes/no panel (ctor fn_80161914, dtor fn_80161F28). */
+/* 0x8C-byte two-button yes/no panel (ctor fn_80161914, dtor ChoicePanel_dtor). */
 struct ChoicePanel {
     int x0;
     std::vector<Sprite *> buttons;
@@ -180,7 +180,7 @@ struct CreditView {
     ~CreditView();
 };
 
-/* 0x5C-byte screen fader (ctor fn_802325FC, dtor fn_80232550). */
+/* 0x5C-byte screen fader (ctor fn_802325FC, dtor clTimerDisp_dtor). */
 struct Fader {
     char pad[0x5C];
     Fader();
@@ -251,7 +251,7 @@ void FlowPanel_Update(MsgWindow *w, bool held);
 void CoinCounter_Update(CreditView *v);
 void CoinCounter_Draw(CreditView *v);
 void CoinCounter_Show(CreditView *v);
-void fn_802321F8(Fader *f);
+void clTimerDisp_Draw(Fader *f);
 void clTimerDisp_SetTime(Fader *f, float b);
 void *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(void *d);
@@ -2985,7 +2985,7 @@ void NameEntry::Draw() {
         SpriteHandle_DrawOnce(&rc, 7);
     }
     DrawKeyGroups(board);
-    fn_802321F8(GetFader());
+    clTimerDisp_Draw(GetFader());
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Render();
     }
@@ -3543,7 +3543,7 @@ extern "C" void CardEntry_Draw(CardEntry *self) {
             (*it)->Render();
         }
         if (self->withItems == 1) {
-            fn_802321F8(GetFader());
+            clTimerDisp_Draw(GetFader());
             ItemDisplay_Draw(ItemDisplay_GetOrCreate());
         }
     }

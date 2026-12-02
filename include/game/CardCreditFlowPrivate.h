@@ -39,7 +39,7 @@ void PlayerData_ResetForFlow(); void PlayerData_Reset(PlayerData *,int);
 CreditDisplay *PcbLink_GetInstance();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CreditPrompt*); void CoinCounter_Show(CreditPrompt*);
-void CoinCounter_dtor(CreditPrompt*,int); void FlowPanel_Destroy(CardText*,int); void fn_80161F28(CardChoice*,int); void SpritePairOwner_dtor(CreditMark*,int);
+void CoinCounter_dtor(CreditPrompt*,int); void FlowPanel_Destroy(CardText*,int); void ChoicePanel_dtor(CardChoice*,int); void SpritePairOwner_dtor(CreditMark*,int);
 void dtor_801FD32C(FlowScene*,int); void MemoryManager_TimedFree(void*);
 void SpritePairOwner_FadeOut(CreditMark*); void SpritePairOwner_FadeIn(CreditMark*); void SpritePairOwner_Tick(CreditMark*);
 void SpritePairOwner_SetFrontPos(CreditMark*,float,float); void SpritePairOwner_SetFrontHandlePos(CreditMark*,float,float); void SpritePairOwner_SetBackPos(CreditMark*,float,float); void SpritePairOwner_SetBackHandlePos(CreditMark*,float,float); void SpritePairOwner_Reset(CreditMark*);

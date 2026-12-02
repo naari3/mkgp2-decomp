@@ -263,7 +263,7 @@ extern void PlaySelectChangeSE(void);
 extern void FlowCaption_Open(int a, int b, int c);
 extern void FlowGuide_Close(void);
 extern void FigureUnlocks_Refresh(clFlowCup *self, int round);
-extern void fn_801C6744(clFlowCup *self, int idx);
+extern void FigureSlot_Tick(clFlowCup *self, int idx);
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
 extern unsigned int g_ccClass;
@@ -890,7 +890,7 @@ int clFlowCup::Update() {
         Sprite_AdvanceAnim(self->sprite18, lbl_806D9C7C);
     }
     for (i = 0; i < 9; i++) {
-        fn_801C6744(self, i);
+        FigureSlot_Tick(self, i);
     }
     if (self->music != 0 && Sprite_AdvanceAnim(self->music, lbl_806D9C7C) == 0) {
         if (self->musicState == 0) {

@@ -8356,7 +8356,7 @@ game/ModelBank_GetInstance.cpp:
 	.text       start:0x801F9B64 end:0x801F9CA8
 	.rodata     start:0x803BF440 end:0x803BFB30
 
-game/fn_801F9CA8.cpp:
+game/ItemModelSet_Destroy.cpp:
 	extab       start:0x80017738 end:0x80017740
 	extabindex  start:0x80029114 end:0x80029120
 	.text       start:0x801F9CA8 end:0x801F9DA4
@@ -8365,7 +8365,7 @@ game/fn_801F9CA8.cpp:
 game/autodata/rodata_803BFB90.c:
 	.rodata     start:0x803BFB90 end:0x803BFC24
 
-game/fn_801F9DA4.cpp:
+game/ItemModelSet_GetInstance.cpp:
 	extab       start:0x80017740 end:0x80017790
 	extabindex  start:0x80029120 end:0x8002912C
 	.text       start:0x801F9DA4 end:0x801F9F04

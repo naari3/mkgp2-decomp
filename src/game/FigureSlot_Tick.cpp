@@ -4,7 +4,7 @@ static inline float InterpolateFigurePosition(float start, float delta, int tick
     return start + delta * (float)ticks / 12.0f;
 }
 
-extern "C" unsigned char fn_801C6744(FigureSlotView* self,int index) {
+extern "C" unsigned char FigureSlot_Tick(FigureSlotView* self,int index) {
     FigureSlot* slot=&self->slots[index];
     if(!slot->sprite) return 0;
     if(Sprite_AdvanceAnim(slot->sprite,lbl_806D9C7C) == 1) return 1;

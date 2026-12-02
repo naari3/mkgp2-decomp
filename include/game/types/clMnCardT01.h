@@ -38,7 +38,7 @@ int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
 void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
-void fn_80161F28(CardChoicePanel *p, int flag);
+void ChoicePanel_dtor(CardChoicePanel *p, int flag);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
 

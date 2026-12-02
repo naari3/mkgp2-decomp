@@ -129,7 +129,7 @@ void UiSE_Decide2();
 void UiSE_CursorMove();
 void UiSE_SelectChange();
 void clTimerDisp_SetTime(RefillSingleton *, float);
-void fn_8023F1C8(void *);
+void SpriteAnimHandle_Flush(void *);
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
 int ItemSelectState_data_806D0728 = 81;
 int ItemSelectState_data_806D072C = 88;
@@ -424,8 +424,8 @@ extern void ItemDisplay_Draw(void *);
 extern void ItemDisplay_Update(void *disp);
 extern void ItemDisplay_Start(void *disp, int id);
 extern void ItemDisplay_Destroy(void);
-extern void fn_802321F8(RefillSingleton *wnd);
-extern void fn_80232550(RefillSingleton *wnd, int flag);
+extern void clTimerDisp_Draw(RefillSingleton *wnd);
+extern void clTimerDisp_dtor(RefillSingleton *wnd, int flag);
 extern void SpriteHandle_ResetAll(void);
 extern void DestroyRumbleController(void);
 extern void SetRumbleOutput(int a, int b);
@@ -458,7 +458,7 @@ public:
 
 static inline void ItemMsg_Destroy(void) {
     if (lbl_806D1A88 != 0) {
-        fn_80232550(lbl_806D1A88, 1);
+        clTimerDisp_dtor(lbl_806D1A88, 1);
         lbl_806D1A88 = 0;
     }
 }
@@ -705,7 +705,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
     case 0: break;
     case 1:
         if (self->timer == 6) {
-            fn_8023F1C8(self->groups[0]);
+            SpriteAnimHandle_Flush(self->groups[0]);
             SpriteHandle_SetActiveFlag(self->handle, 1);
         }
         if (self->timer < 6) {
@@ -1391,5 +1391,5 @@ void clFlowItem::Draw() {
         ItemGrid_Draw(this->itemGrid);
     }
     ItemDisplay_Draw(ItemDisplay_GetOrCreate());
-    fn_802321F8(GetRefillSingleton());
+    clTimerDisp_Draw(GetRefillSingleton());
 }

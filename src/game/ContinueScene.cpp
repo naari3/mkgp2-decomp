@@ -190,7 +190,7 @@ clRsContinueTask::~clRsContinueTask() {
     CreditMgr_SetActiveSlot(0);
     delete counter;
     if (detail) {
-        fn_80161F28(detail, 1);
+        ChoicePanel_dtor(detail, 1);
     }
 }
 

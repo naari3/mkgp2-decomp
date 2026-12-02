@@ -44,7 +44,7 @@ member is also called `cmd`.
   table points at).
 - **String-literal pools read by name**: `lbl_803BD228` (fn_801E4544.cpp `@129`,
   read by three units), `lbl_803BF440` (ModelBank_GetInstance.cpp's whole .rodata, read
-  by fn_801F9DA4.cpp as one `CourseRodata` struct), `sdata_806CEFE0_data_8040F0A4`
+  by ItemModelSet_GetInstance.cpp as one `CourseRodata` struct), `sdata_806CEFE0_data_8040F0A4`
   (TaMode_FrameUpdate.cpp `@279`, pointed at by an autodata table). Giving the
   literal a name in the owner changes MWCC's pooling, so these stay until the
   units are merged or the user is rewritten.

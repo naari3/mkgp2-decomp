@@ -77,7 +77,7 @@ extern void Sprite_SetAnimTime(void *spr, float time);
 extern int CountPeersWithRole(int role);
 extern float PcbSyncTable_GetMyValue(void);
 extern void FlowTimer_Set(float timeLeft);
-extern int fn_801DA1C4(void *self);
+extern int AttractJoin_Poll(void *self);
 extern int lbl_8049BBE8[];
 
 extern const float lbl_806DA234;
@@ -175,7 +175,7 @@ int clFlowFigure::Update() {
     if (syncValue < 6.0f && sprites[2] != 0) {
         Sprite_SetAnimTime(sprites[2], 6.0f - syncValue);
     }
-    return fn_801DA1C4(this);
+    return AttractJoin_Poll(this);
 }
 
 void clFlowFigure::Draw() {

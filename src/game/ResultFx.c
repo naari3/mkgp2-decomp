@@ -106,7 +106,7 @@ extern int fn_801932F8(void);
 extern void clStream_setVolume(int a, int v);
 extern void SpriteAnimParamBlock_Reload(void *p, int id);
 extern void clMnPedalSprTask_Close(void *h);
-extern void fn_8023F1C8(void *p);
+extern void SpriteAnimHandle_Flush(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern void SpriteHandle_SetScale(int h, float sx, float sy);
@@ -314,8 +314,8 @@ void clCSPartsChallenge::Update() {
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
-            fn_8023F1C8(anims[0]);
-            fn_8023F1C8(anims[2]);
+            SpriteAnimHandle_Flush(anims[0]);
+            SpriteAnimHandle_Flush(anims[2]);
         }
         break;
     case 3:

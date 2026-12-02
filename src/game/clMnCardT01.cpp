@@ -118,7 +118,7 @@ clMnCardT01::clMnCardT01(int arg)
 clMnCardT01::~clMnCardT01() {
     clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
     if (detail) {
-        fn_80161F28(detail, 1);
+        ChoicePanel_dtor(detail, 1);
     }
     CoinCounter_dtor(counter, 1);
     delete[] texts;

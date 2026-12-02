@@ -92,7 +92,7 @@ unsigned char Sprite_AdvanceAnim(Sprite *sprite, float dt);
 void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
 void Sprite_SetAnimTime(Sprite *sprite, float t);
 void Sprite_Destroy(Sprite *sprite, int del);
-void fn_80161F28(Dialog *dlg, int del);
+void ChoicePanel_dtor(Dialog *dlg, int del);
 void ChoicePanel_Choose(Dialog *dlg, int a, int b);
 void ChoicePanel_Close(Dialog *dlg);
 void ChoicePanel_Update(Dialog *dlg, int dir, unsigned char edge);
@@ -122,7 +122,7 @@ int clFlowEntryBT::Step() {
     SetSyncTarget(0x32);
     if (waiting) {
         if (PcbSync_CountPeersAtSyncTargetPair_0_or_1() == 0) {
-            fn_80161F28(dialog, 1);
+            ChoicePanel_dtor(dialog, 1);
             waiting = 0;
             startTime = OSGetTime();
             active = 0;
@@ -198,7 +198,7 @@ int clFlowEntryBT::Update() {
                 unsigned char edge = 0;
                 if (finished) {
                     if (dialog != 0 && dialog->phase == 6) {
-                        fn_80161F28(dialog, 1);
+                        ChoicePanel_dtor(dialog, 1);
                         dialog = 0;
                         active = 0;
                     }
@@ -271,7 +271,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     if (icon != 0) {
         Sprite_SetAnimParam(icon, lbl_804ECA50[peerCount], 0x1B18);
     }
-    fn_80161F28(dialog, 1);
+    ChoicePanel_dtor(dialog, 1);
     Sprite_Destroy(icon, 1);
     Sprite_Destroy(fade, 1);
     FlowTimer_Set(lbl_806DACD0);

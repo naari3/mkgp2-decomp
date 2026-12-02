@@ -152,7 +152,7 @@ void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);
-void fn_80161F28(CoinPopupDetail *p, int flag);
+void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
 void ChoicePanel_Draw(CoinPopupDetail *p);
 void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
 void SpriteAnim_Draw(Sprite *spr);

@@ -76,7 +76,7 @@ void NetJoinPopup::Update() {
 
 NetJoinPopup::~NetJoinPopup() {
     if (popup) {
-        fn_80161F28(popup, 1);
+        ChoicePanel_dtor(popup, 1);
         popup = 0;
     }
     if (spr) {

@@ -43,7 +43,7 @@ void RumbleUpdate(); void card_cleaning_state_machine(); int CountPeersWithRole(
 float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 void Sprite_SetAnimTime(void *, float); void Sprite_AdvanceAnim(void *, float);
 void *GetInputManager(); EntryPad *InputMgr_GetPlayer(void *, int);
-void fn_80161F28(EntryCard *, int); void ChoicePanel_Choose(EntryCard *, int, int);
+void ChoicePanel_dtor(EntryCard *, int); void ChoicePanel_Choose(EntryCard *, int, int);
 void ChoicePanel_Close(EntryCard *); void SetRumbleMode(int, int, int);
 void ChoicePanel_Update(EntryCard *, int, int); int clFlowEntry_Poll(clFlowEntry *);
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
@@ -106,7 +106,7 @@ clFlowEntry::~clFlowEntry() {
         input->enabled = 0; input->held = 0; input->edge = 0;
     }
     if (sprite) Sprite_SetAnimParam(sprite, (short)lbl_8049A858[peers], 0x1B18);
-    fn_80161F28(card, 1);
+    ChoicePanel_dtor(card, 1);
     Sprite_Destroy(sprite, 1);
     Sprite_Destroy(fade, 1);
     FlowTimer_Set(lbl_806D9980);
@@ -133,7 +133,7 @@ int clFlowEntry::Update() {
             if (this->cardDone) {
                 int finished = (unsigned char)this->card->Done();
                 if (finished) {
-                    fn_80161F28(this->card, 1);
+                    ChoicePanel_dtor(this->card, 1);
                     this->card = 0;
                     this->cardMode = 0;
                 }

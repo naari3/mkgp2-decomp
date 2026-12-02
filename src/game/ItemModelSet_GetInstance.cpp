@@ -1,8 +1,8 @@
 #include "game/mapobject/mapobject.h"
 #include "game/types/ObjEntry.h"
 extern "C" {
-struct CourseRodata { char pad0[0x708]; char extra[0x10]; char joint[0x1C]; char ready[4]; };
-extern const CourseRodata lbl_803BF440;
+struct ItemModelPool { char pad0[0x708]; char extra[0x10]; char joint[0x1C]; char ready[4]; };
+extern const ItemModelPool lbl_803BF440;
 extern ObjEntry *lbl_804EBD50[3];
 extern ObjEntry *lbl_804EBD5C[3];
 extern const float lbl_806DA7D8;
@@ -12,10 +12,10 @@ const void *fn_8023D8F8(int);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
 }
-struct CourseObjSet {
+struct ItemModelSet {
     clNormal3D *objs[3][30];
     clNormal3D *extra[3];
-    CourseObjSet(const CourseRodata *pool) {
+    ItemModelSet(const ItemModelPool *pool) {
         for (int i = 0; i < 3; i++) {
             clNormal3D **o;
             ObjEntry *e;
@@ -34,9 +34,9 @@ struct CourseObjSet {
         DebugPrintf(pool->ready);
     }
 };
-extern "C" CourseObjSet *lbl_806D19B0;
-extern "C" CourseObjSet *fn_801F9DA4() {
-    const CourseRodata *pool = &lbl_803BF440;
-    if (!lbl_806D19B0) lbl_806D19B0 = new CourseObjSet(pool);
-    return lbl_806D19B0;
+extern "C" ItemModelSet *g_itemModelSet;
+extern "C" ItemModelSet *ItemModelSet_GetInstance() {
+    const ItemModelPool *pool = &lbl_803BF440;
+    if (!g_itemModelSet) g_itemModelSet = new ItemModelSet(pool);
+    return g_itemModelSet;
 }

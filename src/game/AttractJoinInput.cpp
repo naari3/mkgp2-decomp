@@ -24,7 +24,7 @@ void PlayStats_BeginPlaySession();
 void SetTimerModeEnabled(int);
 void SetLocalPcbRole(int);
 void SetSyncTarget(int);
-int fn_801DA1C4(AttractJoinState *self) {
+int AttractJoin_Poll(AttractJoinState *self) {
     if (self->next != -1) return self->next;
     AttractInputPlayer *player = (AttractInputPlayer *)InputMgr_GetPlayer(GetInputManager(), 0);
     if (player->Held(0x400)) SetRumbleMode(1, 1, 1);

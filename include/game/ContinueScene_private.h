@@ -99,7 +99,7 @@ void SpritePairOwner_SetBackPos(CoinPrompt *p, float a, float b);
 void SpritePairOwner_SetBackHandlePos(CoinPrompt *p, float a, float b);
 void clTimerDisp_SetTime(ItemMsgWnd *wnd, float t);
 void ChoicePanel_Choose(CoinPopupDetail *p, int a, int b);
-void fn_80161F28(CoinPopupDetail *p, int flag);
+void ChoicePanel_dtor(CoinPopupDetail *p, int flag);
 void ChoicePanel_Close(CoinPopupDetail *p);
 void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
