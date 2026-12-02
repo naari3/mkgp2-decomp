@@ -127,14 +127,14 @@ inline unsigned char clCSResultTA_Pressed(int mask) {
 inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
     int i;
     float t;
-    LUT_Sin12Bit(3.0f * self->f1C);
-    if (self->f18 > 10.0f) {
-        t = Saturate_Double((self->f18 - 10.0f) / 25.0f, 0.0f, 1.0f);
+    LUT_Sin12Bit(3.0f * self->blinkT);
+    if (self->slideT > 10.0f) {
+        t = Saturate_Double((self->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
         Draw2D_SpriteRGBA(self->layer, 173.0f - 320.0f * (1.0f - t), 112.0f, 1.0f, 1.0f, 1.0f, a, 0x9A4, 0);
     }
     for (i = 0; i < 9; i++) {
-        if (!(self->f18 < 10.0f + 2.0f * (float)i)) {
-            t = Saturate_Double((self->f18 - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
+        if (!(self->slideT < 10.0f + 2.0f * (float)i)) {
+            t = Saturate_Double((self->slideT - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
             if (0.0f == t) {
                 self->digits[i]->Start();
             }
@@ -144,10 +144,10 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
             ((VObj14 *)self->digits[i])->v18();
         }
     }
-    self->f18 += 1.0f;
-    self->f1C += 1.0f;
-    if (self->f1C >= 60.0f) {
-        self->f1C = 0.0f;
+    self->slideT += 1.0f;
+    self->blinkT += 1.0f;
+    if (self->blinkT >= 60.0f) {
+        self->blinkT = 0.0f;
     }
     ((GaugePos *)self->gauge)->alpha = a;
     ((VObj14 *)self->gauge)->v14();
@@ -196,17 +196,17 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
     timer = lbl_806D7D68;
-    f18 = lbl_806D7D68;
-    f1C = lbl_806D7D68;
+    slideT = lbl_806D7D68;
+    blinkT = lbl_806D7D68;
     state = 0;
     time = g_totalRaceTime;
     f30 = lbl_806D7E00;
     rank = TaRecord_GetLastInsertedRank();
     f28 = fn_80169DF0();
-    f29 = RoundResult_GetInstance()[1];
+    ghostAppeared = RoundResult_GetInstance()[1];
     ghostMsg = 0;
     for (i = 0; i < 6; i++) {
-        f70[i] = 0;
+        name[i] = 0;
     }
     for (i = 0; i < 9; i++) {
         char *res = Time_GetClockDigit(8 - i, time) + 0x998;
@@ -268,7 +268,7 @@ void clCSResultTA::Update() {
         fn_801678FC(self->layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
         if ((self->timer += 1.0f) >= 30.0f) {
             self->timer = 0.0f;
-            if (self->f29 == 1) {
+            if (self->ghostAppeared == 1) {
                 self->state = 2;
             } else if (self->f28 == 0) {
                 self->state = 3;
@@ -321,7 +321,7 @@ void clCSResultTA::Update() {
         Draw2D_Sprite(self->layer, x, 60.0f, 0x8AE, 0);
         self->f6C = 0;
         e = TaRecord_GetEntry_Current(self->rank);
-        wcscpy(e, self->f70);
+        wcscpy(e, self->name);
         p = StrTitle_GetInstance();
         if (p != 0) {
             int ra;

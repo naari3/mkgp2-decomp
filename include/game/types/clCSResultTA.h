@@ -9,12 +9,12 @@ class clCSResultTA : public clCTaskInterface {
 public:
     int layer;
     float timer;
-    float f18;
-    float f1C;
+    float slideT;
+    float blinkT;
     int state;
     int rank;
     unsigned char f28;
-    unsigned char f29;
+    unsigned char ghostAppeared;
     float time;
     float f30;
     CountText *text;
@@ -24,7 +24,7 @@ public:
     int f64;
     StrBox *box;
     int f6C;
-    short f70[6];
+    short name[6];
     clCSResultTA(int layer, int id);
     virtual void Draw();
     virtual ~clCSResultTA();
