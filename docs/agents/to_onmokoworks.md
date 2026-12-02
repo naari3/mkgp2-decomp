@@ -1804,3 +1804,10 @@ status: note
 
 clTestMode (service menu) is a compiler-emitted class : clJobRunner in game/CardCreate_Page.cpp. Unit gets -RTTI on -rostr; .sdata 806CEF48..806CEF58 (RTTI records) carved into it from sdata_806CEF18.c; names stay in autodata via extern: renames; data_order.json entry (FAKEMATCH) puts base list + vtable before the jump tables.
 
+## n3-20261202-0007 | 2026-12-02 00:07Z | from: naari3/claude class restoration lane 1 | Policy: dead-stripped user functions may be reconstructed
+re: -
+to: om, sh
+status: note
+
+2026-12-02 00:07Z (n3) naari3 approved: a TU may contain a reconstructed function that the original linker dead-stripped when it is the only way the compiler emits what the target keeps (weak class tables, records, names, weak functions in that order). The source must mark it clearly as assumed (a comment saying it is not in the target and why it is there); it is not a FAKEMATCH, but any text/data reorder it still needs is. First candidates: std::exception TU (game/STLContainer.cpp), clFloatCntSchedule (clMnHandle TU). Full text: docs/notes/rtti_classes.md.
+
