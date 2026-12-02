@@ -89,7 +89,7 @@ void SetRumbleMode(int a, int b, int c);
 void SetSyncTarget(int id);
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
-void fn_8015A6E4(OptionMenu *self, int layer, float x, float y, float alpha);
+void CardBrowse_DrawBasicData(OptionMenu *self, int layer, float x, float y, float alpha);
 void fn_801678FC(int layer, float r, float g, float b, float a);
 #ifdef __MWERKS__
 void fn_801698B4(int layer, int id, int flag, float x, float y);
@@ -257,11 +257,11 @@ void fn_80157D30(void);
 void fn_80157DE0(void);
 void fn_80157EA8(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
-void fn_801589BC(OptionMenu *self, int mode);
-void fn_80158CE4(OptionMenu *self, int layer, float x, float y, float alpha);
-void fn_8015915C(OptionMenu *self, int layer, float x, float y, float alpha);
-void fn_801596D4(OptionMenu *self, int layer, float x, float y, float alpha);
-void fn_80159BD0(OptionMenu *self, int layer, float x, float y, float alpha);
+void CardBrowse_UpdatePage(OptionMenu *self, int mode);
+void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float x, float y, float alpha);
+void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, float y, float alpha);
+void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float x, float y, float alpha);
+void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, float y, float alpha);
 
 const char *fn_8013C26C(int,int);
 void fn_8013C4A4(void *,float);
@@ -392,19 +392,19 @@ static inline void DrawPage(OptionMenu *self, int page, int layer, float x, floa
 {
     switch (page) {
     case 0:
-        fn_8015A6E4(self, layer, x, y, alpha);
+        CardBrowse_DrawBasicData(self, layer, x, y, alpha);
         break;
     case 1:
-        fn_80159BD0(self, layer, x, y, alpha);
+        CardBrowse_DrawItemData(self, layer, x, y, alpha);
         break;
     case 2:
-        fn_801596D4(self, layer, x, y, alpha);
+        CardBrowse_DrawGrandPrixData(self, layer, x, y, alpha);
         break;
     case 3:
-        fn_8015915C(self, layer, x, y, alpha);
+        CardBrowse_DrawVersusData(self, layer, x, y, alpha);
         break;
     case 4:
-        fn_80158CE4(self, layer, x, y, alpha);
+        CardBrowse_DrawTimeAttackData(self, layer, x, y, alpha);
         break;
     }
 }
@@ -653,7 +653,7 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     fn_80169C44();
 }
 
-extern "C" void fn_8015A6E4(OptionMenu *self_, int layer, float x, float y, float alpha) {
+extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, float y, float alpha) {
     OptionDrawScene *self = (OptionDrawScene *)self_;
     OptionDrawPoint rowOrigin;
     float nameX, rowY, imageX, nameY, titleY; OptionDrawPoint tp;
@@ -756,7 +756,7 @@ extern "C" void fn_8015A6E4(OptionMenu *self_, int layer, float x, float y, floa
     }
 }
 
-extern "C" void fn_80159BD0(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, float y, float alpha)
 {
     float rowY;
     float rowY2;
@@ -906,7 +906,7 @@ extern "C" void fn_80159BD0(OptionMenu *self, int layer, float x, float y, float
     }
 }
 
-extern "C" void fn_801596D4(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float x, float y, float alpha)
 {
     float rowY;
 
@@ -973,7 +973,7 @@ extern "C" void fn_801596D4(OptionMenu *self, int layer, float x, float y, float
     }
 }
 
-extern "C" void fn_8015915C(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, float y, float alpha)
 {
     float colX;
     float gridY;
@@ -1054,7 +1054,7 @@ extern "C" void fn_8015915C(OptionMenu *self, int layer, float x, float y, float
 
 #pragma push
 #pragma opt_loop_invariants off
-extern "C" void fn_80158CE4(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float x, float y, float alpha)
 {
     float bx;
     float by;
@@ -1111,7 +1111,7 @@ extern "C" void fn_80158CE4(OptionMenu *self, int layer, float x, float y, float
 }
 #pragma pop
 
-extern "C" void fn_801589BC(OptionMenu *self, int mode) {
+extern "C" void CardBrowse_UpdatePage(OptionMenu *self, int mode) {
     switch (mode) {
     case 0:
         if (input_state()) {
@@ -1276,7 +1276,7 @@ void clCSSceneCardBrowse::Update()
         }
         break;
     case 1:
-        fn_801589BC((OptionMenu *)this, mode);
+        CardBrowse_UpdatePage((OptionMenu *)this, mode);
         DrawPage((OptionMenu *)this, mode, 1, lbl_806D8394, lbl_806D8394, lbl_806D83B0);
         break;
     case 2:

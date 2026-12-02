@@ -454,7 +454,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   explicit byte-offset first loop (12 words) do not finish it.
   CourseScene_Load: the target computes `!= 0` twice for the reverse flag
   (IsReverseRound, then the bool argument); 15 inline bodies, 5 prototypes
-  and 7 argument forms all fold it to one compare. fn_80158CE4 (SceneList,
+  and 7 argument forms all fold it to one compare. CardBrowse_DrawTimeAttackData (SceneList,
   opt_loop_invariants): with invariants on, every float constant of the
   loop is hoisted into a saved FPR (frame 224 -> 272); not tried further.
   Landed after that: clEFacePoly dtor (`for (int i ...)` per loop in

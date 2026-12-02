@@ -2,7 +2,7 @@
 
 Source: Codex worker c24_a13_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-fn_80158CE4 best natural draft 98.39161% (1144B), without opt_common_subs off or other optimization pragmas. Existing current TU declarations suffice; remove only its own manual extab/index when testing. Residual is five aligned scheduling/addition rows at the course-mode icon call; DrawCourseMode inline produces byte-identical residual.
+CardBrowse_DrawTimeAttackData best natural draft 98.39161% (1144B), without opt_common_subs off or other optimization pragmas. Existing current TU declarations suffice; remove only its own manual extab/index when testing. Residual is five aligned scheduling/addition rows at the course-mode icon call; DrawCourseMode inline produces byte-identical residual.
 
 ```cpp
 static inline void DrawSpriteScaled(int layer, int id, float x, float y, float scale, float alpha)
@@ -10,7 +10,7 @@ static inline void DrawSpriteScaled(int layer, int id, float x, float y, float s
     fn_80169334(layer, id, 0, x, y, scale, scale, alpha);
 }
 
-extern "C" void fn_80158CE4(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float x, float y, float alpha)
 {
     float bx;
     float by;
@@ -70,7 +70,7 @@ extern "C" void fn_80158CE4(OptionMenu *self, int layer, float x, float y, float
 ## c24_a13_20261109
 Source: Codex worker c24_a13_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-fn_8015915C best natural draft 99.64286% (1400B), five semantic inline draw regions. Residual is23 register rows: heading/legend/digit rowY, second baseX, digit xoris vs address scratch, and scroll comparison operands in grid. Do not repeat branch-local rowY + named second baseX refinement; it worsened to99.52857%. Remove only own manual EH/index when testing.
+CardBrowse_DrawVersusData best natural draft 99.64286% (1400B), five semantic inline draw regions. Residual is23 register rows: heading/legend/digit rowY, second baseX, digit xoris vs address scratch, and scroll comparison operands in grid. Do not repeat branch-local rowY + named second baseX refinement; it worsened to99.52857%. Remove only own manual EH/index when testing.
 
 ```cpp
 static inline void DrawVersusHeading(OptionMenu *self, int layer, float x, float y, float alpha)
@@ -182,7 +182,7 @@ static inline void DrawVersusTotals(OptionMenu *self, int layer, float x, float 
     }
 }
 
-extern "C" void fn_8015915C(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, float y, float alpha)
 {
     DrawVersusHeading(self, layer, x, y, alpha);
     DrawVersusDigits(self, layer, x, y, alpha);
@@ -195,10 +195,10 @@ extern "C" void fn_8015915C(OptionMenu *self, int layer, float x, float y, float
 ## c24_a13_20261109
 Source: Codex worker c24_a13_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-fn_80159BD0 full natural draft, H2 best93.65444%, 2824B versus target2836B; frameE0 versusF0. NOT accepted source. Requires private WidgetBase fields int layer/reserved; float x/y/alpha (still20B), and OptionMenu pad68[4] replaced by int selectedAlias. Correct prototypes: int Item_GetDescriptorField0(int,int); int Item_GetDescriptorField8(int); int Item_GetDescriptorFieldC(int); int PlayerData_GetUnlockedItemIdByIndex_U8(int); float *fn_8013BEC8(int); void fn_80168B90(int,const char*,float,float,float,float,float,float,...); void fn_8016918C(int,int,int,float,float,float,float,float,float,float,float); const char *fn_8023D938(int,int); const char *fn_8023DAA8(int). Existing canonical CourseTables lookup confirms16-byte RGBA entry. H2 literal/postprocess collisions must be diagnosed before treating remaining instruction differences as allocator-only. H1 without literal changes was90.12271%/2880B; H3 styled DrawItemIcon/DrawTintedItemIcon helpers92.963326%/2824B. No source retained in TU.
+CardBrowse_DrawItemData full natural draft, H2 best93.65444%, 2824B versus target2836B; frameE0 versusF0. NOT accepted source. Requires private WidgetBase fields int layer/reserved; float x/y/alpha (still20B), and OptionMenu pad68[4] replaced by int selectedAlias. Correct prototypes: int Item_GetDescriptorField0(int,int); int Item_GetDescriptorField8(int); int Item_GetDescriptorFieldC(int); int PlayerData_GetUnlockedItemIdByIndex_U8(int); float *fn_8013BEC8(int); void fn_80168B90(int,const char*,float,float,float,float,float,float,...); void fn_8016918C(int,int,int,float,float,float,float,float,float,float,float); const char *fn_8023D938(int,int); const char *fn_8023DAA8(int). Existing canonical CourseTables lookup confirms16-byte RGBA entry. H2 literal/postprocess collisions must be diagnosed before treating remaining instruction differences as allocator-only. H1 without literal changes was90.12271%/2880B; H3 styled DrawItemIcon/DrawTintedItemIcon helpers92.963326%/2824B. No source retained in TU.
 
 ```cpp
-extern "C" void fn_80159BD0(OptionMenu *self, int layer, float x, float y, float alpha)
+extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, float y, float alpha)
 {
     float px, py;
     float detailX, detailY;

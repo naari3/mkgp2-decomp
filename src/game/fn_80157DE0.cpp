@@ -61,7 +61,7 @@ extern void SetRumbleMode();
 extern void SetSyncTarget();
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
-extern void fn_8015A6E4();
+extern void CardBrowse_DrawBasicData();
 extern void fn_801678FC();
 extern void fn_801698B4();
 unsigned char fn_8019083C(int ch);
@@ -204,11 +204,11 @@ void fn_80157EA8(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
 void fn_80157F1C(DrawScene *self);
 void fn_80157FB4(void);
-void fn_801589BC(OptionMenu *self, int mode);
-void fn_80158CE4(void);
-void fn_8015915C(void);
-void fn_801596D4(void);
-void fn_80159BD0(void);
+void CardBrowse_UpdatePage(OptionMenu *self, int mode);
+void CardBrowse_DrawTimeAttackData(void);
+void CardBrowse_DrawVersusData(void);
+void CardBrowse_DrawGrandPrixData(void);
+void CardBrowse_DrawItemData(void);
 
 }
 
