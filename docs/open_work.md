@@ -851,6 +851,20 @@ Tried without result this round:
     CarObjectManager sweep/dtor; ~(dtor_80052200)+Bitset_Init; the StlList
     helpers; the fourteen holder destructors. Too big to split blind; also
     holds the text_order entry.
+    Tried (12-02, lane 2): -sym on with the code cut into five included
+    files at the run boundaries (itemeffect, trystart, bitset in two parts
+    with part 2 last so the clCarObject thunks follow Bitset_MaxSize,
+    stllist, holders) and teSingleton in its own included file: .text
+    order then matches except the weak ~teSingleton<clCollPlayer>
+    (dtor_80052744), whose section is created when CarObject_Init flushes
+    it, i.e. before the B..E sections. Moving CarObject_Init and the rest of
+    the main run after the stllist include fixes the order but changes code:
+    CarObject_HandleItemEffect stops inlining the getters/cancel helpers
+    defined in that block and Init grows. The target generation order
+    (HandleItemEffect first, yet inlining functions generated much later)
+    points to -inline deferred with the main functions written in reverse,
+    not to plain -sym on. Also 11 manual extab entries keep the extab_order
+    entry regardless. Not landed.
   - SpriteHandle (12-02, n3): now -sym on with the list/timer helpers in
     src/game/SpriteHandle_lists.inc (included at four generation slots;
     one file, one section) and the __sinit in SpriteHandle_sinit.inc;
