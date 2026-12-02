@@ -1608,54 +1608,6 @@ public:
     DemoLight();
 };
 
-class CreamModel {
-public:
-    char data[0x20];
-    CreamModel(const char *name, int a);
-};
-
-struct CreamPos {
-    float x;
-    float y;
-};
-
-class DemoCream {
-public:
-    CreamModel *model;
-    CreamModel *plate;
-    unsigned char f08;
-    int f0C;
-    float f10;
-    unsigned char on[5];
-    CreamPos pos[5];
-    CreamPos vel[5];
-    float t[5];
-    unsigned char f80;
-    float f84;
-    float f88;
-    char pad8C[8];
-    float f94;
-
-    DemoCream() {
-        int i;
-        model = new CreamModel(lbl_80367590, 0);
-        plate = new CreamModel(lbl_8036759C, 0);
-        f08 = 0;
-        f0C = 0;
-        f10 = lbl_806D8064;
-        for (i = 0; i < 5; i++) {
-            on[i] = 1;
-            pos[i].x = ((const CreamPos *)lbl_80366E4C)[i].x;
-            pos[i].y = ((const CreamPos *)lbl_80366E4C)[i].y;
-            t[i] = lbl_806D8064;
-        }
-        f80 = 1;
-        f84 = lbl_806D7F68[0];
-        f88 = lbl_806D7F68[1];
-        f94 = lbl_806D8064;
-    }
-};
-
 class BdText {
 public:
     char pad0[0x18];
@@ -5149,7 +5101,7 @@ clCSPartsSales::clCSPartsSales(int a)
     obj1AC->f10 = lbl_806D8078;
     obj1AC->f14 = lbl_806D807C;
     obj1AC->f18 = lbl_806D8080;
-    pair = (VObjPair *)new DemoCream;
+    pair = new VObjPair;
     arr = new BdText[2];
     arr[0].f18 = 0;
     arr[1].f18 = 0;
