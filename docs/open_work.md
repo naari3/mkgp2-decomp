@@ -596,6 +596,12 @@ Tried without result this round:
   scale/pos/rot/k/i 22 to 56, the tables indexed by `i` 40, a
   `Part3D **c = h->parts` stepped pointer 16 (right registers, offset 0
   instead of 4), a `part` local 44.
+- amnet_setup_nm fn_8028D8CC: the word swap also matches as the
+  byte-extract spelling `((v & 0xff) << 24) | ((v >> 8 & 0xff) << 16) |
+  ((v >> 16 & 0xff) << 8) | (v >> 24)`, but not as BSWAP32 (12) or the
+  shift-then-mask spelling (36); which spelling the original macro had is
+  unknown, so the mark stays. ALIGN32 and every `(raw + 31)` rounding
+  spelling: 2 lines (the `li r4,32` moves).
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
