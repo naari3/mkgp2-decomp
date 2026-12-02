@@ -85,7 +85,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `TransitionEffect_DrawCarRouletteOverlay` | game/TransitionEffect | 99.78 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
 | `SoundDriver_GetOrCreate` | game/clItemBoxManager_nm1 | 99.42 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
 | `fn_80209AC4` | game/anon_80209330_nm2 | 97.20 | GC/2.6: 42 | 12 | GC/2.6 + opt_common_subs off, opt_propagation off | onmokoworks |
-| `fn_801F6178` | game/MenuModeLane | 92.73 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
+| `__dt__7clEzTopFv` | game/MenuModeLane | 92.73 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
 | `fn_80162D90` | game/Scene_80162D90 | 99.82 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
 | `fn_80187410` | game/objview/fn_80187410 | 99.81 | GC/1.3.2: 12 | 12 | GC/1.3.2 | onmokoworks |
 | `acConnect` | triforce/acsocket_nm4 | 96.34 | GC/1.3.2: 13 | 13 | GC/1.3.2 | naari3 |
@@ -107,7 +107,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `MiniGame_CoinChallenge_Update` | game/CoinChallengeUpdate | 98.78 | GC/1.3.2: 16 | 16 | GC/1.3.2 | onmokoworks |
 | `fn_801E3848` | game/fn_801DEF94 | 98.31 | GC/2.6: 16 | 16 | GC/2.6 | onmokoworks |
 | `clFlowCourse_Dtor` | game/clFlowCourse | 99.62 | GC/1.3.2: 16 | 16 | GC/1.3.2 | onmokoworks |
-| `fn_8022CE34` | game/EnmyFaceEffect_nm1 | 99.11 | GC/2.6: 40 | 16 | GC/2.6 + opt_lifetimes off | onmokoworks |
+| `__dt__11clEFacePolyFv` | game/EnmyFaceEffect_nm1 | 99.11 | GC/2.6: 40 | 16 | GC/2.6 + opt_lifetimes off | onmokoworks |
 | `CalcDistance` | sysdolphin/baselib/texpdag_nm1 | 99.43 | GC/1.3.2: 17 | 17 | GC/1.3.2 | onmokoworks |
 | `fn_802889AC` | triforce/ambackup_nm2 | 95.04 | GC/1.3.2: 52 | 17 | GC/1.3 + opt_common_subs off | onmokoworks |
 | `fn_801869F8` | game/objview/fn_801869F8 | 99.89 | GC/1.3.2: 18 | 18 | GC/1.3.2 | onmokoworks |
@@ -126,7 +126,7 @@ unified-diff +/- lines of the function vs the target (0 = match).
 | `EffectVfx10_KartTrail_Tick` | game/EffectVfx10_KartTrail_Tick | 99.82 | GC/1.3.2: 20 | 20 | GC/1.3.2 | onmokoworks |
 | `Sci2Card_Tick` | game/Sci2Card_Tick | 98.94 | GC/1.3.2: 20 | 20 | GC/1.3.2 | onmokoworks |
 | `PCBCheck_RecvLinkData` | game/PCBCheckRecv | 97.57 | GC/1.3.2: 135 | 20 | GC/1.3.2 + opt_propagation off, opt_lifetimes off | onmokoworks |
-| `fn_8021995C` | game/anon_80218F40_nm2 | 99.08 | GC/2.6: 38 | 20 | GC/2.6 + opt_common_subs off | onmokoworks |
+| `__dt__9clCrsDispFv` | game/anon_80218F40_nm2 | 99.08 | GC/2.6: 38 | 20 | GC/2.6 + opt_common_subs off | onmokoworks |
 | `fn_80234F70` | game/FlowCardCheck_nm1 | 98.43 | GC/2.6: 20 | 20 | GC/2.6 | onmokoworks |
 | `clNormal3D_SetScale` | game/Normal3DScale | 99.80 | GC/1.3.2: 22 | 22 | GC/1.3.2 | onmokoworks |
 | `CourseEnvironment_UpdateAndCullZones` | game/CourseEnvironment | 99.80 | GC/1.3.2: 22 | 22 | GC/1.3.2 | onmokoworks |

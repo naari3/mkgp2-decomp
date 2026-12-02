@@ -343,7 +343,7 @@ index 288922d..635bed2 100644
 +void fn_80147CE8(struct HudResSet *o);
  void fn_80147EE8(StepHolder *self);
  void fn_8014816C(StepHolder *self);
- struct RecordPanel *fn_80148648(struct RecordPanel *self, short flag);
+ struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
 @@ -597,17 +597,8 @@ asm void fn_8014C53C(void);
  
  

@@ -1217,7 +1217,7 @@ Tried without result this round:
   local: 74 to 187.
 - anon_80224ECC one-trip loop again, with 136 in mind: `DeleteSprite(spr)`,
   `if (spr != 0)`, `if (spr) delete spr; spr = 0;`, an unconditional
-  `delete`: fn_80225124 46 to 48 lines, 2 instructions short (the 0 is not
+  `delete`: __dt__16clCSSceneGetRaceFv 46 to 48 lines, 2 instructions short (the 0 is not
   hoisted into r31). A `Sprite *spr[1]` array was considered and dropped:
   fn_8023F5B4's third argument is an enable flag, not a count.
 - `long` for `int` (lane 3's lever) on the two natural forms above: all 63

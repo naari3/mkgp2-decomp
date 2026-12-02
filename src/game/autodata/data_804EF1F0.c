@@ -9,7 +9,7 @@
 extern void fn_802529C8();
 extern void fn_802529E0();
 extern void fn_802529E4();
-extern void fn_80252DDC();
+extern void __dt__12clTitleDisp2Fv();
 extern char data_804EF1F0_data_806D0A20[];
 extern char data_804EF1F0_data_806D0A28[];
 

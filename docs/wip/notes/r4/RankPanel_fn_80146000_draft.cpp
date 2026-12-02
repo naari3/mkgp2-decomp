@@ -188,7 +188,7 @@ void fn_80144430(RankPanel *self);
 asm void fn_80144500(void);
 void fn_801449D4(RankPanel *self);
 void fn_80144ADC(RankPanel *self);
-RankPanel *fn_80144AF0(RankPanel *self, short flag);
+RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag);
 void fn_80144C1C(RankPanel *self);
 void fn_801458A4(Pair *p);
 SpriteHolder *fn_80145D34(SpriteHolder *self, short flag);
@@ -727,7 +727,7 @@ extern "C" void fn_80144ADC(RankPanel *self)
     self->f1c = lbl_806D7AE4;
 }
 
-extern "C" RankPanel *fn_80144AF0(RankPanel *self, short flag)
+extern "C" RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag)
 {
     if (self) {
         self->vt14 = (void **)clCSPartsResultRecord_vtable_8048EEF4;

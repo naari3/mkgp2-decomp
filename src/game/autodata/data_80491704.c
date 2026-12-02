@@ -13,7 +13,7 @@ extern void fn_8017C58C();
 extern void fn_8017CBB0();
 extern void fn_8017FAFC();
 extern void fn_8017FB5C();
-extern void fn_8017FCAC();
+extern void __dt__10clMiyazakiFv();
 extern char lbl_803766C4[];
 extern char lbl_803766D0[];
 extern char lbl_803766DC[];

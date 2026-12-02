@@ -283,7 +283,7 @@ void fn_8013CA70(KartPreview *p) {
     }
 }
 
-KartPreview *fn_8013CB10(KartPreview *p, short flag) {
+KartPreview *__dt__13clCSKartModelFv(KartPreview *p, short flag) {
     int i;
     if (p) {
         p->vtbl = KartPreview_data_8048EAD8;

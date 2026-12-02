@@ -371,7 +371,7 @@ int fn_801E092C(SteerAction *self) {
     return 20;
 }
 
-SteerAction *fn_801E093C(SteerAction *self, short flag) {
+SteerAction *__dt__14clEnemyHitJumpFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerBounce_vtable_804E4834);
         if (self) {
@@ -447,7 +447,7 @@ int fn_801E0B9C(SteerAction *self) {
     return 120;
 }
 
-SteerAction *fn_801E0BB4(SteerAction *self, short flag) {
+SteerAction *__dt__17clEnemyHitTornadoFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerJump_vtable_804E4884);
         if (self) {
@@ -475,7 +475,7 @@ void fn_801E0C10(SteerAction *self) {
     self->rot = m;
 }
 
-SteerAction *fn_801E0FDC(SteerAction *self, short flag) {
+SteerAction *__dt__14clEnemyHitSlipFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerTurn_vtable_804E48AC);
         if (self) {
@@ -497,7 +497,7 @@ int fn_801E104C(SteerAction *self) {
     return 60000;
 }
 
-SteerAction *fn_801E1060(SteerAction *self, short flag) {
+SteerAction *__dt__13clEnemyHitAirFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerHold_vtable_804E48D4);
         if (self) {
@@ -538,7 +538,7 @@ int fn_801E124C(SteerAction *self) {
     return 30;
 }
 
-SteerAction *fn_801E125C(SteerAction *self, short flag) {
+SteerAction *__dt__15clEnemyHitPressFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerSquash_vtable_804E48FC);
         if (self) {
@@ -599,7 +599,7 @@ int fn_801E17C8(SteerAction *self, int item) {
     return self->timer;
 }
 
-SteerAction *fn_801E1814(SteerAction *self, short flag) {
+SteerAction *__dt__16clEnemyHitGaragaFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerSpinOut_vtable_804E4924);
         if (self) {
@@ -637,7 +637,7 @@ int fn_801E1C64(SteerAction *self) {
     return 60;
 }
 
-SteerAction *fn_801E1C74(SteerAction *self, short flag) {
+SteerAction *__dt__17clEnemyHitFuttobiFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerHop_vtable_804E494C);
         if (self) {
@@ -687,7 +687,7 @@ int fn_801E211C(SteerAction *self) {
     return 90;
 }
 
-SteerAction *fn_801E212C(SteerAction *self, short flag) {
+SteerAction *__dt__15clEnemyHitLargeFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerFlip_vtable_804E4974);
         if (self) {
@@ -737,7 +737,7 @@ int fn_801E25D4(SteerAction *self) {
     return 60;
 }
 
-SteerAction *fn_801E25E4(SteerAction *self, short flag) {
+SteerAction *__dt__16clEnemyHitMediumFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerRollA_vtable_804E499C);
         if (self) {
@@ -795,7 +795,7 @@ int fn_801E2AA4(SteerAction *self) {
     return 30;
 }
 
-SteerAction *fn_801E2AB4(SteerAction *self, short flag) {
+SteerAction *__dt__15clEnemyHitSmallFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerRollB_vtable_804E49C4);
         if (self) {
@@ -813,7 +813,7 @@ int fn_801E2B14(SteerAction *self) { return 0; }
 int fn_801E2B1C(SteerAction *self) { return 0; }
 int fn_801E2B24(SteerAction *self) { return 0; }
 
-SteerAction *fn_801E2B2C(SteerAction *self, short flag) {
+SteerAction *__dt__16clEnemyHitNormalFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerNone_vtable_804E49EC);
         if (self) {
@@ -826,7 +826,7 @@ SteerAction *fn_801E2B2C(SteerAction *self, short flag) {
     return self;
 }
 
-SteerAction *fn_801E2B88(SteerAction *self, short flag) {
+SteerAction *__dt__26clEnemyHitPostureInterfaceFv(SteerAction *self, short flag) {
     if (self) {
         SET_VT(self, SteerBase_vtable_804E4A08);
         if (flag > 0) {

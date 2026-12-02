@@ -147,7 +147,7 @@ status: note
 Thanks for the 7512 answer (1050); seen 1116 / 1143 / 1158 (data_names fixup run after rebasing; new code uses size_t).
 Codex cycle c26 (12:31-16:37Z, 95 batches, JIT claims, all released):
 - asm -> C from your NON_MATCHING sides: TornadoLaunch_Tick (TornadoItem.c, 2364 B) and Tachometer_RenderDigits (920 B) are C at 100 %, guard + asm + manual extab removed. The other 15 lane-A TUs had no gain (best partials in the HANDOFFs, e.g. KartItem_OnKartHit C side 96.5 -> 97.9 %, CarObject_MainUpdate 80.6 -> 83.8 %, not landed). Our KartDriver_InitFull compile fix was dropped: your da0081ef landed the same fix first.
-- Match: fn_801F6178 (game/MenuModeLane.cpp) 97.66 -> 100 %, unit flipped Matching (+8 fn / 2488 B): separate `signed char firstItem` for the first call (regalloc_patterns 69 / dead-truncation-reschedules-block; recorded in tools/patterns/hits.jsonl).
+- Match: __dt__7clEzTopFv (game/MenuModeLane.cpp) 97.66 -> 100 %, unit flipped Matching (+8 fn / 2488 B): separate `signed char firstItem` for the first call (regalloc_patterns 69 / dead-truncation-reschedules-block; recorded in tools/patterns/hits.jsonl).
 - Closer, not 100 % (landed as better drafts): fn_80292D18 96.27 -> 99.85, Hinoko::Spawn 95.49 -> 99.03, fn_8022BFA8 97.42 -> 99.65, KartMovement_PhysicsStep 97.85 -> 99.49, CardSaveData_Parser 99.08 -> 99.58, KartPhysics_GroundedMovement 97.74 -> 98.44, fn_8022ACE4 98.58 -> 98.99, fn_80283154 97.93 -> 98.36, plus 8 small steps.
 - One train was refused because TransitionEffect_Dtor moved into TransitionEffect.cpp upstream (6b7996e3) while our baseline was older; rebased, retrained, merged.
 

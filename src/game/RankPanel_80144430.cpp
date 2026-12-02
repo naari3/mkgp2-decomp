@@ -97,7 +97,7 @@ void fn_80144430(RankPanel *self);
 void fn_80144500(RankPanel *self);
 void fn_801449D4(RankPanel *self);
 void fn_80144ADC(RankPanel *self);
-RankPanel *fn_80144AF0(RankPanel *self, short flag);
+RankPanel *__dt__18clCSPartsTARankingFv(RankPanel *self, short flag);
 void fn_80144C1C(RankPanel *self);
 void fn_801458A4(Pair *p);
 

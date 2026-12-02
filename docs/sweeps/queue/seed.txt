@@ -39,7 +39,7 @@ Q038|SpriteGroup_CreateOrInit | game/SpriteGroupCreate | 95.65 | Register alloca
 Q039|fn_80245E6C | game/HudFlow20Update | 98.92 | Register allocation / scheduling only
 Q040|fn_80246988 | game/RaceDigitLap | 99.90 | Register allocation / scheduling only
 Q041|fn_80243C70 | game/ItemPanelDraw | 99.97 | Register allocation / scheduling only
-Q042|fn_8021995C (MinimapHud dtor) | game/anon_80218F40_nm2 | 99.08 | Register allocation / scheduling only
+Q042|__dt__9clCrsDispFv (MinimapHud dtor) | game/anon_80218F40_nm2 | 99.08 | Register allocation / scheduling only
 Q043|fn_8021B68C (TeamIconRow::Update) | game/anon_8021B568_nm1 | 98.84 | Register allocation / scheduling only
 Q044|PCBCheck_ProcessLinks | game/PCBCheckProcess | 99.90 | Register allocation / scheduling only
 Q045|fn_80219538 (MinimapHud::UpdateMarkers) | game/anon_80218F40_nm1_tail | 85.31 | Register allocation / scheduling only
@@ -132,7 +132,7 @@ Q131|fn_8028EAA8 | triforce/amnet_nm2_rest | 99.28 | onmokoworks Codex near miss
 Q132|setupTopHalfCamera | sysdolphin/baselib/cobj_nm1 | 99.28 | onmokoworks Codex near misses (>= 99%)
 Q133|fn_80243074 | game/fn_80243074 | 99.28 | onmokoworks Codex near misses (>= 99%)
 Q134|fn_801F7F50 | game/fn_801F7F50 | 99.12 | onmokoworks Codex near misses (>= 99%)
-Q135|fn_8022CE34 | game/EnmyFaceEffect_nm1 | 99.11 | onmokoworks Codex near misses (>= 99%)
+Q135|__dt__11clEFacePolyFv | game/EnmyFaceEffect_nm1 | 99.11 | onmokoworks Codex near misses (>= 99%)
 Q136|fn_801BEDF0 | game/fn_801BAA88 | 99.11 | onmokoworks Codex near misses (>= 99%)
 Q137|HSD_LObjSetupInit | sysdolphin/baselib/lobj_init_nm | 99.07 | onmokoworks Codex near misses (>= 99%)
 Q138|AssocTree_FreeAll | game/AssocTree_FreeAll | 99.03 | onmokoworks Codex near misses (>= 99%)
@@ -173,7 +173,7 @@ Q172|CarrotItemEffect_Render | game/CarrotItemEffect_Render |  | Still inline as
 Q173|CardTaskManager_RenderOverlay | game/CardTaskManager_RenderOverlay |  | Still inline asm (the report counts these as 100%)
 Q174|RivalRun_UpdatePathFollower | game/RivalRun |  | Still inline asm (the report counts these as 100%)
 Q175|fn_801540E0 (ObjListSet deleting dtor) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
-Q176|__ct__14clCSPartsRogo2Fii (SprTexPanel ctor, dtor is fn_8014FE10) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
+Q176|__ct__14clCSPartsRogo2Fii (SprTexPanel ctor, dtor is __dt__14clCSPartsRogo2Fv) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
 Q177|fn_8015061C (RaceScene part load/release switch) | game/Scene_8014E0C4 |  | Still inline asm (the report counts these as 100%)
 Q178|RivalRun_RivalInit (RIRival ctor) | game/RivalRun |  | Still inline asm (the report counts these as 100%)
 Q179|fn_8014ADB4 (RankBoard draw) | game/CSSceneGetTitle_8014ADB4 | ~93 | Still inline asm (the report counts these as 100%)

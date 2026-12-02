@@ -1975,7 +1975,7 @@ Ghidra remain unverified.
 
 ### 19.61 Owner destructor complete closure (2026-10-04)
 
-The three360B members of dtor_801FEA70 are genuine C++ deleting destructors.
+The three360B members of __dt__23clCntSchedulerInterfaceFv are genuine C++ deleting destructors.
 Two offset-zero nonvirtual owners use typed virtual delete and throw(),
 generating their unexpected islands and40B specification EH naturally.
 The empty72B virtual lifetime restores its external vptr. Required EH order

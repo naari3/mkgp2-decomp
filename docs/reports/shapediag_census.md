@@ -105,7 +105,7 @@ Class meanings and levers: `python3 tools/shapediag.py classes`; details per fun
 | 97.76 | game/acLib_nm1 | `fn_80255154` | 226/226 | 47 | load:const-vs-copy (2), address:materialise (1) | load:const-vs-copy: target `li r12,7` / ours `mr r9,r8` |
 | 97.74 | game/KartPhysics_GroundedMovement | `KartPhysics_GroundedMovement` | 1188/1189 | 137 | load:target-reloads (1), load:ours-reloads (1), copy:target-extra (1), order:blocks (1), order:store (4), operand-order (4), select:other (1), length:other (1) | load:target-reloads: 1 reload(s); `lfs f0,236(r1)` was already loaded 42 insns earlier (6 stores, 0 calls in between; stack slot); stack float loaded twice: ... |
 | 97.74 | game/sprite/fn_8019F5BC | `fn_8019F5BC` | 285/285 | 33 | order:const (1) |  |
-| 97.66 | game/MenuModeLane | `fn_801F6178` | 139/139 | 1 | order:store (2) |  |
+| 97.66 | game/MenuModeLane | `__dt__7clEzTopFv` | 139/139 | 1 | order:store (2) |  |
 | 97.65 | triforce/acsocket_nm5 | `acBind` | 85/84 | 6 | address:materialise (2) | address:materialise: target has addix1 / ours has lix1 |
 | 97.61 | game/KartController_Update | `KartController_Update` | 1179/1180 | 93 | select:fused (1), load:ours-reloads (2), address:materialise (2), order:load (3), order:other (2), operand-order (4), stack:offset (2), length:other (2) | select:fused: ours fuses, the target does not |
 | 97.46 | triforce/ambackup_nm2 | `BackupReadRecord` | 167/167 | 3 | order:load (1) |  |

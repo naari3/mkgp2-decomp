@@ -19,7 +19,7 @@ void fn_8013B87C(void *p, int flag);
 extern void *lbl_8048EB44[];
 extern void *clCSParts_vtable_8048EE48[];
 extern void *clCSPartsResultPanel_vtable_8048EF98[];
-TripleObj *fn_801461B0(TripleObj *self, short flag);
+TripleObj *__dt__20clCSPartsWindowArrowFv(TripleObj *self, short flag);
 }
 
 #define CSPARTS_INLINE_DTOR

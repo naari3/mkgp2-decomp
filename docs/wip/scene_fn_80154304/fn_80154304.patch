@@ -117,7 +117,7 @@ index e25e68e..12360fc 100644
      void *obj1AC;
      unsigned char on1B0;
 @@ -1120,7 +1155,7 @@ void fn_80153ED0(VObj *p);
- CourseScene *fn_80153F08(CourseScene *self, short flag);
+ CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag);
  struct ObjListSetFull;
  ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
 -asm void fn_80154304(void);

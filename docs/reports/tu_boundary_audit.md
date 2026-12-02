@@ -523,8 +523,8 @@ The TU's private data forms separate clusters (foreign or unreferenced data, or 
 - .rodata: fns #1..#10 use 803C2650..803C2660, fns #11..#12 use 803C2764..803C27F4 (gap 0x104)
 - not yet matching: none (already matched code); in the second part: 0
 
-### S15. `game/DNBress_breath.cpp` at 0x80227AA4 (`fn_80227AA4`) (score 1.5)
-- status Matching, 2 functions; cut anywhere from `fn_80227AA4` to `fn_80227AA4`
+### S15. `game/DNBress_breath.cpp` at 0x80227AA4 (`__dt__9clDNBressFv`) (score 1.5)
+- status Matching, 2 functions; cut anywhere from `__dt__9clDNBressFv` to `__dt__9clDNBressFv`
 - .rodata: fns #0..#0 use 803D0278..803D02A0, fns #1..#1 use 803D0300..803D0390 (gap 0x60)
 - not yet matching: none (already matched code); in the second part: 0
 

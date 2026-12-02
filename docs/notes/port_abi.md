@@ -209,7 +209,7 @@ the array and `delete[]` calls `__destroy_new_array(p, dtor)`. A host compiler
 keeps its own cookie, so an explicit `__destroy_new_array(arr, dtor)` on an
 array made with `new T[n]` frees a wrong pointer there. Write `delete[]
 (T *)arr;` with the element class: it compiles to the same call. The two
-sites in `Scene_8014E0C4.cpp` (`fn_8014FE10` and the demo scene destructor)
+sites in `Scene_8014E0C4.cpp` (`__dt__14clCSPartsRogo2Fv` and the demo scene destructor)
 were changed this way; the code and relocations are identical, only the order
 of two undefined symbols in the object's symbol table moved, and main.dol is
 unchanged. No other source calls `__destroy_new_array` or

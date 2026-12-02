@@ -404,7 +404,7 @@ extern unsigned int lbl_806D7DEC;
 extern unsigned int lbl_806D7DF0;
 extern unsigned int lbl_806D7DF8;
 extern unsigned int RaceHud_80147470_data_8048F0C8[];
-void fn_8014205C(void *self, int flag);
+void __dt__18clCSPartsMsgWindowFv(void *self, int flag);
 void StrPcb_ClearStatusBits(void *p, int bits);
 void fn_8023CFE0(void *p, int flag);
 extern unsigned int StrHud_vtable_8048F090[];
@@ -574,7 +574,7 @@ asm void fn_80147AF4(void);
 asm void fn_80147CE8(void);
 void fn_80147EE8(StepHolder *self);
 void fn_8014816C(StepHolder *self);
-struct RecordPanel *fn_80148648(struct RecordPanel *self, short flag);
+struct RecordPanel *__dt__19clCSResultChallengeFv(struct RecordPanel *self, short flag);
 asm void fn_80148A44(void);
 void *dtor_8014917C(void *self, short flag);
 void fn_801491DC(VObj *p);
@@ -584,19 +584,19 @@ struct PtrHolder *dtor_80149320(struct PtrHolder *self, short flag) throw();
 void fn_801493B0(CountList *self);
 void fn_80149420(CdHolder *self);
 void fn_801494A4(struct CountListFull *self);
-struct CountListFull *fn_80149A88(struct CountListFull *self, short flag);
+struct CountListFull *__dt__12clCSResultGPFv(struct CountListFull *self, short flag);
 void fn_80149CD8(void);
 void fn_80149D58(VObj *p);
 void fn_80149D90(CdHolder2 *self);
 asm void fn_80149E44(void);
-HudPanel *fn_8014A890(HudPanel *self, short flag);
-struct StrPanel *fn_8014A8FC(struct StrPanel *self, short flag);
+HudPanel *__dt__20clCSPartsAppearGhostFv(HudPanel *self, short flag);
+struct StrPanel *__dt__12clCSResultTAFv(struct StrPanel *self, short flag);
 void fn_8014AC48(void *self);
 void fn_8014AD7C(VObj *p);
 asm void fn_8014ADB4(void);
 void fn_8014BBE4(struct ResultPanel *self, float alpha);
 void fn_8014BF80(struct ResultPanel *self, float alpha);
-struct ResultPanel *fn_8014C308(struct ResultPanel *self, short flag);
+struct ResultPanel *__dt__17clCSSceneAccoladeFv(struct ResultPanel *self, short flag);
 
 #pragma section R ".extab_user"
 
@@ -1664,7 +1664,7 @@ extern "C" void fn_8014BF80(ResultPanel *self, float alpha) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-extern "C" ResultPanel *fn_8014C308(ResultPanel *self, short flag) {
+extern "C" ResultPanel *__dt__17clCSSceneAccoladeFv(ResultPanel *self, short flag) {
     if (self != 0) {
         self->vt = CSSceneGetTitle_vtable_8048F118;
         fn_8013DB9C();

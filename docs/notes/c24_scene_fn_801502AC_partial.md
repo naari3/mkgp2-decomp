@@ -23,7 +23,7 @@ Best natural C++ partial: 97.068184%, 880 B. Reuses the existing matched SceneCa
 -asm void fn_801502AC(void);
 +void fn_801502AC(RaceScene *self, int part);
  unsigned char fn_80150924(unsigned char *o);
- RaceScene *fn_8015092C(RaceScene *self, short flag);
+ RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
  void fn_80150BE4(VObj *p);
 @@ -1165,7 +1165,6 @@
  

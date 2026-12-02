@@ -8,7 +8,7 @@
  * clFloatCntScheduler vtable (0x804EC814) and its RTTI record: Done is the
  * first out-of-line virtual in declaration order (the destructor is declared
  * last but keeps the inherited first slot). Both destructors are defined in
- * clFloatCntSchedule.cpp (fn_801FE970, dtor_801FEA70), which owns the
+ * clFloatCntSchedule.cpp (__dt__19clFloatCntSchedulerFv, __dt__23clCntSchedulerInterfaceFv), which owns the
  * clCntSchedulerInterface table (0x804EC1C8) and record.
  *
  * Tween (game/types/Tween.h, the float counter) keeps its

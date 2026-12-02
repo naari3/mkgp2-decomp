@@ -6,14 +6,14 @@
 #include "game/autodata.h"
 
 extern void dtor_801F63F8();
-extern void dtor_801F6B44();
+extern void __dt__8clTPLexpFv();
 extern void dtor_801F6BD0();
 extern void dtor_801F7A74();
 extern void dtor_801F7AD0();
 extern void fn_801F5FB0();
 extern void fn_801F6008();
-extern void fn_801F6178();
-extern void fn_801F6860();
+extern void __dt__7clEzTopFv();
+extern void __dt__9clTPLLoadFv();
 extern void fn_801F7B2C();
 extern void fn_801F7F50();
 extern void fn_801F8250();

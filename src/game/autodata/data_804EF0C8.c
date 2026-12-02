@@ -17,7 +17,7 @@ extern void fn_80251C98();
 extern void fn_80251CD0();
 extern void fn_80251CE8();
 extern void fn_80251CEC();
-extern void fn_80252514();
+extern void __dt__9clTimDispFv();
 extern char data_804EF0C8_rodata_803F0EE0[];
 extern char data_804EF0C8_rodata_803F0EEC[];
 extern char data_804EF0C8_rodata_803F0EF8[];

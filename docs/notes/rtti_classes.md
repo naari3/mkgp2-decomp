@@ -475,7 +475,7 @@ patchwork of four C/C++ parts) and `BtMode_BaseDtor.c`; it owns `.text`
 
 | class | table | slots |
 | --- | --- | --- |
-| clGameWorld (keyless, pure Update/Draw) | 0x8040E76C (weak, the copy mwld keeps) | `dtor_800A0688`, 0, 0 |
+| clGameWorld (keyless, pure Update/Draw) | 0x8040E76C (weak, the copy mwld keeps) | `__dt__11clGameWorldFv`, 0, 0 |
 | clGameBattle : clGameWorld (key = dtor) | 0x8040E734 | `BtMode_Dtor`, `VSMode_FrameUpdate` (Update), `RaceScene_RenderFrame` (Draw) |
 
 What the data said: the pool starts with "clGameBattle", "clGameWorld",
@@ -2122,7 +2122,7 @@ RTTI records, the three names, and the weak `VHolder<EnemyRunPath>` dtor.
   multi-function units (the 25 PhysicsState accessors and the two byte
   setters are written last-first too).
 - **All three dtors are out of line**: the target has `~clEnemyRunInterface`
-  (fn_801F05A8) right before the ctor and `~clEnemyRunType1` (fn_801F0BD4)
+  (__dt__19clEnemyRunInterfaceFv) right before the ctor and `~clEnemyRunType1` (__dt__15clEnemyRunType1Fv)
   after the weak VHolder dtor, i.e. defined second in the file. Inline ones
   land after their first user instead.
 - **The sinit is real.** The seven floats at 0x806D1930 are this TU's
@@ -2154,7 +2154,7 @@ and `anon_80203EA0*.cpp` except `anon_80203EA0_m2.cpp` (0x80202BCC..
 clMnTaskInterface of `types/clMnTaskInterface.h`, not FlowScene.h's
 FlowTask) and clMnTaskManager : clYTaskManager<clMnTaskInterface> (the
 template of `types/clYTaskManager.h`; its functions and the weak
-~clMnTaskManager copy fn_801F4BA0 live in the NamCam TU). The compiler emits the three tables, base lists, six RTTI records and
+~clMnTaskManager copy __dt__15clMnTaskManagerFv live in the NamCam TU). The compiler emits the three tables, base lists, six RTTI records and
 names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 
 - **TU bounds.** .data 804EC370..804EC418 (bases, coin table, Update's jump
@@ -2410,7 +2410,7 @@ How the layout came out (all from the compiler, no table payload):
   table; clGetCoinLine declares `Update` first (key 80224260), so its table
   comes after the jump table, followed by SumLine/Perfect/CoinSum.
 - `~clGetCoinLine` is inline: the target inlines it into `~clGetSumLine`
-  and emits the out-of-line copy (dtor_80220780) right after the first
+  and emits the out-of-line copy (__dt__13clGetCoinLineFv) right after the first
   user, the clGetSumLine constructor. The NextWnd/ItemWnd constructors are
   ordinary out-of-line functions.
 - nsMenuUtil::clFilterNode is fully inline (as in clFlowGpPlease.cpp): the
@@ -2457,7 +2457,7 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
   pure, KillAll/Find/Add = fn_801F4D3C/4DC0/4DF0 defined out of the class in
   this unit) and `clMnTaskManager` (declared here only: Update/Draw declared
   before the destructor so the key function is Update, keyed in the popup
-  unit; this unit's ~clMnTaskManager is fn_801F4BA0). The counters are
+  unit; this unit's ~clMnTaskManager is __dt__15clMnTaskManagerFv). The counters are
   declared under their real names (clCounterInterface / clIntCounter /
   clFloatCounter) so their names land in the pool.
 - `fn_80271340(task, 0, lbl_806D0028, lbl_806D0020, 0)` is
@@ -2644,7 +2644,7 @@ builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
   `~clYTaskManager() { KillAll(); tasks.clear(); }`), so the key function is
   Update and the strong vtable lands here. Their weak copies (and the two
   `__list_deleter::erase`) are renamed to the clTimeupDisp TU's
-  fn_8020EB94 / fn_8020EC70 / fn_8012215C / DoublyLinkedList_EraseRange and
+  __dt__14clCTaskManagerFv / fn_8020EC70 / fn_8012215C / DoublyLinkedList_EraseRange and
   mwld drops them, as it drops the weak clYTaskManager table (renamed to
   lbl_804ECAC0). Both destructors compile byte-identical to the target here.
 - Sort matched only with `ta`, `tb` declared first and `tb = *b` assigned
@@ -2718,10 +2718,10 @@ order and no `extab_order`/`text_order` entry is needed.
   `Update` by deferred inlining; the split `_nm1`/`_set` pair only existed to
   get the inline and the out-of-line copy in separate units.
 - The weak copies this TU emits are renamed to the copies mwld already keeps
-  and drop out: `~clFloatCntScheduler` = fn_801FE970,
-  `~clCntSchedulerInterface` = dtor_801FEA70 (with its table lbl_804EC1C8),
+  and drop out: `~clFloatCntScheduler` = __dt__19clFloatCntSchedulerFv,
+  `~clCntSchedulerInterface` = __dt__23clCntSchedulerInterfaceFv (with its table lbl_804EC1C8),
   `~VHolder<Tween>` = dtor_801F4A80, `~Tween` = TweenInterp_Dtor,
-  `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = fn_801FE8B8.
+  `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = __dt__18clFloatCntScheduleFv.
 - `.rodata`: MWCC puts the four class names after the Draw format strings and
   the digit tables, and `clCntSchedulerInterface` before `clFloatCntScheduler`;
   `tools/data_order.json` restores the target order (marked fakematch).

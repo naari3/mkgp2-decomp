@@ -8,7 +8,7 @@
 extern void fn_8020BD68();
 extern void fn_8020BDC4();
 extern void fn_8020C21C();
-extern void fn_8020C290();
+extern void __dt__18clMnSystem01SingleFv();
 extern void fn_8020C650();
 extern void fn_8020C69C();
 extern void fn_8020C7BC();

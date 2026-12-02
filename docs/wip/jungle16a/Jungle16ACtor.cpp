@@ -180,7 +180,7 @@ extern void MemoryManager_TimedFree(void *);
 
 #pragma exceptions on
 
-CourseObj8016AABC *fn_8016AABC(CourseObj8016AABC *self, short flag) {
+CourseObj8016AABC *__dt__11clDKOstrichFv(CourseObj8016AABC *self, short flag) {
     if (self) {
         self->vtable = Jungle16A_vtable_80491054;
         Object_DtorWithGXSync(self->model, 1);

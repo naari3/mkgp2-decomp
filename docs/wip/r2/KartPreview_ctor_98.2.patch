@@ -25,7 +25,7 @@ index 9d90b15..1b8c2f3 100644
  extern char KartPreview_data_8048EAD8[];
  extern char clCSModelInterface_vtable_8048EAE8[];
  
-@@ -319,20 +319,138 @@ KartPreview *fn_8013CB10(KartPreview *p, short flag) {
+@@ -319,20 +319,138 @@ KartPreview *__dt__13clCSKartModelFv(KartPreview *p, short flag) {
      return p;
  }
  

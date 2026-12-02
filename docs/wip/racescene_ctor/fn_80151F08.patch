@@ -48,7 +48,7 @@ index 8777e0e..db771ce 100644
  extern unsigned int lbl_8041BC00[];
  extern char *Scene_8014E0C4_data_8048F178[];
  extern void C_MTXLookAt(float m[3][4], const struct Vec3f *eye, const struct Vec3f *up, const struct Vec3f *target);
-@@ -1085,7 +1085,7 @@ RaceScene *fn_8015092C(RaceScene *self, short flag);
+@@ -1085,7 +1085,7 @@ RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
  void fn_80150BE4(VObj *p);
  void fn_80150C1C(RaceScene *self);
  asm void fn_80151234(void);
@@ -56,7 +56,7 @@ index 8777e0e..db771ce 100644
 +extern "C" void __ct__15clCSPartsSales2FUci();
  void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
  void fn_80152930(VObj *p);
- Base *fn_80152968(Base *self, short flag);
+ Base *__dt__14clCSPartsTitleFv(Base *self, short flag);
 @@ -1168,7 +1168,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
  
  __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_fn_80151234 = { 0x408A0000, 0x000004B4, 0x00000010, 0x00000000, 0x8A800018, (void *)&MemoryManager_TimedFree };

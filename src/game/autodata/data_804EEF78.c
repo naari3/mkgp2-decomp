@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void dtor_8024CED0();
+extern void __dt__12clRsContinueFv();
 extern void fn_80249E0C();
 extern void fn_80249E78();
 extern void fn_8024B0A0();
@@ -17,21 +17,21 @@ extern void fn_8024BE64();
 extern void fn_8024BE9C();
 extern void fn_8024C018();
 extern void fn_8024C0BC();
-extern void fn_8024C284();
+extern void __dt__14clRsContinueBTFv();
 extern void fn_8024C3AC();
 extern void fn_8024C4B4();
 extern void fn_8024C52C();
-extern void fn_8024C6F0();
+extern void __dt__14clRsContinueTAFv();
 extern void fn_8024C818();
 extern void fn_8024C944();
 extern void fn_8024C9E0();
-extern void fn_8024CBC0();
+extern void __dt__14clRsContinueGPFv();
 extern void fn_8024CCE8();
 extern void fn_8024CD54();
 extern void fn_8024CFE8();
 extern void fn_8024D02C();
 extern void fn_8024D108();
-extern void fn_8024D17C();
+extern void __dt__14clRsContinue00Fv();
 extern char lbl_806D08F0[];
 extern char lbl_806D08F8[];
 extern char data_804EEE60_data_806D0930[];

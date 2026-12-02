@@ -11,7 +11,7 @@ extern void fn_801E08A0();
 extern void fn_801E091C();
 extern void fn_801E0924();
 extern void fn_801E092C();
-extern void fn_801E093C();
+extern void __dt__14clEnemyHitJumpFv();
 extern char lbl_806CFF20[];
 extern char data_804E21B0_data_806CFF28[];
 

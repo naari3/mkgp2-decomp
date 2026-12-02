@@ -321,10 +321,10 @@ index 3a68648..f21afdb 100644
 -    KartItem_Dtor_L_8004E5C4:
 -    addi r3, r29, 0xc
 -    li r4, 0x0
--    bl dtor_800AA888
+-    bl __dt__13clHitReactionFv
 -    mr r3, r29
 -    li r4, 0x0
--    bl dtor_80060024
+-    bl __dt__18clItemBoxResponderFv
 -    extsh. r0, r30
 -    ble KartItem_Dtor_L_8004E5EC
 -    mr r3, r29
@@ -471,8 +471,8 @@ index 3a68648..f21afdb 100644
 +        self->driver.~KartItemOwn();
 +        self->car.~KartItemOwn();
 +        self->audio.~KartItemOwn();
-+        ((void (*)(void *, int))dtor_800AA888)(&self->warpVptr, 0);
-+        ((void (*)(void *, int))dtor_80060024)(self, 0);
++        ((void (*)(void *, int))__dt__13clHitReactionFv)(&self->warpVptr, 0);
++        ((void (*)(void *, int))__dt__18clItemBoxResponderFv)(self, 0);
 +        if (flag > 0) {
 +            MemoryManager_TimedFree(self);
 +        }

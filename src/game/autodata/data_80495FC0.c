@@ -9,13 +9,13 @@
 extern void fn_8016A26C();
 extern void fn_80196028();
 extern void fn_8019618C();
-extern void fn_80196758();
+extern void __dt__11clWCBlossomFv();
 extern void fn_80197130();
 extern void fn_801972E0();
-extern void fn_80197C84();
+extern void __dt__8clWCSnowFv();
 extern void fn_80197F24();
 extern void fn_801980C8();
-extern void fn_801986D8();
+extern void __dt__11clWCYukinkoFv();
 extern char data_80495F98_data_806CFCC0[];
 extern char data_80495F98_data_806CFCC8[];
 extern char data_80495F98_data_806CFCD8[];

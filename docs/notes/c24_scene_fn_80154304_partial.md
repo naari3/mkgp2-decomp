@@ -123,7 +123,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
      void *obj1AC;
      unsigned char on1B0;
 @@ -1117,7 +1153,7 @@
- CourseScene *fn_80153F08(CourseScene *self, short flag);
+ CourseScene *__dt__14clCSPartsSalesFv(CourseScene *self, short flag);
  struct ObjListSetFull;
  ObjListSetFull *fn_801540E0(ObjListSetFull *o, short flag);
 -asm void fn_80154304(void);

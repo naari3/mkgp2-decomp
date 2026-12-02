@@ -790,7 +790,7 @@ void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
 void fn_8014017C(void *p);
-void dtor_80060024(void *p, int flag);
+void __dt__18clItemBoxResponderFv(void *p, int flag);
 void fn_8013A6F8(void);
 void fn_80173CC4(void *o, int flag);
 extern VObj *lbl_806D10D0;

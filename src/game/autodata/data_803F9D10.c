@@ -7,7 +7,7 @@
 
 extern void clItemBoxManager_Dtor();
 extern void dtor_8005FF74();
-extern void dtor_80060024();
+extern void __dt__18clItemBoxResponderFv();
 extern char lbl_806CEEA8[];
 extern char data_803F9CD8_data_806CEEB0[];
 extern char clItemBoxResponder_data_806CEEB8[];

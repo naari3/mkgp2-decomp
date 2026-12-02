@@ -241,8 +241,8 @@ extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 extern void WarpZone_VtableTrim();
 extern void __unexpected();
 extern void clItemBoxResponder_Ctor();
-extern void dtor_80060024();
-extern void dtor_800AA888();
+extern void __dt__18clItemBoxResponderFv();
+extern void __dt__13clHitReactionFv();
 extern void dtor_80209180(void *, int);
 extern void fn_8019A4E0(void *, float *);
 extern void fn_8019A6A4(void *, float *); /* ForwardToCarMovement_8019a6a4 forwards its own second argument (r4 is left alone) */
@@ -4148,8 +4148,8 @@ extern "C" void *KartItem_Dtor(KartItemObj *self, short flag) { /* 0x8004E2B0 si
         self->driver.~KartItemOwn_Owned80052C48();
         self->car.~KartItemOwn_Owned80052CC4();
         self->audio.~KartItemOwn_Owned80052D40();
-        ((void (*)(void *, int))dtor_800AA888)(&self->warpVptr, 0);
-        ((void (*)(void *, int))dtor_80060024)(self, 0);
+        ((void (*)(void *, int))__dt__13clHitReactionFv)(&self->warpVptr, 0);
+        ((void (*)(void *, int))__dt__18clItemBoxResponderFv)(self, 0);
         if (flag > 0) {
             MemoryManager_TimedFree(self);
         }

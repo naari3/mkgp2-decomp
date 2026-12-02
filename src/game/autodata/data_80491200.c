@@ -6,16 +6,16 @@
 #include "game/autodata.h"
 
 extern void fn_801702E0();
-extern void fn_801704A0();
+extern void __dt__11clKPThunderFv();
 extern void fn_801706C8();
 extern void fn_801707FC();
-extern void fn_801709FC();
+extern void __dt__8clKPTrapFv();
 extern void fn_80170EE0();
 extern void fn_80171190();
-extern void fn_801714E8();
+extern void __dt__12clLavaSplashFv();
 extern void fn_80171754();
 extern void fn_80171940();
-extern void fn_80171C2C();
+extern void __dt__11clLensFlareFv();
 extern char lbl_8036DD5C[];
 extern char lbl_8036DD6C[];
 extern char lbl_8036DD7C[];

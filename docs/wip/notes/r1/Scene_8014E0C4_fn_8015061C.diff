@@ -42,7 +42,7 @@ index 21c0389..ac061e3 100644
  asm void fn_801502AC(void);
 -asm void fn_8015061C(void);
  unsigned char fn_80150924(unsigned char *o);
- RaceScene *fn_8015092C(RaceScene *self, short flag);
+ RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
  void fn_80150BE4(VObj *p);
 @@ -1162,7 +1161,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
  __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; unsigned int f15; void *f16; unsigned int f17; void *f18; unsigned int f19; unsigned int f20; void *f21; } extab_fn_801500F4 = { 0x300A0000, 0x00000060, 0x00050038, 0x00000094, 0x00000030, 0x000000D4, 0x00000038, 0x000000DC, 0x00090044, 0x00000120, 0x000C0038, 0x00000000, 0x0A80001A, (void *)&MemoryManager_TimedFree, 0x8680001D, 0x00000000, (void *)&dtor_801577D4, 0x0A80001C, (void *)&MemoryManager_Free, 0x8680001D, 0x00000000, (void *)&dtor_801577D4 };

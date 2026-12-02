@@ -423,7 +423,7 @@ c7_s10: WarpZone_CalcEdgeVectors is naturally modeled as a constructor of a 0x50
 ## c7_m8_20261105
 Source: Codex worker c7_m8_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-New Menu801F0CC0 reconstruction: final helper fn_801F2690 owns extab 80016E94, before the first method extab 80016E9C. This reversed dependency spans all 25 functions through 801F26C8; no safe positive subset split. A real destructor with delete[] sprites, context cleanup and VHolder<FlowFaderI> member reproduces fn_801F25BC text exactly. Native source remains NonMatching; no linked gain claimed.
+New Menu801F0CC0 reconstruction: final helper fn_801F2690 owns extab 80016E94, before the first method extab 80016E9C. This reversed dependency spans all 25 functions through 801F26C8; no safe positive subset split. A real destructor with delete[] sprites, context cleanup and VHolder<FlowFaderI> member reproduces __dt__8clEzMenuFv text exactly. Native source remains NonMatching; no linked gain claimed.
 
 ## c7_s13_20261105
 Source: Codex worker c7_s13_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1284 B.
@@ -443,7 +443,7 @@ c7_m9 partial: NamCamFlow group 801F2B70..801F4D3C has no safe internal EH cut. 
 ## c7_m10_20261105
 Source: Codex worker c7_m10_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-MenuModeLane 801F5BF4: inline MenuScene constructor must be visible before the owning MenuMode constructor. Add an undefined first-declared virtual key to suppress synthetic MenuScene vtable emission. Use inline MenuWidget::SetPosition(x,y) to capture each pointer once: direct widgets[i]->x/y writes caused three extra pointer reloads; method form gives exact 956-byte text and all owned EH. fn_801F6178 remains NonMatching after three hypotheses, despite the other seven functions and owned EH being exact. Reversed EH group 801F5A9C..801F6454 cannot be split to promote the exact subset.
+MenuModeLane 801F5BF4: inline MenuScene constructor must be visible before the owning MenuMode constructor. Add an undefined first-declared virtual key to suppress synthetic MenuScene vtable emission. Use inline MenuWidget::SetPosition(x,y) to capture each pointer once: direct widgets[i]->x/y writes caused three extra pointer reloads; method form gives exact 956-byte text and all owned EH. __dt__7clEzTopFv remains NonMatching after three hypotheses, despite the other seven functions and owned EH being exact. Reversed EH group 801F5A9C..801F6454 cannot be split to promote the exact subset.
 
 ## c7_s21_20261105
 Source: Codex worker c7_s21_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 1432 B.
@@ -508,7 +508,7 @@ c8_s44: fn_801CE918 and fn_801CEB78 match 2160B text plus 160B EH, 24B index and
 ## c8_s45_20261105
 Source: Codex worker c8_s45_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 272 B.
 
-fn_801D1D9C (272B) matches natively with a nontrivial copy constructor on its single-pointer iterator: CW then uses the hidden return destination for DoublyLinkedList_EraseRange and emits exact stack argument slots. Trivial aggregate iterator returns use a register instead and diverge. Three nested list null checks reproduce the inlined destructor chain. Text and 8B/12B EH sections are 100%, full DOL SHA-1 OK.
+__dt__14clFlowBtPleaseFv (272B) matches natively with a nontrivial copy constructor on its single-pointer iterator: CW then uses the hidden return destination for DoublyLinkedList_EraseRange and emits exact stack argument slots. Trivial aggregate iterator returns use a register instead and diverge. Three nested list null checks reproduce the inlined destructor chain. Text and 8B/12B EH sections are 100%, full DOL SHA-1 OK.
 
 ## c8_s49_20261105
 Source: Codex worker c8_s49_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 2356 B.
@@ -523,7 +523,7 @@ c8_s52: AI_SystemInit genuine member-owner constructor/new AIKart gives exact 70
 ## c8_s51_20261105
 Source: Codex worker c8_s51_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 496 B.
 
-fn_801E81D8 (AIKart deleting wrapper) matches 496 B text plus 264 B EH and 12 B index using canonical AIKart/AIOwn<T>, explicit reverse-order holder destruction, and real throw() destructor EH. A nullable cast from AIKart* to its secondary AIWarpResponder base added three instructions even inside the outer self guard; passing &self->AIWarpResponder::vptr to the existing C ABI base destructor avoids that adjustment and gives exact output. No manual EH or opcode emission is used. Full source-linked DOL SHA-1 verified.
+__dt__12clEnemyThinkFv (AIKart deleting wrapper) matches 496 B text plus 264 B EH and 12 B index using canonical AIKart/AIOwn<T>, explicit reverse-order holder destruction, and real throw() destructor EH. A nullable cast from AIKart* to its secondary AIWarpResponder base added three instructions even inside the outer self guard; passing &self->AIWarpResponder::vptr to the existing C ABI base destructor avoids that adjustment and gives exact output. No manual EH or opcode emission is used. Full source-linked DOL SHA-1 verified.
 
 ## c8_s53_20261105
 Source: Codex worker c8_s53_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -568,7 +568,7 @@ c8_s54: EnemyRun_BaseInit 801F0644 is a genuine constructor with VHolder<EnemyRu
 ## c8_s63_20261105
 Source: Codex worker c8_s63_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 792 B.
 
-c8_s63: fn_80243A24 native new ItemListHud(layer) using existing HudPart and VHolder<FlowFaderF> yields exact 340B text and 56B owned EH. Its reverse-loop destructor fn_80243B78 is exact 248B with -use_lmw_stmw on; canonical throw() holder generates specification EH. Three exact independent blobs give 792B native gain with source-linked DOL SHA-1 OK. fn_80243C70 Draw uses canonical ResCtrl scopes plus real new PanelItem: 99.96689%, exact size and owned EH. Inline DrawPanelItem recovers GPR homes, captured SetPos helpers remove reloads; final f30 vs target f28 range remains, so kept NonMatching after three structural hypotheses.
+c8_s63: fn_80243A24 native new ItemListHud(layer) using existing HudPart and VHolder<FlowFaderF> yields exact 340B text and 56B owned EH. Its reverse-loop destructor __dt__10clMrrDisp2Fv is exact 248B with -use_lmw_stmw on; canonical throw() holder generates specification EH. Three exact independent blobs give 792B native gain with source-linked DOL SHA-1 OK. fn_80243C70 Draw uses canonical ResCtrl scopes plus real new PanelItem: 99.96689%, exact size and owned EH. Inline DrawPanelItem recovers GPR homes, captured SetPos helpers remove reloads; final f30 vs target f28 range remains, so kept NonMatching after three structural hypotheses.
 
 ## c8_s64_20261105
 Source: Codex worker c8_s64_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 3 fn / 1020 B.
@@ -583,7 +583,7 @@ c8_s65: four new singleton ItemUseEffect TUs at 80244840..80245420 match 3040 B 
 ## c8_s66_20261105
 Source: Codex worker c8_s66_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 4 fn / 956 B.
 
-c8_s66: fn_802455EC text can match with one VHolder<T> type, but EH then incorrectly merges all SPECIFICATION actions. A distinct byte-tween type for the final member versus shared float-tween type for the first two reproduces exact 92-byte EH. ResCtrl Show(self->x,self->y,z) evaluates y before x; staging x and y locals restores target load order in fn_80245420/fn_80245704. Native source-linked 4 fn/956 B and full DOL SHA-1 verified.
+c8_s66: __dt__15clMrrItemEffectFv text can match with one VHolder<T> type, but EH then incorrectly merges all SPECIFICATION actions. A distinct byte-tween type for the final member versus shared float-tween type for the first two reproduces exact 92-byte EH. ResCtrl Show(self->x,self->y,z) evaluates y before x; staging x and y locals restores target load order in fn_80245420/fn_80245704. Native source-linked 4 fn/956 B and full DOL SHA-1 verified.
 
 ## c8_s70_20261105
 Source: Codex worker c8_s70_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 552 B.
@@ -928,7 +928,7 @@ c16_u16 ItemWnd::Setup 8021F508: fresh baseline88.15076 vs report88.83. A TU-pri
 ## c16_u20_20261106
 Source: Codex worker c16_u20_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c16_u20 fn_80225124 singleton destructor: canonical DeleteSprite(spr) fixes target conditional null assignment and improves fresh88.304344 to89.5 (176 vs184 B). Target zero r31 live across Sprite_Destroy remains absent; replacement-parameter helper invariant, pointer-return helper88.41304. Existing compiler emits unowned24B clCSSceneBanner vtable, another blocker for promotion. EH87.5/index91.66667 unchanged. Remains NonMatching after3 hypotheses; full fallback DOL SHA1 exact; zero native gain.
+c16_u20 __dt__16clCSSceneGetRaceFv singleton destructor: canonical DeleteSprite(spr) fixes target conditional null assignment and improves fresh88.304344 to89.5 (176 vs184 B). Target zero r31 live across Sprite_Destroy remains absent; replacement-parameter helper invariant, pointer-return helper88.41304. Existing compiler emits unowned24B clCSSceneBanner vtable, another blocker for promotion. EH87.5/index91.66667 unchanged. Remains NonMatching after3 hypotheses; full fallback DOL SHA1 exact; zero native gain.
 
 ## c16_u21_20261106
 Source: Codex worker c16_u21_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1863,7 +1863,7 @@ c21_u25: GC/2.6 NameEntry Draw improves 93.30986->96.356804 with nested static i
 ## c21_u31_20261108
 Source: Codex worker c21_u31_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c21_u31: fn_8022D9E4 UpdBanana natural C++ reaches100%/1928B. Make Vec3c::RotationMatrix non-const and MakeMtxVec rotation argument Vec3c&, then declare captured angles rz,ry,rx. Non-const member fixes first6 FPR rows (99.87552); directed declaration swap fixes remaining12. Changed anonymous EH IDs357/358 bridged add-only; positive0.4f/1.2f in UpdStar use actual extern labels668/66C so later IDs/bridges remain exact. All14 funcs/owned sections100%, DOL fallbackSHA1exact. IMPORTANT inherited fn_8022CE34 opt_lifetimes off is a fakematch fromab1308c7; removing it leaves99.44444/12r26-r28 operand rows. Five natural destructor probes fail; restore inherited source and keepNM rather than count it. No native gain.
+c21_u31: fn_8022D9E4 UpdBanana natural C++ reaches100%/1928B. Make Vec3c::RotationMatrix non-const and MakeMtxVec rotation argument Vec3c&, then declare captured angles rz,ry,rx. Non-const member fixes first6 FPR rows (99.87552); directed declaration swap fixes remaining12. Changed anonymous EH IDs357/358 bridged add-only; positive0.4f/1.2f in UpdStar use actual extern labels668/66C so later IDs/bridges remain exact. All14 funcs/owned sections100%, DOL fallbackSHA1exact. IMPORTANT inherited __dt__11clEFacePolyFv opt_lifetimes off is a fakematch fromab1308c7; removing it leaves99.44444/12r26-r28 operand rows. Five natural destructor probes fail; restore inherited source and keepNM rather than count it. No native gain.
 
 ## c21_u37_20261108
 Source: Codex worker c21_u37_20261108 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

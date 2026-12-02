@@ -98,7 +98,7 @@
 92.98 0x80283154 fn_80283154 triforce/jvsio 3304
 92.88 0x80235fa4 fn_80235FA4 game/FlowCardCheck_nm1 1100
 92.74 0x8007cabc PtrVec_Reserve game/SpecialFaceMesh_Raycast 408
-92.73 0x801f6178 fn_801F6178 game/MenuModeLane 556
+92.73 0x801f6178 __dt__7clEzTopFv game/MenuModeLane 556
 92.49 0x80086170 PCBComm_Process game/PCBCommLifecycle 1184
 92.24 0x8007be70 SpecialFaceMesh_Raycast game/SpecialFaceMesh_Raycast 396
 92.22 0x801c1964 fn_801C1964 game/fn_801BAA88 324

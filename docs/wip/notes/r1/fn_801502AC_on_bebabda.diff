@@ -28,7 +28,7 @@ index e25e68e..adda9ef 100644
 +void fn_801502AC(RaceScene *self, int part);
  asm void fn_8015061C(void);
  unsigned char fn_80150924(unsigned char *o);
- RaceScene *fn_8015092C(RaceScene *self, short flag);
+ RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
 @@ -1567,7 +1567,6 @@ extern void TornadoEffect_Ctor();
  extern void __construct_array();
  extern void clItemBoxResponder_Ctor();

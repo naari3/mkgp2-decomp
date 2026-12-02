@@ -79,7 +79,7 @@
 77 32 src/triforce/ambackup_nm2.c triforce/ambackup_nm2 fn_802889AC 1.3
 78 34 src/game/AI_CalcTargetSpeed_PairTracking.c game/AI_CalcTargetSpeed_PairTracking AI_CalcTargetSpeed_PairTracking -
 79 34 src/game/TransitionEffect.cpp game/TransitionEffect TransitionEffect_Tick -
-80 35 src/game/EnmyFaceEffect_nm1.cpp game/EnmyFaceEffect_nm1 fn_8022CE34 -
+80 35 src/game/EnmyFaceEffect_nm1.cpp game/EnmyFaceEffect_nm1 __dt__11clEFacePolyFv -
 81 36 src/game/AI_CalcGPTargetSpeed.c game/AI_CalcGPTargetSpeed AI_CalcGPTargetSpeed -
 82 36 src/game/anon_8021BC44.cpp game/anon_8021BC44 fn_8021E714 -
 83 37 src/game/anon_8021BC44.cpp game/anon_8021BC44 fn_8021E0FC -

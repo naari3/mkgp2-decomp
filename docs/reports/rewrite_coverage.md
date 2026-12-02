@@ -240,7 +240,7 @@ A rule 'applies' when its trigger holds; that says the rule is worth trying, not
 | fn_80292AD8 (triforce/acsocket_nm6) | 93.42 | saved+volatile/reg+sched/param | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | fn_80286864 (triforce/random_nm1) | 92.98 | r0/reg+sched/address_calc | - | `real-definition-type`, `inline-boundary`, `pragma-opt-off` |
 | ExplosionTumble_Init (game/ExplosionTumble_Init) | 92.82 | mixed/reg+other/load | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
-| fn_801F6178 (game/MenuModeLane) | 92.73 | volatile/reg+sched/const | - | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
+| __dt__7clEzTopFv (game/MenuModeLane) | 92.73 | volatile/reg+sched/const | - | `real-definition-type`, `inline-boundary`, `literal-vs-extern` |
 | PCBComm_Process (game/PCBCommLifecycle) | 92.70 | saved/reg+other/param | - | `real-definition-type`, `pragma-opt-off`, `compiler-version` |
 | fn_801E32C8 (game/fn_801DEF94) | 92.67 | saved+volatile/reg+other/other | - | `real-definition-type`, `loop-index-shape`, `pragma-opt-off` |
 | PCBComm_SendToAllPeers (game/PCBCommSendPeers) | 92.40 | saved+volatile/reg+other/global | - | `real-definition-type`, `pragma-opt-off`, `data-ownership` |

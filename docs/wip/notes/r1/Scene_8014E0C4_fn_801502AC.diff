@@ -32,7 +32,7 @@ index 8777e0e..0936168 100644
 +void fn_801502AC(RaceScene *self, int part);
  asm void fn_8015061C(void);
  unsigned char fn_80150924(unsigned char *o);
- RaceScene *fn_8015092C(RaceScene *self, short flag);
+ RaceScene *__dt__15clCSPartsSales2Fv(RaceScene *self, short flag);
 @@ -2955,245 +2955,160 @@ extern "C" asm void __ct__14clCSPartsRogo2Fii(void) { /* 0x801500F4 size:0x1B8 */
      blr
  }
@@ -431,7 +431,7 @@ index 8777e0e..0936168 100644
  extern "C" asm void fn_8015061C(void) { /* 0x8015061C size:0x308 */
      nofralloc
      stwu r1, -0x20(r1)
-@@ -6871,15 +6786,6 @@ extern "C" CoursePanel *fn_80155774(CoursePanel *self, short flag) {
+@@ -6871,15 +6786,6 @@ extern "C" CoursePanel *__dt__16clCSPartsExplainFv(CoursePanel *self, short flag) {
      return self;
  }
  

@@ -28,7 +28,7 @@ the function.
   TransitionEffect_Tick f5794532, Terrain_GetSlipFactor ddea2657,
   FrameUpdate b2d2c8c2, ClSound_InitSoundSystem 52fc7340.
 - `opt_lifetimes off`: fn_80243C70 faec04c4, acModifyMyIPaddr 13b9e455,
-  fn_8022CE34 ab1308c7, fn_8020615C 2d1f58a7,
+  __dt__11clEFacePolyFv ab1308c7, fn_8020615C 2d1f58a7,
   clItemBoxManager_Update_Inner 3443a77c.
 - `opt_propagation off`: fn_8021E0FC 52fc7340, AI_CalcVSTargetSpeed hint
   dc4a7882.

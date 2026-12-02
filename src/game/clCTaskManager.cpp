@@ -1,7 +1,7 @@
 /*
  * clCTaskManager (0x8020F02C..0x8020F220): the list that runs clCTaskInterface
  * tasks. A real class: the compiler emits its base list, vtable (804ECB44) and
- * RTTI, and the inline destructors (fn_8020EB94, fn_8020EC70) as weak copies
+ * RTTI, and the inline destructors (__dt__14clCTaskManagerFv, fn_8020EC70) as weak copies
  * that the linker drops in favour of the clTimeupDisp unit's. Definitions are
  * in reverse address order (-inline deferred). See docs/notes/rtti_classes.md,
  * "clCTaskManager".

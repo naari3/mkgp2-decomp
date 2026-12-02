@@ -20,7 +20,7 @@ index 21c0389..d9a3988 100644
  int isJapanese(void);
  extern unsigned int g_kartStartSlot;
  extern unsigned int lbl_806D7F68;
-@@ -1079,7 +1079,7 @@ Base *fn_8014FE10(Base *self, short flag);
+@@ -1079,7 +1079,7 @@ Base *__dt__14clCSPartsRogo2Fv(Base *self, short flag);
  void fn_8014FEC4(VObj *p);
  void fn_8014FEFC(TextPanelB *self);
  void fn_80150004(TextPanel *self);
