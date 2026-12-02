@@ -20,12 +20,6 @@ extern "C" void Sprite_Destroy(void *s, int flag);
 #include "game/types/nsMenuUtil.h"
 typedef nsMenuUtil::clMenuNode PanelItem;
 typedef nsMenuUtil::clSpriteNode PanelIcon;
-struct PanelEntry {
-    char pad0[0xc];
-    unsigned char on;
-    char padD[3];
-    float f10, f14, f18, f1c, f20;
-};
 #include "game/types/MenuNodeVector.h"
 typedef PtrVector<PanelItem *> EntryVec;
 struct Sprite;
@@ -143,9 +137,9 @@ inline Cursor::Cursor() {
 #include "game/CSParts.h"
 struct clCSPartsTARanking : clCSPartsInerface {
     unsigned char visible;
-    float f1c;
+    float timer;
     int state;
-    unsigned char b24;
+    unsigned char done;
     float xs[0x26];
     EntryVec vec;
     CursorPtr cursor;
@@ -197,14 +191,14 @@ static inline void DrawItem(PanelItem *p)
         }
     }
 }
-static inline void SetEntry(PanelEntry *e, float y)
+static inline void SetEntry(PanelItem *e, float y)
 {
-    e->f10 = lbl_806D7AF0;
-    e->f14 = lbl_806D7AE4;
-    e->f18 = y;
-    e->f1c = lbl_806D7AE4;
-    e->f20 = lbl_806D7AF0;
-    e->on = 1;
+    e->tw[0].from = lbl_806D7AF0;
+    e->tw[0].to = lbl_806D7AE4;
+    e->tw[0].speed = y;
+    e->tw[0].t = lbl_806D7AE4;
+    e->tw[0].value = lbl_806D7AF0;
+    e->tw[0].on = 1;
 }
 
 
@@ -266,7 +260,7 @@ extern "C++" void nsMenuUtil::clMenuNode::Draw() {}
 
 extern "C++" nsMenuUtil::clSpriteNode::~clSpriteNode() {}
 
-extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), f1c(0.0f), state(0), b24(0), cursor(new Cursor)
+extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(0), done(0), cursor(new Cursor)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
@@ -282,7 +276,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0),
     delete s;
 }
 
-extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), f1c(0.0f), state(0), b24(0), cursor(new Cursor)
+extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(0), done(0), cursor(new Cursor)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
@@ -401,20 +395,20 @@ extern "C++" clCSPartsTARanking::~clCSPartsTARanking() {
 extern "C++" void clCSPartsTARanking::m0C() {
     RankPanel *self = this;
     self->state = 1;
-    self->f1c = lbl_806D7AE4;
+    self->timer = lbl_806D7AE4;
 }
 
 extern "C++" void clCSPartsTARanking::m10() {
     RankPanel *self = this;
     self->state = 3;
-    self->f1c = lbl_806D7AE4;
-    PanelEntry *e;
-    e = (PanelEntry *)self->vec.at(0x17d);
-    e->f10 = lbl_806D7AF0; e->f14 = lbl_806D7AE4; e->f18 = lbl_806D7AF8; e->f1c = lbl_806D7AE4; e->f20 = lbl_806D7AF0; e->on = 1;
-    e = (PanelEntry *)self->vec.at(0x17e);
-    e->f10 = lbl_806D7AF0; e->f14 = lbl_806D7AE4; e->f18 = lbl_806D7B08; e->f1c = lbl_806D7AE4; e->f20 = lbl_806D7AF0; e->on = 1;
-    e = (PanelEntry *)self->vec.at(0x17f);
-    e->f10 = lbl_806D7AF0; e->f14 = lbl_806D7AE4; e->f18 = lbl_806D7B08; e->f1c = lbl_806D7AE4; e->f20 = lbl_806D7AF0; e->on = 1;
+    self->timer = lbl_806D7AE4;
+    PanelItem *e;
+    e = (PanelItem *)self->vec.at(0x17d);
+    e->tw[0].from = lbl_806D7AF0; e->tw[0].to = lbl_806D7AE4; e->tw[0].speed = lbl_806D7AF8; e->tw[0].t = lbl_806D7AE4; e->tw[0].value = lbl_806D7AF0; e->tw[0].on = 1;
+    e = (PanelItem *)self->vec.at(0x17e);
+    e->tw[0].from = lbl_806D7AF0; e->tw[0].to = lbl_806D7AE4; e->tw[0].speed = lbl_806D7B08; e->tw[0].t = lbl_806D7AE4; e->tw[0].value = lbl_806D7AF0; e->tw[0].on = 1;
+    e = (PanelItem *)self->vec.at(0x17f);
+    e->tw[0].from = lbl_806D7AF0; e->tw[0].to = lbl_806D7AE4; e->tw[0].speed = lbl_806D7B08; e->tw[0].t = lbl_806D7AE4; e->tw[0].value = lbl_806D7AF0; e->tw[0].on = 1;
     Cursor *c = self->cursor.p;
     if (c->on && c->state != 1) {
         c->state = 1;
@@ -429,16 +423,16 @@ extern "C++" void clCSPartsTARanking::Update() {
         switch (self->state) {
         case 1:
             for (int i = 0; i < 10; i++) {
-                if ((int)self->f1c == i * 2) {
+                if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)(PanelEntry *)self->vec.at(off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][0], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], lbl_806D7AE0);
+                        ((PanelItem *)self->vec.at(off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][0], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], lbl_806D7AE0);
                     }
                     break;
                 }
             }
-            if (self->f1c >= RP_F(lbl_806D7AE8)) {
-                self->f1c = 0.0f;
+            if (self->timer >= RP_F(lbl_806D7AE8)) {
+                self->timer = 0.0f;
                 self->state = 2;
                 if (g_reverseRoundFlag == 1) {
                     Cursor *c = self->cursor.p;
@@ -453,22 +447,22 @@ extern "C++" void clCSPartsTARanking::Update() {
         case 3:
             SetRumbleOutput(0, 0);
             for (int i = 0; i < 10; i++) {
-                if ((int)self->f1c == i * 2) {
+                if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)(PanelEntry *)self->vec.at(off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][2], lbl_806D7AE0);
+                        ((PanelItem *)self->vec.at(off + k))->tw[3].Start(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][2], lbl_806D7AE0);
                     }
                     break;
                 }
             }
-            if (self->f1c >= RP_F(lbl_806D7AEC)) {
-                self->f1c = 0.0f;
+            if (self->timer >= RP_F(lbl_806D7AEC)) {
+                self->timer = 0.0f;
                 self->state = 0;
-                self->b24 = 1;
+                self->done = 1;
             }
             break;
         }
-        self->f1c += 1.0f;
+        self->timer += 1.0f;
         for (PanelItem **it = self->vec.data; it != self->vec.data + self->vec.size; it++) {
             PanelItem_Tick(*it);
         }
