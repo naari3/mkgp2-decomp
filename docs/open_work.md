@@ -192,6 +192,23 @@ multi-dimensional arrays). Tried without result:
   locals (131) applies to these two.
 - FindBonusCommon's float-array view (AI_CalcLapSpeedBonus):
   `kAILapBonusRules_NonRaceCommon[i].bonus` 99.57%, `p->bonus` 97.42%.
+Fourth round, same day: bit-fields (133), multi-dimensional tables (134) and
+the cast-on-a-global-array rule (135) tried on the cast / pointer-arithmetic
+marks. Removed: FindBonusCommon in AI_CalcLapSpeedBonus (135: the one
+FindBonus inline with the table cast in the argument). Without result:
+- "Scaled index first" element addresses (bitread fn_8018B31C 99.98%,
+  Scene_8015B70C fn_8015B790 99.90%, amnet TracePacket, RankLog
+  get_title_name_global): see the end of 135; the same-type cast does
+  nothing (RankLog drops to 96.99%).
+- Stated natural form only: util/bitpack bitpack_init `self->schema[i]`
+  94.29% (same instructions; the strength-reduction temporary starts after
+  the member stores and takes r4, the target's offset starts with `bits`
+  and `i` and takes r8), Item_OrbitAnchorKart 99.86%, amcoin_nm2
+  fn_8028A3EC 99.49% (r0/r3 swapped through the whole byte copy),
+  clItemBoxResponder_SpawnDebris `particles[i]` 98.44%.
+- clFlowCard `name.Get(i)` (`slwi; addi 0x28; lhzx`, the 135 shape) was not
+  tried: the unit was claimed by another thread at the time. Try a cast on
+  the name buffer there.
 Left alone: THPDec (an invented name for a `register` temporary of the SDK
 routine; the THP source would settle it), CardSave_Tick_CaptureAndStart and
 Sci2Card_BuildRetryReceiptLine (126 and 128, block-boundary effects of the
