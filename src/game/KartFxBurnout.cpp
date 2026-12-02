@@ -23,7 +23,7 @@ extern "C" {
 extern BurnCamera lbl_805DF3D0;
 extern float KartFx_BurnoutChargeTick_rodata_8032A30C[15];
 extern int g_gameMode,g_kartVariant,g_cupId;
-void fn_800AF4F8(BurnEffect *);
+void DrawEffect_NoopUpdate(BurnEffect *);
 BurnEffect *DrawEffect_SpawnDirect(void (*)(BurnEffect *));
 void DrawEffect_Free(BurnEffect *);
 void VfxSlot_BindResourceEx(void *,int,int);
@@ -125,19 +125,19 @@ void KartFx_BurnoutChargeTick(BurnEffect *e) {
         else VfxSlot_BindResourceEx(e->slot,0x32,0);
         e->visible=0;
         if (e->index==0) {
-            e->child0=DrawEffect_SpawnDirect(fn_800AF4F8);
+            e->child0=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if(e->child0) { VfxSlot_BindResourceEx(e->child0->slot,0x2D,0); e->child0->visible=0; }
         }
         if (e->index==0) {
-            e->child1=DrawEffect_SpawnDirect(fn_800AF4F8);
+            e->child1=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if(e->child1) { VfxSlot_BindResourceEx(e->child1->slot,0x2E,0); e->child1->visible=0; }
         }
         if (e->index!=0) {
-            e->child2=DrawEffect_SpawnDirect(fn_800AF4F8);
+            e->child2=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if(e->child2) { VfxSlot_BindResourceEx(e->child2->slot,0x33,0); e->child2->visible=0; }
         }
         if (e->index==0) {
-            e->child3=DrawEffect_SpawnDirect(fn_800AF4F8);
+            e->child3=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if(e->child3) { VfxSlot_BindResource(e->child3->slot,0x30); e->child3->visible=0; VfxSlot_SetMatrixSourceEnabled(e->child3->slot,1); }
         }
         e->size=1.0f; e->active=0; e->channel=-1; e->state=2; e->phase=0;

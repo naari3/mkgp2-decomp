@@ -21,7 +21,7 @@ struct SprayInitEffect {
 };
 extern "C" {
 SprayInitEffect *DrawEffect_SpawnDirect(void (*)(SprayInitEffect *));
-void fn_800AF4F8(SprayInitEffect *);
+void DrawEffect_NoopUpdate(SprayInitEffect *);
 void Effect_SparkSprayCompound_Update(SprayInitEffect *);
 void DrawEffect_Free(SprayInitEffect *);
 void VfxSlot_BindResourceEx(void *, int, int);
@@ -33,7 +33,7 @@ void Effect_SparkSprayCompound_Init(SprayInitEffect *effect) {
     switch (effect->state) {
     case 0:
         for (i = 0; i < 2; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
                 if (i == 0)
                     VfxSlot_BindResourceEx(group->children[i]->slot, 0x26, 0);

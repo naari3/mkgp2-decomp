@@ -16,7 +16,7 @@ typedef struct HornBlastExt {
 } HornBlastExt;
 
 extern HornBlastCurve EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[3];
-extern void fn_800AF4F8(unsigned char *self);
+extern void DrawEffect_NoopUpdate(unsigned char *self);
 extern void EffectVfx_KartChildAttached_RenderHook(unsigned char *self);
 
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
@@ -31,7 +31,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
     switch (self->state) {
     case 0:
         for (i = 0; i < 3; i++) {
-            ext->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(fn_800AF4F8);
+            ext->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             self->slot.draw = (void (*)(VfxSlot *))EffectVfx_KartChildAttached_RenderHook;
             if (ext->children[i] != 0) {
                 switch (i) {

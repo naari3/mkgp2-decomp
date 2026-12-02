@@ -21,7 +21,7 @@ typedef struct KartShadowEffect {
 } KartShadowEffect;
 
 extern ShadowChild *DrawEffect_SpawnDirect(void (*callback)(void));
-extern void fn_800AF4F8(void);
+extern void DrawEffect_NoopUpdate(void);
 extern void DrawEffect_Free(void *);
 extern void VfxSlot_BindResource(void *slot, int res);
 extern void VfxSlot_SetMatrixSourceEnabled(void *slot, int enabled);
@@ -34,7 +34,7 @@ void DrawEffect_Cb_KartShadow_TwoSlot(KartShadowEffect *self)
     switch (self->state) {
     case 0:
         for (i = 0; i < 2; i++) {
-            work->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            work->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->children[i] != 0) {
                 if (i == 0) {
                     VfxSlot_BindResource(work->children[i]->slot, 0x29);

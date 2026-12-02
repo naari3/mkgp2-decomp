@@ -5,7 +5,7 @@
 #include "game/types/DrawEffect.h"
 
 extern unsigned char lbl_805DF3D0[];
-extern void fn_800AF4F8(unsigned char *self);
+extern void DrawEffect_NoopUpdate(unsigned char *self);
 
 typedef struct RingWork {
     unsigned char pad[0x10];
@@ -23,7 +23,7 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
     switch (self->state) {
     case 0:
         for (i = 0; i < 2; i++) {
-            work->kids[i] = (DrawEffect *)DrawEffect_SpawnDirect(fn_800AF4F8);
+            work->kids[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->kids[i] != 0) {
                 VfxSlot_BindResourceEx(&work->kids[i]->slot, 0x8B, 0);
                 work->kids[i]->slot.alpha = alpha[i];

@@ -17,7 +17,7 @@ struct Child35Effect {
 };
 extern "C" {
 Child35Effect *DrawEffect_SpawnDirect(void (*)(Child35Effect *));
-void fn_800AF4F8(Child35Effect *);
+void DrawEffect_NoopUpdate(Child35Effect *);
 void DrawEffect_Free(Child35Effect *);
 void VfxSlot_BindResourceEx(void *, int, int);
 void VfxSlot_BindResource(void *, int);
@@ -29,7 +29,7 @@ void Effect_TwoChild_Res35_36_Init(Child35Effect *effect) {
     switch (effect->state) {
     case 0:
         for (i = 0; i < 2; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
                 if (i == 0)
                     VfxSlot_BindResource(group->children[i]->slot, 0x35);

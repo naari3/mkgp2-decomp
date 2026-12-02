@@ -57,7 +57,7 @@ extern int AnimState_Step(AnimState *anim);
 extern void DrawEffect_Free(void *eff);
 extern DrawEffect *DrawEffect_SpawnDirect(void *callback);
 extern void VfxSlot_BindResource(void *slot, int id);
-extern void fn_800AF4F8(void);
+extern void DrawEffect_NoopUpdate(void);
 
 extern void *g_courseScene3D;
 extern void *lbl_806D10AC;
@@ -152,8 +152,8 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
     switch (self->state) {
     case 0:
         self->slot.active = 1;
-        self->children[0] = DrawEffect_SpawnDirect(fn_800AF4F8);
-        self->children[1] = DrawEffect_SpawnDirect(fn_800AF4F8);
+        self->children[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        self->children[1] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         VfxSlot_BindResource(&self->children[1]->slot, 0x94);
         self->children[0]->slot.visible = 0;
         self->children[1]->slot.visible = 0;

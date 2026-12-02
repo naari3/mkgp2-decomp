@@ -7,7 +7,7 @@ extern void GetSpawnPosition(void *out, float a, float b, float c);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void VfxSlot_BindResourceEx(void *slot, int id, int arg);
 extern void VfxSlot_SetRotationZ(void *slot, float rot);
-extern void fn_800AF4F8();
+extern void DrawEffect_NoopUpdate();
 
 extern const float lbl_806D53E8;
 extern const float lbl_806D53EC;
@@ -55,7 +55,7 @@ void Effect_SmokeCloud_Update(SmokePuff *e)
     if (set->timers[0] == 0) {
         for (i = 0; i < 8; i++) {
             if (set->puffs[i] == 0) {
-                set->puffs[i] = DrawEffect_SpawnDirect(fn_800AF4F8);
+                set->puffs[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
                 p = set->puffs[i];
                 if (p != 0) {
                     VfxSlot_BindResourceEx(p->vfx, 0x6D, 0);
