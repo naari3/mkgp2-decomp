@@ -1,6 +1,5 @@
 /* Item tick callbacks and aliases indexed by the game item id. */
-#include "game/types/ItemAliasEntry.h"
-#include "game/types/ItemClassRow.h"
+#include "game/ItemClassTable.h"
 
 extern void BananaTriple_Dispatch_32to36(struct ItemObject *);
 extern void BombItem_DropAndSpawnExplosionTick(struct ItemObject *);
@@ -388,7 +387,7 @@ ItemClassRow g_itemClassTable[278] = {
     { fn_800D748C, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { fn_801152B0, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A78, 0, { 0, 0, 0 } },
     { fn_80114400, 0, 0, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { 0, 0, 255, 0, 255, -1, { 0, 0, 0 }, lbl_8032D9BC, 0, { 0, 0, 0 } },
+    { 0, 0, -1, 0, 255, -1, { 0, 0, 0 }, lbl_8032D9BC, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 } },
