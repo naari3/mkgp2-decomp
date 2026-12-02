@@ -4264,3 +4264,54 @@ The target inlines HSD_JObjDispAll into itself to CW's depth limit: the top leve
 | `if (vmtx) { concat } else { camera }` | folded, 100% (the out-of-line helper is unchanged too) |
 
 **Sign to look for:** hand-expanded copies of a recursive function or of an inline, where one copy drops a null test of an argument that is a local array or `&local` in the caller. Try the bare `if (p)` spelling before writing levels out.
+
+## 137. "Scaled index first, then the table" (`mulli rI; add rP, rB, rI` with the table address in a register of its own): what the compiler does, and the one case that was an inlined sibling (RankLog get_title_name_global, GC/1.3.2, one fakematch removed)
+
+Four units keep a row address as `i = idx * size; i += (u32)table;` (fakematch).
+The cause, read from the decompiled compiler (`build/mweppc/src/compiler/backend/Operands.c`
+`combine`, `InstrSelection.c` `gen_ADD` / `gen_ASS`) and checked with `tools/mwtrace.py`:
+
+- `p = &table[i]` (any pointer-typed add whose result is assigned to a register
+  variable, an IRO CSE temporary or an inline parameter): `gen_ASS` passes the
+  variable's register down, and `combine(table, index, out)` emits
+  `addi out, anchor, table; add out, out, rI`. The table address and the row
+  pointer are the SAME virtual register, so no colouring can produce the target.
+  Operand order, casts between pointer types, `table + i`, `i + table`, a row
+  pointer, a reference, an inline accessor, a comma or `?:` all end here
+  (about 60 forms tried in a stand-alone probe).
+- The table address gets a fresh register only when (a) the add has no
+  destination register (it sits under a load: `table[i].member` read directly),
+  (b) the index operand already lives in the destination register (the fakematch
+  form), or (c) the add is integer-typed.
+- For direct member reads IRO `CombineConstants` (`IroTransform.c`) rewrites the
+  address to `(table + off) + index`. `combine(table, off)` materialises the
+  table (`addi rF`) BEFORE the index is evaluated, then `add rR, rF, rI` with the
+  member offset as the load displacement. With an offset-0 member the add stays
+  `table + index` and the table register is created AFTER the index. With a cast
+  on the table (135) the offset goes to the index instead.
+- A later `addi rF, anchor, table` whose value is already in a saved register
+  becomes `mr rF, rSaved` (PCode value numbering): `mr r0, r28; add r3, r0, r25;
+  lwz r30, 4(r3)` is two direct member reads of the global table next to a
+  local that also holds the table address.
+
+RankLog: the `mr r0, r28; add r3, r0, r25` pair is exactly the direct read
+`RankLog_titleEntries[title].en`. What was left were the saved registers, and
+those came from the function not being written out at all: get_title_name_global
+carries the same `Line.719` / `Line.723` messages as get_title_name, so it is
+`return get_title_name(self, g_playerData.b19B, g_playerData.b19C, 0, g_playerData.byte1B1);`
+expanded in place, and the title string comes from an inline accessor shaped
+like the existing NameStr. Inline locals and parameters become temporaries in
+the order tstr, tbl, off, title, count, name; the accessor's result puts the
+string below `count`, which is what the target's r31/r30 needed. The unit is
+built with `-inline deferred,noauto`, so the pair sits inside
+`#pragma auto_inline on` / `reset` (an `inline` get_title_name would not be
+emitted out of line).
+
+Tell-tale for the same situation elsewhere: two functions with identical
+`__LINE__`-style message strings, one of them taking its arguments from globals.
+
+Still open (the row pointer is assigned, so form (a) does not apply, and no
+natural pointer-typed source reaches (b) or (c)): bitread fn_8018B31C,
+Scene_8015B70C fn_8015B790 (needs the index load created before the table
+register; every direct or inline form creates it after), amnet_nm3 TracePacket.
+
