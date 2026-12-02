@@ -382,13 +382,15 @@ static inline char *NameStr(int name)
 }
 
 
-/* fakematch (register allocation): adding the table to the saved offset keeps
- * the table copy in r0 and the selected row address in r3 in both branches.
- * natural: read RankLog_titleEntries[title].en or .jp directly. */
-static inline const TitleEntry *RankEntryAtOffset(uintptr_t offset)
+static inline char *TitleStr(int title)
 {
-    offset += (uintptr_t)RankLog_titleEntries;
-    return (const TitleEntry *)offset;
+    if (title < 0 || title >= 0xBB) {
+        return RankLog_data_806CF1E8;
+    }
+    if (isJapanese() == 0) {
+        return RankLog_titleEntries[title].en;
+    }
+    return RankLog_titleEntries[title].jp;
 }
 
 
@@ -1479,52 +1481,16 @@ int get_title_result(void *self, int *title, int *param, int *name)
     return 0;
 }
 
-char *get_title_name_global(void)
+/* The player-data variant is the five-argument variant expanded in place
+ * (both carry the same "Line.719" / "Line.723" messages). The unit is built
+ * with -inline noauto, so auto_inline is switched on for this pair only: the
+ * original keeps an out-of-line copy of get_title_name as well. */
+#pragma auto_inline on
+char *get_title_name(void *self, int title, unsigned char count, int unused, int name);
+
+char *get_title_name_global(void *self)
 {
-    unsigned char count;
-    char *tstr;
-    const TitleEntry *tbl;
-    int title;
-    int name;
-    int off;
-
-    title = g_playerData.b19B;
-    name = g_playerData.byte1B1;
-    count = g_playerData.b19C;
-
-    if (title < 0 || title >= 0xBB) {
-        DebugPrintf("TitleID error %d - game/ranklog.cpp Line.719\n", title);
-        return lbl_806D4A44;
-    }
-    if (name < 0 || name >= 0x26) {
-        DebugPrintf("NameID error %d - game/ranklog.cpp Line.723\n", name);
-        return lbl_806D4A44;
-    }
-    tbl = RankLog_titleEntries;
-    off = title * (int)sizeof(TitleEntry);
-    if (title < 0 || title >= 0xBB) {
-        tstr = RankLog_data_806CF1E8;
-    } else if (isJapanese() == 0) {
-        tstr = RankEntryAtOffset(off)->en;
-    } else {
-        tstr = RankEntryAtOffset(off)->jp;
-    }
-    switch (((const TitleEntry *)((const char *)tbl + off))->type) {
-    case 0:
-        sprintf(RankLog_bss_805D311C, lbl_806D4DD8, tstr, NameStr(name));
-        break;
-    case 1:
-        sprintf(RankLog_bss_805D311C, tstr);
-        break;
-    case 2:
-        sprintf(RankLog_bss_805D311C, lbl_806D4DE0, count, tstr, NameStr(name));
-        break;
-    default:
-        memset(RankLog_bss_805D311C, 0, 0x200);
-        DebugPrintf("title name error %d %d %d\n", title, count, name);
-        break;
-    }
-    return RankLog_bss_805D311C;
+    return get_title_name(self, g_playerData.b19B, g_playerData.b19C, 0, g_playerData.byte1B1);
 }
 
 char *get_title_name(void *self, int title, unsigned char count, int unused, int name)
@@ -1543,13 +1509,7 @@ char *get_title_name(void *self, int title, unsigned char count, int unused, int
     }
     tbl = RankLog_titleEntries;
     off = title * (int)sizeof(TitleEntry);
-    if (title < 0 || title >= 0xBB) {
-        tstr = RankLog_data_806CF1E8;
-    } else if (isJapanese() == 0) {
-        tstr = RankLog_titleEntries[title].en;
-    } else {
-        tstr = RankLog_titleEntries[title].jp;
-    }
+    tstr = TitleStr(title);
     switch (((const TitleEntry *)((const char *)tbl + off))->type) {
     case 0:
         sprintf(RankLog_bss_805D311C, lbl_806D4DD8, tstr, NameStr(name));
@@ -1567,6 +1527,7 @@ char *get_title_name(void *self, int title, unsigned char count, int unused, int
     }
     return RankLog_bss_805D311C;
 }
+#pragma auto_inline reset
 
 void RankLog_InitStartRace(void *self)
 {
