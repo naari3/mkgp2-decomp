@@ -150,6 +150,10 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `P[index]` (also `P[(unsigned)index]`) is one instruction off (target
   `lis; addi r3; lwz r30`, ours `lis; lwz r30; addi`); locals, references,
   split Value() calls are worse.
+  CarBodyDamage CrossCopy casts: making C7Vec derive from a plain
+  `C7VecData` and passing `&up, &v, &axis` fixes the tumble block, but
+  `*v = *src` in ArmNormalizeCopy then copies by words (lwz/stw) instead of
+  floats, so TryArmInit grows 0xC; would need that copy rewritten too.
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
