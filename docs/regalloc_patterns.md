@@ -4252,3 +4252,15 @@ So the natural call is the ONE inline with the table converted in the argument: 
 **Sign to look for:** one expansion of an inline differs from its siblings only in `addi idx, off; l*x base, idx` against `add; l* off(r)`; a scalar-array view of a struct table. Try the sibling inline with a cast argument.
 
 **Not the same thing:** the "scaled index first" element addresses (`mulli rI; add rP, rB, rI` with the table address in a register of its own: bitread fn_8018B31C, Scene_8015B70C fn_8015B790, amnet TracePacket, RankLog get_title_name_global). The same-type cast changes nothing there, nor do eleven table-walk spellings of fn_8018B31C (pointer, index loop, row local, base local, base inline, row inline). In all of them the landed form keeps the scaled index in a variable with two definitions, so the add reads two ready registers; a natural source that gives the index two definitions has not been found.
+
+## 136. A self-recursive function hand-expanded into inline levels, because one level kept a `vmtx != NULL` test: write the test as `if (vmtx)` (HSD_JObjDispAll, GC/1.3.2, one fakematch removed)
+
+The target inlines HSD_JObjDispAll into itself to CW's depth limit: the top level and two inlined levels, with the instance helper JObjMakeInstanceMtx inlined where the depth allows and called out of line (and `HSD_JObjSetupMatrix` called instead of inlined) below that. The plain recursive source gave that whole shape except one thing: on the instance path of the inlined level, where `vmtx` is the caller's local `Mtx`, the target has no `vmtx` test, and ours kept `addic. r0, r1, 296; beq` and both branches (10 instructions). That was the reason for three hand-written level inlines.
+
+| helper test | result |
+|---|---|
+| `if (vmtx != NULL) { concat } else { camera }` | test kept, 10 instructions longer |
+| `if (vmtx == NULL) { camera } else { concat }`, early return, `else if ((cobj = ...))` | 10 to 80 lines |
+| `if (vmtx) { concat } else { camera }` | folded, 100% (the out-of-line helper is unchanged too) |
+
+**Sign to look for:** hand-expanded copies of a recursive function or of an inline, where one copy drops a null test of an argument that is a local array or `&local` in the caller. Try the bare `if (p)` spelling before writing levels out.
