@@ -75,7 +75,7 @@ unsigned char CreditMgr_TryConfirmPlay(int slot);
 void PlayStats_IncSinglePlayJoin(void);
 void PlayStats_BeginPlaySession(void);
 void PlaySoundDSP(int id);
-void SetScreenBrightness(float v);
+void FlowTimer_Set(float v);
 void PreloadResource(int id);
 void fn_80120A08(int id);
 void fn_801699D8(int a, int b);
@@ -229,7 +229,7 @@ int clFlowFigureBT::Update() {
         peerCount = n;
     }
     sync = PcbSyncTable_GetMyValue();
-    SetScreenBrightness(sync);
+    FlowTimer_Set(sync);
     {
         float s = sync;
         if (s < lbl_806DAC7C && sprites[2] != 0) {
@@ -257,7 +257,7 @@ clFlowFigureBT::~clFlowFigureBT() {
     Sprite_Destroy(sprites[2], 1);
     Sprite_Destroy(sprites[3], 1);
     Sprite_Destroy(sprites[4], 1);
-    SetScreenBrightness(lbl_806DAC8C);
+    FlowTimer_Set(lbl_806DAC8C);
 }
 
 clFlowFigureBT::clFlowFigureBT() {

@@ -289,7 +289,7 @@ void fn_801B7CAC();
 void fn_801B7C64();
 void *GetInputManager();
 CoursePlayerInput *InputMgr_GetPlayer(void *, int);
-void SetScreenBrightness(float);
+void FlowTimer_Set(float);
 void SetRumbleMode(int, int, int);
 CourseParams *GetCourseSelectEntry(int);
 int SetCourseParams(int, int, int, int);
@@ -386,9 +386,9 @@ extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
 extern int lbl_806CF12C;
 void fn_80169C44();
-void SetScreenBrightness(float);
+void FlowTimer_Set(float);
 void SetReverseRoundFlag(int);
-void fn_801B87D8();
+void FlowGuide_Close();
 void fn_801A1678();
 void SpriteSystem_EnsureInit();
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
@@ -402,7 +402,7 @@ void fn_80121E10(ResCtrl *);
 static inline void fn_80121E10(ResCtrl *a0) { ((void (*)(ResCtrl *))&course_sel::fn_80121E10)(a0); }
 #endif
 short GetCourseShortIdByCupAndMirror(int, int);
-int fn_801B8918(int);
+int FlowGuide_Open(int);
 void InitBGM();
 int SetupBgSprites(unsigned char);
 void InitRumbleController(int);
@@ -493,7 +493,7 @@ CourseFlow::CourseFlow() {
     left = new CourseSprite(0x24, 1, 0);
     right = new CourseSprite(0x27, 1, 0);
     fieldC4 = 0; field06 = 0; fieldBC = 0; fieldC0 = 0;
-    selected = 0; field15C = 0; firstHalfOnly = 0; brightness = (2e+01f);
+    selected = 0; field15C = 0; firstHalfOnly = 0; timeLeft = (2e+01f);
     FlowSetSpritePosition(left, (3.2e+02f), (213.0f));
     FlowSetSpritePosition(right, (9.6e+02f), (213.0f));
     map = new CourseSprite(0x17F, 1, (92.0f), (383.0f),
@@ -530,8 +530,8 @@ CourseFlow::CourseFlow() {
         if (!raw) raw = 0;
         raw->enabled = 1; raw->held = 0; raw->edge = 0;
     }
-    SetScreenBrightness((CourseNegativeOne));
-    fn_801B8918(0x1AE5); InitBGM(); SetupBgSprites(1);
+    FlowTimer_Set((CourseNegativeOne));
+    FlowGuide_Open(0x1AE5); InitBGM(); SetupBgSprites(1);
     lbl_806CF12C = 0; InitRumbleController(1);
 }
 
@@ -546,7 +546,7 @@ CourseFlow::~CourseFlow() {
         input->held = 0;
         input->edge = 0;
     }
-    SetScreenBrightness((CourseNegativeOne));
+    FlowTimer_Set((CourseNegativeOne));
     if (g_gameMode == 2) {
         lbl_806CF12C = selected;
         g_cupId = FlowCourseCup(selected / 2);
@@ -575,7 +575,7 @@ CourseFlow::~CourseFlow() {
         delete reinterpret_cast<CourseSlot *>(
             reinterpret_cast<unsigned char *>(this) + offset + offsetof(CourseFlow, slots))->sprite;
     }
-    fn_801B87D8();
+    FlowGuide_Close();
     fn_801A1678();
 }
 
@@ -644,7 +644,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             SetWhiteAlpha(&self->preview, a);
         }
         if (self->timer == 60) {
-            SetScreenBrightness(self->brightness);
+            FlowTimer_Set(self->timeLeft);
             lbl_806D184C = 1; lbl_806D184D = 0;
             UpdateArrows(self, courseArrows);
             fn_801CEB78(self, 0, 2);
@@ -700,9 +700,9 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
         int next = self->nextFlow;
         switch (next) {
         case -1: {
-            self->brightness -= (CourseFrameStep);
+            self->timeLeft -= (CourseFrameStep);
             InputMgr_GetPlayer(GetInputManager(), 0);
-            if (CourseInput()->held == 1 || self->brightness < (CourseZero)) {
+            if (CourseInput()->held == 1 || self->timeLeft < (CourseZero)) {
                 SetRumbleMode(0, 1, 1);
                 if (CourseInput()) {
                     InputState *input = CourseInput();
@@ -714,11 +714,11 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 int zero = 0;
                 g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);
                 if (g_gameMode == 1) self->nextFlow = 0x26; else self->field04 = 1;
-                self->brightness = (CourseNegativeOne);
+                self->timeLeft = (CourseNegativeOne);
                 fn_801B7C64(); lbl_806D184C = -1;
                 self->prevArrowShown = 0; self->nextArrowShown = 0;
             }
-            SetScreenBrightness(self->brightness);
+            FlowTimer_Set(self->timeLeft);
             next = self->nextFlow;
             break;
         }

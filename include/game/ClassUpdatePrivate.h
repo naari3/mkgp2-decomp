@@ -14,7 +14,7 @@ struct ClassUpdate {
     void *vptr;
     unsigned char advance, mode, fading, pad7;
     int count, selection, unknown10, state, selectedSpecial, indicatorStarted;
-    float brightness, elapsed;
+    float timeLeft, elapsed;
     int result;
     ClassSprite *indicator, *sprites[3], *extra;
     int unknown40;

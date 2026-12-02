@@ -432,7 +432,7 @@ unsigned char VBlankValue_Get(void);
 void fn_8002CFB8(int a, int b, int c, int d);
 void fn_801699D8(int a, int b);
 void fn_8019FEF4(void *spr);
-void fn_801B7CD0(int a);
+void FlowCoinDisplay_Show(int a);
 extern void fn_801F6804(void *p);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
@@ -5268,7 +5268,7 @@ clCSSceneAttract::clCSSceneAttract() {
     CreditMgr_SetActiveSlot(0);
     Scene_8014E0C4_bss_806D1580 = (StatusInfo *)this;
     fn_801933D0(1);
-    fn_801B7CD0(0);
+    FlowCoinDisplay_Show(0);
     PreloadResource(0x1553);
     PreloadResource(0x1554);
 }
@@ -5282,7 +5282,7 @@ clCSSceneAttract::~clCSSceneAttract() {
         scene->Release();
         scene = 0;
     }
-    fn_801B7CD0(0);
+    FlowCoinDisplay_Show(0);
     CreditMgr_SetActiveSlot(0);
     Scene_8014E0C4_bss_806D1580 = 0;
     fn_801933D0(0);
@@ -5494,7 +5494,7 @@ void clCSSceneAttract::Update() {
     }
     if (scene != 0) {
         scene->Update();
-        fn_801B7CD0(0);
+        FlowCoinDisplay_Show(0);
     }
     fn_801699D8(0, rumble);
     RumbleUpdate();

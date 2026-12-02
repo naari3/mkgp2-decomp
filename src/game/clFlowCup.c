@@ -66,7 +66,7 @@ public:
     int musicSel;
     unsigned char showC0;
     int pairSel[4];
-    float brightness;
+    float timeLeft;
     CupPair pairs[4];
     CupSpr *spriteF8;
     CupSpr *spriteFC;
@@ -126,7 +126,7 @@ extern const float lbl_806D9CA4;
 extern InputState *g_pInputState;
 extern int g_roundIndex;
 void fn_80169C44(void);
-void SetScreenBrightness(float);
+void FlowTimer_Set(float);
 void Sprite_Destroy(void *, int);
 void MemoryManager_TimedFree(void *);
 void fn_80120A08(int);
@@ -268,7 +268,7 @@ extern void fn_801A0550(CupSpr *spr);
 extern void fn_801B7C64(void);
 extern void fn_801B7CAC(void);
 extern void fn_801B85DC(int a, int b, int c);
-extern void fn_801B87D8(void);
+extern void FlowGuide_Close(void);
 extern void fn_801C64DC(clFlowCup *self, int round);
 extern void fn_801C6744(clFlowCup *self, int idx);
 extern unsigned char fn_801D5C88(PlayerData *data, int cc);
@@ -497,7 +497,7 @@ clFlowCup::clFlowCup() {
     musicB8 = 0;
     showC0 = 0;
     alpha114 = lbl_806D9C80;
-    brightness = lbl_806D9CD8;
+    timeLeft = lbl_806D9CD8;
     mode = fn_801D5C88(&g_playerData, g_ccClass);
     spriteF8 = 0;
     spriteFC = 0;
@@ -567,7 +567,7 @@ clFlowCup::clFlowCup() {
         s->value1C = 0;
     }
     InitBGM();
-    SetScreenBrightness(lbl_806D9CA4);
+    FlowTimer_Set(lbl_806D9CA4);
     SetupBgSprites(1);
     if (music == 0) {
         musicState = 0;
@@ -595,7 +595,7 @@ clFlowCup::~clFlowCup() {
         state->value18 = 0;
         state->value1C = 0;
     }
-    SetScreenBrightness(lbl_806D9CA4);
+    FlowTimer_Set(lbl_806D9CA4);
     fn_80120A08(clFlowCup_data_8049ADE4[0].id1);
     fn_80120A08(clFlowCup_data_8049ADE4[0].id0);
     Sprite_Destroy(self->sprite108, 1);
@@ -682,7 +682,7 @@ int clFlowCup::Update() {
             fn_8019FF6C(self->sprite10C, 1);
             CupTile_StateChange(self, self->round, 4);
             UpdateSides(self);
-            SetScreenBrightness(self->brightness);
+            FlowTimer_Set(self->timeLeft);
             lbl_806D184C = 1;
             lbl_806D184D = 0;
             self->advance = 1;
@@ -742,9 +742,9 @@ int clFlowCup::Update() {
         st = self->x08;
         switch (st) {
         case -1:
-            self->brightness -= lbl_806D9CA0;
+            self->timeLeft -= lbl_806D9CA0;
             InputMgr_GetPlayer(GetInputManager(), 0);
-            if (input_state()->value18 == 1 || self->brightness < lbl_806D9C80) {
+            if (input_state()->value18 == 1 || self->timeLeft < lbl_806D9C80) {
                 SetRumbleMode(0, 1, 1);
                 if (input_state() != 0) {
                     InputState *state = input_state();
@@ -778,10 +778,10 @@ int clFlowCup::Update() {
                     SetCourseParams(6, 0, 0, 0);
                 }
                 self->x08 = 0x1B;
-                self->brightness = lbl_806D9CA4;
+                self->timeLeft = lbl_806D9CA4;
                 fn_801B7C64();
             }
-            SetScreenBrightness(self->brightness);
+            FlowTimer_Set(self->timeLeft);
             st = self->x08;
             break;
         }
@@ -809,7 +809,7 @@ int clFlowCup::Update() {
     case 2:
         if (self->timer == 60) {
             CupTile_StateChange(self, self->round, 6);
-            fn_801B87D8();
+            FlowGuide_Close();
             if (self->music != 0 && self->musicState == 1) {
                 self->musicState = 2;
                 Sprite_SetupAnim(self->music, 0x35, 0, 0);

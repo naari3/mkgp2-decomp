@@ -27,7 +27,7 @@ void GXDrawDone(); void fn_80121210(); void clRom_PurgeAll();
 void Sprite_SetupAnim(Sprite *, int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, short);
 void fn_801A0550(Sprite *); void Sprite_Destroy(Sprite *, int);
-int fn_801B7EF8();
+int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);
 extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, lbl_806D1810, lbl_806D1814, lbl_806D1824;
 extern signed char lbl_806D1818, lbl_806D184C;

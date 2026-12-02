@@ -1569,25 +1569,25 @@ About 4 hours, most of it on the merge.
 ### clFlow + clFlowProcess (GC/1.3.2, 2026-12-01)
 
 `src/game/clFlow.cpp` is the TU 0x801B7B04..0x801BA1A4: the 12 units from
-`fn_801B7B04.c` to `ui/FrameSelection.c`, with the 18-part patchwork of
-`fn_801B7EF8.c` in the middle. It owns `.data` 8049A248..8049A858 (course
+`EndScreenFade.c` to `ui/FrameSelection.c`, with the 18-part patchwork of
+`FlowTimer_UpdateDigits.c` in the middle. It owns `.data` 8049A248..8049A858 (course
 tables, clFlow's base list and table, two jump tables, clFlowProcess's
 table), `.rodata` 80399830..80399850, `.sdata` 806CFD60..806CFD80 and `.bss`.
 
 - Flags `-RTTI on -rostr -inline deferred,noauto`; everything is in reverse
   address order, the patchwork parts included. The per-part pragmas
   (`cplusplus off`, `use_lmw_stmw`, `optimize_for_size`) keep working in
-  deferred mode; `fn_801B7CD0` needs `use_lmw_stmw on` around it. The text
+  deferred mode; `FlowCoinDisplay_Show` needs `use_lmw_stmw on` around it. The text
   order came out right on the first compile.
 - `clFlowProcess` (`game/types/clFlowProcess.h` with `CLFLOWPROCESS_PURE`)
   has its out-of-line ctor (`InitializeFrameSelection`) and dtor
   (`__dt__13clFlowProcessFv`) here and pure Update/Draw (0 in its table).
-  `fn_801BA110` is `new clFlow`.
+  `clFlow_Create` is `new clFlow`.
 - The name "clFlow" is 7 bytes and lands in `.sdata2`, which is the shared
   pool; `"@649": "extern:lbl_806D9880"` in the renames points it at the
   existing string.
 - The second jump table sits at a 4-aligned address, so the unit is in
-  `DATA_ALIGN4_TUS` (as `fn_801B7EF8` was).
+  `DATA_ALIGN4_TUS` (as `FlowTimer_UpdateDigits` was).
 - Not done: the clFlow members still read the object through their part's
   view (`MenuOwnerView_p14 *self_p14 = (MenuOwnerView_p14 *)this`), and the
   parts keep their `_pN` types. Giving clFlow its real members (`finished`,

@@ -30,7 +30,7 @@ public:
     virtual void Draw();
     clFlowEntry();
     unsigned char done, cardMode, cardDone, clean;
-    int peers; float brightness; int next;
+    int peers; float timeLeft; int next;
     void *sprite, *fade;
     EntryCard *card;
 };
@@ -40,7 +40,7 @@ extern const float lbl_806D9968, lbl_806D996C, lbl_806D9978, lbl_806D997C;
 extern int g_gameMode, g_localPcbRole;
 void RumbleUpdate(); void card_cleaning_state_machine(); int CountPeersWithRole(int);
 
-float PcbSyncTable_GetMyValue(); void SetScreenBrightness(float);
+float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 void Sprite_SetAnimTime(void *, float); void Sprite_AdvanceAnim(void *, float);
 void *GetInputManager(); EntryPad *InputMgr_GetPlayer(void *, int);
 void fn_80161F28(EntryCard *, int); void fn_801618CC(EntryCard *, int, int);
@@ -68,7 +68,7 @@ clFlowEntry::clFlowEntry() {
     cardMode = 0;
     cardDone = 0;
     card = 0;
-    brightness = PcbSyncTable_GetMyValue();
+    timeLeft = PcbSyncTable_GetMyValue();
     peers = CountPeersWithRole(1);
     sprite = new SpriteObj(0x1E5, 1, lbl_806D9960, lbl_806D9960);
     fade = new SpriteObj(0x5B, 0, lbl_806D9970, lbl_806D9974, lbl_806D9964, lbl_806D9964, lbl_806D9960, lbl_806D9964);
@@ -109,7 +109,7 @@ clFlowEntry::~clFlowEntry() {
     fn_80161F28(card, 1);
     Sprite_Destroy(sprite, 1);
     Sprite_Destroy(fade, 1);
-    SetScreenBrightness(lbl_806D9980);
+    FlowTimer_Set(lbl_806D9980);
 }
 
 int clFlowEntry::Update() {
@@ -120,10 +120,10 @@ int clFlowEntry::Update() {
         if (this->sprite) Sprite_SetAnimParam(this->sprite, (short)lbl_8049A858[this->peers], (short)lbl_8049A858[peers]);
         this->peers = peers;
     }
-    this->brightness = PcbSyncTable_GetMyValue();
-    SetScreenBrightness(this->brightness);
-    float brightness = this->brightness;
-    if (brightness < lbl_806D996C && this->fade) Sprite_SetAnimTime(this->fade, lbl_806D996C - brightness);
+    this->timeLeft = PcbSyncTable_GetMyValue();
+    FlowTimer_Set(this->timeLeft);
+    float timeLeft = this->timeLeft;
+    if (timeLeft < lbl_806D996C && this->fade) Sprite_SetAnimTime(this->fade, lbl_806D996C - timeLeft);
     if (this->sprite) Sprite_AdvanceAnim(this->sprite, lbl_806D9968);
     if (this->next == -1) {
         EntryPad *pad = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -137,7 +137,7 @@ int clFlowEntry::Update() {
                     this->card = 0;
                     this->cardMode = 0;
                 }
-            } else if (this->brightness < lbl_806D9978) {
+            } else if (this->timeLeft < lbl_806D9978) {
                 fn_801618CC(this->card, 1, 0);
                 fn_80161888(this->card);
                 this->cardDone = 1;
@@ -150,7 +150,7 @@ int clFlowEntry::Update() {
                 }
             }
             if (this->card) fn_80160588(this->card, dir, held);
-        } else if (!this->done && this->brightness > lbl_806D997C) {
+        } else if (!this->done && this->timeLeft > lbl_806D997C) {
             if (pad->IsPressed(0x400)) {
                 SetRumbleMode(1, 1, 1);
                 this->cardMode = 1;
@@ -179,6 +179,6 @@ int clFlowEntry::Update() {
 }
 void clFlowEntry::Draw() {
     if (sprite) fn_801A0004(sprite);
-    if (brightness < 6.0f && fade) fn_801A0004(fade);
+    if (timeLeft < 6.0f && fade) fn_801A0004(fade);
     if (card) fn_8016039C(card);
 }

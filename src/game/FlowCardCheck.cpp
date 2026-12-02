@@ -1352,7 +1352,7 @@ void clFlowCCBattle::OnHidden() {}
 void clFlowCCBattle::Unk14() {}
 
 clFlowCardCheck::clFlowCardCheck()
-    : stickLatch(0), page(0), prevPage(-1), timer(0), state(0), bright(30.0f), result(-1), indicator(0) {
+    : stickLatch(0), page(0), prevPage(-1), timer(0), state(0), timeLeft(30.0f), result(-1), indicator(0) {
     PlayerData *pd = &g_playerData;
     pages[0] = 0;
     pages[1] = 0;
@@ -1371,9 +1371,9 @@ clFlowCardCheck::clFlowCardCheck()
     }
     InitBGM();
     SetupBgSprites(1);
-    fn_801B8918(0x1AD7);
-    fn_801B8874(0x1AD7);
-    SetScreenBrightness(bright);
+    FlowGuide_Open(0x1AD7);
+    FlowGuide_SetText(0x1AD7);
+    FlowTimer_Set(timeLeft);
     pages[0] = 0;
     pages[1] = 0;
     pages[2] = 0;
@@ -1395,7 +1395,7 @@ clFlowCardCheck::clFlowCardCheck()
 }
 
 clFlowCardCheck::~clFlowCardCheck() {
-    SetScreenBrightness(-1.0f);
+    FlowTimer_Set(-1.0f);
     PlayerData *pd = &g_playerData;
     for (int i = 0; i < 60; i++) {
         fn_80120A08(CardRes(pd, i));
@@ -1496,8 +1496,8 @@ int clFlowCardCheck::Update() {
                 stickLatch = 0;
             }
             if (InputMgr_GetPlayer(mgr, 0)->Held(0x2000) ||
-                (InputMgr_GetPlayer(mgr, 0)->Stick() >= lbl_806DB7A0 && stickLatch == 0) || bright <= 0.0f) {
-                bright = -1.0f;
+                (InputMgr_GetPlayer(mgr, 0)->Stick() >= lbl_806DB7A0 && stickLatch == 0) || timeLeft <= 0.0f) {
+                timeLeft = -1.0f;
                 fn_801FE348();
                 state = 3;
                 fn_801699D8(0, 0);
@@ -1517,12 +1517,12 @@ int clFlowCardCheck::Update() {
         }
     }
     fn_8023CDA8(indicator);
-    bright -= lbl_806DB7AC;
-    if (bright < 0.0f) {
-        bright = -1.0f;
+    timeLeft -= lbl_806DB7AC;
+    if (timeLeft < 0.0f) {
+        timeLeft = -1.0f;
     }
-    SetScreenBrightness(bright);
-    fn_801B7EF8();
+    FlowTimer_Set(timeLeft);
+    FlowTimer_UpdateDigits();
     return result;
 }
 

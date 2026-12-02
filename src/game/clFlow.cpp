@@ -3,7 +3,7 @@
  * of the menu steps. One TU (the data puts the course tables, clFlow's table,
  * the jump tables and clFlowProcess's table in that order). -inline deferred,
  * so the functions are in reverse address order. The middle is the old
- * fn_801B7EF8.c patchwork (tools/merge_tus.py; names suffixed _pN, mapped back
+ * FlowTimer_UpdateDigits.c patchwork (tools/merge_tus.py; names suffixed _pN, mapped back
  * in tools/extab_user_renames.json); the clFlow members still read the object
  * through their part's view type.
  */
@@ -13,7 +13,7 @@ C_REGION_BEGIN
 /* 18 TUs merged by tools/merge_tus.py, .text 0x801b7ef8..0x801ba034.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
-/* ==== .bss pool: countdown sprites, used through the section anchor by fn_801B7EF8 and __ct__6clFlowFv ==== */
+/* ==== .bss pool: countdown sprites, used through the section anchor by FlowTimer_UpdateDigits and __ct__6clFlowFv ==== */
 /* defined in C++ mode: a C++ TU lays .bss out in definition order, a C TU in first-use order */
 #include "game/types/size_t.h"
 C_REGION_END
@@ -87,7 +87,7 @@ public:
 #pragma cplusplus on
 clFlowProcess::clFlowProcess() {}
 clFlowProcess::~clFlowProcess() {}
-extern "C" clFlow *fn_801BA110(void) {
+extern "C" clFlow *clFlow_Create(void) {
     return new clFlow;
 }
 #pragma cplusplus reset
@@ -103,7 +103,7 @@ extern CupCourseEntry GetCourseSelectEntry_data_8049A248[][8];
 extern int g_roundIndex;
 extern int g_cupId;
 
-CupCourseEntry *fn_801BA060(int round) {
+CupCourseEntry *CupCourse_GetRoundEntry(int round) {
     int cup;
 
     if (round == -1) {
@@ -259,12 +259,12 @@ extern const float lbl_806D9954, lbl_806D9958, lbl_806D995C, lbl_806D991C;
 void fn_8002CFB8(int,int,int,int);
 void fn_801DAE54(); void fn_80121210(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
-void PreloadResource(int); int SetScreenBrightness(float);
+void PreloadResource(int); int FlowTimer_Set(float);
 short *fn_801A0310(Sprite *, short);
 void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_ResetCommands_Neutral(void *, int);
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
 unsigned char fn_801D5A68(void *);
-void fn_801B7CD0(int);
+void FlowCoinDisplay_Show(int);
 char *fn_801DAEC0_p17();
 }
 extern "C"void Sprite_CreateWithParams(Sprite *, int, int, float, float, float, float, float, float);
@@ -307,7 +307,7 @@ lbl_806D17F8=0; lbl_806D17FC=0; lbl_806D1800=0; lbl_806D1804=0;
 lbl_806D1808=0; lbl_806D180C=0; lbl_806D1810=0;
 lbl_806D1818=0; lbl_806D1819=0; lbl_806D1820=0;
 lbl_806D184F=0; lbl_806D1850=0; lbl_806D1854=lbl_806D9890; lbl_806D1858=0;
-SetScreenBrightness(lbl_806D98B8);
+FlowTimer_Set(lbl_806D98B8);
 lbl_80679280_p17[0]=new Sprite(0xA2,1,0);
 lbl_80679280_p17[1]=new Sprite(0xA1,1,0);
 lbl_80679280_p17[2]=new Sprite(0xA0,1,0);
@@ -349,7 +349,7 @@ CourseEnsureInput(); child=new CourseFrameTask;
 }
 } else child=new CourseEntryTask;
 lbl_806D17F0=0; lbl_806D17F1=0; lbl_806D17F2=0;
-fn_801B7CD0(0);
+FlowCoinDisplay_Show(0);
 CourseSetFlag(fn_801DAEC0_p17());
 CourseSetFlag(fn_801DAEC0_p17()+0x12);
 }
@@ -384,7 +384,7 @@ void fn_80120A08(int id);
 unsigned char fn_8019083C(int arg);
 void fn_801909A4(int arg);
 void fn_801908F0(void);
-void fn_801B7CD0(int arg);
+void FlowCoinDisplay_Show(int arg);
 void fn_801DAE54(void);
 void fn_80121210(void);
 void clRom_PurgeAll(void);
@@ -405,7 +405,7 @@ fn_801909A4(1);
 fn_801908F0();
 lbl_806D17F4 = 0;
 }
-fn_801B7CD0(-1);
+FlowCoinDisplay_Show(-1);
 delete lbl_806D1820;
 delete lbl_806D17F8;
 delete lbl_806D17FC;
@@ -501,7 +501,7 @@ void GXDrawDone(); void fn_80121210(); void clRom_PurgeAll();
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void Sprite_SetAnimParam_p15(Sprite *, int, short);
 void fn_801A0550(struct Sprite *); void Sprite_Destroy(struct Sprite *, int);
-int fn_801B7EF8();
+int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);
 extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, lbl_806D1810, lbl_806D1814, lbl_806D1824;
 extern signed char lbl_806D184C;
@@ -668,7 +668,7 @@ lbl_806D1810 = 0;
 lbl_806D1818 = 0;
 }
 }
-fn_801B7EF8();
+FlowTimer_UpdateDigits();
 if (lbl_806D1820) {
 int coins = CreditMgr_GetCoinCount(0, lbl_806D1824);
 int cost = CreditMgr_GetCoinsPerCredit(lbl_806D1824);
@@ -844,7 +844,7 @@ C_REGION_BEGIN
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B89C8.c (0x801b89c8) ==== */
+/* ==== game/FlowModeBanner_SetAnim.c (0x801b89c8) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
@@ -852,7 +852,7 @@ extern struct Sprite *lbl_806D17F8;
 extern struct Sprite *lbl_806D17FC;
 extern int g_gameMode;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
-int fn_801B89C8(unsigned char flag) {
+int FlowModeBanner_SetAnim(unsigned char flag) {
 void *sprite = lbl_806D17FC;
 if (sprite == 0) {
 return 0;
@@ -880,7 +880,7 @@ return 1;
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B8918.cpp (0x801b8918) ==== */
+/* ==== game/FlowGuide_Open.cpp (0x801b8918) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 C_REGION_END
@@ -900,7 +900,7 @@ static inline void SpriteObj_SetPos(Sprite *sprite, float x, float y) {
 sprite->x = x;
 sprite->y = y;
 }
-extern "C"int fn_801B8918(int value) {
+extern "C"int FlowGuide_Open(int value) {
 if (!lbl_806D17F3) {
 return 0;
 }
@@ -919,7 +919,7 @@ C_REGION_BEGIN
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B8874.c (0x801b8874) ==== */
+/* ==== game/FlowGuide_SetText.c (0x801b8874) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
@@ -940,7 +940,7 @@ sprite->x = x;
 sprite->y = y;
 }
 extern void Sprite_InitWithAnim(void *sprite, int anim, int loop, int arg);
-int fn_801B8874(int value) {
+int FlowGuide_SetText(int value) {
 struct Sprite *sprite = lbl_806D1800;
 if (sprite == 0) {
 return 0;
@@ -961,7 +961,7 @@ return 1;
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B87D8.c (0x801b87d8) ==== */
+/* ==== game/FlowGuide_Close.c (0x801b87d8) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
@@ -982,7 +982,7 @@ sprite->x = x;
 sprite->y = y;
 }
 extern void Sprite_InitWithAnim(void *sprite, int anim, int loop, int arg);
-int fn_801B87D8(void) {
+int FlowGuide_Close(void) {
 struct Sprite *sprite = lbl_806D1800;
 if (sprite == 0) {
 return 0;
@@ -1003,13 +1003,13 @@ return 1;
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B87B0.c (0x801b87b0) ==== */
+/* ==== game/FlowGuide_IsActive.c (0x801b87b0) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 extern struct Sprite *lbl_806D1800;
 extern int lbl_806D1808;
-int fn_801B87B0(void) {
+int FlowGuide_IsActive(void) {
 if (lbl_806D1800 != 0) {
 return 1;
 }
@@ -1235,22 +1235,22 @@ return 1;
 #pragma exceptions reset
 
 
-/* ==== game/SetScreenBrightness.c (0x801b8154) ==== */
+/* ==== game/FlowTimer_Set.c (0x801b8154) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 extern const float lbl_806D9890, lbl_806D98B0, lbl_806D98B4, lbl_806D98B8, lbl_806D98BC, lbl_806D98C0, lbl_806D98C4, lbl_806D98C8, lbl_806D98CC, lbl_806D98D0, lbl_806D98D4, lbl_806D98D8, lbl_806D98DC, lbl_806D98E0, lbl_806D98E4;
 extern const float lbl_806D9898;
-extern signed char SetScreenBrightness_bss_806D184E, lbl_806D181C, lbl_806D181D, lbl_806D181E;
+extern signed char FlowTimer_Set_bss_806D184E, lbl_806D181C, lbl_806D181D, lbl_806D181E;
 extern float lbl_806D1838, lbl_806D183C;
 extern void SoundMgr_Play(int);
 
 #pragma exceptions on
 
-int SetScreenBrightness(float value) {
+int FlowTimer_Set(float value) {
 unsigned char crossed;
 if (lbl_806D98B0 <= value) return 0;
-if (value < 0.0f || lbl_806D98B4 < value) SetScreenBrightness_bss_806D184E = 6;
+if (value < 0.0f || lbl_806D98B4 < value) FlowTimer_Set_bss_806D184E = 6;
 if (value < 0.0f) {
 lbl_806D181C = -1;
 lbl_806D181D = -1;
@@ -1260,7 +1260,7 @@ lbl_806D183C = lbl_806D98B8;
 return 1;
 }
 crossed = 0;
-switch (SetScreenBrightness_bss_806D184E) {
+switch (FlowTimer_Set_bss_806D184E) {
 case 6:
 if (lbl_806D9898 >= value && value >= lbl_806D98BC) crossed = 1;
 break;
@@ -1282,7 +1282,7 @@ break;
 }
 if (crossed) {
 SoundMgr_Play(3);
---SetScreenBrightness_bss_806D184E;
+--FlowTimer_Set_bss_806D184E;
 }
 lbl_806D183C = value;
 return 1;
@@ -1294,7 +1294,7 @@ return 1;
 #pragma exceptions reset
 
 
-/* ==== game/fn_801B7EF8.c (0x801b7ef8) ==== */
+/* ==== game/FlowTimer_UpdateDigits.c (0x801b7ef8) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw off
 #pragma cplusplus off
@@ -1312,7 +1312,7 @@ extern void Sprite_SetAnimTime(void *, float);
 
 #pragma exceptions on
 
-int fn_801B7EF8(void) {
+int FlowTimer_UpdateDigits(void) {
 double integral;
 double phase;
 int digit;
@@ -1377,7 +1377,7 @@ static inline void SetPosition(Sprite *sprite, float x, float y) {
     sprite->y = y;
 }
 
-extern "C" void fn_801B7CD0(int player) {
+extern "C" void FlowCoinDisplay_Show(int player) {
     if (player != -1 && lbl_806D1820 != 0) return;
     if (player == -1 && lbl_806D1820 == 0) return;
     if (player != -1) {
@@ -1477,7 +1477,7 @@ void fn_801B7C1C(void) {
 void SoundMgr_Play(int id);
 int isJapanese(void);
 
-void fn_801B7B64(unsigned int course) {
+void PlayCourseNameVoice(unsigned int course) {
     int id;
 
     switch (course) {
@@ -1546,7 +1546,7 @@ void StartScreenFade(float duration) {
     }
 }
 
-void fn_801B7B04(unsigned char reset) {
+void EndScreenFade(unsigned char reset) {
     if (reset) {
         lbl_806D184F = 0;
         lbl_806D1850 = 0;

@@ -36,12 +36,12 @@ extern const float lbl_806D9954, lbl_806D9958, lbl_806D995C, lbl_806D991C;
 void fn_8002CFB8(int,int,int,int);
 void fn_801DAE54(); void fn_80121210(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
-void PreloadResource(int); void SetScreenBrightness(float);
+void PreloadResource(int); void FlowTimer_Set(float);
 short *fn_801A0310(CourseSprite *, short);
 void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_ResetCommands_Neutral(void *, int);
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
 unsigned char fn_801D5A68(void *);
-void fn_801B7CD0(int);
+void FlowCoinDisplay_Show(int);
 char *fn_801DAEC0();
 }
 extern "C" void Sprite_CreateWithParams(CourseSprite *, int, int, float, float, float, float, float, float);

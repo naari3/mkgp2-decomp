@@ -12,7 +12,7 @@ public:
 
     unsigned char advance, mode, fading, pad7;
     int count, selection, unknown10, state, selectedSpecial, indicatorStarted;
-    float brightness, elapsed;
+    float timeLeft, elapsed;
     int result;
     ClassSprite *indicator, *sprites[3], *extra;
     int unknown40;
@@ -58,22 +58,22 @@ unsigned char Sprite_AdvanceAnim(ClassSprite*,float);
 void Sprite_SetupAnim(ClassSprite*,int,int,int);
 void fn_8019FF6C(ClassSprite*,int);
 void Sprite_Destroy(ClassSprite*,short);
-void SetScreenBrightness(float);
+void FlowTimer_Set(float);
 void fn_801699D8(int,int);
 void *GetInputManager();
 ClassPlayer *InputMgr_GetPlayer(void*,int);
 void SetRumbleMode(int,int,int);
-void fn_801B8874(int);
-void fn_801B89C8(int);
+void FlowGuide_SetText(int);
+void FlowModeBanner_SetAnim(int);
 void fn_801B7CAC();
 int fn_801C1F88(clFlowClass*);
-void fn_801B87D8();
-unsigned char fn_801B87B0();
+void FlowGuide_Close();
+unsigned char FlowGuide_IsActive();
 void SetSyncTarget(int);
 void StartScreenFade(float);
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
-void fn_801B7B04(int);
+void EndScreenFade(int);
 }
 static inline FlowInput *input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline float interpolate(float start, float end, int frame, float duration) {
@@ -96,12 +96,12 @@ extern const float lbl_806D9B4C;
 void InitBGM(void);
 void InitRumbleController(int arg);
 void PreloadResource(int id);
-void SetScreenBrightness(float level);
+void FlowTimer_Set(float level);
 void SetSyncTarget(int target);
 int SetupBgSprites(unsigned char enable);
 void SpriteSystem_EnsureInit(void);
-int fn_801B8918(int value);
-void fn_801B7B04(int arg);
+int FlowGuide_Open(int value);
+void EndScreenFade(int arg);
 }
 
 clFlowClass::clFlowClass() {
@@ -132,7 +132,7 @@ clFlowClass::clFlowClass() {
     selection = 1;
     result = -1;
     mode = 0;
-    brightness = lbl_806D9B4C;
+    timeLeft = lbl_806D9B4C;
     left = 0;
     right = 0;
     ticks = 0;
@@ -157,14 +157,14 @@ clFlowClass::clFlowClass() {
     }
     InitBGM();
     SetupBgSprites(1);
-    SetScreenBrightness(lbl_806D9AF8);
+    FlowTimer_Set(lbl_806D9AF8);
     InitRumbleController(1);
     if (g_gameMode == 2) {
-        fn_801B8918(0x1ADE);
+        FlowGuide_Open(0x1ADE);
     } else {
-        fn_801B8918(0x1ADF);
+        FlowGuide_Open(0x1ADF);
     }
-    fn_801B7B04(0);
+    EndScreenFade(0);
 }
 
 extern "C" {
@@ -174,26 +174,26 @@ extern int g_gameMode;
 
 extern const float lbl_806D9AF8;
 extern void MemoryManager_TimedFree(void *p);
-extern void SetScreenBrightness(float level);
+extern void FlowTimer_Set(float level);
 
 extern unsigned char *SyncSlot_GetRecv(void);
 
 extern void fn_80120A08(int id);
 extern void fn_80169C44(void);
 extern void fn_801A1678(void);
-extern void fn_801B7B04(int arg);
+extern void EndScreenFade(int arg);
 
 }
 clFlowClass::~clFlowClass() {
     clFlowClass *self = this;
-        fn_801B7B04(1);
+        EndScreenFade(1);
         if (input()) {
             FlowInput *in = input();
             in->enabled = 0;
             in->held = 0;
             in->edge = 0;
         }
-        SetScreenBrightness(lbl_806D9AF8);
+        FlowTimer_Set(lbl_806D9AF8);
         fn_80169C44();
         fn_80120A08(0x166F);
         fn_80120A08(0x1AE0);
@@ -247,7 +247,7 @@ int clFlowClass::Update() {
         }
         if (self->count==0 && self->elapsed > lbl_806D9B30) {
             lbl_806D184C=1; lbl_806D184D=0;
-            SetScreenBrightness(self->brightness);
+            FlowTimer_Set(self->timeLeft);
             self->left = new ClassSprite(0x9C,(unsigned char)1,lbl_806D9B34,lbl_806D9B38);
             self->right = new ClassSprite(0x9C,(unsigned char)1,lbl_806D9B3C,lbl_806D9B38);
             fn_801699D8(0,1); if (g_gameMode != 2) fn_801699D8(1,1);
@@ -263,7 +263,7 @@ int clFlowClass::Update() {
                 if (!self->mode) {
                     self->sprites[1]->pos(lbl_806D9B40,lbl_806D9B14);
                     self->sprites[2]->pos(lbl_806D9B44,lbl_806D9B14);
-                    g_gameMode=1; fn_801B8874(0x1AE0); fn_801B89C8(0); self->mode=1;
+                    g_gameMode=1; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); self->mode=1;
                     if (self->selection==0) {
                         Sprite_SetupAnim(self->sprites[0],0x14D,1,0); fn_8019FF6C(self->sprites[0],1);
                         Sprite_SetupAnim(self->sprites[1],2,1,0); fn_8019FF6C(self->sprites[1],1);
@@ -274,7 +274,7 @@ int clFlowClass::Update() {
                 self->sprites[0]->pos(lbl_806D9B48,lbl_806D9B14);
                 self->sprites[1]->pos(lbl_806D9AFC,lbl_806D9B14);
                 self->sprites[2]->pos(lbl_806D9B1C,lbl_806D9B14);
-                g_gameMode=0; fn_801B8874(0x1ADF); fn_801B89C8(0); self->mode=0;
+                g_gameMode=0; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); self->mode=0;
             }
         }
         if (input()) {
@@ -339,11 +339,11 @@ int clFlowClass::Update() {
         ClassAnims anims = *(const ClassAnims*)(data+0x420);
         Sprite_SetupAnim(self->sprites[self->selection],anims.ids[self->selection],1,0);
         Sprite_AdvanceAnim(self->sprites[self->selection],lbl_806D9B2C);
-        fn_801B87D8(); fn_801699D8(0,0); fn_801699D8(1,0); self->advance=1;
+        FlowGuide_Close(); fn_801699D8(0,0); fn_801699D8(1,0); self->advance=1;
         break;
     }
     case 4:
-        if (!Sprite_AdvanceAnim(self->sprites[self->selection],lbl_806D9B2C) && !fn_801B87B0()) return self->result;
+        if (!Sprite_AdvanceAnim(self->sprites[self->selection],lbl_806D9B2C) && !FlowGuide_IsActive()) return self->result;
         break;
     case 10:
         for (int i=0;i<3;++i) {
@@ -360,7 +360,7 @@ int clFlowClass::Update() {
             if (self->result != 12) {
                 Sprite_Destroy(self->extra,1); self->extra=0;
                 self->selection=g_ccClass; self->advance=1; self->ticks=0; self->fading=0;
-                fn_801B7B04(0);
+                EndScreenFade(0);
                 for (int i=0;i<3;++i) {
                     ClassAnims chosen = *(const ClassAnims*)(data+0x438);
                     ClassAnims other = *(const ClassAnims*)(data+0x444);
@@ -391,7 +391,7 @@ int clFlowClass::Update() {
         if (self->ticks>110) {
             ClassAnims anims = *(const ClassAnims*)(data+0x45C);
             Sprite_SetupAnim(self->sprites[self->selection],anims.ids[self->selection],1,0);
-            self->advance=1; self->count=1; fn_801B87D8();
+            self->advance=1; self->count=1; FlowGuide_Close();
         }
         break;
     case 12:

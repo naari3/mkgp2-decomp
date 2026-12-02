@@ -136,7 +136,7 @@ void PreloadResource(int id);
 void ResCtrl_Init(ResCtrl *ctrl);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
-void SetScreenBrightness(float);
+void FlowTimer_Set(float);
 void SetSyncTarget(int);
 void SetupBgSprites(int);
 void SpriteSystem_EnsureInit(void);
@@ -676,8 +676,8 @@ void fn_8019FF6C(void *spr, int flag);
 void fn_801B7C64(void);
 void fn_801B7CAC(void);
 void fn_801B8434(void);
-void fn_801B87D8(void);
-CourseParams *fn_801BA060(int round);
+void FlowGuide_Close(void);
+CourseParams *CupCourse_GetRoundEntry(int round);
 extern signed char lbl_806D184C;
 extern signed char lbl_806D184D;
 extern const double lbl_806D9D08;
@@ -814,7 +814,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
         }
         if (self->x24 == 30) {
             fn_801C9288((::clFlowRound *)self, self->round, 4);
-            SetScreenBrightness(self->x90);
+            FlowTimer_Set(self->x90);
             lbl_806D184C = 1;
             lbl_806D184D = 0;
             PlaceArrows(self);
@@ -880,7 +880,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                         base = 4;
                     }
                     round = r + base;
-                    p = fn_801BA060(round);
+                    p = CupCourse_GetRoundEntry(round);
                     g_roundIndex = round;
                     SetCourseParams(g_cupId, p->a, p->b, p->c);
                 }
@@ -894,7 +894,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 self->show164 = 0;
                 self->show165 = 0;
             }
-            SetScreenBrightness(self->x90);
+            FlowTimer_Set(self->x90);
             next = self->x7C;
             break;
         }
@@ -907,7 +907,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                 }
             }
             Sprite_Destroy(self->spr28, 1);
-            fn_801B87D8();
+            FlowGuide_Close();
             lbl_806D184C = -1;
             self->spr28 = 0;
             self->x24 = 0;
@@ -1223,7 +1223,7 @@ clFlowRound::clFlowRound() {
         state->value18 = 0;
         state->value1C = 0;
     }
-    SetScreenBrightness(lbl_806D9D48);
+    FlowTimer_Set(lbl_806D9D48);
     fn_801B85DC(0x1B, self->mode, 0);
     fn_801B8540(0);
     InitBGM();
@@ -1255,7 +1255,7 @@ clFlowRound::~clFlowRound() {
         state->value18 = 0;
         state->value1C = 0;
     }
-    SetScreenBrightness(lbl_806D9D48);
+    FlowTimer_Set(lbl_806D9D48);
     fn_80120A08(clFlowRound_Draw_data_8049AFA0[clFlowRound_Draw_data_8049AF8C[g_cupId]]);
     fn_80120A08(clFlowRound_data_806CFDF0[0]);
     Sprite_Destroy(spr160, 1);

@@ -12,7 +12,7 @@ public:
     int prevPage;
     int timer;
     int state;
-    float bright;
+    float timeLeft;
     int result;
     clIndicator *indicator;
     clFlowCCInterface *pages[8];

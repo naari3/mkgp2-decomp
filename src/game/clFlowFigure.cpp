@@ -76,13 +76,13 @@ extern void Sprite_Destroy(void *spr, int flag);
 extern void Sprite_SetAnimTime(void *spr, float time);
 extern int CountPeersWithRole(int role);
 extern float PcbSyncTable_GetMyValue(void);
-extern void SetScreenBrightness(float brightness);
+extern void FlowTimer_Set(float timeLeft);
 extern int fn_801DA1C4(void *self);
 extern int lbl_8049BBE8[];
 
 extern const float lbl_806DA234;
 extern void MemoryManager_TimedFree(void *p);
-extern void SetScreenBrightness(float level);
+extern void FlowTimer_Set(float level);
 extern void Sprite_Destroy(void *sprite, int flag);
 
 extern void __dt__13clFlowProcessFv(void *self, int flag);
@@ -140,7 +140,7 @@ clFlowFigure::~clFlowFigure() {
         Sprite_Destroy(sprites[2], 1);
         Sprite_Destroy(sprites[3], 1);
         Sprite_Destroy(sprites[4], 1);
-        SetScreenBrightness(lbl_806DA234);
+        FlowTimer_Set(lbl_806DA234);
 }
 
 int clFlowFigure::Update() {
@@ -171,7 +171,7 @@ int clFlowFigure::Update() {
         peerCount = peers;
     }
     syncValue = PcbSyncTable_GetMyValue();
-    SetScreenBrightness(syncValue);
+    FlowTimer_Set(syncValue);
     if (syncValue < 6.0f && sprites[2] != 0) {
         Sprite_SetAnimTime(sprites[2], 6.0f - syncValue);
     }

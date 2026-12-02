@@ -48,7 +48,7 @@ void fn_801D878C(void *);
 void fn_8011FAFC(ResCtrl *, int);
 void fn_8011FAB8(void);
 int VSMode_SeedRandomItemSequence(int, int, int);
-void fn_801B7CD0(int);
+void FlowCoinDisplay_Show(int);
 void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();
 void RaceSlot_InitSlot(int, int, int, int, int);
@@ -211,7 +211,7 @@ int clFlowGpPlease::Poll() {
     }
     if (active == 1 && timer > 31) {
         slot = VSMode_SeedRandomItemSequence(0, g_characterId, 5);
-        fn_801B7CD0(-1); SetTimerModeEnabled(1);
+        FlowCoinDisplay_Show(-1); SetTimerModeEnabled(1);
         g_lakituStartAnimDone = 0; lbl_806D1290 = 0;
         character = g_characterId;
         RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);

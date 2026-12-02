@@ -321,7 +321,7 @@ int VSMode_SeedRandomItemSequence(int, int, int);
 void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();
 void RaceSlot_InitSlot(int, int, int, int, int);
-void fn_801B7CD0(int);
+void FlowCoinDisplay_Show(int);
 extern int g_characterId;
 extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
 extern PlayerData g_playerData;
@@ -337,7 +337,7 @@ static inline void EnterRace(int seed) {
     InitPlayerSlot(seed, g_characterId);
     g_rendererGateFlag = 1;
     GetPlayerCharacter()->SetCharacter(g_characterId);
-    fn_801B7CD0(-1);
+    FlowCoinDisplay_Show(-1);
 }
 static inline void UpdateFade(clFlowTaPlease *self) {
     bool pressed = SINGLETON_INSTANCE(g_pInputState)->held == 1;

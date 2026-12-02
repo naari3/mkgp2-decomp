@@ -199,8 +199,8 @@ extern void *GetInputManager(void);
 extern void InputMgr_GetPlayer(void *mgr, int idx);
 extern void SetRumbleMode(int a, int b, int c);
 extern void SetKartVariant(int v);
-extern void fn_801B7B64(int chara);
-extern void SetScreenBrightness(float b);
+extern void PlayCourseNameVoice(int chara);
+extern void FlowTimer_Set(float b);
 }
 
 
@@ -279,7 +279,7 @@ struct CharaDrawView {
     void *left, *right, *stats[3], *header;
     int result;
     unsigned char complete, display, pad[2];
-    int cursor; float brightness;
+    int cursor; float timeLeft;
     CharaDrawable* camera; void* lights;
     char matrix[0x30];
     int variants[13];
@@ -352,7 +352,7 @@ struct CharaView {
     int result;
     unsigned char complete, display, pad66[2];
     int unknown68;
-    float brightness;
+    float timeLeft;
     CharaOwner* owner;
     void* lightList;
     CharaMatrix matrix;
@@ -383,7 +383,7 @@ public:
     unsigned char display;          /* 0x065 */
     unsigned char pad66[2];
     int unknown68;                  /* 0x068 */
-    float brightness;               /* 0x06C */
+    float timeLeft;               /* 0x06C */
     CharaOwner* owner;              /* 0x070 */
     void* lightList;                /* 0x074 */
     CharaMatrix matrix;             /* 0x078 */
@@ -412,7 +412,7 @@ void RumbleUpdate();
 void* FileLoader_Open(const char*);
 const char** GetKartModelNameEntry(int, int);
 int fn_801B85DC(int, unsigned char, short);
-int fn_801B8918(int);
+int FlowGuide_Open(int);
 void PSMTXScale(CharaMatrix*, float, float, float);
 void PSMTXRotRad(CharaMatrix*, int, float);
 void PSMTXTrans(CharaMatrix*, float, float, float);
@@ -424,7 +424,7 @@ void fn_801699D8(unsigned int, unsigned char);
 int fn_801B84B4(int);
 void fn_801B7CAC();
 int fn_801A024C(CharaSprite*);
-int fn_801B87D8();
+int FlowGuide_Close();
 int fn_801B8540(int);
 int fn_801B8398(int);
 int clNormal3D_Exec(CharaNormal*);
@@ -545,7 +545,7 @@ clFlowChara::clFlowChara() {
     header = 0;
     owner = 0;
     lightList = 0;
-    brightness = FLOAT_INIT_Z_DEPTH;
+    timeLeft = FLOAT_INIT_Z_DEPTH;
     complete = 0;
     display = 0;
     leftArrow = new CharaSprite(0x9c, 1, FLOAT_ARROW_LEFT_X, FLOAT_ARROW_Y,
@@ -624,7 +624,7 @@ clFlowChara::clFlowChara() {
             in->edge = 0;
         }
     }
-    SetScreenBrightness(FLOAT_BRIGHTNESS_DARK);
+    FlowTimer_Set(FLOAT_BRIGHTNESS_DARK);
     InitBGM();
     SetupBgSprites(1);
     InitRumbleController(1);
@@ -645,7 +645,7 @@ clFlowChara::~clFlowChara() {
         *(int *)(in + 0x18) = 0;
         *(int *)(in + 0x1C) = 0;
     }
-    SetScreenBrightness(FLOAT_BRIGHTNESS_DARK);
+    FlowTimer_Set(FLOAT_BRIGHTNESS_DARK);
     fn_80169C44();
     Sprite_Destroy(self->x48[0], 1);
     Sprite_Destroy(self->x48[1], 1);
@@ -764,7 +764,7 @@ int clFlowChara::Update()
         }
         if (done && self->frame >= 30) {
             for (int i = 0; i < 13; ++i) fn_801C37E8((FrameSet*)self, i, 0x20, -1, FLOAT_ARROW_SCALE);
-            fn_801B8918(0x1AE1);
+            FlowGuide_Open(0x1AE1);
             PSMTXScale(&scale, lbl_806D9B80, lbl_806D9B80, lbl_806D9B80);
             PSMTXRotRad(&rotation, 'y', FLOAT_SPRITE_INIT_TIME);
             const float* pos = selectScale;
@@ -788,7 +788,7 @@ int clFlowChara::Update()
                 else fn_801C37E8((FrameSet*)self, i, 0x168, 0, FLOAT_ARROW_SCALE);
                 fn_8019FF6C(self->sprites[i], 1);
             }
-            SetScreenBrightness(self->brightness); self->pending = 1;
+            FlowTimer_Set(self->timeLeft); self->pending = 1;
             fn_801699D8(0, 1);
         }
         break;
@@ -827,7 +827,7 @@ int clFlowChara::Update()
     case 4:
         if ((unsigned char)fn_801A024C(self->sprites[self->selection]) == 0) {
             fn_801C37E8((FrameSet*)self, self->selection, 0x1D, -1, FLOAT_FULL_ALPHA);
-            fn_801B87D8(); self->frame = 0; self->pending = 1;
+            FlowGuide_Close(); self->frame = 0; self->pending = 1;
         }
         for (int i = 0; i < 13; ++i) if (i != self->selection) FrameParam_ARRAY_8049aad0[i].index = 0;
         break;
@@ -992,9 +992,9 @@ extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
             }
         }
         self->timer = FLOAT_BRIGHTNESS_DARK;
-        fn_801B7B64(g_characterId);
+        PlayCourseNameVoice(g_characterId);
     }
-    SetScreenBrightness(self->timer);
+    FlowTimer_Set(self->timer);
     return self->next;
 }
 #pragma exceptions reset

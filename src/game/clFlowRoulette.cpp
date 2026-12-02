@@ -127,8 +127,8 @@ void UI_PlaySeClSound4D();
 void UI_PlaySeToggle(int);
 void fn_801699D8(int, int);
 void fn_80169C44();
-unsigned char SetScreenBrightness(float);
-void fn_801B7EF8(void);
+unsigned char FlowTimer_Set(float);
+void FlowTimer_UpdateDigits(void);
 void fn_80121210();
 
 /* Weighted item tables of the three reels (id < 0: the character's own
@@ -208,7 +208,7 @@ public:
     int countdown;               /* 0x14 */
     int ticks;                   /* 0x18 */
     int stage;                   /* 0x1C */
-    float brightness;            /* 0x20 */
+    float timeLeft;            /* 0x20 */
     ResCtrl resource;            /* 0x24 */
     int result;                  /* 0x7C */
     SpriteAnimHandle *groups[5]; /* 0x80: three reels, frame, prompt */
@@ -236,7 +236,7 @@ static inline void StopRoll(RandomState *roll) {
 }
 
 /* clFlowRoulette::clFlowRoulette @ 0x801CC2EC */
-clFlowRoulette::clFlowRoulette() : brightness(lbl_806D9DF8)
+clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
 {
     int i, j, character;
     SetSyncTarget(0x22);
@@ -348,7 +348,7 @@ clFlowRoulette::clFlowRoulette() : brightness(lbl_806D9DF8)
 clFlowRoulette::~clFlowRoulette()
 {
     fn_80169C44();
-    SetScreenBrightness(lbl_806D9DF8);
+    FlowTimer_Set(lbl_806D9DF8);
     ItemDisplay_Stop(ItemDisplay_GetOrCreate());
     ItemDisplay_Destroy();
     for (int i = 0; i < 3; ++i) {
@@ -415,7 +415,7 @@ int clFlowRoulette::Update() {
                 self->groups[4]->sprite->layer = 6;
             }
             SpriteHandle_SetCornerAlpha(self->sprite, 255);
-            self->brightness = lbl_806D9DEC;
+            self->timeLeft = lbl_806D9DEC;
             fn_801699D8(0, 1);
         }
     }
@@ -450,11 +450,11 @@ int clFlowRoulette::Update() {
     SpriteHandle_RecomputeCull(self->sprite);
     fn_8023CDA8(self->child.payload);
     if (self->stage <= 1) {
-        self->brightness -= lbl_806D9DF4;
-        if (self->brightness < lbl_806D9DB0) self->brightness = lbl_806D9DF8;
-    } else self->brightness = lbl_806D9DF8;
-    SetScreenBrightness(self->brightness);
-    fn_801B7EF8();
+        self->timeLeft -= lbl_806D9DF4;
+        if (self->timeLeft < lbl_806D9DB0) self->timeLeft = lbl_806D9DF8;
+    } else self->timeLeft = lbl_806D9DF8;
+    FlowTimer_Set(self->timeLeft);
+    FlowTimer_UpdateDigits();
     ItemDisplay_Update(ItemDisplay_GetOrCreate());
     return self->Decide();
 }
@@ -486,7 +486,7 @@ int clFlowRoulette::Decide() {
     if(self->intro<=15) return -1;
     InputView *input=input_state();
     unsigned char automatic=0;
-    if(self->brightness<=lbl_806D9DB0 && self->stage<2) automatic=1;
+    if(self->timeLeft<=lbl_806D9DB0 && self->stage<2) automatic=1;
     if(input->held==1 || automatic) {
         SetRumbleMode(0,1,1);
         ++self->stage;

@@ -79,7 +79,7 @@ void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
 void SetPcbScratchFlag_806d11a4(void);
-void SetScreenBrightness(float v);
+void FlowTimer_Set(float v);
 void SetupBgSprites(int arg);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
@@ -173,7 +173,7 @@ int clFlowEntryBT::Update() {
         peerCount = n;
     }
     sync = PcbSyncTable_GetMyValue();
-    SetScreenBrightness(sync);
+    FlowTimer_Set(sync);
     {
         float s = sync;
         if (s < lbl_806DACB0 && fade != 0) {
@@ -274,7 +274,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     fn_80161F28(dialog, 1);
     Sprite_Destroy(icon, 1);
     Sprite_Destroy(fade, 1);
-    SetScreenBrightness(lbl_806DACD0);
+    FlowTimer_Set(lbl_806DACD0);
 }
 
 clFlowEntryBT::clFlowEntryBT() {

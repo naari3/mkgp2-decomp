@@ -123,7 +123,7 @@ public:
     int selection, result, state;
     unsigned char pending, pad11[3];
     int frame;
-    float brightness;
+    float timeLeft;
     FKScene* scene;
     FKModel* model;
     FKDriver* drivers[2];
@@ -153,8 +153,8 @@ void PSMTXIdentity(float*);
 void PSMTXConcat(const float*, const float*, float*);
 void PSMTXRotRad(float*, int, float);
 unsigned char RenderObj_ItemStateMachine_Timed(FKDriver*, int, float, float);
-unsigned char SetScreenBrightness(float);
-unsigned char fn_801B8918(int);
+unsigned char FlowTimer_Set(float);
+unsigned char FlowGuide_Open(int);
 const char* GetTextureByIdAndLang(unsigned int, int);
 void TexMgr_SetTexture(FKTex*, const char*, ...);
 void fn_801F93EC(FKTex*, float, float);
@@ -175,7 +175,7 @@ void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
 void fn_801A1174(int,int,int,int,int); void fn_801A1128(float,float); void fn_801A0DF0();
 void* fn_801F8E58(); void fn_801F8A34(void*,void*,int); void fn_8011FAFC(void*,int); void fn_801A0004(void*);
 void RumbleUpdate(); void fn_801699D8(unsigned int,unsigned char);
-void fn_801B7CAC(); int fn_801B87D8(); int fn_801B8398(int);
+void fn_801B7CAC(); int FlowGuide_Close(); int fn_801B8398(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 int Sprite_AdvanceAnim(FKSprite*,float);
 void fn_80169C44(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void fn_80120A08(int);
@@ -216,7 +216,7 @@ clFlowKart::clFlowKart() {
     sprites[0] = 0;
     sprites[1] = 0;
     sprites[2] = 0;
-    brightness = initialScale;
+    timeLeft = initialScale;
     frame = 0;
     sprites[3] = 0;
     sprites[4] = 0;
@@ -250,8 +250,8 @@ clFlowKart::clFlowKart() {
         controller->first = 0;
         controller->second = 0;
     }
-    SetScreenBrightness(lbl_806DA144);
-    fn_801B8918(0x1ae2);
+    FlowTimer_Set(lbl_806DA144);
+    FlowGuide_Open(0x1ae2);
     texture = new FKTex;
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(lbl_8039E96C, g_characterId) + 0x95, -1));
     fn_801F93EC(texture, lbl_806DA17C, lbl_806DA14C);
@@ -282,7 +282,7 @@ clFlowKart::~clFlowKart() {
         state->first = 0;
         state->second = 0;
     }
-    SetScreenBrightness(lbl_806DA144);
+    FlowTimer_Set(lbl_806DA144);
     Sprite_Destroy(sprites[0], 1);
     Sprite_Destroy(sprites[1], 1);
     Sprite_Destroy(sprites[2], 1);
@@ -316,7 +316,7 @@ int clFlowKart::Update() {
             sprites[2] = new FKSprite(0x9C, 1, lbl_806DA16C, lbl_806DA164,
                 lbl_806DA15C, lbl_806DA15C, lbl_806DA13C, lbl_806DA15C);
             UpdateDisplay(g_characterId);
-            SetScreenBrightness(brightness);
+            FlowTimer_Set(timeLeft);
         }
         if (frame > 30) {
             fn_801699D8(0, 1);
@@ -341,7 +341,7 @@ int clFlowKart::Update() {
             frame = 0;
             pending = 1;
             KartMovement_ResetOnGoal(drivers[selection]);
-            fn_801B87D8();
+            FlowGuide_Close();
             lbl_806D184C = -1;
             Sprite_Destroy(sprites[1], 1);
             Sprite_Destroy(sprites[2], 1);
@@ -352,7 +352,7 @@ int clFlowKart::Update() {
     }
     case 2:
         if (frame == 50) {
-            fn_801B87D8();
+            FlowGuide_Close();
             fn_801B8398(0);
             KartDriver_Dtor(drivers[0], 1);
             KartDriver_Dtor(drivers[1], 1);
@@ -447,10 +447,10 @@ int clFlowKart::HandleConfirm() {
     if (result != -1) {
         return result;
     }
-    brightness -= lbl_806DA140;
+    timeLeft -= lbl_806DA140;
     InputMgr_GetPlayer(GetInputManager(), 0);
     input = (char*)SINGLETON_INSTANCE(g_pInputState);
-    if (*(int *)(input + 0x18) == 1 || brightness < lbl_806DA13C) {
+    if (*(int *)(input + 0x18) == 1 || timeLeft < lbl_806DA13C) {
         SetRumbleMode(0, 1, 1);
         if (selection == 0) {
             SetKartVariant(0);
@@ -483,10 +483,10 @@ int clFlowKart::HandleConfirm() {
         } else {
             result = 0x13;
         }
-        brightness = lbl_806DA144;
+        timeLeft = lbl_806DA144;
         fn_801B7C64();
     }
-    SetScreenBrightness(brightness);
+    FlowTimer_Set(timeLeft);
     return result;
 }
 

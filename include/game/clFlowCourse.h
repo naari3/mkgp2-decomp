@@ -54,7 +54,7 @@ struct CourseSlot { CourseSprite *sprite; int field4; };
 struct CourseFlow : CourseBase {
     unsigned char field04, advance, field06, pad07;
     int selection, state, timer;
-    float scrollX, brightness;
+    float scrollX, timeLeft;
     int reverse, nextFlow;
     CourseSlot slots[18];
     CourseSprite *left, *right, *fieldBC, *fieldC0, *fieldC4, *map;

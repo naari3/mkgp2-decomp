@@ -37,7 +37,7 @@ void fn_801A1280(void);
 void Sprite_AdvanceAnim(RankingSprite *, float);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();
-void fn_801B7CD0(int);
+void FlowCoinDisplay_Show(int);
 void SetTimerModeEnabled(int);
 void SyncSlot_ApplyCourseChoice();
 void LObjList_Destroy(void *, int);
@@ -734,7 +734,7 @@ int clFlowBtPlease::Update() {
         }
         if (self->phase == 1) {
             if ((float)self->timer > lbl_806D9FB4) {
-                fn_801B7CD0(-1);
+                FlowCoinDisplay_Show(-1);
                 SetTimerModeEnabled(1);
                 SyncSlot_ApplyCourseChoice();
                 g_lakituStartAnimDone = 0;
@@ -757,7 +757,7 @@ int clFlowBtPlease::Update() {
         }
         if (self->phase == 1) {
             if ((float)self->timer > lbl_806D9FB4) {
-                fn_801B7CD0(-1);
+                FlowCoinDisplay_Show(-1);
                 SetTimerModeEnabled(1);
                 SyncSlot_ApplyCourseChoice();
                 g_lakituStartAnimDone = 0;

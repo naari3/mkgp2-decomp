@@ -19,7 +19,7 @@ extern void clMiyoshiCardCreate_Ctor();
 extern void fn_80124DF8();
 extern void fn_8017FD68();
 extern void fn_801B7624();
-extern void fn_801BA110();
+extern void clFlow_Create();
 extern void fn_801D39BC();
 extern void fn_801D4060();
 extern void fn_801F63A4();

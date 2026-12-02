@@ -19,7 +19,7 @@ extern void clMiyoshiCardCreate_Ctor();
 extern void fn_80124DF8();
 extern void fn_8017FD68();
 extern void fn_801B7624();
-extern void fn_801BA110();
+extern void clFlow_Create();
 extern void fn_801D39BC();
 extern void fn_801D4060();
 extern void fn_801F63A4();
@@ -63,7 +63,7 @@ void * const main_rodata_80328C94[63] = {
     (void *)fn_801F63A4,
     (void *)&lbl_806D4EF0,
     (void *)0x1000000,
-    (void *)fn_801BA110,
+    (void *)clFlow_Create,
     (void *)&lbl_806D4EF8,
     (void *)0x1000000,
     (void *)GameMode_DispatchSceneInit,

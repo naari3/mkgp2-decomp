@@ -4,7 +4,7 @@ struct ClassExit {
     unsigned char flag4, extraMode;
     char pad6[2];
     int state, cursor, field10, field14, handle18, handle1C;
-    float brightness;
+    float timeLeft;
     int field24, next;
     void *help, *items[3], *title;
 };
@@ -21,14 +21,14 @@ void Sprite_SetupAnim(void *, int, int, int);
 void SpriteHandle_Destroy(int);
 void Sprite_Destroy(void *, int);
 void fn_801B7C64();
-void SetScreenBrightness(float);
+void FlowTimer_Set(float);
 int fn_801C1F88(ClassExit *self) {
     AnimIds selected = lbl_8039AA08;
     AnimIds normal = lbl_8039AA14;
     if (self->next != -1) return self->next;
-    self->brightness -= lbl_806D9AF0;
+    self->timeLeft -= lbl_806D9AF0;
     InputMgr_GetPlayer(GetInputManager(), 0);
-    if (GetInput()->held == 1 || self->brightness < lbl_806D9AF4) {
+    if (GetInput()->held == 1 || self->timeLeft < lbl_806D9AF4) {
         SetRumbleMode(0, 1, 1);
         if (GetInput()) {
             InputState *input = GetInput();
@@ -63,11 +63,11 @@ int fn_801C1F88(ClassExit *self) {
         self->help = 0;
         self->handle18 = 0;
         self->handle1C = 0;
-        self->brightness = lbl_806D9AF8;
+        self->timeLeft = lbl_806D9AF8;
         lbl_806D184C = -1;
         fn_801B7C64();
     }
-    SetScreenBrightness(self->brightness);
+    FlowTimer_Set(self->timeLeft);
     return self->next;
 }
 }

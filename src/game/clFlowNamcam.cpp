@@ -73,7 +73,7 @@ void SetupBgSprites(int);
 void InitRumbleController(int);
 void fn_801699D8(int, int);
 void fn_80169C44(void);
-void fn_801B7B04(int);
+void EndScreenFade(int);
 void fn_80120A08(int id);
 void fn_80121210(void);
 
@@ -311,7 +311,7 @@ clFlowNamcam::clFlowNamcam() {
         prompt=new Sprite(0xcd,0,FLOAT_ANIM_RESET,FLOAT_ANIM_RESET);
         ticks=0; PlaySoundDSP(0x272); InitRumbleController(1); fn_801699D8(0,1);
     }
-    fn_801B7B04(0);
+    EndScreenFade(0);
 }
 
 /* ------------------------------------------------------------------ */
@@ -320,7 +320,7 @@ clFlowNamcam::clFlowNamcam() {
 clFlowNamcam::~clFlowNamcam() {
     int i;
 
-    fn_801B7B04(1);
+    EndScreenFade(1);
     if (GetInput()) {
         InputState *input = GetInput();
         input->enabled = 0;
