@@ -264,6 +264,13 @@ Tried without result this round:
 - acsocket_staging.h member pointer: `&req->address[n]` (cast inline or a
   local `req`), `address + n`, the offsetof sum (as u32 or through `u8 *`):
   all fail.
+- EffectItemChainIndicator_Tick shared index: the loop written in place at
+  the call site with the caller's `i` (no helper, `&ends[1]` inside
+  Chain_UpdateEnds) is 2 lines (one `mr r31,r28` placed differently); the
+  same with `++i`, a while loop, a `(Vec *)` cast: 2; a `child` local: 281;
+  a helper with its own `i`: 352, or 20 with a `right` local.
+- DbgMenu Particle_UpdatePool: removed (1d48d3082) by indexing both pools
+  with the loop counter.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
