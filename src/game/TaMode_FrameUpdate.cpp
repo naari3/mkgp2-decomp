@@ -806,7 +806,7 @@ int TaMode::FrameUpdate()
     HudManager_SetLapScale(self->hud, tafu::g_currentLapTime);
     fn_80253F2C(self->hud, tafu::g_bestLapTime);
     HUD_SetRacePosition(self->hud, tafu::g_finalRacePosition);
-    fn_80253E18(self->hud, CarObject_GetRenderObj(tafu::g_carObjects[0])->coins);
+    HudManager_SetCoinCount(self->hud, CarObject_GetRenderObj(tafu::g_carObjects[0])->coins);
     TransitionEffect_Tick(Transition());
     if (!tafu::g_finalLapBannerShown && tafu::g_currentLap >= tafu::g_totalLaps) {
         tafu::g_finalLapBannerShown = 1;

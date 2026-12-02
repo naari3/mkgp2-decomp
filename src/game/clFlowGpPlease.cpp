@@ -37,8 +37,8 @@ void fn_801A0550(CourseSprite *);
 void SpriteAnim_Draw(void *);
 int Round_GetLabelAnimId(int);
 int Cup_GetPanelSpriteId(int);
-void fn_80209C88();
-void fn_80209AC4(int, int);
+void CardReward_RollRandomItem();
+void CardReward_Pick(int, int);
 void FKDrawView_SetPos(void *, float, float);
 void ItemInfoPanel_SetItem(void *, int, int);
 void FKDrawView_SetLayerAndSprite(void *, int);
@@ -132,8 +132,8 @@ clFlowGpPlease::clFlowGpPlease() {
     panel = new nsMenuUtil::clFilterNode(15, 60, 40, 10, 1);
     panel->tween[0].Set(lbl_806D9E20, lbl_806D9E68, lbl_806D9E3C, lbl_806D9E20, lbl_806D9E20);
     list.push_back(panel);
-    fn_80209C88();
-    fn_80209AC4(g_cupId, g_roundIndex);
+    CardReward_RollRandomItem();
+    CardReward_Pick(g_cupId, g_roundIndex);
 }
 #pragma use_lmw_stmw reset
 

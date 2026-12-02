@@ -425,8 +425,8 @@ int PlayerData_GetCupRank(void *pd, int cc, int cup);
 void PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
 void fn_801DC870(int mode);
-int fn_80209A84(void);
-unsigned char fn_8023F714(void);
+int CardReward_GetItem(void);
+unsigned char VsBonus_IsEnabled(void);
 void *__dynamic_cast(void *a, int b, void *c, void *d, int e);
 unsigned char has_title_changed(void);
 /* s32 (long) in the original: the conversion into the int local loads it
@@ -1043,13 +1043,13 @@ public:
 };
 
 #pragma use_lmw_stmw on
-extern "C" unsigned char fn_8014D4F0(RunnerOwner *o) {
+extern "C" unsigned char ModelView_UpdateDone(RunnerOwner *o) {
     o->runner->m10();
     return o->runner->m18();
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" void fn_8014D4B8(RunnerOwner *o) {
+extern "C" void ModelView_Draw(RunnerOwner *o) {
     o->runner->m14();
     HSD_StateInvalidate(-1);
 }
@@ -1091,7 +1091,7 @@ TripleHolder::~TripleHolder() {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" void fn_8014D2AC(void) {
+extern "C" void ItemTrio_Update(void) {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
@@ -1139,7 +1139,7 @@ PairHolder::~PairHolder() {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-extern "C" void fn_8014CFA0(void) {
+extern "C" void PumpPair_Update(void) {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
@@ -1234,7 +1234,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         case 0:
             if (f34) {
                 if (cup >= 1 && cup <= 8 && round >= 0 && round <= 7) {
-                    item = fn_80209A84();
+                    item = CardReward_GetItem();
                     if (item <= 0 || item >= 0x115) {
                         item = 0;
                     } else if (PlayerData_HasItem(&g_playerData, item, 1)) {
@@ -1270,7 +1270,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                 if (item != 0 && f34 == 1) {
                     PlayerData_ApplyItemUnlockById(item);
                 }
-                if (f34 == 1 && fn_8023F714() == 1) {
+                if (f34 == 1 && VsBonus_IsEnabled() == 1) {
                     sync = 1;
                 }
             }

@@ -256,7 +256,7 @@ int *RoundResult_GetInstance(void);
 void *fn_801F98CC(void);
 int fn_801F9868(void *p, int a, int b);
 int fn_801F9844(void *p, int a, int b);
-int fn_80209AC4(int a, int b);
+int CardReward_Pick(int a, int b);
 void fn_801F9888(void);
 void InitRumbleController(int on);
 }
@@ -279,7 +279,7 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     if (p != 0) {
         c = fn_801F9868(p, a, b);
         d = fn_801F9844(p, a, b);
-        item = fn_80209AC4(a, b);
+        item = CardReward_Pick(a, b);
         if (item <= 0 || item >= 0x115) {
             item = 0;
         } else if (service == 0) {

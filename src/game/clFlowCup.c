@@ -262,7 +262,7 @@ extern void PlayDecideSE(void);
 extern void PlaySelectChangeSE(void);
 extern void FlowCaption_Open(int a, int b, int c);
 extern void FlowGuide_Close(void);
-extern void fn_801C64DC(clFlowCup *self, int round);
+extern void FigureUnlocks_Refresh(clFlowCup *self, int round);
 extern void fn_801C6744(clFlowCup *self, int idx);
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
@@ -346,7 +346,7 @@ static inline void SetScale(CupSpr *spr, float sx, float sy) {
 static inline void UpdateSides(clFlowCup *self) {
     CupSpr *spr;
 
-    fn_801C64DC(self, self->round);
+    FigureUnlocks_Refresh(self, self->round);
     self->show110 = 0;
     spr = self->sprite108;
     if (spr != 0) {
@@ -535,7 +535,7 @@ clFlowCup::clFlowCup() {
     sprite1C = new CupSpr(0x1DE, 1, lbl_806D9CF4, lbl_806D9C78, 1.0f, 1.0f, 0.0f, 0.0f);
     handle100 = SpriteAnim_FindParam(sprite1C, 0x175B);
     handle104 = SpriteAnim_FindParam(sprite1C, 0x1EA3);
-    fn_801C64DC(this, round);
+    FigureUnlocks_Refresh(this, round);
     for (int k = 0; k < 9; k++) {
         icons[k] = new CupSpr(0x180, 1, 0);
         Sprite_SetAnimParam(icons[k], 0x1777, clFlowCup_data_8049AD58[k].x0);

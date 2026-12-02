@@ -22,7 +22,7 @@ static inline FigureLabelId FigureLabel(FigureUnlocks* self) {
     return (FigureLabelId)(label + page);
 }
 #pragma exceptions on
-void fn_801C64DC(FigureUnlocks* self) {
+void FigureUnlocks_Refresh(FigureUnlocks* self) {
     unsigned char first;
     int i;
     int offset;

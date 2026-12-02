@@ -216,7 +216,7 @@ void fn_80253EB8(RaceHud *hud, float scale);
 void HUD_SetTotalLaps(RaceHud *hud, int laps);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
-int fn_80209A84(void);
+int CardReward_GetItem(void);
 void VoiceSystem_SetCheckpointsForTotalLaps(int laps);
 void VoiceQueue_Clear(int flag);
 }

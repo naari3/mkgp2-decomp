@@ -182,7 +182,7 @@ the same object under MWCC, so no macro was needed:
 | `NamCam_LoadImage` | result of `Asset_LoadAndDecompressByType` |
 | `TCPConn_LogError` | `acGetLastError(socket)` when result is -1, otherwise `result` |
 | `Vtable_CallSlot2` | result of the virtual call |
-| `fn_8014D4F0` | result of `runner->m18()` |
+| `ModelView_UpdateDone` | result of `runner->m18()` |
 | `fn_80169DF0` | result of `Sci2Card_GetByteFlag1224` (`unsigned char`; the two callers that declared `int` now declare `unsigned char`) |
 | `fn_801E6594` | result of `IsIdle__15clEnemyItemDeguFv` (`unsigned char`) |
 | `fn_80241C08` | its argument (it is a constructor passed to `__construct_array`) |

@@ -81,9 +81,9 @@ int CardSnapshot_ResolveCommonItems(void **cards) {
     return result;
 }
 
-int fn_80209A84(void) {
+int CardReward_GetItem(void) {
     if (!CardOK()) {
         return 0;
     }
-    return lbl_806D02E0;
+    return g_cardRewardItem;
 }

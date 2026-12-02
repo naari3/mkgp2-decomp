@@ -224,7 +224,7 @@ void CacheList_Insert(void);
 void CacheList_Init(List *l);
 void SetSubList_EraseRange(void);
 void fn_80157DE0(void);
-void fn_80157EA8(List *l);
+void CardBrowseList_Init(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
 void CardBrowse_UpdatePage(OptionMenu *self, int mode);
 void CardBrowse_DrawTimeAttackData(OptionMenu *self, int layer, float x, float y, float alpha);
@@ -1296,7 +1296,7 @@ extern "C" DataBuf *dtor_80157EC0(DataBuf *self, short flag)
     return self;
 }
 
-extern "C" void fn_80157EA8(List *l)
+extern "C" void CardBrowseList_Init(List *l)
 {
     ListNode *h = &l->head;
     l->size = 0;

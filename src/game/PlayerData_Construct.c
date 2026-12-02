@@ -28,9 +28,9 @@ extern int rand(void);
 extern const char *PlayerData_Construct_data_8049B608[][2];
 extern PlayerData g_playerData;
 extern int g_roundIndex;
-extern void fn_80209C88(void);
-extern void fn_80209AC4(int, int);
-extern int fn_80209A84(void);
+extern void CardReward_RollRandomItem(void);
+extern void CardReward_Pick(int, int);
+extern int CardReward_GetItem(void);
 extern void PlayerData_GrantItem(void *, int, unsigned char);
 extern int fn_80216988(int);
 extern CoinMilestone *fn_802169F4(int);
@@ -82,9 +82,9 @@ void PlayerData_Construct(PlayerData *self, int character, int count, int b, int
                             int r = round;
                             if (mode == 1) r = round + 4;
                             g_roundIndex = r;
-                            fn_80209C88();
-                            fn_80209AC4(cup, round);
-                            PlayerData_GrantItem(self, fn_80209A84(), 1);
+                            CardReward_RollRandomItem();
+                            CardReward_Pick(cup, round);
+                            PlayerData_GrantItem(self, CardReward_GetItem(), 1);
                         }
                         self->cupRank[cc][cup - 1] = mode == 0 ? 5 : 10;
                     }

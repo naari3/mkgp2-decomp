@@ -2,7 +2,7 @@
 
 extern "C" int lbl_804EC568[32];
 
-int fn_80209AC4(int a, int b) {
+int CardReward_Pick(int a, int b) {
     if (!CardOK()) {
         return 0;
     }
@@ -20,28 +20,28 @@ int fn_80209AC4(int a, int b) {
     switch (cc) {
     case 0:
         if (PlayerData_HasReachedRound(&g_playerData, cls, a, b) == 1) {
-            result = lbl_806D02DC;
+            result = g_cardRewardRandomItem;
         } else {
             result = (lbl_804EC568 + row * 4)[b];
             if (PlayerData_HasItem(&g_playerData, result, 0) == 1) {
-                result = lbl_806D02DC;
+                result = g_cardRewardRandomItem;
             }
         }
         break;
     case 1:
         if (b == 7 && !PlayerData_HasReachedRound(&g_playerData, cls, a, 7)) {
-            result = lbl_806D02DC;
+            result = g_cardRewardRandomItem;
         }
         break;
     case 2:
-        result = lbl_806D02DC;
+        result = g_cardRewardRandomItem;
         break;
     case 3:
         if (b == 7 && !PlayerData_HasReachedRound(&g_playerData, cls, a, 7)) {
-            result = lbl_806D02DC;
+            result = g_cardRewardRandomItem;
         }
         break;
     }
-    lbl_806D02E0 = result;
+    g_cardRewardItem = result;
     return result;
 }

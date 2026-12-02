@@ -200,7 +200,7 @@ void CacheList_Erase(ListIter *ret, List *l, ListIter *it);
 void CacheList_Insert(void);
 void CacheList_Init(List *l);
 void SetSubList_EraseRange(void);
-void fn_80157EA8(List *l);
+void CardBrowseList_Init(List *l);
 DataBuf *dtor_80157EC0(DataBuf *self, short flag);
 void fn_80157F1C(DrawScene *self);
 void fn_80157FB4(void);

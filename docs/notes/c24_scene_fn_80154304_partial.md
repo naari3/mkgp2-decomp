@@ -28,7 +28,7 @@ Best natural C++ partial: 99.4328%, 3244 B. Original r1 draft adapted to current
  extern unsigned int lbl_806D8248;
  extern unsigned int lbl_806D824C;
 @@ -846,8 +846,10 @@
- void fn_80157EA8(void *l);
+ void CardBrowseList_Init(void *l);
  class PairObj : public VObj {
  public:
 +    PairObj(const char *name, int flag);

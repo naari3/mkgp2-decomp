@@ -150,7 +150,7 @@ float g_tierCursorPosTable[13][2] = {
 /* GetFrameIdxFromVisualIdx (0x801C3714) */
 
 /* ------------------------------------------------------------------ */
-/* fn_801C37E8 (0x801C37E8): (re)create one frame sprite. */
+/* FrameSet_SetSprite (0x801C37E8): (re)create one frame sprite. */
 struct Sprite {
     char pad00[0xC];
     float x;
@@ -495,7 +495,7 @@ extern "C" {
 extern "C" {
 void CharaSelect_SetupCharacterDisplay(CharaDisplay *self, int character);
 int GetFrameIdxFromVisualIdx(void *self, int visualIdx);
-void fn_801C37E8(FrameSet *self, int slot, int anim, int index, float scale);
+void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale);
 int clFlowChara_HandleConfirm(ConfirmView *self);
 }
 
@@ -716,31 +716,31 @@ int clFlowChara::Update()
             }
         }
         if (self->frame == 1) {
-            fn_801C37E8((FrameSet*)self, 6, 0x169, 16, FLOAT_ARROW_SCALE);
-            fn_801C37E8((FrameSet*)self, 7, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 6, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 7, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 3) {
-            fn_801C37E8((FrameSet*)self, 5, 0x169, 16, FLOAT_ARROW_SCALE);
-            fn_801C37E8((FrameSet*)self, 8, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 5, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 8, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 5) {
-            fn_801C37E8((FrameSet*)self, 4, 0x169, 16, FLOAT_ARROW_SCALE);
-            fn_801C37E8((FrameSet*)self, 9, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 4, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 9, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 7) {
-            fn_801C37E8((FrameSet*)self, 3, 0x169, 16, FLOAT_ARROW_SCALE);
-            fn_801C37E8((FrameSet*)self, 10, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 3, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 10, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 9) {
-            fn_801C37E8((FrameSet*)self, 2, 0x169, 16, FLOAT_ARROW_SCALE);
-            fn_801C37E8((FrameSet*)self, 11, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 2, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 11, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 11) {
-            fn_801C37E8((FrameSet*)self, 1, 0x169, 16, FLOAT_ARROW_SCALE);
-            fn_801C37E8((FrameSet*)self, 12, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 1, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 12, 0x169, 16, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 13) {
-            fn_801C37E8((FrameSet*)self, 0, 0x169, 16, FLOAT_ARROW_SCALE);
+            FrameSet_SetSprite((FrameSet*)self, 0, 0x169, 16, FLOAT_ARROW_SCALE);
             FlowCaption_Open(13, 0, soundCopy.ids[self->selection]);
         }
         if (self->frame == 22) {
@@ -756,7 +756,7 @@ int clFlowChara::Update()
             }
         }
         if (done && self->frame >= 30) {
-            for (int i = 0; i < 13; ++i) fn_801C37E8((FrameSet*)self, i, 0x20, -1, FLOAT_ARROW_SCALE);
+            for (int i = 0; i < 13; ++i) FrameSet_SetSprite((FrameSet*)self, i, 0x20, -1, FLOAT_ARROW_SCALE);
             FlowGuide_Open(0x1AE1);
             PSMTXScale(&scale, lbl_806D9B80, lbl_806D9B80, lbl_806D9B80);
             PSMTXRotRad(&rotation, 'y', FLOAT_SPRITE_INIT_TIME);
@@ -774,11 +774,11 @@ int clFlowChara::Update()
     case 1:
         for (int i = 0; i < 13; ++i)
             if (self->sprites[i] && (unsigned char)Sprite_AdvanceAnim(self->sprites[i], lbl_806D9BC0))
-                fn_801C37E8((FrameSet*)self, i, 0x169, 0, FLOAT_ARROW_SCALE);
+                FrameSet_SetSprite((FrameSet*)self, i, 0x169, 0, FLOAT_ARROW_SCALE);
         if (self->frame > 30) {
             for (int i = 0; i < 13; ++i) {
-                if (i == self->selection) fn_801C37E8((FrameSet*)self, i, 0x1E, 0, FLOAT_FULL_ALPHA);
-                else fn_801C37E8((FrameSet*)self, i, 0x168, 0, FLOAT_ARROW_SCALE);
+                if (i == self->selection) FrameSet_SetSprite((FrameSet*)self, i, 0x1E, 0, FLOAT_FULL_ALPHA);
+                else FrameSet_SetSprite((FrameSet*)self, i, 0x168, 0, FLOAT_ARROW_SCALE);
                 SpriteAnim_SetFlag(self->sprites[i], 1);
             }
             FlowTimer_Set(self->timeLeft); self->pending = 1;
@@ -793,8 +793,8 @@ int clFlowChara::Update()
             if (self->selection > 12) self->selection = 0;
             if (self->selection < 0) self->selection = 12;
             if (previous != self->selection) {
-                fn_801C37E8((FrameSet*)self, previous, 0x168, -1, FLOAT_ARROW_SCALE);
-                fn_801C37E8((FrameSet*)self, self->selection, 0x1E, -1, FLOAT_FULL_ALPHA);
+                FrameSet_SetSprite((FrameSet*)self, previous, 0x168, -1, FLOAT_ARROW_SCALE);
+                FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1E, -1, FLOAT_FULL_ALPHA);
                 CharaSelect_SetupCharacterDisplay((CharaDisplay*)self, GetFrameIdxFromVisualIdx(self, self->selection));
                 FlowCaption_SetValue(soundCopy.ids[self->selection]); PlaySelectChangeSE();
             if (self->leftArrow) {
@@ -806,7 +806,7 @@ int clFlowChara::Update()
             }
         }
         if (clFlowChara_HandleConfirm((ConfirmView*)self) != -1) {
-            fn_801C37E8((FrameSet*)self, self->selection, 0x1F, -1, FLOAT_FULL_ALPHA);
+            FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1F, -1, FLOAT_FULL_ALPHA);
             const float* range = displayScale;
             clNormal3D_SetScale(self->normals[self->selection], range[2], 0, FLOAT_FULL_ALPHA, range[2], range[3]);
             lbl_806D184C = -1;
@@ -819,7 +819,7 @@ int clFlowChara::Update()
         break;
     case 4:
         if ((unsigned char)SpriteAnim_IsPlaying2(self->sprites[self->selection]) == 0) {
-            fn_801C37E8((FrameSet*)self, self->selection, 0x1D, -1, FLOAT_FULL_ALPHA);
+            FrameSet_SetSprite((FrameSet*)self, self->selection, 0x1D, -1, FLOAT_FULL_ALPHA);
             FlowGuide_Close(); self->frame = 0; self->pending = 1;
         }
         for (int i = 0; i < 13; ++i) if (i != self->selection) FrameParam_ARRAY_8049aad0[i].index = 0;
@@ -837,30 +837,30 @@ int clFlowChara::Update()
             SetRumbleOutput(0, 0);
         }
         if (self->frame == 14) {
-            if (self->selection != 6) fn_801C37E8((FrameSet*)self, 6, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 7) fn_801C37E8((FrameSet*)self, 7, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 6) FrameSet_SetSprite((FrameSet*)self, 6, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 7) FrameSet_SetSprite((FrameSet*)self, 7, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 18) {
-            if (self->selection != 5) fn_801C37E8((FrameSet*)self, 5, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 8) fn_801C37E8((FrameSet*)self, 8, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 5) FrameSet_SetSprite((FrameSet*)self, 5, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 8) FrameSet_SetSprite((FrameSet*)self, 8, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 22) {
-            if (self->selection != 4) fn_801C37E8((FrameSet*)self, 4, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 9) fn_801C37E8((FrameSet*)self, 9, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 4) FrameSet_SetSprite((FrameSet*)self, 4, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 9) FrameSet_SetSprite((FrameSet*)self, 9, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 24) {
-            if (self->selection != 3) fn_801C37E8((FrameSet*)self, 3, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 10) fn_801C37E8((FrameSet*)self, 10, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 3) FrameSet_SetSprite((FrameSet*)self, 3, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 10) FrameSet_SetSprite((FrameSet*)self, 10, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 28) {
-            if (self->selection != 2) fn_801C37E8((FrameSet*)self, 2, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 11) fn_801C37E8((FrameSet*)self, 11, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 2) FrameSet_SetSprite((FrameSet*)self, 2, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 11) FrameSet_SetSprite((FrameSet*)self, 11, 0x169, 1, FLOAT_ARROW_SCALE);
         }
         if (self->frame == 32) {
-            if (self->selection != 1) fn_801C37E8((FrameSet*)self, 1, 0x169, 1, FLOAT_ARROW_SCALE);
-            if (self->selection != 12) fn_801C37E8((FrameSet*)self, 12, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 1) FrameSet_SetSprite((FrameSet*)self, 1, 0x169, 1, FLOAT_ARROW_SCALE);
+            if (self->selection != 12) FrameSet_SetSprite((FrameSet*)self, 12, 0x169, 1, FLOAT_ARROW_SCALE);
         }
-        if (self->frame == 36 && self->selection != 0) fn_801C37E8((FrameSet*)self, 0, 0x169, 1, FLOAT_ARROW_SCALE);
+        if (self->frame == 36 && self->selection != 0) FrameSet_SetSprite((FrameSet*)self, 0, 0x169, 1, FLOAT_ARROW_SCALE);
         for (int i = 0; i < 13; ++i) {
             if (self->sprites[i]) {
                 self->sprites[i]->SetPos(FrameParam_ARRAY_8049aad0[i].baseX - FrameParam_ARRAY_8049aad0[i].step * (float)FrameParam_ARRAY_8049aad0[i].index, FrameParam_ARRAY_8049aad0[i].y);
@@ -993,7 +993,7 @@ extern "C" int clFlowChara_HandleConfirm(ConfirmView *self) {
 #pragma exceptions reset
 
 #pragma exceptions on
-extern "C" void fn_801C37E8(FrameSet *self, int slot, int anim, int index, float scale) {
+extern "C" void FrameSet_SetSprite(FrameSet *self, int slot, int anim, int index, float scale) {
     if (index >= 0) {
         FrameParam_ARRAY_8049aad0[slot].index = index;
     }

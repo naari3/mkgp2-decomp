@@ -839,7 +839,7 @@ extern unsigned int lbl_806D837C;
 extern unsigned int lbl_806D8380;
 extern unsigned int lbl_806D8384;
 extern unsigned int lbl_806D8388;
-void fn_80157EA8(void *l);
+void CardBrowseList_Init(void *l);
 class PairObj : public VObj {
 public:
     PairObj(const char *name, int flag);
@@ -1105,7 +1105,7 @@ void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, floa
 struct ObjListSetFull;
 ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 void fn_80154FB0(struct SprScene *self, unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
-void *fn_80157820(void *l);
+void *CardBrowseList_ctor(void *l);
 ListHead *dtor_80157850(ListHead *self, short flag);
 ListHead *dtor_801578C8(ListHead *self, short flag);
 
@@ -2705,14 +2705,14 @@ extern "C" void RaceScene_LoadModeModel(RaceScene *self, int mode);
 extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
-extern "C" void *fn_80157820(void *l);
+extern "C" void *CardBrowseList_ctor(void *l);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 #pragma auto_inline on
 
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
-extern "C" void *fn_80157820(void *l);
+extern "C" void *CardBrowseList_ctor(void *l);
 extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" void RaceScene_ReleasePart(RaceScene *self, int part, int arg);
@@ -2749,7 +2749,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
 extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
 extern "C" void *clCSPartsExplain_Create(void);
 extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
-extern "C" void *fn_80157820(void *l);
+extern "C" void *CardBrowseList_ctor(void *l);
 extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
 extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
 #pragma use_lmw_stmw on
@@ -2794,8 +2794,8 @@ extern "C" ListHead *dtor_80157850(ListHead *self, short flag) {
 }
 #pragma use_lmw_stmw on
 #pragma auto_inline on
-extern "C" void *fn_80157820(void *l) {
-    fn_80157EA8(l);
+extern "C" void *CardBrowseList_ctor(void *l) {
+    CardBrowseList_Init(l);
     return l;
 }
 #pragma use_lmw_stmw on

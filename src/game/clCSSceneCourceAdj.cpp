@@ -29,10 +29,10 @@ extern "C" {
 void *GetInputManager(); ViewerInput *InputMgr_GetPlayer(void *, int);
 extern int lbl_806D1594, lbl_806D1598, lbl_806D159C, lbl_806D15A0;
 extern float lbl_806D15A4, lbl_806D15A8;
-extern ViewerScene3D *lbl_806D1588;
-extern ViewerNormal3D *lbl_806D158C;
+extern ViewerScene3D *g_adjViewerScene;
+extern ViewerNormal3D *g_adjViewerModel;
 extern ViewerVec lbl_80677CD8;
-void fn_8015BCC4(unsigned int, float);
+void clCSSceneCourceAdj_LoadViewer(unsigned int, float);
 void Draw2D_TextF0(int, float, float, const char *, ...);
 void Draw2D_SpriteScaledRotAlpha(void *, float, float, float, float, float, float, int, unsigned int);
 void Object_SetJObjPositionX(void *, float);
@@ -102,7 +102,7 @@ struct clCSSceneCourceAdj : clSceneInterface {
         lbl_806D1598 = 0;
         lbl_806D159C = 0;
         lbl_806D15A0 = 0;
-        fn_8015BCC4((unsigned int)Scene_8015BE44_rodata_80368074[0].res, Scene_8015BE44_rodata_80368074[0].scale);
+        clCSSceneCourceAdj_LoadViewer((unsigned int)Scene_8015BE44_rodata_80368074[0].res, Scene_8015BE44_rodata_80368074[0].scale);
         lbl_806D15A8 = lbl_806D15A4 = 0.0f;
     }
 };
@@ -120,25 +120,25 @@ void HSD_CObjSetRoll(void *, float);
 float HSD_CObjGetFov(void *);
 }
 
-extern "C" void fn_8015BCC4(unsigned int resId, float scale) {
+extern "C" void clCSSceneCourceAdj_LoadViewer(unsigned int resId, float scale) {
     GXDrawDone();
-    if (lbl_806D1588) {
-        delete lbl_806D1588;
-        lbl_806D1588 = 0;
+    if (g_adjViewerScene) {
+        delete g_adjViewerScene;
+        g_adjViewerScene = 0;
     }
-    if (lbl_806D158C) {
-        Object_DtorWithGXSync(lbl_806D158C, 1);
-        lbl_806D158C = 0;
+    if (g_adjViewerModel) {
+        Object_DtorWithGXSync(g_adjViewerModel, 1);
+        g_adjViewerModel = 0;
     }
     if (resId) {
-        lbl_806D1588 = new ViewerScene3D(resId);
-        lbl_806D158C = new ViewerNormal3D(resId, 0);
+        g_adjViewerScene = new ViewerScene3D(resId);
+        g_adjViewerModel = new ViewerNormal3D(resId, 0);
 
-        if (!lbl_806D1588 || !lbl_806D158C) return;
+        if (!g_adjViewerScene || !g_adjViewerModel) return;
         lbl_80677CD8.x = lbl_806D85EC;
         lbl_80677CD8.y = scale;
         lbl_80677CD8.z = lbl_806D85EC;
-        void *camera = lbl_806D1588->camera;
+        void *camera = g_adjViewerScene->camera;
         if (camera) {
             ViewerVec interest;
             interest.x = lbl_806D85EC;
@@ -154,8 +154,8 @@ extern "C" void fn_8015BCC4(unsigned int resId, float scale) {
 
 clCSSceneCourceAdj::~clCSSceneCourceAdj() {
     GXDrawDone();
-    if (lbl_806D1588) { delete lbl_806D1588; lbl_806D1588 = 0; }
-    if (lbl_806D158C) { Object_DtorWithGXSync(lbl_806D158C, 1); lbl_806D158C = 0; }
+    if (g_adjViewerScene) { delete g_adjViewerScene; g_adjViewerScene = 0; }
+    if (g_adjViewerModel) { Object_DtorWithGXSync(g_adjViewerModel, 1); g_adjViewerModel = 0; }
     SpriteHandle_ResetAll();
 }
 
@@ -174,7 +174,7 @@ void clCSSceneCourceAdj::Update() {
     if (lbl_806D1594 != selected) {
         lbl_806D1594 = selected;
         const ModelEntry *models = Scene_8015BE44_rodata_80368074;
-        fn_8015BCC4((unsigned int)models[selected].res, models[selected].scale);
+        clCSSceneCourceAdj_LoadViewer((unsigned int)models[selected].res, models[selected].scale);
         lbl_806D15A4 = lbl_806D85EC;
         lbl_806D15A8 = lbl_806D85EC;
         return;
@@ -207,10 +207,10 @@ void clCSSceneCourceAdj::Update() {
     Draw2D_TextF0(1, lbl_806D860C, lbl_806D8610, lbl_806D8614);
     Draw2D_TextF0(1, lbl_806D860C, lbl_806D8618, lbl_806D861C);
     Draw2D_TextF0(1, lbl_806D860C, lbl_806D8620, lbl_806D8624);
-    if (!lbl_806D1588 || !lbl_806D158C) return;
+    if (!g_adjViewerScene || !g_adjViewerModel) return;
     {
-        Object_SetJObjPositionX(lbl_806D158C, lbl_806D15A4);
-        Object_SetJObjField40(lbl_806D158C, lbl_806D15A8);
+        Object_SetJObjPositionX(g_adjViewerModel, lbl_806D15A4);
+        Object_SetJObjField40(g_adjViewerModel, lbl_806D15A8);
         /* fakematch (hand): natural code is `entry = &Scene_8015BE44_rodata_80368074[lbl_806D1594]`.
            The target keeps the scaled index in the entry register and adds the
            table base to it, so the offset has to be a named value first. */
@@ -219,17 +219,17 @@ void clCSSceneCourceAdj::Update() {
         const ModelEntry *entry = (const ModelEntry *)off;
         float size = lbl_806D8628 * entry->iconScale;
         Draw2D_SpriteScaledRotAlpha(0, lbl_806D862C, lbl_806D8630, size, size, lbl_806D8634 * -entry->iconY, lbl_806D8638, entry->icon, 0);
-        void *camera = lbl_806D1588->camera;
+        void *camera = g_adjViewerScene->camera;
         if (camera) HSD_CObjSetEyePosition(camera, &lbl_80677CD8);
     }
 }
 
 void clCSSceneCourceAdj::Draw() {
-    if (lbl_806D1588 != 0 && lbl_806D158C != 0) {
-        if (lbl_806D1588->IsReady() == 1) {
-            CObj_DebugVizPathFlush(lbl_806D1588);
-            Object_RenderJObjTree(lbl_806D158C, 7);
-            lbl_806D1588->Draw();
+    if (g_adjViewerScene != 0 && g_adjViewerModel != 0) {
+        if (g_adjViewerScene->IsReady() == 1) {
+            CObj_DebugVizPathFlush(g_adjViewerScene);
+            Object_RenderJObjTree(g_adjViewerModel, 7);
+            g_adjViewerScene->Draw();
         }
     }
     SpriteHandle_DrawAllLayersThunk2();

@@ -434,7 +434,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   their accessors, and Mtx44_Translate, which two parts take a Vec by value
   and one by pointer.
   Landed later (lane 3, 12-02): DrawCredits (shifted x in its own local
-  `tx`), fn_80209AC4 (g_ccClass read once into a local), clWCYukinko::Update
+  `tx`), CardReward_Pick (g_ccClass read once into a local), clWCYukinko::Update
   (`return tbl[o->idx++]` in the Next* inlines; the @N labels shift, so the
   renames in extab_user_renames.json move with them), CoinContinue dtor
   (`PtrVec<FadeObj *> &list = objs; list.DeleteAll();`). Still open:
@@ -886,7 +886,7 @@ Tried without result this round:
     Fits: SpriteHandle (main; ~ProfTimer first plus the LList helpers;
     the __sinit alone), JointTracks, HudFlow, anon_801FEBD8. Does not fit:
     carobject, clFlowCard (only __dt__Q210nsMenuUtil12clStringNodeFv is out of place), Scene_8014E0C4
-    (__dt__Q216clCSSceneAttract15clTaskInterfaceFv before fn_80157820's run), resultscene, clItemBoxManager.
+    (__dt__Q216clCSSceneAttract15clTaskInterfaceFv before CardBrowseList_ctor's run), resultscene, clItemBoxManager.
   - clFlowCard (12-02, lane 2): the target extab order is a depth-first
     walk from the four clFlowCard methods: Draw (0) is followed by the step
     Draws it calls, in reverse call order (CardEntry 1, CardBuy 2,
@@ -973,7 +973,7 @@ Tried without result this round:
     before Respond 0x801556A0; the clTaskInterface members come out
     dtor first (target Draw, IsDone, Update, dtor, Release), probably
     because EH actions in __ct__16clCSSceneAttractFiPv need the dtor early. Likely needs the
-    std::list-like classes (dtor_801578C8/80157850, fn_80157820, erase in
+    std::list-like classes (dtor_801578C8/80157850, CardBrowseList_ctor, erase in
     SceneList_80157EA8.cpp) and ObjListSetFull as real classes. Reverted.
   - STLContainer (12-02, lane 2): -sym on with the MSL classes in an
     included file and the _RefCountedPtr members included again after

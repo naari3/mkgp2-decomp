@@ -895,7 +895,7 @@ void fn_80253EC0(void *hud, float v);
 void HudManager_SetLapScale(void *hud, float v);
 void fn_80253F2C(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
-void fn_80253E18(void *hud, int v);
+void HudManager_SetCoinCount(void *hud, int v);
 void TransitionEffect_Tick(void *fx);
 void fn_80253DF0(void *hud);
 void KartItem_OnFallOffOrDeath(void *car);
@@ -1395,7 +1395,7 @@ int clGameBattle::Update()
     HudManager_SetLapScale(hud, g_currentLapTime);
     fn_80253F2C(hud, g_bestLapTime);
     HUD_SetRacePosition(hud, g_finalRacePosition);
-    fn_80253E18(hud, g_playerRenderObj->coins);
+    HudManager_SetCoinCount(hud, g_playerRenderObj->coins);
     TransitionEffect_Tick(SINGLETON_INSTANCE(lbl_806D109C));
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;

@@ -35,7 +35,7 @@ int data_804EC754_data_804EC71C[14] = {
 };
 }
 
-void fn_80209C88(void) {
+void CardReward_RollRandomItem(void) {
     char buf[0x45];
     void *cards[4] = {0, 0, 0, 0};
     cards[0] = buf;
@@ -91,5 +91,5 @@ void fn_80209C88(void) {
         }
     }
     delete[] ids;
-    lbl_806D02DC = result;
+    g_cardRewardRandomItem = result;
 }

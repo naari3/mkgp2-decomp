@@ -271,7 +271,7 @@ void fn_80253EB8(RaceHud *hud, float scale);
 void HUD_SetTotalLaps(RaceHud *hud, int laps);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
-int fn_80209A84(void);
+int CardReward_GetItem(void);
 void VoiceSystem_SetCheckpointsForTotalLaps(int laps);
 void VoiceQueue_Clear(int flag);
 
@@ -345,7 +345,7 @@ void fn_80253EC0(void *hud, float v);
 void HudManager_SetLapScale(void *hud, float v);
 void fn_80253F2C(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
-void fn_80253E18(void *hud, int v);
+void HudManager_SetCoinCount(void *hud, int v);
 void TransitionEffect_Tick(void *fx);
 void fn_80253DF0(void *hud);
 void KartItem_OnFallOffOrDeath(void *car);
@@ -761,7 +761,7 @@ clGameSingle::clGameSingle()
         DebugPrintf("spr size is %d\n", texSize);
     }
     ProcessSystemTick("OK live setting");
-    g_humanPlayerCount = fn_80209A84();
+    g_humanPlayerCount = CardReward_GetItem();
     overlay = new SceneOverlay(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = g_pathManager;
@@ -997,7 +997,7 @@ int clGameSingle::Update()
     HudManager_SetLapScale(this->hud, g_currentLapTime);
     fn_80253F2C(this->hud, g_bestLapTime);
     HUD_SetRacePosition(this->hud, g_finalRacePosition);
-    fn_80253E18(this->hud, ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->coins);
+    HudManager_SetCoinCount(this->hud, ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->coins);
     TransitionEffect_Tick(Transition());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;

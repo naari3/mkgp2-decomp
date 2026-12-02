@@ -58,10 +58,10 @@ void PreviewModel_InitLists(void);
 ShowXform *fn_8013BE98(void);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
-void fn_8014D2AC(ShowShellA *s);
+void ItemTrio_Update(ShowShellA *s);
 void PumpPair_SetAlpha(ShowShellB *s, float alpha);
 void PumpPair_Queue(ShowShellB *s);
-void fn_8014CFA0(ShowShellB *s);
+void PumpPair_Update(ShowShellB *s);
 void CSAnim_DrawTrack(ShowAnim *a, int layer, int frame);
 void clCSAnim_update(ShowAnim *a, float x, float y, float alpha);
 void CSAnim_ResetTrack(ShowAnim *a, int frame);
@@ -149,11 +149,11 @@ int ItemShowcase::Update() {
     }
     if (shellA != 0) {
         ItemTrio_SetAlpha(shellA, alpha);
-        fn_8014D2AC(shellA);
+        ItemTrio_Update(shellA);
     }
     if (shellB != 0) {
         PumpPair_SetAlpha(shellB, alpha);
-        fn_8014CFA0(shellB);
+        PumpPair_Update(shellB);
     }
     if (anim != 0) {
         clCSAnim_update(anim, 0.0f, 0.0f, alpha);

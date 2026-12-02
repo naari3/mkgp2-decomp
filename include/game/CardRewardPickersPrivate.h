@@ -28,16 +28,16 @@ int WrapInRange(int v, int lo, int hi);
 
 extern int g_ccClass;
 extern int lbl_806D02D8;
-extern int lbl_806D02DC;
-extern int lbl_806D02E0;
+extern int g_cardRewardRandomItem;
+extern int g_cardRewardItem;
 extern const int lbl_804EC568[];
 unsigned char PlayerData_HasReachedRound(PlayerData *pd, int cc, int a, int b);
 void card_pack(PlayerData *pd, void *buf, int a);
 
 int CardReward_GetPicked(void);
-int fn_80209A84(void);
-int fn_80209AC4(int a, int b);
-void fn_80209C88(void);
+int CardReward_GetItem(void);
+int CardReward_Pick(int a, int b);
+void CardReward_RollRandomItem(void);
 int CardReward_PickForCategory(int cat);
 int CardSnapshot_ResolveCommonItems(void **cards);
 }

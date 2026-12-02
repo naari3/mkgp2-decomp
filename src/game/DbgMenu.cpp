@@ -193,8 +193,8 @@ extern void SprSlot_ClearAll(void);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetTimerModeEnabled(int on);
 extern void SetReverseRoundFlag(int on);
-extern void fn_80209AC4(int a, int b);
-extern int fn_80209A84(void);
+extern void CardReward_Pick(int a, int b);
+extern int CardReward_GetItem(void);
 extern void PreviewModel_InitLists(void);
 extern void PreviewModel_FreeLists(void);
 extern ScaleVec *fn_8013BE98(int item);
@@ -297,8 +297,8 @@ typedef struct Particle {
 } Particle;
 
 extern "C" {
-extern void fn_8014D4B8(DbgModel *p);
-extern unsigned char fn_8014D4F0(DbgModel *view);
+extern void ModelView_Draw(DbgModel *p);
+extern unsigned char ModelView_UpdateDone(DbgModel *view);
 extern void __ct__16clCSSceneAttractFiPv(void *p, int a, int b);
 extern JointTable TestMenuJointBrowser_Update_rodata_8032CC64;
 extern void GXSetZCompLoc(int a);
@@ -788,7 +788,7 @@ static inline void SetupRaceDefaults(void)
     SetReverseRoundFlag(0);
     g_courseVariantIdx = 0;
     g_roundIndex = 0;
-    fn_80209AC4(1, 0);
+    CardReward_Pick(1, 0);
 }
 
 class clHidaka_test12 : public clHidaka_base {
@@ -804,7 +804,7 @@ public:
         clHidaka_test12 *p = this;
         p->flags = 3;
         SetupRaceDefaults();
-        p->item = fn_80209A84();
+        p->item = CardReward_GetItem();
         if (p->flags & 1) {
             ScaleVec *v;
             void *m;
@@ -1884,7 +1884,7 @@ unsigned char clHidaka_test08::Update()
         if (pad->IsHeld(1)) {
             self->view = (DbgModel *)new MenuJointView(t.e[self->sel].a, t.e[self->sel].b);
         }
-    } else if (fn_8014D4F0(self->view)) {
+    } else if (ModelView_UpdateDone(self->view)) {
         delete self->view;
         self->view = 0;
     }
@@ -1895,7 +1895,7 @@ void clHidaka_test08::Draw()
 {
     clHidaka_test08 *self = this;
     if (self->view != 0) {
-        fn_8014D4B8(self->view);
+        ModelView_Draw(self->view);
     }
     SpriteHandle_DrawAllLayersThunk2();
 }

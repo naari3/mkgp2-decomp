@@ -1223,7 +1223,7 @@ c18_u9: clItemBoxManager_nm1 retains NM improvements RemoveByKey94.5098->97.6470
 ## c18_u20_20261107
 Source: Codex worker c18_u20_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 328 B.
 
-c18_u20: fn_8015BCC4 98.65854 -> 100% by moving SetupCamera inline body into the main function and using a real function-level early return when either viewer is null. Guard inside inline helper remains byte-invariant (324 B): it emits beq exit. Direct main-function guard emits target bne setup / b exit and 328 B. text328/extab40/index12 all100, existing EH bridges unchanged, Matching source-linked full DOL SHA-1 OK; ELF 8015BCC4/328 verified.
+c18_u20: clCSSceneCourceAdj_LoadViewer 98.65854 -> 100% by moving SetupCamera inline body into the main function and using a real function-level early return when either viewer is null. Guard inside inline helper remains byte-invariant (324 B): it emits beq exit. Direct main-function guard emits target bne setup / b exit and 328 B. text328/extab40/index12 all100, existing EH bridges unchanged, Matching source-linked full DOL SHA-1 OK; ELF 8015BCC4/328 verified.
 
 ## c18_u21_20261107
 Source: Codex worker c18_u21_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.

@@ -11,8 +11,8 @@ extern PlayerData g_playerData;
 extern int g_roundIndex;
 extern int g_ccClass;
 extern int lbl_806D02D8;
-extern int lbl_806D02DC;
-extern int lbl_806D02E0;
+extern int g_cardRewardRandomItem;
+extern int g_cardRewardItem;
 unsigned char IsCardValid(void);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int mode);
 unsigned char PlayerData_HasReachedRound(PlayerData *pd, int cc, int course, int stage);
@@ -20,8 +20,8 @@ void card_pack(PlayerData *pd, void *buf, int mode);
 int CardSnapshot_ResolveCommonItems(void **cards);
 int Rand15(void);
 int WrapInRange(int v, int lo, int hi);
-int fn_80209AC4(int course, int stage);
-void fn_80209C88(void);
+int CardReward_Pick(int course, int stage);
+void CardReward_RollRandomItem(void);
 }
 
 static inline bool CardOK() {

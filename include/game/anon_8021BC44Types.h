@@ -372,7 +372,7 @@ void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteHandle_RecomputeCull(int sprite);
-void fn_80144C1C(clCSPartsResultRecord *p);
+void clCSPartsTARanking_Show(clCSPartsResultRecord *p);
 void **PtrVec_At(void *vec, int index);
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(CoinPopupDetail *p, int dir, bool b);
