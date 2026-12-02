@@ -21,7 +21,7 @@ struct ItemObject {
     /* 0x07C */ void *drawArg;  /* passed to draw instead of &sprite */
     /* 0x080 */ unsigned char pad_080[0xC];
     /* 0x08C */ signed char hitPriority;  /* the lower one is pushed away */
-    /* 0x08D */ unsigned char hitState;  /* 2 = hit this frame */
+    /* 0x08D */ signed char hitState;  /* 2 = hit this frame */
     /* 0x08E */ unsigned char hitSource;  /* 1 = another item, 2 = a kart */
     /* 0x08F */ unsigned char pad_08F[0x1];
     /* 0x090 */ Vec hitImpulse;
@@ -37,7 +37,8 @@ struct ItemObject {
     /* 0x0CC */ Vec center;  /* collision / culling sphere */
     /* 0x0D8 */ float radius;
     /* 0x0DC */ signed char visible;  /* set by the manager each frame */
-    /* 0x0DD */ unsigned char pad_0DD[0x7];
+    /* 0x0DD */ unsigned char pad_0DD[0x3];
+    /* 0x0E0 */ void (*postTick)(ItemObject *self);
     /* 0x0E4 */ ItemObject *parent;  /* item that spawned and drives this one */
     /* 0x0E8 */ unsigned char pad_0E8[0x4];
     /* 0x0EC */ union {
