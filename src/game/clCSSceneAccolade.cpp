@@ -785,13 +785,13 @@ struct GtRankList {
     char data[0x48];
     GtRankList(int flag);
 };
-struct GtPanelC {
+struct clCSPartsResultStage {
     char data[0x28];
-    GtPanelC();
+    clCSPartsResultStage();
 };
-struct GtPanel10 {
+struct clCSPartsWindowArrow {
     char data[0x1C];
-    GtPanel10();
+    clCSPartsWindowArrow();
 };
 struct GtPanel14 {
     char data[0x24];
@@ -977,8 +977,8 @@ public:
     void DrawItem(float alpha);
 
     /* 0x008 */ struct VObj14 *platform;
-    /* 0x00C */ struct VObj14 *fC;
-    /* 0x010 */ struct VObj14 *f10;
+    /* 0x00C */ struct VObj14 *resultStage;
+    /* 0x010 */ struct VObj14 *windowArrow;
     /* 0x014 */ void *confetti;
     /* 0x018 */ void *prompt;
     /* 0x01C */ unsigned char pad_01C[0x4];
@@ -1169,8 +1169,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         }
     }
     ProcessSystemTick(0);
-    fC = (VObj14 *)new GtPanelC;
-    f10 = (VObj14 *)new GtPanel10;
+    resultStage = (VObj14 *)new clCSPartsResultStage;
+    windowArrow = (VObj14 *)new clCSPartsWindowArrow;
     confetti = new GtPanel14;
     prompt = 0;
     updated = 0;
@@ -1330,8 +1330,8 @@ clCSSceneAccolade::~clCSSceneAccolade() {
             self->itemFader = 0;
         }
         delete self->platform;
-        delete self->fC;
-        delete self->f10;
+        delete self->resultStage;
+        delete self->windowArrow;
         ConfettiField_dtor(self->confetti, 1);
         SpritePairOwner_dtor(self->prompt, 1);
         if (self->itemTrio != 0) {
@@ -1490,34 +1490,34 @@ void clCSSceneAccolade::Update() {
         if (self->t >= lbl_806D7E40) {
             self->state = 1;
             self->t = lbl_806D7E30;
-            self->fC->vC();
+            self->resultStage->vC();
             SetRumbleOutput(0, 1);
         }
         break;
     case 1:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         self->platform->vC();
         self->t = lbl_806D7E30;
         self->state = 2;
         break;
     case 2:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         if (clCSPartsPlatform_IsDone(self->platform) == 1) {
             self->state = 3;
             self->t = lbl_806D7E30;
         }
         break;
     case 3:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         self->state = 4;
         self->t = lbl_806D7E30;
         break;
     case 4:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         if (self->t >= lbl_806D7E44) {
             if (self->item != 0) {
                 self->state = 5;
@@ -1534,8 +1534,8 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 5:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         if (self->playerActive != 0) {
             self->DrawItem(self->t / lbl_806D7E40);
         } else {
@@ -1547,8 +1547,8 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 6:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         if (self->playerActive != 0) {
             self->DrawItem(lbl_806D7E2C);
         } else {
@@ -1560,8 +1560,8 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 7:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         if (self->playerActive != 0) {
             self->DrawItem(lbl_806D7E2C - self->t / lbl_806D7E40);
         } else {
@@ -1582,8 +1582,8 @@ void clCSSceneAccolade::Update() {
         break;
     case 8:
         self->titleSceneStarted = 1;
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         self->titleFade = lbl_806D7E4C * self->t / lbl_806D7E40;
         self->titleScene->v10();
         self->titleScene->v14();
@@ -1593,8 +1593,8 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 9:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         self->titleScene->v10();
         self->titleScene->v14();
         if (self->titleScene->f4 == 1) {
@@ -1605,8 +1605,8 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 10:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         self->titleScene->v10();
         self->titleScene->v14();
         if (self->t >= lbl_806D7E50) {
@@ -1616,8 +1616,8 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 11:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         if (self->titleFade < lbl_806D7E4C) {
             self->titleFade = lbl_806D7E4C * self->t / lbl_806D7E40;
         }
@@ -1627,8 +1627,8 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 12:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         if (self->titlePanel != 0) {
             self->titlePanel->v14();
             self->titlePanel->v18();
@@ -1639,14 +1639,14 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 13:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         self->state = 14;
         self->t = lbl_806D7E30;
         break;
     case 14:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         if (self->titleFade < lbl_806D7E4C) {
             self->titleFade = lbl_806D7E4C * self->t / lbl_806D7E40;
         }
@@ -1656,8 +1656,8 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 15:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         self->coinPanel->v14();
         if (self->coinPanel->f4 != 0) {
             self->state = 16;
@@ -1665,8 +1665,8 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 16:
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         self->coinPanel->v14();
         fn_801678FC(7, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->t / lbl_806D7E40);
         self->titleFade = self->t / lbl_806D7E40;
@@ -1681,8 +1681,8 @@ void clCSSceneAccolade::Update() {
             fn_80192688(0x1F, 5);
             self->fanfareOn = 0;
         }
-        self->fC->v14();
-        self->fC->v18();
+        self->resultStage->v14();
+        self->resultStage->v18();
         if (self->titleSceneStarted != 0) {
             self->titleScene->v10();
             self->titleScene->v14();
