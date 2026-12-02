@@ -2634,6 +2634,16 @@ order and no `extab_order`/`text_order` entry is needed.
   "clCounterInterface") whose inline ctor some function here used. In our
   tree it would need a rename to a unique name (`lbl_804EE898`) so the link
   keeps it, and the 12 zero bytes a force_active zero array.
+  Probed next (`docs/wip/linker/anon_ns.cpp`, `local_class.cpp`, GC/1.3.2
+  and 2.6): a class in an anonymous namespace gets the RTTI name
+  "@unnamed@x_cpp@::clCounterInterface", so not that. A **local class**
+  (declared inside a function) gets the plain name "clCounterInterface", a
+  TU-local record and a weak table with a unique symbol
+  (`__vt__25clCounterInterface$4d_cpp`), 0x30 bytes = {record, 0, ten
+  zeros} for ten pure virtuals: the target object exactly, and a name no
+  other TU can collide with, so the link keeps it. Open: in the probe the
+  local derived class's table comes out too, and the target has no second
+  local table here; which function held the local class is not found yet.
 
 ### Tried and left: clTestMode (2026-12-01)
 
