@@ -120,7 +120,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
     int wheelsOff = 0;
     Scale((Vec3 &)k->v1ac, k->field1bc);
     k->field2dc = 0;
-    if (k->field248 > 0) --k->field248;
+    if (k->hitTimer > 0) --k->hitTimer;
     if (k->flags[0] == 0) wheelsOff = 1;
     if (k->flags[1] == 0) ++wheelsOff;
     if (k->flags[2] == 0) ++wheelsOff;
@@ -299,7 +299,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         float dzOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dz + dz);
         float dyOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dy + dy);
         InitVec displacement(dxOut, dyOut, dzOut);
-        ApplyDisplacement(k, displacement, lbl_806D973C+k->field2e0);
+        ApplyDisplacement(k, displacement, lbl_806D973C+k->coinBonus);
         Add(k->pos, k->v310);
         Add(k->pos, (Vec3 &)k->v1ac);
     }
@@ -351,7 +351,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         fn_8019EA8C(&forward);
         float speed = fn_8019EA08(&k->v17c);
         float factor = Saturate_Double(HalfPlusBase(lbl_806D96D4 + Dot(velocity, forward)), lbl_806D9704, lbl_806D96D4);
-        SpeedCurve_UpdateSpeedCap(&k->field08, (float)(lbl_806D97A0*(speed*factor)));
+        SpeedCurve_UpdateSpeedCap(&k->speedClass, (float)(lbl_806D97A0*(speed*factor)));
     }
     }
     k->currentSpeed = KartMovement_CalcSpeedWithCoinBonus(k, 0);
@@ -367,16 +367,16 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, unsigned char active,
         if (active == 1) k->field1e8 += lbl_806D9780*rotation;
     }
     fn_8019C6B4(k);
-    k->field244 = 0; k->field245 = 0; k->field246 = 0;
+    k->hit = 0; k->frontHit = 0; k->rearHit = 0;
     KartMovement_CollisionUpdate(k);
     fn_8019C15C(k);
     Clear(k->v1f8);
     fn_8019C078(k);
     fn_8019BF80(k);
-    unsigned char collision = k->field244;
-    k->field244 = 0;
+    unsigned char collision = k->hit;
+    k->hit = 0;
     KartMovement_CollisionUpdate(k);
-    k->field244 = collision;
+    k->hit = collision;
     for (int i = 0; i < 16; ++i) ((float *)&k->previous)[i] = ((float *)&k->orientation)[i];
     float offset = lbl_806D96D0;
     offset *= lbl_806D97A8;

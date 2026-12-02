@@ -4,12 +4,12 @@
 #include "game/kartmove/carobject_private.h"
 
 struct MovementSettings {
-    int field08;
+    int speedClass;
     float field0c, field10, field14, field18, field1c;
     unsigned char field20, field21;
     bool field22;
     unsigned char pad_23;
-    int field24, field28;
+    int speedTable, field28;
     MovementSettings(int, int, bool);
 };
 
@@ -30,7 +30,7 @@ struct CarMovementInit {
     void *owner;
     unsigned char *config;
     MovementSettings settings;
-    float field2c;
+    float wallDamping;
     unsigned char field30, pad31[7];
     float field38, field3c;
     MovementVector pos, prev;
@@ -42,8 +42,8 @@ struct CarMovementInit {
     float field1d8, damping, currentSpeed, field1e4, field1e8;
     MovementVector v1ec, v1f8;
     Matrix44 matrix204;
-    unsigned char field244, field245, field246, pad247;
-    int field248;
+    unsigned char hit, frontHit, rearHit, pad247;
+    int hitTimer;
     float field24c, field250;
     unsigned char flags[4];
     CarElem elems[4];
@@ -53,7 +53,7 @@ struct CarMovementInit {
     int field2c0, flagsL, flagsR, pad2cc, pad2d0;
     float field2d4, field2d8;
     unsigned char field2dc, pad2dd[3];
-    float field2e0, field2e4, field2e8, field2ec, mueScale, spdScale, field2f8;
+    float coinBonus, field2e4, field2e8, field2ec, mueScale, spdScale, field2f8;
     unsigned char field2fc, field2fd, field2fe, pad2ff;
     float field300;
     MovementVector v304, v310;
