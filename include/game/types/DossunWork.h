@@ -1,10 +1,12 @@
 #ifndef GAME_TYPES_DOSSUNWORK_H
 #define GAME_TYPES_DOSSUNWORK_H
 
+#include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* Work area (ItemObject::work) of the Dossun (Thwomp) item, kind 0x3B
+ * (ItemObject_Tick_Kind3b_Dossun, Dossun_State1And2_HeldOrFly,
+ * Dossun_State2_Drop). */
 typedef struct DossunWork DossunWork;
 struct DossunWork {
     /* 0x000 */ unsigned char landed;
@@ -17,8 +19,8 @@ struct DossunWork {
     /* 0x01C */ unsigned char pad_01C[0x74];
     /* 0x090 */ unsigned char active;
     /* 0x091 */ unsigned char pad_091[0x7];
-    /* 0x098 */ void *driver;
-    /* 0x09C */ void *target;
+    /* 0x098 */ KartDriver *driver;
+    /* 0x09C */ KartDriver *target;
     /* 0x0A0 */ signed char launch;
     /* 0x0A1 */ unsigned char pad_0A1[0x3];
     /* 0x0A4 */ Vec dir;

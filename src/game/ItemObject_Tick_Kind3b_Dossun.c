@@ -2,6 +2,8 @@
  * (Thwomp) item. State 1 is held/flying, state 2 dispatches on the drop
  * sub-state, sub-state 3 reels the item back to the kart's joint 13 before
  * it is retired. */
+#include "game/types/ItemObject.h"
+#include "game/types/DossunWork.h"
 #include "game/DrawEffectAccess.h"
 
 #include "game/types/DossunWork.h"
@@ -10,36 +12,36 @@ extern const float lbl_806D5ED0; /* 0.0 */
 extern const float lbl_806D5ED4; /* 5 deg */
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int on);
-extern void Dossun_State1And2_HeldOrFly(unsigned char *self, DossunWork *w);
-extern void Dossun_State2_Drop(unsigned char *self, DossunWork *w);
-extern int Item_AdvanceTetherToJoint13(unsigned char *self, float *tether, float scale, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(unsigned char *self);
-extern void SpriteSlot_Container_Free(unsigned char *self);
+extern void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
+extern void Dossun_State2_Drop(ItemObject *self, DossunWork *w);
+extern int Item_AdvanceTetherToJoint13(ItemObject *self, float *tether, float scale, float a, float b);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Mtx44_Scale_Uniform(float dst[4][4], float src[4][4], float s);
 extern void Matrix4_PreMultiplyRotX(float dst[4][4], float src[4][4], float a);
 extern void Matrix4_PreMultiplyRotY(float dst[4][4], float src[4][4], float a);
 extern void Matrix4_PreMultiplyRotZ(float dst[4][4], float src[4][4], float a);
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *t);
 
-void ItemObject_Tick_Kind3b_Dossun(unsigned char *self)
+void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
 {
-    DossunWork *w = (DossunWork *)(self + 0xEC);
+    DossunWork *w = (DossunWork *)(self->work);
 
-    switch (S8(0xC8)) {
+    switch (self->state) {
     case 0:
         w->active = 1;
-        SpriteSlot_InitNonLoop(SLOT(self), 0x3F);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(SLOT(self), 1);
+        SpriteSlot_InitNonLoop(&self->sprite, 0x3F);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->buildMtx = 1;
-        S8(0x8C) = 4;
-        S8(0x8D) = 0;
-        S8(0xC8) = 1;
-        S8(0xC9) = 0;
+        self->hitPriority = 4;
+        self->hitState = 0;
+        self->state = 1;
+        self->step = 0;
     case 1:
         Dossun_State1And2_HeldOrFly(self, w);
         break;
     case 2:
-        switch (S8(0xCB)) {
+        switch (self->mode) {
         case 4:
             Dossun_State2_Drop(self, w);
             break;
@@ -53,20 +55,20 @@ void ItemObject_Tick_Kind3b_Dossun(unsigned char *self)
             Dossun_State2_Drop(self, w);
             break;
         case 3:
-            switch (S8(0xC9)) {
+            switch (self->step) {
             case 0:
-                GetSpawnPosition(V(0xB8), lbl_806D5ED0, lbl_806D5ED0, lbl_806D5ED0);
-                U8(0x3C) = 0;
+                GetSpawnPosition(&self->velocity, lbl_806D5ED0, lbl_806D5ED0, lbl_806D5ED0);
+                self->sprite.castShadow = 0;
                 w->groundY = lbl_806D5ED0;
-                w->tetherScale = F(0xC4);
-                S8(0xC9)++;
+                w->tetherScale = self->scale;
+                self->step++;
             case 1:
                 break;
             }
             if (Item_AdvanceTetherToJoint13(self, &w->groundY, w->tetherScale, lbl_806D5ED4, lbl_806D5ED4) != 0) {
-                U8(0x28) = 0;
-                S8(0xC8) = 3;
-                S8(0xC9) = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
             }
             break;
         }
@@ -77,19 +79,19 @@ void ItemObject_Tick_Kind3b_Dossun(unsigned char *self)
         return;
     }
 
-    Vec3_Add_DestFirst(V(0xA0), V(0xA0), V(0xB8));
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (w->buildMtx) {
         float m[4][4];
         Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(m, m, F(0xC4));
-        Matrix4_PreMultiplyRotZ(m, m, F(0xB4));
-        Matrix4_PreMultiplyRotX(m, m, F(0xAC));
-        Matrix4_PreMultiplyRotY(m, m, F(0xB0));
+        Mtx44_Scale_Uniform(m, m, self->scale);
+        Matrix4_PreMultiplyRotZ(m, m, self->rotation.z);
+        Matrix4_PreMultiplyRotX(m, m, self->rotation.x);
+        Matrix4_PreMultiplyRotY(m, m, self->rotation.y);
         {
-            Vec pos = *V(0xA0);
+            Vec pos = *&self->position;
             Mtx44_Translate(m, m, &pos);
         }
-        DbgScene_CopyMatrix3x4Transpose(self + 0x48, m);
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }
     if (w->timers[0] != 0) w->timers[0]--;
     if (w->timers[1] != 0) w->timers[1]--;

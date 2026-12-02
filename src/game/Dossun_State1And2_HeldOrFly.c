@@ -4,14 +4,16 @@
  * 3 is the stomp: it slams down, bounces back up and repeats until its
  * hit registry entry is gone. A kart hit while airborne kicks the item
  * back into the drop state. */
+#include "game/types/ItemObject.h"
+#include "game/types/DossunWork.h"
 #include "game/types/Vec.h"
 
 #include "game/types/DossunWork.h"
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(unsigned char *self, int a, float x, float y, float z);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(ItemObject *self, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void Item_InitLaunchFromKart(unsigned char *self, void *pos, float x, float y);
+extern void Item_InitLaunchFromKart(ItemObject *self, void *pos, float x, float y);
 #ifdef __MWERKS__
 extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
@@ -20,27 +22,27 @@ extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-extern void Item_HomingScanAndSteer(unsigned char *self, void *yaw, int flag);
+extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float BuildOrientationFromYaw(float yaw);
-extern void Item_DecayVelocityScalar(unsigned char *self, float k);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern int Item_CheckWallCollision(unsigned char *self, Vec *n, int flag);
+extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(unsigned char *self, Vec n, int se, int flag, float k1, float k2);
+extern void Item_BounceOffWall(ItemObject *self, Vec n, int se, int flag, float k1, float k2);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(unsigned char *, Vec *, int, int, float, float);
-static inline void Item_BounceOffWall_ByValue(unsigned char *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
+extern void Item_BounceOffWall(ItemObject *, Vec *, int, int, float, float);
+static inline void Item_BounceOffWall_ByValue(ItemObject *self, Vec n, int se, int flag, float k1, float k2) { Item_BounceOffWall(self, &n, se, flag, k1, k2); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern void ItemTracker_AcquireLock(unsigned char *self);
-extern void ItemTracker_SetTrackPhase(unsigned char *self, int phase);
-extern void ItemTracker_ReleaseLock(unsigned char *self);
-extern void *ItemTracker_GetTargetKart(unsigned char *self);
+extern void ItemTracker_AcquireLock(ItemObject *self);
+extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
+extern void ItemTracker_ReleaseLock(ItemObject *self);
+extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern float Vec3_ToYaw(const Vec *v);
-extern void ItemHitRegistry_AddEntry(unsigned char *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(unsigned char *self, int id, int flag);
+extern void ItemHitRegistry_AddEntry(ItemObject *self);
+extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 #ifdef __MWERKS__
 extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
 #else
@@ -52,8 +54,8 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void DrawEffect_Cb_ItemBoxBurstSpawner(unsigned char *self);
 extern void Vec3_Copy(void *dst, void *src);
-extern void ItemObject_DecrementCategoryBudget(unsigned char *self);
-extern void SpriteSlot_Container_Free(unsigned char *self);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+extern void SpriteSlot_Container_Free(ItemObject *self);
 extern float AngleStepForward_OrSnap(float current, float target, float step);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 #ifdef __MWERKS__
@@ -73,30 +75,27 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 extern float FAbs_FloatAsDouble(float x);
-extern int ItemCollision_Check(unsigned char *self);
+extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
 extern void fn_801B1D5C(void *a, void *kart, int remapId, int flag);
 extern void fn_801B1660(void *driver, void *target);
 extern void fn_801B158C(void *driver, void *target);
 extern void fn_801B14B8(void *driver, void *target);
-extern void ItemHit_Dispatch(unsigned char *self, int a, void *pos, int b);
+extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 
-#define F(o) (*(float *)(self + (o)))
-#define I(o) (*(int *)(self + (o)))
-#define S8(o) (*(signed char *)(self + (o)))
 #define C8(o) (*(char *)(self + (o)))
 
-static inline void Dossun_Kick(unsigned char *self, DossunWork *w)
+static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
 {
-    self[0x8D] = 0;
-    SoundMgr_PlaySE_Positional(0xCB, *(Vec *)(self + 0xA0), 0);
-    Vec3_Add_DestFirst(self + 0xB8, self + 0xB8, self + 0x90);
-    F(0xBC) = 3.0f;
-    F(0xB8) *= 0.1f;
-    F(0xC0) *= 0.1f;
-    self[0xC8] = 2;
-    self[0xC9] = 0;
-    self[0xCB] = 4;
+    self->hitState = 0;
+    SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+    Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+    self->velocity.y = 3.0f;
+    self->velocity.x *= 0.1f;
+    self->velocity.z *= 0.1f;
+    self->state = 2;
+    self->step = 0;
+    self->mode = 4;
 }
 
 static inline float Dossun_ClampPitch(float p)
@@ -107,181 +106,181 @@ static inline float Dossun_ClampPitch(float p)
     return p;
 }
 
-void Dossun_State1And2_HeldOrFly(unsigned char *self, DossunWork *w)
+void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
 {
     Vec n;
     Vec p;
     float gy;
 
-    switch (S8(0xC9)) {
+    switch (self->step) {
     case 0:
-        self[0xC9]++;
-        self[0xCA] = 0;
+        self->step++;
+        self->subStep = 0;
     case 1:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
             w->buildMtx = 0;
-            self[0x28] = 1;
-            F(0x2C) = 0.0f;
-            SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 0, 0.0f);
-            self[0xCA]++;
+            self->sprite.animated = 1;
+            self->sprite.alpha = 0.0f;
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(self, 1, -1.0f, 2.8797927f, 1.0f);
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self[0x28] = 0;
+                self->sprite.animated = 0;
             } else {
-                self[0x28] = 1;
+                self->sprite.animated = 1;
             }
             switch (w->launch) {
             case 1:
-                self[0x28] = 1;
+                self->sprite.animated = 1;
                 w->launch = 0;
                 w->buildMtx = 1;
                 Item_InitLaunchFromKart(self, 0, 1.0f, 0.0f);
-                self[0xC9]++;
-                self[0xCA] = 0;
+                self->step++;
+                self->subStep = 0;
                 break;
             case 2:
                 w->launch = 0;
-                self[0x28] = 0;
-                self[0xC8] = 3;
-                self[0xC9] = 0;
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
                 break;
             }
             break;
         }
         break;
     case 2:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
-            self[0x8D] = 1;
-            self[0x3C] = 1;
+            self->hitState = 1;
+            self->sprite.castShadow = 1;
             w->timers[0] = 10;
-            ItemObject_GetGroundTypeAt(*(Vec *)(self + 0xA0), &w->groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
             w->tetherScale = 0.0f;
-            self[0xCA]++;
+            self->subStep++;
         case 1:
-            F(0xBC) += -0.1f;
+            self->velocity.y += -0.1f;
             if (w->timers[0] == 0) {
-                self[0xCA]++;
+                self->subStep++;
             }
             break;
         case 2:
-            F(0xBC) += 0.1f;
-            F(0xB8) *= 0.98f;
-            F(0xC0) *= 0.98f;
+            self->velocity.y += 0.1f;
+            self->velocity.x *= 0.98f;
+            self->velocity.z *= 0.98f;
             break;
         }
         Item_HomingScanAndSteer(self, 0, 1);
-        F(0xB0) = BuildOrientationFromYaw(0.17453289f + F(0xB0));
+        self->rotation.y = BuildOrientationFromYaw(0.17453289f + self->rotation.y);
         Item_DecayVelocityScalar(self, 5.0f);
-        if (C8(0x8D) == 2) {
-            self[0x8D] = 0;
-            SoundMgr_PlaySE_Positional(0xCB, *(Vec *)(self + 0xA0), 0);
-            Vec3_Add_DestFirst(self + 0xB8, self + 0xB8, self + 0x90);
-            F(0xBC) = 3.0f;
-            F(0xB8) *= 0.1f;
-            F(0xC0) *= 0.1f;
-            self[0xC8] = 2;
-            self[0xC9] = 0;
-            self[0xCB] = 4;
+        if ((signed char)self->hitState == 2) {
+            self->hitState = 0;
+            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            self->velocity.y = 3.0f;
+            self->velocity.x *= 0.1f;
+            self->velocity.z *= 0.1f;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 4;
             break;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_BounceOffWall(self, n, 0xAA, 3, 0.2f, 0.0f);
         }
-        Vec3_Add_DestFirst(&p, self + 0xA0, self + 0xB8);
+        Vec3_Add_DestFirst(&p, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(p, &gy, 0)) {
-            F(0xA4) += gy - w->groundY;
+            self->position.y += gy - w->groundY;
             w->groundY = gy;
-            if (p.y < gy && F(0xBC) < 0.0f) {
-                F(0xBC) = 0.0f;
+            if (p.y < gy && self->velocity.y < 0.0f) {
+                self->velocity.y = 0.0f;
             }
         }
-        w->tetherScale += F(0xBC);
+        w->tetherScale += self->velocity.y;
         if (60.0f < w->tetherScale) {
-            F(0xB8) = 0.0f;
-            F(0xC0) = 0.0f;
-            if (ItemObject_GetGroundTypeAt(*(Vec *)(self + 0xA0), &w->groundY, 0)) {
-                self[0xC9] = 3;
-                self[0xCA] = 0;
+            self->velocity.x = 0.0f;
+            self->velocity.z = 0.0f;
+            if (ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0)) {
+                self->step = 3;
+                self->subStep = 0;
             } else {
-                self[0x8D] = 0;
-                self[0xC8] = 2;
-                self[0xC9] = 0;
-                self[0xCB] = 9;
+                self->hitState = 0;
+                self->state = 2;
+                self->step = 0;
+                self->mode = 9;
             }
         }
         break;
     case 3:
-        switch (S8(0xCA)) {
+        switch (self->subStep) {
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             w->tetherScale = Vec3_ToYaw(&w->dir);
             w->timers[0] = 900;
             ItemHitRegistry_AddEntry(self);
-            self[0xCA] = 1;
-            self[0xCB] = 0;
+            self->subStep = 1;
+            self->mode = 0;
         case 1:
-            switch (S8(0xCB)) {
+            switch (self->mode) {
             case 0:
                 w->landed = 0;
                 w->hitKart = 0;
                 w->stopped = 0;
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 1, 0.0f);
-                self[0xCB] = 1;
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+                self->mode = 1;
             case 1:
                 break;
             }
             if (w->stopped == 0) {
-                F(0xBC) += -0.5f;
+                self->velocity.y += -0.5f;
             }
-            if (F(0xA4) + F(0xBC) < w->groundY - 3.0f || w->stopped != 0) {
+            if (self->position.y + self->velocity.y < w->groundY - 3.0f || w->stopped != 0) {
                 if (w->stopped == 0) {
                     unsigned char *e;
 
-                    SoundMgr_PlaySE_Positional(0xB5, *(Vec *)(self + 0xA0), 0);
-                    DrawEffect_ItemHitBurst_Spawn(*(Vec *)(self + 0xA0), *(Vec *)(self + 0xB8), 3);
-                    F(0xA4) = w->groundY - 3.0f;
+                    SoundMgr_PlaySE_Positional(0xB5, self->position, 0);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
+                    self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
                         e = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemBoxBurstSpawner);
                         if (e != 0) {
-                            Vec3_Copy(e + 0x8C, self + 0xA0);
+                            Vec3_Copy(e + 0x8C, &self->position);
                         }
                     }
                 }
-                F(0xBC) = 0.0f;
+                self->velocity.y = 0.0f;
                 w->landed = 1;
                 if (w->hitKart == 0) {
-                    self[0xCA] = 2;
-                    self[0xCB] = 0;
+                    self->subStep = 2;
+                    self->mode = 0;
                 } else {
                     ItemTracker_ReleaseLock(self);
-                    self[0x8D] = 0;
-                    self[0xC8] = 2;
-                    self[0xC9] = 0;
-                    self[0xCB] = 0;
+                    self->hitState = 0;
+                    self->state = 2;
+                    self->step = 0;
+                    self->mode = 0;
                     return;
                 }
                 return;
             }
             break;
         case 2:
-            switch (S8(0xCB)) {
+            switch (self->mode) {
             case 0:
                 w->timers[1] = 30;
-                self[0xCB] = 1;
+                self->mode = 1;
             case 1:
                 break;
             }
             if (w->timers[1] == 0) {
                 if (!ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-                    self[0xCA] = 3;
-                    self[0xCB] = 0;
+                    self->subStep = 3;
+                    self->mode = 0;
                 } else {
                     ItemTracker_ReleaseLock(self);
-                    self[0x8D] = 0;
+                    self->hitState = 0;
                     ItemObject_DecrementCategoryBudget(self);
                     SpriteSlot_Container_Free(self);
                     return;
@@ -289,39 +288,39 @@ void Dossun_State1And2_HeldOrFly(unsigned char *self, DossunWork *w)
             }
             break;
         case 3:
-            switch (S8(0xCB)) {
+            switch (self->mode) {
             case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(self + 0x14, 2, 0.0f);
-                self[0xCB] = 1;
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+                self->mode = 1;
             case 1:
                 break;
             }
-            F(0xBC) += 0.1f;
-            if (60.0f + w->groundY < F(0xA4)) {
-                self[0xCA] = 1;
-                self[0xCB] = 0;
+            self->velocity.y += 0.1f;
+            if (60.0f + w->groundY < self->position.y) {
+                self->subStep = 1;
+                self->mode = 0;
             }
             break;
         }
         Item_DecayVelocityScalar(self, 5.0f);
-        F(0xB0) = AngleStepForward_OrSnap(F(0xB0), w->tetherScale, 0.17453289f);
-        if (S8(0xCA) == 1 || S8(0xCA) == 2) {
-            F(0xAC) = AngleStepTowards_Shortest(F(0xAC), Dossun_ClampPitch(Item_ProbeForwardGroundPitch(*(Vec *)(self + 0xA0), F(0xB0), 10.0f, F(0xA4) - w->groundY)), 0.017453289f);
-            F(0xB4) = AngleStepTowards_Shortest(F(0xB4), Dossun_ClampPitch(Item_ProbeLateralGroundPitch(*(Vec *)(self + 0xA0), F(0xB0), 10.0f, F(0xA4) - w->groundY)), 0.017453289f);
+        self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->tetherScale, 0.17453289f);
+        if (self->subStep == 1 || self->subStep == 2) {
+            self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Dossun_ClampPitch(Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 10.0f, self->position.y - w->groundY)), 0.017453289f);
+            self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, Dossun_ClampPitch(Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 10.0f, self->position.y - w->groundY)), 0.017453289f);
         } else {
-            F(0xAC) = AngleStepTowards_Shortest(F(0xAC), 0.0f, 0.017453289f);
-            F(0xB4) = AngleStepTowards_Shortest(F(0xB4), 0.0f, 0.017453289f);
+            self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
+            self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, 0.017453289f);
         }
         switch (ItemCollision_Check(self)) {
         case 1:
-            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(I(0x8)), 0);
+            fn_801B1D5C(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
             if (w->landed == 0) {
-                ItemHit_Dispatch(self, 0, self + 0xA0, 0);
+                ItemHit_Dispatch(self, 0, &self->position, 0);
                 ItemTracker_ReleaseLock(self);
-                self[0x8D] = 0;
+                self->hitState = 0;
                 w->hitKart = 1;
             } else {
-                ItemHit_Dispatch(self, 1, self + 0xA0, 0);
+                ItemHit_Dispatch(self, 1, &self->position, 0);
                 ItemTracker_SetTrackPhase(self, 1);
             }
             break;
@@ -333,7 +332,7 @@ void Dossun_State1And2_HeldOrFly(unsigned char *self, DossunWork *w)
             }
             ItemTracker_SetTrackPhase(self, 1);
             if (w->landed == 0) {
-                F(0xBC) = 0.0f;
+                self->velocity.y = 0.0f;
                 w->stopped = 1;
             }
             break;
@@ -341,16 +340,16 @@ void Dossun_State1And2_HeldOrFly(unsigned char *self, DossunWork *w)
             fn_801B14B8(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self[0x8D] = 0;
-            self[0xC8] = 2;
-            self[0xC9] = 0;
-            self[0xCB] = 3;
+            self->hitState = 0;
+            self->state = 2;
+            self->step = 0;
+            self->mode = 3;
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (C8(0x8D) == 2) {
+        if ((signed char)self->hitState == 2) {
             ItemTracker_ReleaseLock(self);
             Dossun_Kick(self, w);
         }
