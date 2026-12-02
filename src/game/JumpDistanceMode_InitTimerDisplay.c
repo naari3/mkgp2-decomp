@@ -37,9 +37,12 @@ struct JumpTimer {
     void *sprites[7];
     JumpTimer(int);
 };
-/* fakematch (pragma): natural code is the same body without the pragma;
- * without it CW sinks the tens digit past the fn_80121E10 reset call. */
-#pragma opt_propagation off
+/* The descriptor is reset through a null-checking helper. The check folds
+ * away, but it splits the block, so the tens digit stays computed before
+ * the reset call instead of being substituted into its use. */
+static inline void ResetDesc(ResCtrl *rc) {
+    if (rc) fn_80121E10(rc);
+}
 JumpTimer::JumpTimer(int input) {
     state = 0;
     value = input;
@@ -52,7 +55,7 @@ JumpTimer::JumpTimer(int input) {
     desc.y = JumpDistanceMode_rodata_803C3CF0[1];
     desc.z = lbl_806DAD70;
     sprites[0] = SpriteHandle_CreateDefault(&desc, 4);
-    fn_80121E10(&desc);
+    ResetDesc(&desc);
     desc.resourceId = 0x1ecd;
     desc.visible = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[2];
@@ -64,7 +67,7 @@ JumpTimer::JumpTimer(int input) {
     desc.y = JumpDistanceMode_rodata_803C3CF0[5];
     desc.z = lbl_806DAD70;
     sprites[2] = SpriteHandle_CreateDefault(&desc, 4);
-    fn_80121E10(&desc);
+    ResetDesc(&desc);
     desc.resourceId = 0x1b73;
     desc.visible = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[6];
@@ -72,7 +75,7 @@ JumpTimer::JumpTimer(int input) {
     desc.z = lbl_806DAD70;
     sprites[3] = SpriteHandle_CreateDefault(&desc, 4);
     int digit = (input / 100) % 10;
-    fn_80121E10(&desc);
+    ResetDesc(&desc);
     int id = 0x1ecd;
     if (digit != 0) id = digit + 0x1b73;
     desc.resourceId = id;
@@ -83,7 +86,7 @@ JumpTimer::JumpTimer(int input) {
     desc.scaleY = desc.scaleX = lbl_806DAE10;
     sprites[4] = SpriteHandle_CreateDefault(&desc, 4);
     int tens = (input / 10) % 10;
-    fn_80121E10(&desc);
+    ResetDesc(&desc);
     desc.resourceId = tens + 0x1b73;
     desc.visible = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[10];
@@ -91,7 +94,7 @@ JumpTimer::JumpTimer(int input) {
     desc.z = lbl_806DAD70;
     desc.scaleY = desc.scaleX = lbl_806DAE10;
     sprites[5] = SpriteHandle_CreateDefault(&desc, 4);
-    fn_80121E10(&desc);
+    ResetDesc(&desc);
     desc.resourceId = input % 10 + 0x1b73;
     desc.visible = 1;
     desc.x = JumpDistanceMode_rodata_803C3CF0[12];
@@ -100,6 +103,5 @@ JumpTimer::JumpTimer(int input) {
     desc.scaleY = desc.scaleX = lbl_806DAE10;
     sprites[6] = SpriteHandle_CreateDefault(&desc, 4);
 }
-#pragma opt_propagation reset
 #pragma exceptions reset
 #pragma cplusplus reset
