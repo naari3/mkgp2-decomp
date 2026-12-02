@@ -7147,23 +7147,23 @@ game/kartmove/KartMovement_RotateByYaw.cpp:
 game/KartMovement_SetPosition.c:
 	.text       start:0x8019A4A0 end:0x8019A4E0
 
-game/kartmove/fn_8019A4E0.cpp:
+game/kartmove/KartMovement_SetMatrix.cpp:
 	extab       start:0x80012618 end:0x80012630
 	extabindex  start:0x800273F8 end:0x80027404
 	.text       start:0x8019A4E0 end:0x8019A6A4
 
-game/kartmove/fn_8019A6A4.cpp:
+game/kartmove/KartMovement_SetRotation.cpp:
 	extab       start:0x80012630 end:0x80012648
 	extabindex  start:0x80027404 end:0x80027410
 	.text       start:0x8019A6A4 end:0x8019A850
 
-game/kartmove/fn_8019A850.c:
+game/kartmove/KartMovement_GetWheelDrop.c:
 	.text       start:0x8019A850 end:0x8019A87C
 
 game/kartmove/KartMovement_SetTravelProgress.c:
 	.text       start:0x8019A87C end:0x8019A8A4
 
-game/kartmove/fn_8019A8A4.c:
+game/kartmove/KartMovement_TryJump.c:
 	.text       start:0x8019A8A4 end:0x8019A9BC
 
 game/kartmove/fn_8019A9BC.cpp:

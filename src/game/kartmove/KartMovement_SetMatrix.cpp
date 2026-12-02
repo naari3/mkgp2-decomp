@@ -20,7 +20,7 @@ static inline void SetV3(V3 *d, float x, float y, float z) {
     d->z = z;
 }
 
-extern "C" void fn_8019A4E0(KartMove *k, float *m) {
+extern "C" void KartMovement_SetMatrix(KartMove *k, float *m) {
     int i;
     k->prevPos.x = k->pos.x;
     k->prevPos.y = k->pos.y;

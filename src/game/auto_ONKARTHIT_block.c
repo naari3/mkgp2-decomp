@@ -244,10 +244,10 @@ extern void clItemBoxResponder_Ctor();
 extern void __dt__18clItemBoxResponderFv();
 extern void __dt__13clHitReactionFv();
 extern void dtor_80209180(void *, int);
-extern void fn_8019A4E0(void *, float *);
-extern void fn_8019A6A4(void *, float *); /* ForwardToCarMovement_8019a6a4 forwards its own second argument (r4 is left alone) */
-extern float fn_8019A850(void *movement, int wheel);
-extern unsigned char fn_8019A8A4(void *mv, float f);
+extern void KartMovement_SetMatrix(void *, float *);
+extern void KartMovement_SetRotation(void *, float *); /* ForwardToCarMovement_8019a6a4 forwards its own second argument (r4 is left alone) */
+extern float KartMovement_GetWheelDrop(void *movement, int wheel);
+extern unsigned char KartMovement_TryJump(void *mv, float f);
 extern void fn_8019A9BC(void *, float, float, float);
 extern void fn_8019CC2C(void *);
 extern void fn_801B1410(void *);
@@ -416,8 +416,8 @@ extern unsigned int __vt__11clCarObject[];
  * [ 46] 0x8004F628 size:0xC     global KartItem_SetCarObjectField2d4Float
  * [ 47] 0x8004F634 size:0xC     global KartItem_SetCarObjectField1c8Float
  * [ 48] 0x8004F640 size:0x28    global CarObject_SetPosition
- * [ 49] 0x8004F668 size:0x24    global KartItem_ForwardToCarMovement_8019a4e0
- * [ 50] 0x8004F68C size:0x24    global KartItem_ForwardToCarMovement_8019a6a4
+ * [ 49] 0x8004F668 size:0x24    global CarObject_SetMatrix
+ * [ 50] 0x8004F68C size:0x24    global CarObject_SetRotation
  * [ 51] 0x8004F6B0 size:0x1A8   global KartItem_OnFallOffOrDeath
  * [ 52] 0x8004F858 size:0x7B8   global CarObject_HandleItemEffect
  * [ 53] 0x80050010 size:0x20    global ItemEffect_SelectAndDispatch_Wrap
@@ -1221,8 +1221,8 @@ unsigned char KartItem_TryArmBoostOnLanding(KartItemOpsView *self, unsigned char
 void KartItem_SetCarObjectField2d4Float(KartItemOpsView *self, float v);
 void KartItem_SetCarObjectField1c8Float(KartItemOpsView *self, float v);
 void CarObject_SetPosition(KartItemOpsView *self, void *pos);
-void KartItem_ForwardToCarMovement_8019a4e0(const KartItemOpsView *self, float *mtx);
-void KartItem_ForwardToCarMovement_8019a6a4(const KartItemOpsView *self, float *m);
+void CarObject_SetMatrix(const KartItemOpsView *self, float *mtx);
+void CarObject_SetRotation(const KartItemOpsView *self, float *m);
 void KartItem_OnFallOffOrDeath(KartItemOpsView *self);
 int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId);
 int ItemEffect_SelectAndDispatch_Wrap(ItemEffectTable *self, int itemId, void *itemObj, int arg4);
@@ -3311,13 +3311,13 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     TornadoEffect_ComposeRenderMatrix(self->effectObj, self->movement->mtx98, mtxC);
     Mtx4x4_TransposeTo4x3(mtxC, self->xfrm60);
     drv = self->ownerDriver;
-    KartDriver_SetJointPosY_Slot3a(drv, -fn_8019A850(self->movement, 0));
+    KartDriver_SetJointPosY_Slot3a(drv, -KartMovement_GetWheelDrop(self->movement, 0));
     drv = self->ownerDriver;
-    KartDriver_SetJointPosY_Slot3b(drv, -fn_8019A850(self->movement, 1));
+    KartDriver_SetJointPosY_Slot3b(drv, -KartMovement_GetWheelDrop(self->movement, 1));
     drv = self->ownerDriver;
-    KartDriver_SetJointPosY_Slot3c(drv, -fn_8019A850(self->movement, 2));
+    KartDriver_SetJointPosY_Slot3c(drv, -KartMovement_GetWheelDrop(self->movement, 2));
     drv = self->ownerDriver;
-    KartDriver_SetJointPosY_Slot3d(drv, -fn_8019A850(self->movement, 3));
+    KartDriver_SetJointPosY_Slot3d(drv, -KartMovement_GetWheelDrop(self->movement, 3));
     drv = self->ownerDriver;
     KartDriver_TickAction_79268_AndSetSlot5aEulerZ(drv, TornadoEffect_GetField114(self->effectObj));
     drv = self->ownerDriver;
@@ -3832,7 +3832,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
             PfsVecNormalize(&axis);
             CmuRotateByAxis(&a2, &b, t, row, &axis);
 
-            fn_8019A6A4(self->movement, a2.f);
+            KartMovement_SetRotation(self->movement, a2.f);
 
         }
         break;
@@ -3853,7 +3853,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
         if (InputCmd_GetDetectedFlag(self->inputCmd) == 1) {
             if ((self->renderObj->bus->flags & 0x0000000000800000ULL) == 0) {
                 SoundObj_PlaySE(self->soundCtrl, 1);
-                if (fn_8019A8A4(self->movement, 1.0f) != 0) {
+                if (KartMovement_TryJump(self->movement, 1.0f) != 0) {
                     void *t = SINGLETON_INSTANCE(lbl_806D10A0); /* title stats singleton */
                     if (t != 0) {
                         TitleStats_IncTotalRaces(t, self->kartSlot);
@@ -4575,7 +4575,7 @@ void KartItem_StopCarObjectSE(KartItemOpsView *self, float y) { /* 0x8004F560 si
 #pragma exceptions on
 unsigned char KartItem_TryArmBoostOnLanding(KartItemOpsView *self, unsigned char spin) { /* 0x8004F584 size:0xA4 */
     void *tracker;
-    if (!fn_8019A8A4(self->movement, lbl_806D26FC)) {
+    if (!KartMovement_TryJump(self->movement, lbl_806D26FC)) {
         return 0;
     }
     if ((tracker = lbl_806D10A0) == 0) {
@@ -4613,14 +4613,14 @@ void CarObject_SetPosition(KartItemOpsView *self, void *pos) { /* 0x8004F640 siz
 #pragma exceptions reset
 
 #pragma exceptions on
-void KartItem_ForwardToCarMovement_8019a4e0(const KartItemOpsView *self, float *mtx) { /* 0x8004F668 size:0x24 */
-    fn_8019A4E0(self->movement, mtx);
+void CarObject_SetMatrix(const KartItemOpsView *self, float *mtx) { /* 0x8004F668 size:0x24 */
+    KartMovement_SetMatrix(self->movement, mtx);
 }
 #pragma exceptions reset
 
 #pragma exceptions on
-void KartItem_ForwardToCarMovement_8019a6a4(const KartItemOpsView *self, float *m) { /* 0x8004F68C size:0x24 */
-    fn_8019A6A4(self->movement, m);
+void CarObject_SetRotation(const KartItemOpsView *self, float *m) { /* 0x8004F68C size:0x24 */
+    KartMovement_SetRotation(self->movement, m);
 }
 #pragma exceptions reset
 
@@ -5484,7 +5484,7 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
 static inline unsigned char KartItem_PlayLandingBoostSE(KartItemOpsView *owner) {
     void *stats;
 
-    if (!fn_8019A8A4(owner->movement, 1.0f)) {
+    if (!KartMovement_TryJump(owner->movement, 1.0f)) {
         return 0;
     }
     stats = SINGLETON_INSTANCE(lbl_806D10A0);
@@ -5565,7 +5565,7 @@ void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 siz
 #pragma exceptions on
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, KartItemOpsView *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
-        if (fn_8019A8A4(owner->movement, lbl_806D26FC) != 0) {
+        if (KartMovement_TryJump(owner->movement, lbl_806D26FC) != 0) {
             void *stats;
 
             if ((stats = lbl_806D10A0) == 0) {

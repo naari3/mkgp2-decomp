@@ -37,7 +37,7 @@ static inline void RemoveComponent(Vec3 *v, Vec3 *n) {
     v->z -= n->z * d;
 }
 
-int fn_8019A8A4(Kart *k, float f) {
+int KartMovement_TryJump(Kart *k, float f) {
     int n;
     float zero;
 

@@ -1372,10 +1372,10 @@
     "@321": "@etb_80012410",
     "@322": "@eti_80027308"
   },
-  "src/game/kartmove/fn_8019A4E0.cpp": {
+  "src/game/kartmove/KartMovement_SetMatrix.cpp": {
     "__dt__3VecFv": "dtor_80036E40"
   },
-  "src/game/kartmove/fn_8019A6A4.cpp": {
+  "src/game/kartmove/KartMovement_SetRotation.cpp": {
     "__dt__3VecFv": "dtor_80036E40"
   },
   "src/game/misc3d/fn_80162C3C.cpp": {

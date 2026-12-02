@@ -11,7 +11,7 @@ typedef struct Obj {
     float vals[4];
 } Obj;
 
-float fn_8019A850(Obj *o, int i) {
+float KartMovement_GetWheelDrop(Obj *o, int i) {
     Ref *r = o->ref;
     float v = o->vals[i];
     float d = v - r->b;

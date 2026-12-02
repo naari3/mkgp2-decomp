@@ -580,7 +580,7 @@ void *KartItem_GetCarObjectSoundCh(CarObject *car);
 float TornadoEffect_GetField114(void *t);
 void CarObject_FrameUpdate(CarObject *car, int a);
 unsigned char CarObject_IsAirborne(CarObject *car);
-void KartItem_ForwardToCarMovement_8019a4e0(CarObject *car, float *mtx);
+void CarObject_SetMatrix(CarObject *car, float *mtx);
 void KartDriver_TickAction_79244(KartRender *r, float t);
 void Object_SetField14_IfValid(void *jobj, float v);
 }
@@ -677,7 +677,7 @@ extern "C" void fn_802128F4(JumpGauge *g, CarObject *car) {
         for (int i = 0; i < 16; i++) {
             g->mtx[i] += g->delta[i];
         }
-        KartItem_ForwardToCarMovement_8019a4e0(car, g->mtx);
+        CarObject_SetMatrix(car, g->mtx);
         KartDriver_TickAction_79244(((KartRender *)CarObject_GetRenderObj(car)), g->spin * g->count);
     }
 }

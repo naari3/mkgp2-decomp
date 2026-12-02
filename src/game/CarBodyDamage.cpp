@@ -30,8 +30,8 @@ void KartItem_SetCarObjectField2d4Float(void *kart, float v);
 void KartItem_SetCarObjectField1c8Float(void *kart, float v);
 void KartItem_SetCarVelocityVec3(void *kart, void *v);
 void KartItem_StopCarObjectSE(void *kart, float v);
-void KartItem_ForwardToCarMovement_8019a4e0(void *kart, void *mtx);
-void KartItem_ForwardToCarMovement_8019a6a4(void *kart, void *mtx);
+void CarObject_SetMatrix(void *kart, void *mtx);
+void CarObject_SetRotation(void *kart, void *mtx);
 void KartItem_TryArmBoostOnLanding(void *kart, int arg);
 unsigned char SpecialFaceMesh_RaycastThunk(void *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
 extern void *lbl_806D1138;
@@ -271,7 +271,7 @@ bool nsCarBodyDamage::clDamage::Tick() {
     pos.z += vel.z;
     FxConcat(&mtx, &mtx, &rot);
     FxSetTrans(&mtx, pos.x, pos.y, pos.z);
-    KartItem_ForwardToCarMovement_8019a6a4(owner->kart, &mtx);
+    CarObject_SetRotation(owner->kart, &mtx);
     KartItem_SetCarVelocityVec3(owner->kart, &vel);
     return true;
 }
@@ -313,7 +313,7 @@ void nsCarBodyDamage::clTornadoDamage::Work() {
     if (axis.y < 0.0f) {
         axis.y = 0.0f;
     }
-    KartItem_ForwardToCarMovement_8019a4e0(owner->kart, &mtx);
+    CarObject_SetMatrix(owner->kart, &mtx);
 }
 
 /* 0x80055558 */
@@ -367,7 +367,7 @@ bool nsCarBodyDamage::clFlyDamage::Tick() {
         FxSetTrans(&mtx, pos.x, pos.y, pos.z);
         vel.y += -1.0f;
         timer--;
-        KartItem_ForwardToCarMovement_8019a4e0(owner->kart, &mtx);
+        CarObject_SetMatrix(owner->kart, &mtx);
     }
     if (vel.y < 0.0f) {
         bool landed = owner->IsLanded();
@@ -418,7 +418,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Work() {
     FxRotateY(&mtx, &mtx, 0.20943952f);
     FxSetTrans(&mtx, ctr.x, ctr.y, ctr.z);
     timer--;
-    KartItem_ForwardToCarMovement_8019a4e0(owner->kart, &mtx);
+    CarObject_SetMatrix(owner->kart, &mtx);
 }
 
 /* 0x80054B74 */
