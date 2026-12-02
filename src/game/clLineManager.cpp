@@ -3,7 +3,6 @@
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
-extern void *g_courseData;
 void *FUN_8003b120(unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 void DebugPrintf(const char *, ...);
@@ -12,16 +11,8 @@ unsigned long FUN_8007e344(const char *);
 void FUN_8007dfe4(const char *, void *, unsigned long, int, int);
 void MemoryManager_Free(void *);
 }
-template <class T> struct teSingleton {
-    teSingleton() { g_courseData = this; }
-    virtual ~teSingleton();
-};
+#include "game/types/teSingleton.h"
 class clLineManager;
-/* fakematch (deferred codegen order): the natural code is the inline
- * `virtual ~teSingleton() {}` in the template; the specialization is an
- * ordinary function, which deferred mode emits last, where the original has
- * it (docs/notes/rtti_classes.md). */
-template <> teSingleton<clLineManager>::~teSingleton() {}
 class clLineManager : public teSingleton<clLineManager> {
 public:
     void *keys;
@@ -92,8 +83,8 @@ static const CoursePathSource pathSources[9][2][2] = {
  {{{0,0x00000000},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},
 };
 static inline void *CourseData_Current() {
-    if (g_courseData == 0) return 0;
-    return g_courseData;
+    if (teSingleton<clLineManager>::ms_instance == 0) return 0;
+    return teSingleton<clLineManager>::ms_instance;
 }
 extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
     DebugPrintf("create line manager\n");
