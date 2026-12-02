@@ -8,9 +8,9 @@ extern "C" {
 void DebugPrintf(const char *, ...);
 unsigned char ServiceValue_Get(void);
 unsigned char ServiceEnable_Get(void);
-void fn_801F98CC(void);
+void CupRoundTable_GetInstance(void);
 void JobRunner_GetInstance(void);
-void fn_801F9888(void);
+void CupRoundTable_Destroy(void);
 void JobRunner_Destroy(void);
 void wcsncpy(void *, const void *, int);
 extern char *g_pInputState;
@@ -73,7 +73,7 @@ void clMnCardInfo::IncCardCheckCount() {
 }
 void clMnCardInfo::Reset() {}
 void clMnCardInfo::CopyName(void *dst) { wcsncpy(dst, x158, 5); }
-clMnSetting::~clMnSetting() { JobRunner_Destroy(); fn_801F9888(); DebugPrintf("clMnSetting _dt\n"); }
+clMnSetting::~clMnSetting() { JobRunner_Destroy(); CupRoundTable_Destroy(); DebugPrintf("clMnSetting _dt\n"); }
 extern "C" clMnSetting *clMnSetting_GetInstance(void) {
     if (g_mnSetting == 0) {
         g_mnSetting = new clMnSetting;

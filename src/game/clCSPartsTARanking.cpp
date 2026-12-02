@@ -241,8 +241,8 @@ int TaRecord_GetLastInsertedRank(void);
 float TaRecord_GetTime_Current(int row);
 TaEntry *TaRecord_GetEntry_Current(int row);
 int Chara_GetIconId(int chara);
-int fn_801F96D0(unsigned short part);
-int fn_801F9628(unsigned short ch);
+int Glyph_GetLargeResource(unsigned short part);
+int Glyph_GetNormalResource(unsigned short ch);
 int Time_GetClockDigit(int digit, float time);
 void PreloadResource(int res);
 const char *get_title_name(void *mgr, int a, int b, int chara, int c);
@@ -329,7 +329,7 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
         self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[0], y, 0x1cde + row, 7));
         self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[1], y, Chara_GetIconId(entry->chara), 7));
         for (int part = 0; part < 5; part++) {
-            res = fn_801F96D0(entry->parts[part]);
+            res = Glyph_GetLargeResource(entry->parts[part]);
             self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[2 + part], y, res, 7));
             PreloadResource(res);
         }
@@ -353,7 +353,7 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
             if (!wide)
                 ch = *c;
             pos++;
-            res = fn_801F9628(ch);
+            res = Glyph_GetNormalResource(ch);
             self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[7 + n], y, res, 7));
             PreloadResource(res);
         }

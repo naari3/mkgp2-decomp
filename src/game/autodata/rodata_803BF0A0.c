@@ -5,13 +5,13 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-/* layout as declared in src/game/fn_801F9628.c */
-#include "game/types/GlyphPos.h"
+/* layout as declared in src/game/Glyph_GetNormalResource.c */
+#include "game/types/CupRoundParams.h"
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
 /* 8-aligned in the original: probably the first object of a TU */
-const GlyphPos lbl_803BF0A0[64] __attribute__((aligned(8))) = {
+const CupRoundParams CupRoundParamTable[64] __attribute__((aligned(8))) = {
     { 0, 0, 0, 0 },
     { 1, 0, 0, 0 },
     { 0, 1, 0, 0 },

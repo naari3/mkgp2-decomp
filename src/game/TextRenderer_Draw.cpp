@@ -58,8 +58,8 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
             cursorX = draw.text->cursorX;
         } else if (glyph < 0x2E3) {
             ResCtrl ctrl;
-            int resource = lbl_804E5590[glyph].normalResource;
-            if (draw.text->font == 1) resource = lbl_804E5590[glyph].largeResource;
+            int resource = g_glyphTable[glyph].normalResource;
+            if (draw.text->font == 1) resource = g_glyphTable[glyph].largeResource;
             ctrl.resId = resource;
             ctrl.SetColor(draw.text->color);
             ctrl.SetScaleXY(draw.text->scaleX, draw.text->scaleY);

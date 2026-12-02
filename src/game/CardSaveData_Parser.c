@@ -9,7 +9,7 @@
  * different strength reduction); the comments name the members. */
 extern u32 isJapanese(void);
 extern void *memset(void *, int, unsigned int);
-extern u16 fn_801F8D58(u16);
+extern u16 CardChar_ToSjis(u16);
 extern u8 NameCheck_CardName(u16 *);
 extern int g_characterId;
 extern const char lbl_806D3448[8], lbl_806D3450[7], lbl_806D3458[7];
@@ -60,7 +60,7 @@ static inline void ReadCardName(u8 *dest, void *pack, u32 *name, int *index)
     u16 *cardName;
     for (*index = 0, cardName = (u16 *)dest; *index < 5; (*index)++, cardName++) {
         bitpack_read_field_by_name(pack, lbl_806D3460, name, *index);
-        *cardName = fn_801F8D58((u8)*name);
+        *cardName = CardChar_ToSjis((u8)*name);
     }
 }
 
@@ -224,7 +224,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
 extern u8 bitpack_read_field_by_name(void *pack, const char *name, u32 *out, int index);
 extern u32 isJapanese(void);
 extern void *memset(void *dst, int value, unsigned int size);
-extern u16 fn_801F8D58(u16 value);
+extern u16 CardChar_ToSjis(u16 value);
 extern u8 NameCheck_CardName(u16 *name);
 extern void DebugPrintf(const char *format, ...);
 extern int g_characterId;
@@ -261,7 +261,7 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
     cursor = dest->name;
     for (; i < 5; i++, cursor++) {
         bitpack_read_field_by_name(pack, lbl_806D3460, &name_value, i);
-        *cursor = fn_801F8D58((u8)name_value);
+        *cursor = CardChar_ToSjis((u8)name_value);
     }
     if (NameCheck_CardName(dest->name) == 1) {
         DebugPrintf(lbl_80317544);

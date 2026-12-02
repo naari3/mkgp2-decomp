@@ -1,8 +1,8 @@
 #include "game/types/CharEntry.h"
 
-extern CharEntry lbl_804E5590[];
+extern CharEntry g_glyphTable[];
 #pragma force_active on
-CharEntry lbl_804E83C0[815] = {
+CharEntry g_cardCharSjisTable[815] = {
 {0x0,0x8140,0,0,0},
 {0x1,0x82A0,0,0,0},
 {0x2,0x82A2,0,0,0},
@@ -821,24 +821,24 @@ CharEntry lbl_804E83C0[815] = {
 };
 #pragma force_active reset
 
-unsigned short fn_801F8D58(unsigned short c) {
+unsigned short CardChar_ToSjis(unsigned short c) {
     unsigned short ret = 0x8140;
     int i;
     for (i = 0; i < 0x32F; i++) {
-        if (c == lbl_804E83C0[i].card) {
-            ret = lbl_804E83C0[i].code;
+        if (c == g_cardCharSjisTable[i].card) {
+            ret = g_cardCharSjisTable[i].code;
             break;
         }
     }
     return ret;
 }
 
-unsigned short fn_801F8DB0(unsigned short c) {
+unsigned short CardChar_ToGlyphCode(unsigned short c) {
     unsigned short ret = 0x8140;
     int i;
     for (i = 0; i < 0x2E3; i++) {
-        if (c == lbl_804E5590[i].card) {
-            ret = lbl_804E5590[i].code;
+        if (c == g_glyphTable[i].card) {
+            ret = g_glyphTable[i].code;
             break;
         }
     }

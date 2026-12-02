@@ -745,7 +745,7 @@ struct KeyLabel {
     int y;
 };
 
-extern "C" int fn_801F96D0(unsigned short code);
+extern "C" int Glyph_GetLargeResource(unsigned short code);
 
 /* One key of the name entry keyboard (0x20). */
 struct NameKey {
@@ -779,7 +779,7 @@ struct NameKey {
         } else if (code == 0x8140) {
             res = 0x1912;
         } else {
-            res = fn_801F96D0(code);
+            res = Glyph_GetLargeResource(code);
         }
     }
 };
@@ -1752,7 +1752,7 @@ extern const float lbl_806D9A58;
 extern const float lbl_806D9A5C;
 extern const double lbl_806D9A60;
 extern const float lbl_806D9A6C;
-int fn_801F9778(unsigned short ch);
+int Glyph_GetAltResource(unsigned short ch);
 void ResCtrl_Clear(ResCtrl *rc);
 double sin(double x);
 }
@@ -2974,9 +2974,9 @@ void NameEntry::Draw() {
         if (ch == 0x8140) {
             rc.resId = 0x2AF7;
         } else if (ch != 0x8162) {
-            rc.resId = fn_801F9778(ch);
+            rc.resId = Glyph_GetAltResource(ch);
         } else {
-            rc.resId = fn_801F9778(0x8151);
+            rc.resId = Glyph_GetAltResource(0x8151);
         }
         rc.Show(0xB0 + i * 0x48, lbl_806D9A4C, lbl_806D9A34);
         if (i == name.pos) {

@@ -17,7 +17,7 @@ extern void *memset(void *, int, unsigned long);
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 extern int isJapanese(void);
 extern void PlayerData_Reset(void *, u8);
-extern u16 fn_801F8DB0(u8);
+extern u16 CardChar_ToGlyphCode(u8);
 extern u8 NameCheck_CardName(const u16 *);
 extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
 extern void SetKartVariant(int);
@@ -99,7 +99,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     memset(self, 0, 12);
     for (int i = 0; i < 5; i++) {
         bitpack_read_field_by_name(pack, lbl_806DA0E0, &ch, i);
-        self->name[i] = fn_801F8DB0((u8)ch);
+        self->name[i] = CardChar_ToGlyphCode((u8)ch);
     }
     if (NameCheck_CardName(self->name) == 1) {
         DebugPrintf(messages + 0x1950);

@@ -1,5 +1,5 @@
 extern void *memset(void *dst, int c, unsigned long n);
-extern void *lbl_806D1980;
+extern void *g_cupRoundTable;
 extern char lbl_806D19A0[8];
 
 static inline void DestroyInstance(void *inst) {
@@ -8,9 +8,9 @@ static inline void DestroyInstance(void *inst) {
     }
 }
 
-void fn_801F9888(void) {
-    if (lbl_806D1980 != 0) {
-        DestroyInstance(lbl_806D1980);
-        lbl_806D1980 = 0;
+void CupRoundTable_Destroy(void) {
+    if (g_cupRoundTable != 0) {
+        DestroyInstance(g_cupRoundTable);
+        g_cupRoundTable = 0;
     }
 }

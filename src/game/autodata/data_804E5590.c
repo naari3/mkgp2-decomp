@@ -36,7 +36,7 @@ extern char lbl_806D00B8[];
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */
 #pragma force_active on
-CardCharEntry lbl_804E5590[739] = {
+CardCharEntry g_glyphTable[739] = {
     { 0, 0x20, 7885, 9189, 10497 },
     { 1, 0x824F, 7887, 9191, 10499 },
     { 2, 0x8250, 7889, 9193, 10501 },

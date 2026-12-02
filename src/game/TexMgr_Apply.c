@@ -2,7 +2,7 @@
  * TexMgr_Apply @ 0x801F947C (size 0x9C).
  *
  * Walks the 256-entry u16 id table at self+0x24 (until 0xFFFF) and preloads
- * one of two resources of each 16-byte lbl_804E5590 entry, picked by
+ * one of two resources of each 16-byte g_glyphTable entry, picked by
  * self+0x18 (1 -> +8, else +4).
  */
 
@@ -22,7 +22,7 @@ typedef struct TexMgr {
     unsigned short ids[256];
 } TexMgr;
 
-extern TexEntry lbl_804E5590[];
+extern TexEntry g_glyphTable[];
 
 #pragma exceptions on
 void TexMgr_Apply(void *arg)
@@ -35,9 +35,9 @@ void TexMgr_Apply(void *arg)
             break;
         }
         if (self->mode == 1) {
-            PreloadResource(lbl_804E5590[self->ids[i]].resA);
+            PreloadResource(g_glyphTable[self->ids[i]].resA);
         } else {
-            PreloadResource(lbl_804E5590[self->ids[i]].resB);
+            PreloadResource(g_glyphTable[self->ids[i]].resB);
         }
     }
 }

@@ -94,10 +94,10 @@ extern PlayerData g_playerData;
 extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 extern const char lbl_806DA68C[3];
 void fn_8023E808(MenuWidget *, int);
-void JobRunner_Destroy(); void fn_801F9888();
+void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void fn_801F6494(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
-void *fn_801F98CC(); void JobRunner_GetInstance();
+void *CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 void CreditHud_Draw(MenuDisplay *); void CreditHud_Update(MenuDisplay *);
 void CreditHud_dtor(MenuDisplay *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int, int, int, int);
@@ -108,9 +108,9 @@ int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void fn_801DC870(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 int WrapInRange(int, int, int);
-int fn_801F9868(void *, int, int);
-int fn_801F9844(void *, int, int);
-int fn_801F9820(void *, int, int);
+int CupRoundTable_GetCourse(void *, int, int);
+int CupRoundTable_GetVariant(void *, int, int);
+int CupRoundTable_GetRound(void *, int, int);
 signed char ItemClass_GetFlagByte0(int);
 void fn_8023E1E4(MenuWidget *, int, int);
 void fn_8023E324(MenuWidget *, int);
@@ -278,14 +278,14 @@ clEzTopForText::~clEzTopForText() {
     fn_8023E808(widgets[1], 1);
     fn_8023E808(widgets[0], 1);
     JobRunner_Destroy();
-    fn_801F9888();
+    CupRoundTable_Destroy();
     g_ccClass = cc;
     InputCmd_SetGlobalConfig(jumpMode);
 }
 
 clEzTopForText::clEzTopForText() {
     state2 = 0;
-    fn_801F98CC(); JobRunner_GetInstance(); state = 0;
+    CupRoundTable_GetInstance(); JobRunner_GetInstance(); state = 0;
     widgets[0] = new MenuWidget(0); widgets[1] = new MenuWidget(0); widgets[2] = new MenuWidget(0);
     widgets[0]->SetPosition(lbl_806DA690, lbl_806DA694);
     widgets[1]->SetPosition(lbl_806DA698, lbl_806DA694);
@@ -321,7 +321,7 @@ const char *lbl_804E5424[3] = {lbl_806DA67C, lbl_806DA628, lbl_806DA680};
 }
 
 static inline void *CourseTable801F() {
-    return fn_801F98CC();
+    return CupRoundTable_GetInstance();
 }
 void clEzTopForText::Update() {
     clEzTopForText *self = this;
@@ -389,9 +389,9 @@ void clEzTopForText::Update() {
                 self->roundIndex = WrapInRange(self->roundIndex, 0, 7);
             }
             if (self->mode == 0) {
-                self->course = fn_801F9868(CourseTable801F(), self->cup, self->roundIndex);
-                self->variant = fn_801F9844(CourseTable801F(), self->cup, self->roundIndex);
-                self->round = fn_801F9820(CourseTable801F(), self->cup, self->roundIndex);
+                self->course = CupRoundTable_GetCourse(CourseTable801F(), self->cup, self->roundIndex);
+                self->variant = CupRoundTable_GetVariant(CourseTable801F(), self->cup, self->roundIndex);
+                self->round = CupRoundTable_GetRound(CourseTable801F(), self->cup, self->roundIndex);
             }
         }
         break;

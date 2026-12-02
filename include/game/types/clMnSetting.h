@@ -36,7 +36,7 @@ struct clMnSetting : clMnCardInfo {
     unsigned char flag197;
     clMnSetting() : flag194(0), flag195(0), flag196(0), flag197(0) {
         DebugPrintf("clMnSetting _ct\n");
-        fn_801F98CC();
+        CupRoundTable_GetInstance();
         JobRunner_GetInstance();
         role = 0;
         mode = 0;

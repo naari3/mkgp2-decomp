@@ -4,9 +4,9 @@
 typedef struct CharEntry {
     unsigned short card;
     unsigned short code;
-    int width;
-    int height;
-    int advance;
+    int normalResource;  /* glyph sprite for font 0 */
+    int largeResource;   /* glyph sprite for font 1 */
+    int altResource;
 } CharEntry;
 
 #endif /* GAME_TYPES_CHARENTRY_H */

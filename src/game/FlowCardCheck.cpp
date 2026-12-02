@@ -443,8 +443,8 @@ clFlowCCDate::~clFlowCCDate() {
     pd->camera = datePage;
     pd->live = dateMode;
     for (int i = 0; i < 12; i++) {
-        if (i < 6) fn_801F9518(text[i]);
-        else fn_801F95A0(text[i]);
+        if (i < 6) TextDraw_ReleaseLargeGlyphs(text[i]);
+        else TextDraw_ReleaseNormalGlyphs(text[i]);
     }
     for (int i = 0; i < 6; i++) {
         if (grp[i] != 0) { SpriteAnimHandle_Destroy(grp[i], 1); grp[i] = 0; }
@@ -640,8 +640,8 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
 
 clFlowCCItem::~clFlowCCItem() {
     for (int i = 0; i < 8; i++) {
-        if (i < 2) fn_801F9518(text[i]);
-        else fn_801F95A0(text[i]);
+        if (i < 2) TextDraw_ReleaseLargeGlyphs(text[i]);
+        else TextDraw_ReleaseNormalGlyphs(text[i]);
     }
     for (int i = 0; i < 7; i++) {
         if (grp[i] != 0) { SpriteAnimHandle_Destroy(grp[i], 1); grp[i] = 0; }
@@ -1089,9 +1089,9 @@ clFlowCCGP::~clFlowCCGP() {
     if (cc == 2) {
         for (int i = 0; i < 4; i++) {
             if (i < 3) {
-                fn_801F9518(text[i]);
+                TextDraw_ReleaseLargeGlyphs(text[i]);
             } else {
-                fn_801F95A0(text[i]);
+                TextDraw_ReleaseNormalGlyphs(text[i]);
             }
         }
         PlayerData *pd = &g_playerData;
@@ -1245,9 +1245,9 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
 clFlowCCBattle::~clFlowCCBattle() {
     for (int i = 0; i < 7; i++) {
         if (i < 6) {
-            fn_801F9518(text[i]);
+            TextDraw_ReleaseLargeGlyphs(text[i]);
         } else {
-            fn_801F95A0(text[i]);
+            TextDraw_ReleaseNormalGlyphs(text[i]);
         }
     }
     for (int i = 0; i < 3; i++) {

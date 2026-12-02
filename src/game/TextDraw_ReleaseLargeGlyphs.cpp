@@ -3,11 +3,11 @@
 extern "C" void ReleaseResource(int);
 
 static inline void ReleaseGlyph(unsigned short id) {
-    GlyphDraw801F *glyph = &lbl_804E5590[id];
-    ReleaseResource(glyph->normalResource);
+    GlyphDraw801F *glyph = &g_glyphTable[id];
+    ReleaseResource(glyph->largeResource);
 }
 
-extern "C" void fn_801F95A0(void *object) {
+extern "C" void TextDraw_ReleaseLargeGlyphs(void *object) {
     TextDraw801F *self = (TextDraw801F *)object;
     for (int i = 0; i < 256; ++i) {
         unsigned short id = self->glyphs[i];

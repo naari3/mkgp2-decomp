@@ -8265,7 +8265,7 @@ game/TextRenderer_Draw.cpp:
 	extabindex  start:0x8002906C end:0x80029078
 	.text       start:0x801F8A34 end:0x801F8D58
 
-game/fn_801F8D58.c:
+game/CardCharTable.c:
 	.text       start:0x801F8D58 end:0x801F8E08
 	.data       start:0x804E83C0 end:0x804EB6B0
 
@@ -8314,25 +8314,25 @@ game/TexMgr_Apply.c:
 	extabindex  start:0x800290B4 end:0x800290C0
 	.text       start:0x801F947C end:0x801F9518
 
-game/fn_801F9518.cpp:
+game/TextDraw_ReleaseLargeGlyphs.cpp:
 	extab       start:0x800176D0 end:0x800176D8
 	extabindex  start:0x800290C0 end:0x800290CC
 	.text       start:0x801F9518 end:0x801F95A0
 
-game/fn_801F95A0.cpp:
+game/TextDraw_ReleaseNormalGlyphs.cpp:
 	extab       start:0x800176D8 end:0x800176E0
 	extabindex  start:0x800290CC end:0x800290D8
 	.text       start:0x801F95A0 end:0x801F9628
 
-game/fn_801F9628.c:
+game/GlyphLookup.c:
 	.text       start:0x801F9628 end:0x801F9888
 
-game/fn_801F9888.c:
+game/CupRoundTable_Destroy.c:
 	extab       start:0x800176E0 end:0x800176E8
 	extabindex  start:0x800290D8 end:0x800290E4
 	.text       start:0x801F9888 end:0x801F98CC
 
-game/fn_801F98CC.c:
+game/CupRoundTable_GetInstance.c:
 	.text       start:0x801F98CC end:0x801F98E8
 
 game/HeapBuffer_Destroy.c:

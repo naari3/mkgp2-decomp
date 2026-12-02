@@ -10,8 +10,8 @@ static inline unsigned short LookupWide(const char *cursor) {
     int glyph = 0;
     int i;
     for (i = 0; i < 654; ++i) {
-        if (*(const unsigned short *)cursor == lbl_804E5590[i].code) {
-            glyph = lbl_804E5590[i].card;
+        if (*(const unsigned short *)cursor == g_glyphTable[i].code) {
+            glyph = g_glyphTable[i].card;
             break;
         }
     }
@@ -22,8 +22,8 @@ static inline unsigned short LookupNarrow(const char *cursor) {
     int glyph = 654;
     int i;
     for (i = 654; i < 739; ++i) {
-        if (*cursor == lbl_804E5590[i].code) {
-            glyph = lbl_804E5590[i].card;
+        if (*cursor == g_glyphTable[i].code) {
+            glyph = g_glyphTable[i].card;
             break;
         }
     }
