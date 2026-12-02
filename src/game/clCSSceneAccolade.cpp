@@ -983,10 +983,10 @@ public:
     /* 0x00C */ struct VObj14 *fC;
     /* 0x010 */ struct VObj14 *f10;
     /* 0x014 */ void *confetti;
-    /* 0x018 */ void *f18;
+    /* 0x018 */ void *prompt;
     /* 0x01C */ unsigned char pad_01C[0x4];
-    /* 0x020 */ unsigned char f20;
-    /* 0x021 */ unsigned char f21;
+    /* 0x020 */ unsigned char updated;
+    /* 0x021 */ unsigned char fanfareOn;
     /* 0x022 */ unsigned char pad_022[0x2];
     /* 0x024 */ int state;
     /* 0x028 */ float t;
@@ -1175,9 +1175,9 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     fC = (VObj14 *)new GtPanelC;
     f10 = (VObj14 *)new GtPanel10;
     confetti = new GtPanel14;
-    f18 = 0;
-    f20 = 0;
-    f21 = 0;
+    prompt = 0;
+    updated = 0;
+    fanfareOn = 0;
     state = 0;
     t = 0.0f;
     item = 0;
@@ -1336,7 +1336,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         delete self->fC;
         delete self->f10;
         ConfettiField_dtor(self->confetti, 1);
-        SpritePairOwner_dtor(self->f18, 1);
+        SpritePairOwner_dtor(self->prompt, 1);
         if (self->itemTrio != 0) {
             delete self->itemTrio;
         }
@@ -1485,9 +1485,9 @@ void clCSSceneAccolade::Update() {
     }
     switch (self->state) {
     case 0:
-        if (self->f21 == 0) {
+        if (self->fanfareOn == 0) {
             SoundMgr_Play(0x1F);
-            self->f21 = 1;
+            self->fanfareOn = 1;
         }
         fn_801678FC(6, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, lbl_806D7E2C - self->t / lbl_806D7E40);
         if (self->t >= lbl_806D7E40) {
@@ -1680,9 +1680,9 @@ void clCSSceneAccolade::Update() {
         }
         break;
     case 17:
-        if (self->f21 != 0) {
+        if (self->fanfareOn != 0) {
             fn_80192688(0x1F, 5);
-            self->f21 = 0;
+            self->fanfareOn = 0;
         }
         self->fC->v14();
         self->fC->v18();
@@ -1711,8 +1711,8 @@ void clCSSceneAccolade::Update() {
     }
     RumbleUpdate();
     self->t += lbl_806D7E2C;
-    if (self->f20 == 0) {
-        self->f20 = 1;
+    if (self->updated == 0) {
+        self->updated = 1;
     }
 }
 #pragma use_lmw_stmw on
@@ -1783,7 +1783,7 @@ void clCSSceneAccolade::Draw()
         }
     }
     fn_801678FC(0, lbl_806D7E30, lbl_806D7E30, lbl_806D7E30, self->titleFade);
-    if (self->f20 == 1) {
+    if (self->updated == 1) {
         self->platform->v1C();
         ConfettiField_Draw(self->confetti);
         if (self->state >= 11 && self->state <= 13 && self->titlePanel != 0) {
