@@ -151,9 +151,9 @@ public:
 
 extern "C" unsigned char PathFollower_IsItemLocked(void *follower);
 extern "C" {
-extern void *fn_801DB8F0(void);
-extern int fn_801DB800(void *, int);
-extern int fn_801DB8A4(void *, int);
+extern void *EnemyItemTable_Get(void);
+extern int EnemyItemTable_GetEffectKind(void *, int);
+extern int EnemyItemTable_GetDuration(void *, int);
 extern void ItemHolder_SetItem(void *, int, int);
 extern void ItemHolder_Update(void *);
 extern int ItemHolder_GetEffectCategory(void *);
@@ -165,7 +165,7 @@ extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 extern void fn_801EC7F0(void *, int);
 extern void PhysicsState_SetScale(void *, float);
-extern void fn_801DEF94(void *);
+extern void SteerMgr_ClearItem(void *);
 void AI_UpdateItemEffects(class clEnemyThink *self);
 }
 
@@ -203,7 +203,7 @@ struct AICollisionDriver {
 };
 extern "C" {
 extern float *KartDriver_GetKartRootMtx(void *);
-extern void fn_801DF24C(void *, int);
+extern void SteerMgr_ForcePosture(void *, int);
 }
 static inline unsigned char HasFlag(unsigned long long flags, unsigned long long mask) {
     if ((flags & mask) == 0) return 0;
@@ -232,10 +232,10 @@ struct AIIncomingItem {
 extern "C" {
 unsigned char ItemEffectBus_ArmTornadoAndQuery(void *, int);
 unsigned char ItemObject_GetByteAt0xEC(void *, int);
-int fn_801DB878(void *, int);
-int fn_801DB848(void *, int);
-void fn_801DF010(void *, int, void *);
-void fn_801DEAF4(void *, int);
+int EnemyItemTable_GetCooldown(void *, int);
+int EnemyItemTable_GetReaction(void *, int);
+void SteerMgr_ApplyItemHit(void *, int, void *);
+void DriveBehavior_QueueItemReaction(void *, int);
 void KartItemAudio_PlaySEByItemId(void *, int);
 }
 struct ItemVariants { int items[3]; };
@@ -312,9 +312,9 @@ struct KCMatrix {
 };
 extern "C" {
 extern void *g_shadowAreaMgr;
-unsigned char fn_801DF358(void *),fn_801DF318(void *),fn_801DEC5C(void *),fn_801DEC3C(void *);
-float fn_801DF310(void *),fn_801DEC44(void *),fn_801DEC54(void *),fn_801DEC4C(void *);
-int fn_801DF398(void *),fn_801DF308(void *),PhysicsState_IsColliding(void *);
+unsigned char SteerMgr_IsBlocking(void *),SteerMgr_IsDone(void *),fn_801DEC5C(void *),fn_801DEC3C(void *);
+float SteerMgr_GetScale(void *),fn_801DEC44(void *),DriveBehavior_GetSpeedScale(void *),DriveBehavior_GetAcceleration(void *);
+int SteerMgr_GetState(void *),SteerMgr_GetPush(void *),PhysicsState_IsColliding(void *);
 void PhysicsState_SetAccel(void *,int),PhysicsState_SetBrake(void *,int);
 void PhysicsState_SetSpeedImmediate(void *,float,float),PhysicsState_AccelInterpolate(void *,float,float);
 void PhysicsState_SetField90(void *,float),PhysicsState_SetField94(void *,float);
@@ -324,10 +324,10 @@ int WarpZone_FindContaining(void *,float,float,float);
 void WarpZone_CalcExitPosition(void *, int, float *, float *, float *, float *, float, float, float);
 void PhysicsState_AddYaw(void *,float),fn_801ECA14(void *);
 void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(void *);
-void fn_801EC7B4(void *,int),fn_801DF008(void *,int),fn_801DF3B0(void *),fn_801DEC74(void *),fn_801ECB04(void *);
+void fn_801EC7B4(void *,int),SteerMgr_SetHold(void *,int),SteerMgr_Update(void *),DriveBehavior_Update(void *),fn_801ECB04(void *);
 void ItemEffectBus_SnapshotAndFullReset(void *);
 int PhysicsState_GetCollisionKartIdx(void *);
-KCMatrix *fn_801DF3A8(void *),*fn_801DEC6C(void *),*PhysicsState_GetOrientMatrixPtr(void *),*fn_801DF3A0(void *);
+KCMatrix *SteerMgr_GetRotMatrix(void *),*DriveBehavior_GetMatrix(void *),*PhysicsState_GetOrientMatrixPtr(void *),*SteerMgr_GetTransMatrix(void *);
 AIPosition *PhysicsState_GetPositionPtr(void *);
 void *KartDriver_GetJObjRootIfReady(void *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
@@ -571,22 +571,22 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     self->previous.x=self->position.x;
     self->previous.y=self->position.y;
     self->previous.z=self->position.z;
-    if (fn_801DF358(self->steering.p)) PhysicsState_SetAccel(self->run.p,0);
+    if (SteerMgr_IsBlocking(self->steering.p)) PhysicsState_SetAccel(self->run.p,0);
     else PhysicsState_SetAccel(self->run.p,1);
-    if (fn_801DF318(self->steering.p)) PhysicsState_SetBrake(self->run.p,0);
+    if (SteerMgr_IsDone(self->steering.p)) PhysicsState_SetBrake(self->run.p,0);
     else PhysicsState_SetBrake(self->run.p,1);
     void *aux=self->aux.p;
-    float steeringScale=fn_801DF310(self->steering.p);
+    float steeringScale=SteerMgr_GetScale(self->steering.p);
     float auxScale=fn_801DEC44(aux);
     float scale=auxScale*steeringScale;
     if(scale<lbl_806DA390) PhysicsState_SetSpeedImmediate(self->run.p,self->f90*scale,self->f8c*scale);
     else PhysicsState_AccelInterpolate(self->run.p,self->f90*scale,self->f8c*scale);
     void *physics=self->run.p;
-    PhysicsState_SetField90(physics,fn_801DEC54(self->aux.p));
+    PhysicsState_SetField90(physics,DriveBehavior_GetSpeedScale(self->aux.p));
     physics=self->run.p;
-    PhysicsState_SetField94(physics,fn_801DEC4C(self->aux.p));
+    PhysicsState_SetField94(physics,DriveBehavior_GetAcceleration(self->aux.p));
     int grounded=0;
-    if(fn_801DF398(self->steering.p)==0 && !fn_801DEC5C(self->aux.p)) grounded=1;
+    if(SteerMgr_GetState(self->steering.p)==0 && !fn_801DEC5C(self->aux.p)) grounded=1;
     PhysicsState_SetGrounded(self->run.p,grounded);
     PhysicsState_SetFlag188(self->run.p,0);
     void *warp=WarpDashMgr_GetInstance(0);
@@ -603,11 +603,11 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     }
     KartPhysics_UpdateSmoothing(self->run.p);
     physics=self->run.p;
-    fn_801EC7B4(physics,fn_801DF308(self->steering.p));
+    fn_801EC7B4(physics,SteerMgr_GetPush(self->steering.p));
     void *steering=self->steering.p;
-    fn_801DF008(steering,PhysicsState_IsColliding(self->run.p));
-    fn_801DF3B0(self->steering.p);
-    fn_801DEC74(self->aux.p);
+    SteerMgr_SetHold(steering,PhysicsState_IsColliding(self->run.p));
+    SteerMgr_Update(self->steering.p);
+    DriveBehavior_Update(self->aux.p);
     if(fn_801DEC3C(self->aux.p)) fn_801ECB04(self->run.p);
     void *bus=self->driver.p->bus;
     ItemEffectBus_SnapshotAndFullReset(bus);
@@ -615,12 +615,12 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     KCMatrix mat;
     const float *baseRow=&mat.m[0][0];
     {
-        KCMatrix *rhs = fn_801DF3A8(self->steering.p);
+        KCMatrix *rhs = SteerMgr_GetRotMatrix(self->steering.p);
         const float *row = baseRow;
         mat.multiply<const float *&>(*rhs, row);
     }
     {
-        KCMatrix *rhs = fn_801DEC6C(self->aux.p);
+        KCMatrix *rhs = DriveBehavior_GetMatrix(self->aux.p);
 #ifdef __MWERKS__
         /* fakematch: OR has the scheduling rank of ADDI and encodes as MR here.
          * Natural: copy the retained first row after the matrix getter. */
@@ -644,7 +644,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     AIPosition *pos=PhysicsState_GetPositionPtr(self->run.p);
     self->position.x=pos->x; self->position.y=pos->y; self->position.z=pos->z;
     mat.setTranslation(self->position);
-    mat.multiply<const float *&>(*fn_801DF3A0(self->steering.p),baseRow);
+    mat.multiply<const float *&>(*SteerMgr_GetTransMatrix(self->steering.p),baseRow);
     KCMatrix scaled;
 #ifdef __MWERKS__
     /* fakematch: the indexed first row retains a coalesced address copy in the fifth product.
@@ -879,8 +879,8 @@ int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
         ItemVariants variants = *(const ItemVariants *)KartController_Update_rodata_803BD770;
         item = variants.items[ItemObject_GetByteAt0xEC(incoming, 0)];
     }
-    self->cooldown = fn_801DB878(fn_801DB8F0(), item);
-    switch (fn_801DB848(fn_801DB8F0(), item)) {
+    self->cooldown = EnemyItemTable_GetCooldown(EnemyItemTable_Get(), item);
+    switch (EnemyItemTable_GetReaction(EnemyItemTable_Get(), item)) {
     case 1:
         ItemEffectBus_ApplyItemConfirm(bus, item);
         TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, item, 1);
@@ -890,8 +890,8 @@ int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
         Cancel__15clEnemyItemDeguFv(self->item.p);
         break;
     }
-    fn_801DF010(self->steering.p, item, incoming);
-    fn_801DEAF4(self->aux.p, item);
+    SteerMgr_ApplyItemHit(self->steering.p, item, incoming);
+    DriveBehavior_QueueItemReaction(self->aux.p, item);
     KartItemAudio_PlaySEByItemId(self->audio.p, item);
     return 1;
 }
@@ -921,7 +921,7 @@ int clEnemyThink::Collide(AICollisionDriver *other) {
     strength = lbl_806DA38C * (lbl_806DA3B4 - distance);
     dx *= strength; dy *= strength; dz *= strength;
     self->position.x += dx; self->position.y += dy; self->position.z += dz;
-    if (((status->flags & 0x20000000) != 0)) fn_801DF24C(self->steering.p, 2);
+    if (((status->flags & 0x20000000) != 0)) SteerMgr_ForcePosture(self->steering.p, 2);
     return 1;
 }
 #pragma opt_common_subs reset
@@ -979,67 +979,67 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
     } else ItemEffectBus_ClearMask(bus, 0x80000000000000ULL);
     ItemHolder_Update(self->item.p);
     bus = self->driver.p->bus;
-    catalog = fn_801DB8F0();
+    catalog = EnemyItemTable_Get();
     category = ItemHolder_GetEffectCategory(self->item.p);
     if (self->category != category) {
-        switch (fn_801DB800(fn_801DB8F0(), category)) {
+        switch (EnemyItemTable_GetEffectKind(EnemyItemTable_Get(), category)) {
         case 14:
             ResetEffects(self, category);
-            self->timer52 = fn_801DB8A4(catalog, category);
+            self->timer52 = EnemyItemTable_GetDuration(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 82);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 82, 1);
             break;
         case 15:
             ResetEffects(self, category);
-            self->timer1B = fn_801DB8A4(catalog, category);
+            self->timer1B = EnemyItemTable_GetDuration(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 27);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 27, 1);
             break;
         case 16:
             ResetEffects(self, category);
-            self->timer23 = fn_801DB8A4(catalog, category);
+            self->timer23 = EnemyItemTable_GetDuration(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 35);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 35, 1);
             break;
         case 17:
             ResetEffects(self, category);
-            self->timer1D = fn_801DB8A4(catalog, category);
+            self->timer1D = EnemyItemTable_GetDuration(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 29);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 29, 1);
             break;
         case 18:
             ResetEffects(self, category);
-            self->timer1C = fn_801DB8A4(catalog, category);
+            self->timer1C = EnemyItemTable_GetDuration(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 28);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 28, 1);
             break;
         case 19:
             ResetEffects(self, category);
-            self->timer1A = fn_801DB8A4(catalog, category);
+            self->timer1A = EnemyItemTable_GetDuration(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 26);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 26, 1);
             break;
         case 20:
             ResetEffects(self, category);
-            self->timer22 = fn_801DB8A4(catalog, category);
+            self->timer22 = EnemyItemTable_GetDuration(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 34);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 34, 1);
             break;
         case 21:
             ResetEffects(self, category);
-            self->timer55 = fn_801DB8A4(catalog, category);
+            self->timer55 = EnemyItemTable_GetDuration(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 85);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 85, 1);
             break;
         case 22:
             ResetEffects(self, category);
-            self->timer55 = fn_801DB8A4(catalog, category);
+            self->timer55 = EnemyItemTable_GetDuration(catalog, category);
             ItemEffectBus_ApplyItemConfirm(bus, 117);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 117, 1);
             break;
         case 23:
             ResetEffects(self, category);
-            self->speedTimer = fn_801DB8A4(catalog, category);
+            self->speedTimer = EnemyItemTable_GetDuration(catalog, category);
             break;
         case 1:
             ResetEffects(self, -1);
@@ -1048,7 +1048,7 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
             fn_801EC7F0(self->run.p, 1);
             break;
         case 24:
-            fn_801DEF94(self->steering.p);
+            SteerMgr_ClearItem(self->steering.p);
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, 0x26);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 0x26, 1);

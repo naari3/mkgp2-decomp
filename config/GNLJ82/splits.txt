@@ -7865,15 +7865,15 @@ game/DisplayContext_Init.c:
 	extabindex  start:0x800282C8 end:0x800282D4
 	.text       start:0x801DB710 end:0x801DB800
 
-game/fn_801DB800.c:
+game/EnemyItemTable_GetEffectKind.c:
 	.text       start:0x801DB800 end:0x801DB8BC
 
-game/fn_801DB8BC.c:
+game/EnemyItemTable_Release.c:
 	extab       start:0x800156EC end:0x800156F4
 	extabindex  start:0x800282D4 end:0x800282E0
 	.text       start:0x801DB8BC end:0x801DB8F0
 
-game/fn_801DB8F0.c:
+game/EnemyItemTable_Get.c:
 	extab       start:0x800156F4 end:0x800156FC
 	extabindex  start:0x800282E0 end:0x800282EC
 	.text       start:0x801DB8F0 end:0x801DB928

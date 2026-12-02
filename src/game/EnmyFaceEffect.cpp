@@ -34,8 +34,8 @@ void PreloadResource(int id);
 void ReleaseResource(int id);
 void TEXReleasePalette(void *pal);
 void MemoryManager_Free(void *p);
-int fn_801DB8F0(void);
-int fn_801DB890(int ctx, int item);
+int EnemyItemTable_Get(void);
+int EnemyItemTable_GetPosture(int ctx, int item);
 }
 
 extern const float lbl_806DB668;
@@ -378,7 +378,7 @@ clEFacePolyEffect::~clEFacePolyEffect() {}
 
 void clEFacePolyEffect::Start(int item) {
     Clear();
-    switch (fn_801DB890(fn_801DB8F0(), item)) {
+    switch (EnemyItemTable_GetPosture(EnemyItemTable_Get(), item)) {
     case 0:
         type = 0;
         break;

@@ -366,7 +366,7 @@ void fn_801DC630();
 void fn_801DC5C0();
 void fn_801DE15C();
 void fn_801DE6E8();
-void fn_801DB8BC();
+void EnemyItemTable_Release();
 void MemoryManager_TimedFree(void *);
 }
 
@@ -411,7 +411,7 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
         fn_801DC5C0();
         fn_801DE15C();
         fn_801DE6E8();
-        fn_801DB8BC();
+        EnemyItemTable_Release();
         lbl_806D1928 = 0;
         g_pathSystem = 0;
         if (self) MemoryManager_TimedFree(self->storage);

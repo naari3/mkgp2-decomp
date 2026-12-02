@@ -132,7 +132,7 @@ extern char lbl_806DA0F8[];
 extern char lbl_806DA100[];
 extern char lbl_806DA108[];
 
-/* layout as declared in src/game/fn_801DB800.c */
+/* layout as declared in src/game/EnemyItemTable_GetEffectKind.c */
 #include "game/types/TableEntry_8049BC30.h"
 
 #pragma explicit_zero_data on   /* zero-initialised objects stay in the data section */

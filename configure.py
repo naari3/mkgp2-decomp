@@ -1854,9 +1854,9 @@ config.libs = [
         "cflags": [*cflags_base, "-Cpp_exceptions on"],
         "progress_category": "game",
         "objects": [
-            Object(Matching, "game/fn_801DB800.c"),
-            Object(Matching, "game/fn_801DB8BC.c"),
-            Object(Matching, "game/fn_801DB8F0.c"),
+            Object(Matching, "game/EnemyItemTable_GetEffectKind.c"),
+            Object(Matching, "game/EnemyItemTable_Release.c"),
+            Object(Matching, "game/EnemyItemTable_Get.c"),
             Object(Matching, "game/fn_801DB928.c"),
             Object(Matching, "game/fn_801DB95C.c"),
             Object(Matching, "game/fn_801DB9C4.c"),
