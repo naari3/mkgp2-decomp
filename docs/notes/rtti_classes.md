@@ -2223,8 +2223,8 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   weak table here; only the name survived) comes from a never-called static
   function's literal (the linker drops the function). All three marked
   FAKEMATCH in the source.
-- Jump tables: target order fn_801C02C4, fn_801BBAF0, fn_801BD038,
-  fn_801C0C30; deferred mode gives address order. `tools/data_order.json`.
+- Jump tables: target order CoinWait_Update, CardEntry_Update, CardBuy_Update,
+  CardRead_Update; deferred mode gives address order. `tools/data_order.json`.
 - `tools/reorder_data.py` learned `"_align4": [names]`: the 8-alignment
   guess (8-aligned start + 8-multiple block) was wrong for strings and jump
   tables that merely started on 8 here.

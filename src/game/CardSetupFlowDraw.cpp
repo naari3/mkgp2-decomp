@@ -156,7 +156,7 @@ void clRsCard::Draw() {
 extern "C" {
 
 
-void fn_801BB6D4(SetupReceipt *);
+void CardEntry_Draw(SetupReceipt *);
 }
 void clRsCard::Update() {
     if (!this->done) {
@@ -195,21 +195,21 @@ void clRsCard::Update() {
             break;
         }
         this->list.p->Update();
-        if (this->receipt) fn_801BB6D4(this->receipt);
+        if (this->receipt) CardEntry_Draw(this->receipt);
         fn_801D9B70(this->kart.p, 0);
     }
 }
 
 
 extern "C" {
-void fn_801BBAF0(SetupReceipt *);
+void CardEntry_Update(SetupReceipt *);
 void fn_801BB940(SetupReceipt *, int);
 int Sci2Card_GetUnpackStatusCode();
 unsigned char Sci2Card_GetReceiptTestFlag();
 }
 void clRsCard::Receipt() {
     if (!this->receipt) this->receipt = new SetupReceipt(1);
-    fn_801BBAF0(this->receipt);
+    CardEntry_Update(this->receipt);
     if (this->receipt->Done() == 1) {
         if (this->receipt->accepted == 1) {
             if (Sci2Card_GetUnpackStatusCode() == 5) {

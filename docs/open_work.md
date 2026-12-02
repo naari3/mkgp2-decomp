@@ -239,7 +239,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
 - Scene_801636B4 demo table reloads: a non-const cast, a function-local
   table, a late definition and a `mutable` member all keep the single load.
 - fn_801BAA88 `press`: `unsigned char press` with an `unsigned char`
-  parameter matches fn_801C0568 alone, but fn_801C14A0 then loses its
+  parameter matches CoinWait_TickChoice alone, but CardRead_TickCleaning then loses its
   `extrwi r0; mr r29,r0` copy, and the prototype is shared.
 - clMiyoshiCardCreate goto, clMnPopup fn_80203E30: ternary, if/else, switch
   and result-variable forms all let the peephole merge the two exits.
@@ -322,7 +322,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   pointer RecvByte and CheckFrame() instead of the open-coded check do not.
   clRecDisp ctor (optimization_level 3): one lfs/li swap in the last
   SetDigitPanelPosition; SetPos, struct assignment, field stores and a
-  FlowFaderF local do not change it. fn_801C0568 (clFlowCard): dir types and
+  FlowFaderF local do not change it. CoinWait_TickChoice (clFlowCard): dir types and
   order do not move the dir load. fn_801C9288 (clFlowRound): else / ternary
   / `-offset` forms of the negated offset all CSE the constant.
   FrameUpdate: plain member copies of FrameBackup are far off (141+ words).
@@ -331,7 +331,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   or around each statement. It matched JumpTimer and TransitionEffect
   (both landed with a null-checking pointer helper, rule
   block-split-null-check) and three more, still without a natural source:
-  fn_801C0568 (clFlowCard, split right before fn_80160588; a second
+  CoinWait_TickChoice (clFlowCard, split right before fn_80160588; a second
   GetInput(), SINGLETON_INSTANCE on the panel do not do it),
   fn_80203C24 (clMnPopup, split right before `if (st->pending != -1)`;
   st via SINGLETON_INSTANCE, moving st above the TaskFind check, a
@@ -485,7 +485,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   NamCamFlow: the label Y-before-X volatile (direct, pointer, inline helper
   forms: same 10 words off), the timer reload (`--self->timer` as argument
   or in a local: 4 bytes short). clFlowCard press casts: `unsigned char`
-  press with an `unsigned char` parameter fixes fn_801C0568 but every
+  press with an `unsigned char` parameter fixes CoinWait_TickChoice but every
   other caller loses its `mr r29,r0` copy; NameEntry::Draw `name.c[i + 1]`
   differs. clFlowBtPlease plate byte: plain `slot[4] & 15` breaks
   ranking_display (50 words) - probably wants a bitfield struct for the
@@ -895,7 +895,7 @@ Tried without result this round:
     ~KeyboardGroups from its cleanup, ~CoinWait, the CoinWait, CardEntry and
     CardBuy steps, the ctors, ~CardRead and the CardRead steps; then
     ~clFlowCard (54), the ctor (55) with CardRead's ctor and ~Own<SpritePair>,
-    ~clStringNode and clStringNode::Draw (58, 59), fn_801BB474/58C (60, 61)
+    ~clStringNode and clStringNode::Draw (58, 59), KeyLabel_ShowList/58C (60, 61)
     and the vector<KeyGroup> template functions. The .text runs are one per
     step class, so each step class was its own header under -sym on (the
     target's string pool even holds "name_entry.hpp"), with the step functions
@@ -904,17 +904,17 @@ Tried without result this round:
     inline_max_size, so the original was not deferred. With `-inline noauto
     -sym on` the steps moved into include/game/clFlowCard/*.hpp (callers
     before callees, `extern "C" inline`) and `#pragma inline_max_size(48)`,
-    the extab order comes out as above except fn_801BD32C and fn_801C0D94
+    the extab order comes out as above except CardBuy_Finish and CardRead_Finish
     (inlined; they must be defined after all their callers) and the Own<>
     specializations (non-inline, so generated first; they must be inline).
-    But about 30 functions then differ (regalloc in fn_801BB58C, NameEntry
+    But about 30 functions then differ (regalloc in KeyLabel_MakeResCtrl, NameEntry
     Update/Commit, the ctors), so the deferred-built code needs rework under
     the non-deferred model. Not landed; the split script was
     items.py/gen.py-style (cut the file into top-level items by brace depth,
     move each step class's items into its header in address order).
     Later the same day: any `#pragma inline_max_size` (even placed just
     before the clFlowCard methods, since header functions are compiled when
-    first generated) changes fn_801BB58C and others; without it they match
+    first generated) changes KeyLabel_MakeResCtrl and others; without it they match
     but the steps inline into Draw/Update. A small test shows inline virtuals
     of a class whose vtable is emitted by a later non-inline function are
     generated in reverse slot order (Draw, Update, ~: the target's 0, 7,
