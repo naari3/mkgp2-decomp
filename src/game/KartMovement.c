@@ -1,5 +1,8 @@
-typedef struct KartMovement KartMovement;
+#include "game/types/KartDriver.h"
+
+/* The kart's movement side is the KartDriver itself. */
+typedef struct KartDriver KartMovement;
 
 void KartMovement_SetRemainingLaps(KartMovement *km, int laps) {
-    *(int *)((char *)km + 0x240) = (laps < 0) ? 0 : laps;
+    km->lap = (laps < 0) ? 0 : laps;
 }

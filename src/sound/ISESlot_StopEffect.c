@@ -1,3 +1,4 @@
+#include "game/types/ISESlot.h"
 /*
  * ISESlot_StopEffect @ 0x80049AFC (size 0x44).
  *
@@ -19,12 +20,12 @@
 extern void ItemObject_SetByteAt0xEC(void *handle, int idx, unsigned char value);
 
 #pragma exceptions on
-int ISESlot_StopEffect(void *self, int idx, unsigned char value) {
+int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
     void *handle;
-    if (*(unsigned char *)((char *)self + 4) == 0) {
+    if (self->active == 0) {
         return 0;
     }
-    handle = *(void **)((char *)self + 0x18);
+    handle = self->item;
     if (handle != 0) {
         ItemObject_SetByteAt0xEC(handle, idx, value);
     }

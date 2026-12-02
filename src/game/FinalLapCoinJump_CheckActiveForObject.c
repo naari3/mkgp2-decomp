@@ -1,6 +1,8 @@
+#include "game/types/KartDriver.h"
+
 extern unsigned char g_finalLapCoinJumpEnabled;
 
-int FinalLapCoinJump_CheckActiveForObject(void *object)
+int FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
 {
     int active;
 
@@ -10,7 +12,7 @@ int FinalLapCoinJump_CheckActiveForObject(void *object)
 
     if (object == 0) {
         active = 0;
-    } else if (*(int *)((char *)object + 0x238) != 0) {
+    } else if (object->visible_238 != 0) {
         active = 1;
     } else {
         active = 0;

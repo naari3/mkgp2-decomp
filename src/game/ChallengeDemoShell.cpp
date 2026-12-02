@@ -5,6 +5,7 @@
  */
 #pragma cplusplus on
 #include "game/DemoKartScene.h"
+#include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
 
 extern "C" {
@@ -188,7 +189,7 @@ int clCGameDemoDK::Update() {
     }
     if (100.0f == time) {
         RenderObj_UseItem(driver, 0, 0);
-        *(int *)((char *)driver + 0x290) = -1;
+        ((KartDriver *)driver)->itemResult = -1;
     }
     CObj_LoadProjMatrix(scene, &eye);
     CObj_ApplyScissor(scene, &target);
