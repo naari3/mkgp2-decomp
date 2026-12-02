@@ -3,13 +3,12 @@
  * 0x99 shared model handles, 0x80088C84..0x80089834.
  * The base is clNodeManager<char *, clNormal3D *> (an std::map at +4).
  *
- * Built with -RTTI on and -inline noauto,deferred. Deferred inlining emits
- * the functions in reverse source order, so they are written here from the
- * last address to the first. The base dtor (dtor_800897B8) is the last
- * function in the target. To get it there, it is an explicit specialization
- * with a non-inline out-of-class dtor, defined before every function and
- * marked auto_inline so Mgr_Dtor still inlines it. Its extab entry follows
- * the ctor's (tools/extab_order.json).
+ * Built with -RTTI on, -inline noauto,deferred and -sym on. Deferred
+ * inlining emits the functions in reverse source order, so they are written
+ * here from the last address to the first. The base dtor (dtor_800897B8) is
+ * the inline template dtor from game/types/clNodeManager.h: generated right
+ * after the ctor that first uses the base vtable, placed in the header's
+ * own .text after every function of this file.
  */
 
 extern "C" {
@@ -163,45 +162,7 @@ public:
     unsigned char active;
 };
 
-struct clNodeTree {
-    ~clNodeTree()
-    {
-        if (m_root != 0) {
-            AssocTree_FreeAll(this, m_root);
-        }
-    }
-
-    int m_header;
-    void *m_root;
-};
-
-struct clNodeMap {
-    clNodeTree m_tree;
-    int m_pad[2];
-};
-
-struct clNodeKeyCmp {};
-struct clNodeAlloc {};
-extern "C" void AssocTree_Init(void *tree, clNodeKeyCmp *cmp, clNodeAlloc *alloc);
-
-template <class K, class V>
-class clNodeManager;
-
-template <>
-class clNodeManager<char *, clNormal3D *> {
-public:
-    clNodeManager()
-    {
-        clNodeKeyCmp cmp;
-        clNodeAlloc alloc;
-        AssocTree_Init(m_map, &cmp, &alloc);
-    }
-    virtual ~clNodeManager();
-
-    /* std::map<char *, clNormal3D *>; raw storage so that the ctor (an
-     * out-of-line map ctor call) registers no member cleanup. */
-    unsigned char m_map[0x10];
-};
+#include "game/types/clNodeManager.h"
 
 class clNormal3DNodeManager : public clNodeManager<char *, clNormal3D *> {
 public:
@@ -223,12 +184,6 @@ public:
     int m_freeCount;
 };
 
-#pragma auto_inline on
-clNodeManager<char *, clNormal3D *>::~clNodeManager()
-{
-    ((clNodeMap *)m_map)->~clNodeMap();
-}
-#pragma auto_inline off
 
 extern "C" void ModelHandle_SetInstance(ModelHandle *h, void *instance)
 {
