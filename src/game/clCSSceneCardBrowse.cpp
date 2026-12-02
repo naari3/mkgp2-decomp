@@ -171,7 +171,7 @@ extern int Item_GetDescriptorField8(int);
 extern int Item_GetDescriptorFieldC(int);
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
-extern ItemColor *fn_8013BEC8(int);
+extern ItemColor *ItemClass_GetColor(int);
 void Draw2D_TextF0RGBA(int layer, const void *s, float x, float y, float r, float g, float b, float a, ...);
 void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int f);
 extern const char *Item_GetLocalizedVariantText(int, int);
@@ -232,7 +232,7 @@ void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, float y, fl
 void CardBrowse_DrawGrandPrixData(OptionMenu *self, int layer, float x, float y, float alpha);
 void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, float y, float alpha);
 
-const char *fn_8013C26C(int,int);
+const char *Chara_GetName(int,int);
 void fn_8013C4A4(void *,float);
 void fn_8013C5FC(void *,float);
 void fn_8013C674(void *,float);
@@ -630,7 +630,7 @@ extern "C" void CardBrowse_DrawBasicData(OptionMenu *self_, int layer, float x, 
     }
     const char *texture = GetTextureByIdAndLang(0x46,-1);
     Draw2D_TextF0Alpha(layer, texture, 30.0f+x, tp.y=156.0f+y, alpha);
-    texture = fn_8013C26C(self->texture,-1);
+    texture = Chara_GetName(self->texture,-1);
     Draw2D_TextF1Alpha(layer, texture, 34.0f+x, nameY=184.0f+y, alpha);
     fn_8013C7B0(self->preview,140.0f+x,370.0f+y);
     fn_8013C5FC(self->preview,-0.13962634f);
@@ -801,7 +801,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
         int nameId = Item_GetDescriptorFieldC(id);
         int kind = Item_GetDescriptorField8(id);
         int spr = Item_NameSprite(nameId);
-        ItemColor *col = fn_8013BEC8(kind);
+        ItemColor *col = ItemClass_GetColor(kind);
         Widget_SetLayer(self->w40, layer);
         Widget_SetPos(self->w40, 599.0f + x, 356.0f + y);
         Widget_SetAlpha(self->w40, alpha);

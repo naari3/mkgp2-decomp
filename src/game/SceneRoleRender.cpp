@@ -24,7 +24,7 @@ extern RankLog *lbl_806D10A0;
 extern unsigned char lbl_806D17F0;
 SceneRoleResult *__dynamic_cast(void *, int, void *, void *, int);
 ItemDisplay *ItemDisplay_GetOrCreate();
-void fn_8020AAD4(ItemDisplay *);
+void ItemDisplay_Hide(ItemDisplay *);
 void TitleStats_ResetRaceStagingState(RankLog *);
 void RankLog_Reset(RankLog *);
 void HSD_StateInvalidate(unsigned int);
@@ -64,7 +64,7 @@ clRsContinue00::clRsContinue00() : list(new SceneListImpl), result(0), missing(0
 
 clRsContinue00::~clRsContinue00() {
     MnTaskManager_KillAll(list.p);
-    fn_8020AAD4(ItemDisplay_GetOrCreate());
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
 }
 extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; }
 void clRsContinue00::Destroy() { delete this; }
@@ -74,12 +74,12 @@ void clRsContinue00::Update() {
         if (task) {
             result = __dynamic_cast(task, 0, lbl_806D0988, lbl_806D0980, 0)->value;
         } else {
-            fn_8020AAD4(ItemDisplay_GetOrCreate());
+            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             missing = 1;
         }
         if (list.p->entries.count <= 0) {
             done = 1;
-            fn_8020AAD4(ItemDisplay_GetOrCreate());
+            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             RankLog *log = RoleRankLog();
             if (log) {
                 if (lbl_806D17F0 == 1) {

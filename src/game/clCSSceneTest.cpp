@@ -43,7 +43,7 @@ void SpriteHandle_DrawAllLayersThunk2(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(void *, int, unsigned char, int, int);
 void Draw2D_TextF1(void *, const char *, float, float, ...);
-char *fn_8013C26C(int, int);
+char *Chara_GetName(int, int);
 void ReleaseResource(int);
 void Draw2D_Sprite(void *, float, float, int, unsigned int);
 void Draw2D_TextF0(void *, const char *, float, float, ...);
@@ -52,7 +52,7 @@ void PreviewModel_ClearLists();
 void *ItemRes_LookupByKey_Thunk(int);
 unsigned int Item_GetDescriptorField8(unsigned int);
 unsigned int Item_GetDescriptorFieldC(unsigned int);
-float *fn_8013BEC8(int);
+float *ItemClass_GetColor(int);
 int fn_8013BF70(int, int);
 int Item_GetDescriptorField0(int, int);
 char *Item_GetLocalizedName(int);
@@ -163,7 +163,7 @@ struct ParamEntry {
     int f;
     float g;
 };
-extern "C" ParamEntry *fn_8013BE98(int);
+extern "C" ParamEntry *Item_GetDisplayXform(int);
 
 struct TitlePreview {
     virtual ~TitlePreview();
@@ -268,7 +268,7 @@ public:
             }
         }
         Draw2D_TextF1(text, "\201\204", 20.0f, 24.0f * cursor + 140.0f);
-        Draw2D_TextF1(text, "\202b\202g\202`\202q\202` \201F %s", 40.0f, 140.0f, fn_8013C26C(character, -1));
+        Draw2D_TextF1(text, "\202b\202g\202`\202q\202` \201F %s", 40.0f, 140.0f, Chara_GetName(character, -1));
         Draw2D_TextF1(text, "\202s\202h\202s\202k\202d \201F %d", 40.0f, 164.0f, title);
         Draw2D_TextF1(text, "\202o\202`\202q\202`\202l \201F %d", 40.0f, 188.0f, variant);
         void *db;
@@ -316,7 +316,7 @@ public:
         quit = 0; text = 0; item = 1; model = 0;
         table = (ParamEntry *)FUN_8003b120(0x1e4c);
         cursor = 0; editRepeat = 0;
-        for (int i = 0; i < 277; i++) table[i] = *fn_8013BE98(i);
+        for (int i = 0; i < 277; i++) table[i] = *Item_GetDisplayXform(i);
     }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsGetItemTest() {
@@ -427,7 +427,7 @@ public:
             if (tier < 0) icon8 = -1;
             else icon8 = tier + 0x503;
             iconC = fieldC < 0 ? -1 : fieldC + 0x4f3;
-            params = fn_8013BEC8(tier);
+            params = ItemClass_GetColor(tier);
             Draw2D_SpriteScaledRGBA(text, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
             Draw2D_SpriteRGBA(text, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);
             int icon = fn_8013BF70(g_cupId, 0);

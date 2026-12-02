@@ -25,7 +25,7 @@ static inline void Sprite_SetPos(Sprite *sprite, float x, float y) {
     sprite->y = y;
 }
 
-static inline void fn_8020AAD4(ItemDisplay *self) {
+static inline void ItemDisplay_Hide(ItemDisplay *self) {
     if (self->state != 3 && self->state != 0) {
         self->state = 3;
         Sprite_SetupAnim(self->sprite, 0xC7, 1, 0);
@@ -53,7 +53,7 @@ extern "C" void ItemDisplay_Start(ItemDisplay *self, int item) {
     self->sprite->layer = self->styleId;
 }
 
-extern "C" void fn_8020AC34(ItemDisplay *self) {
+extern "C" void ItemDisplay_Draw(ItemDisplay *self) {
     if (self->sprite != 0) {
         SpriteAnim_Draw(self->sprite);
     }
@@ -72,7 +72,7 @@ extern "C" void ItemDisplay_Update(ItemDisplay *self) {
         break;
     case 2:
         if (self->pendingItemId >= 0) {
-            fn_8020AAD4(self);
+            ItemDisplay_Hide(self);
         }
         break;
     case 3:

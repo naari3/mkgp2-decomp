@@ -42,7 +42,7 @@ extern void TexMgr_Init(void *self);
 extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
 extern void TexMgr_Apply(void *self);
 extern const char *GetTextureByIdAndLang(int id, int lang);
-extern int fn_8013C198(int id, int lang);
+extern int Cup_GetName(int id, int lang);
 extern void *OrthoCam_GetView(void);
 extern void *PreviewLight_Get(void);
 extern unsigned char CamView_Begin(void *rt);
@@ -447,7 +447,7 @@ clCSPartsConquer::clCSPartsConquer() {
     tm.fade = -3.0f;
     tm.color = 0xE0E02000;
     TexMgr_SetPos(&tm, 320.0f, 326.0f);
-    TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x5C, -1), fn_8013C198(g_cupId, -1));
+    TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x5C, -1), Cup_GetName(g_cupId, -1));
     TexMgr_ApplyAlign(&tm);
     bgmStarted = 0;
 }

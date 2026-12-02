@@ -55,7 +55,7 @@ void PreviewModel_RenderAll(void);
 void PreviewModel_Queue(ShowModel *m, int layer);
 void PreviewModel_FreeLists(void);
 void PreviewModel_InitLists(void);
-ShowXform *fn_8013BE98(void);
+ShowXform *Item_GetDisplayXform(void);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
 void ItemTrio_Update(ShowShellA *s);

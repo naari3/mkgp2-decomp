@@ -148,7 +148,7 @@ extern void Item_GetDescriptorField0();
 extern void Item_GetDescriptorField8();
 extern void Item_GetDescriptorFieldC();
 extern void PlayerData_GetUnlockedItemIdByIndex_U8();
-extern void fn_8013BEC8();
+extern void ItemClass_GetColor();
 extern void Draw2D_TextF0RGBA();
 extern void Draw2D_SpriteScaledRGBA();
 extern void Item_GetLocalizedVariantText();

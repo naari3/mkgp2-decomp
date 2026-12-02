@@ -5689,7 +5689,7 @@
     "__nw__FUl": "Alloc",
     "__nwa__FUl": "FUN_8003b120",
     "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "PtrVec_At",
-    "fn_8013BE98__Fi": "fn_8013BE98",
+    "Item_GetDisplayXform__Fi": "Item_GetDisplayXform",
     "insert__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FPUlUlRCUl": "PtrVec_InsertFill",
     "kCoinAnimation": "global:lbl_803C6610",
     "kCounters": "global:lbl_803C6B70",

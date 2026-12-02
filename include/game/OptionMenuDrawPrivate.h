@@ -10,7 +10,7 @@ int isJapanese();
 extern RankLog *lbl_806D10A0;
 const char *get_title_name_global(RankLog *log);
 const char *GetTextureByIdAndLang(int,int);
-const char *fn_8013C26C(int,int);
+const char *Chara_GetName(int,int);
 void Draw2D_TextF1Alpha(int,const char *,float,float,float,...);
 void Draw2D_TextF0Alpha(int,const char *,float,float,float,...);
 void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);

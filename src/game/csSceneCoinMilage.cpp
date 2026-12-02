@@ -291,8 +291,8 @@ void SpriteHandle_DrawSingleLayer(int a);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void ResCtrl_Clear(ResCtrl *r);
-void fn_8013BEC8(int id);
-const char *fn_8013C26C(int id, int lang);
+void ItemClass_GetColor(int id);
+const char *Chara_GetName(int id, int lang);
 void clCSModel_SetAlpha(Model *m, float a);
 void clCSModel_SetRotation(Model *m, float x, float y, float z);
 void clCSModel_SetScale(Model *m, float x, float y, float z);
@@ -370,7 +370,7 @@ int GetCoinMilage(PlayerData *pd);
 void AddCoinMilage(PlayerData *pd, int coins);
 }
 
-KartPose *fn_8013BE98(int id);
+KartPose *Item_GetDisplayXform(int id);
 
 /* Coin mileage animation, display poses, and diagnostic resource pool. */
 static const float kCoinAnimation[258] = {
@@ -843,7 +843,7 @@ static inline void SetTicketText(ItemWnd *w, const char *name) {
 }
 
 static inline void FormatItemNames(char *buf, int first, int second) {
-    sprintf(buf, lbl_806DB2A0, fn_8013C26C(first, -1), fn_8013C26C(second, -1));
+    sprintf(buf, lbl_806DB2A0, Chara_GetName(first, -1), Chara_GetName(second, -1));
 }
 
 static inline void SetItemLabels(ItemWnd *w, unsigned int color) {
@@ -1275,7 +1275,7 @@ void ItemWnd::ShowItem() {
         int b = Item_GetDescriptorFieldC(itemId);
         short ra = a >= 0 ? a + 0x17A3 : -1;
         short rb = b >= 0 ? b + 0x1E1D : -1;
-        fn_8013BEC8(a);
+        ItemClass_GetColor(a);
         if (spr[1] != 0) {
             delete spr[1];
             spr[1] = 0;
@@ -1319,7 +1319,7 @@ void ItemWnd::ShowItem() {
             break;
         }
         default:
-            strcpy(buf, fn_8013C26C(kind, -1));
+            strcpy(buf, Chara_GetName(kind, -1));
             break;
         }
         if (kind == -1) {
@@ -1483,7 +1483,7 @@ void ItemWnd::ShowOther() {
             spr[1] = 0;
         }
         ResCtrl_Clear(&label);
-        const char *name = fn_8013C26C(fn_80216960(entry->id), -1);
+        const char *name = Chara_GetName(fn_80216960(entry->id), -1);
         if (entry->type == 3) {
             TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x61, -1), name);
             TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x62, -1));
@@ -2238,7 +2238,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 state = 0;
                 return;
             }
-            KartPose *pose = fn_8013BE98(itemId);
+            KartPose *pose = Item_GetDisplayXform(itemId);
             if (kart) {
                 delete kart;
                 kart = 0;

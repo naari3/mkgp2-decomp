@@ -11,7 +11,7 @@ void PreloadResource(int);
 void card_force_backup_now();
 void CardSession_AbortForService();
 void *ItemDisplay_GetOrCreate();
-void fn_8020AAD4(void *);
+void ItemDisplay_Hide(void *);
 void ReleaseResource(int);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
@@ -58,7 +58,7 @@ inline clRsContinueGP::clRsContinueGP() {
 /* Deferred generation: reverse target order. */
 clRsContinue::~clRsContinue() {
     MnTaskManager_KillAll(list.p);
-    fn_8020AAD4(ItemDisplay_GetOrCreate());
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
     ReleaseResource(0x72F);
     ReleaseResource(0x734);
     ReleaseResource(0x730);

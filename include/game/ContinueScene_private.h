@@ -103,7 +103,7 @@ void fn_80161F28(CoinPopupDetail *p, int flag);
 void ChoicePanel_Close(CoinPopupDetail *p);
 void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
-void fn_8020AAD4(ItemDisplay *d);
+void ItemDisplay_Hide(ItemDisplay *d);
 void UiSE_CountdownTick(int t);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);

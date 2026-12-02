@@ -65,7 +65,7 @@ void clRsContinueTask::Update() {
         SpritePairOwner_FadeOut(this->prompt.p);
         ChoicePanel_Close(this->detail);
         this->state = 8;
-        fn_8020AAD4(ItemDisplay_GetOrCreate());
+        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
         break;
     case 8:
         if (this->list.p->entries.count <= 0) {

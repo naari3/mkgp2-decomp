@@ -60,7 +60,7 @@ int CreditMgr_GetCreditCount(int);
 void CoinCounter_Show(void *); void ChoicePanel_Choose(void *, int, int);
 void ChoicePanel_Close(void *); void clTimerDisp_SetTime(ItemMsgWnd *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
-void *ItemDisplay_GetOrCreate(); void fn_8020AAD4(void *);
+void *ItemDisplay_GetOrCreate(); void ItemDisplay_Hide(void *);
 void SpritePairOwner_FadeOut(void *); void card_save_trigger(int);
 void FlowPanel_Close(void *); unsigned char PlayerData_HasExtraItem(void *);
 void clFlowKart_SetupTextLayout(void *, int);
@@ -189,7 +189,7 @@ void clMnCardT01::Select() {
     self->creditOnly = creditOnly;
     return;
 purchase:
-    fn_8020AAD4(ItemDisplay_GetOrCreate());
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
     clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
     SpritePairOwner_FadeOut(self->prompt.p); ChoicePanel_Close(self->detail); UiSE_Decide2();
     self->state = 6; self->subState = 1;

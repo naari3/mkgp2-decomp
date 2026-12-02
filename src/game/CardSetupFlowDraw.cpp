@@ -100,7 +100,7 @@ void clMnTaskManager_Kill(FlowSceneList *, int);
 void PlayStats_AccumulatePlayTime(int);
 void *ItemDisplay_GetOrCreate();
 void ItemDisplay_Start(void *, int);
-void fn_8020AAD4(void *);
+void ItemDisplay_Hide(void *);
 void NameEntry_Draw(SetupName *);
 void NameEntry_Update(SetupName *);
 void FlowPanel_Draw(PrintKart *);
@@ -184,7 +184,7 @@ void clRsCard::Update() {
             if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, lbl_806D0908, lbl_806D08F8, 0));
             clMnTaskManager_Kill(this->list.p, 4);
             this->state = 14;
-            fn_8020AAD4(ItemDisplay_GetOrCreate());
+            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             break;
         }
         case 14:
@@ -270,7 +270,7 @@ void clRsCard::Name() {
         MnTaskManager_Add(list, (FlowTask *)new clRsCardT1, 0);
         this->state = 6;
         card_force_backup_now();
-        fn_8020AAD4(ItemDisplay_GetOrCreate());
+        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
         CardSession_AbortForService();
     }
 }

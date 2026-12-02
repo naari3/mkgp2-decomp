@@ -350,8 +350,8 @@ extern unsigned int lbl_806D7E54;
 extern unsigned int jumptable_8048F130[];
 int Item_GetDescriptorField0(int item, int a);
 int Item_GetDescriptorField8(int item);
-float *fn_8013BEC8(int a);
-const char *fn_8013C26C(int id, int lang);
+float *ItemClass_GetColor(int a);
+const char *Chara_GetName(int id, int lang);
 void Draw2D_TextF1RGBA(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
 void Draw2D_TextF1Alpha(void *obj, const char *s, float x, float y, float a, ...);
 void Draw2D_SpriteAlpha(void *obj, float x, float y, float a, int id, int flag);
@@ -414,7 +414,7 @@ void ProcessSystemTick(int t);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 struct GtSync *SyncSlot_GetRecv(void);
-struct GtItemPose *fn_8013BE98(int id);
+struct GtItemPose *Item_GetDisplayXform(int id);
 void clCSModel_SetRotation(void *m, float x, float y, float z);
 void PreviewModel_InitLists(void);
 void clCSPartsPlatform_Spawn(void *self, int idx, int kart);
@@ -1267,7 +1267,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         info->fC = 1;
     }
     if (item != 0 && playerActive == 1) {
-        pose = fn_8013BE98(item);
+        pose = Item_GetDisplayXform(item);
         if (item == 0x9B) {
             itemTrio = new ObjTrio;
             itemTrio->SetColor(0.0f);
@@ -1376,7 +1376,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
         idA = -1;
     }
     idB = b >= 0 ? b + 0x1E1D : -1;
-    float *col = fn_8013BEC8(a);
+    float *col = ItemClass_GetColor(a);
     Draw2D_SpriteScaledAlpha(0, lbl_806D7E58, 373.0f, 1.25f, lbl_806D7E2C, alpha, 0x14E5, 0);
     Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, 0x14E7, 0);
     Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, lbl_806D7E2C, alpha, 0x14E8, 0);
@@ -1411,7 +1411,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
 void clCSSceneAccolade::DrawPrize(float alpha) {
     clCSSceneAccolade *self = this;
     int item = self->item;
-    float *col = fn_8013BEC8(Item_GetDescriptorField8(item));
+    float *col = ItemClass_GetColor(Item_GetDescriptorField8(item));
     TextManager tm;
     void *ctx;
     HudRankSlot *slot;
@@ -1463,7 +1463,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.color = __rlwimi(-0x100, (unsigned char)(int)(FK(lbl_806D7E7C) * alpha), 0, 24, 31);
         TextRenderer_Draw(ctx, &tm, 0);
     } else {
-        Draw2D_TextF1Alpha(0, GetTextureByIdAndLang(0x4E, -1), FK(lbl_806D7E94), FK(lbl_806D7E98), alpha, fn_8013C26C(slot->kart, -1));
+        Draw2D_TextF1Alpha(0, GetTextureByIdAndLang(0x4E, -1), FK(lbl_806D7E94), FK(lbl_806D7E98), alpha, Chara_GetName(slot->kart, -1));
     }
     self->itemFader->alpha = alpha;
 }

@@ -42,7 +42,7 @@ extern float ItemViewer_data_806D0A78;
 extern const char lbl_806DC1E8[2];
 extern const char lbl_806DC218[8];
 void *ItemRes_LookupByKey_Thunk(int key);
-ShowXform *fn_8013BE98(int item);
+ShowXform *Item_GetDisplayXform(int item);
 void clCSModel_SetRotation(ShowModel *m, float x, float y, float z);
 void clCSModel_SetScale(ShowModel *m, float x, float y, float z);
 void clCSModel_SetPos(ShowModel *m, float x, float y, float z);
@@ -283,7 +283,7 @@ void clItemViewer::LoadModel() {
         model = 0;
     }
     if (item < 0x9F) {
-        ShowXform *xf = fn_8013BE98(item);
+        ShowXform *xf = Item_GetDisplayXform(item);
         s = 0.02f * xf->scale;
         model = new ShowModel(ItemRes_LookupByKey_Thunk(item), 0);
         clCSModel_SetScreenScale(model, 0.0f, 1.0f);

@@ -48,7 +48,7 @@ void PreviewModel_RenderAll(void);
 void PreviewModel_Queue(ShowModel *m, int layer);
 void PreviewModel_FreeLists(void);
 void PreviewModel_InitLists(void);
-ShowXform *fn_8013BE98(int item);
+ShowXform *Item_GetDisplayXform(int item);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
 void ItemTrio_Update(ShowShellA *s);
@@ -143,7 +143,7 @@ ItemShowcase::ItemShowcase(int t) {
         shellB = new ShowShellB(7, lbl_806DAC18, lbl_806DAC30, lbl_806DAC34);
         PumpPair_SetAlpha(shellB, alpha);
     } else {
-        ShowXform *xf = fn_8013BE98(id);
+        ShowXform *xf = Item_GetDisplayXform(id);
         model = new ShowModel(ItemRes_LookupByKey_Thunk(itemId), 1);
         clCSModel_SetScreenScale(model, lbl_806DAC10, lbl_806DAC14);
         clCSModel_SetScreenPos(model, lbl_806DAC18, lbl_806DAC30);

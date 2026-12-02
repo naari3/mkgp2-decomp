@@ -104,7 +104,7 @@ void SpriteAnim_Draw(Sprite *);
 void fn_801A0550(Sprite *);
 void TextRenderer_Draw(void *, void *, int);
 void *TextRenderer_GetInstance(void);
-void fn_8020AC34(void *);
+void ItemDisplay_Draw(void *);
 int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
 void SpritePairOwner_SetFrontPos(FlowChild *, float, float);
@@ -475,7 +475,7 @@ void clFlowRoulette::Draw() {
         for (j = 0; j < 4; j++) TextRenderer_Draw(ctx, this->textures[i][j], 5);
     }
     SpritePairOwner_Draw(this->child.payload);
-    fn_8020AC34(ItemDisplay_GetOrCreate());
+    ItemDisplay_Draw(ItemDisplay_GetOrCreate());
 }
 
 /* clFlowRoulette::Decide @ 0x801CB818: stop the reels one by one (button or

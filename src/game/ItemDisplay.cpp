@@ -25,7 +25,7 @@ static inline void Sprite_SetPos(Sprite *sprite, float x, float y) {
     sprite->y = y;
 }
 
-extern "C" void fn_8020AAD4(ItemDisplay *self) {
+extern "C" void ItemDisplay_Hide(ItemDisplay *self) {
     if (self->state == 3 || self->state == 0) {
         return;
     }

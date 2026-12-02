@@ -34,7 +34,7 @@ extern void TexMgr_Init(void *self);
 extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
 extern void TexMgr_Apply(void *self);
 extern const char *GetTextureByIdAndLang(int id, int lang);
-extern int fn_8013C198(int id, int lang);
+extern int Cup_GetName(int id, int lang);
 extern void *OrthoCam_GetView(void);
 extern void *PreviewLight_Get(void);
 extern unsigned char CamView_Begin(void *rt);
@@ -229,7 +229,7 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(0x1CDA);
     {
         TexMgr tm;
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), fn_8013C198(cup, -1));
+        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), Cup_GetName(cup, -1));
         TexMgr_Apply(&tm);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x56, -1));
         TexMgr_Apply(&tm);
@@ -400,7 +400,7 @@ void clCSPartsChallenge::DrawTitle(float a) {
     ctx = TextRenderer_GetInstance();
     TexMgr tm;
     TexMgr_SetAlign(&tm, 1);
-    TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), fn_8013C198(cup, -1));
+    TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x55, -1), Cup_GetName(cup, -1));
     tm.fade = -2.0f;
     TexMgr_SetPos(&tm, 320.0f, 340.0f);
     alpha = (int)(255.0f * a);

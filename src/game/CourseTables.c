@@ -1798,14 +1798,14 @@ extern void *lbl_8048E548[0xA0][2];
 
 extern int isJapanese(void);
 
-Entry1C *fn_8013BE98(int id) {
+Entry1C *Item_GetDisplayXform(int id) {
     if (id > 0 && id < 0x115) {
         return (Entry1C *)&CourseTables_rodata_8035E260[id];
     }
     return (Entry1C *)CourseTables_rodata_8035C6C4;
 }
 
-Entry10 *fn_8013BEC8(int id) {
+Entry10 *ItemClass_GetColor(int id) {
     if (id < 0 || id >= 4) {
         return 0;
     }
@@ -1847,7 +1847,7 @@ int fn_8013BF70(int course, int a) {
     return CourseTables_rodata_8035E0E0[idx][a];
 }
 
-int fn_8013BFCC(int id) {
+int Chara_GetIconId(int id) {
     if (id < 0 || id >= 0xD) {
         return -1;
     }
@@ -1892,7 +1892,7 @@ void *Course_GetTexture(int course, int kind, int lang)
 #pragma exceptions reset
 
 
-void *fn_8013C100(int id, int kind, int lang) {
+void *Course_GetName(int id, int kind, int lang) {
     if (id < 1 || id > 8) {
         return lbl_806CF640;
     }
@@ -1905,7 +1905,7 @@ void *fn_8013C100(int id, int kind, int lang) {
     return lbl_8048E548[0x28 + id + kind * 8][lang];
 }
 
-void *fn_8013C198(int id, int lang) {
+void *Cup_GetName(int id, int lang) {
     if (id < 1 || id > 8) {
         return lbl_806CF640;
     }
@@ -1915,7 +1915,7 @@ void *fn_8013C198(int id, int lang) {
     return lbl_8048E548[id + 0x18][lang];
 }
 
-void *fn_8013C204(int id, int lang) {
+void *Round_GetName(int id, int lang) {
     if (id < 0 || id >= 8) {
         return lbl_806CF640;
     }
@@ -1925,7 +1925,7 @@ void *fn_8013C204(int id, int lang) {
     return lbl_8048E548[id + 0x11][lang];
 }
 
-void *fn_8013C26C(int id, int lang) {
+void *Chara_GetName(int id, int lang) {
     if (id < 0 || id >= 0xD) {
         return lbl_806CF640;
     }

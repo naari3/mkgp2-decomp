@@ -42,7 +42,7 @@ void clRsContinueTask::Confirm() {
         cursor = 1;
         state = 7;
     }
-    fn_8020AAD4(ItemDisplay_GetOrCreate());
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
 }
 
 void clRsContinueTask::Cancel() {
@@ -173,7 +173,7 @@ confirmed:
             TitleStats_ResetRaceStagingState(log);
         }
     }
-    fn_8020AAD4(ItemDisplay_GetOrCreate());
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
 }
 
 void clRsContinueTask::Finish() {

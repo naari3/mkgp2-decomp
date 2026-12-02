@@ -420,7 +420,7 @@ extern void SpriteAnim_Draw(void *obj);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *ctx, void *item, int mode);
 extern void *ItemDisplay_GetOrCreate(void);
-extern void fn_8020AC34(void *);
+extern void ItemDisplay_Draw(void *);
 extern void ItemDisplay_Update(void *disp);
 extern void ItemDisplay_Start(void *disp, int id);
 extern void ItemDisplay_Destroy(void);
@@ -1390,6 +1390,6 @@ void clFlowItem::Draw() {
     if (this->itemGrid) {
         ItemGrid_Draw(this->itemGrid);
     }
-    fn_8020AC34(ItemDisplay_GetOrCreate());
+    ItemDisplay_Draw(ItemDisplay_GetOrCreate());
     fn_802321F8(GetRefillSingleton());
 }

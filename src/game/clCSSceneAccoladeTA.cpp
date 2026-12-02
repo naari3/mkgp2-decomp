@@ -157,7 +157,7 @@ void CoinContinue::Update() {
         break;
     case 2:
         if (detail.p->state == 6) {
-            fn_8020AAD4(ItemDisplay_GetOrCreate());
+            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             FadeObj *o = *(FadeObj **)PtrVec_At(&objs, 0);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
             o = *(FadeObj **)PtrVec_At(&objs, 1);
@@ -514,7 +514,7 @@ void clCSSceneAccoladeTA::Update() {
             name.c[4] = buf[4];
             delete entry;
             entry = 0;
-            fn_8020AAD4(ItemDisplay_GetOrCreate());
+            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             RecName *rec = TaRecord_GetEntry_Current(rank);
             rec->c[0] = name.c[0];
             rec->c[1] = name.c[1];

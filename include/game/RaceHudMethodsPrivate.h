@@ -11,7 +11,7 @@ extern "C" {
 extern void *g_flashFx;
 extern void *__vt__17clResultInterface[], *__vt__16clSceneInterface[];
 void FlashFx_Draw(void *); void FlashFx_Update(void *);
-void fn_8020AC34(void *); void ItemDisplay_Update(void *);
+void ItemDisplay_Draw(void *); void ItemDisplay_Update(void *);
 void fn_802321F8(ItemMsgWnd *);
 void clMnCardT0Interface_DrawOwner(void *); void FlowSceneHost_UpdateScenes(void *);
 unsigned char FlowSceneHost_HasEjectTask(void *);

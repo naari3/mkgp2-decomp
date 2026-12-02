@@ -197,7 +197,7 @@ extern void CardReward_Pick(int a, int b);
 extern int CardReward_GetItem(void);
 extern void PreviewModel_InitLists(void);
 extern void PreviewModel_FreeLists(void);
-extern ScaleVec *fn_8013BE98(int item);
+extern ScaleVec *Item_GetDisplayXform(int item);
 extern void *ItemRes_LookupByKey_Thunk(int item);
 extern void __ct__9clCSModelFPvUc(void *p, void *res, int a);
 extern void clCSModel_SetScreenScale(DbgModel *p, float a, float b);
@@ -809,7 +809,7 @@ public:
             ScaleVec *v;
             void *m;
             PreviewModel_InitLists();
-            v = fn_8013BE98(p->item);
+            v = Item_GetDisplayXform(p->item);
             m = new MenuItemModel(ItemRes_LookupByKey_Thunk(p->item), 1);
             p->model = (DbgModel *)m;
             clCSModel_SetScreenScale(p->model, 0.0f, 1.0f);

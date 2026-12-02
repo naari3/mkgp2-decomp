@@ -45,7 +45,7 @@ void clResultInterface::Draw() {
     if (!this->done) {
         FlashFx_Draw(g_flashFx);
         if (this->child && !((SceneBase *)this->child)->done) ((SceneBase *)this->child)->Draw();
-        fn_8020AC34(ItemDisplay_GetOrCreate());
+        ItemDisplay_Draw(ItemDisplay_GetOrCreate());
         ItemMsgWnd *msg=lbl_806D1A88 ? lbl_806D1A88 : (lbl_806D1A88=new ItemMsgWnd);
         fn_802321F8(msg);
         clMnCardT0Interface_DrawOwner(&static_cast<ResultListOwner &>(*this));

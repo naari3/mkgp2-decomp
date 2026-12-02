@@ -414,7 +414,7 @@ void TexMgr_Apply(TextSprite *t);
 void TexMgr_SetPos(void *t, float x, float y);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Start(ItemDisplay *d, int id);
-void fn_8020AAD4(ItemDisplay *d);
+void ItemDisplay_Hide(ItemDisplay *d);
 void fn_802170F0(TextRow *row, int alpha);
 void fn_8021713C(TextRow *row);
 void fn_80217298(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);

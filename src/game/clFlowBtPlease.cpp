@@ -47,7 +47,7 @@ void SetupBgSprites(unsigned char);
 short Course_GetPreviewAnimId(int, int, int);
 short Cup_GetPanelSpriteId(int);
 int Sprite_SetAnimParam(RankingSprite *, short key, const short value);
-const char *fn_8013C100(int, int, int);
+const char *Course_GetName(int, int, int);
 void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();
 unsigned char FaceEffect_IsSlotActive(int);
@@ -668,7 +668,7 @@ clFlowBtPlease::clFlowBtPlease() {
     trackOwner = entry;
     SetTrack(&trackOwner->tracks[0], lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FD4);
     RankingAdd(&list, entry);
-    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(fn_8013C100(g_cupId, g_longRoundFlag, -1));
+    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(Course_GetName(g_cupId, g_longRoundFlag, -1));
     text->layer = 5;
     RankingAdd(&list, text);
     entry = new nsMenuUtil::clFilterNode(10, 60, 40, 10, 1);

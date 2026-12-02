@@ -254,8 +254,8 @@ void CoinCounter_Show(CreditView *v);
 void fn_802321F8(Fader *f);
 void clTimerDisp_SetTime(Fader *f, float b);
 void *ItemDisplay_GetOrCreate(void);
-void fn_8020AAD4(void *d);
-void fn_8020AC34(void *d);
+void ItemDisplay_Hide(void *d);
+void ItemDisplay_Draw(void *d);
 void ItemDisplay_Update(void *d);
 void ItemDisplay_Start(void *d, int id);
 
@@ -3424,7 +3424,7 @@ extern "C" void CardEntry_Finish(CardEntry *self) {
     if (self->withItems == 0) {
         FlowGuide_Close();
     } else {
-        fn_8020AAD4(ItemDisplay_GetOrCreate());
+        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
     }
     for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
         FadeObj *n = *it;
@@ -3519,7 +3519,7 @@ CardEntry::~CardEntry() {
         FlowGuide_Close();
         FlowTimer_Set(lbl_806D9AB0);
     } else {
-        fn_8020AAD4(ItemDisplay_GetOrCreate());
+        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
         clTimerDisp_SetTime(GetFader(), lbl_806D9AB0);
     }
     SetInput(0);
@@ -3544,7 +3544,7 @@ extern "C" void CardEntry_Draw(CardEntry *self) {
         }
         if (self->withItems == 1) {
             fn_802321F8(GetFader());
-            fn_8020AC34(ItemDisplay_GetOrCreate());
+            ItemDisplay_Draw(ItemDisplay_GetOrCreate());
         }
     }
 }

@@ -127,7 +127,7 @@ void ChoicePanel_Update(CoinPopupDetail *p, int dir, int b);
 void **PtrVec_At(void *list, int index);
 void TweenI_Set(FlowFaderI *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
-void fn_8020AAD4(ItemDisplay *d);
+void ItemDisplay_Hide(ItemDisplay *d);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);
@@ -509,7 +509,7 @@ void clRsContinueTaskBT::Update() {
         ChoicePanel_Close(detail);
         SpritePairOwner_FadeOut(prompt.p);
         fn_802321D4(ItemMsg_Get());
-        fn_8020AAD4(ItemDisplay_GetOrCreate());
+        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
         state = 10;
         break;
     case -1:
