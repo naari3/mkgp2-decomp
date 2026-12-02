@@ -162,6 +162,13 @@ strings). Tried without result, so start elsewhere or with a new idea:
   OnKartHit's owner bus reload (OnHit_Test / plain chains / drv2 all CSE the
   load, -0xC); PerFrameStep mode snapshots (a two-field struct with a ctor
   goes to registers, -8).
+- clEnemyThink.cpp (lane 2, 2026-12-02): KartController_Update's two OR
+  row copies: plain `baseRow` / `baseRow + 0` / `&baseRow[0]` schedule
+  `mr r5,r6` after `mr r8,r29` (6 words); `mat.m[0]` / `&mat` give
+  `addi r8,r1,560` (2 words); a `mul(b)` member that takes `m[0]` itself is
+  72-132 words off. The weak ~clEnemyItemInterface text_order entry: moving
+  the destructor above the constructor in the source sends the destructor
+  to the end of .text, not the weak function after the constructor.
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
