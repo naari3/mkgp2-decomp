@@ -130,6 +130,22 @@ strings). Tried without result, so start elsewhere or with a new idea:
   `extrwi r0; mr r29,r0` copy, and the prototype is shared.
 - clMiyoshiCardCreate goto, clMnPopup fn_80203E30: ternary, if/else, switch
   and result-variable forms all let the peephole merge the two exits.
+- (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
+  coefficient reads and subtract_vector/set_scaled; the real cause was
+  `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
+  in a shared inline helper first, it forces fakematches around it. Still
+  needed there (tried): the apply_push snapshot (plain copy, set_vector,
+  struct assignment all fold it, 0x30 shorter), SetScaledWallVector (`*=`
+  form), rayStart (`&candidate.position`: link error), the
+  HasCollisionFlag switch (if / `!= 0` / mask forms: 0x18 shorter).
+  NamCamFlow: the label Y-before-X volatile (direct, pointer, inline helper
+  forms: same 10 words off), the timer reload (`--self->timer` as argument
+  or in a local: 4 bytes short). clFlowCard press casts: `unsigned char`
+  press with an `unsigned char` parameter fixes fn_801C0568 but every
+  other caller loses its `mr r29,r0` copy; NameEntry::Draw `name.c[i + 1]`
+  differs. clFlowBtPlease plate byte: plain `slot[4] & 15` breaks
+  ranking_display (50 words) - probably wants a bitfield struct for the
+  PCB slot.
 
 Restarted 2026-12-02 (n3 lane 1; lane 2 takes the TUs it restored, see the
 board). Removed: extlib.cpp text/extab order (3bb8e232e), CourseTables.c
