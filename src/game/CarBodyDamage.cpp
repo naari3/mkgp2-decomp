@@ -564,7 +564,7 @@ static inline void ArmAxisNormalize(C7Vec* v) {
 /* fakematch (register allocation): the copy of `src` and the cross product share one inline, the
  * copied components are locals declared z,y,x after the results, and the vectors arrive as PlainVec
  * pointers (a pointer of another type keeps tx/ty/tz from being forwarded into the stores).
- * natural: C7Vec axis = up; Cross(&axis, &v);  (a = b x a, as fn_8019E9C0 in carobject.cpp)
+ * natural: C7Vec axis = up; Cross(&axis, &v);  (a = b x a, as Car_Vec3CrossInPlace in carobject.cpp)
  * See docs/regalloc_patterns.md section 105. */
 struct PlainVec { float x,y,z; };
 static inline void ArmCrossCopy(PlainVec* out, const PlainVec* o, const PlainVec* src) {

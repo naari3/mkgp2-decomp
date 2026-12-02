@@ -6,8 +6,8 @@ typedef struct { float k; float v; } CurveKeyKV;
 
 extern "C" {
 extern void MemoryManager_TimedFree(void *p);
-int fn_8019F1C4(CurveKeyKV *keys, int n, float t, float *out);
-int fn_8019F3C0(CurveKey *keys, int n, float t, float *out);
+int Curve_EvalCatmullRomInverse(CurveKeyKV *keys, int n, float t, float *out);
+int Curve_EvalCatmullRom(CurveKey *keys, int n, float t, float *out);
 }
 
 #include "game/kartmove/carobject_init_private.h"
@@ -168,7 +168,7 @@ struct SpeedCurve {
 
 extern "C" {
 
-float fn_8019E9C0(Vec3 *a, const Vec3 *b) {
+float Car_Vec3CrossInPlace(Vec3 *a, const Vec3 *b) {
     float x = b->y * a->z - b->z * a->y;
     float y = b->z * a->x - b->x * a->z;
     float z = b->x * a->y - b->y * a->x;
@@ -193,7 +193,7 @@ static inline float Car_sqrtf(float x) {
     return x;
 }
 
-float fn_8019EA08(const Vec3 *v) {
+float Car_Vec3Length(const Vec3 *v) {
     volatile float y;
     float len = v->x * v->x + v->y * v->y + v->z * v->z;
     if (len > 0.0f) {
@@ -207,7 +207,7 @@ float fn_8019EA08(const Vec3 *v) {
     return len;
 }
 
-float fn_8019EA8C(Vec3 *v) {
+float Car_Vec3Normalize(Vec3 *v) {
     float len = v->x * v->x + v->y * v->y + v->z * v->z;
     if (len > 0.0f) {
         volatile float y;
@@ -237,7 +237,7 @@ extern "C" {
 float SpeedCurve_LookupFromProgress(SpeedCurve *s, float t);
 float SpeedCurve_LookupFromSpeed(SpeedCurve *s, float t);
 
-void fn_8019EB9C(const Matrix44 *a, Vec3 *out, const Vec3 *v) {
+void Car_Mtx44TransformPoint(const Matrix44 *a, Vec3 *out, const Vec3 *v) {
     float vx = v->x;
     float vy = v->y;
     float vz = v->z;
@@ -279,7 +279,7 @@ static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
     }
 }
 
-void fn_8019EC18(Matrix44 *a, float angle) {
+void Car_Mtx44PreRotateY(Matrix44 *a, float angle) {
     Mtx44S rot;
     Mtx44S *dst = (Mtx44S *)a;
     float c;
@@ -338,14 +338,14 @@ void SpeedCurve_UpdateSpeedCap(SpeedCurve *s, float v) {
 
 float SpeedCurve_LookupFromProgress(SpeedCurve *s, float t) {
     float out;
-    fn_8019F1C4((CurveKeyKV *)s->tbl[s->idx].keys, s->tbl[s->idx].n, t, &out);
+    Curve_EvalCatmullRomInverse((CurveKeyKV *)s->tbl[s->idx].keys, s->tbl[s->idx].n, t, &out);
     return out;
 }
 
 
 float SpeedCurve_LookupFromSpeed(SpeedCurve *s, float t) {
     float out;
-    fn_8019F3C0(s->tbl[s->idx].keys, s->tbl[s->idx].n, t, &out);
+    Curve_EvalCatmullRom(s->tbl[s->idx].keys, s->tbl[s->idx].n, t, &out);
     if (s->clamp == 1 && out >= 55.555557f) out = 55.555557f;
     return out;
 }
@@ -367,7 +367,7 @@ static inline float CurveMidKV(const CurveKeyKV *p, float u) {
     return p[0].v * (-0.5f * u3 + u2 + -0.5f * u) + p[1].v * (1.5f * u3 + -2.5f * u2 + 1.0f) + p[2].v * (-1.5f * u3 + 2.0f * u2 + 0.5f * u) + p[3].v * (0.5f * u3 + -0.5f * u2);
 }
 
-int fn_8019F1C4(CurveKeyKV *p, int n, float t, float *out) {
+int Curve_EvalCatmullRomInverse(CurveKeyKV *p, int n, float t, float *out) {
     int i;
     if (n < 4) return 0;
     if (t <= 0.0f) {
@@ -412,7 +412,7 @@ static inline float CurveMid(const CurveKey *p, float u) {
     return p[0].v * (-0.5f * u3 + u2 + -0.5f * u) + p[1].v * (1.5f * u3 + -2.5f * u2 + 1.0f) + p[2].v * (-1.5f * u3 + 2.0f * u2 + 0.5f * u) + p[3].v * (0.5f * u3 + -0.5f * u2);
 }
 
-int fn_8019F3C0(CurveKey *p, int n, float t, float *out) {
+int Curve_EvalCatmullRom(CurveKey *p, int n, float t, float *out) {
     int i;
     if (n < 4) return 0;
     if (t <= 0.0f) {
