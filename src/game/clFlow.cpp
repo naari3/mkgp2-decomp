@@ -447,7 +447,7 @@ extern const float lbl_806D9954_p17, lbl_806D9958_p17, lbl_806D995C_p17, lbl_806
 void fn_8002CFB8_p17(int,int,int,int);
 void fn_801DAE54_p17(); void fn_80121210_p17(); void clRom_PurgeAll_p17();
 void ProcessSystemTick_p17(int); void PcbSlot_ResetScratchAreas_p17(); void CommBroadcast_ClearTable_p17(); void SyncSlot_Reset_p17();
-void PreloadResource_p17(int); void SetScreenBrightness_p17(float);
+void PreloadResource_p17(int); int SetScreenBrightness(float);
 short *fn_801A0310_p17(Sprite *, short);
 void *StrPcb_GetInstance_p17(); void StrPcb_ForceRun_Neutral_p17(void *); void StrPcb_ResetCommands_Neutral_p17(void *, int);
 int CountPeersWithRole_p17(int); void SetLocalPcbRole_p17(int); void SetTimerModeEnabled_p17(int);
@@ -495,7 +495,7 @@ lbl_806D17F8_p17=0; lbl_806D17FC_p17=0; lbl_806D1800_p17=0; lbl_806D1804_p17=0;
 lbl_806D1808_p17=0; lbl_806D180C_p17=0; lbl_806D1810_p17=0;
 lbl_806D1818_p17=0; lbl_806D1819_p17=0; lbl_806D1820_p17=0;
 lbl_806D184F_p17=0; lbl_806D1850_p17=0; lbl_806D1854_p17=lbl_806D9890_p17; lbl_806D1858_p17=0;
-SetScreenBrightness_p17(lbl_806D98B8_p17);
+SetScreenBrightness(lbl_806D98B8_p17);
 lbl_80679280_p17[0]=new Sprite(0xA2,1,0);
 lbl_80679280_p17[1]=new Sprite(0xA1,1,0);
 lbl_80679280_p17[2]=new Sprite(0xA0,1,0);
@@ -843,12 +843,12 @@ void Reset_p15();
 extern "C"{
 void SpriteHandle_SetActiveFlag_p15(int, int);
 void fn_8011F804_p15(int, float, float);
-void fn_801A0004_p15(Sprite *);
-unsigned char Sprite_AdvanceAnim_p15(Sprite *, float);
+void fn_801A0004(struct Sprite *);
+unsigned char Sprite_AdvanceAnim(struct Sprite *, float);
 void SpriteHandle_SetCornerAlpha_p15(int, int);
 void SpriteHandle_RecomputeCull_p15(int);
 void SpriteHandle_Destroy_p15(int);
-void fn_8019FF6C_p15(Sprite *, int);
+void fn_8019FF6C(struct Sprite *, int);
 void fn_80121E10_p15(ResCtrl_p15 *);
 int SpriteHandle_CreateDefault_p15(ResCtrl_p15 *, int);
 extern const float lbl_806DB9D8_p15, lbl_806DB9DC_p15, lbl_806DB9E0_p15, lbl_806DB9E4_p15;
@@ -900,9 +900,9 @@ extern "C"{
 void CGameCoin_ProcessInput_p15(InputState *);
 void fn_801A1280_p15(); void fn_8020F290_p15(); void *fn_801DAEC0_p15(); void fn_801DABFC_p15(void *);
 void GXDrawDone_p15(); void fn_80121210_p15(); void clRom_PurgeAll_p15();
-void Sprite_SetupAnim_p15(Sprite *, int, int, int);
+void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void Sprite_SetAnimParam_p15(Sprite *, int, short);
-void fn_801A0550_p15(Sprite *); void Sprite_Destroy_p15(Sprite *, int);
+void fn_801A0550(struct Sprite *); void Sprite_Destroy(struct Sprite *, int);
 int fn_801B7EF8_p15();
 int CreditMgr_GetCoinsPerCredit_p15(int);
 extern int lbl_806CFD60_p15, lbl_806D1804_p15, lbl_806D1808_p15, lbl_806D1810_p15, lbl_806D1814_p15, lbl_806D1824_p15;
@@ -995,57 +995,57 @@ case 0: case 1: default: break;
 }
 }
 if (lbl_806CFD60_p15 != -1) {
-if (lbl_806D17F8_p15) Sprite_AdvanceAnim_p15(lbl_806D17F8_p15, lbl_806D9924_p15);
+if (lbl_806D17F8_p15) Sprite_AdvanceAnim(lbl_806D17F8_p15, lbl_806D9924_p15);
 if (lbl_806D17FC_p15) {
 if (lbl_806CFD60_p15 == 0) {
-if (!Sprite_AdvanceAnim_p15(lbl_806D17FC_p15, lbl_806D9924_p15)) {
-Sprite_SetupAnim_p15(lbl_806D17FC_p15, 0x4C, 1, 0);
-fn_8019FF6C_p15(lbl_806D17FC_p15, 1);
+if (!Sprite_AdvanceAnim(lbl_806D17FC_p15, lbl_806D9924_p15)) {
+Sprite_SetupAnim(lbl_806D17FC_p15, 0x4C, 1, 0);
+fn_8019FF6C(lbl_806D17FC_p15, 1);
 ++lbl_806CFD60_p15;
 }
-} else if (lbl_806CFD60_p15 == 1) Sprite_AdvanceAnim_p15(lbl_806D17FC_p15, lbl_806D9924_p15);
+} else if (lbl_806CFD60_p15 == 1) Sprite_AdvanceAnim(lbl_806D17FC_p15, lbl_806D9924_p15);
 }
 }
 if (lbl_806D1800_p15) {
-unsigned char active_p15 = Sprite_AdvanceAnim_p15(lbl_806D1800_p15, lbl_806D9924_p15);
+unsigned char active_p15 = Sprite_AdvanceAnim(lbl_806D1800_p15, lbl_806D9924_p15);
 if (lbl_806D1808_p15 == 0 && !active_p15) {
-Sprite_SetupAnim_p15(lbl_806D1800_p15, 0x1DD, 0, 0);
+Sprite_SetupAnim(lbl_806D1800_p15, 0x1DD, 0, 0);
 Sprite_SetAnimParam_p15(lbl_806D1800_p15, 0x1AD4, (short)lbl_806D1804_p15);
-fn_801A0550_p15(lbl_806D1800_p15);
+fn_801A0550(lbl_806D1800_p15);
 Sprite *sprite_p15 = lbl_806D1800_p15;
 sprite_p15->x = lbl_806D98F8_p15;
 sprite_p15->y = lbl_806D98FC_p15;
-fn_8019FF6C_p15(lbl_806D1800_p15, 1);
+fn_8019FF6C(lbl_806D1800_p15, 1);
 ++lbl_806D1808_p15;
 }
 if (lbl_806D1808_p15 == 2 && !active_p15) {
-Sprite_Destroy_p15(lbl_806D1800_p15, 1);
+Sprite_Destroy(lbl_806D1800_p15, 1);
 lbl_806D1800_p15 = 0;
 lbl_806D1808_p15 = 0;
 }
 }
 if (lbl_806D180C_p15) {
-unsigned char active_p15 = Sprite_AdvanceAnim_p15(lbl_806D180C_p15, lbl_806D9924_p15);
+unsigned char active_p15 = Sprite_AdvanceAnim(lbl_806D180C_p15, lbl_806D9924_p15);
 if (lbl_806D1818_p15 == 0 && !active_p15) {
 if (lbl_806D1814_p15 == 13) {
-Sprite_SetupAnim_p15(lbl_806D180C_p15, 0x167, 1, 0);
+Sprite_SetupAnim(lbl_806D180C_p15, 0x167, 1, 0);
 Sprite_SetAnimParam_p15(lbl_806D180C_p15, 0x1D3E, lbl_806D181A_p15);
 }
 if (lbl_806D1814_p15 == 21) {
-if (lbl_806D1819_p15) Sprite_SetupAnim_p15(lbl_806D180C_p15, 0x18E, 1, 0);
-else Sprite_SetupAnim_p15(lbl_806D180C_p15, 0x184, 1, 0);
+if (lbl_806D1819_p15) Sprite_SetupAnim(lbl_806D180C_p15, 0x18E, 1, 0);
+else Sprite_SetupAnim(lbl_806D180C_p15, 0x184, 1, 0);
 }
-fn_8019FF6C_p15(lbl_806D180C_p15, 1);
+fn_8019FF6C(lbl_806D180C_p15, 1);
 ++lbl_806D1818_p15;
 }
 if (lbl_806D1818_p15 == 2) {
 ++lbl_806D1810_p15;
 if (lbl_806D1814_p15 == 13 && !active_p15) {
-Sprite_SetupAnim_p15(lbl_806D180C_p15, 0x150, 1, 0);
+Sprite_SetupAnim(lbl_806D180C_p15, 0x150, 1, 0);
 Sprite *sprite_p15 = lbl_806D180C_p15;
 sprite_p15->x = lbl_806D98E8_p15;
 sprite_p15->y = lbl_806D9928_p15;
-fn_8019FF6C_p15(lbl_806D180C_p15, 1);
+fn_8019FF6C(lbl_806D180C_p15, 1);
 }
 if (lbl_806D1814_p15 == 21) {
 int frame_p15 = lbl_806D1810_p15;
@@ -1063,7 +1063,7 @@ if (lbl_806D1810_p15 >= 10) ++lbl_806D1818_p15;
 }
 }
 if (lbl_806D1818_p15 == 4 && !active_p15) {
-Sprite_Destroy_p15(lbl_806D180C_p15, 1);
+Sprite_Destroy(lbl_806D180C_p15, 1);
 lbl_806D180C_p15 = 0;
 lbl_806D1810_p15 = 0;
 lbl_806D1818_p15 = 0;
@@ -1109,8 +1109,8 @@ lbl_806D184C_p15 = 0;
 }
 }
 if (lbl_806D1848_p15 > lbl_806D9890_p15) {
-if (lbl_806D1840_p15) Sprite_AdvanceAnim_p15(lbl_806D1840_p15, lbl_806D9924_p15);
-if (lbl_806D1844_p15) Sprite_AdvanceAnim_p15(lbl_806D1844_p15, lbl_806D9924_p15);
+if (lbl_806D1840_p15) Sprite_AdvanceAnim(lbl_806D1840_p15, lbl_806D9924_p15);
+if (lbl_806D1844_p15) Sprite_AdvanceAnim(lbl_806D1844_p15, lbl_806D9924_p15);
 }
 if (lbl_806D184F_p15) {
 if (lbl_806D1858_p15 < 5) ++lbl_806D1858_p15;
@@ -1335,12 +1335,12 @@ void Reset_p14();
 extern "C"{
 void SpriteHandle_SetActiveFlag_p14(int, int);
 void fn_8011F804_p14(int, float, float);
-void fn_801A0004_p14(Sprite *);
-unsigned char Sprite_AdvanceAnim_p14(Sprite *, float);
+void fn_801A0004(struct Sprite *);
+unsigned char Sprite_AdvanceAnim(struct Sprite *, float);
 void SpriteHandle_SetCornerAlpha_p14(int, int);
 void SpriteHandle_RecomputeCull_p14(int);
 void SpriteHandle_Destroy_p14(int);
-void fn_8019FF6C_p14(Sprite *, int);
+void fn_8019FF6C(struct Sprite *, int);
 void fn_80121E10_p14(ResCtrl_p14 *);
 int SpriteHandle_CreateDefault_p14(ResCtrl_p14 *, int);
 extern const float lbl_806DB9D8_p14, lbl_806DB9DC_p14, lbl_806DB9E0_p14, lbl_806DB9E4_p14;
@@ -1373,10 +1373,10 @@ void fn_8011FA98_p14();
 extern "C"const float lbl_806D9890_p14;
 void clFlow::Draw() {
 MenuOwnerView_p14 *self_p14 = (MenuOwnerView_p14 *)this;
-if (lbl_806D17F8_p14) fn_801A0004_p14(lbl_806D17F8_p14);
-if (lbl_806D17FC_p14) fn_801A0004_p14(lbl_806D17FC_p14);
-if (lbl_806D1800_p14) fn_801A0004_p14(lbl_806D1800_p14);
-if (lbl_806D180C_p14) fn_801A0004_p14(lbl_806D180C_p14);
+if (lbl_806D17F8_p14) fn_801A0004(lbl_806D17F8_p14);
+if (lbl_806D17FC_p14) fn_801A0004(lbl_806D17FC_p14);
+if (lbl_806D1800_p14) fn_801A0004(lbl_806D1800_p14);
+if (lbl_806D180C_p14) fn_801A0004(lbl_806D180C_p14);
 if (self_p14->child_p14) self_p14->child_p14->Draw_p14();
 if (lbl_806D184F_p14 || lbl_806D1850_p14) {
 fn_801A1174_p14(2, 6, 0, 0, 0);
@@ -1391,12 +1391,12 @@ fn_801A1174_p14(0x1B13, 6, 0, 0, 0);
 fn_801A1128_p14(320.0f, 366.0f + lbl_806D1854_p14);
 fn_801A0DF0_p14();
 }
-if (lbl_806D181D_p14 != -1 && lbl_8067928C[lbl_806D181D_p14]) fn_801A0004_p14(lbl_8067928C[lbl_806D181D_p14]);
-if (lbl_806D181C_p14 != -1 && lbl_80679280[lbl_806D181C_p14]) fn_801A0004_p14(lbl_80679280[lbl_806D181C_p14]);
-if (lbl_806D1820_p14) fn_801A0004_p14(lbl_806D1820_p14);
+if (lbl_806D181D_p14 != -1 && lbl_8067928C[lbl_806D181D_p14]) fn_801A0004(lbl_8067928C[lbl_806D181D_p14]);
+if (lbl_806D181C_p14 != -1 && lbl_80679280[lbl_806D181C_p14]) fn_801A0004(lbl_80679280[lbl_806D181C_p14]);
+if (lbl_806D1820_p14) fn_801A0004(lbl_806D1820_p14);
 if (lbl_806D1848_p14 > lbl_806D9890_p14) {
-if (lbl_806D1840_p14) { lbl_806D1840_p14->alpha = lbl_806D1848_p14; fn_801A0004_p14(lbl_806D1840_p14); }
-if (lbl_806D1844_p14) { lbl_806D1844_p14->alpha = lbl_806D1848_p14; fn_801A0004_p14(lbl_806D1844_p14); }
+if (lbl_806D1840_p14) { lbl_806D1840_p14->alpha = lbl_806D1848_p14; fn_801A0004(lbl_806D1840_p14); }
+if (lbl_806D1844_p14) { lbl_806D1844_p14->alpha = lbl_806D1848_p14; fn_801A0004(lbl_806D1844_p14); }
 if (lbl_806D184D_p14 == 0) fn_801A1174_p14(0x1875, 5, 0, 0, 0);
 else fn_801A1174_p14(0x1875, 5, 0, 0, 0);
 fn_801A1128_p14(244.0f, 450.0f);
@@ -1426,7 +1426,7 @@ extern int g_gameMode;
 extern int lbl_806CFD60;
 extern Sprite *lbl_806D17F8;
 extern Sprite *lbl_806D17FC;
-void Sprite_Destroy_p13(void *sprite, int arg);
+void Sprite_Destroy(struct Sprite *, int);
 }
 extern "C"int SetupBgSprites(unsigned char enable) {
 if (lbl_806CFD60 >= 0 && enable == 1) {
@@ -1451,8 +1451,8 @@ break;
 }
 lbl_806D17FC = new Sprite(0x4B, 1, 0);
 } else {
-Sprite_Destroy_p13(lbl_806D17F8, 1);
-Sprite_Destroy_p13(lbl_806D17FC, 1);
+Sprite_Destroy(lbl_806D17F8, 1);
+Sprite_Destroy(lbl_806D17FC, 1);
 lbl_806CFD60 = -1;
 lbl_806D17F8 = 0;
 lbl_806D17FC = 0;
@@ -1472,7 +1472,7 @@ C_REGION_BEGIN
 extern struct Sprite *lbl_806D17F8;
 extern struct Sprite *lbl_806D17FC;
 extern int g_gameMode;
-extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
+void Sprite_SetupAnim(struct Sprite *, int, int, int);
 int fn_801B89C8(unsigned char flag) {
 void *sprite = lbl_806D17FC;
 if (sprite == 0) {
@@ -1514,8 +1514,8 @@ extern unsigned char lbl_806D17F3;
 extern const float lbl_806D98F8;
 extern const float lbl_806D98FC;
 void Sprite_SetAnimParam_p11(void *sprite, int id, short value);
-void fn_801A0550(void *sprite);
-void Sprite_Destroy_p11(void *sprite, int arg);
+void fn_801A0550(struct Sprite *);
+void Sprite_Destroy(struct Sprite *, int);
 }
 static inline void SpriteObj_SetPos(Sprite *sprite, float x, float y) {
 sprite->x = x;
@@ -1525,7 +1525,7 @@ extern "C"int fn_801B8918(int value) {
 if (!lbl_806D17F3) {
 return 0;
 }
-Sprite_Destroy_p11(lbl_806D1800, 1);
+Sprite_Destroy(lbl_806D1800, 1);
 lbl_806D1804 = value;
 lbl_806D1800 = new Sprite(0xC8, 0, 0);
 Sprite_SetAnimParam_p11(lbl_806D1800, 0x1AD4, value);
@@ -1548,11 +1548,11 @@ extern struct Sprite *lbl_806D1800;
 extern int lbl_806D1804;
 extern int lbl_806D1808;
 extern unsigned char lbl_806D17F3;
-extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
+void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p10(void *sprite, int id, int value);
-extern void fn_801A0550(void *sprite);
-extern void fn_8019FF6C_p10(void *sprite, int arg);
-extern void Sprite_Destroy_p10(void *sprite, int arg);
+void fn_801A0550(struct Sprite *);
+void fn_8019FF6C(struct Sprite *, int);
+void Sprite_Destroy(struct Sprite *, int);
 extern void *Alloc(int size);
 extern const float lbl_806D98F8;
 extern const float lbl_806D98FC;
@@ -1574,7 +1574,7 @@ Sprite_SetupAnim(sprite, 0x1DD, 0, 0);
 Sprite_SetAnimParam_p10(lbl_806D1800, 0x1AD4, (short)value);
 fn_801A0550(lbl_806D1800);
 SpriteObj_SetPos_p10(lbl_806D1800, lbl_806D98F8, lbl_806D98FC);
-fn_8019FF6C_p10(lbl_806D1800, 1);
+fn_8019FF6C(lbl_806D1800, 1);
 return 1;
 }
 #pragma cplusplus reset
@@ -1590,11 +1590,11 @@ extern struct Sprite *lbl_806D1800;
 extern int lbl_806D1804;
 extern int lbl_806D1808;
 extern unsigned char lbl_806D17F3;
-extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
+void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p9(void *sprite, int id, int value);
-extern void fn_801A0550(void *sprite);
-extern void fn_8019FF6C_p9(void *sprite, int arg);
-extern void Sprite_Destroy_p9(void *sprite, int arg);
+void fn_801A0550(struct Sprite *);
+void fn_8019FF6C(struct Sprite *, int);
+void Sprite_Destroy(struct Sprite *, int);
 extern void *Alloc(int size);
 extern const float lbl_806D98F8;
 extern const float lbl_806D98FC;
@@ -1615,7 +1615,7 @@ Sprite_SetupAnim(sprite, 0xC7, 0, 0);
 Sprite_SetAnimParam_p9(lbl_806D1800, 0x1AD4, (short)lbl_806D1804);
 fn_801A0550(lbl_806D1800);
 SpriteObj_SetPos_p9(lbl_806D1800, lbl_806D98F8, lbl_806D98FC);
-fn_8019FF6C_p9(lbl_806D1800, 0);
+fn_8019FF6C(lbl_806D1800, 0);
 lbl_806D1808 = 2;
 return 1;
 }
@@ -1654,7 +1654,7 @@ extern unsigned char lbl_806D1818_p7;
 extern unsigned char lbl_806D1819;
 extern short lbl_806D181A;
 void Sprite_SetAnimParam_p7(Sprite *sprite, short id, short value);
-void fn_8019FF6C(Sprite *sprite, int on);
+void fn_8019FF6C(struct Sprite *, int);
 int fn_801B85DC(int kind, unsigned char alt, short param);
 }
 int fn_801B85DC(int kind, unsigned char alt, short param)
@@ -1709,9 +1709,9 @@ extern struct Sprite *lbl_806D180C;
 extern int lbl_806D1810;
 extern int lbl_806D1814;
 extern signed char lbl_806D1818;
-extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
+void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p6(void *sprite, int id, int value);
-extern void fn_801A0550(void *sprite);
+void fn_801A0550(struct Sprite *);
 int fn_801B8540(int value) {
 void *sprite = lbl_806D180C;
 if (sprite == 0) {
@@ -1741,10 +1741,10 @@ return 1;
 extern struct Sprite *lbl_806D180C_p5;
 extern signed char lbl_806D1818_p5;
 extern unsigned char lbl_806D1819_p5;
-extern void Sprite_SetupAnim_p5(void *sprite_p5, int anim_p5, int loop_p5, int arg_p5);
+void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p5(void *sprite_p5, int id_p5, int value_p5);
-extern void fn_801A0550_p5(void *sprite_p5);
-extern void fn_8019FF6C_p5(void *sprite_p5, int arg_p5);
+void fn_801A0550(struct Sprite *);
+void fn_8019FF6C(struct Sprite *, int);
 int fn_801B84B4(int value_p5) {
 void *sprite_p5 = lbl_806D180C_p5;
 if (sprite_p5 == 0) {
@@ -1753,10 +1753,10 @@ return 0;
 if (lbl_806D1818_p5 != 1) {
 return 0;
 }
-Sprite_SetupAnim_p5(sprite_p5, 0x167, 0, 0);
+Sprite_SetupAnim(sprite_p5, 0x167, 0, 0);
 Sprite_SetAnimParam_p5(lbl_806D180C_p5, 0x1D3E, value_p5);
-fn_801A0550_p5(lbl_806D180C_p5);
-fn_8019FF6C_p5(lbl_806D180C_p5, 1);
+fn_801A0550(lbl_806D180C_p5);
+fn_8019FF6C(lbl_806D180C_p5, 1);
 return 1;
 }
 #pragma cplusplus reset
@@ -1771,10 +1771,10 @@ return 1;
 extern struct Sprite *lbl_806D180C_p4;
 extern signed char lbl_806D1818_p4;
 extern unsigned char lbl_806D1819_p4;
-extern void Sprite_SetupAnim_p4(void *sprite_p4, int anim_p4, int loop_p4, int arg_p4);
+void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p4(void *sprite_p4, int id_p4, int value_p4);
-extern void fn_801A0550_p4(void *sprite_p4);
-extern void fn_8019FF6C_p4(void *sprite_p4, int arg_p4);
+void fn_801A0550(struct Sprite *);
+void fn_8019FF6C(struct Sprite *, int);
 int fn_801B8434(void) {
 void *sprite_p4 = lbl_806D180C_p4;
 if (sprite_p4 == 0) {
@@ -1784,9 +1784,9 @@ if (lbl_806D1818_p4 != 3) {
 return 0;
 }
 if (lbl_806D1819_p4) {
-Sprite_SetupAnim_p4(sprite_p4, 0x39, 1, 0);
+Sprite_SetupAnim(sprite_p4, 0x39, 1, 0);
 } else {
-Sprite_SetupAnim_p4(sprite_p4, 0x37, 1, 0);
+Sprite_SetupAnim(sprite_p4, 0x37, 1, 0);
 }
 lbl_806D1818_p4 = 4;
 return 1;
@@ -1803,21 +1803,21 @@ return 1;
 extern struct Sprite *lbl_806D180C_p3;
 extern signed char lbl_806D1818_p3;
 extern unsigned char lbl_806D1819_p3;
-extern void Sprite_SetupAnim_p3(void *sprite_p3, int anim_p3, int loop_p3, int arg_p3);
+void Sprite_SetupAnim(struct Sprite *, int, int, int);
 extern void Sprite_SetAnimParam_p3(void *sprite_p3, int id_p3, int value_p3);
-extern void fn_801A0550_p3(void *sprite_p3);
-extern void fn_8019FF6C_p3(void *sprite_p3, int arg_p3);
+void fn_801A0550(struct Sprite *);
+void fn_8019FF6C(struct Sprite *, int);
 int fn_801B8398(int value_p3) {
 void *sprite_p3 = lbl_806D180C_p3;
 if (sprite_p3 == 0) {
 return 0;
 }
 if (lbl_806D1818_p3 <= 1) {
-Sprite_SetupAnim_p3(sprite_p3, 0x1B, 0, 0);
+Sprite_SetupAnim(sprite_p3, 0x1B, 0, 0);
 Sprite_SetAnimParam_p3(lbl_806D180C_p3, 0x1D3E, value_p3);
-fn_801A0550_p3(lbl_806D180C_p3);
+fn_801A0550(lbl_806D180C_p3);
 } else {
-Sprite_SetupAnim_p3(sprite_p3, 0x13, 1, 0);
+Sprite_SetupAnim(sprite_p3, 0x13, 1, 0);
 }
 lbl_806D1818_p3 = 4;
 return 1;
@@ -1989,7 +1989,7 @@ int CreditMgr_GetCoinCount(int, int);
 int CreditMgr_GetCoinsPerCredit(int);
 short *fn_801A0310(Sprite *, int);
 void Sprite_SetAnimParam(Sprite *, int, int);
-void Sprite_Destroy(Sprite *, int);
+void Sprite_Destroy(struct Sprite *, int);
 }
 
 static inline void SetPosition(Sprite *sprite, float x, float y) {
