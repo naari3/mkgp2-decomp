@@ -525,8 +525,17 @@ Tried without result this round:
   `int tbl[4] = {20, 15, 10, 5};` gives the function at 0 lines, but its
   anonymous initializer (@260) lands after RankLog_UpdatePerFrame's table
   instead of at 0x80326ACC. The tables around it in RankLog_rodata.inc are
-  probably function-local in the original too (emitted in function order);
-  moving them all into their functions is the way to try this.
+  function-local in the original too: with all four moved into their
+  functions (an initializer, two `static const` tables, a `Vec`
+  initializer) the order and bytes match and the mark is gone (bdbdae2da).
+- RankLog get_title_name_global: a `TitleStr(title)` inline like
+  `NameStr` (it would explain the repeated range check) 80 lines and 2
+  instructions short; `tbl[title].en`, `(&RankLog_titleEntries[title])->en`
+  and the `(char *)tbl + off` form of the `type` read: 34 to 88.
+- EnemyFace DrawTireVertices: `s->vx[i], s->vy[i], s->vz[i]` (or a
+  `float (*)[4]` view, section 134) is 28 lines, only the vertex cursor and
+  the uv cursor swap r4/r5; uv as an index, a `[4][2]` view, a static local
+  table, a comma for header, z/y/x temporaries: 28 to 58.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
