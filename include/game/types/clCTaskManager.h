@@ -5,7 +5,7 @@
  * an MSL std::list of tasks sorted by id. Needs the MSL C++ headers
  * (docs/notes/msl_cpp.md). Add and KillAll are defined at the end, for the
  * unit that defines CLCTASKMANAGER_MEMBERS (clTimeupDisp.cpp; under -sym on
- * they are this header's .text); the anon_80216568* units still use the hand-written
+ * they are this header's .text); the CoinReward* / clCpop units still use the hand-written
  * TaskListBase/TaskListImpl view of the same object (game/FadeLogo.h). */
 
 #include <list>

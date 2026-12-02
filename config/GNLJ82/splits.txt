@@ -8368,7 +8368,7 @@ game/fn_801F9DA4.cpp:
 	extabindex  start:0x80029120 end:0x8002912C
 	.text       start:0x801F9DA4 end:0x801F9F04
 
-game/fn_801F9F04.cpp:
+game/clMnCardT0.cpp:
 	extab       start:0x80017790 end:0x80017914
 	extabindex  start:0x8002912C end:0x800291B0
 	.text       start:0x801F9F04 end:0x801FAB58
@@ -8376,7 +8376,7 @@ game/fn_801F9F04.cpp:
 	.data       start:0x804EBE18 end:0x804EBE90
 	.sdata      start:0x806D0108 end:0x806D0120
 
-game/fn_801FAB58.cpp:
+game/clMnCardT00.cpp:
 	extab       start:0x80017914 end:0x8001795C
 	extabindex  start:0x800291B0 end:0x80029204
 	.text       start:0x801FAB58 end:0x801FB720
@@ -8384,7 +8384,7 @@ game/fn_801FAB58.cpp:
 	.data       start:0x804EBE90 end:0x804EBF58
 	.sdata      start:0x806D0120 end:0x806D0140
 
-game/fn_801FB720.cpp:
+game/clMnCardT01.cpp:
 	extab       start:0x8001795C end:0x80017AEC
 	extabindex  start:0x80029204 end:0x80029270
 	.text       start:0x801FB720 end:0x801FC614
@@ -8821,7 +8821,7 @@ game/anon_802161C4.c:
 game/AddCoinsFromExtraStage.c:
 	.text       start:0x80216540 end:0x80216568
 
-game/anon_80216568.cpp:
+game/CoinReward.cpp:
 	extab       start:0x8001A524 end:0x8001A52C
 	extabindex  start:0x8002A08C end:0x8002A098
 	.text       start:0x80216568 end:0x80216908
@@ -8830,32 +8830,32 @@ game/anon_80216568.cpp:
 game/autodata/rodata_803C4B4C.c:
 	.rodata     start:0x803C4B4C end:0x803C4BA8
 
-game/anon_80216568_lookup.cpp:
+game/CoinReward_lookup.cpp:
 	extab       start:0x8001A52C end:0x8001A53C
 	extabindex  start:0x8002A098 end:0x8002A0B0
 	.text       start:0x80216908 end:0x802170F0
 	.ctors      start:0x802E893C end:0x802E8940
 	.data       start:0x804EDB40 end:0x804EDB90
 
-game/anon_80216568_row_nm.cpp:
+game/CoinReward_row_nm.cpp:
 	.text       start:0x802170F0 end:0x8021713C
 
-game/anon_80216568_row_layout.cpp:
+game/CoinReward_row_layout.cpp:
 	extab       start:0x8001A53C end:0x8001A544
 	extabindex  start:0x8002A0B0 end:0x8002A0BC
 	.text       start:0x8021713C end:0x80217298
 
-game/anon_80216568_row_add.cpp:
+game/CoinReward_row_add.cpp:
 	extab       start:0x8001A544 end:0x8001A55C
 	extabindex  start:0x8002A0BC end:0x8002A0C8
 	.text       start:0x80217298 end:0x80217390
 
-game/anon_80216568_row_draw.cpp:
+game/CoinReward_row_draw.cpp:
 	extab       start:0x8001A55C end:0x8001A564
 	extabindex  start:0x8002A0C8 end:0x8002A0D4
 	.text       start:0x80217390 end:0x80217404
 
-game/anon_80216568_misc.cpp:
+game/clCpop.cpp:
 	extab       start:0x8001A564 end:0x8001A8D4
 	extabindex  start:0x8002A0D4 end:0x8002A1A0
 	.text       start:0x80217404 end:0x80218B28
@@ -8863,7 +8863,7 @@ game/anon_80216568_misc.cpp:
 	.data       start:0x804EDB90 end:0x804EDC20
 	.sdata      start:0x806D0450 end:0x806D0478
 
-game/anon_80216568_fader.cpp:
+game/CoinReward_fader.cpp:
 	.text       start:0x80218B28 end:0x80218B5C
 
 game/fn_80218B5C.c:

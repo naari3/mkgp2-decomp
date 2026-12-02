@@ -154,7 +154,7 @@ struct clCpopFail1 : clCTaskInterface {
     void Draw();
 };
 
-#include "src/game/anon_80216568_misc_failfinish.inc"
+#include "src/game/clCpop_failfinish.inc"
 
 
 clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {
@@ -410,7 +410,7 @@ extern "C" TextRow *fn_802174A8(TextRow *row) {
     return row;
 }
 
-#include "src/game/anon_80216568_misc_successfinish.inc"
+#include "src/game/clCpop_successfinish.inc"
 
 TextRow::~TextRow() {
     for (TextSprite **it = sprites.begin(); it != sprites.end(); it++) {

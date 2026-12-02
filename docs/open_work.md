@@ -1366,7 +1366,15 @@ piece of the port's C++ ABI bridge) and from typed members.
   `clMnYesNoManager_*` + `YesNo_*`; popups `MsgPopup_*`. Address-named
   card/menu units were renamed after their RTTI class (see git log). When
   renaming a unit, configure.py's DATA_ALIGN4*_TUS lists name it without
-  the extension.
+  the extension, and `_inject_jvs_metrics_ctor_bridge` names
+  `CoinReward_fader` bare too. configure.py only emits units that the last
+  `dtk dol split` produced, so after a unit rename that touches one of
+  these hard-coded lists run `build/tools/dtk dol split
+  config/GNLJ82/config.yml build/GNLJ82` before configure, or its asserts
+  fail. Later names: PlayerData_* (cup rank, streak, items, card load),
+  CardErr_Check* (g_cardErrorCode / g_cardErrorAction), clCSModel_* /
+  PreviewModel_*, clEzMenu Tick*/Draw* state methods, *_Create/_Load/_Unload
+  for task classes.
 
 ### Who is on what (2026-12-01 15:12Z)
 
