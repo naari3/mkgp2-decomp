@@ -208,6 +208,10 @@ Tried without result this round:
   4 lines (`fadds f2` in place of `f0`); `+=` on the field, the limit after
   the store, a block-local pair: 14 or worse. The .sdata2 pool 0x806D5AB0.. is
   shared by about ten Item*.c units, so the real TU is larger.
+- Item_OrbitAnchorKart: the plain `anchor + 0x10C` loads, float locals for
+  scale and gain, a `float *gain`: 4 lines. Without the `off && off && off`
+  dummy: 3 lines (one instruction short); `>=` with nested if/else: 4;
+  `target = target;`: 6.
 - Every `tools/text_order.json` unit re-checked 2026-12-02 by removing its
   entry and comparing the object's order: all still differ.
 
