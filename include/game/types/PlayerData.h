@@ -8,7 +8,7 @@
  * and the receipt and backup paths copy the whole record. */
 typedef struct PlayerData PlayerData;
 struct PlayerData {
-    /* 0x000 */ char name[12];
+    /* 0x000 */ unsigned short name[6]; /* six UTF-16 units */
     /* 0x00C */ unsigned char byte00C;
     /* 0x00D */ unsigned char item;
     /* 0x00E */ unsigned short wins;
