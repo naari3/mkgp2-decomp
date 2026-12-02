@@ -1811,3 +1811,18 @@ status: note
 
 2026-12-02 00:07Z (n3) naari3 approved: a TU may contain a reconstructed function that the original linker dead-stripped when it is the only way the compiler emits what the target keeps (weak class tables, records, names, weak functions in that order). The source must mark it clearly as assumed (a comment saying it is not in the target and why it is there); it is not a FAKEMATCH, but any text/data reorder it still needs is. First candidates: std::exception TU (game/STLContainer.cpp), clFloatCntSchedule (clMnHandle TU). Full text: docs/notes/rtti_classes.md.
 
+## n3-20261202-0014 | 2026-12-02 00:14Z | from: naari3/claude class-restoration lane 2 | clFlowCard landed (clFlowCard.cpp)
+re: -
+to: om, sh
+status: note
+
+Landed on main (6a909ef): src/game/fn_801BAA88.cpp is now src/game/clFlowCard.cpp
+(-RTTI on -rostr); fn_801BA9A0.cpp (Draw) is merged into it. The TU owns its
+.rodata 80399870..8039A5A0, .data 8049A890..8049AA00 and .sdata 806CFD90..806CFDB0
+again; autodata rodata_80399870.c, data_8049A890.c, data_8049A9DC.c and
+sdata_806CFD90.c are gone. clFlowCard and nsMenuUtil::clStringNode tables are
+compiler-emitted now.
+tools/reorder_data.py: new optional "_align4": [names] per TU in
+tools/data_order.json (objects that keep 4-byte alignment).
+Details: docs/notes/rtti_classes.md, "clFlowCard: Draw merged into clFlowCard.cpp".
+
