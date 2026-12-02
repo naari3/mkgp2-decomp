@@ -22,7 +22,7 @@ C_REGION_END
 extern "C" {
 Sprite *lbl_80679280[3];
 Sprite *lbl_8067928C[4];
-unsigned short *lbl_8067929C[5];
+short *lbl_8067929C[5];
 }
 #pragma cplusplus reset
 C_REGION_BEGIN
@@ -236,12 +236,7 @@ struct CourseFrameTask { char data[0x1D8]; CourseFrameTask(); };
 struct CourseEntryTask { char data[0x14]; CourseEntryTask(); };
 
 extern "C"{
-extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; extern unsigned short *lbl_8067929C[5]; }
-/* fakematch: the same-type casts keep __ct__6clFlowFv's register order (plain
- * lbl_80679280[i] swaps r4/r5 in the sprite setup). */
-#define lbl_80679280_p17 ((Sprite **)lbl_80679280)
-#define lbl_8067928C_p17 ((Sprite **)lbl_8067928C)
-#define lbl_8067929C ((short **)lbl_8067929C)
+extern "C" { extern Sprite *lbl_80679280[3]; extern Sprite *lbl_8067928C[4]; extern short *lbl_8067929C[5]; }
 extern void *__vt__6clFlow[];
 extern unsigned char lbl_806D17F0, lbl_806D17F1, lbl_806D17F2, lbl_806D17F3, lbl_806D17F4;
 extern int lbl_806CFD60, lbl_806D1804, lbl_806D1808, lbl_806D1810;
@@ -308,25 +303,20 @@ lbl_806D1808=0; lbl_806D180C=0; lbl_806D1810=0;
 lbl_806D1818=0; lbl_806D1819=0; lbl_806D1820=0;
 lbl_806D184F=0; lbl_806D1850=0; lbl_806D1854=lbl_806D9890; lbl_806D1858=0;
 FlowTimer_Set(lbl_806D98B8);
-lbl_80679280_p17[0]=new Sprite(0xA2,1,0);
-lbl_80679280_p17[1]=new Sprite(0xA1,1,0);
-lbl_80679280_p17[2]=new Sprite(0xA0,1,0);
-lbl_8067929C[0]=fn_801A0310(lbl_80679280_p17[0],0x1842);
-lbl_8067929C[1]=fn_801A0310(lbl_80679280_p17[0],0x1843);
-lbl_8067929C[2]=fn_801A0310(lbl_80679280_p17[1],0x1842);
-lbl_8067929C[4]=fn_801A0310(lbl_80679280_p17[2],0x184C);
-lbl_8067928C_p17[0]=new Sprite(0xA6,1,0);
-lbl_8067928C_p17[1]=new Sprite(0xA5,1,0);
-lbl_8067928C_p17[2]=new Sprite(0xA4,1,0);
-lbl_8067928C_p17[3]=new Sprite(0xA3,1,0);
-{Sprite *s;
-s=lbl_80679280_p17[0]; s->SetPos(lbl_806D9948,lbl_806D994C);
-s=lbl_80679280_p17[1]; s->SetPos(lbl_806D9948,lbl_806D994C);
-s=lbl_80679280_p17[2]; s->SetPos(lbl_806D9948,lbl_806D994C);
-s=lbl_8067928C_p17[0]; s->SetPos(lbl_806D9948,lbl_806D9950);
-s=lbl_8067928C_p17[1]; s->SetPos(lbl_806D9948,lbl_806D9950);
-s=lbl_8067928C_p17[2]; s->SetPos(lbl_806D9948,lbl_806D9950);
-s=lbl_8067928C_p17[3]; s->SetPos(lbl_806D9948,lbl_806D9950);
+lbl_80679280[0]=new Sprite(0xA2,1,0);
+lbl_80679280[1]=new Sprite(0xA1,1,0);
+lbl_80679280[2]=new Sprite(0xA0,1,0);
+lbl_8067929C[0]=fn_801A0310(lbl_80679280[0],0x1842);
+lbl_8067929C[1]=fn_801A0310(lbl_80679280[0],0x1843);
+lbl_8067929C[2]=fn_801A0310(lbl_80679280[1],0x1842);
+lbl_8067929C[4]=fn_801A0310(lbl_80679280[2],0x184C);
+lbl_8067928C[0]=new Sprite(0xA6,1,0);
+lbl_8067928C[1]=new Sprite(0xA5,1,0);
+lbl_8067928C[2]=new Sprite(0xA4,1,0);
+lbl_8067928C[3]=new Sprite(0xA3,1,0);
+{int i;
+for (i = 0; i < 3; i++) lbl_80679280[i]->SetPos(lbl_806D9948, lbl_806D994C);
+for (i = 0; i < 4; i++) lbl_8067928C[i]->SetPos(lbl_806D9948, lbl_806D9950);
 }
 lbl_806D1840=new Sprite(0x74,1,lbl_806D9954,lbl_806D9958);
 lbl_806D1844=new Sprite(0x4A,1,lbl_806D995C,lbl_806D991C);

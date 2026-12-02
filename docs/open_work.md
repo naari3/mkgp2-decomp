@@ -1315,6 +1315,12 @@ Tried without result this round:
     linkage prototype's int/float interleaving is free until one caller
     passes a non-constant int; check ALL callers before calling a float-first
     declaration a fakematch.
+  - LANDED: clFlow ctor. The seven `s = arr[n]; s->SetPos(...)` statements
+    are two loops (`for (i = 0; i < 3; i++) top[i]->SetPos(...)`, then 4 for
+    the bottom row); the same-type casts and the `_p17` aliases are gone
+    (rule repeated-element-statements-are-a-short-loop). A struct for the
+    three arrays is wrong: the ctor's single base register is MWCC's data
+    pooling, the dtor addresses the arrays separately.
   - KartMovement_CollisionUpdate normal copy (loads z, y, x; stores y, x, z;
     z in f2). A setter inline `Set(v, x, y, z) { v.y = y; v.x = x; v.z = z; }`
     matches only when z alone is passed through a getter inline (z becomes a
