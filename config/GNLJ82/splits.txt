@@ -6213,7 +6213,7 @@ game/mapobject/fn_8017ACF4.c:
 	extabindex  start:0x80026900 end:0x8002690C
 	.text       start:0x8017ACF4 end:0x8017AD54
 
-game/mapobject/fn_8017AD54.cpp:
+game/mapobject/clModelGroup_Dtor.cpp:
 	extab       start:0x800118D0 end:0x800118E0
 	extabindex  start:0x8002690C end:0x80026924
 	.text       start:0x8017AD54 end:0x8017B1C0
@@ -6228,12 +6228,12 @@ game/mapobject/fn_8017B1C0.cpp:
 game/autodata/data_80491704.c:
 	.data       start:0x80491704 end:0x80491874
 
-game/mapobject/fn_8017B688.cpp:
+game/mapobject/clModelGroup_Append.cpp:
 	extab       start:0x800118F8 end:0x80011900
 	extabindex  start:0x80026930 end:0x8002693C
 	.text       start:0x8017B688 end:0x8017B75C
 
-game/mapobject/fn_8017B75C.cpp:
+game/mapobject/clModelGroup_Ctor.cpp:
 	extab       start:0x80011900 end:0x8001196C
 	extabindex  start:0x8002693C end:0x80026948
 	.text       start:0x8017B75C end:0x8017BC24
@@ -6243,27 +6243,27 @@ game/mapobject/fn_8017BC24.c:
 	extabindex  start:0x80026948 end:0x80026954
 	.text       start:0x8017BC24 end:0x8017BCF8
 
-game/mapobject/fn_8017BCF8.cpp:
+game/mapobject/clModelM_Ctor.cpp:
 	extab       start:0x80011974 end:0x8001197C
 	extabindex  start:0x80026954 end:0x80026960
 	.text       start:0x8017BCF8 end:0x8017BF90
 
-game/mapobject/fn_8017BF90.cpp:
+game/mapobject/clModelM_Update.cpp:
 	extab       start:0x8001197C end:0x80011984
 	extabindex  start:0x80026960 end:0x8002696C
 	.text       start:0x8017BF90 end:0x8017C1F4
 
-game/mapobject/fn_8017C1F4.cpp:
+game/mapobject/clModelM_Draw.cpp:
 	extab       start:0x80011984 end:0x8001198C
 	extabindex  start:0x8002696C end:0x80026978
 	.text       start:0x8017C1F4 end:0x8017C58C
 
-game/mapobject/fn_8017C58C.cpp:
+game/mapobject/clModelPR_Draw.cpp:
 	extab       start:0x8001198C end:0x80011994
 	extabindex  start:0x80026978 end:0x80026984
 	.text       start:0x8017C58C end:0x8017CBB0
 
-game/mapobject/fn_8017CBB0.cpp:
+game/mapobject/clModelP_Draw.cpp:
 	extab       start:0x80011994 end:0x8001199C
 	extabindex  start:0x80026984 end:0x80026990
 	.text       start:0x8017CBB0 end:0x8017CE1C
@@ -6315,12 +6315,12 @@ game/miyazakiconsole/DbgMenu_DeleteChildren.cpp:
 	extabindex  start:0x80026A80 end:0x80026A8C
 	.text       start:0x801801CC end:0x8018041C
 
-game/miyazakiconsole/fn_8018041C.c:
+game/miyazakiconsole/MenuItem_Dtor.c:
 	extab       start:0x80011A88 end:0x80011A90
 	extabindex  start:0x80026A8C end:0x80026A98
 	.text       start:0x8018041C end:0x80180458
 
-game/miyazakiconsole/fn_80180458.c:
+game/miyazakiconsole/Menu_Clear.c:
 	extab       start:0x80011A90 end:0x80011A98
 	extabindex  start:0x80026A98 end:0x80026AA4
 	.text       start:0x80180458 end:0x801804CC
@@ -6333,7 +6333,7 @@ game/miyazakiconsole/DbgMenu_AddItem.cpp:
 game/fn_801805AC.c:
 	.text       start:0x801805AC end:0x801805B4
 
-game/miyazakiconsole/fn_801805B4.cpp:
+game/miyazakiconsole/Menu_Dtor.cpp:
 	extab       start:0x80011AA0 end:0x80011AA8
 	extabindex  start:0x80026AB0 end:0x80026ABC
 	.text       start:0x801805B4 end:0x80180670
@@ -6661,12 +6661,12 @@ game/objview/dtor_8018A0A8.c:
 	extabindex  start:0x80026E28 end:0x80026E34
 	.text       start:0x8018A0A8 end:0x8018A278
 
-game/bbox/fn_8018A278.c:
+game/bbox/BBox_Ctor.c:
 	extab       start:0x80011DFC end:0x80011E04
 	extabindex  start:0x80026E34 end:0x80026E40
 	.text       start:0x8018A278 end:0x8018A2E8
 
-game/bbox/fn_8018A2E8.c:
+game/bbox/ShadowSet_Ctor.c:
 	.text       start:0x8018A2E8 end:0x8018A32C
 
 game/bbox/clPacnflower.cpp:

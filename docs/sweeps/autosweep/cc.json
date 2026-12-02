@@ -1005,7 +1005,7 @@
  },
  {
   "unit": "main/game/mapobject/fn_8017BCF8",
-  "src": "src/game/mapobject/fn_8017BCF8.cpp",
+  "src": "src/game/mapobject/clModelM_Ctor.cpp",
   "obj": "game/mapobject/fn_8017BCF8",
   "fns": [
    [

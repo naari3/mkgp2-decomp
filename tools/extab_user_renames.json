@@ -1149,7 +1149,7 @@
     "@1834": "lbl_80371DB8",
     "@1835": "lbl_804915BC"
   },
-  "src/game/mapobject/fn_8017AD54.cpp": {
+  "src/game/mapobject/clModelGroup_Dtor.cpp": {
     "__dt__7clModelFv": "dtor_8017B07C",
     "__vt__7clModel": "clModel_vtable_80491758",
     "__dt__6ObjectFv": "Object_DtorWithGXSync",
@@ -1162,7 +1162,7 @@
   "src/game/miyazakiconsole/DbgMenu_AddItem.cpp": {
     "__nw__FUl": "Alloc"
   },
-  "src/game/miyazakiconsole/fn_801805B4.cpp": {
+  "src/game/miyazakiconsole/Menu_Dtor.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/miyazakiconsole/DbgMenu_OpenPopup.cpp": {
@@ -7797,11 +7797,11 @@
     "@85": "@etb_80017688",
     "@86": "@eti_8002906C"
   },
-  "src/game/mapobject/fn_8017BCF8.cpp": {
+  "src/game/mapobject/clModelM_Ctor.cpp": {
     "__vt__7clModel": "clModel_vtable_80491758",
     "__vt__8clModelM": "clModelM_vtable_80491710"
   },
-  "src/game/mapobject/fn_8017B75C.cpp": {
+  "src/game/mapobject/clModelGroup_Ctor.cpp": {
     "__ct__10clNormal3DFPCvi": "clNormal3D_Construct",
     "__dt__7clModelFv": "dtor_8017B07C",
     "__vt__7clModel": "clModel_vtable_80491758",

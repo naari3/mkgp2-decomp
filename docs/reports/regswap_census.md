@@ -280,7 +280,7 @@ family = which registers are permuted: saved (r14-r31 only), volatile (r3-r12 on
 | function | % | lines | shape | where | value | mapping (target->ours) | TU |
 |---|---|---|---|---|---|---|---|
 | Update__11clEzNamCam2Fv | 99.64 | 23 | multi | after_call | call_result | f0->f1 f1->f0 r27->r28 r28->r30 | game/NamCamFlow.cpp |
-| __ct__8clModelMFP10clNormal3DP8ModelDef | 99.28 | 16 | multi | body | load | f1->f0 r4->r3 | game/mapobject/fn_8017BCF8.cpp |
+| __ct__8clModelMFP10clNormal3DP8ModelDef | 99.28 | 16 | multi | body | load | f1->f0 r4->r3 | game/mapobject/clModelM_Ctor.cpp |
 
 ### volatile / reg+sched (1)
 
