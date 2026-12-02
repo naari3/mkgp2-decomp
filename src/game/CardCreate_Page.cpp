@@ -2243,147 +2243,147 @@ typedef struct TestPage {
     int error; /* 0x284 */
     int status; /* 0x288 */
 } TestPage;
-extern void BackupMemoryInitialize_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CabinetSetting_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CameraTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardCreate_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardDataCheck_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardDataTransfer_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_CleaningTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_DataRepair_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_DispenseTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_HardwareInit_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_PrintTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_ReadWriteTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_Renew_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void CardRW_Reprint_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void BackupMemoryInitialize_Page_p0(TestPage *self, int phase, int arg);
+extern void CabinetSetting_Page_p0(TestPage *self, int phase, int arg);
+extern void CameraTest_Page_p0(TestPage *self, int phase, int arg);
+extern void CardCreate_Page_p0(TestPage *self, int phase, int arg);
+extern void CardDataCheck_UI_p0(TestPage *self, int phase, int arg);
+extern void CardDataTransfer_UI_p0(TestPage *self, int phase, int arg);
+extern void CardRW_CleaningTest_Page_p0(TestPage *self, int phase, int arg);
+extern void CardRW_DataRepair_Page_p0(TestPage *self, int phase, int arg);
+extern void CardRW_DispenseTest_Page_p0(TestPage *self, int phase, int arg);
+extern void CardRW_HardwareInit_Page_p0(TestPage *self, int phase, int arg);
+extern void CardRW_PrintTest_Page_p0(TestPage *self, int phase, int arg);
+extern void CardRW_ReadWriteTest_Page_p0(TestPage *self, int phase, int arg);
+extern void CardRW_Renew_Page_p0(TestPage *self, int phase, int arg);
+extern void CardRW_Reprint_Page_p0(TestPage *self, int phase, int arg);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-extern void ClockSetting_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void GameSetting_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void GameSetting_Page_VariantA_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void GameSetting_Page_VariantB_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void GameTestTopMenu_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void HandleInitialize_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void LampTestIndiv_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void LampTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void ClockSetting_Page_p0(TestPage *self, int phase, int arg);
+extern void GameSetting_Page_p0(TestPage *self, int phase, int arg);
+extern void GameSetting_Page_VariantA_p0(TestPage *self, int phase, int arg);
+extern void GameSetting_Page_VariantB_p0(TestPage *self, int phase, int arg);
+extern void GameTestTopMenu_Page_p0(TestPage *self, int phase, int arg);
+extern void HandleInitialize_Page_p0(TestPage *self, int phase, int arg);
+extern void LampTestIndiv_Page_p0(TestPage *self, int phase, int arg);
+extern void LampTest_Page_p0(TestPage *self, int phase, int arg);
 int MonitorTest_Page(TestPage *, int, int);
-extern void NetDiag_CounterPage_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void NetDiag_CounterPage_p0(TestPage *self, int phase, int arg);
 int NetDiag_PacketPage(TestPage *, int, int);
 int NetDiag_PacketRatioPage(TestPage *, int, int);
 int NetDiag_QualityPage(TestPage *, int, int);
-extern void OperationTime_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void SpeakerTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void Stats_Display_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void Stats_PacketStats_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void SwitchTest_Page_p0(TestPage *self_p0, int phase_p0, int arg_p0);
-extern void SystemInfo_UI_p0(TestPage *self_p0, int phase_p0, int arg_p0);
+extern void OperationTime_Page_p0(TestPage *self, int phase, int arg);
+extern void SpeakerTest_Page_p0(TestPage *self, int phase, int arg);
+extern void Stats_Display_UI_p0(TestPage *self, int phase, int arg);
+extern void Stats_PacketStats_UI_p0(TestPage *self, int phase, int arg);
+extern void SwitchTest_Page_p0(TestPage *self, int phase, int arg);
+extern void SystemInfo_UI_p0(TestPage *self, int phase, int arg);
 
 #pragma exceptions on
 
-int UI_PageDispatcher(TestPage *self_p0, int phase_p0)
+int UI_PageDispatcher(TestPage *self, int phase)
 {
-switch (((unsigned int)self_p0->next)) {
+switch (((unsigned int)self->next)) {
 case 0:
-GameTestTopMenu_Page_p0(self_p0, phase_p0, -1);
+GameTestTopMenu_Page_p0(self, phase, -1);
 return 1;
 case 1:
-if (self_p0->variant == 0) {
-GameSetting_Page_p0(self_p0, phase_p0, -1);
-} else if (self_p0->variant == 1) {
-GameSetting_Page_VariantB_p0(self_p0, phase_p0, -1);
+if (self->variant == 0) {
+GameSetting_Page_p0(self, phase, -1);
+} else if (self->variant == 1) {
+GameSetting_Page_VariantB_p0(self, phase, -1);
 } else {
-GameSetting_Page_VariantA_p0(self_p0, phase_p0, -1);
+GameSetting_Page_VariantA_p0(self, phase, -1);
 }
 return 1;
 case 2:
-MonitorTest_Page((TestPage *)self_p0, phase_p0, -1);
+MonitorTest_Page((TestPage *)self, phase, -1);
 return 1;
 case 11:
-HandleInitialize_Page_p0(self_p0, phase_p0, -1);
+HandleInitialize_Page_p0(self, phase, -1);
 return 1;
 case 12:
-SwitchTest_Page_p0(self_p0, phase_p0, -1);
+SwitchTest_Page_p0(self, phase, -1);
 return 1;
 case 13:
-LampTestIndiv_Page_p0(self_p0, phase_p0, -1);
+LampTestIndiv_Page_p0(self, phase, -1);
 return 1;
 case 14:
-CameraTest_Page_p0(self_p0, phase_p0, -1);
+CameraTest_Page_p0(self, phase, -1);
 return 1;
 case 3:
-LampTest_Page_p0(self_p0, phase_p0, -1);
+LampTest_Page_p0(self, phase, -1);
 return 1;
 case 4:
-SpeakerTest_Page_p0(self_p0, phase_p0, -1);
+SpeakerTest_Page_p0(self, phase, -1);
 return 1;
 case 5:
-CardRW_TestTopMenu_Page((struct TestPage *)self_p0, phase_p0, -1);
+CardRW_TestTopMenu_Page((struct TestPage *)self, phase, -1);
 return 1;
 case 15:
-CardRW_CleaningTest_Page_p0(self_p0, phase_p0, -1);
+CardRW_CleaningTest_Page_p0(self, phase, -1);
 return 1;
 case 16:
-CardRW_ReadWriteTest_Page_p0(self_p0, phase_p0, -1);
+CardRW_ReadWriteTest_Page_p0(self, phase, -1);
 return 1;
 case 17:
-CardRW_DispenseTest_Page_p0(self_p0, phase_p0, -1);
+CardRW_DispenseTest_Page_p0(self, phase, -1);
 return 1;
 case 18:
-CardRW_PrintTest_Page_p0(self_p0, phase_p0, -1);
+CardRW_PrintTest_Page_p0(self, phase, -1);
 return 1;
 case 19:
-CardDataCheck_UI_p0(self_p0, phase_p0, -1);
+CardDataCheck_UI_p0(self, phase, -1);
 return 1;
 case 20:
-CardDataTransfer_UI_p0(self_p0, phase_p0, -1);
+CardDataTransfer_UI_p0(self, phase, -1);
 return 1;
 case 21:
-CardRW_DataRepair_Page_p0(self_p0, phase_p0, -1);
+CardRW_DataRepair_Page_p0(self, phase, -1);
 return 1;
 case 22:
-CardRW_Reprint_Page_p0(self_p0, phase_p0, -1);
+CardRW_Reprint_Page_p0(self, phase, -1);
 return 1;
 case 23:
-CardRW_HardwareInit_Page_p0(self_p0, phase_p0, -1);
+CardRW_HardwareInit_Page_p0(self, phase, -1);
 return 1;
 case 24:
-CardRW_Renew_Page_p0(self_p0, phase_p0, -1);
+CardRW_Renew_Page_p0(self, phase, -1);
 return 1;
 case 25:
-CardCreate_Page_p0(self_p0, phase_p0, -1);
+CardCreate_Page_p0(self, phase, -1);
 return 1;
 case 6:
-CabinetSetting_Page_p0(self_p0, phase_p0, -1);
+CabinetSetting_Page_p0(self, phase, -1);
 return 1;
 case 7:
-ClockSetting_Page_p0(self_p0, phase_p0, -1);
+ClockSetting_Page_p0(self, phase, -1);
 return 1;
 case 8:
-OperationTime_Page_p0(self_p0, phase_p0, -1);
+OperationTime_Page_p0(self, phase, -1);
 return 1;
 case 26:
-NetDiag_PacketRatioPage((TestPage *)self_p0, phase_p0, -1);
+NetDiag_PacketRatioPage((TestPage *)self, phase, -1);
 return 1;
 case 27:
-Stats_Display_UI_p0(self_p0, phase_p0, -1);
+Stats_Display_UI_p0(self, phase, -1);
 return 1;
 case 28:
-NetDiag_PacketPage((TestPage *)self_p0, phase_p0, -1);
+NetDiag_PacketPage((TestPage *)self, phase, -1);
 return 1;
 case 29:
-Stats_PacketStats_UI_p0(self_p0, phase_p0, -1);
+Stats_PacketStats_UI_p0(self, phase, -1);
 return 1;
 case 30:
-NetDiag_CounterPage_p0(self_p0, phase_p0, -1);
+NetDiag_CounterPage_p0(self, phase, -1);
 return 1;
 case 31:
-NetDiag_QualityPage((TestPage *)self_p0, phase_p0, -1);
+NetDiag_QualityPage((TestPage *)self, phase, -1);
 return 1;
 case 9:
-BackupMemoryInitialize_Page_p0(self_p0, phase_p0, -1);
+BackupMemoryInitialize_Page_p0(self, phase, -1);
 return 1;
 case 10:
-SystemInfo_UI_p0(self_p0, phase_p0, -1);
+SystemInfo_UI_p0(self, phase, -1);
 return 1;
 case 32:
 return 1;
