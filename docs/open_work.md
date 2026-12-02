@@ -216,6 +216,15 @@ strings). Tried without result, so start elsewhere or with a new idea:
   fn_8019ADF4 (kartmove, GC/2.7) ApplyHorizontalForce: plain `Vec3 *`
   (const and non-const normal) forms are 0x38 shorter; its volatile root
   slots are load-bearing.
+  `__restrict` parameters in 2.x units (b429e3d69): six became plain
+  pointer-to-const parameters with the same code (Vec3_ToPitch,
+  StrPcb_ParseResponse, fn_80253C40, fn_8019ADF4, the two
+  KartMovement_CalcSpeed functions). Still `__restrict`: the parameters that
+  are written (STLContainer DisposeBranch, SpriteGroupCreate, the
+  clPlaneHitManager constructor, the `self` of the CarBodyDamage functions,
+  KartItem_GetBoostArmedAndTimer: its plain form changes the reordered
+  object). CarBodyDamage's read-only ones also work as `const T *` but the
+  unit was claimed.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile

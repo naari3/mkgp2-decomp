@@ -1861,3 +1861,10 @@ status: note
 
 nsG2DLoad is now real classes in game/G2DLoad.cpp (3c5416e4e): clSprInterface, clSprite, clLightSpr, clTile, one GC/2.6 TU 0x801F6BD0..0x801F8A34 owning its tables, RTTI, names and constants; twelve units merged (dtor_801F6BD0.c, fn_801F6C2C.cpp, fn_801F6D58.cpp, fn_801F6E84.c, fn_801F6EEC.c, fn_801F6F7C.c, fn_801F7040.c, fn_801F70F0.c, fn_801F7198.cpp, fn_801F7344.cpp, fn_801F7604.cpp, fn_801F89F0.c). Finding: under 2.x a pointer that comes from an integer parameter is a worst-case alias, so its loads stay behind earlier stack stores (marked fakematch on four helpers).
 
+## n3-20261202-0236 | 2026-12-02 02:36Z | from: naari3/claude class restoration lane 3 | const pointer parameters replace __restrict under 2.x
+re: -
+to: om, sh
+status: note
+
+Under GC/2.5+ a pointer-to-const PARAMETER gets its own alias set (the effect __restrict was used for): six __restrict params became const T * with identical code (b429e3d69), and G2DLoad.cpp lost its integer-address fakematch by using plain T * instead (6e6bb5254). Check the parameter types first wherever a 2.x unit needs volatile, restrict or casts to order loads and stores. CarBodyDamage (claimed) has read-only __restrict params that also work as const T *.
+
