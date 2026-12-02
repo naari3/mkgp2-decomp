@@ -3,6 +3,7 @@
 
 /* Merged from 6 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
+struct ItemObject;
 struct KartDriver;
 struct Vec;
 typedef struct RaceContextSlot RaceContextSlot;
@@ -45,7 +46,7 @@ struct RaceContextSlot {
     };
     /* 0x0A0 */ unsigned char pad_0A0[0x4];
     /* 0x0A4 */ float scale;
-    /* 0x0A8 */ void *item;
+    /* 0x0A8 */ struct ItemObject *item;
     /* 0x0AC */ union {
         int ownerIndex;
         int indexAC;
@@ -56,7 +57,7 @@ struct RaceContextSlot {
     };
     /* 0x0B4 */ union {
         struct KartDriver *ownerKart;  /* the kart itself, or the kart that owns the item */
-        unsigned int payloadB4;
+        struct KartDriver *payloadB4;
     };
     /* 0x0B8 */ union {
         struct KartDriver *targetKart;
