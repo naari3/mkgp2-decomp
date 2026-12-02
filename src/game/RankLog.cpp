@@ -1127,31 +1127,31 @@ NameEntry RankLog_data_80411B18[38] = {
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_FirstPlayEver, CheckTitle_OriginalKartCoinMilage, TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15,
-    fn_800A8438, fn_800A840C, fn_800A83A4, fn_800A8378,
-    fn_800A834C, fn_800A8320, fn_800A82F4, fn_800A82C8,
-    fn_800A8298, fn_800A826C, fn_800A8234, fn_800A8208,
-    TitleCheck_HeavyLossWithWin, fn_800A80A0, fn_800A805C, fn_800A7FC8,
-    fn_800A7F9C, TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
-    TitleCheck_TechGradeMax_NoLoss, TitleCheck_AllRecordsCleared, fn_800A7D20, fn_800A7CF4,
+    fn_800A8438, TitleCheck_ThreePerfects, TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared,
+    TitleCheck_SecondPlay, TitleCheck_FiftyRaces, TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats,
+    TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900, TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats,
+    TitleCheck_HeavyLossWithWin, TitleCheck_Coins180, TitleCheck_WinAfterNonWin, TitleCheck_ScoreUpLowRank,
+    TitleCheck_SevenHits, TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
+    TitleCheck_TechGradeMax_NoLoss, TitleCheck_AllRecordsCleared, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition,
     TitleCheck_FirstPlayToday_TA, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_TaTitleChecks[16] = {
     TitleCheck_FirstPlayEver, TitleCheck_NewClearedCountStep, CheckTitle_OriginalKartCoinMilage, TitleCheck_BattleWinsMilestone,
-    fn_800A83A4, fn_800A8378, fn_800A834C, fn_800A8320,
-    fn_800A826C, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
-    TitleCheck_AllRecordsCleared, fn_800A7D20, TitleCheck_FirstPlayToday_TA, TitleCheck_AlwaysFalse
+    TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyRaces,
+    TitleCheck_Distance900, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
+    TitleCheck_AllRecordsCleared, TitleCheck_ConsecutiveWinsTier, TitleCheck_FirstPlayToday_TA, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_BtTitleChecks[40] = {
-    TitleCheck_FirstPlayEver, fn_800A89D8, fn_800A8974, fn_800A88FC,
-    TitleCheck_ConsecutiveWins, fn_800A8854, fn_800A87E0, CheckTitle_OriginalKartCoinMilage,
-    TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15, fn_800A8438, fn_800A840C,
-    fn_800A83A4, fn_800A8378, fn_800A834C, fn_800A8320,
-    fn_800A82F4, fn_800A82C8, fn_800A8298, fn_800A826C,
-    fn_800A8234, fn_800A8208, TitleCheck_HeavyLossWithWin, fn_800A80A0,
-    fn_800A805C, CheckTitle_EnhancedKartTA, fn_800A7FC8, fn_800A7F9C,
+    TitleCheck_FirstPlayEver, TitleCheck_ThreeWinsNoLoss, TitleCheck_NewLossWithTitle2E, TitleCheck_WinsMilestone,
+    TitleCheck_ConsecutiveWins, TitleCheck_WinAfterTwoNonWins, TitleCheck_TotalPlaysMilestone, CheckTitle_OriginalKartCoinMilage,
+    TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15, fn_800A8438, TitleCheck_ThreePerfects,
+    TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyRaces,
+    TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats, TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900,
+    TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats, TitleCheck_HeavyLossWithWin, TitleCheck_Coins180,
+    TitleCheck_WinAfterNonWin, CheckTitle_EnhancedKartTA, TitleCheck_ScoreUpLowRank, TitleCheck_SevenHits,
     TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
-    TitleCheck_AllRecordsCleared, fn_800A7D20, fn_800A7CF4, TitleCheck_FirstPlayToday_TA,
-    fn_800A7C0C, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
+    TitleCheck_AllRecordsCleared, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition, TitleCheck_FirstPlayToday_TA,
+    TitleCheck_FirstResult, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 }
 
