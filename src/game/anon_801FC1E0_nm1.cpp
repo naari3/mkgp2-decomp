@@ -61,10 +61,6 @@ static inline unsigned char CardCreditUnavailable(clMnCardT02 *self) {
     return 0;
 }
 
-void clMnCardT02::Finish() {
-    delete this;
-}
-
 clMnCardT02::clMnCardT02(int arg, int base) : clMnCardT0Interface(base) {
     kind = 5;
     arg2C = arg;

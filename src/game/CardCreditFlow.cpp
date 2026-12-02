@@ -1,6 +1,4 @@
 #include "game/types/clMnCardRenew.h"
-void clMnCardRenew::Finish() { delete this; }
-
 clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
     resumeState=5; mode=mode_; delay=0; coins=CreditMgr_GetCoinCount(0,-1);
     first=1; slot=3; changing=0; unavailable=0; inputDelay=0; choice=0; text=0; mark=0;

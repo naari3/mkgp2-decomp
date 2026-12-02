@@ -185,7 +185,6 @@
   "src/game/clDrawManager.cpp": ["clDrawMan_Dtor", "clDrawMan_NodePool_Free", "clDrawMan_Buckets_Free", "dtor_8007AD78", "DrawManager_GetOrCreate", "clDrawMan_Buckets_Dispatch", "clDrawMan_AddSorted", "clDrawMan_AddSorted_NoDepthBias", "clDrawMan_AddSorted_DepthRange", "__dt__11ScopedTimerFv"],
   "src/game/clPlaneHitManager.cpp": ["SpecialFaceMesh_Dtor", "SpecialFaceMesh_Ctor", "SpecialFace_Init", "SpecialFace_BuildPlaneAndEdges", "dtor_8007C5E0", "dtor_8007CC54", "SpecialFaceMesh_Raycast", "SpecialFace_RaycastSegment", "dtor_8007C470", "SpecialFaceMesh_RaycastThunk", "SpecialFaceMesh_AddFace", "FUN_8007c56c", "PtrVec_InsertFill", "PtrVec_Reserve", "dtor_80036E40", "__dt__10FacePtrMidFv", "__dt__14FacePtrStorageFv", "__dt__10WarpStringFv"],
   "src/game/clEzTop.cpp": ["DebugOverlay_RaceConfig", "fn_801F52A8", "fn_801F5A64", "dtor_801F63F8", "fn_801F5A9C", "fn_801F5BF4", "fn_801F5FB0", "fn_801F6008", "fn_801F6178", "fn_801F63A4", "dtor_8007D0D4"],
-  "src/game/CardCreditFlow.cpp": ["fn_80242DA8", "fn_80241C1C", "fn_80241C88", "fn_802422B8", "fn_80242530", "fn_8024270C", "fn_80242790", "fn_80242814", "fn_80242B88", "fn_80242C44"],
   "src/game/ThinkBoxCreate.cpp": ["AI_CalcVSTargetSpeed", "fn_801E9594", "fn_801E96BC", "AI_DecideAndUseItem_PairTracking", "AI_CalcTargetSpeed_PairTracking", "fn_801E9CBC", "fn_801E9E74", "AI_UpdateItemUseLogic", "AI_CalcItemSpeedBonus", "AI_CalcGPTargetSpeed", "AI_PerKartUpdate", "AI_UpdatePerFrameState", "dtor_80036E40", "fn_801EB708", "PseudoRandom_Next", "fn_801EB91C", "RankingMgr_UpdatePositions", "AI_SystemDtor", "AI_SystemInit", "dtor_801EC388", "dtor_801EC388", "ThinkBox_Create", "fn_801EC3DC"],
   "src/game/JointTracks.cpp": ["dtor_80241B3C", "fn_802400A4", "fn_80240378", "fn_80240618", "fn_802406A4", "fn_80240764", "fn_802407C8", "fn_80240CFC", "fn_80240D8C", "fn_80241A5C", "fn_80241B84", "fn_80241BE0", "AddAnimated", "AddTracks", "__dt__11ChildVectorFv"],
   "src/game/CourseEnvironment.cpp": ["JObj_EvalIfDirtyAndGetMtxPtr", "JObj_EvalIfDirty", "JObj_NeedsEval", "Subsystem36c_DispatchPass4_Timed", "Subsystem36c_DispatchPass2_Timed", "CourseEnvironment_RenderObjects", "CourseEnvironment_RenderObjects_Timed", "CourseEnvironment_UpdateAndCullZones", "CourseEnvironment_UpdateAndCullZones_Timed", "CourseEnvironment_ResolveJointInSlot0", "CourseScene_Load", "CourseEnvironment_Dtor", "dtor_800488F4", "InputManager_Init", "__dt__11ScopedTimerFv"],
@@ -205,7 +204,6 @@
     "RivalRun_Init",
     "RivalRun_RivalInit"
   ],
-  "src/game/anon_801FC1E0_nm1.cpp": ["fn_801FD2E8", "fn_801FC614", "fn_801FC644", "fn_801FCBCC", "fn_801FCD9C", "fn_801FCF58", "fn_801FD1D4", "fn_801FD240"],
   "src/game/clFlowCourse.cpp": ["fn_801CE800", "fn_801CE918", "fn_801CEB78", "fn_801CF188", "clFlowCourse_Update", "fn_801D1684", "clFlowCourse_Dtor", "clFlowCourse_Init", "dtor_80082960"],
   "src/game/clFlowBtPlease.cpp": ["fn_801D1800", "fn_801D1890", "fn_801D1D9C", "ranking_display", "fn_801D286C", "fn_801D3364", "fn_801D2F0C", "fn_801D3118", "dtor_80145DB0", "dtor_801CDC68", "dtor_800869D0", "dtor_80052C48", "dtor_8015E8AC", "dtor_80082960"],
   "src/game/TransitionEffect.cpp": [

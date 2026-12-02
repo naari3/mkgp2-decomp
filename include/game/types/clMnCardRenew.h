@@ -20,7 +20,7 @@ struct clMnCardRenew : clMnCardT0Interface {
     CreditPrompt *prompt; CardChoice *choice; CardText *text; CreditMark *mark;
     clMnCardRenew(int mode,int id);
     virtual ~clMnCardRenew();
-    virtual void Finish();
+    virtual void Finish() { delete this; }
     virtual void Update();
     virtual void Draw();
     void Create();

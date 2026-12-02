@@ -3,7 +3,7 @@
 #include "game/types/clMnCardClasses.h"
 struct clMnCardT02 : clMnCardT0Interface {
     virtual ~clMnCardT02();
-    virtual void Finish();
+    virtual void Finish() { delete this; }
     virtual void Update();
     virtual void Draw();
     void Save();
