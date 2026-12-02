@@ -892,7 +892,14 @@ Tried without result this round:
     the first user of the vtable), but then the first extab entry is
     AddAnimated's and mwld 1.3.2 stops with ELF_gen.c 819 (2.6 the same, 2.7
     ELF_linker.c 8993, 3.0a5.2 crashes). `static inline` AddAnimated moves
-    the dtor after fn_802400A4.
+    the dtor after fn_802400A4. (12-02, n3) The target's late .text run is
+    all clMapAnim.h: ~clMapAnimBase (generated first), then the header-only
+    clMapAnimHSD's ~ and Update (generated last), so the in-class
+    ~clMapAnimBase is right and the original also emitted the inlined
+    AddAnimated out of line before it (stripped at link). Idea: have
+    tools/postprocess_extab_user.py drop the extab/extabindex entries of a
+    local function nothing references, so mwld never sees the stripped
+    entry first.
   - StrPcb_Lifetime_nm1: SOLVED (12-02) with ~StrPcbBuffer defined in a
     header included after StrPcb_Shutdown and -sym on. Same for
     clFlowCourse (fn_801D1684). A function whose extab entry is earlier than
