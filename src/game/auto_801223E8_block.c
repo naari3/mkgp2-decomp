@@ -20819,7 +20819,7 @@ short ResourceTable_GetChainNextId(int id) {
 
 check_entry:
     if (entry != 0) {
-        return *(short *)((char *)entry + 0x18);
+        return entry->chain_next_id;
     }
     return -1;
 }
@@ -20860,8 +20860,8 @@ void ResourceTable_GetSizeXY(int id, float *out_x, float *out_y) {
 
 check_entry:
     if (entry != 0) {
-        x = *(float *)((char *)entry + 0xc);
-        y = *(float *)((char *)entry + 0x10);
+        x = entry->size_x;
+        y = entry->size_y;
     }
     *out_x = x;
     *out_y = y;
@@ -20938,7 +20938,7 @@ short ResourceTable_GetSlotIndex(int id) {
 
 check_entry:
     if (entry != 0) {
-        return *(short *)((char *)entry + 0x14);
+        return entry->slot_index;
     }
     return -1;
 }
@@ -21015,7 +21015,7 @@ const char *ResourceTable_GetFilePathPtr(int id) {
 
     check_entry:
         if (entry != 0) {
-            path_idx = *(short *)((char *)entry + 0x16);
+            path_idx = entry->path_index;
             return (const char *)kResourcePathTable[path_idx];
         }
         return 0;
@@ -21054,7 +21054,7 @@ short ResourceTable_GetGroupKey(int id) {
 
 check_entry:
     if (entry != 0) {
-        return *(short *)((char *)entry + 0x16);
+        return entry->path_index;
     }
     return 0;
 }
