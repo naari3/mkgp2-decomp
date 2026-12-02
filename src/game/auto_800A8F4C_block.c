@@ -128,7 +128,7 @@ void *Free_IfOwnedShort(void *p, short flag);
 void WarpAutoRun_Init(WarpAutoRun *self, unsigned char mgrId);
 int DashZone_ProcessAutoRun(WarpAutoRun *self, float x, float y, float z, float yaw);
 int WarpAutoRun_GetParam(WarpAutoRun *self, float *vx, float *vy, float *vz, float *yaw);
-void WarpAutoRun_OnEnter(void *self, float f1, float f2, float f3, float f4, float vx, float vy, float vz);
+void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float f4, float vx, float vy, float vz);
 unsigned char WarpZone_CheckEntry(WarpAutoRun *self, float x, float y, float z);
 int Field4NotMinusOne(WarpAutoRun *self);
 void *dtor_800A9CC8(void *self, short flag);
@@ -200,6 +200,7 @@ extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, fl
     }
     WarpVec p(x, y, z);
     for (int i = 0; i < mgr->obbCount; i++) {
+        /* byte-scaled index: mgr->obbs[i] compiles differently */
         if (WarpZone_Contains(*(WarpZone *)((char *)mgr->obbs + i * sizeof(WarpZone)), p) == true) {
             return i;
         }
@@ -240,6 +241,7 @@ extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float
     }
     WarpVec p(x, y, z);
     for (int i = 0; i < mgr->zoneCount; i++) {
+        /* byte-scaled index: mgr->zones[i] compiles differently */
         if (WarpZone_Contains(*(WarpZone *)((char *)mgr->zones + i * sizeof(WarpZone)), p) == true) {
             return i;
         }
@@ -409,12 +411,12 @@ int WarpAutoRun_GetParam(WarpAutoRun *self, float *vx, float *vy, float *vz, flo
 }
 #pragma use_lmw_stmw reset
 
-void WarpAutoRun_OnEnter(void *self, float f1, float f2, float f3, float f4, float vx, float vy, float vz) {
-    *(float *)((char *)self + 0x8) = lbl_806D4E1C;
-    *(float *)((char *)self + 0x14) = vx;
-    *(float *)((char *)self + 0x18) = vy;
-    *(float *)((char *)self + 0x1c) = vz;
-    *(int *)self = 1;
+void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float f4, float vx, float vy, float vz) {
+    self->timer = lbl_806D4E1C;
+    self->vel.x = vx;
+    self->vel.y = vy;
+    self->vel.z = vz;
+    self->state = 1;
 }
 
 C_REGION_END
@@ -439,7 +441,8 @@ static inline unsigned char WarpAutoRun_FindZone(WarpAutoRun *self, float x, flo
     } else {
         WarpVec p(x, y, z);
         for (i = 0; i < mgr->obbCount; i++) {
-            if (WarpZone_Contains(*(WarpZone *)((char *)mgr->obbs + i * sizeof(WarpZone)), p) == true) {
+            /* byte-scaled index: mgr->obbs[i] compiles differently */
+        if (WarpZone_Contains(*(WarpZone *)((char *)mgr->obbs + i * sizeof(WarpZone)), p) == true) {
                 zone = i;
                 goto done;
             }
