@@ -371,7 +371,7 @@ CardPrinterStatePtr CardPrinterChecker_State_CardEjectWait_data_803FE8FC[1] = {
     { 0, -1, (void *)fn_8008F074 }
 };
 /* decl: CardPrinterStatePtr */
-void *CardPrinterChecker_States_data_803FE908[4] = {
+void *g_printerCheckerStates[4] = {
     0,
     (void *)0xFFFFFFFF,
     (void *)fn_8008F074,

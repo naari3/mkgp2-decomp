@@ -259,7 +259,7 @@ extern unsigned char lbl_806D12E2;
 extern int g_backupData[];
 extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
-extern const char *clCSSceneAttract_data_8048FD50[];
+extern const char *g_attractKindNames[];
 void Sprite_Destroy(void *s, int flag);
 void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
 extern unsigned int lbl_806D80A8;
@@ -1076,7 +1076,7 @@ static RaceScriptEntry lbl_8048F9B8[46] = {
     {0x14, 0x78, 0, 0x2F, 0},
 };
 
-extern const char *clCSSceneAttract_data_8048FD50[15] = {
+extern const char *g_attractKindNames[15] = {
     lbl_80367438, lbl_806D8020, lbl_806D8028, lbl_806D8030, lbl_806D8038, lbl_806D8040, lbl_806D8048, lbl_806D8050, lbl_80367444, lbl_80367454, lbl_80367464, lbl_80367470, lbl_8036747C, lbl_806D8058, 0,
 };
 
@@ -4780,7 +4780,7 @@ extern "C" void clCSSceneAttract_DebugPrint(void) {
         OverlayText(1, 1, 2, lbl_80367628, g_attractScene->loopCount);
         OverlayText(1, 1, 3, lbl_80367638, g_attractScene->index);
         OverlayText(1, 1, 4, lbl_80367648, g_attractScene->kind);
-        OverlayText(1, 1, 5, lbl_80367658, clCSSceneAttract_data_8048FD50[g_attractScene->kind]);
+        OverlayText(1, 1, 5, lbl_80367658, g_attractKindNames[g_attractScene->kind]);
     }
 }
 void clCSSceneAttract::Release() {

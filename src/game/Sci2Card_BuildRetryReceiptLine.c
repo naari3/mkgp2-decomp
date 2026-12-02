@@ -304,7 +304,7 @@ extern const char *Sci2Card_GetReceiptStringEntry_p0(int);
 extern void Sci2Card_SendCmdLedSet(void *, int, int);
 extern void Sci2Card_SendCmdRegister(void *, char *, unsigned char, unsigned char, unsigned char);
 
-extern const char *Sci2Card_BuildRetryReceiptLine_data_803FFDF0[];
+extern const char *g_receiptDigitGlyphs[];
 extern const char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2];
 extern unsigned char lbl_806D1225;
 extern char g_receiptNumberText[7];
@@ -326,7 +326,7 @@ memset(g_receiptNumberText, 0, 7);
 sprintf(number, lbl_806D35D0, 999);
 
 for (i = 0; i < 3; ++i) {
-if (number[i] != ' ') strcat(g_receiptNumberText, Sci2Card_BuildRetryReceiptLine_data_803FFDF0[number[i] - '0']);
+if (number[i] != ' ') strcat(g_receiptNumberText, g_receiptDigitGlyphs[number[i] - '0']);
 else strcat(g_receiptNumberText, lbl_806D35D4);
 }
 return g_receiptNumberText;
@@ -460,7 +460,7 @@ return line;
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-extern const char *Sci2Card_BuildRetryReceiptLine_data_803FFDF0[26];
+extern const char *g_receiptDigitGlyphs[26];
 extern void *g_rankLog;
 extern const char lbl_806D3580_p1[3], lbl_806D35BC[2], lbl_806D35C0[4];
 extern const char lbl_806D35C4[3], lbl_806D35C8[7], lbl_806D35D0[4];
@@ -502,7 +502,7 @@ memset(g_receiptNumberText, 0, 7);
 sprintf(number, lbl_806D35D0, wins > 999 ? 999 : wins);
 numberCursor = number;
 for (i = 0; i < 3; i++, numberCursor++) {
-if (*numberCursor != ' ') strcat(g_receiptNumberText, Sci2Card_BuildRetryReceiptLine_data_803FFDF0[*numberCursor - '0']);
+if (*numberCursor != ' ') strcat(g_receiptNumberText, g_receiptDigitGlyphs[*numberCursor - '0']);
 else strcat(g_receiptNumberText, lbl_806D35D4);
 }
 return g_receiptNumberText;

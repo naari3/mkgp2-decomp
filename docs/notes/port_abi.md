@@ -700,7 +700,7 @@ Changed, object files unchanged unless noted:
 | `lbl_80499F84`, `lbl_8049A010`, `lbl_8049A038` (sprite/fn_801A1798.c) | `unsigned int[]` | `lbl_80499F98_Row[]` like their neighbour |
 | `lbl_80498158` (same file), `ParticleBurst_Draw_rodata_803292B4` | `unsigned int[5]` | `unsigned char[20]` |
 | `s_defaultCourse` (CGameCoin_8012BF5C.cpp) | `unsigned int[5]` | a struct, `loseShellOnHit` is a byte |
-| `CardRW_TestTopMenu_Page_data_803FDB18` (CardCreate_Page.cpp) | `void *[16]` | `CardRWTopStep[8]` |
+| `g_cardRwTopSteps` (CardCreate_Page.cpp) | `void *[16]` | `CardRWTopStep[8]` |
 | `CarObject_HandleItemEffect_data_803F75D0` | `unsigned int[7]` | `short[14]` |
 | `lbl_80399E9C` (autodata/rodata_80399830.c) | `unk32[35]` | rows with the layout of `KeyGroup` |
 | receipt text and 24x24 printer bitmaps in Sci2Card_BuildRetryReceiptLine.c (72 arrays) | `unsigned int[]` | `unsigned char[]` |

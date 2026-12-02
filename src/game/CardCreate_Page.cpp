@@ -2078,7 +2078,7 @@ typedef struct CardRWTopStep {
     unsigned char checkError;
     unsigned char pad[3];
 } CardRWTopStep;
-CardRWTopStep CardRW_TestTopMenu_Page_data_803FDB18[8] = {
+CardRWTopStep g_cardRwTopSteps[8] = {
     { 0, 0, { 0, 0, 0 } },
     { (void *)&CardSavedata_LoadShadow_TriggerUnused, 0, { 0, 0, 0 } },
     { (void *)&CardSession_PollFsmStatus, 1, { 0, 0, 0 } },
@@ -2088,7 +2088,7 @@ CardRWTopStep CardRW_TestTopMenu_Page_data_803FDB18[8] = {
     { (void *)&card_eject_state_machine, 0, { 0, 0, 0 } },
     { 0, 0, { 0, 0, 0 } }
 };
-struct CleaningStep CardRW_CleaningTest_Page_data_803FDB58[8] = {
+struct CleaningStep g_cleaningTestSteps[8] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 1 },
@@ -2098,7 +2098,7 @@ struct CleaningStep CardRW_CleaningTest_Page_data_803FDB58[8] = {
     { (unsigned char (*)())&card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct ReadWriteStep CardRW_ReadWriteTest_Page_data_803FDB98[10] = {
+struct ReadWriteStep g_readWriteTestSteps[10] = {
     { 0, 0 },
     { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
     { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
@@ -2110,7 +2110,7 @@ struct ReadWriteStep CardRW_ReadWriteTest_Page_data_803FDB98[10] = {
     { (unsigned char (*)())&card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct DispenseStep CardRW_DispenseTest_Page_data_803FDBE8[6] = {
+struct DispenseStep g_dispenseTestSteps[6] = {
     { 0, 0 },
     { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
     { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
@@ -2118,7 +2118,7 @@ struct DispenseStep CardRW_DispenseTest_Page_data_803FDBE8[6] = {
     { (unsigned char (*)())&card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct PrintStep CardRW_PrintTest_Page_data_803FDC18[8] = {
+struct PrintStep g_printTestSteps[8] = {
     { 0, 0 },
     { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
     { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
@@ -2128,7 +2128,7 @@ struct PrintStep CardRW_PrintTest_Page_data_803FDC18[8] = {
     { (unsigned char (*)())&card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct CardCheckStep CardDataCheck_UI_data_803FDC58[8] = {
+struct CardCheckStep g_cardCheckSteps[8] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -2138,7 +2138,7 @@ struct CardCheckStep CardDataCheck_UI_data_803FDC58[8] = {
     { (unsigned char (*)())&card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct CardStep CardDataTransfer_UI_data_803FDC98[20] = {
+struct CardStep g_cardTransferSteps[20] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -2160,7 +2160,7 @@ struct CardStep CardDataTransfer_UI_data_803FDC98[20] = {
     { (unsigned char (*)())&card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct ReprintStep CardRW_DataRepair_Page_data_803FDD38[10] = {
+struct ReprintStep g_dataRepairSteps[10] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -2172,7 +2172,7 @@ struct ReprintStep CardRW_DataRepair_Page_data_803FDD38[10] = {
     { (unsigned char (*)())&card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct ReprintStep CardRW_Reprint_Page_data_803FDD88[10] = {
+struct ReprintStep g_reprintSteps[10] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -2184,7 +2184,7 @@ struct ReprintStep CardRW_Reprint_Page_data_803FDD88[10] = {
     { (unsigned char (*)())&card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct RenewStep CardRW_Renew_Page_data_803FDDD8[16] = {
+struct RenewStep g_renewSteps[16] = {
     { 0, 0 },
     { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
     { (unsigned char (*)())&card_cleaning_state_machine, 0 },
@@ -3858,7 +3858,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_Renew_Page_data_803FDDD8[self->step].tick;
+self->tick = g_renewSteps[self->step].tick;
 self->error = 1;
 self->failed = 0;
 self->error = Renew_CheckError();
@@ -3875,7 +3875,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 9);
 } else {
 if (self->tick != 0) {
 if (self->tick() == 1) {
-if (!self->failed && CardRW_Renew_Page_data_803FDDD8[self->step].checkError) {
+if (!self->failed && g_renewSteps[self->step].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
 self->step = 12;
@@ -3892,7 +3892,7 @@ count->remaining = 50;
 count->used = 0;
 }
 ++self->step;
-self->tick = CardRW_Renew_Page_data_803FDDD8[self->step].tick;
+self->tick = g_renewSteps[self->step].tick;
 }
 if (self->failed && Renew_HasFatalError(self)) self->blink = 31;
 } else {
@@ -4191,7 +4191,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_Reprint_Page_data_803FDD88[self->step].tick;
+self->tick = g_reprintSteps[self->step].tick;
 self->error = 1;
 self->failed = 0;
 self->error = Reprint_CheckError();
@@ -4208,7 +4208,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 7);
 } else {
 if (self->tick != 0) {
 if (self->tick() == 1) {
-if (!self->failed && CardRW_Reprint_Page_data_803FDD88[self->step].checkError) {
+if (!self->failed && g_reprintSteps[self->step].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
 self->step = 6;
@@ -4220,7 +4220,7 @@ self->step = 0;
 self->failed = 0;
 }
 ++self->step;
-self->tick = CardRW_Reprint_Page_data_803FDD88[self->step].tick;
+self->tick = g_reprintSteps[self->step].tick;
 }
 if (self->failed && Reprint_HasFatalError(self)) self->blink = 31;
 } else {
@@ -4345,7 +4345,7 @@ if (Repair_GetBackup(self)->captured == 1) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_DataRepair_Page_data_803FDD38[self->step].tick;
+self->tick = g_dataRepairSteps[self->step].tick;
 self->error = 1;
 self->failed = 0;
 g_playerData = Repair_GetBackup(self)->player;
@@ -4354,7 +4354,7 @@ if (self->error != 1) {
 self->failed = 1;
 self->step = 6;
 self->blink = 31;
-self->tick = CardRW_DataRepair_Page_data_803FDD38[self->step].tick;
+self->tick = g_dataRepairSteps[self->step].tick;
 }
 } else {
 self->step = 100;
@@ -4372,7 +4372,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 6);
 } else {
 if (self->tick != 0) {
 if (self->tick() == 1) {
-if (!self->failed && CardRW_DataRepair_Page_data_803FDD38[self->step].checkError) {
+if (!self->failed && g_dataRepairSteps[self->step].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 if (CardRW_ErrorDisplay(self, 0, 1, 0)) {
 self->step = 6;
@@ -4384,7 +4384,7 @@ self->step = 0;
 self->failed = 0;
 }
 ++self->step;
-self->tick = CardRW_DataRepair_Page_data_803FDD38[self->step].tick;
+self->tick = g_dataRepairSteps[self->step].tick;
 }
 if (self->failed && Reprint_HasFatalError(self)) self->blink = 31;
 } else {
@@ -4524,7 +4524,7 @@ void *card;
 self->sub = 0x64;
 self->step = st;
 self->blink = 0;
-self->tick = CardDataTransfer_UI_data_803FDC98[self->step ].fn;
+self->tick = g_cardTransferSteps[self->step ].fn;
 self->error = st;
 self->failed = 0;
 card = Sci2Card_Singleton_Get();
@@ -4595,7 +4595,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 5);
 }
 } else if (self->tick != 0) {
 if (self->tick () == 1) {
-if (self->failed == 0 && CardDataTransfer_UI_data_803FDC98[self->step ].checkError) {
+if (self->failed == 0 && g_cardTransferSteps[self->step ].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
 self->step = 0x10;
@@ -4619,7 +4619,7 @@ if (self->step == 8) {
 g_playerData.update = 0;
 }
 self->step ++;
-self->tick = CardDataTransfer_UI_data_803FDC98[self->step ].fn;
+self->tick = g_cardTransferSteps[self->step ].fn;
 }
 if (self->failed && CardDataTransfer_IsError(self)) {
 self->blink = 0x1F;
@@ -4841,7 +4841,7 @@ void *card;
 self->sub = 0x64;
 self->step = 1;
 self->blink = 0;
-self->tick = CardDataCheck_UI_data_803FDC58[self->step ].fn;
+self->tick = g_cardCheckSteps[self->step ].fn;
 self->error = 1;
 PlayerData_Reset(&g_playerData, 1);
 st = 1;
@@ -4872,14 +4872,14 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 4);
 }
 } else if (self->tick != 0) {
 if (self->tick () == 1) {
-if (CardDataCheck_UI_data_803FDC58[self->step ].checkError) {
+if (g_cardCheckSteps[self->step ].checkError) {
 self->error = Sci2Card_GetPrintErrorCode();
 }
 if (self->step == 2 && !Sci2Card_GetByteFlag1224()) {
 self->step = 0;
 }
 self->step ++;
-self->tick = CardDataCheck_UI_data_803FDC58[self->step ].fn;
+self->tick = g_cardCheckSteps[self->step ].fn;
 }
 } else {
 unsigned char done = 1;
@@ -5022,7 +5022,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_PrintTest_Page_data_803FDC18[self->step].tick;
+self->tick = g_printTestSteps[self->step].tick;
 self->error = 1;
 self->error = Print_CheckError();
 if (self->error != 1) {
@@ -5037,12 +5037,12 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 3);
 }
 } else {
 if (self->tick() == 1) {
-if (CardRW_PrintTest_Page_data_803FDC18[self->step].checkError)
+if (g_printTestSteps[self->step].checkError)
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->error != 1) self->step = 0;
 else {
 ++self->step;
-self->tick = CardRW_PrintTest_Page_data_803FDC18[self->step].tick;
+self->tick = g_printTestSteps[self->step].tick;
 if (self->tick == 0) {
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 3);
@@ -5160,7 +5160,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_DispenseTest_Page_data_803FDBE8[self->step].tick;
+self->tick = g_dispenseTestSteps[self->step].tick;
 self->error = 1;
 self->error = Dispense_CheckError();
 if (self->error != 1) {
@@ -5175,12 +5175,12 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 2);
 }
 } else {
 if (self->tick() == 1) {
-if (CardRW_DispenseTest_Page_data_803FDBE8[self->step].checkError)
+if (g_dispenseTestSteps[self->step].checkError)
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->error != 1) self->step = 0;
 else {
 ++self->step;
-self->tick = CardRW_DispenseTest_Page_data_803FDBE8[self->step].tick;
+self->tick = g_dispenseTestSteps[self->step].tick;
 if (self->tick == 0) {
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 2);
@@ -5320,7 +5320,7 @@ if (self->selection == 0) {
 self->selection = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_ReadWriteTest_Page_data_803FDB98[self->step].tick;
+self->tick = g_readWriteTestSteps[self->step].tick;
 self->error = 1;
 self->error = ReadWrite_CheckError();
 if (self->error != 1) {
@@ -5335,12 +5335,12 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 1);
 }
 } else {
 if (self->tick() == 1) {
-if (CardRW_ReadWriteTest_Page_data_803FDB98[self->step].checkError)
+if (g_readWriteTestSteps[self->step].checkError)
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->error != 1) self->step = 0;
 else {
 ++self->step;
-self->tick = CardRW_ReadWriteTest_Page_data_803FDB98[self->step].tick;
+self->tick = g_readWriteTestSteps[self->step].tick;
 if (self->tick == 0) {
 CardCheckData *backup = (CardCheckData *)((char *)self->data + 0x64);
 CardCheckData *page = &self->cardData;
@@ -5449,7 +5449,7 @@ if (self->sub == 0) {
 self->sub = 100;
 self->step = 1;
 self->blink = 0;
-self->tick = CardRW_CleaningTest_Page_data_803FDB58[self->step].tick;
+self->tick = g_cleaningTestSteps[self->step].tick;
 self->error = 1;
 } else {
 self->next = 5;
@@ -5458,7 +5458,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 0);
 }
 } else {
 if (self->tick() == 1) {
-if (CardRW_CleaningTest_Page_data_803FDB58[self->step].checkError)
+if (g_cleaningTestSteps[self->step].checkError)
 self->error = Sci2Card_GetPrintErrorCode();
 if (self->step == 2 && self->error == 6) {
 self->step = 0;
@@ -5467,7 +5467,7 @@ self->error = 1;
 if (self->error != 1) self->step = 0;
 else {
 ++self->step;
-self->tick = CardRW_CleaningTest_Page_data_803FDB58[self->step].tick;
+self->tick = g_cleaningTestSteps[self->step].tick;
 if (self->tick == 0) {
 Backup_PublishShadowCopy();
 Backup_PublishShadowCopy_Inline();
@@ -5585,14 +5585,14 @@ return 1;
 if (!Sci2Card_GetByteFlag1224()) self->state = -2;
 else {
 self->state = 5;
-self->tick = (*(CardRWStep (*)[])&CardRW_TestTopMenu_Page_data_803FDB18)[self->state].run;
+self->tick = (*(CardRWStep (*)[])&g_cardRwTopSteps)[self->state].run;
 }
 return 1;
 }
 if (self->state >= 1) {
 if (self->tick() == 1) {
 ++self->state;
-self->tick = (*(CardRWStep (*)[])&CardRW_TestTopMenu_Page_data_803FDB18)[self->state].run;
+self->tick = (*(CardRWStep (*)[])&g_cardRwTopSteps)[self->state].run;
 if (self->tick == 0) self->state = -2;
 }
 return 1;

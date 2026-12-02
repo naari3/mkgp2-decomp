@@ -9,7 +9,7 @@ extern const char *Sci2Card_GetReceiptStringEntry(int);
 extern void Sci2Card_SendCmdLedSet(void *, int, int);
 extern void Sci2Card_SendCmdRegister(void *, char *, unsigned char, unsigned char, unsigned char);
 extern const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317948[];
-extern const char *Sci2Card_BuildRetryReceiptLine_data_803FFDF0[];
+extern const char *g_receiptDigitGlyphs[];
 extern const char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2];
 extern unsigned char lbl_806D1225;
 extern char g_receiptNumberText[7];
