@@ -196,16 +196,6 @@
     "fn_801F63A4",
     "dtor_801F63F8"
   ],
-  "src/game/CourseMarker.cpp": [
-    "fn_80169E34",
-    "fn_80169EFC",
-    "fn_8016A11C",
-    "fn_8016A1AC",
-    "fn_8016A26C",
-    "dtor_8016A270",
-    "fn_8016A2B8",
-    "fn_8016A2BC"
-  ],
   "src/game/clFlowGpPlease.cpp": [
     "fn_801CCAAC",
     "fn_801CCD14",

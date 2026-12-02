@@ -1829,6 +1829,20 @@ both are marked FAKEMATCHes:
   (`tools/reorder_text.py`); `tools/extab_order.json` already puts the base
   destructor's extab entry first.
 
+Solved 2026-12-02 without either FAKEMATCH or order tool: `-inline deferred`
+with the definitions in reverse address order, `-sym on`, the class in
+`game/clMapEffectParts.h` with only the destructor inline, Unk14 defined in
+the .cpp before the clDKBirdB ctor (so it is the file's last function), and
+Update (the key function) and Draw defined in `game/clMapEffectParts_impl.h`
+included at the end. Under deferred generation the inline destructor of a
+class whose key function is defined near the end is generated first (before
+every function of the file); its .text goes to the class header's section
+and Update/Draw to the impl header's, after the file's. That gives extab,
+.text, .data and .rodata (the base name before the DebugPrintf texts) with
+no probe. Rule of thumb: a weak inline virtual whose extab entry is first
+and whose .text is in a header section after the file is a class whose key
+function is defined at the end of a deferred TU.
+
 What was ruled out before reorder_text existed (kept for the other units
 with the same weak-inline-functions-last shape: clCSSceneAttract,
 clFlowGpPlease, clEzTop; all three landed since): every GC compiler 1.0 .. 2.7, `-inline deferred`
