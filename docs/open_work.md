@@ -818,24 +818,44 @@ Tried without result this round:
     place except VHolder<CcScene>/<CcLObjList>, which the target generates
     after ~clMnHandleFont (before clMnBackTask::Draw); ours after the
     clMnBackTask ctor, the only out-of-line user.
-  - RaceHud_80147470_tail: Delete in a header (non-deferred) is right; the
-    target generates ~PtrHolder last although the challenge ctor's cleanup
-    names it, so it is not an inline generated on first use.
-  - WarpZoneVector_Insert: the std::vector helpers (uninitialized_fill_n,
-    copy_backward, operator=) come right after Insert in extab; in .text
-    they are in three groups after the .cpp, which fits three headers in
-    include order (uninitialized_fill_n, copy_backward, the element's
-    operator=). Needs them written as the MSL templates.
-  - anon_80216568_misc: TextRow::~TextRow is generated before the in-class
-    clCpopSuccess::Finish in the target; making it inline drops it.
-    12-02: clCpopSuccess/clCpopFail in a header with `Finish() { delete
-    this; }` in class and -sym on give the whole target extab and .text
-    except that Success::Finish is generated first, before ~TextRow (target:
-    right after it). Moving clCpopSuccess's key function (Draw declared
-    first) changes nothing, data included: the class's inline virtuals are
-    queued before the first generated function. FlowDispatcher_ScopedTimer
+  - RaceHud_80147470_tail: solved 12-02 (n3) with -sym on and two included
+    files: `Delete` (non-inline, generated first) with an inline HText
+    constructor (flushed after the HudResSet constructor), and the inline
+    HudResHolder destructor with a non-inline ~PtrHolder in the deferred
+    region. `-inline deferred` for the whole unit gives the same functions
+    but moves the class name strings behind the model names in .rodata
+    (deferred units emit the RTTI names last). After moving definitions,
+    `python3 tools/extab_renumber.py <src> --write` (its @N renames had
+    shifted onto float literals).
+  - WarpZoneVector_Insert: solved 12-02 (n3): the fill/copy helpers inline
+    in one included file, the assignment stub inline in a second, -sym on.
+  - anon_80216568_misc: solved 12-02 (n3): each Finish non-inline in an
+    included file of its own (clCpopSuccess's placed right before
+    ~TextRow, generated second), -sym on. FlowDispatcher_ScopedTimer
     and MemoryManager_TimedFree (12-02): the ~ScopedTimer opword shims are
     gone (one-expression form matches).
+  - kartmove/carobject (12-02, n3): no file split fits. Generation:
+    UpdateSpeedCap, LookupFromProgress, fn_8019F1C4, LookupFromSpeed,
+    fn_8019F3C0, EA08, EC18, EA8C, ~CarObject, Init, ~CarTrivial; .text:
+    ~CarObject, Init, E9C0, EA08, EA8C, ~CarTrivial, EB9C, EC18, then the
+    SpeedCurve group. Splitting the .text into runs that rise in generation
+    order needs six sections whose creation order (by first generated
+    function) is not their .text order, so one of the rules is incomplete
+    here (deferred or not).
+  - CardTaskManager_RenderOverlay (12-02, n3): the .text splits into five
+    rising runs whose first generation ranks also rise: manager + Welcome,
+    WaitInput, PrintJob + CardPrinterChecker, CameraChecker, the two
+    TexMgr_DrawText_Format. So: one file per task class with inline
+    members, flushed from card_task_manager_create (all four _New/Alloc
+    come right after it). Needs the nsWakeup task classes restored first.
+  - resultscene_nm1 (12-02, n3): fits deferred + -sym on with
+    clCSPartsGetTitle::Finish (inline, generated first through the vtable)
+    and the CoinPopupDetail functions (fn_8016039C..fn_80161914, its
+    destructor fn_80161F28) in one file, the two ResultBuf destructors in a
+    second; the CoinPopupDetail functions would have to be generated out of
+    line after their first user (PGT::Draw / Update) although they are
+    called directly. Probably virtual or member functions of a restored
+    CoinPopupDetail; not tried.
   - StrPcb_Lifetime_nm1: ~StrPcbBuffer inline in the shared header puts a
     weak copy in StrPcb_Lifetime.cpp first (needs the TUs merged).
   - FlowCardCheck: ~clFlowCCInterface in the class body is generated last;
