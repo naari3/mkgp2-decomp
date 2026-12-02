@@ -1455,7 +1455,7 @@ c12_u12: ZoneVisibilityUpdate fn_80173FA4 resolves its r28/r29 mask/array-offset
 ## c13_u47_20261106
 Source: Codex worker c13_u47_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c13_u47: fn_801D7610 remapFlags clear reusing the preceding loops int i emits eight distinct zero-store registers and seven redundant mr copies under GC/1.3.2. Independent int j for the remap loop removes all seven copies and gives exact 784-byte text size, improving 95.33673 to 99.938774. Only r0 LR/r30 adjacent epilogue restore order remains. Nested trailing clear loops do not change residual; whole reset helper exceeds auto-inline budget. Retained NonMatching.
+c13_u47: PlayerData_Reset remapFlags clear reusing the preceding loops int i emits eight distinct zero-store registers and seven redundant mr copies under GC/1.3.2. Independent int j for the remap loop removes all seven copies and gives exact 784-byte text size, improving 95.33673 to 99.938774. Only r0 LR/r30 adjacent epilogue restore order remains. Nested trailing clear loops do not change residual; whole reset helper exceeds auto-inline budget. Retained NonMatching.
 
 ## c15_u10_20261106
 Source: Codex worker c15_u10_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1040 B.

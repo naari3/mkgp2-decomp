@@ -40,7 +40,7 @@ void PreloadResource(int); void FlowTimer_Set(float);
 short *fn_801A0310(CourseSprite *, short);
 void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_ResetCommands_Neutral(void *, int);
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
-unsigned char fn_801D5A68(void *);
+unsigned char PlayerData_IsCurrentCupStageCleared(void *);
 void FlowCoinDisplay_Show(int);
 char *fn_801DAEC0();
 }

@@ -240,7 +240,7 @@ void fn_8017D660();
 void fn_8017CE1C();
 void fn_8017EFFC(unsigned int);
 void DMAChannelManager_Init();
-void fn_801D7610(void *,int);
+void PlayerData_Reset(void *,int);
 }
 /* The three sub-menu builders are inline helpers with their own Menu*
  * locals: as caller locals (one shared `menu`) the allocator numbered them
@@ -401,7 +401,7 @@ extern "C++" int fn_8017F538(unsigned int msg,void *,int cursor,int,unsigned int
             fn_801804CC(m,lbl_806D9174);
             fn_801804CC(m,s+0x780);
             fn_801804CC(m,s+0x78c);
-            fn_801D7610(&g_playerData,1);
+            PlayerData_Reset(&g_playerData,1);
             break;
         }
         }

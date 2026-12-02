@@ -10,8 +10,8 @@
 extern "C" {
 extern int lbl_806D19C8;
 extern const int lbl_806DA848;
-extern int lbl_806D19D0;
-extern int lbl_806D19D4;
+extern int g_cardErrorCode;
+extern int g_cardErrorAction;
 extern char lbl_803BFE48[];
 extern const float lbl_806DA830;
 extern const float lbl_806DA834;
@@ -22,7 +22,7 @@ void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *a, TextManager *tm, int mode);
 void card_eject_init(void);
-void fn_801D7610(PlayerData *data, int mode);
+void PlayerData_Reset(PlayerData *data, int mode);
 }
 
 #include "game/types/CardEjectTask.h"

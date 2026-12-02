@@ -29,7 +29,7 @@ struct clFlashViewer : clJobRunner {
     }
 };
 
-extern "C" clFlashViewer *fn_801D39BC() {
+extern "C" clFlashViewer *clFlashViewer_Create() {
     return new clFlashViewer;
 }
 

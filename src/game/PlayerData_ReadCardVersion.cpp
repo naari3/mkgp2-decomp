@@ -15,7 +15,7 @@ extern char lbl_806DA114[4], lbl_806DA118[4], lbl_806DA0C0[8];
 #pragma push
 #pragma ppc_unroll_factor_limit 1
 #pragma opt_unroll_count 16
-extern "C" int fn_801D4DC0(void *self, u8 *raw) {
+extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     const char *const messages = lbl_8039C718;
     u8 pack[0x18];
     unsigned int checksum;

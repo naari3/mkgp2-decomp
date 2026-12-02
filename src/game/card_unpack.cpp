@@ -16,7 +16,7 @@ extern void DebugPrintf(const char *, ...);
 extern void *memset(void *, int, unsigned long);
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 extern int isJapanese(void);
-extern void fn_801D7610(void *, u8);
+extern void PlayerData_Reset(void *, u8);
 extern u16 fn_801F8DB0(u8);
 extern u8 NameCheck_CardName(const u16 *);
 extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
@@ -95,7 +95,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     if (country != isJapanese()) {
         return 0;
     }
-    fn_801D7610(self, 0);
+    PlayerData_Reset(self, 0);
     memset(self, 0, 12);
     for (int i = 0; i < 5; i++) {
         bitpack_read_field_by_name(pack, lbl_806DA0E0, &ch, i);

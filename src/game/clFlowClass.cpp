@@ -65,7 +65,7 @@ ClassPlayer *InputMgr_GetPlayer(void*,int);
 void SetRumbleMode(int,int,int);
 void FlowGuide_SetText(int);
 void FlowModeBanner_SetAnim(int);
-void fn_801B7CAC();
+void PlaySelectChangeSE();
 int fn_801C1F88(clFlowClass*);
 void FlowGuide_Close();
 unsigned char FlowGuide_IsActive();
@@ -267,7 +267,7 @@ int clFlowClass::Update() {
                     if (self->selection==0) {
                         Sprite_SetupAnim(self->sprites[0],0x14D,1,0); fn_8019FF6C(self->sprites[0],1);
                         Sprite_SetupAnim(self->sprites[1],2,1,0); fn_8019FF6C(self->sprites[1],1);
-                        fn_801B7CAC(); self->selection=1;
+                        PlaySelectChangeSE(); self->selection=1;
                     }
                 }
             } else if (self->mode==1) {
@@ -294,7 +294,7 @@ int clFlowClass::Update() {
                 ClassAnims enter = *(const ClassAnims*)(data+0x414);
                 Sprite_SetupAnim(self->sprites[old],leave.ids[old],1,0); fn_8019FF6C(self->sprites[old],1);
                 Sprite_SetupAnim(self->sprites[self->selection],enter.ids[self->selection],1,0); fn_8019FF6C(self->sprites[self->selection],1);
-                fn_801B7CAC();
+                PlaySelectChangeSE();
             }
         }
         if (!self->mode) {

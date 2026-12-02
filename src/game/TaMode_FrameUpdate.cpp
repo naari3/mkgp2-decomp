@@ -824,17 +824,17 @@ int TaMode::FrameUpdate()
             Jyugemu_Flag_SetKartDriver(self->jyugemuFlag, CarObject_GetRenderObj(tafu::g_carObjects[0]));
             if (tafu::g_ccClass == 2) {
                 if (tafu::TaMode_FrameUpdate_bss_806D13A0) {
-                    if (tafu::g_finalRacePosition == 0) fn_801D670C(&tafu::g_playerData);
+                    if (tafu::g_finalRacePosition == 0) PlayerProgress_MarkCourseVisited(&tafu::g_playerData);
                 } else {
                     float time = tafu::g_totalRaceTime;
                     TaRecord *record;
                     SelectTaRecord(record, tafu::g_reverseRoundFlag, tafu::g_cupId);
                     if (time < record->time) {
-                        fn_801D676C(&tafu::g_playerData);
+                        PlayerProgress_MarkCourseCompleted(&tafu::g_playerData);
                         PlayStats_IncTaBestRecord();
                     }
                 }
-            } else if (tafu::g_ccClass == 1 && rank < 3) fn_801D597C(&tafu::g_playerData);
+            } else if (tafu::g_ccClass == 1 && rank < 3) PlayerData_IncStreak(&tafu::g_playerData);
             void *stats = TitleStats();
             if (stats) {
                 RankLog_SetRaceResult(stats, tafu::GetDisplayBufferIndex(), tafu::g_finalRacePosition, (int)tafu::g_raceTimeRemaining);

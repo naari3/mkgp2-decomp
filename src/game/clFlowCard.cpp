@@ -263,8 +263,8 @@ void SetRumbleMode(int a, int b, int c);
 void fn_801699D8(int a, int b);
 void FlowGuide_Close(void);
 void FlowGuide_Open(int id);
-void fn_801D7610(void *p, int a);
-unsigned char fn_801D6F30(void *pd, int id, int a);
+void PlayerData_Reset(void *p, int a);
+unsigned char PlayerData_HasItem(void *pd, int id, int a);
 void PlayerData_ResetForFlow(void);
 void PlayStats_IncVs4PJoin(void);
 unsigned char ServiceValue_Get(void);
@@ -1710,7 +1710,7 @@ void fn_801BEDF0(NameEntry *self);
 
 extern "C" {
 void PlayCursorMoveSE(void);
-void fn_801B7C40(void);
+void PlayKeyPressSE(void);
 }
 
 
@@ -1859,7 +1859,7 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #endif
 unsigned char NameCheck_CardName(const unsigned short *name);
 void fn_801FE2B8(void);
-void fn_801B7C1C(void);
+void PlayNameDecideSE(void);
 }
 
 
@@ -1932,7 +1932,7 @@ inline void NameEntry::MoveKeys(int &vert, int &c, int &r, bool &wrap) {
             board.lastCol = 14;
             keys[row][col]->Deselect();
         }
-        fn_801B7C40();
+        PlayKeyPressSE();
     }
     col = c;
     row = r;
@@ -2465,8 +2465,8 @@ extern "C" void CoinWait_TickChoice(CoinWait *self) {
             self->state = 2;
             self->timeLeft = lbl_806D9AB0;
             FlowTimer_Set(lbl_806D9AB0);
-            if (fn_801D6F30(&g_playerData, 0x33, 0) == 1 || fn_801D6F30(&g_playerData, 0x3A, 0) == 1 ||
-                fn_801D6F30(&g_playerData, 0x3F, 0) == 1) {
+            if (PlayerData_HasItem(&g_playerData, 0x33, 0) == 1 || PlayerData_HasItem(&g_playerData, 0x3A, 0) == 1 ||
+                PlayerData_HasItem(&g_playerData, 0x3F, 0) == 1) {
                 clFlowKart_SetupTextLayout(self->msg.p, 1);
             } else {
                 clFlowKart_SetupTextLayout(self->msg.p, 0);
@@ -2751,7 +2751,7 @@ bool KeyBoard::Navigate() {
     if (btn == 1) {
         shift = 1;
         if (group < 3) {
-            fn_801B7C40();
+            PlayKeyPressSE();
         }
     } else {
         shift = 0;
@@ -2838,7 +2838,7 @@ void NameEntry::Commit() {
     CopyCardWide((unsigned short *)&g_playerData, buf, 5);
     state = 4;
     FlowGuide_Close();
-    fn_801B7C1C();
+    PlayNameDecideSE();
 }
 
 #pragma push
@@ -3528,7 +3528,7 @@ CardEntry::~CardEntry() {
     }
     if (!Sci2Card_GetByteFlag1224()) {
         PlayerData_ResetForFlow();
-        fn_801D7610(SetCourseParams_bss_805D275C, 1);
+        PlayerData_Reset(SetCourseParams_bss_805D275C, 1);
     }
 }
 

@@ -217,7 +217,7 @@ extern void SetSyncTarget(int);
 extern void SetupBgSprites(int);
 extern void SpriteSystem_EnsureInit(void);
 extern int fn_801A0310(CupSpr *spr, int id);
-extern unsigned char fn_801D5B8C(void *data, int cc, int idx, int n);
+extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int n);
 
 extern const float lbl_806D9C78;
 extern const float lbl_806D9CE4;
@@ -258,13 +258,13 @@ extern void Sprite_SetupAnim(CupSpr *spr, int id, int loop, int c);
 extern void fn_801699D8(int a, int b);
 extern void fn_8019FF6C(CupSpr *spr, int v);
 extern void fn_801A0550(CupSpr *spr);
-extern void fn_801B7C64(void);
-extern void fn_801B7CAC(void);
+extern void PlayDecideSE(void);
+extern void PlaySelectChangeSE(void);
 extern void fn_801B85DC(int a, int b, int c);
 extern void FlowGuide_Close(void);
 extern void fn_801C64DC(clFlowCup *self, int round);
 extern void fn_801C6744(clFlowCup *self, int idx);
-extern unsigned char fn_801D5C88(PlayerData *data, int cc);
+extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
 extern unsigned int g_ccClass;
 extern signed char lbl_806D184C;
@@ -366,7 +366,7 @@ static inline void UpdateSides(clFlowCup *self) {
         if (self->round != 7) {
             self->show111 = 1;
         }
-        if (self->mode == 0 && fn_801D5C88(&g_playerData, g_ccClass) == 1) {
+        if (self->mode == 0 && PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
             self->show111 = 1;
         }
         if (self->mode == 0 && self->round == 6 && self->unlock154 == 0) {
@@ -491,7 +491,7 @@ clFlowCup::clFlowCup() {
     showC0 = 0;
     alpha114 = lbl_806D9C80;
     timeLeft = lbl_806D9CD8;
-    mode = fn_801D5C88(&g_playerData, g_ccClass);
+    mode = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
     spriteF8 = 0;
     spriteFC = 0;
     sprite108 = 0;
@@ -510,7 +510,7 @@ clFlowCup::clFlowCup() {
         PlayerData *pd = &g_playerData;
         int n = 0;
         for (int k = 1; k < 9; k++) {
-            if (fn_801D5B8C(pd, g_ccClass, k, 7) == 1) {
+            if (PlayerData_HasReachedRound(pd, g_ccClass, k, 7) == 1) {
                 n++;
             }
         }
@@ -701,7 +701,7 @@ int clFlowCup::Update() {
             }
             if (self->round > 7) {
                 self->round = 7;
-                if (self->mode == 0 && fn_801D5C88(&g_playerData, g_ccClass) == 1) {
+                if (self->mode == 0 && PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
                     Sprite_SetupAnim(self->sprite148, 0x18F, 1, 0);
                     Sprite_SetupAnim(self->sprite14C, 0x18E, 1, 0);
                     Sprite_SetupAnim(self->sprite150, 0x1C7, 1, 0);
@@ -730,7 +730,7 @@ int clFlowCup::Update() {
             CupTile_StateChange(self, self->round, 4);
             PlayCupMusic(self, self->round);
             UpdateSides(self);
-            fn_801B7CAC();
+            PlaySelectChangeSE();
         }
         st = self->x08;
         switch (st) {
@@ -772,7 +772,7 @@ int clFlowCup::Update() {
                 }
                 self->x08 = 0x1B;
                 self->timeLeft = lbl_806D9CA4;
-                fn_801B7C64();
+                PlayDecideSE();
             }
             FlowTimer_Set(self->timeLeft);
             st = self->x08;

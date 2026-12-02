@@ -285,8 +285,8 @@ static inline void fn_80121E10(ResCtrl * a0) { ((void (*)(ResCtrl *))&course_sel
 #endif
 short GetCourseShortIdByCupAndMirror(int, int);
 void fn_801699D8(int, int);
-void fn_801B7CAC();
-void fn_801B7C64();
+void PlaySelectChangeSE();
+void PlayDecideSE();
 void *GetInputManager();
 CoursePlayerInput *InputMgr_GetPlayer(void *, int);
 void FlowTimer_Set(float);
@@ -692,7 +692,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 SetSpritePosition(self->fieldC4, (3.2e+02f), (386.0f));
                 fn_8019FF6C(self->fieldC4, 1);
             }
-            fn_801B7CAC(); lbl_806CF12C = self->selection;
+            PlaySelectChangeSE(); lbl_806CF12C = self->selection;
         }
         if (InputMgr_GetPlayer(GetInputManager(), 0)->Test(0x400)) {
             self->reverse = 1; ShowPulse(self->pulse);
@@ -715,7 +715,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
                 g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);
                 if (g_gameMode == 1) self->nextFlow = 0x26; else self->field04 = 1;
                 self->timeLeft = (CourseNegativeOne);
-                fn_801B7C64(); lbl_806D184C = -1;
+                PlayDecideSE(); lbl_806D184C = -1;
                 self->prevArrowShown = 0; self->nextArrowShown = 0;
             }
             FlowTimer_Set(self->timeLeft);

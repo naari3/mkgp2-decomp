@@ -16,7 +16,7 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     }
     return all;
 }
-void fn_801D6DF0(PlayerData *self) {
+void PlayerData_RefreshAllCupsComplete(PlayerData *self) {
     int cc;
     for (cc = 0; cc < 3; cc++) {
         if (AllCupsComplete(self, cc) == 1) lbl_806D12E4[cc] = 1;

@@ -12,7 +12,7 @@ BuyMode *fn_801DAEC0();
 PanelText *fn_80146000(void *, int);
 
 void ChoicePanel_Choose(void *, int, int); void ChoicePanel_Close(void *);
-unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int fn_801FDB90(int);
+unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void fn_801D919C(void *); int MsgPopup_GetCurrent();
 void fn_8023CFC8(void *); void fn_80232284(ItemMsgWnd *, float);
@@ -248,7 +248,7 @@ void clMnCardT01::Update() {
         switch (self->subState) {
         case 1:
             if (CardSave_Tick()) {
-                switch (fn_801FDB90(Sci2Card_GetPrintErrorCode())) {
+                switch (CardErr_CheckSaveAlt(Sci2Card_GetPrintErrorCode())) {
                 case 0:
                     self->subState = 2;
                     fn_8020A7CC(self->fader.p, 0, lbl_806DA848, (short)lbl_806DA848);

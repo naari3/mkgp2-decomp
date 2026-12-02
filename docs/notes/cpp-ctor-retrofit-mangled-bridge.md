@@ -383,7 +383,7 @@ Coin destructors 802246A4/80224800 unlock with existing undefined Update overrid
 ## c6_nt8_playerdata_20261105
 Source: Codex worker c6_nt8_playerdata_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 2 fn / 756 B.
 
-c6 NT8: PlayerData fn_801D6558 matches 436B text/8B EH/12B index with a genuine 0x1DC-byte snapshot and CupRank inline validation. Initialize normalized=cup, then initialized cc=g_ccClass, then normalize 9..16; this gives exact load scheduling (a deferred cc assignment or helper extraction left residuals). fn_801D6DF0 becomes exact 320B when the 1..8 loop lives in AllCupsComplete inline helper, with a signed int rank temporary before >=4 comparison. Source inputs and ELF ranges verified; full DOL SHA-1 OK.
+c6 NT8: PlayerData PlayerData_RecordCupClear matches 436B text/8B EH/12B index with a genuine 0x1DC-byte snapshot and CupRank inline validation. Initialize normalized=cup, then initialized cc=g_ccClass, then normalize 9..16; this gives exact load scheduling (a deferred cc assignment or helper extraction left residuals). PlayerData_RefreshAllCupsComplete becomes exact 320B when the 1..8 loop lives in AllCupsComplete inline helper, with a signed int rank temporary before >=4 comparison. Source inputs and ELF ranges verified; full DOL SHA-1 OK.
 
 ## c7_s2_20261105
 Source: Codex worker c7_s2_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 1692 B.
@@ -693,7 +693,7 @@ c12_u11: Update__10clLiveTestFv length decrement clamp uses literal 0.0f instead
 ## c12_u19_20261106
 Source: Codex worker c12_u19_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 592 B.
 
-c12_u19: fn_801D4FF4 diagnostic DebugPrintf needs direct nested calls for used bytes, used bits, and 0x228 - used bits. Explicit used/version locals yield swapped r25/r26 plus extra mr through r0 (99.189186%). Nested arguments naturally reproduce exact 592-byte text and 24-byte EH/12-byte index. Existing new-expression bridge is sufficient; Matching promotion passes source-linked DOL SHA-1.
+c12_u19: PlayerData_LoadFromCard diagnostic DebugPrintf needs direct nested calls for used bytes, used bits, and 0x228 - used bits. Explicit used/version locals yield swapped r25/r26 plus extra mr through r0 (99.189186%). Nested arguments naturally reproduce exact 592-byte text and 24-byte EH/12-byte index. Existing new-expression bridge is sufficient; Matching promotion passes source-linked DOL SHA-1.
 
 ## c12_u21_20261106
 Source: Codex worker c12_u21_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -763,7 +763,7 @@ c13_u18: SceneListOperations insertion801F4DF0 matches136B with canonical ListIt
 ## c13_u29_20261106
 Source: Codex worker c13_u29_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c13_u29: fn_801D680C improves 96.61273 to 97.554375 by moving the final 1..8 rank loop into AllCupsComplete inline helper as in fn_801D6DF0. Still saves r26-r31 instead of r27-r31 because cc*8 survives calls in r31; draft 1504 B vs 1508 B target. Snapshot/rank-update helper regresses to 96.08223; nested canonical CupRank helper regresses to 94.034485. Remains honest NonMatching; one-function TU offers no split rescue.
+c13_u29: PlayerData_RecordRoundClear improves 96.61273 to 97.554375 by moving the final 1..8 rank loop into AllCupsComplete inline helper as in PlayerData_RefreshAllCupsComplete. Still saves r26-r31 instead of r27-r31 because cc*8 survives calls in r31; draft 1504 B vs 1508 B target. Snapshot/rank-update helper regresses to 96.08223; nested canonical CupRank helper regresses to 94.034485. Remains honest NonMatching; one-function TU offers no split rescue.
 
 ## c13_u32_20261106
 Source: Codex worker c13_u32_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1258,7 +1258,7 @@ c18_u85 Update__16clRBShootingStarFv: caller-owned named scene declared after in
 ## c18_u74_20261107
 Source: Codex worker c18_u74_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-c18_u74: fn_801D680C 97.554375 ->99.4695 under unchanged flags. RankReached validates cc 0..2 then indexes cupRank[(unsigned int)cc][cup]; differing signedness prevents CSE of earlier signed cc*8 across calls, removing extra callee-saved web and restoring target r27-r31, 1508-byte text and exact8/12-byte EH/index. Block-local status=fn_8024F588(); *status=1 restores post-call li r0,1. Sole residual is initial g_ccClass load: source lwz/li/stw versus target li/stw/lwz at offsets58..60. cc-before-award and inline getter swap cc/award; award-before-snapshot moves li too early; separate copy assignment invariant. Six hypotheses exhausted. NonMatching retained; full fallback DOL SHA-1 OK; no single-function split rescue.
+c18_u74: PlayerData_RecordRoundClear 97.554375 ->99.4695 under unchanged flags. RankReached validates cc 0..2 then indexes cupRank[(unsigned int)cc][cup]; differing signedness prevents CSE of earlier signed cc*8 across calls, removing extra callee-saved web and restoring target r27-r31, 1508-byte text and exact8/12-byte EH/index. Block-local status=fn_8024F588(); *status=1 restores post-call li r0,1. Sole residual is initial g_ccClass load: source lwz/li/stw versus target li/stw/lwz at offsets58..60. cc-before-award and inline getter swap cc/award; award-before-snapshot moves li too early; separate copy assignment invariant. Six hypotheses exhausted. NonMatching retained; full fallback DOL SHA-1 OK; no single-function split rescue.
 
 ## c18_u106_20261107
 Source: Codex worker c18_u106_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -1313,7 +1313,7 @@ c18_u82: TireSprite_Load 8022B278 (292B) indexed inline helper had every instruc
 ## c18_u80_20261107
 Source: Codex worker c18_u80_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 6 fn / 1724 B.
 
-c18_u80: fn_801FDDA4 97.336845 ->100% by replacing hand-built if/goto dispatch with native switch and explicitly grouping protocol result6 with case2/default (same known result6 handling pattern as neighboring fn_801FE030). Cases1,2,3,4,5,103 alone choose pivot4 and376B; adding case6 restores target pivot5, cmp103/beq/bge/b sequence and380B. Duplicate case2/default error bodies regress87.28421%. Existing text380/extab8/index12/data28 all100; Matching source-linked actual ELF ranges exact; full DOL SHA1 ea30f3b1 OK. No bridge/pool/range changes.
+c18_u80: CardErr_CheckRead 97.336845 ->100% by replacing hand-built if/goto dispatch with native switch and explicitly grouping protocol result6 with case2/default (same known result6 handling pattern as neighboring CardErr_CheckCleaning). Cases1,2,3,4,5,103 alone choose pivot4 and376B; adding case6 restores target pivot5, cmp103/beq/bge/b sequence and380B. Duplicate case2/default error bodies regress87.28421%. Existing text380/extab8/index12/data28 all100; Matching source-linked actual ELF ranges exact; full DOL SHA1 ea30f3b1 OK. No bridge/pool/range changes.
 
 ## c18_u70_20261107
 Source: Codex worker c18_u70_20261107 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 76 B.

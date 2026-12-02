@@ -33,7 +33,7 @@ extern int g_gameMode;
 extern int g_cupId;
 extern int lbl_806D1A30;
 void card_force_backup_now(void);
-unsigned char fn_801D5C88(PlayerData *pd, int ccClass);
+unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
 void fn_801FE3B4(FlowMgrInfo *mgr, int cup);
 int fn_80202A5C(int sel);
 extern const char lbl_803C3544[];
@@ -127,7 +127,7 @@ struct clMnSystem01Single : clSceneInterface {
                 }
                 break;
             case 11:
-                if (fn_801D5C88(&g_playerData, g_ccClass) == 1) {
+                if (PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
                     SetCC(true);
                 } else {
                     SetCC(false);

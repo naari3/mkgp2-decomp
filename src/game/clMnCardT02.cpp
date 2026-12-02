@@ -29,14 +29,14 @@ void MsgPopup_Open(int);
 void card_save_trigger(int);
 unsigned char CardSave_Tick();
 int Sci2Card_GetPrintErrorCode();
-int fn_801FDA78(int);
-int fn_801FDCA8(int);
+int CardErr_CheckSave(int);
+int CardErr_CheckEject(int);
 void MsgPopup_Finish();
 void YesNo_Finish();
 int CardRW_GetSubState();
 void card_eject_init();
 unsigned char card_eject_state_machine();
-void fn_801D7610(void *, int);
+void PlayerData_Reset(void *, int);
 unsigned char YesNo_GetPromptActive();
 int fn_801FE858(CardInput *);
 void YesNo_SetChoice(int);
@@ -156,12 +156,12 @@ void clMnCardT02::Eject() {
             if (lbl_806D19C0 == 1) MsgPopup_Open(20);
             else MsgPopup_Open(1);
             card_eject_init();
-            fn_801D7610(&g_playerData, 1);
+            PlayerData_Reset(&g_playerData, 1);
         }
         break;
     case 1:
         if (card_eject_state_machine()) {
-            switch (fn_801FDCA8(Sci2Card_GetPrintErrorCode())) {
+            switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
             case 0:
                 fn_8020A7CC(this->fader.p, 0, lbl_806D19C8[0], (short)lbl_806D19C8[0]);
                 this->subState = 2;
@@ -205,7 +205,7 @@ void clMnCardT02::Save() {
         break;
     case 5:
         if (CardSave_Tick()) {
-            switch (fn_801FDA78(Sci2Card_GetPrintErrorCode())) {
+            switch (CardErr_CheckSave(Sci2Card_GetPrintErrorCode())) {
             case 0:
                 this->subState = 6;
                 fn_8020A7CC(this->fader.p, 0, lbl_806D19C8[0], (short)lbl_806D19C8[0]);

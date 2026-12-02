@@ -162,7 +162,7 @@ void* GetInputManager();
 void InputMgr_GetPlayer(void*, int);
 void SetRumbleMode(int,int,int);
 void SetKartVariant(int);
-void fn_801B7C64();
+void PlayDecideSE();
 unsigned char IsCardValid();
 void Sprite_Destroy(FKSprite*, int);
 void Sprite_SetAnimParam(FKSprite*, short, short);
@@ -172,7 +172,7 @@ void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
 void fn_801A1174(int,int,int,int,int); void fn_801A1128(float,float); void fn_801A0DF0();
 void* fn_801F8E58(); void fn_801F8A34(void*,void*,int); void fn_8011FAFC(void*,int); void fn_801A0004(void*);
 void RumbleUpdate(); void fn_801699D8(unsigned int,unsigned char);
-void fn_801B7CAC(); int FlowGuide_Close(); int fn_801B8398(int);
+void PlaySelectChangeSE(); int FlowGuide_Close(); int fn_801B8398(int);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 int Sprite_AdvanceAnim(FKSprite*,float);
 void fn_80169C44(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void fn_80120A08(int);
@@ -331,7 +331,7 @@ int clFlowKart::Update() {
             if (selection < 0)
                 selection = 0;
             if (previous != selection)
-                fn_801B7CAC();
+                PlaySelectChangeSE();
             UpdateDisplay(g_characterId);
         }
         if (HandleConfirm() != -1) {
@@ -481,7 +481,7 @@ int clFlowKart::HandleConfirm() {
             result = 0x13;
         }
         timeLeft = lbl_806DA144;
-        fn_801B7C64();
+        PlayDecideSE();
     }
     FlowTimer_Set(timeLeft);
     return result;

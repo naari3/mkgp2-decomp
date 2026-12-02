@@ -31,7 +31,7 @@ static inline int Resolve(unsigned char *self, int idx) {
 }
 
 extern int ItemAlias_DestToSource(int, signed char *);
-unsigned char fn_801D6F30(unsigned char *self, int id, unsigned char aliases) {
+unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char aliases) {
     signed char idAlias = 0;
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
     int i;

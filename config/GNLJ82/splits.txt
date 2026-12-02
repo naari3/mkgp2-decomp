@@ -7596,7 +7596,7 @@ game/clSpriteViewer.cpp:
 game/autodata/data_8049B608.c:
 	.data       start:0x8049B608 end:0x8049BB30
 
-game/fn_801D4118.cpp:
+game/PlayerData_FromLegacyCard.cpp:
 	extab       start:0x800152BC end:0x800152C4
 	extabindex  start:0x80028094 end:0x800280A0
 	.text       start:0x801D4118 end:0x801D43C4
@@ -7606,12 +7606,12 @@ game/card_unpack.cpp:
 	extabindex  start:0x800280A0 end:0x800280AC
 	.text       start:0x801D43C4 end:0x801D4DC0
 
-game/fn_801D4DC0.cpp:
+game/PlayerData_ReadCardVersion.cpp:
 	extab       start:0x800152CC end:0x800152D4
 	extabindex  start:0x800280AC end:0x800280B8
 	.text       start:0x801D4DC0 end:0x801D4FF4
 
-game/fn_801D4FF4.cpp:
+game/PlayerData_LoadFromCard.cpp:
 	extab       start:0x800152D4 end:0x800152EC
 	extabindex  start:0x800280B8 end:0x800280C4
 	.text       start:0x801D4FF4 end:0x801D5244
@@ -7621,16 +7621,16 @@ game/card_pack.cpp:
 	extabindex  start:0x800280C4 end:0x800280D0
 	.text       start:0x801D5244 end:0x801D5970
 
-game/fn_801D5970.c:
+game/PlayerData_CupRank.c:
 	.text       start:0x801D5970 end:0x801D5C88
 
-game/fn_801D5C88.c:
+game/PlayerData_AllCupsCleared3rd.c:
 	.text       start:0x801D5C88 end:0x801D5D68
 
 game/GetCoinMilage.c:
 	.text       start:0x801D5D68 end:0x801D5F74
 
-game/fn_801D5F74.c:
+game/PlayerData_GrantItem.c:
 	extab       start:0x800152F4 end:0x800152FC
 	extabindex  start:0x800280D0 end:0x800280DC
 	.text       start:0x801D5F74 end:0x801D6398
@@ -7639,36 +7639,36 @@ game/fn_801D5F74.c:
 game/PlayerData_ResolveUnlockedIdByIndex.c:
 	.text       start:0x801D6398 end:0x801D647C
 
-game/fn_801D647C.c:
+game/PlayerData_GrantSpecialItems.c:
 	extab       start:0x800152FC end:0x80015304
 	extabindex  start:0x800280DC end:0x800280E8
 	.text       start:0x801D647C end:0x801D6558
 
-game/fn_801D6558.c:
+game/PlayerData_RecordCupClear.c:
 	extab       start:0x80015304 end:0x8001530C
 	extabindex  start:0x800280E8 end:0x800280F4
 	.text       start:0x801D6558 end:0x801D670C
 
-game/fn_801D670C.c:
+game/PlayerProgress_MarkCourseVisited.c:
 	.text       start:0x801D670C end:0x801D676C
 
-game/fn_801D676C.c:
+game/PlayerProgress_MarkCourseCompleted.c:
 	extab       start:0x8001530C end:0x80015314
 	extabindex  start:0x800280F4 end:0x80028100
 	.text       start:0x801D676C end:0x801D67F4
 
-game/fn_801D67F4.c:
+game/PlayerData_SetMissGp.c:
 	.text       start:0x801D67F4 end:0x801D680C
 
-game/fn_801D680C.c:
+game/PlayerData_RecordRoundClear.c:
 	extab       start:0x80015314 end:0x8001531C
 	extabindex  start:0x80028100 end:0x8002810C
 	.text       start:0x801D680C end:0x801D6DF0
 
-game/fn_801D6DF0.c:
+game/PlayerData_RefreshAllCupsComplete.c:
 	.text       start:0x801D6DF0 end:0x801D6F30
 
-game/fn_801D6F30.c:
+game/PlayerData_HasItem.c:
 	extab       start:0x8001531C end:0x80015324
 	extabindex  start:0x8002810C end:0x80028118
 	.text       start:0x801D6F30 end:0x801D7160
@@ -7682,7 +7682,7 @@ game/PlayerData_Construct.c:
 game/autodata/rodata_8039D9A4.c:
 	.rodata     start:0x8039D9A4 end:0x8039E508
 
-game/fn_801D7610.c:
+game/PlayerData_Reset.c:
 	extab       start:0x8001532C end:0x80015334
 	extabindex  start:0x80028124 end:0x80028130
 	.text       start:0x801D7610 end:0x801D7920

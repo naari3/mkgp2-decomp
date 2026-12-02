@@ -72,9 +72,9 @@ void fn_80209C88(void) {
             rows = specialRows;
             k = 0;
             for (i = 0; i < 4; i++) {
-                if (!fn_801D6F30(pd, items[i], 0) &&
-                    fn_801D5B8C(pd, 0, rows[i], cols[i]) &&
-                    fn_801D5B8C(pd, 1, rows[i], cols[i])) {
+                if (!PlayerData_HasItem(pd, items[i], 0) &&
+                    PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
+                    PlayerData_HasReachedRound(pd, 1, rows[i], cols[i])) {
                     list[k++] = items[i];
                 }
             }
@@ -85,7 +85,7 @@ void fn_80209C88(void) {
     int *ids = new int[n];
     Shuffle(ids, tbl, n);
     for (int i = 0; i < n; i++) {
-        if (!fn_801D6F30(pd, ids[i], 0)) {
+        if (!PlayerData_HasItem(pd, ids[i], 0)) {
             result = ids[i];
             break;
         }

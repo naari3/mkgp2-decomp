@@ -1,4 +1,4 @@
-#include "game/fn_801D5F74Private.h"
+#include "game/PlayerData_GrantItemPrivate.h"
 #include "game/types/shared_data.h"
 /* Shared player-card constant pool, 0x8039C718..0x8039D8C0. */
 const float lbl_8039C718[255] = {
@@ -247,7 +247,7 @@ static inline int Resolve(PlayerData *p, int idx) {
     }
     return id;
 }
-void fn_801D5F74(PlayerData *p, int id, unsigned char select) {
+void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select) {
     int before = CountUnlocked(p);
     int flagIdx;
     int i;

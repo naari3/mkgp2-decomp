@@ -1,4 +1,4 @@
-extern void fn_801D5F74(void *self, int id, int on);
+extern void PlayerData_GrantItem(void *self, int id, int on);
 extern void SoundMgr_Play(int id);
 extern void SetCardVolumeFlagByte(unsigned char flag);
 
@@ -9,15 +9,15 @@ typedef struct CardFlags {
     unsigned char volumeFlag;
 } CardFlags;
 
-void fn_801D647C(CardFlags *self, unsigned char a, unsigned char b, unsigned char c, int d) {
+void PlayerData_GrantSpecialItems(CardFlags *self, unsigned char a, unsigned char b, unsigned char c, int d) {
     if (a == 1) {
-        fn_801D5F74(self, 0x3A, 1);
+        PlayerData_GrantItem(self, 0x3A, 1);
     }
     if (b == 1) {
-        fn_801D5F74(self, 0x3F, 1);
+        PlayerData_GrantItem(self, 0x3F, 1);
     }
     if (c == 1) {
-        fn_801D5F74(self, 0x33, 1);
+        PlayerData_GrantItem(self, 0x33, 1);
     }
     if (a == 1 || b == 1 || c == 1) {
         SoundMgr_Play(1);

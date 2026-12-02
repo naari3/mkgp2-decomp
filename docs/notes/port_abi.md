@@ -121,7 +121,7 @@ port's argument-count census (mkgp2-pc docs/port/arg_count_census.txt) listed
   `SoundDriver_GetOrCreate(GetCourseBgmEntry())` in DbgMenu.cpp,
   `TitleStats_MarkAllCoursesClearedIfDistance(t, score, self->timerB4)` (the
   float was still in f1 from the comparison just before), and
-  `fn_801B7C1C` / `fn_801B7C40`, whose unused `int` parameter is gone.
+  `PlayNameDecideSE` / `PlayKeyPressSE`, whose unused `int` parameter is gone.
 - about 35 destructors "called with 1, take 2": every one is a C++
   destructor (`~T()`, `delete`, a member or base) joined to its C definition
   by `tools/extab_user_renames.json`. MWCC passes the hidden second argument

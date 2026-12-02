@@ -327,7 +327,7 @@ void ItemDisplay_Stop(ItemDisplay *d);
 void ItemDisplay_Destroy(void);
 void fn_8020F38C(int a);
 void fn_8020F3F0(void);
-int fn_80209338(int chara);
+int CardReward_PickForCategory(int chara);
 int GetCoinMilageBeforeRace(void);
 int GetExtraBattleBonus(void);
 int GetBattleBonus(void);
@@ -2355,7 +2355,7 @@ void clCSSceneCoinMilage::StateNext() {
                     found = 1;
                     break;
                 }
-                if (fn_80209338(g_characterId) > 0) {
+                if (CardReward_PickForCategory(g_characterId) > 0) {
                     found = 1;
                     break;
                 }

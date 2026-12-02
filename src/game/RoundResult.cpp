@@ -20,7 +20,7 @@ extern unsigned char g_raceEnded;
 extern PlayerData g_playerData;
 void DebugPrintf(const char *fmt, ...);
 void *memset(void *dst, int c, unsigned long n);
-unsigned char fn_801D5C88(PlayerData *data, int cc);
+unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
 }
 
@@ -74,7 +74,7 @@ static inline bool ShouldShowResult() {
             }
         } else {
             int cc = g_ccClass;
-            if (!RoundCupIsCompleted(pd, cc, cup, fn_801D5C88(pd, cc)) && g_raceEnded) {
+            if (!RoundCupIsCompleted(pd, cc, cup, PlayerData_AllCupsCleared3rd(pd, cc)) && g_raceEnded) {
                 return 1;
             }
         }

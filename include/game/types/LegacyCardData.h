@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_LEGACYCARDDATA_H
 #define GAME_TYPES_LEGACYCARDDATA_H
 
-/* The record a version 0/1 card unpacks into (0x1A0 bytes): fn_801D4FF4
+/* The record a version 0/1 card unpacks into (0x1A0 bytes): PlayerData_LoadFromCard
  * resets it with CardData_InitDefaults, card_unpack_legacy_dispatch fills
- * it (CardSaveData_Parser, card_unpack_v1) and fn_801D4118 converts it into
+ * it (CardSaveData_Parser, card_unpack_v1) and PlayerData_FromLegacyCard converts it into
  * PlayerData. Member names follow the card field names the parser reads
  * (the tag strings in CardSaveData_Parser's pool). Course order in the
  * [6] arrays is MR, DK, WC, PC, KP, RB. */

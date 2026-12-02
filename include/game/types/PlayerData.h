@@ -3,7 +3,7 @@
 
 /* The save record a card holds (0x1DC bytes). card_unpack fills it from a
  * version 2 card; the tag names in the comments are the card fields it reads
- * (fn_801D4118 converts an older card, LegacyCardData.h).
+ * (PlayerData_FromLegacyCard converts an older card, LegacyCardData.h).
  * Keep the member count at 42 or below and leave padding unnamed: a C++
  * copy of a struct with more than 42 members becomes an out-of-line
  * __as call, and named padding would be copied too. CardRW_DataRepair_Page
@@ -47,7 +47,7 @@ struct PlayerData {
     /* 0x1BA */ unsigned char cupRank[3][8]; /* RESULT-GP-50/100/150-xx */
     /* 0x1D4 */ unsigned int lastClearCupClass; /* LAST-CLEAR-CUP-CLASS-TAG */
     /* 0x1D8 */ unsigned char lastClearCupUra; /* LAST-CLEAR-CUP-URA-TAG (round >= 4) */
-    /* 0x1D9 */ signed char cardState; /* card format version (fn_801D4FF4: 2 = current, 0/1 = legacy) */
+    /* 0x1D9 */ signed char cardState; /* card format version (PlayerData_LoadFromCard: 2 = current, 0/1 = legacy) */
     /* 0x1DA */ signed char streak; /* RANKIN-TAG */
 };
 

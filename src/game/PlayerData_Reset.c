@@ -9,7 +9,7 @@ extern unsigned char lbl_806D12E4[3];
  * `mr r3, base` to the last block; register allocation coalesces and deletes it,
  * which makes MWCC schedule that block again after allocation and gives the
  * target's epilogue order (lwz r31 / lwz r0 / lwz r30). regalloc_patterns 96. */
-unsigned char *fn_801D7610(PlayerData *self, unsigned char updateVolume) {
+unsigned char *PlayerData_Reset(PlayerData *self, unsigned char updateVolume) {
     int i;
     unsigned char *p;
     int j;

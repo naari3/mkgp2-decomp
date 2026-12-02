@@ -14,8 +14,8 @@ struct clCardErrCheck {
 };
 
 extern "C" {
-extern int lbl_806D19D0;
-extern int lbl_806D19D4;
+extern int g_cardErrorCode;
+extern int g_cardErrorAction;
 extern const char lbl_806DA840[7];
 extern const char lbl_803BFEF8[];
 void DebugPrintf(const char *fmt, ...);
@@ -43,30 +43,30 @@ static inline int MapCommonCardError(int code) {
     int handled;
     switch (code) {
     case 101:
-        lbl_806D19D0 = 0x33;
+        g_cardErrorCode = 0x33;
         handled = 1;
-        lbl_806D19D4 = 6;
+        g_cardErrorAction = 6;
         break;
     case 102:
-        lbl_806D19D0 = 0x34;
+        g_cardErrorCode = 0x34;
         handled = 1;
-        lbl_806D19D4 = 7;
+        g_cardErrorAction = 7;
         break;
     case 100:
     case 104:
-        lbl_806D19D0 = 0x35;
+        g_cardErrorCode = 0x35;
         handled = 1;
-        lbl_806D19D4 = 6;
+        g_cardErrorAction = 6;
         break;
     case 105:
-        lbl_806D19D0 = 0x36;
+        g_cardErrorCode = 0x36;
         handled = 1;
-        lbl_806D19D4 = 7;
+        g_cardErrorAction = 7;
         break;
     case 106:
-        lbl_806D19D0 = 0x37;
+        g_cardErrorCode = 0x37;
         handled = 1;
-        lbl_806D19D4 = 7;
+        g_cardErrorAction = 7;
         break;
     default:
         handled = 0;
@@ -75,53 +75,53 @@ static inline int MapCommonCardError(int code) {
     return handled;
 }
 
-extern "C" int fn_801FDA78(int code) {
-    lbl_806D19D0 = 0;
-    lbl_806D19D4 = 0;
+extern "C" int CardErr_CheckSave(int code) {
+    g_cardErrorCode = 0;
+    g_cardErrorAction = 0;
     if (MapCommonCardError(code)) {
-        return lbl_806D19D4;
+        return g_cardErrorAction;
     }
     switch (code) {
     case 1:
         break;
     case 2:
-        lbl_806D19D0 = 1;
-        lbl_806D19D4 = 5;
+        g_cardErrorCode = 1;
+        g_cardErrorAction = 5;
         break;
     default:
         card_save_trigger(1);
-        lbl_806D19D4 = 9;
+        g_cardErrorAction = 9;
         break;
     }
-    return lbl_806D19D4;
+    return g_cardErrorAction;
 }
 
-extern "C" int fn_801FDB90(int code) {
-    lbl_806D19D0 = 0;
-    lbl_806D19D4 = 0;
+extern "C" int CardErr_CheckSaveAlt(int code) {
+    g_cardErrorCode = 0;
+    g_cardErrorAction = 0;
     if (MapCommonCardError(code)) {
-        return lbl_806D19D4;
+        return g_cardErrorAction;
     }
     switch (code) {
     case 1:
         break;
     case 2:
-        lbl_806D19D0 = 1;
-        lbl_806D19D4 = 5;
+        g_cardErrorCode = 1;
+        g_cardErrorAction = 5;
         break;
     default:
         card_save_trigger(0);
-        lbl_806D19D4 = 9;
+        g_cardErrorAction = 9;
         break;
     }
-    return lbl_806D19D4;
+    return g_cardErrorAction;
 }
 
-extern "C" int fn_801FDCA8(int code) {
-    lbl_806D19D0 = 0;
-    lbl_806D19D4 = 0;
+extern "C" int CardErr_CheckEject(int code) {
+    g_cardErrorCode = 0;
+    g_cardErrorAction = 0;
     if (MapCommonCardError(code)) {
-        return lbl_806D19D4;
+        return g_cardErrorAction;
     }
     switch (code) {
     case 1:
@@ -129,68 +129,68 @@ extern "C" int fn_801FDCA8(int code) {
     case 7:
     default:
         card_eject_init();
-        lbl_806D19D4 = 9;
+        g_cardErrorAction = 9;
         break;
     }
-    return lbl_806D19D4;
+    return g_cardErrorAction;
 }
 
-extern "C" int fn_801FDDA4(int code) {
-    lbl_806D19D0 = 0;
-    lbl_806D19D4 = 0;
+extern "C" int CardErr_CheckRead(int code) {
+    g_cardErrorCode = 0;
+    g_cardErrorAction = 0;
     if (MapCommonCardError(code)) {
-        return lbl_806D19D4;
+        return g_cardErrorAction;
     }
     switch (code) {
     case 1:
         break;
     case 4:
-        lbl_806D19D4 = 1;
+        g_cardErrorAction = 1;
         break;
     case 3:
-        if (Sci2Card_GetUnpackStatusCode() == 6) lbl_806D19D4 = 2;
+        if (Sci2Card_GetUnpackStatusCode() == 6) g_cardErrorAction = 2;
         break;
     case 103:
-        lbl_806D19D4 = 3;
+        g_cardErrorAction = 3;
         break;
     case 5:
-        lbl_806D19D4 = 4;
+        g_cardErrorAction = 4;
         break;
     case 2:
     case 6:
     default:
         DebugPrintf(lbl_806DA840, lbl_803BFEF8, 0xD7);
         card_send_read_cmd_init();
-        lbl_806D19D4 = 9;
+        g_cardErrorAction = 9;
         break;
     }
-    return lbl_806D19D4;
+    return g_cardErrorAction;
 }
 
-extern "C" int fn_801FDF20(void) {
+extern "C" int CardErr_CheckPing(void) {
     int code = Sci2Card_GetPrintErrorCode();
-    lbl_806D19D0 = 0;
-    lbl_806D19D4 = 0;
+    g_cardErrorCode = 0;
+    g_cardErrorAction = 0;
     if (code == 100) {
-        lbl_806D19D0 = 0;
-        lbl_806D19D4 = 9;
+        g_cardErrorCode = 0;
+        g_cardErrorAction = 9;
         return 9;
     }
     if (MapCommonCardError(code)) {
-        return lbl_806D19D4;
+        return g_cardErrorAction;
     }
     if (code != 1) {
         card_send_ping_cmd_init();
-        lbl_806D19D4 = 9;
+        g_cardErrorAction = 9;
     }
-    return lbl_806D19D4;
+    return g_cardErrorAction;
 }
 
-extern "C" int fn_801FE030(int code, unsigned char clean) {
-    lbl_806D19D0 = 0;
-    lbl_806D19D4 = 0;
+extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
+    g_cardErrorCode = 0;
+    g_cardErrorAction = 0;
     if (MapCommonCardError(code)) {
-        return lbl_806D19D4;
+        return g_cardErrorAction;
     }
     switch (code) {
     case 1:
@@ -201,8 +201,8 @@ extern "C" int fn_801FE030(int code, unsigned char clean) {
             DebugPrintf(lbl_806DA840, lbl_803BFEF8, 0x6D);
             card_send_cleaning_cmd_init();
         }
-        lbl_806D19D4 = 9;
+        g_cardErrorAction = 9;
         break;
     }
-    return lbl_806D19D4;
+    return g_cardErrorAction;
 }

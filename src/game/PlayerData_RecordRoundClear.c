@@ -41,7 +41,7 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     }
     return all;
 }
-void fn_801D680C(PlayerData *self, int cup, int round, unsigned char update) {
+void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned char update) {
     lbl_806D09C8 = -1;
     if (update) {
         PlayerData old = *self;

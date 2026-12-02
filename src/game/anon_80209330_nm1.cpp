@@ -36,20 +36,20 @@ static inline int *MakeShuffledItems(int *table, int count) {
     return items;
 }
 
-int fn_80209338(int cat) {
+int CardReward_PickForCategory(int cat) {
     if (cat < 0 || cat >= 13) {
         return -1;
     }
     PlayerData *pd = &g_playerData;
     int result = -1;
-    if (!fn_801D6F30(pd, 0x24, 0)) {
+    if (!PlayerData_HasItem(pd, 0x24, 0)) {
         result = 0x24;
     }
     if (result < 0) {
         int *ids = new int[5];
         Shuffle(ids, lbl_804EC5E8 + cat * 5, 5);
         for (int i = 0; i < 5; i++) {
-            if (!fn_801D6F30(pd, ids[i], 0)) {
+            if (!PlayerData_HasItem(pd, ids[i], 0)) {
                 result = ids[i];
                 break;
             }
@@ -59,7 +59,7 @@ int fn_80209338(int cat) {
     if (result < 0) {
         int *ids = MakeShuffledItems(lbl_804EC5E8, 65);
         for (int i = 0; i < 65; i++) {
-            if (!fn_801D6F30(pd, ids[i], 0)) {
+            if (!PlayerData_HasItem(pd, ids[i], 0)) {
                 result = ids[i];
                 break;
             }

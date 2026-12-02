@@ -61,7 +61,7 @@ struct clSpriteViewer : clJobRunner {
     }
 };
 
-extern "C" clSpriteViewer *fn_801D4060() {
+extern "C" clSpriteViewer *clSpriteViewer_Create() {
     return new clSpriteViewer;
 }
 

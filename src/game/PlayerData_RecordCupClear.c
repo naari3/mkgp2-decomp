@@ -1,6 +1,6 @@
 #include "game/PlayerDataProgressPrivate.h"
 extern int lbl_806D09C8;
-void fn_801D6558(PlayerData *self, int cup, int mode, unsigned char update) {
+void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update) {
     int pending = lbl_806D09C8;
     unsigned char *flags = fn_8024F588();
     *(int *)(flags + 0x10) = pending;

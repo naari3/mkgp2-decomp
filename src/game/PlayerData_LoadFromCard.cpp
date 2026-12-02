@@ -5,14 +5,14 @@
 extern "C" {
 void DebugPrintf(const char *, ...);
 void *memcpy(void *, const void *, unsigned long);
-int fn_801D4DC0(void *, u8 *);
+int PlayerData_ReadCardVersion(void *, u8 *);
 void *bitpack_init(void *, void *, int, void *, u8);
 int bitpack_get_used_bytes(void *);
 int bitpack_get_used_bits(void *);
 u8 card_unpack(PlayerData *, void *, u8);
 void CardData_InitDefaults(LegacyCardData *, int);
 u8 card_unpack_legacy_dispatch(LegacyCardData *, const void *, u8);
-u8 fn_801D4118(PlayerData *, LegacyCardData *);
+u8 PlayerData_FromLegacyCard(PlayerData *, LegacyCardData *);
 void MemoryManager_TimedFree(void *);
 void SetCardVolumeFlagByte(u8);
 extern char lbl_8039C718[];
@@ -21,7 +21,7 @@ extern u8 lbl_806D12AF;
 }
 void *operator new(size_t);
 void operator delete(void *);
-extern "C" u8 fn_801D4FF4(PlayerData *self, const void *raw, u8 publish) {
+extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publish) {
     const char *messages = lbl_8039C718;
     u8 result;
     int version;
@@ -32,7 +32,7 @@ extern "C" u8 fn_801D4FF4(PlayerData *self, const void *raw, u8 publish) {
     if (!raw) { DebugPrintf(messages + 0x19D0); return 0; }
     result = 0;
     memcpy(copy, raw, 0x45);
-    version = fn_801D4DC0(self, copy);
+    version = PlayerData_ReadCardVersion(self, copy);
     if (version < 0) return 0;
     self->cardState = version;
     pack = 0;
@@ -45,7 +45,7 @@ extern "C" u8 fn_801D4FF4(PlayerData *self, const void *raw, u8 publish) {
             CardData_InitDefaults(&legacy, 1);
             result = card_unpack_legacy_dispatch(&legacy, raw, 0);
             if (result == 0) DebugPrintf(messages + 0x19E0);
-            if (result == 1) result = fn_801D4118(self, &legacy);
+            if (result == 1) result = PlayerData_FromLegacyCard(self, &legacy);
             if (result == 0) DebugPrintf(messages + 0x19FC);
             DebugPrintf(messages + 0x1A14);
         } else { DebugPrintf(messages + 0x1A20); return 0; }

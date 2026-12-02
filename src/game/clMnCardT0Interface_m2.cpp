@@ -10,8 +10,8 @@
 extern "C" {
 extern int lbl_806D19C8;
 extern const int lbl_806DA848;
-extern int lbl_806D19D0;
-extern int lbl_806D19D4;
+extern int g_cardErrorCode;
+extern int g_cardErrorAction;
 extern char lbl_803BFE48[];
 extern const float lbl_806DA830;
 extern const float lbl_806DA834;
@@ -22,7 +22,7 @@ void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *a, TextManager *tm, int mode);
 void card_eject_init(void);
-void fn_801D7610(PlayerData *data, int mode);
+void PlayerData_Reset(PlayerData *data, int mode);
 }
 
 #include "game/types/CardEjectTask.h"
@@ -38,12 +38,12 @@ static inline bool IsSceneActive(FlowController *self) {
 extern "C" void fn_801FD830(FlowController *self) {
     bool active = IsSceneActive(self);
     if (!active) {
-        if (lbl_806D19D4 == 7) {
+        if (g_cardErrorAction == 7) {
             card_eject_init();
-            fn_801D7610(&g_playerData, 1);
+            PlayerData_Reset(&g_playerData, 1);
             FlowSceneList *owner = self->owner;
             fn_801F4DF0(owner, new CardEjectTask(100), 0);
-        } else if (lbl_806D19D4 == 6 || lbl_806D19D4 == 5) {
+        } else if (g_cardErrorAction == 6 || g_cardErrorAction == 5) {
             FlowSceneList *owner = self->owner;
             fn_801F4DF0(owner, new CardEjectTask(100), 0);
         }

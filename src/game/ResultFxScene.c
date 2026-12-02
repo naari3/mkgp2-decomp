@@ -81,7 +81,7 @@ extern void fn_8019FF8C(void *spr, short id, struct SpritePos *out);
 extern void dtor_80082960();
 
 
-extern unsigned char fn_801D5C88(void *data, int cc);
+extern unsigned char PlayerData_AllCupsCleared3rd(void *data, int cc);
 extern void fn_8013D50C(void *h, float sx, float sy, float sz, float a);
 extern int g_ccClass;
 extern int g_roundIndex;
@@ -388,7 +388,7 @@ clCSPartsConquer::clCSPartsConquer() {
     f24 = -1;
     cc = g_ccClass;
     cup = g_cupId;
-    special = fn_801D5C88(&g_playerData, cc) == 1 ? 1 : 0;
+    special = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? 1 : 0;
     if (g_roundIndex <= 3) {
         special = 0;
     }

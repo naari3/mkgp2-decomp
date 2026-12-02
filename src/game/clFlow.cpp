@@ -263,7 +263,7 @@ void PreloadResource(int); int FlowTimer_Set(float);
 short *fn_801A0310(Sprite *, short);
 void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_ResetCommands_Neutral(void *, int);
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
-unsigned char fn_801D5A68(void *);
+unsigned char PlayerData_IsCurrentCupStageCleared(void *);
 void FlowCoinDisplay_Show(int);
 char *fn_801DAEC0_p17();
 }
@@ -342,7 +342,7 @@ CourseEnsureInput(); g_gameMode=0;
 child=new CourseClassTask;
 } else if (lbl_806D17F2) {
 CourseEnsureInput();
-if (fn_801D5A68(&g_playerData)) child=new CourseCupTask;
+if (PlayerData_IsCurrentCupStageCleared(&g_playerData)) child=new CourseCupTask;
 else child=new CourseRoundTask;
 } else {
 CourseEnsureInput(); child=new CourseFrameTask;
@@ -1428,7 +1428,7 @@ extern "C" void FlowCoinDisplay_Show(int player) {
 #pragma cplusplus off
 extern void SoundMgr_Play(int);
 
-void fn_801B7CAC(void) {
+void PlaySelectChangeSE(void) {
     SoundMgr_Play(5);
 }
 
@@ -1448,7 +1448,7 @@ void PlayCursorMoveSE(void) {
 #pragma cplusplus off
 extern void SoundMgr_Play(int);
 
-void fn_801B7C64(void) {
+void PlayDecideSE(void) {
     SoundMgr_Play(8);
 }
 
@@ -1457,7 +1457,7 @@ void fn_801B7C64(void) {
 #pragma cplusplus off
 extern void SoundMgr_Play(int);
 
-void fn_801B7C40(void) {
+void PlayKeyPressSE(void) {
     SoundMgr_Play(9);
 }
 
@@ -1466,7 +1466,7 @@ void fn_801B7C40(void) {
 #pragma cplusplus off
 extern void SoundMgr_Play(int);
 
-void fn_801B7C1C(void) {
+void PlayNameDecideSE(void) {
     SoundMgr_Play(8);
 }
 

@@ -20,7 +20,7 @@ extern void SoundMgr_PlaySE(int);
 extern void fn_8016C554(int);
 extern void fn_80192208(int);
 extern unsigned char RoundCupIsCompleted(void *, int, int, int);
-extern void fn_801D6558(void *, int, int, int);
+extern void PlayerData_RecordCupClear(void *, int, int, int);
 extern void PlayStats_OnMissionResult_Stub(void);
 extern void Empty_NokoNokoHook(int, int, int);
 extern unsigned char *fn_8024F588(void);
@@ -88,7 +88,7 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
             if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, afterFinal) == 1) {
                 result = 1;
             }
-            fn_801D6558(&g_playerData, g_cupId, afterFinal, 1);
+            PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 1);
         }
         PlayStats_OnMissionResult_Stub();
         CheckCard(g_roundIndex > 3, g_ccClass, CupIndex(g_cupId));
@@ -96,7 +96,7 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
             Empty_NokoNokoHook((int)hook, 0, text);
         }
     } else {
-        fn_801D6558(&g_playerData, g_cupId, afterFinal, 0);
+        PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 0);
         if (hook != 0) {
             Empty_NokoNokoHook((int)hook, -1, text);
         }

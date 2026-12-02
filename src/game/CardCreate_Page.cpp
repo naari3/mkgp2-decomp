@@ -4755,7 +4755,7 @@ extern "C"{
 
 
 extern PlayerData g_playerData;
-void fn_801D7610(void *, int);
+void PlayerData_Reset(void *, int);
 void Backup_PublishShadowCopy_Inline(void);
 void *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_IsRetryExhausted(void *card);
@@ -4862,7 +4862,7 @@ self->step = 1;
 self->blink = 0;
 self->tick = CardDataCheck_UI_data_803FDC58[self->step ].fn;
 self->error = 1;
-fn_801D7610(&g_playerData, 1);
+PlayerData_Reset(&g_playerData, 1);
 st = 1;
 card = Sci2Card_Singleton_Get();
 if (Sci2Card_IsRetryExhausted(card) == 1) {

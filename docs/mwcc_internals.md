@@ -59,7 +59,7 @@ and the source can be patched to print any decision (frontend included).
    block that lost a coalesced `mr`, got spill code or was changed by peephole
    is scheduled AGAIN, now with real registers (no opcode-rank key, and WAR/WAW
    on machine registers). Only blocks left untouched since step 4 keep their
-   pre-RA order. Example: the fn_801D7610 epilogue `lwz r30`/`lwz r0` order.
+   pre-RA order. Example: the PlayerData_Reset epilogue `lwz r30`/`lwz r0` order.
    The SBLOCK lines of mwtrace say which pass scheduled each block.
 
 ## Vreg numbering
@@ -330,7 +330,7 @@ original, something in the last block was deleted or inserted by regalloc.
 recompiles with the trace build's what-if knob `MWCC_TRACE_RESCHED=<block>`
 and reports blocks whose post-RA re-scheduling gives the target. On
 2026-11-09, of 183 near misses at 90-99.99%, three match with the last block or all blocks re-scheduled:
-fn_801D7610 and CardData_InitDefaults (last block / epilogue) and Update__8clNoDispFv
+PlayerData_Reset and CardData_InitDefaults (last block / epilogue) and Update__8clNoDispFv
 (block B31). The source fix is then to make regalloc change that block, e.g.
 with a copy that coalesces or ends up in the same register.
 

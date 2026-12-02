@@ -259,9 +259,9 @@ static inline float * CarObject_GetTransformMatrix(void * a0) { return ((float *
 #endif
 void SceneRender_SetViewportRect(void *, float, float, float, float, float, float);
 int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
-void fn_801D670C(PlayerData *);
-void fn_801D676C(PlayerData *);
-void fn_801D597C(PlayerData *);
+void PlayerProgress_MarkCourseVisited(PlayerData *);
+void PlayerProgress_MarkCourseCompleted(PlayerData *);
+void PlayerData_IncStreak(PlayerData *);
 void PlayStats_IncTaBestRecord(void);
 void TitleStats_CaptureRoundContext(void *, int, float);
 void TitleStats_FinalizeRace_PlayCountThenTitle(void *);

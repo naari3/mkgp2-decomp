@@ -31,11 +31,11 @@ extern int g_roundIndex;
 extern void fn_80209C88(void);
 extern void fn_80209AC4(int, int);
 extern int fn_80209A84(void);
-extern void fn_801D5F74(void *, int, unsigned char);
+extern void PlayerData_GrantItem(void *, int, unsigned char);
 extern int fn_80216988(int);
 extern CoinMilestone *fn_802169F4(int);
-extern int fn_80209338(int);
-extern int fn_80209330(void);
+extern int CardReward_PickForCategory(int);
+extern int CardReward_GetPicked(void);
 extern void DebugPrintf(const char *, ...);
 extern const ConstructPool lbl_8039C718;
 
@@ -45,9 +45,9 @@ static inline int RollRareItem(void) {
 
 static inline void GrantMilageItem(int character, const ConstructPool *pool) {
     int item;
-    fn_80209338(character);
-    item = fn_80209330();
-    fn_801D5F74(&g_playerData, item, 1);
+    CardReward_PickForCategory(character);
+    item = CardReward_GetPicked();
+    PlayerData_GrantItem(&g_playerData, item, 1);
     DebugPrintf(pool->grantMessage, item, 0x22B);
 }
 
@@ -84,7 +84,7 @@ void PlayerData_Construct(PlayerData *self, int character, int count, int b, int
                             g_roundIndex = r;
                             fn_80209C88();
                             fn_80209AC4(cup, round);
-                            fn_801D5F74(self, fn_80209A84(), 1);
+                            PlayerData_GrantItem(self, fn_80209A84(), 1);
                         }
                         self->cupRank[cc][cup - 1] = mode == 0 ? 5 : 10;
                     }

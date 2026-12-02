@@ -42,7 +42,7 @@ void YesNo_ShowButtonText(int);
 void card_send_cleaning_cmd_init();
 unsigned char card_cleaning_state_machine();
 int Sci2Card_GetPrintErrorCode();
-int fn_801FE030(int, int);
+int CardErr_CheckCleaning(int, int);
 void YesNo_SetChoice(int);
 void fn_801FE348();
 void fn_801F4D3C(void *);
@@ -50,7 +50,7 @@ void MsgPopup_Finish();
 void YesNo_Finish();
 void card_send_ping_cmd_init();
 unsigned char card_ping_state_machine();
-int fn_801FDF20();
+int CardErr_CheckPing();
 void Sci2Card_ResetRetryAndStatus();
 unsigned char Sci2Card_GetByteFlag1224();
 void card_send_read_cmd_init();
@@ -69,8 +69,8 @@ unsigned char card_read_tick(void);
 void MsgPopup_Close(void);
 void CardRegister_KickoffArm(void);
 int MsgPopup_GetCurrent(void);
-int fn_801FDDA4(int code);
-int fn_801FDCA8(int code);
+int CardErr_CheckRead(int code);
+int CardErr_CheckEject(int code);
 CardInfo *fn_801FE404(void);
 void fn_801FE588(CardInfo *info);
 void fn_801FE584(CardInfo *info);
@@ -79,7 +79,7 @@ void PlayerData_ResetForFlow(void);
 void MsgPopup_Open(int id);
 void fn_8020A7CC(Fader *f, int a, int b, int c);
 void card_eject_init(void);
-void fn_801D7610(PlayerData *data, int arg);
+void PlayerData_Reset(PlayerData *data, int arg);
 unsigned char card_eject_state_machine(void);
 unsigned char YesNo_GetPromptActive(void);
 int fn_801FE858(InputPlayer *input);
@@ -139,7 +139,7 @@ void clMnCardT00::CleanCard() {
         if (this->timeout <= 1) {
             retry = 0;
         }
-        switch (fn_801FE030(Sci2Card_GetPrintErrorCode(), retry)) {
+        switch (CardErr_CheckCleaning(Sci2Card_GetPrintErrorCode(), retry)) {
         case 0:
             MsgPopup_Close();
             YesNo_SetChoice(0);
@@ -194,7 +194,7 @@ void clMnCardT00::PrintCard() {
             break;
         }
         sel = -1;
-        switch (fn_801FDDA4(Sci2Card_GetPrintErrorCode())) {
+        switch (CardErr_CheckRead(Sci2Card_GetPrintErrorCode())) {
         case 0:
             fn_801FE588(fn_801FE404());
             fn_801FE584(fn_801FE404());
@@ -242,7 +242,7 @@ void clMnCardT00::PrintCard() {
         FaderTick(this->fader);
         if (input->Pressed(lbl_806DA860) || FaderDone(this->fader)) {
             card_eject_init();
-            fn_801D7610(&g_playerData, 1);
+            PlayerData_Reset(&g_playerData, 1);
             MsgPopup_Open(1);
             this->result = 3;
         }
@@ -251,7 +251,7 @@ void clMnCardT00::PrintCard() {
         if (!card_eject_state_machine()) {
             break;
         }
-        switch (fn_801FDCA8(Sci2Card_GetPrintErrorCode())) {
+        switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
         case 0:
             fn_8020A7CC(this->fader, 0, 0x78, 0x78);
             this->result = 4;
@@ -327,7 +327,7 @@ void clMnCardT00::Update() {
     case 2: CleanCard(); break;
     case 3:
         if (card_cleaning_state_machine() == 1) {
-            switch (fn_801FE030(Sci2Card_GetPrintErrorCode(), 0)) {
+            switch (CardErr_CheckCleaning(Sci2Card_GetPrintErrorCode(), 0)) {
             case 0:
                 MsgPopup_Close(); YesNo_SetChoice(0); this->active = 0;
                 fn_801FE348(); this->state = 7;
@@ -344,7 +344,7 @@ void clMnCardT00::Update() {
         break;
     case 4:
         if (card_ping_state_machine()) {
-            switch (fn_801FDF20()) {
+            switch (CardErr_CheckPing()) {
             default:
                 YesNo_SetChoice(0); this->active = 0; MsgPopup_Close();
                 Sci2Card_ResetRetryAndStatus(); this->state = 8; this->result = 0;

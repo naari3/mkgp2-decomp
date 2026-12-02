@@ -278,8 +278,8 @@ static TargetCup sBattleTargets[8] = {
 extern TitleCheckFn DetermineTitle_data_806CF220[1];
 extern TitleCheckFn DetermineTitle_data_806CF224[1];
 extern int g_characterId;
-extern unsigned char fn_801D5B8C(PlayerData *p, int a, int b, int c);
-extern unsigned char fn_801D59F8(PlayerData *p, int a, int b);
+extern unsigned char PlayerData_HasReachedRound(PlayerData *p, int a, int b, int c);
+extern unsigned char PlayerData_IsCupCleared150(PlayerData *p, int a, int b);
 int DetermineNameId(int score, int chara);
 unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);
@@ -382,7 +382,7 @@ static inline int CurrentNameScore(void)
     for (i = 0; i < 2; i++) {
         for (j = 1; j < 9; j++) {
             for (k = 0; k < 8; k++) {
-                if (fn_801D5B8C(&g_playerData, i, j, k) == 1) {
+                if (PlayerData_HasReachedRound(&g_playerData, i, j, k) == 1) {
                     score++;
                 }
             }
@@ -394,7 +394,7 @@ static inline int CurrentNameScore(void)
 
         for (cup = 1; cup < 9; cup++) {
             for (variant = 0; variant < 2; variant++) {
-                if (fn_801D59F8(&g_playerData, cup, variant) == 1) {
+                if (PlayerData_IsCupCleared150(&g_playerData, cup, variant) == 1) {
                     score += 4;
                 }
             }
@@ -439,7 +439,7 @@ extern int g_coinsCollectedBySlot[4];
 extern int *fn_8016CB44(void);
 extern int g_kartVariant;
 extern int GetCoinMilage(PlayerData *p);
-extern signed char fn_801D5970(PlayerData *p);
+extern signed char PlayerData_GetStreak(PlayerData *p);
 
 #include "game/types/Int4.h"
 

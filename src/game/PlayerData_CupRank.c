@@ -4,11 +4,11 @@ extern int g_roundIndex;
 extern int g_ccClass;
 extern int g_cupId;
 
-int fn_801D5970(PlayerData *p) {
+int PlayerData_GetStreak(PlayerData *p) {
     return p->streak;
 }
 
-void fn_801D597C(PlayerData *p) {
+void PlayerData_IncStreak(PlayerData *p) {
     if (++p->streak > 31) {
         p->streak = 31;
     }
@@ -16,7 +16,7 @@ void fn_801D597C(PlayerData *p) {
 
 
 
-int fn_801D59A0(PlayerData *p, int cc, int cup) {
+int PlayerData_GetCupRank(PlayerData *p, int cc, int cup) {
     if (cc < 0 || cc > 2) {
         return 0;
     }
@@ -54,7 +54,7 @@ static inline int RankReached(PlayerData *p, int cc, int cup, int round) {
     return 0;
 }
 
-int fn_801D59F8(PlayerData *p, int cup, int flag) {
+int PlayerData_IsCupCleared150(PlayerData *p, int cup, int flag) {
     int round = 7;
     int need;
     if (flag == 0) {
@@ -78,7 +78,7 @@ int fn_801D59F8(PlayerData *p, int cup, int flag) {
     return 0;
 }
 
-int fn_801D5A68(PlayerData *p) {
+int PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
     int need;
     int cc;
     int cup;
@@ -134,7 +134,7 @@ int RoundIsUnlocked(PlayerData *p, int round) {
     return 0;
 }
 
-int fn_801D5B8C(PlayerData *p, int cc, int cup, int round) {
+int PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round) {
     return RankReached(p, cc, cup, round);
 }
 

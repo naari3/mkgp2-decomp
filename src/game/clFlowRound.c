@@ -659,8 +659,8 @@ void Sprite_Destroy(void *spr, int flag);
 void Sprite_SetupAnim(void *spr, int id, int a, int b);
 void fn_801699D8(int a, int b);
 void fn_8019FF6C(void *spr, int flag);
-void fn_801B7C64(void);
-void fn_801B7CAC(void);
+void PlayDecideSE(void);
+void PlaySelectChangeSE(void);
 void fn_801B8434(void);
 void FlowGuide_Close(void);
 CourseParams *CupCourse_GetRoundEntry(int round);
@@ -831,7 +831,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
             fn_801C9288((::clFlowRound *)self, self->round, 4);
             PlaceArrows(self);
             SetTitle(self, self->round);
-            fn_801B7CAC();
+            PlaySelectChangeSE();
             flag = self->flag168;
             if (flag != 0) {
                 if (self->mode == 1 && self->round <= 1) {
@@ -876,7 +876,7 @@ extern "C" int clFlowRound_Update(clFlowRound *self) {
                     self->x7C = 0x25;
                 }
                 self->x90 = lbl_806D9D48;
-                fn_801B7C64();
+                PlayDecideSE();
                 self->show164 = 0;
                 self->show165 = 0;
             }

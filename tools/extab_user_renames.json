@@ -10378,7 +10378,7 @@
     "@1047": "@etb_80014AF0",
     "@1048": "@eti_80027F14"
   },
-  "game/fn_801D4FF4.cpp": {
+  "game/PlayerData_LoadFromCard.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -14086,7 +14086,7 @@
     "strstr__5view8FPCcPCc": "strstr",
     "DMAChannelManager_Init__5view8Fv": "DMAChannelManager_Init",
     "fn_8017CE1C__5view8Fv": "fn_8017CE1C",
-    "fn_801D7610__5view8FPvi": "fn_801D7610",
+    "PlayerData_Reset__5view8FPvi": "PlayerData_Reset",
     "fn_8017F538__5view8FUiPviiUi": "fn_8017F538",
     "lbl_806D15FC__5view9": "lbl_806D15FC",
     "fn_802029EC__5view9Fv": "fn_802029EC",
@@ -15520,7 +15520,7 @@
     "@151": "@etb_8001224C",
     "@152": "@eti_800270EC"
   },
-  "src/game/fn_801D680C.c": {
+  "src/game/PlayerData_RecordRoundClear.c": {
     "@173": "@etb_80015314",
     "@174": "@eti_80028100"
   },

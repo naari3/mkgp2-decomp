@@ -20,7 +20,7 @@ void SetRumbleMode(int, int, int);
 void Sprite_SetupAnim(void *, int, int, int);
 void SpriteHandle_Destroy(int);
 void Sprite_Destroy(void *, int);
-void fn_801B7C64();
+void PlayDecideSE();
 void FlowTimer_Set(float);
 int fn_801C1F88(ClassExit *self) {
     AnimIds selected = lbl_8039AA08;
@@ -65,7 +65,7 @@ int fn_801C1F88(ClassExit *self) {
         self->handle1C = 0;
         self->timeLeft = lbl_806D9AF8;
         lbl_806D184C = -1;
-        fn_801B7C64();
+        PlayDecideSE();
     }
     FlowTimer_Set(self->timeLeft);
     return self->next;

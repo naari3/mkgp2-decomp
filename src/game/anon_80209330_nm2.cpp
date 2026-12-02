@@ -19,17 +19,17 @@ int fn_80209AC4(int a, int b) {
     cc += b >= 4 ? 1 : 0;
     switch (cc) {
     case 0:
-        if (fn_801D5B8C(&g_playerData, cls, a, b) == 1) {
+        if (PlayerData_HasReachedRound(&g_playerData, cls, a, b) == 1) {
             result = lbl_806D02DC;
         } else {
             result = (lbl_804EC568 + row * 4)[b];
-            if (fn_801D6F30(&g_playerData, result, 0) == 1) {
+            if (PlayerData_HasItem(&g_playerData, result, 0) == 1) {
                 result = lbl_806D02DC;
             }
         }
         break;
     case 1:
-        if (b == 7 && !fn_801D5B8C(&g_playerData, cls, a, 7)) {
+        if (b == 7 && !PlayerData_HasReachedRound(&g_playerData, cls, a, 7)) {
             result = lbl_806D02DC;
         }
         break;
@@ -37,7 +37,7 @@ int fn_80209AC4(int a, int b) {
         result = lbl_806D02DC;
         break;
     case 3:
-        if (b == 7 && !fn_801D5B8C(&g_playerData, cls, a, 7)) {
+        if (b == 7 && !PlayerData_HasReachedRound(&g_playerData, cls, a, 7)) {
             result = lbl_806D02DC;
         }
         break;

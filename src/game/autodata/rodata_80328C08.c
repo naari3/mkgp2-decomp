@@ -20,8 +20,8 @@ extern void fn_80124DF8();
 extern void fn_8017FD68();
 extern void fn_801B7624();
 extern void clFlow_Create();
-extern void fn_801D39BC();
-extern void fn_801D4060();
+extern void clFlashViewer_Create();
+extern void clSpriteViewer_Create();
 extern void fn_801F63A4();
 extern void fn_8020A3FC();
 extern void fn_80248248();
@@ -102,10 +102,10 @@ void * const main_rodata_80328C94[63] = {
     (void *)MiniGame_CreateByCourseid,
     (void *)&lbl_80328C58,
     (void *)0x10000,
-    (void *)fn_801D4060,
+    (void *)clSpriteViewer_Create,
     (void *)&lbl_80328C68,
     0,
-    (void *)fn_801D39BC,
+    (void *)clFlashViewer_Create,
     (void *)&lbl_80328C78,
     0,
     (void *)fn_801B7624,

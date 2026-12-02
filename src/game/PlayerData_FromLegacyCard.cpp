@@ -7,14 +7,14 @@ extern "C" {
 int Items_ResolveOwnedAlias(LegacyCardData *, int);
 unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData *, int, unsigned char);
 int ItemAlias_DestToSource(int, unsigned char *);
-void fn_801D5F74(PlayerData *, int, int);
+void PlayerData_GrantItem(PlayerData *, int, int);
 extern RankLog *lbl_806D10A0;
 unsigned char get_title_result(RankLog *, int *, int *, int *);
 }
 static inline RankLog *GetSnapshotRankLog() {
     return SINGLETON_INSTANCE(lbl_806D10A0);
 }
-extern "C" int fn_801D4118(PlayerData *self, LegacyCardData *card) {
+extern "C" int PlayerData_FromLegacyCard(PlayerData *self, LegacyCardData *card) {
     if (card == 0) return 0;
     self->name[0] = card->name[0];
     self->name[1] = card->name[1];
@@ -26,7 +26,7 @@ extern "C" int fn_801D4118(PlayerData *self, LegacyCardData *card) {
     for (int i = 0; i < 60; i++) {
         int item = Items_ResolveOwnedAlias(card, i);
         if (Items_PlayerOwnsAnyAlias(card, item, 1) == 1) {
-            fn_801D5F74(self, ItemAlias_DestToSource(item, 0), 0);
+            PlayerData_GrantItem(self, ItemAlias_DestToSource(item, 0), 0);
         }
     }
     int course;

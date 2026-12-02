@@ -1331,7 +1331,7 @@ compiler.
 ### clSpriteViewer (2026-12-01)
 
 `game/fn_801D3A70.cpp`, `fn_801D3B7C.cpp`, `fn_801D3FF0.c` and
-`fn_801D4060.cpp` (with three autodata pieces) are one unit again,
+`clSpriteViewer_Create.cpp` (with three autodata pieces) are one unit again,
 `game/clSpriteViewer.cpp` (0x801D3A70..0x801D4118), `class clSpriteViewer :
 public clJobRunner`, the same shape and flags as its neighbour
 `fn_801D3480.cpp` (clFlashViewer): `-inline deferred -rostr`, factory first

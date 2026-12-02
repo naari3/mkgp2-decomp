@@ -34,7 +34,7 @@ extern PlayerData g_playerData;
 extern int g_characterId, g_ccClass, g_cupId;
 extern void *lbl_806D10A0;
 void TaRecord_InsertResult(void *, int, int, int, int, float);
-unsigned char fn_801D5C88(void *, int);
+unsigned char PlayerData_AllCupsCleared3rd(void *, int);
 void SetCourseParams(unsigned int, int, int, int);
 void fn_8011F994(int on);
 void fn_801493B0(void *d);
@@ -599,7 +599,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
     case 2:
         if (!value) panel = new clCSPartsKart(0, 0, 1, 0);
         else {
-            int count = fn_801D5C88(&g_playerData, g_ccClass) == 1 ? 10 : 5;
+            int count = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1 ? 10 : 5;
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 8; j++) {
                     if ((unsigned int)j < value) g_playerData.cupRank[i][j] = count;

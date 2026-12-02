@@ -442,7 +442,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   with SR on the offset IV is numbered before the hoisted address;
   `types[i++].name` keeps lwzx but puts the increment after the load (2
   words); index types, pointer walks and byte offsets do not help.
-  fn_801D4DC0 (unroll pragmas): a plain 0x45-byte loop gives the target
+  PlayerData_ReadCardVersion (unroll pragmas): a plain 0x45-byte loop gives the target
   shape with sum/raw swapped (r29/r30); inline helpers do not fix it.
   clStaffrollTask::v0C: Fade_Update wants lbl_806D8674 as a backend temp
   (probably float literals TU-wide); named locals do not. clEnemyThink::
@@ -473,7 +473,7 @@ strings). Tried without result, so start elsewhere or with a new idea:
   loops and declaration forms do not move them. TripleBladeRing_SetWorldYaw:
   CSE of lbl_806D5028 (phase add and `K - phases[i]`) swaps two FPR pairs;
   `+=` and operand order do not change it. regfix fix (automatic search)
-  on fn_801D4DC0 and CourseScene_Load: no match.
+  on PlayerData_ReadCardVersion and CourseScene_Load: no match.
 - (lane 2, 2026-12-02) Removed in clEnemyRunInterface: the volatile
   coefficient reads and subtract_vector/set_scaled; the real cause was
   `set_vector` writing through `volatile Vec &`. Lesson: look for a volatile
@@ -667,7 +667,7 @@ Tried without result this round:
 - bitpack_init byte-offset walk: `self->schema[i]` (from 0 or from the
   pre-set `i`), an `e = &self->schema[i]` local, `slots * width`: 24 lines;
   an `e++` pointer walk: 26; the `schema` parameter: 89.
-- CardData_InitDefaults / fn_801D7610 epilogue order: compiler versions
+- CardData_InitDefaults / PlayerData_Reset epilogue order: compiler versions
   1.0 to 3.0a5.2 do not give either target order for the plain form.
 - fn_80184928 ShiftWindow `(size_t)&head[1]`: `head[1].x` or `head[0].x`
   is 2 lines (MWCC loads through `older` instead of the stack slot);
@@ -714,7 +714,7 @@ Tried without result this round:
   all differ (also in .sdata2 order).
 - #align4 sweep: clMrrDisp2, clCSSceneTest and the EffectSteeringCtor block
   were not needed (removed, c2f10c37c); the other 14 are.
-- fn_801D4DC0 checksum unroll pragmas: the plain `*raw++` loop is 86 lines
+- PlayerData_ReadCardVersion checksum unroll pragmas: the plain `*raw++` loop is 86 lines
   off under 1.3.2 and 2.0 to 2.7 (152 under 1.2.5n); `raw[i]`: 97.
 - acsocket_nm2/3/4 `opt_lifetimes off`: without it, together with any of
   the five natural staging-header forms, main.dol differs.
@@ -1284,7 +1284,7 @@ Tried without result this round:
   register and re-extends at each later test). No locals, either
   declaration order, split declaration and assignment, `sub` declared in
   the loop or in the `if`, `sub = kind - 3`: 6 to 44 lines.
-  fn_801D4DC0 / Card_VerifyChecksum 16-byte checksum groups: a plain
+  PlayerData_ReadCardVersion / Card_VerifyChecksum 16-byte checksum groups: a plain
   `for (i = 0; i < 0x45; i++) sum += *raw++;` (also indexed, while, do,
   counting down, count in a local, in an inline parameter, as sizeof) is
   unrolled by IRO with a factor that depends on `opt_unroll_count` but is
@@ -1322,18 +1322,18 @@ piece of the port's C++ ABI bridge) and from typed members.
   the include), or the copy is a block copy. Still separate: the hand
   fakematches in CardSave_Tick_CaptureAndStart and card_read_state_machine
   (g_playerData_p23; the natural copy gives a different block split),
-  and the PlayerProgress pointer steps in fn_801D670C/676C. The TA scene
+  and the PlayerProgress pointer steps in PlayerProgress_MarkCourseVisited/676C. The TA scene
   (anon_8021BC44Types) now uses PlayerData and copies its TaEntry through
   a cast on `raceTime`.
 - Card records (12-02, lane 2): PlayerData member names follow the card
   tags card_unpack reads (the strings in its pool: LAST-GET-ITEM, MISS-GP,
   CAMERA-TAG, LIVE-TAG, COUNTRY, PLAYCOUNT-TAG, LAST-CLEAR-CUP-*,
   RANKIN-TAG, TA-RECORD-*; completed/visited are `[2][8][4]`, GHOST and
-  WIN-GHOST). card_unpack, card_pack, fn_801D7610/680C, PlayerData_Construct
-  and fn_801D4FF4 take PlayerData. Version 0/1 cards unpack into
+  WIN-GHOST). card_unpack, card_pack, PlayerData_Reset/680C, PlayerData_Construct
+  and PlayerData_LoadFromCard take PlayerData. Version 0/1 cards unpack into
   `LegacyCardData` (include/game/types/LegacyCardData.h, named from the
   CardSaveData_Parser tags), used by CardData_InitDefaults, the two legacy
-  parsers, the dispatch, fn_801D4118 and Items. The parser's row loops keep
+  parsers, the dispatch, PlayerData_FromLegacyCard and Items. The parser's row loops keep
   byte pointers (typed loops change the strength reduction). The card part
   of lbl_80598A60 is part of `BackupData`.
 - Backup record (12-02, lane 2): lbl_80598A60 is one `BackupData`

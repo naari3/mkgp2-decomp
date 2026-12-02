@@ -110,8 +110,8 @@ void RankLog_OnRoundComplete(RankLog *log);
 RoundResult *fn_8024F588(void);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
-unsigned char fn_801D5C88(PlayerData *data, int cc);
-unsigned char fn_801D5B8C(void *data, int cc, int cup, int mode);
+unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
+unsigned char PlayerData_HasReachedRound(void *data, int cc, int cup, int mode);
 }
 
 static inline ItemMsgWnd *ItemMsg_Get() {

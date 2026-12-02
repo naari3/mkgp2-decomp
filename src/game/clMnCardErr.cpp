@@ -10,8 +10,8 @@
 extern "C" {
 extern int lbl_806D19C8;
 extern const int lbl_806DA848;
-extern int lbl_806D19D0;
-extern int lbl_806D19D4;
+extern int g_cardErrorCode;
+extern int g_cardErrorAction;
 
 extern const float lbl_806DA830;
 extern const float lbl_806DA834;
@@ -22,7 +22,7 @@ void fn_8020A7CC(FlowFader *fader, int a, int b, int c);
 void *fn_801F8E58(void);
 void fn_801F8A34(void *a, TextManager *tm, int mode);
 void card_eject_init(void);
-void fn_801D7610(PlayerData *data, int mode);
+void PlayerData_Reset(PlayerData *data, int mode);
 }
 
 
@@ -41,7 +41,7 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     }
     fn_801F93EC(&texts[0], x, lbl_806DA830);
     texts[1].visible = 1;
-    if (lbl_806D19D4 == 5) {
+    if (g_cardErrorAction == 5) {
         if (isJapanese() == 0) {
             x = lbl_806DA838;
             TexMgr_SetTexture(&texts[1], "\203J\201[\203h\202\252\202\240\202\350\202\334\202\271\202\361");
@@ -55,11 +55,11 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     } else {
         if (isJapanese() == 0) {
             x = lbl_806DA830;
-            TexMgr_SetTexture(&texts[1], "\203G\203\211\201[\203R\201[\203h\201FE%02d", lbl_806D19D0);
+            TexMgr_SetTexture(&texts[1], "\203G\203\211\201[\203R\201[\203h\201FE%02d", g_cardErrorCode);
         } else {
             x = lbl_806DA834;
             fn_801F8FCC(&texts[1], 1);
-            TexMgr_SetTexture(&texts[1], "ERROR CODE\201FE%02d", lbl_806D19D0);
+            TexMgr_SetTexture(&texts[1], "ERROR CODE\201FE%02d", g_cardErrorCode);
             fn_801F8E90(&texts[1]);
         }
         fn_801F93EC(&texts[1], x, lbl_806DA83C);

@@ -118,7 +118,7 @@ void fn_8011F804(int, float, float);
 void fn_80120A08(int);
 void fn_8019FF6C(RefillSprite *, int);
 unsigned char fn_8019FF8C(RefillSprite *, int, void *);
-unsigned char fn_801D6F30(PlayerData *, int, int);
+unsigned char PlayerData_HasItem(PlayerData *, int, int);
 int isJapanese();
 void TexMgr_SetTexture(TextManager *, const char *, ...);
 void fn_801F93EC(TextManager *, float, float);
@@ -1067,7 +1067,7 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     choice->groups[2]->sprite->layer = 6;
     choice->groups[3]->sprite->layer = 6;
     choice->groups[0]->sprite->layer = 6;
-    if (fn_801D6F30(&g_playerData, 63, 0) == 1) {
+    if (PlayerData_HasItem(&g_playerData, 63, 0) == 1) {
         SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], 0x13b9, 0x13be);
         choice->resource = 0x13be;
     }
@@ -1277,7 +1277,7 @@ int clFlowItem::Update() {
             i = 0;
             do {
                 id = PlayerData_ResolveUnlockedIdByIndex(pd, pd->selected[0]);
-                ok = fn_801D6F30(pd, id, 0);
+                ok = PlayerData_HasItem(pd, id, 0);
                 if (ok == 0) {
                     break;
                 }

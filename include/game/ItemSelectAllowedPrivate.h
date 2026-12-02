@@ -7,7 +7,7 @@ struct ItemSelectionDefaults { int values[3]; };
 extern int g_cupId, g_roundIndex;
 extern unsigned char lbl_806D1264[3], lbl_806D12AD;
 extern PlayerData g_playerData;
-extern unsigned char fn_801D6F30(PlayerData *, int, int);
+extern unsigned char PlayerData_HasItem(PlayerData *, int, int);
 extern void DebugPrintf(const char *, ...);
 
 static inline unsigned char IsSpecialItemRound(void) {
@@ -30,7 +30,7 @@ static inline int SelectRoundItem(const int (*table)[4][3], int cup, int round, 
         if (item == 0x39) replacement = 0x3A;
         else if (item == 0x32) replacement = 0x33;
         else if (item == 0x3D) replacement = 0x3F;
-        if (replacement != 0 && fn_801D6F30(player, replacement, 0) == 1)
+        if (replacement != 0 && PlayerData_HasItem(player, replacement, 0) == 1)
             item = replacement;
     }
     return item;

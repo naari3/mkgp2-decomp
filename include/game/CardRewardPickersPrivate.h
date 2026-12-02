@@ -19,9 +19,9 @@ extern int g_roundIndex;
 extern int lbl_806D02E4;
 extern const int lbl_804EC5E8[];
 extern const ItemList CardSnapshot_ResolveCommonItems_data_804EC7D4[2];
-unsigned char fn_801D6F30(PlayerData *pd, int item, int mode);
-void fn_801D7610(PlayerData *pd, int a);
-unsigned char fn_801D4FF4(PlayerData *pd, void *src, int a);
+unsigned char PlayerData_HasItem(PlayerData *pd, int item, int mode);
+void PlayerData_Reset(PlayerData *pd, int a);
+unsigned char PlayerData_LoadFromCard(PlayerData *pd, void *src, int a);
 unsigned char IsCardValid(void);
 int Rand15(void);
 int WrapInRange(int v, int lo, int hi);
@@ -31,14 +31,14 @@ extern int lbl_806D02D8;
 extern int lbl_806D02DC;
 extern int lbl_806D02E0;
 extern const int lbl_804EC568[];
-unsigned char fn_801D5B8C(PlayerData *pd, int cc, int a, int b);
+unsigned char PlayerData_HasReachedRound(PlayerData *pd, int cc, int a, int b);
 void card_pack(PlayerData *pd, void *buf, int a);
 
-int fn_80209330(void);
+int CardReward_GetPicked(void);
 int fn_80209A84(void);
 int fn_80209AC4(int a, int b);
 void fn_80209C88(void);
-int fn_80209338(int cat);
+int CardReward_PickForCategory(int cat);
 int CardSnapshot_ResolveCommonItems(void **cards);
 }
 

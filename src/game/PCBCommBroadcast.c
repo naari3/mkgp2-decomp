@@ -68,7 +68,7 @@ extern BroadcastInput** GetInputManager(void);
 extern BroadcastInput* InputMgr_GetPlayer(BroadcastInput**, unsigned int);
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
 extern int GetDisplayBufferIndex(void);
-extern int fn_801D5C88(PlayerData *, int);
+extern int PlayerData_AllCupsCleared3rd(PlayerData *, int);
 
 static inline float QuantizeBroadcastInput(float value)
 {
@@ -108,7 +108,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->round.reverse = (unsigned char)g_reverseRoundFlag;
     slot->classes.bytes.first.mode = lbl_806D12BC;
     slot->classes.bytes.first.cc = g_ccClass;
-    slot->classes.bytes.first.allCleared = fn_801D5C88(&g_playerData, g_ccClass);
+    slot->classes.bytes.first.allCleared = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
     slot->classes.bytes.first.kart = g_kartVariant;
     PCB_CLASS_SET_WINS(slot->classes, g_consecutiveWinsTier);
     slot->value = PCBComm_BuildBroadcastSlot_bss_806D12A8;

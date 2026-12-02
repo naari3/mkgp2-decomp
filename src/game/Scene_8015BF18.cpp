@@ -5,7 +5,7 @@ extern PlayerData g_playerData;
 extern int g_characterId; /* g_ccClass: PlayerDataProgressPrivate.h */
 extern const float lbl_806D866C,lbl_806D8670,lbl_806D8674,lbl_806D8678,lbl_806D867C,lbl_806D8680;
 extern int Scene_8015BF18_rodata_80368C84[];
-unsigned char IsCardValid(); unsigned char fn_801D5C88(PlayerData *,int);
+unsigned char IsCardValid(); unsigned char PlayerData_AllCupsCleared3rd(PlayerData *,int);
 void SoundMgr_Play(int); void fn_80121210(); void fn_801426A0(void *,int,int);
 void GXDrawDone();
 void Sprite_CreateWithParams(void *,int,int,float,float,float,float,float,float);
@@ -42,7 +42,7 @@ extern "C" void Update__15clCSSceneEndingFv(ResultSequence *self) {
             case 0: self->part=new ResultDialog(self->idx); break;
             case 1:
                 if(self->idx%2 == 0) {
-                    if(fn_801D5C88(&g_playerData,g_ccClass)==1) self->part=new ResultAward(self->idx);
+                    if(PlayerData_AllCupsCleared3rd(&g_playerData,g_ccClass)==1) self->part=new ResultAward(self->idx);
                     else ++self->state;
                 } else ++self->state;
                 break;

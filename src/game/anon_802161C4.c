@@ -21,9 +21,9 @@ extern int lbl_806D1A48;
 extern const char lbl_803C4B4C[];
 
 int GetCoinMilage(void *playerData);
-void fn_80209338(int character);
-int fn_80209330(void);
-void fn_801D5F74(void *playerData, int id, int on);
+void CardReward_PickForCategory(int character);
+int CardReward_GetPicked(void);
+void PlayerData_GrantItem(void *playerData, int id, int on);
 void DebugPrintf(const char *fmt, ...);
 
 void SetCoinCount(int n) {
@@ -112,13 +112,13 @@ void CheckCoinMilestones(void *playerData, int add) {
         if (mileage >= m->threshold) {
             if (m->type == 1) {
                 int id;
-                fn_80209338(g_characterId);
-                id = fn_80209330();
+                CardReward_PickForCategory(g_characterId);
+                id = CardReward_GetPicked();
                 if (id < 0) {
                     id = 0;
                     DebugPrintf(lbl_803C4B4C, mileage, 323);
                 } else {
-                    fn_801D5F74(playerData, id, 1);
+                    PlayerData_GrantItem(playerData, id, 1);
                 }
                 lbl_80679BA4[count++] = id;
             }

@@ -43,7 +43,7 @@ void ChoicePanel_Draw(CardChoice*); void fn_801D9A2C(CardText*); void fn_8024E05
 void fn_801D9B70(CardText*,int); void fn_801D919C(CardText*); void clFlowKart_SetupTextLayout(CardText*,int);
 void ChoicePanel_Close(CardChoice*); void ChoicePanel_Choose(CardChoice*,int,int); void ChoicePanel_Update(CardChoice*,int,bool);
 void fn_801FE348(); void fn_801FE3BC(); void fn_801FE390(); void fn_801FE27C(int);
-void PlayerData_ResetForFlow(); void fn_801D7610(PlayerData *,int);
+void PlayerData_ResetForFlow(); void PlayerData_Reset(PlayerData *,int);
 CreditDisplay *fn_801DAEC0();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void fn_80218D90(int); void fn_8024E094(CreditPrompt*); void fn_8024E1DC(CreditPrompt*);
@@ -52,8 +52,8 @@ void MemoryManager_TimedFree(void*);
 void fn_8023CFC8(CreditMark*); void fn_8023CFD4(CreditMark*); void fn_8023CDA8(CreditMark*);
 void fn_8023CD3C(CreditMark*,float,float); void fn_8023CCF8(CreditMark*,float,float); void fn_8023CD24(CreditMark*,float,float); void fn_8023CCCC(CreditMark*,float,float); void fn_8023CEB4(CreditMark*);
 void fn_80232284(CreditMessage*,float);
-unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int fn_801FDA78(int); int card_rw_get_substate(); int CardRW_GetSubState();
-void card_eject_init(); unsigned char card_eject_state_machine(); int fn_801FDCA8(int);
+unsigned char Sci2Card_GetReceiptTestFlag(); void card_save_trigger(int); unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSave(int); int card_rw_get_substate(); int CardRW_GetSubState();
+void card_eject_init(); unsigned char card_eject_state_machine(); int CardErr_CheckEject(int);
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Start(void*,int); void DebugPrintf(const char*,...);
 void fn_80241C1C(clMnCardRenew*); void fn_80241C88(clMnCardRenew*); void fn_802422B8(clMnCardRenew*); void fn_80242530(clMnCardRenew*); void fn_8024270C(clMnCardRenew*); void fn_80242790(clMnCardRenew*); void fn_80242814(clMnCardRenew*);
 }

@@ -184,7 +184,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new SceneListImpl), fade(new Flo
                 }
                 break;
             case 11:
-                if (fn_801D5C88(&g_playerData, g_ccClass) == 1) {
+                if (PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
                     SetCC(true);
                 } else {
                     SetCC(false);

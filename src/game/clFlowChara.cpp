@@ -415,7 +415,7 @@ int Sprite_AdvanceAnim(CharaSprite*, float);
 int fn_8019FF6C(CharaSprite*, unsigned char);
 void fn_801699D8(unsigned int, unsigned char);
 int fn_801B84B4(int);
-void fn_801B7CAC();
+void PlaySelectChangeSE();
 int fn_801A024C(CharaSprite*);
 int FlowGuide_Close();
 int fn_801B8540(int);
@@ -796,7 +796,7 @@ int clFlowChara::Update()
                 fn_801C37E8((FrameSet*)self, previous, 0x168, -1, FLOAT_ARROW_SCALE);
                 fn_801C37E8((FrameSet*)self, self->selection, 0x1E, -1, FLOAT_FULL_ALPHA);
                 CharaSelect_SetupCharacterDisplay((CharaDisplay*)self, GetFrameIdxFromVisualIdx(self, self->selection));
-                fn_801B84B4(soundCopy.ids[self->selection]); fn_801B7CAC();
+                fn_801B84B4(soundCopy.ids[self->selection]); PlaySelectChangeSE();
             if (self->leftArrow) {
                 self->leftArrow->SetPos(g_tierCursorPosTable[self->selection][0], g_tierCursorPosTable[self->selection][1]);
             }

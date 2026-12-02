@@ -4853,7 +4853,7 @@ void ItemTable_PopulateAliasedSlots(void);
 int CreditMgr_GetCreditCount(int);
 void *TitleTracker_GetOrCreateSingleton(void);
 void fn_8018CC64(void);
-void fn_801D7610(void *, int);
+void PlayerData_Reset(void *, int);
 void *memset(void *, int, unsigned long);
 extern int g_ccClass, g_consecutiveWinsTier;
 extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
@@ -4930,7 +4930,7 @@ clGame::clGame() {
     g_consecutiveWinsTier = 0;
     lbl_806CF12C = -1;
     memset(&g_playerData, 0, 0x1DC);
-    fn_801D7610(&g_playerData, 1);
+    PlayerData_Reset(&g_playerData, 1);
     fn_8018CC64();
     TitleTracker_GetOrCreateSingleton();
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
@@ -5035,7 +5035,7 @@ extern int g_reverseRoundFlag;
 extern int g_ccClass;
 
 extern void *memset(void *, int, unsigned long);
-extern void fn_801D7610(void *playerData, int enabled);
+extern void PlayerData_Reset(void *playerData, int enabled);
 extern void fn_8018CC64(void);
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
@@ -5069,7 +5069,7 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 void RaceFlow_ResetState_FullColdInit(void)
 {
     memset(&g_playerData, 0, 0x1DC);
-    fn_801D7610(&g_playerData, 1);
+    PlayerData_Reset(&g_playerData, 1);
     ResetCourseRanks(SetCourseParams_bss_805D2948, lbl_806D4790, 1);
     fn_8018CC64();
 
@@ -5100,12 +5100,12 @@ void RaceFlow_ResetState_FullColdInit(void)
 
 /* ==== PlayerData_ResetForFlow.c ==== */
 extern void *memset(void *, int, unsigned long);
-extern void fn_801D7610(void *playerData, int flag);
+extern void PlayerData_Reset(void *playerData, int flag);
 
 void PlayerData_ResetForFlow(void)
 {
     memset(&g_playerData, 0, 0x1DC);
-    fn_801D7610(&g_playerData, 1);
+    PlayerData_Reset(&g_playerData, 1);
 }
 
 #pragma cplusplus off
@@ -5121,11 +5121,11 @@ unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
 #pragma cplusplus off
 
 /* ==== PlayerData_ApplyItemUnlockById.c ==== */
-extern void fn_801D5F74(void *playerData, int id, int value);
+extern void PlayerData_GrantItem(void *playerData, int id, int value);
 
 void PlayerData_ApplyItemUnlockById(int id)
 {
-    fn_801D5F74(&g_playerData, id, 1);
+    PlayerData_GrantItem(&g_playerData, id, 1);
 }
 
 #pragma cplusplus off

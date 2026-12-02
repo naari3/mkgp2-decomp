@@ -1259,7 +1259,7 @@ extern "C" {
 extern unsigned char lbl_806D1224;
 extern PlayerData SetCourseParams_bss_805D275C;
 extern void Sci2Card_GetResponsePayload(void *card, void *payload);
-extern unsigned char fn_801D4FF4(void *player, const void *raw, unsigned char publish);
+extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 extern void PlayerData_ResetForFlow(void);
 /* The player data as this function's copies show it
  * (docs/regalloc_patterns.md sections 122 and 128):
@@ -1365,7 +1365,7 @@ unsigned char card_read_state_machine(void)
             lbl_806D1224 = 1;
             memset(Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 0, 0x45);
             Sci2Card_GetResponsePayload(card, Sci2Card_BuildRetryReceiptLine_bss_805AC55C);
-            if (fn_801D4FF4(&g_playerData_p23, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 1) == 1) {
+            if (PlayerData_LoadFromCard(&g_playerData_p23, Sci2Card_BuildRetryReceiptLine_bss_805AC55C, 1) == 1) {
                 /* fakematch (hand): the copy is written base by base, and the 16
                  * record words go through `rs` in two halves. `rs` has two uses, so
                  * its address is made in a statement of its own; those three raw
@@ -2053,7 +2053,7 @@ return lbl_805AC5A4_p19;
 /* ==== game/Sci2Card_PopulateRankRowByMode.c (0x800997e4) ==== */
 #pragma exceptions on
 #pragma use_lmw_stmw on
-extern unsigned char fn_801D5B8C(void *data, int key, int rank, int kind);
+extern unsigned char PlayerData_HasReachedRound(void *data, int key, int rank, int kind);
 extern int g_gameMode;
 void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned char *mode)
 {
@@ -2069,7 +2069,7 @@ unsigned char m = alt->lastClearCupUra;
 int r;
 *key = k;
 for (r = 1; r <= 8; r++) {
-if (fn_801D5B8C(alt, k, r, m == 0 ? 3 : 7) == 1) {
+if (PlayerData_HasReachedRound(alt, k, r, m == 0 ? 3 : 7) == 1) {
 ranks[r - 1] = 1;
 }
 }
@@ -2080,7 +2080,7 @@ unsigned char m = data->lastClearCupUra;
 int r;
 *key = k;
 for (r = 1; r <= 8; r++) {
-if (fn_801D5B8C(data, k, r, m == 0 ? 3 : 7) == 1) {
+if (PlayerData_HasReachedRound(data, k, r, m == 0 ? 3 : 7) == 1) {
 ranks[r - 1] = 1;
 }
 }

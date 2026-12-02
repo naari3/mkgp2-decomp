@@ -1014,13 +1014,13 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
         SpriteGroup_CreateOrInit(&grp[8], kGPGrp8b, 0, kGPGrpPos[8].x, kGPGrpPos[8].y);
     }
     int sub = 1;
-    if (fn_801D5C88(pd, this->cc) == 1) {
+    if (PlayerData_AllCupsCleared3rd(pd, this->cc) == 1) {
         sub = 6;
     }
     int i;
     for (i = 0; i < 8; i++) {
         if (kGPCupIds[i] != 6 || lbl_806D12E4[this->cc] != 0) {
-            int rank = fn_801D59A0(pd, this->cc, kGPCupIds[i]) - sub;
+            int rank = PlayerData_GetCupRank(pd, this->cc, kGPCupIds[i]) - sub;
             if (rank < -1) {
                 rank = -1;
             }
@@ -1068,7 +1068,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     for (int positionIndex = 0; positionIndex < 4; positionIndex++) {
         fn_801F93EC(text[positionIndex], kGPTextPos[positionIndex].x, kGPTextPos[positionIndex].y);
     }
-    if (fn_801D5C88(pd, this->cc) == 1) {
+    if (PlayerData_AllCupsCleared3rd(pd, this->cc) == 1) {
         fn_801F93EC(text[1], 79.0f, 99.0f);
         fn_801F93EC(text[2], 274.0f, 99.0f);
     }
@@ -1095,7 +1095,7 @@ clFlowCCGP::~clFlowCCGP() {
             }
         }
         PlayerData *pd = &g_playerData;
-        if (fn_801D5C88(pd, 0) == 1 || fn_801D5C88(pd, 1) == 1 || fn_801D5C88(pd, 2) == 1) {
+        if (PlayerData_AllCupsCleared3rd(pd, 0) == 1 || PlayerData_AllCupsCleared3rd(pd, 1) == 1 || PlayerData_AllCupsCleared3rd(pd, 2) == 1) {
             fn_80120A08(0x15F4);
         }
     }
@@ -1139,7 +1139,7 @@ int clFlowCCGP::Update() {
             const Vec2 &p = kGPHandlePos[i];
             fn_8011F804(handles[i], p.x + slide, p.y);
         }
-        if (fn_801D5C88(pd, cc) == 1) {
+        if (PlayerData_AllCupsCleared3rd(pd, cc) == 1) {
             fn_801F93EC(text[1], 79.0f + slide, 99.0f);
             fn_801F93EC(text[2], 274.0f + slide, 99.0f);
         }
@@ -1169,7 +1169,7 @@ void clFlowCCGP::Draw() {
         fn_801F8A34(list, text[i], 4);
     }
     ResCtrl rc;
-    rc.resId = fn_801D5C88(&g_playerData, cc) == 1 ? 0x15F4 : 0x1ECD;
+    rc.resId = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? 0x15F4 : 0x1ECD;
     rc.Show(kGPHandlePos[1].x + slide, kGPHandlePos[1].y, 1.0f);
     fn_8011FAFC(&rc, 4);
 }
